@@ -1,0 +1,15 @@
+148 cells; signed differences in numbers.tsv
+PASS exact replay numbers.tsv
+PASS exact replay assumptions.tsv
+PASS 148 unique arithmetic comparisons
+PASS Hertz normalization SE–SE
+PASS Hertz normalization SE–벽
+PASS Hertz normalization AM_P–벽
+PASS MF volume and count inverse
+PASS B1 observed total
+PASS S1-A nominal 0.5 s interval
+PASS 48 h split under doubled cost
+PASS fixed wall modulus ceiling
+PASS 23 distinct canonical cards
+PASS 22 DOI and one PII-only record
+PASS card paths in pinned source manifest
