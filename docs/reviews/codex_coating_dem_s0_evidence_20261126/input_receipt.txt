@@ -1,0 +1,4 @@
+ZIP SHA256 41c49842c738258229b3925476779fd33f33f5d7c674a86f3fdcf8c212f5fd0f CRC/members 10 manifest 9
+document SHA256 5218367fd1e932e4d559352bd4a8f07850d095241e3f75b205c1c4cd405bb1e5 Git blob 014e21e3f630342af2980dbe66f9d59a2ffd106e
+declared base 75f2f7099c9e5a325bf694ce20e00e857e00246e tip af109ec5bb8b7b698af2353f6d33cc9996bce6ae
+standalone document byte-equal YES

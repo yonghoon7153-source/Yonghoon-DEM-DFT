@@ -1,0 +1,18 @@
+rows 169 max ring-sum residual mm3 1.14e-13
+burst first steps [(2348500, 1.1000374), (2775500, 1.3000441999999999), (3202500, 1.500051), (3629500, 1.7000578), (4056500, 1.9000645999999999)]
+rectangle corners mm [(-10.63213238204767, -6.301763809020503), (-11.018502712563299, -6.198236190979495), (-10.114494291842629, -4.369912156442367), (-10.500864622358257, -4.266384538401359)]
+Hertz time coefficient 2.9432751843247047
+byte-equal s0_numbers.tsv rows 169
+148 cells; signed differences in numbers.tsv
+byte-equal memo/numbers.tsv rows 148
+byte-equal memo/assumptions.tsv rows 53
+T2 first vs symmetric denominator (%) (5.099999999999994, 4.973183812774251)
+snapshots closed, left-open (201, 200)
+dry through step 1000; planned burst starts in dry 0
+early I frames by 0.6 s 0
+curved wall: projected Fn/Ft with zero local friction 0.577350269189626
+single 2000 rpm ON arm: OFF partners, other rpm (0, 0)
+number of new contacts for the same first burst frame [1, 0]
+burst intervals, samples with both endpoints (2562, 2563)
+full length modulo a full burst window 4270
+PASS seven-ring sum, 27 costs, 201 closed frames; 23 card identities, 22 DOI
