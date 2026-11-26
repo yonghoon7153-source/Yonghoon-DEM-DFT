@@ -117,20 +117,31 @@ def test_codex_s0x03_burst_left_censor_and_z_periodic():
         pp_row_12 = [0]*6 + [1, 2, 0] + [0]*4 + [1e-5] + [0]*3
         pp_row_34 = [0]*6 + [3, 4, 1] + [0]*4 + [1e-5] + [0]*3
         _write_fake_local_dump(pp, [(500, [pp_row_12]), (505, [pp_row_12, pp_row_34]), (510, [pp_row_12, pp_row_34])], 17, 'c_pp')
-        # Minimal pw (6 cols) to verify analytic wall reconstruction too!
-        pw_row_5 = [0, 1, 5, -1.0, 0.0, 0.0]
-        _write_fake_local_dump(pw, [(500, []), (505, [pw_row_5]), (510, [pw_row_5])], 6, 'c_pw')
+        # Full 13-col pw (verified on LIGGGHTS-PUBLIC 3d5c00f wallprobe: pos(xc,xp) id(mesh,tri,atom) fn delta)
+        pw_row_5_full = [0.0125, 0.0, 0.0008, 0.01231, 0.0, 0.0008, 0, 1, 5, -1.0, 0.0, 0.0, 1e-5]
+        _write_fake_local_dump(pw, [(500, []), (505, [pw_row_5_full]), (510, [pw_row_5_full])], 13, 'c_pw')
 
         res = O.analyze_burst_window(ba, pp, pw, rpm=2000, has_scraper=True, expected_samples=3)
         assert res['births_pp_total'] == 1, f"Expected 1 pp birth (1-2 censored), got {res['births_pp_total']}"
         assert res['births_pw_total'] == 1
+        assert res['observed_mesh_ids'] == [0]
+        assert res['mesh_id_wall_counts'] == {'0': {'Chamber': 2}}
         assert abs(res['vn_birth_pp']['mean'] - 2.0) < 1e-12
         assert abs(res['vn_birth_pw']['mean'] - 1.5) < 1e-12
         assert res['pp_delta_max_diff_m'] < 1e-12
+        assert res['pw_delta_max_diff_m'] < 1e-12
         assert abs(res['delta_d_active_pw_pct']['max'] - 2.5) < 1e-9  # 1e-5 / 4e-4 = 2.5%
         assert res['duration_frames_median'] == 2.0
         assert 2 in res['empty_bins'] and res['nu_pp_zone'][2] is None  # EMPTY_BIN guard
-    print('  PASS  T3 Codex S0X-03 burst left-censoring, z-periodic v_n/delta, analytic pw, EMPTY_BIN')
+
+        # Also verify 6-col minimal pw fallback (analytic wall contact reconstruction)
+        pw_row_5_min = [0, 1, 5, -1.0, 0.0, 0.0]
+        _write_fake_local_dump(pw, [(500, []), (505, [pw_row_5_min]), (510, [pw_row_5_min])], 6, 'c_pw')
+        res_min = O.analyze_burst_window(ba, pp, pw, rpm=2000, has_scraper=True, expected_samples=3)
+        assert res_min['births_pw_total'] == 1
+        assert abs(res_min['vn_birth_pw']['mean'] - 1.5) < 1e-12
+        assert abs(res_min['delta_d_active_pw_pct']['max'] - 2.5) < 1e-9
+    print('  PASS  T3 Codex S0X-03 burst left-censoring, z-periodic v_n/delta, 13-col & 6-col pw, EMPTY_BIN')
 
 
 def test_codex_s0x04_symmetric_diff_and_s0x01_dry():
@@ -150,7 +161,7 @@ def test_codex_s0x04_symmetric_diff_and_s0x01_dry():
             (rdir / 'exit_rc.txt').write_text('0\n', encoding='utf-8')
             (rdir / 'elapsed_s.txt').write_text(f'{el}\n', encoding='utf-8')
             (rdir / 'log.s0').write_text('0 6000 0 0 0 0 0\n1000 6000 1 1 1 1 1\nLoop time of 2.5 on 10 procs\n', encoding='utf-8')
-            flines = ['# step f'] + [f'{st} -0.1 0.2 0 0 0 0 0 0 0.01 0 0 0' for st in range(0, 1001, 100)]
+            flines = ['# step f'] + [f'{st} -0.1 0.2 0 0 0 0 0 0 0.01 0 0 0' for st in range(100, 1001, 100)]
             (rdir / 'post' / 'forces.txt').write_text('\n'.join(flines) + '\n', encoding='utf-8')
             steps = list(range(500, 751, 5))
             _write_fake_atom_dump(rdir / 'post' / 'burst_dry_atoms.liggghts', [(s, [(1, 0.0, -0.011, 0.0008, 0, 0, 0, 0, 0, 0)]) for s in steps])

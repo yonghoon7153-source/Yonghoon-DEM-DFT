@@ -398,16 +398,16 @@ def render_deck(arm_id: str, wall_local_mode: str = 'full') -> str:
     has_scraper = cfg['scraper']
 
     if wall_local_mode == 'full':
-        wall_compute = 'compute c_pw all wall/gran/local id pos delta force_normal'
+        wall_compute = 'compute pw all wall/gran/local id pos delta force_normal'
         wall_cols = ' '.join(f'c_pw[{i}]' for i in range(1, 14))
     elif wall_local_mode == 'minimal':
-        wall_compute = 'compute c_pw all wall/gran/local id force_normal'
+        wall_compute = 'compute pw all wall/gran/local id force_normal'
         wall_cols = ' '.join(f'c_pw[{i}]' for i in range(1, 7))
     else:
         raise ValueError(f'Unknown wall_local_mode: {wall_local_mode}')
 
     # compute pair/gran/local pos id force contactArea delta contactPoint -> 6+3+3+1+1+3 = 17 cols
-    pp_compute = 'compute c_pp all pair/gran/local pos id force contactArea delta contactPoint'
+    pp_compute = 'compute pp all pair/gran/local pos id force contactArea delta contactPoint'
     pp_cols = ' '.join(f'c_pp[{i}]' for i in range(1, 18))
 
     scraper_fix_line = (

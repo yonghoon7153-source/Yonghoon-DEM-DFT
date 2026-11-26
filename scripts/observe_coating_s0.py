@@ -364,7 +364,9 @@ def analyze_burst_window(atom_path: Path, pp_path: Path, pw_path: Path,
     birth_pw_zone = {1: 0, 2: 0, 3: 0, 4: 0}
     zone_pop_sum = {1: 0, 2: 0, 3: 0, 4: 0}
     pp_delta_max_diff = 0.0
+    pw_delta_max_diff = 0.0
     observed_mesh_ids: set = set()
+    mesh_id_wall_counts: Dict[int, Dict[str, int]] = {}
     pw_col_count = None
     frame_idx = 0
     steps_seen: List[int] = []
@@ -409,10 +411,20 @@ def analyze_burst_window(atom_path: Path, pp_path: Path, pw_path: Path,
 
         cur_pw: Dict[Tuple[int, str], Tuple[float, float, float, int]] = {}
         for row in pw_rows:
-            # full (13): id(0:mesh,1:tri,2:atom), pos(3..8: xp,yp,zp,xc,yc,zc), delta(9), fn(10..12)
-            # minimal (6): id(0:mesh,1:tri,2:atom), fn(3..5)
-            mid = int(round(row[0]))
-            aid = int(round(row[2]))
+            # Verified on LIGGGHTS-PUBLIC 3d5c00f (workstation wallprobe, 2026-11-26):
+            # full (13): pos(0..2: xc,yc,zc; 3..5: xp,yp,zp), id(6:mesh_id, 7:tri_id, 8:atom_id),
+            #            force_normal(9..11: fnx,fny,fnz), delta(12)
+            # minimal (6): id(0:mesh_id, 1:tri_id, 2:atom_id), force_normal(3..5: fnx,fny,fnz)
+            if len(row) >= 13:
+                xc, yc, zc = row[0], row[1], row[2]
+                mid = int(round(row[6]))
+                aid = int(round(row[8]))
+                delta_w = max(0.0, row[12])
+                has_full_pw = True
+            else:
+                mid = int(round(row[0]))
+                aid = int(round(row[2]))
+                has_full_pw = False
             observed_mesh_ids.add(mid)
             if aid not in atoms:
                 continue
@@ -420,17 +432,19 @@ def analyze_burst_window(atom_path: Path, pp_path: Path, pw_path: Path,
             if mesh_id_map and mid in mesh_id_map:
                 wname = mesh_id_map[mid]
             else:
-                wname = _infer_wall_name_by_geometry(xi, yi, has_scraper, sg)
-            if len(row) >= 10:
-                xc, yc, zc = row[6], row[7], row[8]
+                # In full mode use exact wall contact point (xc, yc) for zero corner ambiguity
+                wname = _infer_wall_name_by_geometry(xc if has_full_pw else xi, yc if has_full_pw else yi, has_scraper, sg)
+            mc = mesh_id_wall_counts.setdefault(mid, {})
+            mc[wname] = mc.get(wname, 0) + 1
+            if has_full_pw:
                 rx, ry, rz = xc - xi, yc - yi, zc - zi
                 rz -= L_Z * round(rz / L_Z)
                 dist = math.sqrt(rx * rx + ry * ry + rz * rz)
                 if dist > 1e-15:
                     nx, ny, nz = rx / dist, ry / dist, rz / dist
+                    pw_delta_max_diff = max(pw_delta_max_diff, abs(max(0.0, R_PARTICLE - dist) - delta_w))
                 else:
                     _, (nx, ny, nz), _ = _analytic_wall_contact(xi, yi, zi, wname, sg)
-                delta_w = max(0.0, row[9])
             else:
                 (xc, yc, zc), (nx, ny, nz), delta_w = _analytic_wall_contact(xi, yi, zi, wname, sg)
             # Wall velocity: Chamber rotates clockwise omega=(0,0,-omega) -> omega x xc = (+omega*yc, -omega*xc, 0)
@@ -535,7 +549,9 @@ def analyze_burst_window(atom_path: Path, pp_path: Path, pw_path: Path,
         't_win_s': t_win,
         'pw_col_count': pw_col_count,
         'observed_mesh_ids': sorted(observed_mesh_ids),
+        'mesh_id_wall_counts': {str(k): v for k, v in sorted(mesh_id_wall_counts.items())},
         'pp_delta_max_diff_m': pp_delta_max_diff,
+        'pw_delta_max_diff_m': pw_delta_max_diff,
         'births_pp_total': tot_pp_births,
         'births_pw_total': tot_pw_births,
         'births_pp_zone': birth_pp_zone,
@@ -557,7 +573,12 @@ def analyze_burst_window(atom_path: Path, pp_path: Path, pw_path: Path,
         'delta_r_active_all_pct': summary_quantiles([2.0 * x for x in active_delta_d_all]),
         'duration_frames_median': percentile_sorted(sorted(float(x) for x in completed_durations), 50.0),
         'raw_active_delta_d_all': active_delta_d_all,
+        'raw_active_delta_d_pp': active_delta_d_pp,
+        'raw_active_delta_d_pw': active_delta_d_pw,
+        'raw_birth_delta_d_all': birth_delta_d_all,
         'raw_birth_vn_all': birth_vn_all,
+        'raw_birth_vn_pp': birth_vn_pp,
+        'raw_birth_vn_pw': birth_vn_pw,
         'raw_durations': completed_durations,
     }
 
@@ -614,7 +635,8 @@ def evaluate_dry(bundle_dir: Path, np_list: Tuple[int, ...] = DRY_NP_LIST) -> di
         d0_t1 = (rc == 0) and (not lh.get('has_error')) and bool(lh.get('atoms_preserved')) and bool(lh.get('reached_final_step'))
 
         forces = parse_forces_file(frc_p, has_scraper=True) if frc_p.exists() else []
-        d0_t2 = len(forces) == (DRY_TOTAL_STEPS // 100 + 1)
+        # fix ave/time 1 100 100 writes at steps 100, 200, ..., 1000 (10 rows; step 0 not emitted)
+        d0_t2 = len(forces) == (DRY_TOTAL_STEPS // 100)
         mean_fn = sum(r['F_n_net'] for r in forces) / len(forces) if forces else None
         mean_ft = sum(r['F_t_net'] for r in forces) / len(forces) if forces else None
 
@@ -730,7 +752,12 @@ def evaluate_prod_arm(arm_id: str, arm_dir: Path, manifest: dict) -> dict:
     # 3. 5 Burst windows (S0X-03 / R2)
     win_res = []
     all_active_dd = []
+    all_active_dd_pp = []
+    all_active_dd_pw = []
+    all_birth_dd = []
     all_birth_vn = []
+    all_birth_vn_pp = []
+    all_birth_vn_pw = []
     all_durs = []
     for wi in range(1, 6):
         w = analyze_burst_window(
@@ -741,7 +768,12 @@ def evaluate_prod_arm(arm_id: str, arm_dir: Path, manifest: dict) -> dict:
             expected_samples=BURST_LEN // BURST_EVERY + 1,
         )
         all_active_dd.extend(w['raw_active_delta_d_all'])
+        all_active_dd_pp.extend(w['raw_active_delta_d_pp'])
+        all_active_dd_pw.extend(w['raw_active_delta_d_pw'])
+        all_birth_dd.extend(w['raw_birth_delta_d_all'])
         all_birth_vn.extend(w['raw_birth_vn_all'])
+        all_birth_vn_pp.extend(w['raw_birth_vn_pp'])
+        all_birth_vn_pw.extend(w['raw_birth_vn_pw'])
         all_durs.extend(w['raw_durations'])
         win_res.append({k: v for k, v in w.items() if not k.startswith('raw_')})
 
@@ -791,9 +823,17 @@ def evaluate_prod_arm(arm_id: str, arm_dir: Path, manifest: dict) -> dict:
         },
         'burst': {
             'vn_birth_all': vn_all,
+            'vn_birth_pp': summary_quantiles(all_birth_vn_pp),
+            'vn_birth_pw': summary_quantiles(all_birth_vn_pw),
             'vn_window_sd': vn_window_sd,
             'delta_d_active_all_pct': overlap_all,
+            'delta_d_active_pp_pct': summary_quantiles(all_active_dd_pp),
+            'delta_d_active_pw_pct': summary_quantiles(all_active_dd_pw),
+            'delta_d_birth_all_pct': summary_quantiles(all_birth_dd),
             'delta_r_active_all_pct': summary_quantiles([2.0 * x for x in all_active_dd]),
+            'delta_r_active_pp_pct': summary_quantiles([2.0 * x for x in all_active_dd_pp]),
+            'delta_r_active_pw_pct': summary_quantiles([2.0 * x for x in all_active_dd_pw]),
+            'delta_r_birth_all_pct': summary_quantiles([2.0 * x for x in all_birth_dd]),
             'duration_frames_median': dur_med,
             'empty_bins_any': empty_any,
             'nu_pp_zone': nu_pp_zone,
