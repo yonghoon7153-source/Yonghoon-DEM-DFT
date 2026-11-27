@@ -1,0 +1,181 @@
+{
+  "schema": "coating-s0-bundle-v1",
+  "prereg_ref": "docs/reviews/coating_dem_s0_prereg_draft_20261126.md (Rev 4: D1-D7 + R1-R4)",
+  "wall_local_mode": "full",
+  "geometry": {
+    "d_m": 0.0004,
+    "r_m": 0.0002,
+    "R_chamber_m": 0.0125,
+    "R_inner_m": 0.005,
+    "inner_center_m": [
+      0.0,
+      -0.0059
+    ],
+    "L_z_m": 0.0016,
+    "n_poly": 120,
+    "scraper": {
+      "outer_tip": [
+        -0.010825317547305485,
+        -0.0062499999999999995
+      ],
+      "inner_tip": [
+        -0.010307679457100443,
+        -0.004318148347421863
+      ],
+      "u": [
+        0.25881904510252074,
+        0.9659258262890683
+      ],
+      "v": [
+        -0.9659258262890683,
+        0.25881904510252074
+      ],
+      "corners_ccw": [
+        [
+          -0.010632132382047672,
+          -0.0063017638090205035
+        ],
+        [
+          -0.01011449429184263,
+          -0.004369912156442367
+        ],
+        [
+          -0.010500864622358256,
+          -0.004266384538401359
+        ],
+        [
+          -0.011018502712563298,
+          -0.0061982361909794954
+        ]
+      ],
+      "centerline_penetration_m": 0.0013243720113511014,
+      "centerline_inner_clearance_m": 0.005428351281055632,
+      "closest_corner_inner_clearance_m": 0.005229572991514358,
+      "max_corner_radius_m": 0.012642212381776093,
+      "outer_protrusion_beyond_Rc_m": 0.00014221238177609258,
+      "max_abs_xy_m": 0.011018502712563298
+    }
+  },
+  "schedule": {
+    "dt_literal": "4.684e-07",
+    "dt_s": 4.684e-07,
+    "total_steps": 4270000,
+    "half_steps": 2135000,
+    "ave_every": 100,
+    "init_snap_every": 21350,
+    "eval_snap_every": 10675,
+    "burst_starts": [
+      2348500,
+      2775500,
+      3202500,
+      3629500,
+      4056500
+    ],
+    "burst_len": 12810,
+    "burst_every": 5,
+    "dry_total_steps": 1000,
+    "dry_burst_start": 500,
+    "dry_burst_len": 250
+  },
+  "common_files": {
+    "Chamber.stl": "c1b219f7bea8bbd26e040a04513763e24445e8f114d31e7610cdddfee9f747d1",
+    "InnerPiece.stl": "b2e0b1e325c97c90b0111d5920072b6b732f1929155f424e5f61fc57b707fbff",
+    "Scraper.stl": "f3ded72732f6f691db99ddc8d242c8a124c4cc7b4969c3a701142249dc7ef09b",
+    "init_s0_N6000_seed32452843.data": "0232960a5bb0e57d31ab29348a86ea7678b68605680da27c71eae099d1a2e5ea"
+  },
+  "init_stats": {
+    "n_particles": 6000,
+    "candidate_pool": 9838,
+    "seed": 32452843,
+    "min_pp_center_dist_m": 0.000405219854524039,
+    "min_chamber_surface_gap_m": 0.00020198246445372932,
+    "min_inner_surface_gap_m": 0.00021107749632955832,
+    "min_scraper_surface_gap_m": 0.00026153392800657685,
+    "max_init_speed_m_s": 0.04999995,
+    "mean_velocity_m_s": [
+      -5.318967391550218e-19,
+      1.1162242530564532e-19,
+      3.0701757376504344e-19
+    ]
+  },
+  "arms": {
+    "S0-0": {
+      "kind": "dry",
+      "rpm": 2000,
+      "scraper": true,
+      "cor": 0.3,
+      "mu_pp": 0.9,
+      "mu_pw": 0.9,
+      "mu_r": 0.075,
+      "steps": 1000,
+      "desc": "Dry technical gate (1,000 step, NP 4/10/20)",
+      "deck_rel": "S0-0/in.s0",
+      "deck_sha256": "9df774c17851436fd8dea0385a72527ae07c155b36b363bef7089b25f3702714"
+    },
+    "S0-1": {
+      "kind": "prod",
+      "rpm": 2000,
+      "scraper": true,
+      "cor": 0.3,
+      "mu_pp": 0.9,
+      "mu_pw": 0.9,
+      "mu_r": 0.075,
+      "steps": 4270000,
+      "desc": "Primary baseline (2000 rpm, scraper ON, B2 host)",
+      "deck_rel": "S0-1/in.s0",
+      "deck_sha256": "7fd8ce24bdfe2dfa4498223217f0219fb68dcfae5e643cc38ece08f96996dfb5"
+    },
+    "S0-2": {
+      "kind": "prod",
+      "rpm": 2000,
+      "scraper": false,
+      "cor": 0.3,
+      "mu_pp": 0.9,
+      "mu_pw": 0.9,
+      "mu_r": 0.075,
+      "steps": 4270000,
+      "desc": "Scraper OFF control (2000 rpm, B2 host)",
+      "deck_rel": "S0-2/in.s0",
+      "deck_sha256": "ecb46b01853c54e50601a0380bbf1e03a2311002ede51d4536483fd0c4d7c0b2"
+    },
+    "S0-3": {
+      "kind": "prod",
+      "rpm": 1000,
+      "scraper": true,
+      "cor": 0.3,
+      "mu_pp": 0.9,
+      "mu_pw": 0.9,
+      "mu_r": 0.075,
+      "steps": 4270000,
+      "desc": "Low speed arm (1000 rpm, scraper ON, B2 host)",
+      "deck_rel": "S0-3/in.s0",
+      "deck_sha256": "43d5336e353ae47b73f0ee41da32fe671c109c9277001da025766f5d6b2203f3"
+    },
+    "S0-4": {
+      "kind": "prod",
+      "rpm": 3000,
+      "scraper": true,
+      "cor": 0.3,
+      "mu_pp": 0.9,
+      "mu_pw": 0.9,
+      "mu_r": 0.075,
+      "steps": 4270000,
+      "desc": "High speed arm (3000 rpm, scraper ON, B2 host)",
+      "deck_rel": "S0-4/in.s0",
+      "deck_sha256": "665d79ab3a1d374db24ec4ba9f6de709b14e7160e79470fe68b4be6797a3734d"
+    },
+    "S0-5": {
+      "kind": "prod",
+      "rpm": 2000,
+      "scraper": true,
+      "cor": 0.85,
+      "mu_pp": 0.4,
+      "mu_pw": 0.5,
+      "mu_r": 0.0,
+      "steps": 4270000,
+      "desc": "Composite contact-param control (2000 rpm, scraper ON, Chen-like)",
+      "deck_rel": "S0-5/in.s0",
+      "deck_sha256": "5967e498056b487af5f1aa89b01775713731bbf7775bdb3efe499839936a01ca"
+    }
+  }
+}
