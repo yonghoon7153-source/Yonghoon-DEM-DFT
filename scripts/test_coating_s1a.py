@@ -52,7 +52,9 @@ def test_t1_geometry_mass_ced_and_froude():
     assert abs(sg['centerline_penetration_m'] * 1e3 - 1.324372) < 1e-4
     assert abs(sg['centerline_inner_clearance_m'] * 1e3 - 5.3497) < 1e-3
     assert abs(sg['closest_corner_inner_clearance_m'] * 1e3 - 5.1527) < 1e-3
-    assert abs(sg['outer_protrusion_beyond_Rc_m'] * 1e3 - 0.14221) < 1e-4
+    # Rev 4: BOTH outer corners c0 & c3 lie strictly outside R_CHAMBER (eliminating 45 deg inward wedge)
+    assert sg['min_outer_corner_radius_m'] > G.R_CHAMBER + 0.0001  # > 12.60 mm > 12.50 mm
+    assert sg['max_abs_xy_m'] < G.BOX_XY
     assert G.L_Z - 2.0 * (G.D_AM + G.SKIN) > 0.000314  # 0.315 mm > 0
 
     # Independent mass & time checks matching Codex COATING_S1A_1127
@@ -100,10 +102,26 @@ def test_t2_segregated_bundle_determinism_and_s1x05():
         assert st['max_init_speed_m_s'] <= G.INIT_VMAX
         assert all(abs(p) < 1e-18 for p in st['net_linear_momentum_kg_m_s'])
 
+        # Rev 4: rpm1000 & rpm2000 init files share bit-identical Atoms positions + exact 0.5*omega swirl delta
+        t1000 = (out1 / 'common' / f'init_s1a_N{G.N_TOTAL}_seed{G.INIT_SEED}_rpm1000.data').read_text(encoding='utf-8')
+        t2000 = (out1 / 'common' / f'init_s1a_N{G.N_TOTAL}_seed{G.INIT_SEED}_rpm2000.data').read_text(encoding='utf-8')
+        atoms_1000 = t1000.split('\nAtoms\n', 1)[1].split('\nVelocities\n', 1)[0]
+        atoms_2000 = t2000.split('\nAtoms\n', 1)[1].split('\nVelocities\n', 1)[0]
+        assert atoms_1000 == atoms_2000
+        a1_parts = [ln for ln in atoms_1000.splitlines() if ln.strip()][0].split()
+        v1_1000 = [float(x) for x in [ln for ln in t1000.split('\nVelocities\n', 1)[1].splitlines() if ln.strip()][0].split()[1:4]]
+        v1_2000 = [float(x) for x in [ln for ln in t2000.split('\nVelocities\n', 1)[1].splitlines() if ln.strip()][0].split()[1:4]]
+        x1, y1 = float(a1_parts[4]), float(a1_parts[5])
+        d_sw = G.INIT_SWIRL_FRAC * (2.0 * math.pi * 1000.0 / 60.0)
+        assert abs((v1_2000[0] - v1_1000[0]) - d_sw * y1) < 1e-12
+        assert abs((v1_2000[1] - v1_1000[1]) - (-d_sw * x1)) < 1e-12
+
         # Deck invariants across S1A-0..S1A-5
         d0_10k = (out1 / 'S1A-0' / 'in.s1a_10k').read_text(encoding='utf-8')
+        d1 = (out1 / 'S1A-1' / 'in.s1a').read_text(encoding='utf-8')
         d4 = (out1 / 'S1A-4' / 'in.s1a').read_text(encoding='utf-8')
         d5 = (out1 / 'S1A-5' / 'in.s1a').read_text(encoding='utf-8')
+        assert '_rpm1000.data' in d1 and '_rpm2000.data' in d4 and '_rpm2000.data' in d0_10k
         assert 'cohesion sjkr rolling_friction cdt' in d4
         assert 'wall/gran/local id pos delta force_normal force_tangential' in d0_10k
         assert 'c_pw[16]' in d4 and 'c_pp[17]' in d4

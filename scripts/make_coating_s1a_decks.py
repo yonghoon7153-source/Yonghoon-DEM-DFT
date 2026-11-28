@@ -37,9 +37,12 @@ L_Z = 0.002025                # 2.50 * D_AM = 2.025 mm (> 2*(D_AM + SKIN) = 1.71
 BOX_XY = 0.0135               # x, y in [-13.5, +13.5] mm
 N_POLY = 120                  # 120-gon cylinders
 
-# Scraper (frozen from Stage S0 R4: embedded 0.1422 mm behind chamber wall)
+# Scraper (Rev 4: outer root extended 0.35 mm outward along -u so BOTH outer corners c0,c3 lie strictly
+# outside R_CHAMBER -> eliminates the 45 deg acute inward end-cap wedge trap that crushed SE at -149.6 deg;
+# inner tip & 75 deg peeling face angle are 100% unchanged)
 SCRAPER_THETA_DEG = -150.0
 SCRAPER_LEN = 0.0020
+SCRAPER_OUTER_EXT = 0.00035   # 0.35 mm outward extension behind R_CHAMBER (r(c0)=12.612 mm > 12.500 mm)
 SCRAPER_THICK = 0.0004
 SCRAPER_DIR = (math.cos(math.radians(75.0)), math.sin(math.radians(75.0)))
 
@@ -48,7 +51,8 @@ N_AM = 226
 N_SE = 54102
 N_TOTAL = N_AM + N_SE         # 54,328
 INIT_SEED = 32452843
-INIT_VMAX = 0.05              # m/s
+INIT_VMAX = 0.05              # m/s random perturbation |dv_i| <= 0.05 m/s
+INIT_SWIRL_FRAC = 0.50        # Rev 4: initial clockwise solid-body swirl = 0.50 * omega x r for g=0 spin-up
 
 # Segregated initial condition bounds (S1X-05 / S1-R1 ratified)
 Y_AM_MIN = +0.000650          # +0.650 mm center bound
@@ -210,30 +214,38 @@ def ced_matrix_s1a(coh_set: str) -> Tuple[List[List[float]], dict]:
 
 
 def scraper_geometry() -> dict:
-    """Exact scraper centerline endpoints, 4 corners, and verification clearances."""
+    """Exact scraper centerline endpoints, 4 corners, and verification clearances (Rev 4 outer-root ext)."""
     th = math.radians(SCRAPER_THETA_DEG)
     ox = R_CHAMBER * math.cos(th)
     oy = R_CHAMBER * math.sin(th)
     ux, uy = SCRAPER_DIR
     vx, vy = -uy, ux
+    bx = ox - SCRAPER_OUTER_EXT * ux
+    by = oy - SCRAPER_OUTER_EXT * uy
     ix = ox + SCRAPER_LEN * ux
     iy = oy + SCRAPER_LEN * uy
     hw = 0.5 * SCRAPER_THICK
     corners = [
-        (ox - hw * vx, oy - hw * vy),
+        (bx - hw * vx, by - hw * vy),
         (ix - hw * vx, iy - hw * vy),
         (ix + hw * vx, iy + hw * vy),
-        (ox + hw * vx, oy + hw * vy),
+        (bx + hw * vx, by + hw * vy),
     ]
     icx, icy = INNER_CENTER
     r_inner_tip = math.hypot(ix, iy)
     penetration = R_CHAMBER - r_inner_tip
     cl_inner_clear = math.hypot(ix - icx, iy - icy) - R_INNER
     corner_inner_clear = min(math.hypot(cx - icx, cy - icy) - R_INNER for cx, cy in corners)
+    min_outer_corner_r = min(math.hypot(corners[0][0], corners[0][1]), math.hypot(corners[3][0], corners[3][1]))
     max_corner_r = max(math.hypot(cx, cy) for cx, cy in corners)
     max_abs_xy = max(max(abs(cx), abs(cy)) for cx, cy in corners)
+    if min_outer_corner_r <= R_CHAMBER:
+        raise RuntimeError(f'Scraper outer corner inside Chamber: min_r={min_outer_corner_r:.6e} <= {R_CHAMBER}')
+    if max_abs_xy >= BOX_XY:
+        raise RuntimeError(f'Scraper corner outside BOX_XY: {max_abs_xy:.6e} >= {BOX_XY}')
     return {
         'outer_tip': (ox, oy),
+        'outer_back_center': (bx, by),
         'inner_tip': (ix, iy),
         'u': (ux, uy),
         'v': (vx, vy),
@@ -241,6 +253,7 @@ def scraper_geometry() -> dict:
         'centerline_penetration_m': penetration,
         'centerline_inner_clearance_m': cl_inner_clear,
         'closest_corner_inner_clearance_m': corner_inner_clear,
+        'min_outer_corner_radius_m': min_outer_corner_r,
         'max_corner_radius_m': max_corner_r,
         'outer_protrusion_beyond_Rc_m': max_corner_r - R_CHAMBER,
         'max_abs_xy_m': max_abs_xy,
@@ -341,7 +354,7 @@ def point_to_scraper_dist_xy(x: float, y: float, sg: dict) -> float:
     s = dx * ux + dy * uy
     t = dx * vx + dy * vy
     hw = 0.5 * SCRAPER_THICK
-    ds = 0.0 if 0.0 <= s <= SCRAPER_LEN else (-s if s < 0.0 else s - SCRAPER_LEN)
+    ds = 0.0 if -SCRAPER_OUTER_EXT <= s <= SCRAPER_LEN else (-SCRAPER_OUTER_EXT - s if s < -SCRAPER_OUTER_EXT else s - SCRAPER_LEN)
     dt = 0.0 if -hw <= t <= hw else (-hw - t if t < -hw else t - hw)
     return math.hypot(ds, dt)
 
@@ -567,10 +580,13 @@ def generate_initial_particles(n_am: int = N_AM, n_se: int = N_SE,
     return particles, stats
 
 
-def format_read_data(particles: List[Tuple[int, float, float, float, float, float, float]]) -> str:
-    """Format LIGGGHTS atom_style granular read_data file (id type diameter density x y z)."""
+def format_read_data(particles: List[Tuple[int, float, float, float, float, float, float]],
+                     rpm: float = 0.0, swirl_frac: float = INIT_SWIRL_FRAC) -> str:
+    """Format LIGGGHTS atom_style granular read_data file with identical positions + clockwise swirl (Rev 4)."""
+    omega = 2.0 * math.pi * rpm / 60.0
+    sw = swirl_frac * omega
     lines = [
-        '# Stage S1-A 2-phase cohesive MF DEM common segregated initial state (atom_style granular, units si)',
+        f'# Stage S1-A 2-phase cohesive MF DEM segregated initial state (rpm={rpm:g}, swirl_frac={swirl_frac:g}, units si)',
         '',
         f'{len(particles)} atoms',
         '3 atom types',
@@ -587,8 +603,11 @@ def format_read_data(particles: List[Tuple[int, float, float, float, float, floa
         rho = RHO_AM if atype == TYPE_AM else RHO_SE
         lines.append(f'{i} {atype} {diam:.12g} {rho:.12g} {x:.15e} {y:.15e} {z:.15e}')
     lines.extend(['', 'Velocities', ''])
-    for i, (_, _, _, _, vx, vy, vz) in enumerate(particles, 1):
-        lines.append(f'{i} {vx:.15e} {vy:.15e} {vz:.15e} 0.0 0.0 0.0')
+    for i, (_, x, y, _, vx, vy, vz) in enumerate(particles, 1):
+        # Clockwise chamber omega_vec = (0, 0, -omega) -> omega_vec x r = (+omega*y, -omega*x, 0)
+        vx_tot = vx + sw * y
+        vy_tot = vy - sw * x
+        lines.append(f'{i} {vx_tot:.15e} {vy_tot:.15e} {vz:.15e} 0.0 0.0 0.0')
     return '\n'.join(lines) + '\n'
 
 
@@ -633,7 +652,7 @@ def render_deck(arm_id: str, wall_local_mode: str = 'full_ft',
     atom_fmt = '%d %d %.17g %.17g %.17g %.17g %.17g %.17g'
 
     header = f"""# Stage S1-A 2-phase cohesive MF DEM — {arm_id}: {cfg['desc']}
-# Generated by scripts/make_coating_s1a_decks.py (Rev 3: S1-D1..D6 + S1X-01..10 + S1-R1..R4 ratified)
+# Generated by scripts/make_coating_s1a_decks.py (Rev 4: S1A-1 scraper outer-root ext 0.35 mm + 0.5*omega swirl)
 # coh_set={cfg['coh_set']}  wall_local_mode={wall_local_mode}  dry_variant={dry_variant if cfg['kind']=='dry' else 'prod'}
 
 atom_style      granular
@@ -645,7 +664,7 @@ communicate     single vel yes
 units           si
 processors      * * 1
 
-read_data       ../common/init_s1a_N{N_TOTAL}_seed{INIT_SEED}.data
+read_data       ../common/init_s1a_N{N_TOTAL}_seed{INIT_SEED}_rpm{cfg['rpm']}.data
 
 neighbor        {SKIN:.4g} bin
 neigh_modify    delay 0 check yes
@@ -875,11 +894,16 @@ def generate_bundle(out_dir: Path, wall_local_mode: str = 'full_ft',
     (common / 'InnerPiece.stl').write_text(stl_inner, encoding='utf-8', newline='\n')
     (common / 'Scraper.stl').write_text(stl_scraper, encoding='utf-8', newline='\n')
 
-    # 2. Common segregated initial particle state (S1X-05 / S1-R1)
+    # 2. Common segregated initial particle positions + speed-matched 0.5*omega swirl (Rev 4)
     particles, init_stats = generate_initial_particles(N_AM, N_SE, INIT_SEED)
-    init_name = f'init_s1a_N{N_TOTAL}_seed{INIT_SEED}.data'
-    init_path = common / init_name
-    init_path.write_text(format_read_data(particles), encoding='utf-8', newline='\n')
+    init_stats['init_swirl_frac'] = INIT_SWIRL_FRAC
+    init_files_sha: Dict[str, str] = {}
+    for rpm_v in sorted({cfg['rpm'] for cfg in ARMS.values()}):
+        init_name = f'init_s1a_N{N_TOTAL}_seed{INIT_SEED}_rpm{rpm_v}.data'
+        init_path = common / init_name
+        init_path.write_text(format_read_data(particles, rpm=float(rpm_v), swirl_frac=INIT_SWIRL_FRAC),
+                             encoding='utf-8', newline='\n')
+        init_files_sha[init_name] = sha256_file(init_path)
 
     # 3. Cohesion matrices & static overlap proof
     cohesion_info = {}
@@ -929,7 +953,7 @@ def generate_bundle(out_dir: Path, wall_local_mode: str = 'full_ft',
     # 6. Manifest JSON
     manifest = {
         'schema': 'coating-s1a-bundle-v1',
-        'prereg_ref': 'docs/reviews/coating_dem_s1a_prereg_draft_20261127.md (Rev 3: S1-D1..D6 + S1X-01..10 + S1-R1..R4)',
+        'prereg_ref': 'docs/reviews/coating_dem_s1a_prereg_draft_20261127.md (Rev 4: scraper outer-root ext + 0.5*omega swirl)',
         'wall_local_mode': wall_local_mode,
         'geometry': {
             'cgf': CGF, 'd_am_m': D_AM, 'd_se_m': D_SE, 'skin_m': SKIN,
@@ -954,7 +978,7 @@ def generate_bundle(out_dir: Path, wall_local_mode: str = 'full_ft',
             'Chamber.stl': sha256_file(common / 'Chamber.stl'),
             'InnerPiece.stl': sha256_file(common / 'InnerPiece.stl'),
             'Scraper.stl': sha256_file(common / 'Scraper.stl'),
-            init_name: sha256_file(init_path),
+            **init_files_sha,
         },
         'init_stats': init_stats,
         'arms': arm_meta,
