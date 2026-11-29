@@ -1,0 +1,182 @@
+{
+ "slug": "klingele2015_fib_sem_tomography_artifacts_transport_parameters",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. The FIB-SEMt workﬂow: Alternating FIB milling and SEM imaging provides a 2D image stack (a). Consecutively, the 2D images are aligned (b) and segmented (c), allowing a binary 3D reconstruction (d).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    615.3,
+    568.6,
+    724.3
+   ],
+   "w": 2218,
+   "h": 455,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.614
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Top view of the reference structure (40% SVF, ds ¼ 30 voxel, a) and its reconstructions with varying cutting distance dc (bef). The gray circles exemplarily mark areas of morphological change.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.8,
+    60.7,
+    559.0,
+    164.1
+   ],
+   "w": 2218,
+   "h": 431,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.655
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. a) Unconnected solid material (% of total volume), which results from FIB cutting. b) SVF in % for the reference structure and the differently cut reconstructions.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.8,
+    60.4,
+    555.3,
+    236.4
+   ],
+   "w": 2107,
+   "h": 734,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Effective conductivities of the reference structures and their reconstructions plotted versus the cutting distance dc (a) and versus the ratio of cutting distance and sphere size dc/ds (b).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    264.8,
+    568.5,
+    428.3
+   ],
+   "w": 2217,
+   "h": 682,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.878
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Effective Laplace (a) and Knudsen (b) diffusivities of the reference structures and their reconstructions plotted versus the ratio of cutting distance and sphere size dc/ds.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.4,
+    463.2,
+    566.7,
+    630.6
+   ],
+   "w": 2203,
+   "h": 698,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. a) Mean grain size (mgs) and b) mean pore size (mps) of the reference structures and their reconstructions plotted over the ratio of cutting distance to sphere size dc/ds.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.8,
+    60.7,
+    558.9,
+    231.8
+   ],
+   "w": 2218,
+   "h": 713,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. a) Principle of the error correction method exemplarily shown for the conductivity in the z-direction: FIB-SEMt reconstructions, having a dc/ds ratio below the feasibility threshold (I) can be artiﬁcially coarsened twice within a well ﬁtted interval (II, III). Back interpolation to virtually isotropic values (IV) allows for the correction of the FIB cutting error. b) The validation of the error correction approach for conductivities in the x- and z-direction for a reconstruction from previous work [5,11].",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.6,
+    213.7
+   ],
+   "w": 2217,
+   "h": 638,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 7,
+   "file": "tab_1.png",
+   "caption": "Table 1 The parameters calculated in this work and their respective correction parameters. Shown are the well fitted intervals, the polynomial order of the fit and the resulting feasibility threshold for the correction method. Additionally listed is the quality q of the correction, defined here as the deviation of the back interpolation from the reference value.",
+   "rotated_deg": 0,
+   "bbox": [
+    28.7,
+    572.7,
+    288.7,
+    746.3
+   ],
+   "w": 1084,
+   "h": 724,
+   "dpi": 300,
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "blank": 0.902,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 전체를 잘랐다 → 왼쪽 단의 표 1 (캡션 + 표) 만 잘랐다"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "cdd23c7f-123._Quantification_of_artifacts_in_scanning_electron_microscopy_tomography_Improving_the_reliability_of_calculated_transport_parameters_in_energy_applications_such_as_fuel_cell_and_battery_electr.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 다시 자름 = 표 1 (쪽 통째 → 왼쪽 단 표 + 캡션 · 캡션 = 글 층에서 옮김) · 캡션 정리 = 그림 2 (본문이 섞여 900 자 → 줄 폭으로 캡션 줄만) · 그림 7 장 추출기 그대로"
+}
