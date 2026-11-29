@@ -164,6 +164,14 @@ th:first-child, td:first-child { white-space: nowrap; }
 .pill { font: 600 12px/1 var(--display); letter-spacing: .06em; padding: 7px 10px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
 .s-VERIFIED { color: var(--ok); } .s-PARTIALLY { color: var(--gold); } .s-CONTRADICTED { color: var(--ember); }
 .s-HYPOTHESIS { color: var(--ion); } .s-UNVERIFIED { color: var(--mute); }
+.ours { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--line); }
+.ours summary { cursor: pointer; font-size: 15px; line-height: 1.6; color: var(--text); }
+.ours summary > span { margin-right: 8px; }
+.ours .src { color: var(--mute); font-size: 14.5px; }
+.ours .dt { color: var(--faint); font: 400 13px/1 var(--mono); white-space: nowrap; }
+.ours p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: var(--mute); }
+.vb { display: inline-block; font: 600 12px/1 var(--display); letter-spacing: .04em; padding: 6px 9px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.v-ok { color: var(--ok); } .v-part { color: var(--gold); } .v-bad { color: var(--ember); } .v-none { color: var(--mute); }
 .reading { margin-top: 72px; display: grid; gap: 20px; }
 .rcounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .rc { background: var(--hull); padding: 18px; }
@@ -342,7 +350,7 @@ footer .wrap { display: grid; gap: 10px; }
       <div class="sec-head">
         <div class="eyebrow">Evidence</div>
         <h2 id="ev-h">근거 주장 30 건, 출처까지</h2>
-        <p class="lead">아래 상태는 기획 v3.1 이 원문을 대조해 매긴 것입니다. 우리 쪽 확인은 원문을 직접 읽은 뒤 따로 기록합니다.</p>
+        <p class="lead">오른쪽 상태는 기획 v3.1 이 매긴 것입니다. 우리가 원문을 직접 읽고 대조한 판정은 그 줄 아래 ‘우리 원문 대조’ 로 따로 붙습니다. 두 판정은 섞지 않습니다.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="상태로 거르기"></div>
       <div class="claims" id="claims"></div>
@@ -581,24 +589,32 @@ footer .wrap { display: grid; gap: 10px; }
   }
 
   // ── ⑥ evidence + reading list ──
-  const ST = [["ALL", "전체"], ["VERIFIED", "확인"], ["PARTIALLY", "부분 확인"], ["CONTRADICTED", "반박"], ["HYPOTHESIS", "가설"], ["UNVERIFIED", "미확인"]];
+  const ST = [["ALL", "전체"], ["VERIFIED", "확인"], ["PARTIALLY", "부분 확인"], ["CONTRADICTED", "반박"], ["HYPOTHESIS", "가설"], ["UNVERIFIED", "미확인"], ["OURS", "우리 원문 대조"]];
   const sKey = (s) => s.startsWith("PARTIALLY") ? "PARTIALLY" : s.split(" ")[0];
+  const pass = (c, k) => k === "ALL" || (k === "OURS" ? (c.ours || []).length > 0 : sKey(c.status) === k);
+  const VB = { "지지": "v-ok", "부분 지지": "v-part", "반박": "v-bad", "원문에 없음": "v-none" };
   function renderEvidence(A) {
     const f = $("#filters"), list = $("#claims"); f.textContent = "";
     let cur = "ALL";
     const draw = () => {
       list.textContent = "";
-      A.claims.filter((c) => cur === "ALL" || sKey(c.status) === cur).forEach((c) => {
+      A.claims.filter((c) => pass(c, cur)).forEach((c) => {
         const row = el("div", "claim"); row.append(el("span", "id", c.id));
         const t = el("div", "t"); t.append(el("div", null, c.topic));
         if (/^https?:\/\//.test(c.url)) { const a = el("a", null, c.source); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
         else if (/^10\./.test(c.url)) { const a = el("a", null, c.source); a.href = "https://doi.org/" + c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
         else t.append(el("div", "note", c.source));
+        (c.ours || []).forEach((o) => {
+          const dt = el("details", "ours"), sm = el("summary");
+          sm.append(el("span", "vb " + (VB[o.base] || "v-none"), "우리 원문 대조 · " + o.verdict), el("span", "src", o.title), el("span", "dt", o.date));
+          dt.append(sm, el("p", null, o.caveat || "단서 없음"));
+          t.append(dt);
+        });
         row.append(t, el("span", "pill s-" + sKey(c.status), c.status)); list.append(row);
       });
     };
     ST.forEach(([k, lab]) => {
-      const n = k === "ALL" ? A.claims.length : A.claims.filter((c) => sKey(c.status) === k).length;
+      const n = A.claims.filter((c) => pass(c, k)).length;
       const b = el("button", "flt"); b.type = "button"; b.setAttribute("aria-pressed", k === "ALL" ? "true" : "false");
       b.append(document.createTextNode(lab), el("i", null, String(n)));
       b.addEventListener("click", () => { cur = k; f.querySelectorAll(".flt").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw(); });
@@ -614,7 +630,8 @@ footer .wrap { display: grid; gap: 10px; }
       const d = el("div", "ritem");
       const h = el("div", "h"); const href = it.doi ? "https://doi.org/" + it.doi : it.url;
       if (href) { const a = el("a", null, it.title); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none"; h.append(a); } else h.append(document.createTextNode(it.title));
-      d.append(h, el("div", "m", [lab[it.status], it.venue, (it.claim || []).join(" ")].filter(Boolean).join(" · ")));
+      const vs = (it.claim || []).map((v) => it.ours && it.ours[v] ? v + " (우리 대조: " + it.ours[v] + ")" : v).join(" ");
+      d.append(h, el("div", "m", [lab[it.status], it.venue, vs].filter(Boolean).join(" · ")));
       rl.append(d);
     });
   }

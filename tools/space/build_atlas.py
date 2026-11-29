@@ -8,15 +8,19 @@
     실험 Tier 1–4 (03 §2 표) · 계산 게이트 K0–K5 (03 §3 표) · 기획 결정 D01–D10 (06 표) · 주장 V01–V30 (05 CSV).
   · 방열판 면적 (02 §2.2) 을 Stefan–Boltzmann 식으로 **다시 계산해** 기획이 적은 네 숫자와 대조한다 (reproduced).
   · 우주 읽기 목록 (litdb/_curation/space_reading_list.json) 의 상태를 digest 파일 유무로 계산한다.
+  · 우리 원문 대조 판정 (목록 항목의 our_check) 을 주장 V 번호 쪽에 붙인다 (claims[].ours) — 기획 판정 (status) 과
+    **다른 칸**이다. 판정 어휘 · V 번호 · 항목 claim 목록 · digest 유무가 안 맞으면 만들지 않는다.
   · 가지 (dft · dem · bms · 전기화학 · lit-reader) 의 역할은 허브 문서 §4 표에서, 커밋은 git 에서 (손으로 안 적는다).
 
 사용
   python3 tools/space/build_atlas.py                 # → space/data/atlas.json
   python3 tools/space/build_atlas.py --check         # 지금 파일이 다시 만든 것과 같은가 (generated 시각은 빼고)
-  python3 tools/space/build_atlas.py --selftest      # 양성 + 음성 (바뀐 원문 거부 · 재현 실패 표시 · 없는 절 거부 · 없는 digest)
+  python3 tools/space/build_atlas.py --selftest      # 양성 + 음성 (바뀐 원문 거부 · 재현 실패 표시 · 없는 절 거부 · 없는 digest ·
+                                                    #   우리 판정의 V 번호 · 어휘 · claim 목록 · digest 유무)
 
 ⛔ 이 도구가 못 하는 것
   · 기획의 주장 · 수치가 맞는지 판정하지 않는다 — 방열판 식 하나만 다시 계산한다 (나머지는 기획 수치 그대로 · 화면도 그렇게 적는다).
+    우리 판정 (ours) 은 목록에 사람이 · 에이전트 보고로 적은 것을 옮길 뿐이다 — 판정 문장이 맞는지는 이 도구가 못 본다.
   · 가지 내용은 로컬 git 에 그 가지가 받아져 있을 때만 읽는다. 없으면 ls-remote 로 커밋만 (fetched=false) — 내용을 지어내지 않는다.
   · 표 꼴이 바뀌면 (머리 행 · 굵은 ID 칸) 읽지 못하고 멈춘다 — 조용히 빈 목록을 쓰지 않는다.
   · 우리 계산값 (db/properties) 은 싣지 않는다 — 이 사이트는 기획 · 문헌 · 가지 지도까지만이다.
@@ -54,6 +58,10 @@ BRANCHES = [  # (key, branch) — 역할 문장은 허브 문서 §4 표에서 �
 
 class AtlasError(RuntimeError):
     pass
+
+
+# 우리 원문 대조 판정 어휘 (litdb-curator 절차 3c 와 같은 넷) · 괄호 단서 하나는 붙여도 된다 — 예 '지지 (조건)'
+VERDICT_RE = re.compile(r"^(지지|부분 지지|반박|원문에 없음)(?: \(([^()]+)\))?$")
 
 
 def _clean(s: str) -> str:
@@ -178,9 +186,43 @@ def reading(path: Path, papers: Path) -> dict:
         st = ("in" if (papers / f"{slug}.md").exists() else "missing") if slug else \
             {"archive": "archive", "doc_url": "doc"}.get(it.get("source"), "feed")
         counts[st] += 1
+        oc = it.get("our_check") or {}
+        if not isinstance(oc, dict):
+            raise AtlasError(f"{it.get('key')}: our_check 는 사전이어야 한다")
         items.append({k: it.get(k) for k in ("key", "kind", "title", "venue", "doi", "url", "topic",
-                                              "scenario", "hyp", "claim", "why")} | {"status": st})
+                                              "scenario", "hyp", "claim", "why")}
+                     | {"status": st, "ours": {vid: (v or {}).get("verdict") for vid, v in oc.items()},
+                        "_our_check": oc})
     return {"items": items, "counts": counts, "topics": d.get("topics", [])}
+
+
+def attach_ours(claims: list, rd: dict) -> int:
+    """목록의 our_check 를 주장 쪽 (claims[].ours) 에 붙인다 — 맞지 않으면 멈춘다 (조용히 버리지 않는다)."""
+    by = {c["id"]: c for c in claims}
+    for c in claims:
+        c["ours"] = []
+    n = 0
+    for it in rd["items"]:
+        oc = it.pop("_our_check", {}) or {}
+        for vid, v in oc.items():
+            v = v or {}
+            if vid not in by:
+                raise AtlasError(f"{it['key']}: 우리 판정의 {vid} 는 기획 등록부에 없다")
+            if vid not in (it.get("claim") or []):
+                raise AtlasError(f"{it['key']}: 우리 판정의 {vid} 가 이 항목의 claim 목록에 없다 ({it.get('claim')})")
+            m = VERDICT_RE.match(str(v.get("verdict", "")))
+            if not m:
+                raise AtlasError(f"{it['key']} {vid}: 판정 어휘가 아니다 — {v.get('verdict')!r} "
+                                 "(지지 · 부분 지지 · 반박 · 원문에 없음 + 괄호 단서 하나)")
+            if it["status"] != "in":
+                raise AtlasError(f"{it['key']} {vid}: digest 가 없는데 우리 판정이 있다 (상태 {it['status']})")
+            if not v.get("date") or not v.get("where"):
+                raise AtlasError(f"{it['key']} {vid}: 우리 판정에 date · where 가 없다")
+            by[vid]["ours"].append({"key": it["key"], "title": it["title"], "verdict": v["verdict"],
+                                    "base": m.group(1), "date": v["date"], "where": v["where"],
+                                    "caveat": v.get("caveat") or ""})
+            n += 1
+    return n
 
 
 def hub_roles(hub: Path) -> dict:
@@ -224,11 +266,13 @@ def build(pack=PACK, hub=HUB, reading_path=READING, papers=PAPERS, use_git=True,
     prov = verify_pack(pack)
     data = parse_pack(pack)
     data["reading"] = reading(reading_path, papers)
+    n_ours = attach_ours(data["claims"], data["reading"])
     data["branches"] = branches(hub_roles(hub), use_git=use_git)
     data["meta"] = {"generated": today or date.today().isoformat(), "tool": "tools/space/build_atlas.py",
                     "repo_head": (_git("rev-parse", "--short=12", "HEAD") or None) if use_git else None,
                     "pack": prov, "counts": {"scenarios": len(data["scenarios"]), "hypotheses": len(data["hypotheses"]),
                                              "claims": len(data["claims"]), "reading": len(data["reading"]["items"]),
+                                             "ours": n_ours,
                                              "compute_gates": len(data["compute_gates"]), "decisions": len(data["decisions"])}}
     return data
 
@@ -246,6 +290,10 @@ def _strip_volatile(d: dict) -> dict:
         b.pop("fetched", None)
         b.pop("readme_title", None)
     return d
+
+
+def doc_full(path: Path) -> list:
+    return json.loads(path.read_text(encoding="utf-8"))["items"]
 
 
 def selftest() -> int:
@@ -273,6 +321,10 @@ def selftest() -> int:
     check("가지 다섯 · 역할 문장", len(d["branches"]) == 5 and all(b.get("role") for b in d["branches"]))
     check("읽기 목록 39 · 합 일치", len(d["reading"]["items"]) == 39 and sum(d["reading"]["counts"].values()) == 39)
     check("NaN 없이 직렬화", bool(dump(d)))
+    ours = {c["id"]: [o["base"] for o in c["ours"]] for c in d["claims"] if c["ours"]}
+    check("우리 판정이 주장 쪽에 붙는다 (개수 = meta)", sum(map(len, ours.values())) == d["meta"]["counts"]["ours"] >= 1)
+    check("우리 판정은 기획 status 를 바꾸지 않는다", all(c["status"] for c in d["claims"]) and
+          all("_our_check" not in it for it in d["reading"]["items"]))
     with tempfile.TemporaryDirectory() as td:
         tp = Path(td) / "pack"
         shutil.copytree(PACK, tp)
@@ -300,6 +352,26 @@ def selftest() -> int:
         doc["items"] = [dict(doc["items"][0], slug="no_such_digest_2026")]
         rl.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
         check("없는 digest 는 missing", reading(rl, PAPERS)["counts"]["missing"] == 1)
+        # 음성 ⑥–⑨ 우리 판정이 어긋나면 멈춘다 (조용히 버리지 않는다)
+        base = next(it for it in doc_full(READING) if it.get("slug") and it.get("claim"))
+        vid0 = base["claim"][0]
+        good = {vid0: {"verdict": "지지", "date": "2026-11-29", "where": "x"}}
+        cases = [("등록부에 없는 V 번호", {"V99": good[vid0]}, base.get("slug"), "등록부에 없다"),
+                 ("항목 claim 목록 밖", {("V30" if vid0 != "V30" else "V29"): good[vid0]}, base.get("slug"), "claim 목록에 없다"),
+                 ("판정 어휘 밖", {vid0: dict(good[vid0], verdict="대체로 맞음")}, base.get("slug"), "판정 어휘가 아니다"),
+                 ("digest 없는데 판정", good, "no_such_digest_2026", "digest 가 없는데"),
+                 ("date · where 없음", {vid0: {"verdict": "지지"}}, base.get("slug"), "date · where 가 없다")]
+        for name, oc, slug, msg in cases:
+            doc2 = json.loads(READING.read_text(encoding="utf-8"))
+            doc2["items"] = [dict(base, slug=slug, our_check=oc)]
+            rl.write_text(json.dumps(doc2, ensure_ascii=False), encoding="utf-8")
+            try:
+                attach_ours(parse_pack(PACK)["claims"], reading(rl, PAPERS))
+                check(f"우리 판정 음성 — {name}", False)
+            except AtlasError as e:
+                check(f"우리 판정 음성 — {name}", msg in str(e))
+            except Exception as e:  # 다른 예외로 죽어도 '잡았다' 가 아니다 — 검사 문구로만 통과
+                check(f"우리 판정 음성 — {name} (다른 예외 {type(e).__name__})", False)
         # 음성 ⑤ 허브 §4 행이 모자라면 멈춘다
         hb = Path(td) / "hub.md"
         hb.write_text(HUB.read_text(encoding="utf-8").replace("| bms (", "| bmsX ("), encoding="utf-8")

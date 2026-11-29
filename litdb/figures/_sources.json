@@ -91,7 +91,7 @@
   ]
  },
  "arcas2025_suncatcher": {
-  "figures": 4,
+  "figures": 5,
   "generated": "2026-11-29",
   "pdfs": [
    "arxiv_2511.19468_suncatcher.pdf"
@@ -228,6 +228,13 @@
    "7ef00d7c-11._Highly_strained_mixtures_of_bidimensional_soft_and_rigid_grains_an_experimental_approach_from_the_local_scale.pdf"
   ]
  },
+ "barsa2026_starlink_batteries_abw": {
+  "figures": 14,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "starlink_batteries_abw_2025.pdf"
+  ]
+ },
  "baseden2014_dft_by_hand_helium_atom": {
   "figures": 3,
   "generated": "2026-11-23",
@@ -356,6 +363,13 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/21. Discrete element simulations with Liggghts.pdf"
+  ]
+ },
+ "bowens2017_iss_liion_startup_cycling": {
+  "figures": 23,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "iss_liion_startup_cycling.pdf"
   ]
  },
  "brodu2015_multiple_contact_dem_dense_granular": {
@@ -697,6 +711,13 @@
   "generated": "2026-11-12",
   "pdfs": [
    "58d437e1-39._An_implicit_particle-in-cell_method_for_granular_materials.pdf"
+  ]
+ },
+ "dalton2021_iss_liion": {
+  "figures": 22,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "dalton_2021_ieee_iss_liion.pdf"
   ]
  },
  "damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0": {
@@ -4217,7 +4238,7 @@
   ]
  },
  "turyshev2026b_orbital_ai_dc_eclipse_battery": {
-  "figures": 25,
+  "figures": 27,
   "generated": "2026-11-29",
   "pdfs": [
    "arxiv_2608.27499_turyshev_ops.pdf"
