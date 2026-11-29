@@ -17,6 +17,9 @@ python3 space/serve.py --selftest         # 서버 시험 (폴더 밖 경로 거
 python3 tools/space/build_atlas.py --check   # 지금 데이터가 원문과 맞나
 ```
 
+- **사용자 PC (WSL) 는 `space` 한 단어** — 정본 `tools/claude/dev_aliases.sh` (`dft` 와 같은 꼴): 브랜치 `SPACE_BRANCH` (없으면 `DFT_BRANCH`) 를 받아 `space/` 만 `~/.space-site` 로 꺼내고 127.0.0.1:5300 에 띄운 뒤 브라우저를 연다 · 작업 트리는 안 건드린다 (`FETCH_HEAD` 도 안 쓴다 — `dftpull` 과 안 엉킨다) · 끄기 `spacestop`.
+  대피 기간 (사이트가 대피 브랜치에만 있을 때) 은 `export SPACE_BRANCH=<대피 브랜치>` · 2026-11-29 대피 동안은 `.bashrc` 의 '대피 다리' 블록이 대신한다 (복귀 카드 `kb/projects/handoff_2026_11_25_evacuation.md` §7).
+- 'A 와 B — 무엇을 얻고 무엇을 잃나' 는 첫 화면이 아니라 A · B 의 '자세히 보기' 로 여는 페이지다 (주소 끝 `#ab` 로 바로 열린다 · 사용자 11-29).
 - 공유 페이지 (claude.ai · 비공개로 시작 · 공유는 페이지의 Share 메뉴): https://claude.ai/artifact/Fw1PvpghUbKY19uhiJfmYR
 - 같은 망에 열 때만 `--host 0.0.0.0` — 바깥에 공개할지는 사용자가 정한다 (인증 · HTTPS 없음).
 

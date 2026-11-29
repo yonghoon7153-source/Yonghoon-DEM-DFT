@@ -106,6 +106,11 @@ evidenceScope: multi-source-primary
 - 복귀 카드에 원격 상태 (11b · B 자리 DFT · 마지막 실측 시각) 와 이 세션에서 바뀐 원장 목록을 적는다.
 - 로컬 웹앱 안내: 로컬 127.0.0.1:5001 은 로컬 체크아웃을 읽는다 — 대피 중 로컬을 대피 브랜치로 옮겼으면
   git switch claude/friendly-meitner-lldvar && git pull --ff-only · friendly 에 있었으면 git pull --ff-only.
+- 우주 사이트 명령 space (11-29): 사용자 WSL ~/.bashrc 에 '대피 다리' 블록 (# >>> space: … # <<< space <<<) — 기본 브랜치가
+  claude/evac-2026-11-25 다. 복귀 머지로 friendly 의 tools/claude/dev_aliases.sh 에 space 가 생기면 다리는 스스로 물러난다
+  (declare -F space 가드). 사용자 안내 한 줄 (dftpull 로 friendly 를 받은 뒤):
+    sed -i '/^# >>> space:/,/^# <<< space <<</d' ~/.bashrc
+  확인 = space 가 'claude/friendly-meitner-lldvar @ …' 를 찍는다. 다음 대피 때는 export SPACE_BRANCH=<대피 브랜치> 한 줄. 자세히 §7.
 ```
 
 ## 1. b2o3 B 자리 DFT — 단일점 다시 (11-28/29 예약 · 트랙 우리 DFT 기준선 · 1저자 = 사용자)
@@ -169,4 +174,22 @@ evidenceScope: multi-source-primary
 - [ ] 생성 파일 다시 만들기 (kb_wiki index · reviews --write) · lint 0 errors · validate_canonical ✅ · convention_check 0 · build_index --check 0 · 공유 보고서 시험
 - [ ] 원격 마지막 실측 (gabia 11b · V100 B 자리 DFT · 시각) · 이 세션에서 바뀐 원장 목록 (카드 · runlog · decisions · open_items · litdb · 공유 보고서)
 - [ ] CLAUDE.md 를 고쳤으면 그 줄을 복귀 카드에 적는다
-- [ ] 로컬 웹앱 안내 (■6 마지막 줄)
+- [ ] 로컬 웹앱 안내 (■6 마지막에서 둘째 줄)
+- [ ] 우주 사이트 명령: 다리 블록 지우는 한 줄 안내 (■6 마지막 줄 · §7) · friendly 에서 `bash tools/claude/dev_aliases.sh --selftest` ⑩–⑰ 초록
+
+## 7. 우주배터리 사이트 · `space` 명령 (11-29 · 복귀 때 같이 옮길 것 · 트랙 우주배터리 · 1저자 = 사용자)
+
+**지금 (대피 기간)**
+- 사이트 = `space/` (index.html · data/atlas.json · serve.py · README) — 이 대피 브랜치에만 있다. 공유 페이지 https://claude.ai/artifact/Fw1PvpghUbKY19uhiJfmYR (13 판 · 'A 와 B' 페이지는 주소 끝 `#ab` · 첫 화면에서는 뺐다 — 사용자 11-29).
+- 사용자 WSL: `~/.bashrc` 끝에 **대피 다리 v2** 블록 (`# >>> space: 대피 다리 …` ~ `# <<< space <<<`) — `space` · `spacestop`. 기본 브랜치 `claude/evac-2026-11-25` · 받은 사이트는 `~/.space-site` · 127.0.0.1:5300 · 백그라운드 (로그 `${TMPDIR:-/tmp}/space_site.log`) · 백업 `~/.bashrc.bak_space` (v1) · `~/.bashrc.bak_space2` (v2).
+  · v1 (같은 날 처음 드린 판) 은 `FETCH_HEAD` 를 썼다 — `dftpull` 은 `fetch → reset --hard FETCH_HEAD` 라, 두 창에서 `dft` 와 `space` 가 겹치면 사용자 체크아웃이 대피 브랜치로 reset 될 수 있었다 (사고 전에 잡음). v2 는 `--no-write-fetch-head` + 원격 추적 ref 로 받는다.
+  · 다리 본문은 `tools/claude/dev_aliases.sh` 의 space 부분에서 주석만 빼고 뽑았다 — 다른 것은 기본값 둘 (저장소 경로 `${DFT_REPO:-~/Yonghoon-DEM-DFT}` · 브랜치).
+- 정본 = `tools/claude/dev_aliases.sh` 의 `space` · `spacestop` (`dft` 와 같은 꼴 · 작업 트리를 안 건드리고 `space/` 만 `git archive` 로 꺼낸다 · selftest ⑩–⑰ · 변이 5 개 모두 빨강) — friendly 에는 복귀 머지로 들어간다.
+
+**복귀 때**
+1. 사용자 로컬이 friendly 를 받으면 (`dftpull` — dev_aliases.sh 가 바뀌면 스스로 다시 읽는다) dev_aliases 의 `space` 가 생긴다 · 기본 브랜치 = `DFT_BRANCH` (friendly).
+2. 다리는 스스로 물러난다 (`declare -F space` — 이미 있으면 정의 안 함 · `.bashrc` 순서가 반대여도 dev_aliases 가 나중에 덮는다). 그래도 헷갈리지 않게 지운다: `sed -i '/^# >>> space:/,/^# <<< space <<</d' ~/.bashrc`
+3. 확인: `space` 가 `· space: claude/friendly-meitner-lldvar @ …` 를 찍는다 (대피 브랜치 이름이 나오면 다리가 아직 이긴 것).
+4. 다음 대피 때: `.bashrc` 에 `export SPACE_BRANCH=<대피 브랜치>` 한 줄 (복귀 때 그 줄을 지운다) — 다리는 더 필요 없다.
+
+**우주 트랙의 나머지** — `kb/open_items.md` ⏭ 🚀 줄 (11-29 밤 (5)–(7)) · 허브 `kb/projects/space_battery_track_2026_11_29.md` · 사이트 설명 `space/README.md`.

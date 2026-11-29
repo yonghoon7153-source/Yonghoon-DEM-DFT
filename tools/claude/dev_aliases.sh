@@ -233,6 +233,64 @@ dftwebbg() {                 # 백그라운드로 띄우고 살아있는지 확�
 }
 dftwebstop() { pkill -f "webapp/app.py" && echo "✓ webapp 종료" || echo "· 떠 있지 않다"; }
 
+# ── 우주배터리 사이트 (트랙 우주배터리 · `space/` · 2026-11-29) ─────────────────────
+# ⭐ dft 와 같은 꼴 — 받고 + 띄우고 + 주소. 다만 **작업 트리 (DFT_REPO) 를 안 건드린다**:
+#   브랜치 하나를 받아 `space/` 폴더만 $SPACE_SITE 로 꺼낸다 (git archive · 파일 6 개 · 300 KB).
+#   ① 사이트가 friendly 가 아닌 브랜치에만 있을 때 (대피 기간) 는 SPACE_BRANCH 하나만 바꾼다
+#      (없으면 DFT_BRANCH). ② 화면 메모 (dftsave 대상) 가 있어도 막히지 않는다 — reset 을 안 한다.
+# ⛔⛔ FETCH_HEAD 를 안 쓴다 (--no-write-fetch-head · 원격 추적 ref 로 받는다). dftpull 은
+#   `fetch → reset --hard FETCH_HEAD` 라, 두 창에서 dft 와 space 가 겹치면 FETCH_HEAD 가 space 쪽
+#   브랜치로 바뀌어 **체크아웃이 그 브랜치로 reset 된다** (2026-11-29 설계 때 잡음 · 사고 전 · selftest ⑪).
+# ⛔ 못 하는 것: atlas.json 을 다시 만들지 않는다 (repo 에서 tools/space/build_atlas.py) ·
+#   git 2.29 미만은 --no-write-fetch-head 가 없어 받기가 실패한다 (전에 받은 판으로 띄운다) ·
+#   브라우저는 WSL 의 explorer.exe 가 있을 때만 연다 · 서버는 인증 · HTTPS 가 없다 (127.0.0.1 만).
+SPACE_PORT="${SPACE_PORT:-5300}"
+SPACE_SITE="${SPACE_SITE:-$HOME/.space-site}"
+export SPACE_PORT SPACE_SITE
+
+_space_http() {              # $1 = url → 본문을 stdout 으로 · 실패 rc 1 · 프록시 무시 · 3 초 상한
+  python3 -c "import sys, urllib.request as u
+try: sys.stdout.buffer.write(u.build_opener(u.ProxyHandler({})).open(sys.argv[1], timeout=3).read())
+except Exception: sys.exit(1)" "$1" 2>/dev/null
+}
+_space_open() {              # WSL 이면 윈도 브라우저로 연다 (SPACE_NO_BROWSER=1 이면 안 연다 — selftest)
+  [ -z "${SPACE_NO_BROWSER:-}" ] && command -v explorer.exe >/dev/null && explorer.exe "$1" >/dev/null 2>&1
+  return 0
+}
+space() {                    # ★ 우주배터리 사이트 받고 + 띄우고 + 주소
+  local B="${SPACE_BRANCH:-$DFT_BRANCH}" D="$SPACE_SITE" P="$SPACE_PORT" C T log i
+  local U="http://127.0.0.1:$P" ref="refs/remotes/origin/$B"
+  if GIT_TERMINAL_PROMPT=0 git -C "$DFT_REPO" fetch -q --no-write-fetch-head origin "+refs/heads/$B:$ref" \
+     && C=$(git -C "$DFT_REPO" rev-parse -q --verify "$ref^{commit}"); then
+    T=$(mktemp -d)
+    if git -C "$DFT_REPO" archive "$C" space 2>/dev/null | tar -x -C "$T" 2>/dev/null && [ -f "$T/space/serve.py" ]; then
+      rm -rf "$D" && mv "$T" "$D" && echo "· space: $B @ ${C:0:9} 받음"
+    else
+      rm -rf "$T"; echo "· space: $B 에 space/ 가 없다 (또는 꺼내기 실패) — 전에 받은 판으로"
+    fi
+  else
+    echo "· space: 받기 실패 ($B — 망 · 브랜치 이름) — 전에 받은 판으로"
+  fi
+  [ -f "$D/space/serve.py" ] || { echo "⛔ $D 에 사이트가 없다 — 받기가 한 번은 돼야 한다"; return 1; }
+  if _space_http "$U/" >/dev/null; then
+    # 떠 있는 서버가 이 판을 내주나 — 옛 폴더 (예: ~/litdb-api/space) 에서 띄운 서버면 atlas 가 다르다
+    if _space_http "$U/data/atlas.json" | cmp -s - "$D/space/data/atlas.json"; then
+      echo "✅ 이미 떠 있다 → $U"; _space_open "$U"; return 0
+    fi
+    echo "⛔ ${P} 번에 다른 판 서버가 떠 있다 — 그 창에서 Ctrl-C (또는 pkill -f space/serve.py) 뒤 space"
+    return 1
+  fi
+  log="${TMPDIR:-/tmp}/space_site.log"
+  nohup python3 "$D/space/serve.py" --port "$P" > "$log" 2>&1 &
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    sleep 1
+    _space_http "$U/" >/dev/null && { echo "✅ $U   (끄기: spacestop · 로그: $log)"; _space_open "$U"; return 0; }
+  done
+  echo "⛔ ${P} 포트가 10초 안에 안 열렸다 — 로그 꼬리:"; tail -15 "$log" 2>/dev/null; return 1
+}
+# 이름이 아니라 **이 사이트 폴더 경로**로 잡는다 — 다른 serve.py · 남의 python 을 안 건드린다
+spacestop() { pkill -f "$SPACE_SITE/space/serve.py" && echo "✓ space 종료" || echo "· 떠 있지 않다"; }
+
 dfttest() { "$(_dft_py)" -m pytest "$DFT_REPO/webapp/tests" -q; }
 dftlint() { python3 "$DFT_REPO/tools/kb_wiki.py" lint; python3 "$DFT_REPO/tools/convention_check.py" | tail -2; }
 
@@ -255,6 +313,9 @@ dfthelp() {
   dftweb      webapp 앞단 실행        dftwebbg  백그라운드 + 건강검진
   dftwebstop  webapp 종료             dfttest   webapp 테스트
   dftlint     kb lint + 물리규약 검사
+  space       ★ 우주배터리 사이트 받고 + 띄우고 + 주소 (127.0.0.1:5300 · 작업 트리는 안 건드린다)
+              브랜치 = SPACE_BRANCH (없으면 DFT_BRANCH) — 대피 기간엔 export SPACE_BRANCH=<대피 브랜치>
+  spacestop   우주배터리 사이트 종료
   gabia/kgy   ssh 접속                gabiast/kgyst  서버 현황 한 화면
   gabiajobs/kgyjobs   + 작업별 진행률
 EOT
@@ -318,6 +379,67 @@ if [ "${1:-}" = "--selftest" ]; then
   grep -q 'git push -q -u origin "\$DFT_BRANCH"' "${BASH_SOURCE[0]}" \
     && say "✓" "⑨ dftsave 가 push 까지 한다 (커밋만 두면 reset --hard 가 지운다)" \
     || say "✗" "⑨ dftsave 가 push 를 안 한다 — 커밋이 dftpull 에 날아간다"
+
+  # ⑩–⑰ space — 가짜 origin (bare) + 클론 · 빈 포트 · 망 없이 · 브라우저 안 연다 (2026-11-29)
+  case "$(declare -f space 2>/dev/null)" in
+    *--no-write-fetch-head*) say "✓" "⑩ space 가 FETCH_HEAD 를 안 쓰게 선언돼 있다";;
+    *) say "✗" "⑩ space 가 FETCH_HEAD 를 쓴다 — dft 와 겹치면 체크아웃이 딴 브랜치로 reset 된다";; esac
+  S=$(mktemp -d)
+  _sp_port() { python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'; }
+  _sp() { DFT_REPO="$S/clone" SPACE_SITE="${3:-$S/site}" SPACE_PORT="$1" SPACE_BRANCH="$2" SPACE_NO_BROWSER=1 TMPDIR="$S" space 2>&1; }
+  _sp_commit() { git -C "$1" add -A && git -C "$1" -c user.email=t@t -c user.name=t commit -qm "$2"; }
+  if [ -f "$DFT_REPO/space/serve.py" ] && ( set -e
+      git init -q --bare "$S/o.git"
+      git init -q "$S/a"; mkdir -p "$S/a/space/data"; cp "$DFT_REPO/space/serve.py" "$S/a/space/"
+      echo '<title>t</title><p>v1</p>' > "$S/a/space/index.html"; printf '{"v":1}' > "$S/a/space/data/atlas.json"
+      _sp_commit "$S/a" v1; git -C "$S/a" push -q "$S/o.git" HEAD:refs/heads/site
+      git init -q "$S/b"; echo x > "$S/b/x.txt"; _sp_commit "$S/b" nosite; git -C "$S/b" push -q "$S/o.git" HEAD:refs/heads/nosite
+      git clone -q "$S/o.git" "$S/clone" ) >/dev/null 2>&1; then
+    P1=$(_sp_port); echo sentinel > "$S/clone/.git/FETCH_HEAD"
+    o=$(_sp "$P1" site); r=$?
+    [ "$r" = 0 ] && [ "$(_space_http "http://127.0.0.1:$P1/data/atlas.json")" = '{"v":1}' ] \
+      && say "✓" "⑪ 받고 + 띄운다 (가짜 origin 의 v1 이 보인다)" || say "✗" "⑪ 받기 · 띄우기 실패: $o"
+    [ "$(cat "$S/clone/.git/FETCH_HEAD")" = sentinel ] \
+      && say "✓" "⑪' FETCH_HEAD 그대로 — dftpull 이 reset 하는 ref 를 안 건드린다" \
+      || say "✗" "⑪' FETCH_HEAD 를 덮었다 — dft 와 겹치면 체크아웃이 딴 브랜치로 reset 된다"
+    printf '{"v":2}' > "$S/a/space/data/atlas.json"; _sp_commit "$S/a" v2 >/dev/null 2>&1
+    git -C "$S/a" push -q "$S/o.git" HEAD:refs/heads/site >/dev/null 2>&1
+    o=$(_sp "$P1" site); r=$?
+    case "$o" in *"이미 떠 있다"*) [ "$r" = 0 ] && [ "$(_space_http "http://127.0.0.1:$P1/data/atlas.json")" = '{"v":2}' ] \
+        && say "✓" "⑫ 떠 있는 동안 새 판 (v2) 을 받으면 그 서버가 바로 새 판을 내준다" || say "✗" "⑫ 새 판이 안 보인다: $o";;
+      *) say "✗" "⑫ 떠 있는 서버를 못 알아봤다: $o";; esac
+    # [음성] 없는 브랜치 · space/ 가 없는 브랜치 — 전에 받은 판을 지우면 안 된다
+    o=$(_sp "$P1" no-such-branch); r=$?
+    case "$o" in *"받기 실패"*) [ "$r" = 0 ] && [ -f "$S/site/space/serve.py" ] \
+        && say "✓" "⑬ 없는 브랜치 → 받기 실패를 말하고 전에 받은 판으로" || say "✗" "⑬ 받기 실패 뒤 전에 받은 판으로 안 띄웠다 (rc 1 이거나 폴더가 없다)";;
+      *) say "✗" "⑬ 없는 브랜치를 조용히 넘겼다: $o";; esac
+    o=$(_sp "$P1" nosite); r=$?
+    case "$o" in *"space/ 가 없다"*) [ "$(_space_http "http://127.0.0.1:$P1/data/atlas.json")" = '{"v":2}' ] \
+        && say "✓" "⑭ space/ 없는 브랜치 → 말하고 전에 받은 판 (v2) 그대로" || say "✗" "⑭ 사이트 폴더를 비웠다";;
+      *) say "✗" "⑭ space/ 없는 브랜치를 못 알아봤다: $o";; esac
+    # [음성] 같은 포트에 다른 판 서버 (옛 폴더에서 띄운 것) — 그 판을 보여주면 안 된다
+    mkdir -p "$S/other/space/data"; cp "$S/a/space/serve.py" "$S/a/space/index.html" "$S/other/space/"
+    printf '{"old":1}' > "$S/other/space/data/atlas.json"; P2=$(_sp_port)
+    nohup python3 "$S/other/space/serve.py" --port "$P2" >/dev/null 2>&1 & OP=$!
+    for i in 1 2 3 4 5; do _space_http "http://127.0.0.1:$P2/" >/dev/null && break; sleep 1; done
+    o=$(_sp "$P2" site); r=$?
+    case "$o" in *"다른 판"*) [ "$r" = 1 ] && say "✓" "⑮ 같은 포트의 옛 판 서버를 알아보고 멈춘다 (rc 1)" || say "✗" "⑮ rc 가 1 이 아니다";;
+      *) say "✗" "⑮ 옛 판 서버를 새 판인 척 넘겼다: $o";; esac
+    # [음성] 받은 판도 없고 받기도 실패 → 띄우지 않는다
+    o=$(_sp "$(_sp_port)" no-such-branch "$S/empty"); r=$?
+    case "$o" in *"사이트가 없다"*) [ "$r" = 1 ] && say "✓" "⑯ 받은 판이 없고 받기도 실패 → 멈춘다 (rc 1)" || say "✗" "⑯ rc 가 1 이 아니다";;
+      *) say "✗" "⑯ 빈 폴더로 띄우려 했다: $o";; esac
+    # [음성] spacestop 은 이 사이트 폴더의 서버만 끈다 — 옛 판 서버 (다른 폴더) 는 그대로
+    SPACE_SITE="$S/site" spacestop >/dev/null 2>&1; sleep 1
+    if ! _space_http "http://127.0.0.1:$P1/" >/dev/null && kill -0 "$OP" 2>/dev/null; then
+      say "✓" "⑰ spacestop 이 이 폴더의 서버만 껐다 (다른 serve.py 는 그대로)"
+    else say "✗" "⑰ spacestop 이 엉뚱한 서버를 껐거나 못 껐다"; fi
+    kill "$OP" 2>/dev/null
+  else
+    say "✗" "⑪ 시험 준비 실패 (space/serve.py 없음 또는 git) — space 를 못 쟀다"
+  fi
+  for x in $(pgrep -f "$S/" 2>/dev/null); do kill "$x" 2>/dev/null; done
+  rm -rf "$S"
   rm -rf "$T"
   [ "$ok" = 1 ] && { echo "  ✅ selftest 통과"; exit 0; } || { echo "  ⛔ selftest 실패"; exit 1; }
 fi
