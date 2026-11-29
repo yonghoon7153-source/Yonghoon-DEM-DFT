@@ -234,7 +234,17 @@
    "url": "https://www.mdpi.com/2226-4310/12/6/514",
    "supports": "이번 실증 셀의 직접 권장 방전 하한은 -40°C이며, -50°C는 서론의 이전 유사 설계 연구와 구분되어야 함",
    "revision": "서론의 이전 연구 결과(-50°C)와 본 실증 셀 Table 1(-40~120°C)을 명확히 분리 표기",
-   "ours": []
+   "ours": [
+    {
+     "key": "nasa_smallsat_soa_2026",
+     "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
+     "verdict": "원문에 없음",
+     "base": "원문에 없음",
+     "date": "2026-11-29",
+     "where": "litdb/papers/yost2026_nasa_smallsat_soa_power.md § 우주 임무 관점 (c)",
+     "caveat": "−40 / −50 °C · +20~120 °C · Li₆PS₅X/NCM/흑연 · Maxell 은 0 회 ⇒ V01 의 −40 대 −50 판정은 Miyazawa 원문 몫 · 같은 펼침면 p.48 Table 3-6 의 −40 °C 는 슈퍼커패시터 값 (전고체 값으로 옮기지 않는다) · 인쇄 p.65 는 추진 장 §4.5 라 무관"
+    }
+   ]
   },
   {
    "id": "V02",
@@ -454,7 +464,17 @@
    "url": "https://standards.nasa.gov/standard/JSC/JSC-20793_D",
    "supports": "규격 코드 실존 및 ECSS-E-ST-20-08C(태양전지) vs 20C/HB-20-02A(배터리) 구분 확인",
    "revision": "규격 실존은 PARTIALLY VERIFIED; '임무별 tailoring 참고 기준'으로 격하",
-   "ours": []
+   "ours": [
+    {
+     "key": "nasa_smallsat_soa_2026",
+     "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
+     "verdict": "원문에 없음",
+     "base": "원문에 없음",
+     "date": "2026-11-29",
+     "where": "litdb/papers/yost2026_nasa_smallsat_soa_power.md § 우주 임무 관점 (c)",
+     "caveat": "GEVS 는 6장 (인쇄 p.172) CSLI 발사 진동 'approximately 10 Grms over a 2-minute period' 로만 나온다 (참고문헌 GSFC-STD-7000B p.194 · 배터리 규격 아님 · 부분) · 임무별 'tailoring' 방향은 지지 (p.7 · 11 · 28 · 41) · '14.1 = 자격 · 10 = 인수 등급' 은 에이전트 배경지식 (GEVS 원문 미대조)"
+    }
+   ]
   },
   {
    "id": "V19",
@@ -1310,8 +1330,8 @@
    {
     "key": "nasa_smallsat_soa_2026",
     "kind": "paper",
-    "title": "NASA 소형 위성 기술 현황 (SOA) 2026 — 전력 장",
-    "venue": "NASA (2026)",
+    "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
+    "venue": "NASA/TP−20260003140 (May 2026 · NASA Ames 외)",
     "doi": null,
     "url": null,
     "topic": "space-heritage",
@@ -1324,8 +1344,11 @@
      "V18"
     ],
     "why": "소형 위성 전력 · 배터리 현황 — 제목은 digest 에서 확인",
-    "status": "archive",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V01": "원문에 없음",
+     "V18": "원문에 없음"
+    }
    },
    {
     "key": "perseverance_ingenuity_battery",
@@ -1409,10 +1432,10 @@
    }
   ],
   "counts": {
-   "in": 9,
+   "in": 10,
    "missing": 0,
    "feed": 12,
-   "archive": 11,
+   "archive": 10,
    "doc": 7
   },
   "topics": [
@@ -1476,7 +1499,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "5585951d7e98",
+  "repo_head": "0838e5b3b8a0",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1487,7 +1510,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 5,
+   "ours": 7,
    "compute_gates": 5,
    "decisions": 10
   }

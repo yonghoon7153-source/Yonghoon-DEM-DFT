@@ -16,11 +16,11 @@
 > **저자 (표지 · PDF p.1 · p.4)**: **Bruce D. Yost** · Brian C. Kempa · Craig D. Burkhard (NASA Ames Research Center, Moffett Field, CA) · Luis Santos Soto · David E. Steinfeld (NASA Goddard Space Flight Center) · Samuel M. Pedrotty (NASA Johnson Space Center) · Gabriel F. Benavides (NASA Glenn Research Center) · Sasha V. Weston (MEI, subsidiary of Astrion, Moffett Field).
 > 기관 머리 (PDF p.9): NASA Ames Research Center, **Small Spacecraft Systems Virtual Institute** · Director **Bruce Yost** · Editor **Sasha Weston** · 기여 · 검토자 명단에 NASA Glenn (Gabriel Benavides · Jonathan Valenzuela Brok · Thomas Liu · Jeremiah McNatt · Brian Reed) 등.
 > ⚠ **전력 장 저자 = 원문에 없음.** 장 머리 (인쇄 i · ii · 28) 에 이름이 없고, 기여자 명단도 장을 나눠 적지 않는다. 기획 bib 의 "NASA (2026)" 는 이 판을 가리킨다고 본다 (기획은 쪽 번호만 적었다 — `## 우주 임무 관점` (b)).
-> 판 · 날짜: 표지 · 머리 **May 2026** · 변경 요약 (인쇄 p.i) 에서 Power 장은 "Entire chapter updated" · 참고문헌 접속일 대부분 2026-02-16. ⚠ **PDF 메타데이터 Title 은 "NASA Small Spacecraft Technology State of the Art 2025 report"** (CreationDate 2026-04-28 · ModDate 2026-08-03) — 표지가 정본이고 메타데이터는 옛 판 이름을 끌고 온 것으로 본다. 원본 sha256 `df7ecab62786f7d8e9dfa913505e1ff7c0dfa44549bc60c4192cb057be9bcbbd` (떼기 전 · 뒤 같음).
+> 판 · 날짜: 표지 · 머리 **May 2026** · 변경 요약 (앞붙이 p.i · PDF p.11) 에서 Power 장은 "Entire chapter updated" · 참고문헌 접속일 대부분 2026-02-16. ⚠ **PDF 메타데이터 Title 은 "NASA Small Spacecraft Technology State of the Art 2025 report"** (CreationDate 2026-04-28 · ModDate 2026-08-03) — 표지가 정본이고 메타데이터는 옛 판 이름을 끌고 온 것으로 본다. 원본 sha256 `df7ecab62786f7d8e9dfa913505e1ff7c0dfa44549bc60c4192cb057be9bcbbd` (떼기 전 · 뒤 같음).
 >
 > **쪽 표기 규칙 (이 digest 전체)**: **"p.N" = 인쇄 쪽 (꼬리말 번호)** · 원본 뷰어 쪽은 "PDF p.N" 으로 따로 쓴다. 전력 장 안에서 PDF p.N = 인쇄 p.(N − 17) (PDF p.45 = 인쇄 28 · 단 **인쇄 p.45 는 없다** — 꼬리말이 PDF p.61 의 44 에서 PDF p.62 의 46 으로 건너뛴다 · PDF p.62 이후는 인쇄 = PDF − 16). ⚠ **기획 등록부의 'NASA SOA 2026 p.65' 는 원본 PDF 뷰어 쪽이다 (= 인쇄 p.49 · 전고체 절)** — 인쇄 p.65 는 추진 장 §4.5 다 (`## 우주 임무 관점` (c)).
 >
-> **계보 · 이웃**: 매년 고쳐 내는 판 (첫 판 2013 · 서문 p.ii). litdb 안 이웃 — `turyshev2026b_orbital_ai_dc_eclipse_battery` 가 **옛 판 (SOA 2025 · NTRS 20250000142) 을 [8] 로 인용**한다 (그 digest §4). 그 자매 논문 [1] 의 e_b 150–265 Wh/kg 은 이 판 `Table 3-6` 의 Li-ion "150 – 265+" 와 같은 범위다 (2025 판은 안 봤다 — 같은 출처인지는 미확인).
+> **계보 · 이웃**: 매년 고쳐 내는 판 (첫 판 2013 · 서문 = 앞붙이 p.ii · PDF p.12). litdb 안 이웃 — `turyshev2026b_orbital_ai_dc_eclipse_battery` 가 **옛 판 (SOA 2025 · NTRS 20250000142) 을 [8] 로 인용**한다 (그 digest §4). 그 자매 논문 [1] 의 e_b 150–265 Wh/kg 은 이 판 `Table 3-6` 의 Li-ion "150 – 265+" 와 같은 범위다 (2025 판은 안 봤다 — 같은 출처인지는 미확인).
 > 🎤 talk 역링크: 해당 없음 (litdb/talks 인입 대기열에 없음) · Jeff Sakamoto 공저 아님.
 
 ---
@@ -31,7 +31,7 @@
 
 우주배터리 트랙이 이 장을 보는 이유는 셋이다.
 1. **소형 위성 배터리의 '현재' 를 한 표로 본다** → `## 3` 의 배터리 현황 종합표 (셀 화학 · 비에너지 · 작동 온도 · 사이클 · 우주 실적 · 황화물 / 전고체 언급) — 원문 표 넷 (`Table 3-3` · `Table 3-4` · `Table 3-5` · `Table 3-7`) 과 비교표 하나 (`Table 3-6`) 를 빠짐없이 옮겼다.
-2. **NASA 가 전고체전지를 어떻게 적었나** → '지평선 너머 (On the Horizon)' 절에만 있다. 우주 실적은 JAXA ISS 434 일 한 줄 · 제품 표는 지상 EV 셀 (Solid Power · QuantumScape) · **황화물이라는 낱말은 장 전체에 0 회** (§5.7).
+2. **NASA 가 전고체전지를 어떻게 적었나** → '지평선 너머 (On the Horizon)' 절에만 있다. 우주 실적은 JAXA ISS 434 일 한 줄 · 제품 표는 지상 EV 셀 (Solid Power · QuantumScape) · **황화물이라는 낱말은 장 전체에 0 회** (§5.8).
 3. **기획 주장 V01 · V18 의 원문 대조** → `## 우주 임무 관점` (c). 답 — **둘 다 '원문에 없음'** (V18 은 GEVS 한 줄만 다른 장에서 부분 지지).
 
 ⚠ **읽기 함정 다섯**
@@ -61,13 +61,13 @@ NASA 소형 우주선 기술 현황 2026 판의 전력 장은 **"소형 위성 �
 
 | 항목 | 내용 |
 |---|---|
-| 보고서 성격 | NASA STI 'Technical Publication' (보고서 유형 설명 PDF p.3) · 서문 (p.ii): 공개된 소형 우주선 시스템 정보를 해마다 갱신 · "should not be considered a comprehensive overview" · 업체 언급은 보증 아님 |
+| 보고서 성격 | NASA STI 'Technical Publication' (보고서 유형 설명 PDF p.3) · 서문 (앞붙이 p.ii · PDF p.12): 공개된 소형 우주선 시스템 정보를 해마다 갱신 · "should not be considered a comprehensive overview" · 업체 언급은 보증 아님 |
 | 전력 장의 자리 | 전체 목차 (PDF p.10): 3. Power → 인쇄 p.28 (다음 장 4. In-Space Propulsion → 60) |
-| 장 구성 (장 목차 p.i) | 3.1 Introduction (28) · 3.2 SOA – Power Generation (29) · 3.2.1 Solar Cells (30) · 3.2.2 Solar Panels & Arrays (31) · 3.3 On the Horizon – Power Generation (38) · 3.3.1 Multi-junction (38) · 3.3.2 URFC (40) · **3.4 SOA – Energy Storage (41) · 3.4.1 Secondary Li-ion Batteries (41) · 3.5 On the Horizon – Energy Storage (46) · 3.5.1 Nanomaterials (46) · 3.5.2 Supercapacitors (47) · 3.5.3 Solid-State Batteries (48) · 3.5.4 Energy Storage Systems (49)** · 3.6 SOA – PMAD (50) · 3.6.1 PMAD Selection (50) · 3.7 On the Horizon – PMAD (55) · 3.8 Summary (55) · References (55–59) |
+| 장 구성 (장 목차 = 장 p.i · PDF p.43) | 3.1 Introduction (28) · 3.2 SOA – Power Generation (29) · 3.2.1 Solar Cells (30) · 3.2.2 Solar Panels & Arrays (31) · 3.3 On the Horizon – Power Generation (38) · 3.3.1 Multi-junction (38) · 3.3.2 URFC (40) · **3.4 SOA – Energy Storage (41) · 3.4.1 Secondary Li-ion Batteries (41) · 3.5 On the Horizon – Energy Storage (46) · 3.5.1 Nanomaterials (46) · 3.5.2 Supercapacitors (47) · 3.5.3 Solid-State Batteries (48) · 3.5.4 Energy Storage Systems (49)** · 3.6 SOA – PMAD (50) · 3.6.1 PMAD Selection (50) · 3.7 On the Horizon – PMAD (55) · 3.8 Summary (55) · References (55–59) |
 | 그림 · 표 | 그림 7 (`Figure 3.1`–`3.6` · `3.9`) · 표 8 (`Table 3-1`–`3-8`) · 참고문헌 55 |
-| 용어집 (p.ii) | 40 항목 — ⚠ 그중 SABER (*"Solid-state Architecture Batteries for Enhanced Rechargeability and Safety"*) · PEASSS · OSCAR · TPV · TR (Thermoradiative) · RHUs · OPV · KSC · GRC · AFRL 은 **본문에 0 회** (옛 판의 남은 항목으로 본다 · §10-⑦) |
+| 용어집 (장 p.ii · PDF p.44) | 38 항목 — ⚠ 그중 12 개 — SABER (*"Solid-state Architecture Batteries for Enhanced Rechargeability and Safety"*) · PEASSS · OSCAR · TPV · TR (Thermoradiative) · RHUs · RPS · OPV · PET · KSC · GRC · AFRL — 는 **본문에 약어로 0 회** (옛 판의 남은 항목으로 본다 · §10-⑦) |
 | 자료 출처 | 회사 웹사이트 · 데이터시트 (표 3-2 · 3-8 머리말) · 보도자료 · 블로그 · 리뷰 논문 · NASA 배터리 워크숍 발표 · 389 임무 데이터셋 (Peretz et al. 2024) |
-| 성숙도 기준 | TRL — NPR 7123.1D Appendix E (서론 · PDF p.14) · 장 머리말: TRL 은 탑재체 · 임무 · 신뢰성 · 시연 환경에 따라 달라진다 (p.28–29) |
+| 성숙도 기준 | TRL — NPR 7123.1D Appendix E (1장 서론 인쇄 p.4 · PDF p.17) · 장 머리말: TRL 은 탑재체 · 임무 · 신뢰성 · 시연 환경에 따라 달라진다 (p.28–29) |
 | 연구 유형 | 조사 · 집계. **계산 0 · 실험 0 · 독자 검증 0** |
 
 ---
@@ -438,7 +438,7 @@ NASA 소형 우주선 기술 현황 2026 판의 전력 장은 **"소형 위성 �
 ④ 🟠 **선택 편향** — 중국 제조사를 의도적으로 뺐다 (p.42). 소형 위성 배터리의 실제 시장 분포를 대표하지 않을 수 있다.
 ⑤ 🟠 **'SOA' 와 '예상치' 가 섞였다** — `Table 3-7` 의 QuantumScape 'projected' · Solid Power 행은 측정 · 목표 구분 없음 · 출처 없음. 전고체 표에 **우주 실적 · 황화물 · 작동 온도 · 압력이 한 칸도 없다** — '전고체 현황' 이라기보다 EV 업계 목표치 목록이다.
 ⑥ 🟠 **JAXA 한 문장의 정보량** — '434 일 특성화' 외에 셀 화학 · 온도 · 결과 (용량 유지) 가 없다. 이 문장만으로는 "우주에서 검증됐다" 의 범위를 말할 수 없다 (434 일 수치도 Miyazawa 원문 대조 전 · inbox 에 없음).
-⑦ 🟡 **용어집 잔재** — SABER · PEASSS · OSCAR · TPV · TR · RHUs · OPV 등 10 항목이 본문에 0 회 (옛 판 내용을 지우고 용어집은 남긴 것으로 본다). 특히 SABER (용어집 풀이 *"Solid-state Architecture Batteries for Enhanced Rechargeability and Safety"*) 가 용어집에만 있다 — 고체전지 과제 서술이 이 판 본문에서 빠졌다는 정황 (기획 V05 'NASA SABERS' 를 이 판 본문으로 뒷받침할 수 없다 · 용어집 한 줄뿐).
+⑦ 🟡 **용어집 잔재** — 용어집 38 항목 중 SABER · PEASSS · OSCAR · TPV · TR · RHUs · RPS · OPV · PET · KSC · GRC · AFRL 12 개가 본문에 약어로 0 회 (옛 판 내용을 지우고 용어집은 남긴 것으로 본다). 특히 SABER (용어집 풀이 *"Solid-state Architecture Batteries for Enhanced Rechargeability and Safety"*) 가 용어집에만 있다 — 고체전지 과제 서술이 이 판 본문에서 빠졌다는 정황 (기획 V05 'NASA SABERS' 를 이 판 본문으로 뒷받침할 수 없다 · 용어집 한 줄뿐).
 ⑧ 🟡 **본문 ↔ 표 번호 어긋남** — "`Table 3-3` lists battery pack products, organized by specific energy" (실제는 `Table 3-5` · 이름 순) · 그림 번호 3.7 · 3.8 공백 · 인쇄 p.45 공백 · PDF 메타데이터 제목 '2025 report'.
 ⑨ 🟡 **약한 출처** — 450–500 Wh/kg '실용 한계' 는 블로그 (ref 22) · PMAD 전력 두 배는 시장조사 페이지 (ref 53) · Amprius 는 회사 발표 (ref 23).
 ⑩ 🟡 **`Figure 3.4` 의 '한계' 는 효율 ≈29 % 를 깐다** (§8-③) — 같은 장 `Figure 3.1` 의 경험 효율 8 % 와 어긋나는 가정이라 도달 거리가 약 2 배 낙관적이다 (우리 산수).

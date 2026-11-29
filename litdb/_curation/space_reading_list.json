@@ -874,12 +874,12 @@
    "key": "nasa_smallsat_soa_2026",
    "kind": "paper",
    "source": "archive",
-   "title": "NASA 소형 위성 기술 현황 (SOA) 2026 — 전력 장",
-   "title_known": false,
-   "venue": "NASA (2026)",
+   "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
+   "title_known": true,
+   "venue": "NASA/TP−20260003140 (May 2026 · NASA Ames 외)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "yost2026_nasa_smallsat_soa_power",
    "files": [
     "nasa_smallsat_soa_2026.pdf"
    ],
@@ -893,7 +893,23 @@
     "V18"
    ],
    "why": "소형 위성 전력 · 배터리 현황 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {
+    "V01": {
+     "verdict": "원문에 없음",
+     "date": "2026-11-29",
+     "where": "litdb/papers/yost2026_nasa_smallsat_soa_power.md § 우주 임무 관점 (c)",
+     "basis": "등록부의 'p.65' 는 PDF 뷰어 쪽 (= 인쇄 p.49) — 그 쪽에는 'JAXA … characterized ASSLB on the ISS for 434 days' 한 문장과 ref (44) Miyazawa 2025 뿐",
+     "caveat": "−40 / −50 °C · +20~120 °C · Li₆PS₅X/NCM/흑연 · Maxell 은 0 회 ⇒ V01 의 −40 대 −50 판정은 Miyazawa 원문 몫 · 같은 펼침면 p.48 Table 3-6 의 −40 °C 는 슈퍼커패시터 값 (전고체 값으로 옮기지 않는다) · 인쇄 p.65 는 추진 장 §4.5 라 무관"
+    },
+    "V18": {
+     "verdict": "원문에 없음",
+     "date": "2026-11-29",
+     "where": "litdb/papers/yost2026_nasa_smallsat_soa_power.md § 우주 임무 관점 (c)",
+     "basis": "JSC-20793 · EP-WI-035/036 · ASTM E595 (TML/CVCM) · ECSS · 14.1 Grms · >80 Wh PPR 은 458 쪽 전체에서 0 회",
+     "caveat": "GEVS 는 6장 (인쇄 p.172) CSLI 발사 진동 'approximately 10 Grms over a 2-minute period' 로만 나온다 (참고문헌 GSFC-STD-7000B p.194 · 배터리 규격 아님 · 부분) · 임무별 'tailoring' 방향은 지지 (p.7 · 11 · 28 · 41) · '14.1 = 자격 · 10 = 인수 등급' 은 에이전트 배경지식 (GEVS 원문 미대조)"
+    }
+   },
+   "note": "제목 확정 2026-11-29 (표지) — 기획 bib 'NASA 소형 위성 기술 현황 (SOA) 2026 — 전력 장'. PDF 메타 제목은 '…2025 report' 이지만 표지는 May 2026. digest 는 3장 Power 만 (원본 PDF 쪽 43–75 · 인쇄 i–ii · 28–59 → 떼어 낸 PDF litdb/inbox/space_archive/nasa_smallsat_soa_2026_power.pdf · git 무시)."
   },
   {
    "key": "perseverance_ingenuity_battery",
