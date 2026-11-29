@@ -109,23 +109,23 @@ N-102	대피	끝	behjani2017_dem_seeded_granulation_continuous_drum_cohesion_num
 N-103	대피	끝	gyulai2023_dry_electrode_calender_powder_premixing_homogeneity · 46bcba7fd	정독 172 · OpenAI API (gpt-6.2-astra · xhigh · 입력 95,479 · 출력 21,853 · 약 $1.64) · 메인 세션 대조 (약 40 값 · 서지 · 틀린 값 0 · 정본 🔗 4) · 의도 채움
 N-104	대피	끝	danner2016_thick_electrode_3d_microstructure_resolved_simulation · 4517d5c9e	정독 173 · OpenAI API (gpt-6.2-astra · xhigh · 입력 63,814 · 출력 24,706 · 약 $1.50) · 메인 세션 대조 (약 45 값 · 서지 · 틀린 값 0 · 정본 🔗 5) · 의도 채움
 N-105	대피	끝	ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode · 6c9a806a7	정독 174 · OpenAI API (gpt-6.2-astra · xhigh · 입력 121,779 · 출력 24,328 · 약 $1.95) · 메인 세션 대조 (독립 조수 원문 · Source Data 전수 · 값 · 진술 200 이상 · 지어낸 값 0 · 틀린 값 4 · 산술 1 · 서지 1 · 위치 1 · 표지 1 고침 · 빠진 사실 10 보탬 · 정본 🔗 9) · 의도 채움
-N-106	대피	차례 기다림		PDF 받음 (+SI 1) · Walther 2020 Chem Mater 32 6123
-N-107	대피	차례 기다림		PDF 받음 (+SI 1) · Chouchane 2024 ACS Energy Lett 9 1480 (+ 참고 저장소 LESCOpenAccess/Codes-and-Data · 읽기 전용)
-N-108	대피	차례 기다림		PDF 받음 (+SI 1) · Rosner Adv Funct Mater 36 e18517 (표 2025 · PDF 문서 정보 2026 — 에이전트가 첫 쪽에서 확인)
-N-109	대피	차례 기다림		PDF 받음 (+SI 1) · Strauss 2020 RSC Adv 10 1114
+N-106	대피	끝	walther2020_carbon_additive_decomposition_thiophosphate_cathode · f88e42f36	정독 175 · OpenAI API (gpt-6.2-astra · xhigh · 입력 161,153 · 출력 25,966 · 약 $2.33) · 메인 세션 대조 (독립 조수 원문 대조 (126 행 · 지어낸 값 0 · 틀린 값 4 · 뜻 6 · 표지 2 고침 · 빠진 결과 1 보탬) · 원문 내부 불일치 2 보탬 · 정본 🔗 6) · 의도 채움 (전위를 가한 VGCF–β-Li₃PS₄에 한함)
+N-107	대피	끝	chouchane2024_dry_thick_electrode_fem_ml_rate_capability · 45751b6a1	정독 176 · OpenAI API (gpt-6.2-astra · xhigh · 입력 84,841 · 출력 27,219 · 약 $1.77) · 메인 세션 대조 (약 50 값 · 서지 · 틀린 값 0 · 서지 2 고침 · 정본 🔗 7) · 의도 일부 (논문 의도 채움 · 저장소 구현 대조 보류)
+N-108	대피	끝	rosner2026_sulfide_se_dry_film_electrochemical_stability · daa4c1554	정독 177 · OpenAI API (gpt-6.2-astra · xhigh · 입력 166,727 · 출력 24,789 · 약 $2.33) · 메인 세션 대조 (약 55 값 · 서지 · 틀린 값 0 · 정본 🔗 8) · 의도 채움
+N-109	대피	끝	strauss2020_conductive_additive_argyrodite_ssb_cycling · eba92fce1	정독 178 · OpenAI API (gpt-6.2-astra · xhigh · 입력 65,015 · 출력 20,997 · 약 $1.36) · 메인 세션 대조 (약 45 값 · 서지 · 틀린 값 1 (판독 그림 S2) · 정본 🔗 6) · 의도 채움 (코팅 NCM622–Li₆PS₅Cl 펠릿에 한정)
 N-110	대피	끝	figueroa2009_vdw_adhesion_mixing_segregation_bond_number_phase_diagram · 9ae5c425f	정독 151 · 새 카드 · 399 줄 · 크롭 63 (식 32) · 의도 대조 일부 · ★ 기하평균 결합 규칙의 반데르발스 쌍별 Bond 수 · M 상 위 경계 = 논지 §2-3 문턱 (AM_P 0.309 · AM_S 0.391) 과 같은 식 → 논지 산술은 이 논문 식의 재유도로 인용 · DEM 만 (실험 없음 · 크기비 0.5–0.85) · 공백 검사 G1 반례 / 덮임 일부 · G2 없음 · G3 없음 · G4 일부
 N-111	대피	끝	capece2015_multicomponent_granular_bond_number_cohesive_blend_flow_function · 4014d4922	정독 155 · 의도 일부 (다성분 Bo · 흐름 예측 검증 채움 · 우리 3 상 Bo 직접은 일부 = 쌍 무게 조화평균 · 힘 법칙 · 출력 다름) · 공백 G1 없음 · G2 일부 반례 (IGC γ_d → 혼합물 ff_c 결과 전 예측) · G3 없음 · G4 일부 · 카드 문제 = 수치 오류 없음 · alizadeh2018 L274 · deng2021 L323 서술 일부만 맞음 (기록만)
 N-112 첫째	대피	끝	li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy · 7bfb6e2f4	정독 149 · 새 카드 · 392 줄 · 크롭 20 · 의도 대조 일부 (상태도 축 = R1/R2 × cosθ 비 · Bo 축 아님) · 공백 검사 G1 반례 (섞임↔분리) / 일부 (덮임↔뭉침) · G2 반례 (정성 · 접촉각) · G3 없음 · G4 일부 · 혼합쌍 규칙별 문턱 min 0.556 / 기하평균 0.309 / 산술 0.111 · 카드 문제 jarray2019 L322
 N-112 둘째	대피	끝	li2005_cohesive_mixing_phase_diagrams_bond_ratio_dem_validation · 69b5bf668	정독 150 · 새 카드 · 480 줄 · 크롭 39 (식 10) · 의도 대조 일부 · 공백 검사 G1 반례 (섞임↔분리 · 11/11 + DEM 2) / 덮임↔뭉침 일부 · G2 반례 (접촉각 → ℜ → 상 · 힘 측정 없음) · G3 없음 · G4 일부 (재료 축만 · 크기비 0.25 까지) · 우리 산술 B-U = E · B-C = M · SE/AM_P 크기비 0.111 = 검증 밖 · 카드 문제 jarray2019 L322 일부
 N-113	대피	끝	egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity · efd6c4772	정독 156 · 의도 일부 (무작위 부착이면 σ = σ_R 의사무작위 · 정렬 부착 정의 · CV 0 = 조건부 채움 · M ≈ 1 · M > 1 해석 규칙은 CV · 단위 수 고정 시료 틀이라 칸 M 대응 필요) · 공백 G1–G4 모두 없음 · 카드 문제 = egermann1983 L72 조건 빠진 요약 · L192 '카드 없음' 낡음 · L85 [7] 귀속 경미 (기록만)
 N-114	대피	차례 기다림		PDF 받음 (그 밖 1) · Thiel–Lai–Hersey 1981 Powder Technol 28 117 (+ 114-2 번 파일 = Egermann 1980 Powder Technol 26 235 — 다른 논문 · 후보 밖 · 한 에이전트가 카드 둘)
-N-115	대피	차례 기다림		PDF 받음 · Buslik 1973 Powder Technol 7 111
-N-116	대피	차례 기다림		PDF 받음 · Abdullah–Geldart 1999 Powder Technol 102 151
-N-117	대피	차례 기다림		PDF 받음 · Pinson 1998 J Phys D 31 457
+N-115	대피	끝	buslik1973_universal_homogeneity_mixing_index · 6d3c53f5b	정독 179 · OpenAI API (gpt-6.2-astra · xhigh · 입력 39,775 · 출력 17,813 · 약 $1.03) · 메인 세션 대조 (약 35 값 · 서지 · 틀린 값 0 · 정본 🔗 3) · 의도 일부 (지수 원전은 채움 · Hersey의 권고 · Lacey 초과는 후속 문맥)
+N-116	대피	끝	abdullah1999_bulk_density_flowability_indicators · 423158256	정독 180 · OpenAI API (gpt-6.2-astra · xhigh · 입력 80,539 · 출력 23,228 · 약 $1.57) · 메인 세션 대조 (약 45 값 · 서지 · 틀린 값 1 (판독 그림 7 FRF 두 점) · 미확인 2 해소 (45 µm · 식 (A7) 지수) · 정본 🔗 3) · 의도 일부 (이 논문의 HR 정의 · 측정은 채움 · Grey 원전과의 절차 동일성 미확인)
+N-117	대피	끝	pinson1998_coordination_number_binary_sphere_mixtures · d14cee9a1	정독 181 · OpenAI API (gpt-6.2-astra · xhigh · 입력 49,480 · 출력 19,764 · 약 $1.19) · 메인 세션 대조 (약 60 값 · 서지 · 틀린 값 1 (판독 그림 9 ▲ 묶음) · 정본 🔗 5) · 의도 일부 (부분 배위수는 채움 · E_XY · real_14는 원문 밖)
 N-118	대피	끝	khakhar1999_chaotic_mixing_granular_2d_tumbling_mixers_flowing_layer · 0d0c1a272	정독 157 · 의도 일부 (k 정의 · 측정 출처 채움 · 0.03 = 인쇄값 아님 · 그림 4 기울기 평균 [판독] · 점별 0.030–0.069 · 3D 드럼 진술 없음 · 제1 저자 Khakhar) · 공백 G1–G4 모두 없음 · 우리 드럼 Fr 0.0827 = 그림 4 의 133–517 배 → k 는 덤프에서 잴 것 · 카드 문제 = nase2001 L205 · L31 · L36 · L99 · chaudhuri2006 L344 (기록만)
-N-119	대피	차례 기다림		PDF 받음 · Oguchi–Tamatani 1986 J Electrochem Soc 133 841
-N-120	대피	차례 기다림		PDF 받음 · Yoshida 2003 Powder Technol 135/136 23
-N-121	대피	차례 기다림		PDF 받음 · Shen–Chen 2007 Chem Eng Sci 62 3748
+N-119	대피	끝	oguchi1986_contact_electrification_inorganic_binary_compounds · 1c51cad33	정독 182 · OpenAI API (gpt-6.2-astra · xhigh · 입력 66,726 · 출력 21,113 · 약 $1.38) · 메인 세션 대조 (약 110 값 · 서지 · 틀린 값 0 · 그림 5 표지 보탬 · 정본 🔗 1) · 의도 채움 (이원 황화물 대전 자료)
+N-120	대피	끝	yoshida2003_toner_electrostatic_charge_distribution_metal_contact · e6d95a0fd	정독 183 · OpenAI API (gpt-6.2-astra · xhigh · 입력 80,158 · 출력 22,827 · 약 $1.55) · 메인 세션 대조 (약 150 값 · 서지 · 틀린 값 0 · 정본 🔗 1) · 의도 일부 (자리 기반 DEM은 확인 · CPD · 국소장 구동식은 없음)
+N-121	대피	끝	shen2007_tortuosity_diffusion_critical_review · 4d1976539	정독 184 · OpenAI API (gpt-6.2-astra · xhigh · 입력 53,058 · 출력 20,623 · 약 $1.25) · 메인 세션 대조 (약 130 값 · 서지 · 틀린 값 0 · 빠진 판독점 2 보탬 (그림 2 · 4) · 정본 🔗 3) · 의도 일부 (관례는 채움 · 전극식의 직접 출처는 아님)
 N-122	대피	차례 기다림		PDF 받음 · Inoue–Kawase 2017 J Power Sources 342 476
 N-123	대피	차례 기다림		PDF 받음 · Klingele 2015 J Power Sources 275 852
 N-124	대피	차례 기다림		PDF 받음 (+SI 1) · Adam 2026 Mater Horiz 13 6380 (DOI 10.1039/D6MH00464D = 첫 쪽 · 후보 표에는 권 · 쪽 · DOI 없음 · + 참고 저장소 adama-wzr/EffectiveDiffusivityFVM · 읽기 전용)
