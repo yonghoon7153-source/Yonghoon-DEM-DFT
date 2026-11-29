@@ -104,11 +104,11 @@ N-97	대피	끝	wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode ·
 N-98	대피	끝	hong2022_li_conducting_ionomer_binder_dry_composite_cathode · e3e1d4cba	정독 167 · OpenAI API (gpt-6.2-astra · xhigh · 입력 137,637 · 출력 23,554 · 약 $2.04) · 메인 세션 대조 (약 25 값 · 서지 · 틀린 값 0 · 정본 🔗 15) · 의도 채움 (건식 이오노머 양극 실험; 이웃 표 위치는 대조 전)
 N-99	대피	끝	lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model · 44ec4dc86	정독 168 · OpenAI API (gpt-6.2-astra · xhigh · 입력 120,468 · 출력 26,529 · 약 $2.02) · 메인 세션 대조 (약 40 값 · 서지 · 판독 1 줄 고침 = Fig. 4F 56→59 · 26→23 · 정본 🔗 15) · 의도 채움 (박리 개시는 국소 급수축 대리량)
 N-100	대피	끝	lin2024_solid_electrolyte_pore_arrangement_filament_failure · fefcda66b	정독 169 · OpenAI API (gpt-6.2-astra · xhigh · 입력 89,966 · 출력 23,727 · 약 $1.67) · 메인 세션 대조 (약 35 값 · 서지 · 틀린 값 0 · 정본 🔗 7) · 의도 채움 (파괴는 대칭셀 실패 개시, 필라멘트 경로 직접 관측 아님)
-N-101	대피	차례 기다림		PDF 받음 (+SI 1) · Shi 2020 J Mater Chem A 8 17399
-N-102	대피	차례 기다림		PDF 받음 · Behjani 2017 Adv Powder Technol 28 2456
-N-103	대피	차례 기다림		PDF 받음 (+SI 1) · Gyulai 2023 ACS Appl Energy Mater 6 5122
-N-104	대피	차례 기다림		PDF 받음 · Danner 2016 J Power Sources 334 191
-N-105	대피	차례 기다림		PDF 받음 (+SI 1 · 그 밖 27) · Ji 2025 Nat Commun 16 7667 (보충 3 = 260 MB 가운데 원자료 xlsx · README 만 받음)
+N-101	대피	끝	shi2020_assb_cathode_contact_loss_fib_sem_tomography · 30aa8832c	정독 170 · OpenAI API (gpt-6.2-astra · xhigh · 입력 59,240 · 출력 20,614 · 약 $1.30) · 메인 세션 대조 (약 30 값 · 서지 · 틀린 값 1 · 판독 경계 3 고침 (그림 S1) · 정본 🔗 13 · lee2025 역링크 1) · 의도 일부 (공극 · 접촉 손실 · 300 MPa 재가압은 채움 · 변형 문턱은 없음)
+N-102	대피	끝	behjani2017_dem_seeded_granulation_continuous_drum_cohesion_number · a904382e6	정독 171 · OpenAI API (gpt-6.2-astra · xhigh · 입력 69,592 · 출력 24,437 · 약 $1.53) · 메인 세션 대조 (약 50 값 · 서지 · 틀린 값 1 (그림 11 최대) · 정본 🔗 5) · 의도 일부 (응집수 · 낮은 반발은 채움 · SJKR · 명시적 액체 다리는 없음)
+N-103	대피	끝	gyulai2023_dry_electrode_calender_powder_premixing_homogeneity · 46bcba7fd	정독 172 · OpenAI API (gpt-6.2-astra · xhigh · 입력 95,479 · 출력 21,853 · 약 $1.64) · 메인 세션 대조 (약 40 값 · 서지 · 틀린 값 0 · 정본 🔗 4) · 의도 채움
+N-104	대피	끝	danner2016_thick_electrode_3d_microstructure_resolved_simulation · 4517d5c9e	정독 173 · OpenAI API (gpt-6.2-astra · xhigh · 입력 63,814 · 출력 24,706 · 약 $1.50) · 메인 세션 대조 (약 45 값 · 서지 · 틀린 값 0 · 정본 🔗 5) · 의도 채움
+N-105	대피	끝	ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode · 6c9a806a7	정독 174 · OpenAI API (gpt-6.2-astra · xhigh · 입력 121,779 · 출력 24,328 · 약 $1.95) · 메인 세션 대조 (독립 조수 원문 · Source Data 전수 · 값 · 진술 200 이상 · 지어낸 값 0 · 틀린 값 4 · 산술 1 · 서지 1 · 위치 1 · 표지 1 고침 · 빠진 사실 10 보탬 · 정본 🔗 9) · 의도 채움
 N-106	대피	차례 기다림		PDF 받음 (+SI 1) · Walther 2020 Chem Mater 32 6123
 N-107	대피	차례 기다림		PDF 받음 (+SI 1) · Chouchane 2024 ACS Energy Lett 9 1480 (+ 참고 저장소 LESCOpenAccess/Codes-and-Data · 읽기 전용)
 N-108	대피	차례 기다림		PDF 받음 (+SI 1) · Rosner Adv Funct Mater 36 e18517 (표 2025 · PDF 문서 정보 2026 — 에이전트가 첫 쪽에서 확인)
