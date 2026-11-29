@@ -680,7 +680,17 @@
    "url": "https://arxiv.org/abs/2606.26150",
    "supports": "v2.0 Track A의 오연결 교정 확인",
    "revision": "VERIFIED 유지; 식 Cold-Soak 근거로 인용 금지",
-   "ours": []
+   "ours": [
+    {
+     "key": "chen2026_proximity_thermal_paradox",
+     "title": "Hot AI in Cold Space: Thermal-Crosstalk-Aware Scheduling for Sustainable Orbital AI Clusters",
+     "verdict": "지지",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/chen2026_hot_ai_cold_space_thermal_scheduling.md § 우주 임무 관점",
+     "caveat": "네 온도는 시험 조건이 아니라 모의 출력 (반복 평균 연산 칩 온도) — 배터리 · 외부 환경 온도가 아니다 · 식은 모의에서만 뺐고 §4.3 (p.5) 설계 문장에 한 번 나온다 (p.3 은 식을 '고주파 과도', p.5 는 '느린 변화' 로 — 원문 안에서 갈림) · 등록부 page 칸에 쪽 번호 없음 · 기획 내부 이력 (v1.0 / v2.0) 은 원문으로 확인 불가 · 본문 MTTF +6.15 / +1.71 % 는 Fig. 2 값으로 재현 안 됨 (같은 식 +23.1 / +7.2 %)"
+    }
+   ]
   },
   {
    "id": "V30",
@@ -1310,14 +1320,13 @@
    {
     "key": "chen2026_proximity_thermal_paradox",
     "kind": "paper",
-    "title": "The Proximity-Thermal Paradox in Orbital AI Constellations",
-    "venue": "arXiv:2606.26150 (2026)",
+    "title": "Hot AI in Cold Space: Thermal-Crosstalk-Aware Scheduling for Sustainable Orbital AI Clusters",
+    "venue": "arXiv:2606.26150v2 [cs.DC] (2026-06-30 · 바닥글 ACM SIGENERGY Energy Informatics Review 6(2), July 2026 · DOI 없음 · 게재 미확인)",
     "doi": null,
     "url": "https://arxiv.org/abs/2606.26150",
     "topic": "space-mission",
     "scenario": [
-     "A",
-     "B"
+     "A"
     ],
     "hyp": [
      "H6"
@@ -1326,8 +1335,10 @@
      "V29"
     ],
     "why": "궤도 AI 군집의 근접 · 열 역설 (기획 V29 는 이 논문의 실제 주제를 원문으로 확인)",
-    "status": "archive",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V29": "지지"
+    }
    },
    {
     "key": "vanberkel2026_interconnect_bottlenecks",
@@ -1562,10 +1573,10 @@
    }
   ],
   "counts": {
-   "in": 19,
+   "in": 20,
    "missing": 0,
    "feed": 4,
-   "archive": 9,
+   "archive": 8,
    "doc": 7
   },
   "topics": [
@@ -1629,7 +1640,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "d3fed6438e6c",
+  "repo_head": "e68da44cd140",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1640,7 +1651,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 18,
+   "ours": 19,
    "compute_gates": 5,
    "decisions": 10
   }

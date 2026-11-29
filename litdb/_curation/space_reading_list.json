@@ -760,19 +760,18 @@
    "key": "chen2026_proximity_thermal_paradox",
    "kind": "paper",
    "source": "archive",
-   "title": "The Proximity-Thermal Paradox in Orbital AI Constellations",
+   "title": "Hot AI in Cold Space: Thermal-Crosstalk-Aware Scheduling for Sustainable Orbital AI Clusters",
    "title_known": true,
-   "venue": "arXiv:2606.26150 (2026)",
+   "venue": "arXiv:2606.26150v2 [cs.DC] (2026-06-30 · 바닥글 ACM SIGENERGY Energy Informatics Review 6(2), July 2026 · DOI 없음 · 게재 미확인)",
    "doi": null,
    "url": "https://arxiv.org/abs/2606.26150",
-   "slug": null,
+   "slug": "chen2026_hot_ai_cold_space_thermal_scheduling",
    "files": [
     "arxiv_2606.26150_hot_ai_cold_space.pdf"
    ],
    "topic": "space-mission",
    "scenario": [
-    "A",
-    "B"
+    "A"
    ],
    "hyp": [
     "H6"
@@ -781,7 +780,18 @@
     "V29"
    ],
    "why": "궤도 AI 군집의 근접 · 열 역설 (기획 V29 는 이 논문의 실제 주제를 원문으로 확인)",
-   "our_check": {}
+   "our_check": {
+    "V29": {
+     "verdict": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/chen2026_hot_ai_cold_space_thermal_scheduling.md § 우주 임무 관점",
+     "basis": "실제 주제 = Proximity-Thermal Paradox (p.1 초록 · §1 · p.2 기여 1) · 7 쪽 전수에서 battery · soak · storage · night 0 회 ('Cold Space' 는 복사 방열 싱크 수사) · 식 (eclipse) 은 모의에서 뺐다 (p.3 §3.2 'abstracted out of this proof-of-concept simulation') · 81.3 → 80.2 °C = Monolithic Row 7, 354.4 → 353.3 K · 84.1 → 80.8 °C = Swarm 중심, 357.2 → 353.9 K (p.5 §5.2 · Fig. 2)",
+     "caveat": "네 온도는 시험 조건이 아니라 모의 출력 (반복 평균 연산 칩 온도) — 배터리 · 외부 환경 온도가 아니다 · 식은 모의에서만 뺐고 §4.3 (p.5) 설계 문장에 한 번 나온다 (p.3 은 식을 '고주파 과도', p.5 는 '느린 변화' 로 — 원문 안에서 갈림) · 등록부 page 칸에 쪽 번호 없음 · 기획 내부 이력 (v1.0 / v2.0) 은 원문으로 확인 불가 · 본문 MTTF +6.15 / +1.71 % 는 Fig. 2 값으로 재현 안 됨 (같은 식 +23.1 / +7.2 %)",
+     "dissent": "에이전트 이견: 시나리오 A 는 모의 단순화로만 · B 는 '모의 제외' 로만 걸린다 · H6 는 대상이 GPU 노드라는 단서",
+     "dissent_resolution": "2026-11-29 반영 (11-29 배정 규칙 · 사용자 '권고대로'): 시나리오 B 뺌 (식을 모의에서 뺐다 — B 에 주는 자료 없음) · A 유지 (모의 환경 = 식 없는 정상 심우주) · H6 유지 (대상은 연산 노드 열 — 배터리 아님)"
+    }
+   },
+   "note": "제목 정정 2026-11-29 (PDF 1 쪽 = 메타데이터) — 기획 bib 제목 'The Proximity-Thermal Paradox in Orbital AI Constellations' 은 원문 제목 · 부제 · 절 제목 어디에도 없다 ('Proximity-Thermal Paradox' 는 논문이 정의한 용어 · 8 회). 논문 스스로 position paper 라고 부른다."
   },
   {
    "key": "vanberkel2026_interconnect_bottlenecks",
