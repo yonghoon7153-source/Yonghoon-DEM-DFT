@@ -48,6 +48,69 @@
    "blank": 0.001
   },
   {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Cost comparison of a single 40 MW cluster operated for 10 years in space vs on land.",
+   "rotated_deg": 0,
+   "bbox": [
+    80.8,
+    121.4,
+    530.5,
+    434.6
+   ],
+   "w": 1875,
+   "h": 1305,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.073
+  },
+  {
+   "key": "f3p6",
+   "kind": "figure",
+   "label": "3 (p.6)",
+   "page": 6,
+   "file": "fig_3_p6.png",
+   "caption": "Figure 3. Compute container schematic.",
+   "rotated_deg": 0,
+   "bbox": [
+    162.0,
+    185.0,
+    450.0,
+    345.0
+   ],
+   "w": 1200,
+   "h": 668,
+   "px": 801600,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.013,
+   "manual_crop": "2026-11-29 litdb-curator: the tool silently replaced this crop by the larger p.8 'Figure 3' (same number; the replaced crop is not listed under 제외). Re-rendered at 300 dpi around the embedded raster (xref 47, 1146x617 px, bbox 168.8,191.1,443.2,338.8 pt) with ~6 pt margin; caption (y 355.0) excluded. Key f3p6 (not auto-linked: webapp keys are one per number)."
+  },
+  {
+   "key": "f4p7",
+   "kind": "figure",
+   "label": "4 (p.7)",
+   "page": 7,
+   "file": "fig_4_p7.png",
+   "caption": "Figure 4. Orbital data center network architecture.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.0,
+    405.9
+   ],
+   "w": 2550,
+   "h": 1584,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.0,
+   "recrop": "2026-11-29 litdb-curator: pixels unchanged - tool crop renamed fig_4.png -> fig_4_p7.png and key f4 -> f4p7, because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot); webapp key f4 is given to the p.9 plot (see figures[f4].manual_crop)."
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -71,21 +134,23 @@
    "key": "f4",
    "kind": "figure",
    "label": "4",
-   "page": 7,
+   "page": 9,
    "file": "fig_4.png",
-   "caption": "Figure 4. Orbital data center network architecture.",
+   "caption": "Figure 4. Radiated panel power versus temperature of the radiator.",
    "rotated_deg": 0,
    "bbox": [
-    0.0,
-    26.0,
-    612.0,
-    405.9
+    53.0,
+    433.0,
+    562.0,
+    658.0
    ],
-   "w": 2550,
-   "h": 1584,
+   "w": 2122,
+   "h": 938,
+   "px": 1990436,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.0
+   "blank": 0.001,
+   "manual_crop": "2026-11-29 litdb-curator: the tool dropped this figure as '중복(작은 쪽)' because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot) and keeps only the larger crop per number. Re-rendered at 300 dpi around the embedded raster (xref 63, 849x363 px, bbox 59.1,439.3,555.6,651.6 pt) with ~6 pt margin; caption (y 667.7) excluded. Key f4 given to this plot (original numbering: Figures 3-4 on p.8-9 precede 5-6; the p.6/p.7 figures look inserted later without renumbering - curator inference)."
   },
   {
    "key": "f5",
@@ -126,26 +191,6 @@
    "dpi": 300,
    "src": "starcloud_wp.pdf",
    "blank": 0.005
-  },
-  {
-   "key": "t1",
-   "kind": "table",
-   "label": "1",
-   "page": 4,
-   "file": "tab_1.png",
-   "caption": "Table 1. Cost comparison of a single 40 MW cluster operated for 10 years in space vs on land.",
-   "rotated_deg": 0,
-   "bbox": [
-    80.8,
-    121.4,
-    530.5,
-    434.6
-   ],
-   "w": 1875,
-   "h": 1305,
-   "dpi": 300,
-   "src": "starcloud_wp.pdf",
-   "blank": 0.073
   }
  ],
  "missing_labels": [],
@@ -156,5 +201,9 @@
    "below_adjacent": 1,
    "caption_below": false
   }
- ]
+ ],
+ "duplicate_numbers": {
+  "note": "white paper v1.03 prints 'Figure 3' twice (p.6 container schematic, p.8 SSO render) and 'Figure 4' twice (p.7 network diagram, p.9 radiator plot). Only the p.8 'Figure 3' is cited in the text (p.8). Webapp keys f3 = p.8, f4 = p.9; the others are f3p6, f4p7 (digest refers to them without the 'Fig.' token).",
+  "added": "2026-11-29 litdb-curator"
+ }
 }
