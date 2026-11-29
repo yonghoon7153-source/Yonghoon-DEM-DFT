@@ -1,0 +1,122 @@
+{
+ "slug": "ozkan2010_vgcnf_mechanical_properties_tensile",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 – (a) A VGCNF tested by the MEMS-based mechanical property measurement platform. (b) Stress–strain curve of a VGCNF starting with a loose ﬁber. The slope of the linear ﬁt of the data in ﬁlled circles is the elastic modulus. The initial gradual change in the ﬁber stiffness is due to the ﬁber waviness in its natural state.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.3,
+    424.9,
+    549.4,
+    614.6
+   ],
+   "w": 2118,
+   "h": 792,
+   "dpi": 300,
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "blank": 0.676
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 – Probability of failure vs. tensile strength for (a) pyrolytically stripped, (b) high temperature heat-treated, and (c) oxidatively processed high temperature heat-treated carbon nanoﬁbers. The maximum likelihood function provided in general better ﬁtting to the experimental data compared to the linear regression analysis due to the limitations in the probability estimators that can be used in the latter to describe small sets of experimental data.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.9,
+    63.7,
+    554.0,
+    426.4
+   ],
+   "w": 2118,
+   "h": 1512,
+   "dpi": 300,
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 – TEM images of (a) pyrolytically stripped, and (b, c and d) high temperature heat-treated VGCNFs. The turbostratic carbon layer is signiﬁcantly reduced after heat treatment as shown in (b) with two collinear side arrows. (c) The originally turbostratic layer is graphitized after high temperature heat treatment, and connectivity loops form between this transformed annular layer and the oblique graphene planes of the inner layer, while wedge discontinuities arise at the interface of the two layers, as pointed by the single sided arrows in (b) and (c). (d) Loops also form at the interior end of the stacked graphene inner layers during heat treatment. Notice the signiﬁcantly larger surface roughness of the pyrolytically stripped nanoﬁber compared to the high temperature heat-treated nanoﬁber.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.3,
+    63.7,
+    549.4,
+    401.3
+   ],
+   "w": 2118,
+   "h": 1407,
+   "dpi": 300,
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "blank": 0.425
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 – Rupture surfaces of (a) PS and (b) HHT-LD VGCNFs. The fractured ﬁber proﬁles show cleavage fracture of the outer turbostratic and sliding of the inner graphene planes of the stacked truncated cone structure of the nanoﬁbers as shown by the remnant protruding cones.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.3,
+    496.1,
+    549.4,
+    660.5
+   ],
+   "w": 2118,
+   "h": 686,
+   "dpi": 300,
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "blank": 0.434
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 – Weibull parameters, elastic moduli and mean strength for three VGCNF grades.",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    668.0,
+    548.0,
+    756.0
+   ],
+   "w": 2105,
+   "h": 367,
+   "dpi": 300,
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "blank": 0.124,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 전체를 잘랐다 → 쪽 아래 표 1 (캡션 + 표) 만 잘랐다"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6add2d54-126._Mechanical_properties_of_vapor_grown_carbon_nanofibers.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 다시 자름 = 표 1 (쪽 통째 → 쪽 아래 표 + 캡션) · 그림 4 장 추출기 그대로"
+}
