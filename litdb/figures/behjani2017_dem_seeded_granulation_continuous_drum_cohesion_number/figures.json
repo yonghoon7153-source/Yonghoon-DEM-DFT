@@ -26,7 +26,9 @@
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
    "blank": 0.095,
-   "manual_crop": "2026-11-29 Claude 조수: 추출기가 번호 공백으로만 알림 (캡션이 왼쪽 단 맨 아래 · 그림 영역을 못 만듦) → 캡션 위 SEM 이미지 + 5 pt 를 손으로 자름 (bbox = PDF pt)"
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 번호 공백으로만 알림 (캡션이 왼쪽 단 맨 아래 · 그림 영역을 못 만듦) → 캡션 위 SEM 이미지 + 5 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f2",
@@ -46,7 +48,9 @@
    "h": 513,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.869
+   "blank": 0.869,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f3",
@@ -66,7 +70,9 @@
    "h": 823,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.963
+   "blank": 0.963,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f4",
@@ -86,7 +92,9 @@
    "h": 1006,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.923
+   "blank": 0.923,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f5",
@@ -106,7 +114,9 @@
    "h": 698,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.791
+   "blank": 0.791,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f6",
@@ -126,7 +136,9 @@
    "h": 1553,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.558
+   "blank": 0.558,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f7",
@@ -147,7 +159,9 @@
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
    "blank": 0.889,
-   "recrop": "2026-11-29 Claude 조수: 그래프 위쪽 (축 · 곡선 대부분) 이 잘리고 x 축 눈금만 남음 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름"
+   "recrop": "2026-11-29 Claude 조수: 그래프 위쪽 (축 · 곡선 대부분) 이 잘리고 x 축 눈금만 남음 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f8",
@@ -167,7 +181,9 @@
    "h": 1157,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.898
+   "blank": 0.898,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f9",
@@ -188,7 +204,9 @@
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
    "blank": 0.903,
-   "recrop": "2026-11-29 Claude 조수: 그래프 위쪽 (축 · 곡선 대부분) 이 잘리고 x 축 눈금만 남음 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름"
+   "recrop": "2026-11-29 Claude 조수: 그래프 위쪽 (축 · 곡선 대부분) 이 잘리고 x 축 눈금만 남음 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f10",
@@ -208,7 +226,9 @@
    "h": 753,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.809
+   "blank": 0.809,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f11",
@@ -228,7 +248,9 @@
    "h": 650,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.905
+   "blank": 0.905,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f12",
@@ -249,7 +271,9 @@
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
    "blank": 0.873,
-   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '영역 없음' 으로 버림 (같은 단 위 그림 11 캡션과 사이) → 캡션 위 그래프 잉크 영역 + 5 pt 를 손으로 자름 (bbox = PDF pt)"
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '영역 없음' 으로 버림 (같은 단 위 그림 11 캡션과 사이) → 캡션 위 그래프 잉크 영역 + 5 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f13",
@@ -269,7 +293,9 @@
    "h": 609,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.872
+   "blank": 0.872,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f14",
@@ -290,7 +316,9 @@
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
    "blank": 0.866,
-   "recrop": "2026-11-29 Claude 조수: 그래프 위 범례 (Surface energy 넷) 가 잘림 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름"
+   "recrop": "2026-11-29 Claude 조수: 그래프 위 범례 (Surface energy 넷) 가 잘림 → 캡션 위 그래프 잉크 영역 + 5 pt 로 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f15",
@@ -310,7 +338,9 @@
    "h": 693,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.653
+   "blank": 0.653,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f16",
@@ -330,7 +360,9 @@
    "h": 584,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.922
+   "blank": 0.922,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f17",
@@ -350,7 +382,9 @@
    "h": 634,
    "dpi": 300,
    "src": "69373920-102._An_investigation_on_process_of_seeded_granulation_in_a_continuous_drum_granulator_using_DEM.pdf",
-   "blank": 0.897
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "t1",
