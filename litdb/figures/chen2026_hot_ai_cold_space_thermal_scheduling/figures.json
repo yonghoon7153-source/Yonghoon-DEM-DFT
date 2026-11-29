@@ -1,0 +1,80 @@
+{
+ "slug": "chen2026_hot_ai_cold_space_thermal_scheduling",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2606.26150_hot_ai_cold_space.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 1,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Two ODC architectural paradigms: Monolithic Structures with cen- tralized cooling loops and Proximity Swarms of free-flying nodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    176.8,
+    567.5,
+    299.6
+   ],
+   "w": 1066,
+   "h": 513,
+   "dpi": 300,
+   "src": "arxiv_2606.26150_hot_ai_cold_space.pdf",
+   "blank": 0.705
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Average Node Temperatures Over the Iteration (Baseline vs. TLB)",
+   "rotated_deg": 0,
+   "bbox": [
+    313.2,
+    72.7,
+    565.0,
+    320.6
+   ],
+   "w": 1051,
+   "h": 1035,
+   "dpi": 300,
+   "src": "arxiv_2606.26150_hot_ai_cold_space.pdf",
+   "blank": 0.475
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Tail Latency & MFU of node computation times (Baseline vs. TLB).",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    359.9,
+    566.1,
+    474.0
+   ],
+   "w": 1059,
+   "h": 476,
+   "dpi": 300,
+   "src": "arxiv_2606.26150_hot_ai_cold_space.pdf",
+   "blank": 0.706
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2606.26150_hot_ai_cold_space.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

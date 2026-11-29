@@ -540,6 +540,13 @@
    "9c2a20d3-Sup_Elucidating_and_Minimizing_the_Space_Charge_Layer_Effect_between_NCM_Cathode_and_Li6PS5Cl_for_Sulfide_Based_Solid_State_Lithium_Batteries.pdf"
   ]
  },
+ "chen2026_hot_ai_cold_space_thermal_scheduling": {
+  "figures": 3,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "arxiv_2606.26150_hot_ai_cold_space.pdf"
+  ]
+ },
  "chibwe2020_nnsi_segregation_index": {
   "figures": 19,
   "generated": "2026-09-19",
@@ -993,6 +1000,13 @@
   "pdfs": [
    "e5c9115c-87._Argyroditetype_advanced_lithium_conductors_and_transport_mechanisms_beyond_paddlewheel_effect.pdf",
    "6fe46724-41467_2022_29769_MOESM1_ESM.pdf"
+  ]
+ },
+ "feilden2024_starcloud_train_ai_in_space": {
+  "figures": 7,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "starcloud_wp.pdf"
   ]
  },
  "feng2020_li_deficient_argyrodite_cl_disorder": {

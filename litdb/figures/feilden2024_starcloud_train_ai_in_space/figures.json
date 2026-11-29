@@ -1,0 +1,160 @@
+{
+ "slug": "feilden2024_starcloud_train_ai_in_space",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "starcloud_wp.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Global data center power demand trend and forecast. Source derived from Semianalysis. Note this is a base case, some estimates are significantly more aggressive, see Leopold Aschenbrenner.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    142.1,
+    612.0,
+    312.2
+   ],
+   "w": 2550,
+   "h": 710,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.001
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Solar irradiance in space vs on earth’s surface, showing atmospheric attenuation of the sun’s rays. Orbital data centers have access to ~40% higher solar irradiance. Source.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    339.2,
+    612.0,
+    512.8
+   ],
+   "w": 2550,
+   "h": 724,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.001
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3. A data center in Sun Synchronous Orbit, showing a 4km x 4km deployed solar array and radiators.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    205.7,
+    612.0,
+    402.6
+   ],
+   "w": 2550,
+   "h": 821,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.004
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Orbital data center network architecture.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.0,
+    405.9
+   ],
+   "w": 2550,
+   "h": 1584,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.0
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 11,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Satellite in a permanently illuminated dawn-dusk sun-synchronous orbit. This orbit will follow the dawn-dusk line, known as the terminator, year-round. Credit DALL-E.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    128.8,
+    612.0,
+    283.7
+   ],
+   "w": 2550,
+   "h": 647,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.0
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 12,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Using a stem and leaf design containers may be readily swapped out. Full video here.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.0,
+    306.1
+   ],
+   "w": 2550,
+   "h": 1168,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.005
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Cost comparison of a single 40 MW cluster operated for 10 years in space vs on land.",
+   "rotated_deg": 0,
+   "bbox": [
+    80.8,
+    121.4,
+    530.5,
+    434.6
+   ],
+   "w": 1875,
+   "h": 1305,
+   "dpi": 300,
+   "src": "starcloud_wp.pdf",
+   "blank": 0.073
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "starcloud_wp.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
