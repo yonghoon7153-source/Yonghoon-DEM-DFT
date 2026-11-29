@@ -690,7 +690,17 @@
    "url": "복수 공식 출처 (비공개)",
    "supports": "어느 상업 ODC 프로젝트도 배터리 셀 화학계·운용온도·kWh·저온 노출시간을 공개하지 않음",
    "revision": "UNVERIFIED / NR 유지; 시나리오 A–E 조건부 가정표로만 관리",
-   "ours": []
+   "ours": [
+    {
+     "key": "arcas2025_suncatcher",
+     "title": "Towards a future space-based, highly scalable AI infrastructure system design",
+     "verdict": "지지 (Suncatcher 몫)",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/arcas2025_suncatcher.md § 우주 임무 관점",
+     "caveat": "Joule 판은 미확인 (PDF = arXiv v2) · 'Suncatcher' 이름은 PDF 에 0 회 (프로젝트명은 기획 bib 기준) · Starmind · Starcloud · Sunrise 몫은 이 digest 범위 밖 · 등록부 상태 UNVERIFIED 는 기획 판정"
+    }
+   ]
   }
  ],
  "radiator": {
@@ -738,7 +748,8 @@
     "topic": "space-heritage",
     "scenario": [
      "B",
-     "C"
+     "C",
+     "D"
     ],
     "hyp": [
      "H1",
@@ -767,7 +778,7 @@
      "C"
     ],
     "hyp": [
-     "H1",
+     "H3",
      "H4"
     ],
     "claim": [
@@ -986,6 +997,7 @@
      "B"
     ],
     "hyp": [
+     "H3",
      "H5"
     ],
     "claim": [
@@ -1224,19 +1236,20 @@
     "url": "https://arxiv.org/abs/2511.19468",
     "topic": "space-mission",
     "scenario": [
-     "A",
-     "B"
+     "A"
     ],
     "hyp": [
      "H6"
     ],
     "claim": [
-     "V06"
+     "V06",
+     "V30"
     ],
     "why": "Google Project Suncatcher — LEO AI 인프라 시스템 설계",
     "status": "in",
     "ours": {
-     "V06": "지지"
+     "V06": "지지",
+     "V30": "지지 (Suncatcher 몫)"
     }
    },
    {
@@ -1343,6 +1356,7 @@
     "url": "https://arxiv.org/abs/2608.27499",
     "topic": "space-mission",
     "scenario": [
+     "A",
      "B"
     ],
     "hyp": [
@@ -1368,7 +1382,9 @@
     "scenario": [
      "B"
     ],
-    "hyp": [],
+    "hyp": [
+     "H6"
+    ],
     "claim": [
      "V03"
     ],
@@ -1391,9 +1407,7 @@
      "D",
      "E"
     ],
-    "hyp": [
-     "H1"
-    ],
+    "hyp": [],
     "claim": [
      "V11"
     ],
@@ -1531,7 +1545,8 @@
     "topic": "space-thermal",
     "scenario": [
      "A",
-     "B"
+     "B",
+     "D"
     ],
     "hyp": [
      "H3"
@@ -1614,7 +1629,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "4eaf1e48a6bc",
+  "repo_head": "d3fed6438e6c",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1625,7 +1640,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 17,
+   "ours": 18,
    "compute_gates": 5,
    "decisions": 10
   }

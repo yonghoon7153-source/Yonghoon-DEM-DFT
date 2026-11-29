@@ -6,7 +6,7 @@
 # Electrochemical initiation and chemical reaction cascades in dual-stage thermal runaway in sulfide-based all-solid-state batteries — Wu et al. (*Nat. Commun.* **2026**, 17, 2928)
 
 > slug `wu2026_sulfide_assb_dual_stage_thermal_runaway` · DOI `10.1038/s41467-026-69472-3` · type `exp 주도 (ARC · DSC · 원위치 XRD · MS · XPS · Raman · SEM-EDS · EBSD · TEM-EELS) + DFT/AIMD 보조 (VASP PBE+U · 2 ps NVE)` · PDF `litdb/inbox/space_archive/wu_cui_2026_natcomm.pdf` (본문 13 pp · SI 미입수) + 같은 글 HTML `wu_cui_2026_natcomm.html` · digested `2026-11-29` · status ✅ · 태그 **[외부]** **[우주]**
-<!-- space: scenario=A,B · hyp=H3 · claim=V15 -->
+<!-- space: scenario=A,B,D · hyp=H3 · claim=V15 -->
 
 > elements: Li, P, S, Cl, O, Ni, Co, Mn, Ge, Si, Al, C, In
 > methods: DFT, AIMD, DOS, PDOS, XPS, Raman

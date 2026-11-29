@@ -5,7 +5,7 @@
 # Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station — Miyazawa et al. (*Aerospace* **2025**, 12, 514)
 
 > slug `miyazawa2025_iss_assb_demo` · DOI `10.3390/aerospace12060514` · type `exp 전용 (셀·팩 전기화학 + 지상 환경시험 + ISS 궤도 실증 · 원자단위 계산 0)` · PDF `litdb/inbox/1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf` (본문 14 pp · SI 없음 · 영상·xlsx·zip 없음) · digested `2026-11-29` · status ✅ · 태그 **[외부]** **[우주]**
-<!-- space: scenario=B,C · hyp=H1,H3 · claim=V01,V02 -->
+<!-- space: scenario=B,C,D · hyp=H1,H3 · claim=V01,V02 -->
 
 > elements: Li, P, S, Ni, Co, Mn, C
 > methods: —  (해당 없음 — 목록 기법 0 · 실측은 정전류 충방전 (온도 · 율속 · 사이클) · 고온/저온 보관 · 진공 고온 사이클 · 정현파/랜덤 진동 · 감마선 조사 · ISS 노출부 궤도 운용. SEM · XPS · EIS 도 없다)

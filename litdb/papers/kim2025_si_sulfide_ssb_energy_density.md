@@ -7,7 +7,7 @@
 # Pushing the Limits: Maximizing Energy Density in Silicon Sulfide Solid-State Batteries — Kim et al. (*Adv. Mater.* **2025**, 37, 2502300)
 
 > slug `kim2025_si_sulfide_ssb_energy_density` · DOI `10.1002/adma.202502300` · type `exp (계산은 분자 DFT 2 건 · Gaussian · 주기 DFT 없음)` · PDF `litdb/inbox/7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf` (본문 17 pp) + `7c. Sup) …pdf` (SI 41 pp · Fig. S1–S31 · Table S1–S8) · digested `2026-11-29` · status ✅ · 태그 **[외부]** **[우주]**
-<!-- space: scenario=A,B · hyp=H5 · claim=V26 -->
+<!-- space: scenario=A,B · hyp=H3,H5 · claim=V26 -->
 
 > elements: Si, Li, P, S, Cl, Ni, Co, Mn, O, Nb
 > methods: DFT, XPS, Raman  (DFT = Gaussian 16 · B3LYP 단일 분자 2 개 — 주기 DFT 아님. 그 밖에 in situ EIS + ECM · DRT (pyDRTtools) · 3 전극 EIS · GITT · Raman 매핑 + 비지도 군집 · SEM · FIB-TEM/EDS/SAED · XRD · 유변 측정)

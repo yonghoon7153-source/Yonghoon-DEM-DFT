@@ -7,7 +7,7 @@
 # All-solid-state batteries designed for operation under extreme cold conditions — Hong, Gao et al. (*Nat. Commun.* **2025**, 16, 143)
 
 > slug `hong2025_assb_extreme_cold` · DOI `10.1038/s41467-024-55154-5` · type `exp (볼밀 합성 · XRD · Raman · X-선 PDF · EIS · SEM · X-선 CT · 저온 전지 시험) + AIMD (VASP-PBE-D3 · 용융-급랭 구조 모델 1 개 · 수송 계산 없음)` · PDF `litdb/inbox/space_archive/hong_zou_2025_natcomm.pdf` (본문 9 pp) + HTML `litdb/inbox/space_archive/hong_zou_2025_pmc11696891.html` (PMC11696891 · 대조용 · 본문과 같은 글) · **SI 미입수** (HTML 에 MOESM1–6 링크만 — Supplementary Information 8.6 MB · Peer Review File 7.7 MB · Supplementary Data 1–2 · Movie 1) · digested `2026-11-29` · status ✅ · 태그 **[외부]** **[우주]**
-<!-- space: scenario=C,D,E · hyp=H1 · claim=V11 -->
+<!-- space: scenario=C,D,E · hyp= · claim=V11 -->
 
 > elements: Li, N, Ta, Cl, Co, O, Ge, P, S, In
 > methods: DFT, AIMD, Raman

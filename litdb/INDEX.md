@@ -835,6 +835,7 @@ Status 범례: ✅ digest 완료 · ⬜ PDF만(미digest) · 📄 Excel만
 
 > 우주배터리 트랙 (허브 `kb/projects/space_battery_track_2026_11_29.md`) 의 문헌이다. 읽기 목록 한 곳 = `litdb/_curation/space_reading_list.json` (39 항목 · 상태는 digest 유무로 화면이 계산) · 웹앱 /literature 🚀 우주 묶음.
 > digest 머리에 `[우주]` 와 `space:` 한 줄 주석 (scenario · hyp · claim) 을 단다 — 값은 목록과 같아야 한다 (`webapp/tests/test_space_literature.py`).
+> 행 안의 시나리오 · 가설 · V 표기는 **합친 날 값**이다 — 지금 배정의 정본은 읽기 목록 (11-29 배정 고침: arcas2025 · turyshev2026b · wu2026 · hong2025 · dalton2021 · kim2025 · miyazawa2025 · spencerjolly2021 — 목록 `dissent_resolution`).
 > ⛔ **기획 v3.1 FINAL 의 주장 (V01–V30) 은 우리 판정이 아니다** — 원문 대조 판정은 목록 항목의 `our_check` 와 각 digest `## 우주 임무 관점` 에만 둔다. 기획 수치는 문헌 소환값처럼 우리 db 값과 섞지 않는다.
 > 행은 에이전트 보고가 들어오는 대로 더한다 — 11-29 첫 묶음 4 편 (turyshev2026b · wu2026 · arcas2025 · hong2025) + 둘째 묶음 3 편 (dalton2021 · yost2026 · bowens2017 · Starlink 발표는 공개 게시 확인 전까지 보류 — 읽기 목록 note) + 바탕화면 자료 8 편 (사용자 WSL · API 런 `claude -p` 7 편 $18.46 + Codex 시범 1 편 · 브랜치 `litdb-api/2026-11-29` · 메인 세션 대조) · 대조 서술은 `comparison_vs_ours.md` Reference key ([Arcas25Sun] · [Tury26Ops] · [Wu26TR] · [Hong25Cold]) · §B③ (Wu) · §H (Hong · 저온 MD 관측창).
 

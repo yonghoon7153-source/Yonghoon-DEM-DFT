@@ -6,7 +6,7 @@
 # Temperature Dependence of Lithium Anode Voiding in Argyrodite Solid-State Batteries — Spencer Jolly et al. (*ACS Appl. Mater. Interfaces* **2021**, 13, 22708)
 
 > slug `spencerjolly2021_li_anode_voiding_temperature` · DOI `10.1021/acsami.1c06706` · type `exp 전용 (Li | Li₆PS₅Cl | Li 3 전극 · 2 전극 정전류 + EIS + XCT · 원자단위 계산 0)` · PDF `litdb/inbox/2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf` (본문 9 pp) + `2. Sup) …pdf` (SI 10 pp · Fig. S1–S9) · digested `2026-11-29` · status ✅ · 태그 **[외부]** **[우주]**
-<!-- space: scenario=C · hyp=H1,H4 · claim=V10 -->
+<!-- space: scenario=C · hyp=H3,H4 · claim=V10 -->
 
 > elements: Li, P, S, Cl
 > methods: —  (해당 없음 — 목록 기법 0 · 실측은 3 전극 정전류 박리/도금 · PEIS (등가회로 3RC, ZView) · X-선 CT (Zeiss Xradia Versa 510, Avizo 분할) · PXRD 뿐. DFT · MD · XPS · Raman 없음)

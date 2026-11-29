@@ -6,7 +6,8 @@
   "새 digest 는 머리 태그 줄에 [우주] + 본문 한 줄 <!-- space: scenario=… · hyp=… · claim=… --> 를 단다 — 값은 이 목록 항목과 같아야 한다 (웹앱 시험이 대조).",
   "claim 은 기획 주장 등록부 (kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv) 의 V 번호다. 등록부 상태는 기획이 매긴 것 — 우리 확인은 our_check 에만 (원문 digest 를 대조한 뒤).",
   "topic · scenario · hyp 는 Claude 가 기획 원문 (05 등록부 · 02 시나리오 표) 을 보고 단 1차 배정이다 (2026-11-29) — 사용자가 바꾸면 여기만 고친다.",
-  "append 전용 — 항목을 지우지 않는다. 빠진 것은 note 로 적는다."
+  "append 전용 — 항목을 지우지 않는다. 빠진 것은 note 로 적는다.",
+  "2026-11-29 배정 고침 (사용자 '권고대로') — 규칙: 원문이 그 시나리오 · 가설에 직접 자료를 주면 더하고, 자료가 없거나 반사실로만 걸리면 뺀다. 고친 항목은 그 our_check 의 dissent_resolution 에 적고 digest 의 space: 주석도 같이 고쳤다 (Starlink 보류 항목은 되살릴 때 본다)."
  ],
  "claim_register": "kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv",
  "topics": [
@@ -29,7 +30,8 @@
    "topic": "space-heritage",
    "scenario": [
     "B",
-    "C"
+    "C",
+    "D"
    ],
    "hyp": [
     "H1",
@@ -54,7 +56,8 @@
      "where": "litdb/papers/miyazawa2025_iss_assb_demo.md § 우주 임무 관점",
      "basis": "−100 °C 800 h 저하 미검출 (Fig. 7) · 120 °C 진공 500 회 ≥82.6 % (Fig. 6) · 2/8 Mrad 99.6 % (Fig. 9) · ISS 셀 19–23 °C (p12 · Fig. 13) · 434 일 · 562 사이클 (Fig. 14) · 적층압 NR (원문 전체에 압력 없음) · Table 1",
      "caveat": "120/−40 °C 12 회 ≥70 % 는 그림상 경계 (figure-read ≈ 69–70 %) · 120 °C 진공 그림의 출처가 제조사 웹 [13] · 감마 선원 · 선량률 NR · 범례 '8MeV' 오기 · 보관 SOC 원문에 없음 · ISS 사이클은 일식 주기와 묶이지 않았다 (히터 19–23 °C)",
-     "dissent": "API 런 이견 (배정은 안 바꿈): 논문 자신의 목표는 시나리오 D (달 표면 · 월야) — D 추가 제안"
+     "dissent": "API 런 이견 (배정은 안 바꿈): 논문 자신의 목표는 시나리오 D (달 표면 · 월야) — D 추가 제안",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 시나리오 D 더함 (120 °C 보관 · 120/−40 °C 사이클 · −100 °C 보관 = 논문 자신의 달 낮 · 1 년 · 월야 모사)"
     }
    },
    "note": "목록 밖 판정 (API 런 digest · 2026-11-29 · our_check 에 안 넣음 — 이 항목 claim 이 아니다): V17 부분 지지 (Miyazawa 감마 2/8 Mrad 몫만 · e-beam · PKA 최초성은 원문에 없음) · V20 부분 지지 (−50 °C 는 선행연구 값이라는 한 가지만) · V03 원문에 없음 (p2 의 '유인 우주선 LE-LIB 2-고장 허용' 일반 서술뿐)."
@@ -75,7 +78,7 @@
     "C"
    ],
    "hyp": [
-    "H1",
+    "H3",
     "H4"
    ],
    "claim": [
@@ -89,7 +92,8 @@
      "where": "litdb/papers/spencerjolly2021_li_anode_voiding_temperature.md § 우주 임무 관점",
      "basis": "1 MPa · 25 °C CCD < 0.25 mA cm⁻² (p1–3 · Fig. 1b) · 5 MPa · 80 °C 2.5 mA cm⁻² (Fig. 5b,c) 지지 · 60 · 80 °C 의 0.25 · 0.5 는 CCD 하한 (괄호 (0.25, 0.5] · (0.5, 0.75]) · −20 °C 압력 ≈12 MPa (p4 · Fig. 4b · S5) · '모든 음극에 외삽 금지' 지지",
      "caveat": "'저온 voiding' 은 원문이 재지 않았다 — −20 °C 는 쉬는 셀 EIS 만이고 저온 '가속' 은 정적 R_ct–P 와 크리프 문헌에서 나온 저자 외삽 · CCD 판정은 3 전극 셀 (대칭 2 전극은 XCT · 25 cycle 확인용) · 모든 셀 80 °C 사전 압착",
-     "dissent": "API 런 이견 (배정은 안 바꿈): H3 추가 제안 (60 · 80 °C 수송 이득) · H1 근거는 약함 (저온 방치 · 회복 실험 없음)"
+     "dissent": "API 런 이견 (배정은 안 바꿈): H3 추가 제안 (60 · 80 °C 수송 이득) · H1 근거는 약함 (저온 방치 · 회복 실험 없음)",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): hyp H1 뺌 · H3 더함 (60 · 80 °C 수송 이득 자료는 있고 저온 방치 · 회복 자료는 없다)"
     }
    }
   },
@@ -308,7 +312,8 @@
      "where": "litdb/papers/qin2025_self_pressure_sic_anode.md § 우주 임무 관점",
      "basis": "Qin 몫만 — 0 MPa 700 cycle 79.2 % (복합 고분자 전해질 · NCM811) · LPSCl 반쪽셀 10 MPa 200 · 4 MPa 60 · 2 MPa 8 cycle (p17768–9 · Fig. 6 · S30) · 팽윤 · 고온 · 수만 회 미검증 (contradictory 지지)",
      "caveat": "황화물에서 0 MPa 는 없다 (황화물 700 cycle · 전셀은 100 MPa) · 25k–40k cycle · >230 Wh/kg (질량 에너지밀도 미보고 · 파우치 818 Wh L⁻¹ 포장 제외) · 'LEO 최적' 은 원문에 없음 · 자체 압력의 크기는 재지 않았고 대조군이 압력 효과와 PEO-LiTFSI 효과를 가르지 못한다",
-     "dissent": "API 런 이견 (배정은 안 바꿈): H6 (가압 구조 질량 손익) 입력은 정성뿐 — 원문에 가압 장치 · 팩 질량 없음"
+     "dissent": "API 런 이견 (배정은 안 바꿈): H6 (가압 구조 질량 손익) 입력은 정성뿐 — 원문에 가압 장치 · 팩 질량 없음",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 바꾸지 않음 — H6 은 안 더함 (가압 장치 · 팩 질량 정보 없음)"
     }
    }
   },
@@ -363,6 +368,7 @@
     "B"
    ],
    "hyp": [
+    "H3",
     "H5"
    ],
    "claim": [
@@ -376,7 +382,8 @@
      "where": "litdb/papers/kim2025_si_sulfide_ssb_energy_density.md § 우주 임무 관점",
      "basis": "Kim/Nanda 몫만 — >230 Wh/kg 는 재료 수준으로만 있다: 381 (25 °C · 45 mg cm⁻²) / 400.7 Wh kg⁻¹ (50 °C) (p6 Eq. 1 · Table S1 · S2 · Fig. 5b) · 시험 온도 25 · 40 · 50 °C 뿐 (광온도 미입증 지지) · Si 팽윤 · 고온 유지율 하락 (contradictory 지지)",
      "caveat": "같은 셀의 가상 셀 수준은 210.8 / 228.3 Wh kg⁻¹ (< 230) · 저압 / 0 MPa · Si-C · Si-Graphite · 25k–40k LEO 사이클 · 'LEO 최적' 은 원문에 없음 (조립 470 MPa · 적층 30 MPa · 99.9 wt% μm-Si 탄소 없음 · 최대 1000 cycle 전 DoD) · digest 제안: '저압/0 MPa Si-C' 근거 목록에서 이 출처를 빼는 게 맞아 보인다",
-     "dissent": "API 런 이견 (배정은 안 바꿈): H3 이 가장 직접 (25/40/50 °C 첫 방전 95/149/186 · 100 cycle 유지 95/76/79 %) · H6 (Table S2 의 탭 · 포장 질량 가정) 추가 검토"
+     "dissent": "API 런 이견 (배정은 안 바꿈): H3 이 가장 직접 (25/40/50 °C 첫 방전 95/149/186 · 100 cycle 유지 95/76/79 %) · H6 (Table S2 의 탭 · 포장 질량 가정) 추가 검토",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): hyp H3 더함 (25/40/50 °C 첫 방전 · 유지율 자료) · H6 은 안 더함 (실제 팩 · 가압 구조 질량 없음)"
     }
    }
   },
@@ -649,14 +656,14 @@
    ],
    "topic": "space-mission",
    "scenario": [
-    "A",
-    "B"
+    "A"
    ],
    "hyp": [
     "H6"
    ],
    "claim": [
-    "V06"
+    "V06",
+    "V30"
    ],
    "why": "Google Project Suncatcher — LEO AI 인프라 시스템 설계",
    "our_check": {
@@ -666,7 +673,15 @@
      "where": "litdb/papers/arcas2025_suncatcher.md § 우주 임무 관점",
      "basis": "arXiv v2 18 pp 원문 대조 — 650 km (p.3 §2.2 · Fig. 2 · 예시 클러스터 평균 고도) · dawn-dusk SSO ('envision' 구상 · p.2 · p.5) · 81 기 ('illustrative' · p.1 · p.3) · Trillium TPU (방사선 시험 칩 · p.1 · p.5 · p.9) · battery/eclipse 0 건 재현 (storage · shadow · umbra · night 까지 전문 0)",
      "caveat": "650 km · 81 기는 '예시' 값 · Trillium 은 시험 칩이지 비행 탑재 문장 없음 · 등록부 반대증거 칸의 Planet Labs 시제기 · New Glenn · 2029 는 원문에 없음 (원문은 'in-orbit prototype missions' 한 구절) · '히트파이프+라디에이터' 는 시험이 아니라 설계 문장 · 열 수치 0 · 쪽 표기에 TPU 부분 (p.1 · 5–6 · 9–10) 이 빠짐 · Joule 판은 미확인 (PDF = arXiv v2)",
-     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 B 는 반사실로만 걸림 (A 단독이 정확) · V30 의 Suncatcher 몫이 이 digest 로 재현됨 (claim 에 V30 추가 검토)"
+     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 B 는 반사실로만 걸림 (A 단독이 정확) · V30 의 Suncatcher 몫이 이 digest 로 재현됨 (claim 에 V30 추가 검토)",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 시나리오 B 뺌 (원문은 B 를 반사실로만 건드린다) · claim 에 V30 더함 (Suncatcher 배터리 사양 0 재현)"
+    },
+    "V30": {
+     "verdict": "지지 (Suncatcher 몫)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/arcas2025_suncatcher.md § 우주 임무 관점",
+     "basis": "arXiv v2 18 pp 전문 (벡터 그림 속 글자 포함) 에서 battery · energy storage · eclipse · shadow · umbra/penumbra · night 0 회 — 배터리 셀 화학계 · 운용 온도 · kWh · 저온 노출 시간 공개 없음 (V30 의 Suncatcher 몫 재현)",
+     "caveat": "Joule 판은 미확인 (PDF = arXiv v2) · 'Suncatcher' 이름은 PDF 에 0 회 (프로젝트명은 기획 bib 기준) · Starmind · Starcloud · Sunrise 몫은 이 digest 범위 밖 · 등록부 상태 UNVERIFIED 는 기획 판정"
     }
    }
   },
@@ -806,6 +821,7 @@
    ],
    "topic": "space-mission",
    "scenario": [
+    "A",
     "B"
    ],
    "hyp": [
@@ -822,7 +838,8 @@
      "where": "litdb/papers/turyshev2026b_orbital_ai_dc_eclipse_battery.md § 우주 임무 관점 (c)",
      "basis": "0.729 MWh (§III.A p.9 · §XII.B p.37) · 4.9–9.7 t/MW (Eq. 8 · EOL usable system 75–150 Wh/kg · 중복 전) · 7.6 t/MW (부록 F.4 Eq. F5 p.56 · 셀 200 Wh/kg × DoD 0.60 × EOL 0.80 · 포장 · 전력전자 · 중복 · 열제어 제외) — 셋 다 우리 산수로 재현 · '6.46' 은 PDF 전문 0 건",
      "caveat": "기획 02 §2.1 같은 줄의 Starlink급 9.85 t/MW · 50 kW 0.40 t 는 원문 밖 기획 계산 (9.85 = 버스 1.0 MW 기준 · 원문 기준 버스 1.25 MW 면 12.3 · 0.40 t 는 밝힌 가정으로 0.49 t) ⇒ 그 줄 전체는 부분 지지 · 시나리오 B '4.9–9.85 t/MW' 도 기준이 다른 두 끝을 묶은 부분 지지",
-     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 A 도 걸 만함 (기준 설계 = dawn–dusk 고일조) · V21 은 이 논문으로 지지 안 됨 (배터리 온도 언급 0)"
+     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 A 도 걸 만함 (기준 설계 = dawn–dusk 고일조) · V21 은 이 논문으로 지지 안 됨 (배터리 온도 언급 0)",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 시나리오 A 더함 (논문 기준 설계 = dawn–dusk 고일조 LEO) · V21 은 안 더함 (원문에 배터리 온도 없음)"
     }
    },
    "note": "제목 정정 2026-11-29 — PDF 1 쪽 · PDF 메타데이터 · arXiv 여백 도장으로 확인 (arxiv.org 목록 페이지 온라인 대조는 못 했다). 기획 bib 의 옛 제목 'Orbital AI data centers: comprehensive architecture, eclipse battery mass, and nuclear/solar trade-offs' 은 원문에 없다. 일식 배터리는 이 논문의 기준 설계가 아니다 (기준 = 고일조 LEO)."
@@ -844,7 +861,9 @@
    "scenario": [
     "B"
    ],
-   "hyp": [],
+   "hyp": [
+    "H6"
+   ],
    "claim": [
     "V03"
    ],
@@ -856,7 +875,8 @@
      "where": "litdb/papers/dalton2021_iss_liion.md § 우주 임무 관점 (e)",
      "basis": "30 × 134 Ah 직렬 (p.2 · p.11 · p.20 · Fig. 2 · Fig. 20 · '30S1P' 표기 자체는 없음) · LCO/Gr (p.9 · Fig. 9) · ORU 최대 ~430 lb (p.5 · p.6) · 비작동 −40 ~ +60 °C (p.5 · 발사 → 활성화) · 60,000 사이클은 p.5 '10 년 / 60,000 사이클 목표' 로 텍스트에 있음 (등록부의 '텍스트 미검출' 은 이 덱에서 틀림)",
      "caveat": "~77 Wh/kg 은 원문에 없음 (15 kWh ÷ 195 kg = 76.9 재현 · 최대 질량 기준이라 하한) · 2-고장 허용은 과충전 · 과방전 · 과열 제어이고 셀 내부 단락은 원문이 '2-FT 불가 → DFMR' (p.15) · 무전파 증거는 시험 1 건 (살아 있는 셀 6 + 모의 24 · p.18) · +17 ~ +22 °C 는 x 축 없는 대표 그림 한 장의 판독 (figure-read ≈ 17.1–22.5 °C · 능동 열제어 아래 셀 온도 · p.13) · 60,000 은 목표이고 실적은 궤도 ≈16,000 (2019-10-09) · 지상 45,900 (다른 셀 모듈) / 46,200 (비행 로트 셀) · 등록부 쪽 표기 p.5 만으로는 부족 (p.2 · 9 · 10 · 12–15 · 18) · 'ETCS' 는 원문에 없음",
-     "dissent": "에이전트 이견 (배정은 안 바꿈): hyp 에 H6 (LIB 의 좁은 능동 열제어 = H6 비용 항 기준선) · H1 (LIB 도 비작동 −40 °C 요구) 추가 검토 · 시나리오 C (45 °F = 7.2 °C 에서 끔) 도 걸 만함"
+     "dissent": "에이전트 이견 (배정은 안 바꿈): hyp 에 H6 (LIB 의 좁은 능동 열제어 = H6 비용 항 기준선) · H1 (LIB 도 비작동 −40 °C 요구) 추가 검토 · 시나리오 C (45 °F = 7.2 °C 에서 끔) 도 걸 만함",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): hyp H6 더함 (LIB 능동 열제어 설정점 = H6 비용 항의 기준선 자료) · H1 · 시나리오 C 는 안 더함 (요구 사양 · 보호 설정점일 뿐 회복 · 정지 자료가 아니다)"
     }
    },
    "note": "제목 확정 2026-11-29 (PDF 1 쪽) — 기획 bib 은 'Dalton 2021 (IEEE) — ISS Li-ion 배터리' 로만 적었다. NTRS 20210010183 은 기획 bib 값 · PDF 에 없음 (온라인 대조 안 함)."
@@ -881,9 +901,7 @@
     "D",
     "E"
    ],
-   "hyp": [
-    "H1"
-   ],
+   "hyp": [],
    "claim": [
     "V11"
    ],
@@ -895,7 +913,8 @@
      "where": "litdb/papers/hong2025_assb_extreme_cold.md § 우주 임무 관점",
      "basis": "용량 183.19 / 164.8 / 143.78 mAh g⁻¹ (−10 / −30 / −40 °C · 18 mA g⁻¹ · 초록 · p.2 · p.5 · Fig. 4b) · −60 °C 51.94 mAh g⁻¹ (초록 · p.5 · Fig. 4g) · 0.5 ton (p.6 Fig. 4 캡션 · p.7) · 셀 구성 · Li/In 1:40 (p.2 Fig. 1 · p.7) · >200 h (Fig. 4h · 기간만)",
      "caveat": "−60 °C 51.94 는 첫 사이클 값 · 200 h 동안 ≈52 → ≈20 mAh g⁻¹ 로 감소 (figure-read · 76 사이클 · 본문은 '안정') · 용량 유지율은 원문에 없음 · 3.0–4.5 V vs Li⁺/Li · 18 mA g⁻¹ = 0.08 mA cm⁻² (우리 산수) · 온도는 챔버 온도 · 기획 파생 62.4 MPa · 34.3:1 · 120 mg 는 원문에 없음 (본문 p.7 · 초록 값으로 계산되고 서로 맞음 · metric ton · φ10 mm 면 62.4 MPa 재현 · SI 확인 불필요)",
-     "dissent": "에이전트 이견 (배정은 안 바꿈): H1 (방치 뒤 회복) 데이터는 원문에 없음 — 기획 Tier 4 쪽 '저온 작동' 증거"
+     "dissent": "에이전트 이견 (배정은 안 바꿈): H1 (방치 뒤 회복) 데이터는 원문에 없음 — 기획 Tier 4 쪽 '저온 작동' 증거",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): hyp H1 뺌 (방치 뒤 회복 자료 없음 — 저온 '작동' 증거)"
     }
    }
   },
@@ -1066,7 +1085,7 @@
    ],
    "why": "Starlink 팩 실적 · 진공 아크 교훈 — 제목은 digest 에서 확인",
    "our_check": {},
-   "note": "보류 2026-11-29 — digest (barsa2026_starlink_batteries_abw · 487 줄 · V09 부분 지지 제안) 와 슬라이드 렌더 14 장은 git 에 안 들어가는 litdb/inbox/_hold/barsa2026_starlink_batteries_abw/ 에 둔다. 덱의 글 층 4 · 5 쪽에 'MAY CONTAIN U.S. EXPORT-CONTROLLED DATA – SPACEX PROPRIETARY & CONFIDENTIAL' (거의 흰색 5 pt) 이 있고, 기획 bib 의 nasa.gov 게시 주소는 이 환경에서 열 수 없어 공개본인지 확인 못 했다. 1저자가 공개 게시를 확인하면 되살린다 (렌더는 이력 9b5a49f2f 에 남아 있다 · 이력 삭제는 1저자 결정)."
+   "note": "보류 2026-11-29 — digest (barsa2026_starlink_batteries_abw · 487 줄 · V09 부분 지지 제안) 와 슬라이드 렌더 14 장은 git 에 안 들어가는 litdb/inbox/_hold/barsa2026_starlink_batteries_abw/ 에 둔다. 덱의 글 층 4 · 5 쪽에 'MAY CONTAIN U.S. EXPORT-CONTROLLED DATA – SPACEX PROPRIETARY & CONFIDENTIAL' (거의 흰색 5 pt) 이 있고, 기획 bib 의 nasa.gov 게시 주소는 이 환경에서 열 수 없어 공개본인지 확인 못 했다. 1저자가 공개 게시를 확인하면 되살린다 (렌더는 2026-11-29 브랜치 이력에서도 지웠다 — 사용자 '권고대로' (공개 확인 불가 = 불확실 → 삭제) · 대피 브랜치를 다시 써서 force-with-lease · 옛 커밋 9b5a49f2f 는 GitHub 캐시 · 받아 간 사본에 남을 수 있다)."
   },
   {
    "key": "wu2026_sulfide_assb_dual_stage_thermal_runaway",
@@ -1085,7 +1104,8 @@
    "topic": "space-thermal",
    "scenario": [
     "A",
-    "B"
+    "B",
+    "D"
    ],
    "hyp": [
     "H3"
@@ -1101,7 +1121,8 @@
      "where": "litdb/papers/wu2026_sulfide_assb_dual_stage_thermal_runaway.md § 우주 임무 관점",
      "basis": "100 % SOC Tonset 163.0 ± 8.5 / Ttr 231.7 ± 2.6 °C (p.2 · Fig. 1a) · 0 % SOC 239 / 304.7 °C 열폭주 (p.2) · Li₄GeS₄ 204.0 / 324.0 °C (p.9) · SO₂/O₂ 는 1 단계에서만 (Fig. 2c · 3i · 4d) · '163 °C ≠ 운전 상한' (Methods p.11 HWS 100 °C 시작)",
      "caveat": "100 % SOC = 4.5 V vs Li⁺/Li (우리 창 4.25 V 보다 높다) · 50 MPa 는 구동 중 값이고 ARC 시험 중 가압은 원문에 없음 · ARC 반복 수 n 미기재 (SI 미입수) · Li₄GeS₄ 는 열폭주를 늦출 뿐 못 막는다 (Fig. 5f) · '0 % SOC 에서조차 열폭주' 해석은 부분 지지 (실험실 셀 한 형식 · 기전 미설명) · '40–70 °C 달력열화와 혼동 금지' 는 이 논문으로 판정 불가 · 초록 'below 160 °C' 는 본문 자료와 어긋나 인용 금지",
-     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 D (달 정오 >100 °C 내열) 에도 걸리는 자료"
+     "dissent": "에이전트 이견 (배정은 안 바꿈): 시나리오 D (달 정오 >100 °C 내열) 에도 걸리는 자료",
+     "dissent_resolution": "2026-11-29 반영 (사용자 '권고대로'): 시나리오 D 더함 (달 정오 >100 °C 내열에 바로 걸리는 열 자료)"
     }
    }
   }

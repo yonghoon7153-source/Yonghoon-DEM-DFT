@@ -8,7 +8,7 @@
 
 > slug `turyshev2026b_orbital_ai_dc_eclipse_battery` · arXiv `2608.27499v1 [physics.gen-ph]` (여백 도장 2026-08-27 · 원고 날짜 2026-08-31) · DOI 없음 (preprint · 심사 전) · type `시스템 공학 해석 모델 (원자 단위 계산 0 · 실험 0 · 수치 모의 0)` · PDF `litdb/inbox/space_archive/arxiv_2608.27499_turyshev_ops.pdf` (58 pp · 그림 6 · 표 21 · 식 1–116 + 부록 A–F) · digested `2026-11-29` · status ✅
 > 태그 **[외부] [우주]** · 우주배터리 읽기 목록 key `turyshev2026b_orbital_ai_dc_eclipse_battery` (space-mission · 시나리오 B · 가설 H6 · 주장 V08)
-<!-- space: scenario=B · hyp=H6 · claim=V08 -->
+<!-- space: scenario=A,B · hyp=H6 · claim=V08 -->
 
 > elements: (없음 — 궤도 데이터센터 시스템 모델 · 배터리 화학계 지정 없음 · 원자 단위 소재 0)
 > methods: — (용어집 목록 밖 · 해석적 질량 · 열 · 신뢰성 · 대기행렬 · 재고 모델)

@@ -7,7 +7,7 @@
 # Towards a future space-based, highly scalable AI infrastructure system design — Agüera y Arcas et al. (*arXiv*:2511.19468v2, 2026 · Google)
 
 > slug `arcas2025_suncatcher` · arXiv `2511.19468v2` [cs.DC] (v2 = **2026-06-17**, PDF 옆띠 표기) · Joule 판 DOI `10.1016/j.joule.2026.102678` (**기획 bib 값 — 이 PDF 안에는 없다 · 우리 미확인**) · type `system-design (궤도역학 수치 + 광링크 예산 + 양성자 조사 시험 + 발사비 학습곡선 · 소재·DFT 0)` · PDF `litdb/inbox/space_archive/arxiv_2511.19468_suncatcher.pdf` (18 pp = 본문 12 + 참고문헌 5 + SI 1) · digested `2026-11-29` · status ✅ · 태그 **[외부] · [우주]**
-<!-- space: scenario=A,B · hyp=H6 · claim=V06 -->
+<!-- space: scenario=A · hyp=H6 · claim=V06,V30 -->
 
 > elements: (없음 — 화학 · 소재 0 인 우주 데이터센터 시스템 설계 논문 · 원소 선언을 비워 토큰스캔을 끈다)
 > methods: (없음 — 목록 기법 0 · 실제로 쓴 것은 궤도 ODE 적분 · 광링크 예산 · 양성자 조사 시험 · 학습곡선 — 본문 4 장)

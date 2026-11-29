@@ -8,7 +8,7 @@
 # International Space Station Lithium-Ion Battery Safety Considerations — Penni J. Dalton (IEEE Huntsville Power and Energy Society 발표 · NASA GRC · 2021-02)
 
 > slug `dalton2021_iss_liion` · DOI 없음 (발표 자료) · NTRS `20210010183` (**기획 bib 값 — 이 PDF 안에는 없다 · 우리 미확인**) · type `talk-slides (space-heritage · 설계 요구 · 안전 기능 · 남용 · MMOD · 열폭주 전파 시험 · 궤도 텔레메트리 — 소재 · DFT 0)` · PDF `litdb/inbox/space_archive/dalton_2021_ieee_iss_liion.pdf` (22 슬라이드 = 본편 18 + 간지 'Backup' 1 + Backup 3) · digested `2026-11-29` · status ✅ · 태그 **[외부] · [우주]**
-<!-- space: scenario=B · hyp= · claim=V03 -->
+<!-- space: scenario=B · hyp=H6 · claim=V03 -->
 
 > elements: Li, Co, O, C
 > methods: — (목록 기법 0 · 실제 내용 = 설계 요구 · 셀 남용 시험 · MMOD 초고속 충돌 시험 · 열폭주 전파 시험 · LEO 사이클 수명 시험 · 궤도 텔레메트리 — 본문 4 장)
