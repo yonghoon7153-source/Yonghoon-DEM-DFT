@@ -1,0 +1,1047 @@
+{
+ "slug": "kim2025_si_sulfide_ssb_energy_density",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+  "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Process for fabricating each layer and structure of the Si|LPSCl|NMC811 SSB, outlining suitable dry/wet processing method for each component.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.3,
+    552.9,
+    218.7
+   ],
+   "w": 2118,
+   "h": 620,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.697
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Room temperature (25 °C) galvanostatic cycling performance of the Si|LPSCl|NMC811 SSB. a) Charge and discharge curves of a full cell with a loading of 13.4 mg cm−1 of NMC811 under various current densities. b) The rate capability evaluation results with an NMC811 mass loading of 13.4 mg cm−2. c) Charge and discharge curves of a full cell with a loading of 13.4 mg cm−1 of NMC811 at 25 °C under ﬁxed charging current density of 0.05 mA cm−2 and varying discharging current densities. d) Long cycle stability of a full cell under the current density of 1 mA cm−2, corresponding to a C-rate of 1/2.6C.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.1,
+    550.1,
+    364.3
+   ],
+   "w": 2118,
+   "h": 1223,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.9
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. a) Initial cycling performance of the Si|LPSCl|NMC811 SSB with an NMC811loading of 45 mg cm−1. b) Long-cycle cycling performance at 1 mA cm−2. 1 mA cm−2 corresponds to a C-rate of 1/9C.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    71.2,
+    552.9,
+    226.1
+   ],
+   "w": 2118,
+   "h": 647,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Cycling performance of the Si|LPSCl|NMC811 SSB evaluated at elevated temperature (50 °C) with an NMC811loading of 50 mg cm−2. a) Initial cycle voltage proﬁle of a cell with an NMC811 mass loading of 50 mg cm−2, and b) results of a stability test over 20 cycles under current density of 0.2 mA cm−2. 1 mA cm−2 corresponds to a C-rate of 1/10C.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    556.6,
+    552.9,
+    689.8
+   ],
+   "w": 2118,
+   "h": 556,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.917
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) A graph comparing the current density and speciﬁc energy density of sulﬁde-type SSBs utilizing Si negative electrodes with an energy density above 200 Wh kg−1 from previous studies and this work. b) Strategies to achieve an energy density of >400 Wh kg−1 at the commercial cell stage.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.4,
+    552.9,
+    203.7
+   ],
+   "w": 2118,
+   "h": 556,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.835
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. SSB state of charge (SOC) and discharge (SOD) dependent impedance, Li-Si stoichiometry evolutions, and impedance evolution versus galvanostatic cycling. In Situ EIS Nyquist proﬁles as a function of a) SOC and b) SOD. c) The illustration of ECM ﬁtting in Nyquist plot at 4.3 V, where Rb refers to bulk and grain boundary resistance, and Rint refers to entire interfacial resistances that cover all CEI, SEI, and charge transfer resistances from both sides. The calculated ECM ﬁtting value summarized for d) charging, e) discharging. (In site zooms in the bulk resistance proﬁles as function of SOC and SOD. f) The quantitative analysis results of diﬀerent LixSi alloy as a function of SOC and SOD. (The results were derived by tracking the capacity at diﬀerent voltage step, and convert to the mole ratio between Li and Si) Note that Si loading is 0.62 mg cm−2, and assuming the lithium diﬀu",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.0,
+    550.1,
+    490.7
+   ],
+   "w": 2118,
+   "h": 1750,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.851
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Structure and behavior of the Si|LPSCl|NMC811 SSB before/after lithiation and delithiation and Raman mapping of the interface region between silicon and LPSCl. SEM cross-sectional images, of the interface between the silicon /LPSCl interface. Cross sectional SEM micrograph of the SSB at a) pristine state, b) fully charged state, and after c) 30 discharge cycles. The cross-sectional Raman mapping and spatial distribution of each cluster for negative electrode side of the d) as-prepared sample, e) sample fully charged to 4.3 V versus Li/Li+. Spatial distribution of each cluster on the positive electrode side for f) as-prepared sample, g) sample fully charged to 4.3 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.5,
+    552.9,
+    414.7
+   ],
+   "w": 2118,
+   "h": 1436,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.547
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 12,
+   "file": "fig_8.png",
+   "caption": "Figure 8. XPS analysis results of the SEI and CEI, and the corresponding DFT calculations. a) XPS analysis of the Li 1s peak for the negative electrode side of charged and discharged samples, and b) quantitative pie charts for each component. c) XPS analysis of the S 2p peak for the neg- ative electrode side of charged and discharged samples, and d) quantitative pie charts for each component. e) XPS analysis of the O 1s peak for the positive electrode side of charged, and discharged samples, and f) quantitative pie charts for each component. g) XPS analysis of the Cl 2p peak for the positive electrode side of charged, and discharged samples, and h) quantitative pie charts for each component. i) Optimized structure of NbOCl3 and the corresponding orbital positions, constructed from the results of DFT calculations, and simulated XPS spectrum of NbOCl3. j) Optimized structure of LiNbO3 and ",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.3,
+    550.1,
+    556.7
+   ],
+   "w": 2118,
+   "h": 2027,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.764
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 14,
+   "file": "fig_9.png",
+   "caption": "Figure 9. TEM micrographs and EDS mapping of the NMC positive electrodes before/after cycling. a) TEM and EDS mapping and b) EDS spectra of pristine LNO-NMC811 particles and c) TEM and EDS mapping and d) EDS spectra of LNO-NMC811 particles after 1000 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.3,
+    550.0,
+    391.7
+   ],
+   "w": 2118,
+   "h": 1341,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.52
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 15,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Schematic illustration of interfacial degradation phenomena in a Si|LPSCl|NMC811 SSB after intensive cycling (>1000 cycles). The positive electrode (NMC811) decomposition and CEI evolution dominate the fading mechanisms and the proposed strategies to further improve the high energy density Si sulﬁde SSBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    71.1,
+    552.9,
+    291.3
+   ],
+   "w": 2118,
+   "h": 918,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.71
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Web of science (WOS) keywords (k#) search including k1: Solid state electrolyte, k2: Sulfide solid state electrolyte, k3: Thin separator/sheet-type separator, k4: Silicon electrode, k5: dry processing, k6: wet processing, and k7: 400 Wh kg-1). (Highlighting the statistics numbers of existing literatures in related to our work novelty)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    110.9,
+    529.8,
+    426.9
+   ],
+   "w": 1933,
+   "h": 1317,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.801
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. SEM image of LPSCl particle size, highlighting the d50 is approximately 5 micro-meters.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    101.2,
+    522.4,
+    403.0
+   ],
+   "w": 1902,
+   "h": 1259,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.082
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Illustration depicting the selection of appropriate processes for forming each layer in the Si|LPSCl|NMC811 cell configuration.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    530.3,
+    290.9
+   ],
+   "w": 1935,
+   "h": 784,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.708
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. A price comparison table analyzing the cost of nanosized and microsized silicon across five detailed categories. The unit prices for each material are based on those available from Sigma-Aldrich.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.2,
+    442.7
+   ],
+   "w": 1943,
+   "h": 1516,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.839
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. The rheology evaluation results for slurries with nano-sized silicon particles and micro-sized silicon particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    532.3,
+    342.2
+   ],
+   "w": 1944,
+   "h": 998,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.968
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Image of the Si electrode cast using slurry made with µmSi. Each square in the background grid measures 0.5 inches on each side.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.4,
+    532.2,
+    365.2
+   ],
+   "w": 1943,
+   "h": 1192,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.208
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. The results of the Si|LPSCl|NMC811 configuration measured after fabricating the negative electrode with a slurry containing nanosized silicon..",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.1,
+    270.6
+   ],
+   "w": 1943,
+   "h": 799,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. The long-cycle stability evaluation results at 0.5 C for the Si|LPSCl|NMC811 cell with an NMC811 mass loading of 8.4 mg cm⁻².",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    532.2,
+    235.8
+   ],
+   "w": 1943,
+   "h": 555,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.871
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. The voltage profiles of the initial two cycles and the 14-cycle stability evaluation results for the Si|LPSCl|NMC811 cell with an NMC811 mass loading of 45 mg cm⁻², where the active material ratio in the composite was set to 90%.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    126.8,
+    532.3,
+    317.7
+   ],
+   "w": 1944,
+   "h": 796,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. a) Voltage profile of a cell with a loading of 19 mg cm-1 of NMC811 under current densities of 0.1-2 mA cm-2 at 40 oC. d) Long cycle stability of a cell with 19 mg cm-1 of NMC811 loading under the current density of 2 mA cm-2 at 40 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    526.1,
+    270.3
+   ],
+   "w": 1917,
+   "h": 798,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Voltage profile of a cell with a loading of 25 mg cm-1 of NMC811 under current densities of a) 0.4-2.8 mA cm-2. b) 3.2-5.6 mA cm-2 at 50 oC. c) Long cycle stability of a cell with 25 mg cm-1 of NMC811 loading under the current density of 3.2 mA cm-2 at 50 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    530.7,
+    208.0
+   ],
+   "w": 1937,
+   "h": 538,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.823
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. The measurement results for the Si|LPSCl|NMC811 cell with an NMC811 mass loading of 13.2 mg cm⁻² at room temperature, 40 °C, and 50 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.2,
+    262.8
+   ],
+   "w": 1943,
+   "h": 766,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.894
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. XRD results of silicon in the pristine state and after charging to 3.9V and 4.3V.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    286.0
+   ],
+   "w": 1931,
+   "h": 863,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. a Actual image of the uniquely designed cell for three-electrode measurements, b schematic representation showing the connected electrodes in the three-electrode cell setup.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    531.0,
+    305.3
+   ],
+   "w": 1938,
+   "h": 844,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.653
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 17,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. a Voltage profile of the first two cycles for the cell using LNO-coated NMC. b Voltage profile of the first two cycles for the cell using Al₂O₃-coated NMC. c Cycle stability evaluation for each cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.2,
+    442.4
+   ],
+   "w": 1931,
+   "h": 1515,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.895
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 18,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. The Nyquist plots for three electrode cell with Si|LPSCl|NMC811 at 16th cycle, the impedance spectra of a the total cell (WE-CE), b the NMC side (WE), and c the Si side (CE). The red dots represent the raw data of the impedance spectra from high frequency to low frequency, and the black line serves as the fitting line for further DRT analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    529.3,
+    238.5
+   ],
+   "w": 1931,
+   "h": 665,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.958
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 19,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. DRT analysis results of total cell impdedance, measured every 10 cycles during the initial 30 cycles of operation in two electrode cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    436.5
+   ],
+   "w": 1931,
+   "h": 1490,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.952
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 20,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. a. The GITT analysis results as a function of b. SOC or c. SOD",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    529.3,
+    255.9
+   ],
+   "w": 1931,
+   "h": 639,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 21,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Schematic illustration of structural changes during operation, and EDS mapping of the silicon element in the pristine state, when fully charged, and after 30 discharge cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    277.6
+   ],
+   "w": 1931,
+   "h": 828,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.292
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 22,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. The cross-sectional SEM images of the positive electrode for a pristine, b fully charged, and c discharged after 30 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.4,
+    209.5
+   ],
+   "w": 1944,
+   "h": 544,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.244
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 23,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. a) The cross-sectional Raman results and spatial distribution of each cluster for negative electrode side. a) sample charged up to 3.6 V, b) sample charged up to 4.0 V, c) sample discharged back to 3.6 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    523.8,
+    333.5
+   ],
+   "w": 1908,
+   "h": 962,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.74
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 24,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. The distribution of the 425 cm-1 peak (LPSCl electrolyte) for a. as-prepared sample, b. sample charged up to 3.6 V, c. sample charged up to 4.0 V, d. sample fully charged to 4.3 V, e. sample discharged back to 3.6 V",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    102.9,
+    530.1,
+    367.9
+   ],
+   "w": 1934,
+   "h": 1105,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.625
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 25,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. Similarity loading for each cluster: a. as-prepared sample, b. sample charged up to 3.6 V, c. sample charged up to 4.0 V, d. sample fully charged to 4.3 V, e. sample discharged back to 3.6 V",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    530.9,
+    342.8
+   ],
+   "w": 1938,
+   "h": 1100,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.684
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 26,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. Cross-sectional image of the silicon/LPSCl interface obtained after FIB processing, acquired in BSE mode. The contrast variations within the silicon layer suggest the presence of multiple coexisting phases rather than a single-phase structure.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    514.6,
+    395.1
+   ],
+   "w": 1870,
+   "h": 1318,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.111
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 27,
+   "file": "fig_S26.png",
+   "caption": "Figure S26. (a) TEM image obtained after FIB processing, (b) EDS spectra collected from each designated site, and (c) selected area electron diffraction (SAED) patterns acquired from four distinct regions within the silicon layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    530.1,
+    463.2
+   ],
+   "w": 1934,
+   "h": 1602,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.184
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 28,
+   "file": "fig_S27.png",
+   "caption": "Figure S27. XPS analysis of the C 1s peak for the Si side after charge and dishcharge..",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    436.7
+   ],
+   "w": 1931,
+   "h": 1491,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.961
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 29,
+   "file": "fig_S28.png",
+   "caption": "Figure S28. XPS analysis of the P 2p peak for the negative electrode side after one cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    186.0,
+    511.1,
+    428.1
+   ],
+   "w": 1855,
+   "h": 1010,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 30,
+   "file": "fig_S29.png",
+   "caption": "Figure S29. a) XPS analysis of the O 1s peak for the positive electrode side of pristine sample, and b) quantitative pie charts for each component. c) XPS analysis of the Cl 2p peak for the positive electrode side of pristine samples, and d) quantitative pie charts for each component.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    521.1,
+    387.4
+   ],
+   "w": 1897,
+   "h": 1286,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.745
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 31,
+   "file": "fig_S30.png",
+   "caption": "Figure S30. XPS analysis of the S 2p peak for the positive electrode side after one cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    231.9
+   ],
+   "w": 1931,
+   "h": 638,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.834
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 32,
+   "file": "fig_S31.png",
+   "caption": "Figure S31. TEM and SAED pattern analysis of cycled NMC811 samples, along with the simulated diffraction patterns of LiNi₀.₈₃Co₀.₁₁Mn₀.₀₆O₂ and LiNi₀.₈Co₀.₁Mn₀.₁O₂ along the Z = [110] zone axis.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    533.3
+   ],
+   "w": 1931,
+   "h": 1894,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.443
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 7,
+   "file": "tab_1.png",
+   "caption": "Table 1. Details of studies on sulﬁde ASSBs utilizing Si negative electrodes with a material level energy density exceeding 200 Wh kg−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.8,
+    227.5,
+    540.5,
+    370.1
+   ],
+   "w": 2062,
+   "h": 595,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2. List of strategies for enhancing energy density.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.8,
+    457.4,
+    498.4,
+    713.3
+   ],
+   "w": 1887,
+   "h": 1067,
+   "dpi": 300,
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.971
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 33,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Detailed conditions and information on the materials used in the construction of cells for electrochemical test .",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    589.3,
+    835.9
+   ],
+   "w": 2108,
+   "h": 2998,
+   "dpi": 260,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.938
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 34,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Detailed conditions and information on the materials used in the construction of cells for electrochemical test.",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    589.3,
+    835.9
+   ],
+   "w": 2108,
+   "h": 2998,
+   "dpi": 260,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 37,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Information on the impedance contributions of each process as determined through DRT analysis. Process Impedance resources Frequency (Hz) P1 Bulk including grain boundary impedance from solid electrolyte 106 P2 Chemical contact impedance: SEI and CEI 105 to 104 P3 Mechanical contact impedance of active material-SE and/or electrode-current collector 104 to 103 P4 Si particles contact impedance 103 P5 Charge transfer impedance: NMC/LiNbO3 coating layer and CEI degradations; Si electrode 10",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    104.4,
+    528.4,
+    304.4
+   ],
+   "w": 1923,
+   "h": 834,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.758
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 38,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Information on the Raman peak positions, the interpretation of each peak, and the corresponding materials from which the peaks were detected. Raman Shift (cm-1) Peak Assignment Source References 232 S-P-S bending mode of PS43- 1 425 symmetric stretching (ν₁) mode of the PS₄³⁻ 2 LPSCl 546 Antisymmetric stretching (ν₃) vibrations 3 575 PS43− 3 520 Crystal Si first‐order transverse optical 4 (TO) phonon mode 488 Amorphous Si 5 235 Li12Si7 + Li15Si4 6 Silicon 289 Li12Si7 + Li15Si4 6 371 Li12Si7 + Li15Si4 6 805 Li12Si7 + Li15Si4 6 Li2S as oxidation byproduct 460 S-S bending in Li2Sx 7,8",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    528.2,
+    373.6
+   ],
+   "w": 1922,
+   "h": 1222,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.868
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 39,
+   "file": "tab_S5.png",
+   "caption": "Table S5. The surface composition (at. %) of the Si side obtained from XPS analysis C Li O Si F N S Cl Cu P Na Pristine 11.8 0.0 34.0 51.6 1.2 0.6 0.0 0.0 0.8 0.0 0.1 Charged 15.6 44.1 37.3 0.9 0.3 0.3 0.8 0.6 0.0 0.0 0.0 Discharged 40.1 29.5 28.1 1.3 0.1 0.1 0.6 0.4 0.0 0.1 0.0",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    104.4,
+    528.2,
+    217.5
+   ],
+   "w": 1922,
+   "h": 472,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.899
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 39,
+   "file": "tab_S6.png",
+   "caption": "Table S6. The surface composition (at. %) of the NMC side obtained from XPS analysis Li O Co Mn C F Cl P S Si N Cu Pristine 10.0 6.4 0.1 0.1 40.0 34.3 1.5 1.4 5.9 0.4 0.0 0.1 Charged 5.2 5.6 0.0 0.1 35.6 45.5 1.4 1.5 5.0 0.1 0.2 0.0 Discharged 5.9 6.4 0.0 0.1 40.8 38.2 1.5 1.5 5.1 0.3 0.1 0.0",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    218.1,
+    528.2,
+    331.3
+   ],
+   "w": 1922,
+   "h": 473,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 40,
+   "file": "tab_S7.png",
+   "caption": "Table S7. DFT computational data. Coordinates of optimized geometry for LiNbO3 Atom X Y Z Nb -0.41084 0.157721 -1.151 O -0.65111 1.237978 -1.96026 O -0.90977 -1.04741 -1.44812 O -0.15744 0.513703 0.148478 Li -1.33765 -2.18782 -1.73963",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    481.5,
+    226.4
+   ],
+   "w": 1728,
+   "h": 609,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 40,
+   "file": "tab_S8.png",
+   "caption": "Table S8. DFT computational data. Coordinates of optimized geometry of NbOCl3 Atom X Y Z Nb -2.0317 -0.31195 -1.55957 O -2.82429 -1.38471 -1.56214 Cl -1.67731 1.285589 -0.64338 Cl -0.8785 0.700008 -2.63808 Cl -0.37789 -0.66423 -0.79382",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    227.0,
+    478.0,
+    372.9
+   ],
+   "w": 1713,
+   "h": 609,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Nyquist plots to present impedance measurement in pellet LPSCl under room temperature, 40 mg of each sample cold-pressed in 6 mm PEEK mold cell under 500 Mpa for 3 mins. Their corresponding thickness are measured at 898 um, And calculated conductivity values are derived at 2.275 mS cm-1 for LPSCl.",
+   "rotated_deg": 0,
+   "bbox": [
+    90,
+    120,
+    470,
+    435
+   ],
+   "w": 1584,
+   "h": 1313,
+   "dpi": 300,
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "manual_crop": "도구가 벡터 그림(이미지 0 · 드로잉 26)을 그래픽 없음으로 제외 — 큐레이터가 축 텍스트 좌표로 손 크롭 (2026-11-29)"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 6,
+   "caption_below": false
+  }
+ ]
+}

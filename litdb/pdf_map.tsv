@@ -689,3 +689,12 @@ wu2026_sulfide_assb_dual_stage_thermal_runaway	space_archive/wu_cui_2026_natcomm
 dalton2021_iss_liion	space_archive/dalton_2021_ieee_iss_liion
 yost2026_nasa_smallsat_soa_power	space_archive/nasa_smallsat_soa_2026_power
 bowens2017_iss_liion_startup_cycling	space_archive/iss_liion_startup_cycling
+# ── 2026-11-29 우주배터리 바탕화면 자료 (사용자 WSL inbox · 파일명 = '<읽기 번호>. <원제>' · 이 컨테이너 inbox 에는 없다)
+kim2025_si_sulfide_ssb_energy_density	7c. pushing the limits maximizing energy density
+kim2026_agc_anodeless_lowtemp_pouch	3. low-temperature operation of ag
+miyazawa2025_iss_assb_demo	1. space demonstration of all-solid-state
+pei2025_assb_abnormal_thermal_crack_dendrite	4. all-solid-state battery safety in abnormal thermal
+qin2025_self_pressure_sic_anode	7a. self-pressure silicon
+spencerjolly2021_li_anode_voiding_temperature	2. temperature dependence of lithium anode voiding
+yan2026_lif_libo2_si_anode_no_external_pressure	7b. liflibo2
+zhang2023_cryotem_tm_interdiffusion_se_poisoning	5b. transition-metal interdiffusion

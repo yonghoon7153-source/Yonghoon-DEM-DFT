@@ -236,6 +236,15 @@
    "revision": "서론의 이전 연구 결과(-50°C)와 본 실증 셀 Table 1(-40~120°C)을 명확히 분리 표기",
    "ours": [
     {
+     "key": "miyazawa2025_iss_assb_demo",
+     "title": "Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station",
+     "verdict": "반박 (v3.0 의 −50 °C 주장 · 등록부의 정정 문장은 지지)",
+     "base": "반박",
+     "date": "2026-11-29",
+     "where": "litdb/papers/miyazawa2025_iss_assb_demo.md § 우주 임무 관점",
+     "caveat": "−50 °C 는 서론의 선행연구 [12] 값이고 이 실증 셀의 값이 아니다"
+    },
+    {
      "key": "nasa_smallsat_soa_2026",
      "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
      "verdict": "원문에 없음",
@@ -254,7 +263,17 @@
    "url": "https://www.mdpi.com/2226-4310/12/6/514",
    "supports": "Table 1(+20~120/-40~120°C), Fig.7(-100°C 800h 저하 미검출), Fig.6(120°C 진공 500회 ≥82.6%), Fig.8(120/-40°C 12회 ≥70%), Fig.9(2/8 Mrad 99.6%), Sec 4.2(ISS 19~23°C) HTML 원문 확인",
    "revision": "핵심 수치는 VERIFIED(HTML 원문 확인)로 승격; 미공개 적층압은 NR 유지, 로컬 PDF 확보 상태 별도 관리",
-   "ours": []
+   "ours": [
+    {
+     "key": "miyazawa2025_iss_assb_demo",
+     "title": "Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station",
+     "verdict": "지지 (단서 2)",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/miyazawa2025_iss_assb_demo.md § 우주 임무 관점",
+     "caveat": "120/−40 °C 12 회 ≥70 % 는 그림상 경계 (figure-read ≈ 69–70 %) · 120 °C 진공 그림의 출처가 제조사 웹 [13] · 감마 선원 · 선량률 NR · 범례 '8MeV' 오기 · 보관 SOC 원문에 없음 · ISS 사이클은 일식 주기와 묶이지 않았다 (히터 19–23 °C)"
+    }
+   ]
   },
   {
    "id": "V03",
@@ -373,7 +392,17 @@
    "url": "10.1021/acsami.1c06706",
    "supports": "1 MPa 25/60/80°C 임계전류(<0.25, 0.25, 0.5 mA/cm²) 및 5 MPa 80°C 2.5 mA/cm² 확인",
    "revision": "핵심 대칭셀 벤치마크로 PARTIALLY VERIFIED; 모든 음극(흑연/Si)에 동일 수치 외삽 금지",
-   "ours": []
+   "ours": [
+    {
+     "key": "spencerjolly2021_li_anode_voiding_temperature",
+     "title": "Temperature Dependence of Lithium Anode Voiding in Argyrodite Solid-State Batteries",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/spencerjolly2021_li_anode_voiding_temperature.md § 우주 임무 관점",
+     "caveat": "'저온 voiding' 은 원문이 재지 않았다 — −20 °C 는 쉬는 셀 EIS 만이고 저온 '가속' 은 정적 R_ct–P 와 크리프 문헌에서 나온 저자 외삽 · CCD 판정은 3 전극 셀 (대칭 2 전극은 XCT · 25 cycle 확인용) · 모든 셀 80 °C 사전 압착"
+    }
+   ]
   },
   {
    "id": "V11",
@@ -413,7 +442,17 @@
    "url": "10.1038/s41467-026-79291-1",
    "supports": "5°C 저온 포메이션 시 Li-Ag 합금화 억제로 실패하나, 45°C 초기 활성화 후 5°C에서 250사이클 87% 용량 유지",
    "revision": "Ag-C 배제 철회; 45°C 활성화->5°C 250사이클 87% 반영 및 음극 최적화(Ag-C·Si계·흑연계)를 열린 연구 문제로 유지",
-   "ours": []
+   "ours": [
+    {
+     "key": "kim2026_agc_anodeless_lowtemp_pouch",
+     "title": "Low-temperature operation of Ag–C based anodeless all-solid-state pouch cells",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/kim2026_agc_anodeless_lowtemp_pouch.md § 우주 임무 관점",
+     "caveat": "87 % 는 1 포메이션 뒤 첫 사이클 기준 · 0.2 C · 4 MPa · 12 mAh 단층 파우치 · 반복 수 미표기 · Source Data 로는 86.2 % · 5 °C 용량은 45 °C 의 약 2/3 · '지상/발사 전 포메이션 가능' 과 '수만 회 LEO 리튬 재고 한계' 는 원문에 없음 · 최저 시험 온도 5 °C (영하 없음) · 논문 NEB 장벽은 근거로 쓰지 않는다 (digest §10)"
+    }
+   ]
   },
   {
    "id": "V14",
@@ -453,7 +492,17 @@
    "url": "10.26599/NRE.2025.9120155",
    "supports": "Pei 2025가 비등온 열응력 균열/덴드라이트를 다룬다는 사실 확인",
    "revision": "유력 연구 공백(HYPOTHESIS/PARTIALLY VERIFIED)으로 유지하되 '세계 최초' 표현 금지",
-   "ours": []
+   "ours": [
+    {
+     "key": "pei2025_assb_abnormal_thermal_crack_dendrite",
+     "title": "All-solid-state battery safety in abnormal thermal situations: Crack propagation and lithium dendrite growth",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/pei2025_assb_abnormal_thermal_crack_dendrite.md § 우주 임무 관점",
+     "caveat": "Pei 의 '비등온' 은 고정 고온 기울기 290–330 K · LLZO · 열팽창 계수 값 미공개라 'CTE 불일치' 근거로는 값이 비어 있다 · '미개척' 은 한 논문으로 판정할 수 없다 · 실험 검증 · 수렴 시험 없음 · 등록부 서지의 호 (2) 표기는 PDF 에서 확인 못 함"
+    }
+   ]
   },
   {
    "id": "V17",
@@ -463,7 +512,17 @@
    "url": "10.1126/sciadv.abq3285",
    "supports": "감마선 거시 시험 및 e-beam 방사선분해 문헌 존재 확인; OpenAlex EX3 불리언 내 배터리 0건",
    "revision": "'검색 범위 내 미발견'으로 정정; 본 프로젝트의 장기 확장 과제로 분리",
-   "ours": []
+   "ours": [
+    {
+     "key": "zhang2023_cryotem_tm_interdiffusion_se_poisoning",
+     "title": "Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM",
+     "verdict": "원문에 없음",
+     "base": "원문에 없음",
+     "date": "2026-11-29",
+     "where": "litdb/papers/zhang2023_cryotem_tm_interdiffusion_se_poisoning.md § 우주 임무 관점",
+     "caveat": "등록부 V17 행의 DOI (10.1126/sciadv.abq3285) 는 이 논문 DOI 와 다르다 · 판정 범위는 Zhang 한 편의 방사선 근거 역할까지 (등록부 CONTRADICTED 는 여러 출처를 묶은 기획 판정) · Codex 작성 · 메인 세션 대조"
+    }
+   ]
   },
   {
    "id": "V18",
@@ -563,7 +622,35 @@
    "url": "10.1021/acsnano.5c03017",
    "supports": "저압/0 MPa Si-C 전고체 연구 진전 확인",
    "revision": "'유망 후보 가설(HYPOTHESIS)'로 격하; 초기 실험은 연구실 최고 재현성 기준 셀 우선",
-   "ours": []
+   "ours": [
+    {
+     "key": "qin2025_self_pressure_sic_anode",
+     "title": "Self-Pressure Silicon–Carbon Anodes for Low-External-Pressure Solid-State Li-Ion Batteries",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/qin2025_self_pressure_sic_anode.md § 우주 임무 관점",
+     "caveat": "황화물에서 0 MPa 는 없다 (황화물 700 cycle · 전셀은 100 MPa) · 25k–40k cycle · >230 Wh/kg (질량 에너지밀도 미보고 · 파우치 818 Wh L⁻¹ 포장 제외) · 'LEO 최적' 은 원문에 없음 · 자체 압력의 크기는 재지 않았고 대조군이 압력 효과와 PEO-LiTFSI 효과를 가르지 못한다"
+    },
+    {
+     "key": "yan2026_lif_libo2_si_anode_no_external_pressure",
+     "title": "LiF/LiBO2-Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/yan2026_lif_libo2_si_anode_no_external_pressure.md § 우주 임무 관점",
+     "caveat": "2032 코인셀 내부압 (값 미기재) 에 기댄다 · 같은 전셀이 15 MPa 에서 0.3 C 100 cycle 96.4 % · 0.5 C 300 cycle 86.1 % 로 훨씬 나아 '압력 불필요' 함의는 부분 반박 · 25k–40k cycle · >230 Wh/kg · 'LEO 최적' 은 원문에 없음 · 등록부 서지 'Yan Nano Lett. 2025' 는 실제 2026, 26, 458 (온라인 2025-12-31) · 등록부 doi 칸은 Qin DOI 만"
+    },
+    {
+     "key": "kim2025_si_sulfide_ssb_energy_density",
+     "title": "Pushing the Limits: Maximizing Energy Density in Silicon Sulfide Solid-State Batteries",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/kim2025_si_sulfide_ssb_energy_density.md § 우주 임무 관점",
+     "caveat": "같은 셀의 가상 셀 수준은 210.8 / 228.3 Wh kg⁻¹ (< 230) · 저압 / 0 MPa · Si-C · Si-Graphite · 25k–40k LEO 사이클 · 'LEO 최적' 은 원문에 없음 (조립 470 MPa · 적층 30 MPa · 99.9 wt% μm-Si 탄소 없음 · 최대 1000 cycle 전 DoD) · digest 제안: '저압/0 MPa Si-C' 근거 목록에서 이 출처를 빼는 게 맞아 보인다"
+    }
+   ]
   },
   {
    "id": "V27",
@@ -662,8 +749,11 @@
      "V02"
     ],
     "why": "JAXA 의 ISS 전고체전지 실증 — 권장 충방전 온도창 · 저온 보관 · 고온 진공 사이클 · 감마선 (기획은 V02 를 원문 대조로 확인 · V01 의 −50 °C 는 오인용으로 고침)",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V01": "반박 (v3.0 의 −50 °C 주장 · 등록부의 정정 문장은 지지)",
+     "V02": "지지 (단서 2)"
+    }
    },
    {
     "key": "spencerjolly2021_li_anode_voiding_temperature",
@@ -684,8 +774,10 @@
      "V10"
     ],
     "why": "저온에서 Li 금속 | 아지로다이트 계면의 voiding — 저온 노출 뒤 회복 (H1) 의 음극 쪽 기전",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V10": "부분 지지"
+    }
    },
    {
     "key": "kim2026_agc_anodeless_lowtemp_pouch",
@@ -706,8 +798,10 @@
      "V13"
     ],
     "why": "Ag–C 무음극 파우치 셀의 저온 구동 — 기획 v3.1 이 초기 활성화 조건을 고쳐 읽고 음극 후보로 유지",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V13": "부분 지지"
+    }
    },
    {
     "key": "pei2025_assb_abnormal_thermal_crack_dendrite",
@@ -729,8 +823,10 @@
      "V16"
     ],
     "why": "비정상 열 상황의 균열 전파 · 덴드라이트 — 비등온 FEM/DEM (K3) 선행",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V16": "부분 지지"
+    }
    },
    {
     "key": "peng2023_ebeam_charging_li_growth",
@@ -765,8 +861,10 @@
      "V17"
     ],
     "why": "cryo-TEM 으로 본 전이금속 상호확산 · 고체전해질 오염 — 고온 계면 화학 열화 (H3) 관찰법 · 기획 V17 에서 방사선 연구로 묶였던 것",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V17": "원문에 없음"
+    }
    },
    {
     "key": "aktekin2024_operando_xps_lpscl_decomposition",
@@ -845,8 +943,10 @@
      "V26"
     ],
     "why": "저외압 Si–C 음극 — 적층압 경계 (H4) · 가압 구조 질량 (H6 손익 입력)",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V26": "부분 지지"
+    }
    },
    {
     "key": "yan2026_lif_libo2_si_anode_no_external_pressure",
@@ -868,8 +968,10 @@
      "V26"
     ],
     "why": "외압 없이 도는 황화물 Si 음극 — LiBO₂ 계면 (우리 B₂O₃ 트랙과 화학이 닿는다)",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V26": "부분 지지"
+    }
    },
    {
     "key": "kim2025_si_sulfide_ssb_energy_density",
@@ -890,8 +992,10 @@
      "V26"
     ],
     "why": "Si 황화물 전고체의 에너지 밀도 한계 — 팩 질량 (H6) 쪽 입력",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V26": "부분 지지"
+    }
    },
    {
     "key": "lu2024_lowtemp_assb_li2zro3_interface",
@@ -1443,9 +1547,9 @@
    }
   ],
   "counts": {
-   "in": 11,
+   "in": 19,
    "missing": 0,
-   "feed": 12,
+   "feed": 4,
    "archive": 9,
    "doc": 7
   },
@@ -1510,7 +1614,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "a3995baf8a68",
+  "repo_head": "4eaf1e48a6bc",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1521,7 +1625,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 8,
+   "ours": 17,
    "compute_gates": 5,
    "decisions": 10
   }

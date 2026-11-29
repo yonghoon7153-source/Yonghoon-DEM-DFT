@@ -1,0 +1,468 @@
+{
+ "slug": "kim2026_agc_anodeless_lowtemp_pouch",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+  "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Full pouch cell conﬁguration and voltage proﬁles of half and full cells. a CCP-SEM image of pristine anodeless pouch full cell. b Magniﬁed Ag–C interlayer region and EDS maps, displaying spatial distributions of carbon, sulfur and silver. c The ﬁrst-cycle voltage proﬁle of pouch full cells at 45 °C, 25 °C, and 5 °C, respectively. d The ﬁrst-cycle voltage proﬁle of positive electrode half cells at 45 °C, 25 °C, and 5 °C, respectively. e The ﬁrst-cycle voltage proﬁle of negative electrode half cells at 45 °C, 25 °C, and 5 °C, respectively. All voltage proﬁles were recorded at",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    338,
+    563,
+    667
+   ],
+   "w": 2188,
+   "h": 1372,
+   "dpi": 300,
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.943,
+   "manual_crop": "2026-11-29 litdb-curator: auto crop covered only lower parts of panels c,d (no a,b,e); recropped full figure region above caption (p2 y338-667)."
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Operando QEXAFS and XRD investigation of AL-ASSB pouch cells at different temperatures. a–c First charge and discharge voltage proﬁles of pouch full cells during QEXAFS measurements. Circles mark the capacities of the corre- sponding EXAFS spectra at 0, 30, 60, and 100 mAh/g as well as at max. capacity and after discharge. d–f Operando Ag K-edge spectra of pouch cell samples at 45 °C, 25 °C and 5 °C. g–i Fourier-transformed k2-weighted EXAFS spectra (without phase- shift correction), shown as a qualitative visualization of the decay of Ag-metal-like local order during cycling. j Evolution of the main Ag–Ag peak intensity during charging, used as a qualitative indicator of Ag-metal-like peak decay rather than a quantitative structural ﬁt. k XRD spectra of Ag–C electrodes recovered from",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    539.2,
+    455.7
+   ],
+   "w": 2107,
+   "h": 1721,
+   "dpi": 300,
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.86
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | CCP-SEM/EDS of Ag–C electrodes recovered from full pouch cells after CCCV charging. a Cross-sectional SEM image and corresponding EDS elemental maps of carbon and silver after CCCV charging at 45 °C. The images show uniform lithium plating and a structurally intact Ag–C interlayer. b Mosaic-stitched wide- ﬁeld CCP-SEM image after CCCV charging at 5 °C, revealing uneven thicknesses of lithium deposits and widespread structural degradation. c Magniﬁed CCP-SEM image and corresponding carbon and silver EDS maps of the dashed box region",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    42,
+    563,
+    423.4
+   ],
+   "w": 2188,
+   "h": 1590,
+   "dpi": 300,
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.16,
+   "manual_crop": "2026-11-29 litdb-curator: auto crop cut panel a header; recropped full figure region above caption."
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Alloy activation protocol enables stable cycling at low temperature. a Schematics of cycling protocols: Fixed temperature protocol (FTP) vs Alloy activation protocol (AAP). b, c First and second cycle voltage proﬁles of Ag–C pouch full cells with ﬁxed temperature (5 °C) and alloy activation protocol (45–5 °C), respectively. d Mosaic-stitched CCP-SEM image of the Ag–C interlayer after alloy activation and subsequent full charging (CCCV) at 5 °C. e Magniﬁed CCP- SEM of (d) and corresponding EDS maps of carbon and silver. f Long-term cycling performance at 5 °C for FTP and AAP in pouch full cells, reaching 87% capacity",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    563,
+    546
+   ],
+   "w": 2188,
+   "h": 2092,
+   "dpi": 300,
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.549,
+   "manual_crop": "2026-11-29 litdb-curator: auto crop cut panel a-c headers and panel f x-axis; recropped full figure region above caption."
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Illustration of the Ag–C interlayer dynamics. a Pristine cell composition, function and morphology. b Evolution of cells with ﬁxed-temperature protocol (FTP) and alloy-activation protocol (AAP): After ﬁrst charging at 5 °C (top left) and at 45 °C (top right), after discharging at 5 °C and consecutive charging at 5 °C. c Schematic Arrhenius scaling of lithium transport with diffusion barrier Ea and absolute temperature T for ﬁxed geometry and driving force. d Diffusion barriers for Li metal and Li–Ag alloys as predicted by DFT. e Qualitative schematic of lithium transport versus diffusion barrier at 5 °C and 45 °C; absolute diffusivities and pre- factors were not calculated. Abbreviations and symbols: Ag–C silver-carbon; LPSC",
+   "rotated_deg": 0,
+   "bbox": [
+    38,
+    44,
+    563,
+    537
+   ],
+   "w": 2188,
+   "h": 2055,
+   "dpi": 300,
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.51,
+   "manual_crop": "2026-11-29 litdb-curator: auto crop covered only panels a,b (missed c,d,e incl. DFT barrier panel d); recropped full figure region above caption."
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Voltage profiles of the second cycles. a, Pouch full cells. b, Positive-electrode half cells under uniaxial pressure. Cells were charged at 40 mA/g to 4.25 V under constant-current/constant- voltage (CCCV) conditions, held at constant voltage (CV) until the current decreased to 20 mA/g, and discharged at 40 mA/g under 4 MPa. Curve colors indicate 45 °C (red), 25 °C (green), and 5 °C (violet).",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    84.0,
+    553.3,
+    300.6
+   ],
+   "w": 2119,
+   "h": 903,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.907
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Operando experimental setups. a, Cell jig with an X-ray transmission opening. b, Heating setup for high-temperature measurements, including heating coils. c, Pressure-sensitive paper after application of 4 MPa, showing pressure distribution over the cell. d, Cooling setup with a Peltier cooler, thermocouple, and Styrofoam insulation. Temperature stability was approximately ±1 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    65.0,
+    553.3,
+    357.1
+   ],
+   "w": 2118,
+   "h": 1218,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.431
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. X-ray diffraction (XRD) patterns of Ag thin-film electrodes (~800 nm). Patterns were collected from a pristine Ag reference (grey, top) and from electrodes recovered after one cycle at 5 °C (blue, middle) or 45 °C (red, bottom). Open inverted triangles mark Li6PS5Cl (LPSC) reflections; the other colored symbols mark the labelled Ag, Li, and Li-Ag phases (α, β, γ1, γ2, γ3, δ, and Li3Ag). The key’s blue-to-red gradient denotes increasing Li content. Cells were charged at 40 mA/g to 0.05 V under constant-current/constant-voltage (CCCV) conditions, then held at constant voltage (CV) until 20 mA/g, under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    64.0,
+    553.3,
+    358.7
+   ],
+   "w": 2118,
+   "h": 1229,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. X-ray diffraction (XRD) patterns of Ag-C electrodes recovered from pouch cells after one cycle. Curves show discharge at 45 °C (red, top), 25 °C (green, middle), and 5 °C (violet, bottom). Open inverted triangles mark Li6PS5Cl (LPSC) reflections; the other colored symbols mark the labelled Ag, Li, and Li-Ag phases (α, β, γ1, γ2, γ3, δ, and Li3Ag). The key’s blue-to-red gradient denotes increasing Li content. Cells were charged at 40 mA/g to 4.25 V under constant- current/constant-voltage (CCCV) conditions, held at constant voltage (CV) until 20 mA/g, then discharged at 40 mA/g under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    87.0,
+    553.3,
+    365.1
+   ],
+   "w": 2118,
+   "h": 1160,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Li recovery in the Ag-C interlayer during discharge at 45 °C. a, Cross-sectional scanning electron microscopy (SEM) images of different regions of interest (ROIs). b, Representative region and corresponding energy-dispersive X-ray spectroscopy (EDS) maps after the initial cycle and discharge at 45 °C; carbon is red and silver is yellow in the maps. Cells were charged at 40 mA/g to 4.25 V under constant-current/constant-voltage (CCCV) conditions, held at constant voltage (CV) until 20 mA/g, and discharged at 40 mA/g under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    71.0,
+    553.3,
+    345.1
+   ],
+   "w": 2119,
+   "h": 1144,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.16
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Li recovery in the Ag-C interlayer during the first discharge at 5 °C. a, Stitched cross- sectional scanning electron microscopy (SEM) images. b, Magnified region of interest (ROI) and corresponding energy-dispersive X-ray spectroscopy (EDS) maps; carbon is red and silver is yellow. The violet overlay marks the region of extruded Li. Cells were charged at 40 mA/g to 4.25 V under constant-current/constant-voltage (CCCV) conditions, held at constant voltage (CV) until 20 mA/g, and discharged at 40 mA/g under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    69.0,
+    553.3,
+    305.3
+   ],
+   "w": 2119,
+   "h": 986,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.197
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Li recovery in the Ag-C interlayer after alloy activation. a, Stitched cross-sectional scanning electron microscopy (SEM) image of a pouch-cell electrode after the first discharge in the alloy activation protocol (AAP). b, Corresponding energy-dispersive X-ray spectroscopy (EDS) maps; carbon is red and silver is yellow. Cells were charged at 45 °C at 40 mA/g to 4.25 V under constant- current/constant-voltage (CCCV) conditions, held at constant voltage (CV) until 20 mA/g, and discharged at 5 °C at 40 mA/g under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    69.0,
+    553.3,
+    354.2
+   ],
+   "w": 2119,
+   "h": 1190,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.181
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. X-ray diffraction (XRD) patterns of Ag-C electrodes after the alloy activation protocol (AAP) and subsequent charging and discharging at 5 °C. The red trace is the charged state and the grey trace is the discharged state. Open inverted triangles mark Li6PS5Cl (LPSC) reflections; other colored symbols identify the labelled Ag, Li, and Li-Ag phases (α, β, γ1, γ2, γ3, δ, and Li3Ag). The key’s blue-to-red gradient denotes increasing Li content. Charging used 40 mA/g (corresponding to 0.2 C) to 4.25 V under constant-current/constant-voltage (CCCV) conditions and a constant-voltage (CV) step until 20 mA/g, under 4 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    64.0,
+    553.3,
+    362.6
+   ],
+   "w": 2118,
+   "h": 1246,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.934
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Voltage profiles and cycle life of pouch full cells at 5 °C. Magenta denotes the alloy activation protocol (AAP); green denotes the modified protocol with a 45 °C charge followed by a 45 °C discharge. Subsequent cycling was at 5 °C. Charging used 40 mA/g (corresponding to 0.2 C) to 4.25 V under constant-current/constant-voltage (CCCV) conditions and a constant-voltage (CV) step until 20 mA/g; discharge used 40 mA/g under 4 MPa. The right-hand cycle-life panel uses the same colors.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    80.0,
+    553.3,
+    275.2
+   ],
+   "w": 2119,
+   "h": 814,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.918
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Low-temperature cycle life of a positive-electrode half cell. Discharge capacity of a Li|Li6PS5Cl (LPSC)|LiNixMnyConO2 (NMC) cell at 5 °C and 4 MPa. Cells were charged at 40 mA/g (0.2 C) to 4.25 V under constant-current/constant-voltage (CCCV) conditions, held at constant voltage (CV) until 20 mA/g, and discharged at 40 mA/g.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    69.0,
+    552.3,
+    322.5
+   ],
+   "w": 2114,
+   "h": 1057,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.968
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Structural snapshots for the six NEB images in bcc Li (a) and hcp Li2Ag (b). Green spheres denote Li and grey spheres denote Ag; black outlines indicate the displayed unit cell. Indices 0 and 5 are the end structures, while 1-4 are the intermediate images requested for reproduction. The corresponding POSCAR coordinates and image energies are supplied in Supplementary Data 1-4; the energy values are tabulated in Fig. S11.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    76.0,
+    550.1,
+    483.5
+   ],
+   "w": 2106,
+   "h": 1699,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Structural snapshots for the six NEB images in hcp Li3Ag (a) and hcp Li4Ag (b). Green spheres denote Li and grey spheres denote Ag; black outlines indicate the displayed unit cell. Indices 0 and 5 are the end structures, while 1-4 are the intermediate images requested for reproduction. The corresponding POSCAR coordinates and image energies are supplied in Supplementary Data 1-4; the energy values are tabulated in Fig. S11.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    76.0,
+    550.1,
+    483.5
+   ],
+   "w": 2106,
+   "h": 1699,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Pressure effect on the voltage profile of Ag-C pouch full cells under the fixed- temperature protocol (FTP) at 5 °C. The blue curve denotes 4 MPa and the yellow curve denotes 8 MPa. Cells were charged at 40 mA/g under constant-current/constant-voltage (CCCV) conditions to 4.25 V, held at constant voltage (CV) until 20 mA/g, and discharged at 40 mA/g.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    70.0,
+    540.7,
+    338.2
+   ],
+   "w": 2065,
+   "h": 1119,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.955
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Schematic comparison of Li transport in direct Li-metal and Ag-C interlayer cells. a, Li- metal|Li6PS5Cl (LPSC) configuration. b, Ag-C|LPSC configuration. c, A 45 °C alloy activation protocol (AAP) followed by 5 °C cycling. The top row depicts the pristine state; the middle row depicts charging at 45 °C; the lower part of panels a and b depicts charging at 5 °C under the fixed- temperature protocol (FTP). Light gray spheres represent LPSC; black, teal, purple, and red particles represent carbon, Ag, Li-Ag alloy, and Li, respectively. Yellow denotes Li+ and green denotes the solid-electrolyte interphase (SEI).",
+   "rotated_deg": 0,
+   "bbox": [
+    45.1,
+    65.0,
+    543.6,
+    630.3
+   ],
+   "w": 2078,
+   "h": 2357,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.649
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 17,
+   "file": "tab_S1.png",
+   "caption": "Table S1 Comparison of mechanistic studies of Li metal negative electrode and Ag-C interlayer based solid state batteries. Cycle life is defined as completed full cycles. For the cycle life of this work, it is further defined as completed cycles after the initial formation cycle.",
+   "rotated_deg": 0,
+   "bbox": [
+    17.6,
+    49.4,
+    575.8,
+    729.8
+   ],
+   "w": 2327,
+   "h": 2837,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Relative and total energies of the six supplied nudged elastic band (NEB) images for Li and the three Li-Ag host models. Image 0 is the energy reference for each path; images 1-4 are intermediate structures and image 5 is the final structure. Points are calculated image energies from Supplementary Data 1-4; straight segments connect the supplied points for readability and do not represent separately calculated transition states. The highest sampled relative energies are 0.6360, 0.1986, 0.1231, and 0.0934 eV, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    45,
+    325,
+    552,
+    520
+   ],
+   "w": 2113,
+   "h": 813,
+   "dpi": 300,
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "blank": 0,
+   "manual_crop": "2026-11-29 litdb-curator: tool skipped (no graphic on p12). In the PDF Fig. S11 is a text table of NEB image energies only; the caption mentions points/segments but no plot is printed. Cropped the table region so the label resolves."
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS11",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p12 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p8",
+    "p12",
+    "p13"
+   ],
+   "resolved": "manual_crop 2026-11-29 (table-only figure)"
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
