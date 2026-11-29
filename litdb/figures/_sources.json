@@ -221,6 +221,13 @@
    "7ef00d7c-11._Highly_strained_mixtures_of_bidimensional_soft_and_rigid_grains_an_experimental_approach_from_the_local_scale.pdf"
   ]
  },
+ "bargatin2025_tether_2512_09044": {
+  "figures": 6,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "arxiv_2512.09044_bargatin_tether.pdf"
+  ]
+ },
  "baseden2014_dft_by_hand_helium_atom": {
   "figures": 3,
   "generated": "2026-11-23",
@@ -1566,6 +1573,15 @@
    "8a2acbff-32._Sup2_Cohesion-driven_mixing_and_segregation_of_dry_granular_media.pdf"
   ]
  },
+ "jeio_tc3_me_065": {
+  "figures": 9,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V22 JEIO TC3-ME-065 챔버1.pdf",
+   "V22 JEIO TC3-ME-065 챔버2.pdf",
+   "V22 JEIO TC3-ME-065 챔버3.pdf"
+  ]
+ },
  "jeon2026_concerted_li_motion_argyrodite_assi": {
   "figures": 35,
   "generated": "2026-09-09",
@@ -1985,6 +2001,22 @@
   "pdfs": [
    "p23_main.pdf",
    "p23_si.docx"
+  ]
+ },
+ "kim2025_si_sulfide_ssb_energy_density": {
+  "figures": 51,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "7c. Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf",
+   "7c. Sup) Pushing the Limits Maximizing Energy Density in Silicon Sulfide Solid-State Batteries.pdf"
+  ]
+ },
+ "kim2026_agc_anodeless_lowtemp_pouch": {
+  "figures": 21,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "3. Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf",
+   "3. Sup1) Low-temperature operation of Ag—C based anodeless all-solid-state pouch cells.pdf"
   ]
  },
  "kim2026_charge_engineered_cnf_binder": {
@@ -2970,6 +3002,13 @@
    "4. Sup2) Solid-liquid electrolyte interphases in quasi-solid-state lithium-sulfur batteries with argyrodite-type solid electrolyte separators.pdf"
   ]
  },
+ "miyazawa2025_iss_assb_demo": {
+  "figures": 17,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf"
+  ]
+ },
  "mohammadijam2014_inverse_gas_chromatography_review": {
   "figures": 22,
   "generated": "2026-10-13",
@@ -3082,6 +3121,20 @@
   "pdfs": [
    "e8080c51-3._____revisitingprimerlayerdesignforrobustdryelectrodecurrentcollectorinterfacesinlithiumionbatteries.pdf",
    "c93d2ee5-23._Sup_____revisitingprimerlayerdesignforrobustdryelectrodecurrentcollectorinterfacesinlithiumionbatteries.pdf"
+  ]
+ },
+ "nasa_jpl_d101146_energy_storage": {
+  "figures": 26,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "nasa_jpl_d101146_energy_storage.pdf"
+  ]
+ },
+ "nasa_jsc20793_revD": {
+  "figures": 3,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V18 NASA JSC-20793 Rev D.pdf"
   ]
  },
  "nase2001_granular_bond_collision_number_wet_cohesion": {
@@ -3427,6 +3480,14 @@
    "814e7565-54._A_new_method_for_the_determination_of_particle_contact_stiffness.pdf"
   ]
  },
+ "pei2025_assb_abnormal_thermal_crack_dendrite": {
+  "figures": 23,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf"
+  ]
+ },
  "peng2026_er_dn_solvent_screening_csa_methf_lis": {
   "figures": 80,
   "generated": "2026-11-26",
@@ -3518,6 +3579,14 @@
   "pdfs": [
    "DFT 먹인 논문/44. Enabling Moisture and Interfacial Stability in Sulfide Solid Electrolytes via a Processable Organic Coating Strategy for High-Voltage All-Solid-State Battereis.pdf",
    "DFT 먹인 논문/44. Sup) Enabling Moisture and Interfacial Stability in Sulfide Solid Electrolytes via a Processable Organic Coating Strategy for High-Voltage All-Solid-State Battereis.pdf"
+  ]
+ },
+ "qin2025_self_pressure_sic_anode": {
+  "figures": 42,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf"
   ]
  },
  "qin2026_bilayer_cathode_cgmd_dem_graded_thick_electrode": {
@@ -3924,6 +3993,14 @@
    "DFT 먹인 논문/46. A review of band structure and material properties of transparent conducting and semiconducting oxides Ga2O3, Al2O3, In2O3, ZnO, SnO2, CdO, NiO, CuO, and Sc2O3.pdf"
   ]
  },
+ "spencerjolly2021_li_anode_voiding_temperature": {
+  "figures": 16,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf"
+  ]
+ },
  "spencerjolly2023_ag_graphite_interlayer_operando_xrd": {
   "figures": 11,
   "generated": "2026-09-23",
@@ -4201,12 +4278,26 @@
    "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
   ]
  },
+ "ttu_ices_lunar_night": {
+  "figures": 8,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V28 Texas Tech ICES 달 밤 연구.pdf"
+  ]
+ },
  "tu2026_diffusion_descriptor_ml_li_sse_interface": {
   "figures": 7,
   "generated": "2026-08-28",
   "pdfs": [
    "82. Tu2026_Diffusion_Descriptor_ML_SSE_Li_Metal.pdf",
    "82. Sup) Tu2026_Diffusion_Descriptor_ML_SSE_Li_Metal.pdf"
+  ]
+ },
+ "turyshev2026a_space_ai_dc_physics": {
+  "figures": 15,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "space_archive/arxiv_2604.27197_turyshev.pdf"
   ]
  },
  "twostep_growth_sei_argyrodite_li_metal": {
@@ -4641,6 +4732,14 @@
    "efa42c8a-4._Impact_of_sulfide-based_solid_electrolyte_particle_size_distribution_on_the_electrochemistry_of_ASSB_via_impedance_study.pdf"
   ]
  },
+ "yan2026_lif_libo2_si_anode_no_external_pressure": {
+  "figures": 24,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf"
+  ]
+ },
  "yang2021_atomistic_li_stripping_plating_interface_md": {
   "figures": 14,
   "generated": "2026-11-24",
@@ -4769,6 +4868,14 @@
   "pdfs": [
    "db44b81d-85._Flexible_sulfide_electrolyte_thin_membrane_with_ultrahigh_ionic_conductivity_for_all-solid-state_lithium_batteries.pdf",
    "aa420db8-85._Sup_Flexible_sulfide_electrolyte_thin_membrane_with_ultrahigh_ionic_conductivity_for_all-solid-state_lithium_batteries.pdf"
+  ]
+ },
+ "zhang2023_cryotem_tm_interdiffusion_se_poisoning": {
+  "figures": 12,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "5b. Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM.pdf",
+   "5b. Sup) Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM.pdf"
   ]
  },
  "zhang2023_pfib_multiscale_imaging_4d_thick_cathode": {

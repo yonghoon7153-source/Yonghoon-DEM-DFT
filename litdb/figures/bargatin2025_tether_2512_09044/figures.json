@@ -1,0 +1,152 @@
+{
+ "slug": "bargatin2025_tether_2512_09044",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2512.09044_bargatin_tether.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1: Schematic (not to scale) of the orbital data center in a dawn- dusk sun-synchronous orbit, continuously illuminated without Earth eclipses. Bottom right: tethered-chain architecture; bottom left: individual node components with laser communication links.",
+   "rotated_deg": 0,
+   "bbox": [
+    244.2,
+    143.9,
+    546.0,
+    497.4
+   ],
+   "w": 1258,
+   "h": 1474,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.121,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2: Details of node components. The solar panels, 3 meters in diameter each, are slightly angled into a chevron configuration to create a restoring torque when the yaw angle is different from optimal. The resulting nonlinear torsional spring operates up to yaw (rotation around the rotation axis parallel to the tethers) angles of approximately 0.5 radian (25°).",
+   "rotated_deg": 0,
+   "bbox": [
+    202.5,
+    155.4,
+    545.2,
+    372.2
+   ],
+   "w": 1429,
+   "h": 904,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.082,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3: (left) Gravity and centrifugal forces for a distributed tethered chain architecture, with a nodal mass of 9 kg and internodal distance of 5 meters. The difference between the two forces is carried by the tension of tethers (right). Micrometeoroid impacts induce complex oscillations across multiple modes in the tethered chain. For our initial simulation, we modeled a 0.1-gram (~0.5 mm diameter) micrometeoroid striking the outer edge of the PV CFRP hoop—the point of maximum angular momentum transfer. The impact velocity was set at 11 km/s, perpendicular to the PV panel plane. We selected this micrometeoroid size because it is likely to embed in the hoop, transferring its full linear and angular momentum to the system. Larger particles can puncture both walls and pass through, resulting in lower momentum transfer.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    97.9,
+    550.9,
+    240.6
+   ],
+   "w": 2022,
+   "h": 595,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.896,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4: (left) Yaw angle oscillations for various nodes of a 101-node (left) and 1001-node (right) chain. The modeled oscillations are irregular, exciting multiple modes (Fig. 4). Typical periods for both pendulum-like librations and yaw rotations are less than one hour for 101- and 1001-node chains, independent of mode count. After 1–2 hours, angular momentum spreads evenly across the chain, stabilizing maximum angular deflections at roughly 0.006 radians (0.3°) for 101 nodes and 0.001 radians (0.05°) for 1001 nodes. The largest oscillations occur at the tether ends and can be easily damped using reaction wheels on the mothership and the deployment engine spacecraft. Even without active attitude control from the spacecraft at the tether ends, passive stabilization from solar radiation pressure",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    353.5,
+    548.6,
+    626.6
+   ],
+   "w": 2011,
+   "h": 1139,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.905,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5: Flux of micrometeoroids and orbital debris larger than a given diameter at 1600 km altitude predicted by the SPENVIS model. Using the SPENVIS model for a 1600-km polar orbit (Fig. 5), we also simulated how the oscillations will build over time and how the maximum yaw angles depend on the damping coefficient. Fig. 6a shows the randomly generated series of micrometeoroid impacts that match the mass-frequency distribution of Fig. 5. The location of each impact was modeled to occur randomly on the solar panels, with the micrometeoroid traveling in a randomly picked direction, resulting in realistic evolution of the yaw angles over time. The damping was introduced through a relative damping moment between neighboring nodes, 𝑀𝑀𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑_𝑖𝑖= 𝛽𝛽ቀ𝜃𝜃̇𝑖𝑖+1(𝑡𝑡) −𝜃𝜃̇𝑖𝑖(𝑡𝑡)ቁ−𝛽𝛽ቀ𝜃𝜃̇𝑖𝑖(𝑡𝑡) −𝜃𝜃̇𝑖𝑖−1(𝑡𝑡)ቁ. Since these relative damping moments do not dampen out the mode where the entire chain rotate",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    124.0,
+    548.6,
+    398.1
+   ],
+   "w": 2012,
+   "h": 1143,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.965,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6: Dynamic response of a 100-node chain under stochastic micrometeorite and debris impacts. (a) Time history of the impact moments and the magnitude of the effective moment applied for one time step (always equal to 1 second). For each impact event, the meteorite diameter, incident direction, and impact locations on both the chain and the PV panel are sampled from their respective probability distributions determined by the micrometeorite flux. (b) Time history of the average rotational angle 𝜃𝜃𝑎𝑎𝑎𝑎𝑎𝑎(𝑡𝑡). The average rotation is defined as 𝜃𝜃𝑎𝑎𝑎𝑎𝑎𝑎(𝑡𝑡) = 𝑛𝑛∑ 𝜃𝜃𝑖𝑖(𝑡𝑡) 𝑛𝑛 𝑖𝑖=1 . (c) 1 2(𝑡𝑡)ൿ𝑛𝑛𝑛𝑛𝑛𝑛𝑛𝑛, 𝑡𝑡𝑡𝑡𝑡𝑡𝑡𝑡 as a function of the damping coefficient 𝛽𝛽. Averaged dispersion of the rotational angle 𝜃𝜃𝐴𝐴𝐴𝐴𝐴𝐴 2 = ൻ𝜃𝜃𝑖𝑖 V. Conclusion We have presented a concept for orbital solar-powered data centers that could meet growing computational demands in a sustainable and resilient manner. By us",
+   "rotated_deg": 0,
+   "bbox": [
+    55.3,
+    101.0,
+    548.5,
+    520.1
+   ],
+   "w": 2056,
+   "h": 1748,
+   "dpi": 300,
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "blank": 0.779,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2512.09044_bargatin_tether.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

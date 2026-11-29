@@ -1,0 +1,383 @@
+{
+ "slug": "jeio_tc3_me_065",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "V22 JEIO TC3-ME-065 챔버1.pdf",
+  "V22 JEIO TC3-ME-065 챔버2.pdf",
+  "V22 JEIO TC3-ME-065 챔버3.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "file": "fig_1.png",
+   "src": "V22 JEIO TC3-ME-065 챔버1.pdf",
+   "page": 1,
+   "bbox": [
+    153.48,
+    81.42,
+    569.07,
+    420.85
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      153.48,
+      81.42,
+      569.07,
+      420.85
+     ],
+     "native_pixel_bbox": [
+      326,
+      150,
+      1341,
+      979
+     ]
+    }
+   ],
+   "w": 1015,
+   "h": 829,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Temperature Chambers. Heating & Cooling Chamber Tabletop type (TC3-ME). Optimized Model Configuration.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "file": "fig_2.png",
+   "src": "V22 JEIO TC3-ME-065 챔버1.pdf",
+   "page": 2,
+   "bbox": [
+    173.54,
+    241.92,
+    569.07,
+    474.9
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      173.54,
+      241.92,
+      569.07,
+      474.9
+     ],
+     "native_pixel_bbox": [
+      375,
+      542,
+      1341,
+      1111
+     ]
+    }
+   ],
+   "w": 966,
+   "h": 569,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Outstanding Safety. Viewing window, indicator LED of product condition, cable port, door handles & locking device.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "file": "fig_3.png",
+   "src": "V22 JEIO TC3-ME-065 챔버2.pdf",
+   "page": 2,
+   "bbox": [
+    153.07,
+    158.39,
+    569.07,
+    465.07
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      153.07,
+      158.39,
+      569.07,
+      465.07
+     ],
+     "native_pixel_bbox": [
+      325,
+      338,
+      1341,
+      1087
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 749,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Dimensional drawing and W, D, H, A, B, E, F by model (mm / inch).",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "file": "fig_4.png",
+   "src": "V22 JEIO TC3-ME-065 챔버3.pdf",
+   "page": 1,
+   "bbox": [
+    153.07,
+    374.17,
+    569.07,
+    722.61
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      153.07,
+      374.17,
+      569.07,
+      722.61
+     ],
+     "native_pixel_bbox": [
+      325,
+      865,
+      1341,
+      1716
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 851,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Cable Port, Wire Shelf, Perforated Shelf, Viewing Window and Signal Lamp. Option table rows are labelled TC3-KE.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "file": "fig_5.png",
+   "src": "V22 JEIO TC3-ME-065 챔버3.pdf",
+   "page": 1,
+   "bbox": [
+    153.07,
+    752.91,
+    569.07,
+    771.75
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      153.07,
+      752.91,
+      569.07,
+      771.75
+     ],
+     "native_pixel_bbox": [
+      325,
+      1790,
+      1341,
+      1836
+     ]
+    },
+    {
+     "page": 2,
+     "bbox": [
+      153.07,
+      20.0,
+      569.07,
+      363.94
+     ],
+     "native_pixel_bbox": [
+      325,
+      0,
+      1341,
+      840
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 886,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Recorder (Paper), Recorder (Digital), Gas Purge System, Hour Meter, Stand (1 Stage), Stand (2 Stage). Option table rows are labelled TC3-KE.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution. Joined the two consecutive PDF page fragments at the native page break to restore the recorder photos."
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "file": "fig_6.png",
+   "src": "V22 JEIO TC3-ME-065 챔버3.pdf",
+   "page": 2,
+   "bbox": [
+    153.07,
+    384.82,
+    569.07,
+    765.61
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      153.07,
+      384.82,
+      569.07,
+      765.61
+     ],
+     "native_pixel_bbox": [
+      325,
+      891,
+      1341,
+      1821
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 930,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "LC GreenBox and LC DataKeeper with catalogue numbers and trial note.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "file": "tab_1.png",
+   "src": "V22 JEIO TC3-ME-065 챔버1.pdf",
+   "page": 2,
+   "bbox": [
+    173.54,
+    20.0,
+    569.07,
+    205.89
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      173.54,
+      20.0,
+      569.07,
+      205.89
+     ],
+     "native_pixel_bbox": [
+      375,
+      0,
+      1341,
+      454
+     ]
+    }
+   ],
+   "w": 966,
+   "h": 454,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Multifunction Control System (continued). Description and number of patterns, repeats, segments and programmable process time.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "file": "tab_2.png",
+   "src": "V22 JEIO TC3-ME-065 챔버2.pdf",
+   "page": 1,
+   "bbox": [
+    153.07,
+    374.99,
+    569.07,
+    767.24
+   ],
+   "parts": [
+    {
+     "page": 1,
+     "bbox": [
+      153.07,
+      374.99,
+      569.07,
+      767.24
+     ],
+     "native_pixel_bbox": [
+      325,
+      867,
+      1341,
+      1825
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 958,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Specifications. Temperature data and interior dimensions for models TC3-ME-025, TC3-ME-065 and TC3-ME-100.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "file": "tab_3.png",
+   "src": "V22 JEIO TC3-ME-065 챔버2.pdf",
+   "page": 2,
+   "bbox": [
+    153.07,
+    20.0,
+    569.07,
+    116.63
+   ],
+   "parts": [
+    {
+     "page": 2,
+     "bbox": [
+      153.07,
+      20.0,
+      569.07,
+      116.63
+     ],
+     "native_pixel_bbox": [
+      325,
+      0,
+      1341,
+      236
+     ]
+    }
+   ],
+   "w": 1016,
+   "h": 236,
+   "dpi": 176,
+   "rotated_deg": 0,
+   "caption": "Specifications (continued). Electrical requirements, catalogue numbers, test and ambient conditions, temperature footnotes and limited duration below 5°C.",
+   "manual_crop": "Unnumbered content in a raster-only product-page capture. Cropped the embedded image at native resolution."
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "V22 JEIO TC3-ME-065 챔버1.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V22 JEIO TC3-ME-065 챔버2.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V22 JEIO TC3-ME-065 챔버3.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "label_note": "All figure and table numbers are digest-local identifiers. The source panels are unnumbered."
+}

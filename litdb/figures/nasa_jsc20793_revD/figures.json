@@ -1,0 +1,98 @@
+{
+ "slug": "nasa_jsc20793_revD",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "V18 NASA JSC-20793 Rev D.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 1,
+   "file": "fig_1.png",
+   "caption": "NTSS record (unnumbered screen excerpt). Standard title, document identifiers and responsible NASA organization.",
+   "rotated_deg": 0,
+   "bbox": [
+    177,
+    156,
+    573,
+    369
+   ],
+   "native_pixel_bbox": [
+    383,
+    332,
+    1351,
+    852
+   ],
+   "w": 968,
+   "h": 520,
+   "dpi": 176,
+   "src": "V18 NASA JSC-20793 Rev D.pdf",
+   "manual_crop": "Unnumbered fields in an image-only NTSS record. Cropped the native page image for direct reading. Figure number assigned in the digest."
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 1,
+   "file": "fig_2.png",
+   "caption": "NTSS record (unnumbered screen excerpt). Endorsement, mandatory status and Document Scope.",
+   "rotated_deg": 0,
+   "bbox": [
+    177,
+    369,
+    573,
+    568
+   ],
+   "native_pixel_bbox": [
+    383,
+    852,
+    1351,
+    1338
+   ],
+   "w": 968,
+   "h": 486,
+   "dpi": 176,
+   "src": "V18 NASA JSC-20793 Rev D.pdf",
+   "manual_crop": "Unnumbered fields in an image-only NTSS record. Cropped the native page image for direct reading. Figure number assigned in the digest."
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 1,
+   "file": "fig_3.png",
+   "caption": "NTSS record (unnumbered screen excerpt). Keywords, public document link, review date, release details and submitted date.",
+   "rotated_deg": 0,
+   "bbox": [
+    177,
+    573,
+    573,
+    732
+   ],
+   "native_pixel_bbox": [
+    383,
+    1351,
+    1351,
+    1739
+   ],
+   "w": 968,
+   "h": 388,
+   "dpi": 176,
+   "src": "V18 NASA JSC-20793 Rev D.pdf",
+   "manual_crop": "Unnumbered fields in an image-only NTSS record. Cropped the native page image for direct reading. Figure number assigned in the digest."
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "V18 NASA JSC-20793 Rev D.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
