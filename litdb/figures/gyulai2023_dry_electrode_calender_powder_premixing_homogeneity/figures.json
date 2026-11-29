@@ -1,0 +1,448 @@
+{
+ "slug": "gyulai2023_dry_electrode_calender_powder_premixing_homogeneity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+  "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Scheme of a vertical powder calendering process with the distinct gap zones and characteristic parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    185.9
+   ],
+   "w": 1051,
+   "h": 549,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.828
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Representative SEM images of the (a) LIM, (b) the MIM, and (c) the HIM. (d) Electric resistivity of the corresponding powder mixture bulk at a normal load of 80 N and sample diameter of 24 mm. The scattering of resistivity values is indicated by standard deviations from five independent experiments.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    426.9
+   ],
+   "w": 2151,
+   "h": 1553,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.329
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Internal friction coefficients of the LIM, MIM, and HIM at different normal loads and room temperature determined by shear cell measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    112.0,
+    561.5,
+    279.7
+   ],
+   "w": 1051,
+   "h": 700,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Ability of the powder mixtures to form self-supported electrodes at a calender line load of 230 N/mm and different absolute and relative roll speeds: (a) LIM, (b) MIM, and (c) HIM.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    216.9
+   ],
+   "w": 2151,
+   "h": 678,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.671
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Calender gap width during electrode fabrication over the length of the electrode for 10 g of powder feed. (a) HIM at 1 m/min absolute speed and different relative speeds. (b) HIM at 20% relative speed and different absolute speeds.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    341.7
+   ],
+   "w": 1051,
+   "h": 1198,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 7,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Thickness of the resulting electrodes of the mixtures at different absolute and relative speed settings of the calender rolls and a line load of 230 N/mm: (a) 10% relative speed, (b) 20% relative speed, and (c) 30% relative speed.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    538.2
+   ],
+   "w": 1051,
+   "h": 2017,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Figure 7. SEM imaging of the cross section of the laminated electrodes: (a) LIM, inhomogeneities highlighted in green; (b) MIM, minimal filament formation highlighted in yellow; (c) HIM, filaments highlighted in yellow; (d) NMP-based electrode, PVDF + CB agglomerate highlighted in green.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    389.2
+   ],
+   "w": 2151,
+   "h": 1396,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.143
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Figure 8. EDS analysis of the carbon and fluorine signals of the produced electrode’s cross sections: (a) LIM, (b) MIM, (c) HIM, and (d) NMP-based electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    649.6
+   ],
+   "w": 2151,
+   "h": 2481,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.115
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 10,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Cyclic voltammetry of the dry processed electrodes at scan rates of (a) 0.017 mV/s and (b) 0.17 mV/s.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    358.0
+   ],
+   "w": 1051,
+   "h": 1266,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Figure 10. C-rate capability test of the dry manufactured electrodes from the investigated powder mixtures compared to a state-of-the-art NMP-based electrode vs lithium anode. Averaged results from five cells of the dry electrodes and two of the NMP-based electrode. The colorful shadowed areas show the standard deviation of the discharge currents.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    387.5,
+    297.5,
+    546.6
+   ],
+   "w": 1051,
+   "h": 664,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.746
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 11,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Long-life cycling test of the dry manufactured electrodes from the investigated powder mixtures and the NMP-based electrode vs graphite anode. Results for one cell of the NMP-based electrode and the average of two cells for the dry manufactured electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    167.0,
+    297.5,
+    333.7
+   ],
+   "w": 1051,
+   "h": 696,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.824
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: SEM micrographs of the LIM at different magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    30.0,
+    514.5,
+    552.0
+   ],
+   "w": 1942,
+   "h": 2175,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.123
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: SEM Micrographs of the MIM at different magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    30.0,
+    514.5,
+    552.0
+   ],
+   "w": 1942,
+   "h": 2175,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.129
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: SEM Micrographs of the HIM at different magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    30.0,
+    514.5,
+    552.0
+   ],
+   "w": 1942,
+   "h": 2175,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.112
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Cross-section of the LIM electrode showing inhomogeneities in form of additive agglomerates or areas devoid of additives.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    30.0,
+    560.6,
+    212.4
+   ],
+   "w": 2134,
+   "h": 760,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.235
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Cross-section of the MIM electrode showing crack formation in the electrode bulk.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    246.7,
+    514.5,
+    428.8
+   ],
+   "w": 1942,
+   "h": 759,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.156
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Cross-section of the HIM electrode showing homogeneous additive distribution and binder filamentation.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    450.1,
+    527.3,
+    631.9
+   ],
+   "w": 1995,
+   "h": 759,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.178
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Cross-section of the NMP-based electrode showing homogeneous binder but inhomogeneous CB distribution.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    30.0,
+    545.1,
+    211.7
+   ],
+   "w": 2070,
+   "h": 757,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.213
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 6,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: DC polarization method for all powder mixtures with potential steps in the upper half and resulting current and resistivity of the respective mixture in the lower half.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    251.4,
+    563.3,
+    531.2
+   ],
+   "w": 2146,
+   "h": 1167,
+   "dpi": 300,
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.91
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. Mixing Parameters of the Planetary Mixer^a",
+   "rotated_deg": 0,
+   "bbox": [
+    310.4,
+    154.2,
+    560.5,
+    258.8
+   ],
+   "w": 1043,
+   "h": 437,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.732
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 10,
+   "file": "tab_2.png",
+   "caption": "Table 2. Electrode Characteristics, Averaged for Five Cells per Electrode Type",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    616.7,
+    296.5,
+    717.8
+   ],
+   "w": 1043,
+   "h": 422,
+   "dpi": 300,
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "blank": 0.735
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "71c50c8f-103._Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "cc5ba788-103._Sup_Dry_electrode_manufacturing_in_a_calender_the_role_of_powder_premixing_for_electrode_quality_and_electrochemical_performance.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 11 · 표 2 · SI 그림 S1–S8 추출기 그대로) · 캡션 정리 = 본문 그림 2 · 7 · 8 (캡션 뒤 본문 문단 섞여 900 자 자름 → 캡션 줄만) · 표 1 · 2 (표 칸 글 · 각주 섞임 → 표 제목만 · 각주 표지 a = ^a)"
+}
