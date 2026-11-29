@@ -1614,15 +1614,20 @@ def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False):
         meta, skipped = extract(pdfs, slug, dpi=dpi, maxpx=maxpx, relto=box)
         _report(slug, meta, skipped, dry=False)
         print()
-    _write_sources_index()
-    return 0
+    return 0 if _write_sources_index() else 3
 
 
-def _write_sources_index():
+def _write_sources_index(force=False):
     """slug → 원본 PDF (inbox 상대경로) 한눈 색인.
 
     PDF 본체는 repo 에 없으므로(저작권·용량), **어디서 왔는지**만이라도 추적 가능하게 둔다.
     figures.json 마다 들어 있는 sources 를 모아 litdb/figures/_sources.json 로 쓴다.
+
+    ⛔ 2026-11-29 — 일부만 보이는 작업 폴더 (다른 세션이 켠 sparse-checkout) 에서 이 함수가 돌아
+      **보이는 폴더만으로** 색인을 덮어썼다: 679 편 → 몇 편 (5,033 줄 사라짐 · 오류 없음 · 조용히 틀린 경로).
+      그래서 기존 색인의 편이 디스크에서 한꺼번에 많이 사라졌으면 (5 편 넘게 · 10 % 넘게) **쓰지 않는다**.
+      한두 편 지우는 정상 정리는 그대로 된다. 정말 크게 줄이려면 force=True 또는 LITDB_FORCE_SOURCES=1.
+    반환: True = 썼다 (또는 쓸 것이 없다) · False = 거부했다 → 호출부가 0 이 아닌 종료 코드로 알린다.
     """
     idx = {}
     for j in sorted(OUT_ROOT.glob("*/figures.json")):
@@ -1633,10 +1638,27 @@ def _write_sources_index():
         idx[m.get("slug", j.parent.name)] = {"pdfs": m.get("sources", []),
                                              "figures": len(m.get("figures", [])),
                                              "generated": m.get("generated")}
+    path = OUT_ROOT / "_sources.json"
+    old = {}
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            old = {}                          # 깨진 색인은 지켜 줄 것이 없다 — 새로 쓴다
+        if not isinstance(old, dict):
+            old = {}
+    lost = sorted(set(old) - set(idx))
+    if (idx and len(old) >= 20 and len(lost) > max(5, 0.1 * len(old))
+            and not force and not os.environ.get("LITDB_FORCE_SOURCES")):
+        print(f"⛔ litdb/figures/_sources.json 을 쓰지 않았다 — 기존 {len(old)} 편 중 {len(lost)} 편의 폴더가 "
+              f"디스크에 안 보인다 (예: {', '.join(lost[:3])}). 일부만 보이는 작업 폴더 "
+              "(sparse-checkout · 덜 받은 clone) 일 수 있다 — `git sparse-checkout list` 로 확인한다. "
+              "정말 줄이려면 LITDB_FORCE_SOURCES=1.", file=sys.stderr)
+        return False
     if idx:
-        (OUT_ROOT / "_sources.json").write_text(
-            json.dumps(idx, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        path.write_text(json.dumps(idx, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
         print(f"→ litdb/figures/_sources.json  ({len(idx)}편: 어느 PDF 에서 왔는지 색인)")
+    return True
 
 
 def why(slug, pdfs):
@@ -2414,6 +2436,51 @@ def selftest():
         chk("⛔음성: 위 · 아래 다 비면 (tS3) 종전대로 '거의 백지' 로 뺀다",
             "tS3" not in got and any(s[0] == "tS3" and "백지" in s[2] for s in sk))
 
+    # ── 출처 색인 덮어쓰기 가드 (2026-11-29 · sparse-checkout 사고) ───────────────────
+    import contextlib, io
+    with tempfile.TemporaryDirectory() as td:
+        sroot = Path(td)
+        for i in range(30):
+            dd = sroot / f"slug{i:02d}"
+            dd.mkdir()
+            (dd / "figures.json").write_text(json.dumps({"slug": dd.name, "sources": [f"p{i}.pdf"], "figures": []}),
+                                             encoding="utf-8")
+        keep_root, OUT_ROOT = OUT_ROOT, sroot
+        saved_env = os.environ.pop("LITDB_FORCE_SOURCES", None)
+        try:
+            src = sroot / "_sources.json"
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                r1 = _write_sources_index()
+            chk("양성: 처음 쓰기 → 30 편", r1 is True and len(json.loads(src.read_text(encoding="utf-8"))) == 30)
+            shutil.rmtree(sroot / "slug00")
+            with contextlib.redirect_stdout(buf):
+                r2 = _write_sources_index()
+            chk("양성: 한 편 지운 정상 정리는 쓴다 (29 편)", r2 is True and len(json.loads(src.read_text(encoding="utf-8"))) == 29)
+            for i in range(1, 26):
+                shutil.rmtree(sroot / f"slug{i:02d}")
+            before = src.read_text(encoding="utf-8")
+            ebuf = io.StringIO()
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(ebuf):
+                r3 = _write_sources_index()
+            chk("⛔음성: 29 편 중 25 편이 디스크에서 사라짐 (일부만 보이는 폴더) → 쓰지 않는다 · 파일 그대로 · 이유를 알린다",
+                r3 is False and src.read_text(encoding="utf-8") == before and "쓰지 않았다" in ebuf.getvalue())
+            os.environ["LITDB_FORCE_SOURCES"] = "1"
+            with contextlib.redirect_stdout(buf):
+                r4 = _write_sources_index()
+            chk("양성: LITDB_FORCE_SOURCES=1 이면 줄여서 쓴다 (4 편)", r4 is True and len(json.loads(src.read_text(encoding="utf-8"))) == 4)
+            os.environ.pop("LITDB_FORCE_SOURCES", None)
+            src.write_text("{깨진", encoding="utf-8")
+            with contextlib.redirect_stdout(buf):
+                r5 = _write_sources_index()
+            chk("양성: 깨진 옛 색인은 지킬 것이 없다 → 새로 쓴다", r5 is True and len(json.loads(src.read_text(encoding="utf-8"))) == 4)
+        finally:
+            OUT_ROOT = keep_root
+            if saved_env is not None:
+                os.environ["LITDB_FORCE_SOURCES"] = saved_env
+            else:
+                os.environ.pop("LITDB_FORCE_SOURCES", None)
+
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
 
@@ -2714,8 +2781,7 @@ def main():
         if guarded:
             print(f"⛔ 손작업·빠진 원본 때문에 건너뛴 논문 {len(guarded)}편 — 목록은 "
                   "`--slug <slug> --clean` 으로, 정말 버릴 때만 `--force_clean`.")
-        _write_sources_index()
-        return 0
+        return 0 if _write_sources_index() else 3
 
     if a.slug and not a.pdf:
         # 에이전트가 경로를 안 찾아도 되게: slug 만 주면 스스로 찾는다.
@@ -2766,8 +2832,8 @@ def main():
         meta, skipped = extract_slides(a.pdf[0], a.slug, dpi=a.dpi,
                                        dry=a.dry, maxpx=a.maxpx, nup=a.nup)
         _report(a.slug, meta, skipped, a.dry)
-        if not a.dry:
-            _write_sources_index()
+        if not a.dry and not _write_sources_index():
+            return 3
         return 0
 
     meta, skipped = extract(a.pdf, a.slug, dpi=a.dpi, dry=a.dry, maxpx=a.maxpx)
@@ -2776,7 +2842,8 @@ def main():
         # ⚠ --inbox --run 경로만 이걸 부르고 있었다 — 논문 하나를 --slug/--pdf 로 자르면
         #   litdb/figures/_sources.json 이 그 논문만 빠진 채 낡는다 (2026-08-05 발견).
         #   웹앱 배지는 figures.json 을 직접 읽어 영향 없지만, 출처 색인은 어긋난다.
-        _write_sources_index()
+        if not _write_sources_index():
+            return 3                     # 그림은 잘랐다 · 색인만 거부 (일부만 보이는 폴더 의심)
     return 0
 
 
