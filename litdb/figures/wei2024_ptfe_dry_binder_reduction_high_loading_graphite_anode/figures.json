@@ -1,0 +1,605 @@
+{
+ "slug": "wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+  "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+  "c4d66c1d-97._Sup2_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Advantages and application challenges of PTFE binder (A) Comparison of pristine E-graphite and V-graphite macroscopic morphology before and after folding. (B) Voltage proﬁles of E-graphite and V-graphite in half-coin cells. (C–J) SEM images and EDX elemental maps of (C and D) pristine E-graphite and (E–J) cycled E-graphite.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    97.6,
+    546.4,
+    374.4
+   ],
+   "w": 2062,
+   "h": 1155,
+   "dpi": 300,
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.26
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. PTFE decay mechanisms: reduction instability and irreversible decomposition (A) HOMO and LUMO energies of the PTFE, PVDF, EC, and EMC. (B) Optimized structure and calculated electronic afﬁnity energy (EEA, kJ/mol) of PVDF. (C) Reduction reaction path for the PTFE on Li-ion battery anode according to the electron afﬁnity energy and binding energy (Eb, kJ/mol).",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    97.6,
+    519.3,
+    417.2
+   ],
+   "w": 1949,
+   "h": 1333,
+   "dpi": 300,
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.836,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Experimental validation of the irreversible reduction decomposition of PTFE (A) Structure of the Li/Li symmetric cell with PTFE membrane. (B and C) XPS of (B) C 1s and (C) F 1s spectra of PVDF power, pristine PTFE membrane, and cycled PTFE membrane. (D) Structure of E-graphite/Li half-coin cell in electrolyte containing LiClO4 salt. (E) XPS of the F 1s spectrum for E-graphite initially polarized to 1.0 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    97.6,
+    521.4,
+    412.9
+   ],
+   "w": 1958,
+   "h": 1315,
+   "dpi": 300,
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.753,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Unveiling the evolutionary decline of PTFE (A) Initial discharge curve of E-graphite/Li half-coin cell. (B) XPS of C 1s spectrum for E-graphite cycled in 1 M LiPF6/EC: EMC (3:7, w/w) electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    97.6,
+    382.5,
+    322.2
+   ],
+   "w": 1379,
+   "h": 937,
+   "dpi": 300,
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.87
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Breaking through PTFE application in high-loading LiNi0.75Mn0.25O2/graphite pouch cells (A) Operational demonstration of polyethylene oxide (PEO)-coated graphite. (B) TEM images of the graphite powder coated with 1.25 wt % PEO. (C) Initial charging/discharging voltage proﬁles of E-graphite/Li and TE-graphite/Li half-coin cells. (D) Comparison of CH2-CF2-CH2 and CF2-CF2-CF2 peak area ratios in the XPS C 1s spectra for cycled E-graphite and TE-graphite. (E) SEM image of the pristine TE-graphite. (F) Comparison of Coulombic efﬁciency between the ﬁrst three formation cycles of NM75/E-graphite and NM75/TE-graphite pouch cells. (G) Fast charging (1 C, 2 C, and 3 C) performance of NM75/TE-graphite bilayer pouch cell. (H) SEM image of the cycled TE-graphite. (I) Cycle performance of NM75/E-graphite and NM75/TE-graphite bilayer pouch cells at C/3 and 25\u0003C with its architecture.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    97.6,
+    546.4,
+    630.8
+   ],
+   "w": 2062,
+   "h": 2223,
+   "dpi": 300,
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.605,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. The gravimetric energy density (GED) and volumetric energy density (VED) of LIB increase with the anode loading. In this work, the loadings for NM75 cathode and Graphite anode (E-Graphite or TE-Graphite) of our bilayer pouch cells were 4.8mAh/cm2 and 5.2mAh/cm2. We calculated the cell energy densities based on 100Ah pouch cells with stacking architecture, the cell dimension is L*W*T=580 mm*114 mm*9 mm. The calculated GED is 258.7 Wh/kg and the VED is 582.4 Wh/L. The parameters for energy density calculation were listed in Table S5. Utilize GM BEV3 laminating pouch cell format with stacking structures.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    93.4,
+    531.1,
+    346.3
+   ],
+   "w": 1864,
+   "h": 1055,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Soaking test of E-graphite and V-graphite in electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    71.1,
+    479.4,
+    337.6
+   ],
+   "w": 1649,
+   "h": 1111,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.256
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. First discharge differential capacity (dQ/dV) curves of E-graphite and V-graphite half coin cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    153.7,
+    75.7,
+    459.7,
+    289.0
+   ],
+   "w": 1276,
+   "h": 890,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.936,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (그림이 Form XObject 벡터라 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. LUMO energy of PVDF and PTFE with varying numbers of monomers.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    73.2,
+    483.3,
+    332.3
+   ],
+   "w": 1665,
+   "h": 1080,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Changes of bond length (Å) in structure of PVDF monomer before and after reduction.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    85.0,
+    531.1,
+    228.4
+   ],
+   "w": 1864,
+   "h": 598,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.893
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. X-ray photoelectron spectra (XPS) of fresh and cycled V- graphite and E-graphite. (A) C 1s and (B) F 1s for fresh and cycled V- graphite and E-graphite (1 mol/L LiPF6 in EC: EMC (3:7 wt: wt) electrolyte).",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    88.4,
+    531.1,
+    398.5
+   ],
+   "w": 1864,
+   "h": 1293,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.855
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. XPS of C 1s spectrum for E-graphite soaking in 1 mol/L LiPF6 in EC: EMC (3:7 wt: wt) electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    99.9,
+    531.0,
+    283.6
+   ],
+   "w": 1864,
+   "h": 766,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.917
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. FTIR spectra of pure PVDF, pure PTFE, cycled V-graphite and cycled E-graphite.",
+   "rotated_deg": 0,
+   "bbox": [
+    98.0,
+    84.3,
+    516.7,
+    338.3
+   ],
+   "w": 1745,
+   "h": 1059,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.255,
+   "recrop": "2026-11-29 Claude 조수: x 축 제목 'Wavelength (cm-1)' 이 잘림 (추출기가 캡션 블록의 빈 머리 줄 위에서 끊음) → 그림 잉크 영역 + 6 pt 로 다시 자름"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Comparison of CH2-CF2-CH2 and CF2-CF2-CF2 peak area ratios in the XPS C 1s spectrum for E-graphite cycled at 1.0 V and 0.5 V, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    80.9,
+    530.8,
+    287.2
+   ],
+   "w": 1863,
+   "h": 860,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.81
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. TEM images of PEO coated graphite power. (A) The graphite power coated with 0.5 wt.% PEO, and (B) the graphite powder coated with 2 wt.% PEO.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.9,
+    530.9,
+    217.5
+   ],
+   "w": 1864,
+   "h": 629,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.239
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Interphasial resistance of Li/graphite half-coin cells with various PEO concentration. Nyquist plots (A) and corresponding fitting results of graphite anode coated in various PEO concentration (0 wt.%, 0.5 wt.%, 1.25 wt.% and 2 wt.%) for the 3rd cycles at 0.05 C (B). Interphasial resistance is equal to SEI resistance (Rf) plus charge transfer resistance (Rct).",
+   "rotated_deg": 0,
+   "bbox": [
+    90.3,
+    73.0,
+    518.3,
+    287.7
+   ],
+   "w": 1784,
+   "h": 895,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.831,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (그림이 Form XObject 벡터라 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Coulombic efficiency of NM75/TE-Graphite and NM75/TE-Graphite bilayer pouch cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.3,
+    81.7,
+    488.3,
+    258.7
+   ],
+   "w": 1538,
+   "h": 738,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.911,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (그림이 Form XObject 벡터라 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. XPS spectra of pristine and cycled TE-graphite.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    71.6,
+    528.1,
+    290.8
+   ],
+   "w": 1852,
+   "h": 914,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.851
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. NM75/E-graphite and NM75/TE-graphite pouch cell formation cycling performance at 25°C and C/20.",
+   "rotated_deg": 0,
+   "bbox": [
+    138.3,
+    84.3,
+    473.3,
+    273.0
+   ],
+   "w": 1397,
+   "h": 787,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.927,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (그림이 Form XObject 벡터라 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Capacity retention of NM75/TE-Graphite and NM75/TE-Graphite bilayer pouch cells. Utilizing 4th cycle discharge capacity as 100% capacity retention reference.",
+   "rotated_deg": 0,
+   "bbox": [
+    104.0,
+    77.0,
+    508.0,
+    245.7
+   ],
+   "w": 1684,
+   "h": 704,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.88,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (그림이 Form XObject 벡터라 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 17,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Initial charge/discharge capacities and coulombic efficiencies for Li/V-graphite, Li/E-graphite, Li/TE-graphite (0.5 wt.%, 1.25 wt.%, 2 wt.% PEO coated) half coin cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.4,
+    69.4,
+    525.3,
+    560.7
+   ],
+   "w": 1825,
+   "h": 2048,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.917
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 18,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Initial charge/discharge capacities and coulombic efficiencies for NM75/E-graphite, NM75/TE-graphite pouch cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.5,
+    69.4,
+    524.8,
+    311.1
+   ],
+   "w": 1823,
+   "h": 1008,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 19,
+   "file": "tab_S3.png",
+   "caption": "Table S3. The mass loading, press density, capacity loading of NM75/TE-graphite electrode for pouch cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.0,
+    69.4,
+    508.3,
+    263.7
+   ],
+   "w": 1735,
+   "h": 810,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 20,
+   "file": "tab_S4.png",
+   "caption": "Table S4. The mass loading, press density, capacity loading of NM75/E-graphite electrode for pouch cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    88.0,
+    85.0,
+    526.9,
+    292.5
+   ],
+   "w": 1830,
+   "h": 865,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 21,
+   "file": "tab_S5.png",
+   "caption": "Table S5. The parameters for energy density calculation.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.1,
+    69.4,
+    554.8,
+    431.9
+   ],
+   "w": 1958,
+   "h": 1511,
+   "dpi": 300,
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "blank": 0.944
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS3",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p4 그래픽 없음(img0/draw2)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4"
+   ]
+  },
+  {
+   "key": "fS11",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p12 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p12"
+   ]
+  },
+  {
+   "key": "fS12",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p13 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p13"
+   ]
+  },
+  {
+   "key": "fS14",
+   "why": "끝 번호 — 본문이 Fig. S15 까지 가리키는데 추출 최대는 13 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p15 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p15"
+   ]
+  },
+  {
+   "key": "fS15",
+   "why": "끝 번호 — 본문이 Fig. S15 까지 가리키는데 추출 최대는 13 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p16 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p16",
+    "p21"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "44e180fc-97._Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "d0829660-97._Sup1_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "c4d66c1d-97._Sup2_Removing_electrochemical_constraints_on_polytetrafluoroethylene_as_dry-process_binder_for_high-loading_graphite_anodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: SI 그림 S3 · S11 · S12 · S14 · S15 손 크롭 (manual_crop — 추출기가 '그래픽 없음' 으로 버림 · 그림이 Form XObject 벡터 · missing_labels 5 건 = 이것으로 해소) · 다시 자름 (recrop) = SI 그림 S8 (x 축 제목 잘림) · 본문 그림 2 · 3 · 5 (쪽 머리 'Article' · 로고 들어감) · 캡션 정리 = 그림 4 · SI 그림 S8 (본문 문장 섞임) · 표 S2 (표 칸 글 섞임) · Sup2 PDF (배터리 자료 보고 양식 2 쪽) = 그림 · 표 없음"
+}
