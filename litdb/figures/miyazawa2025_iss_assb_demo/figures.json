@@ -1,0 +1,360 @@
+{
+ "slug": "miyazawa2025_iss_assb_demo",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Appearance of an ASSB used in the space demonstration. The Japanese text in the photo reads “All-solid-state battery”.",
+   "rotated_deg": 0,
+   "bbox": [
+    160.4,
+    232.9,
+    565.3,
+    382.2
+   ],
+   "w": 1688,
+   "h": 623,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.754
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (A) Temperature dependence of the discharge performance. (B) Rate dependence of the discharge current. Figure 2B illustrates the rate dependence of the discharge current at 25 ◦C. The charging current was uniformly set to 0.1 C, with a cut-off at 4.15 V. The discharge characteristics were compared by varying the discharge current to 0.1 C, 0.2 C, 0.4 C, 0.5 C, and 1.0 C. The capacity retention rate was 90% at 0.5 C and 83% at 1 C, relative to the rate at 0.1 C. Figure 3 shows the capacity retention during continuous charge–discharge cycles at 25 ◦C. The conditions for continuous charge–discharge cycling were as follows: the charging current was 0.2 C with a cut-off of 4.15 V, and the discharge current was 0.5 C with a cut-off of 2.70 V. Capacity checks were conducted every 50 cycles at a rate of 0.1 C for both charging and discharging. After 500 cycles, the ASSB retained over 9",
+   "rotated_deg": 0,
+   "bbox": [
+    154.5,
+    149.7,
+    565.5,
+    312.4
+   ],
+   "w": 1714,
+   "h": 679,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.874
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Capacity retention during continuous charge–discharge cycles at 25 ◦C. 2.2. Environmental Tests 2.2.1. Vibration Tests A vibration test was conducted to evaluate the tolerance of ASSBs to the vibrations experienced during the rocket launch phase. Table 2 lists the conditions of the sinusoidal and random vibration tests. The vibration test was conducted in all axial directions (X, Y, and Z), with the same conditions for each axis. These conditions were set based on",
+   "rotated_deg": 0,
+   "bbox": [
+    151.9,
+    490.2,
+    566.5,
+    663.6
+   ],
+   "w": 1728,
+   "h": 724,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Discharge characteristics before and after the vibration tests. 2.2.2. High-Temperature Storage Tests To simulate daytime conditions on the lunar surface, the high-temperature exposure resistance of the ASSB was evaluated at 120 ◦C. The discharge capacity at 120 ◦C was assessed every 100 h. The changes in the discharge curves are shown in Figure 5A, and the transition in the discharge capacity is presented in Figure 5B. An exposure of 2100 h at 120 ◦C was conducted, corresponding to the equivalent of half a year of daytime activity on the lunar surface. After 2100 h of storage at 120 ◦C, the ASSB retained 81% of its initial capacity. The capacity degradation rate remained approximately constant for up to 2100 h, remaining below 1% per 100 h. Additionally, even after 2100 h of storage, no significant changes were observed in the discharge curve of the ASSB, which discharged more",
+   "rotated_deg": 0,
+   "bbox": [
+    157.6,
+    254.4,
+    566.5,
+    565.7
+   ],
+   "w": 1705,
+   "h": 1299,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (A) Change in the discharge curves during the 120 ◦C storage test. (B) Transition of the discharge capacity during the 120 ◦C storage test. 2.2.3. High-Temperature Charge–Discharge Tests Under Vacuum Figure 6 presents the capacity retention rate during continuous charge–discharge cycles at 120 ◦C under vacuum. The conditions for the continuous charge–discharge cycling were as follows: the charging current was 1 C with a cut-off at 4.15 V, and the discharge current was 1 C with a cut-off at 2.70 V. Capacity checks were conducted every 50 cycles at a rate of 0.3 C for both charging and discharging. Considering that 120 ◦C is a temperature at which LE-LIBs cannot undergo even a single charge–discharge cycle, the fact that the ASSB maintains more than 82.6% of its capacity after 500 cycles indicates exceptional high-temperature cycle durability.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.4,
+    63.7,
+    565.3,
+    238.6
+   ],
+   "w": 2084,
+   "h": 730,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.867
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Capacity retention rate during continuous charge–discharge cycles at 120 ◦C under vac- uum [13]. 2.2.4. Low-Temperature Storage Tests As demonstrated in Figure 2, the internal resistance of ASSBs increases significantly at low temperatures, resulting in a larger voltage drop. Hence, the operational discharge temperature range for ASSBs is limited to above −40 ◦C. During eclipse periods, it is feasible to maintain the battery temperature above −40 ◦C using insulation or thermal control. However, if thermal control is not possible due to energy conservation measures or power shortages, the temperature may drop below −40 ◦C. The low-temperature storage performance of ASSBs was evaluated by assessing the discharge characteristics after 800 h of exposure to −100 ◦C. As shown in Figure 7, no abnormalities were observed in the discharge characteristics at 25 ◦C before and after exposu",
+   "rotated_deg": 0,
+   "bbox": [
+    157.4,
+    405.8,
+    566.8,
+    599.0
+   ],
+   "w": 1707,
+   "h": 806,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.894
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Discharge characteristics before and after the low-temperature storage test. 2.2.5. Simulated Lunar Surface Operation Test The anticipated use of batteries on the lunar surface involves charging during the 14-day daytime period and discharging during the subsequent 14-day eclipse period to power devices and heaters. To simulate these lunar operations, a lunar operation simulation test involving high-temperature charging and low-temperature discharging was conducted. Considering the operating temperature range of the ASSB and the lunar environment, the charging temperature was set to +120 ◦C, while the discharging temperature was set to −40 ◦C. Additionally, since recharging was not possible during the 14-day eclipse period when the power source was a solar panel, the discharge rate during the eclipse was expected to be low. Therefore, we set the charging current to 0.1 C with a",
+   "rotated_deg": 0,
+   "bbox": [
+    157.0,
+    116.6,
+    567.0,
+    333.0
+   ],
+   "w": 1709,
+   "h": 902,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Transition of discharge characteristics in the lunar operation simulation test. 2.2.6. Gamma-Ray Irradiation Test In space, the absence of geomagnetic shielding results in significantly greater exposure to high-energy radiation, such as electrons and protons, compared to conditions on Earth. Therefore, components and materials used in spacecraft are required to possess high radiation tolerance [14,15]. Although a clear correlation between total ionizing dose and degradation has not been established for conventional LE-LIBs used in space applications, a study has reported more than a 10% degradation in discharge capacity after exposure to 0.8 Mrad of gamma-ray radiation [16]. To evaluate the radiation tolerance of ASSBs, gamma-ray irradiation tests were con- ducted on individual cells at dose levels of 2 Mrad and 8 Mrad, and the impact on electrical performance was assessed base",
+   "rotated_deg": 0,
+   "bbox": [
+    153.0,
+    62.2,
+    567.0,
+    259.4
+   ],
+   "w": 1726,
+   "h": 822,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Discharge characteristics before and after 8 Mrad gamma-ray irradiation test.",
+   "rotated_deg": 0,
+   "bbox": [
+    155.7,
+    563.1,
+    515.6,
+    764.0
+   ],
+   "w": 1501,
+   "h": 838,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "Figure 10. (A) Image of the battery demonstrated in space. (B) Image and illustration of the all-solid- state lithium-ion battery on-orbit demonstration device.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.8,
+    532.3,
+    566.8,
+    740.9
+   ],
+   "w": 2076,
+   "h": 871,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.479
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 10,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Image of the Space AS-LiB installed on SPySE. The item shown inside the red box is the Space AS-LiB.",
+   "rotated_deg": 0,
+   "bbox": [
+    159.8,
+    401.7,
+    565.3,
+    576.4
+   ],
+   "w": 1691,
+   "h": 729,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.408
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 11,
+   "file": "fig_12.png",
+   "caption": "Figure 12. Discharge characteristics of the ASSB battery in orbit (A): 0.1 C CC charging, 0.1 C CC discharging; (B): 0.2 C CC charging, 0.5 C CC discharging; and (C): 0.2 C CC charging, 1.0 C CC discharging. 4.2. Continuous Charge–Discharge Cycle Characteristics To evaluate the lifespan characteristics of the ASSB battery, charge–discharge cycle tests were conducted at a battery temperature of 20 ◦C, using 0.2 C CC charging and 0.5 C CC discharging. During the cycle tests, charge–discharge characteristics were periodically measured under 0.1 C CC charging and discharging conditions to assess the transition in discharge capacity. Figure 13A depicts the transition of the 0.1 C discharge characteristics, while Figure 13B presents the transition of the 0.5 C discharge characteristics during the continuous charge–discharge cycle test. Figure 14 shows the transition of the 0.1 C discharge",
+   "rotated_deg": 0,
+   "bbox": [
+    153.4,
+    315.8,
+    566.5,
+    617.7
+   ],
+   "w": 1722,
+   "h": 1259,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 12,
+   "file": "fig_13.png",
+   "caption": "Figure 13. Evolution of discharge curves in the continuous charge–discharge cycle test: (A) 0.1 C CC charging and 0.1 C CC discharging for capacity verification, and (B) 0.2 C CC charging and 0.5 C CC discharging during continuous charge–discharge cycles. The arrows extending from each curve indicate the corresponding axis.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.3,
+    142.9,
+    565.3,
+    319.5
+   ],
+   "w": 2122,
+   "h": 737,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.864
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 12,
+   "file": "fig_14.png",
+   "caption": "Figure 14. Comparison of discharge capacity variation in continuous charge–discharge cycle charac- teristics: on-orbit data vs. ground simulation testing.",
+   "rotated_deg": 0,
+   "bbox": [
+    156.1,
+    375.0,
+    566.8,
+    571.8
+   ],
+   "w": 1712,
+   "h": 821,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. Specifications of ASSBs for space demonstration. Property Specification Cathode Active Materials NCM (nickel–cobalt–manganese) Anode Active Material Graphite-based Solid Electrolyte Sulfide type (Li6PS5X) Dimensions 5 mm × 65.5 mm × 2.7 mm Weight 25 g Voltage Range 2.70–4.15 V Nominal Voltage 3.65 V Capacity 140 mAh MAX Charge–Discharge Rate (Recommended) Charge: 0.1 C Discharge: max. 1.0 C Charge: +20~+120 ◦C Discharge: −40~+120 ◦C Operation Temperature Range (Recommended)",
+   "rotated_deg": 0,
+   "bbox": [
+    161.1,
+    420.0,
+    520.2,
+    652.6
+   ],
+   "w": 1497,
+   "h": 970,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "Table 2. Sinusoidal and random vibration test conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    161.1,
+    234.3,
+    547.8,
+    388.9
+   ],
+   "w": 1612,
+   "h": 645,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 10,
+   "file": "tab_3.png",
+   "caption": "Table 3. Operating conditions of ASSBs in orbit. Temp Charge Cut-Off",
+   "rotated_deg": 0,
+   "bbox": [
+    43.1,
+    614.5,
+    538.3,
+    746.3
+   ],
+   "w": 2064,
+   "h": 550,
+   "dpi": 300,
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "blank": 0.944
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}
