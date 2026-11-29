@@ -297,6 +297,7 @@ Si (N/P ≈ 1.1) / LPSCl 시트 / **LiNbO₃ 코팅 NMC811 건식 복합양극 (
 - 같은 조성 전도도: `lee2025_corolling_dryprocess_lpscl_ptfe` (σ_ion · σ_e 실측) · `lee2025_dual_fibrous_ptfe_dry_electrode` · `ketter2025_resistor_network_models_predict_transport_properties` · `minnmann2021_jes_charge_transport_bottlenecks`.
 - 우리 랩 · 바이모달: `kang2025_toughened_bimodal_nca_lzo` · `shi2019_high_am_loading_particle_size_assb`.
 - 세미나 짝: `liu2024_sc_ni90_sulfur_coating_sulfide_assb`.
+- 같은 방법 선행 [메인 세션 연결 2026-11-30]: [`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`](ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode.md) — 이 논문 ref [20] (operando 중성자 영상 · SE 함량 경사 촉매전해질 — 이 논문의 대립 선행)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->
