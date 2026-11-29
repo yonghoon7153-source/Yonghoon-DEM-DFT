@@ -97,7 +97,7 @@
    "label": "5",
    "page": 9,
    "file": "fig_5.png",
-   "caption": "Figure 5. Breaking through PTFE application in high-loading LiNi0.75Mn0.25O2/graphite pouch cells (A) Operational demonstration of polyethylene oxide (PEO)-coated graphite. (B) TEM images of the graphite powder coated with 1.25 wt % PEO. (C) Initial charging/discharging voltage proﬁles of E-graphite/Li and TE-graphite/Li half-coin cells. (D) Comparison of CH2-CF2-CH2 and CF2-CF2-CF2 peak area ratios in the XPS C 1s spectra for cycled E-graphite and TE-graphite. (E) SEM image of the pristine TE-graphite. (F) Comparison of Coulombic efﬁciency between the ﬁrst three formation cycles of NM75/E-graphite and NM75/TE-graphite pouch cells. (G) Fast charging (1 C, 2 C, and 3 C) performance of NM75/TE-graphite bilayer pouch cell. (H) SEM image of the cycled TE-graphite. (I) Cycle performance of NM75/E-graphite and NM75/TE-graphite bilayer pouch cells at C/3 and 25\u0003C with its architecture.",
+   "caption": "Figure 5. Breaking through PTFE application in high-loading LiNi0.75Mn0.25O2/graphite pouch cells (A) Operational demonstration of polyethylene oxide (PEO)-coated graphite. (B) TEM images of the graphite powder coated with 1.25 wt % PEO. (C) Initial charging/discharging voltage proﬁles of E-graphite/Li and TE-graphite/Li half-coin cells. (D) Comparison of CH2-CF2-CH2 and CF2-CF2-CF2 peak area ratios in the XPS C 1s spectra for cycled E-graphite and TE-graphite. (E) SEM image of the pristine TE-graphite. (F) Comparison of Coulombic efﬁciency between the ﬁrst three formation cycles of NM75/E-graphite and NM75/TE-graphite pouch cells. (G) Fast charging (1 C, 2 C, and 3 C) performance of NM75/TE-graphite bilayer pouch cell. (H) SEM image of the cycled TE-graphite. (I) Cycle performance of NM75/E-graphite and NM75/TE-graphite bilayer pouch cells at C/3 and 25°C with its architecture.",
    "rotated_deg": 0,
    "bbox": [
     51.7,
@@ -601,5 +601,5 @@
    "caption_below": false
   }
  ],
- "note": "2026-11-29 Claude 조수: SI 그림 S3 · S11 · S12 · S14 · S15 손 크롭 (manual_crop — 추출기가 '그래픽 없음' 으로 버림 · 그림이 Form XObject 벡터 · missing_labels 5 건 = 이것으로 해소) · 다시 자름 (recrop) = SI 그림 S8 (x 축 제목 잘림) · 본문 그림 2 · 3 · 5 (쪽 머리 'Article' · 로고 들어감) · 캡션 정리 = 그림 4 · SI 그림 S8 (본문 문장 섞임) · 표 S2 (표 칸 글 섞임) · Sup2 PDF (배터리 자료 보고 양식 2 쪽) = 그림 · 표 없음"
+ "note": "2026-11-29 Claude 조수: SI 그림 S3 · S11 · S12 · S14 · S15 손 크롭 (manual_crop — 추출기가 '그래픽 없음' 으로 버림 · 그림이 Form XObject 벡터 · missing_labels 5 건 = 이것으로 해소) · 다시 자름 (recrop) = SI 그림 S8 (x 축 제목 잘림) · 본문 그림 2 · 3 · 5 (쪽 머리 'Article' · 로고 들어감) · 캡션 정리 = 그림 4 · SI 그림 S8 (본문 문장 섞임) · 표 S2 (표 칸 글 섞임) · Sup2 PDF (배터리 자료 보고 양식 2 쪽) = 그림 · 표 없음 · 그림 5 캡션 기호 글꼴 글자 복원 (25\\x03C → 25°C)"
 }
