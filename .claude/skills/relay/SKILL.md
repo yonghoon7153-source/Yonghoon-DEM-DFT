@@ -58,7 +58,8 @@ description: 1저자가 "relay" · "릴레이" · "손 왕복" · "에이전트 
 | ④ 공유 기록은 Claude 만 | CLAUDE.md · 원장 (`docs/reviews/findings.json`) · 진행 기록은 에이전트가 고치지 않는다 — 쪽지로 남기고 Claude 가 반입 때 반영 | 충돌 0 으로 합쳐지는 핵심 |
 | ⑤ 일 주는 법 | Claude 가 트랙별 쪽지 (할 일 · 바탕 커밋 · 끝 기준 · 넘길 것) 를 쓰고 1저자가 그 창에 붙여넣는다 | 지금 Codex 상시 요청서와 같은 꼴 |
 
-- **지금 나눔 (11-26 오후 · 1저자 *"Rint, 코팅을 안티에서 해야지"*)** — **agy 실무 = Rint ② R 운영 (1순위 · 기한) + 코팅 과정 DEM 가능성 메모** (쪽지 `docs/collab/claude_to_agy/20261126-0745_rint2-coating-to-agy.md`) · **Codex 실무 = 수영 · 믹서 · ibb 판독** (쪽지 `docs/collab/claude_to_codex/20261126-0745_nonrint-back-to-codex.md` · 코팅은 Codex 몫 아님) · Claude = 토큰이 있을 때 반입 · 통합 · 공유 기록.
+- **지금 나눔 (11-29 밤 · 1저자 *"Rint는 너가 진행하고 비Rint 부분들을 지금 codex가 토큰이없어서 agy에서 진행"* · *"Rint 에서 진행하고 리뷰 받아야되는거는 agy 반박리뷰에서 받자"*)** — **Claude = Rint ② (운영 · 설계)** · **agy 실무 = 비 Rint 전부 (수영 · 믹서 · ibb · 탈압 · LHS · 코팅)** · **Rint 리뷰 = agy 반박 창** · Codex = 토큰 없음 (쪽지 `docs/collab/claude_to_agy/20261129-2040_role-change-rint-claude-nonrint-agy.md`).
+- 그 전 나눔 (11-26 오후 · 1저자 *"Rint, 코팅을 안티에서 해야지"*) — **agy 실무 = Rint ② R 운영 (1순위 · 기한) + 코팅 과정 DEM 가능성 메모** (쪽지 `docs/collab/claude_to_agy/20261126-0745_rint2-coating-to-agy.md`) · **Codex 실무 = 수영 · 믹서 · ibb 판독** (쪽지 `docs/collab/claude_to_codex/20261126-0745_nonrint-back-to-codex.md` · 코팅은 Codex 몫 아님) · Claude = 토큰이 있을 때 반입 · 통합 · 공유 기록.
 
 ## 4. 표지 (원장 · 문서)
 

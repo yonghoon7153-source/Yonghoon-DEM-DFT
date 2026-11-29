@@ -1,5 +1,7 @@
 # 코팅 S1-A — agy 문서 수정 순서 (Claude 서브 세션 · 11-29)
 
+> ⚠ **11-29 밤 갱신** — 아래 표는 Codex 리뷰 핀 f841c299f7b1 기준이다.  같은 날 저녁 반입한 agy 코팅 가지 (Rev 2 8d77c6aa6 · Rev 3 bb1cf276d · Rev 4 a462ceb94 · a706d2f5f) 가 S1X-01..10 반영과 S1-A 본 런 시작을 적는다 → 표의 '잔여' 는 'agy 반영 주장 · Codex 재확인 전' 으로 읽는다 (Codex 토큰 없음).  S0 · S1-A 원문은 이제 리포에 있다 (`docs/reviews/coating_dem_s0_prereg_draft_20261126.md` · `docs/reviews/coating_dem_s0_results_20261127.md` · `docs/reviews/coating_dem_s1a_prereg_draft_20261127.md`).  다음 = `docs/collab/claude_to_agy/20261129-2040_role-change-rint-claude-nonrint-agy.md` §3-3.
+
 - 근거 판정 = `docs/reviews/codex_review_coating_s1a_20261127.md` (리뷰 핀 = agy/coating-s0-1126 의 f841c299f7b1 · 11-27 · HOLD) · 결정 경위 = `docs/reviews/codex_review_coating_dem_feasibility_20261126.md` · `docs/reviews/codex_review_coating_dem_s0_20261126.md`
 - 1저자 11-29 기준: S0 공식 = **S0_HOLD 유지** · S1-A = 비준 S1-D1..D6 · 결과 0 건 · 구현 · 실행 HOLD · S0 D1–D7 · S1-D1..D6 비준값 유지
 - 대조 범위: B (75f2f7099 + 이 반입) 에는 S0 사전등록 · S0 결과 보고 · S1-A 개정 1 원문이 없다 (agy 로컬 · 반입 전). 아래 '반영·잔여' = 리뷰 핀 기준이며, 리뷰 핀 뒤 agy 후속 개정본은 아직 받지 않았다.
