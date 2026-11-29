@@ -10,12 +10,21 @@
 #   MAX=4 bash run_space_codex.sh           # 기본 목록 (뒤에서부터) 에서 최대 4 편
 #   MAX=2 bash run_space_codex.sh archive   # 기획 ZIP 묶음 (a1–a6) — PDF 는 QA 폴더 (기본 litdb/inbox/space_archive) 에
 #   bash run_space_codex.sh --selftest      # 가짜 폴더 · 가짜 기록으로 양성 + 음성 시험
+#   ENGINE=openai bash run_space_codex.sh V07   # Codex 대신 OpenAI API 직접 (2026-11-29 · Codex 사용 한도 뒤 · API 크레딧)
+#     · 도우미 openai_digest.py 가 이 실행기 옆이나 tools/litdb/ 에 있어야 한다 (HELPER= 로 직접 줄 수도)
+#     · 키는 OPENAI_API_KEY 환경 변수만 (read -rs) · 가격 (PRICE_IN · PRICE_OUT) 도 TOKCAP 도 없으면 한 번에 1 편만 돈다
+#     · 순서: 표지 검사 → 그림 자르기 (extract_figures.py --clean · 돈 안 듦) → 도우미가 지시문 · 첨부를 묶어 보냄 →
+#       답 형식 검사 → 통과한 것만 digest. 0 이 아닌 rc 면 바로 멈춘다 (도우미 종료 코드 = openai_digest.py 머리말).
+#     · 끊겨도 _api_runs/openai_<key>.state.json 의 응답 id 로 같은 응답을 이어서 기다린다 (새 청구 없음 · FRESH=1 이면 새로).
 # 환경 변수
 #   MODEL (기본 gpt-6.2-astra) · EFFORT (기본 xhigh) · Q (바탕화면 자료 폴더) · QA (기획 ZIP 의 PDF 폴더) · MAX (편수 상한)
 #   달러 브레이크 (가격을 알 때만): PRICE_IN · PRICE_CACHED · PRICE_OUT (달러 / 100만 토큰) · CAP_USD (기본 120)
 #     → 다음 편 시작 전 '쓴 돈 + 여유 (지금까지 가장 비싼 편 × 1.25 · 최소 3 달러)' 가 CAP_USD 를 넘으면 멈춘다.
 #   TOKCAP — 가격을 모를 때의 토큰 상한 (입력 + 출력 누적). 넘으면 멈춘다.
 #   NOMARKCHECK=1 — 배포 제한 표지 검사를 건너뛴다. 사용자가 그 PDF 가 공개본임을 직접 확인한 편에만 쓴다.
+#   ENGINE (codex 기본 · openai) · openai 만: MAXOUT (출력 상한 · 기본 100000 · 추론 토큰 포함) · PDF_MODE (auto · file · text) ·
+#     IMG_MAX · IMG_MB (크롭 첨부 장수 · 크기 상한) · FRESH=1 (끝난 응답을 무시하고 다시 보낸다 — 다시 청구) · NOEXTRACT=1 (그림 자르기 건너뜀)
+#   LIST_JSON — 읽기 목록 경로 (기본 litdb/_curation/space_reading_list.json)
 #
 # 배포 제한 표지 검사 (2026-11-29 · Starlink 발표 덱의 숨은 'EXPORT-CONTROLLED … PROPRIETARY & CONFIDENTIAL' 뒤):
 #   Codex 를 부르기 전에 그 편 PDF 글 층 (숨은 글 포함) 을 훑어 export-control · ITAR · EAR99 · proprietary ·
@@ -28,6 +37,8 @@
 #   · 공유 표 · git 금지는 지시문으로만 막는다 (강제 못 함) — 끝나면 git status 로 본다.
 #   · 표지 검사는 글 층만 본다 — 그림 속 글자 · 스캔본 (글 층 없음) 의 표지는 못 잡는다. 걸린 줄이 진짜 제한인지
 #     ('proprietary software' 같은 본문 낱말일 수도 있다) 는 사람이 hold.txt 를 보고 정한다.
+#   · OpenAI 엔진은 모델이 저장소를 못 읽는다 — 도우미가 고른 것 (절차서 · 틀 · 형식 예시 · 기준선 · 기획 정의 · 등록부 행 ·
+#     크롭 목록) 만 본다. 글 모드 (큰 PDF) 에서는 쪽 그림을 못 보고 크롭으로만 본다.
 #   · Claude 실행기 (run_space.sh) 가 이미 시작한 편 (_api_runs/space_<key>.json 있음) 과 digest 가 있는 편은 건너뛴다.
 #     같은 편을 두 실행기가 같은 순간에 시작하는 경쟁은 막지 못한다 — 그래서 기본 순서는 목록의 뒤에서부터다.
 set -u
@@ -39,8 +50,19 @@ MODEL="${MODEL:-gpt-6.2-astra}"; EFFORT="${EFFORT:-xhigh}"
 Q="${Q:-/mnt/c/Users/Administrator/Desktop/우주 관련}"
 QA="${QA:-$ROOT/litdb/inbox/space_archive}"
 MAX="${MAX:-99}"; CAP_USD="${CAP_USD:-120}"
-RUNS="$ROOT/_api_runs"; COSTS="$RUNS/codex_costs.tsv"
-LIST_JSON="$ROOT/litdb/_curation/space_reading_list.json"
+RUNS="$ROOT/_api_runs"; ENGINE="${ENGINE:-codex}"; MAXOUT="${MAXOUT:-100000}"
+case "$ENGINE" in
+  codex) COSTS="$RUNS/codex_costs.tsv" ;;
+  openai) COSTS="$RUNS/openai_costs.tsv" ;;
+  *) echo "ENGINE 은 codex · openai 둘 중 하나 (받음: $ENGINE)"; exit 2 ;;
+esac
+LIST_JSON="${LIST_JSON:-$ROOT/litdb/_curation/space_reading_list.json}"
+PYX="${PYFITZ:-$HOME/.venvs/litdb/bin/python3}"; [ -x "$PYX" ] || PYX=python3
+EXTRACTOR="${EXTRACTOR:-$ROOT/tools/litdb/extract_figures.py}"
+HELPER="${HELPER:-}"
+if [ -z "$HELPER" ]; then
+  for _h in "$(dirname "${BASH_SOURCE[0]}")/openai_digest.py" "$ROOT/tools/litdb/openai_digest.py"; do [ -f "$_h" ] && { HELPER="$_h"; break; }; done
+fi
 
 declare -A KEY=(
   [1]=miyazawa2025_iss_assb_demo [2]=spencerjolly2021_li_anode_voiding_temperature
@@ -219,14 +241,15 @@ run_one() {
     if [ "${#pdfs[@]}" -gt 0 ]; then
       mk=$(marks "${pdfs[@]}"); mrc=$?
       if [ "$mrc" -eq 0 ]; then
-        printf '%s\n' "$mk" > "$RUNS/codex_$key.hold.txt"
-        echo "■ $key 보류 — PDF 글 층에 배포 제한 표지 · digest 안 만듦 (공개 repo 전 사람 확인) · $RUNS/codex_$key.hold.txt"
+        printf '%s\n' "$mk" > "$RUNS/${ENGINE}_$key.hold.txt"
+        echo "■ $key 보류 — PDF 글 층에 배포 제한 표지 · digest 안 만듦 (공개 repo 전 사람 확인) · $RUNS/${ENGINE}_$key.hold.txt"
         head -3 <<< "$mk"; return 0
       elif [ "$mrc" -ne 1 ]; then
         echo "■ $key 표지 검사를 못 했다 (rc=$mrc) — 멈춘다 · $(head -1 <<< "$mk")"; return 8
       fi
     fi
   fi
+  if [ "$ENGINE" = openai ]; then run_openai "$p" "$key" "$c" "$t" "$v"; return $?; fi
   prompt "$key" "$c" "$t" "$v" > "$RUNS/codex_$key.prompt.txt"
   if [ -n "${DRY:-}" ]; then echo "== $key 지시문 (DRY · 호출 안 함):"; cat "$RUNS/codex_$key.prompt.txt"; return 0; fi
   echo "== $key 시작 $(date '+%m-%d %T') · 모델 $MODEL · 추론 $EFFORT"
@@ -240,6 +263,55 @@ run_one() {
   echo "   끝 rc=$rc · 토큰 (입력 캐시 출력) $(tr '\t' ' ' <<< "$tk")${d:+ · 어림 \$$d}"
   [ -f "$RUNS/codex_${key}_last.txt" ] && tail -8 "$RUNS/codex_${key}_last.txt"
   return 0
+}
+
+run_openai() {  # p key 주석 제목 서지 → 도우미 rc (0 = digest 씀) · 돈을 쓰는 호출을 했거나 이어 기다렸으면 전역 RAN=1
+  local p="$1" key="$2" f b ap=() a=() rc u
+  for f in "${pdfs[@]}"; do   # digest 의 PDF 경로가 저장소 사본을 가리키게 — collect · collect_archive 가 복사해 둔 것을 쓴다
+    b=$(basename "$f")
+    if [ -n "${ARCH[$p]:-}" ] && [ -f "$ROOT/litdb/inbox/space_archive/$b" ]; then ap+=("$ROOT/litdb/inbox/space_archive/$b")
+    elif [ -z "${ARCH[$p]:-}" ] && [ -f "$ROOT/litdb/inbox/$b" ]; then ap+=("$ROOT/litdb/inbox/$b")
+    else ap+=("$f"); fi
+  done
+  [ "${#ap[@]}" -gt 0 ] || { echo "== $key 본문 PDF 없음 (API 엔진은 PDF 만 보낸다) · 건너뜀"; return 0; }
+  [ -n "$HELPER" ] && [ -f "$HELPER" ] || { echo "■ openai_digest.py 를 못 찾았다 (실행기 옆 · tools/litdb · HELPER=) — 멈춘다"; return 8; }
+  if [ -z "${NOEXTRACT:-}" ]; then   # API 는 도구를 못 돌린다 — 그림은 실행기가 자른다 (돈 안 듦 · DRY 에서도)
+    "$PYX" -W ignore "$EXTRACTOR" --slug "$key" --pdf "${ap[@]}" --clean > "$RUNS/openai_$key.extract.log" 2>&1 \
+      || { echo "■ $key 그림 자르기 실패 — 멈춘다 · $RUNS/openai_$key.extract.log"; tail -3 "$RUNS/openai_$key.extract.log"; return 8; }
+    echo "   그림 자르기: $(grep -c '"file"' "$ROOT/litdb/figures/$key/figures.json" 2>/dev/null || echo 0) 장 · $RUNS/openai_$key.extract.log"
+  fi
+  a=(run --root "$ROOT" --runs "$RUNS" --slug "$key" --space "$3" --title "$4" --venue "$5" --note "SI · 부속:${SI:- 없음}"
+     --model "$MODEL" --effort "$EFFORT" --max-output "$MAXOUT" --figures-dir "$ROOT/litdb/figures/$key")
+  for f in "${ap[@]}"; do a+=(--pdf "$f"); done
+  [ -n "${PDF_MODE:-}" ] && a+=(--pdf-mode "$PDF_MODE")
+  [ -n "${IMG_MAX:-}" ] && a+=(--img-max "$IMG_MAX")
+  [ -n "${IMG_MB:-}" ] && a+=(--img-mb "$IMG_MB")
+  [ -n "${FRESH:-}" ] && a+=(--fresh)
+  [ -n "${DRY:-}" ] && a+=(--dry)
+  echo "== $key 시작 $(date '+%m-%d %T') · OpenAI API · 모델 $MODEL · 추론 $EFFORT · 출력 상한 $MAXOUT${DRY:+ · DRY (안 보냄)}"
+  "$PYX" -I -W ignore "$HELPER" "${a[@]}" 2>&1 | tee "$RUNS/openai_$key.log"; rc=${PIPESTATUS[0]}
+  [ -z "${DRY:-}" ] && [ -f "$RUNS/openai_$key.state.json" ] && RAN=1
+  u=$(grep -a '^USAGE' "$RUNS/openai_$key.log" | tail -1)
+  if [ -n "$u" ]; then
+    local tag i ca o r st id nw d=""
+    IFS=$'\t' read -r tag i ca o r st id nw <<< "$u"
+    if [ "$tag" = USAGE_UNKNOWN ]; then st="$i"; id="$ca"; i="?"; ca="?"; o="?"; r="?"; fi
+    if ! awk -F'\t' -v id="$id" '$8==id{f=1} END{exit !f}' "$COSTS" 2>/dev/null; then   # 같은 응답은 한 번만 적는다 (재개 · 재검사)
+      [ "$i" != "?" ] && d=$(usd "$i" "$ca" "$o")
+      printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$key" "$i" "$ca" "$o" "$rc" "${d:-}" "$r" "$id" >> "$COSTS"
+    fi
+    echo "   끝 rc=$rc · 토큰 (입력 캐시 출력 · 그중 추론) $i $ca $o · $r${d:+ · 어림 \$$d}"
+  fi
+  return "$rc"
+}
+
+openai_max() {  # 가격도 토큰 상한도 없으면 브레이크가 없다 → 한 번에 1 편 (안내는 stderr)
+  if [ -z "${TOKCAP:-}" ] && { [ -z "${PRICE_IN:-}" ] || [ -z "${PRICE_OUT:-}" ]; }; then
+    [ "$MAX" -gt 1 ] && echo "■ 가격 (PRICE_IN · PRICE_OUT) 도 TOKCAP 도 없다 — 브레이크가 없으니 이번엔 1 편만" >&2
+    echo 1
+  else
+    echo "$MAX"
+  fi
 }
 
 brake() {  # 0 = 멈춰야 함
@@ -257,7 +329,20 @@ brake() {  # 0 = 멈춰야 함
 selftest() {
   local T ok=0 bad=0; T=$(mktemp -d)
   chk() { if eval "$2"; then ok=$((ok+1)); else bad=$((bad+1)); echo "  ✗ $1"; fi; }
-  mkdir -p "$T/q"
+  mkdir -p "$T/q" "$T/root/litdb/papers"; local TROOT="$T/root"   # run_one · main 시험용 빈 저장소 (실제 digest 유무와 무관하게)
+  cat > "$T/fakehelper.py" <<'PY'
+import os, sys
+a = sys.argv[1:]
+runs, slug = a[a.index("--runs") + 1], a[a.index("--slug") + 1]
+if "--dry" not in a:
+    open(os.path.join(runs, "openai_%s.state.json" % slug), "w").write("{}")
+open(os.path.join(runs, "args_%s.txt" % slug), "w").write("\n".join(a))
+u = os.environ.get("FAKE_USAGE", "")
+if u:
+    print(u.replace("|", "\t"))
+sys.exit(int(os.environ.get("FAKE_RC", "0")))
+PY
+  printf 'import os, sys\nsys.exit(int(os.environ.get("FAKE_XRC", "0")))\n' > "$T/fakeextract.py"
   : > "$T/q/9z. Main paper.pdf"; : > "$T/q/9z. Sup) Main paper.pdf"; : > "$T/q/9z. Sup2) data.zip"
   : > "$T/q/V99 doc1.pdf"; : > "$T/q/V99 doc2.pdf"; : > "$T/q/V99 movie.mp4"
   KEY[9z]=miyazawa2025_iss_assb_demo; KEY[V99]=ascend_horizon; KEY[8x]=no_such_key_2026
@@ -299,11 +384,57 @@ PY
     chk "열 수 없는 PDF → 검사 못 함 (멈춤 · 음성)" 'marks "$T/broken.pdf" >/dev/null; r=$?; [ $r -ne 0 ] && [ $r -ne 1 ]'
     # 실행 경로: 표지 있으면 Codex 를 안 부르고 hold.txt 를 남긴 채 0 · 검사를 못 하면 8 (멈춤)
     local oldR="$RUNS"; RUNS="$T/runs"; mkdir -p "$RUNS"; cp "$T/hot.pdf" "$T/q/9h. hot.pdf"; KEY[9h]=ascend_horizon
-    chk "run_one: 표지 있는 편은 보류 (hold.txt · 지시문 없음)" 'run_one 9h >/dev/null; [ $? -eq 0 ] && [ -s "$RUNS/codex_ascend_horizon.hold.txt" ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
-    chk "run_one: 검사를 못 하면 8 · 지시문 없음 (음성)" 'rm -f "$RUNS"/codex_ascend_horizon.*; printf "#!/bin/sh\nexit 4\n" > "$T/fakepy"; chmod +x "$T/fakepy"; (PYFITZ="$T/fakepy" run_one 9h >/dev/null 2>&1); r=$?; [ $r -eq 8 ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
+    chk "run_one: 표지 있는 편은 보류 (hold.txt · 지시문 없음)" 'ROOT="$TROOT" run_one 9h >/dev/null; [ $? -eq 0 ] && [ -s "$RUNS/codex_ascend_horizon.hold.txt" ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
+    chk "run_one: 검사를 못 하면 8 · 지시문 없음 (음성)" 'rm -f "$RUNS"/codex_ascend_horizon.*; printf "#!/bin/sh\nexit 4\n" > "$T/fakepy"; chmod +x "$T/fakepy"; (ROOT="$TROOT" PYFITZ="$T/fakepy" run_one 9h >/dev/null 2>&1); r=$?; [ $r -eq 8 ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
+    chk "run_one (openai): 표지 있는 편은 보류 · 도우미 안 부름" 'rm -f "$RUNS"/*ascend_horizon*; (ROOT="$TROOT" ENGINE=openai HELPER="$T/fakehelper.py" EXTRACTOR="$T/fakeextract.py" PYX=python3 run_one 9h >/dev/null 2>&1); r=$?; [ $r -eq 0 ] && [ -s "$RUNS/openai_ascend_horizon.hold.txt" ] && ! compgen -G "$RUNS/args_*" >/dev/null'
     RUNS="$oldR"
   else
     echo "  (PyMuPDF 없음 — 표지 검사 시험 셋 건너뜀 · 실제 실행은 이 때 멈춘다)"; bad=$((bad+1))
+  fi
+  # OpenAI 엔진 (가짜 도우미 · 가짜 추출기 — 저장소 litdb/figures 와 _sources.json 을 안 건드린다)
+  local oldR2="$RUNS" oldH="$HELPER" oldX="$EXTRACTOR" oldP="$PYX" oldE="$ENGINE" oldC2="$COSTS" r
+  RUNS="$T/oruns"; mkdir -p "$RUNS"; COSTS="$RUNS/openai_costs.tsv"; ENGINE=openai; PYX=python3
+  HELPER="$T/fakehelper.py"; EXTRACTOR="$T/fakeextract.py"
+  collect 9z; local pdfs=("$T/q/9z. Main paper.pdf") A="$T/oruns/args_miyazawa2025_iss_assb_demo.txt"
+  RAN=""; FAKE_USAGE="USAGE|10|2|5|1|completed|resp_t1|new" FAKE_RC=0 run_openai 9z miyazawa2025_iss_assb_demo "scenario=B · hyp=H1 · claim=V01" t v >/dev/null; r=$?
+  chk "openai: rc 0 · 비용 한 줄 (응답 id 8 칸) · RAN" '[ $r -eq 0 ] && [ "$(wc -l < "$COSTS")" = 1 ] && [ "$(cut -f8 "$COSTS")" = resp_t1 ] && [ "$(cut -f2,4 "$COSTS")" = "$(printf "10\t5")" ] && [ -n "$RAN" ]'
+  chk "openai: 도우미에 space · PDF · 그림 폴더 · 출력 상한을 넘김" 'grep -qx "scenario=B · hyp=H1 · claim=V01" "$A" && grep -qx "$T/q/9z. Main paper.pdf" "$A" && grep -qx -- "--figures-dir" "$A" && grep -qx "$MAXOUT" "$A"'
+  FAKE_USAGE="USAGE|10|2|5|1|completed|resp_t1|resumed" FAKE_RC=0 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null
+  chk "openai: 같은 응답 id 는 두 번 안 적는다 (재개)" '[ "$(wc -l < "$COSTS")" = 1 ]'
+  FAKE_USAGE="USAGE|20|0|7|3|completed|resp_t2|new" FAKE_RC=6 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null; r=$?
+  chk "openai: 형식 실패 rc 6 도 비용은 적는다 (rc 칸 6)" '[ $r -eq 6 ] && [ "$(tail -1 "$COSTS" | cut -f5,8)" = "$(printf "6\tresp_t2")" ]'
+  FAKE_USAGE="" FAKE_RC=4 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null; r=$?
+  chk "openai: 생성 거절 rc 4 → 비용 줄 없음 (음성)" '[ $r -eq 4 ] && [ "$(wc -l < "$COSTS")" = 2 ]'
+  FAKE_USAGE="USAGE_UNKNOWN|completed|resp_t3" FAKE_RC=9 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null; r=$?
+  chk "openai: 토큰 못 읽음 rc 9 · ? 로 적음" '[ $r -eq 9 ] && [ "$(tail -1 "$COSTS" | cut -f2,8)" = "$(printf "?\tresp_t3")" ]'
+  rm -f "$RUNS"/args_*
+  FAKE_XRC=1 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null; r=$?
+  chk "openai: 그림 자르기 실패 → rc 8 · 도우미 안 부름 (음성)" '[ $r -eq 8 ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+  HELPER="$T/none.py"; run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null; r=$?
+  chk "openai: 도우미 없음 → rc 8 (음성)" '[ $r -eq 8 ]'
+  HELPER="$T/fakehelper.py"; RAN=""; rm -f "$RUNS"/openai_*.state.json
+  DRY=1 FAKE_RC=0 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null
+  chk "openai: DRY 는 --dry 를 넘기고 RAN 없음" 'grep -qx -- "--dry" "$A" && [ -z "$RAN" ]'
+  chk "openai: 가격 · TOKCAP 없으면 1 편 · 있으면 MAX 그대로" '[ "$(MAX=5 openai_max 2>/dev/null)" = 1 ] && [ "$(MAX=5 TOKCAP=9 openai_max)" = 5 ] && [ "$(MAX=5 PRICE_IN=1 PRICE_OUT=2 openai_max)" = 5 ]'
+  # main 고리: digest 없는 실제 목록 key 두 편 (가짜 PDF · 표지 검사 건너뜀)
+  : > "$T/q/9a. a.pdf"; : > "$T/q/9b. b.pdf"; KEY[9a]=ascend_horizon; KEY[9b]=nasa_spears_2026
+  rm -f "$RUNS"/args_* "$RUNS"/openai_*.state.json "$COSTS"
+  (ROOT="$TROOT" ENGINE=openai OPENAI_API_KEY=x TOKCAP=999999 NOMARKCHECK=1 FAKE_RC=6 FAKE_USAGE="USAGE|1|0|1|0|completed|resp_m1|new" main 9a 9b >/dev/null 2>&1)
+  chk "openai main: rc 6 이면 다음 편으로 안 간다" '[ -f "$RUNS/args_ascend_horizon.txt" ] && [ ! -f "$RUNS/args_nasa_spears_2026.txt" ]'
+  rm -f "$RUNS"/args_* "$RUNS"/openai_*.state.json "$COSTS"
+  (ROOT="$TROOT" ENGINE=openai OPENAI_API_KEY=x MAX=5 NOMARKCHECK=1 FAKE_RC=0 FAKE_USAGE="USAGE|1|0|1|0|completed|resp_m2|new" main 9a 9b >/dev/null 2>&1)
+  chk "openai main: 가격 · TOKCAP 없으면 MAX=5 여도 1 편만" '[ -f "$RUNS/args_ascend_horizon.txt" ] && [ ! -f "$RUNS/args_nasa_spears_2026.txt" ]'
+  rm -f "$RUNS"/args_* "$RUNS"/openai_*.state.json "$COSTS"
+  (ROOT="$TROOT" ENGINE=openai OPENAI_API_KEY=x TOKCAP=999999 NOMARKCHECK=1 FAKE_RC=0 main 9a 9b >/dev/null 2>&1)
+  chk "openai main: 브레이크 있으면 두 편 다" '[ -f "$RUNS/args_ascend_horizon.txt" ] && [ -f "$RUNS/args_nasa_spears_2026.txt" ]'
+  rm -f "$RUNS"/args_*
+  (unset OPENAI_API_KEY; ROOT="$TROOT" ENGINE=openai NOMARKCHECK=1 main 9a >/dev/null 2>&1); r=$?   # 사용자가 키를 넣은 셸에서 돌려도 같은 시험
+  chk "openai main: 키 없으면 rc 3 · 도우미 안 부름 (음성)" '[ $r -eq 3 ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+  RUNS="$oldR2"; EXTRACTOR="$oldX"; ENGINE="$oldE"; COSTS="$oldC2"; HELPER="$oldH"; PYX="$oldP"
+  if [ -n "$HELPER" ] && [ -f "$HELPER" ]; then
+    chk "도우미 selftest (가짜 로컬 서버 · 양성 + 음성)" '"$PYX" -I -W ignore "$HELPER" --selftest >/dev/null 2>&1'
+  else
+    echo "  (openai_digest.py 없음 — 도우미 selftest 건너뜀 · ENGINE=openai 는 이때 멈춘다)"
   fi
   local oldC="$COSTS"; COSTS="$T/c.tsv"
   printf 'k1\t100\t0\t50\t0\t1.00\nk2\t100\t0\t50\t0\t2.00\n' > "$COSTS"
@@ -321,7 +452,12 @@ main() {
   cd "$ROOT" || exit 1
   mkdir -p "$RUNS" litdb/inbox
   if [ -z "${DRY:-}" ]; then
-    command -v codex >/dev/null || { echo "codex 가 없다 — npm 으로 먼저 설치"; exit 1; }
+    if [ "$ENGINE" = codex ]; then
+      command -v codex >/dev/null || { echo "codex 가 없다 — npm 으로 먼저 설치"; exit 1; }
+    else
+      [ -n "${OPENAI_API_KEY:-}" ] || { echo "OPENAI_API_KEY 가 없다 — read -rs OPENAI_API_KEY 로 넣고 export (화면에 안 보인다 · 파일에 쓰지 않는다)"; exit 3; }
+      MAX=$(openai_max)
+    fi
     export PATH="$HOME/.venvs/litdb/bin:$PATH"
   fi
   local order="${*:-$DEFAULT_ORDER}" n=0 p rc
@@ -329,7 +465,13 @@ main() {
   for p in $order; do
     [ "$n" -ge "$MAX" ] && break
     if [ -z "${DRY:-}" ] && brake; then break; fi
+    RAN=""
     run_one "$p"; rc=$?
+    if [ "$ENGINE" = openai ]; then
+      [ -n "$RAN" ] && n=$((n+1))
+      [ "$rc" -eq 0 ] || { echo "■ $p rc=$rc — 멈춘다 (openai 엔진은 0 이 아니면 다음 편으로 안 간다)"; break; }
+      continue
+    fi
     [ "$rc" -eq 9 ] || [ "$rc" -eq 3 ] || [ "$rc" -eq 8 ] && break
     [ -f "$RUNS/codex_${KEY[$p]:-${ARCH[$p]:-x}}.jsonl" ] && [ -z "${DRY:-}" ] && n=$((n+1))
   done
