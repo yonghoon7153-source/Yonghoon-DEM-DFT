@@ -182,3 +182,5 @@
 - **dQ/dV**: 전압별 미분용량 — 상전이 피크 이동/감쇠로 분극 성장·(WZO의) 지연 활성화 추적.
 - **O 1s O_c (533.2 eV)**: 산소공공 자리 흡착 OH⁻/O₂ 계열 지문(정량 아님).
 - **space charge layer**: 산화물 양극/황화물 SE 접촉 시 µ_Li⁺ 차이로 Li⁺가 재분포해 생기는 이온 결핍층 — 여기선 코팅 정당화 프레임(직접 측정 없음).
+
+- 🔗 선행 원 논문 (본문 ref 23) 카드 [메인 세션 연결 2026-11-30]: [`choi2024_black_zirconia_cathode_coating_charge_diffusion`](choi2024_black_zirconia_cathode_coating_charge_diffusion.md) — §3 · §4 · §9 · §10 소환값의 출처: BZOx 0.50 / 2.25 eV = 표면 · 벌크에 배정한 두 Tauc 절편 (선행 SI Fig. S1b · p.4 — 연속 범위 · 시편 산포 아님) · Li 장벽 BZOx 0.8 / WZO 1.4 eV = 지르코니아 코팅 재료 안 한 경로의 CI-NEB (Zr₁₈O₂₄ / Zr₁₈O₃₆ · 고정 셀 · 선행 p.6 — NMC · 계면 장벽 아님) · 액계 NMC811∥Li 반쪽전지 · 같은 Nob-Mini.
