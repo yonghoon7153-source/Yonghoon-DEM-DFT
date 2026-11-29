@@ -1,6 +1,6 @@
 <title>우주배터리</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LEO 우주 데이터센터를 위한 황화물 전고체전지 연구 — 임무 · A 대 B · 가설 · 모듈 · 로드맵 · 근거 · 볼거리">
+<meta name="description" content="LEO 우주 데이터센터를 위한 황화물 전고체전지 연구 — 임무 · A 대 B · 방열판 · 가설 · 모듈 · 로드맵 · 근거 · 볼거리">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -115,6 +115,27 @@ section.band { border-top: 1px solid var(--line); padding-block: clamp(64px, 8.5
 .cmp .cell .who { display: none; font: 700 13px/1.4 var(--display); }
 .cmp .cell.ca .who { color: var(--ion); } .cmp .cell.cb .who { color: var(--gold); }
 .cmp-after { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 44px; align-items: start; }
+
+/* A 와 B 페이지 (#ab) — A · B 의 '자세히 보기' 로 열린다. 열려 있는 동안 첫 화면 (hero · main) 은 숨긴다 */
+body.page-open .hero, body.page-open main { display: none; }
+section.band.abpage { border-top: 0; padding-block: 36px clamp(64px, 8.5vw, 112px); }
+.back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; margin-bottom: 30px; border-radius: 8px; border: 1px solid var(--line3); background: transparent; color: var(--text); font: 700 15px/1 var(--body); cursor: pointer; }
+.back::before { content: ""; flex: none; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.back:hover { border-color: var(--text); }
+.abpage h2:focus { outline: none; }
+.ab-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.ab-col { display: grid; gap: 18px; align-content: start; min-width: 0; padding-top: 18px; border-top: 2px solid var(--ion); }
+.ab-col.b { border-top-color: var(--gold); }
+.ab-col h3 { font: 700 23px/1.4 var(--body); }
+.ab-col h3 small { display: block; font: 500 15px/1.5 var(--body); color: var(--mute); margin-top: 4px; }
+.ab-col .viz { position: relative; top: auto; }
+.ab-col .more-body { padding: 0; }
+.ab-table { margin-top: 72px; display: grid; gap: 18px; }
+.ab-side { display: grid; gap: 16px; align-content: start; }
+.more-open { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--gold); font: 700 16px/1.4 var(--body); text-align: left; cursor: pointer; }
+.more-open small { margin-left: auto; font: 500 14.5px/1.4 var(--body); color: var(--mute); }
+.more-open::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.more-open:hover small { color: var(--text); }
 
 /* calculator */
 .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); border-radius: var(--r); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
@@ -255,7 +276,7 @@ footer .wrap { display: grid; gap: 10px; }
 .err { margin: 0 auto; max-width: var(--col); padding: 14px 18px; color: var(--ember); border-radius: 8px; background: rgba(240, 143, 118, .08); box-shadow: inset 0 0 0 1px rgba(240, 143, 118, .45); font-size: 14.5px; }
 
 @media (max-width: 980px) {
-  .mission-grid, .calc, .cell-grid, .split, .cmp-after { grid-template-columns: minmax(0, 1fr); }
+  .mission-grid, .calc, .cell-grid, .split, .cmp-after, .ab-two { grid-template-columns: minmax(0, 1fr); }
   .seg { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .seg button span { display: none; }
   .seg button { min-height: 48px; place-items: center; text-align: center; }
@@ -294,7 +315,7 @@ footer .wrap { display: grid; gap: 10px; }
       우주배터리
     </a>
     <div class="links" id="links">
-      <a href="#mission">임무</a><a href="#compare">A 대 B</a><a href="#cell">셀</a><a href="#station">모듈</a><a href="#roadmap">로드맵</a><a href="#evidence">근거</a><a href="#watch">볼거리</a>
+      <a href="#mission">임무</a><a href="#radiator">방열판</a><a href="#cell">셀</a><a href="#station">모듈</a><a href="#roadmap">로드맵</a><a href="#evidence">근거</a><a href="#watch">볼거리</a>
     </div>
     <span class="status" id="phasePill">Phase 0</span>
   </div>
@@ -335,22 +356,14 @@ footer .wrap { display: grid; gap: 10px; }
     </div>
   </section>
 
-  <section class="band" id="compare" aria-labelledby="cmp-h">
+  <section class="band" id="radiator" aria-labelledby="rad-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="cmp-h">A 와 B — 무엇을 얻고 무엇을 잃나</h2>
-        <p class="lead" id="cmpLead"></p>
+        <h2 id="rad-h">배터리 방열판 계산기</h2>
+        <p class="lead">배터리를 더 높은 온도에서 운용하면 배터리 폐열을 버리는 방열판이 작아집니다. GPU 방열판은 그대로입니다. A 와 B 의 예시 폐열로 바로 바꿔 볼 수 있습니다.</p>
       </div>
-      <div class="cmp" role="table" aria-label="시나리오 A 와 B 비교" id="cmp"></div>
-      <div class="cmp-after">
-        <div class="opinion" id="cmpOpinion"></div>
-        <p class="note legend-bs" id="cmpLegend"></p>
-      </div>
-
-      <div class="calc" id="calc" style="margin-top:64px">
+      <div class="calc" id="calc">
         <div class="in">
-          <h3>배터리 방열판 계산기</h3>
-          <p class="note">배터리를 더 높은 온도에서 운용하면 배터리 폐열을 버리는 방열판이 작아집니다. GPU 방열판은 그대로입니다. A 와 B 의 예시 폐열로 바로 바꿔 볼 수 있습니다.</p>
           <div class="presets" role="group" aria-label="예시 폐열">
             <button type="button" data-q="5" aria-pressed="false">A 예 · 폐열 5 kW</button>
             <button type="button" data-q="50" aria-pressed="false">B 예 · 폐열 50 kW</button>
@@ -471,6 +484,28 @@ footer .wrap { display: grid; gap: 10px; }
     </div>
   </section>
 </main>
+
+<section class="band abpage" id="ab" aria-labelledby="ab-h" hidden>
+  <div class="wrap">
+    <button type="button" class="back" id="abBack">임무 시나리오로 돌아가기</button>
+    <div class="sec-head">
+      <h2 id="ab-h" tabindex="-1">A 와 B — 무엇을 얻고 무엇을 잃나</h2>
+      <p class="lead" id="abLead"></p>
+    </div>
+    <div class="ab-two" id="abTwo"></div>
+    <div class="ab-table">
+      <h3>한 표로 보기</h3>
+      <div class="cmp" role="table" aria-label="시나리오 A 와 B 비교" id="cmp"></div>
+    </div>
+    <div class="cmp-after">
+      <div class="opinion" id="cmpOpinion"></div>
+      <div class="ab-side">
+        <p class="note legend-bs" id="cmpLegend"></p>
+        <p><a class="inline-link" href="#radiator">방열판 크기는 계산기에서 직접 바꿔 볼 수 있습니다</a></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -787,6 +822,16 @@ footer .wrap { display: grid; gap: 10px; }
     [["b-plan", "기획", "기획 v3.1 1 차 모델 (원문 인용)"], ["b-lit", "문헌", "우리가 원문을 읽은 정리본"], ["b-calc", "우리 산수", "식과 가정을 적은 계산"], ["b-ext", "원문 대조 전", "공유받은 외부 설명"]]
       .forEach(([c2, a, b]) => { const s = el("span"); s.append(el("b", "bs " + c2, a), document.createTextNode(" " + b)); p.append(s); });
     return p; };
+  // 쉽게 풀면 · 근거 · Claude 의견 — 시나리오 카드 (C · D · E) 와 A 와 B 페이지가 같이 쓴다
+  const AB_PAGE = new Set(["A", "B"]);
+  function explainSections(X) {
+    const s1 = el("section", "plain"); s1.append(el("h4", null, "쉽게 풀면")); X.plain.forEach((p) => s1.append(el("p", null, p)));
+    const s2 = el("section"); s2.append(el("h4", null, "근거"));
+    const ul = el("ul", "facts"); X.facts.forEach((f) => { const li = el("li"); li.append(basisSpan(f.basis, f.slug), el("span", null, f.text)); ul.append(li); });
+    s2.append(ul);
+    const s3 = el("section", "opinion"); s3.append(el("h4", null, "Claude 의견")); X.opinion.forEach((p) => s3.append(el("p", null, p)));
+    return [s1, s2, s3];
+  }
   function renderScenarios(A) {
     const tabs = $("#scenTabs"); tabs.textContent = "";
     const short = (n) => n.replace(/\s*\(.*$/, "").replace(/ LEO DC$/, "");
@@ -811,18 +856,17 @@ footer .wrap { display: grid; gap: 10px; }
       const dl = el("dl", "kv");
       [["배터리 역할", s.role], ["저온 노출", s.cold], ["전고체 판정 (기획)", s.verdict]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v)));
       card.append(dl);
-      if (X) {
+      if (X && AB_PAGE.has(id) && A.explain.compare_ab) {
+        // A · B 는 펼치지 않고 'A 와 B' 페이지를 띄운다 (사용자 11-29 — 첫 화면에서는 뺐다)
+        const b = el("button", "more-open"); b.type = "button";
+        b.append(el("span", null, "자세히 보기"), el("small", null, "A 와 B 를 한 페이지에서"));
+        b.addEventListener("click", openAB);
+        card.append(b);
+      } else if (X) {
         const d = el("details", "more"); d.open = store.get("space.more") === "1";
         d.append(el("summary", null, "자세히 보기"));
         const body = el("div", "more-body");
-        const s1 = el("section", "plain"); s1.append(el("h4", null, "쉽게 풀면")); X.plain.forEach((p) => s1.append(el("p", null, p)));
-        const s2 = el("section"); s2.append(el("h4", null, "근거"));
-        const ul = el("ul", "facts"); X.facts.forEach((f) => { const li = el("li"); li.append(basisSpan(f.basis, f.slug), el("span", null, f.text)); ul.append(li); });
-        s2.append(ul);
-        const s3 = el("section", "opinion"); s3.append(el("h4", null, "Claude 의견")); X.opinion.forEach((p) => s3.append(el("p", null, p)));
-        body.append(s1, s2, s3);
-        if (id === "A" || id === "B") { const p = el("p"); const a = el("a", "inline-link", "A 와 B 를 한 표로 비교하기"); a.href = "#compare"; p.append(a); body.append(p); }
-        body.append(legendLine());
+        body.append(...explainSections(X), legendLine());
         d.append(body);
         d.addEventListener("toggle", () => store.set("space.more", d.open ? "1" : "0"));
         card.append(d);
@@ -833,10 +877,24 @@ footer .wrap { display: grid; gap: 10px; }
     pick(A.scenarios[0].id);
   }
 
-  // ── A vs B ──
+  // ── A 와 B 페이지 (#ab): 두 시나리오를 나란히 (그림 · 쉽게 풀면 · 근거 · 의견) + 한 표 + 종합 의견 ──
   function renderCompare(A) {
     const X = A.explain && A.explain.compare_ab; if (!X) return;
-    $("#cmp-h").textContent = X.title; $("#cmpLead").textContent = X.lead;
+    $("#ab-h").textContent = X.title; $("#abLead").textContent = X.lead;
+    const two = $("#abTwo"); two.textContent = "";
+    ["A", "B"].forEach((id) => {
+      const s = A.scenarios.find((x) => x.id === id), E = A.explain.scenarios && A.explain.scenarios[id];
+      if (!s) return;
+      const col = el("article", "ab-col " + id.toLowerCase());
+      const m = s.name.match(/^(.*?)\s*\((.*)\)\s*$/), h3 = el("h3", null, id + " · " + (m ? m[1] : s.name));
+      if (m) h3.append(el("small", null, m[2]));
+      const fig = el("figure", "viz"); fig.setAttribute("role", "img"); fig.setAttribute("aria-label", ALT[id] || "시나리오 그림");
+      const cv = el("canvas"); cv.setAttribute("aria-hidden", "true"); fig.append(cv);
+      col.append(h3, fig);
+      if (E) { col.append(el("p", "headline", E.headline)); const body = el("div", "more-body"); body.append(...explainSections(E)); col.append(body); }
+      two.append(col);
+      stage(cv, (c, w, h, t) => { c.clearRect(0, 0, w, h); SCENES[id](c, w, h, t); });
+    });
     const box = $("#cmp"); box.textContent = "";
     const head = el("div", "cmp-row cmp-head"); head.setAttribute("role", "row");
     [["항목", ""], ["A · 새벽–황혼 태양동기궤도", "ha"], ["B · 경사진 보통 저궤도", "hb"]].forEach(([t, c2]) => { const s = el("span", c2, t); s.setAttribute("role", "columnheader"); head.append(s); });
@@ -1025,6 +1083,22 @@ footer .wrap { display: grid; gap: 10px; }
     const m = A.meta; $("#prov").textContent = `data ${m.generated} · repo ${m.repo_head || "—"} · planning pack sha256 ${m.pack.zip_sha256.slice(0, 12)}`;
   }
 
+  // ── 페이지 전환: 주소 끝이 #ab 이면 A 와 B 페이지, 아니면 첫 화면 (뒤로 가기 · 메뉴 · 공유 링크 #ab 모두 이 한 곳에서) ──
+  const abPage = $("#ab");
+  function routeAB() {
+    const on = location.hash === "#ab";
+    if (on === !abPage.hidden) return;
+    abPage.hidden = !on; document.body.classList.toggle("page-open", on);
+    if (on) { window.scrollTo({ top: 0, behavior: "instant" }); $("#ab-h").focus({ preventScroll: true }); return; }
+    const t = document.getElementById(location.hash.slice(1)) || $("#mission");
+    t.scrollIntoView({ behavior: "instant", block: "start" });
+    const b = $("#scenCard .more-open"); if (t.id === "mission" && b) b.focus({ preventScroll: true });
+  }
+  function openAB() { if (location.hash === "#ab") routeAB(); else location.hash = "ab"; }
+  $("#abBack").addEventListener("click", () => { location.hash = "mission"; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !abPage.hidden) location.hash = "mission"; });
+  window.addEventListener("hashchange", routeAB);
+
   // nav highlight
   const secs = [...document.querySelectorAll("main section")];
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelectorAll(".links a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
@@ -1032,7 +1106,7 @@ footer .wrap { display: grid; gap: 10px; }
 
   fetch("data/atlas.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then((A) => { renderMeta(A); renderScenarios(A); renderCompare(A); renderCalc(A); renderHyps(A); renderStation(A); renderRoad(A); renderEvidence(A); renderWatch(A); })
+    .then((A) => { renderMeta(A); renderScenarios(A); renderCompare(A); renderCalc(A); renderHyps(A); renderStation(A); renderRoad(A); renderEvidence(A); renderWatch(A); routeAB(); })
     .catch((e) => { const b = $("#err"); b.hidden = false; b.className = "wrap"; const m = el("div", "err");
       m.textContent = "데이터 파일 (data/atlas.json) 을 못 읽었습니다 — " + e.message + ". 파일을 바로 열면 브라우저가 막습니다. 이 폴더에서 python3 serve.py 로 여세요."; b.append(m); });
 })();
