@@ -14946,6 +14946,80 @@
     "근거_발화": "사용자 2026-11-28 'gabia에 tmux로 걸어두자 ㅇㅇ' (두 번) · GPU 상한 'Raise cap to 250 (Recommended)' (AskUserQuestion) — 대피 세션 · 결과 전 (단계 2 수렴 0 건)",
     "decision_digest": "sha256:65ae98bf309df4d8fafa37b663939531fd85cc7dc50e91688d17f8f75fde2eb2"
    }
+  },
+  {
+   "id": "D-2026-11-29-b2o3-site-dft-amend5-cap500",
+   "schema_version": 2,
+   "kind": "estimand",
+   "scope": "b2o3.site_dft.formation_balanced",
+   "slot": "b2o3_b_site_dft_formation_balanced_amend5",
+   "applies_to": {
+    "systems": [
+     "lpscl16_b2o3_modelc10"
+    ],
+    "tasks": [
+     "site_preference_balanced"
+    ],
+    "methods": [
+     "qe-uspp-paw__pbe-scf-fixedcell-relax"
+    ],
+    "use_cases": [
+     "exploratory"
+    ]
+   },
+   "title": "B 자리 DFT 개정 5 (결과 전) — GPU 상한만 250 → 500 GPU-h (r1 실측 걸음당 1.2–1.5 h) · gabia 에서 r1 → r2 → r3 그대로",
+   "statement": "카드의 ⏩_개정_5_2026_11_29_결과_전 이 정의다. 바뀌는 것은 GPU 상한뿐 — 기계 · 순서 · 보고량 · 판정 규칙 · 게이트 · 설정은 개정 4 까지 그대로.",
+   "rationale": "r1 첫 다섯 SCF 의 반복 수 · 시간 (에너지 · 힘 안 봄) 으로 다시 어림하니 이완 셋이 250 GPU-h 안에 안 들 공산이 크다 · 개정 4 재개 규칙대로 물었고 사용자가 상한을 올려 그대로 가기로 했다.",
+   "decision_state": "active",
+   "record_kind": "estimand",
+   "results_seen": false,
+   "exploratory": true,
+   "card": "db/properties/b2o3_site_dft_estimand_2026_11_23.json",
+   "amends": "D-2026-11-28-b2o3-site-dft-amend4-gabia",
+   "evidence": [
+    "db/properties/b2o3_site_dft_runlog_2026_11_23.json"
+   ],
+   "reopen_criteria": [
+    "GPU 사용이 500 GPU-h 를 넘을 것 같으면 멈추고 다시 묻는다",
+    "나머지 재개 규칙은 개정 4 그대로 (bfgs 수렴 없이 끝남 · 비정상 종료 · 11b 이어 돌리기)"
+   ],
+   "track": {
+    "name": "우리 DFT 기준선 (B₂O₃)",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-11-29",
+     "session": "대피 세션 claude/evac-2026-11-25"
+    }
+   ],
+   "_note": "active — 사용자 2026-11-29 AskUserQuestion 'Cap 500, keep going (Recommended)' — 대피 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 SCF 반복 수 · 시간뿐)",
+   "status_history": [
+    {
+     "at": "2026-11-29",
+     "state": "proposed",
+     "by": "claude",
+     "note": "개정 4 재개 규칙 발동 (r1 실측으로 250 초과 어림) — 선택지 셋 (상한 500 · V100 병렬 · r3 보류)"
+    },
+    {
+     "at": "2026-11-29",
+     "state": "active",
+     "by": "사용자",
+     "note": "사용자 2026-11-29 AskUserQuestion 'Cap 500, keep going (Recommended)' — 대피 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 SCF 반복 수 · 시간뿐)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon7153@gmail.com",
+    "timestamp": "2026-11-29T01:30:40Z",
+    "commit": "03bcc59d2eb897c3b97223bf8b0c805a62ea2b44",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-11-29 AskUserQuestion 'Cap 500, keep going (Recommended)' — 대피 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 SCF 반복 수 · 시간뿐)",
+    "decision_digest": "sha256:aef99dd9821f675814bf4363c81103a6c0e061ebf5d02d8c5c4aa6569f32a717"
+   }
   }
  ]
 }

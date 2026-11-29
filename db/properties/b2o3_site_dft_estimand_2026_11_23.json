@@ -169,5 +169,14 @@
   "멈추는_법": "tmux kill-session -t bsite_s2; for x in $(pgrep -x pw.x); do case \"$(readlink /proc/$x/cwd)\" in /data/work/runs/b2o3_site_dft_2026_11_23/*) kill $x && echo \"세움 $x\";; esac; done",
   "결정": "D-2026-11-28-b2o3-site-dft-amend4-gabia",
   "기록": "db/properties/b2o3_site_dft_runlog_2026_11_23.json 도구_단계2_2026_11_28 · kgy_블록_8_2026_11_28 · gabia_블록_1_2026_11_28"
+ },
+ "⏩_개정_5_2026_11_29_결과_전": {
+  "근거": "사용자 2026-11-29 AskUserQuestion 'Cap 500, keep going (Recommended)' — 대피 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 SCF 반복 수 · 시간뿐)",
+  "바뀌는_것": "GPU 상한만 — 250 → 500 GPU-h (개정 4 ④). 기계 gabia · 순서 r1 → r2 → r3 · 다른 것은 개정 4 그대로.",
+  "왜": "r1_BMP_04_OB 첫 다섯 SCF 실측 — 걸음당 SCF 반복 53–74 · 1.2–1.5 h (9 단계 gabia 이완은 걸음당 ≈ 10 회 · 0.25 h · 57 Å 막대 셀 + local-TF β 0.2 가 느리게 수렴) → 9 단계처럼 57–113 걸음이면 이완 하나 ≈ 3–6 일 · 셋 ≈ 2–3 주 · 합 ≈ 230–500 GPU-h (지금까지 ≈ 47) — 개정 4 재개 규칙 '250 을 넘을 것 같으면 묻는다' 가 발동해 물었다",
+  "gabia_줄": "B 자리 단계 2 가 gabia GPU 를 ≈ 2–3 주 쓴다 — 12 단계 띠틈 · DOS (GPU pw.x) · 개정 6 이완은 그 뒤나 다른 기계 (어느 쪽인지는 그때 사용자)",
+  "재개_규칙": "500 도 넘을 것 같으면 멈추고 묻는다 · 나머지는 개정 4 그대로",
+  "기록": "db/properties/b2o3_site_dft_runlog_2026_11_23.json gabia_r1_진단_2026_11_29_1021",
+  "결정": "D-2026-11-29-b2o3-site-dft-amend5-cap500"
  }
 }

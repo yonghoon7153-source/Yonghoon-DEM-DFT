@@ -426,5 +426,13 @@
   "진단_한_줄 (에너지 · 힘 안 봄 · 9 단계 rx_FB 출력으로 형식 확인)": "f=/data/work/runs/b2o3_site_dft_2026_11_23/relax_dft/r1_BMP_04_OB/scf.out; awk '/convergence has been achieved in/{c++; printf \"  SCF %2d · 반복 %3d\", c, $6; o=1} /total cpu time spent up to now/{t=$9} /number of bfgs steps/{printf \" · 누적 %.1f h\\n\", t/3600; o=0} END{if (o) print \"\"}' $f; echo \"  지금 SCF $(( $(grep -ac 'convergence has been achieved' $f) + 1 )) 째 · 반복 $(awk '/convergence has been achieved/{n=0} /iteration #/{n++} END{print n}' $f) 까지 · $(date '+%m-%d %H:%M')\"; grep -a -m1 \"Estimated max dynamical RAM\" $f\n",
   "GPU_시간": "지금까지 ≈ 36 (kgy) + 0.6 (기준상) + 10.1 (r1) ≈ 46.7 GPU-h / 250",
   "by": "claude · 2026-11-29"
+ },
+ "gabia_r1_진단_2026_11_29_1021 (사용자가 붙인 화면 · 반복 수 · 시간만)": {
+  "r1_BMP_04_OB": "SCF 1 · 반복 107 · 누적 4.8 h | SCF 2 · 61 · 6.1 h | SCF 3 · 74 · 7.6 h | SCF 4 · 63 · 8.9 h | SCF 5 · 53 · 10.1 h | 지금 SCF 6 반복 5 (10:21) · Estimated max dynamical RAM 23.30 GB",
+  "걸음당": "SCF 반복 53–74 · 1.2–1.5 h (반복당 ≈ 1.2–1.4 분 · 첫 SCF 는 반복당 ≈ 2.7 분 — 첫 Davidson · 힘 · 응력 포함) ↔ 9 단계 gabia 이완 rx_FB (plain 0.3 · k 4 점 · nowf) 걸음당 ≈ 8–10 회 · ≈ 0.25 h",
+  "어림 (9 단계 걸음 수 57–113 을 그대로 가정 · 결과 아님)": "이완 하나 ≈ 60–150 h (≈ 3–6 일) · 셋 ≈ 180–450 h · 지금까지 ≈ 47 h 와 합 ≈ 230–500 GPU-h ↔ 개정 4 상한 250 → 넘을 공산이 크다 → 결정 재개 규칙 ('250 을 넘을 것 같으면 멈추고 묻는다') 대로 사용자에게 묻는다 (r1 은 그동안 그대로 돈다 · 상한까지 ≈ 200 h 남음)",
+  "읽지_않은_것": "에너지 · 힘 · 응력 줄 안 읽음 (반복 수 · cpu 시간 · 메모리 어림 줄만)",
+  "by": "claude · 2026-11-29",
+  "사용자_결정": "개정 5 — 상한 500 GPU-h · 그대로 (D-2026-11-29-b2o3-site-dft-amend5-cap500 · 카드 ⏩_개정_5_2026_11_29_결과_전)"
  }
 }
