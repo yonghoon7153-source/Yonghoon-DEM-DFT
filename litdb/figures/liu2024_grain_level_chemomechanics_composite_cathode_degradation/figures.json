@@ -1,0 +1,285 @@
+{
+ "slug": "liu2024_grain_level_chemomechanics_composite_cathode_degradation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+  "96188dfa-128._Sup_Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Schematic view of electrochemical reaction, Li intercalation, structural degradation, and lattice defect types in composite cathodes of solid-state battery cells: point defects (zero-dimensional (0D) defects), dislocations (one-dimensional (1D) defects) and interfaces (two-dimensional (2D) defects). Key to solving the challenges of the cathode/electrolyte interface, crystal defect forma-tion, and structural degradation in cathodes is a clear understanding of the chemo-mechanics of the composite cathodes across battery-relevant length scales. Non-uniform volume changes resulting from Li intercalation and the crystalline aniso-tropy of primary cathode particles lead to high stress, contact loss, and crystal defect accumulation, in particular dislocations and stacking faults. The presence of crystal defects can markedly reduce the energy barriers to remove lattice oxygen, which tri",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    37.5,
+    565.5,
+    255.6
+   ],
+   "w": 2217,
+   "h": 909,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.423,
+   "recrop": "2026-11-30 Claude 조수: 추출기 크롭이 그림 위쪽 (패널 이름 줄) 과 오른쪽 끝 (색 막대) 을 잘랐다 → 쪽 너비 · 머리줄 아래부터 다시 잘랐다"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Workﬂow of the reaction-diffusion-micromechanics and dislocation-induced structural degradation model for composite cathode materials, informed by nanoscale experimental and theoretical ﬁndings. a Concept of a bipolar-stacked Li solid-state battery cell. b Schematic of a unit cell featuring composite cathode materials. c Representative volume element describing the microstructure of composite cathodes. d Application of a Cahn-Hilliard diffusion-reaction model to describe the electro-chemical reactions and Li (de)intercalation in the a-b plane. e Generation of various crystal defects, such as basal dislocations, arising from the anisotropic lattice dimension changes due to Li (de)intercalation. The coupling of Li composition and dislocation generation is described by a micromechanical constitutive law. f The presence of dislocations resulting from Li mass transport facilitates ox",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    37.5,
+    565.5,
+    422.1
+   ],
+   "w": 2217,
+   "h": 1603,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.63,
+   "recrop": "2026-11-30 Claude 조수: 추출기 크롭이 그림 위쪽 (패널 이름 줄) 과 오른쪽 끝 (색 막대) 을 잘랐다 → 쪽 너비 · 머리줄 아래부터 다시 잘랐다"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Effect of anisotropic and concentration-dependent electrochemical and mechanical properties of NMC cathodes in Li-ion dynamics, dislocation for-mation, interface mechanics, and electrochemical performance. a Li concentration-dependent diffusivity on the basal plane18. b Anisotropic and Li concentration-dependent lattice dimension changes18,57. c Elastic stiffness para-meters at fully lithiated and delithiated states58–60. d–g Distribution of Li con-centration, dislocation-induced shear, and maximum principle stress at 1 C, within a cathode particle with isotropic and constant material properties (d), within a single crystal particle (e), a polycrystal particle (f) under discharge, and a polycrystal particle under charge (g), all with anisotropic and concentration-dependent material properties. h Voltage-capacity proﬁles under discharge and charge. i The average dislocation-induc",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    37.5,
+    565.5,
+    556.8
+   ],
+   "w": 2217,
+   "h": 2164,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.368,
+   "recrop": "2026-11-30 Claude 조수: 추출기 크롭이 그림 위쪽 (패널 이름 줄) 과 오른쪽 끝 (색 막대) 을 잘랐다 → 쪽 너비 · 머리줄 아래부터 다시 잘랐다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Effect of cathode microstructure and operating conditions on dis-location heterogeneity and mechanical stability. a Voltage-capacity proﬁles at various discharge rates for the polycrystalline cathode with a diameter of 12 μm62. b Effect of the secondary particle size and discharge rate on the capacity of poly-crystalline composite cathodes. c Correlation between Li concentration and dislocation-induced plastic shear in cathodes. d The average Li concentration and plastic shear within the particle as a function of distance from the particle edge. e Maximum principle stress distribution at the cathode/solid-electrolyte interface. f Effect of Young’s modulus of solid electrolytes and electrochemical cycling on the stress response at the cathode/solid-electrolyte interface and within the cathode particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    52.0,
+    42.0,
+    543.0,
+    379.0
+   ],
+   "w": 2047,
+   "h": 1405,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.4,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 그림 4 (p.6 위 · 두 단 캡션) 를 못 잡았다 → 손으로 잘랐다 · 캡션 = 두 단 글 층 이어 붙임"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Dislocation-induced structural degradation and capacity loss. a Schematic of dislocation-induced irreversible oxygen release and structural degradation. Dislocations induce large lattice strain can dramatically modify the local oxygen environment, which can markedly impact the structural stability of the layered phase and trigger oxygen loss and TM migration. b Distribution of dislocation-induced plastic shear and oxygen-deﬁcient phase. c Comparison of the predicted and measured oxygen deﬁciency5. d Total normalised capacity loss as a function of the particle size and discharge rate. e Effect of particle size and dis-charge rate on the fraction of oxygen-deﬁcient phase, compared with experimental characterisation results67–71. f Kinetically induced capacity loss arising from the impediment of Li-ion intercalation pathways.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    37.5,
+    565.5,
+    515.8
+   ],
+   "w": 2217,
+   "h": 1994,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.524,
+   "recrop": "2026-11-30 Claude 조수: 추출기 크롭이 그림 위쪽 (패널 이름 줄) 과 오른쪽 끝 (색 막대) 을 잘랐다 → 쪽 너비 · 머리줄 아래부터 다시 잘랐다"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 | Effect of material properties on the chemo-mechanical behaviour of composite cathodes. a Elastic modulus of NMC cathodes58–60; distribution of plastic shear and maximum principal stress, using the elastic modulus at the fully delithiated state. b Frequency plots showing the effect of elastic modulus on the shear in cathodes and interfacial maximum principal stress. c, e Distribution of Li concentration, plastic shear, and maximum principal stress, considering the plastic deformation in oxide (c) and sulﬁde (e) electrolytes. d, f Effect of plastic deformation in oxide (d) and sulﬁde (f) electrolytes on the shear in cathodes and interfacial maximum principal stress. g, i Distribution of Li concentration, plastic shear, and maximum principal stress, with a tenfold decrease (g) and increase (i) in Li diffusivity along grain boundaries. h Voltage-capacity proﬁles. j Effect of Li tran",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    38.0,
+    565.5,
+    546.0
+   ],
+   "w": 2217,
+   "h": 2117,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.193,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 그림 6 의 아래 왼쪽 일부 (패널 g–j 쪽) 만 잘랐다 → 쪽 너비 전체 그림 (a–j) 로 다시 잘랐다"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 | Microstructural effects in solid-state cathode composites. a Contours of kinetically-induced capacity loss of 0.1 due to anisotropic and concentration-dependent diffusion as a function of particle diameter and C-rate. b Contours of 10% loss of active materials induced by the formation of dislocations as a function of particle diameter and C-rate. c Relationships between the bulk stress within NMC cathodes and the interface stress (maximum tensile stress) between cathodes and the solid electrolytes. Different points correspond to the results under various discharge rates from 0.25 C to 5 C. d Schematic view of different chemo-mechanical degradation mechanisms: kinetically-induced capacity loss; structural degradation induced by dislocations; crack formation and contact loss.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.0,
+    48.0,
+    503.0,
+    391.0
+   ],
+   "w": 1701,
+   "h": 1430,
+   "dpi": 300,
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.644,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 그림 7 (p.11 위 · 두 단 캡션) 을 못 잡았다 → 손으로 잘랐다 · 캡션 = 두 단 글 층 이어 붙임"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 8,
+   "file": "tab_S1.png",
+   "caption": "Table S1 Material parameters for the chemo-mechanical models.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.6,
+    128.7,
+    589.9,
+    659.9
+   ],
+   "w": 1960,
+   "h": 2214,
+   "dpi": 300,
+   "src": "96188dfa-128._Sup_Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "blank": 0.933
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f4",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p6 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5",
+    "p6",
+    "p10"
+   ]
+  },
+  {
+   "key": "f7",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 6 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p11 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p11"
+   ]
+  },
+  {
+   "key": "fS1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p10"
+   ]
+  },
+  {
+   "key": "fS2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p14"
+   ]
+  },
+  {
+   "key": "fS3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p13"
+   ]
+  },
+  {
+   "key": "fS4",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p5"
+   ]
+  },
+  {
+   "key": "fS5",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p5"
+   ]
+  },
+  {
+   "key": "fS6",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p6"
+   ]
+  },
+  {
+   "key": "fS7",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. S7 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p6"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "75cb9184-128._Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "96188dfa-128._Sup_Role_of_grain-level_chemo-mechanics_in_composite_cathode_degradation_of_solid-state_lithium_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 = 그림 4 · 7 (추출기가 못 잡음) · 다시 자름 = 그림 1 · 2 · 3 · 5 (위쪽 패널 이름 줄 · 오른쪽 색 막대 잘림 → 쪽 너비 · 머리줄 아래부터) · 그림 6 (아래 왼쪽 일부만 → 쪽 너비 전체 a–j) · 캡션 = 그림 7 장 모두 두 단 캡션을 이어 붙임 (추출기는 왼쪽 단만) · SI 표 S1 캡션 = 제목 줄만"
+}
