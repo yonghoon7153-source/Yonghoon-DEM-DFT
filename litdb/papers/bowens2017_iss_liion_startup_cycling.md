@@ -20,7 +20,7 @@
 >
 > **1저자 · 연도**: 원문 1 쪽대로 **Bowens · 2017** — slug 와 같다. 기획 bib · 읽기 목록의 'ISS Li-ion 배터리 시동 · 사이클 (NASA)' 는 이 덱 제목의 줄임이다.
 >
-> **이웃 문헌**: 같은 V03 의 첫 출처 Dalton 2021 IEEE (`dalton_2021_ieee_iss_liion.pdf`) 는 다른 에이전트가 따로 digest 한다 — 이 digest 는 그 자료의 값을 옮기지 않는다 (Penni J. Dalton 이 두 자료에 다 있다).
+> **이웃 문헌**: 같은 V03 의 첫 출처 Dalton 2021 IEEE (`dalton_2021_ieee_iss_liion.pdf`) 는 다른 에이전트가 따로 digest 했다 → `papers/dalton2021_iss_liion.md` — 이 digest 는 그 자료의 값 · 판정을 옮기지 않는다 (Penni J. Dalton 이 두 자료에 다 있다 · V03 최종 판정은 메인 세션이 둘을 합쳐 낸다).
 
 ---
 
@@ -248,7 +248,7 @@ ISS 전력계의 Ni-H₂ 배터리 (81 Ah 셀 76 개 직렬 = ORU 2 개) 를 **L
 ## 우주 임무 관점
 
 > 정의는 기획 원문 `kb/projects/space_battery/v3_1_final/knowledge/` — 가설 `00_RESEARCH_CHARTER.md` §3 · 시나리오 `02_MISSION_SYSTEM_MODEL.md` §1 · 계산 게이트 `03_DOE_AND_COMPUTE_GATES.md` §3. 기획 원문은 고치지 않았다.
-> 판정은 **이 덱 (23 장) 을 직접 본 것만** 쓴다 — 같은 V03 의 첫 출처 Dalton 2021 은 다른 digest 몫이라 여기서 판정하지 않는다. 기획 주장의 상태 (PARTIALLY VERIFIED 등) 는 기획이 매긴 것이고 우리 판정이 아니다.
+> 판정은 **이 덱 (23 장) 을 직접 본 것만** 쓴다 — 같은 V03 의 첫 출처 Dalton 2021 은 다른 digest (`papers/dalton2021_iss_liion.md`) 몫이라 여기서 판정하지 않는다. 기획 주장의 상태 (PARTIALLY VERIFIED 등) 는 기획이 매긴 것이고 우리 판정이 아니다.
 > 읽기 목록 주석 값: `scenario=B · hyp= · claim=V03` (목록 그대로 · hyp 비움 · 이견은 (e)).
 
 ### (a) 어디에 걸리나 — 시나리오 · 가설 · 계산 게이트
@@ -350,7 +350,7 @@ ISS 전력계의 Ni-H₂ 배터리 (81 Ah 셀 76 개 직렬 = ORU 2 개) 를 **L
 - ③ **ISS 의 해법은 '배터리를 상온에 붙잡아 두는 것'** 이다 (능동 열제어 · 셀 흔들림 ≈1 °C · figure-read). H6 가 줄이려는 열관리 질량이 바로 그 장치들인데, 이 덱에는 질량 분해가 없다 (히터 판이 든 어댑터 판 전체가 ~75 lb · 냉각 계통 질량 0). H6 셈에 이 덱을 쓸 수 없다.
 - ④ **셀 단위 감시 · 균등화가 기본값**이다 (30 직렬 · 최고 셀 전압으로 충전 전류 결정 · 궤도마다 우회). ASSB 팩도 같은 셀 단위 BMS 가 필요하고, 거기에 **적층압 (P(T)) 감시**라는 액체 전지에 없는 항이 붙는다 (우리 해석 · 덱에 압력 없음).
 - ⑤ **지상 시험을 비행보다 거칠게** 짠다 — ORU 지상 사이클은 궤도 그날보다 방전 Ah ≈2 배 · 셀 온도 ≈3 °C 높다 (figure-read 어림 · 덱은 이 비교를 안 한다). 우리 DOE (기획 Phase B) 의 '대조군 + 가혹 조건' 설계와 결이 같다.
-- ⑥ **다음에 읽을 것**: 같은 inbox 의 `dalton_2021_ieee_iss_liion.pdf` (다른 에이전트 · V03 첫 출처) · 등록부가 권한 NTRS 20190025416 / 20200000004 (60k · 온도 텔레메트리) · `starlink_batteries_abw_2025.pdf` (V09 · 등록부 표기로는 같은 'NASA ABW' 계열의 다른 LEO 실적).
+- ⑥ **다음에 읽을 것**: 같은 inbox 의 `dalton_2021_ieee_iss_liion.pdf` (V03 첫 출처 · digest `papers/dalton2021_iss_liion.md`) · 등록부가 권한 NTRS 20190025416 / 20200000004 (60k · 온도 텔레메트리) · `starlink_batteries_abw_2025.pdf` (V09 · 등록부 표기로는 같은 'NASA ABW' 계열의 다른 LEO 실적).
 
 ---
 
