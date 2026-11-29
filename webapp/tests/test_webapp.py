@@ -4373,6 +4373,12 @@ def test_figure_notes_keep_set_rows_split_escaped_pipes_and_skip_movies(tmp_path
 #:     다음 사람이 그림이 없는 줄도 모른다. 아래 시험이 **면제가 아직 필요한지** 직접 확인한다 —
 #:     그림이 생기면 이 항목은 **실패로 바뀐다**(래칫: 목록은 줄어들기만 한다).
 _LITDB_FIGURES_BLOCKED = {
+    "nasa_spears_2026":
+        "원문은 NASA 웹 기사 PDF 라 캡션 붙은 그림이 없다 (추출기 0 장 · OpenAI API 묶음 4e65bd6b8) · PDF 가 사용자 WSL inbox 에만 있어 손 크롭 불가 — PDF 를 litdb/inbox/ 에 넣고 쪽 렌더를 붙이면 풀린다 (2026-11-29).",
+    "nasa_sabers_patents":
+        "원문은 NASA 기술공개 브리프 PDF 2 건이라 캡션 붙은 그림이 없다 (추출기 0 장 · OpenAI API 묶음 4e65bd6b8) · PDF 가 사용자 WSL inbox 에만 있어 손 크롭 불가 — PDF 를 litdb/inbox/ 에 넣고 쪽 렌더를 붙이면 풀린다 (2026-11-29).",
+    "ascend_horizon":
+        "원문은 과제 웹 자료 PDF 4 개라 캡션 붙은 그림이 없다 (추출기 0 장 · OpenAI API 묶음 4e65bd6b8) · PDF 가 사용자 WSL inbox 에만 있어 손 크롭 불가 — PDF 를 litdb/inbox/ 에 넣고 쪽 렌더를 붙이면 풀린다 (2026-11-29).",
     "he2026_dem_calendering_inhomogeneity_areal_density":
         "다른 세션이 inbox 밖 경로의 PDF 로 digest 했다 — repo 에 원본이 없어 크로핑 불가. "
         "PDF 를 litdb/inbox/ 에 넣고 `tools/litdb/extract_figures.py --inbox --run` 하면 풀린다.",

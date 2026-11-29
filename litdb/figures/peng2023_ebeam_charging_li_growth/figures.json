@@ -1,0 +1,417 @@
+{
+ "slug": "peng2023_ebeam_charging_li_growth",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+  "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. In situ TEM imaging of Li metal growth on LLZO at cryogenic temperature. (A) Sequential TEM images showing the Li metal growth on LLZO at cryogenic temperature. The insets are the close-up views of the yellow and white square regions, respectively. (B) Plots of projected areas of the representative Li nanoparticles versus time at room temperature and cryogenic temperature. (C) Growth/annihilation rate of the Li nanoparticles versus time at room temperature and cryogenic tem- perature. (D) High-resolution TEM (HRTEM) image of the new formed Li nanoparticle covered by an oxide layer. The corresponding FFT images of selected red region, yellow region, and the whole region are displayed from the top to bottom in the right panel. (E) Lithium and (F) lithium oxide and their corresponding selected FFT images inset, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    53.8,
+    564.0,
+    476.2
+   ],
+   "w": 2226,
+   "h": 1761,
+   "dpi": 300,
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.55,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Li metal nucleation and growth on LLZO surface under in situ SEM. Image captured at a probe current of 1.6 nA and an accelerating voltage of (A) 5 kV, (B) 10 kV, and (C) 15 kV. Images captured at an accelerating voltage of 5 kV and a probe current of (D) 0.8 nA, (E) 3.2 nA, and (F) 6.4 nA.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    53.8,
+    564.0,
+    322.8
+   ],
+   "w": 2226,
+   "h": 1121,
+   "dpi": 300,
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.496,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Structure characterization of LLZO after Li expulsion and topotactic reaction of LLZO during Li expulsion. (A) HRTEM image of LLZO surface after the growth of Li. The corresponding FFT images of selected red region (Li-related compounds) and yellow region (LLZO) are displayed in the right panel. (B) Representative HAADF- STEM image and the corresponding elemental maps of La, Zr, and O using Super-X EDS at cryogenic temperature. (C) Lithium vacancy configurations in LLZO with Li content x from 0 to 7. Green spheres represent configurations that are on the binary convex hull of Li7La3Zr2O12 and La3Zr2O12. Red spheres represent configurations that are above the binary convex hull. (D) Topotactic reaction potential versus Li/Li+. (E) Energy above the grand convex hull at various voltage versus Li/Li+ (lithium chemical potentials) and lithium content x in LLZO.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    53.8,
+    564.0,
+    383.4
+   ],
+   "w": 2226,
+   "h": 1374,
+   "dpi": 300,
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.661,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Simulation of charging effect in LLZO under electron microscopy. (A) Trajectories of primary electrons (blue lines) and secondary electrons that left the sample (red lines) and stayed in the sample (gray dots surrounding blue lines) at incident voltage of 5 kV. (B) Distribution of electric field in LLZO near the beam area, with the positive potential area highlighted by the contour lines. (C) Second- ary electron emission (SE yield) near the grain boundary (GB) of the LLZO. (D) Elec- tron emission (backscattered electron emission in blue curve and secondary electron emission in red curve) as a function of incident voltage. Peng et al., Sci. Adv. 9, eabq3285 (2023) 26 April 2023 6 of 9",
+   "rotated_deg": 0,
+   "bbox": [
+    29.0,
+    581.3,
+    565.0,
+    625.5
+   ],
+   "w": 2235,
+   "h": 185,
+   "dpi": 300,
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.769,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. Representative TEM images of commercial LLZO powder exposed to air for one week. A contamination layer was observed on the surface of LLZO.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.1,
+    409.9
+   ],
+   "w": 2013,
+   "h": 1435,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.326,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Composition characterization of LLZO after air-exposure. Representative HAADF- STEM image and the corresponding elemental maps of C, O, La and Zr using super-X EDS. The carbon signal (indicated by white arrows) around the LLZO particle come forms the background of the lacey carbon film.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    271.6
+   ],
+   "w": 2013,
+   "h": 858,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.239,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Sequential TEM images showing the Li-metal growth on Li2CO3-coated LLZO. A contamination layer was clearly observed within the red dash line. The growth and annihilation process of Li-metal from the surface of LLZO was displayed.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    277.5
+   ],
+   "w": 2014,
+   "h": 883,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.145,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Composition characterization of LLZO after removing Li2CO3 layer by heating. Representative HAADF-STEM image and the corresponding elemental maps of C, O, La and Zr using super-X EDS.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    280.7
+   ],
+   "w": 2013,
+   "h": 896,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.235,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. Sequential TEM images showing the amorphization process of crystalline LLZO at a dose rate of 3700 𝒆ି/Å𝟐∙𝒔 under electron beam irradiation at room temperature. The TEM images and their corresponding FFT images at (A) 0.0 s, (B) 12.5 s and (C) 28.5s are displayed. Phase change caused by beam damage (crystal to amorphous) occurs within half a minute.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    340.1
+   ],
+   "w": 2013,
+   "h": 1144,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.251,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. Sequential TEM images showing the LLZO structure could be well preserved at a dose rate of 3700 𝒆ି/Å𝟐∙𝒔 under beam irradiation at cryogenic temperature. The TEM images and their corresponding FFT images at (A) 0 s, (B) 25 s, (C) 50 s and 89 s are displayed. The yellow dash square indicates that the crystalline structure was not damaged by high dose electron beam.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    279.4
+   ],
+   "w": 2014,
+   "h": 891,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.232,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. Sequential TEM images showing the amorphization process of crystalline LLZO at a dose rate of 7740 𝒆ି/Å𝟐∙𝒔 under electron beam irradiation at cryogenic temperature. The TEM images at (A) 0 s, (B) 20 s, (C) 45 s and 74 s are displayed.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    402.1
+   ],
+   "w": 2014,
+   "h": 1402,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.344,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. Sequential HRTEM images showing the initial surface oxidation layer formation. The red and yellow square regions highlight the surface oxidation layer formation. The right images are the enlarge regions of the red square in the left images.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.1,
+    421.3
+   ],
+   "w": 2014,
+   "h": 1482,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.388,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10. Sequential SEM images showing the formation of surface crack during Li growth.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    547.8,
+    185.8
+   ],
+   "w": 2008,
+   "h": 501,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.228
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. Sequential TEM images showing the disappearance of Li at cryogenic temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.1,
+    444.0
+   ],
+   "w": 2013,
+   "h": 1577,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.468
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12. Energy above the hull vs the lithium content 𝒙 in LLZO. The framework becomes highly metastable with lithium extraction, and decomposition reaction becomes more favored as more lithium is extracted.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    303.2
+   ],
+   "w": 2013,
+   "h": 990,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.972,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13. Sequential TEM images showing the Li-metal growth on LLZO at 80 kV and 200 kV. The growth of Li-metal on the surface of LLZO at 80 kV (A) and 200 kV (B) at a dose rate of 50 𝑒ି/Åଶ∙𝑠.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    295.5
+   ],
+   "w": 2013,
+   "h": 958,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.201
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14. Sequential TEM images showing the Li-metal growth on LLZO at cryogenic temperature. The surface of Li nanocrystal remains geometrically unchanged during the Li growth. The inset images are the corresponding enlarged region of the yellow square.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    65.8,
+    549.0,
+    403.6
+   ],
+   "w": 2013,
+   "h": 1408,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.356
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p2 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p7"
+   ]
+  },
+  {
+   "key": "fS9",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p10 그래픽 없음(img0/draw3)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

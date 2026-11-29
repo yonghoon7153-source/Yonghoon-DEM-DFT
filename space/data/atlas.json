@@ -312,7 +312,17 @@
    "url": "https://www.nasa.gov/centers-and-facilities/langley/nasa-develops-batteries-to-power-humanitys-return-to-moon/",
    "supports": "달 임무용 소형 시제품의 광온도 노출 생존 및 저온 구동 보도 사실 확인",
    "revision": "달 임무 참고 사례로만 유지; LEO ODC 요구조건이나 황화물 우위 근거로 사용 금지",
-   "ours": []
+   "ours": [
+    {
+     "key": "nasa_spears_2026",
+     "title": "NASA Develops Batteries to Power Humanity’s Return to Moon",
+     "verdict": "지지 (기관 기사 서술 범위)",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_spears_2026.md § 우주 임무 관점 (c)",
+     "caveat": "NASA 기관 기사 (동료심사 아님) · 성능 곡선 · 손상 기준 · 시험 조건 수치 없음 · 정량 성능 · H6 순절감은 미확인 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) — digest 쪽 인용과 끝 보고로 대조"
+    }
+   ]
   },
   {
    "id": "V05",
@@ -322,7 +332,17 @@
    "url": "https://technology.nasa.gov/patent/LEW-TOPS-187",
    "supports": "프로그램·기술공개 번호 실존 및 바이폴라/경량 가압 개념 확인",
    "revision": "고에너지/경량 가압 참고 벤치마크로만 유지",
-   "ours": []
+   "ours": [
+    {
+     "key": "nasa_sabers_patents",
+     "title": "NASA SABERS 특허 — LEW-TOPS-187 · LEW-TOPS-167 (NASA Technology Transfer)",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_sabers_patents.md § 우주 임무 관점 (c)",
+     "caveat": "> 500 Wh/kg 의 시료 · 질량 경계 미기재 (셀 / 스택 어느 쪽인지 원문이 안 정함) · '500 Wh/kg 은 목표치' 해석은 반박 · LEO 30,000 사이클 · 비행 이력 · 인증은 원문에 없음 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   ]
   },
   {
    "id": "V06",
@@ -352,7 +372,17 @@
    "url": "https://ascend-horizon.eu/",
    "supports": "1,400 km 고도, 2036 10 MW/2050 1 GW 목표 및 타당성 연구 사실 확인",
    "revision": "장기 개념 비교군으로만 유지; 배터리 사양 NR 명시",
-   "ours": []
+   "ours": [
+    {
+     "key": "ascend_horizon",
+     "title": "ASCEND 타당성 조사 (유럽 우주 데이터센터)",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/ascend_horizon.md § 우주 임무 관점 (c)",
+     "caveat": "기획의 1,400 km dawn–dusk SSO · 2036 10 MW → 2050 1 GW · 발사체 탄소 10 배 · battery-free 는 첨부 네 자료에 없음 (원문에 없음) · ASCEND3 의 ≈800 kW 는 개념 도식 라벨 · ESA 가 아니라 EU 과제 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   ]
   },
   {
    "id": "V08",
@@ -514,6 +544,15 @@
    "revision": "'검색 범위 내 미발견'으로 정정; 본 프로젝트의 장기 확장 과제로 분리",
    "ours": [
     {
+     "key": "peng2023_ebeam_charging_li_growth",
+     "title": "Unraveling Li growth kinetics in solid electrolytes due to electron beam charging",
+     "verdict": "부분 지지 (고체전해질 전자빔 효과에 한함)",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/peng2023_ebeam_charging_li_growth.md § 우주 임무 관점 (c)",
+     "caveat": "황화물 전자빔 방사선분해 사례로 세는 것은 반박 (시료가 산화물 · 기전은 양대전 유도 탈리튬화) · 감마 선량 · 문헌 총수 · EX3 · 벌크 PKA MD 최초성은 원문에 없음 · 크롭 17 중 13 봄 (Fig. 1 · S9 크롭 누락) · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    },
+    {
      "key": "zhang2023_cryotem_tm_interdiffusion_se_poisoning",
      "title": "Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM",
      "verdict": "원문에 없음",
@@ -521,6 +560,15 @@
      "date": "2026-11-29",
      "where": "litdb/papers/zhang2023_cryotem_tm_interdiffusion_se_poisoning.md § 우주 임무 관점",
      "caveat": "등록부 V17 행의 DOI (10.1126/sciadv.abq3285) 는 이 논문 DOI 와 다르다 · 판정 범위는 Zhang 한 편의 방사선 근거 역할까지 (등록부 CONTRADICTED 는 여러 출처를 묶은 기획 판정) · Codex 작성 · 메인 세션 대조"
+    },
+    {
+     "key": "aktekin2024_operando_xps_lpscl_decomposition",
+     "title": "Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries",
+     "verdict": "부분 지지 (경질 X선 분석빔 영향에 한함)",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/aktekin2024_operando_xps_lpscl_decomposition.md § 우주 임무 관점 (c)",
+     "caveat": "이 논문을 LPSCl 전자빔 조사 · 방사선분해 실험으로 세는 것은 반박 (전자빔 증발기는 Ni 막 제조 · SEM 은 분석용) · 흡수선량 · 선량률 미제시 · 감마 · 문헌 총수 · PKA MD 최초성은 원문에 없음 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) — 크롭 15 장 전부 첨부로 본 API 런 · 메인 세션은 Fig. 2 크롭 확인"
     }
    ]
   },
@@ -679,7 +727,26 @@
    "url": "10.1038/s41586-024-07045-4",
    "supports": "극저온 순수 방전 전도도에서 최신 액체/액화가스가 현 시점 무기 ASSB를 크게 앞섬 확인",
    "revision": "공정 비교 벤치마크(PARTIALLY VERIFIED)로 유지",
-   "ours": []
+   "ours": [
+    {
+     "key": "lu2024_ligand_channel_ultrafast_li_conduction",
+     "title": "Ligand-channel-enabled ultrafast Li-ion conduction",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/lu2024_ligand_channel_ultrafast_li_conduction.md § 우주 임무 관점 (c)",
+     "caveat": "'방전 전도도' 해석은 반박 (평판 사이 총 σ) · 동조건 ASSB 완전셀 대조 없음 · LiGas 공동개발 · 압력캔 · 진공 기밀은 원문에 없음 (액화가스 수치는 −60 °C 5.8 mS cm⁻¹ 문헌 인용뿐) · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) · Fig. 2 크롭이 패널 c–e 만 담아 a · b 는 크롭으로 못 봄 (추출기 결함 후보)"
+    },
+    {
+     "key": "rustomji2017_liquefied_gas_electrolytes",
+     "title": "Liquefied gas electrolytes for electrochemical energy storage devices",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/rustomji2017_liquefied_gas_electrolytes.md § 우주 임무 관점 (c)",
+     "caveat": "FAN 11.9 mS cm⁻¹ · 산업 공동개발 · 무기 ASSB 와의 직접 비교는 원문에 없음 · +80~+120 °C 성능 · 장기 진공 누설은 시험 안 함 · −60 °C 율속 한계 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   ]
   },
   {
    "id": "V28",
@@ -901,8 +968,10 @@
      "V17"
     ],
     "why": "전자빔 대전이 고체전해질 안 Li 성장을 일으킨다 — 방사선 조사 연구로 읽으면 안 된다 (기획 V17 이 고침) · 방사선은 장기 K5",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V17": "부분 지지 (고체전해질 전자빔 효과에 한함)"
+    }
    },
    {
     "key": "zhang2023_cryotem_tm_interdiffusion_se_poisoning",
@@ -941,8 +1010,10 @@
      "V17"
     ],
     "why": "LPSCl 전기화학 분해의 operando XPS — 계면 분해 생성물 (H3) · 우리 CEI · 산화환원 계산과 같은 축",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V17": "부분 지지 (경질 X선 분석빔 영향에 한함)"
+    }
    },
    {
     "key": "lu2024_ligand_channel_ultrafast_li_conduction",
@@ -960,8 +1031,10 @@
      "V27"
     ],
     "why": "극저온 액체 전해질 경쟁 기준 — 전고체가 반드시 낫다고 전제하지 않는다 (기획 원칙 6)",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V27": "부분 지지"
+    }
    },
    {
     "key": "rustomji2017_liquefied_gas_electrolytes",
@@ -979,8 +1052,10 @@
      "V27"
     ],
     "why": "액화가스 전해질 — 극저온 경쟁 기준 (기획 원칙 6)",
-    "status": "feed",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V27": "부분 지지"
+    }
    },
    {
     "key": "qin2025_self_pressure_sic_anode",
@@ -1143,7 +1218,7 @@
    {
     "key": "nasa_spears_2026",
     "kind": "doc",
-    "title": "NASA develops batteries to power humanity's return to Moon (SPEARS · NASA Langley)",
+    "title": "NASA Develops Batteries to Power Humanity’s Return to Moon",
     "venue": "NASA Langley (2026)",
     "doi": null,
     "url": "https://www.nasa.gov/centers-and-facilities/langley/nasa-develops-batteries-to-power-humanitys-return-to-moon/",
@@ -1158,8 +1233,10 @@
      "V04"
     ],
     "why": "달 표면 배터리 SPEARS — 무동결 동면 · 월야 생존",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V04": "지지 (기관 기사 서술 범위)"
+    }
    },
    {
     "key": "nasa_sabers_patents",
@@ -1178,8 +1255,10 @@
      "V05"
     ],
     "why": "NASA 고체 배터리 SABERS 특허 — 실적 · IP",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V05": "부분 지지"
+    }
    },
    {
     "key": "ascend_horizon",
@@ -1200,8 +1279,10 @@
      "V07"
     ],
     "why": "유럽 우주 데이터센터 타당성 조사 — 임무 요구 · 시스템 손익",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V07": "부분 지지"
+    }
    },
    {
     "key": "nasa_jsc20793_revD",
@@ -1326,8 +1407,8 @@
    {
     "key": "thummala2025_when_compute_2512_17054",
     "kind": "paper",
-    "title": "arXiv:2512.17054 (Thummala · when compute …)",
-    "venue": "arXiv:2512.17054",
+    "title": "When to compute in space",
+    "venue": "arXiv:2512.17054 (2025)",
     "doi": null,
     "url": "https://arxiv.org/abs/2512.17054",
     "topic": "space-mission",
@@ -1338,7 +1419,7 @@
     "hyp": [],
     "claim": [],
     "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1387,8 +1468,8 @@
    {
     "key": "vanberkel2026_interconnect_bottlenecks",
     "kind": "paper",
-    "title": "Interconnect bottlenecks for orbital LLM training vs inference",
-    "venue": "arXiv:2607.14172 (2026)",
+    "title": "The Cost and Network Limits of Space-Based AI Compute",
+    "venue": "arXiv:2607.14172v1 (2026)",
     "doi": null,
     "url": "https://arxiv.org/abs/2607.14172",
     "topic": "space-mission",
@@ -1399,7 +1480,7 @@
     "hyp": [],
     "claim": [],
     "why": "궤도 LLM 학습 대 추론의 연결망 병목 — 임무 요구 쪽",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1537,8 +1618,8 @@
    {
     "key": "perseverance_ingenuity_battery",
     "kind": "paper",
-    "title": "Perseverance · Ingenuity 배터리",
-    "venue": "NASA/JPL",
+    "title": "Battery System Design, Testing, and Operation for the Mars Perseverance Rover and Ingenuity Helicopter",
+    "venue": "NASA/JPL (©2021)",
     "doi": null,
     "url": null,
     "topic": "space-heritage",
@@ -1548,7 +1629,7 @@
     "hyp": [],
     "claim": [],
     "why": "화성 탐사 배터리 실적 — 제목은 digest 에서 확인",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1618,11 +1699,11 @@
    }
   ],
   "counts": {
-   "in": 27,
+   "in": 37,
    "missing": 0,
-   "feed": 4,
-   "archive": 4,
-   "doc": 4
+   "feed": 0,
+   "archive": 1,
+   "doc": 1
   },
   "topics": [
    "space-mission",
@@ -2306,7 +2387,8 @@
     "scenario": [
      "A"
     ],
-    "verified": "search"
+    "verified": "search",
+    "digest": "ascend_horizon"
    },
    {
     "id": "npr-fcc-spacex-1m-satellites",
@@ -2498,7 +2580,8 @@
      "D",
      "C"
     ],
-    "verified": "search"
+    "verified": "search",
+    "digest": "nasa_spears_2026"
    },
    {
     "id": "nasa-spw2026-ssb-materials-challenges",
@@ -2748,7 +2831,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "34e7e59f9514",
+  "repo_head": "53809d41c97c",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -2759,7 +2842,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 23,
+   "ours": 30,
    "compute_gates": 5,
    "decisions": 10,
    "explain_cells": 67,

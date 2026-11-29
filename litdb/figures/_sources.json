@@ -38,6 +38,16 @@
    "247fb88f-19._Assessment_of_rolling_resistance_models_in_discrete_element_simulations.pdf"
   ]
  },
+ "aktekin2024_operando_xps_lpscl_decomposition": {
+  "figures": 15,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "5c. Sup1) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "5c. Sup2) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf"
+  ]
+ },
  "alabdali2023_cgmd_wet_manufacturing_ssb_cathode": {
   "figures": 11,
   "generated": "2026-08-19",
@@ -109,6 +119,16 @@
   "generated": "2026-10-03",
   "pdfs": [
    "23. Electronic and Ionic Conductivities of LiNi13Mn13Co13O2-Li3PS4 Positive Composite Electrodes for All-Solid-State Lithium Batteries.pdf"
+  ]
+ },
+ "ascend_horizon": {
+  "figures": 0,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V07 ASCEND1.pdf",
+   "V07 ASCEND2.pdf",
+   "V07 ASCEND3.pdf",
+   "V07 ASCEND4.pdf"
   ]
  },
  "asylbekov2023_cb_fragmentation_pbe_dem_dry_mixing": {
@@ -2745,6 +2765,14 @@
    "f9364f36-53._Sup_Microstructural_evolution_of_battery_electrodes_during_calendering.pdf"
   ]
  },
+ "lu2024_ligand_channel_ultrafast_li_conduction": {
+  "figures": 54,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf"
+  ]
+ },
  "lu2024_lowtemp_assb_li2zro3_interface": {
   "figures": 18,
   "generated": "2026-09-12",
@@ -3172,6 +3200,21 @@
    "V18 NASA JSC-20793 Rev D.pdf"
   ]
  },
+ "nasa_sabers_patents": {
+  "figures": 0,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V05 NASA SABERS 특허1.pdf",
+   "V05 NASA SABERS 특허2.pdf"
+  ]
+ },
+ "nasa_spears_2026": {
+  "figures": 0,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "V04 NASA Langley SPEARS.pdf"
+  ]
+ },
  "nase2001_granular_bond_collision_number_wet_cohesion": {
   "figures": 11,
   "generated": "2026-10-13",
@@ -3523,12 +3566,27 @@
    "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf"
   ]
  },
+ "peng2023_ebeam_charging_li_growth": {
+  "figures": 17,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+  ]
+ },
  "peng2026_er_dn_solvent_screening_csa_methf_lis": {
   "figures": 80,
   "generated": "2026-11-26",
   "pdfs": [
    "8. Rational Electrolyte Solvent Screening for Practical Lithium–Sulfur Batteries.pdf",
    "8. Sup) Rational Electrolyte Solvent Screening for Practical Lithium–Sulfur Batteries.pdf"
+  ]
+ },
+ "perseverance_ingenuity_battery": {
+  "figures": 9,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "perseverance_ingenuity_battery.pdf"
   ]
  },
  "petmad2026_lightweight_universal_interatomic_potential_mad": {
@@ -3672,6 +3730,14 @@
   "generated": "2026-10-13",
   "pdfs": [
    "4ac47ba6-42._DEM_parameter_calibration_of_cohesive_bulk_materials_using_a_simple_angle_of_repose_test.pdf"
+  ]
+ },
+ "rustomji2017_liquefied_gas_electrolytes": {
+  "figures": 21,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf"
   ]
  },
  "sadeghirad2011_mpm_cpdi_convected_particle_domain_extension_instability": {
@@ -4246,6 +4312,13 @@
    "8eb4154e-33._Impact_of_elastic_spheres_with_and_without_adhesion.pdf"
   ]
  },
+ "thummala2025_when_compute_2512_17054": {
+  "figures": 9,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "arxiv_2512.17054_thummala_when_compute.pdf"
+  ]
+ },
  "tian2017_contact_area_loss_assb_simulation": {
   "figures": 67,
   "generated": "2026-11-17",
@@ -4355,6 +4428,13 @@
   "generated": "2026-08-25",
   "pdfs": [
    "64. Wood2026_UMA_A_Family_of_Universal_Models_for_Atoms.pdf"
+  ]
+ },
+ "vanberkel2026_interconnect_bottlenecks": {
+  "figures": 8,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "arxiv_2607.14172_cost_network_limits.pdf"
   ]
  },
  "vanlew2015_modifying_youngs_modulus_distribution": {

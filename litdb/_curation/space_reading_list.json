@@ -173,7 +173,7 @@
    "venue": "Sci. Adv., 9 (2023)",
    "doi": "10.1126/sciadv.abq3285",
    "url": null,
-   "slug": null,
+   "slug": "peng2023_ebeam_charging_li_growth",
    "files": [],
    "topic": "space-mission",
    "scenario": [],
@@ -182,7 +182,16 @@
     "V17"
    ],
    "why": "전자빔 대전이 고체전해질 안 Li 성장을 일으킨다 — 방사선 조사 연구로 읽으면 안 된다 (기획 V17 이 고침) · 방사선은 장기 K5",
-   "our_check": {}
+   "our_check": {
+    "V17": {
+     "verdict": "부분 지지 (고체전해질 전자빔 효과에 한함)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/peng2023_ebeam_charging_li_growth.md § 우주 임무 관점 (c)",
+     "basis": "p.2–4 · Fig. 2–3 — 청정 LLZO 면에서 전자빔 대전으로 Li 성장 (촬영 온도 · 전압 · 전류 의존) · Fig. S5–S7 고선량률 모체 손상 대조 · p.7 시료 = Al 도핑 산화물 Li₆.₂₅Al₀.₂₅La₃Zr₂O₁₂ (크롭 캡션에서도 LLZO 확인)",
+     "caveat": "황화물 전자빔 방사선분해 사례로 세는 것은 반박 (시료가 산화물 · 기전은 양대전 유도 탈리튬화) · 감마 선량 · 문헌 총수 · EX3 · 벌크 PKA MD 최초성은 원문에 없음 · 크롭 17 중 13 봄 (Fig. 1 · S9 크롭 누락) · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   },
+   "note": "OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "zhang2023_cryotem_tm_interdiffusion_se_poisoning",
@@ -224,7 +233,7 @@
    "venue": "ACS Energy Lett., 9, 3492 (2024)",
    "doi": "10.1021/acsenergylett.4c01072",
    "url": null,
-   "slug": null,
+   "slug": "aktekin2024_operando_xps_lpscl_decomposition",
    "files": [],
    "topic": "space-thermal",
    "scenario": [],
@@ -235,7 +244,16 @@
     "V17"
    ],
    "why": "LPSCl 전기화학 분해의 operando XPS — 계면 분해 생성물 (H3) · 우리 CEI · 산화환원 계산과 같은 축",
-   "our_check": {}
+   "our_check": {
+    "V17": {
+     "verdict": "부분 지지 (경질 X선 분석빔 영향에 한함)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/aktekin2024_operando_xps_lpscl_decomposition.md § 우주 임무 관점 (c)",
+     "basis": "본문 p.4 · SI p.2 · p.4 · Fig. S2c,d — 무피복 LPSCl 은 두 번째 HAXPES 측정에서 S 1s 가 변하고 Ni 피복이면 변화가 준다 (입사빔 4700 eV 광자) · 분해를 모는 변수는 작업전극 전위 (Fig. 2–4 · 1.75 V 부터 계단 분극 — 크롭 Fig. 2a 확인)",
+     "caveat": "이 논문을 LPSCl 전자빔 조사 · 방사선분해 실험으로 세는 것은 반박 (전자빔 증발기는 Ni 막 제조 · SEM 은 분석용) · 흡수선량 · 선량률 미제시 · 감마 · 문헌 총수 · PKA MD 최초성은 원문에 없음 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) — 크롭 15 장 전부 첨부로 본 API 런 · 메인 세션은 Fig. 2 크롭 확인"
+    }
+   },
+   "note": "OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "lu2024_ligand_channel_ultrafast_li_conduction",
@@ -246,7 +264,7 @@
    "venue": "Nature (2024)",
    "doi": "10.1038/s41586-024-07045-4",
    "url": null,
-   "slug": null,
+   "slug": "lu2024_ligand_channel_ultrafast_li_conduction",
    "files": [],
    "topic": "space-thermal",
    "scenario": [
@@ -257,7 +275,16 @@
     "V27"
    ],
    "why": "극저온 액체 전해질 경쟁 기준 — 전고체가 반드시 낫다고 전제하지 않는다 (기획 원칙 6)",
-   "our_check": {}
+   "our_check": {
+    "V27": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/lu2024_ligand_channel_ultrafast_li_conduction.md § 우주 임무 관점 (c)",
+     "basis": "본문 p.1 · p.4 · Fig. 2b · Fig. S5a — 1.3 M LiFSI/FAN −70 °C 총 이온전도도 11.9 mS cm⁻¹ (두 평판 AC 측정 · p.8) · 저온 동온 충 · 방전 셀 시험 (Fig. 3f,g · S38 · −65 °C 파우치)",
+     "caveat": "'방전 전도도' 해석은 반박 (평판 사이 총 σ) · 동조건 ASSB 완전셀 대조 없음 · LiGas 공동개발 · 압력캔 · 진공 기밀은 원문에 없음 (액화가스 수치는 −60 °C 5.8 mS cm⁻¹ 문헌 인용뿐) · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) · Fig. 2 크롭이 패널 c–e 만 담아 a · b 는 크롭으로 못 봄 (추출기 결함 후보)"
+    }
+   },
+   "note": "OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "rustomji2017_liquefied_gas_electrolytes",
@@ -268,7 +295,7 @@
    "venue": "Science (2017)",
    "doi": "10.1126/science.aal4263",
    "url": null,
-   "slug": null,
+   "slug": "rustomji2017_liquefied_gas_electrolytes",
    "files": [],
    "topic": "space-thermal",
    "scenario": [
@@ -279,7 +306,16 @@
     "V27"
    ],
    "why": "액화가스 전해질 — 극저온 경쟁 기준 (기획 원칙 6)",
-   "our_check": {}
+   "our_check": {
+    "V27": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/rustomji2017_liquefied_gas_electrolytes.md § 우주 임무 관점 (c)",
+     "basis": "p.4–7 · Fig. 2d · Fig. 4d,e — FM 계 LiTFSI 전해질 −60 °C 총 σ 1.1 mS cm⁻¹ · 0.2 M LiTFSI FM:CO₂ 19:1 Li ‖ LiCoO₂ 전지 −60 °C 등온 C/10 용량 60.6 % (크롭 Fig. 4E 확인) · 내압 포장 · 임계점 부근 수송 저하 (Fig. 1d · Table 1)",
+     "caveat": "FAN 11.9 mS cm⁻¹ · 산업 공동개발 · 무기 ASSB 와의 직접 비교는 원문에 없음 · +80~+120 °C 성능 · 장기 진공 누설은 시험 안 함 · −60 °C 율속 한계 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   },
+   "note": "OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "qin2025_self_pressure_sic_anode",
@@ -486,12 +522,12 @@
    "key": "nasa_spears_2026",
    "kind": "doc",
    "source": "doc_url",
-   "title": "NASA develops batteries to power humanity's return to Moon (SPEARS · NASA Langley)",
+   "title": "NASA Develops Batteries to Power Humanity’s Return to Moon",
    "title_known": true,
    "venue": "NASA Langley (2026)",
    "doi": null,
    "url": "https://www.nasa.gov/centers-and-facilities/langley/nasa-develops-batteries-to-power-humanitys-return-to-moon/",
-   "slug": null,
+   "slug": "nasa_spears_2026",
    "files": [],
    "topic": "space-heritage",
    "scenario": [
@@ -504,8 +540,16 @@
     "V04"
    ],
    "why": "달 표면 배터리 SPEARS — 무동결 동면 · 월야 생존",
-   "our_check": {},
-   "note": "제목은 주소에서 읽음"
+   "our_check": {
+    "V04": {
+     "verdict": "지지 (기관 기사 서술 범위)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_spears_2026.md § 우주 임무 관점 (c)",
+     "basis": "p.2 — 소형 시제품이 TVAC 에서 +176 °F (+80 °C) ~ −76 °F (−60 °C) 'operated well' · −112 °F (−80 °C) 까지 성능 소폭 저하 · +212 °F (100 °C) · −274 °F (−170 °C) 에 노출된 뒤 손상 없음 (노출과 작동을 구분 · −274 °F 에서는 작동 안 함)",
+     "caveat": "NASA 기관 기사 (동료심사 아님) · 성능 곡선 · 손상 기준 · 시험 조건 수치 없음 · 정량 성능 · H6 순절감은 미확인 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만) — digest 쪽 인용과 끝 보고로 대조"
+    }
+   },
+   "note": "제목은 주소에서 읽음 · 제목 확인 2026-11-29 (digest · 원문 p.1) — 옛 목록 제목 'NASA develops batteries to power humanity's return to Moon (SPEARS · NASA Langley)' 는 기획 표기 · OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "nasa_sabers_patents",
@@ -516,7 +560,7 @@
    "venue": "NASA T2",
    "doi": null,
    "url": "https://technology.nasa.gov/patent/LEW-TOPS-187",
-   "slug": null,
+   "slug": "nasa_sabers_patents",
    "files": [],
    "topic": "space-heritage",
    "scenario": [
@@ -528,8 +572,16 @@
     "V05"
    ],
    "why": "NASA 고체 배터리 SABERS 특허 — 실적 · IP",
-   "our_check": {},
-   "note": "둘째 주소 https://technology.nasa.gov/patent/LEW-TOPS-167"
+   "our_check": {
+    "V05": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_sabers_patents.md § 우주 임무 관점 (c)",
+     "basis": "LEW-TOPS-167 p.2 — S/Se–holey graphene 양극 · 고체전해질 · 바이폴라 적층 · 팀이 > 500 Wh/kg 를 'has achieved' (달성 보고) · LEW-TOPS-187 pp.1–2 — 파우치 + 불활성 유체 + 압력용기 등방가압 셀 케이스 · 케이스 TRL 4 · 167 p.1 주 대상은 전기항공 (우주는 potential applications)",
+     "caveat": "> 500 Wh/kg 의 시료 · 질량 경계 미기재 (셀 / 스택 어느 쪽인지 원문이 안 정함) · '500 Wh/kg 은 목표치' 해석은 반박 · LEO 30,000 사이클 · 비행 이력 · 인증은 원문에 없음 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   },
+   "note": "둘째 주소 https://technology.nasa.gov/patent/LEW-TOPS-167 · OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "ascend_horizon",
@@ -540,7 +592,7 @@
    "venue": "ASCEND (EU)",
    "doi": null,
    "url": "https://ascend-horizon.eu/",
-   "slug": null,
+   "slug": "ascend_horizon",
    "files": [],
    "topic": "space-mission",
    "scenario": [
@@ -554,7 +606,16 @@
     "V07"
    ],
    "why": "유럽 우주 데이터센터 타당성 조사 — 임무 요구 · 시스템 손익",
-   "our_check": {}
+   "our_check": {
+    "V07": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/ascend_horizon.md § 우주 임무 관점 (c)",
+     "basis": "ASCEND4 p.1 — Thales Alenia Space 주도 · 유럽위원회 Horizon Europe 타당성 조사 · ASCEND2 pp.1–2 예비 설계 · 개발 목표 · ASCEND4 p.2 Carbone 4 증언의 '가장 저탄소 발사체' 조건 (저탄소 발사 필요성만) · 네 자료 어디에도 저장 kWh · 화학계 · 배터리 질량 없음",
+     "caveat": "기획의 1,400 km dawn–dusk SSO · 2036 10 MW → 2050 1 GW · 발사체 탄소 10 배 · battery-free 는 첨부 네 자료에 없음 (원문에 없음) · ASCEND3 의 ≈800 kW 는 개념 도식 라벨 · ESA 가 아니라 EU 과제 · 크롭 0 · 메인 세션은 원문 PDF 를 못 봄 (사용자 WSL 에만)"
+    }
+   },
+   "note": "OpenAI API 묶음 (사용자 WSL `litdb-api/2026-11-29` 4e65bd6b8) · 메인 세션 대조 2026-11-29"
   },
   {
    "key": "nasa_jsc20793_revD",
@@ -738,12 +799,12 @@
    "key": "thummala2025_when_compute_2512_17054",
    "kind": "paper",
    "source": "archive",
-   "title": "arXiv:2512.17054 (Thummala · when compute …)",
-   "title_known": false,
-   "venue": "arXiv:2512.17054",
+   "title": "When to compute in space",
+   "title_known": true,
+   "venue": "arXiv:2512.17054 (2025)",
    "doi": null,
    "url": "https://arxiv.org/abs/2512.17054",
-   "slug": null,
+   "slug": "thummala2025_when_compute_2512_17054",
    "files": [
     "arxiv_2512.17054_thummala_when_compute.pdf"
    ],
@@ -755,7 +816,8 @@
    "hyp": [],
    "claim": [],
    "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {},
+   "note": "제목 확인 2026-11-29 (digest · 원문 p.1) — 옛 목록 제목 'arXiv:2512.17054 (Thummala · when compute …)' 는 기획 표기 · OpenAI API 묶음 (4e65bd6b8) · 메인 세션 대조 2026-11-29 — 로컬 PDF 글과 digest 본문 숫자 81 개 대조 (글 숫자 76 개 전부 있음 · 나머지 4 개는 figure-read 표시 + 모델 이름 1)"
   },
   {
    "key": "turyshev2026a_space_ai_dc_physics",
@@ -824,12 +886,12 @@
    "key": "vanberkel2026_interconnect_bottlenecks",
    "kind": "paper",
    "source": "archive",
-   "title": "Interconnect bottlenecks for orbital LLM training vs inference",
+   "title": "The Cost and Network Limits of Space-Based AI Compute",
    "title_known": true,
-   "venue": "arXiv:2607.14172 (2026)",
+   "venue": "arXiv:2607.14172v1 (2026)",
    "doi": null,
    "url": "https://arxiv.org/abs/2607.14172",
-   "slug": null,
+   "slug": "vanberkel2026_interconnect_bottlenecks",
    "files": [
     "arxiv_2607.14172_cost_network_limits.pdf"
    ],
@@ -841,7 +903,8 @@
    "hyp": [],
    "claim": [],
    "why": "궤도 LLM 학습 대 추론의 연결망 병목 — 임무 요구 쪽",
-   "our_check": {}
+   "our_check": {},
+   "note": "제목 확인 2026-11-29 (digest · 원문 p.1) — 옛 목록 제목 'Interconnect bottlenecks for orbital LLM training vs inference' 는 기획 표기 · OpenAI API 묶음 (4e65bd6b8) · 메인 세션 대조 2026-11-29 — 로컬 PDF 글과 digest 본문 숫자 52 개 대조 (글 숫자 41 개 전부 있음 · figure-read 10 개 중 Fig. 2 막대 라벨 5 개는 크롭으로 확인)"
   },
   {
    "key": "turyshev2026b_orbital_ai_dc_eclipse_battery",
@@ -1057,12 +1120,12 @@
    "key": "perseverance_ingenuity_battery",
    "kind": "paper",
    "source": "archive",
-   "title": "Perseverance · Ingenuity 배터리",
-   "title_known": false,
-   "venue": "NASA/JPL",
+   "title": "Battery System Design, Testing, and Operation for the Mars Perseverance Rover and Ingenuity Helicopter",
+   "title_known": true,
+   "venue": "NASA/JPL (©2021)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "perseverance_ingenuity_battery",
    "files": [
     "perseverance_ingenuity_battery.pdf"
    ],
@@ -1073,7 +1136,8 @@
    "hyp": [],
    "claim": [],
    "why": "화성 탐사 배터리 실적 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {},
+   "note": "제목 확인 2026-11-29 (digest · 원문 p.1) — 옛 목록 제목 'Perseverance · Ingenuity 배터리' 는 기획 표기 · OpenAI API 묶음 (4e65bd6b8) · 메인 세션 대조 2026-11-29 — 로컬 PDF 글과 digest 본문 숫자 54 개 대조 (글 숫자 48 개 전부 있음 · figure-read 중 p.7 '최소 방전 용량 40.5 Ah' · 곡선 끝 48–49 Ah 를 쪽 렌더로 확인 · 쪽 바닥글에 수출통제 기술자료 없음 검토 문구)"
   },
   {
    "key": "starcloud_whitepaper",

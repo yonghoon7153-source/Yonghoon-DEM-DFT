@@ -180,7 +180,8 @@
    "scenario": [
     "A"
    ],
-   "verified": "search"
+   "verified": "search",
+   "digest": "ascend_horizon"
   },
   {
    "id": "npr-fcc-spacex-1m-satellites",
@@ -381,7 +382,8 @@
     "D",
     "C"
    ],
-   "verified": "search"
+   "verified": "search",
+   "digest": "nasa_spears_2026"
   },
   {
    "id": "nasa-spw2026-ssb-materials-challenges",
