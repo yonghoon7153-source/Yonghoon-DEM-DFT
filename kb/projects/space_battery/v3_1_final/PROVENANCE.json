@@ -1,0 +1,120 @@
+{
+ "what": "외부 기획 'Space Data Center & ASSB Research' v3.1 FINAL — 원문 그대로 (고치지 않는다)",
+ "track": "우주배터리 (1저자 = 사용자)",
+ "approved": "사용자 승인 2026-11-29 — 계획 R2 (사용자 'R은 권고대로 해줘')",
+ "authored_by": "external — 사용자가 다른 도구 (ChatGPT v3.1-RC1 · AGY 독립 검수 · Claude Project) 로 만든 기획. 이 repo 의 판정이 아니다",
+ "imported": "2026-11-29 · Claude · 대피 세션 브랜치 claude/evac-2026-11-25",
+ "hub": "kb/projects/space_battery_track_2026_11_29.md",
+ "sources": {
+  "Space_DC_ASSB_Claude_Project_v3.1_FINAL.zip": {
+   "sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
+   "manifest_check": "zip 안 MANIFEST.sha256 (12 줄) 을 sha256sum -c --ignore-missing 로 대조 — 가져온 10 파일 모두 일치 (2026-11-29)"
+  },
+  "Space_DC_ASSB_FULL_ARCHIVE_v3.1_FINAL.zip": {
+   "sha256": "a3c36066eacf1bfe35ea12b1ccc6c78ed4841a6c2c328b06a8ebf1ebf9a48e6a",
+   "bytes": 48461246,
+   "note": "사용자가 두 조각으로 올림 · 안의 HASHES_ALL_VERSIONS 40/40 일치 · 이 repo 에는 넣지 않았다 (아래 not_imported)"
+  },
+  "00_FINAL_INTEGRATED_HANDOFF_GUIDE.md": {
+   "sha256": "73dbf9ee504b6a321ccc91b8f07281e0445284727aa22096f6b94b0d6dc22993",
+   "note": "사용자가 따로 올린 통합 인계 가이드 — zip 안 00_FINAL_HANDOFF_GUIDE.md 와 다른 파일 (MANIFEST 밖)"
+  }
+ },
+ "files": [
+  {
+   "path": "00_FINAL_HANDOFF_GUIDE.md",
+   "bytes": 3492,
+   "sha256": "52bd0efe186e3f346912d4108578a7d3caac818b43f6828c82b9a0bad986a348",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "00_FINAL_INTEGRATED_HANDOFF_GUIDE.md",
+   "bytes": 4102,
+   "sha256": "73dbf9ee504b6a321ccc91b8f07281e0445284727aa22096f6b94b0d6dc22993",
+   "in_manifest": false,
+   "manifest_match": null
+  },
+  {
+   "path": "MANIFEST.sha256",
+   "bytes": 1184,
+   "sha256": "d1d2ad898ba0ae23c9cf654a1760defd0dbedff56e7fc82375a8070d709405fa",
+   "in_manifest": false,
+   "manifest_match": null
+  },
+  {
+   "path": "ORIGINAL_DATA_INDEX.md",
+   "bytes": 2933,
+   "sha256": "070e30d97a9c9fa0e72478e7f0133f3d090beaf8bd499fc2c0bec960826b5c7b",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/00_RESEARCH_CHARTER.md",
+   "bytes": 5078,
+   "sha256": "d0b669e8cf397123693942658b3b460d76d8aff4e4edcd38fa82eaffb35cc1c8",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/01_EVIDENCE_AUDIT.md",
+   "bytes": 5603,
+   "sha256": "4dd6b493f4c7992f1d1a8423b77422e8b5e687c2a4107483329f8f8eeb95e2e0",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/02_MISSION_SYSTEM_MODEL.md",
+   "bytes": 5948,
+   "sha256": "d39018b83e03d898a5f0173d33f72fca6876d973408f46b45e2feb6c9befc5cf",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/03_DOE_AND_COMPUTE_GATES.md",
+   "bytes": 5309,
+   "sha256": "3baab9e063cf8780221cff56a75199f347977ea2a02541aa012344e56df2ff55",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/04_RESEARCH_OPERATIONS.md",
+   "bytes": 4143,
+   "sha256": "07c4c4eab4d89abbe6587894b484ef347710057cf9c696972b28438ab516fc22",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/05_CLAIM_REGISTER.csv",
+   "bytes": 25605,
+   "sha256": "f7156eda4cdedcd5ace95abc4e5656ff8d6b0b2287b3443aea62ac797ee8a1f2",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/06_DECISION_LOG.md",
+   "bytes": 4696,
+   "sha256": "0da37af35faaeec36ac0502cffca085e5f6773691cc1502236ef24445d59c05b",
+   "in_manifest": true,
+   "manifest_match": true
+  },
+  {
+   "path": "knowledge/07_USER_APPROVAL.md",
+   "bytes": 2954,
+   "sha256": "22f863985e6c16af5461c2c9ea00a292aac3723d9935c60e89335ab40c512206",
+   "in_manifest": true,
+   "manifest_match": true
+  }
+ ],
+ "not_imported": [
+  "prompts/01_CLAUDE_PROJECT_INSTRUCTIONS.md · prompts/02_FIRST_SESSION_PROMPT.md — 다른 Claude Project 에 넣을 지시문이다. 이 repo 에서는 지시가 아니라 자료라서 넣지 않았다 (MANIFEST 에는 있다 — 그래서 대조는 --ignore-missing)",
+  "FULL ARCHIVE 의 PDF 16 · HTML 2 — 출판사 PDF 는 repo 에 넣지 않는다 (litdb/inbox 는 gitignore) · digest 만 litdb/papers/ 에 남긴다",
+  "FULL ARCHIVE 의 Excel 16 시트 · 보고서 12 편 · OpenAlex CSV · BibTeX · v1.0 기획서 · 검수 로그 · 재현 스크립트 (verify_v3_1_final_release.py 등) · 중첩 zip — 재현 스크립트는 실행하지 않았다"
+ ],
+ "rules": [
+  "원문은 고치지 않는다 — 바뀐 판단은 허브 문서에 '⏩ 날짜' 로 적는다",
+  "주장 30 건 (V01–V30) 의 verification_status 는 기획이 매긴 것이다 — 우리 확인은 digest '우주 임무 관점' 절과 litdb/_curation/space_reading_list.json 의 our_check 에만 둔다",
+  "기획의 수치 (방열판 면적 · 팩 질량 · 보온 교차점 등) 는 기획의 1차 모델 계산이다 — 우리 db 값과 섞지 않고, 인용할 때 기획 수치라고 밝힌다",
+  "기획의 결정 D01–D10 은 그 기획 안의 사용자 승인이다 — db/governance/decisions.json 의 항목이 아니다"
+ ]
+}

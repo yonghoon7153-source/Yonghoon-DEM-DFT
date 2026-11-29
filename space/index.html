@@ -1,0 +1,638 @@
+<title>우주배터리</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="LEO 우주 데이터센터를 위한 황화물 전고체전지 연구 — 임무 · 가설 · 모듈 · 로드맵 · 근거">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: corporate one-pager on a deep-space ground — full-bleed bands, a centered 1200px column, hairline rules,
+   mono eyebrows. One warm accent (gold, after spacecraft MLI foil) and one cool data colour (ion blue for orbits). */
+:root {
+  color-scheme: dark;
+  --void: #04060b;   --hull: #0a0f1c;   --hull2: #101828;
+  --line: rgba(244, 239, 230, .12);     --line2: rgba(244, 239, 230, .22);
+  --text: #f4efe6;   --mute: #9aa3b2;   --faint: #5d6678;
+  --gold: #f2b632;   --gold-ink: #1a1305; --ion: #73d2ff; --ember: #e0735a; --ok: #7fd49b;
+  --display: "Unbounded", "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --col: 1200px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--void); color: var(--text); font: 400 16px/1.7 var(--body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(4, 6, 11, .92); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: var(--col); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.mono { font-family: var(--mono); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h2 { font: 700 clamp(26px, 3.4vw, 40px)/1.25 var(--body); letter-spacing: -.01em; }
+.lead { color: var(--mute); max-width: 62ch; margin: 14px 0 0; }
+section.band { border-top: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); position: relative; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 40px; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 11, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
+.brand b { font: 600 15px/1 var(--body); letter-spacing: .02em; }
+.brand small { font: 500 10px/1 var(--mono); letter-spacing: .2em; color: var(--mute); display: block; margin-top: 4px; }
+.links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.links::-webkit-scrollbar { display: none; }
+.links a { text-decoration: none; font-size: 14px; color: var(--mute); padding: 8px 12px; border-radius: 99px; white-space: nowrap; }
+.links a:hover, .links a.on { color: var(--text); background: rgba(244, 239, 230, .06); }
+.phase-pill { flex: none; font: 500 11px/1 var(--mono); letter-spacing: .12em; color: var(--gold); border: 1px solid rgba(242, 182, 50, .45); padding: 7px 10px; border-radius: 99px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; min-height: min(860px, 92vh); display: flex; align-items: flex-end; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero .wrap { position: relative; width: 100%; padding-block: 120px 56px; }
+.hero h1 { font: 800 clamp(34px, 6.2vw, 84px)/1.02 var(--display); letter-spacing: -.02em; max-width: 13ch; margin-top: 18px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .lead { color: #c9ccd3; font-size: clamp(16px, 1.5vw, 19px); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--body); padding: 15px 22px; border-radius: 4px; border: 1px solid var(--line2); background: rgba(10, 15, 28, .6); color: var(--text); }
+.btn.primary { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.btn:hover { transform: translateY(-1px); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line2); }
+.stat { padding: 18px 18px 6px 0; }
+.stat + .stat { border-left: 1px solid var(--line); padding-left: 18px; }
+.stat b { display: block; font: 600 clamp(28px, 3.4vw, 44px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 13px; color: var(--mute); }
+
+/* mission */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab { font: 500 14px/1.2 var(--body); color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 10px 16px; cursor: pointer; text-align: left; }
+.tab b { font: 600 12px/1 var(--mono); color: var(--ion); margin-right: 8px; }
+.tab[aria-selected="true"] { color: var(--text); border-color: var(--ion); background: rgba(115, 210, 255, .08); }
+.mission-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; align-items: stretch; }
+.viz { position: relative; border: 1px solid var(--line); border-radius: 6px; background: radial-gradient(120% 90% at 30% 20%, #0e1730, var(--hull) 60%); min-height: 340px; overflow: hidden; }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viz .tag { position: absolute; left: 16px; top: 14px; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.scen-card { display: grid; gap: 18px; align-content: start; }
+.scen-card h3 { font: 700 24px/1.35 var(--body); }
+.kv { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.kv dt { font: 500 12px/1.6 var(--mono); letter-spacing: .08em; color: var(--mute); text-transform: uppercase; }
+.kv dd { margin: 0; min-width: 0; }
+
+.calc { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.calc .in { padding: 28px; background: var(--hull); display: grid; gap: 16px; align-content: start; }
+.calc .out { padding: 28px; background: linear-gradient(160deg, #111a2e, #0a0f1c); display: grid; gap: 18px; align-content: start; }
+.field { display: grid; gap: 6px; }
+.field label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--mute); }
+.field label output { font-family: var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--gold); }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.ro { background: #0b1222; padding: 16px; }
+.ro span { font-size: 12.5px; color: var(--mute); }
+.ro b { display: block; margin-top: 6px; font: 600 26px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.ro b small { font: 500 13px var(--mono); color: var(--mute); margin-left: 4px; }
+.ro.hi b { color: var(--gold); }
+.bar { height: 10px; border-radius: 99px; background: rgba(244, 239, 230, .08); overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ion), var(--gold)); width: 0; transition: width .3s; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1.4 var(--body); color: var(--ok); border: 1px solid rgba(127, 212, 155, .35); background: rgba(127, 212, 155, .07); padding: 7px 11px; border-radius: 99px; }
+.badge.bad { color: var(--ember); border-color: rgba(224, 115, 90, .4); background: rgba(224, 115, 90, .08); }
+.note { font-size: 13px; color: var(--faint); line-height: 1.65; }
+
+/* cell */
+.cell-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+.stack { position: relative; height: 420px; perspective: 1200px; overflow: hidden; }
+.layers { position: absolute; left: 50%; top: 64%; width: 210px; height: 210px; margin: -105px 0 0 -105px; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-40deg); }
+.layer { position: absolute; inset: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); transform: translateZ(calc(var(--z) * 1px)); transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, filter .3s; filter: saturate(.85) brightness(.85); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.layer.lit { transform: translateZ(calc(var(--z) * 1px + 22px)); box-shadow: 0 0 0 1px var(--gold), 0 0 40px rgba(242, 182, 50, .4); filter: none; }
+.L-plate  { background: linear-gradient(135deg, #3a4150, #232834); }
+.L-cc     { background: linear-gradient(135deg, #b98a4d, #7a5a2f); }
+.L-cath   { background: repeating-linear-gradient(45deg, #23324f 0 6px, #2c3f63 6px 12px); }
+.L-sep    { background: linear-gradient(135deg, #d9c99a, #a8946a); }
+.L-anode  { background: repeating-linear-gradient(-45deg, #2b2b2e 0 5px, #4a4a50 5px 10px); }
+.legend { display: flex; list-style: none; margin: 0; padding: 0; gap: 8px 16px; flex-wrap: wrap; justify-content: center; font: 500 11px/1.4 var(--mono); color: var(--mute); }
+.legend li.lit { color: var(--gold); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 10px; border-radius: 2px; border: 1px solid rgba(255,255,255,.18); }
+.hyps { display: grid; gap: 10px; }
+.hyp { border: 1px solid var(--line); border-radius: 6px; background: var(--hull); }
+.hyp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 12px; padding: 16px 18px; align-items: baseline; }
+.hyp summary::-webkit-details-marker { display: none; }
+.hyp summary b { font: 600 13px/1 var(--mono); color: var(--gold); }
+.hyp[open] { border-color: rgba(242, 182, 50, .45); }
+.hyp .body { padding: 0 18px 16px calc(18px + 3.2em + 12px); display: grid; gap: 8px; font-size: 14px; color: var(--mute); }
+.hyp .body strong { color: var(--text); font-weight: 600; }
+
+/* station */
+.truss { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.truss::before { content: ""; position: absolute; left: 4%; right: 4%; top: 46px; height: 2px; background: repeating-linear-gradient(90deg, var(--line2) 0 10px, transparent 10px 16px); }
+.mod { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--hull); padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.mod .port { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); background: radial-gradient(circle at 35% 30%, #1c2a46, #0b1222); font: 600 11px/1 var(--mono); color: var(--ion); letter-spacing: .06em; }
+.mod h3 { font: 700 18px/1.3 var(--body); }
+.mod p { margin: 0; font-size: 14px; color: var(--mute); }
+.mod .ref { font: 400 11.5px/1.5 var(--mono); color: var(--faint); word-break: break-all; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 11px/1 var(--mono); padding: 5px 8px; border-radius: 99px; border: 1px solid var(--line2); color: var(--text); }
+.chip.g { border-color: rgba(242, 182, 50, .5); color: var(--gold); }
+
+/* roadmap */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line2); counter-reset: ph; }
+.ph { position: relative; padding: 26px 22px 0 0; }
+.ph::before { counter-increment: ph; content: "0" counter(ph); display: block; font: 600 12px/1 var(--mono); color: var(--gold); letter-spacing: .14em; margin-bottom: 14px; }
+.ph::after { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--void); border: 2px solid var(--gold); }
+.ph h3 { font: 700 18px/1.35 var(--body); }
+.ph p { color: var(--mute); font-size: 14px; margin: 10px 0 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; margin-top: 64px; }
+.g0 { display: grid; gap: 12px; }
+.g0 div { border-left: 2px solid var(--gold); padding: 4px 0 4px 14px; }
+.g0 b { display: block; font-weight: 600; }
+.g0 span { color: var(--mute); font-size: 14px; }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); background: var(--hull); }
+tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { white-space: nowrap; }
+
+/* evidence */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.flt { font: 500 13px/1 var(--body); padding: 9px 13px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
+.flt[aria-pressed="true"] { color: var(--text); border-color: var(--text); }
+.flt i { font-style: normal; font-family: var(--mono); margin-left: 6px; color: var(--faint); }
+.claims { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.claim { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.claim .id { font: 600 13px/1 var(--mono); color: var(--faint); }
+.claim .t { min-width: 0; }
+.claim .t a { color: var(--mute); font-size: 13px; text-decoration: none; border-bottom: 1px dotted var(--faint); word-break: break-word; }
+.pill { font: 600 10.5px/1 var(--mono); letter-spacing: .08em; padding: 6px 9px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
+.s-VERIFIED { color: var(--ok); } .s-PARTIALLY { color: var(--gold); } .s-CONTRADICTED { color: var(--ember); }
+.s-HYPOTHESIS { color: var(--ion); } .s-UNVERIFIED { color: var(--mute); }
+.reading { margin-top: 72px; display: grid; gap: 20px; }
+.rcounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.rc { background: var(--hull); padding: 18px; }
+.rc b { display: block; font: 600 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+.rc span { font-size: 13px; color: var(--mute); }
+.rlist { columns: 2 420px; column-gap: 40px; }
+.ritem { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.ritem .h { font-weight: 600; font-size: 14.5px; line-height: 1.45; }
+.ritem .m { font: 400 12px/1.5 var(--mono); color: var(--faint); }
+
+footer { border-top: 1px solid var(--line); padding-block: 48px 64px; color: var(--faint); font-size: 13px; }
+footer .wrap { display: grid; gap: 10px; }
+.err { margin: 0 auto; max-width: var(--col); padding: 14px 18px; border: 1px solid rgba(224, 115, 90, .45); color: var(--ember); border-radius: 6px; background: rgba(224, 115, 90, .07); font-size: 14px; }
+
+@media (max-width: 900px) {
+  .mission-grid, .calc, .cell-grid, .split { grid-template-columns: minmax(0, 1fr); }
+  .truss { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .truss::before { display: none; }
+  .road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .rcounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .phase-pill { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .truss, .road { grid-template-columns: minmax(0, 1fr); }
+  .readouts { grid-template-columns: minmax(0, 1fr); }
+  .claim { grid-template-columns: 3.4em minmax(0, 1fr); }
+  .claim .pill { grid-column: 2; justify-self: start; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .kv dd { margin-bottom: 8px; }
+  .stack { height: 330px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .layer, .bar i, .btn { transition: none; } }
+</style>
+
+<nav class="nav" aria-label="주 메뉴">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="우주배터리 처음으로">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="6" fill="#f2b632"/><ellipse cx="15" cy="15" rx="13.5" ry="5.2" fill="none" stroke="#73d2ff" stroke-width="1.4" transform="rotate(-24 15 15)"/><circle cx="26.2" cy="9.6" r="1.8" fill="#f4efe6"/></svg>
+      <span><b>우주배터리</b><small>SPACE BATTERY</small></span>
+    </a>
+    <div class="links" id="links">
+      <a href="#mission">임무</a><a href="#cell">셀</a><a href="#station">모듈</a><a href="#roadmap">로드맵</a><a href="#evidence">근거</a>
+    </div>
+    <span class="phase-pill" id="phasePill">PHASE 0</span>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Space-grade solid-state batteries · LEO data centers first</div>
+    <h1>Power that survives the <em>night side</em>.</h1>
+    <p class="lead">LEO 우주 데이터센터를 첫 대상으로, 황화물 전고체전지(Li₆PS₅Cl)가 저온 방치 · 반복 열사이클 · 고온 구동을 견디는지 열 · 화학 · 기계로 나누어 측정합니다. 실험에서 드러난 병목은 DFT · MLIP · DEM/FEM 으로 원인을 찾고 개선합니다.</p>
+    <div class="cta">
+      <a class="btn primary" href="#mission">임무 시나리오 보기 <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#roadmap">연구 로드맵</a>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b data-k="scenarios">5</b><span>임무 시나리오</span></div>
+      <div class="stat"><b data-k="hypotheses">6</b><span>검증 가설</span></div>
+      <div class="stat"><b data-k="claims">30</b><span>근거 주장 (출처 대조)</span></div>
+      <div class="stat"><b data-k="reading">39</b><span>읽기 목록</span></div>
+    </div>
+  </div>
+</header>
+
+<div id="err" hidden></div>
+
+<main>
+  <section class="band" id="mission" aria-labelledby="mission-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Mission</div>
+        <h2 id="mission-h">다섯 가지 임무, 다섯 가지 배터리 역할</h2>
+        <p class="lead">우주의 바깥 온도와 위성 안 셀의 온도는 다릅니다. 각 임무가 배터리에 실제로 무엇을 요구하는지부터 나눕니다.</p>
+      </div>
+      <div class="tabs" role="tablist" id="scenTabs" aria-label="임무 시나리오"></div>
+      <div class="mission-grid">
+        <div class="viz"><canvas id="scenCanvas" aria-hidden="true"></canvas><span class="tag" id="scenTag">SCENARIO</span></div>
+        <div class="scen-card" id="scenCard" role="tabpanel" aria-live="polite"></div>
+      </div>
+
+      <div class="calc" id="calc">
+        <div class="in">
+          <div class="eyebrow">Radiator calculator · planning model</div>
+          <h3 style="font:700 22px/1.35 var(--body)">배터리 방열판 계산기</h3>
+          <p class="note" style="margin:0">배터리를 더 높은 온도에서 운용하면 배터리 폐열을 버리는 방열판이 작아집니다. GPU 방열판은 그대로입니다. 기본값은 기획 문서의 조건과 같습니다.</p>
+          <div class="field"><label for="q"><span>배터리 폐열 Q</span> <output id="qv"></output></label><input id="q" type="range" min="5" max="200" step="1"></div>
+          <div class="field"><label for="eps"><span>방사율 ε</span> <output id="epsv"></output></label><input id="eps" type="range" min="0.70" max="0.95" step="0.01"></div>
+          <div class="field"><label for="qenv"><span>외부 입사열 q<sub>env</sub></span> <output id="qenvv"></output></label><input id="qenv" type="range" min="0" max="250" step="5"></div>
+          <div class="field"><label for="tlo"><span>낮은 운용 온도</span> <output id="tlov"></output></label><input id="tlo" type="range" min="-10" max="40" step="1"></div>
+          <div class="field"><label for="thi"><span>높은 운용 온도</span> <output id="thiv"></output></label><input id="thi" type="range" min="30" max="100" step="1"></div>
+          <div class="field"><label for="rho"><span>방열판 면밀도 ρ</span> <output id="rhov"></output></label><input id="rho" type="range" min="2" max="15" step="0.5"></div>
+        </div>
+        <div class="out">
+          <div class="readouts">
+            <div class="ro"><span>낮은 온도 운용 면적</span><b id="aLo">—</b></div>
+            <div class="ro"><span>높은 온도 운용 면적</span><b id="aHi">—</b></div>
+            <div class="ro hi"><span>줄어든 방열판 면적</span><b id="dA">—</b></div>
+            <div class="ro hi"><span>줄어든 방열판 질량</span><b id="dM">—</b></div>
+          </div>
+          <div class="bar" aria-hidden="true"><i id="dBar"></i></div>
+          <div id="reproBadge"></div>
+          <p class="note" style="margin:0">A = Q / (εσT⁴ − q<sub>env</sub>) — 한쪽 면 복사 · 회색체 1차 모델입니다. 실제 설계는 양면 복사 · 유효 방사율 · 핀 효율 · 궤도 시야율을 함께 봐야 하고, 팩 전체 질량 손익은 가압 구조 · 히터 · 셀 포장 질량까지 더해야 합니다 (가설 H6).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cell" aria-labelledby="cell-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Cell</div>
+        <h2 id="cell-h">한 셀 안에서 검증할 여섯 가설</h2>
+        <p class="lead">가설마다 대조군과 반증 조건이 함께 정해져 있습니다. 가설을 열면 그 가설이 보는 층이 빛납니다.</p>
+      </div>
+      <div class="cell-grid">
+        <div>
+          <div class="stack" aria-hidden="true">
+            <div class="layers" id="layers">
+              <div class="layer L-plate" data-l="plate" style="--z:0"></div>
+              <div class="layer L-anode" data-l="anode" style="--z:36"></div>
+              <div class="layer L-sep" data-l="sep" style="--z:72"></div>
+              <div class="layer L-cath" data-l="cath" style="--z:108"></div>
+              <div class="layer L-cc" data-l="cc" style="--z:144"></div>
+              <div class="layer L-plate" data-l="plate" style="--z:180"></div>
+            </div>
+          </div>
+          <ul class="legend" id="legend">
+            <li data-l="plate"><i class="L-plate"></i>PRESSURE PLATE</li><li data-l="cc"><i class="L-cc"></i>CURRENT COLLECTOR</li><li data-l="cath"><i class="L-cath"></i>CATHODE · NCM | Li6PS5Cl</li>
+            <li data-l="sep"><i class="L-sep"></i>Li6PS5Cl SEPARATOR</li><li data-l="anode"><i class="L-anode"></i>ANODE · Ag–C / Si / GRAPHITE</li>
+          </ul>
+        </div>
+        <div class="hyps" id="hyps"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="station" aria-labelledby="station-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Research station</div>
+        <h2 id="station-h">다섯 개의 모듈, 하나의 연구</h2>
+        <p class="lead">각 모듈은 따로 운영되는 프로젝트입니다. 서로 합치지 않고, 이 사이트에서 연결만 합니다. 계산 게이트(K0–K5)가 모듈마다 어디에 걸리는지 함께 적었습니다.</p>
+      </div>
+      <div class="truss" id="truss"></div>
+      <div style="margin-top:40px" class="tbl-wrap"><table id="kTable"><thead><tr><th>계산 게이트</th><th>대상 · 주의</th><th>독립 검증 · 중단 기준</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="band" id="roadmap" aria-labelledby="road-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Roadmap</div>
+        <h2 id="road-h">착수 점검에서 궤도까지</h2>
+        <p class="lead">실제 시험 · 대규모 계산 · 외부 시설 예약은 연구자 승인 뒤에 시작합니다.</p>
+      </div>
+      <div class="road" id="road"></div>
+      <div class="split">
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px">Gate G0 · 실험 전 점검</div>
+          <div class="g0" id="g0"></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:14px">Test tiers · 실험 규모</div>
+          <div class="tbl-wrap"><table id="tierTable"><thead><tr><th>단계</th><th>규모</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="evidence" aria-labelledby="ev-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Evidence</div>
+        <h2 id="ev-h">근거 주장 30 건, 출처까지</h2>
+        <p class="lead">아래 상태는 기획 v3.1 이 원문을 대조해 매긴 것입니다. 우리 쪽 확인은 원문을 직접 읽은 뒤 따로 기록합니다.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="상태로 거르기"></div>
+      <div class="claims" id="claims"></div>
+
+      <div class="reading">
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="eyebrow">Reading list</div>
+          <h2 style="font-size:clamp(22px,2.6vw,30px)">읽기 목록</h2>
+          <p class="lead">논문 · 문서 · 기획 묶음 자료를 한 목록에서 관리합니다. 상태는 정리본(digest)이 있느냐로 정해집니다.</p>
+        </div>
+        <div class="rcounts" id="rcounts"></div>
+        <div class="rlist" id="rlist"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">우주배터리</b> · 독립 웹앱</div>
+    <div id="prov" class="mono" style="font-size:12px"></div>
+    <div>기획 수치는 기획 문서의 1차 모델 계산입니다. 이 사이트는 우리 계산 결과값을 싣지 않습니다.</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+  const SIGMA = 5.670374419e-8;
+
+  // ── shared canvas helper: size to box, run a draw(t) loop only while visible ──
+  function stage(canvas, draw) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, raf = 0, vis = true, t0 = performance.now();
+    const fit = () => { const r = canvas.getBoundingClientRect(); w = r.width; h = r.height; const d = DPR();
+      canvas.width = Math.max(1, Math.round(w * d)); canvas.height = Math.max(1, Math.round(h * d)); ctx.setTransform(d, 0, 0, d, 0, 0); };
+    const frame = (now) => { draw(ctx, w, h, (now - t0) / 1000); if (!reduce && vis) raf = requestAnimationFrame(frame); };
+    fit(); draw(ctx, w, h, 0);
+    new ResizeObserver(() => { fit(); draw(ctx, w, h, (performance.now() - t0) / 1000); }).observe(canvas);
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis && !reduce) raf = requestAnimationFrame(frame); }).observe(canvas);
+    return { redraw: () => draw(ctx, w, h, (performance.now() - t0) / 1000) };
+  }
+  const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  // ── ① hero sky: stars · planet limb · two orbits with data-center nodes ──
+  const R0 = rng(7), stars = Array.from({ length: 420 }, () => ({ x: R0(), y: R0(), r: R0() ** 3 * 1.6 + .25, p: R0() * 6.28, d: R0() }));
+  const lights = Array.from({ length: 260 }, () => ({ a: R0() * Math.PI - Math.PI, rr: .9 + R0() * .1, s: R0() }));
+  stage($("#sky"), (c, w, h, t) => {
+    c.fillStyle = "#04060b"; c.fillRect(0, 0, w, h);
+    const neb = c.createRadialGradient(w * .18, h * .25, 0, w * .18, h * .25, w * .6);
+    neb.addColorStop(0, "rgba(64, 52, 120, .22)"); neb.addColorStop(1, "rgba(4, 6, 11, 0)");
+    c.fillStyle = neb; c.fillRect(0, 0, w, h);
+    for (const s of stars) { const a = .35 + .65 * (reduce ? .8 : (.5 + .5 * Math.sin(t * (.6 + s.d) + s.p)));
+      c.fillStyle = `rgba(244, 239, 230, ${a * (.35 + s.d * .65)})`; c.beginPath(); c.arc(s.x * w, ((s.y * h) + t * 3 * s.d) % h, s.r, 0, 6.283); c.fill(); }
+    const R = Math.max(w, h) * .78, cx = w * .72, cy = h + R * .62;
+    // atmosphere glow
+    const glow = c.createRadialGradient(cx, cy, R * .97, cx, cy, R * 1.12);
+    glow.addColorStop(0, "rgba(115, 210, 255, .55)"); glow.addColorStop(.35, "rgba(70, 140, 255, .16)"); glow.addColorStop(1, "rgba(4, 6, 11, 0)");
+    c.fillStyle = glow; c.beginPath(); c.arc(cx, cy, R * 1.12, 0, 6.283); c.fill();
+    // planet body, lit from upper left
+    const body = c.createRadialGradient(cx - R * .55, cy - R * .9, R * .2, cx, cy, R);
+    body.addColorStop(0, "#22406e"); body.addColorStop(.55, "#0d1d38"); body.addColorStop(1, "#050a16");
+    c.fillStyle = body; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
+    // terminator: night shading on the right
+    const night = c.createLinearGradient(cx - R * .25, 0, cx + R * .55, 0);
+    night.addColorStop(0, "rgba(3, 5, 10, 0)"); night.addColorStop(1, "rgba(3, 5, 10, .82)");
+    c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.clip(); c.fillStyle = night; c.fillRect(cx - R, cy - R, R * 2, R * 2);
+    for (const L of lights) { const x = cx + Math.cos(L.a) * R * L.rr, y = cy + Math.sin(L.a) * R * L.rr;
+      if (x > cx + R * .05 && y < h) { c.fillStyle = `rgba(242, 182, 50, ${.25 + .55 * L.s})`; c.fillRect(x, y, 1.4, 1.4); } }
+    c.restore();
+    // sunrise rim on the limb
+    c.strokeStyle = "rgba(242, 182, 50, .55)"; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, R + .5, Math.PI * 1.18, Math.PI * 1.36); c.stroke();
+    // orbits
+    const orbits = [{ rx: 1.16, ry: .2, rot: -.13, sp: .06, col: "115, 210, 255", lab: "A · DAWN-DUSK ORBIT" },
+                    { rx: 1.3, ry: .32, rot: -.05, sp: .042, col: "242, 182, 50", lab: "B · ECLIPSE ORBIT" }];
+    for (const o of orbits) {
+      c.save(); c.translate(cx, cy); c.rotate(o.rot);
+      c.strokeStyle = `rgba(${o.col}, .28)`; c.setLineDash([4, 7]); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 0, R * o.rx, R * o.ry, 0, 0, 6.283); c.stroke(); c.setLineDash([]);
+      for (let k = 0; k < 3; k++) {
+        const a = t * o.sp * 6.283 + k * 2.094, x = Math.cos(a) * R * o.rx, y = Math.sin(a) * R * o.ry;
+        const behind = Math.sin(a) > 0 && Math.hypot(x, y) < R; if (behind) continue;
+        c.fillStyle = `rgba(${o.col}, .95)`; c.shadowColor = `rgba(${o.col}, .9)`; c.shadowBlur = 12;
+        c.beginPath(); c.arc(x, y, 2.6, 0, 6.283); c.fill(); c.shadowBlur = 0;
+        c.fillStyle = "rgba(242, 182, 50, .85)"; c.fillRect(x - 11, y - 1.2, 7, 2.4); c.fillRect(x + 4, y - 1.2, 7, 2.4);
+      }
+      c.restore();
+      const lx = cx + Math.cos(Math.PI * 1.08 + o.rot) * R * o.rx, ly = cy + Math.sin(Math.PI * 1.08 + o.rot) * R * o.ry - 12;
+      if (lx > 20 && ly > 70 && lx < w - 20) { c.fillStyle = `rgba(${o.col}, .8)`; c.font = "500 10.5px 'IBM Plex Mono', monospace"; c.fillText(o.lab, lx, ly); }
+    }
+    // scrim so text stays readable
+    const scrim = c.createLinearGradient(0, 0, w * .75, 0);
+    scrim.addColorStop(0, "rgba(4, 6, 11, .78)"); scrim.addColorStop(1, "rgba(4, 6, 11, 0)");
+    c.fillStyle = scrim; c.fillRect(0, 0, w, h);
+  });
+
+  // ── ② scenario diagrams (English labels on canvas) ──
+  const SC = { A: "ALWAYS IN SUNLIGHT", B: "ECLIPSE EVERY ORBIT", C: "SAFE MODE · COLD SOAK", D: "14-DAY LUNAR NIGHT", E: "DEEP SPACE CRUISE" };
+  let scen = "A";
+  const scenStage = stage($("#scenCanvas"), (c, w, h, t) => {
+    c.clearRect(0, 0, w, h);
+    const cx = w * .5, cy = h * .56, r = Math.min(w, h) * .2, ink = "rgba(244, 239, 230, .82)";
+    c.font = "500 10.5px 'IBM Plex Mono', monospace"; c.lineWidth = 1;
+    const sun = (x, y, s) => { const g = c.createRadialGradient(x, y, 0, x, y, s * 3); g.addColorStop(0, "rgba(242,182,50,.95)"); g.addColorStop(.25, "rgba(242,182,50,.45)"); g.addColorStop(1, "rgba(242,182,50,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, s * 3, 0, 6.283); c.fill(); c.fillStyle = "#ffd77a"; c.beginPath(); c.arc(x, y, s, 0, 6.283); c.fill(); };
+    const planet = (x, y, rr, lit) => { const g = c.createLinearGradient(x - rr, y, x + rr, y); g.addColorStop(0, lit ? "#2f5a96" : "#1a2c4a"); g.addColorStop(.55, "#13233f"); g.addColorStop(1, "#060b16");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.fill(); c.strokeStyle = "rgba(115,210,255,.35)"; c.stroke(); };
+    const sat = (x, y, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, 3, 0, 6.283); c.fill(); c.fillStyle = "rgba(242,182,50,.9)"; c.fillRect(x - 12, y - 1.3, 8, 2.6); c.fillRect(x + 4, y - 1.3, 8, 2.6); };
+    const T = reduce ? 1.2 : t;
+    if (scen === "A" || scen === "B") {
+      sun(w * .1, cy, 9);
+      if (scen === "B") { c.fillStyle = "rgba(0,0,0,.55)"; c.beginPath(); c.moveTo(cx, cy - r); c.lineTo(w, cy - r * .7); c.lineTo(w, cy + r * .7); c.lineTo(cx, cy + r); c.fill(); }
+      planet(cx, cy, r, true);
+      const rx = r * 1.9, ry = scen === "A" ? r * .55 : r * .42;
+      c.strokeStyle = scen === "A" ? "rgba(115,210,255,.45)" : "rgba(244,239,230,.3)"; c.setLineDash([4, 6]); c.beginPath(); c.ellipse(cx, cy, scen === "A" ? r * .5 : rx, scen === "A" ? r * 1.9 : ry, 0, 0, 6.283); c.stroke(); c.setLineDash([]);
+      const a = T * .9; let x, y;
+      if (scen === "A") { x = cx + Math.cos(a) * r * .5; y = cy + Math.sin(a) * r * 1.9; }
+      else { x = cx + Math.cos(a) * rx; y = cy + Math.sin(a) * ry; }
+      const shadow = scen === "B" && x > cx && Math.abs(y - cy) < r * .85;
+      if (!(Math.sin(a) < 0 && Math.hypot((x - cx) / (scen === "A" ? 1 : 1), y - cy) < r && scen === "B")) sat(x, y, shadow ? "rgba(120,130,150,.9)" : "#73d2ff");
+      if (shadow) { c.fillStyle = "rgba(224,115,90,.9)"; c.fillText("IN ECLIPSE · BATTERY", x + 14, y - 10); }
+    } else if (scen === "C") {
+      planet(cx - r * .3, cy + r * .9, r * 1.3, false);
+      const x = w * .66, y = cy - r * .6; c.save(); c.translate(x, y); c.rotate(T * .7); sat(0, 0, "rgba(160,170,190,.9)"); c.restore();
+      const lvl = .5 + .5 * Math.sin(T * .5); const bx = w * .86, by = h * .22, bh = h * .5;
+      c.strokeStyle = ink; c.strokeRect(bx, by, 10, bh);
+      const g = c.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, "#e0735a"); g.addColorStop(1, "#73d2ff");
+      c.fillStyle = g; c.fillRect(bx + 2, by + bh * (1 - lvl * .85) - 2, 6, bh * lvl * .85); c.fillStyle = ink; c.fillText("CELL T", bx - 14, by - 8);
+    } else if (scen === "D") {
+      for (let i = 0; i < 60; i++) { c.fillStyle = "rgba(244,239,230,.5)"; c.fillRect((i * 97) % w, (i * 53) % (h * .55), 1.2, 1.2); }
+      c.fillStyle = "#1a1d26"; c.beginPath(); c.moveTo(0, h * .72);
+      for (let x = 0; x <= w; x += 20) c.lineTo(x, h * .72 + Math.sin(x * .03) * 6 + Math.sin(x * .011) * 10); c.lineTo(w, h); c.lineTo(0, h); c.fill();
+      const lx = w * .46, ly = h * .7; c.strokeStyle = ink; c.beginPath(); c.moveTo(lx - 16, ly); c.lineTo(lx - 8, ly - 16); c.lineTo(lx + 8, ly - 16); c.lineTo(lx + 16, ly); c.stroke();
+      c.fillStyle = "rgba(242,182,50,.9)"; c.fillRect(lx - 9, ly - 24, 18, 8);
+      c.fillStyle = "rgba(115,210,255,.85)"; c.beginPath(); c.arc(w * .78, h * .2, 14, 0, 6.283); c.fill(); c.fillStyle = "#04060b"; c.beginPath(); c.arc(w * .78 + 7, h * .2 - 3, 13, 0, 6.283); c.fill();
+    } else {
+      sun(w * .08, h * .5, 5);
+      [[.3, 3, "#9aa3b2"], [.48, 5, "#73d2ff"], [.7, 4, "#e0735a"], [.9, 9, "#d9c99a"]].forEach(([fx, s, col]) => { c.fillStyle = col; c.beginPath(); c.arc(w * fx, h * .5 + Math.sin(fx * 9) * 30, s, 0, 6.283); c.fill(); });
+      c.strokeStyle = "rgba(242,182,50,.5)"; c.setLineDash([3, 6]); c.beginPath(); c.moveTo(w * .1, h * .62); c.quadraticCurveTo(w * .5, h * .9, w * .92, h * .3); c.stroke(); c.setLineDash([]);
+      const u = (T * .08) % 1, px = (1 - u) * (1 - u) * w * .1 + 2 * (1 - u) * u * w * .5 + u * u * w * .92, py = (1 - u) * (1 - u) * h * .62 + 2 * (1 - u) * u * h * .9 + u * u * h * .3;
+      sat(px, py, "#f4efe6");
+    }
+    c.fillStyle = "rgba(244,239,230,.55)"; c.fillText(SC[scen], 16, h - 16);
+  });
+
+  function renderScenarios(A) {
+    const tabs = $("#scenTabs"); tabs.textContent = "";
+    A.scenarios.forEach((s, i) => {
+      const b = el("button", "tab"); b.type = "button"; b.id = "tab-" + s.id; b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", i === 0 ? "true" : "false"); b.append(el("b", null, s.id), document.createTextNode(s.name.replace(/\s*\(.*$/, "")));
+      b.addEventListener("click", () => pick(s.id)); tabs.append(b);
+    });
+    const pick = (id) => {
+      scen = id; const s = A.scenarios.find((x) => x.id === id);
+      tabs.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.id === "tab-" + id ? "true" : "false"));
+      $("#scenTag").textContent = "SCENARIO " + id;
+      const card = $("#scenCard"); card.textContent = "";
+      card.append(el("div", "eyebrow", "Scenario " + id), el("h3", null, s.name));
+      const dl = el("dl", "kv");
+      [["Battery job", s.role], ["Cold exposure", s.cold], ["ASSB verdict", s.verdict]].forEach(([k, v]) => { dl.append(el("dt", null, k), el("dd", null, v)); });
+      card.append(dl, el("p", "note", "출처: 기획 문서 임무 · 시스템 모델 §1 (상업 우주 데이터센터의 실제 배터리 사양은 공개되지 않아 미확인으로 둡니다)."));
+      scenStage.redraw();
+    };
+    pick(A.scenarios[0].id);
+  }
+
+  // ── radiator calculator (defaults come from atlas.radiator, which the builder re-derived) ──
+  function renderCalc(A) {
+    const r = A.radiator, ids = ["q", "eps", "qenv", "tlo", "thi", "rho"];
+    const set = (id, v) => { $("#" + id).value = v; };
+    set("q", r.Q_W / 1000); set("eps", r.epsilon); set("qenv", r.q_env_W_m2); set("tlo", r.T_C[0]); set("thi", r.T_C[1]); set("rho", 7.5);
+    const fmt = (x, d = 1) => Number.isFinite(x) ? x.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+    const area = (Q, e, qe, tc) => { const net = e * SIGMA * Math.pow(tc + 273.15, 4) - qe; return net > 0 ? Q / net : NaN; };
+    const upd = () => {
+      const Q = +$("#q").value * 1000, e = +$("#eps").value, qe = +$("#qenv").value, lo = +$("#tlo").value, hi = +$("#thi").value, rho = +$("#rho").value;
+      $("#qv").textContent = fmt(Q / 1000, 0) + " kW"; $("#epsv").textContent = e.toFixed(2); $("#qenvv").textContent = qe + " W/m²";
+      $("#tlov").textContent = lo + " °C"; $("#thiv").textContent = hi + " °C"; $("#rhov").textContent = rho.toFixed(1) + " kg/m²";
+      const aL = area(Q, e, qe, lo), aH = area(Q, e, qe, hi), d = aL - aH;
+      const put = (id, v, u) => { const b = $("#" + id); b.textContent = fmt(v); const s = el("small", null, u); b.append(s); };
+      put("aLo", aL, "m²"); put("aHi", aH, "m²"); put("dA", d, "m²"); put("dM", d * rho, "kg");
+      $("#dBar").style.width = Number.isFinite(d / aL) ? Math.max(0, Math.min(100, d / aL * 100)) + "%" : "0%";
+    };
+    ids.forEach((id) => $("#" + id).addEventListener("input", upd)); upd();
+    const ok = r.reproduced, b = el("span", "badge" + (ok ? "" : " bad"));
+    b.textContent = ok ? `기획 문서의 면적 넷을 이 식으로 다시 계산해 맞췄습니다 (최대 차 ${r.max_abs_diff_m2} m²)` : `기획 문서의 면적과 이 식의 결과가 다릅니다 (최대 차 ${r.max_abs_diff_m2} m²) — 기획 원문을 확인해야 합니다`;
+    $("#reproBadge").append(b);
+  }
+
+  // ── ③ hypotheses ↔ layers ──
+  const HL = { H1: ["anode", "sep"], H2: ["anode", "sep", "cath"], H3: ["cath", "sep"], H4: ["plate"], H5: ["sep"], H6: ["plate", "cc"] };
+  function renderHyps(A) {
+    const box = $("#hyps"); box.textContent = "";
+    const light = (id) => document.querySelectorAll(".layer, #legend li").forEach((L) => L.classList.toggle("lit", !!id && (HL[id] || []).includes(L.dataset.l)));
+    A.hypotheses.forEach((h, i) => {
+      const d = el("details", "hyp"); if (i === 0) d.open = true;
+      const s = el("summary"); s.append(el("b", null, h.id), el("span", null, h.claim)); d.append(s);
+      const body = el("div", "body");
+      const p1 = el("div"); p1.append(el("strong", null, "검증 · 대조군 "), document.createTextNode(h.metric));
+      const p2 = el("div"); p2.append(el("strong", null, "반증 · 방향 전환 "), document.createTextNode(h.falsify));
+      body.append(p1, p2); d.append(body);
+      d.addEventListener("toggle", () => { if (d.open) { box.querySelectorAll("details").forEach((o) => { if (o !== d) o.open = false; }); light(h.id); } });
+      box.append(d);
+    });
+    light(A.hypotheses[0].id);
+  }
+
+  // ── ④ station modules ──
+  function renderStation(A) {
+    const t = $("#truss"); t.textContent = "";
+    const port = { dft: "DFT", dem: "DEM", bms: "BMS", echem: "EChem", litreader: "LIT" };
+    A.branches.forEach((b) => {
+      const m = el("article", "mod"); m.append(el("div", "port", port[b.key] || b.key));
+      m.append(el("h3", null, b.label === "전기화학" ? "전기화학" : b.label.toUpperCase()));
+      if (b.note) m.append(el("p", null, b.note.replace(/^`?[^`·]*`?\s*·\s*/, "").replace(/`/g, "")));
+      m.append(el("p", null, b.role.replace(/\s*\([^)]*\)/g, "").split(". ")[0]));
+      const ch = el("div", "chips"); (b.role.match(/K\d(?:–K\d)?/g) || []).forEach((k) => ch.append(el("span", "chip g", k))); if (ch.childElementCount) m.append(ch);
+      m.append(el("div", "ref", b.branch + (b.sha ? " · " + b.sha : "")));
+      t.append(m);
+    });
+    const tb = $("#kTable tbody"); tb.textContent = "";
+    A.compute_gates.forEach((k) => { const tr = el("tr"); tr.append(el("td", "mono", k.id), el("td", null, k.target), el("td", null, k.check)); tb.append(tr); });
+  }
+
+  // ── ⑤ roadmap ──
+  function renderRoad(A) {
+    const r = $("#road"); r.textContent = "";
+    A.roadmap.slice(0, 4).forEach((p) => { const d = el("div", "ph"); d.append(el("h3", null, p.phase), el("p", null, p.text)); r.append(d); });
+    const g = $("#g0"); g.textContent = "";
+    A.g0.forEach((x) => { const d = el("div"); d.append(el("b", null, x.item), el("span", null, x.text)); g.append(d); });
+    const tb = $("#tierTable tbody"); tb.textContent = "";
+    A.tiers.forEach((x) => { const tr = el("tr"); tr.append(el("td", "mono", x.id), el("td", null, x.scale), el("td", null, x.gate)); tb.append(tr); });
+    $("#phasePill").textContent = (A.roadmap[0] && A.roadmap[0].phase.split(" (")[0].toUpperCase()) || "PHASE 0";
+  }
+
+  // ── ⑥ evidence + reading list ──
+  const ST = [["ALL", "전체"], ["VERIFIED", "확인"], ["PARTIALLY", "부분 확인"], ["CONTRADICTED", "반박"], ["HYPOTHESIS", "가설"], ["UNVERIFIED", "미확인"]];
+  const sKey = (s) => s.startsWith("PARTIALLY") ? "PARTIALLY" : s.split(" ")[0];
+  function renderEvidence(A) {
+    const f = $("#filters"), list = $("#claims"); f.textContent = "";
+    let cur = "ALL";
+    const draw = () => {
+      list.textContent = "";
+      A.claims.filter((c) => cur === "ALL" || sKey(c.status) === cur).forEach((c) => {
+        const row = el("div", "claim"); row.append(el("span", "id", c.id));
+        const t = el("div", "t"); t.append(el("div", null, c.topic));
+        if (/^https?:\/\//.test(c.url)) { const a = el("a", null, c.source); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+        else if (/^10\./.test(c.url)) { const a = el("a", null, c.source); a.href = "https://doi.org/" + c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
+        else t.append(el("div", "note", c.source));
+        row.append(t, el("span", "pill s-" + sKey(c.status), c.status)); list.append(row);
+      });
+    };
+    ST.forEach(([k, lab]) => {
+      const n = k === "ALL" ? A.claims.length : A.claims.filter((c) => sKey(c.status) === k).length;
+      const b = el("button", "flt"); b.type = "button"; b.setAttribute("aria-pressed", k === "ALL" ? "true" : "false");
+      b.append(document.createTextNode(lab), el("i", null, String(n)));
+      b.addEventListener("click", () => { cur = k; f.querySelectorAll(".flt").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw(); });
+      f.append(b);
+    });
+    draw();
+    const RC = [["in", "들어옴"], ["feed", "먹일 논문"], ["archive", "기획 묶음 자료"], ["doc", "받을 문서"]];
+    const rc = $("#rcounts"); rc.textContent = "";
+    RC.forEach(([k, lab]) => { const d = el("div", "rc"); d.append(el("b", null, String(A.reading.counts[k] || 0)), el("span", null, lab)); rc.append(d); });
+    const rl = $("#rlist"); rl.textContent = "";
+    const order = { in: 0, feed: 1, archive: 2, doc: 3, missing: 4 }, lab = { in: "들어옴", feed: "먹일 논문", archive: "기획 묶음", doc: "문서", missing: "정리본 없음" };
+    [...A.reading.items].sort((a, b) => order[a.status] - order[b.status]).forEach((it) => {
+      const d = el("div", "ritem");
+      const h = el("div", "h"); const href = it.doi ? "https://doi.org/" + it.doi : it.url;
+      if (href) { const a = el("a", null, it.title); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none"; h.append(a); } else h.append(document.createTextNode(it.title));
+      d.append(h, el("div", "m", [lab[it.status], it.venue, (it.claim || []).join(" ")].filter(Boolean).join(" · ")));
+      rl.append(d);
+    });
+  }
+
+  function renderMeta(A) {
+    document.querySelectorAll("#stats [data-k]").forEach((b) => { const k = b.dataset.k; const v = A.meta.counts[k]; if (v != null) b.textContent = v; });
+    const m = A.meta; $("#prov").textContent = `data ${m.generated} · repo ${m.repo_head || "—"} · planning pack sha256 ${m.pack.zip_sha256.slice(0, 12)}`;
+  }
+
+  // nav highlight
+  const secs = [...document.querySelectorAll("main section")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.querySelectorAll(".links a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+  secs.forEach((s) => io.observe(s));
+
+  fetch("data/atlas.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then((A) => { renderMeta(A); renderScenarios(A); renderCalc(A); renderHyps(A); renderStation(A); renderRoad(A); renderEvidence(A); })
+    .catch((e) => { const b = $("#err"); b.hidden = false; b.className = "wrap"; const m = el("div", "err");
+      m.textContent = "데이터 파일(data/atlas.json)을 못 읽었습니다 — " + e.message + ". 파일을 바로 열면 브라우저가 막습니다. 이 폴더에서 python3 serve.py 로 여세요."; b.append(m); });
+})();
+</script>

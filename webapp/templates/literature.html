@@ -70,6 +70,14 @@
     {{ m.label }}<span class="muted" style="margin-left:4px">{{ tcounts[k] }}</span>
   </button>
   {% endfor %}
+  {% if space and space.rows %}
+  {# 🚀 우주배터리 세 주제를 한꺼번에 — 소속은 litdb/_curation/space_reading_list.json 의 slug (2026-11-29) #}
+  <button class="tp-chip" data-tp="__space" onclick="setTP(this)"
+          title="우주배터리 세 주제 (space-*) 를 한꺼번에 — 소속은 우주 읽기 목록의 slug"
+          style="border:1px solid #4338ca55;background:#4338ca14;color:#4338ca;border-radius:99px;padding:3px 10px;font-size:.74rem;cursor:pointer">
+    🚀 우주 전체<span class="muted" style="margin-left:4px">{{ space.counts.in }}</span>
+  </button>
+  {% endif %}
   {# digest 본문에 `⛔ 인용 금지` 계열 문장이 있는 것만 거른다 (219편 중 {{ counts.ban }}편).
      ⚠ 원장이 아니라 **산문 스캔**이다 — 아래 주의문에 그대로 적어 둔다. #}
   <button class="tp-chip" data-tp="__ban" onclick="setTP(this)"
@@ -89,6 +97,56 @@
     ★ 즐겨찾기<span class="muted" style="margin-left:4px" id="favn">0</span>
   </button>
 </div>
+{% if space and (space.rows or space.error) %}
+{# 🚀 우주배터리 읽기 목록 (2026-11-29) — 상태는 손으로 적지 않는다: digest 파일이 있느냐로 data.space_collection 이 계산한다. #}
+<details id="spacefold" style="margin-top:8px;border:1px solid #4338ca33;border-radius:10px;padding:8px 12px;background:var(--bg)">
+  <summary style="cursor:pointer;font-size:.8rem;font-weight:600">🚀 우주배터리 읽기 목록 —
+    들어옴 <span data-space-count="in">{{ space.counts.in }}</span> ·
+    먹일 것 <span data-space-count="feed">{{ space.counts.feed }}</span> ·
+    기획 ZIP 정리 대기 <span data-space-count="archive">{{ space.counts.archive }}</span> ·
+    문서 <span data-space-count="doc">{{ space.counts.doc }}</span>
+    {% if space.counts.missing %}· <span style="color:#be123c">⚠ digest 없음 <span data-space-count="missing">{{ space.counts.missing }}</span></span>{% endif %}
+    {% if space.counts.mark_bad %}· <span style="color:#be123c">⚠ 표지 어긋남 {{ space.counts.mark_bad }}</span>{% endif %}
+  </summary>
+  {% if space.error %}<div style="color:#be123c;font-size:.76rem;margin-top:6px">⚠ 읽기 목록을 못 읽었다 — {{ space.error }} (<span class="mono">{{ space.path }}</span>)</div>{% endif %}
+  <div class="muted" style="font-size:.72rem;margin-top:6px;line-height:1.6">
+    한 곳 = <span class="mono">litdb/_curation/space_reading_list.json</span> · 상태는 digest 파일이 있느냐로 화면이 계산한다 ·
+    V 번호는 기획 주장 등록부의 번호이고 그 상태는 <b>기획이 매긴 것</b>이다 (우리 판정이 아니다) ·
+    허브 <span class="mono">kb/projects/space_battery_track_2026_11_29.md</span>
+  </div>
+  <div style="overflow-x:auto;margin-top:6px">
+  <table class="space-tbl" style="border-collapse:collapse;font-size:.74rem;width:100%;min-width:640px">
+    <thead><tr style="text-align:left;border-bottom:1px solid var(--line)">
+      <th style="padding:4px 6px">상태</th><th style="padding:4px 6px">제목</th><th style="padding:4px 6px">출처</th>
+      <th style="padding:4px 6px">주제</th><th style="padding:4px 6px">시나리오 · 가설 · 주장</th><th style="padding:4px 6px">주소</th></tr></thead>
+    <tbody>
+    {% for r in space.rows %}
+    <tr data-space-key="{{ r.key }}" data-space-status="{{ r.status }}" style="border-bottom:1px solid var(--line);vertical-align:top">
+      <td style="padding:4px 6px;white-space:nowrap">
+        {% if r.status == 'in' %}✅ 들어옴{% if r.mark_state == '어긋남' %}<div data-space-mark="어긋남" style="color:#be123c">⚠ 표지 어긋남</div>{% elif r.mark_state and r.mark_state != '일치' %}<div class="muted" data-space-mark="{{ r.mark_state }}" title="digest 머리의 [우주] 표지 · space 주석 상태">{{ r.mark_state }}</div>{% endif %}
+        {% elif r.status == 'missing' %}<span style="color:#be123c">⚠ digest 없음</span>
+        {% elif r.status == 'feed' %}📥 먹일 것
+        {% elif r.status == 'archive' %}🗂 기획 ZIP
+        {% else %}📄 문서{% endif %}
+      </td>
+      <td style="padding:4px 6px;min-width:0">
+        {% if r.status == 'in' %}<a href="/paper/{{ r.slug }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}
+        {% if r.why %}<div class="muted" style="margin-top:2px">{{ r.why }}</div>{% endif %}
+      </td>
+      <td style="padding:4px 6px"><i>{{ r.venue }}</i></td>
+      <td style="padding:4px 6px;white-space:nowrap">{{ tmeta[r.topic].label if r.topic in tmeta else r.topic }}</td>
+      <td class="mono" style="padding:4px 6px;white-space:nowrap">{{ r.scenario|join(',') or '—' }} · {{ r.hyp|join(',') or '—' }} · {{ r.claim|join(',') or '—' }}</td>
+      <td style="padding:4px 6px;white-space:nowrap">
+        {% if r.doi %}<a href="https://doi.org/{{ r.doi }}" target="_blank" rel="noopener">doi</a>{% endif %}
+        {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">주소</a>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</details>
+{% endif %}
 {% if tprimer %}
 <details style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)">
   <summary style="cursor:pointer;font-size:.8rem;font-weight:600">📘 {{ tprimer.title }}</summary>
@@ -382,6 +440,7 @@ function apply(){
              : curTP==='__fav'  ? favSet().has(c.dataset.id||'')
              : curTP==='__ban'  ? !!c.dataset.ban          // digest 본문 인용 제한 문구
              : curTP==='__skel' ? !!c.dataset.skel         // 뼈대(문서 대기)
+             : curTP==='__space' ? (c.dataset.tp||'').split(',').some(function(t){return t.indexOf('space-')===0;})  // 🚀 우주 세 주제
              : (c.dataset.tp||'').split(',').indexOf(curTP)>=0;
     var show = okT && okP && okQ && okTP; c.style.display=show?'':'none'; if(show)n++;
     if(show && c.dataset.skel) nskel++;

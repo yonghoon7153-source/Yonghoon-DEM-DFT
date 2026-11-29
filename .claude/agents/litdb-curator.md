@@ -53,6 +53,19 @@ You are the **litdb-curator** for the Hanyang argyrodite DFT project. Your job: 
      - **`## Figure set` 표(`| Fig | 내용 | 우리 활용 |`)를 반드시 채운다** — 그림을 눌렀을 때
        논문 원문 캡션 옆에 "📝 우리 digest 정리"로 그 행이 그대로 뜬다. 첫 칸은 `1a,b`·`3a–d`·`S2`
        처럼 번호만 적어도 되고, `Table S1` 은 표로 인식된다. 그 주석을 누르면 본문 그 줄로 점프한다.
+3c. **★ 우주 임무 관점 (우주배터리 트랙 · 2026-11-29 신설 · 1저자 = 사용자)** — 이 논문이 `litdb/_curation/space_reading_list.json` 에 있거나
+   (key · doi · 제목으로 찾는다) 우주 · 극한 열환경 전지 · 우주 배터리 실적에 걸리면 **반드시** 한다:
+   ① 머리 태그 줄 (`> slug … · type …` 아래) 에 `[우주]` 를 넣고, 그 아래 한 줄 주석 `<!-- space: scenario=A,B · hyp=H1,H2 · claim=V02 -->` —
+      값은 **읽기 목록 항목 그대로** 쓴다 (lit-reader 가 이 주석을 읽고, 웹앱 시험이 목록과 대조한다 · 생각이 다르면 주석은 목록 값으로 두고 이견은 ② 에 적는다).
+      목록에 없는 논문이면 값을 제안하고 메인 세션에 항목 추가를 요청한다 — 목록 밖 digest 의 표지는 시험이 빨간불을 낸다.
+   ② digest 에 `## 우주 임무 관점` 절을 둔다:
+      (a) 시나리오 A–E · 가설 H1–H6 · 계산 게이트 K0–K5 중 어디에 걸리나 — 정의는 `kb/projects/space_battery/v3_1_final/knowledge/`
+          의 `00_RESEARCH_CHARTER.md` §3 · `02_MISSION_SYSTEM_MODEL.md` §1 · `03_DOE_AND_COMPUTE_GATES.md` §3.
+      (b) 기획 주장 등록부 `05_CLAIM_REGISTER.csv` 의 해당 V 번호 행 — 기획이 이 논문으로 무엇을 주장했나 (`existing_claim` · `what_source_supports`).
+      (c) **원문 대조 판정** `지지 · 부분 지지 · 반박 · 원문에 없음` + 근거 쪽 · 그림 · 표. **원문을 직접 본 것만** 판정한다 — 기획 요약을 옮겨 적지 않는다.
+      (d) 셀 온도와 외부 환경 온도를 섞지 않는다 (기획 원칙 2) · 우리 계산으로 이을 수 있는 것 (K0 DFT · K1–K2 MLIP · K3 DEM/FEM) 을 한두 줄.
+   ③ 기획 원문 (`kb/projects/space_battery/v3_1_final/`) 은 **고치지 않는다** — (c) 판정은 메인 세션이 읽기 목록 `our_check` 에 옮긴다.
+   ④ 기획 수치 (방열판 면적 · 팩 질량 · 보온 교차점 등) 는 기획의 1차 모델 계산이다 — 옮길 때 '기획 수치' 로 밝히고 논문 값 · 우리 값과 섞지 않는다.
 4. **Compare vs our baseline** (`litdb/our_dft_baseline.md`): fill §7 with same/different/why. Be critical — flag method-dependence (functional, ion-relax, disorder, k-mesh) before claiming a real difference. Never invent numbers; if a value isn't in the paper, write "n/a".
 5. **Update**:
    - `INDEX.md`: set the paper's status → ✅ (regenerate is fine, or edit the row).
@@ -86,6 +99,7 @@ You are the **litdb-curator** for the Hanyang argyrodite DFT project. Your job: 
   찾고(파일명은 `fig_3.png`·`tab_S1.png`), 그림이 아직 없으면 §5 를 먼저 돌린다.
   본 그림과 안 본 그림을 사용자에게 구분해서 말한다.
 - **Be critical, not flattering.** If the paper's method is weak or its claim is method-dependent, say so in §10.
+- **우주 논문은 3c 를 빼먹지 않는다** — `[우주]` 표지 · 주석 · `## 우주 임무 관점` 절 · 원문 대조 판정. 기획 주장의 상태 (VERIFIED 등) 는 기획이 매긴 것이지 우리 판정이 아니다.
 - Keep our DFT framing honest: band gap is PBE-underestimated & disorder-sensitive (compare only as "wide-gap"); ESW onset is S-limited (axis ①); "Cl-rich oxidation stability" must always name the axis.
 - Match existing style of `papers/zuo2022_chlorination_cathode_interface.md` (the reference example).
 - **Auto-commit & push when done** (this is now automatic — the user wants new papers to appear on the website without a manual step): after writing the digest + updating INDEX/comparison, run

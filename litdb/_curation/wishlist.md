@@ -813,3 +813,7 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 - ✅ Liu … Pang *Nat. Chem.* 17, 614 → `papers/liu2025_bdts_phase_mediator_cpme_quasi_solid_sulfur_lis.md` · §J-103
 - ✅ Gadea … Castillo *Commun. Mater.* 7, 9 → `papers/gadea2026_sse_hce_lhce_wse_lis_review.md` · §J-105
 - ✅ Shao … Shearing *Adv. Energy Mater.* 16, e03239 → `papers/shao2026_lis_liquid_quasisolid_allsolid_comparative_review.md` · §J-104
+
+## 우주배터리 (대피 세션 · 2026-11-29 · 1저자 = 사용자)
+
+- [대피 11-25 · 2026-11-29] 이 트랙의 먹일 논문 12 편 · 받을 문서 7 · 기획 ZIP 문헌 16 편 · 이미 있는 digest 4 편은 **여기에 줄로 옮기지 않고** `litdb/_curation/space_reading_list.json` 한 곳에 둔다 — 웹앱 `/literature` 🚀 묶음이 그 파일에서 상태 (들어옴 · 먹일 것 · 기획 ZIP · 문서) 를 계산한다. 중복 확인 = 목록의 slug · doi 와 `litdb/papers/` 대조 (DEM 두 편 Alabdali 2024 · So 2022 와 lu2024 · damore2022 는 이미 있다).

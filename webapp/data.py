@@ -3947,12 +3947,116 @@ def topic_primer() -> dict:
 
 
 def paper_topics(pid: str) -> dict:
-    """→ {topics: [...], gloss: str|None, caution: str|None}"""
+    """→ {topics: [...], gloss: str|None, caution: str|None}
+
+    space-* 주제는 topics.json 이 아니라 **우주 읽기 목록의 slug** 에서 온다 (두 곳에 적지 않는다 · 2026-11-29).
+    ⚠ 캐시의 목록을 그대로 돌려주면 아래 덧붙임이 캐시를 바꾼다 — 그래서 복사본을 만든다.
+    """
     e = litdb_topics().get(pid)
     if not isinstance(e, dict):
-        return {"topics": [], "gloss": None, "caution": None}
-    return {"topics": e.get("topics", []), "gloss": e.get("gloss"),
-            "caution": e.get("caution")}
+        out = {"topics": [], "gloss": None, "caution": None}
+    else:
+        out = {"topics": list(e.get("topics", [])), "gloss": e.get("gloss"),
+               "caution": e.get("caution")}
+    for tp in _space_load()["by_slug"].get(pid, []):
+        if tp not in out["topics"]:
+            out["topics"].append(tp)
+    return out
+
+
+# ═══ 우주배터리 읽기 목록 (2026-11-29 · 사용자 "R은 권고대로 해줘") ══════════════════
+#  한 곳 = litdb/_curation/space_reading_list.json. /literature 의 🚀 묶음 · space-* 칩이 여기서 읽는다.
+#  상태는 손으로 적지 않는다 — slug 의 digest 파일이 있느냐로 여기서 계산한다.
+#  ⛔ 이 함수들이 못 하는 것
+#   · 논문 내용의 참 · 거짓을 판정하지 않는다. 기획 주장 (V01–V30) 의 상태도 우리 판정으로 바꾸지 않는다
+#     (화면은 V 번호만 보이고, 우리 확인은 항목의 our_check 에만 있다).
+#   · digest 머리 표지 ([우주] · <!-- space: … -->) 가 없으면 '표지 대기' 로 보일 뿐 고치지 않는다.
+#   · 목록 밖 digest 에 space 주석이 있는지는 매 요청마다 훑지 않는다 (686 장) — 그 그물은 시험이다
+#     (webapp/tests/test_space_literature.py).
+SPACE_LIST = LITDB / "_curation" / "space_reading_list.json"
+SPACE_TOPICS = ("space-mission", "space-thermal", "space-heritage")
+_SPACE_CACHE = {}
+_SPACE_MARK = re.compile(r"<!--\s*space:\s*(.*?)-->", re.S)
+
+
+def _space_load(path=None) -> dict:
+    """→ {items, by_slug, error, path}. 파일이 없으면 error='없음', 못 읽으면 '못 읽음 — …' (없음 ≠ 못 읽음)."""
+    f = Path(path) if path else SPACE_LIST
+    try:
+        key = (str(f), f.stat().st_mtime_ns)
+    except OSError:
+        return {"items": [], "by_slug": {}, "error": "없음", "path": str(f)}
+    if _SPACE_CACHE.get("key") != key:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            items = d.get("items")
+            if not isinstance(items, list):
+                raise ValueError("items 가 목록이 아니다")
+            by = {}
+            for it in items:
+                s, tp = it.get("slug"), it.get("topic")
+                if s and tp in SPACE_TOPICS and tp not in by.setdefault(s, []):
+                    by[s].append(tp)
+            val = {"items": items, "by_slug": by, "error": None, "path": str(f)}
+        except Exception as e:  # noqa: BLE001 — 화면에 이유를 그대로 싣는다
+            val = {"items": [], "by_slug": {}, "error": f"못 읽음 — {type(e).__name__}: {e}", "path": str(f)}
+        _SPACE_CACHE.clear()
+        _SPACE_CACHE.update(key=key, val=val)
+    return _SPACE_CACHE["val"]
+
+
+def space_digest_mark(slug: str, papers_dir=None):
+    """digest 의 [우주] 태그와 <!-- space: k=v,v · … --> 주석 → {tag, comment, fields} · 둘 다 없으면 None."""
+    f = (Path(papers_dir) if papers_dir else LITDB / "papers") / f"{slug}.md"
+    try:
+        t = f.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    m = _SPACE_MARK.search(t)
+    tag = "[우주]" in t[:6000]
+    if not m and not tag:
+        return None
+    fields = {}
+    if m:
+        for part in re.split(r"\s*·\s*", m.group(1).strip()):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                fields[k.strip()] = sorted(x.strip() for x in v.split(",") if x.strip() and x.strip() not in ("-", "—"))
+    return {"tag": tag, "comment": bool(m), "fields": fields}
+
+
+def space_mark_state(item: dict, mark) -> str:
+    """읽기 목록 항목과 digest 표지를 대조한다 → 표지 대기 · 주석 없음 · 일치 · 어긋남."""
+    if not mark:
+        return "표지 대기"
+    if not mark["comment"]:
+        return "주석 없음"
+    f = mark["fields"]
+    same = all(sorted(item.get(k) or []) == f.get(k, []) for k in ("scenario", "hyp", "claim"))
+    return "일치" if same else "어긋남"
+
+
+def space_collection(papers_dir=None, path=None) -> dict:
+    """/literature 🚀 묶음 → {rows, counts, error, path}. status: in · missing · feed · archive · doc."""
+    L = _space_load(path)
+    pdir = Path(papers_dir) if papers_dir else LITDB / "papers"
+    rows, counts = [], {"in": 0, "missing": 0, "feed": 0, "archive": 0, "doc": 0, "mark_bad": 0}
+    for it in L["items"]:
+        slug = it.get("slug")
+        if slug and (pdir / f"{slug}.md").exists():
+            st = "in"
+        elif slug:
+            st = "missing"          # slug 를 적었는데 digest 가 없다 — 시험이 빨간불을 낸다
+        else:
+            st = {"archive": "archive", "doc_url": "doc"}.get(it.get("source"), "feed")
+        mk = space_mark_state(it, space_digest_mark(slug, pdir)) if st == "in" else None
+        if mk == "어긋남":
+            counts["mark_bad"] += 1
+        counts[st] += 1
+        rows.append(dict(it, status=st, mark_state=mk))
+    order = {"missing": 0, "in": 1, "feed": 2, "archive": 3, "doc": 4}
+    rows.sort(key=lambda r: order.get(r["status"], 9))
+    return {"rows": rows, "counts": counts, "error": L["error"], "path": L["path"]}
 
 
 _EM_STRONG = re.compile(r"\*\*(.+?)\*\*", re.S)

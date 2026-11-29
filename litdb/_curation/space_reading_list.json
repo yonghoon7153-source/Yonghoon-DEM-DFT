@@ -1,0 +1,959 @@
+{
+ "_readme": [
+  "우주배터리 트랙 읽기 목록 — 한 곳 (2026-11-29 개설 · 허브 kb/projects/space_battery_track_2026_11_29.md).",
+  "웹앱 /literature 의 🚀 우주 묶음과 space-* 주제 칩이 여기서 읽는다. litdb/topics.json 에는 space-* 의 이름 · 색 · 설명만 있고 논문 소속은 여기 slug 가 정한다 (두 곳에 적지 않는다).",
+  "상태는 손으로 적지 않는다 — slug 의 digest (litdb/papers/<slug>.md) 가 있으면 '들어옴', 없으면 source 에 따라 먹일 것 · 기획 ZIP 정리 대기 · 문서 받기 대기 (화면이 계산).",
+  "새 digest 는 머리 태그 줄에 [우주] + 본문 한 줄 <!-- space: scenario=… · hyp=… · claim=… --> 를 단다 — 값은 이 목록 항목과 같아야 한다 (웹앱 시험이 대조).",
+  "claim 은 기획 주장 등록부 (kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv) 의 V 번호다. 등록부 상태는 기획이 매긴 것 — 우리 확인은 our_check 에만 (원문 digest 를 대조한 뒤).",
+  "topic · scenario · hyp 는 Claude 가 기획 원문 (05 등록부 · 02 시나리오 표) 을 보고 단 1차 배정이다 (2026-11-29) — 사용자가 바꾸면 여기만 고친다.",
+  "append 전용 — 항목을 지우지 않는다. 빠진 것은 note 로 적는다."
+ ],
+ "claim_register": "kb/projects/space_battery/v3_1_final/knowledge/05_CLAIM_REGISTER.csv",
+ "topics": [
+  "space-mission",
+  "space-thermal",
+  "space-heritage"
+ ],
+ "items": [
+  {
+   "key": "miyazawa2025_iss_assb_demo",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station",
+   "title_known": true,
+   "venue": "Aerospace, 12, 514 (2025)",
+   "doi": "10.3390/aerospace12060514",
+   "url": "https://www.mdpi.com/2226-4310/12/6/514",
+   "slug": null,
+   "files": [],
+   "topic": "space-heritage",
+   "scenario": [
+    "B",
+    "C"
+   ],
+   "hyp": [
+    "H1",
+    "H3"
+   ],
+   "claim": [
+    "V01",
+    "V02"
+   ],
+   "why": "JAXA 의 ISS 전고체전지 실증 — 권장 충방전 온도창 · 저온 보관 · 고온 진공 사이클 · 감마선 (기획은 V02 를 원문 대조로 확인 · V01 의 −50 °C 는 오인용으로 고침)",
+   "our_check": {},
+   "note": "오픈 액세스"
+  },
+  {
+   "key": "spencerjolly2021_li_anode_voiding_temperature",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Temperature Dependence of Lithium Anode Voiding in Argyrodite Solid-State Batteries",
+   "title_known": true,
+   "venue": "ACS Appl. Mater. Interfaces, 13 (2021)",
+   "doi": "10.1021/acsami.1c06706",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "C"
+   ],
+   "hyp": [
+    "H1",
+    "H4"
+   ],
+   "claim": [
+    "V10"
+   ],
+   "why": "저온에서 Li 금속 | 아지로다이트 계면의 voiding — 저온 노출 뒤 회복 (H1) 의 음극 쪽 기전",
+   "our_check": {}
+  },
+  {
+   "key": "kim2026_agc_anodeless_lowtemp_pouch",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Low-temperature operation of Ag–C based anodeless all-solid-state pouch cells",
+   "title_known": true,
+   "venue": "Nat. Commun. (2026)",
+   "doi": "10.1038/s41467-026-79291-1",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "C"
+   ],
+   "hyp": [
+    "H1",
+    "H5"
+   ],
+   "claim": [
+    "V13"
+   ],
+   "why": "Ag–C 무음극 파우치 셀의 저온 구동 — 기획 v3.1 이 초기 활성화 조건을 고쳐 읽고 음극 후보로 유지",
+   "our_check": {}
+  },
+  {
+   "key": "pei2025_assb_abnormal_thermal_crack_dendrite",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "All-solid-state battery safety in abnormal thermal situations: Crack propagation and lithium dendrite growth",
+   "title_known": true,
+   "venue": "Nano Res. Energy, 4 (2025)",
+   "doi": "10.26599/NRE.2025.9120155",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "B",
+    "C"
+   ],
+   "hyp": [
+    "H3",
+    "H4"
+   ],
+   "claim": [
+    "V16"
+   ],
+   "why": "비정상 열 상황의 균열 전파 · 덴드라이트 — 비등온 FEM/DEM (K3) 선행",
+   "our_check": {}
+  },
+  {
+   "key": "peng2023_ebeam_charging_li_growth",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Unraveling Li growth kinetics in solid electrolytes due to electron beam charging",
+   "title_known": true,
+   "venue": "Sci. Adv., 9 (2023)",
+   "doi": "10.1126/sciadv.abq3285",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-mission",
+   "scenario": [],
+   "hyp": [],
+   "claim": [
+    "V17"
+   ],
+   "why": "전자빔 대전이 고체전해질 안 Li 성장을 일으킨다 — 방사선 조사 연구로 읽으면 안 된다 (기획 V17 이 고침) · 방사선은 장기 K5",
+   "our_check": {}
+  },
+  {
+   "key": "zhang2023_cryotem_tm_interdiffusion_se_poisoning",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Transition-metal interdiffusion and solid electrolyte poisoning in all-solid-state batteries revealed by cryo-TEM",
+   "title_known": true,
+   "venue": "Chem. Commun. (2023)",
+   "doi": "10.1039/D3CC00516J",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [],
+   "hyp": [
+    "H3"
+   ],
+   "claim": [
+    "V17"
+   ],
+   "why": "cryo-TEM 으로 본 전이금속 상호확산 · 고체전해질 오염 — 고온 계면 화학 열화 (H3) 관찰법 · 기획 V17 에서 방사선 연구로 묶였던 것",
+   "our_check": {}
+  },
+  {
+   "key": "aktekin2024_operando_xps_lpscl_decomposition",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries",
+   "title_known": true,
+   "venue": "ACS Energy Lett., 9, 3492 (2024)",
+   "doi": "10.1021/acsenergylett.4c01072",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [],
+   "hyp": [
+    "H3"
+   ],
+   "claim": [
+    "V17"
+   ],
+   "why": "LPSCl 전기화학 분해의 operando XPS — 계면 분해 생성물 (H3) · 우리 CEI · 산화환원 계산과 같은 축",
+   "our_check": {}
+  },
+  {
+   "key": "lu2024_ligand_channel_ultrafast_li_conduction",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Ligand-channel-enabled ultrafast Li-ion conduction",
+   "title_known": true,
+   "venue": "Nature (2024)",
+   "doi": "10.1038/s41586-024-07045-4",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "E"
+   ],
+   "hyp": [],
+   "claim": [
+    "V27"
+   ],
+   "why": "극저온 액체 전해질 경쟁 기준 — 전고체가 반드시 낫다고 전제하지 않는다 (기획 원칙 6)",
+   "our_check": {}
+  },
+  {
+   "key": "rustomji2017_liquefied_gas_electrolytes",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Liquefied gas electrolytes for electrochemical energy storage devices",
+   "title_known": true,
+   "venue": "Science (2017)",
+   "doi": "10.1126/science.aal4263",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "E"
+   ],
+   "hyp": [],
+   "claim": [
+    "V27"
+   ],
+   "why": "액화가스 전해질 — 극저온 경쟁 기준 (기획 원칙 6)",
+   "our_check": {}
+  },
+  {
+   "key": "qin2025_self_pressure_sic_anode",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Self-Pressure Silicon–Carbon Anodes for Low-External-Pressure Solid-State Li-Ion Batteries",
+   "title_known": true,
+   "venue": "ACS Nano, 19, 17760 (2025)",
+   "doi": "10.1021/acsnano.5c03017",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H4",
+    "H5"
+   ],
+   "claim": [
+    "V26"
+   ],
+   "why": "저외압 Si–C 음극 — 적층압 경계 (H4) · 가압 구조 질량 (H6 손익 입력)",
+   "our_check": {}
+  },
+  {
+   "key": "yan2026_lif_libo2_si_anode_no_external_pressure",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "LiF/LiBO2-Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure",
+   "title_known": true,
+   "venue": "Nano Lett., 26, 458 (2026)",
+   "doi": "10.1021/acs.nanolett.5c05415",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H4",
+    "H5"
+   ],
+   "claim": [
+    "V26"
+   ],
+   "why": "외압 없이 도는 황화물 Si 음극 — LiBO₂ 계면 (우리 B₂O₃ 트랙과 화학이 닿는다)",
+   "our_check": {}
+  },
+  {
+   "key": "kim2025_si_sulfide_ssb_energy_density",
+   "kind": "paper",
+   "source": "user_feed",
+   "title": "Pushing the Limits: Maximizing Energy Density in Silicon Sulfide Solid-State Batteries",
+   "title_known": true,
+   "venue": "Adv. Mater. (2025)",
+   "doi": "10.1002/adma.202502300",
+   "url": null,
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H5"
+   ],
+   "claim": [
+    "V26"
+   ],
+   "why": "Si 황화물 전고체의 에너지 밀도 한계 — 팩 질량 (H6) 쪽 입력",
+   "our_check": {}
+  },
+  {
+   "key": "lu2024_lowtemp_assb_li2zro3_interface",
+   "kind": "paper",
+   "source": "in_litdb",
+   "title": "Superior Low-Temperature All-Solid-State Battery Enabled by High-Ionic-Conductivity and Low-Energy-Barrier Interface",
+   "title_known": true,
+   "venue": "ACS Nano, 18, 7334 (2024)",
+   "doi": "10.1021/acsnano.3c07023",
+   "url": null,
+   "slug": "lu2024_lowtemp_assb_li2zro3_interface",
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "C"
+   ],
+   "hyp": [
+    "H1",
+    "H3"
+   ],
+   "claim": [
+    "V12"
+   ],
+   "why": "저온 양극 계면 동역학 — 코팅별 계면 활성화에너지 (LZO · Li₃InCl₆)",
+   "our_check": {}
+  },
+  {
+   "key": "damore2022_lpscl_symmetry_breaking",
+   "kind": "paper",
+   "source": "in_litdb",
+   "title": "From symmetry breaking in the bulk to phase transitions at the surface: a quantum-mechanical exploration of Li6PS5Cl argyrodite",
+   "title_known": true,
+   "venue": "Phys. Chem. Chem. Phys., 24, 22978 (2022)",
+   "doi": "10.1039/d2cp03599e",
+   "url": null,
+   "slug": "damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0",
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [
+    "H4"
+   ],
+   "claim": [
+    "V14"
+   ],
+   "why": "LPSCl PBE0 · QHA 열팽창 — 열사이클 CTE 불일치 (H4) 의 고체전해질 쪽 값",
+   "our_check": {}
+  },
+  {
+   "key": "alabdali2024_dem_electrode_cycling_stress",
+   "kind": "paper",
+   "source": "in_litdb",
+   "title": "Understanding mechanical stresses upon solid-state battery electrode cycling using discrete element method",
+   "title_known": true,
+   "venue": "Energy Storage Mater., 70, 103527 (2024)",
+   "doi": "10.1016/j.ensm.2024.103527",
+   "url": null,
+   "slug": "dem_mechanical_stresses_ssb_electrode_cycling",
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [
+    "H4"
+   ],
+   "claim": [
+    "V16"
+   ],
+   "why": "DEM 으로 본 전극 사이클 응력 — K3 DEM/FEM 의 출발점",
+   "our_check": {}
+  },
+  {
+   "key": "so2022_dem_compaction_coated_particles",
+   "kind": "paper",
+   "source": "in_litdb",
+   "title": "Simulation of the compaction of an all-solid-state battery cathode with coated particles using the discrete element method",
+   "title_known": true,
+   "venue": "J. Power Sources, 530, 231279 (2022)",
+   "doi": "10.1016/j.jpowsour.2022.231279",
+   "url": null,
+   "slug": "so2022_dem_compaction_coated_particles_assb",
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [],
+   "hyp": [
+    "H4"
+   ],
+   "claim": [
+    "V16"
+   ],
+   "why": "코팅 입자 양극 압축 DEM — K3 접촉 · 압축 보정의 기준",
+   "our_check": {}
+  },
+  {
+   "key": "nasa_spears_2026",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "NASA develops batteries to power humanity's return to Moon (SPEARS · NASA Langley)",
+   "title_known": true,
+   "venue": "NASA Langley (2026)",
+   "doi": null,
+   "url": "https://www.nasa.gov/centers-and-facilities/langley/nasa-develops-batteries-to-power-humanitys-return-to-moon/",
+   "slug": null,
+   "files": [],
+   "topic": "space-heritage",
+   "scenario": [
+    "D"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V04"
+   ],
+   "why": "달 표면 배터리 SPEARS — 무동결 동면 · 월야 생존",
+   "our_check": {},
+   "note": "제목은 주소에서 읽음"
+  },
+  {
+   "key": "nasa_sabers_patents",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "NASA SABERS 특허 — LEW-TOPS-187 · LEW-TOPS-167 (NASA Technology Transfer)",
+   "title_known": true,
+   "venue": "NASA T2",
+   "doi": null,
+   "url": "https://technology.nasa.gov/patent/LEW-TOPS-187",
+   "slug": null,
+   "files": [],
+   "topic": "space-heritage",
+   "scenario": [
+    "A",
+    "D"
+   ],
+   "hyp": [],
+   "claim": [
+    "V05"
+   ],
+   "why": "NASA 고체 배터리 SABERS 특허 — 실적 · IP",
+   "our_check": {},
+   "note": "둘째 주소 https://technology.nasa.gov/patent/LEW-TOPS-167"
+  },
+  {
+   "key": "ascend_horizon",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "ASCEND 타당성 조사 (유럽 우주 데이터센터)",
+   "title_known": true,
+   "venue": "ASCEND (EU)",
+   "doi": null,
+   "url": "https://ascend-horizon.eu/",
+   "slug": null,
+   "files": [],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V07"
+   ],
+   "why": "유럽 우주 데이터센터 타당성 조사 — 임무 요구 · 시스템 손익",
+   "our_check": {}
+  },
+  {
+   "key": "nasa_jsc20793_revD",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "JSC-20793 Rev D — Crewed Space Vehicle Battery Safety Requirements",
+   "title_known": true,
+   "venue": "NASA JSC",
+   "doi": null,
+   "url": "https://standards.nasa.gov/standard/JSC/JSC-20793_D",
+   "slug": null,
+   "files": [],
+   "topic": "space-heritage",
+   "scenario": [],
+   "hyp": [],
+   "claim": [
+    "V18"
+   ],
+   "why": "유인 우주선 배터리 안전 요구 — 인증 쪽 기준",
+   "our_check": {}
+  },
+  {
+   "key": "esa_ecss_battery_standard",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "ESA ECSS 배터리 표준 (번호 미정)",
+   "title_known": false,
+   "venue": "ECSS",
+   "doi": null,
+   "url": "https://ecss.nl/",
+   "slug": null,
+   "files": [],
+   "topic": "space-heritage",
+   "scenario": [],
+   "hyp": [],
+   "claim": [
+    "V18"
+   ],
+   "why": "기획에 표준 번호가 없다 (포털만) — 어느 표준을 볼지 정해야 한다",
+   "our_check": {},
+   "note": "번호 미정 · 사용자 결정"
+  },
+  {
+   "key": "jeio_tc3_me_065",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "JEIO TECH TC3-ME-065 온도 챔버 공식 사양",
+   "title_known": true,
+   "venue": "JEIO TECH",
+   "doi": null,
+   "url": "https://www.jeiotech.com/eng/product/product.php?catcode=102500&prdcode=1903020006&ptype=view",
+   "slug": null,
+   "files": [],
+   "topic": "space-thermal",
+   "scenario": [],
+   "hyp": [],
+   "claim": [
+    "V22"
+   ],
+   "why": "G0 장비 게이트 — 5 °C 미만 연속 운전 제한 (기획 원문 인용)",
+   "our_check": {}
+  },
+  {
+   "key": "ttu_ices_lunar_night",
+   "kind": "doc",
+   "source": "doc_url",
+   "title": "Texas Tech ICES 달 월야 전력 · 열 연구",
+   "title_known": false,
+   "venue": "ICES (Texas Tech repository)",
+   "doi": null,
+   "url": "https://ttu-ir.tdl.org/bitstreams/37196b40-8a96-4ad8-8b8b-b8efe8e97341/download",
+   "slug": null,
+   "files": [],
+   "topic": "space-mission",
+   "scenario": [
+    "D"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V28"
+   ],
+   "why": "월야의 재생연료전지 교차점 · 히터 질량 — 시나리오 D 의 시스템 입력",
+   "our_check": {}
+  },
+  {
+   "key": "arcas2025_suncatcher",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Towards a future space-based, highly scalable AI infrastructure system design",
+   "title_known": true,
+   "venue": "arXiv:2511.19468 (2025) · Joule (2026)",
+   "doi": "10.1016/j.joule.2026.102678",
+   "url": "https://arxiv.org/abs/2511.19468",
+   "slug": null,
+   "files": [
+    "arxiv_2511.19468_suncatcher.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V06"
+   ],
+   "why": "Google Project Suncatcher — LEO AI 인프라 시스템 설계",
+   "our_check": {}
+  },
+  {
+   "key": "bargatin2025_tether_2512_09044",
+   "kind": "paper",
+   "source": "archive",
+   "title": "arXiv:2512.09044 (Bargatin · tether)",
+   "title_known": false,
+   "venue": "arXiv:2512.09044",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2512.09044",
+   "slug": null,
+   "files": [
+    "arxiv_2512.09044_bargatin_tether.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A"
+   ],
+   "hyp": [],
+   "claim": [],
+   "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "thummala2025_when_compute_2512_17054",
+   "kind": "paper",
+   "source": "archive",
+   "title": "arXiv:2512.17054 (Thummala · when compute …)",
+   "title_known": false,
+   "venue": "arXiv:2512.17054",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2512.17054",
+   "slug": null,
+   "files": [
+    "arxiv_2512.17054_thummala_when_compute.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [],
+   "claim": [],
+   "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "turyshev2026a_space_ai_dc_physics",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Space-based AI data centers: thermal, power, and orbital physics",
+   "title_known": true,
+   "venue": "arXiv:2604.27197 (2026)",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2604.27197",
+   "slug": null,
+   "files": [
+    "arxiv_2604.27197_turyshev.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [],
+   "why": "우주 AI 데이터센터의 열 · 전력 · 궤도 물리",
+   "our_check": {}
+  },
+  {
+   "key": "chen2026_proximity_thermal_paradox",
+   "kind": "paper",
+   "source": "archive",
+   "title": "The Proximity-Thermal Paradox in Orbital AI Constellations",
+   "title_known": true,
+   "venue": "arXiv:2606.26150 (2026)",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2606.26150",
+   "slug": null,
+   "files": [
+    "arxiv_2606.26150_hot_ai_cold_space.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V29"
+   ],
+   "why": "궤도 AI 군집의 근접 · 열 역설 (기획 V29 는 이 논문의 실제 주제를 원문으로 확인)",
+   "our_check": {}
+  },
+  {
+   "key": "vanberkel2026_interconnect_bottlenecks",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Interconnect bottlenecks for orbital LLM training vs inference",
+   "title_known": true,
+   "venue": "arXiv:2607.14172 (2026)",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2607.14172",
+   "slug": null,
+   "files": [
+    "arxiv_2607.14172_cost_network_limits.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [],
+   "claim": [],
+   "why": "궤도 LLM 학습 대 추론의 연결망 병목 — 임무 요구 쪽",
+   "our_check": {}
+  },
+  {
+   "key": "turyshev2026b_orbital_ai_dc_eclipse_battery",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Orbital AI data centers: comprehensive architecture, eclipse battery mass, and nuclear/solar trade-offs",
+   "title_known": true,
+   "venue": "arXiv:2608.27499 (2026)",
+   "doi": null,
+   "url": "https://arxiv.org/abs/2608.27499",
+   "slug": null,
+   "files": [
+    "arxiv_2608.27499_turyshev_ops.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [
+    "H6"
+   ],
+   "claim": [
+    "V08"
+   ],
+   "why": "일식 배터리 질량 모델 — 기획 질량식 (02 §2.1) 의 검산 대상",
+   "our_check": {}
+  },
+  {
+   "key": "dalton2021_iss_liion",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Dalton 2021 (IEEE) — ISS Li-ion 배터리",
+   "title_known": false,
+   "venue": "IEEE (2021)",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "dalton_2021_ieee_iss_liion.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [],
+   "claim": [
+    "V03"
+   ],
+   "why": "ISS Li-ion 배터리 설계 · 운용 실적 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "hong2025_assb_extreme_cold",
+   "kind": "paper",
+   "source": "archive",
+   "title": "All-solid-state batteries designed for operation under extreme cold conditions",
+   "title_known": true,
+   "venue": "Nat. Commun. (2025)",
+   "doi": "10.1038/s41467-024-55154-5",
+   "url": null,
+   "slug": null,
+   "files": [
+    "hong_zou_2025_natcomm.pdf",
+    "hong_zou_2025_pmc11696891.html"
+   ],
+   "topic": "space-thermal",
+   "scenario": [
+    "C",
+    "D",
+    "E"
+   ],
+   "hyp": [
+    "H1"
+   ],
+   "claim": [
+    "V11"
+   ],
+   "why": "극저온 작동용 전고체전지 설계",
+   "our_check": {}
+  },
+  {
+   "key": "iss_liion_startup_cycling",
+   "kind": "paper",
+   "source": "archive",
+   "title": "ISS Li-ion 배터리 시동 · 사이클 (NASA)",
+   "title_known": false,
+   "venue": "NASA",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "iss_liion_startup_cycling.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [],
+   "claim": [
+    "V03"
+   ],
+   "why": "ISS Li-ion 배터리 시동 · 사이클 실적 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "nasa_jpl_d101146_energy_storage",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Energy Storage Technologies for Future Planetary Science Missions (JPL D-101146)",
+   "title_known": true,
+   "venue": "NASA/JPL (2017)",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "nasa_jpl_d101146_energy_storage.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "D",
+    "E"
+   ],
+   "hyp": [],
+   "claim": [],
+   "why": "행성 탐사용 에너지 저장 기술 보고서 — 심우주 · 달 쪽 요구",
+   "our_check": {}
+  },
+  {
+   "key": "nasa_smallsat_soa_2026",
+   "kind": "paper",
+   "source": "archive",
+   "title": "NASA 소형 위성 기술 현황 (SOA) 2026 — 전력 장",
+   "title_known": false,
+   "venue": "NASA (2026)",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "nasa_smallsat_soa_2026.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [],
+   "claim": [
+    "V01",
+    "V18"
+   ],
+   "why": "소형 위성 전력 · 배터리 현황 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "perseverance_ingenuity_battery",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Perseverance · Ingenuity 배터리",
+   "title_known": false,
+   "venue": "NASA/JPL",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "perseverance_ingenuity_battery.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "E"
+   ],
+   "hyp": [],
+   "claim": [],
+   "why": "화성 탐사 배터리 실적 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "starcloud_whitepaper",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Starcloud 백서 (우주 데이터센터)",
+   "title_known": false,
+   "venue": "Starcloud",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "starcloud_wp.pdf"
+   ],
+   "topic": "space-mission",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [],
+   "claim": [
+    "V30"
+   ],
+   "why": "상업 우주 데이터센터 백서 — 배터리 요구는 비공개 (기획 V30 UNVERIFIED) · 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "starlink_batteries_abw2025",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Starlink 배터리 신뢰성 발표 (Aerospace Battery Workshop)",
+   "title_known": false,
+   "venue": "NASA ABW",
+   "doi": null,
+   "url": null,
+   "slug": null,
+   "files": [
+    "starlink_batteries_abw_2025.pdf"
+   ],
+   "topic": "space-heritage",
+   "scenario": [
+    "B"
+   ],
+   "hyp": [],
+   "claim": [
+    "V09"
+   ],
+   "why": "Starlink 팩 실적 · 진공 아크 교훈 — 제목은 digest 에서 확인",
+   "our_check": {}
+  },
+  {
+   "key": "wu2026_sulfide_assb_dual_stage_thermal_runaway",
+   "kind": "paper",
+   "source": "archive",
+   "title": "Electrochemical initiation and chemical reaction cascades in dual-stage thermal runaway in sulfide-based all-solid-state batteries",
+   "title_known": true,
+   "venue": "Nat. Commun., 17, 2928 (2026)",
+   "doi": "10.1038/s41467-026-69472-3",
+   "url": null,
+   "slug": null,
+   "files": [
+    "wu_cui_2026_natcomm.pdf",
+    "wu_cui_2026_natcomm.html"
+   ],
+   "topic": "space-thermal",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "hyp": [
+    "H3"
+   ],
+   "claim": [
+    "V15"
+   ],
+   "why": "황화물 전고체의 2 단 열폭주 — 고온 구동 안전 (H3)",
+   "our_check": {}
+  }
+ ]
+}
