@@ -1,0 +1,325 @@
+{
+ "slug": "turyshev2026a_space_ai_dc_physics",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "space_archive/arxiv_2604.27197_turyshev.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 5,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Reference distributed ODC architecture used throughout the paper. Compute nodes are linked by optical inter-satellite links (ISL), a smaller set of gateway nodes concentrates space-to-ground traffic, and the space-to-ground communications term may be realized either as dedicated ground infrastructure or as purchased relay service. Reserve and replenishment are treated at cluster level through the lifecycle model rather than through an assumed on-orbit servicing doctrine.",
+   "rotated_deg": 0,
+   "bbox": [
+    60,
+    49,
+    555,
+    224
+   ],
+   "w": 2063,
+   "h": 730,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.952,
+   "recrop": "자동 크롭에서 빠진 세 층의 표제를 포함."
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 8,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. Schematic overview of the competitiveness model. Delivered IT power sets total platform power through αOH. Subsystem constraints determine the three governing quantities that matter economically–mkW, Γmax, and Πlife–which then define the orbital competitiveness boundary.",
+   "rotated_deg": 0,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "bbox": [
+    52,
+    47,
+    564,
+    141
+   ],
+   "w": 2134,
+   "h": 393,
+   "blank": 0.936,
+   "manual_crop": "추출기가 p.8의 벡터 흐름도를 영역 없음으로 제외. 원문 캡션 위 다섯 상자를 복원."
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 9,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. First-order technology levers in the subsystem floor. The photovoltaic term decreases nearly as SP−1 PV, while the radiator term is controlled by the nonlinear T −4 rad dependence and the denominator penalty from absorbed environmental heat. Legends are placed outside the plotting region so that the curves remain unobscured.",
+   "rotated_deg": 0,
+   "bbox": [
+    63,
+    45,
+    562,
+    181
+   ],
+   "w": 2080,
+   "h": 568,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.924,
+   "recrop": "두 패널의 상단 눈금과 첫 범례 행이 잘려 복원."
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 15,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. Constellation granularity trade for fixed total cluster power. Reducing node power lowers the fraction of capacity lost in one node failure but increases repeated local fixed mass; increasing node power reduces duplication but increases the service impact of a node loss. The selected node power is therefore set by the joint trade among fixed-mass duplication, reserve fraction, replacement cadence, gateway scaling, and service continuity.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    237.1,
+    569.4,
+    381.4
+   ],
+   "w": 2173,
+   "h": 603,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.941
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 23,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. Benchmark break-even boundary. The three markers at mkW = 40 kg/kW correspond to the launch and spacecraft build thresholds used in the worked economic anchor. Positive Clink + Cops shifts all curves downward by (Clink + Cops)/mkW.",
+   "rotated_deg": 0,
+   "bbox": [
+    149,
+    48,
+    468,
+    218
+   ],
+   "w": 1330,
+   "h": 709,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.932,
+   "recrop": "세 곡선의 범례와 세로축 상단이 잘려 복원."
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 1,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Abbreviations and technical terminology used in the paper. Term Definition used in this paper ADCS Attitude determination and control system AE9/AP9 Trapped electron and proton radiation environment model suite AI Artificial intelligence; used only as a workload category BOL / EOL Beginning of life / end of life CRF Capital recovery factor GEO / LEO Geostationary Earth orbit / low Earth orbit GNC Guidance, navigation, and control ISL Inter-satellite link used for internal cluster traffic IT power Information-technology electrical power at the compute-payload interface Node Independently deployable spacecraft unit delivering specified EOL IT power ODC Orbital data center PMAD Power management and distribution PV Photovoltaic solar-electric generation subsystem RF Radio frequency Space-to-ground link Direct or relay-mediated communication path between orbit and ground TID / SEE To",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    446.6,
+    531.0,
+    705.6
+   ],
+   "w": 1859,
+   "h": 1080,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 2,
+   "file": "tab_2.png",
+   "caption": "TABLE II. Core symbols used in the paper. Symbols are grouped by function for quick reference. Symbol Units Meaning Defined in Terrestrial demand and planning Eyr TWh yr−1 Annual electricity demand Eq. (5) Pavg GW Average electrical load Eq. (5) Pname GW Nameplate-equivalent provisioned power Eq. (5) U – Utilization of installed IT or nameplate power Eq. (5) χ – Regional deliverability factor Eq. (6) CFi, CCi – Capacity factor and peak capacity credit of resource i Eq. (6) LF – Load factor, Pavg/Ppk Eq. (6) Orbital node and subsystem sizing PIT W Delivered IT electrical power Sec. III A Ptot W Total spacecraft electrical power Eq. (13) αOH – Orbital overhead factor, Ptot/PIT Eq. (13) Msys kg Total launched and operated node mass Eq. (14) mkW kg kW−1 Deployed mass per delivered IT kilowatt Eq. (14) m(Σ) kW kg kW−1 Cluster-averaged deployed mass per IT kilowatt Eq. (47) ABOL PV m2 Beginnin",
+   "rotated_deg": 0,
+   "bbox": [
+    105.8,
+    56.3,
+    510.3,
+    561.2
+   ],
+   "w": 1687,
+   "h": 2105,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 6,
+   "file": "tab_3.png",
+   "caption": "TABLE III. Fleet-scale translation from aggregate orbital IT power to active compute-node count. The 17.0–46.1 GW range is the incremental average-load benchmark used in the terrestrial time-to-power calibration. Counts exclude reserve nodes, gateway nodes, and replacement margin. Node power PIT,n 1 GW 17.0 GW 46.1 GW Node loss 10 kW 100,000 1,700,000 4,610,000 0.001% 100 kW 10,000 170,000 461,000 0.01% 1 MW 1,000 17,000 46,100 0.1% 10 MW 100 1,700 4,610 1.0%",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.2,
+    568.4,
+    166.0
+   ],
+   "w": 2167,
+   "h": 458,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 6,
+   "file": "tab_4.png",
+   "caption": "TABLE IV. Operating regimes and dominant feasibility discriminators. The C1–C3 labels are author-defined operating regimes evaluated by the same mass, communications, utilization, and lifetime model. C1 reduces the Earth-coupled data term, C2 reallocates shared spacecraft and communications burden, and C3 must satisfy the full joint condition in Eq. (1). Regime Technical definition Governing discriminator C1 Space-native processing: the data source or control loop is already in orbit; computation transforms raw data into lower-volume or higher-value products, or enables local action before Earth contact. Reduction in space-to-ground traffic, represented by lower Dsg and lower Γext, compared with downlinking raw data or waiting for ground-based decisions. C2 Communications-integrated edge compute: compute is an incremental payload or software function on a relay or broadband architecture ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    188.7,
+    567.4,
+    368.1
+   ],
+   "w": 2163,
+   "h": 748,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.875
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 8,
+   "file": "tab_5.png",
+   "caption": "TABLE V. Subsystem parameter ranges and technology anchors used in the numerical examples. The values are architecture-level sizing inputs; MW-class ODC hardware requires mission-specific qualification and environmental analysis. Quantity Symbol Representative range or anchor Solar irradiance at 1 AU S0 1361 W m−2 [15] Sunlight duty fraction f⊙ 0.6–0.98, from orbit geometry and beta angle Deployed PV system specific power SPPV 30–165 W/kg spacecraft-survey anchor [16] PV-to-bus electrical efficiency ηPMAD 0.88–0.95, including MPPT, conversion, and distribution Battery specific energy eb 150–265 Wh/kg spacecraft-survey anchor [16] Battery round-trip efficiency ηb 0.85–0.95, chemistry and temperature dependent Usable depth of discharge ρDoD 0.3–0.8, set by cycle-life requirement PV EOL/BOL power ratio fEOL,PV 0.75–0.95, orbit/radiation/lifetime dependent Battery EOL usable capacity fractio",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    202.3,
+    567.1,
+    417.6
+   ],
+   "w": 2162,
+   "h": 899,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 14,
+   "file": "tab_6.png",
+   "caption": "TABLE VI. Fixed-mass budget ranges for two reference architectures. The ranges bound mkW,fixed and expose the main non-PV, non-storage, and non-radiator contributors. Optical-terminal mass can be in the few-kilogram class for O(102) Gb/s demonstrations [19], but operational systems add redundancy, gimbals, and margin. Subsystem line item PIT = 1 MW monolithic PIT,n = 100 kW modular node node [kg] [kg/node] Structure and deployment Mstr 2,000–6,000 200–700 ADCS/GNC Madcs 200–900 30–120 Avionics and harness Mav 150–600 20–80 Propulsion and propellant Mprop 800–4,000 80–500 Communications payload Mcom 20–300 5–80 Compute packaging/thermal transport Mpkg 3,000–12,000 300–2,000 Shielding margin Msh 200–3,000 20–400 Growth and qualification margin Mmarg 10–25% of subtotal 10–25% of subtotal Implied Mfixed ∼7,000–30,000 ∼700–4,000 Implied mkW,fixed [Eq. (45)] ∼7–30 kg/kW ∼7–40 kg/kW",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.2,
+    567.1,
+    250.6
+   ],
+   "w": 2161,
+   "h": 811,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.918
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 15,
+   "file": "tab_7.png",
+   "caption": "TABLE VII. Anchored distributed reference cluster used to give mkW,fixed a concrete scale. The values are not optimized; they are a mid-band realization consistent with the modular range discussed in the text. With the high-sunlight base-case subsystem assumptions used in the worked anchor, the fixed-mass subtotal implies m(Σ) kW ≈49 kg/kW before reserve margin. Parameter Nominal value Interpretation Orbit shell dawn-dusk LEO High-sunlight operating point that suppresses the battery term in first-pass economics. Compute-node power PIT,n 100 kW Mid-band value for the distributed baseline. Active compute nodes Nc 20 Aggregate cluster IT power PIT,Σ = 2 MW. Gateway nodes Ngw 4 One gateway for every five compute nodes; concentrates space-to-ground traffic at cluster level. Local fixed mass per compute node Mloc 1.5 t Local fixed-mass penalty 1000Mloc/PIT,n ≈15 kg/kW. Cluster-shared gateway/n",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.3,
+    567.5,
+    233
+   ],
+   "w": 2163,
+   "h": 737,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.902,
+   "recrop": "자동 크롭 아래쪽에 함께 들어간 Fig. 4를 제외."
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 18,
+   "file": "tab_8.png",
+   "caption": "TABLE VIII. Illustrative communication-intensity ceiling Γmax and the corresponding data-per-energy ceiling in GB/kWhIT for a representative comm configuration (Rpk = 200 Gb/s, fvis = 0.2, Ngs = 4, pcs = 0.5, ηlink = 0.7, fsched = 1, Nterm = 1, U = 0.8). PIT (MW) Γmax (bit/J) Data ceiling (GB/kWhIT) 0.1 3.28 × 105 148 1 3.28 × 104 14.8 10 3.28 × 103 1.48",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.7,
+    568.4,
+    153.8
+   ],
+   "w": 2167,
+   "h": 405,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "t9",
+   "kind": "table",
+   "label": "9",
+   "page": 19,
+   "file": "tab_9.png",
+   "caption": "TABLE IX. Representative orbit scenarios and their coupling into eclipse, radiation, and lifecycle penalties. Eclipse maxima are computed at β = 0. The TID values are illustrative 5-year mission anchors for silicon behind a few-mm Al-equivalent shield; they are order-of-magnitude design values rather than direct AE9/AP9 outputs. A mission-grade specification should combine AE9/AP9-IRENE trapped-particle runs with a solar proton model and an effects code such as SHIELDOSE-2. Case Orbit (illustrative) Torb (h) tecl,max (min) f⊙,min TID(5yr) [krad(Si)] LEO baseline 550 km, mid-incl. 1.59 35.6 0.628 3–6 Dawn–dusk LEO 600 km SSO (DD) 1.61 ≈0 ≈1 ≈5 Higher LEO 1200 km, high-incl. 1.82 34.8 0.682 12–20 GEO 35,786 km GEO 23.93 69.4 (seasonal) ∼0.952 20–30",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.3,
+    568.4,
+    174.8
+   ],
+   "w": 2167,
+   "h": 495,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "t10",
+   "kind": "table",
+   "label": "10",
+   "page": 25,
+   "file": "tab_10.png",
+   "caption": "TABLE X. Single PIT = 1 MW anchor separating a physics-floor subtotal from a base-case design point. The physics-floor case sets tecl = 0, qenv = 0, and ηPMAD = ηb = fEOL,PV = 1. The base case uses ηPMAD = 0.92, ηb = 0.90, fEOL,PV = 0.85, ρDoD = 0.80, fEOL,bat = 0.80, and qenv = 150 W m−2. Common inputs are αOH = 1.25, f⊙= 0.95, SPPV = 100 W kg−1, Trad = 350 K, ϵrad = 0.90, ηview = 0.85, and σrad = 5 kg m−2. Quantity Physics floor Base case PV 4.4 × 103 m2 5.64 × 103 m2 APV or ABOL PV 1.32 × 104 kg 1.69 × 104 kg Arad 1.92 × 103 m2 2.50 × 103 m2 MPV or M BOL Mrad 9.6 × 103 kg 1.25 × 104 kg mkW,PV 13.2 16.9 mkW,rad 9.6 12.5 mkW,bat 0 0 Subtotal mkW,PV + mkW,rad + mkW,bat 22.8 29.4 Illustrative mkW,fixed 5–30 kg/kW Total mkW 28–53 34–59",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.2,
+    568.4,
+    234.5
+   ],
+   "w": 2167,
+   "h": 744,
+   "dpi": 300,
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "blank": 0.938
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2604.27197_turyshev.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 10,
+   "caption_below": false
+  }
+ ]
+}

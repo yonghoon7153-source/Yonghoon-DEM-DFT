@@ -565,7 +565,7 @@
    "venue": "NASA JSC",
    "doi": null,
    "url": "https://standards.nasa.gov/standard/JSC/JSC-20793_D",
-   "slug": null,
+   "slug": "nasa_jsc20793_revD",
    "files": [],
    "topic": "space-heritage",
    "scenario": [],
@@ -574,7 +574,16 @@
     "V18"
    ],
    "why": "유인 우주선 배터리 안전 요구 — 인증 쪽 기준",
-   "our_check": {}
+   "our_check": {
+    "V18": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_jsc20793_revD.md § 우주 임무 관점",
+     "basis": "로컬 PDF = NASA 기술표준 등록 기록 (NTSS) 2 쪽 — p.1 Fig. 1 JSC-20793_D · JSC · Fig. 2 적용 범위 (유인 우주선 배터리 설계 · 검증 · 'safe battery' 정의) · NASA Core Standard No · Not NASA Endorsed · Not a NASA Mandatory Standard (크롭 fig_2 를 메인 세션이 직접 봄)",
+     "caveat": "규격 전문 (jsc-20793_revd.pdf) 은 이번 PDF 에 없다 — >80 Wh PPR 문턱 등 조문은 미확인 · EP-WI-035/036 · GEVS 14.1 Grms · TVAC · ASTM E595 · ESA 세 코드는 이 두 쪽에 없다 · 무인 상용 LEO 일률 적용 근거 없음 · 구할 자료: JSC-20793 Rev D 전문 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    }
+   },
+   "note": "로컬 PDF 는 NTSS 등록 기록 2 쪽 — 규격 전문은 구할 자료 (2026-11-29)"
   },
   {
    "key": "esa_ecss_battery_standard",
@@ -606,7 +615,7 @@
    "venue": "JEIO TECH",
    "doi": null,
    "url": "https://www.jeiotech.com/eng/product/product.php?catcode=102500&prdcode=1903020006&ptype=view",
-   "slug": null,
+   "slug": "jeio_tc3_me_065",
    "files": [],
    "topic": "space-thermal",
    "scenario": [],
@@ -615,18 +624,26 @@
     "V22"
    ],
    "why": "G0 장비 게이트 — 5 °C 미만 연속 운전 제한 (기획 원문 인용)",
-   "our_check": {}
+   "our_check": {
+    "V22": {
+     "verdict": "지지 (제조사 제품 사양에 한정)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/jeio_tc3_me_065.md § 우주 임무 관점",
+     "basis": "챔버2 p.1 Table 2 TC3-ME-065 열 — Range −20 to 100 °C · 65 L / 2.3 cu ft · p.2 Table 3 각주 'Continuous operation below 5°C is available only for a limited duration' + '(The allowable continuous operating time may vary depending on the operating environment.)' (크롭 tab_2 · tab_3 를 메인 세션이 직접 봄)",
+     "caveat": "−20 °C 에서 몇 시간 · 168 h 허용 여부 · 보유 장비 개정판 · 제상 절차는 미확인 · 등록부의 '주변 온습도' 는 원문의 더 넓은 'operating environment' · 배터리 성능 · TVAC · 비행 적합성 근거 아님 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    }
+   }
   },
   {
    "key": "ttu_ices_lunar_night",
    "kind": "doc",
    "source": "doc_url",
-   "title": "Texas Tech ICES 달 월야 전력 · 열 연구",
-   "title_known": false,
-   "venue": "ICES (Texas Tech repository)",
+   "title": "Thermal Switch Development for Small Rover Lunar Night Survival (ICES-2024-396)",
+   "title_known": true,
+   "venue": "ICES 2024 (Texas Tech repository)",
    "doi": null,
    "url": "https://ttu-ir.tdl.org/bitstreams/37196b40-8a96-4ad8-8b8b-b8efe8e97341/download",
-   "slug": null,
+   "slug": "ttu_ices_lunar_night",
    "files": [],
    "topic": "space-mission",
    "scenario": [
@@ -639,7 +656,16 @@
     "V28"
    ],
    "why": "월야의 재생연료전지 교차점 · 히터 질량 — 시나리오 D 의 시스템 입력",
-   "our_check": {}
+   "our_check": {
+    "V28": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/ttu_ices_lunar_night.md § 우주 임무 관점",
+     "basis": "p.1 §I 월야 14 일 · 야간 공급 1 W 당 태양전지 + 배터리 합산 추가 질량 5–7 kg (선행문헌 Ref. 1 Oleson · Colozza · Uguccini 2022 · Ref. 2 Peters 외 2011 인용) · p.4 Table 1 로버 집열판 열보충량 · pp.6–7 Fig. 6 프레임 열 분리 시험",
+     "caveat": "RFC/FSP–배터리 비교 · 10–18 h 교차점 · 10 kW · 22.8 t 은 pp.1–8 에 없다 · 5–7 kg/W 는 저자가 인용한 선행 추정 (원출처 가정 미확인) · 히터 질량이나 배터리만의 질량이 아니다 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    }
+   },
+   "note": "제목 확인 2026-11-29 (digest · 원문 p.1) — 옛 목록 제목 'Texas Tech ICES 달 월야 전력 · 열 연구' 는 기획 표기"
   },
   {
    "key": "arcas2025_suncatcher",
@@ -689,12 +715,12 @@
    "key": "bargatin2025_tether_2512_09044",
    "kind": "paper",
    "source": "archive",
-   "title": "arXiv:2512.09044 (Bargatin · tether)",
-   "title_known": false,
-   "venue": "arXiv:2512.09044",
+   "title": "Tether-Based Architecture for Solar-Powered Orbital AI Data Centers",
+   "title_known": true,
+   "venue": "arXiv:2512.09044 (2025)",
    "doi": null,
    "url": "https://arxiv.org/abs/2512.09044",
-   "slug": null,
+   "slug": "bargatin2025_tether_2512_09044",
    "files": [
     "arxiv_2512.09044_bargatin_tether.pdf"
    ],
@@ -705,7 +731,8 @@
    "hyp": [],
    "claim": [],
    "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {},
+   "note": "제목 · 저자 확인 2026-11-29 (PDF p.1 · Bargatin · Jin · Alansari · Raney · UPenn) — 기획 bib 은 arXiv 번호만 · OpenAI API 시범 digest (메인 세션이 로컬 PDF 와 숫자 · 그림 판독 대조)"
   },
   {
    "key": "thummala2025_when_compute_2512_17054",
@@ -739,7 +766,7 @@
    "venue": "arXiv:2604.27197 (2026)",
    "doi": null,
    "url": "https://arxiv.org/abs/2604.27197",
-   "slug": null,
+   "slug": "turyshev2026a_space_ai_dc_physics",
    "files": [
     "arxiv_2604.27197_turyshev.pdf"
    ],
@@ -970,7 +997,7 @@
    "venue": "NASA/JPL (2017)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "nasa_jpl_d101146_energy_storage",
    "files": [
     "nasa_jpl_d101146_energy_storage.pdf"
    ],
@@ -982,7 +1009,8 @@
    "hyp": [],
    "claim": [],
    "why": "행성 탐사용 에너지 저장 기술 보고서 — 심우주 · 달 쪽 요구",
-   "our_check": {}
+   "our_check": {},
+   "note": "Codex 사용 한도 직전에 끝남 (2026-11-29) — digest 는 §11 용어까지 있고 끝 보고만 없다 · 메인 세션이 로컬 PDF 로 숫자 몇 개 대조"
   },
   {
    "key": "nasa_smallsat_soa_2026",

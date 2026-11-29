@@ -1,0 +1,663 @@
+{
+ "slug": "nasa_jpl_d101146_energy_storage",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "nasa_jpl_d101146_energy_storage.pdf"
+ ],
+ "figures": [
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 9,
+   "file": "tab_1.png",
+   "caption": "Table 1. Energy storage technology needs for future planetary science mission concepts",
+   "bbox": [
+    69,
+    102,
+    544,
+    452
+   ],
+   "w": 1056,
+   "h": 779,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.628,
+   "recrop": "자동 추출본은 쪽 전체가 90도 돌아가 본문까지 포함했다. 원본 방향으로 표 제목부터 JUP/OW 각주까지 재단."
+  },
+  {
+   "key": "f2-1",
+   "kind": "figure",
+   "label": "2-1",
+   "page": 18,
+   "file": "fig_2-1.png",
+   "caption": "Figure 2-1. Outer planet mission destinations",
+   "bbox": [
+    115,
+    473,
+    497,
+    720
+   ],
+   "w": 850,
+   "h": 549,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.082,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t2-1",
+   "kind": "table",
+   "label": "2-1",
+   "page": 20,
+   "file": "tab_2-1.png",
+   "caption": "Table 2-1. Energy storage system needs of future outer planet mission concepts",
+   "bbox": [
+    69,
+    69,
+    544,
+    352
+   ],
+   "w": 1056,
+   "h": 630,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.655,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f2-2",
+   "kind": "figure",
+   "label": "2-2",
+   "page": 21,
+   "file": "fig_2-2.png",
+   "caption": "Figure 2-2. Inner planet mission destinations",
+   "bbox": [
+    108,
+    71,
+    505,
+    297
+   ],
+   "w": 883,
+   "h": 503,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.093,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f2-3",
+   "kind": "figure",
+   "label": "2-3",
+   "page": 21,
+   "file": "fig_2-3.png",
+   "caption": "Figure 2-3. Venus environment",
+   "bbox": [
+    239,
+    499,
+    540,
+    720
+   ],
+   "w": 669,
+   "h": 492,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.336,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f2-4",
+   "kind": "figure",
+   "label": "2-4",
+   "page": 22,
+   "file": "fig_2-4.png",
+   "caption": "Figure 2-4. Potential Venus aerial and surface missions under consideration",
+   "bbox": [
+    147,
+    70,
+    466,
+    310
+   ],
+   "w": 710,
+   "h": 534,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.474,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t2-2",
+   "kind": "table",
+   "label": "2-2",
+   "page": 22,
+   "file": "tab_2-2.png",
+   "caption": "Table 2-2. Energy storage system needs of future inner planet mission concepts",
+   "bbox": [
+    69,
+    475,
+    544,
+    645
+   ],
+   "w": 1056,
+   "h": 379,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.627,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f2-5",
+   "kind": "figure",
+   "label": "2-5",
+   "page": 23,
+   "file": "fig_2-5.png",
+   "caption": "Figure 2-5. Notional future Mars missions: forward planning — 2020s and beyond",
+   "bbox": [
+    112,
+    454,
+    501,
+    720
+   ],
+   "w": 866,
+   "h": 592,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.556,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t2-3",
+   "kind": "table",
+   "label": "2-3",
+   "page": 24,
+   "file": "tab_2-3.png",
+   "caption": "Table 2-3. Energy storage system needs of future Mars mission concepts",
+   "bbox": [
+    69,
+    398,
+    544,
+    723
+   ],
+   "w": 1056,
+   "h": 723,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.694,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f2-6",
+   "kind": "figure",
+   "label": "2-6",
+   "page": 25,
+   "file": "fig_2-6.png",
+   "caption": "Figure 2-6. Asteroids orbit the Sun in a tightly packed belt located between Mars and Jupiter",
+   "bbox": [
+    254,
+    408,
+    542,
+    721
+   ],
+   "w": 641,
+   "h": 697,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.086,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t2-4",
+   "kind": "table",
+   "label": "2-4",
+   "page": 27,
+   "file": "tab_2-4.png",
+   "caption": "Table 2-4. Energy storage system needs of future small body mission concepts",
+   "bbox": [
+    69,
+    68,
+    544,
+    270
+   ],
+   "w": 1056,
+   "h": 449,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.657,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t3-1",
+   "kind": "table",
+   "label": "3-1",
+   "page": 29,
+   "file": "tab_3-1.png",
+   "caption": "Table 3-1. State of practice (SOP) lithium-based primary batteries used in NASA missions",
+   "bbox": [
+    69,
+    518,
+    544,
+    673
+   ],
+   "w": 1056,
+   "h": 345,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.595,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t3-2",
+   "kind": "table",
+   "label": "3-2",
+   "page": 31,
+   "file": "tab_3-2.png",
+   "caption": "Table 3-2. Cathode and anode materials in lithium rechargeable cells",
+   "bbox": [
+    69,
+    367,
+    544,
+    504
+   ],
+   "w": 1056,
+   "h": 305,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.677,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t3-3",
+   "kind": "table",
+   "label": "3-3",
+   "page": 32,
+   "file": "tab_3-3.png",
+   "caption": "Table 3-3. SOP lithium-ion rechargeable batteries used in NASA missions (where NCO refers to LiNiCoO2-based systems and LCO refers to LiCoO2-based systems)",
+   "bbox": [
+    69,
+    74,
+    544,
+    440
+   ],
+   "w": 1056,
+   "h": 814,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.527,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t3-4",
+   "kind": "table",
+   "label": "3-4",
+   "page": 33,
+   "file": "tab_3-4.png",
+   "caption": "Table 3-4. SOP large cell Li-ion batteries used in NASA missions",
+   "bbox": [
+    69,
+    542,
+    544,
+    678
+   ],
+   "w": 1056,
+   "h": 303,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.558,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t3-5",
+   "kind": "table",
+   "label": "3-5",
+   "page": 34,
+   "file": "tab_3-5.png",
+   "caption": "Table 3-5. SOP small cell Li-ion batteries used in NASA missions",
+   "bbox": [
+    69,
+    340,
+    544,
+    469
+   ],
+   "w": 1056,
+   "h": 288,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.556,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-1",
+   "kind": "figure",
+   "label": "4-1",
+   "page": 38,
+   "file": "fig_4-1.png",
+   "caption": "Figure 4-1. Chemistry of Li-CFx primary cell",
+   "bbox": [
+    184,
+    69,
+    430,
+    285
+   ],
+   "w": 548,
+   "h": 481,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.643,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-2",
+   "kind": "figure",
+   "label": "4-2",
+   "page": 39,
+   "file": "fig_4-2.png",
+   "caption": "Figure 4-2. a) Typical D-cell aluminum can b) Interior of a D-cell and c) Performance of Li-CFX D cell at different discharge currents. High specific energies are realizable at moderate rates of <2 A (or ~10 h discharge rate) at 22°C",
+   "bbox": [
+    69,
+    72,
+    543,
+    490
+   ],
+   "w": 1054,
+   "h": 929,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.714,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-3",
+   "kind": "figure",
+   "label": "4-3",
+   "page": 41,
+   "file": "fig_4-3.png",
+   "caption": "Figure 4-3. Performance of Li/CFX-MnO2 D cell at different temperatures. The CFX-MnO2 hybrid cathode allows operations over a wide range of −40°C to 70°C",
+   "bbox": [
+    70,
+    72,
+    542,
+    288
+   ],
+   "w": 1050,
+   "h": 480,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.942,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-4",
+   "kind": "figure",
+   "label": "4-4",
+   "page": 46,
+   "file": "fig_4-4.png",
+   "caption": "Figure 4-4. Reactions in a Li-S cell",
+   "bbox": [
+    177,
+    435,
+    438,
+    598
+   ],
+   "w": 581,
+   "h": 363,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.759,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-5",
+   "kind": "figure",
+   "label": "4-5",
+   "page": 48,
+   "file": "fig_4-5.png",
+   "caption": "Figure 4-5. Projected performance of Li metal based technologies by Solidenergy",
+   "bbox": [
+    295,
+    517,
+    540,
+    721
+   ],
+   "w": 545,
+   "h": 455,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.554,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f4-6",
+   "kind": "figure",
+   "label": "4-6",
+   "page": 51,
+   "file": "fig_4-6.png",
+   "caption": "Figure 4-6. Schematic view of tubular and planar Na-MCl2 batteries",
+   "bbox": [
+    150,
+    72,
+    462,
+    292
+   ],
+   "w": 694,
+   "h": 489,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.687,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t4-1",
+   "kind": "table",
+   "label": "4-1",
+   "page": 51,
+   "file": "tab_4-1.png",
+   "caption": "Table 4-1. Characteristics of high-temperature batteries",
+   "bbox": [
+    69,
+    577,
+    544,
+    723
+   ],
+   "w": 1056,
+   "h": 325,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.582,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t4-2",
+   "kind": "table",
+   "label": "4-2",
+   "page": 53,
+   "file": "tab_4-2.png",
+   "caption": "Table 4-2. Comparison of alkaline and PEM fuel cell technologies for space missions",
+   "bbox": [
+    69,
+    256,
+    544,
+    376
+   ],
+   "w": 1056,
+   "h": 268,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.576,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "t5-1",
+   "kind": "table",
+   "label": "5-1",
+   "page": 58,
+   "file": "tab_5-1.png",
+   "caption": "Table 5-1. Energy storage technology needs for future planetary science missions",
+   "bbox": [
+    69,
+    153,
+    544,
+    505
+   ],
+   "w": 1056,
+   "h": 783,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.63,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  },
+  {
+   "key": "f5-1",
+   "kind": "figure",
+   "label": "5-1",
+   "page": 61,
+   "file": "fig_5-1.png",
+   "caption": "Figure 5-1. Energy storage systems technology readiness levels",
+   "bbox": [
+    69,
+    476,
+    544,
+    724
+   ],
+   "w": 1056,
+   "h": 552,
+   "dpi": 160,
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "blank": 0.512,
+   "manual_crop": "장-항 복합 번호를 자동 추출기가 인식하지 못해 p. vi 도판 목록과 인쇄 캡션에 맞춰 원본 PDF에서 수동 재단"
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "nasa_jpl_d101146_energy_storage.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "extractor_missing_labels": [
+  {
+   "key": "f1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p18",
+    "p37",
+    "p38"
+   ]
+  },
+  {
+   "key": "f2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p18",
+    "p20",
+    "p21"
+   ]
+  },
+  {
+   "key": "f3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p21",
+    "p40",
+    "p41"
+   ]
+  },
+  {
+   "key": "f4",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p21",
+    "p22",
+    "p37"
+   ]
+  },
+  {
+   "key": "f5",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p23",
+    "p48",
+    "p61"
+   ]
+  },
+  {
+   "key": "f6",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Fig. 6 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p25",
+    "p50",
+    "p51"
+   ]
+  },
+  {
+   "key": "t2",
+   "why": "끝 번호 — 본문이 Table 5 까지 가리키는데 추출 최대는 1 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p19",
+    "p20",
+    "p22"
+   ]
+  },
+  {
+   "key": "t3",
+   "why": "끝 번호 — 본문이 Table 5 까지 가리키는데 추출 최대는 1 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p24",
+    "p25",
+    "p29"
+   ]
+  },
+  {
+   "key": "t4",
+   "why": "끝 번호 — 본문이 Table 5 까지 가리키는데 추출 최대는 1 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p26",
+    "p27",
+    "p33"
+   ]
+  },
+  {
+   "key": "t5",
+   "why": "끝 번호 — 본문이 Table 5 까지 가리키는데 추출 최대는 1 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p34",
+    "p57",
+    "p58"
+   ]
+  }
+ ],
+ "missing_labels": [],
+ "note_manual": "Original printed chapter-item labels retained. The extractor flagged f1–f6 and t2–t5 by misreading compound labels. Reconciled against p. vi: 13 figures and 13 tables. page is 1-based PDF page; printed Arabic page = page - 7."
+}

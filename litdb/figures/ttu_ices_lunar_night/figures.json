@@ -1,0 +1,182 @@
+{
+ "slug": "ttu_ices_lunar_night",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "V28 Texas Tech ICES 달 밤 연구.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Two-Phase Thermal Switch principle of operation.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    398.4,
+    548.7,
+    560.4
+   ],
+   "w": 2012,
+   "h": 676,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.651
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2: (a) Concept for small rover thermal management system based on two-phase thermal switch. Two bellows switch assemblies shown as an example. (b) Thermal switches disengaged from radiator (Off condition). (c) Thermal switches engaged with radiator (On condition).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    273.0,
+    548.7,
+    453.1
+   ],
+   "w": 2012,
+   "h": 751,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.335
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3: CAD model of small rover thermal switch prototype design (left). Ilustration of screen wick bridge between top and bottom end caps for fluid management",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    108.6,
+    548.7,
+    292.5
+   ],
+   "w": 2012,
+   "h": 767,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.432
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4: (a) Bellows displacement as function of bellows parameter k/A for several contact temperatures, with propylene as the working fluid and zero ambient pressure. (b) Contact temperature of selected bellows as function of initial offset from bellows free length.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    330.7,
+    548.7,
+    504.2
+   ],
+   "w": 2012,
+   "h": 724,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Test setup for experimental evaluation of small rover thermal switch prototype installed in ACT’s vacuum chamber.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    548.7,
+    279.0
+   ],
+   "w": 2012,
+   "h": 888,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.257
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Initial small rover thermal switch prototype test. Bellows offset corresponds to setpoint temperature of roughly -30°C",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    466.6,
+    548.3,
+    667.0
+   ],
+   "w": 2010,
+   "h": 837,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.895
+  },
+  {
+   "key": "fp7",
+   "kind": "figure",
+   "label": "p7",
+   "page": 7,
+   "file": "fig_p7.png",
+   "caption": "Unnumbered plot on p. 7 (second thermal-vacuum test, no printed caption).",
+   "rotated_deg": 0,
+   "bbox": [
+    86.4,
+    233,
+    482.4,
+    454.75
+   ],
+   "w": 1650,
+   "h": 925,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.868,
+   "manual_crop": "p.7 재시험 그래프에 인쇄 번호와 캡션이 없어 자동 추출되지 않음. 원본 이미지 경계로 손 크롭."
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1: Estimated heat leaks/survival power and resulting radiator temperature to maintain collector plate at minimum survival temperature during lunar night",
+   "rotated_deg": 0,
+   "bbox": [
+    68,
+    306,
+    545,
+    370
+   ],
+   "w": 1988,
+   "h": 267,
+   "dpi": 300,
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "blank": 0.86,
+   "manual_crop": "자동 추출 missing_labels t1. p.4에 실린 캡션과 4열 2행을 함께 손 크롭."
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "V28 Texas Tech ICES 달 밤 연구.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

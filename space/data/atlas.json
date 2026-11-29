@@ -534,6 +534,15 @@
    "revision": "규격 실존은 PARTIALLY VERIFIED; '임무별 tailoring 참고 기준'으로 격하",
    "ours": [
     {
+     "key": "nasa_jsc20793_revD",
+     "title": "JSC-20793 Rev D — Crewed Space Vehicle Battery Safety Requirements",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/nasa_jsc20793_revD.md § 우주 임무 관점",
+     "caveat": "규격 전문 (jsc-20793_revd.pdf) 은 이번 PDF 에 없다 — >80 Wh PPR 문턱 등 조문은 미확인 · EP-WI-035/036 · GEVS 14.1 Grms · TVAC · ASTM E595 · ESA 세 코드는 이 두 쪽에 없다 · 무인 상용 LEO 일률 적용 근거 없음 · 구할 자료: JSC-20793 Rev D 전문 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    },
+    {
      "key": "nasa_smallsat_soa_2026",
      "title": "State-of-the-Art Small Spacecraft Technology — Chapter 3 Power",
      "verdict": "원문에 없음",
@@ -582,7 +591,17 @@
    "url": "https://www.jeiotech.com/eng/product/product.php?catcode=102500&prdcode=1903020006&ptype=view",
    "supports": "제조사 공식 주의문구 'Continuous operation below 5°C is available only for a limited duration' 재확인",
    "revision": "G0 선행 게이트로 유지; 실물 매뉴얼·담당자 승인 전 장기 저온 시험 금지",
-   "ours": []
+   "ours": [
+    {
+     "key": "jeio_tc3_me_065",
+     "title": "JEIO TECH TC3-ME-065 온도 챔버 공식 사양",
+     "verdict": "지지 (제조사 제품 사양에 한정)",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/jeio_tc3_me_065.md § 우주 임무 관점",
+     "caveat": "−20 °C 에서 몇 시간 · 168 h 허용 여부 · 보유 장비 개정판 · 제상 절차는 미확인 · 등록부의 '주변 온습도' 는 원문의 더 넓은 'operating environment' · 배터리 성능 · TVAC · 비행 적합성 근거 아님 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    }
+   ]
   },
   {
    "id": "V23",
@@ -670,7 +689,17 @@
    "url": "https://ttu-ir.tdl.org/bitstreams/37196b40-8a96-4ad8-8b8b-b8efe8e97341/download",
    "supports": "장시간(336 h) 정전에서는 화학 배터리의 질량 폭증(10 kW 시 ~22.8 t, Phase C 검산)으로 RFC/FSP가 우위",
    "revision": "달/심우주 비교군(PARTIALLY VERIFIED)으로 유지; LEO와 엄격 분리",
-   "ours": []
+   "ours": [
+    {
+     "key": "ttu_ices_lunar_night",
+     "title": "Thermal Switch Development for Small Rover Lunar Night Survival (ICES-2024-396)",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/ttu_ices_lunar_night.md § 우주 임무 관점",
+     "caveat": "RFC/FSP–배터리 비교 · 10–18 h 교차점 · 10 kW · 22.8 t 은 pp.1–8 에 없다 · 5–7 kg/W 는 저자가 인용한 선행 추정 (원출처 가정 미확인) · 히터 질량이나 배터리만의 질량이 아니다 · Codex 작성 · 메인 세션은 원문 PDF 없음 (사용자 WSL 에만) — digest 의 쪽 인용과 크롭으로 대조"
+    }
+   ]
   },
   {
    "id": "V29",
@@ -1188,8 +1217,10 @@
      "V18"
     ],
     "why": "유인 우주선 배터리 안전 요구 — 인증 쪽 기준",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V18": "부분 지지"
+    }
    },
    {
     "key": "esa_ecss_battery_standard",
@@ -1222,14 +1253,16 @@
      "V22"
     ],
     "why": "G0 장비 게이트 — 5 °C 미만 연속 운전 제한 (기획 원문 인용)",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V22": "지지 (제조사 제품 사양에 한정)"
+    }
    },
    {
     "key": "ttu_ices_lunar_night",
     "kind": "doc",
-    "title": "Texas Tech ICES 달 월야 전력 · 열 연구",
-    "venue": "ICES (Texas Tech repository)",
+    "title": "Thermal Switch Development for Small Rover Lunar Night Survival (ICES-2024-396)",
+    "venue": "ICES 2024 (Texas Tech repository)",
     "doi": null,
     "url": "https://ttu-ir.tdl.org/bitstreams/37196b40-8a96-4ad8-8b8b-b8efe8e97341/download",
     "topic": "space-mission",
@@ -1243,8 +1276,10 @@
      "V28"
     ],
     "why": "월야의 재생연료전지 교차점 · 히터 질량 — 시나리오 D 의 시스템 입력",
-    "status": "doc",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V28": "부분 지지"
+    }
    },
    {
     "key": "arcas2025_suncatcher",
@@ -1274,8 +1309,8 @@
    {
     "key": "bargatin2025_tether_2512_09044",
     "kind": "paper",
-    "title": "arXiv:2512.09044 (Bargatin · tether)",
-    "venue": "arXiv:2512.09044",
+    "title": "Tether-Based Architecture for Solar-Powered Orbital AI Data Centers",
+    "venue": "arXiv:2512.09044 (2025)",
     "doi": null,
     "url": "https://arxiv.org/abs/2512.09044",
     "topic": "space-mission",
@@ -1285,7 +1320,7 @@
     "hyp": [],
     "claim": [],
     "why": "기획 ZIP 문헌 — 제목은 digest 에서 확인",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1323,7 +1358,7 @@
     ],
     "claim": [],
     "why": "우주 AI 데이터센터의 열 · 전력 · 궤도 물리",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1473,7 +1508,7 @@
     "hyp": [],
     "claim": [],
     "why": "행성 탐사용 에너지 저장 기술 보고서 — 심우주 · 달 쪽 요구",
-    "status": "archive",
+    "status": "in",
     "ours": {}
    },
    {
@@ -1583,11 +1618,11 @@
    }
   ],
   "counts": {
-   "in": 21,
+   "in": 27,
    "missing": 0,
    "feed": 4,
-   "archive": 7,
-   "doc": 7
+   "archive": 4,
+   "doc": 4
   },
   "topics": [
    "space-mission",
@@ -1650,7 +1685,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "9dca65647724",
+  "repo_head": "d0a5e53bfd55",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1661,7 +1696,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 20,
+   "ours": 23,
    "compute_gates": 5,
    "decisions": 10
   }
