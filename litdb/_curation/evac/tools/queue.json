@@ -805,17 +805,32 @@
  },
  "N-114": {
   "nn": "",
-  "kind": "후보 표 N-114 (Thiel–Lai–Hersey 1981) + 그 논평의 대상 논문 (Egermann 1980) — 짧은 두 편 · 카드 둘",
+  "kind": "후보 표 N-114 (Thiel–Lai–Hersey 1981) 카드 ① — 논평 대상 원문 (Egermann 1980 · 114-2 번 파일) 을 둘째 PDF 로 함께 보낸다 (SI 아님)",
   "pdf": "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
-  "si": [],
-  "extra": [
+  "si": [
    "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
   ],
+  "extra": [],
   "bib": "① (후보 N-114) W. J. Thiel, Felix Lai, J. A. Hersey, \"Comments on 'Suggestions on the Nomenclature of Powder Mixtures'\" (Letter to the Editor), Powder Technology 28 (1981) 117–118 (PII 0032-5910(81)87021-0 · 2 쪽) = 114-1 번 파일. ② (후보 밖 · egermann1983 카드의 참고 [1]) H. Egermann, \"Suggestions on the Nomenclature of Powder Mixtures\" (Short Communication), Powder Technology 26 (1980) 235–237 (PII 0032-5910(80)85069-8 · 3 쪽) = 114-2 번 파일. 둘 다 스캔본 (OCR 글자 깨짐: 'Mistures' 등) → 쪽을 그림으로 열어 읽는다 · DOI 는 원문에 인쇄돼 있을 때만.",
   "model": "kollenda2024_time_sensitivity_calendered_electrode_springback_storage",
   "model2": "같은 논쟁의 정본 카드 litdb/papers/egermann1983_ordered_vs_interactive_mixture_nomenclature.md (2 쪽 용어 제안 카드 — 짧은 논문 카드의 본) 와 서로 가리키게",
   "dup": "papers/ 에 thiel* · egermann1980* 없음 (egermann1983_ordered_vs_interactive_mixture_nomenclature = Powder Technol. 36 (1983) 117–118 — 다른 논문) → 두 편 모두 카드 없음 — 시작할 때 `ls litdb/papers | grep -iE 'thiel|egermann'` 로 한 번 더 확인 (N-113 Egermann 1980 Powder Technol. 27, 203–206 카드가 다른 에이전트로 먼저 생겼을 수 있다 — 그것도 다른 논문이다)",
-  "note": "- ⚠ **이번만 한 번에 카드 둘을 만든다** (1저자가 두 파일을 한 묶음으로 줌 · 둘 다 2–3 쪽 · 논평 ↔ 대상 논문이라 함께 읽어야 뜻이 선다): ① `thiel1981_…` (후보 N-114 · '고른 의도 대조' 절 포함) ② `egermann1980_suggestions_nomenclature_…` (후보 밖 · '고른 의도 대조' 대신 '이 논문을 넣는 까닭' 한 문단 = N-114 논평의 대상 · egermann1983 카드의 참고 [1]). slug 는 네가 정하되 N-113 (Egermann 1980 'Effects of adhesion on mixing homogeneity Part I') 과 헷갈리지 않게. 두 카드 + egermann1983 카드가 서로를 가리키게 '🔗 관련 카드' 한 줄씩 (egermann1983 카드에는 그 한 줄만 더한다 · 그 카드 L186–L192 의 '카드 없음' 표기는 고치지 않는다).\n- 그림 폴더 · 정독 출력 줄은 카드마다 따로 (batch tsv 두 줄 · findings 는 한 파일에 두 slug). 커밋은 하나로 해도 된다. 답장에 slug 둘 · 줄 수 둘 · 크롭 수 둘을 적는다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 두 원문 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187). Egermann 1980 의 표 1 (제안 명명 · 균질도 σ ↔ σ_R · 질서 여부) 을 그대로 옮기고 크롭한다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에."
+  "note": "- ⚠ OpenAI 실행기 = 한 실행에 카드 하나 (2026-11-30 메인 세션 바꿈 · 앞의 '한 번에 카드 둘' 지시는 이 경로에 맞지 않아 아래로 바꾼다): 이 실행 = ① `thiel1981_comment_ordered_random_mixture_nomenclature` 카드만 (정독 185). 둘째 PDF (114-2 번 = Egermann 1980 'Suggestions on the Nomenclature of Powder Mixtures' · Powder Technol 26, 235–237) = 이 논평이 겨냥한 원문 — SI 가 아니다 · 인용 대조에만 쓴다. ② egermann1980 카드는 N-114-2 (정독 186) 로 따로 돈다 — 이 카드에서 그 카드를 '🔗 관련 카드' 로 가리킨다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 논평 (그리고 둘째 PDF 원문) 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187).\n- 둘 다 스캔본 (OCR 글자 깨짐: 'Mistures' 등) → 쪽 그림으로 읽는다 · DOI 는 원문에 인쇄돼 있을 때만.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에.\n- egermann1983 카드에는 '🔗 관련 카드' 한 줄만 더하는 일은 메인 세션이 반입 때 한다 (이 실행은 카드 파일 하나만 쓴다).",
+  "note_before_20261130": "- ⚠ **이번만 한 번에 카드 둘을 만든다** (1저자가 두 파일을 한 묶음으로 줌 · 둘 다 2–3 쪽 · 논평 ↔ 대상 논문이라 함께 읽어야 뜻이 선다): ① `thiel1981_…` (후보 N-114 · '고른 의도 대조' 절 포함) ② `egermann1980_suggestions_nomenclature_…` (후보 밖 · '고른 의도 대조' 대신 '이 논문을 넣는 까닭' 한 문단 = N-114 논평의 대상 · egermann1983 카드의 참고 [1]). slug 는 네가 정하되 N-113 (Egermann 1980 'Effects of adhesion on mixing homogeneity Part I') 과 헷갈리지 않게. 두 카드 + egermann1983 카드가 서로를 가리키게 '🔗 관련 카드' 한 줄씩 (egermann1983 카드에는 그 한 줄만 더한다 · 그 카드 L186–L192 의 '카드 없음' 표기는 고치지 않는다).\n- 그림 폴더 · 정독 출력 줄은 카드마다 따로 (batch tsv 두 줄 · findings 는 한 파일에 두 slug). 커밋은 하나로 해도 된다. 답장에 slug 둘 · 줄 수 둘 · 크롭 수 둘을 적는다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 두 원문 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187). Egermann 1980 의 표 1 (제안 명명 · 균질도 σ ↔ σ_R · 질서 여부) 을 그대로 옮기고 크롭한다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에."
+ },
+ "N-114-2": {
+  "nn": "186",
+  "kind": "후보 표 N-114 의 둘째 카드 (후보 밖) — Egermann 1980 · N-114 논평 (Thiel–Lai–Hersey 1981) 이 겨냥한 원문 · egermann1983 카드의 참고 [1]",
+  "pdf": "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
+  "si": [
+   "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+  ],
+  "extra": [],
+  "bib": "H. Egermann, \"Suggestions on the Nomenclature of Powder Mixtures\" (Short Communication), Powder Technology 26 (1980) 235–237 (PII 0032-5910(80)85069-8 · 3 쪽 · 스캔본) = 114-2 번 파일. 둘째 PDF = 114-1 번 파일 = W. J. Thiel, Felix Lai, J. A. Hersey, \"Comments on 'Suggestions on the Nomenclature of Powder Mixtures'\" (Letter to the Editor), Powder Technology 28 (1981) 117–118 — 이 원문에 대한 논평 (SI 아님 · 대조용). DOI 는 원문에 인쇄돼 있을 때만.",
+  "model": "kollenda2024_time_sensitivity_calendered_electrode_springback_storage",
+  "model2": "같은 논쟁의 정본 카드 litdb/papers/egermann1983_ordered_vs_interactive_mixture_nomenclature.md (2 쪽 용어 제안 카드 — 짧은 논문 카드의 본) 와 서로 가리키게",
+  "dup": "papers/ 에 egermann1980_suggestions* 없음 · egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity (N-113) = Powder Technol 27 (1980) 203–206 = 다른 논문 · egermann1983_ordered_vs_interactive_mixture_nomenclature = Powder Technol 36 (1983) 117–118 = 다른 논문 (2026-11-30 메인 세션 git grep 확인 · PII 0032-5910(80)85069 = 0 건)",
+  "note": "- 이 실행 = ② `egermann1980_suggestions_nomenclature_powder_mixtures` 카드만 (정독 186 · 후보 밖). '## 8 고른 의도 대조' 절 대신 '이 논문을 넣는 까닭' 한 문단 (N-114 논평의 대상 · egermann1983 카드의 참고 [1]) — 그래도 끝 보고 마지막 줄은 '의도 대조: 채움 | 일부 | 없음' 꼴로 적는다 (묶음 행 N-114 의 의도 = egermann1983 카드가 옮긴 문장이 이 원문 어디에 있는지 / 없는지 · 문장 단위).\n- 표 1 (제안 명명 · 혼합 유형 ↔ 균질도 σ 대 σ_R ↔ 질서 여부 · 각주 둘) 을 그대로 옮긴다 — 크롭 tab_1.png (스캔 그림에서 캡션 확인).\n- slug 는 N-113 의 egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity 와 다르다 — 두 카드가 서로를 '🔗 관련 카드' 로 가리키게 한 줄 (이 카드 쪽만 쓴다).\n- 둘째 PDF (Thiel 1981 논평) 는 이 원문이 어떻게 비판받았는지 한 문단으로만 — 그 논평의 카드는 N-114 (정독 185) 가 따로 쓴다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 제안이라는 한계를 머리 요약에."
  },
  "N-127": {
   "nn": "",
