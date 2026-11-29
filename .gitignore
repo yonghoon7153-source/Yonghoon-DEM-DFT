@@ -95,3 +95,6 @@ runs/sdcp_c12_*/sdcp_c12_v*/
 # npm (docx 표 생성기 — tools 가 아니라 docs/manuscripts 에서 돈다)
 #   package.json/package-lock.json 은 버전 고정용으로 **커밋한다**. 설치본만 제외.
 node_modules/
+
+# 우주배터리 API · Codex 실행 기록 (사용자 WSL 복제본의 실행 폴더 · 2026-11-29)
+_api_runs/
