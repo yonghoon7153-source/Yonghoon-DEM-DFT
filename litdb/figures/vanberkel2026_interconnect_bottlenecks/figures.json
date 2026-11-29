@@ -1,0 +1,226 @@
+{
+ "slug": "vanberkel2026_interconnect_bottlenecks",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2607.14172_cost_network_limits.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Projected power growth for frontier AI training, from [19].",
+   "rotated_deg": 0,
+   "bbox": [
+    306.0,
+    44.5,
+    569.0,
+    186.8
+   ],
+   "w": 1097,
+   "h": 594,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.881,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. The annual global investment in data centers, in GW (from [20]).",
+   "rotated_deg": 0,
+   "bbox": [
+    47.2,
+    44.5,
+    301.8,
+    247.5
+   ],
+   "w": 1062,
+   "h": 847,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.669,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. A breakdown of normalized training times across multiple GPU generations for GPT-3, 175B parameters (from [22]).",
+   "rotated_deg": 0,
+   "bbox": [
+    306.0,
+    44.5,
+    569.0,
+    232.8
+   ],
+   "w": 1097,
+   "h": 786,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.89,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Cost of launch to low earth orbit. Adapted from [25].",
+   "rotated_deg": 0,
+   "bbox": [
+    318.5,
+    264.9,
+    556.5,
+    406.3
+   ],
+   "w": 992,
+   "h": 590,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.876,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Unintended emission as observed by LOFAR, from [27].",
+   "rotated_deg": 0,
+   "bbox": [
+    318.5,
+    44.5,
+    556.5,
+    188.6
+   ],
+   "w": 992,
+   "h": 601,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.295,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Al2O3 aerosol accumulation assuming satellite reentry above the equator (red box), from [28].",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    44.5,
+    306.0,
+    240.5
+   ],
+   "w": 1097,
+   "h": 818,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.617,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. The rooflines for terrestrial and orbital inference of a 1T-parameter LLM are the same when inference is confined to a single rack/satellite. The bisection bandwidth applies to intra-rack communication.",
+   "rotated_deg": 0,
+   "bbox": [
+    306.0,
+    44.5,
+    569.0,
+    213.8
+   ],
+   "w": 1097,
+   "h": 706,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.767,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Rooflines for terrestrial/orbital training of a 1T-parameter LLM, assuming 8000 racks/satellites, for specified link bit rates. (The dotted lines represent 10Tb/s FSO links, discussed in Section V.)",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    44.5,
+    306.0,
+    216.2
+   ],
+   "w": 1097,
+   "h": 716,
+   "dpi": 300,
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "blank": 0.77,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "t1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 3 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p4"
+   ]
+  },
+  {
+   "key": "t2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 3 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p4"
+   ]
+  },
+  {
+   "key": "t3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 3 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p6",
+    "p7"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2607.14172_cost_network_limits.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

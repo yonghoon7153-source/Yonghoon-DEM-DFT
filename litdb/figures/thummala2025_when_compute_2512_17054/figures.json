@@ -1,0 +1,208 @@
+{
+ "slug": "thummala2025_when_compute_2512_17054",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2512.17054_thummala_when_compute.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 8,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Normalized per-metric scores for the IDS workload.",
+   "rotated_deg": 0,
+   "bbox": [
+    173.0,
+    66.0,
+    439.0,
+    253.5
+   ],
+   "w": 1110,
+   "h": 782,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.595,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 8,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Penalized utility scores for the IDS workload across the flight computer (FC) and orbital data center (ODC). Ground station edge (GSE) and terrestrial data center (TDC) are omitted because their p99 latencies exceeded the 250 ms requirement, yielding infeasible scores with 𝑈eff = −∞.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.7,
+    426.2,
+    546.2,
+    648.4
+   ],
+   "w": 2003,
+   "h": 927,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.845,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 9,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Normalized per-metric scores for the Suncatcher AI training tiers",
+   "rotated_deg": 0,
+   "bbox": [
+    143.9,
+    66.0,
+    468.1,
+    278.6
+   ],
+   "w": 1352,
+   "h": 887,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.596,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 10,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Effective utility scores for the Suncatcher AI training workload. GROUND_GPU_DC is omitted because its cost exceeds the 14 $ per unit constraint, yielding 𝑈eff = −∞.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    546.0,
+    277.6
+   ],
+   "w": 2000,
+   "h": 882,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.788,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Metrics and variables used in the compute-location optimization model.",
+   "rotated_deg": 0,
+   "bbox": [
+    128.5,
+    67.7,
+    483.2,
+    327.1
+   ],
+   "w": 1479,
+   "h": 1082,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "Table 2 IDS workload metrics per tier Metric FC ODC GSE TDC Latency p99 (ms) 90 180 600 320 Success probability 0.96 0.93 0.98 0.90 Quality (0–1) 0.93 0.91 0.95 0.88 Energy per task (J) 150 90 40 25 Cost per task (USD) 2.4 1.6 0.9 0.4 Link availability 0.78 0.88 0.97 0.99 Ops minutes / 1000 tasks 40 25 15 12 Reduction ratio 12 10 6 14",
+   "rotated_deg": 0,
+   "bbox": [
+    215.0,
+    549.3,
+    397.0,
+    666.2
+   ],
+   "w": 760,
+   "h": 488,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 7,
+   "file": "tab_3.png",
+   "caption": "Table 3 Suncatcher AI training metrics per tier. Metrics are hypothetical and should not be conflated with a genuine Google Suncatcher system. Metric LEO_TPU_CLUSTER GROUND_TPU_DC GROUND_GPU_DC HYBRID_SPLIT Latency p99 (ms) 80 40 60 100 Success probability 0.995 0.999 0.998 0.993 Quality score 0.990 0.990 0.985 0.990 Energy per unit (J) 1.10 × 106 1.00 × 106 1.50 × 106 1.20 × 106 Peak power (W) 250,000 300,000 350,000 270,000 Power margin (W) 150,000 80,000 60,000 100,000 Thermal margin (◦C) 15 10 8 12 Link availability 0.980 0.999 0.997 0.960 Contact duty cycle 0.70 1.00 1.00 0.85 Reduction ratio 20 1 1 10 Cost per unit (USD) 10 12 15 13 Ops min. / 1000 units 40 20 25 50 Compute availability 0.985 0.999 0.998 0.970 Orbital altitude (km) 550 0 0 550 Compute mass (kg) 575 2,000 2,200 1,500",
+   "rotated_deg": 0,
+   "bbox": [
+    66.7,
+    274.9,
+    545.0,
+    470.9
+   ],
+   "w": 1994,
+   "h": 817,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 8,
+   "file": "tab_4.png",
+   "caption": "Table 4 Computed utilities for the IDS workload. Tier Feasible? 𝑈base 𝑈eff FC Yes 0.806 0.742 ODC Yes 0.801 0.745 GSE No (latency) – −∞ TDC No (latency) – −∞",
+   "rotated_deg": 0,
+   "bbox": [
+    193.6,
+    309.1,
+    418.1,
+    411.0
+   ],
+   "w": 937,
+   "h": 426,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.918
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 9,
+   "file": "tab_5.png",
+   "caption": "Table 5 Computed utilities for the Suncatcher workload. Tier Feasible? Reason 𝑈eff LEO_TPU_CLUSTER Yes – 0.675 GROUND_TPU_DC Yes – 0.784 GROUND_GPU_DC No Cost per unit > 14 $ −∞ HYBRID_SPLIT Yes – 0.352",
+   "rotated_deg": 0,
+   "bbox": [
+    167.4,
+    405.9,
+    444.6,
+    507.7
+   ],
+   "w": 1156,
+   "h": 425,
+   "dpi": 300,
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "blank": 0.902
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2512.17054_thummala_when_compute.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 5,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "slug": "perseverance_ingenuity_battery",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "perseverance_ingenuity_battery.pdf"
+ ],
+ "figures": [],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "perseverance_ingenuity_battery.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

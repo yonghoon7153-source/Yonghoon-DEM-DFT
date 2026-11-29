@@ -1,0 +1,371 @@
+{
+ "slug": "aktekin2024_operando_xps_lpscl_decomposition",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+  "5c. Sup1) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+  "5c. Sup2) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+  "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Schematic illustration of the operando HAXPES measurement. (b) Close-up illustration of the operando cell. (c) Confocal microscope image of the Ni-coated stainless steel perforated CC support. (d) SEM top view image of the operando cell. (e) Li 1s/Fe 3p and (f) O 1s HAXPES spectra acquired at excitation energy of 4700 eV using the operando cell before (red spectra) and after Ni-coating of the perforated support (blue spectra). Corresponding spectra of stainless steel are shown for comparison (black spectra). conductivity of the SEI.3,8 However, it is very important to consider the long-term effects of this interphase growth as the lithium inventory losses and increased resistance will become limiting factors during extended operation of LPSCl-based cells.3,14 For these reasons, a comprehensive understanding of the chemistry of the growing SEI with advanced character- izatio",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    257.7
+   ],
+   "w": 2151,
+   "h": 848,
+   "dpi": 300,
+   "src": "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.617,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Constant current−constant voltage (CC−CV) polarization to lower voltages during the operando experiment. This is followed by (b) a CTTA experiment, and later, (c) lithium plating/stripping (one cycle) and CC−CV polarization to higher voltages. SEM images of LPSCl pellets (d) before and (e,f) after the operando HAXPES experiment. in model-type solid-state thin film cells.34 Here, we adopt a similar thin metal film approach to study the decomposition of sulfide-based LPSCl SE. As depicted in Figure 1a−d, the surface of the SE pellet is coated with a thin film of nickel metal (6 nm), acting as a current collector (CC) and thereby as a working electrode (WE). Lithium metal is pressed to the other side of the pellet and used as a counter electrode (CE) and a reference electrode (RE). This cell (in so-called “anode- free” configuration, i.e., without an initial lithium reservoir)",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    358.5
+   ],
+   "w": 2151,
+   "h": 1268,
+   "dpi": 300,
+   "src": "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.628,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Normalized HAXPES spectra with peak fittings at selected WE potentials for (a) S 1s, (b) Li 1s, and (c) O 1s core levels. (d) The change of intensity (i.e., total area) with EWE for each core level as normalized to the intensity before the start of experiments (i.e., OCV state). (e) The ratio of the specific core-level intensity to the sum of the intensities for all core levels as normalized to the ratio before the start of experiments (i.e., the OCV state). state of the WE was measured as ≈1.94 V vs Li+/Li (unless specified otherwise, all potentials will be referenced vs Li+/Li throughout this article). These measurements not only revealed the pristine state of the WE prior to the electro- chemical experiment but also demonstrated the effectiveness of the thin nickel film against beam damage (see Figure S2 which shows the impact of beam exposure on LPSCl samples with and witho",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    367.9
+   ],
+   "w": 2151,
+   "h": 1307,
+   "dpi": 300,
+   "src": "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.803,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Normalized HAXPES detail spectra evolution during polarization to high potentials with peak fittings for (a) S 1s, (b) Li 1s, and (c) O 1s core levels. (d) Change of intensity (i.e., total area) with WE potential for each core level as normalized to the intensity at 1 V. (e) Ratio of specific core level intensity to the sum of intensities for all core levels as normalized to the ratio at 1 V. imply that the formation of Li2O is not due to a side reaction unique to our experimental setup but instead highlights the role of oxygen at low (reducing) potentials for sulfide-based SEs even under UHV environments. Figure S9b) was also absent. Nevertheless, the plated lithium metal was corroded by the SE present in the analysis area, leading to further SEI growth through alternative galvanic pathways on the sample surface (e.g., electron conduction through the nickel film and ion conduc",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    331.1
+   ],
+   "w": 2151,
+   "h": 1154,
+   "dpi": 300,
+   "src": "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.835,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Electrochemical cycling results (at 10 μA current) of operando HAXPES cells with LPSCl solid electrolyte (SE). (a) The performance of the cell with a stainless steel disc (Goodfellow, AISI 304, 20 µm thick) used as the current collector and working electrode used together with 2 mm thickness stainless steel as a mechanical support. (b) The performance of the cell with a 6 nm nickel film coated on top of the SE pellet. In this cell, a thick stainless steel disc was not used. Instead, a perforated stainless steel current collector was placed on top of the Ni-coated SE pellet. The experimental setup is identical to the HAXPES experiment. The testing of both cells was performed inside an argon glovebox. During lithium plating onto the current collector, the amount of deposited lithium was kept constant (corresponding to 10 μAh charge).",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    288.0,
+    550.1,
+    504.0
+   ],
+   "w": 2092,
+   "h": 901,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.886,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a-c) Comparison of P 1s, Cl 1s, and S 1s core-level spectra obtained during the first and second set of measurements of LPSCl pellets which were mounted on conductive carbon tapes. For the measurements, a second carbon tape was partially attached on top of the pellet (to ensure electrical contact) and measurements were performed on spots near this tape. The most prominent changes between the 1st and 2nd measurement were observed for S 1s, which we attribute to beam damage. (d) During operando measurements, a thin (≈6 nm) Ni film was present on the LPSCl, which considerably reduced the changes (and thus the beam damage) between the 1st and 2nd measurement.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    447.3
+   ],
+   "w": 2092,
+   "h": 1589,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.941,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. HAXPES core-level spectral trends; the energy scale is calibrated with respect to gold foil (Au 4f7/2 = 83.96 eV) attached to the operando cell, which is electronically connected to the WE and the HAXPES analyzer. The detail spectra obtained during gradual polarization toward low voltages, CTTA, and Li plating/stripping are shown (a) for Ni 2p, (b) for S 1s, (c) for Cl 1s, (d) for O 1s, and (e) for Li 1s core levels. The photon energy for these measurements was 4700 eV and no intensity normalization was performed within the data given in each individual graph. As expected, the Ni 2p3/2 position does not change considerably with the applied voltage at the WE. However, a shift of peaks to higher energies corresponding to the applied WE voltage is observed for peaks originating from electronically non-conductive SEI species. For instance, in (b), the LPSCl-related peak shifts to ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    332.5
+   ],
+   "w": 2092,
+   "h": 1111,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.858,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Binding energy (BE) trends of the electronically conductive Ni film (i.e., Ni 2p3/2 peak position) and electronically non-conductive Li2S species (i.e., S 1s peak position for Li2S) with respect to applied working electrode (WE) potential. It should be noted that the WE (i.e., nickel film) was also connected electronically to the electron analyzer. Note: ΔEWE = 0 V corresponds to the OCV state before the start of the experiment, and therefore there is no data point for Li2S at this state (since Li2S formation due to electrochemical electrolyte reduction, i.e., SEI formation, is not expected at this state). The grey area shows the Ni 2p3/2 peak position range (i.e., BEmax – BEmin), and y = x + 852.43 eV line (shown in blue dashed-line) represents the predicted pure electrostatic dependence of BE to the applied WE potential.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    258.8
+   ],
+   "w": 2092,
+   "h": 804,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.925,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Core-level HAXPES spectra observed during the operando experiment. Here, the energy scale is calibrated with respect to gold foil (Au 4f7/2 = 83.96 eV) and an additional energy correction with respect to the applied WE potential. The detail spectra showing the electrolyte reduction during gradual polarization (to lower potentials), CTTA and Li plating/stripping are shown in (a) for S 1s, (b) for Cl 1s, (c) for P 1s, (d) for Li 1s, and (e) for O 1s core levels. The photon energy used for these measurements was 4700 eV and no intensity normalization was performed within the data given in each individual graph, however, for better visibility the data was stacked using a constant addend. The vertical dashed lines indicate BE positions of prominent chemical species.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    392.0,
+    550.1,
+    649.7
+   ],
+   "w": 2092,
+   "h": 1075,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.803,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. HAXPES detail spectra of (a) Cl 2p, (b) P 2p, and (c) S 2p measured at different WE potentials. The photon energy for these measurements was 4700 eV. It should be noted that the graphs for 1 V and 0.01 V have the same y-scale as their respective graph for the OCV state. LiCl and LPSCl are known to have overlapping peak positions. In (a), the peak position in Cl 2p shifts slightly (about 0.3 eV) to lower energies which is attributed to the LiCl formation and differential charging effects since the presence of the layered SEI will affect the charging behavior for the electronically non-conductive species located at different depths through the SEI. In (b), no peaks are visible at 1 V despite the high kinetic energy of analyzed electrons (≈ 4570 eV) indicating that the SEI has a layered structure and has P-deficient regions located close to the surface (i.e. close to the WE). In ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    90.1,
+    550.1,
+    462.1
+   ],
+   "w": 2092,
+   "h": 1551,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Normalized HAXPES detail spectra peak fittings at selected WE potentials during reduction are shown with each respective residual spectra. Residual standard deviation values are also shown in each graph. It should be noted that these values were calculated from data without intensity normalization.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    688.8
+   ],
+   "w": 2092,
+   "h": 2596,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.852,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. (a-f) Post mortem SEM and EDS analysis of the operando HAXPES cell after the experiment. The WE surface (corresponding to the slit region where the HAXPES analysis was made) showed the presence of (a) spherically shaped particles which were also observable in cells (g-i) tested in-house (for nearly 3 weeks) using thick stainless steel discs as the working electrode. As seen in (b), these particles are oxygen-rich as in the case of in-house experiments (h). It should be noted that, in (g-i), stainless steel discs were removed in an argon glovebox from the LPSCl pellet after testing. Afterwards, it was sputtered via argon gas cluster ion beam (GCIB), and the remaining spherically shaped particles were analyzed in SEM and EDS. Similar cells were also analyzed in an earlier study,4 and it was shown that the oxygen-rich species were mainly Li2O – with some contributions that can be",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    344.9
+   ],
+   "w": 2092,
+   "h": 1163,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.486,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Normalized HAXPES spectra of (a) Ni 2p and (b) Li 1s core-levels measured at 0.01 V, during CTTA and Li plating experiments. The data were calibrated with respect to the Au reference (Au 4f7/2 = 83.96 eV) and no further energy correction was performed in order to easily see the correct energy positions of electronically conductive species. As seen in both graphs, peak positions and shapes remain constant indicating that no new species have formed, including lithium metal. The latter observation shows that the analysis area does not correspond to regions where lithium nucleation was favored, however, intensity trends observed in Figure 3 and Figure 4 (in the main article) clearly show that side reactions continued to occur at the analysis area due to corrosion of lithium metal via galvanic pathways (e.g., the nickel film acting as electronically conductive path and the solid el",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    490.9,
+    550.1,
+    642.8
+   ],
+   "w": 2092,
+   "h": 634,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.891,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Normalized HAXPES detail spectra peak fittings at selected WE potentials during oxidation are shown with each respective residual spectra. Residual standard deviation values are also shown in each graph. It should be noted that these values were calculated from data without intensity normalization.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    708.8
+   ],
+   "w": 2092,
+   "h": 2679,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. HAXPES Ni 2p spectra measured during high voltage polarization experiments (a) with only Au reference energy calibration (Au 4f7/2 = 83.96 eV) and (b) with an additional binding energy correction with respect to the applied WE potential. In (b), the dashed lines were added with 2 eV separation to better see the impact of WE potential correction on the electronically conductive nickel film. The photon energy used for these measurements was 4700 eV. The data is shown without any intensity normalization, but shown as stacked in the graphs using a constant addend.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.0,
+    550.1,
+    279.2
+   ],
+   "w": 2092,
+   "h": 889,
+   "dpi": 300,
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5c. Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5c. Sup1) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5c. Sup2) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5c. Sup3) Operando Photoelectron Spectroscopy Analysis of Li6PS5Cl Electrochemical Decomposition Reactions in Solid-State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "slug": "ascend_horizon",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "V07 ASCEND1.pdf",
+  "V07 ASCEND2.pdf",
+  "V07 ASCEND3.pdf",
+  "V07 ASCEND4.pdf"
+ ],
+ "figures": [],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "V07 ASCEND1.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V07 ASCEND2.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V07 ASCEND3.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V07 ASCEND4.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

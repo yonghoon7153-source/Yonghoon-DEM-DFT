@@ -1,0 +1,479 @@
+{
+ "slug": "rustomji2017_liquefied_gas_electrolytes",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+  "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Physical and chemical properties of liquefied gas solvents. (A) Density functional theory–calculated ionization potentials and electron affinities. (B) Electrostatic potential maps. (C) Relative dielectric, viscosity, and dielectric-fluidity values. (D) Vapor pressure curves with liquid range of various conventional and liquefied gas solvents. Liquefied gas solvents are fluoromethane (FM), difluoromethane (DFM), fluoroethane (FE), 1,1-difluoroethane (1,1-DFE), 1,1,1,2-tetrafluoroethane (1,1,1,2-TFE), and 2-fluoropropane (2-FP). Liquid solvents are acetonitrile (ACN), propylene carbonate (PC), dichloromethane (DCM), tetrahydrofuran (THF), dimethyl carbonate (DMC), diethyl carbonate (DEC), ethyl methyl carbonate (EMC), ethylene carbonate (EC), vinyl carbonate (VC), and fluoroethylene carbonate (FEC).",
+   "rotated_deg": 0,
+   "bbox": [
+    208.9,
+    338.7,
+    563.2,
+    626.1
+   ],
+   "w": 1477,
+   "h": 1198,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.793,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Electrolytic conductivity over temperature of liquefied gas electrolytes. (A) 0.1 M TBAPF6 in difluoromethane. (B) 0.1 M EMITFSI in various liquefied gas solvents. (C) TBAPF6 in difluoromethane at various concentrations. (D) 0.1 M LiTFSI in various monofluorinated liquefied gas solvents.",
+   "rotated_deg": 0,
+   "bbox": [
+    208.9,
+    388.5,
+    563.2,
+    675.9
+   ],
+   "w": 1477,
+   "h": 1199,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.893,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Electrochemical stability of DFM and its use in electrochemical capacitors. (A) Cyclic voltammetry curves of 0.1 M TEABF4 in difluoromethane at +25°C and –60°C. (B and C) Capacitance and resistance measurements of symmetric 350 F electrochemical capacitors using 0.5 M TEABF4 in difluoromethane and 1 M TEABF4 in acetonitrile (B) over temperatures from –78° to +65°C and (C) over time with accelerated life testing at 3.0 V at –60°C and +65°C. Capacitance was measured from 2.4 to 1.2 V during a constant current discharge. Resistance was measured via the IR drop between voltage hold and constant current discharge steps.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.8,
+    30.8,
+    564.0,
+    194.4
+   ],
+   "w": 2222,
+   "h": 682,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.893,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Electrochemical stability of FM and its use in Li batteries. (A) Cyclic voltammetry curves of 0.1 M LiTFSI in fluoromethane at +25°C and –60°C with a voltage sweep rate of 1 mV · s−1, with oxidation potential limit values taken with a 200 mA · cm−2 cutoff current. (B) Coulombic efficiency of Li plating and stripping on a SS316L working electrode over 400 cycles by using fluoromethane- and conventional liquid-based electrolytes at",
+   "rotated_deg": 0,
+   "bbox": [
+    30.8,
+    30.8,
+    564.0,
+    411.0
+   ],
+   "w": 2222,
+   "h": 1585,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.767,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. XPS spectra and calculated percent composition of Li metal surface products. (A to E) Li metal after being (A) submerged in FM for three days, (B) submerged in FM:CO2 19:1 for three days, (C) cycled 400 times in 0.2 M LiTFSI in FM:CO2 19:1, (D) submerged in 1 M LiPF6 in EC:DEC 1:1 for 3 days, and (E) cycled 400 times in 1 M LiPF6 in EC:DEC 1:1. No washing of the Li electrode was done before XPS analysis. Custom cells were designed to make a four wire measurements to the jelly roll in order to obtain accurate resistance measurements. All metal con- tacts were made of aluminum to avoid corrosion issues during cell test. Cell assembly was all done under argon atmosphere. hydrous) were purchased from Sigma-Aldrich. For comparative studies, a liquid electrolyte com- posed of 1 M LiPF6 in EC:DEC 1:1 by wt% was used (LP40, BASF). Dimethyl carbonate (≥99%, anhy- drous) and Nujol Oil for ",
+   "rotated_deg": 0,
+   "bbox": [
+    30.8,
+    30.8,
+    564.0,
+    314.1
+   ],
+   "w": 2222,
+   "h": 1181,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.738,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. XPS spectra and calculated percent composition of a LiCoO2 electrode. (A to C) Electrodes (A) before cycling and after cycling five times from 3.5 to 4.1 V versus Li with (B) 0.2 M LiTFSI in FM:CO2 19:1, and (C) 1 M LiPF6 in EC:DEC 1:1. XPS spectra in (B) and (C) were taken in the lithiated state at 3.5 V versus Li after washing with dimethyl carbonate. ping at 1 mA·cm−2 till the working electrode potential rose above 1 V vs. Li/Li+, at which point the current was immediately reversed and the following cycle commenced. The coulombic effi- ciency was simply calculated as pressure measurements were recorded from a digital pressure transducer (Omega Engineering) with an uncertainty of ±2% of the measured pres- sure. Temperature and pressure measurements were recorded with a digital data acquisition sys- tem (Agilent). coin cell constructed of high density polyethyl- ene equipped wit",
+   "rotated_deg": 0,
+   "bbox": [
+    30.8,
+    30.8,
+    564.0,
+    261.8
+   ],
+   "w": 2222,
+   "h": 963,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.78,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Ionization potential and electron affinity of liquefied gas solvents. Values for the ionization potential and electron affinity of various groups of solvents as calculated by DFT and tabulated in Table S1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    160.5,
+    548.6,
+    473.3
+   ],
+   "w": 2011,
+   "h": 1305,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.939,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Viscosity of liquefied gas solvents. Viscosity as a function of temperature for select liquefied gas solvents and comparative conventional liquid solvents (16).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    133.7,
+    548.6,
+    531.0
+   ],
+   "w": 2011,
+   "h": 1657,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Electrolytic conductivity of difluoromethane based electrolytes. Electrolytic conductivity as a function of temperature for various salts in difluoromethane.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    133.9,
+    548.6,
+    523.7
+   ],
+   "w": 2011,
+   "h": 1625,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.862,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Electrochemical capacitor performance. Percent change in capacitance and resistance of an electrochemical capacitor over many cycles at various temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    147.2,
+    548.6,
+    496.9
+   ],
+   "w": 2011,
+   "h": 1458,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.929,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Optical images of lithium metal after submersion in liquefied gas solvents. Reaction products as a result of submerging lithium metal in six different liquefied gas solvents, with bare lithium metal (left most image) for comparison. All samples were submerged in solvent till all chemical reaction activity was seen to cease, times which are tabulated in Table S2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    213.8,
+    548.6,
+    309.0
+   ],
+   "w": 2011,
+   "h": 398,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.328,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 10,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. XRD spectra of lithium metal after submersion in liquefied gas solvents. Spectra of lithium metal submerged in fluoromethane, carbon dioxide and a mixture of FM:CO2 19:1 after five days. Solvents were all in the liquid state at +25 °C during lithium submersion.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    142.7,
+    548.6,
+    536.3
+   ],
+   "w": 2011,
+   "h": 1641,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.933,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 11,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. FTIR spectra of lithium metal after submersion in liquefied gas solvents. Spectra of fluoromethane, carbon dioxide and a mixture of FM:CO2 19:1 after five days. Solvents were all in the liquid state at 25 °C during lithium submersion. Methyl lithium FTIR peaks identified from previous work (68).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    141.6,
+    548.6,
+    528.2
+   ],
+   "w": 2011,
+   "h": 1612,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.915,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 12,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Electrochemical stability of fluoromethane. Cyclic voltammograms of 0.2 M LiTFSI in FM:CO2 19:1. WE = Pt, CE & RE = Li metal, sweep rate = 1 mV·sec-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    106.8,
+    548.6,
+    508.6
+   ],
+   "w": 2011,
+   "h": 1675,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 13,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. SEM images of lithium plating and stripping in conventional liquid electrolyte. SEM images of the stainless steel working electrode used in lithium plating and stripping experiments after 400 lithium plating and stripping cycles and imaged in the lithiated state at a 30° angle.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.1,
+    548.6,
+    640.2
+   ],
+   "w": 2011,
+   "h": 2393,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.282,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 14,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Electrochemical impedance spectra of lithium metal LiCoO2 cell. Electrochemical impedance spectra of cells using LiCoO2 and lithium metal as cathode and anode, respectively, with fluoromethane (top) and conventional liquid (bottom) based electrolytes. Spectra taken at a cell voltage of 4.1 V. Fitted impedance data is presented in Table S3. An additional RC circuit at high frequencies was an artifact of the wires and metal contacts submerged in the electrolyte solution due to the unique construction of the high pressure cells, thus the fitted parameter R1 was held constant for each cell over all temperatures",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    106.8,
+    548.6,
+    451.3
+   ],
+   "w": 2011,
+   "h": 1437,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.928,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Physical properties of the liquefied gas electrolytes studied. Vapor pressure, density, relative dielectric, and viscosity values taken as a saturated liquid at +20°C under saturated vapor pressure, except where noted (8, 16, 18, 48–55).",
+   "rotated_deg": 0,
+   "bbox": [
+    43.8,
+    55.5,
+    526.4,
+    290.0
+   ],
+   "w": 2012,
+   "h": 978,
+   "dpi": 300,
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.004
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 15,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Ionization potential and electron affinity of liquefied gas solvents. Values for the ionization potential (IP) and electron affinity (EA) of various groups of solvents as calculated by DFT. Solvent IP / eV EA / eV Acetonitrile 12.21 -1.00 Diethyl Carbonate 10.46 -1.30 Dimethyl Carbonate 10.91 -1.27 Ethyl Methyl Carbonate 10.66 -1.24 Ethylene Carbonate 11.31 -1.19 Fluoroethylene Carbonate 11.60 -0.86 Tetrahydrofuran 9.33 -1.40 Vinylene Carbonate 9.86 -0.96 Liquid Solvents CH4 14.13 -1.87 CH3F 13.08 -1.66 CH2F2 13.12 -1.56 CHF3 14.52 -1.48 CF4 15.55 -1.48 Fluoromethanes C2H6 12.23 -1.83 C2H5F 12.12 -1.62 1,1-C2H4F2 12.45 -1.47 1,2-C2H4F2 12.33 -1.45 1,1,1-C2H3F3 14.14 -1.35 1,1,2-C2H3F3 12.48 -1.44 1,1,1,2-C2H2F4 13.25 -1.27 1,1,2,2-C2H2F4 12.66 -1.73 1,1,1,2,2-C2HF5 13.30 -1.23 C2F6 14.07 -1.39 Fluoroethanes C3H8 11.50 -1.66 CH2FCH2CH3 11.69 -1.50 CH3CHFCH3 11.65 -1.46 C3F8 13.3",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    109.4,
+    547.5,
+    610.5
+   ],
+   "w": 2003,
+   "h": 2089,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 16,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Lithium metal submersion test results summary. Reactant characteristics resulting from soaking lithium metal in various solvents at +25 °C. Lithium metal disks of 0.04 cm thickness and 0.5 cm2 were used. Lithium metal was soaked to reaction completion. Solvent Reaction Product Approximate Reaction Speed Product Color Fluoromethane Powder 20 days Brown, Purple Difluoromethane SEI Formation <1 min No visible change Fluoroethane Powder 2 hours White, Purple, Black 1,1-Difluoroethane SEI Formation 5 minutes Gray, Black 1,1,1,2-Tetrafluoroethane SEI Formation 1 hour Gray 2-Fluoropropane Powder 3 hours Purple, Black, White",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    121.1,
+    547.6,
+    321.9
+   ],
+   "w": 2003,
+   "h": 838,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 16,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Impedance spectroscopy fitting parameters for lithium metal LiCoO2 cells. Electrochemical impedance spectroscopy fitting parameters for cells using a lithium metal anode and LiCoO2 cathode in two electrolytes over various temperatures. The fitted circuit and full impedance spectra are shown in Figure S10. Impedance / Ω·cm2 Electrolyte Temperature / °C R0 R1 R2 R3 0.2 M LiTFSI in FM:CO2 19:1 +25 9.45 10.46 0.09 21.60 0.2 M LiTFSI in FM:CO2 19:1 -10 28.50 10.46 25.10 58.40 0.2 M LiTFSI in FM:CO2 19:1 -40 18.32 10.46 89.08 107.15 0.2 M LiTFSI in FM:CO2 19:1 -60 13.35 10.46 579.00 124.90 1 M LiPF6 in EC:DEC 1:1 +25 1.84 11.10 3.03 14.36 1 M LiPF6 in EC:DEC 1:1 -10 3.49 11.10 27.58 212.71",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    326.1,
+    547.6,
+    538.1
+   ],
+   "w": 2003,
+   "h": 885,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 16,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Global warming potentials of liquefied gas solvents. Global warming potentials (GWP) of selected liquefied gas solvents studied (69). Solvent 100 Year GWP Carbon Dioxide 1 Fluoromethane 92 Difluoromethane 675 Fluoroethane 12 1,1-Difluoroethane 124 1,1,1,2-Tetrafluoroethane 1430 2-Fluoropropane N/A",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    542.4,
+    547.5,
+    697.0
+   ],
+   "w": 2003,
+   "h": 646,
+   "dpi": 300,
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "blank": 0.932
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6b. Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "6b. Sup) Liquefied gas electrolytes for electrochemical energy storage devices.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ]
+}

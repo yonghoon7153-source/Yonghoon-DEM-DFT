@@ -1,0 +1,26 @@
+{
+ "slug": "nasa_sabers_patents",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "V05 NASA SABERS 특허1.pdf",
+  "V05 NASA SABERS 특허2.pdf"
+ ],
+ "figures": [],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "V05 NASA SABERS 특허1.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "V05 NASA SABERS 특허2.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

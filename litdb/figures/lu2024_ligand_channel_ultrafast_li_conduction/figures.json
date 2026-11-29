@@ -1,0 +1,1181 @@
+{
+ "slug": "lu2024_ligand_channel_ultrafast_li_conduction",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+  "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Electrolyte design and solvent-screening strategies. a–c, Schematic illustrations of Li+ transport behaviours with the vehicular mechanism (a), structural mechanism (b) and ligand-channel-facilitated mechanism (c). d, The solvation energy and solvation-shell volume of solvents. e, The Li+ transport",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    66.6,
+    366.8,
+    380.5
+   ],
+   "w": 1389,
+   "h": 1309,
+   "dpi": 300,
+   "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.619,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Physical properties and ion-transport mechanism of FAN-based electrolyte. a, Ionic conductivities of EC/EMC-based and FAN-based electrolytes with different concentrations. b, Ionic conductivities of liquid and solid-state electrolytes from 60 °C to −70 °C. c, Evolution of Li-ion solvation environment in 1.3 M LiFSI/FAN electrolyte from molecular dynamics simulations at 298 K (the vertical axis represents the serial number of different solvents or anions coordinated with the investigated Li+ in the simulation time of 2,000 ps). The short horizontal lines denote the residence time of N(FAN) within 3.0 Å and O(FSI−)",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    199.5,
+    326.2,
+    529.4
+   ],
+   "w": 1220,
+   "h": 1375,
+   "dpi": 300,
+   "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.934,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Electrochemical performances of FAN-based electrolyte at extreme conditions. a, Charge–discharge curves of graphite||NMC811 cells at different rates for EC/EMC-based (top) and FAN-based electrolyte (bottom) at 25 °C. b, Cycling performance of graphite||NMC811 cells with different electrolytes in the range 2.8–4.3 V at 25 °C (0.1C, 0.5C, 1C, 2C, 3C, 4C, 5C and 6C, each cycled for five cycles and then 6C for long cycling). Specific capacities (c) and charge– discharge curves (d) of graphite||NMC811 cells with FAN-based electrolyte in",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    195.8,
+    346.3,
+    434.2
+   ],
+   "w": 1304,
+   "h": 995,
+   "dpi": 300,
+   "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.778,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | FAN-based electrolyte/electrode interphase analysis. a, The initial decomposition reaction of FAN-based electrolyte on the anode interphase calculated by AIMD. b, Energetics for multistep decomposition pathways of FAN solvent and FSI− anion and MBO of C=N bonds (the dashed red ellipse represents the most decomposed product). c, Radial distribution function curves of Li–F (left) and Li–N (right). d,e, High-resolution transmission electron",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    60.5,
+    425.6,
+    439.0
+   ],
+   "w": 1634,
+   "h": 1578,
+   "dpi": 300,
+   "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.84,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 | Lithium salt dissociation and ionic conductivities of different electrolytes. a, Solubility of LiFSI salt in different solvents. b, Ionic conductivities of different electrolytes. The error bars in Fig. S1a represent the maximum and minimum LiFSI content dissolved in different solvents.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    255.2
+   ],
+   "w": 1795,
+   "h": 789,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.732,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 | Energy and distance dependence of various Li+-solvent clusters. (a) Li+- AN clusters, (b) Li+-THF clusters, (c) Li+-FAN clusters, (d) Li+-EMC clusters and (e) Li+-EC clusters. The critical (effective) distance is obtained by energy extrapolation (the red dotted line).",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    522.8
+   ],
+   "w": 1795,
+   "h": 1904,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.785,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 | Compatibility of lithium metal foil with different electrolytes. Reactivity of lithium metal foil with (left) 1.3 M LiFSI/AN and (right) 1.3 M LiFSI/FAN electrolytes at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    367.8,
+    514.4,
+    662.1
+   ],
+   "w": 1795,
+   "h": 1227,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.571,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 7,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 | Electrochemical impedance analysis. The Nyquist plots of different electrolytes between two plate electrodes taken with electrochemical impedance at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    507.2,
+    514.4,
+    642.2
+   ],
+   "w": 1795,
+   "h": 563,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.948,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 | Ionic conductivity analysis. a, Ionic conductivities of 1.3 M LiFSI/FAN and 1.0 M LiPF6/EC-EMC (3:7, v/v) electrolytes from 60 °C to -70 °C. MD simulations (filled symbols) are compared to available experimental measures (open symbols). Mean square displacement terms for transport coefficients (Fij) of 1.3 M LiFSI/FAN electrolyte at (b) -70 °C, (c) -20 °C, (d) 25 °C (e) 60 °C. Mean square displacement terms for Fij of 1.0 M LiPF6/EC-EMC electrolyte at (f) -20 °C, (g) 25 °C, (h) 60 °C. The dash lines indicate the diffusive regime.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    451.0
+   ],
+   "w": 1795,
+   "h": 1605,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.928,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 9,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 | Ionic conductivity-temperature fitting. The fitting results for (a) 1.0 M LiPF6/EC-EMC (3:7, v/v) and (b) 1.3 M LiFSI/FAN electrolytes. For the 1.0 M LiPF6/EC-EMC, the data were fitted by the Arrhenius equation, because of the solidification of the electrolyte under -20 °C. 1.3 M LiFSI/FAN electrolyte was fitted by the Vogel-Tamman-Fulcher (VTF) empirical equation. 𝜎𝜎= 𝜎𝜎0𝑇𝑇−1 2exp( −𝐸𝐸a 𝑅𝑅(𝑇𝑇−𝑇𝑇0)) (S1) where Ea is the pseudo-activation energy, σ0 is the pre-exponential factor, T0 is the ideal glass transition temperature, and R is the gas constant.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    251.5
+   ],
+   "w": 1795,
+   "h": 773,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.926,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 | DSC analysis. DSC cooling and heating curves of different electrolytes. Electrolytes were cool down to -90 °C and heated to 75 °C with a cooling/heating rate of 5 °C min-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    230.3,
+    514.4,
+    459.6
+   ],
+   "w": 1795,
+   "h": 956,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 11,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 | The Raman spectra for H-bonds in pure FAN solvent and 1.3 M LiFSI/FAN electrolyte. a, C-H stretching vibration of FAN solvent and 1.3 M LiFSI/FAN electrolyte. b, Intensity of H-bond and non H-bond in FAN solvent and 1.3 M LiFSI/FAN electrolyte (the ratios are calculated based on the area of fitted peaks).",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    251.8
+   ],
+   "w": 1795,
+   "h": 775,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.757,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 12,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 | The intermolecular interaction matrix analysis of (a) pure FAN solvent and (b) 1.3 M LiFSI/FAN electrolyte. The colored pixel block quantifies the corresponding time-averaged interaction existed in the solvent/electrolyte, otherwise, the pixel block is uncolored. The normalized contact matrix (CMat) of intermolecular connections varies as coloring from purple to red. The dashed square boxes refer to H- bond interactions. The illustrations in Fig. S9a and 9b are the structures of FAN solvent and FSI- anion, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    256.0
+   ],
+   "w": 1795,
+   "h": 792,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.866,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 13,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10 | Dynamics of solvate formation for a Li+ cation in different electrolytes. Evolution of Li+ solvation environment in (a) 1.0 M LiPF6/EC-EMC and (b) 5.5 M LiFS/DMC electrolytes from MD simulations at 298 K (the vertical axis represents different solvents or anions coordinated with the investigated Li+ in the simulation time of 2000 ps). The horizontal short lines in the figure denote residence time of (a) O(EC/EMC) within 3.0 Å and F(PF6-) within 3.0 Å of Li+ and (b) O(DMC) within 3.0 Å and O(FSI-) within 3.0 Å of Li+. The representative Li+ solvation structures corresponding to different residence time indicated by vertical dash lines in the figure are also shown (a) t = 70 ps, 655 ps, 920 ps, 1150 ps, 1505 ps, 1620 ps and (b) t = 200 ps, 1300 ps, 1900 ps (green: Li atom, red: O atom, yellow: S atom, purple: N atom, orange: F atom, tan: C atom, white: H atom).",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    406.6
+   ],
+   "w": 1795,
+   "h": 1420,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 15,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11 | 2D IR analysis. FTIR spectra of (a) 1.3 M LiFSI/FAN electrolyte (navy blue) and FAN solvent only (dark gray) in region of C≡N stretching mode, and (b) 1.0 M LiPF6/EC-EMC (3:7, v/v) electrolyte (red) and EC-EMC solvent only (dark gray) in the region of C=O stretching mode at room temperature. Frequency-frequency time correlation function of (c) C≡N stretching mode and (d) C=O stretching mode. The FTIR spectral assignments are listed in Table S4.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    315.7
+   ],
+   "w": 1795,
+   "h": 1041,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.886,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 16,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12 | 2D IR spectra of 1.3 M LiFSI/FAN electrolyte at different waiting times in the region of the C≡N stretching mode. Peaks a and b correspond to the IR absorption peaks shown in the FTIR spectrum (navy blue) in Fig. S11a. Red peaks are the v = 0 to v = 1 transition (bleaching) signals of the vibrational modes (v is vibrational quantum number), and blue peaks on the same horizontal lines are the corresponding v = 1 to v = 2 transition (absorption) signals. In each panel, a red line between the red and the blue peaks is the nodal line. The frequency time correlation function can be obtained by plotting the reciprocal of the slope of nodal line as a function of the waiting time.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    289.9
+   ],
+   "w": 1795,
+   "h": 933,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.337,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 17,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13 | 2D IR spectra of 1.0 M LiPF6/EC-EMC (3:7, v/v) electrolyte at different waiting times in the region of the C=O stretching mode. Peaks c and d correspond to the IR absorption peaks shown in the FTIR spectrum (red) in Fig. S11b. Red peaks are the v = 0 to v = 1 transition (bleaching) signals of the vibrational modes (v is vibrational quantum number), and blue peaks on the same horizontal lines are the corresponding v = 1 to v = 2 transition (absorption) signals. In each panel, a red line between the red and the blue peaks is the nodal line.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    303.3
+   ],
+   "w": 1795,
+   "h": 989,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.336,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 19,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14 | Displacement-time histograms of different electrolytes from MD simulations at 298 K. (a) 1.0 M LiPF6/EC-EMC (b) 1.3 M LiFSI/FAN and (c) 5.5 M LiFSI/DMC electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    446.6
+   ],
+   "w": 1795,
+   "h": 1586,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.855,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 20,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15 | Li+ transport behavior in LGPS. a, Li+ percolation path calculated by BVEL method. b, Mean square displacement (MSD) of Li, Ge, P, S in solid-state electrolyte of LGPS.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    251.2
+   ],
+   "w": 1795,
+   "h": 772,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.812,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 21,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16 | Ionic conductivity-transport index correlation. Ionic conductivities and transport indexes of different electrolytes with the optimal salt concentrations.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    88.0,
+    514.4,
+    318.1
+   ],
+   "w": 1795,
+   "h": 960,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.97,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 23,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17 | Lithium intercalation behavior of different electrolytes. a, Charge- discharge curves of three-electrode Li||graphite cells with different electrolytes at 1st cycle and 0.1 C. Solvation energy of solvent molecules and FSI- with Li+ in (b) FAN- based and (c) AN-based electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    210.0
+   ],
+   "w": 1795,
+   "h": 600,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.909,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 24,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18 | Characterizations of co-intercalated graphite in AN-based electrolyte. a, Photographs of cycled graphite anode and PE separator. b,c, Typical SEM images of cycled graphite anode recovered from 1.3 M LiFSI/AN electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    510.7,
+    169.6
+   ],
+   "w": 1779,
+   "h": 432,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.221,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 26,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19 | 7Li NMR spectra of FAN and AN-based electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    415.1,
+    235.3
+   ],
+   "w": 1381,
+   "h": 706,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 27,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20 | Electrostatic potential mapping analysis. Electrostatic potential mappings at Van der Waals (VDW) surface of (a) FAN and (b) AN solvents.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    203.7
+   ],
+   "w": 1795,
+   "h": 574,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.782,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 28,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21 | Solvation structures of FAN and AN-based electrolytes. Hotmaps of Li+ solvation sheath in (a) FAN-based electrolyte and (b) AN-based electrolyte. c, Radial distribution function (RDF) and coordination numbers n(r) of Li-O and Li-N pairs calculated from MD simulation trajectories in AN-based and FAN-based electrolytes. d, Probability of Li+ numbers around FSI- in FAN and AN-based electrolyte extracted from the MD simulations. MD simulation snapshots of (e) FAN-based and (f) AN-based electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    494.2
+   ],
+   "w": 1795,
+   "h": 1785,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.755,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 29,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22 | Single-electron reduction of FAN and AN-based solvation complexes. Optimized structures of (a) FAN-based and (b) AN-based solvation complexes after single-electron reduction. The reduced solvent and anion are highlighted with navy blue and red dotted circles, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    364.0
+   ],
+   "w": 1795,
+   "h": 1242,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.487,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 31,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23 | Electrochemical performance of three-electrode Li||graphite coin cells with different electrolytes. a, Schematic of the three-electrode Li||graphite coin cell. Discharge curves of three-electrode Li||graphite coin cells at different rates for (b) EC/EMC-based and (c) FAN-based electrolyte at 25 °C. In the three-electrode cell, a Li reference electrode was embedded by wrapping a small Li foil and sandwiching it between two separators. d, Cycling performance of Li||graphite half cells at 10 C in the range of 0.005-1 V at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    430.3
+   ],
+   "w": 1795,
+   "h": 1518,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.885,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 32,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24 | Impedance evaluations. Electrochemical impedance spectra of Li||graphite cells at different rates for (a) EC/EMC-based and (b) FAN-based electrolyte at 25 °C. EIS were obtained at 100% SOC. In electrochemical impedance spectra, the solid lines represent the fits using an equivalent circuit shown in the EIS plot (inset of Fig. S24b).",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    238.3
+   ],
+   "w": 1795,
+   "h": 718,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 33,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25 | GITT evaluations. (a) Discharge curves and (b) Charge curves of the GITT measurements conducted after the 60th cycle of Li||graphite cells with different electrolytes at 10 C. Insets of Fig. S25 represent corresponding average overpotentials with error bars in different electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    227.5
+   ],
+   "w": 1795,
+   "h": 673,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.876,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 34,
+   "file": "fig_S26.png",
+   "caption": "Fig. S26 | The corrosivity of different electrolytes to Al foils. SEM images of (a) fresh Al foils and Al foils recovered from Li||Al cells held at 5.0 V for 24 h in (b) EC/EMC-based and (c) FAN-based electrolytes. No corrosions were detected in neither 1.0 M LiPF6/EC-EMC or 1.3 M LiFSI/FAN electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.7,
+    170.5
+   ],
+   "w": 1796,
+   "h": 436,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.258,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 35,
+   "file": "fig_S27.png",
+   "caption": "Fig. S27 | Electrochemical performance of 4.5 V graphite||NMC811 cells with different electrolytes. a, Cycling performance of graphite||NMC811 cells in the range of 2.8-4.5 V at 25 °C (0.1 C, 0.5 C, 1 C, 2 C, 3 C, 4 C, 5 C, 6 C each cycled for 5 cycles, and then 6 C for long cycling). Charge-discharge curves of graphite||NMC811 cells at different rates for (b) EC/EMC-based and (c) FAN-based electrolyte at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    359.5
+   ],
+   "w": 1795,
+   "h": 1223,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.852
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 36,
+   "file": "fig_S28.png",
+   "caption": "Fig. S28 | Rate capability of 4.5 V graphite||NMC811 cells with high loadings using different electrolytes. a, Cycling performance of graphite||NMC811 cells with high loading of 2 mAh cm-2 at different rates in the range of 2.8-4.5 V at 25 °C. Charge- discharge curves of graphite||NMC811 cells at different rates for (b) EC/EMC-based and (c) FAN-based electrolyte at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    397.0
+   ],
+   "w": 1795,
+   "h": 1380,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.878
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 37,
+   "file": "fig_S29.png",
+   "caption": "Fig. S29 | Evolution of Li-ion solvation environment in FAN-based electrolyte from MD simulations at various temperatures. (a) 333 K, (b) 253 K and (c) 193 K. The vertical axis represents serial number of different solvents or anions coordinated with the investigated Li+ in the simulation time of 2000 ps. The horizontal short lines in the figure denote residence time of N(FAN) within 3.0 Å and O(FSI-) within 3.0 Å of Li+.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    202.7,
+    514.4,
+    622.5
+   ],
+   "w": 1795,
+   "h": 1750,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 38,
+   "file": "fig_S30.png",
+   "caption": "Fig. S30 | Evolution of Li-ion solvation environment in EC/EMC-based electrolyte from MD simulations at various temperatures. (a) 333 K and (b) 253 K. The vertical axis represents serial number of different solvents or anions coordinated with the investigated Li+ in the simulation time of 2000 ps. The horizontal short lines in the figure denote residence time of O(EC/EMC) within 3.0 Å and F(PF6-) within 3.0 Å of Li+.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    338.5
+   ],
+   "w": 1795,
+   "h": 1136,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 39,
+   "file": "fig_S31.png",
+   "caption": "Fig. S31 | The variation of transport index with temperature. Transport indexes of (a) EC/EMC-based and (b) FAN-based electrolytes at different temperatures. The error bars represent maximum and minimum values of TI. The mean values of TI are marked with black lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    230.5
+   ],
+   "w": 1795,
+   "h": 686,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.895
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 40,
+   "file": "fig_S32.png",
+   "caption": "Fig. S32 | Electrochemical performance of 4.3 V graphite||NMC811 cells with different electrolytes at 60 °C. Charge-discharge curves of graphite||NMC811 cells at different rates for (a) EC/EMC-based and (b) FAN-based electrolytes at 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    229.0
+   ],
+   "w": 1795,
+   "h": 680,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.849
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 41,
+   "file": "fig_S33.png",
+   "caption": "Fig. S33 | The characterizations of graphite anodes at ultra-low temperature of - 60 °C. Photographs and SEM images of (a,d) pristine graphite, cycled graphite anodes under (b,e) 100% SOC (state-of-charge, after 349 cycles) and (c,f) 100% SOD (state- of-discharge, after 350 cycles) recovered from graphite||NMC811 cells cycled at -60 °C using FAN-based electrolyte. No any Li plating and dendrites were detected in the cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    286.4
+   ],
+   "w": 1795,
+   "h": 919,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.548
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 42,
+   "file": "fig_S34.png",
+   "caption": "Fig. S34 | Charge-discharge curves of 4.5 V graphite||NMC811 cells with EC/EMC- based electrolyte at different temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    94.4,
+    511.5,
+    312.3
+   ],
+   "w": 1783,
+   "h": 909,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS36",
+   "kind": "figure",
+   "label": "S36",
+   "page": 46,
+   "file": "fig_S36.png",
+   "caption": "Fig. S36 | Electrochemical performances of different electrolytes at 60 °C. a, Cycling performance of graphite||NMC811 cells with different electrolytes at 6 C in the range of 2.8-4.3 V at 60 °C (0.1 C, 0.5 C, 1 C, 2 C, 3 C, 4 C, 5 C, 6 C each cycled for 5 cycles, and then 6 C for long cycling). Charge-discharge curves of graphite||NMC811 cells at different rates for (b) E1 and (c) E2 at 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.6,
+    398.5
+   ],
+   "w": 1795,
+   "h": 1386,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.845
+  },
+  {
+   "key": "fS37",
+   "kind": "figure",
+   "label": "S37",
+   "page": 47,
+   "file": "fig_S37.png",
+   "caption": "Fig. S37 | Electrochemical performance of graphite||NMC811 cells with different electrolytes in the range of 2.8-4.5 V at different temperatures. (a,b) -35 °C, (c,d) - 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    312.0
+   ],
+   "w": 1795,
+   "h": 1025,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.853
+  },
+  {
+   "key": "fS38",
+   "kind": "figure",
+   "label": "S38",
+   "page": 48,
+   "file": "fig_S38.png",
+   "caption": "Fig. S38 | Cycling performance of graphite||NMC811 pouch cells with FAN-based and EC/EMC-based electrolyte in the range of 2.8-4.5 V at (a) -65 °C, (b) -70 °C and -80 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    374.7
+   ],
+   "w": 1795,
+   "h": 1287,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.917
+  },
+  {
+   "key": "fS39",
+   "kind": "figure",
+   "label": "S39",
+   "page": 49,
+   "file": "fig_S39.png",
+   "caption": "Fig. S39 | XPS analysis of SEI in FAN-based electrolyte. XPS spectra of (a) F 1s, (b) Li 1s and (c) N 1s for cycled graphite anode recovered from graphite||NMC811 cells using FAN-based electrolyte after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    327.1
+   ],
+   "w": 1795,
+   "h": 1089,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "fS40",
+   "kind": "figure",
+   "label": "S40",
+   "page": 50,
+   "file": "fig_S40.png",
+   "caption": "Fig. S40 | Distribution analysis of atomic concentration. The atomic concentration percentage of the SEI composition after different durations of Ar+ sputtering on graphite anode cycled in FAN-based electrolyte after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    86.2,
+    514.4,
+    312.6
+   ],
+   "w": 1795,
+   "h": 945,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.952
+  },
+  {
+   "key": "fS41",
+   "kind": "figure",
+   "label": "S41",
+   "page": 51,
+   "file": "fig_S41.png",
+   "caption": "Fig. S41 | XPS analysis of CEI in FAN-based electrolyte. XPS spectra of (a) F 1s, (b) Li 1s and (c) N 1s for cycled NMC811 cathode recovered from graphite||NMC811 cells using FAN-based electrolyte after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    210.0
+   ],
+   "w": 1795,
+   "h": 600,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "fS42",
+   "kind": "figure",
+   "label": "S42",
+   "page": 52,
+   "file": "fig_S42.png",
+   "caption": "Fig. S42 | EC/EMC-based electrolyte/electrode interphase analysis. a, The initial decomposition reaction of EC/EMC-based electrolyte on the anode interphase calculated by AIMD. b, RDF curves of Li-O species.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    228.1
+   ],
+   "w": 1795,
+   "h": 676,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.769
+  },
+  {
+   "key": "fS43",
+   "kind": "figure",
+   "label": "S43",
+   "page": 53,
+   "file": "fig_S43.png",
+   "caption": "Fig. S43 | SEI component analysis. Contents of Li-F (LiF), Li-N (LixN) and Li-O (organic components) species formed by EC/EMC-based and FAN-based electrolytes on graphite anodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    89.3,
+    514.4,
+    310.2
+   ],
+   "w": 1795,
+   "h": 921,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.825
+  },
+  {
+   "key": "fS44",
+   "kind": "figure",
+   "label": "S44",
+   "page": 54,
+   "file": "fig_S44.png",
+   "caption": "Fig. S44 | HRTEM characterization. HRTEM images of NMC811 Cathodes recovered from graphite||NMC811 cells using (a) FAN-based and (b) EC/EMC-based electrolytes after 100 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    230.5
+   ],
+   "w": 1795,
+   "h": 686,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.234
+  },
+  {
+   "key": "fS45",
+   "kind": "figure",
+   "label": "S45",
+   "page": 55,
+   "file": "fig_S45.png",
+   "caption": "Fig. S45 | Soft XAS in FY mode analysis. Characterization of cycled graphite anodes (after 100 cycles) by the FY mode of soft XAS: C K-edge, N K-edge, O K-edge and F K-edge. The probing depth of soft XAS in FY mode is around 100 nm.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    514.4,
+    235.0
+   ],
+   "w": 1795,
+   "h": 705,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 56,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Summary of all solvents and additives in Fig. 1d and 1e.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    470.8,
+    723.4
+   ],
+   "w": 1609,
+   "h": 2743,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.97
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 58,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Physical properties of different electrolytes at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    503.8,
+    309.4
+   ],
+   "w": 1747,
+   "h": 1018,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.95
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 59,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Transport parameters of different electrolytes at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    509.8,
+    196.8
+   ],
+   "w": 1772,
+   "h": 548,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 60,
+   "file": "tab_S4.png",
+   "caption": "Table S4. FTIR spectral assignment of 1.3 M LiFSI/FAN electrolyte and 1.0 M LiPF6/EC-EMC (3:7, v/v) electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    513.4,
+    253.3
+   ],
+   "w": 1787,
+   "h": 784,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 61,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Surface resistance (Rs), charge-transfer resistance (Rct) and interfacial resistance (Ri) of Li||graphite cells using different electrolytes at different rates corresponding to the EIS data of fitting equivalent circuit in Fig. S24.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    513.4,
+    334.9
+   ],
+   "w": 1787,
+   "h": 1124,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 62,
+   "file": "tab_S6.png",
+   "caption": "Table S6. Summary of reference electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    65.5,
+    509.8,
+    436.1
+   ],
+   "w": 1772,
+   "h": 1546,
+   "dpi": 300,
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "blank": 0.946
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS35",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p45 그래픽 없음(img0/draw1)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5",
+    "p43",
+    "p45"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
