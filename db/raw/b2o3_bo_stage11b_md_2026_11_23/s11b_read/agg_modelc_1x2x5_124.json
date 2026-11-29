@@ -1,0 +1,1210 @@
+{
+ "schema": "framework_event_rate_aggregate/v1",
+ "group_definition": {
+  "P_center": "census kind=free · elem=P",
+  "S_free": "census kind=free · elem=S",
+  "Cl": "census kind=free · elem=Cl",
+  "P-bonded_S": "census kind=P-bonded · elem=S",
+  "P-bonded_O": "census kind=P-bonded · elem=O",
+  "free_O": "census kind=free · elem=O",
+  "B_center": "census kind=free · elem=B",
+  "B-bonded_S": "census kind=B-bonded · elem=S",
+  "B-bonded_O": "census kind=B-bonded · elem=O"
+ },
+ "group_n_card": {
+  "P_center": 10,
+  "S_free": 4,
+  "Cl": 16
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "T_K": 1000.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s1/d0.00_cfg0/T1000/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 300.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s1/d0.00_cfg0/T300/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 600.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s1/d0.00_cfg0/T600/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 800.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s1/d0.00_cfg0/T800/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 1000.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s2/d0.00_cfg0/T1000/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 300.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s2/d0.00_cfg0/T300/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 600.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s2/d0.00_cfg0/T600/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 800.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s2/d0.00_cfg0/T800/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 30,
+   "n_P_bonded_anions": 40,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  }
+ ],
+ "by_T": {
+  "300": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "Cl": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "600": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "Cl": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "800": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "Cl": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "1000": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "Cl": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  }
+ },
+ "apparent_activation": {
+  "P_center": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 0 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  },
+  "S_free": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 0 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  },
+  "Cl": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 0 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  }
+ },
+ "sealed_sentences": [
+  "이 셀·이 프로토콜에서 300 K 의 골격은 2 × 400 ps 동안 자리를 떠나지 않았다 (사건 빈도 단측 95 % 상한 ≈ 3.7 /ns/셀).",
+  "이 셀·이 프로토콜에서 600 K 의 골격은 2 × 400 ps 동안 자리를 떠나지 않았다 (사건 빈도 단측 95 % 상한 ≈ 3.7 /ns/셀).",
+  "이 셀·이 프로토콜에서 800 K 의 골격은 2 × 400 ps 동안 자리를 떠나지 않았다 (사건 빈도 단측 95 % 상한 ≈ 3.7 /ns/셀).",
+  "이 셀·이 프로토콜에서 1000 K 의 골격은 2 × 400 ps 동안 자리를 떠나지 않았다 (사건 빈도 단측 95 % 상한 ≈ 3.7 /ns/셀)."
+ ],
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "⚠": "census v2 — P · B 중심 결합 음이온 (B 에 붙은 S · O 는 B-bonded · 자유 S 아님) · B 중심 이동 (B_center)",
+ "B_center": "센다 (모든 census 파일이 v2)"
+}

@@ -1,0 +1,43 @@
+[11-29 10:24:44] census 시작 · 궤적 32 · census 90fa821cae4c89a9 · msd a6bbbc4dbc3dcc26 · 카드 lpsocl_box331_closure_amendment_2026_09_11.json
+[11-29 10:24:46] cfg0015_E-2254.436_O-bo4/s1/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 7
+[11-29 10:24:49] cfg0015_E-2254.436_O-bo4/s1/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:24:52] cfg0015_E-2254.436_O-bo4/s1/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 14
+[11-29 10:24:54] cfg0015_E-2254.436_O-bo4/s1/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 3
+[11-29 10:24:56] cfg0015_E-2254.436_O-bo4/s2/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 46
+[11-29 10:25:03] cfg0015_E-2254.436_O-bo4/s2/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:25:06] cfg0015_E-2254.436_O-bo4/s2/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 7
+[11-29 10:25:08] cfg0015_E-2254.436_O-bo4/s2/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 6
+[11-29 10:25:10] cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 13
+[11-29 10:25:13] cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:25:15] cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 7
+[11-29 10:25:17] cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 9
+[11-29 10:25:20] cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 39
+[11-29 10:25:22] cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:25:24] cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 1
+[11-29 10:25:27] cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 9
+[11-29 10:25:29] cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 13
+[11-29 10:25:32] cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:25:35] cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 2
+[11-29 10:25:37] cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 16
+[11-29 10:25:39] cfg0040_E-2252.241_O-bo4/s2/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_mobile** · 이벤트 20
+[11-29 10:25:53] cfg0040_E-2252.241_O-bo4/s2/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:25:56] cfg0040_E-2252.241_O-bo4/s2/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_mobile** · 이벤트 13
+[11-29 10:25:58] cfg0040_E-2252.241_O-bo4/s2/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_mobile** · 이벤트 8
+[11-29 10:26:00] modelc_1x2x5_124/s1/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:02] modelc_1x2x5_124/s1/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:05] modelc_1x2x5_124/s1/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:07] modelc_1x2x5_124/s1/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:09] modelc_1x2x5_124/s2/d0.00_cfg0/T1000 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:11] modelc_1x2x5_124/s2/d0.00_cfg0/T300 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:14] modelc_1x2x5_124/s2/d0.00_cfg0/T600 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:16] modelc_1x2x5_124/s2/d0.00_cfg0/T800 rc=0 · ★ 판정: **framework_rigid** · 이벤트 0
+[11-29 10:26:16] census 끝 — 런 32 · rc≠0 0
+[11-29 10:26:17] 집계 cfg0015_E-2254.436_O-bo4 rc=0 (P_center=8,S_free=6,Cl=16)
+[11-29 10:27:38] β cfg0015_E-2254.436_O-bo4 rc=0 · 줄 76 (기록만 · Li 열 지움)
+[11-29 10:27:39] 집계 cfg0019_E-2254.209_O-bo4 rc=0 (P_center=8,S_free=6,Cl=16)
+[11-29 10:28:58] β cfg0019_E-2254.209_O-bo4 rc=0 · 줄 75 (기록만 · Li 열 지움)
+[11-29 10:28:59] 집계 cfg0040_E-2252.241_O-bo4 rc=0 (P_center=8,S_free=6,Cl=16)
+[11-29 10:30:20] β cfg0040_E-2252.241_O-bo4 rc=0 · 줄 77 (기록만 · Li 열 지움)
+[11-29 10:30:21] 집계 modelc_1x2x5_124 rc=0 (P_center=10,S_free=4,Cl=16)
+[11-29 10:31:19] β modelc_1x2x5_124 rc=0 · 줄 57 (기록만 · Li 열 지움)
+[11-29 10:31:19] 끝

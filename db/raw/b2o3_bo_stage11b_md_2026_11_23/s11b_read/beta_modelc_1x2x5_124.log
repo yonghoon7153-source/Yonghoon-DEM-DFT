@@ -1,0 +1,57 @@
+골격(비-Li) 검사 — Li 만 움직여야 한다
+  왜: Zhang npj 2026 이 MACE-MP-0 의 LGPS 골격이 **1050–1500 K 에서**
+      인위적으로 녹는 걸 잡고 샘플링을 1050 K 로 낮췄다.
+      우리 아레니우스 상한 1000 K 가 그 선 바로 아래다.
+  ⚠ 원소 8개 미만은 **판정에서 뺀다** — 2~3개짜리 평균은
+     한 원자가 한 번 뛰면 β 가 1 을 넘는다(단일 대형 사건). 값은 참고로 찍는다.
+
+   … T1000/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s1/T1000 S(44) β=-0.02 ratio=0.008 ⭕ framework_rigid
+      Cl  n=16   β=  0.01  ratio=  0.006  판정 sev=0
+      P   n=10   β= -0.03  ratio=  0.005  판정 sev=0
+      S   n=44   β= -0.02  ratio=  0.008  판정 sev=0
+   … T300/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s1/T300 S(44) β=0.21 ratio=0.071 ⭕ framework_rigid
+      Cl  n=16   β=  0.08  ratio=  0.043  판정 sev=0
+      P   n=10   β=  0.12  ratio=  0.023  판정 sev=0
+      S   n=44   β=  0.21  ratio=  0.071  판정 sev=0
+   … T600/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s1/T600 S(44) β=0.05 ratio=0.022 ⭕ framework_rigid
+      Cl  n=16   β=  0.04  ratio=  0.015  판정 sev=0
+      P   n=10   β=  0.15  ratio=  0.010  판정 sev=0
+      S   n=44   β=  0.05  ratio=  0.022  판정 sev=0
+   … T800/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s1/T800 S(44) β=0.09 ratio=0.009 ⭕ framework_rigid
+      Cl  n=16   β=  0.11  ratio=  0.008  판정 sev=0
+      P   n=10   β=  0.11  ratio=  0.006  판정 sev=0
+      S   n=44   β=  0.09  ratio=  0.009  판정 sev=0
+   … T1000/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s2/T1000 S(44) β=-0.00 ratio=0.006 ⭕ framework_rigid
+      Cl  n=16   β=  0.03  ratio=  0.004  판정 sev=0
+      P   n=10   β= -0.02  ratio=  0.002  판정 sev=0
+      S   n=44   β= -0.00  ratio=  0.006  판정 sev=0
+   … T300/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s2/T300 S(44) β=0.31 ratio=0.191 ⚠ framework_mobile
+      Cl  n=16   β=  0.13  ratio=  0.080  판정 sev=0
+      P   n=10   β=  0.20  ratio=  0.095  판정 sev=0
+      S   n=44   β=  0.31  ratio=  0.191  판정 sev=1
+   … T600/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s2/T600 S(44) β=0.02 ratio=0.011 ⭕ framework_rigid
+      Cl  n=16   β=  0.05  ratio=  0.007  판정 sev=0
+      P   n=10   β= -0.02  ratio=  0.005  판정 sev=0
+      S   n=44   β=  0.02  ratio=  0.011  판정 sev=0
+   … T800/traj.xyz 에서 종별 MSD 계산 (save_fs=100 fs · aimd_results.json)
+   … msd.json 에 저장 (다음부터는 즉시)
+modelc_1x2x5_124/s2/T800 S(44) β=-0.02 ratio=0.007 ⭕ framework_rigid
+      Cl  n=16   β=  0.01  ratio=  0.005  판정 sev=0
+      P   n=10   β= -0.00  ratio=  0.004  판정 sev=0
+      S   n=44   β= -0.02  ratio=  0.007  판정 sev=0
+
+  modelc_1x2x5_124/s2/T300: ⚠ 골격이 따라 움직인다 (0.30≤β<0.60) — Li 확산에 구조 이완이 섞였다. 같은 온도의 다른 조성과 β 를 나란히 볼 것 (실측 2026-08-25 멀티시드: modelc 600/800/1000 K = -0.01 / 0.03·-0.05·-0.01 / 0.27·0.04·0.01 로 7/7 rigid, b2o3 는 800 부터 0.51·0.79·0.54 — **b2o3 고유**. ⛔ 옛 주석의 '0.03/0.08 vs 0.59/0.63' 은 single-seed legacy 라 canonical_registry 2026-08-20a 가 철회한 값이었다)

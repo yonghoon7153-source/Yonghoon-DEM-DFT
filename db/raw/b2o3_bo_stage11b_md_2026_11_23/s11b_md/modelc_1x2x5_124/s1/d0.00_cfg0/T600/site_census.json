@@ -1,0 +1,55 @@
+{
+ "n_frames": 4000,
+ "dt_ps": 0.1,
+ "total_ps": 400.0,
+ "min_frames": 100,
+ "thresholds": {
+  "o_bond_A": 2.0,
+  "s_bond_A": 2.6,
+  "o_escape_A": 2.5,
+  "s_escape_A": 3.0,
+  "disp_escape_A": 2.0,
+  "min_ps": 10.0
+ },
+ "n_framework": 70,
+ "n_P_bonded_anions": 40,
+ "n_B_bonded_anions": 0,
+ "n_free": 30,
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "verdict": "framework_rigid",
+ "free_elems_tracked": [
+  "B",
+  "Cl",
+  "O",
+  "P",
+  "S"
+ ],
+ "n_events": 0,
+ "by_elem": {},
+ "events": [],
+ "margin_max_by_elem_kind": {
+  "S/P-bonded": {
+   "max_A": 2.4088618065871072,
+   "escape_A": 3.0,
+   "atom": 44
+  },
+  "P/free": {
+   "max_A": 1.5020503321461507,
+   "escape_A": 2.0,
+   "atom": 27
+  },
+  "Cl/free": {
+   "max_A": 1.9153980382536226,
+   "escape_A": 2.0,
+   "atom": 122
+  },
+  "S/free": {
+   "max_A": 1.409119767960775,
+   "escape_A": 2.0,
+   "atom": 115
+  }
+ },
+ "⛔": "이 판정은 '자리를 떠났나' 만 본다. β 경보는 지우지 않는다 — 결과 파일에 병기한다.",
+ "traj": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/modelc_1x2x5_124/s1/d0.00_cfg0/T600/traj.xyz",
+ "card": "/data/work/wt_s11b_read/db/properties/lpsocl_box331_closure_amendment_2026_09_11.json"
+}

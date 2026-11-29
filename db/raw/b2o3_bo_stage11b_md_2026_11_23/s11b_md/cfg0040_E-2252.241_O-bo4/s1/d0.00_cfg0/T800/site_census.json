@@ -1,0 +1,223 @@
+{
+ "n_frames": 4000,
+ "dt_ps": 0.1,
+ "total_ps": 400.0,
+ "min_frames": 100,
+ "thresholds": {
+  "o_bond_A": 2.0,
+  "s_bond_A": 2.6,
+  "o_escape_A": 2.5,
+  "s_escape_A": 3.0,
+  "disp_escape_A": 2.0,
+  "min_ps": 10.0
+ },
+ "n_framework": 70,
+ "n_P_bonded_anions": 32,
+ "n_B_bonded_anions": 6,
+ "n_free": 32,
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "verdict": "framework_mobile",
+ "free_elems_tracked": [
+  "B",
+  "Cl",
+  "O",
+  "P",
+  "S"
+ ],
+ "n_events": 16,
+ "by_elem": {
+  "S": {
+   "events": 8,
+   "n_atoms": 2,
+   "atoms": [
+    39,
+    111
+   ]
+  },
+  "Cl": {
+   "events": 3,
+   "n_atoms": 2,
+   "atoms": [
+    54,
+    116
+   ]
+  },
+  "B": {
+   "events": 5,
+   "n_atoms": 1,
+   "atoms": [
+    91
+   ]
+  }
+ },
+ "events": [
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 39,
+   "start_ps": 52.900000000000006,
+   "length_ps": 22.1,
+   "peak_disp_A": 4.70341191639629
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 39,
+   "start_ps": 253.8,
+   "length_ps": 28.6,
+   "peak_disp_A": 5.092425095916151
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 39,
+   "start_ps": 301.2,
+   "length_ps": 98.80000000000001,
+   "peak_disp_A": 4.381582505916779
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 54,
+   "start_ps": 40.5,
+   "length_ps": 359.5,
+   "peak_disp_A": 9.364651035650844
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 91,
+   "start_ps": 37.800000000000004,
+   "length_ps": 18.6,
+   "peak_disp_A": 4.306400696203971
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 91,
+   "start_ps": 67.9,
+   "length_ps": 11.4,
+   "peak_disp_A": 3.922373847314774
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 91,
+   "start_ps": 79.5,
+   "length_ps": 13.5,
+   "peak_disp_A": 3.5635720191750506
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 91,
+   "start_ps": 93.2,
+   "length_ps": 39.1,
+   "peak_disp_A": 3.936940155952929
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 91,
+   "start_ps": 306.0,
+   "length_ps": 94.0,
+   "peak_disp_A": 5.372858420203032
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 111,
+   "start_ps": 38.400000000000006,
+   "length_ps": 14.4,
+   "peak_disp_A": 3.536196786620905
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 111,
+   "start_ps": 86.0,
+   "length_ps": 39.400000000000006,
+   "peak_disp_A": 5.095965154780634
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 111,
+   "start_ps": 257.0,
+   "length_ps": 17.400000000000002,
+   "peak_disp_A": 3.6437626156214677
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 111,
+   "start_ps": 278.3,
+   "length_ps": 96.5,
+   "peak_disp_A": 3.854668702131828
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 111,
+   "start_ps": 374.90000000000003,
+   "length_ps": 25.1,
+   "peak_disp_A": 3.826524558396054
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 116,
+   "start_ps": 37.1,
+   "length_ps": 186.9,
+   "peak_disp_A": 9.298315800877639
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 116,
+   "start_ps": 278.7,
+   "length_ps": 121.30000000000001,
+   "peak_disp_A": 5.318227000787866
+  }
+ ],
+ "margin_max_by_elem_kind": {
+  "S/P-bonded": {
+   "max_A": 2.734507190561956,
+   "escape_A": 3.0,
+   "atom": 95
+  },
+  "S/B-bonded": {
+   "max_A": 3.465190784713625,
+   "escape_A": 3.0,
+   "atom": 96
+  },
+  "O/B-bonded": {
+   "max_A": 1.605811987967659,
+   "escape_A": 2.5,
+   "atom": 49
+  },
+  "P/free": {
+   "max_A": 1.9583562579826517,
+   "escape_A": 2.0,
+   "atom": 30
+  },
+  "B/free": {
+   "max_A": 5.372858420203032,
+   "escape_A": 2.0,
+   "atom": 91
+  },
+  "S/free": {
+   "max_A": 5.095965154780634,
+   "escape_A": 2.0,
+   "atom": 111
+  },
+  "Cl/free": {
+   "max_A": 9.364651035650844,
+   "escape_A": 2.0,
+   "atom": 54
+  }
+ },
+ "⛔": "이 판정은 '자리를 떠났나' 만 본다. β 경보는 지우지 않는다 — 결과 파일에 병기한다.",
+ "traj": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T800/traj.xyz",
+ "card": "/data/work/wt_s11b_read/db/properties/lpsocl_box331_closure_amendment_2026_09_11.json"
+}

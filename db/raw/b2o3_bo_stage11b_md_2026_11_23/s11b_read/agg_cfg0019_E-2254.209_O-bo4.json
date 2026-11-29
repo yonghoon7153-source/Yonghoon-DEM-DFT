@@ -1,0 +1,1216 @@
+{
+ "schema": "framework_event_rate_aggregate/v1",
+ "group_definition": {
+  "P_center": "census kind=free · elem=P",
+  "S_free": "census kind=free · elem=S",
+  "Cl": "census kind=free · elem=Cl",
+  "P-bonded_S": "census kind=P-bonded · elem=S",
+  "P-bonded_O": "census kind=P-bonded · elem=O",
+  "free_O": "census kind=free · elem=O",
+  "B_center": "census kind=free · elem=B",
+  "B-bonded_S": "census kind=B-bonded · elem=S",
+  "B-bonded_O": "census kind=B-bonded · elem=O"
+ },
+ "group_n_card": {
+  "P_center": 8,
+  "S_free": 6,
+  "Cl": 16
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "T_K": 1000.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T1000/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 8,
+     "N_at": 2,
+     "t1_ps": 26.200000000000003
+    },
+    "Cl": {
+     "N_ev": 4,
+     "N_at": 2,
+     "t1_ps": 25.900000000000002
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 1,
+     "N_at": 1,
+     "t1_ps": 104.5
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 300.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T300/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 600.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T600/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 4,
+     "N_at": 1,
+     "t1_ps": 214.5
+    },
+    "Cl": {
+     "N_ev": 1,
+     "N_at": 1,
+     "t1_ps": 343.1
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 2,
+     "N_at": 1,
+     "t1_ps": 151.5
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "T_K": 800.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s1/d0.00_cfg0/T800/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 3,
+     "N_at": 2,
+     "t1_ps": 53.300000000000004
+    },
+    "Cl": {
+     "N_ev": 2,
+     "N_at": 1,
+     "t1_ps": 148.3
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 1,
+     "N_at": 1,
+     "t1_ps": 300.90000000000003
+    },
+    "B-bonded_S": {
+     "N_ev": 3,
+     "N_at": 1,
+     "t1_ps": 160.4
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 1000.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T1000/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 3,
+     "N_at": 3,
+     "t1_ps": 212.3
+    },
+    "S_free": {
+     "N_ev": 11,
+     "N_at": 3,
+     "t1_ps": 100.2
+    },
+    "Cl": {
+     "N_ev": 13,
+     "N_at": 9,
+     "t1_ps": 22.6
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 2,
+     "N_at": 1,
+     "t1_ps": 16.5
+    },
+    "B-bonded_S": {
+     "N_ev": 10,
+     "N_at": 3,
+     "t1_ps": 16.8
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 300.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T300/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_rigid",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 600.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T600/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "Cl": {
+     "N_ev": 1,
+     "N_at": 1,
+     "t1_ps": 171.60000000000002
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "T_K": 800.0,
+   "path": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T800/site_census.json",
+   "n_frames": 4000,
+   "dt_ps": 0.1,
+   "total_ps": 400.0,
+   "n_free": 32,
+   "n_P_bonded_anions": 32,
+   "verdict": "framework_mobile",
+   "groups": {
+    "P_center": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "S_free": {
+     "N_ev": 6,
+     "N_at": 2,
+     "t1_ps": 88.10000000000001
+    },
+    "Cl": {
+     "N_ev": 2,
+     "N_at": 2,
+     "t1_ps": 143.5
+    },
+    "P-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "P-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "free_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B_center": {
+     "N_ev": 1,
+     "N_at": 1,
+     "t1_ps": 111.7
+    },
+    "B-bonded_S": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    },
+    "B-bonded_O": {
+     "N_ev": 0,
+     "N_at": 0,
+     "t1_ps": null
+    }
+   }
+  }
+ ],
+ "by_T": {
+  "300": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "Cl": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "600": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 4,
+     "rate_per_ns_cell": 5.0,
+     "ci95": {
+      "lo": 1.362331717032906,
+      "hi": 12.801985844254617,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 1,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 1,
+     "per_run_N_ev": [
+      4,
+      0
+     ],
+     "dispersion_index_var_over_mean": 4.0,
+     "moved_atom_fraction": 0.08333333333333333
+    },
+    "Cl": {
+     "sum_N_ev": 2,
+     "rate_per_ns_cell": 2.5,
+     "ci95": {
+      "lo": 0.3027615981799562,
+      "hi": 9.03085958465495,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 257.35,
+     "sum_N_at": 2,
+     "per_run_N_ev": [
+      1,
+      1
+     ],
+     "dispersion_index_var_over_mean": 0.0,
+     "moved_atom_fraction": 0.0625
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 2,
+     "rate_per_ns_cell": 2.5,
+     "ci95": {
+      "lo": 0.3027615981799562,
+      "hi": 9.03085958465495,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 1,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 1,
+     "per_run_N_ev": [
+      2,
+      0
+     ],
+     "dispersion_index_var_over_mean": 2.0
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "800": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null,
+     "moved_atom_fraction": 0.0
+    },
+    "S_free": {
+     "sum_N_ev": 9,
+     "rate_per_ns_cell": 11.25,
+     "ci95": {
+      "lo": 5.144216371722917,
+      "hi": 21.356004314273957,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 70.7,
+     "sum_N_at": 4,
+     "per_run_N_ev": [
+      3,
+      6
+     ],
+     "dispersion_index_var_over_mean": 1.0,
+     "moved_atom_fraction": 0.3333333333333333
+    },
+    "Cl": {
+     "sum_N_ev": 4,
+     "rate_per_ns_cell": 5.0,
+     "ci95": {
+      "lo": 1.362331717032906,
+      "hi": 12.801985844254617,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 145.9,
+     "sum_N_at": 3,
+     "per_run_N_ev": [
+      2,
+      2
+     ],
+     "dispersion_index_var_over_mean": 0.0,
+     "moved_atom_fraction": 0.09375
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 2,
+     "rate_per_ns_cell": 2.5,
+     "ci95": {
+      "lo": 0.3027615981799562,
+      "hi": 9.03085958465495,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 206.3,
+     "sum_N_at": 2,
+     "per_run_N_ev": [
+      1,
+      1
+     ],
+     "dispersion_index_var_over_mean": 0.0
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 3,
+     "rate_per_ns_cell": 3.75,
+     "ci95": {
+      "lo": 0.7733401536195017,
+      "hi": 10.959091337177904,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 1,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 1,
+     "per_run_N_ev": [
+      3,
+      0
+     ],
+     "dispersion_index_var_over_mean": 3.0
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  },
+  "1000": {
+   "n_runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "exposure_ns": 0.8,
+   "groups": {
+    "P_center": {
+     "sum_N_ev": 3,
+     "rate_per_ns_cell": 3.75,
+     "ci95": {
+      "lo": 0.7733401536195017,
+      "hi": 10.959091337177904,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 1,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 3,
+     "per_run_N_ev": [
+      0,
+      3
+     ],
+     "dispersion_index_var_over_mean": 3.0,
+     "moved_atom_fraction": 0.1875
+    },
+    "S_free": {
+     "sum_N_ev": 19,
+     "rate_per_ns_cell": 23.75,
+     "ci95": {
+      "lo": 14.299051455458413,
+      "hi": 37.088566964481984,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 63.2,
+     "sum_N_at": 5,
+     "per_run_N_ev": [
+      8,
+      11
+     ],
+     "dispersion_index_var_over_mean": 0.47368421052631576,
+     "moved_atom_fraction": 0.4166666666666667
+    },
+    "Cl": {
+     "sum_N_ev": 17,
+     "rate_per_ns_cell": 21.25,
+     "ci95": {
+      "lo": 12.378908087009117,
+      "hi": 34.023308519883265,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 24.25,
+     "sum_N_at": 11,
+     "per_run_N_ev": [
+      4,
+      13
+     ],
+     "dispersion_index_var_over_mean": 4.764705882352941,
+     "moved_atom_fraction": 0.34375
+    },
+    "P-bonded_S": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "P-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "free_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    },
+    "B_center": {
+     "sum_N_ev": 3,
+     "rate_per_ns_cell": 3.75,
+     "ci95": {
+      "lo": 0.7733401536195017,
+      "hi": 10.959091337177904,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 2,
+     "k_of": 2,
+     "t1_median_ps": 60.5,
+     "sum_N_at": 2,
+     "per_run_N_ev": [
+      1,
+      2
+     ],
+     "dispersion_index_var_over_mean": 0.3333333333333333
+    },
+    "B-bonded_S": {
+     "sum_N_ev": 10,
+     "rate_per_ns_cell": 12.5,
+     "ci95": {
+      "lo": 5.994235870165541,
+      "hi": 22.98794505252222,
+      "kind": "Garwood two-sided 95 %"
+     },
+     "k_runs": 1,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 3,
+     "per_run_N_ev": [
+      0,
+      10
+     ],
+     "dispersion_index_var_over_mean": 10.0
+    },
+    "B-bonded_O": {
+     "sum_N_ev": 0,
+     "rate_per_ns_cell": 0.0,
+     "ci95": {
+      "lo": 0.0,
+      "hi": 3.7446653419424867,
+      "kind": "one-sided 95 % upper (n = 0)"
+     },
+     "k_runs": 0,
+     "k_of": 2,
+     "t1_median_ps": "> 400",
+     "sum_N_at": 0,
+     "per_run_N_ev": [
+      0,
+      0
+     ],
+     "dispersion_index_var_over_mean": null
+    }
+   }
+  }
+ },
+ "apparent_activation": {
+  "P_center": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 0 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  },
+  "S_free": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 1 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  },
+  "Cl": {
+   "fitted": false,
+   "why": "사건 ≥ 10 인 온도 1 개 < 2 — 카드 조건 미충족 · 맞추지 않는다"
+  }
+ },
+ "sealed_sentences": [
+  "이 셀·이 프로토콜에서 300 K 의 골격은 2 × 400 ps 동안 자리를 떠나지 않았다 (사건 빈도 단측 95 % 상한 ≈ 3.7 /ns/셀).",
+  "600 K · P_center: 사건 0 (2 × 400 ps · 단측 95 % 상한 ≈ 3.74 /ns/셀).",
+  "600 K 에서 S_free 사건 빈도는 5.00 /ns/셀 [1.36, 12.80] 이고 2런 중 1 런에서 났다.",
+  "600 K 에서 Cl 사건 빈도는 2.50 /ns/셀 [0.30, 9.03] 이고 2런 중 2 런에서 났다.",
+  "800 K · P_center: 사건 0 (2 × 400 ps · 단측 95 % 상한 ≈ 3.74 /ns/셀).",
+  "800 K 에서 S_free 사건 빈도는 11.25 /ns/셀 [5.14, 21.36] 이고 2런 중 2 런에서 났다.",
+  "800 K 에서 Cl 사건 빈도는 5.00 /ns/셀 [1.36, 12.80] 이고 2런 중 2 런에서 났다.",
+  "1000 K 에서 P_center 사건 빈도는 3.75 /ns/셀 [0.77, 10.96] 이고 2런 중 1 런에서 났다.",
+  "1000 K 에서 S_free 사건 빈도는 23.75 /ns/셀 [14.30, 37.09] 이고 2런 중 2 런에서 났다.",
+  "1000 K 에서 Cl 사건 빈도는 21.25 /ns/셀 [12.38, 34.02] 이고 2런 중 2 런에서 났다."
+ ],
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "⚠": "census v2 — P · B 중심 결합 음이온 (B 에 붙은 S · O 는 B-bonded · 자유 S 아님) · B 중심 이동 (B_center)",
+ "B_center": "센다 (모든 census 파일이 v2)"
+}

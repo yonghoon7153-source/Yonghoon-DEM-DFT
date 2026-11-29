@@ -1,0 +1,437 @@
+{
+ "n_frames": 4000,
+ "dt_ps": 0.1,
+ "total_ps": 400.0,
+ "min_frames": 100,
+ "thresholds": {
+  "o_bond_A": 2.0,
+  "s_bond_A": 2.6,
+  "o_escape_A": 2.5,
+  "s_escape_A": 3.0,
+  "disp_escape_A": 2.0,
+  "min_ps": 10.0
+ },
+ "n_framework": 70,
+ "n_P_bonded_anions": 32,
+ "n_B_bonded_anions": 6,
+ "n_free": 32,
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "verdict": "framework_mobile",
+ "free_elems_tracked": [
+  "B",
+  "Cl",
+  "O",
+  "P",
+  "S"
+ ],
+ "n_events": 39,
+ "by_elem": {
+  "S": {
+   "events": 21,
+   "n_atoms": 6,
+   "atoms": [
+    33,
+    38,
+    40,
+    43,
+    50,
+    115
+   ]
+  },
+  "P": {
+   "events": 3,
+   "n_atoms": 3,
+   "atoms": [
+    29,
+    90,
+    91
+   ]
+  },
+  "B": {
+   "events": 2,
+   "n_atoms": 1,
+   "atoms": [
+    30
+   ]
+  },
+  "Cl": {
+   "events": 13,
+   "n_atoms": 9,
+   "atoms": [
+    54,
+    55,
+    59,
+    60,
+    116,
+    117,
+    120,
+    121,
+    122
+   ]
+  }
+ },
+ "events": [
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 33,
+   "P": 28,
+   "start_ps": 317.40000000000003,
+   "length_ps": 16.1,
+   "peak_dP_A": 5.348757106414631
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 33,
+   "P": 28,
+   "start_ps": 333.6,
+   "length_ps": 66.4,
+   "peak_dP_A": 5.5486576517315225
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 43,
+   "P": 28,
+   "start_ps": 254.70000000000002,
+   "length_ps": 24.900000000000002,
+   "peak_dP_A": 5.015201551887249
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 16.8,
+   "length_ps": 17.900000000000002,
+   "peak_dP_A": 5.122290895815453
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 34.800000000000004,
+   "length_ps": 70.8,
+   "peak_dP_A": 5.60822503239
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 116.2,
+   "length_ps": 32.7,
+   "peak_dP_A": 4.780241813099446
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 149.0,
+   "length_ps": 20.200000000000003,
+   "peak_dP_A": 4.74749292658074
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 169.3,
+   "length_ps": 11.8,
+   "peak_dP_A": 4.693495830885746
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 182.10000000000002,
+   "length_ps": 35.4,
+   "peak_dP_A": 4.964140499931811
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 50,
+   "P": 30,
+   "start_ps": 342.40000000000003,
+   "length_ps": 57.6,
+   "peak_dP_A": 8.251269957057163
+  },
+  {
+   "kind": "free",
+   "elem": "P",
+   "atom": 29,
+   "start_ps": 212.3,
+   "length_ps": 89.9,
+   "peak_disp_A": 6.388647000851927
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 30,
+   "start_ps": 16.5,
+   "length_ps": 236.5,
+   "peak_disp_A": 6.455855936923588
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 30,
+   "start_ps": 255.20000000000002,
+   "length_ps": 144.8,
+   "peak_disp_A": 8.894613682713588
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 38,
+   "start_ps": 111.10000000000001,
+   "length_ps": 19.5,
+   "peak_disp_A": 4.081206896890308
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 38,
+   "start_ps": 130.8,
+   "length_ps": 35.2,
+   "peak_disp_A": 4.3392253598534545
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 38,
+   "start_ps": 198.0,
+   "length_ps": 15.600000000000001,
+   "peak_disp_A": 3.3706836421398645
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 38,
+   "start_ps": 267.0,
+   "length_ps": 52.0,
+   "peak_disp_A": 4.810266320987137
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 38,
+   "start_ps": 322.1,
+   "length_ps": 77.9,
+   "peak_disp_A": 6.99775819150614
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 40,
+   "start_ps": 100.2,
+   "length_ps": 10.5,
+   "peak_disp_A": 3.7015618808396056
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 40,
+   "start_ps": 110.80000000000001,
+   "length_ps": 31.8,
+   "peak_disp_A": 3.9693859706736605
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 40,
+   "start_ps": 143.3,
+   "length_ps": 56.900000000000006,
+   "peak_disp_A": 3.9667392393792134
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 40,
+   "start_ps": 203.70000000000002,
+   "length_ps": 196.3,
+   "peak_disp_A": 15.967717221280651
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 54,
+   "start_ps": 210.8,
+   "length_ps": 93.10000000000001,
+   "peak_disp_A": 7.08875011671268
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 54,
+   "start_ps": 331.90000000000003,
+   "length_ps": 68.10000000000001,
+   "peak_disp_A": 10.100048703015888
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 55,
+   "start_ps": 86.80000000000001,
+   "length_ps": 313.20000000000005,
+   "peak_disp_A": 21.09156533902372
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 59,
+   "start_ps": 335.90000000000003,
+   "length_ps": 15.0,
+   "peak_disp_A": 6.1597194138220495
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 59,
+   "start_ps": 351.8,
+   "length_ps": 48.2,
+   "peak_disp_A": 5.398795760311811
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 60,
+   "start_ps": 24.1,
+   "length_ps": 375.90000000000003,
+   "peak_disp_A": 11.155617428490089
+  },
+  {
+   "kind": "free",
+   "elem": "P",
+   "atom": 90,
+   "start_ps": 379.3,
+   "length_ps": 20.700000000000003,
+   "peak_disp_A": 4.230608191446961
+  },
+  {
+   "kind": "free",
+   "elem": "P",
+   "atom": 91,
+   "start_ps": 381.8,
+   "length_ps": 18.2,
+   "peak_disp_A": 4.625354715547275
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 115,
+   "start_ps": 336.0,
+   "length_ps": 12.9,
+   "peak_disp_A": 5.168328588657418
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 115,
+   "start_ps": 359.3,
+   "length_ps": 40.7,
+   "peak_disp_A": 5.012528524690403
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 116,
+   "start_ps": 276.90000000000003,
+   "length_ps": 102.60000000000001,
+   "peak_disp_A": 6.26583933298676
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 116,
+   "start_ps": 384.20000000000005,
+   "length_ps": 15.8,
+   "peak_disp_A": 5.500165134654009
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 117,
+   "start_ps": 22.6,
+   "length_ps": 377.40000000000003,
+   "peak_disp_A": 10.662997065732196
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 120,
+   "start_ps": 378.90000000000003,
+   "length_ps": 15.0,
+   "peak_disp_A": 4.4733943592323016
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 121,
+   "start_ps": 265.7,
+   "length_ps": 134.3,
+   "peak_disp_A": 8.97719083525289
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 122,
+   "start_ps": 227.20000000000002,
+   "length_ps": 138.0,
+   "peak_disp_A": 7.358912920644108
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 122,
+   "start_ps": 366.3,
+   "length_ps": 33.7,
+   "peak_disp_A": 7.332136328612962
+  }
+ ],
+ "margin_max_by_elem_kind": {
+  "S/P-bonded": {
+   "max_A": 2.7134987831412167,
+   "escape_A": 3.0,
+   "atom": 47
+  },
+  "S/B-bonded": {
+   "max_A": 8.251269957057163,
+   "escape_A": 3.0,
+   "atom": 50
+  },
+  "O/B-bonded": {
+   "max_A": 1.6476863264236983,
+   "escape_A": 2.5,
+   "atom": 35
+  },
+  "P/free": {
+   "max_A": 6.388647000851927,
+   "escape_A": 2.0,
+   "atom": 29
+  },
+  "B/free": {
+   "max_A": 8.894613682713588,
+   "escape_A": 2.0,
+   "atom": 30
+  },
+  "S/free": {
+   "max_A": 15.967717221280651,
+   "escape_A": 2.0,
+   "atom": 40
+  },
+  "Cl/free": {
+   "max_A": 21.09156533902372,
+   "escape_A": 2.0,
+   "atom": 55
+  }
+ },
+ "⛔": "이 판정은 '자리를 떠났나' 만 본다. β 경보는 지우지 않는다 — 결과 파일에 병기한다.",
+ "traj": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0019_E-2254.209_O-bo4/s2/d0.00_cfg0/T1000/traj.xyz",
+ "card": "/data/work/wt_s11b_read/db/properties/lpsocl_box331_closure_amendment_2026_09_11.json"
+}

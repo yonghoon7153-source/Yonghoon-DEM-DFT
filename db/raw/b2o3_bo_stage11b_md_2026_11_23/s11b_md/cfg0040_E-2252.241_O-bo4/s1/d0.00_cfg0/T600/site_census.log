@@ -1,0 +1,13 @@
+문턱 ← lpsocl_box331_closure_amendment_2026_09_11.json: {'o_bond_A': 2.0, 's_bond_A': 2.6, 'o_escape_A': 2.5, 's_escape_A': 3.0, 'disp_escape_A': 2.0, 'min_ps': 10.0}
+[/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T600/traj.xyz] frames=4000 dt=0.1 ps total=400.0 ps · 골격 70 (P결합 음이온 32 · 자유 32)
+  ★ 판정: **framework_mobile** · 이벤트 2
+    S: 1 이벤트 · 원자 1개 [96]
+    Cl: 1 이벤트 · 원자 1개 [116]
+    여유 B/free: 최대 2.14 Å / 문턱 2.0 Å (원자 91)
+    여유 Cl/free: 최대 5.57 Å / 문턱 2.0 Å (원자 116)
+    여유 O/B-bonded: 최대 1.54 Å / 문턱 2.5 Å (원자 106)
+    여유 P/free: 최대 1.55 Å / 문턱 2.0 Å (원자 89)
+    여유 S/B-bonded: 최대 2.41 Å / 문턱 3.0 Å (원자 111)
+    여유 S/P-bonded: 최대 2.44 Å / 문턱 3.0 Å (원자 45)
+    여유 S/free: 최대 4.24 Å / 문턱 2.0 Å (원자 96)
+-> /data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0040_E-2252.241_O-bo4/s1/d0.00_cfg0/T600/site_census.json

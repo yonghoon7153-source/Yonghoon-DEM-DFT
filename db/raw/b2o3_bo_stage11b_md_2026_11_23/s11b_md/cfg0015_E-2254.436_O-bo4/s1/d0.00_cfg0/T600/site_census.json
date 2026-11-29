@@ -1,0 +1,213 @@
+{
+ "n_frames": 4000,
+ "dt_ps": 0.1,
+ "total_ps": 400.0,
+ "min_frames": 100,
+ "thresholds": {
+  "o_bond_A": 2.0,
+  "s_bond_A": 2.6,
+  "o_escape_A": 2.5,
+  "s_escape_A": 3.0,
+  "disp_escape_A": 2.0,
+  "min_ps": 10.0
+ },
+ "n_framework": 70,
+ "n_P_bonded_anions": 32,
+ "n_B_bonded_anions": 6,
+ "n_free": 32,
+ "census_rules": "v2 (2026-11-09 · P · B 중심 결합 음이온 · B 중심 이동)",
+ "verdict": "framework_mobile",
+ "free_elems_tracked": [
+  "B",
+  "Cl",
+  "O",
+  "P",
+  "S"
+ ],
+ "n_events": 14,
+ "by_elem": {
+  "S": {
+   "events": 8,
+   "n_atoms": 3,
+   "atoms": [
+    40,
+    45,
+    47
+   ]
+  },
+  "B": {
+   "events": 1,
+   "n_atoms": 1,
+   "atoms": [
+    27
+   ]
+  },
+  "Cl": {
+   "events": 5,
+   "n_atoms": 1,
+   "atoms": [
+    52
+   ]
+  }
+ },
+ "events": [
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 40,
+   "P": 30,
+   "start_ps": 102.5,
+   "length_ps": 12.600000000000001,
+   "peak_dP_A": 3.9295583336578743
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 40,
+   "P": 30,
+   "start_ps": 162.3,
+   "length_ps": 14.700000000000001,
+   "peak_dP_A": 4.086905223594036
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 40,
+   "P": 30,
+   "start_ps": 178.20000000000002,
+   "length_ps": 21.3,
+   "peak_dP_A": 4.1256489167023505
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 45,
+   "P": 30,
+   "start_ps": 242.8,
+   "length_ps": 15.200000000000001,
+   "peak_dP_A": 4.068798783832939
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 45,
+   "P": 30,
+   "start_ps": 269.0,
+   "length_ps": 14.3,
+   "peak_dP_A": 4.146344983249325
+  },
+  {
+   "kind": "B-bonded",
+   "elem": "S",
+   "atom": 45,
+   "P": 30,
+   "start_ps": 286.1,
+   "length_ps": 15.3,
+   "peak_dP_A": 3.8970120977715323
+  },
+  {
+   "kind": "free",
+   "elem": "B",
+   "atom": 27,
+   "start_ps": 301.8,
+   "length_ps": 98.2,
+   "peak_disp_A": 4.314469367106642
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 47,
+   "start_ps": 276.7,
+   "length_ps": 12.100000000000001,
+   "peak_disp_A": 4.086511382158595
+  },
+  {
+   "kind": "free",
+   "elem": "S",
+   "atom": 47,
+   "start_ps": 297.3,
+   "length_ps": 102.7,
+   "peak_disp_A": 4.313649877938504
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 52,
+   "start_ps": 23.6,
+   "length_ps": 36.800000000000004,
+   "peak_disp_A": 3.878775882892713
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 52,
+   "start_ps": 60.800000000000004,
+   "length_ps": 38.2,
+   "peak_disp_A": 3.8730746871014903
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 52,
+   "start_ps": 100.60000000000001,
+   "length_ps": 125.2,
+   "peak_disp_A": 4.124335055118294
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 52,
+   "start_ps": 225.9,
+   "length_ps": 27.1,
+   "peak_disp_A": 4.121078867592139
+  },
+  {
+   "kind": "free",
+   "elem": "Cl",
+   "atom": 52,
+   "start_ps": 302.7,
+   "length_ps": 97.30000000000001,
+   "peak_disp_A": 4.603418105584007
+  }
+ ],
+ "margin_max_by_elem_kind": {
+  "O/B-bonded": {
+   "max_A": 1.6222745965467844,
+   "escape_A": 2.5,
+   "atom": 32
+  },
+  "S/P-bonded": {
+   "max_A": 2.4079895351025424,
+   "escape_A": 3.0,
+   "atom": 34
+  },
+  "S/B-bonded": {
+   "max_A": 4.146344983249325,
+   "escape_A": 3.0,
+   "atom": 45
+  },
+  "B/free": {
+   "max_A": 4.314469367106642,
+   "escape_A": 2.0,
+   "atom": 27
+  },
+  "P/free": {
+   "max_A": 1.6494321763059048,
+   "escape_A": 2.0,
+   "atom": 28
+  },
+  "S/free": {
+   "max_A": 4.313649877938504,
+   "escape_A": 2.0,
+   "atom": 47
+  },
+  "Cl/free": {
+   "max_A": 4.603418105584007,
+   "escape_A": 2.0,
+   "atom": 52
+  }
+ },
+ "⛔": "이 판정은 '자리를 떠났나' 만 본다. β 경보는 지우지 않는다 — 결과 파일에 병기한다.",
+ "traj": "/data/work/runs/b2o3_bo_2026_11_09/s11b_md/cfg0015_E-2254.436_O-bo4/s1/d0.00_cfg0/T600/traj.xyz",
+ "card": "/data/work/wt_s11b_read/db/properties/lpsocl_box331_closure_amendment_2026_09_11.json"
+}
