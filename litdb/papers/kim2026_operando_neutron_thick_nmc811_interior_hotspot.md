@@ -298,6 +298,7 @@ Si (N/P ≈ 1.1) / LPSCl 시트 / **LiNbO₃ 코팅 NMC811 건식 복합양극 (
 - 우리 랩 · 바이모달: `kang2025_toughened_bimodal_nca_lzo` · `shi2019_high_am_loading_particle_size_assb`.
 - 세미나 짝: `liu2024_sc_ni90_sulfur_coating_sulfide_assb`.
 - 같은 방법 선행 [메인 세션 연결 2026-11-30]: [`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`](ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode.md) — 이 논문 ref [20] (operando 중성자 영상 · SE 함량 경사 촉매전해질 — 이 논문의 대립 선행)
+- 이 논문 참고 [26] · [23] 원 논문 카드 [메인 세션 연결 2026-11-30]: [`adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model`](adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model.md) ([26] · TWIF-Li — 상별 τ 로 가중한 두 거리와 계면 Li 가용량으로 플럭스를 나눈 2D 모델 · σ 값 없음) · [`wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode`](wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode.md) ([23] · OCV 기울기 · 반응 균일도 수 λ — §7-2 (iii) 후보 기전).
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

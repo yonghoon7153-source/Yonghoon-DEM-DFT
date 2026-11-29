@@ -488,6 +488,7 @@
 - 도전재: `koo2026_swcnt_sheath_thick_electrode` · `liu2025_dry_processing_high_energy_li_batteries_review`.
 - 코어-셸 · 건식 코팅 (전고체 쪽 짝): `kim2024_optimal_cathode_composite_mechanical_mixing_se_coverage` · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` · `nakamura2020_dry_coating_ncm_li3ps4_core_shell` · `kissel2026_mechanofusion_derived_cathode_composite_microstructures_scalable`.
 - LMR: `du2022_lmro_lpscl_reversible_redox_assb` · τ 정의: `nguyen2020_electrode_tortuosity_factor`.
+- 참고 [102] 원 논문 카드 [메인 세션 연결 2026-11-30]: [`hou2022_mechanofusion_coating_bulk_charging_pathways_ni_rich`](hou2022_mechanofusion_coating_bulk_charging_pathways_ni_rich.md) — 동종 NMC 미분 자기코팅 MF (약 45 g · 3,600 rpm · 60 min · 층 160 ± 20 nm) → 탈리튬 뒤 표면 껍질의 고-SoC 몫 27.9 → 13.8 % · 1 C 50 회 유지율 85.9 → 93.0 % (액체 반쪽전지 · LPSCl 없음).
 
 ## Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

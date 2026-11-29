@@ -508,6 +508,7 @@
 - `koo2026_swcnt_sheath_thick_electrode` · `kim2026_charge_engineered_cnf_binder` — 다른 1D 탄소 (SWCNT · CNF).
 - `patil1987_self_doped_conducting_polymers` — 같은 INDEX 절(첨가제/바인더 상 앵커)의 SDCP σ 짝 카드: **VGCF 는 [분말 ↔ 단섬유] 밴드가 이 논문으로 원문 확인됐고, SDCP 는 밴드 자체가 없다** (CL-61).
 - `wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni` · `aminchiang2016_nmc_electronic_ionic_transport_vs_li` — 다른 상(AM)의 σ_e 입력 앵커.
+- 🔗 [메인 세션 연결 2026-11-30]: [`ozkan2010_vgcnf_mechanical_properties_tensile`](ozkan2010_vgcnf_mechanical_properties_tensile.md) — §(④) 의 Ozkan 2010 (*Carbon* 48, 239–244) 원 논문 카드: 곧게 편 Pyrograf-III 단섬유 MEMS 인장 E = PR-24-XT-PS 180 ± 60 · PR-24-XT-HHT-LD 245 ± 52 GPa · 이 논문을 참고 [5] 로 인용 (지름별 선행 강도).
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->
