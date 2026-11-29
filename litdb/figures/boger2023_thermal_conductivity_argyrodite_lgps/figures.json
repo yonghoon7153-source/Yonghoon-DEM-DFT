@@ -2,11 +2,174 @@
  "slug": "boger2023_thermal_conductivity_argyrodite_lgps",
  "dpi": 300,
  "maxpx": 3000,
- "generated": "2026-09-26",
+ "generated": "2026-11-30",
  "sources": [
-  "ae3c01977_si_001.pdf"
+  "ae3c01977_si_001.pdf",
+  "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+  "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+  "4051f7cd-149._Sup2_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf"
  ],
  "figures": [
+  {
+   "key": "fTOC",
+   "kind": "figure",
+   "label": "TOC",
+   "page": 1,
+   "file": "fig_TOC.png",
+   "caption": "Table-of-contents (abstract) graphic, PDF p.1 — no printed caption: κ vs solid-electrolyte volume fraction (porous → dense disc schematic) and a component ladder of thermal conductivities (current collector > Li metal > cathode active material > graphite > liquid electrolyte > 'This study'); no numbers.",
+   "rotated_deg": 0,
+   "bbox": [
+    422.4,
+    217.1,
+    558.4,
+    323.9
+   ],
+   "w": 567,
+   "h": 446,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.599,
+   "manual_crop": "added 2026-11-30 — extract_figures.py does not emit the TOC graphic; clip = embedded raster (xref 108, 542×420 px) + 3 pt pad",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Nyquist plot of the impedance response of Li6PS5Cl at 233 K, including the corresponding equivalent circuit (real and imaginary resistances normalized with respect to sample geometry). The first process (i.e., semicircle) can be attributed to the bulk resistance, whereas the second process is assigned to grain-boundary contributions. (b) Room-temperature total conductivities of all investigated solid electrolytes Li6PS5Cl (LPSCl), Li5.5PS4.5Cl1.5 (LPSCl1.5), Li6PS5Br (LPSBr), Li6PS5I (LPSI), and Li10GeP2S12 (LGPS). The respective activation energies of all solid electrolytes are color-coded.",
+   "rotated_deg": 0,
+   "bbox": [
+    150.0,
+    57.4,
+    456.9,
+    190.6
+   ],
+   "w": 1279,
+   "h": 556,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.759,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full page width (bbox [45.5, 54.4, 561.5, 193.6], blank 0.864); new clip = embedded raster (xref 150, native 1254×530 px = 300 ppi) + 3 pt pad",
+   "note": "(b) bar colour = activation energy (colour bar 0.25–0.45 eV) — no per-material E_A numbers are printed anywhere (main text p.6 gives only the range '290 to 410 meV'); SI Fig. S2 caption's 'Figure 1a' is a slip",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Temperature-dependent thermal diffusivities of (a) Li6PS5Cl and (c) Li10GeP2S12 confirming the low magnitude of thermal diffusivity. The volume fractions of solid electrolytes (relative densities) are color-coded. The respective (isochoric) heat capacities as a function of temperature are shown in panels (b, d), showing the expected increase with temperature and saturation to the Dulong−Petit limit at high temperatures. The heat capacity of Li10GeP2S12 was calculated based on the phonon density of states reported in the literature.39",
+   "rotated_deg": 0,
+   "bbox": [
+    150.0,
+    57.4,
+    456.9,
+    303.9
+   ],
+   "w": 1279,
+   "h": 1028,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.869,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full page width (bbox [45.5, 54.4, 561.5, 306.9], blank 0.923); new clip = embedded raster (xref 180, native 1254×1002 px = 300 ppi) + 3 pt pad",
+   "note": "legend values (relative density / volume fraction of SE) are in-figure only: Li6PS5Cl 90.9 · 88.3 · 81.5 · 81.5 · 77.8 · 75.4 % ; LGPS 82.2 · 81.7 · 72.0 · 71.5 · 68.0 · 66.3 %",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Temperature-dependent thermal conductivities for (a) Li6PS5Cl and (b) Li10GeP2S12 showing low magnitudes of thermal conductivity comparable to conventional electrolytes in Li-ion batteries. The volume fractions of solid electrolytes (relative densities) are color-coded. An increase of thermal conductivity with increasing volume fraction of solid electrolyte (decreasing porosity) is found. energies (Figure 1b) are in good agreement with literature values for all investigated materials.2,33−35 For detailed discussions of the ionic transport, the reader is referred to reports in the literature on lithium argyrodites33,35 and Li10GeP2S12. and S7), characterized by an initial decrease upon heating, followed by approximately constant values above room temperature. As this change in temperature dependence (around room temperature) coincides with a detector change in the experiments (c",
+   "rotated_deg": 0,
+   "bbox": [
+    150.0,
+    358.5,
+    456.9,
+    471.2
+   ],
+   "w": 1279,
+   "h": 471,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.849,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full page width (bbox [45.5, 355.5, 561.5, 474.2], blank 0.914); new clip = embedded raster (xref 181, native 1254×445 px = 300 ppi) + 3 pt pad",
+   "note": "two points per pellet near room temperature (detector change MCT↔InSb per SI) — Fig. 4 uses the upper one (reading, not stated)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Volume fraction-dependent room-temperature thermal conductivity described by effective medium theory showing a consistent Bruggeman exponent α for all solid electrolytes. In the top right panel, an exemplary microstructure is shown with gas-filled pores in white and the solid electrolyte in brown, having thermal conductivities of κg and κSE, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    267.0,
+    558.0,
+    436.9
+   ],
+   "w": 1021,
+   "h": 709,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.847,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full column width (bbox [309.4, 264.0, 561.5, 439.9], blank 0.855); new clip = embedded raster (xref 229, native 996×683 px = 300 ppi) + 3 pt pad",
+   "note": "★ in-figure annotations (raster only — not in the text layer): Li6PS5Cl κ_SE = 0.66±0.06, α = 2.9±0.4 · Li5.5PS4.5Cl1.5 0.53±0.04, 2.6±0.3 · Li6PS5Br 0.56±0.02, 2.7±0.2 · Li6PS5I 0.58±0.02, 2.5±0.2 · Li10GeP2S12 0.64±0.04, 2.8±0.2 (room temperature, κ_eff = κ_SE·φ_SE^α)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Temperature-dependent bulk (intrinsic) thermal con- ductivities of all investigated solid electrolytes. Reference lines indicate the expected temperature dependencies of diffuson-like (κdiff) and phonon-gas-like (κPGM) transport. The weak temperature dependencies expected to be caused by the mutual compensation of the thermal conductivity contributions of both transport mechanisms.",
+   "rotated_deg": 0,
+   "bbox": [
+    313.0,
+    278.0,
+    558.0,
+    448.3
+   ],
+   "w": 1021,
+   "h": 710,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.901,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full column width (bbox [309.4, 275.0, 561.5, 451.3], blank 0.905); new clip = embedded raster (xref 263, native 996×685 px = 300 ppi) + 3 pt pad",
+   "note": "solid line κ_PGM (legend '∝ T^-1') and dashed κ_diff are the same curves in all five panels (reading); P / DOS used are not stated",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Comparison of ionic and thermal transport showing no macroscopic correlation between both quantities. Shaded areas represent the uncertainty in thermal conductivity. Due to the nature of being a thermally activated process and its sensitivity to lattice site occupations, the ionic conductivities span approximately 6 orders of magnitude across all compositions, while changes of the thermal conductivity are contained within one order of magnitude.",
+   "rotated_deg": 0,
+   "bbox": [
+    367.4,
+    123.9,
+    503.5,
+    256.1
+   ],
+   "w": 568,
+   "h": 552,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.786,
+   "manual_crop": "recropped 2026-11-30 — extract_figures.py (no --clean) cut the full column width (bbox [309.4, 120.9, 561.5, 259.1], blank 0.889); new clip = embedded raster (xref 305, native 542×526 px = 300 ppi) + 3 pt pad",
+   "note": "x = σ_ion (log), y = κ_SE; shaded = κ uncertainty; data span ≈ 5.1 decades (caption says ~6, text says >5)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
   {
    "key": "fS1",
    "kind": "figure",
@@ -321,7 +484,831 @@
    "src": "ae3c01977_si_001.pdf",
    "blank": 0.611,
    "note": "recropped by curator 2026-09-26 — tight clip to the embedded raster. (legend label '(4c)(16e)' overlap is in the original)"
+  },
+  {
+   "key": "e01",
+   "kind": "equation",
+   "label": "eq1",
+   "page": 4,
+   "file": "eq_01_kappa_cp_rho_D.png",
+   "caption": "Equation (1), PDF p.4 (journal 10707), §2.2: κ = c_p·ρ·D — thermal conductivity from LFA thermal diffusivity D, heat capacity c_p (approximated by the computed isochoric c_V) and geometric density ρ.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    82.0,
+    294.5,
+    102.0
+   ],
+   "w": 1026,
+   "h": 84,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.983,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi, equation line incl. its number)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "e02",
+   "kind": "equation",
+   "label": "eq2",
+   "page": 4,
+   "file": "eq_02_bruggeman_general_shape_factor.png",
+   "caption": "Equation (2), PDF p.4 (journal 10707), §2.3: φ_SE(κ_SE − κ_eff)/(κ_SE + nκ_eff) + (1 − φ_SE)(κ_g − κ_eff)/(κ_g + nκ_eff) = 0 — Bruggeman form with shape factor n (corrected version; the ASAP version of Oct 10, 2023 had errors in Eq. 2, p.9 note).",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    631.0,
+    558.4,
+    664.4
+   ],
+   "w": 1026,
+   "h": 140,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.945,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi, equation line incl. its number)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "e03",
+   "kind": "equation",
+   "label": "eq3",
+   "page": 5,
+   "file": "eq_03_simplified_bruggeman_power_law.png",
+   "caption": "Equation (3), PDF p.5 (journal 10708), §2.3: κ_eff = κ_SE·φ_SE^((1+n)/n) = κ_SE·φ_SE^α — simplified Bruggeman power law used for all fits (pore conduction neglected); spherical pores n = 2 → α = 1.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    140.5,
+    294.5,
+    164.0
+   ],
+   "w": 1026,
+   "h": 99,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.961,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi, equation line incl. its number)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS01",
+   "kind": "equation",
+   "label": "eqS1",
+   "page": 8,
+   "file": "eq_S01_cp_cv_dilation_term.png",
+   "caption": "Supporting Information equation, SI p.S8 (Section S4): c_p = c_V + Bα_V²T/ρ ≈ c_V — dilation term < 0.2 % with experimental (pellet) bulk moduli.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    175.5,
+    528.0,
+    213.5
+   ],
+   "w": 1909,
+   "h": 159,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.984,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS02",
+   "kind": "equation",
+   "label": "eqS2",
+   "page": 8,
+   "file": "eq_S02_cv_from_phonon_dos.png",
+   "caption": "Supporting Information equation, SI p.S8 (Section S4): c_V from the phonon density of states g(ω) (harmonic Einstein-function integral, 3R/M̄_w prefactor).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    451.5,
+    528.0,
+    508.5
+   ],
+   "w": 1909,
+   "h": 238,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.966,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS03_04",
+   "kind": "equation",
+   "label": "eqS3-S4",
+   "page": 9,
+   "file": "eq_S03_S04_wiedemann_franz_ionic_lorenz.png",
+   "caption": "Supporting Information equation, SI p.S9 (Section S5): Wiedemann–Franz κ_e = L0·T·σ_e and the ionic Lorenz number (Rice & Roth) κ_i = L_i·T·σ_i, L_i = 9L0/(2π²z²)·E_A/(k_BT).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    575.5,
+    528.0,
+    676.5
+   ],
+   "w": 1909,
+   "h": 422,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.96,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS05_06",
+   "kind": "equation",
+   "label": "eqS5-S6",
+   "page": 10,
+   "file": "eq_S05_S06_voigt_reuss_bounds.png",
+   "caption": "Supporting Information equation, SI p.S10 (Section S6): Voigt (parallel) and Reuss (series) bounds for κ_eff.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    353.5,
+    528.0,
+    452.5
+   ],
+   "w": 1909,
+   "h": 414,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.983,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS07",
+   "kind": "equation",
+   "label": "eqS7",
+   "page": 11,
+   "file": "eq_S07_maxwell_dilute.png",
+   "caption": "Supporting Information equation, SI p.S11 (Section S6): Maxwell model (dilute inclusions).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    174.5,
+    528.0,
+    236.5
+   ],
+   "w": 1909,
+   "h": 259,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.962,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS08",
+   "kind": "equation",
+   "label": "eqS8",
+   "page": 11,
+   "file": "eq_S08_bruggeman_general_alpha.png",
+   "caption": "Supporting Information equation, SI p.S11 (Section S6): general (differential) Bruggeman form with exponent α; κ_g → 0 gives main-text Eq. (3).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    396.5,
+    528.0,
+    447.0
+   ],
+   "w": 1909,
+   "h": 211,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.973,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS09",
+   "kind": "equation",
+   "label": "eqS9",
+   "page": 11,
+   "file": "eq_S09_meredith_tobias.png",
+   "caption": "Supporting Information equation, SI p.S11 (Section S6): Meredith–Tobias model.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    532.0,
+    528.0,
+    576.5
+   ],
+   "w": 1909,
+   "h": 187,
+   "dpi": 300,
+   "src": "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.961,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup1 = S1–S12)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS10_11",
+   "kind": "equation",
+   "label": "eqS10-S11",
+   "page": 2,
+   "file": "eq_S10_S11_diffusivity_exponent_alpha_minus_1.png",
+   "caption": "Supporting Information equation, SI p.S14 (Section S7): D_eff·φ_SE = D_SE·φ_SE^α ⟺ D_eff = D_SE·φ_SE^(α−1) — the diffusivity exponent is α − 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    334.0,
+    528.0,
+    466.5
+   ],
+   "w": 1909,
+   "h": 553,
+   "dpi": 300,
+   "src": "4051f7cd-149._Sup2_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.937,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup2 = S13–S24)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "eS12",
+   "kind": "equation",
+   "label": "eqS12",
+   "page": 5,
+   "file": "eq_S12_diffuson_kappa_diff.png",
+   "caption": "Supporting Information equation, SI p.S17 (Section S8): diffuson thermal conductivity κ_diff(T) = P·(n^{1/3}k_B/π)·ω_avg(T) (P = fitting factor).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    266.5,
+    528.0,
+    320.5
+   ],
+   "w": 1909,
+   "h": 226,
+   "dpi": 300,
+   "src": "4051f7cd-149._Sup2_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.951,
+   "manual_crop": "hand crop 2026-11-30 (300 dpi) — page = page of the split file (Sup2 = S13–S24)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x01",
+   "kind": "text",
+   "label": "p1-title",
+   "page": 1,
+   "file": "txt_p1_title_authors_citation.png",
+   "caption": "PDF p.1 (journal 10704) title block: 'Thermal Conductivities of Lithium-Ion-Conducting Solid Electrolytes' · Thorben Böger, Tim Bernges, Yuheng Li, Pieremanuele Canepa, and Wolfgang G. Zeier* · 'Cite This: ACS Appl. Energy Mater. 2023, 6, 10704−10712'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    108.0,
+    558.5,
+    173.5
+   ],
+   "w": 2126,
+   "h": 273,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.86,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x02",
+   "kind": "text",
+   "label": "p1-dates-doi",
+   "page": 1,
+   "file": "txt_p1_received_accepted_published_doi.png",
+   "caption": "PDF p.1: 'Received: August 8, 2023 · Accepted: September 27, 2023 · Published: October 10, 2023' + footer 'https://doi.org/10.1021/acsaem.3c01977' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    678.5,
+    432.0,
+    714.5
+   ],
+   "w": 1566,
+   "h": 243,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.886,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 1,
+     "clip": [
+      312.4,
+      678.5,
+      432.0,
+      714.5
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 1,
+     "clip": [
+      183.0,
+      760.5,
+      558.5,
+      779.5
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x03",
+   "kind": "text",
+   "label": "p1-intro-kappa",
+   "page": 1,
+   "file": "txt_p1_intro_se_kappa_0p5_1p5_liquid_0p6.png",
+   "caption": "PDF p.1 introduction: 'thermal conductivities of most solid electrolytes, both sulfide and oxide-based, have low thermal conductivities (0.5 to 1.5 W m−1 K−1) comparable to liquid carbonate-based electrolytes (0.6 W m−1 K−1)'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    593.8,
+    294.5,
+    650.0
+   ],
+   "w": 1026,
+   "h": 235,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.826,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x04",
+   "kind": "text",
+   "label": "p2-eis",
+   "page": 2,
+   "file": "txt_p2_eis_bulk_gb_capacitances_total_sigma_lpsi.png",
+   "caption": "PDF p.2 §2.1: bulk semicircle 'capacitance of 20 pF', grain boundary 'capacitance of 0.69 nF' 'only resolved at low temperatures' → 'total ionic conductivities are discussed'; Li6PS5I '3.6 × 10−3 mS cm-1 at room temperature'",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    535.6,
+    558.5,
+    722.8
+   ],
+   "w": 1027,
+   "h": 781,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.823,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x05",
+   "kind": "text",
+   "label": "p3-argon-diffusivity",
+   "page": 3,
+   "file": "txt_p3_argon_pores_diffusivity_range_pyroceram.png",
+   "caption": "PDF p.3 §2.2: 'Due to the negligible density of the argon-filled pores, the volume fraction of solid electrolytes … can be approximated by its relative density' · 'thermal diffusivities, ranging from 0.15 to 0.4 mm2 s−1' · detector change → 'a pyroceram reference sample was measured to rule out the possibility of a measurement artifact' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    665.3,
+    294.5,
+    755.9
+   ],
+   "w": 1027,
+   "h": 984,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.835,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 3,
+     "clip": [
+      48.5,
+      665.3,
+      294.5,
+      755.9
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 3,
+     "clip": [
+      312.4,
+      518.3,
+      558.5,
+      660.7
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x06",
+   "kind": "text",
+   "label": "p4-cp-bulk-moduli",
+   "page": 4,
+   "file": "txt_p4_cp_equals_cv_bulk_moduli_0p9_5p4.png",
+   "caption": "PDF p.4: heat capacities from computed phonon DOS (isochoric for isobaric) · 'the bulk moduli of the investigated solid electrolytes are low (between 0.9 and 5.4 GPa)' with superscript refs 33 and 37 — the text layer glues them into '0.933'; the render shows 0.9 + superscript 33",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    128.7,
+    294.5,
+    271.8
+   ],
+   "w": 1026,
+   "h": 597,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.825,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x07",
+   "kind": "text",
+   "label": "p4-kappa-below-1",
+   "page": 4,
+   "file": "txt_p4_kappa_below_1_liquid_0p6_porosity_offset.png",
+   "caption": "PDF p.4: 'consistently below 1 W m-1 K-1 with almost no temperature dependence' · 'within the same range as conventional carbonate-based liquid electrolytes (∼0.6 W m-1 K-1)' · 'changes to the sample relative density result only in an offset of the thermal conductivity magnitude' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    381.6,
+    294.5,
+    469.6
+   ],
+   "w": 1026,
+   "h": 1113,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.824,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 4,
+     "clip": [
+      48.5,
+      381.6,
+      294.5,
+      469.6
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 4,
+     "clip": [
+      48.5,
+      491.6,
+      294.5,
+      667.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x08",
+   "kind": "text",
+   "label": "p4-ionic-heat",
+   "page": 4,
+   "file": "txt_p4_ionic_heat_contribution_below_2pct.png",
+   "caption": "PDF p.4: ionic heat contribution '3.3 × 10-5 to 4.0 × 10-5 W m-1 K-1 at room temperature' for Li5.5PS4.5Cl1.5 and Li10GeP2S12 ('6.6 and 6.4 mS cm-1') · 'do not exceed 2% of the measured values'",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    59.0,
+    558.5,
+    158.4
+   ],
+   "w": 1027,
+   "h": 415,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.834,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x09",
+   "kind": "text",
+   "label": "p4-p5-closed-voids",
+   "page": 4,
+   "file": "txt_p4_p5_closed_voids_argon_pores_neglected.png",
+   "caption": "PDF p.4–5: 'closed voids … no thermal conductivity due to convection' · 'κSE is much larger than that of the gaseous filler κg (in this case, argon), justifying the negligence of thermal transport via pores' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    722.6,
+    558.5,
+    755.9
+   ],
+   "w": 1027,
+   "h": 293,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.847,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 4,
+     "clip": [
+      312.4,
+      722.6,
+      558.5,
+      755.9
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 5,
+     "clip": [
+      48.5,
+      58.8,
+      294.5,
+      92.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x10",
+   "kind": "text",
+   "label": "p5-spherical-n2",
+   "page": 5,
+   "file": "txt_p5_spherical_pores_n2_alpha_1p5_fitting.png",
+   "caption": "PDF p.5: 'If the pores are spherical in shape, n = 2, and an exponent of α = 1.5 is obtained' · α = (1 + n)/n 'is often used as a fitting parameter'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    170.5,
+    294.5,
+    259.7
+   ],
+   "w": 1026,
+   "h": 373,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.837,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x11",
+   "kind": "text",
+   "label": "p5-alpha-2p7",
+   "page": 5,
+   "file": "txt_p5_bruggeman_alpha_avg_2p7_rt_t_independent.png",
+   "caption": "PDF p.5: fits shown 'for room-temperature data, Figure 4' · 'an average of ∼2.7 ± 0.2 at room temperature' · 'no significant temperature dependence (Figure S9)'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    259.8,
+    294.5,
+    425.1
+   ],
+   "w": 1026,
+   "h": 690,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.831,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x12",
+   "kind": "text",
+   "label": "p5-diffusivity-1p6",
+   "page": 5,
+   "file": "txt_p5_diffusivity_alpha_1p6_spherical_match.png",
+   "caption": "PDF p.5: diffusivity exponent 'average for all materials ∼1.6 ± 0.1' · 'approximately match the expected value from the simplified assumption of homogeneously dispersed spherical inclusion'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    425.3,
+    294.5,
+    645.5
+   ],
+   "w": 1026,
+   "h": 918,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.829,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x13",
+   "kind": "text",
+   "label": "p5-empirical-tool",
+   "page": 5,
+   "file": "txt_p5_first_empirical_predictive_tool.png",
+   "caption": "PDF p.5: 'we report the first empirical results from the fitting of experimental data that give a predictive tool for thermal conductivities and diffusivities' · 'Despite the empirical nature of our result' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    645.7,
+    294.5,
+    755.9
+   ],
+   "w": 1027,
+   "h": 931,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.826,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 5,
+     "clip": [
+      48.5,
+      645.7,
+      294.5,
+      755.9
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 5,
+     "clip": [
+      312.4,
+      59.4,
+      558.5,
+      169.3
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x14",
+   "kind": "text",
+   "label": "p5-full-consolidation",
+   "page": 5,
+   "file": "txt_p5_extrapolated_full_consolidation_0p50_0p65.png",
+   "caption": "PDF p.5 §2.4: 'extrapolated to full consolidation at all temperatures individually (Figure 5)' · Li6PS5Cl 'agrees well with values reported previously' · 'above 400 K … between 0.50 and 0.65 W m-1 K-1' (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    224.6,
+    558.5,
+    268.7
+   ],
+   "w": 1027,
+   "h": 474,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.833,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 5,
+     "clip": [
+      312.4,
+      224.6,
+      558.5,
+      268.7
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 5,
+     "clip": [
+      312.4,
+      535.6,
+      558.5,
+      601.7
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x15",
+   "kind": "text",
+   "label": "p6-two-channel",
+   "page": 6,
+   "file": "txt_p6_two_channel_not_corroborated_moisture.png",
+   "caption": "PDF p.6: 'two-channel' explanation of the flat κ(T) · 'it is not possible to corroborate this hypothesis quantitatively … (<10 K) … given the moisture sensitivity of the investigated electrolytes'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    368.9,
+    294.5,
+    601.0
+   ],
+   "w": 1026,
+   "h": 968,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.822,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x16",
+   "kind": "text",
+   "label": "p6-ionic-vs-thermal",
+   "page": 6,
+   "file": "txt_p6_ea_290_410_mev_kt_phonon_70_mev_50pct.png",
+   "caption": "PDF p.6 §2.5: 'activation barriers of 290 to 410 meV' · kBT '20 to 30 meV' · 'phonons possess low energies below 70 meV' · 'more than five orders of magnitude' (σ) vs 'only ∼50%' (κ) (two strips)",
+   "rotated_deg": 0,
+   "bbox": [
+    312.4,
+    92.6,
+    558.5,
+    114.6
+   ],
+   "w": 1027,
+   "h": 1160,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.83,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi) — 2 strips stacked vertically (see parts)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)",
+   "parts": [
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 6,
+     "clip": [
+      312.4,
+      92.6,
+      558.5,
+      114.6
+     ]
+    },
+    {
+     "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+     "page": 6,
+     "clip": [
+      312.4,
+      359.6,
+      558.5,
+      612.6
+     ]
+    }
+   ]
+  },
+  {
+   "key": "x17",
+   "kind": "text",
+   "label": "p7-conclusions",
+   "page": 7,
+   "file": "txt_p7_conclusions_predictive_empirical_model.png",
+   "caption": "PDF p.7 Conclusions: 'a predictive empirical model for the scaling behavior of thermal conduction' · 'two-channel thermal transport' · ionic and thermal transport 'are not directly related'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    58.0,
+    294.5,
+    240.0
+   ],
+   "w": 1026,
+   "h": 759,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.853,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "x18",
+   "kind": "text",
+   "label": "p9-asap-note",
+   "page": 9,
+   "file": "txt_p9_note_eq2_corrected_reposted.png",
+   "caption": "PDF p.9: 'NOTE ADDED AFTER ASAP PUBLICATION — Due to a production error, this paper was published ASAP on October 10, 2023, with errors in Equation 2. The corrected version was reposted on October 11, 2023.'",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    584.0,
+    294.5,
+    636.5
+   ],
+   "w": 1026,
+   "h": 220,
+   "dpi": 300,
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "blank": 0.85,
+   "manual_crop": "evidence-line crop 2026-11-30 (300 dpi)",
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
   }
  ],
- "note": "2026-09-26 curator: all 15 SI figures recropped tight to the embedded rasters (Microsoft Print-to-PDF strips, ~2,900 dpi source) at 312–400 dpi, width ≈2000 px; S8 added manually (page-break caption). The SI has no tables. [!] '--slug boger2023_thermal_conductivity_argyrodite_lgps --clean' would drop S8 and restore the text-contaminated S1/S6 crops — see pdf_map.tsv."
+ "note": "2026-09-26 curator: all 15 SI figures recropped tight to the embedded rasters (Microsoft Print-to-PDF strips, ~2,900 dpi source) at 312–400 dpi, width ≈2000 px; S8 added manually (page-break caption). The SI has no tables. [!] '--slug boger2023_thermal_conductivity_argyrodite_lgps --clean' would drop S8 and restore the text-contaminated S1/S6 crops — see pdf_map.tsv.",
+ "main_added": "2026-11-30 curator (N-149, main text received): + main Fig. 1–6 (recropped to raster + 3 pt), TOC graphic, equations (main 1–3 · SI 1–12 in 9 crops), 18 evidence-text crops; the 15 SI figure crops and their entries are unchanged (byte-identical). SI = same document as ae3c01977_si_001.pdf, received again split into Sup1 (S1–S12) and Sup2 (S13–S24). [!] --clean would now also drop the recropped main figures, TOC, equation and text crops — re-create from the bboxes here.",
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
 }

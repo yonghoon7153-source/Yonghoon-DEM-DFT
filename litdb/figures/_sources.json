@@ -353,10 +353,13 @@
   ]
  },
  "boger2023_thermal_conductivity_argyrodite_lgps": {
-  "figures": 15,
-  "generated": "2026-09-26",
+  "figures": 52,
+  "generated": "2026-11-30",
   "pdfs": [
-   "ae3c01977_si_001.pdf"
+   "ae3c01977_si_001.pdf",
+   "6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "ed4b77bb-149._Sup1_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf",
+   "4051f7cd-149._Sup2_Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf"
   ]
  },
  "bong2023_linbo3_thickness_uniformity_ncm523": {

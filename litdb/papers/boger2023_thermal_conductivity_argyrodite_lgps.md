@@ -1,44 +1,49 @@
-# 리튬이온 전도성 고체전해질의 열전도도 — argyrodite 4종 + LGPS 를 LFA × 공극률 계열 × 포논 계산으로 — Böger (ACS Appl. Energy Mater. 2023) · ⚠ SI 만
+# 리튬이온 전도성 고체전해질의 열전도도 — argyrodite 4종 + LGPS 를 LFA × 공극률 계열 × 포논 계산으로 — Böger (ACS Appl. Energy Mater. 2023) · 본문 + SI (2026-11-30 본문 확인)
 
-> slug `boger2023_thermal_conductivity_argyrodite_lgps` · DOI `10.1021/acsaem.3c01977` [추정 — 파일명 `ae3c01977_si_001` 기준, 미확인] · type `exp (LFA thermal diffusivity × porosity series · EIS) + DFT phonon (CRYSTAL23 HSE06 · phonopy) + EMT (Bruggeman)` · PDF `ae3c01977_si_001.pdf` · digested `2026-09-26` · status ✅ SI-only (본문 미확인)
+> slug `boger2023_thermal_conductivity_argyrodite_lgps` · DOI `10.1021/acsaem.3c01977` [2026-11-30 본문 확인 — 본문 p.1 꼬리말 · 'Cite This' 인쇄 · 옛 표기 '[추정 — 파일명 `ae3c01977_si_001` 기준, 미확인]'] · type `exp (LFA thermal diffusivity × porosity series · EIS) + DFT phonon (CRYSTAL23 HSE06 · phonopy) + EMT (Bruggeman)` · PDF `6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf` (본문 9 pp · **2026-11-30 보강**) + SI `ae3c01977_si_001.pdf` (24 pp — 2026-11-30 에 받은 `ed4b77bb-149._Sup1_…pdf` (S1–S12) · `4051f7cd-149._Sup2_…pdf` (S13–S24) 와 같은 문서) · digested `2026-09-26` · status ✅ 본문 + SI (2026-11-30 본문 확인 · 옛 표기 'SI-only (본문 미확인)')
 
-> ## ⛔⛔ 본문 미확인 — 이 카드는 **Supporting Information 만** digest 했다
-> 사용자가 본문 PDF 를 받을 수 없었다. 읽은 것은 **SI 24쪽 전부** — Section S1–S9 · 식 1–12 · Figure S1–S15 (크롭 15장 전부 육안 확인) · 참고문헌 37개. **SI 에 표는 없다.**
+> ## ✅ 2026-11-30 본문 확인 — 본문 9 쪽 + SI 24 쪽 (옛 머리: *'⛔⛔ 본문 미확인 — 이 카드는 **Supporting Information 만** digest 했다'* — 아래 옛 문단은 지우지 않고 정정 표지만 단다 · 새 절 = §15 – §18 · 끝의 '보강 기록 (2026-11-30)')
+> 사용자가 본문 PDF 를 받을 수 없었다. 읽은 것은 **SI 24쪽 전부** — Section S1–S9 · 식 1–12 · Figure S1–S15 (크롭 15장 전부 육안 확인) · 참고문헌 37개. **SI 에 표는 없다.** [정정 2026-11-30: 본문 PDF 수령 (9 쪽 · 저널 쪽 10704–10712) — 전부 읽었다 (글 층 + 쪽 렌더 + 그림 래스터 300 ppi 원본) · 보충 자료는 같은 SI (`ae3c01977_si_001`) 가 두 파일 (S1–S12 · S13–S24) 로 나뉘어 다시 왔다 — 쪽 번호 · 절 · 그림 · 식 · 참고문헌을 옛 카드와 대조해 **옛 카드가 S1–S24 를 빠짐없이 읽었음** 을 확인 (빠진 쪽 없음 · SI 식 크롭 9 장만 새로 더함) · **본문에도 표는 없다**]
 > - **서지**: SI 에는 저널·권·쪽·DOI 가 **인쇄돼 있지 않다.** 아래 서지는 정본 `ketter2025_resistor_network_models_predict_transport_properties` 의 원문
 >   (Ketter 2025 *Nat. Commun.* 참고문헌 **30번**) 에서 옮긴 것이다 — *"Böger, T., Bernges, T., Li, Y., Canepa, P. & Zeier, W. G. Thermal Conductivities of Lithium-Ion-Conducting
->   Solid Electrolytes. ACS Appl. Energy Mater. 6, 10704–10712 (2023)."* **(본문 미확인)**. 저자 5인·순서는 SI 표지(p. S1)와 **일치**한다.
-> - **DOI**: `10.1021/acsaem.3c01977` 은 ACS SI 파일명 규칙(`ae3c01977_si_001`)에서 **추정**한 것이다 — **미확인**. 인용 전에 본문으로 확인할 것.
-> - **제목이 다르다**: SI 표지 제목은 *"Supporting Information - On the thermal conductivities of lithium ion conducting solid electrolytes"* (출판 제목과 다름 — 그대로 기록).
+>   Solid Electrolytes. ACS Appl. Energy Mater. 6, 10704–10712 (2023)."* **(본문 미확인)**. 저자 5인·순서는 SI 표지(p. S1)와 **일치**한다. [정정 2026-11-30 · 본문 p.1: 서지 확인 — 제목 *"Thermal Conductivities of Lithium-Ion-Conducting Solid Electrolytes"* · *ACS Appl. Energy Mater.* **2023**, *6*, 10704−10712 · Received August 8, 2023 · Accepted September 27, 2023 · Published October 10, 2023 (식 2 오류로 10 월 11 일 정정판 재게시 — p.9 끝 'NOTE ADDED AFTER ASAP PUBLICATION') · 저자 5 인 · 순서 Ketter ref 30 과 같다 (크롭 `txt_p1_title_authors_citation` · `txt_p1_received_accepted_published_doi` · `txt_p9_note_eq2_corrected_reposted`)]
+> - **DOI**: `10.1021/acsaem.3c01977` 은 ACS SI 파일명 규칙(`ae3c01977_si_001`)에서 **추정**한 것이다 — **미확인**. 인용 전에 본문으로 확인할 것. [정정 2026-11-30 · 본문 p.1 꼬리말 인쇄 `https://doi.org/10.1021/acsaem.3c01977` — 추정이 맞았다]
+> - **제목이 다르다**: SI 표지 제목은 *"Supporting Information - On the thermal conductivities of lithium ion conducting solid electrolytes"* (출판 제목과 다름 — 그대로 기록). [보강 2026-11-30: 본문 p.1 제목 = *"Thermal Conductivities of Lithium-Ion-Conducting Solid Electrolytes"* — SI 표지 제목과 다른 것은 그대로다]
 >   PDF 메타: Word 원고명 `Supporting Information_ACS_AEM_submission_2nd_revision_v1.docx` · 작성자 `tboeger` · "Microsoft: Print To PDF" · 생성 **2023-09-26** (= 2차 수정본 SI).
-> - **적지 않은 것**: 본문에만 있을 결론 — RT 의 κ_SE 수치 · 활성화에너지(본문 `Fig. 1a`) · κ(T) 해석(본문 `Fig. 5`, phonon-gas / diffuson 비교) · 조성 간 서열의 기전 설명.
+> - **적지 않은 것**: 본문에만 있을 결론 — RT 의 κ_SE 수치 · 활성화에너지(본문 `Fig. 1a`) · κ(T) 해석(본문 `Fig. 5`, phonon-gas / diffuson 비교) · 조성 간 서열의 기전 설명. [정정 2026-11-30: 이제 채웠다 — 실온 κ_SE 다섯 (본문 p.4 `Fig. 4`) · κ(T) 해석 (본문 §2.4 · `Fig. 5`) · 이온 ↔ 열 비교 (본문 §2.5 · `Fig. 6`) = §15 · ⚠ 활성화에너지는 본문 `Fig. 1a` 가 아니라 **`Fig. 1b` 의 색 막대뿐** (숫자는 p.6 의 범위 '290 to 410 meV') — SI `Fig. S2` 캡션의 'Figure 1a' 가 오기다 (§11-B · 1) · 조성 간 κ 서열의 기전은 본문에도 없다 (§15-11)]
 > - 라벨: **SI-stated** = SI 텍스트에 인쇄 · **SI-in-figure** = SI 그림 **안** 주석으로 인쇄된 값 (예: `κ_SE = 0.71±0.04`) · **digitized ≈** = 그림에서 픽셀로 읽음 (방법·오차 §6) ·
 >   **DERIVED(ours)** = 우리가 계산 · **2차 인용** = SI 가 다른 문헌에서 가져온 값 (그 원문 미확인) · **[본문 미확인]** = 본문에 있을 것으로 보이나 못 봄.
-> - ± 의 정의(SD / 적합 표준오차)는 SI 에 **적혀 있지 않다** (§3.2 의 재적합으로 보면 **적합 표준오차의 크기**다 — 추론).
-> - 본문 확보 시 채울 목록 → §14.
+>   [보강 2026-11-30 — 새 라벨: **[본문 인쇄]** = 본문 글에 인쇄 · **[본문 그림 안]** = 본문 그림 **안** 주석 (예: `κ_SE = 0.66±0.06`) · **[판독]** = 본문 그림 픽셀 판독 (방법 · 불확도 §15-10) · **[카드 산술]** = 이 카드의 계산 (식과 함께) · **[미확인]** = 본문 · SI 어디에도 없음]
+> - ± 의 정의(SD / 적합 표준오차)는 SI 에 **적혀 있지 않다** (§3.2 의 재적합으로 보면 **적합 표준오차의 크기**다 — 추론). [보강 2026-11-30: 본문에도 ± 정의는 없다 · 본문 `Fig. 4` 의 Li₆PS₅Cl **0.66 ± 0.06 · α 2.9 ± 0.4** 는 6 점 (ln κ ↔ ln φ) **로그-선형 무가중 최소제곱**의 추정값 ± 1 표준오차 **0.6612 ± 0.0566 · 2.875 ± 0.419** 와 소수 둘째 자리까지 같다 [카드 산술 · κ_SE 의 ± = 절편 표준오차 × κ_SE (델타법)] — '적합 표준오차' 추론을 뒷받침 (맞춘 방법 자체는 [미확인])]
+> - 본문 확보 시 채울 목록 → §14. [정정 2026-11-30: §14 의 항목을 §15-11 에서 한 줄씩 닫았다]
 
 ## 0. ★ SELF-51 판정 — 우리 `κ_SE = 0.7 W m⁻¹ K⁻¹` 의 근거가 이 SI 에 있는가
 
 | 질문 | 답 | 근거 (SI 위치) | 등급 |
 |---|---|---|---|
-| SI 에 **Li₆PS₅Cl 의 κ** 가 있나 | **있다 — 치밀(φ_SE → 1) Bruggeman 외삽값 κ_SE = 0.71 ± 0.04 W m⁻¹ K⁻¹ @ 173 K (α = 3.2 ± 0.2)** · **0.65 ± 0.05 @ 523 K (α = 2.7 ± 0.3)**. 실온 κ_SE 는 SI 에 **숫자로 없다** | `Fig. S10` · `Fig. S11` 그림 안 주석 | SI-in-figure |
-| **"0.66"** 은 SI 어디에 있나 | **없다.** 텍스트 24쪽 전문 · 그림 15장의 주석 전부 (κ_SE 0.49–0.71 · D_SE 0.29–0.34 · α) 를 확인 — 0.66 은 없다 ⇒ **본문 값으로 추정 [본문 미확인]** | 텍스트 추출 전수 + 15장 육안 | — |
+| SI 에 **Li₆PS₅Cl 의 κ** 가 있나 | **있다 — 치밀(φ_SE → 1) Bruggeman 외삽값 κ_SE = 0.71 ± 0.04 W m⁻¹ K⁻¹ @ 173 K (α = 3.2 ± 0.2)** · **0.65 ± 0.05 @ 523 K (α = 2.7 ± 0.3)**. 실온 κ_SE 는 SI 에 **숫자로 없다** [보강 2026-11-30 · 본문 p.4 `Fig. 4`: 실온 κ_SE = **0.66 ± 0.06** (α 2.9 ± 0.4) — 본문에는 있다] | `Fig. S10` · `Fig. S11` 그림 안 주석 | SI-in-figure |
+| **"0.66"** 은 SI 어디에 있나 | **없다.** 텍스트 24쪽 전문 · 그림 15장의 주석 전부 (κ_SE 0.49–0.71 · D_SE 0.29–0.34 · α) 를 확인 — 0.66 은 없다 ⇒ **본문 값으로 추정 [본문 미확인]** [정정 2026-11-30 · 본문 p.4 (저널 10707) `Fig. 4`: **추정이 맞았다** — Li₆PS₅Cl 패널 그림 안 주석 *"κ_SE = 0.66±0.06 · α = 2.9±0.4"* (실온 · 식 3 κ_eff = κ_SE φ_SE^α 를 펠릿 6 개 φ_SE 0.754–0.909 에 맞춰 φ_SE = 1 로 외삽) · 글 층에 '0.66' 이 안 잡힌 것은 그림이 래스터라서다 · SI 에 없다는 판정 자체는 맞다] | 텍스트 추출 전수 + 15장 육안 | — |
 | SI 만으로 **실온 κ_SE** 를 재구성하면 | **κ_SE(RT) = D_SE · c_p · ρ_SE = 0.34 ± 0.02 mm² s⁻¹ × 1.021 J g⁻¹ K⁻¹ × 1.860 g cm⁻³ = 0.646 ± 0.038 W m⁻¹ K⁻¹** (0.61–0.68) | D_SE = `Fig. S12` (SI-in-figure) · c_p = `Fig. S5` (digitized, `Fig. S7` 로 교차검증 0.1 %) · ρ_SE = Li₆PS₅Cl 결정학 밀도 **외부값** (정본 `ohno2020` SI Table S1 의 a = 9.8591 Å 로 우리 계산 1.8603; 이 SI 에는 격자상수 없음) | DERIVED |
 | 실온 **펠릿 6개의 κ** 는 | φ 0.755 · 0.778 · 0.815 · 0.815 · 0.884 · 0.909 → κ_eff = D_eff · c_p · ρ_SE · φ = **0.269 · 0.334 · 0.387 · 0.387 · 0.439 · 0.497** — Ketter 2025 Source Data `Fig5b` 의 **Böger 점 (열 이름 `BM-vger`, 0.26928–0.49828)** 과 **0.3 % 안**에서 일치 | `Fig. S12` (digitized) · Ketter SD `Fig5b.csv` | DERIVED |
 | 그 6점에 κ = κ_SE φ^α 를 맞추면 | **로그-선형 κ_SE = 0.661 (α 2.88)** · 비선형 최소제곱 0.642 ± 0.043 (α 2.71 ± 0.36) · κ_SE 를 0.66 에 고정하면 α = 2.85 | Ketter SD 의 Böger 점 재적합 | DERIVED |
-| ⇒ **0.66 의 정체** | **실온 Bruggeman 적합의 κ_SE** (φ → 1 외삽) 로 읽는 것이 가장 자연스럽다 — 로그-선형 적합이 0.661 을 재현한다. ⚠ **추론** — 본문에서 문장·방법을 확인할 것 | — | 추론 |
+| ⇒ **0.66 의 정체** | **실온 Bruggeman 적합의 κ_SE** (φ → 1 외삽) 로 읽는 것이 가장 자연스럽다 — 로그-선형 적합이 0.661 을 재현한다. ⚠ **추론** — 본문에서 문장·방법을 확인할 것 [정정 2026-11-30 · 본문 p.4–5: **확인** — 실온 · Li₆PS₅Cl (Li₅.₅PS₄.₅Cl₁.₅ 는 0.53 ± 0.04) · 식 3 멱법칙의 φ_SE → 1 값 = 저자 말로 *"intrinsic (bulk) thermal conductivities"* (p.1 초록) · *"(i.e., at full densification)"* (p.4 식 2 아래) · 방법 문장 = p.5 *"By using α to fit the measured relative density-dependent thermal conductivities … (shown for room-temperature data, Figure 4)"* · 따로 만든 치밀 시료도 계산값도 아니다 (κ_eff 자체는 c_p = 계산 c_V 를 곱한 값) · 맞춤 가중 여부는 본문에도 없다 — 로그-선형 무가중 최소제곱이 0.66 ± 0.06 · 2.9 ± 0.4 를 그대로 재현 [카드 산술]] | — | 추론 → 본문 그림 안 |
 | 측정·보정 방식 | **LFA 열확산 D** (NETZSCH LFA-467, 개량 Cape–Lehman) × **c_p ≈ c_V (DFT 포논 계산, 측정 아님)** × **기하밀도 ρ** · 펠릿 φ 0.75–0.91 (바이스 프레스 / **등방 100 · 600 MPa 40 min**, 이어 합성온도에서 **15 min 소결**) · 공극 보정 = **Bruggeman κ_eff = κ_SE φ^α (α 적합)** · 열확산은 D_eff = D_SE φ^(α−1) | SI p. S4–S5 · 식 8 · 10 · 11 · `Figs. S9–S12` | SI-stated |
-| 우리 `0.7` 은 | **치밀 규약에서 방어된다** — 173 K 값 0.71 과 같고, 실온 재구성 0.646 ± 0.038 의 **+8 % (+1.4σ)**, 523 K 값 0.65 ± 0.05 의 +8 % (+1σ). 온도 의존이 약하다 (173 → 523 K 에서 −8 %, 오차 안) | 위 행들 | DERIVED |
+| 우리 `0.7` 은 | **치밀 규약에서 방어된다** — 173 K 값 0.71 과 같고, 실온 재구성 0.646 ± 0.038 의 **+8 % (+1.4σ)**, 523 K 값 0.65 ± 0.05 의 +8 % (+1σ). 온도 의존이 약하다 (173 → 523 K 에서 −8 %, 오차 안) [보강 2026-11-30 · 본문 p.4 `Fig. 4`: 실온 0.66 ± 0.06 대비 **+6.1 % (0.67 σ)** [카드 산술] · 본문 `Fig. 5` 판독 298 K 0.665 → 323 K 0.635 · 운전 창 (298–333 K) 안에서 ≈ −4.5 % 계단 (오차막대 안 · §7 온도 행 정정)] | 위 행들 | DERIVED |
+| ★ **본문 (2026-11-30 보강)** | **실온 κ_SE (Li₆PS₅Cl) = 0.66 ± 0.06 W m⁻¹ K⁻¹ · α = 2.9 ± 0.4** — 식 3 (κ_eff = κ_SE φ_SE^α · 기공 (Ar) 전도 무시) 를 펠릿 6 개 (φ_SE 75.4 · 77.8 · 81.5 · 81.5 · 88.3 · 90.9 %) 에 맞춘 치밀 외삽 · 같은 그림 다른 네 SE 0.53–0.64 · 본문 `Fig. 5` 의 온도별 외삽 (173–623 K) 0.63–0.71 [판독] | 본문 p.4 `Fig. 4` (크롭 `fig_4`) · p.5 `Fig. 5` · p.3 `Fig. 2a` 범례 | 본문 그림 안 · [판독] |
 
 **판정 (정직판)**:
 1. **라벨은 고칠 수 있다 — 근거가 이제 SI 에 실물로 있다.** *"치밀(무공극) Li₆PS₅Cl, Böger 2023 SI `Figs. S10–S11` 의 Bruggeman 외삽 0.65–0.71 W m⁻¹ K⁻¹ (173–523 K);
    실온 ≈ 0.65 (SI `Fig. S12` D_SE × 계산 c_p × 결정학 ρ 로 재구성)"* — Ketter 카드 §0 **선택지 A 는 "Böger 확인 전 Assumed" 에서 "SI 근거 있음"으로 승격**된다.
    **선택지 B (값을 0.66 으로 + 직접 인용)** 는 **"0.66" 이라는 숫자 자체가 본문에만 있어** 아직 못 한다 — 그러나 0.7 → 0.66 은 오차(±0.04–0.05) 안이라 **값을 바꿀 실익은 작다.**
+   [정정 2026-11-30 · 본문 p.4 `Fig. 4`: **선택지 B 도 이제 할 수 있다** — 0.66 ± 0.06 이 본문 그림 안에 인쇄돼 있다 (실온 · 치밀 외삽 · Li₆PS₅Cl) · 우리 0.7 은 +6.1 % (0.67 σ) 라 '값을 바꿀 실익이 작다' 는 판단은 그대로 · 바꾸는 것은 **출처 라벨** (Ketter → Böger 본문 `Fig. 4`) 이다 — §8-① 문구]
 2. ⚠ **"치밀 LPSCl κ" 에는 폭이 있다 (같은 Zeier 그룹 안에서)**: Böger 펠릿(소결)은 φ 0.884 에서 0.439, Ketter 펠릿(등방 500 MPa 60 min, 카드 기록에 소결 언급 없음)은
    φ 0.879 에서 **0.323 (0.74×)**. Ketter 의 한 점을 **Böger 의 α (2.7–3.2)** 로 치밀 쪽에 되돌리면 **0.46–0.49** (DERIVED — α 가 옮겨 간다는 **가정** 위의 값).
    ⇒ 치밀 LPSCl κ 후보 = **0.46–0.49 (Ketter 배치, 가정 의존) ~ 0.65–0.71 (Böger 배치, SI)**. 우리 0.7 은 그 **상단**이다.
+   [보강 2026-11-30 · 본문 p.4 `Fig. 4`: 본문 실온 적합 (0.66 ± 0.06 · α 2.9 ± 0.4) 을 쓰면 Böger 곡선의 φ 0.8787 값 = 0.66 × 0.8787^2.9 = **0.454** → Ketter 0.323 은 그 **0.71 배** · Ketter 점을 α 2.5 / 2.9 / 3.3 으로 되돌리면 **0.446 / 0.470 / 0.495** [카드 산술] — 폭 '0.45–0.50 ~ 0.66' 로 결론 같음]
 3. ⚠ **규약 충돌은 이 SI 로 풀리지 않는다 — 오히려 크기가 보인다.** κ_SE (Böger) 는 **공극을 뺀(φ→1) 치밀 외삽값**, 우리 σ_grain 3.0 은 **고적층압 펠릿 total 값**
    (정본 `cronau2021` SI `Fig. S2c`) 이다. 이 SI 가 열 채널에 대해 주는 크기: φ = 0.88 펠릿 ↔ 치밀의 비 = φ^α = **0.66–0.71** (α 2.7–3.2, DERIVED) — 즉 **펠릿값을 치밀 상 입력으로
    쓰면 열에서는 ~30 % 과소**. σ_ion 쪽에 같은 배율을 쓸 근거는 **없다** (이온 α 는 이 SI 에 없고, 입계 이온 저항은 열 경계저항과 다른 물리) → §7-2.
+   [보강 2026-11-30 · 본문: 실온 α 2.9 ± 0.4 로 φ^α (φ 0.88) = **0.66–0.73** (α 3.3 / 2.5) [카드 산술] · 본문도 이온 α 는 내지 않는다 — 본문 p.5 는 *"implications beyond the modeling of thermal conductivity, for instance, to … the ionic and electronic conductivities"* 라고 **가능성만** 말한다 · 같은 그룹의 Na₃PS₄ 이온 · 열 동시 척도 논문 (본문 ref 8 · 정본 카드 없음 · §18 · 정독 n) 이 이 물음의 다음 원문이다]
 
 ## 1. 한 줄 요약
 Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배치로** 고체전해질 5종 — **Li₆PS₅Cl (상용)** · Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br · Li₆PS₅I · Li₁₀GeP₂S₁₂ — 을
@@ -47,11 +52,12 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 **공극 지수 α 2.1–3.2 (이상적 구형 1.5 보다 훨씬 가파름)** · **κ_SE 의 온도 의존 약함 (LPSCl −8 % · Br +24 % · I +41 % / 173 → 523 K)** = 결정질 phonon-gas 의 1/T 와 거리가 멀다 ·
 이온 전도의 열 기여 **≤ 0.012 W m⁻¹ K⁻¹ (무시)** · Li₆PS₅Cl 과 Li₆PS₅I 의 원자당 c_V 는 거의 같다 (173 K < 5 %, 298 K < 1 %).
 ⇒ **우리 `κ_SE = 0.7` 은 "치밀 Li₆PS₅Cl, Böger SI" 로 재라벨할 수 있다** (§0). 동시에 α ≈ 3 은 **우리 순수-SE 침대 κ 를 재는 검증 표적**이 된다 (§8-②).
+[보강 2026-11-30 · 본문]: **실온 κ_SE 다섯 = 0.53–0.66** (Li₆PS₅Cl **0.66 ± 0.06** · α 2.9 ± 0.4 — 본문 p.4 `Fig. 4`) · 실온 α 평균 **~2.7 ± 0.2** (본문 인쇄 p.5) · 400 K 위 κ_SE *"between 0.50 and 0.65"* (본문 인쇄 p.5 — 단 Li₆PS₅I 는 같은 그림에서 0.66–0.71 [판독] · §11-B) · 저자 결론 = κ 는 **액체 전해질 (~0.6) 수준** 이고 **유리처럼 온도에 둔감** (phonon-gas + diffuson **'two-channel'** 해석, 본문 §2.4) · 이온 σ 는 조성 사이 **5 자릿수 넘게** 다른데 κ 는 **~50 %** 만 다르다 → *"no macroscopic correlation"* (본문 §2.5 · `Fig. 6`) · 저자가 내세운 쓸모 = *"empirical predictive model … that can support simulations concerning the thermal management of solid-state batteries"* (p.7) ⇒ **우리 0.7 은 본문 `Fig. 4` 로 직접 인용할 수 있다 (선택지 B · §0)**.
 
 ## 2. 메타
 | 저자 (SI p. S1, 5인 · \* 교신) | 저널/년 | DOI | 조성 | 연구유형 |
 |---|---|---|---|---|
-| **Thorben Böger**ᵃ·ᵇ, Tim Bernges ᵃ, Yuheng Li ᶜ, **Pieremanuele Canepa** ᶜ·ᵈ·ᵉ, **Wolfgang G. Zeier\*** ᵃ·ᵇ·ᶠ | *ACS Appl. Energy Mater.* **6**, 10704–10712 (2023) — **Ketter 2025 ref 30 에서 옮김 (본문 미확인)** | `10.1021/acsaem.3c01977` [추정 — 파일명 기준, 미확인] | Li₆PS₅Cl · Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br · Li₆PS₅I · Li₁₀GeP₂S₁₂ | 실험 (LFA · EIS · XRD) + DFT 포논 (c_V · 포논 DOS) + 유효매질 해석 |
+| **Thorben Böger**ᵃ·ᵇ, Tim Bernges ᵃ, Yuheng Li ᶜ, **Pieremanuele Canepa** ᶜ·ᵈ·ᵉ, **Wolfgang G. Zeier\*** ᵃ·ᵇ·ᶠ | *ACS Appl. Energy Mater.* **6**, 10704–10712 (2023) — **Ketter 2025 ref 30 에서 옮김 (본문 미확인)** [정정 2026-11-30 · 본문 p.1: 확인 — 'ACS Appl. Energy Mater. 2023, 6, 10704−10712' · 받음 2023-08-08 · 수락 09-27 · 게재 10-10 · 정정판 10-11] | `10.1021/acsaem.3c01977` [추정 — 파일명 기준, 미확인] [정정 2026-11-30 · 본문 p.1 꼬리말: 확인] | Li₆PS₅Cl · Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br · Li₆PS₅I · Li₁₀GeP₂S₁₂ | 실험 (LFA · EIS · XRD) + DFT 포논 (c_V · 포논 DOS) + 유효매질 해석 |
 
 소속 (SI p. S1, stated): ᵃ Univ. Münster, Institute of Inorganic and Analytical Chemistry · ᵇ **BACCARA** 대학원 (Münster) · ᶜ NUS Materials Science & Engineering ·
 ᵈ NUS Chemical & Biomolecular Engineering · ᵉ Univ. of Houston, Electrical & Computer Engineering · ᶠ **FZ Jülich IEK-12 (Helmholtz-Institut Münster)**. 교신 wzeier@uni-muenster.de.
@@ -62,11 +68,11 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 ### 3.1 시료 — 합성 · 상순도 (SI p. S3–S4, `Figs. S13–S14`)
 | 시료 | 출처 / 합성 (stated) | XRD 전 (`Fig. S13`, SI-in-figure) | XRD 후 — LFA 뒤 (`Fig. S14`, SI-in-figure) | 펠릿 φ_SE |
 |---|---|---|---|---|
-| **Li₆PS₅Cl** | **상용 구매** (공급사 미기재) | R_wp 7.3 %, gof 1.4 · F-43m 만 표기 | R_wp **15 %**, gof **3.5** · **LiCl 4.9 wt% · Li₂S 2.2 wt%** | 0.755 · 0.778 · 0.815 · 0.815 · 0.884 · 0.909 (digitized; Ketter SD 75.443–90.865 %) |
+| **Li₆PS₅Cl** | **상용 구매** (공급사 미기재) [보강 2026-11-30: 본문에도 공급사 없음] | R_wp 7.3 %, gof 1.4 · F-43m 만 표기 | R_wp **15 %**, gof **3.5** · **LiCl 4.9 wt% · Li₂S 2.2 wt%** | 0.755 · 0.778 · 0.815 · 0.815 · 0.884 · 0.909 (digitized; Ketter SD 75.443–90.865 %) [정정 2026-11-30 · 본문 p.3 `Fig. 2a` · `Fig. 3a` 범례 (본문 그림 안): **75.4 · 77.8 · 81.5 · 81.5 · 88.3 · 90.9 %** — 판독 0.884 는 88.3 %] |
 | Li₅.₅PS₄.₅Cl₁.₅ | 고상 723 K 1 주 → 분쇄 → 723 K 2 일 | R_wp 9.9 %, gof 1.5 · Li₁₅(PS₄)₄Cl₃ 1.9 wt% · LiCl 1.7 wt% | R_wp 7.1 %, gof 1.7 · Li₁₅(PS₄)₄Cl₃ **9.5 wt%** · LiCl **5.7 wt%** | 73.2 · 73.7 · 77.4 · 77.5 · 86.2 · 86.8 % (`Fig. S7a` 범례, SI-in-figure) |
 | Li₆PS₅Br | 고상 823 K 2 주 | R_wp 7.8 %, gof 1.8 | R_wp 8.5 %, gof 1.4 | 79.6 · 80.5 · 82.2 · 83.0 · 86.3 · 88.8 % (`Fig. S7c`) |
 | Li₆PS₅I | 고상 823 K 2 주 | R_wp 6.2 %, gof 2.1 | R_wp 6.9 %, gof 1.7 | 78.9 · 81.7 · 82.0 · 89.3 · 90.5 % (`Fig. S7e`) |
-| Li₁₀GeP₂S₁₂ | 기계화학 (Fritsch P7, 400 rpm) → 펠릿 → 773 K 20 h | R_wp 6.1 %, gof 1.9 · P4₂/nmc | R_wp 7.4 %, gof 1.6 | ≈ 0.663 · 0.679 · 0.717 (겹친 2점) · 0.817 · 0.822 (digitized, `Fig. S10`) |
+| Li₁₀GeP₂S₁₂ | 기계화학 (Fritsch P7, 400 rpm) → 펠릿 → 773 K 20 h | R_wp 6.1 %, gof 1.9 · P4₂/nmc | R_wp 7.4 %, gof 1.6 | ≈ 0.663 · 0.679 · 0.717 (겹친 2점) · 0.817 · 0.822 (digitized, `Fig. S10`) [정정 2026-11-30 · 본문 p.3 `Fig. 2c` · `Fig. 3b` 범례: **66.3 · 68.0 · 71.5 · 72.0 · 81.7 · 82.2 %** — '0.717 (겹친 2점)' = 71.5 · 72.0] |
 
 - 합성 상세 (stated): Li₂S (Alfa Aesar 99.9 %) · P₄S₁₀ (Sigma-Aldrich) · LiCl (Alfa 99 %, **볼밀 24 × 10 min / 10 min 휴지, 500 rpm** 선처리) · LiBr (Alfa > 99 %) · LiI (Alfa 99.95 %) ·
   마노 유발 15 min · **탄소코팅 석영 앰플을 1073 K 동적 진공 2 h 건조** 후 진공봉입 · 승온 100 K/h, 자연냉각. LGPS = Li₂S · P₄S₁₀ · GeS (99.99 %) · S (99.999 %, **3 % 과량**) —
@@ -86,9 +92,11 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 | Li₁₀GeP₂S₁₂ | 0.58 ± 0.05 | 2.6 ± 0.3 | 0.63 ± 0.04 | 2.61 ± 0.20 | 0.34 ± 0.02 | 1.8 ± 0.2 | +9 % |
 
 - **실온 κ_SE 는 5종 모두 SI 에 없다** — Li₆PS₅Cl 만 §0 처럼 재구성했다 (**0.646 ± 0.038**, DERIVED). 나머지는 결정학 밀도가 SI 에 없어 재구성하지 않았다 [본문 미확인].
+  [정정 2026-11-30 · 본문 p.4 `Fig. 4` (본문 그림 안) — **실온 κ_SE · α**: Li₆PS₅Cl **0.66 ± 0.06 · 2.9 ± 0.4** · Li₅.₅PS₄.₅Cl₁.₅ **0.53 ± 0.04 · 2.6 ± 0.3** · Li₆PS₅Br **0.56 ± 0.02 · 2.7 ± 0.2** · Li₆PS₅I **0.58 ± 0.02 · 2.5 ± 0.2** · Li₁₀GeP₂S₁₂ **0.64 ± 0.04 · 2.8 ± 0.2** · 다섯 α 평균 2.70 · SD 0.16 [카드 산술] = 본문 인쇄 *"~2.7 ± 0.2 at room temperature"* (p.5) · 이 α 다섯은 `Fig. S9` 298 K 판독 (2.92 · 2.55 · 2.70 · 2.53 · 2.77) 과 `Fig. S12` 의 α_D + 1 (2.8 · 2.6 · 2.7 · 2.5 · 2.8) 과 같다 · Li₆PS₅Cl 의 SI 재구성 0.646 은 본문 0.66 의 −2 % (오차 안)]
 - **폭**: κ_SE 전체 0.49–0.71 W m⁻¹ K⁻¹ — **다섯 SE 가 한 자릿수 안, 서로 1.5× 안**이다. Li₆PS₅Cl 이 173 K 에서 가장 높다.
 - **온도 의존** (DERIVED): phonon-gas(움클랍) 1/T 라면 173 → 523 K 에서 **−67 %** 여야 하는데 관측은 −8 % … **+41 %**. ⇒ 결정질 포논 기체보다 **유리-유사(diffuson) 거동**에 가깝다
   (본문 `Fig. 5` 가 phonon-gas·diffuson 기준선과 비교 — SI 식 12 는 그 diffuson 기준선의 식; 해석 본문은 [본문 미확인]).
+  [정정 2026-11-30 · 본문 p.5–6 (§2.4): 해석 = **'two-channel'** — 감소하는 phonon-gas 기여와 증가하는 diffuson 기여가 서로 상쇄해 400 K 아래까지 평평하다 (Ag 아지로다이트 Ag₈GeSe₆ · Ag₉GaSe₆ 선례, refs 57 · 58) · 저자 스스로 *"it is not possible to corroborate this hypothesis quantitatively"* — <10 K 측정이 필요한데 수분 민감성 때문에 어렵다 (p.6) · Li₆PS₅I 만 가열하면 κ 가 오른다 (diffuson 쪽) · 기준선 두 개 (실선 κ_PGM · 점선 κ_diff) 는 다섯 패널에서 같은 곡선이다 [판독 · §15-5]]
 - **α 는 이상적 구형 개재물(1.5)보다 훨씬 크다 — 2.1–3.2** ⇒ 펠릿의 공극은 부피 배제 이상의 벌점(목·접촉·공극 형상)을 준다 (SI p. S11: *"The exponent α is often used as a fitting parameter,
   because the actual microstructure is more complex than the idealized spherical inclusions assumed … corresponding to α = 1.5"*).
 - **실온 닫힘 검산** (DERIVED): 식 11 에 따르면 α_D = α − 1. `Fig. S12` 의 α_D + 1 = **2.8 / 2.6 / 2.7 / 2.5 / 2.8** ↔ `Fig. S9` 의 298 K α (digitized) **2.92 / 2.55 / 2.70 / 2.53 / 2.77** — 5종 모두 0.12 안.
@@ -107,7 +115,9 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 
 - c_p(298 K) = 1.021 J g⁻¹ K⁻¹ (§3.5) · ρ_SE = 1.860 g cm⁻³ (외부, §0). 실온 재구성이 Ketter Source Data 와 **0.3 % 안**에서 맞는다 ⇒ **ρ_SE ≈ 1.86 · c_p ≈ 1.02 를 Böger 도 썼다**는 뜻이다 (추론).
 - **φ 쌍 구조 (추론)**: 6 펠릿이 (0.755, 0.778) · (0.815, 0.815) · (0.884, 0.909) 세 쌍으로 모인다 — SI 의 세 성형법(**바이스 프레스 < 등방 100 MPa < 등방 600 MPa**, 40 min)과
-  한 쌍씩 대응하는 것으로 보이지만 **SI 는 펠릿↔방법 대응을 적지 않는다**. 그래서 이 점들을 압밀 곡선(Heckel 등)으로 쓰지 않는다.
+  한 쌍씩 대응하는 것으로 보이지만 **SI 는 펠릿↔방법 대응을 적지 않는다**. 그래서 이 점들을 압밀 곡선(Heckel 등)으로 쓰지 않는다. [보강 2026-11-30: 본문도 적지 않는다 — 본문에는 성형 압력 · 두께 · 지름이 아예 없다 (성형법은 SI p.S4 뿐)]
+- [보강 2026-11-30 · 본문 p.4 `Fig. 4` 판독 (실온 κ_eff 를 그림에서 직접)]: **≈ 0.270 (φ 0.755) · 0.334 (0.779) · 0.388 (0.815 — 겹친 두 점의 중심) · 0.440 (0.883) · 0.499 (0.909)** — Ketter SD `Fig5b` 의 Böger 점과 ±0.001 · 위 표의 SI 재구성과 ±0.003 [판독 · 방법 §15-10]. ⇒ 본문 `Fig. 4` 의 점 = Ketter 가 받은 점 = 이 카드의 SI 재구성 (세 경로가 같은 자료).
+- [보강 2026-11-30 · 본문 p.3 `Fig. 3a` 판독]: **실온 (≈298 K) 자리에 펠릿마다 점이 둘** 있다 (예: φ 90.9 % 0.498 · 0.479 — 나머지는 위아래로 겹침) · `Fig. 4` 의 실온 점은 그 둘 가운데 **위쪽** 과 같다 (90.9 % ≈ 0.499) [판독] · 본문 p.3 은 실온 부근에서 **검출기가 바뀐다** (SI p.S5: 실온 아래 MCT · 위 InSb) 고 적는다 → 실온 점은 두 검출기로 한 번씩 잰 것으로 보인다 [추정 · 본문 · SI 에 설명 없음] · 아래쪽 점을 쓰면 κ_eff 가 ~1–4 % 낮다 [판독].
 - 실온 α (φ 0.75–0.91 범위 적합): 2.71 (비선형) – 2.88 (로그-선형) — `Fig. S9` 의 298 K 값 2.92 (digitized) 와 정합.
 - 173 K 와 523 K 의 같은 펠릿 κ_eff 가 대부분 ± 5 % 안이다 (0.282 ↔ 0.282 · 0.445 ↔ 0.444 · 0.329 ↔ 0.343 · 0.518 ↔ 0.497) — LPSCl 은 이 온도창에서 κ 가 **거의 평평**하다.
 
@@ -136,7 +146,8 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 - **교차검증** (DERIVED): SI 는 Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br 의 c_V 를 **Li₆PS₅Cl 의 포논 DOS** 로 계산했다고 적는다 (p. S8). 실제로 `Fig. S5` 의 298 K 원자당 21.08 을 각 M̄ 로 나누면
   **0.988 / 0.876 / 0.762** — `Fig. S7` 판독 **0.989 / 0.877 / 0.762** 와 0.1 % 안. ⇒ 우리 디지타이즈와 SI 의 서술이 서로를 검증한다. Ketter 카드의 1.022 J g⁻¹ K⁻¹ (298 K, "Böger 포논 계산") 과도 일치.
 - Li₆PS₅Cl ↔ Li₆PS₅I 원자당 c_V 차이: **173 K < 5 % · 298 K < 1 %** (stated). 무거운 음이온일수록 **g 당** c_V 는 낮다 (평균 몰질량 ↑, stated).
-- **c_p − c_V 팽창항** (식 1, stated): B·α_V²·T/ρ < **0.2 %** — B 를 **실험(펠릿) 체적탄성률** "< 6 GPa (LGPS, ref 17) · 1.5 GPa (argyrodite, ref 18)" 로 넣었다 (**2차 인용**);
+- [보강 2026-11-30 · 본문 p.3 `Fig. 2b` 판독 (Li₆PS₅Cl c_V, J g⁻¹ K⁻¹)]: 173 K **0.801** · 223 K 0.916 · 273 K 0.994 · 298 K **1.023** · 323 K 1.045 · 373 K **1.083** · 423 K 1.107 · 523 K **1.140** · 623 K 1.160 · Dulong–Petit 점선 **1.208** (= 3R/M̄ 24.94/20.646 = 1.208 [카드 산술]) [판독 ±0.005] — 위 표의 SI 값 (0.80 · 1.02 · 1.14) · Ketter 카드 L73 (0.798 · 1.022 · 1.081) 과 같다 · LGPS (`Fig. 2d`) 점선 ≈1.06 (= 3R/M̄ 24.94/23.55 = 1.059 [카드 산술]) · 본문 p.4 *"Especially at low temperatures, the Dulong−Petit limit … overestimates the heat capacities"*.
+- **c_p − c_V 팽창항** (식 1, stated): B·α_V²·T/ρ < **0.2 %** — B 를 **실험(펠릿) 체적탄성률** "< 6 GPa (LGPS, ref 17) · 1.5 GPa (argyrodite, ref 18)" 로 넣었다 (**2차 인용**); [보강 2026-11-30 · 본문 p.4 (렌더로 확인): 본문은 *"the bulk moduli of the investigated solid electrolytes are low (between 0.9³³ and 5.4 GPa³⁷)"* — **0.9 GPa = 본문 ref 33 (Kraft 2017)** · **5.4 GPa = 본문 ref 37 (Weber 2016)** · ⚠ 글 층은 '0.933' 으로 읽힌다 (0.9 + 위첨자 33) · SI 의 'Kraft → 1.5 GPa' 와 **같은 원전에 다른 값** (§11-B · 2)]
   α_V = 3.4 × 10⁻⁵ (LGPS, ref 17) · 6.5–6.9 × 10⁻⁵ K⁻¹ (argyrodite, ref 20) (2차 인용; 선·체적 구분 미기재). 저자 논리: 계산 B (ref 19 Deng 2016) 는 *"fully dense, single-crystal"* 가정이라 펠릿에 안 맞는다.
   ⚠ **우리 DFT B₀ 26.23 GPa 를 넣으면 팽창항은 1.7–2.0 %** (DERIVED) — 어느 쪽이든 c_p ≈ c_V 근사는 **2 % 안**에서 성립한다.
 
@@ -144,22 +155,24 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 - 이온 Lorenz 수 (Rice & Roth, ref 23): **κ_i = L_i · T · σ_i**, **L_i = [9 L₀ / (2π² z²)] · E_A/(k_B T)**, L₀ = (π²/3)(k_B/e)² (Wiedemann–Franz, 식 3–4).
 - 가장 잘 흐르는 두 SE 의 σ_i 를 **최고 측정온도로 외삽**: κ_i = **0.012 (Li₅.₅PS₄.₅Cl₁.₅) · 0.003 W m⁻¹ K⁻¹ (LGPS)** · 실온 **4.0 × 10⁻⁵ · 3.3 × 10⁻⁵** ⇒ *"within uncertainty … not considered"*.
   ⇒ 우리 κ 모델이 이온 열전도 항을 두지 않는 것은 **정당**하다 (실온에서 κ_SE 의 10⁻⁴ 배).
+  [보강 2026-11-30 · 본문 p.4 (본문 인쇄): *"Considering transition state theory,"* [ref 42 = Rice & Roth] *"the contributions of mobile ions to the thermal conductivity are in the range of 3.3 × 10⁻⁵ to 4.0 × 10⁻⁵ W m⁻¹ K⁻¹ at room temperature for the fastest investigated electrolytes Li₅.₅PS₄.₅Cl₁.₅ and Li₁₀GeP₂S₁₂ (**6.6 and 6.4 mS cm⁻¹** at room temperature, respectively …) … do not exceed 2% of the measured values, even at the highest investigated temperatures"* · 산술 대조 [카드 산술]: 0.012 / κ_SE(523 K, Li₅.₅) 0.54 = **2.2 %** — '2 % 이하' 는 κ_SE 기준으로도 반올림 경계 (펠릿 κ_eff 기준이면 더 크다) · 결론 (무시) 은 그대로 · 같은 식 (SI 식 4) 에 본문 σ 와 `Fig. 1b` 색 판독 E_A (≈0.39 · ≈0.29 eV) 를 넣으면 실온 κ_i ≈ 3.3 × 10⁻⁵ (Li₅.₅) · 2.4 × 10⁻⁵ (LGPS) W m⁻¹ K⁻¹ — SI 의 4.0 · 3.3 × 10⁻⁵ 와 같은 자릿수 (짝 · 끝자리는 E_A 판독에 걸린다)]
 
 ### 3.7 이온전도 (Section S1 · `Figs. S1–S2`) — **같은 시료의 펠릿 total σ**
 - 측정 (stated, p. S6): PEIS **7 MHz–100 mHz, 233–333 K**, Biologic SP-300 · **가압셀 (광택 스테인리스 스탬프), 토크 10 Nm** (ref 14 Zhang 2017) · 측정 전 **단축 370 MPa 3 min** 치밀화.
-  토크 → 적층압(MPa) 환산은 SI 에 **없다**. 펠릿 밀도·두께도 없다.
+  토크 → 적층압(MPa) 환산은 SI 에 **없다**. 펠릿 밀도·두께도 없다. [보강 2026-11-30: 본문에도 없다]
 - 등가회로 (stated, 문장이 꼬여 있음 — §11-8): 이 4종은 bulk/GB 를 분리할 수 없어 **두 번째 반원 대신 단순 옴 저항**을 썼다. LPSCl 의 233 K Nyquist 는 **본문**에 있다.
+  [보강 2026-11-30 · 본문 p.2 `Fig. 1a` · 본문 인쇄: Li₆PS₅Cl 233 K 에서 반원 **둘** — 첫째 = bulk (*"capacitance of 20 pF"*) · 둘째 = 입계 (*"capacitance of 0.69 nF"*, *"only resolved at low temperatures"*) · 그래서 *"total ionic conductivities are discussed"* · 축 = 시료 기하로 나눈 kΩ·cm · 그린 맞춤 반원의 끝 = bulk ≈ **23.9** · 합 ≈ **30.3 kΩ·cm** [판독 ±0.3] → σ_total(233 K) ≈ 1/30.3 kΩ·cm = **3.3 × 10⁻⁵ S cm⁻¹** · σ_bulk(233 K) ≈ 4.2 × 10⁻⁵ S cm⁻¹ [카드 산술]]
 - **σ(298 K) · E_a** (digitized `Fig. S2`, ln(σT) vs 1000/T — ±0.03 in ln ⇒ ±3 %; 12 온도 333 · 323 · 313 · 303 · 298 · 293 · 283 · 273 · 263 · 253 · 243 · 233 K):
 
 | SE | ln(σT) @ 298 K | **σ₂₉₈ (mS cm⁻¹)** | E_a (σT 형, 적합창에 따라) | 비고 |
 |---|---|---|---|---|
-| **Li₆PS₅Cl** | −0.29 | **≈ 2.5** (2.4–2.5) | ≈ 0.38 (333–283 K) · 0.41–0.42 (전 구간) | 273 K 이하 마커가 Br 삼각형에 일부 가림 |
-| Li₅.₅PS₄.₅Cl₁.₅ | (LGPS 마커에 가림) | ≈ 5.8–6.5 (저온 가시점 적합의 외삽) | ≈ 0.38–0.40 | 298 K 점 직접 판독은 가림 때문에 편향 |
-| Li₆PS₅Br | −0.78 | ≈ 1.5 | ≈ 0.33 | — |
-| Li₆PS₅I | −6.80 | ≈ 0.0037 (3.7 µS cm⁻¹) | ≈ 0.36 | — |
-| Li₁₀GeP₂S₁₂ | 0.63 | ≈ 6.3 | ≈ 0.29 | — |
+| **Li₆PS₅Cl** | −0.29 | **≈ 2.5** (2.4–2.5) [보강 2026-11-30 · 본문 `Fig. 1b` 막대 판독 ≈ **2.4**] | ≈ 0.38 (333–283 K) · 0.41–0.42 (전 구간) [보강: `Fig. 1b` 색 ≈ 0.42] | 273 K 이하 마커가 Br 삼각형에 일부 가림 |
+| Li₅.₅PS₄.₅Cl₁.₅ | (LGPS 마커에 가림) | ≈ 5.8–6.5 (저온 가시점 적합의 외삽) [정정 2026-11-30 · 본문 p.4 인쇄: **6.6 mS cm⁻¹** (실온) · `Fig. 1b` 판독 ≈ 6.5–6.7] | ≈ 0.38–0.40 [보강: `Fig. 1b` 색 ≈ 0.39] | 298 K 점 직접 판독은 가림 때문에 편향 |
+| Li₆PS₅Br | −0.78 | ≈ 1.5 [보강: `Fig. 1b` ≈ 1.5–1.6] | ≈ 0.33 [보강: `Fig. 1b` 색 ≈ 0.33] | — |
+| Li₆PS₅I | −6.80 | ≈ 0.0037 (3.7 µS cm⁻¹) [보강 2026-11-30 · 본문 p.2 인쇄: **3.6 × 10⁻³ mS cm⁻¹**] | ≈ 0.36 [보강: `Fig. 1b` 색 ≈ 0.36] | — |
+| Li₁₀GeP₂S₁₂ | 0.63 | ≈ 6.3 [보강 2026-11-30 · 본문 p.4 인쇄: **6.4 mS cm⁻¹**] | ≈ 0.29 [보강: `Fig. 1b` 색 ≈ 0.27–0.29] | — |
 
-- **E_a 의 stated 값은 본문 `Fig. 1a`** 에 있다 [본문 미확인] — 위 E_a 는 디지타이즈 경향값이다.
+- **E_a 의 stated 값은 본문 `Fig. 1a`** 에 있다 [본문 미확인] — 위 E_a 는 디지타이즈 경향값이다. [정정 2026-11-30 · 본문 p.2–3 · p.6: E_A 는 `Fig. 1b` (실온 총 σ 막대) 의 **색** (색 막대 0.25–0.45 eV) 으로만 그려져 있고, 숫자는 p.6 의 범위 *"activation barriers of 290 to 410 meV"* 하나뿐이다 — 물질별 E_A 숫자는 본문에도 없다 · 색 판독 (위 표 [보강]) 은 ±0.02 eV · SI `Fig. S2` 캡션의 *"presented in Figure 1a of the main text"* 는 오기 (§11-B · 1) · 본문 p.3: *"in good agreement with literature values"* (refs 2, 33–35)]
 - `Fig. S1` (233 K) Nyquist 의 총 비저항 (figure-read ≈): Li₅.₅ ≈ 9.3 kΩ·cm · Br ≈ 21 kΩ·cm · I ≈ 10.2 MΩ·cm · LGPS ≈ 3.35 kΩ·cm → σ₂₃₃ ≈ 1.1 × 10⁻⁴ · 4.8 × 10⁻⁵ · 9.8 × 10⁻⁸ · 3.0 × 10⁻⁴ S cm⁻¹
   — `Fig. S2` 의 233 K 점 (1.12 × 10⁻⁴ · 4.9 × 10⁻⁵ · 1.02 × 10⁻⁷ · 3.15 × 10⁻⁴) 과 5 % 안 (DERIVED 교차검증).
 - ⚠ 캡션은 온도창을 *"233 K to 273 K"* 라 적지만 그림·실험절은 **233–333 K** (§11-1).
@@ -170,6 +183,7 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 - 계산 조건: **κ_SE = 0.5 · κ_Ar = 0.017 W m⁻¹ K⁻¹**, 기공 전도 유무 (κ_g = 0) 둘 다. 결론: 높은 φ_SE 에서 Maxwell · Bruggeman · Meredith–Tobias 는 거의 같고, **기공의 기체 전도 영향도 작다**
   (그림 오른쪽 확대: φ = 0.75–1.0 에서 κ_eff/κ_SE 차 ≲ 0.02, figure-read). ⇒ **기공 비전도 가정 + α 재보정이 쉬운 Bruggeman** 을 채택.
 - ⚠ 그 비교는 **α = 1.5** 에서만 했다. α ≈ 2.9 로 식 8 을 풀면 Ar 기공의 기여가 φ 0.85–0.90 에서 **+2.4–4 %**, φ 0.75 에서 **+9 %** 로 커진다 (DERIVED, §7 표 "기공의 기체 전도" 행).
+- [보강 2026-11-30 · 본문 p.4–5 (식 2 · 식 3 · 본문 인쇄)]: 본문은 Bruggeman 을 **모양 인자 n** 으로 쓴다 — 식 2 *φ_SE (κ_SE − κ_eff)/(κ_SE + n·κ_eff) + (1 − φ_SE)(κ_g − κ_eff)/(κ_g + n·κ_eff) = 0* · *"closed voids … no thermal conductivity due to convection"* · *"κ_SE is much larger than that of the gaseous filler κ_g (in this case, argon), justifying the negligence of thermal transport via pores"* → 식 3 **κ_eff = κ_SE φ_SE^((1+n)/n) = κ_SE φ_SE^α** · *"If the pores are spherical in shape, n = 2, and an exponent of α = 1.5 is obtained"* · α 는 *"often used as a fitting parameter"* (refs 27 · 50 · 8 · 51). ⚠ **식 2 (대칭꼴) 에 κ_g = 0 을 넣으면 식 3 이 아니라 κ_eff/κ_SE = ((1+n)φ_SE − 1)/n (문턱 φ = 1/(1+n) 을 가진 직선) 이 나온다** [카드 산술] — 식 3 은 SI 식 8 (미분꼴 · 비대칭) 의 κ_g → 0 극한이다 · 본문 p.4 의 *"Bruggeman used differential effective medium theory to deduce the formula (2)"* 와 식 2 의 꼴이 맞지 않는다 (§11-B · 5 · 그림 · 숫자는 식 3 으로 맞춘 것이라 값에는 영향 없음 · 이 판의 식 2 는 ASAP 정정 뒤의 판이다 — p.9 주석)
 
 ### 3.9 포논 (Section S3 · `Figs. S3–S4`, stated + figure-read)
 - Li₆PS₅Cl: 포논 가지 **대부분이 거의 무분산 = 군속도가 매우 낮다** · Li 진동 **5–15 THz** · P 는 **≈ 17 THz** 에 몰림 · S 는 전 대역 · Cl 사영 DOS 는 저주파(< ~5 THz, figure-read).
@@ -184,7 +198,7 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
   ⚠ **상용 Li₆PS₅Cl 의 "합성온도" 는 정의되지 않는다** (SI 미기재, §11-9). 입도·PSD·SEM 은 SI 에 없다.
 - **LFA** (stated): NETZSCH **LFA-467** · 실온 이하 **MCT 검출기 + ZnS 창**, 실온 이상 **InSb 검출기 + 사파이어 창** · 검출 시간·증폭 자동 · 온도당 **3 샷 (173 K 는 5 샷)** ·
   **개량 Cape–Lehman 모델** (refs 1–2: Blumm & Opfermann 2002 · Cape & Lehman 1963) · 적외 흡수·방사 + 공기/수분 차단용 **흑연 스프레이 코팅 (N₂ 글러브박스)**.
-- **κ = D · c_p · ρ** (본문 식 1 [본문 미확인]; SI 식 10 이 이 형태를 쓴다) · **c_p ≈ c_V (DFT)** · **ρ = 기하밀도**.
+- **κ = D · c_p · ρ** (본문 식 1 [본문 미확인]; SI 식 10 이 이 형태를 쓴다) · **c_p ≈ c_V (DFT)** · **ρ = 기하밀도**. [정정 2026-11-30 · 본문 p.4 식 1 = ***κ = c_p·ρ·D*** 확인 (크롭 `eq_01_kappa_cp_rho_D`) · 본문 p.4 *"calculated using the isochoric specific heat and geometric density"* · 본문 p.3 *"Due to the negligible density of the argon-filled pores, the volume fraction of solid electrolytes … can be approximated by its relative density"* · 본문 p.3 — D 의 꺾임 (실온 부근) 이 검출기 교체와 겹쳐 **pyroceram 표준 시료**를 재 보았고 *"in accurate agreement with tabulated values"* → 꺾임은 시료 자체의 것이라는 판단 (표준 시료의 등급 · 측정값은 본문 · SI 에 없음 [미확인])]
 - **공극 보정**: Bruggeman 일반형 (식 8) φ_SE = (κ_eff − κ_g) / [(κ_eff/κ_SE)^(1−1/α) (κ_SE − κ_g)] → κ_g = 0 이면 **κ_eff = κ_SE φ^α** (그림의 적합식).
   열확산은 ρ/ρ_SE ≈ φ 를 써서 **D_eff = D_SE φ^(α−1)** (식 10–11) — *"a by one reduced Bruggeman exponent can be expected"*. ρ_SE = *"density at full consolidation"* (값 미기재).
 - **DFT 포논** (stated; SI 의 괄호 표기 = Li₆PS₅I 값): Li/공공 배열 **전수 열거 — Li₆PS₅Cl 927 (Li₆PS₅I 4752)** (pymatgen) → Ewald 에너지 최저 **500 (1000)** 개 → 대칭 중복 제거 → DFT 완화 → 최저 에너지 구조 채택.
@@ -193,10 +207,10 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
   Li₆PS₅Br · Li₅.₅PS₄.₅Cl₁.₅ 는 Li₆PS₅Cl DOS 로 근사 · LGPS 는 문헌 DOS (ref 16 Xu 2022).
 - **c_V** (식 2): c_V = (3R/M̄_w) ∫ g(ω) (ħω/k_BT)² e^{ħω/k_BT} / (e^{ħω/k_BT} − 1)² dω.
 - **diffuson 기준선** (식 12, ref 32 Agne 2018): κ_diff(T) = P · n^{1/3} k_B/π · ω_avg(T), ω_avg(T) = ∫ [g(ω)/3n] (ħω/k_BT)² e^{…}/(e^{…} − 1)² ω dω · **P = 에너지 전달 성공 확률 (적합 인자, ref 33)**.
-  이 선을 쓴 κ(T) 비교는 본문 `Fig. 5` [본문 미확인].
+  이 선을 쓴 κ(T) 비교는 본문 `Fig. 5` [본문 미확인]. [정정 2026-11-30 · 본문 p.5 `Fig. 5`: 확인 — 실선 κ_PGM (범례 '∝ T⁻¹') · 점선 κ_diff 가 다섯 패널에 같은 곡선으로 그려져 있다 [판독] · P 값 · 어느 DOS 로 그렸는지는 본문 · SI 에 없다 [미확인] · 판독 값 §15-5]
 - **EIS**: §3.7.
 
-## 5. Figure set ★  (크롭 15장 — 전부 육안 확인; 수동 재크롭 기록은 `figures.json` 의 `note` · `pdf_map.tsv`)
+## 5. Figure set ★  (크롭 15장 — 전부 육안 확인; 수동 재크롭 기록은 `figures.json` 의 `note` · `pdf_map.tsv`) [보강 2026-11-30: 아래 표는 SI 그림 15 장 · **본문 그림 6 + TOC 1 · 식 크롭 12 · 근거 글 크롭 18 = §15-8 · §15-9** · 폴더 전체 52 장]
 | Fig | 내용 (무엇을 보여주나) | 우리가 참고할 점 |
 |---|---|---|
 | S1 | Li₅.₅PS₄.₅Cl₁.₅ · Li₆PS₅Br · Li₆PS₅I · LGPS 의 **233 K Nyquist** (비저항 축) + 등가회로 적합 (빨강 = 호, 초록 = 전극/2차 과정) | 총 비저항 → σ₂₃₃ (§3.7) · I 만 MΩ·cm 단위 |
@@ -231,15 +245,16 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 우리 값의 출처: 작업 브랜치 `claude/stoic-knuth-NObVQ` @ `e8c4ea84c` (2026-09-25) — `scripts/network_conductivity.py:132` `K_SE_THERMAL = 0.7e-2  # W/(cm·K) ≈ 0.7 W/(m·K), LPSCl (Ketter 2025)` ·
 `scripts/step3_sigma.py:1035–1041` (K 표; `K_PORE_THERMAL = 0.0` "[ASSUMED; 가스면 ~2.6e-4]") · `scripts/mpm_webapp_payload.py:2579–2581` (trust 문자열 "SE=Ketter2025(LPSCl) 문헌앵커") ·
 `scripts/network_conductivity.py:1545` (selftest *"thermal prefactor untouched (no κ(T) anchor, §F1)"*). 원장 `SELF-51` (작업 브랜치 `docs/reviews/findings.json`).
+[보강 2026-11-30 · 읽기만]: 2026-11-29 리포 (가지 `claude/sdcp-dem-manuscript-si-pqwtv8` @ `1c6a9eabd`) 에서도 값 · 라벨은 그대로다 — `scripts/network_conductivity.py:306` `K_SE_THERMAL = 0.7e-2  # … LPSCl (Ketter 2025)` · `scripts/step3_sigma.py:2698` (`[lit: Ketter 2025 (LPSCl thermal)]`) · `:2700` `K_PORE_THERMAL = 0.0` · selftest 문구 `:2378` *"no κ(T) anchor"* · `K_AM_THERMAL = 4.0e-2` (`:305` · step3 `:2697` "전용 인용 없음") — 이 카드는 코드를 고치지 않는다.
 
 | 항목 | 이 논문 (SI) | 우리 | 같음/다름 · 이유 |
 |---|---|---|---|
-| **κ_SE 값** | 치밀 외삽 **0.71 ± 0.04 (173 K) · 0.65 ± 0.05 (523 K)** (SI-in-figure) · 실온 재구성 **0.646 ± 0.038** (DERIVED) · 본문 인용값 0.66 [본문 미확인] | **0.7 W m⁻¹ K⁻¹** (두 솔버 공통) | **같다** — 173 K 값과 일치, 실온 재구성 대비 +8 % (+1.4σ). **양의 종류도 같다**: 둘 다 **공극을 뺀 고체상** 값이고, 우리 솔버는 공극(복셀)·접촉(망)을 따로 둔다 |
+| **κ_SE 값** | 치밀 외삽 **0.71 ± 0.04 (173 K) · 0.65 ± 0.05 (523 K)** (SI-in-figure) · 실온 재구성 **0.646 ± 0.038** (DERIVED) · 본문 인용값 0.66 [본문 미확인] [정정 2026-11-30 · 본문 p.4 `Fig. 4`: **실온 0.66 ± 0.06** (α 2.9 ± 0.4) 확인] | **0.7 W m⁻¹ K⁻¹** (두 솔버 공통) | **같다** — 173 K 값과 일치, 실온 재구성 대비 +8 % (+1.4σ). **양의 종류도 같다**: 둘 다 **공극을 뺀 고체상** 값이고, 우리 솔버는 공극(복셀)·접촉(망)을 따로 둔다 [보강 2026-11-30: 본문 실온 0.66 대비 **+6.1 % (0.67 σ)**] |
 | **출처 라벨** | Böger 2023 SI `Figs. S10–S12` | "Ketter 2025 (LPSCl)" — Ketter 의 LPSCl 은 **0.32 (펠릿)**, 0.71 은 **NCM83** (정본 ketter 카드 §0) | **라벨 오귀속 확정 → 교체 대상.** 값은 방어되나 근거 문헌이 다르다 |
 | 양의 **정확한 정의** | φ 0.75–0.91 펠릿 6개에 **멱법칙 κ_eff = κ_SE φ^α 를 φ → 1 로 외삽** — 단결정 아님 · **15 min 소결** 펠릿 · 외삽 거리 Δφ ≈ 0.09 | "LPSCl 고체상" (정의 없음) | ⚠ 치밀 **다결정** 외삽값이지 입내(grain-interior)/단결정이 아니다. 소결이 목(neck)을 키웠다면 **냉간압밀인 우리 전극보다 높게** 잡힌 값일 수 있다 — 같은 그룹 냉간·등방 펠릿(Ketter)은 같은 φ 에서 0.74× (§0-2, 추론) |
-| **온도 의존** | LPSCl κ_SE 173 → 523 K **−8 %** (오차 안) · 다른 4종 −2 … +41 % · 1/T 아님 | κ_SE **상수** (κ(T) 없음; selftest 가 "no κ(T) anchor" 라 적음) | **상수 가정이 지지된다** — 이제 **앵커가 있다** (173 · 523 K + 실온 재구성). 운전 온도(25–60 °C) 창에서 κ_SE 변화는 **1 % 미만** (추론; 173·523 K 두 점 선형 보간 — 주석 오차 ±6–8 % 보다 작다) |
+| **온도 의존** | LPSCl κ_SE 173 → 523 K **−8 %** (오차 안) · 다른 4종 −2 … +41 % · 1/T 아님 | κ_SE **상수** (κ(T) 없음; selftest 가 "no κ(T) anchor" 라 적음) | **상수 가정이 지지된다** — 이제 **앵커가 있다** (173 · 523 K + 실온 재구성). 운전 온도(25–60 °C) 창에서 κ_SE 변화는 **1 % 미만** (추론; 173·523 K 두 점 선형 보간 — 주석 오차 ±6–8 % 보다 작다) [정정 2026-11-30 · 본문 p.5 `Fig. 5` 판독 (온도별 치밀 외삽 12 점): Li₆PS₅Cl **298 K 0.665 → 323 K 0.635 (−4.5 %)** → 373–523 K 0.632–0.646 → 623 K 0.639 — 운전 창 (298–333 K) 안에서 **약 −4.5 % 계단** 이 있다 (두 점 보간의 '1 % 미만' 은 틀림) · 다만 점마다 오차막대 ±0.03–0.06 안이고 계단 자리가 검출기 교체 (실온) 와 겹친다 (저자는 pyroceram 으로 기기 탓이 아니라고 적음) · '상수 가정이 지지된다' 는 판단 (오차 안) 은 그대로] |
 | **기공의 기체 전도** | Ar 0.017 · 모델 비교상 영향 작음 (α = 1.5) | `K_PORE_THERMAL = 0` | **정합** — 단 α ≈ 2.9 로 식 8 을 풀면 φ 0.85–0.90 에서 기체 기여 **+2.4–4 % (Ar) / +3.6–6 % (N₂·공기 0.026)**, φ 0.75 에서 +9–13 % (DERIVED). ⇒ 우리 0 가정은 κ_eff 를 **최대 수 % 과소** (다공 쪽일수록 커짐) |
-| **공극 지수 α** (미세구조 벌점) | **α 2.7–3.2** (LPSCl), 2.1–3.2 (5종) — 이상 구형 1.5 보다 훨씬 큼 | 두 솔버 모두 α 를 **입력하지 않는다** — 미세구조에서 **창발** | ★ **검증 표적** (frame[4]): 순수-SE 침대의 κ_eff/κ_SE vs φ 가 φ^~2.9 를 재현하는가. STEP3 는 접촉 저항 0 (`CL-81` CONTACT_FREE) 이라 **더 작은 α (이상 1.5 쪽)** 를 낼 것으로 **예상** — 그 차가 **열 채널의 협착 결손 크기**다 (미실행, §8-②) |
+| **공극 지수 α** (미세구조 벌점) | **α 2.7–3.2** (LPSCl), 2.1–3.2 (5종) — 이상 구형 1.5 보다 훨씬 큼 [보강 2026-11-30 · 본문 `Fig. 4`: 실온 LPSCl **2.9 ± 0.4** · 다섯 평균 *"~2.7 ± 0.2"* (p.5)] | 두 솔버 모두 α 를 **입력하지 않는다** — 미세구조에서 **창발** | ★ **검증 표적** (frame[4]): 순수-SE 침대의 κ_eff/κ_SE vs φ 가 φ^~2.9 를 재현하는가. STEP3 는 접촉 저항 0 (`CL-81` CONTACT_FREE) 이라 **더 작은 α (이상 1.5 쪽)** 를 낼 것으로 **예상** — 그 차가 **열 채널의 협착 결손 크기**다 (미실행, §8-②) |
 | **c_p** | Li₆PS₅Cl 1.02 J g⁻¹ K⁻¹ (298 K, 계산 c_V) | 코드에 c_p **없음** (정상상태 κ 만) | 무관 — 과도 열해석(Joule ΔT(t)) 도입 시 입력 후보 |
 | **이온 열전도** | ≤ 0.012 W m⁻¹ K⁻¹ (고온 상한) · 실온 4 × 10⁻⁵ | 항 없음 | **정합** (무시 정당) |
 | **펠릿 σ_ion** | 같은 상용 LPSCl, 단축 370 MPa 3 min · 가압셀 10 Nm · **σ₂₉₈ ≈ 2.5 mS cm⁻¹** (digitized) · E_a ≈ 0.38–0.42 (digitized) | σ_grain **3.0 mS cm⁻¹** (µC 펠릿 고적층압 평탄, `cronau2021` SI) · E_a 밴드 0.29 / 0.41 / 0.46 | 2.5 는 `ohno2020` 8 랩 분포(0.44–2.98) 안, 우리 3.0 의 0.83× — **한 편 더의 펠릿 total 값** (규약 판정에는 새 정보 없음; 적층압 MPa 미기재) |
@@ -258,12 +273,12 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 ## 8. 적용 인사이트 (내 연구에 어떻게)
 - ① **`K_SE_THERMAL` 라벨 교체 (값 유지)** — 제안 문구: *"0.7 W/(m·K): dense (pore-free) Li₆PS₅Cl, Bruggeman-extrapolated from LFA pellet series —
   Böger et al. 2023 SI Figs. S10–S11 (0.71 ± 0.04 at 173 K, 0.65 ± 0.05 at 523 K; RT ≈ 0.65 reconstructed from SI Fig. S12). NOT Ketter 2025 (0.32 there is a porous pellet; 0.71 is NCM83)."*
-  ⚠ DOI 는 미확인 — 서지는 Ketter 2025 ref 30 형식으로만.
+  ⚠ DOI 는 미확인 — 서지는 Ketter 2025 ref 30 형식으로만. [정정 2026-11-30 · 본문 p.1: 서지 · DOI 확인 — 본문 확인 뒤 제안 문구: *"0.7 W/(m·K): dense (pore-free) Li₆PS₅Cl, room temperature — 0.66 ± 0.06 W m⁻¹ K⁻¹ from the Bruggeman power-law fit (κ_eff = κ_SE φ^α, α = 2.9 ± 0.4) of LFA pellet data (φ = 0.754–0.909); Böger et al., ACS Appl. Energy Mater. 6, 10704 (2023), doi:10.1021/acsaem.3c01977, Fig. 4 (173/523 K: SI Figs. S10–S11). NOT Ketter 2025."* · 값 0.7 은 그대로 (+6 %, 오차 안)]
 - ② **순수-SE 침대로 α 를 잰다 (새 검증, frame[4])** — MPM 순수-SE 침대(또는 real_14 류에서 SE 만)의 공극률을 바꿔 가며 STEP3 κ_eff/κ_SE 를 풀고 멱지수를 적합 → **실험 α 2.7–3.2 (LPSCl)** 와 대조.
   예상(추론): CONTACT_FREE 복셀은 α ≈ 1.5–2 → 실험 대비 κ 과대 (φ 0.9 에서 0.9^1.5/0.9^2.9 ≈ **1.16×**). 그 차가 **열 채널의 목/접촉 결손 크기**이고, CL-81 의 이온 채널 논의와 **같은 구조의 두 번째 증거**가 된다.
   접촉망(DEM) κ 도 같은 표적으로 잰다 — 두 솔버가 α 를 어떻게 내는지가 frame[5] 의 κ 분업 근거가 된다.
 - ③ **`K_PORE_THERMAL = 0` 의 오차 한계 문장** — *"기체 전도 무시는 κ_eff 를 φ_solid ≥ 0.85 에서 ≲ 4–6 % 과소 (Bruggeman 일반형, α ≈ 2.9, Ar/N₂)"* (DERIVED).
-- ④ **κ(T) 앵커** — selftest 의 *"no κ(T) anchor"* 를 *"κ_SE(T) 평평: 173 → 523 K −8 % (Böger SI)"* 로 갱신할 근거. 상수 κ 유지 (값 변경 없음).
+- ④ **κ(T) 앵커** — selftest 의 *"no κ(T) anchor"* 를 *"κ_SE(T) 평평: 173 → 523 K −8 % (Böger SI)"* 로 갱신할 근거. 상수 κ 유지 (값 변경 없음). [보강 2026-11-30 · 본문 `Fig. 5` 판독: 173–623 K 12 점 0.63–0.71 · 298 → 323 K 에서 ≈ −4.5 % 계단 뒤 평평 (오차막대 안) — 문구 후보 *"κ_SE(T) flat within uncertainty, 0.63–0.71 W m⁻¹ K⁻¹ over 173–623 K (Böger 2023 Fig. 5)"* · 상수 유지 판단은 그대로]
 - ⑤ **"치밀 LPSCl κ" 불확실도 밴드** — 원고·SI 표에서 **0.46–0.71** (Ketter 배치 가정 의존 ~ Böger) 로 적거나, 최소한 *"같은 그룹의 다른 배치 펠릿은 같은 밀도에서 0.74×"* 를 각주로.
 - ⑥ **c_p (과도 해석 대비)** — Li₆PS₅Cl 0.80 / 1.02 / 1.14 J g⁻¹ K⁻¹ @ 173 / 298 / 523 K (계산 c_V, digitized/DERIVED).
 - ⑦ **LPSCl 펠릿 σ 한 점 추가** — 상용 LPSCl · 370 MPa · 가압셀 → σ₂₉₈ ≈ 2.5 mS cm⁻¹ (digitized). `ohno2020` §8-④ 의 **프로토콜 꼬리표** 규율대로: 성형 370 MPa 3 min · SS 스탬프 · 토크 10 Nm (MPa 미기재) · 밀도 미기재 · 233–333 K.
@@ -271,18 +286,22 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 ## 9. 인용 가능 문장 (deck/paper용)
 - (EN, 우리 κ_SE — SI 근거) *"The solid-phase thermal conductivity of Li₆PS₅Cl used in both transport solvers (0.7 W m⁻¹ K⁻¹) corresponds to the dense, pore-free value obtained by
   Böger et al. from a Bruggeman extrapolation of laser-flash measurements on pellets with 75–91 % relative density (0.71 ± 0.04 W m⁻¹ K⁻¹ at 173 K and 0.65 ± 0.05 W m⁻¹ K⁻¹ at 523 K;
-  Supporting Information of ref. [Böger 2023])."* — ⚠ 서지는 Ketter 2025 ref 30 형식, **DOI 미확인**.
+  Supporting Information of ref. [Böger 2023])."* — ⚠ 서지는 Ketter 2025 ref 30 형식, **DOI 미확인**. [정정 2026-11-30 · 본문 p.1: 서지 · DOI 확인]
+- [보강 2026-11-30 · 본문 `Fig. 4`] (EN, 실온 값 직접) *"At room temperature, Böger et al. obtained an intrinsic (pore-free) thermal conductivity of 0.66 ± 0.06 W m⁻¹ K⁻¹ for Li₆PS₅Cl by fitting κ_eff = κ_SE φ^α (α = 2.9 ± 0.4) to laser-flash data of pellets with 75–91 % relative density [Böger 2023, Fig. 4]."*
+- [보강 2026-11-30 · 본문 p.4–6] (EN, 크기 · 온도) *"Solid electrolytes of the argyrodite and LGPS families conduct heat poorly (κ_SE ≈ 0.5–0.7 W m⁻¹ K⁻¹, comparable to carbonate liquid electrolytes) and almost independently of temperature, which the authors attribute to two-channel (phonon-gas plus diffuson) transport [Böger 2023]."*
 - (EN, 공극 벌점) *"For Li₆PS₅Cl, the effective thermal conductivity of porous pellets scales as φ^α with α ≈ 2.7–3.2, well above the value of 1.5 expected for spherical inclusions [Böger 2023, SI]."*
 - (EN, 이온 기여) *"The ionic contribution to heat transport is negligible (≤ 0.012 W m⁻¹ K⁻¹ even at the highest measurement temperature) [Böger 2023, SI]."*
-- ⛔ *"Böger 2023 reports 0.66 W m⁻¹ K⁻¹ for Li₆PS₅Cl"* 는 **본문 확인 전 쓰지 말 것** — SI 에 그 숫자가 없다 (Ketter 2025 가 그 값을 인용했다는 사실만 인용 가능).
+- ⛔ *"Böger 2023 reports 0.66 W m⁻¹ K⁻¹ for Li₆PS₅Cl"* 는 **본문 확인 전 쓰지 말 것** — SI 에 그 숫자가 없다 (Ketter 2025 가 그 값을 인용했다는 사실만 인용 가능). [정정 2026-11-30 · 본문 p.4 `Fig. 4`: 이제 쓸 수 있다 — 단 **'room temperature · intrinsic (Bruggeman-extrapolated, pore-free) · ± 0.06'** 한정어와 함께 (펠릿 실측값 · 단결정 값으로 쓰지 않는다)]
 
 ## 10. 주의/한계 (over-claim 방지)
-- **SI 만** — 실온 κ_SE · E_a · κ(T) 해석 · 조성 서열의 기전은 본문에 있다. 본문이 SI 그림과 다른 적합 방법을 쓸 수 있다 (재적합에서 가중 방식에 따라 κ_SE 가 0.64–0.66 사이에서 움직인다).
+- **SI 만** — 실온 κ_SE · E_a · κ(T) 해석 · 조성 서열의 기전은 본문에 있다. 본문이 SI 그림과 다른 적합 방법을 쓸 수 있다 (재적합에서 가중 방식에 따라 κ_SE 가 0.64–0.66 사이에서 움직인다). [정정 2026-11-30 · 본문 확인: 본문 `Fig. 4` 의 0.66 ± 0.06 은 로그-선형 무가중 적합과 같다 [카드 산술] · E_a 는 색 막대뿐 · 조성 서열의 기전은 본문에도 없다 (§15-11) · 남은 한계는 §18]
 - **치밀 외삽값**이다 — 단결정·입내값이 아니고, φ 0.91 → 1.00 을 **멱법칙으로 외삽**한 값이다. 멱법칙이 치밀 극한까지 성립하는지 SI 는 보이지 않는다.
 - **소결 펠릿** — 냉간압밀 복합 전극의 SE 상과 목(neck) 상태가 다를 수 있다. 같은 그룹 다른 배치(Ketter, 등방 500 MPa)와 **같은 φ 에서 26 % 차** — 배치·전처리 의존이 크다.
 - **c_p 는 계산값** (측정 아님) — κ 는 c_p 에 선형이다. c_V ↔ c_p 차는 ≤ 2 % (§3.5) 이지만, 포논 모델 자체 오차는 SI 에 정량되지 않았다. ρ 는 **기하밀도** (φ 오차 ± 2 % 급, Ketter SD `xerr = 2`).
 - **상용 LPSCl** — 공급사·입도·결정도 미기재 · **LFA 뒤 LiCl 4.9 + Li₂S 2.2 wt%** (§11-4) · 623 K 까지 가열된 흔적(α 점).
-- **순수 SE 펠릿** — 복합체(AM + SE + 첨가제) κ 는 이 논문 밖 (그 짝은 정본 `ketter2025`). 할라이드·산화물·Li₃PS₄ 는 **이 SI 에 없다** (본문 비교 문헌표 여부 [본문 미확인]).
+- **순수 SE 펠릿** — 복합체(AM + SE + 첨가제) κ 는 이 논문 밖 (그 짝은 정본 `ketter2025`). 할라이드·산화물·Li₃PS₄ 는 **이 SI 에 없다** (본문 비교 문헌표 여부 [본문 미확인]). [정정 2026-11-30 · 본문: 비교 문헌표는 없다 — 서론 p.1 한 문장 *"thermal conductivities of most solid electrolytes, both sulfide (7, 8) and oxide-based (9, 10), have low thermal conductivities (0.5 to 1.5 W m⁻¹ K⁻¹) comparable to liquid carbonate-based electrolytes (11–13) (0.6 W m⁻¹ K⁻¹)"* · TOC 그림의 성분 사다리 (집전체 > Li 금속 > 양극 활물질 > 흑연 > 액체 전해질 > 'This study') 는 숫자 없는 그림]
+- [보강 2026-11-30 · 본문] **치밀 외삽 거리 · 맞춤 근거가 작다** — 실온 κ_SE 0.66 은 6 점 (그중 두 쌍은 거의 같은 φ) 의 2-모수 적합이고, 끝 점 (0.909) 에서 φ = 1 까지 Δφ 0.09 를 멱법칙으로 넘는다 · ± 0.06 (9 %) 은 그 적합의 표준오차 크기다 [카드 산술] — 저자 스스로 결과를 *"empirical"* 이라 부른다 (p.5 *"Despite the empirical nature of our result"*).
+- [보강 2026-11-30 · 본문 p.3 `Fig. 3a`] **실온 점이 둘** — 검출기 교체 구간이라 실온에 점이 둘이고 `Fig. 4` 는 위쪽을 쓴 것으로 보인다 [판독 · 추정] → 실온 κ_SE 의 판독 · 재적합은 ~1–4 % 범위에서 어느 점을 쓰느냐에 걸린다.
 - **digitized 값은 TREND 전용** — 자릿수 이상의 정밀도로 인용하지 말 것 (§6 의 불확도).
 
 ## 11. SI 내부 불일치·모호 (감사 — κ_SE 주석값에는 영향 없음)
@@ -303,14 +322,36 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
     그 카드의 figure-read 음속 (v_L ≈ 1480, v_T ≈ 1050 m s⁻¹, 85 % 펠릿 ρ ≈ 1.58 g cm⁻³) 으로 B = ρ(v_L² − 4/3 v_T²) ≈ **1.1–1.2 GPa** (DERIVED) — "1.5 GPa" 는 **같은 자릿수의 펠릿 유도값**으로 보인다 (추정; Kraft 원문 대조 필요).
 - ⇒ **Li₆PS₅Cl 의 κ_SE · α · D_SE 주석값은 전부 재적합·닫힘 검산으로 재현된다.** 이 카드의 결론에 걸리는 불일치는 없다.
 
+### 11-B. 본문 ↔ SI · 본문 안 불일치 · 모호 (2026-11-30 보강 · 판정 안 함 — κ_SE 0.66 · α 값에는 영향 없음)
+1. **E_A 의 자리** — SI `Fig. S2` 캡션 *"Activation energies … presented in Figure 1a of the main text"* ↔ 본문은 **`Fig. 1b`** (실온 σ 막대의 색 · 색 막대 0.25–0.45 eV) · `Fig. 1a` 는 Li₆PS₅Cl 233 K Nyquist (SI p.S3 ↔ 본문 p.2).
+2. **체적탄성률** — SI p.S8 *"less the 6 GPa"* [SI ref 17 = Weber 2016 · 'less the' 는 원문 그대로] *"for Li₁₀GeP₂S₁₂ and 1.5 GPa"* [SI ref 18 = Kraft 2017] *"for the argyrodites"* ↔ 본문 p.4 *"between 0.9"* [본문 ref 33 = Kraft 2017] *"and 5.4 GPa"* [본문 ref 37 = Weber 2016] — **같은 원전에 다른 숫자** (argyrodite 1.5 ↔ 0.9 GPa · LGPS < 6 ↔ 5.4 GPa) · 정본 `kraft2017` 카드는 *"Kraft 는 B/G 를 따로 보고하지 않음"* 이라 적는다 (§11-12 · 그 카드의 음속 판독으로 B ≈ 1.1–1.2 GPa [DERIVED]) · c_p ≈ c_V 근사 (팽창항 < 0.2 %) 의 결론은 어느 값이든 그대로.
+3. **열확산 지수** — 본문 p.5 *"average for all materials ~1.6 ± 0.1"* ↔ SI `Fig. S12` 주석 α_D = 1.8 · 1.6 · 1.7 · 1.5 · 1.8 → 평균 **1.68** (SD 0.13) · 식 11 로는 α_κ − 1 = 2.7 − 1 = **1.7** [카드 산술] — '1.6' 은 내림으로 보인다.
+4. **α_D 를 구형 1.5 와 견줌** — 본문 p.5 *"the Bruggemann exponents obtained for the thermal diffusivities approximately match the expected value from the simplified assumption of homogeneously dispersed spherical inclusion"* ↔ 저자 자신의 식 11 (D_eff = D_SE φ^(α−1)) 로는 구형 기공 (α_κ = 1.5) 이면 **α_D = 0.5** 여야 한다 [카드 산술] — 1.5 는 κ 의 기준이지 D 의 기준이 아니다 · ⇒ 구형 기준과 견줄 양은 **α_κ ≈ 2.7 (≈ 1.8 배)** 이고, 이 카드가 쓰는 '공극 벌점이 이상 구형보다 훨씬 크다' 는 읽기가 맞다 [카드 판정].
+5. **식 2 ↔ 식 3** — 식 2 (대칭꼴 · 모양 인자 n) 에 κ_g = 0 을 넣으면 κ_eff/κ_SE = ((1+n)φ − 1)/n (n = 2 이면 (3φ − 1)/2 · φ = 0.9 에서 0.85 · φ^1.5 = 0.854 — 수치는 가깝지만 꼴이 다르다) [카드 산술] · 식 3 (멱법칙) 은 SI 식 8 (미분 · 비대칭꼴) 의 극한 · 본문 p.4 의 *"differential effective medium theory to deduce the formula"* 와 인쇄된 식 2 의 꼴이 어긋난다 · 이 판은 ASAP 의 *"errors in Equation 2"* 를 고친 판 (p.9) 이다.
+6. **400 K 위 범위** — 본문 p.5 *"similar thermal conductivities above 400 K … between 0.50 and 0.65 W m⁻¹ K⁻¹"* ↔ 같은 `Fig. 5` 의 Li₆PS₅I 423–573 K **0.66 · 0.69 · 0.69 · 0.71** [판독] · SI `Fig. S11` 주석 Li₆PS₅I 523 K **0.69 ± 0.05** (SI-in-figure) — 중앙값은 범위 밖 (오차 안).
+7. **이온 σ 의 폭** — `Fig. 6` 캡션 *"span approximately 6 orders of magnitude"* ↔ 본문 p.6 *"more than five orders of magnitude"* ↔ 그림 x 축 점 범위 ≈ 1.0 × 10⁻⁴ (Li₆PS₅I · 233 K) – ≈ 12 mS cm⁻¹ (Li₅.₅PS₄.₅Cl₁.₅ · 333 K) = **≈ 5.1 자릿수** [판독] · 한 물질 안 233 → 333 K *"up to two orders of magnitude"* ↔ 그림 Li₆PS₅Cl ≈ 0.04 → ≈ 8 mS cm⁻¹ (≈ 2.3 자릿수) [판독].
+8. **포논 에너지** — 본문 p.6 *"phonons possess low energies below 70 meV"* ↔ SI `Figs. S3–S4` DOS 위 끝 ≈ 18 THz (이 카드 §3.9 figure-read) ≈ **74 meV** (1 THz = 4.136 meV) [카드 산술] — P 모드 중심 17 THz ≈ 70 meV.
+9. **이온 열 기여 '2 % 이하'** — 본문 p.4 ↔ SI 의 0.012 W m⁻¹ K⁻¹ (Li₅.₅ · 최고 온도) / κ_SE(523 K) 0.54 = **2.2 %** [카드 산술] (§3.6) — 반올림 경계.
+10. **κ_PGM 기준선** — 범례 *"∝ T⁻¹"* ↔ 그린 실선은 290–690 K 12 점에서 **≈ 89/T + 0.55** (W m⁻¹ K⁻¹) 꼴 [판독 적합] — 순수 T⁻¹ 이 아니고 κ_diff 포화값 (≈ 0.54) 근처의 상수가 더해진 꼴 · 두 기준선 (실선 · 점선) 은 **다섯 패널에서 같은 곡선** [판독] — SI 식 12 의 물질별 g(ω) · n · P 를 썼는지, 어느 물질의 DOS 인지 본문 · SI 에 없다 [미확인].
+11. **실온 점 둘** — 본문 `Fig. 3a` 의 실온 자리에 펠릿마다 점 둘 (90.9 % 0.498 · 0.479) ↔ `Fig. 4` 는 한 값 (위쪽 ≈ 0.499) [판독] · 설명 없음 [미확인].
+12. **LGPS 실온** — `Fig. 5` 298 K ≈ 0.62–0.63 [판독 · 표지 겹침이라 ±0.01] ↔ `Fig. 4` 0.64 ± 0.04 (−2–3 %, 오차 안) · 다른 네 SE 는 두 그림이 ±0.005 안.
+- ⇒ 위 12 개는 모두 **문장 · 기준선 · 원전 표기** 의 문제이고, κ_SE (Li₆PS₅Cl 실온 0.66 ± 0.06 · 173 K 0.71 · 523 K 0.65) 와 α 값 자체는 본문 · SI · 판독이 서로 맞는다.
+
 ## 12. 다른 카드의 2차 인용 대조 (SI 로 판정할 수 있는 범위)
 | 카드 (정본) | 적힌 말 | SI 판정 |
 |---|---|---|
-| `ketter2025_resistor_network_models_predict_transport_properties` §0 · §3 표 (L136) · §10-13 · §14 | "치밀 LPSCl 입력 **0.66 (Böger 2023 — 미확인)**" · "Böger 실측점 6개 (φ 75.4–90.9 %) 0.269–0.498" · "0.66 이 무엇인지 (치밀 외삽? 별도 시료?)" | **0.66 은 SI 에 없다** (본문 값으로 추정). SI 로 재구성한 실온 κ_SE = **0.646 ± 0.038** · 로그-선형 재적합 **0.661** ⇒ **"치밀 외삽(실온 Bruggeman 적합)"** 쪽으로 판정 (추론). 6점 0.269–0.497 은 SI `Fig. S12` 로 **0.3 % 안에서 재현** ✓ |
+| `ketter2025_resistor_network_models_predict_transport_properties` §0 · §3 표 (L136) · §10-13 · §14 | "치밀 LPSCl 입력 **0.66 (Böger 2023 — 미확인)**" · "Böger 실측점 6개 (φ 75.4–90.9 %) 0.269–0.498" · "0.66 이 무엇인지 (치밀 외삽? 별도 시료?)" | **0.66 은 SI 에 없다** (본문 값으로 추정). SI 로 재구성한 실온 κ_SE = **0.646 ± 0.038** · 로그-선형 재적합 **0.661** ⇒ **"치밀 외삽(실온 Bruggeman 적합)"** 쪽으로 판정 (추론). 6점 0.269–0.497 은 SI `Fig. S12` 로 **0.3 % 안에서 재현** ✓ [정정 2026-11-30 · 본문 p.4 `Fig. 4`: 추론이 맞았다 — 실온 0.66 ± 0.06 (α 2.9 ± 0.4) 그림 안 주석 · 아래 [보강] 행] |
 | 같은 카드 §3 표 (L73) | "C_V 0.798 (173 K) · **1.022 (298 K)** · 1.081 (373 K) J g⁻¹ K⁻¹ — LPSCl = Böger 의 포논 계산" | ✓ `Fig. S5` / `Fig. S7` 판독 **0.80 / 1.02** (173 / 298 K) — 일치 |
 | 같은 카드 §0 (L27) | "Ketter 펠릿을 RN 기공 모델로 치밀 쪽에 되돌리면 ≈ 0.44 (모델 의존)" | Böger 의 **α 2.7–3.2** 로 되돌리면 **0.46–0.49** (DERIVED) — 같은 결론(0.44–0.49 대)이 **다른 경로**로 나온다. "치밀 LPSCl κ 0.44–0.71" 폭은 유지 |
 | `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` §(C_ij 주의) | "Kraft 는 B/G 를 따로 보고하지 않음" | 이 SI 는 Kraft 를 **"실험 체적탄성률 1.5 GPa"** 의 출처로 인용 — 긴장 (§11-12). 그 카드는 **다른 세션 소관이라 고치지 않았다** |
 | `comparison_vs_ours.md` §H `[Ling26]` 행 | "LPSC 필름 α(열확산) 0.174 / 0.189 mm² s⁻¹ · k ≈ 0.22 W m⁻¹ K⁻¹ (우리 환산)" | 크기 대조만 (다른 시료·다른 기하): Böger LPSCl 펠릿 실온 D_eff **0.19–0.29 mm² s⁻¹** (φ 0.75–0.91) · 치밀 D_SE 0.34 — Ling 필름 값은 Böger 계열의 **φ ≈ 0.69–0.76** 자리 (DERIVED: D_eff = 0.34 φ^1.8 역산 0.69–0.72 · 최근접 실측점 φ 0.755 → 0.1875) |
+| [보강 2026-11-30 · **본문으로 다시**] `ketter2025_…` **L17** | "LPSCl ≈ 0.7 … **0.66 W m⁻¹ K⁻¹** … Böger 의 LPSCl 값을 **치밀 SE 상** 으로 … Böger 실측점 6개 (φ 75.4–90.9 %) 의 최고값 0.498 … **Böger 원문 미확인**" | **맞다** — 본문 p.4 `Fig. 4`: Li₆PS₅Cl **실온 0.66 ± 0.06** (식 3 치밀 외삽 · α 2.9 ± 0.4) · 6 점 φ 75.4–90.9 % (본문 `Fig. 2a` 범례) · 최고점 ≈ 0.499 @ 0.909 [판독] · '원문 미확인' 표지만 낡았다 (그 카드는 고치지 않았다 — 카드 문제로 보고) |
+| 같은 카드 **L26** | "그 0.66 이 Böger 원문에서 무엇인지 (치밀 외삽? 별도 시료? 계산?) 는 Ketter 에 적혀 있지 않다 → **n/a, Böger PDF 필요**" | **답이 생겼다** — 치밀 외삽 (실온 Bruggeman 멱법칙 · 본문 `Fig. 4` · *"intrinsic (bulk)"*) · 따로 만든 치밀 시료 아님 · 계산값 아님 (단 κ_eff 의 c_p 는 DFT c_V) · Li₆PS₅Cl (상용) — Li₅.₅PS₄.₅Cl₁.₅ 는 0.53 |
+| 같은 카드 **L34** | 선택지 A *"… Böger 2023 의 0.66 … 근방 — Böger 원문 확인 전 `Assumed`"* · *"Böger 확인 뒤 B 로 승격 가능"* | 본문 확인 → **B 로 승격할 조건이 찼다** (값 0.66 ± 0.06 · 본문 `Fig. 4` · 실온 · 치밀) — 승격 여부는 그 카드 · 1저자 몫 |
+| 같은 카드 **L73** | "C_V 0.798 (173 K) · **1.022 (298 K)** · 1.081 (373 K) J g⁻¹ K⁻¹ — LPSCl = Böger 의 포논 계산" | ✓ 본문 `Fig. 2b` 판독 **0.801 · 1.023 · 1.083** (±0.005) |
+| 같은 카드 **L136** · **L27** | "Ar 0.017 / LPSCl 0.66 · φ 75–91 % 실측 0.269–0.498" · "Böger 실측 0.440(φ 88.34 %)" | ✓ 본문 `Fig. 4` 판독 ≈ 0.270–0.499 · ≈ 0.440 @ 0.883 · Ar 0.017 W m⁻¹ K⁻¹ 은 SI p.S11 (EMT 비교) 의 κ_g — 본문은 'argon' 이라고만 적고 κ_g 값을 쓰지 않는다 (기공 전도 무시) |
+| `kraft2017_lattice_polarizability_argyrodite_Li6PS5X` (이 표 위쪽 kraft 행과 같은 카드) | "Kraft 는 B/G 를 따로 보고하지 않음" | [보강 2026-11-30] 긴장이 **커졌다** — 이 논문은 Kraft 2017 을 **SI 에서 1.5 GPa · 본문에서 0.9 GPa** 의 출처로 인용한다 (§11-B · 2) · 그 카드는 고치지 않았다 |
+| `comparison_vs_ours.md` L48 · L1429 · `INDEX.md` L66 · `comparison_vs_ours_DEM.md` L1344 | 이 카드를 "⚠ SI 만 · 본문 미확인 · DOI [추정] · '0.66 (Böger)' 문구 금지" 로 소개 | [보강 2026-11-30] **낡았다** — 본문 · DOI 확인 · '0.66' 은 본문 `Fig. 4` 에 있음 · 이 보강 범위 밖 파일이라 고치지 않았다 (메인 세션 몫으로 보고) |
 
 ## 13. 용어 (mini-glossary)
 - **LFA (laser flash analysis)** — 얇은 원판 한쪽을 레이저 펄스로 가열하고 반대쪽 적외 신호의 상승곡선으로 **열확산 D** 를 얻는다. κ = D · c_p · ρ.
@@ -321,13 +362,400 @@ Zeier 그룹(뮌스터) + Canepa 그룹(NUS/휴스턴)이 **물질마다 한 배
 - **phonon-gas vs diffuson** — 결정의 포논 기체(움클랍 산란 → κ ∝ 1/T) vs 무질서계의 **확산적 진동 에너지 전달**(κ 가 T 에 둔감·증가). diffuson 모델의 P 는 "에너지 전달 성공 확률".
 - **이온 Lorenz 수 L_i** — 이온 전도가 나르는 열을 σ_i 로 환산하는 계수 (Wiedemann–Franz 의 이온판).
 - **Kapitza (계면 열)저항** — 입계·접촉을 가로지를 때의 온도 불연속 저항. 우리 STEP3 κ 라벨의 "Kapitza 무시 → 상한" 과 같은 것.
+- [보강 2026-11-30] **모양 인자 n** — 본문 식 2 · 3 의 개재물 모양 계수. α = (1 + n)/n · 구형 기공 n = 2 → α = 1.5 · n 이 작을수록 (흐름에 수직으로 납작한 기공 등 비등방) α 가 커진다 [카드 산술: α = 1 + 1/n] (본문 p.5 *"anisotropic geometry, which is related to higher Bruggeman exponents"*).
+- [보강 2026-11-30] **two-channel 열전도** — 같은 고체 안에서 파동처럼 가는 포논 (phonon-gas · 온도 오르면 줄어듦) 과 확산처럼 에너지를 넘기는 진동 (diffuson · 온도 오르면 늘다 포화) 이 함께 열을 나른다는 모형 · 두 기여가 상쇄하면 κ(T) 가 평평해진다.
+- [보강 2026-11-30] **pyroceram** — LFA 장비의 열확산 기준 시료 (유리-세라믹) · 이 논문은 검출기 교체 구간의 기기 인공물을 가르는 데 썼다.
+- [보강 2026-11-30] **ASAP 정정** — 학술지가 정식 호 이전에 온라인 게재 (ASAP) 한 판의 오류를 고쳐 다시 올린 것 · 이 논문은 식 2 오류로 2023-10-11 재게시 (본문 p.9).
 
 ## 14. 본문 확보 시 채울 것 (TODO)
+> [정정 2026-11-30: 본문 수령 · 아래 항목을 §15-11 표에서 한 줄씩 닫았다 (채움 / 본문에도 없음) — 옛 목록은 그대로 둔다]
 - **실온 κ_SE 5종 (본문 수치/그림)** — 특히 LPSCl **"0.66"** 의 정의·적합 방법 (로그-선형인지 가중인지) 과 ± 의 정의.
 - **서지 확정** — 권·쪽·DOI (`10.1021/acsaem.3c01977` 추정) · 출판 제목.
 - 본문 `Fig. 1a` 의 **E_a** (stated) · LPSCl 233 K Nyquist · 본문 `Fig. 5` κ(T) 와 diffuson 적합 P · 조성 서열(Cl > LGPS > Cl-rich > Br ≈ I @ 173 K)의 **기전 설명**.
 - 펠릿↔성형법 대응 · LPSCl 공급사·소결 온도 · 문헌 비교(할라이드·산화물) 여부.
 - 본문 그림을 받으면 `extract_figures.py --slug boger2023_thermal_conductivity_argyrodite_lgps --pdf <본문> --pdf <SI>` — ⚠ **`--clean` 금지** (S8 수동 크롭 · S1/S6 재크롭이 사라진다, `pdf_map.tsv`).
+
+## 15. 본문 — 절별 정리 (2026-11-30 보강 · 149 번 파일 · 본문 9 쪽)
+
+> 읽은 것: 본문 PDF `6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf` 9 쪽 (= 저널 쪽 10704–10712 · 이 카드의 **'본문 p.N' = PDF 쪽** · 저널 쪽 = 10703 + N) — 글 층 전수 + 쪽 렌더 (110 dpi 전체 · 근거 크롭 300 dpi) + 그림 래스터 원본 (`pdfimages`, 300 ppi).
+> ⚠ 글 층은 위첨자 참고문헌 번호를 앞 숫자에 붙인다 — p.4 'between 0.933 and 5.4 GPa37' 는 렌더로 보면 **'between 0.9³³ and 5.4 GPa³⁷'** 다. 숫자는 전부 렌더로 확인했다. 그림 안의 값 (κ_SE · α · φ 범례 · C) 은 래스터라 글 층에 없다 — '0.66' 이 글 층 검색에 안 걸린 이유.
+> 본문 구성: 1. Introduction · 2. Results and Discussion (2.1 이온 · 2.2 열 · 2.3 상대밀도 · 2.4 온도 · 2.5 이온 ↔ 열) · 3. Conclusions · **표 없음** · 식 1–3 · 그림 1–6 + TOC 그림 · 참고문헌 67. 실험 · 계산 방법은 **SI 에만** 있다 (본문에 방법 절 없음).
+
+### 15-0. 서지 · 메타 (본문 p.1 · p.7 · p.9)
+| 항목 | 본문 | 위치 · 표지 |
+|---|---|---|
+| 제목 | *Thermal Conductivities of Lithium-Ion-Conducting Solid Electrolytes* | p.1 [본문 인쇄] · 크롭 `txt_p1_title_authors_citation` |
+| 저자 | Thorben Böger, Tim Bernges, Yuheng Li, Pieremanuele Canepa, and Wolfgang G. Zeier\* | p.1 |
+| 학술지 | *ACS Appl. Energy Mater.* **2023**, *6*, 10704−10712 (Article · www.acsaem.org) | p.1 'Cite This' · 꼬리말 |
+| DOI | `https://doi.org/10.1021/acsaem.3c01977` | p.1 꼬리말 · p.7 SI 안내 · 크롭 `txt_p1_received_accepted_published_doi` |
+| 날짜 | Received August 8, 2023 · Accepted September 27, 2023 · Published October 10, 2023 · *"Due to a production error, this paper was published ASAP on October 10, 2023, with errors in Equation 2. The corrected version was reposted on October 11, 2023."* | p.1 · p.9 · 크롭 `txt_p9_note_eq2_corrected_reposted` — 이 PDF 는 정정판 (주석이 인쇄돼 있다 · PDF 생성 2023-10-13) |
+| 교신 | Wolfgang G. Zeier (Münster IAAC · BACCARA · FZ Jülich IEK-12, Helmholtz-Institut Münster) · wzeier@uni-muenster.de · ORCID 0000-0001-7749-5089 | p.7 |
+| 다른 ORCID | Yuheng Li 0000-0002-1865-1122 · Pieremanuele Canepa 0000-0002-5168-9253 | p.7 |
+| 기여 (CRediT) | Th.B. = 개념 · 검증 · 분석 · 실험 · 자료 · 초고 · 시각화 / T.B. = 개념 · 방법 · 검토 / Y.L. · P.C. = 검증 · 자료 정리 / W.G.Z. = 개념 · 자원 · 검토 · 지도 | p.7 |
+| 자료 공개 | *"The data that support the findings of this study are available from the corresponding author, W.Z., upon reasonable request."* — 원자료 공개 저장소 없음 | p.7 |
+| 지원 · 계산 자원 | BACCARA 대학원 (NRW 문화과학부 지원) · 계산 = Münster 대학 PALMA II 클러스터 · 이해충돌 없음 | p.7 |
+| 본문이 적은 SI 목차 | *"Nyquist and Arrhenius plots; experimental section; discussion of phonon density of states; details on calculation of heat capacity; thermal conductivity by ions; comparison of effective medium theories; further discussion of Bruggeman theory; model of diffuson-like thermal transport; and structural analysis"* — SI S1–S9 절과 같다 | p.7 |
+
+### 15-1. 초록 · 서론 (p.1–2)
+- 초록 (본문 인쇄, 핵심 셋): *"It is shown that the thermal conductivities of solid electrolytes are in the range of liquid electrolytes."* · *"Utilizing effective medium theory to describe the porosity-dependent results, an empirical predictive model is obtained, and the intrinsic (bulk) thermal conductivities for all electrolytes are extracted."* · *"the temperature-independent, glass-like thermal conductivities found in all materials suggest that thermal transport in these ionic conductors occurs in a nontextbook fashion."* · 키워드 = thermal conductivity · solid electrolytes · solid-state batteries · effective medium theory · diffuson · ionic conductivity · phonon density of states.
+- 서론의 크기 기준 (p.1 · 크롭 `txt_p1_intro_se_kappa_0p5_1p5_liquid_0p6`): *"thermal conductivities of most solid electrolytes, both sulfide (7, 8) and oxide-based (9, 10), have low thermal conductivities (0.5 to 1.5 W m⁻¹ K⁻¹) comparable to liquid carbonate-based electrolytes (11–13) (0.6 W m⁻¹ K⁻¹)"* — **비교 문헌표는 없다**.
+- 동기 (p.1–2): 셀 안 Joule 열은 모든 성분을 지나 표면으로 나가야 한다 · 국부 열 축적은 분해 · 계면상 · 열폭주를 키운다 — *"charged lithium nickel manganese cobalt oxide reacts violently with Li₆PS₅Cl already above 423 K"* (ref 19) · 열 모델링에는 c_p · D 가 필요한데 *"rarely determined and discussed"* (refs 11, 24, 25) · 전지 재료는 치밀하지 않아 *"all measured transport quantities have to be treated as effective quantities"* (refs 26, 27, 8).
+- 기초 쪽 동기 (p.2): 결정의 phonon-gas 수송은 고온에서 T⁻¹ (움클랍 산란 · refs 28, 29) 인데 빠른 이온 전도체의 κ(T) 는 *"often deviates from the T-1 behavior"* (ref 5) → **diffuson** (refs 30, 31) · Li₆PS₅Cl 의 유리 같은 κ 는 Cheng (ref 7) · Neises (ref 10) · Bock (ref 32) 이 보고.
+- 이 논문의 일 (p.2): 다섯 SE 의 온도 · 기공 의존 열 수송 → EMT 로 *"intrinsic material properties"* 와 *"an empirical predictive tool for future simulations of battery systems"* → diffuson 관점 해석 → *"the thermal and ionic conductivity are not macroscopically related, suggesting that independent engineering of both transport properties can be possible"*.
+
+### 15-2. §2.1 이온 수송 (p.2–3 · `Fig. 1` · 크롭 `fig_1` · `txt_p2_eis_bulk_gb_capacitances_total_sigma_lpsi`)
+- *"In agreement with literature reports (2, 33–35) two processes … the first being attributed to the bulk resistance of the sample (capacitance of 20 pF) and the second being assigned to the grain-boundary resistance (capacitance of 0.69 nF) that is only resolved at low temperatures. Since bulk- and grain-boundary resistances can only be resolved for some materials at low temperatures, total ionic conductivities are discussed"* [본문 인쇄 p.2].
+- Li₆PS₅I 실온 σ = **3.6 × 10⁻³ mS cm⁻¹** · *"all other electrolytes exceed conductivities of 1 mS cm⁻¹ at room temperature"* · 원인 = *"lack of anion-site disorder in Li₆PS₅I leading to a strongly reduced intercage transport"* (refs 33, 35) [본문 인쇄 p.2].
+- `Fig. 1a` (Li₆PS₅Cl · 233 K · 축 = 시료 기하로 나눈 kΩ·cm): 맞춤 반원 bulk 끝 ≈ **23.9** · 두 반원 합 ≈ **30.3 kΩ·cm** [판독 ±0.3] → σ_total(233 K) ≈ **3.3 × 10⁻⁵ S cm⁻¹** · σ_bulk ≈ 4.2 × 10⁻⁵ [카드 산술 = 1/저항률] · bulk 반원 꼭지 ≈ 9.6 kΩ·cm (지름의 0.40 배 — 이상 반원 0.5 보다 눌림) [판독 · 원인 해석 (CPE 등) 은 본문에 없음].
+- `Fig. 1b` (실온 σ_total 막대 · 로그 축 · 막대 색 = E_A, 색 막대 0.25–0.45 eV) [판독]:
+
+| SE | σ_total (실온) | 본문 인쇄 값 | E_A (색) |
+|---|---|---|---|
+| Li₆PS₅Cl (LPSCl) | ≈ 2.4 mS cm⁻¹ | — | ≈ 0.42 eV |
+| Li₅.₅PS₄.₅Cl₁.₅ (LPSCl1.5) | ≈ 6.5–6.7 | **6.6** (p.4) | ≈ 0.39 |
+| Li₆PS₅Br (LPSBr) | ≈ 1.5–1.6 | — | ≈ 0.33 |
+| Li₆PS₅I (LPSI) | ≈ 3.6–3.7 × 10⁻³ | **3.6 × 10⁻³** (p.2) | ≈ 0.36 |
+| Li₁₀GeP₂S₁₂ (LGPS) | ≈ 6.2–6.4 | **6.4** (p.4) | ≈ 0.27–0.29 |
+
+  막대 판독 ±3 % (로그 축) · E_A 판독 ±0.02 eV (가장 가까운 색) · 본문 인쇄 범위 *"activation barriers of 290 to 410 meV"* (p.6) — 물질별 E_A 숫자는 본문 · SI 어디에도 없다 · *"in good agreement with literature values"* (p.3).
+
+### 15-3. §2.2 열 수송 — D · c_V · κ (p.3–4 · `Fig. 2` · `Fig. 3` · 식 1)
+- 기공 · 밀도 (p.3 · 크롭 `txt_p3_argon_pores_diffusivity_range_pyroceram`): *"Due to the negligible density of the argon-filled pores, the volume fraction of solid electrolytes in the macroscopic sample can be approximated by its relative density."* — **φ_SE = 상대밀도 (기하 밀도 / 치밀 밀도)** · 치밀 밀도 값은 본문 · SI 에 없다 [미확인].
+- 열확산 (p.3): *"astonishingly low thermal diffusivities, ranging from 0.15 to 0.4 mm² s⁻¹"* · 가열하면 처음엔 줄고 실온 위에서 거의 일정 · 그 꺾임이 **검출기 교체 (실온 부근)** 와 겹쳐 **pyroceram 기준 시료**를 재 보았고 *"in accurate agreement with tabulated values"* → *"originates from the materials themselves and not the measurement setup"* · 기공이 늘면 D 가 준다 (기공을 *"thermally insulating"* 으로 두는 EMT 로 기술).
+- 식 1 (p.4 · 크롭 `eq_01_kappa_cp_rho_D`): **κ = c_p·ρ·D** · c_p ≈ c_V (DFT 포논 DOS) · *"calculated using the isochoric specific heat and geometric density"* (p.4) · 팽창항 무시 근거 = *"the bulk moduli of the investigated solid electrolytes are low (between 0.9³³ and 5.4 GPa³⁷)"* (크롭 `txt_p4_cp_equals_cv_bulk_moduli_0p9_5p4` · SI 와 숫자가 다름 → §11-B · 2) · Li₆PS₅Br · Li₅.₅PS₄.₅Cl₁.₅ 의 c_V 는 Li₆PS₅Cl 포논으로 근사 · LGPS 는 문헌 DOS (ref 39 Xu 2022 · `Fig. 2` 캡션).
+- c_V (p.4 · `Fig. 2b,d`): Dulong–Petit 로 포화 · *"Especially at low temperatures, the Dulong−Petit limit … overestimates the heat capacities"* · Li₆PS₅Cl 판독값 = §3.5 [보강] (298 K 1.023 J g⁻¹ K⁻¹ · 점선 1.208).
+- κ 크기 (p.4 · 크롭 `txt_p4_kappa_below_1_liquid_0p6_porosity_offset`): *"consistently below 1 W m⁻¹ K⁻¹ with almost no temperature dependence"* · 열전 재료 (ref 40) · 열차폐 코팅 (ref 41) *보다도 낮다* · *"within the same range as conventional carbonate-based liquid electrolytes (∼0.6 W m⁻¹ K⁻¹)"* · *"the solid electrolytes used as the separator, anolyte, and catholyte are poor thermal conductors, resulting in slow dissipation of any heat generated during battery operation"* · *"densification of the solid electrolyte increases the rate of heat dissipation"* · *"changes to the sample relative density result only in an offset of the thermal conductivity magnitude"*.
+- 운반자 (p.4): 전자 기여 없음 (준절연) → κ = 격자 (포논) κ · 이온의 열 운반 *"do not exceed 2% of the measured values, even at the highest investigated temperatures"* (크롭 `txt_p4_ionic_heat_contribution_below_2pct` · §3.6 [보강]).
+- `Fig. 2a,c` 펠릿 φ 범례 [본문 그림 안]: Li₆PS₅Cl **90.9 · 88.3 · 81.5 · 81.5 · 77.8 · 75.4 %** · LGPS **82.2 · 81.7 · 72.0 · 71.5 · 68.0 · 66.3 %** · D(Li₆PS₅Cl, 90.9 %, 173 K) ≈ 0.38–0.39 mm² s⁻¹ (그림 최댓값) [판독].
+- `Fig. 3a` Li₆PS₅Cl 펠릿별 κ_eff(T) [판독 ±0.005 W m⁻¹ K⁻¹ · 81.5 % 두 펠릿은 표지 색이 가까워 뺐다]:
+
+| φ_SE | 173 K | ≈ 298 K (점 둘) | 523 K | 623 K |
+|---|---|---|---|---|
+| 90.9 % | 0.519 | 0.498 · 0.479 | 0.497 | 0.523 |
+| 88.3 % | 0.445 | ≈ 0.435 (둘 겹침) | 0.444 | 0.471 |
+| 77.8 % | 0.330 | ≈ 0.330 (둘 겹침) | 0.342 | 0.378 |
+| 75.4 % | 0.282 | ≈ 0.266 (둘 겹침) | 0.282 | 0.331 |
+
+  ⇒ 173 · 523 K 값은 §3.3 의 SI 판독 (0.518 · 0.445 · 0.329 · 0.282 / 0.497 · 0.444 · 0.343 · 0.282) 과 ±0.003 · **623 K 에서는 모든 펠릿 κ_eff 가 523 K 보다 오른다** (+5 % (90.9 %) … +17 % (75.4 %) — 다공 펠릿일수록 크게) [판독] — 같은 온도의 κ_SE (`Fig. 5`) 는 평평 (0.646 → 0.639) 이므로 그 상승은 **α 가 내려간 것** (SI `Fig. S9` 2.7 → 2.2 · §3.4) 과 같은 현상이다 · 원인 (그 온도의 소결 · 목 성장 등) 은 본문 · SI 에 없다 [미확인 · 추정만].
+
+### 15-4. §2.3 상대밀도 의존 — EMT (p.4–5 · 식 2 · 식 3 · `Fig. 4`)
+- 식 2 (p.4 · 크롭 `eq_02_bruggeman_general_shape_factor`): *"Bruggeman used differential effective medium theory to deduce the formula"* · φ_SE (κ_SE − κ_eff)/(κ_SE + n·κ_eff) + (1 − φ_SE)(κ_g − κ_eff)/(κ_g + n·κ_eff) = 0 · κ_SE · κ_g = *"intrinsic thermal conductivities (i.e., at full densification)"* · n = 개재물 모양 인자 · 모델 개관은 SI S6 (refs 43–47) · 복사 (48) · 계면 열저항 (49) 보정판이 있다고만 언급.
+- 가정 (p.4–5 · 크롭 `txt_p4_p5_closed_voids_argon_pores_neglected`): *"Using the assumptions of closed voids in the samples, no thermal conductivity due to convection can occur."* · *"κ_SE is much larger than that of the gaseous filler κ_g (in this case, argon), justifying the negligence of thermal transport via pores."*
+- 식 3 (p.5 · 크롭 `eq_03_simplified_bruggeman_power_law`): **κ_eff = κ_SE φ_SE^((1+n)/n) = κ_SE φ_SE^α** · *"If the pores are spherical in shape, n = 2, and an exponent of α = 1.5 is obtained … the theoretical value for polydisperse, homogeneously distributed spheres"* · α 는 *"often used as a fitting parameter"* (크롭 `txt_p5_spherical_pores_n2_alpha_1p5_fitting`) · ⚠ 식 2 → 식 3 줄임의 꼴 문제 = §11-B · 5.
+- 맞춤 결과 (p.5 · 크롭 `txt_p5_bruggeman_alpha_avg_2p7_rt_t_independent`): *"the scaling of the thermal conductivity of all materials with density (porosity) can be described with high accuracy (shown for room-temperature data, Figure 4). The Bruggeman exponents … with an average of ∼2.7 ± 0.2 at room temperature. Furthermore, the Bruggeman exponents show no significant temperature dependence (Figure S9) … Constant Bruggeman exponents with temperature are not surprising, given that they are, in principle, only dependent on the microstructure, i.e., the pore shape"*.
+- **`Fig. 4` (p.4 · 크롭 `fig_4`) — 실온 κ_eff vs φ_SE 와 식 3 맞춤** [본문 그림 안 = κ_SE · α · 펠릿 수 · φ 범위는 판독]:
+
+| SE | **κ_SE (W m⁻¹ K⁻¹)** | **α** | 점 수 | φ_SE 범위 [판독] |
+|---|---|---|---|---|
+| **Li₆PS₅Cl** | **0.66 ± 0.06** | **2.9 ± 0.4** | 6 (두 점 겹침) | 0.754–0.909 |
+| Li₅.₅PS₄.₅Cl₁.₅ | 0.53 ± 0.04 | 2.6 ± 0.3 | 6 | ≈ 0.73–0.87 |
+| Li₆PS₅Br | 0.56 ± 0.02 | 2.7 ± 0.2 | 6 | ≈ 0.80–0.89 |
+| Li₆PS₅I | 0.58 ± 0.02 | 2.5 ± 0.2 | 5 | ≈ 0.79–0.91 |
+| Li₁₀GeP₂S₁₂ | 0.64 ± 0.04 | 2.8 ± 0.2 | 6 | ≈ 0.66–0.82 |
+
+  · 오른쪽 위 칸 = 미세구조 도식 (회갈색 SE · 흰 기공, κ_SE · κ_g) + 식 *"κ_eff = κ_SE φ^α"* — 캡션 *"gas-filled pores in white and the solid electrolyte in brown"*.
+  · Li₆PS₅Cl 6 점 [판독] ≈ 0.270 · 0.334 · 0.383/0.392 (φ 0.815 겹침) · 0.440 · 0.499 (φ 0.755 · 0.779 · 0.815 · 0.883 · 0.909) — Ketter SD `Fig5b` 의 Böger 점과 ±0.001 · 이 카드의 SI 재구성과 ±0.003.
+  · **재현 [카드 산술]**: 그 6 점 (Ketter SD 값) 에 ln κ = ln κ_SE + α ln φ 를 무가중 최소제곱으로 맞추면 **κ_SE = 0.6612 ± 0.0566 (델타법) · α = 2.875 ± 0.419** → 반올림하면 인쇄값 **0.66 ± 0.06 · 2.9 ± 0.4 와 같다** · 비선형 최소제곱 (κ 공간) 은 0.642 ± 0.043 · 2.71 ± 0.36 — 인쇄값은 로그-선형 쪽 · 다섯 α 평균 2.70 · SD 0.16 (n−1) = 인쇄 *"~2.7 ± 0.2"*.
+- 열확산 지수 (p.5 · 크롭 `txt_p5_diffusivity_alpha_1p6_spherical_match`): *"Analogous fitting of the density-dependent thermal diffusivities (Figure S12) leads to a reduced Bruggeman exponent (average for all materials ∼1.6 ± 0.1)"* · *"the Bruggemann exponents obtained for the thermal diffusivities approximately match the expected value from the simplified assumption of homogeneously dispersed spherical inclusion"* · 1.5 에서 벗어남 = *"neither the shape nor the size of the crystallites are controlled … pores are unlikely to be perfectly spherical … anisotropic geometry, which is related to higher Bruggeman exponents"* (ref 47) — ⚠ 평균 1.68 · 구형 비교 기준 문제 = §11-B · 3 · 4.
+- 저자의 자리매김 (p.5 · 크롭 `txt_p5_first_empirical_predictive_tool`): *"Given the difficulties of accurately characterizing pore structures in macroscopic samples (and with that, theoretically predicting Bruggeman exponents), Bruggeman exponents are commonly treated as fitting parameters … In this work, we report the first empirical results from the fitting of experimental data that give a predictive tool for thermal conductivities and diffusivities of important solid electrolyte classes … Despite the empirical nature of our result, the astonishing consistency of the Bruggeman exponents found in this work, without controlling or designing the microstructure of the material, motivates future studies"* · 이온 · 전자 수송으로의 확장은 *"implications beyond"* 로 **가능성만** 말한다.
+
+### 15-5. §2.4 온도 의존 (p.5–6 · `Fig. 5` · 크롭 `fig_5` · `txt_p5_extrapolated_full_consolidation_0p50_0p65` · `txt_p6_two_channel_not_corroborated_moisture`)
+- 방법: *"the temperature-dependent thermal conductivities are extrapolated to full consolidation at all temperatures individually (Figure 5) using the described effective medium modeling approach"* · *"The thermal conductivity of Li₆PS₅Cl agrees well with values reported previously"* (ref 7 Cheng 2021 — 값은 본문에 없음 [미확인]) · *"For all materials, similar thermal conductivities above 400 K were found to be ranging between 0.50 and 0.65 W m⁻¹ K⁻¹, whereas at lower temperatures, distinct temperature dependences are observed."*
+- `Fig. 5` κ_SE(T) [판독 ±0.005 · * = 붙은 두 표지를 갈라 읽음 (±0.01)]:
+
+| T (K) | Li₆PS₅Cl | Li₅.₅PS₄.₅Cl₁.₅ | Li₆PS₅Br | Li₆PS₅I | Li₁₀GeP₂S₁₂ |
+|---|---|---|---|---|---|
+| 173 | **0.707** | 0.551 | 0.491 | 0.491 | 0.575 |
+| 198 | 0.669 | 0.615 | 0.558 | 0.517 | 0.627* |
+| 223 | 0.701 | 0.556 | 0.569 | 0.566* | 0.630* |
+| 248 | 0.686 | 0.584 | 0.564 | 0.572* | 0.644 |
+| 273 | 0.687 | 0.567 | 0.571 | 0.581* | 0.629* |
+| 298 | **0.665** | 0.533 | 0.559 | 0.583* | 0.623* |
+| 323 | **0.635** | 0.543 | 0.582 | 0.577 | 0.640 |
+| 373 | 0.633 | 0.528 | 0.603 | 0.615 | 0.637 |
+| 423 | 0.632 | 0.527 | 0.609 | 0.662 | 0.635 |
+| 473 | 0.640 | 0.539 | 0.611 | 0.692 | 0.631 |
+| 523 | **0.646** | 0.540 | 0.604 | 0.691 | 0.629 |
+| 573 | — | — | 0.625 | 0.706 | 0.629 |
+| 623 | 0.639 | — | — | — | — |
+
+  · 닫힘 검산: 173 K 열 ↔ SI `Fig. S10` 주석 (0.71 · 0.55 · 0.49 · 0.49 · 0.58) · 523 K 열 ↔ `Fig. S11` (0.65 · 0.54 · 0.61 · 0.69 · 0.63) — 열 칸 모두 ±0.01 · 298 K 행 ↔ `Fig. 4` (0.66 · 0.53 · 0.56 · 0.58 · 0.64) — LGPS 만 −0.017 (겹친 표지) [판독].
+  · 오차막대 (그림): Li₆PS₅Cl ±0.03–0.06 · Li₆PS₅Br ±0.01–0.03 · Li₆PS₅I · LGPS ±0.02–0.06 [판독 · 대략].
+  · **기준선** [판독]: 실선 κ_PGM (범례 '∝ T⁻¹') 은 290–690 K 12 점에서 **≈ 89/T + 0.55** 꼴 (0.86 @ 290 K → 0.68 @ 690 K) · 점선 κ_diff 는 ≈ 0.44 (300 K) → 0.54 (690 K) 로 오르며 포화 · **두 선 모두 다섯 패널에서 같은 곡선** — SI 식 12 의 P · DOS · n 을 어떻게 골랐는지 없다 [미확인] (§11-B · 10).
+- 해석 (p.6): phonon-gas = 고온에서 T⁻¹ 감소 · diffuson = 가열하면 증가 후 포화 · *"the thermal conductivities of the solid electrolytes measured in this study show either a lack of temperature dependence or an increase of thermal conductivity upon heating, indicative of diffuson transport"* · Li₆PS₅I 만 증가 · 나머지는 400 K 아래에서 두 모형 모두와 어긋나게 평평 → *"This deviation can be explained from a 'two-channel' perspective, where both phonon-gas and diffuson-like transport have significant contributions … compensate and lead to the persistence of a flat temperature dependence to lower temperatures"* · Ag⁺ 아지로다이트 Ag₈GeSe₆ (ref 57) · Ag₉GaSe₆ (ref 58) 선례 · **한계 문장**: *"At this point, it is not possible to corroborate this hypothesis quantitatively, since measurements of the thermal conductivity to even lower temperatures (<10 K) are necessary that are challenging, given the moisture sensitivity of the investigated electrolytes."* · 그래도 *"strongly suggest significant diffuson contributions"* (refs 7, 8, 10).
+
+### 15-6. §2.5 이온 ↔ 열 (p.6 · `Fig. 6` · 크롭 `fig_6` · `txt_p6_ea_290_410_mev_kt_phonon_70_mev_50pct`)
+- 동기: 낮은 κ 와 높은 σ 가 공통 원인 (무른 격자 · 위계 결합 · 강한 비조화성 — refs 63–66) 이라는 제안을 **거시 수준**에서 시험.
+- 결과 (본문 인쇄): *"no macroscopic correlation exists, with the ionic conductivity varying up to two orders of magnitude within one compound upon heating from 233 to 333 K, while the thermal conductivity stays approximately constant"* · *"activation barriers of 290 to 410 meV"* · k_BT = 20–30 meV (233–333 K) · *"phonons possess low energies below 70 meV"* → 열은 활성화 거동이 없다 · *"Even larger differences of more than five orders of magnitude are observed when comparing the ionic conductivities of all compounds, while at the same time, the thermal conductivities vary by only ∼50%"* · 구조의 작은 변화는 이온 경로를 크게 바꾸지만 *"do not significantly change the average force constants (phonon energies)"* (refs 67, 64) · ⇒ *"attempts can be made to engineer battery materials to have higher thermal conductivities … without negatively influencing the ionic conductivity"*.
+- `Fig. 6` [판독]: x = σ_ion (로그 · 눈금 글자 0.001 · 0.1 · 10 mS cm⁻¹) · y = κ_SE (0.5–0.8) · 그늘 = κ 불확도 · 점 범위 ≈ 1.0 × 10⁻⁴ (Li₆PS₅I, 233 K) – ≈ 12 mS cm⁻¹ (Li₅.₅PS₄.₅Cl₁.₅, 333 K) = **≈ 5.1 자릿수** · Li₆PS₅Cl 은 σ ≈ 0.04 → ≈ 8 mS cm⁻¹ 동안 κ_SE ≈ 0.69 → 0.64 · LGPS ≈ 0.62–0.645 · Li₆PS₅Br ≈ 0.56–0.59 · Li₅.₅ ≈ 0.53–0.58 · Li₆PS₅I ≈ 0.57–0.585 · EIS 온도 (233–333 K) 의 κ_SE 는 LFA 온도 격자 (`Fig. 5`) 사이 값이라 보간으로 보인다 (예: Li₆PS₅Cl 233 K ≈ 0.695 ↔ `Fig. 5` 223 K 0.701 · 248 K 0.686) [판독 · 방법 미기재 [미확인]].
+- `Fig. 6` 의 233 K Li₆PS₅Cl σ (≈ 0.04 mS cm⁻¹) ↔ `Fig. 1a` 합 저항으로 낸 3.3 × 10⁻⁵ S cm⁻¹ (= 0.033 mS cm⁻¹) — 같은 자릿수 · 차 ~25 % 는 로그 축 판독 (±10 %) 과 반원 끝 판독이 겹친 것 [판독 · 판정 안 함].
+
+### 15-7. 결론 (p.7 · 크롭 `txt_p7_conclusions_predictive_empirical_model`)
+- *"a predictive empirical model for the scaling behavior of thermal conduction is presented that can support simulations concerning the thermal management of solid-state batteries"* · *"the temperature dependence of the thermal conductivities strongly suggests two-channel thermal transport, with contributions by both phonon-gas and diffuson-like transport"* · *"the magnitude and temperature dependence of ionic and thermal transport are not directly related, suggesting possibilities to tune both properties independently."*
+- 본문이 **말하지 않는 것**: 복합 전극 (AM + SE) 의 κ · 압밀 압력 ↔ 밀도 관계 · 펠릿 두께 · 이온 σ 의 공극 지수 · 계면 (Kapitza) 열저항의 크기 (ref 49 언급뿐) · DEM · FEM · 입자 계산 (이 논문은 실험 + 포논 계산 + 해석식).
+
+### 15-8. 식 — 본문 3 · SI 12 (크롭 12 장 = 본문 3 + SI 9 (붙은 식은 한 장) · 손 크롭 300 dpi · 식 번호 포함)
+| 식 | 꼴 (원문 기호 그대로) | 뜻 · 쓰임 | 크롭 · 쪽 |
+|---|---|---|---|
+| 본문 식 1 | κ = c_p·ρ·D | LFA 열확산 D → 열전도도 (c_p ≈ 계산 c_V · ρ = 기하 밀도) | `eq_01_kappa_cp_rho_D` · 본문 p.4 |
+| 본문 식 2 | φ_SE (κ_SE − κ_eff)/(κ_SE + n·κ_eff) + (1 − φ_SE)(κ_g − κ_eff)/(κ_g + n·κ_eff) = 0 | 모양 인자 n 을 쓴 Bruggeman 꼴 (대칭꼴 — §11-B · 5) · 정정판 (p.9) | `eq_02_bruggeman_general_shape_factor` · p.4 |
+| 본문 식 3 | κ_eff = κ_SE φ_SE^((1+n)/n) = κ_SE φ_SE^α | 기공 비전도 극한의 멱법칙 — **κ_SE · α 맞춤식** (`Fig. 4` · `Fig. 5` · SI `Figs. S9–S11`) | `eq_03_simplified_bruggeman_power_law` · p.5 |
+| SI 식 1 | c_p = c_V + Bα_V²T/ρ ≈ c_V | 팽창항 < 0.2 % (B = 실험 펠릿값) | `eq_S01_cp_cv_dilation_term` · SI p.S8 |
+| SI 식 2 | c_V = (3R/M̄_w) ∫₀^∞ g(ω)·(ħω/k_BT)²·e^{ħω/k_BT}/(e^{ħω/k_BT} − 1)² dω | 포논 DOS → 정적 비열 | `eq_S02_cv_from_phonon_dos` · S8 |
+| SI 식 3 · 4 | κ_e = L₀·T·σ_e, L₀ = (π²/3)(k_B/e)² · κ_i = L_i·T·σ_i, L_i = 9L₀/(2π²z²)·E_A/(k_BT) | Wiedemann–Franz · 이온 Lorenz 수 (Rice & Roth) — 이온 열 기여 상한 | `eq_S03_S04_wiedemann_franz_ionic_lorenz` · S9 |
+| SI 식 5 · 6 | Voigt κ_eff = κ_SE φ_SE + κ_g(1 − φ_SE) · Reuss κ_eff = 1/(φ_SE/κ_SE + (1 − φ_SE)/κ_g) | 병렬 · 직렬 한계 | `eq_S05_S06_voigt_reuss_bounds` · S10 |
+| SI 식 7 | κ_eff/κ_SE = [κ_g/κ_SE + 2 − 2(1 − φ_SE)(1 − κ_g/κ_SE)] / [κ_g/κ_SE + 2 + (1 − φ_SE)(1 − κ_g/κ_SE)] | Maxwell (희석 · 충전재 < 20–25 %) | `eq_S07_maxwell_dilute` · S11 |
+| SI 식 8 | φ_SE = (κ_eff − κ_g) / [(κ_eff/κ_SE)^(1−1/α) (κ_SE − κ_g)] | **Bruggeman 일반꼴 (미분 · 비대칭)** — κ_g = 0 이면 식 3 | `eq_S08_bruggeman_general_alpha` · S11 |
+| SI 식 9 | κ_eff/κ_SE = (2 + 2Xφ_g)/(2 − Xφ_g) · (2 + (2X − 1)φ_g)/(2 − (X + 1)φ_g), X = (κ_g/κ_SE − 1)/(κ_g/κ_SE + 2) | Meredith–Tobias (두 크기 개재물) · φ_g = 기공 분율 | `eq_S09_meredith_tobias` · S11 |
+| SI 식 10 · 11 | D_eff·c_p·ρ = D_SE·c_p·ρ_SE·φ_SE^α → D_eff·φ_SE = D_SE·φ_SE^α ⟺ D_eff = D_SE·φ_SE^(α−1) | ρ/ρ_SE ≈ φ_SE → 열확산 지수 = α − 1 | `eq_S10_S11_diffusivity_exponent_alpha_minus_1` · S14 |
+| SI 식 12 | κ_diff(T) = P·(n^{1/3}·k_B/π)·ω_avg(T) = P·(n^{1/3}·k_B/π) ∫₀^∞ [g(ω)/3n]·(ħω/k_BT)²·e^{ħω/k_BT}/(e^{ħω/k_BT} − 1)²·ω dω | diffuson 기준선 (P = 에너지 전달 성공 확률 · 맞춤 인자) | `eq_S12_diffuson_kappa_diff` · S17 |
+
+### 15-9. 본문 그림 — 6 + TOC (크롭 7 장 · 래스터 원본 300 ppi 범위 + 사방 3 pt)
+| Fig | 크롭 | 내용 | 우리가 참고할 점 |
+|---|---|---|---|
+| TOC | `fig_TOC` | 초록 그림 — κ vs SE 부피 분율 (치밀할수록 오름 · 다공 / 치밀 원판 도식) + 셀 성분 κ 사다리: 집전체 > Li 금속 > 양극 활물질 > 흑연 > 액체 전해질 > **'This study'** (맨 아래) | 숫자 없는 그림 — SE 가 셀 성분 가운데 가장 낮은 κ 쪽이라는 저자 그림 |
+| 1 | `fig_1` | (a) Li₆PS₅Cl 233 K Nyquist (bulk 반원 C = 20 pF · 입계 반원 C = 0.69 nF · 축 kΩ·cm) (b) 다섯 SE 실온 σ_total 막대 (로그) · 막대 색 = E_A (0.25–0.45 eV) | 같은 상용 LPSCl 펠릿 σ ≈ 2.4 mS cm⁻¹ [판독] — 우리 σ_grain 3.0 (펠릿, `cronau2021`) 의 0.8 배 · 233 K 에서만 bulk/GB 분리 |
+| 2 | `fig_2` | (a) Li₆PS₅Cl D(T) 펠릿 6 (75.4–90.9 %) (b) Li₆PS₅Cl c_V(T) + Dulong–Petit 점선 (c) LGPS D(T) 펠릿 6 (66.3–82.2 %) (d) LGPS c_V(T) | D 0.15–0.4 mm² s⁻¹ · 실온 아래 감소 → 위 평평 · c_V(298 K) ≈ 1.02 J g⁻¹ K⁻¹ (과도 열해석 입력 후보) |
+| 3 | `fig_3` | (a) Li₆PS₅Cl κ_eff(T) 펠릿 6 (b) LGPS κ_eff(T) 펠릿 6 | 밀도는 크기만 옮긴다 (꼴 같음) · 실온 점 둘 · 623 K 상승 [판독] (§15-3) |
+| 4 | `fig_4` | 다섯 SE 실온 κ_eff vs φ_SE + 식 3 맞춤선 + **κ_SE · α 주석** + 미세구조 도식 (κ_SE · κ_g) | ★ **Li₆PS₅Cl κ_SE = 0.66 ± 0.06 · α 2.9 ± 0.4** — 우리 0.7 의 출처 · α = 순수 SE 침대 검증 표적 |
+| 5 | `fig_5` | 다섯 SE κ_SE(T) (온도별 치밀 외삽) + κ_PGM (실선, '∝ T⁻¹') · κ_diff (점선) 기준선 | κ_SE(T) 앵커 — 173–623 K 0.63–0.71 (LPSCl) · Li₆PS₅I 만 뚜렷한 증가 |
+| 6 | `fig_6` | κ_SE vs σ_ion (233–333 K, 로그 x) · 그늘 = κ 불확도 | 이온 σ ↔ κ 는 거시적으로 무관 — 이온 채널 보정이 열 채널을 바꾸지 않는다는 근거 (재료 수준) |
+
+### 15-10. 판독 방법 · 불확도 · 닫힘 검산 (본문 그림)
+- **원본**: `pdfimages -png` 로 본문 그림 래스터를 그대로 꺼냈다 (300 ppi — `Fig. 1` 1254 × 530 · `Fig. 2` 1254 × 1002 · `Fig. 3` 1254 × 445 · `Fig. 4` 996 × 683 · `Fig. 5` 996 × 685 · `Fig. 6` 542 × 526 px).
+- **축 보정**: 축 틀 안쪽의 큰 · 작은 눈금을 화소 열 · 행 훑기로 찾아 (예: `Fig. 4` κ 0.1 = 76.0 px · φ 0.1 = 89.75 px · `Fig. 5` κ 0.2 = 92.5 px · 200 K = 92.5 px · `Fig. 2b` c_V 0.25 = 83 px · 100 K = 61 px · `Fig. 3a` κ 0.2 = 142.5 px · 200 K = 112 px · `Fig. 1b` 한 자릿수 = 100.25 px · E_A 색 막대 0.05 eV = 94.5 px · `Fig. 6` κ 0.1 = 99 px · 한 자릿수 = 62.3 px) 선형 / 로그로 바꿨다.
+- **표지**: 표지 색 (RGB) ±40–45 마스크 → 5 × 5 (또는 7 × 7) 침식으로 맞춤선 · 오차막대를 떼고 남은 덩어리의 무게중심 · 붙은 두 표지는 덩어리 가운데 x 로 갈랐다 (±0.01) · 막대 = 윗변 (테두리 1 px 보정) · E_A = 막대 색과 가장 가까운 색 막대 위치.
+- **불확도**: `Fig. 4` φ ±0.002 · κ ±0.002 / `Fig. 5` κ ±0.005 (붙은 표지 ±0.01) · T ±3 K / `Fig. 2b` c_V ±0.005 / `Fig. 3a` κ ±0.005 / `Fig. 1b` σ ±3 % · E_A ±0.02 eV / `Fig. 1a` Z′ ±0.3 kΩ·cm / `Fig. 6` σ ±10 % · κ ±0.005.
+- **닫힘 검산 7**: ① `Fig. 4` Li₆PS₅Cl 6 점 ↔ Ketter SD `Fig5b` (±0.001) ② `Fig. 5` 173 · 523 K 열 칸 ↔ SI `Figs. S10–S11` 주석 (±0.01) ③ `Fig. 5` 298 K ↔ `Fig. 4` (네 SE ±0.005 · LGPS −0.017) ④ `Fig. 2b` 0.801 · 1.023 · 1.083 ↔ SI 판독 0.80 · 1.02 · Ketter 0.798 · 1.022 · 1.081 · 점선 1.208 = 3R/M̄ ⑤ `Fig. 1b` ↔ 본문 인쇄 6.6 · 6.4 · 3.6 × 10⁻³ (±3 %) ⑥ 로그-선형 재적합 ↔ 인쇄 0.66 ± 0.06 · 2.9 ± 0.4 ⑦ `Fig. 3a` 173 · 523 K ↔ §3.3 (SI 판독) ±0.003.
+- **크롭**: 도구 (`extract_figures.py`, `--clean` 없이) 가 본문 그림 6 을 쪽 너비 (`Fig. 1`–`3`) · 단 너비 (`Fig. 4`–`6`) 로 잘라 (빈칸 비율 0.86–0.92) 6 장 모두 래스터 범위 + 3 pt 로 **다시 잘랐다** · TOC · 식 12 · 근거 글 18 은 손 크롭 · 52 장 전부 열어 봄 (보강 기록).
+
+### 15-11. §14 TODO 를 한 줄씩 닫는다
+| §14 항목 | 처리 | 근거 |
+|---|---|---|
+| 실온 κ_SE 5종 (본문 수치/그림) | **채움** — 0.66 · 0.53 · 0.56 · 0.58 · 0.64 (± · α 함께) | 본문 p.4 `Fig. 4` [본문 그림 안] |
+| LPSCl "0.66" 의 정의 | **채움** — 실온 · 식 3 치밀 외삽 (*"intrinsic (bulk)"*, *"at full densification"*) | p.1 · p.4 · p.5 |
+| 적합 방법 (로그-선형인지 가중인지) | **본문에도 없음** — 로그-선형 무가중 최소제곱이 인쇄값을 그대로 재현 [카드 산술] | §15-4 |
+| ± 의 정의 | **본문에도 없음** — 재현상 맞춤 1 표준오차 | §15-4 |
+| 서지 확정 (권·쪽·DOI · 출판 제목) | **채움** | p.1 |
+| 본문 `Fig. 1a` 의 E_a (stated) | **정정** — E_A 는 `Fig. 1b` 의 색뿐 · 물질별 숫자 없음 · 범위 290–410 meV (p.6) | p.2 · p.6 |
+| LPSCl 233 K Nyquist | **채움** — 20 pF · 0.69 nF · 합 ≈ 30.3 kΩ·cm [판독] | `Fig. 1a` |
+| 본문 `Fig. 5` κ(T) | **채움** (판독 표) | §15-5 |
+| diffuson 적합 P | **본문에도 없음** [미확인] — 기준선은 다섯 패널 같은 곡선 [판독] | `Fig. 5` · SI S8 |
+| 조성 서열 (Cl > LGPS > Cl-rich > Br ≈ I @ 173 K) 의 기전 | **본문에도 없음** — 본문은 조성 사이 κ 차가 ~50 % 로 작고 *"subtle structural changes … do not significantly change the average force constants"* 라고만 말한다 | p.6 |
+| 펠릿↔성형법 대응 | **본문에도 없음** (성형법 자체가 SI 에만) | — |
+| LPSCl 공급사 · 소결 온도 | **본문에도 없음** | — |
+| 문헌 비교 (할라이드 · 산화물) 여부 | **표 없음** — 서론 한 문장 (황화물 · 산화물 0.5–1.5 · 액체 0.6) | p.1 |
+| 본문 그림 크롭 (`--clean` 금지) | **했다** — `--clean` 없이 · 옛 15 장 바이트 그대로 · 새 37 장 | 보강 기록 |
+
+## 16. ★ 보강 의도 대조 — 후보 표 N-149 가 물은 것
+
+| 물음 | 판정 | 본문 위치 · 값 · 조건 | 비고 |
+|---|---|---|---|
+| **(가)** Ketter 2025 가 입력으로 쓴 '치밀 LPSCl κ = 0.66 W m⁻¹ K⁻¹' (`ketter2025_…` L17 · L26 · L34) 은 이 본문 어디에 있나 · 무엇인가 | **있음** | 본문 **p.4 (저널 10707) `Fig. 4`** — Li₆PS₅Cl 패널의 **그림 안 주석** *"κ_SE = 0.66±0.06 · α = 2.9±0.4"* (래스터라 글 층에 없다) · **무엇**: 따로 만든 치밀 시료도 계산값도 아니라 **치밀로 외삽한 값** — 식 3 κ_eff = κ_SE φ_SE^α (단순화 Bruggeman · 닫힌 Ar 기공의 전도 무시) 를 LFA 펠릿 6 개 (φ_SE 75.4 · 77.8 · 81.5 · 81.5 · 88.3 · 90.9 %, 상대밀도 = 기하 밀도 기준) 의 **실온** κ_eff (= c_p · ρ · D, c_p 는 DFT c_V) 에 맞춰 φ_SE = 1 로 넘긴 값 (*"intrinsic (bulk)"*) · **온도** = 실온 (캡션 *"room-temperature"* — 정확한 K 는 본문에 없음 · 측정 격자의 298 K 점 [판독]) · **조성** = **Li₆PS₅Cl** (상용 · Li₅.₅PS₄.₅Cl₁.₅ 는 0.53 ± 0.04) | 맞춤 가중 · ± 정의는 본문에 없음 — 로그-선형 무가중 ± 1 표준오차가 인쇄값을 재현 [카드 산술] · `Fig. 5` 의 298 K 외삽 ≈ 0.665 [판독] 도 같은 값 · 실온 점 둘 가운데 위쪽을 쓴 것으로 보임 [판독] · SI 에 없다는 옛 판정은 맞았다 |
+| **(나)** 우리 κ_SE = 0.7 의 근거가 이 논문에 있나 (카드 §0 판정을 본문으로 다시) | **있다 — 판정 강화 · 정정 하나** | 본문 `Fig. 4` 실온 0.66 ± 0.06 → 우리 0.7 = **+6.1 % (0.67 σ)** · `Fig. 5` 173–623 K 0.63–0.71 [판독] · SI 173 K 0.71 ± 0.04 · 523 K 0.65 ± 0.05 | §0 의 *"선택지 B … 아직 못 한다"* → **할 수 있다** (정정 표지) · *"값을 바꿀 실익은 작다"* 는 그대로 · 바꿀 것은 출처 라벨 (§8-①) · κ (치밀) ↔ σ (펠릿) 규약 어긋남은 본문으로도 안 풀린다 (본문도 이온 α 를 내지 않는다) · §7 의 *"운전 창 1 % 미만"* 은 `Fig. 5` 판독 −4.5 % 계단으로 **정정** |
+| **(다)** 공극률 의존 (상대 밀도별 κ · 치밀 외삽 식) · 온도 의존 · 열용량 · 열확산도 · 시료 만든 압력 · 두께 · 측정 분위기 | **채움 (성형 압력은 SI 만 · 두께 · LFA 분위기는 없음)** | **공극률 의존** = `Fig. 3a` (펠릿별 κ_eff(T)) · `Fig. 4` (실온 κ_eff(φ)) · α 평균 *"~2.7 ± 0.2"* · 온도 무관 (SI `Fig. S9`) · **치밀 외삽 식** = 식 3 (식 2 에서 κ_g 무시 — 꼴 문제 §11-B · 5) · 온도마다 따로 외삽 = `Fig. 5` · **온도 의존** = Li₆PS₅Cl 0.707 (173 K) → 0.665 (298 K) → 0.632–0.646 (323–623 K) [판독] · *"almost no temperature dependence"* · two-channel 해석 · **열용량** = c_p ≈ c_V (DFT 포논 · B 0.9–5.4 GPa 로 팽창항 무시) · `Fig. 2b` 1.023 J g⁻¹ K⁻¹ (298 K) [판독] · **열확산도** = *"0.15 to 0.4 mm² s⁻¹"* (본문 인쇄) · **시료 만든 압력** = 본문에 없음 — SI p.S4: 바이스 프레스 · 등방 100 · 600 MPa (40 min) · 각 합성온도 15 min 소결 · **두께 · 지름** = 본문 · SI 없음 [미확인] · **분위기** = 기공 = 아르곤 (본문 p.3) · 흑연 분무 = N₂ 글러브박스 (SI p.S5) · LFA 노 분위기 [미확인] | 측정 온도 173–623 K (Li₆PS₅Cl) · 173–523 / 573 K (나머지) [판독] · 실온 부근 검출기 교체 (MCT ↔ InSb, SI) · pyroceram 점검 (본문 p.3) · 이온 σ 시료는 따로 370 MPa 3 min 단축 성형 (SI p.S6) |
+
+카드가 [미확인] · [본문 미확인] · 추론으로 남긴 줄 처리 (줄 번호 = 보강 전):
+
+| 카드 줄 (보강 전) | 옛 내용 | 처리 |
+|---|---|---|
+| L1 · L3 | 제목 '⚠ SI 만' · DOI [추정] · status 'SI-only (본문 미확인)' | **닫음** — 제목 · 메타 줄 고침 (옛 표기는 메타 줄 · 보강 기록에) |
+| L5 · L6 | '⛔⛔ 본문 미확인' · '본문 PDF 를 받을 수 없었다' | **닫음** (정정 표지) |
+| L7–L10 | 서지 · DOI 미확인 | **닫음** — 본문 p.1 |
+| L13 | 본문에만 있을 결론 (E_a 는 `Fig. 1a`) | **닫음** · E_a 자리 **정정** (`Fig. 1b`) |
+| L24 | '0.66 … 본문 값으로 추정 [본문 미확인]' | **닫음** — 본문 `Fig. 4` |
+| L28 | '0.66 의 정체 — 추론 · 본문에서 확인할 것' | **닫음** — 확인 |
+| L35 | 선택지 B '아직 못 한다' | **정정** — 할 수 있다 |
+| L54 | 서지 · DOI 미확인 | **닫음** |
+| L88 | 실온 κ_SE '5종 모두 SI 에 없다 [본문 미확인]' | **닫음** — `Fig. 4` 다섯 값 |
+| L91 | '해석 본문은 [본문 미확인]' | **닫음** — two-channel |
+| L162 | 'E_a 의 stated 값은 본문 `Fig. 1a` [본문 미확인]' | **정정** — `Fig. 1b` 색뿐 |
+| L187 | '본문 식 1 [본문 미확인]' | **닫음** — κ = c_p·ρ·D |
+| L196 | '본문 `Fig. 5` [본문 미확인]' | **닫음** (판독) · P 는 [미확인] 그대로 |
+| L237 | '본문 인용값 0.66 [본문 미확인]' | **닫음** |
+| L240 | '운전 창 κ 변화 1 % 미만 (추론)' | **정정** — ≈ −4.5 % 계단 (오차 안) |
+| L261 · L274 | 'DOI 미확인' | **닫음** |
+| L277 | '0.66 … 본문 확인 전 쓰지 말 것' | **정정** — 한정어와 함께 쓸 수 있다 |
+| L280 · L285 | 'SI 만' · '본문 비교 문헌표 여부 [본문 미확인]' | **닫음** — 비교표 없음 |
+| L309 | §12 Ketter 행 '0.66 은 SI 에 없다 (본문 값으로 추정) … (추론)' | **닫음** — 추론 확인 |
+| L326–L330 | §14 TODO | **닫음** — §15-11 |
+
+⇒ **보강 의도 대조 결과: 있음** — (가) 0.66 = 본문 `Fig. 4` (p.4) 의 **실온 · Li₆PS₅Cl · 치밀 (Bruggeman 식 3) 외삽값** (그림 안 주석 · 0.66 ± 0.06 · α 2.9 ± 0.4) · (나) 판정 강화 (선택지 B 가능 · 운전 창 온도 문장 정정) · (다) 채움 (성형 압력은 SI 만 · 두께 · LFA 분위기 없음).
+
+## 17. ★ 자세한 분석 — 우리 계획에 무엇을 주나 (본문이 더한 것 중심)
+
+> 이 논문은 **열 수송** 논문이다 — 가압 · 탈압 흐름 (단계 0–6 · 후보 D0 … M0 · U0–U6 · R1–R7) 과는 **직접 닿지 않는다**. 억지로 잇지 않고, 닿는 곳 (우리 두 수송 솔버의 **열 채널 입력 κ_SE** 와 **κ 의 공극 벌점 검증 표적**) 을 중심으로 적는다.
+
+| 계획의 자리 | 이 논문이 주는 것 | 못 주는 것 · 차이 |
+|---|---|---|
+| **흐름 밖: 열 채널 입력 κ_SE** (`K_SE_THERMAL = 0.7e-2 W cm⁻¹ K⁻¹`, 접촉망 · STEP3 공통) | **실온 치밀 Li₆PS₅Cl 0.66 ± 0.06 W m⁻¹ K⁻¹** (본문 `Fig. 4`) — 값 0.7 은 +6 % (0.67 σ) 로 방어 · 출처 라벨을 'Ketter 2025' 에서 '**Böger 2023 `Fig. 4`**' 로 바꿀 근거 (§8-① 문구) | 단결정 · 입내 값 아님 (소결 다결정 펠릿의 멱법칙 외삽 · Δφ 0.09) · 같은 그룹 다른 배치 (Ketter, 등방 500 MPa) 는 같은 φ 에서 0.71 배 — '치밀 LPSCl κ' 폭 0.45–0.50 ~ 0.66 (§0-2) |
+| **흐름 밖: κ_SE(T)** (지금 상수 · selftest "no κ(T) anchor") | `Fig. 5` 173–623 K 0.63–0.71 (오차 안 평평) · 298 → 323 K ≈ −4.5 % 계단 [판독] | 운전 창 기울기를 정할 정밀도 없음 (오차막대 ±0.03–0.06) · 계단이 검출기 교체 자리와 겹침 |
+| **흐름 밖: κ 공극 벌점 α — 결과 전 대조 항목** | 실온 α (Li₆PS₅Cl) **2.9 ± 0.4** · 다섯 평균 ~2.7 ± 0.2 · 온도 무관 (SI) — 우리 순수 SE 침대의 κ_eff/κ_SE vs φ 지수를 **결과 뒤 견줄 값** (맞추는 데 쓰지 않음 · §8-②) · 같은 φ 의 κ_eff 절대값 6 점 (`Fig. 4`) 도 함께 | 펠릿은 바이스 · 등방 100 · 600 MPa + **15 min 소결** — 우리 냉간 일축 압밀 전극의 목 (neck) 상태와 다르다 · α 는 맞춤 값 (n 의 물리 정의 없음) · **열 α 를 이온 α 로 옮길 근거 없음** (본문도 가능성만) · STEP3 는 접촉 저항 0 이라 더 작은 α 를 낼 것으로 **예상** (미실행) |
+| **흐름 밖: 기공 기체 전도** (`K_PORE_THERMAL = 0`) | 저자 근거 = 닫힌 기공 · 대류 없음 · κ_SE ≫ κ_Ar → 무시 (본문 p.4–5) | α ≈ 2.9 에서 Ar 기여 수 % (§7 · DERIVED) — 저자 비교는 α = 1.5 에서만 |
+| **흐름 밖: c_p (과도 열해석 · Joule ΔT(t))** | Li₆PS₅Cl c_V ≈ 0.80 · 1.02 · 1.08 · 1.14 J g⁻¹ K⁻¹ (173 · 298 · 373 · 523 K) [판독] · c_p ≈ c_V | 계산값 (측정 아님) · 지금 우리 코드에 c_p 없음 (정상상태만) |
+| **흐름 밖: σ_ion 기준 상태 장부** | 같은 상용 LPSCl 펠릿 실온 σ_total ≈ 2.4 mS cm⁻¹ (`Fig. 1b` 판독) · 233 K 에서 bulk (20 pF) · 입계 (0.69 nF) 분리 · 합 ≈ 3.3 × 10⁻⁵ S cm⁻¹ | 펠릿 밀도 · 두께 · 적층압 (MPa) 없음 · 성형 370 MPa 3 min (SI) · 우리 보고 기준 σ₀ 1.5 · 솔버 상수 3.0 사이 값일 뿐 규약 판정 정보 없음 |
+| **흐름 밖: 이온 ↔ 열 분리** | 재료 수준에서 σ_ion 이 5 자릿수 바뀌어도 κ 는 ~50 % (`Fig. 6`) — 이온 채널 쪽 보정 (σ_grain · Cronau 계수) 을 열 채널 입력에 끌어 쓰지 말라는 근거 | 복합 전극 · 접촉망 수준의 상관은 이 논문 밖 |
+| 단계 0 (기공 연산자 · 판정 기준) | 해당 없음 — 참고만: 'φ_SE = 상대밀도 (기공 기체 밀도 무시 · 기하 밀도)' 를 명시하는 보고 방식 | 진밀도 값 (ρ_SE) 이 본문 · SI 에 없다 |
+| 단계 1 · 2 · 3 | 해당 없음 | — |
+| 단계 4 (3D 순수 SE · 기공 기준) | 해당 없음 — 펠릿 상대밀도 0.75–0.91 은 성형법의 결과지만 압력 ↔ 밀도 짝이 없어 압밀 곡선으로 못 쓴다 | 압력별 기공 없음 · 소결 펠릿 |
+| 단계 5 · 6 (복합 가압 · 탈압) | 해당 없음 | 복합체 · 탈압 측정 없음 |
+| 단계 7 (형상 · 피복 · 수송) | 열 채널 입력 κ_SE + α 대조 값 (위) | 복합체 κ 는 이 논문 밖 (그 짝 = 정본 `ketter2025`) |
+| 후보 D0 · A′-0 · A · A′ · B · C · C′ · M0 | 해당 없음 (계산 · 기계 측정 없음) — 다만 어느 후보로 구조를 만들든 열 채널의 **같은 입력층** | — |
+| U0–U6 · 조건 R1–R7 | 해당 없음 | — |
+| 우리 DEM (18 배 연화 · E_eff 1.35 GPa) · MPM (E 1.53 · σ_y 0.30 · ν 0.49) | 직접 견줄 기계 값 없음 · 본문의 체적탄성률 0.9–5.4 GPa (펠릿 실험값 인용) 는 c_p − c_V 근사에만 쓰였다 | 그 B 값을 우리 DFT B₀ 26.23 GPa · MPM K 25.5 GPa 와 같은 양으로 놓지 않는다 (펠릿 유효값 · 출처 표기도 SI ↔ 본문이 다름) |
+
+## 18. 남은 [미확인] (본문 · SI 로도 못 닫은 것)
+- 실온의 정확한 온도 (K) · `Fig. 3a` 의 실온 점 둘의 뜻 · `Fig. 4` 가 위쪽 점을 쓴 이유.
+- κ_SE 맞춤의 가중 · ± 의 정의 (재현으로 추론만).
+- 펠릿 두께 · 지름 · 펠릿 ↔ 성형법 대응 · Li₆PS₅Cl 공급사 · 소결 온도 · 치밀 밀도 (ρ_SE) 값.
+- LFA 노 분위기 · pyroceram 등급 · 측정값.
+- diffuson 기준선의 P · κ_PGM 기준선의 정의 (그린 곡선 ≈ 89/T + 0.55 [판독]) · 어느 물질의 DOS 로 그렸는지.
+- 물질별 E_A 숫자 (`Fig. 1b` 색뿐).
+- 체적탄성률: 본문 0.9 GPa ↔ SI 1.5 GPa — 둘 다 Kraft 2017 인용 · 원전 대조 필요 (정본 `kraft2017` 카드는 B 를 따로 보고하지 않는다고 적음).
+- Cheng 2021 (ref 7) 의 Li₆PS₅Cl κ 값 — 본문은 *"agrees well"* 만 (값 없음 · 정본 카드 없음 → 정독 n).
+- 623 K 에서 Li₆PS₅Cl 펠릿 κ_eff 가 오르고 α 가 내려간 원인 (소결 · 목 성장?).
+- `Fig. 6` 의 233–333 K κ_SE 를 LFA 온도 격자 사이에서 어떻게 정했는지 (보간?).
+- 열 α ↔ 이온 α 의 관계 (같은 그룹 Na₃PS₄ 논문 = ref 8 · 정본 카드 없음 → 정독 n).
+
+## 🔗 관련 카드
+- [`ketter2025_resistor_network_models_predict_transport_properties`](ketter2025_resistor_network_models_predict_transport_properties.md) — 이 논문 (ref 30) 의 0.66 을 치밀 LPSCl 입력으로 쓴 카드 · L17 · L26 · L34 의 '원문 미확인 · n/a' 는 이 보강으로 닫을 수 있다 (그 카드는 고치지 않았다 — §12 [보강] 행).
+- [`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`](kraft2017_lattice_polarizability_argyrodite_Li6PS5X.md) = 본문 ref 33 · SI ref 18 — 체적탄성률 인용 긴장 (§11-B · 2).
+- [`ohno2020_interlab_ionic_conductivity_argyrodite`](ohno2020_interlab_ionic_conductivity_argyrodite.md) — 같은 그룹 · 펠릿 σ 분포 (§7 · §8-⑦).
+- [`cronau2021_stack_pressure_ionic_conductivity`](cronau2021_stack_pressure_ionic_conductivity.md) — 우리 σ_grain 3.0 (펠릿) 의 출처 · κ (치밀) ↔ σ (펠릿) 규약 대조 (§0-3 · §7-2).
+- 이 논문이 인용한 정본 카드: [`adeli2019_halide_substitution_boosting_argyrodite`](adeli2019_halide_substitution_boosting_argyrodite.md) (ref 4) · [`bielefeld2020_effective_ionic_conductivity_binder`](bielefeld2020_effective_ionic_conductivity_binder.md) (ref 26) · [`kamaya2011_lgps_lithium_superionic_conductor`](kamaya2011_lgps_lithium_superionic_conductor.md) (ref 36) · [`park2022_am_shape_size_pressure_tortuosity_electron_blocking_al2o3`](park2022_am_shape_size_pressure_tortuosity_electron_blocking_al2o3.md) (ref 50) · [`banerjee2020_interfaces_interphases_assb_review`](banerjee2020_interfaces_interphases_assb_review.md) (ref 20 · 서론 p.1 *"local heat accumulation can be detrimental by enhancing decomposition reactions, interphase formations, and, in the worst case, by leading to thermal runaway"* 의 refs 19 · 20) · SI 쪽 [`deng2016_elastic_superionic_electrolytes_dft`](deng2016_elastic_superionic_electrolytes_dft.md) (SI ref 19 · 계산 체적탄성률 — c_p − c_V 논의 §3.5) — 값 대조는 하지 않았다 (이름 · DOI 만 · SI ref 19 DOI `10.1149/2.0061602jes` = 그 카드 DOI).
+- ⚠ 혼동 주의: 정본 [`tjaden2018_tortuosity_review_calculation_approaches`](tjaden2018_tortuosity_review_calculation_approaches.md) 는 같은 저자의 **다른 글** — 이 논문 ref 45 (본문) · SI ref 28 = Tjaden 2016 *Curr. Opin. Chem. Eng.* 은 정본 카드가 없다.
+- ⚠ 혼동 주의: 정본 [`ong2013_lgps_family_substitution`](ong2013_lgps_family_substitution.md) (DOI `10.1039/c2ee23355j`) 는 SI ref 3 (Ong 2013 *Comput. Mater. Sci.* — pymatgen) 과 **다른 글** 이다 (같은 첫 저자 · 같은 해).
+
+## 참고문헌 목록 (원문 그대로)
+
+> 본문 'REFERENCES' 67 개 (본문 p.7–9) + 보충 자료 'References' 37 개 (SI p.S21–S24 = `Sup2` 9–12 쪽) — 글 층에서 옮기고 쪽 렌더로 대조했다. 고친 것은 둘뿐: SI (15) · (25) 의 쪽 범위가 줄바꿈에서 갈라진 빈칸 ('21846– 21857' · '2657– 2667') 을 붙였다 · 결합 문자는 한 글자로 합쳤다 (Zünd · Tübke · Wiśniewski). 원문에 인쇄된 빈칸 · 붙음은 렌더로 확인하고 **그대로** 둔다 — 본문 (2) · SI (36) *'Li10GeP2S12 -Type'* · 본문 (40) *'Chen, G.A Comprehensive'* · 본문 (59) *'Y 1−x Nb x O 1.5+x'* · SI (12) *'alpha -quartz'*. 본문 목록의 쪽 범위 줄표는 원문대로 '−' (U+2212), SI 목록은 '–' 이다.
+
+### 본문 참고문헌 (67)
+
+- (1) Janek, J.; Zeier, W. G. Challenges in speeding up solid-state battery development. Nat. Energy 2023, 8 (3), 230−240.
+- (2) Kato, Y.; Hori, S.; Kanno, R. Li10GeP2S12 -Type Superionic Conductors: Synthesis, Structure, and Ionic Transportation. Adv. Energy Mater. 2020, 10 (42), No. 2002153.
+- (3) Wang, S.; Gautam, A.; Wu, X.; Li, S.; Zhang, X.; He, H.; Lin, Y.; Shen, Y.; Nan, C.-W. Effect of Processing on Structure and Ionic Conductivity of Chlorine-Rich Lithium Argyrodites. Adv. Energy Sustainability Res. 2023, No. 2200197.
+- (4) Adeli, P.; Bazak, J. D.; Park, K. H.; Kochetkov, I.; Huq, A.; Goward, G. R.; Nazar, L. F. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution. Angew. Chem., Int. Ed. 2019, 58 (26), 8681−8686.
+- (5) Agne, M. T.; Böger, T.; Bernges, T.; Zeier, W. G. Importance of Thermal Transport for the Design of Solid-State Battery Materials. PRX Energy 2022, 1 (3), No. 31002.
+- (6) Vishnugopi, B. S.; Hasan, M. T.; Zhou, H.; Mukherjee, P. P. Interphases and Electrode Crosstalk Dictate the Thermal Stability of Solid-State Batteries. ACS Energy Lett. 2023, 8 (1), 398−407.
+- (7) Cheng, Z.; Zahiri, B.; Ji, X.; Chen, C.; Chalise, D.; Braun, P. V.; Cahill, D. G. Good Solid-State Electrolytes Have Low, Glass-Like Thermal Conductivity. Small 2021, 17 (28), No. 2101693.
+- (8) Bernges, T.; Böger, T.; Maus, O.; Till, P. S.; Agne, M. T.; Zeier, W. G. Scaling Relations for Ionic and Thermal Transport in the Na+ Ionic Conductor Na3PS4. ACS Mater. Lett. 2022, 4, 2491−2498.
+- (9) Rohde, M.; Mohsin, I. U. I.; Ziebert, C.; Seifert, H. J. Ionic and Thermal Transport in Na-Ion-Conducting Ceramic Electrolytes. Int. J. Thermophys. 2021, 42 (10), No. 136.
+- (10) Neises, J.; Scheld, W. S.; Seok, A.-R.; Lobe, S.; Finsterbusch, M.; Uhlenbruck, S.; Schmechel, R.; Benson, N. Study of thermal material properties for Ta- and Al-substituted Li7La3Zr2O12 (LLZO) solid-state electrolyte in dependency of temperature and grain size. J. Mater. Chem. A 2022, 10 (22), 12177−12186.
+- (11) Chen, S. C.; Wan, C. C.; Wang, Y. Y. Thermal analysis of lithium-ion batteries. J. Power Sources 2005, 140 (1), 111−124.
+- (12) Cheng, L.; Ke, C.; Fengchun, S.; Peng, T.; Hongwei, Z. In Research on Thermo-Physical Properties Identification and Thermal Analysis of EV Li-Ion Battery, 2009 IEEE Vehicle Power and Propulsion Conference; IEEE, 2009; pp 1643−1648.
+- (13) Wei, L.; Lu, Z.; Cao, F.; Zhang, L.; Yang, X.; Yu, X.; Jin, L. A comprehensive study on thermal conductivity of the lithium-ion battery. Int. J. Energy Res. 2020, 44 (12), 9466−9478.
+- (14) Patel, J. R.; Rathod, M. K. Recent developments in the passive and hybrid thermal management techniques of lithium-ion batteries. J. Power Sources 2020, 480, No. 228820.
+- (15) Kunz, A.; Berg, C.; Friedrich, F.; Gasteiger, H. A.; Jossen, A. Time-Resolved Electrochemical Heat Flow Calorimetry for the Analysis of Highly Dynamic Processes in Lithium-Ion Batteries. J. Electrochem. Soc. 2022, 169 (8), No. 080513.
+- (16) Steinhardt, M.; Gillich, E. I.; Stiegler, M.; Jossen, A. Thermal conductivity inside prismatic lithium-ion cells with dependencies on temperature and external compression pressure. J. Energy Storage 2020, 32, No. 101680.
+- (17) Gao, X.; Zhou, Y.-N.; Han, D.; Zhou, J.; Zhou, D.; Tang, W.; Goodenough, J. B. Thermodynamic Understanding of Li-Dendrite Formation. Joule 2020, 4 (9), 1864−1879.
+- (18) Krauskopf, T.; Richter, F. H.; Zeier, W. G.; Janek, J. Physicochemical Concepts of the Lithium Metal Anode in Solid-State Batteries. Chem. Rev. 2020, 120 (15), 7745−7794.
+- (19) Kim, T.; Kim, K.; Lee, S.; Song, G.; Jung, M. S.; Lee, K. T. Thermal Runaway Behavior of Li6PS5Cl Solid Electrolytes for LiNi0.8Co0.1Mn0.1O2 and LiFePO4 in All-Solid-State Batteries. Chem. Mater. 2022, 34 (20), 9159−9171.
+- (20) Banerjee, A.; Wang, X.; Fang, C.; Wu, E. A.; Meng, Y. S. Interfaces and Interphases in All-Solid-State Batteries with Inorganic Solid Electrolytes. Chem. Rev. 2020, 120 (14), 6878−6933.
+- (21) Kim, J.; Oh, J.; Lee, H. Review on battery thermal management system for electric vehicles. Appl. Therm. Eng. 2019, 149, 192−212.
+- (22) Shahjalal, M.; Shams, T.; Islam, M. E.; Alam, W.; Modak, M.; Hossain, S. B.; Ramadesigan, V.; Ahmed, M. R.; Ahmed, H.; Iqbal, A. A review of thermal management for Li-ion batteries: Prospects, challenges, and issues. J. Energy Storage 2021, 39, No. 102518.
+- (23) Kraft, L.; Hoefling, A.; Zünd, T.; Kunz, A.; Steinhardt, M.; Tübke, J.; Jossen, A. Implications of the Heat Generation of LMR-NCM on the Thermal Behavior of Large-Format Lithium-Ion Batteries. J. Electrochem. Soc. 2021, 168 (5), No. 053505.
+- (24) Maleki, H.; Hallaj, S. A.; Selman, J. R.; Dinwiddie, R. B.; Wang, H. Thermal Properties of Lithium-Ion Battery and Components. J. Electrochem. Soc. 1999, 146 (3), 947−954.
+- (25) Johnson, N.; Albertus, P. Modeling Thermal Behavior and Safety of Large Format All-Solid-State Lithium Metal Batteries under Thermal Ramp and Short Circuit Conditions. J. Electrochem. Soc. 2022, 169 (6), No. 060546.
+- (26) Bielefeld, A.; Weber, D. A.; Janek, J. Modeling Effective Ionic Conductivity and Binder Influence in Composite Cathodes for All-Solid-State Batteries. ACS Appl. Mater. Interfaces 2020, 12 (11), 12821−12833.
+- (27) Dewald, G. F.; Ohno, S.; Hering, J. G. C.; Janek, J.; Zeier, W. G. Analysis of Charge Carrier Transport Toward Optimized Cathode Composites for All-Solid-State Li−S Batteries. Batteries Supercaps 2021, 4 (1), 183−194.
+- (28) Hunklinger, S.; Enss, C. Solid State Physics; De Gruyter, 2022.
+- (29) Toberer, E. S.; Zevalkink, A.; Snyder, G. J. Phonon engineering through crystal chemistry. J. Mater. Chem. 2011, 21 (40), No. 15843.
+- (30) Allen, P. B.; Feldman, J. L. Thermal conductivity of glasses: Theory and application to amorphous Si. Phys. Rev. Lett. 1989, 62 (6), 645−648.
+- (31) Allen, P. B.; Feldman, J. L.; Fabian, J.; Wooten, F. Diffusons, locons and propagons: Character of atomic vibrations in amorphous Si. Philos. Mag. B 1999, 79 (11−12), 1715−1731.
+- (32) Bock, R.; Onsrud, M.; Karoliussen, H.; Pollet, B.; Seland, F.; Burheim, O. Thermal Gradients with Sintered Solid State Electrolytes in Lithium-Ion Batteries. Energies 2020, 13 (1), No. 253.
+- (33) Kraft, M. A.; Culver, S. P.; Calderon, M.; Böcher, F.; Krauskopf, T.; Senyshyn, A.; Dietrich, C.; Zevalkink, A.; Janek, J.; Zeier, W. G. Influence of Lattice Polarizability on the Ionic Conductivity in the Lithium Superionic Argyrodites Li6PS5X (X = Cl, Br, I). J. Am. Chem. Soc. 2017, 139 (31), 10909−10918.
+- (34) Gautam, A.; Ghidiu, M.; Suard, E.; Kraft, M. A.; Zeier, W. G. On the Lithium Distribution in Halide Superionic Argyrodites by Halide Incorporation in Li7-xPS6-xClx. ACS Appl. Energy Mater. 2021, 4 (7), 7309−7315.
+- (35) Rayavarapu, P. R.; Sharma, N.; Peterson, V. K.; Adams, S. Variation in structure and Li+-ion migration in argyrodite-type Li6PS5X (X = Cl, Br, I) solid electrolytes. J. Solid State Electrochem. 2012, 16 (5), 1807−1813.
+- (36) Kamaya, N.; Homma, K.; Yamakawa, Y.; Hirayama, M.; Kanno, R.; Yonemura, M.; Kamiyama, T.; Kato, Y.; Hama, S.; Kawamoto, K.; Mitsui, A. A lithium superionic conductor. Nat. Mater. 2011, 10 (9), 682−686.
+- (37) Weber, D. A.; Senyshyn, A.; Weldert, K. S.; Wenzel, S.; Zhang, W.; Kaiser, R.; Berendts, S.; Janek, J.; Zeier, W. G. Structural Insights and 3D Diffusion Pathways within the Lithium Superionic Conductor Li10GeP2S12. Chem. Mater. 2016, 28 (16), 5905−5915.
+- (38) Agne, M. T.; Imasato, K.; Anand, S.; Lee, K.; Bux, S. K.; Zevalkink, A.; Rettie, A. J.; Chung, D. Y.; Kanatzidis, M. G.; Snyder, G. J. Heat capacity of Mg3Sb2, Mg3Bi2, and their alloys at high temperature. Mater. Today Phys. 2018, 6, 83−88.
+- (39) Xu, Z.; Chen, X.; Zhu, H.; Li, X. Anharmonic Cation-Anion Coupling Dynamics Assisted Lithium-Ion Diffusion in Sulfide Solid Electrolytes. Adv. Mater. 2022, 34 (49), No. 2207411.
+- (40) Tian, Z.; Lee, S.; Chen, G.A Comprehensive Review of Heat Transfer in Thermoelectric Materials and Devices. 2014, arXiv:1401.0749. arXiv.org e-Print archive. https://arxiv.org/abs/1401.0749.
+- (41) Clarke, D. R. Materials selection guidelines for low thermal conductivity thermal barrier coatings. Surf. Coat. Technol. 2003, 163−164, 67−74.
+- (42) Rice, M. J.; Roth, W. L. Ionic transport in super ionic conductors: a theoretical model. J. Solid State Chem. 1972, 4 (2), 294−310.
+- (43) Pietrak, K.; Wiśniewski, T. S. A review of models for effective thermal conductivity of composite materials. J. Power Technol. 2015, 95 (1), 14−24.
+- (44) Carson, J. K.; Lovatt, S. J.; Tanner, D. J.; Cleland, A. C. Thermal conductivity bounds for isotropic, porous materials. Int. J. Heat Mass Transfer 2005, 48 (11), 2150−2158.
+- (45) Tjaden, B.; Cooper, S. J.; Brett, D. J. L.; Kramer, D.; Shearing, P. R. On the origin and application of the Bruggeman correlation for analysing transport phenomena in electrochemical systems. Curr. Opin. Chem. Eng. 2016, 12, 44−51.
+- (46) Gong, L.; Wang, Y.; Cheng, X.; Zhang, R.; Zhang, H. A novel effective medium theory for modelling the thermal conductivity of porous materials. Int. J. Heat Mass Transfer 2014, 68, 295−298.
+- (47) Cernuschi, F.; Ahmaniemi, S.; Vuoristo, P.; Mäntylä, T. Modelling of thermal conductivity of porous materials: application to thick thermal barrier coatings. J. Eur. Ceram. Soc. 2004, 24 (9), 2657−2667.
+- (48) Kiradjiev, K. B.; Halvorsen, S. A.; van Gorder, R. A.; Howison, S. D. Maxwell-type models for the effective thermal conductivity of a porous material with radiative transfer in the voids. Int. J. Therm. Sci. 2019, 145, No. 106009.
+- (49) Nan, C.-W.; Birringer, R.; Clarke, D. R.; Gleiter, H. Effective thermal conductivity of particulate composites with interfacial thermal resistance. J. Appl. Phys. 1997, 81 (10), 6692−6699.
+- (50) Park, S.-Y.; Jeong, J.; Shin, H.-C. Geometrical Effect of Active Material on Electrode Tortuosity in All-Solid-State Lithium Battery. Appl. Sci. 2022, 12 (24), No. 12692.
+- (51) Gomadam, P. M.; Weidner, J. W.; Dougal, R. A.; White, R. E. Mathematical modeling of lithium-ion and nickel battery systems. J. Power Sources 2002, 110 (2), 267−284.
+- (52) Ebner, M.; Wood, V. Tool for Tortuosity Estimation in Lithium Ion Battery Porous Electrodes. J. Electrochem. Soc. 2015, 162 (2), A3064−A3070.
+- (53) García-García, R.; García, R. E. Microstructural effects on the average properties in porous battery electrodes. J. Power Sources 2016, 309, 11−19.
+- (54) DeAngelis, F.; Muraleedharan, M. G.; Moon, J.; Seyf, H. R.; Minnich, A. J.; McGaughey, A. J. H.; Henry, A. Thermal Transport in Disordered Materials. Nanoscale Microscale Thermophys. Eng. 2019, 23 (2), 81−116.
+- (55) Lv, W.; Henry, A. Examining the Validity of the Phonon Gas Model in Amorphous Materials. Sci. Rep. 2016, 6, No. 37675.
+- (56) Hanus, R. C.; George, J.; Wood, M.; Bonkowski, A.; Cheng, Y.; Abernathy, D. L.; Manley, M. E.; Hautier, G.; Snyder, G. J.; Hermann, R. P. Uncovering design principles for amorphous-like heat conduction using two-channel lattice dynamics. Mater. Today Phys. 2021, 18, No. 100344.
+- (57) Bernges, T.; Hanus, R.; Wankmiller, B.; Imasato, K.; Lin, S.; Ghidiu, M.; Gerlitz, M.; Peterlechner, M.; Graham, S.; Hautier, G.; Pei, Y.; Hansen, M. R.; Wilde, G.; Snyder, G. J.; George, J.; Agne, M. T.; Zeier, W. G. Considering the Role of Ion Transport in Diffuson-Dominated Thermal Conductivity. Adv. Energy Mater. 2022, 12 (22), No. 2200717.
+- (58) Bernges, T.; Peterlechner, M.; Wilde, G.; Agne, M. T.; Zeier, W. G. Analytical model for two-channel phonon transport engineering. Mater. Today Phys. 2023, 35, No. 101107.
+- (59) Huang, M.; Liu, X.; Zhang, P.; Qian, X.; Feng, Y.; Li, Z.; Pan, W.; Wan, C. Thermal conductivity modeling on highly disordered crystalline Y 1−x Nb x O 1.5+x: Beyond the phonon scenario. Appl. Phys. Lett. 2021, 118 (7), No. 73901.
+- (60) Acharyya, P.; Ghosh, T.; Pal, K.; Rana, K. S.; Dutta, M.; Swain, D.; Etter, M.; Soni, A.; Waghmare, U. V.; Biswas, K. Glassy thermal conductivity in Cs3Bi2I6Cl3 single crystal. Nat. Commun. 2022, 13 (1), No. 5053.
+- (61) Di Lucente, E.; Simoncelli, M.; Marzari, N. Crossover from Boltzmann to Wigner thermal transport in thermoelectric skutterudites. Phys. Rev. Res. 2023, 5 (3), No. 33125.
+- (62) Allen, P. B.; Du, X.; Mihaly, L.; Forro, L. Thermal conductivity of insulating Bi2Sr2YCu2O8 and superconducting Bi2Sr2CaCu2O8: Failure of the phonon-gas picture. Phys. Rev. B 1994, 49 (13), 9073−9079.
+- (63) Krauskopf, T.; Pompe, C.; Kraft, M. A.; Zeier, W. G. Influence of Lattice Dynamics on Na+ Transport in the Solid Electrolyte Na3PS4−xSex. Chem. Mater. 2017, 29 (20), 8859−8869.
+- (64) Muy, S.; Schlem, R.; Shao-Horn, Y.; Zeier, W. G. Phonon−Ion Interactions: Designing Ion Mobility Based on Lattice Dynamics. Adv. Energy Mater. 2021, 11 (15), No. 2002787.
+- (65) Yang, J.; Wang, Y.; Yang, H.; Tang, W.; Yang, J.; Chen, L.; Zhang, W. Thermal transport in thermoelectric materials with chemical bond hierarchy. J. Phys.: Condens. Matter 2019, 31 (18), No. 183002.
+- (66) Gupta, M. K.; Ding, J.; Bansal, D.; Abernathy, D. L.; Ehlers, G.; Osti, N. C.; Zeier, W. G.; Delaire, O. Strongly Anharmonic Phonons and Their Role in Superionic Diffusion and Ultralow Thermal Conductivity of Cu7PSe6. Adv. Energy Mater. 2022, 12 (23), No. 2200596.
+- (67) Gautam, A.; Sadowski, M.; Ghidiu, M.; Minafra, N.; Senyshyn, A.; Albe, K.; Zeier, W. G. Engineering the Site-Disorder and Lithium Distribution in the Lithium Superionic Argyrodite Li6PS5Br. Adv. Energy Mater. 2021, 11 (5), No. 2003369.
+
+### 보충 자료 참고문헌 (37)
+
+- (1) Blumm, J.; Opfermann, J. Improvement of the mathematical modeling of flash measurements. High Temp.-High Press. 2002, 34 (5), 515–521. DOI: 10.1068/htjr061.
+- (2) Cape, J. A.; Lehman, G. W. Temperature and Finite Pulse‐Time Effects in the Flash Method for Measuring Thermal Diffusivity. J. Appl. Phys. 1963, 34 (7), 1909–1913. DOI: 10.1063/1.1729711.
+- (3) Ong, S. P.; Richards, W. D.; Jain, A.; Hautier, G.; Kocher, M.; Cholia, S.; Gunter, D.; Chevrier, V. L.; Persson, K. A.; Ceder, G. Python Materials Genomics (pymatgen): A robust, open‐source python library for materials analysis. Comput. Mater. Sci. 2013, 68, 314–319. DOI: 10.1016/j.commatsci.2012.10.028.
+- (4) Erba, A.; Desmarais, J. K.; Casassa, S.; Civalleri, B.; Donà, L.; Bush, I. J.; Searle, B. G.; Maschio, L.; Edith‐Daga, L.; Cossard, A.; Ribaldone, C.; Ascrizzi, E.; Marana, N. L.; Flament, J.‐P.; Kirtman, B. CRYSTAL23: A Program for Computational Solid State Physics and Chemistry. J. Chem. Theory Comput. 2022. DOI: 10.1021/acs.jctc.2c00958.
+- (5) Dovesi, R.; Saunders, V. R.; Roetti, C.; Orlando, R.; Zicovich‐Wilson, C. M.; Pascale, J.; Civalleri, B.; Doll, K.; Harrison, N. M.; Bush, I. J.; D'Arco, P.; Llunell, M.; Causà, M.; Noël, Y.; Maschio, L.; Erba, A.; Rèrat, M.; Casassa, S.; Searle, B. G.; Desmarais, J. K. CRYSTAL23:User’s Manual. https://www.crystal.unito.it/include/manuals/crystal23.pdf (accessed 2023‐07‐12).
+- (6) Heyd, J.; Scuseria, G. E.; Ernzerhof, M. Hybrid functionals based on a screened Coulomb potential. J. Chem. Phys. 2003, 118 (18), 8207–8215. DOI: 10.1063/1.1564060.
+- (7) Heyd, J.; Scuseria, G. E.; Ernzerhof, M. Erratum: “Hybrid functionals based on a screened Coulomb potential” [J. Chem. Phys. 118, 8207 (2003)]. J. Chem. Phys. 2006, 124 (21), 219906. DOI: 10.1063/1.2204597.
+- (8) Vilela Oliveira, D.; Laun, J.; Peintinger, M. F.; Bredow, T. BSSE‐correction scheme for consistent gaussian basis sets of double‐ and triple‐zeta valence with polarization quality for solid‐state calculations. J. Comput. Chem. 2019, 40 (27), 2364–2376. DOI: 10.1002/jcc.26013.
+- (9) Togo, A.; Tanaka, I. First principles phonon calculations in materials science. Scr. Mater. 2015, 108, 1–5. DOI: 10.1016/j.scriptamat.2015.07.021.
+- (10) Togo, A.; Chaput, L.; Tanaka, I. Distributions of phonon lifetimes in Brillouin zones. Phys. Rev. B 2015, 91 (9). DOI: 10.1103/PhysRevB.91.094306.
+- (11) Pick, R. M.; Cohen, M. H.; Martin, R. M. Microscopic Theory of Force Constants in the Adiabatic Approximation. Phys. Rev. B 1970, 1 (2), 910–920. DOI: 10.1103/PhysRevB.1.910.
+- (12) Gonze, X.; Charlier, J.; Allan, D. C.; Teter, M. P. Interatomic force constants from first principles: The case of alpha ‐quartz. Phys. Rev. B: Condens. Matter 1994, 50 (17), 13035–13038. DOI: 10.1103/PhysRevB.50.13035.
+- (13) Gonze, X.; Lee, C. Dynamical matrices, Born effective charges, dielectric permittivity tensors, and interatomic force constants from density‐functional perturbation theory. Phys. Rev. B 1997, 55 (16), 10355–10368. DOI: 10.1103/PhysRevB.55.10355.
+- (14) Zhang, W.; Weber, D. A.; Weigand, H.; Arlt, T.; Manke, I.; Schröder, D.; Koerver, R.; Leichtweiss, T.; Hartmann, P.; Zeier, W. G.; Janek, J. Interfacial Processes and Influence of Composite Cathode Microstructure Controlling the Performance of All‐Solid‐State Lithium Batteries. ACS Appl. Mater. Interfaces 2017, 9 (21), 17835–17845. DOI: 10.1021/acsami.7b01137.
+- (15) Wang, Z.; Shao, G. Theoretical design of solid electrolytes with superb ionic conductivity: alloying effect on Li+ transportation in cubic Li6PA5X chalcogenides. J. Mater. Chem. A 2017, 5 (41), 21846–21857. DOI: 10.1039/c7ta06986c.
+- (16) Xu, Z.; Chen, X.; Zhu, H.; Li, X. Anharmonic Cation‐Anion Coupling Dynamics Assisted Lithium‐Ion Diffusion in Sulfide Solid Electrolytes. Adv. Mater. 2022, 34 (49), e2207411. DOI: 10.1002/adma.202207411.
+- (17) Weber, D. A.; Senyshyn, A.; Weldert, K. S.; Wenzel, S.; Zhang, W.; Kaiser, R.; Berendts, S.; Janek, J.; Zeier, W. G. Structural Insights and 3D Diffusion Pathways within the Lithium Superionic Conductor Li10GeP2S12. Chem. Mater. 2016, 28 (16), 5905–5915. DOI: 10.1021/acs.chemmater.6b02424.
+- (18) Kraft, M. A.; Culver, S. P.; Calderon, M.; Böcher, F.; Krauskopf, T.; Senyshyn, A.; Dietrich, C.; Zevalkink, A.; Janek, J.; Zeier, W. G. Influence of Lattice Polarizability on the Ionic Conductivity in the Lithium Superionic Argyrodites Li6PS5X (X = Cl, Br, I). J. Am. Chem. Soc. 2017, 139 (31), 10909–10918. DOI: 10.1021/jacs.7b06327.
+- (19) Deng, Z.; Wang, Z.; Chu, I.‐H.; Luo, J.; Ong, S. P. Elastic Properties of Alkali Superionic Conductor Electrolytes from First Principles Calculations. J. Electrochem. Soc. 2016, 163 (2), A67‐A74. DOI: 10.1149/2.0061602jes.
+- (20) Minafra, N.; Kraft, M. A.; Bernges, T.; Li, C.; Schlem, R.; Morgan, B. J.; Zeier, W. G. Local Charge Inhomogeneity and Lithium Distribution in the Superionic Argyrodites Li6PS5X (X = Cl, Br, I). Inorg. Chem. 2020, 59 (15), 11009–11019. DOI: 10.1021/acs.inorgchem.0c01504.
+- (21) Agne, M. T.; Imasato, K.; Anand, S.; Lee, K.; Bux, S. K.; Zevalkink, A.; Rettie, A. J.; Chung, D. Y.; Kanatzidis, M. G.; Snyder, G. J. Heat capacity of Mg3Sb2, Mg3Bi2, and their alloys at high temperature. Mater. Today Phys. 2018, 6, 83–88. DOI: 10.1016/j.mtphys.2018.10.001.
+- (22) Franz, R.; Wiedemann, G. Ueber die Wärme‐Leitungsfähigkeit der Metalle. Ann. Phys. Chem. 1853, 165 (8), 497–531. DOI: 10.1002/andp.18531650802.
+- (23) Rice, M. J.; Roth, W. L. Ionic transport in super ionic conductors: a theoretical model. J. Solid State Chem. 1972, 4 (2), 294–310. DOI: 10.1016/0022‐4596(72)90121‐1.
+- (24) Gong, L.; Wang, Y.; Cheng, X.; Zhang, R.; Zhang, H. A novel effective medium theory for modelling the thermal conductivity of porous materials. Int. J. Heat Mass Transfer 2014, 68, 295–298. DOI: 10.1016/j.ijheatmasstransfer.2013.09.043.
+- (25) Cernuschi, F.; Ahmaniemi, S.; Vuoristo, P.; Mäntylä, T. Modelling of thermal conductivity of porous materials: application to thick thermal barrier coatings. J. Eur. Ceram. Soc. 2004, 24 (9), 2657–2667. DOI: 10.1016/j.jeurceramsoc.2003.09.012.
+- (26) Pietrak, K.; Wiśniewski, T. S. A review of models for effective thermal conductivity of composite materials. J. Power Technol. 2015, 95 (1), 14–24.
+- (27) Vadakkepatt, A.; Trembacki, B.; Mathur, S. R.; Murthy, J. Y. Bruggeman's Exponents for Effective Thermal Conductivity of Lithium‐Ion Battery Electrodes. J. Electrochem. Soc. 2016, 163 (2), A119‐A130. DOI: 10.1149/2.0151602jes.
+- (28) Tjaden, B.; Cooper, S. J.; Brett, D. J. L.; Kramer, D.; Shearing, P. R. On the origin and application of the Bruggeman correlation for analysing transport phenomena in electrochemical systems. Curr. Opin. Chem. Eng. 2016, 12, 44–51. DOI: 10.1016/j.coche.2016.02.006.
+- (29) Bruggeman, D. A. G. Berechnung verschiedener physikalischer Konstanten von heterogenen Substanzen. I. Dielektrizitätskonstanten und Leitfähigkeiten der Mischkörper aus isotropen Substanzen. Ann. Phys. 1935, 416 (7), 636–664. DOI: 10.1002/andp.19354160705.
+- (30) Zhu, C.‐Y.; Yang, W.‐X.; Xu, H.‐B.; Ding, B.; Gong, L.; Li, Z.‐Y. A general effective thermal conductivity model for composites reinforced by non‐contact spherical particles. Int. J. Therm. Sci. 2021, 168, 107088. DOI: 10.1016/j.ijthermalsci.2021.107088.
+- (31) Gostkowska‐Lekner, N.; Trawinski, B.; Kosonowski, A.; Bochentyn, B.; Lapinski, M.; Miruszewski, T.; Wojciechowski, K.; Kusz, B. New synthesis route of highly porous InxCo4Sb12 with strongly reduced thermal conductivity. J. Mater. Sci. 2020, 55 (28), 13658–13674. DOI: 10.1007/s10853‐020‐04952‐5.
+- (32) Agne, M. T.; Hanus, R. C.; Snyder, G. J. Minimum thermal conductivity in the context of diffuson‐mediated thermal transport. Energy Environ. Sci. 2018, 11 (3), 609–616. DOI: 10.1039/C7EE03256K.
+- (33) Bernges, T.; Peterlechner, M.; Wilde, G.; Agne, M. T.; Zeier, W. G. Analytical model for two‐channel phonon transport engineering. Mater. Today Phys. 2023, 35, 101107. DOI: 10.1016/j.mtphys.2023.101107.
+- (34) Rayavarapu, P. R.; Sharma, N.; Peterson, V. K.; Adams, S. Variation in structure and Li+‐ion migration in argyrodite‐type Li6PS5X (X = Cl, Br, I) solid electrolytes. J. Solid State Electrochem. 2012, 16 (5), 1807–1813. DOI: 10.1007/s10008‐011‐1572‐8.
+- (35) Shannon, R. D. Revised effective ionic radii and systematic studies of interatomic distances in halides and chalcogenides. Acta Cryst A 1976, 32 (5), 751–767. DOI: 10.1107/S0567739476001551.
+- (36) Kato, Y.; Hori, S.; Kanno, R. Li10GeP2S12 ‐Type Superionic Conductors: Synthesis, Structure, and Ionic Transportation. Adv. Energy Mater. 2020, 10 (42), 2002153. DOI: 10.1002/aenm.202002153.
+- (37) Gautam, A.; Ghidiu, M.; Suard, E.; Kraft, M. A.; Zeier, W. G. On the Lithium Distribution in Halide Superionic Argyrodites by Halide Incorporation in Li7‐xPS6‐xClx. ACS Appl. Energy Mater. 2021, 4 (7), 7309–7315. DOI: 10.1021/acsaem.1c01417.
+
+## 보강 기록 (2026-11-30)
+| 항목 | 내용 |
+|---|---|
+| 요청 | 후보 표 N-149 — 기존 카드 보강 (새 카드 아님 · 3 순위 보강 · '0.66 이 본문 어디에 있나') · 정독 출력 NN 196 · 표지 날짜 = 2026-11-30 (후보 표 note 의 '2026-11-12' 대신 — 메인 세션 지시) · INDEX_DEM 재생성 · 커밋 = 메인 세션 몫 (이 보강에서 하지 않음) |
+| 쓴 원문 | 본문 PDF `6161f142-149._Thermal_conductivities_of_lithium-ion-conducting_solid_electrolytes.pdf` (9 쪽 · 저널 10704–10712 · 식 2 를 고친 정정판 — p.9 'NOTE ADDED AFTER ASAP PUBLICATION' · PDF 생성 2023-10-13) · 보충 자료 `ed4b77bb-149._Sup1_…pdf` (S1–S12) + `4051f7cd-149._Sup2_…pdf` (S13–S24) — 2026-11-12 에 12 + 12 쪽으로 나눈 사본이고 옛 카드의 `ae3c01977_si_001.pdf` 와 같은 문서 (쪽 · 절 S1–S9 · 그림 S1–S15 · 식 1–12 · 참고문헌 37 대조) · 옛 제목 꼬리 = *'· ⚠ SI 만'* · 옛 머리 = *'⛔⛔ 본문 미확인 — 이 카드는 **Supporting Information 만** digest 했다'* · 옛 메타 = PDF `ae3c01977_si_001.pdf` · DOI `[추정 — 파일명 기준, 미확인]` · status *'✅ SI-only (본문 미확인)'* (메타 줄 안에 옛 표기를 남김 · `digested 2026-09-26` 은 그대로) |
+| 서지 대조 | 본문 p.1 제목 · 저자 5 · *ACS Appl. Energy Mater.* **2023**, *6*, 10704−10712 · DOI (꼬리말 · 'Cite This') · 받음 2023-08-08 · 수락 09-27 · 게재 10-10 (정정판 10-11 · p.9) · p.7 교신 · ORCID · 기여 · 자료 공개 문장 — 후보 표 bib · 옛 카드의 Ketter ref 30 형식 서지와 같다 · 옛 '[추정]' DOI 가 맞았다 |
+| 대조한 범위 | 본문 9 쪽 전부 (글 층 전수 + 110 dpi 쪽 렌더 + 근거 크롭 300 dpi + 그림 래스터 원본 300 ppi) · 본문 그림 1–6 + TOC · 식 1–3 · 참고문헌 67 · SI 24 쪽은 옛 카드와 쪽 · 절 · 그림 · 식 · 참고문헌을 대조 (빠진 쪽 없음 · SI 식 12 개 크롭만 새로) · 옛 카드 §0–§14 의 줄을 본문으로 다시 대조 · `ketter2025_…` 카드 L17 · L26 · L27 · L34 · L73 · L136 · `kraft2017_…` 카드 · INDEX / 비교 파일의 이 카드 소개 줄 (읽기만) · 우리 코드 라벨 (`network_conductivity.py` · `step3_sigma.py` · 가지 `claude/sdcp-dem-manuscript-si-pqwtv8` @ `1c6a9eabd`, 읽기만) |
+| 고친 것 (정정 표지 27) | 머리 · 서지 · DOI (L6 · L9 · L10 · L60 ×2 · L276 · L289) · '적지 않은 것' · §14 안내 (L13 · L18) · '0.66 은 본문 값으로 추정 · 정체는 추론' → 본문 `Fig. 4` 로 확인 (L25 · L29 · L343) · 선택지 B '아직 못 한다' → 할 수 있다 (L38) · 펠릿 φ (L71 '0.884' → 88.3 % · L75 LGPS 범례 여섯) · 실온 κ_SE 다섯 '본문 미확인' → 본문 값 (L95 · L252) · κ(T) 해석 → 'two-channel' · 기준선 확인 (L99 · L210) · Li₅.₅PS₄.₅Cl₁.₅ σ 외삽 → 본문 인쇄 6.6 mS cm⁻¹ (L170) · E_a 자리 `Fig. 1a` → `Fig. 1b` 색 막대 (L175) · 식 1 · pyroceram (L201) · 운전 창 κ 변화 '1 % 미만' → ≈ −4.5 % 계단 (오차 안 · L255) · '0.66 쓰지 말 것' → 한정어와 함께 쓸 수 있다 (L294) · 한계 두 줄 (L297 · L302) · §14 머리 (L371) · 그 밖에 제목 (L1) · 메타 (L3) · 머리 (L5) 를 바꾸고 옛 표기를 같은 줄과 이 표에 남김 |
+| 더한 것 (날짜 붙은 보강 표지 37 + 셀 안 짧은 '[보강: …]' 표지) | 새 라벨 · ± 정의 재현 (L11 · L16 · L17) · §0 (L24 · L31 · L42 · L46 + 새 행 L32 '★ 본문 (2026-11-30 보강)') · §1 요약 (L55) · §3 (L71 · L118–L120 · L149 · L150 · L158 · L162 · L164 · L169 · L172 · L173 · L186) · §5 머리 (L213) · §7 (L248 · L252 · L257) · §8 (L281) · §9 영문 두 줄 (L290 · L291) · §10 두 줄 (L303 · L304) · §12 새 행 (L348–L354) · §13 용어 넷 (L365–L368) |
+| 새 절 | §11-B 본문 ↔ SI · 본문 안 불일치 12 · §15 본문 — 절별 정리 (15-0 서지 · 15-1 초록 · 서론 · 15-2 이온 `Fig. 1` · 15-3 열 `Fig. 2` · `Fig. 3` · 15-4 EMT `Fig. 4` + 재현 · 15-5 온도 `Fig. 5` 표 · 15-6 이온 ↔ 열 `Fig. 6` · 15-7 결론 · 15-8 식 15 · 15-9 그림 7 · 15-10 판독 방법 · 불확도 · 닫힘 검산 · 15-11 §14 닫기) · §16 보강 의도 대조 · §17 ★ 자세한 분석 · §18 남은 [미확인] · 🔗 관련 카드 · 참고문헌 목록 (원문 그대로 · 본문 67 + SI 37) · 이 절 |
+| 크롭 | **15 → 52 장** (식 크롭 **0 → 12**) — 새 37 = 본문 그림 6 (`fig_1`–`fig_6` · 도구 (`extract_figures.py`, `--clean` 없이) 가 쪽 · 단 너비로 자른 것 (빈칸 비율 0.86–0.92 → 다시 자른 뒤 0.76–0.90 · 남은 흰 부분은 그래프 바탕) 을 래스터 범위 + 3 pt 로 **6 장 모두 다시 자름**) · TOC 1 (`fig_TOC`) · 식 12 (본문 3 `eq_01`–`eq_03` · SI 9 `eq_S01`–`eq_S12`, 300 dpi 손 크롭) · 근거 글 18 (`txt_p1_…`–`txt_p9_…` — 숫자 · 문장 근거 줄, 300 dpi) · 옛 15 장 (`fig_S1`–`fig_S15`) 바이트 그대로 · 옛 폴더 백업 = 작업 scratchpad · 52 장 전부 열어 봄 · 모음 그림 = 작업 scratchpad (리포 밖) · `figures.json` = 옛 15 항목 + 새 37 항목 병합 (sources 넷 · 손 크롭 사유 `manual_crop`) · `litdb/figures/_sources.json` = 이 카드 항목만 (pdfs 넷 · figures 52) |
+| 줄 수 | 333 → 761 (옛 줄 지운 것 0 · 옛 줄 39 곳은 표지를 달거나 셀에 덧붙임 · 새 줄은 §0 한 행 · §3 · §11-B · §12 · §13 · §15 – 끝) |
+| 정독 출력 | `litdb/_curation/reading/batch_196_findings.md` |
+| 원문 자체 문제 (판정 안 함 · §11-B) | SI `Fig. S2` 캡션의 'Figure 1a' (E_A 는 본문 `Fig. 1b`) · 체적탄성률 같은 원전에 다른 숫자 (SI 1.5 · < 6 ↔ 본문 0.9 · 5.4 GPa) · α_D 평균 '1.6' (주석 평균 1.68) · α_D 를 구형 1.5 와 견줌 (식 11 로는 0.5) · 식 2 (대칭꼴) ↔ 식 3 (미분꼴 극한) · '400 K 위 0.50–0.65' ↔ Li₆PS₅I 0.66–0.71 · `Fig. 6` '6 orders' ↔ 본문 'five' ↔ 그림 ≈ 5.1 · 'phonons below 70 meV' ↔ DOS 끝 ≈ 74 meV · '2 % 이하' ↔ 2.2 % · κ_PGM 'T⁻¹' ↔ 그린 ≈ 89/T + 0.55 · 실온 점 둘 · LGPS `Fig. 5` ↔ `Fig. 4` −0.017 |
+| 카드 밖 낡은 곳 (고치지 않음 · 메인 세션에 보고) | `ketter2025_…` L17 · L26 · L34 의 'Böger 원문 미확인 · n/a · 확인 전 Assumed' · `comparison_vs_ours.md` L48 · L1429 · `INDEX.md` L66 · `comparison_vs_ours_DEM.md` L1344 의 '⚠ SI 만 · 본문 미확인' 소개 · `pdf_map.tsv` L148–L159 의 가드 (본문 PDF 없음 · `--clean` 이 지우는 것 목록 — 이제 본문 그림 6 (다시 자름) · TOC · 식 12 · 글 18 도 지운다) · `INDEX_DEM.md` 에 이 카드 줄 없음 (재생성 = 메인 세션) |
+| 도구 부작용 | `extract_figures.py` 가 `figures.json` 을 본문 6 항목으로 덮어쓰고 `litdb/figures/_sources.json` 전체를 다시 썼다 → `figures.json` 은 옛 15 + 새 37 로 다시 병합 · `_sources.json` 은 HEAD 로 되돌린 뒤 이 카드 항목만 고침 (다른 카드 항목 바이트 그대로) |
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->
