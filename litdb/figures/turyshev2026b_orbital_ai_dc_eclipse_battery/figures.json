@@ -1,0 +1,622 @@
+{
+ "slug": "turyshev2026b_orbital_ai_dc_eclipse_battery",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2608.27499_turyshev_ops.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 7,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Reference maintainable orbital data center (ODC) architecture; RF denotes radio frequency. Compute nodes are independent power, thermal, avionics, and fault-containment domains. High-volume cartridge work is performed locally; rare spares, heavy manipulators, cargo transfer, and optional human access are pooled in a service layer. The service depot improves maintainability but is not required for immediate survival of any node.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    48.0,
+    568.2,
+    248.2
+   ],
+   "w": 2168,
+   "h": 835,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.948,
+   "auto_bbox": [
+    48.0,
+    165.6,
+    568.2,
+    248.2
+   ],
+   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 165.6-248.2) kept only the bottom row (cargo vehicle / crew vehicle / ground segment) - the compute-node row, reserve/depot/gateway row and the 'Fault-isolated compute layer' label (y 54.4) were lost; clip top moved to y 48.0 (vector union 107,67,509,242 + top label), other edges unchanged, caption starts at y 255.7"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 20,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. Expected post-internal-recovery robotic exceptions for 400 standardized operations per MW-year; PMW = 1000 corresponds to a 1 GW cluster. Industrial scale converts a seemingly high per-task success probability into a substantial exception workload. The plotted pexc is not the terminal-unresolved probability pU.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    49.2,
+    568.3,
+    257.8
+   ],
+   "w": 2169,
+   "h": 871,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.963
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 25,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. Pooling of compute-cartridge spares for a six-month replenishment planning horizon, a replacement rate of 24 cartridges per MW-year, 25 kg per cartridge, and an approximately 99% class-specific cycle service level under stationary Poisson demand. This is not a plant-level stockout guarantee. The P −1/2 MW safety-stock term is important for the first few megawatts but becomes a modest increment at industrial scale.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.7,
+    49.0,
+    569.9,
+    232.0
+   ],
+   "w": 2177,
+   "h": 763,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.962,
+   "auto_bbox": [
+    47.7,
+    64.9,
+    569.9,
+    232.0
+   ],
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 64.9 and cut the top y tick '550' (y 53.9) and the top frame (y 58.0); clip top moved to y 49.0, other edges unchanged"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 29,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. Linear first-order scale laws for annual logistics and mean productive robot-equivalent demand. The plotted robot curves divide annual work by 3500 productive hours per robot-year; capacity-sized deployed fleets must additionally include the ρmax = 0.6–0.7 utilization margin, task compatibility, geography, and recovery reserve.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    49.0,
+    568.4,
+    208.7
+   ],
+   "w": 2169,
+   "h": 666,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.934,
+   "auto_bbox": [
+    48.0,
+    66.8,
+    568.4,
+    208.7
+   ],
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 66.8 and cut the top y tick '10^4' (y 54.3) and the top frame (y 59.0); clip top moved to y 49.0, other edges unchanged"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 35,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. Illustrative permanent-crew threshold from Eq. (106), using v = 100 million $/MW-yr, s = 0.5 million $/MW-yr, and cH,1 = 0. The result is governed by uncertain fixed crew cost, repair-latency reduction, and the fraction of availability that humans actually recover; it is not a universal power threshold.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    50.0,
+    568.4,
+    239.2
+   ],
+   "w": 2169,
+   "h": 789,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.958,
+   "auto_bbox": [
+    48.0,
+    112.4,
+    568.4,
+    239.2
+   ],
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 112.4 and kept only the lower half (lost the y ticks 2,000-2,500, the legend box y 76-110 and the top of the y-axis label from y 55.2); clip top moved to y 50.0, other edges unchanged"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 42,
+   "file": "fig_6.png",
+   "caption": "FIG. 6. Capability-gated development sequence. Each transition is justified by measured lifecycle performance, not only by successful power-up. The displayed cycle counts are development exposures, not automatic qualification of pexc or pU; failure-rate, logistics, recovery, and common-mode evidence must be met before scaling the next order of magnitude.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    477.0,
+    568.2,
+    580.0
+   ],
+   "w": 2168,
+   "h": 430,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "manual_crop": "2026-11-29 litdb-curator: tool reported f6 as an end-number gap ('p42 그래픽 없음(img0/draw0)') - Fig. 6 is a box-and-arrow diagram drawn with thin vector rectangles (105-511 x 484.7-573.4) and text spans; clip = between the body paragraph ending at y 473.0 and the caption at y 586.9, full text width"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Major abbreviations used repeatedly in the manuscript. Brief role descriptions are included only where they aid navigation. Abbreviation Full term or role Abbreviation Full term or role ADCS attitude determination and control system BOL / EOL beginning of life / end of life ECC error-correcting code ECLSS environmental control and life support system GEO/LEO/ MEO geostationary, low, and medium Earth orbit IT information technology MMOD micrometeoroids and orbital debris MTBF / MTTR mean time between failures / mean time to repair or restore ODC orbital data center ORU orbital replacement unit PMAD power management and distribution PV photovoltaic generation RF radio frequency SEE / TID single-event effect / total ionizing dose",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    300.5,
+    567.1,
+    448.2
+   ],
+   "w": 2162,
+   "h": 617,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.907
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "TABLE II. Core symbols used in the analysis. Power and capacity quantities are EOL delivered values unless explicitly identified as BOL quantities. Symbol Units Meaning Power and architecture PIT W Delivered IT power of one node or payload interface PΣ W Aggregate delivered IT power of the cluster PMW 1 Dimensionless delivered-power normalization, PΣ/(1 MW) Ptot = αOHPIT W Total regulated electrical load including non-IT overhead pn, pc W Nominal IT power of an independently deployable node and a replaceable compute cartridge mkW kg kW−1 Deployed system mass per delivered IT kilowatt Reliability and availability Ni, mi –, kg Installed population and replacement mass of component class i hi(t) yr−1 Age-dependent permanent-failure hazard of one item in class i Λi, Λ yr−1 Aggregate event rate of class i and of the maintenance system MTBFeq,i yr Equivalent exponential MTBF, λ−1 i , used only",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.3,
+    567.1,
+    438.0
+   ],
+   "w": 2162,
+   "h": 1592,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 8,
+   "file": "tab_3.png",
+   "caption": "TABLE III. Baseline allocation of operational and maintenance work.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.3,
+    567.2,
+    276.5
+   ],
+   "w": 2162,
+   "h": 919,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "manual_crop": "2026-11-29 litdb-curator: tool reported t3 as a number gap ('p8 영역 없음') - Table III sits at the top of p.8 (caption y 61.3, rules y 73.4 / 89.0 / 272.0); clip = caption top - 5 to bottom rule + 4.5, same x range as the other table crops"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 8,
+   "file": "tab_4.png",
+   "caption": "TABLE IV. Reference 1 MW maintainable orbital data center design point. Mass entries are internally consistent planning allocations, not a closed spacecraft bill of materials. Parameter Reference value Interpretation Orbit high-sunlight LEO, ∼550–700 km Low transport latency and short eclipse duration; orbit-specific debris and radiation analysis still required Aggregate IT power PΣ 1 MW Ten active 100 kW nodes Platform overhead αOH 1.25 1.25 MW total regulated load Compute cartridge pc 5 kW, 20–35 kg Two hundred active cartridges per MW Reserve one 100 kW node; 5% hot headroom Immediate coverage of one node loss and local cartridge failures Active hardware mass 34–59 kg/kW Physical and fixed-spacecraft range before servicing additions [1]; the low, nominal, and high cases below use 40, 49, and 59 t Maintainability hardware 3–7.5 kg/kW Interfaces, segmentation, robots, tools, warehouse s",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    288.1,
+    567.2,
+    568.7
+   ],
+   "w": 2162,
+   "h": 1170,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 17,
+   "file": "tab_5.png",
+   "caption": "TABLE V. Illustrative maintainability mass allocation. L1 denotes the cartridge-level replacement tier. Stocked ORUs and the reserve node are shown separately so that inventory is not hidden inside the hardware allowance. Ranges are architecture-level design allocations, not measured flight values. Provision kg/kW Main function 1–2 Converts electronics into high-cycle cartridge-level replacement units Thermal segmentation, valves, dry breaks, accumulators, and bypasses Cartridge frames, backplanes, latches, and extraction clearances 1–3 Contains leaks and permits panel or pump replacement Robots, tools, metrology, calibration targets, & recovery fixtures 0.5–1.5 Provides local and external physical maintenance 0.3–0.5 Houses and handles stocked and removed ORUs; stock mass itself is excluded Human-compatible grapple, isolation, & worksite provisions Warehouse structure, access volume, ca",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    275.5,
+    567.2,
+    489.3
+   ],
+   "w": 2162,
+   "h": 891,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 21,
+   "file": "tab_6.png",
+   "caption": "TABLE VI. Reliability allocation for random and life-limited orbital replacement units (ORUs) per delivered MW. The equivalent exponential value MTBFeq = λ−1 is a summary only; the nonhomogeneous model in Eq. (23) remains the preferred representation. MTBFeq (yr) Events Λi (yr−1) Replacement class Population Item hazard λi (yr−1) Ni 5 kW compute cartridge 200 0.12 8.3 24.0 Storage module 700 0.03 33 21.0 Optical/electrical transceiver 400 0.025 40 10.0 Fabric switch unit 40 0.08 12.5 3.2 Power converter 160 0.015 67 2.4 Power-distribution unit 40 0.035 29 1.4 Photovoltaic power/deployment module 100 0.01 100 1.0 Battery module, unscheduled 20 0.04 25 0.8 Pump 40 0.04 25 1.6 Valve or thermal controller 300 0.006 167 1.8 Radiator panel or puncture event 100 0.001 1000 0.1 Communications terminal 8 0.05 20 0.4 Attitude-control, avionics, or propulsion unit 50 0.025 40 1.25 Major robot unit ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.7,
+    568.2,
+    297.9
+   ],
+   "w": 2166,
+   "h": 1006,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 22,
+   "file": "tab_7.png",
+   "caption": "TABLE VII. Servicing and replacement-mass consequences of the reliability allocation in Table VI. Productive service time runs from local fault confirmation and safing through replacement verification; queueing, resupply delay, and unresolved recovery are excluded. Annual mass ˙Mi (kg/yr) Replacement class Service time (h/event) Unit mass mi (kg) 5 kW compute cartridge 1.0–1.5 25 600 Storage module 0.5–1.0 1.5 31.5 Optical/electrical transceiver 0.5–1.0 0.8 8 Fabric switch unit 1–2 8 25.6 Power converter 2.5–5 20 48 Power-distribution unit 3–6 40 56 Photovoltaic power/deployment module 6–12 50 50 Battery module, unscheduled 2.5–5 35 28 Pump 4–8 30 48 Valve or thermal controller 2–5 10 18 Radiator panel or puncture event 8–20 150 15 Communications terminal 6–12 100 40 Attitude-control, avionics, or propulsion unit 3–8 40 50 Major robot unit or joint set 8–20 100 120 Total – – 1138",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.3,
+    567.2,
+    296.2
+   ],
+   "w": 2162,
+   "h": 1001,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 22,
+   "file": "tab_8.png",
+   "caption": "TABLE VIII. Representative planned refresh cadence and standardized work per delivered MW. Operation and mass-flow rows form a conservative additive planning envelope for the reference population. Robot-hours are a lower-bound-compatible realization using the class-level minimum service times in Tables VII and XX; calibrated mission distributions will generally be broader. Hardware class Interval (yr) Operations (yr−1) Mass flow (t yr−1) Robot work (h yr−1) Accelerator/compute cartridges 4 50 1.25 50 Storage modules 5 140 0.21 70 Transceivers and switches 6–7 70–75 0.10 55 Converters and power distribution 10 20 0.4–0.6 52 Battery modules 6 3–4 0.12 9 Pumps, valves, and controllers 10 30–35 0.3–0.6 76 Communications, flight-control avionics, and robots 8–10 5–10 0.3–0.6 30 10–15 5–15 0.2–0.5 80 PV/radiator service kits and replaceable subassemblies Direct total – 323–349 2.88–3.98 ≃422",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    311.8,
+    568.2,
+    506.3
+   ],
+   "w": 2166,
+   "h": 811,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.918
+  },
+  {
+   "key": "t9",
+   "kind": "table",
+   "label": "9",
+   "page": 26,
+   "file": "tab_9.png",
+   "caption": "TABLE IX. First-generation annual logistics allocation per delivered MW. The component rows enter the additive balance in Eq. (75). Their ranges are epistemic design bounds rather than probability quantiles; the direct bound sum and a reproducible nominal realization are reported separately. Flow class Mass [t/(MW yr)] Dominant drivers Random cartridge-through-panel replacements 1.3–2.0 Compute cartridges, power/thermal modules, robot parts, infant mortality Whole-node loss 0.5–1.5 λcat = 0.01–0.03 yr−1 for a 5 t, 100 kW node Planned technology refresh 2.88–3.98 Direct sum of the refresh rows in Table VIII Consumables and service materials 0.1–0.5 Propellant, coolant reserve, filters, lubricants, patch materials, tools Packaging & delivery overhead 0.5–1.0 Launch restraint, shielding, cargo adapter, return/disposal container Direct additive envelope 5.28–8.98 Arithmetic lower- and upper-",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    92.1,
+    567.2,
+    280.8
+   ],
+   "w": 2162,
+   "h": 788,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "t10",
+   "kind": "table",
+   "label": "10",
+   "page": 28,
+   "file": "tab_10.png",
+   "caption": "TABLE X. Illustrative annual delivered-capacity unavailability allocation for a mature cluster. Contributor Allocation to 1 −Acap Design implication Cartridge migration & local restart 2 × 10−5 Hot headroom and sub-minute isolation Planned hardware replacement 2 × 10−5 Drain work before de-energization; service one domain at a time Independent node loss with reserve 6 × 10−5 Reserve activation within approximately one day Network/gateway degradation 5 × 10−5 Dual fabrics and geographically diverse gateways Power and thermal derating 5 × 10−5 Segmented loops, N+2 conversion, graceful throttling Cyber/software rollback events 5 × 10−5 Canary updates and bounded blast radius Conjunction & formation maneuvers 2 × 10−5 Checkpointing and maneuver-aware scheduling Correlated residual and margin 2.3 × 10−4 Diversity, independent command, domain separation Total illustrative allocation 5.0 × 10−4",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    270.2,
+    565.2,
+    428.4
+   ],
+   "w": 2151,
+   "h": 660,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "t11",
+   "kind": "table",
+   "label": "11",
+   "page": 29,
+   "file": "tab_11.png",
+   "caption": "TABLE XI. Leading local sensitivities around the reference architecture. Photovoltaic and orbital data center terms are written in full where space permits. Response Parameter Elasticity or dependence Interpretation −1 Doubling array specific power halves the PV mass term Photovoltaic mass deployed specific power SPPV Radiator area Trad −4qemit/qnet = −5.20 Reference-point elasticity for qemit = 650.95 and qnet = 500.95 W/m2; constrained by junction temperature and transport drop Radiator area absorbed environ- mental flux qenv Reference-point logarithmic elasticity; becomes singular as absorbed flux approaches emitted flux Random replacement mass qenv/qnet = +0.30 component hazard λi +1 Qualification and derating act linearly on routine logistics Base stock safety term scale PMW −1/2 per MW Pooling benefit saturates at large scale Exceptions pexc +1 A decade in task reliability is a dec",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    409.5,
+    567.2,
+    648.1
+   ],
+   "w": 2162,
+   "h": 995,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "t12",
+   "kind": "table",
+   "label": "12",
+   "page": 32,
+   "file": "tab_12.png",
+   "caption": "TABLE XII. Principal uncertainty and systematic-error budget for an orbital data center architecture study. Quantity Precursor uncertainty Dominant systematic Required validation Permanent cartridge hazard radiation, thermal-vacuum, vibration, and multi-year fleet exposure Catastrophic node hazard order of magnitude factor 2–4 terrestrial-to-space transfer, infant mortality hundreds of node-years or validated fault-tree allocation Robot task time factor 1.5–3 omission of retries and recovery hundreds to thousands of end-to-end cycles in representative dynamics Robot exception and terminal-unresolved rates sparse statistics and unmodeled common cause adversarial fault insertion, end-to-end trials, and independent scoring Radiator puncture/leak rate one to two recovery-boundary definition, common cause, and censoring bias decades Orbital-debris and meteoroid-model analysis plus panel impac",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    56.3,
+    566.8,
+    271.4
+   ],
+   "w": 2158,
+   "h": 897,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.891
+  },
+  {
+   "key": "t13",
+   "kind": "table",
+   "label": "13",
+   "page": 33,
+   "file": "tab_13.png",
+   "caption": "TABLE XIII. Comparison of autonomous, robotic, and human-support architectures. Routine high-volume work remains robotic in every scalable regime; the distinction is the recovery architecture for low-frequency nonstandard failures. Regime Service model and response Added infrastructure Adoption criterion A: autonomous, no external service acceptable only when physical refresh and latent-failure flow remain small B: uncrewed robotic baseline software recovery, sparing, and load migration; failed hardware is retired until whole-node replacement onboard redundancy and safing only robotic work and logistics intensity, exception probability, fleet availability, and resupply delay C: occasional crew visit local machinery and visiting servicers handle routine work in hours to days; difficult exceptions may persist for weeks or months service depot, redundant robots, cargo interfaces, and orbita",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    127.4,
+    567.2,
+    380.3
+   ],
+   "w": 2162,
+   "h": 1055,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.894
+  },
+  {
+   "key": "t14",
+   "kind": "table",
+   "label": "14",
+   "page": 37,
+   "file": "tab_14.png",
+   "caption": "TABLE XIV. Operational geography and reference maintenance doctrine. LEO, MEO, and GEO denote low, medium, and geostationary Earth orbit. Radiation and debris levels remain mission-specific. Regime Operational advantages Sustainment penalties Reference doctrine and human access autonomous/robotic baseline; shortest abort distance; lowest contingency- and campaign-access thresholds Ordinary eclipsing LEO High-sunlight LEO lowest latency; shortest cargo and crew transit; possible eclipse suppression; frequent launch opportunities debris and conjunctions, atomic oxygen, drag, large exposed area, and flexible-structure maneuvers accessible and low latency multi-tonne batteries, 104–105 robotic service with larger battery-refresh flow; generally inferior for a continuous IT load Higher LEO or MEO cycles, thermal cycling, drag, and debris lower drag in selected shells; wider coverage autonomy ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    56.2,
+    568.4,
+    351.8
+   ],
+   "w": 2167,
+   "h": 1232,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.9
+  },
+  {
+   "key": "t15",
+   "kind": "table",
+   "label": "15",
+   "page": 40,
+   "file": "tab_15.png",
+   "caption": "TABLE XV. Comparative technical judgment for major orbital data center alternatives. Replacement levels L1–L3 denote cartridge, subsystem, and external-hardware tiers. Concept Main advantage Principal limit Technical judgment Whole-node disposal minimum service interfaces 10–15 t/(MW yr) refresh flow acceptable pathfinder strategy; not industrial baseline Cartridge-level rolling refresh and large outage block order-of-magnitude lower refresh mass; small fault domains high-cycle connector and robot qualification essential at 10 MW and above Free-flying nodes isolation, modular launch, independent disposal duplicated bus mass and formation operations preferred first architecture Tether/spine shared structure, service translation, possible passive geometry flexible dynamics and correlated structural domain promising hybrid after full-scale dynamics and severance tests Photovoltaic power mat",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    143.0,
+    567.2,
+    466.9
+   ],
+   "w": 2162,
+   "h": 1351,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "t16",
+   "kind": "table",
+   "label": "16",
+   "page": 42,
+   "file": "tab_16.png",
+   "caption": "TABLE XVI. Representative scale progression for a high-sunlight low-Earth-orbit orbital data center.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    288.9,
+    567.0,
+    427.4
+   ],
+   "w": 2159,
+   "h": 578,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "t17",
+   "kind": "table",
+   "label": "17",
+   "page": 43,
+   "file": "tab_17.png",
+   "caption": "TABLE XVII. Readiness classification for major orbital data center lifecycle capabilities. Approximate readiness levels are indicative and depend on the exact implementation. Capability Approx. readiness Evidence boundary ODC-specific gap Ground-teleoperated external manipulation and replacement-unit handling 7–9 International Space Station robotics, Dextre, Hubble servicing, and refueling demonstrations autonomous repetition, uncrewed recovery, higher throughput Rendezvous, inspection, docking, and life extension cargo transfer and service of large flexible ODC nodes High-rate optical links and inter-satellite networking 7–9 cooperative and noncooperative inspection/docking missions 7–9 for constituent flight demonstrations and commercial optical inter-satellite links aggregate sustained throughput, gateway scaling, serviceable terminals links 4–7 component and module tests; limited fli",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    302.6,
+    567.2,
+    700.8
+   ],
+   "w": 2162,
+   "h": 1660,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "t18",
+   "kind": "table",
+   "label": "18",
+   "page": 44,
+   "file": "tab_18.png",
+   "caption": "TABLE XVIII. Quantitative stage-gate requirements for a first-generation maintainable orbital data center. L1 and L2 denote cartridge- and subsystem-level replacement tiers. Metric Requirement or objective Rationale Catastrophic 100 kW node hazard ≤0.01–0.03 yr−1 keeps whole-node upmass below other lifecycle flows Permanent or long-duration large-domain event rate ≲10−3 yr−1, with Fd and Td specified prevents an undefined event-rate target from hiding affected fraction or duration Post-internal-recovery robotic exception rate pexc ≤10−3; goal 10−4 bounds external-recovery workload from 400 operations/MW-year Terminal-unresolved operation probability pU mission allocated; homogeneous 1-MW, 12-year diagnostic ≤1.07 × 10−5 for 5% any-event risk prevents post-recovery failures from being conflated with recoverable exceptions L1 service migration interruption < 15 min keeps user impact small ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    200.5,
+    567.5,
+    680.5
+   ],
+   "w": 2163,
+   "h": 2001,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.915,
+   "auto_bbox": [
+    48.7,
+    24.4,
+    567.5,
+    726.8
+   ],
+   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 24.4-726.8) also took the page header, the tail of the p.43 sentence, the 'B. Performance thresholds' heading and paragraph above the caption, and the 'These thresholds are coupled' paragraph below the table; clip = caption y 205.5 - 5 to bottom rule y 675.7 + 4.8"
+  },
+  {
+   "key": "t19",
+   "kind": "table",
+   "label": "19",
+   "page": 46,
+   "file": "tab_19.png",
+   "caption": "TABLE XIX. Principal risks and the design response required before industrial scaling. Risk Consequence Pre-mitigation likelihood Required response Radiator or thermal-loop common failure medium multiple isolated loops, local thermal inertia, replaceable panels, independent fluid lots Deployment or flexible-structure instability rapid multi-node derating or loss medium incremental deployment, ground dynamic test, active damping, independent nodes Robot task exceptions above 10−3 growing backlog and frequent crew/replacement demand inability to reach full power; collision or pointing loss high for first generation dedicated machinery, interface redesign, alternate tools, statistical qualification Robot fleet common software fault maintenance paralysis medium diverse controllers, immutable recovery, passive capture, visiting servicer Compute radiation or high-temperature degradation medium",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    356.3,
+    568.3,
+    675.9
+   ],
+   "w": 2165,
+   "h": 1333,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "t20",
+   "kind": "table",
+   "label": "20",
+   "page": 53,
+   "file": "tab_20.png",
+   "caption": "TABLE XX. Representative productive robotic service-time decomposition. L1, L2, and L3 denote cartridge, subsystem, and external replacement levels. Values are hours per completed event and are intended for queueing and capacity sizing, not as user-visible outage time. Service class Confirm / Access Remove / Install / Verify / Total safe stow mate return L1 compute/storage/network cartridge 0.10–0.25 0.05–0.15 0.15–0.30 0.20–0.40 0.25–0.60 0.75–1.70 L2 converter/power-distribution/battery 0.25–0.75 0.25–0.75 0.50–1.50 0.75–1.75 0.75–1.75 2.5–6.5 L2 pump/valve/manifold 0.50–1.00 0.50–1.00 1.0–2.5 1.0–3.0 1.0–3.0 4.0–10.5 L3 radiator/photovoltaic/terminal 0.50–1.50 1.0–3.0 2.0–6.0 2.0–5.0 2.0–5.0 7.5–20.5 Major robot or joint package 0.50–1.50 1.0–3.0 2.0–6.0 2.0–5.0 1.0–4.0 6.5–19.5",
+   "rotated_deg": 0,
+   "bbox": [
+    48.7,
+    361.8,
+    567.2,
+    489.9
+   ],
+   "w": 2162,
+   "h": 535,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.898
+  },
+  {
+   "key": "t21",
+   "kind": "table",
+   "label": "21",
+   "page": 57,
+   "file": "tab_21.png",
+   "caption": "TABLE XXI. Reference parameters used in numerical examples. Values are conditional architecture inputs. Parameter Symbol Reference Comment Delivered IT power PΣ 1 MW physical power scale anchor Power normalization PMW 1 dimensionless number of delivered MW Platform overhead αOH 1.25 total power 1.25 MW Node power pn 100 kW ten active domains/MW Cartridge power pc 5 kW 200 active cartridges/MW Active-node reserve rn 10% first MW; 5–10% pooled one full node in pathfinder Compute refresh interval Tr,c 4 yr parameter range 3–5 yr Bus/structure life Tbus 10–15 yr with subsystem- and external-unit replacement Resupply lead time L 0.5 yr stochastic in mission analysis Common-spare service level q 0.99 higher for survival-critical rare items Robot operations Nop 393–419/(MW yr) 70.2 random plus 323–349 planned Robot labor ℓR 560–700 h/(MW yr) lower-bound-compatible planned-task realization; excl",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    56.3,
+    559.4,
+    327.0
+   ],
+   "w": 2127,
+   "h": 1129,
+   "dpi": 300,
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "blank": 0.911
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f6",
+   "why": "끝 번호 — 본문이 Fig. 6 까지 가리키는데 추출 최대는 5 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p42 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [
+    {
+     "page": 42,
+     "text": "Figure 6 expresses this progression as capability gates rather than calendar milestones. T"
+    }
+   ],
+   "refs": [
+    "p42"
+   ],
+   "resolved": "manual_crop fig_6.png (2026-11-29, litdb-curator) - see figures[f6].manual_crop"
+  },
+  {
+   "key": "t3",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 영역 없음"
+   ],
+   "near_miss": [],
+   "resolved": "manual_crop tab_3.png (2026-11-29, litdb-curator) - see figures[t3].manual_crop"
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2608.27499_turyshev_ops.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 19,
+   "caption_below": false
+  }
+ ]
+}

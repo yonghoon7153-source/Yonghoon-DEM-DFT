@@ -8,6 +8,29 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1 | Existing OISL device specifications vs. proposed design. Lines illustrate the 1/𝑑2 relationship between distance and achievable bandwidth for three modulation schemes with different photons-per-bit (PPB) requirements. Commercial systems operate at long ranges, while our proposed system targets much shorter ranges to achieve higher data rates. 24-way dense wavelength-division multiplexing (DWDM) can be achieved up to about 300km distance with a 10cm aperture size. Fitting 2 × 2 and 4 × 4 spatially multiplexed beams into the same total aperture requires distances of 1.25km and 0.32km (limited by the imaging resolution of each sub-aperture rather than by received power). Modulation schemes shown: Quadrature-Amplitude modulation with 16 symbols (PM-16QAM), on-off keying (OOK), and the Shannon-Hartley limit of channel capacity.",
+   "rotated_deg": 0,
+   "bbox": [
+    302.0,
+    82.0,
+    536.0,
+    227.0
+   ],
+   "w": 976,
+   "h": 605,
+   "dpi": 300,
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "blank": 0.897,
+   "manual_crop": "2026-11-29 litdb-curator: tool reported f1 as a number gap ('p3 그래픽 없음(img0/draw3)') - Fig. 1 is a vector-only line plot drawn in a single form XObject (Im1) in the right column of p.3; clip = background fill rect (305.1,85.0,532.9,221.7) + plot title span (y 88.3) + axis label spans down to 'Distance (km)' (y 224.1) + margin; caption starts at y 232.4 (not included - caption text is in this field)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (manual crop); axis-tick pixel mapping for figure-read values"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -25,7 +48,9 @@
    "h": 1035,
    "dpi": 300,
    "src": "arxiv_2511.19468_suncatcher.pdf",
-   "blank": 0.924
+   "blank": 0.924,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   },
   {
    "key": "f3",
@@ -37,15 +62,18 @@
    "rotated_deg": 0,
    "bbox": [
     56.0,
-    513.5,
+    491.0,
     297.9,
     651.3
    ],
    "w": 1009,
-   "h": 575,
+   "h": 669,
    "dpi": 300,
    "src": "arxiv_2511.19468_suncatcher.pdf",
-   "blank": 0.94
+   "blank": 0.943,
+   "manual_crop": "2026-11-29 litdb-curator: tool crop started at y 513.5 and cut the plot title ('Evolution of distances to 8 nearest-neighbors over one orbit', y 506.2-511.5) and the top frame; re-rendered with top = 491.0 (vector drawings start at y 493.4) - same 300 dpi, other edges unchanged",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (re-crop with title); axis-tick pixel mapping"
   },
   {
    "key": "f4",
@@ -65,7 +93,9 @@
    "h": 638,
    "dpi": 300,
    "src": "arxiv_2511.19468_suncatcher.pdf",
-   "blank": 0.951
+   "blank": 0.951,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   },
   {
    "key": "t1",
@@ -85,7 +115,9 @@
    "h": 547,
    "dpi": 300,
    "src": "arxiv_2511.19468_suncatcher.pdf",
-   "blank": 0.916
+   "blank": 0.916,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - values taken from PDF text (p.11)"
   }
  ],
  "missing_labels": [
@@ -100,7 +132,8 @@
     "p3",
     "p8",
     "p9"
-   ]
+   ],
+   "resolved": "manual_crop fig_1.png (2026-11-29, litdb-curator) - see figures[f1].manual_crop"
   }
  ],
  "table_caption_vote": [
