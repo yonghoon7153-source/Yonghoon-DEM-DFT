@@ -1,0 +1,104 @@
+figure,series,x_name,x,y_name,y,note
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,0.0,sigma_ion_S_cm,2.75e-05,"Fig. S2 native = PDF p.1 rendered 400 dpi (crop pt 160-445 x 390-622); log y: frame ticks 1e-2 @ y77 · 1e-3 @331 · 1e-4 @585 · 1e-5 @838 · 1e-6 @1093 px (254 px/decade); x: 0 @ x255 · 50 @465 · 100 @675 ... 300 @1513.5 px (4.195 px/MPa); centre = disk fit r 11.8 px to colour mask (blue/red/black); +-1.5 px = +-1.4 % in sigma, +-0.4 MPa; reading error stated +-3 % (unoccluded) / +-8 % (occluded marker) · P=0 marker half clipped by y-axis; partly under black film marker; centre from top edge (row 716) + r"
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,7.3,sigma_ion_S_cm,0.000332,"mostly under black film marker; centre from top cap (row 441, x 284-287) + r"
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,11.1,sigma_ion_S_cm,0.0005,
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,24.2,sigma_ion_S_cm,0.00096,
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,48.6,sigma_ion_S_cm,0.00176,"almost fully under red sp marker (22 px visible, top row 257) - centre ~2 px above red; indistinguishable from sp"
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,97.4,sigma_ion_S_cm,0.00219,bottom partly under red
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,146.2,sigma_ion_S_cm,0.0023,bottom partly under red
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,194.9,sigma_ion_S_cm,0.00233,bottom partly under red
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,243.7,sigma_ion_S_cm,0.00232,bottom partly under red
+figS2,lp-Li6PS5Cl (blue),pressure_MPa,292.4,sigma_ion_S_cm,0.00232,last point = 292 MPa (not 300)
+figS2,sp-Li6PS5Cl (red),pressure_MPa,0.0,sigma_ion_S_cm,7.3e-06,P=0 marker half clipped by y-axis
+figS2,sp-Li6PS5Cl (red),pressure_MPa,7.2,sigma_ion_S_cm,0.000755,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,11.1,sigma_ion_S_cm,0.000901,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,24.2,sigma_ion_S_cm,0.00135,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,48.5,sigma_ion_S_cm,0.00173,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,97.4,sigma_ion_S_cm,0.00188,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,146.2,sigma_ion_S_cm,0.0019,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,194.9,sigma_ion_S_cm,0.00197,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,243.8,sigma_ion_S_cm,0.00195,
+figS2,sp-Li6PS5Cl (red),pressure_MPa,292.3,sigma_ion_S_cm,0.00197,
+figS2,film (black),pressure_MPa,0.0,sigma_ion_S_cm,2.4e-05,P=0 marker half clipped by y-axis
+figS2,film (black),pressure_MPa,7.2,sigma_ion_S_cm,0.000294,
+figS2,film (black),pressure_MPa,11.1,sigma_ion_S_cm,0.000345,
+figS2,film (black),pressure_MPa,24.2,sigma_ion_S_cm,0.000607,
+figS2,film (black),pressure_MPa,48.7,sigma_ion_S_cm,0.000758,
+figS2,film (black),pressure_MPa,97.4,sigma_ion_S_cm,0.00096,
+figS2,film (black),pressure_MPa,146.2,sigma_ion_S_cm,0.001,
+figS2,film (black),pressure_MPa,194.9,sigma_ion_S_cm,0.00102,
+figS2,film (black),pressure_MPa,243.8,sigma_ion_S_cm,0.00106,
+figS2,film (black),pressure_MPa,292.3,sigma_ion_S_cm,0.00111,
+figS1,step C/100 positive half (start),current_density_mA_cm2,0.01,E_V,0.008,Fig. S1 native = PDF p.1 400 dpi (crop pt 68-528 x 224-347); y: 0.2 V @ y97 · 0.1 @203 · 0 @308 · -0.1 @414 · -0.2 @520.5 px (1058.75 px/V); x: 0 @ x274 · 16 @2302 px (126.75 px/unit; x-axis has NO title or unit in the SI); blue = E vs counter (Li/Li+) [V]; values = median of blue pixels per column; +-2 px = +-0.002 V; I from red step (right axis) = nominal C-rate x 1 mA/cm2 (caption: 1C = 1 mA/cm2) · 
+figS1,step C/100 positive half (end),current_density_mA_cm2,0.01,E_V,0.009,
+figS1,step C/100 negative half (end),current_density_mA_cm2,-0.01,E_V,-0.009,
+figS1,step C/50 positive half (start),current_density_mA_cm2,0.02,E_V,0.017,
+figS1,step C/50 positive half (end),current_density_mA_cm2,0.02,E_V,0.018,
+figS1,step C/50 negative half (end),current_density_mA_cm2,-0.02,E_V,-0.017,
+figS1,step C/20 positive half (start),current_density_mA_cm2,0.05,E_V,0.041,negative half starts with spike to -0.043 V then relaxes to -0.024
+figS1,step C/20 positive half (end),current_density_mA_cm2,0.05,E_V,0.045,
+figS1,step C/20 negative half (end),current_density_mA_cm2,-0.05,E_V,-0.024,
+figS1,step C/10 positive half (start),current_density_mA_cm2,0.1,E_V,0.038,positive half rises 0.038 -> 0.092 V; negative half spike -0.077 V then -0.032
+figS1,step C/10 positive half (end),current_density_mA_cm2,0.1,E_V,0.092,
+figS1,step C/10 negative half (end),current_density_mA_cm2,-0.1,E_V,-0.032,
+figS1,step C/5 positive half (start),current_density_mA_cm2,0.2,E_V,0.049,"positive half rises 0.049 -> max 0.205 V then drops abruptly at x=8.77 to ~0.007 V before the half ends (short-circuit-like drop: reading, no author statement)"
+figS1,step C/5 positive half (end),current_density_mA_cm2,0.2,E_V,0.205,
+figS1,step C/5 negative half (end),current_density_mA_cm2,-0.2,E_V,-0.004,
+figS1,step C/2 positive half (start),current_density_mA_cm2,0.5,E_V,0.01,positive half noisy 0.009-0.032 V
+figS1,step C/2 positive half (end),current_density_mA_cm2,0.5,E_V,0.016,
+figS1,step C/2 negative half (end),current_density_mA_cm2,-0.5,E_V,-0.011,
+figS1,step 1C positive half (start),current_density_mA_cm2,1.0,E_V,0.029,"positive half noisy, max 0.063 V"
+figS1,step 1C positive half (end),current_density_mA_cm2,1.0,E_V,0.025,
+figS1,step 1C negative half (end),current_density_mA_cm2,-1.0,E_V,-0.012,
+figS1,step 2C positive half (start),current_density_mA_cm2,2.0,E_V,0.023,
+figS1,step 2C positive half (end),current_density_mA_cm2,2.0,E_V,0.02,
+figS1,step 2C negative half (end),current_density_mA_cm2,-2.0,E_V,-0.018,
+figS4a,p-NMC811 (blue) filled,cycle,1,specific_capacity_mAh_g,227,"Fig. S4 left native = embedded raster xref 52+53 (2160x868 px, stacked); left panel y: 240 @ y100 · 50 @ y720 px (frame) -> 3.06 px per mAh/g (tick 60 @688 check 59.8); x: cycle 0 @ x165 · 100 @1058 px; filled vs open markers per series (caption gives no meaning; read as charge = filled / discharge = open: guess); +-3 px = +-1 mAh/g; cycles 2-5 lines overlap -> +-3 mAh/g · rate label 0.2 C for cycles ~1-4, 0.5 C after"
+figS4a,p-NMC811 (blue) open,cycle,1,specific_capacity_mAh_g,192,
+figS4a,p-NMC811 (blue),cycle,3,specific_capacity_mAh_g,196,
+figS4a,p-NMC811 (blue),cycle,6,specific_capacity_mAh_g,184,
+figS4a,p-NMC811 (blue),cycle,20,specific_capacity_mAh_g,184,
+figS4a,p-NMC811 (blue),cycle,50,specific_capacity_mAh_g,180,
+figS4a,p-NMC811 (blue),cycle,70,specific_capacity_mAh_g,177,
+figS4a,p-NMC811 (blue) last point,cycle,91,specific_capacity_mAh_g,176,
+figS4a,s-NMC811 (red) filled,cycle,1,specific_capacity_mAh_g,197.5,
+figS4a,s-NMC811 (red) open,cycle,1,specific_capacity_mAh_g,173.5,
+figS4a,s-NMC811 (red),cycle,3,specific_capacity_mAh_g,156,
+figS4a,s-NMC811 (red),cycle,6,specific_capacity_mAh_g,142,
+figS4a,s-NMC811 (red),cycle,10,specific_capacity_mAh_g,140,
+figS4a,s-NMC811 (red),cycle,20,specific_capacity_mAh_g,136,
+figS4a,s-NMC811 (red),cycle,50,specific_capacity_mAh_g,128,
+figS4a,s-NMC811 (red),cycle,70,specific_capacity_mAh_g,122,
+figS4a,s-NMC811 (red),cycle,90,specific_capacity_mAh_g,119,
+figS4a,s-NMC811 (red) last point,cycle,100,specific_capacity_mAh_g,117,
+figS4b,s-NMC811 (black) semicircle apex,Zre_Ohm,69.6,minus_Zim_Ohm,49.9,"Fig. S4 right (EIS, liquid cell, timing not stated) x: 0 @ x165 · 200 @760 px (2.975 px/Ohm); y: 0 @657 · 200 @60 px (2.985 px/Ohm); colours SWAPPED vs left panel: s-NMC811 = black, p-NMC811 = red; +-2 px = +-0.7 Ohm"
+figS4b,s-NMC811 (black) local minimum,Zre_Ohm,132.8,minus_Zim_Ohm,26.5,
+figS4b,p-NMC811 (red) semicircle apex,Zre_Ohm,43.7,minus_Zim_Ohm,31.5,
+figS4b,p-NMC811 (red) local minimum,Zre_Ohm,79.7,minus_Zim_Ohm,18.1,
+figS4b,both high-frequency start,Zre_Ohm,2.0,minus_Zim_Ohm,2.0,
+figS5,VGCF (blue) first point (Zim~0),Zre_Ohm,44.5,Zim_Ohm,0.3,"Fig. S5 native = embedded raster xref 54+55 (1250x1019 px); x: 0 @ x141 · 120 @1219 px (8.98 px/Ohm); y: 0 @ y883 · 20 @738 px (7.25 px/Ohm); EIS before cycling, solid-state cells (formulations Table S1 rows 2 vs 3 - inferred); +-1 px = +-0.15 Ohm"
+figS5,VGCF (blue) arc plateau,Zre_Ohm,56.0,Zim_Ohm,5.0,
+figS5,C65 (red) first point (Zim~0),Zre_Ohm,53.6,Zim_Ohm,0.0,
+figS5,C65 (red) arc plateau,Zre_Ohm,60.0,Zim_Ohm,3.2,
+figS5,VGCF (blue) last point,Zre_Ohm,114.2,Zim_Ohm,102.6,
+figS5,C65 (red) last plotted point,Zre_Ohm,112.0,Zim_Ohm,86.2,
+figS8,lp (red) peak 2theta,two_theta_deg,15.5,counts_au,12800,"Fig. S8 native = embedded raster xref 69+70 (1892x1108 px); x: 20 deg @ x480 · 30 @745 · 70 @1800 px (26.4 px/deg); y: 0 @ y962 · 10000 @654 · 20000 @345 px (30.85 px per 1000 counts); peak top position +-0.2 deg, height +-300 counts; heights include background (not net); checked by colour-pixel top within +-0.23 deg window"
+figS8,lp (red) peak 2theta,two_theta_deg,18.0,counts_au,12500,
+figS8,lp (red) peak 2theta,two_theta_deg,25.5,counts_au,24000,
+figS8,lp (red) peak 2theta,two_theta_deg,30.0,counts_au,30700,
+figS8,lp (red) peak 2theta,two_theta_deg,31.4,counts_au,23300,
+figS8,lp (red) peak 2theta,two_theta_deg,39.8,counts_au,8300,
+figS8,lp (red) peak 2theta,two_theta_deg,45.0,counts_au,17700,
+figS8,lp (red) peak 2theta,two_theta_deg,47.9,counts_au,16000,
+figS8,lp (red) peak 2theta,two_theta_deg,52.5,counts_au,20900,
+figS8,lp (red) peak 2theta,two_theta_deg,59.3,counts_au,10000,
+figS8,lp (red) peak 2theta,two_theta_deg,62.5,counts_au,10400,
+figS8,lp (red) peak 2theta,two_theta_deg,71.6,counts_au,9100,
+figS8,lp (red) background near 28.5 deg,two_theta_deg,28.5,counts_au,7400,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,30.0,counts_au,8800,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,31.4,counts_au,6700,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,45.0,counts_au,4300,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,52.4,counts_au,4300,
+figS8,ball milled (blue) background near 28.5 deg,two_theta_deg,28.5,counts_au,4400,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,15.5,counts_au,7300,
+figS8,ball milled (blue) peak 2theta,two_theta_deg,25.5,counts_au,8850,

@@ -4,7 +4,8 @@
  "generated": "2026-10-30",
  "method": "pdftoppm -r 200 page render + PIL crop to embedded-image bbox (+2 pt pad, white-trim); captions = PDF text inside caption rect",
  "sources": [
-  "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+  "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+  "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf"
  ],
  "figures": [
   {
@@ -23,7 +24,8 @@
    "w": 798,
    "h": 433,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f2",
@@ -41,7 +43,8 @@
    "w": 1246,
    "h": 519,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f3",
@@ -59,7 +62,8 @@
    "w": 1248,
    "h": 538,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f4",
@@ -77,7 +81,8 @@
    "w": 1378,
    "h": 596,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f5",
@@ -95,7 +100,8 @@
    "w": 792,
    "h": 477,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f6",
@@ -113,7 +119,8 @@
    "w": 1414,
    "h": 611,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f7",
@@ -131,7 +138,8 @@
    "w": 865,
    "h": 506,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
   },
   {
    "key": "f8",
@@ -149,7 +157,213 @@
    "w": 1336,
    "h": 624,
    "dpi": 200,
-   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf"
+   "src": "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
+   "viewed_how": "2026-10-30 litdb-curator (main text crops, unchanged on 2026-11-30)"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. critical current density of Li6PS5Cl electrolyte membrane. A current density of 1C corre- sponds to 1 mA/cm². The measurement was conducted by sandwiching a 300 µm thick electrolyte membrane in-between two Li electrodes of 16 mm diameter and applying 10 MPa of pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    64,
+    221,
+    532,
+    349
+   ],
+   "w": 1951,
+   "h": 535,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "manual_crop": "auto crop took the affiliation line above the figure (address text) - re-cut to the plot only",
+   "caption_page": 1,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. ionic conductivity vs. pressure plots for powder pellets using lp-, sp-Li6PS5Cl, and the prepared electrolyte films.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    389,
+    446,
+    625
+   ],
+   "w": 1193,
+   "h": 985,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "manual_crop": "auto crop had ~120 pt of blank on the right - re-cut to the plot",
+   "caption_page": 1,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. SEM micrographs of p-NMC811 (left) and s-NMC811 (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.6,
+    64.6,
+    530.6,
+    276.0
+   ],
+   "w": 1942,
+   "h": 881,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "blank": 0.111,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 2,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. cycling performance of s-NMC811 and p-NMC811 in 1 M LiPF6 in EC/DEC 1:1 vol./vol.).",
+   "rotated_deg": 0,
+   "bbox": [
+    32.4,
+    293.8,
+    567.6,
+    514.1
+   ],
+   "w": 2230,
+   "h": 918,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "blank": 0.921,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 2,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. EIS data before cycling of electrodes, with C65 and VGCF as conductive additives.",
+   "rotated_deg": 0,
+   "bbox": [
+    160,
+    533,
+    472,
+    786
+   ],
+   "w": 1301,
+   "h": 1055,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "manual_crop": "figure sits at the bottom of p.2 while its caption opens p.3; auto crop took the Fig. S6 SEM below the caption - re-cut from p.2",
+   "caption_page": 3,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 3,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. SEM micrographs of sp-Li6PS5Cl (left) and lp-Li6PS5Cl (right).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.6,
+    118,
+    530.6,
+    338.9
+   ],
+   "w": 1942,
+   "h": 922,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "manual_crop": "auto crop had a blank band on top - re-cut",
+   "caption_page": 3,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 3,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. SEM micrographs of lp-Li6PS5Cl and lp-Li6PS5Cl (ball milled).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.6,
+    356.2,
+    530.6,
+    568.1
+   ],
+   "w": 1942,
+   "h": 883,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "blank": 0.1,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 4,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. XRD pattern of lp-Li6PS5Cl and lp-Li6PS5Cl (ball milled).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.6,
+    64.6,
+    530.6,
+    342.5
+   ],
+   "w": 1942,
+   "h": 1158,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "blank": 0.944,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table S1. list of all composite cathode formulations used in this work. AM SE CA BM AM:CA:SE:BM AM:CA:SE:BM",
+   "rotated_deg": 0,
+   "bbox": [
+    32,
+    363,
+    566,
+    592
+   ],
+   "w": 2226,
+   "h": 955,
+   "dpi": 300,
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "manual_crop": "auto crop clipped the right column (AM:SE [vol./vol.]) header - widened",
+   "caption_page": 4,
+   "viewed_how": "2026-11-30 litdb-curator: Read each crop file (all opened)"
   }
- ]
+ ],
+ "si_added": "2026-11-30 (SI 4 pp: Fig. S1-S8 + Table S1 via tools/litdb/extract_figures.py without --clean, then 5 manual re-cuts; main-text crops f1-f8 untouched)",
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "digitized": "digitized.csv (2026-11-30 · Fig. S1 · S2 · S4 · S5 · S8 readings · method in note column)"
 }
