@@ -60,7 +60,6 @@
 
 ## n — 원문을 더 볼 논문 에이전트 후보
 
-- [n] Shi, T., Zhang, Y.-Q., Tu, Q., Wang, Y., Scott, M.C., and Ceder, G. (2020). Characterization of mechanical degradation in an all-solid-state battery cathode. J. Mater. Chem. A 8, 17399–17404. https://doi.org/10.1039/D0TA06985J. | m: 양극의 입자 파괴·계면 손실을 어떤 관측량으로 분리하는지 확인. 카드 §3-4·12, ref. 21. | 정본 카드 아직 없음 — 후보 표 N-101 로 작업 중 (작업 트리에 `shi2020_assb_cathode_contact_loss_fib_sem_tomography` · 커밋 전) → 커밋되면 🔗 연결 · n 에서 뺌 [메인 세션 대조 2026-11-30]
 - [n] Naik, K.G., Jangid, M.K., Vishnugopi, B.S., Dasgupta, N.P., and Mukherjee, P.P. (2025). Interrogating the Role of Stack Pressure in Transport-Reaction Interaction in the Solid-State Battery Cathode. Adv. Energy Mater. 15, 2403360. https://doi.org/10.1002/aenm.202403360. | m·j: 입도·스택압·수송 반응을 분리할 대조 조건 확인. 카드 §3-5·12, ref. 50. | 정본 카드 없음 (papers/ 목록 · DOI · 제목 grep — 인용 카드만 있음) [메인 세션 대조 2026-11-30]
 
 ## 카드 문제
@@ -70,5 +69,5 @@
 - **원문 내부 불일치 — 기하·표기:** p.6의 75/25% 서술과 달리 Fig. S5–S10의 균일 조건은 78/22%. D50 인쇄값으로 구한 5.0/1.4=3.57, 5.0/4.9=1.02와 저자 λ=3.54/1.01은 반올림 수준 차이 [카드 산술]; 원 입도를 역추정하지 않는다. Fig. S1 마지막 고니켈 기호 약 −6.5%와 본문의 4.3 V 수축 6.9%는 동일 종단 조건인지 불명확하다.
 - **원문 내부 불일치 — 시간:** Fig. 2C의 비율을 단순 \((t_{\rm end}-t_{\rm on})/t_{\rm end}\)로 해석하면 100% 피복의 종료가 [카드 산술] 6,063/0.78≈7,773 s, 1,491/0.79≈1,887 s가 된다. Fig. 2D의 CV 끝 앞 표시 8,180/1,950 s보다 이르다. 실제 CV 종료시간·분모를 확정할 수 없어 인쇄된 개시·막대값을 따로 유지했다.
 - **원문 내부 불일치 — 방법:** S1 Note 2의 위치 갱신식은 제공 글 층에서 \(r+r\Delta t\)로 차원이 맞지 않는다. Note 1은 SOL 설명에 SOC 식 표기, 초기농도 표 참조가 있지만 받은 SI에는 해당 표가 없다. p.12의 배합 문장은 LPSCl과 SE를 중복 기재한다. S2 보고 양식과 달리 실제 저압 셀에는 Li foil을 썼다. Fig. S19d는 50번째까지이므로 저피복 1C의 100번째 성능은 본문·Fig. 5B를 근거로 한다.
-- **n 후보 정리 [메인 세션 대조 2026-11-30]:** 정본에 카드 있음 → 🔗 연결 · n 에서 뺌 — Lee 2024 *Nat. Commun.* 15, 4763 (ref. 31 · `lee2024_shear_force_dry_process_cathode_coverage`) · Shi 2020 *Adv. Energy Mater.* 10, 1902881 (ref. 45 · `shi2019_high_am_loading_particle_size_assb` — 슬러그 연도 2019 = 온라인 판) · Koerver 2018 *Energy Environ. Sci.* 11, 2142 (ref. 29 · `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`).
+- **n 후보 정리 [메인 세션 대조 2026-11-30]:** 정본에 카드 있음 → 🔗 연결 · n 에서 뺌 — Lee 2024 *Nat. Commun.* 15, 4763 (ref. 31 · `lee2024_shear_force_dry_process_cathode_coverage`) · Shi 2020 *Adv. Energy Mater.* 10, 1902881 (ref. 45 · `shi2019_high_am_loading_particle_size_assb` — 슬러그 연도 2019 = 온라인 판) · Koerver 2018 *Energy Environ. Sci.* 11, 2142 (ref. 29 · `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`) · Shi 2020 *J. Mater. Chem. A* 8, 17399 (ref. 21 · `shi2020_assb_cathode_contact_loss_fib_sem_tomography` — N-101 카드 · 정독 170).
 - **카드 판독 정정 [메인 세션 대조 2026-11-30]:** 카드 §3-4 Fig. 4F (저피복 후기) 히스토그램 판독 40–50 % 약 56 → **약 59**, 80–90 % 약 26 → **약 23** (크롭 화소 판독 · 열 막대 합 ≈359 = 인쇄 Count 360). 카드 본문 같은 줄을 고쳤다.

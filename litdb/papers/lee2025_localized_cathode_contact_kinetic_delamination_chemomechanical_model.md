@@ -337,6 +337,7 @@ Fig. 5A·B·D·E·G의 비교는 **각 조건 두 번째 사이클의 방전용�
 - [`bucci2018_mechanical_instability_interface_delamination`](bucci2018_mechanical_instability_interface_delamination.md) — 같은 박리 축: 전극–전해질 계면 박리의 역학 모델 (이 논문 참고문헌 밖) [메인 세션 연결 2026-11-30]
 - [`lee2024_multiphysics_dem_fem_initial_pressure_assb`](lee2024_multiphysics_dem_fem_initial_pressure_assb.md) — 같은 방법 축: DEM 기하 + FEM 전기화학–역학 결합 ASSB (다른 그룹 · 초기 압력 변수) [메인 세션 연결 2026-11-30]
 - [`cho2026_pore_network_homogeneity_powder_compacted_se_separator`](cho2026_pore_network_homogeneity_powder_compacted_se_separator.md) — 이 논문을 전기화학–역학 모형 · 표 S2 값의 출처로 인용 (cho2026 카드 L77 · L390) [메인 세션 연결 2026-11-30]
+- [`shi2020_assb_cathode_contact_loss_fib_sem_tomography`](shi2020_assb_cathode_contact_loss_fib_sem_tomography.md) — 이 논문 ref 21: 계면을 안정화해도 양극이 심한 기계적 열화를 겪는다는 서론 근거(refs 21–24 · p.3) — 순환 뒤 공극 9.50 vol% · NMC–void 면 10.4%의 원 실측 [메인 세션 연결 2026-11-30]
 - 같은 제1저자·같은 해 다른 카드, 중복 여부: **정본 확인 못 함 (API)**. [F] 메인 세션에는 DOI 검색 0건·논문번호는 두 인용 카드라는 기록만 있다.
 
 <!-- 끝 보고
