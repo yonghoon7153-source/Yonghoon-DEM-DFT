@@ -8,9 +8,10 @@
 #   DRY=1 bash run_space_codex.sh 5b        # 지시문만 만들어 보여 준다 (모델 호출 없음 · 돈 안 듦)
 #   bash run_space_codex.sh 5b              # 한 편
 #   MAX=4 bash run_space_codex.sh           # 기본 목록 (뒤에서부터) 에서 최대 4 편
+#   MAX=2 bash run_space_codex.sh archive   # 기획 ZIP 묶음 (a1–a6) — PDF 는 QA 폴더 (기본 litdb/inbox/space_archive) 에
 #   bash run_space_codex.sh --selftest      # 가짜 폴더 · 가짜 기록으로 양성 + 음성 시험
 # 환경 변수
-#   MODEL (기본 gpt-6.2-astra) · EFFORT (기본 xhigh) · Q (자료 폴더) · MAX (편수 상한)
+#   MODEL (기본 gpt-6.2-astra) · EFFORT (기본 xhigh) · Q (바탕화면 자료 폴더) · QA (기획 ZIP 의 PDF 폴더) · MAX (편수 상한)
 #   달러 브레이크 (가격을 알 때만): PRICE_IN · PRICE_CACHED · PRICE_OUT (달러 / 100만 토큰) · CAP_USD (기본 120)
 #     → 다음 편 시작 전 '쓴 돈 + 여유 (지금까지 가장 비싼 편 × 1.25 · 최소 3 달러)' 가 CAP_USD 를 넘으면 멈춘다.
 #   TOKCAP — 가격을 모를 때의 토큰 상한 (입력 + 출력 누적). 넘으면 멈춘다.
@@ -36,6 +37,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
 [ -f "$ROOT/litdb/_curation/space_reading_list.json" ] || ROOT="$HOME/litdb-api"
 MODEL="${MODEL:-gpt-6.2-astra}"; EFFORT="${EFFORT:-xhigh}"
 Q="${Q:-/mnt/c/Users/Administrator/Desktop/우주 관련}"
+QA="${QA:-$ROOT/litdb/inbox/space_archive}"
 MAX="${MAX:-99}"; CAP_USD="${CAP_USD:-120}"
 RUNS="$ROOT/_api_runs"; COSTS="$RUNS/codex_costs.tsv"
 LIST_JSON="$ROOT/litdb/_curation/space_reading_list.json"
@@ -49,6 +51,11 @@ declare -A KEY=(
   [7b]=yan2026_lif_libo2_si_anode_no_external_pressure [7c]=kim2025_si_sulfide_ssb_energy_density
   [V04]=nasa_spears_2026 [V05]=nasa_sabers_patents [V07]=ascend_horizon
   [V18]=nasa_jsc20793_revD [V22]=jeio_tc3_me_065 [V28]=ttu_ices_lunar_night )
+# 기획 ZIP 묶음 (2026-11-29 사용자 '권고대로' — V 번호 없는 6 편은 Codex) · 파일 이름은 읽기 목록 files 칸에서 읽는다
+declare -A ARCH=(
+  [a1]=turyshev2026a_space_ai_dc_physics [a2]=nasa_jpl_d101146_energy_storage [a3]=perseverance_ingenuity_battery
+  [a4]=bargatin2025_tether_2512_09044 [a5]=thummala2025_when_compute_2512_17054 [a6]=vanberkel2026_interconnect_bottlenecks )
+ARCH_ORDER="a1 a2 a3 a4 a5 a6"
 # 기본 순서 = Claude 실행기 목록의 뒤에서부터 (경쟁을 줄인다)
 DEFAULT_ORDER="V28 V22 V18 V07 V05 V04 5b 5a 6b 6a 5c 7c 7b 7a 4 2 3 1"
 
@@ -63,7 +70,24 @@ if it is None:
 print("scenario=%s · hyp=%s · claim=%s" % (",".join(it["scenario"]), ",".join(it["hyp"]), ",".join(it["claim"])))
 print(it["title"])
 print(it.get("venue") or "")
+print("|".join(it.get("files") or []))
 PY
+}
+
+collect_archive() {  # key · files('|') → 전역 MAIN · SI (QA 폴더에서 · litdb/inbox/space_archive 로 복사) · 본문 PDF 가 없으면 1
+  local key="$1" f; MAIN=""; SI=""; APDF=()
+  local dst="$ROOT/litdb/inbox/space_archive"
+  [ -n "${NOCOPY:-}" ] || mkdir -p "$dst"
+  IFS='|' read -r -a _fs <<< "$2"
+  for f in "${_fs[@]}"; do
+    [ -n "$f" ] && [ -f "$QA/$f" ] || continue
+    if [ -z "${NOCOPY:-}" ] && [ "$QA" != "$dst" ]; then cp --update=none "$QA/$f" "$dst/" 2>/dev/null || cp -n "$QA/$f" "$dst/"; fi
+    case "$f" in
+      *.pdf|*.PDF) MAIN="$MAIN · litdb/inbox/space_archive/$f"; APDF+=("$QA/$f") ;;
+      *) SI="$SI · litdb/inbox/space_archive/$f" ;;
+    esac
+  done
+  [ -n "$MAIN" ]
 }
 
 marks() {  # PDF 들 → 배포 제한 표지 줄 (표준출력) · 0 = 표지 있음 (보류) · 1 = 없음 · 그 밖 = 검사 못 함
@@ -177,16 +201,21 @@ usd() {  # 입력 캐시 출력 → 달러 (PRICE_* 가 없으면 빈 값)
 }
 
 run_one() {
-  local p="$1" key="${KEY[$1]:-}" m c t v
+  local p="$1" key="${KEY[$1]:-${ARCH[$1]:-}}" m c t v fl
   [ -n "$key" ] || { echo "== $p 모르는 번호 · 건너뜀"; return 2; }
   [ -f "$ROOT/litdb/papers/$key.md" ] && { echo "== $key digest 이미 있음 · 건너뜀"; return 0; }
   [ -f "$RUNS/space_$key.json" ] && { echo "== $key Claude 실행기가 이미 시작 · 건너뜀"; return 0; }
   m=$(meta "$key") || { echo "== $key 읽기 목록에 없음 · 멈춤"; return 3; }
-  c=$(sed -n 1p <<< "$m"); t=$(sed -n 2p <<< "$m"); v=$(sed -n 3p <<< "$m")
-  collect "$p" || { echo "== $key 자료 파일 없음 ($p) · 건너뜀"; return 0; }
-  if [ -z "${NOMARKCHECK:-}" ]; then
-    local pdfs=() f mk mrc
+  c=$(sed -n 1p <<< "$m"); t=$(sed -n 2p <<< "$m"); v=$(sed -n 3p <<< "$m"); fl=$(sed -n 4p <<< "$m")
+  local pdfs=() f mk mrc
+  if [ -n "${ARCH[$p]:-}" ]; then
+    collect_archive "$key" "$fl" || { echo "== $key 기획 ZIP PDF 없음 (QA=$QA · 필요: ${fl//|/ · }) · 건너뜀"; return 0; }
+    pdfs=("${APDF[@]}")
+  else
+    collect "$p" || { echo "== $key 자료 파일 없음 ($p) · 건너뜀"; return 0; }
     for f in "$Q/$p. "*.pdf "$Q/$p. "*.PDF "$Q/$p "*.pdf "$Q/$p "*.PDF; do pdfs+=("$f"); done
+  fi
+  if [ -z "${NOMARKCHECK:-}" ]; then
     if [ "${#pdfs[@]}" -gt 0 ]; then
       mk=$(marks "${pdfs[@]}"); mrc=$?
       if [ "$mrc" -eq 0 ]; then
@@ -236,8 +265,13 @@ selftest() {
   collect 9z; chk "본문 1 · SI 2 (PDF + zip)" '[ "$(grep -o "litdb/inbox/" <<< "$MAIN" | wc -l)" = 1 ] && [ "$(grep -o "litdb/inbox/" <<< "$SI" | wc -l)" = 2 ]'
   collect V99; chk "문서 본문 PDF 2 · 영상은 안 봄 표시" '[ "$(grep -o "\.pdf" <<< "$MAIN" | wc -l)" = 2 ] && grep -q "영상 · 안 봄" <<< "$SI"'
   chk "자료 없는 번호는 1 (음성)" '! collect 7q'
-  chk "주석 값은 읽기 목록에서" '[ "$(meta miyazawa2025_iss_assb_demo | sed -n 1p)" = "scenario=B,C · hyp=H1,H3 · claim=V01,V02" ]'
+  chk "주석 값은 읽기 목록에서 (꼴 · claim 고정값)" 'meta miyazawa2025_iss_assb_demo | sed -n 1p | grep -qE "^scenario=[A-E,]* · hyp=[H0-9,]* · claim=V01,V02$"'
   chk "목록에 없는 key 는 실패 (음성)" '! meta no_such_key_2026 >/dev/null 2>&1'
+  chk "meta 4 줄째 = 기획 파일 이름" '[ "$(meta nasa_jpl_d101146_energy_storage | sed -n 4p)" = "nasa_jpl_d101146_energy_storage.pdf" ]'
+  local oldQA="$QA"; QA="$T/qa"; mkdir -p "$QA"; : > "$QA/nasa_jpl_d101146_energy_storage.pdf"
+  chk "기획 묶음: QA 의 PDF 를 본문으로" 'collect_archive nasa_jpl_d101146_energy_storage "nasa_jpl_d101146_energy_storage.pdf" && grep -q "space_archive/nasa_jpl_d101146_energy_storage.pdf" <<< "$MAIN" && [ "${#APDF[@]}" = 1 ]'
+  chk "기획 묶음: 파일이 없으면 1 (음성)" '! collect_archive perseverance_ingenuity_battery "perseverance_ingenuity_battery.pdf"'
+  QA="$oldQA"
   collect 9z; chk "지시문에 표지 · 금지 · 작성 줄이 다 있다" 'prompt miyazawa2025_iss_assb_demo "scenario=B,C · hyp=H1,H3 · claim=V01,V02" t v | grep -q "<!-- space: scenario=B,C · hyp=H1,H3 · claim=V01,V02 -->" && prompt k c t v | grep -q "git 은 건드리지 않는다" && prompt k c t v | grep -q "작성: Codex CLI" && prompt k c t v | grep -q "(a) 시나리오" && prompt k c t v | grep -q "열지 않았으면" && ! prompt k c t v | grep -q "OpenAI API"'
   printf '%s\n' '{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":40,"output_tokens":7}}' \
                 '{"type":"turn.completed","usage":{"input_tokens":50,"cached_input_tokens":0,"output_tokens":3}}' > "$T/a.jsonl"
@@ -291,12 +325,13 @@ main() {
     export PATH="$HOME/.venvs/litdb/bin:$PATH"
   fi
   local order="${*:-$DEFAULT_ORDER}" n=0 p rc
+  [ "$order" = "archive" ] && order="$ARCH_ORDER"
   for p in $order; do
     [ "$n" -ge "$MAX" ] && break
     if [ -z "${DRY:-}" ] && brake; then break; fi
     run_one "$p"; rc=$?
     [ "$rc" -eq 9 ] || [ "$rc" -eq 3 ] || [ "$rc" -eq 8 ] && break
-    [ -f "$RUNS/codex_${KEY[$p]:-x}.jsonl" ] && [ -z "${DRY:-}" ] && n=$((n+1))
+    [ -f "$RUNS/codex_${KEY[$p]:-${ARCH[$p]:-x}}.jsonl" ] && [ -z "${DRY:-}" ] && n=$((n+1))
   done
   [ -f "$COSTS" ] && { echo "== 기록 ($COSTS):"; cat "$COSTS"; }
 }
