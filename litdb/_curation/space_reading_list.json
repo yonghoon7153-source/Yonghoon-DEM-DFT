@@ -827,12 +827,12 @@
    "key": "iss_liion_startup_cycling",
    "kind": "paper",
    "source": "archive",
-   "title": "ISS Li-ion 배터리 시동 · 사이클 (NASA)",
-   "title_known": false,
-   "venue": "NASA",
+   "title": "International Space Station Lithium-Ion Battery Start-Up and Cycling",
+   "title_known": true,
+   "venue": "NASA Aerospace Battery Workshop (2017-11) · 발표 슬라이드 (Boeing · NASA GRC · Aerojet Rocketdyne)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "bowens2017_iss_liion_startup_cycling",
    "files": [
     "iss_liion_startup_cycling.pdf"
    ],
@@ -845,7 +845,16 @@
     "V03"
    ],
    "why": "ISS Li-ion 배터리 시동 · 사이클 실적 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {
+    "V03": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/bowens2017_iss_liion_startup_cycling.md § 우주 임무 관점 (e)",
+     "basis": "이 덱 몫만 — 30 × 134 Ah 직렬 (p.5 Fig. 5 · Fig. 19) · ORU ~428 lb 실측 (p.6 Fig. 6 · '최대' 표기 없음) · 기존 IEA 사용 (p.3) · 궤도 셀 온도 그래프 ≈17.1–20.6 °C (p.16 Fig. 16 · figure-read)",
+     "caveat": "LCO/Gr · ~77 Wh/kg · 비작동 −40~+60 °C · 2-고장 허용 열폭주 격리 · 60,000 사이클 · ETCS 이름은 이 덱에 없음 (V03 의 그 요소들은 Dalton 2021 덱 몫) · +17~+22 °C 중 22 °C 는 없고 시간축 · 날짜 · 채널 없음 · 이 덱의 사이클 최대는 33,685 (LSE51 1p10s 모듈 · 2017-10-24) · 궤도 ≈4,800 · 용량 기준이 셋 (134 / 144 Ah to 4.1 V / 110–112 Ah at 3.95 V) · 등록부 쪽 표기 p.5 는 30 × 134 Ah 만 덮는다 (무게 p.6 · 온도 p.16 · 사이클 p.15 · 20 · 21)"
+    }
+   },
+   "note": "제목 확정 2026-11-29 (PDF 1 쪽) — 기획 bib 'ISS Li-ion 배터리 시동 · 사이클 (NASA)'. PDF 메타 Title 칸은 다른 문서 값이라 서지로 안 씀 · DOI · NTRS 번호 PDF 에 없음."
   },
   {
    "key": "nasa_jpl_d101146_energy_storage",
