@@ -17,15 +17,16 @@
    "rotated_deg": 0,
    "bbox": [
     33.7,
-    64.7,
+    45.0,
     544.9,
     456.9
    ],
    "w": 2131,
-   "h": 1635,
+   "h": 1717,
    "dpi": 300,
    "src": "wu_cui_2026_natcomm.pdf",
-   "blank": 0.679
+   "blank": 0.686,
+   "recrop": "2026-11-29 litdb-curator: auto crop top (bbox y 64.7) cut off the panel letters a-c (PDF text at y 49.9-62.7) and the top of the panels; top raised to y 45.0 (page header ends at y 33.5), x-range and bottom (y 456.9) kept from the tool, 300 dpi"
   },
   {
    "key": "f2",
@@ -37,15 +38,16 @@
    "rotated_deg": 0,
    "bbox": [
     33.7,
-    66.5,
+    45.0,
     544.9,
     477.4
    ],
    "w": 2131,
-   "h": 1713,
+   "h": 1803,
    "dpi": 300,
    "src": "wu_cui_2026_natcomm.pdf",
-   "blank": 0.582
+   "blank": 0.597,
+   "recrop": "2026-11-29 litdb-curator: auto crop top (bbox y 66.5) cut off the panel letters a/b and the panel titles '0% SOC Composite Positive Electrode' (PDF text at y 49.9-64.5) plus the top of the DSC/XRD panels; top raised to y 45.0 (page header ends at y 33.5), x-range and bottom (y 477.4) kept from the tool, 300 dpi"
   },
   {
    "key": "f3",
@@ -57,15 +59,16 @@
    "rotated_deg": 0,
    "bbox": [
     33.7,
-    69.7,
+    45.0,
     545.1,
     631.6
    ],
    "w": 2132,
-   "h": 2342,
+   "h": 2445,
    "dpi": 300,
    "src": "wu_cui_2026_natcomm.pdf",
-   "blank": 0.5
+   "blank": 0.508,
+   "recrop": "2026-11-29 litdb-curator: auto crop top (bbox y 69.7) cut off the panel letters a/b and the panel titles '100% SOC Composite Positive Electrode at 250/400 C' (PDF text at y 50.0-67.7); top raised to y 45.0 (page header ends at y 33.5), x-range and bottom (y 631.6) kept from the tool, 300 dpi"
   },
   {
    "key": "f4",
@@ -77,15 +80,16 @@
    "rotated_deg": 0,
    "bbox": [
     33.7,
-    66.7,
+    45.0,
     544.9,
     532.0
    ],
    "w": 2131,
-   "h": 1940,
+   "h": 2030,
    "dpi": 300,
    "src": "wu_cui_2026_natcomm.pdf",
-   "blank": 0.316
+   "blank": 0.319,
+   "recrop": "2026-11-29 litdb-curator: auto crop top (bbox y 66.7) cut off the panel letter a (PDF text at y 50.0-64.7) and the top of the route map; top raised to y 45.0 (page header ends at y 33.5), x-range and bottom (y 532.0) kept from the tool, 300 dpi"
   },
   {
    "key": "f5",

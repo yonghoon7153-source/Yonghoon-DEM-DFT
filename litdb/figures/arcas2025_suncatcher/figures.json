@@ -1,0 +1,114 @@
+{
+ "slug": "arcas2025_suncatcher",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "arxiv_2511.19468_suncatcher.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2 | Evolution of a free-fall (i.e. “no thrust”) constellation subject to Earth’s gravitational attraction plus J2-term (due to Earth’s oblateness) over the course of one orbit, shown at time intervals of 1/12 of a full orbit in a non-rotating coordinate system. Positions are relative to the central reference satellite S0 (red). Horizontal axis is aligned with the negative in-track direction of S0 at t=0, vertical direction correspondingly is “towards zenith at t=0.” Short arrows indicate the “towards center of Earth” direction. Magenta: nearest neighbors (8-neighborhood) of the central satellite S0. Dark blue: the “maximally-distant in in-flight direction at 𝑡= 0” satellite S1. Dark blue dashed: S1’s cluster-center-relative positions over the course of one orbit. All distances in meters.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.4,
+    79.0,
+    538.9,
+    327.3
+   ],
+   "w": 2012,
+   "h": 1035,
+   "dpi": 300,
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3 | Evolution of the distance between cen- tral \"reference\" satellite S0 and its (direct and diagonal) nearest neighbors over the course of one orbit under the combined effect of Newtonian Gravity and Earth’s J2-term.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.0,
+    513.5,
+    297.9,
+    651.3
+   ],
+   "w": 1009,
+   "h": 575,
+   "dpi": 300,
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "blank": 0.94
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4 | SpaceX payload mass launched by low- est achieved price, inflation-adjusted, since the first successful Falcon 1 launch, for progressive rocket categories. Note major price discontinu- ities at the introduction of Falcon 9 and Falcon Heavy [34–36].",
+   "rotated_deg": 0,
+   "bbox": [
+    299.1,
+    479.5,
+    540.6,
+    632.4
+   ],
+   "w": 1007,
+   "h": 638,
+   "dpi": 300,
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "blank": 0.951
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 11,
+   "file": "tab_1.png",
+   "caption": "Table 1 | Launched power prices for a range of LEO satellites",
+   "rotated_deg": 0,
+   "bbox": [
+    57.0,
+    80.5,
+    525.0,
+    211.6
+   ],
+   "w": 1951,
+   "h": 547,
+   "dpi": 300,
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "blank": 0.916
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p3 그래픽 없음(img0/draw3)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p3",
+    "p8",
+    "p9"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "arxiv_2511.19468_suncatcher.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
