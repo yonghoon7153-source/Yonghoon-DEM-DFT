@@ -1,0 +1,20 @@
+{
+ "slug": "thiel1981_comment_ordered_random_mixture_nomenclature",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+ ],
+ "figures": [],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 1981 Powder Technol 2 쪽 편지 스캔본 (글자 층 = OCR) · 그림 · 표 없음 → 크롭 0 · 카드는 PDF 쪽 그림으로 읽는다 · 짝 논문 = egermann1980_suggestions_nomenclature_powder_mixtures (114-2 번 파일 · 카드 따로)"
+}
