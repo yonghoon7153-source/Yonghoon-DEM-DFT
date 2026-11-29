@@ -32,7 +32,9 @@
     568.2,
     248.2
    ],
-   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 165.6-248.2) kept only the bottom row (cargo vehicle / crew vehicle / ground segment) - the compute-node row, reserve/depot/gateway row and the 'Fault-isolated compute layer' label (y 54.4) were lost; clip top moved to y 48.0 (vector union 107,67,509,242 + top label), other edges unchanged, caption starts at y 255.7"
+   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 165.6-248.2) kept only the bottom row (cargo vehicle / crew vehicle / ground segment) - the compute-node row, reserve/depot/gateway row and the 'Fault-isolated compute layer' label (y 54.4) were lost; clip top moved to y 48.0 (vector union 107,67,509,242 + top label), other edges unchanged, caption starts at y 255.7",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (after recrop) - box-and-arrow architecture diagram, no battery/power/radiator block drawn (power and thermal live inside each node per caption)"
   },
   {
    "key": "f2",
@@ -52,7 +54,9 @@
    "h": 871,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.963
+   "blank": 0.963,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop, complete) - log-log, three slope-1 lines; filled markers only on the p_exc = 1e-4 line at P_MW = 1/10/100/1000 (0.04/0.4/4/40); checked against Eq. (51) N_exc = 400 P_MW p_exc"
   },
   {
    "key": "f3",
@@ -79,7 +83,9 @@
     569.9,
     232.0
    ],
-   "recrop": "2026-11-29 litdb-curator: tool crop started at y 64.9 and cut the top y tick '550' (y 53.9) and the top frame (y 58.0); clip top moved to y 49.0, other edges unchanged"
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 64.9 and cut the top y tick '550' (y 53.9) and the top frame (y 58.0); clip top moved to y 49.0, other edges unchanged",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (after recrop) - integer-stock markers figure-read ~525/365/320/306 kg/MW vs text 525/365/320 and asymptote 300; continuous curve at P_MW = 1 figure-read ~500 (our arithmetic 300 + 25*2.33*sqrt(12) = 501.8)"
   },
   {
    "key": "f4",
@@ -106,7 +112,9 @@
     568.4,
     208.7
    ],
-   "recrop": "2026-11-29 litdb-curator: tool crop started at y 66.8 and cut the top y tick '10^4' (y 54.3) and the top frame (y 59.0); clip top moved to y 49.0, other edges unchanged"
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 66.8 and cut the top y tick '10^4' (y 54.3) and the top frame (y 59.0); clip top moved to y 49.0, other edges unchanged",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (after recrop) - two log-log panels, shaded bands 5.3-9.0 t/(MW yr) and 0.16-0.20 robot equivalents at P_MW = 1; legend shows only the solid line style"
   },
   {
    "key": "f5",
@@ -133,7 +141,9 @@
     568.4,
     239.2
    ],
-   "recrop": "2026-11-29 litdb-curator: tool crop started at y 112.4 and kept only the lower half (lost the y ticks 2,000-2,500, the legend box y 76-110 and the top of the y-axis label from y 55.2); clip top moved to y 50.0, other edges unchanged"
+   "recrop": "2026-11-29 litdb-curator: tool crop started at y 112.4 and kept only the lower half (lost the y ticks 2,000-2,500, the legend box y 76-110 and the top of the y-axis label from y 55.2); clip top moved to y 50.0, other edges unchanged",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (after recrop) - three decreasing curves C_H,0 = 0.5/0.8/1.5 B$/yr; figure-read at dA = 0.2 pp ~715/1140/2140 MW, at 1.0 pp ~335/535/1000 MW, at 2.2 pp ~185/295/555 MW"
   },
   {
    "key": "f6",
@@ -153,7 +163,9 @@
    "h": 430,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "manual_crop": "2026-11-29 litdb-curator: tool reported f6 as an end-number gap ('p42 그래픽 없음(img0/draw0)') - Fig. 6 is a box-and-arrow diagram drawn with thin vector rectangles (105-511 x 484.7-573.4) and text spans; clip = between the body paragraph ending at y 473.0 and the caption at y 586.9, full text width"
+   "manual_crop": "2026-11-29 litdb-curator: tool reported f6 as an end-number gap ('p42 그래픽 없음(img0/draw0)') - Fig. 6 is a box-and-arrow diagram drawn with thin vector rectangles (105-511 x 484.7-573.4) and text spans; clip = between the body paragraph ending at y 473.0 and the caption at y 586.9, full text width",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (manual crop) - six-box capability sequence; ground box says 10^3-10^4 service cycles while Sec. XV.C item 1 asks for at least 10^4"
   },
   {
    "key": "t1",
@@ -173,7 +185,9 @@
    "h": 617,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.907
+   "blank": 0.907,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t2",
@@ -193,7 +207,9 @@
    "h": 1592,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.916
+   "blank": 0.916,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t3",
@@ -213,7 +229,9 @@
    "h": 919,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "manual_crop": "2026-11-29 litdb-curator: tool reported t3 as a number gap ('p8 영역 없음') - Table III sits at the top of p.8 (caption y 61.3, rules y 73.4 / 89.0 / 272.0); clip = caption top - 5 to bottom rule + 4.5, same x range as the other table crops"
+   "manual_crop": "2026-11-29 litdb-curator: tool reported t3 as a number gap ('p8 영역 없음') - Table III sits at the top of p.8 (caption y 61.3, rules y 73.4 / 89.0 / 272.0); clip = caption top - 5 to bottom rule + 4.5, same x range as the other table crops",
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t4",
@@ -233,7 +251,9 @@
    "h": 1170,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.905
+   "blank": 0.905,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t5",
@@ -253,7 +273,9 @@
    "h": 891,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.901
+   "blank": 0.901,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t6",
@@ -273,7 +295,9 @@
    "h": 1006,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.932
+   "blank": 0.932,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t7",
@@ -293,7 +317,9 @@
    "h": 1001,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.936
+   "blank": 0.936,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t8",
@@ -313,7 +339,9 @@
    "h": 811,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.918
+   "blank": 0.918,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t9",
@@ -333,7 +361,9 @@
    "h": 788,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.89
+   "blank": 0.89,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t10",
@@ -353,7 +383,9 @@
    "h": 660,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.892
+   "blank": 0.892,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t11",
@@ -373,7 +405,9 @@
    "h": 995,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.914
+   "blank": 0.914,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t12",
@@ -393,7 +427,9 @@
    "h": 897,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.891
+   "blank": 0.891,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t13",
@@ -413,7 +449,9 @@
    "h": 1055,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.894
+   "blank": 0.894,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t14",
@@ -433,7 +471,9 @@
    "h": 1232,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.9
+   "blank": 0.9,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t15",
@@ -453,7 +493,9 @@
    "h": 1351,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.909
+   "blank": 0.909,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t16",
@@ -473,7 +515,9 @@
    "h": 578,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.903
+   "blank": 0.903,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t17",
@@ -493,7 +537,9 @@
    "h": 1660,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.903
+   "blank": 0.903,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t18",
@@ -520,7 +566,9 @@
     567.5,
     726.8
    ],
-   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 24.4-726.8) also took the page header, the tail of the p.43 sentence, the 'B. Performance thresholds' heading and paragraph above the caption, and the 'These thresholds are coupled' paragraph below the table; clip = caption y 205.5 - 5 to bottom rule y 675.7 + 4.8"
+   "recrop": "2026-11-29 litdb-curator: tool crop (bbox y 24.4-726.8) also took the page header, the tail of the p.43 sentence, the 'B. Performance thresholds' heading and paragraph above the caption, and the 'These thresholds are coupled' paragraph below the table; clip = caption y 205.5 - 5 to bottom rule y 675.7 + 4.8",
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t19",
@@ -540,7 +588,9 @@
    "h": 1333,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.904
+   "blank": 0.904,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t20",
@@ -560,7 +610,9 @@
    "h": 535,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.898
+   "blank": 0.898,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   },
   {
    "key": "t21",
@@ -580,7 +632,9 @@
    "h": 1129,
    "dpi": 300,
    "src": "arxiv_2608.27499_turyshev_ops.pdf",
-   "blank": 0.911
+   "blank": 0.911,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as an image - values taken from the PDF text layer (convention: tables from text)"
   }
  ],
  "missing_labels": [
