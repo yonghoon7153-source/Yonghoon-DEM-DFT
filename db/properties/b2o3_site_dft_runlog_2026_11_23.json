@@ -417,5 +417,14 @@
   "⚠_고칠_것 (표시만 · 입력에는 영향 없음)": "relax_inputs 끝 줄이 '<out>/<이름>/scf.in' 이라고 찍는데 실제 폴더는 r<순서>_<이름> — 판독기를 더할 때 문구를 고친다",
   "읽지_않은_것": "단계 2 출력 없음 (아직 안 돌았다) — 판독기는 결과 전 커밋",
   "by": "claude · 2026-11-28"
+ },
+ "gabia_단계2_진행_2026_11_29_1010 (사용자가 붙인 감시 화면)": {
+  "시작": "11-28 23:28:59 '11b 끝 · GPU 빔 → 시작' (11b 끝 23:26:42 의 2 분 뒤)",
+  "기준상": "ref_dft 끝 11-29 00:05:22 — 완료 4 · 건너뜀 0 · 실패 0 · 총 36 분 · bfgs 걸음 / SCF 반복 (감시 셈): Li2S 4 / 40 · Li3PS4_mp-1097036 18 / 192 · mp-2646995 5 / 66 · mp-985583 13 / 146 · 넷 다 'bfgs converged' 1 · 에너지는 안 읽음 (판독기 결과 전 커밋 뒤)",
+  "이완_r1": "r1_BMP_04_OB 00:05:22 시작 · 10:10 에 bfgs 걸음 4 · SCF 반복 358 (감시 셈 · 'total energy =' 줄 수) · 수렴 0 · GPU 36,208 MiB · 100 %",
+  "⚠_비용": "걸음당 SCF 반복이 많아 보인다 — 9 단계 gabia 이완 (plain 0.3) 은 걸음당 ≈ 9–10 회 (rx_FB 58 SCF 562 회) · 여기는 4 걸음에 358 회 (첫 SCF 포함 · local-TF β 0.2) · 이 속도가 이어지면 이완 하나가 며칠이라 개정 4 상한 250 GPU-h 를 넘을 수 있다 → 걸음마다 반복 수 · 누적 시간만 보는 진단 한 줄 (에너지 · 힘 안 읽음) 을 받아 다시 어림 → 넘을 것 같으면 결정 재개 규칙대로 멈추고 묻는다",
+  "진단_한_줄 (에너지 · 힘 안 봄 · 9 단계 rx_FB 출력으로 형식 확인)": "f=/data/work/runs/b2o3_site_dft_2026_11_23/relax_dft/r1_BMP_04_OB/scf.out; awk '/convergence has been achieved in/{c++; printf \"  SCF %2d · 반복 %3d\", c, $6; o=1} /total cpu time spent up to now/{t=$9} /number of bfgs steps/{printf \" · 누적 %.1f h\\n\", t/3600; o=0} END{if (o) print \"\"}' $f; echo \"  지금 SCF $(( $(grep -ac 'convergence has been achieved' $f) + 1 )) 째 · 반복 $(awk '/convergence has been achieved/{n=0} /iteration #/{n++} END{print n}' $f) 까지 · $(date '+%m-%d %H:%M')\"; grep -a -m1 \"Estimated max dynamical RAM\" $f\n",
+  "GPU_시간": "지금까지 ≈ 36 (kgy) + 0.6 (기준상) + 10.1 (r1) ≈ 46.7 GPU-h / 250",
+  "by": "claude · 2026-11-29"
  }
 }

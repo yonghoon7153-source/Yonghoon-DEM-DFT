@@ -891,5 +891,22 @@
   "어림(판정_아님)": "지금 속도면 cfg0040 은 11-25 새벽 무렵 (온도 단계마다 속도가 다를 수 있다)",
   "다음": "감시 그대로 · 큐가 상한 150 h 에서 서면 11b_이어돌리기_규칙_2026_11_23 의 이어 띄우기 블록",
   "by": "claude (본 세션) · 2026-11-24"
+ },
+ "11b_끝_2026_11_29 (사용자가 붙인 감시 v2 화면 11-29 10:10)": {
+  "끝": "큐 끝 2026-11-28 23:26:42 — '끝 · 끝 기록 8 · 실패 0 · 줄 1 코드 0 · 줄 2 코드 0' · 마지막 둘 cfg0019_s1 · s2 DONE 32.49 h · tmux b2o3_s11b 없음",
+  "단위": "cfg0015_E-2254.4 · cfg0019_E-2254.2 · cfg0040_E-2252.2 · modelc_1x2x5_124 (대조) × s1 · s2 — 전부 온도 300 600 800 1000 · md.log 405.0000 / 405 ps · 프레임 4000 / 4000",
+  "상한": "150 h 상한에 안 걸렸다 (11-23 10:01 발사 → 11-28 23:26 · ≈ 133.4 h) — 이어 돌리기 없음",
+  "GPU_뒤": "11b 끝 2 분 뒤 B 자리 DFT 단계 2 (tmux bsite_s2) 가 GPU 를 받음 (23:28:59) — UMA 와 겹친 시간 없음",
+  "읽지_않은_것": "궤적 · msd.json · ensemble_results.json 안 읽음 — 판독은 계약 (11b_판독_계약_결과_전) 대로 아래 블록",
+  "by": "claude · 2026-11-29"
+ },
+ "11b_판독_블록_2026_11_29 (사용자가 붙여넣는다 · CPU · 계산 없음)": {
+  "무엇": "계약 그대로 — 런 32 개 census (카드 문턱 · 프레임 0.1 ps) → 단위 4 집계 (group_n 계약값) → β 기록 (S · Cl 판정 원소 · Li 열 지움) · 판정은 회수한 site_census.json 으로 따로",
+  "스크립트": "tools/doping/read_b2o3_11b.sh (selftest 10/10 · 깨기 9/9 빨간 줄) — 도구 판: framework_site_census.py 90fa821cae4c89a9 · msd_diffusive_check.py a6bbbc4dbc3dcc26 = 계약 때 837cc6e8b 판 그대로 (그 뒤 변경 0 · 과거 마감 재현 불필요)",
+  "블록": "B=claude/evac-2026-11-25; MAIN=/data/work/repo; W=/data/work/wt_s11b_read; O=/data/work/runs/b2o3_bo_2026_11_09/s11b_md; X=/data/work/runs/b2o3_bo_2026_11_09/s11b_read; PY=/data/apps/miniforge3/envs/uma/bin/python\n( set -o pipefail; echo \"== ① 11b 끝 (tmux 없음 · 큐 끝 줄 · 궤적 32)\" && ! tmux has-session -t b2o3_s11b 2>/dev/null && tail -1 $O/queue.log && [ \"$(ls $O/*/s[12]/d0.00_cfg0/T*/traj.xyz | wc -l)\" = 32 ] && echo \"  궤적 32 ✓\" \\\n && echo \"== ② 판독용 worktree $W (bsite_s2 가 쓰는 wt_bsite 는 안 건드린다)\" && if [ -e $W ]; then git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD; else git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --detach $W FETCH_HEAD; fi && git -C $W log --oneline -1 && sha256sum $W/tools/ionic/framework_site_census.py $W/tools/ionic/msd_diffusive_check.py | cut -c1-16,65- \\\n && echo \"== ③ selftest 셋 (census · msd · 판독 스크립트)\" && $PY $W/tools/ionic/framework_site_census.py --selftest 2>&1 | tail -2 && $PY $W/tools/ionic/msd_diffusive_check.py --selftest 2>&1 | tail -1 && bash $W/tools/doping/read_b2o3_11b.sh --selftest | tail -1 \\\n && echo \"== ④ tmux s11b_read (CPU · 계산 없음 · pw.x 옆)\" && { { tmux has-session -t s11b_read 2>/dev/null && echo \"  이미 도는 중 — 건너뜀\"; } || tmux new -d -s s11b_read \"O=$O X=$X W=$W PY=$PY bash $W/tools/doping/read_b2o3_11b.sh 2>&1 | tee -a $X.log\"; } && sleep 20 && tail -4 $X.log \\\n) || echo \"⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계\"\n",
+  "감시": "watch -n 30 'tmux ls 2>/dev/null | grep -E \"s11b_read|bsite_s2\"; tail -n 8 /data/work/runs/b2o3_bo_2026_11_09/s11b_read.log'\n",
+  "자리": "판독용 worktree /data/work/wt_s11b_read (새로) — bsite_s2 가 쓰는 /data/work/wt_bsite 는 건드리지 않는다 (돌고 있는 실행기 스크립트 아래 파일을 바꾸지 않게) · 출력 /data/work/runs/b2o3_bo_2026_11_09/s11b_read/ (+ s11b_read.log) · census 는 런 폴더 안 site_census.json (계약 · 집계 도구가 그 자리에서 읽는다)",
+  "다음": "끝나면 s11b_read.log · agg_*.log · beta_*.log 를 붙여 받아 배치마다 판정 (8 런 사건 합 ≤ 2 단단 · ≥ 12 움직임 · 사이 회색 · 대조 > 2 무효) → 회수 블록 (site_census.json · 로그 · 집계 · β → db/raw)",
+  "by": "claude · 2026-11-29"
  }
 }
