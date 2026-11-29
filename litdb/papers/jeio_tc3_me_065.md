@@ -7,7 +7,7 @@
 # JEIO TECH TC3-ME-065 온도 챔버 공식 사양 — JEIO TECH
 
 > slug `jeio_tc3_me_065` · type `doc · 제조사 영문 제품 사양` · DOI 미기재 · PDF 3개(3쪽 + 2쪽 + 3쪽) · SI 없음 · digested `2026-11-29`
-> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (원문 PDF 는 사용자 WSL 에만 — 표 크롭 2 장 직접 봄)
 > 태그 **[외부]** **[우주]**
 <!-- space: scenario= · hyp= · claim=V22 -->
 

@@ -8,7 +8,7 @@
 # Thermal Switch Development for Small Rover Lunar Night Survival — Van Velson et al. (ICES 2024)
 
 > slug `ttu_ices_lunar_night` · DOI 미확인 · type `exp + 열설계 해석` · ICES-2024-396 · 본문 8쪽 · SI 없음 · digested `2026-11-29`
-> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (원문 PDF 는 사용자 WSL 에만 — 쪽 인용과 크롭으로 대조)
 > 태그 **[외부]** **[우주]**
 <!-- space: scenario=D · hyp=H6 · claim=V28 -->
 

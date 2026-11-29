@@ -8,7 +8,7 @@
 <!-- space: scenario=A · hyp= · claim= -->
 > elements: —
 > methods: —
-> 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: OpenAI API (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (로컬 PDF — 숫자 48 개 · `Fig. 3` · `Fig. 4` 판독 일치)
 
 ## 1. 한 줄 요약
 

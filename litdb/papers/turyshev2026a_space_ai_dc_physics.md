@@ -8,7 +8,7 @@
 # Orbital Data Centers: Spacecraft Constraints and Economic Viability — Slava G. Turyshev (arXiv, 2026)
 
 > slug `turyshev2026a_space_ai_dc_physics` · arXiv `2604.27197v1 [physics.gen-ph]` · DOI 미확인 · type `우주선 시스템 해석 모델` · PDF `litdb/inbox/space_archive/arxiv_2604.27197_turyshev.pdf` · 29쪽
-> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (로컬 PDF `Table X` 숫자 일치)
 > 태그 [외부] [우주]
 <!-- space: scenario=A,B · hyp=H6 · claim= -->
 > elements: —

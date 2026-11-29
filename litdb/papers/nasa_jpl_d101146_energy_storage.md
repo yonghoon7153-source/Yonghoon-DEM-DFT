@@ -11,7 +11,7 @@
 > slug `nasa_jpl_d101146_energy_storage` · type `기술평가 보고서` · PDF [로컬 원문](../inbox/space_archive/nasa_jpl_d101146_energy_storage.pdf) · 65쪽 · DOI 미확인 · digested `2026-11-29`
 > 태그: [외부] [우주]
 <!-- space: scenario=D,E · hyp= · claim= -->
-> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (로컬 PDF 숫자 일부 일치 · Codex 사용 한도 직전 끝 — 끝 보고 없음)
 > elements: Li, C, F, Mn, O, S, Cl, Ni, Co, Al, Si, Fe, P, N, Na
 > methods:
 

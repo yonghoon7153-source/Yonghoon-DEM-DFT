@@ -8,7 +8,7 @@
 # Crewed Space Vehicle Battery Safety Requirements — NASA Johnson Space Center, JSC-20793 Rev D (2017)
 
 > slug `nasa_jsc20793_revD` · type `doc · NASA 기술표준 등록 기록` · DOI 미확인 · [로컬 PDF 2쪽](<../inbox/V18 NASA JSC-20793 Rev D.pdf>) · SI·부속 없음 · digested `2026-11-29`
-> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 전
+> 작성: Codex CLI (모델 gpt-6.2-astra · 추론 xhigh) · 2026-11-29 · 메인 세션 대조 2026-11-29 (원문 PDF 는 사용자 WSL 에만 — 등록 기록 크롭 직접 봄)
 > 태그 **[외부]** **[우주]**
 <!-- space: scenario= · hyp= · claim=V18 -->
 
