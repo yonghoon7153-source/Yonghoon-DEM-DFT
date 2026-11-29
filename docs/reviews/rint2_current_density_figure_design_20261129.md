@@ -1,5 +1,7 @@
 # Rint ② SBE · DBE 전류밀도 그림 (j_e · j_ion) — 원장 읽기 파이프라인 설계 (결과 0 건 · 2026-11-29)
 
+> 개정 1 (11-30) — agy 반박 RINT2-PV3-1129 처분 · 1저자 11-30 결정 (Q1 · Q3 · Q4 권고대로 · Q2 = 예전 원고 컬러바 규약) · 바뀐 곳 = §1 · §2-1 · §2-2 · §2-3 · §3 · §4 · §6 · §7 Q3 (수정 계획 `docs/reviews/rint2_pv3_fix_plan_20261130.md` §7)
+
 > 1저자 11-29 (agy 쪽지 `docs/collab/agy_to_claude/20261129-1056_rint2-r-sbe-dbe-current-density-ion-electron-addendum.md` §1-2) — *SBE · DBE 모두 전자 전류밀도 (j_e) · 이온 전류밀도 (j_ion) 분포 그림 (필요 시 arm2)* · 12-05 주 판정 뒤 확정된 R_j (전자) · 이온 등록 (`docs/reviews/rint2_three_bed_ion_registration_20261129.md`) 으로 바로 그릴 수 있게.
 > **봉인 R 밖** — 봉인 코드 (`29643188524f`) 무변경 (새 파일만) · σ · R_j 값 없음 · 실행 = 12-05 뒤 · 1저자 GO.  **결과 0 건.**
 
@@ -16,6 +18,7 @@
 
 - `step3_sigma.py` 의 진단 넷 — `field_point_cloud` (|J| 점군) · `per_particle_current` (입자별 전류 · `am-final-sid-v2`) · `phase_current_share` · `joule_hotspot` — 은 **face_alpha 해를 거부**한다 (`_fa_refuse` → `ptfe_face_alpha.refuse_diag`: 면 α 를 원장에서 안 읽고 조화평균을 다시 계산하면 막힌 면의 전류가 과대 · fail-closed).  봉인 R 의 PTFE = face_alpha 다.
 - 러너의 필드 출력 (LEAN 4) 은 face_alpha 와 조합할 수 없다 (`PTFE_STAMP=face_alpha` = LEAN 2 · 3 만 · `scripts/sdcp_gain_vox015_8arm.sh`) · 봉인 R 단위 · 부록 팔 런은 LEAN 2 (`--no-field`) 라 φ 를 저장하지 않았다.
+  - [정정 11-30 · PV3-P303] 강제 위치 셋 — 러너가 부르는 발사 전 검사 `scripts/run_contract.py` `runner_ca_ext` L1273–1278 (`LEAN` 거부) · payload 입구 `scripts/mpm_webapp_payload.py` `main` L1871–1874 (`FACE_ALPHA_REQUIRED_OFF` → `S1_FACE_ALPHA_REFUSED`) · 매니페스트 검사 `scripts/ptfe_face_alpha.py` `ptfe_face_block_problem` L850–854 (`field_requested` · thermal · pore · collector).
 - 전자 해는 **탄소 접합 간선** (접점 셀 사이의 집중 저항 · 복셀 면이 아님) 을 쓰고, 접합 자리의 탄소–탄소 면은 끊는다 — 복셀 면 조화평균 |J| (옛 `_voxel_jmag`) 는 접합 전류를 못 보고 끊긴 면에 가짜 전류를 넣는다.
 - ⇒ agy 쪽지의 "단면 J = −σ∇φ · `per_particle_current`" 를 이 세대 해에 **그대로 쓸 수 없다**.  풀이가 실제로 쓴 연산자 (간선 원장) 를 읽는 새 읽기가 필요하다.
 
@@ -23,24 +26,43 @@
 
 ### 2-1. 포착 (그림 런 = 생산 경로 그대로 + 해를 붙잡기만)
 
-- 생산 payload 를 이 프로세스에서 돌리며 `step3_sigma.solve_sigma_z` 를 감싸 **`return_field=True`** 로 부르고 돌려받은 결과를 붙잡는다 — S0 도구의 `capture_raster_inputs` (`scripts/ca_s0_census.py` · `rasterize` 가로채기) 와 같은 꼴.  env · 인자 = 봉인 R 단위의 그 칸 (사슬 `runner_env_delta` · R_j,0 = 봉인 사다리 요약에서 도구가 읽는다 · 사람이 옮겨 적지 않는다).
-- 붙잡는 것 (풀이 결과 dict 에 이미 있는 칸):
-  - 전자 (`_cjunc`): `sys` = {`u` · `v` (dof 번호) · `G` (간선 컨덕턴스) · `CAT` (간선 부류 `other_bulk` · `vv_axial` · `vv_unreg_fused` · `va_face` · `sv_face` · `vx_other` · `vv_junction` · `vv_self_fused`) · `SA` · `SB` · `IA` · `IB` · 판 결합 `Ab` · `gb` · `At` · `gt` · `n`} · `phi_dof` · `junction_current_code` (instance 마다 접합 전류) · `fp_sid` — `carbon_junction.py` 의 `build` · `record`.  face_alpha 의 α 는 접합 조립기에 넘어가기 전 면 컨덕턴스에 이미 곱해져 있다 (`solve_sigma_z` 주석 · S1 × S2).
+- [정정 11-30 · PV3-P101 · 1저자 11-30 Q1] 옛 문장 ("`solve_sigma_z` 를 감싸 `return_field=True` 로 부른다") 철회 — 접합 풀이에서 `return_field=True` 는 CG 전에 거부된다 (`scripts/carbon_junction.py` `cjunc_require_quantitative` L2334–2335 · 그래서 생산 payload 도 `return_field=(_cj_prep is None)` · `scripts/mpm_webapp_payload.py` L2542).
+- **전자 (접합) 그림 런 = `return_field=False` 그대로** (생산 payload 와 같은 호출).  생산 payload 를 이 프로세스에서 돌리며 (S0 도구 `capture_raster_inputs` · `scripts/ca_s0_census.py` 의 가로채기와 같은 꼴) 풀이 결과의 `out['_cjunc']` 를 붙잡고, **새 래퍼가 `carbon_junction.CjuncAssembler.build` 를 감싸** 조립 직후의 dof → 셀 (lin) · dof → 섬유 대응을 만든다 — 재료 = `cells_lin` · `pos_dof` · `rep` (R_j = 0 축약 대표) · `kept` (판 도달) · `new` (남은 dof 의 새 번호).  `out['_cjunc']['sys']` 에는 이 대응이 없다 (`scripts/step3_sigma.py` L2421–2423 · `carbon_junction.py` L2817–2818).  봉인 파일 무변경 · 래퍼 켬 ↔ 끔 σ_e 비트 같음 (§3 (f)).
+  - ⚠ [미확인 — 구현 방법] `cells_lin` · `pos_dof` 는 조립기 속성이지만 `rep` · `kept` · `new` 는 `CjuncAssembler._assemble` 의 지역 변수다 (`build` 의 반환 · 속성 · `st` 에 없다 · `carbon_junction.py` L2652–2668 · L2703 · L2774 · L2796–2797) — 봉인 파일을 고치지 않고 래퍼가 그 값을 얻는 방법은 구현 때 정하고 §3 (e) 로 판정한다.
+    - 권고 (메인 세션 11-30 · 구현 때 확정 · 시험 먼저) — **(ㄱ) 봉인 코드 무변경**: 래퍼가 원래 `build` 를 부르는 동안만 `sys.setprofile` 을 켜고 `CjuncAssembler._assemble` 의 `return` 사건에서 그 프레임의 지역 변수 (`rep` · `kept` · `new` · `Ab2` · `At2`) 를 복사한 뒤 바로 끈다 → 붙잡은 값으로 `sys` 의 `Ab` (= `new[Ab2[kept[Ab2]]]`) · `At` · `n` (= `kept` 참 개수) 을 다시 만들어 **비트 같음**을 확인하고, 다르거나 반환 사건이 없으면 (사유 줄이 있는 반환 · 판 단락 등) 읽기 거부.  **(ㄴ) 대안 = 12-05 주 판정 뒤** 조립기에 대응을 돌려주는 선택 칸 (기본 끔 · 끔 = 비트 같음 시험 · 새 코드 세대 표지).  (ㄱ) 는 봉인 R 과 같은 코드를 그대로 돌리므로 그림 = 판정 해의 판독이라는 뜻이 가장 곧다 · 대신 CPython 프로파일 훅에 기대므로 §3 (e) 에 '훅이 못 붙잡으면 거부' 경우를 넣는다.
+- **이온 (face_alpha · 접합 없음) = 지금처럼 `return_field=True`** (생산 이온 솔브 · `scripts/mpm_webapp_payload.py` L3027) — dof = `cond` 셀의 C 순서 (`P[cond] = phi`).
+- env · 인자 = 봉인 R 단위의 그 칸 (사슬 `runner_env_delta` · R_j,0 = 봉인 사다리 요약에서 도구가 읽는다 · 사람이 옮겨 적지 않는다).
+- 붙잡는 것 (풀이 결과 dict 에 이미 있는 칸 + 래퍼 대응):
+  - 전자 (`_cjunc` · `return_field=False` 에서도 실린다): `sys` = {`u` · `v` (dof 번호) · `G` (간선 컨덕턴스) · `CAT` (간선 부류 `other_bulk` · `vv_axial` · `vv_unreg_fused` · `va_face` · `sv_face` · `vx_other` · `vv_junction` · `vv_self_fused`) · `SA` · `SB` · `IA` · `IB` · 판 결합 `Ab` · `gb` · `At` · `gt` · `n`} · `phi_dof` · `junction_current_code` (instance 마다 접합 전류) · `fp_sid` — `carbon_junction.py` 의 `build` · `record` + 래퍼 대응 (dof → 셀 lin · dof → 섬유).  face_alpha 의 α 는 접합 조립기에 넘어가기 전 면 컨덕턴스에 이미 곱해져 있다 (`solve_sigma_z` 주석 · S1 × S2).
   - 이온 (`_face_alpha`): `ptfe_face_alpha.edges_ctx_from` 의 간선 원장 (축마다 셀 번호 · α · g) + 지문 (sid · σ · φ · 원장 · E5) · `phi` · `cond`.
 - **자격 시험 (그림 런마다 · 그림 전에)**: 붙잡은 런의 σ_e (또는 σ_ion) = 같은 칸 원 런 팔의 값 (비트 · 같은 기계 · 같은 env) — 전자는 봉인 R 단위 arm 0 JSON · 이온은 이온 등록 I0 칸.  다르면 그림을 만들지 않는다.
 
 ### 2-2. 읽기 (새 모듈)
 
 - **간선 전류** I_e = G_e (φ_u − φ_v) — 전자는 `_cjunc.sys` 전부 (풀이한 행렬과 같은 간선 · 다시 계산 없음) · 이온은 조화평균 면 + face_alpha 원장 g 로 덮어쓰기 (α = 0 면 = 0 · `_iface_override_g` 와 같은 꼴).
-- **셀 |J|** = 그 셀에 닿은 면 간선 전류의 반씩 (축마다 → √(ΣJ²) · 옛 규약과 같은 꼴) · 접합 간선 (`vv_junction`) 전류는 셀에 섞지 않고 **따로** (접점 셀 쌍 사이 선분 · instance 마다).
-- dof → 셀 대응 = `cond` 셀의 C 순서 (`return_field` 의 `P[cond] = phi` 와 같은 가정) — 시험으로 확인 (§3 (e)).
+- [정정 11-30 · PV3-P101] **dof → 셀 대응 (전자) = 래퍼가 붙잡은 대응 (§2-1)** — 옛 문장 ("`cond` 셀의 C 순서 · `P[cond] = phi` 와 같은 가정") 철회: 교차 셀은 섬유마다 dof 를 더 만들고 (`n_cells + i` · `carbon_junction.py` L2559) · R_j = 0 이면 dof 를 축약하고 (`rep`) · 판에 안 닿는 성분을 가지치기한 뒤 번호를 다시 매긴다 (`kept` · `new`) → 푼 dof 는 C 순서가 아니다 (길이가 같아도 다른 셀을 가리킬 수 있다).  실침대 교차 셀 ('off' 격자 · 섬유 둘 이상) = SBE 91,279 · DBE 90,030 (S0 `ledger.crossing_cells.off_sid3.ge2`).  이온 = `cond` C 순서 그대로 (접합 없음).
+- **R_j = 0 축약** (`rep` 이 자기가 아닌 dof) 이 하나라도 있으면 **읽기 거부** — 주 그림 = 보정 R_j,0 > 0.
+- [정정 11-30 · PV3-P101] **셀 |J| (전자)** — 면마다 그 면을 건너는 간선 전류를 부호째 더한다 (교차 셀은 dof 가 여럿 → 그 셀의 모든 dof 가 이웃 셀 dof 와 맺은 면 간선 · port 가 면을 맞댄 접합 간선 (S0 `port_relation` face) 포함) → 옛 규약 꼴 (`step3_sigma._voxel_jmag` L2924: 축마다 두 면 |전류| 의 반씩 → √(ΣJ²)).
+  - 면이 아닌 접합 간선 (두 dof 셀의 관계 edge · corner · apart) 은 셀 그림에 넣지 않는다 → 단면 보존 (§2-3 검사 2) 과 단면마다 **'접합 간선 몫'** (그 단면을 건너는 면 아닌 접합 간선의 부호 전류 합 ÷ I_bot · 그림 옆 표) 으로만 보고.  같은 셀 안 접합 간선 (`same_cell`) 은 면도 단면도 건너지 않는다.
+  - 관계는 `sys` 간선마다 두 dof 셀로 가른다 (규칙 = `carbon_junction._census` L1939–1944 의 같은 셀 · 면 · edge · corner · apart · apart = 어느 축으로든 2 셀 이상).  참고 크기 = S0 instance 수 (`junction_census.census.port_relation` · SBE face 43,372 · edge 30,592 · corner 7,056 · apart 4,313 · DBE 42,454 · 29,978 · 6,925 · 4,217) — 분산 접합은 instance 하나가 간선 여럿 (`CJUNC_DIST_RULE` · 간선마다 가까운 port) 이라 간선 수와 다를 수 있다.
+  - 접합 전류 분포 (instance 마다 `junction_current_code`) 는 그대로 따로 (§4 표).
+- **셀 |J| (이온)** = 조화평균 면 + face_alpha 원장 g 의 면 전류로 옛 규약 꼴 그대로.
 - 이름: 입자별 전류 = 새 정의 판 이름 (예 `am-final-sid-ledger-v1`) · 옛 `am-final-sid-v2` 재사용 금지 · 상별 몫 = "전류가 지나는 몫" (소산 분담 `phase_current_share` 와 이름 구분 · 08-12 SR-01 게이트 4 교훈).
 - 이온 입자별 전류는 만들지 않는다 (AM 은 이온 절연 · 반응 없는 수송 시험이라 AM 으로 들어가는 이온 전류 = 0).
 
 ### 2-3. 검사 (그림 전 · 하나라도 실패면 그림 없음)
 
 1. 내부 dof 전류 보존 — 노드 발산 ≤ 풀이 잔차 수준.
-2. z 단면마다 그 단면을 지나는 간선 전류 합 = 판 전류 (모든 단면 · 접합 간선 포함).
+2. [정정 11-30 · PV3-P102 · 1저자 11-30 Q1] **단면 보존 = 일반화 키르히호프** — 모든 단면 k + ½ (k = 0 … nz − 2) 에서
+
+   I_plane(k + ½) + Σ_{아래 판 결합 e, k_e > k} I_bot,e + Σ_{위 판 결합 e, k_e ≤ k} I_top,e = I_bot
+
+   - I_plane(k + ½) = 그 단면을 건너는 **모든** 간선 (min(z_u, z_v) ≤ k < max(z_u, z_v) · 면 간선 · 접합 간선 · 2 층 넘는 것 포함) 의 부호 합 Σ sgn(z_v − z_u) · G_e · (φ_u − φ_v) (위로 가는 순전류 · 건너는 단면마다 센다) · I_bot,e = g_b,e (1 − φ_e) · I_top,e = g_t,e φ_e (코드 단위 · ΔV = 1 · `carbon_junction.py` L2859 · `step3_conv_cert.py` L116 과 같은 부호) · k_e · z = 그 dof 의 셀 층 (§2-2 대응).
+   - 내부 단면 (max k_bot ≤ k < min k_top) 에서는 판 항이 0 → I_plane = I_bot.
+   - 허용 = **반공간 잔차 합** — r = b − Lφ (풀이가 쓴 L · b) 를 반공간 {z_i ≤ k} 마디에서 더하면 (좌변 − I_bot) = −Σ_{z_i ≤ k} r_i 가 정확히 성립한다 → 문턱을 짐작하지 않는다 (남는 차 = 부동소수 합의 반올림 몫 · 그 한계는 시험 먼저에서 정한다) (내 유도 · 유리수 손 계산으로 임의 φ · 2 층 점프 간선 · 열마다 다른 아래 · 위 판 층에서 맞음을 봤다 · 구현 시험으로 확인 전).
+   - 옛 문장 ("z 단면마다 간선 전류 합 = 판 전류 · 모든 단면") 철회 — 판 접촉이 열마다 다른 층이라 (`p2-occupied-surface-first` 의 `k_first` · `k_last` · `scripts/step3_sigma.py` L2128–2148) 정확한 해에서도 판 대역 단면에서 거짓이다 (agy 유리수 반례 z = 0.5 에서 1/4 ≠ I_bot 7/12 · 그대로 두면 실침대 전부가 거짓 거부) · 층을 건너는 접합 간선 (edge = 0 또는 1 층 · corner = 1 층 · apart 중 z 로 2 층 이상 = 여러 층 · S0 apart instance SBE 4,313 · DBE 4,217 · 그중 z 로 2 층 이상인 몫은 [미셈]) 은 건너는 단면마다 부호째 센다.
+   - ⚠ 위 판 항 부호 = **+** — 수정 계획 §4 · agy 판정문의 식은 − 로 적었다.  I_top,e 를 위처럼 판으로 나가는 전류 (g_t φ ≥ 0) 로 두면 반공간 KCL I_plane = Σ_{k_e ≤ k} I_bot,e − Σ_{k_e ≤ k} I_top,e 를 정리한 꼴은 + 다.  agy Part A · B 는 위 판 결합이 모두 맨 윗층 (k_top = 3 · k ≤ 2) 이라 이 항이 늘 0 이어서 부호를 가르지 못했다 — 내 손 계산 (면 간선만 · G 1 · g_b = g_t = 2 · 두 열이 따로인 기둥 · 열 0 = k 0..3 · 열 1 = k 0..2 → 열 1 의 위 판 결합 k = 2): I_bot = 1/4 + 1/3 = 7/12 · k + ½ = 2.5 에서 I_plane = 1/4 · 위 판 몫 1/3 → + 꼴 7/12 = I_bot · − 꼴 −1/12 (§3 (g) 가 이 열을 넣는다 · 메인 세션 11-30 같은 손 계산으로 확인 = + · 수정 계획 §4 의 − 는 agy 식을 손 계산 없이 옮긴 내 잘못 = `SELF-205`).
+   - R_j > 0 전용 — R_j = 0 축약이 있으면 읽기 전에 거부 (§2-2).
 3. 판 전류 I_bot · I_top = 풀이 증서 · `record` 의 `I_bot_code` 와 같은 값 (불균형 기록과 같음).
 4. 총 소산 Σ G (Δφ)² + 판 몫 = I · ΔV (에너지 항등식 · `record` 의 `P_total_code` 와 같음).
 5. 읽기에 넘긴 sid · σ · φ · 원장 지문 = 원장에 적힌 지문 (E5).
@@ -51,15 +73,23 @@
 - (b) 같은 격자에서 옛 조화평균 읽기 (`_voxel_jmag`) 는 막힌 면 · 끊긴 면에 전류를 넣는다 (고치기 전 = 옛 읽기 실패 확인).
 - (c) face_alpha · 접합이 없는 해 = 옛 `_voxel_jmag` 와 셀 |J| 비트 같음 (새 읽기가 옛 규약을 바꾸지 않는다).
 - (d) §2-3 검사 1–5 가 일부러 깬 입력 (G 하나 바꿈 · φ 하나 바꿈 · 원장 지문 바꿈) 을 잡는다 (변이).
-- (e) dof → 셀 대응: `cond` 셀 C 순서와 접합 조립기 dof 순서가 같은지 (다르면 읽기 거부).
-- (f) 감싼 풀이 (`return_field=True`) 의 σ = 안 감싼 풀이의 σ (비트 · 합성 · 접합 + face_alpha 켬).
+- (e) [정정 11-30 · PV3-P101] dof → 셀 대응 (옛 판 = "`cond` C 순서와 조립기 dof 순서가 같은지" → 철회): 교차 셀 ≥ 1 + 부유 셀 ≥ 1 합성 (agy 판정문 사례 1 · 2 — 교차 1 셀 · 부유 0 = 푼 dof 4 ≠ `cond` 셀 3 · 교차 1 셀 · 부유 1 셀 = 길이는 같은데 C 순서로 읽으면 섬유 B 의 전위가 부유 셀 자리에 놓인다) — 래퍼 대응이 셀 · 섬유를 맞게 가리키는지 · R_j = 0 축약을 하나 넣으면 읽기가 거부되는지.  고치기 전 설계 (`cond` C 순서) 가 사례 1 = 모양 불일치 · 사례 2 = 조용한 오배치로 실패하는지 먼저 확인.
+- (f) [정정 11-30 · PV3-P101] 래퍼 켬 ↔ 끔 σ_e 비트 같음 (합성 · 접합 + face_alpha 켬 · `return_field=False`) · 고치기 전 설계 (접합 풀이에 `return_field=True`) 가 CG 전에 거부되는지 먼저 확인.
+- (g) [새 11-30 · PV3-P102] 단면 보존 합성 — 열마다 다른 판 접촉 층 (아래 · 위 둘 다) + 2 층 점프 접합 간선 (agy Part A · B 유리수: Part A z = 0.5 에서 단면 합 1/4 ≠ I_bot 7/12 · Part B 내부 단면 z = 1.5 면 간선만 10/21 ≠ 68/105 · 판 대역 z = 0.5 단면 합 2/5 ≠ 68/105) + 위 판 결합이 맨 윗층보다 아래인 열 하나 (§2-3 검사 2 의 위 판 항 부호를 가른다).  고치기 전 검사 2 (모든 단면 합 = I_bot) 가 정확한 해에서 실패하는지 먼저 확인 → 고친 검사 2 = 정확한 해에서 오차 0 · 근사 해에서 오차 = −Σ_{z_i ≤ k} r_i · 간선 하나의 z · 부호 · G 를 일부러 바꾸면 잡는다 (변이).
 
 ## 4. 그림 규약 (결과 전 고정)
 
 - **칸 (전자)**: SBE · DBE × P0 · P1 × R_j,0 · c0 · arm 0 (모서리) — 봉인 R 단위 arm 0 과 같은 env (SV 반사실 켬 그대로 → §2-1 자격 시험이 비트 대조가 된다).
 - **칸 (이온)**: SBE · DBE (+ `arm2` 선택) × arm 0 — 이온 등록 I0 칸 그대로.
-- **정규화**: 기본 = J / ⟨J⟩ (⟨J⟩ = 판 전류 / 판 면적 · 그 침대 안) — 분포 모양 비교 · 절대 A/cm² 는 SI (가한 전위차 명시).
-- **색 천장** = SBE · DBE 공동 · 전수 (부분추출 전) p99.8 의 큰 쪽 (`SELF-45` 규약 · 점군에서 통계를 내지 않는다).
+- [정정 11-30 · PV3-P203] **정규화 · 색척도 = 예전 원고 그림 (S14 · S15) 컬러바 규약에만 맞춘다** (1저자 11-30 *"스케일바는 예전 manuscript에만 맞게"* · 옛 판 = 침대마다 J/⟨J⟩ + 공동 천장 → 바뀜 · §7 Q3 도 이 결정으로 닫힘 · log10 판 · 선형 병기 · 다른 변형은 넣지 않는다):
+  - 값 = 같은 전위차 (ΔV = 1 V 선형 풀이) 의 셀 |J| 그대로 (침대마다 나누지 않는다).
+  - **공동 천장** = SBE · DBE 두 패널의 p99.8 중 큰 쪽 · 다른 패널은 같은 천장에서 그린다 (= 자기 p99.8 / 천장 배 · ≤ 1 · 클립 없음).
+  - **선형** 눈금 (값 / 천장 → 컬러바 위치) · 표지 = 천장 침대의 J_app (= I/A = σ_eff · ΔV / L · 공극 · SE 를 포함한 전 단면) 배수 (×focus_top 꼴 · 1-2-5 사다리) + 절대값 부제 (A cm⁻² @ ΔV = 1 V) · 색 램프 = 예전 렌더와 같은 jet · 감마 1.6 (색 = jet(t^1.6) · t = |J| / 천장 · 0–1 에서 자름).
+  - **모집단 (p99.8 · 코드 확인)** = 그 채널의 선택 상 ∩ 판에 닿는 도체 셀 **3 차원 전수** (부분추출 전 · 점군 아님 · 단면 셀만도 아님 · `SELF-45`): `step3_sigma.field_point_cloud` (L3014–3082) 의 `np.isin(sid, sel_sids) & cond` 위 `np.percentile(·, 99.8)` · sel_sids = 전자 (1, 2, 3, 4, 5, 7, 8) (`scripts/mpm_webapp_payload.py` L2598) · 이온 (5, 6, 8) (L3058) · 이 침대들의 'off' 격자에는 sid 2 · 4 · 7 · 8 셀이 없다 (S0 `raster.cells_by_sid.off`) → 실제 = 전자 SBE {1, 3} · DBE {1, 3, 5} · 이온 SBE {6} · DBE {5, 6}.  (agy 판정문의 전자 {1, 2, 3, 4, 5} 는 코드 튜플과 다르다 · 이 침대들에서는 결과가 같다.)  새 그림의 '판에 닿는 도체 셀' = 이온 = 풀이의 `cond` · 전자 = 래퍼 대응에서 남은 dof (`kept`) 를 하나라도 가진 셀 (같은 뜻 · 그래프는 접합 원장의 것).
+  - `arm2` 패널을 넣을 때 (§7 Q2) 의 천장 짝 = [미확인 · 1저자] (예전 규약은 두 패널).
+  - 출처 = 예전 렌더 경로 (웹앱 ⚖ 비교 `je_field` · `ji_field` · 공동스케일 · 기준 p99.8-max · `docs/reviews/ms_change_checklist_sdcp_v2_20261019.md` 그림 표 — 그 판 번호 S16 · S17 = SELF-45 회신 판 S14 · S15 · 같은 문서 72 줄) · 코드 = `webapp/static/js/viewer3d.js` L10307–10321 (공동 천장 = 두 패널 `j_top_A_cm2_per_V` 의 max · 2026-09-22) · L10355–10359 (컬러바 스펙) · L9146 (`_focusTicks`) · `scripts/mpm_webapp_payload.py` `_field_basis` L1140–1170 (`percentile_basis = full_field` · `focus_basis`) · `docs/reviews/focus_top_defect_20260922.md` P-2 · P-3.
+  - 관찰 (코드 판독 · 시험 전) — 웹앱 렌더는 색을 칠하기 전에 각 패널 **점군** (예산 `--field-max-points` 90,000 · 예산의 35 % 를 가장 뜨거운 셀로 채움) 의 p99.8 로 한 번 더 나눈다 (`buildField` 의 `hi2` · `viewer3d.js` L10008–10009) → 셀이 예산보다 많으면 색 포화가 장 p99.8 보다 위에 놓인다 · p99.8 기준 모드의 눈금 표지는 σ_eff 큰 침대 쪽 `field_scale` 을 고른다 (L10340–10341 · 천장 침대와 다를 수 있다).  새 그림은 단면 셀을 직접 칠해 점군 단계가 없다 → 색 포화 = 공동 천장 · 표지 = 천장 침대 (1저자 결정 문장 그대로) · 웹앱 쪽을 다룰지 = 메인 세션.
+  - [메인 세션 11-30 · `SELF-206` · 관찰 — 코드 판독 · 실 payload 대조 전] 위 관찰의 크기 — payload 는 SELF-45 고침 뒤 점 값을 **장 전수 p99.8 로 이미 나눠** 싣는다 (`scripts/mpm_webapp_payload.py` L2608–2612 · 주석 *"뷰어가 1 에서 자른다"*) · 그런데 뷰어는 그 값을 다시 점군 p99.8 (`hi2`) 로 나눈다 (`viewer3d.js` L10007–10008 · 07-14 부터 그대로 · 09-22 고침 `f267ea378` 은 천장 고르는 줄만) ⇒ 칠해진 색 = |J| / 점군 p99.8 = **SELF-45 이전과 같은 색** · 눈금 = 장 p99.8 (×435.1 꼴) ⇒ 눈금 꼭대기와 색 꼭대기가 점군 / 장 p99.8 배만큼 어긋난다 — 같은 점군이므로 그 배는 `docs/reviews/focus_top_defect_20260922.md` L786–790 의 SBE 1447 / 435.1 = 3.33 · DBE 1189 / 375.8 = 3.16 (전자 · *"3.33× 는 전부 분자"*) 로 읽힌다 [추정 · payload 대조 전].  ⇒ 예전 원고 그림 (S14 · S15 · 지금 판 S16 · S17) 은 눈금이 색보다 약 3 배 낮게 적혔을 수 있다 — 새 그림은 의도된 규약 (색 = 눈금 = 장 전수 공동 천장) 으로 그리고, 웹앱을 같은 정의로 고쳐 원고 그림을 다시 렌더할지는 1저자 결정 (수정 계획 §7 Q5).
 - **단면** = z = 두께의 1/4 · 1/2 · 3/4 xy 단면 + y = 상자 가운데 xz 단면 — 위치는 결과 전 고정 (보고 뒤 옮기지 않는다).
 - **함께 내는 표 (그림 옆)**: 상별 · 부류별 "지나는 전류 몫" (VGCF 몸통 · 접합 · SDCP 셀 · SV 면 · AM) · 접합 전류 분포 (instance 마다 |I|/I_bot 의 분위수 · 상위 1 % 가 나르는 몫) · 셀 |J| 집중 (상위 1 % 셀의 전류 몫).
 - **문장 한정**: *"판 사이에 전위차를 건 수송 시험 조건 (반응 없음) 의 모형 전류 분포"* — 충방전 전류 · 반응 분포가 아니다 · CONTACT_FREE (이온) · 접합 값 = 보정 하나 (전자) · 침대마다 한 실현 · 뭉침 · 감쌈 없음.
@@ -74,10 +104,11 @@
 
 - 모형 안 분포 (이온 = CONTACT_FREE 상한 · 전자 = 접합 R_j,0 보정 하나) · 단면은 표본 · 핫스팟 위치 = 모형 기하 (뭉침 · 감쌈 · 틈 없음) 의 함수.
 - `arm2` 는 따로 다진 침대라 같은 단면 위치가 같은 입자를 지나지 않는다 (SBE · DBE 도 마찬가지 · 이온 등록 §9 G0 로 셀 단위 같음 비율을 재면 한정을 줄일 수 있다).
+- [정정 11-30 · PV3-P203] 공동 선형 천장은 한 침대의 좁은 꼬리 (큰 p99.8) 가 다른 침대의 대비를 눌러 보이게 할 수 있다 (agy 반례 — 한 침대에만 0.3 % 핫스팟 꼬리가 있으면 다른 침대의 3 배 대비가 선형 컬러바의 1.0 % 로 눌림) — 1저자 11-30 결정 = 예전 원고 규약 · 압착 위험은 알려진 한계 (모집단 = §4).
 
 ## 7. 사용자가 정할 것
 
 - **Q1** 전자 그림 법칙 — 권고: P0 · P1 둘 다 (법칙 끝 둘 · 하나만 그리면 법칙 의존을 숨긴다).  비용을 줄이려면 본문 P0 · SI P1.
 - **Q2** `arm2` 포함 — 권고: 이온은 포함 (추가 풀이 0) · 전자는 SBE · DBE 만 (본문).
-- **Q3** 정규화 — 권고: 본문 = J/⟨J⟩ · SI = 절대값.
+- **Q3** 정규화 — 권고: 본문 = J/⟨J⟩ · SI = 절대값.  → [닫힘 11-30 · PV3-P203] 1저자 11-30 결정 (수정 계획 Q2) = 예전 원고 (S14 · S15) 컬러바 규약 · §4.
 - **Q4** 웹앱 — 권고: 그림 스크립트 먼저 · 웹앱 패널은 원고 그림 확정 뒤 같은 정의로 (지금은 웹앱 화면 없음).
