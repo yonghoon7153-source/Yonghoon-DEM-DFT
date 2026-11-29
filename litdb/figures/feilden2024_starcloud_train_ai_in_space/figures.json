@@ -25,7 +25,9 @@
    "h": 710,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.001
+   "blank": 0.001,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop) + pixel read of the curve (gridline-calibrated)"
   },
   {
    "key": "f2",
@@ -45,7 +47,9 @@
    "h": 724,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.001
+   "blank": 0.001,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   },
   {
    "key": "t1",
@@ -65,7 +69,9 @@
    "h": 1305,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.073
+   "blank": 0.073,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - values taken from PDF text (p.4)"
   },
   {
    "key": "f3p6",
@@ -87,7 +93,9 @@
    "dpi": 300,
    "src": "starcloud_wp.pdf",
    "blank": 0.013,
-   "manual_crop": "2026-11-29 litdb-curator: the tool silently replaced this crop by the larger p.8 'Figure 3' (same number; the replaced crop is not listed under 제외). Re-rendered at 300 dpi around the embedded raster (xref 47, 1146x617 px, bbox 168.8,191.1,443.2,338.8 pt) with ~6 pt margin; caption (y 355.0) excluded. Key f3p6 (not auto-linked: webapp keys are one per number)."
+   "manual_crop": "2026-11-29 litdb-curator: the tool silently replaced this crop by the larger p.8 'Figure 3' (same number; the replaced crop is not listed under 제외). Re-rendered at 300 dpi around the embedded raster (xref 47, 1146x617 px, bbox 168.8,191.1,443.2,338.8 pt) with ~6 pt margin; caption (y 355.0) excluded. Key f3p6 (not auto-linked: webapp keys are one per number).",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (hand crop; byte-identical scratch render viewed)"
   },
   {
    "key": "f4p7",
@@ -108,7 +116,9 @@
    "dpi": 300,
    "src": "starcloud_wp.pdf",
    "blank": 0.0,
-   "recrop": "2026-11-29 litdb-curator: pixels unchanged - tool crop renamed fig_4.png -> fig_4_p7.png and key f4 -> f4p7, because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot); webapp key f4 is given to the p.9 plot (see figures[f4].manual_crop)."
+   "recrop": "2026-11-29 litdb-curator: pixels unchanged - tool crop renamed fig_4.png -> fig_4_p7.png and key f4 -> f4p7, because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot); webapp key f4 is given to the p.9 plot (see figures[f4].manual_crop).",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (viewed as the tool's fig_4.png before the rename; pixels unchanged)"
   },
   {
    "key": "f3",
@@ -128,7 +138,9 @@
    "h": 821,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.004
+   "blank": 0.004,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   },
   {
    "key": "f4",
@@ -150,7 +162,9 @@
    "dpi": 300,
    "src": "starcloud_wp.pdf",
    "blank": 0.001,
-   "manual_crop": "2026-11-29 litdb-curator: the tool dropped this figure as '중복(작은 쪽)' because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot) and keeps only the larger crop per number. Re-rendered at 300 dpi around the embedded raster (xref 63, 849x363 px, bbox 59.1,439.3,555.6,651.6 pt) with ~6 pt margin; caption (y 667.7) excluded. Key f4 given to this plot (original numbering: Figures 3-4 on p.8-9 precede 5-6; the p.6/p.7 figures look inserted later without renumbering - curator inference)."
+   "manual_crop": "2026-11-29 litdb-curator: the tool dropped this figure as '중복(작은 쪽)' because the white paper prints 'Figure 4' twice (p.7 network diagram, p.9 radiator plot) and keeps only the larger crop per number. Re-rendered at 300 dpi around the embedded raster (xref 63, 849x363 px, bbox 59.1,439.3,555.6,651.6 pt) with ~6 pt margin; caption (y 667.7) excluded. Key f4 given to this plot (original numbering: Figures 3-4 on p.8-9 precede 5-6; the p.6/p.7 figures look inserted later without renumbering - curator inference).",
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (hand crop; byte-identical scratch render viewed) - 10 printed data labels re-computed from the p.9 formulas"
   },
   {
    "key": "f5",
@@ -170,7 +184,9 @@
    "h": 647,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.0
+   "blank": 0.0,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   },
   {
    "key": "f6",
@@ -190,7 +206,9 @@
    "h": 1168,
    "dpi": 300,
    "src": "starcloud_wp.pdf",
-   "blank": 0.005
+   "blank": 0.005,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (tool crop)"
   }
  ],
  "missing_labels": [],
@@ -205,5 +223,6 @@
  "duplicate_numbers": {
   "note": "white paper v1.03 prints 'Figure 3' twice (p.6 container schematic, p.8 SSO render) and 'Figure 4' twice (p.7 network diagram, p.9 radiator plot). Only the p.8 'Figure 3' is cited in the text (p.8). Webapp keys f3 = p.8, f4 = p.9; the others are f3p6, f4p7 (digest refers to them without the 'Fig.' token).",
   "added": "2026-11-29 litdb-curator"
- }
+ },
+ "cover_image_note": "p.1 banner (xref 4, 1600x900, no caption) looks like the same scene as Fig. 3 (p.8 render) - not cropped (curator visual comparison, 2026-11-29)"
 }
