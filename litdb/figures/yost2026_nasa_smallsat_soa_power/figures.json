@@ -1,0 +1,134 @@
+{
+ "slug": "yost2026_nasa_smallsat_soa_power",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "nasa_smallsat_soa_2026_power.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3.1: (Top) Distribution of mission range, or the furthest point from the sun that the spacecraft reaches, and mission power levels [power capped at 5 KW]. (Middle) Distribution of solar array surface area and solar array mass [mass capped at 500 Kg]. (Bottom) Distribution of solar array empirical efficiency (calculated at Earth) and specific power (for the entire array measured at the destination of the mission). X axis represents 389 missions and color scheme represents highest to lowest values (red to blue). Credit: NASA.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    214.2,
+    539.4,
+    562.4
+   ],
+   "w": 1973,
+   "h": 1452,
+   "dpi": 300,
+   "src": "nasa_smallsat_soa_2026_power.pdf",
+   "blank": 0.423
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "t1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p6"
+   ]
+  },
+  {
+   "key": "t2",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p8",
+    "p9",
+    "p10"
+   ]
+  },
+  {
+   "key": "t3",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p6",
+    "p7",
+    "p8",
+    "p9"
+   ]
+  },
+  {
+   "key": "t4",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p18"
+   ]
+  },
+  {
+   "key": "t5",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p19"
+   ]
+  },
+  {
+   "key": "t6",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p22"
+   ]
+  },
+  {
+   "key": "t7",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p23"
+   ]
+  },
+  {
+   "key": "t8",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 8 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p25",
+    "p26",
+    "p27",
+    "p28"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "nasa_smallsat_soa_2026_power.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
