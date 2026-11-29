@@ -147,6 +147,74 @@
   </div>
 </details>
 {% endif %}
+{% if space_x and (space_x.explain or space_x.watch or space_x.error) %}
+{# 🚀 우주 시나리오 자세히 보기 · A 대 B · 볼거리 (2026-11-29) — 내용은 space/content/*.json 한 곳 · 검사는 build_atlas 와 같은 함수 #}
+{% set BSL = {'기획': ('#b45309', '기획'), '문헌': ('#0369a1', '문헌'), '계산': ('#15803d', '우리 산수'), '미확인': ('#64748b', '원문 대조 전')} %}
+<details id="spacex" style="margin-top:8px;border:1px solid #4338ca33;border-radius:10px;padding:8px 12px;background:var(--bg)">
+  <summary style="cursor:pointer;font-size:.8rem;font-weight:600">🚀 우주 시나리오 자세히 보기 — A–E 쉬운 설명 · A 대 B 비교 · 볼 만한 자료{% if space_x.watch %} {{ space_x.watch.counts['items'] }}{% endif %}</summary>
+  {% if space_x.error %}<div data-space-x-error style="color:#be123c;font-size:.76rem;margin-top:6px">⚠ 우주 설명 · 볼거리를 못 읽었다 — {{ space_x.error }}</div>{% endif %}
+  <div class="muted" style="font-size:.72rem;margin-top:6px;line-height:1.6">
+    한 곳 = <span class="mono">space/content/scenario_explainers.json</span> · <span class="mono">space/content/watchlist.json</span> (우주 사이트와 같은 내용) ·
+    근거 표지 — {% for k, v in BSL.items() %}<b style="color:{{ v[0] }}">{{ v[1] }}</b>{% if not loop.last %} · {% endif %}{% endfor %}
+    (기획 = 기획 v3.1 1 차 모델 · 문헌 = 우리가 원문을 읽은 digest · 우리 산수 = 식과 가정을 적은 계산 · 원문 대조 전 = 공유받은 외부 설명)
+  </div>
+  {% if space_x.explain %}
+  {% for sid, X in space_x.explain.scenarios.items() %}
+  <details data-space-scen="{{ sid }}" style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">
+    <summary style="cursor:pointer;font-size:.78rem;font-weight:600">{{ sid }} · {{ space_x.names.get(sid, '') }} <span class="muted" style="font-weight:400">— {{ X.headline }}</span></summary>
+    <div style="font-size:.76rem;line-height:1.7;margin-top:6px">
+      <div style="font-weight:600">쉽게 풀면</div>
+      {% for para in X.plain %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}
+      <div style="font-weight:600;margin-top:8px">근거</div>
+      <ul style="margin:4px 0;padding-left:1.1em">
+      {% for f in X.facts %}<li data-basis="{{ f.basis }}"><b style="color:{{ BSL[f.basis][0] }}">{{ BSL[f.basis][1] }}</b> {{ f.text }}{% if f.slug %} <a class="mono" href="/paper/{{ f.slug }}" style="font-size:.7rem">{{ f.slug }}</a>{% endif %}</li>{% endfor %}
+      </ul>
+      <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px"><div style="font-weight:600;color:#7c3aed">Claude 의견</div>
+      {% for para in X.opinion %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}</div>
+    </div>
+  </details>
+  {% endfor %}
+  {% set C = space_x.explain.compare_ab %}
+  <details data-space-compare style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">
+    <summary style="cursor:pointer;font-size:.78rem;font-weight:600">{{ C.title }}</summary>
+    <div class="muted" style="font-size:.74rem;margin:6px 0">{{ C.lead }}</div>
+    <div style="overflow-x:auto">
+    <table style="border-collapse:collapse;font-size:.74rem;width:100%;min-width:640px">
+      <thead><tr style="text-align:left;border-bottom:1px solid var(--line)"><th style="padding:4px 6px">항목</th><th style="padding:4px 6px">A · 새벽–황혼 태양동기궤도</th><th style="padding:4px 6px">B · 경사진 보통 저궤도</th></tr></thead>
+      <tbody>
+      {% for r in C.rows %}
+      <tr style="border-bottom:1px solid var(--line);vertical-align:top"><td style="padding:4px 6px;font-weight:600;white-space:nowrap">{{ r.axis }}</td>
+        {% for k in ('A', 'B') %}<td style="padding:4px 6px" data-basis="{{ r[k].basis }}">{{ r[k].text }} <b style="color:{{ BSL[r[k].basis][0] }};white-space:nowrap">{{ BSL[r[k].basis][1] }}</b></td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div style="border-left:3px solid #7c3aed;padding-left:10px;margin-top:8px;font-size:.76rem;line-height:1.7"><div style="font-weight:600;color:#7c3aed">Claude 의견</div>
+    {% for para in C.opinion %}<p style="margin:4px 0">{{ para }}</p>{% endfor %}</div>
+  </details>
+  {% endif %}
+  {% if space_x.watch %}
+  {% set W = space_x.watch %}
+  {% set VER = {'user': '받은 링크', 'search': '검색으로 찾음 · 페이지 안 열어 봄', 'fetched': '페이지 확인'} %}
+  <details data-space-watch style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px">
+    <summary style="cursor:pointer;font-size:.78rem;font-weight:600">📺 볼 만한 자료 {{ W.counts['items'] }} — 줄을 누르면 왜 볼 만한지 · 볼 거리 · 주의가 펼쳐진다</summary>
+    {% for it in W['items'] %}
+    <details data-watch-id="{{ it.id }}" style="margin:2px 0 2px 8px;font-size:.76rem">
+      <summary style="cursor:pointer"><b style="color:#0369a1">{{ W.kinds[it.kind] }}</b> {{ it.title }} <span class="muted">· {{ it.source }}{% if it.date %} · {{ it.date }}{% endif %}{% if it.lang == 'ko' %} · 한국어{% endif %}</span></summary>
+      <div style="margin:4px 0 6px 12px;line-height:1.7">
+        <div>{{ it.why }}</div>
+        {% if it.title_note %}<div class="muted">{{ it.title_note }}</div>{% endif %}
+        <ul style="margin:4px 0;padding-left:1.1em">{% for x in it.look_for %}<li>{{ x }}</li>{% endfor %}</ul>
+        <div><b>주의</b> {{ it.caveat }}</div>
+        <div class="muted"><a href="{{ it.url }}" target="_blank" rel="noopener noreferrer">새 탭에서 열기</a> · {{ VER.get(it.verified, it.verified) }}{% if it.scenario %} · 시나리오 {{ it.scenario|join(' · ') }}{% endif %}{% if it.digest %} · <a href="/paper/{{ it.digest }}">우리 정리본</a>{% endif %}</div>
+      </div>
+    </details>
+    {% endfor %}
+    {% if W.gaps %}<div class="muted" style="font-size:.72rem;margin-top:6px">아직 못 찾은 자료 — {{ W.gaps|join(' · ') }}</div>{% endif %}
+  </details>
+  {% endif %}
+</details>
+{% endif %}
 {% if tprimer %}
 <details style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)">
   <summary style="cursor:pointer;font-size:.8rem;font-weight:600">📘 {{ tprimer.title }}</summary>

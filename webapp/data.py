@@ -4059,6 +4059,43 @@ def space_collection(papers_dir=None, path=None) -> dict:
     return {"rows": rows, "counts": counts, "error": L["error"], "path": L["path"]}
 
 
+
+# ── 🚀 우주 시나리오 '자세히 보기' · A 대 B · 볼거리 (2026-11-29 · 사용자 '각 웹앱에서 자세히 보기 넣고') ─────────
+#  한 곳 = space/content/scenario_explainers.json · space/content/watchlist.json. 검사는 tools/space/build_atlas.py 의
+#  explainers() · watchlist() 를 **그대로** 부른다 — 우주 사이트와 같은 판정이고, 여기서 따로 검사하지 않는다
+#  (근거 표지 어휘 · 기획 인용이 02 원문에 있는지 · 문헌 slug 의 digest · https · 자리표시 글).
+#  ⛔ 못 하는 것: 캐시 열쇠는 두 내용 파일의 mtime 뿐이다 — 02 원문이나 digest 가 바뀌면 서버를 다시 띄워야 다시 검사한다.
+#     검사에 걸리면 내용을 비우고 error 를 화면에 싣는다 (옛 내용을 조용히 보이지 않는다).
+SPACE_CONTENT = ROOT / "space" / "content"
+_SPACE_X_CACHE = {}
+
+
+def _space_atlas_mod():
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location("space_build_atlas", ROOT / "tools" / "space" / "build_atlas.py")
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def space_extras(content_dir=None) -> dict:
+    """→ {explain, watch, names, error} — /literature 🚀 '자세히 보기' 접이."""
+    d = Path(content_dir) if content_dir else SPACE_CONTENT
+    ex, wl = d / "scenario_explainers.json", d / "watchlist.json"
+    key = tuple((str(f), f.stat().st_mtime_ns if f.exists() else None) for f in (ex, wl))
+    if _SPACE_X_CACHE.get("key") != key:
+        try:
+            m = _space_atlas_mod()
+            names = {sc["id"]: sc["name"] for sc in m.parse_pack(m.PACK)["scenarios"]}
+            val = {"explain": m.explainers(ex, m.PACK, m.PAPERS, list(names)), "watch": m.watchlist(wl, m.PAPERS),
+                   "names": names, "error": None}
+        except Exception as e:   # AtlasError · 없는 파일 · 깨진 JSON — 화면에 그대로 싣는다
+            val = {"explain": None, "watch": None, "names": {}, "error": f"{type(e).__name__}: {e}"}
+        _SPACE_X_CACHE.clear()
+        _SPACE_X_CACHE.update(key=key, val=val)
+    return _SPACE_X_CACHE["val"]
+
+
 _EM_STRONG = re.compile(r"\*\*(.+?)\*\*", re.S)
 _EM_ITAL = re.compile(r"(?<![\w*])\*(?!\s)([^*]+?)(?<!\s)\*(?![\w*])")
 

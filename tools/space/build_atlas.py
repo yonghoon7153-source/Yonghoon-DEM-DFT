@@ -11,12 +11,17 @@
   · 우리 원문 대조 판정 (목록 항목의 our_check) 을 주장 V 번호 쪽에 붙인다 (claims[].ours) — 기획 판정 (status) 과
     **다른 칸**이다. 판정 어휘 · V 번호 · 항목 claim 목록 · digest 유무가 안 맞으면 만들지 않는다.
   · 가지 (dft · dem · bms · 전기화학 · lit-reader) 의 역할은 허브 문서 §4 표에서, 커밋은 git 에서 (손으로 안 적는다).
+  · 시나리오 '자세히 보기' (space/content/scenario_explainers.json) 를 검사해 explain 에 싣는다 — 칸마다 근거 표지
+    (기획 · 문헌 · 계산 · 미확인) 가 어휘 안이고, 기획 칸의 quote 가 02 원문에 그대로 있고, 문헌 칸의 slug 에 digest 가 있어야 한다.
+  · 볼거리 목록 (space/content/watchlist.json) 을 검사해 watch 에 싣는다 — https · id 중복 · 주제 · 종류 · verified 어휘 ·
+    날짜 꼴 · digest 유무. 두 파일 다 자리표시 글 (확인 예정 · TBD · TODO …) 이 있으면 만들지 않는다.
 
 사용
   python3 tools/space/build_atlas.py                 # → space/data/atlas.json
   python3 tools/space/build_atlas.py --check         # 지금 파일이 다시 만든 것과 같은가 (generated 시각은 빼고)
   python3 tools/space/build_atlas.py --selftest      # 양성 + 음성 (바뀐 원문 거부 · 재현 실패 표시 · 없는 절 거부 · 없는 digest ·
-                                                    #   우리 판정의 V 번호 · 어휘 · claim 목록 · digest 유무)
+                                                    #   우리 판정의 V 번호 · 어휘 · claim 목록 · digest 유무 ·
+                                                    #   설명 근거 표지 · 기획 인용 · 문헌 slug · 자리표시 글 · 볼거리 URL · id · 주제)
 
 ⛔ 이 도구가 못 하는 것
   · 기획의 주장 · 수치가 맞는지 판정하지 않는다 — 방열판 식 하나만 다시 계산한다 (나머지는 기획 수치 그대로 · 화면도 그렇게 적는다).
@@ -24,6 +29,9 @@
   · 가지 내용은 로컬 git 에 그 가지가 받아져 있을 때만 읽는다. 없으면 ls-remote 로 커밋만 (fetched=false) — 내용을 지어내지 않는다.
   · 표 꼴이 바뀌면 (머리 행 · 굵은 ID 칸) 읽지 못하고 멈춘다 — 조용히 빈 목록을 쓰지 않는다.
   · 우리 계산값 (db/properties) 은 싣지 않는다 — 이 사이트는 기획 · 문헌 · 가지 지도까지만이다.
+  · 설명의 '계산' 칸 (궤도 식 횟수 등) 은 숫자를 다시 계산하지 않는다 — 산수는 그 글에 식 · 가정과 함께 적혀 있어야 하고,
+    맞는지는 사람이 본다. '문헌' 칸은 digest 가 있다는 것만 보지 그 문장이 digest 와 맞는지는 못 본다.
+  · 볼거리 링크가 살아 있는지 · 제목이 맞는지는 못 본다 (망 밖) — verified 칸이 그 사정을 화면에 적는다.
 """
 import argparse
 import csv
@@ -46,6 +54,12 @@ HUB = REPO / "kb/projects/space_battery_track_2026_11_29.md"
 READING = REPO / "litdb/_curation/space_reading_list.json"
 PAPERS = REPO / "litdb/papers"
 OUT = REPO / "space/data/atlas.json"
+EXPLAIN = REPO / "space/content/scenario_explainers.json"
+WATCH = REPO / "space/content/watchlist.json"
+BASIS = ("기획", "문헌", "계산", "미확인")              # 설명 칸의 근거 표지 (의견은 opinion 칸에 따로)
+WATCH_KINDS = ("video", "talk", "page", "article", "paper", "doc")
+WATCH_VERIFIED = ("user", "search", "fetched")
+PLACEHOLDER_RE = re.compile(r"(확인 예정|추후 (?:기재|공개|추가)|준비 ?중입니다|\bTBD\b|\bTODO\b|\bFIXME\b|lorem ipsum|\?\?\?)", re.I)
 SIGMA = 5.670374419e-8          # W m⁻² K⁻⁴ (CODATA 2018)
 BRANCHES = [  # (key, branch) — 역할 문장은 허브 문서 §4 표에서 읽는다
     ("dft", "claude/friendly-meitner-lldvar"),
@@ -262,18 +276,155 @@ def branches(roles: dict, use_git=True) -> list:
     return out
 
 
-def build(pack=PACK, hub=HUB, reading_path=READING, papers=PAPERS, use_git=True, today=None) -> dict:
+def _norm_quote(s: str) -> str:
+    """기획 인용 대조용 — 마크다운 강조 · 코드 껍데기만 걷고 띄어쓰기를 하나로 (글자는 안 바꾼다)."""
+    return re.sub(r"\s+", " ", s.replace("`", "").replace("*", "")).strip()
+
+
+def _txt(v, where: str) -> str:
+    if not isinstance(v, str) or not v.strip():
+        raise AtlasError(f"{where}: 빈 글")
+    m = PLACEHOLDER_RE.search(v)
+    if m:
+        raise AtlasError(f"{where}: 자리표시 글 — {m.group(0)!r}")
+    return v.strip()
+
+
+def _txts(v, where: str) -> list:
+    if not isinstance(v, list) or not v:
+        raise AtlasError(f"{where}: 빈 목록")
+    return [_txt(x, f"{where}[{i}]") for i, x in enumerate(v)]
+
+
+def explainers(path: Path, pack: Path, papers: Path, scen_ids: list) -> dict:
+    """시나리오 '자세히 보기' — 근거 표지 · 기획 인용 · 문헌 digest 를 검사해 화면용으로 옮긴다."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    ms = _norm_quote((pack / "knowledge/02_MISSION_SYSTEM_MODEL.md").read_text(encoding="utf-8"))
+    counts = {b: 0 for b in BASIS}
+
+    def cell(c, where):
+        if not isinstance(c, dict):
+            raise AtlasError(f"설명 {where}: 칸이 사전이 아니다")
+        b = c.get("basis")
+        if b not in BASIS:
+            raise AtlasError(f"설명 {where}: 근거 표지가 어휘 밖이다 — {b!r} (허용 {' · '.join(BASIS)})")
+        out = {"text": _txt(c.get("text"), f"설명 {where}"), "basis": b}
+        q, sl = c.get("quote"), c.get("slug")
+        if b == "기획":
+            if not isinstance(q, str) or not q.strip() or _norm_quote(q) not in ms:
+                raise AtlasError(f"설명 {where}: 기획 인용이 02 원문에 없다 — {q!r}")
+            out["quote"] = q
+        elif q:
+            raise AtlasError(f"설명 {where}: quote 는 기획 칸에만 단다 ({b})")
+        if b == "문헌":
+            if not isinstance(sl, str) or not (papers / f"{sl}.md").is_file():
+                raise AtlasError(f"설명 {where}: 문헌 slug 의 digest 가 없다 — {sl!r}")
+            out["slug"] = sl
+        elif sl:
+            raise AtlasError(f"설명 {where}: slug 는 문헌 칸에만 단다 ({b})")
+        counts[b] += 1
+        return out
+
+    sc = d.get("scenarios") or {}
+    if sorted(sc) != sorted(scen_ids):
+        raise AtlasError(f"설명 시나리오가 기획 표와 다르다 — {sorted(sc)} ≠ {sorted(scen_ids)}")
+    out = {"updated": d.get("updated"), "scenarios": {}}
+    for sid in scen_ids:
+        s = sc[sid]
+        facts = s.get("facts")
+        if not isinstance(facts, list) or not facts:
+            raise AtlasError(f"설명 {sid}: facts 가 비었다")
+        out["scenarios"][sid] = {"headline": _txt(s.get("headline"), f"설명 {sid}.headline"),
+                                 "plain": _txts(s.get("plain"), f"설명 {sid}.plain"),
+                                 "facts": [cell(f, f"{sid}.facts[{i}]") for i, f in enumerate(facts)],
+                                 "opinion": _txts(s.get("opinion"), f"설명 {sid}.opinion")}
+    ca = d.get("compare_ab")
+    if not isinstance(ca, dict) or not isinstance(ca.get("rows"), list) or not ca["rows"]:
+        raise AtlasError("설명 compare_ab: 행이 없다")
+    out["compare_ab"] = {"title": _txt(ca.get("title"), "설명 compare_ab.title"),
+                         "lead": _txt(ca.get("lead"), "설명 compare_ab.lead"),
+                         "rows": [{"axis": _txt(r.get("axis"), f"설명 compare_ab.rows[{i}].axis"),
+                                   "A": cell(r.get("A"), f"compare_ab.rows[{i}].A"),
+                                   "B": cell(r.get("B"), f"compare_ab.rows[{i}].B")} for i, r in enumerate(ca["rows"])],
+                         "opinion": _txts(ca.get("opinion"), "설명 compare_ab.opinion")}
+    out["counts"] = counts
+    return out
+
+
+def watchlist(path: Path, papers: Path) -> dict:
+    """볼거리 — 링크 · 분류 · 확인 수준을 검사해 옮긴다 (링크가 살아 있는지는 못 본다)."""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    topics = d.get("topics") or []
+    tkeys = [t.get("key") for t in topics]
+    if not topics or len(set(tkeys)) != len(tkeys) or not all(t.get("label") for t in topics):
+        raise AtlasError("볼거리 topics: 비었거나 key 중복 · label 없음")
+    kinds = d.get("kinds") or {}
+    if not kinds or set(kinds) - set(WATCH_KINDS) or not all(kinds.values()):
+        raise AtlasError(f"볼거리 kinds: 어휘 밖이거나 이름 없음 — {sorted(kinds)}")
+    seen, items = set(), []
+    by_ver = {v: 0 for v in WATCH_VERIFIED}
+    for i, it in enumerate(d.get("items") or []):
+        w = f"볼거리 items[{i}] {it.get('id')!r}"
+        iid = it.get("id")
+        if not isinstance(iid, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,80}", iid):
+            raise AtlasError(f"{w}: id 꼴이 아니다")
+        if iid in seen:
+            raise AtlasError(f"{w}: id 중복")
+        seen.add(iid)
+        if it.get("topic") not in tkeys:
+            raise AtlasError(f"{w}: 주제가 topics 에 없다 — {it.get('topic')!r}")
+        if it.get("kind") not in kinds:
+            raise AtlasError(f"{w}: 종류가 kinds 에 없다 — {it.get('kind')!r}")
+        url = it.get("url")
+        if not isinstance(url, str) or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/\S*)?", url):
+            raise AtlasError(f"{w}: https 주소가 아니다 — {url!r}")
+        if it.get("verified") not in WATCH_VERIFIED:
+            raise AtlasError(f"{w}: verified 가 어휘 밖이다 — {it.get('verified')!r} (허용 {' · '.join(WATCH_VERIFIED)})")
+        dt = it.get("date")
+        if dt is not None and not (isinstance(dt, str) and re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", dt)):
+            raise AtlasError(f"{w}: 날짜 꼴이 아니다 — {dt!r}")
+        sc = it.get("scenario") or []
+        if not isinstance(sc, list) or set(sc) - set("ABCDE"):
+            raise AtlasError(f"{w}: scenario 는 A–E 목록이다 — {sc!r}")
+        dg = it.get("digest")
+        if dg is not None and not (isinstance(dg, str) and (papers / f"{dg}.md").is_file()):
+            raise AtlasError(f"{w}: digest 가 없다 — {dg!r}")
+        e = {"id": iid, "topic": it["topic"], "kind": it["kind"], "title": _txt(it.get("title"), f"{w} title"),
+             "source": _txt(it.get("source"), f"{w} source"), "url": url, "date": dt,
+             "lang": it.get("lang") or "en", "why": _txt(it.get("why"), f"{w} why"),
+             "look_for": _txts(it.get("look_for"), f"{w} look_for"), "caveat": _txt(it.get("caveat"), f"{w} caveat"),
+             "scenario": sc, "verified": it["verified"]}
+        for k in ("duration", "title_note", "date_note"):
+            if it.get(k):
+                e[k] = _txt(it[k], f"{w} {k}")
+        if dg:
+            e["digest"] = dg
+        by_ver[it["verified"]] += 1
+        items.append(e)
+    if not items:
+        raise AtlasError("볼거리 items: 비었다")
+    gaps = [_txt(g, f"볼거리 gaps[{i}]") for i, g in enumerate(d.get("gaps") or [])]
+    return {"updated": d.get("updated"), "topics": topics, "kinds": kinds, "items": items, "gaps": gaps,
+            "counts": {"items": len(items), "by_verified": by_ver}}
+
+
+def build(pack=PACK, hub=HUB, reading_path=READING, papers=PAPERS, use_git=True, today=None,
+          explain_path=EXPLAIN, watch_path=WATCH) -> dict:
     prov = verify_pack(pack)
     data = parse_pack(pack)
     data["reading"] = reading(reading_path, papers)
     n_ours = attach_ours(data["claims"], data["reading"])
     data["branches"] = branches(hub_roles(hub), use_git=use_git)
+    data["explain"] = explainers(explain_path, pack, papers, [x["id"] for x in data["scenarios"]])
+    data["watch"] = watchlist(watch_path, papers)
     data["meta"] = {"generated": today or date.today().isoformat(), "tool": "tools/space/build_atlas.py",
                     "repo_head": (_git("rev-parse", "--short=12", "HEAD") or None) if use_git else None,
                     "pack": prov, "counts": {"scenarios": len(data["scenarios"]), "hypotheses": len(data["hypotheses"]),
                                              "claims": len(data["claims"]), "reading": len(data["reading"]["items"]),
                                              "ours": n_ours,
-                                             "compute_gates": len(data["compute_gates"]), "decisions": len(data["decisions"])}}
+                                             "compute_gates": len(data["compute_gates"]), "decisions": len(data["decisions"]),
+                                             "explain_cells": sum(data["explain"]["counts"].values()),
+                                             "watch": data["watch"]["counts"]["items"]}}
     return data
 
 
@@ -372,6 +523,56 @@ def selftest() -> int:
                 check(f"우리 판정 음성 — {name}", msg in str(e))
             except Exception as e:  # 다른 예외로 죽어도 '잡았다' 가 아니다 — 검사 문구로만 통과
                 check(f"우리 판정 음성 — {name} (다른 예외 {type(e).__name__})", False)
+        # 설명 · 볼거리 — 양성
+        ex = d["explain"]
+        check("설명 A–E · 비교 행 ≥ 5 · 칸마다 표지", sorted(ex["scenarios"]) == list("ABCDE") and len(ex["compare_ab"]["rows"]) >= 5
+              and sum(ex["counts"].values()) == d["meta"]["counts"]["explain_cells"] > 0)
+        check("설명 기획 칸은 quote · 문헌 칸은 slug 를 단다",
+              all(("quote" in f) == (f["basis"] == "기획") and ("slug" in f) == (f["basis"] == "문헌")
+                  for s_ in ex["scenarios"].values() for f in s_["facts"]))
+        wl = d["watch"]
+        check("볼거리 ≥ 20 · id 유일 · 확인 수준 합 일치", wl["counts"]["items"] >= 20 and
+              len({x["id"] for x in wl["items"]}) == wl["counts"]["items"] == sum(wl["counts"]["by_verified"].values()))
+        # 설명 · 볼거리 — 음성 (어긋나면 멈춘다 · 문구로 판정)
+        exd = json.loads(EXPLAIN.read_text(encoding="utf-8"))
+        def ex_case(name, mut, msg):
+            doc3 = json.loads(json.dumps(exd))
+            mut(doc3)
+            pth = Path(td) / "ex.json"
+            pth.write_text(json.dumps(doc3, ensure_ascii=False), encoding="utf-8")
+            try:
+                explainers(pth, PACK, PAPERS, list("ABCDE"))
+                check(f"설명 음성 — {name}", False)
+            except AtlasError as e:
+                check(f"설명 음성 — {name}", msg in str(e))
+        fa = lambda doc3, sid="A": doc3["scenarios"][sid]["facts"]
+        ex_case("표지 어휘 밖", lambda x: fa(x)[0].update(basis="추정"), "근거 표지가 어휘 밖")
+        ex_case("기획 인용이 원문에 없다", lambda x: fa(x)[0].update(quote=fa(x)[0]["quote"] + "!"), "02 원문에 없다")
+        ex_case("기획 칸에 quote 없음", lambda x: fa(x)[0].pop("quote"), "02 원문에 없다")
+        ex_case("문헌 slug digest 없음", lambda x: next(f for f in fa(x) if f["basis"] == "문헌").update(slug="no_such_digest_2026"), "digest 가 없다")
+        ex_case("계산 칸에 slug", lambda x: next(f for f in fa(x) if f["basis"] == "계산").update(slug="miyazawa2025_iss_assb_demo"), "slug 는 문헌 칸에만")
+        ex_case("자리표시 글", lambda x: x["scenarios"]["B"]["opinion"].append("응답 시간은 확인 예정"), "자리표시 글")
+        ex_case("시나리오 하나 빠짐", lambda x: x["scenarios"].pop("E"), "기획 표와 다르다")
+        ex_case("비교 칸 표지 어휘 밖", lambda x: x["compare_ab"]["rows"][0]["A"].update(basis="의견"), "근거 표지가 어휘 밖")
+        wld = json.loads(WATCH.read_text(encoding="utf-8"))
+        def wl_case(name, mut, msg):
+            doc4 = json.loads(json.dumps(wld))
+            mut(doc4)
+            pth = Path(td) / "wl.json"
+            pth.write_text(json.dumps(doc4, ensure_ascii=False), encoding="utf-8")
+            try:
+                watchlist(pth, PAPERS)
+                check(f"볼거리 음성 — {name}", False)
+            except AtlasError as e:
+                check(f"볼거리 음성 — {name}", msg in str(e))
+        wl_case("http 주소", lambda x: x["items"][0].update(url=x["items"][0]["url"].replace("https://", "http://")), "https 주소가 아니다")
+        wl_case("javascript 주소", lambda x: x["items"][0].update(url="javascript:alert(1)"), "https 주소가 아니다")
+        wl_case("id 중복", lambda x: x["items"].append(dict(x["items"][0])), "id 중복")
+        wl_case("주제 밖", lambda x: x["items"][1].update(topic="nowhere"), "주제가 topics 에 없다")
+        wl_case("verified 밖", lambda x: x["items"][1].update(verified="maybe"), "verified 가 어휘 밖")
+        wl_case("날짜 꼴", lambda x: x["items"][1].update(date="Nov 2026"), "날짜 꼴이 아니다")
+        wl_case("자리표시 글", lambda x: x["items"][2].update(why="TBD"), "자리표시 글")
+        wl_case("없는 digest", lambda x: x["items"][2].update(digest="no_such_digest_2026"), "digest 가 없다")
         # 음성 ⑤ 허브 §4 행이 모자라면 멈춘다
         hb = Path(td) / "hub.md"
         hb.write_text(HUB.read_text(encoding="utf-8").replace("| bms (", "| bmsX ("), encoding="utf-8")
@@ -409,7 +610,8 @@ def main():
     m = d["meta"]["counts"]
     print(f"→ {out.relative_to(REPO)} · 시나리오 {m['scenarios']} · 가설 {m['hypotheses']} · 주장 {m['claims']} · "
           f"읽기 목록 {m['reading']} · 방열판 재현 {d['radiator']['reproduced']} · "
-          f"가지 받아짐 {sum(b['fetched'] for b in d['branches'])}/{len(d['branches'])}")
+          f"가지 받아짐 {sum(b['fetched'] for b in d['branches'])}/{len(d['branches'])} · "
+          f"설명 칸 {m['explain_cells']} · 볼거리 {m['watch']}")
 
 
 if __name__ == "__main__":

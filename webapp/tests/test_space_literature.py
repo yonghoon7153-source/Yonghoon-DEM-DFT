@@ -216,3 +216,43 @@ def test_literature_shows_missing_digest(client, tmp_path, monkeypatch, reading)
     monkeypatch.setattr(D, "SPACE_LIST", lst)
     html = client.get("/literature").data.decode()
     assert 'data-space-count="missing">1<' in html and "⚠ digest 없음" in html
+
+
+# ── ⑦ 시나리오 자세히 보기 · A 대 B · 볼거리 (2026-11-29) ────────────────────
+#  내용 한 곳 = space/content/*.json · 검사는 tools/space/build_atlas.py 의 explainers() · watchlist() (우주 사이트와 같은 판정)
+def test_literature_renders_space_extras(client):
+    x = D.space_extras()
+    assert x["error"] is None, x["error"]
+    html = client.get("/literature").data.decode()
+    assert 'id="spacex"' in html and "data-space-compare" in html and "data-space-watch" in html
+    for sid in "ABCDE":
+        assert f'data-space-scen="{sid}"' in html, sid
+    for it in x["watch"]["items"]:
+        assert f'data-watch-id="{it["id"]}"' in html, it["id"]
+    # 칸마다 근거 표지가 하나씩 — 설명 칸 + 비교 칸 (A · B) 수와 같아야 한다
+    n_cells = sum(len(s["facts"]) for s in x["explain"]["scenarios"].values()) + 2 * len(x["explain"]["compare_ab"]["rows"])
+    assert html.count('data-basis="') == n_cells
+
+
+def test_space_extras_error_is_visible(client, tmp_path, monkeypatch):
+    """음성: 근거 표지가 어휘 밖이면 내용을 비우고 화면에 ⚠ 를 그린다 (옛 내용을 조용히 보이지 않는다)."""
+    import shutil
+    shutil.copy(D.SPACE_CONTENT / "watchlist.json", tmp_path / "watchlist.json")
+    ex = json.loads((D.SPACE_CONTENT / "scenario_explainers.json").read_text(encoding="utf-8"))
+    ex["scenarios"]["A"]["facts"][0]["basis"] = "추정"
+    (tmp_path / "scenario_explainers.json").write_text(json.dumps(ex, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(D, "SPACE_CONTENT", tmp_path)
+    html = client.get("/literature").data.decode()
+    assert "data-space-x-error" in html and "근거 표지가 어휘 밖" in html
+    assert 'data-space-scen="A"' not in html
+
+
+def test_space_watch_links_are_https_only(tmp_path):
+    """음성: 볼거리에 javascript: · http: 주소가 들어오면 검사가 막는다 (화면이 링크로 그리기 전에)."""
+    wl = json.loads((D.SPACE_CONTENT / "watchlist.json").read_text(encoding="utf-8"))
+    (tmp_path / "scenario_explainers.json").write_text((D.SPACE_CONTENT / "scenario_explainers.json").read_text(encoding="utf-8"), encoding="utf-8")
+    for bad in ("javascript:alert(1)", "http://example.com/x"):
+        wl["items"][0]["url"] = bad
+        (tmp_path / "watchlist.json").write_text(json.dumps(wl, ensure_ascii=False), encoding="utf-8")
+        x = D.space_extras(content_dir=tmp_path)
+        assert x["watch"] is None and "https 주소가 아니다" in (x["error"] or ""), bad

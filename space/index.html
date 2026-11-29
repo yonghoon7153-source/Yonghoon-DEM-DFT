@@ -1,241 +1,319 @@
 <title>우주배터리</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="LEO 우주 데이터센터를 위한 황화물 전고체전지 연구 — 임무 · 가설 · 모듈 · 로드맵 · 근거">
+<meta name="description" content="LEO 우주 데이터센터를 위한 황화물 전고체전지 연구 — 임무 · A 대 B · 가설 · 모듈 · 로드맵 · 근거 · 볼거리">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* Layout: corporate one-pager on a deep-space ground — full-bleed bands, a centered 1200px column, hairline rules,
-   mono eyebrows. One warm accent (gold, after spacecraft MLI foil) and one cool data colour (ion blue for orbits). */
+/* One committed dark look: a deep-space ground, one warm accent (gold, after MLI foil) and one cool data colour (ion blue).
+   Design rules for this page (kb/methodology/design_judgment_2026_11_29.md): no eyebrow labels over headings, no section
+   numbers, no single-word emphasis in headings, no arrow glyphs on links, boxes only where they group something. */
 :root {
   color-scheme: dark;
-  --void: #04060b;   --hull: #0a0f1c;   --hull2: #101828;
-  --line: rgba(244, 239, 230, .12);     --line2: rgba(244, 239, 230, .22);
-  --text: #f4efe6;   --mute: #b6bdca;   --faint: #8b95a8;
-  --gold: #f2b632;   --gold-ink: #1a1305; --ion: #73d2ff; --ember: #e0735a; --ok: #7fd49b;
-  --display: "Space Grotesk", "Noto Sans KR", "Segoe UI", system-ui, sans-serif;
+  --void: #05070d;  --hull: #0b1020;  --hull2: #111a2e;
+  --line: rgba(238, 232, 224, .10);  --line2: rgba(238, 232, 224, .22);  --line3: rgba(238, 232, 224, .46);
+  --text: #eeeae3;  --mute: #b4bcc9;  --faint: #8f99ab;
+  --gold: #f2b632;  --gold-ink: #1a1305;  --ion: #7dd3fc;  --ember: #f29079;  --ok: #8ad8a5;  --plum: #c9b8ff;
+  --display: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
   --body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --col: 1200px;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --col: 1180px;  --r: 10px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { background: var(--void); color: var(--text); font: 400 17px/1.75 var(--body); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(4, 6, 11, .92); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(5, 7, 13, .94); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 .wrap { max-width: var(--col); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { font: 600 13px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-.mono { font-family: var(--mono); }
-h1, h2, h3 { text-wrap: balance; margin: 0; }
-h2 { font: 700 clamp(28px, 3.4vw, 42px)/1.3 var(--body); letter-spacing: -.015em; }
-.lead { color: var(--mute); max-width: 60ch; margin: 14px 0 0; font-size: 18px; line-height: 1.75; }
-section.band { border-top: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); position: relative; }
-.sec-head { display: grid; gap: 10px; margin-bottom: 40px; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+h2 { font: 700 clamp(28px, 3.3vw, 40px)/1.3 var(--body); letter-spacing: -.012em; }
+h3 { font: 700 21px/1.45 var(--body); }
+h4 { font: 700 15.5px/1.5 var(--body); color: var(--text); }
+p { margin: 0; }
+.lead { color: var(--mute); max-width: 62ch; font-size: 18px; line-height: 1.75; }
+.note { font-size: 15px; color: var(--faint); line-height: 1.7; }
+section.band { border-top: 1px solid var(--line); padding-block: clamp(64px, 8.5vw, 112px); scroll-margin-top: 64px; }
+.sec-head { display: grid; gap: 14px; margin-bottom: 40px; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* nav */
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(4, 6, 11, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 20px; height: 62px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; }
-.brand b { font: 700 16px/1 var(--body); letter-spacing: .01em; }
-.brand small { font: 600 10.5px/1 var(--display); letter-spacing: .18em; color: var(--mute); display: block; margin-top: 5px; }
-.links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(5, 7, 13, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: none; font: 700 16.5px/1 var(--body); }
+.links { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .links::-webkit-scrollbar { display: none; }
-.links a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--mute); padding: 8px 13px; border-radius: 99px; white-space: nowrap; }
-.links a:hover, .links a.on { color: var(--text); background: rgba(244, 239, 230, .06); }
-.phase-pill { flex: none; font: 600 12px/1 var(--display); letter-spacing: .12em; color: var(--gold); border: 1px solid rgba(242, 182, 50, .45); padding: 8px 11px; border-radius: 99px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 15px; font-weight: 500; color: var(--mute); padding: 0 12px; border-radius: 8px; white-space: nowrap; }
+.links a:hover, .links a.on { color: var(--text); background: rgba(238, 232, 224, .07); }
+.status { flex: none; font: 500 13.5px/1 var(--body); color: var(--gold); border: 1px solid rgba(242, 182, 50, .5); padding: 8px 12px; border-radius: 99px; }
 
 /* hero */
-.hero { position: relative; overflow: hidden; min-height: min(860px, 92vh); display: flex; align-items: flex-end; }
+.hero { position: relative; overflow: hidden; min-height: min(820px, 90vh); display: flex; align-items: flex-end; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero .wrap { position: relative; width: 100%; padding-block: 120px 56px; }
-.hero h1 { font: 700 clamp(38px, 6vw, 80px)/1.06 var(--display); letter-spacing: -.025em; max-width: 14ch; margin-top: 18px; }
-.hero h1 em { font-style: normal; color: var(--gold); }
-.hero .lead { color: #d6d9df; font-size: clamp(17px, 1.5vw, 20px); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 16px/1 var(--body); padding: 16px 24px; border-radius: 4px; border: 1px solid var(--line2); background: rgba(10, 15, 28, .6); color: var(--text); }
+.hero .wrap { position: relative; width: 100%; padding-block: 120px 52px; display: grid; gap: 22px; }
+.hero h1 { font: 700 clamp(36px, 5.4vw, 72px)/1.12 var(--body); letter-spacing: -.02em; max-width: 13ch; }
+.hero .lead { color: #d8dbe1; font-size: clamp(17px, 1.45vw, 19.5px); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; text-decoration: none; font: 700 16px/1 var(--body); padding: 0 24px; border-radius: 8px; border: 1px solid var(--line3); background: rgba(11, 16, 32, .55); color: var(--text); transition: background .2s, border-color .2s, transform .2s; }
+.btn:hover { border-color: var(--text); transform: translateY(-1px); }
 .btn.primary { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
-.btn:hover { transform: translateY(-1px); }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--line2); }
-.stat { padding: 18px 18px 6px 0; }
+.btn.primary:hover { background: #ffc94d; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 34px; border-top: 1px solid var(--line2); }
+.stat { padding: 18px 18px 4px 0; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: 18px; }
-.stat b { display: block; font: 600 clamp(32px, 3.6vw, 48px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.stat b { display: block; font: 600 clamp(30px, 3.4vw, 46px)/1 var(--display); font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 8px; font-size: 15px; color: var(--mute); }
 
-/* mission */
-.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-.tab { font: 500 15px/1.3 var(--body); color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 11px 17px; cursor: pointer; text-align: left; }
-.tab b { font: 700 14px/1 var(--display); color: var(--ion); margin-right: 8px; }
-.tab[aria-selected="true"] { color: var(--text); border-color: var(--ion); background: rgba(115, 210, 255, .08); }
-.mission-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; align-items: stretch; }
-.viz { position: relative; border: 1px solid var(--line); border-radius: 6px; background: radial-gradient(120% 90% at 30% 20%, #0e1730, var(--hull) 60%); min-height: 340px; overflow: hidden; }
-.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.viz .tag { position: absolute; left: 16px; top: 14px; font: 600 12.5px/1 var(--display); letter-spacing: .14em; color: var(--mute); }
-.scen-card { display: grid; gap: 18px; align-content: start; }
-.scen-card h3 { font: 700 26px/1.4 var(--body); }
-.kv { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px 18px; border-top: 1px solid var(--line); padding-top: 18px; }
-.kv dt { font: 600 13px/1.7 var(--display); letter-spacing: .1em; color: var(--mute); text-transform: uppercase; }
-.kv dd { margin: 0; min-width: 0; }
+/* segmented scenario picker */
+.seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--hull); border: 1px solid var(--line); border-radius: 12px; }
+.seg button { display: grid; gap: 2px; text-align: left; min-height: 64px; padding: 10px 14px; border: 0; border-radius: 9px; background: transparent; color: var(--mute); font: 500 14.5px/1.4 var(--body); cursor: pointer; transition: background .2s, color .2s; }
+.seg button b { font: 700 15px/1 var(--display); color: var(--ion); }
+.seg button:hover { color: var(--text); background: rgba(238, 232, 224, .04); }
+.seg button[aria-selected="true"] { background: var(--hull2); color: var(--text); box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .5); }
+.mission-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 36px; margin-top: 24px; align-items: start; }
+.viz { position: relative; margin: 0; border-radius: var(--r); background: radial-gradient(120% 90% at 28% 18%, #0f1a33, #080d1a 62%); min-height: 470px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (min-width: 981px) { .viz { position: sticky; top: 76px; } }
+.scen-card { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.scen-card h3 { font: 700 25px/1.4 var(--body); }
+.scen-card h3 small { display: block; font: 500 15px/1.5 var(--body); color: var(--mute); margin-top: 4px; }
+.headline { font-size: 17.5px; line-height: 1.7; color: var(--text); }
+.kv { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px 18px; border-top: 1px solid var(--line); padding-top: 18px; margin: 0; }
+.kv dt { font: 700 14.5px/1.7 var(--body); color: var(--mute); }
+.kv dd { margin: 0; min-width: 0; font-size: 16px; line-height: 1.7; }
 
-.calc { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.calc .in { padding: 28px; background: var(--hull); display: grid; gap: 16px; align-content: start; }
-.calc .out { padding: 28px; background: linear-gradient(160deg, #111a2e, #0a0f1c); display: grid; gap: 18px; align-content: start; }
-.field { display: grid; gap: 6px; }
-.field label { display: flex; justify-content: space-between; gap: 12px; font-size: 15.5px; color: var(--mute); }
-.field label output { font-family: var(--mono); color: var(--text); font-variant-numeric: tabular-nums; }
-input[type="range"] { width: 100%; accent-color: var(--gold); }
-.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-.ro { background: #0b1222; padding: 16px; }
+/* 자세히 보기 */
+.more { border-top: 1px solid var(--line); }
+.more > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font: 700 16px/1.4 var(--body); color: var(--gold); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after, .witem > summary::after, .gaps > summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.more[open] > summary::after, .witem[open] > summary::after, .gaps[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.more-body { display: grid; gap: 22px; padding: 2px 0 8px; }
+.more-body section { display: grid; gap: 10px; }
+.plain p { color: var(--mute); font-size: 16px; line-height: 1.8; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.facts li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.7; color: var(--mute); }
+.facts li:last-child { border-bottom: 0; }
+.bs { font: 700 13px/1.75 var(--body); white-space: nowrap; }
+.b-plan { color: var(--gold); } .b-lit { color: var(--ion); } .b-calc { color: var(--ok); } .b-ext { color: var(--faint); text-decoration: underline dotted; text-underline-offset: 4px; }
+.opinion { border-left: 2px solid var(--plum); padding: 2px 0 2px 16px; display: grid; gap: 10px; }
+.opinion h4, .opinion h3 { color: var(--plum); }
+.opinion p { font-size: 16px; line-height: 1.8; color: var(--text); }
+.legend-bs { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--faint); }
+.legend-bs span { white-space: nowrap; }
+.inline-link { color: var(--ion); text-underline-offset: 4px; }
+
+/* A vs B */
+.cmp { border-top: 1px solid var(--line2); }
+.cmp-row { display: grid; grid-template-columns: 11em minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.cmp-head { padding: 12px 0; }
+.cmp-head span { font: 700 15px/1.4 var(--body); color: var(--mute); }
+.cmp-head .ha { color: var(--ion); } .cmp-head .hb { color: var(--gold); }
+.cmp .ax { font: 700 15.5px/1.6 var(--body); }
+.cmp .cell { display: grid; gap: 4px; align-content: start; min-width: 0; font-size: 15.5px; line-height: 1.7; color: var(--mute); }
+.cmp .cell .who { display: none; font: 700 13px/1.4 var(--display); }
+.cmp .cell.ca .who { color: var(--ion); } .cmp .cell.cb .who { color: var(--gold); }
+.cmp-after { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; margin-top: 44px; align-items: start; }
+
+/* calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); border-radius: var(--r); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.calc .in { padding: 26px; background: var(--hull); display: grid; gap: 14px; align-content: start; }
+.calc .out { padding: 26px; background: linear-gradient(160deg, #111a2e, #0b1020); display: grid; gap: 16px; align-content: start; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button { min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line3); background: transparent; color: var(--text); font: 500 14.5px/1 var(--body); cursor: pointer; }
+.presets button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.field { display: grid; gap: 2px; }
+.field label { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--mute); }
+.field label output { font-family: var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
+input[type="range"] { width: 100%; height: 30px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+.readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border-radius: 8px; overflow: hidden; }
+.ro { background: #0c1324; padding: 14px 16px; }
 .ro span { font-size: 14.5px; color: var(--mute); }
-.ro b { display: block; margin-top: 6px; font: 600 30px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.ro b { display: block; margin-top: 6px; font: 600 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
 .ro b small { font: 500 15px var(--body); color: var(--mute); margin-left: 4px; }
 .ro.hi b { color: var(--gold); }
-.bar { height: 10px; border-radius: 99px; background: rgba(244, 239, 230, .08); overflow: hidden; }
+.bar { height: 8px; border-radius: 99px; background: rgba(238, 232, 224, .08); overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ion), var(--gold)); width: 0; transition: width .3s; }
-.badge { display: inline-flex; align-items: center; gap: 8px; font: 500 14.5px/1.55 var(--body); color: var(--ok); border: 1px solid rgba(127, 212, 155, .35); background: rgba(127, 212, 155, .07); padding: 9px 14px; border-radius: 10px; }
-.badge.bad { color: var(--ember); border-color: rgba(224, 115, 90, .4); background: rgba(224, 115, 90, .08); }
-.note { font-size: 15px; color: var(--faint); line-height: 1.7; }
+.range-line { font-size: 15px; color: var(--text); }
+.ok-line { font-size: 14.5px; color: var(--ok); }
+.bad-line { font-size: 14.5px; color: var(--ember); }
 
 /* cell */
 .cell-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
-.stack { position: relative; height: 420px; perspective: 1200px; overflow: hidden; }
+.stack { position: relative; height: 400px; perspective: 1200px; overflow: hidden; }
 .layers { position: absolute; left: 50%; top: 64%; width: 210px; height: 210px; margin: -105px 0 0 -105px; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-40deg); }
 .layer { position: absolute; inset: 0; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16); transform: translateZ(calc(var(--z) * 1px)); transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .3s, filter .3s; filter: saturate(.85) brightness(.85); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
 .layer.lit { transform: translateZ(calc(var(--z) * 1px + 22px)); box-shadow: 0 0 0 1px var(--gold), 0 0 40px rgba(242, 182, 50, .4); filter: none; }
-.L-plate  { background: linear-gradient(135deg, #3a4150, #232834); }
-.L-cc     { background: linear-gradient(135deg, #b98a4d, #7a5a2f); }
-.L-cath   { background: repeating-linear-gradient(45deg, #23324f 0 6px, #2c3f63 6px 12px); }
-.L-sep    { background: linear-gradient(135deg, #d9c99a, #a8946a); }
-.L-anode  { background: repeating-linear-gradient(-45deg, #2b2b2e 0 5px, #4a4a50 5px 10px); }
-.legend { display: flex; list-style: none; margin: 0; padding: 0; gap: 10px 18px; flex-wrap: wrap; justify-content: center; font: 500 13.5px/1.5 var(--body); color: var(--mute); }
-.legend li.lit { color: var(--gold); }
+.L-plate { background: linear-gradient(135deg, #3a4150, #232834); }
+.L-cc { background: linear-gradient(135deg, #b98a4d, #7a5a2f); }
+.L-cath { background: repeating-linear-gradient(45deg, #23324f 0 6px, #2c3f63 6px 12px); }
+.L-sep { background: linear-gradient(135deg, #d9c99a, #a8946a); }
+.L-anode { background: repeating-linear-gradient(-45deg, #2b2b2e 0 5px, #4a4a50 5px 10px); }
+.legend { display: flex; list-style: none; margin: 0; padding: 0; gap: 8px 18px; flex-wrap: wrap; justify-content: center; font: 500 14px/1.5 var(--body); color: var(--mute); }
 .legend li { display: flex; align-items: center; gap: 6px; }
-.legend i { width: 14px; height: 10px; border-radius: 2px; border: 1px solid rgba(255,255,255,.18); }
-.hyps { display: grid; gap: 10px; }
-.hyp { border: 1px solid var(--line); border-radius: 6px; background: var(--hull); }
-.hyp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 12px; padding: 16px 18px; align-items: baseline; }
+.legend li.lit { color: var(--gold); }
+.legend i { width: 14px; height: 10px; border-radius: 2px; border: 1px solid rgba(255, 255, 255, .18); }
+.hyps { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.hyp { border-bottom: 1px solid var(--line); }
+.hyp summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.8em minmax(0, 1fr); gap: 12px; padding: 16px 0; align-items: baseline; font-size: 16.5px; line-height: 1.6; }
 .hyp summary::-webkit-details-marker { display: none; }
 .hyp summary b { font: 700 15px/1 var(--display); color: var(--gold); }
-.hyp[open] { border-color: rgba(242, 182, 50, .45); }
-.hyp .body { padding: 0 18px 18px calc(18px + 3.2em + 12px); display: grid; gap: 10px; font-size: 15.5px; line-height: 1.7; color: var(--mute); }
-.hyp .body strong { color: var(--text); font-weight: 600; }
+.hyp[open] summary { color: var(--text); }
+.hyp .body { padding: 0 0 18px calc(2.8em + 12px); display: grid; gap: 10px; font-size: 15.5px; line-height: 1.75; color: var(--mute); }
+.hyp .body strong { color: var(--text); font-weight: 700; }
 
 /* station */
-.truss { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.truss::before { content: ""; position: absolute; left: 4%; right: 4%; top: 46px; height: 2px; background: repeating-linear-gradient(90deg, var(--line2) 0 10px, transparent 10px 16px); }
-.mod { position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--hull); padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.mod .port { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); background: radial-gradient(circle at 35% 30%, #1c2a46, #0b1222); font: 700 12.5px/1 var(--display); color: var(--ion); letter-spacing: .06em; }
-.mod h3 { font: 700 20px/1.3 var(--body); }
-.mod p { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--mute); }
+.truss { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.mod { display: grid; gap: 10px; align-content: start; min-width: 0; padding-top: 18px; border-top: 2px solid var(--line2); }
+.mod .port { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #1c2a46, #0b1222); box-shadow: inset 0 0 0 1px var(--line2); font: 700 12.5px/1 var(--display); color: var(--ion); }
+.mod h3 { font: 700 19px/1.35 var(--body); }
+.mod p { font-size: 15.5px; line-height: 1.65; color: var(--mute); }
 .mod .ref { font: 400 12.5px/1.55 var(--mono); color: var(--faint); word-break: break-all; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font: 600 12.5px/1 var(--display); padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line2); color: var(--text); }
-.chip.g { border-color: rgba(242, 182, 50, .5); color: var(--gold); }
+.chip { font: 600 12.5px/1 var(--display); padding: 6px 10px; border-radius: 99px; border: 1px solid rgba(242, 182, 50, .5); color: var(--gold); }
+.tbl-wrap { overflow-x: auto; margin-top: 44px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.65; }
+th, td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 700 14.5px/1.4 var(--body); color: var(--mute); border-bottom-color: var(--line2); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; font-family: var(--display); color: var(--text); }
 
 /* roadmap */
-.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line2); counter-reset: ph; }
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line2); }
 .ph { position: relative; padding: 26px 22px 0 0; }
-.ph::before { counter-increment: ph; content: "0" counter(ph); display: block; font: 700 14px/1 var(--display); color: var(--gold); letter-spacing: .14em; margin-bottom: 14px; }
 .ph::after { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--void); border: 2px solid var(--gold); }
-.ph h3 { font: 700 20px/1.4 var(--body); }
-.ph p { color: var(--mute); font-size: 15.5px; line-height: 1.7; margin: 10px 0 0; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; margin-top: 64px; }
+.ph h3 { font: 700 19px/1.4 var(--body); }
+.ph p { color: var(--mute); font-size: 15.5px; line-height: 1.7; margin-top: 10px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 44px; margin-top: 64px; }
+.split h3 { margin-bottom: 14px; }
 .g0 { display: grid; gap: 12px; }
-.g0 div { border-left: 2px solid var(--gold); padding: 4px 0 4px 14px; }
-.g0 b { display: block; font-weight: 600; }
+.g0 div { border-left: 2px solid var(--gold); padding: 2px 0 2px 14px; }
+.g0 b { display: block; font-weight: 700; }
 .g0 span { color: var(--mute); font-size: 15.5px; line-height: 1.7; }
-.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.65; }
-th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font: 600 14px/1.4 var(--body); letter-spacing: .02em; color: var(--mute); background: var(--hull); }
-tr:last-child td { border-bottom: 0; }
-th:first-child, td:first-child { white-space: nowrap; }
+.split .tbl-wrap { margin-top: 0; }
 
-/* evidence */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.flt { font: 500 15px/1 var(--body); padding: 10px 15px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--mute); cursor: pointer; }
-.flt[aria-pressed="true"] { color: var(--text); border-color: var(--text); }
-.flt i { font-style: normal; font-family: var(--mono); margin-left: 6px; color: var(--faint); }
-.claims { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.claim { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.claim .id { font: 600 14px/1 var(--mono); color: var(--faint); }
-.claim .t { min-width: 0; }
-.claim .t a { color: var(--mute); font-size: 14.5px; text-decoration: none; border-bottom: 1px dotted var(--faint); word-break: break-word; }
-.pill { font: 600 12px/1 var(--display); letter-spacing: .06em; padding: 7px 10px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
+/* evidence + watch filters */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.flt { min-height: 44px; font: 500 14.5px/1 var(--body); padding: 0 14px; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--mute); cursor: pointer; }
+.flt[aria-pressed="true"] { color: var(--void); background: var(--text); border-color: var(--text); }
+.flt i { font-style: normal; font-family: var(--display); margin-left: 6px; opacity: .75; }
+.claims { display: grid; border-top: 1px solid var(--line); margin-top: 18px; }
+.claim { display: grid; grid-template-columns: 4em minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.claim .id { font: 600 14px/1 var(--display); color: var(--faint); }
+.claim .t { min-width: 0; display: grid; gap: 4px; }
+.claim .t a { color: var(--mute); font-size: 14.5px; text-underline-offset: 3px; text-decoration-color: var(--line3); word-break: break-word; }
+.pill { font: 600 12.5px/1 var(--display); padding: 7px 10px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
 .s-VERIFIED { color: var(--ok); } .s-PARTIALLY { color: var(--gold); } .s-CONTRADICTED { color: var(--ember); }
 .s-HYPOTHESIS { color: var(--ion); } .s-UNVERIFIED { color: var(--mute); }
-.ours { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--line); }
+.ours { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--line2); }
 .ours summary { cursor: pointer; font-size: 15px; line-height: 1.6; color: var(--text); }
-.ours summary > span { margin-right: 8px; }
+.ours summary .vb { font-weight: 700; margin-right: 6px; }
 .ours .src { color: var(--mute); font-size: 14.5px; }
-.ours .dt { color: var(--faint); font: 400 13px/1 var(--mono); white-space: nowrap; }
+.ours .dt { color: var(--faint); font: 400 13px/1 var(--display); margin-left: 6px; }
 .ours p { margin: 8px 0 2px; font-size: 14.5px; line-height: 1.7; color: var(--mute); }
-.vb { display: inline-block; font: 600 12px/1 var(--display); letter-spacing: .04em; padding: 6px 9px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
 .v-ok { color: var(--ok); } .v-part { color: var(--gold); } .v-bad { color: var(--ember); } .v-none { color: var(--mute); }
-.reading { margin-top: 72px; display: grid; gap: 20px; }
-.rcounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.rc { background: var(--hull); padding: 18px; }
-.rc b { display: block; font: 600 34px/1 var(--display); font-variant-numeric: tabular-nums; }
+.reading { margin-top: 72px; display: grid; gap: 18px; }
+.rcounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line2); }
+.rc { padding: 16px 16px 4px 0; }
+.rc + .rc { border-left: 1px solid var(--line); padding-left: 16px; }
+.rc b { display: block; font: 600 32px/1 var(--display); font-variant-numeric: tabular-nums; }
 .rc span { font-size: 15px; color: var(--mute); }
 .rlist { columns: 2 420px; column-gap: 40px; }
 .ritem { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
 .ritem .h { font-weight: 500; font-size: 16px; line-height: 1.55; }
-.ritem .m { font: 400 14px/1.55 var(--body); color: var(--faint); }
+.ritem .h a { text-decoration: none; }
+.ritem .h a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ritem .m { font-size: 14px; line-height: 1.55; color: var(--faint); }
 
-footer { border-top: 1px solid var(--line); padding-block: 48px 64px; color: var(--faint); font-size: 15px; }
+/* watch list */
+.wbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.linkbtn { min-height: 44px; padding: 0 4px; background: none; border: 0; color: var(--ion); font: 500 15px/1 var(--body); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.wlist { border-top: 1px solid var(--line2); margin-top: 18px; }
+.witem { border-bottom: 1px solid var(--line); }
+.witem > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 6.2em minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 0; min-height: 64px; }
+.witem > summary::-webkit-details-marker { display: none; }
+.witem > summary::after { color: var(--mute); }
+.wk { font: 700 13.5px/1.4 var(--body); color: var(--ion); }
+.wk.k-video { color: var(--ember); } .wk.k-talk { color: var(--plum); } .wk.k-paper, .wk.k-doc { color: var(--ok); }
+.wt { display: grid; gap: 2px; min-width: 0; }
+.wt b { font: 500 16.5px/1.5 var(--body); color: var(--text); }
+.wt span { font-size: 14px; color: var(--faint); }
+.wbody { display: grid; gap: 12px; padding: 0 0 20px calc(6.2em + 16px); font-size: 15.5px; line-height: 1.75; color: var(--mute); max-width: 920px; }
+.wbody ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.wbody .wc b { color: var(--text); margin-right: 6px; }
+.wfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; color: var(--faint); }
+.wopen { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--hull2); box-shadow: inset 0 0 0 1px var(--line3); color: var(--text); font: 700 15px/1 var(--body); text-decoration: none; }
+.wopen:hover { box-shadow: inset 0 0 0 1px var(--text); }
+.gaps { margin-top: 28px; border-top: 1px solid var(--line); }
+.gaps > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 52px; font: 700 16px/1.4 var(--body); color: var(--mute); }
+.gaps > summary::-webkit-details-marker { display: none; }
+.gaps ul { margin: 0 0 12px; padding-left: 1.1em; display: grid; gap: 6px; color: var(--mute); font-size: 15px; line-height: 1.7; }
+
+footer { border-top: 1px solid var(--line); padding-block: 44px 60px; color: var(--faint); font-size: 15px; }
 footer .wrap { display: grid; gap: 10px; }
-.err { margin: 0 auto; max-width: var(--col); padding: 14px 18px; border: 1px solid rgba(224, 115, 90, .45); color: var(--ember); border-radius: 6px; background: rgba(224, 115, 90, .07); font-size: 14px; }
+.err { margin: 0 auto; max-width: var(--col); padding: 14px 18px; color: var(--ember); border-radius: 8px; background: rgba(240, 143, 118, .08); box-shadow: inset 0 0 0 1px rgba(240, 143, 118, .45); font-size: 14.5px; }
 
-@media (max-width: 900px) {
-  .mission-grid, .calc, .cell-grid, .split { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 980px) {
+  .mission-grid, .calc, .cell-grid, .split, .cmp-after { grid-template-columns: minmax(0, 1fr); }
+  .seg { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .seg button span { display: none; }
+  .seg button { min-height: 48px; place-items: center; text-align: center; }
   .truss { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .truss::before { display: none; }
   .road { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
   .rcounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc:nth-child(3) { border-left: 0; padding-left: 0; }
 }
-@media (max-width: 560px) {
-  .phase-pill { display: none; }
+@media (max-width: 640px) {
+  .status { display: none; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .truss, .road { grid-template-columns: minmax(0, 1fr); }
   .readouts { grid-template-columns: minmax(0, 1fr); }
-  .claim { grid-template-columns: 3.4em minmax(0, 1fr); }
+  .claim { grid-template-columns: 3em minmax(0, 1fr); }
   .claim .pill { grid-column: 2; justify-self: start; }
-  .kv { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .kv dd { margin-bottom: 8px; }
-  .stack { height: 330px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .kv dd { margin-bottom: 10px; }
+  .facts li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .viz { min-height: 440px; }
+  .stack { height: 320px; }
+  .cmp-head { display: none; }
+  .cmp-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cmp .cell .who { display: block; }
+  .witem > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .witem > summary .wk { grid-column: 1 / -1; }
+  .wbody { padding-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .layer, .bar i, .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .layer, .bar i, .btn, .seg button { transition: none; } }
 </style>
 
 <nav class="nav" aria-label="주 메뉴">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="우주배터리 처음으로">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="6" fill="#f2b632"/><ellipse cx="15" cy="15" rx="13.5" ry="5.2" fill="none" stroke="#73d2ff" stroke-width="1.4" transform="rotate(-24 15 15)"/><circle cx="26.2" cy="9.6" r="1.8" fill="#f4efe6"/></svg>
-      <span><b>우주배터리</b><small>SPACE BATTERY</small></span>
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="6" fill="#f2b632"/><ellipse cx="15" cy="15" rx="13.5" ry="5.2" fill="none" stroke="#7dd3fc" stroke-width="1.4" transform="rotate(-24 15 15)"/><circle cx="26.2" cy="9.6" r="1.8" fill="#eeeae3"/></svg>
+      우주배터리
     </a>
     <div class="links" id="links">
-      <a href="#mission">임무</a><a href="#cell">셀</a><a href="#station">모듈</a><a href="#roadmap">로드맵</a><a href="#evidence">근거</a>
+      <a href="#mission">임무</a><a href="#compare">A 대 B</a><a href="#cell">셀</a><a href="#station">모듈</a><a href="#roadmap">로드맵</a><a href="#evidence">근거</a><a href="#watch">볼거리</a>
     </div>
-    <span class="phase-pill" id="phasePill">PHASE 0</span>
+    <span class="status" id="phasePill">Phase 0</span>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="eyebrow">Space-grade solid-state batteries · LEO data centers first</div>
-    <h1>Power that survives the <em>night side</em>.</h1>
-    <p class="lead">LEO 우주 데이터센터를 첫 대상으로, 황화물 전고체전지(Li₆PS₅Cl)가 저온 방치 · 반복 열사이클 · 고온 구동을 견디는지 열 · 화학 · 기계로 나누어 측정합니다. 실험에서 드러난 병목은 DFT · MLIP · DEM/FEM 으로 원인을 찾고 개선합니다.</p>
+    <h1>궤도의 밤을 견디는 전고체전지</h1>
+    <p class="lead">LEO 우주 데이터센터를 첫 대상으로, 황화물 전고체전지 (Li₆PS₅Cl) 가 저온 방치 · 반복 열사이클 · 고온 구동을 견디는지 열 · 화학 · 기계로 나누어 잽니다. 실험에서 드러난 병목은 DFT · MLIP · DEM/FEM 으로 원인을 찾고 개선합니다.</p>
     <div class="cta">
-      <a class="btn primary" href="#mission">임무 시나리오 보기 <span aria-hidden="true">→</span></a>
-      <a class="btn" href="#roadmap">연구 로드맵</a>
+      <a class="btn primary" href="#mission">임무 시나리오 보기</a>
+      <a class="btn" href="#watch">볼 만한 자료</a>
     </div>
     <div class="stats" id="stats">
       <div class="stat"><b data-k="scenarios">5</b><span>임무 시나리오</span></div>
       <div class="stat"><b data-k="hypotheses">6</b><span>검증 가설</span></div>
       <div class="stat"><b data-k="claims">30</b><span>근거 주장 (출처 대조)</span></div>
-      <div class="stat"><b data-k="reading">39</b><span>읽기 목록</span></div>
+      <div class="stat"><b data-k="watch">26</b><span>볼 만한 자료</span></div>
     </div>
   </div>
 </header>
@@ -246,22 +324,38 @@ footer .wrap { display: grid; gap: 10px; }
   <section class="band" id="mission" aria-labelledby="mission-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Mission</div>
         <h2 id="mission-h">다섯 가지 임무, 다섯 가지 배터리 역할</h2>
-        <p class="lead">우주의 바깥 온도와 위성 안 셀의 온도는 다릅니다. 각 임무가 배터리에 실제로 무엇을 요구하는지부터 나눕니다.</p>
+        <p class="lead">우주의 바깥 온도와 위성 안 셀의 온도는 다릅니다. 각 임무가 배터리에 실제로 무엇을 요구하는지부터 나눕니다. 시나리오를 고르면 그림과 설명이 함께 바뀝니다.</p>
       </div>
-      <div class="tabs" role="tablist" id="scenTabs" aria-label="임무 시나리오"></div>
+      <div class="seg" role="tablist" id="scenTabs" aria-label="임무 시나리오"></div>
       <div class="mission-grid">
-        <div class="viz"><canvas id="scenCanvas" aria-hidden="true"></canvas><span class="tag" id="scenTag">SCENARIO</span></div>
+        <figure class="viz" id="viz" role="img" aria-label="시나리오 그림"><canvas id="scenCanvas" aria-hidden="true"></canvas></figure>
         <div class="scen-card" id="scenCard" role="tabpanel" aria-live="polite"></div>
       </div>
+    </div>
+  </section>
 
-      <div class="calc" id="calc">
+  <section class="band" id="compare" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cmp-h">A 와 B — 무엇을 얻고 무엇을 잃나</h2>
+        <p class="lead" id="cmpLead"></p>
+      </div>
+      <div class="cmp" role="table" aria-label="시나리오 A 와 B 비교" id="cmp"></div>
+      <div class="cmp-after">
+        <div class="opinion" id="cmpOpinion"></div>
+        <p class="note legend-bs" id="cmpLegend"></p>
+      </div>
+
+      <div class="calc" id="calc" style="margin-top:64px">
         <div class="in">
-          <div class="eyebrow">Radiator calculator · planning model</div>
-          <h3 style="font:700 24px/1.4 var(--body)">배터리 방열판 계산기</h3>
-          <p class="note" style="margin:0">배터리를 더 높은 온도에서 운용하면 배터리 폐열을 버리는 방열판이 작아집니다. GPU 방열판은 그대로입니다. 기본값은 기획 문서의 조건과 같습니다.</p>
-          <div class="field"><label for="q"><span>배터리 폐열 Q</span> <output id="qv"></output></label><input id="q" type="range" min="5" max="200" step="1"></div>
+          <h3>배터리 방열판 계산기</h3>
+          <p class="note">배터리를 더 높은 온도에서 운용하면 배터리 폐열을 버리는 방열판이 작아집니다. GPU 방열판은 그대로입니다. A 와 B 의 예시 폐열로 바로 바꿔 볼 수 있습니다.</p>
+          <div class="presets" role="group" aria-label="예시 폐열">
+            <button type="button" data-q="5" aria-pressed="false">A 예 · 폐열 5 kW</button>
+            <button type="button" data-q="50" aria-pressed="false">B 예 · 폐열 50 kW</button>
+          </div>
+          <div class="field"><label for="q"><span>배터리 폐열 Q</span> <output id="qv"></output></label><input id="q" type="range" min="1" max="200" step="1"></div>
           <div class="field"><label for="eps"><span>방사율 ε</span> <output id="epsv"></output></label><input id="eps" type="range" min="0.70" max="0.95" step="0.01"></div>
           <div class="field"><label for="qenv"><span>외부 입사열 q<sub>env</sub></span> <output id="qenvv"></output></label><input id="qenv" type="range" min="0" max="250" step="5"></div>
           <div class="field"><label for="tlo"><span>낮은 운용 온도</span> <output id="tlov"></output></label><input id="tlo" type="range" min="-10" max="40" step="1"></div>
@@ -276,8 +370,9 @@ footer .wrap { display: grid; gap: 10px; }
             <div class="ro hi"><span>줄어든 방열판 질량</span><b id="dM">—</b></div>
           </div>
           <div class="bar" aria-hidden="true"><i id="dBar"></i></div>
-          <div id="reproBadge"></div>
-          <p class="note" style="margin:0">A = Q / (εσT⁴ − q<sub>env</sub>) — 한쪽 면 복사 · 회색체 1차 모델입니다. 실제 설계는 양면 복사 · 유효 방사율 · 핀 효율 · 궤도 시야율을 함께 봐야 하고, 팩 전체 질량 손익은 가압 구조 · 히터 · 셀 포장 질량까지 더해야 합니다 (가설 H6).</p>
+          <p class="range-line" id="rangeLine"></p>
+          <p id="reproLine"></p>
+          <p class="note">A = Q / (εσT⁴ − q<sub>env</sub>) — 한쪽 면 복사 · 회색체 1 차 모델입니다. 실제 설계는 양면 복사 · 유효 방사율 · 핀 효율 · 궤도 시야율을 함께 봐야 하고, 팩 전체 질량 손익은 가압 구조 · 히터 · 셀 포장 질량까지 더해야 합니다 (가설 H6).</p>
         </div>
       </div>
     </div>
@@ -286,7 +381,6 @@ footer .wrap { display: grid; gap: 10px; }
   <section class="band" id="cell" aria-labelledby="cell-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Cell</div>
         <h2 id="cell-h">한 셀 안에서 검증할 여섯 가설</h2>
         <p class="lead">가설마다 대조군과 반증 조건이 함께 정해져 있습니다. 가설을 열면 그 가설이 보는 층이 빛납니다.</p>
       </div>
@@ -303,8 +397,8 @@ footer .wrap { display: grid; gap: 10px; }
             </div>
           </div>
           <ul class="legend" id="legend">
-            <li data-l="plate"><i class="L-plate"></i>PRESSURE PLATE</li><li data-l="cc"><i class="L-cc"></i>CURRENT COLLECTOR</li><li data-l="cath"><i class="L-cath"></i>CATHODE · NCM | Li6PS5Cl</li>
-            <li data-l="sep"><i class="L-sep"></i>Li6PS5Cl SEPARATOR</li><li data-l="anode"><i class="L-anode"></i>ANODE · Ag–C / Si / GRAPHITE</li>
+            <li data-l="plate"><i class="L-plate"></i>Pressure plate</li><li data-l="cc"><i class="L-cc"></i>Current collector</li><li data-l="cath"><i class="L-cath"></i>Cathode · NCM | Li₆PS₅Cl</li>
+            <li data-l="sep"><i class="L-sep"></i>Li₆PS₅Cl separator</li><li data-l="anode"><i class="L-anode"></i>Anode · Ag–C / Si / graphite</li>
           </ul>
         </div>
         <div class="hyps" id="hyps"></div>
@@ -315,30 +409,28 @@ footer .wrap { display: grid; gap: 10px; }
   <section class="band" id="station" aria-labelledby="station-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Research station</div>
         <h2 id="station-h">다섯 개의 모듈, 하나의 연구</h2>
-        <p class="lead">각 모듈은 따로 운영되는 프로젝트입니다. 서로 합치지 않고, 이 사이트에서 연결만 합니다. 계산 게이트(K0–K5)가 모듈마다 어디에 걸리는지 함께 적었습니다.</p>
+        <p class="lead">각 모듈은 따로 운영되는 프로젝트입니다. 서로 합치지 않고, 이 사이트에서 연결만 합니다. 계산 게이트 (K0–K5) 가 모듈마다 어디에 걸리는지 함께 적었습니다.</p>
       </div>
       <div class="truss" id="truss"></div>
-      <div style="margin-top:40px" class="tbl-wrap"><table id="kTable"><thead><tr><th>계산 게이트</th><th>대상 · 주의</th><th>독립 검증 · 중단 기준</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl-wrap"><table id="kTable"><thead><tr><th>계산 게이트</th><th>대상 · 주의</th><th>독립 검증 · 중단 기준</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
   <section class="band" id="roadmap" aria-labelledby="road-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Roadmap</div>
         <h2 id="road-h">착수 점검에서 궤도까지</h2>
         <p class="lead">실제 시험 · 대규모 계산 · 외부 시설 예약은 연구자 승인 뒤에 시작합니다.</p>
       </div>
       <div class="road" id="road"></div>
       <div class="split">
         <div>
-          <div class="eyebrow" style="margin-bottom:14px">Gate G0 · pre-test checks</div>
+          <h3>착수 전 점검 (G0)</h3>
           <div class="g0" id="g0"></div>
         </div>
         <div>
-          <div class="eyebrow" style="margin-bottom:14px">Test tiers · scale</div>
+          <h3>실험 단계와 규모</h3>
           <div class="tbl-wrap"><table id="tierTable"><thead><tr><th>단계</th><th>규모</th><th>판정</th></tr></thead><tbody></tbody></table></div>
         </div>
       </div>
@@ -348,7 +440,6 @@ footer .wrap { display: grid; gap: 10px; }
   <section class="band" id="evidence" aria-labelledby="ev-h">
     <div class="wrap">
       <div class="sec-head">
-        <div class="eyebrow">Evidence</div>
         <h2 id="ev-h">근거 주장 30 건, 출처까지</h2>
         <p class="lead">오른쪽 상태는 기획 v3.1 이 매긴 것입니다. 우리가 원문을 직접 읽고 대조한 판정은 그 줄 아래 ‘우리 원문 대조’ 로 따로 붙습니다. 두 판정은 섞지 않습니다.</p>
       </div>
@@ -356,14 +447,27 @@ footer .wrap { display: grid; gap: 10px; }
       <div class="claims" id="claims"></div>
 
       <div class="reading">
-        <div class="sec-head" style="margin-bottom:0">
-          <div class="eyebrow">Reading list</div>
-          <h2 style="font-size:clamp(22px,2.6vw,30px)">읽기 목록</h2>
-          <p class="lead">논문 · 문서 · 기획 묶음 자료를 한 목록에서 관리합니다. 상태는 정리본(digest)이 있느냐로 정해집니다.</p>
-        </div>
+        <h3>읽기 목록</h3>
+        <p class="lead">논문 · 문서 · 기획 묶음 자료를 한 목록에서 관리합니다. 상태는 정리본 (digest) 이 있느냐로 정해집니다.</p>
         <div class="rcounts" id="rcounts"></div>
         <div class="rlist" id="rlist"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="watch" aria-labelledby="watch-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="watch-h">볼 만한 자료</h2>
+        <p class="lead">영상 · 강의 · 글을 주제별로 골랐습니다. 줄을 누르면 왜 볼 만한지, 무엇을 보면 되는지, 주의할 점이 펼쳐집니다.</p>
+      </div>
+      <div class="wbar">
+        <div class="filters" id="wTopics" role="group" aria-label="주제로 거르기"></div>
+        <button class="linkbtn" id="wAll" type="button">모두 펴기</button>
+      </div>
+      <div class="wlist" id="wList"></div>
+      <details class="gaps" id="wGaps"><summary>아직 못 찾은 자료</summary><ul></ul></details>
+      <p class="note" id="wNote" style="margin-top:18px"></p>
     </div>
   </section>
 </main>
@@ -371,8 +475,8 @@ footer .wrap { display: grid; gap: 10px; }
 <footer>
   <div class="wrap">
     <div><b style="color:var(--text)">우주배터리</b> · 독립 웹앱</div>
-    <div id="prov" class="mono" style="font-size:13.5px"></div>
-    <div>기획 수치는 기획 문서의 1차 모델 계산입니다. 이 사이트는 우리 계산 결과값을 싣지 않습니다.</div>
+    <div id="prov" style="font: 400 13.5px/1.6 var(--mono)"></div>
+    <div>기획 수치는 기획 문서의 1 차 모델 계산입니다. 이 사이트는 우리 DFT · MD 계산 결과값을 싣지 않습니다. 궤도 식 시간처럼 '우리 산수' 로 표시한 값은 식과 가정을 함께 적었습니다.</div>
   </div>
 </footer>
 
@@ -384,11 +488,12 @@ footer .wrap { display: grid; gap: 10px; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const DPR = () => Math.min(2, window.devicePixelRatio || 1);
   const SIGMA = 5.670374419e-8;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 개인 창 · 막힌 저장소 */ } } };
 
-  // ── shared canvas helper: size to box, run a draw(t) loop only while visible ──
+  // ── canvas helper: size to box, run draw(t) only while visible ──
   function stage(canvas, draw) {
     const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, raf = 0, vis = true, t0 = performance.now();
+    let w = 0, h = 0, raf = 0, vis = true; const t0 = performance.now();
     const fit = () => { const r = canvas.getBoundingClientRect(); w = r.width; h = r.height; const d = DPR();
       canvas.width = Math.max(1, Math.round(w * d)); canvas.height = Math.max(1, Math.round(h * d)); ctx.setTransform(d, 0, 0, d, 0, 0); };
     const frame = (now) => { draw(ctx, w, h, (now - t0) / 1000); if (!reduce && vis) raf = requestAnimationFrame(frame); };
@@ -398,44 +503,41 @@ footer .wrap { display: grid; gap: 10px; }
     return { redraw: () => draw(ctx, w, h, (performance.now() - t0) / 1000) };
   }
   const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const R0 = rng(7);
+  const STARS = Array.from({ length: 420 }, () => ({ x: R0(), y: R0(), r: R0() ** 3 * 1.6 + .25, p: R0() * 6.28, d: R0() }));
+  const LIGHTS = Array.from({ length: 220 }, () => ({ x: R0() * 2 - 1, y: R0() * 2 - 1, s: R0() }));
+  const LAND = Array.from({ length: 9 }, () => ({ x: R0() * 1.4 - .7, y: R0() * 1.2 - .6, rx: .12 + R0() * .22, ry: .06 + R0() * .14, a: R0() * 3 }));
 
-  // ── ① hero sky: stars · planet limb · two orbits with data-center nodes ──
-  const R0 = rng(7), stars = Array.from({ length: 420 }, () => ({ x: R0(), y: R0(), r: R0() ** 3 * 1.6 + .25, p: R0() * 6.28, d: R0() }));
-  const lights = Array.from({ length: 260 }, () => ({ a: R0() * Math.PI - Math.PI, rr: .9 + R0() * .1, s: R0() }));
+  // ── ① hero sky ──
   stage($("#sky"), (c, w, h, t) => {
-    c.fillStyle = "#04060b"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#05070d"; c.fillRect(0, 0, w, h);
     const neb = c.createRadialGradient(w * .18, h * .25, 0, w * .18, h * .25, w * .6);
-    neb.addColorStop(0, "rgba(64, 52, 120, .22)"); neb.addColorStop(1, "rgba(4, 6, 11, 0)");
+    neb.addColorStop(0, "rgba(70, 56, 128, .22)"); neb.addColorStop(1, "rgba(5, 7, 13, 0)");
     c.fillStyle = neb; c.fillRect(0, 0, w, h);
-    for (const s of stars) { const a = .35 + .65 * (reduce ? .8 : (.5 + .5 * Math.sin(t * (.6 + s.d) + s.p)));
-      c.fillStyle = `rgba(244, 239, 230, ${a * (.35 + s.d * .65)})`; c.beginPath(); c.arc(s.x * w, ((s.y * h) + t * 3 * s.d) % h, s.r, 0, 6.283); c.fill(); }
+    for (const s of STARS) { const a = .35 + .65 * (reduce ? .8 : (.5 + .5 * Math.sin(t * (.6 + s.d) + s.p)));
+      c.fillStyle = `rgba(238, 232, 224, ${a * (.35 + s.d * .65)})`; c.beginPath(); c.arc(s.x * w, ((s.y * h) + t * 3 * s.d) % h, s.r, 0, 6.283); c.fill(); }
     const R = Math.max(w, h) * .78, cx = w * .72, cy = h + R * .62;
-    // atmosphere glow
     const glow = c.createRadialGradient(cx, cy, R * .97, cx, cy, R * 1.12);
-    glow.addColorStop(0, "rgba(115, 210, 255, .55)"); glow.addColorStop(.35, "rgba(70, 140, 255, .16)"); glow.addColorStop(1, "rgba(4, 6, 11, 0)");
+    glow.addColorStop(0, "rgba(125, 211, 252, .55)"); glow.addColorStop(.35, "rgba(70, 140, 255, .16)"); glow.addColorStop(1, "rgba(5, 7, 13, 0)");
     c.fillStyle = glow; c.beginPath(); c.arc(cx, cy, R * 1.12, 0, 6.283); c.fill();
-    // planet body, lit from upper left
     const body = c.createRadialGradient(cx - R * .55, cy - R * .9, R * .2, cx, cy, R);
     body.addColorStop(0, "#22406e"); body.addColorStop(.55, "#0d1d38"); body.addColorStop(1, "#050a16");
     c.fillStyle = body; c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.fill();
-    // terminator: night shading on the right
     const night = c.createLinearGradient(cx - R * .25, 0, cx + R * .55, 0);
     night.addColorStop(0, "rgba(3, 5, 10, 0)"); night.addColorStop(1, "rgba(3, 5, 10, .82)");
     c.save(); c.beginPath(); c.arc(cx, cy, R, 0, 6.283); c.clip(); c.fillStyle = night; c.fillRect(cx - R, cy - R, R * 2, R * 2);
-    for (const L of lights) { const x = cx + Math.cos(L.a) * R * L.rr, y = cy + Math.sin(L.a) * R * L.rr;
+    for (const L of LIGHTS) { const a = (L.x * .5 + .5) * Math.PI - Math.PI, rr = .9 + L.s * .1, x = cx + Math.cos(a) * R * rr, y = cy + Math.sin(a) * R * rr;
       if (x > cx + R * .05 && y < h) { c.fillStyle = `rgba(242, 182, 50, ${.25 + .55 * L.s})`; c.fillRect(x, y, 1.4, 1.4); } }
     c.restore();
-    // sunrise rim on the limb
     c.strokeStyle = "rgba(242, 182, 50, .55)"; c.lineWidth = 1.2; c.beginPath(); c.arc(cx, cy, R + .5, Math.PI * 1.18, Math.PI * 1.36); c.stroke();
-    // orbits
-    const orbits = [{ rx: 1.16, ry: .2, rot: -.13, sp: .06, col: "115, 210, 255", lab: "A · DAWN-DUSK ORBIT" },
+    const orbits = [{ rx: 1.16, ry: .2, rot: -.13, sp: .06, col: "125, 211, 252", lab: "A · DAWN-DUSK ORBIT" },
                     { rx: 1.3, ry: .32, rot: -.05, sp: .042, col: "242, 182, 50", lab: "B · ECLIPSE ORBIT" }];
     for (const o of orbits) {
       c.save(); c.translate(cx, cy); c.rotate(o.rot);
       c.strokeStyle = `rgba(${o.col}, .28)`; c.setLineDash([4, 7]); c.lineWidth = 1; c.beginPath(); c.ellipse(0, 0, R * o.rx, R * o.ry, 0, 0, 6.283); c.stroke(); c.setLineDash([]);
       for (let k = 0; k < 3; k++) {
         const a = t * o.sp * 6.283 + k * 2.094, x = Math.cos(a) * R * o.rx, y = Math.sin(a) * R * o.ry;
-        const behind = Math.sin(a) > 0 && Math.hypot(x, y) < R; if (behind) continue;
+        if (Math.sin(a) > 0 && Math.hypot(x, y) < R) continue;
         c.fillStyle = `rgba(${o.col}, .95)`; c.shadowColor = `rgba(${o.col}, .9)`; c.shadowBlur = 12;
         c.beginPath(); c.arc(x, y, 2.6, 0, 6.283); c.fill(); c.shadowBlur = 0;
         c.fillStyle = "rgba(242, 182, 50, .85)"; c.fillRect(x - 11, y - 1.2, 7, 2.4); c.fillRect(x + 4, y - 1.2, 7, 2.4);
@@ -444,102 +546,339 @@ footer .wrap { display: grid; gap: 10px; }
       const lx = cx + Math.cos(Math.PI * 1.08 + o.rot) * R * o.rx, ly = cy + Math.sin(Math.PI * 1.08 + o.rot) * R * o.ry - 12;
       if (lx > 20 && ly > 70 && lx < w - 20) { c.fillStyle = `rgba(${o.col}, .8)`; c.font = "600 12.5px 'Space Grotesk', sans-serif"; c.fillText(o.lab, lx, ly); }
     }
-    // scrim so text stays readable
     const scrim = c.createLinearGradient(0, 0, w * .75, 0);
-    scrim.addColorStop(0, "rgba(4, 6, 11, .78)"); scrim.addColorStop(1, "rgba(4, 6, 11, 0)");
+    scrim.addColorStop(0, "rgba(5, 7, 13, .82)"); scrim.addColorStop(1, "rgba(5, 7, 13, 0)");
     c.fillStyle = scrim; c.fillRect(0, 0, w, h);
   });
 
-  // ── ② scenario diagrams (English labels on canvas) ──
-  const SC = { A: "ALWAYS IN SUNLIGHT", B: "ECLIPSE EVERY ORBIT", C: "SAFE MODE · COLD SOAK", D: "14-DAY LUNAR NIGHT", E: "DEEP SPACE CRUISE" };
-  let scen = "A";
-  const scenStage = stage($("#scenCanvas"), (c, w, h, t) => {
-    c.clearRect(0, 0, w, h);
-    const cx = w * .5, cy = h * .56, r = Math.min(w, h) * .2, ink = "rgba(244, 239, 230, .82)";
-    c.font = "600 13px 'Space Grotesk', sans-serif"; c.lineWidth = 1;
-    const sun = (x, y, s) => { const g = c.createRadialGradient(x, y, 0, x, y, s * 3); g.addColorStop(0, "rgba(242,182,50,.95)"); g.addColorStop(.25, "rgba(242,182,50,.45)"); g.addColorStop(1, "rgba(242,182,50,0)");
-      c.fillStyle = g; c.beginPath(); c.arc(x, y, s * 3, 0, 6.283); c.fill(); c.fillStyle = "#ffd77a"; c.beginPath(); c.arc(x, y, s, 0, 6.283); c.fill(); };
-    const planet = (x, y, rr, lit) => { const g = c.createLinearGradient(x - rr, y, x + rr, y); g.addColorStop(0, lit ? "#2f5a96" : "#1a2c4a"); g.addColorStop(.55, "#13233f"); g.addColorStop(1, "#060b16");
-      c.fillStyle = g; c.beginPath(); c.arc(x, y, rr, 0, 6.283); c.fill(); c.strokeStyle = "rgba(115,210,255,.35)"; c.stroke(); };
-    const sat = (x, y, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, 3, 0, 6.283); c.fill(); c.fillStyle = "rgba(242,182,50,.9)"; c.fillRect(x - 12, y - 1.3, 8, 2.6); c.fillRect(x + 4, y - 1.3, 8, 2.6); };
-    const T = reduce ? 1.2 : t;
-    if (scen === "A" || scen === "B") {
-      sun(w * .1, cy, 9);
-      if (scen === "B") { c.fillStyle = "rgba(0,0,0,.55)"; c.beginPath(); c.moveTo(cx, cy - r); c.lineTo(w, cy - r * .7); c.lineTo(w, cy + r * .7); c.lineTo(cx, cy + r); c.fill(); }
-      planet(cx, cy, r, true);
-      const rx = r * 1.9, ry = scen === "A" ? r * .55 : r * .42;
-      c.strokeStyle = scen === "A" ? "rgba(115,210,255,.45)" : "rgba(244,239,230,.3)"; c.setLineDash([4, 6]); c.beginPath(); c.ellipse(cx, cy, scen === "A" ? r * .5 : rx, scen === "A" ? r * 1.9 : ry, 0, 0, 6.283); c.stroke(); c.setLineDash([]);
-      const a = T * .9; let x, y;
-      if (scen === "A") { x = cx + Math.cos(a) * r * .5; y = cy + Math.sin(a) * r * 1.9; }
-      else { x = cx + Math.cos(a) * rx; y = cy + Math.sin(a) * ry; }
-      const shadow = scen === "B" && x > cx && Math.abs(y - cy) < r * .85;
-      if (!(Math.sin(a) < 0 && Math.hypot((x - cx) / (scen === "A" ? 1 : 1), y - cy) < r && scen === "B")) sat(x, y, shadow ? "rgba(120,130,150,.9)" : "#73d2ff");
-      if (shadow) { c.fillStyle = "rgba(224,115,90,.9)"; c.fillText("IN ECLIPSE · BATTERY", x + 14, y - 10); }
-    } else if (scen === "C") {
-      planet(cx - r * .3, cy + r * .9, r * 1.3, false);
-      const x = w * .66, y = cy - r * .6; c.save(); c.translate(x, y); c.rotate(T * .7); sat(0, 0, "rgba(160,170,190,.9)"); c.restore();
-      const lvl = .5 + .5 * Math.sin(T * .5); const bx = w * .86, by = h * .22, bh = h * .5;
-      c.strokeStyle = ink; c.strokeRect(bx, by, 10, bh);
-      const g = c.createLinearGradient(0, by, 0, by + bh); g.addColorStop(0, "#e0735a"); g.addColorStop(1, "#73d2ff");
-      c.fillStyle = g; c.fillRect(bx + 2, by + bh * (1 - lvl * .85) - 2, 6, bh * lvl * .85); c.fillStyle = ink; c.fillText("CELL T", bx - 14, by - 8);
-    } else if (scen === "D") {
-      for (let i = 0; i < 60; i++) { c.fillStyle = "rgba(244,239,230,.5)"; c.fillRect((i * 97) % w, (i * 53) % (h * .55), 1.2, 1.2); }
-      c.fillStyle = "#1a1d26"; c.beginPath(); c.moveTo(0, h * .72);
-      for (let x = 0; x <= w; x += 20) c.lineTo(x, h * .72 + Math.sin(x * .03) * 6 + Math.sin(x * .011) * 10); c.lineTo(w, h); c.lineTo(0, h); c.fill();
-      const lx = w * .46, ly = h * .7; c.strokeStyle = ink; c.beginPath(); c.moveTo(lx - 16, ly); c.lineTo(lx - 8, ly - 16); c.lineTo(lx + 8, ly - 16); c.lineTo(lx + 16, ly); c.stroke();
-      c.fillStyle = "rgba(242,182,50,.9)"; c.fillRect(lx - 9, ly - 24, 18, 8);
-      c.fillStyle = "rgba(115,210,255,.85)"; c.beginPath(); c.arc(w * .78, h * .2, 14, 0, 6.283); c.fill(); c.fillStyle = "#04060b"; c.beginPath(); c.arc(w * .78 + 7, h * .2 - 3, 13, 0, 6.283); c.fill();
-    } else {
-      sun(w * .08, h * .5, 5);
-      [[.3, 3, "#9aa3b2"], [.48, 5, "#73d2ff"], [.7, 4, "#e0735a"], [.9, 9, "#d9c99a"]].forEach(([fx, s, col]) => { c.fillStyle = col; c.beginPath(); c.arc(w * fx, h * .5 + Math.sin(fx * 9) * 30, s, 0, 6.283); c.fill(); });
-      c.strokeStyle = "rgba(242,182,50,.5)"; c.setLineDash([3, 6]); c.beginPath(); c.moveTo(w * .1, h * .62); c.quadraticCurveTo(w * .5, h * .9, w * .92, h * .3); c.stroke(); c.setLineDash([]);
-      const u = (T * .08) % 1, px = (1 - u) * (1 - u) * w * .1 + 2 * (1 - u) * u * w * .5 + u * u * w * .92, py = (1 - u) * (1 - u) * h * .62 + 2 * (1 - u) * u * h * .9 + u * u * h * .3;
-      sat(px, py, "#f4efe6");
-    }
-    c.fillStyle = "rgba(244,239,230,.55)"; c.fillText(SC[scen], 16, h - 16);
-  });
+  // ── orbit physics — the same formulas as the '우리 산수' cells (circular orbit · cylindrical shadow · J2 sun-synchronous) ──
+  const RE = 6378.137, D2R = Math.PI / 180, EPS = 23.439 * D2R;
+  const eclFrac = (hkm, beta) => { const a = RE + hkm, bs = Math.asin(RE / a); if (Math.abs(beta) >= bs) return 0;
+    return Math.acos(Math.sqrt(hkm * hkm + 2 * RE * hkm) / (a * Math.cos(beta))) / Math.PI; };
+  const A_H = 600, A_I = 97.79 * D2R, A_T = 96.7, A_RATIO = (RE + A_H) / RE;
+  const betaDD = (doy) => { const lam = 2 * Math.PI * (doy - 80) / 365.2422; return Math.asin(Math.sin(A_I + Math.asin(Math.sin(EPS) * Math.sin(lam)))); };
+  const A_SEASON = Array.from({ length: 365 }, (_, d) => eclFrac(A_H, betaDD(d)) * A_T);
+  const A_MAX = Math.max(...A_SEASON), A_DAYS = A_SEASON.filter((m) => m > 0).length;
+  const B_H = 550, B_T = 95.6, B_RATIO = (RE + B_H) / RE, B_ECL = eclFrac(B_H, 0) * B_T;
 
+  // ── canvas primitives (English labels only) ──
+  const F = (s, wgt = 600) => `${wgt} ${s}px 'Space Grotesk', system-ui, sans-serif`;
+  const INK = "rgba(238,232,224,.88)", DIM = "rgba(238,232,224,.62)", HAIR = "rgba(238,232,224,.09)";
+  const GOLD = "242,182,50", ION = "125,211,252", EMB = "242,144,121", OK = "138,216,165", PLUM = "201,184,255";
+  function sunGlow(c, x, y, s) {
+    const g = c.createRadialGradient(x, y, 0, x, y, s * 4.2); g.addColorStop(0, "rgba(255,226,140,1)"); g.addColorStop(.18, "rgba(242,182,50,.55)"); g.addColorStop(1, "rgba(242,182,50,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, s * 4.2, 0, 6.283); c.fill(); c.fillStyle = "#ffe08a"; c.beginPath(); c.arc(x, y, s, 0, 6.283); c.fill();
+  }
+  function stars(c, w, h, t, n = 120) { for (let i = 0; i < n; i++) { const s = STARS[i]; const a = .25 + .5 * (reduce ? .7 : (.5 + .5 * Math.sin(t * (.5 + s.d) + s.p)));
+    c.fillStyle = `rgba(238,232,224,${a * .7})`; c.fillRect(s.x * w, s.y * h, s.r, s.r); } }
+  function earth(c, x, y, r, lights = true) {
+    const g = c.createRadialGradient(x, y, r * .95, x, y, r * 1.16); g.addColorStop(0, "rgba(125,211,252,.46)"); g.addColorStop(1, "rgba(125,211,252,0)");
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 1.16, 0, 6.283); c.fill();
+    const b = c.createRadialGradient(x - r * .5, y - r * .35, r * .08, x, y, r); b.addColorStop(0, "#3a6fb5"); b.addColorStop(.55, "#163a6b"); b.addColorStop(1, "#081a33");
+    c.fillStyle = b; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+    c.save(); c.beginPath(); c.arc(x, y, r, 0, 6.283); c.clip();
+    for (const L of LAND) { c.fillStyle = "rgba(96,150,118,.20)"; c.beginPath(); c.ellipse(x + L.x * r, y + L.y * r, L.rx * r, L.ry * r, L.a, 0, 6.283); c.fill(); }
+    const n = c.createLinearGradient(x - r * .08, 0, x + r * .42, 0); n.addColorStop(0, "rgba(2,4,9,0)"); n.addColorStop(1, "rgba(2,4,9,.88)");
+    c.fillStyle = n; c.fillRect(x - r, y - r, r * 2, r * 2);
+    if (lights) for (const L of LIGHTS) { if (L.x > .3 && L.x * L.x + L.y * L.y < .9) { c.fillStyle = `rgba(242,182,50,${.2 + .5 * L.s})`; c.fillRect(x + L.x * r, y + L.y * r, 1.3, 1.3); } }
+    c.restore();
+    c.strokeStyle = "rgba(125,211,252,.5)"; c.lineWidth = 1.1; c.beginPath(); c.arc(x, y, r, Math.PI * .58, Math.PI * 1.42); c.stroke();
+  }
+  function shadow(c, x, y, r, w) {
+    const g = c.createLinearGradient(x, 0, w, 0); g.addColorStop(0, "rgba(0,0,0,.62)"); g.addColorStop(1, "rgba(0,0,0,.22)");
+    c.fillStyle = g; c.fillRect(x, y - r, w - x, r * 2);
+    c.strokeStyle = "rgba(238,232,224,.08)"; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(x, y - r); c.lineTo(w, y - r); c.moveTo(x, y + r); c.lineTo(w, y + r); c.stroke(); c.setLineDash([]);
+  }
+  function sat(c, x, y, lit, rot = 0, s = 1) {
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+    if (lit) { c.shadowColor = "rgba(242,182,50,.75)"; c.shadowBlur = 10; }
+    c.fillStyle = lit ? "rgba(242,182,50,.96)" : "rgba(118,128,148,.9)"; c.fillRect(-17, -2.4, 11, 4.8); c.fillRect(6, -2.4, 11, 4.8);
+    c.shadowBlur = 0; c.strokeStyle = "rgba(5,7,13,.55)"; c.lineWidth = .7;
+    for (const px of [-13.3, -9.6, 9.6, 13.3]) { c.beginPath(); c.moveTo(px, -2.4); c.lineTo(px, 2.4); c.stroke(); }
+    c.fillStyle = lit ? "#eaf6ff" : "#8f9aab"; c.fillRect(-4.5, -4, 9, 8);
+    c.fillStyle = lit ? "rgba(125,211,252,.9)" : "rgba(125,211,252,.35)"; c.fillRect(-1.2, 4, 2.4, 4);
+    c.restore();
+  }
+  // txt may be [long, …, short]: the first variant that fits in maxW is drawn (narrow phones get the short one)
+  function caption(c, txt, x, y, col = DIM, size = 11, maxW) {
+    c.font = F(size); c.fillStyle = col;
+    const lim = maxW != null ? maxW : c.canvas.width / DPR() - x - 10;
+    const v = Array.isArray(txt) ? (txt.find((t) => c.measureText(t).width <= lim) || txt[txt.length - 1]) : txt;
+    c.fillText(v, x, y); return c.measureText(v).width; }
+  function captionR(c, txt, rx, y, col = DIM, size = 11) { c.font = F(size); c.fillStyle = col; c.fillText(txt, rx - c.measureText(txt).width, y); }
+  function lanes(c, x, y, w, h, rows, u, axis) {
+    const labW = Math.max(64, Math.min(96, w * .2)), lx = x + labW, lw = w - labW, rh = h / rows.length;
+    c.textBaseline = "middle";
+    rows.forEach((r, i) => {
+      const ry = y + i * rh;
+      c.font = F(10.5); c.fillStyle = DIM; c.fillText(r.label, x, ry + rh / 2);
+      c.strokeStyle = HAIR; c.lineWidth = 1; c.beginPath(); c.moveTo(lx, ry + rh - .5); c.lineTo(lx + lw, ry + rh - .5); c.stroke();
+      r.draw(c, lx, ry + 4, lw, rh - 9);
+    });
+    c.textBaseline = "alphabetic";
+    if (u != null) { const px = lx + u * lw; c.strokeStyle = "rgba(238,232,224,.5)"; c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(px, y); c.lineTo(px, y + h); c.stroke(); c.setLineDash([]); }
+    if (axis) caption(c, axis, lx, y + h + 14, "rgba(238,232,224,.5)", 10.5, lw);
+    return { lx, lw };
+  }
+  function line(c, x, y, w, h, fn, col, o = {}) {
+    const n = Math.max(48, Math.round(w / 2)); c.beginPath();
+    for (let k = 0; k <= n; k++) { const u = k / n, v = Math.max(0, Math.min(1, fn(u))); const px = x + u * w, py = y + (1 - v) * h; k ? c.lineTo(px, py) : c.moveTo(px, py); }
+    c.strokeStyle = `rgba(${col},${o.a || .95})`; c.lineWidth = o.lw || 1.7; if (o.dash) c.setLineDash(o.dash); c.stroke(); c.setLineDash([]);
+    if (o.fill) { c.lineTo(x + w, y + h); c.lineTo(x, y + h); c.closePath(); c.fillStyle = `rgba(${col},${o.fill})`; c.fill(); }
+  }
+  function mark(c, x, y, col) { c.fillStyle = `rgba(${col},1)`; c.beginPath(); c.arc(x, y, 3.2, 0, 6.283); c.fill(); c.strokeStyle = "rgba(5,7,13,.9)"; c.lineWidth = 1.2; c.stroke(); }
+  function pulse(c, x, y, col, t) { const k = reduce ? .5 : (t * 1.2) % 1; c.strokeStyle = `rgba(${col},${.6 * (1 - k)})`; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, 6 + 14 * k, 0, 6.283); c.stroke(); }
+
+  // sunlit(θ) for an orbit seen from the side, sun at the left: p = a(−cosβ cosθ, sinθ, −sinβ cosθ) — shadow behind Earth
+  const inShadow = (th, beta, ratio) => Math.cos(th) < 0 && (Math.sin(th) ** 2 + (Math.sin(beta) * Math.cos(th)) ** 2) * ratio * ratio < 1;
+  const eclWin = (sunF) => { let e0 = -1, e1 = -1; for (let k = 0; k <= 480; k++) { const v = k / 480; if (!sunF(v)) { if (e0 < 0) e0 = v; e1 = v; } } return [e0, e1]; };
+  // state of charge / cell temperature over one orbit with the eclipse window [e0, e1] (illustrative shapes)
+  const socF = (v, e0, e1, depth) => { if (e0 < 0 || v < e0) return 1; if (v <= e1) return 1 - depth * (v - e0) / Math.max(1e-6, e1 - e0);
+    const rec = Math.min(1, (v - e1) / ((1 - e1) * .55)); return 1 - depth * (1 - rec); };
+  const tempF = (v, e0, e1, drop, base = .7) => { if (e0 < 0 || v < e0) return base; const k = 1 - Math.exp(-4);
+    if (v <= e1) return base - drop * (1 - Math.exp(-4 * (v - e0) / Math.max(1e-6, e1 - e0))) / k;
+    return base - drop * Math.exp(-5 * (v - e1) / (1 - e1)); };
+
+  // ── ② scenario scenes + timeline lanes ──
+  const SCENES = {
+    A(c, w, h, t) {
+      const sh = h * .5, cx = w * .4, cy = sh * .56, r = Math.min(w * .15, sh * .3), a = r * 1.5;
+      const yearT = reduce ? 0 : t / 40, doy = reduce ? 172 : (80 + yearT * 365) % 365, beta = betaDD(doy);
+      const ecl = A_SEASON[Math.floor(doy) % 365], u = reduce ? .52 : (t / 7) % 1, th = u * 2 * Math.PI;
+      stars(c, w, sh, t, 90); sunGlow(c, w * .05, cy, 9);
+      shadow(c, cx, cy, r, w);
+      const P = (q) => [cx - a * Math.cos(beta) * Math.cos(q), cy - a * Math.sin(q) * .98];
+      const back = (q) => -Math.sin(beta) * Math.cos(q) < 0;
+      c.lineWidth = 1.4; c.setLineDash([5, 5]);
+      c.strokeStyle = `rgba(${ION},.62)`; c.beginPath(); for (let k = 0; k <= 160; k++) { const q = k / 160 * 2 * Math.PI, [px, py] = P(q); k ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); c.setLineDash([]);
+      const [sx, sy] = P(th), lit = !inShadow(th, beta, A_RATIO), hidden = back(th) && Math.hypot(sx - cx, sy - cy) < r;
+      if (back(th) && !hidden) sat(c, sx, sy, lit, .25, .9);
+      earth(c, cx, cy, r);
+      c.lineWidth = 1.4; c.setLineDash([5, 5]); c.strokeStyle = `rgba(${ION},.7)`; c.beginPath(); let on = false;
+      for (let k = 0; k <= 160; k++) { const q = k / 160 * 2 * Math.PI, [px, py] = P(q); if (!back(q)) { on ? c.lineTo(px, py) : c.moveTo(px, py); on = true; } else on = false; }
+      c.stroke(); c.setLineDash([]);
+      if (!back(th)) sat(c, sx, sy, lit, .25, .95);
+      if (!lit && !hidden) { pulse(c, sx, sy, EMB, t); caption(c, "IN SHADOW · BATTERY", sx + 16, sy - 10, `rgba(${EMB},1)`); }
+      caption(c, ecl > 0 ? `TODAY: ECLIPSE ${ecl.toFixed(1)} MIN / ORBIT` : "TODAY: NO ECLIPSE · FULL SUN", 16, 22, INK, 11.5);
+      captionR(c, "A · DAWN-DUSK SSO · 600 KM · NOT TO SCALE", w - 16, sh - 10);
+      const ly = sh + 14, lh = h - ly - 26;
+      const sunF = (v) => { const q = v * 2 * Math.PI; return inShadow(q, beta, A_RATIO) ? 0 : 1; };
+      const [e0, e1] = eclWin(sunF), depth = .15 * ecl / A_MAX;
+      lanes(c, 16, ly, w - 32, lh, [
+        { label: "SUN", draw: (g, x, y, ww, hh) => line(g, x, y, ww, hh, sunF, GOLD, { fill: .14 }) },
+        { label: "BATTERY", draw: (g, x, y, ww, hh) => line(g, x, y, ww, hh, (v) => .1 + .82 * socF(v, e0, e1, depth), ION) },
+        { label: "CELL T", draw: (g, x, y, ww, hh) => { line(g, x, y, ww, hh, (v) => tempF(v, e0, e1, .06, .62), OK); caption(g, "STAYS ABOVE 0 °C (PLAN)", x + ww - 150, y + 8, "rgba(138,216,165,.8)", 10); } },
+        { label: "SEASON", draw: (g, x, y, ww, hh) => {
+            for (let d = 0; d < 365; d++) { const m = A_SEASON[d]; if (m > 0) { g.fillStyle = `rgba(${EMB},${.25 + .6 * m / A_MAX})`; g.fillRect(x + d / 365 * ww, y + hh * (1 - m / A_MAX), ww / 365 + .6, hh * m / A_MAX); } }
+            g.strokeStyle = HAIR; g.strokeRect(x + .5, y + .5, ww - 1, hh - 1);
+            const mx = x + doy / 365 * ww; g.fillStyle = INK; g.fillRect(mx - 1, y - 2, 2, hh + 4);
+            const sts = [`ECLIPSE ~${A_DAYS} DAYS/YR · MAX ${A_MAX.toFixed(1)} MIN`, `~${A_DAYS} D/YR · MAX ${A_MAX.toFixed(1)} MIN`]; g.font = F(10);
+            const st = sts.find((q) => g.measureText(q).width <= ww * .55) || sts[1]; caption(g, st, x + ww - g.measureText(st).width - 6, y + 10, "rgba(242,144,121,.95)", 10); } }
+      ], u, ["ONE ORBIT · 96.7 MIN (TOP 3 ROWS) · ONE YEAR (SEASON) · OUR CALC", "ORBIT 96.7 MIN · YEAR (SEASON) · OUR CALC"]);
+    },
+    B(c, w, h, t) {
+      const sh = h * .5, cx = w * .42, cy = sh * .56, r = Math.min(w * .14, sh * .3), a = r * 1.9;
+      const u = reduce ? .5 : (t / 7) % 1, th = u * 2 * Math.PI;  // phase 0 = far left (sunlit) · eclipse centred at mid-orbit
+      stars(c, w, sh, t, 90); sunGlow(c, w * .05, cy, 9); shadow(c, cx, cy, r, w);
+      const P = (q) => [cx - a * Math.cos(q), cy - a * Math.sin(q) * .36];
+      const back = (q) => Math.sin(q) > 0;
+      c.lineWidth = 1.1; c.setLineDash([4, 6]); c.strokeStyle = `rgba(${GOLD},.32)`; c.beginPath(); c.ellipse(cx, cy, a, a * .36, 0, 0, 6.283); c.stroke(); c.setLineDash([]);
+      const [sx, sy] = P(th), lit = !inShadow(th, 0, B_RATIO), hidden = back(th) && Math.hypot(sx - cx, sy - cy) < r;
+      if (back(th) && !hidden) sat(c, sx, sy, lit, -.08, .9);
+      earth(c, cx, cy, r);
+      if (!back(th)) sat(c, sx, sy, lit, -.08, .95);
+      if (!lit && !hidden) { pulse(c, sx, sy, EMB, t); caption(c, "IN ECLIPSE · BATTERY POWERS THE NODE", Math.min(sx + 16, w - 230), sy - 12, `rgba(${EMB},1)`); }
+      caption(c, `ECLIPSE UP TO ${B_ECL.toFixed(1)} MIN OF ${B_T} MIN · EVERY ORBIT`, 16, 22, INK, 11.5);
+      captionR(c, "B · INCLINED LEO · 550 KM · NOT TO SCALE", w - 16, sh - 10);
+      const ly = sh + 14, lh = h - ly - 26;
+      const sunF = (v) => inShadow(v * 2 * Math.PI, 0, B_RATIO) ? 0 : 1;
+      const [e0, e1] = eclWin(sunF), soc = (v, d) => socF(v, e0, e1, d), temp = (v, d) => tempF(v, e0, e1, d);
+      lanes(c, 16, ly, w - 32, lh, [
+        { label: "SUN", draw: (g, x, y, ww, hh) => line(g, x, y, ww, hh, sunF, GOLD, { fill: .14 }) },
+        { label: "BATTERY", draw: (g, x, y, ww, hh) => { line(g, x, y, ww, hh, (v) => .1 + .85 * soc(v, .35), ION); line(g, x, y, ww, hh, (v) => .1 + .85 * soc(v, .035), ION, { dash: [4, 4], a: .6 });
+            caption(g, ["COMPUTE ON · 35% DOD (PLAN EXAMPLE)", "COMPUTE ON · 35% DOD (PLAN)"], x + 4, y + hh - 2, "rgba(125,211,252,.9)", 10, ww * .62); g.font = F(10); caption(g, "DASHED: THROTTLED", x + ww - g.measureText("DASHED: THROTTLED").width - 4, y + hh * .05 + 14, "rgba(125,211,252,.75)", 10); } },
+        { label: "CELL T", draw: (g, x, y, ww, hh) => { line(g, x, y, ww, hh, (v) => temp(v, .03), OK); line(g, x, y, ww, hh, (v) => temp(v, .5), EMB, { dash: [4, 4], a: .85 });
+            caption(g, "DASHED: SHUTDOWN → ΔT EVERY ORBIT", x + 4, y + hh - 2, "rgba(242,144,121,.9)", 10); } }
+      ], u, ["ONE ORBIT · SHAPES ARE ILLUSTRATIVE · TIMES ARE OUR CALC", "ONE ORBIT · SHAPES ILLUSTRATIVE"]);
+    },
+    C(c, w, h, t) {
+      const sh = h * .5, u = reduce ? .4 : (t / 12) % 1, hours = u * 336;
+      stars(c, w, sh, t, 110);
+      c.save(); c.beginPath(); c.rect(0, 0, w, sh); c.clip(); earth(c, w * .12, sh * 1.05, Math.min(w, sh) * .5, true); c.restore();
+      const T = -80 + 100 * Math.exp(-hours / 60), frost = Math.max(0, Math.min(1, (20 - T) / 100));
+      const x = w * .62, y = sh * .45;
+      const halo = c.createRadialGradient(x, y, 0, x, y, 60); halo.addColorStop(0, `rgba(${ION},${.18 + .3 * frost})`); halo.addColorStop(1, "rgba(125,211,252,0)");
+      c.fillStyle = halo; c.beginPath(); c.arc(x, y, 60, 0, 6.283); c.fill();
+      sat(c, x, y, false, reduce ? .6 : t * .45, 1.6);
+      caption(c, "SAFE MODE · THERMAL CONTROL OFF", 16, 22, INK, 11.5);
+      caption(c, `CELL T ≈ ${T.toFixed(0)} °C AT ${hours.toFixed(0)} H (SHAPE ONLY)`, 16, 40, "rgba(125,211,252,.95)", 11);
+      captionR(c, "C · ANY ORBIT · DAYS TO WEEKS OF COLD SOAK", w - 16, sh - 10);
+      const ly = sh + 14, lh = h - ly - 26;
+      lanes(c, 16, ly, w - 32, lh, [
+        { label: "CELL T", draw: (g, x0, y0, ww, hh) => { const vmin = -90, vmax = 30, V = (tc) => (tc - vmin) / (vmax - vmin);
+            g.fillStyle = "rgba(125,211,252,.10)"; g.fillRect(x0, y0 + (1 - V(-20)) * hh, ww, (V(-20) - V(-80)) * hh);
+            line(g, x0, y0, ww, hh, (v) => V(-80 + 100 * Math.exp(-v * 336 / 60)), ION);
+            caption(g, "PLAN RANGE −20…−80 °C", x0 + ww - 132, y0 + hh - 2, "rgba(125,211,252,.85)", 10); } },
+        { label: "ENERGY", draw: (g, x0, y0, ww, hh) => { const vmax = 70, V = (k) => k / vmax;
+            line(g, x0, y0, ww, hh, (v) => V(.2 * v * 336), GOLD); line(g, x0, y0, ww, hh, (v) => V(.05 * v * 336), GOLD, { dash: [4, 4], a: .75 });
+            line(g, x0, y0, ww, hh, () => V(13.19), PLUM, { lw: 1.3 });
+            const m1 = x0 + 66 / 336 * ww, m2 = x0 + 264 / 336 * ww, yr = y0 + (1 - V(13.19)) * hh; mark(g, m1, yr, GOLD); mark(g, m2, yr, GOLD);
+            caption(g, "66 H", m1 + 6, yr - 6, "rgba(242,182,50,1)", 10.5); caption(g, "264 H", m2 + 6, yr - 6, "rgba(242,182,50,1)", 10.5);
+            caption(g, ["HEATER 200 W · DASHED 50 W · REHEAT 13.19 KWH", "HEATER 200/50 W · REHEAT 13.19 KWH"], x0 + 4, y0 + 9, "rgba(238,232,224,.72)", 10, ww - 8); } }
+      ], u, ["0 → 14 DAYS (336 H) · PLAN MODEL, IDEAL SENSIBLE HEAT · CROSSOVERS 66 H / 264 H", "0 → 14 DAYS · PLAN MODEL (IDEAL)"]);
+    },
+    D(c, w, h, t) {
+      const sh = h * .5, u = reduce ? .25 : (t / 14) % 1, day = u < .5, ph = day ? u / .5 : (u - .5) / .5;
+      const sky = c.createLinearGradient(0, 0, 0, sh); sky.addColorStop(0, day ? "#0d1830" : "#05070d"); sky.addColorStop(1, day ? "#1b2a4a" : "#080c16");
+      c.fillStyle = sky; c.fillRect(0, 0, w, sh); if (!day) stars(c, w, sh * .8, t, 140);
+      if (day) { const sx = w * (.08 + .84 * ph), syy = sh * (.75 - .55 * Math.sin(Math.PI * ph)); sunGlow(c, sx, syy, 8); }
+      c.fillStyle = "rgba(125,211,252,.85)"; c.beginPath(); c.arc(w * .82, sh * .2, 11, 0, 6.283); c.fill(); c.fillStyle = "#05070d"; c.beginPath(); c.arc(w * .82 + 5, sh * .2 - 2, 10, 0, 6.283); c.fill();
+      c.fillStyle = day ? "#3a3d48" : "#1a1c24"; c.beginPath(); c.moveTo(0, sh * .76);
+      for (let x = 0; x <= w; x += 16) c.lineTo(x, sh * .76 + Math.sin(x * .03) * 5 + Math.sin(x * .011) * 9); c.lineTo(w, sh); c.lineTo(0, sh); c.fill();
+      const lx = w * .46, lyy = sh * .74; c.strokeStyle = INK; c.lineWidth = 1.2; c.beginPath(); c.moveTo(lx - 16, lyy); c.lineTo(lx - 8, lyy - 16); c.lineTo(lx + 8, lyy - 16); c.lineTo(lx + 16, lyy); c.stroke();
+      c.fillStyle = day ? "rgba(242,182,50,.95)" : "rgba(118,128,148,.9)"; c.fillRect(lx - 10, lyy - 25, 20, 8);
+      if (!day) pulse(c, lx, lyy - 20, ION, t);
+      caption(c, day ? ["LUNAR DAY · BATTERY CHARGES · NOON > 100 °C (PLAN)", "LUNAR DAY · NOON > 100 °C (PLAN)"] : ["LUNAR NIGHT · BATTERY HIBERNATES · −130…−173 °C (PLAN)", "LUNAR NIGHT · −130…−173 °C (PLAN)"], 16, 22, INK, 11.5);
+      captionR(c, "D · LUNAR SURFACE · NIGHT ≈ 14 EARTH DAYS (PLAN 336 H)", w - 16, sh - 10);
+      const ly = sh + 14, lh = h - ly - 26;
+      const surf = (v) => v < .5 ? -173 + 290 * Math.pow(Math.sin(Math.PI * v / .5), .55) : -150 - 23 * (1 - Math.exp(-(v - .5) / .08));
+      lanes(c, 16, ly, w - 32, lh, [
+        { label: "SUN", draw: (g, x, y, ww, hh) => line(g, x, y, ww, hh, (v) => v < .5 ? 1 : 0, GOLD, { fill: .14 }) },
+        { label: "SURFACE T", draw: (g, x, y, ww, hh) => { const vmin = -190, vmax = 130, V = (tc) => (tc - vmin) / (vmax - vmin);
+            g.fillStyle = "rgba(125,211,252,.10)"; g.fillRect(x + ww / 2, y + (1 - V(-130)) * hh, ww / 2, (V(-130) - V(-173)) * hh);
+            line(g, x, y, ww, hh, (v) => V(surf(v)), EMB); caption(g, "SHAPE ONLY · PLAN RANGES", x + ww * .54, y + 10, "rgba(242,144,121,.9)", 10); } },
+        { label: "BATTERY", draw: (g, x, y, ww, hh) => { g.fillStyle = `rgba(${ION},.55)`; g.fillRect(x, y + hh * .35, ww / 2, hh * .3); g.fillStyle = `rgba(${PLUM},.35)`; g.fillRect(x + ww / 2, y + hh * .35, ww / 2, hh * .3);
+            caption(g, "ACTIVE", x + 6, y + hh * .5 + 4, "rgba(5,7,13,.95)", 10); caption(g, "HIBERNATE · NO HEATER", x + ww / 2 + 6, y + hh * .5 + 4, "rgba(238,232,224,.92)", 10); } }
+      ], u, ["ONE LUNAR DAY ≈ 29.5 EARTH DAYS · HALF DAY, HALF NIGHT", "LUNAR DAY ≈ 29.5 EARTH DAYS"]);
+    },
+    E(c, w, h, t) {
+      const sh = h * .5, u = reduce ? .55 : (t / 14) % 1;
+      stars(c, w, sh, t, 130); sunGlow(c, 14, sh * .55, 7);
+      const AU = [1, 1.524, 5.203, 9.537], NM = ["EARTH", "MARS", "JUPITER", "SATURN"], COL = ["125,211,252", "242,144,121", "222,200,150", "232,214,160"], SZ = [4, 3.4, 8, 7];
+      const X = (au) => 64 + (w - 104) * Math.log(au) / Math.log(10.5);
+      AU.forEach((au, i) => { const px = X(au); c.strokeStyle = "rgba(238,232,224,.07)"; c.beginPath(); c.moveTo(px, 30); c.lineTo(px, sh - 20); c.stroke();
+        c.fillStyle = `rgba(${COL[i]},1)`; c.beginPath(); c.arc(px, sh * .55, SZ[i], 0, 6.283); c.fill(); caption(c, NM[i], px - 14, sh * .55 + 24, DIM, 10); });
+      const rAU = Math.exp(Math.log(1) + u * Math.log(9.537)), px = X(rAU), py = sh * .55 - 34 - 10 * Math.sin(u * Math.PI);
+      sat(c, px, py, true, .1, .8);
+      caption(c, `SOLAR FLUX ${(100 / (rAU * rAU)).toFixed(rAU > 4 ? 1 : 0)}% OF EARTH AT ${rAU.toFixed(2)} AU`, 16, 22, INK, 11.5);
+      captionR(c, "E · DEEP SPACE · LOG DISTANCE SCALE", w - 16, sh - 10);
+      const ly = sh + 14, lh = h - ly - 26;
+      lanes(c, 16, ly, w - 32, lh, [
+        { label: "SOLAR FLUX", draw: (g, x, y, ww, hh) => { line(g, x, y, ww, hh, (v) => { const r = Math.exp(v * Math.log(9.537)); return 1 / (r * r); }, GOLD, { fill: .14 });
+            [[1.524, "43%"], [5.203, "3.7%"], [9.537, "1.1%"]].forEach(([au, lab]) => { const v = Math.log(au) / Math.log(9.537), mx = x + v * ww, my = y + (1 - 1 / (au * au)) * hh; mark(g, mx, my, GOLD); caption(g, lab, mx - 30, my - 7, "rgba(242,182,50,1)", 10.5); }); } },
+        { label: "BATTERY", draw: (g, x, y, ww, hh) => { caption(g, ["PEAK LOADS · NIGHT KEEP-WARM OR HIBERNATION (PLAN)", "PEAK LOADS · KEEP-WARM / HIBERNATE"], x + 4, y + hh / 2 + 4, "rgba(201,184,255,.95)", 10.5, ww - 8); } }
+      ], u, ["FLUX ∝ 1/r² · MARS 0.43 · JUPITER 0.037 · SATURN 0.011 (OUR CALC)", "FLUX ∝ 1/r² (OUR CALC)"]);
+    }
+  };
+  const ALT = {
+    A: `그림: 새벽–황혼 태양동기궤도 (600 km) 의 위성. 한 해 중 약 ${A_DAYS} 일만 바퀴마다 짧은 식이 생기고 (최장 약 ${A_MAX.toFixed(0)} 분) 나머지는 늘 햇빛을 받는다. 아래 줄은 한 바퀴 동안의 햇빛 · 배터리 · 셀 온도와 한 해의 식 계절이다 (우리 산수).`,
+    B: `그림: 550 km 경사 저궤도. 한 바퀴 ${B_T} 분 가운데 최장 ${B_ECL.toFixed(1)} 분이 지구 그림자다 (우리 산수). 아래 줄은 그동안 배터리 충전 상태와 셀 온도가 오르내리는 모양이다 (모양만).`,
+    C: "그림: 안전 모드로 열제어가 꺼진 위성이 14 일 동안 식는 모습. 아래 줄은 셀 온도 (모양만) 와, 보온 200 W · 50 W 에 드는 에너지가 이상적 재가열 13.19 kWh 를 넘는 시점 (66 h · 264 h · 기획 모델) 이다.",
+    D: "그림: 달 표면의 하루 (지구 시간 약 29.5 일). 밤 약 14 일 동안 표면이 −130 ~ −173 °C 로 내려가고 (기획), 배터리는 히터 없이 동면한다는 구상이다.",
+    E: "그림: 태양에서 멀어질수록 태양빛은 거리 제곱에 반비례해 약해진다 — 화성 43 % · 목성 3.7 % · 토성 1.1 % (우리 산수)."
+  };
+  let scen = "A";
+  const scenStage = stage($("#scenCanvas"), (c, w, h, t) => { c.clearRect(0, 0, w, h); (SCENES[scen] || SCENES.A)(c, w, h, t); });
+
+  // ── scenario card + 자세히 보기 ──
+  const BS = { "기획": ["b-plan", "기획"], "문헌": ["b-lit", "문헌"], "계산": ["b-calc", "우리 산수"], "미확인": ["b-ext", "원문 대조 전"] };
+  const basisSpan = (b, slug) => { const [cls, lab] = BS[b] || ["b-ext", b]; const s = el("span", "bs " + cls, lab); if (slug) s.title = "litdb 정리본: " + slug; return s; };
+  const legendLine = () => { const p = el("p", "note legend-bs");
+    [["b-plan", "기획", "기획 v3.1 1 차 모델 (원문 인용)"], ["b-lit", "문헌", "우리가 원문을 읽은 정리본"], ["b-calc", "우리 산수", "식과 가정을 적은 계산"], ["b-ext", "원문 대조 전", "공유받은 외부 설명"]]
+      .forEach(([c2, a, b]) => { const s = el("span"); s.append(el("b", "bs " + c2, a), document.createTextNode(" " + b)); p.append(s); });
+    return p; };
   function renderScenarios(A) {
     const tabs = $("#scenTabs"); tabs.textContent = "";
+    const short = (n) => n.replace(/\s*\(.*$/, "").replace(/ LEO DC$/, "");
     A.scenarios.forEach((s, i) => {
-      const b = el("button", "tab"); b.type = "button"; b.id = "tab-" + s.id; b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", i === 0 ? "true" : "false"); b.append(el("b", null, s.id), document.createTextNode(s.name.replace(/\s*\(.*$/, "")));
-      b.addEventListener("click", () => pick(s.id)); tabs.append(b);
+      const b = el("button"); b.type = "button"; b.id = "tab-" + s.id; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "scenCard");
+      b.setAttribute("aria-selected", i === 0 ? "true" : "false"); b.tabIndex = i === 0 ? 0 : -1;
+      b.append(el("b", null, s.id), el("span", null, short(s.name)));
+      b.addEventListener("click", () => pick(s.id));
+      b.addEventListener("keydown", (e) => { const ids = A.scenarios.map((x) => x.id); const k = ids.indexOf(scen);
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = ids[(k + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length]; pick(n); $("#tab-" + n).focus(); } });
+      tabs.append(b);
     });
     const pick = (id) => {
-      scen = id; const s = A.scenarios.find((x) => x.id === id);
-      tabs.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.id === "tab-" + id ? "true" : "false"));
-      $("#scenTag").textContent = "SCENARIO " + id;
+      scen = id; const s = A.scenarios.find((x) => x.id === id), X = (A.explain && A.explain.scenarios[id]) || null;
+      tabs.querySelectorAll("button").forEach((b) => { const on = b.id === "tab-" + id; b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; });
+      $("#viz").setAttribute("aria-label", ALT[id] || "시나리오 그림");
       const card = $("#scenCard"); card.textContent = "";
-      card.append(el("div", "eyebrow", "Scenario " + id), el("h3", null, s.name));
+      const m = s.name.match(/^(.*?)\s*\((.*)\)\s*$/), h3 = el("h3", null, id + " · " + (m ? m[1] : s.name));
+      if (m) h3.append(el("small", null, m[2]));
+      card.append(h3);
+      if (X) card.append(el("p", "headline", X.headline));
       const dl = el("dl", "kv");
-      [["Battery job", s.role], ["Cold exposure", s.cold], ["ASSB verdict", s.verdict]].forEach(([k, v]) => { dl.append(el("dt", null, k), el("dd", null, v)); });
-      card.append(dl, el("p", "note", "출처: 기획 문서 임무 · 시스템 모델 §1 (상업 우주 데이터센터의 실제 배터리 사양은 공개되지 않아 미확인으로 둡니다)."));
+      [["배터리 역할", s.role], ["저온 노출", s.cold], ["전고체 판정 (기획)", s.verdict]].forEach(([k, v]) => dl.append(el("dt", null, k), el("dd", null, v)));
+      card.append(dl);
+      if (X) {
+        const d = el("details", "more"); d.open = store.get("space.more") === "1";
+        d.append(el("summary", null, "자세히 보기"));
+        const body = el("div", "more-body");
+        const s1 = el("section", "plain"); s1.append(el("h4", null, "쉽게 풀면")); X.plain.forEach((p) => s1.append(el("p", null, p)));
+        const s2 = el("section"); s2.append(el("h4", null, "근거"));
+        const ul = el("ul", "facts"); X.facts.forEach((f) => { const li = el("li"); li.append(basisSpan(f.basis, f.slug), el("span", null, f.text)); ul.append(li); });
+        s2.append(ul);
+        const s3 = el("section", "opinion"); s3.append(el("h4", null, "Claude 의견")); X.opinion.forEach((p) => s3.append(el("p", null, p)));
+        body.append(s1, s2, s3);
+        if (id === "A" || id === "B") { const p = el("p"); const a = el("a", "inline-link", "A 와 B 를 한 표로 비교하기"); a.href = "#compare"; p.append(a); body.append(p); }
+        body.append(legendLine());
+        d.append(body);
+        d.addEventListener("toggle", () => store.set("space.more", d.open ? "1" : "0"));
+        card.append(d);
+      }
+      card.append(el("p", "note", "표의 세 칸은 기획 문서 임무 · 시스템 모델 §1 그대로입니다. 상업 우주 데이터센터의 실제 배터리 사양은 공개되지 않아 미확인으로 둡니다."));
       scenStage.redraw();
     };
     pick(A.scenarios[0].id);
   }
 
-  // ── radiator calculator (defaults come from atlas.radiator, which the builder re-derived) ──
+  // ── A vs B ──
+  function renderCompare(A) {
+    const X = A.explain && A.explain.compare_ab; if (!X) return;
+    $("#cmp-h").textContent = X.title; $("#cmpLead").textContent = X.lead;
+    const box = $("#cmp"); box.textContent = "";
+    const head = el("div", "cmp-row cmp-head"); head.setAttribute("role", "row");
+    [["항목", ""], ["A · 새벽–황혼 태양동기궤도", "ha"], ["B · 경사진 보통 저궤도", "hb"]].forEach(([t, c2]) => { const s = el("span", c2, t); s.setAttribute("role", "columnheader"); head.append(s); });
+    box.append(head);
+    X.rows.forEach((r) => {
+      const row = el("div", "cmp-row"); row.setAttribute("role", "row");
+      const ax = el("div", "ax", r.axis); ax.setAttribute("role", "rowheader"); row.append(ax);
+      [["A", "ca"], ["B", "cb"]].forEach(([k, c2]) => { const cell = el("div", "cell " + c2); cell.setAttribute("role", "cell");
+        cell.append(el("span", "who", k), el("span", null, r[k].text)); const b = basisSpan(r[k].basis, r[k].slug); b.style.marginTop = "2px"; cell.append(b); row.append(cell); });
+      box.append(row);
+    });
+    const op = $("#cmpOpinion"); op.textContent = ""; op.append(el("h3", null, "Claude 의견")); X.opinion.forEach((p) => op.append(el("p", null, p)));
+    const lg = $("#cmpLegend"), nl = legendLine(); nl.id = "cmpLegend"; if (lg) lg.replaceWith(nl);
+  }
+
+  // ── radiator calculator (defaults from atlas.radiator, which the builder re-derived) ──
   function renderCalc(A) {
     const r = A.radiator, ids = ["q", "eps", "qenv", "tlo", "thi", "rho"];
     const set = (id, v) => { $("#" + id).value = v; };
     set("q", r.Q_W / 1000); set("eps", r.epsilon); set("qenv", r.q_env_W_m2); set("tlo", r.T_C[0]); set("thi", r.T_C[1]); set("rho", 7.5);
     const fmt = (x, d = 1) => Number.isFinite(x) ? x.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
     const area = (Q, e, qe, tc) => { const net = e * SIGMA * Math.pow(tc + 273.15, 4) - qe; return net > 0 ? Q / net : NaN; };
+    const pres = [...document.querySelectorAll(".presets button")];
     const upd = () => {
       const Q = +$("#q").value * 1000, e = +$("#eps").value, qe = +$("#qenv").value, lo = +$("#tlo").value, hi = +$("#thi").value, rho = +$("#rho").value;
       $("#qv").textContent = fmt(Q / 1000, 0) + " kW"; $("#epsv").textContent = e.toFixed(2); $("#qenvv").textContent = qe + " W/m²";
       $("#tlov").textContent = lo + " °C"; $("#thiv").textContent = hi + " °C"; $("#rhov").textContent = rho.toFixed(1) + " kg/m²";
       const aL = area(Q, e, qe, lo), aH = area(Q, e, qe, hi), d = aL - aH;
-      const put = (id, v, u) => { const b = $("#" + id); b.textContent = fmt(v); const s = el("small", null, u); b.append(s); };
+      const put = (id, v, u) => { const b = $("#" + id); b.textContent = fmt(v); b.append(el("small", null, u)); };
       put("aLo", aL, "m²"); put("aHi", aH, "m²"); put("dA", d, "m²"); put("dM", d * rho, "kg");
       $("#dBar").style.width = Number.isFinite(d / aL) ? Math.max(0, Math.min(100, d / aL * 100)) + "%" : "0%";
+      const d0 = area(Q, e, 0, lo) - area(Q, e, 0, hi), d120 = area(Q, e, 120, lo) - area(Q, e, 120, hi);
+      $("#rangeLine").textContent = `외부 입사열 0 · 120 W/m² 두 모델로 보면 줄어드는 면적은 약 ${fmt(d0, 0)}–${fmt(d120, 0)} m² 입니다 (기획 02 §2.2 와 같은 두 모델).`;
+      pres.forEach((b) => b.setAttribute("aria-pressed", +b.dataset.q === Q / 1000 ? "true" : "false"));
     };
-    ids.forEach((id) => $("#" + id).addEventListener("input", upd)); upd();
-    const ok = r.reproduced, b = el("span", "badge" + (ok ? "" : " bad"));
-    b.textContent = ok ? `기획 문서의 면적 넷을 이 식으로 다시 계산해 맞췄습니다 (최대 차 ${r.max_abs_diff_m2} m²)` : `기획 문서의 면적과 이 식의 결과가 다릅니다 (최대 차 ${r.max_abs_diff_m2} m²) — 기획 원문을 확인해야 합니다`;
-    $("#reproBadge").append(b);
+    ids.forEach((id) => $("#" + id).addEventListener("input", upd));
+    pres.forEach((b) => b.addEventListener("click", () => { $("#q").value = b.dataset.q; upd(); }));
+    upd();
+    const line2 = $("#reproLine");
+    line2.className = r.reproduced ? "ok-line" : "bad-line";
+    line2.textContent = r.reproduced ? `기획 문서의 면적 넷을 이 식으로 다시 계산해 맞췄습니다 (최대 차 ${r.max_abs_diff_m2} m²).`
+      : `기획 문서의 면적과 이 식의 결과가 다릅니다 (최대 차 ${r.max_abs_diff_m2} m²) — 기획 원문을 확인해야 합니다.`;
   }
 
   // ── ③ hypotheses ↔ layers ──
@@ -569,12 +908,12 @@ footer .wrap { display: grid; gap: 10px; }
       m.append(el("h3", null, b.label === "전기화학" ? "전기화학" : b.label.toUpperCase()));
       if (b.note) m.append(el("p", null, b.note.replace(/^`?[^`·]*`?\s*·\s*/, "").replace(/`/g, "")));
       m.append(el("p", null, b.role.replace(/\s*\([^)]*\)/g, "").split(". ")[0]));
-      const ch = el("div", "chips"); (b.role.match(/K\d(?:–K\d)?/g) || []).forEach((k) => ch.append(el("span", "chip g", k))); if (ch.childElementCount) m.append(ch);
+      const ch = el("div", "chips"); (b.role.match(/K\d(?:–K\d)?/g) || []).forEach((k) => ch.append(el("span", "chip", k))); if (ch.childElementCount) m.append(ch);
       m.append(el("div", "ref", b.branch + (b.sha ? " · " + b.sha : "")));
       t.append(m);
     });
     const tb = $("#kTable tbody"); tb.textContent = "";
-    A.compute_gates.forEach((k) => { const tr = el("tr"); tr.append(el("td", "mono", k.id), el("td", null, k.target), el("td", null, k.check)); tb.append(tr); });
+    A.compute_gates.forEach((k) => { const tr = el("tr"); tr.append(el("td", null, k.id), el("td", null, k.target), el("td", null, k.check)); tb.append(tr); });
   }
 
   // ── ⑤ roadmap ──
@@ -584,8 +923,8 @@ footer .wrap { display: grid; gap: 10px; }
     const g = $("#g0"); g.textContent = "";
     A.g0.forEach((x) => { const d = el("div"); d.append(el("b", null, x.item), el("span", null, x.text)); g.append(d); });
     const tb = $("#tierTable tbody"); tb.textContent = "";
-    A.tiers.forEach((x) => { const tr = el("tr"); tr.append(el("td", "mono", x.id), el("td", null, x.scale), el("td", null, x.gate)); tb.append(tr); });
-    $("#phasePill").textContent = (A.roadmap[0] && A.roadmap[0].phase.split(" (")[0].toUpperCase()) || "PHASE 0";
+    A.tiers.forEach((x) => { const tr = el("tr"); tr.append(el("td", null, x.id), el("td", null, x.scale), el("td", null, x.gate)); tb.append(tr); });
+    if (A.roadmap[0]) $("#phasePill").textContent = A.roadmap[0].phase.replace(/\s*\((.*)\)$/, " · $1");
   }
 
   // ── ⑥ evidence + reading list ──
@@ -601,12 +940,11 @@ footer .wrap { display: grid; gap: 10px; }
       A.claims.filter((c) => pass(c, cur)).forEach((c) => {
         const row = el("div", "claim"); row.append(el("span", "id", c.id));
         const t = el("div", "t"); t.append(el("div", null, c.topic));
-        if (/^https?:\/\//.test(c.url)) { const a = el("a", null, c.source); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
-        else if (/^10\./.test(c.url)) { const a = el("a", null, c.source); a.href = "https://doi.org/" + c.url; a.target = "_blank"; a.rel = "noopener"; t.append(a); }
-        else t.append(el("div", "note", c.source));
+        const href = /^https?:\/\//.test(c.url) ? c.url : (/^10\./.test(c.url) ? "https://doi.org/" + c.url : null);
+        if (href) { const a = el("a", null, c.source); a.href = href; a.target = "_blank"; a.rel = "noopener"; t.append(a); } else t.append(el("div", "note", c.source));
         (c.ours || []).forEach((o) => {
           const dt = el("details", "ours"), sm = el("summary");
-          sm.append(el("span", "vb " + (VB[o.base] || "v-none"), "우리 원문 대조 · " + o.verdict), el("span", "src", o.title), el("span", "dt", o.date));
+          sm.append(el("span", "vb " + (VB[o.base] || "v-none"), "우리 원문 대조 · " + o.base), el("span", "src", (o.verdict !== o.base ? o.verdict.replace(o.base, "").trim() + " · " : "") + o.title), el("span", "dt", o.date));
           dt.append(sm, el("p", null, o.caveat || "단서 없음"));
           t.append(dt);
         });
@@ -629,11 +967,57 @@ footer .wrap { display: grid; gap: 10px; }
     [...A.reading.items].sort((a, b) => order[a.status] - order[b.status]).forEach((it) => {
       const d = el("div", "ritem");
       const h = el("div", "h"); const href = it.doi ? "https://doi.org/" + it.doi : it.url;
-      if (href) { const a = el("a", null, it.title); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.style.textDecoration = "none"; h.append(a); } else h.append(document.createTextNode(it.title));
+      if (href) { const a = el("a", null, it.title); a.href = href; a.target = "_blank"; a.rel = "noopener"; h.append(a); } else h.append(document.createTextNode(it.title));
       const vs = (it.claim || []).map((v) => it.ours && it.ours[v] ? v + " (우리 대조: " + it.ours[v] + ")" : v).join(" ");
       d.append(h, el("div", "m", [lab[it.status], it.venue, vs].filter(Boolean).join(" · ")));
       rl.append(d);
     });
+  }
+
+  // ── ⑦ watch list (collapsible rows) ──
+  const VER = { user: "받은 링크", search: "검색으로 찾음 · 페이지는 안 열어 봄", fetched: "페이지 확인" };
+  function renderWatch(A) {
+    const W = A.watch; if (!W) return;
+    const tl = Object.fromEntries(W.topics.map((t) => [t.key, t.label]));
+    const bar = $("#wTopics"), list = $("#wList"); bar.textContent = "";
+    let cur = store.get("space.wtopic") || "ALL"; if (cur !== "ALL" && !tl[cur]) cur = "ALL";
+    const draw = () => {
+      list.textContent = "";
+      W.items.filter((it) => cur === "ALL" || it.topic === cur).forEach((it) => {
+        const d = el("details", "witem"); d.dataset.topic = it.topic;
+        const s = el("summary"); s.append(el("span", "wk k-" + it.kind, W.kinds[it.kind] || it.kind));
+        const tt = el("span", "wt"); tt.append(el("b", null, it.title), el("span", null, [it.source, it.date, it.duration, it.lang === "ko" ? "한국어" : null, tl[it.topic]].filter(Boolean).join(" · ")));
+        s.append(tt); d.append(s);
+        const b = el("div", "wbody");
+        b.append(el("p", null, it.why));
+        if (it.title_note) b.append(el("p", "note", it.title_note));
+        const h = el("h4", null, "볼 거리"); const ul = el("ul"); it.look_for.forEach((x) => ul.append(el("li", null, x))); b.append(h, ul);
+        const cv = el("p", "wc"); cv.append(el("b", null, "주의"), document.createTextNode(it.caveat)); b.append(cv);
+        const ft = el("div", "wfoot");
+        const a = el("a", "wopen", "새 탭에서 열기"); a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; ft.append(a);
+        ft.append(el("span", null, VER[it.verified] || it.verified));
+        if (it.scenario && it.scenario.length) ft.append(el("span", null, "시나리오 " + it.scenario.join(" · ")));
+        if (it.digest) ft.append(el("span", null, "우리 정리본 있음"));
+        if (it.date_note) ft.append(el("span", null, it.date_note));
+        b.append(ft); d.append(b); list.append(d);
+      });
+      syncAll();
+    };
+    const all = $("#wAll");
+    const syncAll = () => { const ds = [...list.querySelectorAll("details")]; all.textContent = ds.length && ds.every((x) => x.open) ? "모두 접기" : "모두 펴기"; };
+    list.addEventListener("toggle", syncAll, true);
+    all.addEventListener("click", () => { const ds = [...list.querySelectorAll("details")]; const open = !ds.every((x) => x.open); ds.forEach((x) => { x.open = open; }); syncAll(); });
+    [["ALL", "전체"], ...W.topics.map((t) => [t.key, t.label])].forEach(([k, lab]) => {
+      const n = k === "ALL" ? W.items.length : W.items.filter((x) => x.topic === k).length;
+      const b = el("button", "flt"); b.type = "button"; b.setAttribute("aria-pressed", k === cur ? "true" : "false");
+      b.append(document.createTextNode(lab), el("i", null, String(n)));
+      b.addEventListener("click", () => { cur = k; store.set("space.wtopic", k); bar.querySelectorAll(".flt").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); draw(); });
+      bar.append(b);
+    });
+    draw();
+    const gl = $("#wGaps ul"); gl.textContent = ""; W.gaps.forEach((g) => gl.append(el("li", null, g)));
+    const bv = W.counts.by_verified;
+    $("#wNote").textContent = `확인 수준 — 받은 링크 ${bv.user} · 검색으로 찾음 ${bv.search} · 페이지 확인 ${bv.fetched}. '검색으로 찾음' 은 검색 결과에서 고른 주소이고, 제목 · 날짜를 그 페이지에서 직접 확인하지는 못했습니다. 안내문은 인용 근거가 아닙니다 — 인용은 원문이나 우리 정리본에서만 합니다.`;
   }
 
   function renderMeta(A) {
@@ -648,8 +1032,8 @@ footer .wrap { display: grid; gap: 10px; }
 
   fetch("data/atlas.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then((A) => { renderMeta(A); renderScenarios(A); renderCalc(A); renderHyps(A); renderStation(A); renderRoad(A); renderEvidence(A); })
+    .then((A) => { renderMeta(A); renderScenarios(A); renderCompare(A); renderCalc(A); renderHyps(A); renderStation(A); renderRoad(A); renderEvidence(A); renderWatch(A); })
     .catch((e) => { const b = $("#err"); b.hidden = false; b.className = "wrap"; const m = el("div", "err");
-      m.textContent = "데이터 파일(data/atlas.json)을 못 읽었습니다 — " + e.message + ". 파일을 바로 열면 브라우저가 막습니다. 이 폴더에서 python3 serve.py 로 여세요."; b.append(m); });
+      m.textContent = "데이터 파일 (data/atlas.json) 을 못 읽었습니다 — " + e.message + ". 파일을 바로 열면 브라우저가 막습니다. 이 폴더에서 python3 serve.py 로 여세요."; b.append(m); });
 })();
 </script>

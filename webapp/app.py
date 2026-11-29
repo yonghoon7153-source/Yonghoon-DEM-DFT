@@ -1698,7 +1698,7 @@ def literature():
                            recent=recent, recent_days=30,
                            tmeta=tmeta, tcounts=tcounts, tprimer=D.topic_primer(),
                            pis=pis, PI=D.PI_BY_KEY, figcount=D.papers_with_figures(),
-                           space=D.space_collection())
+                           space=D.space_collection(), space_x=D.space_extras())
 
 
 @app.route("/api/lit-index")

@@ -1,0 +1,633 @@
+{
+ "_readme": [
+  "우주 사이트 '볼거리' (사용자 2026-11-29 '내가 볼만한 좋은 영상들, 페이지, 유튜브등을 정리한 list 페이지 · 자세한 내용은 토글로 펴고 접게').",
+  "verified: user = 사용자가 준 링크 · search = 검색 결과로 찾음 (페이지는 열어 보지 않음 — 이 세션 망에서 해당 사이트가 막혀 있다) · fetched = 페이지를 열어 제목 · 날짜를 봄.",
+  "why · look_for · caveat 는 검색 요약 기준의 안내문이다 — 인용 근거가 아니다. 인용은 litdb digest (digest 칸) 나 원문에서만.",
+  "tools/space/build_atlas.py 가 https · id 중복 · 주제 · 종류 · verified 어휘 · 자리표시 글을 검사하고 atlas.json 의 watch 에 싣는다."
+ ],
+ "updated": "2026-11-29",
+ "topics": [
+  {
+   "key": "space-dc",
+   "label": "우주 데이터센터"
+  },
+  {
+   "key": "orbit",
+   "label": "궤도 · 식"
+  },
+  {
+   "key": "sat-battery",
+   "label": "위성 배터리"
+  },
+  {
+   "key": "assb-space",
+   "label": "전고체 · 우주 실증"
+  },
+  {
+   "key": "thermal",
+   "label": "우주 열제어"
+  },
+  {
+   "key": "lunar-night",
+   "label": "달의 밤"
+  },
+  {
+   "key": "assb-basics",
+   "label": "전고체 기초"
+  }
+ ],
+ "kinds": {
+  "video": "영상",
+  "talk": "강의 · 발표",
+  "page": "웹 글",
+  "article": "기사",
+  "paper": "논문",
+  "doc": "백서 · 문서"
+ },
+ "items": [
+  {
+   "id": "yt-fcc-spacex-1m-dc-explainer",
+   "topic": "space-dc",
+   "kind": "video",
+   "title": "SpaceX 데이터센터 위성 100 만 기 허가 — 정말 될까 (한국어 해설 영상)",
+   "title_note": "원 제목은 확인 전이에요 — 받은 링크와 대본으로 정리한 이름이에요.",
+   "source": "YouTube (한국어 해설 채널)",
+   "url": "https://www.youtube.com/watch?v=5E9o-BSylVY",
+   "date": null,
+   "date_note": "2026-11-25 FCC 허가 뒤에 나온 영상",
+   "duration": "약 14 분 (대본 기준)",
+   "lang": "ko",
+   "why": "11 월 25 일 FCC 가 낸 SpaceX 데이터센터 위성 (최대 100 만 기) 허가를 놓고 궤도 · 열 · 방사선 · 정비 · 발사 횟수 · 비용 · 누가 이득을 보나까지 한 번에 훑어요. 한국어라 가장 먼저 보기 좋아요.",
+   "look_for": [
+    "Starmind 가 신청한 궤도 여섯 층 중 세 층이 태양동기궤도 — A 와 B 를 섞어 쓴다는 뜻이에요 (시나리오 A · B '자세히 보기' 와 같이 보세요)",
+    "위성 한 기 평균 175 kW · 태양전지 약 840 m² · 방열판 160 m² (100 kW 당 약 91 m²) — 배터리 방열판 계산기의 5–50 kW 와 크기를 비교해 보세요",
+    "허가 조건: 600 km 위 네 층은 우주 쓰레기 대책을 다시 승인받기 전까지 못 쓴다 — 식을 피하려고 고도를 올리는 길 (1,600 km 설계) 과 부딪혀요",
+    "궤도에서는 고장 난 칩을 고칠 사람이 없다 (지상 학습 54 일 동안 멈춤 419 번 예) — 배터리도 마찬가지예요"
+   ],
+   "caveat": "AI 교육 · 컨설팅 회사의 해설 영상이에요 · 숫자는 영상이 인용한 것 (FCC 허가서 · BCG 보고서 · IEA 전망 · 대학 연구) 이고 우리가 원문을 대조하지 않았어요 · 끝부분은 회사 홍보예요.",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "verified": "user"
+  },
+  {
+   "id": "google-suncatcher-research-blog",
+   "topic": "space-dc",
+   "kind": "page",
+   "title": "Exploring a space-based, scalable AI infrastructure system design",
+   "source": "Google Research",
+   "url": "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/",
+   "date": "2025-11-04",
+   "duration": null,
+   "lang": "en",
+   "why": "구글이 '우주 AI 데이터센터'를 처음 공식 설계안으로 낸 글이라, 궤도·전력·열·방사선 가정을 한 번에 훑기 좋은 출발점이에요.",
+   "look_for": [
+    "궤도 선택(새벽–황혼 태양동기궤도)과 전력 가정 — 배터리를 얼마나 덜 쓰려는지 보세요",
+    "열 관리를 '핵심 연구 과제'로 남겨 둔 부분 — 위성 안 배터리 온도 환경을 가늠할 단서예요",
+    "발사비 $200/kg(2030년대 중반) 가정과 TPU 양성자 빔(67 MeV) 시험"
+   ],
+   "caveat": "회사 연구 블로그라 설계 가정 위주예요 · 같이 나온 프리프린트(arXiv 2511.19468)는 동료심사 전이에요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "google-suncatcher-moonshot-video",
+   "topic": "space-dc",
+   "kind": "video",
+   "title": "Google’s latest moonshot to put machine learning in space",
+   "source": "Google (YouTube)",
+   "url": "https://www.youtube.com/watch?v=o1JK79jszqo",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "Suncatcher 구상을 짧은 영상으로 먼저 감 잡기 좋아요 — 블로그·논문 읽기 전에 보는 용도예요.",
+   "look_for": [
+    "설명란 챕터 '0:55 How do TPU satellites communicate?' — 위성 사이 광통신 구상",
+    "태양광 이점 설명이 어떤 궤도 가정(거의 상시 일조)에 기대는지"
+   ],
+   "caveat": "구글 공식 채널이라는 건 검색 요약으로만 확인했고 날짜·길이는 못 봤어요 · 홍보 영상이라 수치는 블로그 원문으로 대조하세요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "npr-suncatcher-launch-2026",
+   "topic": "space-dc",
+   "kind": "article",
+   "title": "Google launches Project Suncatcher, a step towards AI data centers in space",
+   "source": "NPR",
+   "url": "https://www.npr.org/2026/10/01/nx-s1-5983697/project-suncatcher-google-ai-data-center-space",
+   "date": "2026-10-01",
+   "duration": null,
+   "lang": "en",
+   "why": "첫 시제 위성이 어떤 궤도에서 배터리를 달고 나갔는지 짚어 줘서, '상시 일조라 배터리가 필요 없다'는 말이 아직 계획이라는 걸 확인할 수 있어요.",
+   "look_for": [
+    "기사 끝 정정문 — 시제기는 일반 궤도 + 배터리 사용, 태양동기·무배터리는 이후 위성 계획",
+    "TPU 4개 · 열 제약 때문에 Gemma 모델을 한 번에 15분씩만 돌린다는 대목",
+    "다음 해 위성 2기로 레이저 통신을 시험한다는 일정"
+   ],
+   "caveat": "언론 기사라 기술 수치는 구글 원문으로 대조하세요.",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "starcloud-white-paper",
+   "topic": "space-dc",
+   "kind": "doc",
+   "title": "Why we should train AI in space",
+   "source": "Starcloud (formerly Lumen Orbit)",
+   "url": "https://starcloudinc.github.io/wp.pdf",
+   "date": "2024-09",
+   "duration": null,
+   "lang": "en",
+   "why": "'우주에서 AI 학습' 주장의 원래 논리(태양광·복사 냉각·발사비)를 회사가 직접 쓴 백서라, 비판 기사와 나란히 읽으면 쟁점이 선명해져요.",
+   "look_for": [
+    "라디에이터 면적·운전 온도 가정 — 복사만으로 열을 버리는 계산",
+    "전력 계통에서 배터리를 어떻게 다루는지(또는 안 다루는지)",
+    "GW 급으로 키우는 시나리오의 전제"
+   ],
+   "caveat": "회사 백서(홍보 성격, v1.03)예요 · IEEE Spectrum 후속 보도는 Starcloud-1 라디에이터가 H100 을 최대 출력으로 돌리기엔 약했다고 전해요 · 궤도에서 'LLM 학습' 주장은 매체마다 표현이 달라요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search",
+   "digest": "feilden2024_starcloud_train_ai_in_space"
+  },
+  {
+   "id": "ascend-feasibility-results",
+   "topic": "space-dc",
+   "kind": "page",
+   "title": "Thales Alenia Space reveals results of ASCEND feasibility study on space data centers",
+   "source": "Thales Alenia Space (Thales Group)",
+   "url": "https://www.thalesgroup.com/en/worldwide/space/press_release/thales-alenia-space-reveals-results-ascend-feasibility-study-space-0",
+   "date": "2024-06-27",
+   "duration": null,
+   "lang": "en",
+   "why": "유럽 쪽 궤도 데이터센터 타당성 연구의 공식 결론이라, 탄소·경제성 관점에서 미국 기업 구상과 비교하기 좋아요.",
+   "look_for": [
+    "'수명주기 배출이 10배 낮은 발사체가 있어야 탄소 이득' 이라는 조건",
+    "2050년까지 1 GW 배치 목표와 컨소시엄 구성",
+    "후속 연구로 넘긴 과제가 무엇인지"
+   ],
+   "caveat": "회사 보도자료라 독립 검증이 없어요 · ESA 가 아니라 EU(Horizon Europe) 지원 과제예요 · 2024년 결과라 조금 지났어요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "npr-fcc-spacex-1m-satellites",
+   "topic": "space-dc",
+   "kind": "article",
+   "title": "FCC says SpaceX can deploy 1 million satellites for data centers in space. Scientists are skeptical",
+   "source": "NPR",
+   "url": "https://www.npr.org/2026/11/26/g-s1-155940/fcc-spacex-satellites-data-centers-in-space",
+   "date": "2026-11-26",
+   "duration": null,
+   "lang": "en",
+   "why": "SpaceX 궤도 데이터센터 계획이 규제 승인까지 간 가장 최근 소식이라, 이 분야가 지금 어디까지 왔는지 감을 잡기 좋아요.",
+   "look_for": [
+    "FCC 승인 조건(2033년까지 최소 1기 배치)",
+    "과학자들이 회의적인 이유가 무엇인지"
+   ],
+   "caveat": "정책 뉴스라 배터리·열 기술 내용은 거의 없어요.",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "esa-polar-sso",
+   "topic": "orbit",
+   "kind": "page",
+   "title": "Polar and Sun-synchronous orbit",
+   "source": "ESA",
+   "url": "https://www.esa.int/ESA_Multimedia/Images/2020/03/Polar_and_Sun-synchronous_orbit",
+   "date": "2020-03",
+   "duration": null,
+   "lang": "en",
+   "why": "태양동기궤도와 새벽–황혼 궤도가 왜 거의 늘 햇빛을 받는지 그림 한 장과 짧은 설명으로 정리돼 있어요.",
+   "look_for": [
+    "'매일 같은 지방시에 같은 곳을 지난다'는 태양동기궤도 정의",
+    "새벽·황혼 경계를 계속 타서 지구 그림자를 피한다는 설명 — 계절 식 예외(BRITE 항목)와 같이 보세요"
+   ],
+   "caveat": "그림 설명이라 '그림자에 안 든다'로 단순화돼 있어요 — 실제 새벽–황혼 궤도도 계절에 따라 짧은 식이 생겨요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "brite-dawn-dusk-eclipse-ops",
+   "topic": "orbit",
+   "kind": "paper",
+   "title": "The BRITE Constellation nanosatellite mission: Testing, commissioning and operations",
+   "source": "arXiv",
+   "url": "https://arxiv.org/pdf/1608.00282",
+   "date": "2016-08",
+   "duration": null,
+   "lang": "en",
+   "why": "새벽–황혼 태양동기궤도 초소형위성을 실제로 운용한 기록이라, '상시 일조' 궤도에도 식 계절이 오고 그때 배터리에 기댄다는 걸 실물로 보여줘요.",
+   "look_for": [
+    "식 계절(eclipse season) 동안 배터리 전력으로 버티는 대목",
+    "식이 깊을 때 별추적기 같은 장비가 제약을 받는 부분",
+    "궤도당 식 시간·계절(검색 요약 기준 11–2월 · 약 20분)을 본문 수치로 확인"
+   ],
+   "caveat": "2016년 자료예요 · 위성마다 궤도가 달라 수치는 본문에서 확인하세요(검색 요약으로만 봤어요).",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "rickman-orbital-mechanics-for-thermal",
+   "topic": "orbit",
+   "kind": "talk",
+   "title": "Introduction to Orbital Mechanics and Spacecraft Attitudes for Thermal Engineers",
+   "source": "NASA TFAWS (NTRS)",
+   "url": "https://ntrs.nasa.gov/api/citations/20205003902/downloads/Introduction%20to%20Orbital%20Mechanics%20and%20Spacecraft%20Attitudes%20for%20Thermal%20Engineers%20CHARTS%20PDF.pdf",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "베타각과 식 진입·이탈각을 식으로 유도해 줘서, '약 95분 LEO 궤도에 식 최대 약 35분' 같은 숫자를 직접 계산해 볼 수 있어요.",
+   "look_for": [
+    "베타각 계산과 계절·궤도 세차에 따른 변화",
+    "식 진입/이탈각 → 궤도당 일조·식 비율",
+    "베타각이 커지면 식이 사라지는 조건 — 새벽–황혼 궤도가 바로 이 경우예요"
+   ],
+   "caveat": "슬라이드 스스로 '교육용 식이니 설계·임무 계획에 쓰지 말라'고 적어 둬요 · 2020년 TFAWS 강의예요.",
+   "scenario": [
+    "A",
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "iss-li-ion-battery-status",
+   "topic": "sat-battery",
+   "kind": "article",
+   "title": "International Space Station Lithium-Ion Battery Status",
+   "source": "NASA Technical Reports Server (NTRS)",
+   "url": "https://ntrs.nasa.gov/citations/20200000004",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "유인 우주선에 실린 가장 큰 리튬이온 배터리의 교체 배경과 운용을 NASA 가 직접 정리한 자료라, 매 궤도 식이 있는 LEO 배터리의 실전 기준점이에요.",
+   "look_for": [
+    "옛 Ni-H₂ 배터리가 LEO 에서 최대 방전심도 35 %·10년으로 설계됐다는 배경",
+    "Li-ion 1개가 Ni-H₂ 2개를 대체하는 구성(직접 교체형)",
+    "궤도 운용 현황과 셀·ORU 수명 시험"
+   ],
+   "caveat": "2020년 무렵 자료라 그 뒤 운용 현황은 없어요 · NASA·제조사(Boeing) 공동 자료예요.",
+   "scenario": [
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "cubesat-battery-review-2020",
+   "topic": "sat-battery",
+   "kind": "paper",
+   "title": "A Review of Battery Technology in CubeSats and Small Satellite Solutions",
+   "source": "Energies (MDPI) · Aalborg University repository",
+   "url": "https://vbn.aau.dk/ws/files/372803434/energies_13_04097_v2.pdf",
+   "date": "2020-08-07",
+   "duration": null,
+   "lang": "en",
+   "why": "LEO 소형위성 배터리 요구조건(연 약 5,500 사이클 · 90분 궤도 · 방전심도 10–40 %)을 한곳에 모아 둬서, 시나리오 B 배터리 사양을 잡을 때 기준표로 쓰기 좋아요.",
+   "look_for": [
+    "LEO 사이클 수·방전심도 요구조건 정리",
+    "상용(COTS) 셀을 우주용으로 검증하는 절차와 운송·발사 안전 규격",
+    "시판 위성 배터리 시장 조사"
+   ],
+   "caveat": "2020년 리뷰예요 · 요구조건 수치는 리뷰가 인용한 2차 출처예요 · 저자 일부가 위성 업체(GomSpace) 소속이에요.",
+   "scenario": [
+    "B",
+    "C"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "jaxa-hitz-assb-iss-2022",
+   "topic": "assb-space",
+   "kind": "page",
+   "title": "JAXA and Hitachi Zosen Jointly Confirm All-solid-state Lithium-ion Batteries’ Charge/Discharge Operation in Space,World First",
+   "source": "JAXA Space Exploration Innovation Hub Center",
+   "url": "https://www.ihub-tansa.jaxa.jp/english/topics_All_solid-state_battery_Hitz_en.html",
+   "date": "2022-08",
+   "duration": null,
+   "lang": "en",
+   "why": "전고체 리튬이온 전지가 ISS 선외에서 충방전한 첫 공식 발표라, 우리 분야가 우주에서 어디까지 검증됐는지 보는 출발점이에요.",
+   "look_for": [
+    "셀 사양(140 mAh · 65×52×2.7 mm · 25 g · 15셀 병렬 약 2.1 Ah)",
+    "−40–120 °C 동작을 내세운 이유 — 액체 전해질 전지보다 온도 관리 부담이 작다는 논리",
+    "2016년 공동연구 → 2022년 2월 발사 → 3월 5일 임무 달성 흐름"
+   ],
+   "caveat": "공식 발표라 용량 유지율·사이클 수치는 거의 없어요 — 2025년 논문(다음 항목)으로 보완하세요 · 회사 이름은 지금 Kanadevia 로 바뀌었어요.",
+   "scenario": [
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "mdpi-assb-iss-2025",
+   "topic": "assb-space",
+   "kind": "paper",
+   "title": "Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station",
+   "source": "Aerospace (MDPI)",
+   "url": "https://www.mdpi.com/2226-4310/12/6/514",
+   "date": "2025-06",
+   "duration": null,
+   "lang": "en",
+   "why": "ISS 선외 434일 노출 · 562 사이클 결과를 동료심사 논문으로 정리해서, 우주 전고체 전지 데이터로는 지금 가장 직접적인 근거예요.",
+   "look_for": [
+    "궤도 충방전 곡선과 지상 대조 비교",
+    "셀 구성(NCM 양극 · 흑연 음극)과 황화물계 전해질 설명",
+    "선외 노출 중 온도 이력이 어떻게 기록됐는지"
+   ],
+   "caveat": "검색 요약으로만 봐서 전해질 조성·온도 이력은 본문에서 확인하세요 · 요약에 나온 90 %/83 % 는 율속 시험 값이지 우주 노출 뒤 유지율이 아니에요.",
+   "scenario": [
+    "B"
+   ],
+   "verified": "search",
+   "digest": "miyazawa2025_iss_assb_demo"
+  },
+  {
+   "id": "nasa-spears-moon-battery-2026",
+   "topic": "assb-space",
+   "kind": "page",
+   "title": "NASA Develops Batteries to Power Humanity's Return to Moon",
+   "source": "NASA Langley Research Center",
+   "url": "https://nasa.gov/centers-and-facilities/langley/nasa-develops-batteries-to-power-humanitys-return-to-moon",
+   "date": "2026-10-14",
+   "duration": null,
+   "lang": "en",
+   "why": "NASA 가 달 표면용 고체전해질(세라믹·고분자) 전지 SPEARS 를 소개한 최신 공식 글이라, '극저온에서 동작한다'를 어떻게 정의·시험하는지 보기 좋아요.",
+   "look_for": [
+    "소형 시제 셀이 지상 열진공 시험에서 −80 °C 까지 동작했다는 결과",
+    "'동작 온도(−80 °C)'와 '노출 뒤 생존 온도(보도마다 −170 °C 등)'를 구분해서 읽기",
+    "Glenn·Langley·Ames 협업 구조와 Artemis 용도"
+   ],
+   "caveat": "소형 실험실 시제 셀 결과이고 우주 실증 전이에요 · 재보도 기사는 수치를 부풀린 경우가 있어 NASA 원문 기준으로 보세요 · 제목은 URL·재게재 기사로 맞춰 봤어요.",
+   "scenario": [
+    "D",
+    "C"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "nasa-spw2026-ssb-materials-challenges",
+   "topic": "assb-space",
+   "kind": "talk",
+   "title": "Materials Challenges for Solid-State Batteries in Aerospace Applications",
+   "source": "NASA Langley/Glenn · Space Power Workshop 2026 (NTRS)",
+   "url": "https://ntrs.nasa.gov/citations/20260002690",
+   "date": "2026-04",
+   "duration": null,
+   "lang": "en",
+   "why": "SABERS(2019–2024)에서 배운 점과 후속 SPEARS 의 과제(온도·압력·제조)를 NASA 연구진이 재료 관점으로 정리한 발표라, 우리 연구 질문과 가장 가까워요.",
+   "look_for": [
+    "SABERS 교훈 — 출력·사이클 성능이 여전히 어렵다는 부분",
+    "SPEARS 목표 — 고체–고체 계면 접촉 불량 극복 · 제조 단순화",
+    "현황 목록의 '온도 · 압력' 항목 — 스택 압력과 극한 온도가 어떻게 같이 묶이는지"
+   ],
+   "caveat": "발표 슬라이드라 세부 데이터·조건은 빠져 있어요 · SPEARS 시작 연도는 자료마다 2025/2026 으로 달라요.",
+   "scenario": [
+    "C",
+    "D"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "nesc-thermal-control-hardware",
+   "topic": "thermal",
+   "kind": "talk",
+   "title": "Overview of Spacecraft Thermal Control, Part 3: Thermal Control Hardware",
+   "source": "NASA NESC Academy",
+   "url": "https://nescacademy.nasa.gov/video/85026f13ecbf4db086f0db25d46c101c1d",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "진공에서 열을 다루는 하드웨어(라디에이터·MLI·히트파이프·히터)를 NASA 강의로 정리한 거라, 배터리 온도창을 정하는 쪽의 언어를 익히기 좋아요.",
+   "look_for": [
+    "라디에이터·MLI·히트파이프가 각각 무슨 일을 맡는지",
+    "히터·온도 센서로 부품 온도창을 지키는 방식",
+    "같은 시리즈 Part 1(Introduction)부터 들으면 흐름이 이어져요"
+   ],
+   "caveat": "길이·날짜는 검색에서 못 봤어요 · 강연자 정보는 검색 요약 기준이에요.",
+   "scenario": [
+    "A",
+    "B",
+    "C"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "iss-atcs-overview",
+   "topic": "thermal",
+   "kind": "article",
+   "title": "Active Thermal Control System (ATCS) Overview",
+   "source": "NASA (Boeing)",
+   "url": "https://www.nasa.gov/wp-content/uploads/2021/02/473486main_iss_atcs_overview.pdf",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "ISS 가 암모니아 루프와 라디에이터로 최대 약 70 kW 를 버리는 구조를 한눈에 볼 수 있어서, MW 급 우주 데이터센터의 열이 얼마나 큰지 비교 기준이 돼요.",
+   "look_for": [
+    "내부(물)·외부(암모니아) 냉각 루프 구분",
+    "라디에이터 구성(좌우 3기씩)과 열 배출 용량(약 70 kW, 초기 시스템 14 kW)",
+    "펌프 모듈 — 능동 열제어에서 고장이 나는 지점"
+   ],
+   "caveat": "오래된 개요 자료예요(정확한 연도 미확인) · 이후 암모니아 누설·라디에이터 이상 같은 운용 이슈는 NTRS 별도 보고서에 있어요.",
+   "scenario": [
+    "B"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "ieee-thermodynamics-orbital-dc",
+   "topic": "thermal",
+   "kind": "article",
+   "title": "Why Thermodynamics Rules Future Orbital Data Centers",
+   "source": "IEEE Spectrum",
+   "url": "https://spectrum.ieee.org/orbital-data-centers-heat",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "우주 데이터센터의 병목이 전력보다 '열 배출'이라는 걸 슈테판–볼츠만 식으로 따져 보는 글이라, 배터리 주변 온도 환경을 가늠하는 데 바로 쓸 수 있어요.",
+   "look_for": [
+    "H100 한 장(700 W · 60 °C)에 라디에이터 약 1.4 m² 가 든다는 계산",
+    "범용 AI 학습·추론이 궤도에 안 맞는다는 결론의 근거"
+   ],
+   "caveat": "분석가(ABI Research) 기고라 회의적인 관점이에요 · 본문은 못 열고 재인용 요약으로만 봤어요 · 날짜 미확인.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "google-behind-suncatcher-2026",
+   "topic": "thermal",
+   "kind": "page",
+   "title": "Behind Project Suncatcher, our moonshot to put AI in space",
+   "source": "Google (The Keyword)",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/google-project-suncatcher-facts/",
+   "date": "2026-09-24",
+   "duration": null,
+   "lang": "en",
+   "why": "구글 팀이 TPU 열을 히트파이프+라디에이터로 빼고 열진공 챔버에서 시험한 과정을 직접 설명해서, 우주 데이터센터 열 설계를 1차 출처로 볼 수 있어요.",
+   "look_for": [
+    "좁은 면적에서 나는 TPU 열을 어떻게 퍼뜨리는지(히트파이프·라디에이터 조합)",
+    "열진공 챔버 시험 — 우주 열·진공 환경 모사",
+    "글에 딸린 영상 시리즈(과학·공학 과제 설명)"
+   ],
+   "caveat": "회사 홍보 블로그예요 · 첫 궤도 시험 직전 글이라 결과보다 계획 위주예요.",
+   "scenario": [
+    "A"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "nasa-lunar-power-hibernation",
+   "topic": "lunar-night",
+   "kind": "talk",
+   "title": "Lunar Power Hibernation for Surviving the Lunar Night",
+   "source": "NASA Glenn Research Center (NTRS)",
+   "url": "https://ntrs.nasa.gov/api/citations/20210019184/downloads/Lunar%20Power%20Hibernation%20Extreme%20Environments%20WG%20%207-28-21.pdf",
+   "date": "2021-07-28",
+   "duration": null,
+   "lang": "en",
+   "why": "14일 달밤을 '배터리를 주 버스에서 떼어 재우고 새벽에 깨우는' 동면 방식으로 넘기자는 NASA 구상이라, 극저온 배터리 생존 문제를 정면으로 다뤄요.",
+   "look_for": [
+    "ISRO 18650 셀이 −160 °C 진공에서 모의 14일 밤을 지나도 용량을 회복했다는 인용 결과",
+    "새벽 모드 예열 — 배터리·전장 열 조건화 순서",
+    "배터리를 떼어 두는 시점과 다시 붙이는 조건"
+   ],
+   "caveat": "2021년 워킹그룹 발표 슬라이드라 구상 단계예요 · 리튬이온 셀 생존 결과는 ISRO 시험을 인용한 거예요.",
+   "scenario": [
+    "D",
+    "C"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "slim-third-lunar-night",
+   "topic": "lunar-night",
+   "kind": "article",
+   "title": "Japan's SLIM moon lander defies death to survive 3rd frigid lunar night (image)",
+   "source": "Space.com",
+   "url": "https://www.space.com/japan-slim-moon-lander-survives-3rd-lunar-night",
+   "date": "2024-04",
+   "duration": null,
+   "lang": "en",
+   "why": "달밤을 버티게 설계되지 않은 SLIM 이 세 번 넘긴 사례라, 설계 밖 극저온에 노출된 뒤 무엇부터 고장 나는지 볼 수 있어요.",
+   "look_for": [
+    "JAXA 발표 인용 — 세 번째 밤 뒤에도 주요 기능 유지",
+    "앞선 밤들에서 보고된 온도센서·미사용 배터리 셀 이상",
+    "방사성 동위원소 가열기 없이 버텼다는 점의 의미"
+   ],
+   "caveat": "언론 기사라 배터리 화학·온도 이력 같은 기술 세부는 없어요 · 2024년 상황이에요.",
+   "scenario": [
+    "D"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "nasa-rfc-moon-energy-storage",
+   "topic": "lunar-night",
+   "kind": "page",
+   "title": "NASA Fuel Cell Tests Pave Way for Energy Storage on Moon",
+   "source": "NASA Glenn Research Center",
+   "url": "https://www.nasa.gov/general/nasa-regenerative-fuel-cell-testing/",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "달밤 전력 저장에서 배터리의 경쟁자인 재생형 연료전지(RFC)를 NASA 가 시험하는 글이라, 배터리가 어느 규모부터 밀리는지 비교 기준을 잡을 수 있어요.",
+   "look_for": [
+    "수소·산소로 발전하고 물을 다시 전기분해해 충전하는 원리",
+    "같은 에너지를 배터리보다 가볍게 저장한다는 주장의 근거",
+    "실험실 시험 → 실환경 시험으로 가는 단계"
+   ],
+   "caveat": "시험 준비 단계 홍보 글이에요 · 일부 재보도는 '2주 밤 문제 해결'로 과장했어요 · 날짜 미확인(2026년 초 사진 포함).",
+   "scenario": [
+    "D"
+   ],
+   "verified": "search"
+  },
+  {
+   "id": "physics-today-ssb-hype-hopes-hurdles",
+   "topic": "assb-basics",
+   "kind": "article",
+   "title": "Solid-state batteries: Hype, hopes, and hurdles",
+   "source": "Physics Today (AIP)",
+   "url": "https://physicstoday.aip.org/features/solid-state-batteries-hype-hopes-and-hurdles",
+   "date": "2025-11-10",
+   "duration": null,
+   "lang": "en",
+   "why": "전고체 전지의 기대와 장벽을 물리학 독자 눈높이로 정리한 총론이라, 분야 밖 동료에게 설명할 때 기준 글로 쓰기 좋아요.",
+   "look_for": [
+    "리튬 금속 음극 전고체 셀의 무게당 에너지 밀도 이점(그림 설명 기준 약 40 %)",
+    "상용화 장벽(비용·공급망·제조)을 어떻게 정리하는지",
+    "황화물·산화물·고분자 전해질 비교가 어떻게 돼 있는지"
+   ],
+   "caveat": "검색 요약으로만 봤어요 · 총론이라 황화물 계면 세부는 얕을 수 있어요.",
+   "scenario": [],
+   "verified": "search"
+  },
+  {
+   "id": "ees-batteries-argyrodite-interface-review",
+   "topic": "assb-basics",
+   "kind": "paper",
+   "title": "Review of interface issues in Li–argyrodite-based solid-state Li–metal batteries",
+   "source": "EES Batteries (RSC) · open access",
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/eb/d5eb00101c",
+   "date": "2025-06-03",
+   "duration": null,
+   "lang": "en",
+   "why": "Li₆PS₅X(X = Cl, Br, I) 계면 문제만 모은 최신 오픈액세스 리뷰라, LPSCl 계면·온도 쟁점을 한 번에 점검하기 좋아요.",
+   "look_for": [
+    "Li 금속과의 불안정 계면 → 계면 저항이 커지는 경로",
+    "전극 조립·접촉 문제와 계면 측정 기법 정리",
+    "아지로다이트 동작 온도 범위(−30 – +160 °C 언급)와 그 근거"
+   ],
+   "caveat": "검색 요약으로만 봤어요 · Li 금속 음극 셀 중심 리뷰예요.",
+   "scenario": [],
+   "verified": "search"
+  },
+  {
+   "id": "doux-2020-pressure-sulfide",
+   "topic": "assb-basics",
+   "kind": "paper",
+   "title": "Pressure effects on sulfide electrolytes for all solid-state batteries",
+   "source": "J. Mater. Chem. A (RSC) · eScholarship (UC)",
+   "url": "https://escholarship.org/uc/item/0hh8k8tv",
+   "date": null,
+   "duration": null,
+   "lang": "en",
+   "why": "황화물 전고체 셀에서 '제작 압력'과 '운전 스택 압력'이 하는 일을 갈라서 보여주는 짧은 논문이라, 압력 조건이 제각각인 문헌을 읽는 기준이 돼요.",
+   "look_for": [
+    "제작 압력 → 전해질 기공률 → 셀 성능 연결",
+    "낮은 스택 압력이 겉보기 이온전도도는 낮추지만 사이클 성능은 크게 안 해친다는 결과와 그 이유(집전체 접촉)",
+    "표준 시험 조건 제안"
+   ],
+   "caveat": "2020년 논문이에요 · 저널 판은 구독이 필요할 수 있어 eScholarship 사본으로 걸었어요 · 상온 결과라 극한 온도 거동은 따로 봐야 해요.",
+   "scenario": [],
+   "verified": "search"
+  }
+ ],
+ "gaps": [
+  "황화물 전고체 전지 기초를 다루는 믿을 만한 강의 영상은 못 찾았어요 — 검색에는 논문·특허만 잡혔고, ECS 웨비나 다시보기는 등록이 필요하다는 안내만 봤어요.",
+  "ISS 배터리 교체나 위성 배터리 열관리를 다룬 NASA 공식 영상은 확인 못 했어요 — 우주유영 영상은 보도 채널 재업로드가 대부분이었어요.",
+  "LEO 식 주기(약 95분 중 약 35분)를 직접 설명하는 공신력 있는 짧은 영상·글은 못 찾았어요 — Rickman 슬라이드 식으로 직접 계산하는 쪽을 권해요 (우리 산수는 시나리오 A · B '자세히 보기' 에 있어요).",
+  "심우주(E) 시나리오 전용 배터리 자료는 못 찾았어요 — SABERS 의 심우주 응용 NTRS 기록은 제목만 봤어요.",
+  "Chang'e·CLPS 착륙선의 달밤 생존(RHU·RTG)은 언론 기사·위키 위주라 이번 목록에서 뺐어요."
+ ]
+}
