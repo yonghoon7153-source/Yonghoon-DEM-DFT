@@ -26,7 +26,9 @@
    "h": 1755,
    "dpi": 300,
    "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.924
+   "blank": 0.924,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f2",
@@ -46,7 +48,9 @@
    "h": 1703,
    "dpi": 300,
    "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.93
+   "blank": 0.93,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f3",
@@ -66,7 +70,9 @@
    "h": 1248,
    "dpi": 300,
    "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.236
+   "blank": 0.236,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f4",
@@ -86,7 +92,9 @@
    "h": 2004,
    "dpi": 300,
    "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.758
+   "blank": 0.758,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f5",
@@ -106,7 +114,9 @@
    "h": 1111,
    "dpi": 300,
    "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.683
+   "blank": 0.683,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS1",
@@ -126,7 +136,9 @@
    "h": 1606,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.886
+   "blank": 0.886,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS2",
@@ -146,7 +158,9 @@
    "h": 1472,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.966
+   "blank": 0.966,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS3",
@@ -167,7 +181,9 @@
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
    "blank": 0.743,
-   "recrop": "2026-11-29 Claude 조수: 위 경계가 (a) · (b) 그래프 테두리 윗선에 걸림 (윗선 잘림 위험) → 그림 잉크 위 끝 − 6 pt 부터 다시 자름"
+   "recrop": "2026-11-29 Claude 조수: 위 경계가 (a) · (b) 그래프 테두리 윗선에 걸림 (윗선 잘림 위험) → 그림 잉크 위 끝 − 6 pt 부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS4",
@@ -188,7 +204,9 @@
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
    "blank": 0.955,
-   "recrop": "2026-11-29 Claude 조수: 그림 위쪽 절반 (y 축 80–100 · 범례 'As prepared … After 6 days') 이 잘림 → 그림 잉크 위 끝 − 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값)"
+   "recrop": "2026-11-29 Claude 조수: 그림 위쪽 절반 (y 축 80–100 · 범례 'As prepared … After 6 days') 이 잘림 → 그림 잉크 위 끝 − 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS5",
@@ -209,7 +227,9 @@
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
    "blank": 0.94,
-   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS6",
@@ -229,7 +249,9 @@
    "h": 996,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.291
+   "blank": 0.291,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS7",
@@ -249,7 +271,9 @@
    "h": 703,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.937
+   "blank": 0.937,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS8",
@@ -269,7 +293,9 @@
    "h": 1351,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.218
+   "blank": 0.218,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS9",
@@ -289,7 +315,9 @@
    "h": 1280,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.513
+   "blank": 0.513,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS10",
@@ -310,7 +338,9 @@
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
    "blank": 0.902,
-   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)"
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS11",
@@ -330,7 +360,9 @@
    "h": 2295,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.961
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "fS12",
@@ -350,7 +382,9 @@
    "h": 2230,
    "dpi": 300,
    "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
-   "blank": 0.956
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "tS1",
