@@ -1,0 +1,347 @@
+{
+ "slug": "spencerjolly2021_li_anode_voiding_temperature",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+  "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Schematic of a 3-electrode Li6PS5Cl cell; WE, CE, and RE stand, respectively, for the working, counter, and reference electrodes. 3- Electrode cycling under 1 MPa pressure moving 1 mAhcm−2 capacity at (b) 25 °C, (c) 60 °C, and (d) 80 °C. The working electrode was plated ﬁrst in each case. How Does Temperature Aﬀect the Critical Current for Voiding? Cycling 3-Electrode Cells: Temperature Dependence under 1 MPa Stack-Pressure. 3-Electrode cells were cycled under 1 MPa pressure at 25, 60, and 80 °C. At each temperature, cycling began at 0.25 mA cm−2 and the current density was increased in steps of 0.25 mA cm−2 every 5 cycles until cell failure. Whereas in the literature, most cycling is carried out using symmetric 2-electrode cells to investigate dendrite penetration on charging, the 3-electrode cell enables diﬀerentiation between the stripping and plating processes at the Li",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    344.4
+   ],
+   "w": 2151,
+   "h": 1172,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.88
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Schematic showing the condition for void formation in the Li anode. 2-Electrode cycling at 80 °C under 1 MPa at (b) 0.5 mA cm−2 and (c) 0.75 mA cm−2; X-ray tomography cross-sectional images of the Li/Li6PS5Cl interface for (d) pristine cell and (e) after cycling at 0.5 mA cm−2 corresponding to (b) and (f) 0.75 mA cm−2 corresponding to (c). Green, blue, and orange/yellow indicate lithium, voids, and Li6PS5Cl, respectively. The values and associated color scale correspond physically to the X-ray attenuation and therefore the scattering by the constituent atoms. Unsegmented XCT images are shown in Figure S2. °C and under a low stack-pressure of 1 MPa, 0.25 mA cm−2 current density to 0.5 mA cm−2, cycling remains highly reversible, maintaining a stable voltage (blue curve). However, on increasing the current density to 0.75 mA cm−2, the cell immediately exhibits severe void form",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    430.6
+   ],
+   "w": 2151,
+   "h": 1532,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.643
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Nyquist plot of a Li/Li6PS5Cl/Li cell at −20 °C and 1 MPa stack-pressure, showing the experimental data (red) and the ﬁtting from the equivalent circuit model (black). The bulk and grain boundaries, SEI, and charge-transfer contributions are identiﬁed.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    382.7,
+    306.5,
+    528.3
+   ],
+   "w": 1050,
+   "h": 608,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Pressure dependence of charge-transfer resistance at the interface at (a) 25 °C and (b) −20 °C. Note that the error bars give the error in the least-squares ﬁtting of the charge-transfer resistance contribution only.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    195.1
+   ],
+   "w": 2151,
+   "h": 551,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.953
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. 3-Electrode cycling under 5 MPa pressure moving 1 mAhcm−2 capacity at (a) 25 °C and (b) 80 °C. Complete voltage proﬁles for these cells are shown in Figure S8, including additional current densities. Cell cycling began by plating the working electrode in each case. (c) Cycling of a 2-electrode Li/Li6PS5Cl/Li symmetric cell at 2.5 mA cm−2 at 80 °C under 5 MPa stack-pressure, showing highly reversible plating and stripping over 25 cycles. and to 54 mV by the end of the ﬁfth stripping (green curve), indicating irreversible void formation. At 1.5 mA cm−2 (gray curve), polarization on stripping is severe and stochastic variation in the cell voltage provides the ﬁrst indication of dendrite growth through the ceramic separator.38−40 While the total cell failure did not occur until 2.5 mA cm−2, it is clear that the critical current density for voiding on stripping had been exceeded at ",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    224.2,
+    570.5,
+    517.0
+   ],
+   "w": 2151,
+   "h": 1221,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Cycling of a 2-electrode Li/Li6PS5Cl/Li symmetric cell made under a 100 MPa formation pressure. Cycling was initially carried out under no stack-pressure. Voltage was stable for ﬁve cycles at 0.25 mA cm−2 (red curve) but severe polarization was observed at 0.5 mA cm−2 (blue curve). The interface was subsequently recovered by re-pressing at 100 MPa. The cell was then cycled under 5 MPa stack-pressure, achieving stable potential (green curve).",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    338.7,
+    306.5,
+    462.3
+   ],
+   "w": 1051,
+   "h": 516,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.871
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Graph showing the change in SEI resistance with time from PEIS. PEIS was carried out",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    313.9
+   ],
+   "w": 2013,
+   "h": 1033,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.963
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Unsegmented X-ray tomography cross-sectional images of the Li/Li6PS5Cl interface for a) a pristine cell and after cycling under 1 MPa stack-pressure at b) 0.5 mAcm-2 and c) 0.75 mAcm-2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    553.3
+   ],
+   "w": 2013,
+   "h": 2031,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.285
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: XCT cross-section showing dendrite crack through Li6PS5Cl electrolyte associated",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    344.4
+   ],
+   "w": 2013,
+   "h": 1160,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.315
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: a) Nyquist plot showing PEIS at temperatures from -20 °C to 80 °C at 1 MPa stack-",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    546.0,
+    448.9
+   ],
+   "w": 2001,
+   "h": 1596,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Plot showing the linear dependence of the charge transfer resistance on the inverse of",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    548.7,
+    393.2
+   ],
+   "w": 2012,
+   "h": 1364,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.952
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Nyquist plot showing the pressure dependence of cell impedance at a) -20 °C, b) 25",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    598.5
+   ],
+   "w": 2013,
+   "h": 2219,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: The pressure dependence of Bulk, grain boundary and SEI resistance of a",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    548.8,
+    508.3
+   ],
+   "w": 2012,
+   "h": 1843,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.964
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: 3-electrode cycling under 5 MPa pressure moving 1 mAhcm-2 capacity at 25 °C a) full",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    424.7
+   ],
+   "w": 2013,
+   "h": 1495,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.825
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Powder X-ray Diffraction (PXRD) of Li6PS5Cl. All peaks are assigned to the Li6Ps5Cl",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.1,
+    470.1
+   ],
+   "w": 2013,
+   "h": 1684,
+   "dpi": 300,
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.956
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Normalized Resistances and Capacitances from the Equivalent Circuit Model Fitting of a 2-Electrode Li/ Li6PS5Cl/Li Cell at −20 °C",
+   "rotated_deg": 0,
+   "bbox": [
+    55.5,
+    667.0,
+    305.5,
+    764.8
+   ],
+   "w": 1042,
+   "h": 408,
+   "dpi": 300,
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "blank": 0.79
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "2. Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "2. Sup) Temperature dependence of lithium anode voiding in argyrodite solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

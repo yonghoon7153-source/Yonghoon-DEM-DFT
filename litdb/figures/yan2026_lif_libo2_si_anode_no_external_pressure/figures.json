@@ -1,0 +1,507 @@
+{
+ "slug": "yan2026_lif_libo2_si_anode_no_external_pressure",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+  "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. XRD patterns of (a) Si and (b) F−Si. (c) Survey, (d) Si 2p, (e) F 1s, and (f) B 1s XPS spectra of F−Si. (g) Young’s modulus of LiF and LiBO2. Atomic force microscopy images of (h) Si and (i) F−Si powders. shows the XRD patterns of Si and F−Si, respectively. Compared to Si, new diffraction peaks corresponding to LiF (PDF#04-0857) appear in the XRD pattern of F−Si. LiF originates from the decomposition of LiBF4 at a high temperature. Then, XPS measurements are used to further analyze the elemental states of the sample surface. The XPS spectrum of F−Si contains F, O, C, B, and Si elements, as shown in Figure 1c. Figure 1d demonstrates the Si 2p pattern of F−Si; the peaks located at 99.05 and 102.7 eV correspond to Si and SiOx, respectively, and SiOx originates from the unavoidable oxide layer on the Si surface.34 There are two similar peaks in the Si 2p XPS pattern of Si, shown in",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    450.2
+   ],
+   "w": 2151,
+   "h": 1650,
+   "dpi": 300,
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.834
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Initial discharge/charge curves of (a) Si and (b) F−Si electrodes. Cycling performances of two electrodes at (c) 0.05 A g−1 and (d) 0.1 A g−1. (e) Rate performances of two electrodes at 0.05, 0.1, 0.2, 0.3, 0.4, and 0.1 A g−1. Nyquist plots and distribution of relaxation time (DRT) curves obtained from in situ EIS results during the first discharge of (f−h) Si and (i−k) F−Si. images of F−Si from which the lattices of Si, LiF, and LiBO2 can be found, which is consistent with the results of XRD and XPS. LiF originates from the thermal decomposition of LiBF4, and LiBO2 is derived from the reaction of LiBF4 with SiOx on the Si surface. Figure S7a,b illustrates the HRTEM images of Si, where the oxide layer on the surface can be observed, and the elemental analysis further proves the presence of SiOx in Figure S7c. The TEM images of F−Si are shown in Figure S8, and the corresponding ",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    583.9
+   ],
+   "w": 2151,
+   "h": 2208,
+   "dpi": 300,
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.799
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. S 2p XPS spectra of (a) Si electrodes and (b) F−Si electrodes before and after cycling. (c) F 1s XPS spectra of F−Si electrodes before and after cycling. 3D rendering of TOF-SIMS secondary-ion fragments sputtered from (d) Si and (e) F−Si electrodes after 20 cycles. Si and F−Si electrodes are assembled into 2032-type coin cells to evaluate the electrochemical performances; the counter electrode is lithium metal, and the electrolyte is LPSCl. The cells operate without any external pressure, relying solely on their internal pressure. Figure S9a demonstrates the XRD pattern of LPSCl and the diffraction peaks are consistent with the standard peaks (PDF#34-0688). In Figure S9b, the ionic conductivity of the LPSCl is calculated to be about 1.9 × 10−3 the initial discharge/charge curves for Si and F−Si, and the initial Coulombic efficiency of F−Si is 89.7%, which is higher than 76.8% f",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    617.7
+   ],
+   "w": 2151,
+   "h": 2348,
+   "dpi": 300,
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.774
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Atomic force microscopy images of (a) Si electrode and (b) F−Si electrode before and after cycling. Stress distribution and evolution of (c) Si and (d) F−Si electrodes during the lithiation process, simulated by the finite element method. (e) Lithium-ion diffusion coefficients for two electrodes measured according to the galvanostatic intermittent titration technique (GITT). (f) Migration barriers for Si, LiF, and LiBO2 calculated by density functional theory (DFT). kinetic limitations and mechanical degradation27,39 In compar- ison, the F−Si anode maintains good electrochemical perform- ance due to the designed interface. LiBO2 addresses the kinetic limitations by facilitating rapid ion transport, thus mitigating polarization. Meanwhile, LiF tackles the mechanical issues by restraining the volume expansion to preserve electrical contact and interfacial stability. is attributed",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    429.3
+   ],
+   "w": 2151,
+   "h": 1563,
+   "dpi": 300,
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.691
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Schematic of F−Si@Graphite|LiPSCl|NCM811 all-solid-state full cell. Electrochemical performances of all-solid-state full cell at (b) 0.2 C and (c) corresponding charge/discharge curves (the initial five cycles are cycling at 0.1 C). (e) Rate performance of all-solid-state full cell at 0.1, 0.2, 0.5, 1, 2, 0.2, and 0.5 C, and (d) corresponding charge/discharge curves. (f) Cycling performance at 0.3 C and (g) rate capability at 0.1, 0.2, 0.5, 1, 2, 0.2, and 0.5 C for the all-solid-state full cell under an external pressure of 15 MPa. degradation mechanism of the Si and F−Si electrodes. Figure 3a shows the S 2p spectra of Si electrodes before and after cycling, and the double strong peaks located at 161.2 and 162.44 eV correspond to the PS4 3−tetrahedra of LPSCl. It is clear that the peak corresponding to Li2S appears after one cycle, and the peak is constantly enhanced with t",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    427.3
+   ],
+   "w": 2151,
+   "h": 1555,
+   "dpi": 300,
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.867
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 7,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Schematic of the preparation process for the F-Si composite.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.5,
+    511.3,
+    201.3
+   ],
+   "w": 1781,
+   "h": 558,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.232
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 8,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Si 2p XPS spectrum of Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.9,
+    405.7,
+    259.0
+   ],
+   "w": 1341,
+   "h": 781,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 9,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Young’s modulus distribution curves of (a) Si and (b) F-Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    69.9,
+    522.9,
+    245.7
+   ],
+   "w": 1829,
+   "h": 733,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 10,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. SEM images of Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.2,
+    511.3,
+    228.4
+   ],
+   "w": 1781,
+   "h": 656,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.166
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 11,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. SEM images of F-Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.9,
+    512.2,
+    229.1
+   ],
+   "w": 1785,
+   "h": 660,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.166
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 12,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. HRTEM images of F-Si and the corresponding enlarged images of lattice",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.0,
+    514.3,
+    388.0
+   ],
+   "w": 1793,
+   "h": 1334,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.344
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 13,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. (a) HRTEM images of Si and (b) the corresponding enlarged images. (c)",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    100.5,
+    514.3,
+    449.1
+   ],
+   "w": 1793,
+   "h": 1454,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.11
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 14,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. TEM images and the corresponding EDS mapping of F-Si.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.1,
+    504.3,
+    280.7
+   ],
+   "w": 1752,
+   "h": 895,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.149
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 15,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. (a) XRD pattern of the LPSCl. (b) Impedance spectrum of the LPSCl.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.6,
+    511.3,
+    243.9
+   ],
+   "w": 1781,
+   "h": 719,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 16,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Enlarged views of the distribution of relaxation times (DRT) curves (τ in",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    72.3,
+    514.3,
+    243.1
+   ],
+   "w": 1793,
+   "h": 712,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 17,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Nyquist plots and distribution of relaxation times (DRT) curves are",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    72.5,
+    514.3,
+    305.5
+   ],
+   "w": 1793,
+   "h": 971,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.689
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 18,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Quantified Li2S content in the (a) Si and (b) F-Si electrodes, derived from",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.6,
+    514.3,
+    446.8
+   ],
+   "w": 1793,
+   "h": 1564,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.832
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 19,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. 3D rendering of TOF-SIMS secondary-ion fragments sputtered from (a)",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.5,
+    514.3,
+    480.4
+   ],
+   "w": 1793,
+   "h": 1717,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.763
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 20,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. (a) Finite element simulation image of the lithiated state of Si (Li15Si4) and",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.1,
+    514.3,
+    384.9
+   ],
+   "w": 1793,
+   "h": 1308,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.331
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 21,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Li migration pathway (indicated by the direction of the arrow) and the",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.2,
+    514.3,
+    540.5
+   ],
+   "w": 1793,
+   "h": 1956,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.799
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 22,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. GITT curves of the Si and F-Si electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    69.6,
+    505.9,
+    261.4
+   ],
+   "w": 1758,
+   "h": 799,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 23,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Pressure mould for all-solid-state batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.7,
+    413.6,
+    371.8
+   ],
+   "w": 1374,
+   "h": 1263,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.358
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 24,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Impedance spectra of the F-Si@Graphite|LPSCl|NCM811 full cell under",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.9,
+    514.3,
+    295.5
+   ],
+   "w": 1793,
+   "h": 954,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.711
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 25,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Comparison of applied pressures during cell operation in published related",
+   "rotated_deg": 0,
+   "bbox": [
+    88.0,
+    76.2,
+    510.3,
+    369.6
+   ],
+   "w": 1761,
+   "h": 1223,
+   "dpi": 300,
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "blank": 0.958
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7b. LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "7b. Sup) LiFLiBO2‑Rich Silicon-Based Anode Enabling Stable Operation of Sulfide All-Solid-State Lithium-Ion Batteries without Extra External Pressure.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

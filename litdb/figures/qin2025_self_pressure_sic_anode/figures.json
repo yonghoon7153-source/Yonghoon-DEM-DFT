@@ -1,0 +1,867 @@
+{
+ "slug": "qin2025_self_pressure_sic_anode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+  "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic of the self-pressure structural MSi/C anode for building self-adaptable solid−solid interfaces in SSBs. (a) Under high external pressure, tight contact can be maintained between the ruptured Si particles and the electrode−electrolyte interfaces. (b) The Si electrode undergoes severe pulverization after successive expansions and contractions with no external pressure, losing electrical contacts. (c) The self-pressure structure was obtained by using the capillary-shrinking graphene hydrogel to compress the PL@CNT. This self-pressure design could achieve a self-adaptable mechanical buffer and continuous charge transfer between Si and carbon, together with a stable electrode− electrolyte interface, upon MSi expansion or pulverizations under decreased stack pressure.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    341.2
+   ],
+   "w": 1051,
+   "h": 1196,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.755
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Characterizations of the self-pressure structure in the SP-MSi/C material. (a) Optical photographs before and after capillary shrinkage of SP-MSi/C. FIB-SEM images of (b) FD-MSi/C and (c) SP-MSi/C. (d) FIB-SEM mapping of Si, C, and O in SP-MSi/C. (e) TEM of SP-MSi/C. (f) Nitrogen adsorption and desorption curves of FD-C and SP-C. (g) Force−displacement curves of SP-C with different CNT contents, and the inset is the SEM image of the nanoindentation probe acting on SP-C. (h) Statistical results of Young’s modulus and hardness with different CNT contents. (i) Comparison of the elastic recovery ratio of SP-C structures with the CNTs contents of 0, 10, 20, and 30 wt.%. monoliths (MSi with CNTs and PL filler encapsulated by a graphene shell) with (right) and without (left) capillary shrinkage. The Si/C monolith without shrinkage was obtained by freeze-drying (denoted as FD-MSi/C). T",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    444.9
+   ],
+   "w": 2151,
+   "h": 1628,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.541
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Electrode stability of the SP-MSi/C anode enabled by the self-pressure structure. Contour map of differential capacity (dQ/dV) versus voltage of (a,b) SP-MSi/C and (c,d) MSi/C at different cycling numbers. (e) FIB-SEM image of SP-MSi/C after cycling. SEM images of cross-section thickness before and after 10 cycles of (f) SP-MSi/C and (g) MSi/C. (h, i) Simulated distributions of Li+ concentration and Von Mises stress for SP-MSi/C and MSi/C. were the result of the in situ SEM nanoindentation action on SP-C by a diamond probe, as shown in Figure 2g. The force exerted on the SP-C by the expansion and contraction processes of Si can be simulated with and without the diamond probe applying pressure on the SP-C. As shown in the statistical results of Young’s modulus and hardness with different CNT contents (Figure 2h), with the gradual increase of CNT content, Young’s modulus shows a ",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    641.2
+   ],
+   "w": 2151,
+   "h": 2446,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.479
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Solid−solid interfacial transport kinetics improvement enabled by the self-pressure structure. In situ EIS of (a) SP-MSi/C and (b) MSi/C. The change of (c) Rb and (d) Rct in the first lithiation and delithiation processes. Contour plots of in situ DRT curves of (e) SP-MSi/ C and (f) MSi/C during the first discharge and charge processes. (g) Li+ diffusion coefficients obtained from the GITT test during discharging (lithiation) and charging (delithiation) of SP-MSi/C and MSi/C and (h) the value comparison of Li+ diffusion coefficients. (i,j) Temperature-dependent CV diagrams of MSi/C and SP-MSi/C. (k) Relationship between the peak current and temperature of the batteries with MSi/C and SP-MSi/C. the calculation of the elastic recovery rate, it can be concluded that the elastic recovery rate of SP-C increases from 56.1 to 63.4% with the increase of CNT content (Figure 2i), which d",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    622.3
+   ],
+   "w": 2151,
+   "h": 2367,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.732
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Electrochemical performance characterizations of SSBs using SP-MSi/C anodes. (a) Long-cycle performance of SP-MSi/C/SSE/ NCM811 and MSi/C/SSE/NCM811 full cells. (b,c) Corresponding discharge profiles of (b) SP-MSi/C and (c) MSi/C full cells during the first 500 cycles. (d) Cycle life and capacity retention comparisons of SP-MSi/C with the reported representative Si anodes in composite solid-state batteries. (e) Rate performance of full cells with the NCM811 cathode. (f) Polarization voltage at different rates of SP-MSi/C and MSi/C full cells. (g) The cycle stability of the SP-MSi/C pouch cell, and (h) the charge/discharge profiles of the SP-MSi/C pouch cell. 10−12.8 vs 10−14.1 cm2 s−1, delithiation: 10−11.9 vs 10−13.2 cm2 interfaces between carbon, Si, and the SE, which is consistent with the superior structural stability of SP-MSi/C. Further- more, the temperature-dependent EI",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    535.3
+   ],
+   "w": 2151,
+   "h": 2005,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.864
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Electrochemical characterizations of sulfide ASSB using SP-MSi/C anodes. (a) Long-cycle performance of sulfide solid-state half- cells at 100 MPa. (b) Long-cycle performance of SP-MSi/C and MSi/C sulfide solid-state half-cells at 10 MPa. (c) The polarization voltage of SP-MSi/C and MSi/C with different cycles at 10 MPa. (d) Long cycle performance of SP-MSi/C|LPSCl|NCM811 and MSi/C|LPSCl| NCM811 full-cells. (e) Charge/discharge curves of the SP-MSi/C|LPSCl|NCM811 full-cell. Contour plots of in situ DRT curves of (f,g) SP- MSi/C and (h,i) MSi/C full-cells during the charge and discharge processes. FIB-SEM at different magnifications of SP-MSi/C (j,k) and MSi/C (l,m) half cells after 5 cycles at 10 MPa. that of MSi/C (51.7 kJ mol−1), demonstrating the higher reaction kinetics of SP-MSi/C (Figure 4k). Overall, SP-MSi/C features faster Li+ and electron transport through the solid− s",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    496.2
+   ],
+   "w": 2151,
+   "h": 1842,
+   "dpi": 300,
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.779
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1 (a) SEM image and (b) XRD pattern of MSi raw material.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    66.0,
+    502.2,
+    248.8
+   ],
+   "w": 1705,
+   "h": 762,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.679
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2 (a) TG curve of PEO. (b) TG curves of MSi/C and SP-MSi/C. The percentage of silicon content was 65.2 and 60.72%, respectively, and the content of PL in SP-MSi/C was about 8.5%. (c) The enlarged thermogravimetric test curve of SP-MSi/C between 40-120 ℃.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    341.0,
+    555.9,
+    491.9
+   ],
+   "w": 2117,
+   "h": 629,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.946
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3 SEM images of SP-MSi/C at different magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    107.2,
+    67.6,
+    487.8,
+    200.7
+   ],
+   "w": 1587,
+   "h": 556,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.215
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Figure S4 FIB-SEM results of FD-MSi/C (a, b) and SP-MSi/C (c, d).",
+   "rotated_deg": 0,
+   "bbox": [
+    112.1,
+    331.3,
+    486.1,
+    601.1
+   ],
+   "w": 1559,
+   "h": 1125,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.212
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 4,
+   "file": "fig_S5.png",
+   "caption": "Figure S5 The TEM of (a) CNT and (b) PEO@CNT.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    66.4,
+    505.4,
+    262.5
+   ],
+   "w": 1719,
+   "h": 818,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.156
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 4,
+   "file": "fig_S6.png",
+   "caption": "Figure S6 Load-Displacement curves obtained from nanoindentation test results of FD-C and SP-C.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    342.4,
+    542.0,
+    515.7
+   ],
+   "w": 2059,
+   "h": 723,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.95
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 5,
+   "file": "fig_S7.png",
+   "caption": "Figure S7 (a) The long cycle performance of SP-MSi/C and MSi/C. dQ/dV curves for the first, second, and third cycles of (b) SP-MSi/C and (c) MSi/C.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.3,
+    70.6,
+    533.8,
+    353.8
+   ],
+   "w": 1957,
+   "h": 1181,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 5,
+   "file": "fig_S8.png",
+   "caption": "Figure S8 Schematic diagram of electrode expansion and expansion rate of SP-MSi/C and MSi/C.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    488.2,
+    533.7,
+    699.4
+   ],
+   "w": 2024,
+   "h": 881,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.804
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 6,
+   "file": "fig_S9.png",
+   "caption": "Figure S9 SEM images of initial electrodes and the electrodes after 10 cycles of MSi/C and SP- MSi/C.",
+   "rotated_deg": 0,
+   "bbox": [
+    62.4,
+    70.1,
+    533.2,
+    292.3
+   ],
+   "w": 1962,
+   "h": 927,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.158
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 6,
+   "file": "fig_S10.png",
+   "caption": "Figure S10 The SEM cross-section image of the SP-MSi/C electrode and PVDF/LLZO-based solid- state electrolyte after 10 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.7,
+    328.7,
+    543.5,
+    635.3
+   ],
+   "w": 2050,
+   "h": 1279,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.718
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 7,
+   "file": "fig_S11.png",
+   "caption": "Figure S11 (a, b) Electrochemical Impedance testing of MSi/C and SP-MSi/C from -10 to 40 ℃. (c) The relationship between 1/T and T/RSEI of MSi/C and SP-MSi/C obtained from EIS results. (d) The comparison of activation energy between MSi/C and SP-MSi/C.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.3,
+    66.9,
+    547.2,
+    340.5
+   ],
+   "w": 2067,
+   "h": 1141,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.941
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 7,
+   "file": "fig_S12.png",
+   "caption": "Figure S12 Cyclic voltammetry (CV) curves for MSi/C and SP-MSi/C from -10 to 40℃.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.5,
+    467.8,
+    519.8,
+    642.9
+   ],
+   "w": 1839,
+   "h": 730,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 8,
+   "file": "fig_S13.png",
+   "caption": "Figure S13 SEM images of PVDF/LLZO-based composite SSEs at different magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    69.9,
+    71.4,
+    528.5,
+    213.0
+   ],
+   "w": 1911,
+   "h": 591,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.328
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 8,
+   "file": "fig_S14.png",
+   "caption": "Figure S14 The ionic conductivity of PVDF-based composite SSEs is 3.07×10-4 S cm-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    81.4,
+    328.5,
+    517.1,
+    564.3
+   ],
+   "w": 1816,
+   "h": 984,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.976
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 9,
+   "file": "fig_S15.png",
+   "caption": "Figure S15 (a) The long cycle performance and the charge-discharge curves for the 85th cycle of (b)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.4,
+    71.9,
+    546.9,
+    228.1
+   ],
+   "w": 2078,
+   "h": 652,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.9
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 9,
+   "file": "fig_S16.png",
+   "caption": "Figure S16 (a) CV curves of SP-MSi/C|SSE|NCM811 full cell at 0.1 mV s-1. (b) CV curves of SP-MSi/C|SSE|LiFePO4 full cell at 0.1 mV s-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    75.5,
+    250.7,
+    541.0,
+    464.3
+   ],
+   "w": 1940,
+   "h": 891,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.96
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 9,
+   "file": "fig_S17.png",
+   "caption": "Figure S17 The EIS results of SP-MSi/C and MSi/C full cells in PVDF/LLZO-based composite solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.1,
+    483.7,
+    549.3,
+    683.8
+   ],
+   "w": 2085,
+   "h": 835,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.912
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 10,
+   "file": "fig_S18.png",
+   "caption": "Figure S18 (a) Long cycle performance and (b) the corresponding charge/discharge curves of SP- MSi/C|SSE|NCM811 full cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    93.8,
+    556.5,
+    253.0
+   ],
+   "w": 2119,
+   "h": 665,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 10,
+   "file": "fig_S19.png",
+   "caption": "Figure S19 Specific capacity-voltage curves of (a) SP-MSi/C|SSE|NCM811 and (b) MSi/C|SSE|NCM811 at different current densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    96.7,
+    274.1,
+    516.6,
+    518.8
+   ],
+   "w": 1751,
+   "h": 1020,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 11,
+   "file": "fig_S20.png",
+   "caption": "Figure S20 (a) Rate performance of full cells with LFP cathode. Specific capacity-voltage curves",
+   "rotated_deg": 0,
+   "bbox": [
+    51.9,
+    69.2,
+    548.3,
+    215.2
+   ],
+   "w": 2069,
+   "h": 609,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.875
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 11,
+   "file": "fig_S21.png",
+   "caption": "Figure S21 The time-voltage profiles of (a) SP-MSi/C and (b) MSi/C pouch cell. (c) Charge/discharge curves for different number cycles of the MSi/C pouch-type cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    328.8,
+    534.3,
+    470.3
+   ],
+   "w": 1974,
+   "h": 590,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.881
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 12,
+   "file": "fig_S22.png",
+   "caption": "Figure S22 Specific capacity-voltage curves of LiIn|LPSCl|SP-MSi/C half-cell with 10th, 100th, 200th,",
+   "rotated_deg": 0,
+   "bbox": [
+    48.2,
+    67.7,
+    550.2,
+    294.7
+   ],
+   "w": 2092,
+   "h": 946,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 12,
+   "file": "fig_S23.png",
+   "caption": "Figure S23 (a) The long cycle performance and (b) the charge-discharge curve for the 80th cycle of the LiIn|LPSCl|SP-MSi/C and LiIn|LPSCl|MSi/C at 100 MPa with sulfide solid-state electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    339.4,
+    543.4,
+    547.6
+   ],
+   "w": 2036,
+   "h": 868,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.934
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 13,
+   "file": "fig_S24.png",
+   "caption": "Figure S24 Nyquist plot of the half-cell of SP-MSi/C and corresponding equivalent circuits for evaluating impedance data.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    66.6,
+    534.0,
+    309.3
+   ],
+   "w": 1958,
+   "h": 1012,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.951
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 13,
+   "file": "fig_S25.png",
+   "caption": "Figure S25 The Nyquist curves at different potentials during discharge/charge at the pressure of 100 MPa of (a, b) MSi/C and (c, d) SP-MSi/C in a sulfide solid state battery. (e) Rinf and (f) Rct for in-situ EIS fitting of SP-MSi/C and MSi/C.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.8,
+    328.7,
+    548.6,
+    611.4
+   ],
+   "w": 2079,
+   "h": 1179,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.91
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 14,
+   "file": "fig_S26.png",
+   "caption": "Figure S26 The discharge/charge profiles of different cycles of (a) SP-MSi/C and (b) MSi/C at",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    73.2,
+    560.8,
+    289.2
+   ],
+   "w": 2137,
+   "h": 902,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.941
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 14,
+   "file": "fig_S27.png",
+   "caption": "Figure S27 (a) The long cycle stability test and (b) the charge-discharge curve for the first cycle of",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    324.9,
+    556.0,
+    538.3
+   ],
+   "w": 2117,
+   "h": 890,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 15,
+   "file": "fig_S28.png",
+   "caption": "Figure S28 In-situ EIS spectra of (a, b) SP-MSi/C and (c, d) MSi/C at 10 MPa of the first cycle and",
+   "rotated_deg": 0,
+   "bbox": [
+    53.4,
+    66.1,
+    544.9,
+    312.0
+   ],
+   "w": 2049,
+   "h": 1025,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 15,
+   "file": "fig_S29.png",
+   "caption": "Figure S29 The FIB-SEM mapping of SP-MSi/C (a) and MSi/C (b) after 5 cycles at 10 MPa of",
+   "rotated_deg": 0,
+   "bbox": [
+    63.6,
+    340.5,
+    534.6,
+    714.0
+   ],
+   "w": 1963,
+   "h": 1557,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.414
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 16,
+   "file": "fig_S30.png",
+   "caption": "Figure S30 (a) The cycle performance of SP-MSi/C and MSi/C at the external pressure of 4 MPa. (b)",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    72.0,
+    550.2,
+    321.5
+   ],
+   "w": 2093,
+   "h": 1040,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 16,
+   "file": "fig_S31.png",
+   "caption": "Figure S31 Optical photographs of battery molds under different pressures of 10 MPa, 4 MPa, and",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    418.5,
+    542.6,
+    669.4
+   ],
+   "w": 2061,
+   "h": 1047,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.539
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 17,
+   "file": "fig_S32.png",
+   "caption": "Figure S32 The EIS results of SP-MSi/C and MSi/C full cells in sulfide solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    69.4,
+    68.7,
+    525.8,
+    262.5
+   ],
+   "w": 1902,
+   "h": 808,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 17,
+   "file": "fig_S33.png",
+   "caption": "Figure S33 (a-b) The in-situ EIS results of SP-MSi/C and MSi/C of sulfide solid state full cell at 10",
+   "rotated_deg": 0,
+   "bbox": [
+    53.1,
+    319.4,
+    545.1,
+    588.9
+   ],
+   "w": 2051,
+   "h": 1123,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.895
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 18,
+   "file": "fig_S34.png",
+   "caption": "Figure S34 TGC experimental. (a) Schematic of the TGC procedure to quantify the trapped Li of SP-",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    66.4,
+    547.5,
+    389.6
+   ],
+   "w": 2082,
+   "h": 1348,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "fS35",
+   "kind": "figure",
+   "label": "S35",
+   "page": 18,
+   "file": "fig_S35.png",
+   "caption": "Figure S35 Voltage profiles of half-cells of (a) SP-MSi/C and (b) MSi/C used in titration gas",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    538.3,
+    560.1,
+    697.6
+   ],
+   "w": 2134,
+   "h": 664,
+   "dpi": 300,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.832
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 19,
+   "file": "tab_S1.png",
+   "caption": "Supplementary Table 1 Comparison with representative Si anodes in solid state batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    52.0,
+    813.5,
+    496.3
+   ],
+   "w": 3001,
+   "h": 1704,
+   "dpi": 276,
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "blank": 0.963
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7a. Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "7a. Sup) Self-pressure silicon–carbon anodes for low-external-pressure solid-state Li-ion batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,487 @@
+{
+ "slug": "pei2025_assb_abnormal_thermal_crack_dendrite",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+  "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 6,
+   "file": "fig_1.png",
+   "caption": "Figure 1 Representative results of (a) dendrite growth, (b) crack propagation, (c) dimensionless concentration field evolution, (d) potential field evolution, (e) temperature field evolution. (f) stress field evolution. crack propagation. The lithium ion deposition in the crack region and crack propagation mutually reinforces with each other. Furthermore, lower Young's modulus in the grain boundary region makes it easier for dendrites to grow and cause short circuits. Fig. 2(a), X increases with lithium ion continuously depositing. Larger temperature difference magnitude contributes to the evolution of X. At negative temperature differences, when ΔT varies from –10 to –40 K, X increases from 150.43 to 484.24 μm at 100 s. Comparing the isothermal condition, X is augmented by 892% at ΔT=–40 K at 100 s. At positive temperature differences, when ΔT varies from 10 to 40 K, X increases from 24",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    50.0,
+    558.7,
+    375.3
+   ],
+   "w": 2105,
+   "h": 1356,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.486
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2 (a) The fastest dendrite distance, (b) crack propagation area, and (c) grown dendrite area in the whole domain (WD) and grain boundaries (GB) under different temperature differences. (d) Dendrite evolution over time at temperature differences of ΔT = –40, 0 and 40 K, respectively. coincides with each under any positive temperature difference. Therefore, the temperature difference presents no impact on X before 150 s. At later stages, the temperature distribution at the dendrite site is impacted by that at the cathode side. Larger temperature difference augments the electrochemical driving force, which accelerated the evolution of X. This illustrates the delay of the short circuit event under some abnormal thermal situations such as the sudden failure of the battery thermal management. Timely elimination of the heat generated inside the cell and the reduction of the internal temp",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    49.8,
+    558.7,
+    416.9
+   ],
+   "w": 2105,
+   "h": 1531,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.615
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3 (a) Average strain energy density in the crack region, (b) average von Mises stress in the crack region, (c) maximum mechanical driving force, and (d) maximum electrochemical driving force under different temperature differences; (e) the evolution of mechanical driving forces over time at temperature differences of ΔT = –40, 0 and 40 K, respectively. inter-cell temperature distribution are systematically analyzed. The stacking pressure varies from 0 to 50 MPa. Temperature difference of ΔT= –30, 0, and 30 K is employed. pressures overwhelm the impact of the stress induced by thermal expansion. Therefore, at early stages, the average von Mises stress increases with decreasing stacking pressure, reaches the maximum value, then increases, as shown in Fig. 4. The strain induced by the thermal expansion compromises of that induced by local temperature difference and that induced by th",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    50.0,
+    558.7,
+    618.0
+   ],
+   "w": 2105,
+   "h": 2368,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.732
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Figure 4 (a) Maximum mechanical driving force, (b) maximum electrochemical driving force, (c) average von Mises stress and elastic strain energy densities in the crack region under various stacking pressure at temperature differences of ΔT = –30, 0, and 30 K, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    372.6,
+    558.7,
+    729.7
+   ],
+   "w": 2105,
+   "h": 1489,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "Figure 5 (a) Fastest dendrite distance, (b) crack propagation area, (c) grown dendrite area in the WD and GB under various stacking pressure at temperature differences of ΔT = –30, 0, and 30 K, respectively. As shown in Fig. 6(a), under isothermal conditions, X coincides with each for any initial crack numbers, as the longest dendrite occurs in the grain boundary region. At a negative temperature difference of ΔT = –30 K, the lithium deposition is rather strong, which contributes to the heat conduction inside the cell. More initial defects facilitate the temperature rising in the cell. Besides, much lower von Mises stress is induced at larger initial crack numbers, as shown in Fig. 7. Both augment the electrochemical driving force. Therefore, larger N contributes to the evolution of X. At 100 s, X is 400.46 and 412.27 μm at N=0 and N=1, respectively. At the positive temperature differenc",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    50.0,
+    558.7,
+    432.9
+   ],
+   "w": 2105,
+   "h": 1596,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "Figure 6 (a) Fastest dendrite distance, (b) crack propagation area, (c) grown dendrite area in the WD and GB under various initial defect numbers at temperature differences of ΔT = –30, 0, and 30 K, respectively. (d) The evolution of lithium dendrite over time with N=3 at temperature differences of ΔT = –30, 0, and 30 K, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    68.3,
+    558.7,
+    719.6
+   ],
+   "w": 2105,
+   "h": 2715,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.685
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 12,
+   "file": "fig_7.png",
+   "caption": "Figure 7 (a) Maximum mechanical driving force, (b) maximum electrochemical driving force, (c) average von Mises stress and elastic strain energy densities in the crack region under various initial defect numbers at temperature differences of ΔT = –30, 0, and 30 K, respectively. attentions. To illustrate the underlying mechanisms of the crack propagation and lithium growth behaviors under abnormal thermal situations, a coupled thermal-electrochemical-mechanical phase-field model considering defects at the Li/SE interface, stacking pressure, heat transfer and thermal expansion is developed for the first time. The negative temperature differences significantly accelerate crack propagation and dendrite growth due to enhanced electrochemical driving forces, leading to earlier short circuit events, as the electrochemical driving force outweighs the mechanical forces affected by thermal expansi",
+   "rotated_deg": 0,
+   "bbox": [
+    53.6,
+    50.0,
+    558.7,
+    398.8
+   ],
+   "w": 2105,
+   "h": 1454,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.884
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Dendrite evolution under different temperature differences. The stacking pressure is P=30 MPa and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    90.4,
+    70.6,
+    504.9,
+    710.8
+   ],
+   "w": 1728,
+   "h": 2668,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.44
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. The evolution of mechanical driving force under different temperature differences. The stacking pressure is P=30 MPa and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    85.6,
+    72.7,
+    509.8,
+    694.9
+   ],
+   "w": 1768,
+   "h": 2593,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.391
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. The evolution of electrochemical driving force under different temperature differences. The stacking pressure is P=30 MPa and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.3,
+    511.3,
+    726.4
+   ],
+   "w": 1781,
+   "h": 2747,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.376
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Dendrite evolution at the negative temperature difference under different stacking pressure. The temperature difference is ΔT=-30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    85.4,
+    70.4,
+    509.6,
+    539.2
+   ],
+   "w": 1768,
+   "h": 1954,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.359
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Dendrite evolution at the positive temperature difference under different stacking pressure. The temperature difference is ΔT=0 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.6,
+    69.0,
+    510.0,
+    539.2
+   ],
+   "w": 1773,
+   "h": 1960,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.372
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Dendrite evolution at the positive temperature difference under different stacking pressure. The temperature difference is ΔT=30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    73.1,
+    518.2,
+    554.6
+   ],
+   "w": 1809,
+   "h": 2007,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.382
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The evolution of mechanical driving force at the positive temperature difference under different stacking pressure. The temperature difference is ΔT=30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.9,
+    525.1,
+    523.6
+   ],
+   "w": 1838,
+   "h": 1887,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.4
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. The evolution of mechanical driving force at isothermal conditions under different stacking pressure. The initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.0,
+    511.3,
+    508.0
+   ],
+   "w": 1781,
+   "h": 1826,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.401
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Th evolution of mechanical driving force at the negative temperature difference under different stacking pressure. The temperature difference is ΔT=-30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.0,
+    511.3,
+    508.0
+   ],
+   "w": 1781,
+   "h": 1826,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.404
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. The evolution of electrochemical driving force at the positive temperature difference under different stacking pressure. The temperature difference is ΔT=30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    69.7,
+    511.3,
+    508.0
+   ],
+   "w": 1781,
+   "h": 1827,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.395
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. The evolution of electrochemical driving force at isothermal conditions under different stacking pressure. The initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    69.6,
+    511.3,
+    508.0
+   ],
+   "w": 1781,
+   "h": 1827,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.39
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Th evolution of electrochemical driving force at the negative temperature difference under different stacking pressure. The temperature difference is ΔT=-30 K, and the initial defect number is N=1",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.1,
+    511.3,
+    508.0
+   ],
+   "w": 1781,
+   "h": 1842,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.386
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Lithium dendrite evolution under various initial defect numbers at the negative temperature difference. The temperature difference is ΔT=-30 K, and the stacking pressure is 30 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    85.3,
+    70.7,
+    521.2,
+    398.8
+   ],
+   "w": 1817,
+   "h": 1368,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.4
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Lithium dendrite evolution under various initial defect numbers at the isothermal condition. The stacking pressure is 30 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.4,
+    521.5,
+    398.8
+   ],
+   "w": 1823,
+   "h": 1386,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.411
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Lithium dendrite evolution under various initial defect numbers at the positive temperature difference. The temperature difference is ΔT=30 K, and the stacking pressure is 30 MPa",
+   "rotated_deg": 0,
+   "bbox": [
+    55.7,
+    54.8,
+    556.2,
+    430.4
+   ],
+   "w": 2086,
+   "h": 1566,
+   "dpi": 300,
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.4
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1 Model parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    54.6,
+    53.0,
+    300.5,
+    581.1
+   ],
+   "w": 1026,
+   "h": 2202,
+   "dpi": 300,
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "blank": 0.927
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "4. All-solid-state battery safety in abnormal thermal situations.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
