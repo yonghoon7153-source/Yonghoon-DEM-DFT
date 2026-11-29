@@ -1,0 +1,53 @@
+{
+ "slug": "egermann1980_suggestions_nomenclature_powder_mixtures",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+ ],
+ "figures": [
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 1,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 Proposed nomenclature of powder mixtures",
+   "rotated_deg": 0,
+   "bbox": [
+    292.0,
+    146.0,
+    527.0,
+    331.0
+   ],
+   "w": 980,
+   "h": 772,
+   "dpi": 300,
+   "src": "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
+   "blank": 0.879,
+   "manual_crop": "2026-11-30 Claude 조수: 스캔본이라 추출기가 표를 못 잡았다 → p.1 오른쪽 단 표 1 (제목 + 표 + 각주) 을 손으로 잘랐다 · 캡션 = 스캔 그림에서 옮김"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "t1",
+   "why": "이 종류가 한 장도 추출되지 않았는데 본문이 Table 1 까지 가리킨다 (남의 논문 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p1",
+    "p2"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 1980 Powder Technol 3 쪽 단신 스캔본 (글자 층 = OCR) · 손 크롭 = 표 1 (제안 명명 · 추출기가 못 잡음 · 제목 + 표 + 각주) · 캡션 = 스캔 그림에서 옮김 · 그림 없음"
+}
