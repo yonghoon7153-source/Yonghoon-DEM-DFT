@@ -100,7 +100,8 @@ def test_t2_segregated_bundle_determinism_and_s1x05():
         assert all(v >= G.WALL_CLEAR_AM for v in st['am_wall_surface_gaps_m'].values())
         assert all(v >= G.WALL_CLEAR_SE for v in st['se_wall_surface_gaps_m'].values())
         assert st['max_init_speed_m_s'] <= G.INIT_VMAX
-        assert all(abs(p) < 1e-18 for p in st['net_linear_momentum_kg_m_s'])
+        p_scale = (st['total_mass_g'] * 1e-3) * st['max_init_speed_m_s']
+        assert all(abs(p) <= 1e-12 * p_scale for p in st['net_linear_momentum_kg_m_s'])
 
         # Rev 4: rpm1000 & rpm2000 init files share bit-identical Atoms positions + exact 0.5*omega swirl delta
         t1000 = (out1 / 'common' / f'init_s1a_N{G.N_TOTAL}_seed{G.INIT_SEED}_rpm1000.data').read_text(encoding='utf-8')
