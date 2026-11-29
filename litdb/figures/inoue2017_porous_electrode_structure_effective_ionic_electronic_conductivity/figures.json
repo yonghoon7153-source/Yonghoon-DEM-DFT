@@ -1,0 +1,181 @@
+{
+ "slug": "inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Reconstruction of an actual electrode structure: (a) cross-section view and results of ternarization of cathode LCO, (b) cross-section view and results of binarization of anode graphite, (c) three-dimensional reconstruction image of cathode LCO, (d) three-dimensional reconstruction image of anode graphite, in (a) and (c), red part shows the sub-material which is composite phase of binder and carbon black. (For interpretation of the references to colour in this ﬁgure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.6,
+    396.6
+   ],
+   "w": 2218,
+   "h": 1400,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.626
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Estimation of effective ionic conductivity and effective electrical conductivity by experimental approaches: (a) and (b) EIS measurement results with symmetric cell, (c) and (d) direct resistance measurement for electric conductivity under compression, (e) experimental and calculation results of relative conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.6,
+    397.0
+   ],
+   "w": 2218,
+   "h": 1402,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.88
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Examination of binder structure effect (a) controlling the amount of binder in a reconstructed cathode electrode, (b) model structures of a cathode electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.2,
+    60.7,
+    554.6,
+    581.3
+   ],
+   "w": 2182,
+   "h": 2170,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.612
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Pore size distribution: (a) reconstructed structure, (b) model structure, and relationship between the porosity and the cathode relative ionic conductivity with experimental results and simulation results based on the reconstructed structure and the model structure: (c) linear graph, (d) log-log graph. In both ﬁgures, the solid line is the equation of sR Liþ ¼ εg.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.5,
+    436.6
+   ],
+   "w": 2217,
+   "h": 1567,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Effect of amount of active materials (a) and sub-materials (b) on the relative ionic conductivity. The solid line is the equation of sR Liþ ¼ εg.",
+   "rotated_deg": 0,
+   "bbox": [
+    295.8,
+    60.7,
+    558.8,
+    570.7
+   ],
+   "w": 1097,
+   "h": 2125,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Examination of active material structure effect (a) controlling the particle size in a reconstructed anode electrode, (b) model structures of an anode electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.0,
+    391.3,
+    552.1,
+    732.9
+   ],
+   "w": 2081,
+   "h": 1424,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.603
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Relationship between the porosity and the anode relative ionic conductivity with experimental results and simulation results based on the reconstructed structure and model structures. The solid line is the equation of sR Liþ ¼ εg.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.8,
+    60.7,
+    289.9,
+    286.7
+   ],
+   "w": 1097,
+   "h": 942,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.886
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 11,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Comparison between various estimation equations and presented equations in this study: the results of reconstruction and symmetry cell are shown as the circle and triangle symbols respectively, the experimental measured results from Du Beshter et al. are shown as the diamond symbols. The solid line is the equation of sR Liþ ¼ εg.",
+   "rotated_deg": 0,
+   "bbox": [
+    295.8,
+    60.7,
+    558.9,
+    295.8
+   ],
+   "w": 1097,
+   "h": 980,
+   "dpi": 300,
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "blank": 0.902
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "eb379395-122._Numerical_and_experimental_evaluation_of_the_relationship_between_porous_electrode_structure_and_effective_conductivity_of_ions_and_electrons_in_lithium-ion_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 · 다시 자름 없음 (그림 8 장 추출기 그대로) · 캡션 정리 = 그림 7 · 8 (끝 식 줄이 빠짐 → 줄 폭으로 이어 붙임) · 식 글자는 글 층 그대로 (기호 글꼴 깨짐)"
+}
