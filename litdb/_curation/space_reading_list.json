@@ -1051,26 +1051,36 @@
    "key": "starcloud_whitepaper",
    "kind": "paper",
    "source": "archive",
-   "title": "Starcloud 백서 (우주 데이터센터)",
-   "title_known": false,
-   "venue": "Starcloud",
+   "title": "Why we should train AI in space (White Paper v1.03)",
+   "title_known": true,
+   "venue": "Lumen Orbit (now Starcloud) White Paper v1.03 (표기 2024-09 · 2025 개명 반영본 · 심사 없음 · DOI 없음)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "feilden2024_starcloud_train_ai_in_space",
    "files": [
     "starcloud_wp.pdf"
    ],
    "topic": "space-mission",
    "scenario": [
-    "A",
-    "B"
+    "A"
    ],
    "hyp": [],
    "claim": [
     "V30"
    ],
    "why": "상업 우주 데이터센터 백서 — 배터리 요구는 비공개 (기획 V30 UNVERIFIED) · 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {
+    "V30": {
+     "verdict": "지지 (Starcloud 몫)",
+     "date": "2026-11-29",
+     "where": "litdb/papers/feilden2024_starcloud_train_ai_in_space.md § 우주 임무 관점",
+     "basis": "배터리 셀 화학계 · 운용 온도 · kWh · 저온 노출 시간 넷 다 원문에 없음 (전문 검색 + 그림 8 장 실독) — 'cell' 은 전부 태양전지 · °C 10 개는 방열판 · 냉각수 · 외부 환경 · 지상 기온 · 'kWh' 6 회는 $/kWh · L/kWh 단위 · eclipse 0 회 (p.1 · p.4 Table 1 · p.9 Fig. 4 · p.10)",
+     "caveat": "Suncatcher 처럼 '배터리 언급 0' 은 아니다 — Table 1 'Backup power supply — Space: Not required' (p.4) 와 'without significant battery storage' (p.10) 두 마디 (정성 설계 주장 · 사양 아님 · 결이 서로 다름) · 궤도는 low-Earth dawn-dusk SSO 를 골랐다고만 (고도 · 경사각 · LTAN 없음 · 남는 식을 배터리로 넘기는지 연산을 줄이는지 없음) · 판정 범위는 v1.03 한 판 · V30 전체는 Starmind · Sunrise 원문까지 봐야 닫힌다",
+     "dissent": "에이전트 이견: 시나리오 B 는 반사실로만 걸린다 (A 단독이 정확)",
+     "dissent_resolution": "2026-11-29 반영 (11-29 배정 규칙 · 사용자 '권고대로'): 시나리오 B 뺌 (dawn-dusk SSO 구상 · 식 처리 없음 — B 에 주는 자료 없음)"
+    }
+   },
+   "note": "제목 확정 2026-11-29 (PDF 1 쪽) — 기획 bib 'Starcloud 백서 (우주 데이터센터)'. PDF 안에 URL 없음 (다른 문헌은 starcloudinc.github.io/wp.pdf 로 인용 · 같은 판인지 미대조). 목록 밖 판정: V21 원문에 없음 (방열판 온도는 연산 냉각수 온도라 V21 근거가 아니다)."
   },
   {
    "key": "starlink_batteries_abw2025",

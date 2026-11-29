@@ -709,6 +709,15 @@
      "date": "2026-11-29",
      "where": "litdb/papers/arcas2025_suncatcher.md § 우주 임무 관점",
      "caveat": "Joule 판은 미확인 (PDF = arXiv v2) · 'Suncatcher' 이름은 PDF 에 0 회 (프로젝트명은 기획 bib 기준) · Starmind · Starcloud · Sunrise 몫은 이 digest 범위 밖 · 등록부 상태 UNVERIFIED 는 기획 판정"
+    },
+    {
+     "key": "starcloud_whitepaper",
+     "title": "Why we should train AI in space (White Paper v1.03)",
+     "verdict": "지지 (Starcloud 몫)",
+     "base": "지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/feilden2024_starcloud_train_ai_in_space.md § 우주 임무 관점",
+     "caveat": "Suncatcher 처럼 '배터리 언급 0' 은 아니다 — Table 1 'Backup power supply — Space: Not required' (p.4) 와 'without significant battery storage' (p.10) 두 마디 (정성 설계 주장 · 사양 아님 · 결이 서로 다름) · 궤도는 low-Earth dawn-dusk SSO 를 골랐다고만 (고도 · 경사각 · LTAN 없음 · 남는 식을 배터리로 넘기는지 연산을 줄이는지 없음) · 판정 범위는 v1.03 한 판 · V30 전체는 Starmind · Sunrise 원문까지 봐야 닫힌다"
     }
    ]
   }
@@ -1510,22 +1519,23 @@
    {
     "key": "starcloud_whitepaper",
     "kind": "paper",
-    "title": "Starcloud 백서 (우주 데이터센터)",
-    "venue": "Starcloud",
+    "title": "Why we should train AI in space (White Paper v1.03)",
+    "venue": "Lumen Orbit (now Starcloud) White Paper v1.03 (표기 2024-09 · 2025 개명 반영본 · 심사 없음 · DOI 없음)",
     "doi": null,
     "url": null,
     "topic": "space-mission",
     "scenario": [
-     "A",
-     "B"
+     "A"
     ],
     "hyp": [],
     "claim": [
      "V30"
     ],
     "why": "상업 우주 데이터센터 백서 — 배터리 요구는 비공개 (기획 V30 UNVERIFIED) · 제목은 digest 에서 확인",
-    "status": "archive",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V30": "지지 (Starcloud 몫)"
+    }
    },
    {
     "key": "starlink_batteries_abw2025",
@@ -1573,10 +1583,10 @@
    }
   ],
   "counts": {
-   "in": 20,
+   "in": 21,
    "missing": 0,
    "feed": 4,
-   "archive": 8,
+   "archive": 7,
    "doc": 7
   },
   "topics": [
@@ -1640,7 +1650,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "e68da44cd140",
+  "repo_head": "9dca65647724",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1651,7 +1661,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 19,
+   "ours": 20,
    "compute_gates": 5,
    "decisions": 10
   }

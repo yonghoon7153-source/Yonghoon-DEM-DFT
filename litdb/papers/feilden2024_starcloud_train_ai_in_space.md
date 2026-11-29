@@ -8,7 +8,7 @@
 # Why we should train AI in space — Feilden · Oltean · Johnston (Lumen Orbit (현 Starcloud) White Paper v1.03, 2024)
 
 > slug `feilden2024_starcloud_train_ai_in_space` · DOI 없음 (회사 백서 · 심사 없음) · 판 **White Paper v1.03** (p.1 "© Lumen Orbit (now Starcloud)¹, White Paper v1.03, September 2024") · type `white-paper (회사 구상서 · 1 차 산수 — 복사 열수지 · 에너지 단가 · 발사 질량 · 소재 · DFT · 실험 0)` · PDF `litdb/inbox/space_archive/starcloud_wp.pdf` (13 pp · sha256 `c0fb0fc3…6d27`) · digested `2026-11-29` · status ✅ · 태그 **[외부] · [우주]**
-<!-- space: scenario=A,B · hyp= · claim=V30 -->
+<!-- space: scenario=A · hyp= · claim=V30 -->
 
 > elements: (없음 — 화학 · 소재 0 인 우주 데이터센터 구상서 · 'silicon solar cells' 는 부품 언급뿐 · 원소 선언을 비워 토큰스캔을 끈다)
 > methods: (없음 — 목록 기법 0 · 실제로 한 것은 Stefan–Boltzmann 1 차 열수지 · 에너지 단가 · 발사 질량 산수 — 본문 4 장)
