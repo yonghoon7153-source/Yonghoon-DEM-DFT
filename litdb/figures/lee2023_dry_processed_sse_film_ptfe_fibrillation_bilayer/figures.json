@@ -14,7 +14,7 @@
    "label": "1",
    "page": 3,
    "file": "fig_1.png",
-   "caption": "Figure 1. Schematic showing fabrication process, fabrication parameters, and property evaluation of dry-processed SSE film. are formed in uniaxial fibrillation, whereas randomly dispersed fibers are formed in biaxial fibrillation as shown in SEM images (Figure 2h). In summary, the degree and uniformity of fibril- lation can be increased by increasing the number of calendar loops and fibrillation temperature and with biaxial fibrillation, respectively (Figure 2i). This result indicates that unlike in wet- processed films, the physical and electrochemical properties of dry-processed films are determined not only by the binder con- tent but also by the degree and quality of binder fibrillation. degree of fibrillation is crucial to maximizing the mechanical strength of SSE films while mitigating losses in ionic transport. After investigating the PTFE ratios and calendaring loops, two more fi",
+   "caption": "Figure 1. Schematic showing fabrication process, fabrication parameters, and property evaluation of dry-processed SSE film.",
    "rotated_deg": 0,
    "bbox": [
     45.0,
@@ -34,7 +34,7 @@
    "label": "2",
    "page": 4,
    "file": "fig_2.png",
-   "caption": "Figure 2. Evaluation of physical and electrochemical properties of SSE films. a,c) Tensile strength and ionic conductivity, and b,d) SEM images of PTFE morphology of SSE films fabricated with different PTFE ratios and calendar loops, respectively. e,g) Tensile strength and f,h) SEM images of PTFE morphology of SSE films fabricated with different fibrillation temperatures and directions, respectively. i) Schematic showing the summary of PTFE mor- phology with different fabrication parameters. charging, failing to increase the cell voltage (Figure 3d). The summary of the Coulombic efficiencies (CEs) of the first three cycles of the corresponding half-cell shows that the CE of the third cycle clearly decreases with increasing PTFE ratio and calendar loops (Figure 3e). Moreover, the electrochemical impedance spectroscopy (EIS) result obtained before cycling the corresponding half-cells displ",
+   "caption": "Figure 2. Evaluation of physical and electrochemical properties of SSE films. a,c) Tensile strength and ionic conductivity, and b,d) SEM images of PTFE morphology of SSE films fabricated with different PTFE ratios and calendar loops, respectively. e,g) Tensile strength and f,h) SEM images of PTFE morphology of SSE films fabricated with different fibrillation temperatures and directions, respectively. i) Schematic showing the summary of PTFE mor-phology with different fabrication parameters.",
    "rotated_deg": 0,
    "bbox": [
     42.2,
@@ -54,7 +54,7 @@
    "label": "3",
    "page": 5,
    "file": "fig_3.png",
-   "caption": "Figure 3. Evaluation of cycling stability of SSE films with Li metal anode. Voltage profiles of the first 3 cycles for Li||NCM half-cell assembled with SSE film fabricated using a) 0.2% PTFE, 5 loops, b) 0.2% PTFE, 30 loops, c) 0.5% PTFE, 5 loops, and d) 0.5% PTFE, 30 loops. Black dashed lines represent the first discharge capacity. e) CEs and f) Nyquist plots obtained before cycling of the corresponding half-cells. in the electronic conductivity of the SSE film, where the elec- tron conductivity of the reduced film is significantly increased compared to that of the pristine film (Figure 4g). Accordingly, two mechanisms of cell failure are illustrated (Figure 4h). First, degradation of LPSCl from reduced PTFE results in local blockage of lithium-ion transport, which was also observed from the increased cell impedance in the EIS result (cells before cycling) with increasing PTFE ratios an",
+   "caption": "Figure 3. Evaluation of cycling stability of SSE films with Li metal anode. Voltage profiles of the first 3 cycles for Li||NCM half-cell assembled with SSE film fabricated using a) 0.2% PTFE, 5 loops, b) 0.2% PTFE, 30 loops, c) 0.5% PTFE, 5 loops, and d) 0.5% PTFE, 30 loops. Black dashed lines represent the first discharge capacity. e) CEs and f) Nyquist plots obtained before cycling of the corresponding half-cells.",
    "rotated_deg": 0,
    "bbox": [
     45.0,
@@ -94,7 +94,7 @@
    "label": "5",
    "page": 7,
    "file": "fig_5.png",
-   "caption": "Figure 5. a) Schematic showing two cell configurations of bilayer SSE films. b,c) Voltage profiles and d,e) first three-cycle CEs of Si||NCM full-cell assembled with BilayerSSE-1 and BilayerSSE-2, respectively. Black dashed lines represent the first discharge capacity. f) Long-term cycling and rest tests showing g) discharge capacity and h) voltage drop of the full-cells assembled with the bilayer SSE film. Note that the capacity fluctuation is due to changes in ambient temperature during the test. measured, and Li||NCM half-cells were assembled. It was found that PTFE fibrillation is crucial to increase the tensile strength while maintaining the ionic conductivity of SSE film; however, increasing the degree of fibrillation yields inferior cycling sta- bility. This is because of the propagating behavior of PTFE reduction (both chemically and electrochemically) through the network of PTFE",
+   "caption": "Figure 5. a) Schematic showing two cell configurations of bilayer SSE films. b,c) Voltage profiles and d,e) first three-cycle CEs of Si||NCM full-cell assembled with BilayerSSE-1 and BilayerSSE-2, respectively. Black dashed lines represent the first discharge capacity. f) Long-term cycling and rest tests showing g) discharge capacity and h) voltage drop of the full-cells assembled with the bilayer SSE film. Note that the capacity fluctuation is due to changes in ambient temperature during the test.",
    "rotated_deg": 0,
    "bbox": [
     45.0,
@@ -324,5 +324,5 @@
    "caption_below": false
   }
  ],
- "note": "2026-11-29 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 5 · SI 그림 S1–S10 추출기 그대로 · 표 없음) · SI 캡션 7 개 (S3 · S4 · S6–S10) 뒤 줄 이어 붙임 (SI 가 두 줄 간격이라 추출기가 첫 줄만 잡았다) · 본문 캡션 900 자 자름 = 추출기 관례 그대로"
+ "note": "2026-11-29 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 5 · SI 그림 S1–S10 추출기 그대로 · 표 없음) · 캡션 정리 = 본문 그림 1 · 2 · 3 · 5 (추출기가 캡션 뒤 본문 문단을 붙여 900 자로 자름 → 캡션 글자 크기 줄만 남김) · SI 캡션 7 개 (S3 · S4 · S6–S10) 뒤 줄 이어 붙임 (SI 가 두 줄 간격이라 추출기가 첫 줄만 잡았다)"
 }
