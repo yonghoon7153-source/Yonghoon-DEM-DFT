@@ -1,0 +1,30 @@
+=== BLIND TABLE 1: INPUT SPLICING, DECK INVARIANCE, GUARDS & EXECUTION METADATA (ITEM 1) ===
+
+[1.1 Registration & Scope]
+registration.md SHA-256   : e37e85c88cee18d2ef0befae47d98d03bd1715b7b649143c468ef95ac66ef32b (matches registration.sha256=True)
+final_window.json         : 8 positions (4.390625 .. 4.500000 mm, from eighth4500)
+
+[1.2 Schedule Splicing & Monotonicity Audit]
+prefix_local timestamps   : 29 (0..2.875 mm, includes local 2-split 2.750->2.8125->2.875 mm)
+schedule_halfspeed tail   : 31 remaining timestamps (indices 28..58, 3.000..4.500 mm, out of 59)
+candidate_reach schedule  : 60 timestamps, num_steps=59, end_time=0.0045077787439216947 s -> target 4.500000 mm
+Head splice [0..28] diff  : max|t_cand - t_prefix| = 0.000E+000 s (29/29 exact; local 2-split preserved, NO 4-split)
+Tail splice [29..59] diff : max|t_cand - t_sched[28..58]| = 0.000E+000 s (31/31 exact)
+Duplicate/non-monotone dt : duplicates=0, min_planned_dt=7.826005E-006 s > dtmin=7.669485E-006 s
+Auto cutback check (log)  : logged_pos_steps=39, auto_cutbacks=0, max_rel_dt_diff_vs_plan=6.087E-007
+
+[1.3 Physics, Mesh, Solver & Guard Verification]
+mini.msh SHA-256          : prefix=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b, cand=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b (EXACT_MATCH=True)
+solver.sha256             : prefix=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937, cand=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937 (EXACT_MATCH=True)
+width_m                   : prefix=0.20069087894614654 m, cand=0.20069087894614654 m (diff=0.000E+000)
+Top-level mini.i sections : 20 total, 18/20 byte-identical; differing=[12] Executioner vs Executioner; [19] UserObjects vs UserObjects
+Velocity [Functions]      : prefix=-0.9982743731749959, cand=-0.9982743731749959 m/s (byte_identical=True)
+Contact 22 pairs          : byte_identical=True; lid=4e11 (4/4), other=1e11 (18/18), inside fric=0.5 (6/6), wall/plate frictionless (16/16)
+Executioner fixed params  : solve_type=PJFNK, nl_rel_tol=1e-6, nl_abs_tol=2e-7, nl_max_its=60, line_search=bt, dtmin=7.6694846684778832e-06, abort_on_solve_fail=true, NewmarkBeta=0.25/0.5
+Guards [UserObjects]      : prefix=27 (hs_guard_0..26), cand=29 (hs_guard_0..28); hs_guard_0..26 byte_identical=27/27; added=hs_guard_27..28; HARD=29/29; reg_tol=29/29; guard_hits=0
+
+[1.4 Execution Metadata (run.txt & solver.log)]
+candidate_reach    : SOLVER_INVOCATIONS=1, INPUT_CHECK_INVOCATIONS=1, RETRIES=0, WALL_LIMIT=300s, CPU=0, wall=82s (solver=80.83s), SOLVER_RC=1
+prefix_local (ref) : SOLVER_INVOCATIONS=1, INPUT_CHECK_INVOCATIONS=1, RETRIES=0, wall=21s (solver=19.14s), SOLVER_RC=0
+schedule_half(ref) : SOLVER_INVOCATIONS=1, RETRIES=0, wall=37s (solver=33.92s), SOLVER_RC=1
+fullspeed_8th(ref) : SOLVER_INVOCATIONS=1, RETRIES=0, wall=31s (solver=27.17s), SOLVER_RC=0

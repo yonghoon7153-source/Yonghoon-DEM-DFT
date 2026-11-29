@@ -1,0 +1,45 @@
+============================================================
+HALFSTEP BT BLIND AUDIT PART 3: ENDPOINT 1.000 mm & VERDICT
+============================================================
+Endpoint Step 5 (original 4th lid position 1.000 mm, target 4*dt=0.00050086430488018832 s):
+  converged=True, newton_iters=8 (0..8, 9 printed |R| lines), last_printed_|R|=4.446625e-04
+  row_saved_in_mini_csv=True, saved_time=0.00050086430488018832 s (diff_vs_4dt=0.000E+000 s), saved_lid_y=-0.0010000000000000011 m (diff_vs_-1.000mm=1.084E-018 m, diff_vs_-v*t=1.084E-018 m)
+-- Step 5 Newton iteration history (0..8) & inside_2:557 progression --
+  iter 0: |R|=3.183595e+04  (1688-DOF recon max_rel=1.897E-008, bad_dofs=0) | inside_2:557 -> 202/1 ms=0 nf=0
+  iter 1: |R|=1.430645e+03  (1688-DOF recon max_rel=1.196E-007, bad_dofs=0) | inside_2:557 -> 202/1 ms=3 nf=50.98107755
+  iter 2: |R|=2.767283e+02  (1688-DOF recon max_rel=1.147E-007, bad_dofs=0) | inside_2:557 -> 200/1 ms=3 nf=142.3055314
+  iter 3: |R|=2.724830e+02  (1688-DOF recon max_rel=1.477E-007, bad_dofs=0) | inside_2:557 -> 202/1 ms=3 nf=142.0868222
+  iter 4: |R|=1.017622e+02  (1688-DOF recon max_rel=1.696E-007, bad_dofs=0) | inside_2:557 -> 200/1 ms=1 nf=142.0382343
+  iter 5: |R|=8.864027e+01  (1688-DOF recon max_rel=3.777E-008, bad_dofs=0) | inside_2:557 -> 202/1 ms=1 nf=134.3147252
+  iter 6: |R|=3.109620e+01  (1688-DOF recon max_rel=8.267E-008, bad_dofs=0) | inside_2:557 -> 200/1 ms=1 nf=135.2380264
+  iter 7: |R|=2.525218e+01  (1688-DOF recon max_rel=1.874E-007, bad_dofs=0) | inside_2:557 -> 200/1 ms=1 nf=135.57275
+  iter 8: |R|=4.446625e-04  (1688-DOF recon max_rel=4.659E-008, bad_dofs=0) | inside_2:557 -> 200/1 ms=1 nf=133.6205564
+-- Endpoint 1.000 mm 12 reactions vs last converged iter (0005_0008) 9-node raw CSV sums --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | nodes
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_1   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_2   |      133.6205564363768 |      133.6205564363768 |   0.000000E+000 |                  1 | 9
+inside_3   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_1     |     120.00169763187679 |     120.00169763187682 |   2.842171E-014 |                  1 | 9
+lid_0      |       4757.02795387474 |       4757.02795387474 |   0.000000E+000 |                  1 | 9
+lid_1      |     4757.0271992401267 |     4757.0271992401267 |   0.000000E+000 |                  1 | 9
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+right_1    |      120.0016497846549 |     120.00164978465486 |   4.263256E-014 |                  1 | 9
+  Finite endpoint reactions: 12/12; 9-node bad_files=0; max |mini.csv - 9node_sum| = 4.263256E-014 N/m
+-- Endpoint 1.000 mm group normal force sums (N/m, 2D unit thickness) --
+  Lid    (lid_0 + lid_1):                 csv=9514.0551531148667 N/m | 9-node=9514.0551531148667 N/m | diff=0.000000E+000
+  Floor  (floor_0 + floor_1):             csv=0 N/m | 9-node=0 N/m | diff=0.000000E+000  [MEASURED 0 IN CONVERGED STATE != BASELINE MISSING]
+  Inside (inside_0..3):                   csv=133.6205564363768 N/m | 9-node=133.6205564363768 N/m | diff=0.000000E+000
+  Left   (left_0 + left_1):               csv=120.00169763187679 N/m | 9-node=120.00169763187682 N/m | diff=2.842171E-014
+  Right  (right_0 + right_1):             csv=120.0016497846549 N/m | 9-node=120.00164978465486 N/m | diff=4.263256E-014
+  Walls  (left + right):                  csv=240.00334741653171 N/m | 9-node=240.00334741653168 N/m | diff=2.842171E-014
+  All-12 total:                           csv=9887.679056967776 N/m
+------------------------------------------------------------
+SOLVER_RC=0 / READER_RC=0 / RETRIES=0 / no_timeout: True / True / True / True
+REGISTERED_VERDICT = ORIGINAL_STEP4_ENDPOINT_CONVERGED
+Distinction: Baseline Step 5 (1.000 mm, line_search=none) = DIVERGED_MAX_IT (30 iters, SOLVER_RC=1, reactions ABSENT); Candidate Step 5 (1.000 mm, line_search=bt) = CONVERGED (8 iters, SOLVER_RC=0, floor_0=floor_1=0.0 MEASURED in converged state).
+32-step & 49-disk status: 32-step 2x2 full run NOT YET EXECUTED (separate GO pending); 49-disk production remains ON HOLD.
+Scope confirmed: Backtracking line search (bt) resolves convergence at the 1.000 mm endpoint under fixed physics/mesh/half-step schedule while reproducing 0..0.875 mm within registered tolerances; does not yet demonstrate 32-step completion, bottom-plate load transmission, time-step force convergence, or sole causation of facet alternation.

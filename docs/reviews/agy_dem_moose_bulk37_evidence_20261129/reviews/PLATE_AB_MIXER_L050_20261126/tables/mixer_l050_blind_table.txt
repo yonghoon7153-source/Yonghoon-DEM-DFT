@@ -1,0 +1,11 @@
+MIXER_L050_BLIND_GEOMETRY_ZIP_TABLE (no compare_last)
+manifest_npy_hashes: ok=101 bad=0
+bundled_example_134: sha_ok=True bit_exact_vs_npy=True max_diff=0.000E+000
+full_native_tar_101_frames: hash_ok=101/101 bit_exact_vs_npy=101/101 failed=0 max_diff=0.000E+000
+atoms_per_frame: AM_P=134 AM_S=708 SE=99158 dsu_diff_frames=0
+sigfigs_xyz_unique=13 sigfigs_r=6
+100_FRAME_NUMERATOR_SUMS: se_clusters=7258106 / 9915800 | se_attached=1313484 / 9915800
+MEAN se_frac_in_clusters   = 0.73197381956070162 (73.1974%)
+MEAN se_attached_any_frac  = 0.13246374473063188 (13.2464%)
+MEAN lo..hi se_clusters    = [0.73176869238992326, 0.732177030597632] (73.1769%–73.2177%)
+MEAN lo..hi se_attached    = [0.13203493414550516, 0.13282206176001934] (13.2035%–13.2822%)

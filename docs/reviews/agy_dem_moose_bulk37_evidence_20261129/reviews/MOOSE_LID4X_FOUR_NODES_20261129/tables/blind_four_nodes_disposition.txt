@@ -1,0 +1,21 @@
+# BLIND TABLE 3: THREE-WAY DISTINCTION & PRE-REGISTERED DISPOSITION
+# Per scope/lid4x_four_nodes_registration.md
+
+## 3.1 Verification Gates
+trajectory_invariance_ok=True
+step21_64node_crosscheck_ok=True
+step22_88row_integrity_ok=True
+window_8_21_classification: open=56/56, active=0/56, undetermined=0/56, transitions=0
+registered_branch=FIXED_OPEN_ALL_FOUR
+
+## 3.2 Three-Way Separation
+1) OBSERVED RECORDED NONLINEAR ITERATIONS (Step 22, iter 0..21; window 8..21):
+   - Outside window (iter 0 -> 1): all 4 target nodes (lid_1: 249,253; lid_3: 539,543) detached from active (ms=2, fn~50.007 MN/m, pen~+125.017 um) to open (ms=0, fn=0 N/m, gap~8.49 nm) on the 1st Newton correction.
+   - Inside decision window (iter 8..21, 56 rows): 0 open/active transitions; all 4 nodes stayed fixed OPEN (ms=0), fn=0.0 N/m, signed pen in [-1.004150363E-008, -1.003857286E-008] m (gap 10.039..10.042 nm).
+   - Descriptive check on entire lid_1 & lid_3 rings (64 nodes): 0 nodes had ms!=0 or fn!=0 at any recorded iter 1..21 (including crowns 251, 541).
+   - Recorded-iteration open/close chatter hypothesis is NOT supported; next diagnostic target is why large vertical residuals (~3,409.5 per node) persist while lid normal contact force is 0 N/m.
+2) NON-CONVERGED PHYSICAL REACTIONS AT 4.500 mm:
+   - MISSING (0 CSV row, 0/22 nodal CSVs). Intermediate iteration forces (e.g., iter 0) are NOT converged physical reactions.
+   - Physical calculation status unchanged: last converged = 4.375 mm (auxiliary midpoint, floor = 696.813632 N/m, lid = 43,010.467654 N/m); original schedule completed = 17/32 (last original = 4.250 mm); max saved penetration = 0.062086 um <= 0.100 um; 49-disk = HOLD.
+3) UNOBSERVED INTERNAL LINE-SEARCH TRIAL STATES:
+   - Out of observation scope (PenetrationAux/NodalValueSampler execute_on=NONLINEAR_CONVERGENCE, CSV output execute_on=NONLINEAR record nonlinear-iteration states only, not rejected internal PETSc bt line-search trial evaluations).

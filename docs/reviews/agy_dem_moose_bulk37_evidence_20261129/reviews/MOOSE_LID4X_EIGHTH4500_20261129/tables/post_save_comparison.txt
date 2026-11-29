@@ -1,0 +1,36 @@
+# POST-UNBLINDING COMPARISON & PROVENANCE AUDIT
+# Review: MOOSE_LID4X_EIGHTH4500_20261129
+# Strictly generated AFTER sealing tables/blind_pre_compare_sha256.txt
+
+## 1. Blind Computation vs compare_after/comparison.json, paired_plates.csv & report.md
+metric                                  | blind_verifier                     | package_reported                   | status
+----------------------------------------+------------------------------------+------------------------------------+-------
+assessment                              | ENDPOINT_CONVERGED                 | ENDPOINT_CONVERGED                 | MATCH
+prefix_rows / reactions / nodal / norms | 22 / 484 (0.0) / 484 / 68          | 22 / 484 (0.0) / 484 / 68          | MATCH
+4.40625 lid (4 / 8 / Delta / %)         | 0 / 0 / 0 / UNDEFINED              | 0 / 0 / 0 / null                   | MATCH
+4.40625 floor (4 / 8 / Delta / %)       | 644.118 / 791.107 / +146.989 (+22.82%) | exact match                    | MATCH
+4.43750 lid (4 / 8 / Delta / %)         | 298.913 / 48740.543 / +48441.630 (+16205.94%) | exact match             | MATCH
+4.43750 floor (4 / 8 / Delta / %)       | 812.042 / 875.352 / +63.311 (+7.80%) | exact match                      | MATCH
+4.46875 lid (4 / 8 / Delta / %)         | 88331.984 / 23254.171 / -65077.813 (-73.67%) | exact match              | MATCH
+4.46875 floor (4 / 8 / Delta / %)       | 713.129 / 942.347 / +229.219 (+32.14%) | exact match                    | MATCH
+4.50000 lid (4 / 8 / Delta / %)         | 100104.682 / 0 / -100104.682 (-100.00%) | exact match                   | MATCH
+4.50000 floor (4 / 8 / Delta / %)       | 938.261 / 987.079 / +48.818 (+5.20%) | exact match                      | MATCH
+max |Delta| lid / floor                 | 100104.682 @ 4.500 / 229.219 @ 4.46875 | exact match                    | MATCH
+candidate rows / pair_cells / samples   | 30 / 660 / 21,120                  | 30 / 660 / 21,120                  | MATCH
+original_steps / auxiliary_positions    | 18/32 / 11                         | 18/32 / 11                         | MATCH
+candidate negative_normal / exceedances | 0 / 2                              | 0 / 2                              | MATCH
+exceedance 1 / exceedance 2 [um]        | 4.390625 inside_0_1:106 0.101975 / inside_2_3:573 0.101968 | exact match | MATCH
+candidate max_32node_sum_error [N/m]    | 3.638e-12 (Kahan float64)          | 3.1e-12 (decimal sum)              | MATCH
+
+## 2. Provenance & Archive Integrity Audit
+- Outer input ZIP: 1,568,833 B, SHA-256 4cff8b9c20b0046adbee86fa2080110378c137a0663e26b8f16872075ae1cff7
+- Outer SHA256SUMS: 14/14 OK; blind_inputs.zip SHA256SUMS: 1,248/1,248 OK
+- baseline_sanitized.tar.gz: 229,991 B, SHA-256 08a50a42f64e676f3f361cb04fa84310128f94c92b97016240f26f1ed7fe58c9
+  - vs blind_zip/baseline: 580/580 exact byte match (diff=0)
+  - vs baseline_original_member_hashes.txt (orig TAR 0bd3fc81964095d1a9acb5ab731debbc6a94954cd111526b27517a6f7eb69be8): 581/582 match
+  - sole diff: solver.log (50110ed2... -> a53d2fd3...)
+- candidate_sanitized.tar.gz: 266,549 B, SHA-256 938d6182abee320bb9384a6f43a1e907ea9d946e4a236c2ea3539ba30acebc4b
+  - vs blind_zip/candidate: 668/668 exact byte match (diff=0)
+  - vs candidate_original_member_hashes.txt (orig TAR 1a5a1e2bfcc05313e4b2f992c9d0a9b0ffede1340eadfa9e52981d50871cabf4): 669/670 match
+  - sole diff: solver.log (0558e1d87d062a5f61627c96c706e81020e6252c9e733179efe975033a279d71 -> 5e5e97fffb783b287706e714930de043bb359b0b0c5f005de042d0856125a49b)
+- Reconciled verdict: PASS (P1 0, P2 0, P3 2).

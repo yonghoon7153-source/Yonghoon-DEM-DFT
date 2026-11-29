@@ -1,0 +1,32 @@
+======================================================================
+LID4X SPLIT 4.250 BLIND AUDIT PART 3: PENETRATION & DISPOSITION
+======================================================================
+Registered limit: 1e-6 * D = 1.000E-007 m = 0.100 um (D = 0.100 m)
+Total exceedances across all 21 saved rows (14,784 records): 0 | negative nodal normal forces: 0
+
+-- New Positions Penetration Detail --
+  step 19 (4.125 mm, AUX):
+    lid max   : lid_1:249 pen=0.005423 um (5.422784999E-008 D, 0.0542x limit)
+    inside max: inside_0_1:106 pen=0.046778 um (4.677828083E-007 D, 0.4678x limit)
+    global max: inside_0_1:106 pen=0.046778 um (4.677828083E-007 D, 0.4678x limit)
+  step 20 (4.250 mm, ORIG):
+    lid max   : lid_3:541 pen=0.023078 um (2.307791913E-007 D, 0.2308x limit)
+    inside max: inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit)
+    global max: inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit)
+
+-- Full Saved-Range (0.000..4.250 mm, 21 rows) Peak Penetration by Group --
+  GLOBAL MAX: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit, fn=6208.6403)
+  group inside: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit)
+  group lid   : step 18 (4.000 mm) lid_3     :541 pen=0.040357 um (4.035717960E-007 D, 0.4036x limit)
+  group left  : step 13 (2.750 mm) left_1    :267 pen=0.029008 um (2.900814414E-007 D, 0.2901x limit)
+  group right : step 13 (2.750 mm) right_3   :525 pen=0.029008 um (2.900811008E-007 D, 0.2901x limit)
+  group floor : step 20 (4.250 mm) floor_2   :428 pen=0.002357 um (2.356985135E-008 D, 0.0236x limit)
+
+-- Pre-Registered Disposition (Registration Table Row 5) --
+  DISPOSITION = ENDPOINT_CONVERGED
+  Prefix (0..4.000 mm, 19 rows / 418 reactions / 418 raw node CSVs): REPRODUCED EXACTLY (0 diff, 0 guard trips)
+  Midpoint 4.125 mm (AUX): CONVERGED in 3 Newton updates (|R|=1.600362e-01); floor=404.896416 N/m (fy=-404.896416); lid max pen=0.005423 um; global max=0.046778 um
+  Endpoint 4.250 mm (ORIG 17/32): CONVERGED in 3 Newton updates (|R|=8.914387e-02); floor=471.229350 N/m (fy=-471.229350); lid max pen=0.023078 um; global max=0.062086 um (inside_0_1:106)
+  Penetration criterion 1e-6*D (0.100 um) across all 21 saved rows: SATISFIED (0 exceedances, 0 negative nodal normal forces)
+  8.000 mm status: NOT ATTEMPTED / OPEN (local interval test ends at 4.250 mm; original 17/32 steps complete)
+  49-disk pressure qualification: ON HOLD

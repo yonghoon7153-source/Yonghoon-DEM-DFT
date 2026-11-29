@@ -1,0 +1,11 @@
+# BLIND TABLE 4: SEPARATE INDEPENDENT VERDICTS (B2 3-SEED ENDPOINTS vs LADDER 0.50 - 0.20)
+
+## 4.1 B2 Three-Seed Endpoint Comparison (0.10 -> 1.00, S1/S2/S3)
+M1 (SE in clusters): mean=-1.7691%p, 95% paired t-CI (df=2)=[-1.9327, -1.6054]%p -> 2.0%p reduction criterion (upper <= -2.0%p): NOT_MET
+M2 (SE attached to AM): mean=4.2359%p, 95% paired t-CI (df=2)=[3.7146, 4.7572]%p -> 2.0%p increase criterion (lower >= +2.0%p): MET
+Joint pre-registered 2.0%p criterion: NOT_JOINTLY_MET (all 3 seeds move in the expected direction on both metrics, but only M2 clears the 2.0%p CI bound; M1 does not).
+
+## 4.2 Ladder Primary Comparison (0.50 - 0.20)
+L020 frame 146 STL phase verification (Drum/Front/Back): PASS (all <= 2 nm).
+L020 frame 146 particle ID state verification: FAIL (98734/100,000 atoms differ; restart aborted per pre-registered gate, exit 2:0).
+Ladder 0.50 - 0.20 verdict: TECHNICAL_MISSING / DOES_NOT_HOLD (L020 overlap state mismatch aborts resume; L050 remains standalone value only).

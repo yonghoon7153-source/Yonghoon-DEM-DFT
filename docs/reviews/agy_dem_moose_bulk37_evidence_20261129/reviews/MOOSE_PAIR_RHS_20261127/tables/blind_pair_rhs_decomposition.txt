@@ -1,0 +1,39 @@
+============================================================
+PAIR RHS BLIND AUDIT PART 3: 1688-DOF RHS & DELTA-R SHARES
+============================================================
+All steps 1..4 TopResidualDebugOutput audit: blocks=40, bad_dof_count=0 (expected 1688), dup=0, non_finite=0, norm_tol_fails=0
+  Norm reconstruction error (steps 1..4): max_rel=1.365721E-007 (tol 6e-7), max_abs=4.793646E-003 (tol 1e-13)
+  Norm reconstruction error (step 4, 31 iters): max_rel=1.365721E-007, max_abs=3.440883E-003
+-- Independent primary facet endpoint identification (mini.msh + topology_*.csv) --
+Gmsh-to-MOOSE node coordinate mapping: gmsh_nodes=844, moose_nodes=844, max_coord_err=7.065E-016 m
+  MOOSE elem 199 (el+1=200), side 1: gmsh_elem=232 (centroid_err=0.000E+000 m), quad_moose_nodes=[232,233,235,234], side_endpoints=[233,235], on_primary_boundary=True
+  MOOSE elem 201 (el+1=202), side 1: gmsh_elem=234 (centroid_err=0.000E+000 m), quad_moose_nodes=[234,235,237,236], side_endpoints=[235,237], on_primary_boundary=True
+  MOOSE elem 567 (el+1=568), side 0: gmsh_elem=883 (centroid_err=0.000E+000 m), quad_moose_nodes=[692,694,695,693], side_endpoints=[692,694], on_primary_boundary=True
+  MOOSE elem 568 (el+1=569), side 0: gmsh_elem=885 (centroid_err=0.000E+000 m), quad_moose_nodes=[694,696,697,695], side_endpoints=[694,696], on_primary_boundary=True
+  Region A (inside_2: 557 + primary endpoints): [233, 235, 237, 557] (count=4)
+  Region B (lid_1:    541 + primary endpoints): [541, 692, 694, 696] (count=4)
+  Intersection (A cap B): count=0
+-- Global & regional Delta-r = mean_even(r) - mean_odd(r) (Step 4, iters 4..30: 14 even, 13 odd) --
+  Single-iteration final |R| (iter 30) = 3.369001e+02 (even/odd |R| diff = 0.4459..0.4553)  [distinct from ||Delta-r||_2 below]
+  ALL (844 nodes, 1688 DOFs): ||Delta-r||_2 = 312.278901681722, ||Delta-r||_2^2 = 97518.112435542585, share = 1.000000
+  REGION A (inside_2, 4 nodes, 8 DOFs):    ||Delta-r||_2 = 312.27890168171859, ||Delta-r||_2^2 = 97518.112435540475, share = 0.99999999999997835 (100.000000%)
+  REGION B (lid_1,    4 nodes, 8 DOFs):    ||Delta-r||_2 = 1.392603340832688E-05, ||Delta-r||_2^2 = 1.9393440648983634E-10, share = 1.988701397579069E-15 (0.000000%)
+  REMAINDER (836 nodes, 1672 DOFs):        ||Delta-r||_2 = 4.3935434934546161E-05, ||Delta-r||_2^2 = 1.9303224428877393E-09, share = 1.9794501705143664E-14 (0.000000%)
+  Share sum check (A + B + Rem) = 1.0000000000000002
+-- Per-node x/y residual means & Delta-r (Region A, Region B, and Top 10 globally) --
+  node | region | mean_even_x           | mean_odd_x            | delta_x               | mean_even_y           | mean_odd_y            | delta_y               | ||dr||_2              | share (%)
+   233 | A_in2  |     0.095018689805237 |     0.098769018498154 |   -0.0037503286929172 |     0.055075291126647 |     0.056611618528128 |   -0.0015363274014813 |    0.0040528097894498 |   0.000000%
+   235 | A_in2  |      0.29066191035104 |      0.11035171787494 |      0.18031019247609 |       110.61079219301 |      -110.67471060963 |       221.28550280264 |       221.28557626375 |  50.213550%
+   237 | A_in2  |     0.099074387638596 |     0.094902529962669 |    0.0041718576759273 |    -0.056838486967554 |    -0.055084921465435 |   -0.0017535655021186 |    0.0045254158304419 |   0.000000%
+   557 | A_in2  |       298.46924454121 |       298.09468933672 |       0.3745552044922 |      -110.37837746175 |       109.96377884215 |       -220.3421563039 |       220.34247465311 |  49.786450%
+   541 | B_lid1 |  -7.3060501552139E-06 |   5.7439361339763E-06 |   -1.304998628919E-05 |   1.4494335183762E-05 |   1.9355637924981E-05 |  -4.8613027412192E-06 |   1.3926033408327E-05 |   0.000000%
+   692 | B_lid1 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |   0.000000%
+   694 | B_lid1 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |   0.000000%
+   696 | B_lid1 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |                     0 |   0.000000%
+   250 | REM    |   1.1923645758876E-05 |   -1.035500415998E-05 |   2.2278649918856E-05 |   1.1293119710233E-05 |   1.0445615168045E-05 |   8.4750454218865E-07 |   2.2294764097339E-05 |   0.000000%
+   540 | REM    |   1.0470400149438E-05 |  -8.7126380068871E-06 |   1.9183038156325E-05 |   -2.050472730275E-06 |  -1.1611211662582E-06 |  -8.8935156401686E-07 |   1.9203642860443E-05 |   0.000000%
+   251 | REM    |  -9.4190815545911E-06 |   5.7551621784805E-06 |  -1.5174243733072E-05 |   3.0408821658057E-05 |   2.9397887339236E-05 |    1.010934318821E-06 |   1.5207881544371E-05 |   0.000000%
+   555 | REM    |   -0.0083848196967128 |   -0.0083789589020552 |  -5.8607946575775E-06 |    -0.011621541694388 |    -0.011630322896169 |    8.781201781348E-06 |   1.0557386927788E-05 |   0.000000%
+   559 | REM    |   -0.0083978932588487 |   -0.0084048870237728 |   6.9937649241816E-06 |      0.01159347849188 |     0.011586569582298 |   6.9089095824301E-06 |   9.8308585297983E-06 |   0.000000%
+  Dominant two nodes: node 557 share=0.49786449843710523 (49.786450%), node 235 share=0.50213550118443406 (50.213550%), sum(557+235)=0.99999999962153929 (100.000000%)
+  Registered majority disposition (share > 0.5): Region A share = 100.000000% => MAJORITY_IN_DISK_CONTACT_REGION (propose friction tangent assembly next; causation unconfirmed; physical status TECHNICAL_INCOMPLETE)

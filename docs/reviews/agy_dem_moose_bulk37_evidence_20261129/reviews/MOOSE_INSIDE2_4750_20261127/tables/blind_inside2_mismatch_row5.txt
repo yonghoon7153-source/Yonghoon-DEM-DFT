@@ -1,0 +1,37 @@
+==================================================================
+INSIDE2 4.750mm BLIND AUDIT PART 2: ROW 5 (1.000mm) MISMATCH AUDIT
+==================================================================
+Row/step counts: scheduled=21 intervals (22 times, 21 prefix rows), attempted=5 steps, converged=5 steps, saved_csv_rows=6, reproduced_rows=5 (rows 0..4, 60 forces), first_exceed_row=5
+-- First exceeding row: row=5 (calc_step=5, orig_step=4, target=1.000 mm) --
+  time : base=0.00050086430488018832, obs=0.00050086430488018832, signed_diff=0.000000E+000 s (abs tol 1e-14 s) -> exceed=False
+  lid_y: base=-0.0010000000000000011, obs=-0.0010000000000000011, signed_diff=0.000000E+000 m (diff_vs_-v*t=1.084E-018 m, abs tol 1e-12 m) -> exceed=False
+  pair       | base (N/m)             | obs (N/m)              | signed_diff (obs-base) | abs_diff        | exceed(>1e-7) | rel_diff_note
+  floor_0    |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  floor_1    |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  inside_0   |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  inside_1   |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  inside_2   |      133.6205564363768 |      134.3818864229882 |   +7.6132998661140E-01 |   7.613300E-001 | True          | +0.569770%
+  inside_3   |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  left_0     |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  left_1     |     120.00169763187679 |      120.0016969167259 |   -7.1515088961860E-07 |   7.151509E-007 | True          | -0.000001%
+  lid_0      |       4757.02795387474 |     4757.0296301251155 |   +1.6762503755672E-03 |   1.676250E-003 | True          | +0.000035%
+  lid_1      |     4757.0271992401267 |     4757.0299837222283 |   +2.7844821015606E-03 |   2.784482E-003 | True          | +0.000059%
+  right_0    |                      0 |                      0 |                      0 |   0.000000E+000 | False         | -
+  right_1    |      120.0016497846549 |      120.0016480679671 |   -1.7166878052422E-06 |   1.716688E-006 | True          | -0.000001%
+  Exceeding items on row 5 (abs tol 1e-7 N/m): count=5/12 [inside_2, left_1, lid_0, lid_1, right_1]
+  Primary / largest exceedance: inside_2, signed_diff=+0.7613299866114 N/m (abs=0.7613299866114005 N/m; 0.569770% relative explanatory note)
+-- Row 5 (1.000 mm) candidate 12 reactions vs last converged iter (0005_0005) 9-node sums --
+  pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active(ms>0) | active_detail
+  floor_0    |                      0 |                      0 |   0.000000E+000 |            0 | -
+  floor_1    |                      0 |                      0 |   0.000000E+000 |            0 | -
+  inside_0   |                      0 |                      0 |   0.000000E+000 |            0 | -
+  inside_1   |                      0 |                      0 |   0.000000E+000 |            0 | -
+  inside_2   |      134.3818864229882 |      134.3818864229882 |   0.000000E+000 |            1 | n557(ms=1,200/1)
+  inside_3   |                      0 |                      0 |   0.000000E+000 |            0 | -
+  left_0     |                      0 |                      0 |   0.000000E+000 |            0 | -
+  left_1     |      120.0016969167259 |     120.00169691672592 |   1.421085E-014 |            1 | n267(ms=2,600/0)
+  lid_0      |     4757.0296301251155 |     4757.0296301251165 |   9.094947E-013 |            1 | n251(ms=2,552/0)
+  lid_1      |     4757.0299837222283 |     4757.0299837222283 |   0.000000E+000 |            1 | n541(ms=2,568/0)
+  right_0    |                      0 |                      0 |   0.000000E+000 |            0 | -
+  right_1    |      120.0016480679671 |     120.00164806796707 |   2.842171E-014 |            1 | n525(ms=2,617/0)
+  Row 5 9-node check: bad_files=0, max |mini.csv - 9node_sum| = 9.094947E-013 N/m (exact decimal max diff = 5.000000E-013 N/m)

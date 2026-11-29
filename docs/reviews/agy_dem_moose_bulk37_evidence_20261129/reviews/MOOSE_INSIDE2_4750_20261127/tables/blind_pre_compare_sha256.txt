@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T06:11:46Z
+dd335c21bb62bbcdbf3929263ba4acc5639736f85ad9a315dfa48d2993f9469c  code/verify_moose_inside2_4750.cs
+bed28274d90d74300d4e6b04496da2cc6c27d28f2d9e423ce56587d84509de95  tables/blind_inside2_deck_prefix.txt
+dd6c794196f5fc500822c303ebdc38ae6a1b9fde492a988c71240da91a1cfece  tables/blind_inside2_mismatch_row5.txt
+b7d2576c46bd91cffc0f34946455a664edfd3834c9787ec33ffb72b0b8935cf2  tables/blind_inside2_log_disposition.txt

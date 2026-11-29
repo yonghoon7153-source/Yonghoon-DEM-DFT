@@ -1,0 +1,64 @@
+================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- split1500_reference.tar.gz:
+  size=1136845 B, sha256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d
+  blind comparison: 878/878 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, split1500_result.json
+- tangential_penalty_observed.tar.gz:
+  size=728521 B, sha256=fe19d0574d7e14162c01aea06929a2f292c09f3014156b43f240fbde49f4c877
+  blind comparison: 606/606 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty_result.json
+  source.tar.gz sha256=5766da178d7dc976fc9193236c165b79216e4b744b5bff86b0b9686f27aea9b8 (MATCH)
+  prior.csv == baseline/mini.csv (byte-identical MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment / Disposition:
+  Blind C#: CANDIDATE_ENDPOINT_CONVERGED (Registration Row 1)
+  compare_after: TANGENTIAL_PENALTY_ENDPOINT_CONVERGED -> EXACT MATCH (semantically identical)
+- Prefix 0..1.375 mm:
+  prefix_rows: 8 vs 8 (EXACT)
+  prefix_force_values: 96 vs 96 (EXACT)
+  prefix_force_max_abs_diff_N_per_m: 0.0 vs 0.0 (EXACT)
+  prefix_raw_csv_header_and_rows_equal: True vs true (EXACT)
+  prefix_equal_printed_norms: 28 vs 28 (EXACT)
+  prefix_trace_files: 480 vs 480 (EXACT)
+  prefix_trace_byte_equal: 480 vs 480 (EXACT)
+  prefix_trace_text_cells_changed: 0 vs 0 (EXACT)
+  prefix_trace_max_abs_diff: 0.0 vs 0.0 (EXACT)
+- Endpoint 1.500 mm (Calc Step 8):
+  wall_seconds: 5.0 vs 5.0 (EXACT)
+  stored_rows: 9 vs 9 (EXACT)
+  endpoint_time_s: 0.00075129645732028248 vs 0.0007512964573202825 (EXACT IEEE-754 double)
+  last_saved_mm: 1.5000000000000009 vs 1.5000000000000009 (EXACT)
+  endpoint_newton_corrections: 6 vs 6 (EXACT)
+  endpoint_printed_norms (7/7):
+    5.962072e+04, 1.529538e+03, 1.148880e+02, 1.134873e+02, 1.133551e+02, 2.811300e+01, 4.588508e-04 (EXACT 7/7)
+  candidate_endpoint_N_per_m (12/12 pairs):
+    floor_0=0, floor_1=0, inside_0=0, inside_1=89.60853043142181, inside_2=668.7449260880053,
+    inside_3=100.2354865832417, left_0=0, left_1=637.955226338946, lid_0=9360.736224047338,
+    lid_1=9361.154121189375, right_0=0, right_1=637.9765414974559 -> EXACT 12/12
+  group_sums_N_per_m:
+    lid:   18721.890345236712 vs 18721.890345236712 (EXACT)
+    inside: 858.58894310266885 (C# double) vs 858.5889431026687 (Python math.fsum) (1-ULP diff = 1.14e-13 N/m)
+    left:   637.955226338946 vs 637.955226338946 (EXACT)
+    right:  637.9765414974559 vs 637.9765414974559 (EXACT)
+    floor:  0.0 vs 0.0 (EXACT; attributed strictly to tangential_penalty candidate)
+  node_sums_N_per_m (0008_0006, 12/12 pairs): EXACT 12/12
+  max_node_sum_difference_N_per_m: 2.842171e-14 vs 2.842170943040401e-14 (EXACT)
+  baseline_failure: DIVERGED_LINE_SEARCH / 22 vs [["DIVERGED_LINE_SEARCH","22"]] (EXACT)
+  original_kinematic_endpoint_N_per_m: UNMEASURED vs null (EXACT)
+  original_frictional_completed_steps: 5 vs 5 (EXACT)
+  physical_32_steps_complete: false vs false (EXACT)
+
+3. OPERATOR JSON (tangential_penalty_result.json) CROSS-CHECK
+- assessment=TANGENTIAL_PENALTY_ENDPOINT_CONVERGED, solver_rc=0, accepted_rows=9,
+  prefix_force_values_checked=96, first_mismatch=null, guard_row=null, failure=null,
+  contacts=[inside_1, inside_3], formulation=tangential_penalty, model=coulomb,
+  friction_coefficient=0.5, penalty=100000000.0, original_kinematic_endpoint_N_per_m=null,
+  physical_32_steps_complete=false -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: two-pair simultaneous change & single-endpoint scope; 1-ULP inside group sum rounding).

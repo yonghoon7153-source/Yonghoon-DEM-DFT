@@ -1,0 +1,67 @@
+======================================================================
+ALLPAIR PENALTY 8mm BLIND AUDIT PART 3: PENETRATION & DISPOSITION
+======================================================================
+Registered penetration limit: 1e-6 * D = 1.000E-007 m = 0.100 um (D = 0.100 m)
+Total nodal exceedances (pen > 1e-6 * D): 12 across 6 saved positions
+First limit-exceeding saved position: step=05 (1.000 mm, ORIG), count=2
+  -> pair=lid_1, node=251, pen=1.139266153E-007 m (0.113927 um), pen/D=1.139266153E-006, ratio_to_limit=1.139266x, fn=11392.661525, fy=11392.661525, ms=2
+  -> pair=lid_3, node=541, pen=1.139266096E-007 m (0.113927 um), pen/D=1.139266096E-006, ratio_to_limit=1.139266x, fn=11392.660965, fy=11392.660965, ms=2
+Global max penetration: step=18 (4.000 mm, ORIG), pair=lid_3, node=541, pen=1.602451610E-007 m (0.160245 um), pen/D=1.602451610E-006, ratio_to_limit=1.602452x, fn=16024.516103, fy=16024.516103, ms=2
+Inside (disk-disk) max penetration: step=18 (4.000 mm, ORIG), pair=inside_0_1, node=106, pen=5.221539555E-008 m (0.052215 um), pen/D=5.221539555E-007, ratio_to_limit=0.522154x, exceeds_limit=False
+
+-- Max Positive Penetration by Contact Group --
+  lid   : step=18 (4.000 mm), pair=lid_3     , node=541, pen=0.160245 um, pen/D=1.602452E-006, ratio=1.6025x, exceeds=True
+  inside: step=18 (4.000 mm), pair=inside_0_1, node=106, pen=0.052215 um, pen/D=5.221540E-007, ratio=0.5222x, exceeds=False
+  floor : step=18 (4.000 mm), pair=floor_2   , node=428, pen=0.001218 um, pen/D=1.218001E-008, ratio=0.0122x, exceeds=False
+  left  : step=13 (2.750 mm), pair=left_1    , node=267, pen=0.029158 um, pen/D=2.915755E-007, ratio=0.2916x, exceeds=False
+  right : step=13 (2.750 mm), pair=right_3   , node=525, pen=0.029158 um, pen/D=2.915764E-007, ratio=0.2916x, exceeds=False
+
+-- Complete List of All Exceedances (pen > 1e-6 * D = 0.100 um) --
+step | type |   mm  | pair   | node |   pen_m       |  pen_um  |    pen/D     | ratio  |      fn      |      fy      | ms
+  05 | ORIG | 1.000 | lid_1  |  251 | 1.139266E-007 |   0.1139 | 1.139266E-006 | 1.1393 |   11392.6615 |   11392.6615 | 2
+  05 | ORIG | 1.000 | lid_3  |  541 | 1.139266E-007 |   0.1139 | 1.139266E-006 | 1.1393 |   11392.6610 |   11392.6610 | 2
+  07 | AUX  | 1.375 | lid_1  |  251 | 1.575950E-007 |   0.1576 | 1.575950E-006 | 1.5759 |   15759.4959 |   15759.4959 | 2
+  07 | AUX  | 1.375 | lid_3  |  541 | 1.575950E-007 |   0.1576 | 1.575950E-006 | 1.5759 |   15759.4963 |   15759.4963 | 2
+  09 | ORIG | 1.750 | lid_1  |  251 | 1.172758E-007 |   0.1173 | 1.172758E-006 | 1.1728 |   11727.5826 |   11727.5826 | 2
+  09 | ORIG | 1.750 | lid_3  |  541 | 1.172758E-007 |   0.1173 | 1.172758E-006 | 1.1728 |   11727.5782 |   11727.5782 | 2
+  11 | ORIG | 2.250 | lid_1  |  251 | 1.009958E-007 |   0.1010 | 1.009958E-006 | 1.0100 |   10099.5765 |   10099.5765 | 2
+  11 | ORIG | 2.250 | lid_3  |  541 | 1.009958E-007 |   0.1010 | 1.009958E-006 | 1.0100 |   10099.5805 |   10099.5805 | 2
+  16 | ORIG | 3.500 | lid_1  |  251 | 1.296835E-007 |   0.1297 | 1.296835E-006 | 1.2968 |   12968.3541 |   12968.3541 | 2
+  16 | ORIG | 3.500 | lid_3  |  541 | 1.296834E-007 |   0.1297 | 1.296834E-006 | 1.2968 |   12968.3447 |   12968.3447 | 2
+  18 | ORIG | 4.000 | lid_1  |  251 | 1.602450E-007 |   0.1602 | 1.602450E-006 | 1.6025 |   16024.5002 |   16024.5002 | 2
+  18 | ORIG | 4.000 | lid_3  |  541 | 1.602452E-007 |   0.1602 | 1.602452E-006 | 1.6025 |   16024.5161 |   16024.5161 | 2
+
+-- Unique Exceeding (pair, node) Contacts --
+  Count=2 -> [lid_1:251, lid_3:541]
+-- Saved Positions Exceeding Limit --
+  Count=6 -> [step 05 (1.000 mm, ORIG), step 07 (1.375 mm, AUX), step 09 (1.750 mm, ORIG), step 11 (2.250 mm, ORIG), step 16 (3.500 mm, ORIG), step 18 (4.000 mm, ORIG)]
+
+-- Per-Step Max Penetration Summary (Global vs Inside) --
+step | type |   mm  | global_pair | g_node | g_pen_um |  g_pen/D   | exc | inside_pair | i_node | i_pen_um |  i_pen/D
+  00 | INIT | 0.000 | -           |      - |   0.0000 | 0.0000E+000 |   0 | -           |      - |   0.0000 | 0.0000E+000
+  01 | ORIG | 0.250 | lid_3       |    541 |   0.0365 | 3.6482E-007 |   0 | -           |      - |   0.0000 | 0.0000E+000
+  02 | ORIG | 0.500 | lid_3       |    541 |   0.0148 | 1.4755E-007 |   0 | -           |      - |   0.0000 | 0.0000E+000
+  03 | ORIG | 0.750 | lid_3       |    541 |   0.0778 | 7.7766E-007 |   0 | -           |      - |   0.0000 | 0.0000E+000
+  04 | AUX  | 0.875 | lid_1       |    251 |   0.0062 | 6.2087E-008 |   0 | -           |      - |   0.0000 | 0.0000E+000
+  05 | ORIG | 1.000 | lid_1       |    251 |   0.1139 | 1.1393E-006 |   2 | inside_1_3  |    557 |   0.0018 | 1.8134E-008
+  06 | ORIG | 1.250 | lid_3       |    543 |   0.0128 | 1.2776E-007 |   0 | inside_1_3  |    557 |   0.0024 | 2.3770E-008
+  07 | AUX  | 1.375 | lid_3       |    541 |   0.1576 | 1.5759E-006 |   2 | inside_1_3  |    557 |   0.0058 | 5.7602E-008
+  08 | ORIG | 1.500 | lid_1       |    253 |   0.0299 | 2.9855E-007 |   0 | inside_1_3  |    557 |   0.0049 | 4.8571E-008
+  09 | ORIG | 1.750 | lid_1       |    251 |   0.1173 | 1.1728E-006 |   2 | inside_1_3  |    557 |   0.0111 | 1.1065E-007
+  10 | ORIG | 2.000 | lid_3       |    543 |   0.0528 | 5.2767E-007 |   0 | inside_1_3  |    557 |   0.0128 | 1.2796E-007
+  11 | ORIG | 2.250 | lid_3       |    541 |   0.1010 | 1.0100E-006 |   2 | inside_1_3  |    557 |   0.0230 | 2.2998E-007
+  12 | ORIG | 2.500 | lid_3       |    539 |   0.0631 | 6.3069E-007 |   0 | inside_1_3  |    557 |   0.0248 | 2.4825E-007
+  13 | ORIG | 2.750 | lid_3       |    541 |   0.0745 | 7.4544E-007 |   0 | inside_1_3  |    557 |   0.0291 | 2.9124E-007
+  14 | ORIG | 3.000 | lid_1       |    251 |   0.0966 | 9.6625E-007 |   0 | inside_1_3  |    557 |   0.0226 | 2.2596E-007
+  15 | ORIG | 3.250 | lid_1       |    251 |   0.0396 | 3.9567E-007 |   0 | inside_1_3  |    557 |   0.0278 | 2.7837E-007
+  16 | ORIG | 3.500 | lid_1       |    251 |   0.1297 | 1.2968E-006 |   2 | inside_0_1  |    106 |   0.0350 | 3.5006E-007
+  17 | ORIG | 3.750 | inside_0_1  |    106 |   0.0351 | 3.5147E-007 |   0 | inside_0_1  |    106 |   0.0351 | 3.5147E-007
+  18 | ORIG | 4.000 | lid_3       |    541 |   0.1602 | 1.6025E-006 |   2 | inside_0_1  |    106 |   0.0522 | 5.2215E-007
+
+-- Independent Blind Disposition --
+  OUTCOME = TECHNICAL_INCOMPLETE_PENETRATION_LIMIT_EXCEEDED
+  8.000 mm reached: NO (last converged = 4.000 mm, original 16/32 steps; 4.250 mm failed DIVERGED_MAX_IT/30 -> MISSING)
+  Floor transmission observed: YES on original positions (0 N/m at 3.500 mm -> 135.795444 N/m at 3.750 mm -> 243.358073 N/m at 4.000 mm)
+  Penetration limit 1e-6*D (0.100 um): EXCEEDED at 6 saved positions (all at lid_1 & lid_3 same 2 nodes; global max 0.160245 um = 1.6025x limit at 4.000 mm; all inside_* disk-disk pairs strictly within limit)
+  49-disk pressure qualification: ON HOLD
+  Failure causality at 4.250 mm: UNDETERMINED (no failed-step nodal state exported; lid penetration exceedance cannot be asserted as the cause)

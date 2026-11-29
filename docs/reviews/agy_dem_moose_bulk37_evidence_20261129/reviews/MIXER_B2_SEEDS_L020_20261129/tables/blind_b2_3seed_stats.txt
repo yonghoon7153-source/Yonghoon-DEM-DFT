@@ -1,0 +1,34 @@
+# BLIND TABLE 1: MIXER B2 (0.10 -> 1.00) THREE-SEED PAIRED ANALYSIS
+# Source: blind_inputs.zip/observations/{S1U..S3C}.json (frames 134..233 = 100 frames; frame 34 step 1121184 excluded from mean)
+
+## 1.1 Frame Integrity & Integer Numerator/Denominator Restoration (600 frames across 6 arms)
+  S1U: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=1.388E-017
+  S1C: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=2.776E-017
+  S2U: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=1.388E-017
+  S2C: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=2.776E-017
+  S3U: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=1.388E-017
+  S3C: frames=100 (steps 4418784..7683408), frame34_excluded=True, frame_hashes=101, N_SE=[99158,99158], M1_hist_err=0, M1_max_recon_err=0.000E+000, M2_max_recon_err=2.776E-017
+
+## 1.2 Per-Arm 100-Frame Means (Exact Fraction & Percent, plus Resolution Bounds)
+arm | M1_cluster_mean (%)  | M1_SD (%p) | M1_res [lo, hi] (%)          | M2_attach_mean (%)   | M2_SD (%p) | M2_res [lo, hi] (%)
+S1U |           74.075677 |   2.405205 | [74.054539, 74.096008] |           10.993384 |   1.057904 | [10.915468, 11.054348]
+S1C |           72.261088 |   2.381511 | [72.239809, 72.281188] |           14.997045 |   1.056525 | [14.966226, 15.023417]
+S2U |           74.050858 |   2.513297 | [74.030154, 74.070483] |           10.565965 |   0.956465 | [10.489078, 10.625305]
+S2C |           72.251709 |   2.483515 | [72.230198, 72.272383] |           14.858267 |   1.006173 | [14.827205, 14.884891]
+S3U |           73.894784 |   2.366297 | [73.873858, 73.915589] |           10.505244 |   1.277137 | [10.426007, 10.565965]
+S3C |           72.201234 |   2.711141 | [72.180177, 72.221848] |           14.917082 |   1.025903 | [14.885788, 14.943898]
+
+## 1.3 Per-Seed Paired Differences (C - U, Step-Matched 134..233)
+seed | step_match | M1 C-U (%p)  | M1_pair_SD | M1_res_band (%p)         | M2 C-U (%p)  | M2_pair_SD | M2_res_band (%p)
+S1   | 100/100    |    -1.814589 |   1.151184 | [-1.856199, -1.773352] |     4.003661 |   0.951949 | [ 3.911878,  4.107949]
+S2   | 100/100    |    -1.799149 |   0.884160 | [-1.840285, -1.757770] |     4.292301 |   0.875915 | [ 4.201900,  4.395813]
+S3   | 100/100    |    -1.693550 |   1.326993 | [-1.735412, -1.652010] |     4.411838 |   0.845151 | [ 4.319823,  4.517891]
+
+## 1.4 Three-Seed Summary & Two-Sided 95% Paired t-Interval (df=2)
+t_crit(0.975, df=2) = sqrt(722/39) = 4.302652729749
+M1 (SE in clusters): mean=-0.01769096 (-1.7691%p), sd=0.00065879 (0.0659%p), se=0.00038035, 95%_CI=[-0.01932748, -0.01605444] ([-1.9327, -1.6054]%p)
+  Criterion 1 (CI upper <= -2.0%p): NOT_MET (upper=-1.6054%p > -2.0000%p, all 3 seeds negative=True)
+M2 (SE attached to AM): mean=0.04235933 (4.2359%p), sd=0.00209845 (0.2098%p), se=0.00121154, 95%_CI=[0.03714648, 0.04757218] ([3.7146, 4.7572]%p)
+  Criterion 2 (CI lower >= +2.0%p): MET (lower=3.7146%p >= +2.0000%p, all 3 seeds positive=True)
+Joint Criterion (both 2.0%p simultaneously): NOT_JOINTLY_MET
+frame34_excluded_all=True, step_alignment_all=True

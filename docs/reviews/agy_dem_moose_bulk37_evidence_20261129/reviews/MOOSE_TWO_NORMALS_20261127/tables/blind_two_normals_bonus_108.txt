@@ -1,0 +1,40 @@
+============================================================
+TWO NORMALS BLIND AUDIT PART 3: DUAL 108-NODE LAST-3 BONUS
+============================================================
+[SEPARATED BONUS AUDIT — NOT PART OF PRE-REGISTERED DISPOSITION; FAILED ITERATES EXCLUDED FROM CONVERGED REACTIONS]
+-- [BASELINE split1500] Failed 1.500 mm attempt (Step 8, DIVERGED_LINE_SEARCH at iter 22) last 3 Newton iters (20, 21, 22) across 12x9 = 108 nodes --
+  Last 3 printed |R|: iter 20=3.525486e+01, iter 21=3.525358e+01, iter 22=3.074278e+01
+  Summary (108/108 nodes): ms_changed=0, ms_ABA=0 | active_nodes=11, active_facet_changed=2, active_facet_ABA=2 | inactive_facet_changed=0, inactive_facet_ABA=0
+  Changed / alternating nodes:
+    CHANGE   inside_1 node 106 (active=True): ms=[1,1,1] (ABA=False), facet=[250/1,248/1,250/1] (ABA=True)
+    CHANGE   inside_3 node 573 (active=True): ms=[1,1,1] (ABA=False), facet=[344/1,346/1,344/1] (ABA=True)
+  All active nodes (ms > 0 in any of last 3 unconverged iters; DISCARDED / NOT ACCEPTED):
+    ACTIVE   inside_1 node 106: ms=[1,1,1], facet=[250/1,248/1,250/1] (ABA=True), nf=[89.90424,89.909444,89.873377]
+    ACTIVE   inside_2 node 557: ms=[1,1,1], facet=[200/1,200/1,200/1] (ABA=False), nf=[668.745,668.74512,668.74507]
+    ACTIVE   inside_3 node 573: ms=[1,1,1], facet=[344/1,346/1,344/1] (ABA=True), nf=[100.50264,100.52003,100.47313]
+    ACTIVE   left_1   node 267: ms=[2,2,2], facet=[600/0,600/0,600/0] (ABA=False), nf=[637.95575,637.9557,637.95572]
+    ACTIVE   lid_0    node 249: ms=[2,2,2], facet=[554/0,554/0,554/0] (ABA=False), nf=[1542.3231,1542.3231,1542.3231]
+    ACTIVE   lid_0    node 251: ms=[2,2,2], facet=[553/0,553/0,553/0] (ABA=False), nf=[6275.822,6275.822,6275.822]
+    ACTIVE   lid_0    node 253: ms=[2,2,2], facet=[551/0,551/0,551/0] (ABA=False), nf=[1542.5911,1542.5911,1542.5911]
+    ACTIVE   lid_1    node 539: ms=[2,2,2], facet=[570/0,570/0,570/0] (ABA=False), nf=[1542.6815,1542.6815,1542.6815]
+    ACTIVE   lid_1    node 541: ms=[2,2,2], facet=[568/0,568/0,568/0] (ABA=False), nf=[6275.9601,6275.9601,6275.9601]
+    ACTIVE   lid_1    node 543: ms=[2,2,2], facet=[567/0,567/0,567/0] (ABA=False), nf=[1542.5125,1542.5125,1542.5125]
+    ACTIVE   right_1  node 525: ms=[2,2,2], facet=[617/0,617/0,617/0] (ABA=False), nf=[637.97609,637.97597,637.97603]
+-- [CANDIDATE two_normals] Failed 1.500 mm attempt (Step 8, DIVERGED_LINE_SEARCH at iter 6) last 3 Newton iters (4, 5, 6) across 12x9 = 108 nodes --
+  Last 3 printed |R|: iter 4=1.029000e+02, iter 5=6.185593e+01, iter 6=3.092933e+01
+  Summary (108/108 nodes): ms_changed=0, ms_ABA=0 | active_nodes=11, active_facet_changed=2, active_facet_ABA=2 | inactive_facet_changed=0, inactive_facet_ABA=0
+  Changed / alternating nodes:
+    CHANGE   inside_1 node 106 (active=True): ms=[1,1,1] (ABA=False), facet=[248/1,250/1,248/1] (ABA=True)
+    CHANGE   inside_3 node 573 (active=True): ms=[1,1,1] (ABA=False), facet=[344/1,346/1,344/1] (ABA=True)
+  All active nodes (ms > 0 in any of last 3 unconverged iters; DISCARDED / NOT ACCEPTED):
+    ACTIVE   inside_1 node 106: ms=[1,1,1], facet=[248/1,250/1,248/1] (ABA=True), nf=[93.433717,90.30825,90.308939]
+    ACTIVE   inside_2 node 557: ms=[1,1,1], facet=[200/1,200/1,200/1] (ABA=False), nf=[668.74497,668.74529,668.74506]
+    ACTIVE   inside_3 node 573: ms=[1,1,1], facet=[344/1,346/1,344/1] (ABA=True), nf=[106.5734,100.96057,100.96089]
+    ACTIVE   left_1   node 267: ms=[2,2,2], facet=[600/0,600/0,600/0] (ABA=False), nf=[637.9555,637.95592,637.95572]
+    ACTIVE   lid_0    node 249: ms=[2,2,2], facet=[554/0,554/0,554/0] (ABA=False), nf=[1542.3232,1542.3231,1542.3231]
+    ACTIVE   lid_0    node 251: ms=[2,2,2], facet=[553/0,553/0,553/0] (ABA=False), nf=[6275.8221,6275.822,6275.822]
+    ACTIVE   lid_0    node 253: ms=[2,2,2], facet=[551/0,551/0,551/0] (ABA=False), nf=[1542.5912,1542.5911,1542.5911]
+    ACTIVE   lid_1    node 539: ms=[2,2,2], facet=[570/0,570/0,570/0] (ABA=False), nf=[1542.6816,1542.6815,1542.6815]
+    ACTIVE   lid_1    node 541: ms=[2,2,2], facet=[568/0,568/0,568/0] (ABA=False), nf=[6275.9601,6275.9601,6275.9601]
+    ACTIVE   lid_1    node 543: ms=[2,2,2], facet=[567/0,567/0,567/0] (ABA=False), nf=[1542.5126,1542.5125,1542.5125]
+    ACTIVE   right_1  node 525: ms=[2,2,2], facet=[617/0,617/0,617/0] (ABA=False), nf=[637.97658,637.97558,637.97603]

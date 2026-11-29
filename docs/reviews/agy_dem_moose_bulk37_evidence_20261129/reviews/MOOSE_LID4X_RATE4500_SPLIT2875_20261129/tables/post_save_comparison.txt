@@ -1,0 +1,51 @@
+=== POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_RATE4500_SPLIT2875_20261129 ===
+Independent blind outputs were sealed in tables/blind_pre_compare_sha256.txt BEFORE opening originals/ and compare_after/.
+
+[1. Package, Scope & Provenance Integrity]
+- Outer handoff ZIP: AGY_MOOSE_LID4X_RATE4500_SPLIT2875_20261129.zip (1,627,608 B)
+  SHA-256 = 7a37f78c763a1534ad66dc67db3e4b1dd7b585a3c76c69b796d966f7dd431490
+  OUTER_SHA256SUMS = 21/21 OK (0 mismatches)
+- scope/registration.md SHA-256 = 969fa1393300d3d208e373782cf073ceb63dd19bcecefe3dc501ff732493de2c (matches scope/registration.sha256 & PROVENANCE.json)
+- blind_inputs.zip: BLIND_SHA256SUMS = 1,248/1,248 OK (baseline 602 + candidate 646; 0 mismatches)
+- originals/PROVENANCE.json & sanitized TAR member-level audit (distinguishing direct original TAR hash vs member-level repack verification):
+  1) baseline_sanitized.tar.gz:
+     - shared_tar_sha256 = 80cef45388f2e0bbfe086d506f296e0f4c1a80f3910655d0ad0d0336841aa5ea (matches PROVENANCE.json = True; repacked from original TAR fd8668d5e6277abbc38f2b31d4525dca7168e6270b352d66fd2efe65229cc4ef, 253,765 B).
+     - Regular members = 604; vs baseline_shared_member_hashes.txt = 604/604 byte-identical; vs baseline_original_member_hashes.txt = 603/604 byte-identical.
+     - Single masked member = solver.log (1 path replacement: private path -> '<run>/mini.i'; original 998edb6d407f10b4631250be6087897386ad6fbd6092eebac362f13b2c85fef9 -> shared b3f462fe5f6b4633459c1a9d373c06e037bbe2652f3771ab1b858db80d0262ff).
+     - vs blind_zip/baseline = 602/602 byte-identical (0 mismatches); 2 blind-excluded members = inputs.sha256, prior.csv.
+  2) candidate_sanitized.tar.gz:
+     - shared_tar_sha256 = 5a42794dd113d50c3864ad70bc168fdcd0148ed0a5bbde0cf0b87a102018d115 (matches PROVENANCE.json = True; repacked from original TAR e07cd82410ceadc605542cbbcedd29c5f7738189150792a6db9cb8277b92f7cf, 274,450 B).
+     - Regular members = 651; vs candidate_shared_member_hashes.txt = 651/651 byte-identical; vs candidate_original_member_hashes.txt = 651/651 byte-identical (0 masked files, 0 path replacements; ran in /tmp/moose_rate_split2875_y0PDIcr5/mini.i).
+     - vs blind_zip/candidate = 646/646 byte-identical (0 mismatches); 5 blind-excluded members = inputs.sha256, preflight.json, preregistration.sha256, prior.csv, registration.md.
+  3) Provenance boundary: Original TAR file-level SHA-256 values (fd8668d5..., e07cd824...) cannot be hashed directly from repacked shareable archives and are verified at the member level via original/shared member hash tables (603/604 + 1 documented log redaction; 651/651 exact).
+  4) report.md additional hashes verified: candidate/mini.i = b03590a5e0f7ac167c7f3b81b9573fd58fd554e2b7b960bba5f2a2fdedef3f56 (EXACT MATCH); originals/source/preregistration.sha256 = d78d7fe023c400b5feb534af4308009401758a7b873abcc2689c0f9e780abf9e (EXACT MATCH).
+
+[2. Quantitative Reconciliation: Blind Verifier vs compare_after/]
+- compare_after/paired_plates.csv (29 rows x 23 cols):
+  - Rows checked: 29/29 (27 prefix rows 0.000..2.750 mm + 2 new candidate rows 2.8125 & 2.875 mm).
+  - Max absolute numeric diff across all populated cells: 0.000e+00 (lid_Npm, floor_Npm, lid_MPa, floor_MPa, imbalance, delta_lid_MPa, delta_floor_MPa).
+  - Null / missing mismatches: 0 (0.000 mm & 1.000 mm imbalances blank due to denom=0; 2.8125 & 2.875 mm all baseline_* and delta_* columns blank/missing; zero interpolation).
+  - Note on t=0 penetration display: paired_plates.csv reports clipped positive penetration 0.0 um at t=0, whereas raw nodal CSV signed gap is -11.615712 um (open separation -> 0 positive penetration; mutually consistent).
+- compare_after/comparison.json:
+  - assessment                             : ENDPOINT_CONVERGED (EXACT MATCH)
+  - prefix_rows_reproduced                 : 27 (EXACT MATCH)
+  - prefix_reactions_reproduced            : 594 (EXACT MATCH, max diff = 0)
+  - prefix_csv_bytes_equal                 : true (EXACT MATCH)
+  - prefix_nodal_files_identical           : 594 (EXACT MATCH)
+  - prefix_norms / prefix_norms_identical  : 77 / true (EXACT MATCH)
+  - guard_hits                             : 0 / empty (EXACT MATCH)
+  - penetration_within_limit_on_saved_rows : true (candidate max = 0.041710098728199786 um at 2.875 mm inside_0_1 node 106; baseline max = 0.0376634917959618 um at 2.750 mm inside_0_1 node 106; EXACT MATCH)
+  - negative_normal_check_pass             : true (0 negative normal forces both arms; EXACT MATCH)
+  - original_final_window_common_valid     : 0 (registered eighth4500 4.390625..4.500 mm: baseline 8/8 post-failure unattempted, candidate 8/8 out of registered local scope; EXACT MATCH)
+  - quasistatic_at_4500                    : UNDETERMINED (EXACT MATCH)
+  - candidate_for_further_quasistatic_check: false (EXACT MATCH)
+  - hold_8mm_49disks                       : true (EXACT MATCH)
+- compare_after/report.md:
+  - All reported numbers, tables (2.8125 mm: lid 0 MPa actual converged, floor 0.008575 MPa, imb 100.0000%, pen 0.039021 um; 2.8750 mm: lid 0.107442 MPa, floor 0.009476 MPa, imb 83.7900%, pen 0.041710 um), signed vertical forces (lid 0 / +21,562.620 N/m; floor -1,720.894 / -1,901.791 N/m), scope boundaries, 6-way separated judgments, and non-promotion constraints match independent blind verification 100%.
+
+[3. Findings Classification]
+- P1 (Fatal / Blocking): 0
+- P2 (Substantive / Non-blocking): 0
+- P3 (Minor audit / boundary notes): 2
+  - P3-1: Shareable TAR repack provenance boundary — originals/*_sanitized.tar.gz are shareable repacks (not original TAR bytes), verified via original/shared member hash tables (baseline 603/604 + 1 solver.log path redaction; candidate 651/651 byte-identical with 0 redactions) and blind_inputs.zip member boundaries (baseline 2 excluded, candidate 5 excluded, 1,248/1,248 remaining members byte-identical).
+  - P3-2: Local-scope & notation notes — (a) local convergence at 2.8125/2.875 mm (ENDPOINT_CONVERGED) shows lid=0 MPa at 2.8125 mm followed by 0.107442 MPa (83.79% imbalance) at 2.875 mm, establishing only local reach under halved dt (not dt-convergence, single failure cause, or quasi-static acceptance); (b) at t=0, paired_plates.csv records clipped positive penetration 0.0 um while raw nodal CSVs hold open-gap -11.615712 um (0 positive penetration).

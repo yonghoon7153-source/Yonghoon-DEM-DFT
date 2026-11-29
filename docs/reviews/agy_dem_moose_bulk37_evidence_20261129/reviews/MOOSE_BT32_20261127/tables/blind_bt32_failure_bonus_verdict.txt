@@ -1,0 +1,45 @@
+============================================================
+BT32 BLIND AUDIT PART 3: FAILURE, VERDICT & 108-NODE LAST-3 AUDIT
+============================================================
+Failure classification (from observed run.txt & solver.log):
+  timeout               = False (wall 6 s vs limit 1800 s)
+  retries / step_cuts   = 0 / 0
+  prefix_guard_mismatch = False (msgs=0)
+  line_search_failure   = True (Step 7 / orig pos 6 / 1.500 mm: DIVERGED_LINE_SEARCH at iterations=8, Solve Did NOT Converge!=True)
+  exit_codes            = SOLVER_RC=1 (True), READER_RC=2 (True)
+  final_printed_|R|     = 5.986595e+00 (at Step 7 iter 8)
+-- Failed Step 7 (1.500 mm) all Newton iterations (UNCONVERGED / NOT ACCEPTED) --
+  iter  0: |R|=7.126007e+04  (1688-DOF recon max_rel=4.483E-008, bad_dofs=0)
+  iter  1: |R|=1.479117e+03  (1688-DOF recon max_rel=4.145E-009, bad_dofs=0)
+  iter  2: |R|=1.275996e+02  (1688-DOF recon max_rel=2.018E-007, bad_dofs=0)
+  iter  3: |R|=8.790353e+01  (1688-DOF recon max_rel=5.629E-008, bad_dofs=0)
+  iter  4: |R|=7.014764e+01  (1688-DOF recon max_rel=2.244E-008, bad_dofs=0)
+  iter  5: |R|=4.652476e+01  (1688-DOF recon max_rel=1.757E-008, bad_dofs=0)
+  iter  6: |R|=1.177064e+01  (1688-DOF recon max_rel=3.145E-007, bad_dofs=0)
+  iter  7: |R|=6.011640e+00  (1688-DOF recon max_rel=7.036E-008, bad_dofs=0)
+  iter  8: |R|=5.986595e+00  (1688-DOF recon max_rel=5.730E-009, bad_dofs=0)
+-- [SEPARATED BONUS AUDIT: UNCONVERGED Step 7 last 3 Newton iters (6, 7, 8) across 12 pairs x 9 nodes = 108 nodes] --
+  Total nodes audited: 108/108; ms_changed=0, ms_alternated(A-B-A)=0; facet_changed=2, facet_alternated(A-B-A)=2; any_changed=2, any_alternated=2
+  CHANGE inside_1 node 106: ms=[1,1,1] (alt=False), facet=[250/1,248/1,250/1] (alt=True), nf=[60.909104,60.883879,60.878095]
+  CHANGE inside_3 node 573: ms=[1,1,1] (alt=False), facet=[346/1,344/1,346/1] (alt=True), nf=[74.881496,74.871878,74.881974]
+  All nodes with ms > 0 in any of last 3 unconverged iters (DISCARDED / NOT ACCEPTED):
+  ACTIVE inside_1 node 106: ms=[1,1,1], facet=[250/1,248/1,250/1], nf=[60.909104,60.883879,60.878095]
+  ACTIVE inside_2 node 557: ms=[1,1,1], facet=[200/1,200/1,200/1], nf=[599.42339,599.42343,599.42343]
+  ACTIVE inside_3 node 573: ms=[1,1,1], facet=[346/1,344/1,346/1], nf=[74.881496,74.871878,74.881974]
+  ACTIVE left_1   node 267: ms=[2,2,2], facet=[600/0,600/0,600/0], nf=[604.60733,604.60722,604.60722]
+  ACTIVE lid_0    node 249: ms=[2,2,2], facet=[554/0,554/0,554/0], nf=[2003.0209,2003.0209,2003.0209]
+  ACTIVE lid_0    node 251: ms=[2,2,2], facet=[553/0,553/0,553/0], nf=[7226.1398,7226.1398,7226.1398]
+  ACTIVE lid_0    node 253: ms=[2,2,2], facet=[551/0,551/0,551/0], nf=[2003.2762,2003.2762,2003.2762]
+  ACTIVE lid_1    node 539: ms=[2,2,2], facet=[570/0,570/0,570/0], nf=[2003.3368,2003.3368,2003.3368]
+  ACTIVE lid_1    node 541: ms=[2,2,2], facet=[568/0,568/0,568/0], nf=[7226.1937,7226.1937,7226.1937]
+  ACTIVE lid_1    node 543: ms=[2,2,2], facet=[567/0,567/0,567/0], nf=[2003.0934,2003.0934,2003.0934]
+  ACTIVE right_1  node 525: ms=[2,2,2], facet=[617/0,617/0,617/0], nf=[604.63638,604.6364,604.6364]
+  [Context across ALL iters 0..8 of unconverged Step 7]: nodes with any ms/facet change = 4/108
+    inside_0 node  90: ms=[0,0,0,0,0,0,0,0,0] | facet=[360/1,360/1,362/1,362/1,362/1,362/1,362/1,362/1,362/1]
+    inside_1 node 106: ms=[0,2,3,3,1,1,1,1,1] | facet=[250/1,250/1,250/1,248/1,248/1,248/1,250/1,248/1,250/1]
+    inside_3 node 573: ms=[0,3,3,3,3,1,1,1,1] | facet=[344/1,344/1,346/1,346/1,344/1,346/1,346/1,344/1,346/1]
+    right_0  node 380: ms=[0,0,0,0,0,0,0,0,0] | facet=[632/0,632/0,633/0,633/0,633/0,633/0,633/0,633/0,633/0]
+------------------------------------------------------------
+REGISTERED_DISPOSITION = TECHNICAL_INCOMPLETE
+32-step status         = INCOMPLETE (completed 5/32 original lid steps = 1.250 mm, plus 0.875 mm aux midpoint = 6 converged calc steps / 7 CSV rows out of 34 scheduled)
+49-disk status         = ON HOLD (separate approval pending)

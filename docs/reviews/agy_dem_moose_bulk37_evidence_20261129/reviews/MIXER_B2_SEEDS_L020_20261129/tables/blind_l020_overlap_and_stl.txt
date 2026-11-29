@@ -1,0 +1,33 @@
+# BLIND TABLE 3: L020 OVERLAP FRAME 146 EXHAUSTIVE ID AUDIT & STL PHASE VERIFICATION
+# Input: blind_inputs.zip/overlap/*
+
+## 3.1 L020 Restart Metadata & Frame 146 Dump Comparison (100,000 particles by ID)
+restored_step=4800000, frame146_step: orig=4814496, resumed=4814496, step_match=True
+collection: job=375666, state=FAILED, exit=2:0, complete=False, original_status=TIMEOUT, w9=LIVE_TERMINAL_MATCH
+n_atoms_match=True (orig=100000, res=100000), id_missing=0, box_match=True (-0.0144707 0.0144707 | -0.0144707 0.0144707 | -0.0144707 0.0144707)
+Per-field exact mismatch counts (out of 100,000 atoms):
+  type  :      0 (max_diff=0)
+  radius:      0 (max_diff=0.000000E+000 m)
+  x     :  98718 (max_diff=2.341992E-004 m)
+  y     :  98718 (max_diff=2.172585E-004 m)
+  z     :  98733 (max_diff=1.933653E-004 m)
+  vx    :  98734 (max_diff=1.875342E-001 m/s)
+  vy    :  98734 (max_diff=3.116943E-001 m/s)
+  vz    :  98734 (max_diff=2.288481E-001 m/s)
+  fx    :  85487 (max_diff=2.845807E-003 N)
+  fy    :  85487 (max_diff=2.153557E-003 N)
+  fz    :  85487 (max_diff=5.601760E-003 N)
+Grouped mismatch counts: pos_any=98734, vel_any=98734, force_any=85487, state_any=98734/100000 (exact_match=1266/100000)
+First mismatch (lowest atom ID): id=1, type(orig/res)=1/1, radius=0.0006813/0.0006813
+  orig pos=(-0.0016154980042244616, -0.0029864250635412595, -0.010367165332386762)
+  res  pos=(-0.0016122110540913255, -0.0029901897898340205, -0.010359779364558341)  diff=(3.2870E-006, -3.7647E-006, 7.3860E-006)
+  orig vel=(0.029953603903467633, 0.0708417530056997, -0.014007487992784711)
+  res  vel=(0.012647161509670319, 0.070950415861716132, -0.010744696512214333)  diff=(-1.7306E-002, 1.0866E-004, 3.2628E-003)
+  orig frc=(-9.2013758936101384E-05, 5.3163838461749845E-05, -4.794208495154305E-05)
+  res  frc=(5.7464706251631237E-05, -0.00038299593170154633, -0.00017188381979014677)  diff=(1.4948E-004, -4.3616E-004, -1.2394E-004)
+
+## 3.2 Drum / Front / Back STL Phase Transformation Verification
+SCALE=0.0251665, theta=(4814496-1121213)*2*pi*2.373e-7/0.782508 = 7.037224520909 rad (403.203265 deg)
+  Drum : ref_tris=78, phase_tris=78 (bin_hdr_uint32=5), sign=+theta, max_vertex_euclid=6.021235E-010 m (0.602123 nm), max_comp=4.577310E-010 m, r_max=0.012583 m, 2r*sin(0.025deg)=1.0981E-005 m, reg_tol=2.000E-009 m -> PASS
+  Front: ref_tris=39, phase_tris=39 (bin_hdr_uint32=0), sign=+theta, max_vertex_euclid=6.021235E-010 m (0.602123 nm), max_comp=4.577310E-010 m, r_max=0.012583 m, 2r*sin(0.025deg)=1.0981E-005 m, reg_tol=2.000E-009 m -> PASS
+  Back : ref_tris=39, phase_tris=39 (bin_hdr_uint32=0), sign=+theta, max_vertex_euclid=5.227829E-010 m (0.522783 nm), max_comp=4.580845E-010 m, r_max=0.012583 m, 2r*sin(0.025deg)=1.0981E-005 m, reg_tol=2.000E-009 m -> PASS

@@ -1,0 +1,35 @@
+============================================================
+TWO FRICTIONLESS BLIND AUDIT PART 2: 1.500 mm ENDPOINT CHECK
+============================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=344154c4f9dfd3fe6a5991ed50b971cebe8a2942 | SOURCE_SHA256=4687614cdbb1337713b6070ba34d567764ed9a9a954c16276872ace722ac3913 | PRIOR_SHA256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d | CPU=0 | LINE_SEARCH=bt | TARGET_MM=1.500 | INTERVALS=8 | STORED_TIMES=9 | PREFIX_FORCE_VALUES=96 | CONTACTS=inside_1,inside_3 | MODEL=frictionless | ORIGINAL_FRICTIONAL_ENDPOINT=UNMEASURED | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T05:04:28Z | 2026-11-27T05:04:33Z | SOLVER_RC=0 | READER_RC=0
+Observed solver.log: attempted=8, converged=8, failed=0, saved_csv_rows=9, step_cuts=0, terminator_msgs=0, abort_msgs=0
+-- 1.500 mm (Calc Step 8, 6.0*dt = 0.0007512964573202825 s) Baseline vs Candidate --
+  BASELINE (original mu=0.5, split1500):        converged=False, fail=DIVERGED_LINE_SEARCH/22, last_|R|=3.074278e+01, csv_row_saved=False (REACTIONS MISSING / UNMEASURED)
+  CANDIDATE (inside_1/3 frictionless, diag):    converged=True, newton_updates=3 (0..3, 4 norms), last_|R|=5.813287e-07, csv_row_saved=True, SOLVER_RC=0, READER_RC=0
+  Candidate Step 8 all printed |R| (0..3): 0:5.962072e+04(rel_recon=7.68E-008), 1:1.529511e+03(rel_recon=2.50E-007), 2:5.221729e-01(rel_recon=4.90E-008), 3:5.813287e-07(rel_recon=2.12E-008)
+  Candidate saved row 8: time=0.00075129645732028248 s (diff_vs_6dt=0.000E+000 s), lid_y=-0.0015000000000000009 m (diff_vs_-1.500mm=8.674E-019 m, diff_vs_-v*t=8.674E-019 m)
+-- Diagnostic 1.500 mm 12 reactions vs last converged iter (0008_0003) 9-node raw CSV sums --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | active_detail
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | -
+inside_1   |     89.517168192293894 |     89.517168192293894 |   0.000000E+000 |                  1 | n106(ms=2,250/1)
+inside_2   |     668.74333263614835 |     668.74333263614835 |   0.000000E+000 |                  1 | n557(ms=1,200/1)
+inside_3   |       100.143611184511 |     100.14361118451097 |   2.842171E-014 |                  1 | n573(ms=2,344/1)
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | -
+left_1     |     637.95651878136607 |     637.95651878136607 |   0.000000E+000 |                  1 | n267(ms=2,600/0)
+lid_0      |     9360.7362239546856 |     9360.7362239546856 |   0.000000E+000 |                  3 | n249(ms=2,554/0) n251(ms=2,553/0) n253(ms=2,551/0)
+lid_1      |     9361.1541208527742 |     9361.1541208527742 |   0.000000E+000 |                  3 | n539(ms=2,570/0) n541(ms=2,568/0) n543(ms=2,567/0)
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+right_1    |     637.97784067430871 |     637.97784067430871 |   0.000000E+000 |                  1 | n525(ms=2,617/0)
+  Finite diagnostic reactions: 12/12; 9-node bad_files=0; max |mini.csv - 9node_sum| = 2.842171E-014 N/m (exact decimal sum max diff = 1.100000E-012 N/m)
+-- Diagnostic 1.500 mm 5 contact-group normal force sums (N/m, 2D unit thickness) --
+  1) Lid    (lid_0 + lid_1):     18721.89034480746 N/m
+  2) Inside (inside_0..3):       858.40411201295319 N/m (inside_1=89.517168192293894, inside_2=668.74333263614835, inside_3=100.143611184511)
+  3) Left   (left_0 + left_1):   637.95651878136607 N/m
+  4) Right  (right_0 + right_1): 637.97784067430871 N/m
+  5) Floor  (floor_0 + floor_1): 0 N/m [CONVERGED MEASURED 0 IN TWO-FRICTIONLESS DIAGNOSTIC MODEL ONLY]
+  All-12 total:                  20856.228816276089 N/m
+Model attribution:
+  - Converged floor=0 N/m at 1.500 mm belongs ONLY to the modified two-frictionless diagnostic model (inside_1 & inside_3 frictionless; 0..1.375 mm floor=0 belongs to both models).
+  - Endpoint 1.500 mm MISSING (ABSENT) belongs to the original physical mu=0.5 frictional model (split1500, DIVERGED_LINE_SEARCH at iter 22).

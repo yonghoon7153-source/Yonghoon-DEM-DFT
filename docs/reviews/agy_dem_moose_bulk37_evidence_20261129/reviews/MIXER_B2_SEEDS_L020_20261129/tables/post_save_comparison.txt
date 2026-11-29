@@ -1,0 +1,31 @@
+# POST-UNBLINDING COMPARISON & PROVENANCE AUDIT
+# Review: MIXER_B2_SEEDS_L020_20261129
+# Strictly generated AFTER sealing tables/blind_pre_compare_sha256.txt
+
+## 1. Blind Computation vs compare_after/*.json & readback.md
+metric                                  | blind_verifier                     | package_reported                   | status
+----------------------------------------+------------------------------------+------------------------------------+-------
+S1 (32452843) M1 / M2 C-U [%p]          | -1.814589 / +4.003661              | -1.814589 / +4.003661              | MATCH
+S2 (49979687) M1 / M2 C-U [%p]          | -1.799149 / +4.292301              | -1.799149 / +4.292301              | MATCH
+S3 (67867967) M1 / M2 C-U [%p]          | -1.693550 / +4.411838              | -1.693550 / +4.411838              | MATCH
+3-seed M1 mean & 95% t-CI (df=2) [%p]   | -1.769096 [-1.932748, -1.605444]   | -1.769096 [-1.932748, -1.605444]   | MATCH
+3-seed M2 mean & 95% t-CI (df=2) [%p]   | +4.235933 [+3.714648, +4.757218]   | +4.235933 [+3.714648, +4.757218]   | MATCH
+M1 2.0%p gate / M2 2.0%p gate / joint   | NOT_MET / MET / NOT_JOINTLY_MET    | false / true / false               | MATCH
+New 4 arms (S2U,S2C,S3U,S3C) TAR SHA    | 4/4 exact match                    | 4/4 exact match                    | MATCH
+New 4 arms 234 dumps & 404 frame SHA    | 4/4 (234) & 404/404 SHA + step     | 4/4 (234) & 4x101 matched          | MATCH
+Raw-coord 3D contact graph recompute    | 8/8 frames exact 0-int-diff (800k) | 0 recomputes (stored obs only)     | AGY+
+L020 frame 146 unequal states           | 98,734 / 100,000                   | 98,734 / 100,000                   | MATCH
+L020 per-field mismatches               | t=0,r=0,x=98718,y=98718,z=98733,v=98734,f=85487 | exact identical counts | MATCH
+L020 first mismatch                     | lowest ID=1; orig-order first=1055 | first_in_original_order=1055       | MATCH
+L020 Drum max vertex error / tol        | 6.021235e-10 m / 2.0e-9 m (78 tri) | 6.021235e-10 m / 2.0e-9 m (78 tri) | MATCH
+L020 Front max vertex error / tol       | 6.021235e-10 m / 2.0e-9 m (39 tri) | 6.021235e-10 m / 2.0e-9 m (39 tri) | MATCH
+L020 Back max vertex error / tol        | 5.227829e-10 m / 2.0e-9 m (39 tri) | 5.227829e-10 m / 2.0e-9 m (39 tri) | MATCH
+L020 orig/resumed dump SHA-256          | 9db6bab2... / c8fe76a3...          | 9db6bab2... / c8fe76a3...          | MATCH
+Ladder 0.50 - 0.20 status               | TECHNICAL_MISSING (L050 standalone)| TECHNICAL_MISSING (L050 standalone)| MATCH
+
+## 2. Self-Audit & Provenance Clarifications
+- Outer input ZIP: 17,831,468 B, SHA-256 deebec22ebc35ddd12049863e56265283e3f8b029f1474cbdd0268a3ca548826
+- Outer SHA256SUMS: 12/12 OK; blind_inputs.zip SHA256SUMS: 23/23 OK.
+- Sealed blind Table 2 (eaabaa78...) is preserved unmodified. On lines 5-10 it correctly logged obs_json_sha_match=False because blind_inputs.zip/observations/{S1U..S3C}.json is the sanitized (frames + frame_hashes) subset while raw_locations.json/frame_observer_sha256 records the hash of the full unsanitized local cache JSON. Line 28 contained a static summary string "(SHA-256 matched 6/6 against raw_locations.json)" that should read "(SHA-256 matched 6/6 against blind_inputs.zip/SHA256SUMS; 404/404 raw dump hashes & 8/8 raw-coordinate 3D contact graphs verified directly against local 2 GB TARs)".
+- Binary STL header uint32 at offset 80 in phase_{Drum,Front,Back}_4814496.stl reads 5, 0, 0 respectively due to LIGGGHTS MPI rank concatenation, while actual binary payload (bytes - 84)/50 contains exact 78, 39, 39 triangles.
+- Reconciled verdict: PASS (P1 0, P2 0, P3 2).

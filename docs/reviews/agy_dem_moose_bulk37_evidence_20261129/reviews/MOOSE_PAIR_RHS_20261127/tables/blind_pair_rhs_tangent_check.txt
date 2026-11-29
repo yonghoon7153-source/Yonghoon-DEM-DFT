@@ -1,0 +1,48 @@
+============================================================
+PAIR RHS BLIND AUDIT PART 2: TANGENT & CONTACT FORCE CHECK
+============================================================
+Deck friction coefficients read from observed/mini.i: inside_2 mu=0, lid_1 mu=0
+------------------------------------------------------------
+CONTACT inside_2 : node 557 (mu=0) | rows=31/31, missing=0, dup=0, non_finite=0, vs_nodes_mis=0
+  ref coords = (0.25035705518468926, 0.30051815920960989) m; max | ||n|| - 1 | (0..30) = 1.110223E-016
+  Tangent projection check t=(-ny,nx): max |t_stored.t - f_total.t| (0..30)=7.105427E-015, (4..30)=7.105427E-015 N/m; max ||f_total.n|-nf|=0.000000E+000 N/m
+  Coulomb slip check (|f_t| vs mu*nf, mu=0): max_diff(4..30)=5.539028E+001 N/m (vec_norm=5.539028E+001), max_diff(1..30)=5.564658E+001 N/m
+  EVEN (4..30, n=14): ms=[3], facet=[200/1], signs(neg/zero/pos)=14/0/0
+    ft_stored (N/m): min=-55.359466010513621, max=-55.359301222882983, mean=-55.359313224049352
+    ft_total  (N/m): min=-55.359466010513621, max=-55.359301222882983, mean=-55.359313224049352
+    nf        (N/m): min=110.71860244576595, max=110.71893202102724, mean=110.7186264480987
+  ODD  (4..30, n=13): ms=[3], facet=[202/1], signs(neg/zero/pos)=0/0/13
+    ft_stored (N/m): min=55.390277418706894, max=55.390281643530102, mean=55.390281089441828
+    ft_total  (N/m): min=55.390277418706887, max=55.390281643530102, mean=55.390281089441828
+    nf        (N/m): min=110.78055483741379, max=110.78056328706022, mean=110.78056217888366
+  First 6 iterations (0..5) + last (29..30):
+    iter  0: ms=0 facet=202/1 nf=                 0 ft_stored=                   0 ft_total=                   0 |R|=4.591236e+04
+    iter  1: ms=3 facet=202/1 nf=   49.061649805989 ft_stored=    24.5308249029945 ft_total=    24.5308249029945 |R|=1.512225e+03
+    iter  2: ms=3 facet=200/1 nf=  111.293167059615 ft_stored=   -55.6465835298075 ft_total=   -55.6465835298075 |R|=3.514947e+02
+    iter  3: ms=3 facet=202/1 nf=  110.767231588968 ft_stored=     55.383615794484 ft_total=     55.383615794484 |R|=3.360727e+02
+    iter  4: ms=3 facet=200/1 nf=  110.718932021027 ft_stored=   -55.3594660105136 ft_total=   -55.3594660105136 |R|=3.369093e+02
+    iter  5: ms=3 facet=202/1 nf=  110.780554837414 ft_stored=    55.3902774187069 ft_total=    55.3902774187069 |R|=3.364540e+02
+    iter 29: ms=3 facet=202/1 nf=  110.780562728373 ft_stored=    55.3902813641863 ft_total=    55.3902813641863 |R|=3.364542e+02
+    iter 30: ms=3 facet=200/1 nf=  110.718603137359 ft_stored=   -55.3593015686794 ft_total=   -55.3593015686794 |R|=3.369001e+02
+------------------------------------------------------------
+CONTACT lid_1 : node 541 (mu=0) | rows=31/31, missing=0, dup=0, non_finite=0, vs_nodes_mis=0
+  ref coords = (0.30051815920960989, 0.35067926323453052) m; max | ||n|| - 1 | (0..30) = 0.000000E+000
+  Tangent projection check t=(-ny,nx): max |t_stored.t - f_total.t| (0..30)=0.000000E+000, (4..30)=0.000000E+000 N/m; max ||f_total.n|-nf|=0.000000E+000 N/m
+  Coulomb slip check (|f_t| vs mu*nf, mu=0): max_diff(4..30)=0.000000E+000 N/m (vec_norm=0.000000E+000), max_diff(1..30)=0.000000E+000 N/m
+  EVEN (4..30, n=14): ms=[2], facet=[569/0], signs(neg/zero/pos)=0/14/0
+    ft_stored (N/m): min=0, max=0, mean=0
+    ft_total  (N/m): min=0, max=0, mean=0
+    nf        (N/m): min=5766.2278460141169, max=5766.2278467435299, mean=5766.2278463903504
+  ODD  (4..30, n=13): ms=[2], facet=[568/0], signs(neg/zero/pos)=0/13/0
+    ft_stored (N/m): min=0, max=0, mean=0
+    ft_total  (N/m): min=0, max=0, mean=0
+    nf        (N/m): min=5766.2633215086917, max=5766.2633221346168, mean=5766.2633218519368
+  First 6 iterations (0..5) + last (29..30):
+    iter  0: ms=2 facet=568/0 nf=  4730.64863471126 ft_stored=                   0 ft_total=                   0 |R|=4.591236e+04
+    iter  1: ms=2 facet=568/0 nf=  5788.56787453166 ft_stored=                   0 ft_total=                   0 |R|=1.512225e+03
+    iter  2: ms=2 facet=568/0 nf=  5766.25428247956 ft_stored=                   0 ft_total=                   0 |R|=3.514947e+02
+    iter  3: ms=2 facet=568/0 nf=  5766.26328793797 ft_stored=                   0 ft_total=                   0 |R|=3.360727e+02
+    iter  4: ms=2 facet=569/0 nf=  5766.22784605849 ft_stored=                   0 ft_total=                   0 |R|=3.369093e+02
+    iter  5: ms=2 facet=568/0 nf=  5766.26332174924 ft_stored=                   0 ft_total=                   0 |R|=3.364540e+02
+    iter 29: ms=2 facet=568/0 nf=  5766.26332179466 ft_stored=                   0 ft_total=                   0 |R|=3.364542e+02
+    iter 30: ms=2 facet=569/0 nf=  5766.22784671589 ft_stored=                   0 ft_total=                   0 |R|=3.369001e+02

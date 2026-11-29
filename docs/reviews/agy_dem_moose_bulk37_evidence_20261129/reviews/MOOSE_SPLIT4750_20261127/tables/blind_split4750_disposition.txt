@@ -1,0 +1,15 @@
+==================================================================
+SPLIT 4.750mm BLIND AUDIT PART 3: DISPOSITION, EXIT CODES & SCOPE
+==================================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=c07ea06c3aab6d6526d144e122fc1b320fb816b2 | SOURCE_SHA256=8a497945c29719abc518ce3f6143a507bdd46f1b9e503d8885e6d5446c91995e | PRIOR_SHA256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36 | CPU=0 | LINE_SEARCH=bt | MIDPOINT_MM=4.625 | TARGET_MM=4.750 | INTERVALS=22 | SCHEDULED_TIMES=23 | PREFIX_FORCE_VALUES=252 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T06:17:30Z | 2026-11-27T06:17:52Z | SOLVER_RC=1 | READER_RC=0
+Wall time: 22.0 s (limit 300 s), CPU=0, RETRIES=0, step_cuts=0, SOLVER_RC=1, READER_RC=0, log_row_consistent=True
+  abort_msg: Aborting as solve did not converge
+  abort_msg: Aborting as solve did not converge and input selected to abort
+-- Pre-Registered Disposition (Registration table Row 3) --
+  OUTCOME = FIRST_HALF_NOT_CONVERGED
+  Basis: 0..4.500 mm (21 rows, 252 forces) byte-identical to reference; first half-step 4.625 mm failed with DIVERGED_MAX_IT (30 iters, last |R|=7.077314e+02, no saved row); second half-step 4.750 mm unattempted.
+-- Status & Scope --
+  1) Reference 2x2 tangential_penalty candidate (inside_1/3 tangential_penalty, inside_2 kinematic): last converged position remains 4.500 mm (18/32 original steps, floor_sum=915.365920 N/m); 4.625 & 4.750 mm reactions MISSING.
+  2) Original all-kinematic 2x2 model: remains 5/32 original steps (1.250 mm) + 1.375 mm aux midpoint; 1.500 mm missing.
+  3) 49-disk production status: ON HOLD (no automatic continuation).
+  4) Limitation: Halving the displacement increment (0.250 -> 0.125 mm) did not resolve non-convergence past 4.500 mm; per registration, this control tests step-size splitting only and does not by itself identify the physical root cause.

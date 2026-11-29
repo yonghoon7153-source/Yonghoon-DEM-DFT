@@ -1,0 +1,28 @@
+================================================================
+TANGENTIAL PENALTY BLIND AUDIT PART 1: DECK & PREFIX 0..1.375 mm
+================================================================
+blind_inputs.zip internal SHA256SUMS: ok=1484, bad=0 (baseline=878, observed=606)
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.i comparison: base=34591 B (1427 lines, sha256=61c2c0c1280527ff29613a7afa8e91dbfad2a1e07a9cfbdbfaca7eed1ca69926), obs=35651 B (1436 lines, sha256=a93da65d64888ddbc655cb0cf678247c3c09b288e8060bf0a4e26ab5a0eebae6)
+  All non-inside_1/3-formulation & non-guard lines (other 10 contacts/schedule/bt/dtmin/lid speed/tolerances/outputs) 100% identical: True
+-- Per-contact [Contact] block diff (all 12 pairs) --
+pair      | pri/sec | identical | base_form | obs_form           | model        | mu   | penalty | smooth
+floor_0   | 1000/103 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+floor_1   | 1000/111 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+inside_0  | 110/100 | True      | kinematic | kinematic          | coulomb      | 0.5  | 1e8     | NONE
+inside_1  | 107/101 | False     | kinematic | tangential_penalty | coulomb      | 0.5  | 1e8     | NONE
+inside_2  | 104/114 | True      | kinematic | kinematic          | coulomb      | 0.5  | 1e8     | 0.1
+inside_3  | 109/115 | False     | kinematic | tangential_penalty | coulomb      | 0.5  | 1e8     | NONE
+left_0    | 1002/102 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+left_1    | 1002/106 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+lid_0     | 1001/105 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+lid_1     | 1001/113 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+right_0   | 1003/108 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+right_1   | 1003/112 | True      | kinematic | kinematic          | frictionless | NONE | 1e8     | NONE
+  Contact specification matches registration exactly: True
+  Schedule & solver: time_sequence=9/9 (max_err=0.000000E+000 s), dtmin=6.1355877347823065e-05 (0.49*dt), line_search=bt, nl_rel_tol=1e-6, nl_abs_tol=2e-7, nl_max_its=30
+  Prefix guards: TANGENTIAL_PENALTY_PREFIX_MISMATCH_0..7 count=8/8 (fail_mode=HARD count=8, error_level=INFO count=8)
+mini.csv prefix 0..7 (0.000..1.375 mm, 96 forces): header_exact=True, raw_lines_exact=8/8, base_rows=8, obs_rows=9, max_t=0.000000E+000 s, max_y=0.000000E+000 m, max_f=0.000000E+000 N/m -> PREFIX_PASS=True
+Prefix trace CSVs (Steps 0..7, incl. topology.csv): total=480, byte_identical=480, byte_diff=0 (byte_only_cells=0, num_diff_cells=0)
+Steps 1..7 solver.log printed |R| match vs baseline: exact_str=28/28; guard_triggers=0

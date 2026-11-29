@@ -1,0 +1,40 @@
+============================================================
+SPLIT1500 BLIND AUDIT PART 2: 1.375 & 1.500 mm, REACTIONS
+============================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=2705c24edc02874ba94949cad44971be8ff64a8d | SOURCE_SHA256=dea8b443745f95c3fbf3369cf14ffad3e96ab31a80fdeb8c5e1a040c2a2d2ee8 | PRIOR_SHA256=1b3263b83d0e9fc7b435776db17767cdf3f1121a85a2c97ba084bbe140427c8a | CPU=0 | LINE_SEARCH=bt | TARGET_MM=1.500 | INTERVALS=8 | STORED_TIMES=9 | PREFIX_FORCE_VALUES=84 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T04:18:34Z | 2026-11-27T04:18:42Z | SOLVER_RC=1 | READER_RC=0
+Steps 1..6 solver.log printed |R| match vs baseline: exact_str=25/25
+Observed solver.log: attempted_steps=8, converged_steps=7, failed_steps=1, saved_csv_rows=8, step_cuts=0, terminator_msgs=0, abort_msgs=0
+calc_step | orig_pos_idx | target_mm | log_time (s) | dt (s)      | iters | status                    | csv_saved  | saved_lid_y (m)          | last_|R|
+        0 | 0            |     0.000 | 0            | -           |     0 | INIT                      | YES        |                        0 | INIT
+        1 | 1            |     0.250 | 0.000125216  | 0.000125216 |     2 | CONVERGED                 | YES        |  -0.00025000000000000022 | 3.962924e-03
+        2 | 2            |     0.500 | 0.000250432  | 0.000125216 |     2 | CONVERGED                 | YES        |  -0.00050000000000000034 | 8.557716e-04
+        3 | 3            |     0.750 | 0.000375648  | 0.000125216 |     2 | CONVERGED                 | YES        |  -0.00075000000000000034 | 1.554115e-03
+        4 | 3.5(aux)     |     0.875 | 0.000438256  | 6.2608e-05  |     2 | CONVERGED                 | YES        |  -0.00087500000000000056 | 1.969935e-02
+        5 | 4            |     1.000 | 0.000500864  | 6.2608e-05  |     8 | CONVERGED                 | YES        |   -0.0010000000000000011 | 4.446625e-04
+        6 | 5            |     1.250 | 0.00062608   | 0.000125216 |     3 | CONVERGED                 | YES        |                 -0.00125 | 4.747284e-06
+        7 | 5.5(aux)     |     1.375 | 0.000688688  | 6.2608e-05  |     2 | CONVERGED                 | YES        |    -0.001375000000000001 | 2.637261e-02
+        8 | 6            |     1.500 | 0.000751296  | 6.2608e-05  |    22 | FAIL:DIVERGED_LINE_SEARCH | NO(ABSENT) |                      NaN | 3.074278e+01
+-- Converged midpoint Step 7 (5.5*dt, 1.375 mm): time=0.00068868841921025897 s (diff_vs_5.5dt=0.000E+000 s), lid_y=-0.001375000000000001 m (diff_vs_-1.375mm=1.084E-018 m, diff_vs_-v*t=8.674E-019 m), iters=2, last_|R|=2.637261e-02 --
+-- 1.375 mm 12 reactions vs last converged iter (0007_0002) 9-node raw CSV sums --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | nodes
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_1   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_2   |     428.69332123869481 |     428.69332123869475 |   5.684342E-014 |                  1 | 9
+inside_3   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_1     |     447.74576179458398 |     447.74576179458398 |   0.000000E+000 |                  1 | 9
+lid_0      |     10899.480963281179 |     10899.480963281178 |   1.818989E-012 |                  3 | 9
+lid_1      |     10899.670971688211 |     10899.670971688212 |   1.818989E-012 |                  3 | 9
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+right_1    |     447.75266005001362 |     447.75266005001362 |   0.000000E+000 |                  1 | 9
+  Finite reactions: 12/12; 9-node bad_files=0; max |mini.csv - 9node_sum| = 1.818989E-012 N/m
+-- 1.375 mm 5 contact-group normal force sums (N/m, 2D unit thickness) --
+  1) Lid    (lid_0 + lid_1):     csv=21799.151934969392 N/m | 9-node=21799.151934969392 N/m | diff=0.000000E+000
+  2) Inside (inside_0..3):       csv=428.69332123869481 N/m | 9-node=428.69332123869475 N/m | diff=5.684342E-014
+  3) Left   (left_0 + left_1):   csv=447.74576179458398 N/m | 9-node=447.74576179458398 N/m | diff=0.000000E+000
+  4) Right  (right_0 + right_1): csv=447.75266005001362 N/m | 9-node=447.75266005001362 N/m | diff=0.000000E+000
+  5) Floor  (floor_0 + floor_1): csv=0 N/m | 9-node=0 N/m | diff=0.000000E+000  [CONVERGED MEASURED 0 != MISSING]
+  All-12 total:                  csv=23123.343678052683 N/m
+Distinction: At 1.375 mm (Step 7, CONVERGED), floor_0=floor_1=0.0 N/m is a MEASURED 0 in a converged state (all 8 saved rows 0.000..1.375 mm have floor=0); at 1.500 mm (Step 8, FAILED DIVERGED_LINE_SEARCH), ALL 12 reactions are MISSING (no CSV row saved).

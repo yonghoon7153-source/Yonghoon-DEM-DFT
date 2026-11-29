@@ -1,0 +1,56 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- tangential_penalty_reference.tar.gz:
+  size=728521 B, sha256=fe19d0574d7e14162c01aea06929a2f292c09f3014156b43f240fbde49f4c877
+  blind comparison: 606/606 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty_result.json
+- tangential_penalty32_observed.tar.gz:
+  size=3012050 B, sha256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty32_result.json
+  source.tar.gz sha256=48a26bbb14585e62f9d3da7ede853d77a06bcbc0d66f66050237d491d1925a91 (MATCH)
+  prior.csv == baseline/mini.csv (byte-identical MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment: TECHNICAL_INCOMPLETE vs TECHNICAL_INCOMPLETE (EXACT)
+- Prefix 0..1.500 mm:
+  matched_prefix_rows: 9 vs 9 (EXACT)
+  matched_prefix_forces: 108 vs 108 (EXACT, max_abs_diff=0.0)
+  matched_prefix_csv_bytes: True vs true (EXACT)
+  matched_prefix_trace_files (individual): 599 vs 599 (EXACT, 0 diffs)
+  cumulative_contact_trace_matched_rows (trace/contact.csv): 35 (36/36 lines incl. header) vs 35 (EXACT)
+  matched_prefix_printed_norms (Steps 1..8): 35 vs 35 (EXACT)
+- Counts & wall time:
+  planned_total_rows: 35 (33 orig + 2 aux) vs 35 (EXACT)
+  stored_rows: 21 (19 orig [init+18] + 2 aux) vs 21 (EXACT)
+  original_steps_completed: 18/32 vs 18/32 (EXACT)
+  elapsed_s: 25.0 vs 25.0 (EXACT)
+- Key original rows & 9-node cross-checks:
+  1) Prev original row before floor contact (3.500 mm, calc_step=16, orig_step=14, iter=3):
+     time=0.001753025067080659 s, floor_0=0, floor_1=0, floor_sum=0 N/m
+     max_node_sum_difference: 3.637979e-12 vs 3.637978807091713e-12 N/m (EXACT)
+     12 reactions & 5 group sums: EXACT
+  2) First positive floor row (3.750 mm, calc_step=17, orig_step=15, iter=2):
+     time=0.001878241143300706 s, floor_0=61.42087844940923, floor_1=63.68117808517002, floor_sum=125.10205653457925 N/m
+     max_node_sum_difference: 5.456968e-12 vs 5.4569682106375694e-12 N/m (EXACT)
+     12 reactions exact; inside group sum C# double 10402.62110887346 vs Python math.fsum 10402.621108873458 (1-ULP = 1.82e-12 N/m)
+  3) Last converged row (4.500 mm, calc_step=20, orig_step=18, iter=9):
+     time=0.002253889371960847 s, floor_0=454.3945549011744, floor_1=460.9713654766018, floor_sum=915.3659203777762 N/m
+     max_node_sum_difference: 1.818989e-12 vs 1.8189894035458565e-12 N/m (EXACT)
+     12 reactions & 5 group sums: EXACT
+  4) Positive contact groups: floor=true, lid=true, inside=true (EXACT)
+  5) Failed step (4.750 mm, calc_step=21, orig_step=19):
+     reason=DIVERGED_MAX_IT, iterations=30, final_printed_norm=8.609917e+02, converged_reactions=null (EXACT)
+
+3. OPERATOR JSON (tangential_penalty32_result.json) CROSS-CHECK
+- status=TECHNICAL_INCOMPLETE, schedule_complete=false, solver_rc=1,
+  prefix_force_values_checked=108, first_mismatch=null, positive_contacts={floor:true,lid:true,inside:true},
+  first_floor (calc 17, orig 15, 3.750 mm, floor_sum=125.10205653457925),
+  last_converged (calc 20, orig 18, 4.500 mm),
+  reason="DIVERGED_MAX_IT iterations 30 at attempted calculation step 21" -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: unmeasured 3.500..3.750 mm onset & strict candidate attribution; residual stagnation without facet alternation at failed 4.750 mm iters 25..30).

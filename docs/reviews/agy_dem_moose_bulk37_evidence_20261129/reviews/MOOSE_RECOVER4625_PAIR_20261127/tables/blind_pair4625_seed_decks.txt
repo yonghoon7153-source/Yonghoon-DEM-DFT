@@ -1,0 +1,12 @@
+==================================================================
+RECOVER 4.625 PAIR BLIND AUDIT PART 1: DECKS & COMMON SEED CHECK
+==================================================================
+blind_inputs.zip internal SHA256SUMS: ok=4452, bad=0 (baseline=1786, observed=2666)
+mini.msh byte-identical (seed=True, bt=True, l2=True; 68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical (ref==obs=True, 6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+Deck diffs: ref->seed=2 lines (end_time & time_sequence only), seed->bt=1 line, bt->l2=1 line
+  seed->bt: L412: 'num_steps = 20' -> 'num_steps = 21'
+  bt->l2:   L404: 'line_search = bt' -> 'line_search = l2'
+  Seed schedule: time_sequence=22/22 (0..18, 18.5*dt = 4.625 mm, max_err=0.000000E+000 s), seed num_steps=20, bt/l2 num_steps=21, guards=21/21
+Common seed vs reference (0..4.500 mm): mini.csv byte_identical=True (21 rows, 252 forces), all trace CSVs byte_identical=1552/1552 (diff=0)
+4.500 mm (0020_0009) seed vs ref: ids=108/108, states=108/108, active=20/20, active_facets=20/20, max_9node_diff=1.818989E-012 N/m (dec=2.300000E-012), floor_sum=915.36592037777621 N/m

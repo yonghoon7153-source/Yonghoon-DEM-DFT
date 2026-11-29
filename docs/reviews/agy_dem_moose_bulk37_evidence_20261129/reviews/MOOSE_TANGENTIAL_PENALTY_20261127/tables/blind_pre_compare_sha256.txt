@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T05:24:32Z
+5bd6cfcac11d49f83df135bf25fa45f179c2dbabb856e35ebf0df64fc2ff270f  code/verify_moose_tangential_penalty.cs
+8b33c5cc6a42a819a6d470f324bc5541108b0fba8fe7b55e9d358c19ac6e916f  tables/blind_tangential_penalty_deck_prefix.txt
+70fb63cc7f9862d26adea0c49568b0858974a5f4f91dc81746b010df19f8b2e2  tables/blind_tangential_penalty_endpoint.txt
+93a5d5da750db11d4497556dcb0a11e0d47399f5e98a5e5d1122161895b1016a  tables/blind_tangential_penalty_disposition.txt

@@ -1,0 +1,52 @@
+======================================================================
+WALL KINEMATIC 8mm BLIND AUDIT PART 3: FAILURE LOG & DISPOSITION
+======================================================================
+Candidate failed step: Step 20 (4.500 mm)
+Solver termination reason: DIVERGED_FUNCTION_NANORINF iterations 2
+Printed nonlinear norms in Step 20: count=3, last_finite=[2 Nonlinear |R| = 7.293571e+04]
+Aborted on solve fail: True
+-- Exact Error Message Lines --
+  Cannot take square root of a number less than or equal to zero in the calculation of C3_test for the Rashid approximation for the rotation tensor. This zero or negative number may occur when elements become heavily distorted.
+  To recover, the solution will fail and then be re-attempted with a reduced time step.
+  Nonlinear solve did not converge due to DIVERGED_FUNCTION_NANORINF iterations 2
+
+-- Step 20 Per-Iteration Top-8 Assembled Residuals ([DBG][0] Max 8 residuals) --
+  Iter 0 (Nonlinear |R| = 6.127960e+07):
+    node 541 (disk_3_perim ) disp_y R=25043944.1519396 (x=0.30051815920961, y=0.350679263234531)
+    node 251 (disk_1_perim ) disp_y R=25043944.1483092 (x=0.200172719736537, y=0.350679263234531)
+    node 249 (disk_1_perim ) disp_y R=  25003920.95929 (x=0.209958665673443, y=0.349715431686027)
+    node 253 (disk_1_perim ) disp_y R=25003920.9467359 (x=0.19038677379963, y=0.349715431686027)
+    node 543 (disk_3_perim ) disp_y R=25003920.9332689 (x=0.290732213272704, y=0.349715431686027)
+    node 539 (disk_3_perim ) disp_y R= 25003920.927328 (x=0.310304105146516, y=0.349715431686027)
+    node 282 (interior_node) disp_y R=7966.59747991129 (x=0.200172719736537, y=0.26043760719715)
+    node 572 (interior_node) disp_y R=7965.34622138085 (x=0.30051815920961, y=0.26043760719715)
+  Iter 1 (Nonlinear |R| = 5.145838e+07):
+    node 108 (disk_0_perim ) disp_y R=18191541.4978097 (x=0.19038677379963, y=0.249369992212954)
+    node 104 (disk_0_perim ) disp_y R=18182332.9483074 (x=0.209958665673443, y=0.249369992212954)
+    node 281 (disk_1_perim ) disp_y R=-18181461.9557251 (x=0.19038677379963, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_y R=-18172531.2599283 (x=0.209958665673443, y=0.251320886733192)
+    node 575 (disk_3_perim ) disp_y R=-18167343.064485 (x=0.310304105146516, y=0.251320886733192)
+    node 571 (disk_3_perim ) disp_y R=-18149171.9176849 (x=0.290732213272704, y=0.251320886733192)
+    node 394 (disk_2_perim ) disp_y R= 18062576.028036 (x=0.310304105146516, y=0.249369992212954)
+    node 398 (disk_2_perim ) disp_y R=18045278.7897624 (x=0.290732213272704, y=0.249369992212954)
+  Iter 2 (Nonlinear |R| = 7.293571e+04):
+    node 394 (disk_2_perim ) disp_y R=43585.9011214679 (x=0.310304105146516, y=0.249369992212954)
+    node 398 (disk_2_perim ) disp_y R=43382.7788360152 (x=0.290732213272704, y=0.249369992212954)
+    node 400 (disk_2_perim ) disp_y R=-17450.2888398528 (x=0.281322335750131, y=0.24651553707333)
+    node 392 (disk_2_perim ) disp_y R=-17291.7826242983 (x=0.319713982669089, y=0.24651553707333)
+    node 391 (interior_node) disp_y R=-10760.0251561571 (x=0.317616070939349, y=0.238344128404933)
+    node 399 (interior_node) disp_y R=-10593.8068360354 (x=0.28342024747987, y=0.238344128404933)
+    node 573 (disk_3_perim ) disp_y R=-9714.90833454337 (x=0.30051815920961, y=0.250357055184689)
+    node 392 (disk_2_perim ) disp_x R=9007.47102624895 (x=0.319713982669089, y=0.24651553707333)
+
+-- Diagnostic Scope Boundary (Log-Identified vs Unidentifiable) --
+  IDENTIFIED BY LOG: Failure occurred during Step 20 (4.500 mm) after Newton iter 2 (|R| = 7.293571e+04) and linear solve iter 18 (5.252559e-01),
+    inside the Rashid rotation-tensor approximation (C3_test <= 0 square-root check), yielding DIVERGED_FUNCTION_NANORINF iterations 2.
+    Top-8 assembled residual DOFs shifted from lid-contact nodes (iter 0: 541, 251, 249, 253, 543, 539) to vertical disk-disk interfaces (iter 1: disks 0/1 & 2/3) to disk 2/3 region (iter 2: nodes 394, 398, 400, 392, 391, 399, 573).
+  NOT IDENTIFIABLE FROM LOG ALONE: Exact element ID, quadrature point, or disk where C3_test <= 0 occurred; nor can a single physical/contact root cause be established from the error text or assembled residuals alone.
+
+-- Pre-Registered Disposition (Registration Table Row 3: Mid-Run Non-Convergence) --
+  DISPOSITION = TECHNICAL_INCOMPLETE (hypothesis of reducing common-position lid max penetration REFUTED: +14.06% higher on common 19 positions)
+  8.000 mm completion: NO (candidate 4.250 mm = 17/32 original steps; 4.500 mm failed -> MISSING; 4.750..8.000 mm unattempted -> MISSING)
+  Penetration limit 1e-6*D (0.100 um): EXCEEDED (first at 1.750 mm; global max 0.200497 um = 2.0050x limit at 4.250 mm; inside_* max 0.052374 um strictly within limit)
+  49-disk pressure qualification: ON HOLD

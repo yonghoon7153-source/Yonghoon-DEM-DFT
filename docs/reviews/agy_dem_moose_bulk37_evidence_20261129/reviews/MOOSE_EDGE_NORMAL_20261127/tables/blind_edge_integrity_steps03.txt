@@ -1,0 +1,18 @@
+============================================================
+EDGE NORMAL BLIND AUDIT PART 1: INTEGRITY, DECK & STEPS 0..3
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1052, bad=0
+mini.i baseline: 21887 B (1088 lines), sha256=ccb92b1218057b596236f0ff050b57301e105ea1e29c776c6aa368f1eecb813c
+mini.i candidate: 21923 B (1089 lines), sha256=7e6bfa396bea78a9748acbe3d73fcccef0468f544811438a55f7a07c1c4f4a7a
+Deck exact diff: baseline lines [142..141], candidate lines [142..142] (context above: primary = 104 / secondary = 114)
+  + cand[142]:     normal_smoothing_distance = 0.1
+  Enclosing block of added line: [Contact] -> [inside_2]
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.csv (converged steps 0..3): rows=4, byte_identical=True, force_cells=48 (exact_zero_delta=48)
+  max_time_diff=0.000000E+000, max_lid_y_diff=0.000000E+000, signed_force_delta_range=[0.000000E+000, 0.000000E+000], max_abs_force_diff=0.000000E+000 N/m
+Baseline  exit: last_completed=3/32, failed_step=4, code=DIVERGED_MAX_IT, iters=30, last_|R|=1.755818e+02
+Candidate exit: last_completed=3/32, failed_step=4, code=DIVERGED_MAX_IT, iters=30, last_|R|=3.369001e+02
+Candidate 108-contact Step 4 (4..30) audit: status(open=103, const_act=5, alt=0, mix=0); active_surf(const=3, alt=2, mix=0)
+  Candidate alternating active surface: inside_2:557 (even=200/1, odd=202/1)
+  Candidate alternating active surface: lid_1:541 (even=569/0, odd=568/0)

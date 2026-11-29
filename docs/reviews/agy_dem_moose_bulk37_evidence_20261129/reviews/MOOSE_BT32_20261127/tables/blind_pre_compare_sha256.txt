@@ -1,0 +1,5 @@
+# Pre-unblinding SHA-256 hashes (computed strictly from scope/ and blind_inputs.zip before opening originals/ or compare_after/)
+77d7b6a282bf52108fdfb8c4ea9a8d9b52b43adda32a3e1422bb33a85092fc16  code/verify_moose_bt32.cs
+9e532ead9a3638e956f54557f9d562dd49111153b568ebe5966a3b2da80fb340  tables/blind_bt32_identity_prefix.txt
+7177922002b4f206b23ad74a768a762647e5e570c67a55c644fb0036f8c181c2  tables/blind_bt32_schedule_reactions.txt
+3d2ce46874e1c5e1439364ab38833ef672af7fa5652c55446b6387b800f05b96  tables/blind_bt32_failure_bonus_verdict.txt

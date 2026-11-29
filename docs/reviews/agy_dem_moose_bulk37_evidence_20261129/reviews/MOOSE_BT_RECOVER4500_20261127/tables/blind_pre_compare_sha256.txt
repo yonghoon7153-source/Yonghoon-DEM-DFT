@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T09:29:40Z
+ba9f0e0a38feb0ca98fdb0303b460c46d91ed10eb00790e5487b0cf146a3018a  code/verify_moose_bt_recover4500.cs
+debfcb822c8e43b8d4ad3d55b5af1ad9c816abb3b89fa3959dc1516a9896f46e  tables/blind_recover_decks_direct.txt
+efa0013362349fe6452b4a5f7309b12a8514dfdcfaaceb235983b54472a97285  tables/blind_recover_checkpoints_log.txt
+92016d3b583b7e28298cf0b1e6483ef9d62cb353edc0b4ad09524b448aa331ce  tables/blind_recover_reactions_states.txt

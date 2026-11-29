@@ -1,0 +1,40 @@
+# POST-UNBLINDING COMPARISON & PROVENANCE AUDIT
+# Review: MOOSE_LID4X_QUARTER4500_20261129
+# Strictly generated AFTER sealing tables/blind_pre_compare_sha256.txt
+
+## 1. Blind Computation vs compare_after/comparison.json & report.md
+metric                                  | blind_verifier                     | package_reported                   | status
+----------------------------------------+------------------------------------+------------------------------------+-------
+assessment                              | ENDPOINT_CONVERGED                 | ENDPOINT_CONVERGED                 | MATCH
+solver_rc / reader_rc                   | 0 / 0                              | 0 / 0                              | MATCH
+prefix_reactions / nodal / norms        | 484/484 (0.0) / 484/484 / 68/68    | 484 (0.0) / 484 / 68               | MATCH
+original_steps_completed / aux / rows   | 18/32 / 7 / 26                     | 18/32 / 7 / 26                     | MATCH
+Step 22 (4.40625 mm) iters / |R|        | 3 / 2.518883e-03                   | 3 / 2.518883e-03                   | MATCH
+Step 22 lid / floor / inside [N/m]      | 0.000 / 644.117537 / 31497.355838  | 0.000 / 644.117537 / 31497.355838  | MATCH
+Step 22 max_pen [um] (loc)              | 0.086384 (inside_0_1:106)          | 0.086384 (inside_0_1:106)          | MATCH
+Step 23 (4.43750 mm) iters / |R|        | 3 / 1.587550e-04                   | 3 / 1.587550e-04                   | MATCH
+Step 23 lid / floor / inside [N/m]      | 298.912806 / 812.041590 / 13105.198 | 298.912806 / 812.041590 / 13105.198 | MATCH
+Step 23 max_pen [um] (loc)              | 0.051329 (inside_2_3:573)          | 0.051329 (inside_2_3:573)          | MATCH
+Step 24 (4.46875 mm) iters / |R|        | 3 / 9.945089e-05                   | 3 / 9.945089e-05                   | MATCH
+Step 24 lid / floor / inside [N/m]      | 88331.983683 / 713.128720 / 18003.520 | 88331.983683 / 713.128720 / 18003.520 | MATCH
+Step 24 max_pen [um] (loc)              | 0.087404 (lid_1:251)               | 0.087404 (lid_1:251)               | MATCH
+Step 25 (4.50000 mm) iters / |R|        | 3 / 5.768100e-02                   | 3 / 5.768100e-02                   | MATCH
+Step 25 lid / floor / inside [N/m]      | 100104.681722 / 938.261144 / 11356.149 | 100104.681722 / 938.261144 / 11356.149 | MATCH
+Step 25 max_pen [um] (loc)              | 0.062571 (lid_1:249)               | 0.062571 (lid_1:249)               | MATCH
+saved_pair_cells / node_samples         | 572 / 18,304                       | 572 / 18,304                       | MATCH
+max_32node_sum_error [N/m]              | 3.638e-12 (Kahan float64)          | 4.4e-12 (decimal sum)              | MATCH
+negative_normal / exceed_0.100um        | 0 / 0                              | 0 / 0                              | MATCH
+global_peak_penetration                 | 0.087404 um (4.46875 lid_1:251)    | 0.087404 um (4.46875 lid_1:251)    | MATCH
+
+## 2. Provenance & Archive Integrity Audit
+- Outer input ZIP: 1,363,700 B, SHA-256 4e1e3faeb7a636d0f6ec19567bf1b36a41a4eed5b1d00f37def90cc0506016e8
+- Outer SHA256SUMS: 14/14 OK; blind_inputs.zip SHA256SUMS: 1,072/1,072 OK
+- baseline_sanitized.tar.gz: 217,219 B, SHA-256 9ff7511b38ee80dddb4b6a71ca8c6f5c2d709fab705a150e7d54d03ff9db0a13
+  - vs blind_zip/baseline: 492/492 exact byte match (diff=0)
+  - vs baseline_original_member_hashes.txt (orig TAR 2523d565083a20f96f7a49fd0d10bc9a34a5aa6d6aadf0825ed670bb48a696fb): 495/496 match
+  - sole diff: solver.log (a60a635a... -> 063498cf...)
+- candidate_sanitized.tar.gz: 229,991 B, SHA-256 08a50a42f64e676f3f361cb04fa84310128f94c92b97016240f26f1ed7fe58c9
+  - vs blind_zip/candidate: 580/580 exact byte match (diff=0)
+  - vs candidate_original_member_hashes.txt (orig TAR 0bd3fc81964095d1a9acb5ab731debbc6a94954cd111526b27517a6f7eb69be8): 581/582 match
+  - sole diff: solver.log (50110ed2bf4f43ae88021977d4cb6ceed513c06ad1d064227521b7321bbda01e -> a53d2fd3bf3101256f5141563a77174b7cf3d58ff04e7f670cef7ddfe565ffcb)
+- Reconciled verdict: PASS (P1 0, P2 0, P3 2).

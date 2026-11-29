@@ -1,0 +1,42 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_WALL_KINEMATIC8_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_wall_kinematic8.cs         f483cf892ce07b6163ccd127345a88fc7a273ed3643f4ea8e095e04d4ef8f502
+  tables/blind_wk8_decks_steps.txt             e67b8faab1e62e1f0e30bb1d3d95f790971cc399467986758a44d6ff21b4503b
+  tables/blind_wk8_reactions_penetration.txt   17b168fdb885e96afc980f79989828c2802401de01be6db729b74bf726e68d1a
+  tables/blind_wk8_failure_disposition.txt     f960dbf45769441d223729c19b81e2d4ce98585204e06c369fcc9629afff9c82
+
+1. Archive & Provenance Reconciliation:
+   - originals/baseline_sanitized.tar.gz (209,918 B, SHA-256 c00a451775d92f340975b738aac636b5cba6738d96c111d9ec8b6d9891b06e8c)
+     429 files; 426/426 blind baseline files byte-identical (diff=0; withheld: accepted_history.json, result.json, source.tar.gz).
+     vs baseline_original_member_hashes.txt (original TAR 72cd3fe3...): 428/429 match; sole diff solver.log (dbef5fab... -> bb842387...), matching PROVENANCE.
+   - originals/candidate_sanitized.tar.gz (191,700 B, SHA-256 b0dc23fcab0176cef036df831962c7379c33edcdc9d4a63ce795f63b16ecde53)
+     452 files; 448/448 blind candidate files byte-identical (diff=0; withheld: accepted_history.json, baseline_lid.json, result.json, source.tar.gz).
+     vs candidate_original_member_hashes.txt (original TAR b51c429a...): 451/452 match; sole diff solver.log (662ab548... -> fa9af048...), matching PROVENANCE.
+   - candidate/source.tar.gz (12,398 B): SHA-256 885549ca060b09c75157ee40804d7e57e7e0d98ad15f1ab11cee57a07f4b690c (EXACT MATCH).
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                  | Blind C# Output                       | compare_after/comparison.json         | Match
+   ---------------------------------------+---------------------------------------+---------------------------------------+------
+   changed_wall_pairs                     | 16 wall pairs (penalty -> kinematic)  | 16 wall pairs                         | EXACT
+   added output block                     | TopResidualDebugOutput (8, NONLINEAR) | top_debug 3 x 8 entries               | EXACT
+   baseline accepted / orig / failed      | 19 / 16 of 32 / 4.250 DIVERGED_MAX_IT | 19 / 16 / 4.25 DIVERGED_MAX_IT 30     | EXACT
+   candidate accepted / orig / failed     | 20 / 17 of 32 / 4.500 NANORINF 2      | 20 / 17 / 4.5 DIVERGED_FUNCTION_... 2 | EXACT
+   peak_sum_error (base / cand)           | 1.818989E-12 / 1.818989E-12           | 1.8189894035e-12 / 1.8189894035e-12   | EXACT
+   min_nodal_normal (base / cand)         | 0.0 (neg=0) / 0.0 (neg=0)             | 0.0 / 0.0                             | EXACT
+   cand floor 3.750 mm (fn / fy)          | 114.484699 / -114.484699              | 114.48469863 / -114.48469863          | EXACT
+   cand floor 4.000 mm (fn / fy)          | 279.845839 / -279.845839              | 279.84583936 / -279.84583936          | EXACT
+   cand floor 4.250 mm (fn / fy)          | 523.740445 / -523.740445              | 523.74044523 / -523.74044523          | EXACT
+   common 19-pos lid max (base / cand)    | 0.160245 um / 0.182777 um (+14.0611%) | 1.602452e-7 / 1.827774e-7 (+14.0611%) | EXACT
+   cand first exceedance                  | 1.750 mm (lid_1:251 & lid_3:541)      | 1.75 mm (lid_1:251 & lid_3:541)       | EXACT
+   cand total exceedances / positions     | 12 / 6 (1.75..4.25 mm every 0.5 mm)   | 12 / 6                                | EXACT
+   cand global max penetration            | 4.250 mm lid_3:541 0.200497 um        | 4.25 mm lid_3:541 2.004971729e-7 m    | EXACT
+   cand inside max penetration            | 4.000 mm inside_0_1:106 0.052374 um   | 4.0 mm inside_0_1:106 5.237413805e-8m | EXACT
+   cand Step 20 norms (0, 1, 2)           | 6.127960e+07, 5.145838e+07, 7.293571e4| 6.127960e+07, 5.145838e+07, 7.293571e4| EXACT
+   cand Step 20 top_debug (24 entries)    | 541 y -> 108 y -> 394 y (24/24 match) | 24/24 identical                       | EXACT
+   Rashid C3_test error message           | Verbatim match                        | Verbatim match                        | EXACT
+   disposition                            | TECHNICAL_INCOMPLETE (Row 3)          | SCHEDULE_INCOMPLETE (Row 3)           | SEMANTIC EXACT
+
+3. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero numerical or logical discrepancies between blind C# audit and compare_after/.

@@ -1,0 +1,46 @@
+============================================================
+CANDIDATE INPUT & FOLLOW-UP UPDATE BLIND COMPARISON
+============================================================
+-- Candidate input SHA256SUMS --
+  OK   mini.i  expected=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6  actual=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6
+  OK   mini.msh  expected=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f  actual=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f
+  OK   read_mini.py  expected=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053  actual=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053
+Summary: ok=3, bad=0
+-- Byte-level comparisons --
+Compare orig2x2/mini.i (7566 B, sha256=0949c83755848f7e45601e2515b8168ab19050f5ea835c1b222edd0193423496) vs candidate/mini.i (7587 B, sha256=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6) => byte_equal=False
+  line counts: A=424, B=425
+  First differing line index (1-based): A=403, B=403; suffix matches after A line 402, B line 403
+  + B[403]:   line_search = none
+Compare candidate/mini.i (7587 B, sha256=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6) vs linesearch/mini.i (7587 B, sha256=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6) => byte_equal=True
+Compare orig2x2/mini.i (7566 B, sha256=0949c83755848f7e45601e2515b8168ab19050f5ea835c1b222edd0193423496) vs linesearch/mini.i (7587 B, sha256=a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6) => byte_equal=False
+  line counts: A=424, B=425
+  First differing line index (1-based): A=403, B=403; suffix matches after A line 402, B line 403
+  + B[403]:   line_search = none
+Compare orig2x2/mini.msh (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f) vs candidate/mini.msh (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f) => byte_equal=True
+Compare orig2x2/mini.msh (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f) vs linesearch/mini.msh (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f) => byte_equal=True
+Compare orig2x2/read_mini.py (1867 B, sha256=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053) vs candidate/read_mini.py (1867 B, sha256=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053) => byte_equal=True
+Compare orig2x2/read_mini.py (1867 B, sha256=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053) vs linesearch/read_mini.py (1867 B, sha256=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053) => byte_equal=True
+Compare orig2x2/moose_binary_sha256.txt (65 B, sha256=78ee35b9e24b4f1b205bc1c50949e7e5e3d5d39464e60daaa06db1acc23eacce) vs linesearch/moose_binary_sha256.txt (65 B, sha256=78ee35b9e24b4f1b205bc1c50949e7e5e3d5d39464e60daaa06db1acc23eacce) => byte_equal=True
+-- Common converged steps comparison (steps 0..3; completed steps 1..3) --
+common_rows=4 (steps 0..3)
+  step 0: time_diff=0.000E+000, lid_y_diff=0.000E+000
+  step 1: time_diff=0.000E+000, lid_y_diff=0.000E+000
+    lid_0      orig=2336.8460181818541  ls=2336.8460181818541  abs_diff=0 (0.000000E+000)
+    lid_1      orig=2336.8460181734908  ls=2336.8460181734908  abs_diff=0 (0.000000E+000)
+  step 2: time_diff=0.000E+000, lid_y_diff=0.000E+000
+    lid_0      orig=3529.612858956516  ls=3529.6128589565692  abs_diff=5.3205440053716302E-11 (5.320544E-011)
+    lid_1      orig=3529.6128589516502  ls=3529.612858951185  abs_diff=4.6520653995685279E-10 (4.652065E-010)
+  step 3: time_diff=0.000E+000, lid_y_diff=0.000E+000
+    lid_0      orig=4730.648634742749  ls=4730.6486347469399  abs_diff=4.1909515857696533E-09 (4.190952E-009)
+    lid_1      orig=4730.6486347087648  ls=4730.6486347269511  abs_diff=1.8186256056651473E-08 (1.818626E-008)
+MAX_COMMON_FORCE_ABS_DIFF = 1.8186256056651473E-08 (1.818626E-008) N/m at step=3, col=lid_1 (orig=4730.6486347087648, ls=4730.6486347269511)
+MAX_COMMON_TIME_DIFF = 0.000000E+000, MAX_COMMON_LIDY_DIFF = 0.000000E+000
+-- Line-search failed step residual oscillation exact-log-precision audit --
+Failed step=4, code=DIVERGED_MAX_IT, iterations=30, last_printed_|R|=1.755818e+02
+  iter 2: 1.777072e+02; iter 3: 1.649357e+02
+  even iters 4..30 (14 pts) distinct printed values: [1.755818e+02]
+  odd  iters 5..29 (13 pts) distinct printed values: [1.649361e+02]
+-- Failed-step raw contact-state availability audit --
+  orig2x2 failed step 6: CSV stops at step 5; solver.log prints only global Nonlinear/Linear |R| norms, no Postprocessor Values table, no Exodus/checkpoint/nodal contact dump.
+  linesearch failed step 4: CSV stops at step 3; solver.log prints only global Nonlinear/Linear |R| norms, no Postprocessor Values table, no Exodus/checkpoint/nodal contact dump.
+  Conclusion: NO raw data exists on the failed step in either archive to identify which contact pair(s) were active or caused convergence failure.

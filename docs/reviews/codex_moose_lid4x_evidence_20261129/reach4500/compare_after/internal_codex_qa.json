@@ -1,0 +1,22 @@
+{
+  "separate_internal_saved_data_check": "PASS; not AGY review",
+  "tar_members": 871,
+  "saved_rows": 39,
+  "nodal_csv": 858,
+  "samples": 27456,
+  "max_nodal_sum_difference_Npm": 9.094947017729282e-13,
+  "negative_normals": 0,
+  "penetration_exceedances": 0,
+  "peak": {
+    "step": 36,
+    "mm": 3.875,
+    "pair": "inside_0_1",
+    "node": "106",
+    "um": "0.059266057466324703000000"
+  },
+  "prefix_csv_and_638_nodes": "byte-identical",
+  "attempts": 40,
+  "converged_positive_steps": 38,
+  "failure_count": 1,
+  "failure": "Nonlinear solve did not converge due to DIVERGED_LINE_SEARCH iterations 56"
+}

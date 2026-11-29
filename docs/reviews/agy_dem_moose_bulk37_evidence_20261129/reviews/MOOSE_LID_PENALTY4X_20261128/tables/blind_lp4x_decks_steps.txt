@@ -1,0 +1,14 @@
+======================================================================
+LID PENALTY 4X BLIND AUDIT PART 1: DECKS, METADATA & STEPS
+======================================================================
+blind_inputs.zip SHA256SUMS: ok=852, bad=0, data_files=852
+Shared assets: mesh_identical=True (68961 B, sha256=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b), solver_identical=True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937), geometry_identical=True, input_check=(Syntax OK, Syntax OK)
+Deck diff (baseline 1515 L -> candidate 1523 L): penalty_1e11_to_4e11=4/4 lid pairs (lines [199, 207, 215, 223]), other_inline_diffs=0, added_tail_lines=8
+Added tail block: [Outputs] | [wall_trial_residuals] | type = TopResidualDebugOutput | num_residuals = 8 | execute_on = NONLINEAR | [] | []
+Candidate 22-pair verification: lid_penalty_4e11=4/4, other_walls_penalty_1e11=12/12, inside_penalty_1e11_coulomb_mu0p5=6/6
+Baseline run.txt:  RELEASE=c031627b48cddcddb232040b747021e7bbb687f5, SOURCE=52349858ab04946469456999e0fdcb282eea50ab12bbde68116bf7f7e7e9d6dc, WALL=1800s, ELAPSED=30.0s, SOLVER_RC=1, READER_RC=0, RETRIES=0
+Candidate run.txt: RELEASE=a72887d31c6033a70b008507ff82b1b32f260f03, SOURCE=062bd39d580358c2e134bbef7fd488d0b4a940be02c8417024bf12e8f1ce546a, PRIOR=72cd3fe3d0e9badab6cf6bb22b3b6854709539cab0a7db9cb75a55ddbe501458, WALL=1800s, ELAPSED=26.0s, SOLVER_RC=1, READER_RC=0, RETRIES=0
+
+Step Classification Comparison (35 scheduled times: 1 init + 32 orig + 2 aux [0.875, 1.375 mm]):
+  baseline : saved=19 (init=1, aux=2, orig=16/32), last_conv=4.000 mm (step 18), failed=step 19 (4.250 mm, DIVERGED_MAX_IT/30, extra_node_csvs=0), unattempted=4.500..8.000 mm (15 orig)
+  candidate: saved=19 (init=1, aux=2, orig=16/32), last_conv=4.000 mm (step 18), failed=step 19 (4.250 mm, DIVERGED_LINE_SEARCH/21, extra_node_csvs=0), unattempted=4.500..8.000 mm (15 orig)

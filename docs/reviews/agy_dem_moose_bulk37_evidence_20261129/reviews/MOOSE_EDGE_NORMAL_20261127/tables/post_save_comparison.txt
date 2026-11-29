@@ -1,0 +1,49 @@
+================================================================================
+POST-SAVE CELL-BY-CELL COMPARISON: compare_after/ & originals/ vs AGY BLIND
+Case: MOOSE_EDGE_NORMAL_20261127 (release 3ca840f55c36ff724fd97ed2ca9c378d2917219a)
+================================================================================
+
+PRE-UNBLINDING FIXED SHA-256 (saved BEFORE opening compare_after/ or originals/):
+  50a5286af2df9de266c1233342173df49f71a57e12f8811f252e1396f5ab931c  code/verify_moose_edge_normal.cs
+  80513e4463fbb1951339ce46e2ba21935ba1a54ce44eec9f82138e5e211d4dfb  tables/blind_edge_integrity_steps03.txt
+  93671373da86b5e1bb2bd7c60b86ed63ac2cdfdee64aecbed4c73a375e5e8e2e  tables/blind_edge_node557_table.txt
+  d514bce4363a3f441277a14f166771e73ac7be64a8c58c82e227ada9f2d84408  tables/blind_edge_separation_compare.txt
+
+[INTEGRITY & ORIGINALS COPY AUDIT]
+- Outer SHA256SUMS: 9/9 OK (0 bad)
+- blind_inputs.zip internal SHA256SUMS: 1,052/1,052 OK (526 baseline + 526 candidate)
+- blind_inputs.zip vs originals/*.tar.gz: 526/526 baseline + 526/526 candidate BYTE-IDENTICAL
+- originals/baseline.tar.gz:  111,085 B, sha256=8df46b577059f74b2c58d97bf842b6df5758b84a473a3652311c0671906ecdcd
+- originals/candidate.tar.gz:  78,406 B, sha256=5f04cfa1c5029ad7ab69b2ebb0b3d245cd220fd0a7b5f186122d99fb93705d37
+
+[CELL-BY-CELL COMPARISON]
+Item                                    | Author (comparison.json)      | AGY Blind Value               | Abs Diff        | Notes
+----------------------------------------|-------------------------------|-------------------------------|-----------------|-------------------------
+deck diff (mini.i)                      | +1 line inside_2 smoothing=0.1| +1 line (+36 B) line 142      | exact           | cand sha256=7e6bfa39...4f4a7a
+mini.msh / solver.sha256                | identical                     | identical (6f52be1d...937)    | exact           | 68,705 B byte-eq
+mini.csv (steps 0..3, 48 force cells)   | 4 rows, 48 cells identical    | byte-identical, 48/48 diff=0  | 0.0             | converged reactions only
+matched_states (node 557, 0..30)        | 31                            | 31/31 (27/27 on 4..30)        | 0               | facet match 31/31 too
+unit normal err max (base / cand)       | (valid unit vectors)          | 2.22e-16 / 1.11e-16           | PASS            | tol 1e-9
+BASE xy within_even / within_odd (m)    | 6.485741037499436e-14 / 5.3587441927898147e-14 | identical    | 0.0 (bit-eq)    |
+BASE xy cross_min / cross_max (m)       | 5.873247178660589e-06 / 5.873247195115714e-06  | ...5881 / ...715 | 8.47e-22 (1ULP) | P3-1 hypot vs sqrt
+BASE normal within_e / within_o (rad)   | 7.944173097129692e-12 / 6.47382147889175e-12   | identical    | 0.0 (bit-eq)    |
+BASE normal cross_min / max (rad)       | 0.19420843491294004 / 0.19420843492735804      | identical    | 0.0 (bit-eq)    | 11.12732366635-11.12732366718 deg
+BASE nf mean even / odd / diff (N/m)    | 102.98582680445188 / 110.55500488271319 / 7.5691780782613165 | ...183 / ...18 / ...3449 | <=4.26e-14 | P3-1 sum order
+BASE |R| cross / final                  | 10.645699999999977 / 175.5818 | identical                     | 0.0 (bit-eq)    |
+CAND xy within_even_max (m)             | 1.276193054443661e-10         | 1.276193054443661e-10         | 0.0 (bit-eq)    |
+CAND xy within_odd_max (m)              | 3.1270320156945697e-12        | 3.1270320156945697e-12        | 0.0 (bit-eq)    |
+CAND xy cross_min (m)                   | 7.315254631622645e-06         | 7.315254631622645e-06         | 0.0 (bit-eq)    | 7.31525463 um
+CAND xy cross_max (m)                   | 7.31537519466155e-06          | 7.3153751946615504e-06        | 0.0 (bit-eq)    | 7.31537519 um
+CAND normal within_even_max (rad)       | 2.6660429141255055e-08        | 2.6660429141255055e-08        | 0.0 (bit-eq)    |
+CAND normal within_odd_max (rad)        | 6.539010476754731e-10         | 6.5390104767547308e-10        | 0.0 (bit-eq)    |
+CAND normal cross_min (rad / deg)       | 0.0030145591002283165 / 0.17272151353583745    | identical    | 0.0 (bit-eq)    |
+CAND normal cross_max (rad / deg)       | 0.0030145864145585057 / 0.1727230785316775     | identical    | 0.0 (bit-eq)    |
+CAND cross_angle_reduction_pct          | 98.44777128162343             | 98.44777128162343             | 0.0 (bit-eq)    | -98.45%
+CAND nf mean even (N/m)                 | 110.7186264480987             | 110.7186264480987             | 0.0 (bit-eq)    |
+CAND nf mean odd (N/m)                  | 110.78056217888366            | 110.78056217888366            | 0.0 (bit-eq)    |
+CAND nf mean_force_difference (N/m)     | 0.061935730784952625          | 0.061935730784952625          | 0.0 (bit-eq)    | -99.1817%
+CAND |R| even range / odd range         | [336.9001,336.9093] / [336.454,336.4542]       | identical    | 0.0 (bit-eq)    |
+CAND |R| cross_min / cross_max          | 0.44589999999999463 / 0.4552999999999656       | identical    | 0.0 (bit-eq)    | 0.4459-0.4553
+CAND |R| final (iter 30)                | 336.9001                      | 336.9001                      | 0.0 (bit-eq)    | 1.9188x baseline
+BONUS 108-contact audit (cand 4..30)    | (node 557 scope only)         | lid_1:541 also 569/0 <-> 568/0| P2-1 note       | coplanar flat lid (0 deg jump, delta 0.0355 N/m)
+physical status / 49-disk               | TECHNICAL_INCOMPLETE / hold   | TECHNICAL_INCOMPLETE / hold   | exact           | next: friction tangent & residual assembly

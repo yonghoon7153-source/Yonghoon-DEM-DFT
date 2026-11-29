@@ -1,0 +1,15 @@
+================================================================
+TANGENTIAL PENALTY BLIND AUDIT PART 3: DISPOSITION & SCOPE
+================================================================
+PRE_REGISTERED_OUTCOME = CANDIDATE_ENDPOINT_CONVERGED (Registration table row 1: prefix matches + 1.500 mm converged)
+  Pre-registered action: record candidate's 12 finite reactions at 1.500 mm and cross-check against last converged iteration per-contact 9-node sums; keep original kinematic 1.500 mm reactions as MISSING.
+Candidate vs original model scope:
+  1) Tangential penalty candidate (inside_1 & inside_3 formulation=tangential_penalty, Coulomb mu=0.5, penalty=1e8):
+     - Reproduces 0..1.375 mm (8 rows, 96 forces, 480 prefix trace files, 28 printed norms) with exact match.
+     - Converges at 1.500 mm in 6 Newton updates (|R|=4.588508e-04), measuring lid=18721.890345 N/m, inside=858.588943 N/m, left=637.955226 N/m, right=637.976541 N/m, floor=0 N/m.
+     - Both inside_1:106 and inside_3:573 converge in sticking state (ms=1) under mu=0.5.
+     - Development candidate result (reaches 1.500 mm only; full 8.000 mm / 32-step run requires separate registration & execution).
+  2) Original kinematic mu=0.5 model (split1500):
+     - 1.500 mm endpoint reactions remain MISSING / UNMEASURED (DIVERGED_LINE_SEARCH at iter 22).
+     - Original 32-step status: 5/32 original steps completed (1.250 mm), plus separate auxiliary midpoint 1.375 mm converged.
+     - 49-disk production status: ON HOLD.

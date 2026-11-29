@@ -1,0 +1,11 @@
+==================================================================
+BT RECOVER 4.500mm BLIND AUDIT PART 2: CHECKPOINTS & REPLAY STEP20
+==================================================================
+Checkpoint 19 (4.250 mm, 6 files): direct/state_cp manifest_ok=6/6, replay/input_cp manifest_ok=6/6, direct==replay_input byte_eq=6/6, replay/input_cp total_files=6, contains_0020=False
+Checkpoint 20 (4.500 mm, 6 files): direct/state_cp manifest_ok=6/6 (replay/state_cp byte_same_as_direct=3/6 [4 mesh files identical, 2 restart files differ at float level])
+Replay command.json: explicit_recover_0019=True, cpu0_300s=True
+Replay solver.log recovery messages: Using input_cp/0019 for recovery. | --recover input_cp/0019
+Direct solver.log: steps=1..20 (converged=20/20, step20 iters=0..9, last_|R|=1.213827e-06, guards=0, cuts=0)
+Replay solver.log: solved_steps=[20] (count=1), step20 time=0.00225389, dt=0.000125216, converged=True, iters=0..9 (9 updates), last_|R|=1.216602e-06 (rel_recon=9.59E-008), guards=0, cuts=0
+Replay trace directory: total_files=171, non_step20_files(excl. contact.csv)=0
+Replay mini.csv structure (rows=21): inherited cumulative prefix rows 0..19 (0..4.250 mm) raw-line exact=20/20; re-solved row 20 (4.500 mm) raw_line_identical=False

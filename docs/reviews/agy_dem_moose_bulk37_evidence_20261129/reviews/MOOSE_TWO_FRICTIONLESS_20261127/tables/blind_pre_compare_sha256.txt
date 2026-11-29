@@ -1,0 +1,5 @@
+# Pre-unblinding SHA-256 hashes (computed strictly from scope/ and blind_inputs.zip before opening originals/ or compare_after/)
+e58247c4e53fa674a338b92f3549839387375acd18653816dd65050a13d39db4  code/verify_moose_two_frictionless.cs
+8dd5ecca8febb8f7771b906668972a394874f8b655704166c360b016b84d0ecd  tables/blind_two_frictionless_deck_prefix.txt
+c9be3741ef9db5bcde90594ea2345e7a46d4c42225d2f0de78221e96018d0ceb  tables/blind_two_frictionless_endpoint.txt
+2ef1868a9d99a3031ee85f434a6faed037a5e2f7639b6dd239a00978cbbe139f  tables/blind_two_frictionless_disposition.txt

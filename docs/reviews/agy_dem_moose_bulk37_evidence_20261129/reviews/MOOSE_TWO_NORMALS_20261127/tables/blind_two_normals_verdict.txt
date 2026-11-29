@@ -1,0 +1,36 @@
+============================================================
+TWO NORMALS BLIND AUDIT PART 2: 1.375 mm, 1.500 mm & VERDICT
+============================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=d7cecc948f3b3641ba85981590032dc09eec6489 | SOURCE_SHA256=d0924ad416395c9d864c904e0794f06acc924a441e8e7d5f6f4f696d92f2fd0c | PRIOR_SHA256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d | CPU=0 | LINE_SEARCH=bt | TARGET_MM=1.500 | INTERVALS=8 | STORED_TIMES=9 | PREFIX_FORCE_VALUES=96 | CONTACTS=inside_1,inside_3 | NORMAL_SMOOTHING_DISTANCE=0.1 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T04:45:54Z | 2026-11-27T04:45:59Z | SOLVER_RC=1 | READER_RC=0
+Steps 1..7 solver.log printed |R| match vs baseline: exact_str=28/28
+Observed solver.log: attempted_steps=8, converged_steps=7, failed_steps=1, saved_csv_rows=8, step_cuts=0, terminator_msgs=0, abort_msgs=0
+-- Last converged position: calc_step=7 (5.5*dt, 1.375 mm), time=0.00068868841921025897 s, lid_y=-0.001375000000000001 m (diff_vs_-v*t=8.674E-019 m), iters=2, last_|R|=2.637261e-02 --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | nodes
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_1   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_2   |     428.69332123869481 |     428.69332123869475 |   5.684342E-014 |                  1 | 9
+inside_3   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_1     |     447.74576179458398 |     447.74576179458398 |   0.000000E+000 |                  1 | 9
+lid_0      |     10899.480963281179 |     10899.480963281178 |   1.818989E-012 |                  3 | 9
+lid_1      |     10899.670971688211 |     10899.670971688212 |   1.818989E-012 |                  3 | 9
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+right_1    |     447.75266005001362 |     447.75266005001362 |   0.000000E+000 |                  1 | 9
+  Finite reactions: 12/12; 9-node bad_files=0; max |mini.csv - 9node_sum| = 1.818989E-012 N/m (exact decimal sum max diff = 3.900000E-012 N/m)
+  Group sums (N/m): lid=21799.151934969392, inside=428.69332123869481, left=447.74576179458398, right=447.75266005001362, floor=0, all12=23123.343678052683
+-- Endpoint Step 8 (6.0*dt = 0.0007512964573202825 s, 1.500 mm) failure classification --
+  timeout               = False (wall 5 s vs limit 300 s)
+  retries / step_cuts   = 0 / 0
+  prefix_guard_triggers = 0
+  nonlinear_failure     = DIVERGED_LINE_SEARCH at iterations=6 (actual iter indices 0..6, 7 printed |R| lines), Solve Did NOT Converge!=True
+  Step 8 all printed |R| (0..6): 0:5.962072e+04, 1:1.507652e+03, 2:2.254798e+02, 3:1.570101e+02, 4:1.029000e+02, 5:6.185593e+01, 6:3.092933e+01
+  final_printed_|R|     = 3.092933e+01 (at iter 6)
+  converged_row_saved   = False (1.500 mm reactions = ABSENT / MISSING)
+  exit_codes            = SOLVER_RC=1, READER_RC=0
+------------------------------------------------------------
+PRE_REGISTERED_DISPOSITION = ENDPOINT_NOT_CONVERGED (candidate inside_1/inside_3 normal_smoothing_distance=0.1 REJECTED / CLOSED)
+Last converged position    = 1.375 mm (calc_step=7, 5.5*dt, 8 CSV rows; floor=0 N/m converged measured)
+32-step original status    = INCOMPLETE (5/32 original steps completed = 1.250 mm; original step 6 = 1.500 mm unresolved)
+49-disk status             = ON HOLD (separate approval pending)

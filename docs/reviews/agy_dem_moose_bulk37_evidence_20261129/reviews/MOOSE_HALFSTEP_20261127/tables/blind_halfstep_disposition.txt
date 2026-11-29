@@ -1,0 +1,17 @@
+============================================================
+HALFSTEP BLIND AUDIT PART 3: DISPOSITION & SCOPE
+============================================================
+Pre-registered checks:
+  prefix_0_3_pass       = True
+  core_deck_identical   = True
+  log_vs_csv_consistent = True (converged_steps=4, mini.csv_rows=5)
+  no_timeout / retries0 = True / True (SOLVER_RC=1: True, READER_RC=0: True)
+  step4_0.875mm_ok      = True
+  step5_1.000mm_nl_fail = True
+------------------------------------------------------------
+REGISTERED_DISPOSITION  = MIDPOINT_ONLY
+Last converged position = time 0.00043825626677016481 s, lid_y = -0.00087500000000000056 m (0.875 mm downward), lid_sum = 11268.606490512731 N/m, floor_sum = 0 N/m
+Solver termination      = Step 5 (time=0.000500864, target lid_y=-1.000 mm): DIVERGED_MAX_IT at 30 iterations (Solve Did NOT Converge!, SOLVER_RC=1)
+Final printed |R|       = Step 5 iter 30: 2.729777e+02 (Step 4 last converged iter 2: 1.969930e-02)
+32-step & 49-disk status= 2x2 32-step physical calculation remains INCOMPLETE (original Step 4 endpoint 1.000 mm unresolved; no further step halving included); 49-disk production remains ON HOLD.
+Explanatory scope       = Halving Step 3->4 extended converged lid travel by +0.125 mm (0.750 -> 0.875 mm) where only lid_0/lid_1 are active (inside/floor/wall=0), but did NOT resolve convergence across the 1.000 mm endpoint where inter-disk/side contacts engage; friction causality and time-step force convergence are outside the scope of this single test.

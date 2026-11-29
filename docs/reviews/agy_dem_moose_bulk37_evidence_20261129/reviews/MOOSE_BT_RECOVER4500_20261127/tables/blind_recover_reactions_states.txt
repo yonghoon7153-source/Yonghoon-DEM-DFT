@@ -1,0 +1,32 @@
+==================================================================
+BT RECOVER 4.500mm BLIND AUDIT PART 3: 4.500mm REACTIONS & STATES
+==================================================================
+Endpoint row 20 (4.500 mm): time_diff=0.000000E+000 s (tol 1e-14 s), lid_y_diff=0.000000E+000 m (diff_vs_-v*t=3.469E-018 m, tol 1e-12 m)
+Floor sum at 4.500 mm: direct=915.36592037777621 N/m, replay=915.36592037798346 N/m, diff=2.072511E-010 N/m
+  pair       | direct (N/m)           | replay (N/m)           | signed_diff (rep-dir)  | abs_diff (N/m)  | pass(<=1e-7)
+  floor_0    |     454.39455490117439 |     454.39455490178187 |   +6.0748561736546E-10 |   6.074856E-010 | True
+  floor_1    |     460.97136547660182 |     460.97136547620158 |   -4.0023451219895E-10 |   4.002345E-010 | True
+  inside_0   |     641.11504159099684 |     641.11504159103072 |   +3.3878677641042E-11 |   3.387868E-011 | True
+  inside_1   |     9463.6659536351508 |     9463.6659536346124 |   -5.3842086344957E-10 |   5.384209E-010 | True
+  inside_2   |     2074.0853583613161 |      2074.085358361649 |   +3.3287506084889E-10 |   3.328751E-010 | True
+  inside_3   |     9309.1829168781151 |     9309.1829168723689 |   -5.7461875258014E-09 |   5.746188E-009 | True
+  left_0     |     644.21561344862391 |     644.21561344789848 |   -7.2543571150163E-10 |   7.254357E-010 | True
+  left_1     |     1997.9756567497791 |     1997.9756567493771 |   -4.0199665818363E-10 |   4.019967E-010 | True
+  lid_0      |      12016.76094980511 |     12016.760949803371 |   -1.7389538697898E-09 |   1.738954E-009 | True
+  lid_1      |      12000.48507362099 |      12000.48507362234 |   +1.3496901374310E-09 |   1.349690E-009 | True
+  right_0    |     651.66663983184822 |     651.66663983177523 |   -7.2986949817278E-11 |   7.298695E-011 | True
+  right_1    |      1996.586212317638 |      1996.586212317754 |   +1.1596057447605E-10 |   1.159606E-010 | True
+Endpoint 12-reaction direct vs replay: max_abs_diff=5.746188E-009 N/m (at inside_3), tol=1.000000E-007 N/m, exceed_count=0/12
+-- 12 pairs x 9 nodes = 108 slots contact ID, state & active facet audit --
+  Ref vs Direct Step 19 (4.250 mm, iter 3): ids=108/108, states=108/108, active_A=16, active_B=16, active_elem_side_match=16/16 (open_node_proj_diffs_excluded=0)
+  Ref vs Direct Step 20 (4.500 mm, iter 9): ids=108/108, states=108/108, active_A=20, active_B=20, active_elem_side_match=20/20 (open_node_proj_diffs_excluded=0)
+  Direct vs Replay Step 20 (4.500 mm, iter 9): ids=108/108, states=108/108, active_A=20, active_B=20, active_elem_side_match=20/20 (open_node_proj_diffs_excluded=0)
+-- 9-node normal force sum vs saved mini.csv cross-check --
+  Direct Step 19 (0019_0003): bad_files=0, max_diff=3.637979E-012 N/m (dec=5.000000E-012)
+  Direct Step 20 (0020_0009): bad_files=0, max_diff=1.818989E-012 N/m (dec=2.300000E-012)
+  Replay Step 20 (0020_0009): bad_files=0, max_diff=3.637979E-012 N/m (dec=4.800000E-012)
+-- Run Timing, Disposition & Scope Separation --
+  Wall time (combined direct+replay): 18.0 s (limit 300 s/invocation), CPU=0, RETRIES=0, COMMAND_RC=0
+  PRE_REGISTERED_OUTCOME = BT_RECOVERY_4P500_REPRODUCED
+  Evidence scope: proves exact checkpoint save/recovery reproducibility at 4.500 mm (max force diff 5.746E-009 N/m <= 1e-7 N/m, 108/108 states, 20/20 active facets) and secures verified 4.500 mm checkpoint.
+  Beyond 4.500 mm & 49-disk scope: convergence remains 4.500 mm (18/32 original steps); 4.625/4.750 mm & alternative line searches are out-of-scope for this run (separate GO required); 49-disk production remains ON HOLD.

@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T05:52:08Z
+2eea872f5583208cd57aa51ad5cd95c798d3bd8cbf2ef820c6a0e54f24445c1d  code/verify_moose_residual4750.cs
+27318a2327aabf1618b941064e62451acdfafdbe515c0af08ce361c74ab088b8  tables/blind_res4750_integrity_norms.txt
+508bafd823e47cf3b7bd01cc05fe1b70e731ea85c8b6d4ae899b7820ad572849  tables/blind_res4750_nodes_vectors.txt
+30cfffafd61d3d200be6a3726918dc8f3331a0edd66295ba45f24710234bb53c  tables/blind_res4750_contacts_mesh_scope.txt

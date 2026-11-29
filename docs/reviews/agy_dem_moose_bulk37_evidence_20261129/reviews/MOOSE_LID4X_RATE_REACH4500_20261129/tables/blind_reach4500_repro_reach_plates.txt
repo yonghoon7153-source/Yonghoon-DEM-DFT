@@ -1,0 +1,87 @@
+=== BLIND TABLE 2: PREFIX REPRODUCTION, 60-STEP REACHABILITY & PLATE TABLE (ITEMS 2 & 3) ===
+
+[2.1 Prefix Reproduction vs prefix_local (steps 0..28, 0.000 .. 2.875 mm)]
+Saved rows compared       : 29 (steps 0..28)
+mini.csv 29x22 reactions  : exact_match=638/638, max|d_force|=0.000E+000 N/m, max|d_time|=0.000E+000 s, max|d_lid_y|=0.000E+000 m
+Nodal CSV files (0000..28): byte_identical=638/638
+Printed Nonlinear |R| 1..28: prefix_count=83, cand_count=83, exact_string_match=83/83, max|d_R|=0.000E+000
+
+[2.2 Reachability & Failure Classification (60 Planned Timestamps / 59 Loading Steps)]
+candidate_reach : planned_pos=59 (0..4.500mm), attempted=39 (converged=38 [steps 1..38, 0.125..4.0625mm], failed=1 [step 39, 4.124999mm, DIVERGED_LINE_SEARCH 56 NL iters, |R|=2.562204E+000]), unattempted_post_fail=20 (steps 40..59, 4.1875..4.500mm)
+                  saved_rows=39 (t=0 [1] + orig_0.25mm [16/18; 16/32 of 8mm] + auxiliary/inserted [22]); 4.500mm_reached=NO
+                  prefix_local beyond 2.875 mm = OUT_OF_REGISTERED_LOCAL_SCOPE (distinct from candidate_reach's failure at 4.125 mm & post-failure unattempted 4.1875..4.500 mm).
+                  candidate_reach failure top residuals (step 39, 4.125 mm):
+                    [DBG][0] 1.60667357037855 'disp_y' in subdomain(s) {''} at node 575: (x,y,z)=(0.310304105146516, 0.251320886733192,        0)
+                    [DBG][0] -1.60630955268783 'disp_y' in subdomain(s) {''} at node 394: (x,y,z)=(0.310304105146516, 0.249369992212954,        0)
+                    [DBG][0] -0.838124547022481 'disp_x' in subdomain(s) {''} at node 394: (x,y,z)=(0.310304105146516, 0.249369992212954,        0)
+                    [DBG][0] 0.83713844308828 'disp_x' in subdomain(s) {''} at node 575: (x,y,z)=(0.310304105146516, 0.251320886733192,        0)
+                    [DBG][0] 0.00129983375372444 'disp_x' in subdomain(s) {''} at node 396: (x,y,z)=(0.30051815920961, 0.250333823761457,        0)
+                    [DBG][0] 0.000652934454137721 'disp_y' in subdomain(s) {''} at node 541: (x,y,z)=(0.30051815920961, 0.350679263234531,        0)
+                    [DBG][0] -0.000396617605538552 'disp_y' in subdomain(s) {''} at node 573: (x,y,z)=(0.30051815920961, 0.250357055184689,        0)
+                    [DBG][0] 0.000338808855393502 'disp_x' in subdomain(s) {''} at node 572: (x,y,z)=(0.30051815920961, 0.26043760719715,        0)
+
+[2.3 Complete 60-Timestamp Plan & Saved Plate Table (candidate_reach, width_m = 0.20069087894614654 m)]
+step | disp_mm | grid_type | cnd_status | pfx_status | c_lid_fn | c_lid_fy | c_lid_MPa | c_flr_fn | c_flr_fy | c_flr_MPa | c_imb | max_pos_pen_um | full8_disp_match
+ 0 | 0.000000 | T0        | INITIAL             | CONVERGED    |      0.000 |      0.000 | 0.000000 |     0.000 |      0.000 | 0.000000 | UNDEF(denom=0) |   0.000000 | YES(f_step=0,f_lidP=0.000000,f_flrP=0.000000)
+ 1 | 0.125000 | AUX       | CONV_PREFIX         | CONVERGED    |   3473.352 |   3473.352 | 0.017307 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.004342 | NO
+ 2 | 0.250000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |   1584.460 |   1584.460 | 0.007895 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.001981 | YES(f_step=1,f_lidP=0.036387,f_flrP=0.000000)
+ 3 | 0.375000 | AUX       | CONV_PREFIX         | CONVERGED    |   7564.088 |   7564.088 | 0.037690 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.009455 | NO
+ 4 | 0.500000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |   2356.043 |   2356.043 | 0.011740 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.002945 | YES(f_step=2,f_lidP=0.015005,f_flrP=0.000000)
+ 5 | 0.625000 | AUX       | CONV_PREFIX         | CONVERGED    |  10871.347 |  10871.347 | 0.054170 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.013589 | NO
+ 6 | 0.750000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |   3026.003 |   3026.003 | 0.015078 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.003783 | YES(f_step=3,f_lidP=0.077526,f_flrP=0.000000)
+ 7 | 0.812500 | AUX       | CONV_PREFIX         | CONVERGED    |  14379.059 |  14379.059 | 0.071648 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.017974 | NO
+ 8 | 0.875000 | AUX       | CONV_PREFIX         | CONVERGED    |    651.789 |    651.789 | 0.003248 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.003518 | YES(f_step=4,f_lidP=0.006181,f_flrP=0.000000)
+ 9 | 0.937500 | AUX       | CONV_PREFIX         | CONVERGED    |  18686.742 |  18686.742 | 0.093112 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.023359 | NO
+10 | 1.000000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |      0.000 |      0.000 | 0.000000 |     0.000 |      0.000 | 0.000000 | UNDEF(denom=0) |   0.004837 | YES(f_step=5,f_lidP=0.113615,f_flrP=0.000000)
+11 | 1.125000 | AUX       | CONV_PREFIX         | CONVERGED    |  18539.713 |  18539.713 | 0.092379 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.023179 | NO
+12 | 1.250000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |   2687.916 |   2687.916 | 0.013393 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.008878 | YES(f_step=6,f_lidP=0.026126,f_flrP=0.000000)
+13 | 1.312500 | AUX       | CONV_PREFIX         | CONVERGED    |  16787.883 |  16787.883 | 0.083650 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.020991 | NO
+14 | 1.375000 | AUX       | CONV_PREFIX         | CONVERGED    |   6249.144 |   6249.144 | 0.031138 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.007812 | YES(f_step=7,f_lidP=0.187901,f_flrP=0.000000)
+15 | 1.437500 | AUX       | CONV_PREFIX         | CONVERGED    |  14372.135 |  14372.135 | 0.071613 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.017973 | NO
+16 | 1.500000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  10432.266 |  10432.266 | 0.051982 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.013046 | YES(f_step=8,f_lidP=0.059965,f_flrP=0.000000)
+17 | 1.625000 | AUX       | CONV_PREFIX         | CONVERGED    |  14735.484 |  14735.484 | 0.073424 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.015422 | NO
+18 | 1.750000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  14106.169 |  14106.169 | 0.070288 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.016508 | YES(f_step=9,f_lidP=0.118940,f_flrP=0.000000)
+19 | 1.875000 | AUX       | CONV_PREFIX         | CONVERGED    |  13873.364 |  13873.364 | 0.069128 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.015486 | NO
+20 | 2.000000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  14941.818 |  14941.818 | 0.074452 |     0.000 |      0.000 | 0.000000 | 1.000000       |   0.019804 | YES(f_step=10,f_lidP=0.143719,f_flrP=0.000000)
+21 | 2.125000 | AUX       | CONV_PREFIX         | CONVERGED    |  10580.068 |  10580.068 | 0.052718 |   115.114 |   -115.114 | 0.000574 | 0.978474       |   0.023384 | NO
+22 | 2.250000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  16634.716 |  16634.716 | 0.082887 |   201.311 |   -201.311 | 0.001003 | 0.976086       |   0.028063 | YES(f_step=11,f_lidP=0.109623,f_flrP=0.000000)
+23 | 2.375000 | AUX       | CONV_PREFIX         | CONVERGED    |   4569.181 |   4569.181 | 0.022767 |   439.952 |   -439.952 | 0.002192 | 0.824340       |   0.031095 | NO
+24 | 2.500000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  17470.336 |  17470.336 | 0.087051 |   626.164 |   -626.164 | 0.003120 | 0.930797       |   0.033330 | YES(f_step=12,f_lidP=0.186511,f_flrP=0.000000)
+25 | 2.625000 | AUX       | CONV_PREFIX         | CONVERGED    |   2733.381 |   2733.381 | 0.013620 |  1024.975 |  -1024.975 | 0.005107 | 0.454562       |   0.034769 | NO
+26 | 2.750000 | ORIG_0.25 | CONV_PREFIX         | CONVERGED    |  18237.273 |  18237.273 | 0.090872 |  1379.077 |  -1379.077 | 0.006872 | 0.859395       |   0.037663 | YES(f_step=13,f_lidP=0.080258,f_flrP=0.000000)
+27 | 2.812500 | AUX_SPLIT | CONV_PREFIX         | CONVERGED    |      0.000 |      0.000 | 0.000000 |  1720.894 |  -1720.894 | 0.008575 | 1.000000       |   0.039021 | NO
+28 | 2.875000 | AUX       | CONV_PREFIX         | CONVERGED    |  21562.620 |  21562.620 | 0.107442 |  1901.791 |  -1901.791 | 0.009476 | 0.837900       |   0.041710 | NO
+29 | 3.000000 | ORIG_0.25 | CONV_NEW            | OUT_OF_SCOPE |      0.000 |      0.000 | 0.000000 |  2665.226 |  -2665.226 | 0.013280 | 1.000000       |   0.046160 | YES(f_step=14,f_lidP=0.259386,f_flrP=0.000000)
+30 | 3.125000 | AUX       | CONV_NEW            | OUT_OF_SCOPE |  16983.262 |  16983.262 | 0.084624 |  3275.991 |  -3275.991 | 0.016324 | 0.676593       |   0.047970 | NO
+31 | 3.250000 | ORIG_0.25 | CONV_NEW            | OUT_OF_SCOPE |   1858.277 |   1858.277 | 0.009259 |  4187.192 |  -4187.192 | 0.020864 | 0.385233       |   0.050803 | YES(f_step=15,f_lidP=0.039119,f_flrP=0.000000)
+32 | 3.375000 | AUX       | CONV_NEW            | OUT_OF_SCOPE |  11577.098 |  11577.098 | 0.057686 |  4883.581 |  -4883.581 | 0.024334 | 0.406637       |   0.052411 | NO
+33 | 3.500000 | ORIG_0.25 | CONV_NEW            | OUT_OF_SCOPE |   5377.087 |   5377.087 | 0.026793 |  5967.475 |  -5967.475 | 0.029735 | 0.052042       |   0.055506 | YES(f_step=16,f_lidP=0.301311,f_flrP=0.000000)
+34 | 3.625000 | AUX       | CONV_NEW            | OUT_OF_SCOPE |   6324.879 |   6324.879 | 0.031516 |  6795.592 |  -6795.592 | 0.033861 | 0.035876       |   0.056931 | NO
+35 | 3.750000 | ORIG_0.25 | CONV_NEW            | OUT_OF_SCOPE |   8722.190 |   8722.190 | 0.043461 |  7925.857 |  -7925.857 | 0.039493 | 0.047833       |   0.057645 | YES(f_step=17,f_lidP=0.004137,f_flrP=0.000674)
+36 | 3.875000 | AUX       | CONV_NEW            | OUT_OF_SCOPE |   1320.439 |   1320.439 | 0.006579 |  8746.280 |  -8746.280 | 0.043581 | 0.737662       |   0.059266 | NO
+37 | 4.000000 | ORIG_0.25 | CONV_NEW            | OUT_OF_SCOPE |  12851.117 |  12851.117 | 0.064034 |  9735.682 |  -9735.682 | 0.048511 | 0.137932       |   0.056558 | YES(f_step=18,f_lidP=0.318381,f_flrP=0.001214)
+38 | 4.062500 | AUX       | CONV_NEW            | OUT_OF_SCOPE |      0.000 |      0.000 | 0.000000 |  9939.930 |  -9939.930 | 0.049529 | 1.000000       |   0.055474 | NO
+39 | 4.125000 | AUX       | FAILED_LS_56IT      | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=19)
+40 | 4.187500 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+41 | 4.250000 | ORIG_0.25 | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=20)
+42 | 4.312500 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+43 | 4.375000 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=21)
+44 | 4.382813 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+45 | 4.390625 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=22)
+46 | 4.398438 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+47 | 4.406250 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=23)
+48 | 4.414063 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+49 | 4.421875 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=24)
+50 | 4.429688 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+51 | 4.437500 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=25)
+52 | 4.445313 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+53 | 4.453125 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=26)
+54 | 4.460938 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+55 | 4.468750 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=27)
+56 | 4.476563 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+57 | 4.484375 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=28)
+58 | 4.492188 | AUX       | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | NO
+59 | 4.500000 | ORIG_0.25 | POST_FAIL_UNATTEMPT | OUT_OF_SCOPE |    MISSING |    MISSING |  MISSING |   MISSING |    MISSING |  MISSING | MISSING        |    MISSING | FULL8_ONLY(f_step=29)
+
+Descriptive common converged rows vs fullspeed_eighth: 19/30 (0.000..4.000 mm; NOT a pure velocity control due to local 2.8125 mm split).
+Last saved converged point (step 38, 4.0625 mm): lid_fn=0.000000 N/m (fy=0.000000, P=0.000000 MPa, ACTUAL CONVERGED ZERO), floor_fn=9939.929721 N/m (fy=-9939.929721, P=0.049529 MPa), imbalance=1.000000 (100.0%), max_pos_pen=0.055474 um (inside_2_3 node 573)

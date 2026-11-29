@@ -1,0 +1,63 @@
+=== POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_RATE_REACH4500_20261129 ===
+Independent blind outputs were sealed in tables/blind_pre_compare_sha256.txt BEFORE opening originals/ and compare_after/.
+
+[1. Package, Scope & 4-Arm Provenance Audit]
+- Outer handoff ZIP: AGY_MOOSE_LID4X_RATE_REACH4500_20261129.zip (3,710,460 B)
+  SHA-256 = 8cd4b9bc228d13fe9a3edebfaf8817cff0a946ba7a14c1f6469c7ac0ead08615
+  OUTER_SHA256SUMS = 32/32 OK (0 mismatches)
+- scope/registration.md SHA-256 = e37e85c88cee18d2ef0befae47d98d03bd1715b7b649143c468ef95ac66ef32b (matches registration.sha256 & PROVENANCE.json)
+- blind_inputs.zip: BLIND_SHA256SUMS = 2,782/2,782 OK (prefix_local 646 + schedule_halfspeed 602 + fullspeed_eighth 668 + candidate_reach 866; 0 mismatches)
+- originals/PROVENANCE.json & 4 sanitized TAR member-level audits (distinguishing original TAR hashes vs repacked member-level verification):
+  1) prefix_local_sanitized.tar.gz:
+     - shared_tar_sha256 = 5a42794dd113d50c3864ad70bc168fdcd0148ed0a5bbde0cf0b87a102018d115 (prov_match=True; orig TAR e07cd82410ceadc605542cbbcedd29c5f7738189150792a6db9cb8277b92f7cf).
+     - Regular members = 651; vs shared_hashes = 651/651; vs original_hashes = 651/651 (0 masked files).
+     - vs blind_zip = 646/646 byte-identical; 5 excluded = inputs.sha256, preflight.json, preregistration.sha256, prior.csv, registration.md.
+  2) schedule_halfspeed_sanitized.tar.gz:
+     - shared_tar_sha256 = 80cef45388f2e0bbfe086d506f296e0f4c1a80f3910655d0ad0d0336841aa5ea (prov_match=True; orig TAR fd8668d5e6277abbc38f2b31d4525dca7168e6270b352d66fd2efe65229cc4ef).
+     - Regular members = 604; vs shared_hashes = 604/604; vs original_hashes = 603/604 (1 masked file: solver.log, 1 path replacement, orig 998edb6d... -> shared b3f462fe...).
+     - vs blind_zip = 602/602 byte-identical; 2 excluded = inputs.sha256, prior.csv.
+  3) fullspeed_eighth_sanitized.tar.gz:
+     - shared_tar_sha256 = 938d6182abee320bb9384a6f43a1e907ea9d946e4a236c2ea3539ba30acebc4b (prov_match=True; orig TAR 1a5a1e2bfcc05313e4b2f992c9d0a9b0ffede1340eadfa9e52981d50871cabf4).
+     - Regular members = 670; vs shared_hashes = 670/670; vs original_hashes = 669/670 (1 masked file: solver.log, 1 path replacement, orig 0558e1d8... -> shared 5e5e97ff...).
+     - vs blind_zip = 668/668 byte-identical; 2 excluded = inputs.sha256, prior.csv.
+  4) candidate_reach_sanitized.tar.gz:
+     - shared_tar_sha256 = fc0851aae1e8ea244db0d19eefbbeea3a817ed532c6f4408b97f93834e659309 (prov_match=True; orig TAR dd1b5804acd6ba1b6de38a94759c6e1ed26aa3f92f07cce19a055bedcee9eaa8).
+     - Regular members = 871; vs shared_hashes = 871/871; vs original_hashes = 871/871 (0 masked files; ran in /tmp/moose_rate_reach4500_RpxJeSrZ/mini.i).
+     - vs blind_zip = 866/866 byte-identical; 5 excluded = inputs.sha256, preflight.json, preregistration.sha256, prior.csv, registration.md.
+  5) Prior review & audit sources:
+     - originals/prefix_local_AGY_review.zip SHA-256 = ca80be59164f1bb0f1c9c4d547a2634a0f63b8602badcc14b17625a35da9b116 (exact match to prior #36 sealed AGY review; covers prefix_local only, NOT candidate_reach).
+     - originals/source/ scripts pin original TAR SHA-256 values for execution audit, so pin mismatch if run directly on repacked shared TARs is expected.
+     - report.md hashes verified: candidate_reach/mini.i = 362839ad174fec72ddcc4fb23950d387b053e0bfc9dc1ba433a0de75a346f7d4 (EXACT MATCH); originals/source/preregistration.sha256 = 850078bd33cae18539bf21fc211016f7515ca3ddbb4bda78daab04c2a1a5ab17 (EXACT MATCH).
+
+[2. Quantitative Reconciliation: Blind Verifier vs compare_after/]
+- compare_after/paired_plates.csv (50 rows x 23 cols):
+  - Rows checked: 50/50 (19 descriptive common converged rows 0.000..4.000 mm + 20 candidate-only rows + 11 fullspeed-only rows 4.125..4.500 mm).
+  - Max absolute numeric diff across all populated cells: 0.000e+00 (lid_Npm, floor_Npm, lid_MPa, floor_MPa, delta_lid_MPa, delta_floor_MPa).
+  - Null / missing mismatches: 0 (zero interpolation; all non-common delta_* columns blank).
+- compare_after/comparison.json & compare_after/internal_codex_qa.json:
+  - assessment                             : SCHEDULE_INCOMPLETE (EXACT MATCH)
+  - prefix_rows_reproduced                 : 29 (EXACT MATCH)
+  - prefix_reactions_reproduced            : 638 (EXACT MATCH, max diff = 0)
+  - prefix_csv_bytes_equal                 : true (EXACT MATCH)
+  - prefix_nodal_files_identical           : 638 (EXACT MATCH)
+  - prefix_norms / prefix_norms_identical  : 83 / true (EXACT MATCH)
+  - guard_hits                             : 0 / empty (EXACT MATCH)
+  - endpoint_converged                     : false (EXACT MATCH)
+  - penetration_within_limit_on_saved_rows : true (candidate_reach max positive pen = 0.059266057466324705 um at step 36, 3.875 mm, inside_0_1 node 106; 0 exceedances; EXACT MATCH)
+  - negative_normal_check_pass             : true (0 negative normals; EXACT MATCH)
+  - positive_contact_observed              : lid=true, floor=true, inside=true (EXACT MATCH)
+  - original_final_window_common_valid     : 0 (fullspeed_eighth 8/8 valid, lid_zero=4/8, 8-pt mean=0.957359; candidate_reach 0/8 valid, 8/8 post-failure unattempted; EXACT MATCH)
+  - is_pure_velocity_control               : false (EXACT MATCH)
+  - candidate_for_further_quasistatic_check: false (EXACT MATCH)
+  - quasistatic_at_4500                    : UNDETERMINED (EXACT MATCH)
+  - hold_8mm_49disks                       : true (EXACT MATCH)
+  - internal_codex_qa.json                 : saved_rows=39, nodal_csv=858, samples=27456, max_nodal_sum_diff=9.09e-13 N/m (ULP order bound; forward order=0), attempts=40 (step 0 + 39 positive attempts), converged_positive_steps=38, failure_count=1 (DIVERGED_LINE_SEARCH iterations 56) — EXACT MATCH.
+- compare_after/report.md:
+  - All 10 new converged rows (3.0000..4.0625 mm), last saved point (4.0625 mm: lid 0 MPa actual converged, floor 9,939.930 N/m / -9,939.930 N/m / 0.049529 MPa, imbalance 100.0%), failure diagnosis (step 39, 4.125 mm, DIVERGED_LINE_SEARCH 56 NL iters, |R|=2.562204), 20 post-failure unattempted steps (4.1875..4.500 mm), 16/18 original 0.25 mm positions, and all non-promotion boundaries match independent blind verification 100%.
+
+[3. Findings Classification]
+- P1 (Fatal / Blocking): 0
+- P2 (Substantive / Non-blocking): 0
+- P3 (Minor audit / boundary notes): 2
+  - P3-1: Shareable TAR repack provenance boundary & source/ pin note — all 4 originals/*_sanitized.tar.gz are shareable repacks (not original TAR bytes), verified via original/shared member hash tables (prefix_local 651/651, candidate_reach 871/871 with 0 redactions; schedule_halfspeed 603/604 & fullspeed_eighth 669/670 with 1 solver.log path redaction each) and blind_inputs.zip boundaries (14 excluded members across 4 arms; 2,782/2,782 remaining members byte-identical). source/ scripts pin original TAR SHA-256 values (mismatch on shared TAR is expected), and prefix_local_AGY_review.zip covers only prior #36.
+  - P3-2: Intermediate low-imbalance non-substitution & attempts-count note — transient low imbalance at 3.500..3.750 mm (3.59..5.20%) and 4.000 mm (13.79%) is followed by lid detachment (0 MPa, 100% imbalance) at 4.0625 mm and failure at 4.125 mm, and does not substitute for the registered last-8 window (0/8 common valid). internal_codex_qa.json "attempts": 40 counts initial step 0 plus 39 positive step attempts, consistent with report.md's 39 attempted loading steps (38 converged + 1 failed).

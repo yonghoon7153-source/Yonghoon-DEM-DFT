@@ -1,0 +1,27 @@
+======================================================================
+LID4X 4.500 IT60 BLIND AUDIT PART 3: PHYSICAL STATE & DISPOSITION
+======================================================================
+Saved physical records: 21 rows x 22 pairs = 462 CSVs, 14784 nodal records, all32=True, finite=True
+32-node sum vs mini.csv max error: 3.637979E-012 N/m (step=18 (4.000 mm) pair=lid_1) | neg_fn=0 (min=0) | pen_exceedances (>0.100 um)=0
+
+-- Last Converged Position: Step 20 (4.250 mm, ORIG 17/32) --
+  lid   : normal_fn=  26717.868251 N/m | raw_force_y=  26717.868251 N/m
+  floor : normal_fn=    471.229350 N/m | raw_force_y=   -471.229350 N/m
+  inside: normal_fn=  14629.729630 N/m | raw_force_y=      1.358568 N/m
+  left  : normal_fn=   2218.592085 N/m | raw_force_y=      0.000000 N/m
+  right : normal_fn=   2218.628520 N/m | raw_force_y=      0.000000 N/m
+  First positive floor (orig): Step 17 (3.750 mm), floor_fn=135.259265 N/m, floor_fy=-135.259265 N/m
+
+-- Full Saved-Range Penetration Peaks (0..4.250 mm, limit 0.100 um) --
+  GLOBAL MAX: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit)
+  LID MAX   : step 18 (4.000 mm) lid_3:541 pen=0.040357 um (4.035717960E-007 D, 0.4036x limit)
+  group inside: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D)
+  group lid   : step 18 (4.000 mm) lid_3     :541 pen=0.040357 um (4.035717960E-007 D)
+  group left  : step 13 (2.750 mm) left_1    :267 pen=0.029008 um (2.900814414E-007 D)
+  group right : step 13 (2.750 mm) right_3   :525 pen=0.029008 um (2.900811008E-007 D)
+  group floor : step 20 (4.250 mm) floor_2   :428 pen=0.002357 um (2.356985135E-008 D)
+
+-- Pre-Registered Disposition (Registration Table Row 3) --
+  DISPOSITION = SCHEDULE_INCOMPLETE (4.250 mm prefix 462/462 reproduced; 4.500 mm DIVERGED_MAX_IT/60, reactions & penetration MISSING)
+  Last converged: 4.250 mm (original 17/32 complete, floor=471.229350 N/m, max pen=0.062086 um <= 0.100 um)
+  8.000 mm status: NOT COMPLETED (17/32) | 49-disk pressure qualification: ON HOLD

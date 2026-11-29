@@ -1,0 +1,49 @@
+# BLIND TABLE 1: DECK DIFF, SHARED SETTINGS, TIME SCHEDULE & PREFIX REPRODUCTION
+# Input: blind_inputs.zip only (pre-unblinding)
+
+## 1.1 Input Deck Diff (baseline/mini.i vs candidate/mini.i)
+baseline_lines=1722, candidate_lines=1722
+DIFF L655:
+  BASE:   num_steps = 21
+  CAND:   num_steps = 22
+DIFF L658:
+  BASE:     time_sequence = '0 0.00012521607622004708 0.00025043215244009416 0.00037564822866014124 0.00043825626677016481 0.00050086430488018832 0.00062608038110023535 0.00068868841921025897 0.00075129645732028248 0.00087651253354032962 0.0010017286097603766 0.0011269446859804237 0.0012521607622004707 0.0013773768384205179 0.001502592914640565 0.001627808990860612 0.0017530250670806592 0.0018782411433007063 0.0020034572195207533 0.0020660652576307767 0.0021286732957408005 0.0022538893719608473'
+  CAND:     time_sequence = '0 0.00012521607622004708 0.00025043215244009416 0.00037564822866014124 0.00043825626677016481 0.00050086430488018832 0.00062608038110023535 0.00068868841921025897 0.00075129645732028248 0.00087651253354032962 0.0010017286097603766 0.0011269446859804237 0.0012521607622004707 0.0013773768384205179 0.001502592914640565 0.001627808990860612 0.0017530250670806592 0.0018782411433007063 0.0020034572195207533 0.0020660652576307767 0.0021286732957408005 0.0021912813338508239 0.0022538893719608473'
+total_changed_lines=2
+
+## 1.2 Shared Settings (Mesh, Solver, Physics, Contact, Tolerances, Guards)
+mesh_sha256_equal=True (dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b)
+mesh_bytes_equal=True (68961 B)
+solver_sha256_equal=True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+input_check_base=Syntax OK, input_check_cand=Syntax OK
+nl_max_its: base=60, cand=60
+end_time: base=0.0022538893719608473, cand=0.0022538893719608473
+num_steps: base=21, cand=22
+nl_rel_tol: base=1e-6, cand=1e-6
+nl_abs_tol: base=2e-7, cand=2e-7
+line_search: base=bt, cand=bt
+abort_on_solve_fail: base=true, cand=true
+terminator_guards: base=21, cand=21, block_identical=True
+run_meta_base: CPU=0, WALL_SECONDS=300, SOLVER_INVOCATIONS=1, RETRIES=0, SOLVER_RC=1, READER_RC=0
+run_meta_cand: CPU=0, WALL_SECONDS=300, SOLVER_INVOCATIONS=1, RETRIES=0, SOLVER_RC=1, READER_RC=0
+contacts_count: base=22, cand=22, all_22_identical=True
+contacts_audit: penalty_form=22/22, normalize_penalty_false=22/22, lid_4e11=4/4, other_1e11=18/18
+contact_model_set=coulomb,frictionless, friction_set=0.5,<missing>
+
+## 1.3 Time Schedule, Auxiliary Positions, Attempted / Converged / Saved Counts
+baseline_time_sequence_len=22 (intervals=21)
+candidate_time_sequence_len=23 (intervals=22)
+common_prefix_positions=21 (0.000 .. 4.250 mm)
+baseline_aux_positions=3 [0.875 mm, 1.375 mm, 4.125 mm]
+candidate_aux_positions=4 [0.875 mm, 1.375 mm, 4.125 mm, 4.375 mm]
+candidate_added_midpoint=Step 21, t=0.0021912813338508239 s, lid_drop=4.375 mm (tick 17.5)
+shared_endpoint_target=t=0.0022538893719608473 s, lid_drop=4.500 mm (tick 18; base Step 21, cand Step 22)
+baseline_steps: attempted=21, converged=20, saved_csv_rows=21 (incl step 0), saved_nodal_csvs=462, guard_trips=0
+candidate_steps: attempted=22, converged=21, saved_csv_rows=22 (incl step 0), saved_nodal_csvs=484, guard_trips=0
+
+## 1.4 Common Prefix Reconciliation (Steps 0..20, 0.000 .. 4.250 mm)
+common_rows=21, max_time_diff=0.000000E+000 s (tol 1e-14)
+max_lid_y_diff=0.000000E+000 m (tol 1e-12)
+common_reactions_exact_zero_diff=462/462, max_reaction_diff=0.000000E+000 N/m (tol 1e-7)
+common_nodal_csv_byte_identical=462/462
+common_prefix_printed_norms_exact=62/62 (Steps 1..20)

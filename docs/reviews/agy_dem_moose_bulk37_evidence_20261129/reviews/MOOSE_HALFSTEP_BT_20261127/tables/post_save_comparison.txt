@@ -1,0 +1,58 @@
+============================================================
+POST-SAVE COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & ORIGINALS
+============================================================
+1. Pre-unblinding SHA-256 verification (sealed BEFORE opening originals/ or compare_after/):
+   - code/verify_moose_halfstep_bt.cs               : f0eb2bd91e6782edbbb62f08fc85f343ab3a37135e8ec60d7194a25252ce7679
+   - tables/blind_halfstep_bt_identity_schedule.txt : a722211d7eeb81619d66c8ec6bc1f7d130d2e0a54b73e6abd7faf9b47a82ef67
+   - tables/blind_halfstep_bt_midpoint_prefix.txt   : a46d1bae82cef02768d3036d84a3154874920acce575ac642437074abff03e5b
+   - tables/blind_halfstep_bt_endpoint_verdict.txt  : bdbf510ea5b8297c64d54dc505fbd2ec63a89e51469f5c186bcc8d864bf3a4b1
+
+2. Outer package & raw TAR integrity check (originals/ vs blind_inputs.zip):
+   - Outer AGY_MOOSE_HALFSTEP_BT_20261127.zip (2,454,265 B):
+     sha256 = 81d9f33a6c97a83e0f86c591d7764c632d2bef44ad2f9d98337a5259a5e44ee6
+   - Outer SHA256SUMS: 8/8 OK, 0 BAD
+   - blind_inputs.zip internal SHA256SUMS: 1,110/1,110 OK (742 baseline + 368 observed), 0 BAD
+   - originals/halfstep_reference.tar.gz (831,090 B):
+     sha256 = 101cfcdf1e39e5fa9471a93923a2b0ad4a8ec8da69b02a725676c4bc26c9b7c5 (MATCHES SHA256SUMS, comparison.json original_return_sha256, prior HALFSTEP review)
+     vs blind_inputs.zip baseline/: 742/742 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - originals/halfstep_bt_observed.tar.gz (417,845 B):
+     sha256 = 72ac5c167623ed949db4e5711e3b6d7fcd8f2aeb0d45ff6ac3974ee173ee70c6 (MATCHES SHA256SUMS, comparison.json candidate_return_sha256, report.md)
+     vs blind_inputs.zip observed/: 368/368 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - Total raw TAR vs blind_inputs.zip exact byte match: 1,110/1,110 (100.0%)
+   - Observed run.txt: DEVELOPMENT_ONLY, RELEASE=c280b76c2e710edb023eab010a4e891850b878f4,
+     SOURCE_SHA256=9d6277fc286832995e0070ac212c6fcc9f7c6a17677aecd89e1b2ece216377c8,
+     PRIOR_SHA256=101cfcdf1e39e5fa9471a93923a2b0ad4a8ec8da69b02a725676c4bc26c9b7c5,
+     CPU=0, LINE_SEARCH=bt, TARGET_MM=1.000, WALL_SECONDS=300, RETRIES=0,
+     2026-11-27T01:41:38Z..01:41:41Z (3 s), SOLVER_RC=0, READER_RC=0.
+
+3. Cell-by-cell comparison (Blind C# vs compare_after/comparison.json & compare_after/report.md):
+   Field                                            | Blind C# Audit                    | compare_after (JSON / report.md)   | Match
+   -------------------------------------------------+-----------------------------------+------------------------------------+------
+   assessment                                       | ORIGINAL_STEP4_ENDPOINT_CONVERGED | ORIGINAL_STEP4_ENDPOINT_CONVERGED  | EXACT
+   deck diff                                        | exact 1 line (L404: none -> bt)   | exact 1 line (none -> bt)          | EXACT
+   mini.msh byte-equal                              | True (68,705 B, 2eeb3ada...067f)  | True (2eeb3ada...067f)             | EXACT
+   solver.sha256 equal                              | True (6f52be1d...937)             | True (6f52be1d...937)              | EXACT
+   prefix_rows / prefix_force_values (0..0.875 mm)  | 5 rows / 60 forces (all PASS)     | 5 / 60                             | EXACT
+   prefix row 0 max force diff (N/m)                | 0.0                               | 0.0                                | EXACT
+   prefix row 1 max force diff (N/m)                | 0.0                               | 0.0                                | EXACT
+   prefix row 2 max force diff (N/m)                | 4.652065399568528e-10 (lid_1)     | 4.652065399568528e-10              | EXACT
+   prefix row 3 max force diff (N/m)                | 1.8186256056651473e-08 (lid_1)    | 1.8186256056651473e-08             | EXACT
+   prefix row 4 max force diff (N/m)                | 3.5714037949219346e-08 (lid_1)    | 3.5714037949219346e-08             | EXACT
+   midpoint_candidate_lid_N_per_m (0.875 mm)        | 11268.606490569469                | 11268.60649056947                  | EXACT
+   endpoint_lid_y_m (Step 5, 4*dt)                  | -0.0010000000000000011            | -0.001000000000000001              | EXACT
+   endpoint lid (lid_0, lid_1 -> sum, N/m)          | 4757.02795387474, 4757.0271992401267 -> 9514.0551531148667 | 4757.02795387474, 4757.027199240127 -> 9514.055153114867 | EXACT
+   endpoint floor (floor_0, floor_1 -> sum, N/m)    | 0.0, 0.0 -> 0.0 (measured 0)      | 0.0, 0.0 -> 0.0                    | EXACT
+   endpoint inside (0..3 -> sum, N/m)               | 0, 0, 133.6205564363768, 0 -> 133.6205564363768 | 0, 0, 133.6205564363768, 0 -> 133.6205564363768 | EXACT
+   endpoint left (left_0, left_1 -> sum, N/m)       | 0, 120.00169763187679 -> 120.00169763187679 | 0, 120.0016976318768 -> 120.0016976318768 | EXACT
+   endpoint right (right_0, right_1 -> sum, N/m)    | 0, 120.0016497846549 -> 120.0016497846549 | 0, 120.0016497846549 -> 120.0016497846549 | EXACT
+   endpoint_max_node_sum_diff_N_per_m               | 4.263256414560601e-14 (right_1)   | 4.263256414560601e-14              | EXACT
+   endpoint_updates (Newton iters)                  | 8 (0..8, 9 printed norms)         | 8 (9 printed norms)                | EXACT
+   endpoint_printed_norms (0..8)                    | 3.183595e+04 .. 4.446625e-04 (9/9 exact) | 3.183595e+04 .. 4.446625e-04 | EXACT
+   baseline_endpoint_row_present                    | False                             | false                              | EXACT
+   full_32_steps_complete / 49-disk                 | False / ON HOLD                   | false / ON HOLD                    | EXACT
+
+4. Summary of findings:
+   - P1 (blocking): 0
+   - P2 (methodological/interpretation): 0
+   - P3 (minor precision/context notes): 1
+     * P3-1: Step 5 (1.000 mm) Newton trace shows bt damping transitions inside_2:557 from slipping (ms=3, iters 1..3) to sticking (ms=1, iters 4..8, locked on 200/1 in iters 6..8, |R|=4.446625e-04). For the proposed 32-step run (report.md section 3), explicitly registering the full time sequence (0, 1, 2, 3, 3.5, 4, 5, ..., 32 * dt = 33 calculation steps) and dtmin policy will keep calculation step index and original lid-position index cleanly separated.

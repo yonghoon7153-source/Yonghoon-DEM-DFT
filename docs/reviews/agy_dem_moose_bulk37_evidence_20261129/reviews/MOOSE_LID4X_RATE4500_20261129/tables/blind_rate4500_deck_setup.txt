@@ -1,0 +1,69 @@
+=== BLIND TABLE 1: DECK, INITIAL STATE, VELOCITY, TIME_SEQUENCE, DT, PHYSICS & GUARDS (ITEM 1) ===
+
+[1.1 Initial Unloaded State & Geometry Identity]
+mini.msh SHA-256 baseline : dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b
+mini.msh SHA-256 candidate: dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b (EXACT_MATCH=True)
+base_mesh_sha256 baseline : 2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f
+base_mesh_sha256 candidate: 2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f (EXACT_MATCH=True)
+geometry.json width_m     : baseline=0.20069087894614654 m, candidate=0.20069087894614654 m (diff=0.000E+000)
+geometry.json dt (1 tick) : baseline=0.00012521607622004708 s, candidate=0.00025043215244009416 s (ratio=2.000000000000000)
+geometry.json ticks count : baseline=30 (0..18.0), candidate=59 (0..18.0)
+solver.sha256             : baseline=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937, candidate=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937 (EXACT_MATCH=True)
+input_check.txt           : baseline=Syntax OK, candidate=Syntax OK
+mini.csv row 0 (t=0)      : base(t=0, lid_y=0, sum22=0), cand(t=0, lid_y=0, sum22=0)
+step 0000 nodal CSVs (22) : byte_identical=22/22
+
+[1.2 Top-Level Deck Sections & Physics Preservation]
+Top-level sections        : baseline=20, candidate=20, byte_identical=17/20
+Differing sections        : [5] Functions vs Functions; [12] Executioner vs Executioner; [19] UserObjects vs UserObjects
+Contact 22 pairs          : [Contact] byte_identical=True; lid=4e11 (4/4), other=1e11 (18/18), inside friction=0.5 (6/6), wall/lid/floor frictionless (16/16)
+Executioner preserved     : solve_type=PJFNK/PJFNK, nl_rel_tol=1e-6/1e-6, nl_abs_tol=2e-7/2e-7, nl_max_its=60/60, line_search=bt/bt, dtmin=7.6694846684778832e-06/7.6694846684778832e-06, abort_on_solve_fail=true/true
+TimeIntegrator            : NewmarkBeta beta=0.25/0.25, gamma=0.5/0.5
+Kernels/Materials/BCs/Mesh: byte_identical=True (density=1000, E_disk=1e7, nu=0.45, yield=4e5, E_wall=1e10, nu_wall=0.3, InertialForce preserved)
+
+[1.3 Guards ([UserObjects] Terminators)]
+Baseline Terminator count : 22 (hs_guard_0 .. hs_guard_21)
+Candidate Terminator count: 1 (hs_guard_0)
+hs_guard_0 (t=0) preserved: EXACT_MATCH=True
+Positive-time guards cut  : 21 removed (hs_guard_1 .. hs_guard_21) per registration (rate-dependence measurement)
+
+[1.4 Velocity, Total Displacement, Time Sequence & Per-Step Physical dt]
+Velocity (m/s)            : baseline=-1.9965487463499918, candidate=-0.9982743731749959, ratio=0.5000000000000000
+end_time (s)              : baseline=0.0022538893719608473, candidate=0.0045077787439216947, ratio=2.0000000000000000
+num_steps / timestamps    : baseline=29 steps (30 times), candidate=58 steps (59 times)
+Planned total disp (mm)   : baseline=4.500000000000, candidate=4.500000000000, diff=0.000E+000 mm
+Step dt match (29 -> 58)  : max_abs_dt_diff=4.336809E-019 s, max_rel_dt_diff=5.541536E-014, max_planned_disp_diff=0.000000E+000 m
+
+Interval-by-interval physical dt check (baseline step k vs candidate steps 2k-1 & 2k):
+   1 |  0.000000 ->  0.250000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+   2 |  0.250000 ->  0.500000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+   3 |  0.500000 ->  0.750000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=5.421E-020) | dt_c2=1.252160762200E-004 (diff=5.421E-020) | u_diff_m=0.000E+000
+   4 |  0.750000 ->  0.875000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=5.421E-020) | dt_c2=6.260803811002E-005 (diff=5.421E-020) | u_diff_m=0.000E+000
+   5 |  0.875000 ->  1.000000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=0.000E+000) | dt_c2=6.260803811002E-005 (diff=0.000E+000) | u_diff_m=0.000E+000
+   6 |  1.000000 ->  1.250000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+   7 |  1.250000 ->  1.375000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=0.000E+000) | dt_c2=6.260803811002E-005 (diff=0.000E+000) | u_diff_m=0.000E+000
+   8 |  1.375000 ->  1.500000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=1.084E-019) | dt_c2=6.260803811002E-005 (diff=1.084E-019) | u_diff_m=0.000E+000
+   9 |  1.500000 ->  1.750000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=1.084E-019) | dt_c2=1.252160762200E-004 (diff=1.084E-019) | u_diff_m=0.000E+000
+  10 |  1.750000 ->  2.000000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+  11 |  2.000000 ->  2.250000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  12 |  2.250000 ->  2.500000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  13 |  2.500000 ->  2.750000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+  14 |  2.750000 ->  3.000000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  15 |  3.000000 ->  3.250000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  16 |  3.250000 ->  3.500000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=0.000E+000) | dt_c2=1.252160762200E-004 (diff=0.000E+000) | u_diff_m=0.000E+000
+  17 |  3.500000 ->  3.750000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  18 |  3.750000 ->  4.000000 | dt_base=1.252160762200E-004 | dt_c1=1.252160762200E-004 (diff=2.168E-019) | dt_c2=1.252160762200E-004 (diff=2.168E-019) | u_diff_m=0.000E+000
+  19 |  4.000000 ->  4.125000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=0.000E+000) | dt_c2=6.260803811002E-005 (diff=0.000E+000) | u_diff_m=0.000E+000
+  20 |  4.125000 ->  4.250000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=4.337E-019) | dt_c2=6.260803811002E-005 (diff=4.337E-019) | u_diff_m=0.000E+000
+  21 |  4.250000 ->  4.375000 | dt_base=6.260803811002E-005 | dt_c1=6.260803811002E-005 (diff=0.000E+000) | dt_c2=6.260803811002E-005 (diff=0.000E+000) | u_diff_m=0.000E+000
+  22 |  4.375000 ->  4.390625 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+  23 |  4.390625 ->  4.406250 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+  24 |  4.406250 ->  4.421875 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=0.000E+000) | dt_c2=7.826004763753E-006 (diff=0.000E+000) | u_diff_m=0.000E+000
+  25 |  4.421875 ->  4.437500 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+  26 |  4.437500 ->  4.453125 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+  27 |  4.453125 ->  4.468750 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+  28 |  4.468750 ->  4.484375 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=0.000E+000) | dt_c2=7.826004763753E-006 (diff=0.000E+000) | u_diff_m=0.000E+000
+  29 |  4.484375 ->  4.500000 | dt_base=7.826004763753E-006 | dt_c1=7.826004763753E-006 (diff=4.337E-019) | dt_c2=7.826004763753E-006 (diff=4.337E-019) | u_diff_m=0.000E+000
+
+Saved row clock/disp check: baseline max|t-t_seq|=0.000E+000 s, max|lid_y-v*t|=3.469E-018 m (30 rows)
+Saved row clock/disp check: candidate max|t-t_seq|=0.000E+000 s, max|lid_y-v*t|=1.301E-018 m (27 rows)

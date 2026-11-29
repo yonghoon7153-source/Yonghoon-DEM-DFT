@@ -1,0 +1,32 @@
+============================================================
+NODE 557 BLIND AUDIT PART 3: EVEN/ODD SEPARATION (ITERS 4..30)
+============================================================
+Counts: even=14 (within pairs=91), odd=13 (within pairs=78), cross pairs=182
+-- Projection point p557=(p557_x, p557_y) [units: m and um] --
+  even mean p557 = (0.25034356323577012, 0.3005056342440115) m
+  odd  mean p557 = (0.25034386431707212, 0.30051149976892938) m
+  within_even_max_dist_m  = 6.4857410374994359E-14 m  (6.4857410374994365E-08 um)
+  within_odd_max_dist_m   = 5.3587441927898147E-14 m  (5.3587441927898144E-08 um)
+  max_within_dist_m       = 6.4857410374994359E-14 m  (6.4857410374994365E-08 um)
+  between_min_dist_m      = 5.8732471786605881E-06 m  (5.8732471786605878 um)
+  between_max_dist_m      = 5.873247195115715E-06 m  (5.8732471951157148 um)
+  between_mean_dist_m     = 5.8732471864262158E-06 m  (5.8732471864262159 um)
+  separation_gap_m        = 5.8732471138031779E-06 m  (registered margin = 1.00E-012 m) => PROJECTION_SEPARATED=True
+-- Directed unit normal n557=(n557_x, n557_y) [angle = atan2(|cross|, dot) in rad and deg] --
+  even mean n557 = (0.99521320103325428, -0.09772760351683471)
+  odd  mean n557 = (0.99536437184348858, 0.096175710367105566)
+  within_even_max_ang_rad = 7.944173097129692E-12 rad (4.5516759018690317E-10 deg)
+  within_odd_max_ang_rad  = 6.4738214788917503E-12 rad (3.7092264806163827E-10 deg)
+  max_within_ang_rad      = 7.944173097129692E-12 rad (4.5516759018690317E-10 deg)
+  between_min_ang_rad     = 0.19420843491294004 rad (11.127323666352611 deg)
+  between_max_ang_rad     = 0.19420843492735804 rad (11.127323667178702 deg)
+  between_mean_ang_rad    = 0.19420843492057879 rad (11.12732366679028 deg)
+  separation_gap_rad      = 0.19420843490499587 rad (registered margin = 1.00E-010 rad) => NORMAL_SEPARATED=True
+-- Normal force & status summary (node 557, iters 4..30) --
+  even (n=14): ms=3, el+1/side=200/1, |R|=1.755818e+02, nf_min=102.9858263886747, nf_max=102.98582727474658, nf_mean=102.98582680445183 N/m
+  odd  (n=13): ms=3, el+1/side=202/1, |R|=1.649361e+02, nf_min=110.55500459229781, nf_max=110.55500532202433, nf_mean=110.55500488271318 N/m
+-- Registered diagnostic & physical status --
+  Diagnostic capture status: PROJECTION_DIAGNOSTIC_CAPTURED
+  Projection point classification: SEPARATED
+  Normal direction classification: SEPARATED
+  Physical 2x2 status: TECHNICAL_INCOMPLETE (3/32 completed, Step 4 DIVERGED_MAX_IT at 30 iters; 49-disk on hold)

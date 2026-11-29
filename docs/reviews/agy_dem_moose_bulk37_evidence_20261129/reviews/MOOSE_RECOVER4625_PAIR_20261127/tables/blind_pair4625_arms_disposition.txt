@@ -1,0 +1,13 @@
+==================================================================
+RECOVER 4.625 PAIR BLIND AUDIT PART 2: ARMS, PETSC & DISPOSITION
+==================================================================
+Shared Checkpoint 0020 (6 files): manifest seed=6/6, bt_in=6/6, l2_in=6/6, byte_eq(seed==bt==l2)=6/6; bt_in_count=6, l2_in_count=6
+Target time 18.5*dt (0.0023164974100708712 s, 4.625 mm) embedded as IEEE-754 double in 0020-restart-0.rd/data: True
+Commands: both arms pass --recover input_cp/0020 and -snes_view (CPU=0, 300s): True
+Seed solver.log: steps=1..20, converged=20/20, guards=0, cuts=0
+Arm BT: recovery=[Using input_cp/0020 for recovery. | --recover input_cp/0020], PETSc SNESLineSearch type=bt, attempted_steps=[21] (t=0.0023165, dt=6.2608e-05 [0.50*dt]), converged=False, fail=DIVERGED_MAX_IT/30, printed_norms=31 (0..30), last_|R|=7.077315e+02 (rel_recon=3.96E-008), csv_rows=21 (eq_seed=True, new_row=False), guards=0, cuts=0
+Arm L2: recovery=[Using input_cp/0020 for recovery. | --recover input_cp/0020], PETSc SNESLineSearch type=l2, attempted_steps=[21] (t=0.0023165, dt=6.2608e-05 [0.50*dt]), converged=False, fail=DIVERGED_MAX_IT/30, printed_norms=31 (0..30), last_|R|=8.194783e+02 (rel_recon=4.23E-008), csv_rows=21 (eq_seed=True, new_row=False), guards=0, cuts=0
+Combined wall time: 31.0 s (limit 300 s/invocation), RETRIES=0, parent COMMAND_RC=0 (both arm solvers exited non-converged with Aborting as solve did not converge)
+-- Pre-Registered Disposition (Registration table Row 4: BT non-converged & L2 non-converged) --
+  OUTCOME = BOTH_ARMS_NOT_CONVERGED (4.625 mm endpoint reactions MISSING in both bt and l2)
+  Existing converged range: 4.500 mm (original 18/32 steps, floor_sum=915.365920 N/m); 4.625 mm UNMEASURED; 4.750 mm NOT INCLUDED; 49-disk production ON HOLD.

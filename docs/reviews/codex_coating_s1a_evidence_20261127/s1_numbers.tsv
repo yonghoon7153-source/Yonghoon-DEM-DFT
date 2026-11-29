@@ -1,0 +1,157 @@
+item	document	independent	delta	rounding_halfwidth	unit	status	note
+gap	2.25	2.25	0	0.005	mm	within	
+gap/d	2.7778	2.777777777778	-2.222222222237e-05	5e-05	1	within	
+Lz/d	2.5	2.5	-4.440892098501e-16	0.005	1	within	
+area	412.334	412.3340357837	3.578366033707e-05	5e-05	mm2	within	
+Vfree	834.9764	834.9764224619	2.246191218092e-05	5e-05	mm3	within	
+Vtotal	994.0196	994.0195505499	-4.945010448409e-05	5e-05	mm3	within	
+scraper envelope	1.62	1.62	0	5e-05	mm3	within	
+scraper/free	0.194	0.1940174544358	1.745443583431e-05	0.0005	%	within	
+periodic margin	0.315	0.315	-2.775557561563e-16	0.0005	mm	within	
+midline penetration	1.3244	1.324372011351	-2.798864890008e-05	5e-05	mm	within	
+midline clearance	5.3497	5.349715130995	1.513099481798e-05	5e-05	mm	within	
+corner clearance	5.1527	5.152711430554	1.143055366537e-05	5e-05	mm	within	
+outer protrusion	0.1422	0.1422123817761	1.238177609408e-05	5e-05	mm	within	
+solid composition 0	75.2677	75.26772055074	2.055073942131e-05	5e-05	%	within	
+solid composition 1	24.7323	24.73227944926	-2.05507394142e-05	5e-05	%	within	
+A N	54328	54328	0	0	count	within	
+A SE/AM	239.4	239.389380531	-0.01061946902655	0.05	1	within	
+A hex capacity	362.8	362.7598728468	-0.04012715315628	0.05	planar estimate	within	
+A hex ratio	66	65.99114137192	-0.0088586280757	0.05	%	within	
+A cap sum	60	59.99771629594	-0.002283704060474	0.05	%	within	
+A free fill	10.0048	10.00484571429	4.571428571687e-05	5e-05	%	within	
+A total fill	8.4041	8.4040704	-2.959999999774e-05	5e-05	%	within	
+A SE wt	9.9942	9.994239816258	3.981625804528e-05	5e-05	wt%	within	
+A mass	0.3389	0.3388703353301	-2.966466985949e-05	5e-05	g	within	
+A B2-U/arm	7.65	7.649274532264	-0.0007254677357773	0.005	h	within	
+A B2-C/arm	8.43	8.428926054486	-0.001073945513831	0.005	h	within	
+A WS/arm	11.44	11.43706558196	-0.002934418040391	0.005	h	within	
+A 5 B2-U	38.3	38.24637266132	-0.05362733867888	0.05	h	outside	
+A 5 B2-C	42.1	42.14463027243	0.04463027243084	0.05	h	within	
+A 5 WS	57.2	57.1853279098	-0.01467209020196	0.05	h	within	
+A single cap	0.002506	0.00250628144669	2.814466900174e-07	5e-07	sphere fraction	within	
+A independently rounded host	226	226	0	0	count	within	
+A independently rounded SE	54102	54102	0	0	count	within	
+A two simultaneous ideal (5 arms)		34.31119674588			h	derived	identical cost, no queue
+B N	56675	56675	0	0	count	within	
+B SE/AM	21.03	21.0268169452	-0.003183054799845	0.005	1	within	
+B hex capacity	90.69	90.68996821171	-3.178828910677e-05	0.005	planar estimate	within	
+B hex ratio	23.2	23.18538352127	-0.01461647873315	0.05	%	within	
+B cap sum	21.2	21.24139864706	0.04139864706183	0.05	%	within	
+B free fill	10.0011	10.00109714286	-2.857142856527e-06	5e-05	%	within	
+B total fill	8.4009	8.4009216	2.15999999984e-05	5e-05	%	within	
+B SE wt	9.9987	9.998718934731	1.893473067049e-05	5e-05	wt%	within	
+B mass	0.3387	0.3387185318452	1.853184524303e-05	5e-05	g	within	
+B B2-U/arm	7.98	7.979727472318	-0.0002725276823217	0.005	h	within	
+B B2-C/arm	8.79	8.793060376565	0.003060376564637	0.005	h	within	
+B WS/arm	11.93	11.93115321487	0.001153214871906	0.005	h	within	
+B 5 B2-U	39.9	39.89863736159	-0.001362638411607	0.05	h	within	
+B 5 B2-C	44	43.96530188282	-0.03469811717682	0.05	h	within	
+B 5 WS	59.7	59.65576607436	-0.04423392564048	0.05	h	within	
+B single cap		0.01010205144336		5e-07	sphere fraction	derived	
+B independently rounded host	2573	2573	0	0	count	within	
+B independently rounded SE	54102	54102	0	0	count	within	
+B two simultaneous ideal (5 arms)		35.79345964462			h	derived	identical cost, no queue
+0.2 Rayleigh	1.410573e-07	1.410572724391e-07	-2.756092559147e-14	5e-14	s	within	
+dt literal increase	0.0303	0.03029093090119	-9.06909881105e-06	5e-05	%	within	
+elapsed	0.499494	0.499494	5.551115123126e-17	5e-07	s	within	
+1000 rotations	8.325	8.3249	-9.999999999799e-05	0.0005	rev	within	
+1000 Fr	13.975	13.973276137	-0.001723862995021	0.0005	1	outside	
+1000 Bo_c SS	1.52	1.520330650572	0.000330650572359	0.005	SE mass denominator	within	
+1000 Bo_c U AS	0.87	0.8653873774274	-0.004612622572639	0.005	SE mass denominator	within	
+1000 Bo_c C AS	2.74	2.73659517103	-0.003404828969753	0.005	SE mass denominator	within	
+2000 rotations	16.65	16.6498	-0.000199999999996	0.0005	rev	within	
+2000 Fr	55.902	55.89310454802	-0.008895451980088	0.0005	1	outside	
+2000 Bo_c SS	0.38	0.3800826626431	8.266264308976e-05	0.005	SE mass denominator	within	
+2000 Bo_c U AS	0.22	0.2163468443568	-0.00365315564316	0.005	SE mass denominator	within	
+2000 Bo_c C AS	0.68	0.6841487927576	0.004148792757562	0.005	SE mass denominator	within	
+AM-SE to SE-SE R* ratio	1.8	1.8	0	5e-05	1	within	
+gamma ratio crossover	0.3086	0.3086419753086	4.197530864203e-05	5e-05	1	within	
+U force ratio	0.5692	0.5692099788303	9.978830308288e-06	5e-05	1	within	
+U CED AA	184467.6	184467.6421333	0.04213330429047	0.05	J/m3	within	
+U overlap AA		0.0001235201164632		5e-06	% min radius	derived	
+U CED AS	221774.9	221774.9334094	0.03340937549365	0.05	J/m3	within	
+U CED SA	221774.9	221774.9334094	0.03340937549365	0.05	J/m3	within	
+U overlap AS	0.00292	0.002924071184689	4.071184688905e-06	5e-06	% min radius	within	
+U CED AW	89277.68	89277.67813653	-0.001863474855782	0.005	J/m3	within	
+U CED WA	89277.68	89277.67813653	-0.001863474855782	0.005	J/m3	within	
+U overlap AW		4.083522800431e-05		5e-06	% min radius	derived	
+U CED SS	281484.9	281484.9083469	0.008346922986675	0.05	J/m3	within	
+U overlap SS	0.00729	0.007285263816249	-4.736183751034e-06	5e-06	% min radius	within	
+U CED SW	120542.5	120542.4638078	-0.03619223729766	0.05	J/m3	within	
+U CED WS	120542.5	120542.4638078	-0.03619223729766	0.05	J/m3	within	
+U overlap SW	0.00086	0.0008607565125635	7.565125635264e-07	5e-06	% min radius	within	
+U CED WW	0	0	0	0.5	J/m3	within	
+U max overlap	0.00729	0.007285263816249	-4.736183751034e-06	5e-06	%	within	
+C CED AA	397423.5	397423.4874004	-0.01259962213226	0.05	J/m3	within	
+C overlap AA		0.0005733295933022		5e-06	% min radius	derived	
+C CED AS	325521.1	325521.0848352	-0.01516478543635	0.05	J/m3	within	
+C CED SA	325521.1	325521.0848352	-0.01516478543635	0.05	J/m3	within	
+C overlap AS	0.0063	0.006299720396416	-2.796035835969e-07	5e-06	% min radius	within	
+C CED AW	131041.7	131041.7105838	0.01058379045571	0.05	J/m3	within	
+C CED WA	131041.7	131041.7105838	0.01058379045571	0.05	J/m3	within	
+C overlap AW		8.797683178784e-05		5e-06	% min radius	derived	
+C CED SS	281484.9	281484.9083469	0.008346922986675	0.05	J/m3	within	
+C overlap SS	0.00729	0.007285263816249	-4.736183751034e-06	5e-06	% min radius	within	
+C CED SW	120542.5	120542.4638078	-0.03619223729766	0.05	J/m3	within	
+C CED WS	120542.5	120542.4638078	-0.03619223729766	0.05	J/m3	within	
+C overlap SW	0.00086	0.0008607565125635	7.565125635264e-07	5e-06	% min radius	within	
+C CED WW	0	0	0	0.5	J/m3	within	
+C max overlap	0.00729	0.007285263816249	-4.736183751034e-06	5e-06	%	within	
+N0 CED AA	0	0	0	0.5	J/m3	within	
+N0 overlap AA	0	0	0	5e-06	% min radius	within	
+N0 CED AS	0	0	0	0.5	J/m3	within	
+N0 CED SA	0	0	0	0.5	J/m3	within	
+N0 overlap AS	0	0	0	5e-06	% min radius	within	
+N0 CED AW	0	0	0	0.5	J/m3	within	
+N0 CED WA	0	0	0	0.5	J/m3	within	
+N0 overlap AW	0	0	0	5e-06	% min radius	within	
+N0 CED SS	0	0	0	0.5	J/m3	within	
+N0 overlap SS	0	0	0	5e-06	% min radius	within	
+N0 CED SW	0	0	0	0.5	J/m3	within	
+N0 CED WS	0	0	0	0.5	J/m3	within	
+N0 overlap SW	0	0	0	5e-06	% min radius	within	
+N0 CED WW	0	0	0	0.5	J/m3	within	
+N0 max overlap	0	0	0	5e-06	%	within	
+Hertz SS 1% d	1.168	1.168348567632	0.0003485676315265	0.0005	m/s	within	
+Hertz SS 1% r	0.491	0.4912300611441	0.0002300611440813	0.0005	m/s	within	
+Hertz SS tc 0.15	24.2	24.22535602249	0.02535602249126	0.05	step	within	
+Hertz SS tc 1.31	15.7	15.70486331604	0.004863316042663	0.05	step	within	
+Hertz AS 1% d	1.236	1.236338494216	0.0003384942162772	0.0005	m/s	within	
+Hertz AS 1% r	0.52	0.5198163039133	-0.0001836960866787	0.0005	m/s	within	
+Hertz AS tc 0.15	23.2	23.15358258103	-0.04641741896869	0.05	step	within	
+Hertz AS tc 1.31	15	15.01005183883	0.01005183883399	0.05	step	within	
+Hertz SW 1% d	1.304	1.304085740677	8.57406773791e-05	0.0005	m/s	within	
+Hertz SW 1% r	0.548	0.5483005122595	0.0003005122595465	0.0005	m/s	within	
+Hertz SW tc 0.15	22.2	22.18621389597	-0.01378610403343	0.05	step	within	
+Hertz SW tc 1.31	14.4	14.38292409049	-0.01707590950774	0.05	step	within	
+Hertz AA 1% d	1.524	1.524168295359	0.0001682953587705	0.0005	m/s	within	
+Hertz AA 1% r	0.641	0.6408338279053	-0.0001661720947227	0.0005	m/s	within	
+Hertz AA tc 0.15	176.3	176.2561515337	-0.04384846631083	0.05	step	within	
+Hertz AA tc 1.31	114.3	114.2636981631	-0.03630183687056	0.05	step	within	
+Hertz AW 1% d	1.398	1.398363068743	0.0003630687428207	0.0005	m/s	within	
+Hertz AW 1% r	0.588	0.5879392458645	-6.075413548934e-05	0.0005	m/s	within	
+Hertz AW tc 0.15	188.9	188.8315967963	-0.068403203684	0.05	step	outside	
+Hertz AW tc 1.31	122.4	122.4161335207	0.01613352071807	0.05	step	within	
+dry 36 h throughput		27.31481481481			step/s	derived	
+maximum 48 h throughput		20.48611111111			step/s	derived	
+dispersed initial interface lower bound	0.45	0	-0.45	0.005	mm	outside	
+A seats		336			grid sites	derived	
+S seats		60000			grid sites	derived	
+m2 span		4.99494			ms	derived	
+m2 phase2 eligible		49			endpoints	derived	
+m2 half reset eligible		24			endpoints per half	derived	
+m4 span		14.98482			ms	derived	
+m4 phase2 eligible		47			endpoints	derived	
+m4 half reset eligible		22			endpoints per half	derived	
+m7 span		29.96964			ms	derived	
+m7 phase2 eligible		44			endpoints	derived	
+m7 half reset eligible		19			endpoints per half	derived	
+burst atom rows		54599640			see label	derived	
+evolution atom rows		5487128			see label	derived	
+macro rows		35400			see label	derived	
+8.3GB per burst frame		8258706.467662			see label	derived	
+0.52GB implied bytes/atom		94.76724435807			see label	derived	
+8.3GB budget bytes per atom incl contacts		152.0156543157			see label	derived	
+5 burst observed time (ms)		0.7055			see label	derived	
+evaluation subset of full run (%)		0.1412429378531			see label	derived	

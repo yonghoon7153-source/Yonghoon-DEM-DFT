@@ -1,0 +1,27 @@
+# BLIND TABLE 2: QUARTER-SPLIT vs EIGHTH-SPLIT PAIRED COMPARISON AT 4 COMMON POSITIONS
+# Eighth-only auxiliary positions (4.390625, 4.421875, 4.453125, 4.484375 mm) excluded from paired table.
+# All 0.000000 N/m lid values are ACTUAL CONVERGED ZEROS (not missing). Percent change is UNDEFINED when quarter=0.
+
+## 2.1 Lid & Floor Normal Force Sums (fn), Signed Vertical Forces (fy) & Delta = Eighth - Quarter [N/m]
+mm      | plate | quarter_fn    | eighth_fn     | delta_fn       | pct_change | quarter_fy     | eighth_fy      | time_diff | lidy_diff
+4.40625 | lid   |      0.000000 |      0.000000 |       0.000000 |  UNDEFINED |       0.000000 |       0.000000 | 0.00E+000 | 0.00E+000
+4.40625 | floor |    644.117537 |    791.106616 |    +146.989079 |  +22.8202% |    -644.117537 |    -791.106616 | 0.00E+000 | 0.00E+000
+4.43750 | lid   |    298.912806 |  48740.543224 |  +48441.630418 | +16205.9402% |     298.912806 |   48740.543224 | 0.00E+000 | 0.00E+000
+4.43750 | floor |    812.041590 |    875.352160 |     +63.310571 |   +7.7965% |    -812.041590 |    -875.352160 | 0.00E+000 | 0.00E+000
+4.46875 | lid   |  88331.983683 |  23254.170500 |  -65077.813183 |  -73.6741% |   88331.983683 |   23254.170500 | 0.00E+000 | 0.00E+000
+4.46875 | floor |    713.128720 |    942.347386 |    +229.218666 |  +32.1427% |    -713.128720 |    -942.347386 | 0.00E+000 | 0.00E+000
+4.50000 | lid   | 100104.681722 |      0.000000 | -100104.681722 | -100.0000% |  100104.681722 |       0.000000 | 0.00E+000 | 0.00E+000
+4.50000 | floor |    938.261144 |    987.078924 |     +48.817780 |   +5.2030% |    -938.261144 |    -987.078924 | 0.00E+000 | 0.00E+000
+
+MAX_ABS_DELTA_LID  : -100104.681722 N/m (|Delta|=100104.681722 N/m) at 4.50000 mm (eighth=0.000000 ACTUAL CONVERGED ZERO vs quarter=100104.681722)
+MAX_ABS_DELTA_FLOOR: +229.218666 N/m (|Delta|=229.218666 N/m, +32.1427%) at 4.46875 mm
+
+## 2.2 All 8 New Eighth-Split Steps (Steps 22..29) Convergence & Plate Summary
+  Step 22 (4.390625 mm, EIGHTH_ONLY): conv=True, nl_iters=3, final_|R|=2.515442e-03, lid=     0.000, floor= 609.232, inside= 44640.350 N/m
+  Step 23 (4.406250 mm, COMMON_4   ): conv=True, nl_iters=17, final_|R|=7.005464e-03, lid=     0.000, floor= 791.107, inside= 11869.785 N/m
+  Step 24 (4.421875 mm, EIGHTH_ONLY): conv=True, nl_iters=2, final_|R|=1.076626e-03, lid=     0.000, floor= 606.626, inside= 19442.854 N/m
+  Step 25 (4.437500 mm, COMMON_4   ): conv=True, nl_iters=6, final_|R|=3.833342e-03, lid= 48740.543, floor= 875.352, inside= 10746.620 N/m
+  Step 26 (4.453125 mm, EIGHTH_ONLY): conv=True, nl_iters=3, final_|R|=2.875642e-04, lid= 81182.481, floor= 626.756, inside= 20379.691 N/m
+  Step 27 (4.468750 mm, COMMON_4   ): conv=True, nl_iters=3, final_|R|=4.961665e-05, lid= 23254.171, floor= 942.347, inside=  9978.950 N/m
+  Step 28 (4.484375 mm, EIGHTH_ONLY): conv=True, nl_iters=5, final_|R|=8.084945e-04, lid=  5650.348, floor= 672.174, inside= 19567.994 N/m
+  Step 29 (4.500000 mm, COMMON_4   ): conv=True, nl_iters=5, final_|R|=2.346074e-04, lid=     0.000, floor= 987.079, inside= 55767.720 N/m

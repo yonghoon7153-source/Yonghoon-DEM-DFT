@@ -1,0 +1,46 @@
+======================================================================
+LID4X FULL8 BLIND AUDIT PART 3: STEP 21 FAILURE & DISPOSITION
+======================================================================
+Failed attempted step: Step 21 (4.500 mm, t=0.0022538900000000001, dt=0.00012521599999999999 [1.00*dt])
+Termination reason: DIVERGED_MAX_IT iterations 30 | Aborted=True
+Printed nonlinear norms: count=31 (0..30), strictly_monotonic_decreasing=True
+Last 3 printed residuals (iters 28, 29, 30): 4.509068e+03 -> 4.146844e+03 -> 3.916558e+03
+
+-- Terminal Iterations (28, 29, 30) Top-8 Assembled Residuals --
+  Iter 28 (Nonlinear |R| = 4.509068e+03):
+    node 281 (disk_1_perim ) disp_y R=2069.31071517942 (x=0.19038677379963, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_y R= 1414.0273709889 (x=0.209958665673443, y=0.251320886733192)
+    node 575 (disk_3_perim ) disp_x R=-1336.76443915332 (x=0.310304105146516, y=0.251320886733192)
+    node 394 (disk_2_perim ) disp_x R=1211.62976528678 (x=0.310304105146516, y=0.249369992212954)
+    node 571 (disk_3_perim ) disp_x R= 1127.8670580308 (x=0.290732213272704, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_x R=1090.64179461336 (x=0.19038677379963, y=0.251320886733192)
+    node 106 (disk_0_perim ) disp_y R=1050.48377664688 (x=0.200172719736537, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_x R=-1042.89262278036 (x=0.209958665673443, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 69.7887%]
+  Iter 29 (Nonlinear |R| = 4.146844e+03):
+    node 281 (disk_1_perim ) disp_y R=1778.30556219992 (x=0.19038677379963, y=0.251320886733192)
+    node 575 (disk_3_perim ) disp_x R=-1185.51871213762 (x=0.310304105146516, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_y R=1180.61642811555 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_x R=1090.47990860639 (x=0.19038677379963, y=0.251320886733192)
+    node 394 (disk_2_perim ) disp_x R=1065.36008620383 (x=0.310304105146516, y=0.249369992212954)
+    node 285 (disk_1_perim ) disp_x R=-1038.21872571425 (x=0.209958665673443, y=0.251320886733192)
+    node 106 (disk_0_perim ) disp_y R=  1010.725181007 (x=0.200172719736537, y=0.250333823761457)
+    node 571 (disk_3_perim ) disp_x R=984.826096857007 (x=0.290732213272704, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 66.0325%]
+  Iter 30 (Nonlinear |R| = 3.916558e+03):
+    node 281 (disk_1_perim ) disp_y R=1560.31093318549 (x=0.19038677379963, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_x R=1083.75885773562 (x=0.19038677379963, y=0.251320886733192)
+    node 575 (disk_3_perim ) disp_x R=-1071.44421420568 (x=0.310304105146516, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_x R=-1028.69315439621 (x=0.209958665673443, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_y R=1006.78729009773 (x=0.209958665673443, y=0.251320886733192)
+    node 106 (disk_0_perim ) disp_y R= 976.31847035967 (x=0.200172719736537, y=0.250333823761457)
+    node 394 (disk_2_perim ) disp_x R=955.497117330053 (x=0.310304105146516, y=0.249369992212954)
+    node 571 (disk_3_perim ) disp_x R=877.773733969614 (x=0.290732213272704, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 61.7076%]
+
+-- Pre-Registered Disposition (Registration Table Row 3) --
+  DISPOSITION = SCHEDULE_INCOMPLETE (prefix reproduced 462/462 exact, solver terminated before 8.000 mm at Step 21 = 4.500 mm)
+  Last converged position: 4.250 mm (Step 20, original 17/32 complete, floor=471.229350 N/m, max pen=0.062086 um <= 0.100 um)
+  Failed position 4.500 mm: reactions & penetration MISSING (DIVERGED_MAX_IT/30; residuals still decreasing 4509.068 -> 4146.844 -> 3916.558)
+  Unattempted positions: 4.750..8.000 mm (14 original steps, MISSING)
+  8.000 mm completion: NO | 49-disk pressure qualification: ON HOLD

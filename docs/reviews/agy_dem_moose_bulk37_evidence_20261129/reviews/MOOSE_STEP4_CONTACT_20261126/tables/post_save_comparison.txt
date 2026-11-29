@@ -1,0 +1,36 @@
+================================================================================
+POST-SAVE CELL-BY-CELL COMPARISON: compare_after/ vs AGY BLIND VALUES
+Case: MOOSE_STEP4_CONTACT_20261126 (release 9a21c0b372eb3f607255629af528f775f80cf93f)
+================================================================================
+
+PRE-UNBLINDING FIXED SHA-256 (saved BEFORE opening compare_after/):
+  13258e7349f728cb7a9d5ef6d5726fc2a8b91e75ce95ebd3c217719827fa3d8e  code/verify_moose_step4.cs
+  70f53f4fdb203b42ca09d2d9aedd8281ee9cd3e98cb202da67dc7240c1bc194d  tables/blind_step4_integrity_baseline.txt
+  5c23f54b7d31b82bf465ba145be15f4f6793ebe77db3378a94c213f8632a2264  tables/blind_step4_classification.txt
+  ac51cdd63cb74da5cff59b3bae7eb0a85f306abac9dc9e4e666a322d2f589ae4  tables/blind_step4_alternating_detail.txt
+
+[CELL-BY-CELL COMPARISON]
+Item                                  | compare_after/comparison.json | AGY Blind Value            | Abs Diff        | Tol / Notes
+--------------------------------------|-------------------------------|----------------------------|-----------------|---------------------------
+return_sha256 (current.tar.gz)        | 2971d109...efcef7dd6          | 2971d109...efcef7dd6       | exact           | 72,118 B
+blind_inputs.zip internal SHA256SUMS  | (integrity)                   | 490/490 OK (0 bad)         | exact           | 485 cur + 5 base vs originals byte-eq
+input prefix (baseline mini.i)        | byte prefix preserved         | 7,587 B byte-identical     | 0 B             | +13,046 B diagnostic blocks only
+mesh / solver binary sha256           | identical                     | identical (6f52be1d...937) | exact           | mini.msh 68,705 B byte-eq
+step4_rows                            | 3348                          | 3348                       | 0               | 12 pairs x 9 nodes x 31 iters, 0 missing/dup
+contact_pairs / pair_nodes            | 12 / 108                      | 12 / 108                   | 0               | all 12 pairs consistent 9 node IDs
+prefix_max_abs_force_delta_N_per_m    | 0.0                           | 0.0                        | 0.0 (bit-eq)    | tol 1e-7 N/m (mini.csv byte-eq; time/lid_y 0.0 <= 1e-14)
+anchor_max_abs_force_delta_N_per_m    | 4.547473508864641e-13         | 4.5474735088646412e-13     | 0.0 (bit-eq)    | step 1..3 iter 2 node sum vs mini.csv (report: 4.55e-13)
+cycle_max_abs_printed_residual_delta  | 0.0                           | 0.0                        | 0.0             | tol 0.001 (all 31/31 iters 0..30 str-identical)
+cycle_iterations                      | [4, 30]                       | [4, 30]                    | exact           | 14 even + 13 odd = 27 iters
+alternating_states (4..30)            | [] (0 contacts)               | 0 contacts                 | 0               | 103 const open, 5 const active, 0 mixed
+alternating_active_facets (4..30)     | [inside_2 : node 557]         | [inside_2 : node 557]      | exact           | 4 other active const; 2 open nodes (inside_1:106, inside_3:573) excluded
+even count / status / facet / |R|     | 14 / [3] / [200,1] / [175.5818] | 14 / [3] / 200/1 / 1.755818e+02 | exact      | ms=3 frictional slip
+even min_force (N/m)                  | 102.9858263886747             | 102.9858263886747          | 0.0 (bit-eq)    | N/m
+even max_force (N/m)                  | 102.98582727474658            | 102.98582727474658         | 0.0 (bit-eq)    | N/m
+even mean_force (N/m)                 | 102.98582680445188            | 102.98582680445183         | 4.26e-14 (3ULP) | P3-1 sum order (report: 102.985827)
+odd count / status / facet / |R|      | 13 / [3] / [202,1] / [164.9361] | 13 / [3] / 202/1 / 1.649361e+02 | exact      | ms=3 frictional slip
+odd min_force (N/m)                   | 110.5550045922978             | 110.55500459229781         | 0.0 (bit-eq)    | N/m
+odd max_force (N/m)                   | 110.55500532202433            | 110.55500532202433         | 0.0 (bit-eq)    | N/m
+odd mean_force (N/m)                  | 110.55500488271319            | 110.55500488271318         | 1.42e-14 (1ULP) | P3-1 sum order (report: 110.555005)
+odd-even mean force delta (report.md) | 7.569178 N/m                  | 7.56917807826135 N/m       | 7.83e-8 (round) | N/m
+diagnostic status / physical status   | DIAGNOSTIC_CAPTURED / TECHNICAL_INCOMPLETE | DIAGNOSTIC_CAPTURED / TECHNICAL_INCOMPLETE | exact | 49-disk main run remains on hold

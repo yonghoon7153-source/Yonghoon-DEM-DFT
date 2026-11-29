@@ -1,0 +1,22 @@
+======================================================================
+LID4X 4.500 IT60 BLIND AUDIT PART 2: STEP 21 RESIDUALS (NON-CONVERGED)
+(NOTE: Non-converged iteration statistics, SEPARATE from physical reactions)
+======================================================================
+Step 21 (4.500 mm, dt=0.00012521599999999999 s): termination=DIVERGED_MAX_IT iterations 60, aborted=True
+Common iterations 0..30 character-for-character match vs baseline: 31/31 (EXACT=True)
+All printed norms count=61 (0..60), strictly_monotonic_decreasing=True
+Key checkpoints: iter 0=2.449569e+08, iter 30=3.916558e+03, iter 32=3.386975e+03, iter 40=3.350166e+03, iter 50=3.337031e+03, iter 59=3.316937e+03, iter 60=3.316580e+03
+Reduction rates: 30->60 = -15.3190% (-599.978); 30->32 = -13.5216%; 32->60 = -2.0784%; 40->50 = -0.3921%; 50->60 = -0.6129% (-20.451)
+4.500 mm endpoint data: reactions=MISSING, penetration=MISSING, extra_step21_node_csvs=0
+
+-- Terminal Iteration 60 Top-8 Assembled Residuals --
+  Iter 60 (Nonlinear |R| = 3.316580e+03):
+    node 281 (disk_1_perim ) disp_y R=1211.06259201583 (x=0.19038677379963, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_x R=1041.51738787407 (x=0.19038677379963, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_x R=-984.391400978331 (x=0.209958665673443, y=0.251320886733192)
+    node 398 (disk_2_perim ) disp_y R=-930.292924139941 (x=0.290732213272704, y=0.249369992212954)
+    node 106 (disk_0_perim ) disp_y R=899.057814899705 (x=0.200172719736537, y=0.250333823761457)
+    node 571 (disk_3_perim ) disp_y R=863.923438522303 (x=0.290732213272704, y=0.251320886733192)
+    node 285 (disk_1_perim ) disp_y R= 734.75185526483 (x=0.209958665673443, y=0.251320886733192)
+    node 108 (disk_0_perim ) disp_x R= -668.5086160373 (x=0.19038677379963, y=0.249369992212954)
+    [top-8 sum(R^2)/|R|^2 = 62.9775%]

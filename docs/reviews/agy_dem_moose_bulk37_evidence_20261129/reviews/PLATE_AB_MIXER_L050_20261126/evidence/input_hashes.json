@@ -1,0 +1,46 @@
+{
+  "request_id": "PLATE_AB_MIXER_L050_20261126",
+  "verdict": "PASS",
+  "p1_count": 0,
+  "p3_count": 2,
+  "input_package": {
+    "filename": "agy_plate_AB_mixer_L050_20261126.zip",
+    "sha256": "d66f77651d2d58c79b57a78051ca6275699622f8dc9f6c95b96274c53ecb9bb7",
+    "manifest_sha256sums_sha256": "5cb75d00685dc5c194db30df57b8c8680f68056b52a0165040d47130866d1bfd",
+    "manifest_entries_verified": 57,
+    "manifest_entries_failed": 0
+  },
+  "suyoung_A": {
+    "archive_sha256": "2eeab4d53c1db8633c8eb16dc969d814ab25a7d13cb2f00fcc8a8979e10e0f4d",
+    "release_pin": "63e104b0774402ab0d11fc2c1c997fc331ba4555",
+    "summary_json_sha256": "96e043bbdc262ce6a6c4af81bebc021138fa5735a23da0f0db3f86fbe9da7e95",
+    "arms_bit_exact": "15/15",
+    "pairs_bit_exact": "6/6",
+    "total_steps": 65332
+  },
+  "suyoung_B": {
+    "archive_sha256": "6143b2d0428d771b10eb5a9c42b989309e5f09a519ec03407a5ecb89dc62656f",
+    "registration_pin": "10ac979f5ca21a33514e8154307ca3dfe04c12b3",
+    "release_pin": "1a2fc4a5fc31a372940b4bb740ca11c057b89307",
+    "summary_json_sha256": "da7dcf0da185863def069495b4dcefd6e883bd203482587b9d24034b90211ab6",
+    "prefix_byte_matches": "4/4",
+    "events_matched": "172/172",
+    "max_diff_all_204_cells_MPa": 2.7755575615628914e-17,
+    "dispositions": {
+      "16_32": "SAME_DIRECTION",
+      "24_48": "SAME_DIRECTION"
+    }
+  },
+  "mixer_L050": {
+    "geometry_zip_sha256": "5c8502522bc94aa821ec45df3349932aee1e883a347665d60227ad8bd3eeabf3",
+    "full_native_tar_sha256": "483c1e2fac1a0a2776c97a4d93bcfc99dbe55e18f417b6070597d882bc10ca7a",
+    "report_tar_sha256": "86299bb478ad9f767ada90defcc73d038e8bc5787b58975cad917fc7a53ac124",
+    "return_json_sha256": "11bc40835ef2d3ed427584e0685412b0f936e50a1d8b35e8a5586609820004b6",
+    "native_101_frames_vs_npy_bit_exact": "101/101",
+    "frames_100_particle_count_diff": 0,
+    "mean_se_frac_in_clusters": 0.7319738195607016,
+    "mean_se_attached_any_frac": 0.13246374473063188,
+    "mean_lo_hi_se_clusters": [0.7317686923899233, 0.732177030597632],
+    "mean_lo_hi_se_attached": [0.13203493414550516, 0.13282206176001934]
+  }
+}

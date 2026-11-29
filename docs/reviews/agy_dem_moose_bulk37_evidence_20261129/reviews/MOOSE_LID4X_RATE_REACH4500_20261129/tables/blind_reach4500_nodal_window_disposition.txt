@@ -1,0 +1,38 @@
+=== BLIND TABLE 3: ALL-ROW NODAL AUDIT, REGISTERED LAST-8 WINDOW & SEPARATE DISPOSITIONS (ITEMS 3 & 4) ===
+
+[3.1 Full Saved-History 22-Pair x 32-Unique-Node Audit]
+candidate_reach   : 39 rows x 22 = 858 CSVs (27456 node samples); unique32_bad=0; nonfinite=0; max|sum(fn)-csv|=0.000E+000 N/m (max_rel=0.000E+000); neg_fn=0
+                    signed fy check: max|lid_fy-lid_fn|=0.000E+000, max|floor_fy+floor_fn|=0.000E+000; t=0 raw gap max=-11.615712 um (open gap <0 -> pos_pen=0.000000 um)
+                    max positive pen: 0.059266 um at step 36 (disp=3.875000 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=0, pairs=0, nodes=0 [0..4.0625 mm saved; 4.125..4.500 mm UNMEASURED/MISSING]
+prefix_local      : 29 rows x 22 = 638 CSVs (20416 node samples); unique32_bad=0; nonfinite=0; max|sum(fn)-csv|=0.000E+000 N/m (max_rel=0.000E+000); neg_fn=0
+                    signed fy check: max|lid_fy-lid_fn|=0.000E+000, max|floor_fy+floor_fn|=0.000E+000; t=0 raw gap max=-11.615712 um (open gap <0 -> pos_pen=0.000000 um)
+                    max positive pen: 0.041710 um at step 28 (disp=2.875000 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=0, pairs=0, nodes=0 [0..2.875 mm saved; >2.875 mm OUT_OF_SCOPE]
+schedule_halfspeed: 27 rows x 22 = 594 CSVs (19008 node samples); unique32_bad=0; nonfinite=0; max|sum(fn)-csv|=0.000E+000 N/m (max_rel=0.000E+000); neg_fn=0
+                    signed fy check: max|lid_fy-lid_fn|=0.000E+000, max|floor_fy+floor_fn|=0.000E+000; t=0 raw gap max=-11.615712 um (open gap <0 -> pos_pen=0.000000 um)
+                    max positive pen: 0.037663 um at step 26 (disp=2.750000 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=0, pairs=0, nodes=0 [0..2.750 mm saved; 2.875..4.500 mm UNMEASURED/MISSING]
+fullspeed_eighth  : 30 rows x 22 = 660 CSVs (21120 node samples); unique32_bad=0; nonfinite=0; max|sum(fn)-csv|=0.000E+000 N/m (max_rel=0.000E+000); neg_fn=0
+                    signed fy check: max|lid_fy-lid_fn|=0.000E+000, max|floor_fy+floor_fn|=0.000E+000; t=0 raw gap max=-11.615712 um (open gap <0 -> pos_pen=0.000000 um)
+                    max positive pen: 0.101975 um at step 22 (disp=4.390625 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=1, pairs=2, nodes=2 [0..4.500 mm saved; 4.390625mm inside_0_1 n106=0.101975 & inside_2_3 n573=0.101968]
+
+[3.2 Registered Last-8 Reference Window (scope/final_window.json: eighth4500 4.390625 .. 4.500000 mm)]
+Note: Strictly evaluated on eighth4500's 8 registered positions (NOT candidate_reach's last 8 rows). 8-point mean requires all 8 valid & defined.
+  disp=4.390625 mm | full8: lid_P=0.000000 MPa, flr_P=0.003036 MPa, imb=1.000000 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.406250 mm | full8: lid_P=0.000000 MPa, flr_P=0.003942 MPa, imb=1.000000 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.421875 mm | full8: lid_P=0.000000 MPa, flr_P=0.003023 MPa, imb=1.000000 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.437500 mm | full8: lid_P=0.242864 MPa, flr_P=0.004362 MPa, imb=0.964715 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.453125 mm | full8: lid_P=0.404515 MPa, flr_P=0.003123 MPa, imb=0.984678 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.468750 mm | full8: lid_P=0.115871 MPa, flr_P=0.004696 MPa, imb=0.922109 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.484375 mm | full8: lid_P=0.028154 MPa, flr_P=0.003349 MPa, imb=0.787372 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+  disp=4.500000 mm | full8: lid_P=0.000000 MPa, flr_P=0.004918 MPa, imb=1.000000 | cand_reach: MISSING(POST_FAIL_UNATTEMPTED) | prefix_local: MISSING(OUT_OF_SCOPE)
+Window summary: fullspeed_eighth valid=8/8, defined=8/8, lid_zero=4/8, 8-pt mean imbalance=0.957359 (95.7359%)
+                candidate_reach  valid=0/8 (8/8 post-failure unattempted), lid_zero=MISSING, 8-pt mean imbalance=MISSING
+                common (full8 & cand) valid=0/8 -> 8-pt mean=MISSING, common-subset stats=NONE (0 rows); rear-window HOLD remains active.
+
+[4. Separate 5-Way Judgments & Official Pre-Registered Technical Disposition (Item 4)]
+Official Technical Disposition (per scope/registration.md): SCHEDULE_INCOMPLETE
+  (Registration rule: '앞부분 재현 뒤 4.500 mm 전 비수렴 종료. 마지막 수렴·첫 실패·뒤 미시도를 구분.')
+1) Convergence / Reach        : SCHEDULE_INCOMPLETE — prefix 29 rows reproduced; converged to 4.0625 mm (step 38, 39 saved rows, 16/18 orig 0.25mm = 16/32 of 8mm); failed at step 39 (4.125 mm, DIVERGED_LINE_SEARCH 56 NL iters, |R|=2.562204e+00); steps 40..59 (20 steps, 4.1875..4.500 mm) post-failure unattempted; 4.500 mm NOT reached.
+2) Penetration & Contact Check: WITHIN_LIMIT_ON_SAVED_RANGE_ONLY — candidate_reach max positive pen=0.059266 um at step 36 (3.875000 mm, inside_0_1 node 106; <=0.100 um, 0 exceedances, 0 neg_fn, 0 nonfinite, 32 unique nodes/pair); 4.125..4.500 mm UNMEASURED/MISSING.
+3) Timestep (dt) Effect       : EXTENDED_REACH_ONLY_THEN_NEW_FAILURE — keeping 2.750->2.8125->2.875 mm split extended reach from 2.750 to 4.0625 mm, but failed at 4.125 mm; last saved 4.0625 mm shows lid=0 MPa (actual converged zero), floor=0.049529 MPa, imbalance=100.0%; dt-convergence NOT established.
+4) Velocity Effect            : DESCRIPTIVE_OBSERVATION_ONLY (is_pure_velocity_control=false) — local dt differs from fullspeed_eighth; comparison with fullspeed_eighth is descriptive only, not a pure velocity control.
+5) Quasi-Static & Scope Hold  : UNDETERMINED (candidate_for_further_quasistatic_check=false) — registered last-8 common valid=0/8; rear-window HOLD not lifted; 8 mm extension, 49-disk, and paper adoption remain HOLD/OUT_OF_SCOPE.

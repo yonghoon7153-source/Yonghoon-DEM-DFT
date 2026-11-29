@@ -1,0 +1,27 @@
+============================================================
+EDGE NORMAL BLIND AUDIT PART 3: 4..30 SEPARATION & RESIDUALS
+============================================================
+------------------------------------------------------------
+RUN: BASELINE
+  Counts: even=14 (within=91), odd=13 (within=78), cross=182
+  Projection distance (m): within_even_max=6.4857410374994359E-14, within_odd_max=5.3587441927898147E-14, cross_min=5.8732471786605881E-06 (5.8732471786605878 um), cross_max=5.873247195115715E-06 (5.8732471951157148 um), separated(1e-12 m)=True
+  Directed normal angle (atan2): within_even_max=7.944173097129692E-12 rad (4.5516759018690317E-10 deg), within_odd_max=6.4738214788917503E-12 rad (3.7092264806163827E-10 deg)
+  Directed normal angle cross:   min=0.19420843491294004 rad (11.127323666352611 deg), max=0.19420843492735804 rad (11.127323667178702 deg), separated(1e-10 rad)=True
+  Node 557 normal force (N/m): even=[102.9858263886747, 102.98582727474658] mean=102.98582680445183 | odd=[110.55500459229781, 110.55500532202433] mean=110.55500488271318 | |odd_mean - even_mean|=7.5691780782613449
+  Global printed |R| (4..30): even=[175.58179999999999, 175.58179999999999] distinct=[1.755818e+02] | odd=[164.93610000000001, 164.93610000000001] distinct=[1.649361e+02]
+  Global |R| cross diff (182 pairs)=[10.645699999999977, 10.645699999999977] | consec diff (26 steps)=[10.645699999999977, 10.645699999999977] | last |R| (iter 30)=1.755818e+02 (175.58179999999999)
+------------------------------------------------------------
+RUN: CANDIDATE
+  Counts: even=14 (within=91), odd=13 (within=78), cross=182
+  Projection distance (m): within_even_max=1.276193054443661E-10, within_odd_max=3.1270320156945697E-12, cross_min=7.315254631622645E-06 (7.3152546316226452 um), cross_max=7.3153751946615504E-06 (7.3153751946615504 um), separated(1e-12 m)=True
+  Directed normal angle (atan2): within_even_max=2.6660429141255055E-08 rad (1.5275300698015044E-06 deg), within_odd_max=6.5390104767547308E-10 rad (3.7465770250987435E-08 deg)
+  Directed normal angle cross:   min=0.0030145591002283165 rad (0.17272151353583745 deg), max=0.0030145864145585057 rad (0.17272307853167751 deg), separated(1e-10 rad)=True
+  Node 557 normal force (N/m): even=[110.71860244576595, 110.71893202102724] mean=110.7186264480987 | odd=[110.78055483741379, 110.78056328706022] mean=110.78056217888366 | |odd_mean - even_mean|=0.061935730784952625
+  Global printed |R| (4..30): even=[336.90010000000001, 336.90929999999997] distinct=[3.369001e+02,3.369093e+02] | odd=[336.45400000000001, 336.45420000000001] distinct=[3.364540e+02,3.364542e+02]
+  Global |R| cross diff (182 pairs)=[0.44589999999999463, 0.45529999999996562] | consec diff (26 steps)=[0.44589999999999463, 0.45529999999996562] | last |R| (iter 30)=3.369001e+02 (336.90010000000001)
+------------------------------------------------------------
+COMPARISON RATIOS (CANDIDATE vs BASELINE, ITERS 4..30):
+  Cross-min normal angle reduction: 98.447771% (from 11.127324 deg to 0.172722 deg); cross-max reduction: 98.447757%
+  Mean normal-force delta reduction: 99.181738% (from 7.5691780782613449 to 0.061935730784952625 N/m)
+  Global residual oscillation width: baseline=10.645699999999977 vs candidate cross=[0.44589999999999463, 0.45529999999996562] (consec=[0.44589999999999463, 0.45529999999996562])
+  Global residual magnitude (iter 30): baseline=1.755818e+02 -> candidate=3.369001e+02 (ratio=1.918764x, +91.8764%)

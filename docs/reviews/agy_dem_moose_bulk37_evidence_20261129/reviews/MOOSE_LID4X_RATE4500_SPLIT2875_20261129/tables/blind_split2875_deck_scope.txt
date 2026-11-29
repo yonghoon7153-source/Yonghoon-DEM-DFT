@@ -1,0 +1,40 @@
+=== BLIND TABLE 1: SINGLE CHANGE, EXECUTION SCOPE, DECK & GUARDS (ITEM 1) ===
+
+[1.1 Scope & Registration Integrity]
+registration.md SHA-256   : 969fa1393300d3d208e373782cf073ceb63dd19bcecefe3dc501ff732493de2c (vs registration.sha256: EXACT_MATCH=True)
+final_window.json count   : 8 positions (4.390625 .. 4.500000 mm, from eighth4500)
+
+[1.2 Unloaded Initial State, Geometry & Solver Identity]
+mini.msh SHA-256          : base=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b, cand=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b (EXACT_MATCH=True)
+base_mesh_sha256          : base=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f, cand=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f (EXACT_MATCH=True)
+width_m                   : base=0.20069087894614654 m, cand=0.20069087894614654 m (diff=0.000E+000)
+solver.sha256             : base=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937, cand=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937 (EXACT_MATCH=True)
+input_check.txt           : base=Syntax OK, cand=Syntax OK
+mini.csv row 0 (t=0)      : base(t=0, lid_y=0, sum22=0), cand(t=0, lid_y=0, sum22=0)
+
+[1.3 Deck Sections & Physics Preservation]
+Top-level sections        : base=20, cand=20, byte_identical=18/20
+Differing sections        : [12] Executioner vs Executioner; [19] UserObjects vs UserObjects
+Plate velocity [Functions]: base=-0.9982743731749959 m/s, cand=-0.9982743731749959 m/s (EXACT_MATCH=True; [Functions] byte_identical=True)
+Contact 22 pairs          : [Contact] byte_identical=True; lid=4e11 (4/4), other=1e11 (18/18), inside fric=0.5 (6/6), wall/plate frictionless (16/16)
+Executioner fixed params  : solve_type=PJFNK/PJFNK, nl_rel_tol=1e-6/1e-6, nl_abs_tol=2e-7/2e-7, nl_max_its=60/60, line_search=bt/bt, dtmin=7.6694846684778832e-06/7.6694846684778832e-06, abort_on_solve_fail=true/true
+TimeIntegrator            : NewmarkBeta beta=0.25/0.25, gamma=0.5/0.5
+Kernels/Materials/Outputs : byte_identical=True (density=1000, E_disk=1e7, nu=0.45, yield=4e5, E_wall=1e10, nu_wall=0.3, InertialForce, Outputs unchanged)
+
+[1.4 Single Variable & Scope-Derived Time Sequence Verification]
+Baseline schedule         : 59 timestamps (num_steps=58), end_time=0.0045077787439216947 s -> planned target 4.500000 mm
+Candidate schedule        : 29 timestamps (num_steps=28), end_time=0.0028799697530610827 s -> planned target 2.875000 mm (local scope limit)
+Prefix [0..26] (0..2.750) : 27 timestamps exact match (max|t_cand - t_base| = 0.000E+000 s)
+Local split [2.750->2.875]: dt_base=0.00012521607622004681 s -> dt_cand_1=6.26080381100234E-05 s (ratio=0.500000000000000), dt_cand_2=6.26080381100234E-05 s (ratio=0.500000000000000)
+Inserted midpoint [idx 27]: t=0.0028173617149510593 s (disp=2.812500 mm), err vs midpoint=0.000E+000 s; endpoint [idx 28] err vs t_base[27]=0.000E+000 s
+Remove inserted idx 27    : leaves 28 timestamps matching ONLY baseline prefix [0..27] (0..2.875 mm, max diff=0.000E+000 s); does NOT restore full 59-timestamp 4.500 mm schedule (31 trailing baseline timestamps 3.000..4.500 mm omitted by local scope limit).
+end_time & num_steps check: end_time == t_base[27] (diff=0.000E+000 s), num_steps=28 == 27+1 (strictly derived from local scope limit + 1 split)
+
+[1.5 Verification Guards ([UserObjects] Terminators)]
+Baseline Terminators      : 1 (hs_guard_0)
+Candidate Terminators     : 27 (hs_guard_0 .. hs_guard_26); hs_guard_0 exact byte match=True
+Guard properties          : fail_mode=HARD (27/27), registered tolerances (1e-14s / 1e-12m / 1e-7 N/m) (27/27), solver guard_hits=0; verification-only, zero physics/solver relaxation.
+
+[1.6 Execution Metadata (run.txt & solver.log, separating loaded solver vs syntax check)]
+Baseline  : SOLVER_INVOCATIONS=1, INPUT_CHECK_INVOCATIONS=not_listed, RETRIES=0, WALL_LIMIT=300s, CPU=0, wall=37s (solver=33.92s), SOLVER_RC=1
+Candidate : SOLVER_INVOCATIONS=1, INPUT_CHECK_INVOCATIONS=1, RETRIES=0, WALL_LIMIT=300s, CPU=0, wall=21s (solver=19.14s), SOLVER_RC=0

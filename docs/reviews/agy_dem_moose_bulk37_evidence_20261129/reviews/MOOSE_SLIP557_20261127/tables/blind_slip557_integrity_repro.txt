@@ -1,0 +1,18 @@
+============================================================
+SLIP 557 BLIND AUDIT PART 1: INTEGRITY, PREFIX & 67520 DOFS
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1260, bad=0
+Input prefix byte-identical: True (baseline=26319 B, observed=27512 B, appended=1193 B)
+  baseline mini.i sha256 = 5ac85ead0fa35d43b06342a9c12f8c5e5f60e299fc244d1b739fe29a48a3b7d0
+  observed mini.i sha256 = 9a242a0a22ad76d0e0e02d818998bd889b6afd7c6419b042f6bd8344dcb30861
+  appended top-level blocks: [AuxVariables], [AuxKernels], [VectorPostprocessors]
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.csv (0..3 steps): rows=4, byte_identical=True, max_time_diff=0.000000E+000, max_lid_y_diff=0.000000E+000, max_48force_diff=0.000000E+000 N/m
+Common trace CSVs (baseline vs observed): total=605, byte_identical=605, byte_diff=0
+  Step 1: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 2: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 3: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 4: base_iters=31 (conv=False, fail=DIVERGED_MAX_IT/30), obs_iters=31 (conv=False, fail=DIVERGED_MAX_IT/30)
+All 40 printed |R| comparison: exact_str=40/40, max_abs_diff=0.000000E+000; obs norm recon max_rel=1.365721E-007, max_abs=4.793646E-003
+All 67,520 signed DOF residuals (baseline vs observed): total=67520, exact_str=67520, missing=0, dup=0, non_finite=0, max_abs_diff=0.000000E+000

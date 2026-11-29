@@ -1,0 +1,20 @@
+SUYOUNG_B_BLIND_INDEPENDENT_TABLE (no run/summary.json, no compare_last)
+tarA_sha256=2eeab4d53c1db8633c8eb16dc969d814ab25a7d13cb2f00fcc8a8979e10e0f4d
+tarB_sha256=6143b2d0428d771b10eb5a9c42b989309e5f09a519ec03407a5ecb89dc62656f
+internal_sha256sums_non_summary: ok=20 bad=0
+=== 4 ARMS PREFIX, EVENTS & BALANCE VERIFICATION ===
+R1-G1-PLATE-P-V4-16: steps=514 prefix_match=True hashes_ok=True section_issue=null | evGeo=step167 evMult=step167(proj1) evPress=step167
+  balances: proj1_wg=4.87E-021 proj1_sp=0.00E+000 proj2_wg=0.00E+000 proj2_sp=0.00E+000 bot_nat=2.12E-022 top_nat=2.12E-022 whole_res=5.09E-020 (frac=2.55E-008) recon_diff=0.00E+000/0.00E+000
+R1-G1-PLATE-P-V4-32: steps=1027 prefix_match=True hashes_ok=True section_issue=null | evGeo=step343 evMult=step343(proj1) evPress=step374
+  balances: proj1_wg=3.23E-021 proj1_sp=0.00E+000 proj2_wg=0.00E+000 proj2_sp=0.00E+000 bot_nat=5.29E-023 top_nat=5.29E-023 whole_res=1.08E-019 (frac=5.42E-008) recon_diff=0.00E+000/0.00E+000
+R1-G1-PLATE-P-V4-24: steps=796 prefix_match=True hashes_ok=True section_issue=null | evGeo=step254 evMult=step254(proj1) evPress=step255
+  balances: proj1_wg=2.44E-021 proj1_sp=0.00E+000 proj2_wg=0.00E+000 proj2_sp=0.00E+000 bot_nat=1.06E-022 top_nat=1.06E-022 whole_res=8.14E-020 (frac=4.07E-008) recon_diff=0.00E+000/0.00E+000
+R1-G1-PLATE-P-V4-48: steps=1592 prefix_match=True hashes_ok=True section_issue=null | evGeo=step525 evMult=step525(proj1) evPress=step574
+  balances: proj1_wg=4.50E-021 proj1_sp=0.00E+000 proj2_wg=0.00E+000 proj2_sp=0.00E+000 bot_nat=5.29E-023 top_nat=5.29E-023 whole_res=2.04E-019 (frac=1.02E-007) recon_diff=0.00E+000/0.00E+000
+=== PAIR COMPARISONS AT REGISTERED DISPLACEMENTS (MPa, coarse - fine) ===
+16_32 common_detection (u=0.0010483643673264015, u/D=0.010483643673264015): bottom=0.0068131441270874987 lower=0.0068131441270874987 upper=0 recon_fine=0.0060386028022836463 recon_coarse=0.0062726956382647883 res_fine=-0.00077454132480385244 res_coarse=-0.00054044848882271246 | dpyL=0.0066816755271909955 cut=0.00064307272490734743 cutC=0.00040897988892620724 other=0
+16_32 endpoint (u=0.00287879734022517, u/D=0.0287879734022517): bottom=0.044498311196463358 lower=0.044498311196463546 upper=0 recon_fine=0.043823723439800816 recon_coarse=0.044139562880975695 res_fine=-0.00067458775666272687 res_coarse=-0.00035874831548784168 | dpyL=0.020232425629628414 cut=-0.0235912978101724 cutC=-0.023907137251347285 other=0
+16_32 ENDPOINT DISPOSITION = SAME_DIRECTION (lower=0.044498311196463546, recon_fine=0.043823723439800816, recon_coarse=0.044139562880975695)
+24_48 common_detection (u=0.0010726580157671278, u/D=0.010726580157671278): bottom=0.0040460418692647247 lower=0.0040460418692647142 upper=0 recon_fine=0.0040482453401988888 recon_coarse=0.0042341242610949761 res_fine=2.2034709341757085E-06 res_coarse=0.00018808239183026323 | dpyL=-0.00206689986551771 cut=-0.0061151452057166024 cutC=-0.0063010241266126879 other=0
+24_48 endpoint (u=0.0029750375628941755, u/D=0.029750375628941755): bottom=0.054477624039453859 lower=0.054477624039453505 upper=0 recon_fine=0.054252158524224305 recon_coarse=0.053777259201547765 res_fine=-0.0002254655152292101 res_coarse=-0.00070036483790574487 | dpyL=0.058226078386396422 cut=0.0039739198621721317 cutC=0.0044488191848486708 other=0
+24_48 ENDPOINT DISPOSITION = SAME_DIRECTION (lower=0.054477624039453505, recon_fine=0.054252158524224305, recon_coarse=0.053777259201547765)

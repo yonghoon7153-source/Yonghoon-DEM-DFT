@@ -1,0 +1,18 @@
+============================================================
+PAIR RHS BLIND AUDIT PART 1: IDENTITY, PREFIX & HISTORY
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1136, bad=0
+Input prefix byte-identical: True (baseline=21923 B, observed=26319 B, appended=4396 B)
+  baseline mini.i sha256 = 7e6bfa396bea78a9748acbe3d73fcccef0468f544811438a55f7a07c1c4f4a7a
+  observed mini.i sha256 = 5ac85ead0fa35d43b06342a9c12f8c5e5f60e299fc244d1b739fe29a48a3b7d0
+  appended top-level blocks: [AuxVariables], [AuxKernels], [VectorPostprocessors], [Outputs]
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.csv (0..3 steps): rows=4, byte_identical=True, max_time_diff=0.000000E+000, max_lid_y_diff=0.000000E+000, max_48force_diff=0.000000E+000 N/m (tol 1e-7)
+Common trace CSVs (baseline vs observed): total=521, byte_identical=521, byte_diff=0 []
+  Step 1: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 2: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 3: base_iters=3 (conv=True, fail=NONE), obs_iters=3 (conv=True, fail=NONE)
+  Step 4: base_iters=31 (conv=False, fail=DIVERGED_MAX_IT/30), obs_iters=31 (conv=False, fail=DIVERGED_MAX_IT/30)
+All steps 1..4 printed |R| match: exact_str=40/40, max_abs_diff=0.000000E+000
+Step 4 converged reactions: ABSENT in both runs (TECHNICAL_INCOMPLETE, 3/32 completed, 49-disk on hold); diagnostic observation = COMPLETE.

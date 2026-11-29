@@ -1,0 +1,18 @@
+==================================================================
+SPLIT4750 L2 BLIND AUDIT PART 3: LOG ORDER, TARGETS & DISPOSITION
+==================================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=4d40da3d56d90e9210c34588bc51be6bb70523fc | SOURCE_SHA256=77a17b5733e87fda273f7860a5598bd2b5884833104cfb5421f50340869d7db0 | PRIOR_SHA256=169d718f8fccdc0026a1e8bd2762d3616e21536c2310ce8818745a747f32d03d | CPU=0 | LINE_SEARCH=l2 | MIDPOINT_MM=4.625 | TARGET_MM=4.750 | INTERVALS=22 | SCHEDULED_TIMES=23 | PREFIX_FORCE_VALUES=252 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T07:15:42Z | 2026-11-27T07:15:44Z | SOLVER_RC=0 | READER_RC=0
+Wall time: 2.0 s (limit 300 s), CPU=0, RETRIES=0, step_cuts=0, SOLVER_RC=0, READER_RC=0
+-- Solver.log Step 1 comparison (bt baseline vs l2 candidate) --
+  Baseline (bt) Step 1 printed |R|: 0:3.371263e+04, 1:5.371808e+01, 2:3.962924e-03
+  Candidate (l2) Step 1 printed |R|: 0:3.371263e+04(rel_recon=1.87E-008), 1:5.371808e+01(rel_recon=8.74E-008), 2:2.967462e-03(rel_recon=1.13E-008)
+  Candidate Step 1 event ordering: Solve Converged! (line 5153) -> SPLIT4750_PREFIX_MISMATCH_1 (line 5158) -> strictly AFTER: True
+  Any step >= 2 attempted in solver.log: False (max attempted step=1)
+-- Target positions breakdown --
+  1) Midpoint 4.625 mm (step 21, 18.5*dt): attempted=False, saved=False, verdict=UNDETERMINED (l2 effect in target interval unassessed)
+  2) Endpoint 4.750 mm (step 22, 19.0*dt): attempted=False, saved=False, verdict=UNDETERMINED (l2 effect in target interval unassessed)
+-- Pre-Registered Disposition (Registration table Row 4) & Separate Status --
+  OUTCOME = PREFIX_NOT_REPRODUCED (Row 4: prefix reaction mismatch at row 1 [0.250 mm], lid_0 & lid_1 +0.00031957 N/m > 1e-7 N/m; l2 effect at 4.625/4.750 mm UNDETERMINED).
+  Reference 2x2 tangential_penalty model: last converged position remains 4.500 mm (18/32 original steps, floor_sum=915.365920 N/m); 4.625 & 4.750 mm reactions MISSING.
+  Original all-kinematic 2x2 model: remains 5/32 original steps (1.250 mm) + 1.375 mm aux midpoint; 1.500 mm missing.
+  49-disk production status: ON HOLD.

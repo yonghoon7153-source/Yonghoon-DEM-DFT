@@ -1,0 +1,42 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- split4750_reference.tar.gz:
+  size=3023455 B, sha256=169d718f8fccdc0026a1e8bd2762d3616e21536c2310ce8818745a747f32d03d
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, split4750_result.json
+- split4750_l2_observed.tar.gz:
+  size=96153 B, sha256=4d6e20660a0a61fdb718c7281b800af3bf386ac1322dbf546d8a585e8c0099f7
+  blind comparison: 62/62 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, split4750_l2_result.json
+  source.tar.gz sha256=77a17b5733e87fda273f7860a5598bd2b5884833104cfb5421f50340869d7db0 (MATCH)
+  prior.csv == baseline/mini.csv (byte-identical MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment: PREFIX_NOT_REPRODUCED vs PREFIX_NOT_REPRODUCED (EXACT)
+- Counts & timing:
+  elapsed_seconds: 2.0 vs 2.0 (EXACT)
+  stored_rows: 2 vs 2 (EXACT)
+  matched_rows: 1 vs 1 (EXACT)
+  reproduced_force_values: 12 vs 12 (EXACT)
+  first_mismatch_mm: 0.2500000000000002 vs 0.2500000000000002 (EXACT)
+  accepted_newton_corrections: 2 vs 2 (EXACT)
+  last_norm: 2.967462e-03 vs 2.967462e-03 (EXACT)
+- Exceedances on Row 1 (abs tol 1e-7 N/m, 2/12):
+  lid_0 (1st): ref=2336.846018181854, cand=2336.846337748994, diff=+0.00031956713974068407 N/m, rel=+1.367515e-05% (EXACT)
+  lid_1:       ref=2336.846018173491, cand=2336.846337740782, diff=+0.0003195672911715519  N/m, rel=+1.367515e-05% (EXACT)
+- Row 1 9-node raw CSV cross-check (0001_0002):
+  maximum_node_sum_difference: 4.547474e-13 vs 4.547473508864641e-13 N/m (EXACT)
+- Targets:
+  midpoint_attempted (4.625 mm): False vs false (EXACT)
+  endpoint_attempted (4.750 mm): False vs false (EXACT)
+
+3. OPERATOR JSON (split4750_l2_result.json) CROSS-CHECK
+- assessment=PREFIX_NOT_REPRODUCED, solver_rc=0, guard_row=1,
+  first_mismatch=lid_0(row 1), last_converged_mm=0.2500000000000002,
+  prefix_force_values_checked=12, midpoint_N_per_m=null, endpoint_N_per_m=null -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: nl_rel_tol=1e-6 stopping ball vs 1e-7 N/m absolute gate; saved 2 rows vs reproduced 1 row distinction).

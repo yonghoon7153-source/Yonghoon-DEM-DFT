@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T05:41:59Z
+b61174ecde370b94693b4432faa51e3b0d161e0aabf549c88fc5bceeb3c88e9c  code/verify_moose_tangential_penalty32.cs
+3fc767f62f4d01882ab34476ddc0c3b269aacb95f750b2f09f39f62b471d2990  tables/blind_tp32_deck_prefix.txt
+b764eafa2f24d23a04709a94a5794bc8777684b11bbb6e2e775a5dee876e7c91  tables/blind_tp32_floor_and_nodes.txt
+90dd0972d55604dcbd1d1f62312dd58eb287abd15b29f31cf8cfb46ac73e24a8  tables/blind_tp32_failure_disposition.txt

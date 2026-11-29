@@ -1,0 +1,46 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- split4750_reference.tar.gz:
+  size=3023455 B, sha256=169d718f8fccdc0026a1e8bd2762d3616e21536c2310ce8818745a747f32d03d
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, split4750_result.json
+- bt_recover4500_observed.tar.gz:
+  size=4669313 B, sha256=ad2346ad7b88c98030d854e8483fffc146593d98e8732d54a215c144a568add3
+  blind comparison: 1786/1786 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (2): result.json, source.tar.gz
+  source.tar.gz sha256=a9afedd4ff69bc5b6d5a34c7c687f3b776d97117df7749a195c0a3d89e5305f9 (MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment: BT_RECOVERY_4P500_REPRODUCED vs BT_RECOVERY_4P500_REPRODUCED (EXACT)
+- Direct run & checkpoints:
+  elapsed_seconds: 18.0 vs 18.0 (EXACT)
+  direct_rows: 21 vs 21 (EXACT)
+  direct_forces: 252 vs 252 (EXACT)
+  direct_table_byte_equal: True vs true (EXACT)
+  checkpoint_files: 19->6, 20->6 (EXACT; 19 copied 6/6 byte-identical to replay/input_cp)
+- Recovery replay:
+  recovered_from_step: 19 vs 19 (EXACT)
+  recovered_solve_step: 20 vs 20 (EXACT; 1 step solved)
+  recovered_newton_corrections: 9 vs 9 (EXACT)
+  direct_last_residual: 1.213827e-06 vs 1.213827e-06 (EXACT)
+  replay_last_residual: 1.216602e-06 vs 1.216602e-06 (EXACT)
+- Endpoint 4.500 mm reactions & contact states:
+  time_difference_s: 0.0 vs 0.0 (EXACT)
+  motion_difference_m: 0.0 vs 0.0 (EXACT)
+  direct_floor_sum_N_per_m: 915.36592037777621 vs 915.3659203777762 (EXACT)
+  replay_floor_sum_N_per_m: 915.36592037798346 vs 915.3659203779835 (EXACT)
+  delta_replay_minus_direct (12/12 contacts): ALL 12 EXACT to 15 digits
+  max_abs_force_difference: 5.746188e-09 vs 5.746187525801361e-09 N/m at inside_3 (EXACT)
+  max_replay_node_sum_error: 3.637979e-12 vs 3.637978807091713e-12 N/m (EXACT)
+  contacts Step 19: 108 samples, 16 active (0 diffs) (EXACT)
+  contacts Step 20: 108 samples, 20 active (0 diffs between ref, direct, replay) (EXACT)
+
+3. OPERATOR JSON (result.json) CROSS-CHECK
+- assessment=BT_RECOVERY_4P500_REPRODUCED, direct_rc=0, replay_rc=0, direct_rows=21,
+  replay_log_steps=[[20,9]], replay_contact_samples=108, differences=[] -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: sub-1e-8 N/m recovery perturbation underscores paired bt baseline in follow-up; cumulative prefix vs freshly solved Step 20 & scope boundary).

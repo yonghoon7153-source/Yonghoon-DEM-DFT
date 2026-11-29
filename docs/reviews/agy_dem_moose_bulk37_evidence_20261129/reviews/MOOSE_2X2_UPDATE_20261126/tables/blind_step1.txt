@@ -1,0 +1,40 @@
+============================================================
+MOOSE STEP 1 BLIND INDEPENDENT VERIFICATION
+============================================================
+-- inputs/SHA256SUMS verification --
+  OK   step1_disk.i  expected=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb  actual=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb
+  OK   make_disk_msh.py  expected=7932f60d24c0de283998dc65bd8e69093380c38ca2f7c1d5b8adcad6fea2ea4a  actual=7932f60d24c0de283998dc65bd8e69093380c38ca2f7c1d5b8adcad6fea2ea4a
+  OK   check_step1.py  expected=50c31f66f5092d55ef767911a3c8f845bf4703f91d51019b70d18a2c15d1e8c0  actual=50c31f66f5092d55ef767911a3c8f845bf4703f91d51019b70d18a2c15d1e8c0
+  OK   run_step1.sh  expected=80086ca020a094e2a6eedc0717197c11213e0afec57516b9324198396f9ed650  actual=80086ca020a094e2a6eedc0717197c11213e0afec57516b9324198396f9ed650
+Summary: ok=4, bad=0
+-- step1_disk.i byte comparison --
+Compare inputs/step1_disk.i (6605 B, sha256=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb) vs m13/step1_disk.i (6605 B, sha256=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb) => byte_equal=True
+Compare inputs/step1_disk.i (6605 B, sha256=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb) vs m26/step1_disk.i (6605 B, sha256=0c8ec7d232a118feba3d902bb3041b70f50763a872977492de45dd0086a211fb) => byte_equal=True
+------------------------------------------------------------
+Mesh: m13
+  rc=0, total_rows=408 (initial_t0=True, step_rows=407), end_time=407, contiguous_dt1=True, all_finite=True
+  run.log: converged_count=407, fail_hits=0, abort_hits=0, diverged_hits=0 => C=PASS
+  A0_mesh_json=0.007803612880645132 m^2, A0_csv_ref=0.0078036128806450999 m^2, rel_diff=4.113E-015 (tol 1e-9), h0=0.10034544000000001 m, K=33333333.33333334 Pa
+  first_contact_step=7, first_active_step=10, active_rows=398/407 (threshold 1% max |F_bot| = 288.14786294572002 N/m, max |F_bot| = 28814.786294572001 N/m at step 407)
+  P1 (tol 1e-3, denom=max(|F_top|,|F_bot|)): max=9.5098362832890712E-13 (9.509836E-013) at step 10 [denom=|F_bot|: 9.509836E-013] => PASS
+  P2_yy (tol 1e-2, denom=|F_bot|*h/A):       max=0.0012513830585179318 (1.251383E-003) at step 55 => PASS
+  P2_xx (tol 1e-2, denom=|<sigma_yy>|):      max=0.00098691642132444214 (9.869164E-004) at step 395 => PASS
+  P4 (tol 1e-3, A0=mesh_json):               max=0.00029685828286231397 (2.968583E-004) at step 407 [A0=csv_ref: 0.0002968582828664218] => PASS
+  Report-only: max_sigma_b=288147.86294571997 Pa (0.28814786294571998 MPa), end_u=0.02035 m (u/D=0.20349999999999999)
+  Report-only: max_plate_x_ratio=6.331962E-013, max_symy_ratio=1.405569E-012, max_symx_ratio=1.183291E-012, nl_its_max=8, nl_its_sum=1541, max_svm_over_sy=1
+------------------------------------------------------------
+Mesh: m26
+  rc=0, total_rows=408 (initial_t0=True, step_rows=407), end_time=407, contiguous_dt1=True, all_finite=True
+  run.log: converged_count=407, fail_hits=0, abort_hits=0, diverged_hits=0 => C=PASS
+  A0_mesh_json=0.0078413712263648485 m^2, A0_csv_ref=0.0078413712263649005 m^2, rel_diff=6.637E-015 (tol 1e-9), h0=0.10034544000000001 m, K=33333333.33333334 Pa
+  first_contact_step=7, first_active_step=10, active_rows=398/407 (threshold 1% max |F_bot| = 294.80181743984997 N/m, max |F_bot| = 29480.181743984998 N/m at step 407)
+  P1 (tol 1e-3, denom=max(|F_top|,|F_bot|)): max=8.4602279069984536E-13 (8.460228E-013) at step 11 [denom=|F_bot|: 8.460228E-013] => PASS
+  P2_yy (tol 1e-2, denom=|F_bot|*h/A):       max=0.00045807418079950437 (4.580742E-004) at step 392 => PASS
+  P2_xx (tol 1e-2, denom=|<sigma_yy>|):      max=0.00031012550940462381 (3.101255E-004) at step 407 => PASS
+  P4 (tol 1e-3, A0=mesh_json):               max=0.0001195377250166451 (1.195377E-004) at step 407 [A0=csv_ref: 0.00011953772500998376] => PASS
+  Report-only: max_sigma_b=294801.81743984995 Pa (0.29480181743984996 MPa), end_u=0.02035 m (u/D=0.20349999999999999)
+  Report-only: max_plate_x_ratio=6.124756E-013, max_symy_ratio=1.039008E-012, max_symx_ratio=1.205674E-012, nl_its_max=11, nl_its_sum=2158, max_svm_over_sy=1
+------------------------------------------------------------
+P6 (m13 vs m26, REPORT_ONLY, sigma_b = |F_bot_y|/D, D=0.1 m):
+  Including t=0 row: common_u=[0, 0.02035] m, union_knots=408, max_abs_diff=22042.128792185009 Pa (0.02204212879218501 MPa) at u=0.0028 m (step ~56.0), fine_max_common=294801.81743984995 Pa (0.29480181743984996 MPa), ratio=0.074769311070079766 (7.476931%)
+  Steps t=1..407:    common_u=[5.0000000000000002E-05, 0.02035] m, union_knots=407, max_abs_diff=22042.128792185009 Pa (0.02204212879218501 MPa) at u=0.0028 m (step ~56.0), fine_max_common=294801.81743984995 Pa (0.29480181743984996 MPa), ratio=0.074769311070079766 (7.476931%)

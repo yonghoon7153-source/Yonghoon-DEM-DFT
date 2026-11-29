@@ -1,0 +1,22 @@
+============================================================
+HALFSTEP BT BLIND AUDIT PART 1: IDENTITY, 1-LINE DIFF & SCHEDULE
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1110, bad=0 (baseline=742, observed=368)
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.i line-by-line diff: base=31681 B (1400 lines, sha256=bf43325eb7b591f2ee2757d421c93ab796ce3b4f9b1f386fbb78d90fff60b08b), obs=31679 B (1400 lines, sha256=95e457a452aa0aea207ee002fa0c39e9012f0885b9254661f1a167bfe9ed78be)
+  Total differing lines = 1 (exact 1-line none->bt change: True)
+    line 404: BASE='  line_search = none' | OBS='  line_search = bt'
+  Preserved deck settings: solve_type=PJFNK, nl_rel_tol=1e-6, nl_abs_tol=2e-7, nl_max_its=30, lid_expr=-1.9965487463499918*t, mu_entries=4 (all=0.5: True)
+  time_sequence = '0 0.00012521607622004708 0.00025043215244009416 0.00037564822866014124 0.00043825626677016481 0.00050086430488018832'
+-- Observed run.txt & log-CSV joined schedule (distinguishing halfstep step index vs original 4th lid position) --
+  run.txt: DEVELOPMENT_ONLY | RELEASE=c280b76c2e710edb023eab010a4e891850b878f4 | SOURCE_SHA256=9d6277fc286832995e0070ac212c6fcc9f7c6a17677aecd89e1b2ece216377c8 | PRIOR_SHA256=101cfcdf1e39e5fa9471a93923a2b0ad4a8ec8da69b02a725676c4bc26c9b7c5 | CPU=0 | LINE_SEARCH=bt | TARGET_MM=1.000 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T01:41:38Z | 2026-11-27T01:41:41Z | SOLVER_RC=0 | READER_RC=0
+  Observed solver.log: attempts=5, converged=5, step_cuts=0, terminator_msgs=0, abort_msgs=0
+  Baseline solver.log: attempts=5, converged=4 (Step 5 failed: DIVERGED_MAX_IT/30)
+  calc_step | orig_pos_label           | target_t (s)           | log_t (s)   | iters | conv  | saved_t (s)            | saved_lid_y (m)          | last_|R|
+          0 | initial (0*dt, 0.000mm)  |                      0 | 0 (init)    |     0 | INIT  |                      0 |                        0 | INIT
+          1 | orig step 1 (1*dt, 0.250mm) | 0.00012521607622004708 | 0.000125216 |     2 | TRUE  | 0.00012521607622004711 |  -0.00025000000000000022 | 3.962924e-03
+          2 | orig step 2 (2*dt, 0.500mm) | 0.00025043215244009416 | 0.000250432 |     2 | TRUE  | 0.00025043215244009422 |  -0.00050000000000000034 | 8.557716e-04
+          3 | orig step 3 (3*dt, 0.750mm) | 0.00037564822866014124 | 0.000375648 |     2 | TRUE  | 0.00037564822866014119 |  -0.00075000000000000034 | 1.554115e-03
+          4 | halfstep 1 (3.5*dt, 0.875mm) | 0.00043825626677016481 | 0.000438256 |     2 | TRUE  | 0.00043825626677016481 |  -0.00087500000000000056 | 1.969935e-02
+          5 | orig step 4 end (4*dt, 1.000mm) | 0.00050086430488018832 | 0.000500864 |     8 | TRUE  | 0.00050086430488018832 |   -0.0010000000000000011 | 4.446625e-04

@@ -1,0 +1,44 @@
+============================================================
+HALFSTEP BLIND AUDIT PART 1: IDENTITY, DECK DIFF & PREFIX 0..3
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1433, bad=0 (baseline=691, observed=742)
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.i comparison: baseline=27756 B (1350 lines, sha256=4cdf17a42357d8f381bcdff479c01b4699f36624aa299b317aa26ecd0b9b51ee), observed=31681 B (1400 lines, sha256=bf43325eb7b591f2ee2757d421c93ab796ce3b4f9b1f386fbb78d90fff60b08b)
+  All non-timing/non-guard lines (mesh/contact/friction/BC/speed/solver/outputs) 100% identical: True
+  Baseline timing lines replaced (3):
+    -   dt = 0.00012521607622004708
+    -   dtmin = 0.00012521607622004708
+    -   num_steps = 32
+  Observed timing lines + guard blocks added (52 lines):
+    +   end_time = 0.00050086430488018832
+    +   dtmin = 6.1355877347823065e-05
+    +   num_steps = 5
+    +   [TimeStepper]
+    +     type = TimeSequenceStepper
+    +     time_sequence = '0 0.00012521607622004708 0.00025043215244009416 0.00037564822866014124 0.00043825626677016481 0.00050086430488018832'
+    +   []
+    + [Postprocessors]
+    +   [hs_clock]
+    +     type = TimePostprocessor
+    +     outputs = none
+    +     execute_on = 'INITIAL TIMESTEP_END'
+    +   []
+    + []
+    + [UserObjects]
+    +   [hs_guard_0]
+    + (... total 52 lines including hs_clock and hs_guard_0..3)
+  Registered schedule check: time_sequence count=6 (expected 6), max |t_k - m_k*dt| = 0.000000E+000 s
+  end_time=0.00050086430488018832 (diff vs 4*dt = 0.000000E+000 s), dtmin=6.1355877347823065e-05 (ratio to 0.5*dt = 0.9800), num_steps=5
+  Preserved physics checks: lid_speed_1.99654874635_present=False, friction_coeff_entries=4 (all=0.5: True), hs_guards_present=4/4 (HARD/ERROR)
+mini.csv prefix 0..3 comparison (base rows=4, obs rows=5): raw_line_exact=4/4, max_time_diff=0.000000E+000 s (tol 1e-14), max_lid_y_diff=0.000000E+000 m (tol 1e-12), max_48force_diff=0.000000E+000 N/m (tol 1e-7) -> PREFIX_PASS=True
+Common initial + Steps 1..3 raw trace CSVs (baseline vs observed): total=157, byte_identical=157, diff=0 []
+Steps 1..3 solver.log reproduction (base vs obs): norms exact_str=9/9 (max_diff=0.000000E+000), signed DOFs exact_str=15192/15192 (missing=0, max_diff=0.000000E+000)
+-- Observed run.txt & solver.log full execution audit --
+  run.txt: DEVELOPMENT_ONLY | RELEASE=1aeaa58f21acce66e9409c0d56c980e234e5f546 | SOURCE_SHA256=4707eb861ea48b6e041b3d39e311defecbe9f87fb7a3926be7cd12b84c2f63a7 | PRIOR_SHA256=79fbc8632dc211571827ec3c44624518f221dd92e692b84a013604dda7355f04 | CPU=0 | ORIGINAL_ENDPOINT=4 | HALF_INTERVALS=2 | STEP_LIMIT=5 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T01:19:23Z | 2026-11-27T01:19:32Z | SOLVER_RC=1 | READER_RC=0
+  Attempted time steps in observed solver.log: count=5, step_cuts=0, terminator_msgs=0, abort_msgs=0
+    Attempt #1 (Step 1): time=0.000125216 (dt=0.000125216), iters=3 (0..2), conv=True, fail=NONE/0, last_|R|=3.962924e-03, bad_dof_blocks=0, norm_recon_max_rel=8.740E-008
+    Attempt #2 (Step 2): time=0.000250432 (dt=0.000125216), iters=3 (0..2), conv=True, fail=NONE/0, last_|R|=8.557711e-04, bad_dof_blocks=0, norm_recon_max_rel=1.133E-007
+    Attempt #3 (Step 3): time=0.000375648 (dt=0.000125216), iters=3 (0..2), conv=True, fail=NONE/0, last_|R|=1.554129e-03, bad_dof_blocks=0, norm_recon_max_rel=1.026E-007
+    Attempt #4 (Step 4): time=0.000438256 (dt=6.2608e-05), iters=3 (0..2), conv=True, fail=NONE/0, last_|R|=1.969930e-02, bad_dof_blocks=0, norm_recon_max_rel=1.968E-007
+    Attempt #5 (Step 5): time=0.000500864 (dt=6.2608e-05), iters=31 (0..30), conv=False, fail=DIVERGED_MAX_IT/30, last_|R|=2.729777e+02, bad_dof_blocks=0, norm_recon_max_rel=1.526E-007

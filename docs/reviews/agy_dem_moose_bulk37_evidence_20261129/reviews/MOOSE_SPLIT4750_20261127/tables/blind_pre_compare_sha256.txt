@@ -1,0 +1,6 @@
+# Pre-unblinding SHA-256 lock (sealed BEFORE opening originals/ or compare_after/)
+# Sealed UTC: 2026-11-27T06:40:30Z
+2edc23b82632a2e6732bf0549e484f1d7160ecb428c22a0be05de012101ddd8f  code/verify_moose_split4750.cs
+e47dd135fd38612119ba576be19a80aa24bddb6ecddc375fbf4d64d7f5532c12  tables/blind_split4750_deck_prefix.txt
+6ba8056caacdd51fd1e90d378f267e3f10521cfa3977a55d955abd62814cac25  tables/blind_split4750_nodes_halfsteps.txt
+dca22f8e8d934dfb598ce5511055fd0ef3fee8278f16f900b9220f46acb585e3  tables/blind_split4750_disposition.txt

@@ -1,0 +1,51 @@
+============================================================
+POST-SAVE COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & ORIGINALS
+============================================================
+1. Pre-unblinding SHA-256 verification (sealed BEFORE opening originals/ or compare_after/):
+   - code/verify_moose_two_normals.cs               : 3d6578f2bc43ca73405174ddb40420cc4fbf4713a63cf15f3e6fb8d7a652e676
+   - tables/blind_two_normals_deck_prefix.txt       : 1afcbb6c69d05d68f05caa146573d79201b114f2e04540f3b5287320c275d5fd
+   - tables/blind_two_normals_verdict.txt           : b3ee6920f2ba0558cfaebfff2795586036c37d798fc19e197d274c38bdf5771e
+   - tables/blind_two_normals_bonus_108.txt         : ec34ba916ddff459714d803f8536ac8137e7d9380887ca72947d083501d370d2
+
+2. Outer package & raw TAR integrity check (originals/ vs blind_inputs.zip):
+   - Outer AGY_MOOSE_TWO_NORMALS_20261127.zip (3,719,717 B):
+     sha256 = 8d02134133de356b821b09477a5c4ea09afd3d638410b6be6653077874a85819
+   - Outer SHA256SUMS: 8/8 OK, 0 BAD
+   - blind_inputs.zip internal SHA256SUMS: 1,484/1,484 OK (878 baseline + 606 observed), 0 BAD
+   - originals/split1500_reference.tar.gz (1,136,845 B):
+     sha256 = d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d (MATCHES SHA256SUMS, comparison.json prior_sha256, prior SPLIT1500 review)
+     vs blind_inputs.zip baseline/: 878/878 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - originals/two_normals_observed.tar.gz (726,128 B):
+     sha256 = 07938c06a016055316162f9fcbd380538886a9e2f70b0d3970ec22be1363ea5f (MATCHES SHA256SUMS, comparison.json return_sha256, report.md)
+     vs blind_inputs.zip observed/: 606/606 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - Total raw TAR vs blind_inputs.zip exact byte match: 1,484/1,484 (100.0%)
+   - Observed run.txt: DEVELOPMENT_ONLY, RELEASE=d7cecc948f3b3641ba85981590032dc09eec6489,
+     SOURCE_SHA256=d0924ad416395c9d864c904e0794f06acc924a441e8e7d5f6f4f696d92f2fd0c,
+     PRIOR_SHA256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d,
+     CPU=0, LINE_SEARCH=bt, TARGET_MM=1.500, INTERVALS=8, STORED_TIMES=9, PREFIX_FORCE_VALUES=96,
+     CONTACTS=inside_1,inside_3, NORMAL_SMOOTHING_DISTANCE=0.1, WALL_SECONDS=300, RETRIES=0,
+     2026-11-27T04:45:54Z..04:45:59Z (5 s), SOLVER_RC=1, READER_RC=0.
+
+3. Cell-by-cell comparison (Blind C# vs compare_after/comparison.json & compare_after/report.md):
+   Field                                            | Blind C# Audit                    | compare_after (JSON / report.md)   | Match
+   -------------------------------------------------+-----------------------------------+------------------------------------+------
+   assessment                                       | ENDPOINT_NOT_CONVERGED            | ENDPOINT_NOT_CONVERGED             | EXACT
+   contact deck diff                                | inside_1 & inside_3 +normal_smoothing_distance=0.1 only; inside_2 & other 9 identical | identical | EXACT
+   mini.msh & solver.sha256                         | byte-identical                    | byte-identical                     | EXACT
+   mini.csv (0..1.375 mm, 8 rows, 96 forces)        | byte-identical (max_diff = 0.0)   | byte-identical (max_diff = 0.0)    | EXACT
+   prefix_equal_printed_norms (Steps 1..7)          | 28/28 exact string match          | 28                                 | EXACT
+   prefix_trace_files / byte_equal / byte_diff      | 480 / 452 / 28                    | 480 / 452 / 28                     | EXACT
+   prefix_trace byte-only vs numeric diff cells     | 28 byte-only (contact_inside_3_nodes_0001..0007_*, id=573, nf_inside_3: '0' vs '-0', ms=0), 0 numeric diffs | 28 signed-zero cells (exact same 28 files/node/col) | EXACT
+   last_converged (calc_step 7, 1.375 mm) reactions | lid=21799.15193496939, inside=428.6933212386948, left=447.745761794584, right=447.7526600500136, floor=0 | IDENTICAL | EXACT
+   max_node_sum_difference_N_per_m (0007_0002)      | 1.819e-12 (std double) / 3.90e-12 (exact decimal) | 3.638e-12 (math.fsum) | EQUIV (<< 1e-7 tol; P3-1)
+   candidate_failure (Step 8, 1.500 mm)             | DIVERGED_LINE_SEARCH (6), 0..6 (7 norms, last=3.092933e+01), endpoint_N_per_m=null | IDENTICAL | EXACT
+   baseline_failure (Step 8, 1.500 mm)              | DIVERGED_LINE_SEARCH (22), 0..22 (23 norms, last=3.074278e+01) | IDENTICAL | EXACT
+   bonus baseline last-3 (20,21,22) 108 nodes       | state_chg=0; active_ABA=2 (inside_1:106 250/1-248/1-250/1, inside_3:573 344/1-346/1-344/1) | IDENTICAL | EXACT
+   bonus candidate last-3 (4,5,6) 108 nodes         | state_chg=0; active_ABA=2 (inside_1:106 248/1-250/1-248/1, inside_3:573 344/1-346/1-344/1) | IDENTICAL | EXACT
+   original_steps_completed / 32-step / 49-disk     | 5 / False / ON HOLD               | 5 / false / ON HOLD                | EXACT
+
+4. Summary of findings:
+   - P1 (blocking): 0
+   - P2 (methodological/interpretation): 0
+   - P3 (minor precision/context notes): 1
+     * P3-1: At 1.375 mm (0007_0002), max |mini.csv - 9-node sum| is 1.819e-12 N/m (standard double), 3.638e-12 N/m (Python math.fsum), and 3.900e-12 N/m (exact decimal sum) due to 15-digit formatting of ~10,900 N/m lid forces in mini.csv (all 4-5 orders below 1e-7 N/m). Applying normal_smoothing_distance=0.1 to inside_1 and inside_3 shifted 1.500 mm line-search failure from iter 22 to iter 6 without eliminating active A-B-A facet alternation on inside_1:106 and inside_3:573, supporting candidate rejection under pre-registered rules.

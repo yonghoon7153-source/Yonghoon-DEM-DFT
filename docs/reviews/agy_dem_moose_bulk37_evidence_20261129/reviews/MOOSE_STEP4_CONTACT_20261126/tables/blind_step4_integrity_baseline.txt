@@ -1,0 +1,23 @@
+============================================================
+STEP 4 CONTACT DIAGNOSTIC: INTEGRITY & BASELINE COMPARISON
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=490, bad=0
+blind_zip vs originals byte match: current ok=485/bad=0, baseline ok=5/bad=0
+Input prefix byte-identical: True (baseline mini.i=7587 B, current mini.i=20633 B, appended=13046 B)
+  baseline mini.i sha256 = a0e9a1377ddce67f16f569a0de1a6b0ea3e825f71a0b7d48f44658de220b34b6
+  current  mini.i sha256 = 08431d95e352a2aed16efb0b1995f371c65f7945d7592241b6024f1303450764
+Mesh mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+Solver binary sha256 match: True (baseline=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937, current=6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+Appended top-level MOOSE blocks in current/mini.i: [AuxVariables], [AuxKernels], [VectorPostprocessors], [Outputs]
+mini.csv (steps 0..3): base_rows=4, cur_rows=4, byte_identical=True
+  max_time_diff=0.000000E+000 (tol 1e-14), max_lid_y_diff=0.000000E+000 (tol 1e-14), max_12force_diff=0.000000E+000 N/m (tol 1e-7, at NONE)
+solver.log step 4: base_fail=DIVERGED_MAX_IT (30 iters), cur_fail=DIVERGED_MAX_IT (30 iters)
+  step 4 residual comparison (0..30, 31 pts): exact_str_matches=31/31, max_abs_diff_0_30=0.000000E+000, max_abs_diff_4_30=0.000000E+000 (tol 0.001)
+-- Steps 1..3 last-iteration node force sum vs TIMESTEP_END mini.csv --
+  step 1 iter 2 lid_0    : node_sum=2336.8460181818537  mini.csv=2336.8460181818541  abs_diff=4.547474E-013 N/m
+  step 1 iter 2 lid_1    : node_sum=2336.8460181734908  mini.csv=2336.8460181734908  abs_diff=0.000000E+000 N/m
+  step 2 iter 2 lid_0    : node_sum=3529.6128589565687  mini.csv=3529.6128589565692  abs_diff=4.547474E-013 N/m
+  step 2 iter 2 lid_1    : node_sum=3529.6128589511854  mini.csv=3529.612858951185  abs_diff=4.547474E-013 N/m
+  step 3 iter 2 lid_0    : node_sum=4730.6486347469399  mini.csv=4730.6486347469399  abs_diff=0.000000E+000 N/m
+  step 3 iter 2 lid_1    : node_sum=4730.6486347269511  mini.csv=4730.6486347269511  abs_diff=0.000000E+000 N/m
+MAX_STEP1_3_NODESUM_VS_MINI_CSV_DIFF = 4.5474735088646412E-13 (4.547474E-013) N/m at step 1 iter 2 lid_0

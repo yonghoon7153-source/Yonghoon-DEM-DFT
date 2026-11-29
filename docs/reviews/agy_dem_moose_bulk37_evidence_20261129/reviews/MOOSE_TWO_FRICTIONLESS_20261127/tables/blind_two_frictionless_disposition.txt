@@ -1,0 +1,14 @@
+============================================================
+TWO FRICTIONLESS BLIND AUDIT PART 3: DISPOSITION & SCOPE
+============================================================
+PRE_REGISTERED_OUTCOME = DIAGNOSTIC_ENDPOINT_CONVERGED (Registration table row 1: prefix matches + 1.500 mm converged)
+  Next step per registration: record diagnostic reactions of the two-frictionless model; investigate tangential sticking constraint formulation while maintaining physical mu=0.5.
+What can / cannot be stated for each model:
+  1) Two-frictionless diagnostic model (inside_1, inside_3 frictionless; inside_0, inside_2 remain mu=0.5):
+     - Reproduces 0..1.375 mm (8 rows, 96 forces, 480 trace files, 28 printed norms) with 0.0 diff.
+     - Converges at 1.500 mm in 3 Newton updates (|R|=5.813287e-07), measuring lid=18,721.89 N/m, inside=858.40 N/m, walls=1,275.93 N/m, floor=0 N/m.
+     - Because inside_1 and inside_3 were modified simultaneously, cannot attribute failure to a single pair individually; does NOT replace the physical mu=0.5 model.
+  2) Original physical mu=0.5 model (split1500):
+     - 1.500 mm endpoint reactions remain MISSING / UNMEASURED (DIVERGED_LINE_SEARCH at iter 22).
+     - Original 32-step status: 5/32 original steps completed (1.250 mm, plus aux midpoint 1.375 mm).
+     - 49-disk production status: ON HOLD.

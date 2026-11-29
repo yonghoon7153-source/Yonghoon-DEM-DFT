@@ -1,0 +1,22 @@
+# BLIND TABLE 3: CANDIDATE FULL-RANGE PENETRATION AUDIT & SEPARATE VERDICTS
+# Candidate saved range: 30 rows (Steps 0..29, 0..4.50000 mm), 660 pair-step files, 21,120 nodal records
+
+## 3.1 Nodal Sum, Negative Force & Penetration Limit (0.100 um) Audit
+saved_rows=30, saved_pair_files=660, total_nodal_records=21120
+max_32node_sum_diff_all=3.637979E-012 N/m (Step 18 lid_1)
+negative_normal_force_records=0/21120
+penetration_exceed_0.100um_records=2/21120
+  EXCEEDANCE: Step 22 (4.390625 mm) inside_0_1:node 106, pen=0.101975 um (1.0197x limit), fn=10197.490410 N/m
+  EXCEEDANCE: Step 22 (4.390625 mm) inside_2_3:node 573, pen=0.101968 um (1.0197x limit), fn=10196.813458 N/m
+global_max_pen=0.101975 um (1.0197x limit) at Step 22 (4.390625 mm) inside_0_1:node 106
+  group_max_pen floor : 0.004955 um at Step 29 (4.500000 mm) floor_2:node 428
+  group_max_pen lid   : 0.060927 um at Step 25 (4.437500 mm) lid_3:node 541
+  group_max_pen inside: 0.101975 um at Step 22 (4.390625 mm) inside_0_1:node 106
+  group_max_pen left  : 0.029166 um at Step 27 (4.468750 mm) left_1:node 267
+  group_max_pen right : 0.029166 um at Step 27 (4.468750 mm) right_3:node 525
+
+## 3.2 Separate Verdicts & Quasi-Static Interpretability Scope
+original_steps_completed=18/32 (last original=4.50000 mm), auxiliary_positions=11 (total saved rows=30 incl step 0)
+1) Convergence (8 new steps & 4.500 mm endpoint): CONVERGED (29/29 attempted steps converged, SOLVER_RC=0, 0 cutbacks, 0 retries, 0 guard trips; prefix 484/484 reproduced).
+2) Penetration limit (0.100 um over saved range): EXCEEDED (2 disk-disk nodes at Step 22 4.390625 mm, max=0.101975 um > 0.100 um; 0 negative normal forces).
+3) Time-step sensitivity & quasi-static pressure scope: STRONG TIME-STEP SENSITIVITY CONFIRMED — halving dt over 4.375..4.500 mm flips endpoint lid reaction from 100,104.682 N/m to actual converged 0.000 N/m (Delta=-100104.682 N/m) and shifts floor reaction upward at all 4 common positions (+5.20% at 4.500 mm, up to +32.14% at 4.46875 mm). Consequently, a quasi-static pressure curve CANNOT be established from these transient NewmarkBeta plate reactions. 8.000 mm full run and 49-disk qualification remain on HOLD.

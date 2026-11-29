@@ -1,0 +1,43 @@
+================================================================
+TANGENTIAL PENALTY BLIND AUDIT PART 2: 1.500 mm ENDPOINT CHECK
+================================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=0ff3be01ceec4238c666d310a217ce3d9d71e5cb | SOURCE_SHA256=5766da178d7dc976fc9193236c165b79216e4b744b5bff86b0b9686f27aea9b8 | PRIOR_SHA256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d | CPU=0 | LINE_SEARCH=bt | TARGET_MM=1.500 | INTERVALS=8 | STORED_TIMES=9 | PREFIX_FORCE_VALUES=96 | CONTACTS=inside_1,inside_3 | MODEL=coulomb | MU=0.5 | FORMULATION=tangential_penalty | PENALTY=1e8 | ORIGINAL_KINEMATIC_ENDPOINT=UNMEASURED | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T05:18:19Z | 2026-11-27T05:18:24Z | SOLVER_RC=0 | READER_RC=0
+Wall time from run.txt: 5.0 s (limit 300 s); Observed solver.log: attempted=8, converged=8, failed=0, saved_csv_rows=9, step_cuts=0, terminator_msgs=0, abort_msgs=0
+-- 1.500 mm (Calc Step 8, 6.0*dt = 0.0007512964573202825 s) Baseline vs Candidate --
+  BASELINE (original kinematic mu=0.5, split1500):        converged=False, fail=DIVERGED_LINE_SEARCH/22, last_|R|=3.074278e+01, csv_row_saved=False (REACTIONS MISSING / UNMEASURED)
+  CANDIDATE (inside_1/3 tangential_penalty, mu=0.5):      converged=True, newton_updates=6 (0..6, 7 norms), last_|R|=4.588508e-04, csv_row_saved=True, SOLVER_RC=0, READER_RC=0
+  Candidate Step 8 all printed |R| (0..6): 0:5.962072e+04(dofs=1688,rel_recon=7.68E-008), 1:1.529538e+03(dofs=1688,rel_recon=2.38E-008), 2:1.148880e+02(dofs=1688,rel_recon=1.63E-007), 3:1.134873e+02(dofs=1688,rel_recon=2.08E-007), 4:1.133551e+02(dofs=1688,rel_recon=1.61E-007), 5:2.811300e+01(dofs=1688,rel_recon=1.34E-007), 6:4.588508e-04(dofs=1688,rel_recon=9.21E-008)
+-- Candidate Step 8 inside_1:106 and inside_3:573 trajectory (iters 0..6) --
+  iter 0: inside_1:106 [ms=0,el/side=250/1,nf=0] | inside_3:573 [ms=0,el/side=344/1,nf=0]
+  iter 1: inside_1:106 [ms=2,el/side=250/1,nf=0] | inside_3:573 [ms=3,el/side=344/1,nf=12.9323155225]
+  iter 2: inside_1:106 [ms=1,el/side=250/1,nf=89.6157003879] | inside_3:573 [ms=3,el/side=346/1,nf=102.815169942]
+  iter 3: inside_1:106 [ms=1,el/side=250/1,nf=89.6085309213] | inside_3:573 [ms=3,el/side=344/1,nf=102.745322716]
+  iter 4: inside_1:106 [ms=1,el/side=250/1,nf=89.6085302685] | inside_3:573 [ms=3,el/side=346/1,nf=102.75023081]
+  iter 5: inside_1:106 [ms=1,el/side=250/1,nf=89.6085304205] | inside_3:573 [ms=1,el/side=344/1,nf=101.603215113]
+  iter 6: inside_1:106 [ms=1,el/side=250/1,nf=89.6085304314] | inside_3:573 [ms=1,el/side=344/1,nf=100.235486583]
+  Candidate saved row 8: time=0.00075129645732028248 s (diff_vs_6dt=0.000E+000 s), lid_y=-0.0015000000000000009 m (diff_vs_-1.500mm=8.674E-019 m, diff_vs_-v*t=8.674E-019 m)
+-- Candidate 1.500 mm 12 reactions vs last converged iter (0008_0006) 9-node raw CSV sums --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | active_detail
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | -
+inside_1   |     89.608530431421812 |     89.608530431421812 |   0.000000E+000 |                  1 | n106(ms=1,250/1)
+inside_2   |     668.74492608800529 |     668.74492608800529 |   0.000000E+000 |                  1 | n557(ms=1,200/1)
+inside_3   |     100.23548658324169 |     100.23548658324172 |   2.842171E-014 |                  1 | n573(ms=1,344/1)
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | -
+left_1     |     637.95522633894598 |     637.95522633894598 |   0.000000E+000 |                  1 | n267(ms=2,600/0)
+lid_0      |     9360.7362240473376 |     9360.7362240473376 |   0.000000E+000 |                  3 | n249(ms=2,554/0) n251(ms=2,553/0) n253(ms=2,551/0)
+lid_1      |     9361.1541211893746 |     9361.1541211893746 |   0.000000E+000 |                  3 | n539(ms=2,570/0) n541(ms=2,568/0) n543(ms=2,567/0)
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | -
+right_1    |     637.97654149745586 |     637.97654149745586 |   0.000000E+000 |                  1 | n525(ms=2,617/0)
+  Finite candidate reactions: 12/12; 9-node bad_files=0; max |mini.csv - 9node_sum| = 2.842171E-014 N/m (exact decimal sum max diff = 1.000000E-013 N/m)
+-- Candidate 1.500 mm 5 contact-group normal force sums (N/m, 2D unit thickness) --
+  1) Lid    (lid_0 + lid_1):     18721.890345236712 N/m
+  2) Inside (inside_0..3):       858.58894310266885 N/m (inside_1=89.608530431421812, inside_2=668.74492608800529, inside_3=100.23548658324169)
+  3) Left   (left_0 + left_1):   637.95522633894598 N/m
+  4) Right  (right_0 + right_1): 637.97654149745586 N/m
+  5) Floor  (floor_0 + floor_1): 0 N/m [CONVERGED MEASURED 0 IN TANGENTIAL_PENALTY CANDIDATE ONLY]
+  All-12 total:                  20856.411056175784 N/m
+Model attribution:
+  - Converged floor=0 N/m at 1.500 mm belongs ONLY to the tangential_penalty candidate (inside_1 & inside_3 formulation=tangential_penalty, mu=0.5, penalty=1e8; 0..1.375 mm floor=0 belongs to both models).
+  - Endpoint 1.500 mm MISSING (UNMEASURED) belongs to the original kinematic mu=0.5 model (split1500, DIVERGED_LINE_SEARCH at iter 22).

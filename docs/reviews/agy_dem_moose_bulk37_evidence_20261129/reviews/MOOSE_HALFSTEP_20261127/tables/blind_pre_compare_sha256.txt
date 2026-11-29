@@ -1,0 +1,5 @@
+# Pre-unblinding SHA-256 hashes (computed strictly from scope/ and blind_inputs.zip before opening originals/ or compare_after/)
+a4d12de3e0e6d0a57a2946f309fded87d3cb8959007153e2b0fc2d2c441a9d74  code/verify_moose_halfstep.cs
+8979ae6a510a65c1b2c44b5b9b9bee10931f29a5b1484c0c86a139a2bce2fc7f  tables/blind_halfstep_identity_prefix.txt
+793a6709c6b18cad08dc2253ab9c5b6e8c740bf0dd5ef898838e8942e67b6578  tables/blind_halfstep_reactions_nodes.txt
+5dded4b26ef5fd38224c4599e7b9cb6b7f5748d7a266fd4338287b4227d72d0a  tables/blind_halfstep_disposition.txt

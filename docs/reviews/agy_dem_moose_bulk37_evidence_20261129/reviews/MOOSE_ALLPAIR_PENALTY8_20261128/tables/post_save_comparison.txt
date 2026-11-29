@@ -1,0 +1,50 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_ALLPAIR_PENALTY8_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_allpair_penalty8.cs           cfe71c587d9c6df692e9903457b37659aecac686ec3d9bbe4ba69858565c998d
+  tables/blind_allpair_deck_steps.txt             65d28d43c95420e0dc5fdcb4c4f300be3d4e949de3a6737215e3ca549a1fb849
+  tables/blind_allpair_reactions.txt              4eb70251c66186678730bd23b3d5f2c2ab5107356e509845ac009d73525b99c9
+  tables/blind_allpair_penetration_disposition.txt 3080074ec0b4e01e9498c15a0ca20fba516e9ceda3cb29d43dd5ab06efdfb3ae
+
+1. Archive & Provenance Reconciliation:
+   - originals/observed_sanitized.tar.gz (209,918 B)
+     SHA-256: c00a451775d92f340975b738aac636b5cba6738d96c111d9ec8b6d9891b06e8c
+     Extracted 429 files; 426/426 blind_inputs.zip data files byte-identical (diff=0).
+     Only withheld files: accepted_history.json, result.json, source.tar.gz (expected blinding).
+   - originals/original_member_hashes.txt (for original first-author TAR 72cd3fe3...):
+     428/429 members byte-identical; 1/429 differs: solver.log
+     (orig dbef5fabb5e64fccc0390390e736b253b662a8404bc9a584ae238211ab94ca5b ->
+      san  bb8423874a5ac4c59a3b5e57ca48cb6d3da333a20d4f9e65e373b8202640bcce),
+     matching originals/PROVENANCE (1 local input path replaced with <run>/mini.i).
+   - source.tar.gz (49,895 B):
+     SHA-256: 52349858ab04946469456999e0fdcb282eea50ab12bbde68116bf7f7e7e9d6dc (EXACT MATCH)
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                | Blind C# Output                      | compare_after/comparison.json        | Match
+   -------------------------------------+--------------------------------------+--------------------------------------+------
+   release                              | c031627b48cddcddb232040b747021e7...  | c031627b48cddcddb232040b747021e7...  | EXACT
+   node_csv_count / node_samples        | 418 / 13,376                         | 418 / 13,376                         | EXACT
+   accepted_rows / original_completed   | 19 / 16 (of 32)                      | 19 / 16                              | EXACT
+   wall_s / solver_rc / reader_rc       | 30.0 / 1 / 0                         | 30.0 / 1 / 0                         | EXACT
+   max_sum_error (32-node vs mini.csv)  | 1.818989E-012 (step 10, lid_3)       | 1.8189894035458565e-12               | EXACT
+   min_normal_force_N_per_m             | 0.0 (neg_fn_count=0)                 | 0.0                                  | EXACT
+   first_floor (orig mm / fn / fy)      | 3.750 / 135.795444 / -135.795444     | 3.75 / 135.7954443337306 / -135.795..| EXACT
+   last converged (mm / fn / fy)        | 4.000 / 243.358073 / -243.358073     | 4.0 / 243.3580725824669 / -243.358.. | EXACT
+   failed step (mm / reason / |R|)      | 4.250 / DIVERGED_MAX_IT 30 / 725.212 | 4.25 / DIVERGED_MAX_IT 30 / 725.212  | EXACT
+   first_exceedance (mm / contacts)     | 1.000 / lid_1:251 & lid_3:541        | 1.0 / lid_1:251 & lid_3:541          | EXACT
+   exceedance_positions / total points  | 6 positions / 12 nodal points        | 6 positions / 12 nodal points        | EXACT
+   global max penetration               | 4.000 mm lid_3:541 1.602452e-6 D     | 4.0 mm lid_3:541 1.602451610294e-6 D | EXACT
+   inside max penetration               | 4.000 mm inside_0_1:106 5.221540e-7D | inside_0_1 5.221539554630451e-7 D    | EXACT
+   agreed_status / disposition          | TECHNICAL_INCOMPLETE (pen exceeded)  | TECHNICAL_INCOMPLETE                 | EXACT
+
+3. Unblinded result.json check:
+   - status="TECHNICAL_INCOMPLETE", solver_rc=1, last_converged_mm=4.0,
+     first_positive_floor_original_mm=3.75, endpoint=null,
+     max_penetration_over_D=1.6024516102941533e-06,
+     penetration_within_limit_on_saved_rows=false, original_steps_completed=16,
+     negative_nodal_normal_seen=false, failure_reason="DIVERGED_MAX_IT 30".
+     100% consistent with blind audit and compare_after/.
+
+4. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero discrepancies between blind C# audit and compare_after/.

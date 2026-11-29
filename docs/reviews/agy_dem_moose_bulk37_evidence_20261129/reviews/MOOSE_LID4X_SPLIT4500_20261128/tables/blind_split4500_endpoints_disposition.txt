@@ -1,0 +1,69 @@
+# BLIND TABLE 3: ENDPOINT ATTEMPTS, CANDIDATE PLATEAU/TOP-4 DIAGNOSTIC & REGISTERED DISPOSITION
+# NOTE: Non-converged Step 21 (baseline) / Step 22 (candidate) diagnostics are strictly separate from physical reactions.
+
+## 3.1 Baseline Endpoint Attempt (Step 21, 4.500 mm)
+step=21, time=0.00225389, dt=0.000125216, converged=False, failed=True, reason=DIVERGED_MAX_IT, fail_iters=60, printed_norms=61
+norm_iter0=2.449569e+08, norm_iter30=3.916558e+03, norm_iter60=3.316580e+03
+baseline_step21_csv_row=NO, nodal_csv_files=0/22
+
+## 3.2 Candidate Added Midpoint (Step 21, 4.375 mm) — Converged
+step=21, time=0.00219128, dt=6.2608E-05, converged=True, nonlinear_iters=5, norms=[1.224843e+08, 1.424857e+07, 1.663714e+04, 1.550221e+04, 5.083815e+02, 5.764651e-02]
+
+## 3.3 Candidate Endpoint Attempt (Step 22, 4.500 mm) — Non-Converged Diagnostic
+step=22, time=0.00225389, dt=6.2608E-05, converged=False, failed=True, reason=DIVERGED_LINE_SEARCH, fail_iters=21, printed_norms=22
+Printed nonlinear |R| sequence (iter 0 .. 21):
+  iter  0: |R| = 1.225145e+08
+  iter  1: |R| = 6.856301e+03
+  iter  2: |R| = 6.856232e+03
+  iter  3: |R| = 6.856226e+03
+  iter  4: |R| = 6.856219e+03
+  iter  5: |R| = 6.856212e+03
+  iter  6: |R| = 6.856211e+03
+  iter  7: |R| = 6.856211e+03
+  iter  8: |R| = 6.856210e+03
+  iter  9: |R| = 6.856210e+03
+  iter 10: |R| = 6.856210e+03
+  iter 11: |R| = 6.856210e+03
+  iter 12: |R| = 6.856210e+03
+  iter 13: |R| = 6.856210e+03
+  iter 14: |R| = 6.856210e+03
+  iter 15: |R| = 6.856210e+03
+  iter 16: |R| = 6.856210e+03
+  iter 17: |R| = 6.856210e+03
+  iter 18: |R| = 6.856210e+03
+  iter 19: |R| = 6.856210e+03
+  iter 20: |R| = 6.856210e+03
+  iter 21: |R| = 6.856210e+03
+identical_printed_norm_plateau: iter 8..21 (14 consecutive printed norms, value=6.856210e+03)
+
+Terminal [DBG] Max 8 residuals (preceding iter 21, |R|=6.856210e+03, |R|^2=4.700761556E+007):
+  rank 1: node 249 disp_y =   3409.65901608225 (sq_share=24.731683%, x=0.209958666, y=0.349715432)
+  rank 2: node 253 disp_y =   3409.47156583432 (sq_share=24.728964%, x=0.190386774, y=0.349715432)
+  rank 3: node 543 disp_y =   3409.46239386934 (sq_share=24.728831%, x=0.290732213, y=0.349715432)
+  rank 4: node 539 disp_y =   3409.45789231822 (sq_share=24.728766%, x=0.310304105, y=0.349715432)
+  rank 5: node 251 disp_y =    342.79892828206 (sq_share=0.249983%, x=0.200172720, y=0.350679263)
+  rank 6: node 541 disp_y =    342.61290887372 (sq_share=0.249712%, x=0.300518159, y=0.350679263)
+  rank 7: node 396 disp_y =    255.68178267356 (sq_share=0.139069%, x=0.300518159, y=0.250333824)
+  rank 8: node 106 disp_y =    200.86572836237 (sq_share=0.085831%, x=0.200172720, y=0.250333824)
+top4_sum_sq=46499107.898884, total_R_sq=47007615.564100, top4_share=98.918244% (ratio=0.98918244)
+top8_sum_sq=46839722.824264, top8_share=99.642839% (ratio=0.99642839)
+plateau_dbg_drift_node249: block_before_iter8=3409.65940591445 -> block_before_iter21=3409.65901608225 (delta=-3.898322E-004)
+
+## 3.4 Prior Converged Lid Contact State of Top-4 Residual Nodes (and Adjacent Crowns)
+node | pair  | role     | Step20(4.250mm) ms, fn [N/m], pen [um]          | Step21(4.375mm) ms, fn [N/m], pen [um]
+ 249 | lid_1 | top4_shd | ms=2, fn= 2063.840476, pen=   0.005160 | ms=2, fn= 6729.378788, pen=   0.016823
+ 251 | lid_1 | crown    | ms=2, fn= 9231.042508, pen=   0.023078 | ms=2, fn= 8046.611888, pen=   0.020117
+ 253 | lid_1 | top4_shd | ms=2, fn= 2063.908977, pen=   0.005160 | ms=2, fn= 6729.278512, pen=   0.016823
+ 539 | lid_3 | top4_shd | ms=2, fn= 2063.932847, pen=   0.005160 | ms=2, fn= 6729.293678, pen=   0.016823
+ 541 | lid_3 | crown    | ms=2, fn= 9231.167653, pen=   0.023078 | ms=2, fn= 8046.533129, pen=   0.020116
+ 543 | lid_3 | top4_shd | ms=2, fn= 2063.975790, pen=   0.005160 | ms=2, fn= 6729.371660, pen=   0.016823
+top4_nodes_in_lid_contact: at_4.250mm=4/4, at_4.375mm=4/4 (all 4 newly entered lid contact at 4.375 mm)
+
+## 3.5 Independent Pre-Registered Disposition (per scope/lid4x_split4500_registration.md)
+prefix_21rows_reproduced=True
+midpoint_4.375mm_converged=True
+endpoint_4.500mm_converged=False
+registered_disposition=MIDPOINT_ONLY
+original_schedule_completed=17/32 (last original converged=4.250 mm; 4.375 mm is auxiliary midpoint)
+penetration_limit_0.100um_over_saved_range_0_to_4.375mm=PASS (max=0.062086 um)
+disk49_status=HOLD

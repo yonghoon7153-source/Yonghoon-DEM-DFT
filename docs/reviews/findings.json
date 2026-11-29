@@ -18526,6 +18526,16 @@
    "evidence_tests": [
     "docs/data/rint2_r_ops_20261121/README.md 11-26 절 — 그 뒤 보낸 블록 (넘김 ⑫ 묶기 · 옮기기 · kgy 받기 · 마지막 단위 시작 · 부록 팔 보기) 을 모두 원본 파일에서 옮기고 bash -n 뒤에 보냈다 · 1저자가 붙인 넘김 ⑫ 묶기 · 받기 화면에 문법 오류 없음 (PARKED_OK · RECV_OK)"
    ]
+  },
+  {
+   "id": "M2X2-01",
+   "severity": "P2",
+   "status": "open",
+   "owner": "codex",
+   "found_by": "Antigravity 반박 #5 MOOSE_EDGE_NORMAL_20261127 (P2-1 · 108 접점 전수 감사 · 11-29 일괄 반입) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/dem_moose_agy37_cross_review_20261129.md",
+   "title": "MOOSE 2×2 법선 평활 4 걸음 대조 — Codex 실무 report.md 가 inside_2:557 의 활성 면 교대만 적고, 후보 실행에서 lid_1:541 (무마찰 강체 윗판 · 공면 요소 569/0 ↔ 568/0 · 평균 법선력 차 0.0355 N/m) 도 반복 4–30 회 교대한다는 사실을 적지 않았다 · 수치 · 처분 · 결론 무영향 (리뷰 판정)",
+   "note": "11-16 Q2 규칙 = 알려진 한계로 적고 계속 (HOLD 사유 아님) · 원문 = docs/reviews/agy_dem_moose_bulk37_evidence_20261129/reviews/MOOSE_EDGE_NORMAL_20261127/REVIEW.md §2 · §5 · 고칠 곳 = Codex 가지의 2×2 기록 (B 에 없음) — 다음 잔차 분해 · 보고에 함께 적는다"
   }
  ]
 }

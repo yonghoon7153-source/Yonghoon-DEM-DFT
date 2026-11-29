@@ -1,0 +1,41 @@
+# BLIND TABLE 3: WINDOW 8..21 RESIDUAL DECOMPOSITION, ITER 0 CONTACT CHECK & DISPOSITION
+# Sign convention: native MOOSE disp_y residual equation (+y upward); R = solver [DBG] disp_y, S = ry_stress, I = ry_inertia, E = R - (S + I) [N/m]
+
+## 3.1 Registered Open-Plateau Window (iter 8..21, 56 rows)
+window_rows=56/56, open_zero_fn=56/56
+sign_match_count=56/56
+mag_tol_pass_count=56/56 (tol = 1e-7 + 1e-9 * max(|R|, |S|+|I|) ~ 1.104e-5 N/m)
+max_abs_E=5.002221E-012 N/m (at iter 13 lid_1 node 253, tol=1.050917E-005)
+S_stress_range=[-3499.886543, -3499.823040] N/m (all negative: 56/56)
+I_inertia_range=[6909.311794, 6909.482105] N/m (all positive: 56/56)
+R_solver_range=[3409.457892, 3409.659065] N/m (all positive: 56/56)
+larger_term_by_abs_magnitude: |I| > |S| in 56/56 rows (INERTIA larger, ratio |I|/|S| ~ 1.9742)
+
+Final Iteration (iter 21) Four-Node Table [N/m]:
+pair  | node | ms | fn    | S_stress       | I_inertia      | S + I          | R_solver       | E = R-(S+I)
+lid_1 |  249 |  0 |   0.0 |   -3499.823062 |    6909.482078 |    3409.659016 |    3409.659016 | -2.2737E-012
+lid_1 |  253 |  0 |   0.0 |   -3499.849202 |    6909.320768 |    3409.471566 |    3409.471566 |  1.8190E-012
+lid_3 |  539 |  0 |   0.0 |   -3499.853902 |    6909.311794 |    3409.457892 |    3409.457892 |  4.5475E-012
+lid_3 |  543 |  0 |   0.0 |   -3499.886543 |    6909.348937 |    3409.462394 |    3409.462394 |  4.0927E-012
+
+## 3.2 Outside Window: Open Iters 1..7 (28 rows) & Active Iter 0 (4 rows, separate contact comparison)
+iters_1_to_7 (28 rows): open_zero_fn=28/28, sign_match=28/28, mag_pass=28/28, max_abs_E=5.002221E-012 N/m
+Iter 0 (lid contact ACTIVE, outside open window) — E = R - (S + I) vs observed obs_fn [N/m]:
+pair  | node | ms | obs_fn           | S_stress     | I_inertia    | R_solver         | E = R-(S+I)      | E - obs_fn
+lid_1 |  249 |  2 |  50006729.378782 |   -2873.2044 |   13329.2990 |  50017185.473375 |  50006729.378782 |  2.2352E-008
+lid_1 |  253 |  2 |  50006729.278507 |   -2873.2270 |   13329.0934 |  50017185.144853 |  50006729.278507 | -3.7253E-008
+lid_3 |  539 |  2 |  50006729.293672 |   -2873.2474 |   13329.0947 |  50017185.141028 |  50006729.293672 | -2.2352E-008
+lid_3 |  543 |  2 |  50006729.371654 |   -2873.2834 |   13329.1541 |  50017185.242340 |  50006729.371654 |  2.9802E-008
+
+## 3.3 Descriptive Check on Adjacent Crown Nodes (251, 541) — Window 8..21 & Iter 21
+crown_window_8_21 (28 rows): sign_match=28/28, mag_pass=28/28, max_abs_E=4.547474E-013 N/m
+  iter 21 lid_1 node 251: ms=0, fn=0.0, S=-6962.570165, I=7305.369093, S+I=342.798928, R=342.798928, E=0.0000E+000
+  iter 21 lid_3 node 541: ms=0, fn=0.0, S=-6962.587438, I=7305.200347, S+I=342.612909, R=342.612909, E=3.9790E-013
+
+## 3.4 Pre-Registered Disposition & Physical Status
+reference_invariance_ok=True
+registered_disposition=SIGNED_SUM_REPRODUCED
+physical_4.500mm_reaction=MISSING (non-converged DIVERGED_LINE_SEARCH/21; intermediate terms are NOT physical reactions)
+line_search_failure_cause=UNDETERMINED (how residual persists on 4 nodes is decomposed; why bt line search fails remains undetermined)
+last_converged_position=4.375 mm (auxiliary midpoint; floor = 696.813632 N/m, lid = 43,010.467654 N/m)
+original_schedule_completed=17/32 (last original = 4.250 mm); disk49_status=HOLD

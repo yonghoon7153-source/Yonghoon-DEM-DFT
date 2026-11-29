@@ -1,0 +1,52 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- tangential_penalty32_reference.tar.gz:
+  size=3012050 B, sha256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty32_result.json
+- split4750_observed.tar.gz:
+  size=3023455 B, sha256=169d718f8fccdc0026a1e8bd2762d3616e21536c2310ce8818745a747f32d03d
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, split4750_result.json
+  source.tar.gz sha256=8a497945c29719abc518ce3f6143a507bdd46f1b9e503d8885e6d5446c91995e (MATCH)
+  prior.csv == baseline/mini.csv (byte-identical MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment: FIRST_HALF_NOT_CONVERGED vs FIRST_HALF_NOT_CONVERGED (EXACT)
+- Prefix 0..4.500 mm:
+  matched_prefix_rows: 21 vs 21 (EXACT)
+  matched_forces: 252 vs 252 (EXACT, max_abs_diff=0.0)
+  byte_identical_mini_csv: True vs true (EXACT)
+  matched_individual_and_topology_traces: 1551 (1547 step + 4 topology) vs 1551 (EXACT, 0 diffs)
+  cumulative trace/contact.csv: 92/92 leading lines (header + 91 prefix data rows) exact
+  matched_prefix_printed_norms (Steps 1..20): 91 vs 91 (EXACT)
+- Schedule, counts & wall time:
+  scheduled_times: 23 vs 23 (EXACT)
+  attempted_intervals: 21 vs 21 (EXACT)
+  converged_intervals: 20 vs 20 (EXACT)
+  original_steps_complete: 18 vs 18 (EXACT)
+  elapsed_seconds: 22.0 vs 22.0 (EXACT; SOLVER_RC=1, READER_RC=0, RETRIES=0, step_cuts=0)
+- Last converged row (4.500 mm, calc_step=20, iter=9):
+  time_s: 0.0022538893719608469 vs 0.002253889371960847 (EXACT)
+  printed_residual: 1.213827e-06 vs 1.213827e-06 (EXACT)
+  12 reactions: EXACT 12/12
+  floor_0=454.3945549011744, floor_1=460.9713654766018, floor_sum=915.3659203777762 N/m (EXACT)
+  maximum_node_sum_difference: 1.818989e-12 vs 1.8189894035458565e-12 N/m (EXACT)
+- First half-step failure (4.625 mm, calc_step=21, 18.5*dt):
+  reason: DIVERGED_MAX_IT vs DIVERGED_MAX_IT (EXACT)
+  iterations: 30 vs 30 (31 printed norms 0..30, final 7.077314e+02) (EXACT)
+  reactions_N_per_m: MISSING vs null (EXACT)
+- Second half-step (4.750 mm, calc_step=22, 19.0*dt):
+  endpoint_attempted: False vs false (EXACT)
+  endpoint_N_per_m: MISSING vs null (EXACT)
+
+3. OPERATOR JSON (split4750_result.json) CROSS-CHECK
+- assessment=FIRST_HALF_NOT_CONVERGED, solver_rc=1, failure=[DIVERGED_MAX_IT, 30],
+  accepted_rows=21, last_converged_mm=4.5000000000000036, prefix_force_values_checked=252,
+  midpoint_N_per_m=null, endpoint_N_per_m=null, physical_32_steps_complete=false -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: same inside_2 residual localization 98.69% at 4.625 mm iter 30; cumulative contact.csv 92-line prefix match & 9-node decimal rounding).

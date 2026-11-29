@@ -1,0 +1,12 @@
+============================================================
+HALFSTEP BT BLIND AUDIT PART 2: COMMON PREFIX 0..4 (0.875 mm)
+============================================================
+step | target_mm | time_diff (s)  | lid_y_diff (m) | max_12force_diff (N/m) | worst_pair | pass
+   0 |     0.000 |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | none       | PASS
+   1 |     0.250 |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | none       | PASS
+   2 |     0.500 |  0.000000E+000 |  0.000000E+000 |          4.652065E-010 | lid_1      | PASS
+   3 |     0.750 |  0.000000E+000 |  0.000000E+000 |          1.818626E-008 | lid_1      | PASS
+   4 |     0.875 |  0.000000E+000 |  0.000000E+000 |          3.571404E-008 | lid_1      | PASS
+Rows 0..3 (48 forces): max_t=0.000000E+000 s, max_y=0.000000E+000 m, max_f=1.818626E-008 N/m -> PASS=True
+Rows 0..4 up to 0.875 mm midpoint (60 forces): max_t=0.000000E+000 s (tol 1e-14), max_y=0.000000E+000 m (tol 1e-12), max_f=3.571404E-008 N/m (tol 1e-7) -> ALL_5_PASS=True
+Midpoint 0.875 mm (row 4) observed values: lid_0=5634.3032452889347, lid_1=5634.3032452805346, lid_sum=11268.606490569469 N/m, floor_sum=0 N/m, inside_sum=0 N/m

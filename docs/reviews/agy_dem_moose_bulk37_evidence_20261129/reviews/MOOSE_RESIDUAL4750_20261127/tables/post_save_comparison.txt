@@ -1,0 +1,50 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TAR
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- originals/tangential_penalty32.tar.gz:
+  size=3012050 B, sha256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty32_result.json
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Target window (7 snapshots: Step 20 iter 9, Step 21 iters 25..30):
+  Step 20/9 norm:  1.2138274367507081e-06 vs 1.2138274367507108e-06 (2-ULP fsum diff)
+    fraction_x:    0.35289133 vs 0.35289133487322594 (EXACT)
+    fraction_y:    0.64710867 vs 0.647108665126774   (EXACT)
+    top_dof:       [283, disp_y, -5.2766699809581e-07] (EXACT)
+    top_5 nodes:   283 (22.9250%), 398 (8.8489%), 394 (7.8534%), 281 (6.6299%), 571 (5.8198%), sum=52.0769% (EXACT)
+    inside_2:557:  ms=1, el+1=200, side=1, primary_endpoints=[233, 235] (EXACT)
+
+  Step 21/25..30 norms:
+    21/25: 860.99173602727535 vs 860.9917360272758 (rel diff 5.2e-16)
+    21/26: 860.99172816993587 vs 860.9917281699356 (rel diff 3.1e-16)
+    21/27: 860.99172030744512 vs 860.9917203074439 (rel diff 1.4e-15)
+    21/28: 860.99171245181208 vs 860.9917124518101 (rel diff 2.3e-15)
+    21/29: 860.99171237510768 vs 860.9917123751063 (rel diff 1.6e-15)
+    21/30: 860.99171229416015 vs 860.9917122941596 (rel diff 6.4e-16)
+
+  Step 21/30 shares & top-5 nodes (identical ranking across 25..30):
+    fraction_x:    13.154695% vs 13.15469470464225% (EXACT)
+    fraction_y:    86.845305% vs 86.84530529535774% (EXACT)
+    top_dof:       [235, disp_y, -779.345513249097] (EXACT)
+    node 235:      rx=-3.08100133069701, ry=-779.345513249097, share=81.9349% (EXACT)
+    node 557:      rx=+277.002598148288, ry=-17.4987151099921, share=10.3920% (EXACT)
+    top-2 (235+557): 92.3269% (EXACT)
+    node 572 (0.9166%), node 285 (0.6618%), node 282 (0.6536%), top-5 sum=94.5588% (EXACT)
+    inside_2:557:  ms=3, el+1=202, side=1, primary_endpoints=[235, 237] (EXACT)
+
+  Adjacent signed 1,688-DOF vector difference norms (Step 21):
+    25->26: 8.0425486899738664e-06 vs 8.042548689973866e-06 (EXACT)
+    26->27: 8.0480646183436331e-06 vs 8.048064618343635e-06 (EXACT)
+    27->28: 8.0407158055525412e-06 vs 8.04071580555254e-06  (EXACT)
+    28->29: 8.1623905573287625e-08 vs 8.162390557328764e-08 (EXACT)
+    29->30: 8.5953437203365463e-08 vs 8.595343720336549e-08 (EXACT)
+
+  Contact changes (12 pairs x 9 nodes = 108 slots, Step 21 iters 25..30):
+    state changes: 0/108 across all 5 adjacent pairs (EXACT)
+    active_face changes: 0/108 across all 5 adjacent pairs (EXACT)
+
+3. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: post-hoc global-vs-assembly scope & inside_2 prefix caution; 7-snapshot vs 122-iter norm scope & 1e-15 fsum rounding).

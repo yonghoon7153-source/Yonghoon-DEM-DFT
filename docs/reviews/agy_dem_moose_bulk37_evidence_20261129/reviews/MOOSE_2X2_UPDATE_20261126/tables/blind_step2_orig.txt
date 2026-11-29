@@ -1,0 +1,87 @@
+============================================================
+2x2 RUN BLIND AUDIT: ORIG_2X2 (moose_step2_mini_result.tar.gz)
+============================================================
+-- Internal SHA256SUMS check --
+  OK   mini.i  expected=0949c83755848f7e45601e2515b8168ab19050f5ea835c1b222edd0193423496  actual=0949c83755848f7e45601e2515b8168ab19050f5ea835c1b222edd0193423496
+  OK   mini.msh  expected=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f  actual=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f
+  OK   read_mini.py  expected=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053  actual=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053
+Summary: ok=3, bad=0
+-- File hashes (all files in folder) --
+  SHA256SUMS                   bytes=     227 sha256=f48a04eb0944dc982a8d8bddf9e6ced62d3742b67c4670f5459f61127a4a3478
+  input_check.txt              bytes=      10 sha256=bbafef10c22b9323fa5589564990f57fbf57f9a632381d5e765dc5a3b25b4a1b
+  mini.csv                     bytes=     717 sha256=58df0c521eb3b726ea82ea62fb28f4a7b1b09858b4f085d43ff4f560db3a3283
+  mini.i                       bytes=    7566 sha256=0949c83755848f7e45601e2515b8168ab19050f5ea835c1b222edd0193423496
+  mini.msh                     bytes=   68705 sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f
+  moose_binary_sha256.txt      bytes=      65 sha256=78ee35b9e24b4f1b205bc1c50949e7e5e3d5d39464e60daaa06db1acc23eacce
+  read_mini.py                 bytes=    1867 sha256=c9a8600dccb0a4a97d270c4ea63f610eac050c9657c841fb2cf41fad391e2053
+  run.txt                      bytes=     225 sha256=d1b65706cde3d03325b9864101cb3530323372061bda2c2fc0c13f3077ea32a3
+  solver.log                   bytes=   22405 sha256=029cd4e2e253f41477cf6d71a94c29926330d27e3669103e24943df0aa30a685
+moose_binary_sha256: 6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937
+CSV rows: total=6 (initial row t=0 + 5 completed steps; registered target = 32 steps)
+-- Per-step time and plate position check --
+  step=0 time=0 (err=0.000E+000) lid_y=0 (err_vs_-0.0025Dk=0.000E+000, err_vs_-v*t=0.000E+000)
+  step=1 time=0.00012521607622004711 (err=2.711E-020) lid_y=-0.00025000000000000022 (err_vs_-0.0025Dk=2.168E-019, err_vs_-v*t=1.626E-019)
+  step=2 time=0.00025043215244009422 (err=5.421E-020) lid_y=-0.00050000000000000034 (err_vs_-0.0025Dk=3.253E-019, err_vs_-v*t=2.168E-019)
+  step=3 time=0.00037564822866014119 (err=5.421E-020) lid_y=-0.00075000000000000034 (err_vs_-0.0025Dk=3.253E-019, err_vs_-v*t=4.337E-019)
+  step=4 time=0.00050086430488018832 (err=0.000E+000) lid_y=-0.0010000000000000011 (err_vs_-0.0025Dk=1.084E-018, err_vs_-v*t=1.084E-018)
+  step=5 time=0.00062608038110023535 (err=0.000E+000) lid_y=-0.00125 (err_vs_-0.0025Dk=2.168E-019, err_vs_-v*t=0.000E+000)
+all_finite=True, max_time_sched_err=5.421E-020, max_lidy_sched_err=1.084E-018
+-- Per-column force summary (N/m) --
+  lid_0      first_pos_step=  1  min_all=0  min_pos=2336.8460181818541  max=7163.8943191797698 (step 5)
+  lid_1      first_pos_step=  1  min_all=0  min_pos=2336.8460181734908  max=7163.5121027356063 (step 5)
+  floor_0    first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  floor_1    first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  inside_0   first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  inside_1   first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  inside_2   first_pos_step=  4  min_all=0  min_pos=99.076389481913822  max=343.64497553213732 (step 5)
+  inside_3   first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  left_0     first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  left_1     first_pos_step=  4  min_all=0  min_pos=110.12689213129509  max=346.53112492940079 (step 5)
+  right_0    first_pos_step= -1  min_all=0  min_pos=NONE  max=0 (step 0)
+  right_1    first_pos_step=  4  min_all=0  min_pos=110.1261269310189  max=346.51916110319468 (step 5)
+any_negative_normal_force=False
+-- Contact group summaries (single-surface max vs group-summed force, N/m) --
+  GROUP top_plate (lid_0, lid_1):
+    first_pos_step=1 (lid_0,lid_1)
+    single_surface: range_all=[0, 7163.8943191797698], min_pos=2336.8460181734908, max=7163.8943191797698 (col=lid_0, step=5)
+    group_summed:   range_all=[0, 14327.406421915377], min_pos=4673.6920363553454, max=14327.406421915377 (step=5)
+  GROUP bottom_plate (floor_0, floor_1):
+    first_pos_step=-1 (NONE)
+    single_surface: range_all=[0, 0], min_pos=NONE, max=0 (col=, step=-1)
+    group_summed:   range_all=[0, 0], min_pos=NONE, max=0 (step=-1)
+  GROUP disk_disk (inside_0..3):
+    first_pos_step=4 (inside_2)
+    single_surface: range_all=[0, 343.64497553213732], min_pos=99.076389481913822, max=343.64497553213732 (col=inside_2, step=5)
+    group_summed:   range_all=[0, 343.64497553213732], min_pos=99.076389481913822, max=343.64497553213732 (step=5)
+  GROUP left_wall (left_0, left_1):
+    first_pos_step=4 (left_1)
+    single_surface: range_all=[0, 346.53112492940079], min_pos=110.12689213129509, max=346.53112492940079 (col=left_1, step=5)
+    group_summed:   range_all=[0, 346.53112492940079], min_pos=110.12689213129509, max=346.53112492940079 (step=5)
+  GROUP right_wall (right_0, right_1):
+    first_pos_step=4 (right_1)
+    single_surface: range_all=[0, 346.51916110319468], min_pos=110.1261269310189, max=346.51916110319468 (col=right_1, step=5)
+    group_summed:   range_all=[0, 346.51916110319468], min_pos=110.1261269310189, max=346.51916110319468 (step=5)
+  GROUP side_walls (left_0..1, right_0..1):
+    first_pos_step=4 (left_1,right_1)
+    single_surface: range_all=[0, 346.53112492940079], min_pos=110.1261269310189, max=346.53112492940079 (col=left_1, step=5)
+    group_summed:   range_all=[0, 693.05028603259552], min_pos=220.253019062314, max=693.05028603259552 (step=5)
+-- solver.log summary --
+  Time Step 1: time=0.000125216, converged=True, failed=False, nl_iters=2, last_R=3.962924e-03
+  Time Step 2: time=0.000250432, converged=True, failed=False, nl_iters=2, last_R=8.557716e-04
+  Time Step 3: time=0.000375648, converged=True, failed=False, nl_iters=2, last_R=1.554115e-03
+  Time Step 4: time=0.000500864, converged=True, failed=False, nl_iters=6, last_R=2.707187e-04
+  Time Step 5: time=0.00062608, converged=True, failed=False, nl_iters=3, last_R=2.149811e-06
+  Time Step 6: time=0.000751296, converged=False, failed=True, nl_iters=9, last_R=5.612656e+00 [DIVERGED_LINE_SEARCH iterations 9]
+last_converged_step=5, first_failed_step=6, fail_code=DIVERGED_LINE_SEARCH, fail_iters=9
+  Failed step exact Nonlinear |R| sequence (verbatim from solver.log):
+    iter  0: |R| = 7.417471e+04
+    iter  1: |R| = 1.430616e+03
+    iter  2: |R| = 1.290663e+02
+    iter  3: |R| = 8.696007e+01
+    iter  4: |R| = 7.176762e+01
+    iter  5: |R| = 4.705004e+01
+    iter  6: |R| = 1.122478e+01
+    iter  7: |R| = 5.612752e+00
+    iter  8: |R| = 5.612713e+00
+    iter  9: |R| = 5.612656e+00
+Registered 32-step disposition: TECHNICAL_INCOMPLETE (completed=5/32, top_pos=True, floor_pos=False, inside_pos=True)

@@ -1,0 +1,28 @@
+# BLIND TABLE 2: RECEIPTS, LOCAL 2GB RAW TAR AUDIT & RAW-COORDINATE CONTACT GRAPH RECOMPUTATION
+# Explicitly separates: (A) raw-coordinate independent contact-graph scope vs (B) stored-observation arithmetic scope
+
+## 2.1 Receipts & Frame-Observer SHA-256 Verification (All 6 Arms)
+  S1U: job=368758, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+  S1C: job=369734, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+  S2U: job=374214, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+  S2C: job=374215, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+  S3U: job=375677, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+  S3C: job=375678, runner_rc=0, frames=234, w9=LIVE_TERMINAL_MATCH, return_ready=True, receipt_vs_rawloc_sha=True, obs_json_sha_match=False
+
+## 2.2 New Four Arms (S2U, S2C, S3U, S3C) Direct Local 2GB TAR Streaming Audit
+  S2U: bytes=2168391524, tar_sha_match=True, dumps=234/234, 101_sha_match=101/101, 101_step_match=101/101, bad=0, raw_coord_spot_exact=2/2
+    S2U step=4418784: EXACT_ALL=True | SE=99158 SE-SE=97757 AM_P-SE=4812 AM_S-SE=5001 | clust=79151 (largest=60261, nComp=25576, hist1=20007) | attAny=9380 (P=4777, S=4769)
+    S2U step=7683408: EXACT_ALL=True | SE=99158 SE-SE=86496 AM_P-SE=5727 AM_S-SE=6829 | clust=75499 (largest=55064, nComp=29878, hist1=23659) | attAny=11913 (P=5638, S=6568)
+  S2C: bytes=2172106652, tar_sha_match=True, dumps=234/234, 101_sha_match=101/101, 101_step_match=101/101, bad=0, raw_coord_spot_exact=2/2
+    S2C step=4418784: EXACT_ALL=True | SE=99158 SE-SE=95193 AM_P-SE=6542 AM_S-SE=6308 | clust=76810 (largest=57689, nComp=27960, hist1=22348) | attAny=12404 (P=6478, S=6106)
+    S2C step=7683408: EXACT_ALL=True | SE=99158 SE-SE=80119 AM_P-SE=7062 AM_S-SE=8225 | clust=72635 (largest=49160, nComp=33513, hist1=26523) | attAny=14729 (P=6996, S=7931)
+  S3U: bytes=2167148280, tar_sha_match=True, dumps=234/234, 101_sha_match=101/101, 101_step_match=101/101, bad=0, raw_coord_spot_exact=2/2
+    S3U step=4418784: EXACT_ALL=True | SE=99158 SE-SE=98944 AM_P-SE=4986 AM_S-SE=5296 | clust=79186 (largest=60052, nComp=25615, hist1=19972) | attAny=9804 (P=4931, S=5053)
+    S3U step=7683408: EXACT_ALL=True | SE=99158 SE-SE=79963 AM_P-SE=5337 AM_S-SE=6441 | clust=73455 (largest=48408, nComp=33014, hist1=25703) | attAny=11166 (P=5252, S=6148)
+  S3C: bytes=2174126377, tar_sha_match=True, dumps=234/234, 101_sha_match=101/101, 101_step_match=101/101, bad=0, raw_coord_spot_exact=2/2
+    S3C step=4418784: EXACT_ALL=True | SE=99158 SE-SE=96450 AM_P-SE=6253 AM_S-SE=6603 | clust=77602 (largest=59144, nComp=26946, hist1=21556) | attAny=12373 (P=6205, S=6383)
+    S3C step=7683408: EXACT_ALL=True | SE=99158 SE-SE=81005 AM_P-SE=7814 AM_S-SE=8516 | clust=73031 (largest=50797, nComp=32734, hist1=26127) | attAny=15743 (P=7738, S=8275)
+
+## 2.3 Verification Scope Separation
+SCOPE_A_RAW_COORDINATE_INDEPENDENT_CONTACT_GRAPH: 8/8 frames exact 0-integer-diff across 13 contact/cluster/attachment metrics (frames 134 & 233 of S2U, S2C, S3U, S3C = 800,000 raw particles); plus 4/4 raw 2GB TAR SHA-256, 4/4 exact 234 dumps, and 404/404 dump SHA-256 & 404/404 dump TIMESTEP verified directly from local TARs.
+SCOPE_B_STORED_OBSERVATION_ARITHMETIC: all 600 frames across S1U..S3C verified from observations/*.json (SHA-256 matched 6/6 against raw_locations.json), integer numerator/denominator restoration cross-checked 600/600 against hist_components['1'], paired C-U differences, and exact df=2 t-intervals.

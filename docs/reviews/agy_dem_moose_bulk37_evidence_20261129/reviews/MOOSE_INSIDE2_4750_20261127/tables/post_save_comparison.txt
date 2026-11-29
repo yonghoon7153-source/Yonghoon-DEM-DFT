@@ -1,0 +1,50 @@
+==================================================================
+POST-UNBLINDING COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & TARS
+==================================================================
+
+1. RAW TAR BYTE-FOR-BYTE RECONCILIATION (originals/ vs blind_inputs.zip)
+- tangential_penalty32_reference.tar.gz:
+  size=3012050 B, sha256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36
+  blind comparison: 2085/2085 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, prior.csv, source.tar.gz, tangential_penalty32_result.json
+- inside2_4750_observed.tar.gz:
+  size=370804 B, sha256=504feb96427f8fd3cd41b06787f4f94d460f954d19d5c2f776bf0608f3282931
+  blind comparison: 317/317 byte-identical (diff=0, only_in_blind=0)
+  non-blinded meta files in TAR (4): input_check.txt, inside2_4750_result.json, prior.csv, source.tar.gz
+  source.tar.gz sha256=fdad6429b4851e8b2d635603ed5a45ce211cbcf348052e842e67e1ec31134af3 (MATCH)
+  prior.csv == baseline/mini.csv (byte-identical MATCH)
+
+2. BLIND C# OUTPUT VS compare_after/comparison.json & report.md
+- Assessment: PREFIX_MISMATCH / DIFFERENT_HISTORY vs PREFIX_NOT_REPRODUCED (EXACT)
+- Reproduced prefix (0..0.875 mm):
+  prefix_reproduced_rows: 5 vs 5 (EXACT, raw CSV lines 5/5 identical, 0.0 diff)
+  prefix_reproduced_forces: 60 vs 60 (EXACT)
+  last_reproduced_mm: 0.8750000000000006 vs 0.8750000000000006 (EXACT)
+- Guard & first exceedance (Row 5 = 1.000 mm):
+  guard_row: 5 vs 5 (EXACT; INSIDE2_4750_PREFIX_MISMATCH_5 fired strictly after Solve Converged!)
+  guard_time_s: 0.00050086430488018832 vs 0.0005008643048801883 (EXACT)
+  guard_displacement_mm: 1.000000000000001 vs 1.000000000000001 (EXACT)
+  first_difference (inside_2):
+    reference=133.6205564363768, candidate=134.3818864229882,
+    delta=+0.7613299866114005 N/m, tol=1e-7 N/m, explanatory rel=+0.5697701064% (EXACT)
+  all_exceedances on Row 5 (5/12 reactions):
+    1) inside_2: +7.613299866114005e-01 N/m (EXACT)
+    2) left_1:   -7.151508896185987e-07 N/m (EXACT)
+    3) lid_0:    +1.676250375567179e-03 N/m (EXACT)
+    4) lid_1:    +2.784482101560570e-03 N/m (EXACT)
+    5) right_1:  -1.716687805242145e-06 N/m (EXACT)
+- Row 5 9-node raw CSV cross-check:
+  candidate (iter 5, |R|=2.914126e-03): max_node_sum_difference=9.094947e-13 vs 9.094947017729282e-13 N/m (EXACT)
+  reference (iter 8, |R|=4.446625e-04): 4.263256e-14 N/m (EXACT)
+- Termination & wall time:
+  attempted_endpoint (4.750 mm): False vs false (EXACT; max attempted step=5)
+  elapsed_seconds: 4.0 vs 4.0 (EXACT; SOLVER_RC=0, READER_RC=0, RETRIES=0)
+
+3. OPERATOR JSON (inside2_4750_result.json) CROSS-CHECK
+- assessment=PREFIX_NOT_REPRODUCED, solver_rc=0, accepted_rows=6,
+  prefix_force_values_checked=60, guard_row=5, first_mismatch=inside_2(row 5),
+  failure=null, last_saved_mm=1.000000000000001, endpoint_N_per_m=null,
+  reference_endpoint_N_per_m=null, physical_32_steps_complete=false -> ALL MATCH.
+
+4. OVERALL RECONCILIATION
+- Discrepancies found: 0 blocking (P1=0), 0 moderate (P2=0), 2 minor notes (P3=2: equilibrium coupling across 5 active reactions & structural history divergence; saved 6 rows vs reproduced 5 rows distinction).

@@ -1,0 +1,17 @@
+==================================================================
+TANGENTIAL PENALTY 32 BLIND AUDIT PART 3: FAILURE & DISPOSITION
+==================================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=22fff4df78c244c992a2ab200bea4564d2de7ee4 | SOURCE_SHA256=48a26bbb14585e62f9d3da7ede853d77a06bcbc0d66f66050237d491d1925a91 | PRIOR_SHA256=fe19d0574d7e14162c01aea06929a2f292c09f3014156b43f240fbde49f4c877 | CPU=0 | LINE_SEARCH=bt | TARGET_MM=8.000 | FORMULATION=tangential_penalty | CONTACTS=inside_1,inside_3 | MU=0.5 | PENALTY=1e8 | INTERVALS=34 | STORED_TIMES=35 | PREFIX_FORCE_VALUES=108 | WALL_SECONDS=1800 | RETRIES=0 | 2026-11-27T05:33:33Z | 2026-11-27T05:33:58Z | SOLVER_RC=1 | READER_RC=2
+Wall time: 25.0 s (limit 1800 s), step_cuts=0, terminator_msgs=0, abort_msgs=0, log_row_consistent=True
+-- Failed step detail --
+  calc_step=21 (orig_step=19, target=4.750 mm, time=0.00237911 s, dt=0.000125216 s)
+  converged=False, fail_code=DIVERGED_MAX_IT, fail_iters=30, printed_norm_count=31 (0..30), last_|R|=8.609917e+02 (rel_recon=1.43E-008), csv_row_saved=False
+  Last 6 printed |R| at failed step: 25:8.609917e+02, 26:8.609917e+02, 27:8.609917e+02, 28:8.609917e+02, 29:8.609917e+02, 30:8.609917e+02
+  Nodes changing state/facet in last 4 failed iters (27..30): count=0
+-- Separate Verdicts (per Registration & Prompt Item 4) --
+  1) Overall status:                    TECHNICAL_INCOMPLETE (Registration table row 2: prefix reproduced, later non-convergence)
+  2) 8.000 mm (32-step) completion:     NOT_COMPLETED (18/32 original steps converged; 20/34 total intervals incl. 2 aux midpoints)
+  3) 3 contact groups positive forces:  ALL_THREE_OBSERVED_IN_CANDIDATE (lid from 0.250 mm, inside from 1.000 mm, floor from 3.750 mm; checked through 4.500 mm)
+  4) Last converged position:           4.500 mm (orig step 18/32, calc step 20/34, time=0.002253889371960847 s, floor_sum=915.365920 N/m)
+  5) Failure / abort:                   FAILED_AND_ABORTED at 4.750 mm (orig step 19, calc step 21, DIVERGED_MAX_IT iters=30, last |R|=8.609917e+02, no converged row saved, SOLVER_RC=1, READER_RC=2)
+  6) Attribution & 49-disk scope:       All values (incl. floor transmission 3.750..4.500 mm) belong strictly to the 2x2 tangential_penalty candidate (inside_1/3 mu=0.5 penalty=1e8); original kinematic model remains 5/32 (+1.375 mm aux); 49-disk production remains ON HOLD.

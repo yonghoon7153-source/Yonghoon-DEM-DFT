@@ -1,0 +1,13 @@
+POST_SAVE_COMPARISON_SUMMARY (blind tables vs compare_last & run/summary.json)
+=== SUYOUNG A ===
+compare_last/suyoung_A/diagnostic_a.json vs blind: 15/15 arms bit-exact (0.0), 6/6 pairs bit-exact (0.0)
+=== SUYOUNG B ===
+compare_last/suyoung_B/summary.json == run/summary.json (sha256 da7dcf0da185863def069495b4dcefd6e883bd203482587b9d24034b90211ab6)
+16_32 disposition: blind=SAME_DIRECTION vs codex=SAME_DIRECTION
+24_48 disposition: blind=SAME_DIRECTION vs codex=SAME_DIRECTION
+events matched: 172/172 (geometry, positive_multiplier + projection, pressure_above_threshold; prev + cur)
+all 204 interpolated cells max abs diff: 2.776E-017 MPa (at 24_48.endpoint.coarse_minus_fine_MPa.cut_coarse; 1-ULP multiply-divide order)
+=== MIXER L050 ===
+geometry.zip 101 NPY frames vs full native b2_full_result.tar.gz: 101/101 bit-exact (max_diff=0.0)
+compare_last/mixer_L050/registered_frames_L050.json vs blind: 100/100 frames particle count diff = 0
+100-frame mean diffs: se_frac_in_clusters=+4.441E-16 (4 ULP), se_attached_any_frac=-5.551E-17 (2 ULP), lo/hi=0.0

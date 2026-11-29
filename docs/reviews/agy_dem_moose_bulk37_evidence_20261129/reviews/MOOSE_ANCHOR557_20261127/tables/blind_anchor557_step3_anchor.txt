@@ -1,0 +1,37 @@
+============================================================
+ANCHOR 557 BLIND AUDIT PART 2: MESH, STEP 3 ANCHOR & CONTINUITY
+============================================================
+Gmsh MSH 2.2 mesh parse: gmsh_nodes=844, gmsh_quads=640, gmsh_b104_line_elems=8
+Gmsh-to-MOOSE node mapping: mapped=844/844, max_coord_err=7.065E-016 m
+Boundary 104 node set match (mini.msh vs topology_primary_inside_2_0000.csv): exact=True, count=9
+  Boundary 104 MOOSE node IDs: [228, 229, 231, 233, 235, 237, 239, 241, 243]
+Boundary 104 QUAD4 elements matched to topology_elements_0000.csv: count=8/8, max_centroid_err=0.000E+000 m
+  MOOSE elem 193 (el+1=194) side 1: gmsh_elem=226, centroid=(0.236613978683072,0.270204181812308), centroid_err=0.000E+000 m, quad=[226,228,229,227], endpoints=[228,229], on_b104=True
+  MOOSE elem 195 (el+1=196) side 1: gmsh_elem=228, centroid=(0.240691563881435,0.278181719317938), centroid_err=0.000E+000 m, quad=[227,229,231,230], endpoints=[229,231], on_b104=True
+  MOOSE elem 197 (el+1=198) side 1: gmsh_elem=230, centroid=(0.243500253416491,0.286837495685965), centroid_err=0.000E+000 m, quad=[230,231,233,232], endpoints=[231,233], on_b104=True
+  MOOSE elem 199 (el+1=200) side 1: gmsh_elem=232, centroid=(0.244932110924538,0.29591092948327), centroid_err=0.000E+000 m, quad=[232,233,235,234], endpoints=[233,235], on_b104=True
+  MOOSE elem 201 (el+1=202) side 1: gmsh_elem=234, centroid=(0.244932110924538,0.30512538893595), centroid_err=0.000E+000 m, quad=[234,235,237,236], endpoints=[235,237], on_b104=True
+  MOOSE elem 203 (el+1=204) side 1: gmsh_elem=236, centroid=(0.243500253416491,0.314198822733254), centroid_err=0.000E+000 m, quad=[236,237,239,238], endpoints=[237,239], on_b104=True
+  MOOSE elem 205 (el+1=206) side 1: gmsh_elem=238, centroid=(0.240691563881435,0.322854599101282), centroid_err=0.000E+000 m, quad=[238,239,241,240], endpoints=[239,241], on_b104=True
+  MOOSE elem 207 (el+1=208) side 1: gmsh_elem=240, centroid=(0.236613978683072,0.330832136606911), centroid_err=0.000E+000 m, quad=[240,241,243,242], endpoints=[241,243], on_b104=True
+------------------------------------------------------------
+Step 3 last converged iteration: step=3, iter=2 (time=0.000375648), contact_primary_motion557 vs topology ref coord max_err=0.000E+000 m
+Node 557 at 0003_0002 (NO Step 4 slip used): el_inside_2=202 (MOOSE elem 201), side=1, ms=0, nf=0
+  p557(0003_0002)   = (0.25033851254871003, 0.30051581765269186) m
+  n557(0003_0002)   = (0.99999997041911426, -0.000243231927682822)
+  Reference facet   = el+1=202 / side=1 (MOOSE elem 201), endpoints=[235, 237], seg_len=0.009833314316082177 m
+  Endpoint A (235) deformed = (0.25033851254871003, 0.30051581765269186) m [ref=(0.2503338237614573,0.30051815920960989), disp=(4.6887872527110857E-06,-2.3415569180494446E-06)]
+  Endpoint B (237) deformed = (0.24937753965194828, 0.31030206318050058) m [ref=(0.24936999221295403,0.31030410514651618), disp=(7.5474389942428619E-06,-2.0419660156186451E-06)]
+  Fixed linear interpolation param xi (A->B) = 0 (w_235=1, w_237=0)
+  On-segment check (tol 1e-10 m): perp_dist=0.000000E+000 m, on_segment=True
+  Distances to endpoints: dist(p557, node 235)=0.000000E+000 m, dist(p557, node 237)=9.833314E-003 m
+  Shared vertex of 200/1 [233,235] and 202/1 [235,237]: node 235; dist(p557, shared_node_235)=0.000000E+000 m -> ON_SHARED_VERTEX=True
+  Adjacent facet 200/1 [233,235] cross-check at 0003_0002: xi_200=1 (1-xi_200=0.000000E+000), perp_dist_200=0.000000E+000 m
+------------------------------------------------------------
+Step 3 iter 2 (0003_0002) vs Step 4 iter 0 (0004_0000) clock & geometry continuity (tol 1e-10 m):
+  Clock: Step 3 time=0.000375648, Step 4 time=0.000500864, dt=0.000125216 (Step 4 iter 0 evaluates initial trial from converged Step 3 state)
+  CSV byte equality: primary_motion557=True, geometry557=False
+  Boundary 104 (all 9 nodes): max_disp_diff=0.000000E+000 m, max_deformed_pos_diff=0.000000E+000 m
+  Node 557 geometry: facet 0003_0002=202/1 (ms=0) vs 0004_0000=202/1 (ms=0), ||dp557||=0.000000E+000 m, ||dn557||=0.000000E+000
+  Node 557 slip at start: dslip_mag(0003_0002)=0.000000E+000 m; dslip(0004_0000)=(0.000000E+000, 0.000000E+000), mag=0.000000E+000 m
+  Step 3 -> Step 4 iter 0 continuity check (tol 1e-10 m): PASS

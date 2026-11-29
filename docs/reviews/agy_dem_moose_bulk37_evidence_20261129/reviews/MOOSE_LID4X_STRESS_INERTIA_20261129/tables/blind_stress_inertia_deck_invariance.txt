@@ -1,0 +1,23 @@
+# BLIND TABLE 1: DECK DIFF, KERNEL SAVE_IN CONFIG & FULL TRAJECTORY INVARIANCE
+# Input: blind_inputs.zip only (pre-unblinding)
+
+## 1.1 Deck Comparison & Two Instrumented Kernels
+deck_lines: base=1815, obs=1845
+identical_blocks: Contact=True, Executioner=True, UserObjects=True, Materials=True, BCs=True
+kernel[stress_y]: type=StressDivergenceTensors, variable=disp_y, component=1, use_displaced_mesh=true, save_in=ry_stress
+kernel[inertia_y]: type=InertialForce, variable=disp_y, block=1, save_in=ry_inertia
+debug_num_residuals: base=<missing>, obs=<missing>
+mesh_equal=True (68961 B, sha256=dc1f15855d124c343922dbbac04e8a3762473a8d7a7df82a3662df0b2f42a37b)
+solver_sha256_equal=True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+geometry_equal=True, input_check: base=Syntax OK, obs=Syntax OK
+run_obs: CPU=0, WALL_SECONDS=300, SOLVER_INVOCATIONS=1, RETRIES=0, SOLVER_RC=1, WINDOW=8..21
+
+## 1.2 Full Trajectory & Prior-Observation Invariance
+mini_csv_byte_equal=True, rows=22, reactions_exact_zero=484/484, max_diff=0.000000E+000
+nodal_csv_byte_equal=484/484, step22_nodal_files=0/22
+prior_iter_observe_trace_byte_equal=180/180
+log_steps_matched=23/23, guard_trips: base=0, obs=0
+all_printed_norms_exact=90/90 (Step 22: 22/22)
+step22_termination: base=DIVERGED_LINE_SEARCH/21, obs=DIVERGED_LINE_SEARCH/21
+step22_dbg_blocks: base=22, obs=22, obs_dofs_per_block_min=1688, max=1688
+step22_baseline_printed_target_disp_y_vs_obs: compared=88, sign_match=88/88, max_abs_diff=0.000000E+000

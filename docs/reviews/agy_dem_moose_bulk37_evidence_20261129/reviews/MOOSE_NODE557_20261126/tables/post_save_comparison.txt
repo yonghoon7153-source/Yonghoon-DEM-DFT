@@ -1,0 +1,45 @@
+================================================================================
+POST-SAVE CELL-BY-CELL COMPARISON: compare_after/ & originals/ vs AGY BLIND
+Case: MOOSE_NODE557_20261126 (release c74cfca9f267ab3191845527c9e57e3e788c99bb)
+================================================================================
+
+PRE-UNBLINDING FIXED SHA-256 (saved BEFORE opening compare_after/ or originals/):
+  d21e68df1aeaf3c9a995b1202a302e16d03397613f8838a1154c935ec39ee0f2  code/verify_moose_node557.cs
+  fb639dcf1c85b69a4ddceadc1a910f646ac627abee0a9be77e4f099421013566  tables/blind_node557_integrity_repro.txt
+  a192ebdcbf9fa720b7865d06b6cc1c770e22f540e7ed5fca89df0f7c583678a5  tables/blind_node557_step4_table.txt
+  25f57177309634df1912e11ff0730cdcc3368de4e7f698d8d82caf38ad9565e4  tables/blind_node557_separation.txt
+
+[INTEGRITY & ORIGINALS COPY AUDIT]
+- Outer SHA256SUMS: 8/8 OK (0 bad)
+- blind_inputs.zip internal SHA256SUMS: 1,012/1,012 OK (526 current + 486 baseline)
+- blind_inputs.zip vs originals/*.tar.gz: 526/526 current + 486/486 baseline BYTE-IDENTICAL
+- originals/current.tar.gz:  111,085 B, sha256=8df46b577059f74b2c58d97bf842b6df5758b84a473a3652311c0671906ecdcd (internal SHA256SUMS 3/3 OK)
+- originals/previous.tar.gz:  72,118 B, sha256=2971d10901f95d76a10b388afe737a77ecb9c02a6d965eff625d6b8efcef7dd6
+
+[CELL-BY-CELL COMPARISON]
+Item                                | Author (readback.json)        | AGY Blind Value                | Abs Diff         | Notes
+------------------------------------|-------------------------------|--------------------------------|------------------|-----------------------------
+deck_prefix_bytes / append_bytes    | 20633 / 1254                  | 20633 / 1254                   | 0 B              | byte-identical prefix; diagnostic suffix only
+mini.msh / solver.sha256            | identical                     | identical (6f52be1d...937)     | exact            | 68,705 B byte-eq
+mini.csv steps 0..3                 | identical                     | byte-identical (435 B)         | 0.0              | time/lid_y/12 forces diff = 0.0
+steps 1..3 last-iter anchor diff    | (reproduced)                  | 4.5474735088646412e-13 N/m     | exact            | step 1 iter 2 lid_0
+step 4 residuals (0..30)            | 31/31 match                   | 31/31 str-identical            | 0.0              | tol 0.001
+old_contact_files / rows (step 4)   | 372 / 3348                    | 372 / 3348                     | 0                | 0 ms/el/side/coord mis, max_nf_diff=0.0 (tol 1e-7)
+node_rows (node 557, 0..30)         | 31                            | 31                             | 0                | 0 missing/dup/non-finite/zero_proj
+max | ||n557|| - 1 | (0..30 & 4..30)| <= 1e-9                       | 2.220446e-16                   | PASS             | 1 machine epsilon
+cross_pairs (14 even x 13 odd)      | 182                           | 182 (91 within-even, 78 odd)   | 0                | exact
+even group (n, facet/ms, |R|)       | 14, [200,1,3], [175.5818]     | 14, 200/1 ms=3, 1.755818e+02   | exact            |
+odd group  (n, facet/ms, |R|)       | 13, [202,1,3], [164.9361]     | 13, 202/1 ms=3, 1.649361e+02   | exact            |
+even mean_normal_force_N_per_m      | 102.98582680445188            | 102.98582680445183             | 4.26e-14 (3 ULP) | P3-1 sum order
+odd mean_normal_force_N_per_m       | 110.55500488271319            | 110.55500488271318             | 1.42e-14 (1 ULP) | P3-1 sum order
+point_dist within_even_max (m)      | 6.485741037499436e-14         | 6.4857410374994359e-14         | 0.0 (bit-eq)     | m
+point_dist within_odd_max (m)       | 5.3587441927898147e-14        | 5.3587441927898147e-14         | 0.0 (bit-eq)     | m
+point_dist cross_min (m)            | 5.873247178660589e-06         | 5.8732471786605881e-06         | 8.47e-22 (1 ULP) | P3-1 hypot vs sqrt (5.87324717866 um)
+point_dist cross_max (m)            | 5.873247195115714e-06         | 5.873247195115715e-06          | 8.47e-22 (1 ULP) | P3-1 hypot vs sqrt (5.87324719512 um)
+point_dist separated (tol 1e-12 m)  | true                          | true (gap 5.87324711e-06 m)    | exact            |
+normal_ang within_even_max (rad)    | 7.944173097129692e-12         | 7.944173097129692e-12          | 0.0 (bit-eq)     | rad (4.551676e-10 deg)
+normal_ang within_odd_max (rad)     | 6.47382147889175e-12          | 6.4738214788917503e-12         | 0.0 (bit-eq)     | rad (3.709226e-10 deg)
+normal_ang cross_min (rad)          | 0.19420843491294004           | 0.19420843491294004            | 0.0 (bit-eq)     | rad (11.127323666352611 deg, bit-eq)
+normal_ang cross_max (rad)          | 0.19420843492735804           | 0.19420843492735804            | 0.0 (bit-eq)     | rad (11.127323667178702 deg)
+normal_ang separated (tol 1e-10 rad)| true                          | true (gap 0.194208434905 rad)  | exact            |
+assessment / diagnostic / physical  | POINT_AND_NORMAL_SEPARATE / PROJECTION_DIAGNOSTIC_CAPTURED / TECHNICAL_INCOMPLETE | identical | exact | 49-disk on hold

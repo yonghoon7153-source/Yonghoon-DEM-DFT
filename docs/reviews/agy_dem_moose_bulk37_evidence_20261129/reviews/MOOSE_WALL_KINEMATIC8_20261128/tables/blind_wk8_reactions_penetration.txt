@@ -1,0 +1,79 @@
+======================================================================
+WALL KINEMATIC 8mm BLIND AUDIT PART 2: REACTIONS & PENETRATION
+======================================================================
+baseline : node_csvs=418, records=13376, all32=True, finite=True, neg_fn=0, min_fn=0, max_sum_diff=1.818989E-012 (step=10 (2.000 mm) pair=lid_3), max_t_err=0.000E+000, max_lidy_err=2.602E-018
+candidate: node_csvs=440, records=14080, all32=True, finite=True, neg_fn=0, min_fn=0, max_sum_diff=1.818989E-012 (step=07 (1.375 mm) pair=lid_3), max_t_err=0.000E+000, max_lidy_err=2.602E-018
+
+-- Floor Reaction Transition (Original Positions) --
+  [baseline]
+    step 16 (3.500 mm): floor_0=0.000000, floor_2=0.000000 | floor_fn=0.000000 N/m | floor_fy=0.000000 N/m | lid_fn=60761.961163 | inside_fn=9467.481200
+    step 17 (3.750 mm): floor_0=67.797326, floor_2=67.998118 | floor_fn=135.795444 N/m | floor_fy=-135.795444 N/m | lid_fn=882.836759 | inside_fn=9776.310936
+    step 18 (4.000 mm): floor_0=121.557958, floor_2=121.800114 | floor_fn=243.358073 N/m | floor_fy=-243.358073 N/m | lid_fn=63537.443179 | inside_fn=12464.188242
+  [candidate]
+    step 16 (3.500 mm): floor_0=0.000000, floor_2=0.000000 | floor_fn=0.000000 N/m | floor_fy=0.000000 N/m | lid_fn=31979.684633 | inside_fn=9381.059501
+    step 17 (3.750 mm): floor_0=57.155749, floor_2=57.328950 | floor_fn=114.484699 N/m | floor_fy=-114.484699 N/m | lid_fn=32264.829798 | inside_fn=9778.723428
+    step 18 (4.000 mm): floor_0=139.770716, floor_2=140.075123 | floor_fn=279.845839 N/m | floor_fy=-279.845839 N/m | lid_fn=31124.165926 | inside_fn=12533.359232
+    step 19 (4.250 mm): floor_0=261.664794, floor_2=262.075651 | floor_fn=523.740445 N/m | floor_fy=-523.740445 N/m | lid_fn=28560.001147 | inside_fn=12755.261928
+
+-- Common 19 Saved Positions (0.000..4.000 mm) Lid Max Penetration --
+  baseline  common lid max: step 18 (4.000 mm) lid_3:541 pen=0.160245 um (1.602451610E-006 D, 1.6025x limit)
+  candidate common lid max: step 17 (3.750 mm) lid_1:251 pen=0.182777 um (1.827773505E-006 D, 1.8278x limit)
+  delta (candidate vs baseline on common 19 positions): +0.022532 um (+14.0611%)
+
+-- Full-Range Penetration Summary (D = 0.100 m, limit 1e-6*D = 0.100 um) --
+  [baseline] exceed_count=12 across 6 saved positions [1.000mm, 1.375mm, 1.750mm, 2.250mm, 3.500mm, 4.000mm], unique_contacts=[lid_1:251, lid_3:541]
+    first_exceed: step 05 (1.000 mm, ORIG) -> lid_1:251 0.113927 um (1.139266E-006 D); lid_3:541 0.113927 um (1.139266E-006 D)
+    global_max  : step 18 (4.000 mm) lid_3:541 pen=0.160245 um (1.602451610E-006 D, 1.6025x limit, fn=16024.5161)
+    inside_max  : step 18 (4.000 mm) inside_0_1:106 pen=0.052215 um (5.221539555E-007 D, 0.5222x limit, exceeds=False)
+    group lid   : step 18 (4.000 mm) lid_3     :541 pen=0.160245 um (1.602452E-006 D, 1.6025x)
+    group inside: step 18 (4.000 mm) inside_0_1:106 pen=0.052215 um (5.221540E-007 D, 0.5222x)
+    group floor : step 18 (4.000 mm) floor_2   :428 pen=0.001218 um (1.218001E-008 D, 0.0122x)
+    group left  : step 13 (2.750 mm) left_1    :267 pen=0.029158 um (2.915755E-007 D, 0.2916x)
+    group right : step 13 (2.750 mm) right_3   :525 pen=0.029158 um (2.915764E-007 D, 0.2916x)
+  [candidate] exceed_count=12 across 6 saved positions [1.750mm, 2.250mm, 2.750mm, 3.250mm, 3.750mm, 4.250mm], unique_contacts=[lid_1:251, lid_3:541]
+    first_exceed: step 09 (1.750 mm, ORIG) -> lid_1:251 0.115102 um (1.151020E-006 D); lid_3:541 0.115102 um (1.151020E-006 D)
+    global_max  : step 19 (4.250 mm) lid_3:541 pen=0.200497 um (2.004971729E-006 D, 2.0050x limit, fn=7318.3332)
+    inside_max  : step 18 (4.000 mm) inside_0_1:106 pen=0.052374 um (5.237413805E-007 D, 0.5237x limit, exceeds=False)
+    group lid   : step 19 (4.250 mm) lid_3     :541 pen=0.200497 um (2.004972E-006 D, 2.0050x)
+    group inside: step 18 (4.000 mm) inside_0_1:106 pen=0.052374 um (5.237414E-007 D, 0.5237x)
+    group floor : step 17 (3.750 mm) floor_2   :428 pen=0.000102 um (1.015807E-009 D, 0.0010x)
+    group left  : step 19 (4.250 mm) left_1    :267 pen=0.002818 um (2.817980E-008 D, 0.0282x)
+    group right : step 19 (4.250 mm) right_3   :525 pen=0.002818 um (2.817969E-008 D, 0.0282x)
+
+-- Candidate Complete Exceedance Table (pen > 0.100 um) --
+step | type |   mm  | pair  | node |  pen_um  |     pen/D     | ratio  |      fn      |      fy      | ms
+  09 | ORIG | 1.750 | lid_1 |  251 |   0.1151 | 1.151020E-006 | 1.1510 |    7330.4135 |    7330.4135 | 2
+  09 | ORIG | 1.750 | lid_3 |  541 |   0.1151 | 1.151020E-006 | 1.1510 |    7330.4151 |    7330.4151 | 2
+  11 | ORIG | 2.250 | lid_1 |  251 |   0.1315 | 1.315309E-006 | 1.3153 |    7488.8016 |    7488.8016 | 2
+  11 | ORIG | 2.250 | lid_3 |  541 |   0.1315 | 1.315308E-006 | 1.3153 |    7488.8021 |    7488.8021 | 2
+  13 | ORIG | 2.750 | lid_1 |  251 |   0.1482 | 1.481840E-006 | 1.4818 |    7898.2637 |    7898.2637 | 2
+  13 | ORIG | 2.750 | lid_3 |  541 |   0.1482 | 1.481840E-006 | 1.4818 |    7898.2655 |    7898.2655 | 2
+  15 | ORIG | 3.250 | lid_1 |  251 |   0.1656 | 1.656031E-006 | 1.6560 |    7925.2295 |    7925.2295 | 2
+  15 | ORIG | 3.250 | lid_3 |  541 |   0.1656 | 1.656031E-006 | 1.6560 |    7925.2293 |    7925.2293 | 2
+  17 | ORIG | 3.750 | lid_1 |  251 |   0.1828 | 1.827774E-006 | 1.8278 |    7880.6913 |    7880.6913 | 2
+  17 | ORIG | 3.750 | lid_3 |  541 |   0.1828 | 1.827773E-006 | 1.8278 |    7880.6992 |    7880.6992 | 2
+  19 | ORIG | 4.250 | lid_1 |  251 |   0.2005 | 2.004971E-006 | 2.0050 |    7318.2798 |    7318.2798 | 2
+  19 | ORIG | 4.250 | lid_3 |  541 |   0.2005 | 2.004972E-006 | 2.0050 |    7318.3332 |    7318.3332 | 2
+
+-- Step-by-Step Lid Max Penetration Comparison (0.000..4.250 mm) --
+step | type |   mm  | base_lid_um (pair:node)   | cand_lid_um (pair:node)   | cand_inside_um (pair:node)
+  00 | INIT | 0.000 |  0.0000 (-)               |  0.0000 (-)               |  0.0000 (-)
+  01 | ORIG | 0.250 |  0.0365 (lid_3:541)       |  0.0119 (lid_1:251)       |  0.0000 (-)
+  02 | ORIG | 0.500 |  0.0148 (lid_3:541)       |  0.0000 (-)               |  0.0000 (-)
+  03 | ORIG | 0.750 |  0.0778 (lid_3:541)       |  0.0273 (lid_1:251)       |  0.0000 (-)
+  04 | AUX  | 0.875 |  0.0062 (lid_1:251)       |  0.0000 (-)               |  0.0000 (-)
+  05 | ORIG | 1.000 |  0.1139 (lid_1:251)       |  0.0620 (lid_3:541)       |  0.0018 (inside_1_3:557)
+  06 | ORIG | 1.250 |  0.0128 (lid_3:543)       |  0.0035 (lid_3:543)       |  0.0024 (inside_1_3:557)
+  07 | AUX  | 1.375 |  0.1576 (lid_3:541)       |  0.0872 (lid_3:541)       |  0.0058 (inside_1_3:557)
+  08 | ORIG | 1.500 |  0.0299 (lid_1:253)       |  0.0000 (-)               |  0.0049 (inside_1_3:557)
+  09 | ORIG | 1.750 |  0.1173 (lid_1:251)       |  0.1151 (lid_1:251)       |  0.0111 (inside_1_3:557)
+  10 | ORIG | 2.000 |  0.0528 (lid_3:543)       |  0.0000 (-)               |  0.0127 (inside_1_3:557)
+  11 | ORIG | 2.250 |  0.1010 (lid_3:541)       |  0.1315 (lid_1:251)       |  0.0228 (inside_1_3:557)
+  12 | ORIG | 2.500 |  0.0631 (lid_3:539)       |  0.0000 (-)               |  0.0248 (inside_1_3:557)
+  13 | ORIG | 2.750 |  0.0745 (lid_3:541)       |  0.1482 (lid_3:541)       |  0.0292 (inside_1_3:557)
+  14 | ORIG | 3.000 |  0.0966 (lid_1:251)       |  0.0000 (-)               |  0.0225 (inside_1_3:557)
+  15 | ORIG | 3.250 |  0.0396 (lid_1:251)       |  0.1656 (lid_1:251)       |  0.0276 (inside_1_3:557)
+  16 | ORIG | 3.500 |  0.1297 (lid_1:251)       |  0.0000 (-)               |  0.0345 (inside_0_1:106)
+  17 | ORIG | 3.750 |  0.0044 (lid_3:541)       |  0.1828 (lid_1:251)       |  0.0350 (inside_0_1:106)
+  18 | ORIG | 4.000 |  0.1602 (lid_3:541)       |  0.0000 (-)               |  0.0524 (inside_0_1:106)
+  19 | ORIG | 4.250 | MISSING (not conv)        |  0.2005 (lid_3:541)       |  0.0506 (inside_0_1:106)

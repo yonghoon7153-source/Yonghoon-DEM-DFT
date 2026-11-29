@@ -1,0 +1,72 @@
+================================================================================
+POST-SAVE CELL-BY-CELL COMPARISON: CODEX/AUTHOR VALUES vs AGY BLIND VALUES
+Case: MOOSE_2X2_UPDATE_20261126 (includes original_request AGY_MOOSE_1_2X2_20261126)
+================================================================================
+
+[SECTION 1] MOOSE STEP 1 (m13, m26, P6) vs check_step1.json & readback.json
+--------------------------------------------------------------------------------
+Item                            | Author Value              | AGY Blind Value           | Abs Diff       | Tol          | Unit / Notes
+--------------------------------|---------------------------|---------------------------|----------------|--------------|---------------------------
+m13 C steps / rc / log_fail     | 407/407, rc=0, PASS       | 407/407, rc=0, fail=0     | 0              | required     | steps (408 CSV rows incl t=0)
+m13 active rows (first step)    | 398 (step 10)             | 398 (step 10)             | 0              | >=1% F_bot   | rows
+m13 P1 (worst step 10)          | 9.509836283289071e-13     | 9.5098362832890712e-13    | 0.0 (bit-eq)   | 1e-3         | dimensionless (denom max)
+m13 P2_syy (worst step 55)      | 0.0012513830585179318     | 0.0012513830585179318     | 0.0 (bit-eq)   | 1e-2         | dimensionless (denom |F|h/A)
+m13 P2_sxx (worst step 395)     | 0.0009869164213244421     | 0.00098691642132444214    | 0.0 (bit-eq)   | 1e-2         | dimensionless (denom |<syy>|)
+m13 P4 (worst step 407)         | 0.00029685828286231397    | 0.00029685828286231397    | 0.0 (bit-eq)   | 1e-3         | dimensionless (3K=1e8 Pa)
+m13 sigma_b_max                 | 288147.86294572           | 288147.86294571997        | 2.91e-11 (1ULP)| report_only  | Pa (0.28814786294572 MPa)
+m13 nl_its max / total          | 8 / 1541                  | 8 / 1541                  | 0              | report_only  | iterations
+m26 C steps / rc / log_fail     | 407/407, rc=0, PASS       | 407/407, rc=0, fail=0     | 0              | required     | steps (408 CSV rows incl t=0)
+m26 active rows (first step)    | 398 (step 10)             | 398 (step 10)             | 0              | >=1% F_bot   | rows
+m26 P1 (worst step 11)          | 8.460227906998454e-13     | 8.4602279069984536e-13    | 0.0 (bit-eq)   | 1e-3         | dimensionless (denom max)
+m26 P2_syy (worst step 392)     | 0.0004580741807995044     | 0.00045807418079950437    | 0.0 (bit-eq)   | 1e-2         | dimensionless (denom |F|h/A)
+m26 P2_sxx (worst step 407)     | 0.0003101255094046238     | 0.00031012550940462381    | 0.0 (bit-eq)   | 1e-2         | dimensionless (denom |<syy>|)
+m26 P4 (worst step 407)         | 0.0001195377250166451     | 0.0001195377250166451     | 0.0 (bit-eq)   | 1e-3         | dimensionless (3K=1e8 Pa)
+m26 sigma_b_max                 | 294801.81743984995        | 294801.81743984995        | 0.0 (bit-eq)   | report_only  | Pa (0.29480181743984996 MPa)
+m26 nl_its max / total          | 11 / 2158                 | 11 / 2158                 | 0              | report_only  | iterations
+P6 support_m / union_knots      | [0.0, 0.02035] / 408      | [0.0, 0.02035] / 408      | 0              | REPORT_ONLY  | m / knots
+P6 max_abs_diff (check_step1)   | 0.02204212879218501       | 0.02204212879218501       | 0.0 (bit-eq)   | REPORT_ONLY  | MPa (u=0.0028 m, step 56)
+P6 max_abs_diff (readback.json) | 0.022042128792185013      | 0.02204212879218501       | 3.47e-18 (1ULP)| REPORT_ONLY  | MPa (P3-1 fp op order)
+P6 fine_max_MPa                 | 0.29480181743984996       | 0.29480181743984996       | 0.0 (bit-eq)   | REPORT_ONLY  | MPa (u=0.02035 m, step 407)
+P6 ratio (check_step1.json)     | 0.07476931107007977       | 0.074769311070079766      | 0.0 (bit-eq)   | REPORT_ONLY  | dimensionless (7.476931%)
+P6 ratio (readback.json)        | 0.07476931107007978       | 0.074769311070079766      | 1.39e-17 (1ULP)| REPORT_ONLY  | dimensionless (doc: 7.4769%)
+
+[SECTION 2] INITIAL 2x2 RETURN (moose_step2_mini_result.tar.gz) vs step2_note.md & readback.json
+--------------------------------------------------------------------------------
+Item                            | Author Value              | AGY Blind Value           | Abs Diff       | Unit / Notes
+--------------------------------|---------------------------|---------------------------|----------------|---------------------------
+recorded_rows / completed_steps | 6 / 5                     | 6 / 5                     | 0              | rows / steps (target 32)
+last_lid_y_m                    | -0.00125                  | -0.00125                  | 0.0            | m (step 5)
+lid max single-face force       | 7163.89431917977          | 7163.8943191797698        | 0.0 (bit-eq)   | N/m (lid_0 step 5; note 7163.894319, diff 1.80e-7)
+lid group sum (lid_0+lid_1)     | (separate column)         | 14327.406421915377        | N/A            | N/m (step 5)
+floor max single-face force     | 0.0                       | 0.0                       | 0.0            | N/m (all 6 rows 0)
+inside max single-face force    | 343.6449755321373         | 343.64497553213732        | 0.0 (bit-eq)   | N/m (inside_2 step 5; note 343.644976, diff 4.68e-7)
+left_1 / right_1 max (aux)      | (not in 3-group table)    | 346.53112492940079 / 346.51916110319468 | N/A | N/m (step 5; sum 693.0502860325955)
+first_positive_step (lid/fl/in) | 1 / null / 4              | 1 / null / 4              | 0              | step (aux left_1/right_1 also step 4)
+first_failed_step / code / iters| 6 / DIVERGED_LINE_SEARCH / 9 | 6 / DIVERGED_LINE_SEARCH / 9 | 0        | exact match
+iter0_R / last_R (step 6)       | 74174.71 / 5.612656       | 7.417471e+04 / 5.612656e+00 | 0.0          | all 10 printed residuals exact
+disposition                     | TECHNICAL_INCOMPLETE      | TECHNICAL_INCOMPLETE      | exact          | SOLVER_RC=1, READER_RC=2
+
+[SECTION 3] CANDIDATE INPUT BYTE CHECK (candidate_input_only vs orig2x2 vs linesearch)
+--------------------------------------------------------------------------------
+mini.i orig vs candidate        | 1-line diff (line_search = none) | 1-line (+21 B) at line 403 | exact match
+mini.i candidate vs linesearch  | byte-identical            | byte-identical (7587 B)   | exact match
+mini.msh (all 3)                | byte-identical            | byte-identical (68705 B)  | exact match
+read_mini.py (all 3)            | byte-identical            | byte-identical (1867 B)   | exact match
+
+[SECTION 4] FOLLOW-UP UPDATE (line_search_result.tar.gz vs orig2x2) vs author/comparison.json & readback.md
+--------------------------------------------------------------------------------
+Item                            | Author Value              | AGY Blind Value           | Abs Diff       | Unit / Notes
+--------------------------------|---------------------------|---------------------------|----------------|---------------------------
+full_newton saved_steps         | 3                         | 3 (4 CSV rows incl t=0)   | 0              | steps
+full_newton first_failed        | 4                         | 4                         | 0              | step
+full_newton reason / iters      | DIVERGED_MAX_IT / 30      | DIVERGED_MAX_IT / 30      | 0              | exact
+full_newton iter0_R / last_R    | 45912.36 / 175.5818       | 4.591236e+04 / 1.755818e+02 | 0.0          | all 31 printed residuals exact
+full_newton 2-cycle printed     | 164.9361 & 175.5818 (5..30 prose) | even 4..30: 1.755818e+02 (14x), odd 5..29: 1.649361e+02 (13x) | P3-2 note (starts iter 4; iter 3 = 1.649357e+02)
+full_newton last_lid_y_m        | -0.0007500000000000003    | -0.00075000000000000034   | 0.0 (bit-eq)   | m (readback.md: -0.00075, diff 3.4e-19)
+full_newton first_pos (l/f/i)   | 1 / null / null           | 1 / null / null           | 0              | step
+full_newton lid single max      | 4730.64863474694          | 4730.6486347469399        | 0.0 (bit-eq)   | N/m (lid_0 step 3; sum 9461.297269473891)
+common_rows                     | 4 (steps 0..3)            | 4 (steps 0..3)            | 0              | rows (time/lid_y diff = 0.0)
+common_force_max_abs_diff       | 1.8186256056651473e-08    | 1.8186256056651473e-08    | 0.0 (bit-eq)   | N/m (lid_1 step 3; readback.md 1.81863e-8, diff 4.39e-14)
+moose_binary_sha256 match       | identical                 | identical (6f52be1d...937)| exact          | 65 B byte-equal
+failed-step contact raw data    | not recorded              | none in CSV or solver.log | exact          | PenetrationAux TIMESTEP_END + CSV-only + abort_on_solve_fail
+status                          | TECHNICAL_INCOMPLETE      | TECHNICAL_INCOMPLETE      | exact          | 49-disk main run remains on hold

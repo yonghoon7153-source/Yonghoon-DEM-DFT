@@ -1,0 +1,27 @@
+============================================================
+STEP 4 DIRECT JOIN AUDIT & 108-NODE CLASSIFICATION (ITERS 4..30)
+============================================================
+  pair=floor_0   files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[83,130,132,134,136,138,140,142,144]
+  pair=floor_1   files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[373,420,422,424,426,428,430,432,434]
+  pair=inside_0  files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[83,84,86,88,90,92,94,96,98]
+  pair=inside_1  files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[98,100,102,104,106,108,110,112,114]
+  pair=inside_2  files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[549,551,553,555,557,559,561,563,565]
+  pair=inside_3  files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[518,565,567,569,571,573,575,577,579]
+  pair=left_0    files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[114,116,118,120,122,124,126,128,130]
+  pair=left_1    files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[259,261,263,265,267,269,271,273,275]
+  pair=lid_0     files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[243,245,247,249,251,253,255,257,259]
+  pair=lid_1     files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[533,535,537,539,541,543,545,547,549]
+  pair=right_0   files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[373,374,376,378,380,382,384,386,388]
+  pair=right_1   files=31/31 iter_range=[0..30] nodes=9 consistent=True ids=[518,519,521,523,525,527,529,531,533]
+Completeness: pairs=12, contacts=108, step4_files_on_disk=372, read=372, missing=0, total_rows=3348, duplicates=0, non_finite=0
+  ACTIVE inside_2:557    status=CONST_ACTIVE(3)    surf=ALT_ACTIVE_SURF(even=200/1,odd=202/1) | even_nf=[102.985826,102.985827] mean=102.985827 | odd_nf=[110.555005,110.555005] mean=110.555005
+  ACTIVE left_1:267      status=CONST_ACTIVE(2)    surf=CONST_SURF(600/0)                | even_nf=[110.127123,110.127124] mean=110.127123 | odd_nf=[110.126980,110.126980] mean=110.126980
+  ACTIVE lid_0:251       status=CONST_ACTIVE(2)    surf=CONST_SURF(552/0)                | even_nf=[5766.265530,5766.265531] mean=5766.265530 | odd_nf=[5766.237421,5766.237421] mean=5766.237421
+  ACTIVE lid_1:541       status=CONST_ACTIVE(2)    surf=CONST_SURF(568/0)                | even_nf=[5766.227065,5766.227065] mean=5766.227065 | odd_nf=[5766.256099,5766.256100] mean=5766.256100
+  ACTIVE right_1:525     status=CONST_ACTIVE(2)    surf=CONST_SURF(617/0)                | even_nf=[110.126250,110.126251] mean=110.126250 | odd_nf=[110.126350,110.126351] mean=110.126350
+-- Classification summary across all 108 contacts (iters 4..30) --
+  Status: const_open=103, const_active=5, alt_2cycle_status=0, mixed_status=0 (sum=108)
+  Active paired surface (excluding ms=0 open nodes): const=4, alt_2cycle=1, mixed=0 (sum=5)
+  Open nodes (ms=0 throughout 4..30) whose projected (el/side) changed (excluded from active-surface alternation): 2
+    inside_1:106 (open ms=0, surfaces=[248/1,250/1])
+    inside_3:573 (open ms=0, surfaces=[344/1,346/1])

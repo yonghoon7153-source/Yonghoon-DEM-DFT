@@ -1,0 +1,46 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_4500_IT60_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_lid4x_4500_it60.cs          ce59a3ab16b3fafd055c9320596a3aca7f2492cca6cb4adcc21503119bca408b
+  tables/blind_it60_deck_prefix.txt             6855dd92b93e442e33659ae4ffe2df44da7446b6ee56854aeb48bcb3385c9912
+  tables/blind_it60_step21_residuals.txt        2df2bb778fbf79deb16f3d1c85b24e1e9084f9691f10764430c9887a78c4a0f8
+  tables/blind_it60_physical_disposition.txt    dddef54f19279b45c8d81eeec2b6f5de7acd9bdfdf1245e1271c74439c64448d
+
+1. Archive & Provenance Reconciliation:
+   - originals/baseline_sanitized.tar.gz (209,525 B, SHA-256 fa9a9237c4ac529682de977c659695893afc2e2b5ea04f9698f7a0213ca58fe7)
+     474 files; 470/470 blind baseline files byte-identical (diff=0; withheld: accepted_history.json, prior.csv, result.json, source.tar.gz).
+     vs baseline_original_member_hashes.txt (original TAR f82a1793...): 473/474 match; sole diff solver.log (35ede693... -> 37be06fa...), matching PROVENANCE.
+   - originals/candidate_sanitized.tar.gz (215,739 B, SHA-256 b67fd7944be5a9fe5d362eb6563cf8c4c75572126c5c4469ef8016b70ddbb1d6)
+     476 files; 470/470 blind candidate files byte-identical (diff=0; withheld: accepted_history.json, iteration_comparison.json, prior.csv, prior_target_norms.json, result.json, source.tar.gz).
+     vs candidate_original_member_hashes.txt (original TAR 83f2af7e...): 475/476 match; sole diff solver.log (3921b792... -> 700c76e7...), matching PROVENANCE.
+   - candidate/source.tar.gz (15,972 B): SHA-256 d8af6ee9588e65e6ee257574fc3fe73ef104075bf8847c2634080c6710637619 (EXACT MATCH).
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                  | Blind C# Output                       | compare_after/comparison.json         | Match
+   ---------------------------------------+---------------------------------------+---------------------------------------+------
+   assessment                             | SCHEDULE_INCOMPLETE                   | SCHEDULE_INCOMPLETE                   | EXACT
+   elapsed_s / schedule_intervals         | 45.0 / 21                             | 45.0 / 21                             | EXACT
+   prefix_rows / forces / max_abs_diff    | 21 / 462 / 0.0 (mini.csv byte-eq)     | 21 / 462 / 0.0                        | EXACT
+   prefix_nodal_files_identical           | 462 / 462 (diff=0)                    | 462                                   | EXACT
+   prefix_printed_norms_identical         | 62 / 62 (Steps 0..20)                 | 62                                    | EXACT
+   common_target_norms_identical (0..30)  | 31 / 31 (char-for-char exact)         | 31                                    | EXACT
+   strict_decrease (0..60)                | True (61 norms)                       | true (61 norms)                       | EXACT
+   residual_drop_pct_30_to_60             | 15.3190% (3916.558 -> 3316.580)       | 15.319012255148523                    | EXACT
+   residual_drop_pct_50_to_60             | 0.6129% (3337.031 -> 3316.580)        | 0.6128501653116181                    | EXACT
+   failure step / reason / corrections    | Step 21 (4.500 mm) DIVERGED_MAX_IT 60 | 4.5 mm DIVERGED_MAX_IT 60             | EXACT
+   iter 60 final_top8 (8 entries)         | 281 y (+1211.06) .. 108 x (-668.51)   | 8/8 identical                         | EXACT
+   max_nodal_sum_error / min_normal       | 3.637979E-12 / 0.0 (neg=0)            | 3.6379788071e-12 / 0.0                | EXACT
+   exceedances / nodal_samples            | 0 / 14,784                            | 0 / 14,784                            | EXACT
+   last_saved (4.250 mm) 5 group sums     | lid/flr/ins/L/R + raw fy identical    | 5/5 exact match                       | EXACT
+   peak_by_group (all 5 groups)           | inside 0.062086, lid 0.040357, etc.   | 5/5 exact match                       | EXACT
+   saved_reactions (4.500 mm)             | MISSING                               | null                                  | EXACT
+
+3. Unblinded candidate/result.json check:
+   - status="TECHNICAL_INCOMPLETE", assessment="SCHEDULE_INCOMPLETE", solver_rc=1,
+     last_converged_mm=4.25, last_attempted_mm=4.5, failure_reason="DIVERGED_MAX_IT 60",
+     prefix_reactions_reproduced=462, first_mismatch=null, guard_rows=[],
+     penetration_within_limit_on_saved_rows=true. 100% consistent.
+
+4. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero numerical or logical discrepancies between blind C# audit and compare_after/.

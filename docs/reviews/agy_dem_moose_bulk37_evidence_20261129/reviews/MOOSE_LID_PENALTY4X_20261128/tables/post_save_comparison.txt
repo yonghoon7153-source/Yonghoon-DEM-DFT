@@ -1,0 +1,39 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_LID_PENALTY4X_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_lid_penalty4x.cs         dba7708199b3c3ae73e9c5e74998964b7f228b9b3c812d1f150aeafb0e4b094c
+  tables/blind_lp4x_decks_steps.txt          cf093e0fd350dccf6a4c97bf08c41ed53e465e29c0d9433f24a2b85c448e4225
+  tables/blind_lp4x_reactions_penetration.txt d34699fe15d7df983f900c7b1ec3614c4583ffac93834db1f1f63489eba72a7e
+  tables/blind_lp4x_failure_disposition.txt  aeccdce62649dff8207f658f48a6b813da7859e31f3e41677fdf46e203af6b8d
+
+1. Archive & Provenance Reconciliation:
+   - originals/baseline_sanitized.tar.gz (209,918 B, SHA-256 c00a451775d92f340975b738aac636b5cba6738d96c111d9ec8b6d9891b06e8c)
+     429 files; 426/426 blind baseline files byte-identical (diff=0; withheld: accepted_history.json, result.json, source.tar.gz).
+     vs baseline_original_member_hashes.txt (original TAR 72cd3fe3...): 428/429 match; sole diff solver.log (dbef5fab... -> bb842387...), matching PROVENANCE.
+   - originals/candidate_sanitized.tar.gz (183,051 B, SHA-256 4c8179f5929d1feda8d7c602b15937b1ceb8f03b937911e0291a729dd495e7b6)
+     430 files; 426/426 blind candidate files byte-identical (diff=0; withheld: accepted_history.json, baseline_lid.json, result.json, source.tar.gz).
+     vs candidate_original_member_hashes.txt (original TAR b6eb1cea...): 429/430 match; sole diff solver.log (c83db2fd... -> 224d7a57...), matching PROVENANCE.
+   - candidate/source.tar.gz (13,148 B): SHA-256 062bd39d580358c2e134bbef7fd488d0b4a940be02c8417024bf12e8f1ce546a (EXACT MATCH).
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                  | Blind C# Output                       | compare_after/comparison.json         | Match
+   ---------------------------------------+---------------------------------------+---------------------------------------+------
+   changed_lid_pairs                      | 4 lid pairs (1e11 -> 4e11, L199..223) | lid_0, lid_1, lid_2, lid_3            | EXACT
+   added output block                     | TopResidualDebugOutput (8, NONLINEAR) | top_debug 22 x 8 entries              | EXACT
+   baseline accepted / orig / failed      | 19 / 16 of 32 / 4.250 DIVERGED_MAX_IT | 19 / 16 / 4.25 DIVERGED_MAX_IT 30     | EXACT
+   candidate accepted / orig / failed     | 19 / 16 of 32 / 4.250 LINE_SEARCH 21  | 19 / 16 / 4.25 DIVERGED_LINE_SEARCH 21| EXACT
+   peak_sum_error (base / cand)           | 1.818989E-12 / 3.637979E-12           | 1.818989e-12 / 3.637979e-12           | EXACT
+   min_nodal_normal (base / cand)         | 0.0 (neg=0) / 0.0 (neg=0)             | 0.0 / 0.0                             | EXACT
+   cand floor 3.500 mm (fn / fy)          | 0.000000 / 0.000000                   | 0.0 / 0.0                             | EXACT
+   cand floor 3.750 mm (fn / fy)          | 135.259265 / -135.259265              | 135.25926490 / -135.25926490          | EXACT
+   cand floor 4.000 mm (fn / fy)          | 243.653447 / -243.653447              | 243.65344742 / -243.65344742          | EXACT
+   common 19-pos lid max (base / cand)    | 0.160245 um / 0.040357 um (-74.8154%) | 1.602452e-7 / 4.035718e-8 (-74.8154%) | EXACT
+   cand exceedances on saved rows         | 0 (within_limit=True)                 | [] (saved_penetration_within_limit=T) | EXACT
+   cand global / inside max penetration   | 4.000 mm inside_0_1:106 0.052093 um   | 4.0 mm inside_0_1:106 5.209257489e-8m | EXACT
+   cand Step 19 norms (0..21)             | 2.449853e8 -> 4.981465e3 -> 4.981455e3| 22 norms identical                    | EXACT
+   cand Step 19 iter 21 top_debug (8)     | 251,541,106,573,283,396,285,281 disp_y| 8/8 identical                         | EXACT
+   disposition / reached_8_mm             | TECHNICAL_INCOMPLETE / False          | TECHNICAL_INCOMPLETE / SCHEDULE_... F | EXACT
+
+3. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero numerical or logical discrepancies between blind C# audit and compare_after/.

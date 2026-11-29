@@ -1,0 +1,60 @@
+# BLIND TABLE 2: STEP 21 (4.375 mm) 64-NODE CROSS-CHECK & STEP 22 (4.500 mm) 88-ROW TRACE
+# Input: blind_inputs.zip only (pre-unblinding)
+
+## 2.1 Step 21 (4.375 mm) Final Converged Iteration (iter 5) vs End-of-Step Saved Nodal CSVs
+checked_nodes=64/64, id_match=64/64, ms_exact_match=64/64
+max_coord_diff=0.000000E+000 m, max_fn_diff=0.000000E+000 N/m (tol 1.0E-007), max_pen_diff=0.000000E+000 m (tol 1.0E-012)
+  TARGET4 lid_1 node 249: ms(end/tr)=2/2, fn(end/tr)=6729.378788/6729.378788 (diff=0.000E+000), pen_um(end/tr)=0.016823/0.016823 (diff_m=0.000E+000)
+  CROWN   lid_1 node 251: ms(end/tr)=2/2, fn(end/tr)=8046.611888/8046.611888 (diff=0.000E+000), pen_um(end/tr)=0.020117/0.020117 (diff_m=0.000E+000)
+  TARGET4 lid_1 node 253: ms(end/tr)=2/2, fn(end/tr)=6729.278512/6729.278512 (diff=0.000E+000), pen_um(end/tr)=0.016823/0.016823 (diff_m=0.000E+000)
+  TARGET4 lid_3 node 539: ms(end/tr)=2/2, fn(end/tr)=6729.293678/6729.293678 (diff=0.000E+000), pen_um(end/tr)=0.016823/0.016823 (diff_m=0.000E+000)
+  CROWN   lid_3 node 541: ms(end/tr)=2/2, fn(end/tr)=8046.533129/8046.533129 (diff=0.000E+000), pen_um(end/tr)=0.020116/0.020116 (diff_m=0.000E+000)
+  TARGET4 lid_3 node 543: ms(end/tr)=2/2, fn(end/tr)=6729.371660/6729.371660 (diff=0.000E+000), pen_um(end/tr)=0.016823/0.016823 (diff_m=0.000E+000)
+
+## 2.2 Step 22 (4.500 mm) Iteration 0..21 Trace Integrity (4 Fixed Nodes x 22 Iters = 88 Rows)
+total_trace_files_all_steps=180, step22_files: lid_1=22, lid_3=22
+extracted_rows=88/88, unique_keys=88/88, duplicate_keys=0, non_finite_values=0
+units: fn in N/m, pen in m (signed: >0 penetration, <0 open gap); status 0=open, 1..3=active, 4=undetermined
+all_64_lid_ring_nodes_active_or_nonzero_fn_during_iters_1_to_21=0 (checks lid_1 + lid_3 entire rings incl crowns 251, 541)
+
+## 2.3 Decision Window (iter 8..21, 56 rows) — Per-Node Status, Transitions, Force & Penetration Ranges
+  lid_1 node 249: n=14, states=[0], transitions=0, fn=[0.000000, 0.000000] N/m, pen=[-1.004150363E-008, -1.003983630E-008] m (gap=[10.039836, 10.041504] nm)
+  lid_1 node 253: n=14, states=[0], transitions=0, fn=[0.000000, 0.000000] N/m, pen=[-1.004026945E-008, -1.003860212E-008] m (gap=[10.038602, 10.040269] nm)
+  lid_3 node 539: n=14, states=[0], transitions=0, fn=[0.000000, 0.000000] N/m, pen=[-1.004024019E-008, -1.003857286E-008] m (gap=[10.038573, 10.040240] nm)
+  lid_3 node 543: n=14, states=[0], transitions=0, fn=[0.000000, 0.000000] N/m, pen=[-1.004055095E-008, -1.003888361E-008] m (gap=[10.038884, 10.040551] nm)
+window_8_21_totals: rows=56/56, open=56, active=0, undetermined=0, open_active_transitions=0
+window_8_21_overall_fn=[0.000000, 0.000000] N/m, overall_pen=[-1.004150363E-008, -1.003857286E-008] m, overall_gap=[10.038573, 10.041504] nm
+
+## 2.4 Outside Decision Window (iter 0..7) — Descriptive Statistics & Transitions
+  lid_1 node 249: iter0(ms=2, fn=50006729.379 N/m, pen=125.016823 um) -> iter1(ms=0, fn=0.000, gap=8.492492 nm) .. iter7(ms=0, fn=0.000, gap=10.028202 nm) | transitions=[0->1 (ACTIVE->OPEN)]
+  lid_1 node 253: iter0(ms=2, fn=50006729.279 N/m, pen=125.016823 um) -> iter1(ms=0, fn=0.000, gap=8.491330 nm) .. iter7(ms=0, fn=0.000, gap=10.026969 nm) | transitions=[0->1 (ACTIVE->OPEN)]
+  lid_3 node 539: iter0(ms=2, fn=50006729.294 N/m, pen=125.016823 um) -> iter1(ms=0, fn=0.000, gap=8.491288 nm) .. iter7(ms=0, fn=0.000, gap=10.026939 nm) | transitions=[0->1 (ACTIVE->OPEN)]
+  lid_3 node 543: iter0(ms=2, fn=50006729.372 N/m, pen=125.016823 um) -> iter1(ms=0, fn=0.000, gap=8.491598 nm) .. iter7(ms=0, fn=0.000, gap=10.027250 nm) | transitions=[0->1 (ACTIVE->OPEN)]
+  Adjacent crown nodes (descriptive, iter 0 -> iter 1 -> iter 8..21):
+    lid_1 node 251: iter0(ms=2, fn=50008046.612 N/m, pen=125.020117 um) -> iter1(ms=0, fn=0.000, gap=0.828587 nm) -> win8..21(ms=[0], fn=[0.000,0.000], gap=[0.001194,0.002085] nm)
+    lid_3 node 541: iter0(ms=2, fn=50008046.533 N/m, pen=125.020116 um) -> iter1(ms=0, fn=0.000, gap=0.827442 nm) -> win8..21(ms=[0], fn=[0.000,0.000], gap=[0.000001,0.000892] nm)
+
+## 2.5 Per-Iteration Evolution (iter 0..21) — All 4 Nodes Gap/Pen [nm] and Status
+iter | norm        | 249(ms,pen_nm)       | 253(ms,pen_nm)       | 539(ms,pen_nm)       | 543(ms,pen_nm)
+   0 | 1.225145e+08 | (2, 125016.823447) | (2, 125016.823196) | (2, 125016.823234) | (2, 125016.823429)
+   1 | 6.856301e+03 | (0,     -8.492492) | (0,     -8.491330) | (0,     -8.491288) | (0,     -8.491598)
+   2 | 6.856232e+03 | (0,     -9.655912) | (0,     -9.654696) | (0,     -9.654663) | (0,     -9.654974)
+   3 | 6.856226e+03 | (0,     -9.772253) | (0,     -9.771031) | (0,     -9.771000) | (0,     -9.771310)
+   4 | 6.856219e+03 | (0,     -9.888594) | (0,     -9.887366) | (0,     -9.887336) | (0,     -9.887647)
+   5 | 6.856212e+03 | (0,    -10.004934) | (0,    -10.003702) | (0,    -10.003672) | (0,    -10.003983)
+   6 | 6.856211e+03 | (0,    -10.016568) | (0,    -10.015335) | (0,    -10.015306) | (0,    -10.015616)
+   7 | 6.856211e+03 | (0,    -10.028202) | (0,    -10.026969) | (0,    -10.026939) | (0,    -10.027250)
+   8 | 6.856210e+03 | (0,    -10.039836) | (0,    -10.038602) | (0,    -10.038573) | (0,    -10.038884)
+   9 | 6.856210e+03 | (0,    -10.041000) | (0,    -10.039765) | (0,    -10.039736) | (0,    -10.040047)
+  10 | 6.856210e+03 | (0,    -10.041116) | (0,    -10.039882) | (0,    -10.039853) | (0,    -10.040163)
+  11 | 6.856210e+03 | (0,    -10.041232) | (0,    -10.039998) | (0,    -10.039969) | (0,    -10.040280)
+  12 | 6.856210e+03 | (0,    -10.041349) | (0,    -10.040115) | (0,    -10.040085) | (0,    -10.040396)
+  13 | 6.856210e+03 | (0,    -10.041465) | (0,    -10.040231) | (0,    -10.040202) | (0,    -10.040512)
+  14 | 6.856210e+03 | (0,    -10.041477) | (0,    -10.040242) | (0,    -10.040213) | (0,    -10.040524)
+  15 | 6.856210e+03 | (0,    -10.041488) | (0,    -10.040254) | (0,    -10.040225) | (0,    -10.040536)
+  16 | 6.856210e+03 | (0,    -10.041500) | (0,    -10.040266) | (0,    -10.040236) | (0,    -10.040547)
+  17 | 6.856210e+03 | (0,    -10.041501) | (0,    -10.040267) | (0,    -10.040238) | (0,    -10.040548)
+  18 | 6.856210e+03 | (0,    -10.041502) | (0,    -10.040268) | (0,    -10.040239) | (0,    -10.040550)
+  19 | 6.856210e+03 | (0,    -10.041503) | (0,    -10.040269) | (0,    -10.040240) | (0,    -10.040551)
+  20 | 6.856210e+03 | (0,    -10.041504) | (0,    -10.040269) | (0,    -10.040240) | (0,    -10.040551)
+  21 | 6.856210e+03 | (0,    -10.041504) | (0,    -10.040269) | (0,    -10.040240) | (0,    -10.040551)

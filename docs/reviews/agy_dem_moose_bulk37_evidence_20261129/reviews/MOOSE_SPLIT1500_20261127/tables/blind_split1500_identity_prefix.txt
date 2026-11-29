@@ -1,0 +1,22 @@
+============================================================
+SPLIT1500 BLIND AUDIT PART 1: IDENTITY, DECK & PREFIX 0..6
+============================================================
+blind_inputs.zip internal SHA256SUMS: ok=1467, bad=0 (baseline=589, observed=878)
+mini.msh byte-identical: True (68705 B, sha256=2eeb3adad89ed4cfbd0d15fa8929600160994083d423b45e1846a86b4e53067f)
+solver.sha256 identical: True (6f52be1d094bfb90e76100a1c82346afd9a823e5bf1b04d010c917fc13956937)
+mini.i comparison: base=34152 B (1418 lines, sha256=6b3ac9f27668ee9817b064860942b2a63901302aa1a7d72d2237d65494b3dcf4), obs=34591 B (1427 lines, sha256=61c2c0c1280527ff29613a7afa8e91dbfad2a1e07a9cfbdbfaca7eed1ca69926)
+  All non-schedule/non-guard lines (mesh/contact/mu=0.5/lid speed/bt/dtmin/tolerances/outputs) 100% identical: True
+  Schedule: time_sequence count=9/9, max |t_k - m_k*dt|=0.000000E+000 s, end_time=0.00075129645732028248 (diff vs 6*dt=0.000000E+000 s), num_steps=8, dtmin=6.1355877347823065e-05 (ratio to dt=0.4900)
+  Solver settings: line_search=bt, nl_rel_tol=1e-6, nl_abs_tol=2e-7, nl_max_its=30; guards=7/7 (HARD=7, INFO=7, SPLIT1500_PREFIX_MISMATCH_0..6=7)
+-- mini.csv prefix 0..6 row-by-row comparison (0.000..1.250 mm, 84 force values) --
+  header_exact=True (base_rows=7, obs_rows=8)
+  row | orig_idx | mm    | raw_byte_eq | time_diff (s)  | lid_y_diff (m) | max_12force_diff (N/m) | pass
+    0 | 0        | 0.000 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    1 | 1        | 0.250 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    2 | 2        | 0.500 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    3 | 3        | 0.750 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    4 | 3.5(aux) | 0.875 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    5 | 4        | 1.000 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+    6 | 5        | 1.250 | True        |  0.000000E+000 |  0.000000E+000 |          0.000000E+000 | PASS
+  Summary (7 rows, 84 forces): raw_lines_exact=7/7, max_time_diff=0.000000E+000 s (tol 1e-14), max_lid_y_diff=0.000000E+000 m (tol 1e-12), max_84force_diff=0.000000E+000 N/m (tol 1e-7) -> PREFIX_PASS=True
+Prefix raw trace CSV byte-comparison (Steps 0..6, 0.000..1.250 mm): topology_*=3/3, per-iter Steps 1..6 (25 iters x 17 prefixes)=425/425, combined=428/428 (plus topology.csv index=1/1)

@@ -1,0 +1,33 @@
+============================================================
+HALFSTEP BLIND AUDIT PART 2: HALF-STEPS, REACTIONS & 9-NODE SUM
+============================================================
+-- Two half-step targets summary --
+  Target 1 (Step 4, 3.5*dt=0.00043825626677016481 s, expected lid_y=-0.000875 m):
+    attempted_time=0.000438256 (dt=6.2608e-05), saved_in_mini_csv=True, saved_time=0.00043825626677016481 s (diff_vs_3.5dt=0.000E+000 s), saved_lid_y=-0.00087500000000000056 m (diff_vs_-0.875mm=5.421E-019 m, diff_vs_-v*t=3.144E-018 m)
+    converged=True, iters=3 (0..2), last_printed_|R|=1.969930e-02
+  Target 2 (Step 5, 4.0*dt=0.00050086430488018832 s, expected lid_y=-0.001000 m):
+    attempted_time=0.000500864 (dt=6.2608e-05), saved_in_mini_csv=False, last_saved_time_overall=0.00043825626677016481 s, last_saved_lid_y_overall=-0.00087500000000000056 m
+    converged=False, fail=DIVERGED_MAX_IT/30, iters=31 (0..30), last_printed_|R|=2.729777e+02, reactions=ABSENT
+-- Accepted Step 4 (0.875 mm) 12 reactions vs 9-node raw CSV sums at last converged iter (0004_0002) --
+pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active_nodes(ms>0) | nodes
+floor_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+floor_1    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_0   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_1   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_2   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+inside_3   |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_0     |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+left_1     |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+lid_0      |     5634.3032452679117 |     5634.3032452679117 |   0.000000E+000 |                  1 | 9
+lid_1      |     5634.3032452448206 |     5634.3032452448215 |   9.094947E-013 |                  1 | 9
+right_0    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+right_1    |                      0 |                      0 |   0.000000E+000 |                  0 | 9
+  Finite reactions: 12/12; 9-node CSV bad_files=0; max |mini.csv - 9node_sum| across 12 pairs = 9.094947E-013 N/m
+  Lid normal force sum   (lid_0 + lid_1):     csv=11268.606490512731 N/m, 9-node=11268.606490512733 N/m, diff=1.818989E-012 N/m
+  Floor normal force sum (floor_0 + floor_1): csv=0 N/m, 9-node=0 N/m, diff=0.000000E+000 N/m
+  All-12 normal sum:                          csv=11268.606490512731 N/m, 9-node=11268.606490512733 N/m, diff=1.818989E-012 N/m
+-- [SEPARATED UNCONVERGED DIAGNOSTICS: Step 5 (1.000 mm) — NOT ACCEPTED REACTIONS] --
+  Step 5 Newton iterates: 0..30 (failed DIVERGED_MAX_IT at 30 iters); iter 0 |R|=3.183595e+04, iter 29 |R|=2.725169e+02, iter 30 |R|=2.729777e+02
+  Unconverged Step 5 iters 4..30 inside_2:557 facets: EVEN=[200/1(ms=3)] (200/1:14, 202/1:0), ODD=[202/1(ms=3)] (202/1:13, 200/1:0)
+  Unconverged Step 5 iter 30 raw 9-node nf sums (DISCARDED / NOT ACCEPTED): lid_sum=9514.05970319 N/m, floor_sum=0 N/m, inside_2=142.047470135 N/m
+    Active pairs at unconverged 0005_0030: inside_2=142.0474701, left_1=120.0016891, lid_0=4757.036228, lid_1=4757.023475, right_1=120.0016343

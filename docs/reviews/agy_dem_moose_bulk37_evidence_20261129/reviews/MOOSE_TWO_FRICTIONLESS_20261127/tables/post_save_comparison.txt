@@ -1,0 +1,54 @@
+============================================================
+POST-SAVE COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & ORIGINALS
+============================================================
+1. Pre-unblinding SHA-256 verification (sealed BEFORE opening originals/ or compare_after/):
+   - code/verify_moose_two_frictionless.cs              : e58247c4e53fa674a338b92f3549839387375acd18653816dd65050a13d39db4
+   - tables/blind_two_frictionless_deck_prefix.txt      : 8dd5ecca8febb8f7771b906668972a394874f8b655704166c360b016b84d0ecd
+   - tables/blind_two_frictionless_endpoint.txt         : c9be3741ef9db5bcde90594ea2345e7a46d4c42225d2f0de78221e96018d0ceb
+   - tables/blind_two_frictionless_disposition.txt      : 2ef1868a9d99a3031ee85f434a6faed037a5e2f7639b6dd239a00978cbbe139f
+
+2. Outer package & raw TAR integrity check (originals/ vs blind_inputs.zip):
+   - Outer AGY_MOOSE_TWO_FRICTIONLESS_20261127.zip (3,555,224 B):
+     sha256 = 055cac0baf5370021e46bc7c86479c063e4151d79a3338bbcc467fb5d8f7642d
+   - Outer SHA256SUMS: 8/8 OK, 0 BAD
+   - blind_inputs.zip internal SHA256SUMS: 1,433/1,433 OK (878 baseline + 555 observed), 0 BAD
+   - originals/split1500_reference.tar.gz (1,136,845 B):
+     sha256 = d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d (MATCHES SHA256SUMS, comparison.json prior_sha256, prior SPLIT1500 review)
+     vs blind_inputs.zip baseline/: 878/878 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - originals/two_frictionless_observed.tar.gz (650,189 B):
+     sha256 = b6a57e150275a20abca3c0c5ec3df8dc246414b4e20fc571288e49b77cfebbef (MATCHES SHA256SUMS, comparison.json return_sha256, report.md)
+     vs blind_inputs.zip observed/: 555/555 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - Total raw TAR vs blind_inputs.zip exact byte match: 1,433/1,433 (100.0%)
+   - Observed run.txt: DEVELOPMENT_ONLY, RELEASE=344154c4f9dfd3fe6a5991ed50b971cebe8a2942,
+     SOURCE_SHA256=4687614cdbb1337713b6070ba34d567764ed9a9a954c16276872ace722ac3913,
+     PRIOR_SHA256=d89db6a9719961e6c326eba341bb9fd167828c8f3a475717bf1b9c6ffdc3b64d,
+     CPU=0, LINE_SEARCH=bt, TARGET_MM=1.500, INTERVALS=8, STORED_TIMES=9, PREFIX_FORCE_VALUES=96,
+     CONTACTS=inside_1,inside_3, MODEL=frictionless, ORIGINAL_FRICTIONAL_ENDPOINT=UNMEASURED,
+     WALL_SECONDS=300, RETRIES=0, 2026-11-27T05:04:28Z..05:04:33Z (5 s), SOLVER_RC=0, READER_RC=0.
+
+3. Cell-by-cell comparison (Blind C# vs compare_after/comparison.json & compare_after/report.md):
+   Field                                            | Blind C# Audit                    | compare_after (JSON / report.md)   | Match
+   -------------------------------------------------+-----------------------------------+------------------------------------+------
+   assessment                                       | DIAGNOSTIC_ENDPOINT_CONVERGED     | DIAGNOSTIC_ENDPOINT_CONVERGED      | EXACT
+   contact deck diff                                | inside_1 & inside_3 coulomb/0.5 -> frictionless only; inside_0 (0.5), inside_2 (0.5+smooth 0.1), other 8 identical | identical | EXACT
+   mini.msh & solver.sha256                         | byte-identical                    | byte-identical                     | EXACT
+   prefix mini.csv (0..1.375 mm, 8 rows, 96 forces) | raw_lines 8/8 exact, diff = 0.0   | header+8 rows equal, diff = 0.0    | EXACT
+   prefix_trace_files / byte_equal / cells_changed  | 480 / 480 / 0                     | 480 / 480 / 0                      | EXACT
+   prefix_equal_printed_norms (Steps 1..7)          | 28/28 exact string match          | 28                                 | EXACT
+   diagnostic_calculation_step / newton_updates     | 8 / 3 (0..3, 4 norms)             | 8 / 3                              | EXACT
+   endpoint_printed_norms (0..3)                    | 5.962072e+04, 1.529511e+03, 5.221729e-01, 5.813287e-07 | IDENTICAL | EXACT
+   endpoint_time_s / last_saved_mm                  | 0.00075129645732028248 / 1.5000000000000009 | 0.0007512964573202825 / 1.5000000000000009 | EXACT
+   diagnostic lid_0, lid_1 -> lid sum (N/m)         | 9360.7362239546856, 9361.1541208527742 -> 18721.89034480746 | 9360.736223954686, 9361.154120852774 -> 18721.89034480746 | EXACT
+   diagnostic inside_1, inside_2, inside_3 -> sum   | 89.517168192293894, 668.74333263614835, 100.143611184511 -> 858.40411201295319 | 89.5171681922939, 668.7433326361484, 100.143611184511 -> 858.4041120129532 | EXACT
+   diagnostic left_1 -> left sum (N/m)              | 637.95651878136607                | 637.9565187813661                  | EXACT
+   diagnostic right_1 -> right sum (N/m)            | 637.97784067430871                | 637.9778406743087                  | EXACT
+   diagnostic floor -> floor sum / floor_zero_all   | 0.0 / True (9/9 stored rows)      | 0.0 / true                         | EXACT
+   max_node_sum_difference_N_per_m (0008_0003)      | 2.842170943040401e-14 (inside_3)  | 2.842170943040401e-14              | EXACT
+   baseline_failure / original_frictional_endpoint  | DIVERGED_LINE_SEARCH (22) / null  | DIVERGED_LINE_SEARCH (22) / null   | EXACT
+   original_frictional_completed_steps / 49-disk    | 5 (1.375 mm aux) / ON HOLD        | 5 (1.375 mm aux) / ON HOLD         | EXACT
+
+4. Summary of findings:
+   - P1 (blocking): 0
+   - P2 (methodological/interpretation): 0
+   - P3 (minor precision/context notes): 1
+     * P3-1: At converged 0008_0003, 11 active nodes settle cleanly with quadratic convergence (|R|=5.813287e-07), including inside_1:106 (ms=2, 250/1), inside_3:573 (ms=2, 344/1), and inside_2:557 (ms=1, 200/1). Model attribution and non-identifiability between inside_1 and inside_3 are accurately stated in report.md; future mu=0.5 tangential-constraint candidates should retain the same 0..1.375 mm 96-force prefix gate.

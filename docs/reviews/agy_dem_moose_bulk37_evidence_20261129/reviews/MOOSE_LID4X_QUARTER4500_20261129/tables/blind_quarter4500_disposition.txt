@@ -1,0 +1,13 @@
+# BLIND TABLE 3: PRE-REGISTERED DISPOSITION & THREE-WAY DISTINCTION
+# Per scope/lid4x_quarter4500_registration.md
+
+prefix_22rows_reproduced=True
+all_4_new_steps_converged=True, solver_rc_zero=True, endpoint_sums_and_finite_ok=True
+registered_disposition=ENDPOINT_CONVERGED
+original_steps_completed=18/32 (last original converged=4.50000 mm)
+auxiliary_positions=7 [0.87500 mm, 1.37500 mm, 4.12500 mm, 4.37500 mm, 4.40625 mm, 4.43750 mm, 4.46875 mm]
+
+## Three-Way Separation
+1) Endpoint convergence: ENDPOINT_CONVERGED (4.40625, 4.43750, 4.46875, 4.50000 mm all converged in 3 Newton iters; SOLVER_RC=0; 0 cutbacks; 0 retries).
+2) Penetration limit over saved range (0..4.500 mm): PASS (0/18,304 exceedances > 0.100 um; max=0.087404 um at Step 24 lid_1:node 251; 0 negative normal forces).
+3) Time-step / transient reaction sensitivity: Lid normal force transitions from 43,010.468 N/m (4.375 mm) -> actual converged 0.000 N/m (4.40625 mm, open gap) -> 298.913 N/m (4.43750 mm) -> 88,331.984 N/m (4.46875 mm) -> 100,104.682 N/m (4.50000 mm) under NewmarkBeta transient integration with 1/4 step refinement. Whether this dynamic/timestep-sensitive reaction history can be interpreted as a quasi-static pressure curve remains OPEN. 8.000 mm completion and 49-disk qualification remain on HOLD.

@@ -1,0 +1,42 @@
+=== BLIND TABLE 3: NODAL AUDIT, PENETRATION, IMBALANCE & REGISTERED DISPOSITION (ITEMS 3 & 4) ===
+
+[3.1 Full Saved-History 22-Pair 32-Node Reconciliation]
+Baseline  : 30 saved rows x 22 pairs = 660 nodal CSVs; nodes/pair=32..32; max|sum(fn)-csv|=0.000000E+000 N/m; neg_fn=0 (min_fn=0.000E+000)
+            plate fy vs fn check: max|lid_fy - lid_fn|=0.000000E+000 N/m (lid_fy>=0), max|floor_fy + floor_fn|=0.000000E+000 N/m (floor_fy<=0)
+Candidate : 27 saved rows x 22 pairs = 594 nodal CSVs; nodes/pair=32..32; max|sum(fn)-csv|=0.000000E+000 N/m; neg_fn=0 (min_fn=0.000E+000)
+            plate fy vs fn check: max|lid_fy - lid_fn|=0.000000E+000 N/m (lid_fy>=0), max|floor_fy + floor_fn|=0.000000E+000 N/m (floor_fy<=0)
+
+[3.2 Penetration Audit (Registered Limit: 0.100 um)]
+Baseline  (all 30 saved, 0..4.500 mm)  : max_pen=0.101975 um at step 22 (disp=4.390625 mm, pair=inside_0_1, node=106)
+            >0.100 um exceedances      : positions=1, distinct_pairs=2 (inside_0_1,inside_2_3), node_instances=2
+              step=22 disp=4.390625mm pair=inside_0_1 node=106 pen_um=0.101975
+              step=22 disp=4.390625mm pair=inside_2_3 node=573 pen_um=0.101968
+Baseline  (common 0..2.750 mm, 0..13)  : max_pen=0.039456 um at step 7 (disp=1.375000 mm, pair=lid_3, node=541)
+Candidate (all 27 saved, 0..2.750 mm)  : max_pen=0.037663 um at step 26 (disp=2.750000 mm, pair=inside_0_1, node=106)
+            >0.100 um exceedances      : positions=0, distinct_pairs=0, node_instances=0 (2.875..4.500 mm MISSING/UNMEASURED)
+
+[3.3 Last 8 Baseline Positions (4.390625 .. 4.500000 mm, baseline steps 22..29)]
+Baseline  : valid_rows=8/8, denom_zero_rows=0, lid_zero_count=4/8, mean_imbalance=0.957359 (95.7359%)
+            row-by-row baseline last 8:
+              step=22 disp=4.390625 mm | b_lid=     0.000 N/m | b_flr=609.232 N/m | b_imb=1.000000 (100.00%) | cand=POST_FAIL_UNATTEMPTED
+              step=23 disp=4.406250 mm | b_lid=     0.000 N/m | b_flr=791.107 N/m | b_imb=1.000000 (100.00%) | cand=POST_FAIL_UNATTEMPTED
+              step=24 disp=4.421875 mm | b_lid=     0.000 N/m | b_flr=606.626 N/m | b_imb=1.000000 (100.00%) | cand=POST_FAIL_UNATTEMPTED
+              step=25 disp=4.437500 mm | b_lid= 48740.543 N/m | b_flr=875.352 N/m | b_imb=0.964715 (96.47%) | cand=POST_FAIL_UNATTEMPTED
+              step=26 disp=4.453125 mm | b_lid= 81182.481 N/m | b_flr=626.756 N/m | b_imb=0.984678 (98.47%) | cand=POST_FAIL_UNATTEMPTED
+              step=27 disp=4.468750 mm | b_lid= 23254.171 N/m | b_flr=942.347 N/m | b_imb=0.922109 (92.21%) | cand=POST_FAIL_UNATTEMPTED
+              step=28 disp=4.484375 mm | b_lid=  5650.348 N/m | b_flr=672.174 N/m | b_imb=0.787372 (78.74%) | cand=POST_FAIL_UNATTEMPTED
+              step=29 disp=4.500000 mm | b_lid=     0.000 N/m | b_flr=987.079 N/m | b_imb=1.000000 (100.00%) | cand=POST_FAIL_UNATTEMPTED
+Candidate : common_valid_rows=0/8, denom_zero_rows=0, post_failure_unattempted_rows=8/8, lid_zero_count=MISSING, mean_imbalance=MISSING (UNDETERMINED)
+
+[3.4 Common Converged Range Imbalance Summary (0.000 .. 2.750 mm, 14 matched positions)]
+Matched positions         : 14 total = 1 both-zero-denom row (0.000 mm) + 1 candidate-only-zero-denom row (1.000 mm, c_lid=0, c_flr=0) + 12 both-valid positive rows
+Baseline  (13 positive; 12 both-valid): lid_zero_count=0/13, mean_imbalance(12 both-valid)=1.000000 (100.0000%), at 2.750 mm: lid_P=0.080258 MPa, flr_P=0.000000 MPa, imb=1.000000 (100.0000%)
+Candidate (13 positive; 12 both-valid): lid_zero_count=1/13 (at 1.000 mm, denom=0), mean_imbalance(12 both-valid)=0.980523 (98.0523%), at 2.750 mm: lid_P=0.090872 MPa, flr_P=0.006872 MPa, imb=0.859395 (85.9395%)
+Diff (half - full) @2.750 : d_lid_P=+0.010615 MPa, d_flr_P=+0.006872 MPa, d_imb=-0.140605 (-14.0605%p)
+
+[4. Separate Judgments & Pre-Registered Official Disposition (Item 4)]
+1) Endpoint reach (4.500 mm)           : NOT_REACHED (미수렴). Half-speed converged to 2.750 mm (step 26; 11/18 orig 0.25mm positions, 11/32 of 8mm schedule), failed at step 27 (2.875 mm, DIVERGED_LINE_SEARCH, 36 NL iters, |R|=3.898453e+03), leaving 31 planned steps (3.000..4.500 mm) unattempted.
+2) Penetration limit (0.100 um) & fn<0 : WITHIN_LIMIT_ON_CONVERGED_RANGE_ONLY (수렴 구간 0..2.750 mm 내 충족, 이후 결측). Candidate max_pen=0.037663 um at step 26 (inside_0_1, node 106; <=0.100 um, 0 exceedances, 0 neg_fn) across all 27 saved steps; 2.875..4.500 mm unmeasured. Baseline exceeded 0.100 um at 1 position (step 22, 4.390625 mm: 2 pairs / 2 nodes, max 0.101975 um at inside_0_1 node 106).
+3) Rate-dependent plate pressure change: OBSERVED_IN_COMMON_RANGE (공통 수렴 구간 0.250..2.750 mm에서 속도 의존성 관측). First positive floor reaction shifted earlier (orig 0.25 mm grid: full-speed 3.750 mm vs half-speed 2.250 mm; all saved: full-speed 3.750 mm vs half-speed 2.125 mm). At last common 2.750 mm: lid_P 0.08026 -> 0.09087 MPa (+0.01061 MPa), floor_P 0.00000 -> 0.00687 MPa (+0.00687 MPa), imbalance 100.0% -> 85.9%.
+4) Quasi-static scope & disposition    : UNDETERMINED / NOT_ADOPTED (미판정 · 후속 준정적 검증 후보 미채택).
+   Official disposition per registration: '미수렴이면 실패 걸음과 마지막 수렴 위치, 거기까지의 수치만 보고한다. 뒤쪽 공통 위치가 모이지 않으면 그 구간의 개선 여부는 미판정이다. 8 mm 연장과 49원판 실행은 이번 범위 밖이다.' (4.500 mm 미도달 및 말단 8기준점 0/8 공통이므로 4.500 mm 준정적 해석 가능성 및 말단 개선 여부는 미판정, 두 속도만으로 준정적 극한 압력 확정 불가, 8 mm 연장·49원판 보류 유지.)

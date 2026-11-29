@@ -1,0 +1,23 @@
+======================================================================
+LID4X FULL8 BLIND AUDIT PART 2: LAST CONVERGED & PENETRATION
+======================================================================
+Saved rows=21 (initial=1 [0.000 mm], aux=3 [0.875, 1.375, 4.125 mm], original=17 [0.250..4.250 mm, 17/32 complete])
+Nodal check (462 CSVs, 14784 records): all32=True, finite=True, neg_fn=0 (min=0), invalid_ms=0, max_32node_sum_err=3.637979E-012 N/m (step=18 (4.000 mm) pair=lid_1), extra_step21_files=0
+
+-- Last Converged Position: Step 20 (4.250 mm, ORIG 17/32) --
+  lid   : normal_fn=  26717.868251 N/m | raw_force_y=  26717.868251 N/m
+  floor : normal_fn=    471.229350 N/m | raw_force_y=   -471.229350 N/m
+  inside: normal_fn=  14629.729630 N/m | raw_force_y=      1.358568 N/m
+  left  : normal_fn=   2218.592085 N/m | raw_force_y=      0.000000 N/m
+  right : normal_fn=   2218.628520 N/m | raw_force_y=      0.000000 N/m
+  First positive floor on original positions: Step 17 (3.750 mm), floor_fn=135.259265 N/m, floor_fy=-135.259265 N/m
+
+-- Full Saved-Range Penetration (0.000..4.250 mm, limit 1e-6*D = 0.100 um) --
+  Exceedances (> 0.100 um): 0 | Negative nodal normal forces: 0
+  GLOBAL MAX: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit, fn=6208.6403)
+  LID MAX   : step 18 (4.000 mm) lid_3:541 pen=0.040357 um (4.035717960E-007 D, 0.4036x limit, fn=16142.8718)
+  group inside: step 20 (4.250 mm) inside_0_1:106 pen=0.062086 um (6.208640301E-007 D, 0.6209x limit)
+  group lid   : step 18 (4.000 mm) lid_3     :541 pen=0.040357 um (4.035717960E-007 D, 0.4036x limit)
+  group left  : step 13 (2.750 mm) left_1    :267 pen=0.029008 um (2.900814414E-007 D, 0.2901x limit)
+  group right : step 13 (2.750 mm) right_3   :525 pen=0.029008 um (2.900811008E-007 D, 0.2901x limit)
+  group floor : step 20 (4.250 mm) floor_2   :428 pen=0.002357 um (2.356985135E-008 D, 0.0236x limit)

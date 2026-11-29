@@ -1,0 +1,5 @@
+# Pre-unblinding SHA-256 hashes (computed strictly from scope/ and blind_inputs.zip before opening originals/ or compare_after/)
+3ca4c4f0750df3316a0c51965bb440da80ac44777c629009e3b8ea709e84f679  code/verify_moose_split1500.cs
+567afb47181f2651b11e875396e72e024d30e1ec2cb353b3469530cc09f73617  tables/blind_split1500_identity_prefix.txt
+5ba6f5d7ec69a79eaa79493471fce96b6b8920b433d42b2b6c2a39d4f796d6b7  tables/blind_split1500_reactions_1375.txt
+2f27ac99cb8fcfa197d97e88e882a652eb0d1c6e641c4819ef36f64cf982b9ec  tables/blind_split1500_verdict_bonus.txt

@@ -1,0 +1,61 @@
+# BLIND TABLE 2: FOUR NEW QUARTER-STEPS (4.40625..4.50000 mm) & GLOBAL 26-ROW PHYSICAL AUDIT
+# Input: blind_inputs.zip only (pre-unblinding)
+
+## 2.1 Four New Registered Positions (Steps 22..25: 4.40625, 4.43750, 4.46875, 4.50000 mm)
+### Step 22 (4.40625 mm): attempted=True, converged=True, saved_csv=True, saved_nodal=22/22, nl_iters=3, final_|R|=2.518883e-03, max_32sum_diff=0.000E+000 N/m
+  printed_norms=[3.074040e+07, 3.871699e+04, 1.683308e+02, 2.518883e-03]
+  group floor : sum_fn=   644.117537 N/m, sum_fy=   -644.117537 N/m
+  group lid   : sum_fn=     0.000000 N/m, sum_fy=      0.000000 N/m
+  group inside: sum_fn= 31497.355838 N/m, sum_fy=    -19.682689 N/m
+  group left  : sum_fn=  2426.618317 N/m, sum_fy=      0.000000 N/m
+  group right : sum_fn=  2426.700518 N/m, sum_fy=      0.000000 N/m
+  step_max_pen=0.086384 um at inside_0_1:node 106
+  nonzero_pairs (10/22): inside_0_1=14530.958194, inside_0_2=752.631451, inside_1_3=1662.924895, inside_2_3=14550.841298, floor_0=322.185531, floor_2=321.932006, left_0=754.248225, left_1=1672.370092, right_2=754.377771, right_3=1672.322747
+  NOTE_STEP22_LID_ACTUAL_ZERO: lid_fn=0.000000 N/m is an ACTUAL CONVERGED ZERO (NOT missing); lid_1 max pen=0.000000 um, lid_3 max pen=0.000000 um (physical separation/gap).
+### Step 23 (4.43750 mm): attempted=True, converged=True, saved_csv=True, saved_nodal=22/22, nl_iters=3, final_|R|=1.587550e-04, max_32sum_diff=0.000E+000 N/m
+  printed_norms=[6.859967e+05, 2.204217e+05, 1.924400e+01, 1.587550e-04]
+  group floor : sum_fn=   812.041590 N/m, sum_fy=   -812.041590 N/m
+  group lid   : sum_fn=   298.912806 N/m, sum_fy=    298.912806 N/m
+  group inside: sum_fn= 13105.198258 N/m, sum_fy=     -5.662968 N/m
+  group left  : sum_fn=  2840.465982 N/m, sum_fy=      0.000000 N/m
+  group right : sum_fn=  2840.403834 N/m, sum_fy=      0.000000 N/m
+  step_max_pen=0.051329 um at inside_2_3:node 573
+  nonzero_pairs (12/22): inside_0_1=5127.519644, inside_0_2=324.416747, inside_1_3=2520.356143, inside_2_3=5132.905725, floor_0=405.253586, floor_2=406.788003, lid_1=149.217039, lid_3=149.695767, left_0=327.096419, left_1=2513.369562, right_2=327.028393, right_3=2513.375441
+### Step 24 (4.46875 mm): attempted=True, converged=True, saved_csv=True, saved_nodal=22/22, nl_iters=3, final_|R|=9.945089e-05, max_32sum_diff=0.000E+000 N/m
+  printed_norms=[1.766778e+07, 1.244228e+07, 2.797739e+01, 9.945089e-05]
+  group floor : sum_fn=   713.128720 N/m, sum_fy=   -713.128720 N/m
+  group lid   : sum_fn= 88331.983683 N/m, sum_fy=  88331.983683 N/m
+  group inside: sum_fn= 18003.519902 N/m, sum_fy=     -9.647250 N/m
+  group left  : sum_fn=  2438.481292 N/m, sum_fy=      0.000000 N/m
+  group right : sum_fn=  2438.626656 N/m, sum_fy=      0.000000 N/m
+  step_max_pen=0.087404 um at lid_1:node 251
+  nonzero_pairs (12/22): inside_0_1=7787.171420, inside_0_2=966.706916, inside_1_3=1452.435224, inside_2_3=7797.206342, floor_0=356.976204, floor_2=356.152516, lid_1=44165.633373, lid_3=44166.350310, left_0=963.937222, left_1=1474.544070, right_2=964.099628, right_3=1474.527028
+### Step 25 (4.50000 mm): attempted=True, converged=True, saved_csv=True, saved_nodal=22/22, nl_iters=3, final_|R|=5.768100e-02, max_32sum_diff=0.000E+000 N/m
+  printed_norms=[3.073618e+07, 5.605864e+04, 6.347372e+02, 5.768100e-02]
+  group floor : sum_fn=   938.261144 N/m, sum_fy=   -938.261144 N/m
+  group lid   : sum_fn=100104.681722 N/m, sum_fy= 100104.681722 N/m
+  group inside: sum_fn= 11356.148753 N/m, sum_fy=     -7.612167 N/m
+  group left  : sum_fn=  2799.469603 N/m, sum_fy=      0.000000 N/m
+  group right : sum_fn=  2799.359294 N/m, sum_fy=      0.000000 N/m
+  step_max_pen=0.062571 um at lid_1:node 249
+  nonzero_pairs (12/22): inside_0_1=4266.205488, inside_0_2=196.649612, inside_1_3=2618.913010, inside_2_3=4274.380643, floor_0=468.011918, floor_2=470.249226, lid_1=50054.360345, lid_3=50050.321376, left_0=205.278017, left_1=2594.191587, right_2=205.243500, right_3=2594.115794
+
+## 2.2 Lid Force Trajectory Across 4.375 -> 4.500 mm (Dynamic Unloading/Re-impact Signature)
+  Step 21 (4.37500 mm): lid=43010.467654 N/m, floor=696.813632 N/m, inside=18210.638013 N/m, max_pen=0.057942 um
+  Step 22 (4.40625 mm): lid=    0.000000 N/m, floor=644.117537 N/m, inside=31497.355838 N/m, max_pen=0.086384 um
+  Step 23 (4.43750 mm): lid=  298.912806 N/m, floor=812.041590 N/m, inside=13105.198258 N/m, max_pen=0.051329 um
+  Step 24 (4.46875 mm): lid=88331.983683 N/m, floor=713.128720 N/m, inside=18003.519902 N/m, max_pen=0.087404 um
+  Step 25 (4.50000 mm): lid=100104.681722 N/m, floor=938.261144 N/m, inside=11356.148753 N/m, max_pen=0.062571 um
+
+## 2.3 Full Saved Range Aggregates (26 rows, 572 files, 18,304 nodal records)
+saved_rows=26, total_nodal_records=18304, nonfinite_endpoint_reactions=0
+max_32node_sum_diff_all=3.637979E-012 N/m (Step 18 lid_1)
+negative_normal_force_records=0/18304
+penetration_exceed_0.100um_records=0/18304
+global_max_pen=0.087404 um (0.8740x limit) at Step 24 (4.46875 mm) lid_1:node 251
+lid_max_pen_all=0.087404 um (0.8740x limit) at Step 24 (4.46875 mm) lid_1:node 251
+  group_max_pen floor : 0.004702 um at Step 25 (4.50000 mm) floor_2:node 428
+  group_max_pen lid   : 0.087404 um at Step 24 (4.46875 mm) lid_1:node 251
+  group_max_pen inside: 0.086384 um at Step 22 (4.40625 mm) inside_0_1:node 106
+  group_max_pen left  : 0.029008 um at Step 13 (2.75000 mm) left_1:node 267
+  group_max_pen right : 0.029008 um at Step 13 (2.75000 mm) right_3:node 525

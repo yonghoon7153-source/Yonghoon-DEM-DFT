@@ -1,0 +1,33 @@
+=== BLIND TABLE 3: NODAL AUDIT, REGISTERED LAST-8 WINDOW & SEPARATE DISPOSITIONS (ITEMS 3 & 4) ===
+
+[3.1 Full Saved-History 22-Pair x 32-Node Audit]
+Baseline  : 27 saved rows x 22 pairs = 594 CSVs (19008 node samples); nodes/pair=32..32; max|sum(fn)-csv|=0.000000E+000 N/m; neg_fn=0
+            plate signed fy check: max|lid_fy - lid_fn|=0.000000E+000 N/m, max|floor_fy + floor_fn|=0.000000E+000 N/m
+            max penetration: 0.037663 um at step 26 (disp=2.750000 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=0, nodes=0 (2.875..4.500mm MISSING)
+Candidate : 29 saved rows x 22 pairs = 638 CSVs (20416 node samples); nodes/pair=32..32; max|sum(fn)-csv|=0.000000E+000 N/m; neg_fn=0
+            plate signed fy check: max|lid_fy - lid_fn|=0.000000E+000 N/m, max|floor_fy + floor_fn|=0.000000E+000 N/m
+            max penetration: 0.041710 um at step 28 (disp=2.875000 mm, pair=inside_0_1, node=106); >0.100um exceedances: pos=0, nodes=0 (>2.875mm OUT_OF_SCOPE/MISSING)
+
+[3.2 Registered Last-8 Reference Window (scope/final_window.json: eighth4500 4.390625 .. 4.500000 mm)]
+Note: Strictly evaluated at the 8 registered displacements from eighth4500 (NOT the last 8 rows of candidate's truncated schedule).
+  disp=4.390625 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.406250 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.421875 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.437500 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.453125 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.468750 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.484375 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+  disp=4.500000 mm | baseline=MISSING(POST_FAIL_UNATTEMPTED) | candidate=MISSING(OUT_OF_REGISTERED_LOCAL_SCOPE)
+Summary   : baseline_valid=0/8 (lid_zero=MISSING, mean_imb=MISSING; 8/8 post-failure unattempted)
+            candidate_valid=0/8 (lid_zero=MISSING, mean_imb=MISSING; 8/8 out of registered local scope)
+            common_valid=0/8 -> target rear-window improvement & 4.500 mm quasi-static status remain UNDETERMINED.
+
+[4. Separate 6-Way Judgments & Official Pre-Registered Technical Disposition (Item 4)]
+Official Technical Disposition (per scope/registration.md): ENDPOINT_CONVERGED
+  (Meaning strictly bounded by registration: '앞부분 재현 및 신규 두 위치 수렴·저장. 더 작은 시간 간격에서 국소 도달했다는 관측만 가능.')
+1) Local 2.875 mm convergence        : CONVERGED (27/27 prefix reproduced + step 27 2.8125mm & step 28 2.875mm converged and saved, RC=0).
+2) 4.500 mm schedule completion      : NOT_COMPLETED / OUT_OF_SCOPE (candidate intentionally terminated at 2.875 mm; orig 0.25mm positions remain 11/18 = 11/32 of 8mm).
+3) Penetration limit (0.100 um)      : WITHIN_LIMIT_ON_SAVED_RANGE_ONLY (cand max=0.041710 um <= 0.100 um at step 28 2.875000mm inside_0_1 node 106; 0 exceedances, 0 neg_fn; >2.875mm unmeasured).
+4) Local dt sensitivity              : LOCAL_REACH_OBSERVED_ONLY (halving dt over 2.750->2.875mm enabled local convergence; timestep convergence / dt-independence NOT established; lid jumps 0 MPa at 2.8125mm -> 0.107442 MPa at 2.875mm).
+5) Velocity sensitivity              : NOT_TESTED (plate speed fixed at 0.9982743731749959 m/s in both arms; must NOT be merged with full-speed as a new pure speed comparison).
+6) Quasi-static interpretability     : UNDETERMINED (candidate_for_further_quasistatic_check=false; registered last-8 common valid=0/8; 8 mm extension, 49-disk, and paper/physical pass remain HOLD/OUT_OF_SCOPE).

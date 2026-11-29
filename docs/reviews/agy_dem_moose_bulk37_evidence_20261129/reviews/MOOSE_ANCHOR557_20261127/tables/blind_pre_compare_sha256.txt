@@ -1,0 +1,5 @@
+# Pre-unblinding SHA-256 hashes (computed strictly from scope/ and blind_inputs.zip before opening originals/ or compare_after/)
+c6f51773bda799873a38f94602efe0c93a40744e842bedbd0f2e8e0cb7ff3f15  code/verify_moose_anchor557.cs
+113fa1536b426ef8134e9ff4d8821150c1234031c5adff937665ad4f88387a60  tables/blind_anchor557_integrity_repro.txt
+627f6212246b6dcbd2d295f104b660b76628f44ee36c8fe0ec5cc55f37031f2e  tables/blind_anchor557_step3_anchor.txt
+bdb52ce14d0a52a9ca888dc3ce73f2a7acec7a9e6d421f1e8acc40d105602420  tables/blind_anchor557_step4_prediction.txt

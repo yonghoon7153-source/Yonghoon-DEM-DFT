@@ -1,0 +1,56 @@
+============================================================
+POST-SAVE COMPARISON: BLIND C# AUDIT VS COMPARE_AFTER & ORIGINALS
+============================================================
+1. Pre-unblinding SHA-256 verification (sealed BEFORE opening originals/ or compare_after/):
+   - code/verify_moose_bt32.cs                      : 77d7b6a282bf52108fdfb8c4ea9a8d9b52b43adda32a3e1422bb33a85092fc16
+   - tables/blind_bt32_identity_prefix.txt          : 9e532ead9a3638e956f54557f9d562dd49111153b568ebe5966a3b2da80fb340
+   - tables/blind_bt32_schedule_reactions.txt       : 7177922002b4f206b23ad74a768a762647e5e570c67a55c644fb0036f8c181c2
+   - tables/blind_bt32_failure_bonus_verdict.txt    : 3d2ce46874e1c5e1439364ab38833ef672af7fa5652c55446b6387b800f05b96
+
+2. Outer package & raw TAR integrity check (originals/ vs blind_inputs.zip):
+   - Outer AGY_MOOSE_BT32_20261127.zip (2,248,781 B):
+     sha256 = fc23df8fb8688171d9e716e33606a6fc1ac559cc65e8dfd509cac796aafc9485
+   - Outer SHA256SUMS: 8/8 OK, 0 BAD
+   - blind_inputs.zip internal SHA256SUMS: 957/957 OK (368 baseline + 589 observed), 0 BAD
+   - originals/halfstep_bt_reference.tar.gz (417,845 B):
+     sha256 = 72ac5c167623ed949db4e5711e3b6d7fcd8f2aeb0d45ff6ac3974ee173ee70c6 (MATCHES SHA256SUMS, comparison.json prior_sha256, prior HALFSTEP_BT review)
+     vs blind_inputs.zip baseline/: 368/368 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - originals/bt32_observed.tar.gz (717,304 B):
+     sha256 = 1b3263b83d0e9fc7b435776db17767cdf3f1121a85a2c97ba084bbe140427c8a (MATCHES SHA256SUMS, comparison.json return_sha256, report.md)
+     vs blind_inputs.zip observed/: 589/589 byte-identical (0 diff, 0 missing; 4 extra metadata files in TAR)
+   - Total raw TAR vs blind_inputs.zip exact byte match: 957/957 (100.0%)
+   - Observed run.txt: DEVELOPMENT_ONLY, RELEASE=f97fb10ad2e3adf8d39acdcd0e932f76ff944e1f,
+     SOURCE_SHA256=018c776c303f17b2af336ab2309ed3e76bccfb4acbbae64ca631660501b025a6,
+     PRIOR_SHA256=72ac5c167623ed949db4e5711e3b6d7fcd8f2aeb0d45ff6ac3974ee173ee70c6,
+     CPU=0, LINE_SEARCH=bt, TARGET_MM=8.000, INTERVALS=33, STORED_TIMES=34, PREFIX_FORCE_VALUES=72,
+     WALL_SECONDS=1800, RETRIES=0, 2026-11-27T02:08:13Z..02:08:19Z (6 s), SOLVER_RC=1, READER_RC=2.
+
+3. Cell-by-cell comparison (Blind C# vs compare_after/comparison.json & compare_after/report.md):
+   Field                                            | Blind C# Audit                    | compare_after (JSON / report.md)   | Match
+   -------------------------------------------------+-----------------------------------+------------------------------------+------
+   assessment                                       | TECHNICAL_INCOMPLETE              | TECHNICAL_INCOMPLETE               | EXACT
+   mini.msh byte-equal                              | True (68,705 B, 2eeb3ada...067f)  | True (2eeb3ada...067f)             | EXACT
+   solver.sha256 equal                              | True (6f52be1d...937)             | True (6f52be1d...937)              | EXACT
+   deck non-schedule/non-guard lines identical      | True (bt, dtmin=0.49*dt, mu=0.5)  | True                               | EXACT
+   matched_prefix_force_values (0..1.000 mm)        | 72 (6/6 raw lines, diff = 0.0)    | 72 (max_abs_diff = 0.0, bytes_eq)  | EXACT
+   prefix trace CSVs (Steps 0..5)                   | 360/360 byte-identical            | (events[:6] == previous)           | EXACT
+   stored_rows / original_steps_completed / planned | 7 / 5 / 32                        | 7 / 5 / 32                         | EXACT
+   last_converged (calc_step / orig_step / t / mm)  | 6 / 5 / 0.00062608038110023535 / 1.25 | 6 / 5 / 0.0006260803811002353 / 1.25 | EXACT
+   last lid_0, lid_1 -> lid sum (N/m)               | 8855.9191349206267, 8855.9797443381631 -> 17711.898879258792 | 8855.919134920627, 8855.979744338163 -> 17711.89887925879 | EXACT
+   last inside_2 -> inside sum (N/m)                | 328.3738344194868 (others 0.0)    | 328.3738344194868                  | EXACT
+   last left_1 -> left sum (N/m)                    | 347.93723224513963 (left_0 0.0)   | 347.9372322451396                  | EXACT
+   last right_1 -> right sum (N/m)                  | 347.93945511705948 (right_0 0.0)  | 347.9394551170595                  | EXACT
+   last floor_0, floor_1 -> floor sum (N/m)         | 0.0, 0.0 -> 0.0                   | 0.0, 0.0 -> 0.0                    | EXACT
+   last_max_node_sum_diff_N_per_m (0006_0003)       | 0.0                               | 0.0                                | EXACT
+   first_floor                                      | null (UNOBSERVED, > 1.250 mm)     | null                               | EXACT
+   failed step (calc / orig / mm / target_t)        | 7 / 6 / 1.500 / 0.0007512964573202825 | 7 / 6 / 1.5 / 0.0007512964573202825 | EXACT
+   reason / failed_reactions_missing                | DIVERGED_LINE_SEARCH (8) / True   | DIVERGED_LINE_SEARCH (8) / true    | EXACT
+   failed_printed_norms (0..8)                      | 7.126007e+04 .. 5.986595e+00 (9/9 exact) | 7.126007e+04 .. 5.986595e+00 | EXACT
+   bonus last-3 (iters 6,7,8) 108-node audit        | 11 active nodes exact; ms_alt=0; facet_alt=2 (inside_1:106 250/1-248/1-250/1, inside_3:573 346/1-344/1-346/1); inside_2:557 fixed 200/1 | 11 active nodes identical | EXACT
+
+4. Summary of findings:
+   - P1 (blocking): 0
+   - P2 (methodological/interpretation): 0
+   - P3 (minor precision/context notes): 2
+     * P3-1: Prefix guards [hs_guard_0..5] in observed/mini.i use fail_mode=HARD with error_level=INFO (changed from ERROR in halfstep_bt_reference); 0 triggers occurred and all 6 prefix rows match byte-for-byte (0.0 diff).
+     * P3-2: Full-span (iters 0..8) trace of unconverged Step 7 shows inside_1:106 and inside_3:573 engage for the first time in 1.250->1.500 mm and settle into ms=1 by iter 5 before alternating facets on iters 6..8. The proposed 1.375->1.500 mm half-step test is well-bounded, while remaining a single-interval diagnostic that does not approve 32-step or 49-disk.

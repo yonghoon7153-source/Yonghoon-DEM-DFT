@@ -1,0 +1,16 @@
+==================================================================
+INSIDE2 4.750mm BLIND AUDIT PART 3: LOG ORDER, STATUS & SCOPE
+==================================================================
+run.txt: DEVELOPMENT_ONLY | RELEASE=01e06f5a8f5a3350aba970477ae87f56d341cd40 | SOURCE_SHA256=fdad6429b4851e8b2d635603ed5a45ce211cbcf348052e842e67e1ec31134af3 | PRIOR_SHA256=efe8cf9b41e917b04d97b616d22fdf903c41b85ed28fb1936dd0851e5999aa36 | CPU=0 | LINE_SEARCH=bt | TARGET_MM=4.750 | FORMULATION=tangential_penalty | CHANGED_CONTACT=inside_2 | MU=0.5 | PENALTY=1e8 | INTERVALS=21 | SCHEDULED_TIMES=22 | PREFIX_FORCE_VALUES=252 | WALL_SECONDS=300 | RETRIES=0 | 2026-11-27T06:05:24Z | 2026-11-27T06:05:28Z | SOLVER_RC=0 | READER_RC=0
+Wall time: 4.0 s (limit 300 s), RETRIES=0, SOLVER_RC=0, READER_RC=0, step_cuts=0
+-- Solver.log event ordering at Step 5 (1.000 mm) --
+  Baseline Step 5:  converged=True, iters=0..8 (8 updates), last_|R|=4.446625e-04
+  Candidate Step 5: converged=True (at log line 30671), iters=0..5 (5 updates), last_|R|=2.914126e-03 (rel_recon=9.29E-008)
+  Terminator fired: INSIDE2_4750_PREFIX_MISMATCH_5 (at log line 30676) -> strictly AFTER Solve Converged!: True
+  Any step >= 6 attempted in solver.log: False (max attempted step=5); 4.750 mm endpoint row in mini.csv: ABSENT (UNATTEMPTED)
+-- Pre-Registered Disposition & Separate Physical Status --
+  1) Pre-registered outcome (Registration table Row 2): PREFIX_MISMATCH / DIFFERENT_HISTORY at 1.000 mm (row 5, inside_2 +0.761330 N/m; 5/12 reactions exceed 1e-7 N/m).
+  2) Candidate (inside_2 tangential_penalty, mu=0.5, penalty=1e8, smooth=0.1): classified as a DIFFERENT LOADING HISTORY starting at 1.000 mm; halted cleanly before step 6; 4.750 mm NOT ATTEMPTED.
+  3) Reference 2x2 candidate (tangential_penalty32: inside_1/3 tangential_penalty, inside_2 kinematic): last converged position remains 4.500 mm (18/32 original steps); 4.750 mm converged reactions remain MISSING.
+  4) Original all-kinematic 2x2 model: remains 5/32 original steps (1.250 mm) + 1.375 mm aux midpoint; 1.500 mm missing.
+  5) 49-disk production status: ON HOLD.

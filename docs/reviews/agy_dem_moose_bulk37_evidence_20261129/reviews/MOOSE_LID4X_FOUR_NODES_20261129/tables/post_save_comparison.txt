@@ -1,0 +1,46 @@
+# POST-UNBLINDING COMPARISON & PROVENANCE AUDIT
+# Review: MOOSE_LID4X_FOUR_NODES_20261129
+# Strictly generated AFTER sealing tables/blind_pre_compare_sha256.txt
+
+## 1. Blind Computation vs compare_after/comparison.json, four_nodes.csv & report.md
+metric                                  | blind_verifier                     | package_reported                   | status
+----------------------------------------+------------------------------------+------------------------------------+-------
+assessment / registered branch          | FIXED_OPEN_ALL_FOUR (all open)     | FIXED_OPEN_ACTIVE_PATTERN (all 0)  | MATCH
+last_converged_mm / original_steps      | 4.375 mm / 17 (of 32)              | 4.375 mm / 17 (of 32)              | MATCH
+physical_4p500_endpoint                 | MISSING (0 row, 0/22 nodal)        | null                               | MATCH
+accepted_reactions_identical            | 484 / 484 (max diff 0.0)           | 484                                | MATCH
+accepted_nodal_csvs_identical           | 484 / 484 (byte-identical)         | 484                                | MATCH
+all_printed_nonlinear_norms_identical   | 90 / 90 (incl Step 22: 22/22)      | exact match (Steps 0..22)          | MATCH
+failure_reason                          | DIVERGED_LINE_SEARCH 21            | DIVERGED_LINE_SEARCH 21            | MATCH
+step21_64node_anchor_crosscheck         | 64/64 exact (diff 0.0 fn & pen)    | 64/64 match within tol             | MATCH
+step22_rows_extracted / unique / finite | 88 / 88 / all finite               | 88                                 | MATCH
+four_nodes.csv row-by-row vs blind      | 88/88 exact (0 state/fn/pen diff)  | 88 rows                            | MATCH
+decision_window                         | [8, 21] (56 rows)                  | [8, 21] (56 rows)                  | MATCH
+window_8_21_status_all_4_nodes          | ALWAYS_OPEN (ms=0, 0 transitions)  | ALWAYS_OPEN (states=[0])           | MATCH
+window_8_21_normal_force_range          | [0.0, 0.0] N/m                     | [0.0, 0.0] N/m                     | MATCH
+node 249 signed_pen_m (iter 8..21)      | [-1.004150363e-8, -1.003983630e-8] | [-1.004150363e-8, -1.003983630e-8] | MATCH
+node 253 signed_pen_m (iter 8..21)      | [-1.004026945e-8, -1.003860212e-8] | [-1.004026945e-8, -1.003860212e-8] | MATCH
+node 539 signed_pen_m (iter 8..21)      | [-1.004024019e-8, -1.003857286e-8] | [-1.004024019e-8, -1.003857286e-8] | MATCH
+node 543 signed_pen_m (iter 8..21)      | [-1.004055095e-8, -1.003888361e-8] | [-1.004055095e-8, -1.003888361e-8] | MATCH
+full_history_states (iter 0..21)        | [2, 0, 0, ..., 0] (all 4 nodes)    | [2, 0, 0, ..., 0] (all 4 nodes)    | MATCH
+operator_reader_rc / offline_reader_rc  | 2 (run.txt) / 0 (corrected_reader) | 2 / 0                              | MATCH
+solver_invocations / retries / wall_s   | 1 / 0 / 32.0 s                     | 1 / 0 / 32 s                       | MATCH
+
+## 2. Independent Supplemental Findings (Blind Ring Audit)
+- All 64 ring nodes on lid_1 and lid_3 (including crowns 251 and 541) had ms=0 and fn=0 N/m at every recorded nonlinear iteration 1..21.
+- During iter 8..21, crown node 251 gap = 0.001194..0.002085 nm and crown node 541 gap = 0.000001..0.000892 nm (approaching ~1e-15 m while remaining ms=0 at recorded nonlinear iterations).
+
+## 3. Provenance & Archive Integrity Audit
+- Outer review input ZIP: 1,694,772 B, SHA-256 2bea580f60bb1bd69df94bd501156dd66abac107223bb48c11f1a471829f27ee
+- Outer SHA256SUMS: 12/12 OK; blind_inputs.zip SHA256SUMS: 1,164/1,164 OK
+- baseline_sanitized.tar.gz: 217,219 B, SHA-256 9ff7511b38ee80dddb4b6a71ca8c6f5c2d709fab705a150e7d54d03ff9db0a13
+  - vs blind_zip/baseline: 492/492 exact byte match (diff=0)
+  - vs baseline_original_member_hashes.txt (orig TAR 2523d565083a20f96f7a49fd0d10bc9a34a5aa6d6aadf0825ed670bb48a696fb): 495/496 match
+  - sole diff: solver.log (orig a60a635af5bc35c39a32c3cad44cd6d332e8984f23fb7d88a536562ad69aadf3 vs san 063498cf024b3dfcf61f9c2d1b77f6593d418a8f46fbd477e501c75c8a112cec)
+- observed_sanitized.tar.gz: 497,495 B, SHA-256 88ccef0151b3178f5230726404f9770710bce4805998d037de93cfa71eeef453
+  - vs blind_zip/observed: 672/672 exact byte match (diff=0)
+  - vs observed_original_member_hashes.txt (orig TAR 155982ed65661e3121162a2f5ee8834ca878b641ef88c646477053b8107a15e6): 2,656/2,658 match
+  - sole diffs: prior.log (orig a60a635a... vs san 063498cf...) and solver.log (orig 25fb6464ecbb9e49df3e72c9a6234e365022936d8d778d11e46527966b14493b vs san 95236ce81494251f5d48663409c63d5eae7542144123ee5a74c2278f436d5455)
+  - observed/source.tar.gz: 6,090 B, SHA-256 3bacb5bf2eaf07eee7cc3d4bc8881542467f5444fa7dc1f60ed940b908fa4c11 (matches run.txt)
+  - observed/result.json (native, preserved intact): DIAGNOSTIC_INCOMPLETE due to mini_nodes_lid_1_0021.csv extra column fy_lid_1; fixed offline in compare_after/corrected_reader.py (zero additional solver runs).
+- Reconciled verdict: PASS (P1 0, P2 0, P3 2).

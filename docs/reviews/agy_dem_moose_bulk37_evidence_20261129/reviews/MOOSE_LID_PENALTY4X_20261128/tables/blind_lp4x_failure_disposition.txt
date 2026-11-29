@@ -1,0 +1,81 @@
+======================================================================
+LID PENALTY 4X BLIND AUDIT PART 3: FAILURE LOG & DISPOSITION
+======================================================================
+Candidate failed step: Step 19 (4.250 mm)
+Solver termination reason: DIVERGED_LINE_SEARCH iterations 21
+Printed finite nonlinear norms in Step 19: count=22 (0..21), last_finite=[21 Nonlinear |R| = 4.981455e+03]
+Aborted on solve fail: True
+Total [DBG][0] Max 8 residual blocks in Step 19: 22
+
+-- Key Step 19 Nonlinear Iterations (Iter 0, 1, 2, 19, 20, 21) --
+  Iter 00 (Nonlinear |R| = 2.449853e+08):
+    node 251 (disk_1_perim ) disp_y R=100022368.879672 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R= 100022368.87639 (x=0.30051815920961, y=0.350679263234531)
+    node 253 (disk_1_perim ) disp_y R=100011031.416521 (x=0.19038677379963, y=0.349715431686027)
+    node 249 (disk_1_perim ) disp_y R=100011031.316571 (x=0.209958665673443, y=0.349715431686027)
+    node 539 (disk_3_perim ) disp_y R=100011031.313751 (x=0.310304105146516, y=0.349715431686027)
+    node 543 (disk_3_perim ) disp_y R=100011031.300096 (x=0.290732213272704, y=0.349715431686027)
+    node 574 (interior_node) disp_y R=7494.42997342404 (x=0.309161132178063, y=0.260919522971401)
+    node 570 (interior_node) disp_y R=7494.26749129672 (x=0.291875186241157, y=0.260919522971401)
+    [top-8 sum(R^2)/|R|^2 = 100.0000%]
+  Iter 01 (Nonlinear |R| = 4.981465e+03):
+    node 251 (disk_1_perim ) disp_y R=3402.80432411245 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R=3402.72630224201 (x=0.30051815920961, y=0.350679263234531)
+    node 106 (disk_0_perim ) disp_y R=815.390506327171 (x=0.200172719736537, y=0.250333823761457)
+    node 573 (disk_3_perim ) disp_y R=-773.350835339904 (x=0.30051815920961, y=0.250357055184689)
+    node 283 (disk_1_perim ) disp_y R=-319.206854425097 (x=0.200172719736537, y=0.250357055184689)
+    node 396 (disk_2_perim ) disp_y R= 311.52166812326 (x=0.30051815920961, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_y R=102.945599462775 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_y R= 102.92190291851 (x=0.19038677379963, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 99.2976%]
+  Iter 02 (Nonlinear |R| = 4.981460e+03):
+    node 251 (disk_1_perim ) disp_y R=3402.80092130703 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R=3402.72289951432 (x=0.30051815920961, y=0.350679263234531)
+    node 106 (disk_0_perim ) disp_y R=815.389690565488 (x=0.200172719736537, y=0.250333823761457)
+    node 573 (disk_3_perim ) disp_y R=-773.350062866234 (x=0.30051815920961, y=0.250357055184689)
+    node 283 (disk_1_perim ) disp_y R=-319.206534842404 (x=0.200172719736537, y=0.250357055184689)
+    node 396 (disk_2_perim ) disp_y R=311.521357487118 (x=0.30051815920961, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_y R=102.945496517503 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_y R=102.921799996942 (x=0.19038677379963, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 99.2976%]
+  Iter 19 (Nonlinear |R| = 4.981455e+03):
+    node 251 (disk_1_perim ) disp_y R=3402.79798775215 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R=3402.71996602685 (x=0.30051815920961, y=0.350679263234531)
+    node 106 (disk_0_perim ) disp_y R=815.388987226682 (x=0.200172719736537, y=0.250333823761457)
+    node 573 (disk_3_perim ) disp_y R=-773.349396328395 (x=0.30051815920961, y=0.250357055184689)
+    node 283 (disk_1_perim ) disp_y R=-319.206259259078 (x=0.200172719736537, y=0.250357055184689)
+    node 396 (disk_2_perim ) disp_y R=311.521089098899 (x=0.30051815920961, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_y R=102.945407768555 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_y R=102.921711268347 (x=0.19038677379963, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 99.2976%]
+  Iter 20 (Nonlinear |R| = 4.981455e+03):
+    node 251 (disk_1_perim ) disp_y R=3402.79798761053 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R=3402.71996588523 (x=0.30051815920961, y=0.350679263234531)
+    node 106 (disk_0_perim ) disp_y R=815.388987218685 (x=0.200172719736537, y=0.250333823761457)
+    node 573 (disk_3_perim ) disp_y R=-773.349396276219 (x=0.30051815920961, y=0.250357055184689)
+    node 283 (disk_1_perim ) disp_y R=-319.206259271815 (x=0.200172719736537, y=0.250357055184689)
+    node 396 (disk_2_perim ) disp_y R=311.521089066046 (x=0.30051815920961, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_y R=102.945407764204 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_y R=102.921711263999 (x=0.19038677379963, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 99.2976%]
+  Iter 21 (Nonlinear |R| = 4.981455e+03):
+    node 251 (disk_1_perim ) disp_y R=3402.79798727009 (x=0.200172719736537, y=0.350679263234531)
+    node 541 (disk_3_perim ) disp_y R=3402.71996554488 (x=0.30051815920961, y=0.350679263234531)
+    node 106 (disk_0_perim ) disp_y R=815.388987212911 (x=0.200172719736537, y=0.250333823761457)
+    node 573 (disk_3_perim ) disp_y R=-773.349396259704 (x=0.30051815920961, y=0.250357055184689)
+    node 283 (disk_1_perim ) disp_y R=-319.206259315676 (x=0.200172719736537, y=0.250357055184689)
+    node 396 (disk_2_perim ) disp_y R=311.521089095626 (x=0.30051815920961, y=0.250333823761457)
+    node 285 (disk_1_perim ) disp_y R=102.945407753832 (x=0.209958665673443, y=0.251320886733192)
+    node 281 (disk_1_perim ) disp_y R=102.921711253619 (x=0.19038677379963, y=0.251320886733192)
+    [top-8 sum(R^2)/|R|^2 = 99.2976%]
+
+-- Diagnostic Scope Boundary (Failed-Iteration Observation vs Causality) --
+  OBSERVATION ONLY: In Step 19 (4.250 mm), |R| dropped from 2.449853e+08 (iter 0) to 4.981465e+03 (iter 1) and plateaued at 4.981455e+03 through iter 21, ending with DIVERGED_LINE_SEARCH iterations 21.
+    At iter 21 (and throughout the plateau), all 8 top assembled residuals are in disp_y: lid-top nodes 251 (disk_1, +3402.80) and 541 (disk_3, +3402.72) plus vertical disk-disk interface nodes 106, 573, 283, 396, 285, 281.
+  SEPARATION FROM CAUSALITY & CONVERGED REACTIONS: Top residual DOFs are non-converged iteration observations; they do not establish a single root cause, and Step 19 (4.250 mm) reactions are MISSING (not saved).
+
+-- Pre-Registered Disposition (Registration Table Row 3: Mid-Run Non-Convergence) --
+  DISPOSITION = SCHEDULE_INCOMPLETE / TECHNICAL_INCOMPLETE (16/32 original steps; last converged 4.000 mm; 4.250 mm DIVERGED_LINE_SEARCH/21 -> MISSING; 4.500..8.000 mm unattempted -> MISSING)
+  Lid penetration reduction hypothesis (common 19 positions 0..4.000 mm): SUPPORTED (0.160245 -> 0.040357 um, -74.8152%)
+  Penetration limit 1e-6*D (0.100 um) on saved range (0..4.000 mm): SATISFIED (0 exceedances; global max = 0.052093 um = 0.5209x limit at 4.000 mm inside_0_1:106; unmeasured 4.250..8.000 mm NOT assessed)
+  8.000 mm completion: NO | 49-disk pressure qualification: ON HOLD

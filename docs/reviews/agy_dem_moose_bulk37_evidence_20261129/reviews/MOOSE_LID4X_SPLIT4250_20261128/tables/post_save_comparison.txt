@@ -1,0 +1,44 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_SPLIT4250_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_lid4x_split4250.cs            62f249d9ccf89db119c31d1548186de5b3639389f0acbec645745a588e0ad833
+  tables/blind_s4250_deck_prefix.txt              8c01db93109942fe313e010dd007e7f910e1c6fd10911a557807ab239ee790e9
+  tables/blind_s4250_new_steps_reactions.txt      ea00f0d01bff4fb657aaa3b8a27e1fcd62f8cc39fbe1003879277d4c3597f427
+  tables/blind_s4250_penetration_disposition.txt  f56cf338a7702c70dae47fcf51112a1497b913f8c82c07699b693b7127cafe09
+
+1. Archive & Provenance Reconciliation:
+   - originals/baseline_sanitized.tar.gz (183,051 B, SHA-256 4c8179f5929d1feda8d7c602b15937b1ceb8f03b937911e0291a729dd495e7b6)
+     430 files; 426/426 blind baseline files byte-identical (diff=0; withheld: accepted_history.json, baseline_lid.json, result.json, source.tar.gz).
+     vs baseline_original_member_hashes.txt (original TAR b6eb1cea...): 429/430 match; sole diff solver.log (c83db2fd... -> 224d7a57...), matching PROVENANCE.
+   - originals/candidate_sanitized.tar.gz (202,075 B, SHA-256 4f16904aae1c60701cca88a4b0f8be972cee4b4ffcce9a9667660899a015f22a)
+     474 files; 470/470 blind candidate files byte-identical (diff=0; withheld: accepted_history.json, prior.csv, result.json, source.tar.gz).
+     vs candidate_original_member_hashes.txt (original TAR 20f429b0...): 473/474 match; sole diff solver.log (bf909aa9... -> 94c3de98...), matching PROVENANCE.
+   - candidate/source.tar.gz (13,448 B): SHA-256 ccbada9c11595c48f30495e856c100d3e808e4cf35d0dbf3b9507352e37eb556 (EXACT MATCH).
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                  | Blind C# Output                       | compare_after/comparison.json         | Match
+   ---------------------------------------+---------------------------------------+---------------------------------------+------
+   assessment                             | ENDPOINT_CONVERGED                    | ENDPOINT_CONVERGED                    | EXACT
+   prefix_rows / forces / max_abs_diff    | 19 / 418 / 0.0                        | 19 / 418 / 0.0                        | EXACT
+   prefix_nodal_files_identical           | 418 / 418 (diff=0)                    | 418                                   | EXACT
+   nodal_samples / original_completed     | 14,784 / 17 (of 32)                   | 14,784 / 17                           | EXACT
+   max_nodal_sum_error / min_nodal_normal | 3.637979E-12 / 0.0 (neg=0)            | 3.6379788071e-12 / 0.0                | EXACT
+   exceedances (limit 0.100 um)           | 0                                     | 0                                     | EXACT
+   step 19 (4.125 mm) iter / final |R|    | 3 / 1.600362e-01                      | 3 / 0.1600362                         | EXACT
+   step 19 (4.125 mm) lid / inside / flr  | 8676.323948 / 11829.777567 / 404.8964 | 8676.323948 / 11829.777567 / 404.8964 | EXACT
+   step 19 (4.125 mm) floor_y / lid_pen   | -404.896416 / 0.005423 um             | -404.896416 / 5.422785e-9 m           | EXACT
+   step 19 (4.125 mm) max_pen             | 0.046778 um (inside_0_1:106)          | 4.677828083e-8 m                      | EXACT
+   step 20 (4.250 mm) iter / final |R|    | 3 / 8.914387e-02                      | 3 / 0.08914387                        | EXACT
+   step 20 (4.250 mm) lid / inside / flr  | 26717.868251 / 14629.729630 / 471.229 | 26717.868251 / 14629.729630 / 471.229 | EXACT
+   step 20 (4.250 mm) floor_y / lid_pen   | -471.229350 / 0.023078 um             | -471.229350 / 2.307792e-8 m           | EXACT
+   step 20 (4.250 mm) max_pen             | 0.062086 um (inside_0_1:106)          | 6.208640301e-8 m                      | EXACT
+   peak_by_group (all 5 groups)           | inside/lid/left/right/floor identical | 5/5 exact match                       | EXACT
+   first_positive_floor_mm / reached_8_mm | 3.75 / False                          | 3.75 / False                          | EXACT
+
+3. Unblinded candidate/result.json check:
+   - All 22 pair_normal_N_per_m values at both 4.125 mm (midpoint) and 4.250 mm (endpoint) match tables/blind_s4250_new_steps_reactions.txt identically.
+   - guard_rows=[], first_mismatch=null, solver_rc=0, assessment="ENDPOINT_CONVERGED", penetration_within_limit_on_saved_rows=true.
+
+4. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero numerical or logical discrepancies between blind C# audit and compare_after/.

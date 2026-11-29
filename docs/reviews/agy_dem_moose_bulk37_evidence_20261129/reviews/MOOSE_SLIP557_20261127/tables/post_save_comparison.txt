@@ -1,0 +1,44 @@
+================================================================================
+POST-SAVE CELL-BY-CELL COMPARISON: compare_after/ & originals/ vs AGY BLIND
+Case: MOOSE_SLIP557_20261127 (release a5f0a389d9fd434965866fd57d59cb69f5e9c0f4)
+================================================================================
+
+PRE-UNBLINDING FIXED SHA-256 (saved BEFORE opening compare_after/ or originals/):
+  cb591fb24dbe68c89ef1f692f6ae09a1f2775036db29ea68137598b71c3cc096  code/verify_moose_slip557.cs
+  fb6be7d873776e8d63673257c0521ea0bcc69f09ffa6fdd4ac5e2399f2c1b610  tables/blind_slip557_integrity_repro.txt
+  59809d9a52e29b29881a2e0c03d9539ba626d081dcf86e925005914e37f12c1b  tables/blind_slip557_step4_table.txt
+  95a9e39e38900c715b033bcb82a7335285957db5777e40a5f10a10b3baae0f05  tables/blind_slip557_verdict_stats.txt
+
+[INTEGRITY & ORIGINALS COPY AUDIT]
+- Outer SHA256SUMS: 8/8 OK (0 bad)
+- blind_inputs.zip internal SHA256SUMS: 1,260/1,260 OK (610 baseline + 650 observed)
+- blind_inputs.zip vs originals/*.tar.gz: 610/610 baseline + 650/650 observed BYTE-IDENTICAL
+- originals/pair_rhs_reference.tar.gz:   778,036 B, sha256=bebc24bf236c806ad48b7555b2e0afb26e307946ccee0a9b4b6da7482213db14
+- originals/slip557_observed.tar.gz:   1,465,623 B, sha256=4d5c071c4425188c491bc8416ca14d0c97719ade8df3b24ea39c8c7a457f52ba
+
+[CELL-BY-CELL COMPARISON]
+Item                                    | Author (comparison.json)      | AGY Blind Value               | Abs Diff        | Notes
+----------------------------------------|-------------------------------|-------------------------------|-----------------|-------------------------
+prior_deck_bytes / added_deck_bytes     | 26319 / 1193                  | 26319 / 1193                  | 0 B             | diagnostic blocks only
+mini.msh / solver.sha256                | identical                     | identical (6f52be1d...937)    | exact           | 68,705 B byte-eq
+mini.csv (0..3 steps, 48 force cells)   | 48 cells identical            | byte-identical, diff=0.0      | 0.0             |
+shared_traces                           | 605                           | 605/605 byte-identical        | 0 B             |
+residual_dof_values (40 x 1688)         | 67520                         | 67520/67520 str-identical     | 0.0             | 0 missing/dup/non-finite
+final_printed_residual                  | 336.9001                      | 336.9001                      | 0.0             | 40/40 printed norms exact
+max_abs_norm_error                      | 0.004793646337930113          | 0.004793646337930113          | 0.0 (bit-eq)    | max_rel=1.365721e-7
+step4_rows (open / active)              | 31                            | 31 (1 open, 30 active)        | 0               | 0 missing/dup/vs_shear_mis
+max_magnitude_error_m (30 active)       | 1.6940658945086007e-21        | 0.0                           | 1.69e-21 (1ULP) | P3-1 hypot vs sqrt (tol 1e-15 m)
+parity_counts (4..30)                   | [14, 13]                      | [14, 13]                      | 0               | even 200/1, odd 202/1, ms=3
+slip_even_mean_m                        | -7.631596573389849e-06        | -7.6315965733898487e-06       | 0.0 (bit-eq)    | -7.631597 um (14/14 neg)
+slip_odd_mean_m                         | 7.6174202854381785e-06        | 7.6174202854381785e-06        | 0.0 (bit-eq)    | +7.617420 um (13/13 pos)
+force_even_mean_N_m                     | -55.35931322404935            | -55.359313224049352           | 0.0 (bit-eq)    | 14/14 neg
+force_odd_mean_N_m                      | 55.39028108944183             | 55.390281089441828            | 0.0 (bit-eq)    | 13/13 pos
+min_abs_signed_slip_m                   | 7.617417256371732e-06         | 7.6174172563717323e-06        | 0.0 (bit-eq)    | >> 1e-12 m floor
+same_sign / opposite_sign / unresolved  | 27 / 0 / 0                    | 27 / 0 / 0                    | 0               |
+adjacent_reversals (26 pairs)           | 26                            | 26 (facet+slip+force all 26)  | 0               |
+assessment                              | SLIP_AND_FORCE_ALTERNATE      | SLIP_AND_FORCE_ALTERNATE      | exact           | next: facet selection & slip update
+[SEPARATE DESCRIPTIVE FIXED-Y STATS — NOT USED IN VERDICT]
+closest_y (odd_mean - even_mean, m)     | 7.3152656821506845e-06        | 7.3152656821506845e-06        | 0.0 (bit-eq)    | +7.315266 um
+slip_y    (odd_mean - even_mean, m)     | 1.524679055988485e-05         | 1.524679055988485e-05         | 0.0 (bit-eq)    | +15.246791 um
+inferred_start_y (odd - even, m)        | -7.931524877713425e-06        | -7.9315248777134251e-06       | 0.0 (bit-eq)    | -7.931525 um (arithmetic identity only, raw start unrecorded)
+physical status / 49-disk               | TECHNICAL_INCOMPLETE / hold   | TECHNICAL_INCOMPLETE / hold   | exact           | 3/32 completed

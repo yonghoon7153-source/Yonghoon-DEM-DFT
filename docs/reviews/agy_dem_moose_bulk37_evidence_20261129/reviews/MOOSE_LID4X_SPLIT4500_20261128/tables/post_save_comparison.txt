@@ -1,0 +1,54 @@
+# POST-UNBLINDING COMPARISON & PROVENANCE AUDIT
+# Review: MOOSE_LID4X_SPLIT4500_20261128
+# Strictly generated AFTER sealing tables/blind_pre_compare_sha256.txt
+
+## 1. Blind Computation vs compare_after/comparison.json & report.md & candidate/result.json
+metric                                | blind_verifier               | package_reported             | status
+--------------------------------------+------------------------------+------------------------------+-------
+registered_disposition                | MIDPOINT_ONLY                | MIDPOINT_ONLY                | MATCH
+original_steps_completed              | 17 / 32                      | 17 / 32                      | MATCH
+stored_rows                           | 22 (0.000 .. 4.375 mm)       | 22 (0.000 .. 4.375 mm)       | MATCH
+schedule_intervals                    | 22                           | 22                           | MATCH
+prefix_rows / reactions / max_diff    | 21 / 462 / 0.0 N/m           | 21 / 462 / 0.0 N/m           | MATCH
+prefix_nodal_files_identical          | 462 / 462                    | 462                          | MATCH
+prefix_printed_norms_identical        | 62 / 62                      | 62                           | MATCH
+midpoint_mm / original                | 4.375 mm / false             | 4.375 mm / false             | MATCH
+midpoint_nonlinear_iters / final_|R|  | 5 / 5.764651e-02             | 5 / 5.764651e-02             | MATCH
+midpoint_active_pair_nodes            | 20                           | 20                           | MATCH
+midpoint_floor_fn / fy [N/m]          | 696.813632 / -696.813632     | 696.813632 / -696.813632     | MATCH
+midpoint_lid_fn / fy [N/m]            | 43010.467654 / +43010.467654 | 43010.467654 / +43010.467654 | MATCH
+midpoint_inside_fn / fy [N/m]         | 18210.638013 / +4.747054     | 18210.638013 / +4.747054     | MATCH
+midpoint_left_fn / fy [N/m]           | 2824.030132 / 0.000000       | 2824.030132 / 0.000000       | MATCH
+midpoint_right_fn / fy [N/m]          | 2824.017092 / 0.000000       | 2824.017092 / 0.000000       | MATCH
+midpoint_max_pen / lid_pen [um]       | 0.057942 / 0.020117          | 0.057942 / 0.020117          | MATCH
+saved_nodal_samples                   | 15488                        | 15488                        | MATCH
+max_32node_sum_error [N/m]            | 3.637979e-12                 | 3.637979e-12                 | MATCH
+negative_normal_force / exceedances   | 0 / 0                        | 0 (min 0.0) / 0              | MATCH
+global_max_pen [um] (loc)             | 0.062086 (4.250 inside_0_1:106) | 0.062086 (4.250 inside_0_1:106) | MATCH
+lid_max_pen [um] (loc)                | 0.040357 (4.000 lid_3:541)   | 0.040357 (4.000 lid_3:541)   | MATCH
+baseline_failure / iters              | DIVERGED_MAX_IT / 60         | DIVERGED_MAX_IT / 60         | MATCH
+candidate_failure / iters             | DIVERGED_LINE_SEARCH / 21    | DIVERGED_LINE_SEARCH / 21    | MATCH
+candidate_4.500mm_saved_reactions     | MISSING (0 rows, 0 nodal)    | null                         | MATCH
+printed_norm_plateau_range / val      | iter 8..21 / 6.856210e+03    | since 8..21 / 6.856210e+03   | MATCH
+top4_squared_norm_fraction            | 0.98918244 (98.9182%)        | 0.98918244 (98.92%)          | MATCH
+top4_prior_lid_state (4.375 mm)       | 249,253(lid_1);539,543(lid_3) ms=2 ~6729.3 N/m | exact match | MATCH
+candidate_wall_time / retries         | 28.0 s / 0                   | 28.0 s / 0                   | MATCH
+
+## 2. Self-Audit Note on Sealed Blind Table 3 Line 60
+- Sealed blind file tables/blind_split4500_endpoints_disposition.txt (SHA-256 a416ac380b215537064b6d18b5790a204833291d9b1bf2a9da0c0ec50121a2c7) is kept strictly unmodified.
+- On line 60, the static text parenthetical read "(all 4 newly entered lid contact at 4.375 mm)" even though the printed counts on the same line were "at_4.250mm=4/4, at_4.375mm=4/4" and lines 54-59 explicitly showed all 4 nodes (249, 253, 539, 543) were already in lid contact (ms=2, fn ~ 2063.9 N/m, pen ~ 0.005160 um) at 4.250 mm before rising ~3.26x to ~6729.3 N/m (pen ~ 0.016823 um) at 4.375 mm.
+
+## 3. Provenance & Archive Integrity Audit
+- Outer review input ZIP: 1,253,738 B, SHA-256 e00202b5706aeeed663ced56cf92dbf388a33bd56cfa24c73f57f9ca5f0ad329
+- Outer SHA256SUMS: 10/10 OK; blind_inputs.zip SHA256SUMS: 962/962 OK
+- baseline_sanitized.tar.gz: 215,739 B, SHA-256 b67fd7944be5a9fe5d362eb6563cf8c4c75572126c5c4469ef8016b70ddbb1d6
+  - vs blind_zip/baseline: 470/470 exact byte match (diff=0)
+  - vs baseline_original_member_hashes.txt (orig TAR 83f2af7ed498dd2f72972b9bc20645ce4175a31778d0c4d0396da6c3e637486f): 475/476 match
+  - sole diff: solver.log (orig 3921b79271c404359b02357c60afb8cfaf15287e62737c5582f10a3614314e48 vs san 700c76e7e22789a779abb67084c4982dc01120b33f1bf712564c6f432f1dc715)
+  - baseline/source.tar.gz: 15,972 B, SHA-256 d8af6ee9588e65e6ee257574fc3fe73ef104075bf8847c2634080c6710637619 (matches run.txt)
+- candidate_sanitized.tar.gz: 217,219 B, SHA-256 9ff7511b38ee80dddb4b6a71ca8c6f5c2d709fab705a150e7d54d03ff9db0a13
+  - vs blind_zip/candidate: 492/492 exact byte match (diff=0)
+  - vs candidate_original_member_hashes.txt (orig TAR 2523d565083a20f96f7a49fd0d10bc9a34a5aa6d6aadf0825ed670bb48a696fb): 495/496 match
+  - sole diff: solver.log (orig a60a635af5bc35c39a32c3cad44cd6d332e8984f23fb7d88a536562ad69aadf3 vs san 063498cf024b3dfcf61f9c2d1b77f6593d418a8f46fbd477e501c75c8a112cec)
+  - candidate/source.tar.gz: 15,275 B, SHA-256 e55fd65df84908f3e99284c104508441c1e10b87effec36365a017d6eec2f437 (matches run.txt)
+- Reconciled verdict: PASS (P1 0, P2 0, P3 2).

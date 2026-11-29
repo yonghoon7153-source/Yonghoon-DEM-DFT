@@ -1,0 +1,50 @@
+==================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_RECOVER4625_PAIR_20261127
+==================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_recover4625_pair.cs     c4194bd85343ebff9d02947fa5e88c4593bde8dd33267520b96628c5fd61fb2d
+  tables/blind_pair4625_seed_decks.txt      e0f28a66d30aa101f35c8dc0954f909d5db3fbc891564fbeff778a339d3ba915
+  tables/blind_pair4625_arms_disposition.txt cdc08de811c8a28d71cb994c4a94b554d07d51ed96140069d8fe520b21c59fcc
+  tables/blind_pair4625_aux_iters21_30.txt  fdcf9917dfbb34a0c0dc6d186934f5c008b3f3138bdef8d13caa0e58c82870e8
+
+1. Raw TARs vs blind_inputs.zip (byte-for-byte):
+   - originals/bt_recover4500_reference.tar.gz (4,669,313 B)
+     SHA-256: ad2346ad7b88c98030d854e8483fffc146593d98e8732d54a215c144a568add3
+     Extracted 1,788 files; 1,786/1,786 blind baseline files byte-identical (diff=0).
+     Only withheld files: result.json, source.tar.gz (expected blinding).
+   - originals/recover4625_pair_observed.tar.gz (6,061,732 B)
+     SHA-256: a833ee20ff9fd4bdf1222c9d5a6f05e7cf85fe411d2469c35a70c766168e12c7
+     Extracted 2,668 files; 2,666/2,666 blind observed files byte-identical (diff=0).
+     Only withheld files: result.json, source.tar.gz (expected blinding).
+   - observed/source.tar.gz (12,039 B)
+     SHA-256: 8c522eb8729e75d66464ec5fda1b843f935706341378a4410960740a633c9a07 (EXACT MATCH)
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                          | Blind C# Output                     | compare_after/comparison.json       | Match
+   -------------------------------+-------------------------------------+-------------------------------------+------
+   release                        | 77bc60331a4d2d82c2bf02103e4fd2ae... | 77bc60331a4d2d82c2bf02103e4fd2ae... | EXACT
+   elapsed_s                      | 31.0 s                              | 31.0                                | EXACT
+   seed_rows / seed_reactions     | 21 / 252 (mini.csv byte-eq)         | 21 / 252                            | EXACT
+   seed_csv_traces_equal          | 1552 / 1552 (diff=0)                | 1552                                | EXACT
+   seed_contact_samples / active  | 108 / 20 (facets 20/20)             | 108 / 20                            | EXACT
+   seed_last_floor_N_per_m        | 915.36592037777621                  | 915.3659203777762                   | EXACT (16 sig figs)
+   seed_max_node_sum_error        | 1.818989E-012                       | 1.8189894035458565e-12              | EXACT
+   checkpoint_files_per_arm       | 6 (byte-eq seed==bt==l2)            | 6                                   | EXACT
+   last_converged_mm / attempted  | 4.500 / 4.625                       | 4.5 / 4.625                         | EXACT
+   original_steps_complete/plan   | 18 / 32                             | 18 / 32                             | EXACT
+   bt: step, rows(new), reason    | 21, 21(0), DIVERGED_MAX_IT/30       | 21, 21(0), DIVERGED_MAX_IT/30       | EXACT
+   bt: final_printed_norm         | 7.077315e+02 (707.7315)             | 707.7315                            | EXACT
+   bt: endpoint_N_per_m           | MISSING                             | null                                | EXACT
+   l2: step, rows(new), reason    | 21, 21(0), DIVERGED_MAX_IT/30       | 21, 21(0), DIVERGED_MAX_IT/30       | EXACT
+   l2: final_printed_norm         | 8.194783e+02 (819.4783)             | 819.4783                            | EXACT
+   l2: endpoint_N_per_m           | MISSING                             | null                                | EXACT
+   aux iters 21..30 (20 rows)     | bt pinned (ms=3,202/1); l2 period-5 | 20/20 rows identical                | EXACT
+   disposition                    | BOTH_ARMS_NOT_CONVERGED             | NEITHER_CONVERGED                   | SEMANTIC EXACT
+
+3. Unblinded operator result.json check:
+   - seed_rc=0, bt.solver_rc=1, l2.solver_rc=1, line_search_view=["bt"] / ["l2"],
+     bt.residual=707.7315, l2.residual=819.4783, endpoint_N_per_m=null/null,
+     assessment="NEITHER_CONVERGED". All consistent with blind solver logs and report.md.
+
+4. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero discrepancies between blind C# audit and compare_after/.

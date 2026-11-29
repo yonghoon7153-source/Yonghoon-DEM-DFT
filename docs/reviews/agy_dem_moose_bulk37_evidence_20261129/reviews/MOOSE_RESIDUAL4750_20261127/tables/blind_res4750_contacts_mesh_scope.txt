@@ -1,0 +1,35 @@
+==================================================================
+RESIDUAL 4.750mm BLIND AUDIT PART 3: CONTACTS, MESH & ATTRIBUTION
+==================================================================
+12 pairs x 9 nodes = 108 slots contact state/facet audit:
+  Changes from 4.500mm (20/9) to 4.750mm (21/25): 5/108
+  inside_2:557: 20/9 [ms=1:200/1] -> 21/25 [ms=3:202/1]
+  left_1:261: 20/9 [ms=0:605/0] -> 21/25 [ms=0:604/0]
+  left_1:269: 20/9 [ms=0:599/0] -> 21/25 [ms=0:598/0]
+  right_1:523: 20/9 [ms=0:618/0] -> 21/25 [ms=0:619/0]
+  right_1:531: 20/9 [ms=0:612/0] -> 21/25 [ms=0:613/0]
+  Changes across 4.750mm iters 25..30 (25->26->27->28->29->30): 0/108
+  Active nodes at 20/9  (20): floor_0:n138(ms=2,537/0,nf=454.395), floor_1:n428(ms=2,520/0,nf=460.971), inside_0:n90(ms=1,362/1,nf=641.115), inside_1:n104(ms=1,252/1,nf=1200.394), inside_1:n106(ms=1,250/1,nf=6990.899), inside_1:n108(ms=1,248/1,nf=1272.373), inside_2:n557(ms=1,200/1,nf=2074.085), inside_3:n571(ms=1,346/1,nf=1213.417), inside_3:n573(ms=1,344/1,nf=6923.217), inside_3:n575(ms=1,344/1,nf=1172.548), left_0:n122(ms=2,584/0,nf=644.216), left_1:n267(ms=2,600/0,nf=1997.976), lid_0:n249(ms=2,554/0,nf=2643.105), lid_0:n251(ms=2,553/0,nf=6705.834), lid_0:n253(ms=2,551/0,nf=2667.822), lid_1:n539(ms=2,570/0,nf=2668.392), lid_1:n541(ms=2,568/0,nf=6705.560), lid_1:n543(ms=2,567/0,nf=2626.534), right_0:n380(ms=2,633/0,nf=651.667), right_1:n525(ms=2,617/0,nf=1996.586)
+  Active nodes at 21/30 (20): floor_0:n138(ms=2,537/0,nf=680.392), floor_1:n428(ms=2,520/0,nf=688.152), inside_0:n90(ms=1,362/1,nf=838.766), inside_1:n104(ms=1,252/1,nf=1701.950), inside_1:n106(ms=1,250/1,nf=6910.072), inside_1:n108(ms=1,248/1,nf=1679.700), inside_2:n557(ms=3,202/1,nf=1717.912), inside_3:n571(ms=1,346/1,nf=1727.600), inside_3:n573(ms=1,344/1,nf=6922.310), inside_3:n575(ms=1,344/1,nf=1737.399), left_0:n122(ms=2,584/0,nf=855.554), left_1:n267(ms=2,600/0,nf=1813.436), lid_0:n249(ms=2,554/0,nf=2223.439), lid_0:n251(ms=2,553/0,nf=6049.991), lid_0:n253(ms=2,551/0,nf=2240.761), lid_1:n539(ms=2,570/0,nf=2241.607), lid_1:n541(ms=2,568/0,nf=6031.210), lid_1:n543(ms=2,567/0,nf=2174.132), right_0:n380(ms=2,633/0,nf=846.365), right_1:n525(ms=2,617/0,nf=1818.819)
+-- inside_2:557 shear & slip across Step 21 iters 25..30 --
+  21/25: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=0.000E+000), dslip=8.596217E-006 m
+  21/26: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=0.000E+000), dslip=8.596217E-006 m
+  21/27: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=1.137E-013), dslip=8.596216E-006 m
+  21/28: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=1.137E-013), dslip=8.596216E-006 m
+  21/29: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=0.000E+000), dslip=8.596216E-006 m
+  21/30: ms=3, el/side=202/1, nf=1717.911986, |t|=858.955993 (0.5*nf=858.955993, diff=1.137E-013), dslip=8.596216E-006 m
+-- Independent Gmsh mini.msh & topology facet endpoint verification --
+  Gmsh-to-MOOSE node map: gmsh=844, moose=844, max_coord_err=7.065E-016 m
+  MOOSE elem 199 (el+1=200), side 1: gmsh_elem=232 (centroid_err=0.000E+000 m), quad=[232,233,235,234], side1_endpoints=[233,235], on_primary_104=True
+  MOOSE elem 201 (el+1=202), side 1: gmsh_elem=234 (centroid_err=0.000E+000 m), quad=[234,235,237,236], side1_endpoints=[235,237], on_primary_104=True
+-- Top-5 residual nodes at 21/30 contact boundary membership --
+  node 235: share=81.9349%, ref_xy=(0.250334,0.300518), not_in_12x9_secondary | primary:inside_2(104)
+  node 557: share=10.3920%, ref_xy=(0.250357,0.300518), secondary:inside_2 | not_in_saved_primary_csv
+  node 572: share=0.9166%, ref_xy=(0.300518,0.260438), not_in_12x9_secondary | not_in_saved_primary_csv
+  node 285: share=0.6618%, ref_xy=(0.209959,0.251321), not_in_12x9_secondary | not_in_saved_primary_csv
+  node 282: share=0.6536%, ref_xy=(0.200173,0.260438), not_in_12x9_secondary | not_in_saved_primary_csv
+-- Scope, Global-vs-Assembly Distinction & Attribution --
+  1) Global residual vs assembly terms: TopResidualDebugOutput records total assembled nodal residuals (elastic + contact + friction combined); individual assembly-term shares are NOT separated in this log.
+  2) Attribution: Applies strictly to the 2x2 tangential_penalty candidate (inside_1/3 tangential_penalty, inside_2 remains kinematic with mu=0.5 and normal_smoothing_distance=0.1).
+  3) Failed step 4.750 mm converged reactions: MISSING (DIVERGED_MAX_IT 30 iters); 18/32 original steps completed (4.500 mm); 49-disk production remains ON HOLD.
+  4) Whether friction alone caused non-convergence at 4.750 mm remains UNCONFIRMED; this residual localization narrows the next inspection target to inside_2 (nodes 235 & 557).

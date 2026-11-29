@@ -1,0 +1,288 @@
+S0_report_line	arm	field	printed	JSON_or_recomputed	tolerance	status
+16		s0_manifest bytes	5014	5014	0	match
+16		s0_manifest SHA	7a6dab2c00774fff11358e3f9e67925c2c974bf05a526769290ac1a8a19557ff	7a6dab2c00774fff11358e3f9e67925c2c974bf05a526769290ac1a8a19557ff		match
+17		s0_0_dry_report bytes	12794	12794	0	match
+17		s0_0_dry_report SHA	4a1eecce416b3df7a11514ba6fa8782ff66eaab96670fa89537cbae1c9e0c2ee	4a1eecce416b3df7a11514ba6fa8782ff66eaab96670fa89537cbae1c9e0c2ee		match
+18		s0_prod_report bytes	144588	144588	0	match
+18		s0_prod_report SHA	4f3d06ac182312df81132be34ea1002dbd592c57178d528142b1db7cf8e2c0ff	4f3d06ac182312df81132be34ea1002dbd592c57178d528142b1db7cf8e2c0ff		match
+21		manifest Chamber.stl	c1b219f7bea8bbd26e040a04513763e24445e8f114d31e7610cdddfee9f747d1	c1b219f7bea8bbd26e040a04513763e24445e8f114d31e7610cdddfee9f747d1		match
+22		manifest InnerPiece.stl	b2e0b1e325c97c90b0111d5920072b6b732f1929155f424e5f61fc57b707fbff	b2e0b1e325c97c90b0111d5920072b6b732f1929155f424e5f61fc57b707fbff		match
+23		manifest Scraper.stl	f3ded72732f6f691db99ddc8d242c8a124c4cc7b4969c3a701142249dc7ef09b	f3ded72732f6f691db99ddc8d242c8a124c4cc7b4969c3a701142249dc7ef09b		match
+24		manifest init_s0_N6000_seed32452843.data	0232960a5bb0e57d31ab29348a86ea7678b68605680da27c71eae099d1a2e5ea	0232960a5bb0e57d31ab29348a86ea7678b68605680da27c71eae099d1a2e5ea		match
+33	S0-1	arm end-to-end wall seconds	5484.7			not in supplied JSON
+33	S0-1	arm hours	1.52			not in supplied JSON
+33	S0-1	last_step	4270000	4270000	0	match
+33	S0-1	last_atoms	6000	6000	0	match
+33	S0-1	Fn sym %	1.13	1.1306825483513472	0.005	match
+33	S0-1	Fn cons %	1.12	1.1243262679024955	0.005	match
+33	S0-1	I sym %	0.40	0.395056442971131	0.005	match
+33	S0-1	I cons %	0.39	0.39427763337421157	0.005	match
+33	S0-1	I arrival	0.490	0.49001666	0.0005	match
+33	S0-1	p99 δ/d	0.5085	0.5085246562568325	5e-05	match
+33	S0-1	p99 δ/r	1.0170	1.017049312513665	5e-05	match
+33	S0-1	duration frames	13.0	13.0	0.05	match
+33	S0-1	pp delta err max	5.00e-12	4.9999948012615465e-12	5e-15	match
+33	S0-1	pw delta err max	5.02e-8	5.022319796591925e-08	5e-11	match
+50	S0-1	Fn	0.14852	0.1485217881498829	5e-06	match
+50	S0-1	Ft	0.19807	0.19806505647306794	5e-06	match
+50	S0-1	Fn/Ft	0.7499	0.749863659923669	5e-05	match
+50	S0-1	Pm	397.05	397.05144186041827	0.005	match
+50	S0-1	I	304.43	304.42772332618983	0.005	match
+50	S0-1	Er7	45.56	45.56044835127402	0.005	match
+60	S0-1	vn_birth_all	0.0936	0.09358501905939184	5e-05	match
+60	S0-1	vn_birth_pp	0.0942	0.09420067256133413	5e-05	match
+60	S0-1	vn_birth_pw	0.0826	0.08257668140643212	5e-05	match
+60	S0-1	vn SD from windows	0.0038	0.003822188275495603	5e-05	match
+60	S0-1	active_all p50	0.037	0.03659502476883439	0.0005	match
+60	S0-1	active_all p99	0.509	0.5085246562568325	0.0005	match
+60	S0-1	active_all p99_9	0.872	0.8715359122600607	0.0005	match
+60	S0-1	active_all max	2.377	2.376777279142016	0.0005	match
+60	S0-1	active_pp p99	0.513	0.5134402289096984	0.0005	match
+60	S0-1	active_pp max	2.377	2.376777279142016	0.0005	match
+60	S0-1	active_pw p99	0.465	0.4647166000000003	0.0005	match
+60	S0-1	active_pw max	1.619	1.6185575	0.0005	match
+60	S0-1	birth_all p99	0.226	0.22548245924135776	0.0005	difference
+60	S0-1	birth_all max	1.066	1.0656659671006297	0.0005	match
+60	S0-1	nu zone 1	25009	25009.455685410274	0.5	match
+60	S0-1	nu zone 2	14339	14339.41249178588	0.5	match
+60	S0-1	nu zone 3	17991	17990.610155172093	0.5	match
+60	S0-1	nu zone 4	12965	12964.923863798427	0.5	match
+60	S0-1	zone1/4	1.929	1.9290090669366318	0.0005	match
+60	S0-1	pp/pw	35.76	35.761471731194476	0.005	match
+39	S0-1	eval frames	100	100	0	match
+39	S0-1	eval frames	100	100	0	match
+39		S0-1 mesh label counts	True	True		match
+39	S0-1	dangerous builds (no such key)	0			not in supplied JSON
+39		S0-1 particles preserved	True	True		match
+66		S0-1 nonempty bins	True	True		match
+79		S0-1 deck matching flag	True	True		match
+29		S0-1 T1..4 recorded	True	True		match
+34	S0-2	arm end-to-end wall seconds	5892.5			not in supplied JSON
+34	S0-2	arm hours	1.64			not in supplied JSON
+34	S0-2	last_step	4270000	4270000	0	match
+34	S0-2	last_atoms	6000	6000	0	match
+34	S0-2	Fn sym %	0.86	0.8587298263448544	0.005	match
+34	S0-2	Fn cons %	0.86	0.8550585051367009	0.005	match
+34	S0-2	I sym %	4.29	4.294829945185395	0.005	match
+34	S0-2	I cons %	4.20	4.204541002175871	0.005	match
+34	S0-2	I arrival	None			match
+34	S0-2	p99 δ/d	0.2482	0.24823169942747345	5e-05	match
+34	S0-2	p99 δ/r	0.4965	0.4964633988549469	5e-05	match
+34	S0-2	duration frames	25.0	25.0	0.05	match
+34	S0-2	pp delta err max	5.00e-12	4.9999966228058996e-12	5e-15	match
+34	S0-2	pw delta err max	5.02e-8	5.0236275306716406e-08	5e-11	match
+51	S0-2	Fn	0.09538	0.09538118137747073	5e-06	match
+51	S0-2	Ft	0.07309	0.07309240744477752	5e-06	match
+51	S0-2	Fn/Ft	1.3049	1.3049396607921655	5e-05	match
+51	S0-2	Pm	123.50	123.5006725114078	0.005	match
+51	S0-2	I	34.62	34.62343739462024	0.005	match
+51	S0-2	Er7	7.19	7.194915427872225	0.005	match
+61	S0-2	vn_birth_all	0.0601	0.06010766349122044	5e-05	match
+61	S0-2	vn_birth_pp	0.0594	0.05941822274216234	5e-05	match
+61	S0-2	vn_birth_pw	0.0711	0.07113323204436126	5e-05	match
+61	S0-2	vn SD from windows	0.0046	0.004588924205367739	5e-05	match
+61	S0-2	active_all p50	0.013	0.012551601357085135	0.0005	match
+61	S0-2	active_all p99	0.248	0.24823169942747345	0.0005	match
+61	S0-2	active_all p99_9	0.634	0.634073819482835	0.0005	match
+61	S0-2	active_all max	2.490	2.4898931368532216	0.0005	match
+61	S0-2	active_pp p99	0.254	0.253676639726251	0.0005	match
+61	S0-2	active_pp max	2.490	2.4898931368532216	0.0005	match
+61	S0-2	active_pw p99	0.209	0.2093733799999999	0.0005	match
+61	S0-2	active_pw max	1.782	1.7822175	0.0005	match
+61	S0-2	birth_all p99	0.225	0.22448406375637753	0.0005	difference
+61	S0-2	birth_all max	1.009	1.008867826614594	0.0005	match
+61	S0-2	nu zone 1	26283	26283.412567832707	0.5	match
+61	S0-2	nu zone 2	4433	4433.203552002824	0.5	match
+61	S0-2	nu zone 3	9224	9223.98780620755	0.5	match
+61	S0-2	nu zone 4	3323	3322.9599358058863	0.5	match
+61	S0-2	zone1/4	7.910	7.909638718367044	0.0005	match
+61	S0-2	pp/pw	31.98	31.98409310213749	0.005	match
+39	S0-2	eval frames	100	100	0	match
+39	S0-2	eval frames	100	100	0	match
+39		S0-2 mesh label counts	True	True		match
+39	S0-2	dangerous builds (no such key)	0			not in supplied JSON
+39		S0-2 particles preserved	True	True		match
+66		S0-2 nonempty bins	True	True		match
+79		S0-2 deck matching flag	True	True		match
+29		S0-2 T1..4 recorded	True	True		match
+35	S0-3	arm end-to-end wall seconds	4983.7			not in supplied JSON
+35	S0-3	arm hours	1.38			not in supplied JSON
+35	S0-3	last_step	4270000	4270000	0	match
+35	S0-3	last_atoms	6000	6000	0	match
+35	S0-3	Fn sym %	0.64	0.6449449464554664	0.005	match
+35	S0-3	Fn cons %	0.65	0.6470314447579385	0.005	match
+35	S0-3	I sym %	0.82	0.822764115438351	0.005	match
+35	S0-3	I cons %	0.82	0.8193932785084106	0.005	match
+35	S0-3	I arrival	0.940	0.94003196	0.0005	match
+35	S0-3	p99 δ/d	0.2220	0.22198306337730211	5e-05	match
+35	S0-3	p99 δ/r	0.4440	0.44396612675460423	5e-05	match
+35	S0-3	duration frames	15.0	15.0	0.05	match
+35	S0-3	pp delta err max	5.00e-12	4.999983626355873e-12	5e-15	match
+35	S0-3	pw delta err max	5.02e-8	5.021965222591167e-08	5e-11	match
+52	S0-3	Fn	0.03398	0.03397897432271663	5e-06	match
+52	S0-3	Ft	0.04235	0.04235467295222482	5e-06	match
+52	S0-3	Fn/Ft	0.8022	0.8022485349147708	5e-05	match
+52	S0-3	Pm	44.86	44.85665552544324	0.005	match
+52	S0-3	I	73.91	73.9127155314005	0.005	match
+52	S0-3	Er7	10.43	10.43136641937551	0.005	match
+62	S0-3	vn_birth_all	0.0392	0.03922715305097447	5e-05	match
+62	S0-3	vn_birth_pp	0.0397	0.039662151937462496	5e-05	match
+62	S0-3	vn_birth_pw	0.0327	0.03271290182387765	5e-05	match
+62	S0-3	vn SD from windows	0.0011	0.0011288196503735622	5e-05	match
+62	S0-3	active_all p50	0.013	0.012695140565497458	0.0005	match
+62	S0-3	active_all p99	0.222	0.22198306337730211	0.0005	match
+62	S0-3	active_all p99_9	0.416	0.4159198099062563	0.0005	match
+62	S0-3	active_all max	1.344	1.344406758624903	0.0005	match
+62	S0-3	active_pp p99	0.226	0.2261654748488549	0.0005	match
+62	S0-3	active_pp max	1.344	1.344406758624903	0.0005	match
+62	S0-3	active_pw p99	0.192	0.19160419999999967	0.0005	match
+62	S0-3	active_pw max	0.983	0.9826775000000001	0.0005	match
+62	S0-3	birth_all p99	0.104	0.10356199243938394	0.0005	match
+62	S0-3	birth_all max	0.542	0.541595220783774	0.0005	match
+62	S0-3	nu zone 1	18258	18257.929714701302	0.5	match
+62	S0-3	nu zone 2	8808	8808.189781913992	0.5	match
+62	S0-3	nu zone 3	10912	10912.434749660475	0.5	match
+62	S0-3	nu zone 4	7861	7860.967215328143	0.5	match
+62	S0-3	zone1/4	2.323	2.3226060120311995	0.0005	match
+62	S0-3	pp/pw	29.95	29.950657022089388	0.005	match
+39	S0-3	eval frames	100	100	0	match
+39	S0-3	eval frames	100	100	0	match
+39		S0-3 mesh label counts	True	True		match
+39	S0-3	dangerous builds (no such key)	0			not in supplied JSON
+39		S0-3 particles preserved	True	True		match
+66		S0-3 nonempty bins	True	True		match
+79		S0-3 deck matching flag	True	True		match
+29		S0-3 T1..4 recorded	True	True		match
+36	S0-4	arm end-to-end wall seconds	5756.8			not in supplied JSON
+36	S0-4	arm hours	1.60			not in supplied JSON
+36	S0-4	last_step	4270000	4270000	0	match
+36	S0-4	last_atoms	6000	6000	0	match
+36	S0-4	Fn sym %	1.80	1.8045219691610856	0.005	match
+36	S0-4	Fn cons %	1.82	1.820951705951944	0.005	match
+36	S0-4	I sym %	0.77	0.7689665738483438	0.005	match
+36	S0-4	I cons %	0.77	0.7660213497841527	0.005	match
+36	S0-4	I arrival	0.260	0.26000884	0.0005	match
+36	S0-4	p99 δ/d	0.7816	0.7816448413336344	5e-05	match
+36	S0-4	p99 δ/r	1.5633	1.5632896826672689	5e-05	match
+36	S0-4	duration frames	12.0	12.0	0.05	match
+36	S0-4	pp delta err max	5.00e-11	4.9998966875717935e-11	5e-14	match
+36	S0-4	pw delta err max	5.02e-8	5.023188466470564e-08	5e-11	match
+53	S0-4	Fn	0.33865	0.3386482214941452	5e-06	match
+53	S0-4	Ft	0.45617	0.4561651483653396	5e-06	match
+53	S0-4	Fn/Ft	0.7424	0.7423807423861415	5e-05	match
+53	S0-4	Pm	1359.38	1359.3762335824138	0.005	match
+53	S0-4	I	698.32	698.320185275672	0.005	match
+53	S0-4	Er7	106.03	106.03245781607049	0.005	match
+63	S0-4	vn_birth_all	0.1491	0.149096123395968	5e-05	match
+63	S0-4	vn_birth_pp	0.1498	0.14980308086949137	5e-05	match
+63	S0-4	vn_birth_pw	0.1355	0.13545025816874506	5e-05	match
+63	S0-4	vn SD from windows	0.0044	0.0044405371668741565	5e-05	match
+63	S0-4	active_all p50	0.060	0.05999693809579769	0.0005	match
+63	S0-4	active_all p99	0.782	0.7816448413336344	0.0005	match
+63	S0-4	active_all p99_9	1.310	1.3094834266483635	0.0005	difference
+63	S0-4	active_all max	3.147	3.1470892888429365	0.0005	match
+63	S0-4	active_pp p99	0.788	0.7874855010780772	0.0005	difference
+63	S0-4	active_pp max	3.147	3.1470892888429365	0.0005	match
+63	S0-4	active_pw p99	0.725	0.7245130499999993	0.0005	match
+63	S0-4	active_pw max	2.561	2.561325	0.0005	match
+63	S0-4	birth_all p99	0.350	0.34974700621881477	0.0005	match
+63	S0-4	birth_all max	1.800	1.7998146841200384	0.0005	match
+63	S0-4	nu zone 1	29720	29719.814636798605	0.5	match
+63	S0-4	nu zone 2	18745	18745.307523926975	0.5	match
+63	S0-4	nu zone 3	21547	21547.126756252805	0.5	match
+63	S0-4	nu zone 4	16336	16335.608970107727	0.5	match
+63	S0-4	zone1/4	1.819	1.8193270107764226	0.0005	match
+63	S0-4	pp/pw	38.60	38.60448679950754	0.005	match
+39	S0-4	eval frames	100	100	0	match
+39	S0-4	eval frames	100	100	0	match
+39		S0-4 mesh label counts	True	True		match
+39	S0-4	dangerous builds (no such key)	0			not in supplied JSON
+39		S0-4 particles preserved	True	True		match
+66		S0-4 nonempty bins	True	True		match
+79		S0-4 deck matching flag	True	True		match
+29		S0-4 T1..4 recorded	True	True		match
+37	S0-5	arm end-to-end wall seconds	3743.8			not in supplied JSON
+37	S0-5	arm hours	1.04			not in supplied JSON
+37	S0-5	last_step	4270000	4270000	0	match
+37	S0-5	last_atoms	6000	6000	0	match
+37	S0-5	Fn sym %	0.92	0.9199698085378794	0.005	match
+37	S0-5	Fn cons %	0.92	0.9242210860156215	0.005	match
+37	S0-5	I sym %	1.97	1.9679449716967699	0.005	match
+37	S0-5	I cons %	1.99	1.9875014390124939	0.005	match
+37	S0-5	I arrival	0.890	0.89003026	0.0005	match
+37	S0-5	p99 δ/d	0.3737	0.3737499031516678	5e-05	match
+37	S0-5	p99 δ/r	0.7475	0.7474998063033356	5e-05	match
+37	S0-5	duration frames	7.0	7.0	0.05	match
+37	S0-5	pp delta err max	5.00e-12	4.999988317224335e-12	5e-15	match
+37	S0-5	pw delta err max	5.01e-8	5.020649718398361e-08	5e-11	difference
+54	S0-5	Fn	0.04329	0.043285407557377045	5e-06	match
+54	S0-5	Ft	0.04671	0.046705029174238875	5e-06	match
+54	S0-5	Fn/Ft	0.9268	0.9267825825757541	5e-05	match
+54	S0-5	Pm	125.10	125.0960466211159	0.005	match
+54	S0-5	I	210.26	210.25808230354093	0.005	match
+54	S0-5	Er7	61.30	61.302824724460415	0.005	match
+64	S0-5	vn_birth_all	0.1153	0.11527745625076162	5e-05	match
+64	S0-5	vn_birth_pp	0.1179	0.1178846639751652	5e-05	match
+64	S0-5	vn_birth_pw	0.0895	0.08952044080391068	5e-05	match
+64	S0-5	vn SD from windows	0.0016	0.001589751915154432	5e-05	match
+64	S0-5	active_all p50	0.045	0.044460403786616406	0.0005	difference
+64	S0-5	active_all p99	0.374	0.3737499031516678	0.0005	match
+64	S0-5	active_all p99_9	0.636	0.6358041354274222	0.0005	match
+64	S0-5	active_all max	1.735	1.7348701398228867	0.0005	match
+64	S0-5	active_pp p99	0.377	0.3773080341737669	0.0005	match
+64	S0-5	active_pp max	1.735	1.7348701398228867	0.0005	match
+64	S0-5	active_pw p99	0.341	0.3405838500000001	0.0005	match
+64	S0-5	active_pw max	1.372	1.3716575	0.0005	match
+64	S0-5	birth_all p99	0.228	0.22788769760238223	0.0005	match
+64	S0-5	birth_all max	1.531	1.5306928684839347	0.0005	match
+64	S0-5	nu zone 1	34530	34530.33432412159	0.5	match
+64	S0-5	nu zone 2	16695	16695.193693263405	0.5	match
+64	S0-5	nu zone 3	19470	19469.8054675297	0.5	match
+64	S0-5	nu zone 4	9550	9550.02611623242	0.5	match
+64	S0-5	zone1/4	3.616	3.6157319261598153	0.0005	match
+64	S0-5	pp/pw	19.76	19.7583147715956	0.005	match
+39	S0-5	eval frames	100	100	0	match
+39	S0-5	eval frames	100	100	0	match
+39		S0-5 mesh label counts	True	True		match
+39	S0-5	dangerous builds (no such key)	0			not in supplied JSON
+39		S0-5 particles preserved	True	True		match
+66		S0-5 nonempty bins	True	True		match
+79		S0-5 deck matching flag	True	True		match
+29		S0-5 T1..4 recorded	True	True		match
+25		np4 dry gates and rc	True	True		match
+25	np4	pp delta max	5.00e-13	4.999314001124229e-13	5e-16	match
+25		np10 dry gates and rc	True	True		match
+25	np10	pp delta max	5.00e-13	4.999314001124229e-13	5e-16	match
+25		np20 dry gates and rc	True	True		match
+25	np20	pp delta max	5.00e-13	4.999314001124229e-13	5e-16	match
+25	np4	30k wall probe throughput	1683			not in supplied JSON
+25	np10	30k wall probe throughput	1809			not in supplied JSON
+87	S0-1	w1 InnerPiece frame-contacts	65010	65010	0	match
+87	S0-1	phi_mean	-38.7			not in supplied JSON
+87	S0-1	phi_median	-39.0			not in supplied JSON
+87	S0-1	right sector percent	93.5			not in supplied JSON
+87	S0-1	normal-only projection	1.117			not in supplied JSON
+87	S0-1	whole-run ratio repeated	0.750	0.749863659923669	0.0005	match
+88	S0-5	w1 InnerPiece frame-contacts	45795	45795	0	match
+88	S0-5	phi_mean	-23.8			not in supplied JSON
+88	S0-5	phi_median	-38.6			not in supplied JSON
+88	S0-5	right sector percent	93.7			not in supplied JSON
+88	S0-5	normal-only projection	1.117			not in supplied JSON
+88	S0-5	whole-run ratio repeated	0.927	0.9267825825757541	0.0005	match
+89	S0-2	w1 InnerPiece frame-contacts	22431	22431	0	match
+89	S0-2	phi_mean	-64.5			not in supplied JSON
+89	S0-2	phi_median	-64.8			not in supplied JSON
+89	S0-2	right sector percent	78.2			not in supplied JSON
+89	S0-2	normal-only projection	2.536			not in supplied JSON
+89	S0-2	whole-run ratio repeated	1.305	1.3049396607921655	0.0005	match
+74	1/2	I	8.793	8.792533215477086	0.0005	match
+74	1/2	vn	1.557	1.556956528065032	0.0005	match
+74	1/2	Er7	6.332	6.332311867736263	0.0005	match
+75	3,1,4	OLS alpha	2.0966	2.0966219970144255	5e-05	match
+76	S0-1	projected Fn/Ft	0.7499	0.749863659923669	5e-05	match
+77	S0-1	max(1,3)/4	1.929	1.929009066936632	0.0005	match
+77	S0-1	pp/pw system	35.76	35.761471731194476	0.005	match
+76	S0-5	projected Fn/Ft	0.9268	0.9267825825757541	5e-05	match
+78	S0-5	max(1,3)/4	3.616	3.6157319261598153	0.0005	match
+78	S0-5	pp/pw system	19.76	19.7583147715956	0.005	match
+7		registered result	S0_HOLD	S0_HOLD		match

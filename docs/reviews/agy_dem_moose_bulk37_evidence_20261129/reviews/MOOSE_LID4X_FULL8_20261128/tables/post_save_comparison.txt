@@ -1,0 +1,46 @@
+======================================================================
+POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_FULL8_20261128
+======================================================================
+Pre-unblinding blind outputs sealed BEFORE opening originals/ and compare_after/:
+  code/verify_moose_lid4x_full8.cs              8f884dacd9a6a20bcedfebdb4c3ac63e158d87986dc3507084f2a6501852a1f5
+  tables/blind_full8_deck_prefix.txt            02ba5c72bb3401e04a96b4bc6e79a135b13973b63445fe875b413855d6ea2adb
+  tables/blind_full8_reactions_penetration.txt  44a20b4dd77c850c9593478c485aed1573b4a60e99032d64d2cd2424ec56f157
+  tables/blind_full8_failure_disposition.txt    49693a6d1f1a023ca6a14fa97546af5a0a1885d83c43e578e6ac415e71d10e00
+
+1. Archive & Provenance Reconciliation:
+   - originals/baseline_sanitized.tar.gz (202,075 B, SHA-256 4f16904aae1c60701cca88a4b0f8be972cee4b4ffcce9a9667660899a015f22a)
+     474 files; 470/470 blind baseline files byte-identical (diff=0; withheld: accepted_history.json, prior.csv, result.json, source.tar.gz).
+     vs baseline_original_member_hashes.txt (original TAR 20f429b0...): 473/474 match; sole diff solver.log (bf909aa9... -> 94c3de98...), matching PROVENANCE.
+   - originals/candidate_sanitized.tar.gz (209,525 B, SHA-256 fa9a9237c4ac529682de977c659695893afc2e2b5ea04f9698f7a0213ca58fe7)
+     474 files; 470/470 blind candidate files byte-identical (diff=0; withheld: accepted_history.json, prior.csv, result.json, source.tar.gz).
+     vs candidate_original_member_hashes.txt (original TAR f82a1793...): 473/474 match; sole diff solver.log (35ede693... -> 37be06fa...), matching PROVENANCE.
+   - candidate/source.tar.gz (15,121 B): SHA-256 e8344d10070701cda91d575169e5ff896c1fc68f5ee99ea477f651279d39756d (EXACT MATCH).
+
+2. Blind C# Verifier vs compare_after/comparison.json & report.md:
+   Field                                  | Blind C# Output                       | compare_after/comparison.json         | Match
+   ---------------------------------------+---------------------------------------+---------------------------------------+------
+   assessment                             | SCHEDULE_INCOMPLETE                   | SCHEDULE_INCOMPLETE                   | EXACT
+   elapsed_s / schedule_intervals         | 28.0 / 35                             | 28.0 / 35                             | EXACT
+   prefix_rows / forces / max_abs_diff    | 21 / 462 / 0.0 (mini.csv byte-eq)     | 21 / 462 / 0.0                        | EXACT
+   prefix_nodal_files_identical           | 462 / 462 (diff=0)                    | 462                                   | EXACT
+   prefix_printed_norms_identical         | 62 / 62 (Steps 0..20)                 | 62                                    | EXACT
+   nodal_samples / original_completed     | 14,784 / 17 (of 32)                   | 14,784 / 17                           | EXACT
+   max_nodal_sum_error / min_normal       | 3.637979E-12 / 0.0 (neg=0)            | 3.6379788071e-12 / 0.0                | EXACT
+   exceedances (limit 0.100 um)           | 0                                     | 0                                     | EXACT
+   last_saved (4.250 mm) lid / floor      | 26717.868251 / 471.229350 (fy -471.23)| 26717.868251 / 471.229350 (-471.23)   | EXACT
+   last_saved inside / left / right       | 14629.729630 / 2218.592085 / 2218.629 | 14629.729630 / 2218.592085 / 2218.629 | EXACT
+   peak_by_group (all 5 groups)           | inside 0.062086, lid 0.040357, etc.   | 5/5 exact match                       | EXACT
+   failure step / reason / corrections    | Step 21 (4.500 mm) DIVERGED_MAX_IT 30 | 4.5 mm DIVERGED_MAX_IT 30             | EXACT
+   last 3 printed norms (iters 28..30)    | 4509.068 -> 4146.844 -> 3916.558      | 4509.068 -> 4146.844 -> 3916.558      | EXACT
+   iter 30 final_top8 (8 entries)         | 281 y (+1560.31) .. 571 x (+877.77)   | 8/8 identical                         | EXACT
+   unattempted_mm (14 positions)          | 4.750..8.000 mm (14 orig)             | [4.75 .. 8.0] (14)                    | EXACT
+   endpoint_8_mm / saved_reactions        | MISSING / MISSING                     | null / null                           | EXACT
+
+3. Unblinded candidate/result.json check:
+   - status="TECHNICAL_INCOMPLETE", assessment="SCHEDULE_INCOMPLETE", solver_rc=1,
+     last_converged_mm=4.25, last_attempted_mm=4.5, prefix_reactions_reproduced=462,
+     first_mismatch=null, guard_rows=[], penetration_within_limit_on_saved_rows=true.
+     100% consistent with blind audit and compare_after/.
+
+4. Final Audit Conclusion:
+   PASS (P1 0, P2 0, P3 2). Zero numerical or logical discrepancies between blind C# audit and compare_after/.

@@ -1,0 +1,55 @@
+=== POST-UNBLINDING RECONCILIATION: MOOSE_LID4X_RATE4500_20261129 ===
+Independent blind outputs were sealed in tables/blind_pre_compare_sha256.txt BEFORE opening originals/ and compare_after/.
+
+[1. Package & Provenance Integrity]
+- Outer handoff ZIP: AGY_MOOSE_LID4X_RATE4500_20261129.zip (1,600,026 B)
+  SHA-256 = 41ed39553ad5f400040120d27c7bbb812d002312bafbdd612fbd564bb5d702e9
+  OUTER_SHA256SUMS = 14/14 OK (0 mismatches)
+- blind_inputs.zip: BLIND_SHA256SUMS = 1,270/1,270 OK (baseline 668 + candidate 602; 0 mismatches)
+- originals/PROVENANCE.txt & sanitized TAR member-hash audit:
+  1) baseline_sanitized.tar.gz (repacked from original TAR 1a5a1e2bfcc05313e4b2f992c9d0a9b0ffede1340eadfa9e52981d50871cabf4):
+     - Regular files in TAR = 670; baseline_original_member_hashes.txt = 670.
+     - Exact member SHA-256 matches vs original list = 669/670.
+     - Single changed member = solver.log (orig 0558e1d87d062a5f61627c96c706e81020e6252c9e733179efe975033a279d71 -> sanitized 5e5e97fffb783b287706e714930de043bb359b0b0c5f005de042d0856125a49b), replacing 1 input path line with '<run>/mini.i'.
+     - vs blind_zip/baseline: 668/668 byte-identical (0 mismatches); 2 TAR members excluded from blind_zip = inputs.sha256, prior.csv.
+  2) candidate_sanitized.tar.gz (repacked from original TAR fd8668d5e6277abbc38f2b31d4525dca7168e6270b352d66fd2efe65229cc4ef):
+     - Regular files in TAR = 604; candidate_original_member_hashes.txt = 604.
+     - Exact member SHA-256 matches vs original list = 603/604.
+     - Single changed member = solver.log (orig 998edb6d407f10b4631250be6087897386ad6fbd6092eebac362f13b2c85fef9 -> sanitized b3f462fe5f6b4633459c1a9d373c06e037bbe2652f3771ab1b858db80d0262ff), replacing 1 input path line with '<run>/mini.i'.
+     - vs blind_zip/candidate: 602/602 byte-identical (0 mismatches); 2 TAR members excluded from blind_zip = inputs.sha256, prior.csv.
+  3) Provenance boundary note: Because shareable TARs were repacked to sanitize 1 log line per arm, original TAR file-level SHA-256 values are verified indirectly via the 669/670 and 603/604 byte-identical member hashes plus the documented 1-line log redaction.
+
+[2. Quantitative Reconciliation: Blind Verifier vs compare_after/]
+- compare_after/paired_plates.csv (30 rows x 19 cols):
+  - Rows checked: 30/30 (14 common converged rows 0.000..2.750 mm + 16 post-failure unattempted baseline rows 3.000..4.500 mm).
+  - Null / missing mismatches: 0 (0.000 mm both imbalances blank; 1.000 mm half_imbalance blank due to denom=0; 3.000..4.500 mm all half_* and delta_* columns blank).
+  - Max absolute diff across all populated numeric cells:
+    - lid_Npm          : 0.000e+00 N/m
+    - floor_Npm        : 0.000e+00 N/m
+    - lid_MPa          : 0.000e+00 MPa (using width_m = 0.20069087894614654 m)
+    - floor_MPa        : 0.000e+00 MPa
+    - imbalance        : 0.000e+00
+    - delta_lid/flr_MPa: 0.000e+00 MPa
+- compare_after/comparison.json:
+  - assessment                             : SCHEDULE_INCOMPLETE (EXACT MATCH)
+  - candidate_for_further_quasistatic_check: false (EXACT MATCH)
+  - reference.last_converged_mm            : 4.5 (EXACT MATCH); original_steps_completed = 18; saved_rows = 30; saved_node_samples = 21,120
+  - reference.peak                         : 0.10197490411067123 um at 4.390625 mm, inside_0_1 node 106; over_limit_samples = 2 (EXACT MATCH; second sample inside_2_3 node 573 = 0.101968 um)
+  - reference.first_positive_floor_orig_mm : 3.75 (EXACT MATCH)
+  - candidate.status / solver_rc           : TECHNICAL_INCOMPLETE / 1 (EXACT MATCH)
+  - candidate.last_converged_mm            : 2.75 (step 26; original_steps_completed = 11/18 = 11/32 of 8 mm schedule; saved_rows = 27; saved_node_samples = 19,008) (EXACT MATCH)
+  - candidate.attempted_mm / failure_reason: 2.875 / DIVERGED_LINE_SEARCH 36 (step 27; steps 28..58 = 31 steps unattempted) (EXACT MATCH)
+  - candidate.peak                         : 0.0376634917959618 um at 2.75 mm, inside_0_1 node 106; over_limit_samples = 0; negative_nodal_normal_seen = false (EXACT MATCH)
+  - candidate.first_positive_floor_orig_mm : 2.25 (EXACT MATCH; note: across all saved rows including intermediate half-steps, first floor>0 is at candidate step 21, 2.125 mm, 115.113710 N/m)
+  - matched / last_common (2.750 mm)       : 14 matched; ref lid=16,107.038 N/m (0.080258 MPa), floor=0 (0 MPa), imb=1.000000; half lid=18,237.273 N/m (0.090872 MPa), floor=1,379.077 N/m (fy=-1,379.077 N/m, 0.006872 MPa), imb=0.859395 (EXACT MATCH)
+  - half_history (27 rows x 5 groups)      : max abs diff vs raw mini.csv group sums = 1.819e-12 N/m (IEEE-754 summation-order ULP only)
+  - max_nodal_sum_error_N_per_m            : forward CSV-row order = 0.000e+00 N/m both arms; summation-order ULP bound (reverse/fsum) <= 3.64e-12 (baseline, report 3.1e-12) and <= 9.09e-13 (candidate, report 8.0e-13) — fully consistent within machine precision.
+- compare_after/report.md:
+  - Every reported value, table entry, unit, sign convention (-1,379.077 N/m for floor signed vertical force at 2.750 mm), penetration bound, scope boundary, and official disposition (SCHEDULE_INCOMPLETE; quasi-static interpretability at 4.500 mm undetermined; 8 mm extension & 49-disk on hold) matches independent blind analysis 100%.
+
+[3. Findings Classification]
+- P1 (Fatal / Blocking): 0
+- P2 (Substantive / Non-blocking): 0
+- P3 (Minor audit / clarity notes): 2
+  - P3-1: Sanitized TAR provenance boundary — repacked shareable TARs sanitize 1 input path line in solver.log per arm (669/670 and 603/604 members byte-identical to original member hash lists), and blind_zip excludes inputs.sha256 & prior.csv (2 files per arm) while matching 1,270/1,270 remaining members byte-for-byte.
+  - P3-2: Aggregation annotation notes — (a) comparison.json final_window counts common rows only (0/8 both arms), whereas baseline-only stats on the last 8 baseline positions (4.390625..4.500 mm) are 8/8 valid, lid_zero=4/8, mean imbalance=0.957359 (candidate 8/8 post-failure unattempted -> common 0/8 -> undetermined); (b) among the 14 common rows, denom=0 occurs at 0.000 mm (both arms) AND 1.000 mm (candidate step 10, lid=0, floor=0), leaving 12 both-valid positive common rows (accurately blank/null in paired_plates.csv and comparison.json); (c) candidate's first positive floor reaction is 2.250 mm on the original 0.25 mm grid (reported) and 2.125 mm (step 21, 115.114 N/m) across all saved rows including intermediate half-steps.

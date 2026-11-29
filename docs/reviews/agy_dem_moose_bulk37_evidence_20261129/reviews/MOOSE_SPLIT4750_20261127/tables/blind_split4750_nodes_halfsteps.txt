@@ -1,0 +1,28 @@
+==================================================================
+SPLIT 4.750mm BLIND AUDIT PART 2: 4.500mm 9-NODES & HALF-STEPS
+==================================================================
+-- Last converged & saved row: row 20 (calc_step=20, orig_step=18, iter=0009, |R|=1.213827e-06) --
+  time=0.0022538893719608469 s, lid_y=-0.0045000000000000031 m (4.500000 mm, diff_vs_-v*t=3.469E-018 m)
+  floor_0=454.39455490117439 N/m, floor_1=460.97136547660182 N/m, floor_sum=915.36592037777621 N/m
+  group sums: lid=24017.246023426102, inside=21488.049270465577, left=2642.1912701984029, right=2648.252852149486, floor=915.36592037777621 N/m
+  pair       | mini.csv (N/m)         | 9-node sum (N/m)       | abs_diff (N/m)  | active(ms>0)
+  floor_0    |     454.39455490117439 |     454.39455490117439 |   0.000000E+000 |            1
+  floor_1    |     460.97136547660182 |     460.97136547660176 |   5.684342E-014 |            1
+  inside_0   |     641.11504159099684 |     641.11504159099684 |   0.000000E+000 |            1
+  inside_1   |     9463.6659536351508 |     9463.6659536351508 |   0.000000E+000 |            3
+  inside_2   |     2074.0853583613161 |     2074.0853583613161 |   0.000000E+000 |            1
+  inside_3   |     9309.1829168781151 |     9309.1829168781151 |   0.000000E+000 |            3
+  left_0     |     644.21561344862391 |     644.21561344862391 |   0.000000E+000 |            1
+  left_1     |     1997.9756567497791 |     1997.9756567497786 |   4.547474E-013 |            1
+  lid_0      |      12016.76094980511 |     12016.760949805112 |   1.818989E-012 |            3
+  lid_1      |      12000.48507362099 |     12000.485073620992 |   1.818989E-012 |            3
+  right_0    |     651.66663983184822 |     651.66663983184822 |   0.000000E+000 |            1
+  right_1    |      1996.586212317638 |      1996.586212317638 |   0.000000E+000 |            1
+  Row 20 9-node check: bad_files=0, max |mini.csv - 9node_sum| = 1.818989E-012 N/m (exact decimal max diff = 2.300000E-012 N/m)
+-- Half-step breakdown (4.500 -> 4.625 -> 4.750 mm) --
+  1) Last converged (4.500 mm, step 20, 18.0*dt): attempted=True, converged=True, saved_row=True (row 20, floor_sum=915.365920 N/m)
+  2) First half-step (4.625 mm, step 21, 18.5*dt, t=0.0023165 s, dt=6.2608e-05 s [0.50*dt]): attempted=True, converged=False, fail=DIVERGED_MAX_IT/30, printed_norms=31 (0..30), last_|R|=7.077314e+02 (rel_recon=1.35E-008), saved_row=False (REACTIONS MISSING)
+     Last 6 printed |R| at 4.625 mm: 25:7.077355e+02, 26:7.077337e+02, 27:7.077319e+02, 28:7.077317e+02, 29:7.077316e+02, 30:7.077314e+02
+  3) Second half-step (4.750 mm, step 22, 19.0*dt): attempted=False, converged=False, saved_row=False (UNATTEMPTED / REACTIONS MISSING)
+  Diagnostic note (4.625 mm iter 30 assembled |R|^2 top-3 nodes): n235=79.1647%, n557=19.5294%, n282=0.1606%
+  Diagnostic note (4.625 mm iter 30 inside_2:557): ms=3, el/side=202/1, nf=1744.748567 N/m
