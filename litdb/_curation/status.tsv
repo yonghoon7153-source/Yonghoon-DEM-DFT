@@ -99,11 +99,11 @@ N-92	대피	끝	kim2024_r2r_dry_10mah_nca_cathode_ptfe_two_step_calendering · 2
 N-93	대피	끝	kwon2024_low_resistance_dry_ptfe_lfp_thick_electrode · a669c5385	정독 142 · 일부 — 건식 공정 · 건식 LFP 후막 채움 · 원문 τ = ε·N_M = 우리 tau2 (수송 tortuosity) · 'ΔV 0.22 V' 는 원문 인쇄값 아님 (같은 부하 CV 봉우리 간격 0.83 − 0.61) · 로딩 증가 계열 없음 · 카드 문제 = kang2026 L170 '로딩 증가 시 ΔV 최대 0.22 V, ref 40' 원문에 없음 (기록만) · kim2026 L405 'J. Choi' = Junghyun Choi 로 풀림
 N-94	대피	끝	tao2023_dry_mixing_degree_ptfe_fiberization_dry_nmc622_cathode · 119c930dd	정독 143 · 일부 — '건식 혼합 정도 (= 시간)' 선례 채움 · 믹서 V2 의 에너지 · 순서 팔 · 혼합 지수 · SE 복합 계는 없음 · 카드 문제 없음 · 원문 자체 문제 = '과혼합이 응집 약화' ↔ 자기 인장 자료 (60 분 최고) 반대 · 그림 1e 막대 배율 두 배 · type 칸 한국어뿐이면 웹앱이 dft 트랙으로 분류 → 'dry process · dry powder mixing' 앞에 넣어 dem 트랙
 N-95	대피	끝	horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties · 599ca82be	정독 164 · OpenAI API 첫 카드 (gpt-6.2-astra · xhigh · 입력 95,113 · 출력 22,108 · 약 $1.65) · 메인 세션 대조 (조수 · 약 250 값 · 틀린 값 0 · 표지 5 · 철자 1 · 원문 내부 불일치 2 고침) · 의도 일부 (공구 전력 적분 · 토크 실측 없음)
-N-96	대피	차례 기다림		PDF 받음 (+SI 1) · Lee 2023 Adv Funct Mater 33 2301341
-N-97	대피	차례 기다림		PDF 받음 (+SI 2) · Wei 2024 Joule 8 1350
-N-98	대피	차례 기다림		PDF 받음 (+SI 1) · Hong 2022 ACS Energy Lett 7 1092
-N-99	대피	차례 기다림		PDF 받음 (+SI 2) · Lee 2025 Joule 9 102046
-N-100	대피	차례 기다림		PDF 받음 (+SI 1) · Lin 2024 ACS Energy Lett 9 2387
+N-96	대피	끝	lee2023_dry_processed_sse_film_ptfe_fibrillation_bilayer · db026610e	정독 165 · OpenAI API (gpt-6.2-astra · xhigh · 입력 100,624 · 출력 20,574 · 약 $1.63) · 메인 세션 대조 (약 20 값 · 서지 · 틀린 값 0 · 정본 🔗 10) · 의도 채움
+N-97	대피	끝	wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode · d3489724a	정독 166 · OpenAI API (gpt-6.2-astra · xhigh · 입력 137,904 · 출력 28,019 · 약 $2.22) · 메인 세션 대조 (독립 조수 · 약 300 값 · 틀린 값 2 · 원문 오독 3 · 표지 3 · 위치 1 · 표기 4 · 판독 경계 1 고침 · 빠진 사실 2 보탬 · 정본 🔗 5) · 의도 일부 (액체 LIB의 경로·대책은 채움, ASSB 직접 정량은 없음)
+N-98	대피	끝	hong2022_li_conducting_ionomer_binder_dry_composite_cathode · e3e1d4cba	정독 167 · OpenAI API (gpt-6.2-astra · xhigh · 입력 137,637 · 출력 23,554 · 약 $2.04) · 메인 세션 대조 (약 25 값 · 서지 · 틀린 값 0 · 정본 🔗 15) · 의도 채움 (건식 이오노머 양극 실험; 이웃 표 위치는 대조 전)
+N-99	대피	끝	lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model · 44ec4dc86	정독 168 · OpenAI API (gpt-6.2-astra · xhigh · 입력 120,468 · 출력 26,529 · 약 $2.02) · 메인 세션 대조 (약 40 값 · 서지 · 판독 1 줄 고침 = Fig. 4F 56→59 · 26→23 · 정본 🔗 15) · 의도 채움 (박리 개시는 국소 급수축 대리량)
+N-100	대피	끝	lin2024_solid_electrolyte_pore_arrangement_filament_failure · fefcda66b	정독 169 · OpenAI API (gpt-6.2-astra · xhigh · 입력 89,966 · 출력 23,727 · 약 $1.67) · 메인 세션 대조 (약 35 값 · 서지 · 틀린 값 0 · 정본 🔗 7) · 의도 채움 (파괴는 대칭셀 실패 개시, 필라멘트 경로 직접 관측 아님)
 N-101	대피	차례 기다림		PDF 받음 (+SI 1) · Shi 2020 J Mater Chem A 8 17399
 N-102	대피	차례 기다림		PDF 받음 · Behjani 2017 Adv Powder Technol 28 2456
 N-103	대피	차례 기다림		PDF 받음 (+SI 1) · Gyulai 2023 ACS Appl Energy Mater 6 5122
