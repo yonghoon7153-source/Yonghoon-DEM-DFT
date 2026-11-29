@@ -1,0 +1,329 @@
+{
+ "slug": "chouchane2024_dry_thick_electrode_fem_ml_rate_capability",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+  "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (A) Scatter plot of the ML-predicted values of the state of discharge of individual particles as a function of the values obtained through FEM simulations. The solid black line represents the region where the predictions are identical to the obtained values. 3D distribution of the state of discharge at the cutoff voltage (3 V) for (B) the FEM simulation and (C) the trained ML algorithm. The relative gradients representing state of discharge inside individual particles were assumed to be constant and equal to the average value of the relative gradients extracted from FEM simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    286.0,
+    561.5,
+    554.0
+   ],
+   "w": 1051,
+   "h": 1118,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.683
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (A) Plot of the SHAP values extracted from the trained ML algorithm for the different features. Each point represents a data point of the data set used for verification, and the color code is a function of the relative value of each parameter. (B) The tortuosity factor in the electrolyte and CBD measured from the separator to different depths of the electrode and the average state of discharge (from ML) as a function of the distance from the current collector. The electrode was divided into subslices along the direction of the thickness, and the plotted SOD value is the average SOD value in each subslice. (C) Fitted normal distributions of the state of discharge of the NMC811 particles of the half of the electrode closer to the current collector (where differences are higher) divided into three groups based on the volume of NMC particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    389.9
+   ],
+   "w": 1051,
+   "h": 1399,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Modeling validation of the structured bilayer electrode design. Simulated 3-D distribution of the state of discharge at the end of a 1C discharge for the (A) pristine and (B) bilayer cases. Both electrodes share the same right half, only the left half is different. (C) Difference in the average state of discharge as a function of the distance from the current collector between the pristine layer (A) and bilayer (B).",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    318.4
+   ],
+   "w": 1051,
+   "h": 1101,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.637
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (A) Scanning electron microscopy image of a bilayer electrode with twice the amount of ball-milled NMC811 and PTFE in the bottom layer. The NMC811 is represented in blue, the VGCF +PTFE in purple, the current collector in gray, and the pores in black. The image has been segmented based on the gray levels in MATLAB. The scale bar represents 15 μm. (B) Discharge rate comparison between the pristine and bilayer cases in coin cells with an areal loading close to ca. 8 mAh/cm2 and a constant charge at C/5. The bars represent the average value, and the error-bars represents the maximal and minimal values. (C) Discharge curves for the pristine and bilayer cases at different discharge rates. For each rate, the shaded area is delimited by the discharge curves of the half-cells with the largest and smallest discharge capacities, and the dashed line represents the average discharge curve ",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    370.3
+   ],
+   "w": 1051,
+   "h": 1317,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.629
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Literature review of the discharge capacity of thick NMC electrodes at high rates as a function of the areal loading and the volumetric capacity.1,30,35−39 For the bilayer and pristine cases presented in this work, the average coin cells results are represented with thicker edges. The size of the symbols is proportional to the NMC mass loading, and the color white represents data points for which the volumetric capacity could not be calculated. The volumetric capacity was determined as the ratio between the actual areal discharge capacity (Ah/m2) times and the electrode thickness (m). See Table S3 for the complete summary of the data used in this plot.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    244.5
+   ],
+   "w": 1051,
+   "h": 793,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Fitted normal distributions of the current density at the surface of the NMC particles divided into three groups based on the volume of NMC particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    283.9,
+    501.4,
+    593.7
+   ],
+   "w": 1820,
+   "h": 1292,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.941
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. SEM image of the (A) Pristine NMC811 and (B) ball-milled NMC811 at 300 RPM for 1h, scale bars represent 3 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    86.5,
+    530.5,
+    276.8
+   ],
+   "w": 1941,
+   "h": 794,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.273
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Modeling results of the distribution of the Li+ concentration in the electrolyte at the end of a discharge at 1 C in thick electrodes with the bi-layer and reverse bi-layer configuration. (A) The top layers (close to the separator) and (B) the bottom layers (close to the current collector).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    530.5,
+    287.0
+   ],
+   "w": 1941,
+   "h": 926,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.679
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Comparison of discharge rate tests of bi-layer and reverse-bilayer electrodes in coin cells with an areal loading close to ca. 8 mAh/cm² and a constant charge at C/5.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    86.5,
+    521.9,
+    443.2
+   ],
+   "w": 1905,
+   "h": 1487,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.81
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. SEM image of the (A) Pristine and (B) Bi-layer electrodes, scale bars represent 20 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    86.5,
+    530.5,
+    266.5
+   ],
+   "w": 1941,
+   "h": 751,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.281
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 2,
+   "file": "sch_1.png",
+   "caption": "Scheme 1. Workflow of the Computational Approach Developed in This Work, from the Stochastic Generation of Electrodes, the Finite Elements Method (FEM), to the Training of the Machine-Learning (ML) Model Based on the State of Discharge (SOD) of Each Particlea",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    161.2,
+    297.4,
+    464.1
+   ],
+   "w": 1051,
+   "h": 1263,
+   "dpi": 300,
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.812
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 8,
+   "file": "tab_S1.png",
+   "caption": "Table S1. FEM model equations",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.3,
+    529.3,
+    364.1
+   ],
+   "w": 1932,
+   "h": 1242,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.938
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 9,
+   "file": "tab_S2.png",
+   "caption": "Table S2. FEM model parameters",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.3,
+    562.1,
+    409.9
+   ],
+   "w": 2069,
+   "h": 1433,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 10,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Literature review of thick NMC electrodes",
+   "rotated_deg": 0,
+   "bbox": [
+    26.9,
+    66.3,
+    568.4,
+    765.2
+   ],
+   "w": 2257,
+   "h": 2913,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.94
+  },
+  {
+   "key": "tS3b",
+   "kind": "table",
+   "label": "S3 (계속)",
+   "page": 11,
+   "file": "tab_S3b.png",
+   "caption": "Table S3 (continued, SI p.11). Literature review of thick NMC electrodes",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    69.0,
+    566.0,
+    722.0
+   ],
+   "w": 2234,
+   "h": 2722,
+   "dpi": 300,
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "blank": 0.942,
+   "manual_crop": "2026-11-30 Claude 조수: 표 S3 가 p.11 로 이어짐 (추출기는 p.10 만) → 이어지는 쪽 표 영역"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "4d332887-107._Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "a338cf24-107._Sup_Improved_rate_capability_for_dry_thick_electrodes_through_finite_elements_method_and_machine_learning_coupling.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 = 표 S3 이어지는 쪽 (SI p.11 · 추출기는 p.10 만) · 다시 자름 없음 · 캡션 정리 = 본문 그림 3 · 5 (캡션 뒤 본문 문단 섞여 900 자 자름 → 줄 폭으로 캡션 줄만) · 표 S2 · S3 (표 칸 글 섞임 → 표 제목만)"
+}
