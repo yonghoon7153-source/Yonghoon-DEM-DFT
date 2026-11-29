@@ -18536,6 +18536,19 @@
    "opened_in": "docs/reviews/dem_moose_agy37_cross_review_20261129.md",
    "title": "MOOSE 2×2 법선 평활 4 걸음 대조 — Codex 실무 report.md 가 inside_2:557 의 활성 면 교대만 적고, 후보 실행에서 lid_1:541 (무마찰 강체 윗판 · 공면 요소 569/0 ↔ 568/0 · 평균 법선력 차 0.0355 N/m) 도 반복 4–30 회 교대한다는 사실을 적지 않았다 · 수치 · 처분 · 결론 무영향 (리뷰 판정)",
    "note": "11-16 Q2 규칙 = 알려진 한계로 적고 계속 (HOLD 사유 아님) · 원문 = docs/reviews/agy_dem_moose_bulk37_evidence_20261129/reviews/MOOSE_EDGE_NORMAL_20261127/REVIEW.md §2 · §5 · 고칠 곳 = Codex 가지의 2×2 기록 (B 에 없음) — 다음 잔차 분해 · 보고에 함께 적는다"
+  },
+  {
+   "id": "SELF-202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "1저자 WSL 화면 (11-29 23:0x KST · 'fatal: destination path litdb-api already exists') + 우주 세션 회신 (같은 날 밤)",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "litdb OpenAI WSL 준비 블록 A 가 clone 실패 (이미 있는 ~/litdb-api = 우주 세션 작업 트리) 뒤에도 멈추지 않아 그 폴더에서 git sparse-checkout set · inbox 복사 · .venv 생성/재초기화를 했다 — 23:04 우주 OpenAI 묶음 한 편이 .claude 파일을 못 찾아 보내기 전에 멈춤 (청구 0) · 같은 때 우주 그림 도구가 sparse 상태에서 _sources.json 색인을 줄여 씀 (우주 쪽이 되돌림)",
+   "note": "복구 = 1저자가 23:1x 에 sparse-checkout disable (부분 clone 아님 확인 뒤 · 파일 29,095 복원) · 남은 흔적 (extensions.worktreeConfig · config.worktree · info/sparse-checkout · .venv · inbox PDF 둘) 처리 = 우주 쪽 · 1저자 · 고침 (절차) = WSL 블록은 bash heredoc 첫 줄 set -euo pipefail · 전용 폴더 W 가 없을 때만 clone · clone 뒤 rev-parse --show-toplevel = W 확인 뒤 cd · 다른 세션 폴더로 cd · 읽기 · sparse 설정 금지 · OpenAI 실행 · runs 도 전용 폴더 (~/litdb-dem-api · ~/litdb_dem_api_runs) · 그 뒤 OpenAI 실행은 이 세션 (Network secret) 으로 옮겨 WSL 블록이 필요 없어짐",
+   "evidence_tests": [
+    "docs/session_20260923_progress.md 11-29 밤 ~ 11-30 새벽 줄 — 1저자 화면: A2 (bash -e heredoc · 새 폴더 ~/litdb-dem-api) 정상 · B1/B2 N-95 rc 0 · 우주 쪽 회신 '원격 우주 가지 b65a8cd6a 그대로 · 올라간 것 없음'"
+   ]
   }
  ]
 }
