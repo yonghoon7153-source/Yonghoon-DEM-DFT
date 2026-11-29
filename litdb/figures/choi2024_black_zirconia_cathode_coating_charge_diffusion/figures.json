@@ -1,0 +1,306 @@
+{
+ "slug": "choi2024_black_zirconia_cathode_coating_charge_diffusion",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+  "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) Schematic illustrations of the mechanochemical shearing coating process and functional eﬀects of surface modiﬁcation. SEM images of (b) NMC, (c) NMC@white ZrO2, and (d) NMC@black ZrO2−x. EDS mapping images of (e) NMC@white ZrO2 and (f) NMC@black ZrO2−x. XPS spectra for Zr 3d of (g) NMC@white ZrO2 and (h) NMC@black ZrO2−x. (i) Line spectrum of NMC@black ZrO2−x.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    441.6,
+    298.0,
+    666.8
+   ],
+   "w": 1090,
+   "h": 939,
+   "dpi": 300,
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.487
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Charge–discharge proﬁle and cycling behavior of NMC, NMC@white ZrO2, and NMC@black ZrO2−x tested at cutoﬀvoltages of (a and b) 4.3 V and (c and d) 4.5 V at a rate of 0.1C (1C = 250 mA h g−1). (e) Rate capabilities of NMC, NMC@white ZrO2, and NMC@black ZrO2−x tested at a rate of 1C at a cutoﬀvoltage of 4.5 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    44.6,
+    558.8,
+    283.3
+   ],
+   "w": 1091,
+   "h": 996,
+   "dpi": 300,
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.842
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 dQ/dV vs. voltage curves of (a) NMC, (b) NMC@white ZrO2, and (c) NMC@black ZrO2−x during the initial 50 cycles. (d) GITT curves during the discharge process and corresponding (e) IR-drop and (f) overpotential values. (g) Schematics of the Li migration path in white ZrO2 and oxygen-defected black ZrO2−x. The first, saddle, and final points in the Li path are denoted by 1, 2, and 3, respectively. (h) Energy profiles of Li migration in white ZrO2 and black ZrO2−x, following the pathway shown in (g).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    422.0,
+    298.0,
+    647.5
+   ],
+   "w": 1090,
+   "h": 940,
+   "dpi": 300,
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.754,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 그림 3 (p.5 왼쪽 단 · 캡션 아래) 을 못 잡았다 → 손으로 잘랐다"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Ex situ XRD results of the pristine electrode and the electrode after 20 cycles of (a) NMC, (b) NMC@white ZrO2, and (c) NMC@black ZrO2−x. Morphological and structural diﬀerences between pristine and black ZrO2−x coated NMC particles. NMC (d, e, h and i) and NMC@black ZrO2−x (f, g, j and k). Cross-sectional HR-TEM and SEM images before cycling (h and j) and after 20 cycles with FIB slicing, respectively (d–g, i, and k). The inset shows the FFT pattern of the Fm\u00013m rock-salt phase (A) degraded from the R\u00013m layered structure (B).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    478.3,
+    298.0,
+    636.9
+   ],
+   "w": 1090,
+   "h": 661,
+   "dpi": 300,
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.48
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Ex situ DEMS measurements of (a) O2 and (b) CO2 evolutions from NMC, NMC@white ZrO2, and NMC@black ZrO2−x after the ﬁrst charge. (c) OER activity of NMC, NMC@white ZrO2, and NMC@black ZrO2−x. Structure of simulated (d) white ZrO2 coated and (e) black ZrO2−x–LiNiO2 (104) and the partial density of states (pDOS) for lattice and interfacial oxygen atoms. Green, grey and red atoms represent Li, Ni, and O, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    44.6,
+    558.8,
+    316.7
+   ],
+   "w": 1091,
+   "h": 1135,
+   "dpi": 300,
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.756
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. (a) ESR spectra of white ZrO2 and black ZrO2−x. (b) Tauc plots of white ZrO2 and black ZrO2−x and the band-gap energies.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.1,
+    64.9,
+    555.0,
+    267.6
+   ],
+   "w": 2113,
+   "h": 845,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.926
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. O 1s XPS spectra of (a) NMC, (b) NMC@White ZrO2, and (c) NMC@Black ZrO2−x.",
+   "rotated_deg": 0,
+   "bbox": [
+    55.6,
+    64.8,
+    548.5,
+    204.4
+   ],
+   "w": 2055,
+   "h": 582,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.843
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. (a, b) Pristine, (c, d) white ZrO2, and (e, f) black ZrO2−x coated Ni-rich NMC cathode particle. Cross-sectional SEM images (a, c, e) before cycling and (b, d, f) after 20 cycles with FIB slicing.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    530.8,
+    277.5
+   ],
+   "w": 1942,
+   "h": 887,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.14
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. (a, b) Pristine, (c, d) white ZrO2, and (e, f) black ZrO2−x coated Ni-rich NMC cathode particle. Cross-sectional HR-TEM images (a, c, e) before cycling and (b, d, f) after 20 cycles with FIB slicing.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    530.8,
+    371.8
+   ],
+   "w": 1942,
+   "h": 1280,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.128
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. Ex-situ DEMS measurements of (a) O2, (b) CO2, and (c) CO evolution from NMC, NMC@white ZrO2, and NMC@black ZrO2−x after the first charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    528.2,
+    202.0
+   ],
+   "w": 1931,
+   "h": 572,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. (a) Structure of LiNiO2 (104) after simulation. (b) The partial Density of states (pDOS) of Lattice O coordinated by 3 Ni and 3 Li and Interface O coordinated by 3 Ni and 2 Li with 2 Ni and 3 Li in bulk LiNiO2 material.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    528.2,
+    286.5
+   ],
+   "w": 1931,
+   "h": 924,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.813
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. (a, b) Density of states (DOS) of Zr in coating material. (c, d) Coating interface between LNO and coating material. The blue, red, green, and grey atoms represent Zr, interface oxygen, Li, and Ni, respectively. (e) Bader net charge analysis of interface oxygen and Zr in the coating material for quantitative analysis after coating.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    502.0,
+    425.4
+   ],
+   "w": 1822,
+   "h": 1503,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table. S1. Rietveld refiment result of NMC, NMC@White ZrO2, and NMC@Black ZrO2−x after 20 cycles with charging until 4.5V.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    66.1,
+    529.5,
+    460.7
+   ],
+   "w": 1933,
+   "h": 1645,
+   "dpi": 300,
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "blank": 0.919,
+   "auto_fallback": "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f3",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 5,
+     "text": "Fig. 3 dQ/dV vs. voltage curves of (a) NMC, (b) NMC@white ZrO2, and (c) NMC@black ZrO2−x d"
+    }
+   ],
+   "refs": [
+    "p5",
+    "p6"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "68116c66-129._A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "f41ce5ec-129._Sup_A_black_zirconia_cathode_coating_layer_enabling_facile_charge_diffusion_and_surface_lattice_stabilization_for_lithium-ion_batteries.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 = 그림 3 (p.5 왼쪽 단 · 추출기가 못 잡음) · 캡션 정리 = SI 그림 S3 · S4 · S6 · S7 (두 줄 간격 SI 라 첫 줄만 잡힘 → 이어 붙임) · 그 밖 추출기 그대로"
+}
