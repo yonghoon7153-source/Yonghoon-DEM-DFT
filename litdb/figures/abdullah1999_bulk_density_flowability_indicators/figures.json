@@ -1,0 +1,488 @@
+{
+ "slug": "abdullah1999_bulk_density_flowability_indicators",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. The spherical shape of FCC particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.8,
+    39.7,
+    293.0,
+    203.1
+   ],
+   "w": 1047,
+   "h": 682,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.122
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. The angular shape of FRF particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.3,
+    540.2,
+    553.3,
+    702.7
+   ],
+   "w": 1022,
+   "h": 678,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.102
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. The Hosokawa Powder Tester for measuring the aerated and tapped bulk densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    112.1,
+    436.4,
+    487.1,
+    702.5
+   ],
+   "w": 1564,
+   "h": 1109,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Copley Tap Density Volumeter.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.3,
+    39.7,
+    283.3,
+    556.8
+   ],
+   "w": 968,
+   "h": 2155,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Aerated density vs. mean particle size.",
+   "rotated_deg": 0,
+   "bbox": [
+    145.4,
+    39.7,
+    453.4,
+    220.1
+   ],
+   "w": 1285,
+   "h": 752,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.961
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Tapped density vs. mean particle size.",
+   "rotated_deg": 0,
+   "bbox": [
+    144.4,
+    521.0,
+    453.4,
+    702.6
+   ],
+   "w": 1289,
+   "h": 758,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.961,
+   "recrop": "2026-11-30 Claude 조수: 위쪽에 본문 단 글 (5.2 절) 섞임 → 그림 영역만"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Hausner ration vs. Sauter diameter using tapped density measured after 180 taps.",
+   "rotated_deg": 0,
+   "bbox": [
+    144.9,
+    39.7,
+    453.9,
+    225.0
+   ],
+   "w": 1289,
+   "h": 773,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Tapped density vs. number of taps—Method 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.4,
+    520.1,
+    455.4,
+    702.4
+   ],
+   "w": 1301,
+   "h": 761,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Hausner ratio vs. Sauter diameter using tapped density measured after 180 and 1150 taps for 70, 80 and 90% FRF 40.",
+   "rotated_deg": 0,
+   "bbox": [
+    91.6,
+    39.7,
+    506.2,
+    223.0
+   ],
+   "w": 1729,
+   "h": 765,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.951
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 8,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Tapped densities for 70% FRF 40/30% FRF 5 obtained by three different methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.8,
+    521.1,
+    455.9,
+    702.4
+   ],
+   "w": 1726,
+   "h": 756,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Tapped densities for 80% FRF 40/20% FRF 5 obtained by three different methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    142.4,
+    39.7,
+    455.4,
+    217.1
+   ],
+   "w": 1305,
+   "h": 740,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 9,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. Tapped densities for 90% FRF 40/0% FRF 5 obtained by three different methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    141.4,
+    519.1,
+    457.5,
+    702.5
+   ],
+   "w": 1318,
+   "h": 765,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 11,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. Voidage of aerated and tapped FRF mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    142.9,
+    39.7,
+    454.9,
+    218.1
+   ],
+   "w": 1301,
+   "h": 744,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.964
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 11,
+   "file": "fig_14.png",
+   "caption": "Fig. 14. Voidage of aerated and tapped FCC mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    145.4,
+    521.9,
+    452.4,
+    702.3
+   ],
+   "w": 1281,
+   "h": 753,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.962
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 12,
+   "file": "fig_15.png",
+   "caption": "Fig. 15. Density vs. percentage of FRF 40 in mixture.",
+   "rotated_deg": 0,
+   "bbox": [
+    148.4,
+    39.7,
+    449.4,
+    215.1
+   ],
+   "w": 1255,
+   "h": 732,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.957
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 12,
+   "file": "fig_16.png",
+   "caption": "Fig. 16. Density vs. percentage of fines FCC in mixture.",
+   "rotated_deg": 0,
+   "bbox": [
+    145.4,
+    505.0,
+    453.4,
+    702.4
+   ],
+   "w": 1285,
+   "h": 823,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.958,
+   "recrop": "2026-11-30 Claude 조수: 위쪽에 본문 단 글 (5.7 절) 섞임 → 그림 영역만"
+  },
+  {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 13,
+   "file": "fig_17.png",
+   "caption": "Fig. 17. The packing density variation with composition for a bimodal mixture. The maximum density for a homogeneous mixture f* occurs at a composition X*. Two-dimensional structures are shown for five possible compositions (after German [25]).",
+   "rotated_deg": 0,
+   "bbox": [
+    41.8,
+    490.2,
+    293.0,
+    672.6
+   ],
+   "w": 1047,
+   "h": 761,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.891
+  },
+  {
+   "key": "f18",
+   "kind": "figure",
+   "label": "18",
+   "page": 13,
+   "file": "fig_18.png",
+   "caption": "Fig. 18. The porosity vs. composition for bimodal mixtures of varying particles size ratios, assuming an inherent fractional packing density of 0.5 (after Furnas [22]).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.8,
+    39.8,
+    556.0,
+    180.3
+   ],
+   "w": 1047,
+   "h": 587,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1. Fines and coarse components of FCC powders",
+   "rotated_deg": 0,
+   "bbox": [
+    308.8,
+    42.7,
+    530.9,
+    183.4
+   ],
+   "w": 927,
+   "h": 588,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.923,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째로 자름 (표 3–5 는 같은 쪽 중복) → 표 제목 + 표 (작은 글자 줄 · 선) 영역"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 4,
+   "file": "tab_2.png",
+   "caption": "Table 2. FRF 40 and FRF 5 Powders",
+   "rotated_deg": 0,
+   "bbox": [
+    45.8,
+    42.7,
+    260.5,
+    213.3
+   ],
+   "w": 896,
+   "h": 712,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.924,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째로 자름 (표 3–5 는 같은 쪽 중복) → 표 제목 + 표 (작은 글자 줄 · 선) 영역"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 10,
+   "file": "tab_3.png",
+   "caption": "Table 3. Bulk densities measured by three different methods after 180 taps",
+   "rotated_deg": 0,
+   "bbox": [
+    45.8,
+    42.7,
+    271.1,
+    214.3
+   ],
+   "w": 940,
+   "h": 716,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.924,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째로 자름 (표 3–5 는 같은 쪽 중복) → 표 제목 + 표 (작은 글자 줄 · 선) 영역"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 10,
+   "file": "tab_4.png",
+   "caption": "Table 4. Composition of 2% FRF 40 and 98% FRF 5 mixture after tapping",
+   "rotated_deg": 0,
+   "bbox": [
+    308.8,
+    42.9,
+    534.6,
+    114.8
+   ],
+   "w": 942,
+   "h": 301,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.904,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째로 자름 (표 3–5 는 같은 쪽 중복) → 표 제목 + 표 (작은 글자 줄 · 선) 영역"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 10,
+   "file": "tab_5.png",
+   "caption": "Table 5. Composition of 20% FRF 40 and 80% FRF 5 mixture after tapping",
+   "rotated_deg": 0,
+   "bbox": [
+    308.8,
+    635.3,
+    534.9,
+    707.3
+   ],
+   "w": 943,
+   "h": 301,
+   "dpi": 300,
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "blank": 0.899,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째로 자름 (표 3–5 는 같은 쪽 중복) → 표 제목 + 표 (작은 글자 줄 · 선) 영역"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6352dfa6-116._The_use_of_bulk_density_measurements_as_flowability_indicators.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 다시 자름 (recrop) = 표 1–5 (쪽 통째 · 표 3–5 같은 쪽 중복 → 표 제목 + 표 영역) · 그림 6 · 16 (위쪽 본문 단 글 섞임 → 그림 영역만) · 손 크롭 없음 · 캡션 정리 = 그림 1 (본문 섞임) · 그림 10 (추출기가 본문 'Figs. 10–12 show …' 를 캡션으로 잡음 → 실제 캡션) · 그림 10–12 (기호 글꼴 '/' 가 글자 층에서 'r' → '/' · 그림 12 '40/0%' 는 인쇄 그대로) · 그림 17 · 18 (괄호 · 각괄호 글꼴 'Ž w x' 깨짐 → 쪽 그림을 눈으로 읽어 적음)"
+}
