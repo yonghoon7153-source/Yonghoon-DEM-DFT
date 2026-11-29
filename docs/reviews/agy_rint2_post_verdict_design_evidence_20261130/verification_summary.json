@@ -1,0 +1,389 @@
+{
+  "review_id": "RINT2-PV3-1129",
+  "q1_s0_and_porosity": {
+    "dbe_sdcp_cells_off": 388910,
+    "dbe_sdcp_cover_off": {
+      "counts": {
+        "0": 71722,
+        "1": 22718,
+        "3": 29212,
+        "6": 265258
+      },
+      "sum": 388910,
+      "sum_matches_sdcp_cells": true,
+      "pct_of_sdcp": {
+        "0": 18.4418,
+        "1": 5.8415,
+        "3": 7.5112,
+        "6": 68.2055
+      },
+      "se_plus_void_cells": 336980,
+      "se_plus_void_pct": 86.6473,
+      "vgcf_share_of_nosdcp_vgcf_pct": 1.2752,
+      "se_share_of_nosdcp_se_pct": 1.2257
+    },
+    "dbe_sdcp_stretch_off": {
+      "n_runs": 15522,
+      "cells_total": 30463,
+      "fibres_affected": 9493,
+      "n_vgcf_fibres": 48055,
+      "fibres_affected_pct": 19.7544,
+      "axial_3_5_faces": 29946
+    },
+    "dbe_sdcp_via_off": {
+      "n_bridging": 5050,
+      "n_fid_pairs": 25847
+    },
+    "junction_census": {
+      "dbe_unrealized": {
+        "covered_SDCP": 2137
+      },
+      "dbe_port_relation": {
+        "same_cell": 31864,
+        "face": 42454,
+        "edge": 29978,
+        "corner": 6925,
+        "apart": 4217
+      },
+      "sbe_port_relation": {
+        "same_cell": 32250,
+        "face": 43372,
+        "edge": 30592,
+        "corner": 7056,
+        "apart": 4313
+      }
+    },
+    "crossing_cells_off_sid3": {
+      "sbe": {
+        "ge2": 91279,
+        "ge3": 2564
+      },
+      "dbe": {
+        "ge2": 90030,
+        "ge3": 2520
+      }
+    },
+    "ionic_face_alpha": {
+      "sbe_by_class": {
+        "SE|SE": {
+          "n_alpha_lt1": 1903165,
+          "n_alpha0": 152876,
+          "blocked_area_um2": 19657.141523358554
+        }
+      },
+      "dbe_by_class": {
+        "SDCP|SE": {
+          "n_alpha_lt1": 14292,
+          "n_alpha0": 1112,
+          "blocked_area_um2": 145.7325000000006
+        },
+        "SE|SE": {
+          "n_alpha_lt1": 923565,
+          "n_alpha0": 72544,
+          "blocked_area_um2": 9489.630585937064
+        }
+      },
+      "sbe_capsule_vol_ratio": 0.643311,
+      "dbe_capsule_vol_ratio": 0.63272,
+      "sbe_off_grid_ptfe_point_cells": {
+        "0": 35175,
+        "1": 7373,
+        "3": 17089,
+        "6": 155779
+      },
+      "dbe_off_grid_ptfe_point_cells": {
+        "0": 17068,
+        "1": 3709,
+        "3": 8433,
+        "5": 1441,
+        "6": 75527
+      }
+    },
+    "sbe_off_minus_dbe_off_nosdcp": {
+      "0": 1473,
+      "1": -165,
+      "3": -32,
+      "6": -1276
+    },
+    "porosity_denominator_audit": {
+      "um_box_um": 54.3478,
+      "thickness_um": 72.534,
+      "box_hi_xy_um": [
+        49.999976,
+        49.999976
+      ],
+      "V_wrong_um_box_sq_x_thick_um3": 214242.47,
+      "V_true_50x50xthick_um3": 181335.0,
+      "ratio_V_wrong_over_V_true": 1.181473,
+      "obs_arm2_minus_dbe_pp": 1.231,
+      "obs_sbe_minus_dbe_pp": 0.492,
+      "wrong_denom": {
+        "sdcp_pct": 1.0192,
+        "arm2_vgcf_delta_pct": 0.0211,
+        "arm2_minus_dbe_pred_pp": 1.0403,
+        "arm2_minus_dbe_residual_pp": 0.1907,
+        "sbe_minus_dbe_pred_pp": 0.4169,
+        "sbe_minus_dbe_residual_pp": 0.0751
+      },
+      "true_denom_50x50x72p534": {
+        "sdcp_pct": 1.2041,
+        "arm2_vgcf_delta_pct": 0.0249,
+        "arm2_minus_dbe_pred_pp": 1.2291,
+        "arm2_minus_dbe_residual_pp": 0.0019,
+        "sbe_minus_dbe_pred_pp": 0.4926,
+        "sbe_minus_dbe_residual_pp": -0.0006
+      }
+    }
+  },
+  "q2_q3_code_contracts": {
+    "cjunc_return_field_refusal": [
+      [
+        2334,
+        "if return_field:"
+      ]
+    ],
+    "cjunc_return_field_msg": "raise ValueError('cjunc v0 = σ_e 전용 — 장 · je · 분담 · Joule 진단은 원장을 읽기 전이라 거부 (return_field · 설계 §3-3 · §7 LEAN 4)')",
+    "step3_p_cond_eq_phi": [
+      [
+        2465,
+        "P = np.zeros(sid.shape, np.float64); P[cond] = phi"
+      ]
+    ],
+    "step3_out_cjunc_export": [
+      "out['_cjunc'] = {'kind': 'cjunc_edges', 'version': _cjm.CJUNC_MODEL_VERSION, 'phi_dof': phi, 'sys': _cjs.sys,",
+      "'junction_inst': _cjs.junction_edge_inst, 'junction_sub': getattr(_cjs, 'junction_edge_sub', None),",
+      "'junction_current_code': _cjr['junction_current_code'], 'fp_sid': _grid_fp(sid)}",
+      "if _cjp.get('sv_counterfactual') is not None:      # ★ 10-21 (Codex RCA-06 · Q4 (가)) — 선택 노브: SV 다리 끊은 판의 단자 G 비 (진단)"
+    ],
+    "cjunc_sys_keys_line": [
+      "shape=(n_kept, n_kept)).tocsr()",
+      "st['sys'] = {'u': u, 'v': v, 'G': G, 'CAT': CAT, 'SA': SA, 'SB': SB, 'IA': IA, 'IB': IB, 'Ab': Abn, 'gb': gbn,",
+      "'At': Atn, 'gt': gtn, 'n': n_kept}",
+      "return {'L': L, 'b': b, 'Ab': Abn, 'gb': gbn, 'At': Atn, 'gt': gtn, 'cb': cbn, 'ct': ctn, 'n_dof': n_kept}, st"
+    ],
+    "step3_fa_refuse_calls": [
+      [
+        1935,
+        "def _fa_refuse(res, what):"
+      ],
+      [
+        2515,
+        "_fa_refuse(res, 'per_particle_current')                # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"
+      ],
+      [
+        2568,
+        "_fa_refuse(res, 'phase_current_share')                 # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"
+      ],
+      [
+        2973,
+        "_fa_refuse(res, 'joule_hotspot')                       # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"
+      ],
+      [
+        3050,
+        "_fa_refuse(res, 'field_point_cloud')                   # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"
+      ]
+    ],
+    "run_contract_lean_gate": [
+      "for _lab, _on in (('CJUNC=1', on), ('PTFE_STAMP=face_alpha', fa)):",
+      "if not _on:",
+      "continue",
+      "if str(lean) not in ('2', '3'):",
+      "_p('LEAN', f'{_lab} 인데 LEAN={lean} — v0 = LEAN 2 · 3 만 (원장을 안 읽는 솔브 · 진단 · 필드 · 설계 §7 LEAN 표)')",
+      "if str(fibre_stamp) != 'segment':"
+    ],
+    "ptfe_face_alpha_field_gate": [
+      "for k in ('thermal', 'pore', 'collector'):",
+      "if plan.get(k) is not False:",
+      "return f'v0| component_plan.{k} = {plan.get(k)!r} — v0 = LEAN 2 · 3 만 (α 를 안 읽는 솔브 · 진단)'",
+      "if man.get('field_requested') is not False:",
+      "return 'v0| 필드 요청 (LEAN 4) — v0 거부 (|J| 점군이 α 를 원장에서 안 읽는다)'",
+      "if man.get('periodic_xy') is not False:"
+    ],
+    "payload_cjunc_return_field_false": [
+      "#  ★ 10-26 B″ (1저자 Q1 (가)) — 주 솔브 인자를 한 번 만든다 (조립만 런이 **같은 인자**로 조립한다 · 사본 없음 · 끈 경로 = 옛 호출과 같은 값)",
+      "_kw3 = dict(return_field=(_cj_prep is None), z_top_um=_zt3, z_bot_um=_zb3, periodic_xy=a.periodic,",
+      "rint=a._rint_e, pid=(pid3 if (a._rint_e or _fa_e is not None) else None),",
+      "**({'face_alpha': _fa_e} if _fa_e is not None else {}),",
+      "**({'cjunc': _cj_prep['plan']} if _cj_prep is not None else {}))   # ① · ② S1 · ② B6 (기본 None)"
+    ],
+    "middle_arm_check_mono_args": [
+      "common(sub.add_parser('run', help='칸 하나 실행 (사슬 Runner · 매니페스트)'), True)",
+      "cm = sub.add_parser('check-mono', help='arm 1 ≤ DBE (두 런 증서 띠) 팔마다 PASS · MONO_UNDETERMINED · MONO_VIOLATION · MISSING')",
+      "cm.add_argument('--dbe', required=True, help='봉인 R 단위 시도 폴더 (unit_summary.json · <법칙>_c0_R_j0)')",
+      "cm.add_argument('--arm1', required=True, help='arm 1 run 의 --out 폴더 (middle_arm_manifest.json)')",
+      "cm.add_argument('--record', required=True, help='칸 기록 JSON (새 파일 · 리포 밖 — 팔마다 판정 · 결손 사유 · 두 띠 (값) · 화면에는 판정만)')",
+      "return ap"
+    ],
+    "middle_arm_sv_cf_off": [
+      "ARM_OVERRIDE = {1: {'SIGMA_SDCP_OVERRIDE': '0'}, 2: {}}",
+      "#: 등록 §2 — 봉인 R 단위 env 와 달라도 되는 칸 (① = σ_SDCP · ② = 킷 이름) · 그 밖 칸이 다르면 거부",
+      "ARM_DIFF_KEYS = {1: ('SIGMA_SDCP_OVERRIDE',), 2: ('KITS',)}",
+      "#: SV 반사실 (CJUNC_SV_CF) 을 끄는 팔 — 1저자 11-24 *\"권고대로\"* (등록 개정 1 §8): ② 는 SDCP 가 없어 끊을 다리가 0 개 (반사실 = 주 그래프 ·",
+      "#:   같은 풀이 한 번 더 · R 은 SDCP 없는 침대에서 돌린 적 없음) · 주 σ 무관 · ① 은 봉인 R 단위 요청 그대로.",
+      "ARM_SV_CF_OFF = (2,)"
+    ],
+    "dof_counterexample": {
+      "case1_crossing_no_floating": {
+        "cond_cells_lin": [
+          0,
+          1,
+          2
+        ],
+        "n_cond_cells": 3,
+        "extra_membership_dofs": [
+          {
+            "dof": 3,
+            "cell_lin": 1,
+            "fibre": "B"
+          }
+        ],
+        "n_kept_dofs": 4,
+        "P_cond_eq_phi_fails_with_shape_mismatch": true
+      },
+      "case2_crossing_plus_1_floating": {
+        "cond_cells_lin": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_cond_cells": 4,
+        "extra_membership_dofs": [
+          {
+            "dof": 4,
+            "cell_lin": 1,
+            "fibre": "B"
+          }
+        ],
+        "pruned_floating_dofs": [
+          3
+        ],
+        "kept_dof_to_cell_lin": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "n_kept_dofs": 4,
+        "len_matches_cond_sum_accidentally": true,
+        "naive_cond_c_order_maps_dof3_to_cell": 3,
+        "true_cell_of_dof3": 1,
+        "silent_spatial_corruption": true
+      }
+    }
+  },
+  "q6_anchor": {
+    "sigma_eis_S_cm": 0.000137,
+    "f_SBE_old": 0.18395,
+    "sigma_0_eff_old_exact_S_cm": 0.000744768,
+    "sigma_0_eff_old_3sig_S_cm": 0.000745,
+    "scale_k_old": 0.248256,
+    "sigma_sdcp_ion_old_exact_S_cm": 0.000248256,
+    "sigma_sdcp_ion_old_3sig_S_cm": 0.000248,
+    "option_b_drift_formula": "sigma_SBE_option_b = 0.137 * (f_SBE_new / 0.18395) mS/cm"
+  },
+  "q9a_monotonicity_and_residual_band": {
+    "rayleigh_monotonicity_exact": {
+      "I_bot_I0_exact": "1/3",
+      "I_bot_I2_exact": "2/3",
+      "I_bot_I0_float": 0.3333333333333333,
+      "I_bot_I2_float": 0.6666666666666666,
+      "monotone_I2_ge_I0": true,
+      "I_top_matches_I_bot": true
+    },
+    "naive_residual_band_counterexample": {
+      "G_plate": 1000000,
+      "G_neck": 1,
+      "phi_exact": [
+        "1000001/1000002",
+        "1/1000002"
+      ],
+      "I_exact": 0.999998000004,
+      "perturbation_eps": 5e-07,
+      "rel_residual_l2": 5.0000050000025e-07,
+      "I_bot_approx": 1.499998000004,
+      "I_top_approx": 0.999998000004,
+      "rel_err_I_bot": 0.500001,
+      "amplification_err_over_resid": 1000000.9999985001,
+      "plate_imbalance": 0.40000063999974395
+    }
+  },
+  "q9b_z_plane_conservation": {
+    "part_a_nonplanar_plate_contacts": {
+      "I_bot": "7/12",
+      "I_top": "7/12",
+      "energy_identity_exact": true,
+      "planes": {
+        "z=0.5": {
+          "I_face_only": "1/4",
+          "I_all_edges": "1/4",
+          "I_all_edges_eq_I_bot": false,
+          "I_face_only_eq_I_bot": false,
+          "I_generalized_kirchhoff": "7/12",
+          "I_generalized_eq_I_bot": true
+        },
+        "z=1.5": {
+          "I_face_only": "7/12",
+          "I_all_edges": "7/12",
+          "I_all_edges_eq_I_bot": true,
+          "I_face_only_eq_I_bot": true,
+          "I_generalized_kirchhoff": "7/12",
+          "I_generalized_eq_I_bot": true
+        },
+        "z=2.5": {
+          "I_face_only": "7/12",
+          "I_all_edges": "7/12",
+          "I_all_edges_eq_I_bot": true,
+          "I_face_only_eq_I_bot": true,
+          "I_generalized_kirchhoff": "7/12",
+          "I_generalized_eq_I_bot": true
+        }
+      }
+    },
+    "part_b_with_2layer_jumping_vv_junction": {
+      "I_bot": "68/105",
+      "I_top": "68/105",
+      "energy_identity_exact": true,
+      "planes": {
+        "z=0.5": {
+          "I_face_only": "8/35",
+          "I_all_edges": "2/5",
+          "I_all_edges_eq_I_bot": false,
+          "I_face_only_eq_I_bot": false,
+          "I_generalized_kirchhoff": "68/105",
+          "I_generalized_eq_I_bot": true
+        },
+        "z=1.5": {
+          "I_face_only": "10/21",
+          "I_all_edges": "68/105",
+          "I_all_edges_eq_I_bot": true,
+          "I_face_only_eq_I_bot": false,
+          "I_generalized_kirchhoff": "68/105",
+          "I_generalized_eq_I_bot": true
+        },
+        "z=2.5": {
+          "I_face_only": "68/105",
+          "I_all_edges": "68/105",
+          "I_all_edges_eq_I_bot": true,
+          "I_face_only_eq_I_bot": true,
+          "I_generalized_kirchhoff": "68/105",
+          "I_generalized_eq_I_bot": true
+        }
+      }
+    }
+  },
+  "q9c_common_p998": {
+    "N_cells_per_bed": 1000,
+    "bed_a_mean": 1.0,
+    "bed_b_mean": 1.0,
+    "bed_a_p99_8": 100.0,
+    "bed_b_p99_8": 1.5,
+    "common_ceiling_max_p99_8": 100.0,
+    "bed_b_linear_colorbar_range": [
+      0.005,
+      0.015
+    ],
+    "bed_b_linear_colorbar_span_pct": 1.0,
+    "bed_b_log10_colorbar_span_pct_over_0p1_to_ceiling": 15.904
+  }
+}

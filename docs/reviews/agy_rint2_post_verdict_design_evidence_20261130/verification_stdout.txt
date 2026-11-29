@@ -1,0 +1,26 @@
+=== RINT2-PV3-1129 INDEPENDENT VERIFICATION SUMMARY ===
+[Q1] DBE SDCP off cells = 388910 (cover sum match = True)
+     sdcp_cover pct = {'0': 18.4418, '1': 5.8415, '3': 7.5112, '6': 68.2055}
+     VGCF share of nosdcp = 1.2752%, SE share = 1.2257%
+     stretch = {'n_runs': 15522, 'cells_total': 30463, 'fibres_affected': 9493, 'n_vgcf_fibres': 48055, 'fibres_affected_pct': 19.7544, 'axial_3_5_faces': 29946}
+     via = {'n_bridging': 5050, 'n_fid_pairs': 25847}
+     crossing_cells off_sid3: SBE={'ge2': 91279, 'ge3': 2564}, DBE={'ge2': 90030, 'ge3': 2520}
+[P1-03] Porosity denominator audit:
+     Wrong denom (um_box^2*thick = 214242.47 um3): {'sdcp_pct': 1.0192, 'arm2_vgcf_delta_pct': 0.0211, 'arm2_minus_dbe_pred_pp': 1.0403, 'arm2_minus_dbe_residual_pp': 0.1907, 'sbe_minus_dbe_pred_pp': 0.4169, 'sbe_minus_dbe_residual_pp': 0.0751}
+     True  denom (50^2*thick     = 181335.0 um3): {'sdcp_pct': 1.2041, 'arm2_vgcf_delta_pct': 0.0249, 'arm2_minus_dbe_pred_pp': 1.2291, 'arm2_minus_dbe_residual_pp': 0.0019, 'sbe_minus_dbe_pred_pp': 0.4926, 'sbe_minus_dbe_residual_pp': -0.0006}
+[P1-01] cjunc return_field refusal: [(2334, 'if return_field:')] -> raise ValueError('cjunc v0 = σ_e 전용 — 장 · je · 분담 · Joule 진단은 원장을 읽기 전이라 거부 (return_field · 설계 §3-3 · §7 LEAN 4)')
+     step3 P[cond]=phi: [(2465, 'P = np.zeros(sid.shape, np.float64); P[cond] = phi')]
+     _fa_refuse calls: [(1935, 'def _fa_refuse(res, what):'), (2515, "_fa_refuse(res, 'per_particle_current')                # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"), (2568, "_fa_refuse(res, 'phase_current_share')                 # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"), (2973, "_fa_refuse(res, 'joule_hotspot')                       # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)"), (3050, "_fa_refuse(res, 'field_point_cloud')                   # ② S1 v0 — face_alpha 해 거부 (E2 · 끈 해 = 비트 같음)")]
+     DOF counterexample case1 mismatch=True, case2 silent_corruption=True
+[Q9a/P2-01] Rayleigh exact: I0=1/3 <= I2=2/3 (True)
+     Naive residual band trap: rel_resid=5.000e-07, rel_err_I_bot=0.5000 (amplification=1000001.0x)
+[Q9b/P1-02] Non-planar plate contact (Part A): I_bot=7/12
+     z=0.5: I_all=1/4 (==I_bot? False), I_gen=7/12 (==I_bot? True)
+     z=1.5: I_all=7/12 (==I_bot? True), I_gen=7/12 (==I_bot? True)
+     z=2.5: I_all=7/12 (==I_bot? True), I_gen=7/12 (==I_bot? True)
+     With 2-layer-jumping vv_junction (Part B): I_bot=68/105
+     z=0.5: I_face_only=8/35 (==I_bot? False), I_all=2/5 (==I_bot? False), I_gen=68/105 (==I_bot? True)
+     z=1.5: I_face_only=10/21 (==I_bot? False), I_all=68/105 (==I_bot? True), I_gen=68/105 (==I_bot? True)
+     z=2.5: I_face_only=68/105 (==I_bot? True), I_all=68/105 (==I_bot? True), I_gen=68/105 (==I_bot? True)
+[Q9c/P2-03] Common p99.8 ceiling=100.0: Bed B linear span=1.0% vs log10 span=15.904%
+WROTE: verification_summary.json
