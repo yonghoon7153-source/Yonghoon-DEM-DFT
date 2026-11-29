@@ -755,12 +755,12 @@
    "key": "dalton2021_iss_liion",
    "kind": "paper",
    "source": "archive",
-   "title": "Dalton 2021 (IEEE) — ISS Li-ion 배터리",
-   "title_known": false,
-   "venue": "IEEE (2021)",
+   "title": "International Space Station Lithium-Ion Battery Safety Considerations",
+   "title_known": true,
+   "venue": "IEEE Huntsville Power and Energy Society 발표 (2021-02 · NASA Glenn)",
    "doi": null,
    "url": null,
-   "slug": null,
+   "slug": "dalton2021_iss_liion",
    "files": [
     "dalton_2021_ieee_iss_liion.pdf"
    ],
@@ -773,7 +773,17 @@
     "V03"
    ],
    "why": "ISS Li-ion 배터리 설계 · 운용 실적 — 제목은 digest 에서 확인",
-   "our_check": {}
+   "our_check": {
+    "V03": {
+     "verdict": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/dalton2021_iss_liion.md § 우주 임무 관점 (e)",
+     "basis": "30 × 134 Ah 직렬 (p.2 · p.11 · p.20 · Fig. 2 · Fig. 20 · '30S1P' 표기 자체는 없음) · LCO/Gr (p.9 · Fig. 9) · ORU 최대 ~430 lb (p.5 · p.6) · 비작동 −40 ~ +60 °C (p.5 · 발사 → 활성화) · 60,000 사이클은 p.5 '10 년 / 60,000 사이클 목표' 로 텍스트에 있음 (등록부의 '텍스트 미검출' 은 이 덱에서 틀림)",
+     "caveat": "~77 Wh/kg 은 원문에 없음 (15 kWh ÷ 195 kg = 76.9 재현 · 최대 질량 기준이라 하한) · 2-고장 허용은 과충전 · 과방전 · 과열 제어이고 셀 내부 단락은 원문이 '2-FT 불가 → DFMR' (p.15) · 무전파 증거는 시험 1 건 (살아 있는 셀 6 + 모의 24 · p.18) · +17 ~ +22 °C 는 x 축 없는 대표 그림 한 장의 판독 (figure-read ≈ 17.1–22.5 °C · 능동 열제어 아래 셀 온도 · p.13) · 60,000 은 목표이고 실적은 궤도 ≈16,000 (2019-10-09) · 지상 45,900 (다른 셀 모듈) / 46,200 (비행 로트 셀) · 등록부 쪽 표기 p.5 만으로는 부족 (p.2 · 9 · 10 · 12–15 · 18) · 'ETCS' 는 원문에 없음",
+     "dissent": "에이전트 이견 (배정은 안 바꿈): hyp 에 H6 (LIB 의 좁은 능동 열제어 = H6 비용 항 기준선) · H1 (LIB 도 비작동 −40 °C 요구) 추가 검토 · 시나리오 C (45 °F = 7.2 °C 에서 끔) 도 걸 만함"
+    }
+   },
+   "note": "제목 확정 2026-11-29 (PDF 1 쪽) — 기획 bib 은 'Dalton 2021 (IEEE) — ISS Li-ion 배터리' 로만 적었다. NTRS 20210010183 은 기획 bib 값 · PDF 에 없음 (온라인 대조 안 함)."
   },
   {
    "key": "hong2025_assb_extreme_cold",

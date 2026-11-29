@@ -34,7 +34,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - title slide; title/presenter/venue taken from PDF text (p.1)"
   },
   {
    "key": "F2",
@@ -61,7 +63,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - bullets + decorative ISS photo; values from text"
   },
   {
    "key": "F3",
@@ -88,7 +92,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - ISS photos with S4/S6 IEA labels; 4 IEA x 2 channels x 6 Ni-H2 = 48"
   },
   {
    "key": "F4",
@@ -115,7 +121,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - timeline bullets + uncaptioned EVA photo"
   },
   {
    "key": "F5",
@@ -142,7 +150,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - design drivers; 60,000-cycle target is in slide text; ORU/adapter plate/Ni-H2 drawing"
   },
   {
    "key": "F6",
@@ -169,7 +179,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - study flowchart 6 -> 4 -> 2 cell designs; Nov 2010 report arrow feeds the Sept 2010 NAR (date order odd)"
   },
   {
    "key": "F7",
@@ -196,7 +208,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read + 300 dpi zoom of both inset graphs - vendor names (GS Yuasa, Quallion) only in graph titles; figure-read peaks ~370 F (overcharge, ~8.2 h) and ~1,000 F (4.5 mOhm short, ~2e3 s)"
   },
   {
    "key": "F8",
@@ -223,7 +237,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - MMOD test photos; no numeric ballistic-limit result; photo timestamp 2012-11-06 on overcharge containment image"
   },
   {
    "key": "F9",
@@ -250,7 +266,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read + 400 dpi zoom of cell photo label - 'GS YUASA LSE134 3.7V-134Ah' (3.7 V appears only on the label)"
   },
   {
    "key": "F10",
@@ -277,7 +295,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - battery-level safety feature bullets over faded background"
   },
   {
    "key": "F11",
@@ -304,7 +324,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - ORU layout, 3 x 10-packs, 12 radiant barriers, ~1/~2/~3.5 inch spacings"
   },
   {
    "key": "F12",
@@ -331,7 +353,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read + 200 dpi zoom; gridline-calibrated pixel centres - red box 2.00-4.50 V x 0-189.9 F (matches text thresholds), blue Normal Ops box 3.00-4.21 V x 59-77 F"
   },
   {
    "key": "F13",
@@ -358,7 +382,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read + 220 dpi zooms; gridline-calibrated pixels - cell V plateau ~3.95, trough ~3.87-3.88, peak ~3.975 V; ORU current ~+14->+17 A (discharge) / ~-49->-40 A (charge); cell T envelope ~17.1-22.5 C; temperature panel has no x-axis labels"
   },
   {
    "key": "F14",
@@ -385,7 +411,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - bullet-only slide (logos only); text from PDF (PyMuPDF and pdftotext agree)"
   },
   {
    "key": "F15",
@@ -412,7 +440,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - bullet-only slide (logos only); text from PDF - internal short: 2-fault tolerance cannot be achieved -> DFMR"
   },
   {
    "key": "F16",
@@ -439,7 +469,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - bullet-only slide (logos only); text from PDF"
   },
   {
    "key": "F17",
@@ -466,7 +498,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - flight status bullets; photo caption 'HTV2 March 10, 2011' (archival, not the 2016 Li-ion delivery)"
   },
   {
    "key": "F18",
@@ -493,7 +527,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - ground test bullets; 45,900 cycles were on a 10s 51 Ah module (not the 134 Ah flight cell)"
   },
   {
    "key": "F19",
@@ -520,7 +556,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": false,
+   "viewed_how": "2026-11-29 litdb-curator: not viewed as image - section divider 'Backup' (PDF text only)"
   },
   {
    "key": "F20",
@@ -547,7 +585,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - Ni-H2 (76 cells in series, batteries A+B) vs Li-ion (30 cells in series + adapter plate + data cable) block diagram"
   },
   {
    "key": "F21",
@@ -574,7 +614,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - overcharge control ladder (Battery ORU / BCDU / PVCA); schematic, not to scale; Level 1/2 values not given"
   },
   {
    "key": "F22",
@@ -601,7 +643,9 @@
    "artifact_retained": true,
    "digest_included": true,
    "reviewed": false,
-   "slide": true
+   "slide": true,
+   "viewed": true,
+   "viewed_how": "2026-11-29 litdb-curator: Read (slide render) - overtemperature control ladder (deg F); JSC note thermal runaway ~290-300 F"
   }
  ]
 }

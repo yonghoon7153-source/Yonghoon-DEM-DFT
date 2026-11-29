@@ -254,7 +254,17 @@
    "url": "https://ntrs.nasa.gov/citations/20210010183",
    "supports": "30×134 Ah, 최대 ~430 lb, 발사~활성화 비작동 -40~+60°C 원문 직접 확인",
    "revision": "설계·비작동 온도는 VERIFIED 유지; +17~+22°C 및 60k 사이클은 NTRS 20190025416/20200000004 원문 확인 전 PARTIALLY VERIFIED 표기",
-   "ours": []
+   "ours": [
+    {
+     "key": "dalton2021_iss_liion",
+     "title": "International Space Station Lithium-Ion Battery Safety Considerations",
+     "verdict": "부분 지지",
+     "base": "부분 지지",
+     "date": "2026-11-29",
+     "where": "litdb/papers/dalton2021_iss_liion.md § 우주 임무 관점 (e)",
+     "caveat": "~77 Wh/kg 은 원문에 없음 (15 kWh ÷ 195 kg = 76.9 재현 · 최대 질량 기준이라 하한) · 2-고장 허용은 과충전 · 과방전 · 과열 제어이고 셀 내부 단락은 원문이 '2-FT 불가 → DFMR' (p.15) · 무전파 증거는 시험 1 건 (살아 있는 셀 6 + 모의 24 · p.18) · +17 ~ +22 °C 는 x 축 없는 대표 그림 한 장의 판독 (figure-read ≈ 17.1–22.5 °C · 능동 열제어 아래 셀 온도 · p.13) · 60,000 은 목표이고 실적은 궤도 ≈16,000 (2019-10-09) · 지상 45,900 (다른 셀 모듈) / 46,200 (비행 로트 셀) · 등록부 쪽 표기 p.5 만으로는 부족 (p.2 · 9 · 10 · 12–15 · 18) · 'ETCS' 는 원문에 없음"
+    }
+   ]
   },
   {
    "id": "V04",
@@ -1217,8 +1227,8 @@
    {
     "key": "dalton2021_iss_liion",
     "kind": "paper",
-    "title": "Dalton 2021 (IEEE) — ISS Li-ion 배터리",
-    "venue": "IEEE (2021)",
+    "title": "International Space Station Lithium-Ion Battery Safety Considerations",
+    "venue": "IEEE Huntsville Power and Energy Society 발표 (2021-02 · NASA Glenn)",
     "doi": null,
     "url": null,
     "topic": "space-heritage",
@@ -1230,8 +1240,10 @@
      "V03"
     ],
     "why": "ISS Li-ion 배터리 설계 · 운용 실적 — 제목은 digest 에서 확인",
-    "status": "archive",
-    "ours": {}
+    "status": "in",
+    "ours": {
+     "V03": "부분 지지"
+    }
    },
    {
     "key": "hong2025_assb_extreme_cold",
@@ -1397,10 +1409,10 @@
    }
   ],
   "counts": {
-   "in": 8,
+   "in": 9,
    "missing": 0,
    "feed": 12,
-   "archive": 12,
+   "archive": 11,
    "doc": 7
   },
   "topics": [
@@ -1464,7 +1476,7 @@
  "meta": {
   "generated": "2026-11-29",
   "tool": "tools/space/build_atlas.py",
-  "repo_head": "3f87cb527d2a",
+  "repo_head": "5585951d7e98",
   "pack": {
    "zip_sha256": "9ecd13d78e4202d0859cefc1acb384b1374b65009065f5c40019b8b26d3fcdf0",
    "n_files": 12,
@@ -1475,7 +1487,7 @@
    "hypotheses": 6,
    "claims": 30,
    "reading": 39,
-   "ours": 4,
+   "ours": 5,
    "compute_gates": 5,
    "decisions": 10
   }
