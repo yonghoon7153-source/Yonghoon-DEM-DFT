@@ -1,0 +1,313 @@
+{
+ "schema": "b2o3_bo_stage11b_framework_result/v1",
+ "record_kind": "result",
+ "date": "2026-11-29",
+ "track": "b2o3 UMA-MD (B₂O₃ 계산 쪽 · 사용자 1저자) — B·O 배치 카드 2 단계 (11b 골격 열적안정)",
+ "card": "db/properties/b2o3_bo_placement_estimand_2026_11_09.json — 개정_1_셀구축_v1_2026_11_09 (단계별_값.11b_골격_열적안정 · 봉인_문장_2단계_개정) · 카드는 수정하지 않는다",
+ "contract": "db/properties/b2o3_bo_placement_stage1_runlog_2026_11_09.json 11b_판독_계약_결과_전_2026_11_23 (첫 단위가 끝나기 전에 박음)",
+ "results_seen": true,
+ "도구": {
+  "census": "tools/ionic/framework_site_census.py sha256 90fa821cae4c89a9853c54b24f4b5c20fcfb9cb3e6877acb1827786ab8961c52 (= 계약 때 837cc6e8b 판 · 그 뒤 변경 0) · 문턱 카드 lpsocl_box331_closure_amendment_2026_09_11.json · 프레임 0.1 ps",
+  "집계": "framework_site_census.py --aggregate · group_n b2o3 P_center=8,S_free=6,Cl=16 · 대조 P_center=10,S_free=4,Cl=16 (계약값 · 빈도 표에만 쓰이고 판정 (사건 합) 에는 안 쓰인다)",
+  "β": "tools/ionic/msd_diffusive_check.py sha256 a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce · --framework --from_traj --framework_elems --window 2 50 --save_fs 100 (기록만 · Li 열 지움 · 로그는 회수 뒤)",
+  "판독_스크립트": "tools/doping/read_b2o3_11b.sh sha256 d063ae3dce46fcc68c69d63e99d7b1ee4aacd94545f529be9a7673ac5dc06d56 (gabia 2026-11-29 10:24:44–10:31:19 · census 32 rc 0)"
+ },
+ "런마다_사건 (census n_events · 모든 원소군 · B 묶음 포함)": {
+  "cfg0015_E-2254.436_O-bo4": {
+   "s1": {
+    "300": 0,
+    "600": 14,
+    "800": 3,
+    "1000": 7
+   },
+   "s2": {
+    "300": 0,
+    "600": 7,
+    "800": 6,
+    "1000": 46
+   }
+  },
+  "cfg0019_E-2254.209_O-bo4": {
+   "s1": {
+    "300": 0,
+    "600": 7,
+    "800": 9,
+    "1000": 13
+   },
+   "s2": {
+    "300": 0,
+    "600": 1,
+    "800": 9,
+    "1000": 39
+   }
+  },
+  "cfg0040_E-2252.241_O-bo4": {
+   "s1": {
+    "300": 0,
+    "600": 2,
+    "800": 16,
+    "1000": 13
+   },
+   "s2": {
+    "300": 0,
+    "600": 13,
+    "800": 8,
+    "1000": 20
+   }
+  },
+  "modelc_1x2x5_124": {
+   "s1": {
+    "300": 0,
+    "600": 0,
+    "800": 0,
+    "1000": 0
+   },
+   "s2": {
+    "300": 0,
+    "600": 0,
+    "800": 0,
+    "1000": 0
+   }
+  }
+ },
+ "배치마다_판정 (계약: 8 런 합 ≤ 2 단단 · ≥ 12 움직임 · 사이 회색 · 대조 > 2 면 비교 무효)": {
+  "cfg0015_E-2254.436_O-bo4": {
+   "8_런_합": 83,
+   "시드별": {
+    "s1": 24,
+    "s2": 59
+   },
+   "판정": "움직임"
+  },
+  "cfg0019_E-2254.209_O-bo4": {
+   "8_런_합": 78,
+   "시드별": {
+    "s1": 29,
+    "s2": 49
+   },
+   "판정": "움직임"
+  },
+  "cfg0040_E-2252.241_O-bo4": {
+   "8_런_합": 72,
+   "시드별": {
+    "s1": 31,
+    "s2": 41
+   },
+   "판정": "움직임"
+  },
+  "modelc_1x2x5_124": {
+   "8_런_합": 0,
+   "시드별": {
+    "s1": 0,
+    "s2": 0
+   },
+   "판정": "대조 — 비교 유효 (합 0 ≤ 2)"
+  }
+ },
+ "판정": "셋_다_움직임 — 세 배치 8 런 합 83 · 78 · 72 (모두 ≥ 12) · 같은 1×2×5 셀 modelc 대조 8 런 합 0 (비교 유효)",
+ "봉인_문장 (개정_1 봉인_문장_2단계_개정.셋_다_움직임 · 그대로)": "새 배치 셋도 골격이 움직였다 — b2o3 조성 고유 (또는 UMA 공통 오류) 쪽으로 기운다 · 08-25 마감 그대로",
+ "온도별_원소군_합 (집계 · 시드 2 합 · 기록)": {
+  "cfg0015_E-2254.436_O-bo4": {
+   "300": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "600": {
+    "P_center": 0,
+    "S_free": 2,
+    "Cl": 5,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 1,
+    "B-bonded_S": 13,
+    "B-bonded_O": 0
+   },
+   "800": {
+    "P_center": 0,
+    "S_free": 5,
+    "Cl": 2,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 2,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "1000": {
+    "P_center": 6,
+    "S_free": 13,
+    "Cl": 21,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 13,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   }
+  },
+  "cfg0019_E-2254.209_O-bo4": {
+   "300": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "600": {
+    "P_center": 0,
+    "S_free": 4,
+    "Cl": 2,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 2,
+    "B-bonded_O": 0
+   },
+   "800": {
+    "P_center": 0,
+    "S_free": 9,
+    "Cl": 4,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 2,
+    "B-bonded_S": 3,
+    "B-bonded_O": 0
+   },
+   "1000": {
+    "P_center": 3,
+    "S_free": 19,
+    "Cl": 17,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 3,
+    "B-bonded_S": 10,
+    "B-bonded_O": 0
+   }
+  },
+  "cfg0040_E-2252.241_O-bo4": {
+   "300": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "600": {
+    "P_center": 0,
+    "S_free": 3,
+    "Cl": 1,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 5,
+    "B-bonded_S": 6,
+    "B-bonded_O": 0
+   },
+   "800": {
+    "P_center": 0,
+    "S_free": 11,
+    "Cl": 5,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 6,
+    "B-bonded_S": 2,
+    "B-bonded_O": 0
+   },
+   "1000": {
+    "P_center": 1,
+    "S_free": 9,
+    "Cl": 11,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 6,
+    "B-bonded_S": 6,
+    "B-bonded_O": 0
+   }
+  },
+  "modelc_1x2x5_124": {
+   "300": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "600": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "800": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   },
+   "1000": {
+    "P_center": 0,
+    "S_free": 0,
+    "Cl": 0,
+    "P-bonded_S": 0,
+    "P-bonded_O": 0,
+    "free_O": 0,
+    "B_center": 0,
+    "B-bonded_S": 0,
+    "B-bonded_O": 0
+   }
+  }
+ },
+ "기록 (판정 아님 · 집계 표에서 읽은 것)": [
+  "세 배치 모두 P 결합 음이온 이탈 (P-bonded_S · P-bonded_O) 0 · B 결합 O 이탈 (B-bonded_O) 0 · 자유 O 0 — 사건은 자유 S · Cl · B 중심 이동 · B 결합 S 이탈 · (1000 K 에서만) P 중심 이동",
+  "B 묶음 사건 (B_center + B-bonded_S) 은 b2o3 쪽에만 있다 — 대조 modelc 에는 B 가 없다",
+  "300 K 에서는 세 배치 · 대조 모두 사건 0 — 관측창 (300 K · 런 2 개 합 0.8 ns · ν₀ 10¹³ s⁻¹ 가정 · n 1): 기대 사건 1 ≈ 0.23 eV (검출 63 %) · 95 % 검출 ≈ 0.20 eV",
+  "대조 modelc 는 네 온도 모두 사건 0 — 관측창 (1000 K · 런 2 개 합 0.8 ns · ν₀ 10¹³ s⁻¹ 가정 · n 1): 기대 사건 1 ≈ 0.77 eV (검출 63 %) · 95 % 검출 ≈ 0.68 eV",
+  "시드 사이 차가 크다 (예: cfg0015 1000 K 7 대 46) — 시드 하나의 비율로 쓰지 않는다 (계약 금지)"
+ ],
+ "허용_서술": "봉인 문장 그대로 + 온도 · 시드별 사건 표 같이 · 선언한 1×2×5 셀과 탐색 절차 안에서 · 대조와 같은 셀 · 같은 프로토콜이라는 조건을 붙인다",
+ "⛔_금지_서술 (계약 · 카드)": [
+  "전도도 · D · Ea · σ 를 이 궤적에서 내지 않는다 (08-25 마감 그대로 · 드라이버의 msd.json · ensemble_results.json 은 안 읽는다)",
+  "'골격이 녹는다' · '실물리다' — b2o3 조성 고유와 UMA 공통 오류를 이 자료로 못 가른다 (봉인 문장 그대로)",
+  "'300–1000 K 에서 단단' · '전도도를 잴 만큼 단단' · '300 K 에서 안정' 을 관측창 없이",
+  "세 배치를 무작위 독립 표본처럼 · 한 시드 비율",
+  "2 단계 런을 보고 배치를 다시 고르기 (고르기는 에너지만)",
+  "다른 셀 모양 · 크기 · 실험 조성으로 옮기기 (셀 의존은 주장하지 않는다 · 개정 1 1_셀)"
+ ],
+ "아직_회수_안_됨": "site_census.json 32 (사건 내용 — 원소 · 원자 · 시작 시각) · census 로그 · agg_*.json 4 · β 로그 4 · queue.log — gabia /data/work/runs/b2o3_bo_2026_11_09/ (s11b_md · s11b_read) → 회수 블록 (런로그 11b_회수_블록_2026_11_29) 뒤 db/raw/b2o3_bo_stage11b_md_2026_11_23",
+ "status": "판정 기록 (계약 규칙 · 봉인 문장 그대로) · 원자료 회수 전"
+}

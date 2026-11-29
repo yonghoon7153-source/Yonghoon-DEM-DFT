@@ -908,5 +908,19 @@
   "자리": "판독용 worktree /data/work/wt_s11b_read (새로) — bsite_s2 가 쓰는 /data/work/wt_bsite 는 건드리지 않는다 (돌고 있는 실행기 스크립트 아래 파일을 바꾸지 않게) · 출력 /data/work/runs/b2o3_bo_2026_11_09/s11b_read/ (+ s11b_read.log) · census 는 런 폴더 안 site_census.json (계약 · 집계 도구가 그 자리에서 읽는다)",
   "다음": "끝나면 s11b_read.log · agg_*.log · beta_*.log 를 붙여 받아 배치마다 판정 (8 런 사건 합 ≤ 2 단단 · ≥ 12 움직임 · 사이 회색 · 대조 > 2 무효) → 회수 블록 (site_census.json · 로그 · 집계 · β → db/raw)",
   "by": "claude · 2026-11-29"
+ },
+ "11b_판독_결과_2026_11_29 (사용자가 붙인 s11b_read.log · agg 로그 넷)": {
+  "판독": "tools/doping/read_b2o3_11b.sh — gabia 11-29 10:24:44 → 10:31:19 · census 32 런 rc 0 (rc≠0 0) · 집계 4 rc 0 · β 4 rc 0 (줄 76 · 75 · 77 · 57 · 기록만 · Li 열 지움 · 아직 안 봄)",
+  "판정 (계약 규칙 그대로)": "셋_다_움직임 — 8 런 사건 합 cfg0015 83 (시드 24 · 59) · cfg0019 78 (29 · 49) · cfg0040 72 (31 · 41) — 셋 다 ≥ 12 · 대조 modelc 0 (≤ 2 · 비교 유효)",
+  "봉인_문장": "새 배치 셋도 골격이 움직였다 — b2o3 조성 고유 (또는 UMA 공통 오류) 쪽으로 기운다 · 08-25 마감 그대로",
+  "대조_검산": "집계 표의 온도별 원소군 합 = census 런 합 (12 칸 다 같음 · 결과 파일을 쓸 때 assert)",
+  "결과_파일": "db/properties/b2o3_bo_stage11b_framework_result_2026_11_29.json",
+  "다음": "회수 블록 (아래) → db/raw/b2o3_bo_stage11b_md_2026_11_23 · β 로그는 회수 뒤 기록에 붙인다 (판정 아님) · 12 단계 (띠틈 · DOS) 는 11b 와 따로 — gabia GPU 는 B 자리 단계 2 가 쓰는 중 (개정 5) 이라 그 뒤나 다른 기계 (사용자)",
+  "by": "claude · 2026-11-29"
+ },
+ "11b_회수_블록_2026_11_29 (gabia · 계산 없음 · 사용자가 붙여넣는다 · push 가 마지막)": {
+  "블록": "R=/data/work/runs/b2o3_bo_2026_11_09; W=/data/work/wt_b2o3_s11brec; O=db/raw/b2o3_bo_stage11b_md_2026_11_23; B=claude/evac-2026-11-25\n{ [ ! -e $W ] || { echo \"⛔ $W 가 이미 있다\"; false; }; } && ! tmux has-session -t s11b_read 2>/dev/null && tail -1 $R/s11b_read.log | grep -q \" 끝$\" && [ \"$(ls $R/s11b_md/*/s[12]/d0.00_cfg0/T*/site_census.json | wc -l)\" = 32 ] && echo \"== 판독 끝 · census 32\" && git -C /data/work/repo fetch -q origin $B && git -C /data/work/repo worktree add -q --detach $W FETCH_HEAD && mkdir -p $W/$O && rsync -a -m --include='*/' --include='/s11b_md/queue.log' --include='/s11b_md/*/s[12]/d0.00_cfg0/T*/site_census.json' --include='/s11b_md/*/s[12]/d0.00_cfg0/T*/site_census.log' --include='/s11b_md/*/s[12]/d0.00_cfg0/T*/run_meta.json' --include='/s11b_read/*' --include='/s11b_read.log' --exclude='*' $R/ $W/$O/ && (cd $W/$O && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS && echo \"파일 $(wc -l < SHA256SUMS) 개 · $(du -sh . | cut -f1) · msd/ensemble/traj $(find . -name 'msd.json' -o -name 'ensemble_results.json' -o -name 'traj.xyz' | wc -l) 개 (0 이어야)\") && S=$(du -sm $W/$O | cut -f1) && { [ \"$S\" -le 50 ] || { echo \"⛔ ${S} MB > 50 MB — 커밋하지 않는다 (이 줄을 붙여 주세요)\"; false; }; } && git -C $W add $O && git -C $W commit -q -m \"b2o3 stage-11b readout outputs from gabia (site census 32 runs, aggregates, framework beta logs, queue log)\" -m $'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\\nClaude-Session: https://claude.ai/code/session_01Er41drwDRfvL6hhZbVtBiw' && git -C $W fetch -q origin $B && git -C $W merge -q --no-edit FETCH_HEAD && git -C $W push origin HEAD:$B && git -C /data/work/repo worktree remove $W && echo \"✅ 회수 push 끝\"\n",
+  "설명": "① 자리 비었는지 · tmux s11b_read 없음 · 판독 로그 끝 줄 · census 32 ② 대피 브랜치 새 worktree ③ rsync — queue.log · 런마다 site_census.json · site_census.log · run_meta.json · s11b_read/ (agg · β) · s11b_read.log 만 (궤적 · msd.json · ensemble_results.json 은 안 가져온다 — 수송값 안 읽음) ④ SHA256SUMS · 크기 ≤ 50 MB · msd/ensemble/traj 0 개 확인 ⑤ 커밋 → fetch + merge → push (마지막 · 자격 증명) → worktree 지움",
+  "by": "claude · 2026-11-29"
  }
 }
