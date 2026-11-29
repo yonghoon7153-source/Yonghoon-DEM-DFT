@@ -26,7 +26,9 @@
    "dpi": 300,
    "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
    "blank": 0.803,
-   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 폭 통째 (오른 단 본문 섞임) · 스캔 캡션 글자 깨짐 → 왼 단 그림 + 캡션 · 캡션은 쪽 그림을 눈으로 읽어 적음"
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 폭 통째 (오른 단 본문 섞임) · 스캔 캡션 글자 깨짐 → 왼 단 그림 + 캡션 · 캡션은 쪽 그림을 눈으로 읽어 적음",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "f2",
@@ -47,7 +49,9 @@
    "dpi": 300,
    "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
    "blank": 0.767,
-   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔 캡션 'Fig_ 2' 깨짐) → 왼 단 그림 + 캡션 · 캡션은 눈으로 읽어 적음"
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔 캡션 'Fig_ 2' 깨짐) → 왼 단 그림 + 캡션 · 캡션은 눈으로 읽어 적음",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
   },
   {
    "key": "t1",
