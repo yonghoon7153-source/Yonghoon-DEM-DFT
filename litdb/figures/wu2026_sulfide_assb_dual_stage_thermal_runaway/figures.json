@@ -1,0 +1,120 @@
+{
+ "slug": "wu2026_sulfide_assb_dual_stage_thermal_runaway",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "wu_cui_2026_natcomm.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Thermal runaway characteristics of ASSBs and the corresponding pristine electrode thermal reactions. a Heat-wait-search (HWS) curves of the fully charged (100% SOC, 4.5 V vs. Li+/Li) and fully discharged (0% SOC, 2.8 V vs. Li+/Li) LiIn|LPSC | NCM811 ASSBs. b HWS curves of the electrolyte with electrodes col- lected from 100% SOC and 0% SOC ASSBs. c DSC and MS curves of the pristine composite positive electrode (NMC811, LPSC, and VGCF in a weight ratio of 70:30:3), inset showing typical SEM and elemental mapping images of the pristine",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    64.7,
+    544.9,
+    456.9
+   ],
+   "w": 2131,
+   "h": 1635,
+   "dpi": 300,
+   "src": "wu_cui_2026_natcomm.pdf",
+   "blank": 0.679
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Thermal performances of the composite positive electrodes at different SOCs. a In situ heating DSC-XRD-MS analysis of the 0% SOC composite positive electrode (NMC811, LPSC, and VGCF in a weight ratio of 70:30:3). b S 2p and P 2p XPS spectra of the 0% SOC composite positive electrode at 25 °C, 310 °C, and 450 °C. c In situ heating DSC-XRD-MS analysis of the 100% SOC composite",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    66.5,
+    544.9,
+    477.4
+   ],
+   "w": 2131,
+   "h": 1713,
+   "dpi": 300,
+   "src": "wu_cui_2026_natcomm.pdf",
+   "blank": 0.582
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Thermal reaction mechanisms within composite positive electrode. Cross-sectional SEM and element mapping images of the 100% SOC composite positive electrode at (a) 250 °C, and (b) 400 °C. EBSD maps of the 100% SOC composite positive electrode at (c) 250 °C, and (d) 400 °C. HAADF-STEM images and the corresponding SAED patterns of the 100% SOC composite positive",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    69.7,
+    545.1,
+    631.6
+   ],
+   "w": 2132,
+   "h": 2342,
+   "dpi": 300,
+   "src": "wu_cui_2026_natcomm.pdf",
+   "blank": 0.5
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Thermal reaction routes between NCM811 and sulﬁde SE. a Thermal runaway route map for 100% SOC LPSC-NCM811 composite positive electrode. b Temperature of thermal runaway between delithiated NCM811 (De-NCM) and",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    66.7,
+    544.9,
+    532.0
+   ],
+   "w": 2131,
+   "h": 1940,
+   "dpi": 300,
+   "src": "wu_cui_2026_natcomm.pdf",
+   "blank": 0.316
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Interfacial compatibility and thermal safety of Li4GeS4 modiﬁed com- posite positive electrode. a Reaction energy of NCM811-LPSC and NCM811-LGS by ﬁrst-principles calculations. b Cycle performance and coulombic efﬁciency of LiSi| LPSC | NCM811-LGS ASSBs. c S 2p XPS spectra of the LGS composite positive",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    324.8
+   ],
+   "w": 2138,
+   "h": 1176,
+   "dpi": 300,
+   "src": "wu_cui_2026_natcomm.pdf",
+   "blank": 0.878
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "wu_cui_2026_natcomm.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

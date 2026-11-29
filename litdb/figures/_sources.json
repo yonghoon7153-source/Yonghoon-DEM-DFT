@@ -1400,6 +1400,13 @@
    "17._upload_0c6f3c50.pdf"
   ]
  },
+ "hong2025_assb_extreme_cold": {
+  "figures": 4,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "hong_zou_2025_natcomm.pdf"
+  ]
+ },
  "honrao2021_interpretable_ml_sse_anode_coatings": {
   "figures": 18,
   "generated": "2026-09-12",
@@ -4531,6 +4538,13 @@
   "generated": "2026-09-22",
   "pdfs": [
    "124. AdvFunctMater_2026_Wu_ML_driven_electrolyte_interface_design_review_MAIN.pdf"
+  ]
+ },
+ "wu2026_sulfide_assb_dual_stage_thermal_runaway": {
+  "figures": 5,
+  "generated": "2026-11-29",
+  "pdfs": [
+   "wu_cui_2026_natcomm.pdf"
   ]
  },
  "wu2026_ta_argyrodite_selfpassivating": {

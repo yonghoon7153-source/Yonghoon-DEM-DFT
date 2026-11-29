@@ -1,0 +1,100 @@
+{
+ "slug": "hong2025_assb_extreme_cold",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "hong_zou_2025_natcomm.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Schematic of tailored ASSB for operating under extreme cold condi- tions. The ASSB consists of LiCoO2 (LCO) cathode, amorphous Li1.25N0.417-TaCl5 (L1.25NTCl) SSE, Li10GeP2S12 (LGPS) interface layer, and Li-In anode. This structural",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    473.0,
+    394.3,
+    704.5
+   ],
+   "w": 1503,
+   "h": 966,
+   "dpi": 300,
+   "src": "hong_zou_2025_natcomm.pdf",
+   "blank": 0.648
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Structure analysis of amorphous xLi3N-TaCl5. a Schematic of the incor- poration of Li3N into TaCl5 for the formation of amorphous xLi3N-TaCl5 (left), structure and coordination polyhedra of amorphous xLi3N-TaCl5 obtained from ab- initio molecular dynamics simulations (right). b XRD patterns of the amorphous xLi3N-TaCl5 (1 ≤3x ≤2) ball-milled at 30 h. c XRD patterns of the as-prepared",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    67.1,
+    527.0,
+    596.1
+   ],
+   "w": 2056,
+   "h": 2205,
+   "dpi": 300,
+   "src": "hong_zou_2025_natcomm.pdf",
+   "blank": 0.884
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Properties of amorphous xLi3N-TaCl5. a–c Nyquist plots reﬂect the impedance response of xLi3N-TaCl5 SSEs in various 3x values (a), under different ball-milling conditions (b), and at different temperature (c). (d) Ionic conductivities of amorphous xLi3N-TaCl5 (1 ≤3x ≤2) at 25 °C. e Ionic conductivities of the as- prepared L1.25NTCl under different ball-milling conditions at 25 °C. f Arrhenius ionic",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    339.7,
+    323.8,
+    428.7
+   ],
+   "w": 1210,
+   "h": 372,
+   "dpi": 300,
+   "src": "hong_zou_2025_natcomm.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Design and performance of ASSBs tailored for operation under extreme cold conditions. a The cycling performance of ASSBs at ‒30 °C with charging/ discharging potential range of 3.0‒4.2 V vs. Li+/Li at 14 mA g‒1. b The discharge proﬁles of ASSBs at 18 mA g‒1 and different temperatures (‒10, ‒30, and ‒40 °C). c The cycling performance of ASSBs at ‒30 °C and different rates (18, 36, 54, 90, and 180 mA g‒1) with potential range of 3.0‒4.5 V vs. Li+/Li. d The cycling performance of ASSBs at ‒30 °C with charge/discharge potential range of 3.0‒4.5 V vs. Li+/Li at",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    72.8,
+    433.0,
+    339.5
+   ],
+   "w": 1665,
+   "h": 1112,
+   "dpi": 300,
+   "src": "hong_zou_2025_natcomm.pdf",
+   "blank": 0.903
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "hong_zou_2025_natcomm.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
