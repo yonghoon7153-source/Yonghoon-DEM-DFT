@@ -1,6 +1,6 @@
 # 화학-기계 열화와 계면
 
-전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 38편 · 읽기 카드 38편
+전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 39편 · 읽기 카드 38편
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
@@ -72,7 +72,7 @@ SE 강성이 열화에 유리한지에서 모델끼리 엇갈린다. Bucci et al
 4. Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`) — 같은 NMC811 입자를 충전 전후로 찍어 입계 균열이 전기화학으로 생기는 것을 직접 보인다.
 5. Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`) — 다공 Li₆PS₅Cl의 벌크 영률과 파괴인성을 같은 시편에서 재어 나노압입값과 척도 차이를 드러낸다.
 
-## 이 장의 논문 (38편)
+## 이 장의 논문 (39편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -96,6 +96,7 @@ SE 강성이 열화에 유리한지에서 모델끼리 엇갈린다. Bucci et al
 | `wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` | Wheatcroft et al. 2023 | Fracture Testing of Lithium‐Ion Battery Cathode Secondary Particles in‐situ inside the Scanning Electron Microscope | 다결정 NMC811 2차입자는 입계를 따라 쪼개지고, 접촉이 날카로울수록, 사이클과 충전이 진행될수록 낮은 하중에서 깨진다. |
 | `yun2023_deciphering_degradation_halide_vs_sulfide` | Yun et al. 2023 | Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes: Interfacial reaction versus ionic transport | 황화물 LPSCl 양극은 계면 interphase 때문에, 할라이드 LIC 양극은 가압 균열로 인한 이온수송 손실 때문에 열화한다. |
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | Zhang et al. 2023 | Coupling of multiscale imaging analysis and computational modeling for understanding thick cathode degradation mechanisms | NMC811 후막에서 분리막 쪽 CEI가 두꺼워 두께방향 리튬화가 불균일해지고, 이것이 균열과 NMC와 CBD 사이 접촉 손실로 이어진다. |
+| `lin2024_solid_electrolyte_pore_arrangement_filament_failure` | Lin et al. 2024 | Nonintuitive Role of Solid Electrolyte Porosity on Failure | (카드 없음) |
 | `jeong2025_tough_adhesive_binder_shield_ncm811` | Jeong et al. 2025 | A Tough, Adhesive, and Protective Binder Shield for Stabilizing High‐Nickel Cathodes in Lithium‐Ion Batteries | PVDF에 PAA를 붙이고 PEI로 가교한 바인더만 접착과 인성이 함께 올라 PVDF보다 오래 버텼다. |
 | `kang2025_toughened_bimodal_nca_lzo` | Kang et al. 2025 | Toughened Bimodal Cathodes for All-Solid-State Batteries via Controlled Interfacial Heterogeneity | bimodal NCA는 packing 이득을 주지만 큰 입자의 입계 균열로 수명이 줄고, LZO 코팅이 그 균열을 막는다. |
 | `song2025_porous_argyrodite_modulus_fracture_toughness` | Song et al. 2025 | Investigation of the Mechanical Properties of Porous Argyrodite Sulfide Electrolytes for All-Solid-State Batteries | mm 시편 굽힘과 CT 시험으로 잰 다공 Li₆PS₅Cl의 E는 4.7 ± 1.1 GPa, K_Ic는 0.17 ± 0.03 MPa·m^½로 나노압입값보다 훨씬 낮다. |

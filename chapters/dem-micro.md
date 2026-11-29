@@ -1,6 +1,6 @@
 # 복합양극 미세구조
 
-전극 미세구조 · 공정 · 장 `dem-micro` · 논문 85편 · 읽기 카드 85편
+전극 미세구조 · 공정 · 장 `dem-micro` · 논문 86편 · 읽기 카드 85편
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
@@ -78,7 +78,7 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 4. Bielefeld et al. 2019 (`bielefeld2020_effective_ionic_conductivity_binder`) — Bielefeld et al. 2019의 유효 이온전도도 편으로, 접촉 저항 없는 연속체 계산이 조성과 바인더에 어떻게 반응하는지 보여 준다.
 5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 구조 위 RNM 계산을 같은 소재계의 EIS 실측과 맞대어 계산과 실측의 거리를 보여 준다.
 
-## 이 장의 논문 (85편)
+## 이 장의 논문 (86편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -99,6 +99,7 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 | `wiedenmann2013_pore_structure_ion_conductivity_ceramic_diaphragms` | Wiedenmann et al. 2013 | Three‐dimensional pore structure and ion conductivity of porous ceramic diaphragms | 단층촬영으로 잰 기공률, 기하 굴곡도, 협착 인자만으로 KOH 함침 격막의 EIS 전도도를 맞춤 없이 예측했다. |
 | `siroma2015_transmission_line_model_porous_electrode_impedance` | Siroma et al. 2015 | Mathematical solutions of comprehensive variations of a transmission-line model of the theoretical impedance of porous electrodes | 다공 전극 전송선 모델을 Z, T, E, 범용형으로 잇는 모든 경계조건의 임피던스 해를 모으고, 다층용 TML-Y 변환을 유도했다. |
 | `aminchiang2016_nmc_electronic_ionic_transport_vs_li` | Amin · Chiang 2016 | Characterization of Electronic and Ionic Transport in Li₁₋xNi0.33Mn0.33Co0.33O₂(NMC₃₃₃) and Li₁₋xNi0.50Mn0.20Co0.30O₂(NMC₅₂₃) as a Function of Li Content | 첨가제 없는 NMC 소결 펠릿에서 전자전도도는 탈리튬화와 함께 크게 오르고, 화학확산은 언제나 Li 이온 수송이 제한한다. |
+| `danner2016_thick_electrode_3d_microstructure_resolved_simulation` | Danner et al. 2016 | Thick electrodes for Li-ion batteries: A model based analysis | (카드 없음) |
 | `kashkooli2016_nanoxct_lfp_multiscale_rev_tortuosity` | Kashkooli et al. 2016 | Multiscale modeling of lithium-ion battery electrodes based on nano-scale X-ray computed tomography | 영상에서 낸 tortuosity와 비표면적을 넣은 다중 스케일 모델이 P2D보다 고율 방전 곡선을 실측에 가깝게 맞춘다. |
 | `landesfeind2016_tortuosity_eis_electrodes_separators` | Landesfeind et al. 2016 | Tortuosity Determination of Battery Electrodes and Separators by Impedance Spectroscopy | 차단 조건 EIS로 잰 effective tortuosity τ=ε·N_M은 분리막과 전극 모두 구형 Bruggeman 값보다 크다. |
 | `siroma2016_ac_impedance_tlm_electron_electron_connection_effective_conductivity_assb` | Siroma et al. 2016 | AC impedance analysis of ionic and electronic conductivities in electrode mixture layers for an all-solid-state lithium-ion battery | 전자 전도도가 비교적 낮은 전극 혼합층은 두 집전체 사이에서 잰 임피던스의 물방울 두 끝에서 이온과 전자 유효 전도도를 함께 얻는다. |

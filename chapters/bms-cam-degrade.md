@@ -20,7 +20,7 @@
 | `kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft` | Kondrakov A.O. et al. 2017 | Charge-Transfer-Induced Lattice Collapse in Ni-Rich NCM Cathode Materials during Delithiation | (카드 없음) |
 | `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb` | Koerver et al. 2018 | Chemo-mechanical expansion of lithium electrode materials – on the route to mechanically optimized all-solid-state batteries | 전극 재료의 부피 변화는 구속된 고체전지에 응력을 만들고, 충전 때 줄어드는 양극과 늘어나는 양극을 섞으면 그 응력 변화가 거의 사라진다. |
 | `ruess2020_ncm-cracking-kinetics-liquid-vs-solid-electrolyte` | Ruess R. et al. 2020 | Influence of NCM Particle Cracking on Kinetics of Lithium-Ion Batteries with Liquid or Solid Electrolyte (J. Electrochem. Soc. 167, 100532) + Supporting Information | (카드 없음) |
-| `shi2020_mechanical-degradation-assb-cathode` | Shi et al. 2020 | Characterization of mechanical degradation in an all-solid-state battery cathode | (카드 없음) |
+| `shi2020_assb_cathode_contact_loss_fib_sem_tomography` | Shi et al. 2020 | Characterization of mechanical degradation in an all-solid-state battery cathode | (카드 없음) |
 | `conforto2021_chemo-mechanical-ncm-active-mass-eis-psd` | Conforto et al. 2021 | Quantification of the Impact of Chemo-Mechanical Degradation on the Performance and Cycling Stability of NCM-Based Cathodes in Solid-State Li-Ion Batteries | (카드 없음) |
 | `park2021_fictitious-phase-separation-electro-autocatalysis-layered-oxides` | Park J. et al. 2021 | Fictitious phase separation in Li layered oxides driven by electro-autocatalysis | (카드 없음) |
 | `liu2024_grain-level-chemo-mechanics-composite-cathode-degradation` | Liu et al. 2024 | Role of grain-level chemo-mechanics in composite cathode degradation of solid-state lithium batteries | (카드 없음) |

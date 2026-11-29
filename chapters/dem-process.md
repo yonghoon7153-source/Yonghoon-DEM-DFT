@@ -1,6 +1,6 @@
 # 전극 공정
 
-전극 미세구조 · 공정 · 장 `dem-process` · 논문 120편 · 읽기 카드 120편
+전극 미세구조 · 공정 · 장 `dem-process` · 논문 124편 · 읽기 카드 120편
 
 > 혼합, 캘린더링, 가압, 건식 전극 제조.
 
@@ -70,7 +70,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 4. OTANI et al. 2025 (`otani2025_dem_se_dispersion_aggregation_compression`) — 압축 전 SE 분산 상태가 압밀 뒤 밀도와 접촉면적을 정한다는 것을 응집수 한 축으로 보인 DEM이다.
 5. Zhang et al. 2026 (`zhang2026_xct_dem_cathode_calendering_peel_calibration`) — 같은 모델 안에서 하중 상태 값과 제하 후 값이 어떻게 갈리는지 보여 견줄 값의 상태를 정하는 기준을 준다.
 
-## 이 장의 논문 (120편)
+## 이 장의 논문 (124편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -123,12 +123,15 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 | `dixit2022_isostatic_pressing_ssb_large_scale_manufacturing_review` | Dixit et al. 2022 | The Role of Isostatic Pressing in Large-Scale Production of Solid-State Batteries | 등방 가압을 전고체전지 양산 공정으로 내세우지만, 같은 압력에서 단축 가압과 견준 값은 없다. |
 | `ge2022_xct_initial_structure_dem_calendering_nmc333` | Ge et al. 2022 | Discrete element method (DEM) analysis of lithium ion battery electrode structures from X-ray tomography-the effect of calendering conditions | 미압연 전극 CT의 입자 5106개를 구와 결합으로 옮겨 누르면 공극과 굴곡 인자가 같은 압력의 CT와 몇 % 안에서 맞는다. |
 | `hayakawa2022_high_shear_mixer_dry_mixing_ncm523_lpscl_composite_cathode` | Hayakawa et al. 2022 | Dry mixing of cathode composite powder for all-solid-state batteries using a high-shear mixer | 칼날이 빠른 고전단 건식 혼합은 SE 덩어리를 풀어 AM에 붙이고, 같은 조성의 막자, 습식 혼합보다 내부 저항이 낮다. |
+| `hong2022_li_conducting_ionomer_binder_dry_composite_cathode` | Hong et al. 2022 | All-Solid-State Lithium Batteries: Li⁺-Conducting Ionomer Binder for Dry-Processed Composite Cathodes | (카드 없음) |
 | `alabdali2023_cgmd_wet_manufacturing_ssb_cathode` | Alabdali et al. 2023 | Three-dimensional physical modeling of the wet manufacturing process of solid-state battery electrodes | 슬러리부터 압연까지를 한 CGMD 흐름으로 시뮬하면 τ_g는 압연과 함께 줄지만 δ_e는 30 %를 넘으면 모델 한계로 꺾인다. |
 | `asylbekov2023_cb_fragmentation_pbe_dem_dry_mixing` | Asylbekov et al. 2023 | Modeling of Carbon Black Fragmentation During High‐Intensity Dry Mixing Using the Population Balance Equation and the Discrete Element Method | DEM이 응력과 빈도만 넘기고 PBE가 카본블랙 분쇄를 풀면 분쇄 하한과 이봉 분포가 재현되지만, breakage function은 공정 독립이 아니다. |
+| `gyulai2023_dry_electrode_calender_powder_premixing_homogeneity` | Gyulai et al. 2023 | Dry Electrode Manufacturing in a Calender: The Role of Powder Premixing for Electrode Quality and Electrochemical Performance | (카드 없음) |
 | `hayakawa2023_dry_coated_composite_particles_conductive_additives_ab_vgcf` | Hayakawa et al. 2023 | Design of active-material/solid-electrolyte composite particles with conductive additives for all-solid-state lithium-ion batteries | 고체전해질 껍질 안에 든 아세틸렌 블랙은 율속과 수명을 살렸고, 입자 밖에 남은 기상 성장 탄소 섬유는 층 전자 전도도만 올렸다. |
 | `jadidi2023_dem_batch_solid_mixers_review` | Jadidi et al. 2023 | A comprehensive review of the application of DEM in the investigation of batch solid mixers | 배치 고체 믹서 DEM 문헌을 전수 정리한 결과, 분야는 구형, 비점착, 단분산 계에 쏠려 산업 수요와 어긋나 있다. |
 | `kawaguchi2023_doe_electrode_fabrication_dry_coated_ncm_lps` | Kawaguchi et al. 2023 | Statistical analysis of electrode fabrication process for all-solid-state batteries and effects of electrode fabrication conditions on battery performance | 무탄소 NCM111/Li₃PS₄ 양극에서 건식 코팅은 적은 SE로 단순 혼합 이상의 용량을 내지만 SE가 많으면 무너진다 |
 | `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` | Kim et al. 2023 | High‐Performance All‐Solid‐State Batteries Enabled by Intimate Interfacial Contact Between the Cathode and Sulfide‐Based Solid Electrolytes | 메카노퓨전으로 Li₆PS₅Cl 껍질을 입힌 NCM811 양극은 같은 조성의 손 혼합 양극보다 이온 전도도와 용량이 높고, SE가 적을수록 차이가 크다. |
+| `lee2023_dry_processed_sse_film_ptfe_fibrillation_bilayer` | Lee et al. 2023 | Physio‐Electrochemically Durable Dry‐Processed Solid‐State Electrolyte Films for All‐Solid‐State Batteries | (카드 없음) |
 | `lippke2023_dem_drying_structure_formation_lib` | Lippke et al. 2023 | Simulation of Structure Formation during Drying of Lithium‐Ion Battery Electrodes using Discrete Element Method | 유체를 네 대리 힘으로 바꾼 DEM은 한 loading에서 보정한 뒤 나머지 세 loading의 건조 두께를 맞췄다 |
 | `nadeem2023_gnn_mixing_index` | Nadeem et al. 2023 | A particle scale mixing measurement method using a generalized nearest neighbor mixing index | 이웃 중 타상 비율을 무작위 기대로 나눈 GNN 지표는 불균등 조성과 다성분으로 일반화되고, 분리된 이성분 packing에서 MGMMI보다 분리를 잘 드러낸다. |
 | `tao2023_dry_mixing_degree_ptfe_fiberization_dry_nmc622_cathode` | Tao et al. 2023 | Unraveling the impact of the degree of dry mixing on dry-processed lithium-ion battery electrodes | 볼밀 30분 혼합 전극이 접착, 전하 전달 저항, 중율 용량에서 가장 좋았고 자립 막 인장만 60분이 가장 높았다. |
@@ -154,6 +157,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 | `frankenberg2025_milling_dry_processed_sulfide_cathode_microstructure` | Frankenberg et al. 2025 | Tailoring Composite Microstructure Through Milling for Dry‐Processed Sulfide‐Based Solid‐State Battery Cathodes | planetary ball mill의 specific energy가 오르면 LPSCl 분쇄와 융합으로 용량이 오르다가, 과하면 결정자 축소와 NCM 변형으로 떨어진다. |
 | `han2025_icep_conductive_elastic_binder` | Han et al. 2025 | Ionically Conductive Elastic Polymer Binder for Ultrahigh Loading Electrode in High‐Energy‐Density Lithium Batteries | PVDF를 삼중블록 ICEP 바인더로 바꾸면 62.4 mg/cm² 후막이 크랙 없이 작동하고 94.6 %@60 cyc를 유지한다. |
 | `hayashi2025_wip_temperature_void_xct_wet_process_ncm111_lpscl_cathode` | Hayashi et al. 2025 | Application of Warm Isostatic Pressing to Densification of All Solid-State Composite Cathode Electrodes in All Solid-State Lithium-Ion Batteries | 600 MPa 온간 등방 가압의 온도를 높이면 X 선 단층 촬영으로 보이는 기공과 임피던스 호가 줄고 방전 용량이 는다. |
+| `horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties` | Horst et al. 2025 | Effect of active material morphology on PTFE-fibrillation, powder characteristics and electrode properties in dry electrode coating processes | (카드 없음) |
 | `kang2025_bollard_anchored_binder_dry_electrode` | Kang et al. 2025 | Bollard‐Anchored Binder System for High‐Loading Cathodes Fabricated via Dry Electrode Process for Li‐Ion Batteries | PC가 NMC622 표면에 붙고 PTFE fibril을 계류해, PTFE를 크게 줄이고도 고로딩 건식 양극이 작동한다. |
 | `kissel2025_cathode_mixing_quality_cam_utilization_reproducibility_press_cells` | Kissel et al. 2025 | Quantifying the Impact of Cathode Composite Mixing Quality on Active Mass Utilization and Reproducibility of Solid‐State Battery Cells | 같은 재료와 조립의 펠릿 셀에서 낮은 율 용량의 흩어짐은 혼합이 정한 활물질 이용률로 거의 다 설명된다. |
 | `koo2025_cnt_wrapped_sc_nca_dry_cathode` | Koo et al. 2025 | Dry-processed ultra-high-energy cathodes (99.6wt%, 4.0 g cm−3) using single-crystalline Ni-rich oxides | MWCNT로 감싼 단결정 NCA는 별도 도전재 없이 활물질 99.6 wt%, 4.0 g/cm³ 건식 양극에서 CB 전극보다 고른 전자·이온 수송을 보였다. |
