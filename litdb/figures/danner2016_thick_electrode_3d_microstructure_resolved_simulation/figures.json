@@ -1,0 +1,244 @@
+{
+ "slug": "danner2016_thick_electrode_3d_microstructure_resolved_simulation",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. OCV curves determined by pulsed lithiation (yellow) and delithiation (red) measurements. Gray symbols represent extrapolated data points beyond the cut-off voltage of 4.2 V. The blue line shows a ﬁt to the electrochemical data as given by Eq. (1). (For interpretation of the references to colour in this ﬁgure legend, the reader is referred to the web version of this article.)",
+   "rotated_deg": 0,
+   "bbox": [
+    295.8,
+    515.7,
+    558.9,
+    698.6
+   ],
+   "w": 1097,
+   "h": 763,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Simulation results of electrodes with a thickness of 70 µm (top) and 320 µm (bottom) in half-cell conﬁguration. The dotted line gives the corresponding OCV curves as reference. The micro-structures of the NMC (left) and Graphite (right) electrode structures which are used in 3D simulations and for the determination of effective transport parameters are shown at the top the Figure.",
+   "rotated_deg": 0,
+   "bbox": [
+    26.8,
+    60.7,
+    558.9,
+    433.0
+   ],
+   "w": 2218,
+   "h": 1552,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.842
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Results of 1+1D delithiation simulations of the 320 µm graphite electrode at a rate of C/2 for increasing Bruggeman coefﬁcient corresponding to an increase in transport resistance.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.6,
+    204.5
+   ],
+   "w": 2218,
+   "h": 600,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Simulation results of the full battery cell. Left: Thin electrodes Right: Thick electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.3,
+    239.1,
+    485.8,
+    381.8
+   ],
+   "w": 1528,
+   "h": 595,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.869
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Lithiation curves of thick NMC electrodes in half-cell conﬁguration. Graphs show the inﬂuence of an inhomogeneous soot distribution for varying defect sizes at position ‘4’ (5 a) and b)) and a large defect at varying defect positions (5 c) and d)) relative to the cathode current collector (CC).",
+   "rotated_deg": 0,
+   "bbox": [
+    26.8,
+    60.7,
+    558.9,
+    436.8
+   ],
+   "w": 2218,
+   "h": 1567,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.872
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. SOC during the lithiation of a thick NMC electrode at a rate of C/10 with a large defect at position 2 (L2) as shown in the inset on the upper right hand corner. The time points a)-d) are given in the corresponding lithiation curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    60.7,
+    568.5,
+    262.2
+   ],
+   "w": 2217,
+   "h": 840,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.823
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Charge curves of a thick battery cell at increasing C-rates after C/5 discharge. Colored areas highlight regions during charge, where lithium plating is thermodynamically possible (cf. Eq. (5)). The dotted line gives the upper cut-off voltage under operating conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    523.7,
+    299.6,
+    707.2
+   ],
+   "w": 1097,
+   "h": 765,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.792
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Graphs a)-c) show the distribution of Δφ, SOC, and lithium concentration in a thick battery cell at a voltage of 4.05 V during a 1C charging simulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    60.7,
+    531.5,
+    251.3
+   ],
+   "w": 1990,
+   "h": 794,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.824
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 Dimensions and resolution of the electrode samples in x,y,z direction. The reconstructed electrodes are based on cubic voxels with a voxel size of 1.48 µm. Transport parameters and specific surface areas are determined by simulations in GeoDict [24].",
+   "rotated_deg": 0,
+   "bbox": [
+    28.7,
+    477.7,
+    288.0,
+    604.3
+   ],
+   "w": 1081,
+   "h": 528,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.866,
+   "recrop": "2026-11-29 Claude 조수: 쪽 그림 통째 → 왼쪽 단 캡션 + 표 영역 (잉크 + 4 pt) 으로 다시 자름"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "Table 2 Constitutive equations of 1+1D [26] and 3D [10] Li-ion battery models used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.7,
+    62.3,
+    538.3,
+    343.3
+   ],
+   "w": 1966,
+   "h": 1172,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.967,
+   "recrop": "2026-11-29 Claude 조수: 쪽 그림 통째 → 캡션 + 식 표 영역 (아래 가로줄까지 · 잉크 + 4 pt) 으로 다시 자름"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 6,
+   "file": "tab_3.png",
+   "caption": "Table 3 Simulation parameters. Values of electrode and separator thickness, porosity, and cross-sectional area separated by “-” indicate parameters for half-cell and full-cell measurements, respectively. In both cases simulations are performed for electrodes with a thickness of 70 and 320 µm representing thin and thick electrodes. In order to match the balancing of the electrodes in the full-cell setup the graphite electrode thickness is increased to 85 and 345 µm, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    28.7,
+    426.7,
+    288.0,
+    746.7
+   ],
+   "w": 1081,
+   "h": 1335,
+   "dpi": 300,
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "blank": 0.916,
+   "recrop": "2026-11-29 Claude 조수: 쪽 그림 통째 → 왼쪽 단 캡션 + 표 + 표 각주 a–c 영역 (잉크 + 4 pt) 으로 다시 자름"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "bf1783bc-104._Thick_electrodes_for_Li-ion_batteries_A_model_based_analysis.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 손 크롭 없음 · 다시 자름 (recrop) = 표 1–3 (셋 다 쪽 그림 통째 → 캡션 + 표 영역 · 표 3 은 각주 a–c 포함) · 캡션 정리 = 표 1–3 (표 칸 글 섞임 → 캡션 글만) · 기호 글꼴 글자 복원 = 그림 2 · 3 · 표 1 · 3 (µm 가 글자 층에서 'mm' 로 읽힘) · 그림 3 · 표 2 (1þ1D → 1+1D) · 그림 8 (Df → Δφ) · 그림 7 (줄 바꿈 하이픈) · SI 없음"
+}
