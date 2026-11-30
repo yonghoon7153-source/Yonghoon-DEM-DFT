@@ -1,0 +1,283 @@
+{
+ "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+  "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Transparency assessment of the LLZO solid electrolyte (A) UV-vis transmittance spectrum for an LLZO sample, with a photograph of a transparent LLZO pellet. (B and C) Schematic of the experimental setup (B), used to produce (C) an optical image of microscopic features on a lithographically patterned Si wafer viewed through a transparent LLZO sample.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.1,
+    70.1,
+    551.2,
+    220.0
+   ],
+   "w": 2101,
+   "h": 625,
+   "dpi": 300,
+   "src": "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.748
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Operando video microscopy mea­ surements during stripping (A) Diagram showing the location of working electrode, counter electrode, and recorded region during the experiment. (B) Nyquist plots collected from EIS during strip­ ping (frequency range: 5 MHz to 1 Hz). (C) Voltage trace representing Li stripping from the working electrode to an areal discharge capacity of ∼1.2 mAh/cm2 at a current density of 0.4 mA/cm2. (D) Zoomed-out still frames of the Li-SE interface at the corner of the electrode at different stages of stripping. (E) Magnified view of five frames during stripping. To provide a visual aid, the locations of void for­ mation are manually outlined in a solid black line in frame v. The borderlines are shown in the same locations in frames i–iv to visualize the growth of voids within these regions during stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.1,
+    95.7,
+    382.3,
+    370.5
+   ],
+   "w": 1397,
+   "h": 1146,
+   "dpi": 300,
+   "src": "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.399
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Quantitative analysis of the % contact loss for the re­ corded region of the electrode during stripping, rest, and recovery",
+   "rotated_deg": 0,
+   "bbox": [
+    298.2,
+    541.9,
+    549.3,
+    708.5
+   ],
+   "w": 1047,
+   "h": 696,
+   "dpi": 300,
+   "src": "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.401
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Cross-sectional view of current density distribution in the operando Li-LLZO cell configuration",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.9,
+    556.8,
+    322.1
+   ],
+   "w": 2047,
+   "h": 1065,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.575
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Printed circuit board design featuring plated through-holes near the left edge, electrical contact pads near the right edge, and copper traces running across the underside of the board.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.2,
+    62.5,
+    566.1,
+    160.8
+   ],
+   "w": 2175,
+   "h": 411,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.322
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Nyquist plots indicating the frequency ranges collected from EIS during stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.5,
+    512.8,
+    544.3
+   ],
+   "w": 1863,
+   "h": 1993,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 7,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Schematic illustration depicting voiding and depletion at the Li/SE interface during different stages of the experiment. (A) Before stripping. (B) After early-stage stripping. (C) After extended stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    83.3,
+    548.3,
+    176.2
+   ],
+   "w": 2011,
+   "h": 389,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.624
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. A region of the electrode shown at five moments during stripping the Li/SE interface. (A) Optical still-frame images and corresponding (B) segmented images.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    67.4,
+    520.5,
+    244.5
+   ],
+   "w": 1895,
+   "h": 739,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.126
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 9,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Additional post-mortem characterization of the Li/SE interface comparing a voided and unvoided region. (A) Cross-sectional SEM of intact Li/SE interface. (B) Cross-sectional SEM of voided Li/SE interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    67.3,
+    531.0,
+    170.2
+   ],
+   "w": 1939,
+   "h": 430,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.1
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Spatial and temporal heterogeneity of contact loss evolution. (A-D) Representative subsets of recorded region of electrode during stripping with corresponding quantitative analysis during stripping, rest, and recovery. (E) Top-down view of COMSOL simulation highlighting (F) recorded region and map showing subset of regions analyzed in (A-D).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    67.3,
+    544.3,
+    483.7
+   ],
+   "w": 1995,
+   "h": 1736,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.311
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 6,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Bulk, interfacial, and total resistances and corresponding capacitances at regular intervals during 0.4 mA/cm2 stripping in Figure 3B measured using potentiostatic electrochemical impedance spectroscopy (PEIS) and galvanostatic electrochemical impedance spectroscopy (GEIS)",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    65.8,
+    543.6,
+    332.8
+   ],
+   "w": 1986,
+   "h": 1113,
+   "dpi": 300,
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "blank": 0.915
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p5 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p5",
+    "p8"
+   ]
+  },
+  {
+   "key": "f4",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p7 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7"
+   ]
+  },
+  {
+   "key": "f5",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
