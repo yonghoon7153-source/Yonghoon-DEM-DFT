@@ -3422,8 +3422,11 @@ function applyViewMode(state, mode) {
       }
     }
     const jv = fld.map(p => p[3]);
-    const sorted = [...jv].sort((a, b) => a - b);
-    const hi = Math.max(sorted[Math.floor(0.998 * (sorted.length - 1))], 1e-9);
+    //  ★ 2026-11-30 (`SELF-206`) — 색 분모 = `_fieldColorDenom` (SELF-45 뒤 payload = 1 · 옛 payload = 점군 p99.8).
+    //    전자 · 이온 = 그 채널 field_scale 의 basis · 열류 · Joule = payload 세대 표지 (field_scale_e | _ion 의 basis).
+    const _fsv = (s3 && s3[ionic ? 'field_scale_ion' : 'field_scale_e']) || {};
+    const _genv = (s3 && ((s3.field_scale_e || {}).percentile_basis || (s3.field_scale_ion || {}).percentile_basis)) || null;
+    const hi = _fieldColorDenom(jv, (thermal || joule) ? _genv : _fsv.percentile_basis);
     const gam = (t) => Math.pow(Math.max(0, Math.min(1, t / hi)), 1.6);
     const g = new THREE.BufferGeometry();
     const pos = new Float32Array(fld.length * 3), col = new Float32Array(fld.length * 3);
@@ -9159,6 +9162,18 @@ function _focusTicks(f) {
   t.push({ p: 1, label: '×' + Number(top.toPrecision(3)) + ' J_app' });
   return t;
 }
+/* ★ 2026-11-30 (`SELF-206` · 1저자 11-30 Q5 (가)) — 필드 점 값의 **색 분모**.
+   SELF-45 뒤 payload 는 점 값을 장 전수 p99.8 로 이미 나눠 싣는다 (`percentile_basis = 'full_field'` ·
+   scripts/mpm_webapp_payload.py 전자 L2608–2612 · 이온 L3066–3068 · 열류 · Joule 같은 규약) → 분모 = 1
+   (1 을 넘는 점 = 색 포화 · 색 꼭대기 = 눈금 꼭대기 ×focus_top = 장 p99.8).  옛 판은 여기서 점군 p99.8 로 한 번 더
+   나눴다 — 점군은 상위 35 % 를 전수 보존해 뜨거운 쪽으로 치우쳐, 실측 2.3–3.3 배 (SBE · DBE 전자 3.326 · 3.163 ·
+   이온 2.305 · 2.277) 색이 눈금보다 위에 놓였다.  basis 가 없는 옛 payload (SELF-45 이전 = 점군 p99.8 로 나뉜 값)
+   는 옛 동작 그대로. */
+function _fieldColorDenom(vals, basis) {
+  if (basis === 'full_field') return 1;
+  const s = [...(vals || [])].sort((a, b) => a - b);
+  return Math.max(s[Math.floor(0.998 * (s.length - 1))] || 0, 1e-9);
+}
 /* COMSOL식 표면 반응전류 필드 지오메트리 빌더 (단독뷰어 renderSt4Faces.buildSurface와 동일 문법).
    parts + faces(pos_um) → 정점색 가능 표면 mesh + per-정점 각도커널(cos^24, ≈15°) 면 테이블.
    면전류를 입자 표면에 방향-코사인 가중 보간 → 핫스팟이 국소 색점으로; 비접촉 표면 = 회색. */
@@ -10004,8 +10019,11 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     let bbTxt = '';
     if (fldp.length) {
       const jv2 = fldp.map(p => p[3]);
-      const s2 = [...jv2].sort((a, b) => a - b);
-      const hi2 = Math.max(s2[Math.floor(0.998 * (s2.length - 1))], 1e-9);
+      //  ★ 2026-11-30 (`SELF-206` · 1저자 Q5 (가)) — 이미 장 전수 p99.8 로 나뉜 값을 점군 p99.8 로 다시 나누지 않는다
+      //    (옛 = 실측 2.3–3.3 배 → 원고 S14 · S15 의 색 ≠ 눈금).  basis = 그 채널 field_scale.
+      const _s3f = ((payload.mpm_metrics || {}).step3) || payload.step3 || {};
+      const _fsf = _s3f[ionic ? 'field_scale_ion' : 'field_scale_e'] || {};
+      const hi2 = _fieldColorDenom(jv2, _fsf.percentile_basis);
       const gam2 = (t) => Math.pow(Math.max(0, Math.min(1, t / hi2)), 1.6);
       const pos = new Float32Array(fldp.length * 3), colr = new Float32Array(fldp.length * 3);
       const c = new THREE.Color();

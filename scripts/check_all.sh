@@ -349,6 +349,7 @@ run 'webapp: dem_redesign_plan (DEM 재설계 계획서 정적 페이지 둘 · 
 run 'webapp: dem_method_figs (2D DEM 방법 그림 정적 페이지 · 사이드바 · 내려받기 = docs 원본 바이트 · ../ 404 · 봉인 app.py 무변경 · 11-02)'   python3 webapp/test_dem_method_figs_page.py
 run 'sync_dem_method_figs_to_webapp --check (웹앱 그림 사본 = docs/50kg/report_y4/figs/p0_dem_method 바이트 같음)'   python3 scripts/sync_dem_method_figs_to_webapp.py --check
 run 'webapp: mpm_lab_cmp_absent_phase (MPM lab 비교표 · 없는 상 = — · 참 0 유지 · 10-21)'   python3 webapp/test_mpm_lab_cmp_absent_phase.py
+run 'webapp: field_color_denominator (필드 그림 색 분모 · SELF-45 뒤 payload 를 점군 p99.8 로 다시 나누지 않음 · SELF-206 · 11-30)'   python3 webapp/test_field_color_denominator.py
 #  ★ 2026-10-03 (Codex r_int 1단계 RINT-02 · 13 · 14 · 20) — ① 계면 요청 ↔ 네 솔브 적용 영수증을 **실물 producer** 로.
 #    `solve_sigma_z(..., rint=)` 호출 넷을 AST 로 찾아 하나씩 `rint=` 를 지우면 게시가 거부돼야 한다 (주 솔브만 보던
 #    옛 사후 단언은 wetted/bare 배선 삭제를 초록으로 냈다) · CLI 모순 요청 · check_arm 영수증 변조 · 레지스트리 전수 분류.
