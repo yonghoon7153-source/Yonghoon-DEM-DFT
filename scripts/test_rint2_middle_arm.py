@@ -21,7 +21,8 @@
   C2  넘침 점 꼴 (--kind point) — 런 하나 U01_origin8 · 팔 0–7 = DBE 넘침 점과 같은 8 origin · 사슬 unit_runs 가 다른 꼴이면 UNIT_RUNS 거부
   C3  arm 2 · c 1 = 거부 NOOP_C_NO_SDCP (SDCP 0 침대 · c 구성상 no-op) — build_cell · plan (명시 = rc 3 · 두 팔 = arm 2 런 없음 줄)
   C4  run --arm 2 --c 1 구조 확인 (GPU 없음 · S0 발견 · 검사 함수) — SDCP 점 0 = NOOP_C_NO_SDCP · 점 있음 = NOT_REGISTERED · 킷 없음 · 못 읽음 · --out 없음
-  M1–M3 check-mono — 넘침 점 요약 (point_summary.json) ↔ arm 1 넘침 점 런 (8 origin) · 짝 = 매니페스트 값 (법칙 · c · R 역할 · 종류) · 다른 칸 단위
+  M1–M4 check-mono — 넘침 점 요약 (point_summary.json) ↔ arm 1 넘침 점 런 (8 origin) · 짝 = 매니페스트 값 (법칙 · c · R 역할 · 종류) · 다른 칸 단위 ·
+        넘침 점 NOT_COMPUTED (런 없음) = DBE 결손 8 · NO_COMPARISON
   R8  run arm 2 --kind point — 러너 env ARMS 8 · 새 킷 · SV 반사실 없음 · 매니페스트 kind point
   P1  Python 3.8 로 두 파일 컴파일 (있을 때)
 ⚠ 진짜 러너 · LIGGGHTS · MPM 을 돌리지 않는다 — 가짜 러너 · 바꿔 끼운 read_run / load_ladders / run_preflight 는 시험 이름에 적었다.
@@ -543,15 +544,19 @@ def d1():
     assert po == pn and po[0] == 0, (po[1][-400:], pn[1][-400:])
     a1 = None
     for arm, law, kit, mach in ((1, 'P0', None, 'kgy'), (2, 'P1', KIT2, 'gabia')):
-        got = []
+        got, scr = [], []
         for mod, tag in ((old, 'o'), (MA, 'n')):
             rc, txt, out = cell_run(mod, f'd1_{tag}_{arm}{law}', arm, law, kit, mach)
             assert rc == 0, txt
             m = manifest_of(out)
             got.append(norm_manifest(m, out))
+            for p in sorted({str(out), str(Path(out).resolve())}, key=len, reverse=True):
+                txt = txt.replace(p, '<OUT>')
+            scr.append(re.sub(r'→ rc 0 · [0-9.]+ s ·', '→ rc 0 · <T> s ·', txt))          # 런 화면 — 걸린 시간만 정규화
             if mod is MA and arm == 1:
                 a1 = out
         assert got[0] == got[1], sorted(k for k in got[0] if got[0].get(k) != got[1].get(k))
+        assert scr[0] == scr[1], (scr[0][-600:], scr[1][-600:])
         assert 'kind' not in got[1] and (got[1]['c'], got[1]['rj_role']) == ('0', 'R_j0')
     dbe = _fake_unit('P0', TD / 'd1_dbe')
     res = []
@@ -1385,7 +1390,10 @@ def m2():
                                             mut=lambda s: dict(s, ladders=dict(s['ladders'], P1=dict(s['ladders']['P1'], R_j_hi='25000000.0')))), a1_p, rdp)):
         rc, out, _rp = mono_cli(d, a1, rd)
         assert rc == 3 and '거부 [PAIR_MISMATCH]' in out, (nm, out)
+        #  사유 = 칸 대조 줄 (뒤의 런 요청 칸 대조가 같은 이름으로 잡아도 칸 줄이 먼저 · 변이 M21 · M23)
+        assert (('R_j (R_j,hi) 20000000.0 ≠' in out) if nm == 'rj' else ('법칙 · c · 역할 · 종류' in out)), (nm, out)
     for nm, d in (('arms4', _fake_unit('P1', TD / 'm2_dbe_a4', c='1', rj_role='R_j_hi', kind='point', point_arms=4)),
+                  ('two_runs', _fake_unit('P1', TD / 'm2_dbe_two', c='1', rj_role='R_j_hi', kind='point', mut=lambda s: dict(s, runs=s['runs'] * 2))),
                   ('no_dec', _fake_unit('P1', TD / 'm2_dbe_nodec', c='1', rj_role='R_j_hi', kind='point', mut=lambda s: dict(s, expansion=None))),
                   ('dec_bad', _fake_unit('P1', TD / 'm2_dbe_decbad', c='1', rj_role='R_j_hi', kind='point',
                                          mut=lambda s: dict(s, expansion={'path': '/x', 'sha256': 'E5' * 32}))),
@@ -1396,9 +1404,14 @@ def m2():
     shutil.copy2(str(_fake_unit('P1', TD / 'm2_dbe_both_u', c='1', rj_role='R_j_hi') / 'unit_summary.json'), str(both / 'unit_summary.json'))
     rc, out, _rp = mono_cli(both, a1_p, rdp)
     assert rc == 3 and '거부 [UNIT_SUMMARY]' in out, out
+    garbled = _fake_unit('P1', TD / 'm2_dbe_garbled', c='1', rj_role='R_j_hi', kind='point')
+    (garbled / 'point_summary.json').write_bytes(b'{"tool": "rint_r_chain", "stage": ')
+    rc, out, _rp = mono_cli(garbled, a1_p, rdp)
+    assert rc == 3 and '거부 [UNIT_SUMMARY]' in out and 'unreadable' in out, out
     m = manifest_of(a1_p)
     a4 = dict(m['runs'][0], arms=4, arm_indices=[0, 1, 2, 3])
-    for nm, mm in (('kind', dict(m, kind='cluster')), ('cell_c', dict(m, c='2')), ('arms4', dict(m, runs=[a4]))):
+    for nm, mm in (('kind', dict(m, kind='cluster')), ('cell_c', dict(m, c='2')), ('arms4', dict(m, runs=[a4])),
+                   ('two_runs', dict(m, runs=m['runs'] * 2))):
         a1b = TD / f'm2_a1_{nm}'
         shutil.copytree(str(a1_p), str(a1b))
         write_json(a1b / MA.MANIFEST, mm)
@@ -1419,6 +1432,21 @@ def m3():
     assert rc == 0 and 'overall: PASS (3/3)' in out, out
     rec = json.loads(Path(rp).read_text(encoding='utf-8'))
     assert (rec['kind'], rec['c'], rec['rj_role'], rec['unit'], rec['rj']) == ('unit', '1', 'R_j_lo', 'P0_c1_R_j_lo', RJ_LO['P0']), rec
+    FX.setdefault('mono_outs', []).append(out)
+
+
+@check('M4', 'check-mono 넘침 점 NOT_COMPUTED (런 없음 · 첫머리 no-op 에서 멈춘 시도) ↔ arm 1 넘침 점 런 — 읽기 통과 · DBE 쪽 결손 8 (MISSING · 0 으로 세지 않음) · '
+             '비교 없음 = NO_COMPARISON rc 3 · 칸 기록 kind point · 띠 없음')
+def m4():
+    if 'm1' not in FX:
+        raise AssertionError('M1 이 먼저 돌아야 한다')
+    _dbe, a1 = FX['m1']
+    stop = {'code': 'NOT_COMPUTED', 'what': 'x', 'cause': 'SBE c 1 no-op (사다리 P1 끝 런) = NOT_COMPUTED — 합성', 'run': None, 'reason': None}
+    d = _fake_unit('P1', TD / 'm4_dbe', c='1', rj_role='R_j_hi', kind='point', mut=lambda s: dict(s, status='NOT_COMPUTED', stop=stop, runs=[]))
+    rc, out, rp = mono_cli(d, a1, _mono_reader(_bands(runs=POINT_RUNS)))
+    assert rc == 3 and 'overall: NO_COMPARISON' in out and out.count('MISSING — DBE NOT_COMPUTED') == 8, out
+    rec = json.loads(Path(rp).read_text(encoding='utf-8'))
+    assert rec['kind'] == 'point' and rec['counts']['MISSING'] == 8 and all(a['dbe']['band'] is None for a in rec['arms']), rec
     FX.setdefault('mono_outs', []).append(out)
 
 
