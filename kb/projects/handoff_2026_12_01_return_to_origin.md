@@ -244,10 +244,10 @@ friendly (claude/friendly-meitner-lldvar) 에 대피 세션 (claude/evac-2026-11
 - [x] push (evac `1bfaf7565` · 그 위 인계 정리 커밋)
 - [x] 이 카드 · open_items 머리 · CLAUDE.md litdb 줄 · 비용 장부 (`litdb/_curation/batch_2026_11_30_api/`) · 허브 §6 · kb index
 - [x] 인계 zip (사용자에게 보냄 · §4)
-- [ ] 본 세션 들이기 (§0)
+- [x] 본 세션 들이기 (§0) — 12-01 01:0x KST · 경우 B (FF가능) · friendly `8e97d237..c20d96b4` push · ■2 점검 전부 기대값 (lint 0 · validate ✅ · 규약 0 · build_index rc 0 (digest 761 · DFT 327/327) · atlas ✅ · space serve 5/5 · ai_tell 19/19 · dev_aliases ✅ · run_space_codex 48/48 · openai_digest 54/72/30 · 웹앱 707 통과 · 1 실패 (recent_digests = DEM 카드 7 편 · litdb 정리 세션 몫) · 1 건너뜀)
 - [ ] litdb 정리 세션 받기 (§0b) · DEM 카드 7 편 비교 항목 (그 세션)
-- [ ] 사용자 로컬 웹앱 pull · space 다리 지우기 (§0 ■6 · ■9)
-- [ ] 옛 digest 넷 우주 표지 (§0 ■6)
+- [x] 사용자 로컬 웹앱 pull · space 다리 지우기 (§0 ■6 · ■9) — 12-01 사용자 화면: dftpull · sed · dev_aliases 다시 읽기 → `✅ http://127.0.0.1:5300` · `~/.bashrc` 에 `>>> space:` · `SPACE_BRANCH` 없음 · `space` 는 저장소 판 함수 (브랜치 줄 `· space: claude/friendly-meitner-lldvar @ …` 은 화면에서 잘려 확인 한 줄을 더 부탁함)
+- [x] 옛 digest 넷 우주 표지 (§0 ■6) — 12-01 · lu2024 · damore2022 · dem_mechanical_stresses (Alabdali 2024) · so2022 — 머리 slug 줄 끝 `**[우주]**` + 아래 `space:` 한 줄 주석 (읽기 목록 값 그대로) · 네 파일 모두 litdb 정리 세션이 요즘 손대지 않음 (git log) · test_space_literature 14/14 · atlas ✅ · 우주 표지 37/37
 
 ## 4. 인계 zip — `return_handover_2026_12_01.zip` (repo 밖 · 사용자에게 보냄)
 

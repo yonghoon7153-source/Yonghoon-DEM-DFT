@@ -1,6 +1,7 @@
 # SE-코팅(core-shell) vs 입자-혼합 ASSB 양극의 DEM 냉간압밀 — tortuosity·AM damage·percolation + 코팅의 σ_e 차폐 — So (J. Power Sources 2022)
 
-> slug `so2022_dem_compaction_coated_particles_assb` · DOI `10.1016/j.jpowsour.2022.231279` · type `DEM` (결과/적용 논문) · PDF `So_2022_JPowerSources_DEM_Compaction_CoatedParticles_ASSBCathode.pdf` · digested `2026-06-26` · status ✅ · OPEN ACCESS (© 2022 Elsevier)
+> slug `so2022_dem_compaction_coated_particles_assb` · DOI `10.1016/j.jpowsour.2022.231279` · type `DEM` (결과/적용 논문) · PDF `So_2022_JPowerSources_DEM_Compaction_CoatedParticles_ASSBCathode.pdf` · digested `2026-06-26` · status ✅ · OPEN ACCESS (© 2022 Elsevier) · **[우주]**
+<!-- space: scenario= · hyp=H4 · claim=V16 -->
 
 
 

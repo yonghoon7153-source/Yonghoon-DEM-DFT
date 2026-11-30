@@ -27,7 +27,8 @@
 
 # Superior Low-Temperature All-Solid-State Battery Enabled by High-Ionic-Conductivity and Low-Energy-Barrier Interface — Lu, Gong, …, Li, Wu\* (*ACS Nano* **18** (2024) 7334–7345)
 
-> slug `lu2024_lowtemp_assb_li2zro3_interface` · DOI `10.1021/acsnano.3c07023` · type `실험 주도(저온 ASSB + EIS→DRT 분해) + 소형 계산 보조 (VASP-PBE AIMD 10 ps × 4 계면 → M3GNet fine-tune → Li site-energy 프로파일; NEB 0 · MD 확산계수 0 · 실험이 8할)` · PDF `litdb/inbox/113. Lu2024_ACSNano_… .pdf` (본문 12 pp) + `113. Sup) … .PDF` (SI 8 pp: Fig S1–S10 + Table S1–S2) · digested `2026-09-12` · status ✅ · 태그 **[외부]**
+> slug `lu2024_lowtemp_assb_li2zro3_interface` · DOI `10.1021/acsnano.3c07023` · type `실험 주도(저온 ASSB + EIS→DRT 분해) + 소형 계산 보조 (VASP-PBE AIMD 10 ps × 4 계면 → M3GNet fine-tune → Li site-energy 프로파일; NEB 0 · MD 확산계수 0 · 실험이 8할)` · PDF `litdb/inbox/113. Lu2024_ACSNano_… .pdf` (본문 12 pp) + `113. Sup) … .PDF` (SI 8 pp: Fig S1–S10 + Table S1–S2) · digested `2026-09-12` · status ✅ · 태그 **[외부]** · **[우주]**
+<!-- space: scenario=C · hyp=H1,H3 · claim=V12 -->
 
 > elements: Li, Ni, Co, Mn, O, P, S, Cl, Zr, In
 > methods: DFT, AIMD, MLIP

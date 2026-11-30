@@ -1,6 +1,7 @@
 # ⭐frame[5] *사이클 응력* DEM — Understanding mechanical stresses upon solid-state battery electrode cycling using the discrete element method — Alabdali, Zanotto, Chouchane, Ngandjong, Viallet, Seznec, Meng, Franco (Energy Storage Materials 2024)
 
-> slug `dem_mechanical_stresses_ssb_electrode_cycling` · DOI `10.1016/j.ensm.2024.103527` · type `DEM (LIGGGHTS, Hertz; uniaxial+isostatic compaction → cyclic AM expansion/contraction → per-particle stress; σ_el·τ via GeoDict ConductoDict/DiffuDict)` · PDF `DEM_MechanicalStresses_SSB_ElectrodeCycling.pdf` · digested `2026-06-26` · status ✅ · WISHLIST #47 (★ DEM mechanical stresses during CYCLING — frame[5] 사이클축)
+> slug `dem_mechanical_stresses_ssb_electrode_cycling` · DOI `10.1016/j.ensm.2024.103527` · type `DEM (LIGGGHTS, Hertz; uniaxial+isostatic compaction → cyclic AM expansion/contraction → per-particle stress; σ_el·τ via GeoDict ConductoDict/DiffuDict)` · PDF `DEM_MechanicalStresses_SSB_ElectrodeCycling.pdf` · digested `2026-06-26` · status ✅ · WISHLIST #47 (★ DEM mechanical stresses during CYCLING — frame[5] 사이클축) · **[우주]**
+<!-- space: scenario=B · hyp=H4 · claim=V16 -->
 >
 > ## ★★★ 이 논문의 위치 — frame[5] *사이클(작동-시점) 응력* 의 **DEM 경로** (우리가 *압밀*만 보던 시간축의 *직접* DEM 확장) ★★★
 > **Alejandro A. Franco 그룹 (LRCS Amiens + ARTISTIC initiative; +UCSD Shirley Meng + U. Chicago)** 의 **자체 DEM**.  ★ 우리(Yonghoon DEM)는 *제조-시점* 압밀 구조→수송 σ 만 계산하고 **사이클 중 응력 진화는 frame[5] 공백**인데, 이 논문이 **바로 그 칸을 *우리와 같은 종류의 DEM*(LIGGGHTS, Hertz 접촉, 구 입자)으로** 채운다:
