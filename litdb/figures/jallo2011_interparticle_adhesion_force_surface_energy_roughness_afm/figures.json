@@ -1,0 +1,259 @@
+{
+ "slug": "jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 8,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Plot of variation of RT lnVn with number of carbon atoms of linear alkane probes. They determined the indices based on the work of Barysz et al. [36], which is an extension of the Wiener index. This approach [36] ﬁrst requires the formation of a graph and the determination of the matrix distance of the probe molecule. For example, the graph of pentane will result in a 5 × 5 distance matrix and that of chloroform will result in a 4 × 4 distance matrix. Then the weighted values of the elements of the distance matrix are calculated from the atomic numbers of the elements which make up the molecule. For the elements in the diagonal, the weight is calculated from dii = 1 −6 , (4) Zi where Zi is the number of electrons of atom i. For all other elements in the matrix \u0006 dij = kr, (5) kr = 1 × 36 Zi′ · Zj′ , (6) br where br is 1, 2 or 3 if the bond between the atoms is single, double or",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.7,
+    414.2,
+    249.4
+   ],
+   "w": 1562,
+   "h": 792,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.979,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 9,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Plot of RT lnVn with the topographical index of each probe. The n-alkanes fall on a straight line and all the polar probes fall to the left of the line. The free energy of speciﬁc interaction \u0005Gsp is obtained from the difference between the y-value of the polar probe to the corresponding y-value on the n-alkane line. The polar probes are dichloromethane (DCM), diethylether (DEE), tetrahydrofuran (THF), and chloroform.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    58.9,
+    414.2,
+    260.9
+   ],
+   "w": 1563,
+   "h": 843,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.971,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 10,
+   "file": "fig_3.png",
+   "caption": "Figure 3. SEM images of (a) as-received aluminum particles, showing surface asperities, (b) surface asperities of silica coated particles (c) surface features of silane treated particles, and (d) morphology and agglomerates of as-received particles. to the nano-sized particles ﬁlling the sharp features in (a). The magnitude of the surface asperity will either increase or decrease the adhesion force depending on the true contact area between the particles. Images (b) and (c) also show the coating density and uniformity on the surface. The aim of the surface modiﬁcation of the particles is to increase nano-roughness and reduce adhesion force as a result of the reduction in true area of contact. 3.2. Flow Characterization The angle of repose measurements in Fig. 4 show a trend of decreasing cohesiveness from the as-recieved aluminum powder (A1) through the dry coated sample (A7) to",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.5,
+    414.2,
+    450.5
+   ],
+   "w": 1563,
+   "h": 1631,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.18,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 11,
+   "file": "fig_4.png",
+   "caption": "Figure 4. The angle of repose (AOR) of each of the powders. The smaller the AOR value is, the better the ﬂowability.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.2,
+    414.2,
+    241.3
+   ],
+   "w": 1562,
+   "h": 760,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.862,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 12,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Predicted average inter-particle adhesion force for all samples calculated from the DMT model using measured surface energy and surface roughness values.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.1,
+    414.2,
+    248.1
+   ],
+   "w": 1562,
+   "h": 788,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.804,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 14,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Angle of repose vs. granular Bond number Bog for the samples listed in Table 1. The line is a logarithmic ﬁt to the data. The Bond numbers were calculated from the adhesion force predicted from the DMT model. The Bond numbers in (a) were calculated from number average particle size and in (b) were calculated from volume average particle size. The letter C represents cornstarch dry coated with 0.5% silica (R972).",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.3,
+    414.3,
+    500.9
+   ],
+   "w": 1563,
+   "h": 1841,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.937,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 15,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Plot of granular Bond number Bog for as-received (A1), silica coated (A7) and silane treated (A6) aluminium particles. The Bond numbers were calculated from both AFM pull-off force and ad- hesion force obtained from DMT model. For each powder sample, the ﬁrst two bars are the Bond number values estimated based on number average and volume average particle sizes where the adhe- sion force was obtained from the DMT model, while the last two bars are direct AFM measurements of the adhesion force for two different particles in each case (for aluminium, the particle sizes were 6 µm and 9 µm, respectively, while both cornstarch particles were of the same size, 15 µm). ( Num- ber average particle size of aluminum particles ∼4 µm (DMT), volume average particle size of aluminum particles ∼9 µm (DMT), 6 µm aluminum particle (AFM), 10 µm aluminum particle (AFM).) siveness represented by t",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.6,
+    414.3,
+    258.4
+   ],
+   "w": 1563,
+   "h": 829,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.851,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 17,
+   "file": "fig_8.png",
+   "caption": "Figure 8. The relationship between the AOR and basicity/acidity ratio of the surface of the particles. The plot indicates that the more basic the surface of the aluminum powders, the lower the angle of repose which may correlate to better ﬂowability. Note that the abscissa is plotted in a descending order so as to show the similarity with Fig. 6. the AOR and the acid–base characteristic and the fact that these samples fall in four groups; A1, A2, A3–A6 and A7. It also shows that the more basic the particle surface is, the better is the ﬂowability of the powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    59.4,
+    414.3,
+    260.1
+   ],
+   "w": 1563,
+   "h": 837,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.96,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1. Physical properties of the aluminum powders used",
+   "rotated_deg": 0,
+   "bbox": [
+    42.3,
+    67.3,
+    411.3,
+    291.3
+   ],
+   "w": 1538,
+   "h": 934,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.933,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 쪽 위 표 1 (캡션 + 표 + 각주 *) 만"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 12,
+   "file": "tab_2.png",
+   "caption": "Table 2. Values of adhesion and pull-off force of the aluminum and cornstarch particles calculated from the DMT-model and obtained experimentally from AFM, respectively",
+   "rotated_deg": 0,
+   "bbox": [
+    42.3,
+    290.0,
+    411.3,
+    480.0
+   ],
+   "w": 1538,
+   "h": 792,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.937,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 쪽 가운데 표 2 (캡션 + 표) 만"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 16,
+   "file": "tab_3.png",
+   "caption": "Table 3. Values of free energy of speciﬁc interaction (kJ/mol) of the polar probes with the aluminum powders. Dichloromethane (DCM), Di- ethyl ether (DEE) and Tetrahydrofuran (THF)",
+   "rotated_deg": 0,
+   "bbox": [
+    102.3,
+    479.3,
+    351.3,
+    625.7
+   ],
+   "w": 1038,
+   "h": 611,
+   "dpi": 300,
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "blank": 0.899,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 쪽 아래 표 3 (캡션 + 표) 만"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
