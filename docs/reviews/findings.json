@@ -18780,32 +18780,46 @@
   {
    "id": "PV3R-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 RINT2-PV3R-1130 (좁은 재확인 · 리뷰 핀 f508e3a88 · 11-30 반입 6999bd9ee) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_rint2_pv3_fix_recheck_20261130.md",
    "title": "(agy 표기 PV3R-P2-01) 문서 3 §2-1 (ㄱ) sys.setprofile 포착 — CPython 은 예외 언와인드에도 event 'return' (arg None) 을 내고 _assemble 조기 사유 반환 (carbon_junction.py L2790–2795) 에서는 new 가 아직 없으며 반사실 조립 (counterfactual=True) 은 return 사건을 2 회 낸다 → 단순 co_name 비교 · f_locals['new'] 직접 접근은 KeyError · 틀린 프레임 포착 위험",
-   "note": "agy 반례 = verify_rint2_pv3r_1130.py test_q1_setprofile_edge_cases (우리 트리 재현 바이트 같음) · 구현 때 4중 가드 (f_code is CjuncAssembler._assemble.__code__ · f_locals.get('self') is asm · not counterfactual · 정상 반환 arg = 길이 2 튜플 · 'reason' 없음) + try/finally 로 기존 프로파일러 복원 + Ab · At · n 비트 일치 · 0 회 · 2 회 이상 = 거부 · 11-30 그림 스크립트 조수 (task #123 · 1저자 11-30 '미리미리') 에 전달 · 설계 HOLD 사유 아님 (agy GO)"
+   "note": "agy 반례 = verify_rint2_pv3r_1130.py test_q1_setprofile_edge_cases (우리 트리 재현 바이트 같음) · 구현 때 4중 가드 (f_code is CjuncAssembler._assemble.__code__ · f_locals.get('self') is asm · not counterfactual · 정상 반환 arg = 길이 2 튜플 · 'reason' 없음) + try/finally 로 기존 프로파일러 복원 + Ab · At · n 비트 일치 · 0 회 · 2 회 이상 = 거부 · 11-30 그림 스크립트 조수 (task #123 · 1저자 11-30 '미리미리') 에 전달 · 설계 HOLD 사유 아님 (agy GO) · ✅ 11-30 밤 그림 스크립트 조수 (격리 작업 트리 · 시험 먼저 · cherry-pick -x) = scripts/rint2_current_density_figure.py 포착 함수 둘 (is_main_assemble_return · capture_assembler_maps) 의 4중 가드 + try/finally 기존 프로파일러 복원 + 붙잡은 rep · kept · new 로 Ab · At · n · u · v 비트 일치 · 0 회 · 2 회 이상 · 다름 = MAP_* 거부 (구현 460e48e0c) · claimed_fixed (agy 재확인 전 · 합성 자료 시험만 · 실제 그림 런 = 12-05 뒤 1저자 GO)",
+   "claimed_fixed_sha": "460e48e0c",
+   "evidence_tests": [
+    "scripts/test_rint2_current_density_figure.py (시험 먼저 판 d11bd3571 = 11 PASS · 10 FAIL (모듈 없음) · 구현 판 460e48e0c = 81/81 · 끝 판 (출처 블록 46cd34ad6 뒤) = 85/85 · Python 3.8 판 84/84 + O6 N/A (웹앱 모듈 3.10 문법) · 게이트 단계 155)"
+   ]
   },
   {
    "id": "PV3R-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 RINT2-PV3R-1130 (좁은 재확인 · 리뷰 핀 f508e3a88 · 11-30 반입 6999bd9ee) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_rint2_pv3_fix_recheck_20261130.md",
    "title": "(agy 표기 PV3R-P2-02) 문서 3 §2-2 비면 접합 간선 몫 — 부호 합 Σ I_nonface / I_bot 만 보고하면 위 · 아래 반대 방향 전류가 상쇄돼 몫이 0 근처로 숨는다 (DBE S0 비면 접합 41,120 / 115,438 = 35.6 %)",
-   "note": "agy 반례 = +0.4 I_bot · −0.4 I_bot → 부호 합 0.0 vs 절대 합 0.8 (verify_rint2_pv3r_1130.py nonface_cancellation_example · 우리 트리 재현 바이트 같음) · 구현 때 단면별 부호 합 · 절대 합 병기 + 캡션 '셀 |J| 는 복셀 면 및 면-인접 접합만 포함' · 웹앱 표시도 두 몫 · 11-30 그림 스크립트 조수 (task #123) 에 전달"
+   "note": "agy 반례 = +0.4 I_bot · −0.4 I_bot → 부호 합 0.0 vs 절대 합 0.8 (verify_rint2_pv3r_1130.py nonface_cancellation_example · 우리 트리 재현 바이트 같음) · 구현 때 단면별 부호 합 · 절대 합 병기 + 캡션 '셀 |J| 는 복셀 면 및 면-인접 접합만 포함' · 웹앱 표시도 두 몫 · 11-30 그림 스크립트 조수 (task #123) 에 전달 · ✅ 11-30 밤 = 그림 JSON 에 비면 접합 간선 몫을 단면마다 부호 합 Σ I / I_bot 과 절대 합 Σ |I| / I_bot 둘 다 · 모든 단면 최대 (460e48e0c · 키 이름 d009da5d6) · 웹앱 _fieldSourceNote = 같은 두 수 + \"셀 |J| 는 복셀 면 및 면-인접 접합만 포함\" 표지 (8182e048f · 출처 블록 78a54038b) · claimed_fixed (agy 재확인 전)",
+   "claimed_fixed_sha": "8182e048f",
+   "evidence_tests": [
+    "scripts/test_rint2_current_density_figure.py (단면마다 부호 합 · 절대 합 둘 다 · 모든 단면 최대 키 d009da5d6)",
+    "webapp/test_field_joint_ref_source.py (시험 먼저 판 47051dea7 = 7 PASS · 13 FAIL → 고침 판 8182e048f = 20/20 · 출처 블록 판 78a54038b = 21/21 · 게이트 단계 130) · webapp/test_rint2_field_json_viewer.py 7/7 (게이트 단계 131)"
+   ]
   },
   {
    "id": "PV3R-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 RINT2-PV3R-1130 (좁은 재확인 · 리뷰 핀 f508e3a88 · 11-30 반입 6999bd9ee) — Antigravity 표지 · Codex verified 아님 · 같은 결함을 메인이 11-30 1저자 S17 캡처 대조에서 따로 봄 (SELF-207 번호는 쓰지 않고 이 ID 하나로)",
    "opened_in": "docs/reviews/agy_review_rint2_pv3_fix_recheck_20261130.md",
    "title": "(agy 표기 PV3R-P2-03) webapp/static/js/viewer3d.js L10358–10359 — ⚖ 비교 je/ji_field 의 컬러바 글자 기준 케이스 fscT 가 p998 프레임에서도 σ 순서로 골라진다 (색은 j_top 큰 쪽 = 09-22 고침) · 이온 (σ 는 DBE · p99.8 절대값은 SBE 가 큼) 컬러바에 DBE 숫자 · 부제 'case p998 (반대쪽 상단 클립 가능)' 도 p998 (클리핑 없음) 과 안 맞음",
-   "note": "11-30 1저자 S17 (10-20 최종 16 팔 판 · 팔 (0,0,0)) 컬러바 = ×11.4 J_app · 0.218 A/cm² @1V · @1C 36.9 mA/cm² (DBE) ↔ 색 천장 = SBE (×11.6 · ≈0.220 · ≈37.6 · 표 반올림 어림) · S16 (전자) 숫자는 맞음 (DBE 가 σ · p99.8 둘 다 큼) · 부제는 둘 다 틀림 · 고치는 안 = (is1C || isP) ? (mB2 >= mA2) : σ 순서 · 부제 p998 = 'p99.8-max (case A|B) · 클리핑 없음' · 11-30 그림 스크립트 + 웹앱 조수 (task #123) 가 시험 먼저로 고치는 중 · 원고 새 그림 = 문서 3 스크립트 (12-05 뒤) 라 원고 영향은 임시 캡처 컬러바뿐"
+   "note": "11-30 1저자 S17 (10-20 최종 16 팔 판 · 팔 (0,0,0)) 컬러바 = ×11.4 J_app · 0.218 A/cm² @1V · @1C 36.9 mA/cm² (DBE) ↔ 색 천장 = SBE (×11.6 · ≈0.220 · ≈37.6 · 표 반올림 어림) · S16 (전자) 숫자는 맞음 (DBE 가 σ · p99.8 둘 다 큼) · 부제는 둘 다 틀림 · 고치는 안 = (is1C || isP) ? (mB2 >= mA2) : σ 순서 · 부제 p998 = 'p99.8-max (case A|B) · 클리핑 없음' · 11-30 그림 스크립트 + 웹앱 조수 (task #123) 가 시험 먼저로 고치는 중 · 원고 새 그림 = 문서 3 스크립트 (12-05 뒤) 라 원고 영향은 임시 캡처 컬러바뿐 · ✅ 11-30 밤 = viewer3d.js ⚖ 비교 fscT = (is1C || isP) ? (mB2 >= mA2) : σ 순서 · 부제 p998 = \"p99.8-max (case A|B) · 클리핑 없음\" (8182e048f · 시험 먼저 47051dea7) · 그림 조수 커밋 메시지의 \"SELF-207 관찰\" = 이 항목 (원장에 SELF-207 항목 없음 · 번호 건너뜀 · 다음 새 SELF = 208) · claimed_fixed (agy 재확인 전 · 1저자 WSL 웹앱 갱신 뒤 S17 컬러바 글자 확인)",
+   "claimed_fixed_sha": "8182e048f",
+   "evidence_tests": [
+    "webapp/test_field_joint_ref_source.py (시험 먼저 판 47051dea7 = 7 PASS · 13 FAIL → 고침 판 8182e048f = 20/20 · 끝 판 21/21 · 게이트 단계 130)",
+    "webapp/test_field_color_denominator.py 9/9 그대로"
+   ]
   },
   {
    "id": "PV3R-P301",
@@ -18816,6 +18830,76 @@
    "opened_in": "docs/reviews/agy_review_rint2_pv3_fix_recheck_20261130.md",
    "title": "(agy 표기 PV3R-P3-01) viewer3d.js L3428 단일 화면 열류 · Joule 의 세대 추론 _genv = field_scale_e.percentile_basis || field_scale_ion.percentile_basis — 둘 다 없는 비표준 payload (--no-field 로 열류 · Joule 만) 면 옛 점군 p99.8 분기로 떨어진다",
    "note": "현행 mpm_webapp_payload.py 경로에서는 생기지 않는 경계 (agy 원자료 대조) · 고칠 필요 낮음 · 건드리면 시험과 함께"
+  },
+  {
+   "id": "RFIG-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P2-1) scripts/rint2_current_density_figure.py:495-500 검사 2 (단면 보존) 허용폭 tol = 4·γ_N·M 이 |L||φ| 반공간 합 (RA) 에 전역 γ_N 을 곱해 실침대 규모에서 의미가 없어진다 (≈ N × σ 대비 × nz²) — 64×64×96 · 대비 1e5 에서 가운데 단면 전류를 I_bot 의 1 % 빼도 통과 (tol/I_bot 3.1e-2) · 80×80×128 · 대비 2e6 = 0.457 · 검사 4 e_tol (721 · 945) 같은 꼴",
+   "note": "그림 값 자체는 틀리지 않음 (검사 3 · 4 는 기록 비트 대조가 받침 · 검사 2 만 받침 없음 = PV3-P102 로 고친 검사가 실침대 전자 그림에서 사실상 늘 통과) · 재현 probes/probe_tol2.py · probe_tol3.py (메인 재현 = 1 % 통과 같음) · 고칠 안 = r 반올림 항은 _node_check 처럼 행마다 γ_deg · γ_N 은 긴 합 항에만 (또는 보정 합산 + I_bot 상대 문턱) · 대비 큰 중간 격자에서 1 % 빼면 실패하는 시험 먼저 · 그림 런 (12-05 뒤 · 1저자 GO) 전에 고친다 · 실행 우선 (11-16 Q2) = 알려진 한계"
+  },
+  {
+   "id": "RFIG-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P2-2) --no-qualify 개발 자료가 그림 · 캡션 · SVG · 웹앱 field_scale 에 표지 없이 나온다 — 자격 상태는 _read.json · rint2_current_density.<ch>.qualification 에만 (cmd_capture 1386-1387 · section_bundle 1093 · render_figure 1240 이 받지 않음) · 시험 P5 는 자격 통과 침대와 자격 없는 침대를 한 그림에 섞어 rc 0",
+   "note": "재현 probes/probe_noqual.py (메인 재현 = 표지 없음 같음) · 고칠 안 = 자격 상태를 단면 묶음 · field_scale 에 싣고 한쪽이라도 자격 없으면 figure 거부 또는 캡션 · 컬러바 부제 · _fieldSourceNote 에 \"개발 자료 · 자격 미시험\" 표지 · 그림 런 전에 · 시험 먼저 · 실행 우선 = 알려진 한계"
+  },
+  {
+   "id": "RFIG-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P2-3) 그림 출처 블록 · R_j,0 를 사람이 옮겨 적는다 — 설계 문서 3 §2-1 \"R_j,0 = 봉인 사다리 요약에서 도구가 읽는다 · 사람이 옮겨 적지 않는다\" 미구현 (parse_provenance 1351 · qualify 433 · ladder · runner_env_delta 읽기 없음) · --bed SBE 에 DBE 인자 · DBE 팔 JSON 을 주면 통과 · 다른 R_j 사다리 점의 팔 JSON 과 같은 R_j 인자를 주면 통과",
+   "note": "숫자는 자격 시험 (σ 비트 대조) 이 지킴 · 침대 이름 · 킷 · env 표지 · 보정 R_j,0 칸 여부는 미확인 · 고칠 안 = 사슬 기록 · 팔 JSON 매니페스트 (킷 해시 · env 차이 · R_j,0) 대조 · 보정값 = 봉인 사다리 요약에서 읽음 · 그림 런 전에 · 시험 먼저"
+  },
+  {
+   "id": "RFIG-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P3-1 · 2 · 3) 그림 시험 빈칸 셋 — GAMMA 1.5 변이가 세 시험 묶음 모두 통과 (webapp/test_rint2_field_json_viewer.py:158 감마 하드코딩) · 대응 검사 셋 (plate_cells · endpoint_sid · nonjunction_face · 667 · 671 · 676) 을 지워도 85/85 · 한 면을 간선 둘 이상이 건너는 픽스처 없음 (754 행 부호 변이 통과)",
+   "note": "지금 코드는 맞음 (probes/probe_rgb.py t 20,006 점 불일치 0 · probes/probe_facenet.py 다중 간선 면 3 개 독립 대조 차이 0) · 시험만 보강 (변이가 실패하게)"
+  },
+  {
+   "id": "RFIG-P302",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P3-4 · 5 · 6) webapp/static/js/viewer3d.js ⚖ p998 글자 · 동률 · 옛/새 섞임 — 동률 처리 (웹앱 = 4 자리 j_top 같으면 B · 그림 = 정확 p99.8 같으면 A) · 패널 캡션 \"σ-공동\" (10388) · 컬러바 제목 \"σ-joint scale\" (10421) ↔ 새 부제 \"p99.8-max\" · 옛 · 새 payload 를 p998 로 섞으면 _met (10372) 이 j_top 없는 쪽을 σ (S/cm) 로 바꿔 j_top (A/cm²) 과 비교 → 옛 쪽 k ≈ 6e-4 (거의 검게) 인데 새 부제가 \"클리핑 없음\" 단정",
+   "note": "섞임 결함 = 09-22 부터 (새 부제가 드러냄) · 재현 probes/probe_fscT.py (메인 재현 = mixB_nofs 기준 A · k(A) 0.1 인데 부제 case B) · 고칠 안 = 섞인 쌍은 p998 거부 또는 σ 공동으로 · 글자 맞춤 · 동률 규칙 하나 · J7 무작위 시험에 섞인 경우 추가"
+  },
+  {
+   "id": "RFIG-P303",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P3-8) 그림 포착의 메모리 · 시간 [미확인] — 포착이 U·V (항등 검사에만 씀) 와 모든 솔브 결과를 쥔다 · 실침대 (dof 4e7 급) 메모리 · 시간 안 잼",
+   "note": "그림 런 전에 작은 실침대 조각 또는 첫 런에서 RSS · 시간 기록 · 필요하면 U·V 를 검사 뒤 놓기"
+  },
+  {
+   "id": "RFIG-P304",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "내부 반박 리뷰 (독립 조수 · Codex 아님 · agy 아님 · 11-30 밤) — 대상 = 그림 조수 커밋 11 (cdd8d39f5..08c9affa8 → B 반입 d11bd3571..8dda26ce5) · 메인 우리 트리 재현 (P2-1 · P2-2 · P3-6)",
+   "opened_in": "docs/reviews/internal_review_rint2_figure_20261130/README.md",
+   "title": "(내부 P3-9) 그림 스크립트 작은 견고성 — 이온 JSON 에도 접합 몫 줄 (0.0 % · 간선 0) · 접합 범위 문구 · json.dump (1402) allow_nan=False 없음 · --base-payload 가 σ 칸 없는 다른 침대 payload 도 받음 · 가드 ① 은 prof 가 이미 코드 객체를 걸러 중복 (지워도 무해)",
+   "note": "그림 런 전에 함께 고침 (시험 먼저)"
   }
  ]
 }
