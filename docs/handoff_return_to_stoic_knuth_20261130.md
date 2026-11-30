@@ -1,6 +1,6 @@
 # 서브 세션 (pqwtv8) → 본 세션 (stoic) 복귀 인계 (2026-11-30 밤 · 1저자 *"ㅇㅇ 지금까지 얘기했던 부분 잘 받아들여서 오리진 브랜치로 잘 복귀할 수 있도록 해줘"* · *"오늘 밤에 복귀할거니까 push만 잘 해놔줘"* · *"내일 새벽에"*)
 
-> **한 줄**: 서브 세션이 11-25 밤부터 하던 일 전부 (Rint ② R 운영 · agy 반박 처분 · 설계 셋 · 그림 스크립트 · 부록 팔 · litdb 3–5 묶음 · 11-30 주간보고) 를 본 세션 (stoic) 에 돌려준다.  이 문서 커밋 = pqwtv8 의 마지막 커밋이다 (게이트 212 단계 세 조각 = 서브 세션이 이 커밋에서 통과시킨 뒤 push).  서브 세션에 남는 일은 없다 (litdb 큐도 끝 · §3-6).
+> **한 줄**: 서브 세션이 11-25 밤부터 하던 일 전부 (Rint ② R 운영 · agy 반박 처분 · 설계 셋 · 그림 스크립트 · 부록 팔 · litdb 3–5 묶음 · 11-30 주간보고) 를 본 세션 (stoic) 에 돌려준다.  이 문서를 넣은 인계 커밋 (`897561770`) 뒤에 기록 커밋 하나 (DFT 편지 3 · 믹서 introduction 메모 · §4 의 6) 가 더 있고, 그 기록 커밋이 pqwtv8 의 마지막 커밋이다 (두 커밋 모두 게이트 212 단계 세 조각 = 서브 세션이 통과시킨 뒤 push).  서브 세션에 남는 일은 없다 (litdb 큐도 끝 · §3-6).
 
 ## 0. 붙여 넣을 프롬프트 (본 세션 첫 메시지)
 
@@ -8,11 +8,11 @@
 서브 세션 (pqwtv8) 이 하던 일을 돌려준다 (1저자 11-30 밤 "오리진 브랜치로 복귀"). 전부 본 세션 — Rint ② R 운영 (1저자 11-30 밤 = 12-05 기한 없음 · 남은 넘침 점은 kgy 에서 차례로 · 저항 낮게 · 기준 먼저 · 부록 팔 = 나중 · 봉인 판정 = 12 조건 뒤) · 남은 일 = 원고 그림 + methodology · 비 Rint 반입 (agy 실무 창) · 주간보고 · litdb (큐 끝).
 1. git fetch origin claude/stoic-knuth-NObVQ claude/sdcp-dem-manuscript-si-pqwtv8 claude/friendly-meitner-lldvar claude/rint2-seal-20261118
    → origin stoic = 49f60159a (11-25 동결 값) 인지 확인
-   → origin pqwtv8 끝 커밋에 docs/handoff_return_to_stoic_knuth_20261130.md 가 있는지 확인 (없으면 서브 세션 게이트 중 — 아무것도 하지 말고 보고)
+   → origin pqwtv8 끝 트리에 docs/handoff_return_to_stoic_knuth_20261130.md 와 docs/collab/claude_to_agy/20261130-1139_dft-carbon-peel-letter3-design.md 가 둘 다 있는지 확인 (하나라도 없으면 서브 세션 게이트 중 — 아무것도 하지 말고 보고)
    → 49f60159a 가 pqwtv8 끝의 조상인지 확인 → stoic 을 pqwtv8 끝으로 fast-forward push (force 없음 · 게이트 = 서브 세션이 이 커밋에서 212 단계 세 조각 통과 · 다시 불필요)
    → 그 밖이면 아무것도 하지 말고 보고. 봉인 가지 claude/rint2-seal-20261118 = push 금지 그대로.
 2. 재시작 대비: python3 -m pip install -r webapp/requirements.txt "pandas==2.3.3" pytz (--ignore-installed 금지) · bash scripts/setup_kgy_py38.sh
-3. docs/handoff_return_to_stoic_knuth_20261130.md 를 끝까지 읽고 §3 차례대로 이어간다. 첫 일 = Rint ② 읽기 전용 status (kgy · gabia 각 세 줄) 를 1저자에게 청한다 (§3-1 · kgy 시도 22 · gabia 시도 20 이 끝났을 시각).  §6 Q1–Q7 = 1저자 11-30 밤에 모두 정함 (다시 묻지 않는다 · 할 일 = Q2 래퍼 · Q3 요청서 · RFIG 고침).
+3. docs/handoff_return_to_stoic_knuth_20261130.md 를 끝까지 읽고 §3 차례대로 이어간다. 첫 일 = Rint ② 읽기 전용 status (kgy · gabia 각 세 줄) 를 1저자에게 청한다 (§3-1 · kgy 시도 22 · gabia 시도 20 이 끝났을 시각).  §6 Q1–Q7 = 1저자 11-30 밤에 모두 정함 (다시 묻지 않는다 · 할 일 = Q2 래퍼 · Q3 요청서 · RFIG 고침) · Q8 (믹서 원고 v2.5 introduction) = 1저자와 같이 본다 (1저자가 v2.5 Word 를 다시 올림).
 4. 지금 규칙 = CLAUDE.md ★ 2026-11-16 실행 우선 (Q1–Q4) · ★ relay (Codex · agy 손 왕복) + 이 문서 §5. 새 SELF 번호 = 208 부터 (207 건너뜀 · §5). 게이트 = 212 단계 세 조각 (1-148 · 149-162 · 163-212).
 ```
 
@@ -27,7 +27,8 @@
 | 비 Rint (수영 · 믹서 · ibb · 탈압 · LHS · 코팅) | agy 실무 창 (Codex = 토큰 없음) · 반입 = **본 세션** | §3-4 |
 | 주간보고 (12-07) | **본 세션** | 11-30 피드백 = `docs/weekly_report/README.md` §2 · §3-5 |
 | litdb | **본 세션** (큐 끝 · 새 논문 = 1저자 말 뒤) | §3-6 |
-| DFT 별건 — 탄소 두 장 떼기 DEM 요청 (11-30) | **본 세션** (앞 단계 A · B · C = agy 실무 · 반입 = 본 세션) | 회신 · 코드 확인 · 지난 교환 대조 = `docs/dft_request_carbon_peel_20261130.md` · agy 쪽지 `docs/collab/claude_to_agy/20261130-1005_dft-carbon-peel-front-steps.md` · §3-4 · §6 Q6 |
+| DFT 별건 — 탄소 두 장 떼기 DEM 요청 (11-30) | **본 세션** (앞 단계 A · B · C = agy 실무 · 반입 = 본 세션) | 회신 · 코드 확인 · 지난 교환 대조 · 편지 3 (§F) = `docs/dft_request_carbon_peel_20261130.md` · agy 쪽지 셋 `docs/collab/claude_to_agy/20261130-1005_dft-carbon-peel-front-steps.md` · `docs/collab/claude_to_agy/20261130-1021_dft-carbon-peel-addendum-work.md` · `docs/collab/claude_to_agy/20261130-1139_dft-carbon-peel-letter3-design.md` · §3-4 · §6 Q6 · Q7 |
+| 믹서 원고 v2.5 (리포 밖 Word · 본문 + SI) | **본 세션** | 1저자 11-30 밤 = introduction 다시 보기 · §3-4 · §6 Q8 |
 
 ## 2. 가지
 
@@ -78,6 +79,8 @@
 - 반입 = 1저자 "반입" 뒤 · relay 스킬 절차 (ZIP · patch-id · `git am` 또는 `cherry-pick -x` · 위생 · 우리 트리 재현) · 공유 기록 (CLAUDE.md · 원장 · 진행 기록) = Claude 만.
 - **DFT 별건 (탄소 두 장 떼기) 앞 단계 = agy 실무** (1저자 11-30 밤 *"agy에서 우선적으로 진행할 수 있는 부분 있으면 진행해보자"* · 쪽지 `docs/collab/claude_to_agy/20261130-1005_dft-carbon-peel-front-steps.md` · 가지 `agy/carbon-peel-1130`) — A LIGGGHTS 접촉 · 점착 법칙 목록 (읽기 전용) · B 두 구 떼기 (`sjkr` 최대 인장력 ↔ 해석 어림 ↔ JKR 1.5πR*·W · 개발 자료 · 결과 전 예측 먼저) · C 작은 상자 설계 메모 틀 (결과 0 건) · 교차검증 짝 (Codex) 없음 → 반입 때 본 세션이 해석식 대조 · 작은 상자 본 계산 = 요청자 답 뒤 1저자 GO.
   · DFT 쪽 답 (11-30 밤 · `docs/dft_request_carbon_peel_20261130.md` §E) → 덧붙임 쪽지 `docs/collab/claude_to_agy/20261130-1021_dft-carbon-peel-addendum-work.md` (떼는 일 재기 · 결과 전 배수 2.2541 · 0.6141 = Claude 산술 · DFT 어림과 같음 · LAMMPS `jkr` 칸 · 0.449 라벨) · §6 Q7.
+  · DFT 쪽 편지 3 (11-30 밤 · 요청자 답 · 원고 대조 · `docs/dft_request_carbon_peel_20261130.md` §F) → agy 쪽지 셋째 `docs/collab/claude_to_agy/20261130-1139_dft-carbon-peel-letter3-design.md` (입력 표 · 설계 메모에 넣을 것 8 · 접촉 물성 표 · LAMMPS `jkr` 칸 정의 · BPM · 출력 꼴) · Q7 끝 갈래 = (나) 힘 맞춤 (요청자 = σ_max 우선) · 요청자 메시지 원문 · 이름 = 리포 밖 · ZIP = 1저자에게 보냄 (agy 창에 주는 것 = 1저자).
+- **믹서 원고 v2.5** (리포 밖 Word · 본문 + SI · 11-30 오전 독립 조수 채점 4.8 / 10 = 논지 6 · 증거 2 · 그림 3 · 출처 6 · 시제 · 표기 8 · 영어 6 · 참신성 5 · 완성도 2 · Codex 아님) — 1저자 11-30 밤 *"introduction 읽어보니까 너무 억지로 꽉꽉채워놓은 느낌이라서... 이건 오리진 브랜치 돌아가면 좀 확인해보자"* → §6 Q8.  원고 · 고칠 곳 목록 = 서브 세션 컨테이너에만 있음 → 본 세션에서 1저자가 v2.5 Word (본문 · SI) 를 다시 올린다.
 
 ### 3-5. 주간보고 (12-07)
 
@@ -97,6 +100,7 @@
   3. 부록 팔 실행기 조수 3 커밋 (`cherry-pick -x` · 시험 먼저 · 44/44)
   4. 기록 커밋 — 등록 개정 2 · ops README 11-30 밤 · 원장 `PV3R-P201`–`P203` claimed_fixed · 주간보고 정본 11-30 피드백 · 진행 기록 · CLAUDE.md · `check_all.sh` 주석 (실행기 시험 수)
   5. 이 문서 · CLAUDE.md ★ 줄 하나 · 진행 기록 줄 여덟 · 1저자 11-30 밤 결정 (8 조건 먼저 · 3열 · 부록 팔 나중) = ops README 11-30 밤 절 · 부록 팔 등록 §10-4 한 줄 · DFT 별건 (요청 요지 · 코드 확인 · 지난 교환 대조 · 회신 · 앞 단계 · DFT 답 · 검산) + agy 쪽지 둘 · 트랙 문서 머리 한 줄
+  6. 기록 커밋 (인계 커밋 `897561770` 뒤 · pqwtv8 끝) — DFT 편지 3 (`docs/dft_request_carbon_peel_20261130.md` §F · 요지 · 우리 검산 · DFT 답 두 줄) · agy 쪽지 셋째 · 이 문서 머리 · §0 · §1 · §3-4 · §4 · §6 (Q7 끝 갈래 · Q8) · 진행 기록 한 줄
 
 ## 5. 그대로 지킬 규칙 (원문 = CLAUDE.md)
 
@@ -110,4 +114,5 @@
 - ✅ **Q4 그림 조수 질문 다섯** = 1저자 11-30 밤 *"권고대로"* (괄호 안 그대로) (권고 = 괄호): 모집단 밖 고체 (절연 · 판에 안 닿음) = 연회색 단색 (그대로) · 부록 팔 그림의 공동 천장 (침대 짝과 따로) · 단면 위치 = y 가운데 (예) · 옆 표 (SI 로) · 그림 시험을 kgy 판 묶음 `scripts/check_kgy_py38.sh` 에 넣기 (예 · 본 세션).
 - ✅ **Q5 agy 실무 수영 선택 1** = 1저자 11-30 밤 *"이건 알아서 잘 진행되고 있어"* (agy 창에서 진행 중 · 반입 · 교차 확인 뒤 보고) (마찰 설정 + 64 각형 메시로 4 원판 다시) — agy 창에서 1저자 "ㅇㅇ" 대기 (권고 예 · 결과는 반입 · 교차 확인 뒤 보고).
 - ✅ **Q6 DFT 별건 회신 초안 2판** = 보냄 (DFT 답 11-30 밤 받음 · `docs/dft_request_carbon_peel_20261130.md` §E) (`docs/dft_request_carbon_peel_20261130.md` §C · 지금 DEM 에 탄소 · Ag 입자 없음 → 새 작은 모델 · 두 구 떼기로 JKR 떼는 힘 재현 먼저 · §B′ = 지난 점착 교환 1–9 차와 대조 = 어긋남 없음 · 새로 정할 것 = 기준 겹침 · 어느 두 층 (요청자) · 압력 축 순서 (트랙 §5-4) · 시작 시점) — 11-30 밤 1저자 = 앞 단계는 agy 실무로 시작 (§3-4) · 보내는 판 = §C (앞 단계 시작 반영 · 채팅으로 드림 · 보냈는지 = 1저자) · 권고: 그대로 보내고, 요청자 답이 오면 작은 상자 설계 메모 (결과 전) 부터 (GPU 안 씀 · gabia 는 DFT 이완 중).
-- ✅ **Q7 DFT 별건 점착 법칙** = 1저자 11-30 밤 *"권고대로 해"* (두 구 결과 뒤 · LAMMPS `jkr` 이 로컬에서 되면 (가) · 안 되면 요청자가 FEM 에서 먼저 맞출 양 (σ_max 또는 G) 을 듣고 (나) · (다)) · (작은 상자 전 · `docs/dft_request_carbon_peel_20261130.md` §E) — `sjkr` 한 값으로 떼는 힘과 떼는 일을 둘 다 JKR 처럼 못 맞춤 (힘 맞춤 → 일 ×2.25 · 일 맞춤 → 힘 ×0.61 · 산술) → (가) JKR 법칙 코드 (LAMMPS `granular` `jkr` 등) · (나) 힘 맞춤 + G_eff 배수 라벨 · (다) 일 맞춤 + σ_max 배수 라벨.  권고: 두 구 결과 (agy B · A 의 LAMMPS `jkr` 확인) 뒤 정한다 — 로컬에서 `jkr` 이 되면 (가) · 안 되면 요청자가 FEM 에서 먼저 맞출 양 (σ_max 또는 G) 을 듣고 (나) · (다) 가운데.
+- ✅ **Q7 DFT 별건 점착 법칙** = 1저자 11-30 밤 *"권고대로 해"* (두 구 결과 뒤 · LAMMPS `jkr` 이 로컬에서 되면 (가) · 안 되면 요청자가 FEM 에서 먼저 맞출 양 (σ_max 또는 G) 을 듣고 (나) · (다)) · (작은 상자 전 · `docs/dft_request_carbon_peel_20261130.md` §E) — `sjkr` 한 값으로 떼는 힘과 떼는 일을 둘 다 JKR 처럼 못 맞춤 (힘 맞춤 → 일 ×2.25 · 일 맞춤 → 힘 ×0.61 · 산술) → (가) JKR 법칙 코드 (LAMMPS `granular` `jkr` 등) · (나) 힘 맞춤 + G_eff 배수 라벨 · (다) 일 맞춤 + σ_max 배수 라벨.  권고: 두 구 결과 (agy B · A 의 LAMMPS `jkr` 확인) 뒤 정한다 — 로컬에서 `jkr` 이 되면 (가) · 안 되면 요청자가 FEM 에서 먼저 맞출 양 (σ_max 또는 G) 을 듣고 (나) · (다) 가운데.  ✅ 끝 갈래 (편지 3 · 요청자 = FEM 에서 σ_max 먼저 · 11-30 밤) = `jkr` 이 안 되면 (나) `sjkr` 힘 맞춤 + G 에 '접촉 하나 일 ×2.25 (힘 맞춤)' 라벨 (곡선 G 배수는 두 구 확인 뒤) · `jkr` 이 되면 (가) 그대로 (점착 칸 정의가 γ 인지 W 인지 확인 · 두 구 떼기에서 1.5πR*·W).
+- **Q8 믹서 원고 v2.5 introduction** (1저자 11-30 밤 *"너무 억지로 꽉꽉채워놓은 느낌"* · 본 세션에서 같이 보기) — 권고: 1저자가 v2.5 Word 를 올리면 고치기 전에 문단마다 '무엇을 말하나 · 이 논문 주장에 꼭 필요한가 · 뺄지 · 합칠지 · SI 로 보낼지' 한 줄 표를 먼저 드리고, 1저자 확인 뒤 줄인 판 (v2.6) 을 만든다 (교수님 어록 = 갖고 있는 데이터 때려박기 금지 · 큰 그림 · `docs/professor_writing_guidance_20261116.md`).
