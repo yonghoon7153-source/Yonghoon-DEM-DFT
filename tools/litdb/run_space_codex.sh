@@ -24,7 +24,11 @@
 #   NOMARKCHECK=1 — 배포 제한 표지 검사를 건너뛴다. 사용자가 그 PDF 가 공개본임을 직접 확인한 편에만 쓴다.
 #   ENGINE (codex 기본 · openai) · openai 만: MAXOUT (출력 상한 · 기본 100000 · 추론 토큰 포함) · PDF_MODE (auto · file · text) ·
 #     IMG_MAX · IMG_MB (크롭 첨부 장수 · 크기 상한) · FRESH=1 (끝난 응답을 무시하고 다시 보낸다 — 다시 청구) · NOEXTRACT=1 (그림 자르기 건너뜀)
-#   LIST_JSON — 읽기 목록 경로 (기본 litdb/_curation/space_reading_list.json)
+#   LIST_JSON — 읽기 목록 경로 (기본 litdb/_curation/space_reading_list.json · PROFILE=litdb 면 litdb/_curation/api_litdb_list.json)
+#   PROFILE=litdb (2026-11-30 · 사용자 '기존에 있는 논문 에이전트를 codex api로') — 우주 아닌 논문을 기존 논문 에이전트 (litdb-curator 표준
+#     digest) 로 · ENGINE=openai 만 · 도우미 --profile litdb (본보기 = DEM 프로필 [0] 7 · 12 · 13). 목록 항목 = key · slug · title · venue ·
+#     purpose (읽는 목적 → digest '## 0.' 절) · dir (PDF 폴더 · 없으면 Q). PDF = 그 폴더의 '<key>. *.pdf' (SI = 이름에 Sup — 바탕화면 규칙 그대로).
+#     예: PROFILE=litdb ENGINE=openai TOKCAP=… bash run_space_codex.sh 13 c1 c2   (인자 없으면 목록 순서 전부)
 #
 # 배포 제한 표지 검사 (2026-11-29 · Starlink 발표 덱의 숨은 'EXPORT-CONTROLLED … PROPRIETARY & CONFIDENTIAL' 뒤):
 #   Codex 를 부르기 전에 그 편 PDF 글 층 (숨은 글 포함) 을 훑어 export-control · ITAR · EAR99 · proprietary ·
@@ -56,7 +60,12 @@ case "$ENGINE" in
   openai) COSTS="$RUNS/openai_costs.tsv" ;;
   *) echo "ENGINE 은 codex · openai 둘 중 하나 (받음: $ENGINE)"; exit 2 ;;
 esac
-LIST_JSON="${LIST_JSON:-$ROOT/litdb/_curation/space_reading_list.json}"
+PROFILE="${PROFILE:-space}"
+case "$PROFILE" in
+  space) LIST_JSON="${LIST_JSON:-$ROOT/litdb/_curation/space_reading_list.json}" ;;
+  litdb) LIST_JSON="${LIST_JSON:-$ROOT/litdb/_curation/api_litdb_list.json}" ;;
+  *) echo "PROFILE 은 space · litdb 둘 중 하나 (받음: $PROFILE)"; exit 2 ;;
+esac
 PYX="${PYFITZ:-$HOME/.venvs/litdb/bin/python3}"; [ -x "$PYX" ] || PYX=python3
 EXTRACTOR="${EXTRACTOR:-$ROOT/tools/litdb/extract_figures.py}"
 HELPER="${HELPER:-}"
@@ -222,7 +231,47 @@ usd() {  # 입력 캐시 출력 → 달러 (PRICE_* 가 없으면 빈 값)
     'BEGIN{printf "%.4f", ((i-c)*pi + c*pc + o*po)/1e6}'
 }
 
+lmeta() {  # (litdb) key → 줄1 slug · 줄2 제목 · 줄3 서지 · 줄4 읽는 목적 · 줄5 PDF 폴더 (목록에서만 — 손으로 안 적는다) · 없으면 3
+  python3 -I - "$1" "$LIST_JSON" <<'PY'
+import json, re, sys
+key, path = sys.argv[1], sys.argv[2]
+d = json.load(open(path, encoding="utf-8"))
+it = next((i for i in d.get("items", []) if i.get("key") == key), None)
+if it is None or not re.match(r"^[a-z0-9_]+$", it.get("slug") or "") or not (it.get("title") or "").strip():
+    sys.exit(3)
+for k in ("slug", "title", "venue", "purpose", "dir"):
+    print(" ".join(str(it.get(k) or "").split()))
+PY
+}
+
+lkeys() {  # (litdb) 목록 순서대로 key
+  python3 -I -c 'import json,sys; print(" ".join(i["key"] for i in json.load(open(sys.argv[1], encoding="utf-8")).get("items", [])))' "$LIST_JSON"
+}
+
+run_one_litdb() {  # key → 도우미 rc (litdb 프로필 · openai 엔진만 · 표지 검사는 우주 판과 같다)
+  local p="$1" m key t v pu dir f mk mrc oldQ="$Q"; pdfs=()
+  m=$(lmeta "$p") || { echo "== $p 목록 ($LIST_JSON) 에 없음 · 멈춤"; return 3; }
+  key=$(sed -n 1p <<< "$m"); t=$(sed -n 2p <<< "$m"); v=$(sed -n 3p <<< "$m"); pu=$(sed -n 4p <<< "$m"); dir=$(sed -n 5p <<< "$m")
+  [ -f "$ROOT/litdb/papers/$key.md" ] && { echo "== $key digest 이미 있음 · 건너뜀"; return 0; }
+  [ -n "$dir" ] && Q="$dir"
+  if ! collect "$p"; then echo "== $key 자료 파일 없음 ($Q/$p. *) · 건너뜀"; Q="$oldQ"; return 0; fi
+  for f in "$Q/$p. "*.pdf "$Q/$p. "*.PDF; do pdfs+=("$f"); done
+  Q="$oldQ"
+  if [ -z "${NOMARKCHECK:-}" ] && [ "${#pdfs[@]}" -gt 0 ]; then
+    mk=$(marks "${pdfs[@]}"); mrc=$?
+    if [ "$mrc" -eq 0 ]; then
+      printf '%s\n' "$mk" > "$RUNS/${ENGINE}_$key.hold.txt"
+      echo "■ $key 보류 — PDF 글 층에 배포 제한 표지 · digest 안 만듦 (공개 repo 전 사람 확인) · $RUNS/${ENGINE}_$key.hold.txt"
+      head -3 <<< "$mk"; return 0
+    elif [ "$mrc" -ne 1 ]; then
+      echo "■ $key 표지 검사를 못 했다 (rc=$mrc) — 멈춘다 · $(head -1 <<< "$mk")"; return 8
+    fi
+  fi
+  PURPOSE="$pu" run_openai "$p" "$key" "" "$t" "$v"
+}
+
 run_one() {
+  [ "$PROFILE" = litdb ] && { run_one_litdb "$1"; return $?; }
   local p="$1" key="${KEY[$1]:-${ARCH[$1]:-}}" m c t v fl
   [ -n "$key" ] || { echo "== $p 모르는 번호 · 건너뜀"; return 2; }
   [ -f "$ROOT/litdb/papers/$key.md" ] && { echo "== $key digest 이미 있음 · 건너뜀"; return 0; }
@@ -280,8 +329,9 @@ run_openai() {  # p key 주석 제목 서지 → 도우미 rc (0 = digest 씀) �
       || { echo "■ $key 그림 자르기 실패 — 멈춘다 · $RUNS/openai_$key.extract.log"; tail -3 "$RUNS/openai_$key.extract.log"; return 8; }
     echo "   그림 자르기: $(grep -c '"file"' "$ROOT/litdb/figures/$key/figures.json" 2>/dev/null || echo 0) 장 · $RUNS/openai_$key.extract.log"
   fi
-  a=(run --root "$ROOT" --runs "$RUNS" --slug "$key" --space "$3" --title "$4" --venue "$5" --note "SI · 부속:${SI:- 없음}"
+  a=(run --root "$ROOT" --runs "$RUNS" --slug "$key" --title "$4" --venue "$5" --note "SI · 부속:${SI:- 없음}"
      --model "$MODEL" --effort "$EFFORT" --max-output "$MAXOUT" --figures-dir "$ROOT/litdb/figures/$key")
+  if [ "$PROFILE" = litdb ]; then a+=(--profile litdb); [ -n "${PURPOSE:-}" ] && a+=(--purpose "$PURPOSE"); else a+=(--space "$3"); fi
   for f in "${ap[@]}"; do a+=(--pdf "$f"); done
   [ -n "${PDF_MODE:-}" ] && a+=(--pdf-mode "$PDF_MODE")
   [ -n "${IMG_MAX:-}" ] && a+=(--img-max "$IMG_MAX")
@@ -416,6 +466,26 @@ PY
   DRY=1 FAKE_RC=0 run_openai 9z miyazawa2025_iss_assb_demo c t v >/dev/null
   chk "openai: DRY 는 --dry 를 넘기고 RAN 없음" 'grep -qx -- "--dry" "$A" && [ -z "$RAN" ]'
   chk "openai: 가격 · TOKCAP 없으면 1 편 · 있으면 MAX 그대로" '[ "$(MAX=5 openai_max 2>/dev/null)" = 1 ] && [ "$(MAX=5 TOKCAP=9 openai_max)" = 5 ] && [ "$(MAX=5 PRICE_IN=1 PRICE_OUT=2 openai_max)" = 5 ]'
+  chk "openai (space): --space 를 넘기고 --profile litdb 는 안 넘김" 'grep -qx -- "--space" "$A" && ! grep -qx -- "litdb" "$A"'
+  # litdb 프로필 (2026-11-30): 목록 → 폴더의 '<key>. *' (본문 + SI 둘 다 PDF 로) → 도우미 --profile litdb · --purpose · --space 없음
+  mkdir -p "$T/ql"; : > "$T/ql/9L. Main lit.pdf"; : > "$T/ql/9L. Sup) Main lit.pdf"
+  printf '{"items": [{"key": "9L", "slug": "toy_litdb_2026", "title": "Toy  lit", "venue": "J. 2026", "purpose": "압력 · 조성", "dir": "%s"},\n {"key": "9M", "slug": "Bad Slug", "title": "x"}]}\n' "$T/ql" > "$T/l.json"
+  chk "lmeta: slug · 제목 (공백 정리) · 목적 · 폴더" '[ "$(LIST_JSON="$T/l.json" lmeta 9L | sed -n 1p)" = toy_litdb_2026 ] && [ "$(LIST_JSON="$T/l.json" lmeta 9L | sed -n 2p)" = "Toy lit" ] && [ "$(LIST_JSON="$T/l.json" lmeta 9L | sed -n 5p)" = "$T/ql" ]'
+  chk "lmeta: 없는 key · 틀린 slug 는 실패 (음성)" '! (LIST_JSON="$T/l.json" lmeta 9Z >/dev/null) && ! (LIST_JSON="$T/l.json" lmeta 9M >/dev/null)'
+  chk "lkeys: 목록 순서" '[ "$(LIST_JSON="$T/l.json" lkeys)" = "9L 9M" ]'
+  rm -f "$RUNS"/args_*
+  (PROFILE=litdb LIST_JSON="$T/l.json" ROOT="$TROOT" NOMARKCHECK=1 FAKE_RC=0 run_one 9L >/dev/null 2>&1); r=$?
+  local AL="$RUNS/args_toy_litdb_2026.txt"
+  chk "litdb run_one: rc 0 · --profile litdb · --purpose · --space 없음" '[ $r -eq 0 ] && grep -qx -- "--profile" "$AL" && grep -qx litdb "$AL" && grep -qx -- "--purpose" "$AL" && grep -qx "압력 · 조성" "$AL" && ! grep -qx -- "--space" "$AL"'
+  chk "litdb run_one: 본문 · SI 둘 다 PDF 로 · 제목 · 서지" 'grep -qx "$T/ql/9L. Main lit.pdf" "$AL" && grep -qx "$T/ql/9L. Sup) Main lit.pdf" "$AL" && grep -qx "Toy lit" "$AL" && grep -qx "J. 2026" "$AL"'
+  rm -f "$RUNS"/args_*
+  (PROFILE=litdb LIST_JSON="$T/l.json" ROOT="$TROOT" NOMARKCHECK=1 run_one 9Z >/dev/null 2>&1); r=$?
+  chk "litdb run_one: 목록에 없는 key 는 rc 3 · 도우미 안 부름 (음성)" '[ $r -eq 3 ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+  (PROFILE=litdb LIST_JSON="$T/l.json" ROOT="$TROOT" ENGINE=codex OPENAI_API_KEY=x NOMARKCHECK=1 main 9L >/dev/null 2>&1); r=$?
+  chk "litdb main: ENGINE=codex 면 rc 2 · 도우미 안 부름 (음성)" '[ $r -eq 2 ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+  (PROFILE=litdb LIST_JSON="$T/l.json" ROOT="$TROOT" ENGINE=openai OPENAI_API_KEY=x TOKCAP=999999 NOMARKCHECK=1 FAKE_RC=0 main >/dev/null 2>&1)
+  chk "litdb main: 인자 없으면 목록 순서 (9L 돌고 9M 에서 멈춤)" '[ -f "$AL" ]'
+  rm -f "$RUNS"/args_* "$RUNS"/openai_*.state.json "$COSTS"
   # main 고리: digest 없는 실제 목록 key 두 편 (가짜 PDF · 표지 검사 건너뜀)
   : > "$T/q/9a. a.pdf"; : > "$T/q/9b. b.pdf"; KEY[9a]=ascend_horizon; KEY[9b]=nasa_spears_2026
   rm -f "$RUNS"/args_* "$RUNS"/openai_*.state.json "$COSTS"
@@ -449,6 +519,9 @@ PY
 
 main() {
   if [ "${1:-}" = "--selftest" ]; then selftest; exit $?; fi
+  if [ "$PROFILE" = litdb ] && [ "$ENGINE" != openai ]; then
+    echo "PROFILE=litdb 는 ENGINE=openai 만 된다 (codex 지시문은 우주 판)"; exit 2
+  fi
   cd "$ROOT" || exit 1
   mkdir -p "$RUNS" litdb/inbox
   if [ -z "${DRY:-}" ]; then
@@ -461,6 +534,7 @@ main() {
     export PATH="$HOME/.venvs/litdb/bin:$PATH"
   fi
   local order="${*:-$DEFAULT_ORDER}" n=0 p rc
+  [ "$PROFILE" = litdb ] && [ -z "$*" ] && order=$(lkeys)
   [ "$order" = "archive" ] && order="$ARCH_ORDER"
   for p in $order; do
     [ "$n" -ge "$MAX" ] && break
