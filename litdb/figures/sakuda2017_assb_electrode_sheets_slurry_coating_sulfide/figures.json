@@ -1,0 +1,230 @@
+{
+ "slug": "sakuda2017_assb_electrode_sheets_slurry_coating_sulfide",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Classiﬁcation of all-solid-state batteries using in-organic solid electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.9,
+    66.0,
+    349.9,
+    236.9
+   ],
+   "w": 1317,
+   "h": 713,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.825,
+   "manual_crop": "2026-11-30 Claude: 추출기가 캡션 위만 보고 '그래픽 없음' 으로 뺐다 (캡션이 그림 오른쪽 옆) → 쪽 위 래스터 그림 1 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. SEM images of Li3PS4 glass electrolyte particles prepared in this study.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    61.2,
+    288.2,
+    366.1
+   ],
+   "w": 1080,
+   "h": 1271,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.297,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a-c) Optical and (d-f) SEM images of surfaces of (a,d) positive electrode, (b, e) negative electrode, and (c, f) solid electrolyte sheets before pressing. (g, h) Optical images of self-standing SE sheets after punching out and pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.1,
+    61.2,
+    555.2,
+    445.1
+   ],
+   "w": 1081,
+   "h": 1600,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.293,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Impedance proﬁles of all-solid-state half cells with positive elec- trode sheets prepared using two different binders: (a) SEBS and (b) SBS. The measurements were conducted after charging to 3.7 V vs. Li-In, which corresponds to ca. 4.3 V vs. Li+/Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.9,
+    61.4,
+    289.0,
+    457.1
+   ],
+   "w": 1081,
+   "h": 1650,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.918,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Charge–discharge curves of all-solid-state half cells using positive electrode sheets prepared with (a) SEBS and (b) SBS binders.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.9,
+    61.6,
+    556.0,
+    405.2
+   ],
+   "w": 1080,
+   "h": 1433,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.935,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Charge–discharge curves of all-solid-state half cells using a negative electrode sheet prepared with SBS binder. The cycle performance is shown in the inset.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.9,
+    529.1,
+    556.0,
+    722.9
+   ],
+   "w": 1080,
+   "h": 808,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.923,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Figure 7. (a) Charge–dischargvspe curves of a sheet-type all-solid-state full cell. (b) Cross-sectional SEM image of a sheet-type all-solid-state full cell after 10 cycles. to increase the energy density of this cell. The cross-sectional SEM image shows that the electrode and SE were still inhomogeneously distributed on the electrode sheets. It has been reported that homo- geneous dispersion of ﬁne SE particles and SE coatings on electrode active materials facilitates the formation of homogeneous and dense electrode layers.9,19 The cell performance demonstrated in this study was rate limiting, and a small amount of capacity fading was ob- served due to a decrease in the rate performance. We constructed",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    61.6,
+    288.2,
+    424.1
+   ],
+   "w": 1081,
+   "h": 1512,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.635,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Picture of a sheet-type all-solid-state full cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    551.4,
+    266.7,
+    720.8
+   ],
+   "w": 991,
+   "h": 707,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.229,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "s1",
+   "kind": "scheme",
+   "label": "1",
+   "page": 3,
+   "file": "sch_1.png",
+   "caption": "Scheme 1. Preparation procedures of (a) positive electrode, (b) negative elec- trode, and (c) solid electrolyte sheets.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.9,
+    394.6,
+    289.0,
+    732.2
+   ],
+   "w": 1081,
+   "h": 1408,
+   "dpi": 300,
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "blank": 0.805
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p3 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

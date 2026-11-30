@@ -165,6 +165,7 @@ ASSLMB 에서 고체 전해질의 강성이 전극 부피변화를 풀어 주지
 
 ## 🔗 관련 카드
 `oh2026_bimodal_composite_cathode` · `bucci2018_mechanical_instability_interface_delamination` · `bucci2017_chemomech_failure_assb_cycling_czm` · `song2025_porous_argyrodite_modulus_fracture_toughness` · `stallard2022_cathode_mechanical_properties_review` · `minnmann2024_microstructure_porosity_visualization` · `trevisanello2021_sc_pc_ncm_cracking_diffusion` · `hu2024_amorphous_lif_coating_lco_lpscl_interface` · `kim2026_operando_neutron_thick_nmc811_interior_hotspot` (중성자 영상).
+- [`shi2020_assb_cathode_contact_loss_fib_sem_tomography`](shi2020_assb_cathode_contact_loss_fib_sem_tomography.md) — 이 리뷰 ref [118] 의 원 논문 카드 (2.87 → 9.50 vol% = 공극 · 10.4 % = NMC 면적 분모 · 300 MPa 재가압 뒤 약 80 mAh g⁻¹ — 그 카드 §0-1) [메인 세션 연결 2026-11-30]
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

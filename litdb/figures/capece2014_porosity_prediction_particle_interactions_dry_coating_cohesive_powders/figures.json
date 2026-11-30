@@ -1,0 +1,373 @@
+{
+ "slug": "capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. The effect of surface asperities on the granular Bond number for particles of various sizes. The granular Bond number was calculated from Eq. (5b): ρp = 1000 kg/m3, Δγ = 100 mJ/m2, SAC = 100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    51.0,
+    539.7,
+    285.7,
+    712.7
+   ],
+   "w": 979,
+   "h": 722,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.931,
+   "manual_crop": "2026-11-30 Claude: 추출기 '그래픽 없음' 제외 → 오른쪽 단 아래 그림 1 (Bo_g vs d_p) 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Porosity for host particles of various sizes before (solid markers) and after (open markers) dry coating with various guest materials. From Fig. 2, it is clear that dry coating nano-sized guests onto the host particles signiﬁcantly decreases the porosity in all cases except for ascorbic acid. Due to the coarse size of ascorbic acid (dp = 223 μm), dry coating was not necessary in this case as the weight of the ascorbic particles is high enough to overcome the attractive forces and a further decrease in the van der Waals force is unnecessary. Furthermore, ascor-bic acid has already achieved the minimum possible porosity for non-cohesive particles under no consolidation (ε = 0.44 [37]) so any de-crease in inter-particle forces provided by dry coating should not be expected to improve packing behavior. While porosity decreases with ð8Þ increasing host size for host particles prior to",
+   "rotated_deg": 0,
+   "bbox": [
+    323.3,
+    52.3,
+    549.7,
+    224.0
+   ],
+   "w": 944,
+   "h": 717,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.923,
+   "manual_crop": "2026-11-30 Claude: 추출기 '그래픽 없음' 제외 → 오른쪽 단 위 그림 2 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. SEM images of APAP (dp = 11 μm) coated with R972P silica (dg = 16 nm) at a) low magniﬁcation and b) high magniﬁcation and lactose (dp = 15 μm) coated with titania (dg = 21 nm) at c) low magniﬁcation and d) high magniﬁcation.",
+   "rotated_deg": 0,
+   "bbox": [
+    27.7,
+    451.9,
+    558.8,
+    725.4
+   ],
+   "w": 2214,
+   "h": 1141,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.291,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Porosity for select host materials dry coated with guest particles of various sizes.",
+   "rotated_deg": 0,
+   "bbox": [
+    312.0,
+    53.0,
+    543.0,
+    224.3
+   ],
+   "w": 963,
+   "h": 715,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.939,
+   "recrop": "2026-11-30 Claude: 추출기 크롭이 위쪽 (0.75 칸 · APAP d_p=11 µm 범례) 을 잘랐다 → 그림 틀 위까지",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Porosity of all host materials after dry coating as a function of granular Bond number (markers) and prediction of porosity given by Eq. (10) (solid line). ε0 = 0.44, m = 3.09, and n = 0.224.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    535.9,
+    299.6,
+    715.5
+   ],
+   "w": 1097,
+   "h": 750,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.941,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Porosity for ﬂuid energy milled and dry coated ibuprofen for various host particle sizes and guest materials (left) and porosity as a function of granular Bond number with model ﬁtting Eq. (10) (right). ε0 = 0.44, m = 3.09, and n = 0.224.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    53.0,
+    517.3,
+    226.0
+   ],
+   "w": 1865,
+   "h": 722,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.941,
+   "manual_crop": "2026-11-30 Claude: 추출기 '영역 없음' → 쪽 위 두 칸 그림 6 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 8,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Effect of asperity size (top) and work of adhesion (bottom) on porosity pre-dicted by Eq. (10) for various host particle sizes. ε0 = 0.44, m = 3.09, n = 0.224. Top: ρp = 1000 kg/m3, Δγ = 100 mJ/m2, SAC = 100%. Bottom: ρp = 1000 kg/ m3, dg = 20 nm, SAC = 100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.3,
+    399.3,
+    276.7,
+    703.0
+   ],
+   "w": 977,
+   "h": 1267,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.945,
+   "manual_crop": "2026-11-30 Claude: 추출기 '그래픽 없음' → 왼쪽 단 위아래 두 칸 그림 7 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 9,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Effect of surface area coverage (SAC) on porosity predicted by Eq. (10) for various host particle sizes. ε0 = 0.44, m = 3.09, n = 0.224, ρp = 1000 kg/m3, dg = 20 nm, SAC = 100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.3,
+    52.0,
+    286.0,
+    222.3
+   ],
+   "w": 983,
+   "h": 711,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.944,
+   "manual_crop": "2026-11-30 Claude: 추출기 '그래픽 없음' → 왼쪽 단 위 그림 8 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Experimental and predicted model comparison for dry coated host particles (solid markers) and for host particles prior to dry coating (open markers) under as-sumption of a smooth surface (top), a naturally rough surface with asperities of 200 nm (middle), and a naturally rough surface deﬁned by asperities of Eq. (11) with α = 4.0 × 10−4 m0.4, β = 0.6 (bottom). Prediction in porosity was made by Eq. (10): ε0 = 0.44, m = 3.09, n = 0.224. the dry coating process, the van der Waals force and ultimately the po-rosity can be determined. In contrast, assuming a smooth surface for non-dry-coated particles grossly overestimates the predicted porosity in most cases. This observation originates from the overestimation of the van der Waals force for host materials in close contact. In reality, surfaces for these materials are likely to be naturally rough, but cannot be determined in the abse",
+   "rotated_deg": 0,
+   "bbox": [
+    320.7,
+    52.3,
+    552.3,
+    490.7
+   ],
+   "w": 966,
+   "h": 1828,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.939,
+   "recrop": "2026-11-30 Claude: 추출기가 셋째 칸 (Rough Surface) 만 잘랐다 → 세 칸 다",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Asperity size for various particle sizes calculated from Eq. (11): α = 4.0 × 10−4 m0.4, β = 0.6 (solid line) and the asperity size required to increase or to decrease the predicted porosity by 0.02. Porosity calculated by Eq. (10): ε0 = 0.44, m = 3.09, n = 0.224, ρp = 1000 kg/m3, Δγ = 100 mJ/m2, SAC = 100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    27.7,
+    530.8,
+    290.8,
+    706.4
+   ],
+   "w": 1097,
+   "h": 733,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.962,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 Host material properties.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.7,
+    54.7,
+    288.0,
+    205.3
+   ],
+   "w": 1073,
+   "h": 629,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.928,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 왼쪽 단 위 표 1 (캡션 + 표) 만"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 4,
+   "file": "tab_2.png",
+   "caption": "Table 2 Guest material properties.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.7,
+    600.7,
+    288.0,
+    746.7
+   ],
+   "w": 1073,
+   "h": 610,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.938,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 왼쪽 단 아래 표 2 (캡션 + 표) 만"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 4,
+   "file": "tab_3.png",
+   "caption": "Table 3 Fluid energy milling conditions and ibuprofen product properties.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.7,
+    643.3,
+    556.0,
+    746.7
+   ],
+   "w": 1073,
+   "h": 432,
+   "dpi": 300,
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "blank": 0.915,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 오른쪽 단 아래 표 3 (캡션 + 표) 만"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p3 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p3",
+    "p6",
+    "p10"
+   ]
+  },
+  {
+   "key": "f2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p5 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5",
+    "p7"
+   ]
+  },
+  {
+   "key": "f6",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p8"
+   ]
+  },
+  {
+   "key": "f7",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p8",
+    "p9"
+   ]
+  },
+  {
+   "key": "f8",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p9 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8",
+    "p9"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

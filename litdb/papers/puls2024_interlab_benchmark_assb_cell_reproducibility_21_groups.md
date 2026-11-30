@@ -418,6 +418,7 @@ NMC 622 (단결정) · Li₆PS₅Cl · In 박을 21 개 연구 그룹에 보내 
 - 복합 양극 · 수송: `minnmann2021_jes_charge_transport_bottlenecks` ([10]) · `bielefeld2019_microstructural_modeling_composite_cathode` ([16]).
 - 가리킨 카드: `alharbi2026_coupled_design_ultrathin_composite_se_review` ([110]) · `schmitt2026_chemomech_stability_dry_cathode_separator_sheets` ([12]).
 - 🔗 **같은 저자 · 같은 해 (2024) 카드** (이 논문의 공저자가 제1 저자): [`jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`](jeong2024_operando_densification_chemomechanics_se_size_composite_cathode.md) (Min-Gi Jeong · Hatzell · Vishnugopi · Mukherjee — NCM811 복합 양극 SE 입경 · XCT 기공 · 재압축) · [`minnmann2024_microstructure_porosity_visualization`](minnmann2024_microstructure_porosity_visualization.md) (Philip Minnmann · Janek — 복합 양극 기공 시각화) — 이 논문의 그룹 문자와 그 랩의 짝은 원문이 밝히지 않는다.
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`](koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate.md) — 충전 수축 → CAM–SE 접촉 상실 · 계면상 형성 원 논문 (NCM811 · β-Li3PS4 · 임피던스 네 저항)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

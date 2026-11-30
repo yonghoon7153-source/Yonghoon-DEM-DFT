@@ -1,0 +1,399 @@
+{
+ "slug": "horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+  "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 7,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Particle size distributions and macroscopic, as well as SEM images, of mixtures consisting of (b) graphite, (c) LFP, and (d) NCM, sampled at the end of different process steps (I-V).",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.0,
+    563.7,
+    685.0
+   ],
+   "w": 2218,
+   "h": 2647,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.336,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 8,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. (a) Diagram of the total specific energy at each mixing step, (b) table of particle density and Hg-porosity in time step V, diagrams at each time step of (c) bulk porosity, (d) compaction speed, (e) specific electrical resistivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.0,
+    563.6,
+    378.0
+   ],
+   "w": 2218,
+   "h": 1367,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.841,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) Schematic of the calender compaction, (b) schematic of the uniaxial compression test, (c) results of the uniaxial compression test including a diagram of the compression stress, the Heckel-Plot, and a table of significant values from the measurement (mean values from 3 test runs).",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    415.1,
+    563.7,
+    689.7
+   ],
+   "w": 2218,
+   "h": 1145,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.806,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 9,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. (a) Schematic of the shearing in the calender, (b) schematic of the shearing using a ring shear cell, (c) results of the ring shear cell presented in a table.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.2,
+    563.7,
+    285.0
+   ],
+   "w": 2218,
+   "h": 979,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.896,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 10,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) Schematic of the three calendering steps with images of the film on a roll, (b) measurement of film thickness, porosity, electrical resistance and adhesive strength of the free-standing films after each calendering steps.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    428.6,
+    563.7,
+    721.3
+   ],
+   "w": 2218,
+   "h": 1221,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.609,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. (a) Schematic of the lamination process of the free-standing film onto a primed current collector and images of different electrodes, (b) results of adhesive strength, (specific) electrical resistivity and porosity distribution of the electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    463.8,
+    563.7,
+    721.3
+   ],
+   "w": 2218,
+   "h": 1074,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.691,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 Colour code of the electrode mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    58.7,
+    657.9,
+    267.6,
+    730.9
+   ],
+   "w": 872,
+   "h": 305,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.794
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 3,
+   "file": "tab_2.png",
+   "caption": "Table 2 Process steps of the mixing process. Step Components Rotor direction",
+   "rotated_deg": 0,
+   "bbox": [
+    306.6,
+    97.2,
+    420.2,
+    138.8
+   ],
+   "w": 474,
+   "h": 174,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 5,
+   "file": "tab_3.png",
+   "caption": "Table 3 Friction variation in calendering steps for film formation from three different mixtures",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    50,
+    292,
+    208
+   ],
+   "w": 1067,
+   "h": 659,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.891,
+   "recrop": "2026-11-29 Claude 메인 세션: 추출기가 p4 본문 문장 머리의 \"Table 3.\" 를 캡션으로 잡고 진짜 표 (p5 왼쪽 위) 를 중복으로 뺐다 · 쪽 그림 통째 → p5 표 영역으로 다시 자름"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 5,
+   "file": "tab_4.png",
+   "caption": "Table 4 Dry coated electrode properties for cell assembling.",
+   "rotated_deg": 0,
+   "bbox": [
+    36,
+    625,
+    292,
+    748
+   ],
+   "w": 1067,
+   "h": 513,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.905,
+   "recrop": "2026-11-29 Claude 메인 세션: 쪽 그림 통째 (t5 와 바이트 같음) → p5 왼쪽 아래 표 영역으로 다시 자름"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 5,
+   "file": "tab_5.png",
+   "caption": "Table 5 Wet coated anode properties for cell assembling as reference anode. Wet coated anode reference Coating thickness Mass loading Areal capacity Coating density",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    50,
+    560,
+    134
+   ],
+   "w": 1064,
+   "h": 351,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.901,
+   "recrop": "2026-11-29 Claude 메인 세션: 쪽 그림 통째 (t4 와 바이트 같음) → p5 오른쪽 위 표 영역으로 다시 자름"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 10,
+   "file": "tab_6.png",
+   "caption": "Table 6 Porosities from the uniaxial compression test and the films for each mixture at 6.86 MPa. Porosity Check Porosity @ 6.86 MPa/% of uniaxial compression of film",
+   "rotated_deg": 0,
+   "bbox": [
+    305,
+    319,
+    560,
+    412
+   ],
+   "w": 1064,
+   "h": 388,
+   "dpi": 300,
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.924,
+   "recrop": "2026-11-29 Claude 메인 세션: 쪽 그림 통째 → p10 오른쪽 표 영역으로 다시 자름"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure SI-1: SEM images of the active materials graphite (Gr), LFP and NCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    20,
+    100,
+    566,
+    276
+   ],
+   "w": 2276,
+   "h": 734,
+   "dpi": 300,
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.23,
+   "manual_crop": "2026-11-29 Claude 메인 세션: 추출기가 SI 캡션 꼴 'Figure SI-n' 을 못 읽어 0 장 → 캡션 위 그림 영역을 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure SI-2: Particle size distribution of raw active materials graphite (Gr), LFP and NCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    300,
+    532,
+    610
+   ],
+   "w": 1942,
+   "h": 1292,
+   "dpi": 300,
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.915,
+   "manual_crop": "2026-11-29 Claude 메인 세션: 추출기가 SI 캡션 꼴 'Figure SI-n' 을 못 읽어 0 장 → 캡션 위 그림 영역을 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure SI-3: Diagram of the porosity od the powders against the compression stress for prediction of the porosity in free-standing films",
+   "rotated_deg": 0,
+   "bbox": [
+    72,
+    112,
+    400,
+    384
+   ],
+   "w": 1367,
+   "h": 1134,
+   "dpi": 300,
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.896,
+   "manual_crop": "2026-11-29 Claude 메인 세션: 추출기가 SI 캡션 꼴 'Figure SI-n' 을 못 읽어 0 장 → 캡션 위 그림 영역을 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Figure SI-4: Results of electrical resistance (left) and electrical resistivity (right) of the free-standing films of graphite, LFP and NCM mixtures.",
+   "rotated_deg": 0,
+   "bbox": [
+    70,
+    500,
+    515,
+    725
+   ],
+   "w": 1855,
+   "h": 938,
+   "dpi": 300,
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.927,
+   "manual_crop": "2026-11-29 Claude 메인 세션: 추출기가 SI 캡션 꼴 'Figure SI-n' 을 못 읽어 0 장 → 캡션 위 그림 영역을 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure SI-5: Cycle performance data for (a) half-cells with LFP cathodes, (b) half-cells with NCM cathodes, (c) full cells with fully dry-coated electrodes, and (d) full cells with a dry-coated cathode and wet-coated anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    236,
+    530,
+    600
+   ],
+   "w": 1934,
+   "h": 1517,
+   "dpi": 300,
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "blank": 0.825,
+   "manual_crop": "2026-11-29 Claude 메인 세션: 추출기가 SI 캡션 꼴 'Figure SI-n' 을 못 읽어 0 장 → 캡션 위 그림 영역을 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "96fb0d20-95._Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "9314c653-95._Sup_Effect_of_active_material_morphology_on_PTFE-fibrillation_powder_characteristics_and_electrode_properties_in_dry_electrode_coating_processes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 메인 세션: SI 그림 5 장 손 크롭 (manual_crop) · 표 3–6 다시 자름 (recrop — 쪽 그림 통째 · t3 쪽 오인) · OpenAI API 실행 전 크롭 · 캡션 꼬리 정리 (f4 본문 섞임 · f5 · f6 쪽 번호)"
+}

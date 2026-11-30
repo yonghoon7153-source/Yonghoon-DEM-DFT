@@ -1,0 +1,356 @@
+{
+ "slug": "lee2023_dry_processed_sse_film_ptfe_fibrillation_bilayer",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+  "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic showing fabrication process, fabrication parameters, and property evaluation of dry-processed SSE film.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    64.9,
+    555.3,
+    407.9
+   ],
+   "w": 2127,
+   "h": 1430,
+   "dpi": 300,
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.489,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Evaluation of physical and electrochemical properties of SSE films. a,c) Tensile strength and ionic conductivity, and b,d) SEM images of PTFE morphology of SSE films fabricated with different PTFE ratios and calendar loops, respectively. e,g) Tensile strength and f,h) SEM images of PTFE morphology of SSE films fabricated with different fibrillation temperatures and directions, respectively. i) Schematic showing the summary of PTFE mor-phology with different fabrication parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.2,
+    64.9,
+    552.5,
+    492.5
+   ],
+   "w": 2128,
+   "h": 1783,
+   "dpi": 300,
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.397,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Evaluation of cycling stability of SSE films with Li metal anode. Voltage profiles of the first 3 cycles for Li||NCM half-cell assembled with SSE film fabricated using a) 0.2% PTFE, 5 loops, b) 0.2% PTFE, 30 loops, c) 0.5% PTFE, 5 loops, and d) 0.5% PTFE, 30 loops. Black dashed lines represent the first discharge capacity. e) CEs and f) Nyquist plots obtained before cycling of the corresponding half-cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    64.9,
+    555.3,
+    380.5
+   ],
+   "w": 2127,
+   "h": 1316,
+   "dpi": 300,
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.839,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. a) C 1s, b) F 1s, and c) S 2p XPS of dry-processed SSE films at their pristine and reduced states. The spectra of both the Li and cathode sides of the reduced SSE film are collected. d) Schematic showing a proposed reduction mechanism of PTFE in SSE film contacting Li metal. e) FT-IR and f) Raman spectra of pristine and reduced PTFE, and g) DC polarization of reduced and pristine film. h) Schematic showing proposed mechanisms of cell failure.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.2,
+    64.9,
+    552.2,
+    419.9
+   ],
+   "w": 2126,
+   "h": 1480,
+   "dpi": 300,
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.793,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Schematic showing two cell configurations of bilayer SSE films. b,c) Voltage profiles and d,e) first three-cycle CEs of Si||NCM full-cell assembled with BilayerSSE-1 and BilayerSSE-2, respectively. Black dashed lines represent the first discharge capacity. f) Long-term cycling and rest tests showing g) discharge capacity and h) voltage drop of the full-cells assembled with the bilayer SSE film. Note that the capacity fluctuation is due to changes in ambient temperature during the test.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    64.9,
+    555.3,
+    502.8
+   ],
+   "w": 2127,
+   "h": 1826,
+   "dpi": 300,
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.83,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. The SEM image of the as-received PTFE used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    482.0,
+    304.9
+   ],
+   "w": 1660,
+   "h": 996,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.19,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. XRD pattern of the as-received PTFE used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    421.5,
+    528.2,
+    660.2
+   ],
+   "w": 1853,
+   "h": 995,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.985,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Tensile strength measurement setup in an Ar-filled glovebox. The two ends of SSE film were clipped and stretched with a constant speed.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    101.6,
+    531.3,
+    404.0
+   ],
+   "w": 1865,
+   "h": 1261,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.634,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. The method used to isolate PTFE binder from SSE film. First, an SSE film is anchored on carbon tape. Then, SSE film is soaked in water to dissolve SSE. The remaining PTFE binder is probed by SEM after vacuuming-drying at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    531.0,
+    182.0
+   ],
+   "w": 1864,
+   "h": 484,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.399,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 5,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. TGA/DSC of the as-received PTFE used in this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    353.7,
+    494.7,
+    626.7
+   ],
+   "w": 1713,
+   "h": 1139,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.959,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. The top-view SEM images of SSE fabricated with (a) 0.2% PTFE – 5 Loops, (b) 0.2% PTFE – 30 Loops, (c) 0.5% PTFE – 5 Loops, and (d) 0.5% PTFE – 30 Loops.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    244.0,
+    531.3,
+    535.6
+   ],
+   "w": 1865,
+   "h": 1216,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.194,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Evaluation of cycling stability of SSE films with Si anode. Voltage profiles of the first 3 cycles for Si||NCM full-cell assembled with SSE film fabricated using (a) 0.2% PTFE – 5 Loops, (b) 0.2% PTFE – 30 Loops, (c) 0.5% PTFE – 5 Loops, and (d) 0.5% PTFE – 30 Loops. Black dashed lines represent the first discharge capacity. (e) CEs and (f) Nyquist plots obtained before cycling of the corresponding full-cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    137.2,
+    531.0,
+    417.4
+   ],
+   "w": 1864,
+   "h": 1168,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.859,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Cyclic voltammetry of (a) AB/PTFE and (b) AB. A peak around 1.0 V corresponds to the reduction of PTFE, and a small peak around 2.5 V corresponds to the oxidation of LPSCl at the AB-LPSCl interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    531.2,
+    460.4
+   ],
+   "w": 1865,
+   "h": 1644,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.921,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Top-view SEM images of (a) pristine SSE film, (b) Li side, and (c) cathode side of reduced SSE film.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    531.4,
+    609.8
+   ],
+   "w": 1865,
+   "h": 2266,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.44,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. (a), (b) Voltage profiles and (c), (d) CEs of Li||NCM half-cell assembled with Bilayer SSE 1 and 2, respectively. (e) Long-term cycling test of the corresponding half-cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    66.0,
+    531.3,
+    460.4
+   ],
+   "w": 1865,
+   "h": 1644,
+   "dpi": 300,
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "blank": 0.894
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "45a3b6c0-96._Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "a045de4d-96._Sup_Physio_electrochemically_durable_dry_processed_solid_state_electrolyte_films_for_all_solid_state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 5 · SI 그림 S1–S10 추출기 그대로 · 표 없음) · 캡션 정리 = 본문 그림 1 · 2 · 3 · 5 (추출기가 캡션 뒤 본문 문단을 붙여 900 자로 자름 → 캡션 글자 크기 줄만 남김) · SI 캡션 7 개 (S3 · S4 · S6–S10) 뒤 줄 이어 붙임 (SI 가 두 줄 간격이라 추출기가 첫 줄만 잡았다)"
+}

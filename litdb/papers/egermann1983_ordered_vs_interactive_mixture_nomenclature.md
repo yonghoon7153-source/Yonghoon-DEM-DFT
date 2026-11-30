@@ -210,6 +210,7 @@
 - 같은 날 · 'interactive mixture' 를 쓰는 측정 논문: [`begat2004_cohesive_adhesive_balance_partII_fine_particle_delivery`](begat2004_cohesive_adhesive_balance_partII_fine_particle_delivery.md) (Λ₁₂ > 1 = 상호작용 혼합물을 잘 만듦).
 - 혼합 지표: [`chandratilleke2012_particle_scale_mixing_index`](chandratilleke2012_particle_scale_mixing_index.md) (이론 분모 · M > 1 논의) · [`nadeem2023_gnn_mixing_index`](nadeem2023_gnn_mixing_index.md).
 - 이 단신의 참고 [7] 원문 (2026-11-24): [`egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity`](egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity.md) — 무작위 부착 (운반체당 개수 Poisson) → C_dose = 100√(1/n) = 무작위 혼합 C_R (식 6 = 식 2) = 의사무작위 · 정렬 부착 (같은 수) → CV 0 [Hersey] · 기전 미확립 · 'interactive' 낱말 없음 · 'mechanical co-ordination' 없음.
+- 이 단신의 참고 [1] · [2] 원문 [메인 세션 연결 2026-11-30]: [`egermann1980_suggestions_nomenclature_powder_mixtures`](egermann1980_suggestions_nomenclature_powder_mixtures.md) ([1] · ordered = σ < σ_R · pseudorandom 이름 · Table 1) · [`thiel1981_comment_ordered_random_mixture_nomenclature`](thiel1981_comment_ordered_random_mixture_nomenclature.md) ([2] · 유형 / 균일도 두 용어 · 응집체 해체 조건 — L34 의 *“… remain incomplete [2] …”* 는 이 단신의 문장이고 [2] 원문에 그 직문은 없다).
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

@@ -450,6 +450,7 @@
 - 같은 축 (화학-기계 열화 · 접촉 손실): `li2026_electrochemomechanical_coupling_asslmb_review` (같은 원 논문 [60] · [104] 을 다른 수치로 인용) · `kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review` · `oh2026_bimodal_composite_cathode` (operando 압력계측) · `kang2025_toughened_bimodal_nca_lzo` (입경 의존 손상 FEM).
 - 계면 화학 · 안정성: `fan2026_sulfide_assb_stability_review_ECERD2600097` (Naillou 2025 인용) · `haruyama2014_space_charge_layer_oxide_cathode_sulfide_se` (공간전하층 현상 원전 · 정량 없음).
 - 이온 수송 정의: `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact` (τ² 측정) · `kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`.
+- 원 논문 카드 [메인 세션 연결 2026-11-30]: [`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`](ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode.md) (ref [50] · SE 쪽에서 시작하는 탈리튬 전선 · SE 함량 경사) · [`shi2020_assb_cathode_contact_loss_fib_sem_tomography`](shi2020_assb_cathode_contact_loss_fib_sem_tomography.md) (ref [60] · 공극 2.87 → 9.50 vol% · 접촉 손실 10.4 % = NMC 면적 분모 · ‘변형 문턱 ~2.5 %’ 는 원문에 없음 — 그 카드 §0-1)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

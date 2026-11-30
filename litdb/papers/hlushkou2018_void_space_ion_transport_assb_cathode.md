@@ -380,6 +380,7 @@ Li₂S–P₂S₅–LiI 유리 SE (LPSI) 와 LiNbO₃ 코팅 LiCoO₂ (~5 µm) �
 - 정의 묶음: `tjaden2018_tortuosity_review_calculation_approaches` (random walk = voxel flux, D13) · `landesfeind2016_tortuosity_eis_electrodes_separators` (τ = ε·N_M, 제곱 없음 — 같은 관례) · `nguyen2020_electrode_tortuosity_factor` (관통 τ ↔ τ_e — 이 논문은 관통 쪽) · `taufactor_tortuosity_factor_tomography_tool` (복셀 tortuosity factor — τ_diff 와 같은 양, 풀이법만 다름).
 - `bazzoun2026_dem_fem_rnm_ionic` — LPSCl/NMC811 의 FEM 연속체 (접촉 저항 0) ↔ RNM (Holm) ↔ EIS — 이 논문의 "복셀 연속체 ↔ EIS" 와 같은 질문의 LPSCl 판.
 - 같은 묶음 (2026-10-03, 같은 worktree 에서 동시 작성 중 — 이 카드에서 내용 미대조 · 링크 확정은 메인): `kaiser2018_ion_transport_limitations_assb_sulfide_electrodes` (같은 Roling 그룹 · 같은 권 J. Power Sources 396 · Minnmann [25] — 임피던스 → ASSB 유효 이온전도도의 두 번째 실험 경로) · `ender2011_3d_reconstruction_composite_cathode` (복셀 재구성 + Laplace — 결정 11 의 또 다른 선례).
+- 참고 [18] 원 논문 카드 [메인 세션 연결 2026-11-30]: [`inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity`](inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity.md) — 액체 LIB 의 수치 ↔ 실험 유효 이온 · 전자 전도 대조: LCO 양극 재구성 random walk σ^R ≈0.063 ↔ 대칭 셀 ≈0.090 · 흑연 면내 ≈0.048 ↔ 두께 방향 ≈0.019 (영상 기공률 기준 · 방향별).
 
 ## 원문 대조 기록 (이 카드 작성 중 직접 확인한 것)
 - 본문 8 쪽 (p.363–370) 전부 렌더 판독: Eq. 1–3 · 6 · 9 를 확대 렌더로 대조 (Eq. 3 τ_cond = (σ_el/σ_comp)·ε 제곱 없음 · Eq. 9 의 세 등호 · Eq. 6 인쇄형의 지수 자리) · Table 1 · 3 확대 대조 · Fig. 2 · Fig. 7 확대 판독.

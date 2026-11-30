@@ -1,0 +1,733 @@
+{
+ "slug": "ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+  "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Schematics of different mass-loading cathodes in ASSBs and the setup of operando neutron imaging. a Conﬁgurations with different mass-loadings and the inﬂuence factors for the kinetic issues in the thick cathode. b Schematic of the experimental setup of operando neutron imaging. c Schematic of the image calculation process. The results at different states: d before charge, e fully charged, and f fully discharged, presented by the pseudo-color images. Source data are provided as a Source Data ﬁle.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    535.9
+   ],
+   "w": 2138,
+   "h": 2055,
+   "dpi": 300,
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.633,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Operando neutron imaging of the thick cathode in ASSBs. a The average neutron transmission change ratio (Trt/Tr0) ofthe operandoneutron imaging cell as a function of time and the corresponding charge/discharge curve. Pseudo color 2D images of the operando cell at different b state of charge (SoC) and c depth of discharge (DoD); d Zoomed-in neutron transmission change (Trt/Tr0) for the thick cathode layer during the charging process with the corresponding voltage proﬁle. Source data is provided as a Source Data ﬁle. The negative electrode is In–Li. The stack pressure is 50 MPa at a temperature of 15 to 20 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    597.6
+   ],
+   "w": 2138,
+   "h": 2313,
+   "dpi": 300,
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.443,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Electrochemical investigation of the ASSBs with different mass-loading cathodes. Charge and discharge proﬁles of the ASSBs with different mass-loading cathodes of a 3 mg/cm2, b 10 mg/cm2, and c 30 mg/cm2; and the corresponding dQ/dV curves of the ASSBs with different mass-loading cathodes of d 3 mg/cm2, e 10 mg/cm2, and f 30 mg/cm2. g Schematic of the setup for measuring the effective ion conductivity of the composite cathode with the electron block electrode and the geometric deﬁnition of tortuosity. h Schematic of the Li+ ﬂux distribution crossing the thick cathode with faradaic reaction during charge and discharge. Source data are provided as a Source Data ﬁle. The negative electrode is In–Li. The stack pressure is 50 MPa at a temperature of 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    438.6
+   ],
+   "w": 2138,
+   "h": 1650,
+   "dpi": 300,
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.78,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Schematic and evaluation of the three-layer cathode with gradient design. a Schematic of the three-layer cathode with gradient design and b the design details of each layer corresponding to the Li+ ﬂux over the thickness of the cathode. c Comparison of the capacities at different rates for the three-layer cathode, reversed three-layer cathode, and the control group without the gradient design. The comparison of charge and discharge curves at d C/20, e C/10, and f 1 C, and the dQ/dV curves at g C/20 and h C/10. Source data are provided as a Source Data ﬁle. The negative electrode is In–Li. The stack pressure is 50 MPa at a temperature of 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    442.1
+   ],
+   "w": 2138,
+   "h": 1665,
+   "dpi": 300,
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.7,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Electrochemical performances of the high-mass-loading cathodes with the three-layer gradient design. Comparison of the rate performances of ASSBs: a 30 mg/cm2 high-mass-loading LCO cathode with three-layer design and reversed three-layer cathode, and the speciﬁc charge/discharge proﬁles of b the three-layer cathode and c the reversed three-layer cathode. d Comparison of the rate performances of ASSBs with the three-layer cathode and conventional one-layer cathode with 100 mg/cm2 high-mass-loading NMC 811 cathode, and the charge/discharge proﬁles of batteries with e the three-layer cathode and f conventional one-layer cathode. g Comparison of the rate performances of ASSBs with three-layer cathode and traditional one-layer cathode with a 100 mg/cm2 high-mass-loading LCO cathode, and the charge/discharge proﬁles of batteries with h three-layer cathode and i conventional one-layer cathode. Source data are provided as a Source Data ﬁle. The negative electrode is In–Li. The stack pressure is 50 MPa at a temperature of 60 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    457.3
+   ],
+   "w": 2138,
+   "h": 1728,
+   "dpi": 300,
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.846,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure 1. Pictures of the setup of the Operando neutron imaging on Multimodal Advanced Radiography Station (MARS), HFIR beamline CG-1D, at Oak Ridge National Laboratory",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    93.6,
+    549.0,
+    618.6
+   ],
+   "w": 2013,
+   "h": 2189,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.393,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure 2. Charge and discharge profile for the Operando neutron imaging cell with thick cathode (33.3 mg/cm2), and the Operando electrochemical impedance spectroscopies (EISs) collected during cycling. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    88.9,
+    541.6,
+    453.7
+   ],
+   "w": 1982,
+   "h": 1521,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.894,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure 3. Voltage profiles for the Operando neutron imaging cell operated (a) at the beamline with a variable room temperature (around 20°C), and (b) at the home lab with a constant temperature of 25°C.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    88.9,
+    549.0,
+    378.0
+   ],
+   "w": 2013,
+   "h": 1205,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.974,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Figure 4. Schematic of the sampling area for the neutron imaging analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    526.6,
+    326.3
+   ],
+   "w": 1921,
+   "h": 1085,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.8,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure 5. Average neutron transmission change ratio (Trt/Tr0) of the thick cathode as a function of time and the corresponding voltage curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    369.4,
+    567.5,
+    553.8
+   ],
+   "w": 2091,
+   "h": 769,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.393,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Figure 6. Simulated SOC vs position and time during charge/rest. There is some evening out of the SOC locally, but not enough to create a uniform distribution in the cathode of this thickness. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    284.8
+   ],
+   "w": 2013,
+   "h": 912,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.481
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Figure 7. Zoomed-in neutron transmission change (Trt/Tr0) for the thick cathode layer during discharge process. The color quickly turns to green after 23 hours due to the effect of 6Li+.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    341.4,
+    549.0,
+    533.3
+   ],
+   "w": 2013,
+   "h": 801,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.469,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Figure 8. The average neutron transmission change ratio (Trt/Tr0) of the Operando neutron imaging cell with 16.7 mg/cm2 cathode as a function of time and the corresponding charge/discharge curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    290.3
+   ],
+   "w": 2014,
+   "h": 935,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.551,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Figure 9. Zoomed-in neutron transmission change (Trt/Tr0) for the thin cathode layer during charge and discharge process.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    378.4,
+    545.3,
+    523.7
+   ],
+   "w": 1999,
+   "h": 606,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.566
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Figure 10. Cycling stability of the composite cathode with the carbon nanofibers, the cells were initialized at C/10 for the first cycle and then cycled at 2C. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    555.1,
+    320.7
+   ],
+   "w": 2038,
+   "h": 1062,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.886
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 10,
+   "file": "fig_S11.png",
+   "caption": "Supplementary Figure 11. Critical current density (CCD) test for the In-Li anode. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    539.9,
+    275.2
+   ],
+   "w": 1976,
+   "h": 872,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.895,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Supplementary Figure 12. Voltage profile of the CCD test for the In-Li anode. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    383.8,
+    542.6,
+    593.1
+   ],
+   "w": 1987,
+   "h": 873,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.934
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 11,
+   "file": "fig_S13.png",
+   "caption": "Supplementary Figure 13. Simulations of local particle surface SOC and particle average SOC as a function of position charged at a. C/2 and b. 2C. The surface state of charge decreases as compared to the average state of charge for the higher charge rate due to increased gradients in SOC within the particle. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    548.9,
+    253.1
+   ],
+   "w": 2013,
+   "h": 780,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.846
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 11,
+   "file": "fig_S14.png",
+   "caption": "Supplementary Figure 14. Simulations of local particle surface SOC and particle average SOC as a function of position for electrodes with a mass loading of a. 3 mg/cm2, 10 mg/cm2, and 30 mg/cm2. All were charged at C/2. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    381.7,
+    549.0,
+    520.9
+   ],
+   "w": 2014,
+   "h": 581,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.875
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 12,
+   "file": "fig_S15.png",
+   "caption": "Supplementary Figure 15. Voltage vs specific capacity for NMC electrode with mass loadings of a. 3 mg/cm2, b. 10 mg/cm2, and c. 30 mg/cm2 charged at several C-rates. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    211.9
+   ],
+   "w": 2014,
+   "h": 608,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 12,
+   "file": "fig_S16.png",
+   "caption": "Supplementary Figure 16. Simulated dQ/dV analysis for a. 3 mg/cm2, b. 10 mg/cm2, and 30 mg/cm2 mass loadings charged at different rates. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    301.5,
+    549.0,
+    445.7
+   ],
+   "w": 2014,
+   "h": 601,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 13,
+   "file": "fig_S17.png",
+   "caption": "Supplementary Figure 17. Simulated SOC distribution in the three layer design, reversed three layer design, and conventional design for an NMC cathode charged at C/2 with a mass loading of 30 mg/cm2. There is a clear increase in local SOC at the cathode/SE interface. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    292.1
+   ],
+   "w": 2014,
+   "h": 943,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 14,
+   "file": "fig_S18.png",
+   "caption": "Supplementary Figure 18. Rate and cycling performance of thin LCO cathode (3 mg/cm2 with 65 wt% of LCO). Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    546.9,
+    317.9
+   ],
+   "w": 2005,
+   "h": 1050,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.884
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 14,
+   "file": "fig_S19.png",
+   "caption": "Supplementary Figure 19. (left) dQ/dV curves of the ASSBs with 3 mg/cm2 LCO cathode from C/10 to 2C and (right) zoom-in dQ/dV curves. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    390.7,
+    546.0,
+    594.1
+   ],
+   "w": 2000,
+   "h": 848,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.935,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 15,
+   "file": "fig_S20.png",
+   "caption": "Supplementary Figure 20. The rate performance of ASSBs with the 30 mg/cm2 three-layer cathode to the cell fail. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.0,
+    318.8
+   ],
+   "w": 2013,
+   "h": 1054,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.927,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 15,
+   "file": "fig_S21.png",
+   "caption": "Supplementary Figure 21. The rate performance of ASSBs with the 100 mg/cm2 three-layer cathode to the cell fail. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    391.8,
+    530.0,
+    653.3
+   ],
+   "w": 1934,
+   "h": 1091,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.943,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 16,
+   "file": "fig_S22.png",
+   "caption": "Supplementary Figure 22. Charge/discharge profiles from cycle 34 to 43 of the battery with 30 mg/cm2 three-layer LCO cathode. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    544.6,
+    315.7
+   ],
+   "w": 1995,
+   "h": 1041,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.945
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 16,
+   "file": "fig_S23.png",
+   "caption": "Supplementary Figure 23. Charge/discharge profiles from cycle 29 to 34 of the battery with 30 mg/cm2 three-layer LCO cathode. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    376.3,
+    544.6,
+    627.0
+   ],
+   "w": 1995,
+   "h": 1046,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.957
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 17,
+   "file": "fig_S24.png",
+   "caption": "Supplementary Figure 24. Equilibrium potential of NMC811 used in p2D model. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    101.6,
+    541.3,
+    284.4
+   ],
+   "w": 1981,
+   "h": 762,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.976
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 17,
+   "file": "fig_S25.png",
+   "caption": "Supplementary Figure 25. Simulated voltage profiles vs. specific capacity for three-layer, reversed-three layer and conventional designs at C/10 (left), C/2 (middle) and 1C (right). Trends of improved charging capacity of the three-layer design are indicated with arrows. Source data are provided as a Source Data file.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    349.6,
+    549.0,
+    488.0
+   ],
+   "w": 2013,
+   "h": 578,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 18,
+   "file": "tab_S1.png",
+   "caption": "Supplementary Table 1. Neutron attenuation coefficients for nature Li, Li isotopes, and other materials",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    65.7,
+    534.3,
+    423.4
+   ],
+   "w": 1948,
+   "h": 1491,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.959
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 19,
+   "file": "tab_S2.png",
+   "caption": "Supplementary Table 2. Modeling parameters for Newman P2D model of NMC811 with catholyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    65.3,
+    544.0,
+    696.7
+   ],
+   "w": 1988,
+   "h": 2810,
+   "dpi": 300,
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "blank": 0.947,
+   "pages": [
+    19,
+    20
+   ],
+   "recrop": "2026-11-29 Claude 조수: 표가 다음 쪽으로 이어짐 (p.20 첫 줄 'Electrode electric conductivity 0.1 S/m' + 표 끝 가로줄) 을 추출기가 놓침 · 오른쪽 경계 514.6 pt 가 표 가로줄 (x 71–540) 을 자름 → 2 조각 세로 쌓기로 다시 렌더: p.19 clip x 67.0–544.0, y 65.3–696.7 (캡션 ~ 'Anodic/cathodic transfer coefficient' 줄 · 아래 가는 줄 691.0) + 12 px 흰 띠 + p.20 clip x 67.0–544.0, y 66.0–106.0 (이어진 줄 · 표 끝 굵은 줄 102–103), 300 dpi (bbox = 첫 조각)"
+  },
+  {
+   "key": "v1_16",
+   "kind": "movie_frame",
+   "label": "Video S1 t=16 s",
+   "page": null,
+   "file": "vid_S1_t16s.png",
+   "caption": "Supplementary Movie 1 (inbox file 'Sup2', AVI H.264 960×720 px, 10 fps, 360 frames, 36 s; the paper: 'a pseudo-color video that depicts the transmission change over the charge and discharge process'), frame 160 = t = 16 s: pseudo-color Trt/Tr0 image (colour bar 0.61–1.28, as in Fig. 2b,c) with a blue band (Trt/Tr0 > 1, transmission increase) along the lower edge — appears to be the charging stage (cf. Fig. 2b); the paper gives no mapping from video time to cell time.",
+   "rotated_deg": 0,
+   "w": 880,
+   "h": 544,
+   "src": "e7268265-105._Sup2_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.avi",
+   "blank": 0.015,
+   "manual_crop": "2026-11-29 Claude 조수: ffmpeg 로 프레임 하나를 뽑음 (select n=160 · 10 fps · 360 프레임 · 36 s · 960×720) → 검은 바탕 밖 여백을 잘라 그림 + 색 막대 영역 (x 72–952 · y 168–712 px) 만 남김 · 크기 바꿈 없음 (영상 파일은 커밋하지 않는다)"
+  },
+  {
+   "key": "v1_35",
+   "kind": "movie_frame",
+   "label": "Video S1 t=35.9 s",
+   "page": null,
+   "file": "vid_S1_t35s.png",
+   "caption": "Supplementary Movie 1 (inbox file 'Sup2', AVI H.264 960×720 px, 10 fps, 360 frames, 36 s), last frame 359 = t = 35.9 s: pseudo-color Trt/Tr0 image (colour bar 0.61–1.28) with a red–magenta region (Trt/Tr0 < 1) spread from the upper layer into the middle — appears to be the end of discharge (cf. Fig. 2c and the main text: 6Li+ front entering the SE from the anode side during discharge); the paper gives no mapping from video time to cell time.",
+   "rotated_deg": 0,
+   "w": 880,
+   "h": 544,
+   "src": "e7268265-105._Sup2_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.avi",
+   "blank": 0.015,
+   "manual_crop": "2026-11-29 Claude 조수: ffmpeg 로 프레임 하나를 뽑음 (select n=359 · 10 fps · 360 프레임 · 36 s · 960×720) → 검은 바탕 밖 여백을 잘라 그림 + 색 막대 영역 (x 72–952 · y 168–712 px) 만 남김 · 크기 바꿈 없음 (영상 파일은 커밋하지 않는다)"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c52c2ff7-105._Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "7c8cb1dd-105._Sup1_Operando_neutron_imaging-guided_gradient_design_of_Li-ion_solid_conductor_for_high-mass-loading_cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 다시 자름 (recrop) = 표 S2 (p.20 으로 이어진 마지막 줄 · 표 끝 가로줄을 놓치고 오른쪽 가로줄이 잘림 → p.19 + p.20 2 조각 세로 쌓기 · pages [19, 20]) · 손 크롭 (manual_crop) = Supplementary Movie 1 정지 화면 2 장 (inbox 'Sup2' .avi · ffmpeg 프레임 160 · 359 · kind movie_frame · 영상 파일은 커밋 안 함) · 캡션 정리 = 본문 그림 1–5 (두 단에 걸친 캡션의 오른쪽 단을 추출기가 놓침 → 두 단 합침 · 그림 5 = 1,044 자 전부 · 900 자 자름 안 함) · 표 S1 · S2 (표 칸 글 섞임 → 표 제목만) · SupZ xlsx 25 · README = 원자료 (크롭 대상 아님)"
+}

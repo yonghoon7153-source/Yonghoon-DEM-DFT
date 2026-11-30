@@ -1,0 +1,420 @@
+{
+ "slug": "walther2020_carbon_additive_decomposition_thiophosphate_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+  "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (A) Charge and discharge curves for the ﬁrst and the hundredth cycle of a Li|β-Li3PS4|LiNi0.6Co0.2Mn0.2/β-Li3PS4 ASSB with 3 wt % and without (w/o) VGCF in the composite cathode. (B) Charge and discharge capacity and Coulomb eﬃciency as a function of the cycle number. Adding VGCF results in higher initial capacities, but at the same time in a signiﬁcantly increased capacity fading.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    336.0
+   ],
+   "w": 2151,
+   "h": 1138,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.9,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (A) XP spectra of the S 2p and P 2p signals for cycled and uncycled composite cathodes with and without VGCF after surface cleaning. Reference spectra for β-Li3PS4 are shown at the bottom. The pass energy was 23.50 eV in all cases. A Shirley background and GL(30) line shapes were used for signal ﬁtting. The XP spectra were normalized in relation to the respective signal maximum to be able to compare the contributions of the signal components more easily. (B) Comparison of the relative amounts of the S 2p components for the ﬁve samples. (C) Mean signal position of the oxidized species (Sox,1 and Sox,2) as a function of the S 2p signal fraction. The mean and median values for the S0 signal were calculated from values in the NIST database for elemental S.29 With increasing fraction of oxidized species (corresponding to an increasing degree of decomposition), the mean signal positi",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    383.8
+   ],
+   "w": 2151,
+   "h": 1337,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.831,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. ToF-SIMS mass spectra for negatively charged fragments, which can be assigned to carbon, NCM, and transition metal sulﬁdes. Shown are measurements on the composite cathode surface. The primary ion gun was operated in spectrometry mode (bunched mode) by using Bi3 + (25 keV) as primary ion species. Five mass spectra were measured for each sample to ensure reproducibility of the results and to discuss the dependence of the mass spectra on the position of the measurement spot. Accordingly, the cycled composite cathode without VGCF shows the strongest dependence on the spot position for all samples. Carbon and NCM signals tend to decrease due to battery cycling, indicating a degradation layer formation on NCM and VGCF. Accordingly, the degradation layer shields the analysis beam from the NCM and VGCF under static measurement conditions. At the same time, we do not see evidence for t",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    250.8
+   ],
+   "w": 2151,
+   "h": 782,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.737,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. ToF-SIMS mass spectra for fragments that can be assigned to phosphates, sulfates/sulﬁtes, and polysulﬁdes. Shown are measurements of the composite cathode surface. Battery cycling leads in both cases (with and without VGCF, light blue and gray) to an increase in fragments that can be assigned to phosphates. At the same time, the PS−fragment decreases, indicating damage in the anion lattice of the SE in both cases. Interestingly, sulfate/sulﬁte fragments (SO2 −and SO3 −) increase after battery cycling without VGCF, whereas they nearly vanish with VGCF. Signals for fragments which indicate polysulﬁdes (S2 −, S3 −, S4 −are shown in Figure 4; S6 −, and S8 −are shown in the Supporting Information) increase in both cases but are more pronounced in the case with VGCF.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    257.3
+   ],
+   "w": 2151,
+   "h": 810,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.776,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. ToF-SIMS measurements on 45° crater sidewalls for cycled and uncycled composite cathodes with and without VGCF. On the right side, a scheme of the crater analysis is shown with a secondary electron (SE) image of a FIB crater. On the left side, secondary ion images of the crater sidewalls are shown. In the secondary ion images, the individual components (NCM, VGCF, and the degradation layer) can be clearly distinguished from each other by their speciﬁc fragments. Weak phosphate fragments intensities (red) are already detected in the uncycled composite cathodes. A signiﬁcant increase in phosphate fragments can be seen as a result of cell cycling in both cases (with and without VGCF). ROI analyses support the conclusion of an increase in phosphate and polysulﬁde fragments also for the bulk material (see the Supporting Information).",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    129.7,
+    306.5,
+    275.1
+   ],
+   "w": 1051,
+   "h": 607,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.374,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Scheme showing the overlapping degradation eﬀects within the composite cathode based on NCM, thiophosphate SE, and carbon additives due to battery cycling. These include decomposition reactions at the interfaces of the SE toward (i) the current collector, (ii) the active material, and (iii) the carbon-based conductive additive. All interfaces must be addressed to prevent thiophosphate-based solid electrolytes from decomposition reactions.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    246.5
+   ],
+   "w": 2151,
+   "h": 765,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.611,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Reaction scheme for the electrochemically driven NCM/SE interfacial reaction during battery charging under the formation of transition metal sulﬁdes (MS) as intermediate products. Basic assumptions for the reaction equations are given on the top. Reactions of the SE with the NCM material can lead to the formation of diﬀerent phosphates, sulfates, and polysulﬁdes. For the polysulﬁdes (marked in green), various combinations with diﬀerent sulfur chain length Sn are often possible to meet the stoichiometry. If this is the case, these species are labeled with the term “mixture of”. Combinations of the equations can lead to an increase in polysulﬁde chain length.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.5,
+    63.2,
+    570.5,
+    283.7
+   ],
+   "w": 2151,
+   "h": 920,
+   "dpi": 300,
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.582,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Scanning electron micrographs showing the microstructure and the morphology of the solid electrolyte β-Li3PS4 and the active material NCM622. A) Overview image of the solid electrolyte, B) Large-magnification image of the solid electrolyte, C) Overview image showing the particle size distribution, D) Large-magnification image of single NCM622 secondary particles formed by several primary particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    539.6
+   ],
+   "w": 2481,
+   "h": 2141,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.411,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Charge and discharge curve for the first cycle of a Li | β-Li3PS4 | LiNi0.6Co0.2Mn0.2/β-Li3PS4 ASSB cell with 3.8 wt % VGCF in the composite cathode. The slope at the beginning of the first charge curve is smaller compared to the reference without VGCF, indicating an increase in side reactions. Additionally, the charge and discharge capacity are further increased compared to the sample with 3 wt % VGCF, supporting the hypothesis of further capacity contributions due to decomposition reactions.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    392.1
+   ],
+   "w": 2481,
+   "h": 1526,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.958,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XP spectra of the O 1s, Li 1s and C 1s signals of a β-Li3PS4 reference and the (un)cycled composite cathodes. The pass energies ranged between 23.50 eV (O 1s, C 1s) and 29.35 eV (Li 1s). Signal fitting was performed using a Shirley background and GL(30) line- shapes.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    518.5
+   ],
+   "w": 2481,
+   "h": 2053,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.86,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Cyclic voltammogram for a In | β-Li3PS4 | VGCF/β-Li3PS4 cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    378.4
+   ],
+   "w": 2481,
+   "h": 1469,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.955,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. XP spectra of the S 2p, P 2p and O 1s signals of the VGCF/SE composite before and after the CV experiment. The pass energy was 23.50 eV in all cases. A Shirley background and GL(30) line shapes were used for signal fitting. The XP spectra were normalized by the respective signal maximum in order to be able to compare the contributions of the signal components more easily.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    370.0,
+    595.3,
+    621.0
+   ],
+   "w": 2481,
+   "h": 1047,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.846,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 12,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Negatively charged fragments from depth profiles measured with the primary ion gun operated in spectrometry mode (25 keV Bi3+) and Cs+ (2 keV) as sputter species. The intensities are normalized to the total ion signal.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    352.9
+   ],
+   "w": 2481,
+   "h": 1363,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.83,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 13,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Li−, S3O−, S6− and S8− fragments from surface spectra measured with the primary ion gun operated in spectrometry mode using 25 keV Bi3+ primary ions. For each sample, five mass spectra were measured at different surface positions to ensure reproducibility of the results. The intensities are normalized to the total ion signal.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    320.8,
+    595.3,
+    657.2
+   ],
+   "w": 2481,
+   "h": 1403,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.846,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 15,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Scheme of the region-of-interest (ROI) analysis procedure for the multiplied (PO2−· PO3−) signal. After defining a threshold in the (PO2−·PO3−) secondary ion image (middle picture), the number of pixels within this threshold and the signal intensities of interest were determined and semiquantitative analysis was performed afterward.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    595.3,
+    269.3
+   ],
+   "w": 2481,
+   "h": 1015,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.73,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 17,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Reaction scheme for the electrochemically driven NCM/SE interfacial reaction during battery charging under the formation of a rock-salt like NiO phase. Basic assumptions for the reaction equations are given on the top. Reactions of the SE with the NCM material can lead to the formation of different phosphates, sulfates as well as polysulfides. For the polysulfides (marked in green), various combinations with different sulfur chain length Sn are often possible to meet the stoichiometry. If this is the case, these species are labeled with the term \"mixture of\".",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    319.2,
+    595.3,
+    620.5
+   ],
+   "w": 2481,
+   "h": 1256,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.643,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 15,
+   "file": "tab_S1.png",
+   "caption": "Table 1. ROI analysis results for the FIB crater sidewalls. The multiplied (PO2−·PO3−) secondary ion image normalized to the total ion secondary ion image was used with a signal threshold of 5% - 100%. The number of pixels and the total counts (TC) within this threshold were determined. The results show that the signal intensity of phosphate fragments increases due to battery cycling with and without VGCF confirming the XPS results and the ToF-SIMS surface analysis and depth profiling results.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    372.3,
+    532.6,
+    675.2
+   ],
+   "w": 1946,
+   "h": 1263,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.802
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 16,
+   "file": "tab_S2.png",
+   "caption": "Table 2. ROI analysis results for the FIB crater sidewalls. The S3− (A) and the multiplied (S3−· S4−) (B) secondary ion image normalized to the total ion secondary ion image was used with a signal threshold of 5% - 100%. The number of pixels and the total counts (TC) within this threshold were determined. The results show the tendency of an increase in polysulfide fragments due to battery cycling. Due to the FIB damage, the increase is not very strong (factor 1.1 – 1.7). Nevertheless, the data suggest that polysulfide formation is more pronounced with VGCF further supporting the XPS and ToF-SIMS results.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    65.1,
+    532.5,
+    605.8
+   ],
+   "w": 1945,
+   "h": 2254,
+   "dpi": 300,
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "blank": 0.785
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "9e800b46-106._Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "6ebf4a9e-106._Sup_Influence_of_carbon_additives_on_the_decomposition_pathways_in_cathodes_of_lithium_thiophosphate-based_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 7 · SI 그림 S1–S9 · SI 표 1–2 추출기 그대로 · SI 표는 SI 번호 S1 · S2 로 표지) · 캡션 정리 = 본문 그림 1 · 4 · 6 · 7 (캡션과 본문이 같은 글자 크기 → 캡션 뒤 본문 · 방법 문단 섞여 900 자 자름 → 줄 폭으로 캡션 줄만)"
+}

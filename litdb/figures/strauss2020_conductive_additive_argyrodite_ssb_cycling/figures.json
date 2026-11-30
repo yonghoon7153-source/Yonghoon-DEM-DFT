@@ -1,0 +1,314 @@
+{
+ "slug": "strauss2020_conductive_additive_argyrodite_ssb_cycling",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+  "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Rietveld analysis of the XRD pattern for the Li6PS5Cl solid electrolyte. Asterisks denote impurities. The inset is a low-magniﬁca- tion SEM image of the as-prepared solid electrolyte powder.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    526.6,
+    558.8,
+    696.7
+   ],
+   "w": 1091,
+   "h": 709,
+   "dpi": 300,
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.691,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a and b) Top-view SEM images at diﬀerent magniﬁcations of the LiNbO3-coated NCM622 secondary particles. (c) Low-magniﬁca- tion cross-sectional SEM image of a pristine SSB cathode using Super C65 as conductive additive and (d) the corresponding elemental map of carbon.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    502.1,
+    298.0,
+    676.7
+   ],
+   "w": 1090,
+   "h": 728,
+   "dpi": 300,
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.321,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) Initial voltage proﬁle, (b) speciﬁc discharge capacity and (c) coulombic eﬃciency of SSB cells with and without conductive addi- tive. All data are averaged from two independent cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    44.6,
+    558.8,
+    451.7
+   ],
+   "w": 1091,
+   "h": 1698,
+   "dpi": 300,
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.878,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 (a) Low-magniﬁcation cross-sectional SEM image of a cycled SSB pellet stack using Super C65 as conductive additive and (b–d) the corresponding EDS maps. Only the cathode composite and solid electrolyte separator layers are shown for clarity. (e and f) High- magniﬁcation cross-sectional SEM images of cycled SSB cathodes without and with conductive additive (carbon nanoﬁbers), respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    431.7,
+    298.0,
+    666.8
+   ],
+   "w": 1090,
+   "h": 981,
+   "dpi": 300,
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.273,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Detailed XPS spectra of the S 2p and P 2p core-level regions of cycled SSB cells with and without conductive additive. The data were acquired from the cathode side of the pellet stacks.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    165.0,
+    558.8,
+    696.7
+   ],
+   "w": 1091,
+   "h": 2216,
+   "dpi": 300,
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.843,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 C 1s core-level spectra for the pristine cathode composites.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    398.6,
+    239.2
+   ],
+   "w": 1391,
+   "h": 727,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 Room-temperature impedance spectrum for the as-prepared Li6PS5Cl solid electrolyte and the corresponding fit to the data.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    279.0,
+    533.4,
+    452.7
+   ],
+   "w": 1953,
+   "h": 725,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.973,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 (a) Top-view SEM image of the LiNbO3-coated NCM622 secondary particles and (b) the corresponding elemental map of niobium.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    508.7,
+    533.4,
+    618.4
+   ],
+   "w": 1953,
+   "h": 458,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.477,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 Cross-sectional SEM images and corresponding elemental maps for the pristine SSB pellet stacks using (a-d) carbon nanofibers, (e-h) Ketjenblack and (i-l) TiC as conductive additive. Only the cathode composite and solid electrolyte separator layers are shown for clarity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    533.4,
+    303.2
+   ],
+   "w": 1953,
+   "h": 994,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.206,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 Cross-sectional SEM images of the cycled SSB pellet stacks using (a) Super C65, (b) carbon nanofibers, (c) Ketjenblack and (d) TiC as conductive additive.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    390.8,
+    533.4,
+    601.3
+   ],
+   "w": 1953,
+   "h": 878,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.46,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 4,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 (a) Room-temperature impedance spectra of the cycled SSB cells with and without conductive additive. (b) Nyquist plot for the cell using Ketjenblack and the corresponding fit to the data. The semicircles shown in (b) are for eye guidance only and represent the resistance contribution from the bulk SE, SE grain boundary and SE/CAM interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    533.5,
+    239.1
+   ],
+   "w": 1953,
+   "h": 727,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.921,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 4,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 (a) P 2p and (b) S 2p core-level spectra for the pristine cathode composite using Super C65 as conductive additive. The doublets are characteristic of the PS43– unit of argyrodite Li6PS5Cl solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    326.5,
+    533.4,
+    497.8
+   ],
+   "w": 1953,
+   "h": 715,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.93,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 4,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 Ti 2p core-level spectra for the pristine and cycled cathode composites using TiC as conductive additive.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    569.4,
+    533.4,
+    742.9
+   ],
+   "w": 1953,
+   "h": 724,
+   "dpi": 300,
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "blank": 0.968,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "049fa3fd-109._Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "704bd278-109._Sup_Influence_of_electronically_conductive_additives_on_the_cycling_performance_of_argyrodite-based_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 · 다시 자름 없음 (본문 그림 5 · SI 그림 S1–S8 추출기 그대로 · 표 없음) · 캡션 정리 = SI 그림 S8 (쪽 꼬리 'ESI-1' 떼어 냄)"
+}

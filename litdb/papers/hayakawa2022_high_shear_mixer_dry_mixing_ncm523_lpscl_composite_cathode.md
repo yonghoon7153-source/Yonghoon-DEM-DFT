@@ -365,6 +365,7 @@ AM + SE 30.0 g (84 : 16) → HSM (팔 100 rpm · 30 min · 칼날 5000 / 12,500 
 - 혼합 공정 · 믹서 (정본): `frankenberg2024_dem_high_intensity_mixer_assb` · `kissel2025_cathode_mixing_quality_cam_utilization_reproducibility_press_cells` · `kissel2026_mechanofusion_derived_cathode_composite_microstructures_scalable` · `otani2025_dem_se_dispersion_aggregation_compression` · `lischka2025_dem_eirich_intensive_mixer_dry_mixing` · `hare2026_dem_pept_dry_mixing_nmc622_eirich` · `kim2024_optimal_cathode_composite_mechanical_mixing_se_coverage` · `lee2024_shear_force_dry_process_cathode_coverage` · `kim2023_mechanofusion_ncm811_lpscl_core_shell_intimate_contact`.
 - LiNbO₃ 코팅 NCM523: `bong2023_linbo3_thickness_uniformity_ncm523`.
 - 수송 대조 (정본): `bazzoun2026_dem_fem_rnm_ionic` · `minnmann2021_jes_charge_transport_bottlenecks`.
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`sakuda2017_assb_electrode_sheets_slurry_coating_sulfide`](sakuda2017_assb_electrode_sheets_slurry_coating_sulfide.md) — 황화물 SE 시트 이온전도도 0.1 (330 MPa) → 0.2 mS cm⁻¹ (410 MPa) 원 논문 (슬러리 시트 · SI 표 S1)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

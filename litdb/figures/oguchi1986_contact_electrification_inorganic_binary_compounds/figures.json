@@ -1,0 +1,292 @@
+{
+ "slug": "oguchi1986_contact_electrification_inorganic_binary_compounds",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Scanning electron micrographs of MgO sample particles adhering to the iron reference particle",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    578.2,
+    576.0,
+    773.6
+   ],
+   "w": 2400,
+   "h": 815,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.289,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. A Faraday cage for the blow-off measurement. 1. Faraday cage, 2. sample-reference mixture, 3. mesh holder, 4. stainless steel mesh filter, 5. blown-off sample, 6. nozzle.",
+   "rotated_deg": 0,
+   "bbox": [
+    292.0,
+    35.0,
+    560.0,
+    246.5
+   ],
+   "w": 1118,
+   "h": 883,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.923,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 폭 통째 (왼 단 표 I 섞임) → 오른 단 그림 ('To Dust Hole' 까지)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Typical charging curve during blow-off operation",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    35.0,
+    293.0,
+    220.5
+   ],
+   "w": 1034,
+   "h": 774,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.962,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 왼 단 그림 (x 축 이름까지 · 옆 단 글자 뺌)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Particle size dependence of the blow-off charge for α-Al2O3",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    553.0,
+    300.0,
+    776.0
+   ],
+   "w": 1084,
+   "h": 930,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.97,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 왼 단 그림",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 3,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Humidity dependence of the blow-off charge for MgO, TiO2, and V2O5",
+   "rotated_deg": 0,
+   "bbox": [
+    294.0,
+    35.0,
+    562.0,
+    333.0
+   ],
+   "w": 1117,
+   "h": 1243,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.965,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 오른 단 그림 (y 축 이름 · x 축 이름까지)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 3,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Blow-off charge vs. different reference materials",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    448.0,
+    562.0,
+    777.0
+   ],
+   "w": 1092,
+   "h": 1372,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.944,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 오른 단 그림",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 4,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Blow-off charge for oxides as a function of Pauling's electronegativity χ0 for metal elements.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    452.0,
+    558.0,
+    766.0
+   ],
+   "w": 1084,
+   "h": 1309,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.958,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 오른 단 그림",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 5,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Blow-off charge for oxides as a function of generalized electronegativity χi for metal ions. ●: for samples with medium particle sizes in Table II. ○: for samples with small and large particle sizes. The solid line is obtained with the medium size samples through the least mean square fitting.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.0,
+    39.0,
+    297.0,
+    351.0
+   ],
+   "w": 1080,
+   "h": 1301,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.954,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 왼 단 그림 (쪽 머리 · 옆 단 글자 뺌)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 5,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Blow-off charge for fluorides as a function of generalized electronegativity χi for metal ions. The broken line shows the Q0-χi relation for the oxides. ●, ○, and the straight lines show meanings identical to those in Fig. 8.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    39.0,
+    560.0,
+    300.0
+   ],
+   "w": 1093,
+   "h": 1088,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.969,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 폭 통째 (왼 단 그림 8 섞임) → 오른 단 그림 (쪽 머리 뺌)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 5,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Blow-off charge for sulfides as a function of generalized electronegativity χi for metal ions. Symbols, ●, ○, and lines show meanings identical to those in Fig. 9.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    520.0,
+    560.0,
+    760.0
+   ],
+   "w": 1093,
+   "h": 1001,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.972,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본) → 오른 단 그림 (위 본문 줄 뺌)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table I. Materials used in the blow-off experiments",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    35.0,
+    290.0,
+    312.0
+   ],
+   "w": 1043,
+   "h": 1155,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.923,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째 → 왼 단 표 I (마지막 줄까지)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 4,
+   "file": "tab_2.png",
+   "caption": "Table II. Sample particle size",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    35.0,
+    540.0,
+    238.0
+   ],
+   "w": 2084,
+   "h": 847,
+   "dpi": 300,
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "blank": 0.961,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째 → 쪽 폭 표 II + 각주"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "83999766-119._Contact_electrification_in_inorganic_binary_compounds.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 1986 JES 스캔본 (글자 층 = OCR · 첫 쪽은 앞 논문 끝) · 손 크롭 = 그림 3–8 · 10 (추출기가 못 잡음) · 다시 자름 = 그림 2 · 9 (쪽 폭 통째 → 단 하나) · 표 I · II (쪽 통째) · 캡션 12 개 모두 = 쪽 그림을 눈으로 읽어 적음 (OCR 'c~-AI20:,' · 'TiO~' 깨짐 · 본문 · 쪽 꼬리 섞임) · 그림 10 장 + 표 2 = 원문 전부"
+}

@@ -1,0 +1,260 @@
+{
+ "slug": "shen2007_tortuosity_diffusion_critical_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Convolute diffusion path in a sediment from Boudreau (1996).",
+   "rotated_deg": 0,
+   "bbox": [
+    313.7,
+    567.3,
+    557.5,
+    735.9
+   ],
+   "w": 1016,
+   "h": 704,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.799,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Plot of the ﬁrst eight theoretical tortuosity–porosity relations in Table 1 against the measured data from Iversen and Jorgensen (1993).",
+   "rotated_deg": 0,
+   "bbox": [
+    295.5,
+    65.4,
+    558.6,
+    275.3
+   ],
+   "w": 1097,
+   "h": 876,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.949,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Plot of the last theoretical tortuosity–porosity relation in Table 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.1,
+    317.1,
+    557.7,
+    523.9
+   ],
+   "w": 1091,
+   "h": 862,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.972,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Plot of the ﬁrst eight theoretical tortuosity–porosity relations in Table 1 against the measured data from Sweerts et al. (1991).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.6,
+    65.0,
+    299.6,
+    277.3
+   ],
+   "w": 1097,
+   "h": 886,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.946,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Plot of the empirical tortuosity–porosity relations in Table 3 against the measured data from Iversen and Jorgensen (1993).",
+   "rotated_deg": 0,
+   "bbox": [
+    26.5,
+    386.1,
+    289.6,
+    597.5
+   ],
+   "w": 1097,
+   "h": 882,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.957,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Plot of the empirical tortuosity–porosity relations in Table 3 against the measured data from Sweerts et al. (1991).",
+   "rotated_deg": 0,
+   "bbox": [
+    295.5,
+    387.0,
+    558.6,
+    597.5
+   ],
+   "w": 1097,
+   "h": 878,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.953,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Plot of the empirical tortuosity–porosity relations in Boudreau (1996), Boving and Grathwohl (2001) and Low (1981) and relation (3.9) with default values in (3.12).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.6,
+    168.3,
+    299.6,
+    378.7
+   ],
+   "w": 1097,
+   "h": 877,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.949,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Sensitivity of diffusion to the tortuosity (dependence of the solution to Eq. (3.13) on \u0002).",
+   "rotated_deg": 0,
+   "bbox": [
+    305.6,
+    65.7,
+    568.6,
+    303.3
+   ],
+   "w": 1097,
+   "h": 991,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.864,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1. Theoretical tortuosity–porosity relations, their physical systems, and references",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    68.0,
+    565.0,
+    252.0
+   ],
+   "w": 2230,
+   "h": 767,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.935,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째 (표 1 · 2 같은 쪽 중복) → 쪽 폭 표 제목 + 표"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "Table 2. Empirical tortuosity–porosity relations, their physical systems, and references",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    283.0,
+    565.0,
+    364.0
+   ],
+   "w": 2230,
+   "h": 338,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.927,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째 (표 1 · 2 같은 쪽 중복) → 쪽 폭 표 제목 + 표"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 6,
+   "file": "tab_3.png",
+   "caption": "Table 3. Best least-squares fits for the empirical relations (3.9)–(3.11)",
+   "rotated_deg": 0,
+   "bbox": [
+    40.0,
+    68.0,
+    298.0,
+    148.0
+   ],
+   "w": 1076,
+   "h": 334,
+   "dpi": 300,
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "blank": 0.927,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 통째 → 왼 단 표 제목 + 표 (오른 단 그림 8 뺌)"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 없음 · 다시 자름 = 표 1–3 (쪽 통째 · 표 1 · 2 같은 쪽 중복 → 표 제목 + 표 · 표 3 은 왼 단) · 캡션 정리 = 표 1–3 (표 칸 글 섞임 → 표 제목만) · 그림 8 장 + 표 3 = 원문 전부"
+}

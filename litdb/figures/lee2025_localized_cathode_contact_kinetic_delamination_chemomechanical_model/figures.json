@@ -1,0 +1,689 @@
+{
+ "slug": "lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+  "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+  "ee5e09e7-99._Sup2_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic illustration of the kinetics-induced mechanical delamination in the cathodes (A) Electrodes with high and uniform coverage and (B) electrodes with low and localized coverage at pristine, charged, and cycled states.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.1,
+    95.6,
+    543.3,
+    338.3
+   ],
+   "w": 2068,
+   "h": 1012,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.301,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Electrochemo-mechanical coupled modeling across various coverages (A and B) Minimum surface strain of particles with coverages of 100%, 75%, 50%, and 25% when charged at (A) 0.5C and (B) 2C rates. (C) The normalized duration of delamination with respect to total charging time under 0.5C and 2C rates at varied coverages. (D) Volumetric strain at different times of the charging phase. Strain is visualized with a scaling factor of 10.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    95.6,
+    558.3,
+    468.0
+   ],
+   "w": 2103,
+   "h": 1552,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.428,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Electrochemo-mechanical coupled modeling with uniform and localized contact (A) Model of particles uniform contact and localized contact at 50% coverage. (B) Cross-section of particles with uniform and localized contact at 50% coverage. The background contour represents Li concentration, and the arrows represent the diffusive flux vectors. (C) Volumetric strain at different times of the charging phase. Strain is visualized with a scaling factor of 10.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.1,
+    95.6,
+    551.2,
+    456.8
+   ],
+   "w": 2101,
+   "h": 1506,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.368,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Structural changes in electrodes (A–D) Cross-sectional SEM images at pristine and cycled states for (A) and (B) high and uniform coverage and (C) and (D) low and localized coverage electrodes. The zoomed regions were digitally processed to highlight the different domains. The scale bar represents 10 μm. (E and F) Histograms of particle coverages at cycled states for (E) high and uniform coverage and (F) low and localized coverage electrodes. (G) The averaged contact coverages at pristine and cycled states. (H and I) Magnified cross-sectional images at (H) pristine and (I) cycled states to observe microcrack developments. The scale bar represents 5 μm.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.1,
+    95.6,
+    551.1,
+    492.5
+   ],
+   "w": 2101,
+   "h": 1655,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.363,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Electrochemical performances (A–F) (A) Cycling performances of high and uniform and low and localized electrodes at (A) and (D) 0.5C and (B) and (E) 1C rates at 60◦C or 30◦C. Rate capabilities of electrodes at (C) 60◦C or (F) 30◦C. (G) Capacity retentions of electrodes at 100th cycles. (H) Cycling performances of the electrodes at 1C rate at 60◦C under low stack pressure of 10 MPa. (I) Long-term cyclability of high and uniform electrodes at 5C rate at 60◦C.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    95.5,
+    557.8,
+    467.0
+   ],
+   "w": 2101,
+   "h": 1549,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.844,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Pressure changes and energy densities (A and B) Voltage curves and in situ pressure changes during cycling at 0.5C are plotted for (A) LTO//LCO cell and (B) LTO//NMC955 cell. (C and D) Voltage curves of high and uniform contact and low and localized contact cells at the 10th and the 100th cycles for (C) LCO and (D) NMC955 cells. (E) The specific energy of LCO and NMC955 electrodes with low and high coverage at the 10th and 100th cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    95.6,
+    556.1,
+    370.1
+   ],
+   "w": 2094,
+   "h": 1145,
+   "dpi": 300,
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.851,
+   "recrop": "2026-11-29 Claude 조수: 쪽 머리 ('Article' · Joule · CellPress 로고) 가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값 그대로)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Volumetric strain of LCO and high-Ni NMC upon state of lithiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    466.8
+   ],
+   "w": 1931,
+   "h": 1616,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.918,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Volumetric strain of particles with localized coverages of 75% and 50% at different times of the charging phase. Strain is visualized with a scaling factor of 10.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.4,
+    288.2
+   ],
+   "w": 1944,
+   "h": 872,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.617,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Li ion concentration gradients within the particles with localized coverages of 100%, 75%, 50%, and 25% during 0.5C charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.3,
+    293.2
+   ],
+   "w": 1943,
+   "h": 893,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.669,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 7,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Li ion concentration gradients within the particles with localized coverages of 100%, 75%, 50%, and 25% during 2C charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    428.6,
+    532.3,
+    644.1
+   ],
+   "w": 1943,
+   "h": 899,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.674,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Models of particles with (a) uniform contact and (b) localized contact. Grey and red represent areas that contact SEs and voids, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    533.2,
+    314.0
+   ],
+   "w": 1947,
+   "h": 980,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.68,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 9,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Volumetric strain of particles with uniform coverages of 100%, 78%, 50%, and 22% at different times of the charging phase during 0.5C charging. Strain is visualized with a scaling factor of 10.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.3,
+    293.7
+   ],
+   "w": 1944,
+   "h": 895,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.663,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Volumetric strain of particles with uniform coverages of 100%, 78%, 50%, and 22% at different times of the charging phase during 2C charging. Strain is visualized with a scaling factor of 10.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    408.3,
+    549.2,
+    639.5
+   ],
+   "w": 2014,
+   "h": 964,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.671,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 10,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Li ion concentration gradients within the particles with uniform coverages of 100%, 78%, 50%, and 22% during 0.5C charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    535.4,
+    298.6
+   ],
+   "w": 1956,
+   "h": 916,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.709
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Li ion concentration gradients within the particles with uniform coverages of 100%, 78%, 50%, and 22% during 2C charging.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    420.0,
+    535.4,
+    626.4
+   ],
+   "w": 1956,
+   "h": 861,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.699
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Minimum surface strain of uniform-contacting particles with coverages of 100%, 78%, 50%, and 22% when charged at (a) 0.5C and (b) 2C rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.2,
+    268.3
+   ],
+   "w": 1943,
+   "h": 789,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. SEM images of (a) NMC955 and (b) LCO.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    431.8
+   ],
+   "w": 1931,
+   "h": 1471,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.104
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. SEM images of LPSCl with (a) small size of 1 µm and (b) large size of 5 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    440.5
+   ],
+   "w": 1931,
+   "h": 1507,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.151
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Particle size analysis (PSA) results of (a) small-sized, (b) large-sized LPSCl SEs and (c) NMC955, and (d) their D50 values.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.1,
+    456.9
+   ],
+   "w": 1942,
+   "h": 1575,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.825
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Two-dimensional discrete element method models with ratios of (a) λ = 3.54 and (b) λ = 1.01.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    311.3
+   ],
+   "w": 1931,
+   "h": 969,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.571
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Original and processed cross-sectional SEM images of (a) high & uniform and (b) low & localized coverage electrodes in their pristine states.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    531.9,
+    549.7
+   ],
+   "w": 1942,
+   "h": 1962,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.138
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 17,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Original and processed cross-sectional SEM images of (a) high & uniform and (b) low & localized coverage electrodes in their cycled states.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    531.9,
+    655.3
+   ],
+   "w": 1942,
+   "h": 2402,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.34
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 18,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Cross-sectional SEM images of (a) high & uniform coverage and (b) low & localized coverage electrodes with highlighted SE regions.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.1,
+    315.1
+   ],
+   "w": 1942,
+   "h": 984,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.114
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 19,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Histograms of particle coverages at pristine states for (a) high & uniform and (b) low & localized coverage electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.2,
+    264.0
+   ],
+   "w": 1943,
+   "h": 772,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.849
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 20,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Potential profiles of high & uniform coverage and low & localized coverage electrodes at (a, b) 0.5C and (c, d) 1C rates at 60oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.1,
+    462.9
+   ],
+   "w": 1943,
+   "h": 1600,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.838
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 21,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Potential profiles of high & uniform coverage and low & localized coverage electrodes at (a, b) 0.5C and (c, d) 1C rates at 30oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.1,
+    460.5
+   ],
+   "w": 1943,
+   "h": 1590,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.857
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 22,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. (a) XRD profiles and (b) ionic conductivities of LPSCl SEs with different sizes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    529.3,
+    272.5
+   ],
+   "w": 1931,
+   "h": 807,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 23,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. Potential profiles of (a) high & uniform and (b) low & localized coverage electrodes at 1C- rate at 60oC under low stack pressure of 10 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    529.5,
+    270.7
+   ],
+   "w": 1932,
+   "h": 799,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 24,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. (a) EDS mapping of NMC955 and (b) XPS spectrum.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    533.1,
+    244.0
+   ],
+   "w": 1947,
+   "h": 688,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.653
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 24,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. XPS spectra of pristine and cycled cathodes in (a) S 2p and (b) Ni 2p.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    392.6,
+    509.8,
+    591.5
+   ],
+   "w": 1850,
+   "h": 830,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.931,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 25,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. dQ/dV of electrodes with high & uniform coverage when cycled at (a) 0.5C and (b) 1C, both at 60oC",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.0,
+    276.2
+   ],
+   "w": 1942,
+   "h": 823,
+   "dpi": 300,
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "blank": 0.93
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "cebe3dac-99._Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "a05fbe91-99._Sup1_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "ee5e09e7-99._Sup2_Alleviating_kinetical_delamination_induced_by_localized_cathode_contact_via_electrochemo-mechanical_modeling_in_all-solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 손 크롭 없음 · 다시 자름 (recrop) = 본문 그림 1–6 (쪽 머리 'Article' · Joule · CellPress 로고가 크롭 위에 들어감 → 그림 이미지 위 6 pt 부터) · SI 그림 S1–S25 추출기 그대로 · 캡션 정리 = 본문 그림 2 (캡션 뒤 본문 문단 섞여 900 자 자름 → 캡션 글자 크기 줄만) · Sup2 PDF (배터리 자료 보고 양식 2 쪽) = 그림 · 표 없음 · Supplementary Note 1 · 2 = 글 (그림 번호 없음)"
+}

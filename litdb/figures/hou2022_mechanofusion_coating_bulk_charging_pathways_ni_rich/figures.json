@@ -1,0 +1,456 @@
+{
+ "slug": "hou2022_mechanofusion_coating_bulk_charging_pathways_ni_rich",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+  "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. MF on NMC powders without foreign additives. (A) Schematic setup of the MF process. (B) SEM of NMC secondary particles before the MF process. (C), (D) SEM of NMC secondary particles after the MF process. (E) Cross-section of an MF-coated NMC particle, showing a thin and uniform coating layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    544.1,
+    556.5,
+    713.9
+   ],
+   "w": 2194,
+   "h": 708,
+   "dpi": 300,
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.544,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Evolution of the particle morphology upon delithiation. (A–D) for as-calcined NMCs, while (E–H) for MF-coated ones. For each particle in A–H, the left hemisphere is 3D rendering (in gray scale) of the secondary particle structure, while the right hemisphere is the void volume (in blue) within the particle. (I) Quantification of the void fraction as a function of delithiation, with representative 2D slices of each particle as Inset.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    381.7,
+    556.5,
+    705.4
+   ],
+   "w": 2194,
+   "h": 1350,
+   "dpi": 300,
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.858,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. SoC distribution in NMC particles. 3D rendering of Ni white-line energy for (A) as-calcined and (B) MF-coated NMCs in the pristine form. The same set plots after delithiation are shown in (C and D). Mild delithiation (35%) was used for demonstration here. The Ni white-line energies are color coded, where blue and red stand for low and high oxidation states, respectively. The SoC histogram of white-line energies for delithiated (E) as-calcined NMCs and (F) MF-coated ones. Insets visualize the high/low SoC nanodomain distribution. RDFs of (G) high SoC and (H) low SoC nanodomains after delithiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    524.6,
+    556.5,
+    699.8
+   ],
+   "w": 2194,
+   "h": 731,
+   "dpi": 300,
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.777,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Battery performance, charge behavior, and lattice change. (A and B) Specific capacity, coulombic efficiency, middle voltage, and retention of the as- calcined and MF-coated NMCs at 1 C and 25°C. (C) 3D rendering and histogram of SoC distribution in NMC particles after 50 cycles. (D and E) Relative changes of lattice parameters during charging from in situ cycling SXRD. Note that D and E are the statistically averaged results of many particles inside the in situ cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.1,
+    396.6,
+    556.6,
+    709.4
+   ],
+   "w": 2195,
+   "h": 1304,
+   "dpi": 300,
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.842,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. FEA results. (A) Schematic of an MF-coated NMC secondary particle showing that the disordered coating layer promotes Li transport over the particle surface and intercalation into the NMC grains. (B) An NMC polycrystalline model with various Li flux boundary conditions to mimic the variation of Li access at different locations on the particle surface. (C and D) Li concentration distribution and intergranular damage at the SoC of 55% in as-calcined and MF-coated NMCs, respectively. The dark-red scheme represents the intergranular damage, and the rainbow color represents the Li concentration. (E) Time evolution of the intergranular damage in as-calcined and MF-coated NMCs.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    421.8,
+    556.5,
+    688.4
+   ],
+   "w": 2194,
+   "h": 1112,
+   "dpi": 300,
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.735,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. SEM images of NMC secondary particles for (a-c) as-calcined and (d-f) MF-coated NMC powders",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    85.8,
+    546.2,
+    397.4
+   ],
+   "w": 2001,
+   "h": 1299,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.14,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Comparison of SXRD patterns between as-calcined and MF-coated NMC powders. The reflections were marked in a R3#m structure, and representative reflections were annotated with miller indices in the subplots.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    81.4,
+    546.2,
+    404.8
+   ],
+   "w": 2001,
+   "h": 1348,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.874,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Selected reflections and the peak fittings. (a) 104 reflection for as-calcined and MF-coated NMCs. (b) 108 and 110 doublets for both NMCs. (c, d) Fitting of each reflection on MF-coated pattern using single Pseudo-Voigt function. (e, f) Fitting of the same reflection by introducing a diffuse peak, demonstrating the existence of non-uniform lattice strain after MF-coating.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.5,
+    66.5,
+    507.3,
+    607.6
+   ],
+   "w": 1787,
+   "h": 2255,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.917,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Representative refinements for pristine (a) as-calcined and (b) MF-coated NMCs using a single R3#m model.",
+   "rotated_deg": 0,
+   "bbox": [
+    113.0,
+    75.5,
+    499.0,
+    488.8
+   ],
+   "w": 1609,
+   "h": 1723,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.874,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 7,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. Synchrotron XRD patterns of MF-coated NMCs as a function of chemically delithiation levels.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    81.4,
+    546.2,
+    404.8
+   ],
+   "w": 2001,
+   "h": 1348,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.871,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. Comparison of SXRD patterns between as-calcined and MF-coated NMC powders after deep (~65%) delithiation. The MF-coated NMC show less peak shift and broadening comparing to the as- calcined one after delithiation.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    81.4,
+    546.2,
+    405.8
+   ],
+   "w": 2001,
+   "h": 1352,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 9,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. Rendering of the secondary particle tomography, voids volume, and selected 2D voids slice. (a- c) are for as-calcined NMCs after mild delithiation. (d-f) are the corresponding datasets for MF-coated NMCs. Arrows in yellow indicate the cracks initiated from surface for as-calcined NMCs, while arrows in green are for radial cracks generated under delithiation for MF-coated NMCs. Note the illustrations are not drawn to scale for the demonstration purpose.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    35.1,
+    612.0,
+    471.0
+   ],
+   "w": 2550,
+   "h": 1817,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.775,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 10,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. State of charge distribution for NMC particles as a function of delithiation from XANES-3DTXM. (a-d) Ex situ 3D rendering of Ni white-line energy distribution for as-calcined NMCs under different delithiation, with a scale bar of 5 μm. The same set of plots for MF-coated particles are shown in (e-h). The histogram of white-line energies at each delithiation level for (i) as-calcined and (j) MF-coated NMCs.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    72.1,
+    725.9,
+    397.1
+   ],
+   "w": 2749,
+   "h": 1355,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.68,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 11,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. (a) Initial charge to 4.5 V and then discharge to 2.5 V versus Li/Li+ at 1C for as-calcined and MF- coated NMC half cells. Cycling proﬁles for (b) as-calcined and (c) MF-coated NMC cells. The low mass loading electrodes are used to eliminate the electrode internal polarization to better reflect the intrinsic degradation of the active particles. The cells were all tested at 22 °C and 1C. 1 C was deﬁned as fully charging the cathode in 1 h, with a speciﬁc capacity of 200 mAh g-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    66.2,
+    546.2,
+    215.1
+   ],
+   "w": 2001,
+   "h": 621,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.858,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 12,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10. (a-b) Replicate of the cycling performance of as-calcined NMCs. The average capacity is 166.2 ± 1.6 mAh g-1. (c-d) Replicate of the cycling performance of MF-coated NMCs. The average capacity is 167.1 ± 1.3 mAh g-1. The cells were all tested at 22 °C and 1C. 1 C was deﬁned as fully charging the cathode in 1 h, with a speciﬁc capacity of 200 mAh g-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.2,
+    66.2,
+    544.7,
+    377.7
+   ],
+   "w": 1994,
+   "h": 1298,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.896,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 13,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. in situ cycling SXRD for as-calcined and MF-coated NMC cells. (a) The delithiation as a function of SXRD collection time. Zoom in view of 003 reflection region for (b) as-calcined and (c) MF-coated NMCs. The signal from PTFE binder was noted. The full in situ SXRD patterns for (d) as-calcined and (e) MF-coated NMC cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.2,
+    71.5,
+    567.0,
+    476.4
+   ],
+   "w": 2012,
+   "h": 1688,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.405,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 14,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Crystallographic information of pristine as-calcined and MF-coated NMCs.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.3,
+    68.0,
+    526.3,
+    155.7
+   ],
+   "w": 1838,
+   "h": 366,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.882,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 p.14 를 거의 빈 쪽으로 보고 건너뛰었다 → 표 S1 (캡션 + 표) 을 손으로 잘랐다"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 15,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Li content and TM ratios from ICP-MS for pristine and delithiated NMCs. The cation ratios were derived by assuming the summation of TM concentration to 1.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    67.5,
+    513.5,
+    255.0
+   ],
+   "w": 1785,
+   "h": 782,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.919,
+   "recrop": "2026-11-30 Claude 조수: 표 아래 테두리 선이 잘렸다 → 아래를 4 pt 늘렸다"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 16,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Parameters used in finite element modeling.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    67.5,
+    502.5,
+    467.1
+   ],
+   "w": 1739,
+   "h": 1666,
+   "dpi": 300,
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "blank": 0.953
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "tS1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p14 거의 백지(1.000)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p3",
+    "p1",
+    "p14"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "03adfd5e-127._Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "d50582ef-127._Sup1_Surface_coating_by_mechanofusion_modulates_bulk_charging_pathways_and_battery_performance_of_Ni-rich_layered_cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 손 크롭 = SI 표 S1 (p.14 를 추출기가 빈 쪽으로 보고 건너뜀) · 다시 자름 = SI 표 S2 (아래 테두리 4 pt) · 캡션 정리 = SI 표 S2 · S3 (표 글자 섞임 → 캡션 문장만) · 영상 2 (Movie S1 · S2) = 크롭 대상 아님 · 그 밖 추출기 그대로"
+}

@@ -413,6 +413,7 @@ Bruggeman: τ_eff = ε^−0.5  ⇔  f = ε^1.5                              (구
 ## 🔗 이 논문을 인용하는 corpus 카드
 - `minnmann2021_jes_charge_transport_bottlenecks` — [25] (그 카드 참고문헌 표: 임피던스 τ 선행 · ">10 mS/cm 필요" 결론의 비교 대상).  이 논문 자신의 수치는 **5–10 mS/cm** (ε ≈ 0.4, p.180–181).
 - `lee2026_lpscl_coating_thickness_ncm811` — ref 41 (대칭셀 EIS 최저주파 저항 = DC 교차검증 근거).
+- 참고 [11] 원 논문 카드 [메인 세션 연결 2026-11-30]: [`inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity`](inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity.md) — §3-7 표의 Inoue 행 대조: 원문 본문 · 그림은 영상 ε 0.290 (He 0.349) · 양극 σ^R 대칭 셀 ≈0.090 · 재구성 random walk ≈0.063 (그림 2(e) 판독) → τ = ε/σ^R ≈ 3.2 · 4.6 · 그 행의 ε 0.28 · τ 3.1 · 4.7 은 원문 본문 글에 없는 Kaiser 서론의 값.
 
 ## 🗨️ Q&A 로그
 - (아직 없음)

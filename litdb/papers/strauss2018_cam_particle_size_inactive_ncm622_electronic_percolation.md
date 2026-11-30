@@ -353,6 +353,7 @@
 - PC ↔ SC · CAM 크기: `trevisanello2021_sc_pc_ncm_cracking_diffusion` · `doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density` · `jung2023_single_crystal_ncm_morphology` · `kawaguchi2026_se_size_soc_dependent_cathode_resistance` · `jeong2024_operando_densification_chemomechanics_se_size_composite_cathode`.
 - 전자 percolation · 망: `chen2011_percolation_micromodel_composite_electrode` · `park2020_dimension_controlled_se_percolation_contact_area` · `kawaguchi2018_dry_coating_model_se_particle_powtec`.
 - 화학–역학 (같은 그룹): `koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb`.
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`](koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate.md) — 충전 수축 → CAM–SE 접촉 상실 원 논문 (NCM811 · β-Li3PS4)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

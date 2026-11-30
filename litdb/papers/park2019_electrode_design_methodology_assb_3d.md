@@ -471,5 +471,7 @@ ConductoDict (유한체적법) 로 상별 유효전도도와 MacMullin 수 (N_m 
 | [27] B.L. Trembacki, A.N. Mistry, D.R. Noble, M.E. Ferraro, P.P. Mukherjee, S.A. Roberts, Editors', choice—mesoscale analysis of conductive binder domain morphology in lithium-ion battery electrodes, J. Electrochem. Soc. 165 (2018) E725–E736. | "Added binder" 형상 규칙의 인용원 | 없음 (낮음) |
 | (park2020 [12b]) J. Park, J. Y. Kim, D. O. Shin, J. Oh, J. Kim, M. J. Lee, Y.-G. Lee, M.-H. Ryou, Y. M. Lee, Chem. Eng. J. 2020, 391, 123528. | park2020 τ 원값 · σ₀ 의 남은 후보 (이 논문 목록에는 없음 — park2020 [12] 의 b) | 같은 inbox 5 번 — 카드 유무는 메인 확인 |
 
+🔗 **관련 카드** [메인 세션 연결 2026-11-30]: [`klingele2015_fib_sem_tomography_artifacts_transport_parameters`](klingele2015_fib_sem_tomography_artifacts_transport_parameters.md) — 참고 [29] 원 논문 카드 (FIB-SEM 절편 간격이 만드는 방향별 복셀 σ 편향 · ConductoDict 풀이 · 등방 해상도 보정 조건).
+
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

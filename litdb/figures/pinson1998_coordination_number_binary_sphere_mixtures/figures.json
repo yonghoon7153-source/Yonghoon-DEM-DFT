@@ -1,0 +1,244 @@
+{
+ "slug": "pinson1998_coordination_number_binary_sphere_mixtures",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Coordination number averaged at different distances from the wall (sphere diameter = 12.7 mm; container diameter = 125 mm).",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    42.0,
+    562.0,
+    276.0
+   ],
+   "w": 1092,
+   "h": 975,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.975,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 ('p3 영역 없음' · 벡터 그래프) → 오른 단 캡션 위 그래프",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Comparison of the present coordination number distribution with those of Bernal and Mason [9] for the packing of monosized spheres.",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    190.7,
+    290.3,
+    410.4
+   ],
+   "w": 981,
+   "h": 917,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.97,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Coordination number distributions for different volume fractions of small component when small-to-large size ratio is 1:2: (a) small-to-large contacts (Csl) and (b) small-to-small contacts (Css).",
+   "rotated_deg": 0,
+   "bbox": [
+    304.8,
+    192.2,
+    544.0,
+    652.5
+   ],
+   "w": 997,
+   "h": 1919,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.971,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Coordination number distributions for different volume fractions of small component when small-to-large size ratio is 1:4: (a) small-to-large contacts (Csl) and (b) small-to-small contacts (Css).",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    65.4,
+    288.7,
+    510.2
+   ],
+   "w": 974,
+   "h": 1854,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Partial mean coordination numbers for binary sphere packings when the small-to-large size ratio is (a) 1:2, (b) 1:4.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    40.0,
+    562.0,
+    531.0
+   ],
+   "w": 1092,
+   "h": 2047,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.965,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 ('p5 영역 없음' · 벡터 그래프 둘) → 오른 단 캡션 위 그래프 (a) · (b)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Coordination number distributions of individual components for different volume fractions of the small components, when the small-to-large size ratio is 1:2 (open symbols for small components and full symbols for large components). 1.00 0.50 Cumulative Frequency Distribution 0.10 0.05",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    44.0,
+    293.7,
+    263.9
+   ],
+   "w": 995,
+   "h": 917,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.966,
+   "recrop": "2026-11-30 Claude 조수: 그래프 위쪽 (y 축 1.00 언저리) 잘림 → 위로 넓힘",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Coordination number distributions of individual components for different volume fractions of the small component, when small-to-large size ratio is 1:4 (open symbols for small components and full symbols for large components).",
+   "rotated_deg": 0,
+   "bbox": [
+    55.0,
+    324.9,
+    291.7,
+    543.8
+   ],
+   "w": 987,
+   "h": 913,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.964,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Mean coordination numbers for individual components when small-to-large size ratio is 1:4: overall mean coordination number (◦), partial mean coordination number for large components (♦), and partial mean coordination number for small components (□). 10 9 8 Coordination Number 7 6 5 4 3 2 1 0 0.2",
+   "rotated_deg": 0,
+   "bbox": [
+    304.8,
+    44.0,
+    544.0,
+    272.5
+   ],
+   "w": 997,
+   "h": 953,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.972,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 그림 9 영역을 그림 8 에도 씀 → 오른 단 캡션 위 그래프",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 6,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Overall coordination number versus porosity from Smith et al [7] (□); Arakawa and Nishino [10] (♦, ♦); Oda [11] (△, ▲); and present work (◦,•). Open symbols indicate monosize spheres, full symbols multisize spheres.",
+   "rotated_deg": 0,
+   "bbox": [
+    304.8,
+    332.3,
+    544.0,
+    541.5
+   ],
+   "w": 997,
+   "h": 873,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.971,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Binary mixtures studied in the present work.",
+   "rotated_deg": 0,
+   "bbox": [
+    145.0,
+    43.0,
+    447.0,
+    161.0
+   ],
+   "w": 1259,
+   "h": 492,
+   "dpi": 300,
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "blank": 0.917,
+   "recrop": "2026-11-30 Claude 조수: 표 아래 그림 2 · 3 일부 섞임 → 표 제목 + 표만"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 첫 쪽 = IOP 표지 · 손 크롭 = 그림 1 · 5 (추출기가 못 잡음 · 벡터 그래프) · 다시 자름 = 그림 8 (추출기가 그림 9 영역을 그림 8 에도 씀) · 그림 6 (그래프 위쪽 잘림) · 표 1 (아래 그림 2 · 3 일부 섞임) · 캡션 정리 = 그림 1 · 3 (본문 섞임) · 표 1 (표 칸 글 섞임 → 표 제목만) · 그림 9 장 + 표 1 = 원문 전부"
+}

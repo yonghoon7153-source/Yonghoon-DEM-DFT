@@ -406,6 +406,7 @@ SI 표 S1 [인쇄 SI p.17–18 · 두 쪽 이어붙임 · 25 °C 값] (번호 = 
 - PTFE ↔ Li (음극 전위) 환원: `han2024_fec_mitigates_ptfe_decomposition_dry_thick_graphite_anode` · `lee2026_li_underlayer_primer_free_dry_prelithiated_thick_anode`.
 - Cl 과잉 아지로다이트 (modelc 조성 축): `adeli2019_halide_substitution_boosting_argyrodite` · `feng2020_li_deficient_argyrodite_cl_disorder` · `zuo2022_chlorination_cathode_interface` · `wang2020_br_rich_argyrodite_fast_ion_conduction_origin` · `liu2022_cl_crystallization_interface_argyrodite` (SI Table S4 = 이 논문 10.8 재인용) · `zeng2022_cl_rich_licl_nanoshell_li_interface` (같은 명목 조성 8.8 mS cm⁻¹).
 - 냉간 등방압: `dixit2022_isostatic_pressing_ssb_large_scale_manufacturing_review`.
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`sakuda2017_assb_electrode_sheets_slurry_coating_sulfide`](sakuda2017_assb_electrode_sheets_slurry_coating_sulfide.md) — 황화물 SE 시트 이온전도도의 압력 의존 원 논문 (슬러리 코팅 시트 · 330 · 410 MPa)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

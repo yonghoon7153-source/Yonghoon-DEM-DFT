@@ -1,0 +1,88 @@
+{
+ "slug": "buslik1973_universal_homogeneity_mixing_index",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Arrow indicates an aggregate with segregations of m particles in each. Segregations, in turn, randomly arranged. Sample of n particles with m ≫ n.",
+   "rotated_deg": 0,
+   "bbox": [
+    28.0,
+    135.5,
+    268.0,
+    265.0
+   ],
+   "w": 1001,
+   "h": 541,
+   "dpi": 300,
+   "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
+   "blank": 0.803,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 폭 통째 (오른 단 본문 섞임) · 스캔 캡션 글자 깨짐 → 왼 단 그림 + 캡션 · 캡션은 쪽 그림을 눈으로 읽어 적음",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Arrow indicates aggregate with segregations of 2m particles in each. Segregations, in turn, are randomly arranged. Sample of n particles with m ≫ n.",
+   "rotated_deg": 0,
+   "bbox": [
+    28.0,
+    265.0,
+    268.0,
+    431.0
+   ],
+   "w": 1001,
+   "h": 692,
+   "dpi": 300,
+   "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
+   "blank": 0.767,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔 캡션 'Fig_ 2' 깨짐) → 왼 단 그림 + 캡션 · 캡션은 눈으로 읽어 적음",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "TABLE 1. Homogeneity index (H_i) for certain defined and theoretical arrangements and materials",
+   "rotated_deg": 0,
+   "bbox": [
+    278.0,
+    158.0,
+    516.0,
+    336.0
+   ],
+   "w": 992,
+   "h": 742,
+   "dpi": 300,
+   "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
+   "blank": 0.915,
+   "manual_crop": "2026-11-30 Claude 조수: 추출기가 못 잡음 (스캔본 · 표 선 없음) → 오른 단 표 + 각주 · 제목은 눈으로 읽어 적음"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "3da08b62-115._A_proposed_universal_homogeneity_and_mixing_index.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 1973 스캔본 (글자 층 = OCR · 마지막 쪽 p.116 은 글자 층 없음) · 다시 자름 = 그림 1 (쪽 폭 통째 → 왼 단 그림 + 캡션) · 손 크롭 = 그림 2 · 표 1 (추출기가 못 잡음) · 캡션 셋 = 쪽 그림을 눈으로 읽어 적음 (OCR 'm % PI' · 'Fig_ 2' 깨짐) · 다 붙은 그림 2 장 + 표 1 = 원문 전부"
+}

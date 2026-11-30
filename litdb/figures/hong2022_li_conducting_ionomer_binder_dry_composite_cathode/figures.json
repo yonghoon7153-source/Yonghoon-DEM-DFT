@@ -1,0 +1,452 @@
+{
+ "slug": "hong2022_li_conducting_ionomer_binder_dry_composite_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+  "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Voltage proﬁles of the conditioning cycles of ASSLBs featuring diﬀerent composite cathodes at 0.1 C. (b) Cycling performance of ASSLBs, cycled at 0.5 C and 25 °C. AC impedance spectra of ASSLBs after the (c) 1st and (d) 300th cycles at 25 °C. (e) Discharge curves of an ASSLB featuring a composite cathode prepared with the ionomer. (f) Rate capabilities of ASSLBs featuring diﬀerent composite cathodes at 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    475.2
+   ],
+   "w": 2151,
+   "h": 1755,
+   "dpi": 300,
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.924,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Voltage responses of ASSLBs featuring composite cathodes prepared (a) with PTFE and (b) with the ionomer during DC-IR experiments at 25 °C. Plots of the change in voltage vs current of cells featuring composite cathodes prepared (c) with PTFE and (d) with the ionomer. (e) Voltage proﬁles of the cells obtained during GITT at 25 °C and (f) relative active surface area of the NCM in the composite cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    462.8
+   ],
+   "w": 2151,
+   "h": 1703,
+   "dpi": 300,
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.93,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Cross-sectional SEM images of pristine composite cathodes prepared (a) without binder, (b) with PTFE, and (c) with the ionomer. Cross-sectional SEM images of cycled composite cathodes prepared (d, g) without binder, (e, h) with PTFE, and (f, i) with the ionomer (after 300 cycles).",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    353.7
+   ],
+   "w": 2151,
+   "h": 1248,
+   "dpi": 300,
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.236,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Schematic illustration of a SAICAS experiment. (b) Photographs showing the cutting/peeling of a composite cathode using a cutting blade. (c) Horizontal and (d) vertical forces required to cut and peel the composite cathodes prepared with PTFE and with the ionomer.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    535.1
+   ],
+   "w": 2151,
+   "h": 2004,
+   "dpi": 300,
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.758,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Illustrations of the morphological changes experienced by composite cathodes prepared (a) with PTFE and (b) with the ionomer, induced by cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    320.8
+   ],
+   "w": 2151,
+   "h": 1111,
+   "dpi": 300,
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.683,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 6,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. FT-IR spectra of (a) PTFE and (b) PTFE-based ionomer (poly(tetrafluoroethylene-co-perfluoro(3-oxa-4-pentenesulfonic acid)) lithium salt). Their chemical structures are shown in the insets. (c) Ionic conductivities of pure Li6PS5Cl, and Li6PS5Cl-PTFE and Li6PS5Cl-ionomer composites. (d) 7Li solid-state MAS NMR spectra of a Li6PS5Cl-ionomer composite, obtained before and after its cycling in a 6Li/Li6PS5Cl-ionomer composite/6Li cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    119.8,
+    549.0,
+    505.0
+   ],
+   "w": 2013,
+   "h": 1606,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.886,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. AC impedance spectra of Li6PS5Cl, and Li6PS5Cl-PTFE and Li6PS5Cl-ionomer composites used to determine their ionic conductivities at 25 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    26.0,
+    549.0,
+    379.1
+   ],
+   "w": 2013,
+   "h": 1472,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.966,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. 7Li solid-state MAS NMR spectra of a Li6PS5Cl-ionomer composite (a) before and (b) after cycling in a 6Li/Li6PS5Cl-ionomer/6Li cell. The red and blue lines correspond to Li6PS5Cl and the ionomer, respectively. (c) Substitution of 7Li+ with 6Li+ due to the conduction of 6Li+ by the Li6PS5Cl-ionomer composite in the 6Li/Li6PS5Cl-ionomer composite/6Li cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    111.7,
+    549.0,
+    468.8
+   ],
+   "w": 2013,
+   "h": 1489,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.743,
+   "recrop": "2026-11-29 Claude 조수: 위 경계가 (a) · (b) 그래프 테두리 윗선에 걸림 (윗선 잘림 위험) → 그림 잉크 위 끝 − 6 pt 부터 다시 자름",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. AC impedance spectra of the Li6PS5Cl-ionomer composite as a function of time at 55 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    108.7,
+    549.0,
+    372.7
+   ],
+   "w": 2013,
+   "h": 1101,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.955,
+   "recrop": "2026-11-29 Claude 조수: 그림 위쪽 절반 (y 축 80–100 · 범례 'As prepared … After 6 days') 이 잘림 → 그림 잉크 위 끝 − 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Cyclic voltammograms of the (a) Li6PS5Cl-PTFE and (b) Li6PS5Cl-ionomer composites at 25 oC.",
+   "rotated_deg": 0,
+   "bbox": [
+    71.3,
+    121.0,
+    531.0,
+    307.0
+   ],
+   "w": 1916,
+   "h": 776,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.94,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 11,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. SEM image of LiNi0.7Co0.1Mn0.2O2 (NCM) particles with different particle sizes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    99.7,
+    521.6,
+    338.5
+   ],
+   "w": 1899,
+   "h": 996,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.291,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. XRD patterns of the composite cathodes with ionomer binder. (a) As-prepared composite cathode and (b) composite cathode after 10 days storage.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    112.2,
+    549.0,
+    280.7
+   ],
+   "w": 2013,
+   "h": 703,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.937,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Cross-sectional SEM images of composite cathodes prepared (a) with the ionomer and (b) with PTFE, and corresponding EDS maps (Ni, S, F, and C).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    92.8,
+    549.0,
+    416.7
+   ],
+   "w": 2013,
+   "h": 1351,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.218,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. TOF-SIMS image mapping the SO3− groups of a composite cathode prepared with the ionomer.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    92.8,
+    549.0,
+    399.7
+   ],
+   "w": 2013,
+   "h": 1280,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.513,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. (a) Voltage profiles of the first conditioning cycles of all-solid-state cells at 0.05 C and 25 oC. Charge and discharge curves of all-solid-state cells featuring composite cathodes prepared (b) without binder, (c) with PTFE, and (d) with the ionomer, cycled at 0.5 C and 25 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.3,
+    112.0,
+    528.7,
+    505.3
+   ],
+   "w": 1923,
+   "h": 1640,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.902,
+   "manual_crop": "2026-11-29 Claude 조수: 추출기가 '그래픽 없음' 으로 버림 (벡터 그림 검출 실패) → 캡션 위 그림 잉크 영역 + 6 pt 를 손으로 자름 (bbox = PDF pt)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 17,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Potential responses of cells featuring cathodes prepared (a) without binder, (b) with PTFE, and (c) with the ionomer, during two GITT pulses.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    95.2,
+    549.0,
+    645.7
+   ],
+   "w": 2013,
+   "h": 2295,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 18,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Nanoindentation curves of composite cathodes prepared (a) with PTFE and (b) with the ionomer. The penetrated and restored depths are indicated and used to calculate the elastic recovery ratios of the composite cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    98.5,
+    549.0,
+    633.5
+   ],
+   "w": 2013,
+   "h": 2230,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 16,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Cycling performance of sulfide-based all-solid-state lithium batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    544.9,
+    716.7
+   ],
+   "w": 1992,
+   "h": 2652,
+   "dpi": 300,
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "blank": 0.932,
+   "recrop": "2026-11-29 Claude 조수: 표 아래 각주 ('*Data were estimated from published images …' — 표의 별표 설명) 가 잘림 → 각주 줄까지 다시 자름"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS5",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p10 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p10"
+   ]
+  },
+  {
+   "key": "fS10",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p15 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p3",
+    "p15"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "3cc6fc5c-98._All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "6f49f24f-98._Sup_All-Solid-State_Lithium_Batteries_Li_Conducting_Ionomer_Binder_for_Dry-Processed_Composite_Cathodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: SI 그림 S5 · S10 손 크롭 (manual_crop — 추출기가 '그래픽 없음' 으로 버림 · missing_labels 2 건 = 이것으로 해소) · 다시 자름 (recrop) = SI 그림 S4 (그림 위쪽 절반 잘림) · S3 (위 경계가 그래프 윗선에 걸림) · 표 S1 (아래 각주 잘림) · 캡션 정리 = 본문 그림 1–5 (추출기가 캡션 뒤 본문 문단 · 저자 정보를 붙여 900 자로 자름 → 캡션 글자 크기 줄만) · 표 S1 (표 머리 글 섞임) · S1 (줄 바꿈 하이픈 뒤 빈칸)"
+}

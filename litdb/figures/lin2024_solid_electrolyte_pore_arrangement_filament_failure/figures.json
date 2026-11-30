@@ -1,0 +1,336 @@
+{
+ "slug": "lin2024_solid_electrolyte_pore_arrangement_filament_failure",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+  "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic illustration of particle size effect on densification. Large particles induce higher porosity (a), whereas smaller particles yield lower porosity (b). Binarized 2D images (c) can be segmented (d) and reconstructed into a 3D visualization of solid electrolyte structure (e). Subvolumes are used to capture pore size distribution for powders with regular particles (f) and fine particles (g) at 100, 300, and 500 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    236.1
+   ],
+   "w": 2151,
+   "h": 758,
+   "dpi": 300,
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.817,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Critical current density trend as a function of porosity, in both regular and fine solid electrolyte cases. The CCD does not increase monotonically with decreasing porosity.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    461.9,
+    297.5,
+    617.9
+   ],
+   "w": 1051,
+   "h": 651,
+   "dpi": 300,
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.573,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Structural analysis of solid electrolyte. (a) The overall porosity along z-direction. (b)−(g) Structure factors of LPSCl solid electrolytes pressed from different sized particles at different pressures: (b) regular particles, 100 MPa, (c) regular particles, 300 MPa, (d) regular particles, 500 MPa, (e) fine particles, 100 MPa, (f) fine particles, 300 MPa, (g) fine particles, 500 MPa. The field-of-view analyzed is 100 μm × 100 μm for each case.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    209.5
+   ],
+   "w": 2151,
+   "h": 647,
+   "dpi": 300,
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.669,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Assessment of ionic transport in a heterogeneous distribution of LPSCl solid electrolyte (SE) particles obtained from X-ray tomograms. (a) Schematic of 64 generated representative volumetric element (RVE) treated as subvolumes of SE. The X-ray tomograms of the SE have a resolution of 500 × 500 × 500 points with a voxel size of 0.92 μm. The z-axis points to the direction of ionic flux in the SE. Variation in (b),(e) RVE porosity and (c),(f) RVE tortuosity in the z-direction with associated RVE blocks of regular and fine particles for three manufacturing pressures of 100, 300, and 500 MPa. 3D visualization of the pore network in LPSCl for (d) regular and (g) fine particles at 100, 300, and 500 MPa, respectively. The subvolume size shown is of dimensions 115 × 115 × 115 μm3.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    258.5,
+    561.5,
+    586.3
+   ],
+   "w": 2151,
+   "h": 1367,
+   "dpi": 300,
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.803,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Quantification of interfacial current densities and the associated reaction heterogeneities at the anode−SE interface for (a) regular particles, 100 MPa, (b) regular particles, 300 MPa, (c) regular particles, 500 MPa, (d) fine particles, 100 MPa, (e) fine particles, 300 MPa, and (f) fine particles, 500 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    404.8
+   ],
+   "w": 2151,
+   "h": 1461,
+   "dpi": 300,
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.683,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Scanning electron microscopy images of the regular (a) and fine (b) LPSCl powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    87.1,
+    546.1,
+    253.2
+   ],
+   "w": 2001,
+   "h": 694,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.256,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Reconstructed attenuation-contrast grey-scale images of LPSCl solid electrolyte slides pressed from different sized particles at different pressures: (a) regular particles, 100 MPa, (b) regular particles, 300 MPa, (c) regular particles, 500 MPa, (d) fine particles, 100 MPa, (e) fine particles, 300 MPa, (f) fine particles, 500 MPa. The edge of each square and cube is 100 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    338.1,
+    546.1,
+    617.1
+   ],
+   "w": 2001,
+   "h": 1164,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.252,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 3,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: 3D rendered images of LPSCl solid electrolytes pressed from different sized par- ticles at different pressures: (a) regular particles, 100 MPa, (b) regular particles, 300 MPa, (c) regular particles, 500 MPa, (d) fine particles, 100 MPa, (e) fine particles, 300 MPa, (f) fine particles, 500 MPa. The edge of each square and cube is 100 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    210.8,
+    546.1,
+    508.3
+   ],
+   "w": 2001,
+   "h": 1241,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.58,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 4,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Statistical analysis on the porosity calculated from X-ray tomography for (a) regular and (b) fine solid electrolytes with subvolume sizes ranging from 92 to 460 µm. The average and standard deviation for each point is summarized from 3 different subvolumes. In each solid electrolyte, the average porosity does not change very much across different subvolume sizes. However, the standard deviations decrease significantly with increasing subvolume size. The largest subvolumes (460 µm×460 µm×460 µm) yield small standard deviations, suggesting good consistency.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    96.7,
+    546.1,
+    267.4
+   ],
+   "w": 2001,
+   "h": 713,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.958,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 4,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Representative datasets for critical current density measurement of LPSCl solid electrolytes pressed from different sized particles at different pressures: (a) regular particles, 100 MPa, (b) regular particles, 300 MPa, (c) regular particles, 500 MPa, (d) fine particles, 100 MPa, (e) fine particles, 300 MPa, (f) fine particles, 500 MPa, which also exhibits soft short circuit behavior.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    444.0,
+    546.1,
+    612.3
+   ],
+   "w": 2001,
+   "h": 702,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.943,
+   "recrop": "2026-11-29 Claude 조수: 위 줄 패널 (a)–(c) 가 잘리고 (d)–(f) 만 남음 → 그림 잉크 위 끝 − 6 pt 부터 다시 자름 (가로 경계는 추출기 값)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Electrochemical impedance spectroscopy results for Li—LPSCl—Li symmetric cells, with LPSCl solid electrolyte layers manufactured with different conditions. The 100 MPa, fine sample shows highest overall despite its relatively low overall porosity, likely correlates with the CCD trend.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    231.7,
+    546.0,
+    526.1
+   ],
+   "w": 2000,
+   "h": 1228,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.952,
+   "recrop": "2026-11-29 Claude 조수: 그래프 위쪽 (y 축 20–50 · 범례) 이 잘림 → 그림 잉크 위 끝 − 6 pt 부터 다시 자름 (가로 · 아래 경계는 추출기 값)",
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 10,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: In-plane variation of tortuosity in SE for fine and regular particles for various manufacturing pressures. Variation of (a,c) Tortuosity in the x-direction and (b,d) Tortuosity in the y-direction with RVE blocks.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    162.9,
+    546.1,
+    575.1
+   ],
+   "w": 2001,
+   "h": 1719,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.869,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 11,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: Reaction heterogeneity at the interface for 3 different manufacturing pressures in (a) fine and (b) regular particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    546.1,
+    296.1
+   ],
+   "w": 2001,
+   "h": 959,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.898,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 1,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Summary of porosity and z-direction standard deviation",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    554.5,
+    562.0,
+    710.6
+   ],
+   "w": 2063,
+   "h": 651,
+   "dpi": 300,
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "blank": 0.924
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1129c54f-100._Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-29 Claude 조수: 손 크롭 없음 · 다시 자름 (recrop) = SI 그림 S5 (위 줄 패널 a–c 잘림) · S6 (그래프 위쪽 · 범례 잘림) · 캡션 정리 = 본문 그림 1 · 4 · 5 (캡션 뒤 본문 문단 섞여 900 자 자름 → 캡션 글자 크기 줄만) · 표 S1 (표 머리 글 섞임)"
+}

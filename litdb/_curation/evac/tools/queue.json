@@ -805,17 +805,32 @@
  },
  "N-114": {
   "nn": "",
-  "kind": "후보 표 N-114 (Thiel–Lai–Hersey 1981) + 그 논평의 대상 논문 (Egermann 1980) — 짧은 두 편 · 카드 둘",
+  "kind": "후보 표 N-114 (Thiel–Lai–Hersey 1981) 카드 ① — 논평 대상 원문 (Egermann 1980 · 114-2 번 파일) 을 둘째 PDF 로 함께 보낸다 (SI 아님)",
   "pdf": "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
-  "si": [],
-  "extra": [
+  "si": [
    "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
   ],
+  "extra": [],
   "bib": "① (후보 N-114) W. J. Thiel, Felix Lai, J. A. Hersey, \"Comments on 'Suggestions on the Nomenclature of Powder Mixtures'\" (Letter to the Editor), Powder Technology 28 (1981) 117–118 (PII 0032-5910(81)87021-0 · 2 쪽) = 114-1 번 파일. ② (후보 밖 · egermann1983 카드의 참고 [1]) H. Egermann, \"Suggestions on the Nomenclature of Powder Mixtures\" (Short Communication), Powder Technology 26 (1980) 235–237 (PII 0032-5910(80)85069-8 · 3 쪽) = 114-2 번 파일. 둘 다 스캔본 (OCR 글자 깨짐: 'Mistures' 등) → 쪽을 그림으로 열어 읽는다 · DOI 는 원문에 인쇄돼 있을 때만.",
   "model": "kollenda2024_time_sensitivity_calendered_electrode_springback_storage",
   "model2": "같은 논쟁의 정본 카드 litdb/papers/egermann1983_ordered_vs_interactive_mixture_nomenclature.md (2 쪽 용어 제안 카드 — 짧은 논문 카드의 본) 와 서로 가리키게",
   "dup": "papers/ 에 thiel* · egermann1980* 없음 (egermann1983_ordered_vs_interactive_mixture_nomenclature = Powder Technol. 36 (1983) 117–118 — 다른 논문) → 두 편 모두 카드 없음 — 시작할 때 `ls litdb/papers | grep -iE 'thiel|egermann'` 로 한 번 더 확인 (N-113 Egermann 1980 Powder Technol. 27, 203–206 카드가 다른 에이전트로 먼저 생겼을 수 있다 — 그것도 다른 논문이다)",
-  "note": "- ⚠ **이번만 한 번에 카드 둘을 만든다** (1저자가 두 파일을 한 묶음으로 줌 · 둘 다 2–3 쪽 · 논평 ↔ 대상 논문이라 함께 읽어야 뜻이 선다): ① `thiel1981_…` (후보 N-114 · '고른 의도 대조' 절 포함) ② `egermann1980_suggestions_nomenclature_…` (후보 밖 · '고른 의도 대조' 대신 '이 논문을 넣는 까닭' 한 문단 = N-114 논평의 대상 · egermann1983 카드의 참고 [1]). slug 는 네가 정하되 N-113 (Egermann 1980 'Effects of adhesion on mixing homogeneity Part I') 과 헷갈리지 않게. 두 카드 + egermann1983 카드가 서로를 가리키게 '🔗 관련 카드' 한 줄씩 (egermann1983 카드에는 그 한 줄만 더한다 · 그 카드 L186–L192 의 '카드 없음' 표기는 고치지 않는다).\n- 그림 폴더 · 정독 출력 줄은 카드마다 따로 (batch tsv 두 줄 · findings 는 한 파일에 두 slug). 커밋은 하나로 해도 된다. 답장에 slug 둘 · 줄 수 둘 · 크롭 수 둘을 적는다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 두 원문 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187). Egermann 1980 의 표 1 (제안 명명 · 균질도 σ ↔ σ_R · 질서 여부) 을 그대로 옮기고 크롭한다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에."
+  "note": "- ⚠ OpenAI 실행기 = 한 실행에 카드 하나 (2026-11-30 메인 세션 바꿈 · 앞의 '한 번에 카드 둘' 지시는 이 경로에 맞지 않아 아래로 바꾼다): 이 실행 = ① `thiel1981_comment_ordered_random_mixture_nomenclature` 카드만 (정독 185). 둘째 PDF (114-2 번 = Egermann 1980 'Suggestions on the Nomenclature of Powder Mixtures' · Powder Technol 26, 235–237) = 이 논평이 겨냥한 원문 — SI 가 아니다 · 인용 대조에만 쓴다. ② egermann1980 카드는 N-114-2 (정독 186) 로 따로 돈다 — 이 카드에서 그 카드를 '🔗 관련 카드' 로 가리킨다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 논평 (그리고 둘째 PDF 원문) 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187).\n- 둘 다 스캔본 (OCR 글자 깨짐: 'Mistures' 등) → 쪽 그림으로 읽는다 · DOI 는 원문에 인쇄돼 있을 때만.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에.\n- egermann1983 카드에는 '🔗 관련 카드' 한 줄만 더하는 일은 메인 세션이 반입 때 한다 (이 실행은 카드 파일 하나만 쓴다).",
+  "note_before_20261130": "- ⚠ **이번만 한 번에 카드 둘을 만든다** (1저자가 두 파일을 한 묶음으로 줌 · 둘 다 2–3 쪽 · 논평 ↔ 대상 논문이라 함께 읽어야 뜻이 선다): ① `thiel1981_…` (후보 N-114 · '고른 의도 대조' 절 포함) ② `egermann1980_suggestions_nomenclature_…` (후보 밖 · '고른 의도 대조' 대신 '이 논문을 넣는 까닭' 한 문단 = N-114 논평의 대상 · egermann1983 카드의 참고 [1]). slug 는 네가 정하되 N-113 (Egermann 1980 'Effects of adhesion on mixing homogeneity Part I') 과 헷갈리지 않게. 두 카드 + egermann1983 카드가 서로를 가리키게 '🔗 관련 카드' 한 줄씩 (egermann1983 카드에는 그 한 줄만 더한다 · 그 카드 L186–L192 의 '카드 없음' 표기는 고치지 않는다).\n- 그림 폴더 · 정독 출력 줄은 카드마다 따로 (batch tsv 두 줄 · findings 는 한 파일에 두 slug). 커밋은 하나로 해도 된다. 답장에 slug 둘 · 줄 수 둘 · 크롭 수 둘을 적는다.\n- 의도 (N-114) = 믹서 논지 P1: egermann1983 카드가 옮긴 문장 (*'interactive mixes frequently remain incomplete … due to insufficient break-down of the agglomerates of the adherent component'* · 'ordered' · 'random' 을 혼합 **유형** 구분에 채택 · 정도 + 유형 두 축) 이 **이 두 원문 어디에 있는지 / 없는지** 를 문장 단위로 대조 (그 카드 L19 · L31 · L132 · L171 · L187). Egermann 1980 의 표 1 (제안 명명 · 균질도 σ ↔ σ_R · 질서 여부) 을 그대로 옮기고 크롭한다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 논쟁이라는 한계를 머리 요약에."
+ },
+ "N-114-2": {
+  "nn": "186",
+  "kind": "후보 표 N-114 의 둘째 카드 (후보 밖) — Egermann 1980 · N-114 논평 (Thiel–Lai–Hersey 1981) 이 겨냥한 원문 · egermann1983 카드의 참고 [1]",
+  "pdf": "7b71e3aa-114-2._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf",
+  "si": [
+   "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+  ],
+  "extra": [],
+  "bib": "H. Egermann, \"Suggestions on the Nomenclature of Powder Mixtures\" (Short Communication), Powder Technology 26 (1980) 235–237 (PII 0032-5910(80)85069-8 · 3 쪽 · 스캔본) = 114-2 번 파일. 둘째 PDF = 114-1 번 파일 = W. J. Thiel, Felix Lai, J. A. Hersey, \"Comments on 'Suggestions on the Nomenclature of Powder Mixtures'\" (Letter to the Editor), Powder Technology 28 (1981) 117–118 — 이 원문에 대한 논평 (SI 아님 · 대조용). DOI 는 원문에 인쇄돼 있을 때만.",
+  "model": "kollenda2024_time_sensitivity_calendered_electrode_springback_storage",
+  "model2": "같은 논쟁의 정본 카드 litdb/papers/egermann1983_ordered_vs_interactive_mixture_nomenclature.md (2 쪽 용어 제안 카드 — 짧은 논문 카드의 본) 와 서로 가리키게",
+  "dup": "papers/ 에 egermann1980_suggestions* 없음 · egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity (N-113) = Powder Technol 27 (1980) 203–206 = 다른 논문 · egermann1983_ordered_vs_interactive_mixture_nomenclature = Powder Technol 36 (1983) 117–118 = 다른 논문 (2026-11-30 메인 세션 git grep 확인 · PII 0032-5910(80)85069 = 0 건)",
+  "note": "- 이 실행 = ② `egermann1980_suggestions_nomenclature_powder_mixtures` 카드만 (정독 186 · 후보 밖). '## 8 고른 의도 대조' 절 대신 '이 논문을 넣는 까닭' 한 문단 (N-114 논평의 대상 · egermann1983 카드의 참고 [1]) — 그래도 끝 보고 마지막 줄은 '의도 대조: 채움 | 일부 | 없음' 꼴로 적는다 (묶음 행 N-114 의 의도 = egermann1983 카드가 옮긴 문장이 이 원문 어디에 있는지 / 없는지 · 문장 단위).\n- 표 1 (제안 명명 · 혼합 유형 ↔ 균질도 σ 대 σ_R ↔ 질서 여부 · 각주 둘) 을 그대로 옮긴다 — 크롭 tab_1.png (스캔 그림에서 캡션 확인).\n- slug 는 N-113 의 egermann1980_ordered_vs_random_adhesion_pseudorandom_mixture_homogeneity 와 다르다 — 두 카드가 서로를 '🔗 관련 카드' 로 가리키게 한 줄 (이 카드 쪽만 쓴다).\n- 둘째 PDF (Thiel 1981 논평) 는 이 원문이 어떻게 비판받았는지 한 문단으로만 — 그 논평의 카드는 N-114 (정독 185) 가 따로 쓴다.\n- 우리 쪽 쓰임 = 믹서 판독 지표 (Lacey M ≈ 1 · M > 1 해석) · 'ordered' ↔ 'interactive' 용어. 실험 자료가 없는 용어 제안이라는 한계를 머리 요약에."
  },
  "N-127": {
   "nn": "",
@@ -1498,5 +1513,91 @@
   "dup": "정본에 이 논문 카드 없음 (papers/ 파일 목록 + git grep 'From symmetry breaking' 0 건 · 2026-11-23). pustorino2025_lpscl_bulk_surface_mechanical_electronic_li_filament 카드가 ref 50 (D'Amore · E 30.7 · G 12.5 GPa) 로 인용 → 같은 논문인지 대조 · '🔗 관련 카드'",
   "note": "- 꼭 뽑을 것: 계산 (CRYSTAL · PBE0 · 기저 · k 점 · 슬랩 두께 · 진공) · 대칭 깨짐 (모델 1–4 · ESI) · 면 (Miller) 별 표면 에너지 (J/m² · 종결 · 화학량론 여부) · Wulff 꼴 · 표면 전하 · 정전 퍼텐셜 · pustorino2025 카드 값 (대칭 슬랩 면당 0.10 · 0.37 · 화학량론 벽개 0.47–0.50 J/m²) 과 정의 (면당 · 두 면) 를 맞춰 대조 · 우리 γ_SE 사전값으로 쓸 수 있는지 (조건 · 한정어).\n- 우리 질문 (믹서 논지 · 1저자 11-23 결정): '점착 비 기준' = AM 표면과 SE 표면의 점착 대비 (표면 에너지 비 γ_AM/γ_SE · 같은 SE 탐침 AFM 힘 비) 가 건식 혼합에서 SE 가 AM 위에 붙을지 SE 끼리 (또는 벽에) 뭉칠지를 정한다 + 회전 속도 (rpm) 공정 축 + 코팅 과정 자체의 DEM 구현 시도. 산술 근거 = `/home/user/Yonghoon-DEM-DFT/docs/hetero_thesis.md` §2 (읽기만 · 기하평균 규칙 W_AS = 2√(γ_A γ_S) → SE→AM / SE–SE = 1.8 √(γ_A/γ_S) · 문턱 γ_A/γ_S ≈ 0.31).\n- 공백 검사 (★ 이 카드의 핵심 산출 · 정독 출력 끝 절 '공백 검사 G1–G4' 로 따로 적는다): 이 논문이 다음 넷을 이미 했는지 '반례 / 일부 / 없음' + 근거 쪽 · 문장 · (반례면) 우리 문장을 어떻게 좁힐지 한 줄. G1 점착 대비를 설계 변수로 혼합 결과 (덮임 ↔ 뭉침 · 섞임 ↔ 분리) 를 예측 · G2 점착 입력을 따로 재고 (AFM · IGC · 접촉각 등) 혼합 결과를 미리 예측 · G3 회전 속도 최적을 입자 수준 맞교환 (덩어리 풀림 ↔ 벽 부착 손실 등) 으로 설명 · G4 공정 × 재료 상태도 (회전 세기 × 점착 · Bond 수 등) 가 다른 재료로 옮겨 감.\n- 우리 드럼 믹서 DEM 과 견줄 자리 (값은 리포 문서에서 옮긴다 · 읽기만): `docs/reviews/mixer_b2_u_development_20261122/README.md` (B1-U Bo_SE 0.21244 · B2-U 21.244 · γ_AM/γ_SE 0.1 비코팅 / 1 코팅 · γ_W/γ_SE 0.00256) · Lacey 지수 칸 16×16×4 · 12×12×3 · 8×8×2.",
   "nn": "162"
+ },
+ "N-158": {
+  "pdf": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #8) — 비점착 반경 분리 (텀블러 기준선) · 우리 층상 믹서의 비점착 팔 (E0 · B1) 해석 · 믹서 원고 '무분리' 판정의 기준선 (figueroa2009 · khakhar1999 가 인용)",
+  "bib": "D. V. Khakhar, J. J. McCarthy, J. M. Ottino — Radial segregation of granular mixtures in rotating cylinders — Phys. Fluids 9 (1997) 3600–3614 · DOI 10.1063/1.869498 (첫 쪽 = AIP 내려받기 표지 · 본문 첫 쪽에서 다시 확인 · 목록 제목 \"granular materials\" 는 틀림)",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: chaudhuri2006 · figueroa2009 · khakhar1999 = 다른 논문)",
+  "note": "- 꼭 뽑을 것: 분리 기구 (밀도 차 · 크기 차) · 흐르는 층 연속체 모형 식 · 분리 속도 β · 확산 D · 무차원 수 · Monte Carlo · 입자 동역학 결과 · 실험 (표 I · II) · 평형 분포 · 시간 전개 · Is (분리 세기) 정의.\n- 우리 질문: 비점착 드럼에서 분리가 생기는 조건과 크기 → 우리 믹서 원고의 \"무분리\" 판정 기준선으로 쓸 수 있는지 (조건 · 한정어).",
+  "nn": "197"
+ },
+ "N-159": {
+  "pdf": "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #84) — 표면 에너지 + 거칠기 → 점착력 예측을 AFM 으로 검증 (돌기 가정 근거 · 우리 SE 탐침 AFM 설계) · 이종기술 γ 비 (판가름 수 0.31) · D3 앵커 근거 (capece2015 가 인용)",
+  "bib": "L. J. Jallo, Y. Chen, J. Bowen, F. Etzler, R. Dave — Prediction of Inter-particle Adhesion Force from Surface Energy and Surface Roughness — J. Adhes. Sci. Technol. 25 (4–5) (2011) 367–384 · DOI 10.1163/016942410X525623 (첫 쪽 = T&F 표지)",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: capece2015 · mohammadijam2014)",
+  "note": "- 꼭 뽑을 것: IGC 표면 에너지 (분산 · 산염기) · AFM 거칠기 · DMT 점착력 식 · 돌기 모형 · 예측 ↔ AFM 측정 대조 (표 2) · Bond 수 · 안식각 상관.\n- 우리 질문: 표면 에너지 비 (γ_AM/γ_SE) 와 거칠기로 점착력을 예측하는 법 → 이종기술 판가름 수 0.31 · SE 탐침 AFM 측정 설계에 쓸 수 있는지.",
+  "nn": "198"
+ },
+ "N-160": {
+  "pdf": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #152) — in-die / out-of-die 탄성 회복 기준과 측정 시점의 원 방법 (horst2025 카드 §3-3 · §6 · 식 (5) 의 ref [23]) · DEM 탈압 (언로딩) 보고 정의",
+  "bib": "N. A. Armstrong, R. F. Haines-Nutt — Elastic Recovery and Surface Area Changes in Compacted Powder Systems — Powder Technol. 9 (1974) 287–290 (스캔본 · OCR 글 층 · DOI 원문에 없음 [미확인])",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: horst2025)",
+  "note": "- 꼭 뽑을 것: 탄성 회복 정의 식 (높이 H · H_c 기호 · 측정 시점) · 압력별 회복 · 표면적 변화 (증가 → 감소 → 250 MN m⁻² 위 재증가) · 결합제 (granulating agent) 효과 · 파쇄 강도.\n- 그림 캡션은 스캔에서 옮겨 적은 것 (OCR 기호 깨짐) — 숫자는 쪽 그림으로 확인.\n- 우리 질문: 우리 DEM 탈압 회복률 (판 간격 기준) 정의가 이 정의와 어떻게 대응하는지.",
+  "nn": "199"
+ },
+ "N-161": {
+  "pdf": "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #5) — 황화물 SE 시트 σ 0.1 (330 MPa) → 0.2 mS cm⁻¹ (410 MPa) = 시트 σ 의 압력 의존 (hayakawa2022 · zhang2021 가 인용) · 결과 전 대조의 압력 축",
+  "bib": "A. Sakuda, K. Kuratani, M. Yamamoto, M. Takahashi, T. Takeuchi, H. Kobayashi — All-Solid-State Battery Electrode Sheets Prepared by a Slurry Coating Process — J. Electrochem. Soc. 164 (12) (2017) A2474–A2478 · DOI 10.1149/2.0951712jes (첫 쪽 = IOP 표지)",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: lee2024 · zhang2021 · hayakawa2022 · 다른 sakuda 카드 셋 = 다른 논문)",
+  "note": "- 꼭 뽑을 것: 슬러리 조성 (결합제 SEBS · SBS · 용매) · 시트 두께 · 압력별 SE 시트 이온전도도 · 임피던스 · 반쪽 · 전 셀 용량 · 그림 1 (분류 도식) · 도식 1 (공정).\n- 우리 질문: 시트 σ 의 압력 의존 숫자 (조건 · 측정법) 를 우리 결과 전 대조의 압력 축으로 쓸 수 있는지.",
+  "nn": "200"
+ },
+ "N-162": {
+  "pdf": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #6) — 대칭 셀 + TLM (전송선 모형) 으로 유효 이온 전도도 · tortuosity 를 내는 원 방법 (inoue2017 · kang2026 가 인용 · 비교 문서 J 절 τ_e 행)",
+  "bib": "N. Ogihara, S. Kawauchi, C. Okuda, Y. Itou, Y. Takeuchi, Y. Ukyo — Theoretical and Experimental Analysis of Porous Electrodes for Lithium-Ion Batteries by Electrochemical Impedance Spectroscopy Using a Symmetric Cell — J. Electrochem. Soc. 159 (7) (2012) A1034–A1039 · DOI 10.1149/2.057207jes (첫 쪽 = IOP 표지)",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: inoue2017 등)",
+  "note": "- 꼭 뽑을 것: TLM 식 (원통 기공 · R_ion · R_ct · C_dl) · 대칭 셀 구성 · R_ion/3 판독 · 온도 의존 활성화 에너지 (표 I) · SOC 0 % 차단 조건.\n- 우리 질문: R_ion → 유효 이온 전도도 → tortuosity 환산이 우리 τ 명명 규약 (수송 tortuosity = φ·σ₀/σ_eff · 제곱근 아님) 의 어느 양에 해당하는지.",
+  "nn": "201"
+ },
+ "N-163": {
+  "pdf": "802f9d50-6._Capacity_Fade_in_Solid-State_Batteries_Interphase_Formation_and_Chemomechanical_Processes_in_Nickel-Rich_Layered_Oxide_Cathodes_and_Lithium_Thiophosphate_Solid_Electrolytes.pdf",
+  "si": [
+   "bb8c781e-6._Sup_Capacity_Fade_in_Solid-State_Batteries_Interphase_Formation_and_Chemomechanical_Processes_in_Nickel-Rich_Layered_Oxide_Cathodes_and_Lithium_Thiophosphate_Solid_Electrolytes.pdf"
+  ],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #1) — 충전 수축 → CAM–SE 전기 접촉 감소 · 계면상 형성 + 화학–역학 (puls2024 · strauss2018 · walther2020 가 인용)",
+  "bib": "R. Koerver, I. Aygün, T. Leichtweiß, C. Dietrich, W. Zhang, J. O. Binder, P. Hartmann, W. G. Zeier, J. Janek — Capacity Fade in Solid-State Batteries: Interphase Formation and Chemomechanical Processes in Nickel-Rich Layered Oxide Cathodes and Lithium Thiophosphate Solid Electrolytes — Chem. Mater. 29 (2017) [쪽 = 원문 확인 · 목록 5574] · DOI 10.1021/acs.chemmater.7b00931 + SI 7 쪽 (SI 저자 표기 Dursun ↔ 본문 Aygün · SI 다섯째 그림은 \"Figure 5\" 로 표기 = 보충 그림 S5)",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: banerjee2020 · barai2021 · jung2019 · puls2024 · koerver2018 = 다른 논문)",
+  "note": "- 꼭 뽑을 것: NCM811 / β-Li3PS4 셀 용량 감소 · 임피던스 네 저항 (SE bulk · gb · 양극 계면 · 음극) 의 사이클 변화 · XPS (S 2p · P 2p · 산화 황 · 인) · SEM 계면 균열 · LTO 음극 대조 (SI) · 충전 수축 → 접촉 상실 논리.\n- 우리 질문: 계면 저항 증가를 화학 (계면상) 과 역학 (접촉 상실) 으로 나누는 근거 · Rint ② 계면 저항 해석에 쓸 수 있는 숫자.",
+  "nn": "202"
+ },
+ "N-164": {
+  "pdf": "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf",
+  "si": [],
+  "extra": [],
+  "kind": "새 카드",
+  "row": "후보 표 밖 (1저자 11-30 업로드 · 3 순위 추가 필요 목록 p3_wishlist #73) — 같은 1저자의 Bo → 충전 기공률 (압밀 전 출발 침대의 기공을 쌍 점착으로) · 건식 코팅이 Bo 를 바꿔 기공률을 바꿈 (capece2015 가 인용)",
+  "bib": "M. Capece, Z. Huang, D. To, M. Aloia, C. Muchira, R. N. Davé, A. B. Yu — Prediction of porosity from particle scale interactions: Surface modification of fine cohesive powders — Powder Technol. 254 (2014) 103–113 · DOI 10.1016/j.powtec.2014.01.006",
+  "model": "",
+  "dup": "정본 papers/ 파일 목록 + git grep 제목 0 건 (2026-11-30 · 인용만: capece2015 = 같은 1저자 다른 논문)",
+  "note": "- 꼭 뽑을 것: 다중 돌기 van der Waals 식 · 입상 Bond 수 Bo_g · 기공률 ↔ Bo_g 식 (10) 과 맞춘 값 (ε_o · m · n) · 표 1–3 (호스트 · 게스트 · 분쇄) · 표면 덮임 SAC · 돌기 크기 식 (11).\n- 우리 질문: 쌍 점착 → 출발 침대 기공률 관계를 우리 DEM 충전 (압밀 전) 과 믹서 점착 설정에 쓸 수 있는지 (조건 · 한정어).",
+  "nn": "203"
  }
 }

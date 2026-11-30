@@ -1,0 +1,196 @@
+{
+ "slug": "wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-29",
+ "sources": [
+  "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Uniform-reaction and moving-zone-reaction behavior displayed by NMC111 and LFP half cells, respectively. In P2D simulations, both cells have a cathode thickness Lcat = 200 μm and are discharged at I = 5 mA cm−2. Other simulation parameters are listed in Table A·I. (a) and (d). Reaction ﬂux a j cat in on NMC111 and LFP particle surface, respectively. (b) and (d). Average Li concentration cS in NMC111 and LFP particles, respectively. (c) and (f). Schematics of idealized uniform-reaction vs moving-zone-reaction behavior.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.6,
+    60.9,
+    558.1,
+    460.0
+   ],
+   "w": 2203,
+   "h": 1664,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.788,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. P2D simulations of a model electrode material in half cell conﬁguration. Lcat = 200 μm and other simulation parameters are listed in Table A·I (a) Ueq−fLi relation of the model electrode with different slope Ueq D at fLi = 0.5. (b)–(d) Spatial distribution of cS˜ at different DoDs upon 0.5 C discharging for electrodes with Ueq D = 0.001 V (b), 0.01 V (c) and 1 V (d). X˜ is the scaled distance to the current collector (separator at X˜ = 1). The dashed line and shaded area in (c) illustrate the scaled reaction zone width WRZ deﬁned in the text. (e). Dependence of WRZ on U . eq D (f). Normalized discharge capacity vs C rate in half cells for electrodes with Ueq D = 0.001, 0.01, 0.1 and 1 V.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    60.9,
+    558.0,
+    344.0
+   ],
+   "w": 2201,
+   "h": 1181,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.831,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) Schematic of relevant kinetic processes during discharge and (b) their representation in a two-block equivalent circuit model.",
+   "rotated_deg": 0,
+   "bbox": [
+    298.0,
+    60.9,
+    557.1,
+    366.7
+   ],
+   "w": 1081,
+   "h": 1276,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.727,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Comparison between W_RZ in Fig. 2e and λ predicted by Eq. 19. Dashed line corresponds to W_RZ = λ. (b) Normalized discharge capacity DoD_f vs ΔU_eq at 2 C, 3 C and 5 C. Dashed and dash-dotted lines are the predicted DoD_f for moving-zone-reaction-type electrodes (DoD_f^MZR) and uniform-reaction-type electrodes (DoD_f^UR) based on the analytical model listed in Table I, respectively. (c). Rescaled discharge capacity DoD̃_f = (DoD_f − DoD_f^MZR)/(DoD_f^UR − DoD_f^MZR) vs λ at 2 C, 3 C and 5 C. (d). Test of the sensitivity of the DoD̃_f ∼ λ relation to simulation parameters. D_amb, L_cat, ε_cat and τ_cat are individually varied to 0.7× and 1.3× of their default values (D_amb = 2.95·10^−10 m^2 s^−1, L_cat = 200 μm, ε_cat = 0.25, τ_cat = 2), and L_sep is set to 2× and 3× of its default value (25 μm). Discharge rate is fixed at 3 C and other parameters are the same as in Table A·",
+   "rotated_deg": 0,
+   "bbox": [
+    29.6,
+    304.9,
+    558.0,
+    683.1
+   ],
+   "w": 2203,
+   "h": 1577,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.914,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a). Spatial distribution of c̃_S at different DoDs in a 200 μm-thick model electrode in a half cell discharged at 0.5 C with ΔU_eq = 0.001 V and σ_eff = 0.291 S m^−1. (b). Reaction current distributions at DoD = 0.5 for electrodes with σ_eff = 100 S m^−1, 0.291 S m^−1 and κ_0 ε^1.5 (L_cat − X)/X, where X is the distance to the current collector. (c). Effect of σ_eff on the discharge capacity at 1 C, 2 C and 3 C discharging. Dashed and dash-dotted lines are DoD_f^MZR and DoD_f^UR predicted by the analytical model, respectively. (d). Spatial distribution of c̃_S at different DoDs in a 200μm-thick model electrode with ΔU_eq = 0.001 V and variable electronic conductivity σ_eff = κ_0 ε^1.5 (L_cat − X)/X upon 0.5 C discharging.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.6,
+    60.9,
+    558.1,
+    434.7
+   ],
+   "w": 2203,
+   "h": 1559,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.873,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Figure 6. P2D simulations of discharging a 200 μm-thick model electrode ( Ueq D = 0.001 V) with low surface reaction rate constant k0 in a half cell at 1 C. Other simulation parameters are the same as those for Fig. 3b. (a) and (b). Spatial distribution of cS˜ at different DoD during 0.5 C discharging with k0 = 10–11 (a) and k0 = 10−13 (b) mol·m−2·s−1·(mol·m−3)−1.5. (c). Discharge capacity vs k0 upon 1 C, 2 C and 3 C discharging. Dashed and dash-dotted lines are DoDf MZR and DoDf UR predicted by the analytical model (Table I).",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    60.9,
+    558.0,
+    211.6
+   ],
+   "w": 2201,
+   "h": 629,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.835,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7. (a). Discharge potential curves of 200 μm-thick model electrodes ( Ueq D = 0.001 V) with different electronic conductivity eff s or surface reaction rate constant k0 values as shown in the legend. Unit of eff s is S m−1 and of k0 is mol·m−2·s−1·(mol·m−3)−1.5. Electrodes are discharged at 1 C in half cells. (b). Energy loss at the cell level vs DoD.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    261.0,
+    558.1,
+    451.8
+   ],
+   "w": 2202,
+   "h": 796,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.906,
+   "viewed": true,
+   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table I. Expressions of LPZ and DoDf for galvanostatic discharging of half cells predicted by an analytical model.7",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    61.0,
+    556.0,
+    175.0
+   ],
+   "w": 2167,
+   "h": 476,
+   "dpi": 300,
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "blank": 0.946,
+   "recrop": "2026-11-30 Claude 조수: 추출기가 쪽 전체를 잘랐다 → 쪽 위 표 I (캡션 + 표) 만 잘랐다"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "70ef5bce-125._Thermodynamic_origin_of_reaction_non-uniformity_in_battery_porous_electrodes_and_its_mitigation.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-11-30 Claude 조수: 다시 자름 = 표 I (쪽 통째 → 쪽 위 표 + 캡션) · 캡션 정리 = 그림 1 · 6 · 7 (줄 폭) · 그림 4 · 5 (식 많은 캡션 → 쪽 그림을 보고 기호를 적음: λ · ΔU_eq · σ_eff · κ_0 · ε^1.5) · 그 밖 캡션 = 글 층 그대로 (기호 글꼴 깨짐 l = λ · D = Δ · s = σ · k = κ)"
+}
