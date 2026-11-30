@@ -1,0 +1,691 @@
+{
+ "slug": "becker2025_li_microstructure_steel_lpscl_anode_free",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+  "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Illustration of the model system used and a representative lithium electrodeposition. A) Voltage proﬁle of lithium electrodeposition at the steel|Li6PS5Cl interface using a current density of 100 μA cm−2 and schematic of the used cell setup steel|Li6PS5Cl|Li|steel. B) Impedance data before and after the electrodeposition of lithium at the steel|Li6PS5Cl in- terface, as depicted in the schemes. Characteristic frequencies are high- lighted with ﬁlled circles. The time of the measurement is marked in the voltage proﬁle with enlarged dots.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.1,
+    71.3,
+    550.1,
+    358.7
+   ],
+   "w": 1055,
+   "h": 1198,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Current density-dependent lithium electrodeposition and microstructural analysis. A) Voltage proﬁles during lithium electrodeposition with current densities between 50 μA cm−2 and 500 μA cm−2 as well as the calculated lithium layer thickness. B) Schematic of the used workﬂow to prepare cross-sections. C) SEM images of representative steel|Li6PS5Cl cross-sections after electrodeposition of lithium with diﬀerent current densities, see also Figures S1–S4 (Supporting Information). D) Overlay of the SEM images and IPF maps, which are given parallel to the y-direction as illustrated in (B). Grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° and 10° are depicted in grey. The scale bar within the SEM images represents a length of 50 μm and also applies to the respective image overlayed with its IPF map.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    60.4,
+    552.9,
+    299.7
+   ],
+   "w": 2118,
+   "h": 998,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.545
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Summary of the analyzed lithium layers electrodeposited with diﬀerent current densities. The average layer thickness is shown in black circles in the top part of the graph. The width of each lithium grain (wGrains) as well as the calculated grain density (𝜌Grains) are depicted in the section beneath. The distribution of grain widths is shown in the boxplot in blue and summarizes 70 (50 μA cm−2), 59 (100 μA cm−2), 109 (250 μA cm−2), and 51 (500 μA cm−2) measured grains, respectively. The average width is represented with a triangle inside each box. Outliers (interquartile range factor = 1.5) are marked with blue points. The calculated grain density is depicted in red.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.1,
+    71.7,
+    550.1,
+    389.7
+   ],
+   "w": 1055,
+   "h": 1326,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.922
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Layer thickness-dependent lithium electrodeposition and microstructural analysis. A) Voltage proﬁles during electrodeposition for four diﬀer- ent capacities (1 mAh cm−2, 2.5 mAh cm−2, 5 mAh cm−2, and 10 mAh cm−2) using a current density of 100 μA cm−2. Please note that the sample for Q = 1 mAh cm−2 is the same one as in Figure 2, inserted here for direct comparison. B) Layer thickness determined by SEM, in which the expected theoretical thickness is depicted as a dotted line. A sketch of the following EBSD analysis is shown below. C) SEM images of representative steel|Li6PS5Cl cross-sections after electrodeposition of lithium for diﬀerent capacities, see also Figures S2, S8–S10 (Supporting Information). D) Overlay of the SEM images and IPF maps, which are given parallel to the y-direction as illustrated in (B). Grain boundaries (> 10°) are depicted with black lines. Misorien- t",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    60.4,
+    550.0,
+    306.7
+   ],
+   "w": 2118,
+   "h": 1028,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.591
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Summary of the analyzed lithium layers electrodeposited with diﬀerent layer thicknesses. A) Boxplot of the analyzed lithium layers electrode- posited with 100 μA cm−2 for diﬀerent capacities. The measured grain heights are summarized in the boxplot in black on the top graph. The measured grain widths are summarized in the boxplot in blue underneath. The dimension of interest for the respective boxplot is schematically depicted within the plot. Outliers (interquartile range factor = 1.5) are marked with blue points in both boxplots. The distribution of both grain heights and widths summarizes 59 (1 mAh cm−2), 54 (2.5 mAh cm−2), 21 (5 mAh cm−2), and 16 (10 mAh cm−2) measured grains, respectively. The average is represented with a triangle inside each box. The calculated grain density is shown in red circles in the lower section. B) Overlay of SEM images with GROD maps for the diﬀ",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    71.9,
+    552.9,
+    392.7
+   ],
+   "w": 2118,
+   "h": 1338,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.782
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Simulation-based results on the microstructural evolution of lithium. A) Simulation-based microstructures of lithium layers of diﬀerent thick- nesses with a free surface toward the top (imitating steel foil) and a static interface toward the solid electrolyte at the bottom (imitating Li6PS5Cl). The two inlets on the right show an enlarged section of the Li|Li6PS5Cl interface. B) Boxplot of grain width wLi versus lithium thickness hLi. Both values are referenced to the average width of the Li6PS5Cl grains at the Li|Li6PS5Cl interfacē wSub. The width of one Li6PS5Cl grain (wSub) is highlighted in the upper inlet as an example. For the boxplot, 5 structures, as shown in (A), were generated and analyzed for each of the diﬀerent lithium thicknesses.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.3,
+    550.1,
+    330.7
+   ],
+   "w": 2118,
+   "h": 1082,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.561
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Schematic representation of the microstructural evolution of electrodeposited lithium. A) Sketch of voltage proﬁles for two diﬀerent current densities jlow and jhigh. The capacity-oﬀset between the two curves serves for better diﬀerentiation. B, C) Microstructural evolution during electrodepo- sition of lithium for (B) jlow and (C) jhigh. Please note that, as indicated by the stopwatches, electrodepositing the same capacity Q with a lower current density jlow < jhigh takes longer. The color code within the grains highlights misorientation, according to the color scale on the right of the image. Dotted lines indicate substructures that form within grains.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.7,
+    550.0,
+    303.7
+   ],
+   "w": 2118,
+   "h": 972,
+   "dpi": 300,
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.519
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Full cross-section of a lithium layer electrodeposited with a current density of 50 µA cm−2 for a capacity of 1 mAh cm−2, related to Figure 2. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    191.8,
+    547.4,
+    445.3
+   ],
+   "w": 2070,
+   "h": 1057,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.603
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Full cross-section of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 1 mAh cm−2, related to Figure 2. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    561.7,
+    547.4,
+    719.9
+   ],
+   "w": 2070,
+   "h": 660,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.491
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Full cross-section of a lithium layer electrodeposited with a current density of 250 µA cm−2 for a capacity of 1 mAh cm−2, related to Figure 2. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    83.7,
+    547.4,
+    282.6
+   ],
+   "w": 2070,
+   "h": 830,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.463
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 2,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Full cross-section of a lithium layer electrodeposited with a current density of 500 µA cm−2 for a capacity of 1 mAh cm−2, related to Figure 2. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    373.8,
+    547.4,
+    596.4
+   ],
+   "w": 2070,
+   "h": 929,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.441
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Optical images of a Li6PS5Cl pellet surface and a steel working electrode after electrodeposition with a current density of 100 µA cm−2 for a capacity of 1 mAh cm−2. Please note that this is a sample used for reproduction of experiments and not the same one that was analyzed using EBSD within the manuscript. However, the surface morphology is comparable. Dark discoloration - sometimes shiny - can be seen on the pellet surface, which is attributed to residual lithium or degradation products, respectively. Chipped edges on the Li6PS5Cl pellet were only caused during disassembly. The steel surface shows that not the entire electrode was electrochemically active. The bare steel foil can still be seen in some regions. However, most of it is covered by residual Li6PS5Cl, which adheres to the electrodeposited lithium behind it. The scale bars shown represent 1 mm in all images.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    333.2
+   ],
+   "w": 2070,
+   "h": 1178,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.274
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 3,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. EBSD measurement on a cross-section of a steel foil, used as a working electrode within this work. The shown scale bar resembles 2 µm. The average grain size is 0.762 µm2 and is therefore substantially smaller than the measured grain size of the analyzed lithium grains.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    472.6,
+    547.4,
+    622.5
+   ],
+   "w": 2070,
+   "h": 625,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.571
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 4,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Cross-section and EBSD measurement of an edge piece of the used steel working electrode after lithium electrodeposition. A thinning of the lithium layer approaching the edge is visible. In addition, the grains at the edge of the electrode, where the lithium is thinner, also appear to become smaller laterally. The scalebar shown applies to both images, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    170.6
+   ],
+   "w": 2070,
+   "h": 500,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.75
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 4,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Full cross-section of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 2.5 mAh cm−2, related to Figure 4. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    252.6,
+    547.4,
+    485.5
+   ],
+   "w": 2070,
+   "h": 971,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.474
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 5,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Full cross-section of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 5 mAh cm−2, related to Figure 4. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    247.7
+   ],
+   "w": 2070,
+   "h": 822,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.406
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 5,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Full cross-section of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 10 mAh cm−2, related to Figure 4. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 100 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    338.3,
+    547.4,
+    594.6
+   ],
+   "w": 2070,
+   "h": 1069,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.469
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 6,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Potential profile during electrodeposition of a lithium layer with a capacity of 1 mAh cm−2 using a current density of 10 µA cm−2. The electrodeposition time is 100 hours as shown above. This corresponds to the same deposition time as for a capacity of 10 mAh cm−2 at a current density of 100 µA cm−2.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    243.6
+   ],
+   "w": 2070,
+   "h": 804,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 6,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Full cross-section of a lithium layer electrodeposited with a current density of 10 µA cm−2 for a capacity of 1 mAh cm−2. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective IPF maps of lithium are displayed on the right side. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    288.8,
+    547.4,
+    437.8
+   ],
+   "w": 2070,
+   "h": 622,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.543
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 7,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. (a) Boxplot of the measured grain widths of a lithium layer with a capacity of 1 mAh cm−2 electrodeposited with a current density of 10 µA cm−2. Outliers (interquartile range factor = 1.5) are marked with blue points in the boxplot. The distribution of grain widths summarizes 60 measured grains. The average is represented with a triangle inside the box. (b) Distribution of grains plotted against the logarithm of their sizes, with each class size being log(wGrains / µm) = 0.1. The red curve represents a fitted normal distribution, demonstrating a good match with the measured data and suggesting that grain sizes follow a lognormal distribution. (c) Probability plot of each grain width plotted against the logarithm of its size, confirming the approximate adherence to a lognormal distribution.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    273.0
+   ],
+   "w": 2070,
+   "h": 927,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 7,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Angular GROD map of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 1 mAh cm−2, related to Figure 5. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective GROD maps of lithium are displayed on the right side. Angular misorientations within a grain are colored as depicted in the colormap above. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    398.9,
+    547.4,
+    553.4
+   ],
+   "w": 2070,
+   "h": 644,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.506
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 8,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Angular GROD map of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 2.5 mAh cm−2, related to Figure 5. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective GROD maps of lithium are displayed on the right side. Angular misorientations within a grain are colored as depicted in the colormap above. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    278.0
+   ],
+   "w": 2070,
+   "h": 948,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.487
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 8,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Angular GROD map of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 5 mAh cm−2, related to Figure 5. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective GROD maps of lithium are displayed on the right side. Angular misorientations within a grain are colored as depicted in the colormap above. The scalebar shown applies to all images visible, resembling 50 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    380.8,
+    547.4,
+    572.5
+   ],
+   "w": 2070,
+   "h": 800,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.42
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 9,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Angular GROD map of a lithium layer electrodeposited with a current density of 100 µA cm−2 for a capacity of 10 mAh cm−2, related to Figure 5. As indicated, there is a layered structure with steel on top, lithium underneath and remaining Li6PS5Cl particles at the bottom. Large angle grain boundaries (> 10°) are depicted with black lines. Misorientations between 2° - 10° are depicted in grey. The overall picture has been fragmented for improved visualization. Differences in contrast are due to the stitching mode used. The \"reading direction\" is labelled according to the arrows within the SEM image, respective GROD maps of lithium are displayed on the right side. Angular misorientations within a grain are colored as depicted in the colormap above. The scalebar shown applies to all images visible, resembling 100 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    300.8
+   ],
+   "w": 2070,
+   "h": 1043,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.485
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 9,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Distribution of grain widths for different plating current densities. Average widths, heights, and the width-to-height ratio are provided on top. Similar to the findings of Thompson1, most ratios fall between 2 and 4, except for j = 500 µA cm−2, which is slightly higher at 5.5. The bar chart depicts the number of grains plotted against the logarithm of their sizes, with each class size being log(wGrains / µm) = 0.1. The red curve represents a fitted normal distribution, demonstrating a good match with the measured data and suggesting that grain sizes follow a lognormal distribution. A probability plot below shows each grain's width plotted against the logarithm of its size, confirming the approximate adherence to a lognormal distribution, consistent with the hypothesis of normal grain growth by Thompson1 in thin films.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    403.3,
+    547.3,
+    682.6
+   ],
+   "w": 2070,
+   "h": 1164,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.85
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 10,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. Distribution of grain widths for different plating capacities. Average widths, heights, and the width-to-height ratio are provided on top. Similar to the findings of Thompson1, all ratios fall between 2 and 4. The bar chart depicts the number of grains plotted against the logarithm of their sizes, with each class size being log(wGrains / µm) = 0.1. The red curve represents a fitted normal distribution, demonstrating a good match with the measured data and suggesting that grain sizes follow a lognormal distribution. A probability plot below shows each grain's width plotted against the logarithm of its size, confirming the approximate adherence to a lognormal distribution, consistent with the hypothesis of normal grain growth by Thompson1 in thin films. It is important to note that statistics for Q = 5 mAh cm−2 and Q = 10 mAh cm−2 are based on fewer grains, resulting in lower a",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    329.7
+   ],
+   "w": 2070,
+   "h": 1163,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 11,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. (a) Schematic representation of the applied Monte Carlo Potts model. A free surface is modelled above the lithium layer, which imitates the steel foil. There are no interactions assumed at this interface. The lithium layer can be seen underneath. The numbers inside the pixels indicate the orientation of the corresponding lithium pixel or lithium grain. Below the lithium, the microstructure of the Li6PS5Cl with its corresponding orientations can be seen. As indicated, cyclic boundary conditions are used. (b) Schematic of an “orientation” flip of the centered pixel. During the Monte Carlo steps only the nearest neighbors are considered, as indicated with the dashed white square around the centered pixel.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.7,
+    547.4,
+    286.3
+   ],
+   "w": 2070,
+   "h": 982,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.397
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 11,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Schematic representation of the grain growth during the initial Monte Carlo steps. The square root of the mean grain area is plotted against the simulation time. The data is fitted with the shown fit function, revealing a square root of time dependency of the grain growth, which is expected for a normal grain growth. Exemplary grain structures at certain times are given below.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    376.9,
+    549.6,
+    685.2
+   ],
+   "w": 2080,
+   "h": 1285,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.644
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 12,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. Evolution of the mean grain width wLi and the logarithm of the energy Etot plotted against the simulation time t. As can be seen from the graph, both wLi and log(Etot) stagnate at the end of the simulation (t = 106 MCS). Q = 1 mAh cm−2 Q = 2.5 mAh cm−2 ∥x ∥y ∥z ∥x ∥y ∥z 5.6 001 001 001 001 001 001",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    64.7,
+    547.3,
+    305.2
+   ],
+   "w": 2070,
+   "h": 1003,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.875
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 12,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Inverse pole figures (IPFs) of the lithium layers electrodeposited with j = 100 µA cm−2 for the shown capacities Q. The orientations parallel to the x, y and z directions are shown, as indicated above the IPFs. The normalized intensity of different orientations is shown according to the color scale on the right of the image.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    354.9,
+    547.4,
+    620.0
+   ],
+   "w": 2070,
+   "h": 1106,
+   "dpi": 300,
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "blank": 0.806
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f8",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f9",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f10",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f11",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f12",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f13",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f14",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f15",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f16",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "f17",
+   "why": "끝 번호 — 본문이 Fig. 17 까지 가리키는데 추출 최대는 7 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
