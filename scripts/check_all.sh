@@ -350,6 +350,9 @@ run 'webapp: dem_method_figs (2D DEM 방법 그림 정적 페이지 · 사이드
 run 'sync_dem_method_figs_to_webapp --check (웹앱 그림 사본 = docs/50kg/report_y4/figs/p0_dem_method 바이트 같음)'   python3 scripts/sync_dem_method_figs_to_webapp.py --check
 run 'webapp: mpm_lab_cmp_absent_phase (MPM lab 비교표 · 없는 상 = — · 참 0 유지 · 10-21)'   python3 webapp/test_mpm_lab_cmp_absent_phase.py
 run 'webapp: field_color_denominator (필드 그림 색 분모 · SELF-45 뒤 payload 를 점군 p99.8 로 다시 나누지 않음 · SELF-206 · 11-30)'   python3 webapp/test_field_color_denominator.py
+#  ★ 2026-11-30 (PV3R-P203 = SELF-207 관찰 · PV3R-P2-02) — ⚖ 비교 필드 공동 컬러바 기준 = k 를 정한 지표 (p998 = j_top 큰 쪽 · 불변식 = 기준 패널 k = 1) ·
+#    부제 'p99.8-max (case A|B) · 클리핑 없음' · 새 출처 표지 _fieldSourceNote (면 아닌 접합 몫 부호 · 절대 둘 다).  고치기 전 7 / 13 → 20 / 0 · ≈ 0.2 s.
+run 'webapp: field_joint_ref_source (⚖ 필드 공동 컬러바 기준 · 새 출처 표지 · PV3R-P203 · PV3R-P2-02 · 11-30)'   python3 webapp/test_field_joint_ref_source.py
 #  ★ 2026-10-03 (Codex r_int 1단계 RINT-02 · 13 · 14 · 20) — ① 계면 요청 ↔ 네 솔브 적용 영수증을 **실물 producer** 로.
 #    `solve_sigma_z(..., rint=)` 호출 넷을 AST 로 찾아 하나씩 `rint=` 를 지우면 게시가 거부돼야 한다 (주 솔브만 보던
 #    옛 사후 단언은 wetted/bare 배선 삭제를 초록으로 냈다) · CLI 모순 요청 · check_arm 영수증 변조 · 레지스트리 전수 분류.
@@ -422,6 +425,10 @@ run 'rint_r_chain_e2e12 (Rint ② R 사슬 · 12 단위 합성 끝-끝 + 이동 
 # ★ 2026-11-24 (Rint ② 부록 팔 ①·② · 등록 docs/reviews/rint2_middle_arm_ptfe05_sdcp0_registration_20261124.md 개정 1) — 실행기 시험 32 (사슬 sha 무변경 ·
 #   env 차이 = 등록 칸만 · 단조 = 양쪽 증서 띠 (사슬 arm_band) · PATH_CUT / SOLVE_FAILED / NOT_COMPUTED · σ 비출력 · 합성 값만 · 가짜 러너 · 신호 없음 · 3.8 컴파일).
 run 'rint2_middle_arm (부록 팔 ①·② 실행기 · 등록 개정 1 · 합성 · 사슬 무변경)' python3 -I -X utf8 -B scripts/test_rint2_middle_arm.py
+# ★ 2026-11-30 (Rint ② 전류밀도 그림 · 설계 docs/reviews/rint2_current_density_figure_design_20261129.md rev 1 §2–§4 · 고침 계획 §7 · agy RINT2-PV3R-1130
+#   P2-01 · P2-02) — 생산 풀이 그대로 + 접합 원장 · CjuncAssembler.build 포장 (4중 가드 · 다시 만들어 비트 같음) · 셀 |J| · 검사 다섯 · payload 꼴 JSON ·
+#   그림 (선형 · jet γ 1.6 · 공동 천장 = 장 전수 p99.8 큰 쪽).  합성만 · 기존 scripts 무변경.  시험 먼저 11 / 10 → 82 / 0 (3.11) · 81 / 0 + O6 N/A (kgy 판 3.8) · ≈ 6 s.
+run 'rint2_current_density_figure (Rint ② 전류밀도 그림 원장 읽기 · 합성 · 시험 먼저)' python3 -X utf8 -B scripts/test_rint2_current_density_figure.py
 run 'step3_target_cert (STEP3 목표량 증서 ⓓ · RCA-07 · 13 · 해 상태 · 빠른 판 · 시험 먼저)' python3 scripts/test_step3_target_cert.py
 run 'step3_conv_cert (STEP3 수렴 증서 A/B/C · 봉인 표 · 10-21 실측 115–124 s 로 게이트에 넣음)' python3 scripts/test_step3_conv_cert.py
 # (10-21 · 1저자 *"더 꼼꼼하게"* → 위 두 줄로 게이트에 넣음 · 실측 115–124 s · 부하 낮음 · BLAS 스레드 1 · 옛 2,305 s 는 부하 8–12 때 · ⚠ K8b 는 OpenBLAS Sandybridge 경로에서 실패 = 봉인값의 경로 의존 (원장 RCA-07 메모) · 긴 판 `python3 scripts/test_step3_target_cert.py --long` ≈ 400 s = 게이트 밖 · 증서 코드를 바꾼 커밋 뒤 한 번)
