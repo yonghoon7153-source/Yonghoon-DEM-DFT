@@ -11,8 +11,10 @@
   - 실행 스크립트: `scripts/carbon_peel_stage3_run.py` (`11`런 전부 `RC = 0`, 총 벽시계 `5,191.1 s`)
   - Stage 3 곡선 CSV (`11`건): `peel_curve_<case_id>.csv`
   - Stage 3 요약 CSV (`22`행 × `35`열): `peel_summary.csv`
-  - **Stage 1–3 전 30런 통합 요약 CSV (`60`행 = `30`런 × `energy_matched|full_detach`, 편지 3 §5 전 `35`열)**: `peel_summary_all_30runs.csv`
+  - **Stage 1–3 전 30런 통합 요약 CSV (`60`행 = `30`런 × `energy_matched|full_detach`, 편지 3 §5 전 `35`열 · `60/60`행 6항목 표준 `limits_note` 통일)**: `peel_summary_all_30runs.csv`
   - 기계 판독 요약 JSON: `stage3_summary.json`
+- **`G_dem_J_m2` 적분 정의 및 재계산 경계 (1줄 잠금)**:
+  - `G_dem_J_m2` 는 `peel_curve_<case_id>.csv` 의 원 표본 `(disp_band_um, sigma_MPa)` 전체 구간(`δ_end` 끝점까지, `δ_full` 절단 없음)에 대해 `δ_{k-1} ≥ 0` 이고 `δ_k ≥ 0` 인 인접 구간마다 음의 응력을 `0` 으로 잘라(`y = max(0, σ)`) **부호 있는 변위 증분 `(δ_k − δ_{k-1})` 사다리꼴 합** `Σ 0.5(y_{k-1}+y_k)(δ_k−δ_{k-1})` 로 정의한다(`G_dem_grip_J_m2` 는 `disp_grip_um` 기준 동일 식). 결합 파단 반동으로 `disp_band_um` 이 일시 되돌아가는 런(예: `S2_bind10x_pouch1_B_s101`, 되돌림 `120`회)은 되돌림 구간 탄성 회복 일을 차감하는 본 정의와 `Δδ > 0` 만 적분하거나 `δ_full` 에서 자르는 정의 사이에 **`2–3%` 차이**가 생길 수 있다.
 
 ---
 
