@@ -1,0 +1,56 @@
+{
+  "scope": "ONE_SEED_DEVELOPMENT_PAIRED_CONTRAST",
+  "fr": 0.3,
+  "rpm": 146.03950243813088,
+  "seed": 32452843,
+  "FR30U_job": "378278",
+  "FR30C_job": "378279",
+  "frames": "165..264 (100 native phase-paired frames)",
+  "se_count": 99158,
+  "metrics": {
+    "se_frac_in_clusters": {
+      "FR30U_mean_pct": 61.93168478589725,
+      "FR30U_frame_sd_pp": 3.4459908791361937,
+      "FR30U_coord_prec_pct": [
+        61.90404203392564,
+        61.95889388652455
+      ],
+      "FR30C_mean_pct": 60.60294681215838,
+      "FR30C_frame_sd_pp": 3.236050748011742,
+      "FR30C_coord_prec_pct": [
+        60.575525928316424,
+        60.63021642227556
+      ],
+      "FR30C_minus_FR30U_pp": -1.3287379737388694,
+      "exact_fraction_delta": "-26351/1983160",
+      "paired_frame_sd_pp": 1.2044495517577292,
+      "FR30C_minus_FR30U_coord_prec_pp": [
+        -1.383367958208126,
+        -1.2738256116500812
+      ],
+      "predicted_direction_observed": true
+    },
+    "se_attached_any_frac": {
+      "FR30U_mean_pct": 5.724238084672947,
+      "FR30U_frame_sd_pp": 0.9844725597566821,
+      "FR30U_coord_prec_pct": [
+        5.666189314024082,
+        5.7739264607999345
+      ],
+      "FR30C_mean_pct": 8.758476371044193,
+      "FR30C_frame_sd_pp": 0.8693481499036164,
+      "FR30C_coord_prec_pct": [
+        8.723774178583676,
+        8.789336210895742
+      ],
+      "FR30C_minus_FR30U_pp": 3.0342382863712456,
+      "exact_fraction_delta": "300869/9915800",
+      "paired_frame_sd_pp": 0.47657469318254236,
+      "FR30C_minus_FR30U_coord_prec_pp": [
+        2.949847717783742,
+        3.1231468968716607
+      ],
+      "predicted_direction_observed": true
+    }
+  }
+}

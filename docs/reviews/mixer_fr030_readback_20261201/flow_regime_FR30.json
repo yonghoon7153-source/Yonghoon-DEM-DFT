@@ -1,0 +1,202 @@
+{
+  "scope": "FLOW_REGIME_OBSERVATION_POSITIONS_VELOCITIES_ONLY",
+  "protocol_ref": "docs/reviews/mixer_b2_prereg_20261124/fr.md",
+  "fr": 0.3,
+  "rpm": 146.03950243813088,
+  "period_s": 0.410848,
+  "dump_stride": 17314,
+  "interval_s": 0.004108612199999999,
+  "frames": "165..264 (4 quarters x 25 frames)",
+  "clip_centers": [
+    177,
+    202,
+    227,
+    252
+  ],
+  "quarters": [
+    {
+      "arm": "FR30U",
+      "quarter": 1,
+      "first_frame": 165,
+      "last_frame": 189,
+      "n_frames": 25,
+      "valid_layer": 12,
+      "theta_deg_median": 47.76469981915705,
+      "delta_over_R_median": 0.43085253308050364,
+      "surface_rms_over_R_median": 0.1326686022335564,
+      "azimuthal_slip_median": 0.20995945240947864,
+      "clip_center": 177,
+      "flight": {
+        "kinematic_ids": 1172,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 927,
+        "contact_before_and_after_at_0.01": 14,
+        "clear_three_at_0.05": 934,
+        "contact_before_and_after_at_0.05": 14,
+        "clear_three_at_0.1": 940,
+        "contact_before_and_after_at_0.1": 14
+      }
+    },
+    {
+      "arm": "FR30U",
+      "quarter": 2,
+      "first_frame": 190,
+      "last_frame": 214,
+      "n_frames": 25,
+      "valid_layer": 3,
+      "theta_deg_median": 39.62273722107948,
+      "delta_over_R_median": 0.35626344752839295,
+      "surface_rms_over_R_median": 0.14115694461372247,
+      "azimuthal_slip_median": 0.3326103610813089,
+      "clip_center": 202,
+      "flight": {
+        "kinematic_ids": 544,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 415,
+        "contact_before_and_after_at_0.01": 7,
+        "clear_three_at_0.05": 416,
+        "contact_before_and_after_at_0.05": 7,
+        "clear_three_at_0.1": 421,
+        "contact_before_and_after_at_0.1": 7
+      }
+    },
+    {
+      "arm": "FR30U",
+      "quarter": 3,
+      "first_frame": 215,
+      "last_frame": 239,
+      "n_frames": 25,
+      "valid_layer": 13,
+      "theta_deg_median": 39.49024584581423,
+      "delta_over_R_median": 0.33521526719516653,
+      "surface_rms_over_R_median": 0.10554663343474503,
+      "azimuthal_slip_median": 0.3771162985555692,
+      "clip_center": 227,
+      "flight": {
+        "kinematic_ids": 293,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 260,
+        "contact_before_and_after_at_0.01": 3,
+        "clear_three_at_0.05": 263,
+        "contact_before_and_after_at_0.05": 3,
+        "clear_three_at_0.1": 266,
+        "contact_before_and_after_at_0.1": 4
+      }
+    },
+    {
+      "arm": "FR30U",
+      "quarter": 4,
+      "first_frame": 240,
+      "last_frame": 264,
+      "n_frames": 25,
+      "valid_layer": 3,
+      "theta_deg_median": 45.34832086568396,
+      "delta_over_R_median": 0.35824598988939593,
+      "surface_rms_over_R_median": 0.14527374102979837,
+      "azimuthal_slip_median": 0.2730955119985861,
+      "clip_center": 252,
+      "flight": {
+        "kinematic_ids": 858,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 713,
+        "contact_before_and_after_at_0.01": 9,
+        "clear_three_at_0.05": 720,
+        "contact_before_and_after_at_0.05": 9,
+        "clear_three_at_0.1": 722,
+        "contact_before_and_after_at_0.1": 9
+      }
+    },
+    {
+      "arm": "FR30C",
+      "quarter": 1,
+      "first_frame": 165,
+      "last_frame": 189,
+      "n_frames": 25,
+      "valid_layer": 5,
+      "theta_deg_median": 46.50679818135667,
+      "delta_over_R_median": 0.38122667615713346,
+      "surface_rms_over_R_median": 0.13050076682627537,
+      "azimuthal_slip_median": 0.1893807108467801,
+      "clip_center": 177,
+      "flight": {
+        "kinematic_ids": 1325,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 1043,
+        "contact_before_and_after_at_0.01": 12,
+        "clear_three_at_0.05": 1048,
+        "contact_before_and_after_at_0.05": 12,
+        "clear_three_at_0.1": 1052,
+        "contact_before_and_after_at_0.1": 12
+      }
+    },
+    {
+      "arm": "FR30C",
+      "quarter": 2,
+      "first_frame": 190,
+      "last_frame": 214,
+      "n_frames": 25,
+      "valid_layer": 9,
+      "theta_deg_median": 38.55294773112146,
+      "delta_over_R_median": 0.3480916720508017,
+      "surface_rms_over_R_median": 0.10588861753946995,
+      "azimuthal_slip_median": 0.3714413547586152,
+      "clip_center": 202,
+      "flight": {
+        "kinematic_ids": 333,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 294,
+        "contact_before_and_after_at_0.01": 8,
+        "clear_three_at_0.05": 296,
+        "contact_before_and_after_at_0.05": 8,
+        "clear_three_at_0.1": 296,
+        "contact_before_and_after_at_0.1": 8
+      }
+    },
+    {
+      "arm": "FR30C",
+      "quarter": 3,
+      "first_frame": 215,
+      "last_frame": 239,
+      "n_frames": 25,
+      "valid_layer": 12,
+      "theta_deg_median": 42.39309305456124,
+      "delta_over_R_median": 0.36006469792142226,
+      "surface_rms_over_R_median": 0.10830192573112406,
+      "azimuthal_slip_median": 0.304864053055812,
+      "clip_center": 227,
+      "flight": {
+        "kinematic_ids": 558,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 453,
+        "contact_before_and_after_at_0.01": 15,
+        "clear_three_at_0.05": 454,
+        "contact_before_and_after_at_0.05": 15,
+        "clear_three_at_0.1": 454,
+        "contact_before_and_after_at_0.1": 15
+      }
+    },
+    {
+      "arm": "FR30C",
+      "quarter": 4,
+      "first_frame": 240,
+      "last_frame": 264,
+      "n_frames": 25,
+      "valid_layer": 3,
+      "theta_deg_median": 44.56732357998462,
+      "delta_over_R_median": 0.4061011685033775,
+      "surface_rms_over_R_median": 0.171013336428395,
+      "azimuthal_slip_median": 0.26889964719863857,
+      "clip_center": 252,
+      "flight": {
+        "kinematic_ids": 1060,
+        "all_particles": 100000,
+        "clear_three_at_0.01": 837,
+        "contact_before_and_after_at_0.01": 12,
+        "clear_three_at_0.05": 840,
+        "contact_before_and_after_at_0.05": 12,
+        "clear_three_at_0.1": 842,
+        "contact_before_and_after_at_0.1": 13
+      }
+    }
+  ]
+}
