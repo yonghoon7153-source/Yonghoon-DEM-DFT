@@ -1,4 +1,4 @@
-"""REIL C4-ENV 새 세대 (CPython 3.11.18) 실행기 — 요청서 v2 (`bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md`) §2 의
+"""REIL C4-ENV 새 세대 (CPython 3.11.18) 실행기 — 요청서 v3 (`bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md`) §2 의
 argv 를 순서대로 그대로 부른다. 바깥 하네스 (`reil_c4_env_reseal_harness.py`) 만 이 파일을 부른다.
 
   /usr/bin/python3.11 -I -B bms-balancing/scripts/reil_c4_env_reseal_run.py precheck   읽기만 (쓰기 0 · 디렉터리 생성 0) · 결과 = stdout JSON
@@ -6,14 +6,19 @@ argv 를 순서대로 그대로 부른다. 바깥 하네스 (`reil_c4_env_reseal
   (-I · -B 둘 다 없으면 시작하지 않는다 — -B 는 저장소 안 pyc 쓰기를 막는다)
 
 - 승인은 원장 (`REIL_PREREQUISITES_STATUS_20261004.md`) 안의 승인 블록 **하나** 에서 읽는다 (요청서 경로 · sha · 요청 커밋 · 이 파일 · 하네스 · 대조기의
-  sha · 사용자 원문). 요청서 경로는 이 파일이 고정한다 (`request_rel` = 요청서 v2 — 다른 요청서를 그 sha 와 함께 넣으면 거부). 이 파일은 승인 값을 품지 않는다 — 자기 sha 를 품을 수 없기 때문이다 (C4-A v4 §4-2 의 승인 블록 선례).
+  sha · 사용자 원문). 요청서 경로는 이 파일이 고정한다 (`request_rel` = 요청서 v3 — 다른 요청서를 그 sha 와 함께 넣으면 거부).
+  **(v3 · 검토 §141)** 도입 커밋의 블록 본문 = HEAD 의 블록 본문 · 블록 커밋 ≠ 요청 커밋 · 요청 커밋의 요청서 sha = 블록의 sha 를 본다
+  (도입 뒤 승인 대상이 바뀌면 새 승인). 이 파일은 승인 값을 품지 않는다 — 자기 sha 를 품을 수 없기 때문이다 (C4-A v4 §4-2 의 승인 블록 선례).
 - 재시도 · 다른 경로 · 다른 interpreter · 추가 명령 없음. 실패하면 **첫 원인** (`STOP.json` · 한 번만 씀) 과 확보한 기록을 남기고 멈춘다.
 - 시간: 자식마다 timeout = min(단계 배정의 남은 몫, 전체의 남은 몫) · 넘으면 프로세스 그룹째 끊는다. 실행기 안의 순수 Python 작업 (해시 · du ·
-  기록 쓰기) 은 도중에 끊지 못하고 **끝난 뒤** 초과를 잡는다 — 절대 반환은 바깥 하네스의 상한이 보장한다.
+  기록 쓰기) 은 도중에 끊지 못하고 **끝난 뒤** 초과를 잡는다 — 상한에서는 바깥 하네스가 실제 단계까지 자손 전부를 끝내고 확인한다 (v3 · 하네스 docstring).
 - 자식 env (검토 §137 ENV18-N1): 비밀 형태 이름 · `PIP_CERT` 밖의 `PIP_*` · `REQUESTS_CA_BUNDLE` · `CURL_CA_BUNDLE` · `SSL_CERT_FILE` ·
-  `SSL_CERT_DIR` 를 뺀다 (이름만 기록). 실행기 자신의 env (git 포함) 는 정리하지 않는다 (10월과 같음 · 한계로 밝힘).
+  `SSL_CERT_DIR` · **(v3)** `PYTHONPATH` · `PYTHONSTARTUP` · `PYTHONUSERBASE` · `PYTHONHOME` 를 뺀다 (이름만 기록). 실행기 자신의 env (git 포함) 는 정리하지 않는다 (10월과 같음 · 한계로 밝힘).
 - S10 (ENV18-N2): `10_end.json` 은 커밋 **전** 기록 (PRE_COMMIT · S10 PENDING) 이다. 커밋 결과 · S10 끝 · 한도 판정은 커밋 **밖**
   `SP/reil_env18/11_after_commit.json` 에 쓴다. 못 얻은 값은 null 로 둔다.
+- **(v3 · 검토 §141)** index: precheck · S0 와 S10 의 `git add` 전에 스테이지된 변경이 있으면 거부한다 (사용자 스테이지는 건드리지 않는다).
+  `add` 뒤 스테이지 집합 = 새 봉인 · 기록 파일, 새 커밋의 변경 집합도 같아야 한다. S10 은 보호 경로 작업트리를 다시 본다 (10월 실행기 그대로).
+  커밋 실패도 첫 원인 기록 경로로 간다. `11_after_commit.json` 의 끝 시각 · 한도 판정은 마지막 du 뒤의 값이다. 호출마다 timeout = 남은 몫.
 """
 from __future__ import annotations
 
@@ -34,6 +39,8 @@ from pathlib import Path
 
 SECRET_NAME = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I)   # 10월 실행기 그대로
 CA_NAMES = ("REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "SSL_CERT_FILE", "SSL_CERT_DIR")             # v2 · ENV18-N1
+PY_NAMES = ("PYTHONPATH", "PYTHONSTARTUP", "PYTHONUSERBASE", "PYTHONHOME")                       # v3 · agy V2-N2 (S7 · S8 은 -I 없음)
+PROXY_NAMES = ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy")   # v3 · 비밀값 검사에 값으로 (agy V2-N3)
 APPROVAL_FENCE = "```c4env-reseal-approval"
 TRAILER = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
            "Claude-Session: https://claude.ai/code/session_0157zrP6GFu6cJF5x8CwZaEm\n")
@@ -60,12 +67,14 @@ def production_plan() -> dict:
         "repo": repo, "sp": sp, "R": R, "outer": sp / "c4env18_outer", "E_rel": E, "N_rel": N,
         "py": "/usr/bin/python3.11",
         "ledger_rel": "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
-        "request_rel": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md",
+        "request_rel": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md",
         "runner_rel": "bms-balancing/scripts/reil_c4_env_reseal_run.py",
         "harness_rel": "bms-balancing/scripts/reil_c4_env_reseal_harness.py",
         "checker_rel": K,
         "oct_runner_rel": OE + "/00_runner.py",
-        "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py"],
+        "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",       # v3 · agy B2: §1-1 의 근거 폴더도
+                    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124",
+                    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130"],
         "protected_trees": {
             "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
             "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
@@ -82,6 +91,8 @@ def production_plan() -> dict:
             "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
         },
         "protected_files": {
+            "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",   # v1 (v3 · agy B2)
+            "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",  # v2
             "bms-balancing/scripts/reil_c6_profile.py": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
             "degradation-degeneracy/tools/env_profile.py": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
             "bms-balancing/scripts/reil_c4_env_compare.py": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0",
@@ -150,9 +161,8 @@ def sha_file(p) -> str:
 
 
 def dump(path: Path, obj) -> None:
-    if path.exists():
-        raise FileExistsError(f"덮어쓰지 않는다: {path}")
-    path.write_text(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+    with open(path, "x", encoding="utf-8") as f:            # v3: 있으면 FileExistsError (x 모드 · agy V2-N5)
+        f.write(json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=1) + "\n")
 
 
 class Run:
@@ -176,8 +186,10 @@ class Run:
     def log(self, msg: str) -> None:
         print(f"[{utc()} +{self.rel():.1f}s] {msg}", flush=True)
 
-    def git(self, *args, timeout=60.0, **kw):
-        return subprocess.run(["git", "-C", str(self.plan["repo"]), *args], capture_output=True, text=True, timeout=timeout, **kw)
+    def git(self, *args, timeout=None, **kw):
+        """timeout 을 안 주면 남은 몫 (v3 · min(단계, 전체) · 최소 1 s · agy V2-N1 · Codex V2-C1)."""
+        return subprocess.run(["git", "-C", str(self.plan["repo"]), *args], capture_output=True, text=True,
+                              timeout=self.left() if timeout is None else timeout, **kw)
 
     # ── 시간 ──
     def total_left(self) -> float:
@@ -186,6 +198,11 @@ class Run:
     def group_left(self) -> float:
         name, allot, start = self.group
         return allot - (time.monotonic() - start)
+
+    def left(self) -> float:
+        """이 단계와 전체에서 남은 몫 중 작은 것 (최소 1 s)."""
+        rest = self.total_left() if self.group is None else min(self.group_left(), self.total_left())
+        return max(1.0, rest)
 
     def check_budget(self, where: str) -> None:
         """순수 Python 작업 뒤의 사후 초과 탐지 — 도중에 끊지 못한다 (절대 반환은 하네스)."""
@@ -200,10 +217,11 @@ class Run:
         r_secret = sorted(k for k in base if SECRET_NAME.search(k))
         r_pip = sorted(k for k in base if k.startswith("PIP_") and k != "PIP_CERT")
         r_ca = sorted(k for k in base if k in CA_NAMES)
-        drop = set(r_secret) | set(r_pip) | set(r_ca)
+        r_py = sorted(k for k in base if k in PY_NAMES)
+        drop = set(r_secret) | set(r_pip) | set(r_ca) | set(r_py)
         env = {k: v for k, v in base.items() if k not in drop}
         env.update(extra)
-        return env, {"removed_secret_names": r_secret, "removed_pip_names": r_pip, "removed_ca_names": r_ca,
+        return env, {"removed_secret_names": r_secret, "removed_pip_names": r_pip, "removed_ca_names": r_ca, "removed_py_names": r_py,
                      "names_passed": sorted(env), "runner_set": extra}
 
     def child(self, sid: str, argv: list, extra: dict, network: str) -> dict:
@@ -274,7 +292,7 @@ class Run:
         parts, total = {}, 0
         for p in (self.plan["R"], self.N, self.E, self.plan["outer"]):
             if p.exists():
-                out = subprocess.run(["du", "-sb", str(p)], capture_output=True, text=True, timeout=max(1.0, min(60.0, self.total_left())))
+                out = subprocess.run(["du", "-sb", str(p)], capture_output=True, text=True, timeout=max(1.0, min(60.0, self.left())))
                 n = int(out.stdout.split()[0])
                 parts[str(p)] = n
                 total += n
@@ -307,30 +325,33 @@ class Stopped(Exception):
 
 # ── 승인 블록 · 사전 대조 ────────────────────────────────────────────────────────
 
-def find_approval(text: str) -> tuple[dict | None, list]:
+def find_approval(text: str) -> tuple[dict | None, list, str | None]:
     lines = text.split("\n")
     starts = [i for i, ln in enumerate(lines) if ln.strip() == APPROVAL_FENCE]
     if len(starts) != 1:
-        return None, [f"승인 블록이 정확히 하나가 아님 ({len(starts)})"]
+        return None, [f"승인 블록이 정확히 하나가 아님 ({len(starts)})"], None
     i = starts[0]
     ends = [k for k in range(i + 1, len(lines)) if lines[k].strip() == "```"]
     if not ends:
-        return None, ["승인 블록이 닫히지 않음"]
+        return None, ["승인 블록이 닫히지 않음"], None
+    raw = "\n".join(lines[i + 1:ends[0]])
     try:
-        blk = json.loads("\n".join(lines[i + 1:ends[0]]))
+        blk = json.loads(raw)
     except json.JSONDecodeError as exc:
-        return None, [f"승인 블록 JSON 오류: {exc}"]
+        return None, [f"승인 블록 JSON 오류: {exc}"], raw
+    if not isinstance(blk, dict):
+        return None, ["승인 블록이 JSON 객체가 아님"], raw
     P = []
     if blk.get("kind") != "C4ENV_RESEAL_EXECUTION" or blk.get("decision") != "APPROVED":
         P.append("승인 블록의 kind · decision 이 C4ENV_RESEAL_EXECUTION · APPROVED 가 아님")
     for k in ("request", "request_commit", "runner_sha256", "harness_sha256", "checker_sha256", "user_text"):
         if not blk.get(k):
             P.append(f"승인 블록에 {k} 없음")
-    if isinstance(blk.get("request"), dict) and not {"path", "sha256"} <= set(blk["request"]):
-        P.append("승인 블록 request 에 path · sha256 없음")
+    if not isinstance(blk.get("request"), dict) or not {"path", "sha256"} <= set(blk["request"]):    # v3 · agy B3 (3)
+        P.append("승인 블록 request 가 path · sha256 을 가진 객체가 아님")
     if blk.get("request_commit") and not re.fullmatch(r"[0-9a-f]{40}", str(blk["request_commit"])):
         P.append("승인 블록 request_commit 이 40 자 sha 가 아님")
-    return blk, P
+    return blk, P, raw
 
 
 def checks(run: Run) -> tuple[dict, list, str]:
@@ -344,12 +365,12 @@ def checks(run: Run) -> tuple[dict, list, str]:
     head = run.git("rev-parse", "HEAD").stdout.strip()
     info["head"] = head
     ledger = run.git("show", f"HEAD:{plan['ledger_rel']}").stdout
-    blk, bp = find_approval(ledger)
+    blk, bp, raw = find_approval(ledger)
     P += bp
     info["approval"] = blk
     if blk and not bp:
         def at_head(rel):
-            g = subprocess.run(["git", "-C", str(plan["repo"]), "show", f"HEAD:{rel}"], capture_output=True, timeout=60)
+            g = subprocess.run(["git", "-C", str(plan["repo"]), "show", f"HEAD:{rel}"], capture_output=True, timeout=run.left())
             return sha_bytes(g.stdout) if g.returncode == 0 else None
         if blk["request"]["path"] != plan["request_rel"]:      # 승인된 요청서가 이 실행기의 요청서인가 (다른 요청서 + 그 sha 로 바꿔 넣기 거부)
             P.append(f"승인 블록의 요청서 경로가 {plan['request_rel']} 가 아님 ({blk['request']['path']})")
@@ -369,10 +390,24 @@ def checks(run: Run) -> tuple[dict, list, str]:
             P.append(f"승인 블록을 넣은 커밋이 하나가 아님 ({intro})")
         elif run.git("merge-base", "--is-ancestor", rc, intro[0]).returncode != 0:
             P.append("승인 블록 커밋이 요청 커밋 뒤가 아님")
+        else:
+            if intro[0] == rc:                                               # v3 · agy B3 (2) (덤)
+                P.append("승인 블록 커밋이 요청 커밋과 같다 — 요청 커밋 뒤의 별도 커밋이어야 한다")
+            _, bp_at, raw_at = find_approval(run.git("show", f"{intro[0]}:{plan['ledger_rel']}").stdout)
+            if bp_at or raw_at != raw:                                       # v3 · Codex V2-N3 · agy B3 (1)
+                P.append("승인 블록 본문이 도입 커밋의 것과 다르다 — 도입 뒤 승인 대상이 바뀌면 새 승인이 필요하다")
+        g_rc = subprocess.run(["git", "-C", str(plan["repo"]), "show", f"{rc}:{blk['request']['path']}"], capture_output=True,
+                              timeout=run.left())
+        if g_rc.returncode != 0 or sha_bytes(g_rc.stdout) != blk["request"]["sha256"]:   # v3 · 요청 커밋이 고정하는 대상
+            P.append("요청 커밋의 요청서가 승인 블록의 sha 와 다르다 — 승인은 요청 커밋에 있던 바이트에만 쓴다")
         changed = run.git("diff", "--name-only", rc, "HEAD", "--", *plan["guarded"], *plan["protected_trees"]).stdout.split()
         if changed:
             P.append({"요청 커밋 뒤 바뀐 보호 경로": changed})
     porcelain = run.git("status", "--porcelain=v1", "--untracked-files=all").stdout
+    staged = [x for x in run.git("diff", "--cached", "--name-only", "-z").stdout.split("\0") if x]
+    info["staged_before"] = staged
+    if staged:                                                                       # v3 · Codex V2-N1 · agy B5
+        P.append({"스테이지된 변경 (실행 전 index 는 HEAD 와 같아야 한다 · 사용자 스테이지는 건드리지 않는다)": staged})
     dirty = run.git("status", "--porcelain=v1", "--untracked-files=all", "--", *plan["guarded"], *plan["protected_trees"]).stdout
     if dirty.strip():
         P.append({"보호 경로 작업트리 변경": dirty.splitlines()})
@@ -388,10 +423,10 @@ def checks(run: Run) -> tuple[dict, list, str]:
               "libc": " ".join(platform.libc_ver()).strip()}
     info["interpreter"] = interp
     P += [{"interpreter": k, "want": w, "got": interp[k]} for k, w in exp.items() if interp[k] != w]
-    deb = {k: subprocess.run(plan["dpkg_query"] + [k], capture_output=True, text=True, timeout=10).stdout for k in plan["deb"]}
+    deb = {k: subprocess.run(plan["dpkg_query"] + [k], capture_output=True, text=True, timeout=min(10.0, run.left())).stdout for k in plan["deb"]}
     info["deb"] = deb
     P += [{"deb": k, "want": w, "got": deb[k]} for k, w in plan["deb"].items() if deb[k] != w]
-    dv = subprocess.run(plan["dpkg_v"] + [plan["dpkg_verify"]["package"]], capture_output=True, text=True, timeout=30)
+    dv = subprocess.run(plan["dpkg_v"] + [plan["dpkg_verify"]["package"]], capture_output=True, text=True, timeout=min(30.0, run.left()))
     info["dpkg_verify"] = {"stdout": dv.stdout, "rc": dv.returncode}
     if dv.stdout != plan["dpkg_verify"]["stdout"]:
         P.append({"dpkg_verify": dv.stdout})
@@ -432,9 +467,14 @@ def s0(run: Run) -> None:
     if not pre_ret.is_file():
         P.append("precheck 의 바깥 반환이 없다 — precheck 1 회 뒤에만 실행한다")
     else:
-        r = json.loads(pre_ret.read_text(encoding="utf-8"))
-        out = json.loads((pre / "stdout.log").read_text(encoding="utf-8")) if (pre / "stdout.log").is_file() else {}
-        if r.get("rc") != 0 or out.get("problems") != [] or out.get("runner_sha256") != info["runner"]["sha256"]:
+        try:                                                              # v3 · agy V2-N5 — 깨진 기록은 통제된 거부로
+            r = json.loads(pre_ret.read_text(encoding="utf-8"))
+            out = json.loads((pre / "stdout.log").read_text(encoding="utf-8")) if (pre / "stdout.log").is_file() else {}
+        except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+            r, out = {}, {}
+            P.append(f"precheck 기록을 읽지 못함 ({type(exc).__name__})")
+        if not isinstance(r, dict) or not isinstance(out, dict) or r.get("rc") != 0 or out.get("problems") != [] \
+                or out.get("runner_sha256") != info["runner"]["sha256"]:
             P.append("precheck 가 rc 0 · 문제 0 · 같은 실행기 sha 로 끝나지 않았다")
     if P:
         print(json.dumps({"mode": "run", "stage": "S0", "problems": P, "info": info}, ensure_ascii=False, indent=1, default=str))
@@ -482,6 +522,7 @@ def groups(run: Run) -> None:
 def secret_scan(run: Run) -> list:
     vals = {k: v for k, v in run.environ.items() if SECRET_NAME.search(k) and len(v) >= 8 and not k.endswith("_FILE")
             and not k.startswith("GIT_CONFIG_KEY_") and k != "GIT_CONFIG_COUNT"}
+    vals.update({k: v for k, v in run.environ.items() if (k == "PIP_CERT" or k in PROXY_NAMES) and len(v) >= 8})   # v3 · agy V2-N3
     hits = []
     for root in (run.E, run.N):
         if root.exists():
@@ -506,11 +547,13 @@ def s10(run: Run, stopped: bool) -> int:
              "files": {"10_end_json_sha256": None, "staged": None}, "adoption_hold": run.adoption_hold, "ok": False}
     head_before = None
     try:
-        head_before = run.git("rev-parse", "HEAD", timeout=max(1.0, run.group_left())).stdout.strip()
-        protected_end = {p: run.git("rev-parse", f"HEAD:{p}", timeout=max(1.0, run.group_left())).stdout.strip() for p in plan["protected_trees"]}
+        head_before = run.git("rev-parse", "HEAD").stdout.strip()
+        protected_end = {p: run.git("rev-parse", f"HEAD:{p}").stdout.strip() for p in plan["protected_trees"]}
         problems = [p for p, w in plan["protected_trees"].items() if protected_end[p] != w]
         problems += [p for p, w in plan["protected_files"].items() if not (plan["repo"] / p).is_file() or sha_file(plan["repo"] / p) != w]
-        porcelain_end = run.git("status", "--porcelain=v1", "--untracked-files=all", timeout=max(1.0, run.group_left())).stdout
+        dirty_end = run.git("status", "--porcelain=v1", "--untracked-files=all", "--", *plan["guarded"], *plan["protected_trees"]).stdout.splitlines()
+        problems += [f"작업트리: {ln}" for ln in dirty_end]          # v3 · agy B2 — 10월 실행기 272–275 의 끝 대조 복원
+        porcelain_end = run.git("status", "--porcelain=v1", "--untracked-files=all").stdout
         try:
             run.disk_sample("S10-pre-commit")
         except Stopped:
@@ -519,7 +562,7 @@ def s10(run: Run, stopped: bool) -> int:
         end = {"phase": "PRE_COMMIT", "s10": {"status": "PENDING", "start_rel": s10_start,
                                               "note": "이 파일은 커밋 전에 쓴다 — 커밋 결과 · S10 끝 · 한도 판정은 커밋 밖 11_after_commit.json"},
                "t0_utc": run.t0_utc, "written_rel": run.rel(), "stopped": run.stopped, "followups": run.followups, "steps": run.steps,
-               "disk": run.disk, "protected_trees_end": protected_end, "protected_changed": problems, "adoption_hold": run.adoption_hold,
+               "disk": run.disk, "protected_trees_end": protected_end, "protected_worktree_dirty_end": dirty_end, "protected_changed": problems, "adoption_hold": run.adoption_hold,
                "head_before_commit": head_before}
         dump(run.E / "10_end.json", end)
         after["files"]["10_end_json_sha256"] = sha_file(run.E / "10_end.json")
@@ -531,21 +574,27 @@ def s10(run: Run, stopped: bool) -> int:
         if min(run.group_left(), run.total_left()) < 5.0:     # git 을 도중에 죽이면 index.lock 이 남을 수 있다 — 시작하지 않는다
             after["commit"]["skipped_reason"] = "S10 또는 전체 배정이 5 s 미만 남음 — git add · commit 을 시작하지 않음 (기록은 작업트리에 남는다)"
             raise RuntimeError(after["commit"]["skipped_reason"])
+        pre_staged = [x for x in run.git("diff", "--cached", "--name-only", "-z").stdout.split("\0") if x]
+        if pre_staged:                                                     # v3 · 실행 중 범위 밖 스테이지 — 사용자 스테이지는 건드리지 않는다
+            after["staged_before_add"] = pre_staged
+            raise RuntimeError(f"git add 전 index 에 범위 밖 스테이지가 있다 — 커밋하지 않는다: {pre_staged[:5]}")
         add = run.git("add", "-f", "--", *paths, timeout=max(5.0, min(run.group_left(), run.total_left())))
         if add.returncode != 0:
             raise RuntimeError(f"git add rc {add.returncode}")
         staged = {}
-        for ln in run.git("ls-files", "-s", "--", *paths, timeout=max(1.0, run.group_left())).stdout.splitlines():
+        for ln in run.git("ls-files", "-s", "--", *paths).stdout.splitlines():
             meta, path = ln.split("\t", 1)
             staged[path] = meta.split()[1]
         files = sorted(staged)
-        hashed = run.git("hash-object", "--no-filters", "--stdin-paths", input="\n".join(files) + "\n",
-                         timeout=max(1.0, run.group_left())).stdout.split()
+        hashed = run.git("hash-object", "--no-filters", "--stdin-paths", input="\n".join(files) + "\n").stdout.split()
         on_disk = sorted(str(p.relative_to(plan["repo"])) for x in paths for p in (plan["repo"] / x).rglob("*") if p.is_file())
         if [staged[f] for f in files] != hashed or files != on_disk:
             raise RuntimeError("스테이지 blob ↔ 디스크 바이트 대조 실패")
+        staged_all = sorted(x for x in run.git("diff", "--cached", "--name-only", "-z").stdout.split("\0") if x)
+        if staged_all != on_disk:                                          # v3 · 스테이지 집합 = 새 봉인 · 기록 파일
+            raise RuntimeError(f"스테이지 집합이 새 봉인 · 기록 파일과 다르다 ({len(staged_all)} ≠ {len(on_disk)})")
         after["files"]["staged"] = len(files)
-        ok_so_far = not stopped and not problems and not run.followups
+        ok_so_far = not stopped and not run.stopped and not problems and not run.followups   # v3 · agy B6
         hold = " · ⚠ 채택 보류 표지 (RECORD 밖 실행 경로 관련 파일)" if (run.adoption_hold or {}).get("hold") else ""
         if ok_so_far:
             title = f"REIL C4-ENV 새 세대 실행 기록 (S0–S9 · 자동 채택 없음 · 검토 대기){hold} — 새 봉인 {plan['N_rel'].split('/')[-1]}"
@@ -568,10 +617,17 @@ def s10(run: Run, stopped: bool) -> int:
         except subprocess.TimeoutExpired:
             after["commit"].update({"rc": None, "timed_out": True,
                                     "index_lock_present": (plan["repo"] / ".git" / "index.lock").exists()})
-        head_after = run.git("rev-parse", "HEAD", timeout=30).stdout.strip()
+        head_after = run.git("rev-parse", "HEAD", timeout=max(2.0, min(30.0, run.left()))).stdout.strip()   # 사후 관측 상한 (§1-9)
         after["commit"]["head_after"] = head_after or None
         after["commit"]["new_commit"] = bool(head_after and head_after != head_before)
         after["protected_changed"] = problems
+        if after["commit"]["rc"] != 0 or after["commit"]["timed_out"] or not after["commit"]["new_commit"]:   # v3 · Codex V2-C2
+            raise RuntimeError(f"git commit 실패 (rc {after['commit']['rc']} · timed_out {after['commit']['timed_out']}) — 커밋 안 됨")
+        changed = sorted(x for x in run.git("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", head_before, head_after)
+                         .stdout.split("\0") if x)
+        after["commit"]["changed_files_match"] = changed == files                                         # v3 · 커밋의 변경 집합
+        if changed != files:
+            raise RuntimeError(f"새 커밋의 변경 집합이 새 봉인 · 기록 파일과 다르다 ({len(changed)} ≠ {len(files)})")
     except Stopped:
         pass
     except Exception as exc:                     # 첫 원인을 덮지 않고 따로 남긴다
@@ -582,18 +638,20 @@ def s10(run: Run, stopped: bool) -> int:
                 dump(run.E / "STOP.json", rec)
         else:
             run.followups.append(rec)
-        after["stopped"], after["followups"] = run.stopped, run.followups
-    end_rel = run.rel()
-    after["s10"].update({"end_rel": end_rel, "elapsed_s": round(end_rel - s10_start, 3)})
-    after["s10"]["within"] = after["s10"]["elapsed_s"] <= plan["s10_allot"]
-    after["total"].update({"end_rel": end_rel, "within": end_rel <= plan["total_s"]})
-    try:
+    after["stopped"], after["followups"] = run.stopped, run.followups        # v3 · agy B6 — 예외가 없어도 늘 갱신
+    try:                                                                      # v3 · Codex V2-C1 — 마지막 du 를 먼저, 그 뒤 끝 시각 · 판정
         d = run.du()
         after["disk"].update({"after_commit": d["du_sb_total"], "within": d["du_sb_total"] <= plan["disk_limit"]})
     except Exception as exc:
         after["disk"]["error"] = f"{type(exc).__name__}: {exc}"
+    end_rel = run.rel()
+    after["s10"].update({"end_rel": end_rel, "elapsed_s": round(end_rel - s10_start, 3)})
+    after["s10"]["within"] = after["s10"]["elapsed_s"] <= plan["s10_allot"]
+    after["total"].update({"end_rel": end_rel, "within": end_rel <= plan["total_s"]})
+    after["snapshot_note"] = "end_rel · within 은 마지막 du 뒤의 값 — 이 파일 쓰기와 그 뒤 반환은 담지 않는다"
     after["ok"] = bool(not run.stopped and not run.followups and after["commit"]["rc"] == 0 and after["commit"]["new_commit"]
-                       and after["s10"]["within"] and after["total"]["within"] and after["disk"]["within"] and not after.get("protected_changed"))
+                       and after["s10"]["within"] and after["total"]["within"] and after["disk"]["within"] and not after.get("protected_changed")
+                       and after["commit"].get("changed_files_match") is True)
     out = plan["R"] / "11_after_commit.json"
     if plan["R"].exists():
         dump(out, after)
@@ -609,6 +667,7 @@ def main(argv=None, plan=None) -> int:
     plan = plan or production_plan()
     run = Run(plan, argv[0])
     if argv[0] == "precheck":
+        run.group = ("precheck", plan["precheck_s"], run.t0)            # v3: 호출마다 남은 몫 (precheck 한도)
         info, P, _ = checks(run)
         print(json.dumps({"mode": "precheck", "problems": P, "info": info, "runner_sha256": info["runner"]["sha256"],
                           "t0_utc": run.t0_utc}, ensure_ascii=False, indent=1, default=str))

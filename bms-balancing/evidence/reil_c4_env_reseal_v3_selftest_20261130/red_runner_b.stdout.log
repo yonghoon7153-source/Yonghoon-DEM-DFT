@@ -1,0 +1,39 @@
+runner bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 bf47d9f7a883d87740be0db8649c3b140f9d9efb554986ccc3b6e0a18df0bb92
+harness bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 f4afd4b61cf5d798ced37770a8673d7fa32f30352334fd61b1dfced4fa252642
+checker bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 0049e7e9a153ec3a0fe8b38f5f106ecc4264c75d8c819c7b14886ba6f7e079c0
+python 3.11.18 · isolated 1 · dont_write_bytecode True
+PASS T1a precheck → rc 0 · 문제 0 · 실행기 쓰기 0 (기록 폴더 없음)
+PASS T1b run → rc 0 · 새 커밋 1 · 그 커밋에는 새 봉인 · 기록만
+PASS T1c 10_end.json = PRE_COMMIT · S10 PENDING (커밋 결과를 담지 않음 · ENV18-N2)
+PASS T1d 11_after_commit.json (커밋 밖) = 커밋 rc 0 · 새 커밋 · HEAD 일치 · S10 · 전체 · 디스크 한도 안 · ok
+PASS T1e 바깥 반환 outer_return.json = rc 0 · 상한 안 · stdout / stderr sha
+FAIL T1f 자식 env — CA 변수 넷 · PIP_CERT 밖 PIP_* · 비밀 형태 이름 · PYTHONPATH · PYTHONSTARTUP 빠짐 · PIP_CERT · PIP_CONFIG_FILE=/dev/null 있음 (ENV18-N1) — bad=['PYTHONPATH', 'PYTHONSTARTUP'] meta.env={'names_passed': ['HOME', 'LANG', 'PATH', 'PIP_CERT', 'PIP_CONFIG_FILE', 'PYTHONPATH', 'PYTHONSTARTUP', 'TMPDIR', 'https_proxy'], 'removed_ca_names': ['CURL_CA_BUNDLE', 'REQUESTS_CA_BUNDLE', 'SSL_CERT_FILE'], 'removed_pip_names': ['PIP_CONFIG_FILE', 'PIP_INDEX_URL'], 'removed_secret_names': ['SANDBOX_FAKE_TOKEN'], 'runner_set': {'PIP_CONFIG_FILE': '/dev/null', 'TMPDIR': '/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reseal_dev/tmp_v3_red_runner_b_162345/runner_selftest_hbvxv_k6/t1_xdzpj53k/sp/reil_env18/tmp'}}
+PASS T1g S0 기록 — PIP_CERT 파일의 크기 · sha (경로는 안 적음) · precheck 원문 사본 · 실행기 사본 · 10월 diff
+PASS T14 같은 출력 폴더로 하네스 다시 → rc 2 (덮어쓰기 · 재시도 없음)
+PASS T2 precheck 없이 run → rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 · 거부 사유를 stdout 에 · traceback 0
+PASS T3 승인 블록 없음 → precheck rc 2
+PASS T5 승인 블록 둘 → precheck rc 2
+PASS T4 승인 블록의 실행기 sha 틀림 → precheck rc 2
+PASS T15 승인 블록이 다른 요청서 (경로 · sha 는 서로 맞음 · 예: v1) 를 가리킴 → precheck rc 2
+PASS T6 PIP_CERT 없음 → precheck rc 2 (유효 CA 미고정 · ENV18-N1)
+PASS T7 자식 timeout → 프로세스 그룹째 끊음 (손주 sleep 도) · 첫 원인 = S5 timeout · 정지 기록 커밋 · ok 아님
+PASS T8 rc 0 인데 같은 그룹에 남은 자식 → 끊고 멈춤 (첫 원인 = S3)
+PASS T9 첫 원인 보존 — S5 rc 3 뒤 S10 비밀값 검사 실패 → STOP.json 은 S5 그대로 · 뒤 오류는 followups · 커밋 안 함
+FAIL T9b 커밋 실패 (pre-commit hook) → 11_after_commit 에 rc 1 · 새 커밋 없음 · ok 아님 · 실행기 rc 1 · STOP.json 첫 원인 S10 (Codex V2-C2) — stop={} after={'adoption_hold': {'hold': False, 'reasons': []}, 'commit': {'argv': ['commit', '-q', '-F', '-'], 'attempted': True, 'head_after': 'ead1213f4324861327a65917b5aaa8134164408e', 'new_commit': False, 'rc': 1, 'stderr_tail': '', 'timed_out': False}, 'disk': {'after_commit': 155272, 'limit': 2000000000, '
+PASS T10 전체 1,800 s 의 축소판 (6 s) 소진 → 자식을 시작하지 않거나 timeout · S10 은 5 s 미만이면 커밋 시작 안 함 · ok 아님
+PASS T11 바깥 하네스의 절대 상한 → 그룹째 끊음 · rc 124 · killed_at_limit · 손주 없음
+PASS T12 S10 배정 1 s → git add · commit 을 시작하지 않음 (index.lock 위험 · 스테이지 0) · 기록은 작업트리에 · ok 아님
+PASS T13 S9a 의 채택 보류 표지 → 10_end · 11_after_commit · 커밋 제목에 그대로 (자동 실패 아님 · 자동 채택 아님)
+FAIL T25 실행 전 index 에 범위 밖 파일이 스테이지됨 → precheck rc 2 · 사용자 스테이지는 그대로 (Codex V2-N1 · agy B5)
+FAIL T25b 실행 중 범위 밖 파일이 스테이지됨 → S10 이 커밋하지 않음 · 첫 원인 S10 · 사용자 스테이지는 그대로 — rc=0 stop={}
+FAIL T11b runner 가 멈춘 (SIGSTOP) 채 별도 세션의 단계 · 손주가 살아 있음 → 하네스 상한 → 정리가 모두 끝냄 · rc 124 · 남은 프로세스 0 (Codex V2-N2 · agy B4) — started=True rc=124 left=True sweep={}
+FAIL T11c runner 는 rc 0 으로 끝났는데 별도 세션의 자손이 남음 → 정리가 끝내고 rc 126 · 남은 자손을 기록 (정상 종료로 표시 안 함) — rc=0 left=True sweep={}
+FAIL T16 승인 블록 도입 뒤 같은 경로 요청서와 블록 안 sha 를 같이 바꿈 → precheck rc 2 (Codex V2-N3 · agy B3 (1))
+PASS T17 승인 뒤 원장에 승인과 무관한 절을 덧붙임 → precheck 통과 (rc 0 · 문제 0) — 정상 대조
+FAIL T18 승인 블록의 request 가 dict 가 아님 → precheck rc 2 · 통제된 거부 (traceback 0) (agy B3 (3)) — rc=1 probs=<precheck stdout 이 JSON 아님> err='ecks\n    if blk["request"]["path"] != plan["request_rel"]:      # 승인된 요청서가 이 실행기의 요청서인가 (다른 요청서 + 그 sha 로 바꿔 넣기 거부)\n       ~~~~~~~~~~~~~~^^^^^^^^\nTypeError: string indices must be integers, not \'str\'\n'
+FAIL T19 요청 커밋 뒤 요청서를 고치고 블록에 새 sha → precheck rc 2 (요청 커밋의 요청서 ≠ 블록)
+FAIL T20 실행 중 보호 트리의 작업트리가 바뀜 → S10 이 잡음 (protected_changed) · 정지 기록 커밋 · ok 아님 · rc 1 (agy B2) — rc=0 pc=[] msg=REIL C4-ENV 새 세대 실행 기록 (S0–S9 · 자동 채택 없음 · 검토 대기) — 새 봉인 reil_c6_rebuild_SANDBOX
+FAIL T21 S10-pre-commit 에서 디스크 한도 초과로 멈춤 → STOP.json · 정지 기록 제목 · 11_after_commit 의 stopped 기록 · ok 아님 (agy B6) — rc=1 msg=REIL C4-ENV 새 세대 실행 기록 (S0–S9 · 자동 채택 없음 · 검토 대기) — 새 봉인 reil_c6_rebuild_SANDBOX after.stopped=None
+FAIL T23 단계 출력에 PIP_CERT 경로 · 프록시 값이 찍힘 → S10 비밀값 검사가 잡음 (이름만 기록) · 커밋 안 함 (agy N3) — rc=0 names=set() commit={'argv': ['commit', '-q', '-F', '-'], 'attempted': True, 'head_after': '83d48eccd5acc38626f70bc8b647836966d84028', 'new_commit': True, 'rc': 0, 'stderr_tail': '', 'timed_out': False}
+FAIL T24 precheck 기록이 깨짐 → run rc 2 · 통제된 거부 (traceback 0) · 기록 폴더 없음 (agy N5) — rc=2 err='53, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)\n'
+21 / 34 PASS
