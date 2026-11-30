@@ -1,0 +1,94 @@
+{
+  "request_id": "REIL-C4ENV-RESEAL-v3",
+  "reviewer": "AGY",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "6b86fd45c92ae70c3b5e19c319864f7fad22797a",
+  "parent_commit": "60d274d3994844196e5640ee560737a9a4ed5630",
+  "v2_baseline_commit": "ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce",
+  "extraction_method": "read-only git archive of target_commit only (local repo HEAD was at later commit b0b4314d... which was NOT inspected)",
+  "primary_targets": {
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md": {
+      "bytes": 108814,
+      "sha256": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e",
+      "matches_request": true
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": {
+      "bytes": 48398,
+      "sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+      "matches_request": true
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": {
+      "bytes": 10391,
+      "sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+      "matches_request": true
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+      "matches_request": true
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130/": {
+      "git_tree": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+      "file_count": 63,
+      "total_bytes": 655368,
+      "matches_request": true
+    }
+  },
+  "reference_and_ledger_files": {
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": {
+      "bytes": 75941,
+      "sha256": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+      "unchanged_vs_v2": true
+    },
+    "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 555788,
+      "sha256": "4e51e2a6e2c1c90886eed8dc6ec571654627124055662602843a32ccbe623d70",
+      "approval_fence_occurrences": 0,
+      "sections_read": ["142", "143"]
+    }
+  },
+  "byte_exact_diffs_verified": {
+    "runner_vs_v2.diff": {
+      "bytes": 30570,
+      "sha256": "b3bbef14b33006a1fa24671ac287bd430f475e50925d9132f23a28c2a3ce1983",
+      "reproduced_byte_exact": true
+    },
+    "harness_vs_v2.diff": {
+      "bytes": 13090,
+      "sha256": "f821636af82f394d6a2fadfed09c49e7269ccb6236f2306106a250aae896a143",
+      "reproduced_byte_exact": true
+    },
+    "checker_vs_v2.diff": {
+      "bytes": 2273,
+      "sha256": "7ca5f7cbe412ce4fa0e5d28ec912907f38c118d0526b65fa0df38a180f64b205",
+      "reproduced_byte_exact": true
+    },
+    "runner_vs_oct.diff": {
+      "bytes": 69657,
+      "sha256": "c382ee7a83c36930a204e56612aca0933ebc2cbb1d8631159dfe59531028b3cf",
+      "reproduced_byte_exact": true
+    },
+    "run1_runner_vs_v2.diff": {
+      "bytes": 28392,
+      "sha256": "71d93effb01fdc3ae72445f299502749689294312267a81bda0b9fd65f4bfad7",
+      "reproduced_byte_exact": true
+    },
+    "run1_runner_vs_oct.diff": {
+      "bytes": 68724,
+      "sha256": "99d9fde930bf956513a47ef037e2e11094bf1809d6429a0af70ec4404d04fe7b",
+      "reproduced_byte_exact": true
+    }
+  },
+  "protected_objects_verified_at_6b86fd45": {
+    "protected_trees_count": 14,
+    "protected_trees_all_match": true,
+    "protected_files_count": 7,
+    "protected_files_all_match": true,
+    "gitattributes_binary_rules_present": [
+      "reil_c6_rebuild_20261124/** -text",
+      "evidence/reil_c4_env_20261124/** -text",
+      "evidence/reil_c4_env_20261124_after/** -text",
+      "evidence/reil_c4_env_reseal_v3_selftest_20261130/** -text"
+    ]
+  }
+}

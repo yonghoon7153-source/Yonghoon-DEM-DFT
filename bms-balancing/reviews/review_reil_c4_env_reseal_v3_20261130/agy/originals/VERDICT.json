@@ -1,0 +1,68 @@
+{
+  "request_id": "REIL-C4ENV-RESEAL-v3",
+  "reviewer": "AGY",
+  "target_commit": "6b86fd45c92ae70c3b5e19c319864f7fad22797a",
+  "verdict": "ACCEPT",
+  "independence_note": "Independent static review performed solely on commit 6b86fd45c92ae70c3b5e19c319864f7fad22797a (parent 60d274d3994844196e5640ee560737a9a4ed5630) extracted read-only via git archive, cross-checked against common prior-round baseline ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce and October runner 00_runner.py. Did not search for, open, or inspect this round's Codex verdict, Claude synthesis draft, ledger section 141, or any commit/working tree after 6b86fd45c92ae70c3b5e19c319864f7fad22797a. Executed zero supplied scripts (runner, harness, checker, selftest, mutation proof), zero venv/pip/precheck/emit/check/COMSOL operations, and made zero modifications/commits/branches/PRs in any repository copy.",
+  "answers": [
+    {
+      "qid": "Q9",
+      "answer": "YES — closes ENV18-V2-N2 and ENV18-V2-B4 (static & source cross-check; execution NOT_RUN). Harness v3 (reil_c4_env_reseal_harness.py, 40936220…) enforces PR_SET_CHILD_SUBREAPER (rc 2 before mkdir if unavailable, reset in finally), walks the full /proc descendant tree traversing zombies so separate-session stages/grandchildren/orphans are captured, signals via os.pidfd_open + /proc starttime re-check + signal.pidfd_send_signal to prevent PID-reuse mis-signaling, preserves runner rc via reap_orphans(me, runner.pid), uses bounded two-pass TERM (10 s) -> KILL (10 s) with zero unbounded waits, and prioritizes rc 125 (incomplete/unreaped) > 126 (leftover after runner exit) > 124 (limit kill complete) > runner rc. Request v3 §1-9/§2-1/§3 and harness docstring accurately reframe limit as termination-start + 20 s cleanup budget and state Linux 3.4+/5.3+ and harness-death limits. Requester-reported T11b/T11c/RM10-RM12 logs are consistent (not re-executed by reviewer)."
+    },
+    {
+      "qid": "Q10",
+      "answer": "YES — closes ENV18-V2-N1 and ENV18-V2-B5 (static & source cross-check; execution NOT_RUN). Runner v3 (reil_c4_env_reseal_run.py, 5641fb00…) rejects any pre-existing staged entry in checks() via git diff --cached --name-only -z without altering the user index (rc 2); S10 re-checks pre_staged before git add (aborting without touching index), verifies staged blobs against hash-object --no-filters and checks staged_all == on_disk after git add -f, verifies post-commit diff-tree changed == files, and gates after['ok'] on changed_files_match is True. bms-balancing/.gitattributes already sets -text for reil_c6_rebuild_20261124/** and evidence/reil_c4_env_20261124/** so CRLF RECORD bytes match hash-object --no-filters. Request v3 §2-1 wording is accurately narrowed to protected-path worktree clean + entire index clean."
+    },
+    {
+      "qid": "Q11",
+      "answer": "YES — closes ENV18-V2-N3 and ENV18-V2-B3 (static & source cross-check; execution NOT_RUN). find_approval() validates isinstance(blk, dict) and isinstance(blk.get('request'), dict) with {'path', 'sha256'} (controlled rc 2 refusal, traceback 0) and returns raw block text. checks() enforces raw block body equality between approval-introducing commit and HEAD (allowing unrelated later ledger additions while blocking post-approval tampering) and binds request file raw bytes at request_commit to block request.sha256. The belt-and-suspenders intro[0] == rc guard is syntactically sound and transparently documented as unreachable in git."
+    },
+    {
+      "qid": "Q12",
+      "answer": "YES — sufficient with zero blocking defects (3 minor P3 non-blocking observations ENV18-V3-N1..N3 logged). Prior findings ENV18-V2-B1, B2, B6, C1, C2, N1-N5 and self-review T28 (bounded 5 s post-KILL wait in _kill_group with kill_unconfirmed recording so runner still writes STOP.json/S10 record before harness cleanup) are all verified closed in code, diffs (all 6 .diff files reproduced byte-for-byte), and Request v3. All 7 disclosed non-mutable static-review locations (intro==rc, post-add staged_all==on_disk, changed_files_match in ok, pidfd starttime re-check, precheck group allotment, per-call timeout across all subprocess calls, S10 final du before end_rel/within) were statically audited with zero blocking defects and zero deterministic false-positive conflicts in secret_scan."
+    },
+    {
+      "qid": "Q13",
+      "answer": "ACCEPT (no ACCEPT_IF pre-execution document edit required). Because zero blocking defects and zero mandatory pre-execution document contradictions remain, v3 can proceed to integration and 1st-author execution-approval consideration as-is without another pre-execution commit. The three P3 observations (ENV18-V3-N1..N3) are minor hygiene notes for future generations only. Note: ACCEPT authorizes moving to execution approval consideration only and is NOT execution authorization."
+    }
+  ],
+  "findings": [
+    {
+      "id": "ENV18-V3-N1",
+      "ref": "Request v3 §1-9 L341, §2-1 L407, Q12; bms-balancing/scripts/reil_c4_env_reseal_run.py:117,210,493-506,568",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Runner v3 retains stale v2 phrasing in two non-executable comments/docstrings (L117 '요청서 v2 §2-2 표 그대로', L210 '절대 반환은 하네스'). Additionally, Request v3 §1-9 L341 says '기록 파일은 모두 x 모드로 쓴다' while four helper files in s0()/s10() use .write_text() and two script copies use shutil.copyfile() inside atomically created run.E.mkdir() (exist_ok=False), whereas dump() JSON records and step stdout/stderr logs use 'x'/'xb' mode (matching §2-1 L407). No overwrite risk exists because run.E.mkdir() guarantees a new empty directory atomically.",
+      "min_fix": "No pre-execution change required for v3. Clean up stale comments and align .write_text/doc phrasing if scripts are revised in a future generation.",
+      "close_condition": "Accepted as non-blocking note for v3 without modifying frozen v3 files."
+    },
+    {
+      "id": "ENV18-V3-N2",
+      "ref": "Request v3 §1-9 (S10), Q10, Q12; bms-balancing/scripts/reil_c4_env_reseal_run.py:414,584,630",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "정적 추론 (정적 반례 — 미실행)",
+      "claim": "In s10(), after['protected_changed'] = problems is assigned at L630 after git commit completes; if S10 aborts earlier (e.g., secret_scan hit, <5 s left, pre_staged detected, or git add failure), 11_after_commit.json omits the protected_changed key (although 10_end.json already preserves protected_changed and after['ok'] is guaranteed False). Also, checks() L414 and s10() L584 do not explicitly assert returncode == 0 on git diff --cached (downstream git add rc check and staged_all == on_disk / diff-tree checks still fail closed if .git/index is broken).",
+      "min_fix": "No pre-execution change required for v3. In a future revision, assign after['protected_changed'] = problems immediately after L562 and explicitly check git diff --cached returncode == 0.",
+      "close_condition": "Accepted as non-blocking note for v3 without modifying frozen v3 files."
+    },
+    {
+      "id": "ENV18-V3-N3",
+      "ref": "Request v3 §2-1 (harness), Q9; bms-balancing/scripts/reil_c4_env_reseal_harness.py:62-63,136,143",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "정적 추론",
+      "claim": "In harness sweep(), the per-pass sent set tracks numeric pid rather than (pid, start) within a single 10 s pass (reset between TERM and KILL passes; signal_exact still verifies starttime and final remaining check fails closed with rc 125). In set_subreaper(), ctypes libc.prctl does not explicitly set argtypes/restype (default c_int works for 36, 1/0, 0, 0, 0 on fixed x86_64 Linux 6.18 target, consistent with requester RM11/T11c/T28 logs).",
+      "min_fix": "No pre-execution change required for v3. In a future revision, key sent by (pid, start) and declare explicit ctypes argtypes/restype for prctl.",
+      "close_condition": "Accepted as non-blocking note for v3 without modifying frozen v3 files."
+    }
+  ],
+  "not_verified": [
+    "NOT_RUN: Reviewer execution or import of reil_c4_env_reseal_run.py, reil_c4_env_reseal_harness.py, reil_c4_env_reseal_check.py, selftest.py, mutation_proof.py, selftest_runner.py, or mutation_proof_runner.py (prohibited by static-review boundary).",
+    "NOT_RUN: Live precheck or run (S0-S10), Linux 6.18 kernel prctl/pidfd behavior, venv creation, PyPI download (S2/S3), wheel/RECORD verification, or emit/check (2 synthetic COBYQA + 2 Sobol) on the target CPython 3.11.18 container.",
+    "NOT_EVALUATED: Runtime wall-clock adherence (1,800 s budget and per-stage limits), runtime disk footprint (2,000,000,000 B limit), live network/proxy/TLS path, runtime non-leakage of actual PIP_CERT/proxy values in pip outputs, and whether execution-relevant unlisted files (adoption_hold) appear in a real run.",
+    "NOT_EVALUATED: Provenance/origin of the modified ensurepip pip-24.0-py3-none-any.whl (residual risk already accepted by 1st author in ledger §138).",
+    "NOT_EVALUATED: Carryover of C4-E results to CPython 3.11.18, C4-A implementation/real-data runs, and COMSOL calculations (paused)."
+  ]
+}
