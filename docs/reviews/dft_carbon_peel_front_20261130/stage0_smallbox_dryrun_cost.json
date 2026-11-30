@@ -1,0 +1,51 @@
+{
+  "box_um": {
+    "Lx": 2.0,
+    "Ly": 2.0,
+    "H_vgcf": 1.5,
+    "H_agc_target": 1.2,
+    "H_agc_loose": 3.12,
+    "z_hi": 5.16
+  },
+  "solid_vol_frac_check": {
+    "AgC_CB_vol_pct": 86.76,
+    "AgC_Ag_vol_pct": 4.36,
+    "AgC_PVDF_vol_pct": 8.88,
+    "VGCF_CNF_vol_pct": 54.06,
+    "VGCF_SBR_vol_pct": 45.94
+  },
+  "counts": {
+    "n_cnf_fibers": 14,
+    "n_cnf_beads": 112,
+    "n_cnf_bonds": 112,
+    "n_cb_agg_target": 1797,
+    "n_cb_agg_placed": 1797,
+    "n_ag_target": 1146,
+    "n_ag_placed": 1146,
+    "total_atoms": 3055
+  },
+  "achieved_ratios": {
+    "Ag_to_CB_mass_ratio": 0.3333,
+    "target_Ag_to_CB_mass_ratio": 0.3333,
+    "VGCF_CNF_solid_vol_frac": 0.1527,
+    "VGCF_CNF_target_vol_frac": 0.1622,
+    "AgC_at_target_H_solid_vol_frac_no_pvdf": 0.5649,
+    "AgC_target_solid_vol_frac_no_pvdf": 0.5649
+  },
+  "rayleigh_dt_us": {
+    "Ag_20GPa": 0.0001205880105065741,
+    "CB_5GPa": 0.00021537119983853738,
+    "CNF_20GPa": 0.00019350894834824754,
+    "min_rayleigh_us": 0.0001205880105065741,
+    "run_dt_us_0p1": 1.2058801050657412e-05
+  },
+  "dryrun_timing": {
+    "mpi_ranks": 1,
+    "steps": 1000,
+    "wall_s": 0.3132,
+    "steps_per_s": 3192.8,
+    "est_wall_s_per_100k_steps": 31.3,
+    "est_wall_min_for_7runs_200k_each": 7.31,
+    "peel_results_count": 0
+  }
+}

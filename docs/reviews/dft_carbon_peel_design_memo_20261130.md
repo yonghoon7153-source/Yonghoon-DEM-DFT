@@ -102,10 +102,10 @@
 
 | 항목 | **갈래 (가) LAMMPS `granular jkr` (우선 · B2 PASS)** | 갈래 (나) LIGGGHTS `hertz + sjkr` 힘 맞춤 (예비 · B1 완료) |
 |---|---|---|
-| 접촉 법칙 | `pair_style granular` · `jkr <E_in> <eta_n0> <nu> <W/2>` + `mindlin` + `damping viscoelastic` (`tsuji`/`cor` 불가) | `pair_style gran model hertz tangential history cohesion sjkr` (`tangential_reduce off`, `sjkr2`·`hooke/hysteresis` 금지) |
+| 접촉 법칙 | **`units micro` (`µm, pg, µs` 필수 — `BPM` SI `EPSILON=1e-10` 함정 회피)** · `pair_style granular` · `jkr <E_in> <eta_n0> <nu> <W/2>` + `mindlin` + `damping viscoelastic` (`tsuji`/`cor` 불가) | `pair_style gran model hertz tangential history cohesion sjkr` (`tangential_reduce off`, `sjkr2`·`hooke/hysteresis` 금지) |
 | 단일 접촉 힘 / 일 | 힘 **`1.000×` JKR** · $\delta < 0$ 목 · 일 **`1.000×` 힘제어 JKR (`0.6931×` 고정변위 JKR)** | 힘 `1.000×` (나노 연질 시 저하 주의) · 일 **`2.2541×` 고정변위 JKR** |
 | 벽 · 판 · 그립 | `fix wall/gran granular` · `fix move linear` / `fix rigid/small` | `fix mesh/surface/stress` (`planar`) · `fix move linear` |
-| CNF 사슬 · 결합제 다리 | 1차(`binder=none`): `molecule` + `fix rigid/small`; 2차(`binder=bonds`): **`BPM` (`bond_style bpm/rotational` + `atom_style bpm/sphere` + `fix nve/bpm/sphere`)** | `fix multisphere` (`bond/gran` 없음 → 결합제 다리 불가) |
+| CNF 사슬 · 결합제 다리 | **`BPM` (`bond_style bpm/rotational overlay/pair yes` + `atom_style bpm/sphere` + `fix nve/bpm/sphere`, Step B3 6/6 PASS)** 로 CNF 구 사슬 및 Stage 2 결합제 다리 표현 | `fix multisphere` (`bond/gran` 없음 → 결합제 다리 불가) |
 | 필수 라벨 | `"결합제 없음"`(1차) + **`LAMMPS jkr 힘 제어 이탈점 절단 (고정변위 일 0.6931×)`** | `"결합제 없음"` + **`sjkr 힘 맞춤 · 단일 접촉 일 ×2.2541 근사 라벨`** |
 
 - **평형 기준 (가압 끝 · 제하 끝 공통)**: (a) 운동에너지 / 탄성 접촉에너지 비 $\le 10^{-4}$ (평균 입자 속력 $< 10^{-3}\,v_{\text{pull}}$), (b) 상·하 반력 상대차 $\le 1\%$, (c) 층 사이 접촉 수 변동 $\le 0.5\%$.

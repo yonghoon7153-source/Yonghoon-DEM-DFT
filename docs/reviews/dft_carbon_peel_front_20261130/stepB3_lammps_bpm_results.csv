@@ -1,0 +1,7 @@
+case_id,mode,F_max_ratio,u_break_ratio,W_break_ratio,post_break_max_F_nN,reapproach_max_F_nN,notes
+B3_1_tension_nosmooth,pure_tension_smooth_no,0.9990000000000271,0.9990000000000279,0.9980010000000773,0.0,0.0,units micro; permanent fracture verified (no reform on reapproach)
+B3_2_tension_smooth,pure_tension_smooth_yes,0.9999996228440898,0.9990000000000279,0.9999912087269013,0.0,0.0,F_max/f_rc=0.534992 (pred 0.534992)
+B3_3_shear_nosmooth,pure_shear_smooth_no,0.9975165416400099,0.9975,0.9950145002461908,0.0,0.0,units micro avoids SI |ri x rc| < EPSILON=1e-10 underflow
+B3_4_combined_tension_shear,combined_tension_shear,1.001489294099956,0.9990000000000279,0.998996896666572,0.0,0.0,"fr/frc=0.49950, fs/fsc=0.50199, B=1.00149"
+B3_5_jkr_bpm_overlay,overlay_jkr_plus_bpm,1.0000000000008256,0.9997021003476658,0.9999997213635683,0.9999997213635683,0.0,"prebreak_sum=1.000000, p1_post_jkr=1.000000, p3_2nd_pull_jkr=1.000000, nbond_p3=0"
+B3_6_tension_v0p5,pure_tension_v_half,0.999750000000021,0.9997500000000217,0.9995000625000641,0.0,0.0,v/2 undamped matches B3_1

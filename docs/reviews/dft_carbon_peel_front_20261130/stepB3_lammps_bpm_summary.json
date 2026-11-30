@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "B3_1_tension_nosmooth",
+    "mode": "pure_tension_smooth_no",
+    "F_max_ratio": 0.9990000000000271,
+    "u_break_ratio": 0.9990000000000279,
+    "W_break_ratio": 0.9980010000000773,
+    "post_break_max_F_nN": 0.0,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "units micro; permanent fracture verified (no reform on reapproach)"
+  },
+  {
+    "case_id": "B3_2_tension_smooth",
+    "mode": "pure_tension_smooth_yes",
+    "F_max_ratio": 0.9999996228440898,
+    "u_break_ratio": 0.9990000000000279,
+    "W_break_ratio": 0.9999912087269013,
+    "post_break_max_F_nN": 0.0,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "F_max/f_rc=0.534992 (pred 0.534992)"
+  },
+  {
+    "case_id": "B3_3_shear_nosmooth",
+    "mode": "pure_shear_smooth_no",
+    "F_max_ratio": 0.9975165416400099,
+    "u_break_ratio": 0.9975,
+    "W_break_ratio": 0.9950145002461908,
+    "post_break_max_F_nN": 0.0,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "units micro avoids SI |ri x rc| < EPSILON=1e-10 underflow"
+  },
+  {
+    "case_id": "B3_4_combined_tension_shear",
+    "mode": "combined_tension_shear",
+    "F_max_ratio": 1.001489294099956,
+    "u_break_ratio": 0.9990000000000279,
+    "W_break_ratio": 0.998996896666572,
+    "post_break_max_F_nN": 0.0,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "fr/frc=0.49950, fs/fsc=0.50199, B=1.00149"
+  },
+  {
+    "case_id": "B3_5_jkr_bpm_overlay",
+    "mode": "overlay_jkr_plus_bpm",
+    "F_max_ratio": 1.0000000000008256,
+    "u_break_ratio": 0.9997021003476658,
+    "W_break_ratio": 0.9999997213635683,
+    "post_break_max_F_nN": 0.9999997213635683,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "prebreak_sum=1.000000, p1_post_jkr=1.000000, p3_2nd_pull_jkr=1.000000, nbond_p3=0"
+  },
+  {
+    "case_id": "B3_6_tension_v0p5",
+    "mode": "pure_tension_v_half",
+    "F_max_ratio": 0.999750000000021,
+    "u_break_ratio": 0.9997500000000217,
+    "W_break_ratio": 0.9995000625000641,
+    "post_break_max_F_nN": 0.0,
+    "reapproach_max_F_nN": 0.0,
+    "notes": "v/2 undamped matches B3_1"
+  }
+]
