@@ -1,0 +1,217 @@
+{
+ "slug": "ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic illustration of respective internal resistances at porous electrodes for lithium-ion batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.1,
+    277.3,
+    555.2,
+    405.4
+   ],
+   "w": 1081,
+   "h": 534,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.677,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Schematic cell conﬁgurations: (a) asymmetric cell for conventional and classical impedance measurements, (b) symmetric cell without separator including electrolyte for electric resistance (Re) measurements, and (c) symmetric cell with separator including electrolyte for ionic resistance in pores (Rion) and charge-transfer resistance of lithium intercalation reaction (Rct) measurements. frequencies. As shown in Fig. 3a, the limiting values of the real (Z′ω) and imaginary parts (Z′′ω) as ω →0 are shown as follows,11 The Nyquist plots calculated with Eq. (4) are shown in Fig. 3b and 3c for Rct, A values of 300 \u0002 cm2 and 3000 \u0002 cm2, respectively. At high frequencies, the plots display linear behavior with a 45-degree slope, and show semi-circle behavior in the low frequency region. The results in Fig. 3 show that if the same Rion, L value is used, Eq. (1) and (4) give the same resu",
+   "rotated_deg": 0,
+   "bbox": [
+    29.9,
+    61.3,
+    556.0,
+    532.2
+   ],
+   "w": 2193,
+   "h": 1963,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.737,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Simulated Nyquist plots for a cylindrical pore, L = 1 cm, r = 0.5 cm, Cdl = 0.1 mF cm−2, as predicted by: (a) Eq. (1), Rion,L = 100 \u0002 cm−1, (b) Eq. (4), Rion,L = 100 \u0002 cm−1, Rct,A = 300 \u0002 cm2, (c) Eq. (4), Rion,L = 100 \u0002 cm−1, Rct,A = 3000 \u0002 cm2, Frequency range: 100 kHz–100 mHz.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    60.5,
+    288.2,
+    279.4
+   ],
+   "w": 1080,
+   "h": 913,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.883,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. SEM images of the LiNiO2-based positive electrode surface.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.1,
+    60.2,
+    539.7,
+    369.4
+   ],
+   "w": 1016,
+   "h": 1290,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.158,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Nyquist plots for symmetric cells using two positive electrodes in 1.0 M LiPF6 in EC/DMC/EMC (30/40/30) at 20◦C. Electrodes prepared at: (a) SOC = 0% (squares) and (b) SOC = 50% (circles). The solid lines are the best-ﬁtted results with the equivalent circuits using Eq. (1) and (4), for (a) and (b), respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.9,
+    60.9,
+    289.0,
+    272.4
+   ],
+   "w": 1081,
+   "h": 883,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.894,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Nyquist plots for symmetric cells using two positive electrodes at SOC = 0% in 1.0 M LiPF6 in EC/DMC/EMC (30/40/30) at various temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.9,
+    60.0,
+    556.0,
+    275.4
+   ],
+   "w": 1080,
+   "h": 898,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.893,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 5,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Nyquist plots for symmetric cells using two positive electrodes at SOC = 50% in 1.0 M LiPF6 in EC/DMC/EMC (30/40/30) at various temperatures.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.9,
+    507.1,
+    556.0,
+    722.5
+   ],
+   "w": 1080,
+   "h": 898,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.87,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 6,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Temperature dependences of each internal resistance: (a) electric resistance (Re), (b) electrolyte bulk resistance (Rsol), (c) ionic resistance in pores (Rion), and (d) charge-transfer resistance of lithium intercalation reaction (Rct). The data were obtained by ﬁtting with Eq. (1) and (4). Rct is calculated using Eq. (5).",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    60.3,
+    288.2,
+    293.4
+   ],
+   "w": 1080,
+   "h": 972,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.888,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table I. Summary of Activation Energies for the Internal Resistance at Porous Electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    299.1,
+    63.6,
+    552.2,
+    157.0
+   ],
+   "w": 1055,
+   "h": 390,
+   "dpi": 300,
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "blank": 0.934,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 오른쪽 단 위 표 I (캡션 + 표) 만 · 캡션 칸 = 표 제목만 (표 안 숫자 빼고)"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
