@@ -1,0 +1,13 @@
+=== RINT2-PV3R-1130 NARROW RECHECK VERIFICATION ===
+[Q1] setprofile normal captured=1, early_reason captured=0 (has_new=False)
+     exception_unwind raised=True, events_seen=[{'mode': 'exception', 'is_target_self': True, 'counterfactual': False, 'arg_is_none': True, 'has_new': False, 'is_reason_ret': False}] -> captured=0, profiler_restored=True
+     nested_counterfactual captured=1 (total return events=2)
+     nonface cancellation: signed=0.0 vs abs=0.8
+[Q2] Stepped-top exact (I_bot=7/12): z=2.5 lhs_plus=7/12 (exact=True), lhs_minus=-1/12 (exact=False)
+     2-layer jump + arbitrary non-converged phi (I_bot=3/5):
+       z=0.5: lhs_plus-I_bot=7/15, -sum(r_i)=7/15, plus_exact=True, minus_exact=True
+       z=1.5: lhs_plus-I_bot=13/30, -sum(r_i)=13/30, plus_exact=True, minus_exact=True
+       z=2.5: lhs_plus-I_bot=4/15, -sum(r_i)=4/15, plus_exact=True, minus_exact=False
+[Q3] Porosity: V=181335.00000000003 um3, sdcp=1.2041%, arm2_vgcf=0.0249%, arm2-DBE=1.2291%p (resid 0.0019), SBE-DBE=0.4926%p (resid -0.0006)
+[Q4] S0 off-grid PTFE point cells: SBE SE=155779 (0.7199%), DBE SE=75527 (0.3533%), DBE SDCP=1441 (0.3705%)
+[Q5] viewer3d L10359 p998 residual note: color_ceiling=A vs label=B (mismatch=True)

@@ -1,0 +1,11 @@
+  PASS  D0 _fieldColorDenom 이 뷰어에 있다
+  PASS  D1 full_field → 1
+  PASS  D2 basis 없음 → 점군 p99.8 (옛 동작)
+  PASS  D3 빈 값 · 0 → 하한 1e-9
+  PASS  D4 full_field: v=1 → t=1 · v=0.5 → t=0.5
+  PASS  B1 buildField 가 _fieldColorDenom 을 쓴다 · 옛 점군 p99.8 줄 없음
+  PASS  B2 buildField basis = 그 채널 field_scale
+  PASS  B3 단일 화면 필드 모드가 _fieldColorDenom 을 쓴다 · 옛 점군 p99.8 줄 없음
+  PASS  B4 단일 화면 열류 · Joule = payload 세대 표지 (field_scale_e | field_scale_ion basis)
+
+9 PASS · 0 FAIL
