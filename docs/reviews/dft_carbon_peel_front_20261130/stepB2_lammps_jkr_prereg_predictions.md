@@ -1,6 +1,6 @@
 # Step B2 사전등록 — LAMMPS `pair_style granular` `jkr` 두 구 변위 제어 떼기 예측 및 허용폭 (런 전 선커밋 · 개발 자료)
 
-- **지위**: **개발 자료 · 런 전 사전등록 (B2 실행 전 커밋)**. Step B0/B1(`LIGGGHTS-PUBLIC` `3d5c00f` `hertz + sjkr`)과 동일한 `(R*, E*, W, v, v/2)` 조합을 상류 **LAMMPS (`stable_30Sep2026_update1`, 커밋 핀 `098ffdefa525`, `GRANULAR` · `RIGID` · `MOLECULE` 패키지)** `pair_style granular` `jkr` (`GranSubModNormalJKR`)로 시험하기 전에 소스 판독 해석식과 허용폭을 고정한다.
+- **지위**: **개발 자료 · 런 전 사전등록 (B2 실행 전 봉인)**. Step B0/B1(`LIGGGHTS-PUBLIC` 핀 `3d5c00f` `hertz + sjkr`)과 동일한 `(R*, E*, W, v, v/2)` 조합을 상류 **LAMMPS (`stable_30Sep2026_update1`, 상류 핀 `098ffdefa525`, `GRANULAR` · `RIGID` · `MOLECULE` 패키지)** `pair_style granular` `jkr` (`GranSubModNormalJKR`)로 시험하기 전에 소스 판독 해석식과 허용폭을 고정한다.
 - **참고 문서**: `docs/collab/claude_to_agy/20261130-1021_dft-carbon-peel-addendum-work.md` §2 · §5 (`Q7` 결정).
 
 ---

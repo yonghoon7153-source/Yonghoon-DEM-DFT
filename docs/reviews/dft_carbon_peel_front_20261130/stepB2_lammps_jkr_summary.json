@@ -1,0 +1,47 @@
+{
+  "lammps_tag": "stable_30Sep2026_update1",
+  "lammps_commit": "098ffdefa525cabc82272925de02e9884f58c657",
+  "n_cases": 20,
+  "main_12_F_ratio_jkr_range": [
+    0.9999995646784069,
+    1.000000000000002
+  ],
+  "main_12_delta_detach_ratio_lammps_range": [
+    0.9982400789500504,
+    0.999999999999988
+  ],
+  "main_12_F_at_detach_ratio_jkr_range": [
+    0.9999995646784069,
+    1.000000000000002
+  ],
+  "main_12_all_stayed_beyond_contact": true,
+  "main_12_max_F_post_detach_N": 0.0,
+  "main_12_W_sep_ratio_fc_range": [
+    0.9992085460660604,
+    0.999999944726713
+  ],
+  "main_12_W_sep_ratio_fg_range": [
+    0.69250653718431,
+    0.6930550200292358
+  ],
+  "hysteresis_no_prior_touch_F_pull_N": -0.0,
+  "precomp_2deq_F_rel_diff": 1.6175076433810887e-07,
+  "precomp_5deq_F_rel_diff": 4.2262057386999174e-07,
+  "precomp_2deq_W_rel_diff": 0.00016419226865971304,
+  "precomp_5deq_W_rel_diff": 0.0006567691827681355,
+  "undamped_v0p5_F_rel_diff": 3.2646143455217214e-07,
+  "undamped_v0p5_W_rel_diff": 0.00039605417936594556,
+  "visc_excess_F": {
+    "v1": 0.010011532940488954,
+    "v0p5": 0.005003211270751318,
+    "v0p1": 0.001000546409094194,
+    "v1_over_v0p5": 2.0010214237835995
+  },
+  "visc_excess_W": {
+    "v1": 0.020977085435866516,
+    "v0p5": 0.010886262642300193,
+    "v0p1": 0.0028107344871756146,
+    "v1_over_v0p5": 1.926931778621336
+  },
+  "max_action_react_err_N": 0.0
+}

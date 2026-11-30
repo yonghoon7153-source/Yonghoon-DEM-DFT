@@ -4,7 +4,7 @@
 - **선행 근거**:
   - Step A 법칙 목록: `docs/reviews/dft_carbon_peel_front_20261130/stepA_liggghts_contact_catalog.md`
   - Step B0/B1 두 구 대조: `docs/reviews/dft_carbon_peel_front_20261130/stepB0_twosphere_prereg_predictions.md` · `stepB1_twosphere_results.md` · `stepB1_twosphere_results.csv` · `stepB1_ced_jkr_table.csv`
-  - **Step B2 상태 (건너뜀)**: 이 PC(Windows `PATH`·설치 경로·Python 및 WSL `PATH`·`dpkg`·`conda`·Python) 읽기 전용 점검 결과 상류 LAMMPS 미설치 확인(LIGGGHTS-PUBLIC `3.8.0` 핀 `3d5c00f` 만 존재). 덧붙임 2 (`Q7` 결정) 지침에 따라 **설치·빌드는 1저자 GO 전까지 미실행**하며 **B2 (`LAMMPS granular jkr` 두 구 검증) 는 건너뜀**. 1저자 GO 뒤 설치 시 같은 두 구(`R* · E* · W · v · v/2`)에 대한 예측(최대 인장력 $1.5\pi R^* W$, 떼는 일 $W_{\text{sep,JKR}}$, 이탈 거리 $\delta_c < 0$ 및 그때 힘 $-(5/6)\pi R^* W$, 허용폭)을 런 전에 커밋하고 B2 를 수행한다.
+  - **Step B2 상태 (완료 · PASS)**: 1저자 GO 뒤 이 PC(WSL)에 상류 LAMMPS `stable_30Sep2026_update1` (상류 핀 `098ffdefa525`, `GRANULAR` · `RIGID` · `MOLECULE`) 직렬·MPI 빌드 완료 후, 사전등록(`stepB2_lammps_jkr_prereg_predictions.md`)을 먼저 봉인하고 20건 두 구 시험(`stepB2_lammps_jkr_results.md` · `stepB2_lammps_jkr_results.csv`)을 실행해 `P1`–`P4` 전항목 통과. **중요 실측 발견**: LAMMPS `GranSubModNormalJKR` 은 $\delta < 0$ 인장 목을 유지하고 $F_{\text{pull}} = 1.5\pi R^* W$ (`1.0000×`) 를 전 크기·강성에서 정확히 재현하나, 이탈점이 힘 제어 지점 $|\delta(a_F)| = 0.48075\,|\delta(a_c)|$ (`F_detach = -1.5πR*W`) 에서 절단되므로 떼는 일은 힘 제어 JKR 대비 **`1.0000×`**, 덧붙임 §2 고정 변위 JKR($a_0 \to a_c$) 대비 **`0.6931×`** (크기·강성·$W$ 무관 상수)이다.
   - 트랙 정본: `docs/adhesion_agc_interlayer_20260923.md` §1 · §3 · §5
 
 ---
@@ -43,13 +43,13 @@
   - **SE 쌍 제외**: 두 층에 SE(LPSCl)가 포함되면 기존 SE 쌍 보류 합의(H)가 걸린다(본 설계는 탄소 두 층 기준).
 - **Q7 선택 기준 (1저자 11-30 밤 결정)**: 두 구 결과(B · B2)를 본 뒤, LAMMPS `jkr` 이 이 PC 에서 돌면 **(가)**, 안 돌면 요청자가 FEM 에서 먼저 맞출 양($\sigma_{\max}$ 또는 $G$)을 듣고 **(나)** 또는 **(다)** 를 Claude · 1저자가 정한다.
 
-### 3-1. 갈래 (가): LAMMPS `pair_style granular` `jkr` 길 (`[문서 기준 · 설치 뒤 B2 확인 필요]`)
+### 3-1. 갈래 (가): LAMMPS `pair_style granular` `jkr` 길 (`stable_30Sep2026_update1` 핀 `098ffdefa525` · Step B2 실측 검증 완료)
 
-- **물리 장점**: 단일 입력 $W$ 로 접촉당 **떼는 힘($1.5\pi R^* W$)** 과 **떼는 일($W_{\text{sep,JKR}}$)** 을 동시에 재현하며, $\delta < 0$ 인장 목(neck)과 변위 제어 이탈점($\mathrm{d}\delta/\mathrm{d}a = 0$, 힘 $-(5/6)\pi R^* W$)까지 진짜 JKR 법선 법칙을 구현한다. 크기·쌍별 `CED` 역산이 불필요하다.
-- **선행 조건**: 1저자 GO → 로컬(WSL) 또는 계산 서버에 상류 LAMMPS (`GRANULAR` 패키지 포함) 설치·빌드 → **Step B2** 사전등록 예측 커밋 후 같은 두 구(`R* · E* · W · v · v/2`)로 떼는 힘·떼는 일·이탈 거리·이탈 시 힘 검증 통과.
-- **덱 꼴 (초안 · 정확 인자 순서는 B2 에서 실측 확정)**:
-  - 단위·입자·경계: `units si` · `atom_style sphere` · `boundary p p f` (VGCF 다구 강체 포함 시 `atom_style hybrid sphere molecular` 또는 분자 ID 부여).
-  - 접촉 법칙: `pair_style granular` + 쌍별 `pair_coeff i j jkr <E_eff> <eta_n> <x_t> <gamma_ij> tangential mindlin ... [rolling sds ...]` (`GranSubModNormalJKR` · `W_ij = 2*gamma_ij` 규약인지 `gamma = W/2` 인지는 B2 첫 시험으로 반드시 확인).
+- **물리 특성 (B2 20건 실측 확정)**: 단일 입력 $\gamma = W/2$ 로 전 크기(`30 nm`–`1 µm`)·강성(`2`–`20 GPa`)에서 **떼는 힘($1.5\pi R^* W$, `1.0000×`)** 과 $\delta < 0$ 인장 목·접촉 형성 이력을 정확히 재현하며 다분산·다상 `CED` 역산이 불필요하다. 단 소스(`gran_sub_mod_normal.cpp:45, 367, 388`)상 접촉 이탈이 힘 제어 지점 $|\delta(a_F)| = 0.7734\,(R^* W^2/E^{*2})^{1/3}$ ($F_{\text{detach}} = -1.5\pi R^* W$) 에서 일어나므로, 접촉당 떼는 일은 힘 제어 JKR($a_0 \to a_F$) 대비 **`1.0000×`**, 덧붙임 §2 고정 변위 JKR($a_0 \to a_c$) 대비 **`0.6931×`** (크기·강성·$W$ 무관 상수)이다 → 산출물에 **`LAMMPS jkr · 힘 제어 이탈점 절단 (F_pull 1.000× · 고정 변위 JKR 일 대비 0.6931× · 힘 제어 JKR 일 대비 1.000×)`** 라벨을 병기한다.
+- **선행 조건**: 로컬(WSL) 빌드 및 **Step B2** 20건 검증 완료(계산 서버는 1저자 빌드 스크립트 실행 시 동일 핀 `098ffdefa525` 로 재현).
+- **덱 꼴 (B2 실측 검증 완료)**:
+  - 단위·입자·경계: `units si` · `atom_style sphere` · `atom_modify map yes` · `boundary p p f` · `comm_modify vel yes` (VGCF 다구 강체 포함 시 `atom_style hybrid sphere molecular`).
+  - 접촉 법칙: `pair_style granular` + 쌍별 `pair_coeff i j jkr <E_in> <eta_n0> <nu> <gamma_ij> tangential mindlin NULL <x_t> <mu> damping viscoelastic [rolling sds ...]` (`gamma_ij = W_ij / 2`, 명시적 이종 쌍에서는 `E_in = 2(1-nu^2)E*_ij`; **`damping tsuji`·`coeff_restitution` 은 `allow_cohesion=0` 으로 사용 불가**하므로 `damping viscoelastic` + `v/2` 준정적 확인 사용).
   - 벽 · 판 · 그립:
     - 하부 고정: 하부 박층 입자 `fix setforce 0 0 0` + 초기 속도 0 (또는 하부 `fix wall/gran granular ... zplane`).
     - 가압 판: 상부 평면 벽 `fix wall/gran granular ... zplane` 을 하중 서보 제어(또는 상부 판 강체 군 `fix aveforce`)로 목표 압력 $P$ 까지 가압·평형.
@@ -88,11 +88,11 @@
 | 항목 | 갈래 (가) LAMMPS `jkr` | 갈래 (나) LIGGGHTS `sjkr` 힘 맞춤 | 갈래 (다) LIGGGHTS `sjkr` 일 맞춤 |
 |---|---|---|---|
 | 접촉 법칙 | `pair_style granular` `jkr` (`δ < 0` 목 포함) | `hertz + sjkr` (`δ > 0` 한정) | `hertz + sjkr` (`δ > 0` 한정) |
-| 단일 접촉 힘 / 일 | **둘 다 JKR 일치** `[문서 기준 · B2 확인 필요]` | 힘 = JKR · 일 ≈ `2.25×` JKR | 일 = JKR · 힘 ≈ `0.61×` JKR |
-| 필수 라벨 | `"바인더 없음"` (+ `0.449` 시 미검증 라벨) | 위 + **`G_eff` 에 `×2.25` 근사 라벨** | 위 + **`σ_max` 에 `×0.61` 근사 라벨** |
+| 단일 접촉 힘 / 일 | **힘 = `1.000×` JKR · 일 = `1.000×` 힘제어 JKR (`0.693×` 고정변위 JKR)** [B2 실측] | 힘 = JKR · 일 ≈ `2.25×` JKR | 일 = JKR · 힘 ≈ `0.61×` JKR |
+| 필수 라벨 | `"바인더 없음"` + **`LAMMPS jkr 힘 제어 이탈점 절단 (고정변위 일 0.693×)`** | 위 + **`G_eff` 에 `×2.25` 근사 라벨** | 위 + **`σ_max` 에 `×0.61` 근사 라벨** |
 | 벽 · 판 · 그립 | `fix wall/gran granular` · `fix move`/`rigid` | `fix mesh/surface/stress` · `fix move` | `fix mesh/surface/stress` · `fix move` |
 | VGCF 다구 강체 | `molecule` + `fix rigid/small molecule` | `fix multisphere` | `fix multisphere` |
-| 착수 선행 조건 | 1저자 설치 GO + **Step B2** 통과 | 로컬 `3d5c00f` 즉시 가능 (B1 완료) | 로컬 `3d5c00f` 즉시 가능 (B1 완료) |
+| 착수 선행 조건 | **로컬 WSL 빌드 + Step B2 PASS 완료** | 로컬 `3d5c00f` 즉시 가능 (B1 완료) | 로컬 `3d5c00f` 즉시 가능 (B1 완료) |
 | 적용 시점 (Q7) | 이 PC 에서 LAMMPS `jkr` 구동 시 **우선 선택** | (가) 불가 & FEM 우선량 = **$\sigma_{\max}$** | (가) 불가 & FEM 우선량 = **$G$** |
 
 ---
@@ -143,5 +143,5 @@
 | **Q-R5** | FEM 과 직접 대조할 정의 ($\sigma$ 기준 면적, $G_{\text{eff}}$ 적분 끝점, 변위 원점, 제조압 vs 운전압, **우선 비교량 $\sigma_{\max}$ vs $G$**) 및 실험 대조 유무 | 요청자 | `[미확인]` |
 | **Q-R6** | 바인더 포함 여부 (`"바인더 없음"` 표지 수용 vs 새 결합 법칙 필요) | 요청자 · 1저자 | `[미확인]` |
 | **Q-A1** | 압력 축 순서 (제조 압착압 `100–400 MPa` 먼저 vs 운전 적층압 수 `MPa` 먼저, 트랙 §5-4) | 1저자 | 대기 |
-| **Q-A2** | 이 PC LAMMPS (`GRANULAR` 패키지) 설치·빌드 GO 및 Step B2 실행 승인 → 결과 뒤 갈래 (가) vs (나)/(다) 확정 | 1저자 · Claude | 대기 (이 PC 미설치 확인) |
+| **Q-A2** | 갈래 (가) LAMMPS `granular jkr` (B2 PASS · `0.6931×` 힘제어 절단 라벨) vs 갈래 (나)/(다) LIGGGHTS `sjkr` 최종 확정 | 1저자 · Claude | 대기 (로컬 WSL LAMMPS 빌드 + B2 PASS 완료) |
 | **Q-A3** | 실행 기계 및 자원 배정 (로컬 PC 직렬/병렬 vs 계산 서버 CPU; DFT 이완 공용 서버 GPU 미사용 · CPU 코어 `1–2`개 여유 원칙) | 1저자 | 대기 |
