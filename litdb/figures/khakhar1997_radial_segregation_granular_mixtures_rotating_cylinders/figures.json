@@ -1,0 +1,416 @@
+{
+ "slug": "khakhar1997_radial_segregation_granular_mixtures_rotating_cylinders",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Snapshot of particles ﬂowing down an inclined surface obtained using particle dynamics simulations, showing the geometry of the system and the coordinate axes. Darker particles are more dense. Parameters used in the computations: r¯50.5, u524°.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    27.8,
+    566.5,
+    263.5
+   ],
+   "w": 1074,
+   "h": 983,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.504,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. Schematic view of the rotating cylinder system. The shaded area represents the cascading layer.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.0,
+    242.0
+   ],
+   "w": 1074,
+   "h": 894,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.901,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. Variation of the volume fraction of the more dense particles (f1), the less dense particles (f2), and the total solids volume fraction (ft) with dimensionless height (z¯) from Monte Carlo simulations. Parameter values: E¯50.5, r¯50.5.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    27.8,
+    566.5,
+    247.4
+   ],
+   "w": 1074,
+   "h": 916,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.982,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. Variation of the slope of the ﬁtted lines (M) with the density ratio for the Monte Carlo simulations. 3606 Phys. Fluids, Vol. 9, No. 12, December 1997 Khakhar, McCarthy, and Ottino",
+   "rotated_deg": 0,
+   "bbox": [
+    315.0,
+    503.0,
+    560.4,
+    716.1
+   ],
+   "w": 1023,
+   "h": 889,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.974,
+   "recrop": "2026-11-30 Claude: 추출기가 두 단 아래 띠 (본문 V 절 머리 포함) 를 잘랐다 → 오른쪽 단 그림 4 래스터 만",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. Comparison of Monte Carlo results and continuum theory. Lines are ﬁtted to data points and the slope of the lines (M) is indicated in the legend.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.0,
+    250.8
+   ],
+   "w": 1074,
+   "h": 930,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "FIG. 6. Variation of the volume fraction of the more dense particles (f1), the less dense particles (f2), and the total solids volume fraction (ft) with dimensionless height (z¯) from particle dynamics simulations. Parameter val- ues: r¯50.5, u524°.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    479.7,
+    303.0,
+    699.5
+   ],
+   "w": 1074,
+   "h": 917,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.98,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "FIG. 7. Variation of the dimensionless time-averaged velocity along the layer (U¯ x) and the dimensionless average kinetic energy of ﬂuctuations in the three component directions (E¯x ,E¯y ,E¯z) with dimensionless height (z¯) obtained from particle dynamics simulations. Parameter values: r¯50.5, u524°.",
+   "rotated_deg": 0,
+   "bbox": [
+    308.5,
+    27.8,
+    566.5,
+    358.8
+   ],
+   "w": 1076,
+   "h": 1380,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.976,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "FIG. 8. Comparison of particle dynamics results and continuum theory. Lines are ﬁtted to data points and the slope of the lines (M) is indicated in the legend.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.0,
+    248.6
+   ],
+   "w": 1074,
+   "h": 921,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.968,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 10,
+   "file": "fig_9.png",
+   "caption": "FIG. 9. Variation of the dimensionless segregation velocity ~b! with dimen- sionless temperature (E¯) obtained from Monte Carlo simulations and par- ticle dynamics simulations. 3608 Phys. Fluids, Vol. 9, No. 12, December 1997 Khakhar, McCarthy, and Ottino",
+   "rotated_deg": 0,
+   "bbox": [
+    51.6,
+    484.8,
+    297.0,
+    705.3
+   ],
+   "w": 1023,
+   "h": 919,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.971,
+   "recrop": "2026-11-30 Claude: 추출기가 두 단 아래 띠 (본문 포함) 를 잘랐다 → 왼쪽 단 그림 9 래스터 만",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "FIG. 10. Time evolution of the distribution of a mixture of particles of different density with rotation of the cylinder obtained from Lagrangian simulations. Parameters used in the simulations are D¯51023, gs550, d¯0 50.2, and H¯50. The particles are initially randomly distributed and the total number fraction of the more dense particles f T50.5. The distributions correspond to 0, 1, 3, 6, and 9 revolutions of the cylinder. Darker particles have higher density. The streamlines for the ﬂow are also shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    27.8,
+    566.5,
+    415.2
+   ],
+   "w": 1074,
+   "h": 1615,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.493,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 11,
+   "file": "fig_11.png",
+   "caption": "FIG. 11. Variation of number fraction of the more dense particles in the bed (f b) with dimensionless distance along the free surface (x/L) for different extents of rotation of the cylinder. The results correspond to the particle distributions shown in Fig. 10. Particles in the cascading layer are excluded while calculating f b .",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.0,
+    246.7
+   ],
+   "w": 1074,
+   "h": 913,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.977,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 11,
+   "file": "fig_12.png",
+   "caption": "FIG. 12. Variation of number fraction of the more dense particles in the bed (f b) at equilibrium with dimensionless distance along the free surface (x/L). Parameters used in the simulations are gs550, D¯51023, H¯50, d¯050.2, and f T50.5 unless speciﬁed otherwise in the ﬁgure legend. Particles in the cascading layer are excluded while calculating f b . 3609 Phys. Fluids, Vol. 9, No. 12, December 1997 Khakhar, McCarthy, and Ottino",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    413.6,
+    566.5,
+    708.1
+   ],
+   "w": 2172,
+   "h": 1228,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.975,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 12,
+   "file": "fig_13.png",
+   "caption": "FIG. 13. Equilibrium distribution of beads obtained experimentally ~left! and from theory ~right!. Distance of the surface from the cylinder axis (H¯) and the number fraction of steel balls is varied: ~a! f T50.25, H¯50, ~b! f T 50.5, H¯50, ~c! f T50.75, H¯50, ~d! f T50.5, H¯50.2. Parameters used in the simulations: gs568, D¯51023. Darker particles in the simulations have a higher density.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    27.8,
+    566.5,
+    419.7
+   ],
+   "w": 1074,
+   "h": 1634,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.489,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f14",
+   "kind": "figure",
+   "label": "14",
+   "page": 13,
+   "file": "fig_14.png",
+   "caption": "FIG. 14. Variation of number fraction of the more dense particles in the bed (f) at equilibrium with dimensionless distance along the free surface (x/L) obtained experimentally. The results correspond to the particle distributions shown in Fig. 13. Dotted lines show the corresponding predictions obtained from Lagrangian simulations for parameter values: gs568, D¯51023. Par- ticles in the cascading layer are included while calculating f all .",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.1,
+    246.7
+   ],
+   "w": 1074,
+   "h": 913,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.962,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f15",
+   "kind": "figure",
+   "label": "15",
+   "page": 14,
+   "file": "fig_15.png",
+   "caption": "FIG. 15. Time evolution of the distribution of a mixture of particles of different density with rotation of the cylinder obtained experimentally ~left! and from theory ~right!. Rotational speed of the cylinder is 3 rpm. Param- eters used in the simulations obtained for the experimental system are D¯ 59.531024, gs587, d¯050.16, and H¯50.45. The total number fraction of the more dense particles is f T50.5. Darker particles in the simulations have a higher density.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.6,
+    27.8,
+    303.1,
+    502.5
+   ],
+   "w": 1074,
+   "h": 1979,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.163,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 14,
+   "file": "fig_16.png",
+   "caption": "FIG. 16. Variation of the intensity of segregation with cylinder revolutions of an initially segregated mixture for different extents of ﬁlling of the cyl- inder, obtained from Lagrangian simulations. Parameter values used are the same as in Fig. 15. Curves for the corresponding nonsegregating mixtures are also shown (gs50).",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    27.8,
+    566.4,
+    250.4
+   ],
+   "w": 1074,
+   "h": 929,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.962,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Properties of the particles used in the experiments. R ~mm! m ~mg! Steel balls 1.6 130.50 Glass beads 1.5 34.66",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    27.4,
+    300.0,
+    97.3
+   ],
+   "w": 1048,
+   "h": 292,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.893,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 왼쪽 단 위 표 I (캡션 + 표) 만"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 13,
+   "file": "tab_2.png",
+   "caption": "TABLE II. Experimental parameters for results reported in Fig. 13. The rotation speed in all cases was v50.82 rad/s ~7.8 rpm!. Dimensionless pa- rameters of the experimental system are r¯50.3, R¯52.131022. No. f T H¯ d¯0 u ~deg! 1 0.25 0.02 0.22 61 2 0.50 0.04 0.21 58 3 0.75 0.03 0.19 57 4 0.50 0.21 0.24 60",
+   "rotated_deg": 0,
+   "bbox": [
+    48.6,
+    632.0,
+    300.0,
+    743.9
+   ],
+   "w": 1048,
+   "h": 467,
+   "dpi": 300,
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "blank": 0.894,
+   "recrop": "2026-11-30 Claude: 추출기가 쪽 전체를 잘랐다 → 왼쪽 단 아래 표 II (캡션 + 표) 만"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
