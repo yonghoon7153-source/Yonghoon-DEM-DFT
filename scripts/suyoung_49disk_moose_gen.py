@@ -239,13 +239,20 @@ def build_moose_input_seams(
     quasi_static: bool = False,
     line_search: str = "none",
     nl_max_its: int = 35,
+    checkpoint: bool = False,
+    unload_disp_m: float = 0.0,
 ) -> dict:
     n = stats["n_grid"]
     beta = 0.25 * (1.0 - hht_alpha) ** 2
     gamma = 0.5 - hht_alpha
-    end_t = end_disp_m / v_lid
+    load_t = end_disp_m / v_lid
+    end_t = (end_disp_m + unload_disp_m) / v_lid
     dt_init = dt_init_m / v_lid
     dt_max = dt_max_m / v_lid
+    if unload_disp_m > 0.0:
+        down_expr = f"if(t <= {load_t:.17g}, -{v_lid:.17g}*t, -{end_disp_m:.17g} + {v_lid:.17g}*(t - {load_t:.17g}))"
+    else:
+        down_expr = f"-{v_lid:.17g}*t"
 
     if quasi_static:
         kernels_blk = """[Kernels]
@@ -316,8 +323,13 @@ def build_moose_input_seams(
 
     sync_ts = sorted(set(
         [stats["targets_m"][k] / v_lid for k in ("phi_084", "phi_090", "phi_095") if stats["targets_m"][k] <= end_disp_m + 1e-12]
-        + [end_t]
+        + [load_t, end_t]
     ))
+    chk_blk = """  [chk]
+    type = Checkpoint
+    num_files = 4
+    time_step_interval = 1
+  []""" if checkpoint else ""
 
     contact_blocks = []
     pp_blocks = []
@@ -435,7 +447,7 @@ def build_moose_input_seams(
 [Functions]
   [down]
     type = ParsedFunction
-    expression = '-{v_lid:.17g}*t'
+    expression = '{down_expr}'
   []
 []
 [Materials]
@@ -541,6 +553,7 @@ def build_moose_input_seams(
     sync_only = true
     sync_times = '{' '.join(f'{t:.17g}' for t in sync_ts)}'
   []
+{chk_blk}
 []
 """
     blob = inp.replace("\r\n", "\n").encode("utf-8")
@@ -583,6 +596,8 @@ def main() -> None:
     ap.add_argument("--trim-corners", type=int, default=0)
     ap.add_argument("--line-search", default="none")
     ap.add_argument("--nl-max-its", type=int, default=35)
+    ap.add_argument("--checkpoint", action="store_true")
+    ap.add_argument("--unload-disp-m", type=float, default=0.0)
     ap.add_argument("--out-dir", type=Path, required=True)
     a = ap.parse_args()
 
@@ -608,10 +623,14 @@ def main() -> None:
         quasi_static=a.quasi_static,
         line_search=a.line_search,
         nl_max_its=a.nl_max_its,
+        checkpoint=a.checkpoint,
+        unload_disp_m=a.unload_disp_m,
     )
     istats["quasi_static"] = a.quasi_static
     istats["line_search"] = a.line_search
     istats["nl_max_its"] = a.nl_max_its
+    istats["checkpoint"] = a.checkpoint
+    istats["unload_disp_m"] = a.unload_disp_m
     meta = {**mstats, **istats}
     (a.out_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(meta, indent=2))

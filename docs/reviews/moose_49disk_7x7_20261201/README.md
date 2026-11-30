@@ -80,3 +80,11 @@
    - **탈압 (`Q-R` 되튐 · `Q-C` 접점 분리)**: 본 개발 세트는 가압(loading) 구간만 수행했다.
    - **무마찰 `FE-F0 (µ = 0)` 고변형률 안정화**: 완전 대칭 `7×7` 정사각 배열에서 `µ = 0` 은 접선 안정화 결여로 기둥 좌굴(`#58`) 또는 미세 걸음 정체(`#69`)를 유발한다(미소 점성 안정화 또는 `µ = 0.01` 하한 대조 검토 필요).
 3. **1차 아카이브 증거 무결성**: 모든 15건의 전체 결과 압축 파일(`*_result.tar.gz`, `disks.i`/`disks.msh`/`out.csv`/`out.e`/`solver.log`/`inputs.sha256`/`solver.sha256` 포함)의 파일명·바이트 수·SHA-256 을 `summary_runs_55_to_69.csv` 에 기록했다.
+
+---
+
+## 5. 체크포인트 재시작(`--recover`) 동등성 관문 통과 (`#70`, 2026-12-01 추가)
+
+- `scripts/suyoung_49disk_moose_gen.py` 에 `--checkpoint` (`type = Checkpoint, num_files = 4, time_step_interval = 1`) 및 `--unload-disp-m` (탈압 `Q-R` 램프) 기능을 추가하고, 짧은 `2×2 m26` (`FE-F µ=0.5`, `V0/100`, `HHT-α = -0.05`, `--trim-corners 1`, `2` MPI 랭크 `MUMPS`) 에서 중단 없는 `0 → 15.0 mm` (`Arm A`, `22`스텝) 와 `7.5 mm` 중단 후 `--recover out_cp/LATEST` 재시작 (`Arm B`, `23`스텝) 을 대조했다(`checkpoint_restart_2x2_equiv.json`).
+- **결과 (`PASS`)**: 끝점(`15.0 mm`, `Φ_m = 0.843`) 바닥 압력 `0.237537` vs `0.237648 MPa` (**상대차 `0.047%`**), 전 구간(`33`표본) `rule.json` 원식 **`J-M1 = 0.420%` (`≤ 5%` 통과)** — 유한변형 `J2` 소성 이력 및 모르타르 쿨롱 마찰 승수의 체크포인트 재시작 보존을 확인했다.
+

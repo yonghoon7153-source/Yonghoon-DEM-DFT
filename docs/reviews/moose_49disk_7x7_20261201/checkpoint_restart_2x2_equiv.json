@@ -1,0 +1,18 @@
+{
+  "armA_steps": 22,
+  "armB_steps": 23,
+  "armA_u_end_mm": 15.0,
+  "armB_u_end_mm": 15.0,
+  "armA_Pf_end_MPa": 0.2375371,
+  "armB_Pf_end_MPa": 0.23764812,
+  "end_abs_diff_MPa": 0.00011101719059788961,
+  "end_rel_diff_pct": 0.04673677980706179,
+  "jm1_n_samples": 33,
+  "jm1_max_abs_diff_MPa": 0.0009965639495628786,
+  "jm1_max_ref_MPa": 0.23753709831141437,
+  "jm1_rel_err_pct": 0.4195403398657206,
+  "jm1_pass_5pct": true,
+  "worst_u_mm": 11.656250000000007,
+  "worst_PA_MPa": 0.18044888230797748,
+  "worst_PB_MPa": 0.1794523183584146
+}
