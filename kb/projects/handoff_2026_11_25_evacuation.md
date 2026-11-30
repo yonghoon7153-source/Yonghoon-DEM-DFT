@@ -193,3 +193,8 @@ evidenceScope: multi-source-primary
 4. 다음 대피 때: `.bashrc` 에 `export SPACE_BRANCH=<대피 브랜치>` 한 줄 (복귀 때 그 줄을 지운다) — 다리는 더 필요 없다.
 
 **우주 트랙의 나머지** — `kb/open_items.md` ⏭ 🚀 줄 (11-29 밤 (5)–(7)) · 허브 `kb/projects/space_battery_track_2026_11_29.md` · 사이트 설명 `space/README.md`.
+
+## 8. 12-01 새벽 복귀 (사용자 11-30)
+
+- 사용자 *'내일 새벽에 origin 브랜치로 옮길거야'* · *'우주 배터리 관련해서는 오리진 브랜치에서 잘 인계되게 준비해놔줘'* → 복귀 카드 = `kb/projects/handoff_2026_12_01_return_to_origin.md` (■6 의 '복귀 카드' · §0 프롬프트 · §1 우주배터리 인계 표).
+- `tools/litdb/openai_digest.py` 충돌은 11-30 에 미리 풀었다 — 대피 판 = friendly `8e97d237b` 판 + litdb 프로필 (`29697c3f5`).

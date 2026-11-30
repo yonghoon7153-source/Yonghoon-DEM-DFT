@@ -77,6 +77,11 @@ evidenceScope: single-source
 | lit-reader | 우주 문헌 세 장 (space-mission · space-thermal · space-heritage). 표지는 litdb 쪽에서 단다 |
 | main | 'Initial commit' 하나뿐 — 쓰지 않는다 |
 
+- **cascade 는 이 트랙으로 들어온다 (사용자 2026-11-30 *"cascade의 결과랑 흐름들은 우주배터리에 통합이 될거야 · 스토리도 그렇고"*)** —
+  cascade 는 dft 가지 안의 캠페인이라 가지 머지가 아니라 **이야기 · 결과의 통합**이다. 들어오는 것: 묶음 2 마감
+  (`db/properties/cascade_axes_bundle2_closed_2026_11_11.json` · 허용 · 금지 문장은 그 파일에서만) · 웹앱 `/cascade#bundle2` · 남은 결정
+  'DFT 확인 후보 카드' (사용자 결정 대기 — 이제 이 허브의 §7 에서 다룬다). 아직 통합 문서 · 사이트 장면은 만들지 않았다 (어느 가설 · 시나리오에
+  붙일지는 사용자와 정한다).
 - 가지들은 서로 독립 프로젝트다 (bms 가지의 BRANCHES.md) — **머지하지 않는다**.
 - 가지의 사실 (파일 · 커밋) 은 R5 도구 `tools/space/build_atlas.py` 가 `git show origin/<가지>:…` 로 **커밋 해시와 같이** 뽑는다. 이 문서에 손으로 옮겨 적지 않는다. 
 
@@ -104,6 +109,7 @@ evidenceScope: single-source
 
 ## 7. 열린 것 · 사용자 결정
 
+- **cascade 통합 (사용자 11-30)** — cascade 결과 · 흐름을 어느 가설 · 시나리오에 붙일지 · 넘어온 결정 'DFT 확인 후보 카드' (§4 마지막 묶음 위 줄).
 - L01–L05 실물 정보 — 실험 계획을 세울 때 묻는다.
 - ESA ECSS 는 기획에 표준 번호가 없다 (포털만) — 어느 표준을 볼지 정해야 한다.
 - 읽기 목록의 시나리오 · 가설 표지는 Claude 가 원문 (`05` 등록부 · `02` 시나리오 표) 을 보고 단 1차 배정이다 — 사용자가 바꾸면 읽기 목록만 고친다.
