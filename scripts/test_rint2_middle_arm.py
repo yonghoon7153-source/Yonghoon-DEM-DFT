@@ -14,6 +14,15 @@
       변이 (가) 옛 한쪽 띠 규칙 · (나) PATH_CUT · SOLVE_FAILED · 칸 기록 (--record · 리포 밖 · 판정 · 띠) · 진짜 read_run = 거부 (fail-closed)
   T7  plan · run · check-mono 화면 · 매니페스트에 σ 숫자 없음
   R1–R7 run — 있는 --out 거부 · 가짜 bash 러너로 매니페스트 칸 · 러너가 받은 env · 판독 멈춤 기록 · 지금 트리 코드 관문 · NOT_COMPUTED 뒤 다음 런
+  ★ 11-30 (1저자 — 12-05 뒤 부록 팔도 본 판정 넘침 점 꼴: 12 조건 (법칙 × c × R 역할) × origin8) — 칸 인자 --c · --rj-role · --kind:
+  D1  기본값 = 고치기 전 실행기 (git blob · sha256 고정) 와 바이트 같음 — plan 화면 · build_cell · run 매니페스트 · check-mono 화면 · 칸 기록 (blob 없으면 SKIP)
+  D2  명시 기본 인자 (--c 0 --rj-role R_j0 --kind unit) = 인자 없음
+  C1  단위 꼴 12 칸 (arm 1) · 6 칸 (arm 2 · c 0) — 런 차례 = 사슬 unit_runs · R_j = 사다리의 그 역할 값 · env = 봉인 R 단위 env + 등록 칸 · 모서리 SV = 사슬 _sv_on
+  C2  넘침 점 꼴 (--kind point) — 런 하나 U01_origin8 · 팔 0–7 = DBE 넘침 점과 같은 8 origin · 사슬 unit_runs 가 다른 꼴이면 UNIT_RUNS 거부
+  C3  arm 2 · c 1 = 거부 NOOP_C_NO_SDCP (SDCP 0 침대 · c 구성상 no-op) — build_cell · plan (명시 = rc 3 · 두 팔 = arm 2 런 없음 줄)
+  C4  run --arm 2 --c 1 구조 확인 (GPU 없음 · S0 발견 · 검사 함수) — SDCP 점 0 = NOOP_C_NO_SDCP · 점 있음 = NOT_REGISTERED · 킷 없음 · 못 읽음 · --out 없음
+  M1–M3 check-mono — 넘침 점 요약 (point_summary.json) ↔ arm 1 넘침 점 런 (8 origin) · 짝 = 매니페스트 값 (법칙 · c · R 역할 · 종류) · 다른 칸 단위
+  R8  run arm 2 --kind point — 러너 env ARMS 8 · 새 킷 · SV 반사실 없음 · 매니페스트 kind point
   P1  Python 3.8 로 두 파일 컴파일 (있을 때)
 ⚠ 진짜 러너 · LIGGGHTS · MPM 을 돌리지 않는다 — 가짜 러너 · 바꿔 끼운 read_run / load_ladders / run_preflight 는 시험 이름에 적었다.
 ⚠ PASS = 배선 · 거부 규칙의 증거이지 물리 검증이 아니다.
@@ -31,6 +40,7 @@ import sys
 import tempfile
 import time
 import traceback
+import types
 from fractions import Fraction
 from pathlib import Path
 
@@ -45,7 +55,16 @@ KIT2 = 'kit_DBE_ptfe05_sdcp0_vgcf100'
 RJ = {'P0': '4250000.0', 'P1': '12300000.0'}
 RJ_LO = {'P0': '3000000.0', 'P1': '9000000.0'}
 RJ_HI = {'P0': '6000000.0', 'P1': '20000000.0'}
+RJS = {'R_j_lo': RJ_LO, 'R_j0': RJ, 'R_j_hi': RJ_HI}
+ROLES = ('R_j_lo', 'R_j0', 'R_j_hi')
+KINDS = ('unit', 'point')
 LAD_SHA = {'P0': 'a1' * 32, 'P1': 'b2' * 32}
+#: D1 — 칸 인자 (11-30) 를 넣기 전 실행기 (커밋 76bfb2b56 의 scripts/rint2_middle_arm.py) — git blob id · 바이트 sha256 (둘 다 고정 · 기본값 바이트 대조)
+OLD_DRIVER_BLOB = '0ecb05ae840b739d3238f6df467844f6792d46e3'
+OLD_DRIVER_SHA256 = 'ee369ec6e6f82417f8117f2a399e2f012c9e1f135a5a0954713fefc2a77f0255'
+#: 런 차례 (이름 · 팔 번호) — 봉인 R 단위 (모서리 arm 0 · origin 1 · 2) · 넘침 점 (origin8 · 팔 0–7)
+UNIT_RUNS = (('U01_corner', [0]), ('U02_origin', [1, 2]))
+POINT_RUNS = (('U01_origin8', list(range(8))),)
 #: 시험에 넣는 σ (값 봉인 검사 T7 이 화면 · 매니페스트에서 찾는다 · 다른 글자와 겹치지 않게 고른 수)
 SIG_R0 = 0.004567891234            # 사다리 R_j,0 확인 팔 σ (load_ladders 의 r0_sigma)
 SIG_RUN = 0.000987654321           # 가짜 러너 · 바꿔 끼운 read_run 의 σ
@@ -102,10 +121,71 @@ def env_set(**kv):
 
 def run_main(argv):
     """드라이버 main 을 이 프로세스에서 → (rc, 화면)."""
+    return run_main_with(MA, argv)
+
+
+def run_main_with(mod, argv):
+    """mod (지금 드라이버 · 고치기 전 드라이버) 의 main 을 이 프로세스에서 → (rc, 화면)."""
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        rc = MA.main([str(x) for x in argv])
+        rc = mod.main([str(x) for x in argv])
     return rc, buf.getvalue()
+
+
+def old_driver():
+    """D1 — 칸 인자를 넣기 전 드라이버 (git blob `OLD_DRIVER_BLOB` · 바이트 sha256 `OLD_DRIVER_SHA256`) 를 이 프로세스의 따로 모듈로 — __file__ = 지금 드라이버
+    자리 (같은 HERE · 사슬 경로 · 드라이버 sha) · 사슬 모듈 = 지금 시험의 CH 하나 (캐시를 나눠 다시 실행하지 않는다).  blob 이 없으면 (얕은 복제 · git 없음) SKIP."""
+    if 'old' in FX:
+        return FX['old']
+    try:
+        r = subprocess.run(['git', '-C', str(ROOT), 'cat-file', 'blob', OLD_DRIVER_BLOB], capture_output=True, timeout=60, env=CH.RC.git_env())
+    except (OSError, subprocess.SubprocessError) as e:
+        raise Skip(f'git 을 부르지 못했다 ({type(e).__name__}) — 고치기 전 드라이버 바이트 대조 건너뜀')
+    if r.returncode != 0:
+        raise Skip(f'git blob {OLD_DRIVER_BLOB[:12]} 없음 (얕은 복제 ?) — 고치기 전 드라이버 바이트 대조 건너뜀')
+    raw = r.stdout
+    assert hashlib.sha256(raw).hexdigest() == OLD_DRIVER_SHA256, 'blob 바이트 sha256 ≠ 고정값'
+    mod = types.ModuleType('rint2_middle_arm_pre_1130')
+    mod.__file__ = str(DRIVER)
+    exec(compile(raw, str(DRIVER), 'exec'), mod.__dict__)          # noqa: S102 — 고정 blob (sha256 대조 뒤)
+    mod._CHAIN.update(MA._CHAIN)
+    assert mod.load_chain() is CH and mod.Refuse is not MA.Refuse
+    FX['old'] = mod
+    return mod
+
+
+def norm_manifest(m, out):
+    """매니페스트 → 대조용 사본 — --out 경로 (둘 다 · resolve 전후) = '<OUT>' · 시각 · 걸린 시간 · 그룹 시각 = None (그 밖 칸 그대로)."""
+    s = json.dumps(m, ensure_ascii=False, sort_keys=True)
+    for p in sorted({str(out), str(Path(out).resolve())}, key=len, reverse=True):
+        s = s.replace(p, '<OUT>')
+    m = json.loads(s)
+    m['start_utc'] = m['end_utc'] = None
+    for r in m.get('runs') or []:
+        r['seconds'] = None
+        if isinstance(r.get('group'), dict):
+            r['group']['started_utc'] = r['group']['ended_utc'] = None
+    return m
+
+
+def cell_run(mod, name, arm, law, kit=None, mach='kgy', extra=(), read=None):
+    """run 한 칸 (mod 의 main · 가짜 러너 · 바꿔 끼운 load_ladders · run_preflight · read_run) → (rc, 화면, out) — extra = 칸 인자 (--c · --rj-role · --kind)."""
+    out = TD / name
+    FX['run_reads'] = []
+    if arm == 1:
+        pre = lambda *a, **k: {'code': fake_code(), 'bed': {CH.DBE_KIT: BED_VIEW}, 'bed_diff_vs_dbe': []}   # noqa: E731
+    else:
+        pre = lambda *a, **k: {'code': fake_code(), 'bed': {kit: {'files': {}}}, 'bed_diff_vs_dbe': ['역할 scaffold']}   # noqa: E731
+    argv = ['run', '--arm', str(arm), '--law', law] + (['--kit2', kit] if kit else []) + list(extra) + [
+        '--ladders', *FX['lads'], '--plan', FX['plan_file'], '--registration', FX['reg'], '--root', FX['root'], '--machine', mach,
+        '--runner', FX['runner'], '--out', out]
+    with patched(CH, 'load_ladders', fake_load_ladders), patched(mod, 'run_preflight', pre), patched(CH, 'read_run', read or fake_read_run_run):
+        rc, txt = run_main_with(mod, argv)
+    return rc, txt, out
+
+
+def manifest_of(out):
+    return json.loads((Path(out) / MA.MANIFEST).read_text(encoding='utf-8'))
 
 
 def run_cli(argv, env=None):
@@ -312,6 +392,39 @@ def _unit_order(law, lads):
     return calls
 
 
+def _unit_order_k(law, lads, plan, c, rr, kind):
+    """사슬 unit_runs 가 봉인 단위 · 넘침 점 (kind) <법칙>_c<c>_<R 역할> 에 내는 런 차례 (시험 쪽 기록기 · 드라이버와 따로 부른다)."""
+    calls = []
+
+    class Rec:
+        def run(self, kit, role, law_, c_, rj, arms, sv_cf=False):
+            calls.append((kit, role, law_, c_, rj, arms, bool(sv_cf)))
+    pr = CH.Predict(None, lads, None, sv_scope=plan['sv_cf_scope'])
+    CH.unit_runs(pr, Rec(), kind, {'law': law, 'c': c, 'rj_role': rr}, lads)
+    return calls
+
+
+def _ref_env_k(cl, n, law, c, rj, outdir, plan):
+    """봉인 R 단위 · 넘침 점 런의 env — 사슬 run_request · runner_env_delta 를 드라이버와 따로 부른다 (c · R_j · 계획 지정)."""
+    _nm, req, _k = CH.run_request(CH.UNIT_PREFIX, n, CH.DBE_KIT, cl['role'], law, c, rj, cl['arms'], cl['sv_cf'], None)
+    return req, CH.runner_env_delta(plan, None, req, outdir)
+
+
+def _call_tuple(cl):
+    return (cl['kit'], cl['role'], cl['law'], cl['c'], cl['rj'], cl['arms'], cl['sv_cf'])
+
+
+def _want_env(arm, ref):
+    """봉인 R 런 env → 이 팔 env (등록 칸: arm 1 = σ_SDCP 0 · arm 2 = 새 킷 · SV 반사실 끔)."""
+    want = dict(ref)
+    if arm == 1:
+        want['SIGMA_SDCP_OVERRIDE'] = '0'
+    else:
+        want['KITS'] = KIT2
+        want.pop('CJUNC_SV_CF', None)
+    return want
+
+
 @check('T2a', 'arm 1 — 런마다 env 차이 = {SIGMA_SDCP_OVERRIDE: 256.6 → 0} 정확히 · env = 사슬 runner_env_delta (봉인 R 단위 요청) + 그 칸 하나')
 def t2a():
     lads = MA.ladders_summary(CH, FX['lads'])['lads']
@@ -410,6 +523,70 @@ def t2e():
     assert MA.diff_problem(CH, {'KITS': ok_diff['KITS']}, 2, KIT2, sv_dropped=True)           # 빠진 칸
     assert MA.diff_problem(CH, ok_diff, 2, KIT2, sv_dropped=False)                           # 등록 밖 칸
     assert MA.arm_sv_cf(1, True) is True and MA.arm_sv_cf(1, False) is False and MA.arm_sv_cf(2, True) is False
+
+
+# ═════════════════════════ D · 기본값 바이트 같음 (11-30 칸 인자) ═════════════════════════
+@check('D1', '기본값 = 고치기 전 드라이버 (git blob 0ecb05ae · sha256 ee369ec6…) 와 바이트 같음 — plan 화면 (두 팔 · 두 법칙) · build_cell 4 칸 (런 이름 · 요청 · '
+             'env · 차이 · 폴더 · 부름) · run 매니페스트 (arm 1 P0 · arm 2 P1 · --out 경로 · 시각 · 걸린 시간만 정규화) · check-mono 화면 · 칸 기록 (utc · 새 칸 '
+             'kind · c · rj_role 뺌 = 기본값) · blob 없으면 SKIP')
+def d1():
+    old = old_driver()
+    lads = MA.ladders_summary(CH, FX['lads'])['lads']
+    for arm, kit in ((1, None), (2, KIT2)):
+        for law in CH.LAWS:
+            o = old.build_cell(CH, arm, law, kit, FX['plan'], lads, FX['runner'], FX['root'], FX['out'])
+            n = MA.build_cell(CH, arm, law, kit, FX['plan'], lads, FX['runner'], FX['root'], FX['out'])
+            assert {k: n.get(k) for k in o} == o, (arm, law, sorted(k for k in o if n.get(k) != o[k]))
+    argv = ['plan', '--ladder-check', 'summary', '--ladders', *FX['lads'], '--plan', FX['plan_file'], '--kit2', KIT2, '--root', FX['root'],
+            '--runner', FX['runner']]
+    po, pn = run_main_with(old, argv), run_main(argv)
+    assert po == pn and po[0] == 0, (po[1][-400:], pn[1][-400:])
+    a1 = None
+    for arm, law, kit, mach in ((1, 'P0', None, 'kgy'), (2, 'P1', KIT2, 'gabia')):
+        got = []
+        for mod, tag in ((old, 'o'), (MA, 'n')):
+            rc, txt, out = cell_run(mod, f'd1_{tag}_{arm}{law}', arm, law, kit, mach)
+            assert rc == 0, txt
+            m = manifest_of(out)
+            got.append(norm_manifest(m, out))
+            if mod is MA and arm == 1:
+                a1 = out
+        assert got[0] == got[1], sorted(k for k in got[0] if got[0].get(k) != got[1].get(k))
+        assert 'kind' not in got[1] and (got[1]['c'], got[1]['rj_role']) == ('0', 'R_j0')
+    dbe = _fake_unit('P0', TD / 'd1_dbe')
+    res = []
+    for mod, tag in ((old, 'o'), (MA, 'n')):
+        rp = TD / 'records' / f'd1_{tag}.json'
+        with patched(CH, 'read_run', _mono_reader(_bands())):
+            rc, txt = run_main_with(mod, ['check-mono', '--dbe', dbe, '--arm1', a1, '--record', rp])
+        rec = json.loads(rp.read_text(encoding='utf-8'))
+        rec.pop('utc', None)
+        res.append((rc, txt.replace(str(rp), '<REC>'), rec))
+    (rco, txo, reco), (rcn, txn, recn) = res
+    assert (rco, txo) == (rcn, txn) and rco == 0 and 'overall: PASS (3/3)' in txo, (txo, txn)
+    extra = sorted(set(recn) - set(reco))
+    assert extra in ([], ['c', 'kind', 'rj_role']), extra
+    if extra:
+        assert (recn['c'], recn['kind'], recn['rj_role']) == ('0', 'unit', 'R_j0'), recn
+    assert {k: recn[k] for k in reco} == reco and not (set(reco) - set(recn))
+
+
+@check('D2', '명시 기본 인자 (--c 0 --rj-role R_j0 --kind unit) = 인자 없음 — build_cell 4 칸 · plan 화면 · run 매니페스트 (정규화) · 매니페스트에 kind 칸 없음 (단위)')
+def d2():
+    lads = MA.ladders_summary(CH, FX['lads'])['lads']
+    for arm, kit in ((1, None), (2, KIT2)):
+        for law in CH.LAWS:
+            a = MA.build_cell(CH, arm, law, kit, FX['plan'], lads, FX['runner'], FX['root'], FX['out'])
+            b = MA.build_cell(CH, arm, law, kit, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], c='0', rj_role='R_j0', kind='unit')
+            assert a == b, (arm, law)
+    argv = ['plan', '--ladder-check', 'summary', '--ladders', *FX['lads'], '--plan', FX['plan_file'], '--kit2', KIT2, '--root', FX['root'],
+            '--runner', FX['runner']]
+    assert run_main(argv) == run_main(argv + ['--c', '0', '--rj-role', 'R_j0', '--kind', 'unit'])
+    rc1, t1, o1 = cell_run(MA, 'd2_default', 1, 'P1')
+    rc2, t2, o2 = cell_run(MA, 'd2_explicit', 1, 'P1', extra=['--c', '0', '--rj-role', 'R_j0', '--kind', 'unit'])
+    assert rc1 == rc2 == 0, (t1, t2)
+    m1, m2 = manifest_of(o1), manifest_of(o2)
+    assert norm_manifest(m1, o1) == norm_manifest(m2, o2) and 'kind' not in m1 and 'kind' not in m2
 
 
 # ═════════════════════════ T3 ═════════════════════════
@@ -578,7 +755,7 @@ def t5():
 #: 합성 침대 지문 (run_preflight 자리 · R 단위 고정물 'bed' 와 같게) — 값 아님
 BED_VIEW = {'files': {'scaffold': {'sha256': 'f1' * 32, 'bytes': 1000}}, 'metrics': {'um_box_um': [10.0, 10.0, 80.0], 'thickness_um': 72.5},
             'settings_sha256': 'e2' * 32}
-LINE_RE = re.compile(r'^  U0[12]_(corner|origin) arm [0-2]: (PASS|MONO_UNDETERMINED|MONO_VIOLATION|MISSING — .+)$')
+LINE_RE = re.compile(r'^  (U0[12]_(corner|origin) arm [0-2]|U01_origin8 arm [0-7]): (PASS|MONO_UNDETERMINED|MONO_VIOLATION|MISSING — .+)$')
 _REC_N = [0]
 
 
@@ -676,12 +853,16 @@ def t6g():
     assert MA.mono_overall(MA.mono_compare(CH, _runs([fail] * 3), _runs([P(base)] * 3)))[0] == 'NO_COMPARISON'
 
 
-def _fake_unit(law, base, mut=None):
-    """봉인 R 단위 시도 폴더 고정물 (사슬 run_request · record_outdir 로 요청 칸 · 팔 파일 sha256 = arms_read · 침대 = BED_VIEW)."""
+def _fake_unit(law, base, mut=None, c='0', rj_role='R_j0', kind='unit', point_arms=8):
+    """봉인 R 단위 · 넘침 점 시도 폴더 고정물 (사슬 run_request · record_outdir 로 요청 칸 · 팔 파일 sha256 = arms_read · 침대 = BED_VIEW) — kind 'unit' =
+    모서리 arm 0 (SV 켬 · 계획 all3) + origin 1 · 2 (unit_summary.json · UNIT_DONE) · 'point' = origin8 한 런 (팔 0..point_arms−1 · point_summary.json ·
+    POINT_DONE · 인용한 결정 기록 sha) · c · R 역할 = 그 칸 (R_j = 사다리의 그 역할 값)."""
     d = base / 'units' / 'attempt_7'
+    rj = RJS[rj_role][law]
+    plan_runs = (('corner', 1, True), ('origin', CH.ORIGIN_ARMS, False)) if kind == 'unit' else (('origin8', point_arms, False),)
     runs = []
-    for n, (role, arms, sv_cf) in enumerate((('corner', 1, True), ('origin', CH.ORIGIN_ARMS, False)), 1):
-        _nm, req, _k = CH.run_request(CH.UNIT_PREFIX, n, CH.DBE_KIT, role, law, '0', RJ[law], arms, sv_cf, None)
+    for n, (role, arms, sv_cf) in enumerate(plan_runs, 1):
+        _nm, req, _k = CH.run_request(CH.UNIT_PREFIX, n, CH.DBE_KIT, role, law, c, rj, arms, sv_cf, None)
         od = d / CH.record_outdir(dict(req))
         ar = []
         for i in CH.arm_indices(req):
@@ -690,20 +871,22 @@ def _fake_unit(law, base, mut=None):
             p.write_text(json.dumps({'fake_dbe_arm': i}), encoding='utf-8')
             ar.append(arm_public(p, i))
         runs.append(dict(req, outdir=od.name, rc=0, seconds=1.0, arms_read=ar, machine='kgy', group_cause=None))
-    nm = f'{law}_c0_R_j0'
-    s = {'tool': CH.TOOL, 'schema': CH.SCHEMA, 'stage': 'unit', 'status': 'UNIT_DONE', 'stop': None, 'flags': [],
-         'attempt': {'n': 7, 'target': f'unit:{nm}', 'machine': 'kgy', 'resume_of': None, 'ledger': '/x/ledger', 'ledger_commit': HEX40},
+    nm = f'{law}_c{c}_{rj_role}'
+    s = {'tool': CH.TOOL, 'schema': CH.SCHEMA, 'stage': kind, 'status': CH.UNIT_DONE[kind], 'stop': None, 'flags': [],
+         'attempt': {'n': 7, 'target': f'{kind}:{nm}', 'machine': 'kgy', 'resume_of': None, 'ledger': '/x/ledger', 'ledger_commit': HEX40},
          'resume': None, 'machine': 'kgy', 'code': fake_code(), 'variant': None, 'kit': CH.DBE_KIT,
-         'unit': {'kind': 'unit', 'name': nm, 'target': f'unit:{nm}', 'law': law, 'c': '0', 'rj_role': 'R_j0'},
+         'unit': {'kind': kind, 'name': nm, 'target': f'{kind}:{nm}', 'law': law, 'c': c, 'rj_role': rj_role},
          'ladders': {L: {'dir': f'/x/{L}', 'summary_sha256': LAD_SHA[L], 'variant': None, 'R_j0': RJ[L], 'R_j_lo': RJ_LO[L],
                          'R_j_hi': RJ_HI[L]} for L in CH.LAWS},
          'plan': {'sha256': FX['plan_sha'], 'content': FX['plan']}, 's0_plan': None, 's0_reports': None, 'after_main': None,
          'sv_cf': {'scope': 'all3', 'threshold': FX['plan']['sv_cf_threshold']},
          'bed': {CH.SBE_KIT: dict(BED_VIEW, settings_sha256='d3' * 32), CH.DBE_KIT: BED_VIEW}, 'checks': None, 'origin': None,
          'env_scrubbed': [], 'sv_graph_source': None, 'runs': runs}
+    if kind == 'point':
+        s['expansion'] = {'path': '/x/expansion.json', 'sha256': 'e5' * 32}
     if mut is not None:
         s = mut(s)
-    write_json(d / 'unit_summary.json', s)
+    write_json(d / CH.UNIT_SUMMARY[kind], s)
     return d
 
 
@@ -724,10 +907,10 @@ def _mono_reader(bands, stops=None):
     return rd
 
 
-def _bands(a1_over=None):
+def _bands(a1_over=None, runs=UNIT_RUNS):
     b = {}
     for tag in ('dbe', 'a1'):
-        for nm, idx in (('U01_corner', [0]), ('U02_origin', [1, 2])):
+        for nm, idx in runs:
             for i in idx:
                 b[(tag, nm, i)] = _base()
     b.update(a1_over or {})
@@ -870,8 +1053,13 @@ def t6c():
             ('plan', lambda s: dict(s, plan=dict(s['plan'], sha256='e' * 64)), 'PAIR_MISMATCH'),
             ('runs', lambda s: dict(s, runs=s['runs'][:1]), 'PAIR_MISMATCH'),
             ('bed', lambda s: dict(s, bed=dict(s['bed'], **{CH.DBE_KIT: dict(BED_VIEW, settings_sha256='0' * 64)})), 'PAIR_MISMATCH'),
-            ('law', lambda s: dict(s, unit=dict(s['unit'], rj_role='R_j_hi', name='P0_c0_R_j_hi', target='unit:P0_c0_R_j_hi'),
-                                   attempt=dict(s['attempt'], target='unit:P0_c0_R_j_hi')), 'UNIT_SUMMARY'),
+            #  ★ 11-30 (칸 인자) — 다른 칸 (R_j,hi) 의 DBE 단위 = 읽기는 통과 · 짝 (매니페스트 = c 0 · R_j,0) 다름 = PAIR_MISMATCH (옛 = c 0 · R_j,0 만 읽어
+            #    UNIT_SUMMARY) · 이름 ↔ 칸 어긋남 · 칸 꼴 밖 (R_j_mid) = UNIT_SUMMARY
+            ('role', lambda s: dict(s, unit=dict(s['unit'], rj_role='R_j_hi', name='P0_c0_R_j_hi', target='unit:P0_c0_R_j_hi'),
+                                    attempt=dict(s['attempt'], target='unit:P0_c0_R_j_hi')), 'PAIR_MISMATCH'),
+            ('name_cell', lambda s: dict(s, unit=dict(s['unit'], rj_role='R_j_hi')), 'UNIT_SUMMARY'),
+            ('role_bad', lambda s: dict(s, unit=dict(s['unit'], rj_role='R_j_mid', name='P0_c0_R_j_mid', target='unit:P0_c0_R_j_mid'),
+                                        attempt=dict(s['attempt'], target='unit:P0_c0_R_j_mid')), 'UNIT_SUMMARY'),
             ('status', lambda s: dict(s, status='STOPPED', stop={'code': 'RUNNER_RC'}), 'UNIT_SUMMARY'),
             ('arms_read', lambda s: dict(s, runs=[fid(s['runs'][0])] + s['runs'][1:]), 'REPLAY_MISMATCH')):
         d = _fake_unit('P0', TD / f't6c_{nm}', mut)
@@ -959,6 +1147,279 @@ def t6e():
         raise AssertionError('--record 없이 돌았다')
     except SystemExit as e:
         assert e.code == 2
+
+
+# ═════════════════════════ C · 칸 인자 (11-30 · 1저자 — 12 조건 × origin8) ═════════════════════════
+@check('C1', '단위 꼴 12 칸 (arm 1 · 법칙 × c × R 역할) · arm 2 c 0 6 칸 · 계획 SV 범위 둘 (all3 · R_j0) — 런 차례 = 사슬 unit_runs (시험 쪽 기록기) · 이름 '
+             'U01_corner · U02_origin · 요청 c · R_j = 사다리의 그 역할 값 · env = runner_env_delta (봉인 R 단위 요청) + 등록 칸 · SDCP_MOD_C · CJUNC_RJ · '
+             '모서리 SV = Predict._sv_on (arm 1) · arm 2 = 늘 끔 · 칸 기록 (c · R 역할 · 종류 · 단위 이름)')
+def c1():
+    lads = MA.ladders_summary(CH, FX['lads'])['lads']
+    n = 0
+    for plan in (FX['plan'], plan_obj(sv_cf_scope='R_j0')):
+        for arm, kit in ((1, None), (2, KIT2)):
+            for law in CH.LAWS:
+                for c in (('0', '1') if arm == 1 else ('0',)):
+                    for rr in ROLES:
+                        cell = MA.build_cell(CH, arm, law, kit, plan, lads, FX['runner'], FX['root'], FX['out'], c=c, rj_role=rr, kind='unit')
+                        rj = RJS[rr][law]
+                        assert [_call_tuple(r['call']) for r in cell['runs']] == _unit_order_k(law, lads, plan, c, rr, 'unit')
+                        assert [r['name'] for r in cell['runs']] == ['U01_corner', 'U02_origin']
+                        assert [r['outdir'].name for r in cell['runs']] == ['U01_corner_arm1', 'U02_origin_arm2_arml1-2']
+                        assert (cell['rj'], cell['unit'], cell['c'], cell['rj_role'], cell['kind']) == (rj, f'{law}_c{c}_{rr}', c, rr, 'unit')
+                        sv_main = plan['sv_cf_scope'] == 'all3' or rr == 'R_j0'
+                        assert cell['runs'][0]['call']['sv_cf'] is sv_main
+                        for k, r in enumerate(cell['runs'], 1):
+                            req, ref = _ref_env_k(r['call'], k, law, c, rj, r['outdir'], plan)
+                            assert r['req'] == (req if arm == 1 else dict(req, kit=KIT2, sv_cf=r['sv_cf']))
+                            assert r['env'] == _want_env(arm, ref), sorted(set(r['env'].items()) ^ set(_want_env(arm, ref).items()))
+                            assert (r['env']['SDCP_MOD_C'], r['env']['CJUNC_RJ'], r['env']['CJUNC_PTFE_JLAW']) == (c, rj, law)
+                        corner = cell['runs'][0]['env']
+                        assert corner.get('CJUNC_SV_CF') == ('1' if (arm == 1 and sv_main) else None), (arm, rr, corner.get('CJUNC_SV_CF'))
+                        n += 1
+    assert n == 2 * (12 + 6), n
+
+
+@check('C2', '넘침 점 꼴 (--kind point) 12 칸 (arm 1) · 6 칸 (arm 2 · c 0) — 런 하나 U01_origin8 · origin8 · ARMS 8 (팔 0–7 · ARM_LIST 없음) · SV 끔 · '
+             '폴더 U01_origin8 · 차례 = 사슬 unit_runs(point) · env = 봉인 R 넘침 점 env + 등록 칸 · 원점 8 곳 = 사슬 origins_for(VOX) 서로 다름 · 사슬 '
+             'unit_runs 가 다른 꼴 (역할 · 팔 수 · 런 둘) 을 내면 UNIT_RUNS 거부')
+def c2():
+    lads = MA.ladders_summary(CH, FX['lads'])['lads']
+    n = 0
+    for arm, kit in ((1, None), (2, KIT2)):
+        for law in CH.LAWS:
+            for c in (('0', '1') if arm == 1 else ('0',)):
+                for rr in ROLES:
+                    cell = MA.build_cell(CH, arm, law, kit, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], c=c, rj_role=rr, kind='point')
+                    rj = RJS[rr][law]
+                    order = _unit_order_k(law, lads, FX['plan'], c, rr, 'point')
+                    assert order == [(CH.DBE_KIT, 'origin8', law, c, rj, 8, False)], order
+                    assert [_call_tuple(r['call']) for r in cell['runs']] == order
+                    assert (cell['rj'], cell['unit'], cell['c'], cell['rj_role'], cell['kind']) == (rj, f'{law}_c{c}_{rr}', c, rr, 'point')
+                    assert len(cell['runs']) == 1
+                    r = cell['runs'][0]
+                    q = r['req']
+                    assert (r['name'], r['outdir'].name, q['role'], q['arms'], q['arm_list'], q['sv_cf'], q['c'], q['rj']) == \
+                        ('U01_origin8', 'U01_origin8', 'origin8', 8, None, False, c, rj), (r['name'], q)
+                    assert CH.arm_indices(q) == list(range(8)) and r['sv_cf'] is False
+                    req, ref = _ref_env_k(r['call'], 1, law, c, rj, r['outdir'], FX['plan'])
+                    assert r['env'] == _want_env(arm, ref)
+                    e = r['env']
+                    assert e['ARMS'] == '8' and 'ARM_LIST' not in e and 'CJUNC_SV_CF' not in e and (e['SDCP_MOD_C'], e['CJUNC_RJ']) == (c, rj)
+                    want_diff = ({'SIGMA_SDCP_OVERRIDE': {'r_unit': '256.6', 'arm': '0'}} if arm == 1 else {'KITS': {'r_unit': CH.DBE_KIT, 'arm': KIT2}})
+                    assert r['env_diff'] == want_diff, r['env_diff']
+                    n += 1
+    assert n == 12 + 6, n
+    o8 = CH.origins_for(float(CH.ENV_FIXED['VOX']))
+    assert len(o8) == 8 and len(set(o8)) == 8                      # 팔 번호 0–7 ↔ 원점 8 곳 (러너 SHIFTS 차례 · read_run 이 팔마다 대조)
+    lad0 = lads['P0']['R_j0']
+    for nm, bad in (('role', lambda pr, rn, kind, u, L: rn.run(CH.DBE_KIT, 'origin', u['law'], u['c'], L[u['law']][u['rj_role']], CH.ORIGIN_ARMS)),
+                    ('arms', lambda pr, rn, kind, u, L: rn.run(CH.DBE_KIT, 'origin8', u['law'], u['c'], L[u['law']][u['rj_role']], 4)),
+                    ('two', lambda pr, rn, kind, u, L: [rn.run(CH.DBE_KIT, 'origin8', u['law'], u['c'], L[u['law']][u['rj_role']], 8),
+                                                        rn.run(CH.DBE_KIT, 'origin8', u['law'], u['c'], lad0, 8)]),
+                    ('sv', lambda pr, rn, kind, u, L: rn.run(CH.DBE_KIT, 'origin8', u['law'], u['c'], L[u['law']][u['rj_role']], 8, True))):
+        with patched(CH, 'unit_runs', bad):
+            code, why = refused(MA.build_cell, CH, 1, 'P0', None, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], kind='point')
+        assert code == 'UNIT_RUNS', (nm, code, why)
+    with patched(CH, 'unit_runs', lambda pr, rn, kind, u, L: rn.run(CH.DBE_KIT, 'origin8', u['law'], u['c'], L[u['law']][u['rj_role']], 8)):
+        code, why = refused(MA.build_cell, CH, 1, 'P0', None, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], kind='unit')
+    assert code == 'UNIT_RUNS', (code, why)                        # 단위 꼴에 넘침 점 런 = 거부 (역할 차례)
+
+
+@check('C3', 'arm 2 · c 1 = 거부 NOOP_C_NO_SDCP (SDCP 0 침대 · c 구성상 no-op) — build_cell (단위 · 넘침 점 · 세 R · 두 법칙) · plan --arm 2 --c 1 = rc 3 · '
+             '명령 줄 없음 · plan --c 1 (두 팔) = arm 1 두 칸 (SDCP_MOD_C=1) + arm 2 "런 없음" 줄 · arm 2 명령 줄 없음 · 칸 꼴 밖 · R_j 꼴 틀림 거부')
+def c3():
+    lads = MA.ladders_summary(CH, FX['lads'])['lads']
+    for kind in KINDS:
+        for rr in ROLES:
+            for law in CH.LAWS:
+                code, why = refused(MA.build_cell, CH, 2, law, KIT2, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], c='1', rj_role=rr, kind=kind)
+                assert code == 'NOOP_C_NO_SDCP' and 'no-op' in why, (kind, rr, law, code, why)
+    base = ['plan', '--ladder-check', 'summary', '--ladders', *FX['lads'], '--plan', FX['plan_file'], '--kit2', KIT2, '--root', FX['root'],
+            '--runner', FX['runner']]
+    for extra in ([], ['--kind', 'point', '--rj-role', 'R_j_hi']):
+        rc, out = run_main(base + ['--arm', '2', '--c', '1'] + extra)
+        assert rc == 3 and '거부 [NOOP_C_NO_SDCP]' in out and ' bash ' not in out, out
+        FX.setdefault('new_outs', []).append(out)
+    rc, out = run_main(base + ['--c', '1'])
+    assert rc == 0 and out.count('[칸] arm 1 ·') == 2 and out.count('SDCP_MOD_C=1') == 4 and 'plan = 2 칸' in out, out
+    assert out.count('[칸] arm 2 · c 1 — 런 없음 · 거부 [NOOP_C_NO_SDCP]') == 1 and f'KITS={KIT2}' not in out, out
+    FX['new_outs'].append(out)
+    rc, out = run_main(base + ['--c', '1', '--kind', 'point', '--rj-role', 'R_j_lo'])
+    assert rc == 0 and sum(1 for x in out.splitlines() if x.startswith('  U01_origin8 (origin8 · 팔 [0, 1, 2, 3, 4, 5, 6, 7])')) == 2, out
+    assert out.count('ARMS=8') == 2 and 'U01_corner' not in out and 'plan = 2 칸' in out, out
+    assert all(f'CJUNC_RJ={RJ_LO[law]}' in out for law in CH.LAWS) and '봉인 R 넘침 점' in out, out
+    FX['new_outs'].append(out)
+    for k, v in (('c', '2'), ('rj_role', 'R_j_mid'), ('kind', 'ladder')):
+        kw = {'c': '0', 'rj_role': 'R_j0', 'kind': 'unit'}
+        kw[k] = v
+        code, _ = refused(MA.build_cell, CH, 1, 'P0', None, FX['plan'], lads, FX['runner'], FX['root'], FX['out'], **kw)
+        assert code == 'NOT_REGISTERED', (k, v, code)
+    bad = {L: dict(lads[L], R_j_hi='6e6') for L in CH.LAWS}
+    code, _ = refused(MA.build_cell, CH, 1, 'P0', None, FX['plan'], bad, FX['runner'], FX['root'], FX['out'], rj_role='R_j_hi')
+    assert code == 'LADDER_SET', code
+    bad = {L: dict(lads[L], R_j_lo=None) for L in CH.LAWS}
+    code, _ = refused(MA.build_cell, CH, 1, 'P0', None, FX['plan'], bad, FX['runner'], FX['root'], FX['out'], rj_role='R_j_lo')
+    assert code == 'LADDER_SET', code
+
+
+KIT_PAYLOAD = ('python3 "$SCR/mpm_webapp_payload.py" \\\n'
+               '  --se se_dump.npy --scaffold "$KIT/am_scaffold.csv" \\\n'
+               '  --n-vox 48 --tri-step 4 --smooth 1.5 --void-max 1000 --step3-vox 0.4 --metrics-json mpm_metrics.json --case fx --phase phase.npy '
+               '--fibre fibre.npy --fibre-dia fibre_dia.npy --out mpm_payload.json \\\n'
+               '  || { echo "[run_mpm] STEP 2 (payload) FAILED"; exit 1; }\n')
+
+
+def write_kit(root, name, n_sdcp=0):
+    """합성 킷 (S0 발견 · 검사 함수가 읽는 꼴 = scripts/test_ca_s0_census.py 고정물과 같은 꼴: run_mpm.sh payload 호출 · am_scaffold.csv ·
+    latest_run → run_*/ (상자 단위 npy · metrics · 완료 표지)) — SE 36 · VGCF 경로 하나 · PTFE 경로 하나 · SDCP 점 n_sdcp (phase 5 · kind 0) · 기하만."""
+    import numpy as np
+    kit = Path(root) / name
+    run_d = kit / 'run_fx_20261130_000000_1'
+    run_d.mkdir(parents=True)
+    (kit / 'am_scaffold.csv').write_text('# type,x,y,z,r (mm)\n2,0.001,0.001,0.0025,0.001\n2,0.008,0.001,0.0025,0.001\n', encoding='utf-8')
+    (kit / 'run_mpm.sh').write_text('#!/usr/bin/env bash\nset -uo pipefail\nKIT="$(cd "$(dirname "$0")" && pwd)"\n' + KIT_PAYLOAD
+                                    + 'ln -sfn "$RUN_DIR" "$KIT/latest_run"\n', encoding='utf-8')
+    se = np.array([[0.35 + 0.5 * a, 0.35 + 0.5 * b, 1.05] for a in range(6) for b in range(6)])
+    vg = np.column_stack([2.05 + 0.3 * np.arange(10), np.full(10, 4.55), np.full(10, 2.05)])
+    pt = np.column_stack([np.full(8, 4.05), 2.05 + 0.35 * np.arange(8), np.full(8, 2.05)])
+    sd = np.array([[3.05 + 0.4 * i, 4.55, 2.55] for i in range(n_sdcp)], float).reshape(-1, 3)
+    U = np.vstack([se, vg, pt, sd])
+    PH = np.concatenate([np.ones(len(se)), np.full(len(vg), 2), np.full(len(pt), 4), np.full(len(sd), 5)]).astype(np.int8)
+    FI = np.concatenate([np.full(len(se), -1), np.zeros(len(vg)), np.ones(len(pt)), np.full(len(sd), 100000)]).astype(np.int32)
+    KI = np.concatenate([np.zeros(len(se)), np.ones(len(vg)), np.ones(len(pt)), np.zeros(len(sd))]).astype(np.int8)
+    box = np.column_stack([0.04 + U[:, 0] / 10.0, 0.04 + U[:, 1] / 10.0, 0.05 + U[:, 2] / 10.0])
+    for k, v in (('se_dump.npy', box), ('phase.npy', PH), ('fibre.npy', FI), ('fibre_kind.npy', KI), ('fibre_dia.npy', np.ones(len(U), np.float32))):
+        np.save(str(run_d / k), v)
+    vol = {'VGCF': 1.0, 'PTFE': 0.5}
+    if n_sdcp:
+        vol['SDCP'] = 0.1
+    met = {'um_box_um': 10.0, 'thickness_um': 3.5, 'porosity_settled_pct': 7.0, 'E_anchor': 'ADD_E_SET_FIXTURE',
+           'additives': {k: {'vol_um3': v} for k, v in vol.items()}}
+    (run_d / 'mpm_metrics.json').write_text(json.dumps(met), encoding='utf-8')
+    (run_d / 'mpm_done.marker').write_text('', encoding='utf-8')
+    os.symlink(str(run_d), str(kit / 'latest_run'))
+    return kit
+
+
+@check('C4', 'run --arm 2 --c 1 구조 확인 (GPU 없음 · S0 발견 · 검사 함수 그대로) — 합성 킷 SDCP 점 0 = NOOP_C_NO_SDCP (점 0 · phase 파일 sha256) · '
+             'SDCP 점 3 = NOT_REGISTERED · 킷 없음 = KIT_MISSING · 읽을 수 없는 킷 = NOOP_C_UNCHECKED · 다 rc 3 · --out 을 만들지 않는다 (러너 안 부름) · '
+             'kit_sdcp_points = 독립 셈 (numpy phase == 5)')
+def c4():
+    try:
+        import numpy as np
+        import ca_s0_census                                   # noqa: F401 — S0 발견 · 검사 함수 (킷 입력)
+    except Exception as e:                                    # noqa: BLE001
+        raise Skip(f'numpy · ca_s0_census 를 불러오지 못했다 ({type(e).__name__}: {e})')
+    root = TD / 'c4_root'
+    root.mkdir()
+    k0 = write_kit(root, KIT2, n_sdcp=0)
+    k3_name = 'kit_DBE_ptfe05_sdcp3_fx'
+    k3 = write_kit(root, k3_name, n_sdcp=3)
+    (root / 'kit_bad_fx').mkdir()
+    for kp, want in ((k0, 0), (k3, 3)):
+        ph = kp / 'latest_run' / 'phase.npy'
+        assert int((np.load(str(ph)) == 5).sum()) == want
+        got = MA.kit_sdcp_points(CH, root, kp.name)
+        assert got['n_sdcp_points'] == want and got['phase_sha256'] == sha(ph) and got['n_points'] == len(np.load(str(ph))), got
+    cases = ((KIT2, 'NOOP_C_NO_SDCP', ['--rj-role', 'R_j0']), (KIT2, 'NOOP_C_NO_SDCP', ['--kind', 'point', '--rj-role', 'R_j_hi']),
+             (k3_name, 'NOT_REGISTERED', []), ('kit_nope_fx', 'KIT_MISSING', []), ('kit_bad_fx', 'NOOP_C_UNCHECKED', []))
+    for i, (kit, code, extra) in enumerate(cases):
+        out = TD / f'c4_out_{i}'
+        rc, txt = run_main(['run', '--arm', '2', '--c', '1', '--law', 'P0', '--kit2', kit] + extra + [
+            '--ladders', *FX['lads'], '--plan', FX['plan_file'], '--registration', FX['reg'], '--root', root, '--machine', 'gabia',
+            '--runner', FX['runner'], '--out', out])
+        assert rc == 3 and f'거부 [{code}]' in txt and not os.path.lexists(str(out)), (kit, code, txt)
+        if code == 'NOOP_C_NO_SDCP':
+            assert 'SDCP 점 0' in txt and sha(k0 / 'latest_run' / 'phase.npy')[:16] in txt, txt
+        if code == 'NOT_REGISTERED':
+            assert 'SDCP 점 3' in txt, txt
+        FX.setdefault('new_outs', []).append(txt)
+
+
+@check('M1', 'check-mono 넘침 점 (point_summary.json · POINT_DONE · U01_origin8 · 8 팔) ↔ arm 1 --kind point 런 (P1 · c 1 · R_j,hi) — 같은 8 origin 짝 · '
+             'PASS 8/8 rc 0 · arm 1 판독 동안만 MAN_FIXED σ_SDCP 0 · 칸 기록 kind point · c · R 역할 · 팔 8 · 만든 위반 (a5) = MONO_VIOLATION rc 1 · '
+             '매니페스트 kind point · 런 U01_origin8 · 팔 0–7')
+def m1():
+    rc, txt, a1 = cell_run(MA, 'm1_arm1', 1, 'P1', extra=['--c', '1', '--rj-role', 'R_j_hi', '--kind', 'point'])
+    assert rc == 0, txt
+    m = manifest_of(a1)
+    assert (m['kind'], m['c'], m['rj_role'], m['rj'], m['unit']) == ('point', '1', 'R_j_hi', RJ_HI['P1'], 'P1_c1_R_j_hi'), m
+    assert [r['name'] for r in m['runs']] == ['U01_origin8'] and m['runs'][0]['arm_indices'] == list(range(8)) and m['runs'][0]['read'] == {'status': 'ok'}
+    assert [x['name'] for x in FX['run_reads']] == ['U01_origin8'] and FX['run_reads'][0]['man_sdcp'] == 0.0
+    FX.setdefault('new_outs', []).extend([txt, json.dumps(m, ensure_ascii=False)])
+    dbe = _fake_unit('P1', TD / 'm1_dbe', c='1', rj_role='R_j_hi', kind='point')
+    assert (dbe / 'point_summary.json').is_file() and not (dbe / 'unit_summary.json').exists()
+    FX['mono_reads'] = []
+    rc, out, rp = mono_cli(dbe, a1, _mono_reader(_bands(runs=POINT_RUNS)))
+    assert rc == 0 and 'overall: PASS (8/8)' in out and n_lines(out, ': PASS') == 8, out
+    assert sorted(FX['mono_reads']) == [('a1', 'U01_origin8', 0.0), ('dbe', 'U01_origin8', 256.6)], FX['mono_reads']
+    rec = json.loads(Path(rp).read_text(encoding='utf-8'))
+    assert (rec['kind'], rec['c'], rec['rj_role'], rec['unit'], rec['law'], rec['rj']) == ('point', '1', 'R_j_hi', 'P1_c1_R_j_hi', 'P1', RJ_HI['P1']), rec
+    assert [(a['run'], a['arm']) for a in rec['arms']] == [('U01_origin8', i) for i in range(8)] and rec['overall'] == 'PASS'
+    FX.setdefault('mono_outs', []).append(out)
+    viol = {('a1', 'U01_origin8', 5): _band_rec(SIG_HI, SIG_HI * 0.99999, SIG_HI * 1.00001)}
+    rc, out, _rp = mono_cli(dbe, a1, _mono_reader(_bands(viol, runs=POINT_RUNS)))
+    assert rc == 1 and 'U01_origin8 arm 5: MONO_VIOLATION' in out and n_lines(out, ': PASS') == 7, out
+    FX['mono_outs'].append(out)
+    assert CH.MAN_FIXED['sigma_sdcp_S_cm'] == 256.6
+    FX['m1'] = (dbe, a1)
+
+
+@check('M2', 'check-mono 짝 = 매니페스트 값 (법칙 · c · R 역할 · 종류) — 넘침 점 ↔ 단위 · 단위 ↔ 넘침 점 · c · R 역할 · 법칙 · R_j 값 다름 = PAIR_MISMATCH · '
+             '넘침 점 요약 꼴 (8 origin 아님 · 결정 기록 sha 없음 · 요약 둘 · 상태) = UNIT_SUMMARY · 매니페스트 종류 · 8 origin 아님 = MANIFEST')
+def m2():
+    if 'm1' not in FX:
+        raise AssertionError('M1 이 먼저 돌아야 한다')
+    dbe_p, a1_p = FX['m1']
+    rdp = _mono_reader(_bands(runs=POINT_RUNS))
+    rdu = _mono_reader(_bands())
+    rc, txt, a1_u = cell_run(MA, 'm2_a1_unit', 1, 'P1', extra=['--c', '1', '--rj-role', 'R_j_hi'])
+    assert rc == 0, txt
+    for nm, d, a1, rd in (('point↔unit', dbe_p, a1_u, rdp),
+                          ('unit↔point', _fake_unit('P1', TD / 'm2_dbe_u', c='1', rj_role='R_j_hi'), a1_p, rdu),
+                          ('c', _fake_unit('P1', TD / 'm2_dbe_c0', c='0', rj_role='R_j_hi', kind='point'), a1_p, rdp),
+                          ('role', _fake_unit('P1', TD / 'm2_dbe_lo', c='1', rj_role='R_j_lo', kind='point'), a1_p, rdp),
+                          ('law', _fake_unit('P0', TD / 'm2_dbe_p0', c='1', rj_role='R_j_hi', kind='point'), a1_p, rdp),
+                          ('rj', _fake_unit('P1', TD / 'm2_dbe_rj', c='1', rj_role='R_j_hi', kind='point',
+                                            mut=lambda s: dict(s, ladders=dict(s['ladders'], P1=dict(s['ladders']['P1'], R_j_hi='25000000.0')))), a1_p, rdp)):
+        rc, out, _rp = mono_cli(d, a1, rd)
+        assert rc == 3 and '거부 [PAIR_MISMATCH]' in out, (nm, out)
+    for nm, d in (('arms4', _fake_unit('P1', TD / 'm2_dbe_a4', c='1', rj_role='R_j_hi', kind='point', point_arms=4)),
+                  ('no_dec', _fake_unit('P1', TD / 'm2_dbe_nodec', c='1', rj_role='R_j_hi', kind='point', mut=lambda s: dict(s, expansion=None))),
+                  ('dec_bad', _fake_unit('P1', TD / 'm2_dbe_decbad', c='1', rj_role='R_j_hi', kind='point',
+                                         mut=lambda s: dict(s, expansion={'path': '/x', 'sha256': 'E5' * 32}))),
+                  ('status', _fake_unit('P1', TD / 'm2_dbe_st', c='1', rj_role='R_j_hi', kind='point', mut=lambda s: dict(s, status='UNIT_DONE')))):
+        rc, out, _rp = mono_cli(d, a1_p, rdp)
+        assert rc == 3 and '거부 [UNIT_SUMMARY]' in out, (nm, out)
+    both = _fake_unit('P1', TD / 'm2_dbe_both', c='1', rj_role='R_j_hi', kind='point')
+    shutil.copy2(str(_fake_unit('P1', TD / 'm2_dbe_both_u', c='1', rj_role='R_j_hi') / 'unit_summary.json'), str(both / 'unit_summary.json'))
+    rc, out, _rp = mono_cli(both, a1_p, rdp)
+    assert rc == 3 and '거부 [UNIT_SUMMARY]' in out, out
+    m = manifest_of(a1_p)
+    a4 = dict(m['runs'][0], arms=4, arm_indices=[0, 1, 2, 3])
+    for nm, mm in (('kind', dict(m, kind='cluster')), ('cell_c', dict(m, c='2')), ('arms4', dict(m, runs=[a4]))):
+        a1b = TD / f'm2_a1_{nm}'
+        shutil.copytree(str(a1_p), str(a1b))
+        write_json(a1b / MA.MANIFEST, mm)
+        rc, out, _rp = mono_cli(dbe_p, a1b, rdp)
+        assert rc == 3 and '거부 [MANIFEST]' in out, (nm, out)
+
+
+@check('M3', 'check-mono 단위 꼴의 다른 칸 (P0 · c 1 · R_j,lo) — 짝 = 매니페스트 값 (c · R 역할 · R_j = 사다리 R_j_lo) · PASS 3/3 · 칸 기록 kind unit · c 1 · '
+             'R_j_lo · 매니페스트에 kind 칸 없음 (단위)')
+def m3():
+    rc, txt, a1 = cell_run(MA, 'm3_arm1', 1, 'P0', extra=['--c', '1', '--rj-role', 'R_j_lo'])
+    assert rc == 0, txt
+    m = manifest_of(a1)
+    assert 'kind' not in m and (m['c'], m['rj_role'], m['rj'], m['unit']) == ('1', 'R_j_lo', RJ_LO['P0'], 'P0_c1_R_j_lo'), m
+    assert [r['name'] for r in m['runs']] == ['U01_corner', 'U02_origin'] and all(r['env']['SDCP_MOD_C'] == '1' for r in m['runs'])
+    dbe = _fake_unit('P0', TD / 'm3_dbe', c='1', rj_role='R_j_lo')
+    rc, out, rp = mono_cli(dbe, a1, _mono_reader(_bands()))
+    assert rc == 0 and 'overall: PASS (3/3)' in out, out
+    rec = json.loads(Path(rp).read_text(encoding='utf-8'))
+    assert (rec['kind'], rec['c'], rec['rj_role'], rec['unit'], rec['rj']) == ('unit', '1', 'R_j_lo', 'P0_c1_R_j_lo', RJ_LO['P0']), rec
+    FX.setdefault('mono_outs', []).append(out)
 
 
 # ═════════════════════════ R · run ═════════════════════════
@@ -1128,6 +1589,23 @@ def c_name(i):
     return CH.CODE_FILES[i]
 
 
+@check('R8', 'run arm 2 --kind point (P0 · R_j,lo) — rc 0 · 매니페스트 kind point · c 0 · R_j_lo · 런 U01_origin8 (팔 0–7) · 러너 env ARMS 8 · KITS 새 킷 · '
+             'SDCP_MOD_C 0 · CJUNC_RJ = R_j,lo · CJUNC_SV_CF 없음 · σ_SDCP 봉인 256.6 · 팔 파일 8 · 판독 MAN_FIXED 그대로')
+def r8():
+    rc, txt, out = cell_run(MA, 'r8_arm2_point', 2, 'P0', KIT2, 'gabia', extra=['--kind', 'point', '--rj-role', 'R_j_lo'])
+    assert rc == 0, txt
+    m = manifest_of(out)
+    assert (m['kind'], m['c'], m['rj_role'], m['rj'], m['kit'], m['override'], m['unit']) == ('point', '0', 'R_j_lo', RJ_LO['P0'], KIT2, {}, 'P0_c0_R_j_lo'), m
+    assert len(m['runs']) == 1, m['runs']
+    r = m['runs'][0]
+    assert r['name'] == 'U01_origin8' and r['arm_indices'] == list(range(8)) and r['env_diff'] == {'KITS': {'r_unit': CH.DBE_KIT, 'arm': KIT2}}, r
+    env = _env_dump(out / r['outdir'] / 'runner_env.txt')
+    assert (env['ARMS'], env['KITS'], env['SDCP_MOD_C'], env['CJUNC_RJ'], env['SIGMA_SDCP_OVERRIDE']) == ('8', KIT2, '0', RJ_LO['P0'], '256.6'), env
+    assert 'ARM_LIST' not in env and 'CJUNC_SV_CF' not in env
+    assert [a['index'] for a in r['arm_files']] == list(range(8)) and [x['man_sdcp'] for x in FX['run_reads']] == [256.6]
+    FX.setdefault('new_outs', []).extend([txt, json.dumps(m, ensure_ascii=False)])
+
+
 # ═════════════════════════ T7 · 값 봉인 ═════════════════════════
 @check('T7', '값 봉인 — plan (load_ladders 의 r0_sigma 가 있는 꼴) · run 화면 · 매니페스트 · check-mono 화면 (PASS · MONO_UNDETERMINED · MONO_VIOLATION · MISSING · '
              'NO_COMPARISON) 에 σ 숫자 없음 · check-mono = 팔마다 판정 줄과 overall 뿐 (띠 = 리포 밖 칸 기록에만)')
@@ -1147,6 +1625,11 @@ def t7():
         lines = [x for x in o.splitlines() if x.strip()]
         assert lines[0].startswith('check-mono ') and lines[-1].startswith('overall: '), lines
         assert all(LINE_RE.match(x) for x in lines[1:-1]), lines
+    #  ★ 11-30 칸 인자 — plan (c 1 · 넘침 점 · arm 2 c 1 거부) · run (넘침 점 · arm 2 c 1 구조 확인 거부) 화면 · 매니페스트
+    if len(FX.get('new_outs') or []) < 10:
+        raise AssertionError('C3 · C4 · M1 · R8 이 먼저 돌아야 한다')
+    for i, o in enumerate(FX['new_outs']):
+        assert_no_sigma(o, vals, f'칸 인자 화면 · 매니페스트 {i}')
 
 
 # ═════════════════════════ P1 · Python 3.8 ═════════════════════════
