@@ -3,7 +3,7 @@ title: W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 
 date: 2026-11-30
 updated: 2026-11-30
 tags: [wad, dem, fem, ag-c-interlayer, request]
-status: 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편지 3 준비 (사용자 발송 대기) · 요청자 카톡 초안 2
+status: 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편지 3 준비 (사용자 발송 대기) · 요청자 카톡 초안 2 = 보류 (나중에 다음 소식과 같이 · 사용자 11-30)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -272,6 +272,8 @@ DEM 쪽 진행 상황 하나 공유드리고 여쭤볼 게 있습니다.
 근거: 원고 카드 `litdb/papers/kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode.md` (§3-5 · §4 · §13) · 원고 p.6 · p.9 · p.13–14 · SI 표 S2 · S3 · S4 · Fig. S8–S13 · S21 · S22 · S24 · 요청 기록 `kb/projects/wad_cc_separation_request_2026_11_30.md` · 결정 `D-2026-09-30-wad-cc-dem-input-both-scenarios`.
 
 ### 요청자에게 (카톡 초안 2 · 남이 읽는 글이라 우리 쪽 사정은 뺐다)
+
+⏸ **보류 (사용자 11-30 *'이건 지금 안 보내고 그냥 나중에 보낼 때 같이 보내면 될 듯'*)** — 다음에 요청자에게 보낼 소식 (DEM 설계 메모 · 첫 결과 등) 과 한 번에 보낸다.
 
 답 고마워요. 원고 표랑 맞춰 보니 세 가지만 확인할게요.
 1. VGCF층 SBR — 본문엔 "CNF 질량 대비 33 wt%" 로 돼 있는데, 표 S2 는 CNF : SBR = 2 : 1, 표 S4 는 0.67 / 0.33 이고 실험 분량 (CNF 10 mg + 10 wt% SBR 50 µL) 도 2 : 1 이에요. 표 S2 기공률 70.1 % 도 2 : 1 로만 맞아서, DEM 초기값은 CNF 66.7 / SBR 33.3 wt% 로 갈게요.
