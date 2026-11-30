@@ -1,5 +1,7 @@
 """실행기 · 바깥 하네스 샌드박스 자체 시험 (v3 · 2026-11-30 · 원장 §142 — v2 사본 + 재현 시험 T11b · T11c · T16–T21 · T23–T25b · T1f · T9b 강화) — 진짜 단계 (venv · pip · 내려받기 · 설치 · emit · check) 는 0.
 GREEN 단계에서 더함 (변이가 살아남을 자리를 분석으로 찾음 · RED 는 mutation_proof_runner.py 의 RMv2 = 고치기 전 v2 코드): T18b · T26 · T27 · T25b 의 index 대조 강화.
+개발 실행 1 차 (dev1_mutation_proof_runner.*) 뒤 더함: T7 · T8 · T11 끝의 표지 프로세스 정리 (판정은 그대로 · 남은 sleep 이 뒤 시험 · 다음 변이로 번지던 것).
+최종 기록 1 차 뒤 자체 검토로 더함 (run1_README.txt): T28 (실행기 _kill_group 의 timeout 없는 wait · RED = red_t28.*).
 
 임시 git 저장소 (샌드박스) 에 실행기 · 하네스 · 대조기 사본 + 가짜 요청서 · 원장 (승인 블록) 을 두고, 단계 argv 를 가짜 명령으로 바꾼 계획으로
 하네스 → 실행기를 끝까지 돌린다. S0 의 읽기 대조 (interpreter · dpkg-query · dpkg -V · ensurepip 묶음 · 소스 sha · 여유 디스크) 는 진짜
@@ -293,6 +295,7 @@ def t_timeout_group():
          rc == 1 and stop.get("step") == "05_install_science" and "timeout" in stop.get("reason", "") and meta.get("timed_out") is True
          and not leftover(f"sleep {m}") and after.get("ok") is False and after["commit"]["rc"] == 0
          and "정지 기록" in git(sb["repo"], "log", "-1", "--format=%s"), f"rc={rc} stop={stop}")
+    cleanup(m)                                   # 개발 실행 1 차 뒤 더함 — 판정 뒤 표지 프로세스 정리 (변이에서 뒤 시험으로 번지지 않게)
 
 
 def t_survivor():
@@ -301,6 +304,7 @@ def t_survivor():
     rc, after, stop = run_full(sb)
     case("T8 rc 0 인데 같은 그룹에 남은 자식 → 끊고 멈춤 (첫 원인 = S3)", rc == 1 and stop.get("step") == "03_download_test"
          and "남은 자식" in stop.get("reason", "") and not leftover(f"sleep {m}"), f"stop={stop}")
+    cleanup(m)
 
 
 def t_first_failure():
@@ -339,6 +343,7 @@ def t_harness_kill():
     outer = jload(sb["cfg"]["outer"] / "run" / "outer_return.json") or {}
     case("T11 바깥 하네스의 절대 상한 → 그룹째 끊음 · rc 124 · killed_at_limit · 손주 없음", rc == 124 and outer.get("killed_at_limit") is True
          and not leftover(f"sleep {m}") and outer.get("elapsed_s", 99) < 3.0 + 2.0 * 2 + 3.0, f"rc={rc} outer={outer}")
+    cleanup(m)                                   # 개발 실행 1 차: RM10 에서 이 sleep (41 s) 이 남아 뒤 시험 · 다음 변이로 번졌다
 
 
 def t_s10_small():
@@ -506,13 +511,44 @@ def t_prod_pins():
     v2 = "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md"
     files = {v1: "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",
              v2: "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0"}
-    guarded = {"bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",
-               "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124", "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130"}
+    guarded = {"bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py", "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130"}
+    trees = {"bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda"}
     got = {"request_rel": PROD.get("request_rel"), "guarded_missing": sorted(guarded - set(PROD.get("guarded", []))),
-           "files_wrong": sorted(k for k, v in files.items() if PROD.get("protected_files", {}).get(k) != v)}
-    case("T27 운영 계획 고정 — 요청서 = v3 경로 · 보호 경로에 v2 · v3 근거 폴더 · 보호 파일에 v1 · v2 요청서 sha (agy B2 · 파일 읽기 없이 값만)",
-         got["request_rel"] == "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md" and not got["guarded_missing"] and not got["files_wrong"],
-         str(got))
+           "files_wrong": sorted(k for k, v in files.items() if PROD.get("protected_files", {}).get(k) != v),
+           "trees_wrong": sorted(k for k, v in trees.items() if PROD.get("protected_trees", {}).get(k) != v)}
+    case("T27 운영 계획 고정 — 요청서 = v3 경로 · 보호 경로에 v3 근거 폴더 · 보호 tree 에 v2 근거 (6b29febe…) · 보호 파일에 v1 · v2 요청서 sha (agy B2 · 파일 읽기 없이 값만)",
+         got["request_rel"] == "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md" and not got["guarded_missing"] and not got["files_wrong"]
+         and not got["trees_wrong"], str(got))
+
+
+# ── 최종 기록 1 차 뒤 자체 검토로 더한 시험 (run1_README.txt · RED = red_t28.*) ─────────────────────────────────────────
+
+KILL_DROP = WRAPPER.replace("import importlib.util, json, sys\n",
+                            "import importlib.util, json, os, signal, sys\n"
+                            "_real_killpg = os.killpg\n"
+                            "def _drop_kill(pid, sig):           # 시험용 흉내: KILL 로도 끝나지 않는 자식 (D 상태 등) — 이 실행기 프로세스의 KILL 만 버린다\n"
+                            "    if sig == signal.SIGKILL:\n"
+                            "        return None\n"
+                            "    return _real_killpg(pid, sig)\n"
+                            "os.killpg = _drop_kill\n", 1)
+
+
+def t_kill_unconfirmed():
+    m = "71.0678"
+    stage = f"import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(34)  # T28_{m}"
+    sb = sandbox("t28", over={"05_install_science": [stage]}, allot={"S5": 2.0}, harness_limit=28.0, fake_runner=KILL_DROP)
+    harness(sb, "precheck")
+    rc = harness(sb, "run")
+    outer = jload(sb["cfg"]["outer"] / "run" / "outer_return.json") or {}
+    stop = jload(sb["E"] / "STOP.json") or {}
+    meta = jload(sb["E"] / "05_install_science.meta.json") or {}
+    after = jload(sb["R"] / "11_after_commit.json")
+    left = leftover(f"T28_{m}")
+    case("T28 TERM 도 KILL 도 듣지 않는 자식 (흉내) → 실행기가 KILL 뒤 5 s 만 더 기다리고 '종료 미확인' 으로 멈춤 · S10 기록까지 남김 · 하네스가 남은 자손을 정리 · rc 126 (자체 검토)",
+         rc == 126 and outer.get("killed_at_limit") is False and stop.get("step") == "05_install_science" and "종료 미확인" in stop.get("reason", "")
+         and meta.get("kill_unconfirmed") is True and after is not None and not left,
+         f"rc={rc} killed={outer.get('killed_at_limit')} stop={stop} unconfirmed={meta.get('kill_unconfirmed')} after={after is not None} left={left}")
+    cleanup(m)
 
 
 if __name__ == "__main__":
@@ -535,7 +571,9 @@ if __name__ == "__main__":
                  lambda: t_approval("req_changed_before", "T19 요청 커밋 뒤 요청서를 고치고 블록에 새 sha → precheck rc 2 (요청 커밋의 요청서 ≠ 블록)", "요청 커밋의 요청서"),
                  t_protected_dirty, t_s10_precommit_stop, t_secret_values, t_broken_precheck,
                  # GREEN 단계에서 더함
-                 t_block_list, t_hook_stages, t_prod_pins]
+                 t_block_list, t_hook_stages, t_prod_pins,
+                 # 최종 기록 1 차 뒤 자체 검토로 더함
+                 t_kill_unconfirmed]
         for fn in tests:
             try:
                 fn()

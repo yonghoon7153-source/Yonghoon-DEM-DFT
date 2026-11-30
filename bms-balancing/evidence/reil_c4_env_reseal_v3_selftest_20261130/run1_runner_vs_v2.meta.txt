@@ -1,0 +1,9 @@
+kind: v2 실행기 (커밋 ca81e0e) 대비 v3 실행기 — 검토용
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "ca81e0e:bms-balancing/scripts/reil_c4_env_reseal_run.py", "bms-balancing/scripts/reil_c4_env_reseal_run.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <세션 스크래치>/reseal_dev/make_diffs_v3.py /home/user/Yonghoon-DEM-DFT
+cwd: /home/user/Yonghoon-DEM-DFT
+utc: 2026-11-30T17:17:26Z
+in_a: ca81e0e:bms-balancing/scripts/reil_c4_env_reseal_run.py · sha256 bf47d9f7a883d87740be0db8649c3b140f9d9efb554986ccc3b6e0a18df0bb92
+in_b: bms-balancing/scripts/reil_c4_env_reseal_run.py (작업트리) · sha256 b8644be2e9cc9025e2d2e5753a0ddb0292c2452f9f2432934632346d9a9100ef
+out_sha256: 71d93effb01fdc3ae72445f299502749689294312267a81bda0b9fd65f4bfad7
+out_bytes: 28392 · 362 줄 (+ 로 시작 105 · - 로 시작 46 — 머리 두 줄 포함)

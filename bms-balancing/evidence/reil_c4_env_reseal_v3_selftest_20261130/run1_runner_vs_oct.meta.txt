@@ -1,0 +1,9 @@
+kind: 10월 실행기 대비 unified diff (정적 사본 · 실행기 S0 의 00_runner_vs_oct.diff 와 같은 호출 · 같은 이름표)
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "bms-balancing/evidence/reil_c4_env_20261013/00_runner.py", "bms-balancing/scripts/reil_c4_env_reseal_run.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <세션 스크래치>/reseal_dev/make_diffs_v3.py /home/user/Yonghoon-DEM-DFT
+cwd: /home/user/Yonghoon-DEM-DFT
+utc: 2026-11-30T17:17:26Z
+in_a: bms-balancing/evidence/reil_c4_env_20261013/00_runner.py · sha256 5c781a2d78af5c02dfcecfc5df7dfe2a254353bfdf1f3fa262d760eed352d2cc
+in_b: bms-balancing/scripts/reil_c4_env_reseal_run.py (작업트리) · sha256 b8644be2e9cc9025e2d2e5753a0ddb0292c2452f9f2432934632346d9a9100ef
+out_sha256: 99d9fde930bf956513a47ef037e2e11094bf1809d6429a0af70ec4404d04fe7b
+out_bytes: 68724 · 1031 줄 (+ 로 시작 654 · - 로 시작 334 — 머리 두 줄 포함)

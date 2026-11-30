@@ -1,0 +1,14 @@
+argv: /usr/bin/python3.11 -I -B bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130/selftest_runner.py
+cwd: /home/user/Yonghoon-DEM-DFT
+env: TMPDIR=<세션 스크래치>/reseal_dev/tmp_v3_selftest_runner_<시각> (임시 파일만)
+start_utc: 2026-11-30T17:25:20Z
+head: 1ee307f94759d53343398f929aeada1071244aa0 (작업트리에 v3 의 미커밋 파일이 있을 수 있음 — 아래 sha 가 그 시점의 바이트)
+checker_sha256: b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+runner_sha256: 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+harness_sha256: 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+selftest_sha256: 3c2e1b45f0f665d37fcc341812a8c4825254dede1e828fb90b598fe495cc6c8e
+mutation_proof_sha256: 989973f0ae1e795d633af941b2fb70b536e8cfab8ff18f96a85b49dc659ba9ea
+selftest_runner_sha256: 636991e1d7a322c8ae834c476ea29ccfe3eb5351cbd4777f5520ed6288ab74e3
+mutation_proof_runner_sha256: bc52868ba72f26d891511b338092f8eb91ac00299f80f30e14154471e4c6d381
+end_utc: 2026-11-30T17:26:41Z
+rc: 0

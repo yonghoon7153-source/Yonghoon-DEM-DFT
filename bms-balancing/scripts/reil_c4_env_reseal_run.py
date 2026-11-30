@@ -19,6 +19,8 @@ argv 를 순서대로 그대로 부른다. 바깥 하네스 (`reil_c4_env_reseal
 - **(v3 · 검토 §141)** index: precheck · S0 와 S10 의 `git add` 전에 스테이지된 변경이 있으면 거부한다 (사용자 스테이지는 건드리지 않는다).
   `add` 뒤 스테이지 집합 = 새 봉인 · 기록 파일, 새 커밋의 변경 집합도 같아야 한다. S10 은 보호 경로 작업트리를 다시 본다 (10월 실행기 그대로).
   커밋 실패도 첫 원인 기록 경로로 간다. `11_after_commit.json` 의 끝 시각 · 한도 판정은 마지막 du 뒤의 값이다. 호출마다 timeout = 남은 몫.
+- **(v3 · 자체 검토)** 자식 정리의 KILL 뒤 대기도 유한하다 (5 s). 그래도 끝나지 않으면 '종료 미확인' 으로 멈추고 S10 기록까지 간다 (남은 자손은 바깥
+  하네스가 정리 · v1 · v2 는 여기서 timeout 없이 기다렸다).
 """
 from __future__ import annotations
 
@@ -72,9 +74,8 @@ def production_plan() -> dict:
         "harness_rel": "bms-balancing/scripts/reil_c4_env_reseal_harness.py",
         "checker_rel": K,
         "oct_runner_rel": OE + "/00_runner.py",
-        "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",       # v3 · agy B2: §1-1 의 근거 폴더도
-                    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124",
-                    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130"],
+        "guarded": ["bms-balancing/scripts", "degradation-degeneracy/tools/env_profile.py",
+                    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130"],   # v3 · agy B2: v3 근거 (그 tree 는 기록이 실행기 sha 를 담아 품을 수 없다)
         "protected_trees": {
             "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
             "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
@@ -89,6 +90,7 @@ def production_plan() -> dict:
             "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
             "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
             "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+            "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",   # v3 · agy B2 (v2 근거 · 요청서 §1-1)
         },
         "protected_files": {
             "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",   # v1 (v3 · agy B2)
@@ -243,13 +245,15 @@ class Run:
                 self._kill_group(p)
             if not timed_out:
                 survivors = self._kill_group(p, only_if_alive=True)
+        unconfirmed = p.returncode is None             # v3 · 자체 검토: TERM · KILL 뒤 5 s 더 기다려도 끝나지 않음
         meta.update({"end_utc": utc(), "end_rel": self.rel(), "elapsed_s": round(time.monotonic() - t, 3), "rc": p.returncode,
-                     "timed_out": timed_out, "group_survivors_killed": survivors})
+                     "timed_out": timed_out, "group_survivors_killed": survivors, "kill_unconfirmed": unconfirmed})
         dump(self.E / f"{sid}.meta.json", meta)
         self.steps.append({k: meta[k] for k in ("step", "group", "rc", "timed_out", "elapsed_s", "start_rel", "end_rel", "timeout_s")})
         self.log(f"{sid} end rc={p.returncode} timed_out={timed_out} elapsed={meta['elapsed_s']}s")
         if timed_out:
-            self.stop(sid, f"timeout {round(timeout, 3)} s (프로세스 그룹 종료)")
+            self.stop(sid, f"timeout {round(timeout, 3)} s (프로세스 그룹 종료"
+                           + (" · KILL 뒤 종료 미확인 — 남은 자손은 바깥 하네스의 정리가 받는다)" if unconfirmed else ")"))
         if p.returncode != 0:
             self.stop(sid, f"rc {p.returncode}")
         if survivors:
@@ -284,7 +288,10 @@ class Run:
             if gone:
                 break
         if p.poll() is None:
-            p.wait()
+            try:
+                p.wait(timeout=5.0)          # v3 · 자체 검토: KILL 뒤에도 끝나지 않는 자식 (D 상태 등) 에 무한히 매이지 않는다
+            except subprocess.TimeoutExpired:
+                pass                          # returncode 가 None 으로 남는다 → child() 가 '종료 미확인' 으로 적는다
         return True
 
     # ── 디스크 ──

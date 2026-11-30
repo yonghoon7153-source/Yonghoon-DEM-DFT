@@ -2,7 +2,7 @@
 + RM10–RM26 · RMv2) — selftest_runner.py 의 사례가 겨냥한 자리를 하나씩 끈 사본에서 실제로 FAIL 하는지 본다.
 
 - RM1–RM9: v2 그대로 (하네스 argv 줄은 v3 에서 들여쓰기만 바뀌어 같은 원문이 그대로 맞는다).
-- RM10–RM26: 검토 §141 (Codex · agy 두 창) 의 v3 정정 자리를 하나씩 끈다.
+- RM10–RM26: 검토 §141 (Codex · agy 두 창) 의 v3 정정 자리를 하나씩 끈다. RM27: 최종 기록 1 차 뒤 자체 검토로 고친 자리 (KILL 뒤 유한 대기).
 - RMv2: 고치기 전 코드 **전체** (커밋 ca81e0e 의 v2 실행기 · 하네스 · 대조기 — `git show` 로 읽고 sha 를 대조) 로 이 시험 파일을 돌린다.
   GREEN 단계에서 더한 시험 (T18b · T26 · T27 · T25b 강화) 까지 포함해, 최종 시험 파일의 RED 를 같은 파일로 다시 보인다.
 - 변이로 끌 수 없는 자리 (밝힘 · 시험 없음): 블록 커밋 = 요청 커밋 거부 (커밋은 자기 sha 를 품을 수 없어 도달 불가 · 1저자 승인 "덤") ·
@@ -11,7 +11,8 @@
   상황을 샌드박스에서 만들지 않음 · 하네스 상한이 뒤를 받침).
 실행: 저장소 뿌리에서 `/usr/bin/python3.11 -I -B bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130/mutation_proof_runner.py`.
 TMPDIR 아래 임시 거울 트리 (실행기 · 하네스 · 대조기 사본 + 10월 기록으로 가는 읽기용 링크) 에서만 돈다. 저장소는 읽기만 한다.
-변이는 하나씩 차례로 돈다 (병렬 0 — 시험이 pgrep · pkill 로 표지 프로세스를 보기 때문).
+변이는 하나씩 차례로 돈다 (병렬 0 — 시험이 pgrep · pkill 로 표지 프로세스를 보기 때문). 변이마다 앞뒤로 표지 프로세스를 정리하고 찾은 것을 적는다 —
+개발 실행 1 차 (`dev1_mutation_proof_runner.*` · 저장소 밖에서 돈 원문 보존) 에서 RM10 의 T11 이 남긴 sleep (41 s) 이 다음 변이 RM11 의 T11 까지 번졌다.
 """
 from __future__ import annotations
 
@@ -33,7 +34,8 @@ V2_COMMIT = "ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce"
 V2_SHA = {RUN_REL: "bf47d9f7a883d87740be0db8649c3b140f9d9efb554986ccc3b6e0a18df0bb92",
           HAR_REL: "f4afd4b61cf5d798ced37770a8673d7fa32f30352334fd61b1dfced4fa252642",
           CHK_REL: "0049e7e9a153ec3a0fe8b38f5f106ecc4264c75d8c819c7b14886ba6f7e079c0"}
-V3_TESTS = ["T1f", "T9b", "T11b", "T11c", "T16", "T18", "T18b", "T19", "T20", "T21", "T23", "T24", "T25", "T25b", "T26", "T27"]
+MARKERS = ("31.4159", "27.1828", "41.4142", "51.6180", "61.8034", "71.0678")    # 시험의 표지 프로세스 (sleep 길이 · T11B_ 표지)
+V3_TESTS = ["T1f", "T9b", "T11b", "T11c", "T16", "T18", "T18b", "T19", "T20", "T21", "T23", "T24", "T25", "T25b", "T26", "T27", "T28"]
 
 #: (이름, 원본 ("v3" = 작업트리 · "v2" = 커밋 ca81e0e), [(파일, 바꿀 원문, 바꿀 내용)], 반드시 FAIL 해야 할 사례 머리)
 MUTANTS = [
@@ -65,7 +67,7 @@ MUTANTS = [
     # ── v3 (검토 §141) ──
     ("RM10 하네스 정리가 실행기 하나만 침 (별도 세션의 단계 · 고아를 못 봄 · Codex V2-N2 · agy B4)", "v3",
      [(HAR_REL, "            cur = live_descendants(me)\n            for p, e in cur.items():",
-       "            cur = {k: v for k, v in live_descendants(me).items() if k == runner.pid}\n            for p, e in cur.items():")], ["T11b", "T11c"]),
+       "            cur = {k: v for k, v in live_descendants(me).items() if k == runner.pid}\n            for p, e in cur.items():")], ["T11", "T11b", "T11c"]),
     ("RM11 child subreaper 를 두지 않음 (고아가 하네스 밑으로 오지 않음)", "v3",
      [(HAR_REL, "    if not set_subreaper(True):", "    if not set_subreaper(False):")], ["T11c"]),
     ("RM12 실행기가 끝난 뒤 남은 자손을 실행기 rc 로 덮음", "v3",
@@ -105,6 +107,8 @@ MUTANTS = [
     ("RM26 요청서 경로 고정을 v2 로 되돌림 (운영 계획)", "v3",
      [(RUN_REL, '"request_rel": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md",',
        '"request_rel": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md",')], ["T27"]),
+    ("RM27 자식 정리의 KILL 뒤 대기를 timeout 없이 되돌림 (최종 기록 1 차 뒤 자체 검토 · run1_README.txt)", "v3",
+     [(RUN_REL, "            try:\n                p.wait(timeout=5.0)", "            try:\n                p.wait()")], ["T28"]),
     ("RMv2 고치기 전 코드 전체 (커밋 ca81e0e 의 v2 실행기 · 하네스 · 대조기 · sha 대조) — 최종 시험 파일의 v3 재현 시험 RED", "v2", [], V3_TESTS),
 ]
 
@@ -120,6 +124,16 @@ def source_texts(origin: str) -> dict:
             raise ValueError(f"{rel}: 커밋 {V2_COMMIT[:7]} 의 sha {got[:12]}… ≠ 고정값 {V2_SHA[rel][:12]}…")
         out[rel] = b.decode("utf-8")
     return out
+
+
+def sweep_markers() -> list:
+    """남은 표지 프로세스를 찾아 끝낸다 (pkill -9 -f) — 찾은 표지를 돌려준다."""
+    found = []
+    for mk in MARKERS:
+        if subprocess.run(["pgrep", "-f", mk], capture_output=True).returncode == 0:
+            found.append(mk)
+            subprocess.run(["pkill", "-9", "-f", mk], capture_output=True)
+    return found
 
 
 def mirror(root: Path, origin: str, edits) -> Path:
@@ -151,6 +165,7 @@ def main() -> int:
                 print(f"FAIL {name} — {exc}", flush=True)
                 bad += 1
                 continue
+            before = sweep_markers()
             env = dict(os.environ)
             env["TMPDIR"] = str(Path(tmp) / f"m{i}")
             r = subprocess.run([sys.executable, "-I", "-B", str(m / TEST_REL)], cwd=str(m), capture_output=True, text=True, timeout=900, env=env)
@@ -158,8 +173,10 @@ def main() -> int:
             last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
             control = origin == "v3" and not edits
             ok = (r.returncode == 0 and not failed) if control else (r.returncode == 1 and all(x in failed for x in must))
+            after = sweep_markers()
             bad += not ok
-            print(f"{'PASS' if ok else 'FAIL'} {name} — selftest_runner rc {r.returncode} · {last} · FAIL 사례 {failed} · 기대 {must}", flush=True)
+            print(f"{'PASS' if ok else 'FAIL'} {name} — selftest_runner rc {r.returncode} · {last} · FAIL 사례 {failed} · 기대 {must}"
+                  f" · 정리한 표지 (앞 {before} · 뒤 {after})", flush=True)
     print(f"실행기 변이 증명: {len(MUTANTS) + 1 - bad} / {len(MUTANTS) + 1} 기대대로")
     return 0 if bad == 0 else 1
 

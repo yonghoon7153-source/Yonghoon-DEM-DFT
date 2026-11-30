@@ -1,0 +1,19 @@
+kind: 실행기 · 하네스 변이 증명 — 1 차 개발 실행 (최종 기록 아님 · 저장소 밖 임시 폴더에서 돈 원문을 그대로 옮김)
+argv: /usr/bin/python3.11 -I -B bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130/mutation_proof_runner.py
+cwd: /home/user/Yonghoon-DEM-DFT
+env: TMPDIR=<세션 스크래치>/reseal_dev/dev_v3_rmut_164203 (임시 파일만)
+start_utc: 2026-11-30T16:42:03Z (임시 폴더를 만든 시각)
+end_utc: 2026-11-30T17:12:09Z (stdout 의 마지막 쓰기 시각)
+rc: 0 (30 / 30 기대대로)
+head_at_start: e44b8c7440c09c99d4752cab2724fe0fc9e25a77 — 실행 중 커밋 둘 (8d9ab8c 보존 규칙 · 1ee307f 중간 커밋) 이 생겼다. 실행이 읽는 작업트리 파일의 바이트는 그대로였다 (아래 sha · 실행 전에 떠 둔 사본과 같음)
+input_mutation_proof_runner.py: f6c6db9e5367d263e03eccaffe494ed5cbe5dbe683db7e55326c01d99d2473d6
+input_reil_c4_env_reseal_check.py: b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+input_reil_c4_env_reseal_harness.py: 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+input_reil_c4_env_reseal_run.py: 9f8282af91352092d74327cdaf4edb2384383e0f7d94dd5a32bc85bd3daffe99
+input_selftest_runner.py: 6573aab7d429023f89e29dd7724e78b50d5493a5daa1b1f0f449275ec3c0864b
+copies: dev1_reil_c4_env_reseal_run.py · dev1_selftest_runner.py · dev1_mutation_proof_runner.py (위 입력의 바이트 그대로). 하네스 · 대조기 입력은 최종 판과 같은지 README 에 적는다
+finding: 판정은 모두 기대대로였지만 변이끼리 독립이 아니었다 — RM10 (정리가 실행기 하나만 침) 에서 T11 의 sleep 41.4142 (41 s) 가 정리되지 않고 남아
+  같은 실행의 뒤 시험 (T12 · T13 · T25 … 17 FAIL) 과 다음 변이 RM11 의 T11 까지 번졌다 (RM11 의 FAIL 사례에 기대 밖 T11). RM11 단독 재현 = dev1_rm11_isolated.* —
+  깨끗한 상태에서는 T11 통과 · T11c 만 FAIL.
+then: 시험 T7 · T8 · T11 이 판정 뒤 표지 프로세스를 정리하고 (판정 그대로), 변이 증명이 변이마다 앞뒤로 표지 프로세스를 정리 · 기록하게 고쳤다 · RM10 기대에 T11.
+  같은 때 실행기의 운영 계획에서 v2 근거 폴더를 tree 6b29febe… 로 고정했다 (요청서 §1-1 표와 같게 · T27). 그 뒤 최종 기록을 처음부터 다시 돌렸다.

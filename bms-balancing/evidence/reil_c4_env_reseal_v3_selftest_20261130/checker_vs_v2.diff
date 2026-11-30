@@ -1,0 +1,27 @@
+--- ca81e0e:bms-balancing/scripts/reil_c4_env_reseal_check.py
++++ bms-balancing/scripts/reil_c4_env_reseal_check.py
+@@ -1,6 +1,6 @@
+ """REIL C4-ENV 새 세대 (2026-11-24 · CPython 3.11.18) 대조기 — stdlib 만 · 시스템 python 을 `-I -B` 로 · 과학 패키지 import 0.
+ 
+-요청서 `bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md` §1-8 · §2 (S0 · S4 · S9) 가 부른다. 옛 (수용) 세대 =
++요청서 v3 `bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md` (v1 → v2 → v3) §1-8 · §2 (S0 · S4 · S9) 가 부른다. 옛 (수용) 세대 =
+ 2026-10-13 봉인 `reil_c6_rebuild_20261013/` (MANIFEST 4f120948… · 상태 문서 §38) 와 그 원문 기록 `evidence/reil_c4_env_20261013/`.
+ 10월 도구 `reil_c4_env_compare.py` 는 고치지 않는다 (그 실행의 증거다). 이 파일은 그 자리를 잇는 새 도구다.
+ 
+@@ -317,14 +317,14 @@
+         for p in sorted(scan.rglob("*")):
+             if p.is_file() and str(p) not in cov:
+                 b, rel = p.read_bytes(), str(p.relative_to(scan))
+-                ex = p.suffix in EXEC_SUFFIXES
++                ex = p.suffix in EXEC_SUFFIXES or ".so" in p.suffixes     # v3 · agy ENV18-V2-N4: 판 붙은 공유 객체 (libfoo.so.1)
+                 unlisted.append({"path": rel, "size": len(b), "sha256": sha256_hex(b), "execution_relevant": ex})
+                 if ex:
+                     hold.append(f"{label}/{rel}")
+         report["observations"][label] = {
+             "scanned": str(scan), "files_not_in_any_record": len(unlisted), "unlisted": unlisted,
+             "note": "관측 — rc 판정에 쓰지 않는다 (옛 세대에 같은 관측이 없어 기준이 없다). 실행 경로 관련 (" + " ".join(EXEC_SUFFIXES)
+-                    + ") 은 adoption_hold 로 올린다 — 결과 검토에서 처분하고, 일반 잉여 파일로 묵인하지 않는다"}
++                    + " · .so.<판>) 은 adoption_hold 로 올린다 — 결과 검토에서 처분하고, 일반 잉여 파일로 묵인하지 않는다"}
+     report["adoption_hold"] = bool(hold)
+     report["adoption_hold_reasons"] = hold
+     used = {(k.split("/", 1)[1], c["path"]) for k, r in report["dists"].items() for c in r["changed_rows"] if c["kind"] == "declared"}
