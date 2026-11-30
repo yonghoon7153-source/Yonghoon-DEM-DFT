@@ -18737,12 +18737,16 @@
   {
    "id": "SELF-204",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "메인 세션 자체 (11-30 새벽 · 정본 커밋이 fatal: cannot exec /tmp/code-sign 으로 실패 · 재커밋 내용 대조)",
    "opened_in": "docs/session_20260923_progress.md",
    "title": "디스크 정리 중 /tmp 를 나이 조건으로 통째 지움 (find /tmp -maxdepth 1 -mmin +360 · 3,882 개) — 커밋 서명 도구 /tmp/code-sign 까지 지워 litdb 정본 커밋 실패 · 되살림 (원 위치로 링크) · 이어서 status.tsv 를 git checkout -- (= index 에서 되돌림) 로 되돌려 첫 재커밋에 다른 변경 · 틀린 상태 줄이 섞임 → push 전 reset --soft 로 되돌려 다시 커밋",
-   "note": "영향 = push 된 기록 0 · 게이트 1 조각 영향 0 · 원 시험 폴더 외 지운 것 중 되살릴 것 = 서명 도구 하나 (환경 관리자 원본에 링크) · 고침 = 절차: 지울 때는 이름 붙은 시험 찌꺼기 폴더만 · 그 폴더를 쓰는 프로세스 0 확인 뒤 (11-30 오전 probe6 · q11v8 셋 = 이 꼴로 지움) · HEAD 로 되돌릴 때는 git checkout HEAD -- <파일> · claimed_fixed = 이 줄을 담은 기록 커밋 sha 로 다음 커밋에서"
+   "note": "영향 = push 된 기록 0 · 게이트 1 조각 영향 0 · 원 시험 폴더 외 지운 것 중 되살릴 것 = 서명 도구 하나 (환경 관리자 원본에 링크) · 고침 = 절차: 지울 때는 이름 붙은 시험 찌꺼기 폴더만 · 그 폴더를 쓰는 프로세스 0 확인 뒤 (11-30 오전 probe6 · q11v8 셋 = 이 꼴로 지움) · HEAD 로 되돌릴 때는 git checkout HEAD -- <파일> · claimed_fixed = 이 줄을 담은 기록 커밋 sha 로 다음 커밋에서",
+   "claimed_fixed_sha": "1c6a9eabd",
+   "evidence_tests": [
+    "docs/session_20260923_progress.md 11-30 줄 — 지울 때 = 이름 붙은 시험 찌꺼기 폴더만 · 쓰는 프로세스 0 확인 뒤 · HEAD 로 되돌릴 때 = git checkout HEAD -- <파일>"
+   ]
   },
   {
    "id": "SELF-205",
@@ -18762,12 +18766,16 @@
   {
    "id": "SELF-206",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "PV3 처분 조수 (내부 · 11-30 · 코드 판독 = 문서 3 §4 관찰 줄) · 메인 세션 크기 추정 (payload 정규화 ↔ 뷰어 다시 나눔 · SELF-45 기록 대조)",
    "opened_in": "docs/reviews/rint2_current_density_figure_design_20261129.md",
-   "title": "(관찰 · 코드 판독 · 실 payload 대조 전) SELF-45 고침 P-2 의 \"컬러바 정규화도 같은 값으로 (라벨과 색이 같은 것을 가리키게)\" 가 웹앱 뷰어에 닿지 않았다 — payload 는 점 값을 장 전수 p99.8 로 나눠 싣는데 (scripts/mpm_webapp_payload.py L2608–2612 · 이온 L3066–3068) 뷰어 buildField 가 그 값을 다시 점군 p99.8 (hi2 · webapp/static/js/viewer3d.js L10008 · 07-14 부터 그대로) 로 나눈다 → 칠해진 색 = SELF-45 이전과 같음 · 눈금만 장 p99.8 → 다시 그린 원고 S14 · S15 (지금 판 S16 · S17) 의 눈금이 색 꼭대기보다 약 3 배 낮게 적혔을 수 있다 (전자 SBE 1447/435.1 = 3.33 · DBE 1189/375.8 = 3.16 · docs/reviews/focus_top_defect_20260922.md L786–790 · 같은 점군)",
-   "note": "σ · 판정 · payload 값 무영향 (그림 색 ↔ 눈금 대응만) · 덧붙임 = p99.8 기준 모드의 눈금 표지는 σ_eff 큰 침대 쪽을 고른다 (viewer3d.js L10340–10341 · 이온은 천장 침대와 다를 수 있음 · 09-22 주석의 SBE 0.886 vs DBE 0.873 A/cm² = 약 1.5 %) · 확인 = payload 한 줄 명령 (점군 값의 p99.8 = 어긋남 배 · 1저자 WSL) · 고침 안 = 수정 계획 §8 Q5 (가) 뷰어가 percentile_basis = full_field payload 는 다시 나누지 않음 (옛 payload = 옛 동작 · 시험 먼저) → 원고 그림 최종 16 팔 값으로 다시 렌더 · 새 j_e · j_ion 그림 = 같은 정의 (문서 3 §4) · 1저자 결정 전"
+   "title": "(1저자 11-30 WSL 실측으로 확인) SELF-45 고침 P-2 의 \"컬러바 정규화도 같은 값으로 (라벨과 색이 같은 것을 가리키게)\" 가 웹앱 뷰어에 닿지 않았다 — payload 는 점 값을 장 전수 p99.8 로 나눠 싣는데 (scripts/mpm_webapp_payload.py L2608–2612 · 이온 L3066–3068) 뷰어 buildField 가 그 값을 다시 점군 p99.8 (hi2 · webapp/static/js/viewer3d.js L10008 · 07-14 부터 그대로) 로 나눈다 → 칠해진 색 = SELF-45 이전과 같음 · 눈금만 장 p99.8 → 다시 그린 원고 S14 · S15 (지금 판 S16 · S17) 의 눈금이 색 꼭대기보다 약 3 배 낮게 적혔을 수 있다 (전자 SBE 1447/435.1 = 3.33 · DBE 1189/375.8 = 3.16 · docs/reviews/focus_top_defect_20260922.md L786–790 · 같은 점군)",
+   "note": "σ · 판정 · payload 값 무영향 (그림 색 ↔ 눈금 대응만) · 덧붙임 = p99.8 기준 모드의 눈금 표지는 σ_eff 큰 침대 쪽을 고른다 (viewer3d.js L10340–10341 · 이온은 천장 침대와 다를 수 있음 · 09-22 주석의 SBE 0.886 vs DBE 0.873 A/cm² = 약 1.5 %) · 확인 = payload 한 줄 명령 (점군 값의 p99.8 = 어긋남 배 · 1저자 WSL) · 고침 안 = 수정 계획 §8 Q5 (가) 뷰어가 percentile_basis = full_field payload 는 다시 나누지 않음 (옛 payload = 옛 동작 · 시험 먼저) → 원고 그림 최종 16 팔 값으로 다시 렌더 · 새 j_e · j_ion 그림 = 같은 정의 (문서 3 §4) · 1저자 결정 전 · ✅ 확인 (1저자 11-30 WSL · numpy 없는 판독): 뷰어가 다시 나누던 점군 p99.8 = SBE 전자 3.326 · DBE 전자 3.163 · SBE 이온 2.305 · DBE 이온 2.277 (= SELF-45 비 1447/435.1 · 1189/375.8 · 26.75/11.61 · 25.86/11.35) · 고침 = 1저자 11-30 Q5 (가) — 뷰어 _fieldColorDenom (percentile_basis full_field = 다시 나누지 않음 · 옛 payload = 옛 동작) · 시험 먼저 (고치기 전 0/5 → 9/9) · 게이트 단계 129 · 다음 = WSL 웹앱 갱신 뒤 원고 S16 · S17 최종 16 팔 값으로 다시 렌더 (1저자)",
+   "claimed_fixed_sha": "5905135f9",
+   "evidence_tests": [
+    "webapp/test_field_color_denominator.py (고치기 전 0/5 → 9/9 · 게이트 단계 129)"
+   ]
   }
  ]
 }
