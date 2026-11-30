@@ -1,0 +1,521 @@
+{
+ "slug": "becker2025_li_purity_stripping_solid_state",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+  "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Electrodeposition of a lithium layer. Voltage proﬁle during lithium elec- trodeposition at the steel|LPSCl interface using a current density of 50 µA cm−2 and schematic of the used cell setup steel|LPSCl|LiLP|steel before and after the lithium deposition. Herein LiLP is a lithium foil with low purity and LiD the electrodeposited lithium.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.1,
+    505.5,
+    567.2,
+    689.7
+   ],
+   "w": 1114,
+   "h": 768,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.85,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Measurement of the impurity content of various lithium samples. a Acquired XPS spectra of LiLP, LiHP and electrodeposited LiD. b Calculated sodium content from the XPS analysis. In case of LiHP and LiD, sodium impurities are below the detection limit, which is why only error bars are given. The error is ± 0.03 at% in all measurements, which is the detection limit of sodium within a lithium matrix using Al Kα radiation based on the work of A. Shard42. c ToF-SIMS depth proﬁles of LiLP, LiHP and electrodeposited LiD. The intensity of the signals was normalized to",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    504.0,
+    428.5
+   ],
+   "w": 1960,
+   "h": 1608,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.892,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Analysis of residues on the solid electrolyte surface after lithium stripping. a XPS spectra of a pristine LPSCl surface on the left (in blue) and of an LPSCl surface that was in contact with LiLP CE during stripping on the right (in red). b ToF-SIMS depth proﬁles of a pristine LPSCl surface on the left and an LPSCl surface that was in contact with LiLP CE during stripping on the right. The intensity of the signals wasnormalizedto the total counts. The LPSCl surfaceafter deposition was analyzed ex-situ after stripping 12 mAh cm−2 of LiLP in a reservoir-free cell (see Fig. 1).",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    223.5,
+    300.9,
+    463.2
+   ],
+   "w": 1114,
+   "h": 999,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.801,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | The inﬂuence of the impurity content on the accesible lithium capacity during stripping. Voltage proﬁles during stripping of lithium until pore formation in symmetrical Li|SE|Li cells. Cells using LLZO as SE are depicted with dotted lines.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    571.5,
+    358.1,
+    704.9
+   ],
+   "w": 1352,
+   "h": 557,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.877,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Impedance analysis of the different lithium samples during stripping. a Evolution of the impedance during stripping for the LiHP|LPSCl|LiHP sample showing all cycles in Bode representation (phase angle Θ versus relaxation time τ) in the upper part of the plot and selected cycles in Nyquist representation in the lower part of the plot. The characteristic frequency of the semicircle is marked with",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    42.8,
+    546.5,
+    444.3
+   ],
+   "w": 2138,
+   "h": 1674,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.69,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 | Impact of lithium purity in (reservoir-free) solid-state batteries. Scheme of the puriﬁcation of lithium when using single-ion conducting SEs. a Voltage proﬁle during lithium stripping for two different lithium samples, one with a high",
+   "rotated_deg": 0,
+   "bbox": [
+    33.7,
+    71.0,
+    516.7,
+    295.1
+   ],
+   "w": 2013,
+   "h": 935,
+   "dpi": 300,
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.566,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Optical images of a steel working electrode and a Li6PS5Cl pellet surface after electrodeposition. Please note that this sample was used for reproduction of experiments and is not the same one that was analyzed using XPS and SIMS within the manuscript. In parts where no lithium deposition has taken place, the shiny steel electrode can still be seen. However, most of the electrode is covered with residuals of Li6PS5Cl which adheres to the electrodeposited lithium. On the pellet surface some grey residuals of lithium or SEI products can be seen. Chipped edges on the pellet were produced during cell disassembly. This sample was analyzed ex-situ after electrodeposition of 1 mAh cm−2 lithium at a current density of 50 µA cm−2 in a reservoir-free cell system on a steel electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    125.8,
+    547.6,
+    572.4
+   ],
+   "w": 2072,
+   "h": 1861,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.604,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: The influence of argon cluster sputtering on the acquired XPS spectra. The image on the left displays the acquired XPS spectra after the given sputtering times and acceleration voltages. Three sputter steps with an acceleration voltage of the argon clusters of 10 kV were conducted. After that, one additional sputtering step with an acceleration voltage of 20 kV was conducted. The image on the right displays the calculated sodium content (in at%) in dependence of the sputtering time.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    459.4
+   ],
+   "w": 2071,
+   "h": 1705,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.54,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: XPS analysis of different samples based on the Na 1s signal. Acquired Na 1s XPS spectra for the different lithium samples LiLP, LiHP and LiD on the left. The corresponding sodium concentrations in at%, calculated from the Na 1s spectra on the left, are depicted on the right. The given error bars are based on the work of A. Shard2, and indicate an error of 0.03 at% in all cases. In the case of LiD no significant Na 1s signal is detectable. Therefore, only the error bars can be seen. LiD was analyzed ex-situ after electrodeposition of 12 mAh cm−2 lithium at a current density of 50 µA cm−2 in a reservoir-free cell system on a steel electrode (see Figure 1)",
+   "rotated_deg": 0,
+   "bbox": [
+    50.4,
+    50.4,
+    547.6,
+    291.4
+   ],
+   "w": 2072,
+   "h": 1005,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.801,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Sodium precipitates within a LiLP electrode. EDX analysis of a crater inside a LiLP metal electrode, being attached to a LPSCl pellet. As visible from the acquired EDX maps marked with red rectangles within the electron image, sodium is found in the form of a few m sized regions inside the lithium foil. Spectrum 2 on the right side shows that the brighter appearing particles inside the lithium foil are in fact sodium precipitates. However, as visible from spectrum 1, a sodium signal is also found in areas of the sample where no such precipitates are directly visible. The sample was analyzed ex-situ after stripping of 5 mAh cm−2 LiLP at a current density of 100 µA cm−2 in a symmetrical LiLP|LPSCl|LiLP system.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    548.4
+   ],
+   "w": 2072,
+   "h": 2076,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.511,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: EDX analysis of a LiHP electrode. EDX analysis of a crater inside a LiHP electrode, being attached to a LPSCl pellet. As visible from the acquired EDX maps marked with red rectangles within the electron image, no sodium is found inside the lithium foil. This is further supported by two point spectra acquired in different locations inside the lithium foil. In both cases no sodium signal is found. As visible from spectrum 2, the white appearing particles within the lithium foil show a very intense oxygen signal, possibly due to some degradation products or artefacts from ion milling. The sample was analyzed ex-situ after stripping of 5 mAh cm−2 LiHP at a current density of 100 µA cm−2 in a symmetrical LiHP|LPSCl|LiHP system.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    487.0
+   ],
+   "w": 2071,
+   "h": 1820,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.593,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Phase diagram of the binary Li-Na system. The binary phase diagram of the Li-Na system is shown on the left. The magnified section on the right highlights the low sodium regime, revealing a monotectic at a sodium content of 3.4 at%. Reproduced and modified from Zhang et al.3 Copyright 2003 Elsevier.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.4,
+    50.4,
+    547.6,
+    328.3
+   ],
+   "w": 2072,
+   "h": 1159,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.942,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Residue analysis on the LLZO surface after LiLP stripping using XPS and ToF-SIMS. (a) Optical images of a LLZO surface after lithium stripping using a LiLP|LLZO|LiLP cell. The lithium electrode was removed after pore formation (i.e., contact loss) occurred, grey residues remain where the lithium electrode was. (b) SIMS depth profile conducted on the gray residues (straight line) and the pristine beige LLZO surface (dotted line). (c) XPS measurements on the two aforementioned areas. CPS: counts per second. The sample was analyzed ex-situ after stripping LiHP at a current density of 100 µA cm−2 in a symmetrical LiLP|LLZO|LiLP cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    85.2,
+    547.6,
+    474.2
+   ],
+   "w": 2071,
+   "h": 1622,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.663,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: Residue analysis on the LLZO surface after LiLP stripping using EDX. Top-view SEM and EDX analysis of a LLZO surface after being in contact with either LiLP (top images) / LiHP (bottom images) during lithium stripping (see Figure 4). The area, where the lithium electrode was in contact with the LLZO pellet can be seen in the left SEM images. The EDX map of the Na Kα1,2 signal on the right shows an increased intensity in the area where the LiLP electrode was in contact with the LLZO pellet. Conversely, for the LiHP electrode a homogeneous signal is visible, being only due to noise. Please note that the intensities of the two Na Kα1,2 signals have not been normalized with each other and therefore the intensities between the two images are not comparable. The sample was analyzed ex-situ after stripping LiLP or LiHP at a current density of 100 µA cm−2 for different capacities in s",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    385.0
+   ],
+   "w": 2072,
+   "h": 1395,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.294,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 9,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Electrodeposition of LiD for stripping experiments. Voltage profile during electrodeposition of LiD for the subsequent stripping experiment (see also Figure 4). Electrodeposition is conducted with a current density of 100 µA cm−2 at an external pressure of 15 MPa. 9",
+   "rotated_deg": 0,
+   "bbox": [
+    50.4,
+    534.7,
+    547.6,
+    711.8
+   ],
+   "w": 2072,
+   "h": 739,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.842,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 10,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: Impedance analysis of symmetrical Li|LPSCl|Li cells. Impedance spectra of three different Li|LPSCl|Li cells before and during lithium stripping in Nyquist representation. The cell setups with different lithium electrodes (LiLP, LiHP, and LiD) are depicted above. As marked with the text, the first impedance spectra were recorded before applying a current using PEIS. The following spectra were recorded during the stripping process with an applied current of 100 µA cm−2 using GEIS. The times at which the spectra were recorded are given in fractions of the total stripping capacity QStripping.Max. Please consider the different scalings of the graphs.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    76.3,
+    547.6,
+    524.4
+   ],
+   "w": 2072,
+   "h": 1868,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.879,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 11,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: Impedance analysis of symmetrical Li|LLZO|Li cells. Impedance spectra of the symmetrical Li|LLZO|Li cells before and during lithium stripping in Nyquist representation. The cell setups with different lithium samples are depicted above. As marked with the text, the first impedance spectra were recorded before applying a current using PEIS. The following spectra were recorded during the stripping process with an applied current of 100 µA cm−2 using GEIS. The times at which the spectra were recorded are given in fractions of the total stripping capacity QStripping.Max. Please consider the different scalings.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    468.5
+   ],
+   "w": 2071,
+   "h": 1743,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.912,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 12,
+   "file": "fig_S12.png",
+   "caption": "Figure S12: Reproduced cells using LPSCl as SE. Stripping curves of the cell systems examined using LPSCl as solid electrolyte. Three cells of type LiLP|LPSCl|LiLP, LiHP|LPSCl|LiHP and LiLP|LPSCl|LiD are shown. The respective cell system is shown schematically next to the corresponding stripping curves. In all cases a current density of 100 µA cm−2 was used for lithium stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    387.4
+   ],
+   "w": 2071,
+   "h": 1405,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 13,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Reproduced cells using LLZO as SE. Stripping curves of the cell systems examined using LLZO as solid electrolyte. Three cells of type LiLP|LLZO|LiLP and LiHP|LLZO|LiHP are shown. The respective cell system is shown schematically next to the corresponding stripping curves. In all cases a current density of 100 µA cm−2 was used for lithium stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    393.1
+   ],
+   "w": 2071,
+   "h": 1429,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 14,
+   "file": "fig_S14.png",
+   "caption": "Figure S14: Pore morphology analysis of different lithium samples. Top-view SEM analysis of the stripped LiLP and LiHP electrodes from Figure 4 after contact loss. On the left side the LiLP electrode can be seen, showing domains where seemingly remains of lithium are still present. On the right side the LiHP electrode can be seen, showing almost no remaining lithium spots. The different panels show different magnifications. The sample was analyzed ex-situ after stripping LiLP or LiHP at a current density of 100 µA cm−2 for different capacities in symmetrical Li|LLZO|Li systems (see Figure 4).",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    504.0
+   ],
+   "w": 2072,
+   "h": 1891,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.49
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 15,
+   "file": "fig_S15.png",
+   "caption": "Figure S15: EDX analysis of a stripped LiLP electrode. Top-view SEM and EDX analysis of the stripped LiLP electrode from the LiLP|LLZO|LiLP cell from Figure 4. On the left a SEM picture can be seen, showing some residual lithium after pore formation. The EDX map of the Na Kα1,2 signal on the right shows an enrichment of sodium where lithium remains. The sample was analyzed ex-situ after stripping LiLP at a current density of 100 µA cm−2 for 0.48 mAh cm−2 in a symmetrical LiLP|LLZO|LiLP systems (see Figure 4).",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    50.4,
+    547.6,
+    283.2
+   ],
+   "w": 2071,
+   "h": 971,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.431
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 15,
+   "file": "fig_S16.png",
+   "caption": "Figure S16: Cross-section analysis of the steel|LPSCl interface after electrodeposition. Cross- section of a LiD|LPSCl interface similar to the sample from Figure 4. As highlighted with the dashed rectangle and with a higher magnification in the right image, dendritic structures are visible near the surface of the solid electrolyte. This sample was analyzed ex-situ after electrodeposition of 5 mAh cm−2 lithium at a current density of 100 µA cm−2 in a reservoir-free cell system on a steel electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.6,
+    401.8,
+    547.6,
+    633.4
+   ],
+   "w": 2072,
+   "h": 966,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.171
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Summary of impurities in the two different commercially available lithium samples LiLP and LiHP. Contents of impurity elements are given in ppm and are based on the manufacturer's specifications. Impurity Content in LiLP / ppm Content in LiHP / ppm Al 5 5 Ca 400 300 Fe 50 55 K 80 80 Na 7000 820 Si 10 14",
+   "rotated_deg": 0,
+   "bbox": [
+    51.6,
+    53.6,
+    546.6,
+    261.9
+   ],
+   "w": 2063,
+   "h": 869,
+   "dpi": 300,
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "blank": 0.931
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

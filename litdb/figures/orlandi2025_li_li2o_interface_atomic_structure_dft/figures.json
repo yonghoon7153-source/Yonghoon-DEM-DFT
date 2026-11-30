@@ -1,0 +1,220 @@
+{
+ "slug": "orlandi2025_li_li2o_interface_atomic_structure_dft",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Initial [i] and relaxed [ii] interface structures of Li2O/Li for (a) (110)/(100), (b) (110)/(111), (c) (100)/(100) O-terminated, (d) (100)/(100) Li-terminated, (e) (111)/(111) O-terminated, and (f) (111)/(111) Li-terminated configurations. Li atoms are colored purple, and O atoms are colored red.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    311.4,
+    561.5,
+    548.0
+   ],
+   "w": 1051,
+   "h": 987,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.837
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Positions of Li atoms in the first layer of bulk Li relative to O atoms in the first layer of Li2O for (a) Li2O(110)/Li(100) and (b) Li2O(110)/Li(111).",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    297.5,
+    174.7
+   ],
+   "w": 1051,
+   "h": 502,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Showing (a) the Li2O(110)/LiFCC(110)/Li(100) interface and (b) Li atom positioning over O atoms in the interface layers. In panel (a), Li atoms outside of Li2O are colored green for FCC, blue for BCC, and white for nonbulk.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    213.5,
+    297.5,
+    351.9
+   ],
+   "w": 1051,
+   "h": 578,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.807
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Showing (a) Bader charge analysis and (b) charge density difference for the Li2O(110)/LiFCC(110)/Li(100) interface. In panel (b), regions are green or blue if the charge density difference is positive or negative, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    54.4,
+    561.5,
+    347.5
+   ],
+   "w": 1051,
+   "h": 1222,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.853
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 4,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Showing (a) Bader charge analysis and (b) charge density difference for the Li2O(100)/Li(100) interface.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    396.5,
+    561.5,
+    711.3
+   ],
+   "w": 1051,
+   "h": 1313,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.834
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Li−O bond lengths in Li2O for (a) Li2O(110)/LiFCC(110), (b) Li2O(100)/Li(100), (c) Li2O(110) free surface, and (d) Li2O(100) free surface configurations. The layer indices in panels (a) and (b) were counted incrementally from the Li2O free surface toward the Li2O/Li interface, while in panels (c) and (d) from the Li2O free surface toward the bulk center. top of O atoms. Using Bader charge analysis,43−46 the charge per atom is revealed, and a charge density difference visualized using VESTA47 shows how the charge moves when the two materials come into contact, as shown in Figure 4. strain and low-index surfaces. The relaxed configuration of LiFCC(110)/Li(100) can be combined with the relaxed Li2O from the Li2O(110)/LiFCC(110) configuration. This total configuration shown in Figure 3a can itself be relaxed to give an interface energy calculation for Li2O(110)/LiFCC(110)/ Li(100).",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    319.7
+   ],
+   "w": 2151,
+   "h": 1107,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.971
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1. Lowest Strain Interfaces for Low-Index Li2O and Li",
+   "rotated_deg": 0,
+   "bbox": [
+    310.4,
+    364.3,
+    560.5,
+    445.4
+   ],
+   "w": 1043,
+   "h": 339,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.768
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 3,
+   "file": "tab_2.png",
+   "caption": "Table 2. DFT Surface Energies for Li and Li2O with Literature Comparison",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    604.0,
+    286.9,
+    755.6
+   ],
+   "w": 1003,
+   "h": 633,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.863
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 3,
+   "file": "tab_3.png",
+   "caption": "Table 3. Interface Energies with and without Strain Energy for the Different Li2O/Li Configurations interface energy Li2O/Li orientations at number of atoms interface energy without strain [J/m2] [J/m2] interface (110)/(100)a 604 0.749 0.736 (110)/(111)a 564 0.677 0.669 (100)/(100) (O-term) 614 O-rich: −3.171 −3.222 Li-rich: 1.396 1.345 (100)/(100) (Li-term) 542 O-rich: 5.768 5.715 Li-rich: 1.211 1.158 (111)/(111) (O-term) 342 O-rich: −1.262 −1.310 Li-rich: 4.288 4.240 (111)/(111) (Li-term) 414 0.999 0.955 aThis supercell also experienced significant shear deformation.",
+   "rotated_deg": 0,
+   "bbox": [
+    310.4,
+    133.1,
+    556.6,
+    310.1
+   ],
+   "w": 1026,
+   "h": 739,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.769
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 4,
+   "file": "tab_4.png",
+   "caption": "Table 4. Strain Energies for Li2O/Li Configurations strain energy [J/m2]",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    401.7,
+    292.5,
+    509.7
+   ],
+   "w": 1026,
+   "h": 451,
+   "dpi": 300,
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "blank": 0.675
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ]
+}

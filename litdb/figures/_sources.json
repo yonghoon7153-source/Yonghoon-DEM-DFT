@@ -292,6 +292,14 @@
    "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf"
   ]
  },
+ "becker2025_li_purity_stripping_solid_state": {
+  "figures": 23,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c5. Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf",
+   "c5. Sup) Purity_of_lithium_metal_electrode_and_its_impact_on_lithium_stripping_in_solid-state_batteries.pdf"
+  ]
+ },
  "becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free": {
   "figures": 29,
   "generated": "2026-11-24",
@@ -3424,6 +3432,13 @@
    "04e0e1fd-60._Random_loose_packings_of_uniform_spheres_and_the_dilatancy_onset.pdf"
   ]
  },
+ "orlandi2025_li_li2o_interface_atomic_structure_dft": {
+  "figures": 10,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c7. Atomic_Structure_of_the_Lithium_Lithium_Oxide_Interface_from_First_Principles.pdf"
+  ]
+ },
  "otani2023_ionic_conductivity_path_resistance_separation_model": {
   "figures": 7,
   "generated": "2026-10-13",
@@ -4377,6 +4392,14 @@
   "generated": "2026-09-09",
   "pdfs": [
    "7eca4ae9-91._Finetuning_MLIP_foundation_models_strategies_for_accuracy_and_transferability.pdf"
+  ]
+ },
+ "tong2025_nondeposition_solid_solution_li_alloy_anode": {
+  "figures": 23,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf"
   ]
  },
  "torii2025_lpscl_mechanical_anisotropy_dft": {

@@ -1,0 +1,533 @@
+{
+ "slug": "tong2025_nondeposition_solid_solution_li_alloy_anode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+  "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Selection criteria for Li-based metal anodes and a comparison of LiGa with typical LiIn and Li anodes. (b) Galvanostatic voltage−capacity profile of the Ga−Li6PS5Cl−Li half-cell; inset pictures display the different processabilities between Ga and LiGa.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    464.6,
+    297.5,
+    694.4
+   ],
+   "w": 1051,
+   "h": 959,
+   "dpi": 300,
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.557,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Schematic illustration, XRD patterns, and optical images of (a, c) LiGa ingots and (b, d) LiGa powders. SEM images and EDS mapping of (e) LiGa ingots, (f) LiGa powders, and (g) LiGa pellets. (h) Density and (i) available capacity of various LiGa pellets. (j) Voltage curves of Li3.4Si anode and LiGa anode. milling, the mechanically synthesized LiGa powder has the advantages of atomic mixing uniformity and particle size of ∼10−20 μm (Figure 2f, Figure 2g, and Figure S2). As shown in Figure 2b and Figure 2d, the LiGa powder was pressed into a flat and dense electrode, and its thickness and capacity also showed a wide adjustable range. As shown in Figure 2h, the thickness of the LiGa pellets increases from 280 to 1090 μm as their weight increases from 80 to 240 mg and their density is maintained above 71%. When the amount of LiGa used as working electrode in LiGa−Li6PS5Cl−Li half-c",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    613.9
+   ],
+   "w": 2151,
+   "h": 2332,
+   "dpi": 300,
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.643,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. (a) XRD Rietveld refinement of LiGa. (b) In situ XRD measurement, (c) GITT curve, and (d) lithiation curves with (d1)−(d4) cross-sectional SEM images of the LiGa−Li6PS5Cl−Li half-cell. Schematic illustrations and voltage curves of (e1)−(e2) Li−Li6PS5Cl−Li and (f1)−(f2) LiGa−Li6PS5Cl−LiGa symmetric cells at step-increased current. 12 mAh, far from the theoretical capacity (27 mAh), which shows that the LiGa electrode gives higher reversible activity. revealed the mechanism of structural changes during the lithiation processes by in situ XRD measurements (Figure 2b) for comparison with the behavior of Li+/Li0 redox upon continuous and uneven dissolution/deposition of the Li metal anode. In the initial lithiation stage, the characteristic peak intensity of the LiGa crystals in the pellet gradually decreased with the increasing depth of lithiation. A large amount of Li atoms rapidl",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    602.8
+   ],
+   "w": 2151,
+   "h": 2286,
+   "dpi": 300,
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.725,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. (a) Schematic illustration and SEM images of the LiCoO2−Li6PS5Cl−LiGa full-cell. (b) EIS spectra of LiCoO2−Li6PS5Cl−LiGa and LiCoO2−Li6PS5Cl−Li full-cells. (c) Charging/discharging curves and (d) rate performance of the LiCoO2−Li6PS5Cl−LiGa full-cell. (e) Cyclic performance of the LiCoO2−Li6PS5Cl−LiGa full-cell. Meanwhile, with the phenomenon that Li atoms gradually occupy the tetrahedral gap in LiGa, the size of LiGa unit cells thus gradually expanded as the a axis increased from 6.6 to 6.8 Å. SEI cannot suppress lithium dendrite growth. Using a LiGa alloy anode with a stable lithium solid-solution can suppress void or dendrite formation at the LiGa/Li6PS5Cl interface. Thus, a LiGa/Li6PS5Cl/LiGa cell can be stably charged/ discharged with 7.1 mA·cm−2 for a low polarization at 689 mV. At the LiGa/Li6PS5Cl interface, the LiGa anode undergoes a single-phase solid solution reactio",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    440.1
+   ],
+   "w": 2151,
+   "h": 1608,
+   "dpi": 300,
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.781,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (a) Voltage profile of the LiGa−Li6PS5Cl−LiGa symmetric cell. (b) Schematic illustration and SEM images of the LiCoO2− Li6PS5Cl−LiGa full-cell. (b) Comparison of symmetric cell performance in recent demonstrations with our work. EIS spectra and cross- section SEM images of the LiGa/Li6PS5Cl interface before (c) and after (d) cycling over 6000 h. (e) AIMD simulations of the Li6PS5Cl/LiGa interface at 300 K. Voltage profile of the symmetric cell using (f) Li3InCl6 electrolyte, (g) LAGP electrolyte, and (h) PEO electrolyte. the lowest impedance of ∼130 Ω. As the ASLMB prepared with the LiGa anode showed high reversibility during charging/discharging at 3.0−4.2 V, the performance of the LiCoO2−Li6PS5Cl−LiGa cell was evaluated, and high areal capacities of ∼3.5−0.9 mAh·cm−2 at ∼0.35−7.13 mA·cm−2 favorable Li intercalation mechanism and dual conductivity. In terms of four critical pa",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    54.4,
+    561.5,
+    454.3
+   ],
+   "w": 2151,
+   "h": 1667,
+   "dpi": 300,
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.758,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 6,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Additional experimental materials, including photographs of experimental setup: The uneven surface and phases of the ingot sample. SEM images of LiGa ingot.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    66.6,
+    524.9,
+    340.5
+   ],
+   "w": 1883,
+   "h": 1142,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.155,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Additional experimental materials, including photographs of experimental setup: The uniform powder sample obtained by heating-milled of the ingot. SEM images of LiGa powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    66.3,
+    524.9,
+    340.5
+   ],
+   "w": 1883,
+   "h": 1143,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.195,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Additional experimental details, including photographs of experimental setup: Electrochemical performance of the prepared LiGa electrodes. The de-lithiation curves of electrodes using (a) 80 mg, (b) 100 mg, (c) 120 mg, (d) 160 mg, and (e) 240 mg of LiGa powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    71.8,
+    524.9,
+    306.2
+   ],
+   "w": 1883,
+   "h": 977,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Additional experimental details, including photographs of experimental setup: Atomic scheme of theoretical LiGa crystalline cell. The unit cell of LiGa.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    73.4,
+    524.9,
+    335.6
+   ],
+   "w": 1883,
+   "h": 1094,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.861,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Additional experimental details, including photographs of experimental setup: Theoretical diffraction peaks of LiGa crystalline. The calculated XRD pattern of LiGa.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    70.0,
+    524.9,
+    401.5
+   ],
+   "w": 1883,
+   "h": 1382,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.961,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 11,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Additional experimental details, including photographs of experimental",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    69.4,
+    524.9,
+    214.4
+   ],
+   "w": 1883,
+   "h": 605,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.909,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Additional experimental methods, including photographs of experimental setup: The changes of elemental conditions at LiGa/LPSC interface before and after cycle. The XPS spectra of LiGa/LPSC interface before (green lines) and after (blue lines)",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    66.6,
+    524.9,
+    184.5
+   ],
+   "w": 1883,
+   "h": 492,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.901,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Additional calculation details, including figures of experimental setup: The",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    70.9,
+    524.9,
+    213.5
+   ],
+   "w": 1883,
+   "h": 595,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.79,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Additional calculation details, including figures of experimental setup: The",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    73.1,
+    524.9,
+    211.3
+   ],
+   "w": 1883,
+   "h": 577,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.794,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Additional calculation details, including figures of experimental setup:",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    70.3,
+    524.9,
+    214.1
+   ],
+   "w": 1883,
+   "h": 599,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.792,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Additional calculation details, including figures of experimental setup: The bonding length of P-S in [PS4] group of Li6PS5Cl during electrochemistry. RDF (Radial distribution functions) evolutions of P-S bond during the simulation at 300 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    72.4,
+    524.9,
+    492.9
+   ],
+   "w": 1883,
+   "h": 1753,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.369,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Additional calculation details, including figures of experimental setup: The bonding length of P-S in [PS4] group of Li6PS5Cl during electrochemistry. RDF (Radial distribution functions) evolutions of P-S bond during the simulation at 450 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    72.4,
+    524.9,
+    492.9
+   ],
+   "w": 1883,
+   "h": 1753,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.369,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 19,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Additional calculation details, including figures of experimental setup: The bonding length of P-S in [PS4] group of Li6PS5Cl during electrochemistry. RDF (Radial distribution functions) evolutions of P-S bond during the simulation at 600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    72.4,
+    524.9,
+    492.9
+   ],
+   "w": 1883,
+   "h": 1753,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.369,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 21,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Additional calculation details, including figures of experimental setup: The phase evolution of LiGa and LPSC at the interfacial position upon static contact time. Simulated XRD patterns of the LiGa/LPSC interface after AIMD at 300 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    72.6,
+    524.9,
+    336.5
+   ],
+   "w": 1883,
+   "h": 1101,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.324,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 22,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Additional calculation details, including figures of experimental setup: The phase evolution of LiGa and LPSC at the interfacial position upon static contact time. Simulated XRD patterns of the LiGa/LPSC interface after AIMD at 450 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    72.6,
+    524.9,
+    336.5
+   ],
+   "w": 1883,
+   "h": 1101,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.325,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 23,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Additional calculation details, including figures of experimental setup: The phase evolution of LiGa and LPSC at the interfacial position upon static contact time. Simulated XRD patterns of the LiGa/LPSC interface after AIMD at 600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    71.9,
+    524.9,
+    336.7
+   ],
+   "w": 1883,
+   "h": 1104,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.327,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 24,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Additional experimental details, including figures of experimental setup: The electrochemical performance of LiGa-LPSC symmetric cells at different stack pressure. (a) Initial Nyquist plots and (b) Normalized voltage curves of LiGa-Li6PS5Cl symmetric cells at different stack pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    71.2,
+    524.9,
+    431.6
+   ],
+   "w": 1883,
+   "h": 1503,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 25,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Additional experimental details, including figures of experimental setup: The Li atom diffusion coefficient and electrical conductivity of LiGa electrode. (a)",
+   "rotated_deg": 0,
+   "bbox": [
+    73.4,
+    68.4,
+    524.9,
+    199.7
+   ],
+   "w": 1883,
+   "h": 547,
+   "dpi": 300,
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "blank": 0.959,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c6. A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "c6. Sup) A_Nondeposition_Solid-Solution_Li_Alloy_Anode_for_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
