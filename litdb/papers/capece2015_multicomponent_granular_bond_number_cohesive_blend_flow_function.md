@@ -394,6 +394,8 @@
 - 표면 에너지 · 점착 측정: [`mohammadijam2014_inverse_gas_chromatography_review`](mohammadijam2014_inverse_gas_chromatography_review.md) (IGC · Schultz) · [`begat2004_cohesive_adhesive_balance_afm_colloid_probe`](begat2004_cohesive_adhesive_balance_afm_colloid_probe.md) · [`jones2008_cohesive_adhesive_balance_carrier_dpi_performance_slightly_cohesive_optimum`](jones2008_cohesive_adhesive_balance_carrier_dpi_performance_slightly_cohesive_optimum.md) · [`johnson1971_jkr_surface_energy_contact_elastic_solids`](johnson1971_jkr_surface_energy_contact_elastic_solids.md).
 - 나노 건식 코팅 · 정렬 혼합: [`pfeffer2001_dry_particle_coating_engineered_particulates`](pfeffer2001_dry_particle_coating_engineered_particulates.md) (ref [28]) · [`hersey1975_ordered_mixing_concept`](hersey1975_ordered_mixing_concept.md).
 - 유동성 시험 (D3 앵커 쪽): [`geldart2006_powder_flowability_angle_of_repose_tester`](geldart2006_powder_flowability_angle_of_repose_tester.md) · [`molerus1975_theory_of_yield_cohesive_powders`](molerus1975_theory_of_yield_cohesive_powders.md).
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm`](jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm.md) — 표면 에너지 (IGC) + 거칠기 (AFM) → 점착력 예측을 AFM 으로 검증한 원 논문 (돌기 모형의 근거)
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders`](capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders.md) — 같은 1저자의 입상 Bond 수 → 충전 기공률 식 (10) 원 논문 (건식 코팅이 Bo 와 기공률을 바꿈)
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

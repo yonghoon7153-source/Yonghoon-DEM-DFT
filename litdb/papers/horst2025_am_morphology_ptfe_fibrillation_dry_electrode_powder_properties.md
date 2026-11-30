@@ -321,3 +321,4 @@ comparison_vs_ours_DEM: in-die 기공·out-die 체적 ER·Heckel 압축 가지�
 남의 카드에 제안할 관련 줄: [Horst et al. — 배치 혼합의 AM별 PTFE 섬유화와 CA 혼입 해석](horst2025_am_morphology_ptfe_fibrillation_dry_electrode_powder_properties.md)
 의도 대조: 일부 (공구 전력 적분은 있으나 토크 실측 없음)
 -->
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`armstrong1974_elastic_recovery_surface_area_compacted_powders`](armstrong1974_elastic_recovery_surface_area_compacted_powders.md) — 식 (5) 의 ref [23] — in-die / out-of-die 탄성 회복 정의 · 측정 시점의 원 논문

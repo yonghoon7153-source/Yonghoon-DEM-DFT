@@ -321,3 +321,4 @@ comparison_vs_ours_DEM: 탄소–SE와 전자 연결 AM–SE 접촉을 분리 �
 남의 카드에 넣을 줄: [walther2020_carbon_additive_decomposition_thiophosphate_cathode](walther2020_carbon_additive_decomposition_thiophosphate_cathode.md) — NCM 없는 VGCF/β-Li₃PS₄ CV 전후 XPS로 본 탄소측 SE 분해 (Fig. S4–S5).
 의도 대조: 채움 (전위를 가한 VGCF–β-Li₃PS₄에 한함)
 -->
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`](koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate.md) — 계면상 형성 (XPS) + 화학–역학 용량 감소 원 논문 (NCM811 · β-Li3PS4)

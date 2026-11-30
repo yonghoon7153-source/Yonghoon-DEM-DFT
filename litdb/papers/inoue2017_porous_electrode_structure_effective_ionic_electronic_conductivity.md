@@ -280,3 +280,4 @@ comparison_vs_ours_DEM: 공극 연산자와 상별·방향별 수송 검증만; 
 남의 카드에 넣을 줄: [Inoue·Kawase 2017](inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity.md) — 액상 전극 영상 RW와 양극 대칭 셀·압축 전자저항 대조
 의도 대조: 채움 (수송 방법; 후속 동일 교신은 별도 대조)
 -->
+- 🔗 인용 원 논문 카드 [메인 세션 연결 2026-11-30]: [`ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity`](ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity.md) — 대칭셀 + 전송선 모형 (TLM) 으로 다공 전극의 이온 저항 R_ion 을 재는 원 방법
