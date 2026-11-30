@@ -67,6 +67,7 @@ import inspect
 import json
 import math
 import os
+import re
 import sys
 import uuid
 from decimal import ROUND_HALF_UP, Decimal
@@ -1044,9 +1045,9 @@ def field_scale(reading, max_points=FIELD_MAX_POINTS):
     return out
 
 
-def payload_json(reading, base=None, label=None, max_points=FIELD_MAX_POINTS, qualification=None):
+def payload_json(reading, base=None, label=None, max_points=FIELD_MAX_POINTS, qualification=None, provenance=None):
     """웹앱 payload (/mpm-lab 올리기 · ⚖ 비교) — base (같은 침대 payload JSON · 없으면 뼈대) 에 그 채널 필드 · 스케일 · 기록을 붙인다
-    (base 는 바꾸지 않는다)."""
+    (base 는 바꾸지 않는다).  provenance (출처 블록 — 침대 · 킷 · env 덮어쓰기 · payload 인자) 는 기록과 field_scale 에 그대로."""
     data = copy.deepcopy(base) if base is not None else {'kind': 'mpm', 'case': label or 'rint2_current_density',
                                                          'particles': [], 'mpm_metrics': {'step3': {}}}
     if data.get('kind') != 'mpm' or 'particles' not in data:
@@ -1061,10 +1062,13 @@ def payload_json(reading, base=None, label=None, max_points=FIELD_MAX_POINTS, qu
     s3d.setdefault('vox_um', reading['vox'])
     data[fkey] = field_points(reading, max_points=max_points)
     s3d[skey] = field_scale(reading, max_points=max_points)
+    if provenance is not None:
+        s3d[skey]['provenance'] = _jsonable(provenance)
     rec = data.setdefault('rint2_current_density', {})
     rec[ch] = {'version': FIGURE_VERSION, 'field_source': reading['field_source'], 'label': label,
                'checks': _jsonable(reading['checks']), 'tables': _jsonable(reading['tables']),
-               'qualification': qualification, 'cell_j_scope': CELL_J_SCOPE, 'model_qualifier': MODEL_QUALIFIER}
+               'qualification': qualification, 'cell_j_scope': CELL_J_SCOPE, 'model_qualifier': MODEL_QUALIFIER,
+               'provenance': _jsonable(provenance)}
     return data
 
 
@@ -1086,8 +1090,8 @@ def _jsonable(x):
 
 
 # ═════════════════════════ 출력 — 단면 묶음 · 그림 ═════════════════════════
-def section_bundle(reading, label):
-    """그림 입력 — 단면 넷 (|J| A cm⁻² @ ΔV 1 V · 모집단 · sid) + 장 전수 통계 (천장) + 면 아닌 접합 몫 · 표."""
+def section_bundle(reading, label, provenance=None):
+    """그림 입력 — 단면 넷 (|J| A cm⁻² @ ΔV 1 V · 모집단 · sid) + 장 전수 통계 (천장) + 면 아닌 접합 몫 · 표 + 출처 블록 (그대로)."""
     vox = reading['vox']
     voxcm = vox * 1e-4
     J = reading['jmag'] / voxcm
@@ -1107,7 +1111,7 @@ def section_bundle(reading, label):
             'shape': list(reading['shape']), 'z_top_um': reading['z_top_um'], 'z_bot_um': reading['z_bot_um'],
             'p998_A_cm2': p998, 'j_mean_z_A_cm2': jm, 'focus_exact': p998 / max(jm, 1e-300), 'n_population': reading['stats']['n_total'],
             'nonface_sections': _nonface_sections(reading['planes'], reading['shape'], vox, reading['z_bot_um'], reading['z_top_um']),
-            'tables': _jsonable(reading['tables']), 'sections': sections}
+            'tables': _jsonable(reading['tables']), 'provenance': _jsonable(provenance), 'sections': sections}
 
 
 def save_bundle(bundle, prefix):
@@ -1245,7 +1249,9 @@ def render_figure(bundle_a, bundle_b, out_prefix, *, dpi=300):
     import matplotlib.pyplot as plt
     ceiling = max(bundle_a['p998_A_cm2'], bundle_b['p998_A_cm2'])
     ref = bundle_a if bundle_a['p998_A_cm2'] >= bundle_b['p998_A_cm2'] else bundle_b
-    ticks = focus_ticks(ref['focus_exact'])
+    #  눈금 = 웹앱 컬러바와 같은 수 — 뷰어 `_focusTicks` 는 JSON field_scale.focus_top (field_scale 의 4 자리 반올림) 을 쓴다
+    #  (옛 원고 S14 · S15 규약 · 같은 식 (p99.8 / vox_cm) / J_app → 같은 4 자리 값 · 위치 차이 = 반올림 몫뿐)
+    ticks = focus_ticks(float(f"{ref['focus_exact']:.4g}"))
     fam = _font()
     plt.rcParams.update({'font.family': fam, 'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
                          'svg.fonttype': 'none'})
@@ -1304,6 +1310,9 @@ def render_figure(bundle_a, bundle_b, out_prefix, *, dpi=300):
         for bd in (bundle_a, bundle_b):
             parts = [f"z {s['label']} (판 {s['plane_k']}): 부호 {_pct(s['signed'])} · 절대 {_pct(s['abs'])}" for s in bd['nonface_sections']]
             f.write(f"  {bd['label']}: " + ' / '.join(parts) + '\n')
+        f.write('출처 블록 (침대 · 킷 · env 덮어쓰기 · payload 인자 · 실행 폴더 — capture 가 받은 그대로):\n')
+        for bd in (bundle_a, bundle_b):
+            f.write(f"  {bd['label']}: {_provenance_line(bd.get('provenance'))}\n")
         f.write('⚠ 공동 선형 천장은 한 침대의 좁은 꼬리가 다른 침대의 대비를 눌러 보이게 할 수 있다 (설계 §6 알려진 한계).\n')
     csvp = out_prefix + '_table.csv'
     with open(csvp, 'w', newline='', encoding='utf-8') as f:
@@ -1318,11 +1327,45 @@ def render_figure(bundle_a, bundle_b, out_prefix, *, dpi=300):
             for k, vv in (bd['tables'].get('class_share_interior_planes') or {}).items():
                 w.writerow([bd['label'], bd['channel'], f'class_share:{k}', '', '', vv.get('mean'), '', '', '', '', '', ''])
     return {'png': png, 'svg': svg, 'colorbar_png': cpng, 'colorbar_svg': csvg, 'caption': cap, 'csv': csvp,
-            'ceiling_A_cm2': ceiling, 'ref_label': ref['label'], 'ticks': ticks}
+            'ceiling_A_cm2': ceiling, 'ref_label': ref['label'], 'ticks': ticks,
+            'provenance': {bd['label']: bd.get('provenance') for bd in (bundle_a, bundle_b)}}
 
 
 def _pct(x):
     return '—' if x is None else f'{100.0 * x:.2f} %'
+
+
+def _provenance_line(p):
+    """출처 블록 한 줄 — 킷 (준 그대로) · env K=V (준 순서) · payload 인자 · 실행 폴더.  없으면 표지."""
+    if not isinstance(p, dict):
+        return '출처 블록 없음 (capture 밖에서 만든 묶음)'
+    env = p.get('env_overrides') or {}
+    return (f"킷 {p.get('kit') if p.get('kit') is not None else '—'} · env "
+            + (' · '.join(f'{k}={v}' for k, v in env.items()) if env else '덮어쓰기 없음')
+            + f" · payload 인자 {' '.join(p.get('payload_argv') or []) or '—'} · 실행 폴더 {p.get('run_dir') or '—'}")
+
+
+_ENV_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*\Z')
+
+
+def parse_provenance(bed, channel, kit, env_items, payload_argv, run_dir):
+    """capture 출처 블록 — 침대 이름 · 킷 경로 (준 그대로 + 절대 · 있어야 한다) · env 덮어쓰기 (K=V · 이름 규칙 · 같은 키 두 번 = 거부 ·
+    값은 빈 글자도 그대로) · payload 인자 · 실행 폴더.  env 는 킷 러너가 payload 인자로 바꾸는 값이라 **기록만** 한다
+    (같은 칸인지 = 자격 시험 · σ 비트)."""
+    env = {}
+    for it in env_items or ():
+        if '=' not in it:
+            raise FigureRefused('PROVENANCE_ENV', f'--env {it!r} — KEY=VALUE 꼴이 아니다')
+        k, v = it.split('=', 1)
+        if not _ENV_NAME.match(k):
+            raise FigureRefused('PROVENANCE_ENV', f'--env {it!r} — 이름 {k!r} 이 환경 변수 이름 규칙 밖')
+        if k in env:
+            raise FigureRefused('PROVENANCE_ENV', f'--env {k} 가 두 번 (덮어쓰기 값이 하나여야 한다)')
+        env[k] = v
+    if kit is not None and not os.path.exists(kit):
+        raise FigureRefused('PROVENANCE_KIT', f'--kit {kit!r} 없음')
+    return {'bed': bed, 'channel': channel, 'kit': kit, 'kit_abs': (os.path.abspath(kit) if kit is not None else None),
+            'env_overrides': env, 'payload_argv': [str(x) for x in payload_argv], 'run_dir': os.path.abspath(run_dir)}
 
 
 # ═════════════════════════ CLI ═════════════════════════
@@ -1332,6 +1375,7 @@ def _summary_line(rd):
 
 
 def cmd_capture(a, payload_argv):
+    prov = parse_provenance(a.bed, a.channel, a.kit, a.env, payload_argv, a.run_dir)    # payload 를 돌리기 전에 (거부 = 아무것도 안 씀)
     os.makedirs(a.out_dir, exist_ok=True)
     prefix = os.path.join(a.out_dir, f'{a.bed}_{a.channel}')
     raw = prefix + '_payload_raw.json'
@@ -1353,12 +1397,13 @@ def cmd_capture(a, payload_argv):
     elif os.path.isfile(raw):
         with open(raw, encoding='utf-8') as f:
             base = json.load(f)
-    data = payload_json(rd, base=base, label=a.bed, max_points=a.field_max_points, qualification=qual)
+    data = payload_json(rd, base=base, label=a.bed, max_points=a.field_max_points, qualification=qual, provenance=prov)
     with open(prefix + '_payload.json', 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False)
-    save_bundle(section_bundle(rd, a.bed), prefix)
+    save_bundle(section_bundle(rd, a.bed, provenance=prov), prefix)
     with open(prefix + '_read.json', 'w', encoding='utf-8') as f:
         json.dump(_jsonable({'version': FIGURE_VERSION, 'bed': a.bed, 'channel': a.channel, 'field_source': rd['field_source'],
+                             'provenance': prov,
                              'qualification': qual, 'checks': rd['checks'], 'tables': rd['tables'],
                              'planes': {k: rd['planes'][k] for k in ('I_plane', 'bot_above', 'top_below', 'R', 'err', 'tol',
                                                                      'nonface_signed', 'nonface_abs') if k in rd['planes']},
@@ -1387,9 +1432,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Rint ② 전류밀도 그림 — 원장 읽기 · 그림 · 웹앱 payload (설계 rint2_current_density_figure_design_20261129)')
     sp = ap.add_subparsers(dest='cmd', required=True)
     c = sp.add_parser('capture', help='payload 를 이 프로세스에서 돌려 해를 붙잡고 읽는다 (인자 = -- 뒤 payload 인자 그대로)')
-    c.add_argument('--bed', required=True, help='침대 이름 (SBE · DBE · arm2 …) — 산출물 이름 앞머리')
+    c.add_argument('--bed', required=True, help='침대 이름 (SBE · DBE · arm1 · arm2 …) — 산출물 이름 앞머리 · 그림 행 이름 · 출처 블록')
     c.add_argument('--channel', required=True, choices=('electronic', 'ionic'))
     c.add_argument('--run-dir', required=True, help='payload 를 돌릴 폴더 (봉인 R 단위 팔과 같은 입력 · 상대 경로 기준)')
+    c.add_argument('--kit', default=None, help='킷 경로 (출처 블록에 준 그대로 + 절대 경로 · 있어야 한다 · 예: 부록 팔 arm2 = 새 킷)')
+    c.add_argument('--env', action='append', default=[], metavar='KEY=VALUE',
+                   help='킷 러너 env 덮어쓰기 (출처 블록에 그대로 · 여러 번 · 예: arm1 = SIGMA_SDCP_OVERRIDE=0) — 기록만 '
+                        '(payload 인자로의 변환은 -- 뒤 인자 · 같은 칸 확인 = 자격 시험)')
     c.add_argument('--out-dir', required=True)
     c.add_argument('--expect-arm-json', help='같은 칸 원 런 팔 JSON (자격 시험 = σ 비트 같음 · 다르면 그림 없음)')
     c.add_argument('--no-qualify', action='store_true', help='자격 시험 없이 (개발 자료 표지 · 판정 · 원고 그림 아님)')
