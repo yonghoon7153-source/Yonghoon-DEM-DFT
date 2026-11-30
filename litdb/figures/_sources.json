@@ -105,6 +105,13 @@
    "02976f90-99._Sup_A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
   ]
  },
+ "armstrong1974_elastic_recovery_surface_area_compacted_powders": {
+  "figures": 3,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf"
+  ]
+ },
  "arzt1982_particle_coordination_densification_spheres": {
   "figures": 6,
   "generated": "2026-10-02",
@@ -432,6 +439,13 @@
   "pdfs": [
    "Cao 2026 - Dual-binder 18 um sulfide electrolyte film (Adv Mater e74533).pdf",
    "Cao 2026 - Sup) Dual-binder 18 um sulfide electrolyte film (Adv Mater e74533) SI.pdf"
+  ]
+ },
+ "capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders": {
+  "figures": 8,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf"
   ]
  },
  "capece2015_multicomponent_granular_bond_number_cohesive_blend_flow_function": {
@@ -1613,6 +1627,13 @@
    "4b4d549e-77._Sup_Machine_learning_pipelines_for_the_design_of_solidstate_electrolytes.pdf"
   ]
  },
+ "jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm": {
+  "figures": 11,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "ea48dd90-2._Prediction_of_inter-particle_adhesion_force_from_surface_energy_and_surface_roughness.pdf"
+  ]
+ },
  "janek2016_solid_future_battery_development": {
   "figures": 3,
   "generated": "2026-11-10",
@@ -1962,6 +1983,13 @@
    "Ketter_2025_NatCommun_16_1411_resistor_network_models_Sup.pdf"
   ]
  },
+ "khakhar1997_radial_segregation_granular_mixtures_rotating_cylinders": {
+  "figures": 18,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c348d563-1._Radial_segregation_of_granular_mixtures_in_rotating_cylinders.pdf"
+  ]
+ },
  "khakhar1999_chaotic_mixing_granular_2d_tumbling_mixers_flowing_layer": {
   "figures": 63,
   "generated": "2026-11-24",
@@ -2203,6 +2231,14 @@
   "pdfs": [
    "a54f15d9-13._Mitigating_the_ion_transport_tortuosity_in_composite_cathodes_of_all-solid-state_batteries_by_wet_milling_of_the_solid_electrolyte_particles.pdf",
    "ff65464d-13._Sup_Mitigating_the_ion_transport_tortuosity_in_composite_cathodes_of_all-solid-state_batteries_by_wet_milling_of_the_solid_electrolyte_particles.pdf"
+  ]
+ },
+ "koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate": {
+  "figures": 14,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "802f9d50-6._Capacity_Fade_in_Solid-State_Batteries_Interphase_Formation_and_Chemomechanical_Processes_in_Nickel-Rich_Layered_Oxide_Cathodes_and_Lithium_Thiophosphate_Solid_Electrolytes.pdf",
+   "bb8c781e-6._Sup_Capacity_Fade_in_Solid-State_Batteries_Interphase_Formation_and_Chemomechanical_Processes_in_Nickel-Rich_Layered_Oxide_Cathodes_and_Lithium_Thiophosphate_Solid_Electrolytes.pdf"
   ]
  },
  "koerver2018_chemomechanical_expansion_partial_molar_volume_operando_stress_ssb": {
@@ -3307,6 +3343,13 @@
    "Nosrati 2026 - Anion engineering of sulfide solid electrolytes (Small e76005).pdf"
   ]
  },
+ "ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity": {
+  "figures": 9,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c3f321c2-5._Theoretical_and_experimental_analysis_of_porous_electrodes_for_lithium-ion_batteries_by_electrochemical_impedance_spectroscopy_using_a_symmetric_cell.pdf"
+  ]
+ },
  "oginni2026_computational_design_review": {
   "figures": 12,
   "generated": "2026-09-26",
@@ -3738,6 +3781,13 @@
    "12b131e6-79._Electrode_morphology_in_all-solid-state_lithium_secondary_batteries_consisting_of_LiNi13Co13Mn13O2_and_Li2S-P2S5_solid_electrolytes.pdf"
   ]
  },
+ "sakuda2017_assb_electrode_sheets_slurry_coating_sulfide": {
+  "figures": 8,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf"
+  ]
+ },
  "sandoval2023_alloy_interlayers_structural_electrochemical_evolution_anode_free": {
   "figures": 17,
   "generated": "2026-11-24",
@@ -3897,6 +3947,14 @@
   "generated": "2026-11-29",
   "pdfs": [
    "6a136e9a-121._Critical_review_of_the_impact_of_tortuosity_on_diffusion.pdf"
+  ]
+ },
+ "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis": {
+  "figures": 31,
+  "generated": "2026-11-25",
+  "pdfs": [
+   "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis_main.pdf",
+   "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis_SI.pdf"
   ]
  },
  "shenouda2020_dem_metal_powder_am_liggghts_tutorial": {
@@ -4133,7 +4191,7 @@
   "figures": 88,
   "generated": "2026-11-26",
   "pdfs": [
-   "2. Morphological optimization and discrete element method simulation of kinetic energy during Li1.1Ni0.8Mn0.1Co0.1O2 particle bonding with Nd2O3 additives toward hybrid supercapacitor electrode materials.pdf"
+   "paper.pdf"
   ]
  },
  "sulsky1994_mpm_particle_method_history_dependent_materials": {
@@ -4334,7 +4392,7 @@
  },
  "tron2023_rational_cathode_composite_optimization_lpscl": {
   "figures": 17,
-  "generated": "2026-11-30",
+  "generated": "2026-10-30",
   "pdfs": [
    "9134a378-8._Rational_optimization_of_cathode_composites_for_sulfide-based_all-solid-state_batteries.pdf",
    "5d3f3bf1-148._SupZ_00_nanomaterials-2146751-supplementary.pdf"
@@ -5096,14 +5154,6 @@
   "pdfs": [
    "105. Impact_of_the_Chlorination_of_Lithium_Argyrodites_on_the_ElectrolyteCathode_Interface_in_SolidState_Batteries.pdf",
    "105. Sup) Impact_of_the_Chlorination_of_Lithium_Argyrodites_on_the_ElectrolyteCathode_Interface_in_SolidState_Batteries.pdf"
-  ]
- },
- "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis": {
-  "figures": 31,
-  "generated": "2026-11-25",
-  "pdfs": [
-   "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis_main.pdf",
-   "shen2026_thf_cpme_cosolvent_quasi_solid_sulfur_lis_SI.pdf"
   ]
  }
 }
