@@ -7,7 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 445건)
-- 2026-11-30 · `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건) · 준비 — 사용자가 12-01 새벽 friendly 로 옮길 때 §0 …
+- 2026-11-30 · `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건) · 준비 끝 — 대피 세션이 friendly 8e97d237b 를 1bf…
 - 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…
 - 2026-11-29 · `kb/methodology/design_judgment_2026_11_29.md` — 화면 디자인 판단 틀 — 실수 점검 · 기계 티 · 짝 비교 · 사용 중 (사용자 2026-11-29 '디자인을 판단할 때 이걸 바탕…
 - 2026-11-29 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
@@ -566,7 +566,7 @@
 - `kb/projects/handoff_2026_11_23_return_to_origin.md` — 본 세션 복귀 카드 — 대피 브랜치 claude/evac-2026-11-20 를 friendly 로 · fast-forward (2026-11-23) · litdb 정리 세션 · 로컬 웹앱 · W_ad ES 편지는 본 세션에서  (2026-11-23 · 발송 대기 — 사용자가 §0 을 본 세션 (friendly) 에, §…)
 - `kb/projects/handoff_2026_11_24_litdb18_resume.md` — litdb 18편 병렬 정리 — 이어가기 카드 (2026-11-24 밤 · 세션이 끊겨도 이어지게)  (2026-11-24 · 끝)
 - `kb/projects/handoff_2026_11_25_evacuation.md` — 대피 인계 — 2026-11-25 (friendly 세션 토큰 소진 예상 · 오버나잇 → 서브 브랜치 · 머지 때 충돌 0 · b2o3 11b gabia 진행 · B 자리 DFT 11-28/29 예약 (V100))  (2026-11-25 · 진행)
-- `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건)  (2026-11-30 · 준비 — 사용자가 12-01 새벽 friendly 로 옮길 때 §0 …)
+- `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건)  (2026-11-30 · 준비 끝 — 대피 세션이 friendly 8e97d237b 를 1bf…)
 - `kb/projects/handoff_cei_2026_09_30.md` — CEI (Nd 계면) 인계 카드 — 실험 쪽 1저자에게 작업 양도 (2026-09-30)  (2026-09-30 · 발송 대기 — 외부 리뷰 회신 CM(NO-GO) 이행판 · 사용자가 …)
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
