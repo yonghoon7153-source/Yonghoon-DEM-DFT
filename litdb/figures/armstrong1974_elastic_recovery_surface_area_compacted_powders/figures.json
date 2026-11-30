@@ -1,0 +1,123 @@
+{
+ "slug": "armstrong1974_elastic_recovery_surface_area_compacted_powders",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Specific surface area - compaction pressure profiles of sodium chloride (○—○), phenacetin (×—×) and magnesium carbonate (△—△).",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    434.0,
+    280.0,
+    631.0
+   ],
+   "w": 984,
+   "h": 822,
+   "dpi": 300,
+   "src": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+   "blank": 0.974,
+   "recrop": "2026-11-30 Claude: 스캔본 · 추출기가 쪽 아래 두 그림 (그림 1 · 2) 을 한 장으로 잘랐다 → 왼쪽 단 그림 1 만 · 캡션 = 스캔 그림에서 옮겨 씀 (OCR 기호 깨짐)",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Geometric mean diameter of magnesium carbonate from compacts compressed at a range of compaction pressures.",
+   "rotated_deg": 0,
+   "bbox": [
+    296.0,
+    366.0,
+    516.0,
+    632.0
+   ],
+   "w": 917,
+   "h": 1109,
+   "dpi": 300,
+   "src": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+   "blank": 0.981,
+   "manual_crop": "2026-11-30 Claude: 스캔본 · 추출기가 그림 2 를 못 뽑았다 (그림 1 크롭에 붙음) → 오른쪽 단 그림 2 손 크롭 · 캡션 = 스캔 그림에서 옮겨 씀 (OCR 글 층이 깨짐)",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 3,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Specific surface area - compaction pressure profiles of phenacetin (×—×) and magnesium carbonate (△—△), both granulated with starch.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    375.0,
+    274.0,
+    632.0
+   ],
+   "w": 934,
+   "h": 1072,
+   "dpi": 300,
+   "src": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+   "blank": 0.973,
+   "recrop": "2026-11-30 Claude: 스캔본 · 추출기가 쪽 아래 두 그림 (그림 3 · 4) 을 한 장으로 잘랐다 → 왼쪽 단 그림 3 만 · 캡션 = 스캔 그림에서 옮겨 씀",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 3,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Crushing strength of compacts of magnesium carbonate (△—△), magnesium carbonate granulated with starch (□—□), phenacetin (×—×) and phenacetin granulated with starch (○—○).",
+   "rotated_deg": 0,
+   "bbox": [
+    300.0,
+    366.0,
+    527.0,
+    623.5
+   ],
+   "w": 946,
+   "h": 1073,
+   "dpi": 300,
+   "src": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+   "blank": 0.973,
+   "recrop": "2026-11-30 Claude: 스캔본 · 추출기가 쪽 아래 두 그림 (그림 3 · 4) 을 한 장으로 잘랐다 → 오른쪽 단 그림 4 만 (캡션 첫 줄 빼고) · 캡션 = 스캔 그림에서 옮겨 씀",
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 카드로만 확인"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p3"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
