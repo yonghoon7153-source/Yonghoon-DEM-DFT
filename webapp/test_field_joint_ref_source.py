@@ -28,6 +28,7 @@ p99.8 SBE > DBE) 눈금이 k = 1 이 아닌 패널의 값을 적는다.  부제�
      N2 새 field_scale → 출처 이름 · '셀 |J| 는 복셀 면 및 면-인접 접합만 포함' · 단면마다 부호 · 절대 몫 둘 다 · 모든 단면 최대
      N3 agy 반례 (위 +0.4 · 아래 −0.4) → '부호 0.0%' 와 '절대 80.0%' 가 함께 (부호만이면 숨는다)
      N4 payload 문자열 이스케이프 (<img …>) · 빈 · NaN 몫 = '—' · −0.0 % 안 씀
+     N5 출처 블록 (확인 · 표시를 넣은 뒤 추가) — 침대 · 킷 마지막 이름 · env 덮어쓰기 · 이스케이프 · 없으면 그 줄 없음
   P  자리 (정적)
      P1 ⚖ 비교 je/ji 캡션 `cap` 이 _fieldSourceNote(fscX) 를 쓴다
      P2 단일 화면 필드 범례가 _fieldSourceNote(fsc) 를 쓴다
@@ -218,6 +219,17 @@ def main():
         ev = o.get('evil') or ''
         chk(n_names[3], '<img' not in ev and '&lt;img' in ev and '<b>x' not in ev and '<i>z' not in ev and 'NaN' not in ev
             and '부호 — · 절대 —' in ev and '-0.0%' not in ev and '0.5T 부호 0.0% · 절대 0.0%' in ev, ev)
+        #  N5 (확인 · 출처 블록 표시 뒤 추가) — 침대 · 킷 (마지막 이름) · env 덮어쓰기 · 문자열 이스케이프 · 없으면 표시 없음
+        pv_ok = dict(new, provenance={'bed': 'arm1', 'kit': '/data/kits/kit_arm1/', 'env_overrides': {'SIGMA_SDCP_OVERRIDE': '0'}})
+        pv_bad = dict(new, provenance={'bed': '<script>x</script>', 'kit': '/k/<b>k</b>', 'env_overrides': {'A': '<img src=y>'}})
+        s5 = js_fn(src, 'jeEscH') + '\n' + fn + '\n' + (
+            'const G = %s, B = %s;\nconsole.log(JSON.stringify({ g: _fieldSourceNote(G), b: _fieldSourceNote(B) }));\n') % (
+            json.dumps(pv_ok, ensure_ascii=False), json.dumps(pv_bad, ensure_ascii=False))
+        o5 = run_node(s5) or {}
+        g5, b5 = o5.get('g') or '', o5.get('b') or ''
+        chk('N5 출처 블록 — 침대 arm1 · 킷 마지막 이름 (끝 / 건너뜀) · env SIGMA_SDCP_OVERRIDE=0 · 이스케이프 · 없으면 침대 줄 없음',
+            '침대 <b>arm1</b> · 킷 kit_arm1 · env SIGMA_SDCP_OVERRIDE=0' in g5 and '<script' not in b5 and '&lt;script&gt;' in b5
+            and '<img' not in b5 and '<b>k' not in b5 and '침대' not in (o.get('nw') or ''), (g5, b5))
 
     # ── P: 자리 (정적) ──
     cmp_blk = block(src, "} else if (mode === 'je_field' || mode === 'ji_field') {", "} else if (mode === 'je') {")

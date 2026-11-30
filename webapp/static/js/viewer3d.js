@@ -9181,7 +9181,9 @@ function _fieldColorDenom(vals, basis) {
    건너는 면 아닌 접합 간선 전류의 부호 합 ÷ I_bot 과 절대 합 ÷ I_bot) 을 싣는다.  부호 합만 보이면 위 · 아래 반대
    방향이 상쇄돼 0 근처로 숨는다 (agy 반례 +0.4 · −0.4 → 0 대 0.8) → 둘 다 적는다.  색 분모 · 점 값은 건드리지 않는다
    (_fieldColorDenom 그대로).  옛 payload (field_source 없음) = 빈 문자열.  payload 문자열 = jeEscH · 값이 없거나
-   유한이 아니면 '—' · 반올림 0 은 부호 없이 0.0 %. */
+   유한이 아니면 '—' · 반올림 0 은 부호 없이 0.0 %.
+   ★ 출처 블록 (provenance — 침대 · 킷 · env 덮어쓰기 · 그림 도구 capture 가 받은 그대로) 이 있으면 한 줄 더: 부록 팔 (arm1 =
+   SIGMA_SDCP_OVERRIDE=0 · arm2 = 새 킷) 도 화면이 스스로 어느 칸인지 말한다 (킷 = 마지막 경로 이름만 · 전체는 JSON). */
 function _fieldSourceNote(fsc) {
   if (!fsc || !fsc.field_source) return '';
   const pct = (v, signed) => {
@@ -9197,10 +9199,20 @@ function _fieldSourceNote(fsc) {
   const nE = (nj.n_nonface_junction_edges === null || nj.n_nonface_junction_edges === undefined) ? NaN : Number(nj.n_nonface_junction_edges);
   const mx = (nj.max_abs_all_planes != null || nj.max_abs_signed_all_planes != null)
     ? ' · 모든 단면 최대 |부호| ' + pct(nj.max_abs_signed_all_planes, false) + ' · 절대 ' + pct(nj.max_abs_all_planes, false) : '';
+  const pv = (fsc.provenance && typeof fsc.provenance === 'object') ? fsc.provenance : null;
+  let pvTxt = '';
+  if (pv) {
+    const kitParts = String(pv.kit == null ? '' : pv.kit).split('/');
+    let kitName = kitParts.pop();
+    if (!kitName) kitName = kitParts.pop() || '';               // 끝 '/' 하나는 건너뛴다
+    const env = (pv.env_overrides && typeof pv.env_overrides === 'object') ? Object.entries(pv.env_overrides) : [];
+    pvTxt = '<br>침대 <b>' + jeEscH(pv.bed == null ? '?' : pv.bed) + '</b> · 킷 ' + (kitName ? jeEscH(kitName) : '—')
+      + ' · env ' + (env.length ? env.map(([k, v]) => jeEscH(k + '=' + v)).join(' · ') : '덮어쓰기 없음');
+  }
   return '<div style="margin-top:3px;color:#9ca3af;font-size:10.5px">출처 <b>' + jeEscH(fsc.field_source) + '</b>'
     + (fsc.cell_j_scope ? ' · ' + jeEscH(fsc.cell_j_scope) : '')
     + '<br>면 아닌 접합 간선 몫 (÷ I_bot · 단면마다 부호 합 · 절대 합' + (isFinite(nE) ? ' · 간선 ' + nE : '') + '): '
-    + (rows || '—') + mx + '</div>';
+    + (rows || '—') + mx + pvTxt + '</div>';
 }
 /* COMSOL식 표면 반응전류 필드 지오메트리 빌더 (단독뷰어 renderSt4Faces.buildSurface와 동일 문법).
    parts + faces(pos_um) → 정점색 가능 표면 mesh + per-정점 각도커널(cos^24, ≈15°) 면 테이블.
