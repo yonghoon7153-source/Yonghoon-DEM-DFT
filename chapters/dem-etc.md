@@ -1,6 +1,6 @@
 # 그 밖의 문헌
 
-전극 미세구조 · 공정 · 장 `dem-etc` · 논문 6편 · 읽기 카드 5편
+전극 미세구조 · 공정 · 장 `dem-etc` · 논문 25편 · 읽기 카드 5편
 
 > 위 묶음에 들지 않은 DEM 축 문헌. 저장소 인덱스에서도 '기타'로 남아 있다.
 
@@ -72,11 +72,30 @@ Lee et al. 2026은 전해질 계보다 방법이 우리에게 닿는다. 우리 
 4. Eizenhammer et al. 2026 (`eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell`) — 입도분포를 DEM 입자 템플릿으로 바꾸는 층화 역변환 표본 규약의 출처다.
 5. Shenouda & Hoff 2020 (`shenouda2020_dem_metal_powder_am_liggghts_tutorial`) — 우리 LIGGGHTS 입력 스크립트와 명령어 골격이 같아 input을 읽는 입문서로 쓸 수 있다.
 
-## 이 장의 논문 (6편)
+## 이 장의 논문 (25편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
+| `buslik1973_universal_homogeneity_mixing_index` | D. Buslik 1973 | A Proposed Universal Homogeneity and Mixing Index | (카드 없음) |
+| `armstrong1974_elastic_recovery_surface_area_compacted_powders` | Armstrong · Haines-Nutt 1974 | Elastic Recovery and Surface Area Changes in Compacted Powder Systems | (카드 없음) |
+| `egermann1980_suggestions_nomenclature_powder_mixtures` | Egermann 1980 | Suggestions on the Nomenclature of Powder Mixtures | (카드 없음) |
+| `thiel1981_comment_ordered_random_mixture_nomenclature` | W. J. Thiel 외 1981 | Comments on “Suggestions on the Nomenclature of Powder Mixtures | (카드 없음) |
+| `khakhar1997_radial_segregation_granular_mixtures_rotating_cylinders` | Khakhar et al. 1997 | Radial segregation of granular mixtures in rotating cylinders | (카드 없음) |
+| `pinson1998_coordination_number_binary_sphere_mixtures` | 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. 1998 | Coordination number of binary mixtures of spheres | (카드 없음) |
+| `abdullah1999_bulk_density_flowability_indicators` | Abdullah 1999 | The use of bulk density measurements as flowability indicators | (카드 없음) |
+| `ozkan2010_vgcnf_mechanical_properties_tensile` | Ozkan et al. 2010 | Mechanical properties of vapor grown carbon nanofibers | (카드 없음) |
+| `klingele2015_fib_sem_tomography_artifacts_transport_parameters` | Klingele et al. 2015 | Quantification of artifacts in scanning electron microscopy tomography: Improving the reliability of calculated transport parameters in energy applications such as fuel cell and battery electrodes | (카드 없음) |
 | `behjani2017_dem_seeded_granulation_continuous_drum_cohesion_number` | Behjani et al. 2017 | An investigation on process of seeded granulation in a continuous drum granulator using DEM | (카드 없음) |
+| `sakuda2017_assb_electrode_sheets_slurry_coating_sulfide` | Sakuda et al. 2017 | All-Solid-State Battery Electrode Sheets Prepared by a Slurry Coating Process | (카드 없음) |
+| `strauss2020_conductive_additive_argyrodite_ssb_cycling` | Strauss et al. 2020 | Influence of electronically conductive additives on the cycling performance of argyrodite-based all-solid-state batteries | (카드 없음) |
+| `walther2020_carbon_additive_decomposition_thiophosphate_cathode` | Walther et al. 2020 | Influence of Carbon Additives on the Decomposition Pathways in Cathodes of Lithium Thiophosphate-Based All-Solid-State Batteries | (카드 없음) |
+| `wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode` | Wang · Tang 2020 | Thermodynamic Origin of Reaction Non-Uniformity in Battery Porous Electrodes and Its Mitigation | (카드 없음) |
+| `hou2022_mechanofusion_coating_bulk_charging_pathways_ni_rich` | Hou et al. 2022 | Surface coating by mechanofusion modulates bulk charging pathways and battery performance of Ni-rich layered cathodes | (카드 없음) |
+| `choi2024_black_zirconia_cathode_coating_charge_diffusion` | Choi et al. 2024 | A black zirconia cathode coating layer enabling facile charge diffusion and surface lattice stabilization for lithium-ion batteries | (카드 없음) |
+| `ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode` | Ji et al. 2025 | Operando neutron imaging-guided gradient design of Li-ion solid conductor for high-mass-loading cathodes | (카드 없음) |
+| `miyazawa2025_iss_assb_demo` | Miyazawa et al. 2025 | Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station | (카드 없음) |
+| `pei2025_assb_abnormal_thermal_crack_dendrite` | Pei et al. 2025 | All-solid-state battery safety in abnormal thermal situations: Crack propagation and lithium dendrite growth | (카드 없음) |
+| `adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model` | Adam et al. 2026 | Operando neutron radiography validates a parameter-free transport–kinetics model for thick solid-state battery cathodes | (카드 없음) |
 | `balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint` | Balasubramanian et al. 2026 | Insights into Electrolyte Effects on Interfacial Kinetics and Transport in Porous Redox Flow Battery Electrodes: A Multiparadigm Modelling Study | MV 농도를 높이면 이중층 동역학은 좋아지지만 기공 수송은 나빠지고, 전극 표면적과 투과율은 서로 다른 지표를 좌우한다. |
 | `cho2026_eipc_zn_anode_azib` | Cho et al. 2026 | Electronic-ionic polymer composite with proton-coupled electron transfer reaction: From low N/P ratio to high zinc utilization for aqueous zinc ion batteries | GO와 PAA 복합막을 Zn 음극에 입히면 PCET로 탈용매가 쉬워지고, 002 배향 도금으로 낮은 N/P 파우치셀까지 버틴다. |
 | `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` | Eizenhammer et al. 2026 | Determining the Particle Size Distribution of an LiFePO₄ Electrode for Full-Cell Many-Particle Modeling | 입자 크기마다 다른 스피노달 간극 덕분에 C/50 반쪽셀 곡선에서 LFP 입도분포를 읽고, 그 분포로 풀셀 전압을 재현했다. |

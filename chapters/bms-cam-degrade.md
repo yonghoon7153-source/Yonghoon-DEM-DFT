@@ -14,7 +14,7 @@
 |---|---|---|---|
 | `ishidzu2016_ncm-ni-fraction-lattice-volume-change-cycle-fade` | Ishidzu K. et al. 2016 | Lattice volume change during charge/discharge reaction and cycle performance of Li[NixCoyMnz]O2 | (카드 없음) |
 | `debiasi2017_ncm-ni-content-operando-xrd-lattice-volume-energy-density` | de Biasi L. et al. 2017 | Between Scylla and Charybdis: Balancing Among Structural Stability and Energy Density of Layered NCM Cathode Materials for Advanced Lithium-Ion Batteries | (카드 없음) |
-| `koerver2017_capacity-fade-interphase-chemomechanical-ncm811-lps` | Koerver et al. 2017 | Capacity Fade in Solid-State Batteries: Interphase Formation and Chemomechanical Processes in Nickel-Rich Layered Oxide Cathodes and Lithium Thiophosphate Solid Electrolytes | (카드 없음) |
+| `koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate` | Koerver et al. 2017 | Capacity Fade in Solid-State Batteries: Interphase Formation and Chemomechanical Processes in Nickel-Rich Layered Oxide Cathodes and Lithium Thiophosphate Solid Electrolytes | (카드 없음) |
 | `koerver2017_redox-active-interphase-cutoff-voltage-ncm811-lps` | Koerver R. et al. 2017 | Redox-active cathode interphases in solid-state batteries | (카드 없음) |
 | `kondrakov2017_ncm111-ncm811-lattice-strain-particle-shrinkage-cracking` | Kondrakov A.O. et al. 2017 | Anisotropic Lattice Strain and Mechanical Degradation of High- and Low-Nickel NCM Cathode Materials for Li-Ion Batteries | (카드 없음) |
 | `kondrakov2017_ncm811-charge-transfer-lattice-collapse-xrd-xas-dft` | Kondrakov A.O. et al. 2017 | Charge-Transfer-Induced Lattice Collapse in Ni-Rich NCM Cathode Materials during Delithiation | (카드 없음) |
@@ -23,4 +23,4 @@
 | `shi2020_assb_cathode_contact_loss_fib_sem_tomography` | Shi et al. 2020 | Characterization of mechanical degradation in an all-solid-state battery cathode | (카드 없음) |
 | `conforto2021_chemo-mechanical-ncm-active-mass-eis-psd` | Conforto et al. 2021 | Quantification of the Impact of Chemo-Mechanical Degradation on the Performance and Cycling Stability of NCM-Based Cathodes in Solid-State Li-Ion Batteries | (카드 없음) |
 | `park2021_fictitious-phase-separation-electro-autocatalysis-layered-oxides` | Park J. et al. 2021 | Fictitious phase separation in Li layered oxides driven by electro-autocatalysis | (카드 없음) |
-| `liu2024_grain-level-chemo-mechanics-composite-cathode-degradation` | Liu et al. 2024 | Role of grain-level chemo-mechanics in composite cathode degradation of solid-state lithium batteries | (카드 없음) |
+| `liu2024_grain_level_chemomechanics_composite_cathode_degradation` | Liu et al. 2024 | Role of grain-level chemo-mechanics in composite cathode degradation of solid-state lithium batteries | (카드 없음) |

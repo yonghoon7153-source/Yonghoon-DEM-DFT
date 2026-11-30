@@ -1,6 +1,6 @@
 # 접촉역학과 소성
 
-전극 미세구조 · 공정 · 장 `dem-contact` · 논문 82편 · 읽기 카드 80편
+전극 미세구조 · 공정 · 장 `dem-contact` · 논문 86편 · 읽기 카드 80편
 
 > 탄소성 접촉 모형, 점착, 분말 치밀화 이론.
 
@@ -70,7 +70,7 @@ DEM에서 널리 쓰는 이력 선형 법칙들은 소성 분기를 두지만 �
 3. Cárdenas-Barrantes et al. 2020 (`cardenasbarrantes2020_rigid_deformable_mixture_compaction_nscd`) — 강체와 무른 입자 혼합의 압밀을 배위수와 단일 입자 응답으로 풀어 무른 입자 갈래의 중심에 있다.
 4. So et al. 2022 (`so2022_dem_contact_model_assb_compaction_sintering`) — 경도 기반 항복과 평형 overlap으로 실제 E_SE를 쓴 채 LPS 압밀을 실험에 맞춘 배터리 DEM이다.
 
-## 이 장의 논문 (82편)
+## 이 장의 논문 (86편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -81,6 +81,7 @@ DEM에서 널리 쓰는 이력 선형 법칙들은 소성 분기를 두지만 �
 | `molerus1975_theory_of_yield_cohesive_powders` | Molerus 1975 | Theory of Yield of Cohesive Powders | 무작위 단분산 구 packing의 평균 접촉력과 소성 평탄화로 H = κN을 얻고 유효 항복궤적 tan φ_e = (1+κ) tan ρ를 유도했다. |
 | `arzt1982_particle_coordination_densification_spheres` | Arzt 1982 | The influence of an increasing particle coordination on the densification of spherical powders | 고정된 Voronoi 셀 안에서 구가 자라는 기하로 배위수와 접촉면적을 상대밀도의 닫힌 식으로 주고 압밀과 소결에 적용했다. |
 | `swinkels1983_hip_densification_plastic_yield_creep_mechanisms` | Swinkels · Wilkinson · Arzt · Ashby 1983 | Mechanisms of hot-isostatic pressing | 열간 등방 가압(HIP)의 소성 항복과 멱법칙 크리프 치밀화는 배위수 증가와 뾰족한 기공을 넣어야 실측에 가깝게 예측된다. |
+| `oguchi1986_contact_electrification_inorganic_binary_compounds` | Oguchi 1986 | Contact Electrification in Inorganic Binary Compounds | (카드 없음) |
 | `onoda1990_random_loose_packing_uniform_spheres_dilatancy_onset` | Onoda · Liniger 1990 | Random Loose Packings of Uniform Spheres and the Dilatancy Onset | 유효 중력을 0으로 외삽한 균일 구의 가장 느슨한 안정 packing fraction은 0.555 ± 0.005이고, 전단 팽창도 이 값에서 시작된다. |
 | `thorntonyin1991_oblique_impact_elastic_spheres_adhesion` | Thornton & Yin 1991 | Impact of elastic spheres with and without adhesion | 감쇠 없는 탄성 구도 비스듬히 부딪히면 미끄럼으로 에너지를 잃고, 접착하면 접촉이 벗겨진 뒤 미끄러지며 작은 충돌각에서 처음 경로로 되튄다. |
 | `walton1993_chute_flow_hysteretic_normal_3d_tangential_contact_dem` | O. R. Walton 1993 | Numerical simulation of inclined chute flows of monodisperse inelastic frictional spheres | Walton–Braun 이력 접촉을 3D 구로 넓힌 DEM에서 17° 경사면의 깊은 흐름은 접촉 강성에 따라 속도와 전단층이 달라졌다. |
@@ -93,6 +94,7 @@ DEM에서 널리 쓰는 이력 선형 법칙들은 소성 분기를 두지만 �
 | `silbert2001_chute_flow_bagnold_spring_dashpot_hertz_dem` | Silbert et al. 2001 | Granular flow down an inclined plane: Bagnold scaling and rheology | 경사면 중력 흐름은 깊이에 무관한 일정 밀도와 Bagnold 척도를 보이고, 밀도는 접촉 매개변수에 둔감하나 속도는 민감하다. |
 | `kogutetsion2002_ep_sphere_rigid_flat` | Kogut · Etsion 2002 | Elastic-Plastic Contact Analysis of a Sphere and a Rigid Flat | 강체 평판에 눌린 탄소성 구의 하중, 면적, 평균압은 두 구간 멱법칙을 따르고 ω/ω_c=110에서 완전소성에 든다. |
 | `martinbouvard2003_dem_composite_cold_compaction` | Martin · Bouvard 2003 | Study of the cold compaction of composite powders by the discrete element method | 연질과 경질 구의 혼합 분말을 DEM으로 압밀해, 경질 입자가 압밀을 저지하는 두 메커니즘을 정량적으로 나누었다. |
+| `yoshida2003_toner_electrostatic_charge_distribution_metal_contact` | Yoshida et al. 2003 | Estimation of electrostatic charge distribution of flowing toner particles in contact with metals | (카드 없음) |
 | `begat2004_cohesive_adhesive_balance_afm_colloid_probe` | Begat · Morton · Staniforth · Price 2004 | The Cohesive-Adhesive Balances in Dry Powder Inhaler Formulations I: Direct Quantification by Atomic Force Microscopy | AFM 콜로이드 탐침 하나로 자기 물질과 상대 물질 결정면의 떼는 힘 비를 재면 접촉 기하를 지우고 응집과 접착의 균형을 정량할 수 있다. |
 | `jacksongreen2005_fem_elastoplastic_hemispherical_contact` | Jackson · Green 2005 | A Finite Element Study of Elasto-Plastic Hemispherical Contact Against a Rigid Flat | 탄성-완전소성 반구를 강체평판에 누르면 평균 접촉압 한계가 a/R 값에 따라 2.84σ_y에서 σ_y까지 내려간다. |
 | `morenoatanasio2007_contact_stiffness_surface_energy_fluidization_cohesive_dem` | Moreno-Atanasio et al. 2007 | Computer simulation of the effect of contact stiffness and adhesion on the fluidization behaviour of powders | 점착이 클수록 접촉 강성 선택이 유동화 결과를 바꾸며, 표면 에너지 3.7 mJ/m²에서 강성 50 N/m인 계는 끝내 유동화되지 않았다. |
@@ -101,11 +103,13 @@ DEM에서 널리 쓰는 이력 선형 법칙들은 소성 분기를 두지만 �
 | `harthong2009_high_density_compaction_dem_voronoi_contact_law` | Harthong et al. 2009 | Modeling of high-density compaction of granular materials by the Discrete Element Method | 단순 입방 격자 유한요소 계산에 맞춘 국소 상대밀도 강성 항을 넣으면 DEM이 무작위 packing 압밀을 상대밀도 0.95 근처까지 재현한다. |
 | `matsusaka2010_triboelectric_charging_powders_review` | Matsusaka et al. 2010 | Triboelectric charging of powders: A review | 분말의 마찰 대전은 주로 유효 일함수 차를 따른 전자 이동이고, 두 모형 모두 반복 충돌에서 전하가 평형값에 지수 접근한다고 준다. |
 | `ai2011_rolling_resistance_contact_models_dem` | Ai et al. 2011 | Assessment of rolling resistance models in discrete element simulations | 방향 일정 토크 모델은 멈춘 뒤 토크가 진동하고 점성 모델은 정적 토크가 없어, 2D 시험과 모래더미에서 탄소성 스프링–대시포트 모델만 안정했다. |
+| `jallo2011_interparticle_adhesion_force_surface_energy_roughness_afm` | Jallo et al. 2011 | Prediction of Inter-particle Adhesion Force from Surface Energy and Surface Roughness | (카드 없음) |
 | `gonzalez2012_nonlocal_contact_confined_granular` | Gonzalez · Cuitiño 2012 | A nonlocal contact formulation for confined granular systems | 다른 접촉력이 만드는 원거리 변형을 접근량에 더한 무보정 탄성 법칙은 구속된 입상계에서 Hertz보다 큰 하중과 이른 2차 접촉을 예측한다. |
 | `wensrich2012_rolling_friction_shape_contact_eccentricity_dem` | Wensrich · Katterfeld 2012 | Rolling friction as a technique for modelling particle shape in DEM | 같은 등가 구름마찰을 준 구는 겹친 구 묶음보다 안식각이 최대 10° 높아, 모양에서 추정한 값의 절반쯤만 필요하다. |
 | `morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis` | Morrissey 2013 | Discrete Element Modelling of Iron Ore Pellets to Include the Effects of Moisture and Fines | 하중과 제하 강성의 비로 소성 겹침을 남기고 그 크기에 비례해 접착을 키운 EEPA가 철광석 미분의 유동 함수를 함수율마다 Δγ 하나로 맞춘다. |
 | `sakuda2013_sulfide_mechanical_property` | Sakuda et al. 2013 | Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery | Li₂S–P₂S₅ 유리는 상온 냉간가압만으로 치밀해지고, 18–25 GPa의 중간 탄성률을 가져 전고체전지에 유리하다. |
 | `boschpadros2014_dem_liggghts_msc_thesis` | Carles Bosch Padrós 2014 | Discrete element simulations with LIGGGHTS | LIGGGHTS의 Hertz/history 접촉식과 사용법을 정리했지만, 결과는 정량 검증이 없는 정성 데모에 그쳤다. |
+| `capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders` | Capece et al. 2014 | Prediction of porosity from particle scale interactions: Surface modification of fine cohesive powders | (카드 없음) |
 | `german2014_coordination_number_powder_densification` | German 2014 | Coordination number changes during powder densification | 문헌 113쌍을 맞춘 배위수 식 N_C = 2 + 11f²는 표준오차 1.0으로 측정 오차만큼 흩어지며, 앞선 식 아홉 개보다 작게 벗어난다. |
 | `lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior` | Lommen et al. 2014 | DEM speedup: Stiffness effects on behavior of bulk material | 입자 강성을 낮춰도 평균 법선 겹침이 반지름의 0.3% 안쪽이면 안식각과 평균 관입 저항은 크게 바뀌지 않지만, 벌크 강성과 벌크 반발은 강성을 따라 바뀐다. |
 | `pasha2014_linear_elastoplastic_adhesive_contact` | Pasha et al. 2014 | A linear model of elasto-plastic and adhesive contact deformation | pull-off를 소성 평탄화 면적의 표면에너지 일로 유도한 선형 접촉모델이 Thornton–Ning 모델의 충돌 거동을 거의 재현한다. |

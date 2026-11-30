@@ -1,6 +1,6 @@
 # 복합양극 미세구조
 
-전극 미세구조 · 공정 · 장 `dem-micro` · 논문 86편 · 읽기 카드 85편
+전극 미세구조 · 공정 · 장 `dem-micro` · 논문 90편 · 읽기 카드 85편
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
@@ -78,7 +78,7 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 4. Bielefeld et al. 2019 (`bielefeld2020_effective_ionic_conductivity_binder`) — Bielefeld et al. 2019의 유효 이온전도도 편으로, 접촉 저항 없는 연속체 계산이 조성과 바인더에 어떻게 반응하는지 보여 준다.
 5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 구조 위 RNM 계산을 같은 소재계의 EIS 실측과 맞대어 계산과 실측의 거리를 보여 준다.
 
-## 이 장의 논문 (86편)
+## 이 장의 논문 (90편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -89,11 +89,13 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 | `windreich2003_voxel_based_surface_area_estimation` | Windreich et al. 2003 | Voxel-based surface area estimation: from theory to practice | 노출 면 배치로 가중하는 MV 추정기에 물체·배경 평균을 쓰면 반경 2 voxel 구에서도 넓이 오차가 1 % 아래다. |
 | `lindblad2005_surface_area_weighted_local_configurations` | Lindblad 2005 | Surface area estimation of digitized 3D objects using weighted local configurations | m-cube의 열세 가지 경우에 가중을 주는 국소 추정기는 평면에서 불편이고, 구 묶음으로 A₁ = 0.636을 정해 작은 물체 편향도 줄였다. |
 | `li2007_tunneling_resistance_cnt_composites` | Li et al. 2007 | Dominant role of tunneling resistance in the electrical conductivity of carbon nanotube–based composites | 교차 CNT 사이 절연막의 터널 저항은 막 두께에 지수적으로 커지고, 이 접촉 저항이 복합체 망의 전도도를 정한다. |
+| `shen2007_tortuosity_diffusion_critical_review` | Shen · Chen 2007 | Critical review of the impact of tortuosity on diffusion | (카드 없음) |
 | `nirmalraj2009_swcnt_network_junction_resistance` | Nirmalraj et al. 2009 | Electrical Connectivity in Single-Walled Carbon Nanotube Networks | 전도성 AFM으로 잰 SWCNT 접합 저항은 다발 크기와 화학 처리에 따라 크게 달랐고, 필름 전도도는 그 역수에 비례했다. |
 | `thorat2009_quantifying_tortuosity_porous_liion` | Thorat et al. 2009 | Quantifying tortuosity in porous Li-ion battery materials | 액체 LIB 활물질 막의 τ는 τ = 1.8 ε^−0.53으로 맞고, 지수는 Bruggeman과 같지만 값은 거의 두 배다. |
 | `ziegel2010_surface_area_measure_digitizations` | Ziegel · Kiderlen 2010 | Estimation of surface area and surface area measure of three-dimensional sets from digitizations | 2×2×2 배치 수에 가중을 주는 국소 넓이 추정기는 점근 최악 상대오차 3.98 %가 한계이고, 같은 배치 수로 법선 분포도 추정한다. |
 | `chen2011_percolation_micromodel_composite_electrode` | Chen et al. 2011 | Percolation micro-model to predict the effective properties of the composite electrode with poly-dispersed particle sizes | 다분산 복합전극을 닫힌식 percolation 모델로 풀었다. PSD가 넓으면 TPB는 줄고, 임계는 낮아지며, 입자 간 이온전도는 오른다. |
 | `ender2011_3d_reconstruction_composite_cathode` | Ender et al. 2011 | Three-dimensional reconstruction of a composite cathode for lithium-ion cells | FIB/SEM 재구성으로 카본블랙, LiFePO₄, 기공을 나눴고, 세 굴곡도 중 FEM 값이 가장 믿을 만하다고 원문은 판정했다. |
+| `ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity` | Ogihara et al. 2012 | Theoretical and Experimental Analysis of Porous Electrodes for Lithium-Ion Batteries by Electrochemical Impedance Spectroscopy Using a Symmetric Cell | (카드 없음) |
 | `ebner2013_srxtm_nmc_cathode_microstructure_open_dataset_segmentation` | Ebner et al. 2013 | X‐Ray Tomography of Porous, Transition Metal Oxide Based Lithium Ion Battery Electrodes | NMC111 양극 열여섯 개를 입자 단위로 분할해 공개했고, 압연은 탄소와 바인더 함량보다 기공률을 크게 바꾸고 2000 bar에서 큰 입자를 깨뜨렸다. |
 | `holzer2013_constrictivity_effective_transport_porous_layers` | Holzer et al. 2013 | The influence of constrictivity on the effective transport properties of porous layers in electrolysis and fuel cells | 격막의 τ_geo는 평평한데 EIS 굴곡도는 크게 올라, 그 격차를 협착 δ로 보고 기하 β와 사인식으로 이었다. |
 | `wiedenmann2013_pore_structure_ion_conductivity_ceramic_diaphragms` | Wiedenmann et al. 2013 | Three‐dimensional pore structure and ion conductivity of porous ceramic diaphragms | 단층촬영으로 잰 기공률, 기하 굴곡도, 협착 인자만으로 KOH 함침 격막의 EIS 전도도를 맞춤 없이 예측했다. |
@@ -106,6 +108,7 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 | `taufactor_tortuosity_factor_tomography_tool` | Cooper et al. 2016 | TauFactor: An open-source application for calculating tortuosity factors from tomographic data | TauFactor는 분할된 voxel 미세구조에서 ∇²C=0을 직접 풀어 τ = ε·D/D_eff를 빠르고 재현성 있게 계산하는 오픈소스 툴이다. |
 | `asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity` | Asano et al. 2017 | Electronic and Ionic Conductivities of LiNi1/3Mn1/3Co1/3O₂-Li₃PS₄Positive Composite Electrodes for All-Solid-State Lithium Batteries | 충전 전 복합 양극은 이온 전도도가 전자 전도도보다 높고, 충전하면 전자 전도도가 크게 오르며, 원문은 율 특성을 이온 전도가 제한한다고 결론짓는다. |
 | `cooper2017_simulated_impedance_diffusion_porous_media` | Cooper et al. 2017 | Simulated impedance of diffusion in porous media | 복셀 구조의 확산 임피던스를 주파수 영역에서 직접 풀면 개방계 저주파 절편은 τ/ε이고, 스펙트럼 모양은 구조에 따라 갈린다. |
+| `inoue2017_porous_electrode_structure_effective_ionic_electronic_conductivity` | Inoue · Kawase 2017 | Numerical and experimental evaluation of the relationship between porous electrode structure and effective conductivity of ions and electrons in lithium-ion batteries | (카드 없음) |
 | `malifarge2017_tortuosity_symmetric_cell_impedance_tlm` | Malifarge et al. 2017 | Determination of Tortuosity Using Impedance Spectra Analysis of Symmetric Cell | 전자 레일을 포함한 두 레일 TLM으로 차단 대칭셀 임피던스 전체를 맞추면 기공 tortuosity τ₂를 직접 얻는다. |
 | `choi2018_fibsem_3d_composite_cathode_microstructure_tpb_pore_decomposition` | Choi et al. 2018 | Quantitative Analysis of Microstructures and Reaction Interfaces on Composite Cathodes in All-Solid-State Batteries Using a Three-Dimensional Reconstruction Technique | 습식 시트 황화물 복합 양극을 3D로 재구성하니 기공이 14.99 %였고, 유효 반응 계면은 전체 두 상 경계의 약 23 %에 그쳤다. |
 | `hlushkou2018_void_space_ion_transport_assb_cathode` | Hlushkou et al. 2018 | The influence of void space on ion transport in a composite cathode for all-solid-state batteries | void 13.2 vol%가 SE 상을 가늘고 굽은 통로로 나눠 τ_diff를 1.27에서 1.74로 올린다. |
@@ -148,6 +151,7 @@ CAM이 늘면 이온 경로는 거듭제곱으로 빠르게 나빠진다. Minnma
 | `minnmann2024_microstructure_porosity_visualization` | Minnmann et al. 2024 | Editors’ Choice—Visualizing the Impact of the Composite Cathode Microstructure and Porosity on Solid-State Battery Performance | SE 입경을 줄이면 복합 양극이 균질해져 공극과 이온 굴곡도가 줄고, CAM-ISE 계면과 CAM 이용률이 늘어난다. |
 | `nisar2024_dem_effective_electrical_conductivity_sps` | Nisar et al. 2024 | Discrete element model for effective electrical conductivity of spark plasma sintered porous materials | 부피보존 neck 반경과 neck 내부 입계 저항을 넣은 DEM 저항망이 SPS 소결 NiAl의 실측 전기전도도와 근사 일치했다. |
 | `bazzoun2025_dem_parameter_sensitivity_assb_cathode` | Bazzoun et al. 2025 | Parameter sensitivity analysis and calibration of a discrete element model for optimizing all-solid-state-battery cathode microstructures | 강체구 DEM에서 μ_CAM-SE가 percolation과 공극률에 가장 민감했고, 모델은 고-CAM 로딩에서 실험과 어긋났다. |
+| `becker2025_li_microstructure_steel_lpscl_anode_free` | Becker et al. 2025 | Microstructure of Lithium Metal Electrodeposited at the Steel\|Li₆PS₅Cl Interface in “Anode‐Free” Solid‐State Batteries | (카드 없음) |
 | `huang2025_dem_lbm_heat_conduction_composite_cathode` | Huang et al. 2025 | Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries | DEM으로 만든 LCO/LLZO 복합 양극에서 LBM으로 구한 유효 열전도도는 공극률, 체적비, 입자크기에 좌우되고 굴곡도도 무시할 수 없다. |
 | `ketter2025_resistor_network_models_predict_transport_properties` | Ketter et al. 2025 | Using resistor network models to predict the transport properties of solid-state battery composites | voxel 저항망은 NCM83–LPSCl 복합양극의 σ와 κ 조성 의존을 따라가지만 이온 문턱 근처에서는 σ_ion을 크게 과대 예측한다. |
 | `kim2025_conductive_agent_se_coating_cathode` | Kim et al. 2025 | Impact of Conductive Agents in Sulfide Electrolyte Coating on Cathode Active Materials for Composite Electrodes in All‐Solid‐State Batteries | SE 코팅 중 넣은 0D Super P는 코팅층에 응집해 전자전도를 떨어뜨리고, 1D VGCF는 전자경로를 만들어 성능을 지킨다. |

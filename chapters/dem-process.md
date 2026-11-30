@@ -1,6 +1,6 @@
 # 전극 공정
 
-전극 미세구조 · 공정 · 장 `dem-process` · 논문 124편 · 읽기 카드 120편
+전극 미세구조 · 공정 · 장 `dem-process` · 논문 127편 · 읽기 카드 120편
 
 > 혼합, 캘린더링, 가압, 건식 전극 제조.
 
@@ -70,7 +70,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 4. OTANI et al. 2025 (`otani2025_dem_se_dispersion_aggregation_compression`) — 압축 전 SE 분산 상태가 압밀 뒤 밀도와 접촉면적을 정한다는 것을 응집수 한 축으로 보인 DEM이다.
 5. Zhang et al. 2026 (`zhang2026_xct_dem_cathode_calendering_peel_calibration`) — 같은 모델 안에서 하중 상태 값과 제하 후 값이 어떻게 갈리는지 보여 견줄 값의 상태를 정하는 기준을 준다.
 
-## 이 장의 논문 (124편)
+## 이 장의 논문 (127편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -139,6 +139,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 | `xu2023_realistic_am_shape_cgmd_calendering` | Xu et al. 2023 | Lithium ion battery electrode manufacturing model accounting for 3D realistic shapes of active material particles | 실형상 2차입자 CGMD 모델은 압연 공극률을 실측과 맞췄지만 압력축이 없고 굴곡도 일치는 후처리 인자를 골라 얻은 값이다. |
 | `bak2024_binder_distribution_multilayer` | Bak et al. 2024 | Advanced multilayer model electrode for binder distribution within composite electrodes of lithium batteries | 세 층으로 바인더 분포를 바꾼 NCM622 전극에서는 균일 분포가 최적이고, 집전체 쪽 바인더 과잉이 가장 해롭다. |
 | `beutl2024_round_robin_coin_cell_sulfide_assb` | Beutl et al. 2024 | Round‐robin test of all‐solid‐state battery with sulfide electrolyte assembly in coin‐type cell configuration | 네 기관이 같은 재료와 지시서로 CR2032 코인셀을 만들자 이온전도도는 모였고, 셀 성능과 수명은 흩어졌다. |
+| `chouchane2024_dry_thick_electrode_fem_ml_rate_capability` | Chouchane et al. 2024 | Improved Rate Capability for Dry Thick Electrodes through Finite Elements Method and Machine Learning Coupling | (카드 없음) |
 | `frankenberg2024_dem_high_intensity_mixer_assb` | Frankenberg et al. 2024 | Investigating the production of all-solid-state battery composite cathodes by numerical simulation of the stressing conditions in a high-intensity mixer | 회전속도를 높이면 specific energy 입력이 늘어 방전용량이 오르지만, 응력강도 한계와 분산 포화로 상한이 걸린다. |
 | `han2024_fec_mitigates_ptfe_decomposition_dry_thick_graphite_anode` | Han et al. 2024 | Mitigating PTFE decomposition in ultra thick dry-processed anodes for high energy density lithium-ion batteries | FEC 10 wt%를 넣으면 PTFE 환원 봉우리가 줄고 건식 흑연 음극의 초기 쿨롱 효율이 75.7 %에서 87.2 %로 오른다. |
 | `kim2024_optimal_cathode_composite_mechanical_mixing_se_coverage` | Kim et al. 2024 | Exploring optimal cathode composite design for high-performance all-solid-state batteries | 총 SE 23 wt%에서 LPSCl을 NCM811에 일부만 건식으로 입힌 MM10이 손 혼합이나 완전 피복보다 이온 전도와 수명이 좋다. |
@@ -151,6 +152,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 | `puls2024_interlab_benchmark_assb_cell_reproducibility_21_groups` | Puls et al. 2024 | Benchmarking the reproducibility of all-solid-state battery cell performance | 21개 그룹이 같은 재료로 각자 조립한 셀은 0.1 C 첫 방전이 21–143 mAh g⁻¹ 사이로 흩어졌고, 원문은 세 벌 보고를 권고한다. |
 | `sonzogni2024_dem_rotating_roll_calendering_binder_coated_nmc811` | Sonzogni et al. 2024 | Discrete modeling of the calendering process for positive electrodes of Li-ion batteries | 실제 크기 회전 롤로 압연한 DEM에서 되돌아옴은 작고, 압연 속도는 늘어남과 수직 직물 성분에만 영향을 준다. |
 | `wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` | Wang et al. 2024 | Chemical and Electrochemical Characterization of Hot‐Pressed Li₆PS₅Cl Solid State Electrolyte: Operating Pressure‐Invariant High Ionic Conductivity | 200 °C, 450 MPa로 열간 가압한 Li₆PS₅Cl 펠릿은 냉간보다 치밀하고 전도도가 높다. 0–8 MPa 측정압에서도 전도도가 거의 일정하다. |
+| `wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode` | Wei et al. 2024 | Removing electrochemical constraints on polytetrafluoroethylene as dry-process binder for high-loading graphite anodes | (카드 없음) |
 | `wet_processing_resolved_am_ssb_cathode_manufacturing` | Weitze et al. 2024 | Simulating solid-state battery cathode manufacturing via wet-processing with resolved active material geometries | nano-CT 형상 활물질(AM)을 넣은 습식 전고체전지 양극은 압연할수록 porosity가 줄고 전도도가 오르나, 상 사이 계면은 거의 자라지 않는다. |
 | `benhadjali2025_cgmd_calendering_to_3d_electrochemistry_assb_cathode` | Ben Hadj Ali et al. 2025 | A computational workflow for the simulation of solid state battery electrodes from manufacturing to electrochemical performance | 캘린더링이 셀수록 활물질과 고체전해질의 접촉이 늘고 이온 경로의 굴곡이 줄어 고율 용량이 오르지만, 실험 대조는 없다. |
 | `du2025_dem_fem_force_chain_collector_damage_calendering` | Du et al. 2025 | Force chain-induced collector damage in calendering: A DEM-FEM study | 압하가 커지면 강한 힘 사슬이 집전체 쪽으로 옮겨 Al 박을 손상시키고, 입자가 클수록 응력 집중점은 줄되 최대 응력은 커진다. |
@@ -189,6 +191,7 @@ SE를 얼마나 입히느냐에서는 많이 입힐수록 좋지 않다는 쪽�
 | `nam2026_dpe_microstructure_review` | Nam et al. 2026 | Materials- and process-driven microstructural engineering for scalable dry-processed electrode manufacturing | 건식전극(DPE) 제조를 네 단계로 나누고, 각 단계가 만드는 결함과 이를 줄이는 소재·공정 전략을 미세구조 관점으로 묶은 리뷰다. |
 | `nam2026_primer_layer_dry_electrode_collector` | Nam et al. 2026 | Revisiting Primer Layer Design for Robust Dry Electrode−Current Collector Interfaces in Lithium-Ion Batteries | primer 자체의 전도와 전극과의 접촉은 반대로 가고, Super P와 CNT를 반씩 섞은 S50C50이 그 교점에서 가장 좋은 성능을 냈다. |
 | `qin2026_bilayer_cathode_cgmd_dem_graded_thick_electrode` | Qin et al. 2026 | Manufacturing process modeling of bilayer cathode for graded thick electrode design | 건조 직후 살아 있던 층별 공극률 대비가 40 % 캘린더링 뒤 두 적층 순서 모두에서 반대로 뒤집힌다. |
+| `rosner2026_sulfide_se_dry_film_electrochemical_stability` | Rosner et al. 2026 | Analysis of the Electrochemical Stability of Sulfide Solid Electrolyte Dry Films for Improved Dry‐Processed Solid‐State Batteries | (카드 없음) |
 | `sankar2026_fiber_scale_dem_carbon_felt_manufacturing` | Sankar et al. 2026 | Fiber-Scale Discrete Element Modeling Approach for Microstructural Evolution in Carbon Felt Electrode Manufacturing | 섬유를 구 사슬로 푼 DEM에서 탄소펠트 미세구조는 단계마다 쌓인 제조 이력이 정하고, 큰 기공목은 확산을 지배하지 않는다. |
 | `schmitt2026_chemomech_stability_dry_cathode_separator_sheets` | Schmitt et al. 2026 | Chemomechanical Stability Determines the Performance of Dry-Processed Cathode and Separator Sheets in Thiophosphate-Based Solid-State Batteries | PTFE 건식 시트 양극은 산화 분해가 더 커도 첫 방전, CE, 율속이 펠릿보다 좋았고, 원문은 수명을 화학-기계 안정성이 정한다고 해석했다. |
 | `sun2026_dem_extrusion_recirculation_dry_electrode` | Sun et al. 2026 | Discrete Element Method Modeling of an Extrusion Process with Recirculation for Dry Manufacturing of Lithium‐Ion Battery Electrodes | 재순환 압출 DEM에서 회전수와 바인더 강성이 공극률을 좌우했다. CNF를 균질화한 탓에 σ_e 순위는 실험과 뒤집혔다. |
