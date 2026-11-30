@@ -1,147 +1,144 @@
-# Step C — 탄소 두 장 수직 박리 DEM 작은 상자 설계 메모 틀 (두 갈래 · 결과 0건 · 요청자 답 대기)
+# Step C — Ag–C ↔ VGCF (CNF) 계면 수직 박리 DEM 작은 상자 설계 메모 (편지 3 반영 · 결과 0건 · 1저자 GO 대기)
 
-- **지위**: 설계 메모 틀 (개발 · **결과 0건 · 작은 상자 본 계산 미실행**). 요청자 답(§7 빈칸)과 B · B2 결과 뒤 Claude · 1저자가 두 갈래 중 하나를 확정하고 별도 결과 전 등록을 거쳐 시범 런을 연다.
+- **지위**: 설계 메모 (개발 · **결과 0건 · 작은 상자 본 계산 미실행 · 1저자 GO 뒤 시범 착수**). 요청자 답 · 원고 대조(편지 3)와 Step A · B1 · B2 실측을 반영한 결과 전 설계 문서이다. 요청자 메시지 원문 및 이름은 리포 공개 규율에 따라 싣지 않는다.
 - **선행 근거**:
-  - Step A 법칙 목록: `docs/reviews/dft_carbon_peel_front_20261130/stepA_liggghts_contact_catalog.md`
-  - Step B0/B1 두 구 대조: `docs/reviews/dft_carbon_peel_front_20261130/stepB0_twosphere_prereg_predictions.md` · `stepB1_twosphere_results.md` · `stepB1_twosphere_results.csv` · `stepB1_ced_jkr_table.csv`
-  - **Step B2 상태 (완료 · PASS)**: 1저자 GO 뒤 이 PC(WSL)에 상류 LAMMPS `stable_30Sep2026_update1` (상류 핀 `098ffdefa525`, `GRANULAR` · `RIGID` · `MOLECULE`) 직렬·MPI 빌드 완료 후, 사전등록(`stepB2_lammps_jkr_prereg_predictions.md`)을 먼저 봉인하고 20건 두 구 시험(`stepB2_lammps_jkr_results.md` · `stepB2_lammps_jkr_results.csv`)을 실행해 `P1`–`P4` 전항목 통과. **중요 실측 발견**: LAMMPS `GranSubModNormalJKR` 은 $\delta < 0$ 인장 목을 유지하고 $F_{\text{pull}} = 1.5\pi R^* W$ (`1.0000×`) 를 전 크기·강성에서 정확히 재현하나, 이탈점이 힘 제어 지점 $|\delta(a_F)| = 0.48075\,|\delta(a_c)|$ (`F_detach = -1.5πR*W`) 에서 절단되므로 떼는 일은 힘 제어 JKR 대비 **`1.0000×`**, 덧붙임 §2 고정 변위 JKR($a_0 \to a_c$) 대비 **`0.6931×`** (크기·강성·$W$ 무관 상수)이다.
+  - Step A 법칙 목록(LAMMPS `granular jkr` · `BPM` 포함): `docs/reviews/dft_carbon_peel_front_20261130/stepA_liggghts_contact_catalog.md`
+  - Step B0/B1 LIGGGHTS `hertz + sjkr` 26건: `docs/reviews/dft_carbon_peel_front_20261130/stepB0_twosphere_prereg_predictions.md` · `stepB1_twosphere_results.md` · `stepB1_twosphere_results.csv` · `stepB1_ced_jkr_table.csv`
+  - Step B2 LAMMPS `granular jkr` 20건 (`PASS` 8/8): `docs/reviews/dft_carbon_peel_front_20261130/stepB2_lammps_jkr_prereg_predictions.md` · `stepB2_lammps_jkr_results.md` · `stepB2_lammps_jkr_results.csv`
   - 트랙 정본: `docs/adhesion_agc_interlayer_20260923.md` §1 · §3 · §5
+  - 원고 기준: Kang et al., *Adv. Energy Mater.* e71816 (2026) (본문 18 + SI 42쪽 · 정본 카드 `litdb/papers/kang2026_stress_regulated_li_plating_ag_c_cnf_hybrid_anode.md`)
 
 ---
 
-## 1. 공통 기하 및 경계 조건 (축척 없음 · 실제 입자 크기)
+## 1. 정해진 입력 (원고 대조 · Claude 검산 반영)
 
-- **실제 입자 크기 유지 (축척 없음)**: JKR 떼는 힘 $F_{\text{pull}} = 1.5\pi R^* W$ 와 접촉 밀도($\propto 1/R^2$) 때문에 조립화(CGF)를 쓰면 면적당 인장응력(`MPa`) 절대값이 왜곡된다. 따라서 작은 상자에서 **실제 입자 크기(축척 1:1)** 로 구성한다.
-- **경계 조건**: 면내 `x, y` 는 주기 경계(`p p f`), 수직 `z` 는 비주기 고정 상자. 면내 폭 $L_x, L_y$ 는 최대 입자 지름(또는 VGCF 길이)의 최소 `5–8배` 이상으로 잡아 자기 이미지 간섭을 피한다(확정 치수는 §7 요청자 답 뒤 고정).
-- **하부 층 고정**: 아래 층 바닥에서 두께 $h_{\text{fix}} \ge 2\,d_{\max}$ 의 박층 입자(또는 하부 강체 판 + 접합 박층)를 위치 고정해 기준틀을 잡는다.
-- **상부 층 잡는 방법 (수직 변위 제어)**: 상부 층 맨 위 두께 $h_{\text{grip}} \ge 2\,d_{\max}$ 의 입자 군을 하나의 강체 그립으로 묶어 일정 속도 $+v$ 로 수직 인장한다. 그립 박층과 두 층 계면 사이에는 완충 두께 $h_{\text{buf}} \ge 3\,d_{\max}$ 를 두어 그립 경계가 계면 응력장을 왜곡하지 않게 한다.
-- **형상 표현**: 덴카블랙 = 응집체 구, Ag = 구, VGCF(포함 시) = 다구 강체 사슬(LIGGGHTS `3d5c00f` 및 LAMMPS `granular` 기본 구형 법칙 모두 원통 전용 접촉 법칙 없음).
-
----
-
-## 2. 공통 실행 순서 (누름 → 평형 → 변위 제어 떼기)
-
-1. **초기 충전 (독립 시드 $n \ge 3$)**: 두 층을 각각 목표 조성·입경 분포로 겹침 없이 삽입하고 중력·저속 정착으로 초기 침대를 만든다.
-2. **적층압 / 압착압 $P$ 가압**:
-   - **압력 축 분리 (트랙 §5-4)**: 제조 압착압(예: `100–400 MPa` 급)과 운전 적층압(예: 수 `MPa` 급)을 섞지 않고 별도 축으로 둔다. 어느 축부터 시작할지는 **1저자 결정 대기**(운전 적층압 쪽은 문헌 대조 표적 없음).
-   - 상부 강체 판(서보 제어)으로 목표 수직 압력 $P$ 를 가해 목표 기공률 또는 압력 평형에 도달시킨다.
-3. **평형 기준 (가압 끝 · 떼기 직전)**:
-   - (a) 운동에너지 / 탄성 접촉에너지 비 $\le 10^{-4}$ (또는 판 속도 0 유지 구간에서 평균 입자 속력 $< 10^{-3}\,v_{\text{pull}}$),
-   - (b) 상부–하부 수직 반력 상대차 $\le 1\%$,
-   - (c) 층 사이 접촉 수 변동 $\le 0.5\%$ (연속 확인 창 기준).
-4. **변위 제어 수직 떼기 및 준정적 확인**:
-   - 그립 층을 $+z$ 방향으로 일정 속도 $v$ 로 인장해 두 층이 완전히 분리(층 사이 접촉 수 0, 법선력 0)될 때까지 진행.
-   - **속도 절반 확인 (필수)**: 대표 압력 1개·시드 1개에서 $v$ 와 $v/2$ 를 비교해 $\sigma_{\max}$ 및 $G_{\text{eff}}$ 상대차가 허용폭(예: `≤ 2%`) 안인지 확인(Step B1 `B5` 에서 유한 감쇠 `e=0.5` 의 겉보기 인장력 오차가 $v$ 에 선형 비례함을 확인).
-
----
-
-## 3. 두 갈래 설계 — (가) LAMMPS `jkr` 길 vs (나)/(다) LIGGGHTS `sjkr` + 배수 라벨 길
-
-- **고정 입력 원칙 (`W` 보정 금지 — 공통)**:
-  - `C–C` 두 시나리오: ① DFT 2체 `0.332 J/m²` (registry `0.298–0.350`, 3체 `0.257` 민감도), ② 실험 `0.37 ± 0.01 J/m²` (Wang 2015 · 방법이 섞인 비 라벨). 두 시나리오에서 결론이 갈리면 **「모델 안에서 판별 불가 (점착 입력에 좌우)」** 로 기록.
-  - `Ag–C` 기본: 흑연 3층 DFT `0.493 J/m²` (3체 `≈ 0.378` 민감도); 그래핀 `0.449 J/m²` 민감도 열에는 반드시 **「끝점 검사 미통과 · k 미검증」** 라벨을 붙인다.
-  - **SE 쌍 제외**: 두 층에 SE(LPSCl)가 포함되면 기존 SE 쌍 보류 합의(H)가 걸린다(본 설계는 탄소 두 층 기준).
-- **Q7 선택 기준 (1저자 11-30 밤 결정)**: 두 구 결과(B · B2)를 본 뒤, LAMMPS `jkr` 이 이 PC 에서 돌면 **(가)**, 안 돌면 요청자가 FEM 에서 먼저 맞출 양($\sigma_{\max}$ 또는 $G$)을 듣고 **(나)** 또는 **(다)** 를 Claude · 1저자가 정한다.
-
-### 3-1. 갈래 (가): LAMMPS `pair_style granular` `jkr` 길 (`stable_30Sep2026_update1` 핀 `098ffdefa525` · Step B2 실측 검증 완료)
-
-- **물리 특성 (B2 20건 실측 확정)**: 단일 입력 $\gamma = W/2$ 로 전 크기(`30 nm`–`1 µm`)·강성(`2`–`20 GPa`)에서 **떼는 힘($1.5\pi R^* W$, `1.0000×`)** 과 $\delta < 0$ 인장 목·접촉 형성 이력을 정확히 재현하며 다분산·다상 `CED` 역산이 불필요하다. 단 소스(`gran_sub_mod_normal.cpp:45, 367, 388`)상 접촉 이탈이 힘 제어 지점 $|\delta(a_F)| = 0.7734\,(R^* W^2/E^{*2})^{1/3}$ ($F_{\text{detach}} = -1.5\pi R^* W$) 에서 일어나므로, 접촉당 떼는 일은 힘 제어 JKR($a_0 \to a_F$) 대비 **`1.0000×`**, 덧붙임 §2 고정 변위 JKR($a_0 \to a_c$) 대비 **`0.6931×`** (크기·강성·$W$ 무관 상수)이다 → 산출물에 **`LAMMPS jkr · 힘 제어 이탈점 절단 (F_pull 1.000× · 고정 변위 JKR 일 대비 0.6931× · 힘 제어 JKR 일 대비 1.000×)`** 라벨을 병기한다.
-- **선행 조건**: 로컬(WSL) 빌드 및 **Step B2** 20건 검증 완료(계산 서버는 1저자 빌드 스크립트 실행 시 동일 핀 `098ffdefa525` 로 재현).
-- **덱 꼴 (B2 실측 검증 완료)**:
-  - 단위·입자·경계: `units si` · `atom_style sphere` · `atom_modify map yes` · `boundary p p f` · `comm_modify vel yes` (VGCF 다구 강체 포함 시 `atom_style hybrid sphere molecular`).
-  - 접촉 법칙: `pair_style granular` + 쌍별 `pair_coeff i j jkr <E_in> <eta_n0> <nu> <gamma_ij> tangential mindlin NULL <x_t> <mu> damping viscoelastic [rolling sds ...]` (`gamma_ij = W_ij / 2`, 명시적 이종 쌍에서는 `E_in = 2(1-nu^2)E*_ij`; **`damping tsuji`·`coeff_restitution` 은 `allow_cohesion=0` 으로 사용 불가**하므로 `damping viscoelastic` + `v/2` 준정적 확인 사용).
-  - 벽 · 판 · 그립:
-    - 하부 고정: 하부 박층 입자 `fix setforce 0 0 0` + 초기 속도 0 (또는 하부 `fix wall/gran granular ... zplane`).
-    - 가압 판: 상부 평면 벽 `fix wall/gran granular ... zplane` 을 하중 서보 제어(또는 상부 판 강체 군 `fix aveforce`)로 목표 압력 $P$ 까지 가압·평형.
-    - 수직 떼기 그립: 평형 후 상부 박층 입자 군을 `fix move linear 0 0 v` (또는 `fix rigid/small` + 속도 부여) 로 변위 제어 인장.
-    - VGCF(포함 시): `molecule` 템플릿 + `fix rigid/small molecule`.
-  - 출력 수집:
-    - 거시 반력: 상부 그립·하부 고정 입자 군의 `fz` 합(`compute reduce sum fz`) → $\sigma = F_n / (L_x L_y)$.
-    - 접촉 통계: `compute pair/local` + `compute property/local` (또는 `compute gran/local` 계열) 로 쌍 종류별 접촉 수·접촉 반경·인장 목 상태($\delta < 0$ 포함) 추출 → §5 CSV 스키마와 동일 형식으로 저장.
-
-### 3-2. 갈래 (나) / (다): LIGGGHTS `hertz + sjkr` + 배수 라벨 길 (핀 `3d5c00f` · B1 실측 완료)
-
-- **배경 (Step B1 실측 확정)**: LIGGGHTS `hertz + sjkr` 은 $\delta > 0$ 한정 교차원 면적 점착이라 단일 `CED` 로 힘과 일을 동시에 JKR 에 맞출 수 없다(힘 맞춤 시 접촉당 일 **`2.2541×`** 과대, 일 맞춤 시 힘 **`0.6141×`** 축소 `[Claude 산술 · 확인 전]`; B1 `lmp_serial` 실측: `1 µm, E=20 GPa` 힘 맞춤 `2.2421×`, `0.1 µm, E=20 GPa` 일 맞춤 힘 `0.6097×`, 나노입자 `30 nm, E=2 GPa` 유한 겹침 시 `1.4919×`). 또한 `hooke/hysteresis + sjkr` 은 누른 깊이에 따라 힘 `4.4–11.3×`, 일 `8.0–50.9×` 폭증하므로 **반드시 탄성 `hertz` 법선만 사용**한다.
-- **공통 덱 꼴 (LIGGGHTS-PUBLIC `3d5c00f`)**:
-  - 단위·입자·경계: `units si` · `atom_style granular` · `boundary p p f`.
-  - 접촉 법칙: `pair_style gran model hertz tangential history cohesion sjkr [rolling_model epsd2]` (`tangential_reduce off` 기본값 유지; `sjkr2` 2배 면적 혼용 금지).
-  - 쌍·입경별 `cohesionEnergyDensity`: 다분산·다상 혼합 시 쌍·입경 조합마다 `Acont(r)` 정밀 수치 적분(`scripts/carbon_peel_twosphere_b1.py`)으로 역산하며, 무하중 겹침비 $\delta_{\text{eq}}/R^*$ 천장(예: `≤ 10%`)을 사전 검사.
-  - 벽 · 판 · 그립:
-    - 하부 고정: 하부 박층 입자 `fix move linear 0 0 0` (또는 하부 평면 `fix wall/gran` + 접합 박층).
-    - 가압 판: 상부 평면 메시 `fix mesh/surface/stress` (`planar`, 서보 `servo` 모드) 또는 `fix wall/gran` 으로 목표 압력 $P$ 가압·평형.
-    - 수직 떼기 그립: 평형 후 상부 박층 입자 군 `fix move linear 0 0 v` (그립-계면 완충 $h_{\text{buf}} \ge 3\,d_{\max}$).
-    - VGCF(포함 시): `fix multisphere`.
-  - 출력 수집:
-    - 거시 반력: 상부 그립·하부 고정 입자 군의 `fz` 합(`compute reduce sum fz`) 및 필요 시 메시 반력 → $\sigma = F_n / (L_x L_y)$.
-    - 접촉 통계: `compute pair/gran/local id pos force contactArea delta` 로 쌍 종류별 접촉 수·접촉 면적 합·배위수 추출 → §5 CSV 스키마와 동일 형식으로 저장.
-- **하위 갈래 선택 (요청자 FEM 우선 비교량에 따라 분기)**:
-  - **(나) 힘 맞춤 (`force_matched`) + `G_eff` 배수 라벨** — 요청자가 FEM 에서 **최대 인장응력 ($\sigma_{\max}$)** 을 먼저 맞출 때:
-    - 각 쌍의 `CED` 를 $F_{\text{pull}} = 1.5\pi R^* W$ 에 맞춘다.
-    - 출력 $G_{\text{eff}}$ 및 표·그림에 **`sjkr 힘 맞춤 · 단일 접촉 일 JKR 대비 ×2.2541 (Claude 산술 · 확인 전 · 유한 겹침 실측 1.49–2.24× · 접촉망 근사 라벨)`** 을 반드시 병기한다.
-  - **(다) 일 맞춤 (`work_matched`) + `σ_max` 배수 라벨** — 요청자가 FEM 에서 **유효 박리 에너지 ($G$)** 를 먼저 맞출 때:
-    - 각 쌍의 `CED` 를 무하중 평형→이탈점 JKR 떼는 일 $W_{\text{sep,JKR}}$ 에 맞춘다.
-    - 출력 $\sigma_{\max}$ 및 표·그림에 **`sjkr 일 맞춤 · 단일 접촉 힘 JKR 대비 ×0.6141 (Claude 산술 · 확인 전 · 유한 겹침 실측 0.56–0.61× · 접촉망 근사 라벨)`** 을 반드시 병기한다.
-  - **배수 라벨의 물리적 한계**: 접촉망의 거시 $G_{\text{eff}}$ 는 개별 접촉 일의 단순 합이 아니라 네트워크 탄성 에너지 저장·재배열·마찰·감쇠를 포함하므로, 위 배수(`2.2541` / `0.6141`)는 단일 접촉 기준의 **근사 라벨**로만 읽는다.
-
-### 3-3. 두 갈래 요약 비교
-
-| 항목 | 갈래 (가) LAMMPS `jkr` | 갈래 (나) LIGGGHTS `sjkr` 힘 맞춤 | 갈래 (다) LIGGGHTS `sjkr` 일 맞춤 |
+| 항목 | 초기 입력 | 근거 | 표지 |
 |---|---|---|---|
-| 접촉 법칙 | `pair_style granular` `jkr` (`δ < 0` 목 포함) | `hertz + sjkr` (`δ > 0` 한정) | `hertz + sjkr` (`δ > 0` 한정) |
-| 단일 접촉 힘 / 일 | **힘 = `1.000×` JKR · 일 = `1.000×` 힘제어 JKR (`0.693×` 고정변위 JKR)** [B2 실측] | 힘 = JKR · 일 ≈ `2.25×` JKR | 일 = JKR · 힘 ≈ `0.61×` JKR |
-| 필수 라벨 | `"바인더 없음"` + **`LAMMPS jkr 힘 제어 이탈점 절단 (고정변위 일 0.693×)`** | 위 + **`G_eff` 에 `×2.25` 근사 라벨** | 위 + **`σ_max` 에 `×0.61` 근사 라벨** |
-| 벽 · 판 · 그립 | `fix wall/gran granular` · `fix move`/`rigid` | `fix mesh/surface/stress` · `fix move` | `fix mesh/surface/stress` · `fix move` |
-| VGCF 다구 강체 | `molecule` + `fix rigid/small molecule` | `fix multisphere` | `fix multisphere` |
-| 착수 선행 조건 | **로컬 WSL 빌드 + Step B2 PASS 완료** | 로컬 `3d5c00f` 즉시 가능 (B1 완료) | 로컬 `3d5c00f` 즉시 가능 (B1 완료) |
-| 적용 시점 (Q7) | 이 PC 에서 LAMMPS `jkr` 구동 시 **우선 선택** | (가) 불가 & FEM 우선량 = **$\sigma_{\max}$** | (가) 불가 & FEM 우선량 = **$G$** |
+| **두 층** | 위 **Ag–C** ↔ 아래 **VGCF (CNF)** (그 사이에 Li 가 쌓여 벌어지는 조건 · SE 없음) | 편지 3 / 원고 | — |
+| **Ag–C 조성** | 카본블랙(덴카) **69** · Ag **23** · PVDF **8 wt%** (`Ag : 카본블랙 = 1 : 3`) | Kang 2026 표 S4 · p.13 | 원고 값 |
+| **Ag–C 두께 · 기공률 · 기공** | 두께 `8 µm` (원고 `7.8 µm`) · 기공률 **`37–40 %`** (겉보기 밀도 `1.25 g/cm³` → `37.1 %` · Claude 검산) · 기공 `≈ 50 nm` | 표 S4 · phase-field 입력 | 기공 크기 = 가정 |
+| **VGCF 층 조성** | **CNF 66.7 · SBR 33.3 wt%** (고체 부피의 SBR **`45.9 %`** · Claude 검산) — **요청자 75.2 / 24.8 wt% 는 쓰지 않는다** | Kang 2026 표 S2 · S4 (`2 : 1`) · 정본 카드 244줄 | 원고 값 |
+| **VGCF 층 두께 · 기공률 · 기공** | 두께 `35 µm` (압축 시험 시편 · 셀은 `18.5 / 19.6 µm`) · 기공률 **`70 %`** · 기공 `≈ 200 nm` | 표 S2 · p.6 | 기공 크기 = 가정 |
+| **입자 크기** | 카본블랙 1차 `D50 = 35 nm` · Ag `D50 = 60 nm` · CNF 지름 = 원고 미기재(SEM 판독 `≈ 0.2–0.5 µm`, `150 nm` 는 다른 제품 규격 → 민감도) · CNF 길이 `> 5 µm` | p.13 · Note S2 · Fig. S8 | CNF 지름 · CB 응집체 분포 = 가정 + 민감도 |
+| **밀도 (`g cm⁻³`)** | 카본블랙 **`1.58`** · Ag **`10.49`** · PVDF **`1.79`** · CNF **`1.6`** · SBR **`0.94`** | Kang 2026 표 S2 · S4 | 원고 값 |
+| **압력 이력 — 몰드** | Ag–C `450 MPa` → CNF `150 MPa` 라미네이션(계면 형성) → **`20 MPa`** 구동 | p.14 | — |
+| **압력 이력 — 파우치** | Ag–C `500 MPa` WIP → CNF 얹고 밀봉(CNF 압착 단계 없음) → **`1 · 2 MPa`** 구동(계면 = 구동압에서만 형성) | p.14 · SI p.38 | — |
+| **온도** | **`45 °C`** (결합제 물성 기준) | p.14 | — |
+| **독립 대조 표적** | Kang 2026 Fig. S12: `5 MPa` 에서 VGCF 층 변형 **`5.58 %`** · 할선 계수 **`≈ 90 MPa`** (Claude 검산 · 옆 구속 `[미확인]`) | 그림 판독 | **맞추는 입력 아님** (독립 대조만) |
+| **박리 · pull-off · 압력별 전도도** | 원고에 없음 → 독립 대조 표적 없음 | — | — |
 
 ---
 
-## 4. 강성 $E$ 민감도 · 바인더 표지 · 해석 한정
+## 2. 설계 핵심 여덟 가지 (편지 3 §2 반영)
 
-- **강성 $E$ 두 값 민감도**: 실제 급(`E_high`, 탄소/VGCF 기준)과 낮춘 값(`E_low`) 두 수준을 비교한다. 단 Step B1 `B2` 에서 `30 nm, E = 2 GPa` 일 때 무하중 겹침만으로 $\delta_{\text{eq}}/R^* \approx 60\%$ 에 도달했으므로, $E_{\text{low}}$ 는 $\delta_{\text{eq}}/R^*$ 천장을 넘지 않는 범위에서 결과 전 고정한다.
-- **바인더 표지**: LIGGGHTS-PUBLIC `3d5c00f` 에 입자 파단 결합(`bond/gran`)이 없으므로(Step A), 결합 모델을 새로 넣지 않는 한 두 갈래 모두 모든 산출물·표·그림에 **`"바인더 없음"`** 표지를 의무 부착한다.
-- **용어·해석 경계**:
-  - $W_{\text{ad}}$ (DFT 입력) 와 $G_{\text{eff}}$ (DEM 인장 곡선 넓이) 를 같은 이름으로 부르지 않는다.
-  - $G_{\text{eff}}$ 는 탄성 + 점착(+ 감쇠·마찰) 만의 값이며 소성·바인더 소산이 빠져 있고, 강성 연화나 `sjkr` 일 과대 때문에 실험 박리 인성의 하한을 보장하지 않는다.
-  - 끊김 위치(`interlayer` vs `intralayer`) 는 $W$ 비만으로 단정하지 않고 쌍별 곡률 $R^*$ · 배위수 효과를 함께 보고한다.
+1. **결합제 (`SBR` 45.9 vol% · `PVDF` ≈ 9 vol%)**:
+   - VGCF 층 고체 부피의 약 `46 %` 가 `45 °C` 고무상 SBR 이고, Ag–C 층 고체 부피의 약 `9 %` 가 PVDF 이므로 실제 계면 강도와 $G$ 를 결합제 다리가 지배할 수 있다.
+   - `W` 만 쓴 DEM 결과에는 모든 표·그림·CSV 에 **`"결합제 없음"` (`binder = none`)** 라벨을 의무 부착하며, 결합제 유무가 강도·인성을 올리는지 내리는지 방향을 단정하지 않는다.
+   - 결합제 포함 시나리오(`binder = bonds`)는 Step A 에 등재한 **LAMMPS `BPM` 패키지**(`bond_style bpm/rotational` · `bpm/spring` · `bpm/spring/plastic`, 영구 파단 결합)를 빌드 활성화·소시험 검증한 뒤 추가한다.
+2. **크기 · 형상 · 표면 한정 (축척 없음 · 실제 입자 크기 1:1)**:
+   - $\sigma_{\max} \propto W/R$ 차수 어림상 조립화(CGF)는 인장응력(`MPa`) 절대값을 왜곡하므로 **실제 입자 크기(축척 1:1)** 를 유지한다.
+   - **카본블랙(덴카)**: 1차 입자(`D50 = 35 nm`) 묶음 응집체(다구 강체 `fix rigid/small` 또는 `BPM` 결합 구)로 구성하고, 응집체 크기 분포는 **가정 + 민감도**로 명시한다.
+   - **CNF (VGCF)**: 길이(`> 5 µm`)가 작은 상자 폭보다 길므로 **주기 경계(`p p f`)를 가로지르는 긴 섬유**(구 사슬)로 배치하고 면내 방향 분포(등방 2D 평면 랜덤 vs 약한 배향)를 기록한다. CNF 는 컵 적층형(cup-stacked) 구조라 바깥 면에 흑연 가장자리 면(edge plane)이 노출되므로, DFT `C–C` 기준값 `0.332 J/m²` 가 **흑연 기저면(basal plane) 값**이라는 한정어를 반드시 붙인다.
+3. **압력 이력 두 갈래 (몰드 vs 파우치 — 150 MPa 라미네이션 필수 경로)**:
+   - **몰드 갈래**: 계면이 반드시 **`150 MPa` 라미네이션**을 거쳐 형성된 뒤 **`20 MPa`** 구동압으로 내려온 상태다(`20 MPa` 에서 바로 만든 계면이면 파우치와 같은 꼴이 되므로 금지):
+     - 몰드 **방식 B (`mode = B`, 기본)**: **`150 MPa` (라미네이션 형성) → `20 MPa` (구동압 평형) → `0 MPa` (제하 · 잔류 겹침·접촉 수 기록) → 당김**.
+     - 몰드 **방식 A (`mode = A`)**: **`150 MPa` (라미네이션 형성) → `20 MPa` (구동압 평형) → (`20 MPa` 를 건 채) 당김**.
+   - **파우치 갈래**: CNF 압착 없이 **`1 · 2 MPa`** 구동압에서만 계면이 형성된 상태(방식 B = `1/2 MPa → 0 MPa → 당김`, 방식 A = `1/2 MPa → (1/2 MPa 건 채) 당김`).
+   - **Ag–C 사전 압착(`450` / `500 MPa`) 처리**: 기본 시범에서는 Ag–C 층을 목표 기공률 **`37–40 %`** 침대로 직접 생성하고 `450` / `500 MPa` 사전 압착 이력은 메타·한계 줄에 기록한다(필요 시 후속 민감도에서 Ag–C 단독 `450/500 MPa` 사전 가압 팔을 별도 비교).
+4. **당김 방식 A vs B (기본 = 방식 B)**:
+   - **방식 A (`mode = A`)**: 구동압 $P$ 를 건 평형 상태에서 바로 변위 제어 수직 인장(응력 $\sigma$ 가 $-P$ 에서 출발해 `0` 을 지나 인장 `+` 로 전개).
+   - **방식 B (`mode = B`, 기본)**: 목표 형성압/구동압 $P$ 로 눌러 평형에 이른 뒤 수직 하중을 `0` 까지 풀고(제하), **그때 남은 겹침 · 층 사이 접촉 수 · 실접촉 면적 비를 기록한 뒤** `0` 에서 출발해 변위 제어 수직 인장(FEM 계면 응집 요소 CZM 은 $\sigma = 0, \delta = 0$ 에서 출발하므로 FEM 대조 기본값).
+5. **상자 크기 · 계면 띠 기반 초기 강성 $K$**:
+   - **계면 띠 상자 권고**: 전체 전극 두께(`8 + 35 µm`) 대신 **계면 위아래 각 `1–2 µm`** 두께의 계면 띠(면내 `L_x, L_y` 는 주기 경계 `p p f`, 먼 쪽 경계 = 하부 고정 박층 및 상부 강체 그립 판)로 구성해 입자 수·시간 비용을 통제한다.
+   - **분리변위 $\delta$ 및 초기 강성 $K$ 정의**: 층 몸체의 탄성 순응(bulk compliance)은 FEM 몫이므로, 계면 위아래 각각 입자 지름 몇 개 두께의 **계면 띠(interface band)** 평균 변위 차를 $\delta = \bar{z}_{\text{top-band}} - \bar{z}_{\text{bot-band}} - \delta_{\text{ref}}$ 로 정의한다. 초기 선형 구간(맞춘 구간 `[δ_fit_lo, δ_fit_hi]` 를 요약표에 명시)의 기울기 $K = \mathrm{d}\sigma/\mathrm{d}\delta$ (`MPa/µm`) 를 추출한다.
+6. **선형 감소형(bilinear / linear-softening) CZM 맞춤**:
+   - DEM 곡선에서 추출한 $\sigma_{\max}$, $K$, $G_{\text{DEM}} = \int_{\sigma > 0} \sigma\,\mathrm{d}\delta$ 로부터 선형 감소형 CZM 매개변수를 함께 산출한다:
+     - 탄성 끝 변위: $\delta_0 = \sigma_{\max} / K$
+     - 완전 파단 변위 $\delta_f$ **두 정의** 병기(`delta_f_def`):
+       1. `energy_matched`: $\delta_{f,G} = 2\,G_{\text{DEM}} / \sigma_{\max}$ → $G_{\text{CZM}} = \frac{1}{2}\sigma_{\max}\delta_{f,G} = G_{\text{DEM}}$ (`G_CZM / G_DEM = 1.0`)
+       2. `full_detach`: $\delta_{f,\text{full}} = \delta_{\text{full}}$ (DEM 층 사이 접촉 수 `0` 도달 변위) → $G_{\text{CZM}} = \frac{1}{2}\sigma_{\max}\delta_{\text{full}}$, 비 $G_{\text{CZM}} / G_{\text{DEM}}$ 함께 보고.
+7. **점착 규칙 (Q7 + 요청자 $\sigma_{\max}$ 우선 + Step B1/B2 실측 반영)**:
+   - **고정 입력 원칙 (`W` 보정 금지)**: `C–C` 기준 `0.332 J/m²` (DFT 2체 기저면 · registry `0.298–0.350`, 3체 `0.257` 민감도) · 실험 `0.37 ± 0.01 J/m²` (Wang 2015 · 방법이 섞인 비 라벨) · `Ag–C` 기준 `0.493 J/m²` (흑연 3층, 3체 `≈ 0.378` 민감도; 그래핀 `0.449` 민감도 시 **「끝점 검사 미통과 · k 미검증」**). 두 `C–C` 시나리오 결론이 갈리면 **「모델 안에서 판별 불가 (점착 입력에 좌우)」**. 결합제·실물 표면(비정질 카본블랙·산소기·CNF 가장자리 면)은 `W` 밖.
+   - **엔진 두 갈래 (B2 실측 확정)**:
+     - **갈래 (가) — LAMMPS `pair_style granular` `jkr` (우선 · 이 PC WSL 빌드 + B2 20건 PASS 완료)**: 단일 입력 $\gamma = W/2$ 로 전 크기(`30 nm`–`1 µm`)·강성(`2`–`20 GPa`)에서 최대 인장력 $1.5\pi R^* W$ (**`1.0000×`**) 와 $\delta < 0$ 인장 목·접촉 이력을 정확히 재현하며 다분산 `CED` 역산이 불필요하다. 단 소스상 힘 제어 이탈점($|\delta(a_F)| = 0.48075\,|\delta(a_c)|$, $F_{\text{detach}} = -1.5\pi R^* W$) 절단이므로 접촉당 떼는 일은 힘 제어 JKR 대비 **`1.0000×`**, 덧붙임 §2 고정 변위 JKR($a_0 \to a_c$) 대비 **`0.6931×`** (크기·강성·$W$ 무관 상수) → 산출물에 **`LAMMPS jkr · 힘 제어 이탈점 절단 (F_pull 1.000× · 고정 변위 JKR 일 대비 0.6931×)`** 라벨을 붙인다.
+     - **갈래 (나) — LIGGGHTS `hertz + sjkr` 힘 맞춤 + `G` `×2.25` 라벨 (예비 · 요청자 $\sigma_{\max}$ 우선)**: LAMMPS 구동이 불가능한 환경일 때만 사용. 각 쌍·입경별 `Acont(r)` 정밀 적분으로 `CED` 를 $F_{\text{pull}} = 1.5\pi R^* W$ 에 맞추고(연질 나노입자 $\delta_{\text{eq}}/R^* \le 10\%$ 사전 검사 · `hooke/hysteresis` 금지), $G_{\text{DEM}}$ 에 **`접촉 하나 일 ×2.2541 (힘 맞춤 · Claude 산술 · 확인 전 · 유한 겹침 실측 1.49–2.24× · 접촉망 근사 라벨)`** 을 붙인다.
+8. **조건 표 및 첫 단계 시범 제안 (실행은 1저자 GO 뒤)**:
+   - 전체 조건 축: `구동압 (몰드 20 · 파우치 1 · 2 MPa)` × `방식 (A · B)` × `시나리오 (W = 0.332 · 0.37 · 결합제 없음 · 있음)` × `강성 E 두 값` × `독립 시드 (n ≥ 3)`.
+   - **첫 단계 시범 제안 (넓히는 순서 = 1저자 결정)**:
+     - **Stage 1 (최소 검증 묶음 · 7런)**: `{파우치 1 MPa (1 → 0 → 당김), 몰드 20 MPa (150 → 20 → 0 → 당김)}` × `방식 B` × `W = 0.332` (`Ag–C 0.493`, LAMMPS `jkr` 점착 칸 `γ = W/2` 입력 — B2 20건 실측 `F_pull = 1.5πR*W` 확인 완료) × `결합제 없음` × `독립 시드 3개` (`6`런) + 대표 조건 1건(`파우치 1 MPa, 시드 1`)의 **속도 절반 (`v/2`) 준정적 확인** (`1`런).
+     - Stage 2(후속, 1저자 승인 뒤): `W = 0.37` 시나리오 비교 · 파우치 `2 MPa` · 방식 A 대조 · 강성 $E$ 민감도 · `BPM` 결합제 포함(`binder = bonds`) 팔 확장.
+   - **독립 검증 체크 (보정 금지)**: VGCF 층 단독 `5 MPa` 압축 변형률·할선 계수를 Kang 2026 Fig. S12 (`5.58 %`, `≈ 90 MPa`, 옆 구속 `[미확인]`) 와 독립 대조해 보고만 한다(맞추는 입력으로 쓰지 않음).
 
 ---
 
-## 5. 출력 사양 (DFT 편지 §2 꼴 · 두 갈래 공통 CSV 스키마)
+## 3. 접촉 물성 표 (편지 3 §3 · `litdb` 원문 확인 카드만 `'문헌'`, 나머지 `'가정 [미확인]'`)
 
-1. **응력–분리변위 곡선 CSV (`peel_curve_<case>_seed<k>.csv`)**:
-   - `step, time_s, disp_m, Fn_N, sigma_Pa, n_contacts_interlayer, n_contacts_intralayer, contact_area_ratio_interlayer, coord_num_interlayer, coord_num_intralayer`
-   - 정의: $\sigma = F_n / A_{\text{nom}}$ ($A_{\text{nom}} = L_x L_y$, **인장 `+`**).
+> **출처 규율**: `'문헌'` 표지는 리포 내 원문 PDF 확인 완료 정본 `litdb` 카드(`status ✅`) 및 원고(Kang 2026) · 고정 DFT 입력에 한하며, 그 외 미확인 물성은 서지를 추정하지 않고 **`가정 [미확인]`** 과 민감도 범위로 명시한다.
+
+| 재료 · 쌍 | 매개변수 | 초기값 / 기준값 | 근거 (`문헌` · `측정` · `가정`) | 민감도 (`봄` · `안 봄` · 범위) |
+|---|---|---|---|---|
+| **카본블랙 (덴카 1차 · 응집체)** | 밀도 $\rho$ | `1.58 g/cm³` | **문헌** (Kang 2026 표 S4) | 안 봄 (고정) |
+| 카본블랙 | 1차 `D50` / 응집체 크기 | 1차 `35 nm` / 응집체 `150–300 nm` | 1차 = **문헌** (Kang 2026 p.13) · 응집체 분포 = **가정 [미확인]** | **봄** (응집체 `D_agg = 100–350 nm`) |
+| 카본블랙 | 탄성률 $E$, 포아송비 $\nu$ | 기준 `5 GPa` (연화 `2 GPa`), $\nu = 0.30$ | **가정 [미확인]** (참고 `litdb` 타계 CBD: `sangros2020_dem_electrical_conductive_paths_assb.md` CB `5 GPa`, `ngandjong2021_dem_calendering_digital_twin.md` CBD `2 GPa, ν=0.3`, `lyu2025_3d_dem_drying_calendering_lib.md` CBD `0.65 GPa, ν=0.2`) | **봄** (`E = 2` vs `20 GPa`, $\delta_{\text{eq}}/R^*$ 확인) |
+| 카본블랙 | 마찰 $\mu$, 구름 $\mu_r$, 감쇠 $\eta_{n0}$ | $\mu = 0.3$, $\mu_r = 0.05$, 준정적 저감쇠 | **가정 [미확인]** (참고 `litdb` 타계 CBD: `lyu2025` $\mu=0.1, \mu_r=0.01$; `ngandjong2021` $\mu=0.001$) | **봄** ($\mu \in [0.1, 0.5]$, `v` vs `v/2`) |
+| **CNF (VGCF)** | 밀도 $\rho$ | `1.6 g/cm³` | **문헌** (Kang 2026 표 S2) | 안 봄 (고정) |
+| CNF | 지름 $d_{\text{CNF}}$, 길이 $L$ | $d = 0.20\text{–}0.35\ \mu\text{m}$, $L > 5\ \mu\text{m}$ | 길이 = **문헌** (Kang 2026 Note S2) · 지름 = **가정 [미확인]** (SEM 판독 `0.2–0.5 µm`, `150 nm` 는 타 제품 규격) | **봄** (`d = 150, 250, 400 nm`) |
+| CNF | 축 탄성률 $E_{\parallel}$, $\nu$ | $E_{\parallel} = 100\ \text{GPa}$, $\nu = 0.30$ | **문헌** (원장 `CL-93`, `scripts/mpm3d_compaction.py:146-157`, 정본 카드 Endo 2001 `110–310 GPa` / Lawrence 2008) | **봄** (연화 `10–20 GPa` vs `100 GPa`) |
+| CNF | 횡 탄성률 $E_{\perp}$, 마찰 $\mu$, 구름 $\mu_r$ | $E_{\perp} = 10\text{–}20\ \text{GPa}$, $\mu = 0.3$, $\mu_r = 0.05$ | **가정 [미확인]** | **봄** (`E_perp = 2–20 GPa`, $\mu \in [0.1, 0.5]$) |
+| CNF (구 사슬 결합) | `bpm/rotational` 결합 강성·굽힘 강도 | 축 $E_{\parallel}$ 기반 빔 환산 / 파단 변형률 `1–5%` | **가정 [미확인]** (CNF 단일 굽힘 파단 `litdb` 카드 없음) | **봄** (`10×` 굽힘 강성 · 파단/비파단) |
+| **Ag 입자** | 밀도 $\rho$, 크기 `D50` | `10.49 g/cm³`, `D50 = 60 nm` | **문헌** (Kang 2026 표 S4 · p.13) | 안 봄 (고정) |
+| Ag 입자 | 탄성률 $E$, 포아송비 $\nu$, $\mu$, $\mu_r$ | $E = 20\ \text{GPa}$ (연화) / 실물급 `70–80 GPa`, $\nu = 0.37$, $\mu = 0.3$ | **가정 [미확인]** (리포 내 Ag 단입자 `litdb` 카드 미등재) | **봄** (`E = 2` vs `20` vs `75 GPa`) |
+| **PVDF (`45 °C`)** | 밀도 $\rho$ | `1.79 g/cm³` | **문헌** (Kang 2026 표 S4) | 안 봄 (고정) |
+| PVDF (`45 °C`) | 탄성률 $E$, $\nu$, 인장강도 | `E ~ 0.5–1.5 GPa`, $\nu = 0.35$, 인장 `~5–10 MPa` | **가정 [미확인]** (`45 °C` 카드 없음; 참고 상온 `litdb`: `han2025_icep_conductive_elastic_binder.md` Fig. 1a digitized PVDF 상온 인장 피크 `≈ 9 MPa` 조기파단) | **봄** (`binder = none` vs `bonds`, `0.3×–3×`) |
+| **SBR (`45 °C` 고무)** | 밀도 $\rho$ | `0.94 g/cm³` | **문헌** (Kang 2026 표 S2) | 안 봄 (고정) |
+| SBR (`45 °C` 고무) | 탄성률 $E$, $\nu$, 인장강도·신율 | `E ~ 1–20 MPa`, $\nu = 0.45\text{–}0.49$, 연성 파단 | **가정 [미확인]** (`45 °C` 고무상 SBR `litdb` 카드 없음) | **봄** (`E = 1–20 MPa`, 파단 변형률 범위) |
+| **쌍: C–C** (CB–CB, CB–CNF, CNF–CNF) | 점착일 $W$ (`γ = W/2`) | 기준 **`0.332 J/m²`** (DFT 2체 기저면) · 시나리오 **`0.37 J/m²`** (Wang 2015) · 3체 `0.257` | **문헌/DFT 고정 입력** (`docs/adhesion_agc_interlayer_20260923.md`, 보정 금지) | **봄** (`0.332` vs `0.370`, 3체 `0.257`; CNF 가장자리 면은 `W` 밖 한정) |
+| **쌍: C–Ag** (CB–Ag, CNF–Ag) | 점착일 $W$ (`γ = W/2`) | 기준 **`0.493 J/m²`** (흑연 3층 DFT) · 3체 `≈ 0.378` · 그래핀 `0.449` **「끝점 검사 미통과 · k 미검증」** | **문헌/DFT 고정 입력** (`docs/adhesion_agc_interlayer_20260923.md`, 보정 금지) | **봄** (`0.493` vs `0.378`, `0.449` 미검증 라벨) |
+| **쌍: C–결합제 · 결합제–결합제** | 결합 강성 $S_n, S_t$ · 파단 강도 $\sigma_b, \tau_b$ | `binder = none` (1차 시범 미포함) / `binder = bonds` 시 `BPM` 다리 | **가정 [미확인]** (참고 상온 타계 `litdb` 척도: `sangros2019` PVDF+CB `S_n = 6×10¹² N/m³`, 파단 `2×10¹³ N/m²`; `varkey2026` SBR+CB `S_n = 2.5×10¹³`, `S_t = 1.875×10¹³ N/m³` — **`45 °C` 에 직접 전이 금지**) | **봄** (Stage 2 `BPM` 활성화 후 강도 `0.1×–10×` 민감도) |
+
+---
+
+## 4. 엔진별 덱 꼴 요약 (갈래 (가) 우선 · 갈래 (나) 예비)
+
+| 항목 | **갈래 (가) LAMMPS `granular jkr` (우선 · B2 PASS)** | 갈래 (나) LIGGGHTS `hertz + sjkr` 힘 맞춤 (예비 · B1 완료) |
+|---|---|---|
+| 접촉 법칙 | `pair_style granular` · `jkr <E_in> <eta_n0> <nu> <W/2>` + `mindlin` + `damping viscoelastic` (`tsuji`/`cor` 불가) | `pair_style gran model hertz tangential history cohesion sjkr` (`tangential_reduce off`, `sjkr2`·`hooke/hysteresis` 금지) |
+| 단일 접촉 힘 / 일 | 힘 **`1.000×` JKR** · $\delta < 0$ 목 · 일 **`1.000×` 힘제어 JKR (`0.6931×` 고정변위 JKR)** | 힘 `1.000×` (나노 연질 시 저하 주의) · 일 **`2.2541×` 고정변위 JKR** |
+| 벽 · 판 · 그립 | `fix wall/gran granular` · `fix move linear` / `fix rigid/small` | `fix mesh/surface/stress` (`planar`) · `fix move linear` |
+| CNF 사슬 · 결합제 다리 | 1차(`binder=none`): `molecule` + `fix rigid/small`; 2차(`binder=bonds`): **`BPM` (`bond_style bpm/rotational` + `atom_style bpm/sphere` + `fix nve/bpm/sphere`)** | `fix multisphere` (`bond/gran` 없음 → 결합제 다리 불가) |
+| 필수 라벨 | `"결합제 없음"`(1차) + **`LAMMPS jkr 힘 제어 이탈점 절단 (고정변위 일 0.6931×)`** | `"결합제 없음"` + **`sjkr 힘 맞춤 · 단일 접촉 일 ×2.2541 근사 라벨`** |
+
+- **평형 기준 (가압 끝 · 제하 끝 공통)**: (a) 운동에너지 / 탄성 접촉에너지 비 $\le 10^{-4}$ (평균 입자 속력 $< 10^{-3}\,v_{\text{pull}}$), (b) 상·하 반력 상대차 $\le 1\%$, (c) 층 사이 접촉 수 변동 $\le 0.5\%$.
+
+---
+
+## 5. 출력 사양 (편지 3 §5 반영 · CSV 스키마)
+
+1. **전 구간 응력–분리변위 곡선 CSV (`peel_curve_<case>_seed<k>.csv`)**:
+   - `step, time_s, disp_band_um, disp_grip_um, Fn_N, sigma_MPa, n_contacts_interlayer, n_contacts_intralayer, contact_area_ratio_interlayer, coord_num_interlayer, coord_num_intralayer`
+   - 정의: $\sigma = F_n / A_{\text{app}}$ (`MPa`, 겉보기 계면 면적 $A_{\text{app}} = L_x L_y$, **인장 `+`**), $\delta = \text{disp\_band\_um}$ (`µm`, 계면 띠 위아래 평균 변위 차).
 2. **케이스 요약 CSV (`peel_summary.csv`)**:
-   - `case_id, seed, branch_id, engine, normal_model, mapping_mode, mismatch_label, binder_label, pressure_axis, P_Pa, W_scenario, W_Jm2, W_label, E_Pa, velocity_mps, sigma_first_break_Pa, sigma_max_Pa, disp_at_sigma_max_m, disp_full_detach_m, G_eff_Jm2, G_eff_over_W, break_location, n_contacts_interlayer_at_P, contact_area_ratio_at_P, coord_num_at_P, vel_half_rel_diff_pct`
-   - 다중 시드($n \ge 3$) 집계표는 각 지표의 **중앙값 및 범위(min–max)** 를 함께 출력.
+   - `case_id, seed, branch_id, engine, pressure_branch, P_form_MPa, P_oper_MPa, mode, binder, W_scenario, W_CC_Jm2, W_AgC_Jm2, W_label, E_CB_GPa, E_CNF_GPa, velocity_mps, sigma_first_MPa, sigma_max_MPa, delta_at_max_um, delta_full_um, K_MPa_per_um, K_fit_range_um, G_dem_J_m2, G_dem_over_W, delta_0_um, delta_f_def, delta_f_um, G_czm_J_m2, G_czm_over_G_dem, break_location, n_contacts_interlayer_start, contact_area_ratio_start, residual_overlap_at_zero_nm, vel_half_rel_diff_pct, limits_note`
+   - **필수 신규 열 확인**: `mode` (`A|B`) · `binder` (`none|bonds`) · `K_MPa_per_um` · `G_czm_J_m2` · `delta_f_def` (`energy_matched|full_detach`) · `limits_note` (결합제 · 축척 · 강성 · 섬유 방향/가장자리 면 · `0.6931×` 또는 `2.25×` 라벨 · 실물 표면 한계 줄).
+   - 다중 시드($n \ge 3$) 집계표는 중앙값 및 범위(`min–max`)를 병기한다.
 
 ---
 
-## 6. 비용 어림 식 (요청자 치수 수신 뒤 대입)
+## 6. 비용 어림 식 (계면 띠 상자 기준 · 시범 전 대입)
 
-- **입자 수**:
-  $$N \approx \frac{(1 - \phi)\,L_x L_y (H_1 + H_2)}{\sum_k f_{V,k}\frac{4}{3}\pi R_k^3}$$
-- **레일리 시간간격**:
-  $$\Delta t = \alpha_{\text{dt}}\,\min_k \frac{\pi R_k \sqrt{\rho_k / G_k}}{0.1631\nu_k + 0.8766}, \quad G_k = \frac{E_k}{2(1+\nu_k)}, \quad \alpha_{\text{dt}} \in [0.1, 0.2]$$
-  - 참고 수치 (`R_min = 0.03 µm`, `E = 20 GPa`, `ν = 0.30`, `ρ = 2,000 kg/m³`): $\Delta t_{\text{Rayleigh}} \approx 5.2 \times 10^{-11}\ \text{s}$, $\alpha_{\text{dt}} = 0.1$ 시 $\Delta t \approx 5.2 \times 10^{-12}\ \text{s}$.
-- **떼기 스텝 수 및 총 벽시계 시간**:
-  $$N_{\text{step,peel}} = \left\lceil\frac{d_{\text{detach}}}{v\,\Delta t}\right\rceil, \qquad T_{\text{wall}} \approx \frac{N\cdot\left(N_{\text{step,press}} + N_{\text{step,eq}} + N_{\text{step,peel}}\right)}{\mathcal{P}(N_{\text{core}})}$$
-  (여기서 $\mathcal{P}(N_{\text{core}})$ 는 대상 기계·엔진의 입자·스텝/초 처리율; 대표 조건의 $v/2$ 확인 런은 $N_{\text{step,peel}}$ 이 `2배`).
+- **입자 수**: $N \approx \sum_{\text{layer} \in \{\text{Ag-C},\ \text{VGCF}\}} \frac{(1 - \phi_{\text{layer}})\,L_x L_y H_{\text{band,layer}}}{\sum_k f_{V,k}\frac{4}{3}\pi R_k^3}$
+  - 참고 어림(계면 띠 `L_x = L_y = 2 µm`, 각 층 `H_band = 1.5 µm`, Ag–C `φ = 0.38` 응집체 `D_agg = 150 nm` + Ag `60 nm`, VGCF `φ = 0.70` 구 사슬 `d = 250 nm`): `N ≈ 10⁴–10⁵` 입자 수준 `[추정]`.
+- **레일리 시간간격**: $\Delta t = \alpha_{\text{dt}}\,\min_k \frac{\pi R_k \sqrt{\rho_k / G_k}}{0.1631\nu_k + 0.8766}$ (`R_min = 30 nm`, `E = 20 GPa`, `ν = 0.30`, `ρ = 1,580–10,490 kg/m³` 시 $\Delta t_{\text{Rayleigh}} \approx 5\text{–}12 \times 10^{-11}\ \text{s}$ → $\Delta t \approx 5\text{–}10 \times 10^{-12}\ \text{s}$).
+- **벽시계 시간**: $T_{\text{wall}} \approx N\,(N_{\text{press}} + N_{\text{unload}} + N_{\text{eq}} + N_{\text{peel}}) / \mathcal{P}(N_{\text{core}})$ (`v/2` 확인 런은 $N_{\text{peel}}$ 이 2배).
 
 ---
 
-## 7. 빈칸 목록 (요청자 답 + 1저자 · Claude 결정 대기)
+## 7. 착수 전 1저자 결정 항목 (Stage 1 GO 체크리스트)
 
-| # | 빈칸 항목 | 누구의 답이 필요한가 | 현재 상태 |
+| # | 항목 | 제안 | 상태 |
 |---|---|---|---|
-| **Q-R1** | 어느 두 층인가 (예: 카본블랙–카본블랙 / Ag–C – VGCF 호스트 / 기타; SE 포함 여부) | 요청자 | `[미확인]` |
-| **Q-R2** | 각 층 두께 ($H_1, H_2$), 목표 기공률 ($\phi$), 조성(중량/부피비) | 요청자 | `[미확인]` |
-| **Q-R3** | 입자 크기 분포($R_k$) 및 형상(덴카블랙 응집체 지름, VGCF 지름·길이, Ag 지름) | 요청자 | `[미확인]` |
-| **Q-R4** | 층별 탄성률($E_k$)·포아송비($\nu_k$)·밀도($\rho_k$)·마찰/구름/반발계수 선호 기준 | 요청자 | `[미확인]` |
-| **Q-R5** | FEM 과 직접 대조할 정의 ($\sigma$ 기준 면적, $G_{\text{eff}}$ 적분 끝점, 변위 원점, 제조압 vs 운전압, **우선 비교량 $\sigma_{\max}$ vs $G$**) 및 실험 대조 유무 | 요청자 | `[미확인]` |
-| **Q-R6** | 바인더 포함 여부 (`"바인더 없음"` 표지 수용 vs 새 결합 법칙 필요) | 요청자 · 1저자 | `[미확인]` |
-| **Q-A1** | 압력 축 순서 (제조 압착압 `100–400 MPa` 먼저 vs 운전 적층압 수 `MPa` 먼저, 트랙 §5-4) | 1저자 | 대기 |
-| **Q-A2** | 갈래 (가) LAMMPS `granular jkr` (B2 PASS · `0.6931×` 힘제어 절단 라벨) vs 갈래 (나)/(다) LIGGGHTS `sjkr` 최종 확정 | 1저자 · Claude | 대기 (로컬 WSL LAMMPS 빌드 + B2 PASS 완료) |
-| **Q-A3** | 실행 기계 및 자원 배정 (로컬 PC 직렬/병렬 vs 계산 서버 CPU; DFT 이완 공용 서버 GPU 미사용 · CPU 코어 `1–2`개 여유 원칙) | 1저자 | 대기 |
+| **D-1** | 접촉 엔진 확정 | **갈래 (가) LAMMPS `granular jkr`** (WSL 빌드 + B2 PASS 완료; `0.6931×` 힘제어 절단 라벨 병기) | 1저자 · Claude 확정 대기 |
+| **D-2** | Stage 1 범위 (`7`런) | `{파우치 1 MPa (1→0→당김), 몰드 20 MPa (150→20→0→당김)}` × `방식 B` × `W=0.332` (`Ag–C 0.493`, `γ=W/2`) × `결합제 없음` × 시드 `3` + `v/2` 확인 `1` | 1저자 GO 대기 |
+| **D-3** | Ag–C `450/500 MPa` 사전 압착 처리 | 1차 시범은 목표 기공률(`37–40 %`) 직접 생성 + 이력 기록 (실제 `450/500 MPa` 사전 압착은 후속 민감도) | 1저자 확인 대기 |
+| **D-4** | `BPM` 패키지 추가 빌드 시점 | Stage 1(`binder=none`) 완료 뒤 Stage 2(`binder=bonds`) 착수 전 `make yes-bpm` 활성화 + 2구 결합 파단 검증 | 1저자 GO 대기 |
+| **D-5** | 실행 기계 및 자원 배정 | 로컬 PC(WSL MPI) vs 계산 서버 CPU (DFT 이완 공용 서버 GPU 미사용 · CPU 코어 `1–2`개 여유 원칙) | 1저자 확인 대기 |
