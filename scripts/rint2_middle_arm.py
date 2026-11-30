@@ -19,13 +19,23 @@ run = 판독 NOT_COMPUTED (등록 결과) 뒤에도 다음 런을 돈다 (런마
   arm 1 = `SIGMA_SDCP_OVERRIDE` '256.6' → '0' 하나 (킷 = DBE 그대로) · arm 2 = `KITS` (새 킷 이름 · --kit2) 하나.  그 밖 칸이 하나라도 다르면 거부.
 arm 1 의 팔 판독 = 사슬 `read_run` 그대로 — 매니페스트 기대값 `MAN_FIXED['sigma_sdcp_S_cm']` 한 칸만 등록 값 0 으로 (이 프로세스의 모듈 객체 · 끝나면 되돌림 ·
 `expect_sdcp_sigma`) · 같은 sid 지문 무리 (`sid_reg`) 를 DBE 와 나눠 써서 격자 (기하) 가 같음을 사슬 검사 `SID_GRID` 가 본다.
+★ 11-30 칸 인자 (1저자 — 12-05 주 판정 뒤 부록 팔도 본 판정의 넘침 점 꼴: 12 조건 (법칙 P0 · P1 × SDCP 접점 c 0 · 1 × R 역할 R_j_lo · R_j0 · R_j_hi)
+  × origin8): plan · run 의 `--c` · `--rj-role` · `--kind` (기본 0 · R_j0 · unit = 옛 칸 · 기본값이면 명령 줄 · 매니페스트 · 런 이름 · env 가 고치기 전과
+  바이트 같다) · 이름 = 사슬 `unit_name(c, 법칙, R 역할)` · R_j = 사다리의 그 역할 값 · `--kind point` = 사슬 `unit_runs` 를 넘침 점 꼴로 (origin8 한 런 ·
+  팔 0–7 = DBE 넘침 점과 같은 8 origin · 모서리 런 없음 · SV 끔) · 매니페스트 = c · rj_role (+ 넘침 점만 kind 칸).
+  arm 2 · c 1 = 거부 NOOP_C_NO_SDCP (SDCP 0 침대 → c 는 구성상 no-op · c 1 칸 = c 0 칸 값 · 런 없음) — run 은 킷 구조 확인 (`kit_sdcp_points` · S0 발견 ·
+  검사 함수 · GPU 없음) 뒤 거부 (SDCP 점이 있으면 NOT_REGISTERED).
+  check-mono = DBE 단위 (unit_summary.json) · 넘침 점 (point_summary.json) 시도 폴더 둘 다 · 짝 = 매니페스트 값 (법칙 · c · R 역할 · 종류 · 그 역할 R_j) ·
+  넘침 점 = 8 origin 끼리 (origin8 한 런 · 팔 0–7).
 
   python3 scripts/rint2_middle_arm.py plan --ladders <P0 사다리 시도 폴더> <P1 사다리 시도 폴더> --plan <R 계획> --registration <봉인 등록 R> \\
-      [--kit2 kit_DBE_ptfe05_sdcp0_vgcf100] [--root ~/sdcp] [--out <OUT>] [--arm 1|2] [--law P0|P1] [--ladder-check full|summary]
+      [--kit2 kit_DBE_ptfe05_sdcp0_vgcf100] [--root ~/sdcp] [--out <OUT>] [--arm 1|2] [--law P0|P1] [--ladder-check full|summary] \\
+      [--c 0|1] [--rj-role R_j_lo|R_j0|R_j_hi] [--kind unit|point]
   python3 scripts/rint2_middle_arm.py run --arm 1 --law P0 --ladders … --plan … --registration … --root ~/sdcp --machine kgy \\
-      --out <새 폴더> [--cjunc-store <저장본>] [--max-hours H]
+      --out <새 폴더> [--cjunc-store <저장본>] [--max-hours H] [--c 0|1] [--rj-role R_j_lo|R_j0|R_j_hi] [--kind unit|point]
   python3 scripts/rint2_middle_arm.py run --arm 2 --law P0 --kit2 kit_DBE_ptfe05_sdcp0_vgcf100 …
-  python3 scripts/rint2_middle_arm.py check-mono --dbe <봉인 R 단위 시도 폴더 (P0_c0_R_j0)> --arm1 <arm 1 런 폴더> --record <리포 밖 새 JSON>
+  python3 scripts/rint2_middle_arm.py check-mono --dbe <봉인 R 단위 · 넘침 점 시도 폴더 (unit_summary.json | point_summary.json)> \\
+      --arm1 <arm 1 런 폴더 (같은 칸 · 같은 종류)> --record <리포 밖 새 JSON>
 
 값 봉인: 결과 σ 는 러너의 팔 JSON 과 check-mono 칸 기록 (--record · 리포 밖 · 띠) 에만 있다 — 화면 · 매니페스트 (`middle_arm_manifest.json`) 에는 쓰지
 않는다 (check-mono 화면 = 팔마다 판정 낱말만).  화면의 SIGMA_* = 등록 입력값 (env · 사슬 --dry-run 과 같은 꼴) 이지 결과가 아니다.
@@ -44,6 +54,7 @@ import os
 import re
 import shlex
 import sys
+import tempfile
 import time
 from fractions import Fraction
 from pathlib import Path
@@ -55,8 +66,22 @@ REG_DOC = 'docs/reviews/rint2_middle_arm_ptfe05_sdcp0_registration_20261124.md'
 CHAIN_PATH = HERE / 'rint_r_chain.py'
 CHAIN_SHA_PREFIX = '5fbc1c3417f17eba'          # 봉인 사슬 (등록 머리 · 봉인 사본과 같은 바이트)
 MANIFEST = 'middle_arm_manifest.json'
-CELL_C = '0'                                    # 등록 §2 — 두 팔 다 c = 0
-CELL_ROLE = 'R_j0'                              # 등록 §2 — 법칙마다 R_j,0 하나
+CELL_C = '0'                                    # 등록 §2 — 두 팔 다 c = 0 (기본 칸 · ★ 11-30 --c)
+CELL_ROLE = 'R_j0'                              # 등록 §2 — 법칙마다 R_j,0 하나 (기본 칸 · ★ 11-30 --rj-role)
+CELL_KIND = 'unit'                              # 기본 = 봉인 R 단위 꼴 (모서리 arm 0 + origin 1 · 2) · ★ 11-30 --kind point = 넘침 점 꼴 (origin8)
+#: ★ 11-30 (1저자 — 12-05 주 판정 뒤 부록 팔도 본 판정의 넘침 점 꼴: 12 조건 × origin8) — 칸 인자 선택지 (build_cell 이 사슬 CS · RJ_ROLES · UNIT_SUMMARY
+#:   키와 다시 대조 · 기본값 = 옛 칸 = 고치기 전과 바이트 같은 명령 줄 · 매니페스트 · 런 이름 · env)
+C_CHOICES = ('0', '1')
+RJ_ROLE_CHOICES = ('R_j_lo', 'R_j0', 'R_j_hi')
+KIND_CHOICES = ('unit', 'point')
+#: 종류마다 사슬 unit_runs 가 내는 런 역할 차례 (unit = 모서리 · origin 표본 · point = origin8 한 런 — 팔 0–7 · SV 끔)
+KIND_ROLES = {'unit': ('corner', 'origin'), 'point': ('origin8',)}
+POINT_ARMS = list(range(8))                     # 넘침 점 = 원점 8 곳 전부 (사슬 ARMS 8 · 러너 SHIFTS 차례 · read_run 이 팔마다 origin_shift_um 대조)
+ROLE_LABEL = {'R_j_lo': 'R_j,lo', 'R_j0': 'R_j,0', 'R_j_hi': 'R_j,hi'}
+KIND_LABEL = {'unit': '봉인 R 단위', 'point': '봉인 R 넘침 점 (origin8)'}
+#: SDCP 0 침대 팔 (등록 §2 ②) — SDCP 접점 c 는 구성상 no-op → c 1 칸 = c 0 칸 값 · c 1 런 요청 = 거부 NOOP_C_NO_SDCP (run = 킷 구조 확인 뒤)
+NOOP_C_ARMS = (2,)
+EXPANSION_SHA_RE = re.compile(r'[0-9a-f]{64}')  # 넘침 점 요약이 인용한 결정 기록 sha256 (사슬 stage_predict `expansion.sha256`)
 ARM_CHOICES = (1, 2)
 #: 등록 §2 — 팔마다 봉인 R 단위 env 를 바꾸는 칸 (이것뿐 · 값까지 등록)
 ARM_OVERRIDE = {1: {'SIGMA_SDCP_OVERRIDE': '0'}, 2: {}}
@@ -256,6 +281,74 @@ def resolve_kit(CH, arm, kit2):
     return kit2
 
 
+def cell_problem(CH, c, rj_role, kind):
+    """★ 11-30 칸 인자 → 사유 | None — c ∈ 사슬 CS · R 역할 ∈ 사슬 RJ_ROLES · 종류 ∈ 사슬 UNIT_SUMMARY (이 도구의 선택지이면서 사슬 값이어야)."""
+    if c not in C_CHOICES or c not in CH.CS:
+        return f'c {c!r} (= {list(CH.CS)})'
+    if rj_role not in RJ_ROLE_CHOICES or rj_role not in CH.RJ_ROLES:
+        return f'R 역할 {rj_role!r} (= {list(CH.RJ_ROLES)})'
+    if kind not in KIND_CHOICES or kind not in CH.UNIT_SUMMARY:
+        return f'종류 {kind!r} (= {list(KIND_CHOICES)})'
+    return None
+
+
+def rj_role_key_ok(CH, k):
+    """그 역할의 R_j 키 = 사슬 꼴 (`rj_key(rj_float(k)) == k` · 극한 'inf' · '0' 포함 — 사다리 끝 R_j,lo · R_j,hi 는 사다리 점 키 · 사슬 unit_runs 가 그대로 쓴다)."""
+    if not isinstance(k, str):
+        return False
+    try:
+        return CH.rj_key(CH.rj_float(k)) == k
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def noop_c_why(arm):
+    """SDCP 0 침대 팔 · c 1 거부 사유 (규칙 · σ 없음)."""
+    return (f'arm {arm} = SDCP 0 침대 (등록 §2) — SDCP 접점 c 는 SDCP 점 (phase 5) 근접 접합 간선에만 걸린다 (carbon_junction cjunc_registry: 근접 a = SDCP '
+            f'점 표면 ↔ 접점 · SDCP 점 0 → a 전부 0 · cjunc_plan: R_j′ = R_j,0·(1 − c·a)) → c 0 · 1 의 계획 행 (모드 · 컨덕턴스 · R_j′) 이 같다 (구성상 '
+            f'no-op · 시험 test_carbon_junction S3-2 = SDCP 없는 침대에서 모든 c 비트 같음) · c 1 칸 = c 0 칸 값 · 런 없음')
+
+
+def kit_sdcp_points(CH, root, kit):
+    """★ 11-30 arm 2 · c 1 구조 확인 (GPU 없음 · 풀이 없음) — 킷 (root/<킷>) 의 payload 입력에서 SDCP 점 (phase 5) 수 → {n_sdcp_points · n_points ·
+    phase_sha256 · phase_file}.  발견 · 검사 = S0 함수 그대로 (`ca_s0_census.find_run_dir` · `resolve_payload_argv` · `validate_kit_arrays` — 사슬 `kit_bed`
+    와 같은 발견 · 같은 인자 (VOX_MAIN · MAN_FIXED 브리지 · SDCP 구 지름) · S0 단계 1 이 SBE 침대에 'SDCP 점 0' 을 강제하는 같은 셈 `n_sdcp_points` = payload 가
+    탄소 접합 원장 (`cjunc_registry` 의 SDCP 점 = phase 5) 에 넘기는 같은 phase 배열 · 길이 · 경로 계약까지 검사).  킷 없음 = KIT_MISSING · 못 읽음 ·
+    꼴 틀림 = NOOP_C_UNCHECKED (확인 못 함 = 거부)."""
+    kp = Path(root) / kit
+    if not kp.is_dir():
+        raise Refuse('KIT_MISSING', f'{kp}')
+    try:
+        import ca_s0_census as S0
+        run_dir = S0.find_run_dir(str(kp))
+        with tempfile.TemporaryDirectory() as td:
+            argv = S0.resolve_payload_argv(str(kp), run_dir, td, vox=CH.VOX_MAIN, bridge_um=CH.MAN_FIXED['bridge_um'],
+                                           sdcp_sphere_d=CH.MAN_FIXED['sdcp_sphere_d_um'])
+        info = S0.validate_kit_arrays(run_dir, argv, stage=2)
+    except Exception as e:                                  # noqa: BLE001 — S0Error · OSError · 그 밖 = 확인 못 함 = 거부
+        raise Refuse('NOOP_C_UNCHECKED', f'{kit}: S0 발견 · 검사 함수가 킷을 읽지 못했다 ({type(e).__name__}: {str(e)[:200]}) — SDCP 점 수 미확인 = 거부')
+    info = info if isinstance(info, dict) else {}
+    n, npts = info.get('n_sdcp_points'), info.get('n_points')
+    ph = (info.get('files') or {}).get('phase') if isinstance(info.get('files'), dict) else None
+    ph = ph if isinstance(ph, dict) else {}
+    if type(n) is not int or n < 0 or type(npts) is not int or not isinstance(ph.get('sha256'), str):
+        raise Refuse('NOOP_C_UNCHECKED', f'{kit}: S0 검사 기록 꼴 (n_sdcp_points {n!r} · n_points {npts!r}) — SDCP 점 수 미확인 = 거부')
+    return {'n_sdcp_points': n, 'n_points': npts, 'phase_sha256': ph['sha256'], 'phase_file': ph.get('path')}
+
+
+def noop_c_refuse(CH, arm, kit2, root):
+    """★ 11-30 run · SDCP 0 침대 팔 · c 1 — 킷 구조 확인 (`kit_sdcp_points` · GPU 없음) 뒤 늘 거부 (러너 · --out 없음): SDCP 점 0 = NOOP_C_NO_SDCP (c 1 칸 =
+    c 0 칸 · 점 수 · phase 파일 sha256 을 사유에) · SDCP 점 있음 = NOT_REGISTERED (등록 = SDCP 0 침대 · 그 킷에서는 c 가 no-op 이 아니다 · 킷 확인)."""
+    kit = resolve_kit(CH, arm, kit2)
+    got = kit_sdcp_points(CH, root, kit)
+    n = got['n_sdcp_points']
+    if n != 0:
+        raise Refuse('NOT_REGISTERED', f'arm {arm} 킷 {kit} 에 SDCP 점 {n} 개 (phase 5 · 점 {got["n_points"]} · phase sha256 {got["phase_sha256"][:16]}…) — '
+                                       f'등록 = SDCP 0 침대 (§2) · c 가 no-op 이 아니다 (킷 확인)')
+    raise Refuse('NOOP_C_NO_SDCP', f'{noop_c_why(arm)} · 구조 확인 = 킷 {kit} SDCP 점 0 (phase 5 · 점 {got["n_points"]} · phase sha256 '
+                                   f'{got["phase_sha256"][:16]}… · S0 검사 함수 · GPU 없음)')
+
+
 def apply_override(env, override, arm):
     """등록 override 를 env 에 — 키 · 값 = `ARM_OVERRIDE[arm]` 정확히 · 있는 칸을 바꾸기만 (새 칸 덧붙임 = 거부)."""
     reg = ARM_OVERRIDE.get(arm)
@@ -322,29 +415,47 @@ class _CallRecorder:
         self.calls.append({'kit': kit, 'role': role, 'law': law, 'c': c, 'rj': rj, 'arms': arms, 'sv_cf': bool(sv_cf)})
 
 
-def unit_calls(CH, lads, plan, law):
-    """봉인 단위 <법칙>_c0_R_j0 의 런 요청 차례 — 사슬 `unit_runs` (no-op 기록 확인 · 모서리 arm 0 · SV 반사실 = `Predict._sv_on` · origin 팔)."""
+def unit_calls(CH, lads, plan, law, c=CELL_C, rj_role=CELL_ROLE, kind=CELL_KIND):
+    """봉인 단위 · 넘침 점 <법칙>_c<c>_<R 역할> 의 런 요청 차례 — 사슬 `unit_runs` (no-op 기록 확인 · 단위 = 모서리 arm 0 (SV 반사실 = `Predict._sv_on`) ·
+    origin 팔 · ★ 11-30 넘침 점 = origin8 한 런) · 역할 차례 = `KIND_ROLES[종류]` · 킷 · 법칙 · c · R_j = 그 칸 · 넘침 점 = 팔 8 (원점 8 곳) · SV 끔 —
+    다르면 UNIT_RUNS (사슬이 다른 꼴을 내면 거부)."""
     rec = _CallRecorder()
     pr = CH.Predict(None, lads, None, sv_scope=plan['sv_cf_scope'])
-    u = {'kind': 'unit', 'name': CH.unit_name(CELL_C, law, CELL_ROLE), 'law': law, 'c': CELL_C, 'rj_role': CELL_ROLE}
-    _call(CH, f'봉인 단위 {u["name"]} 런 차례 (사슬 unit_runs)', CH.unit_runs, pr, rec, 'unit', u, lads)
-    k0 = lads[law][CELL_ROLE]
+    u = {'kind': kind, 'name': CH.unit_name(c, law, rj_role), 'law': law, 'c': c, 'rj_role': rj_role}
+    what = '단위' if kind == CELL_KIND else '넘침 점'
+    _call(CH, f'봉인 {what} {u["name"]} 런 차례 (사슬 unit_runs)', CH.unit_runs, pr, rec, kind, u, lads)
+    rj = lads[law][rj_role]
     if not rec.calls:
         raise Refuse('UNIT_RUNS', f'사슬 unit_runs 가 {u["name"]} 에 런을 내지 않았다')
+    roles = tuple(cl['role'] for cl in rec.calls)
+    if roles != KIND_ROLES[kind]:
+        raise Refuse('UNIT_RUNS', f'사슬 unit_runs 런 역할 {list(roles)} ≠ 봉인 {what} 꼴 {list(KIND_ROLES[kind])}')
     for cl in rec.calls:
-        if cl['kit'] != CH.DBE_KIT or cl['law'] != law or cl['c'] != CELL_C or cl['rj'] != k0:
+        if cl['kit'] != CH.DBE_KIT or cl['law'] != law or cl['c'] != c or cl['rj'] != rj:
             raise Refuse('UNIT_RUNS', f'사슬 unit_runs 런 {cl["role"]} = 킷 {cl["kit"]} · {cl["law"]} · c {cl["c"]!r} · R_j {cl["rj"]} '
-                                      f'(봉인 단위 = {CH.DBE_KIT} · {law} · c 0 · R_j,0)')
+                                      f'(봉인 {what} = {CH.DBE_KIT} · {law} · c {c} · {ROLE_LABEL[rj_role]})')
+        if kind == 'point' and (type(cl['arms']) is not int or cl['arms'] != len(POINT_ARMS) or cl['sv_cf']):
+            raise Refuse('UNIT_RUNS', f'사슬 unit_runs 넘침 점 런 팔 {cl["arms"]!r} · SV {cl["sv_cf"]} ≠ origin8 {len(POINT_ARMS)} 팔 · SV 끔')
     return rec.calls, u['name']
 
 
-def build_cell(CH, arm, law, kit2, plan, lads, runner, root, out, machine=None, cjunc_store=None, parent_env=None):
-    """칸 하나 (팔 · 법칙 · c 0 · R_j,0) → 런마다 이 팔의 요청 · env + 봉인 R 단위 env 와의 차이 (같은 out · 같은 이름 = 같은 OUTDIR).
-    차이 칸이 등록과 다르면 거부 (러너 전)."""
+def build_cell(CH, arm, law, kit2, plan, lads, runner, root, out, machine=None, cjunc_store=None, parent_env=None,
+               c=CELL_C, rj_role=CELL_ROLE, kind=CELL_KIND):
+    """칸 하나 (팔 · 법칙 · ★ 11-30 c · R 역할 · 종류 — 기본 = c 0 · R_j,0 · 단위) → 런마다 이 팔의 요청 · env + 봉인 R 단위 · 넘침 점 env 와의 차이 (같은
+    out · 같은 이름 = 같은 OUTDIR).  차이 칸이 등록과 다르면 거부 (러너 전) · 칸 꼴 밖 = NOT_REGISTERED · SDCP 0 침대 팔 · c 1 = NOOP_C_NO_SDCP (런 없음) ·
+    그 역할 R_j 가 사슬 키 꼴이 아니면 LADDER_SET."""
     if law not in CH.LAWS:
         raise Refuse('NOT_REGISTERED', f'법칙 {law!r} (= {list(CH.LAWS)})')
+    why = cell_problem(CH, c, rj_role, kind)
+    if why:
+        raise Refuse('NOT_REGISTERED', f'칸 {why}')
     kit = resolve_kit(CH, arm, kit2)
-    calls, uname = unit_calls(CH, lads, plan, law)
+    if arm in NOOP_C_ARMS and c != CELL_C:
+        raise Refuse('NOOP_C_NO_SDCP', noop_c_why(arm))
+    rj = (lads.get(law) or {}).get(rj_role) if isinstance(lads, dict) else None
+    if not rj_role_key_ok(CH, rj):
+        raise Refuse('LADDER_SET', f'{law} 사다리 {ROLE_LABEL[rj_role]} {rj!r} — 사슬 R_j 키 꼴 (rj_key) 이어야')
+    calls, uname = unit_calls(CH, lads, plan, law, c, rj_role, kind)
     kw = dict(dry=True, parent_env=parent_env, prefix=CH.UNIT_PREFIX, machine=machine, cjunc_store=cjunc_store)
     ref = CH.Runner(runner, root, out, plan, None, 0.0, None, **kw)
     mid = middle_runner_class(CH)(runner, root, out, plan, None, 0.0, None, arm=arm, **kw)
@@ -365,7 +476,8 @@ def build_cell(CH, arm, law, kit2, plan, lads, runner, root, out, machine=None, 
         if why:
             raise Refuse('ENV_DIFF', f'{mname}: {why}')
         runs.append({'name': mname, 'req': mreq, 'outdir': mout, 'env': menv, 'env_diff': diff, 'call': cl, 'sv_cf': sv})
-    return {'arm': arm, 'law': law, 'kit': kit, 'rj': lads[law][CELL_ROLE], 'unit': uname, 'runs': runs, 'scrubbed': list(mid.scrubbed)}
+    return {'arm': arm, 'law': law, 'kit': kit, 'rj': rj, 'unit': uname, 'runs': runs, 'scrubbed': list(mid.scrubbed),
+            'c': c, 'rj_role': rj_role, 'kind': kind}
 
 
 @contextlib.contextmanager
@@ -420,6 +532,8 @@ def cmd_plan(a):
         say(f'  사다리 {law} R_j,0 = {CH.disp_rj(f["R_j0"])} ← {f["summary_file"]} (sha256 {f["summary_sha256"][:16]}…)')
     if a.arm == 2 and a.kit2 is None:
         raise Refuse('NOT_REGISTERED', '--arm 2 는 --kit2 (새 킷 이름) 가 필요하다')
+    if a.arm in NOOP_C_ARMS and a.c != CELL_C:                # ★ 11-30 — 명시한 SDCP 0 침대 팔 · c 1 = 거부 (구조 확인 = run · GPU 없음)
+        raise Refuse('NOOP_C_NO_SDCP', noop_c_why(a.arm) + ' (킷 구조 확인 = run --arm 2 --c 1 · S0 검사 함수 · GPU 없음)')
     arms = [a.arm] if a.arm else list(ARM_CHOICES)
     laws = [a.law] if a.law else list(CH.LAWS)
     n = 0
@@ -427,16 +541,20 @@ def cmd_plan(a):
         if arm == 2 and a.kit2 is None:
             say('[칸] arm 2 — --kit2 (새 킷 이름) 없음 → 건너뜀')
             continue
+        if arm in NOOP_C_ARMS and a.c != CELL_C:            # ★ 11-30 — 두 팔 plan 의 SDCP 0 침대 팔 · c 1 = 런 없음 줄 (c 1 칸 = c 0 칸 값)
+            say(f'[칸] arm {arm} · c {a.c} — 런 없음 · 거부 [NOOP_C_NO_SDCP] {noop_c_why(arm)}')
+            continue
         for law in laws:
             cell = build_cell(CH, arm, law, a.kit2 if arm == 2 else None, plan, L['lads'], runner, root, out, machine=a.machine,
-                              cjunc_store=a.cjunc_store)
+                              cjunc_store=a.cjunc_store, c=a.c, rj_role=a.rj_role, kind=a.kind)
             n += 1
             ov = ' · '.join(f'{k}={v}' for k, v in ARM_OVERRIDE[arm].items()) or '없음'
-            say(f'[칸] arm {arm} · {law} · c {CELL_C} · R_j,0 {CH.disp_rj(cell["rj"])} · 킷 {cell["kit"]} · override {ov} · 봉인 R 단위 {cell["unit"]}')
+            say(f'[칸] arm {arm} · {law} · c {cell["c"]} · {ROLE_LABEL[cell["rj_role"]]} {CH.disp_rj(cell["rj"])} · 킷 {cell["kit"]} · override {ov} · '
+                f'{KIND_LABEL[cell["kind"]]} {cell["unit"]}')
             for r in cell['runs']:
                 q = r['req']
-                say(f'  {r["name"]} ({q["role"]} · 팔 {CH.arm_indices(q)}{" · SV 반사실 켬" if q["sv_cf"] else ""}) — 봉인 R 단위 env 와 다른 칸: '
-                    f'{_diff_text(r["env_diff"])}')
+                say(f'  {r["name"]} ({q["role"]} · 팔 {CH.arm_indices(q)}{" · SV 반사실 켬" if q["sv_cf"] else ""}) — {KIND_LABEL[cell["kind"]]} env 와 '
+                    f'다른 칸: {_diff_text(r["env_diff"])}')
                 say('    ' + cmd_line(CH, root, runner, r['env']))
             if cell['scrubbed']:
                 say(f'  부모 셸에서 지울 env (사슬 Runner 규칙): {cell["scrubbed"]}')
@@ -506,6 +624,8 @@ def cmd_run(a):
     if a.ladder_check != 'full':
         raise Refuse('USAGE', 'run 의 사다리 읽기 = full (사슬 load_ladders) 뿐')
     CH = load_chain()
+    if a.arm in NOOP_C_ARMS and a.c != CELL_C:                # ★ 11-30 — SDCP 0 침대 팔 · c 1 = 킷 구조 확인 (GPU 없음) 뒤 늘 거부 (러너 · --out 없음)
+        noop_c_refuse(CH, a.arm, a.kit2, _path(a.root).resolve())
     plan, plan_sha, L = _common(CH, a)
     if a.machine is None or not CH.MACHINE_RE.fullmatch(str(a.machine)) or a.machine not in plan['exec_policy']['allowed_machines']:
         raise Refuse('MACHINE_NOT_ALLOWED', f'--machine {a.machine!r} ∉ 계획 exec_policy.allowed_machines {plan["exec_policy"]["allowed_machines"]} '
@@ -519,7 +639,8 @@ def cmd_run(a):
             raise Refuse('NOT_REGISTERED', f'--cjunc-store {a.cjunc_store}: {why}')
     runner = _path(a.runner).resolve() if a.runner else (HERE / CH.RUNNER_NAME).resolve()
     root = _path(a.root).resolve()
-    cell = build_cell(CH, a.arm, a.law, a.kit2, plan, L['lads'], runner, root, out.resolve(), machine=a.machine, cjunc_store=a.cjunc_store)
+    cell = build_cell(CH, a.arm, a.law, a.kit2, plan, L['lads'], runner, root, out.resolve(), machine=a.machine, cjunc_store=a.cjunc_store,
+                      c=a.c, rj_role=a.rj_role, kind=a.kind)
     pre = run_preflight(CH, a.arm, cell['kit'], plan, L, runner, root)
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -529,7 +650,7 @@ def cmd_run(a):
     out = out.resolve()
     reg = _path(a.registration)
     man = {'tool': TOOL, 'schema': SCHEMA, 'registration_doc': REG_DOC, 'status': 'RUNNING', 'stop': None,
-           'arm': a.arm, 'law': a.law, 'c': CELL_C, 'rj_role': CELL_ROLE, 'rj': cell['rj'], 'kit': cell['kit'], 'unit': cell['unit'],
+           'arm': a.arm, 'law': a.law, 'c': cell['c'], 'rj_role': cell['rj_role'], 'rj': cell['rj'], 'kit': cell['kit'], 'unit': cell['unit'],
            'override': dict(ARM_OVERRIDE[a.arm]),
            'chain': {'file': str(Path(CH.__file__).resolve()), 'sha256': chain_sha(CH)},
            'driver': {'file': str(Path(__file__).resolve()), 'sha256': _sha256(__file__)},
@@ -542,8 +663,11 @@ def cmd_run(a):
            'start_utc': _utc(), 'end_utc': None,
            'runs': [dict({k: r['req'].get(k) for k in CH.REQ_KEYS}, outdir=r['outdir'].name, env=r['env'], env_diff=r['env_diff'],
                          arm_indices=CH.arm_indices(r['req']), rc=None, arms_read=[], read={'status': 'not_run'}) for r in cell['runs']]}
+    if cell['kind'] != CELL_KIND:                             # ★ 11-30 — 넘침 점만 칸 (단위 = 칸 없음 = 고치기 전 매니페스트 바이트 · 읽는 쪽 = 없음 → 단위)
+        man['kind'] = cell['kind']
     _write_manifest(CH, out, man)
-    say(f'부록 팔 run — arm {a.arm} · {a.law} · c {CELL_C} · R_j,0 {CH.disp_rj(cell["rj"])} · 킷 {cell["kit"]} · override '
+    say(f'부록 팔 run — arm {a.arm} · {a.law} · c {cell["c"]} · {ROLE_LABEL[cell["rj_role"]]} {CH.disp_rj(cell["rj"])}'
+        + (f' · {KIND_LABEL[cell["kind"]]}' if cell['kind'] != CELL_KIND else '') + f' · 킷 {cell["kit"]} · override '
         f'{dict(ARM_OVERRIDE[a.arm]) or "없음"} · out {out}')
     say(f'  사슬 sha256 {chain_sha(CH)[:16]}… · 코드 파일 지문 = 사다리 기록 · 환경 = 계획 봉인 판 · 침대 '
         + ('= S0 단계 2 (DBE)' if a.arm == 1 else f'{cell["kit"]} 입력 지문 기록 (DBE 와 다른 역할 {pre["bed_diff_vs_dbe"]})'))
@@ -615,25 +739,74 @@ _STOP_ARM_RE = re.compile(r'p2_\S*?_a(\d+)\.json: ')
 _SIDE = {'dbe': 'DBE', 'arm1': '①'}
 
 
+def expansion_sha(s):
+    """넘침 점 요약이 인용한 결정 기록 sha256 (사슬 stage_predict 의 `expansion.sha256`) — 64 자 소문자 hex 만 · 아니면 None."""
+    e = s.get('expansion') if isinstance(s, dict) else None
+    v = e.get('sha256') if isinstance(e, dict) else None
+    return v if isinstance(v, str) and EXPANSION_SHA_RE.fullmatch(v) else None
+
+
+def manifest_kind(man):
+    """매니페스트의 종류 — 칸 없음 = 단위 (고치기 전 매니페스트 · 단위 런은 칸을 쓰지 않는다) · 넘침 점 = 'point'."""
+    return man.get('kind', CELL_KIND)
+
+
+def point_runs_problem(CH, runs, allow_empty):
+    """★ 11-30 넘침 점 런 목록 → 사유 | None — origin8 한 런 (사슬 unit_runs 차례) · 팔 0–7 (ARMS 8 · 고르기 없음 = 원점 8 곳 전부 · DBE 넘침 점과 같은
+    8 origin) · allow_empty = 등록 결과 NOT_COMPUTED 시도 (첫머리 no-op 에서 멈춰 런이 없을 수 있다)."""
+    if not isinstance(runs, list) or len(runs) > 1 or (not runs and not allow_empty):
+        return f'넘침 점 런 {len(runs) if isinstance(runs, list) else type(runs).__name__} (origin8 한 런이어야)'
+    for r in runs:
+        if not isinstance(r, dict):
+            return f'넘침 점 런 기록 꼴 {type(r).__name__}'
+        n = r.get('arms')
+        if r.get('role') != 'origin8' or type(n) is not int or n != len(POINT_ARMS) or r.get('arm_list') is not None \
+                or CH.arm_indices({k: r.get(k) for k in CH.REQ_KEYS}) != POINT_ARMS:
+            return (f'넘침 점 런 {r.get("name")!r} 꼴 (역할 {r.get("role")!r} · 팔 {n!r} · 고르기 {r.get("arm_list")!r}) ≠ origin8 · 팔 0–7 (DBE 넘침 점과 '
+                    f'같은 8 origin)')
+    return None
+
+
 def read_unit_summary(CH, d):
-    """봉인 R 단위 시도 폴더 → (요약, sha256) — 사슬 `read_summary` · `unit_summary_problem` (자기 대조) · UNIT_DONE 또는 NOT_COMPUTED (등록 결과 · 결손은
-    결손대로) · 변이 없음 · c 0 · R_j,0."""
-    s, sha = CH.read_summary(Path(d), CH.UNIT_SUMMARY['unit'])
-    if s is None:
-        raise Refuse('UNIT_SUMMARY', f'{d}: {CH.UNIT_SUMMARY["unit"]} 이 없거나 못 읽는다 (봉인 R 단위 시도 폴더 attempt_<n> 이어야)')
+    """봉인 R 단위 · ★ 11-30 넘침 점 시도 폴더 → (요약, sha256, 종류) — 요약 파일 = 사슬 UNIT_SUMMARY 의 하나 (unit_summary.json · point_summary.json ·
+    둘 다 있으면 거부) · 사슬 `read_summary_state` · `unit_summary_problem` (자기 대조 · 넘침 점 = 인용한 결정 기록 sha 꼴) · UNIT_DONE[종류] 또는
+    NOT_COMPUTED (등록 결과 · 결손은 결손대로) · 변이 없음 · 칸 (법칙 · c · R 역할) = 사슬 이름 꼴과 같음 · 넘침 점 = origin8 한 런 (8 origin).
+    칸의 짝 (매니페스트 값) 은 `pair_problem` 이 본다."""
+    st = {k: CH.read_summary_state(Path(d), CH.UNIT_SUMMARY[k]) for k in KIND_CHOICES}
+    have = [k for k in KIND_CHOICES if st[k][2] != 'missing']
+    if not have:
+        raise Refuse('UNIT_SUMMARY', f'{d}: {CH.UNIT_SUMMARY["unit"]} · {CH.UNIT_SUMMARY["point"]} 이 없다 (봉인 R 단위 · 넘침 점 시도 폴더 attempt_<n> '
+                                     f'이어야)')
+    if len(have) > 1:
+        raise Refuse('UNIT_SUMMARY', f'{d}: 단위 · 넘침 점 요약이 둘 다 있다 ({[CH.UNIT_SUMMARY[k] for k in have]}) — 시도 폴더 하나 = 요약 하나')
+    kind = have[0]
+    s, sha, state = st[kind]
+    if state != 'ok' or not isinstance(s, dict):
+        raise Refuse('UNIT_SUMMARY', f'{d}: {CH.UNIT_SUMMARY[kind]} 을 못 읽는다 ({state} · 일반 파일 · UTF-8 JSON 객체여야)')
     u = s.get('unit') if isinstance(s.get('unit'), dict) else {}
     at = s.get('attempt') if isinstance(s.get('attempt'), dict) else {}
     want = _call(CH, 'R 단위 요약 출처 칸 (사슬 merge_want)', CH.merge_want, s)
-    why = _call(CH, 'R 단위 요약', CH.unit_summary_problem, s, 'unit', u.get('target'), at.get('n'), {'machine': s.get('machine')}, want)
+    kw = {}
+    if kind != CELL_KIND:
+        dec = expansion_sha(s)
+        if dec is None:
+            raise Refuse('UNIT_SUMMARY', f'{d}: 넘침 점 요약이 인용한 결정 기록 sha256 (expansion.sha256) 꼴 — 64 자 소문자 hex 여야 (사슬 넘침 점 시도)')
+        kw['dec_sha'] = dec
+    why = _call(CH, 'R 단위 요약', CH.unit_summary_problem, s, kind, u.get('target'), at.get('n'), {'machine': s.get('machine')}, want, **kw)
     if why:
         raise Refuse('UNIT_SUMMARY', f'{d}: {why}')
     ok_nc = s.get('status') == 'NOT_COMPUTED' and (s.get('stop') or {}).get('code') == 'NOT_COMPUTED'
-    if not (s.get('status') == CH.UNIT_DONE['unit'] or ok_nc) or s.get('variant') is not None:
-        raise Refuse('UNIT_SUMMARY', f'{d}: 상태 {s.get("status")!r} · 변이 {s.get("variant")!r} (UNIT_DONE · 등록 결과 NOT_COMPUTED · 변이 없음)')
-    if u.get('law') not in CH.LAWS or u.get('c') != CELL_C or u.get('rj_role') != CELL_ROLE:
-        raise Refuse('UNIT_SUMMARY', f'{d}: 단위 {u.get("name")!r} — DBE c 0 · R_j,0 단위여야 (등록 §4 "DBE c0 같은 칸")')
+    if not (s.get('status') == CH.UNIT_DONE[kind] or ok_nc) or s.get('variant') is not None:
+        raise Refuse('UNIT_SUMMARY', f'{d}: 상태 {s.get("status")!r} · 변이 {s.get("variant")!r} ({CH.UNIT_DONE[kind]} · 등록 결과 NOT_COMPUTED · 변이 없음)')
+    if u.get('law') not in CH.LAWS or CH.unit_parse(u.get('name')) != (u.get('c'), u.get('law'), u.get('rj_role')):
+        raise Refuse('UNIT_SUMMARY', f'{d}: 단위 {u.get("name")!r} ↔ 칸 (법칙 {u.get("law")!r} · c {u.get("c")!r} · R 역할 {u.get("rj_role")!r}) — 사슬 '
+                                     f'이름 꼴 <법칙>_c<c>_<R 역할> 과 같아야')
+    if kind != CELL_KIND:
+        why = point_runs_problem(CH, s.get('runs'), allow_empty=(s.get('status') == 'NOT_COMPUTED'))
+        if why:
+            raise Refuse('UNIT_SUMMARY', f'{d}: {why}')
     _call(CH, 'R 단위 계획 기록', CH.plan_record_or_stop, (s.get('plan') or {}).get('content'), 'R 단위')
-    return s, sha
+    return s, sha, kind
 
 
 def read_manifest(CH, d):
@@ -646,6 +819,14 @@ def read_manifest(CH, d):
         raise Refuse('MANIFEST', f'{d}: 상태 {s.get("status")!r} (DONE · STOPPED 이어야 — RUNNING · INTERRUPTED = 끝나지 않은 · 끊긴 런)')
     if s.get('arm') != 1 or s.get('kit') != CH.DBE_KIT or s.get('override') != ARM_OVERRIDE[1]:
         raise Refuse('MANIFEST', f'{d}: arm {s.get("arm")!r} · 킷 {s.get("kit")!r} · override {s.get("override")!r} — check-mono = arm 1 (DBE · σ_SDCP 0)')
+    mk = manifest_kind(s)                                     # ★ 11-30 칸 인자 — 칸 꼴 · 넘침 점 = origin8 한 런 (8 origin)
+    if mk not in KIND_CHOICES or s.get('c') not in C_CHOICES or s.get('rj_role') not in RJ_ROLE_CHOICES:
+        raise Refuse('MANIFEST', f'{d}: 칸 (c {s.get("c")!r} · R 역할 {s.get("rj_role")!r} · 종류 {mk!r}) — c {list(C_CHOICES)} · R 역할 '
+                                 f'{list(RJ_ROLE_CHOICES)} · 종류 {list(KIND_CHOICES)}')
+    if mk != CELL_KIND:
+        why = point_runs_problem(CH, s.get('runs'), allow_empty=False)
+        if why:
+            raise Refuse('MANIFEST', f'{d}: {why}')
     if (s.get('chain') or {}).get('sha256') != chain_sha(CH):
         raise Refuse('MANIFEST', f'{d}: 런의 사슬 sha256 {str((s.get("chain") or {}).get("sha256"))[:16]}… ≠ 지금 사슬 {chain_sha(CH)[:16]}…')
     return s, sha
@@ -673,15 +854,17 @@ def env_pair_problem(CH, plan, r):
 
 
 def pair_problem(CH, su, man):
-    """짝 조건 (등록 개정 1 ③) — 같은 P · 같은 R_j,0 (그 P 법칙의 봉인 값 · 같은 사다리 요약) · 같은 계획 · 같은 런 차례 (요청 칸 · 팔 번호 = 격자 원점) ·
-    같은 침대 (DBE 킷 원 입력 · 설정 = 경계 · 기하) · 같은 env 조립 → 사유 | None.  (원점 shift · sid 격자 · S0 off 격자 지문 · vox · 브리지 · 판 경계 칸은 두 쪽
-    다 사슬 read_run 이 같은 sid_reg 로 다시 본다.)"""
-    law = (su.get('unit') or {}).get('law')
-    if man.get('law') != law or man.get('c') != CELL_C or man.get('rj_role') != CELL_ROLE:
-        return f'법칙 · c · 역할 {man.get("law")} · {man.get("c")!r} · {man.get("rj_role")} ≠ R 단위 {law} · 0 · R_j0'
+    """짝 조건 (등록 개정 1 ③ · ★ 11-30 칸 = 매니페스트 값) — 같은 P · c · R 역할 · 종류 (단위 · 넘침 점) · 같은 R_j (그 P 법칙 사다리의 그 역할 값 · 같은
+    사다리 요약) · 같은 계획 · 같은 런 차례 (요청 칸 · 팔 번호 = 격자 원점 — 넘침 점 = 8 곳) · 같은 침대 (DBE 킷 원 입력 · 설정 = 경계 · 기하) · 같은 env
+    조립 → 사유 | None.  (원점 shift · sid 격자 · S0 off 격자 지문 · vox · 브리지 · 판 경계 칸은 두 쪽 다 사슬 read_run 이 같은 sid_reg 로 다시 본다.)"""
+    u = su.get('unit') if isinstance(su.get('unit'), dict) else {}
+    law, rr, sk, mk = u.get('law'), u.get('rj_role'), su.get('stage'), manifest_kind(man)
+    if (man.get('law'), man.get('c'), man.get('rj_role'), mk) != (law, u.get('c'), rr, sk):
+        return (f'법칙 · c · 역할 · 종류 {man.get("law")} · {man.get("c")!r} · {man.get("rj_role")} · {mk} ≠ R 단위 · 넘침 점 {law} · {u.get("c")!r} · {rr} · '
+                f'{sk}')
     lad = su.get('ladders') if isinstance(su.get('ladders'), dict) else {}
-    if man.get('rj') != (lad.get(law) or {}).get('R_j0'):
-        return f'R_j,0 {man.get("rj")} ≠ R 단위 사다리 R_j,0 {(lad.get(law) or {}).get("R_j0")}'
+    if man.get('rj') != (lad.get(law) or {}).get(rr):
+        return f'R_j ({ROLE_LABEL.get(rr, rr)}) {man.get("rj")} ≠ R 단위 사다리 {ROLE_LABEL.get(rr, rr)} {(lad.get(law) or {}).get(rr)}'
     ml = man.get('ladders') if isinstance(man.get('ladders'), dict) else {}
     for L in CH.LAWS:
         if (ml.get(L) or {}).get('summary_sha256') != (lad.get(L) or {}).get('summary_sha256'):
@@ -896,11 +1079,13 @@ def _verdict_text(r):
 def cmd_check_mono(a):
     CH = load_chain()
     rp = record_path(a.record)
-    head = {'unit': None, 'law': None, 'rj': None, 'dbe_dir': str(_path(a.dbe).resolve()), 'arm1_dir': str(_path(a.arm1).resolve()),
-            'dbe_summary_sha256': None, 'arm1_manifest_sha256': None}
+    head = {'unit': None, 'law': None, 'kind': None, 'c': None, 'rj_role': None, 'rj': None, 'dbe_dir': str(_path(a.dbe).resolve()),
+            'arm1_dir': str(_path(a.arm1).resolve()), 'dbe_summary_sha256': None, 'arm1_manifest_sha256': None}
+    kind = None
     try:
-        su, su_sha = read_unit_summary(CH, a.dbe)
-        head.update(unit=(su.get('unit') or {}).get('name'), law=(su.get('unit') or {}).get('law'), dbe_summary_sha256=su_sha)
+        su, su_sha, kind = read_unit_summary(CH, a.dbe)
+        u = su.get('unit') or {}
+        head.update(unit=u.get('name'), law=u.get('law'), kind=kind, c=u.get('c'), rj_role=u.get('rj_role'), dbe_summary_sha256=su_sha)
         man, man_sha = read_manifest(CH, a.arm1)
         head.update(rj=man.get('rj'), arm1_manifest_sha256=man_sha)
         why = pair_problem(CH, su, man)
@@ -931,7 +1116,8 @@ def cmd_check_mono(a):
         raise
     ov, cnt = mono_overall(rows)
     write_record(CH, rp, head, rows, ov, cnt)
-    say(f'check-mono {head["unit"]} — {MONO_LABEL} · σ_e(①) ≤ σ_e(DBE) (두 런 증서 띠 · 등록 개정 1) · 칸 기록 → {rp}')
+    say(f'check-mono {head["unit"]}{" (넘침 점 · origin8)" if kind != CELL_KIND else ""} — {MONO_LABEL} · σ_e(①) ≤ σ_e(DBE) (두 런 증서 띠 · 등록 개정 1) · '
+        f'칸 기록 → {rp}')
     for r in rows:
         say(f'  {r["run"]} arm {r["arm"]}: {_verdict_text(r)}')
     if ov == 'PASS':
@@ -955,6 +1141,12 @@ def _parser():
         p.add_argument('--runner', default=None, help='러너 (기본 = 사슬 폴더의 sdcp_gain_vox015_8arm.sh)')
         p.add_argument('--cjunc-store', default=None, help='탄소 접합 원장 저장본 폴더 (사슬 Runner 와 같은 뜻 · 선택)')
         p.add_argument('--machine', default=None, required=run, help='기계 이름표 (run = 계획 allowed_machines 안)')
+        #  ★ 11-30 칸 인자 (기본 = 옛 칸 · 기본값이면 명령 줄 · 매니페스트 · 런 이름 · env 가 고치기 전과 바이트 같다)
+        p.add_argument('--c', choices=C_CHOICES, default=CELL_C,
+                       help='SDCP 접점 c (기본 0 · 1 = arm 1 만 — arm 2 = SDCP 0 침대 · 구성상 no-op = 거부 NOOP_C_NO_SDCP)')
+        p.add_argument('--rj-role', choices=RJ_ROLE_CHOICES, default=CELL_ROLE, help='R_j 역할 (사다리의 R_j_lo · R_j0 · R_j_hi · 기본 R_j0)')
+        p.add_argument('--kind', choices=KIND_CHOICES, default=CELL_KIND,
+                       help='unit = 봉인 R 단위 꼴 (모서리 arm 0 + origin 1 · 2 · 기본) · point = 넘침 점 꼴 (origin8 · 팔 0–7 · DBE 넘침 점과 같은 8 origin)')
         if run:
             p.add_argument('--arm', type=int, choices=ARM_CHOICES, required=True)
             p.add_argument('--law', choices=('P0', 'P1'), required=True)
@@ -972,8 +1164,8 @@ def _parser():
     common(sub.add_parser('plan', help='dry-run — 칸마다 env 와 봉인 R 단위 env 차이 · 명령 (러너 없음)'), False)
     common(sub.add_parser('run', help='칸 하나 실행 (사슬 Runner · 매니페스트)'), True)
     cm = sub.add_parser('check-mono', help='arm 1 ≤ DBE (두 런 증서 띠) 팔마다 PASS · MONO_UNDETERMINED · MONO_VIOLATION · MISSING')
-    cm.add_argument('--dbe', required=True, help='봉인 R 단위 시도 폴더 (unit_summary.json · <법칙>_c0_R_j0)')
-    cm.add_argument('--arm1', required=True, help='arm 1 run 의 --out 폴더 (middle_arm_manifest.json)')
+    cm.add_argument('--dbe', required=True, help='봉인 R 단위 · 넘침 점 시도 폴더 (unit_summary.json | point_summary.json · <법칙>_c<c>_<R 역할>)')
+    cm.add_argument('--arm1', required=True, help='arm 1 run 의 --out 폴더 (middle_arm_manifest.json · 같은 칸 · 같은 종류)')
     cm.add_argument('--record', required=True, help='칸 기록 JSON (새 파일 · 리포 밖 — 팔마다 판정 · 결손 사유 · 두 띠 (값) · 화면에는 판정만)')
     return ap
 
