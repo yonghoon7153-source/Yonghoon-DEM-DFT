@@ -1036,8 +1036,9 @@ def field_scale(reading, max_points=FIELD_MAX_POINTS):
            'nonface_junction_share': {'basis': 'per z-plane k+1/2: sum of non-face junction edge currents crossing it / I_bot '
                                                '(signed = upward net · abs = sum of magnitudes)',
                                       'sections': secs,
-                                      'max_signed_interior': (float(np.max(np.abs(ns))) if len(ns) else None),
-                                      'max_abs_interior': (float(np.max(na)) if len(na) else None),
+                                      # 모든 단면 k + ½ (k = 0 … nz − 2) — 접합 간선은 판 결합과 따로라 interior 로 좁히지 않는다
+                                      'max_abs_signed_all_planes': (float(np.max(np.abs(ns))) if len(ns) else None),
+                                      'max_abs_all_planes': (float(np.max(na)) if len(na) else None),
                                       'n_nonface_junction_edges': int(sum((reading['tables'].get('n_junction_edges_by_relation')
                                                                           or {}).get(k, 0) for k in ('edge', 'corner', 'apart')))}}
     return out

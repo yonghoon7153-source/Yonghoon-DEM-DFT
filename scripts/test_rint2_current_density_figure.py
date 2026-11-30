@@ -762,6 +762,15 @@ def t_g_planes():
     jm = rd['jmag']
     chk('G10 FC 셀 |J| — 모서리 접합은 셀 그림 밖: (1,1,3) = 아래 면 전류의 반 · (2,2,4) = 위 면 전류의 반',
         rel(float(jm[1, 1, 3]), I / 2) < 1e-12 and rel(float(jm[2, 2, 4]), I / 2) < 1e-12, f'{jm[1, 1, 3]} {jm[2, 2, 4]} I {I}')
+    #  JSON 몫 최대 = 모든 단면 k + ½ (설계 §2 '단면마다' · 판 결합 회계와 무관 → interior 로 좁히지 않음 · 키 이름이 그 뜻)
+    nj = M.field_scale(rd).get('nonface_junction_share') or {}
+    sec = {s.get('label'): s for s in nj.get('sections') or []}
+    chk('G11 FC field_scale 몫 최대 키 = 모든 단면 (max_abs_signed_all_planes · max_abs_all_planes = 1 · 옛 interior 키 없음) · '
+        '간선 1 · 0.5T 단면 부호 = 절대 = 1',
+        rel(nj.get('max_abs_signed_all_planes') or 0.0, 1.0) < 1e-12 and rel(nj.get('max_abs_all_planes') or 0.0, 1.0) < 1e-12
+        and 'max_signed_interior' not in nj and 'max_abs_interior' not in nj and nj.get('n_nonface_junction_edges') == 1
+        and rel((sec.get('0.5T') or {}).get('signed') or 0.0, 1.0) < 1e-12 and rel((sec.get('0.5T') or {}).get('abs') or 0.0, 1.0) < 1e-12,
+        f'{nj}')
 
 
 # ═════════════════════════ H — PV3R-P2-02 면 아닌 접합 몫 부호 · 절대 ═════════════════════════
