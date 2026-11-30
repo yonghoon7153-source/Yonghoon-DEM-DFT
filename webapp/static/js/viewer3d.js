@@ -3531,6 +3531,7 @@ function applyViewMode(state, mode) {
       `<b>${joule ? '🔥 Joule 발열밀도 q∝|J|²/σ' : thermal ? '🔥 열류 |k∇T|' : ionic ? '이온 (Li⁺) 전류밀도' : '전자 (e⁻) 전류밀도'} FIELD (STEP3 · ${ionic ? 'SE+SDCP' : 'AM+carbon'}${joule ? ' 발열=전자망' : ''})</b>`
       + (sigTxt ? `<div style="margin-top:3px"><b style="font-size:13px">${sigTxt}</b></div>` : '')
       + (joule ? jouleScopeNote(s3) : '')                   // RINT-04 — bulk-only · 지도 밖 계면 몫
+      + _fieldSourceNote(fsc)                               // PV3R-P2-02 — 새 출처 · 셀 |J| 범위 · 면 아닌 접합 몫 (옛 payload = '')
       + `<div style="margin:5px 0 2px 0;height:10px;border-radius:3px;background:linear-gradient(90deg,${stops.join(',')})"></div>`
       + (fsc
          ? `<div style="display:flex;justify-content:space-between;font-size:10px;color:#9ca3af"><span>0</span><span>|J| / ⟨J_z⟩ &nbsp;(색 패턴 = 1V·1C 동일)</span><span>×${fmtP(fsc.focus_top)}</span></div>`
@@ -9174,6 +9175,33 @@ function _fieldColorDenom(vals, basis) {
   const s = [...(vals || [])].sort((a, b) => a - b);
   return Math.max(s[Math.floor(0.998 * (s.length - 1))] || 0, 1e-9);
 }
+/* ★ 2026-11-30 (PV3R-P2-02 · Rint ② 전류밀도 그림 · scripts/rint2_current_density_figure.py) — 새 출처 필드 표지.
+   그 도구가 만든 payload 꼴 JSON 은 field_scale_e / _ion 에 출처 (field_source) · 셀 |J| 범위 (cell_j_scope =
+   "셀 |J| 는 복셀 면 및 면-인접 접합만 포함") · 면 아닌 접합 간선 몫 (nonface_junction_share — 단면마다 그 단면을
+   건너는 면 아닌 접합 간선 전류의 부호 합 ÷ I_bot 과 절대 합 ÷ I_bot) 을 싣는다.  부호 합만 보이면 위 · 아래 반대
+   방향이 상쇄돼 0 근처로 숨는다 (agy 반례 +0.4 · −0.4 → 0 대 0.8) → 둘 다 적는다.  색 분모 · 점 값은 건드리지 않는다
+   (_fieldColorDenom 그대로).  옛 payload (field_source 없음) = 빈 문자열.  payload 문자열 = jeEscH · 값이 없거나
+   유한이 아니면 '—' · 반올림 0 은 부호 없이 0.0 %. */
+function _fieldSourceNote(fsc) {
+  if (!fsc || !fsc.field_source) return '';
+  const pct = (v, signed) => {
+    const x = (v === null || v === undefined || v === '') ? NaN : Number(v);
+    if (!isFinite(x)) return '—';
+    const y = Math.abs(100 * x) < 0.05 ? 0 : 100 * x;
+    return (signed && y > 0 ? '+' : '') + y.toFixed(1) + '%';
+  };
+  const nj = fsc.nonface_junction_share || {};
+  const secs = Array.isArray(nj.sections) ? nj.sections : [];
+  const rows = secs.map(s => jeEscH(s && s.label != null ? s.label : '?') + ' 부호 ' + pct(s && s.signed, true)
+                              + ' · 절대 ' + pct(s && s.abs, false)).join(' / ');
+  const nE = (nj.n_nonface_junction_edges === null || nj.n_nonface_junction_edges === undefined) ? NaN : Number(nj.n_nonface_junction_edges);
+  const mx = (nj.max_abs_all_planes != null || nj.max_abs_signed_all_planes != null)
+    ? ' · 모든 단면 최대 |부호| ' + pct(nj.max_abs_signed_all_planes, false) + ' · 절대 ' + pct(nj.max_abs_all_planes, false) : '';
+  return '<div style="margin-top:3px;color:#9ca3af;font-size:10.5px">출처 <b>' + jeEscH(fsc.field_source) + '</b>'
+    + (fsc.cell_j_scope ? ' · ' + jeEscH(fsc.cell_j_scope) : '')
+    + '<br>면 아닌 접합 간선 몫 (÷ I_bot · 단면마다 부호 합 · 절대 합' + (isFinite(nE) ? ' · 간선 ' + nE : '') + '): '
+    + (rows || '—') + mx + '</div>';
+}
 /* COMSOL식 표면 반응전류 필드 지오메트리 빌더 (단독뷰어 renderSt4Faces.buildSurface와 동일 문법).
    parts + faces(pos_um) → 정점색 가능 표면 mesh + per-정점 각도커널(cos^24, ≈15°) 면 테이블.
    면전류를 입자 표면에 방향-코사인 가중 보간 → 핫스팟이 국소 색점으로; 비접촉 표면 = 회색. */
@@ -10346,24 +10374,30 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
           + ' · ' + (ionic ? 'σ_ion ' + fmtQ(s3x.sigma_ion_eff_S_cm) : 'σ_e ' + fmtQ(s3x.sigma_e_eff_S_cm)) + ' S/cm'
           + (fscX ? ` · p99.8 = ×${Number(fscX.focus_top).toPrecision(2)} ⟨J_z⟩ (${Number(fscX.j_top_A_cm2_per_V).toPrecision(2)} A/cm²@1V)` : '')
           + (jointOn ? ` · ${is1C ? '@1C-공동' : 'σ-공동'} ×${k2.toFixed(2)}${k2 > 1.001 ? ' ⚠상단 클립' : ''} (기준 ${refSel === 'p998' ? 'p99.8-max(실측)' : refSel === 'max' ? 'σ-max(@1V·근사)' : refSel === '1C' ? '@1C-peak(핫스팟)' : refSel} · ${is1C ? '운전 국소전류 비례 ★핫스팟' : isP ? '전수 p99.8 절대값 ★클리핑 없음' : '@1V σ 비례 근사 ★색비교'})`
-                     : ' · 자기 p99.8 정규화 — 패턴 비교용(절대는 σ)');
+                     : ' · 자기 p99.8 정규화 — 패턴 비교용(절대는 σ)')
+          + _fieldSourceNote(fscX);                         // PV3R-P2-02 — 새 출처 · 셀 |J| 범위 · 면 아닌 접합 몫 (옛 payload = '')
       };
       $('cmp-leg-a').innerHTML = cap(rA2, sA, kA2);
       $('cmp-leg-b').innerHTML = cap(rB2, sB, kB2);
       const fA3 = ionic ? sA.field_scale_ion : sA.field_scale_e;
       const fB3 = ionic ? sB.field_scale_ion : sB.field_scale_e;
-      // σ-공동 스케일의 기준은 k=1.00인 σ-max 케이스 (약한 쪽은 ×k로 눌림) — 컬러바 수치는
+      // 공동 스케일의 기준은 k=1.00인 케이스 (약한 쪽은 ×k로 눌림) — 컬러바 수치는
       // 그 기준 케이스의 focus/절대값.  자기-정규화(비공동)에서는 케이스별 상단이 달라
       // 수치 눈금이 성립 안 함 → 양쪽 상단을 부제에 병기.
+      // ★ 2026-11-30 (PV3R-P203 = SELF-207 관찰) — 'p998' 도 '1C' 처럼 k 를 정한 지표 (mA2 · mB2 = j_top 큰 쪽) 로
+      //   기준을 고른다.  옛 판은 p998 에서 σ 순서로 골라, σ 와 p99.8 순서가 다르면 (09-22 이온: σ DBE > SBE ·
+      //   p99.8 SBE > DBE) 눈금 · 부제가 k = 1 이 아닌 패널의 값을 적었다.  'max' = σ 순서 그대로.
       const fscT = jointOn ? (refSel === 'A' ? (fA3 || fB3) : refSel === 'B' ? (fB3 || fA3)
-                              : ((is1C ? (mB2 >= mA2) : ((sgB || 0) >= (sgA || 0))) ? (fB3 || fA3) : (fA3 || fB3))) : (fA3 || fB3);
+                              : (((is1C || isP) ? (mB2 >= mA2) : ((sgB || 0) >= (sgA || 0))) ? (fB3 || fA3) : (fA3 || fB3))) : (fA3 || fB3);
       let subT;
       if (jointOn && fscT) {
         subT = is1C
           ? 'joint reference = @1C-peak max (핫스팟 천장 = case ' + (mB2 >= mA2 ? 'B' : 'A') + ') · 천장(p99.8) '
             + Number(fscT.j_1C_mA_cm2 * fscT.focus_top).toPrecision(3) + ' mA/cm² @1C · ⟨J⟩ '
             + Number(fscT.j_1C_mA_cm2).toPrecision(3) + ' mA/cm² (운전 전류밀도)'
-          : 'joint reference = ' + (refSel === 'max' ? 'σ-max case (@1V 수송)' : 'case ' + refSel + ' (반대쪽 상단 클립 가능)')
+          : 'joint reference = ' + (refSel === 'max' ? 'σ-max case (@1V 수송)'
+                                    : isP ? 'p99.8-max (case ' + (mB2 >= mA2 ? 'B' : 'A') + ') · 클리핑 없음'   // sref = 두 패널 최대
+                                    : 'case ' + refSel + ' (반대쪽 상단 클립 가능)')
              + ' · top(p99.8) = ' + Number(fscT.j_top_A_cm2_per_V).toPrecision(3)
              + ' A/cm² @ΔV=1V' + (fscT.j_1C_mA_cm2 ? ' · @1C top ' + Number(fscT.j_1C_mA_cm2 * fscT.focus_top).toPrecision(3) + ' mA/cm²' : '');
       } else if (fA3 && fB3) {
