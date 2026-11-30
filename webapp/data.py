@@ -3264,6 +3264,8 @@ LIT_TRACK_OVERRIDE = {
     "strauss2020_conductive_additive_argyrodite_ssb_cycling": "dem",      # 양극 도전재 대조 (kim2024 · reisacher2023 자리)
     "walther2020_carbon_additive_decomposition_thiophosphate_cathode": "dem",  # 탄소–SE 계면 분해 = 복합 양극 첨가제
     "wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode": "dem",    # PTFE 건식 결합제
+    #   2026-11-30 배치 (3 순위 · 5 묶음 · 대피) — 기본 판정이 dft 로 떨어진 카드
+    "koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate": "dem",  # 충전 수축 → CAM–SE 접촉 상실 (Rint · DEM 접촉 해석)
     # 전해질 화학/전자구조/전기화학 쪽(순수 exp·경험식이어도 DFT 트랙 주제)
     "wang2022_sulfide_thermal_stability_th_descriptor": "dft",
     "kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb": "dft",
