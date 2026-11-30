@@ -198,6 +198,14 @@
    "2f93ea34-2_Interfaces_and_Interphases_in_All-Solid-State_Batteries_with_Inorganic_Solid_Electrolytes.pdf"
   ]
  },
+ "banerjee2026_vacancy_diffusion_void_dynamics_li_se_interface": {
+  "figures": 12,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf"
+  ]
+ },
  "banik2022_substitutions_oxidative_stability_argyrodite": {
   "figures": 4,
   "generated": "2026-08-05",
@@ -274,6 +282,14 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/01. Integration of DEM-based microstructure generation with FEM and RNM simulations for evaluating ionic conductivity in composite cathodes of all-solid-state batteries.pdf"
+  ]
+ },
+ "becker2025_li_microstructure_steel_lpscl_anode_free": {
+  "figures": 30,
+  "generated": "2026-11-30",
+  "pdfs": [
+   "c4. Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf",
+   "c4. Sup) Microstructure_of_Lithium_Metal_Electrodeposited_at_the_SteelLi6PS5Cl_Interface_in__Anode_Free__Solid_State_Batteries.pdf"
   ]
  },
  "becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free": {

@@ -1,0 +1,289 @@
+{
+ "slug": "banerjee2026_vacancy_diffusion_void_dynamics_li_se_interface",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+  "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. a) Schematic of a Li–SE interface containing voids inside the Li metal anode. b) Mechanistic overview in the vicinity of the Li–SE interface showing surface diﬀusion, bulk diﬀusion, reaction kinetics, and ionic transport. c) A schematic of the Li anode top layer showing all the surface diﬀusion modes. d) The detailed Li atom movements during three distinct modes of diﬀusion: terrace diﬀusion, step diﬀusion, and interlayer diﬀusion. Contact area evolution for increasing overpotential (𝜂) for three diﬀerent cases of surface diﬀusion activation potentials, e) Ea,S = 0.3 eV Ea,I = 10 eV, f) Ea,S = 10 eV, Ea,I = 0.3 eV and g) Ea,T = 10 eV, Ea,I = 0.3 eV keeping the third activation potential at base value from the literature.[71]",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.4,
+    552.9,
+    615.7
+   ],
+   "w": 2118,
+   "h": 2273,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.609,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Contact area and void fraction evolution for three cases of surface diﬀusion modes a) Ea,I = 1 eV, b) Ea,S = 0.6 eV, c) Ea,T = 0.4 eV. d–f) Void density variation along the depth of the Li metal electrode for the above-mentioned surface diﬀusion activation potential, respectively. g) Contact area, h) void fraction, i) roughness factor evolution as a function of surface diﬀusion activation energies.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.1,
+    550.0,
+    433.3
+   ],
+   "w": 2118,
+   "h": 1510,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.883,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3. a,b) Contact area maps as a function of Ea,T and Ea,I for Ea,S =0.1 eV and Ea,S = 0.5 eV. c) Rough surface of Li metal for the surface diﬀusion activation barriers Ea,T = Ea,S = Ea,I = 0.5 eV. d,e) Contact area maps as a function of Ea,T and Ea,S for Ea,I = 0.2 eV and Ea,I = 0.5 eV. f) Rough surface of Li metal for the surface diﬀusion activation barriers Ea,T = 0.5 eV, Ea,S = 0.3 eV, Ea,I = 0.2 eV.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.5,
+    552.9,
+    311.3
+   ],
+   "w": 2118,
+   "h": 1005,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.733,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. a,b) Contact area evolution as a function of Ea,T and 𝜂for Ea,T = 0.35 eV and 𝜂= 0.6 V respectively. c) Li metal rough surface for Ea,T = 0.4 eV, 𝜂= 0.6 V. d,e) Contact area evolution as a function of Ea,I and 𝜂for Ea,I = 0.6 eV and 𝜂= 0.9 V respectively. f) Li metal rough surface for Ea,I = 0.2 eV, 𝜂 = 0.9 V. Contact area maps as a function of g) Ea,T and 𝜂and h) Ea,I and 𝜂.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.9,
+    550.0,
+    469.3
+   ],
+   "w": 2118,
+   "h": 1661,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.8,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Roughness factor (Ra) evolution as a function of activation energies for terrace, step, and interlayer diﬀusion. b) The value of the roughness exponent (𝛼) for rough surfaces from smooth surface to rough surface. c) Void density variation for three cases of activation potential Ea,I = 0.4 eV, Ea,S = 0.4 eV, Ea,T =0.4 eV. d–f) Li metal rough surfaces at the end of stripping and three distinct void morphologies, i.e., g) distributed vacancies, h) small void clusters, i) big void clusters at the top layers of the Li domain corresponding to Ea,I = 0.4 eV, Ea,S = 0.4 eV, Ea,T =0.4 eV respectively. terfacial chemistry, true contact area, and stack pressure.[81,82,87,88] 3.5. Surface Roughness Analysis Using a Butler-Volmer description for the kinetic part and an area-speciﬁc resistance term for transport and constriction, tens of millivolts are suﬃcient to sustain lower than 1 mA ",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.7,
+    552.9,
+    384.5
+   ],
+   "w": 2118,
+   "h": 1309,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.789,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Figure 6. a) Contact area variations as a function of 𝜂for temperature T = 20 °C to T = 80 °C. b) Contact area map as a function of 𝜂and T. c)Void fraction variations as a function of 𝜂and d) void density variations at the end of the simulation along the electrode depth for temperature T = 20 °C to T = 80 °C. e,f) Li metal surfaces for 𝜂= 0.7 V for T = 20 °C and T = 80 °C respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.1,
+    550.0,
+    319.3
+   ],
+   "w": 2118,
+   "h": 1035,
+   "dpi": 300,
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.777,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Schematic of the KMC procedure for the dynamics evolution of the electrochemical system The parameters used in the coarse-grain KMC model have been summarized below in Table S1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    582.0,
+    431.9
+   ],
+   "w": 2150,
+   "h": 1525,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a) Contact area, (b) void fraction evolution, and (c) final void density distribution along the electrode depth for stable contact (𝐸𝑎,𝐷=0.4eV, 𝜂=0.4V), moderate contact (𝐸𝑎,𝐷=0.6eV, 𝜂=0.6V), and unstable contact (𝐸𝑎,𝐷=0.8eV, 𝜂=0.8V) scenario. (d) Contact area stability map as a function of bulk diffusion activation barrier (𝐸𝑎,𝐷) and overpotential (𝜂).",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    101.6,
+    546.0,
+    421.2
+   ],
+   "w": 2000,
+   "h": 1332,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.815,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Contact area stability maps between the overpotential (𝜂) and temperature (T) are shown for (a) sub-zero operating temperature, (b) complete operating temperature range from - 10ºC to 80ºC.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    101.6,
+    549.0,
+    274.2
+   ],
+   "w": 2013,
+   "h": 720,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.655,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Contact area variation with 95% confidence interval for activation energy variation for terrace diffusion (a)-(b), step diffusion (c)-(d), and interlayer diffusion (e)-(f) for two cases of overpotential values 𝜂=0.2V, and 𝜂=0.8V.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    105.7,
+    553.2,
+    662.0
+   ],
+   "w": 2030,
+   "h": 2319,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.913,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 9,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Void fraction and roughness factor variation with 95% confidence interval for activation energy variation for terrace diffusion (a)-(b), step diffusion (c)-(d), and interlayer diffusion (e)-(f) for two cases of overpotential values 𝜂=0.2V, and 𝜂=0.8V.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    582.1,
+    636.8
+   ],
+   "w": 2151,
+   "h": 2379,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.903,
+   "viewed": true,
+   "viewed_how": "2026-11-30 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 4,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Parameters used in the KMC model",
+   "rotated_deg": 0,
+   "bbox": [
+    55.8,
+    518.6,
+    556.3,
+    704.9
+   ],
+   "w": 2086,
+   "h": 777,
+   "dpi": 300,
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "blank": 0.961
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "c3. Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "c3. Sup) Probing_the_Impact_of_Vacancy_Diffusion_on_Void_Dynamics_at_the_Lithium_Metal_Solid_Electrolyte_Interface.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
