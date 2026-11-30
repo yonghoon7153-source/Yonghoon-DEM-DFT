@@ -311,3 +311,5 @@ evidence/reil_c4_env_reseal_v2_selftest_20261124/** -text
 reviews/review_reil_c4_env_reseal_v2_20261126/** -text
 # 2026-11-30: REIL C4-ENV 재봉인 요청 v3 의 근거 — 대조기 · 실행기 · 바깥 하네스 v3 정정의 합성 자체 시험 · 변이 증명 기록 (고치기 전 v2 코드로 돌린 RED · RED 때의 시험 파일 두 판 (meta 의 sha 와 대조해 되살림) 포함) · 10월 · v2 대비 diff (임시 git 저장소 · 가짜 명령만 · 설치 · 내려받기 0) — bytes 그대로
 evidence/reil_c4_env_reseal_v3_selftest_20261130/** -text
+# 2026-11-30 반입 (1저자: "codex는 토큰 없어서 agy 반박으로만 봐줘" — 이번 회차 한 창): REIL C4-ENV 재봉인 요청 v3 좁은 재확인 회신 — agy (ACCEPT · 차단 0 · 비차단 P3 셋 · [agy · 대조 중]) · 대상 커밋 6b86fd4 · 실행 승인 아님 · ZIP 에 코드 없음 · agy/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
+reviews/review_reil_c4_env_reseal_v3_20261130/** -text
