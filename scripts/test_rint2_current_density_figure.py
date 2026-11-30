@@ -352,9 +352,12 @@ def t_c_bitid():
     chk('C3 점군 (부분추출 · 좌표 · 장-p99.8 정규화 값) = field_point_cloud + payload 규약 같음', got == ref,
         f'{got[:2]} ↔ {ref[:2]}')
     s = rd['stats']
-    chk('C4 장 전수 통계 (n · 평균 · p99.8 · 최대 · 부분추출) = field_point_cloud stats 같음',
-        all(s[k] == st[k] for k in ('n_total', 'mean', 'p99_8', 'max')) and bool(s.get('subsampled')) == bool(st['subsampled'])
-        if len(got) else False, f'{s} ↔ {st}')
+    #  ⚠ 부분추출 표지 (`subsampled`) 는 점 예산의 성질이라 장 통계가 아니라 스케일 (payload `cloud_subsampled`) 에서 본다
+    #    (구현 중 고침 · 11-30 — 첫 판은 장 통계에 예산을 묶었다)
+    fsc = M.field_scale(rd, max_points=10)
+    chk('C4 장 전수 통계 (n · 평균 · p99.8 · 최대) = field_point_cloud stats 같음 · 부분추출 표지 = 같은 예산의 payload cloud_subsampled',
+        all(s[k] == st[k] for k in ('n_total', 'mean', 'p99_8', 'max')) and fsc.get('cloud_subsampled') == bool(st['subsampled'])
+        if len(got) else False, f'{s} ↔ {st} · {fsc.get("cloud_subsampled")}')
 
 
 # ═════════════════════════ D — (d) 검사 1–5 변이 ═════════════════════════
@@ -955,6 +958,16 @@ def t_p_payload_capture():
                             capture_output=True, text=True, timeout=600, env=env)
         chk('P7 CLI 자격 실패 → rc ≠ 0 · 산출물 없음', cx.returncode != 0
             and not os.path.exists(os.path.join(out, 'X_electronic_payload.json')), f'{cx.returncode}')
+        #  인자가 준 경로에 파일을 쓰는 payload 선택 (봉인 팔 폴더를 덮을 수 있다) · 조립만 = 거부 (payload 를 돌리기 전)
+        bad = []
+        for extra in (['--save-step4-grid', os.path.join(run, 'g.npz')], ['--step3-rasterize-only', os.path.join(run, 'r.json')],
+                      ['--step3-cjunc-graph-only']):
+            ok, e = refused(lambda: M.run_payload_capture(['--rj', '2000'] + extra, run, out_json=raw, scripts_dir=sdir),
+                            'PAYLOAD_ARGV')
+            if not ok:
+                bad.append((extra[0], repr(e)))
+        chk('P8 payload 인자 거부 — --save-step4-grid · --step3-rasterize-only (인자 경로에 씀) · --step3-cjunc-graph-only (조립만)',
+            not bad and not os.path.exists(os.path.join(run, 'g.npz')), f'{bad}')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
