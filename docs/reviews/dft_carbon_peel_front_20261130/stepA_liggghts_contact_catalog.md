@@ -1,6 +1,6 @@
 # Step A — LIGGGHTS-PUBLIC (`3d5c00f`) 접촉 · 점착 법칙 목록 및 `sjkr` 식 검증 (읽기 전용 · 결과 0건)
 
-- **소스 기준**: 공개 `CFDEMproject/LIGGGHTS-PUBLIC` 핀 커밋 `3d5c00f20519e6bb6eb6756f51f1ad36564e649d` (`docs/data/liggghts_add_pair_pin.json` 동일 핀 · 작업 트리 변경 0).
+- **소스 기준**: 공개 `CFDEMproject/LIGGGHTS-PUBLIC` 핀 `3d5c00f` (`docs/data/liggghts_add_pair_pin.json` 동일 핀 · 작업 트리 변경 0).
 - **범위**: 읽기 전용 정적 소스 판독. 서버 설치판에는 접속·확인하지 않았으며, 필요 시 1저자가 `ibb`에서 실행할 확인 명령 1줄을 §4에 둔다.
 
 ---
@@ -30,6 +30,7 @@
 | **결합 (`bond`)** | `bond_harmonic` · `bond_hybrid` | 분자용만 있음 (**입자 파단 결합 `bond/gran` 없음**) | `style_bond.h:1-2`, `bond_harmonic.h:48`, `bond_hybrid.h:48` | LAMMPS 일반 분자 조화 결합만 존재; 입자 DEM 파단 결합(`bond/gran`)은 이 공개판에 없음 |
 | **여러 구 강체** | `fix multisphere` (`nointegration`, `concave`) · `multisphere/break` · `fix rigid` | 있음 | `fix_multisphere.h:44-46`, `fix_multisphere_break.h:44`, `fix_rigid.h:53` | VGCF 다구 강체 사슬 구성 가능 |
 | **독립 JKR / DMT (`cohesion`)** | `cohesion jkr` / `cohesion dmt` | **없음** | `style_cohesion_model.h` (`grep` 0건) | 독립 `cohesion` 플러그인으로 JKR·DMT 없음 (`δ < 0` 목(neck) 인장 미지원). JKR 식을 쓰는 것은 법선 모델 `thornton_ning` 뿐이며 이 역시 `δ > 0` 한정 |
+| **별도 엔진: LAMMPS `pair_style granular` (`jkr`)** | `pair_style granular` + `pair_coeff * * jkr E nu g ...` (`GRANULAR` 패키지) | **상류 LAMMPS 에 있음** (로컬/서버 설치 여부 `[미확인]`) | 상류 문서 `https://docs.lammps.org/pair_granular.html` · 상류 소스 `src/GRANULAR/gran_sub_mod_normal.{h,cpp}` (`GranSubModNormalJKR`) | `δ < 0` 인장 목(neck) 및 변위 제어 이탈점까지 진짜 JKR 법선 법칙을 모듈형 서브모델로 내장(`tangential mindlin` 등과 조합). 필요 시 WSL/ibb 에 LAMMPS 를 새로 설치해 바로 사용 가능(1저자 확인) |
 
 ---
 
@@ -90,10 +91,13 @@
 
 ---
 
-## 4. (선택) 원격 서버 설치판 핀 대조 명령 (1저자 실행용 · 본 작업에서 미접속)
+## 4. (선택) 원격 서버 설치판 핀 및 LAMMPS 설치 확인 명령 (1저자 실행용 · 본 작업에서 미접속)
 
 ```bash
 set -euo pipefail
+# (1) 원격 LIGGGHTS-PUBLIC 핀 대조
 git -C ~/LIGGGHTS-PUBLIC rev-parse HEAD
 sha256sum ~/LIGGGHTS-PUBLIC/src/cohesion_model_sjkr.h ~/LIGGGHTS-PUBLIC/src/normal_model_hertz.h ~/LIGGGHTS-PUBLIC/src/normal_model_hooke_hysteresis.h
+# (2) 로컬(WSL) 또는 서버에 LAMMPS + GRANULAR 패키지 설치 여부 1줄 확인
+command -v lmp lmp_serial lmp_mpi || echo "LAMMPS_NOT_INSTALLED"; (lmp -h 2>/dev/null || lmp_serial -h 2>/dev/null || lmp_mpi -h 2>/dev/null || true) | grep -iE "granular|Installed packages" | head -n 10
 ```
