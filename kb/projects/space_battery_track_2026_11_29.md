@@ -1,7 +1,7 @@
 ---
 title: 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)
 date: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-01
 tags: [우주배터리, space-battery, lpscl, thermal-cycling, mission-model, track-hub]
 status: 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
 confidence: medium
@@ -113,3 +113,25 @@ evidenceScope: single-source
 - L01–L05 실물 정보 — 실험 계획을 세울 때 묻는다.
 - ESA ECSS 는 기획에 표준 번호가 없다 (포털만) — 어느 표준을 볼지 정해야 한다.
 - 읽기 목록의 시나리오 · 가설 표지는 Claude 가 원문 (`05` 등록부 · `02` 시나리오 표) 을 보고 단 1차 배정이다 — 사용자가 바꾸면 읽기 목록만 고친다.
+
+## 8. 계산 게이트 K0–K5 ↔ 우리 원장 (2026-12-01 · 값은 싣지 않는다 — 위치 · status 만)
+
+> 기획 `knowledge/03_DOE_AND_COMPUTE_GATES.md` §3 의 항목마다 우리 원장에 무엇이 있는지 대조했다. **값은 원장에서만 읽는다**
+> (`db/properties/canonical_registry.json` → `citation_hazards.json` → 결정 원장). 빈칸이 이 트랙의 첫 계산 후보다.
+
+| 기획 항목 | 우리에게 있는 것 (원장 위치 · status) | 쓸 때 조건 · 빈칸 |
+|---|---|---|
+| K0 LPSCl 4a/4c 무질서 구조 | comp1 · comp2 · modelc 구조 · comp2 무질서 MD (`md-ea-comp2-disorder-d050` · provisional) · Feng 2020 · Wang 2020 이 드러낸 기록 세 건의 정식 분석 (open_items 🔔 ③ · 사용자 11-30 보류) | 무질서 배치 앙상블의 에너지 분포는 없다 |
+| K0 E_hull | cascade 묶음 2 (도펀트 설계 · `db/properties/cascade_axes_bundle2_closed_2026_11_11.json`) | 허용 · 금지 문장은 그 마감 파일에서만 · LPSCl 자체 hull 은 MP 기준 (우리 DFT 아님) |
+| K0 NEB | 결정 계 NEB (Li₂S · Li₃N · Li₃Nd · argyrodite 케이지 `argyrodite_cage_neb.json`) | 장벽 인용 = 홉 수 검산 한 줄 (`D-2026-09-27-barrier-hop-count`) · 계 간 상대 차이만 |
+| K0 C_ij | relaxed-ion C_ij canonical 넷 (comp1 · comp2 · modelc · lpsocl) · B₀ BM3 canonical 다섯 | 0 K 결정값 — 다공질 복합전극 유효 E 와 다르다 (기획 K0 주의와 같은 말) |
+| K0 계면 반응 에너지 | ESW grand potential · CEI (Nd) · [혁주] Li₂ZrO₃ 사다리 · Ag–C Q1/Q2 (각 트랙 카드 · 결정) | 0 K 열역학 — 고온 반응 속도 · T_onset 이 아니다 · 양극 쪽은 작동창 2.5–4.25 V 에서 판단 |
+| K0 띠틈 | fixed-occ nscf canonical 넷 (comp1 · modelc · +B₂O₃ · LPSOCl) | — |
+| K1–K2 α(T) | **없음** — 문헌 소환값만 (D'Amore 2022 PBE0 QHA · `kb/literature_db/damore_2022_lpscl_symmetry_breaking_qha.md`) | H2 · H4 (열사이클 · CTE 불일치) 의 첫 빈칸 · 문헌값은 우리 db 값과 섞지 않는다 |
+| K1–K2 C_ij(T) | **없음** | — |
+| K1–K2 D_Li(T) | MLIP-MD Ea (600 / 800 / 1000 K · modelc · lpsocl box331 gen2 canonical · 나머지 provisional · B₂O₃ 하나 철회) | 절대값 비인용 · Ea 도 계 간 상대 차이만 · 기획 창 (−20 … 60 °C) 은 잰 온도 밖 외삽 (기획 통제 ① 저온 희소 호핑) |
+| K3 DEM/FEM | dem 가지 (복합전극 다짐) · W_ad (점착) · bms 가지 MPM | 기획은 DOE B 접촉 손실 확인 뒤 착수 |
+| K4 소규모 최적화 | 후보 풀 = cascade (도핑) · B₂O₃ · Nd · LZO 코팅 | 기획은 지배 기전 확정 뒤 |
+| K5 PKA 방사선 | 없음 | 장기 · 일반 MLIP 금지 · 가속기 협력 전 착수 금지 |
+
+- ⏭ 차례 (사용자 결정 · 2026-12-01 제안): ① cascade 를 어느 가설 · 시나리오에 붙일지 (§7) ② 첫 새 계산 = K1 α(T) 보고량 카드 §1–3 (LPSCl · UMA NPT · 기획 창 −20 … 60 °C) ③ 추출기 결함 셋 (도구 · 결정 불필요) ④ 사이트 장면 점수 (사용자).
