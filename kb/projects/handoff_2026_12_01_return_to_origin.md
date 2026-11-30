@@ -28,7 +28,8 @@ evidenceScope: single-source
 > · 충돌 둘: ① `tools/litdb/openai_digest.py` = 대피 판 (friendly `8e97d237b` 판 **그대로** + litdb 프로필 · `29697c3f5`)
 >   ② `litdb/figures/_sources.json` = 3-way 합집합 (base 646 · 대피 696 · friendly 685 → **735 키** · 같은 키를 양쪽이 바꾼 곳 0 · 잃은 키 0) · `webapp/data.py` 는 자동으로 합쳐졌다.
 > · 보호 경로 (`db/file_comments.json` · `db/file_highlights.json` · `db/note_images/`) = friendly 판 그대로 (차이 0).
-> · 대피 기간 커밋 **86** + 병합 1 + 인계 정리 (이 카드 커밋) — 전체 목록 §2 · 원문 목록은 인계 zip 의 `commits.txt`.
+> · 대피 기간 커밋 **86** (사용자 `litdb-api/2026-11-26` 가지를 들인 병합 2 개 `7f4716b15` · `94792ea09` 는 따로) + friendly 병합 `1bfaf7565` + 인계 정리 (이 카드 커밋들) —
+>   전체 목록 §2 · 원문 목록은 인계 zip 의 `commits.txt` (= friendly `8e97d237b` 에 없는 커밋 전부 · friendly 가 ff 로 받는 것).
 
 ## 0. 본 세션 (friendly) 에 붙여 넣을 프롬프트
 
@@ -223,7 +224,7 @@ friendly (claude/friendly-meitner-lldvar) 에 대피 세션 (claude/evac-2026-11
   `ef4575d19` gabia 블록 1 (Li₃PS₄ 다형 받음 · tmux bsite_s2) · `7e2f601c1` 개정 5 (상한 500) · `b8bf1dbbb` · `48e9b49b0` · `bba101fc4` r1 감시 · 진단 · 공존 수용.
 - **b2o3 11b 골격 열적안정 MD (11-29)**: `03bcc59d2` 끝 (8/8) · 판독 스크립트 `tools/doping/read_b2o3_11b.sh` · `23dc9417f` 판정 '셋_다_움직임' ·
   `e4ffb0a11` 회수 (`db/raw/b2o3_bo_stage11b_md_2026_11_23` · 78 파일) · `bcc36e30d` census 32/32 = 판독 로그 · 원소별 사건 · S/Cl β.
-- **litdb API 10 편 (11-26 – 27 · 사용자 WSL `claude -p`)**: `6d2b5f24a` 시험 1 편 · `c2a35139b` 9 편 · `62b384aa5` 결속 (INDEX · J-97–J-105 · `_sources` · wishlist) · `6079d3852` shang2026 다시 쓰기 · `5cc44c0f9` 결속 (J-106).
+- **litdb API 10 편 (11-26 – 27 · 사용자 WSL `claude -p` · 가지 `litdb-api/2026-11-26` → 병합 `7f4716b15` · `94792ea09`)**: `6d2b5f24a` 시험 1 편 · `c2a35139b` 9 편 · `62b384aa5` 결속 (INDEX · J-97–J-105 · `_sources` · wishlist) · `6079d3852` shang2026 다시 쓰기 · `5cc44c0f9` 결속 (J-106).
 - **우주배터리 (11-29)**: `16ad064df` 트랙 등록 · 기획 v3.1 반입 · 읽기 목록 · `/literature` 묶음 · 사이트 첫 판 · `592114119` · `71e8f5ebb` 사이트 글꼴 ·
   묶음 1 (hong2025 · wu2026 · arcas2025 · turyshev2026b · 작업 중 커밋 `0a9092bef` – `3f87cb527`) → `658625c0d` 병합 + 원문 대조 판정 ·
   묶음 2 (`7e2aa7b23` dalton2021 · `5d9f345c8` yost2026 · `2078b368f` bowens2017) · Starlink 덱 보류 (`83f2229f5` · `ce11d671c`) ·
