@@ -7,7 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 444건)
-- 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 회신 대기 · DEM 프롬프트 준비 (사용자 발송 대기) · 요청자 회신 대기
+- 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 회신 대기 · DEM 첫 답 받음 (11-30) · 요청자 회신 대기
 - 2026-11-29 · `kb/methodology/design_judgment_2026_11_29.md` — 화면 디자인 판단 틀 — 실수 점검 · 기계 티 · 짝 비교 · 사용 중 (사용자 2026-11-29 '디자인을 판단할 때 이걸 바탕…
 - 2026-11-29 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
 - 2026-11-26 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
@@ -593,7 +593,7 @@
 - `kb/projects/sei_products_2026_08_06.md` — SEI 분해상 6종 캠페인 — 확산장벽 · 형성전위 · 밴드갭
 - `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-11-29 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기)
 - `kb/projects/symposium_2026_competitive_analysis.md` — 전지기술 심포지엄 2026 — 경쟁 좌표 분석 (이상욱 / 문장혁)
-- `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 회신 대기  (2026-11-30 · DEM 프롬프트 준비 (사용자 발송 대기) · 요청자 회신 대기)
+- `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 회신 대기  (2026-11-30 · DEM 첫 답 받음 (11-30) · 요청자 회신 대기)
 - `kb/projects/wad_dem_reply_4_send_2026_09_25.md` — DEM 회신 4 — 발송본 (부탁 1 잔류 응력 PBE/PBE+D3 · 부탁 2 수용 · 한 기하 뜻 확인 요청 · Ag 격자상수·변형률)  (2026-09-25 · 발송본 — 1저자 발송 (2026-09-25) · 아래 구분선 이후를…)
 - `kb/projects/wad_dem_reply_5_send_2026_09_26.md` — wad_dem_reply_5_send_2026_09_26
 - `kb/projects/wad_dem_reply_9_send_2026_10_06.md` — wad_dem_reply_9_send_2026_10_06
