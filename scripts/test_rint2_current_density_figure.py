@@ -865,6 +865,11 @@ def t_o_outputs():
             and '부호' in cap_txt and '절대' in cap_txt and '반응 없음' in cap_txt)
         chk('O9 저장 · 다시 읽기 = 단면 값 같음', all(np.array_equal(bA['sections'][k]['J'], bA2['sections'][k]['J'])
                                               for k in bA['sections']))
+        #  눈금 = 웹앱 컬러바와 같은 수 (옛 원고 S14 · S15 규약 — 뷰어 _focusTicks 는 JSON field_scale.focus_top (4 자리) 을 쓴다)
+        ft = M.field_scale(rd if bA['p998_A_cm2'] >= bB['p998_A_cm2'] else rdB)['focus_top']
+        want_t = M.focus_ticks(ft)
+        chk('O12 그림 눈금 = 천장 침대 field_scale.focus_top (4 자리 · 웹앱 컬러바와 같은 수) 의 눈금 — 글자 · 위치 같음',
+            out['ticks'] == want_t, f"{out['ticks'][-1]} ↔ {want_t[-1]} (focus_top {ft})")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     #  색 · 눈금 = 뷰어 (node 대조)
@@ -977,6 +982,59 @@ def t_p_payload_capture():
                 bad.append((extra[0], repr(e)))
         chk('P8 payload 인자 거부 — --save-step4-grid · --step3-rasterize-only (인자 경로에 씀) · --step3-cjunc-graph-only (조립만)',
             not bad and not os.path.exists(os.path.join(run, 'g.npz')), f'{bad}')
+        #  출처 블록 (1저자 11-30 밤 — 12-05 뒤 부록 팔도 같은 코드): 침대 이름 · 킷 경로 · env 덮어쓰기 · payload 인자를 **그대로** 적는다
+        #  (SBE · DBE 이름을 박지 않는다 · env 는 킷 러너가 payload 인자로 바꾸는 값 — 기록만 · 같은 칸 확인 = 자격 시험)
+        kit2 = os.path.join(tmp, 'kits', 'kit_arm2_new')
+        os.makedirs(kit2)
+        e1 = subprocess.run([sys.executable, tool, 'capture', '--bed', 'arm1', '--channel', 'electronic', '--run-dir', run,
+                             '--out-dir', out, '--payload-scripts-dir', sdir, '--no-qualify', '--kit', run,
+                             '--env', 'SIGMA_SDCP_OVERRIDE=0', '--', '--rj', '2000'], capture_output=True, text=True, timeout=600, env=env)
+        e2 = subprocess.run([sys.executable, tool, 'capture', '--bed', 'arm2', '--channel', 'electronic', '--run-dir', run,
+                             '--out-dir', out, '--payload-scripts-dir', sdir, '--no-qualify', '--kit', kit2,
+                             '--env', 'KITS=kit_arm2_new', '--env', 'CJUNC_SV_CF=', '--', '--rj', '2000', '--fixture', 'FC'],
+                            capture_output=True, text=True, timeout=600, env=env)
+        e3 = subprocess.run([sys.executable, tool, 'figure', '--a', os.path.join(out, 'arm1_electronic'),
+                             '--b', os.path.join(out, 'arm2_electronic'), '--out', os.path.join(out, 'fig_arm')],
+                            capture_output=True, text=True, timeout=600, env=env)
+
+        def _prov(bed):
+            try:
+                pj = json.load(open(os.path.join(out, f'{bed}_electronic_payload.json'), encoding='utf-8'))
+                rj_ = json.load(open(os.path.join(out, f'{bed}_electronic_read.json'), encoding='utf-8'))
+                return [pj['rint2_current_density']['electronic'].get('provenance'), rj_.get('provenance'),
+                        pj['mpm_metrics']['step3']['field_scale_e'].get('provenance'),
+                        M.load_bundle(os.path.join(out, f'{bed}_electronic')).get('provenance')]
+            except Exception as ex:                                  # noqa: BLE001
+                return [repr(ex)]
+        w1 = {'bed': 'arm1', 'channel': 'electronic', 'kit': run, 'kit_abs': os.path.abspath(run),
+              'env_overrides': {'SIGMA_SDCP_OVERRIDE': '0'}, 'payload_argv': ['--rj', '2000'], 'run_dir': os.path.abspath(run)}
+        w2 = {'bed': 'arm2', 'channel': 'electronic', 'kit': kit2, 'kit_abs': os.path.abspath(kit2),
+              'env_overrides': {'KITS': 'kit_arm2_new', 'CJUNC_SV_CF': ''}, 'payload_argv': ['--rj', '2000', '--fixture', 'FC']}
+        p1, p2 = _prov('arm1'), _prov('arm2')
+        has = (lambda ps, w: len(ps) == 4 and all(isinstance(p, dict) and all(p.get(k) == v for k, v in w.items()) for p in ps))
+        cap2 = os.path.join(out, 'fig_arm_caption.txt')
+        ctxt = open(cap2, encoding='utf-8').read() if os.path.isfile(cap2) else ''
+        svg2 = os.path.join(out, 'fig_arm.svg')
+        stxt = open(svg2, encoding='utf-8').read() if os.path.isfile(svg2) else ''
+        chk('P9 출처 블록 — 침대 이름 · 킷 경로 (준 그대로 + 절대) · env 덮어쓰기 · payload 인자 = payload 기록 · read · field_scale · '
+            '단면 묶음 넷 다 · 그림 캡션에 킷 · env 그대로 · 캡션 · SVG 에 SBE · DBE 글자 없음 (침대 이름 = 인자)',
+            e1.returncode == 0 and e2.returncode == 0 and e3.returncode == 0 and has(p1, w1) and has(p2, w2)
+            and 'arm1' in ctxt and 'arm2' in ctxt and 'SIGMA_SDCP_OVERRIDE=0' in ctxt and 'KITS=kit_arm2_new' in ctxt
+            and kit2 in ctxt and 'SBE' not in ctxt and 'DBE' not in ctxt and 'arm1' in stxt and 'SBE' not in stxt and 'DBE' not in stxt,
+            f'{e1.returncode} {e2.returncode} {e3.returncode} {e1.stderr[-200:]} {p1} {p2}')
+        bad2 = []
+        for extra in (['--env', 'NOEQ'], ['--env', '1BAD=2'], ['--env', 'A=1', '--env', 'A=2'],
+                      ['--kit', os.path.join(tmp, 'no_such_kit')]):
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    rc = quiet(M.main, ['capture', '--bed', 'bad', '--channel', 'electronic', '--run-dir', run, '--out-dir', out,
+                                        '--payload-scripts-dir', sdir, '--no-qualify'] + extra + ['--', '--rj', '2000'])
+            except SystemExit as ex:
+                rc = ex.code
+            if rc != 3 or any(os.path.exists(os.path.join(out, f'bad_electronic{x}')) for x in ('_payload.json', '_payload_raw.json')):
+                bad2.append((extra, rc))
+        chk('P10 출처 거부 — env 꼴 (= 없음 · 이름 규칙 밖) · 같은 키 두 번 · 없는 킷 = rc 3 (FigureRefused) · payload 안 돌림 (raw 없음)',
+            not bad2, f'{bad2}')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
