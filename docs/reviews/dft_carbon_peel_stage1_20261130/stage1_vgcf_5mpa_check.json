@@ -1,0 +1,19 @@
+{
+  "case_id": "S1_vgcf_5MPa_check",
+  "seed": 101,
+  "binder": "none",
+  "lateral_bc": "periodic_confined_xy",
+  "H0_um": 1.497022,
+  "H_5MPa_um": 1.470905,
+  "P_top_MPa": 5.0,
+  "P_bot_MPa": 5.0,
+  "P_avg_MPa": 5.0,
+  "strain_pct": 1.745,
+  "secant_modulus_MPa": 286.6,
+  "ref_figS12_strain_pct": 5.58,
+  "ref_figS12_secant_MPa": 90.0,
+  "strain_ratio_to_figS12": 0.313,
+  "secant_ratio_to_figS12": 3.184,
+  "wall_s": 20.72,
+  "note": "Uncalibrated independent check (binder=none: 45.9 vol% SBR omitted; lateral confinement periodic xy; Kang 2026 Fig. S12 lateral confinement unverified)."
+}
