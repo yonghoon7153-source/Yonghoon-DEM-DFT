@@ -1,0 +1,464 @@
+{
+ "slug": "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-11-30",
+ "sources": [
+  "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+  "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. (a) Schematic illustration of cell configuration and Li+ transport direction. Discharge corresponds to carbon lithiation or Li plating, while charge corresponds to carbon delithiation or Li stripping. Representative voltage profiles for (b) tests without preconditioning, consisting of lithiation prior to Li plating (L) followed by Li plating (P); (c) tests with precycle lithiation (pL), precycle delithiation (pD), and OCV rest (R) before L and P; and (d) tests with pL followed by extended OCV rest until 0.6 V before L and P. pL: precycle lithiation; pD: precycle delithiation; R: OCV rest; L: lithiation prior to Li plating; P: Li plating. 3",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    229.1,
+    565.8,
+    698.9
+   ],
+   "w": 2227,
+   "h": 1959,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.706
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Representative voltage and dV/dQ profiles during unidirectional stripping at current densities of (a–c) 1 mA cm-2 and (d–f) 0.05 mA cm-2. (a,d) Li plated directly on SUS, (b,e) Li plated on carbon interlayers, and (c,f) lithiated carbon interlayers without Li deposition. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    336.4,
+    565.7,
+    720.7
+   ],
+   "w": 2227,
+   "h": 1602,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.465
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Influence of lithiation current density before Li plating on non-preconditioned and mildly precycled carbon interlayers. (a,c) Voltage profiles during stage L and P for (a) non-preconditioned n1, n2, n3 and (c) mild-precycled mp1, mp2, mp3 carbon interlayers; (b,d) Corresponding dQ/dV profiles. (e) CE comparison as a function of stage L current density. (f) OCV evolution after plating 0.15 mAh cm-2 Li during stage P, inset showing the initial 5 h region.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.4,
+    565.8,
+    657.4
+   ],
+   "w": 2227,
+   "h": 2535,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. (a,c,e) Voltage profiles during stage L after different preconditioning procedures: (a) varied precycle lithiation current density pl1, pl2, mp2, (c) varied precycle delithiation current density pd1, pd2, mp2, and (e) OCV rest series r1, r2, r3; (b,d,f) corresponding dQ/dV profiles with enlarged views of the selected voltage region. 8",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    307.5,
+    565.8,
+    711.7
+   ],
+   "w": 2227,
+   "h": 1685,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) CE as a function of precycle lithiation current density for pl1, pl2, and mp2. (b) CE as a function of precycle delithiation current density for pd1, pd2, and mp2. (c) CE as a function of precycle lithiation current density for OCV-rest series r1, r2, r3. (d) OCV evolution after plating 0.15 mAh cm-2 Li under different preconditioning conditions; inset showing the initial 10 h region. Dashed horizontal lines in (a–c) indicate the corresponding values for the non-preconditioned baseline n2. 9",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    403.4,
+    565.8,
+    702.1
+   ],
+   "w": 2227,
+   "h": 1246,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.878
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 10,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. (a) Schematic illustration of Raman measurement from the exposed carbon side after removing the SUS current collector. Baseline-corrected Raman spectra and pseudo-Voigt peak deconvolution of (b) No precondition, (c) Precycle 0.5–0.05 (d) Precycle 0.05–0.05. electrochemical response. contour maps (Fig. 7d-i). For non-preconditioned carbon, the impedance collected immediately after each current pulse exhibits a non-blocking electrode feature with a charge transfer semicircle and a Warburg diffusion tail that rapidly evolves during the subsequent OCV period toward a more blocking electrode response [23] (Fig. S9). In the DRT representation, this evolution appears as a pronounced time-dependent spectral intensity redistribution in the intermediate-to-long relaxa­ tion-time range To further examine how carbon preconditioning affects transport and interfacial kinetics during subsequent",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.4,
+    566.0,
+    367.2
+   ],
+   "w": 2228,
+   "h": 1325,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.865
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 11,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. GITT-EIS/DRT analysis of carbon (a,d,g) No precondition, (b,e,h) Precycle 0.5–0.05, (c,f,i) Precycle 0.05–0.05. (a-c) GITT voltage profiles with corresponding (ΔEs/ΔEt)2 as a function of OCV shown in insets. (d-f) Impedance evolution, as represented by DRT contour maps obtained after each current pulse. (g-i) DRT contour maps after 2 h OCV rest. low-current precycling suppresses the pronounced intermediate τ evo­ lution observed in non-preconditioned carbon and in carbon precycled under higher lithiation current density. This suggests that the electro­ chemical state established during preconditioning affects the coupled carbon-related lithiation processes and interfacial charge transfer behavior during subsequent lithiation, which may contribute to the observed differences in plated Li stability. traces further show that the electrochemical state established during lithiation co",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.4,
+    566.0,
+    414.4
+   ],
+   "w": 2228,
+   "h": 1522,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.672
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. (a,b) Photographs of the SE pellet after carbon interlayer transfer, the CC was easily removed after pressing. (c,d) Cross-sectional SEM images of the transferred carbon/SE pellet. A continuous carbon layer is observed on the SE, indicating successful transfer of the carbon interlayer under the applied processing conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    65.9,
+    535.5,
+    356.4
+   ],
+   "w": 1962,
+   "h": 1211,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.505
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. SEM images of carbon interlayers before and after lithiation to 0.01 V at different current densities. (a,e) Non-preconditioned carbon interlayer. Carbon interlayers after lithiation to 0.01 V at (b,f) 0.5 mA cm⁻², (c,g) 0.2 mA cm⁻², and (d,h) 0.05 mA cm⁻². Scale bar is (a–d) 1 µm (e–h) 200 nm.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    533.0,
+    259.2
+   ],
+   "w": 1951,
+   "h": 810,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.209
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 2,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. SEM images of the carbon interlayer surface after Li deposition of 0.15 mAh cm-2. Scale bar is (a) 1 µm (b) 200 nm.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    327.0,
+    533.0,
+    479.0
+   ],
+   "w": 1951,
+   "h": 634,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.255
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. Precycle delithiation voltage profiles and corresponding dQ/dV curves for variation of precycle lithiation current density (pl1–pl2) compared with the mild precycle reference (mp2). (b) variation of precycle delithiation current density (pd1–pd2) compared with mp2. (c) OCV evolution of r1-r3 before reaching cut-off voltage of 0.6V (vs. Li/Li+) after lithiated to 0.01V (vs. Li/Li+)",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    532.9,
+    451.3
+   ],
+   "w": 1951,
+   "h": 1611,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 3,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. OCV evolution of cells with carbon interlayer after lithiated to 0.01V (vs. Li/Li+) at current densities of 0.5, 0.2, 0.05 mA cm⁻²",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    532.3,
+    532.9,
+    725.8
+   ],
+   "w": 1951,
+   "h": 808,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.966
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 (a) Raman spectra of carbon interlayer samples after different preconditioning conditions, CB coated on SUS, pristine SE, and reacted SE in the fitting region. (b) Voltage profile for preparation of the reacted SE, 0.015 mAh cm-2 Li was plated onto SUS at current density of 0.2 mA cm-2 and the cell was held under OCV.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    76.3,
+    531.3,
+    274.5
+   ],
+   "w": 1944,
+   "h": 826,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 6,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 Baseline substraction and comparison of 2-peak and 3-peak fit of Raman spectra.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    322.0,
+    516.4,
+    552.0
+   ],
+   "w": 1882,
+   "h": 959,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.901
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 Nyquist plots of EIS performed during GITT 2-h relaxation of pristine carbon. After 2-h OCV relaxation voltage reaches 2 V. EIS were recorded immediately after discharging, and after 20, 40, 60, 80, 100 min.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    107.5,
+    529.3,
+    293.2
+   ],
+   "w": 1936,
+   "h": 775,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1 Definition and condition of protocol stages used in the decoupled electro­ chemical testing procedure. Stage Definition Step Applied Current density (mA cm-2) Cut-off condition Capacity Notation",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    547.3,
+    564.7,
+    722.7
+   ],
+   "w": 2219,
+   "h": 732,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.913
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 4,
+   "file": "tab_2.png",
+   "caption": "Table 2 Overview of the test series, test groups, varied current stages, and corresponding objectives. Stage definitions are given in Table 1, and the current-density values for each test group are listed in Table 3.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.6,
+    580.6,
+    564.7,
+    743.2
+   ],
+   "w": 2194,
+   "h": 679,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 5,
+   "file": "tab_3.png",
+   "caption": "Table 3 Current densities used in the pL, pD, and L stages for each test group. A value of 0 indicates that the corresponding stage was not included in the protocol. All values are given in mA cm⁻². The Li plating step P was performed at 0.2 mA cm⁻² unless otherwise specified. Test group Current density (mA cm-2)",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    47.5,
+    295.8,
+    246.7
+   ],
+   "w": 1098,
+   "h": 831,
+   "dpi": 300,
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.937
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 6,
+   "file": "tab_S2.png",
+   "caption": "Table S2 Raman fit parameters based on pseudo-Voigt function Peak No precondition 0.5–0.05 Precycle 0.05–0.05 Precycle Amplitude / - 11998.76 8833.58 15629.99 Position / cm-1 1346.57 1358.36 1362.64 HWHM / cm-1 49.61 46.99 60.00 Area / - 1870059.10 1304080.55 2946183.60 Lorentz ratio / - 0.24 0 0.35 D1 Amplitude / - 4356.38 4720.11 9914.59 Position / cm-1 1512.6 1520.88 1508.16 HWHM / cm-1 81.4 76.99 69.78 Area / - 1113844.22 1141641.26 2173627.23 Lorentz ratio / - 0 0 0 D3 Amplitude / - 13242.69 9588.42 12548.93 Position / cm-1 1586.6 1596.57 1600.00 HWHM / cm-1 40.2 37.53 43.55 Area / - 1673286.63 1130662.34 1716760.85 Lorentz ratio / - 0 0 0 G 6",
+   "rotated_deg": 0,
+   "bbox": [
+    65.8,
+    574.2,
+    529.3,
+    811.1
+   ],
+   "w": 1932,
+   "h": 988,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 8,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Parameters used in RelaxIS3 for DRT Parameter Value Basis function of discretization Gaussian Regularization derivative 2nd Order Regularization parameter (Lambda) 0.0001 Shape factor 0.5",
+   "rotated_deg": 0,
+   "bbox": [
+    65.5,
+    135.7,
+    529.4,
+    237.0
+   ],
+   "w": 1934,
+   "h": 423,
+   "dpi": 300,
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "blank": 0.939
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p5",
+    "p1"
+   ]
+  },
+  {
+   "key": "fS10",
+   "why": "끝 번호 — 본문이 Fig. S10 까지 가리키는데 추출 최대는 9 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p8 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  },
+  {
+   "key": "tS1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 4,
+     "text": "Table S1 capacity in each stages and calculated efficiency for all cells tested under vari"
+    }
+   ],
+   "refs": [
+    "p6",
+    "p4"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  },
+  {
+   "src": "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ]
+}
