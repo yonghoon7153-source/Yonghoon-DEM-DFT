@@ -1,0 +1,35 @@
+{
+  "checked_date": "2026-11-26",
+  "basis": "공식 문서 의미 대조. 원격 설치본 실행 관측은 아님.",
+  "sources": [
+    {
+      "url": "https://git-scm.com/docs/git-commit",
+      "supports": [
+        "ENV18-V2-N1"
+      ],
+      "meaning": "pathspec 없이 실행하는 commit은 현재 index의 내용을 새 commit으로 기록한다."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-log",
+      "supports": [
+        "ENV18-V2-N3"
+      ],
+      "meaning": "-S는 지정 문자열의 출현 개수가 바뀐 diff를 선택하며, 동일 개수인 fence 안 본문 변경을 보장해서 찾지 않는다."
+    },
+    {
+      "url": "https://docs.python.org/3.11/library/subprocess.html",
+      "supports": [
+        "ENV18-V2-N2"
+      ],
+      "meaning": "POSIX의 start_new_session=True는 실행 전 setsid를 호출한다. 프로세스 생성 지연은 timeout으로 항상 중단 가능하지 않으며 timeout 없는 wait는 완료까지 기다린다."
+    },
+    {
+      "url": "https://docs.python.org/3.11/library/os.html#os.killpg",
+      "supports": [
+        "ENV18-V2-N2"
+      ],
+      "meaning": "killpg는 지정한 프로세스 그룹에 신호를 보낸다. 별도 session/group인 모든 자손을 자동 순회하는 API가 아니다."
+    }
+  ]
+}
+

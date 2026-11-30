@@ -1,0 +1,39 @@
+{
+  "source": [
+    {
+      "path": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md",
+      "bytes": 75941,
+      "sha256": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+      "git_blob": "fcb549fa489cf9e48c03555bc4a7da81540dea8a"
+    },
+    {
+      "path": "bms-balancing/scripts/reil_c4_env_reseal_run.py",
+      "bytes": 40438,
+      "sha256": "bf47d9f7a883d87740be0db8649c3b140f9d9efb554986ccc3b6e0a18df0bb92",
+      "git_blob": "503f6122bea2bff1597465b1fe9914280d361e7e"
+    },
+    {
+      "path": "bms-balancing/scripts/reil_c4_env_reseal_harness.py",
+      "bytes": 4851,
+      "sha256": "f4afd4b61cf5d798ced37770a8673d7fa32f30352334fd61b1dfced4fa252642",
+      "git_blob": "92166865c46e1769290bb8612287850d3007e919"
+    },
+    {
+      "path": "bms-balancing/scripts/reil_c4_env_reseal_check.py",
+      "bytes": 35309,
+      "sha256": "0049e7e9a153ec3a0fe8b38f5f106ecc4264c75d8c819c7b14886ba6f7e079c0",
+      "git_blob": "5382d433f69d256231e90ff5506cc1798cabca5e"
+    },
+    {
+      "path": "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+      "bytes": 535179,
+      "sha256": "a253297eaecaed1bf72f263e741e4b4da64152e4126b066d207dd55a5c5955de",
+      "git_blob": "aa871a9979116e9c40e4144981952edd705600a9"
+    }
+  ],
+  "attachment": {
+    "path": "C:\\Users\\Administrator\\Downloads\\REIL_v2_SEND_both_windows.txt",
+    "bytes": 8696,
+    "sha256": "2701009cd75f84c3cb4ae116ba7ae69fef122d7426a19a0fd54bdf70a7c3e52c"
+  }
+}

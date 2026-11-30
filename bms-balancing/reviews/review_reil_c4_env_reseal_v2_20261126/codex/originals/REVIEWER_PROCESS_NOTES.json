@@ -1,0 +1,31 @@
+{
+  "kind": "REVIEWER_OWN_PROCESS_NOTES",
+  "provided_program_execution": 0,
+  "entries": [
+    {
+      "tool_chunk": "2ec87a",
+      "exit_code": 1,
+      "operation": "리뷰어 작성 metadata 대조 스크립트",
+      "error": "AssertionError: selftest.meta.txt의 runner_sha256/selftest_runner_sha256/mutation_proof_runner_sha256가 최신 파일과 불일치",
+      "cause": "서로 다른 시점의 메타데이터를 모두 최종 runner와 비교한 리뷰어 가정 오류",
+      "resolution": "체커 시험 시점의 incidental runner 해시는 보존 run1_*와 대조하고, 최종 runner 시험 메타는 최신 파일과 대조. static_audit_attempt1.py를 보존했다.",
+      "classification": "대상 기능시험 실패 아님; 이 기록은 원도구 반환 전체의 전사가 아니라 관측 요약"
+    },
+    {
+      "tool_chunk": "3a1115",
+      "exit_code": 0,
+      "operation": "정정된 자체 원자료 대조",
+      "result": "4개 final metadata 연결, 9개 로그 집계, 11개 Python 소스 AST 파싱만, runner diff 본문, prior basis 5개 확인"
+    },
+    {
+      "tool_chunk": "e03be7",
+      "exit_code": 1,
+      "operation": "리뷰어 PowerShell 줄 번호 열람",
+      "error": "단일 범위 배열이 펼쳐져 Math.Min 인수 형식 오류. runner 지정 구간은 출력됐으나 harness 구간은 누락",
+      "resolution": "harness를 단순 행 열람으로 읽음(f6c1ef, rc0). 원자료 수정 없음.",
+      "classification": "열람 도우미 오류; 대상 프로그램 미실행"
+    }
+  ],
+  "scope": "이 두 리뷰어 도구 오류를 제출자 오류나 후보 시험 실패로 계산하지 않는다. 과거 한정 실행의 첫 오류 중지 조건을 현 정적 리뷰의 자료 열람에 전용하지 않았다."
+}
+

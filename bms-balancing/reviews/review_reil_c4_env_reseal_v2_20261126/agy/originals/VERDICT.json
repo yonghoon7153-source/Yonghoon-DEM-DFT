@@ -1,0 +1,139 @@
+{
+  "request_id": "REIL-C4ENV-RESEAL-v2",
+  "reviewer": "AGY",
+  "target_commit": "ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce",
+  "verdict": "REVISION_REQUIRED",
+  "independence_note": "Independent static review by AGY. Did not search for, inspect, or open this round's Codex verdict or Claude synthesis draft. Inspected only git objects extracted from target commit ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce (plus parent d0ef9e8561f3aaae9cb0eb82c8577984b5e84cb4 for v1 checker diff and the commonly supplied prior-round v1 prereview in reviews/review_reil_c4_env_reseal_prereview_20261124/). Avoided reading the local clone working tree or any commits after ca81e0e57320d19d9457bd0fe6c9272fcf4f69ce. Zero execution or import of any supplied program.",
+  "answers": [
+    {
+      "qid": "Q6",
+      "answer": "아니오(부분 충족). 원점(t0)·단계 배정 합계 1,800 s·10_end.json(PRE_COMMIT)/11_after_commit.json/outer_return.json 3단 분리·precheck 한도(60 s/90 s)·du 합산의 하네스 출력 포함·STOP.json 단일 기록 구조는 갖춰졌으나, 실행 승인 전 코드 수정이 필요한 결함 5건이 남아 있다: (1) harness.py와 run.py의 2단 start_new_session=True + run.py SIGTERM 핸들러 부재로 하네스 절대 상한 kill이 활성 Run.child() 그룹에 도달하지 못하며 T11이 이를 가림(ENV18-V2-B4), (2) S10에서 10월 실행기의 보호 경로 작업트리 변경 대조(git status -- *GUARDED)가 누락되어 HEAD:<tree>만 검사함(ENV18-V2-B2), (3) S10-pre-commit 단계 중지 시 ok_so_far가 run.stopped를 보지 않아 정상 커밋 제목이 붙고 11_after_commit.json의 stopped가 null로 남음(ENV18-V2-B6), (4) 전체 인덱스 사전 staged 항목 미검사로 git commit이 N·E 밖 변경을 합칠 수 있음(ENV18-V2-B5), (5) 비차단으로 checks()/du()/S10 일부 git 호출의 남은 시간 timeout 전달 불일치(ENV18-V2-N1)."
+    },
+    {
+      "qid": "Q7",
+      "answer": "불충분(설계 방향은 타당하나 구현 결함 2건 + §6 경로 불일치 존재). 실행기가 자기 SHA를 품지 않고 원장 승인 블록 하나와 대조하는 방향 자체는 합리적이나, 현재 구현(run.py:364-374)은 (1) git log -S가 울타리 출현 횟수만 보아 승인 커밋 뒤 JSON 본문 변조를 놓치고 approval_commit을 오기록하며, (2) git merge-base --is-ancestor rc intro[0]가 rc == intro[0]을 허용해 요청 커밋 '뒤' 분리를 강제하지 못한다(ENV18-V2-B3). 또한 사용자 승인 문안인 §6(428행)이 아직 v1 파일 경로를 가리켜 실행기 request_rel(v2)과 충돌한다(ENV18-V2-B1). 두 구현 결함을 고친 뒤에도 블록 작성자 신원 미인증 한계는 C4-A v4 §4-2와 동일하게 남는다."
+    },
+    {
+      "qid": "Q8",
+      "answer": "이번 라운드에서는 ACCEPT_IF로 답할 수 없다(REVISION_REQUIRED). 요청서 정의상 ACCEPT_IF는 '실행 전 문서 정정 1회'로 해소 가능한 경우인데, 이번 검토에서 reil_c4_env_reseal_run.py(및 T11)의 코드 수정과 합성 시험 재확인이 필요한 차단 결함 5건(ENV18-V2-B2~B6)이 확인됐다. B1~B6가 코드·문서 개정으로 해소된 차기 좁은 재확인에서 작은 문서 P2만 남는다면 그때 ACCEPT_IF 적용이 가능하다."
+    }
+  ],
+  "findings": [
+    {
+      "id": "ENV18-V2-B1",
+      "ref": "요청서 v2 §6 (428행) · §2-1 (306행) · Q7",
+      "blocking": true,
+      "severity": "P1",
+      "evidence": "원자료 대조",
+      "claim": "요청서 v2 §6 채택 문구(428행)가 v2가 아닌 v1 요청서 경로(bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md)를 지목해, 사용자 승인 원문이 v1에 결속되거나 승인 블록에 옮길 경우 실행기(request_rel=v2)가 precheck를 확정적으로 rc 2 거부한다.",
+      "min_fix": "요청서 §6 428행의 문서 경로를 bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md(및 v2 식별)로 정정한다.",
+      "close_condition": "개정 요청서 §6의 경로가 실행기 plan['request_rel'] 및 §2-1 승인 블록 예시와 바이트 일치함을 정적 대조."
+    },
+    {
+      "id": "ENV18-V2-B2",
+      "ref": "요청서 v2 §1-1 (75·88행) · §3 항 8 · Q6",
+      "blocking": true,
+      "severity": "P1",
+      "evidence": "정적 추론",
+      "claim": "실행기 s10()(run.py:510-513)이 10월 실행기(00_runner.py:272-275)에 있던 보호 경로 작업트리 변경 검사(git status --porcelain=v1 --untracked-files=all -- *GUARDED)를 누락하고 불변 커밋 객체인 HEAD:<tree>만 대조하여, 실행 중 보호 트리(옛 봉인·원문·scripts/) 작업트리가 손상·오염되어도 protected_changed=[], ok=true, rc=0으로 통과한다. 또한 §1-1 표(88행)의 v1 요청서와 v2_selftest 폴더가 protected_files/guarded에 빠져 있다.",
+      "min_fix": "s10()에 guarded·protected_trees 작업트리 status 대조를 복원해 problems에 합산하고, protected_files에 v1 요청서(ae25f895...)를, guarded에 v2_selftest 폴더를 추가하며, 보호 경로 작업트리 오염을 S10에서 잡는 샌드박스 시험과 변이를 추가한다.",
+      "close_condition": "수정된 run.py diff와 보호 경로 작업트리 오염 차단 RED→GREEN 샌드박스 시험·변이 증명 로그 확인."
+    },
+    {
+      "id": "ENV18-V2-B3",
+      "ref": "요청서 v2 §2-1 (301-316행) · Q7",
+      "blocking": true,
+      "severity": "P1",
+      "evidence": "정적 추론",
+      "claim": "승인 블록 검증(run.py:329, 364-374)에 두 정적 반례가 있다: (1) git log -S는 울타리 출현 횟수만 보아 승인 커밋 뒤 JSON 본문을 수정한 커밋을 감지하지 못하고 approval_commit을 이전 커밋으로 오기록한다. (2) git merge-base --is-ancestor rc intro[0]는 rc==intro[0]을 허용해 단일 커밋의 코드 수정+자기 승인(request_commit=HEAD)을 막지 못한다. 또한 blk['request']가 비어 있지 않은 비-dict이면 329행을 지나 354행에서 TypeError 충돌한다.",
+      "min_fix": "intro[0] != rc를 강제하고, git show {intro[0]}:{ledger_rel}에서 파싱한 승인 블록이 HEAD의 blk와 완전 일치함을 검증하며, 329행 isinstance 검사 조건을 바로잡고 두 반례에 대한 샌드박스 시험·변이를 추가한다.",
+      "close_condition": "수정된 run.py diff 및 후속 커밋 JSON 변조·rc==intro[0] 두 반례의 RED→GREEN 샌드박스 시험·변이 증명 확인."
+    },
+    {
+      "id": "ENV18-V2-B4",
+      "ref": "요청서 v2 §1-9 · §2-1 · §3 항 11 · Q6",
+      "blocking": true,
+      "severity": "P1",
+      "evidence": "정적 추론",
+      "claim": "harness.py:81과 run.py:219가 둘 다 start_new_session=True를 쓰고 run.py에 SIGTERM 핸들러가 없어, 하네스 절대 상한(1,860 s)이나 외부 SIGTERM이 run.py를 끊을 때 os.killpg가 별도 PGID에 있는 활성 Run.child()(S0-bundled, S1-S9)에 도달하지 못한다. 하네스는 rc 124(killed_at_limit=true)로 종료되지만 고아 자식이 계속 실행·통신·쓰기할 수 있으며, selftest_runner.py의 T11은 start_new_session=True 없는 fake_runner를 사용해 이 결함을 가렸다.",
+      "min_fix": "run.py가 활성 자식 Popen을 추적해 SIGTERM 핸들러에서 _kill_group으로 자식 프로세스 그룹을 먼저 정리하게 하고, T11(또는 T11b)이 실제 run.py의 start_new_session=True 자식·손주까지 하네스 상한으로 정리됨을 검증하고 대응 변이를 추가한다.",
+      "close_condition": "수정된 run.py/시험 diff 및 실제 2단 start_new_session 구조에 대한 하네스 상한 종료 샌드박스 시험·변이 증명 확인."
+    },
+    {
+      "id": "ENV18-V2-B5",
+      "ref": "요청서 v2 §2-1 (316행) · §1-9 · Q6",
+      "blocking": true,
+      "severity": "P1",
+      "evidence": "정적 추론",
+      "claim": "checks()(run.py:375-378)가 전체 Git 인덱스의 기존 staged 변경을 확인하지 않고, s10()(run.py:534-566)도 ls-files -s -- *paths로 N·E만 확인한 뒤 경로 제한 없이 git commit -q -F -를 실행하므로, guarded/protected_trees 밖의 사전 staged 파일이 재봉인 커밋에 조용히 합쳐질 수 있다(files.staged 수와 실제 커밋 불일치).",
+      "min_fix": "checks()와 s10() git add 직전에 전체 git diff --cached --name-only가 비어 있음을 강제하고, git add 뒤 전체 staged 집합이 N·E 디스크 파일 집합과 정확히 일치하는지 검증하며 §2-1 316행 문구를 코드와 맞춘다.",
+      "close_condition": "수정된 run.py·요청서 diff 및 사전 staged 파일 차단 샌드박스 시험 통과 확인."
+    },
+    {
+      "id": "ENV18-V2-B6",
+      "ref": "요청서 v2 §1-9 (ENV18-N2) · §3 항 5 · Q6",
+      "blocking": true,
+      "severity": "P2",
+      "evidence": "정적 추론",
+      "claim": "S0-S9 통과 후 s10()의 disk_sample('S10-pre-commit')(run.py:515)에서 최초 stop이 발생해도, 548행 ok_so_far가 run.stopped를 확인하지 않고 진입 인자 stopped(False)만 보아 정상 성공 커밋 제목을 붙이고, 500행에서 초기화된 after['stopped']가 예외 미발생 시 갱신되지 않아 11_after_commit.json에 ok=false이면서 stopped=null인 모순 기록이 남는다.",
+      "min_fix": "548행을 'not stopped and not run.stopped and not problems and not run.followups'로 수정하고, 595행 직전에서 항상 after['stopped'], after['followups'] = run.stopped, run.followups를 갱신하며 S10-pre-commit 초과 샌드박스 사례를 추가한다.",
+      "close_condition": "수정된 run.py diff 및 S10-pre-commit 초과 시 정지 커밋 제목·11_after_commit.json stopped 비어 있지 않음 확인."
+    },
+    {
+      "id": "ENV18-V2-N1",
+      "ref": "요청서 v2 §1-9 · Q6",
+      "blocking": false,
+      "severity": "P2",
+      "evidence": "정적 추론",
+      "claim": "checks() 내 git/dpkg 호출(각 60/10/30 s 고정), du()(total_left만 반영), S10 509-542행 git 호출(group_left만 반영) 및 571행 head_after(30 s 고정)가 min(단계 남은, 전체 남은) timeout 규칙을 일관되게 적용하지 않는다.",
+      "min_fix": "checks()에는 precheck_s/s0.allot 잔여분을, du()와 S10 호출에는 max(1.0, min(group_left, total_left))를 전달하거나 사후 관측 전용 짧은 상한 예외를 §1-9에 명시한다.",
+      "close_condition": "timeout 전달 일관화 또는 §1-9 예외 명시."
+    },
+    {
+      "id": "ENV18-V2-N2",
+      "ref": "요청서 v2 §1-4 (139행) · §1-7",
+      "blocking": false,
+      "severity": "P2",
+      "evidence": "정적 추론",
+      "claim": "S7 emit과 S8 check는 -I 없이 실행되는데 child_env()(run.py:198-207)가 PYTHONPATH(및 PYTHONSTARTUP/PYTHONUSERBASE)를 제거하지 않아 §1-4 'emit/check 때는 PYTHONPATH를 두지 않는다' 계약을 코드로 직접 집행하지 않는다.",
+      "min_fix": "child_env()에서 PYTHONPATH를 명시 제거·기록하거나 checks()에서 부재를 확인한다.",
+      "close_condition": "child_env() 보강 또는 checks() 확인 추가."
+    },
+    {
+      "id": "ENV18-V2-N3",
+      "ref": "요청서 v2 §1-5 (150·169행) · §1-9",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "정적 추론",
+      "claim": "secret_scan()(run.py:482-492)이 SECRET_NAME 일치 변수만 검사해, 자식 pip 로그에 우연히 출력된 PIP_CERT 경로나 프록시 URL(자격 증명 포함 가능)을 커밋 전 차단하지 못한다.",
+      "min_fix": "secret_scan() 검사 값에 PIP_CERT 및 *_PROXY/*_proxy 값을 추가하거나 결과 검토 수동 확인 항목으로 고정한다.",
+      "close_condition": "스캔 대상 보강 또는 검토 절차 명시."
+    },
+    {
+      "id": "ENV18-V2-N4",
+      "ref": "요청서 v2 §1-8 (226행) · Q5",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "정적 추론",
+      "claim": "reil_c4_env_reseal_check.py:70,320의 p.suffix in EXEC_SUFFIXES는 libfoo.so.1 같은 버전 접미사 공유 객체를 adoption_hold로 자동 분류하지 못한다(전체 unlisted 목록에는 보존됨).",
+      "min_fix": "'.so' in p.suffixes 조건 추가를 검토하거나 현 단일 접미사 기준을 유지 명시한다.",
+      "close_condition": "보강 또는 한계 유지 기록."
+    },
+    {
+      "id": "ENV18-V2-N5",
+      "ref": "요청서 v2 §6 (436행) · §8-1 (478행) · §2-1 (324행) · check.py:3 · run.py:152-155,435-436",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조",
+      "claim": "문서·주석 미세 불일치: §6 436행 디스크 합산에 하네스 출력(SP/c4env18_outer/) 미기재, §8-1 478행 표에 v1 문장(10_end.json steps에 S10 결과) 잔존, check.py:3 docstring이 v1 요청서 지목, s0() 435-436행 손상된 precheck JSON 미처리(예외 rc 2), dump()가 x 모드 대신 exists()+write_text 사용.",
+      "min_fix": "차기 개정 시 문구·주석 일괄 정리, s0() JSON 파싱 try/except 보강, dump()의 open(..., 'x') 전환.",
+      "close_condition": "차기 커밋 정적 대조."
+    }
+  ],
+  "not_verified": [
+    "제공된 실행기·하네스·대조기·자체 시험·변이 증명 스크립트의 실행·import·재시험 (NOT_RUN — 정적 검토 제약 준수; 62/62·18/18·22/22·11/11은 제출자 로그 및 소스 SHA 연결로만 확인)",
+    "원격 대상 Linux 컨테이너의 실제 /usr/bin/python3.11, dpkg, ensurepip/_bundled/*.whl, PIP_CERT 실제 파일·CA 신뢰성, 실제 환경 변수 값, 디스크 여유, 프록시 및 실제 네트워크 접속 경로 (미확인 — evidence/reil_c4_env_reseal_pre_20261124/ 제출 원문 대조까지만 수행)",
+    "실제 venv 생성, PyPI 내려받기, 과학·시험 패키지 설치, reil_c6_profile.py emit/check 실행 및 새 봉인·RECORD 결과 (NOT_RUN / NOT_EVALUATED)",
+    "ensurepip pip-24.0-py3-none-any.whl을 deb 설치 뒤 수정한 주체 및 cacert.pem 원래 배포 출처 (미확인 — 원장 §138 사용자 수용 잔여 위험 유지)"
+  ]
+}
