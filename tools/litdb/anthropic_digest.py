@@ -10,7 +10,7 @@
 
 사용
   python3 anthropic_digest.py run --profile litdb --root R --runs R/_api_runs --slug S --title T --venue V [--purpose "읽는 목적"] \\
-      --pdf <본문> [--pdf <SI> …] --figures-dir R/litdb/figures/S [--list-key 1] [--dry] [--count] [--fresh]
+      --pdf <본문> [--pdf <SI> …] --figures-dir R/litdb/figures/S [--list-key 1] [--dry] [--count] [--fresh | --continue-partial]
   python3 anthropic_digest.py models [거름말]         # 이 키로 쓸 수 있는 모델 id (생성 없음)
   python3 anthropic_digest.py price --model M        # 가격표 (달러 / 100만 토큰) · 모르는 모델이면 rc 1
   python3 anthropic_digest.py marks PDF …            # 배포 제한 표지 검사만 (실행기 marks() 와 같은 정규식 · 0 표지 · 1 없음 · 2 못 함)
@@ -30,6 +30,9 @@
     message_start 를 받으면 메시지 id 를 적고 (streaming), 끝까지 받으면 응답 사본 anthropic_<slug>.response.json 을 쓴 뒤 done 으로 바꾼다.
   · 다시 돌리면: 응답 사본이 있으면 새로 보내지 않고 그 답을 다시 검사한다 (새 청구 없음 · digest 를 지웠어도 다시 쓴다).
     사본 없이 상태만 남았으면 (중간에 끊김) 서버에서 청구됐을 수 있으니 자동으로 다시 보내지 않는다 (rc 4) — 다시 보내려면 --fresh.
+  · 출력 상한 (max_tokens · rc 5) 에서 끊긴 편 = --continue-partial (실행기 CONT=1): 부분 답 (anthropic_<slug>.partial.md) 의 끊긴 마지막 줄만
+    빼고 그대로 두고, 같은 자료 · 지시 끝에 [이어 쓰기] 블록 (앞부분 전문) 을 붙여 남은 부분만 받는다 → digest = 앞부분 + 이어 쓴 것.
+    청구 = 입력 다시 (앞부분 포함) + 남은 출력만 · --fresh (처음부터 · 전부 다시 청구) 와 같이 못 쓴다 · 또 끊기면 부분 답 = 이은 글 → 한 번 더.
   · 생성 요청이 HTTP 오류 (429 · 5xx · 529) 로 거절되면 생성 전이라 usage 가 없다 — 세 번까지 다시 보낸다 (retry-after · x-should-retry
     를 따르고, 월 지출 상한 429 는 다시 보내지 않는다). 요청을 다 보낸 뒤 답 없이 끊기면 다시 보내지 않는다 (rc 4).
 
@@ -129,6 +132,40 @@ RULE_SUBS = (
 ENGINE_WORDS = ("OpenAI", "input_file", "input_image")
 OD_WRITER_ERR = "작성 줄 (> 작성: OpenAI API …) 이 없다"       # openai_digest.validate_litdb 의 엔진별 오류 한 줄
 END_TEXT = "[끝] 위 자료로 [0] 규칙 · [A] 절차대로 digest 마크다운 한 편만 답한다 — 앞뒤 설명 · 코드 울타리 없이."
+CONT_HEAD = ("[이어 쓰기] 같은 자료 · 같은 지시로 digest 를 쓰다가 출력 상한에서 끊겼다. 아래 <앞부분> 이 그때 쓴 글이다 (끊긴 마지막 줄은 뺐다).\n"
+             "할 일: <앞부분> 의 마지막 줄 바로 다음 줄부터 digest 끝까지 이어 쓴다.\n"
+             "- 앞부분을 다시 쓰지 않는다 · 요약하지 않는다 · 고치지 않는다. 앞부분의 절 번호 · 표 · 형식을 그대로 잇는다.\n"
+             "- 답의 첫 줄 = 앞부분 마지막 줄의 다음 내용이다 (표 안에서 끊겼으면 다음 행부터 · 표 머리줄을 다시 쓰지 않는다).\n"
+             "- 머리 메타 · 작성 줄은 앞부분에 이미 있다 — 다시 쓰지 않는다.\n"
+             "- 지시문의 마지막 절까지 남은 절을 다 쓰고 끝낸다. 앞뒤 설명 · 코드 울타리 없이 이어 쓸 글만 답한다.\n\n<앞부분>\n")
+CONT_MARK = re.compile(r"\n<!-- 부분 답 · ([^>]*)-->\s*\Z")
+
+
+def load_partial(runs, slug):
+    """출력 상한에서 끊긴 부분 답 → 이어 쓸 앞부분 (끊긴 마지막 줄을 뺀 글 · 끝은 줄바꿈)."""
+    p = Path(runs) / ("anthropic_%s.partial.md" % slug)
+    if not p.is_file():
+        raise Fail(2, "이어 쓸 부분 답이 없다 (%s) — 출력 상한 (rc 5) 에서 끊긴 편에만 쓴다" % p.name)
+    txt = p.read_text(encoding="utf-8")
+    m = CONT_MARK.search(txt)
+    why = m.group(1).strip() if m else ""
+    if "max_tokens" not in why:
+        raise Fail(2, "이 부분 답은 출력 상한 (max_tokens) 에서 끊긴 것이 아니다 (%s) — 이어 쓰지 않는다 · 새로 돌리려면 --fresh"
+                   % (why or "표지 없음"))
+    txt = txt[:m.start()]
+    if not txt.endswith("\n"):
+        txt = txt[:txt.rfind("\n") + 1]                         # 끊긴 마지막 줄 (반쯤 쓴 줄) 은 뺀다 — 모델이 그 줄부터 다시 쓴다
+    if len(txt.strip()) < 200:
+        raise Fail(2, "부분 답의 앞부분이 너무 짧다 (%d 자) — 이어 쓸 것이 없다 · 새로 돌리려면 --fresh" % len(txt.strip()))
+    return txt
+
+
+def join_cont(pre, add):
+    """앞부분 + 이어 쓴 글.  이어 쓴 글의 첫 줄이 앞부분 마지막 줄과 같으면 한 번만 둔다."""
+    last = [ln for ln in pre.split("\n") if ln.strip()][-1:]
+    if last and add.split("\n", 1)[0].strip() == last[0].strip():
+        add = add.split("\n", 1)[1] if "\n" in add else ""
+    return pre + add
 
 
 def claude_rules(src):
@@ -680,6 +717,11 @@ def finish(a, msg, st, new):
             u["input_total"], u["cache_read"], u["output"], _num(u["thinking"]), stop, mid, "new" if new else "resumed",
             u["cache_write"], "%.4f" % price if price is not None else "-", served))
     text, nthink, _ = text_of(msg)
+    pre = st.get("continue_prefix") or ""
+    if pre:
+        n_add = len(text)
+        text = join_cont(pre, text)
+        log("   이어 쓰기 — 앞부분 %d 자 (앞 답 %s) + 이번 %d 자 → %d 자" % (len(pre), st.get("continue_from") or "-", n_add, len(text)))
     if fb_ran:
         log("   ⚠ fallback — 요청 모델 %s 이 거절해 서버가 %s 로 다시 돌렸다%s · 거절된 시도의 토큰 · 달러는 Console 이 정본"
             % (requested, served, " (전환 %s)" % fb if fb else ""))
@@ -693,7 +735,8 @@ def finish(a, msg, st, new):
                 % (sd.get("category"), " · " + scrub(sd.get("explanation")) if sd.get("explanation") else "",
                    "" if fb_ran or a.fallbacks == "default" else " · 서버 fallback 이 꺼져 있다 (--fallbacks default)"))
         elif stop == "max_tokens":
-            log("■ 출력 상한 (max_tokens %d · MAXOUT) 에 닿았다 — digest 안 씀 · 부분 답 anthropic_%s.partial.md · 올려서 --fresh 로 다시 (다시 청구)"
+            log("■ 출력 상한 (max_tokens %d · MAXOUT) 에 닿았다 — digest 안 씀 · 부분 답 anthropic_%s.partial.md · "
+                "이어 쓰기 = CONT=1 (--continue-partial · 앞부분 그대로 · 입력 다시 + 남은 출력만) · 처음부터 = FRESH=1 (전부 다시 청구)"
                 % (st.get("max_output") or a.max_output, a.slug))
         else:
             log("■ stop_reason 이 end_turn 이 아니다: %s — digest 안 씀" % stop)
@@ -855,6 +898,32 @@ def cmd_run(a):
                           "파일 이름을 확인한다 · 맞는 PDF 면 --no-title-check (실행기 NOTITLECHECK=1)" % (frac * 100, ", ".join(miss[:8])))
     pdf_sha = [[os.path.basename(p), _sha(p)] for p in order_pdfs(a.pdf)]
     st = None
+    cont = cont_from = None
+    if a.continue_partial:
+        if a.fresh:
+            raise Fail(2, "--continue-partial 와 --fresh 는 같이 못 쓴다 — 이어 쓰기는 앞부분을 살리고 --fresh 는 버린다")
+        if a.count:
+            raise Fail(2, "--continue-partial 은 --count 와 같이 쓰지 않는다")
+        cont = load_partial(runs, a.slug)
+        old = {}
+        if stp.exists():
+            try:
+                old = json.loads(stp.read_text(encoding="utf-8"))
+            except ValueError as e:
+                raise Fail(2, "state 파일을 못 읽었다: %s (%s)" % (stp, e))
+            if old.get("stop_reason") != "max_tokens":
+                raise Fail(2, "앞 시도가 출력 상한 (max_tokens) 으로 끝나지 않았다 (상태 %s · %s) — 이어 쓰지 않는다"
+                           % (old.get("status"), old.get("stop_reason")))
+            if old.get("pdf_sha256") and old["pdf_sha256"] != pdf_sha:
+                raise Fail(2, "끊긴 답을 쓴 PDF 와 지금 PDF 가 다르다 (state 의 pdf_sha256) — 이어 쓰지 않는다 · 새로 돌리려면 --fresh")
+        cont_from = old.get("message_id") or "-"
+        if not a.dry:
+            stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+            for p, kind in ((stp, "state"), (rsp, "response"), (runs / ("anthropic_%s.partial.md" % a.slug), "partial")):
+                if p.exists():
+                    os.replace(p, p.with_name("anthropic_%s.%s.%s%s" % (a.slug, kind, stamp, p.suffix)))
+            log("   이어 쓰기 — 앞 답 %s (출력 상한) 의 앞부분 %d 자 · %d 줄에 이어 쓴다 · 옛 기록을 옮겼다 (%s) · 입력은 다시 청구 · 출력은 남은 부분만"
+                % (cont_from, len(cont), cont.count("\n"), stamp))
     if (stp.exists() or rsp.exists()) and not a.dry and not a.count:
         if a.fresh:
             stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -884,6 +953,11 @@ def cmd_run(a):
             log("   이전 요청은 생성 전에 거절됐다 (%s) — 청구 없던 시도라 다시 보낸다" % (st.get("why") or "")[:160])
             st = None
     body, human, attached, summ, size = build(a)
+    if cont is not None:
+        body["messages"][0]["content"].append({"type": "text", "text": CONT_HEAD + cont + "</앞부분>\n"})
+        human += "\n\n" + CONT_HEAD + "… (앞부분 %d 자 · %d 줄)\n</앞부분>\n" % (len(cont), cont.count("\n"))
+        size = len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
+        summ.append("   · 이어 쓰기 — 끝 글 뒤에 [이어 쓰기] 블록 (앞부분 %d 자 · 앞 답 %s) · 요청 %.1f MB" % (len(cont), cont_from, size / 1e6))
     for s in summ:
         log(s)
     OD.write_atomic(runs / ("anthropic_%s.prompt.txt" % a.slug), human)
@@ -913,6 +987,8 @@ def cmd_run(a):
     st = {"engine": "anthropic", "slug": a.slug, "list_key": a.list_key or "-", "model": a.model, "effort": a.effort, "max_output": a.max_output,
           "cache_ttl": a.cache_ttl, "fallbacks": a.fallbacks, "api_version": API_VERSION, "created": datetime.now().isoformat(timespec="seconds"),
           "prompt_sha16": phash, "pdf_sha256": pdf_sha, "attached": attached, "status": "sending"}
+    if cont is not None:
+        st.update({"continue_prefix": cont, "continue_from": cont_from})
     OD.write_atomic(stp, json.dumps(st, ensure_ascii=False, indent=1))
     log("   보냄 · 모델 %s · 추론 %s · 출력 상한 %d · 캐시 %s · fallback %s (Ctrl-C 로 끊으면 부분 답만 남는다 — 이어 받기 없음)"
         % (a.model, a.effort, a.max_output, a.cache_ttl, a.fallbacks))
@@ -1018,6 +1094,8 @@ def parser():
     r.add_argument("--dry", action="store_true")
     r.add_argument("--count", action="store_true", help="count_tokens 로 입력 토큰만 센다 (생성 없음)")
     r.add_argument("--fresh", action="store_true")
+    r.add_argument("--continue-partial", action="store_true",
+                   help="출력 상한에서 끊긴 부분 답에 이어 쓴다 (앞부분 그대로 · 청구 = 입력 다시 + 남은 출력만 · --fresh 와 같이 못 씀)")
     m = sub.add_parser("models")
     m.add_argument("filter", nargs="?", default="")
     m.add_argument("--base-url", default="")
@@ -1091,7 +1169,7 @@ def selftest():
     BACKOFF = 0.01
     saved_base, BASE = BASE, "http://127.0.0.1:9/v1"        # 시험 중 --base-url 을 빠뜨려도 진짜 API 로 나가지 않게
     mask = lambda k: (k[:7] + "*" * 10 + k[-4:]) if len(k) > 12 else "*"
-    SC = {"bodies": [], "post_hdrs": [], "hdrs": 0, "attempts": 0, "posts": 0, "counts": 0, "scen": {}, "busy_left": 0}
+    SC = {"bodies": [], "post_hdrs": [], "hdrs": 0, "attempts": 0, "posts": 0, "counts": 0, "scen": {}, "busy_left": 0, "cont_pre": []}
 
     class H(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -1171,6 +1249,13 @@ def selftest():
                 text = text.replace("<!-- 끝 보고", "<!-- 끝")
             elif scen == "fenced":
                 text = "```markdown\n" + text + "```"
+            if scen in ("cont", "cont_max"):                  # 이어 쓰기 — 요청 끝 블록의 앞부분을 떼고 나머지만 보낸다
+                ctext = next((c.get("text", "") for c in body["messages"][0]["content"]
+                              if c.get("type") == "text" and c.get("text", "").startswith("[이어 쓰기]")), "")
+                mm = re.search(r"<앞부분>\n(.*)</앞부분>\n?\Z", ctext, re.S)
+                pre = mm.group(1) if mm else ""
+                SC["cont_pre"].append(pre)
+                text = text[len(pre):] if pre and text.startswith(pre) else "CONT_MISMATCH\n" + text
             eol = "\r\n" if scen == "crlf" else "\n"
             mid = "msg_selftest_%d" % SC["posts"]
             req_model = body.get("model")
@@ -1210,7 +1295,7 @@ def selftest():
                 wr(_sse("content_block_stop", {"type": "content_block_stop", "index": i + 1}, eol))
                 i, chunks = i + 2, chunks[5:]
             wr(_sse("content_block_start", {"type": "content_block_start", "index": i, "content_block": {"type": "text", "text": ""}}, eol))
-            if scen in ("refusal", "maxtok", "drop", "sseerr"):
+            if scen in ("refusal", "maxtok", "drop", "sseerr", "cont_max"):
                 chunks = chunks[:3]
             for ch in chunks:
                 wr(_sse("content_block_delta", {"type": "content_block_delta", "index": i, "delta": {"type": "text_delta", "text": ch}}, eol))
@@ -1222,7 +1307,7 @@ def selftest():
                 self.close_connection = True
                 return
             wr(_sse("content_block_stop", {"type": "content_block_stop", "index": i}, eol))
-            stop = {"refusal": "refusal", "maxtok": "max_tokens"}.get(scen, "end_turn")
+            stop = {"refusal": "refusal", "maxtok": "max_tokens", "cont_max": "max_tokens"}.get(scen, "end_turn")
             md = {"type": "message_delta", "delta": {"stop_reason": stop, "stop_sequence": None},
                   "usage": {"output_tokens": 900, "output_tokens_details": {"thinking_tokens": 300}}}
             if scen == "refusal":
@@ -1486,6 +1571,39 @@ def selftest():
         n0 = SC["posts"]
         rc, out = run("c_max", "ok")
         chk("저장된 답이 end_turn 이 아니면 rc 8 · 새로 안 보냄", rc == 8 and SC["posts"] == n0)
+        # ⑦-2 이어 쓰기 — 출력 상한에서 끊긴 앞부분은 그대로 두고 남은 부분만 받는다 (1저자 12-01 밤 · 두 번 청구 막기)
+        rc, out = run("c_max", "cont", extra=("--continue-partial", "--fresh"))
+        chk("이어 쓰기: --fresh 와 같이 주면 rc 2 · 안 보냄", rc == 2 and SC["posts"] == n0)
+        rc, out = run("c_nopart", "cont", extra=("--continue-partial",))
+        chk("이어 쓰기: 부분 답이 없으면 rc 2 · 안 보냄", rc == 2 and SC["posts"] == n0 and "부분 답" in out)
+        n1 = SC["posts"]
+        rc, out = run("c_ref", "cont", extra=("--continue-partial",))
+        chk("이어 쓰기: 출력 상한이 아닌 시도 (거절) 의 부분 답은 rc 2 · 안 보냄", rc == 2 and SC["posts"] == n1)
+        part0 = rf("c_max", "partial.md").read_text(encoding="utf-8") if rf("c_max", "partial.md").is_file() else ""
+        rc, out = run("c_max", "cont", extra=("--continue-partial", "--dry"))
+        dry = rf("c_max", "request.dry.json")
+        chk("이어 쓰기 DRY: rc 0 · 안 보냄 · 요청 끝 블록 = 이어 쓰기 · 부분 답은 그 자리에",
+            rc == 0 and SC["posts"] == n1 and dry.is_file() and "[이어 쓰기]" in dry.read_text(encoding="utf-8")
+            and rf("c_max", "partial.md").is_file())
+        rc, out = run("c_max", "cont", extra=("--continue-partial",))
+        pre = SC["cont_pre"][-1] if SC["cont_pre"] else ""
+        last = (SC["bodies"][-1]["messages"][0]["content"][-1] if SC["bodies"] else {}).get("text", "")
+        txt = dg("c_max").read_text(encoding="utf-8") if dg("c_max").is_file() else ""
+        chk("이어 쓰기: rc 0 · 한 번 보냄 · 끝 블록 = 이어 쓰기 · 앞부분 = 끊긴 줄 뺀 부분 답 · digest = 앞부분 + 이어 쓴 것",
+            rc == 0 and SC["posts"] == n1 + 1 and last.startswith("[이어 쓰기]") and bool(pre) and pre.endswith("\n")
+            and part0.startswith(pre) and len(pre) < len(part0) and txt.startswith(pre) and "CONT_MISMATCH" not in txt)
+        chk("이어 쓰기: 옛 부분 답은 옮김 (이름에 때) · 기록 끝 줄 rc 0",
+            not rf("c_max", "partial.md").exists() and any(q.name.startswith("anthropic_c_max.partial.") for q in runs.iterdir())
+            and [r.get("rc") for r in ledger_rows() if r.get("slug") == "c_max"][-1:] == ["0"])
+        rc, out = run("c_max2", "maxtok")
+        rc, out = run("c_max2", "cont_max", extra=("--continue-partial",))
+        p2 = rf("c_max2", "partial.md").read_text(encoding="utf-8") if rf("c_max2", "partial.md").is_file() else ""
+        pre2 = SC["cont_pre"][-1] if SC["cont_pre"] else ""
+        chk("이어 쓰기가 또 끊기면: rc 5 · 부분 답 = 앞부분 + 이번 조각 (더 길다)",
+            rc == 5 and bool(pre2) and p2.startswith(pre2) and len(p2) > len(pre2) + 50)
+        rc, out = run("c_max2", "cont", extra=("--continue-partial",))
+        t2 = dg("c_max2").read_text(encoding="utf-8") if dg("c_max2").is_file() else ""
+        chk("한 번 더 이어 쓰면 rc 0 · digest 에 CONT_MISMATCH 없음", rc == 0 and bool(t2) and "CONT_MISMATCH" not in t2)
         # ⑧ 재시도 · 지출 상한
         SC["busy_left"] = 1
         na = SC["attempts"]
