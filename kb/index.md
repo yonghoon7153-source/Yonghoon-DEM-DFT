@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 678
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 679
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 469건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 470건)
 - 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
@@ -553,7 +553,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (72)
+## projects/ (73)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -601,6 +601,7 @@
 - `kb/projects/li2s_glass_external_first_author_report_2026_09_26.md` — li2s 소셀 유리 MD — 회신 CC 이행 보고 (외부 1저자에게) · B 실측 3 건 · 카드 개정 초안 확인 요청 · 400 K prod 800 ps 채택 제안  (2026-09-26 · 초안 — 사용자(실행자 · 카드 저자) 검토 뒤 외부 1저자에게 발송…)
 - `kb/projects/li2s_glass_external_first_author_report_send_2026_09_26.md` — li2s_glass_external_first_author_report_send_2026_09_26
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
+- `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-01 · 블록 0 준비 (결과 전 · 계산 0 건) — 개정 1 비준 대기 ·…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
 - `kb/projects/merge_request_2026_10_05.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-10-02 → claude/friendly-meitner-lldvar (2026-10-05)  (2026-10-05 · 최종 — 10-05 밤 실측 (no-ff · 가상 병합 텍스트 충돌 …)
 - `kb/projects/merge_request_2026_10_26.md` — 머지 요청 — 대피 브랜치 claude/evac-2026-10-22 → claude/friendly-meitner-lldvar (2026-10-26 · fast-forward · 충돌 0)  (2026-10-26 · 최종 — 10-26 실측 (friendly 끝 = 대피 인계 카드 a…)

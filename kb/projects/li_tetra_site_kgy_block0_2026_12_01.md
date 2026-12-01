@@ -1,0 +1,157 @@
+---
+title: ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보
+date: 2026-12-01
+updated: 2026-12-01
+tags: [ionic, md, site-analysis, argyrodite, kgy, block0, tetra-site, provenance]
+status: 블록 0 준비 (결과 전 · 계산 0 건) — 개정 1 비준 대기 · kgy 는 지금 다른 작업 중이라 comp1 런 (블록 1) 은 그 뒤
+confidence: medium
+verificationStatus: unverified
+explored: false
+authoredBy: agent
+effort: medium
+claimType: prescriptive
+evidenceScope: multi-source-primary
+---
+
+# ③ Li 사면체 자리 체류 — kgy 블록 0 (2026-12-01 · 점검만)
+
+트랙: 우리 DFT 기준선 (1저자 = 사용자). 카드 `db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json`
+(원 결정 `D-2026-12-01-li-tetra-site-occupancy` active · 개정 1 = 카드 키 `⏩_개정_1_EW_반영_2026_12_01` ·
+결정 `D-2026-12-01-li-tetra-site-occupancy-amend1` **proposed**) · 처분표
+`kb/reviews/claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md`.
+이 블록은 **값을 내지 않는다** (p_k · q · G6 β 0 건) — 환경 · 지문 · 옛 궤적 전송과 기록 대조만 한다.
+
+## 1. 도구 판 (결과 전 커밋 `c03ef69e1`)
+
+| 파일 | sha256 | 무엇 |
+|---|---|---|
+| `tools/ionic/tetra_site_occupancy.py` | `69fa3485057c86dfee382e19310e541134bc3617fbdb12a0e7343d49bd4dfe22` | 카드 + 개정 1 (frame · occupancy · settings · g6 · readout) |
+| `tools/modelc_v3/run_highT_reseed.sh` | `2e11e3c717a377907310d79b96c9e4e1b224e54ded8104d2b9f5641b75a00259` | comp1 가드 (600 K = 200 ps · 800 / 1000 K = 100 ps · 한 호출에 안 섞음) · 호출마다 `T<K>/run_meta.json` 사본 |
+| `tools/ionic/aimd_jump_stats.py` | `46eff8d348cb564188bfa1563e2a5e8c81b9afcfe35c6e17e97c69bc4381b360` | 궤적 리더 (`read_traj`) |
+| `tools/ionic/msd_diffusive_check.py` | `a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce` | G6 (`framework_split`) |
+| `tools/modelc_v3/aimd_mlip.py` | `087880265631c2674411353a0859841252680662cfe3b12fec7f66359275b404` | G6 종별 MSD |
+| `tools/comp1_v3/b2o3_all_bond_lengths.py` | `5b0d3b8e149c54c378e844a4d88669d133cfe56f8d884ca29eac1b950138bbc1` | G6 결합 S · 자유 S 가르기 |
+| `tools/modelc_v3/disorder_ensemble_diffusion.py` | `c3e2d358ee53cefab7c0c4a05ff6eea7ec322d2a75993643c302ada725f155a9` | MD 드라이버 (블록 1 comp1 런) |
+| `db/structures/comp1_V0_k444.xyz` · `db/structures/modelc_V0_k663.xyz` | `9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332` · `dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6` | V0 |
+
+시험 (이 세션 · 합성 자료만 · 실제 궤적 0): selftest **333** (음성 192) · 변이 **전수 250/250 빨강 (도구 231 · 러너 19 · 첫 판의 생존 1 = settings 가 계를 고정한 변이 → 새 시험으로 잡음)**.
+분석 env 판 = 그 시험 env 와 같게 고정한다 (Python 3.12.3 · site-analysis 1.11.0 · numpy 2.5.5 · scipy 1.18.1 · pymatgen-core 2026.10.31).
+
+## 2. 블록 0 — 하는 것 · 안 하는 것
+
+- 한다: (a) 새 worktree `~/wt_tetra_occ` (sparse: `tools` · `db` · `~/lldvar` 의 체크아웃은 안 바꾼다 — kgy 의 지금 작업이 그 폴더를 쓸 수 있다) ·
+  도구 지문 · 분석 env (없을 때만 만든다) · selftest · uma env 확인 · (b) gabia 의 옛 modelc 궤적 9 개 받기 · sha256 대조 · 카드 설정 대조 (`settings` — 기록만 · 계산 없음).
+- 안 한다: GPU (`nvidia-smi` 는 읽기만) · MD · `occupancy` · `g6` · `readout`.
+- 인증을 묻는 줄 없음 (`git fetch` · ssh/scp `BatchMode` — kgy → gabia 는 비밀번호 없이 된다 · 10-30 실측).
+- ⚠ 블록은 이 커밋이 `origin claude/friendly-meitner-lldvar` 에 올라간 뒤에만 돈다 (② 지문이 다르면 멈춘다).
+
+## 3. 붙여넣기 블록 (kgy)
+
+### (a) 소스 · 지문 · 분석 env · selftest · uma env
+
+```bash
+# 검사용 (계산 없음 · run 아님 · GPU 안 씀) — CPU 파이썬 selftest ≈ 2 분 · 분석 env 가 없으면 conda/pip 로 한 번 만든다
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/wt_tetra_occ
+CONDA=/home/kgy/apps/miniforge3/bin/conda; SA=/home/kgy/apps/miniforge3/envs/sa312/bin/python; UMA=/home/kgy/apps/miniforge3/envs/uma/bin/python
+( echo "검사용 (계산 없음 · run 아님 · GPU 안 씀)" \
+ && echo "== ⓪ kgy 지금 (기록만)" && nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader | sed 's/^/  GPU /' \
+ && df -BG $HOME | awk 'NR==2{print "  디스크 남음 "$4" ("$6")"}' && $CONDA env list | grep -v '^#' | sed 's/^/  env /' \
+ && echo "== ① 소스 — 새 worktree $W (sparse tools · db · ~/lldvar 에서 fetch · 같은 worktree 의 FETCH_HEAD)" \
+ && { [ ! -e $W ] || { echo "⛔ $W 가 이미 있다"; false; }; } \
+ && git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --no-checkout --detach $W FETCH_HEAD \
+ && git -C $W sparse-checkout init --cone && git -C $W sparse-checkout set tools db && git -C $W read-tree -mu HEAD \
+ && git -C $W log --oneline -1 \
+ && echo "== ② 도구 지문 (도구 · 러너 · 리더 · G6 도구 셋 · 드라이버 · V0 둘)" \
+ && ( cd $W && printf '%s\n' "69fa3485057c86dfee382e19310e541134bc3617fbdb12a0e7343d49bd4dfe22  tools/ionic/tetra_site_occupancy.py" \
+      "2e11e3c717a377907310d79b96c9e4e1b224e54ded8104d2b9f5641b75a00259  tools/modelc_v3/run_highT_reseed.sh" \
+      "46eff8d348cb564188bfa1563e2a5e8c81b9afcfe35c6e17e97c69bc4381b360  tools/ionic/aimd_jump_stats.py" \
+      "a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce  tools/ionic/msd_diffusive_check.py" \
+      "087880265631c2674411353a0859841252680662cfe3b12fec7f66359275b404  tools/modelc_v3/aimd_mlip.py" \
+      "5b0d3b8e149c54c378e844a4d88669d133cfe56f8d884ca29eac1b950138bbc1  tools/comp1_v3/b2o3_all_bond_lengths.py" \
+      "c3e2d358ee53cefab7c0c4a05ff6eea7ec322d2a75993643c302ada725f155a9  tools/modelc_v3/disorder_ensemble_diffusion.py" \
+      "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332  db/structures/comp1_V0_k444.xyz" \
+      "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6  db/structures/modelc_V0_k663.xyz" | sha256sum -c - ) \
+ && echo "== ③ 분석 env (Python 3.12 · site-analysis 1.11.0 — 없으면 만든다 · 있으면 건드리지 않는다)" \
+ && { [ -x $SA ] || { $CONDA create -y -q -n sa312 python=3.12 pip \
+      && $SA -m pip install -q "site-analysis==1.11.0" "numpy==2.5.5" "scipy==1.18.1" "pymatgen-core==2026.10.31"; }; } \
+ && $SA -c "import sys, importlib.metadata as m; print('  python', sys.version.split()[0], *[f'· {k} {m.version(k)}' for k in ('site-analysis', 'numpy', 'scipy', 'pymatgen-core')])" \
+ && echo "== ④ selftest (분석 env · CPU · ≈ 2 분 · 합성 자료만)" && ST=$($SA $W/tools/ionic/tetra_site_occupancy.py --selftest | tail -1) \
+ && echo "  $ST" && [ "$ST" = "selftest PASS (333)" ] \
+ && echo "== ⑤ uma env (g6 · 블록 1 러너가 쓸 파이썬)" \
+ && $UMA -c "import sys, ase, numpy, importlib.util as u; sys.path.insert(0, '$W/tools/ionic'); import tetra_site_occupancy as T, msd_diffusive_check as M; print('  uma python', sys.version.split()[0], '· ase', ase.__version__, '· numpy', numpy.__version__, '· fairchem', bool(u.find_spec('fairchem')), '· g6 경로', T.SCHEMA_G6, callable(M.framework_split))" \
+ && [ "$(PATH=/home/kgy/apps/miniforge3/envs/uma/bin:$PATH command -v python3)" = /home/kgy/apps/miniforge3/envs/uma/bin/python3 ] \
+ && echo "  러너의 python3 = uma env (PATH 앞단에 둘 때)" \
+ && echo "✅ (a) 끝 — 다음은 (b)" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
+### (b) 옛 modelc 궤적 9 개 — gabia → kgy · sha256 · 카드 설정 대조 (기록 계보 · 계산 없음)
+
+```bash
+# 점검 (계산 없음 · GPU 안 씀) — 받기 + 대조만 · 값 (p_k · q · β) 은 안 낸다
+W=$HOME/wt_tetra_occ; R=$HOME/work/runs/tetra_site_2026_12_01; SA=/home/kgy/apps/miniforge3/envs/sa312/bin/python
+G=root@121.78.116.27; GM=/data/work/runs/highT_reseed_traj/modelc; RC=5fcea55e6feadb8269638faa0d3667fb4496f7c2
+L=$(for s in 2 3 4; do for T in 600 800 1000; do for f in traj.xyz aimd_results.json msd.json; do echo s$s/d0.00_cfg0/T$T/$f; done; done; done)
+( echo "== ⑥ gabia: run_meta.json 이 아무 데도 없는가 (개정 1 Q5 옛 런 조건 · 읽기만)" \
+ && RM=$(ssh -o BatchMode=yes $G "find $GM -name run_meta.json") \
+ && { [ -z "$RM" ] || { echo "⛔ run_meta.json 이 있다 — 옛 런 조건이 아니다 (멈추고 알린다):"; echo "$RM"; false; }; } && echo "  없음 ✓" \
+ && echo "== ⑦ gabia: 27 파일 sha256 (읽기만)" && mkdir -p $R && { [ ! -e $R/modelc ] || { echo "⛔ $R/modelc 가 이미 있다"; false; }; } \
+ && ssh -o BatchMode=yes $G "cd $GM && sha256sum $(echo $L)" > $R/modelc_gabia.sha256 \
+ && [ "$(wc -l < $R/modelc_gabia.sha256)" = 27 ] && echo "  27/27" \
+ && echo "== ⑧ gabia → kgy ($R/modelc · 드라이버 배치 s<N>/d0.00_cfg0/T<K> 그대로 · ≈ 40 MB)" \
+ && for s in 2 3 4; do for T in 600 800 1000; do d=s$s/d0.00_cfg0/T$T; mkdir -p $R/modelc/$d \
+      && scp -q -o BatchMode=yes $G:$GM/$d/{traj.xyz,aimd_results.json,msd.json} $R/modelc/$d/ || { echo "⛔ scp 실패 $d"; exit 1; }; done; done \
+ && echo "== ⑨ kgy 사본 = gabia (sha256 27/27)" && ( cd $R/modelc && sha256sum -c --quiet $R/modelc_gabia.sha256 ) && echo "  27/27 OK" \
+ && echo "== ⑩ 카드 설정 대조 (settings · 옛 런 = aimd_results · 경로 s<N> · 러너 git 판 ${RC:0:9})" \
+ && $SA $W/tools/ionic/tetra_site_occupancy.py settings --system modelc --runner_commit $RC --out $R/modelc_settings_block0.json \
+      --traj $(for s in 2 3 4; do for T in 600 800 1000; do echo $R/modelc/s$s/d0.00_cfg0/T$T/traj.xyz; done; done) \
+ && echo "✅ (b) 끝 — 출력을 그대로 붙여 주세요 (값은 없다)" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
+## 4. 읽는 법
+
+- ② FAILED → 이 커밋이 아직 origin 에 없다 (push 뒤 `git -C ~/lldvar worktree remove --force ~/wt_tetra_occ` 하고 다시).
+- ③ 이 pip 에서 멈추면 그 판이 kgy 에서 안 깔린다 → 출력을 붙여 준다 (판을 조용히 바꾸지 않는다 · 카드 G0 고정은 Python 3.12 · site-analysis 1.11.0).
+- ④ 기대 `selftest PASS (333)` — 다르면 그 줄 (`selftest FAIL: …`) 을 붙여 준다.
+- ⑥ 에 `run_meta.json` 이 나오면 옛 런 조건 (개정 1 Q5 '러너가 쓰는 자리 `s*/run_meta.json` 없음') 이 깨진 것이다 → 멈추고 알린다.
+- ⑩ 기대: 9 줄 모두 `일치 … 출처 provenance_verified (pre-run_meta) · T 600.0 / 800.0 / 1000.0 · 시드 2 / 3 / 4 ·
+  프레임 2000 / 1000 / 1000` + `설정 대조 9/9 일치 — modelc · 러너 … @ 5fcea55e6fea (읽음) · 값은 안 냈다`.
+  하나라도 `⛔ 다름` 이면 그 줄의 까닭이 카드 §6 의 제외 사유다 (aimd_results 값이 카드와 다르면 그대로 제외 · 다시 돌리지 않는다).
+
+## 5. 옛 modelc 런 — 카드가 요구하는 기록 계보와 이 블록이 보는 곳
+
+| 항목 (개정 1 Q5 옛 런) | 출처 | 블록 단계 |
+|---|---|---|
+| T · dt · 생산 · 저장 | 궤적 옆 `aimd_results.json` (600 K = 200 ps · 2,000 프레임 · 800 / 1000 K = 100 ps · 1,000 프레임 · 개정 1 Q7) | ⑩ (`settings`) |
+| 시드 | 경로 `s<N>` (2 · 3 · 4) | ⑩ |
+| 평형 · friction · UMA 판 (model · task) | 러너 `tools/modelc_v3/run_highT_reseed.sh` 의 git 판 고정값 (`--runner_commit`) | ⑩ |
+| 옛 런 조건 (run_meta 없음) | gabia 트리 전체 `find` | ⑥ |
+| 궤적 = gabia 원본 | sha256 27/27 | ⑦ ⑨ |
+| 결과 표지 | `provenance_verified (pre-run_meta)` (도구가 런 기록에 단다) | ⑩ · 뒤의 `occupancy` |
+
+⚠ 러너 git 판: 이 저장소의 git 기록은 2026-10-20 (`5fcea55e6`) 에서 시작해 08-25 런 당시의 판은 git 에 없다.
+그래서 블록은 git 에서 가장 이른 판 `5fcea55e6` 을 준다 — 드라이버 줄은 그 뒤 모든 판에서 같다 (8c1a48f47 은 comp1 줄 · 가드만 더했다 ·
+도구 selftest 18 · 19 가 지금 판의 드라이버 줄 = 카드 값을 본다). 그 판이 08-25 에 실제로 돈 파일인지는 도구가 못 본다 (§7 질문).
+원장 `db/properties/md_run_ledger.json` 의 `modelc_framework_gate_2026_08_26` 은 같은 UMA (uma-s-1p1 omat) · dt 2 fs · friction 0.02 를 적고 있다
+(그 줄의 '200 ps' 는 800 · 1000 K 에 틀렸다 — 개정 1 새 사실).
+
+## 6. 다음 (kgy 가 빈 뒤 · 사용자 비준 뒤)
+
+1. 사용자: 개정 1 비준 (+ §7 의 셋).
+2. 블록 1 (GPU · comp1 새 런 · kgy 가 빈 뒤): 러너를 `REPO=$HOME/wt_tetra_occ` · `PATH=<uma env bin>:$PATH` · `SYSTEMS=comp1 TEMPS=600 PROD_PS=200
+   SEEDS='2 3 4' OUTROOT=$HOME/work/runs/highT_reseed_traj_comp1` 로 (단계 1) → 단계 2 = `TEMPS='800 1000' PROD_PS=100` (같은 OUTROOT ·
+   러너가 600 K 의 호출 기록을 `T600/run_meta.json` 으로 남긴다) · `--runner_commit` = 그때 `~/wt_tetra_occ` 의 커밋.
+3. 런마다 `g6` (uma env) · `occupancy` (분석 env) → `readout` 한 번 (도구 sha256 이 다르면 판독 거부 — 도구를 고치면 처음부터).
+
+## 7. 사용자가 정할 것 (권고)
+
+- **G6 정의** — 카드 글의 명령 `msd_diffusive_check.py --framework --from_traj` 는 원소별 검사 (`framework_check` · P · S · Cl · 원자 8 개 미만 종은
+  판정에서 뺀다) 이고 결합 S · 자유 S 를 가르지 않는다. 개정 1 의 'P · 결합 S · 자유 S · Cl 묶음을 다 본다' 는 `framework_split` 에만 있다.
+  도구는 네 묶음 모두 β < 0.3 (8 개 미만 묶음도 · comp1 P · 자유 S · Cl = 4 개씩 · modelc 자유 S = 2 개) 으로 판정한다.
+  권고: 이대로 (개정 1 글 그대로 · 더 엄한 쪽 · 결과 전) — 원소별 판정으로 바꾸려면 지금 (G6 를 재기 전) 정한다.
+- **옛 런의 러너 판** — 08-25 판은 git 에 없다 → `5fcea55e6` (가장 이른 판 · 드라이버 줄 같음) 을 '그때 러너 판' 으로 받을까.
+  권고: 받는다 (§5 · 원장 계보와 맞다) · 결과 기록에 그 한계를 같이 적는다.
+- **G1b 1.5 Å 와 1000 K** — 열 진동 꼬리만으로 넘을 수 있다 (합성 1000 K 꼴 · 자유 음이온 σ 0.32 Å/성분 · modelc 1,000 프레임 → 최대 1.594 Å ·
+  회전 · 바꿈 0). 도구는 진동과 홉을 못 가르고 넘은 원자-프레임 수 · 가장 긴 연속만 진단으로 적는다.
+  권고: 카드 값 그대로 (결과 전 · 1000 K 가 G1b 로 멈추면 그 T 는 G5 '못 함' — 개정 1 Q7 의 '600 K 만 비교' 길과 같다).
