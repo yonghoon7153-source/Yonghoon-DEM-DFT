@@ -7,7 +7,7 @@ letter: EZ
 track: cascade
 channel: agy
 kind: prompt
-status: 초안 2026-12-01 — 보낼지는 사용자 (agy 먼저 · Codex 는 사용자가 토큰을 열면 같은 글)
+status: 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — `agy_EZ_reply_cascade_bundle3c_space_card_2026_12_01.md` · 처분 `claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md`) · Codex 는 사용자가 토큰을 열면 같은 글
 confidence: medium
 verificationStatus: unverified
 explored: false

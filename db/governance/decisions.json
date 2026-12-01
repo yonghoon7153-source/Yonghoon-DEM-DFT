@@ -15621,10 +15621,10 @@
    "title": "cascade 묶음 3C (우주 판 · 시나리오 C 하나) — 주축 ⑦ f_cond,3D(τ) (bvlain 0.25.1 · 음이온별 softBV 계열 Morse + 가려진 양이온 반발 · eV) · 묶음 2 축 ① ③ ④ ⑤NCM ⑥ 비퇴보 문 · 기준 물질 순서 게이트 · τ = 기준 물질 무리 경계",
    "statement": "카드 db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json 이 정의다 — 시나리오 C 만 (A 는 뺌 · 조각 없음 · B 는 α(T) 카드가 생길 때까지 판정 못 함) · 주축 ⑦ = Li 금속 쪽 반응 끝점 산물 (⑥ 과 같은 회계) 중 bvlain 3D 퍼콜레이션 에너지 ≤ τ 인 비금속 Li 상 부피 ÷ 산물 전체 부피, 설계 − 호스트 (lo · hi 두 판 — X 류 = bvlain 변수 밖 음이온 P³⁻ · As³⁻ · Sb³⁻ … 를 닫힘 / 열림으로) · 류 장부 (M · U · V · B0 · X · C/N) · τ 는 기준 물질 (F = Li3N · Li6PS5Cl / P = Li2S · LiF · Li3PO4) 순서 게이트 G3 를 지난 뒤 두 무리 경계의 중간점 · 묶음 2 축 다섯은 봉인 폭 그대로 비퇴보 문 · 1등은 줄 A (17) 에서 두 판 모두 · 호스트보다 +w · G4 (줄 A IQR) · G7 (|ρ(⑦, ⑥)| ≥ 0.8 → 독립 승자 없음) · 설정 · 규칙은 결과 전 봉인 기록 해시로 묶는다.",
    "rationale": "agy EV NO-GO (P0 넷 · 우리 점검 전부 맞음 · kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md) → 사용자 2026-12-01 AskUserQuestion 'C 하나로 다시 짜기' · 실행 가능성 점검 (bvlain 0.25.1 · 가짜 토이만) 에서 Li⁺–P³⁻ 변수가 없음 (호스트 산물 Li3P) 이 드러나 X 류 두 판을 넣었다.",
-   "decision_state": "proposed",
+   "decision_state": "active",
    "record_kind": "estimand",
    "results_seen": false,
-   "results_seen_note": "⑦ 계산 0 건 (산물 · 기준 물질 모두) · 묶음 2 축 값은 봤다 (문 통과 여부는 닫힌 판독으로 정해진다 — 세지 않았다) · bvlain 은 2026-08-04 우리 아지로다이트 셀 넷에 쓴 적이 있다 (db/properties/bvse_bvlain_ev_4sys.json) — 카드 results_seen_note",
+   "results_seen_note": "⑦ 계산 0 건 (산물 · 기준 물질 모두) · 묶음 2 축 값은 봤다 (문 통과 여부는 닫힌 판독으로 정해진다 — 세지 않았다) · bvlain 은 2026-08-04 우리 아지로다이트 셀 넷에 쓴 적이 있다 (db/properties/bvse_bvlain_ev_4sys.json) — 카드 results_seen_note · 비준 2026-12-01 때도 ⑦ 계산 0 건 (기준 물질 · 산물 모두)",
    "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
    "supersedes": [
     "D-2026-12-01-cascade-bundle3-space"
@@ -15662,8 +15662,27 @@
      "state": "proposed",
      "by": "claude",
      "note": "EV NO-GO 뒤 시나리오 C 하나로 다시 쓴 카드 · bvlain 0.25.1 실행 가능성 점검 (가짜 토이만) · 값 없음 · 반박 = agy EZ (다음)"
+    },
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (우주배터리 · cascade · 1저자 = 사용자)",
+     "note": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)' · agy EZ 반영 개정 1 포함 · Codex 는 나중"
     }
-   ]
+   ],
+   "amendments_folded": [
+    "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json (⏩_개정_1_EZ_반영_2026_12_01 (결과 전 · ⑦ 계산 0 건))"
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon7153@gmail.com",
+    "timestamp": "2026-12-01T05:58:22Z",
+    "commit": "ad37088af77ba83733451f1bdad1b1e49d65eb9f",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)'",
+    "decision_digest": "sha256:09eb2ea74fd86908b541c882603b7b4a0edaa90f13fc6f4d4c2a5dc2e8c1432a"
+   }
   },
   {
    "id": "D-2026-12-01-b2o3-bo-placement-amend7-es",

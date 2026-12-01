@@ -3,7 +3,7 @@
  "kind": "estimand",
  "record_kind": "card",
  "date": "2026-12-01",
- "status": "proposed — EV NO-GO 판을 시나리오 C 하나로 다시 짠 판 · agy 반박 EZ (agy 만 · Codex 는 나중) 뒤 사용자 비준 · 도구 (구조 받기 · bvlain 러너 · 판독기 --bundle3c) 는 비준 뒤 결과 전에 커밋 · 계산 0 건",
+ "status": "active — 사용자 비준 2026-12-01 (개정 1 = EZ 반영 · ⑦ 계산 0 건 · 결과 전)",
  "replaces_card": "db/properties/cascade_axes_bundle3_space_estimand_2026_12_01.json (EV NO-GO 판 · 기록으로 남긴다 · 그 파일의 ⏩_superseded_by)",
  "track": {
   "name": "우주배터리 · cascade 묶음 3C (우주 판 · 시나리오 C)",
@@ -272,6 +272,38 @@
    "state": "proposed",
    "by": "agent",
    "note": "EV NO-GO (P0 넷) · 사용자 'C 하나로 다시 짜기' (AskUserQuestion) → 시나리오 C 하나로 다시 쓴 판 · bvlain 0.25.1 실행 가능성 점검 (토이만 · 산물 · 기준 물질 계산 0 건) · 값 없음 · 반박 = agy EZ (다음)"
+  },
+  {
+   "at": "2026-12-01",
+   "state": "active",
+   "by": "사용자 (우주배터리 · cascade · 1저자 = 사용자)",
+   "note": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)' · 개정 1 포함"
   }
- ]
+ ],
+ "⏩_개정_1_EZ_반영_2026_12_01 (결과 전 · ⑦ 계산 0 건)": {
+  "근거": "agy EZ (⚑보조 · GO 조건부 · P1 둘 · P2 넷) — kb/reviews/agy_EZ_reply_cascade_bundle3c_space_card_2026_12_01.md · 처분 kb/reviews/claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md · 사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)'",
+  "⚠_읽는_법": "이 키가 원문 절보다 앞선다 — 아래 항목과 부딪히는 원문 문장 (§2 '온도' · §3b τ_규칙 '홉_수_검산' · τ-L 판의 Γ 어림 · §5a 허용 서술의 'τ 홉 수 검산 한 줄' · §2 '할라이드_다형_판_기록만' · §4 G3 '0.05 eV' · §10) 은 이 개정으로 바뀐다",
+  "1_홉_수_줄_빼기 (EZ Q2 P1)": "τ · E_1D · E_2D · E_3D 에 홉 수 검산 (Γ = ν₀ exp(−τ/kT)) 을 달지 않는다 — τ 는 **bvlain 0.25.1 내부 eV 척도의 분류 문턱**이고 활성화 에너지가 아니다 (Morse 항 ½ · 고정 차폐 계수 · softBV 프로그램과 같은 척도인지 확인 못 함) · 홉 수 검산 결정 (D-2026-09-27-barrier-hop-count) 은 장벽 (Ea) 을 **인용할 때** 거는 줄이라, τ 를 장벽으로 인용하지 않는 이 카드에는 걸리지 않는다 · §5b 금지 서술에 더한다: 'τ · E_1D/2D/3D 를 활성화 에너지 · 장벽 · 홉 속도 · 확산계수 · 전도도로 읽거나 인용하기'",
+  "2_변수_파일_해시 · 출처 (EZ Q2 P1)": {
+   "bvlain-0.25.1-py3-none-any.whl": "8c785978dc69c0dab1939ec3b5e1832518ccd3237eea2c572ba65b0a5ae78701",
+   "bvlain/data/anion.pkl": "85e265b90c2af2d97fe751728d33356e43c47b8ee53011b6f974e964f3b4143d",
+   "bvlain/data/cation.pkl": "d5dd61b013db6f59e8e835f2152a7826d09a5c91034539a9bd9c680aae00ad8f",
+   "bvlain/data/covalent_radii_softvb.pkl": "746a2060a09c0850d9b0119b081412aa3e40b7e1bcdec0aa18a5f1166b07c2db",
+   "bvlain/data/covalent_radii.py": "991f0dc99102590873c1436f785fe1d8610efdca291a23981f2d2c14ecc4ef46",
+   "bvlain/data/quantum_n.pkl": "66b1c93c830083a5e35d6fc032c9ad794fcbb68617be8f5dfbd7d03e444bfa36",
+   "bvlain/data/shannon-radii.json": "70c4adede3a5434b45013c1fe463d20ab752ae2a7276a145a6cf61300a013e65",
+   "bvlain/core.py": "9dc668a840b5039da99c0abb9b04cdcc80cec44145602ed2b26e1c31ba045187",
+   "bvlain/potentials.py": "c54c5157c1b0bd1ff8eff0d6eaf8005027530cc93a038c1d6af284d21b186a15",
+   "쓰는_법": "봉인 기록 (§3b) 에 위 해시를 같이 적는다 · 러너는 설치된 판의 파일 해시가 같아야 시작한다",
+   "출처": "bvlain 0.25.1 (MIT · wheel 위 해시) · 반경 표 머리말이 적은 Chen, Wong & Adams, Acta Cryst. B 75, 18 (2019) — 그 밖의 서지 (agy 가 든 'Adams & Rao (2017)' 포함) 는 원문을 확인하기 전까지 싣지 않는다"
+  },
+  "3_할라이드_다형 (EZ Q4 P1 · 사용자 '두 판 다에서 이겨야')": "옛 '할라이드_다형_판_기록만' 을 바꾼다 — LiCl · LiBr · LiI 를 hull 엔트리 (wurtzite 형 · 주 판) 와 같은 MP 판 Fm-3m 최저 엔트리 (암염 판) 두 구조로 지도를 그려 C/N 을 따로 낸다 · 부피 회계는 두 판 모두 ⑥ 과 같은 hull 엔트리 그대로 (갈리는 것은 분류뿐이다 — 암염 판 부피를 쓰면 ⑥ 과 다른 부피가 섞인다) · 1등 (공동 포함) 은 X 두 판과 곱한 **네 판 (lo · hi × hull · 암염) 모두에서** 이겨야 한다 (+w · G3 · G4 · G7 그대로) · 두 판의 C/N 이 갈린 할라이드 산물은 결과표에 표시 · 암염 판 mp-id 는 구조 받기 단계에서 정해 봉인 기록에 (bvlain 실행 전)",
+  "4_G3_간격 (EZ Q5 P2)": "판정을 'max_F E_3D + **0.10 eV** ≤ min_P E_3D' 로 (옛 0.05) — 한 걸음 s = ¼ (min_P − max_F) ≥ 0.025 eV 가 G6 두 셀 허용 0.02 eV 보다 크다 · 대가: G3 이 엄해져 'G3 불통과 → ⑦ 로 C 를 판정하지 않음' (§9) 으로 닫힐 가능성이 커진다 (비준 때 받아들임)",
+  "5_G6_이웃_폴백 (EZ Q6 P2)": "k = 200 으로 다시 돌린 뒤에도 k 번째 이웃 거리의 최소 < 6.0 Å 이면 그 구조 = 실행 실패 (모름 · 사유 '이웃 부족') — 다른 대체 규칙 없음",
+  "6_문_통과_목록_먼저 (EZ Q1 P2)": "⑦ 를 계산하기 전에, 닫힌 묶음 2 판독 파일 (값 그대로 · 새 순위 아님) 에서 문 다섯 (① · ③ · ④ (호스트 = 1 · f_ins ≥ 7/8) · ⑤ · ⑥ · 봉인 폭) 을 지나는 설계 목록 · 개수를 줄 A 와 91 전체로 봉인 기록에 적는다 (도구가 기계적으로 · 그 해시를 τ 기록과 같이)",
+  "7_X_상_이름 (EZ Q3 P2)": "1등 (공동 포함) 줄에 Li₃P 말고 X 류 상 (H⁻ · 과산화물 · 다황화물 등) 이 있으면 상 이름과 부피 몫을 결과표에 싣는다 (φ_X 와 같이)",
+  "8_§10_사용자_결정 (12-01)": "① τ = τ-R (기준 물질 중간점 · 문헌 0.5 eV 안 씀) ② P³⁻ 구멍 = X 류 두 판 (1등은 두 판 모두에서) ③ 기준 물질 · 무리 = F (α-Li₃N · 정렬 Li₆PS₅Cl) / P (Li₂S · LiF · Li₃PO₄) · 귀결 (Li₂S · LiF 산물은 구성상 닫힘) 받아들임 ④ use_softbv_covalent_radii = True ⑤ ④ 문 호스트 = 1 · f_ins ≥ 7/8 ⑥ 1등은 호스트보다 +w (0.01) 넘게 ⑦ τ± = 표지 (거부권 아님) ⑧ Li 없는 비금속 산물 = 분자 0 · w_⑦ = 0.01 · 할라이드 = 위 3 (네 판 모두에서)",
+  "반박": "agy 한 곳 (⚑보조) 뒤 비준 · Codex 는 사용자가 토큰을 열면 같은 요청서 (EZ) — 회신이 오면 함께 대조표 (반박 두 곳 규칙)",
+  "status": "active (사용자 비준 2026-12-01)"
+ }
 }
