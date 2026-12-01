@@ -1,9 +1,12 @@
 {
  "schema": "cascade_bundle3c_classes/v1",
- "created_utc": "2026-12-01T10:58:48.346810Z",
- "seal_sha256": "3eb09d08d710d4fd16cbef7b444c5a66fe706de3d4fdda7505e87dd7d9b7f0f0",
+ "created_utc": "2026-12-01T12:12:27.613382Z",
+ "seal_sha256": "f5f6adc08df2171ce980dcaf6475379ee025767d262a857311e841a56701c41e",
+ "same_as_archived_attempts": [
+  "attempt1_g6_stop_2026_12_01"
+ ],
  "fetch_log_sha256": "5b393eaef6b9a7347e7ba95742af56f1c88a612bb80b29da0e9b894bb2f5e091",
- "runner_sha256": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+ "runner_sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8",
  "lock_python": "3.13.18",
  "items": {
   "Li2HfO3_mp-aaafyztd": {

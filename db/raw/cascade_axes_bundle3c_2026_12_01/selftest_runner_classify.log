@@ -22,7 +22,13 @@
   ⭕ [양성 · 음성] 산화수 규칙: 원자가 둘 이상인 원소 · Li ≠ +1 · 두 판정 불일치 · 추정 없음 → U-oxi
   ⭕ [양성 · 음성] 메모리: 어림 ≤ 남은 것 → 돈다 · 남은 것 부족 → 기록 없이 멈춤 · 어림 > 총량 90 % → U-run (메모리 한계)
   ⭕ [음성] τ 기록 전에 시작한 행 · 다른 τ 해시 · 다른 러너로 돈 산물 행은 버린다 (카드 §3b 순서_봉인 · §6)
-  ⭕ [양성 · 음성] 원장: 비준 칸에 봉인 sha256 이 있어야 · 없거나 결정이 active 가 아니면 거부
+  ⭕ [양성] 덧붙임 2: Niggli 셀이 덮음 실패 (G6-coverage · 규칙 셀 관용) 인 기준 물질은 두 셀 대조 '해당 없음' · 관용 셀 실행으로 G3 · τ · 한계 '5 중 4'
+  ⭕ [음성] 대조할 수 있는 쌍이 |ΔE_3D| 0.03 > 0.02 로 갈리면 다른 물질이 해당 없음이어도 멈춘다 (문제 문장에 E 값 없음)
+  ⭕ [음성] 두 셀로 대조할 수 있는 기준 물질이 0 이면 멈춘다 (덧붙임 2)
+  ⭕ [음성] 해당 없음이 실제로 쓴 셀 (관용) 의 덮음 실패를 가리지 않는다 — 두 셀 다 못 덮으면 멈춘다
+  ⭕ [음성] Niggli 셀이 덮고 두 셀 다 정상인데 규칙 셀이 관용으로 적혀 있으면 (§3b 와 다름) 멈춘다
+  ⭕ [음성] 해당 없음은 기록이 맞을 때만: 관용 행 status ok 인데 덮음 거짓 · Niggli 덮음 실패인데 규칙 셀 Niggli · Niggli status G6-coverage 인데 덮음 참 · 두 행의 규칙 셀이 다름 → 멈춘다
+  ⭕ [양성 · 음성] 원장: ratification.prereg_seal_final_sha256 = 봉인 sha256 이어야 (덧붙임 1 의 7) · 다른 칸에만 있거나 · 결정이 active 가 아니면 거부
   ⭕ [음성] lock 파일 해시가 카드와 다르면 거부
   ⭕ [양성 · 음성] pip freeze = lock 이면 통과 (3.13) · 패키지 하나 더 있으면 거부
   ⭕ [양성] 설치된 bvlain 판 · 파일 해시 = 카드 개정 1 의 2 (None)
@@ -42,9 +48,10 @@
   ⭕ [음성 · 양성] 규칙 셀: Niggli 가 못 덮으면 표준 관용 셀로 바꾸고 사유를 적는다 · 자식이 쓴 초셀 배수가 덮음 계산과 다르면 G6-scale
   ⭕ [음성] τ 기록 없이 산물 단계 → 거부
   ⭕ [음성] 류 (classes.json) 없이 기준 물질 단계 → 거부 (류는 지도 전에 정해 해시)
-류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpwyxk6ohz/run/classes.json (sha256 e6d07fc228773bc7cba99a3ef7a55176df4a812067e18dd595b89343a23aff90)
+류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmp6s9wnpaz/run/classes.json (sha256 920b19ef13ea10ea55ad0541f6f2022e348033048cbca8b55009f7dd451469cb)
   ⭕ [양성] classify: 토이 KLiTe = 지도 · 토이 K2LiP = X (P³⁻) · 봉인의 ①–④ (Ag = M) 그대로 → classes.json
   ⭕ [음성] classify 두 번 → 거부 (류는 한 번)
+  ⭕ [음성] products_bvse.jsonl 이 있으면 (τ 가 없어도) 기준 물질 단계를 돌리지 않는다
   기준 물질 tF1       niggli        ok
   기준 물질 tF1       conventional  ok
   기준 물질 tF1       determinism   ok
@@ -52,31 +59,36 @@
   기준 물질 tF2       conventional  ok
   기준 물질 tP1       niggli        ok
   기준 물질 tP1       conventional  ok
-  기준 물질 tP2       niggli        ok
+  기준 물질 tP2       niggli        G6-coverage
   기준 물질 tP2       conventional  ok
   기준 물질 tP3       niggli        ok
   기준 물질 tP3       conventional  ok
 G6 ⭕ · G3 ⭕ · 산물 단계 열림
-τ 기록 sha256 b61129a8f9bfe69f29cf0a5b08ffd96a2c2b3182703a160ce5c423c7f8f97800  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
+τ 기록 sha256 20aff4a1bb37c6770f362292f3eff7ce62e811651a8216b036e38ff44978acd8  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
   ⭕ [양성] refs: 다섯 × 두 셀 + 첫 기준 물질 한 번 더 = 11 행 · G6 · G3 통과 · τ 0.50 · τ 기록이 classes · 문 통과 목록 해시를 묶는다 (0)
+  ⭕ [양성] 덧붙임 2 (refs 흐름): Niggli 셀이 못 덮는 토이 (fcc 원시 · a 5.6 Å · 덮음 9.70) 는 Niggli 를 안 돌리고 G6-coverage 행 · 규칙 셀 관용 · 두 셀 대조 해당 없음 · 나머지 넷 대조 통과 · 한계 '5 중 4'
+  ⭕ [음성] 산물 단계를 연 τ (G6 · G3 통과) 는 보관 · 다시 하지 않는다
   ⭕ [음성] τ 기록이 있으면 기준 물질 단계를 다시 돌리지 않는다 (τ 한 번)
   ⭕ [음성] 산물 단계에 다른 τ 해시 → 거부
-  ⚠ τ 기록 전 · 다른 τ 로 돈 산물 행 1 개를 버렸다 → products_bvse_dropped_2026-12-01T105846.034782Z.jsonl
+  ⚠ τ 기록 전 · 다른 τ 로 돈 산물 행 1 개를 버렸다 → products_bvse_dropped_2026-12-01T121225.001195Z.jsonl
   산물 pA                                       ok
   산물 rsA                                      ok
   산물 tP1                                      ok
-산물 행 3 / 3 → /tmp/tmpwyxk6ohz/run/products_bvse.jsonl (값은 파일에만 · 판독은 analyze_cathode_reactivity.py --bundle3c)
+산물 행 3 / 3 → /tmp/tmp6s9wnpaz/run/products_bvse.jsonl (값은 파일에만 · 판독은 analyze_cathode_reactivity.py --bundle3c)
   ⭕ [양성 · 음성] products: τ 기록 전 행 (2000 년) 은 버리고 다시 돈다 · 기준 물질 겸 산물 (tP1) 은 기준 물질 실행 그대로 · X 류 (pX) 는 지도 안 그림 · 할라이드 암염 판 (rsA) 은 돈다
-산물 행 3 / 3 → /tmp/tmpwyxk6ohz/run/products_bvse.jsonl (값은 파일에만 · 판독은 analyze_cathode_reactivity.py --bundle3c)
+산물 행 3 / 3 → /tmp/tmp6s9wnpaz/run/products_bvse.jsonl (값은 파일에만 · 판독은 analyze_cathode_reactivity.py --bundle3c)
   ⭕ [양성] products 다시 → 끝난 산물은 건너뛴다 (이어 돌리기)
   ⭕ [양성] SHA256SUMS 가 단계마다 다시 쓰인다 (τ · classes · products 포함 · _tmp 제외)
+  ⭕ [음성] 산물 단계가 돈 뒤에는 보관 · 다시 하지 않는다
   ⭕ [음성] 설정 이 봉인 · 통과와 다르면 시작 거부
   ⭕ [음성] fetch_log 이 봉인 · 통과와 다르면 시작 거부
-  ⭕ [음성] 원장 비준 칸에 봉인 해시가 없으면 시작 거부
+  ⭕ [음성] 덧붙임 이 봉인 · 통과와 다르면 시작 거부
+  ⭕ [음성] 덧붙임 이 봉인 · 통과와 다르면 시작 거부
+  ⭕ [음성] 원장 ratification.prereg_seal_final_sha256 이 봉인 해시가 아니면 시작 거부
   ⭕ [음성] 봉인 sha256 이 다르면 시작 거부
   ⭕ [음성] 러너가 봉인 뒤 바뀌면 시작 거부
   ⭕ [음성] pip freeze 가 lock 과 다르면 시작 거부
-류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpparfl7xc/run/classes.json (sha256 e2233c8c9e377abd3b9d0f0a36d62d0e4e31d4d7ce005d8b7357e0a523677292)
+류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmp2srzrj_m/run/classes.json (sha256 efaf72dfb1061e2394d01230eb7a324f003dd3532ac25bc8a8ac723fa838dda2)
   기준 물질 tF1       niggli        ok
   기준 물질 tF1       conventional  ok
   기준 물질 tF1       determinism   ok
@@ -84,14 +96,15 @@ G6 ⭕ · G3 ⭕ · 산물 단계 열림
   기준 물질 tF2       conventional  ok
   기준 물질 tP1       niggli        ok
   기준 물질 tP1       conventional  ok
-  기준 물질 tP2       niggli        ok
+  기준 물질 tP2       niggli        G6-coverage
   기준 물질 tP2       conventional  ok
   기준 물질 tP3       niggli        ok
   기준 물질 tP3       conventional  ok
 G6 ⭕ · G3 ⛔ max_F + 0.10 > min_P (간격 0.05) — G3 불통과 · 산물 단계 닫힘
-τ 기록 sha256 b31c17a4811e93b0e3cca57d9ea413e045ce5f26a39698d21c419d837b59bcda  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
+τ 기록 sha256 1e3fd9cdc9d9571cf2baaedfe7135457c3fe5e0b049aabc30900cc00378ae2d0  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
   ⭕ [음성] G3 불통과 → τ 기록은 남되 산물 단계 거부 (간격 0.05 < 0.10)
-류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmp7xet4l4r/run/classes.json (sha256 90fddd990aad63d18f95d30f3d66d138d5894d6e25069e2e81fe08381bd5393a)
+  ⭕ [음성] G3 불통과 (닫힘) 시도는 보관 · 다시 하지 않는다 — G6 로 멈춘 시도만
+류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpflhyn1gi/run/classes.json (sha256 ecf938b7b8717dece1b7740e3cf94daea4f4c53219ebaf468fa6cd0c5a388197)
   기준 물질 tF1       niggli        ok
   기준 물질 tF1       conventional  ok
   기준 물질 tF1       determinism   ok
@@ -99,14 +112,17 @@ G6 ⭕ · G3 ⛔ max_F + 0.10 > min_P (간격 0.05) — G3 불통과 · 산물 �
   기준 물질 tF2       conventional  ok
   기준 물질 tP1       niggli        ok
   기준 물질 tP1       conventional  ok
-  기준 물질 tP2       niggli        ok
+  기준 물질 tP2       niggli        G6-coverage
   기준 물질 tP2       conventional  ok
   기준 물질 tP3       niggli        ok
   기준 물질 tP3       conventional  ok
-G6 ⛔ tF1: Niggli · 관용 |ΔE_3D| 0.05 > 0.02 eV — 셀 규칙이 모자라다 (멈춘다) · G3 ⛔ G6 불통과 — G3 를 판정하지 않는다 (멈춘다) · 산물 단계 닫힘
-τ 기록 sha256 fb9e455a6cb748e4b5be1609571fd473fdf3f40b414d1806637c3f30e0aca955  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
+G6 ⛔ tF1: Niggli · 관용 |ΔE_3D| > 0.02 eV — 셀 규칙이 모자라다 (멈춘다) · G3 ⛔ G6 불통과 — G3 를 판정하지 않는다 (멈춘다) · 산물 단계 닫힘
+τ 기록 sha256 026a2038935f476ee568e9a5c72dcdfccf7a769f29ad90336cf5a99bb5de565f  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
   ⭕ [음성] G6 불통과 → τ 기록은 남되 산물 단계 거부 (Niggli · 관용 |ΔE_3D| 0.05 > 0.02)
-류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpmr42g86d/run/classes.json (sha256 c1c7bc2c0a1f1a045fe5604a612119e5cff96cb462fad26e767e5df5cf77c9bf)
+  ⭕ [음성] 보관 폴더가 이미 있으면 (τ 가 있어도) 거부 · 아무것도 옮기지 않는다 (덮어쓰기 없음)
+보관 attempt1_g6_stop_test: 파일 3 · manifest 실행 [0, 1] 를 이 시도로 묶음 · SHA256SUMS 14 줄 (τ · E 값은 화면에 안 낸다)
+  ⭕ [양성 · 음성] 다시 돌리기: τ 가 있으면 --refs 거부 (보관 안내) · 이름 꼴 검사 · 보관 = classes · refs · τ 를 RUN/attempt…/ 로 옮기고 해시를 보관 기록 · manifest (실행 0 · 1 을 묶음) · SHA256SUMS 에 (덮어쓰기 없음)
+류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpflhyn1gi/run/classes.json (sha256 b3f9b882d346c75e7d68b0afc010fac4d1c0537f9aada1e126b185882c87ad80)
   기준 물질 tF1       niggli        ok
   기준 물질 tF1       conventional  ok
   기준 물질 tF1       determinism   ok
@@ -114,11 +130,28 @@ G6 ⛔ tF1: Niggli · 관용 |ΔE_3D| 0.05 > 0.02 eV — 셀 규칙이 모자라
   기준 물질 tF2       conventional  ok
   기준 물질 tP1       niggli        ok
   기준 물질 tP1       conventional  ok
-  기준 물질 tP2       niggli        ok
+  기준 물질 tP2       niggli        G6-coverage
+  기준 물질 tP2       conventional  ok
+  기준 물질 tP3       niggli        ok
+  기준 물질 tP3       conventional  ok
+G6 ⭕ · G3 ⭕ · 산물 단계 열림
+τ 기록 sha256 be8325ce8b1f37892e13bb65c19dad3064b9a99f50bd6a91572a538e6270e731  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
+  ⭕ [양성] 보관 뒤: 같은 이름 다시 보관 거부 · --classify 다시 (1 차 시도 류와 같음 확인) · --refs 다시 → 새 τ 기록 (산물 단계 열림)
+류 3 산물 · 구조 8 · 셈 {'M': 1, 'X': 1, 'MAP': 1} → /tmp/tmpxf83thy4/run/classes.json (sha256 5c5a4d4ee73174b74adf07933caca730520260147b900a808ae0a83ed85552e0)
+  기준 물질 tF1       niggli        ok
+  기준 물질 tF1       conventional  ok
+  기준 물질 tF1       determinism   ok
+  기준 물질 tF2       niggli        ok
+  기준 물질 tF2       conventional  ok
+  기준 물질 tP1       niggli        ok
+  기준 물질 tP1       conventional  ok
+  기준 물질 tP2       niggli        G6-coverage
   기준 물질 tP2       conventional  ok
   기준 물질 tP3       niggli        ok
   기준 물질 tP3       conventional  ok
 G6 ⛔ tF1: 두 번 돌린 출력이 다르다 (결정론 · 멈춘다) · G3 ⛔ G6 불통과 — G3 를 판정하지 않는다 (멈춘다) · 산물 단계 닫힘
-τ 기록 sha256 21dd4d445217cb43337226adc39e7cba62ee6f5aaa9b9e43330fa823242553ad  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
+τ 기록 sha256 1d91b52afd75c0f56e69457ce21b2e8fe7c647232a57ca37a1ae29369f57e53f  ← 산물 단계 블록에 이 값을 넣는다 (τ 값은 화면에 안 낸다 · 파일에만)
   ⭕ [음성] 결정론 불통과 → τ 기록은 남되 산물 단계 거부 (첫 기준 물질 두 번째 실행 지도가 다르다)
-product_bvse_bvlain selftest: ⭕ 61 · ⛔ 0 — ✅ 61/61
+보관 attempt1_det: 파일 3 · manifest 실행 [0, 1] 를 이 시도로 묶음 · SHA256SUMS 14 줄 (τ · E 값은 화면에 안 낸다)
+  ⭕ [음성] 다시 정한 류가 보관된 시도와 다르면 (류 · 산화수 어느 하나라도) 멈춘다 (classes.json 을 쓰지 않는다)
+product_bvse_bvlain selftest: ⭕ 78 · ⛔ 0 — ✅ 78/78

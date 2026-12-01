@@ -1,0 +1,735 @@
+{
+ "schema": "cascade_bundle3c_classes/v1",
+ "created_utc": "2026-12-01T10:58:48.346810Z",
+ "seal_sha256": "3eb09d08d710d4fd16cbef7b444c5a66fe706de3d4fdda7505e87dd7d9b7f0f0",
+ "fetch_log_sha256": "5b393eaef6b9a7347e7ba95742af56f1c88a612bb80b29da0e9b894bb2f5e091",
+ "runner_sha256": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+ "lock_python": "3.13.18",
+ "items": {
+  "Li2HfO3_mp-aaafyztd": {
+   "formula": "Li2HfO3",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Hf": 4,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li2O_mp-aaaaacxk": {
+   "formula": "Li2O",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li2S_mp-aaaaabsj": {
+   "formula": "Li2S",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "S": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li3As_mp-aaaaabdd": {
+   "formula": "Li3As",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('As', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "As": -3
+   },
+   "anions_outside_table": [
+    [
+     "As",
+     -3
+    ]
+   ]
+  },
+  "Li3BO3_mp-aaaabojb": {
+   "formula": "Li3BO3",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "B": 3,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li3LaP2_mp-aaaaamlj": {
+   "formula": "Li3LaP2",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "La": 3,
+    "P": -3
+   },
+   "anions_outside_table": [
+    [
+     "P",
+     -3
+    ]
+   ]
+  },
+  "Li3N_mp-aaaaadip": {
+   "formula": "Li3N",
+   "roles": [
+    "ref"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "N": -3
+   },
+   "anions_outside_table": []
+  },
+  "Li3PO4_mp-aaaaauhx": {
+   "formula": "Li3PO4",
+   "roles": [
+    "ref"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "P": 5,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li3P_mp-aaaaabci": {
+   "formula": "Li3P",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "P": -3
+   },
+   "anions_outside_table": [
+    [
+     "P",
+     -3
+    ]
+   ]
+  },
+  "Li3Sb_mp-aaaaadbu": {
+   "formula": "Li3Sb",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('Sb', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "Sb": -3
+   },
+   "anions_outside_table": [
+    [
+     "Sb",
+     -3
+    ]
+   ]
+  },
+  "Li4SiO4_mp-aaaaarjl": {
+   "formula": "Li4SiO4",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Si": 4,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li4TiO4_mp-aaaaanou": {
+   "formula": "Li4TiO4",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Ti": 4,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li6PS5Cl_mp-aaacebzk": {
+   "formula": "Li6PS5Cl",
+   "roles": [
+    "ref"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "P": 5,
+    "S": -2,
+    "Cl": -1
+   },
+   "anions_outside_table": []
+  },
+  "Li6Zr2O7_mp-aaaaaiak": {
+   "formula": "Li6Zr2O7",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Zr": 4,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "Li7PN4_mp-aaaaavtw": {
+   "formula": "Li7PN4",
+   "roles": [
+    "product"
+   ],
+   "class": "U-oxi",
+   "why": "한 원소에 원자가 둘 이상 {'N': [-3, -2]}",
+   "oxidation_states": null,
+   "anions_outside_table": null
+  },
+  "LiAlO2_mp-aaaaafbv": {
+   "formula": "LiAlO2",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Al": 3,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "LiBr_mp-aaaabikp_rocksalt": {
+   "formula": "LiBr",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Br": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiBr_mp-aaacdofg": {
+   "formula": "LiBr",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Br": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiCaP_mp-aaacqxoi": {
+   "formula": "LiCaP",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "Ca": 2,
+    "P": -3
+   },
+   "anions_outside_table": [
+    [
+     "P",
+     -3
+    ]
+   ]
+  },
+  "LiCl_mp-aaaabhwz_rocksalt": {
+   "formula": "LiCl",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Cl": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiCl_mp-aaacpllf": {
+   "formula": "LiCl",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Cl": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiF_mp-aaaaabru": {
+   "formula": "LiF",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "F": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiGdO2_mp-aaaabfom": {
+   "formula": "LiGdO2",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Gd": 3,
+    "O": -2
+   },
+   "anions_outside_table": []
+  },
+  "LiI_mp-aaaabhwt_rocksalt": {
+   "formula": "LiI",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "I": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiI_mp-aaabgmpb": {
+   "formula": "LiI",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "I": -1
+   },
+   "anions_outside_table": []
+  },
+  "LiMgP_mp-aaaacbkx": {
+   "formula": "LiMgP",
+   "roles": [
+    "product"
+   ],
+   "class": "X",
+   "why": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "oxidation_states": {
+    "Li": 1,
+    "Mg": 2,
+    "P": -3
+   },
+   "anions_outside_table": [
+    [
+     "P",
+     -3
+    ]
+   ]
+  },
+  "LiScO2_mp-aaaaaiqq": {
+   "formula": "LiScO2",
+   "roles": [
+    "product"
+   ],
+   "class": "MAP",
+   "why": null,
+   "oxidation_states": {
+    "Li": 1,
+    "Sc": 3,
+    "O": -2
+   },
+   "anions_outside_table": []
+  }
+ },
+ "products": {
+  "AlN": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.054)",
+   "item_key": null
+  },
+  "AlP": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 1.629)",
+   "item_key": null
+  },
+  "B6P": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 2.482)",
+   "item_key": null
+  },
+  "BaCl2": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 5.429)",
+   "item_key": null
+  },
+  "CaO": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.636)",
+   "item_key": null
+  },
+  "Cr3P": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "GdP": {
+   "class": "U-gap",
+   "basis": "4f 하한 0 < 2.0",
+   "item_key": null
+  },
+  "HfP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "In": {
+   "class": "M",
+   "basis": "원소 금속",
+   "item_key": null
+  },
+  "Li2Co12P7": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "Li2CuP": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "Li2Ga7": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "Li2HfO3": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li2HfO3_mp-aaafyztd"
+  },
+  "Li2O": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li2O_mp-aaaaacxk"
+  },
+  "Li2S": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li2S_mp-aaaaabsj"
+  },
+  "Li3As": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('As', -3)]",
+   "item_key": "Li3As_mp-aaaaabdd"
+  },
+  "Li3BO3": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li3BO3_mp-aaaabojb"
+  },
+  "Li3LaP2": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "item_key": "Li3LaP2_mp-aaaaamlj"
+  },
+  "Li3P": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "item_key": "Li3P_mp-aaaaabci"
+  },
+  "Li3Sb": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('Sb', -3)]",
+   "item_key": "Li3Sb_mp-aaaaadbu"
+  },
+  "Li4SiO4": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li4SiO4_mp-aaaaarjl"
+  },
+  "Li4TiO4": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li4TiO4_mp-aaaaanou"
+  },
+  "Li5Ni9P7": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "Li5Sn2": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "Li6Zr2O7": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "Li6Zr2O7_mp-aaaaaiak"
+  },
+  "Li7PN4": {
+   "class": "U-oxi",
+   "basis": "한 원소에 원자가 둘 이상 {'N': [-3, -2]}",
+   "item_key": "Li7PN4_mp-aaaaavtw"
+  },
+  "LiAg3": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "LiAlO2": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiAlO2_mp-aaaaafbv"
+  },
+  "LiBr": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiBr_mp-aaacdofg"
+  },
+  "LiCaP": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "item_key": "LiCaP_mp-aaacqxoi"
+  },
+  "LiCl": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiCl_mp-aaacpllf"
+  },
+  "LiF": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiF_mp-aaaaabru"
+  },
+  "LiFeP": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "LiGa": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "LiGdO2": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiGdO2_mp-aaaabfom"
+  },
+  "LiGe": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "LiI": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiI_mp-aaabgmpb"
+  },
+  "LiMgP": {
+   "class": "X",
+   "basis": "bvlain Li⁺ 표 밖 음이온 [('P', -3)]",
+   "item_key": "LiMgP_mp-aaaacbkx"
+  },
+  "LiScO2": {
+   "class": "MAP",
+   "basis": null,
+   "item_key": "LiScO2_mp-aaaaaiqq"
+  },
+  "LiSn": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "LiZn3": {
+   "class": "M",
+   "basis": "음이온 없는 금속간 (합금)",
+   "item_key": null
+  },
+  "Mg2PN3": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.537)",
+   "item_key": null
+  },
+  "MgO": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.429)",
+   "item_key": null
+  },
+  "Mn2P": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "Mo3P": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "NaCl": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 5.004)",
+   "item_key": null
+  },
+  "NaI": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.569)",
+   "item_key": null
+  },
+  "Nb5P3": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "Nb7P4": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "NdP": {
+   "class": "U-gap",
+   "basis": "4f 하한 0 < 2.0",
+   "item_key": null
+  },
+  "ScP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "Si": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 0.61)",
+   "item_key": null
+  },
+  "Sm2O3": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (4f 하한 3.782 ≥ 2.0)",
+   "item_key": null
+  },
+  "SmP": {
+   "class": "U-gap",
+   "basis": "4f 하한 0 < 2.0",
+   "item_key": null
+  },
+  "SrS": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 2.497)",
+   "item_key": null
+  },
+  "Ta2P": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "TaP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "Ti7P4": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "TiP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "V12P7": {
+   "class": "U-gap",
+   "basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "item_key": null
+  },
+  "W": {
+   "class": "M",
+   "basis": "원소 금속",
+   "item_key": null
+  },
+  "Y2O3": {
+   "class": "B0",
+   "basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.097)",
+   "item_key": null
+  },
+  "YP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  },
+  "ZrP": {
+   "class": "M",
+   "basis": "MP 갭 0 < 0.1",
+   "item_key": null
+  }
+ },
+ "product_class_counts": {
+  "B0": 13,
+  "U-gap": 11,
+  "M": 19,
+  "MAP": 14,
+  "X": 6,
+  "U-oxi": 1
+ },
+ "rule": "§2 ①–④ = 봉인 (묶음 2 등급) · ⑤–⑧ = 받은 구조 (U-struct → U-disorder → U-oxi → X · 앞 칸이 이긴다) · 지도 값을 보기 전"
+}
