@@ -15523,6 +15523,69 @@
     "근거_발화": "사용자 2026-12-01 AskUserQuestion — UMA 기계 'gabia (B 자리 옆에 공존)' · DFT 범위 '단계로 나눠 줄이기 (Recommended)' · B2 · B4 '프로브 먼저, 안 들면 외주 (Recommended)' · 나머지 '권고대로 + 비준 (Recommended)' — 결과 전 (계산 0 건)",
     "decision_digest": "sha256:e0fa76dacfd8204e5973b9cb917ad2670012ae98df3ad0f4e864d3878f7bf51a"
    }
+  },
+  {
+   "id": "D-2026-12-01-wad-agc-li-interfaces-amend3",
+   "schema_version": 2,
+   "kind": "estimand_amendment",
+   "scope": "interface.adhesion.agc_li",
+   "slot": "wad_agc_li_interfaces",
+   "applies_to": {
+    "systems": [
+     "ag",
+     "li"
+    ],
+    "tasks": [
+     "w_ad_agc_li_interfaces"
+    ],
+    "methods": [
+     "uma-s-1p1-omat+d3bj",
+     "qe-pbe+d3bj"
+    ],
+    "use_cases": [
+     "internal",
+     "dem_handover"
+    ]
+   },
+   "title": "W_ad Ag–C 카드 개정 3 — D 단계 전에 B7 Ag(111)|Li 한 쌍 DFT 단일점 확인 · 그 뒤 사용자 결정 (개정 2 의 1차 D 다섯 쌍을 멈춤)",
+   "statement": "카드 키 '⏩_개정_3_한_쌍_확인_뒤_결정_2026_12_01' 이 내용이다 — 결과 전 · 계산 0 건.",
+   "rationale": "세부 사전등록 어림으로 D 단계가 ≈ 90 GPU-일 (1차 ≈ 40) 이다 · UMA 의 실제 W 오차와 DEM 의 W 민감도를 모르는 채 그만큼 쓰기보다, 한 쌍 확인으로 UMA 값의 쓸모부터 본다 (사용자).",
+   "decision_state": "active",
+   "record_kind": "estimand_amendment",
+   "results_seen": false,
+   "exploratory": false,
+   "card": "db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json",
+   "amends": "D-2026-12-01-wad-agc-li-interfaces-prereg",
+   "track": {
+    "name": "W_ad (DEM 협업)",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자",
+     "note": "사용자 2026-12-01 *'이정도 투자할만한 가치가 있는거야? … UMA로 전체적으로 돌린다음에 하나만 해보고 그 이후를 결정해보자 ㅇㅇ · 이거 이정도까지 투자할 정도인가는 잘 모르겠어서'* · AskUserQuestion 확인 한 쌍 → 'B7 Ag(111)|Li (Recommended)' — 결과 전 (계산 0 건)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon7153@gmail.com",
+    "timestamp": "2026-12-01T05:18:07Z",
+    "commit": "60917b38e73471c55f239ac1179f827ab93457af",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 *'이정도 투자할만한 가치가 있는거야? … UMA로 전체적으로 돌린다음에 하나만 해보고 그 이후를 결정해보자 ㅇㅇ · 이거 이정도까지 투자할 정도인가는 잘 모르겠어서'* · AskUserQuestion 확인 한 쌍 → 'B7 Ag(111)|Li (Recommended)' — 결과 전 (계산 0 건)",
+    "decision_digest": "sha256:3ace863d0762eb1c5a3cdf618bee63bcce6d73e3acb939bae8414c7de1cb7f01"
+   }
   }
  ]
 }
