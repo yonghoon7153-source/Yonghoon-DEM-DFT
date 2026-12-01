@@ -15145,7 +15145,7 @@
     "db/properties/sdi_agc_ag2s_window_card_2026_11_16.json"
    ],
    "reopen_criteria": [
-    "agy (나중에 Codex) 반박 EU 의 P0 · P1 은 비준 전에 카드에 반영한다",
+    "agy 반박 EU 의 P0 · P1 은 비준 전에 카드에 반영한다 (EU 는 agy 한 곳 · Codex 안 보냄 — 사용자 12-01)",
     "탄소 종류 (흑연 이상화 대 카본블랙) 를 요청자가 다르게 답하면 A1 · B5 · B6 을 새 쌍으로 다시 선언한다 (결과 전)"
    ],
    "track": {
@@ -15166,6 +15166,12 @@
      "state": "proposed",
      "by": "claude",
      "note": "카드 §1–3 초안 · 값 없음 · 반박 = agy 만 (Codex 토큰 없음 · 사용자 12-01) · 요청서 EU"
+    },
+    {
+     "at": "2026-12-01",
+     "state": "proposed",
+     "by": "claude",
+     "note": "EU agy 발송 (사용자) · Codex 안 보냄"
     }
    ]
   }

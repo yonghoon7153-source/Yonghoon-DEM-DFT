@@ -8,7 +8,7 @@
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 446건)
 - 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
-- 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보…
+- 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
 - 2026-11-30 · `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건) · 준비 끝 — 대피 세션이 friendly 8e97d237b 를 1bf…
 - 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…
@@ -219,7 +219,7 @@
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-01 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
-- `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보…)
+- `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))

@@ -7,7 +7,7 @@ letter: EU
 track: wad
 channel: agy
 kind: prompt
-status: 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보류 (사용자 12-01 '우선은 agy에만 해 codex 지금 토큰이 없어서')
+status: 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — Codex 에는 보내지 않는다 (사용자 12-01 '이거는 안해도 돼')
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -18,7 +18,7 @@ evidenceScope: multi-source-primary
 ---
 
 > 트랙 = W_ad (DEM 협업 · 1저자 = 사용자). 대상 = 카드 `db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json` §1–3 (결정 `D-2026-12-01-wad-agc-li-interfaces` · proposed).
-> **보낸 곳 = agy 만 · Codex = 토큰 없어 보류 (사용자 12-01)** — 토큰이 생기면 **같은 글**을 Codex 에도 준다 (반박 두 곳 규칙 · 서로의 회신은 붙이지 않는다).
+> **보낸 곳 = agy 만 (사용자 12-01 발송)** · Codex 에는 이 글을 보내지 않는다 (사용자 12-01 *'이거는 안해도 돼 · 나중에 딴걸 할때 codex 토큰 열렸다고 얘기해줄게'*) — 그래서 이 요청서는 한 곳 회신만 받는다 (kb_wiki '한 곳만 반입' 경고는 이 사유로 남긴다 · 대조표는 agy 한 곳 처분표로 쓴다).
 > agy 회신은 ⚑보조 — Codex 와 같은 무게로 '확인됨' 처리하지 않는다. 회신은 `agy_EU_reply_wad_agc_li_interfaces_card_2026_12_xx.md` (kb/reviews) 로 원문 보존 (본문에 `요청:` 역링크).
 > ⛔ 계산 결과는 아직 없다 (카드 `results_seen: false`) — 점착 W 값은 어디에도 없다. ⬇ 아래 **보내는 글** (영어) 만 발송한다.
 

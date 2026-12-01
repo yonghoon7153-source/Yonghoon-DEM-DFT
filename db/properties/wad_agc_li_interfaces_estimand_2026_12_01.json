@@ -3,7 +3,7 @@
  "kind": "estimand",
  "record_kind": "card",
  "date": "2026-12-01",
- "status": "proposed — §1–3 초안 · agy 반박 (EU) 뒤 사용자 비준 · 세부 사전등록 (셀 · 설정 · 코드 결속) 은 비준 뒤 따로",
+ "status": "proposed — §1–3 초안 · agy 반박 EU 발송 (12-01 · 회신 대기) → 사용자 비준 · 세부 사전등록 (셀 · 설정 · 코드 결속) 은 비준 뒤 따로",
  "track": "W_ad (DEM 협업 · 별건 요청자) — DFT · UMA 계산 · 카드는 우리 몫 → 1저자 = 사용자",
  "results_seen": false,
  "results_seen_note": "새 쌍 (Li 가 든 계면 · LPSCl | Li) 은 이 프로젝트에서 한 번도 계산하지 않았다. Li 안 찬 쪽 둘 (LPSCl | 흑연 · LPSCl | Ag) 은 이미 값이 있다 — 다시 계산하지 않고 위치만 잇는다 (`db/properties/wad_round2_vasp_result_2026_11_19.json` · 공유 보고서 2-3 · 2-4). 값은 이 카드에 싣지 않는다.",
@@ -76,7 +76,7 @@
  "6_DEM_FEM_기본값_규칙 (결과 전)": "어느 W 를 넘길지는 결과를 보기 전에 정한다 — 초안: Li 가 찬 계면은 반응 뒤 상태의 W (B2–B4 · B6 · B8) 를 기본으로, 반응 전 (B1 · B5 · B7) 은 범위의 끝으로 같이 넘긴다 · 산물이 여럿인 LPSCl | Li 는 산물 셋의 W 를 다 넘기고 하나로 합치지 않는다 (합치는 비율은 우리가 모른다) — 사용자 비준 대상.",
  "7_규약_대조_30초": "rg 'Li\\|C|LPSCl\\|Li|γLi|lithiophil' kb/ db/properties/ db/governance/decisions.json → 공유 보고서 7 절 (lithiophilicity 제안) · 8-1–8-5 · W_ad 기존 카드 (V2 · WAD-CC · WAD-AgC) · 같은 보고량 카드 없음 (2026-12-01 확인).",
  "8_비용과_순서": {
-  "1": "이 카드 §1–3 agy 반박 (EU · Codex 는 토큰 없어 보류) → 고침 → 사용자 비준",
+  "1": "이 카드 §1–3 agy 반박 (EU · 12-01 발송 · Codex 에는 안 보냄 — 사용자 12-01) → 고침 → 사용자 비준",
   "2": "세부 사전등록 (면 · 종단 · 셀 · 위치 · 설정 · 문턱 · 코드 결속) → 결과 전 커밋",
   "3": "U 단계 gabia — 지금 gabia GPU 는 B 자리 2 단계 (GPU pw.x · '혼자' 조건) → 시작 때 B 자리가 끝났으면 바로 · 아직이면 공존 / 기다림을 사용자에게 묻는다",
   "4": "V · D 단계 자리 = 비준 때 사용자 (gabia · kgy · 외주)",
@@ -95,6 +95,12 @@
    "state": "proposed",
    "by": "agent",
    "note": "요청서 EU 전 자체 점검 — B1 같은 제약 (bound · far 둘 다 LPSCl 고정) 명시 · B8 고용체 대안을 열린 질문으로"
+  },
+  {
+   "at": "2026-12-01",
+   "state": "proposed",
+   "by": "agent",
+   "note": "EU 를 사용자가 agy 에 보냄 · Codex 에는 안 보냄 (사용자 12-01)"
   }
  ]
 }
