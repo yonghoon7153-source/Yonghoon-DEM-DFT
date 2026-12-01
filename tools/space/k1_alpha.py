@@ -5,7 +5,8 @@
   db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json — 결정 D-2026-12-01-space-k1-lpscl-alpha-t (active)
   카드 원문 + 덮어쓰는 네 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…) ·
   ⏩_개정_3_열린_질문_일곱 (사용자 2026-12-01 저녁 '권고대로' — 열린 선택 일곱 + 새 Q23 을 결정으로 · Q14 규칙 ·
-  12-01 저녁 고침: 과도 판정이 두 번 다 떨어지면 α(T) 캠페인 전체 멈춤 · Q23 = 끝 창 블록 SE)
+  12-01 저녁 고침: 과도 판정이 두 번 다 떨어지면 α(T) 캠페인 전체 멈춤 · Q23 = |Δ| ≤ 2√2 × 끝 창 블록 SE ·
+  파일럿 생산 60 → 80 ps (두 번째 판정에 창 최소 + 2,000 점))
   도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md (무엇을 하나 · sha256 · 실제 단계 순서 · 열린 질문)
 MD 를 도는 쪽 (UMA · ASE) 은 tools/modelc_v3/disorder_ensemble_diffusion.py 의 K1 경로 (--k1 …) 다. 이 파일은 numpy · scipy ·
 ASE (읽기 · selftest 의 싼 계산기) 만 쓴다 — UMA · torch 없이 돈다.
@@ -85,7 +86,8 @@ EQ_PS = 20.0
 THERMO_FS = 10.0
 FRAME_PS = 0.5
 TPROD_MIN, TPROD_MAX, TPROD_STEP = 200.0, 600.0, 100.0
-PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 60.0, 20.0   # 개정 1 Q4 (333 K) · 개정 2 Q1 (첫 · 마지막 20 ps)
+PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 80.0, 20.0   # 개정 1 Q4 (333 K) · 개정 2 Q1 (첫 · 마지막 20 ps) · 개정 3 생산 60 → 80 ps
+PILOT_MIN_MARGIN_POINTS = 2000   # 개정 3 (12-01 저녁) — 두 번째 판정 (버림 40 ps) 뒤 점이 창 최소 (2 × 2,000) 보다 이만큼 남아야 한다
 CAP_GPU_H = 450.0                                        # §4c 상한_제안 (사용자 비준)
 N_LI_2X2X2 = 192
 
@@ -160,10 +162,11 @@ OPEN_CHOICES = {
                               "why": "연장 (이어 돌리기) 에서 Nosé–Hoover 사슬 · 바로스탯 운동량은 0 에서 다시 — 권고: 그대로 · 버림 없음"},
     "Q21_one_queue_per_root": {"value": "serial_single_queue", "status": "결정", "by": DECIDED_BY,
                                "why": "봉인 순서는 직렬이다 — 한 루트에 큐 하나 (잠금). GPU 여럿 병렬은 순서를 나누는 새 결정 — 권고: 직렬 하나로 시작"},
-    "Q23_transient_se_source": {"value": "end_window_block_se_2x", "status": "결정", "by": DECIDED_BY,
-                                "why": "개정 2 Q1 '2 SE (블록 평균)' 의 SE = 끝 창 (마지막 20 ps · 정상 구간) 의 블록 SE 하나 — "
-                                       "|평균(버림 뒤 첫 20 ps) − 평균(마지막 20 ps)| ≤ 2 × SE_끝 · 첫 창의 SE 는 안 쓴다 (과도가 남은 창은 제 SE 를 키운다 — "
-                                       "옛 판 (두 창 SE 제곱합) 에서 30 ps 까지 남는 1.5 % 경사 과도가 30 번 중 18 번 첫 판정을 지났다)"},
+    "Q23_transient_se_source": {"value": "end_window_block_se_2sqrt2", "status": "결정", "by": DECIDED_BY,
+                                "why": "개정 2 Q1 '2 SE (블록 평균)' = 두 평균의 차에 대한 2 SE 판정 · 두 창 모두 끝 창 (마지막 20 ps · 정상 구간) 의 "
+                                       "블록 SE — 차의 SE = √2 × SE_끝 → |평균(버림 뒤 첫 20 ps) − 평균(마지막 20 ps)| ≤ 2√2 × SE_끝 · 첫 창의 SE 는 안 쓴다 "
+                                       "(과도가 남은 창은 제 SE 를 키운다 — 옛 판 (두 창 SE 제곱합) 에서 30 ps 까지 남는 1.5 % 경사 과도가 30 번 중 18 번 "
+                                       "첫 판정을 지났다) · 12-01 저녁 지시 문구 '2 × SE_끝' 을 사용자가 2√2 로 확인"},
     "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver", "status": "미정",
                                    "why": "FA Q7 '드라이버 판' 을 MD 드라이버 sha256 과 NVIDIA 드라이버 판 둘 다로 읽었다 (둘 다 대조) — 권고: 그대로"},
 }
@@ -174,6 +177,20 @@ TRANSIENT_MAX_CHECKS = OPEN_CHOICES["Q14_discard_extension"]["value"]["max_check
 CAMPAIGN_STOP_KEY = "campaign_stop"                                                   # 계획 결정 키 (pilot --apply 가 쓴다 · 개정 3 Q14)
 CAMPAIGN_STOP_LABEL = "campaign stopped — pilot transient not settled (Q14)"          # 카드 Q14_도구_읽기 와 글자 그대로 (selftest 가 본다)
 CAMPAIGN_STOP_NEXT = "새 사용자 결정 (next step: a new user decision)"
+
+
+def pilot_margin_problem(prod_ps=None, eq_ps=EQ_PS, edge_ps=PILOT_EDGE_PS, thermo_fs=THERMO_FS):
+    """파일럿 길이가 두 번째 과도 판정 (버림 eq × TRANSIENT_FACTOR) 에 창 최소 (첫 · 끝 창) + PILOT_MIN_MARGIN_POINTS 를 남기는가.
+    점은 드라이버 thermo 꼴 (0 스텝 줄 포함 · thermo_fs 마다) 로 센다 — 버림 D 뒤 점 = (eq + prod − D) / Δt. 문제 문자열 또는 None.
+    (개정 3 · 12-01 저녁: 20 + 60 ps 판은 버림 40 뒤 4,000 점 = 창 최소와 딱 같아서 줄 하나만 모자라도 캠페인이 멈출 수 있었다.)"""
+    prod_ps = PILOT_PROD_PS if prod_ps is None else float(prod_ps)
+    dt = float(thermo_fs) / 1000.0
+    after = int(round((eq_ps + prod_ps - eq_ps * TRANSIENT_FACTOR) / dt))
+    need = 2 * int(round(edge_ps / dt))
+    if after - need < PILOT_MIN_MARGIN_POINTS:
+        return (f"파일럿 {eq_ps:g} + {prod_ps:g} ps — 버림 {eq_ps * TRANSIENT_FACTOR:g} ps 뒤 {after} 점 · 창 최소 {need} · "
+                f"여유 {after - need} < {PILOT_MIN_MARGIN_POINTS} (개정 3)")
+    return None
 
 
 def open_choices_split(choices=None):
@@ -279,7 +296,7 @@ def build_roster(order_seed, configs=CONFIGS):
         add(b1, _job(f"anneal_{c}", "anneal", "anneal", 1, "§1b 배열_층 (600 K · 50 ps · FIRE 0.03)", config_id=c,
                      supercell=[2, 2, 2], anneal_T=600.0, anneal_ps=50.0, fmax=0.03, d_disorder=0.0))
     add(b1, _md(f"pilot_c1_{_tkey(PILOT_T)}", "pilot", 1, PILOT_T, structure="config:c1", eq=EQ_PS, prod=PILOT_PROD_PS,
-                config="c1", source="§3b 길이_규칙 · 개정 1 Q4 (333 K) · 본 런에 안 쓴다"))
+                config="c1", source="§3b 길이_규칙 · 개정 1 Q4 (333 K) · 개정 3 (생산 80 ps) · 본 런에 안 쓴다"))
     add(b1, _job("gmode_eval", "gmode", "stage0", 1, "§4 G-mode (프레임 각 10 · Q12)"))
     main = [_md(f"main_{c}_{_tkey(T)}", "main", 1, T, structure=f"config:{c}", prod="t_prod", config=c,
                 source="§2 머리값 · §1b") for c in configs for T in T_WINDOW]
@@ -349,10 +366,14 @@ def card_amend3_problem(choices=None, card_path=None):
 
 def seal_plan(card_path=None, order_seed=None, cap=CAP_GPU_H, calc="uma"):
     """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 열린 선택 · 카드 해시.
-    봉인 전에 결속을 본다 — 결정 id 가 원장에 있고 · 카드 개정 3 의 Q 집합이 도구의 '결정' 과 같아야 한다."""
+    봉인 전에 결속을 본다 — 결정 id 가 원장에 있고 · 카드 개정 3 의 Q 집합이 도구의 '결정' 과 같아야 한다 · 파일럿이 두 번째
+    과도 판정에 여유를 남겨야 한다 (pilot_margin_problem)."""
     bad = [x for x in (decision_binding_problem(), card_amend3_problem()) if x]
     if bad:
         raise RefuseStart("결속 문제 — 봉인하지 않는다: " + " · ".join(bad))
+    pm = pilot_margin_problem()
+    if pm:
+        raise RefuseStart("파일럿이 짧다 — 봉인하지 않는다: " + pm)
     card_path = Path(card_path or REPO / CARD_REL)
     seed = default_order_seed() if order_seed is None else int(order_seed)
     runs, blocks = build_roster(seed)
@@ -1115,9 +1136,10 @@ def t_prod_rule(tau_V_ps, sigma_V_rel, n_c=len(CONFIGS)):
 
 
 def transient_check(lnV, dt_ps, edge_ps=PILOT_EDGE_PS):
-    """개정 2 Q1 + 개정 3 Q23 — 버림 뒤 첫 20 ps 와 마지막 20 ps 의 ln V 평균 차 |Δ| ≤ 2 × SE_끝 이면 '과도 끝'.
-    SE_끝 = 끝 창 (정상 구간) 의 블록 SE 하나를 두 창에 같이 쓴다 (Q23 · 2026-12-01 저녁 결정). 첫 창의 SE 는 판정에 안 쓴다 —
-    과도가 남은 창은 제 SE 를 키운다 (옛 판 = 두 창 SE 제곱합: 1.5 % 경사 과도가 30 번 중 18 번 첫 판정을 지났다)."""
+    """개정 2 Q1 + 개정 3 Q23 — 버림 뒤 첫 20 ps 와 마지막 20 ps 의 ln V 평균 차 |Δ| ≤ 2√2 × SE_끝 이면 '과도 끝'.
+    두 평균의 차에 대한 2 SE 판정이다 — 두 창 모두 끝 창 (정상 구간) 의 블록 SE 를 쓰므로 차의 SE = √2 × SE_끝 (Q23 · 2026-12-01 저녁 ·
+    지시 문구 '2 × SE_끝' 을 사용자가 2√2 로 확인). 첫 창의 SE 는 판정에 안 쓴다 — 과도가 남은 창은 제 SE 를 키운다
+    (옛 판 = 두 창 SE 제곱합: 1.5 % 경사 과도가 30 번 중 18 번 첫 판정을 지났다)."""
     n = int(round(edge_ps / dt_ps))
     a, b = lnV[:n], lnV[-n:]
     ba, bb = block_se(a), block_se(b)
@@ -1125,12 +1147,13 @@ def transient_check(lnV, dt_ps, edge_ps=PILOT_EDGE_PS):
         return {"pass": False, "why": "창이 모자라다"}
     se = bb["se"]                                        # Q23 — 끝 창의 블록 SE 하나 (두 창 모두)
     d = bb["mean"] - ba["mean"]
-    return {"pass": bool(abs(d) <= 2.0 * se), "nse": abs(d) / se if se > 0 else None, "d_lnV": float(d), "se_end": float(se),
-            "se_first": float(ba["se"]), "se_end_warn": bb["warn"], "rule": "|Δ| ≤ 2 × SE_끝 (개정 3 Q23)"}
+    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse": abs(d) / se if se > 0 else None, "d_lnV": float(d),
+            "se_end": float(se), "se_diff": math.sqrt(2.0) * float(se), "se_first": float(ba["se"]), "se_end_warn": bb["warn"],
+            "rule": "|Δ| ≤ 2√2 × SE_끝 (개정 3 Q23 · nse = |Δ| / SE_끝 · 문턱 2.83)"}
 
 
 def transient_rule(t_ps, lnV, dt_ps, eq_ps=EQ_PS):
-    """개정 2 Q1 + 개정 3 Q14 · Q23 — 버림 eq_ps 뒤 과도 판정 (|Δ| ≤ 2 × SE_끝) → 떨어지면 버림을 **한 번만** 두 배 (모든 런) 하고
+    """개정 2 Q1 + 개정 3 Q14 · Q23 — 버림 eq_ps 뒤 과도 판정 (|Δ| ≤ 2√2 × SE_끝) → 떨어지면 버림을 **한 번만** 두 배 (모든 런) 하고
     같은 판정을 한 번 더 (같은 파일럿 궤적 · 평형 구간도 thermo 에 있다 · 새 MD 없음) → 그래도 떨어지면 **α(T) 캠페인 전체 멈춤**
     (개정 3 Q14 읽기 · 12-01 저녁 고침 — 파일럿 뒤의 어떤 잡도 시작하지 않는다 · 다음은 새 사용자 결정) · 더 늘리지 않는다.
     반환 verdict = pass · pass_after_doubling · campaign_stop · discard_ps (모든 런의 버림 · 멈춤이면 마지막에 본 값) ·
@@ -1149,7 +1172,7 @@ def transient_rule(t_ps, lnV, dt_ps, eq_ps=EQ_PS):
     else:
         verdict = "campaign_stop"
     out = {"verdict": verdict, "pass": verdict != "campaign_stop", "discard_ps": last["discard_ps"], "checks": checks,
-           "once_only": True, "rule": "개정 3 Q14 · Q23 (|Δ| ≤ 2 × SE_끝 · 버림 두 배 한 번 · 판정 두 번까지 · 두 번 다 떨어지면 캠페인 멈춤)"}
+           "once_only": True, "rule": "개정 3 Q14 · Q23 (|Δ| ≤ 2√2 × SE_끝 · 버림 두 배 한 번 · 판정 두 번까지 · 두 번 다 떨어지면 캠페인 멈춤)"}
     if verdict == "campaign_stop":
         out.update(label=CAMPAIGN_STOP_LABEL, next=CAMPAIGN_STOP_NEXT)
     return out
@@ -2628,7 +2651,9 @@ def _selftest():
         q14txt = card[CARD_AMEND3_KEY]["Q14_도구_읽기"]
         chk(f"'{CAMPAIGN_STOP_LABEL}'" in q14txt and "캠페인 전체 멈춤" in q14txt,
             "[양성] Q14: 멈춤 기록 문구가 카드 Q14_도구_읽기 와 글자 그대로 ('campaign stopped — …')")
-        tq = np.arange(8001) * 0.01
+        def layout(T_end, short=0):                     # 드라이버 thermo 꼴 — 0 스텝 줄부터 10 fs 마다 끝 스텝까지 (short = 끝에서 모자란 줄)
+            return np.arange(int(round(T_end / 0.01)) + 1 - short) * 0.01
+        tq = layout(EQ_PS + PILOT_PROD_PS)               # 파일럿 20 + 80 ps = 10,001 줄 (개정 3 · 12-01 저녁)
         n20 = int(round(PILOT_EDGE_PS / 0.01))
 
         def settled(copy_from=None):
@@ -2638,7 +2663,7 @@ def _selftest():
                 j = int(np.searchsorted(tq, copy_from + 1e-9))
                 x[j:j + n20] = x[-n20:]
             return x
-        # Q23 — 문턱 = 2 × 끝 창 블록 SE (첫 창 SE · 두 창 제곱합을 안 쓴다)
+        # Q23 — 문턱 = 2√2 × 끝 창 블록 SE (두 평균의 차에 2 SE · 첫 창 SE · 두 창 제곱합을 안 쓴다)
         xb = settled(copy_from=EQ_PS)
         cb = transient_check(xb[tq > EQ_PS + 1e-9], 0.01)
         chk(cb["pass"] and cb["se_end"] > 0 and cb["d_lnV"] == 0.0, "[양성] Q23: 정상 궤적 (두 창 평균 같음 · SE_끝 > 0) → '과도 끝'")
@@ -2648,29 +2673,46 @@ def _selftest():
             y = xb.copy()
             y[jb:jb + n20] += c * cb["se_end"]
             return transient_check(y[tq > EQ_PS + 1e-9], 0.01)
-        b19, b21 = shifted(1.9), shifted(2.1)
-        chk(b19["pass"] and not b21["pass"] and abs(b19["nse"] - 1.9) < 1e-6 and abs(b21["nse"] - 2.1) < 1e-6,
-            "[양성 · 음성] Q23: |Δ| = 1.9 SE_끝 → 지남 · 2.1 SE_끝 → 떨어짐 (문턱 = 2 × 끝 창 SE · 제곱합 √2·SE 아님)")
+        b27, b29 = shifted(2.7), shifted(2.9)
+        chk(b27["pass"] and abs(b27["nse"] - 2.7) < 1e-6, "[양성] Q23: |Δ| = 2.7 SE_끝 → 지남 (문턱 2√2 ≈ 2.83 SE_끝)")
+        chk(not b29["pass"] and abs(b29["nse"] - 2.9) < 1e-6, "[음성] Q23: |Δ| = 2.9 SE_끝 → 떨어짐 (문턱 2√2 ≈ 2.83 SE_끝 · 지시 문구의 2 × 도 아니다)")
 
         def ramp15(seed):                                # 개정 3 때의 합성 시험 그대로 (시드 0–29 · 30 ps 까지 남는 1.5 % 경사)
             return (np.log(8133.0) + _ar1(len(tq), 0.9, 0.001, np.random.default_rng(seed))
                     + 0.015 * np.clip(30.0 - tq, 0.0, None) / 30.0)
-        first15 = sum(transient_check(ramp15(sd)[tq > EQ_PS + 1e-9], 0.01)["pass"] for sd in range(30))
-        chk(first15 <= 3, f"[음성] Q23: 30 ps 까지 남는 1.5 % 경사 과도 → 첫 판정 통과 {first15}/30 (옛 판 18/30 · 3 이하여야)")
+        v15 = [transient_rule(tq, ramp15(sd), 0.01)["verdict"] for sd in range(30)]
+        n15 = {k_: v15.count(k_) for k_ in ("pass", "pass_after_doubling", "campaign_stop")}
+        chk(n15["pass"] <= 3, f"[음성] Q23: 30 ps 까지 남는 1.5 % 경사 과도 (100 ps 파일럿) → 첫 판정 통과 {n15['pass']}/30 · "
+                              f"두 번째 통과 {n15['pass_after_doubling']} · 멈춤 {n15['campaign_stop']} (옛 판 첫 판정 18/30 · 3 이하여야)")
+        # 파일럿 길이 (개정 3 · 12-01 저녁) — 두 번째 판정 (버림 40 ps) 이 창 최소 (4,000 점) 에 붙지 않게 생산 60 → 80 ps
+
+        def second_check(tt):                            # 정상 궤적 · 버림 40 뒤 첫 창 = 끝 창 잡음 (창만 되면 확실히 지난다)
+            x = np.full(len(tt), np.log(8133.0)) + _ar1(len(tt), 0.9, 0.001, rng14)
+            j = np.flatnonzero(tt > EQ_PS * TRANSIENT_FACTOR + 1e-9)
+            if len(j) >= 2 * n20:
+                x[j[0]:j[0] + n20] = x[-n20:]
+            return transient_check(x[j], 0.01), len(j)
+        (cn0, pn0), (co0, po0) = second_check(layout(EQ_PS + PILOT_PROD_PS)), second_check(layout(80.0))
+        chk(pn0 == 6000 == 2 * n20 + PILOT_MIN_MARGIN_POINTS and po0 == 4000 == 2 * n20 and cn0["pass"]
+            and pilot_margin_problem() is None and pilot_margin_problem(prod_ps=60.0) is not None,
+            f"[양성] 파일럿 {EQ_PS:g} + {PILOT_PROD_PS:g} ps: 버림 40 뒤 {pn0} 점 (창 최소 4,000 + 여유 2,000) · 옛 20 + 60 ps 는 {po0} 점 (여유 0 → 봉인 전 검사가 막는다)")
+        (cn1, pn1), (co1, po1) = second_check(layout(EQ_PS + PILOT_PROD_PS, short=1)), second_check(layout(80.0, short=1))
+        chk(cn1["pass"] and pn1 == 5999 and not co1["pass"] and co1.get("why") == "창이 모자라다" and po1 == 3999,
+            "[양성 · 음성] 같은 줄 하나 모자람 (thermo 끝 줄 없음): 새 100 ps 파일럿 → 5,999 점 · 두 번째 판정 지남 · 옛 80 ps → 3,999 점 → '창이 모자라다' (캠페인 멈춤)")
 
         def q14_series(kind):                            # 규칙 논리 시험은 잡음 없이 (판정 결과가 난수에 안 기댄다)
             base = np.full(len(tq), np.log(8133.0))
             if kind == "step40":                         # 40 ps 까지 0.2 % 높았다가 끝나는 과도 (창 안은 평평 — 첫 판정이 확실히 잡는다)
                 return base + 0.002 * (tq < 40.0)
-            if kind == "ramp80":                         # 끝까지 가는 과도
-                return base + 0.006 * (80.0 - tq) / 80.0
+            if kind == "ramp_all":                       # 파일럿 끝까지 가는 과도
+                return base + 0.006 * (tq[-1] - tq) / tq[-1]
             return base
         q0 = transient_rule(tq, q14_series("none"), 0.01)
         chk(q0["verdict"] == "pass" and q0["discard_ps"] == 20.0 and len(q0["checks"]) == 1, "[양성] Q14: 과도 없음 → 버림 20 ps 그대로 (판정 한 번)")
         q1 = transient_rule(tq, q14_series("step40"), 0.01)
         chk(q1["verdict"] == "pass_after_doubling" and q1["discard_ps"] == 40.0 and len(q1["checks"]) == 2
             and not q1["checks"][0]["pass"], "[양성] Q14: 40 ps 까지 남는 과도 → 첫 판정 실패 · 버림 두 배 (40 ps) 뒤 통과")
-        q2 = transient_rule(tq, q14_series("ramp80"), 0.01)
+        q2 = transient_rule(tq, q14_series("ramp_all"), 0.01)
         chk(q2["verdict"] == "campaign_stop" and q2["discard_ps"] == 40.0 and [c_["discard_ps"] for c_ in q2["checks"]] == [20.0, 40.0]
             and not q2["pass"] and q2["label"] == CAMPAIGN_STOP_LABEL and q2["next"] == CAMPAIGN_STOP_NEXT,
             "[음성] Q14: 끝까지 가는 과도 → 버림 20 · 40 ps 두 번 다 실패 → 캠페인 멈춤 (세 번째 판정 · 더 늘리기 없음)")
@@ -2694,7 +2736,7 @@ def _selftest():
             "[양성] Q14: 두 번째 판정이 지나면 버림 40 ps 를 모든 런에 (주 · G8 UMA eq 40) · 멈춤 없음")
         pdir3 = tmp / "pilot3"
         pdir3.mkdir()
-        _fake_thermo(pdir3 / "thermo.csv", np.exp(settled() + 0.006 * (80.0 - tq) / 80.0), *thermo_args)   # 끝까지 가는 과도 (잡음 위)
+        _fake_thermo(pdir3 / "thermo.csv", np.exp(settled() + 0.006 * (tq[-1] - tq) / tq[-1]), *thermo_args)   # 끝까지 가는 과도 (잡음 위)
         (pdir3 / "run.json").write_text(json.dumps({"spec": {}, "dynamics": {"class": "IsotropicMTKNPT"}, "throughput_ps_per_h": 12.5}))
         pr3 = pilot_readout(pdir3, pspec)
         pl16 = json.loads(json.dumps(pl))
@@ -2738,6 +2780,15 @@ def _selftest():
             chk("결속 문제" in str(e), "[음성] 결정 id 가 원장과 안 맞으면 봉인하지 않는다 (시드 · 기록이 원장과 끊긴다)")
         finally:
             _g["DECISION_ID"] = _old_id
+        _old_pp = _g["PILOT_PROD_PS"]
+        _g["PILOT_PROD_PS"] = 60.0                                    # 옛 파일럿 길이 (20 + 60 ps) 로 되돌려 본다
+        try:
+            seal_plan()
+            chk(False, "[음성] 옛 파일럿 길이 (20 + 60 ps) 로 봉인했다")
+        except RefuseStart as e:
+            chk("파일럿이 짧다" in str(e), "[음성] 파일럿이 두 번째 과도 판정에 여유 2,000 점을 안 남기면 봉인하지 않는다 (옛 20 + 60 ps)")
+        finally:
+            _g["PILOT_PROD_PS"] = _old_pp
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)

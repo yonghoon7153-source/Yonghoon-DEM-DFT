@@ -74,7 +74,7 @@ M = [
  ("생산 줄 수", "    if nprod != want:", "    if False:"),
  # ── 파일럿 · 길이 ──
  ("t_prod 범위", "    return float(min(TPROD_MAX, max(TPROD_MIN, t))), float(raw)", "    return float(t), float(raw)"),
- ("과도 판정", '    return {"pass": bool(abs(d) <= 2.0 * se), "nse":', '    return {"pass": True, "nse":'),
+ ("과도 판정", '    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse":', '    return {"pass": True, "nse":'),
  ("파일럿 ⟨V⟩ 숨김", '    return {"run_id": spec["run_id"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],',
   '    return {"run_id": spec["run_id"], "V_mean_A3": b["mean"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],'),
  # ── 기울기 · 배치 · 곡률 ──
@@ -150,7 +150,11 @@ M = [
   'CAMPAIGN_STOP_LABEL = "campaign stopped (Q14)"'),
  ("Q23 끝 창 SE", '    se = bb["se"]                                        # Q23', '    se = math.hypot(ba["se"], bb["se"])  # Q23'),
  ("Q23 첫 창 SE 아님", '    se = bb["se"]                                        # Q23', '    se = ba["se"]                        # Q23'),
- ("Q23 2 × SE_끝", '    return {"pass": bool(abs(d) <= 2.0 * se), "nse":', '    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse":'),
+ ("Q23 2√2 × SE_끝 (지시 문구 2 × 로)", '    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse":',
+  '    return {"pass": bool(abs(d) <= 2.0 * se), "nse":'),
+ ("파일럿 생산 80 ps", "PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 80.0, 20.0", "PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 60.0, 20.0"),
+ ("파일럿 여유 검사", "    if after - need < PILOT_MIN_MARGIN_POINTS:", "    if False:"),
+ ("봉인 전 파일럿 여유", "    pm = pilot_margin_problem()\n    if pm:", "    pm = pilot_margin_problem()\n    if False:"),
  ("Q14 파일럿 버림 뒤 구간", '    m = th["t_ps"] > tr["discard_ps"] + 1e-9', '    m = th["phase"] == "prod"'),
  ("결정 원장 id 결속", "    if len(hit) != 1:", "    if False:"),
  ("카드 개정 3 결속", "    if card_q != tool_q:", "    if False:"),
