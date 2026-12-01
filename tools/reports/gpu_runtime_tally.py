@@ -27,6 +27,9 @@
   같은 GPU 에 동시에 돈 잡은 잡-시간이 겹쳐 더해진다 (그래서 점유를 합집합으로 따로 낸다) · 랭크·스레드 수를 모르면 1 로 세고 그 수를 밝힌다 ·
   시작 시각이 파일에 없으면 끝 − 실행시간으로 추정한다 · 계산 결과(에너지·물성)는 읽지 않는다 ·
   UMA 포논 (요약 json) · MP 조회 (CPU 몇 분) 는 세지 않는다 (출력에 실행 시간이 없다).
+  ⛔ 2026-12-01 사고: 런 폴더 안의 git worktree (판 고정 $R/src · dft_src_v2… · 저장소 통째) 가 품은 db/raw 사본 (옛 pw.out ·
+  anneal_results.json …) 을 체크아웃 시각 (11 월) 때문에 11 월 잡으로 셌다 — 2,857 잡 · GPU 7,091 h (카드 하나 · 720 h 창).
+  이제 '.git' 이 든 폴더 (소스 체크아웃) 와 'db/raw' 폴더 (저장소 원자료 사본) 는 내려가지 않고, 건너뛴 목록을 보고서에 찍는다.
 """
 import argparse
 import datetime as dt
@@ -50,6 +53,7 @@ TRACKS = [
     ("LPSCl@Li2S interphase (closed 09-15)", r"^(g1_li2s|li2s_layer)"),
 ]
 OTHER = "기타 (트랙 밖)"
+SKIPPED = []   # scan() 이 건너뛴 소스 체크아웃 · 저장소 원자료 사본 (보고서에 찍는다 — 조용히 버리지 않는다)
 PRUNE = re.compile(r"(\.save$|^tmp|^_tmp|^__pycache__$|^\.git$|^wfc)")
 MON = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 HEAD, TAIL = 65536, 262144
@@ -234,11 +238,22 @@ JSON_NAMES = ("ensemble_results.json", "run_meta.json", "result.json", "plan.jso
 def scan(roots, since, until, prune=PRUNE, own_uid=None):
     """기간과 겹치는 잡을 찾는다. own_uid 를 주면 출력 파일 주인이 다른 잡(다른 기계에서 옮겨 온 산출물)은 따로 모아 돌려준다."""
     jobs, foreign = [], []
+    SKIPPED.clear()
     for root in roots:
         if not os.path.isdir(root):
             continue
         for dirpath, dirnames, filenames in os.walk(root):
-            dirnames[:] = [d for d in dirnames if not prune.search(d)]
+            keep = []
+            for d in dirnames:
+                if prune.search(d):
+                    continue
+                full = os.path.join(dirpath, d)
+                if os.path.lexists(os.path.join(full, ".git")):          # git 체크아웃 (worktree · clone) — 저장소 사본이지 런이 아니다
+                    SKIPPED.append(("git checkout", os.path.relpath(full, root))); continue
+                if d == "raw" and os.path.basename(dirpath) == "db":     # 저장소 원자료 사본 (db/raw)
+                    SKIPPED.append(("db/raw copy", os.path.relpath(full, root))); continue
+                keep.append(d)
+            dirnames[:] = keep
             for fn in filenames:
                 p = os.path.join(dirpath, fn)
                 try:
@@ -372,6 +387,10 @@ def report(jobs, since, until, keys=3, title="GABIA GPU SERVER (RTX A6000)", for
           f"  done / stopped (EXIT) / unconverged / memory probe / running-or-cut : {st.get('done', 0)} / {st.get('stopped', 0)} / {st.get('unconverged', 0)} / {st.get('probe', 0)} / {st.get('running/cut', 0)}"
           + (f"  · failed {st['failed']}" if st.get("failed") else ""),
           f"  time read from files    : exact {s['n_jobs'] - s['approx_n']} · approx {s['approx_n']} (no end line yet — start→last write)", ""]
+    if SKIPPED:
+        ex = ", ".join(r for _, r in SKIPPED[:6]) + (" …" if len(SKIPPED) > 6 else "")
+        L += [f"> Skipped — source checkouts under the roots (git worktrees · repo raw-data copies — not runs, not counted)",
+              f"  {len(SKIPPED)} folders · {ex}", ""]
     if foreign:
         from collections import Counter
         fc = Counter(j["track"] for j in foreign)
@@ -621,6 +640,24 @@ def _selftest():
            and c1.get("status") == "done" and c2.get("status") == "unconverged" and c1.get("approx") and c1.get("gpu"), (c1, c2))
         t4 = report(j4, _day("2026-11-01"), _day("2026-12-01"))
         ck("보고서 잡 종류 줄에 UMA anneal 2", "UMA anneal 2" in t4, t4[:400])
+        # ⛔ 2026-12-01 사고 재현: 런 폴더 안 git worktree 의 db/raw 사본 · .git 없는 db/raw 사본은 잡이 아니다 (건너뛴 목록은 찍는다)
+        qe = ("     Program PWSCF v.7.4.1 starts on 10Sep2026 at 10:00:00\n     GPU acceleration is ACTIVE.\n"
+              "     PWSCF        :   1h CPU   1h 0m WALL\n   JOB DONE.\n")
+        w4("b2o3_bo_x/dft_src_v2/.git", "gitdir: /data/work/repo/.git/worktrees/dft_src_v2\n", ep("2026-11-14 10:00:00"))
+        w4("b2o3_bo_x/dft_src_v2/db/raw/old_neb/c444/pw.out", qe, ep("2026-11-14 10:00:00"))
+        w4("b2o3_bo_x/dft_src_v2/db/raw/b2o3_bo_stage1/anneal_results.json",
+           {"results": [{"name": "z", "status": "converged", "t_md_s": 9999.0, "t_relax_s": 1.0}]}, ep("2026-11-14 10:00:00"))
+        w4("b2o3_bo_x/plain_copy/db/raw/old/pw.out", qe, ep("2026-11-14 10:00:00"))
+        w4("b2o3_bo_x/dft_src_v3/.git", "gitdir: /data/work/repo/.git/worktrees/dft_src_v3\n", ep("2026-11-14 10:00:00"))
+        w4("b2o3_bo_x/dft_src_v3/runs/legacy/pw.out", qe, ep("2026-11-14 10:00:00"))   # db/raw 밖 — .git 규칙만 잡는다
+        w4("b2o3_bo_x/sp/real/pw.out", qe.replace("10Sep2026", "14Nov2026"), ep("2026-11-14 11:00:00"))
+        j5 = scan([R4], _day("2026-11-01"), _day("2026-12-01"))
+        r5 = sorted(j["rel"] for j in j5)
+        ck("⛔음성 git worktree · db/raw 사본 안의 출력은 잡이 아니다 (진짜 잡만 · 어닐 2 + pw 1)",
+           r5 == sorted([base + "#c1", base + "#c2", "b2o3_bo_x/sp/real/pw.out"]), r5)
+        t5 = report(j5, _day("2026-11-01"), _day("2026-12-01"))
+        ck("건너뛴 체크아웃 · 사본은 조용히 버리지 않고 보고서에 찍는다",
+           "Skipped" in t5 and "b2o3_bo_x/dft_src_v2" in t5 and "b2o3_bo_x/dft_src_v3" in t5 and "plain_copy/db/raw" in t5, t5[:600])
     print(f"{'✅' if bad == 0 else '⛔'} gpu_runtime_tally selftest {ok}/{ok + bad} 통과")
     return 0 if bad == 0 else 1
 
