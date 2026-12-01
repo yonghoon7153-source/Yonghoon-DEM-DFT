@@ -1,0 +1,34 @@
+{
+  "schema": "ops_runlog_v1",
+  "record_kind": "ops_runlog",
+  "id": "kgy_disk_reclaim_2026_12_01",
+  "date": "2026-12-01",
+  "machine": "kgy (RTX 3090 · 공유 기계)",
+  "track": "운영 (계산 결과 · 값 변화 없음)",
+  "citable": false,
+  "status": "DRY 대기 — 사용자 kgy 붙여넣기 (DRY · worktree 점검) → 지울 것 확정 → 실제 블록",
+  "절차": "kb/methodology/qe_disk_reclaim_2026_09_12.md — 파동함수만 지운다 · .out · charge-density · data-file-schema.xml · NEB .dat/.path 는 남긴다",
+  "앞_기록": "db/properties/kgy_disk_reclaim_2026_11_09.json (소유 범위 = ~/work 전체 + 저장소 사본 · 홈의 나머지는 안 건드림)",
+  "요청_사용자_원문": [
+    "kgy 몇gb 남았는지 확인하고 필요없는거는 지우자",
+    "dem 쪽은 dem한테 보여주고 알아서 지울게"
+  ],
+  "조사_2026_12_01": {
+    "df": "916G · 사용 792G · 여유 78G · 92 %",
+    "du_상위": "홈 708 G · work 291 G (runs 252 G — cei_gap_1027 96 · b2o3_site_dft_2026_11_23 72 · hj_s2a_1116 21 · hj_s2a_zro2_1117 16 · hj_md0_1117 14 · li3n_dft 12 · vgcf_hbn 9.1) · Yonghoon-DEM-DFT 37 G (tmp 23 · .git 9.2) · sdcp 117 · pa* 53 · apps 45 · .cache/pip 9.6 · conda pkgs 2.1",
+    "도는_잡": "tmux wad_s0 · wad_s0b (W_ad S0 · S0b · pw.x) · GPU 9,352 MiB",
+    "우리_옛_worktree": "wt_bsite_1123 · wt_ceigap_1030 · wt_cos2_1102 · wt_cv7main_1028 · wt_cv7read_1104 · wt_hj2a · wt_hj_md0 · wt_hj_md1 · wt_li2s2 · wt_li2s3 · wt_li2s3_q2 · wt_li2s3_tools · wt_ndbader_1030 · wt_ndq3p_1030 (wt_wad_s0 · wt_wad_s0b · lldvar · ymd-neb · lpsocl-331 · wad_v100_src 는 남김)",
+    "DEM_쪽": "사용자가 DEM 세션에 보여 주고 따로 지운다 — dem-* · pa* · ca1_cjstore · mpm_fig_wt · sdcp (주인 확인 안 함) 는 이 기록 밖"
+  },
+  "도구": {
+    "경로": "db/inputs/kgy_disk_reclaim_2026_12_01/reclaim_wfc.py",
+    "sha256": "e8e0ad7a2b6736daeb799c34b4f83e4a98a0b6b29036f099d260f9b5440eebae",
+    "11-09_판과_다른_것": "제외 목록: W_ad S0 런 폴더 (도는 중) · CEI cei_gap_1027 은 INCLUDE_CEI=1 일 때만 일반 규칙 (끝난 출력만) · li2s2 제외 뺌 (트랙 닫힘) · 기록 파일 ~/reclaim_wfc_2026_12_01.log",
+    "시험_가짜_홈_2026_12_01": "기본: CEI · S0 제외 · 미완 출력 건너뜀 · 끝난 런 지울 예정 ✓ / INCLUDE_CEI=1: 끝난 CEI 의 outdir *.wfcN + .save/wfc* 지움 · charge-density 남음 ✓ / 실제 실행: 남겨야 할 4 개 중 없어진 것 0 ✓"
+  },
+  "사용자_판단_항목": {
+    "CEI cei_gap_1027": "11-09 에는 판독 전이라 뺐다 · 출력은 11-02 회수 (db/raw/cei_product_gap_2026_10_27/kgy_results_1102) · 판독은 출력 · DOS 파일 · 전하밀도로 한다 (nscf 다시도 전하밀도에서) — 권고: 켠다 (INCLUDE_CEI=1)",
+    "li3n_dft · Yonghoon-DEM-DFT/tmp (7 월)": "11-09 '사용자 판단 전엔 그대로' · 미완 출력 · 짝 출력 없음 때문에 일반 규칙이 건너뛴다 — 지우려면 닫힘 목록에 넣는다 (파동함수만 · 전하밀도 · 출력은 남음)",
+    "b2o3_site_dft_2026_11_23": "sp_read_v2.json 아직 회수 안 함 (b2o3 런로그) — 이 도구는 json · 출력을 안 지운다 · 회수는 따로"
+  }
+}
