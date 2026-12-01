@@ -3,7 +3,7 @@ title: AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스�
 date: 2026-12-01
 updated: 2026-12-02
 tags: [avi, video, handoff, hj01, tts, skill]
-status: 1 차 ZIP 보냄 12-02 (sha256 ad704c0d… · 131 MB · 804 파일) · 2 차 ZIP = 검사 덧붙임 · TTS 비교 끝나면
+status: ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682… · 212 MB · 915 파일 · ZIP 1 을 대신함) · hj01 최종 r13 · 승인 ① ② 받음
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -115,3 +115,4 @@ evidenceScope: user-original
 
 - 2026-12-01 밤: 목록 작성 (hj01 = r12c 렌더 마무리 중 · 비교 환경 설치 시작).
 - 2026-12-02 00:4x: **1 차 ZIP 보냄** — `avi_hj01_handoff_zip1_2026_12_02.zip` · sha256 `ad704c0d36acb960ef9955fdc140c7cc94dca40dc9725520c0bb4dd88dfb4116` · 804 파일 (A 278 · B 197 · C 324) · 뺀 것은 ZIP 안 `SKIPPED.tsv` · hj01 최종 = r12 (`3a129372…` · 637 s) · 빌더 = scratch `handoff_scripts/build_zip1.py` (2 차도 같은 꼴).
+- 2026-12-02 01:5x: **최종 인계 ZIP 보냄** — `avi_hj01_handoff_final_2026_12_02.zip` · sha256 `a25b7682ffd94342bdd275c429e6a1dd33baf794b7464afa8197e2e7d24c85b2` · 915 파일 (A 304 · B 223 · C 382 · 뿌리 6) · ZIP 1 을 대신함 · hj01 최종 = r13 (`4037c60d…` · 635.70 s) · 승인 ① (*'이거말고는 괜찮아 수정하고 승인'*) · 승인 ② (*'승인이야'* · 꾸러미 `2a89718e…` · 시청자 대본 `1ee4a597…` · 문헌 넷 더한 판) · 목소리 결정 (공개판 문정 · 내부판 Melo) · 스킬 고칠 거리 여덟 (`SKILL_FIXES.md`) · 빌더 scratch `handoff_scripts/build_final.py`.
