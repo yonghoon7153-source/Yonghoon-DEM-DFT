@@ -7,7 +7,7 @@ letter: FC
 track: wad
 channel: agy
 kind: prompt
-status: 보낼 글 (사용자가 agy 에 보낸다) · Codex 는 토큰이 열리면 같은 글 · 회신 대기
+status: 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md · Codex 는 토큰이 열리면 같은 글
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -106,4 +106,4 @@ For each question give a verdict (OK / change / ill-posed) and a severity:
 Energy or W values (none exist yet), the DFT stage, literature comparisons.
 
 ---
-_이 아래는 보내지 않는다 (기록)._ 처분은 회신 반입 뒤 `claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_xx.md`.
+_이 아래는 보내지 않는다 (기록)._ 회신 `agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` · 처분 `claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md`.
