@@ -15276,7 +15276,7 @@
    "schema_version": 2,
    "kind": "estimand_amendment",
    "scope": "lpscl.li_site_occupancy.tetrahedral",
-   "slot": "li_tetra_site_occupancy_comp1_modelc",
+   "slot": "li_tetra_site_occupancy_amend1_ew_tool_rules",
    "applies_to": {
     "systems": [
      "comp1",
@@ -15296,7 +15296,7 @@
    "title": "③ 사면체 자리 카드 개정 1 — agy EW 반영 (G1b 골격 음이온 · modelc 2×2×1 분석 타일링 · G2 겹침 0 · q(r) Δt 고침 · 설정 대조 새/옛 런 · 판독 규칙 시드 3 + 하한 · 800/1000 K 100 ps · 교란 문장)",
    "statement": "카드 키 '⏩_개정_1_EW_반영_2026_12_01' 이 내용이다 — 결과 전 · 판독 0 건. 원 결정 D-2026-12-01-li-tetra-site-occupancy 의 문구는 봉인 그대로 두고 이 개정이 덮는다.",
    "rationale": "agy EW (GO 조건부 · P1 일곱) 를 칸마다 우리가 점검해 받아들였다 · 엇갈림 하나 (옛 modelc 궤적의 기록 규칙) 는 사용자가 정했다 · gabia 실측으로 800 · 1000 K 궤적이 100 ps 임이 드러났다.",
-   "decision_state": "proposed",
+   "decision_state": "active",
    "record_kind": "estimand_amendment",
    "results_seen": false,
    "exploratory": true,
@@ -15308,7 +15308,10 @@
    ],
    "user_decisions_2026_12_01": {
     "옛_런_기록": "기록 계보로 확인 (Recommended)",
-    "잡음_하한": "자료 규칙 (Recommended)"
+    "잡음_하한": "자료 규칙 (Recommended)",
+    "G6_네_묶음_n8_미만": "네 묶음 (P · 결합 S · 자유 S · Cl) 을 원자 8 개 미만까지 다 판정 — 그대로 (권고 · 더 엄격) · 사용자 12-01 저녁 '다 권고대로'",
+    "옛_런_러너_판": "git 기록이 10-20 (5fcea55e6) 부터라 그 판을 '그때 판' 으로 쓴다 — 받아들임 (권고 · 드라이버 줄이 모든 판에서 같고 원장 기록과 맞다)",
+    "G1b_1.5_Å": "카드 값 그대로 · 1000 K 에서 진동 꼬리로 멈추면 그 온도는 '못 함' · 감도가 머리 판정을 낮출 때는 가장 약한 판정까지 내려 읽는다 (권고)"
    },
    "track": {
     "name": "우리 DFT 기준선",
@@ -15322,15 +15325,33 @@
      "session": "본 세션 claude/friendly-meitner-lldvar"
     }
    ],
-   "_note": "proposed — 도구 고침 (결과 전 커밋) 뒤 사용자 비준을 받는다. 사용자가 이미 정한 두 칸은 user_decisions_2026_12_01 에 적었다.",
+   "_note": "active — 사용자 비준 2026-12-01 저녁 · 원 결정과 다른 슬롯 (개정 몫)",
    "status_history": [
     {
      "at": "2026-12-01",
      "state": "proposed",
      "by": "claude",
      "note": "agy EW 처분 + 사용자 결정 둘 (AskUserQuestion) 반영"
+    },
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (우리 DFT 기준선 · 1저자 = 사용자)",
+     "note": "비준 (결과 전 · 판독 0 건) — 사용자 2026-12-01 저녁 '위에거 다 권고대로 해줘' (결과 전 · 계산 0 건) · 도구가 정한 세 칸도 권고대로"
     }
-   ]
+   ],
+   "tool_commit": "c03ef69e1 (selftest 333 · 변이 전수 250/250 빨강) · 노트 d7b3bf8ef kb/projects/li_tetra_site_kgy_block0_2026_12_01.md",
+   "status": "active",
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T10:30:22Z",
+    "commit": "6e691701212d671089e3ff55a65d2ecc825c579b",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 저녁 '위에거 다 권고대로 해줘' (결과 전 · 계산 0 건)",
+    "decision_digest": "sha256:3de4cff4a6695fdfe5cf64a61bc5813b11d5da7f6dc430a0f8f35657ff396d57"
+   }
   },
   {
    "id": "D-2026-12-01-space-k1-lpscl-alpha-t",
@@ -15707,6 +15728,70 @@
     "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
     "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)'",
     "decision_digest": "sha256:09eb2ea74fd86908b541c882603b7b4a0edaa90f13fc6f4d4c2a5dc2e8c1432a"
+   }
+  },
+  {
+   "id": "D-2026-12-01-cascade-bundle3c-space-addendum1",
+   "schema_version": 2,
+   "kind": "amendment",
+   "scope": "cascade.screening.space_bundle3c.axis7",
+   "slot": "cascade_bundle3c_space_addendum1_tool_choices",
+   "applies_to": {
+    "systems": [
+     "lpscl",
+     "bundle2_designs",
+     "li_side_products"
+    ],
+    "tasks": [
+     "cascade_axis7_product_bvse"
+    ],
+    "methods": [
+     "bvlain-0.25.1"
+    ],
+    "use_cases": [
+     "internal"
+    ]
+   },
+   "title": "cascade 묶음 3C (우주) 덧붙임 1 (결과 전) — 카드가 정하지 않아 도구가 정한 일곱 칸 · 도구 기본 둘은 기록만",
+   "statement": "덧붙임 파일 db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json 이 내용이다 — 결과 전 · ⑦ 계산 0 건. 카드 파일은 봉인 · 블록이 sha256 으로 묶어 고치지 않는다 · 최종 봉인 때 이 파일 sha256 을 같이 적는다.",
+   "rationale": "⑦ 도구 (a32d6e198) 가 카드를 코드로 옮기며 카드가 정하지 않은 칸 아홉을 권고값으로 짰다 — 판정에 닿는 일곱은 결과 전에 비준하고, 운영 기본 둘은 기록만 한다.",
+   "decision_state": "active",
+   "record_kind": "amendment",
+   "results_seen": false,
+   "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
+   "addendum_file": "db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json",
+   "addendum_sha256": "ba078d502bbb4e35b072cb8bd7ad451d01c6adb4c1df3ca8ca793128cc997d16",
+   "amends": "D-2026-12-01-cascade-bundle3c-space",
+   "track": {
+    "name": "우주배터리",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "status": "active",
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (우주배터리 · 1저자 = 사용자)",
+     "note": "비준 (결과 전) — 사용자 2026-12-01 저녁 '위에거 다 권고대로 해줘' (결과 전 · 계산 0 건)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T10:30:22Z",
+    "commit": "6e691701212d671089e3ff55a65d2ecc825c579b",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 저녁 '위에거 다 권고대로 해줘' (결과 전 · 계산 0 건)",
+    "decision_digest": "sha256:8c069f5be320c2a8d95ce05f20ea133265f0fa5a73d73073a18bc0d49858cc0f"
    }
   },
   {

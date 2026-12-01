@@ -1,0 +1,38 @@
+{
+ "title": "cascade 묶음 3C (우주) 덧붙임 1 — 카드가 정하지 않아 도구가 정한 칸 (결과 전 · ⑦ 계산 0 건)",
+ "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
+ "card_sha256_at_addendum": "244687462671813352e8e1a1931f0212d0e76e83194ce8de8305947ca523d4d7",
+ "why_separate_file": "카드 파일은 봉인 1 단계 (prereg_seal_stage1) · gabia 블록 1 이 sha256 으로 묶는다 — 카드를 고치면 묶음이 깨진다 (12-01 W_ad 선례: 사전등록에 덧붙임을 적고 도구 결속을 안 고쳐 두 기계의 블록이 ③ 에서 멈췄다). 그래서 덧붙임은 이 파일 + 결정 항목으로 두고, 최종 봉인 (--bundle3c_seal_finalize) 때 이 파일 sha256 을 같이 적는다.",
+ "근거": "사용자 2026-12-01 저녁 '위에거 다 권고대로 해줘' (결과 전 · 계산 0 건) · 도구 노트 kb/projects/cascade_bundle3c_axis7_blocks_2026_12_01.md '카드가 정하지 않아 코드가 정한 것' 1–9",
+ "tools_sha256": {
+  "tools/cascade/product_bvse_bvlain.py": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+  "tools/cascade/analyze_cathode_reactivity.py": "32884173657acd4e562d3e8c864abc1c78cfa54c3300fa9a0c025d89c1662628",
+  "tools/oxidation/interface_reactivity_v2.py": "36b8091b3a9adc09c867a4b527594b5d693bb2e1332d904d6bc758d4d15e0625"
+ },
+ "decided": {
+  "1_Python_패치_판": "3.13.x 허용 — lock 기록은 3.13.18 · 러너는 3.13 을 요구하고 전체 판을 manifest 에 적는다 · G0 거부 조건은 카드대로 (pip freeze · data 해시)",
+  "2_τ_반값": "'0.01 eV 로 반올림' 의 정확한 Decimal 중간점은 ROUND_HALF_UP (올림)",
+  "3_G4_G7_판": "네 판 모두에 건다 (원문은 lo · hi 두 판 — 1등이 네 판 모두에서 이겨야 하므로 판마다 갈려야 한다)",
+  "4_+w_비교": "공동 1등 하나하나에 식대로 '≥ +w' (본문 '넘게' 와 식 '≥' 가 달라 식을 따른다)",
+  "5_기준_물질_실행_실패": "k = 200 뒤 이웃 부족 · 오류 → G6 두 셀 대조를 못 하므로 멈춤 (닫힘 아님)",
+  "6_과산화_O⁻": "§3b 그대로 — BVAnalyzer 에서 O⁻ 금지 → 산화수 실패 (U-oxi · ⑦ 이 ⑧ 보다 앞) · Li 금속 쪽 산물에는 없을 것",
+  "7_원장_봉인_해시_자리": "결정 D-2026-12-01-cascade-bundle3c-space 의 ratification.prereg_seal_final_sha256 — 최종 봉인 뒤에 적는다"
+ },
+ "tool_defaults_recorded_not_knobs": {
+  "8_메모리_가드": "운영 · 물리 설정 아님 — 어림 = 격자점 × k × 100 B · 총량 90 % 초과 → U-run '메모리 한계' · 남은 것 부족 · 자식 신호 → 기록 없이 멈춤 (도구 기본 그대로)",
+  "9_판마다_모름": "거의 겹치는 kink · φ_U 는 판마다 본다 · ρ 를 못 내면 '독립 승자 없음' 쪽 · τ± 1등에는 G4 · G7 을 다시 걸지 않는다 (표지) (도구 기본 그대로)"
+ },
+ "precount_note": "카드 §8 미리 세기 (M 20 · B0 12) 와 도구 셈 (M 19 · B0 13) 이 Si 한 종 다르다 — 규칙대로 (묶음 2 등급 narrow · MP 갭 0.61 eV · Li 없음 → B0) 센 도구 쪽이 맞다 · 카드가 'G2 에서 도구가 다시 센다' 고 적은 자리이고 판정 손잡이가 아니다",
+ "fetch_done": {
+  "at": "2026-12-01 저녁 gabia (사용자 블록 1)",
+  "items": 27,
+  "verdicts": {
+   "ok": 27
+  },
+  "mp_db": "2026.09.28 → 2026.09.28",
+  "fetch_log_sha256": "5b393eaef6b9a7347e7ba95742af56f1c88a612bb80b29da0e9b894bb2f5e091",
+  "structures_files": 54,
+  "note": "값 없음 · 커밋은 사용자 gabia 푸시 줄"
+ },
+ "status": "active (사용자 비준 2026-12-01 저녁)"
+}

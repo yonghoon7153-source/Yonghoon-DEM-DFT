@@ -102,6 +102,9 @@ B=claude/friendly-meitner-lldvar; MAIN=/data/work/repo; W=/data/work/wt_3c_axis7
 
 ## 푸시 줄 — gabia (블록 1 이 `== 끝` 일 때만 · 인증을 묻는다 · 뒤에 아무것도 두지 않는다)
 
+> ⏩ **12-01 저녁 실제로 드린 줄** — 블록 1 은 끝 (27 항목 ok · 구조 54 · fetch_log 5b393eae…). W_ad Li₃Ag 세 파일 (gabia `wt_wad_u` 에서 받은 것) 을 이 worktree 로 옮겨 같이 커밋하고, `git fetch origin <branch> && git rebase FETCH_HEAD` 로 그사이 올라간 판 위에 얹은 뒤 push 하는 한 줄로 바꿨다 (push 가 맨 끝). 아래 원래 줄은 기록으로 둔다.
+
+
 ```bash
 cd /data/work/wt_3c_axis7 && git add db/raw/cascade_axes_bundle3c_* && git commit -q -m "cascade bundle 3C: structures fetched in one run (fetch_log + structures, no bvlain, card 3b step 1)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs" && git push origin HEAD:claude/friendly-meitner-lldvar
 ```
@@ -140,6 +143,9 @@ watch -n 30 'cd /data/work/wt_3c_axis7 && tmux ls 2>/dev/null | grep b3c; /data/
 ```
 
 ## 카드가 정하지 않아 코드가 정한 것 — 질문 (권고)
+
+> ⏩ **12-01 저녁 — 사용자 '위에거 다 권고대로 해줘'** → 1–7 비준 = 덧붙임 파일 `db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json` · 결정 `D-2026-12-01-cascade-bundle3c-space-addendum1` (active · 카드 파일은 안 고친다 — 봉인 · 블록이 sha256 으로 묶는다) · 8–9 는 도구 기본으로 기록만 · 최종 봉인 때 덧붙임 sha256 을 같이 적는다.
+
 
 1. **Python 패치 판** — lock 기록은 3.13.18 · gabia conda 는 3.13.x 일 것. 러너는 3.13 을 요구 (G0 의 거부 조건은 카드대로 pip freeze · data 해시) 하고 판을 적는다. 권고: 3.13.x 허용.
 2. **τ 반올림의 반값** — '0.01 eV 로 반올림' 만 있다 → 정확한 Decimal 중간점에 ROUND_HALF_UP. 권고: 그대로.
