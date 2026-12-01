@@ -15446,6 +15446,73 @@
    }
   },
   {
+   "id": "D-2026-12-01-space-k1-lpscl-alpha-t-amend3",
+   "schema_version": 2,
+   "kind": "estimand_amendment",
+   "scope": "space_battery.k1.thermal_expansion",
+   "slot": "space_k1_lpscl_alpha_t_amend3_open_choices",
+   "applies_to": {
+    "systems": [
+     "comp1 (Li6PS5Cl · comp1_V0_k444 · 2×2×2 416 원자)"
+    ],
+    "tasks": [
+     "thermal_expansion",
+     "npt_md"
+    ],
+    "methods": [
+     "UMA uma-s-1p1 omat · 등방 MTK NPT (Nosé–Hoover 사슬)",
+     "Langevin NVT 압력 길 (대조)",
+     "QE PBE USPP 응력 대조 (52 원자 스냅숏)",
+     "UMA 조화 포논 QHA 비 (ase.phonons)"
+    ],
+    "use_cases": [
+     "internal",
+     "space_battery_track"
+    ]
+   },
+   "title": "K1 α(T) 카드 개정 3 (결과 전) — 열린 질문 일곱 결정 · Q14 파일럿 과도 두 번 실패 = 캠페인 멈춤 · Q23 과도 판정 |Δ| ≤ 2√2 × SE_뒤창 · 파일럿 100 ps",
+   "statement": "카드 키 '⏩_개정_3_열린_질문_일곱_2026_12_01 (결과 전 · 계산 0 건)' 이 내용이다 — 결과 전 · 계산 0 건. Q1 G8 이름표 = 개정 2 글자대로 · Q2 G8 B_T = C2 NVT · Q3 대조 런 길이 (C1 · C3 20 + 200 · C2 20 + 140 · C4–C6 20 + t_prod · G8 UMA 20 + 200 ps) · Q5 담금질 50 ps · Q12 파일럿 333.15 K · Q14 버림을 한 번만 두 배 (20 → 40 ps) · 그래도 떨어지면 α(T) 캠페인 전체 멈춤 (파일럿 뒤 어떤 잡도 시작하지 않음 · 새 사용자 결정) · Q21 학교 3090 × 3 도 처음엔 직렬 큐 하나 · Q23 두 창 모두 뒤 창 블록 SE · |평균(버림 뒤 첫 20 ps) − 평균(마지막 20 ps)| ≤ 2√2 × SE_뒤창 · 파일럿 = 평형 20 + 생산 80 = 100 ps (버림 40 뒤 6,000 점 = 창 최소 4,000 + 여유 2,000). 원 결정 · 개정 1 · 2 의 문구는 봉인 그대로.",
+   "rationale": "도구 (k1_alpha.py) 가 카드를 코드로 옮기며 남긴 열린 질문 22 가운데 일곱과, 그 과정에서 나온 Q14 읽기 문제 · Q23 (과도 판정 SE) 을 결과 전에 정한다. 합성 시험: 1.5 % 기울기 과도 첫 판정 통과 18/30 → 0/30 · 과도 없는 거짓 멈춤 τ_V 0.1 · 1 · 2 ps 에서 2.8 · 11.4 · 18.3 % (멈춤은 데이터 손실이 아니라 새 사용자 결정 자리).",
+   "decision_state": "active",
+   "record_kind": "estimand_amendment",
+   "results_seen": false,
+   "card": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json",
+   "amends": "D-2026-12-01-space-k1-lpscl-alpha-t",
+   "tool_commits": "5980e94b1 · c283913e4 · 0ec4fcaae (k1_alpha 185 · 드라이버 48 · 변이 하네스 6 · 도구의 결정 id 를 원장 id 로 고침)",
+   "open_questions_left": "Q4 · Q6 · Q7 · Q8 · Q9 · Q10 · Q11 · Q13 · Q15 · Q16 · Q17 · Q18 · Q19 · Q20 · Q22 (권고값으로 돌고 판독 기록에 '미정')",
+   "track": {
+    "name": "우주배터리",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "status": "active",
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (우주배터리 · 1저자 = 사용자)",
+     "note": "비준 (결과 전) — 사용자 2026-12-01 저녁 세 번 '권고대로' — ① 먼저 정할 일곱 (Q1 · Q2 · Q3 · Q5 · Q12 · Q14 · Q21) ② Q14 '그 온도' = 캠페인 전체 멈춤 · Q23 뒤 창 SE ③ Q23 기준식 2√2 × SE_뒤창 · 파일럿 +20 ps (결과 전 · 계산 0 건)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T11:48:19Z",
+    "commit": "0ec4fcaaeccad9ae86d6c5baad885215de5c1519",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 저녁 세 번 '권고대로' — ① 먼저 정할 일곱 (Q1 · Q2 · Q3 · Q5 · Q12 · Q14 · Q21) ② Q14 '그 온도' = 캠페인 전체 멈춤 · Q23 뒤 창 SE ③ Q23 기준식 2√2 × SE_뒤창 · 파일럿 +20 ps (결과 전 · 계산 0 건)",
+    "decision_digest": "sha256:03197829676b9984d26e01ef7b2ab7f0b6692b95fac94a7f67a8b2bc88468751"
+   }
+  },
+  {
    "id": "D-2026-12-01-wad-agc-li-interfaces-prereg",
    "schema_version": 2,
    "kind": "estimand_prereg",
