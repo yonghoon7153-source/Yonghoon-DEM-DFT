@@ -39,8 +39,10 @@ declare -A V0
 V0[b2o3]=$REPO/db/structures/b2o3_relaxV0.xyz        # 128-atom
 V0[modelc]=$REPO/db/structures/modelc_V0_k663.xyz    # 62-atom
 # comp1 (2026-12-01) — 카드 db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json (D-2026-12-01-li-tetra-site-occupancy)
-#   의 comp1 궤적용. 기본 SYSTEMS 에는 안 넣는다 — 카드대로 SYSTEMS=comp1 PROD_PS=200 SEEDS='2 3 4' 를 주고
-#   OUTROOT 는 따로 (예: ~/work/runs/highT_reseed_traj_comp1 · md_run_ledger '같은 경로 이름 · 다른 내용' 경고).
+#   의 comp1 궤적용. 기본 SYSTEMS 에는 안 넣는다 — SYSTEMS=comp1 SEEDS='2 3 4' 를 주고 OUTROOT 는 따로
+#   (예: ~/work/runs/highT_reseed_traj_comp1 · md_run_ledger '같은 경로 이름 · 다른 내용' 경고).
+#   개정 1 Q7 (D-2026-12-01-li-tetra-site-occupancy-amend1): 단계 1 = TEMPS=600 PROD_PS=200 · 단계 2 = TEMPS='800 1000'
+#   PROD_PS=100 (modelc 기존 궤적과 같은 길이) — 두 단계는 생산 길이가 달라 한 호출에 섞지 않는다 (아래 comp1 가드).
 V0[comp1]=$REPO/db/structures/comp1_V0_k444.xyz      # 52-atom · cubic 10.055 Å
 
 # ── 가드 1: 중복 실행 (flock 만 쓴다) ────────────────────────────────────────
@@ -109,16 +111,23 @@ for _s in $SYSTEMS; do
 done
 # ── comp1 가드 (2026-12-01 · 카드 li_tetra_site_occupancy) — 카드 설정 밖이면 GPU 를 쓰기 전에 멈춘다 ─────────────
 #   카드 §6: 저장 간격 · 생산 길이 · 시드가 하나라도 다르면 그 런은 비교에서 빠진다 (판독 도구가 excluded 로 적는다).
-#   아래 600 K 가드는 TEMPS 가 정확히 "600" 일 때만 걸려서, 2 단계 TEMPS='800 1000' 에 PROD_PS 를 빠뜨리면 100 ps 로
-#   돈다 — 그래서 comp1 은 여기서 따로 본다. SYSTEMS 에 comp1 이 없으면 (modelc · b2o3) 이 블록은 아무것도 안 한다.
+#   개정 1 Q7 (2026-12-01): 600 K = PROD_PS 200 · 800 / 1000 K = PROD_PS 100 (modelc 기존 궤적과 같은 길이) — 온도마다
+#   길이가 달라 한 호출에 섞지 않는다. 아래 일반 600 K 가드는 TEMPS 가 정확히 "600" 일 때만 걸리므로 comp1 은 여기서
+#   온도마다 따로 본다. SYSTEMS 에 comp1 이 없으면 (modelc · b2o3) 이 블록은 아무것도 안 한다.
 case " $SYSTEMS " in
   *" comp1 "*)
     [ "$SYSTEMS" = "comp1" ] || { echo "⛔ comp1 은 혼자 돌린다 (SYSTEMS=comp1 · 따로 둔 OUTROOT) — 지금 '$SYSTEMS'"; exit 1; }
-    [ "${PROD_PS:-100}" = "200" ] || { echo "⛔ comp1 은 카드대로 PROD_PS=200 이다 (지금 ${PROD_PS:-100})"; exit 1; }
+    _c1_600=0; _c1_hi=0
+    for _v in ${TEMPS:-800 1000}; do case "$_v" in 600) _c1_600=1 ;; 800|1000) _c1_hi=1 ;;
+      *) echo "⛔ comp1 온도는 카드의 600 800 1000 만 (지금 $_v)"; exit 1 ;; esac; done
+    [ "$_c1_600$_c1_hi" != "11" ] || { echo "⛔ comp1 은 600 K (200 ps) 와 800 · 1000 K (100 ps) 를 한 호출에 섞지 않는다 (개정 1 Q7) — 지금 TEMPS='${TEMPS:-800 1000}'"; exit 1; }
+    if [ "$_c1_600" = 1 ]; then
+      [ "${PROD_PS:-100}" = "200" ] || { echo "⛔ comp1 600 K 는 PROD_PS=200 이다 (개정 1 Q7 · 지금 ${PROD_PS:-100})"; exit 1; }
+    else
+      [ "${PROD_PS:-100}" = "100" ] || { echo "⛔ comp1 800 · 1000 K 는 PROD_PS=100 이다 (개정 1 Q7 · 지금 ${PROD_PS:-100})"; exit 1; }
+    fi
     [ -z "$SUPERCELL" ] || { echo "⛔ comp1 은 원본 셀이다 (카드 1b · SUPERCELL 을 비운다)"; exit 1; }
     for _v in $SEEDS; do case "$_v" in 2|3|4) : ;; *) echo "⛔ comp1 시드는 카드의 2 3 4 만 (지금 $_v)"; exit 1 ;; esac; done
-    for _v in ${TEMPS:-800 1000}; do case "$_v" in 600|800|1000) : ;;
-      *) echo "⛔ comp1 온도는 카드의 600 800 1000 만 (지금 $_v)"; exit 1 ;; esac; done
     case "$(basename "$OUTROOT")" in *comp1*) : ;;
       *) echo "⛔ comp1 OUTROOT 는 따로 둔다 (이름에 comp1 · 예 \$HOME/work/runs/highT_reseed_traj_comp1)"
          echo "   md_run_ledger '같은 경로 이름 · 다른 내용' — highT_reseed_traj 는 kgy b2o3 · gabia modelc 다"; exit 1 ;;
@@ -167,6 +176,21 @@ for SYS in $SYSTEMS; do
       --equilib_ps 5 --prod_ps ${PROD_PS:-100} --timestep_fs 2.0 --friction 0.02 \
       --save_fs 100 --fit_window_ps 2 50 --seed ${S} --save_traj \
       --uma_model uma-s-1p1 --uma_task omat --device "$DEVICE"
+    # ── comp1 만 (2026-12-01 · 카드 개정 1 Q5) — 드라이버는 run_meta.json 을 호출마다 <OUT>/s<N>/ 에 **덮어쓴다**.
+    #   단계 2 (800 · 1000 K · 100 ps) 를 같은 OUTROOT 에서 돌리면 단계 1 (600 K · 200 ps) 런의 시드 · 평형 기록이 사라지고,
+    #   판독 도구 (tools/ionic/tetra_site_occupancy.py) 는 '이 런의 호출 기록' 이 없는 런을 뺀다. 그래서 이 호출이 낸
+    #   T<K>/traj.xyz 옆에 그 호출의 run_meta.json 사본을 둔다 (traj 가 사본보다 새것일 때만 — 건너뛴 (resume) 온도는 그대로).
+    if [ "$SYS" = comp1 ]; then
+      _rm="$OUTROOT/${SYS}/s${S}/run_meta.json"
+      for _t in ${TEMPS:-800 1000}; do
+        _td="$OUTROOT/${SYS}/s${S}/d0.00_cfg0/T${_t}"
+        [ -f "$_td/traj.xyz" ] || continue
+        if [ ! -f "$_td/run_meta.json" ] || [ "$_td/traj.xyz" -nt "$_td/run_meta.json" ]; then
+          if [ -f "$_rm" ]; then cp "$_rm" "$_td/run_meta.json"; echo "  run_meta.json 사본 → $_td/"
+          else echo "  ⚠ $_rm 가 없다 — $_td 의 호출 기록을 못 남겼다 (판독에서 빠진다)"; fi
+        fi
+      done
+    fi
   done
 done
 fi
