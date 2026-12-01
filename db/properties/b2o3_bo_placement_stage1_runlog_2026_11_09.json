@@ -928,5 +928,11 @@
   "대조": "로컬 SHA256SUMS 78 ✓ · site_census.json 32 개의 n_events · verdict · dt 0.1 ps · total 400 ps = 판독 로그 (결과 파일 표) 와 32/32 같음 · β 로그 4 개에 Li 값 문자열 (D_Li · MSD_Li) 0",
   "결과_파일에_붙임": "런마다 원소별 사건 · S · Cl β (기록 · 판정 아님) → db/properties/b2o3_bo_stage11b_framework_result_2026_11_29.json (status 회수 끝)",
   "by": "claude · 2026-11-29"
+ },
+ "12단계_개정_7_비준_2026_12_01 (결과 전 · 계산 0 건)": {
+  "결정": "D-2026-12-01-b2o3-bo-placement-amend7-es (active · 사용자 12-01)",
+  "내용": "12a/12b 운영값 · 도구 지문 (b2o3_bo_dft_es.py dfdb6e44 · run_sei_dft.sh b99c3880) · DFT 합계 상한 230 GPU-h · 기계 gabia (원래 순서 · kgy 안 씀)",
+  "kgy_검토": "kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md — 여유 0.5–2 GB 어림 · 블록은 기록만 (사용자 'gabia 빈 뒤 (원래 순서)')",
+  "다음": "11b 이어 돌리기 → 2 번 후보 이완 셋 (도구 b2o3_bo_dft_relax2.py 아직 없음) → 12a/12b gabia 블록 (새로)"
  }
 }
