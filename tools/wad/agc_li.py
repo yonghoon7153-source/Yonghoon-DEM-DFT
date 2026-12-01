@@ -2,7 +2,8 @@
 """agc_li.py — W_ad Ag–C 층 계면 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤) **U 단계** (UMA + D3 · 모든 쌍 · 모든 겹침 위치) + **S0** bulk 격자 (DFT 고정셀 EOS).
 
 카드 db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json (개정 1–3) · 세부 사전등록 PREREG (아래 · sha256 결속 · 덧붙임 1 · 2 포함) · 결정
-D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-prereg-addendum1 · -addendum2 (active) · 공존 예외 D-2026-12-01-gabia-uma-coexist-bsite-wad-u (러너가 검사).
+D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-prereg-addendum1 · -addendum2 (active) · 공존 예외 D-2026-12-01-gabia-uma-coexist-bsite-wad-u (러너가 검사) ·
+덧붙임 4 (따로 파일 ADDENDUM4_FILE · sha256 결속 · 결정 D-2026-12-02-wad-agc-li-prereg-addendum4 — check_addendum4 가 다시 재기 · 합치기 · 합친 격자 읽기 전에 본다).
 
     python3 tools/wad/agc_li.py --selftest                                         # 모의 계산기 (LJ) · 합성 원자료 · 음성 경로
     # S0 — kgy · QE GPU · 고정셀 EOS (사전등록 §8 S0) · 실행은 tools/doping/run_force_check_scf.sh
@@ -11,6 +12,11 @@ D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-
     # S0b — kgy · Li₃Ag 만 따로 (덧붙임 2 ④ · 같은 함수 · 같은 설정 · 원시 4 원자 · 부피 ±6 % 7 점) · 폴더 이름은 's0b'
     python3 tools/wad/agc_li.py --s0b_inputs --out <RUN>/s0b --pseudo_dir <dir> --li3ag_dir db/structures
     python3 tools/wad/agc_li.py --s0b_collect <RUN>/s0b --out <s0b_lattice.json>  # 게이트만
+    # 덧붙임 4 — S0 · S0b 창을 옮겨 한 번 더 (kgy · 결과 전 · 한 번만 · 다시 잴 상 · 새 가운데는 규칙 ① ② 로만 · 같은 함수 · 같은 설정)
+    python3 tools/wad/agc_li.py --s0_recenter <RUN>/s0 --out <RUN>/s0r --pseudo_dir <첫 판과 같은 dir> --lattice <s0_lattice.json> [--dry_run]
+    python3 tools/wad/agc_li.py --s0_recenter <RUN>/s0b --out <RUN>/s0br --pseudo_dir <dir> --lattice <s0b_lattice.json> --li3ag_dir db/structures [--dry_run]
+    python3 tools/wad/agc_li.py --s0r_collect <RUN>/s0r --out <s0r_lattice.json>    # 게이트만 · 새 점만 (--s0br_collect 도 같다)
+    python3 tools/wad/agc_li.py --s0_merge <s0_lattice.json> <s0r_lattice.json> --out <s0_lattice_merged.json>   # 모든 상 PASS 일 때만 종료 0 (S0b 도 같은 꼴)
     # Li₃Ag — gabia uma env (mp_api · 키 = 환경변수 MP_API_KEY · 찍지 않는다)
     python3 tools/wad/agc_li.py --fetch_li3ag --out_dir db/structures
     python3 tools/wad/agc_li.py --li3ag_report --li3ag_dir db/structures           # 기하만 (규칙 (a) 덧붙임 2 판정 · 바탕 (110) 면 · d_hkl)
@@ -44,7 +50,12 @@ B8a (덧붙임 2): 규칙 (a) = 아핀 사상 주 늘림 ≤ 1 % · 모든 원�
    B8a 의 {110} 고르기는 바탕 축 (데카르트 x · y 쪽) 에서 결정적으로 하나 — 점군이 m-3m 보다 낮은 질서면 {110} 변형들이 같지 않다 (Li₃Ag Fm-3m 은 같다) ·
    덧붙임 2 는 mp-865875 (받은 원시 셀 sha256) 에만 정했다 — 다른 Li₃Ag 구조로는 S0b · B8a 를 만들지 않는다 (사용자 결정) ·
    B8a 맞춤의 상대 지수 상한 B8A_NP (12) 는 덧붙임에 없는 도구 칸이다 (고르는 셀 = 넓이 순 상위 10 개 중 메모리 최소 — NP 는 찾는 폭만 넓힌다 ·
-   부정합 갈래의 가장 작은 맞춤은 지수 8 · ≈ 232 Å² 라 B8a 는 다른 쌍보다 큰 셀이다 — 붙음 ≈ 260 원자 · 두께 대조 ≈ 430 원자).
+   부정합 갈래의 가장 작은 맞춤은 지수 8 · ≈ 232 Å² 라 B8a 는 다른 쌍보다 큰 셀이다 — 붙음 ≈ 260 원자 · 두께 대조 ≈ 430 원자) ·
+   덧붙임 4: 다시 잴 상 · 새 가운데는 ① ② 규칙으로만 고른다 (손으로 고르는 칸 없음) · 한 번만 (다시 잰 판을 다시 재지 않는다 — 다시 FAIL 이면 'S0 FAIL' 라벨 · 사용자) ·
+   ② 가 방향을 안 정하는 경우 (맞춤 실패인데 가장 낮은 점이 창 안 · Li₃P 가장 낮은 격자점에 끝 성분 없음) 는 라벨 'S0 다시 잡기 규칙 밖' 만 남긴다 (도구 칸 · 지어내지 않는다) ·
+   경계는 소수 9 자리로 비교한다 (정확히 경계 = 끝 아님 · 한계와 같음 = 됨) · 외삽 V₀ (창 밖) 가 맞는지는 새 점을 재야 안다 ·
+   합친 파일을 읽는 쪽 (gabia) 은 두 격자 파일이 없어 상 값을 바이트로 다시 대조하지 못한다 (합칠 때 kgy 가 두 파일 sha256 · 고르기를 본다 · 읽을 때는
+   적힌 묶임 · 출처 ↔ ① 만) · 합치지 않은 첫 판 파일은 다시 잴 상 (창 끝) 이 있으면 거부한다 — 그 창은 도구 상수 (±6 % · Li₃P 원형 a₀ c₀) 로 다시 만든 것이다.
 """
 import argparse
 import hashlib
@@ -74,6 +85,21 @@ EXCEPTION_ID = "D-2026-12-01-gabia-uma-coexist-bsite-wad-u"
 SCHEMA_PLAN, SCHEMA_S0, SCHEMA_LAT = "wad_agc_li_plan/v1", "wad_agc_li_s0_plan/v1", "wad_agc_li_s0_lattice/v1"
 SCHEMA_S0B, SCHEMA_LAT_B, SCHEMA_PLAN_B8A = "wad_agc_li_s0b_plan/v1", "wad_agc_li_s0b_lattice/v1", "wad_agc_li_plan_b8a/v1"
 ADDENDUM2_KEY = "⏩_덧붙임_2_B8a_Li3Ag_2026_12_01 (결과 전 · 계산 0 건)"
+# ── 덧붙임 4 (S0 창을 옮겨 한 번 더 · 따로 파일 · 사전등록 파일은 안 바뀐다 · 결과 전 · W 0 건) ──
+ADDENDUM4_FILE = "db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json"
+ADDENDUM4_SHA256 = "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b"
+ADDENDUM4_DECISION = "D-2026-12-02-wad-agc-li-prereg-addendum4"
+SCHEMA_S0R, SCHEMA_S0BR = "wad_agc_li_s0r_plan/v1", "wad_agc_li_s0br_plan/v1"
+SCHEMA_LAT_R, SCHEMA_LAT_BR = "wad_agc_li_s0r_lattice/v1", "wad_agc_li_s0br_lattice/v1"
+RC_FILES = {"s0": ("s0_plan.json", SCHEMA_S0, SCHEMA_LAT), "s0b": ("s0b_plan.json", SCHEMA_S0B, SCHEMA_LAT_B),      # 종류 → (계획 파일 · 계획 schema · 격자 schema)
+            "s0r": ("s0r_plan.json", SCHEMA_S0R, SCHEMA_LAT_R), "s0br": ("s0br_plan.json", SCHEMA_S0BR, SCHEMA_LAT_BR)}
+RC_KIND = {"s0": "s0r", "s0b": "s0br"}         # 첫 판 → 다시 잰 판 (폴더 이름 = 종류 · ⑦ '폴더 s0br')
+RC_EDGE_V, RC_EDGE_LI3P = 0.02, 0.01            # ① (b) 창 끝 한 칸 안 — 입방 (V₀ − V_min)/V_ref < 0.02 · Li₃P |a/a₀ − 1| 또는 |c/c₀ − 1| > 0.01
+RC_STEP_V, RC_STEP_LI3P = 0.02, 0.01            # ② 맞춤 실패면 가장 낮은 점에서 끝 쪽으로 한 칸 (부피 2 % · Li₃P 1 %) 더
+RC_LIM_V, RC_LIM_LI3P = 0.18, 0.06              # ② 이동 한계 — 입방 |V_c/V_ref − 1| ≤ 0.18 · Li₃P |Δa/a₀| · |Δc/c₀| ≤ 0.06
+RC_LABEL_LIMIT, RC_LABEL_FAIL = "S0 창 이동 한계", "S0 FAIL"          # ② 넘음 · ⑤ 다시 잰 판도 FAIL — 그 격자가 필요한 쌍은 만들지 않는다 (사용자에게)
+RC_LABEL_RULE = "S0 다시 잡기 규칙 밖"           # 도구 칸 (덧붙임에 없음) — ② 가 방향을 정하지 않는 경우 (맞춤 실패인데 가장 낮은 점이 창 안 등) · 지어내지 않는다
+RC_ROUND = 9                                    # 경계 비교 자리 (정확히 경계 = 끝 아님 · 한계와 같음 = 됨 — 부동소수 잡음 ≪ 1e-9 가 경계를 넘기지 않게)
 # ── 사전등록 판 허용 목록 (덧붙임 2 · 잠금 경로) ──
 #   S0 격자 파일은 그 S0 를 만든 판의 사전등록 지문 (prereg_sha256) 을 들고 온다. 지금 판이 아니면 **이 목록에 있을 때만** 받는다 —
 #   항목마다 '그 판 = 지금 판에서 keys_added 를 뺀 것' 을 도구가 바이트로 다시 만들어 본다 (적어 둔 이유가 맞는지 기계가 확인한다 ·
@@ -184,6 +210,23 @@ def check_decisions(repo=REPO):
     return st
 
 
+def check_addendum4(repo=REPO):
+    """덧붙임 4 결속 — 파일 sha256 = ADDENDUM4_SHA256 · 결정 ADDENDUM4_DECISION 이 원장에서 active · 그 원장 항목의 addendum_sha256 도 같은 값
+    (셋 중 하나라도 아니면 SlabError). 다시 재기 (--s0_recenter) · 합치기 (--s0_merge) · 합친 격자를 읽는 두 곳 (load_lattice · load_s0b_lattice) 이 먼저 본다."""
+    p = os.path.join(repo, ADDENDUM4_FILE)
+    s = _sha(p) if os.path.isfile(p) else "없음"
+    if s != ADDENDUM4_SHA256:
+        raise SlabError(f"덧붙임 4 {ADDENDUM4_FILE} sha256 {s[:16]} ≠ 결속 {ADDENDUM4_SHA256[:16]} — 비준 판에만 쓴다")
+    st = decision_states((ADDENDUM4_DECISION,), repo).get(ADDENDUM4_DECISION, "")
+    if st != "active":
+        raise SlabError(f"결정 {ADDENDUM4_DECISION} 가 원장에서 active 가 아니다 ({st or '없음'}) — 덧붙임 4 는 active 일 때만")
+    D = json.load(open(os.path.join(repo, "db", "governance", "decisions.json"), encoding="utf-8"))
+    e = next((x for x in (D["decisions"] if isinstance(D, dict) else D) if x.get("id") == ADDENDUM4_DECISION), {})
+    if e.get("addendum_sha256") != ADDENDUM4_SHA256:
+        raise SlabError(f"원장 {ADDENDUM4_DECISION} 의 addendum_sha256 {str(e.get('addendum_sha256'))[:16]} ≠ 결속 {ADDENDUM4_SHA256[:16]} — 결정과 파일이 다른 판이다")
+    return s
+
+
 # ─────────────────────────────── 격자 (S0 또는 잠정) ───────────────────────────────
 def hexl(a):
     return np.array([[a, a / 2.0], [0.0, a * math.sqrt(3) / 2.0]])
@@ -210,26 +253,36 @@ def li2d(a, facet):
 
 
 def load_lattice(path=None, allow_provisional=False):
-    """S0 격자 JSON (s0_collect 산출) → 격자 dict. path 없이 부르면 잠정 격자 (시험 · 맞춤 표 재현만 · allow_provisional 필수).
-    ⛔ 사전등록 §7: U 단계 격자 = S0 의 PBE+D3 값 — 실행 계획 (--plan) 은 잠정 격자를 거부한다."""
+    """S0 격자 JSON (s0_collect 산출 · 또는 덧붙임 4 합친 파일 s0_merge 산출) → 격자 dict. path 없이 부르면 잠정 격자 (시험 · 맞춤 표 재현만 · allow_provisional 필수).
+    ⛔ 사전등록 §7: U 단계 격자 = S0 의 PBE+D3 값 — 실행 계획 (--plan) 은 잠정 격자를 거부한다.
+    ⛔ 덧붙임 4 ⑥: 다시 잰 판 격자 (s0r schema) 를 그대로 주면 거부 · 합친 파일 ('merged') 은 결속 (_check_merged) 을 본다 ·
+       합치지 않은 첫 판 파일에 다시 잴 상 (PASS 인데 극소가 창 끝 한 칸 안 · ① (b)) 이 있으면 거부 — 그 파일은 U 단계 격자가 아니다."""
     if path is None:
         if not allow_provisional:
             raise SlabError("격자 JSON 이 없다 — U 단계는 S0 (PBE+D3 고정셀 EOS) 격자로만 만든다 (사전등록 §7 · §3 다시 맞춤 규칙)")
         L = dict(PROV); L.update({"source": "provisional (사전등록 §3 잠정 · 시험용)", "sha256": None, "li3ag": None})
         return L
     d = json.load(open(path, encoding="utf-8"))
+    if d.get("schema") in (SCHEMA_LAT_R, SCHEMA_LAT_BR):
+        raise SlabError("다시 잰 판 격자 (s0r · s0br) 는 그대로 쓰지 않는다 — 첫 판과 합친 파일 (--s0_merge) 만 받는다 (덧붙임 4 ⑥)")
     if d.get("schema") != SCHEMA_LAT:
         raise SlabError(f"격자 파일 schema {d.get('schema')!r} ≠ {SCHEMA_LAT}")
+    merged = _check_merged(d, "s0") if "merged" in d else None
     why = prereg_version_ok(d.get("prereg_sha256"), "s0")          # 지금 판 · 허용 목록 (덧붙임 1 판) 만 — 아니면 거부
     ph = d.get("phases", {})
     need = {"Li_bcc": "a_A", "Li2S": "a_A", "LiCl": "a_A", "Li3P": ("a_A", "c_A"), "Li15Ag": "a_bcc_A"}
     for k in need:
         if k not in ph or ph[k].get("gate") != "PASS":
             raise SlabError(f"S0 격자 {k} 가 없거나 게이트 PASS 가 아니다 ({(ph.get(k) or {}).get('gate')}) — 그 격자로 만들지 않는다")
+    edge = [] if merged is not None else _raw_recenter_needed(d)
+    if edge:
+        raise SlabError(f"S0 격자 {edge} 는 PASS 지만 극소가 창 끝 한 칸 안이다 — 덧붙임 4 ① (b) · ⑥: 다시 잰 뒤 합친 파일 (--s0_merge) 로만 만든다")
     L = {"a_Li": ph["Li_bcc"]["a_A"], "a_Li2S": ph["Li2S"]["a_A"], "a_LiCl": ph["LiCl"]["a_A"], "a_Li3P": ph["Li3P"]["a_A"],
          "c_Li3P": ph["Li3P"]["c_A"], "a_Li15Ag": ph["Li15Ag"]["a_bcc_A"], "a_Ag": A_AG, "a_C": A_C, "d_gr": D_GR, "a_SE": A_SE,
          "source": f"S0 {os.path.basename(path)}", "sha256": _sha(path), "li3ag": ph.get("Li3Ag"),
          "prereg_sha256_of_s0": d["prereg_sha256"], "prereg_accept": why}
+    if merged is not None:
+        L["merged_from"] = merged
     for k, v in L.items():
         if k.startswith(("a_", "c_", "d_")) and not (isinstance(v, (int, float)) and np.isfinite(v) and 1.0 < v < 20.0):
             raise SlabError(f"격자 {k} = {v!r} — 유한한 Å 값이 아니다")
@@ -579,15 +632,27 @@ def s0_collect(run_dir, kind="s0"):
     """S0 집계 → s0_lattice.json 내용 (kind 's0b' = S0b → s0b_lattice.json · 같은 게이트 · 같은 맞춤). 게이트 = 점 전부 완료 · 극소가 훑은 범위
     **안** (끝점 아님) · (Li₃P) 2 차 맞춤 헤시안 양정치. 입방 = ase EquationOfState BM3 (b2o3_eos_fit 방식) → V₀ → a · Li₃P = E(a, c) 2 차 다항 최소 → a₀ · c₀ ·
     Li₃Ag = V₀ → 배율 · 바탕 bcc a = (2 V₀ / 원자 수)^(1/3) (규칙 (a): 원자 하나 = bcc 자리 하나).
+    덧붙임 4 (kind 's0r' · 's0br' → s0r_lattice.json · s0br_lattice.json): **같은 게이트 · 같은 맞춤을 새 점만으로** (④ — 계획의 first_points 는 기록이고 맞춤에
+    안 섞는다) · 다시 잰 상이 다시 FAIL 이면 라벨 'S0 FAIL' (⑤) · 고른 상 가운데 점이 없는 상 (② 한계 · 규칙 밖) 은 그 라벨을 게이트로 적는다 (PASS 아님) ·
+    입방은 첫 판 가운데 (원형) 기준 배율 scale_vs_first_ref 도 적는다 (합칠 때 그 값이 scale_vs_ref 가 된다 — B8a 는 받은 원시 셀 × 배율).
     ⛔ 화면에는 게이트만 (격자 · E₀ · B₀ 는 파일에만)."""
     from ase.eos import EquationOfState
-    pname, pschema, oschema = {"s0": ("s0_plan.json", SCHEMA_S0, SCHEMA_LAT), "s0b": ("s0b_plan.json", SCHEMA_S0B, SCHEMA_LAT_B)}[kind]
+    pname, pschema, oschema = RC_FILES[kind]
     plan = json.load(open(os.path.join(run_dir, pname), encoding="utf-8"))
     if plan.get("schema") != pschema:
         raise SlabError(f"{pname} schema 불일치")
     res = {"schema": oschema, f"{kind}_plan_sha256": _sha(os.path.join(run_dir, pname)), "prereg_sha256": plan["prereg_sha256"], "phases": {}}
-    if kind == "s0b":
+    if kind in ("s0b", "s0br"):
         res["li3ag"] = plan["li3ag"]
+    rc = kind in RC_KIND.values()
+    if rc:
+        if plan.get("addendum4_sha256") != ADDENDUM4_SHA256:
+            raise SlabError(f"{pname} 의 덧붙임 4 지문 {str(plan.get('addendum4_sha256'))[:16]} ≠ 결속 {ADDENDUM4_SHA256[:16]} — 다른 판의 다시 재기를 모으지 않는다")
+        sel = plan.get("selection") or {}
+        want = {n for n, s_ in sel.items() if s_.get("selected") and not s_.get("label")}
+        if set(plan["phases"]) != want:
+            raise SlabError(f"{pname}: 점이 있는 상 {sorted(plan['phases'])} ≠ 고른 상 (라벨 없음) {sorted(want)} — 계획이 고르기와 다르다")
+        res.update({"addendum4": ADDENDUM4_FILE, "addendum4_sha256": ADDENDUM4_SHA256, "recenter_of": plan["recenter_of"], "selection": sel})
     for name, ph in plan["phases"].items():
         rows, bad = [], []
         for pt in ph["points"]:
@@ -618,6 +683,8 @@ def s0_collect(run_dir, kind="s0"):
             s = (v0 / abs(np.linalg.det(np.array(ph["ref_cell_A"])))) ** (1.0 / 3.0) if np.isfinite(v0) else float("nan")
             rec.update({"V0_A3": float(v0), "E0_eV_raw": float(e0), "B0_GPa_raw": float(Bm * 160.21766208), "scale_vs_ref": float(s),
                         "gate": "PASS" if inside else "FAIL", "gate_rule": "BM3 V₀ 가 7 점 부피 범위 안 (끝점 아님)"})
+            if "first_ref_cell_A" in ph:
+                rec["scale_vs_first_ref"] = float((v0 / abs(np.linalg.det(np.array(ph["first_ref_cell_A"])))) ** (1.0 / 3.0)) if np.isfinite(v0) else float("nan")
             if name == "Li_bcc":
                 rec["a_A"] = float((2 * v0) ** (1 / 3))
             elif name in ("Li2S", "LiCl"):
@@ -641,8 +708,345 @@ def s0_collect(run_dir, kind="s0"):
             inside = ok_h and a.min() < amin < a.max() and c.min() < cmin < c.max()
             rec.update({"a_A": float(amin), "c_A": float(cmin), "hessian_pos_def": ok_h, "gate": "PASS" if inside else "FAIL",
                         "gate_rule": "2 차 맞춤 헤시안 양정치 · 극소 (a, c) 가 5×5 격자 안"})
+        if rc and rec["gate"] == "FAIL":
+            rec["label"] = RC_LABEL_FAIL                      # ⑤ — 한 번만 · 그 격자가 필요한 쌍은 만들지 않는다 (사용자에게)
         res["phases"][name] = rec
+    if rc:
+        for name, s_ in sel.items():
+            if s_.get("selected") and s_.get("label"):
+                res["phases"][name] = {"n_points": 0, "n_ok": 0, "problems": [], "gate": s_["label"], "label": s_["label"]}
     return res
+
+
+# ─────────────────────────────── 덧붙임 4 — S0 창을 옮겨 한 번 더 (kgy · 결과 전 · W 0 건 · 한 번만) ───────────────────────────────
+def _rc_r(v):
+    return round(float(v), RC_ROUND)
+
+
+def _rc_eq(a, b):
+    """기록 대조 한 칸 — 수 (bool 아님) 는 상대 1e-9 · 둘 다 NaN 이면 같다 · 그 밖은 == ."""
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)          # noqa: E731
+    if num(a) and num(b):
+        fa, fb = float(a), float(b)
+        return (math.isnan(fa) and math.isnan(fb)) or (math.isfinite(fa) and math.isfinite(fb) and math.isclose(fa, fb, rel_tol=1e-9, abs_tol=0.0))
+    return a == b
+
+
+def _rc_select(kindph, gate, d_lo=None, d_hi=None, x=None, y=None):
+    """덧붙임 4 ① — 다시 잴 상인가 → (고름, 이유). (a) 게이트 FAIL → 고른다 · (b) PASS 인데 극소가 창 끝에서 한 칸 안 → 고른다:
+    입방 d_lo = (V₀ − V_min)/V_ref < 0.02 또는 d_hi = (V_max − V₀)/V_ref < 0.02 · Li₃P x = a/a₀ − 1 · y = c/c₀ − 1 의 어느 쪽이든 |값| > 0.01 · 그 밖 PASS → 그대로.
+    INCOMPLETE → SlabError (다시 가운데로 잡지 않는다 · 그 점을 다시 돌리는 일) · 모르는 게이트 → SlabError. 비교는 RC_ROUND 자리 (정확히 경계 = 끝 아님)."""
+    if gate == "INCOMPLETE":
+        raise SlabError("첫 판에 INCOMPLETE 상이 있다 — 다시 가운데로 잡지 않는다 (덧붙임 4 ① · 그 점을 다시 돌리는 일 · 블록 규칙) · 아무것도 안 만든다")
+    if gate == "FAIL":
+        return True, "①-(a) 게이트 FAIL"
+    if gate != "PASS":
+        raise SlabError(f"첫 판 게이트 {gate!r} — 고르기는 PASS · FAIL 만 받는다")
+    if kindph == "a_c_grid":
+        if _rc_r(abs(x)) > RC_EDGE_LI3P or _rc_r(abs(y)) > RC_EDGE_LI3P:
+            return True, "①-(b) PASS 지만 극소가 끝 칸 (±0.02) 에서 한 칸 (0.01) 안"
+        return False, "PASS · 극소가 끝 칸에서 한 칸보다 안쪽 — 첫 판 값 그대로"
+    if _rc_r(d_lo) < RC_EDGE_V or _rc_r(d_hi) < RC_EDGE_V:
+        return True, "①-(b) PASS 지만 극소가 창 끝에서 한 칸 (2 %) 안"
+    return False, "PASS · 극소가 창 끝에서 한 칸보다 안쪽 — 첫 판 값 그대로"
+
+
+def _rc_first(ph, rec):
+    """첫 판 상 하나의 고르기 · 가운데 입력 (기하만 · 에너지 없음) — 계획 (가운데 셀 · 점 부피 · a₀ c₀) + 격자 기록 (게이트 · V₀ · a · c)."""
+    A0 = np.array(ph["ref_cell_A"], float)
+    if ph["kind"] == "volume_eos":
+        Vs = [float(p["V_A3"]) for p in ph["points"]]
+        return {"gate": rec.get("gate"), "kind": "volume_eos", "V_ref_A3": float(abs(np.linalg.det(A0))), "V_min_A3": min(Vs), "V_max_A3": max(Vs),
+                "V0_A3": rec.get("V0_A3")}
+    return {"gate": rec.get("gate"), "kind": "a_c_grid", "a0_A": float(np.linalg.norm(A0[0])), "c0_A": float(np.linalg.norm(A0[2])),
+            "a_A": rec.get("a_A"), "c_A": rec.get("c_A"), "hessian_pos_def": rec.get("hessian_pos_def")}
+
+
+def _rc_decide(f):
+    """① 를 계획의 창으로 (_rc_first) — s0_recenter 가 고르는 값 (그 뒤 _rc_decide_lat 과 같은지 본다)."""
+    if f["gate"] != "PASS":
+        return _rc_select(f["kind"], f["gate"])
+    if f["kind"] == "volume_eos":
+        v0, Vr = float(f["V0_A3"]), f["V_ref_A3"]
+        return _rc_select("volume_eos", "PASS", d_lo=(v0 - f["V_min_A3"]) / Vr, d_hi=(f["V_max_A3"] - v0) / Vr)
+    return _rc_select("a_c_grid", "PASS", x=float(f["a_A"]) / f["a0_A"] - 1.0, y=float(f["c_A"]) / f["c0_A"] - 1.0)
+
+
+_LI3P_A0C0 = []
+
+
+def _rc_decide_lat(name, rec):
+    """① 를 격자 기록 하나 + 도구 상수로 (계획 없이) — 입방 V₀/V_ref = scale_vs_ref³ · 창 = 1 + EOS_V_PTS 양 끝 · Li₃P a₀ · c₀ = li3p_ideal() 셀 (첫 판 원형).
+    합치기 (s0_merge) · 합친 파일 읽기 (_check_merged) · 합치지 않은 첫 판 파일 읽기 (load_lattice · load_s0b_lattice) 가 같은 함수 — 고르기가 첫 판 격자 값의 함수인가."""
+    gate = rec.get("gate")
+    if gate != "PASS":
+        return _rc_select(None, gate)
+    if name == "Li3P":
+        if not _LI3P_A0C0:
+            C = li3p_ideal().cell.array
+            _LI3P_A0C0.extend([float(np.linalg.norm(C[0])), float(np.linalg.norm(C[2]))])
+        return _rc_select("a_c_grid", "PASS", x=float(rec["a_A"]) / _LI3P_A0C0[0] - 1.0, y=float(rec["c_A"]) / _LI3P_A0C0[1] - 1.0)
+    v = float(rec["scale_vs_ref"]) ** 3
+    return _rc_select("volume_eos", "PASS", d_lo=v - (1.0 + min(EOS_V_PTS)), d_hi=(1.0 + max(EOS_V_PTS)) - v)
+
+
+def _raw_recenter_needed(d):
+    """합치지 않은 첫 판 격자 (s0 · s0b) 에서 PASS 인데 ① (b) 에 걸리는 상 — 있으면 그 파일은 U 단계 격자가 아니다 (⑥ · 읽는 두 곳이 거부)."""
+    return [n for n, rec in (d.get("phases") or {}).items() if rec.get("gate") == "PASS" and _rc_decide_lat(n, rec)[0]]
+
+
+def _rc_fit_ok(f):
+    if f["kind"] == "volume_eos":
+        v0 = f.get("V0_A3")
+        return isinstance(v0, (int, float)) and np.isfinite(v0) and v0 > 0
+    return bool(f.get("hessian_pos_def")) and all(isinstance(v, (int, float)) and np.isfinite(v) for v in (f.get("a_A"), f.get("c_A")))
+
+
+def _rc_center(f, lowest=None):
+    """덧붙임 4 ② — 새 가운데 (첫 판 가운데 셀 기준 상대값) · 이동 한계 → dict (label = None · 'S0 창 이동 한계' · 'S0 다시 잡기 규칙 밖').
+    입방: 맞춤 V₀ 유한 · 양수 → V_c/V_ref = V₀/V_ref · 아니면 가장 낮은 점 (lowest = (x, None)) 이 창 끝 (±0.06) 이면 그 끝 쪽으로 한 칸 (2 %) 더 · 창 안이면 규칙 밖.
+    Li₃P: 헤시안 양정치 · 극소 유한 → 맞춤 극소 · 아니면 가장 낮은 격자점 (lowest = (x, y)) 에서 끝 (±0.02) 에 있는 성분만 한 칸 (1 %) 더 · 끝 성분이 없으면 규칙 밖.
+    한계 (입방 |V_c/V_ref − 1| ≤ 0.18 · Li₃P |Δa/a₀| ≤ 0.06 · |Δc/c₀| ≤ 0.06) 를 넘으면 라벨 — 값을 자르지 않는다 (점을 안 만든다 · 사용자에게)."""
+    if f["kind"] == "volume_eos":
+        if _rc_fit_ok(f):
+            r, br = float(f["V0_A3"]) / f["V_ref_A3"], "② 첫 판 BM3 V₀"
+        else:
+            x = lowest[0] if lowest else None
+            if x is None or _rc_r(abs(x)) != _rc_r(max(EOS_V_PTS)):
+                return {"branch": "② 맞춤 실패 · 가장 낮은 점이 창 끝이 아니다 (방향 없음)", "lowest_x": x, "label": RC_LABEL_RULE}
+            r, br = 1.0 + x + math.copysign(RC_STEP_V, x), "② 맞춤 실패 → 가장 낮은 점에서 끝 쪽으로 한 칸 (2 %) 더"
+        dev = abs(r - 1.0)
+        ok = _rc_r(dev) <= RC_LIM_V
+        return {"branch": br, "Vc_over_Vref": r, "limit": {"value": dev, "max": RC_LIM_V, "ok": ok}, "label": None if ok else RC_LABEL_LIMIT}
+    if _rc_fit_ok(f):
+        ra, rc_, br = float(f["a_A"]) / f["a0_A"], float(f["c_A"]) / f["c0_A"], "② 첫 판 2 차 맞춤 극소"
+    else:
+        mv = [math.copysign(RC_STEP_LI3P, q) if _rc_r(abs(q)) == _rc_r(max(LI3P_PTS)) else 0.0 for q in (lowest or ())]
+        if not any(mv):
+            return {"branch": "② 헤시안 양정치 아님 · 가장 낮은 격자점이 끝에 없다 (방향 없음)", "lowest_xy": list(lowest or ()), "label": RC_LABEL_RULE}
+        ra, rc_, br = 1.0 + lowest[0] + mv[0], 1.0 + lowest[1] + mv[1], "② 헤시안 양정치 아님 → 가장 낮은 격자점에서 끝 성분만 한 칸 (1 %) 더"
+    dev = [abs(ra - 1.0), abs(rc_ - 1.0)]
+    ok = _rc_r(dev[0]) <= RC_LIM_LI3P and _rc_r(dev[1]) <= RC_LIM_LI3P
+    return {"branch": br, "a_over_a0": ra, "c_over_c0": rc_, "limit": {"value": dev, "max": RC_LIM_LI3P, "ok": ok}, "label": None if ok else RC_LABEL_LIMIT}
+
+
+def _rc_lowest(first_dir, ph):
+    """맞춤이 실패한 상만 — 첫 판 출력에서 가장 낮은 점의 (x, y) (같은 완료 판정 parse_s0_out · 에너지는 돌려주지도 적지도 않는다)."""
+    best = None
+    for pt in ph["points"]:
+        r = parse_s0_out(os.path.join(first_dir, pt["dir"], "scf.out"))
+        if not r["ok"]:
+            raise SlabError(f"{pt['dir']}: {r['why']} — 첫 판 출력이 격자 파일과 다르다")
+        if best is None or r["E_eV"] < best[0]:
+            best = (r["E_eV"], pt["x"], pt["y"])
+    return best[1], best[2]
+
+
+_RC_SAME = ("gate", "n_points", "n_ok", "V0_A3", "scale_vs_ref", "a_A", "c_A", "a_bcc_A", "hessian_pos_def")
+
+
+def _rc_same_lattice(lat, again):
+    """첫 판 격자 파일 ↔ 지금 첫 판 출력으로 다시 낸 집계 (같은 s0_collect) — 다른 칸 목록 (상 · 게이트 · 점 수 · 기하 칸 · 수는 상대 1e-9)."""
+    P, Q = lat.get("phases") or {}, again.get("phases") or {}
+    if set(P) != set(Q):
+        return [f"상 {sorted(P)} ≠ {sorted(Q)}"]
+    return [f"{n}.{k}" for n in P for k in _RC_SAME if not _rc_eq(P[n].get(k), Q[n].get(k))]
+
+
+def s0_recenter(first_dir, out, pseudo_dir, lattice_path, li3ag_dir=None, dry_run=False):
+    """덧붙임 4 ① ② ③ — 첫 판 (s0 · s0b) 격자에서 다시 잴 상을 규칙으로 고르고 (손으로 고르지 않는다) 새 가운데 셀 둘레에 첫 판과 **같은 함수 (_s0_phase) ·
+    같은 꼴 · 같은 설정** 으로 새 점을 만든다 → <out>/<상>_<점>/scf.in + s0r_plan.json (S0b 면 s0br_plan.json). 종류는 first_dir 의 첫 판 계획이 정한다
+    (s0_plan.json → out 폴더 이름 's0r' · s0b_plan.json → 's0br').
+    결속: 사전등록 · 결정 · 덧붙임 4 (파일 · 결정 · 원장) · 첫 판 계획 sha256 · 첫 판 격자 파일 sha256 (그 파일의 {kind}_plan_sha256 = 첫 판 계획 sha256 이고
+    지금 첫 판 출력으로 다시 낸 집계와 같은 값) · 첫 판 점 = 원형을 같은 함수로 다시 만든 scf.in (바이트) — 원형 (s0_prototypes · 받은 Li₃Ag 원시 셀) 을 늘려 쓰기 전에 본다.
+    고르기 = 계획의 창 (점 부피 · a₀ c₀) 으로 내고 도구 상수 창 (_rc_decide_lat) 과 같아야 한다 · 새 가운데 = 입방 (V₀/V_ref)^(1/3) 등방 축척 (원자 분수 좌표 그대로) ·
+    Li₃P = li3p_ideal(a, c) · 한계를 넘거나 ② 가 방향을 안 정하면 그 상은 라벨만 (점 없음).
+    거부 (SlabError · 아무것도 안 쓴다): 결속 · 다시 잰 판을 다시 (한 번만) · 첫 판 계획이 없거나 둘 · 폴더 이름 · out 에 계획이 이미 있다 · PP 폴더 · 설정이 첫 판과 다르다 ·
+    격자 파일이 안 묶였거나 출력과 다르다 · INCOMPLETE 상 · 다시 잴 상 없음. dry_run = 고르기 · 가운데만 돌려준다 (쓰지 않는다)."""
+    import tempfile
+    import build_aprime_s3 as B3
+    from ase.io import read
+    check_prereg(); check_decisions(); check_addendum4()
+    for nm in (RC_FILES["s0r"][0], RC_FILES["s0br"][0]):
+        if os.path.isfile(os.path.join(first_dir, nm)):
+            raise SlabError(f"{first_dir} 는 다시 잰 판 ({nm}) 이다 — 덧붙임 4 ⑤ 한 번만 (다시 잰 판을 다시 재지 않는다 · 사용자에게)")
+    have = [k for k in ("s0", "s0b") if os.path.isfile(os.path.join(first_dir, RC_FILES[k][0]))]
+    if len(have) != 1:
+        raise SlabError(f"{first_dir}: 첫 판 계획 (s0_plan.json · s0b_plan.json) 이 하나여야 한다 ({have or '없음'})")
+    kind = have[0]; rkind = RC_KIND[kind]
+    pf = os.path.join(first_dir, RC_FILES[kind][0])
+    fp = json.load(open(pf, encoding="utf-8"))
+    if fp.get("schema") != RC_FILES[kind][1] or "recenter_of" in fp:
+        raise SlabError(f"{pf}: 첫 판 계획이 아니다 (schema {fp.get('schema')!r}) — 덧붙임 4 ⑤ 한 번만 (이름만 바꾼 다시 잰 판도 다시 재지 않는다)")
+    if os.path.basename(os.path.normpath(out)) != rkind:
+        raise SlabError(f"다시 잰 판 폴더 이름은 '{rkind}' (덧붙임 4 ⑦) — {out}")
+    if any(os.path.isfile(os.path.join(out, v[0])) for v in RC_FILES.values()):
+        raise SlabError(f"{out} 에 계획이 이미 있다 — 덮지 않는다 (한 번만)")
+    if fp.get("settings") != S0_SETTINGS or fp.get("pp_files") != list(S0_PP) or fp.get("pp_sha256") != {f: B3.PP_SHA[f] for f in S0_PP}:
+        raise SlabError("첫 판 계획의 설정 · PP 가 지금 §8 S0 설정과 다르다 — 같은 설정으로만 다시 잰다 (덧붙임 4 ③)")
+    if pseudo_dir != fp.get("pseudo_dir"):
+        raise SlabError(f"PP 폴더 {pseudo_dir!r} ≠ 첫 판 {fp.get('pseudo_dir')!r} — 같은 설정으로만 다시 잰다 (덧붙임 4 ③)")
+    first_why = prereg_version_ok(fp.get("prereg_sha256"), kind)
+    lat = json.load(open(lattice_path, encoding="utf-8"))
+    if lat.get("schema") != RC_FILES[kind][2] or "merged" in lat:
+        raise SlabError(f"{lattice_path}: {kind} 첫 판 격자 파일이 아니다 (schema {lat.get('schema')!r} · 합친 파일도 아니어야 한다)")
+    psha, lsha = _sha(pf), _sha(lattice_path)
+    if lat.get(f"{kind}_plan_sha256") != psha or lat.get("prereg_sha256") != fp.get("prereg_sha256"):
+        raise SlabError(f"{lattice_path} 가 {pf} 에 묶이지 않았다 (계획 sha256 · 사전등록 지문) — 다른 첫 판의 격자로 고르지 않는다")
+    diff = _rc_same_lattice(lat, s0_collect(first_dir, kind))
+    if diff:
+        raise SlabError(f"첫 판 격자 파일이 지금 첫 판 출력으로 다시 낸 집계와 다르다 {diff[:6]} — 손댄 파일 · 바뀐 출력 (다시 집계하고 본다)")
+    if kind == "s0":
+        protos, _mp = s0_prototypes(PROV)
+    else:
+        if not li3ag_dir:
+            raise SlabError("S0b 다시 재기에는 --li3ag_dir (받은 Li₃Ag · 덧붙임 2 구조) 가 필요하다")
+        pv = load_li3ag(li3ag_dir)
+        b8a_structure_check(pv)
+        if pv["prim_sha256"] != (fp.get("li3ag") or {}).get("prim_sha256"):
+            raise SlabError("받은 Li₃Ag 원시 셀이 첫 판 S0b 계획의 구조 (prim sha256) 와 다르다")
+        at = read(pv["prim_path"])
+        if not rule_a_bcc(at)["pass"]:
+            raise SlabError("Li₃Ag 규칙 (a) 불통과 — 덧붙임 2 ① 밖 (사용자)")
+        protos = {"Li3Ag": at}
+    if set(protos) != set(fp["phases"]):
+        raise SlabError(f"원형 상 {sorted(protos)} ≠ 첫 판 상 {sorted(fp['phases'])}")
+    with tempfile.TemporaryDirectory() as T:
+        for name, ph in fp["phases"].items():
+            if not np.allclose(protos[name].cell.array, np.array(ph["ref_cell_A"], float), rtol=0.0, atol=1e-9):
+                raise SlabError(f"{name}: 원형 셀이 첫 판 가운데 셀과 다르다 (1e-9 Å) — 이 원형을 늘려 쓰지 않는다")
+            q = _s0_phase(T, name, protos[name], fp["pseudo_dir"])
+            if [p["scf_in_sha256"] for p in q["points"]] != [p["scf_in_sha256"] for p in ph["points"]] or q["k"] != ph["k"]:
+                raise SlabError(f"{name}: 원형을 같은 함수로 다시 만든 첫 판 점이 첫 판 scf.in 과 바이트가 다르다 — 같은 원형 · 같은 함수가 아니다")
+    sel = {}
+    for name, ph in fp["phases"].items():
+        f = _rc_first(ph, lat["phases"][name])
+        pick, why = _rc_decide(f)
+        if pick != _rc_decide_lat(name, lat["phases"][name])[0]:
+            raise SlabError(f"{name}: 계획의 창으로 고른 것과 도구 상수 창으로 고른 것이 다르다 — 첫 판 창이 §8 꼴이 아니다")
+        s = {"selected": pick, "rule": why, "first": f, "center": None, "label": None}
+        if pick:
+            c = _rc_center(f, None if _rc_fit_ok(f) else _rc_lowest(first_dir, ph))
+            s.update({"center": c, "label": c.get("label")})
+        sel[name] = s
+    if not any(s["selected"] for s in sel.values()):
+        raise SlabError(f"다시 잴 상 없음 — 첫 판 {sorted(sel)} 이 모두 PASS 이고 창 끝 한 칸 안이 아니다 · 첫 판 격자를 그대로 쓴다 (덧붙임 4 ①)")
+    n_new = sum(len(fp["phases"][n]["points"]) for n, s in sel.items() if s["selected"] and not s["label"])     # 같은 꼴 (7 · 25) — 미리 보기도 이 수를 찍는다
+    plan = {"schema": RC_FILES[rkind][1], "prereg": PREREG, "prereg_sha256": PREREG_SHA256, "addendum4": ADDENDUM4_FILE, "addendum4_sha256": ADDENDUM4_SHA256,
+            "decision": ADDENDUM4_DECISION, "settings": S0_SETTINGS, "n_new_points": n_new,
+            "same_as_s0": "첫 판과 같은 함수 _s0_phase · 같은 꼴 (입방 ±6 % 7 점 · Li₃P ±2 % 5×5) · 같은 설정 · k 0.20 규칙을 새 가운데 셀에 (덧붙임 4 ③)",
+            "pseudo_dir": pseudo_dir, "pp_files": list(S0_PP), "pp_sha256": {f: B3.PP_SHA[f] for f in S0_PP},
+            "recenter_of": {"kind": kind, "first_dir": os.path.abspath(first_dir), "first_plan_sha256": psha, "first_lattice_file": os.path.abspath(lattice_path),
+                            "first_lattice_sha256": lsha, "first_prereg_sha256": fp.get("prereg_sha256"), "first_prereg_accept": first_why},
+            "selection": sel, "phases": {},
+            "⛔": "결과 전 — 기하만 (W · 에너지 없음) · 첫 판 점 (first_points) 은 기록이고 맞춤에 안 섞는다 (④) · 한 번만 (⑤)"}
+    if kind == "s0b":
+        plan.update({"addendum": fp.get("addendum"), "li3ag": fp["li3ag"]})
+    if dry_run:
+        return dict(plan, dry_run=True)
+    os.makedirs(out, exist_ok=True)
+    for name, s in sel.items():
+        if not s["selected"] or s["label"]:
+            continue
+        ph, c = fp["phases"][name], s["center"]
+        if ph["kind"] == "volume_eos":
+            at = protos[name].copy()
+            at.set_cell(protos[name].cell.array * c["Vc_over_Vref"] ** (1.0 / 3.0), scale_atoms=True)
+        else:
+            at = li3p_ideal(c["a_over_a0"] * s["first"]["a0_A"], c["c_over_c0"] * s["first"]["c0_A"])
+        rec = _s0_phase(out, name, at, pseudo_dir)
+        rec.update({"first_ref_cell_A": ph["ref_cell_A"], "center": c,
+                    "first_points": [{k: p[k] for k in ("tag", "dir", "x", "y", "V_A3", "scf_in_sha256")} for p in ph["points"]]})
+        plan["phases"][name] = rec
+    _jdump(plan, os.path.join(out, RC_FILES[rkind][0]))
+    return plan
+
+
+def s0_merge(first_lat_path, recenter_lat_path, out=None):
+    """덧붙임 4 ⑥ — U 단계 격자 = 첫 판 (다시 안 잰 상) + 다시 잰 판 (다시 잰 상) → 첫 판 종류의 격자 schema (SCHEMA_LAT · SCHEMA_LAT_B — 읽는 쪽이 그대로) +
+    'merged' (상마다 출처 · 두 격자 · 두 계획 sha256 · 덧붙임 4 sha256 · 첫 판 사전등록 지문과 받는 이유 · 고르기 · 격자 표지) · prereg_sha256 = 지금 판 ·
+    다시 잰 상은 그 기록 + first_scan (첫 판 기록 · FAIL 기록을 같이 싣는다) · scale_vs_ref 는 첫 판 가운데 (원형) 기준으로 바꿔 적는다 (B8a = 받은 원시 셀 × 배율).
+    거부 (SlabError · 아무것도 안 쓴다): 덧붙임 4 결속 · 첫 판이 아니거나 합친 파일 · 종류 짝 (s0 ↔ s0r · s0b ↔ s0br) · 다시 잰 판의 recenter_of.first_lattice_sha256 ≠
+    이 첫 판 파일 sha256 (다른 첫 판과 섞지 않는다) · 첫 판 기록 (종류 · 계획 · 사전등록) · 다시 잰 판 사전등록 ≠ 지금 판 · 고르기를 첫 판 격자에서 같은 함수로 다시 못 냄 ·
+    다시 잰 판의 상 ≠ 고른 상 · (S0b) 구조 기록이 다르다. CLI 종료 코드는 모든 상 PASS 일 때만 0 (그때만 gabia 로 — 블록 규칙)."""
+    check_prereg(); check_addendum4()
+    F = json.load(open(first_lat_path, encoding="utf-8")); R = json.load(open(recenter_lat_path, encoding="utf-8"))
+    kind = {SCHEMA_LAT: "s0", SCHEMA_LAT_B: "s0b"}.get(F.get("schema"))
+    if kind is None or "merged" in F:
+        raise SlabError(f"{first_lat_path}: 첫 판 격자 (s0 · s0b) 가 아니다 (schema {F.get('schema')!r} · 합친 파일은 다시 합치지 않는다)")
+    rkind = RC_KIND[kind]
+    if R.get("schema") != RC_FILES[rkind][2]:
+        raise SlabError(f"{recenter_lat_path}: {rkind} 격자가 아니다 (schema {R.get('schema')!r}) — 첫 판 {kind} 와 짝이 아니다")
+    ro = R.get("recenter_of") or {}
+    fsha = _sha(first_lat_path)
+    if ro.get("first_lattice_sha256") != fsha:
+        raise SlabError(f"다시 잰 판은 첫 판 격자 {str(ro.get('first_lattice_sha256'))[:16]} 에 묶여 있다 ≠ 이 파일 {fsha[:16]} — 다른 첫 판과 섞지 않는다 (덧붙임 4 ⑥)")
+    if ro.get("kind") != kind or ro.get("first_plan_sha256") != F.get(f"{kind}_plan_sha256") or ro.get("first_prereg_sha256") != F.get("prereg_sha256"):
+        raise SlabError("다시 잰 판의 첫 판 기록 (종류 · 계획 sha256 · 사전등록 지문) 이 이 첫 판 격자와 다르다")
+    if R.get("addendum4_sha256") != ADDENDUM4_SHA256 or R.get("prereg_sha256") != PREREG_SHA256:
+        raise SlabError("다시 잰 판의 덧붙임 4 · 사전등록 지문이 지금 결속과 다르다 — 지금 판으로 다시 잰 것만 합친다")
+    first_why = prereg_version_ok(F.get("prereg_sha256"), kind)
+    sel = R.get("selection") or {}
+    if set(sel) != set(F.get("phases") or {}):
+        raise SlabError(f"고르기 상 {sorted(sel)} ≠ 첫 판 상 {sorted(F.get('phases') or {})}")
+    for name, s in sel.items():
+        if _rc_decide_lat(name, F["phases"][name])[0] != bool(s.get("selected")):
+            raise SlabError(f"{name}: 고르기가 첫 판 격자 값에서 같은 규칙 (①) 으로 다시 안 나온다 — 손댄 고르기 · 다른 첫 판")
+    picked = {n for n, s in sel.items() if s.get("selected")}
+    if set(R.get("phases") or {}) != picked:
+        raise SlabError(f"다시 잰 판의 상 {sorted(R.get('phases') or {})} ≠ 고른 상 {sorted(picked)}")
+    if kind == "s0b" and F.get("li3ag") != R.get("li3ag"):
+        raise SlabError("S0b 첫 판 · 다시 잰 판의 Li₃Ag 구조 기록이 다르다")
+    phases, src = {}, {}
+    for name in F["phases"]:
+        if name in picked:
+            rec = dict(R["phases"][name])
+            if "scale_vs_first_ref" in rec:
+                rec["scale_vs_recenter_ref"], rec["scale_vs_ref"] = rec.get("scale_vs_ref"), rec["scale_vs_first_ref"]
+            rec.update({"source": rkind, "first_scan": F["phases"][name]})
+        else:
+            rec = dict(F["phases"][name], source=kind)
+        phases[name], src[name] = rec, rec["source"]
+    res = {"schema": F["schema"], f"{kind}_plan_sha256": F[f"{kind}_plan_sha256"], "prereg_sha256": PREREG_SHA256, "phases": phases,
+           "merged": {"rule": "덧붙임 4 ⑥ — 첫 판 (다시 안 잰 상) + 다시 잰 판 (다시 잰 상) · 다섯 상 (S0b 는 하나) 모두 PASS 일 때만 gabia 로",
+                      "label": "PBE+D3(BJ) 고정셀 EOS · 창 옮겨 한 번 더 (덧붙임 4)", "addendum4": ADDENDUM4_FILE, "addendum4_sha256": ADDENDUM4_SHA256,
+                      "phase_source": src, "first_lattice_file": os.path.abspath(first_lat_path), "first_lattice_sha256": fsha,
+                      "recenter_lattice_file": os.path.abspath(recenter_lat_path), "recenter_lattice_sha256": _sha(recenter_lat_path),
+                      "first_plan_sha256": F[f"{kind}_plan_sha256"], "recenter_plan_sha256": R.get(f"{rkind}_plan_sha256"), "recenter_of": ro,
+                      "first_prereg_sha256": F.get("prereg_sha256"), "first_prereg_accept": first_why, "selection": sel}}
+    if kind == "s0b":
+        res["li3ag"] = F["li3ag"]
+    if out:
+        _jdump(res, out)
+    return res
+
+
+def _check_merged(d, kind):
+    """합친 격자 (덧붙임 4 ⑥) 를 읽기 전 — 잠금 경로: 덧붙임 4 결속 (파일 · 결정 · 원장) · 적힌 덧붙임 지문 · 적힌 sha256 꼴과 묶임 (다시 잰 판 → 첫 판 격자 ·
+    첫 판 계획 = 이 파일의 {kind}_plan_sha256) · 상마다 출처 (모든 상 · s0 · s0r 만 · 다시 잰 상 하나 이상 · 기록과 같음) · 출처가 ① 과 맞나 (다시 안 잰 상은 안 고를 값 ·
+    다시 잰 상의 first_scan 은 고를 값) · 첫 판 사전등록 지문이 받을 판인가 → 기록 요약 (아니면 SlabError).
+    ⛔ 상 값 자체는 대조하지 못한다 — 두 격자 파일이 여기 (gabia) 없다 (합칠 때 kgy 가 두 파일 sha256 을 봤다)."""
+    check_addendum4()
+    m = d.get("merged") or {}
+    rkind = RC_KIND[kind]
+    if m.get("addendum4_sha256") != ADDENDUM4_SHA256:
+        raise SlabError(f"합친 격자의 덧붙임 4 지문 {str(m.get('addendum4_sha256'))[:16]} ≠ 결속 {ADDENDUM4_SHA256[:16]}")
+    shas = [m.get(k) for k in ("first_lattice_sha256", "recenter_lattice_sha256", "first_plan_sha256", "recenter_plan_sha256")]
+    if not all(isinstance(v, str) and len(v) == 64 for v in shas):
+        raise SlabError("합친 격자에 두 격자 · 두 계획 sha256 이 다 적혀 있지 않다")
+    ro = m.get("recenter_of") or {}
+    if ro.get("kind") != kind or ro.get("first_lattice_sha256") != m["first_lattice_sha256"] or not (
+            ro.get("first_plan_sha256") == m["first_plan_sha256"] == d.get(f"{kind}_plan_sha256")):
+        raise SlabError("합친 격자의 묶임이 끊겼다 (다시 잰 판 → 첫 판 격자 · 첫 판 계획 sha256) — 받지 않는다")
+    src, ph = m.get("phase_source") or {}, d.get("phases") or {}
+    if set(src) != set(ph) or not set(src.values()) <= {kind, rkind} or rkind not in src.values() or any(ph[n].get("source") != s for n, s in src.items()):
+        raise SlabError(f"합친 격자의 상마다 출처가 맞지 않는다 ({src}) — 받지 않는다")
+    for n, s in src.items():
+        if _rc_decide_lat(n, ph[n]["first_scan"] if s == rkind else ph[n])[0] != (s == rkind):
+            raise SlabError(f"합친 격자 {n}: 출처 {s} 가 덧붙임 4 ① 고르기와 맞지 않는다 — 받지 않는다")
+    return {"label": m.get("label"), "phase_source": src, "first_lattice_sha256": m["first_lattice_sha256"], "recenter_lattice_sha256": m["recenter_lattice_sha256"],
+            "addendum4_sha256": m["addendum4_sha256"], "first_prereg_sha256": m.get("first_prereg_sha256"),
+            "first_prereg_accept": prereg_version_ok(m.get("first_prereg_sha256"), kind)}
 
 
 # ─────────────────────────────── Li₃Ag 받기 (gabia uma env · mp_api) ───────────────────────────────
@@ -1587,14 +1991,21 @@ def build_base(run):
 def load_s0b_lattice(path):
     """S0b 격자 (s0b_collect 산출) → {a_Li3Ag_bcc · li3ag_scale · sha256 · prereg_accept · li3ag} — 잠금 경로.
     schema · 사전등록 판 (지금 판만 — 허용 목록 항목은 's0' 기록에만) · Li₃Ag 게이트 PASS · 덧붙임 2 구조 (mp-865875 · prim sha256) ·
-    a 와 배율이 받은 구조의 바탕 a 와 맞는가 (a = a_MP × 배율) — 아니면 SlabError."""
+    a 와 배율이 받은 구조의 바탕 a 와 맞는가 (a = a_MP × 배율) — 아니면 SlabError.
+    덧붙임 4 ⑥ ⑦: 다시 잰 판 격자 (s0br schema) 를 그대로 주면 거부 · 합친 파일 ('merged') 은 결속 (_check_merged) 을 본다 · 합치지 않은 S0b 파일인데
+    Li₃Ag 극소가 창 끝 한 칸 안 (① (b)) 이면 거부 (다시 잰 뒤 합친 파일로만)."""
     d = json.load(open(path, encoding="utf-8"))
+    if d.get("schema") in (SCHEMA_LAT_R, SCHEMA_LAT_BR):
+        raise SlabError("다시 잰 판 격자 (s0r · s0br) 는 그대로 쓰지 않는다 — 첫 판과 합친 파일 (--s0_merge) 만 받는다 (덧붙임 4 ⑥ ⑦)")
     if d.get("schema") != SCHEMA_LAT_B:
         raise SlabError(f"S0b 격자 schema {d.get('schema')!r} ≠ {SCHEMA_LAT_B} (S0 다섯 상 파일을 S0b 로 쓰지 않는다)")
+    merged = _check_merged(d, "s0b") if "merged" in d else None
     why = prereg_version_ok(d.get("prereg_sha256"), "s0b")
     ph = (d.get("phases") or {}).get("Li3Ag") or {}
     if ph.get("gate") != "PASS":
         raise SlabError(f"S0b Li₃Ag 게이트 {ph.get('gate')} — PASS 가 아니면 B8a 를 만들지 않는다")
+    if merged is None and _raw_recenter_needed(d):
+        raise SlabError("S0b Li₃Ag 는 PASS 지만 극소가 창 끝 한 칸 안이다 — 덧붙임 4 ① (b) · ⑦: 다시 잰 뒤 합친 파일 (--s0_merge) 로만 B8a 를 만든다")
     a, s = ph.get("a_bcc_A"), ph.get("scale_vs_ref")
     if not all(isinstance(v, (int, float)) and np.isfinite(v) for v in (a, s)) or not (1.0 < a < 20.0 and 0.8 < s < 1.25):
         raise SlabError(f"S0b Li₃Ag a {a!r} · 배율 {s!r} — 유한한 값이 아니다")
@@ -2499,6 +2910,25 @@ def prereg_text_problems(txt):
     return [phrase for ok, phrase in PREREG_TEXT_CHECKS if not (ok and phrase in txt)]
 
 
+ADDENDUM4_TEXT_CHECKS = (   # (이 코드 값, 덧붙임 4 본문에 있어야 하는 문구) — 끝 · 한 칸 · 한계 · 라벨 · 폴더 · 꼴 ↔ 덧붙임 문구 (파일은 sha256 로도 결속)
+    (RC_EDGE_V == 0.02, "(V₀ − V_min)/V_ref < 0.02 또는 (V_max − V₀)/V_ref < 0.02"),
+    (RC_EDGE_LI3P == 0.01, "어느 성분이든 |값| > 0.01"),
+    (RC_STEP_V == 0.02, "그 끝 쪽으로 한 칸 (부피 2 %) 더"),
+    (RC_STEP_LI3P == 0.01, "끝 쪽으로 한 칸 (1 %) 더"),
+    (RC_LIM_V == 0.18 and RC_LIM_LI3P == 0.06, "입방 |V_c/V_ref − 1| ≤ 0.18 · Li₃P |Δa/a₀| ≤ 0.06 · |Δc/c₀| ≤ 0.06"),
+    (RC_LABEL_LIMIT == "S0 창 이동 한계", "라벨 'S0 창 이동 한계'"),
+    (RC_LABEL_FAIL == "S0 FAIL", "'S0 FAIL' 라벨"),
+    (RC_KIND == {"s0": "s0r", "s0b": "s0br"}, "폴더 s0br"),
+    (len(EOS_V_PTS) == 7 and EOS_V_PTS[-1] == 0.06 and len(LI3P_PTS) == 5 and LI3P_PTS[-1] == 0.02, "입방 부피 ±6 % 7 점 (2 % 간격) · Li₃P a · c ±2 % 5×5 (1 % 간격)"),
+    (K_SPACING == 0.20, "k = 같은 0.20 규칙을 새 가운데 셀에"),
+)
+
+
+def addendum4_text_problems(txt):
+    """ADDENDUM4_TEXT_CHECKS 가운데 지금 맞지 않는 것 — selftest 와 음성 시험이 같은 함수."""
+    return [phrase for ok, phrase in ADDENDUM4_TEXT_CHECKS if not (ok and phrase in txt)]
+
+
 def _fake_s0_out(path, E_eV, V_A3):
     E_ry = E_eV / 13.605693122994
     open(path, "w").write(f"     unit-cell volume = {V_A3 / 0.148184711:.4f} (a.u.)^3\n!    total energy              = {E_ry:.10f} Ry\n"
@@ -3218,6 +3648,388 @@ def _selftest(quick=False):
         _jdump({"why": "시험 — 사용자가 멈춤"}, os.path.join(run2, B8A_BLOCKED))
         nb4 = next_jobs(run2)
         ck("B8a 막힘 (사용자가 멈춤): 이미 만든 B8a 잡도 내지 않는다 · 다른 쌍 잡은 그대로", nb4 == ["P0__eos_Li15Ag", "P0__poisson"], nb4)
+    # ⑨ 덧붙임 4 — S0 창 옮겨 한 번 더 (결속 · ① 경계 · ② 가운데 · 한계 · 같은 함수 · 거부 · 모으기 (새 점만) · 합치기 · 읽기 · 합치지 않은 첫 판 · S0b)
+    _G = globals(); _ds9, _sha9, _pr9 = _G["decision_states"], _G["ADDENDUM4_SHA256"], _G["s0_prototypes"]
+    prop4 = lambda ids, repo=REPO: {i: ("proposed" if i == ADDENDUM4_DECISION else "active") for i in ids}     # noqa: E731
+
+    def _refuse(call, word):
+        try:
+            call()
+            return False
+        except SlabError as e:
+            return word in str(e)
+
+    def _patched(name, val, call, word):
+        old = _G[name]; _G[name] = val
+        try:
+            return _refuse(call, word)
+        finally:
+            _G[name] = old
+
+    def _bm3(V, V0, B0=0.3, Bp=4.0):
+        eta = (V0 / V) ** (2.0 / 3.0)
+        return -100.0 + 9.0 * V0 * B0 / 16.0 * ((eta - 1.0) ** 3 * Bp + (eta - 1.0) ** 2 * (6.0 - 4.0 * eta))
+
+    def _fake_scan(run_, plan_, rv, xy=(0.0, 0.0)):
+        """합성 출력 — 입방 BM3 (극소 V₀ = rv[상] × 계획 가운데 부피) · Li₃P 2 차 (극소 a₀(1+x) · c₀(1+y)) — 시험 전용."""
+        for name, ph in plan_["phases"].items():
+            A0 = np.array(ph["ref_cell_A"]); Vr = abs(np.linalg.det(A0)); a0_, c0_ = np.linalg.norm(A0[0]), np.linalg.norm(A0[2])
+            for p in ph["points"]:
+                E = (_bm3(p["V_A3"], rv[name] * Vr) if ph["kind"] == "volume_eos" else
+                     3.0 * (a0_ * (p["x"] - xy[0])) ** 2 + 1.0 * (c0_ * (p["y"] - xy[1])) ** 2)
+                _fake_s0_out(os.path.join(run_, p["dir"], "scf.out"), E, p["V_A3"])
+
+    def _qe_frac(path):
+        t = open(path, encoding="utf-8").read().splitlines()
+        i, j = t.index("CELL_PARAMETERS angstrom"), t.index("ATOMIC_POSITIONS angstrom")
+        C = np.array([[float(v) for v in t[i + k].split()] for k in (1, 2, 3)])
+        X = []
+        for ln in t[j + 1:]:
+            if not ln.strip():
+                break
+            X.append([float(v) for v in ln.split()[1:4]])
+        return np.array(X) @ np.linalg.inv(C)
+
+    def _same_frac(fa, fb):
+        d_ = np.asarray(fa) - np.asarray(fb)
+        return float(np.abs(d_ - np.rint(d_)).max()) < 1e-8
+    txt4 = open(os.path.join(REPO, ADDENDUM4_FILE), encoding="utf-8").read()
+    ck("덧붙임 4 결속: 파일 sha256 · 결정 active · 원장 항목 addendum_sha256 = 결속", check_addendum4() == ADDENDUM4_SHA256)
+    for ok, phrase in ADDENDUM4_TEXT_CHECKS:
+        ck(f"상수 ↔ 덧붙임 4 문구 '{phrase[:40]}'", ok and phrase in txt4, phrase)
+    bad4 = txt4.replace("라벨 'S0 창 이동 한계'", "라벨 'S0 창 한계'")
+    ck("⛔음성 덧붙임 4 문구 대조: 라벨 문구가 바뀌면 그 대조만 빨강", addendum4_text_problems(txt4) == [] and addendum4_text_problems(bad4) == ["라벨 'S0 창 이동 한계'"],
+       addendum4_text_problems(bad4))
+    with tempfile.TemporaryDirectory() as T:
+        os.makedirs(os.path.join(T, "db", "properties")); os.makedirs(os.path.join(T, "db", "governance"))
+        for nm, body, st_, sha_, word in (("덧붙임 파일 한 글자 바뀜 (0.18 → 0.19)", txt4.replace("0.18", "0.19", 1), "active", ADDENDUM4_SHA256, "비준 판"),
+                                          ("결정 proposed", txt4, "proposed", ADDENDUM4_SHA256, "active"),
+                                          ("원장 항목의 addendum_sha256 이 다른 판", txt4, "active", "0" * 64, "다른 판"),
+                                          ("같은 파일 · active · 같은 지문 (대조군 — 받아야 한다)", txt4, "active", ADDENDUM4_SHA256, None)):
+            open(os.path.join(T, ADDENDUM4_FILE), "w", encoding="utf-8").write(body)
+            _jdump({"decisions": [{"id": ADDENDUM4_DECISION, "decision_state": st_, "addendum_sha256": sha_}]}, os.path.join(T, "db", "governance", "decisions.json"))
+            if word is None:
+                ck(f"덧붙임 4 결속 (임시 저장소): {nm}", check_addendum4(T) == ADDENDUM4_SHA256)
+            else:
+                ck(f"⛔음성 덧붙임 4 결속: {nm} → 거부", _refuse(lambda: check_addendum4(T), word))
+    sl = lambda **k: _rc_select("volume_eos", "PASS", **k)[0]          # noqa: E731
+    sp = lambda **k: _rc_select("a_c_grid", "PASS", **k)[0]            # noqa: E731
+    ck("① 끝 경계 (입방): d_lo · d_hi 정확히 0.02 → 끝 아님 · 0.0199 → 끝 (아래 · 위 따로) · 반올림 (0.02 − 1e-12 → 끝 아님)",
+       not sl(d_lo=0.02, d_hi=0.1) and not sl(d_lo=0.1, d_hi=0.02) and sl(d_lo=0.0199, d_hi=0.1) and sl(d_lo=0.1, d_hi=0.0199)
+       and not sl(d_lo=0.02 - 1e-12, d_hi=0.1) and not sl(d_lo=0.1, d_hi=0.02 - 1e-12))
+    ck("① 끝 경계 (Li₃P): |x| · |y| 정확히 0.01 → 끝 아님 · 0.0101 → 끝 · 음수 (−0.015) 도 끝 · 반올림 (0.01 + 1e-12 → 끝 아님)",
+       not sp(x=0.01, y=0.0) and not sp(x=0.0, y=-0.01) and sp(x=0.0101, y=0.0) and sp(x=0.0, y=0.0101) and sp(x=-0.015, y=0.0) and sp(x=0.0, y=-0.015)
+       and not sp(x=0.01 + 1e-12, y=0.0) and not sp(x=0.0, y=-(0.01 + 1e-12)))
+    ck("① (a) FAIL → 고름 (입방 · Li₃P) · PASS 안쪽 → 그대로", _rc_select("volume_eos", "FAIL")[0] and _rc_select("a_c_grid", "FAIL")[0]
+       and not sl(d_lo=0.05, d_hi=0.07) and not sp(x=0.005, y=-0.005))
+    for nm, gate_, word in (("INCOMPLETE", "INCOMPLETE", "다시 돌리는"), ("모르는 게이트 (라벨)", RC_LABEL_LIMIT, "PASS · FAIL 만")):
+        ck(f"⛔음성 ① 고르기: {nm} → 거부", _refuse(lambda: _rc_select("volume_eos", gate_), word))
+    fV = lambda r_, Vr=20.0: {"kind": "volume_eos", "gate": "FAIL", "V_ref_A3": Vr, "V_min_A3": 0.94 * Vr, "V_max_A3": 1.06 * Vr,      # noqa: E731
+                              "V0_A3": None if r_ is None else r_ * Vr}
+    c1, c2, c3, c4 = _rc_center(fV(0.82)), _rc_center(fV(0.8199)), _rc_center(fV(1.18)), _rc_center(fV(1.1801))
+    ck("② 입방 가운데 = 첫 판 V₀ · 한계 |V_c/V_ref − 1| ≤ 0.18 (정확히 0.18 = 됨 · 넘으면 라벨 · 값은 자르지 않는다)",
+       abs(c1["Vc_over_Vref"] - 0.82) < 1e-12 and c1["label"] is None and abs(c3["Vc_over_Vref"] - 1.18) < 1e-12 and c3["label"] is None
+       and c2["label"] == RC_LABEL_LIMIT and abs(c2["Vc_over_Vref"] - 0.8199) < 1e-12 and c4["label"] == RC_LABEL_LIMIT and abs(c4["Vc_over_Vref"] - 1.1801) < 1e-12, (c1, c2, c4))
+    n1, n2, n3 = _rc_center(fV(None), (-0.06, None)), _rc_center(fV(None), (0.06, None)), _rc_center(fV(None), (-0.04, None))
+    n4 = _rc_center(dict(fV(None), V0_A3=float("nan")), (-0.06, None))
+    ck("② 입방 맞춤 실패 (V₀ 없음 · NaN): 가장 낮은 점이 끝이면 그 끝 쪽으로 한 칸 (0.92 · 1.08) · 창 안이면 '규칙 밖' 라벨 (지어내지 않는다)",
+       abs(n1["Vc_over_Vref"] - 0.92) < 1e-12 and abs(n2["Vc_over_Vref"] - 1.08) < 1e-12 and n3["label"] == RC_LABEL_RULE and "Vc_over_Vref" not in n3
+       and abs(n4["Vc_over_Vref"] - 0.92) < 1e-12 and n1["label"] is None, (n1, n2, n3))
+    fP = lambda a_, c_, pd=True: {"kind": "a_c_grid", "gate": "FAIL", "a0_A": 4.0, "c0_A": 7.0, "a_A": None if a_ is None else 4.0 * a_,      # noqa: E731
+                                  "c_A": None if c_ is None else 7.0 * c_, "hessian_pos_def": pd}
+    p1, p2, p3, p4_ = _rc_center(fP(0.974, 0.969)), _rc_center(fP(0.94, 1.06)), _rc_center(fP(0.9399, 1.0)), _rc_center(fP(1.0, 1.0601))
+    ck("② Li₃P 가운데 = 2 차 맞춤 극소 (a/a₀ · c/c₀) · 한계 0.06 (정확히 = 됨 · a · c 따로 넘으면 라벨 · 자르지 않는다)",
+       abs(p1["a_over_a0"] - 0.974) < 1e-12 and abs(p1["c_over_c0"] - 0.969) < 1e-12 and p1["label"] is None and p2["label"] is None
+       and p3["label"] == RC_LABEL_LIMIT and abs(p3["a_over_a0"] - 0.9399) < 1e-12 and p4_["label"] == RC_LABEL_LIMIT and abs(p4_["c_over_c0"] - 1.0601) < 1e-12, (p1, p3, p4_))
+    q1, q2, q3 = (_rc_center(fP(None, None, False), lw) for lw in ((-0.02, 0.0), (-0.02, 0.02), (0.01, 0.0)))
+    q4 = _rc_center(fP(0.98, 0.99, False), (-0.02, 0.0))
+    ck("② Li₃P 헤시안 양정치 아님: 가장 낮은 격자점에서 끝 성분만 한 칸 (−0.02 → 0.97 · c 그대로 / 둘 다 끝 → 0.97 · 1.03) · 끝이 없으면 '규칙 밖' · 극소 값이 있어도 맞춤을 안 쓴다",
+       abs(q1["a_over_a0"] - 0.97) < 1e-12 and abs(q1["c_over_c0"] - 1.0) < 1e-12 and abs(q2["a_over_a0"] - 0.97) < 1e-12 and abs(q2["c_over_c0"] - 1.03) < 1e-12
+       and q3["label"] == RC_LABEL_RULE and abs(q4["a_over_a0"] - 0.97) < 1e-12 and abs(q4["c_over_c0"] - 1.0) < 1e-12, (q1, q2, q3, q4))
+    with tempfile.TemporaryDirectory() as T:
+        P4 = "/home/kgy/work/pseudo_wadu"
+        # 첫 판 (12-02 꼴 합성 · 기하만): bcc Li 0.907 · Li₁₅Ag 0.837 (창 밖 외삽) · Li₃P −2.57 % · −3.13 % · Li₂S 0.947 (창 끝) · LiCl 0.972
+        R3 = os.path.join(T, "run"); S0d, S0r = os.path.join(R3, "s0"), os.path.join(R3, "s0r")
+        fpl = s0_inputs(S0d, P4)
+        _fake_scan(S0d, fpl, {"Li_bcc": 0.907, "Li15Ag": 0.837, "Li2S": 0.947, "LiCl": 0.972}, (-0.0257, -0.0313))
+        flat = os.path.join(R3, "s0_lattice.json"); lat1 = s0_collect(S0d); _jdump(lat1, flat)
+        g1 = {k: v["gate"] for k, v in lat1["phases"].items()}
+        ck("덧붙임 4 합성 첫 판 (12-02 꼴): bcc Li · Li₁₅Ag · Li₃P FAIL · Li₂S · LiCl PASS", g1 == {"Li_bcc": "FAIL", "Li15Ag": "FAIL", "Li3P": "FAIL", "Li2S": "PASS", "LiCl": "PASS"}, g1)
+        dr = s0_recenter(S0d, S0r, P4, flat, dry_run=True)
+        sd = dr["selection"]; cs = {k: s["center"] for k, s in sd.items() if s["selected"]}
+        ck("① 고르기 (미리 보기 · 아무것도 안 씀): FAIL 셋 + 창 끝 Li₂S · LiCl 그대로 · 이유 (a) · (b) 기록", {k for k, s in sd.items() if s["selected"]} == {"Li_bcc", "Li15Ag", "Li3P", "Li2S"}
+           and not os.path.exists(S0r) and sd["Li2S"]["rule"].startswith("①-(b)") and sd["Li3P"]["rule"].startswith("①-(a)") and not sd["LiCl"]["selected"], {k: s["rule"] for k, s in sd.items()})
+        ck("② 새 가운데 = 첫 판 맞춤 극소 (bcc Li 0.907 · Li₁₅Ag 0.837 · Li₂S 0.947 · Li₃P a/a₀ 0.9743 · c/c₀ 0.9687 · 한계 안 · 라벨 없음)",
+           all(abs(cs[k]["Vc_over_Vref"] - r_) < 1e-5 for k, r_ in (("Li_bcc", 0.907), ("Li15Ag", 0.837), ("Li2S", 0.947)))
+           and abs(cs["Li3P"]["a_over_a0"] - 0.9743) < 1e-6 and abs(cs["Li3P"]["c_over_c0"] - 0.9687) < 1e-6 and all(c["label"] is None for c in cs.values()), cs)
+        Vr2 = abs(np.linalg.det(np.array(fpl["phases"]["Li2S"]["ref_cell_A"])))
+        A3p = np.array(fpl["phases"]["Li3P"]["ref_cell_A"]); a0p, c0p = np.linalg.norm(A3p[0]), np.linalg.norm(A3p[2])
+        bs = [_rc_decide(_rc_first(fpl["phases"]["Li2S"], {"gate": "PASS", "V0_A3": r_ * Vr2}))[0] for r_ in (0.96, 0.9599, 1.04, 1.0401)]
+        bs += [_rc_decide(_rc_first(fpl["phases"]["Li3P"], {"gate": "PASS", "a_A": r_ * a0p, "c_A": c0p}))[0] for r_ in (1.01, 1.0101)]
+        bs += [_rc_decide_lat("Li2S", {"gate": "PASS", "scale_vs_ref": 0.96 ** (1 / 3)})[0], _rc_decide_lat("Li3P", {"gate": "PASS", "a_A": 1.01 * a0p, "c_A": c0p})[0]]
+        ck("① 경계 (계획의 창 · 도구 상수 창): V₀ 정확히 0.96 · 1.04 V_ref → 끝 아님 · 0.9599 · 1.0401 → 끝 · Li₃P |x| 정확히 0.01 → 끝 아님 · 0.0101 → 끝",
+           bs == [False, True, False, True, False, True, False, False], bs)
+        # 거부 — 쓰기 전 (아무것도 안 만든다)
+        ck("⛔음성 다시 재기: 덧붙임 4 결정 proposed → 거부 · 아무것도 안 씀", _patched("decision_states", prop4, lambda: s0_recenter(S0d, S0r, P4, flat), "active")
+           and not os.path.exists(S0r))
+        ck("⛔음성 다시 재기: 덧붙임 4 지문 다름 → 거부 · 아무것도 안 씀", _patched("ADDENDUM4_SHA256", "0" * 64, lambda: s0_recenter(S0d, S0r, P4, flat), "비준 판")
+           and not os.path.exists(S0r))
+        lx = os.path.join(R3, "lat_x.json")
+
+        def _lat(mut):
+            d_ = json.loads(json.dumps(lat1)); mut(d_); _jdump(d_, lx); return lx
+        for nm, call, word in (("폴더 이름이 s0r 가 아님", lambda: s0_recenter(S0d, os.path.join(R3, "s0x"), P4, flat), "'s0r'"),
+                               ("PP 폴더가 첫 판과 다름", lambda: s0_recenter(S0d, S0r, "/other/pseudo", flat), "PP 폴더"),
+                               ("격자 파일이 첫 판 계획에 안 묶임", lambda: s0_recenter(S0d, S0r, P4, _lat(lambda d_: d_.update(s0_plan_sha256="0" * 64))), "묶이지"),
+                               ("격자 파일 값을 손댐 (Li₂S V₀ × 1.001)", lambda: s0_recenter(S0d, S0r, P4, _lat(lambda d_: d_["phases"]["Li2S"].update(V0_A3=d_["phases"]["Li2S"]["V0_A3"] * 1.001))),
+                                "다시 낸 집계와 다르다"),
+                               ("합친 파일을 첫 판 격자로", lambda: s0_recenter(S0d, S0r, P4, _lat(lambda d_: d_.update(merged={}))), "첫 판 격자 파일이 아니다"),
+                               ("다시 잰 판 격자를 첫 판 격자로", lambda: s0_recenter(S0d, S0r, P4, _lat(lambda d_: d_.update(schema=SCHEMA_LAT_R))), "첫 판 격자 파일이 아니다")):
+            ck(f"⛔음성 다시 재기: {nm} → 거부 · 아무것도 안 씀", _refuse(call, word) and not os.path.exists(S0r))
+        from ase.build import bulk as _bulk
+
+        def _protos_cell(L=None):
+            p_, m_ = _pr9(L); p_ = dict(p_); p_["Li_bcc"] = _bulk("Li", "bcc", a=3.44); return p_, m_
+
+        def _protos_pos(L=None):
+            p_, m_ = _pr9(L); p_ = dict(p_); x_ = p_["Li3P"].copy(); q_ = x_.get_positions(); q_[0, 0] += 0.01; x_.set_positions(q_); p_["Li3P"] = x_; return p_, m_
+        for nm, fn, word in (("원형 셀이 첫 판 가운데 셀과 다름 (bcc Li a 3.44)", _protos_cell, "원형 셀"), ("원형 원자 자리가 다름 (Li₃P 원자 하나 0.01 Å · 셀 같음)", _protos_pos, "바이트")):
+            ck(f"⛔음성 다시 재기: {nm} → 거부 (늘려 쓰기 전에 첫 판 점을 같은 함수로 다시 만들어 본다) · 아무것도 안 씀",
+               _patched("s0_prototypes", fn, lambda: s0_recenter(S0d, S0r, P4, flat), word) and not os.path.exists(S0r))
+        pf_txt = open(os.path.join(S0d, "s0_plan.json"), encoding="utf-8").read()
+        pj = json.loads(pf_txt); pj["settings"] += " "; _jdump(pj, os.path.join(S0d, "s0_plan.json"))
+        _jdump(s0_collect(S0d), lx)
+        r_set = _refuse(lambda: s0_recenter(S0d, S0r, P4, lx), "설정")
+        open(os.path.join(S0d, "s0_plan.json"), "w", encoding="utf-8").write(pf_txt)
+        ck("⛔음성 다시 재기: 첫 판 계획의 설정이 지금 §8 과 다름 (격자는 그 계획에 묶임) → 거부", r_set and _sha(os.path.join(S0d, "s0_plan.json")) == lat1["s0_plan_sha256"])
+        _rdl = _G["_rc_decide_lat"]
+        ck("⛔음성 다시 재기 (방어): 계획의 창과 도구 상수 창이 다르게 고르면 거부 · 아무것도 안 씀",
+           _patched("_rc_decide_lat", lambda n, r: (not _rdl(n, r)[0], "시험"), lambda: s0_recenter(S0d, S0r, P4, flat), "도구 상수 창") and not os.path.exists(S0r))
+        # 쓰기 — 46 점
+        rp = s0_recenter(S0d, S0r, P4, flat)
+        ins_r = sorted(os.path.join(S0r, p["dir"], "scf.in") for ph in rp["phases"].values() for p in ph["points"])
+        cnt_r = {k: len(v["points"]) for k, v in rp["phases"].items()}
+        ck("③ 새 점 46 = bcc Li 7 · Li₁₅Ag 7 · Li₂S 7 · Li₃P 25 (LiCl 없음) · 모든 scf.in 설정 키 588427be · s0r schema · 첫 판 계획 · 격자 · 덧붙임 4 결속",
+           len(ins_r) == 46 and cnt_r == {"Li_bcc": 7, "Li15Ag": 7, "Li2S": 7, "Li3P": 25} and {runner_key(p) for p in ins_r} == {"588427be"}
+           and rp["n_new_points"] == 46 and dr["n_new_points"] == 46 and rp["schema"] == SCHEMA_S0R and rp["recenter_of"]["first_lattice_sha256"] == _sha(flat) and rp["recenter_of"]["first_plan_sha256"] == lat1["s0_plan_sha256"]
+           and rp["addendum4_sha256"] == ADDENDUM4_SHA256 and not any(d_.startswith("LiCl") for d_ in os.listdir(S0r)), (len(ins_r), cnt_r, {runner_key(p) for p in ins_r}))
+        geo_ok, frac_ok = True, True
+        protos9, _ = s0_prototypes()
+        for name, ph in rp["phases"].items():
+            A1 = np.array(ph["ref_cell_A"]); f1 = rp["selection"][name]["first"]
+            if ph["kind"] == "volume_eos":
+                s_ = (lat1["phases"][name]["V0_A3"] / f1["V_ref_A3"]) ** (1 / 3)
+                geo_ok = geo_ok and abs(abs(np.linalg.det(A1)) / lat1["phases"][name]["V0_A3"] - 1) < 1e-9 and np.allclose(A1, np.array(fpl["phases"][name]["ref_cell_A"]) * s_, atol=1e-9)
+                frac_ok = frac_ok and _same_frac(_qe_frac(os.path.join(S0r, f"{name}_v+0", "scf.in")), protos9[name].get_scaled_positions(wrap=False))
+            else:
+                geo_ok = geo_ok and abs(np.linalg.norm(A1[0]) / lat1["phases"]["Li3P"]["a_A"] - 1) < 1e-9 and abs(np.linalg.norm(A1[2]) / lat1["phases"]["Li3P"]["c_A"] - 1) < 1e-9
+                frac_ok = frac_ok and _same_frac(_qe_frac(os.path.join(S0r, "Li3P_a+0_c+0", "scf.in")), li3p_ideal().get_scaled_positions(wrap=False))
+            geo_ok = geo_ok and ph["k"] == list(kgrid(A1)) and [p["tag"] for p in ph["points"]] == [p["tag"] for p in fpl["phases"][name]["points"]]
+        ck("② ③ 새 가운데 셀 = 첫 판 맞춤 극소 (입방 부피 = BM3 V₀ · 등방 · Li₃P a · c = 2 차 극소) · k = 새 셀의 0.20 규칙 · 같은 점 이름", geo_ok)
+        ck("② 등방 축척 · 원자 분수 좌표 그대로 (새 가운데 점 scf.in ↔ 원형 · Li₂S · Li₁₅Ag · Li₃P)", frac_ok)
+        for nm, call, word in (("같은 s0r 에 두 번", lambda: s0_recenter(S0d, S0r, P4, flat), "이미"),
+                               ("다시 잰 판 (s0r) 을 다시", lambda: s0_recenter(S0r, os.path.join(T, "y", "s0r"), P4, flat), "한 번만")):
+            ck(f"⛔음성 다시 재기: {nm} → 거부", _refuse(call, word))
+        ren = os.path.join(T, "renamed"); os.makedirs(ren); shutil.copy(os.path.join(S0r, "s0r_plan.json"), os.path.join(ren, "s0_plan.json"))
+        ck("⛔음성 다시 재기: 이름만 s0_plan.json 으로 바꾼 다시 잰 판 → 거부 (한 번만)", _refuse(lambda: s0_recenter(ren, os.path.join(T, "z", "s0r"), P4, flat), "한 번만"))
+        two = os.path.join(T, "two"); os.makedirs(two); shutil.copy(os.path.join(S0d, "s0_plan.json"), two); open(os.path.join(two, "s0b_plan.json"), "w").write("{}")
+        ck("⛔음성 다시 재기: 첫 판 계획이 둘 (s0 · s0b) → 거부", _refuse(lambda: s0_recenter(two, os.path.join(T, "w", "s0r"), P4, flat), "하나여야"))
+        # 모으기 (새 점만) · 거부
+        _fake_scan(S0r, rp, {"Li_bcc": 1.01, "Li15Ag": 0.99, "Li2S": 1.012}, (0.004, -0.003))
+        rl = s0_collect(S0r, "s0r"); rlat = os.path.join(R3, "s0r_lattice.json"); _jdump(rl, rlat)
+        A3n = np.array(rp["phases"]["Li3P"]["ref_cell_A"])
+        V0ok = all(abs(rl["phases"][k]["V0_A3"] / (r_ * abs(np.linalg.det(np.array(rp["phases"][k]["ref_cell_A"])))) - 1) < 1e-6 for k, r_ in (("Li_bcc", 1.01), ("Li15Ag", 0.99), ("Li2S", 1.012)))
+        ck("④ 다시 잰 판 모으기 (새 점만): 네 상 PASS · 점 7 · 25 · V₀ = 새 가운데 × 1.01 · 0.99 · 1.012 · Li₃P 극소 = 새 가운데 × (1.004, 0.997) (첫 판 점이 섞이면 어긋난다) · 첫 판 기준 배율 · 결속",
+           {k: v["gate"] for k, v in rl["phases"].items()} == {"Li_bcc": "PASS", "Li15Ag": "PASS", "Li2S": "PASS", "Li3P": "PASS"} and V0ok
+           and [rl["phases"][k]["n_ok"] for k in ("Li_bcc", "Li3P")] == [7, 25] and rl["schema"] == SCHEMA_LAT_R and rl["recenter_of"] == rp["recenter_of"]
+           and abs(rl["phases"]["Li3P"]["a_A"] / (1.004 * np.linalg.norm(A3n[0])) - 1) < 1e-6 and abs(rl["phases"]["Li3P"]["c_A"] / (0.997 * np.linalg.norm(A3n[2])) - 1) < 1e-6
+           and abs(rl["phases"]["Li_bcc"]["scale_vs_first_ref"] ** 3 * rp["selection"]["Li_bcc"]["first"]["V_ref_A3"] / rl["phases"]["Li_bcc"]["V0_A3"] - 1) < 1e-9,
+           {k: v["gate"] for k, v in rl["phases"].items()})
+        rpt = open(os.path.join(S0r, "s0r_plan.json"), encoding="utf-8").read()
+        for nm, mut, word in (("계획의 덧붙임 4 지문이 다름", lambda d_: d_.update(addendum4_sha256="0" * 64), "덧붙임 4 지문"),
+                              ("점 있는 상 ≠ 고른 상 (LiCl 을 고른 것으로)", lambda d_: d_["selection"]["LiCl"].update(selected=True), "고르기와 다르다")):
+            d_ = json.loads(rpt); mut(d_); _jdump(d_, os.path.join(S0r, "s0r_plan.json"))
+            ck(f"⛔음성 다시 잰 판 모으기: {nm} → 거부", _refuse(lambda: s0_collect(S0r, "s0r"), word))
+        open(os.path.join(S0r, "s0r_plan.json"), "w", encoding="utf-8").write(rpt)
+        ck("⛔음성 다시 잰 판 격자 (s0r) 를 load_lattice 에 그대로 → 거부 (합친 파일만)", _refuse(lambda: load_lattice(rlat), "--s0_merge"))
+        # 합치기 · 읽기
+        mfile = os.path.join(R3, "s0_lattice_merged.json")
+        M = s0_merge(flat, rlat, mfile)
+        src9 = M["merged"]["phase_source"]
+        ck("⑥ 합치기: 출처 (bcc Li · Li₁₅Ag · Li₂S · Li₃P = s0r · LiCl = s0) · 다섯 PASS · 첫 판 schema · 지금 판 · 두 격자 · 두 계획 · 덧붙임 4 sha256 · 첫 판 FAIL 기록 · 표지",
+           src9 == {"Li_bcc": "s0r", "Li15Ag": "s0r", "Li2S": "s0r", "Li3P": "s0r", "LiCl": "s0"} and all(v["gate"] == "PASS" for v in M["phases"].values())
+           and M["schema"] == SCHEMA_LAT and M["prereg_sha256"] == PREREG_SHA256 and M["merged"]["first_lattice_sha256"] == _sha(flat)
+           and M["merged"]["recenter_lattice_sha256"] == _sha(rlat) and M["merged"]["recenter_plan_sha256"] == rl["s0r_plan_sha256"]
+           and M["merged"]["first_plan_sha256"] == lat1["s0_plan_sha256"] == M["s0_plan_sha256"] and M["merged"]["addendum4_sha256"] == ADDENDUM4_SHA256
+           and M["phases"]["Li_bcc"]["first_scan"]["gate"] == "FAIL" and "덧붙임 4" in M["merged"]["label"] and M["merged"]["first_prereg_accept"] == "지금 판", src9)
+        Lm = load_lattice(mfile)
+        ck("합친 격자 → load_lattice: 다시 잰 상 = 다시 잰 판 값 · LiCl = 첫 판 값 · 출처 · 표지 (계획 lattice.merged_from)",
+           Lm["a_Li"] == rl["phases"]["Li_bcc"]["a_A"] and Lm["a_Li2S"] == rl["phases"]["Li2S"]["a_A"] and Lm["a_Li15Ag"] == rl["phases"]["Li15Ag"]["a_bcc_A"]
+           and Lm["a_Li3P"] == rl["phases"]["Li3P"]["a_A"] and Lm["c_Li3P"] == rl["phases"]["Li3P"]["c_A"] and Lm["a_LiCl"] == lat1["phases"]["LiCl"]["a_A"]
+           and Lm["merged_from"]["phase_source"] == src9 and Lm["source"].startswith("S0") and Lm["prereg_accept"] == "지금 판")
+        argv0 = sys.argv
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                sys.argv = ["agc_li.py", "--s0_merge", flat, rlat, "--out", os.path.join(R3, "m_cli.json")]
+                rc_m = main()
+        finally:
+            sys.argv = argv0
+        ck("--s0_merge (CLI): 다섯 상 PASS → 종료 0 · 같은 출처", rc_m == 0 and json.load(open(os.path.join(R3, "m_cli.json"), encoding="utf-8"))["merged"]["phase_source"] == src9, rc_m)
+        flat2 = os.path.join(R3, "lat_other.json"); _jdump(dict(lat1, note="다른 첫 판"), flat2)
+        ck("⛔음성 합치기: 다른 첫 판 격자 (sha256 다름) → 거부 (섞지 않는다) · 아무것도 안 씀", _refuse(lambda: s0_merge(flat2, rlat, os.path.join(R3, "mx.json")), "섞지")
+           and not os.path.exists(os.path.join(R3, "mx.json")))
+        rlx = os.path.join(R3, "rl_x.json")
+
+        def _rl(mut):
+            d_ = json.loads(json.dumps(rl)); mut(d_); _jdump(d_, rlx); return rlx
+        for nm, mut, word in (("고르기를 손댐 (LiCl 고름)", lambda d_: d_["selection"]["LiCl"].update(selected=True), "고르기가"),
+                              ("다시 잰 판 사전등록이 옛 판", lambda d_: d_.update(prereg_sha256=OLD14), "지금 결속"),
+                              ("다시 잰 판 덧붙임 지문이 다름", lambda d_: d_.update(addendum4_sha256="0" * 64), "지금 결속"),
+                              ("첫 판 계획 기록이 다름", lambda d_: d_["recenter_of"].update(first_plan_sha256="0" * 64), "첫 판 기록"),
+                              ("고른 상 하나가 다시 잰 판에 없음 (Li₂S)", lambda d_: d_["phases"].pop("Li2S"), "고른 상"),
+                              ("짝이 아닌 다시 잰 판 (s0br schema)", lambda d_: d_.update(schema=SCHEMA_LAT_BR), "짝이 아니다")):
+            ck(f"⛔음성 합치기: {nm} → 거부", _refuse(lambda: s0_merge(flat, _rl(mut), os.path.join(R3, "mx.json")), word))
+        ck("⛔음성 합치기: 합친 파일을 첫 판으로 → 거부", _refuse(lambda: s0_merge(mfile, rlat, os.path.join(R3, "mx.json")), "합친 파일은 다시 합치지"))
+        ck("⛔음성 덧붙임 4 결정 proposed → 합치기 거부", _patched("decision_states", prop4, lambda: s0_merge(flat, rlat, os.path.join(R3, "mx.json")), "active"))
+        ck("⛔음성 덧붙임 4 결정 proposed → 합친 격자 읽기 (load_lattice) 거부", _patched("decision_states", prop4, lambda: load_lattice(mfile), "active"))
+        Md = json.load(open(mfile, encoding="utf-8")); mx = os.path.join(R3, "m_x.json")
+
+        def _mm(mut):
+            d_ = json.loads(json.dumps(Md)); mut(d_); _jdump(d_, mx); return mx
+
+        def _flip_src(d_):
+            d_["merged"]["phase_source"]["LiCl"] = "s0r"; d_["phases"]["LiCl"]["source"] = "s0r"; d_["phases"]["LiCl"]["first_scan"] = dict(d_["phases"]["LiCl"])
+        for nm, mut, word in (("덧붙임 4 지문이 다름", lambda d_: d_["merged"].update(addendum4_sha256="0" * 64), "덧붙임 4 지문"),
+                              ("다시 잰 판 격자 sha256 이 없음", lambda d_: d_["merged"].pop("recenter_lattice_sha256"), "다 적혀"),
+                              ("묶임 끊김 (첫 판 격자 sha256 다름)", lambda d_: d_["merged"].update(first_lattice_sha256="1" * 64), "묶임"),
+                              ("첫 판 계획 sha256 이 파일 칸과 다름", lambda d_: d_.update(s0_plan_sha256="2" * 64), "묶임"),
+                              ("출처 칸과 상 기록이 다름", lambda d_: d_["merged"]["phase_source"].update(LiCl="s0r"), "출처가 맞지"),
+                              ("출처가 ① 과 안 맞음 (안 고를 LiCl 을 s0r 로)", _flip_src, "고르기와 맞지"),
+                              ("첫 판 사전등록 지문이 목록 밖", lambda d_: d_["merged"].update(first_prereg_sha256="70bc4909" + "0" * 56), "허용 목록")):
+            ck(f"⛔음성 합친 격자 읽기: {nm} → 거부", _refuse(lambda: load_lattice(_mm(mut)), word))
+        # ⑤ 다시 잰 상이 다시 FAIL (bcc Li 출력을 단조로 바꿈 — 위 시험 뒤)
+        for p in rp["phases"]["Li_bcc"]["points"]:
+            _fake_s0_out(os.path.join(S0r, p["dir"], "scf.out"), -p["V_A3"], p["V_A3"])
+        rlf = s0_collect(S0r, "s0r"); rlatf = os.path.join(R3, "s0r_lattice_fail.json"); _jdump(rlf, rlatf)
+        Mf = s0_merge(flat, rlatf, os.path.join(R3, "merged_fail.json"))
+        ck("⑤ 다시 잰 상이 다시 FAIL → 라벨 'S0 FAIL' (다시 잰 판 · 합친 파일) · load_lattice 거부 (한 번만)", rlf["phases"]["Li_bcc"]["gate"] == "FAIL"
+           and rlf["phases"]["Li_bcc"].get("label") == RC_LABEL_FAIL and Mf["phases"]["Li_bcc"].get("label") == RC_LABEL_FAIL
+           and _refuse(lambda: load_lattice(os.path.join(R3, "merged_fail.json")), "PASS"))
+        # 합치지 않은 첫 판 (다섯 PASS) · 다시 잴 상 없음 · 창 끝 거부 · INCOMPLETE
+        R4 = os.path.join(T, "run4"); S4 = os.path.join(R4, "s0")
+        p4 = s0_inputs(S4, P4); _fake_scan(S4, p4, {"Li_bcc": 1.0, "Li15Ag": 1.0, "Li2S": 1.0, "LiCl": 1.0}, (0.0, 0.0))
+        l4 = s0_collect(S4); lat4 = os.path.join(R4, "s0_lattice.json"); _jdump(l4, lat4)
+        ck("합치지 않은 첫 판 (다섯 PASS · 모두 창 안쪽) → load_lattice 그대로 받는다", load_lattice(lat4)["source"].startswith("S0"))
+        ck("⛔음성 다시 재기: 다섯 상 PASS · 창 안쪽 → '다시 잴 상 없음' 거부 · 아무것도 안 씀",
+           _refuse(lambda: s0_recenter(S4, os.path.join(R4, "s0r"), P4, lat4), "다시 잴 상 없음") and not os.path.exists(os.path.join(R4, "s0r")))
+        le = os.path.join(R4, "lat_edge.json")
+        for nm, mut in (("Li₂S V₀ 0.95 V_ref (아래 끝 한 칸 안)", lambda d_: d_["phases"]["Li2S"].update(scale_vs_ref=0.95 ** (1 / 3))),
+                        ("Li₂S V₀ 1.05 V_ref (위 끝 한 칸 안)", lambda d_: d_["phases"]["Li2S"].update(scale_vs_ref=1.05 ** (1 / 3))),
+                        ("Li₃P a/a₀ − 1 = 0.015", lambda d_: d_["phases"]["Li3P"].update(a_A=d_["phases"]["Li3P"]["a_A"] * 1.015))):
+            d_ = json.loads(json.dumps(l4)); mut(d_); _jdump(d_, le)
+            ck(f"⛔음성 합치지 않은 첫 판 파일 (PASS): {nm} → load_lattice 거부 (덧붙임 4 ① (b) · ⑥)", _refuse(lambda: load_lattice(le), "창 끝"))
+        os.remove(os.path.join(S4, "Li2S_v+2", "scf.out")); _jdump(s0_collect(S4), lat4)
+        ck("⛔음성 다시 재기: 첫 판에 INCOMPLETE 상 → 거부 (다시 가운데로 안 잡는다) · 아무것도 안 씀",
+           _refuse(lambda: s0_recenter(S4, os.path.join(R4, "s0r"), P4, lat4), "다시 돌리는") and not os.path.exists(os.path.join(R4, "s0r")))
+        # 이동 한계 (Li₁₅Ag V₀ 0.80 · Li₃P a −6.5 %) → 라벨 · 점 없음 · 합친 파일 PASS 아님
+        R5 = os.path.join(T, "run5"); S5, S5r = os.path.join(R5, "s0"), os.path.join(R5, "s0r")
+        p5 = s0_inputs(S5, P4); _fake_scan(S5, p5, {"Li_bcc": 0.907, "Li15Ag": 0.80, "Li2S": 0.947, "LiCl": 0.972}, (-0.065, -0.0313))
+        lat5 = os.path.join(R5, "s0_lattice.json"); _jdump(s0_collect(S5), lat5)
+        b_ = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(b_):
+                sys.argv = ["agc_li.py", "--s0_recenter", S5, "--out", S5r, "--pseudo_dir", P4, "--lattice", lat5, "--dry_run"]
+                rc_d = main()
+        finally:
+            sys.argv = argv0
+        ck("--s0_recenter --dry_run (CLI): 종료 0 · 아무것도 안 씀 · 상마다 고르기 줄 · 한계 라벨 줄 · 만들 점 14 · 에너지 없음", rc_d == 0 and not os.path.exists(S5r) and "미리 보기" in b_.getvalue()
+           and "만들 새 점 14 개" in b_.getvalue()
+           and "LiCl: 그대로" in b_.getvalue() and RC_LABEL_LIMIT in b_.getvalue() and "eV" not in b_.getvalue(), b_.getvalue()[-400:])
+        rp5 = s0_recenter(S5, S5r, P4, lat5); s5 = rp5["selection"]
+        ck("② 이동 한계: Li₁₅Ag V₀ 0.80 (|−0.20| > 0.18) · Li₃P a −6.5 % (> 6 %) → 라벨 'S0 창 이동 한계' · 값을 자르지 않음 · 그 상 점 없음 (bcc Li · Li₂S 14 점)",
+           s5["Li15Ag"]["label"] == RC_LABEL_LIMIT and s5["Li3P"]["label"] == RC_LABEL_LIMIT and abs(s5["Li15Ag"]["center"]["Vc_over_Vref"] - 0.80) < 1e-5
+           and abs(s5["Li3P"]["center"]["a_over_a0"] - 0.935) < 1e-6 and set(rp5["phases"]) == {"Li_bcc", "Li2S"} and sum(len(v["points"]) for v in rp5["phases"].values()) == 14
+           and not any(d_.startswith(("Li15Ag", "Li3P")) for d_ in os.listdir(S5r)), {k: s.get("label") for k, s in s5.items()})
+        _fake_scan(S5r, rp5, {"Li_bcc": 1.0, "Li2S": 1.0})
+        rlat5 = os.path.join(R5, "s0r_lattice.json")
+        b_ = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(b_):
+                sys.argv = ["agc_li.py", "--s0r_collect", S5r, "--out", rlat5]
+                rc_c5 = main()
+        finally:
+            sys.argv = argv0
+        rl5 = json.load(open(rlat5, encoding="utf-8"))
+        ck("--s0r_collect (CLI): s0r 격자 · 라벨 상이 있으면 종료 1 · 게이트 줄만 (값 없음)", rc_c5 == 1 and rl5["schema"] == SCHEMA_LAT_R and "게이트 S0 창 이동 한계" in b_.getvalue()
+           and "eV" not in b_.getvalue(), b_.getvalue()[-300:])
+        M5 = s0_merge(lat5, rlat5, os.path.join(R5, "merged.json"))
+        ck("한계 라벨 상 → 다시 잰 판 (게이트 = 라벨 · 점 0) → 합친 파일 Li₁₅Ag · Li₃P PASS 아님 · bcc Li · Li₂S PASS", rl5["phases"]["Li15Ag"]["gate"] == RC_LABEL_LIMIT
+           and rl5["phases"]["Li3P"]["n_points"] == 0 and M5["phases"]["Li15Ag"]["gate"] == RC_LABEL_LIMIT and M5["phases"]["Li3P"]["gate"] == RC_LABEL_LIMIT
+           and M5["phases"]["Li_bcc"]["gate"] == "PASS" and M5["phases"]["Li2S"]["gate"] == "PASS", {k: v["gate"] for k, v in M5["phases"].items()})
+        ck("⛔음성 합친 격자에 한계 라벨 상 → load_lattice 거부 (그 격자가 필요한 쌍은 만들지 않는다)", _refuse(lambda: load_lattice(os.path.join(R5, "merged.json")), "PASS"))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                sys.argv = ["agc_li.py", "--s0_merge", lat5, rlat5, "--out", os.path.join(R5, "m_cli.json")]
+                rc_m5 = main()
+        finally:
+            sys.argv = argv0
+        ck("--s0_merge (CLI): PASS 아닌 상 → 종료 1 (보내지 않는다)", rc_m5 == 1, rc_m5)
+        # 맞춤 실패 가지 (bcc Li E = +V → BM3 V₀ 음수 = NaN · Li₃P 안장 = 헤시안 양정치 아님) — 첫 판 출력의 가장 낮은 점에서 한 칸
+        R7 = os.path.join(T, "run7"); S7 = os.path.join(R7, "s0")
+        p7 = s0_inputs(S7, P4); _fake_scan(S7, p7, {"Li_bcc": 1.0, "Li15Ag": 1.0, "Li2S": 1.0, "LiCl": 1.0})
+        for p in p7["phases"]["Li_bcc"]["points"]:
+            _fake_s0_out(os.path.join(S7, p["dir"], "scf.out"), p["V_A3"], p["V_A3"])
+        A7 = np.array(p7["phases"]["Li3P"]["ref_cell_A"]); a7, c7 = np.linalg.norm(A7[0]), np.linalg.norm(A7[2])
+        for p in p7["phases"]["Li3P"]["points"]:
+            _fake_s0_out(os.path.join(S7, p["dir"], "scf.out"), -3.0 * (a7 * (p["x"] - 0.005)) ** 2 + (c7 * p["y"]) ** 2, p["V_A3"])
+        lat7 = os.path.join(R7, "s0_lattice.json"); l7 = s0_collect(S7); _jdump(l7, lat7)
+        d7 = s0_recenter(S7, os.path.join(R7, "s0r"), P4, lat7, dry_run=True)["selection"]
+        ck("② 맞춤 실패 가지 (첫 판 출력): bcc Li V₀ NaN → 가장 낮은 점 (−6 %) 에서 한 칸 → 0.92 · Li₃P 안장 → 가장 낮은 격자점 (a −2 % · c 0) 에서 a 만 한 칸 → (0.97, 1.0)",
+           not math.isfinite(l7["phases"]["Li_bcc"]["V0_A3"]) and not l7["phases"]["Li3P"]["hessian_pos_def"] and abs(d7["Li_bcc"]["center"]["Vc_over_Vref"] - 0.92) < 1e-12
+           and abs(d7["Li3P"]["center"]["a_over_a0"] - 0.97) < 1e-12 and abs(d7["Li3P"]["center"]["c_over_c0"] - 1.0) < 1e-12
+           and {k for k, s in d7.items() if s["selected"]} == {"Li_bcc", "Li3P"}, {k: s.get("center") for k, s in d7.items()})
+        # S0b (⑦) — Li₃Ag 창 끝 → s0br → 합친 S0b 격자 → B8a 읽기
+        R6 = os.path.join(T, "run6"); S6, S6r = os.path.join(R6, "s0b"), os.path.join(R6, "s0br")
+        sb6 = s0b_inputs(S6, P4, LIDIR); _fake_scan(S6, sb6, {"Li3Ag": 0.95})
+        l6 = s0_collect(S6, "s0b"); lat6 = os.path.join(R6, "s0b_lattice.json"); _jdump(l6, lat6)
+        ck("S0b 첫 판 (합성): Li₃Ag PASS · V₀ 0.95 V_ref (창 끝 한 칸 안)", l6["phases"]["Li3Ag"]["gate"] == "PASS", l6["phases"]["Li3Ag"].get("gate"))
+        ck("⛔음성 합치지 않은 S0b 파일인데 Li₃Ag 창 끝 → load_s0b_lattice 거부 (⑦ · 그 격자로 B8a 를 안 만든다)", _refuse(lambda: load_s0b_lattice(lat6), "창 끝"))
+        ck("⛔음성 S0b 다시 재기: --li3ag_dir 없음 → 거부", _refuse(lambda: s0_recenter(S6, S6r, P4, lat6), "li3ag_dir"))
+        ck("⛔음성 S0b 다시 재기: 폴더 이름 s0r (s0br 아님) → 거부", _refuse(lambda: s0_recenter(S6, os.path.join(R6, "s0r"), P4, lat6, li3ag_dir=LIDIR), "'s0br'"))
+        sb_txt = open(os.path.join(S6, "s0b_plan.json"), encoding="utf-8").read()
+        sbj = json.loads(sb_txt); sbj["li3ag"]["prim_sha256"] = "0" * 64; _jdump(sbj, os.path.join(S6, "s0b_plan.json"))
+        lat6x = os.path.join(R6, "lat6x.json"); _jdump(s0_collect(S6, "s0b"), lat6x)
+        r_prim = _refuse(lambda: s0_recenter(S6, S6r, P4, lat6x, li3ag_dir=LIDIR), "원시 셀")
+        open(os.path.join(S6, "s0b_plan.json"), "w", encoding="utf-8").write(sb_txt)
+        ck("⛔음성 S0b 다시 재기: 첫 판 계획의 구조 (prim sha256) ≠ 받은 Li₃Ag → 거부 · 아무것도 안 씀", r_prim and not os.path.exists(S6r)
+           and _sha(os.path.join(S6, "s0b_plan.json")) == l6["s0b_plan_sha256"])
+        ck("⛔음성 S0b 다시 재기: 규칙 (a) 불통과 → 거부 · 아무것도 안 씀", _patched("rule_a_bcc", lambda at, **k: {"pass": False}, lambda: s0_recenter(S6, S6r, P4, lat6, li3ag_dir=LIDIR), "규칙 (a)")
+           and not os.path.exists(S6r))
+        rp6 = s0_recenter(S6, S6r, P4, lat6, li3ag_dir=LIDIR)
+        in6 = sorted(os.path.join(S6r, p["dir"], "scf.in") for p in rp6["phases"]["Li3Ag"]["points"])
+        A6 = np.array(rp6["phases"]["Li3Ag"]["ref_cell_A"])
+        ck("⑦ S0b 다시 재기: Li₃Ag 7 점 · s0br schema · 설정 키 588427be · k = 새 셀 0.20 규칙 · 새 가운데 부피 = 첫 판 V₀ · 원자 분수 좌표 그대로 · 구조 기록 그대로",
+           len(in6) == 7 and rp6["schema"] == SCHEMA_S0BR and {runner_key(p) for p in in6} == {"588427be"} and rp6["phases"]["Li3Ag"]["k"] == list(kgrid(A6))
+           and abs(abs(np.linalg.det(A6)) / l6["phases"]["Li3Ag"]["V0_A3"] - 1) < 1e-9 and rp6["li3ag"] == sb6["li3ag"]
+           and _same_frac(_qe_frac(os.path.join(S6r, "Li3Ag_v+0", "scf.in")), read(os.path.join(LIDIR, "li3ag_mp-865875_prim.vasp")).get_scaled_positions(wrap=False)),
+           (len(in6), {runner_key(p) for p in in6}))
+        _fake_scan(S6r, rp6, {"Li3Ag": 1.01})
+        rl6 = s0_collect(S6r, "s0br"); rlat6 = os.path.join(R6, "s0br_lattice.json"); _jdump(rl6, rlat6)
+        ck("⛔음성 다시 잰 판 격자 (s0br) 를 load_s0b_lattice 에 그대로 → 거부", _refuse(lambda: load_s0b_lattice(rlat6), "--s0_merge"))
+        ck("⛔음성 합치기: 첫 판 S0b 격자 + 다섯 상 다시 잰 판 (s0r) → 거부 (짝이 아니다)", _refuse(lambda: s0_merge(lat6, rlat, os.path.join(R6, "mx.json")), "짝이 아니다"))
+        rx6 = os.path.join(R6, "rl6_x.json"); d6 = json.loads(json.dumps(rl6)); d6["li3ag"]["material_id"] = "mp-aaa"; _jdump(d6, rx6)
+        ck("⛔음성 합치기 (S0b): 다시 잰 판의 Li₃Ag 구조 기록이 다름 → 거부", _refuse(lambda: s0_merge(lat6, rx6, os.path.join(R6, "mx.json")), "구조 기록"))
+        m6 = os.path.join(R6, "s0b_lattice_merged.json"); M6 = s0_merge(lat6, rlat6, m6)
+        S8m = load_s0b_lattice(m6)
+        Vp = abs(np.linalg.det(read(os.path.join(LIDIR, "li3ag_mp-865875_prim.vasp")).cell.array))
+        try:
+            b8a_period(dict(L0, a_Li3Ag_bcc=S8m["a_Li3Ag_bcc"], li3ag_scale=S8m["li3ag_scale"], li3ag_prim_poscar=text8)); per_ok = True
+        except SlabError:
+            per_ok = False
+        ck("⑦ S0b 합치기 → load_s0b_lattice 받는다 · a = 다시 잰 판 값 · 배율 = 받은 원시 셀 기준 (배율³ × V_prim = V₀) · B8a 상대 (b8a_period) 가 그 배율 · a 를 받는다",
+           M6["schema"] == SCHEMA_LAT_B and M6["merged"]["phase_source"] == {"Li3Ag": "s0br"} and S8m["a_Li3Ag_bcc"] == rl6["phases"]["Li3Ag"]["a_bcc_A"]
+           and abs(S8m["li3ag_scale"] ** 3 * Vp / rl6["phases"]["Li3Ag"]["V0_A3"] - 1) < 1e-9 and per_ok and M6["li3ag"] == l6["li3ag"], (S8m.get("li3ag_scale"), per_ok))
+        ck("⛔음성 덧붙임 4 결정 proposed → 합친 S0b 격자 읽기 (load_s0b_lattice) 거부", _patched("decision_states", prop4, lambda: load_s0b_lattice(m6), "active"))
     print(f"{'✅' if n_bad == 0 else '⛔'} agc_li selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 
@@ -3227,6 +4039,8 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--s0_inputs", action="store_true"); ap.add_argument("--s0_collect", metavar="DIR")
     ap.add_argument("--s0b_inputs", action="store_true"); ap.add_argument("--s0b_collect", metavar="DIR")
+    ap.add_argument("--s0_recenter", metavar="FIRST_DIR"); ap.add_argument("--s0r_collect", metavar="DIR"); ap.add_argument("--s0br_collect", metavar="DIR")
+    ap.add_argument("--s0_merge", nargs=2, metavar=("FIRST_LATTICE", "RECENTER_LATTICE"))
     ap.add_argument("--append_b8a", metavar="RUN"); ap.add_argument("--s0b_lattice"); ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--pseudo_dir"); ap.add_argument("--li3ag_dir")
     ap.add_argument("--fetch_li3ag", action="store_true"); ap.add_argument("--li3ag_report", action="store_true"); ap.add_argument("--out_dir")
@@ -3250,15 +4064,44 @@ def main():
             print(f"  {k}: 점 {len(v['points'])} · 원자 {v['n_atoms']} · k {' '.join(map(str, v['k']))}")
         print(f"→ {a.out}/s0_plan.json (입력 {sum(len(v['points']) for v in p['phases'].values())} 개 · relax 고정셀 · 실행기 tools/doping/run_force_check_scf.sh)")
         return 0
-    if a.s0_collect or a.s0b_collect:
+    if a.s0_collect or a.s0b_collect or a.s0r_collect or a.s0br_collect:
         if not a.out:
-            ap.error("--s0_collect · --s0b_collect 에는 --out")
-        r = s0_collect(a.s0_collect, "s0") if a.s0_collect else s0_collect(a.s0b_collect, "s0b")
+            ap.error("--s0_collect · --s0b_collect · --s0r_collect · --s0br_collect 에는 --out")
+        kind, d_ = next((k, v) for k, v in (("s0", a.s0_collect), ("s0b", a.s0b_collect), ("s0r", a.s0r_collect), ("s0br", a.s0br_collect)) if v)
+        r = s0_collect(d_, kind)
         _jdump(r, a.out)
         for k, v in r["phases"].items():
-            print(f"  {k}: {v['n_ok']}/{v['n_points']} 점 · 게이트 {v['gate']}" + (f" · 문제 {len(v['problems'])}" if v.get("problems") else ""))
+            print(f"  {k}: {v['n_ok']}/{v['n_points']} 점 · 게이트 {v['gate']}" + (f" · 문제 {len(v['problems'])}" if v.get("problems") else "")
+                  + (f" · 라벨 {v['label']}" if v.get("label") and v["label"] != v["gate"] else ""))
         print(f"→ {a.out} (격자 · 에너지 값은 파일에만 — 화면에 안 찍는다)")
         return 0 if all(v["gate"] == "PASS" for v in r["phases"].values()) else 1
+    if a.s0_recenter:
+        if not (a.out and a.pseudo_dir and a.lattice):
+            ap.error("--s0_recenter 에는 --out <RUN>/s0r (S0b 는 s0br) · --pseudo_dir (첫 판과 같은 것) · --lattice <첫 판 격자> (S0b 는 --li3ag_dir 도)")
+        p = s0_recenter(a.s0_recenter, a.out, a.pseudo_dir, a.lattice, li3ag_dir=a.li3ag_dir, dry_run=a.dry_run)
+        for k, s in p["selection"].items():
+            c = s.get("center") or {}
+            if not s["selected"]:
+                print(f"  {k}: 그대로 — {s['rule']}")
+            elif s.get("label"):
+                print(f"  {k}: 고름 ({s['rule']}) → ⚠ {s['label']} ({c.get('branch')}) — 점 없음 · 사용자에게")
+            else:
+                where = (f"V_c/V_ref {c['Vc_over_Vref']:.4f}" if "Vc_over_Vref" in c else f"a/a₀ {c['a_over_a0']:.4f} · c/c₀ {c['c_over_c0']:.4f}")
+                ph = p["phases"].get(k) or {}
+                print(f"  {k}: 고름 ({s['rule']}) → 새 가운데 {where} ({c['branch']})" + (f" · 점 {len(ph['points'])} · k {' '.join(map(str, ph['k']))}" if ph else ""))
+        print(f"→ {'미리 보기 — 아무것도 안 썼다' if a.dry_run else a.out + '/' + RC_FILES[RC_KIND[p['recenter_of']['kind']]][0]} "
+              f"({'만들 ' if a.dry_run else ''}새 점 {p['n_new_points']} 개 · 첫 판과 같은 함수 · 같은 설정 · 실행기 tools/doping/run_force_check_scf.sh · 덧붙임 4)")
+        return 0
+    if a.s0_merge:
+        if not a.out:
+            ap.error("--s0_merge 에는 --out <합친 격자 json>")
+        r = s0_merge(a.s0_merge[0], a.s0_merge[1], a.out)
+        src = r["merged"]["phase_source"]
+        for k, v in r["phases"].items():
+            print(f"  {k}: 출처 {src[k]} · 게이트 {v['gate']}" + (f" · 라벨 {v['label']}" if v.get("label") and v["label"] != v["gate"] else ""))
+        ok = all(v["gate"] == "PASS" for v in r["phases"].values())
+        print(f"→ {a.out} ({'모든 상 PASS — 보낼 수 있다' if ok else 'PASS 아닌 상이 있다 — 보내지 않는다 (사용자에게 · 덧붙임 4 ⑤)'} · 격자 값은 파일에만)")
+        return 0 if ok else 1
     if a.s0b_inputs:
         if not (a.out and a.pseudo_dir and a.li3ag_dir):
             ap.error("--s0b_inputs 에는 --out <RUN>/s0b · --pseudo_dir · --li3ag_dir")
@@ -3334,8 +4177,8 @@ def main():
                 print(f"  {k}: 유효 위치 없음")
         print(f"UMA 표지 — {r['label']}" + (f" → {a.out}" if a.out else ""))
         return 0
-    ap.error("명령이 없다 — --selftest · --s0_inputs · --s0_collect · --s0b_inputs · --s0b_collect · --fetch_li3ag · --li3ag_report · --match · --plan · "
-             "--append_b8a · --next_jobs · --run_job · --status · --verify · --readout")
+    ap.error("명령이 없다 — --selftest · --s0_inputs · --s0_collect · --s0b_inputs · --s0b_collect · --s0_recenter · --s0r_collect · --s0br_collect · --s0_merge · "
+             "--fetch_li3ag · --li3ag_report · --match · --plan · --append_b8a · --next_jobs · --run_job · --status · --verify · --readout")
 
 
 if __name__ == "__main__":
