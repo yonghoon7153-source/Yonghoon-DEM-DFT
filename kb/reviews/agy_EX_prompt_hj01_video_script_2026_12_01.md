@@ -19,7 +19,7 @@ evidenceScope: multi-source-primary
 
 > 트랙 = [혁주] LZO 코팅 계면 (연구 1저자 = 혁주 · 영상은 우리 제작 · 반박 판정은 사용자에게 묻는다 — CLAUDE.md 반박 두 곳 규칙). 사용자 12-01 *'지금은 독립적으로 dft반박에 올려서 확인받고 오자'* — AVI 스킬에는 바깥 반박 단계가 아직 없어서 (스킬은 사용자가 원래 가지에서 직접 고친다) 이 편만 따로 한다.
 > **보낸 곳 = agy 만** · agy 회신은 ⚑보조 · 회신은 `agy_EX_reply_hj01_video_script_2026_12_xx.md` 로 원문 보존 (`요청:` 역링크).
-> 함께 올릴 꾸러미 = 내부 대본 S4 r3 동결 사본에서 만든 **시청자 쪽 자료만** (`viewer_script.md` · `screen_text.md` · `sources.md` · `report.txt` · `README.md`) — 제작 기록 · 결정 · 내부 리뷰 (S3 r1 · r2) 는 넣지 않는다 (처음 보는 눈). ⚠ 대본과 보고서에 **우리 계산 값**이 들어 있다 (이 영상의 내용이라 뺄 수 없다) · 사람 이름 · 서버 주소 · 회사 이름은 없다 (꾸러미 도구가 걸러 막는다). ZIP 해시는 아래 '꾸러미' 줄.
+> 함께 올릴 꾸러미 = 내부 대본 S4 r3 동결 사본에서 만든 **시청자 쪽 자료만** (`viewer_script.md` · `screen_text.md` · `sources.md` · `report.txt` · `README.md`) — 제작 기록 · 결정 · 내부 리뷰 (S3 r1 · r2) 는 넣지 않는다 (처음 보는 눈). ⚠ 대본과 보고서에 **우리 계산 값**이 들어 있다 (이 영상의 내용이라 뺄 수 없다) · 사람 이름 · 서버 주소 · 회사 이름은 없다 (꾸러미 도구가 걸러 막는다). ZIP = `hj01_script_review_package.zip` · sha256 `f50bfc766b8ce6669cbbbed614316886afb9246a88a8657b822da62281efc3a3` · 원본 = 동결 사본 r3 (작업 폴더 review/frozen_r3 · 14 파일 · 해시 목록 review/frozen_r3.sha256 · 10:14.9) · 만든 도구 = 작업 폴더 ext_review/make_package.py (이름 · 경로 · 회사 이름이 섞이면 거부).
 > ⬇ 아래 **보내는 글** (영어) + ZIP 을 agy 에 올린다.
 
 ---
