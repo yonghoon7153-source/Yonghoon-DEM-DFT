@@ -3,7 +3,7 @@ title: cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙
 date: 2026-12-01
 updated: 2026-12-01
 tags: [cascade, space-battery, bundle3c, bvlain, bvse, prereg, paste-blocks, gabia]
-status: 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0 건) → 덧붙임 2 (가 · 두 셀 대조 해당 없음) 도구 커밋 · 지금 = 최종 봉인 v2 (여기) → 원장 → gabia 블록 2R (보관 · 류 다시 · 기준 물질 다시) → 블록 3
+status: 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0 건) → 덧붙임 2 (가 · 두 셀 대조 해당 없음) 도구 커밋 · 최종 봉인 v2 f5f6adc0… 원장 반영 (5a9af8607 · 러너 ledger_check 통과 · 옛 3eb09d08… 거부 확인) → 지금 = gabia 블록 2R (보관 · 류 다시 · 기준 물질 다시) → 블록 3
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -69,7 +69,7 @@ D=db/inputs/cascade_bundle3c_space_2026_12_01; python3 tools/cascade/analyze_cat
 ### 블록 2R — gabia (봉인 v2 가 원장에 들어간 뒤 · lock venv CPU · ≈ 3–5 분 · 값은 화면에 없음)
 
 ```bash
-B=claude/friendly-meitner-lldvar; W=/data/work/wt_3c_axis7; V=/data/work/bvse_venv_3c; RUN=db/raw/cascade_axes_bundle3c_2026_12_01; D=db/inputs/cascade_bundle3c_space_2026_12_01; SEALF=$D/prereg_seal_final_v2_2026_12_01.json; SEALH=<최종 봉인 v2 sha256 — 조정자가 넣는다>
+B=claude/friendly-meitner-lldvar; W=/data/work/wt_3c_axis7; V=/data/work/bvse_venv_3c; RUN=db/raw/cascade_axes_bundle3c_2026_12_01; D=db/inputs/cascade_bundle3c_space_2026_12_01; SEALF=$D/prereg_seal_final_v2_2026_12_01.json; SEALH=f5f6adc08df2171ce980dcaf6475379ee025767d262a857311e841a56701c41e
 ( echo "== ① 판 받기 (같은 worktree 에서 받고 바꾼다 · FETCH_HEAD 는 worktree 마다)" && git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD && git -C $W log --oneline -1 | cut -c1-100 \
  && echo "== ② 지문 (러너 · 덧붙임 2 · 최종 봉인 v2 — 이 블록이 쓰는 것만)" && ( cd $W && printf '%s\n' "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8  tools/cascade/product_bvse_bvlain.py" "86504990d851d9959c1c021e76e47a13bad7b0acbd76a21295a663e29ff6598f  db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json" "$SEALH  $SEALF" | sha256sum -c - ) \
  && echo "== ③ 러너 selftest — 검사용 (가짜 토이만 · ≈ 30 초 · run 아님)" && $V/bin/python -I $W/tools/cascade/product_bvse_bvlain.py --selftest | tail -1 | tee /dev/stderr | grep -q "✅" \
@@ -82,7 +82,7 @@ B=claude/friendly-meitner-lldvar; W=/data/work/wt_3c_axis7; V=/data/work/bvse_ve
 ```
 
 - ④ 는 τ 기록이 G6 불통과 · 산물 0 건일 때만 된다 (아니면 거부 · 아무것도 안 옮긴다). 두 번 붙여넣어도 같은 이름이면 거부한다 — ④ 가 이미 끝났으면 ④ 줄만 빼고 ⑤ 부터.
-- ⑥ 의 끝 줄은 `G6 ⭕/⛔ · G3 ⭕/⛔ · 산물 단계 열림/닫힘` 과 `τ 기록 sha256` 뿐이다 (τ · E 값은 파일에만). G6 가 또 멈추면 그 사유 줄을 돌려준다 (다시 보관 → 새 시도 번호).
+- ⑥ 의 끝 줄은 `G6 ⭕/⛔ · G3 ⭕/⛔ · 산물 단계 열림/닫힘` 과 `τ 기록 sha256` 뿐이다 (τ · E 값은 파일에만). G6 가 또 멈추면 그 사유 줄을 돌려준다 — ⛔ **2 차 시도를 자동으로 밟지 않는다** (다시 보관 · 새 시도 번호 블록을 주지 않는다 · 멈추고 사용자에게 묻는다 · 사용자 2026-12-01 '권고대로해' · 결과 전 규칙 · 원장 결정은 따로 적는다).
 
 ### 푸시 줄 — gabia (블록 2R 뒤 · 받기 → 얹기 → 푸시 · 푸시가 맨 끝 · 인증을 묻는다)
 
