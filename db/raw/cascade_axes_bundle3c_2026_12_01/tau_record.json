@@ -1,0 +1,75 @@
+{
+ "schema": "cascade_bundle3c_tau/v1",
+ "created_utc": "2026-12-01T11:01:46.864450Z",
+ "seal_sha256": "3eb09d08d710d4fd16cbef7b444c5a66fe706de3d4fdda7505e87dd7d9b7f0f0",
+ "classes_sha256": "69e22aef9096c844e71185e8b2efa44b3c7717f90ca01d322d300617633f7891",
+ "refs_bvse_sha256": "2d6886b63dd1116b73701a0c61522d65071c3261e1b00ce4dd1121bc4ff409dd",
+ "gate_pass_sha256": "3d738a6a91e79d545c8e7075ca95fb94e1fba48055840df073c17cd131c3577c",
+ "runner_sha256": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+ "refs": [
+  {
+   "name": "Li3N",
+   "group": "F",
+   "key": "Li3N_mp-aaaaadip"
+  },
+  {
+   "name": "Li6PS5Cl",
+   "group": "F",
+   "key": "Li6PS5Cl_mp-aaacebzk"
+  },
+  {
+   "name": "Li2S",
+   "group": "P",
+   "key": "Li2S_mp-aaaaabsj"
+  },
+  {
+   "name": "LiF",
+   "group": "P",
+   "key": "LiF_mp-aaaaabru"
+  },
+  {
+   "name": "Li3PO4",
+   "group": "P",
+   "key": "Li3PO4_mp-aaaaauhx"
+  }
+ ],
+ "g6": {
+  "problems": [
+   "Li2S (niggli): G6-coverage — 초셀 덮음 [9.91, 9.91, 9.91] < r_cut (niggli)",
+   "LiF (niggli): G6-coverage — 초셀 덮음 [9.43, 9.43, 9.43] < r_cut (niggli)"
+  ],
+  "cell_check": {
+   "Li3N": {
+    "ok": true,
+    "abs_dE3D_eV": 0.0
+   },
+   "Li6PS5Cl": {
+    "ok": true,
+    "abs_dE3D_eV": 0.0097
+   },
+   "Li2S": {
+    "ok": false,
+    "abs_dE3D_eV": null
+   },
+   "LiF": {
+    "ok": false,
+    "abs_dE3D_eV": null
+   },
+   "Li3PO4": {
+    "ok": true,
+    "abs_dE3D_eV": 0.0
+   }
+  },
+  "determinism": {
+   "ref": "Li3N",
+   "same": true
+  },
+  "ok": false
+ },
+ "g3": {
+  "pass": false,
+  "why": "G6 불통과 — G3 를 판정하지 않는다 (멈춘다)"
+ },
+ "ok_for_products": false,
+ "⛔": "τ · E_xD 는 bvlain 0.25.1 내부 eV 척도의 분류 문턱 · 퍼콜레이션 에너지 — 활성화 에너지 · 장벽 · 홉 속도로 읽지 않는다"
+}
