@@ -42,6 +42,7 @@
   - `[P2-S8-5]` A1 사전등록 (Σ W·πa_ij² · 실제 파단면 z_frac) ↔ 코드 (c·W·πa0² · 고정 띠) 정의가 다르다. 하나로 맞추고 등록 개정 표지를 단다.
   - `[P2-S8-6]` A3 D50 = 2·median(EDT) 은 기공목 · 최대 내접구가 아니다 (구 기공 시험 = 실제의 0.24 배). dx 35 nm ↔ 등록 20 nm. 면내 풀이 z 주기 감김 → 가짜 통로 (f_x 0.0475 · 실제 0). Sankar D50 = GeoDict PSD 와 다른 정의.
   - `[P2-S8-7]` A3 인용: Hamasaki 2022 = 나란한 겹침 G ∝ 길이 (Holm 아님 · "절연 바인더 피막" 은 [미확인]). Sangrós 2020 = Holm · Kirchhoff 아님. CNF–CNF ×2 는 출처가 없다.
+    > ⚠ **12-02 정정 (`SELF-215`)** — 'Holm · Kirchhoff 아님' 은 **Holm 도 Kirchhoff 도 아니다** 라는 뜻이다 (Sangrós 2020 = A* 경로 + 원기둥 벌크 R = ρl/A · litdb 카드 `sangros2020_dem_electrical_conductive_paths_assb`). 'Holm 이고 Kirchhoff 는 아님' 으로 읽혀 agy 등록 v2 L39 가 "Holm 수축 접촉 저항" 으로 옮겼다 (12-02 회신 패킷 `[N-P2-2]`).
   - `[P2-S8-8]` A2 가 step 0 (제하 평형) 만 읽는다 ↔ 사전등록 `pairs_peak_comp` (하중 상태). 지금은 잔류 응력 사슬을 본다.
   - `[P2-S8-9]` G_II,ex 는 프로토콜 값이다 (free-z 25.87 ↔ const-z 6.25 · 4.1 배) → "이 프로토콜의 초과 전단일" 로. u_cut 미정의 · 꼬리 평탄 기준 수 없음 · "꼬리 25 %" 대체 규칙은 등록 밖.
   - `[P2-S8-10]` 모드 이름: free-z = 수직 하중 0 에서 207 nm 열림 (섞인 모드). 45° = 그립 변위 경로 각 (전단 몫 18 % · τ/σ 0.49). T_eff 가 압축 σ 도 넣는다 (β = 1 가정). Bucci 카드에 Mode II 매개변수 없음. const-z τ_res 0.42 ≫ μσ 0.18.

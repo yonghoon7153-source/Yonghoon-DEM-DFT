@@ -1,0 +1,14 @@
+CNF-CB a0=12.907nm delta0=1.2374nm
+delta= 1.237nm dx=0.035 shift=0.00 voxel=0.007657 net=0.016118 ratio=2.10495 grid=[30, 17, 17] t=0.6s
+delta= 1.237nm dx=0.035 shift=0.33 voxel=0.009670 net=0.016118 ratio=1.66676 grid=[30, 17, 17] t=0.5s
+delta= 1.237nm dx=0.035 shift=0.66 voxel=0.000000 net=0.016118 ratio=None grid=[30, 17, 17] t=0.6s
+delta= 1.237nm dx=0.020 shift=0.00 voxel=0.019342 net=0.016118 ratio=0.83333 grid=[53, 30, 30] t=29.1s
+delta= 1.237nm dx=0.020 shift=0.33 voxel=0.019136 net=0.016118 ratio=0.84229 grid=[53, 30, 30] t=31.4s
+delta= 1.237nm dx=0.020 shift=0.66 voxel=0.019260 net=0.016118 ratio=0.83689 grid=[53, 30, 30] t=28.4s
+delta= 4.950nm dx=0.035 shift=0.00 voxel=0.010850 net=0.021617 ratio=1.99245 grid=[30, 17, 17] t=0.5s
+delta= 4.950nm dx=0.035 shift=0.33 voxel=0.011892 net=0.021617 ratio=1.81773 grid=[30, 17, 17] t=0.6s
+delta= 4.950nm dx=0.035 shift=0.66 voxel=0.012535 net=0.021617 ratio=1.72448 grid=[30, 17, 17] t=0.6s
+delta= 4.950nm dx=0.020 shift=0.00 voxel=0.019434 net=0.021617 ratio=1.11234 grid=[52, 30, 30] t=32.2s
+delta= 4.950nm dx=0.020 shift=0.33 voxel=0.021489 net=0.021617 ratio=1.00597 grid=[52, 30, 30] t=29.5s
+delta= 4.950nm dx=0.020 shift=0.66 voxel=0.020037 net=0.021617 ratio=1.07886 grid=[52, 30, 30] t=30.2s
+rc=0
