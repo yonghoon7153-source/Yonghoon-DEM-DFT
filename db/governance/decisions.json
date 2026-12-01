@@ -15529,7 +15529,7 @@
    "schema_version": 2,
    "kind": "estimand_amendment",
    "scope": "interface.adhesion.agc_li",
-   "slot": "wad_agc_li_interfaces",
+   "slot": "wad_agc_li_interfaces_amend3_one_pair_check",
    "applies_to": {
     "systems": [
      "ag",
@@ -15584,7 +15584,8 @@
     "commit": "60917b38e73471c55f239ac1179f827ab93457af",
     "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
     "근거_발화": "사용자 2026-12-01 *'이정도 투자할만한 가치가 있는거야? … UMA로 전체적으로 돌린다음에 하나만 해보고 그 이후를 결정해보자 ㅇㅇ · 이거 이정도까지 투자할 정도인가는 잘 모르겠어서'* · AskUserQuestion 확인 한 쌍 → 'B7 Ag(111)|Li (Recommended)' — 결과 전 (계산 0 건)",
-    "decision_digest": "sha256:3ace863d0762eb1c5a3cdf618bee63bcce6d73e3acb939bae8414c7de1cb7f01"
+    "decision_digest": "sha256:c3c8425ad65993871ee06d816e598463df29d7b1dc0d1887c767a972a9dc8c22",
+    "⚠_slot_고침": "2026-12-01 같은 날 — 처음 커밋 (f35aec1da) 이 slot 을 세부 사전등록과 같은 'wad_agc_li_interfaces' 로 적어 검사기 (slot 겹침) 가 막았다 · 다른 개정들처럼 개정 전용 slot 으로 바꾸고 digest 를 다시 냈다 · 결정 내용은 그대로"
    }
   }
  ]
