@@ -1,0 +1,55 @@
+{
+ "schema": "wad_agc_li_li3ag_fetch/v1",
+ "prereg": "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json",
+ "rule": "§1 B8a: formula Li3Ag · e_above_hull 최소 · 같으면 원자 수 적은 쪽 · (그래도 같으면 id 사전순)",
+ "material_id": "mp-865875",
+ "material_id_old": "MP 문서에 따로 없음 (받은 id 하나 — id 이전 중이라 새 · 옛 짝은 MP 쪽에서 확인)",
+ "id_scheme": "옛 체계 (숫자)",
+ "formula_pretty": "Li3Ag",
+ "energy_above_hull_eV_atom": 0.0,
+ "nsites": 4,
+ "candidates": [
+  {
+   "material_id": "mp-865875",
+   "energy_above_hull": 0.0,
+   "nsites": 4
+  },
+  {
+   "material_id": "mp-976408",
+   "energy_above_hull": 0.0013151149999997003,
+   "nsites": 4
+  },
+  {
+   "material_id": "mp-977126",
+   "energy_above_hull": 0.0056665212499993345,
+   "nsites": 8
+  }
+ ],
+ "tie_at_min_hull": [
+  "mp-865875"
+ ],
+ "spacegroup_mp": {
+  "symbol": "Fm-3m",
+  "number": 225,
+  "crystal_system": "Cubic"
+ },
+ "spacegroup_check": {
+  "symbol": "Fm-3m",
+  "number": 225,
+  "symprec": 0.01,
+  "tool": "pymatgen SpacegroupAnalyzer (spglib)"
+ },
+ "spacegroup_agree": true,
+ "cubic": true,
+ "database_version": "2026.09.28",
+ "files": {
+  "mp": "li3ag_mp-865875.vasp",
+  "prim": "li3ag_mp-865875_prim.vasp"
+ },
+ "sha256": {
+  "mp": "2ff546a2b9d034893ee67c268e8dbff75d1dbfa715adfa0ce5239e281bee6914",
+  "prim": "4a97ef53e77fa45d9cc4ac8dd375b2d0e8e4d031f9c590e6a13c6f72e2bd014f"
+ },
+ "fetched_at": "2026-12-01 19:22:40",
+ "⛔": "에너지 값은 MP 의 e_above_hull 하나만 (고르기 규칙) — 우리 계산값 아님"
+}
