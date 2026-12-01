@@ -1,6 +1,6 @@
 # 믹서 점착 비 0.20 수령 판독 및 사전 주대조 0.50 − 0.20 · 개발 자료
 
-① ibb 잡 376319 (`MIXER_B2_L020`, 입력 점착비 `γ_AM/γ_SE = 0.20`, 시드 `32452843`)이 정상 완료(`COMPLETED`, `ExitCode 0:0`, 소요 `1-04:21:22`, `runner_rc = 0`, 저장 `234`프레임, `W9 = LIVE_TERMINAL_MATCH`, `RETURN_READY = TRUE`)되어 원 반환 TAR 2건 및 `return.json`의 SHA-256을 대조했다. `source.tar.gz` 해시(`708b3a688d5a75d8cb65bd987342e7d35c06bc817d853d5386a6e5dae4f7a9bc`)는 선행 `L050`(잡 `373357`) 배포본과 바이트 동일하다.
+① 원격 잡 376319 (`MIXER_B2_L020`, 입력 점착비 `γ_AM/γ_SE = 0.20`, 시드 `32452843`)이 정상 완료(`COMPLETED`, `ExitCode 0:0`, 소요 `1-04:21:22`, `runner_rc = 0`, 저장 `234`프레임, `W9 = LIVE_TERMINAL_MATCH`, `RETURN_READY = TRUE`)되어 원 반환 TAR 2건 및 `return.json`의 SHA-256을 대조했다. `source.tar.gz` 해시(`708b3a688d5a75d8cb65bd987342e7d35c06bc817d853d5386a6e5dae4f7a9bc`)는 선행 `L050`(잡 `373357`) 배포본과 바이트 동일하다.
 
 ② 불변 관측기(`scripts/mixer_precal_observe.py`, SHA-256 `bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710`)로 등록 구간 `134–233`번 `100`장(및 기준 `34`번 `1`장, 총 `101`장)을 판독한 결과, 전 `101`장에서 입자 `id`/`type`/`radius` 정준 해시가 완벽히 일치했고 SE 입자 수는 `99,158`개(`AM_P 134`, `AM_S 708`, 합 `100,000`)로 불변이었다.
 
