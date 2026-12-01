@@ -3997,3 +3997,27 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
  "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
  "user_text": "요청서 v3 §6 대로 실행 승인"}
 ```
+
+## §146 C4-ENV 재봉인 v3 — precheck 1 회 · run 1 회 결과 (모두 허용 차이만 · ok · 새 봉인 `reil_c6_rebuild_20261124` · 자동 채택 없음 · 결과 검토 대기) (2026-12-01 KST · 덧붙임 — 위 §0–§145 는 그대로)
+
+- **precheck** (승인 §145 · 커밋 `0e0e914` 뒤 · 2026-12-01T00:29:09Z–00:29:11Z · 하네스 1.628 s): rc 0 · **문제 0** · 실행기 sha 일치 · HEAD = 승인 커밋 · 스테이지 0 ·
+  interpreter CPython 3.11.18 · stderr 0 B. → run 으로 넘어감 (요청서 §2-1 의 조건).
+- **run** (t0 2026-12-01T00:29:30.268Z · 하네스 38.776 s · rc 0 · 상한 안 · 남은 자손 0 · stderr 0 B) — 단계 rc 전부 0 · 걸린 s:
+  S0 대조 0.293 · 00_bundled_check 0.215 · 01_venv 3.379 · 02_download_science 13.764 · 03_download_test 1.37 · 04a_wheels_science 0.216 · 04b_wheels_test 0.065 ·
+  05_install_science 12.864 · 06_install_test 1.671 · 07_emit 1.472 · 08_check 1.169 (`check OK`) · 09a_records 1.32 · 09b_seal 0.265 · S10 0.309.
+- **대조 (§1-8 — 모두 허용 차이만 · 문제 0):** ensurepip 묶음 · wheel 과학 28 · 시험 4 (10월 기록과 이름 · 크기 · sha256 정확 집합) · RECORD 34 (과학 30 · 시험 4 —
+  wrapper 13 행 · 선언 1 행 = pip `cacert.pem` · RECORD 밖 파일 0 · 0 → **채택 보류 표지 없음**) · 봉인 11 파일 (lock 의 record-sha 가 바뀐 배포판 = cffi · fonttools ·
+  numpy · pip — 기대 넷 그대로).
+- **새 봉인:** `bms-balancing/reil_c6_rebuild_20261124/` — MANIFEST `44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e` · lock `d550457a…` ·
+  PROFILE `4fd9d29e…`. 옛 수용 봉인 (`reil_c6_rebuild_20261013/` · MANIFEST `4f120948…`) · 그 기록 · C4-0 · C4-E 기록은 그대로다.
+- **S10 · 커밋:** 실행기 커밋 `1b0ce10` (제목 "실행 기록 (S0–S9 · 자동 채택 없음 · 검토 대기)" · 97 파일 = 새 봉인 11 · 기록 86 · 그 밖 0 · 스테이지 blob = 디스크
+  바이트 · 변경 집합 일치 · 비밀값 검사 0). 커밋 밖 `11_after_commit.json`: ok · 정지 · followups 0 · S10 0.309 s / 90 · 전체 38.668 s / 1,800 · 디스크
+  556,220,297 B / 2,000,000,000 (모두 한도 안 · 마지막 du 뒤의 값).
+- **디스크 표본 (B · 표본 최대 · 연속 peak 아님):** S2 120,139,635 · S3 121,812,021 · S5 543,040,925 · S6 555,058,649 · S8 555,096,625 · S9 556,207,034 ·
+  S10 커밋 전 556,207,089 · 커밋 뒤 556,220,297.
+- **파일 호스트 관측 (간접 · §1-5):** S2 의 `Downloading` 줄 56 (메타데이터 28 + wheel 28) · S3 8 (4 + 4) — 전부 이름 꼴 (URL 꼴 0) → pip 이 처리한 다운로드 Link 의
+  호스트가 `files.pythonhosted.org` 다 (redirect 뒤 최종 응답 · 프록시의 실제 접속은 관측 밖 · 독립 네트워크 감사 아님 — ENV-P2-04 그대로).
+- **커밋 뒤 관측:** `evidence/reil_c4_env_20261124_after/` (커밋 `1b5865d` · 재실행 없음) — `11_after_commit.json` · 하네스 precheck · run 출력 · Bash 도구 배경 출력 · README.
+- **자동 채택 없음:** 이 결과만으로 새 봉인을 C4 환경으로 쓰지 않는다. 다음 = 결과 검토 (요청서 v3 §4 의 제출 — old→new 차이표 · 새 MANIFEST) → 수용되면 C4 환경으로
+  명시 연결 (C4-A v4 의 환경 결속 두 자리 정정 확인 · §6) → 그 뒤 C4-A 구현 (§135 승인 · 무자료 시험). 결과 검토를 어느 창에 받을지는 1저자 결정 (§144 의 "agy 한 창" 은 v3 회차 한정).
+- **하지 않은 것:** 재시도 · 추가 실행 0 · pytest · 변이 시험 · C5 재측정 · REIL 원자료 · C4-A · COMSOL 0.
