@@ -48,7 +48,7 @@ PRINT_CSS = ("@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;"
              "-webkit-print-color-adjust:exact;print-color-adjust:exact;box-decoration-break:clone}}")
 
 
-def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ubuntu"):
+def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ubuntu", source=None):
     if theme not in THEMES:
         raise ValueError(f"모르는 theme '{theme}' — {' · '.join(THEMES)}")
     if not text.strip():
@@ -56,14 +56,16 @@ def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ub
     text = ANSI.sub("", text.replace("\r\n", "\n"))
     sha = hashlib.sha256(text.encode("utf-8")).hexdigest()
     lines = text.rstrip("\n").split("\n")
-    host = host or socket.gethostname()
+    here = socket.gethostname()                 # 꼬리 줄 = 실제로 그린 기계 (--host 는 프롬프트에만 · 2026-12-01)
+    host = host or here
     when = when or dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S %Z").strip()
     body = []
     if cmd:
         body.append(f'<span class="p">{html.escape(user)}@{html.escape(host)}</span>:<span class="d">{html.escape(cwd)}</span># {html.escape(cmd)}')
     body += [html.escape(ln) for ln in lines]
     if cmd:
-        body.append(f'<span class="f">— {len(lines)} lines · sha256 {sha[:16]} · rendered {html.escape(when)} on {html.escape(host)}</span>')
+        body.append(f'<span class="f">— {len(lines)} lines · sha256 {sha[:16]} · rendered {html.escape(when)} on {html.escape(here)}'
+                    + (f' · source {html.escape(source)}' if source else '') + '</span>')
     title = html.escape(cmd or "terminal output")
     return (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{title}</title>'
             f'<style>{THEMES[theme]}{PRINT_CSS}</style></head><body><pre>' + "\n".join(body) + "</pre></body></html>\n"), len(lines), sha
@@ -72,19 +74,21 @@ def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ub
 _PDF_JS = r'''
 const { chromium } = require('playwright');
 (async () => {
-  const [, , html, pdf] = process.argv;   // argv = [node, 이 스크립트, html, pdf]
+  const [, , html, pdf, orient] = process.argv;   // argv = [node, 이 스크립트, html, pdf, landscape|portrait]
   const b = await chromium.launch();
   const p = await b.newPage();
   await p.goto('file://' + html, { waitUntil: 'load' });
-  await p.pdf({ path: pdf, format: 'A4', landscape: true, printBackground: true,
+  await p.pdf({ path: pdf, format: 'A4', landscape: orient !== 'portrait', printBackground: true,
                 margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } });
   await b.close();
 })().catch((e) => { console.error(String(e)); process.exit(1); });
 '''
 
 
-def to_pdf(html_path, pdf_path):
-    """HTML → PDF (A4 가로 · 배경 인쇄). node + playwright 가 없으면 RuntimeError."""
+def to_pdf(html_path, pdf_path, page="landscape"):
+    """HTML → PDF (A4 · 가로 기본 · 배경 인쇄). node + playwright 가 없으면 RuntimeError."""
+    if page not in ("landscape", "portrait"):
+        raise RuntimeError(f"page 는 landscape · portrait 만: {page}")
     if not os.path.isfile(html_path):
         raise RuntimeError(f"HTML 이 없다: {html_path}")
     if os.path.abspath(html_path) == os.path.abspath(pdf_path):
@@ -92,7 +96,7 @@ def to_pdf(html_path, pdf_path):
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
         f.write(_PDF_JS); js = f.name
     try:
-        r = subprocess.run(["node", js, os.path.abspath(html_path), os.path.abspath(pdf_path)],
+        r = subprocess.run(["node", js, os.path.abspath(html_path), os.path.abspath(pdf_path), page],
                            capture_output=True, text=True, timeout=180)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise RuntimeError(f"node 를 못 돌렸다: {e}")
@@ -117,6 +121,9 @@ def _selftest():
     ck("[양성] ANSI 색 코드는 지운다", "\x1b" not in h and "\ngreen\n" in h)
     ck("[양성] 줄 수 = 원문 줄 수 (3) · 꼬리에 sha256 앞 16 자", n == 3 and sha[:16] in h)
     ck("[양성] 프롬프트 줄 (user@host:~# 명령)", "root</span>" not in h and "root@h1</span>" in h and "# echo x" in h)
+    ck("⛔[음성] --host 를 줘도 꼬리 줄은 실제로 그린 기계 이름 (남의 기계에서 그렸다고 쓰지 않는다)", f"on {socket.gethostname()}" in h and "on h1" not in h)
+    hs, _, _ = render("x\n", cmd="echo x", host="h1", when="T", source="h1:~/x.txt")
+    ck("[양성] --source 는 꼬리 줄에 붙는다", "source h1:~/x.txt" in hs)
     h2, _, _ = render("x\n")
     ck("[양성] --cmd 가 없으면 프롬프트 · 꼬리 줄을 달지 않는다", "lines · sha256" not in h2 and 'class="p"' not in h2)
     for nm, t in (("빈 문자열", ""), ("공백만", " \n\n\t\n")):
@@ -148,6 +155,13 @@ def _selftest():
         except RuntimeError as e:
             head = b""; print(f"    ({str(e)[:120]})")
         ck("[양성] --pdf → PDF 파일 (%PDF 머리) · HTML 은 그대로", head == b"%PDF-" and open(hp, encoding="utf-8").read() == hw)
+        mb = lambda f: re.search(rb"/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)", open(f, "rb").read())
+        pp2 = os.path.join(d, "t2.pdf")
+        try:
+            to_pdf(hp, pp2, page="portrait"); m1, m2 = mb(pp), mb(pp2)
+        except RuntimeError:
+            m1 = m2 = None
+        ck("[양성] 기본은 A4 가로 · --page portrait 는 A4 세로", bool(m1 and m2) and float(m1.group(1)) > float(m1.group(2)) and float(m2.group(1)) < float(m2.group(2)))
     d2 = tempfile.mkdtemp(prefix="t2h_neg_")
     gone, outp = os.path.join(d2, "none.html"), os.path.join(d2, "none.pdf")
     try:
@@ -175,7 +189,9 @@ def main():
     ap.add_argument("--host", help="프롬프트의 호스트 이름 (기본 이 기계)")
     ap.add_argument("--cwd", default="~", help="프롬프트의 현재 폴더 (기본 ~)")
     ap.add_argument("--theme", default="ubuntu", choices=sorted(THEMES), help="ubuntu (9 월 캡처 색 · 기본) · win (10 월 4 번 PDF 꼴)")
-    ap.add_argument("--pdf", help="HTML 을 쓴 뒤 이 경로에 PDF (A4 가로) 도 만든다 — node + playwright 필요")
+    ap.add_argument("--source", help="꼬리 줄에 붙일 원문 출처 (예: kserver116-27:~/evid/x.txt) — 다른 기계에서 그릴 때")
+    ap.add_argument("--pdf", help="HTML 을 쓴 뒤 이 경로에 PDF (A4) 도 만든다 — node + playwright 필요")
+    ap.add_argument("--page", default="landscape", choices=["landscape", "portrait"], help="PDF 쪽 방향 (4 번 = landscape · 5 번 = portrait)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -185,14 +201,14 @@ def main():
     if not out:
         ap.error("표준 입력이면 -o 가 필요하다")
     try:
-        page, n, sha = render(text, a.cmd, a.host, cwd=a.cwd, theme=a.theme)
+        page, n, sha = render(text, a.cmd, a.host, cwd=a.cwd, theme=a.theme, source=a.source)
     except ValueError as e:
         print(f"⛔ {e}", file=sys.stderr); return 2
     open(out, "w", encoding="utf-8").write(page)
     print(f"→ {out} · {n} 줄 · sha256 {sha[:16]}")
     if a.pdf:
         try:
-            to_pdf(out, a.pdf)
+            to_pdf(out, a.pdf, page=a.page)
         except RuntimeError as e:
             print(f"⛔ {e}", file=sys.stderr); return 3
         print(f"→ {a.pdf}")

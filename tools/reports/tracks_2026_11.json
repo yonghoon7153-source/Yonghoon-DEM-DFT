@@ -1,0 +1,5 @@
+[
+ ["① B2O3 B·O placement · B site — UMA anneal → DFT ranking → stability", "^b2o3_"],
+ ["② carry-over close-out — Li2S 4x4x4 NEB · elastic 12/12", "^(li2s_neb|li2s444|elastic_|sei_)"],
+ ["③ multi-axis screening · partner interfaces (thermo · UMA check DFT)", "^(cascade_|hj_|esw_|wad_|agc_)"]
+]

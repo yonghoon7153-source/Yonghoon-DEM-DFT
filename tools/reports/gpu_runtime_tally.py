@@ -15,6 +15,9 @@
   · UMA MD (disorder_ensemble_diffusion): ensemble_results.json 의 runtime_min (끝난 런) · run_meta.json 만 있으면 진행/중단 (≈)
   · UMA 담금질 (melt_quench_uma): result.json 의 run.wall_min · plan.json 만 있으면 진행/중단 (≈)
   · UMA 이완 (relax_uma_d3): relax_meta.json 의 wall_s · calculator.device
+  · UMA 어닐 (run_anneal · 2026-12-01 더함): anneal_results.json 의 구조마다 t_md_s + t_relax_s → 구조 하나 = 잡 하나 (≈).
+    파일에 시작 시각이 없어서, 파일 마지막 기록에서 거꾸로 차례대로 이어 붙여 구간을 만든다 (한 큐는 한 번에 하나씩 돈다 · 사이 쉼 0 가정).
+    시간이 없는 구조 (실패 등) 는 시간을 지어내지 않고 뺀다.
 기간: 잡의 [시작, 끝] 이 [since, until) 와 겹치면 센다. 시간 합은 기간 안으로 자른 값이다. 'GPU 점유' 는 GPU 잡 구간의 합집합이다.
 트랙: 루트 바로 아래 폴더 이름을 TRACKS 정규식으로 나눈다 (못 맞추면 '기타' — 버리지 않고 목록에 남긴다).
   기본 TRACKS 는 9 월 용도설명서 트랙이다 (9 월 결과지를 다시 내도 같게). 다른 달은 --tracks JSON ([[이름, 정규식], …] ·
@@ -22,7 +25,8 @@
 
 ⛔ 못 하는 것: 스케줄러 회계(sacct)가 아니다 — 파일에 박힌 시간이다 · 지운 출력은 못 센다 · 복사로 mtime 이 바뀐 파일은 기간이 틀릴 수 있다 ·
   같은 GPU 에 동시에 돈 잡은 잡-시간이 겹쳐 더해진다 (그래서 점유를 합집합으로 따로 낸다) · 랭크·스레드 수를 모르면 1 로 세고 그 수를 밝힌다 ·
-  시작 시각이 파일에 없으면 끝 − 실행시간으로 추정한다 · 계산 결과(에너지·물성)는 읽지 않는다.
+  시작 시각이 파일에 없으면 끝 − 실행시간으로 추정한다 · 계산 결과(에너지·물성)는 읽지 않는다 ·
+  UMA 포논 (요약 json) · MP 조회 (CPU 몇 분) 는 세지 않는다 (출력에 실행 시간이 없다).
 """
 import argparse
 import datetime as dt
@@ -194,6 +198,28 @@ def parse_json_job(p, name):
     if name == "plan.json" and not os.path.exists(os.path.join(folder, "result.json")) and ("quench_rate" in json.dumps(d) or "T_melt" in json.dumps(d)):
         last = _newest_mtime(folder)
         return {"kind": "UMA quench", "gpu": True, "start": end, "end": max(last, end), "wall_s": max(0.0, last - end), "approx": True, "nproc": None, "status": "running/cut"}
+    if name == "anneal_results.json":
+        res = d.get("results")
+        if not isinstance(res, list):
+            return None
+        rows = []
+        for r in res:
+            if not isinstance(r, dict):
+                continue
+            try:
+                w = float(r.get("t_md_s") or 0) + float(r.get("t_relax_s") or 0)
+            except (TypeError, ValueError):
+                continue
+            if w <= 0:
+                continue                    # 시간이 없는 구조 (실패 등) — 지어내지 않는다
+            st = {"converged": "done", "unconverged": "unconverged", "failed": "failed"}.get(r.get("status"), "done")
+            rows.append((str(r.get("name") or len(rows)), w, st))
+        out, t = [], end
+        for nm, w, st in reversed(rows):    # 마지막 구조가 파일 마지막 기록에 끝났다고 보고 거꾸로 이어 붙인다
+            out.append({"kind": "UMA anneal", "gpu": True, "start": t - w, "end": t, "wall_s": w, "approx": True,
+                        "nproc": None, "status": st, "sub": nm})
+            t -= w
+        return out[::-1] or None
     if name == "relax_meta.json" and "wall_s" in d:
         wall = float(d["wall_s"])
         dev = str((d.get("calculator") or {}).get("device", "cuda")).lower()
@@ -202,7 +228,7 @@ def parse_json_job(p, name):
     return None
 
 
-JSON_NAMES = ("ensemble_results.json", "run_meta.json", "result.json", "plan.json", "relax_meta.json")
+JSON_NAMES = ("ensemble_results.json", "run_meta.json", "result.json", "plan.json", "relax_meta.json", "anneal_results.json")
 
 
 def scan(roots, since, until, prune=PRUNE, own_uid=None):
@@ -233,15 +259,17 @@ def scan(roots, since, until, prune=PRUNE, own_uid=None):
                         rec = parse_qe(p, head, text)
                     elif "O   R   C   A" in head:
                         rec = parse_orca(p, head, text)
-                if not rec or rec["start"] is None:
-                    continue
-                if rec["start"] >= until or rec["end"] < since:
-                    continue
-                rel = os.path.relpath(p, root)
-                rec.update(path=p, rel=rel, root=root, top=rel.split(os.sep)[0], track=track_of(rel.split(os.sep)[0]))
-                rec["in_s"] = max(0.0, min(rec["end"], until) - max(rec["start"], since))
-                rec["uid"] = stt.st_uid
-                (foreign if (own_uid is not None and stt.st_uid != own_uid) else jobs).append(rec)
+                for rec in (rec if isinstance(rec, list) else [rec]):   # anneal_results.json 은 구조마다 잡 하나
+                    if not rec or rec["start"] is None:
+                        continue
+                    if rec["start"] >= until or rec["end"] < since:
+                        continue
+                    rel = os.path.relpath(p, root)
+                    rec.update(path=p, rel=rel + (f"#{rec['sub']}" if rec.get("sub") else ""), root=root,
+                               top=rel.split(os.sep)[0], track=track_of(rel.split(os.sep)[0]))
+                    rec["in_s"] = max(0.0, min(rec["end"], until) - max(rec["start"], since))
+                    rec["uid"] = stt.st_uid
+                    (foreign if (own_uid is not None and stt.st_uid != own_uid) else jobs).append(rec)
     return (jobs, foreign) if own_uid is not None else jobs
 
 
@@ -336,12 +364,13 @@ def report(jobs, since, until, keys=3, title="GABIA GPU SERVER (RTX A6000)", for
     if not jobs:
         L += ["> 기간 안에 걸린 계산 출력이 없다 (루트·기간을 확인)", bar]
         return "\n".join(L)
-    order = ["QE pw.x", "QE neb.x", "UMA MD", "UMA quench", "UMA relax", "ORCA", "LOBSTER"]
+    order = ["QE pw.x", "QE neb.x", "UMA MD", "UMA anneal", "UMA quench", "UMA relax", "ORCA", "LOBSTER"]
     kinds = " · ".join(f"{k} {s['by_kind'][k]}" for k in order if k in s["by_kind"])
     st = s["status"]
     L += ["> Jobs in window",
           f"  jobs                    : {s['n_jobs']}  ({kinds})",
-          f"  done / stopped (EXIT) / unconverged / memory probe / running-or-cut : {st.get('done', 0)} / {st.get('stopped', 0)} / {st.get('unconverged', 0)} / {st.get('probe', 0)} / {st.get('running/cut', 0)}",
+          f"  done / stopped (EXIT) / unconverged / memory probe / running-or-cut : {st.get('done', 0)} / {st.get('stopped', 0)} / {st.get('unconverged', 0)} / {st.get('probe', 0)} / {st.get('running/cut', 0)}"
+          + (f"  · failed {st['failed']}" if st.get("failed") else ""),
           f"  time read from files    : exact {s['n_jobs'] - s['approx_n']} · approx {s['approx_n']} (no end line yet — start→last write)", ""]
     if foreign:
         from collections import Counter
@@ -565,6 +594,33 @@ def _selftest():
             except ValueError:
                 refused = True
             ck(f"⛔음성 --tracks {nm} 는 거부", refused)
+    # 2026-12-01 — UMA 어닐 (run_anneal · anneal_results.json): 구조마다 잡 하나 · 마지막 기록에서 거꾸로 이어 붙인 구간 (≈)
+    with tempfile.TemporaryDirectory() as T4:
+        R4 = os.path.join(T4, "runs")
+        ep = lambda s: time.mktime(dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S").timetuple())
+
+        def w4(rel, obj, mt):
+            p = os.path.join(R4, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w").write(obj if isinstance(obj, str) else json.dumps(obj)); os.utime(p, (mt, mt)); return p
+        w4("b2o3_bo_x/s8_anneal/anneal_results.json", {"results": [
+            {"name": "c1", "status": "converged", "t_md_s": 3600.0, "t_relax_s": 120.0},
+            {"name": "c2", "status": "unconverged", "t_md_s": 3600.0, "t_relax_s": 0},
+            {"name": "c3", "status": "failed", "error": "x"},                       # 시간 없음 → 뺀다
+            {"name": "c4", "status": "converged", "t_md_s": -5, "t_relax_s": 0}]},   # 음수 → 뺀다
+           ep("2026-11-12 12:00:00"))
+        w4("b2o3_bo_x/bad/anneal_results.json", {"results": "not-a-list"}, ep("2026-11-12 12:00:00"))
+        w4("b2o3_bo_x/broken/anneal_results.json", "{broken", ep("2026-11-12 12:00:00"))
+        j4 = scan([R4], _day("2026-11-01"), _day("2026-12-01"))
+        b4 = {j["rel"]: j for j in j4}
+        base = "b2o3_bo_x/s8_anneal/anneal_results.json"
+        ck("UMA 어닐: 시간 있는 구조 2 개만 잡 (실패 · 음수 시간 · 목록 아님 · 깨진 JSON 은 뺀다)",
+           sorted(b4) == [base + "#c1", base + "#c2"], sorted(b4))
+        c1, c2 = b4.get(base + "#c1", {}), b4.get(base + "#c2", {})
+        ck("UMA 어닐: 마지막 구조가 파일 마지막 기록에 끝나고 앞 구조는 그 앞에 이어 붙는다 (≈ · GPU · 상태 대응)",
+           c2.get("end") == ep("2026-11-12 12:00:00") and c1.get("end") == c2.get("start") and c1.get("wall_s") == 3720.0
+           and c1.get("status") == "done" and c2.get("status") == "unconverged" and c1.get("approx") and c1.get("gpu"), (c1, c2))
+        t4 = report(j4, _day("2026-11-01"), _day("2026-12-01"))
+        ck("보고서 잡 종류 줄에 UMA anneal 2", "UMA anneal 2" in t4, t4[:400])
     print(f"{'✅' if bad == 0 else '⛔'} gpu_runtime_tally selftest {ok}/{ok + bad} 통과")
     return 0 if bad == 0 else 1
 
