@@ -37,7 +37,14 @@
 ## 스킬마다 붙이는 법 — litdb 논문 에이전트 · 원고 참고문헌 (SciSpace · alphaXiv)
 
 - 무엇: **후보 찾기만** 한다.  SciSpace `search` (논문 약 2.8 억 편 · 질문 꼴로 묻고 `year:2025-2026` 같은 거르개 = CLAUDE.md "최근 2 년 먼저" 규칙) → `show_table` (1저자가 표에서 고름) · alphaXiv `discover_papers` (arXiv 판 · `prioritize` = `recency` · cond-mat · physics 쪽 프리프린트).
-- 이어지는 길: 고른 후보 → 원문 PDF (SI 포함) → litdb 정본 카드 (논문 에이전트) → 그 뒤에만 원고 · 표 · 덱에 인용한다 (규율 ⑥ — 검색 요약 · 초록 · TL;DR 로 서지나 숫자를 채우지 않는다).  카드의 DOI 확인 = ③-② 로컬 참고문헌 확인 도구 (Crossref · 12-01 만드는 중).
+- 이어지는 길: 고른 후보 → 원문 PDF (SI 포함) → litdb 정본 카드 (논문 에이전트) → 그 뒤에만 원고 · 표 · 덱에 인용한다 (규율 ⑥ — 검색 요약 · 초록 · TL;DR 로 서지나 숫자를 채우지 않는다).  카드의 DOI 확인 = ③-② 로컬 참고문헌 확인 도구 `docs/mcp/tools/ref_check.py` (Crossref 만 · 12-01 첫 대조 = `docs/reviews/litdb_refcheck_20261201/`).
 - 12-01 시험: SciSpace = Rint ② 원고용 "탄소 섬유 · CNT 접점 저항 모델 (2024–2026)" 후보 15 편 (표 10 편) · alphaXiv = "고체 전지 양극 DEM · 미세구조" 프리프린트 12 편.  둘 다 이 클라우드 세션에서 바로 됨.
 - 지킬 것: 보내는 것 = 연구 질문 (공개 주제 말) 뿐 — 원고 문장 · 우리 미공개 값 · 참고문헌 목록 통째는 보내지 않는다 · 호스팅 참고문헌 확인 서버 (Research Desk hosted) 는 쓰지 않는다 · 결과 표는 리포에 넣지 않고, 남길 것은 litdb 후보 목록에 제목 · DOI 만.
 - 다른 계정 · 다른 컴퓨터: 그 계정에서 SciSpace · alphaXiv 커넥터를 먼저 연결한다.
+
+## 스킬마다 붙이는 법 — litdb 논문 에이전트 (참고문헌 확인 · Research Desk 대신 로컬)
+
+- 무엇: Research Desk 플러그인은 계정에 켜져 있지만 클라우드 세션 스킬 목록에 안 실린다 · 호스팅 확인 서버는 쓰지 않는다 → 같은 일 (참고문헌이 실재하나 · 첫 저자 · 연도가 맞나) 을 로컬 도구로.
+- 쓰는 법: `python3 -I docs/mcp/tools/ref_check.py --doi <DOI> --first-author <성> --year <해>` (한 편) · `--litdb-ref origin/claude/friendly-meitner-lldvar --out-json … --out-md …` (카드 전부 · 읽기만) · `--selftest`.
+- 언제: 논문 에이전트가 새 카드를 정본에 넣기 전 (DOI · 첫 저자 · 연도) · 원고 참고문헌 목록을 낼 때 (한 편씩 · 목록 통째를 바깥에 보내지 않음).
+- 지킬 것: Crossref 에 DOI · 짧은 공개 제목만 · 1 초 간격 · 이메일 · 이름을 보내지 않음 · 결과는 보고만 (카드 · 원고를 자동으로 고치지 않음 · 고칠 땐 원문 PDF 로 확인 = 규율 ⑥) · NOT_FOUND ≠ 가짜 (DataCite).

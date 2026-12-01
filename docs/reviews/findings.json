@@ -18915,6 +18915,16 @@
     "docs/reviews/dft_carbon_peel_stage1_20261130/peel_summary.csv 세 판 (ac23dd80a · a1a770b25 · d9dd233e7) break_location = 파우치 mixed 3/3 (python csv 판독 · 12-01 밤)",
     "docs/collab/claude_to_agy/20261201-1110_intake-deltas-sha-map-and-stage4-check.md §3-4 거둠 표지 · docs/collab/claude_to_agy/20261201-1930_rebuttal-all5-intake-and-wad-doc-fixes.md §3-3"
    ]
+  },
+  {
+   "id": "SELF-209",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "메인 세션 (12-01 밤 · 1저자 PC 출력 확인)",
+   "opened_in": "docs/mcp/README.md",
+   "title": "litdb Claude API 준비 블록에서 PC 폴더 (~/litdb-api) 가 이미 있는지 확인하지 않고 git clone 다음에 git sparse-checkout set 줄을 이어 줌 — clone 은 건너뛰고 set 이 기존 작업 트리에서 돎",
+   "note": "영향 0 (기존 sparse 목록이 같은 네 폴더 · 작업 트리 깨끗 · 1저자 출력으로 확인) · 교훈 = PC 에 줄 블록은 대상 폴더가 있으면 멈추게 (test -e … && 멈춤) 짠다"
   }
  ]
 }
