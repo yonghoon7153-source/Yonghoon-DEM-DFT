@@ -15727,7 +15727,23 @@
     "commit": "ad37088af77ba83733451f1bdad1b1e49d65eb9f",
     "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
     "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · ⑦ 계산 0 건): §10 '권고대로 다 (Recommended)' · 기준 물질 '권고대로 (Recommended)' · 할라이드 '두 판 다에서 이겨야 (Recommended)' · 비준 '반영하고 비준 (Recommended)'",
-    "decision_digest": "sha256:09eb2ea74fd86908b541c882603b7b4a0edaa90f13fc6f4d4c2a5dc2e8c1432a"
+    "decision_digest": "sha256:09eb2ea74fd86908b541c882603b7b4a0edaa90f13fc6f4d4c2a5dc2e8c1432a",
+    "prereg_seal_final_sha256": "3eb09d08d710d4fd16cbef7b444c5a66fe706de3d4fdda7505e87dd7d9b7f0f0",
+    "prereg_seal_final": {
+     "path": "db/inputs/cascade_bundle3c_space_2026_12_01/prereg_seal_final_2026_12_01.json",
+     "stage1_sha256": "72bd5827c025d1e6502dae3669c45684e1393a1e2bf927abc67fabab3669bce3",
+     "fetch_log_sha256": "5b393eaef6b9a7347e7ba95742af56f1c88a612bb80b29da0e9b894bb2f5e091",
+     "halide_rocksalt": {
+      "LiCl": "mp-aaaabhwz",
+      "LiBr": "mp-aaaabikp",
+      "LiI": "mp-aaaabhwt"
+     },
+     "addendum1_sha256": "ba078d502bbb4e35b072cb8bd7ad451d01c6adb4c1df3ca8ca793128cc997d16",
+     "deterministic": "같은 입력으로 두 번 만들어 같은 바이트",
+     "근거_발화": "사용자 2026-12-01 저녁 (설명을 들은 뒤) '권고대로 해줘' (결과 전 · 계산 0 건)",
+     "timestamp": "2026-12-01T10:48:57Z",
+     "commit": "e61b29d2d7c90d72850158b7ef11dfc5c244b28b"
+    }
    }
   },
   {
@@ -15941,6 +15957,73 @@
     "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
     "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · 계산 0 건): 사전등록 빈칸 · 오류 다섯 '권고대로 (Recommended)' · kgy S0 'DEM-MPM 옆에서 지금'",
     "decision_digest": "sha256:49d61ad54f95ae71f228bfcda73e60d848964913ddd39058ad317fda40fe9ffb"
+   }
+  },
+  {
+   "id": "D-2026-12-01-wad-agc-li-prereg-addendum2",
+   "schema_version": 2,
+   "kind": "amendment",
+   "scope": "interface.adhesion.agc_li",
+   "slot": "wad_agc_li_prereg_addendum2_b8a_li3ag",
+   "applies_to": {
+    "systems": [
+     "li3ag",
+     "li"
+    ],
+    "tasks": [
+     "w_ad_agc_li_interfaces"
+    ],
+    "methods": [
+     "uma-s-1p1-omat+d3bj",
+     "qe-pbe+d3bj"
+    ],
+    "use_cases": [
+     "internal"
+    ]
+   },
+   "title": "W_ad Ag–C|Li 세부 사전등록 덧붙임 2 (결과 전) — B8a Li₃Ag (mp-865875) 면 · 정합 판정 · S0 추가 · 판 두께 · 시작 간격",
+   "statement": "사전등록 키 '⏩_덧붙임_2_B8a_Li3Ag_2026_12_01 (결과 전 · 계산 0 건)' 이 내용이다 — 결과 전 · 계산 0 건. ① 규칙 (a) 의 bcc 초격자 판정 = 아핀 사상의 주 늘림 ≤ 1 % 이고 모든 원자가 bcc 자리에서 0.3 Å 안 (fcc 질서가 지나가던 구멍을 막는다 · Li₃Ag 0.0 % · 0.0 Å 통과 · fcc 58.74 %) · ② 면 = 바탕 bcc (110) (D0₃ 꼴에서 fcc 병진이 이웃 (110) 면을 서로 옮겨 모든 면의 조성이 Li₃Ag — 화학량론 · 비극성) · ③ 정합 여부 = §10 의 '≤ 1 %' 를 S0 DFT 격자 (bcc Li 와 Li₃Ag 바탕 bcc) 로 판정 — 넘으면 부정합 쌍: §3 맞춤 (같은 도구 · 같은 변형 한계) · W_D (평균형) · 9 점 (bcc 이어짐 덧점 없음) · ≤ 1 % 면 정합 쌍 (W_D 최대 · 덧점) — MP 어림 (3.202 대 ≈ 3.43 Å) 은 ≈ 7 % 로 부정합 쪽이나 판정은 S0 값으로 · ④ S0 에 Li₃Ag 를 더한다 (§8 '입방이면' · 원시 4 원자 · 고정셀 부피 ±6 % 7 점 · BM3 · k 0.20 규칙 · 같은 설정) — 도는 S0 (53 점) 는 건드리지 않고 따로 · ⑤ Li₃Ag 판 = 바탕 (110) 면 4 장 (≈ 6.8 Å · B7 Ag 판 4 층 꼴) · Li(110) 5 층 · d₀ 2.43 Å (B8b 와 같은 Li–Li 시작값 · 이완이 정한다) · ⑥ B8a 는 U 단계에만 든다 — D 단계는 사용자 결정 '1차 D 값을 본 뒤 다시' 그대로 · ⑦ 이 덧붙임을 사전등록에 적는 커밋에서 도구 결속 (PREREG_SHA256 · 결정 목록 · 문구 대조) 을 같이 고친다.",
+   "rationale": "gabia 블록 1 의 Li₃Ag 기하 보고 (mp-865875 · Fm-3m · bcc 늘림 0.0 % · d_hkl 3.697 · 3.202 · 2.264 Å) 를 보고 덧붙임 1 ⑤ 가 미룬 칸을 결과 전에 정한다 — §2 '정합 쌍' 과 §10 '≤ 1 %' 의 충돌은 §10 쪽으로 푼다.",
+   "decision_state": "active",
+   "record_kind": "amendment",
+   "results_seen": false,
+   "card": "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json",
+   "evidence": [
+    "db/structures/li3ag_mp-865875_provenance.json",
+    "db/structures/li3ag_mp-865875.vasp",
+    "kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md"
+   ],
+   "amends": "D-2026-12-01-wad-agc-li-interfaces-prereg",
+   "track": {
+    "name": "W_ad (DEM 협업)",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "status": "active",
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (W_ad · 1저자 = 사용자)",
+     "note": "비준 (결과 전) — 사용자 2026-12-01 저녁 (설명을 들은 뒤) '권고대로 해줘' (결과 전 · 계산 0 건)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T10:48:57Z",
+    "commit": "e61b29d2d7c90d72850158b7ef11dfc5c244b28b",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 저녁 (설명을 들은 뒤) '권고대로 해줘' (결과 전 · 계산 0 건)",
+    "decision_digest": "sha256:fc3df905b33073f2c15964ead7a3c93b5206df25ac217f0bb471dbc189a99c3b"
    }
   }
  ]

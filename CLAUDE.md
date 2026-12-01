@@ -356,6 +356,9 @@
     "전부 없다" 로 적어 둔 게 원인이다. **없다고 쓸 때는 어디까지 봤는지 같이 적는다.**
   · ⚠ **MP 가 id 를 옮기는 중이다** — `mp-1211324` 로 물으면 `mp-aaacqxxk` 가 돌아온다. 기록엔 둘 다 남긴다.
 - **desktop WSL**: ORCA r2SCAN-3c (SDCP 분자 계열).
+  · ⭐ **로컬 Windows 는 둘이다 — 블록을 낼 때 이름을 맞게 쓴다** (사용자 2026-12-01 *'여기서 하는건 hit 아니고 lab이야'* · 내가 lab 을 'hit WSL' 로 불렀다):
+    **lab** = `yonghoon71@DESKTOP-IK8J81H` (Windows 사용자 Administrator · 로컬 체크아웃 `$DFT_REPO` · `dftpull` · litdb PDF 는 `~/litdb-api/litdb/inbox` · 바탕화면 '우주 관련' · api-pilots) ·
+    **hit** = `bml@DESKTOP-L60RV2M` (Dell Precision 7920 · Windows 사용자 BML · DEM LIGGGHTS · 12-01 WSL 메모리 진단 · RTX 5060 Ti 를 달 기계).
 - 공통: 실행 스크립트에 pgrep 중복실행 가드, 출력 grep은 `grep -a`(NUL 오염 대비), watch 스크립트 관례 유지.
   · ⭐ **감시 블록은 `watch -n 30 '…'` 꼴로 준다** (사용자 2026-10-16 *"어느샌가 계속 loop로 주는데 watch 30 으로 줘"*) — 스크립트의 `--loop` · `while :; do …; sleep` 꼴로 주지 않는다.
     따옴표 안에서는 `~` 대신 `$HOME` 을 쓴다 (watch 가 `sh -c` 로 돈다). watch 는 화면 폭보다 긴 줄을 자르니 창을 넓히거나 `cut -c` 로 줄인다.
