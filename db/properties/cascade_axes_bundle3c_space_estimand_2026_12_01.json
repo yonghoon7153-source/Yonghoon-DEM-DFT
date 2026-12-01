@@ -1,0 +1,277 @@
+{
+ "schema": "estimand_card/v1",
+ "kind": "estimand",
+ "record_kind": "card",
+ "date": "2026-12-01",
+ "status": "proposed — EV NO-GO 판을 시나리오 C 하나로 다시 짠 판 · agy 반박 EZ (agy 만 · Codex 는 나중) 뒤 사용자 비준 · 도구 (구조 받기 · bvlain 러너 · 판독기 --bundle3c) 는 비준 뒤 결과 전에 커밋 · 계산 0 건",
+ "replaces_card": "db/properties/cascade_axes_bundle3_space_estimand_2026_12_01.json (EV NO-GO 판 · 기록으로 남긴다 · 그 파일의 ⏩_superseded_by)",
+ "track": {
+  "name": "우주배터리 · cascade 묶음 3C (우주 판 · 시나리오 C)",
+  "first_author": "사용자"
+ },
+ "results_seen": false,
+ "results_seen_note": [
+  "새 축 ⑦ 은 한 번도 계산하지 않았다 — 산물 · 기준 물질 어느 것도 bvlain 에 넣지 않았다 (실행 가능성 점검은 가짜 토이 구조 둘만 · §11).",
+  "묶음 2 의 축 ① ③ ④ ⑤ ⑥ 값 · 무리 · 순위는 봤다 (마감 cascade_axes_bundle2_closed_2026_11_11.json) — C 의 비퇴보 문 다섯의 통과 여부는 그 판독으로 이미 정해진다 · 이 카드를 쓰며 그것을 세지 않았다 · 문 목록과 폭은 묶음 1 · 2 가 봉인한 것이고 여기서 고른 것이 없다.",
+  "bvlain 0.25.1 은 2026-08-04 에 우리 아지로다이트 셀 넷 (comp1 · modelc · lpsocl · b2o3 · 기본 반경 · 0.25 Å) 에 돌린 적이 있고 그 값을 봤다 (db/properties/bvse_bvlain_ev_4sys.json) — 기준 물질 Li6PS5Cl 은 이 구현의 척도에 맹검이 아니다 · 다른 기준 물질 넷과 모든 산물은 bvlain 으로 돌린 적이 없다.",
+  "τ 규칙을 고르며 litdb 의 문헌 softBV 장벽 (Honrao 2021 의 표 · 그림) 을 읽었다 — 그래서 τ 를 문헌 숫자가 아니라 우리 기준 물질에서 규칙으로 정한다 (§3b) · 문헌 값은 쓰지 않는다.",
+  "Li 쪽 끝점 산물의 '종류' 를 류 규칙으로 미리 셌다 (§8 · 입력만 — 부피 · 몫 · 지도 없음)."
+ ],
+ "citable": false,
+ "제목": "cascade 묶음 3C (우주 판 · 시나리오 C 하나) — 주축 ⑦ = Li 쪽 산물 중 3D Li 길이 τ 아래로 이어지는 비금속 상의 부피 몫 f_cond,3D(τ) (bvlain 0.25.1 · softBV 계열 음이온별 Morse + 가려진 양이온 반발 · eV) · 묶음 2 순위 축 ① ③ ④ ⑤NCM ⑥ 은 비퇴보 문 · τ 는 기준 물질 순서 게이트가 정한다",
+ "0_배경": {
+  "EV_회신": "agy EV NO-GO — P0 넷 (Q1 A · B 는 닫힌 묶음 2 를 새 규칙으로 다시 뽑는 것 · Q2 B 의 ⑤ 는 α(T) 가 아니다 · Q4 3.00 상한 산술 평균 · Q5 단일 b 0.37 + 양이온 척력 없음) · P1 셋 (Q3 · Q7 · Q8) · P2 하나 (Q6) · 추가 P1 (G3 물리 순서) — 우리 점검 = 전부 맞음 · 고쳐 받은 칸 하나 (Q4 금속 상: 분모에는 넣되 '막는 상' 으로 세지 않고 몫을 따로) — kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md",
+  "사용자_결정_2026_12_01 (AskUserQuestion · 'C 하나로 다시 짜기')": [
+   "시나리오 A 는 묶음 3 에서 뺀다 — 탐색 조각으로도 남기지 않는다 (닫힌 묶음 2 자료를 새 규칙으로 다시 읽는 것이라서 · EV Q1).",
+   "시나리오 B 는 α(T) 가 생길 때까지 '판정 못 함' — K1 α(T) 보고량 카드는 따로 초안 중 (허브 §8 K1–K2) · 이 카드는 B 를 다루지 않는다.",
+   "시나리오 C 하나 — 새 축 ⑦ 을 다시 짠다: 음이온별 변수 + 양이온 반발이 든 eV BVSE (이미 있는 · 인용할 수 있는 구현 · 판 고정) · f_cond,3D(τ) = τ 아래 3D 로 Li 길이 이어지는 비금속 Li 쪽 산물 부피 ÷ Li 쪽 산물 전체 부피 (금속 몫은 따로 같이 · 막는 상으로 세지 않음 · 1D 는 덧붙인 열만) · 기준 물질 순서 게이트 (기준 물질을 계산하기 전에 정한다) · G4 퍼짐은 무리 A (17) 안에서 · G7 |ρ(⑦, ⑥)| ≥ 0.8 이면 독립 C 승자 없음 · 복셀 ≤ 0.10 Å · 컷오프 · Li 빼는 규칙 · 산화수 규칙 · 모름 사유 나누기 · 모든 변수를 결과 전에 해시로 묶음 · 통과 0 건이면 근접 탈락 진단표 (승자 아님)."
+  ],
+  "재개_근거": "묶음 2 마감 5_재개_조건 ① (새 축 카드) — 주축은 새로 재는 ⑦ 하나 · 묶음 2 순위 축 다섯 (① ③ ⑤NCM ⑥ ④) 은 빠지지 않고 비퇴보 문으로 들어간다 (봉인된 폭 그대로) · 묶음 2 순위표 (Pareto 층 1 · leximin 상위 10) 는 마감 그대로 나란히 · 상위 10 이 C 의 문 · ⑦ 에서 어떻게 되는지 한 줄 (ED). ⛔ 묶음 2 의 층 · 순위 · 선택은 다시 뽑지 않는다.",
+  "재개_조건_①_의_칸": "결과 전 위험 표시 = 없음 (⑤ 와 같은 처리 — 정할 근거가 없다) · 좋은 방향 = 클수록 · 동률 폭 = 0.01 · 겹침 기준 = G7 (결정 규칙) · 비준 = 사용자 (아직 아님)",
+  "기획_시나리오": "외부 기획 v3.1 `knowledge/02_MISSION_SYSTEM_MODEL.md` §1 의 C (장기 정지 · safe mode) — 질적 설명만 쓴다 · 기획 수치는 쓰지 않는다 (우리 판정이 아니다 · 허브 kb/projects/space_battery_track_2026_11_29.md §3)",
+  "옛_판에서_바뀐_것 (EV 항목 → 이 판)": {
+   "Q1_P0": "시나리오 C 하나 · A 는 뺌 (조각도 없음) · 새 승자는 새 축 ⑦ 에서만",
+   "Q2_P0": "B = 판정 못 함 (α(T) 카드가 따로)",
+   "Q3_P1": "C 의 문 목록을 못박음 (⑦ 은 문이 아니라 주축) · 통과 0 건이면 근접 탈락 진단표 (§5)",
+   "Q4_P0": "3.00 상한 평균 폐기 → f_cond,3D(τ) (분자 = τ 아래 3D 로 이어지는 비금속 Li 상 · 분모 = Li 쪽 산물 전체) · 류마다 몫을 다 적는 부피 장부 · Li 없는 비금속은 분자 0 (임의 값 없음) · 1D 는 기록만",
+   "Q5_P0": "bvlain 0.25.1 (softBV 계열 음이온별 Morse + 가려진 Coulomb 양이온 반발 · eV) · 우리 옛 도구 (tools/comp1_v3 · b 0.37 Brown 합 · valence²) 는 ⑦ 에 안 쓴다 · 기준 물질 순서 게이트 G3 (같은 음이온 안 짝 포함)",
+   "Q6_P2": "산화수 규칙 (§3b) · 모름 사유 나누기 (구조 · 부분 점유 · 전자 류 · 산화수 · 실행)",
+   "Q7_P1": "G4 = 무리 A 줄 (17) 안 IQR ≥ w · G7 = 결정 규칙 (|ρ(⑦, ⑥)| ≥ 0.8 → 독립 승자 없음)",
+   "Q8_P1": "실제 복셀 ≤ 0.10 Å (bvlain 격자는 양 끝 포함이라 r = 0.09) · r_cut · Li 빼기 · 셀 규칙 · 봉인 기록 해시",
+   "추가_P1_G3b": "G3 기준 물질 순서 게이트로 합침",
+   "점검에서_새로_나온_것": "bvlain Li⁺ 표에 P³⁻ · As³⁻ · Sb³⁻ 가 없다 (호스트 산물 Li3P 포함) → X 류 두 판 (§2) · 묶음 2 hull 엔트리의 LiCl · LiBr · LiI 는 wurtzite 형 (P6_3mc) → 암염 판 기록만 · ④ 는 호스트 값이 없다 → 호스트 = 1 규약 (§5 · 사용자 확인 칸) · 메모리 (≈ 9 kB/격자점)"
+  }
+ },
+ "1_무엇을_원하는가": "묶음 1 · 2 와 같은 91 개 도펀트 전구체 설계에서, 시나리오 C (장기 정지 · 저온) 에 대해 — Li 금속 쪽 계면 산물이 Li 길을 호스트 LPSCl 보다 더 많이 내주는 (⑦ 이 동률 폭 넘게 큰) 설계를 고르되, 묶음 2 순위 축 다섯 모두에서 호스트보다 동률 폭 넘게 나빠지지 않는 것만 · 무리 A 줄 (17) 안에서만 · 동률 폭 안이면 공동. A · B 의 승자와 시나리오를 합친 '전체 1등' 은 내지 않는다.",
+ "1b_설계_선언": {
+  "설계_집합": "묶음 1 · 2 의 91 설계 · 조성 · 위험 표시 · 무리 그대로 (cascade_interface_90.jsonl · 축 ① 개정 1 — 바꾸지 않는다) · 승자 후보 = 묶음 2 판독의 R10 줄 A 17 조성 (db/properties/cascade_axes_bundle2_readout_2026_11_11.json sha16 877401dffdd08592 · CaCl2 ≡ CaS 한 줄) · 줄 B · 모름 · 표시 모름 설계는 표에 사유와 같이 남긴다",
+  "substitution_mode · 보상 · 부모 자리": "이 카드는 새로 정하지 않는다 — MP 0 K 닫힌계 hull 혼합 반응 (묶음 1 · 2 의 1 단계 조성 규칙 그대로) · 격자 치환 계산이 아니다",
+  "호스트_기준": "Li6PS5Cl — 같은 원자료 host_vol.jsonl 의 Li 쪽 (counterpart Li) 반응 · ⑦ = 설계 − 호스트",
+  "축_방향_동률폭": {
+   "⑦_f_cond,3D(τ) (새 축 · 주축)": "클수록 · w 0.01 (Li 쪽 산물 부피의 1 %p · ⑥ 과 같은 단위 · 같은 폭)",
+   "①_δ_NCM (문)": "클수록 · w 10 meV/atom (묶음 1 봉인)",
+   "③_δ_Li (문)": "클수록 · w 10 meV/atom (묶음 1 봉인)",
+   "④_f_ins (문)": "클수록 · w 1/8 (묶음 2) · 호스트 값 규약은 §5",
+   "⑤_s_V_NCM (문)": "작을수록 · w 1 %p (묶음 2)",
+   "⑥_δφ_wide_Li (문)": "클수록 · w 0.01 (묶음 2)",
+   "⑤_s_V_Li": "묶음 2 와 같이 기록만 (G8 로 순위에 없었다 — 문도 아니다)"
+  },
+  "⛔": "결과를 보고 τ 규칙 · 기준 물질 · w · 류 규칙 · 설정 · 셀 규칙 · 문 목록 · 1등 규칙을 바꾸지 않는다 · 이 카드로 묶음 2 를 다시 뽑지 않는다 (마감 그대로)."
+ },
+ "1c_이_계산이_답하지_않는_것": [
+  "저온 Li 전도도 · 확산계수 · 활성화 에너지 — ⑦ 은 빈 격자 정적 지형에서 길이 '열렸나' 만 본다 (온도 · 운반자 수 · 공공 · 이완 · Li–Li 상관 없음 · τ 와 E_xD 는 활성화 에너지가 아니다).",
+  "실제 계면상의 미세구조 (비정질 · 섞임 · 입계 · 두께 · 성장 속도) · 반응 속도 · T_onset (MP 0 K 닫힌계).",
+  "P³⁻ · As³⁻ · Sb³⁻ 산물 (Li3P 포함) 의 Li 길 — 구현에 변수가 없다 (X 류 · 두 판으로 묶기만 한다).",
+  "금속성 산물의 Li 수송 (전자 전도체 · 그 몫은 ⑥ 이 본다).",
+  "시나리오 A · B · D · E · 열팽창 불일치 · 열사이클 피로 (α(T) 없음) · 방사선 (K5) · 진공 · 기체 방출.",
+  "궤도에서 실제로 쓸 도펀트 · '우주에서 가장 좋은 도펀트' · 시나리오를 합친 1등."
+ ],
+ "2_그것을_재는_양": {
+  "산물과_부피": "⑥ 과 같은 반응 끝점 · 같은 회계 — 묶음 2 원자료 (db/raw/cascade_axes_bundle2_2026_11_11/ designs_vol.jsonl · host_vol.jsonl · counterpart Li) 의 최소 kink 반응식 계수 · 산물 부피 V_i = 계수 × 화학식 원자 수 × 같은 hull 안정 엔트리의 원자 부피 (기록값) · 새 반응 계산 없음 · 거의 겹치는 kink 규칙 (묶음 2 ED P2-1) 그대로: 최소 kink 와 |ΔdE| ≤ 1e-5 eV/atom 인 kink 가 있으면 ⑦ 을 둘 다 내고 차가 w 를 넘으면 그 설계 ⑦ 모름",
+  "산물_류 (앞 칸이 이긴다 · 결과 전 봉인)": [
+   "① M 금속성 — 묶음 2 산물 등급 '금속성' (MP 갭 < 0.1 eV · 원소 금속 · 음이온 없는 금속간 · Li–M 합금) → 분자 0 · 분모 포함 · φ_met 로 따로 싣는다 · '막는 상' 으로 부르지 않는다",
+   "② U-gap 전자 류 미정 — 묶음 2 등급 '미판정' 중 +U 원소 (Co Cr Fe Mn Mo Ni V W) · Cu 의 음이온 있는 산물 · MP 갭 없음 · 4f (Nd Sm Gd) 산물 중 갭 하한 < 0.1 eV (하한 ≥ 0.1 eV 면 비금속으로 본다 — ⑦ 은 금속 / 비금속만 가른다)",
+   "③ V 휘발 — 묶음 2 휘발 목록 (축 ④ 휘발_분자_산물 · pymatgen reduced composition 대조) → 분자 0 · 분모 포함 (⑥ 과 같다)",
+   "④ B0 Li 없는 비금속 — Li 운반자가 없다 → 분자 0 · 지도를 그리지 않는다 · φ_B0",
+   "⑤ U-struct — 기록된 mp-id 의 구조를 못 받음 · 화학식 · 공간군 · 자리 수가 묶음 2 기록과 다름 · 원자 부피가 기록과 0.5 % 넘게 다름",
+   "⑥ U-disorder — 받은 구조가 부분 점유 (is_ordered 거짓) · MP 는 정렬 구조만 주므로 0 건 예상 · 실험에서 무질서인 상의 정렬 근사는 그대로 쓰고 기록만",
+   "⑦ U-oxi — §3b 산화수 규칙 실패 · 두 판정 불일치 · 한 원소에 원자가 둘 이상",
+   "⑧ X 변수 밖 — Li 가 든 비금속 산물인데 음이온 하나라도 bvlain Li⁺ 표 (N³⁻ O²⁻ F⁻ S²⁻ Cl⁻ Se²⁻ Br⁻ Te²⁻ I⁻) 밖 (P³⁻ · As³⁻ · Sb³⁻ · H⁻ · 다황화 S⁻ · 과산화 O⁻ 등) → 지도를 그리지 않는다 · 아래 X_두_판",
+   "⑨ U-run — bvlain 실행 실패 · 메모리 한계 · 양이온 반경 표 없음",
+   "⑩ C / N — 지도를 그린 산물: bvlain E_3D ≤ τ 면 C (3D Li 길 열림) · 아니면 N (inf 포함)"
+  ],
+  "판독량": {
+   "f_cond,3D^lo(τ)": "Σ_C V_i ÷ Σ_전체 V_i (주 판 — X 산물을 열림으로 세지 않는다 · 금속과 같은 처리)",
+   "f_cond,3D^hi(τ)": "(Σ_C V_i + Σ_X V_i) ÷ Σ_전체 V_i (견고성 판 — X 산물을 모두 열림으로)",
+   "⑦": "δf = f(설계) − f(호스트) · 두 판 각각 · 좋은 방향 = 클수록 (Li 길이 이어지는 비금속 산물이 많을수록 — 저온에서 계면상이 Li 를 덜 막는 쪽이라고 본다 · 정적 대리)",
+   "모름": "φ_U (U-gap + U-struct + U-disorder + U-oxi + U-run) > 0.01 이면 그 설계 ⑦ 모름 (사유별 몫을 같이) · ≤ 0.01 이면 U 산물을 두 판 모두 '열림 아님' 으로 두고 계산 (⑥ 과 같은 꼴)",
+   "부피_장부 (게이트 G5)": "f^lo + φ_N + φ_B0 + φ_met + φ_V + φ_X + φ_U = 1 (|1 − 합| ≤ 1e-9) — 설계 · 호스트마다 전부 싣는다"
+  },
+  "X_두_판": "bvlain 표에 Li⁺–P³⁻ (· As³⁻ · Sb³⁻) 가 없고 호스트 산물 Li3P 가 여기에 든다 — 모름으로 두면 호스트 ⑦ 이 정의되지 않는다 (Li3P 몫 > 0.01) · 출처 없는 변수를 우리가 만들지 않는다 (EV Q5 '출처 있는 표') → X 류로 선언하고 lo · hi 두 판으로 묶는다 · 1등은 두 판 모두에서만 (§5) · φ_X 를 설계마다 싣는다 (사용자 확인 칸)",
+  "기록만": "f_cond,1D(τ) (E_1D ≤ τ · 덧붙인 열) · f_cond,2D(τ) · τ± 판 · 경계 몫 (|E_3D − τ| ≤ 0.02 eV 인 C · N 산물 부피 몫) · 음이온 군별 분포 (S · O · F · Cl · Br · I · N 산물의 C / N) · 할라이드 다형 판 (아래) · 산물별 E_1D · E_2D · E_3D 는 판독 파일에만 (카드 · 화면에 싣지 않는다)",
+  "할라이드_다형_판_기록만": "묶음 2 hull 엔트리의 LiCl (mp-aaacpllf) · LiBr (mp-aaacdofg) · LiI (mp-aaabgmpb) 는 P6_3mc (wurtzite 형) 다 — 실험 상 (암염 Fm-3m) 과 다르다 · 주 판은 hull 엔트리 그대로 (⑥ 과 같은 회계) · 같은 MP 판의 Fm-3m 엔트리 (그 화학식 · 공간군 225 · 에너지 최저) 로 바꾼 판을 기록만 (1등 규칙에 안 쓴다 · mp-id 는 구조 받기 단계에서 정해 봉인 기록에 · bvlain 실행 전)"
+ },
+ "3_이_계에서_잘_정의되는가": {
+  "상태가_여럿인가 (카드 판정 규칙)": "산물마다 상태 하나 (기록된 hull 엔트리 · 정렬 구조) · 설계마다 산물 집합 하나 (최소 kink) · 집계 = 부피 가중 분율 (선언) · 둘이 되는 곳 (거의 겹치는 kink · X 류) 은 규칙으로 묶었다 (§2)",
+  "왜_분율인가 (EV Q4)": "퍼콜레이션은 문턱 현상 — 평균 문턱이 아니라 '문턱 아래 3D 로 이어지는 상의 몫' 이 정의가 선다 · 막힌 상에 임의 값을 주지 않는다 (분자 0 이 자연 0) · 금속은 분모에 넣되 몫을 따로 싣는다 (Li 가 많은 합금은 Li 를 나를 수도 있어 '막는 상' 으로 세지 않는다 · EV 처분)",
+  "왜_bvlain_인가 (EV Q5)": "음이온별 softBV 계열 Morse 변수 (r_min · α = 1/b · D0) + 모든 골격 양이온과의 가려진 Coulomb 반발 (erfc · 가림 계수 f 0.74 · 유효 전하 q/√n) · eV · 1D/2D/3D 퍼콜레이션 에너지 · MIT · PyPI 판 고정 가능 · 여기서 설치 · 실행 확인 (§11) — 사용자가 정한 '음이온별 변수 + 양이온 반발 · 이미 있는 · 인용할 수 있는 구현 · 판 고정' 에 맞는 후보는 이것 하나였다",
+  "음이온_종류를_재는_것인가 (EV Q5)": "G3 기준 물질 게이트가 같은 음이온 (S) 안에서 빠른 것 (Li6PS5Cl) 과 느린 것 (Li2S) 을 가르는지, 음이온이 다른 빠른 것 (Li3N) 과 느린 것 (LiF · Li3PO4) 을 가르는지 본다 · 그래도 남는 겹침은 G7 · 판독 때 음이온 군별 분포를 같이 싣는다",
+  "빈_격자": "bvlain 은 Li 를 모두 빼고 시험 Li 하나의 지형을 그린다 — 운반자 수 · 공공 · Li–Li 상관 · 이완이 없다 (kb/concepts/bvse.md §8–9 의 '빈 격자 프록시' · 우리 형제 계에서 eV 판도 MD 순위와 어긋났다) · 그래서 ⑦ 은 산물 사이 큰 차이 (길이 열렸나 / 닫혔나) 만 보고, 얼마나 빠른지는 말하지 않는다",
+  "eV_척도": "bvlain 의 eV 가 softBV 프로그램의 eV 와 같은 척도인지 확인하지 못했다 (bvlain 코드의 Morse 항에 ×½ · f 를 구조마다 맞추지 않고 0.74 고정 · 퍼콜레이션 탐색 방식이 다르다) → 문헌 문턱 숫자 (softBV 0.5 · 1.0 eV) 를 옮기지 않고 같은 구현 · 같은 설정 · 우리 기록 구조의 기준 물질에서 τ 를 정한다 (§3b)",
+  "P³⁻_구멍": "§2 X_두_판 — 호스트를 모름으로 만들지 않으면서 결론이 그 구멍에 달렸는지 드러낸다",
+  "다형": "MP hull 엔트리가 실험 상과 다를 수 있다 (LiCl · LiBr · LiI) — 주 판은 ⑥ 과 같은 엔트리 · 크기는 기록만 판으로 본다 · 문헌도 같은 조성의 softBV 장벽이 다형에 따라 크게 흔들린다고 적었다 (litdb honrao2021 digest §12c) — 그래서 기준 물질은 hull 엔트리가 실험 상과 같은 것만 골랐다",
+  "금속성_산물": "⑥ 과 같은 산물을 두 번 세지 않게 분자에서 뺀다 · φ_met 는 따로 · '막는다' 로 읽지 않는다",
+  "묶음_2_축의_맹검": "비퇴보 문 다섯의 통과 여부는 닫힌 묶음 2 판독으로 이미 정해진다 (맹검 아님 · results_seen_note) — 문 목록과 폭은 묶음 1 · 2 가 봉인한 것 · 고를 수 있는 손잡이는 ⑦ 쪽 (τ · 기준 물질 · 류 · 설정) 에만 있고 그것을 결과 전에 봉인한다",
+  "온도": "정적 지형이라 온도가 계산에 안 들어간다 · τ 를 적을 때는 홉 수 검산 한 줄 (D-2026-09-27-barrier-hop-count · ν₀ 10¹³ s⁻¹ 가정 · T = 253 K (기획 창 하한 −20 °C) · 298 K) 을 같이 싣는다 — 차수 검산이지 확산계수 · 전도도가 아니다"
+ },
+ "3b_계산_설정_봉인 (결과 전 · 해시로 묶는다)": {
+  "구현": "bvlain 0.25.1 (PyPI 2025-08-21 · MIT · wheel sha256 8c785978dc69c0dab1939ec3b5e1832518ccd3237eea2c572ba65b0a5ae78701 · data sha16 anion.pkl 85e265b90c2af2d9 · cation.pkl d5dd61b013db6f59 · quantum_n.pkl 66b1c93c830083a5 · covalent_radii_softvb.pkl 746a2060a09c0850 · covalent_radii.py 991f0dc991025908 · shannon-radii.json 70c4adede3a5434b) · 새 venv · lock = db/inputs/cascade_bundle3c_space_2026_12_01/bvse_venv_freeze_2026_12_01.txt (sha256 e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e · Python 3.13.18) — pip freeze 해시 · data 해시가 다르면 실행하지 않는다 (G0)",
+  "설정": "mobile_ion 'Li1+' · resolution 0.09 Å (bvlain 격자는 축마다 N = ⌊L/r⌋ 점을 양 끝 포함으로 깔아 실제 간격이 L/(N−1) 이다 — r = 0.10 이면 0.103 Å (탐침 실측) · r = 0.09 면 L ≥ 1.8 Å 에서 늘 ≤ 0.10 Å) · r_cut 10.0 Å · k 100 · f 0.74 (bvlain 기본 · 구조마다 맞추지 않는다) · use_softbv_covalent_radii True (softBV 반경 표 · 사용자 확인 칸) · encut 5.0 eV · n_jobs 1 (결정론)",
+  "Li_빼기": "bvlain 기본 — Li 원자를 모두 골격에서 뺀다 (빈 격자 · 시험 Li 하나 · Li–Li 반발 없음 · 탐침에서 골격에 Li 0 확인) · 다른 규칙 없음",
+  "산화수": "① Li +1 ② pymatgen BVAnalyzer (lock 판) · forbidden_species ['O-'] — bvlain 기본의 'P3-' 금지는 풀어 인화물이 산화수 실패 (U-oxi) 가 아니라 X 류로 가게 한다 (탐침: 기본값이면 '원자가를 못 정한다' 로 멈춘다) ③ 교차: 원소별 산화수가 Composition.oxi_state_guesses() 첫 추정과 같아야 한다 ④ 한 원소에 원자가가 둘 이상 → U-oxi ⑤ 정한 산화수를 붙인 구조를 oxi_check=False 로 넣는다 (탐침: BVAnalyzer 길과 지도가 같았다)",
+  "셀": "받은 MP 구조의 Niggli 환원 셀 · 그 셀에서 bvlain 이웃 초셀 (_scale_cell) 이 중앙 셀 밖으로 축마다 r_cut 이상을 덮는지 면 간격으로 정확히 재서 못 덮으면 표준 관용 셀 (SpacegroupAnalyzer symprec 0.01) 로 바꾼다 — 바꾼 것은 기록 (bvlain _scale_cell 은 c 축에 β 를 두 번 쓰는 근사다 · §11)",
+  "분류": "E_3D ≤ τ → C (bvlain percolation_barriers 출력 그대로 · 이분 탐색 해상도 0.01 eV · 출력은 구간 위쪽 끝) · E_1D ≤ τ → 1D 열 (기록) · inf (encut 안에서 3D 로 안 이어짐) → N",
+  "τ_규칙 (사용자 확인 칸)": {
+   "권고_τ-R (기준 물질 중간점)": "τ = ½ (max_F E_3D + min_P E_3D) · 0.01 eV 로 반올림 · F = 빠른 Li 전도체 (Li3N · Li6PS5Cl) · P = 느린 Li 전도체 (Li2S · LiF · Li3PO4) · 성립 조건 = G3 · 한 걸음 s = ¼ (min_P − max_F) (G3 가 간격 ≥ 0.05 eV 를 요구하므로 s ≥ 0.0125 eV · 이분 탐색 해상도 0.01 eV 보다 크다) · 민감도 τ± = τ ± s (반올림 안 함 · 반올림 뒤에도 둘 다 두 무리 사이에 엄격히 남는다)",
+   "규칙의_귀결 (결과 아님)": "Li2S · LiF 는 P 무리라 τ · τ± 에서 구성상 N (열림 아님) 이다 — 호스트의 주 산물 Li2S 와 LiF 산물은 기준 물질 선택으로 '닫힘' 이 정해지고, ⑦ 의 차이는 다른 산물 (도펀트 산물 · 할라이드 · X 류의 두 판) 에서만 온다 · 문헌 무리 (Li2S 는 느린 전도체) 와 같은 쪽이다 · EZ Q5 로 묻는다",
+   "물리_근거": "문헌이 빠른 무리와 느린 무리를 나누고 (G3 의 출처) 그 경계를 같은 구현 · 같은 설정 · 우리 기록 구조에서 찾는다 — 문헌 숫자를 옮기지 않는다 · 문헌도 softBV 장벽을 '부류 경계' 로 쓴다 (Honrao 2021 — 덩어리 SE 문턱과 얇은 막 코팅 문턱 · litdb honrao2021_interpretable_ml_sse_anode_coatings) — 우리는 '경계로 가른다' 는 생각만 가져온다",
+   "대안_τ-L (문헌 숫자 · 권고 안 함)": "τ = 0.5 eV (softBV 덩어리 SE 문턱 · Honrao 2021) · 한 걸음 0.25 eV (위로 두 걸음이면 얇은 막 코팅 문턱 1.0 eV) — 이 판을 고르면 G3 에 'F 는 모두 τ 이하 · P 는 모두 τ 초과' 를 더한다 (못 지나면 멈춘다) · bvlain 과 softBV 프로그램의 eV 척도가 같은지 확인 못 한 채 숫자를 옮기는 것이라 권고하지 않는다 · 홉 수 검산 (ν₀ 10¹³ s⁻¹ 가정 · 차수만): 0.5 eV → Γ ≈ 1.1×10³ s⁻¹ (평균 대기 ≈ 0.9 ms) @253 K · ≈ 3.5×10⁴ s⁻¹ (≈ 28 μs) @298 K · 1.0 eV → ≈ 1.2×10⁻⁷ s⁻¹ (≈ 94 일) @253 K · ≈ 1.3×10⁻⁴ s⁻¹ (≈ 2.2 h) @298 K",
+   "민감도_쓰는_법": "τ− · τ+ 에서 1등 집합을 같이 낸다 — 주 τ 의 1등이 τ− · τ+ 모두에서도 1등 (공동 포함) 이면 'τ 강건' · 아니면 'τ 민감' 표지 (거부권 아님 · 사용자 확인 칸)",
+   "홉_수_검산": "τ 를 적을 때마다 한 줄: Γ = ν₀ exp(−τ/kT) (ν₀ 10¹³ s⁻¹ 가정 · T = 253 K · 298 K) · 평균 대기 1/Γ — 차수 검산이지 전도도가 아니다"
+  },
+  "봉인_기록": "결과 전에 JSON 하나 (카드 sha256 · bvlain wheel · data · lock 해시 · 설정 · 기준 물질 mp-id · 셀 규칙 · 류 규칙 · τ 규칙 · w · 줄 A 목록 · 문 목록과 폭 · ④ 호스트 규약 · 휘발 목록 · 할라이드 기록만 판 mp-id) 를 적고 그 sha256 을 결정 원장 비준 칸에 같이 적는다 · 러너는 봉인 기록 해시가 맞아야 시작한다",
+  "순서_봉인": "① 구조 받기 (기준 물질 + 지도를 그릴 산물 + 할라이드 암염 판 · 한 실행) → ② 기준 물질만 bvlain (G6 셀 대조 포함) → G3 판정 · τ · τ± 계산 → τ 기록 해시 → ③ 산물 bvlain (러너가 τ 기록 해시를 확인해야 시작 · τ 기록 전에 돈 산물 실행은 버린다) → ④ 판독",
+  "실행_기계": "구조 받기 = gabia uma env (mp_api · MP_API_KEY · CPU) · bvlain = lock venv (CPU · gabia host 또는 ≥ 16 GB 기계 · GPU 0 · QE 아님 · 공유 GPU 잡과 충돌 없음)",
+  "출력": "db/raw/cascade_axes_bundle3c_<날짜>/ — structures/*.cif · fetch_log.json (MP DB 판 · mp-id · 대조 결과) · refs_bvse.jsonl · tau_record.json · products_bvse.jsonl · manifest.json (lock · data 해시 · 설정 · repo HEAD · 실행마다) · SHA256SUMS",
+  "MP_판": "산물 회계 (계수 · 부피) 는 묶음 2 기록 (2026.09.28) 그대로 · 구조는 받는 때의 MP 판을 기록 — 2026.09.28 이 아니면 화학식 · 공간군 · 자리 수 · 원자 부피 (0.5 %) 대조를 지나야 쓴다 (아니면 U-struct) · 새 mp-id 로 돌아오면 둘 다 적는다"
+ },
+ "4_검증_게이트_결과_보기_전에_정한다": {
+  "G0_도구": "러너 · 판독기 selftest (양성 + 음성 경로) · 일부러 깨기 (방향 · E_3D ≤ τ 비교 · 류 우선순위를 뒤집으면 빨간불) — 음성 경로 최소: 가짜 K2LiP → X 류 · P3- 금지 기본값이면 U-oxi 경로 · Li 없는 산물 → B0 (지도 안 그림) · 실제 간격 > 0.10 Å → 거부 · lock · data 해시 다르면 거부 · τ 기록 없이 산물 실행 → 거부 · bvlain 이 stdout 에 쓰는 오류 줄을 잡아 기록",
+  "G1_묶음_재현": "판독기 (tools/cascade/analyze_cathode_reactivity.py 를 --bundle3c 로 넓힌다) 가 묶음 2 마감 판독 (축 값 · 무리 · 줄 A · R10 · R11 · R13) 과 묶음 1 (--bundle1_repro) 을 같은 원자료에서 그대로 다시 낸다 (CLAUDE.md 상시 절차) — 못 내면 멈춘다",
+  "G2_산물_목록": "91 + 호스트의 Li 쪽 끝점 산물마다 류가 하나씩 (§2) · 지도를 그릴 산물 · 기준 물질마다 받은 구조가 기록과 맞는다 (§3b MP_판) · 류는 지도 값을 보기 전에 정해 해시 — 지도 값이 류를 바꾸지 않는다 · 하나라도 빠지면 멈춘다 (부분 판독 금지)",
+  "G3_기준_물질_순서 (기준 물질을 계산하기 전에 정함 · 산물보다 먼저 돈다)": {
+   "빠른_무리_F": {
+    "Li3N": "mp-aaaaadip · P6/mmm (α-Li3N · 4 자리) · 묶음 2 기록 · 출처 (질적): Kamaya 2011 서론 기준선의 상온 최고 Li 전도체 (litdb kamaya2011_lgps_lithium_superionic_conductor) · Banerjee 2020 의 'Li3N · Li3P 상온 이온 전도' (litdb banerjee2020_interfaces_interphases_assb_review)",
+    "Li6PS5Cl": "mp-aaacebzk · F-43m 정렬 근사 (13 자리) · 묶음 2 아지로다이트 기록 · 출처 (질적): Rao & Adams 2011 어닐 결정질 (litdb rao2011_argyrodite_se_studies_bvse) · 빈 격자 지도라 Li 자리 근사는 지도에 안 들어가고 음이온 정렬만 들어간다"
+   },
+   "느린_무리_P": {
+    "Li2S": "mp-aaaaabsj · Fm-3m · 묶음 2 기록 · 출처 (질적): Wu 2026 리뷰 Fig. 5a (figure-read · 순수 Li2S 의 상온 σ 가 아지로다이트보다 여러 자릿수 낮다 · litdb wu2026_asslsb_li2s_reaction_mechanisms_engineering_review) · Banerjee 2020 (LPSCl–Li2S 계면 교환 NMR 이 덩어리보다 여러 자릿수 느리다)",
+    "LiF": "mp-aaaaabru · Fm-3m · 묶음 2 기록 · 출처 (질적): Banerjee 2020 'LiCl · LiF 는 σ 매우 낮음' · Lai 2020 CI-NEB 에서 Li2S 보다 장벽이 높다 (litdb lai2020_li2s_interfacial_layer_amorphous_sulfide_cse)",
+    "Li3PO4": "mp-aaaaauhx · Pmn2_1 · 묶음 2 기록 · 출처 (질적): Xiao 2019 · Wang 2026 리뷰 — 부분 결정질 박막도 빠른 무리보다 여러 자릿수 낮고 결정질은 더 낮다 (litdb xiao2019_cathode_coating_screening · wang2026_interface_stability_kinetics_sulfide_assb)"
+   },
+   "판정": "다섯 모두 E_3D 유한 (encut 5 eV 안에서 3D 로 이어짐) 그리고 max_F E_3D + 0.05 eV ≤ min_P E_3D — 둘 다 맞아야 통과 · 무리 안 순서는 보지 않는다 (Li2S 의 자리는 문헌끼리 엇갈린다: Lai 2020 NEB 는 LiF 보다 낮은 장벽 · Wu 2026 이 인용한 DFT 는 높은 장벽) · 못 지나면 ⑦ 로 C 를 판정하지 않는다 (기준 물질 · τ 규칙을 바꾸지 않는다 · §9 'G3 불통과' 로 닫는다)",
+   "왜_이_다섯": "우리 기록 (묶음 2 · 같은 MP 판 2026.09.28 · hull 엔트리) 에 있고 · hull 엔트리가 실험 상과 같고 (LiCl · LiBr · LiI 는 wurtzite 형이라 뺐다) · 정렬 구조 · bvlain 표 음이온 (N · S · Cl · F · O) · 같은 음이온 안 짝 (S: Li6PS5Cl 대 Li2S) 과 음이온이 다른 짝 (N 대 F · O) 을 다 갖는다 · Li3P (빠른 무리 후보) 는 bvlain 변수가 없어 못 넣는다",
+   "문헌_숫자": "문헌 전도도 · 장벽은 무리를 나누는 데만 쓴다 (질적 · 소환값) — 우리 E_3D 와 같은 표에 놓지 않는다",
+   "τ": "통과하면 §3b τ_규칙으로 τ · τ± 를 내고 해시로 봉인 — 그 뒤에 산물을 돌린다"
+  },
+  "G4_구별 (무리 A 안)": "⑦ (lo · hi 판 각각) 의 IQR (statistics.quantiles(n=4, method='inclusive') · 묶음 1 · 2 와 같다) 이 줄 A (17) 중 ⑦ 을 아는 설계에서 ≥ w (0.01) — 아는 설계가 9 개 미만이면 'C 판정 못 함 (모름이 많다)' · IQR < w 면 'C 후보 사이에서 ⑦ 이 갈리지 않는다 — 1등 없음' · 91 전체 IQR 은 기록만 · 값마다 설계 수 (분포) 를 같이",
+  "G5_호스트와_장부": "호스트 ⑦ 이 두 판에서 정의된다 (φ_U(호스트) ≤ 0.01) · 설계 · 호스트마다 부피 장부 합 = 1 (|1 − 합| ≤ 1e-9) · Li2S 설계 (조성 = 호스트) 의 ⑦ = 0 (|Δ| ≤ 1e-9) · CaCl2 ≡ CaS · MgCl2 ≡ MgS 가 ⑦ 에서도 같다 (묶음 2 G1c 와 같은 대조) — 하나라도 어긋나면 멈춘다",
+  "G6_수치_설정": "기준 물질 · 산물마다 실제 격자 간격 ≤ 0.10 Å (축마다 L/(N−1)) · 초셀 덮음 ≥ r_cut (§3b 셀) · k 번째 이웃 거리의 최소 ≥ 6.0 Å (아니면 그 구조만 k = 200 으로 다시 · 유일한 대체 규칙) · 기준 물질 다섯은 Niggli 셀과 표준 관용 셀로 두 번 돌려 |ΔE_3D| ≤ 0.02 eV (넘으면 셀 규칙이 모자란 것 — 멈춘다) · 첫 기준 물질을 두 번 돌려 출력이 같다 (결정론) — 어긋나면 멈춘다",
+  "G7_겹침 (결정 규칙)": "⑦ (lo · hi 판 각각) 과 ⑥ δφ_wide 의 Spearman ρ (좋은 방향 맞춘 값 · 둘 다 '클수록') 를 줄 A 와 91 전체 (둘 다 아는 설계) 에서 — 어느 쪽이든 |ρ| ≥ 0.8 이면 '⑦ 이 ⑥ 과 독립이 아니다 → 독립 C 승자 없음' (ρ ≤ −0.8 도 같다 · 사용자 12-01) · ① ③ ④ ⑤NCM 과의 ρ 는 기록만"
+ },
+ "5_1등_규칙 (시나리오 C)": {
+  "후보": "묶음 2 판독의 줄 A 17 조성 (그대로)",
+  "비퇴보_문 (봉인 폭 그대로 · 하나라도 못 지나면 탈락 · 모름이면 '모름' 으로 탈락)": {
+   "①": "δ_NCM ≥ −10 meV/atom",
+   "③": "δ_Li ≥ −10 meV/atom",
+   "④": "f_ins ≥ 7/8 — ④ 는 도펀트 행방이라 호스트 값이 없다 (도펀트 없음) · 호스트 = 1 (도펀트가 낳는 좁은 갭 · 금속 산물이 없다) 로 두고 (설계 − 호스트) ≥ −1/8 을 적용한 것 (사용자 확인 칸 — 옛 판은 이 칸이 정의되지 않았다)",
+   "⑤NCM": "s_V,NCM ≤ +1 %p (작을수록 좋음 · 이미 호스트 대비)",
+   "⑥": "δφ_wide ≥ −0.01"
+  },
+  "먼저_보는_게이트": "G3 불통과 → C 판정 없음 · G4 → 1등 없음 (갈리지 않음 / 모름이 많음) · G7 → 독립 C 승자 없음 (⑦ 순위는 기록만)",
+  "1등": "문을 다 지나고 ⑦ 이 두 판에서 정의된 줄 A 설계 중 lo 판 ⑦ 이 가장 큰 것 + 그와 w 안인 설계 (공동) — 단 1등 (공동) 의 lo 판 ⑦ ≥ +w (호스트보다 동률 폭 넘게 나아야 · 사용자 확인 칸) · 같은 규칙을 hi 판에도 돌려 두 판 모두에서 1등 (공동) 인 설계만 남긴다 · 남는 것이 없으면 '두 판 모두에서 버티는 1등이 없다 (P³⁻ 변수 구멍에 달렸다)'",
+  "통과_0_건": "'시나리오 C 에서 호스트보다 낫다고 고를 설계가 없다' + 근접 탈락 진단표 — 줄 A 에서 문 하나만 못 지난 설계 (그 문 · 여유) · 문은 다 지났지만 ⑦ 이 +w 에 못 미친 설계 (여유) · ⑦ 모름 설계 (사유별 몫) — 진단일 뿐 승자 · 후보가 아니다 · 문을 느슨하게 하지 않는다",
+  "τ±": "§3b 민감도_쓰는_법 — 표지만"
+ },
+ "5_나란히_묶음_2": "표 하나 — 줄 A 17: 문 다섯의 여유 · ⑦ lo · hi · 류 몫 (φ_met · φ_X · φ_B0 · φ_U 사유별) · ⑦ 순위 · τ± 1등 여부 — 옆에 묶음 2 Pareto 층 1 (As2S3 · BaO · Na2O · SiO2 · SrCl2 · SrO) 과 leximin 상위 10 (BaO · SrCl2 · SrO · Na2O · LiBr · Na2S · LiF · BaCl2 · CaO · SiO2) 을 마감 그대로 · 한 줄: 묶음 2 상위 10 중 C 의 문을 지난 설계와 그들의 ⑦ 순위 · C 1등이 묶음 2 상위 10 · 층 1 에 있는가 (재개 조건 ① · ED) · 묶음 2 순위는 고치지 않는다",
+ "5a_나오면_말할_수_있는_것": [
+  "'MP (2026.09.28) 닫힌계 0 K Li 금속 쪽 반응 끝점 산물 기준, bvlain 0.25.1 (softBV 계열 · 빈 격자 · 정적) 에서 3D 퍼콜레이션 에너지가 τ (기준 물질 무리 경계로 정한 문턱) 이하인 비금속 Li 산물의 부피 몫으로 보면, 시나리오 C 의 1등 (공동 포함) 은 <설계> 이고 묶음 2 순위 축 다섯에서 호스트보다 동률 폭 넘게 나빠지지 않는다 — P³⁻ · As³⁻ · Sb³⁻ 산물을 열림 / 닫힘 어느 쪽으로 두어도 같다' (G3 · G4 · G7 통과 때만 · τ 강건 / 민감 표지 · τ 홉 수 검산 한 줄 · φ_X 를 같이)",
+  "'시나리오 C 에서 호스트보다 낫다고 고를 설계가 없다' (통과 0 건 · 근접 탈락표는 진단이다)",
+  "'⑦ 이 무리 A 안에서 갈리지 않는다 (G4)' · '⑦ 이 ⑥ 과 겹쳐 독립 C 승자를 내지 않는다 (G7)' · '기준 물질 무리를 못 갈라 ⑦ 로 C 를 판정하지 않는다 (G3)' — 해당하는 것 그대로",
+  "'<설계> 의 Li 쪽 산물 중 3D Li 길이 이어지는 비금속 상의 몫이 호스트보다 |δ| 크다 / 작다' — |δ| ≥ 0.01 일 때만 '다르다' · 값은 판독 파일에서"
+ ],
+ "5b_나와도_말하지_않을_것": [
+  "'저온 · 우주에서 Li 가 잘 통한다 / 계면 전도도가 높다' — ⑦ 은 빈 격자 정적 길 열림 대리다 (온도 · 운반자 · 이완 없음).",
+  "τ · E_1D · E_2D · E_3D 를 활성화 에너지로 · MD Ea · 문헌 softBV 장벽 (Honrao 2021 등) · 우리 옛 BVSE (valence² · onset) 와 같은 축에.",
+  "'Li3P 가 막는다 / 통한다' — X 류는 계산하지 않았다.",
+  "'우주용 최적 도펀트' · '모든 시나리오 1등' · A · B 의 승자 (없다) · '묶음 2 결론이 바뀌었다'.",
+  "근접 탈락표의 설계를 승자 · 후보처럼.",
+  "φ_met 를 득 · 독으로 · f_cond 를 SEI 성장 속도 · 계면 저항으로.",
+  "τ 를 문헌 문턱 (0.5 · 1.0 eV) 과 견주기 — 척도가 같은지 모른다."
+ ],
+ "5c_한_표에_놓으면_안_되는_것": "문헌 softBV 장벽 · 전도도 (소환값) · tools/comp1_v3 BVSE (valence²) · db/properties/bvse_bvlain_ev_4sys.json (다른 구조 · 다른 설정) · MLIP-MD Ea · 우리 DFT 띠틈",
+ "6_무효_조건": "결과를 본 뒤 τ 규칙 · 기준 물질 · 무리 · w · 류 규칙 (X 두 판 · B0 · M · U) · 설정 (r 0.09 · r_cut · k · f · 반경 표 · encut) · bvlain 판 · lock · data 해시 · 셀 규칙 · 문 목록 · ④ 호스트 규약 · 1등 규칙 · 게이트 순서 중 하나라도 바꾸면 그 판독은 버리고 새 카드로 한다 · τ 기록 전에 돈 산물 실행은 버린다.",
+ "7_규약_대조_30초": "rg 'bundle3|묶음 3|bvlain|f_cond|BVSE.*산물|product.*BVSE' db/properties kb/ db/governance/decisions.json (2026-12-01) → 같은 보고량 카드 없음 (옛 NO-GO 판만) · 묶음 2 카드 · 마감 · CLAUDE.md BVSE 규율 (우리 도구는 softBV 아님) · kb/concepts/bvse.md §8–10 (bvlain eV 판 2026-08-04 · 빈 격자 프록시 · 26-이웃 퍼콜레이션 관례) · db/properties/bvse_bvlain_ev_4sys.json · D-2026-09-27-barrier-hop-count · 허브 §7 · §8",
+ "8_비용과_순서": {
+  "입력_미리_세기 (종류만 · 부피 · 몫 · 지도 없음)": "91 + 호스트의 Li 쪽 끝점 산물 종류 64 — 지도 15 (Li2O · Li2S · LiF · LiCl · LiBr · LiI · Li3BO3 · Li4SiO4 · Li4TiO4 · Li2HfO3 · Li6Zr2O7 · LiAlO2 · LiGdO2 · LiScO2 · Li7PN4) · X 6 (Li3P · Li3As · Li3Sb · Li3LaP2 · LiCaP · LiMgP) · M 20 · U-gap 11 · B0 12 — G2 에서 도구가 다시 센다",
+  "실행_수": "산물 지도 15 + 기준 물질 중 산물이 아닌 3 (Li3N · Li6PS5Cl · Li3PO4 — Li2S · LiF 는 산물과 같은 구조 · 같은 설정이라 기준 물질 실행을 그대로 쓰고 분류는 τ 기록 뒤) + G6 셀 대조 5 + 할라이드 암염 판 3 ≈ 26 번",
+  "메모리 (탐침 실측)": "가짜 토이 3.58×10⁵ 격자점 · k 100 에서 최대 RSS 3.17 GB (≈ 9 kB/점 · bvlain 은 나눠 돌리지 않는다) → r 0.09 Å 에서 작은 이원 산물 < 1 GB · 9–10 Å 입방 셀 (Li7PN4 · 관용 셀 Li6PS5Cl) ≈ 1.1–1.3×10⁶ 점 ≈ 10–12 GB — 한 번에 하나 · gabia host 또는 ≥ 16 GB 기계",
+  "시간 (탐침 실측)": "같은 토이 한 번 (지도 + 1D/2D/3D 이분 탐색) 12–13 s (4 코어) → 산물 하나 ≲ 1–2 분 · 전체 < 1 h CPU · GPU 0 · 구조 받기 수 분 · 도구 작성 · 시험 ≈ 하루 — 실측은 토이뿐 (어림) · 첫 기준 물질 실행으로 바꿔 적는다 (카드 4-c)",
+  "도구_사다리": "① 필요 ② 있는 것: tools/figures/fig_bv_path_profile.py (bvlain · 그림용) · tools/comp1_v3/bvse_* (옛 Brown b 0.37 · ⑦ 에 안 씀) · tools/cascade/analyze_cathode_reactivity.py (묶음 판독기) · tools/oxidation/interface_reactivity_v2.py (묶음 2 기록기) ③ 판독기는 --bundle3c 로 넓히고 구조 받기는 기록기에 --fetch_structures 를 더한다 ④ bvlain 러너만 새 파일 하나 (tools/cascade/product_bvse_bvlain.py · --selftest 음성 경로) — bvlain 고정 lock venv 가 판독기 env (gabia uma) 와 달라서",
+  "순서": [
+   "① 이 카드 agy 반박 EZ (agy 만 · Codex 는 사용자가 토큰을 열면) → 고침",
+   "② 사용자 비준 (§10 결정 칸 포함)",
+   "③ 도구 결과 전 커밋 (러너 · 판독기 확장 · 기록기 --fetch_structures · selftest · 깨기 · 묶음 1 · 2 재현) + 봉인 기록",
+   "④ gabia 구조 받기 → ⑤ 기준 물질 bvlain → G3 · τ 봉인 → ⑥ 산물 bvlain → ⑦ 판독 (G0–G7) → 마감"
+  ]
+ },
+ "9_닫는_조건_결과_전": {
+  "닫는다": "G0–G7 판정 + (1등 (공동) · 또는 '고를 설계 없음' + 근접 탈락표 · 또는 G3 · G4 · G7 의 '판정 없음 / 1등 없음') + 묶음 2 나란히 + τ± 표지 + 두 판 기록이 나오면 db/properties/cascade_axes_bundle3c_closed_<날짜>.json 으로 닫는다 · G3 불통과도 닫는 조건이다 ('bvlain ⑦ 이 기준 물질 무리를 못 가른다 → C 판정 없음')",
+  "멈춘다 (닫는 것이 아니다)": "G0 · G1 · G2 · G5 · G6 불통과 — 판독하지 않고 원인 (도구 · 구조 · 장부) 을 고친 뒤 다시 돈다 · 설정 · 규칙은 못 바꾼다 (바꾸려면 새 카드)",
+  "재개_조건 (이것들만)": [
+   "① 출처 있는 Li⁺–P³⁻ (· As³⁻ · Sb³⁻) 변수가 든 판 고정 구현 (예: softBV 프로그램의 표) — X 류를 없애는 새 카드",
+   "② MP 판 변경 — 새 결정",
+   "③ 러너 · 판독기 결함 — 고친 도구로 과거 마감 (묶음 1 · 2 · 이 마감) 부터 재현한 뒤 (CLAUDE.md 상시 절차)"
+  ],
+  "⛔_재개_사유가_아닌_것": "다른 τ · 다른 기준 물질 · 다른 w · 다른 셀 규칙 · X 류 처리 바꾸기 · 특정 설계를 올리려는 것 · 결과를 본 뒤 축을 더하는 것 · α(T) 카드 (B 는 이 카드와 별개)"
+ },
+ "10_사용자_결정_칸 (비준 때)": [
+  "τ 규칙 — τ-R 기준 물질 중간점 (권고) 대 τ-L 문헌 0.5 eV",
+  "P³⁻ 구멍 — X 류 두 판 (권고 · 1등은 두 판 모두에서) 대 출처 있는 Li⁺–P³⁻ 변수가 생길 때까지 C 를 미룸",
+  "기준 물질과 무리 — F = Li3N · Li6PS5Cl / P = Li2S · LiF · Li3PO4 (무리 안 순서는 안 봄) · 귀결: Li2S · LiF 산물은 구성상 '닫힘' (§3b 규칙의_귀결)",
+  "반경 표 — use_softbv_covalent_radii True (softBV 표 · 권고) 대 False (ASE · 2026-08-04 실행 판)",
+  "④ 문의 호스트 규약 — 호스트 = 1 로 두고 f_ins ≥ 7/8 (권고) 대 다른 규약",
+  "1등이 호스트보다 +w 넘게 나아야 하는가 (권고 예)",
+  "τ± 는 표지 (권고) 대 거부권",
+  "Li 없는 비금속 산물 = 분자 0 · 지도 안 그림 (권고) · w_⑦ = 0.01 (⑥ 과 같은 폭 · 권고) · 할라이드 암염 판 기록만 (권고)"
+ ],
+ "11_실행_가능성_점검_2026_12_01 (BVSE 구현 · 산물 · 기준 물질 계산 0 건)": {
+  "권고_구현": "bvlain 0.25.1 — 여기서 설치 · 판 고정 · 실행까지 된 유일한 후보 · 음이온별 Morse + 가려진 양이온 반발 · eV · 1D/2D/3D · MIT · 빠진 것 = Li⁺–P³⁻ · As³⁻ · Sb³⁻",
+  "후보": {
+   "bvlain_0.25.1": {
+    "출처": "PyPI bvlain 0.25.1 (2025-08-21) · 저자 A. D. Dembitskiy · github.com/dembart/BVlain · 이 저장소에서 2026-08-04 에 한 번 썼다 (db/properties/bvse_bvlain_ev_4sys.json · tools/figures/fig_bv_path_profile.py)",
+    "라이선스": "MIT (wheel 의 LICENSE 원문 · PyPI 분류자)",
+    "Li_변수": "Li⁺ 와 음이온 9 개 — N³⁻ · O²⁻ · F⁻ · S²⁻ · Cl⁻ · Se²⁻ · Br⁻ · Te²⁻ · I⁻ (r0 · r_min · α · D0) · 표 전체 (이동 양이온 77 원소 · (원소, 전하) 164 조합 · 591 짝) 도 같은 음이온 9 개뿐 · 요청 음이온 중 P³⁻ 없음 (S · Cl · O · F · Br · I · N · Se 는 있음) · As³⁻ · Sb³⁻ · H⁻ 도 없음 · Li–O 값 (r0 1.171 Å · b 0.516) 은 softBV 형 (Brese–O'Keeffe 의 1.466 · 0.37 이 아니다)",
+    "에너지_식": "E = Σ_음이온 D0/2 [(exp(α(r_min − r)) − 1)² − 1] + Σ_골격 양이온 14.4 q_Li q_M /√(n_Li n_M) · erfc(r / (f (r_c,Li + r_c,M))) / r · f 0.74 — Morse 항의 ½ 은 코드 그대로 (softBV 정의와 같은지 확인 못 함)",
+    "단위_퍼콜레이션": "eV · 지도 최소 기준 위로 0 → encut 이분 탐색 (해상도 0.01 eV) · 2×2×2 타일 · 26-이웃 · 1D (d ≥ 2) · 2D (d ≥ 4) · 3D (d = 8) · 못 이어지면 inf",
+    "산화수": "pymatgen BVAnalyzer (기본 금지 'O-' · 'P3-') 또는 산화수를 붙여 넣기 · 변수 없는 짝은 KeyError",
+    "여기서_실행": "새 venv (Python 3.13.18 · numpy 2.5.5 · scipy 1.18.1 · pymatgen 2026.10.24 · ase 3.30.0 · lock sha256 e3c259bd…) — 가짜 토이 둘만: 관용 셀 대 원시 셀 E_3D 차 ≈ 0.01 eV (이분 탐색 한 칸) · BVAnalyzer 길 = 산화수 붙여 넣기 길 (같은 지도) · 골격에 Li 0 · r 0.10 → 실제 간격 0.103 Å · 최대 RSS 3.17 GB / 3.58×10⁵ 점 · 실패 길 둘 확인 (P3- 금지 기본값 → '원자가를 못 정한다' · P3- 허용 → 변수 KeyError) — 증거: db/inputs/cascade_bundle3c_space_2026_12_01/bvlain_feasibility_probe_2026_12_01.py · _out.json",
+    "알려진_버릇": "Morse ×½ · 격자 양 끝 포함 (실제 간격 L/(N−1)) · _scale_cell 이 c 축에 β 를 두 번 쓴다 · 오류를 stdout 에 찍는다 · scipy.ndimage.measurements (낡은 이름공간 · 이 lock 에서는 됨) · 나눠 돌리기 없음 (메모리) · 정렬 구조만 · README '버그가 없다고 보장하지 않는다'",
+    "인용": "소프트웨어로 (BVlain 0.25.1 · PyPI · GitHub dembart/BVlain) + 힘마당 출처 — Chen & Adams, IUCrJ 4, 614 (2017) · Chen, Wong & Adams, Acta Cryst. B 75, 18 (2019) · Adams & Rao, Phys. Chem. Chem. Phys. 11, 3210 (2009) (softBV 식 · 변수 관계는 Kameda et al. 2024 arXiv:2406.17197 의 정리로 확인) · bvlain 반경 표 머리말이 Chen, Wong & Adams 2019 를 출처로 적는다"
+   },
+   "softBV_프로그램 (Chen · Wong · Adams 2019)": "학술용 라이선스 바이너리 (검색 요약: 명령줄 1.2 · 2020-10-01 · Windows · Linux 64 bit / GUI 1.3.1 · Windows · 2021-02 라이선스 조건 갱신) · 오픈 소스 아님 · 내려받는 곳 (www.dmse.nus.edu.sg) 이 이 세션 네트워크 밖 → 설치 · 해시 고정 · 라이선스 원문 · P³⁻ 포함 여부 모두 확인 못 함 · 재개 조건 ① 의 후보",
+   "pymatgen_BVAnalyzer": "결합가 합으로 산화수를 정하는 도구 (Brese–O'Keeffe 형 변수) — 자리 에너지 지도 · 반발 · 퍼콜레이션 없음 → ⑦ 구현 아님 · bvlain 안에서 산화수에만 쓴다",
+   "ions_0.5.1": "MIT · 같은 저자 · PyPI 설명상 병목 반지름 (기하) 으로 Li 점프 퍼콜레이션을 본다 — eV BVSE 아님 · 설치 안 함",
+   "cavd_0.5.9": "PyPI 에 라이선스 표기 없음 · Voronoi 분해 (기하) — eV BVSE 아님 · 설치 안 함",
+   "우리_tools/comp1_v3": "b 0.37 고정 Brown 형 BV 합 · valence² · Morse · Coulomb 항 없음 (CLAUDE.md) — 사용자 결정으로 ⑦ 에서 뺌"
+  },
+  "확인_못_한_것": [
+   "bvlain Morse 표 (r0 · r_min · α · D0) 의 정확한 출처 판 — wheel 에 출처 표기가 없다 (반경 표만 Chen, Wong & Adams 2019 를 적는다) · 문서 사이트 · GitHub 를 이 세션에서 열지 않았다",
+   "softBV 원 데이터 (Chen & Adams 2017 보조 표 · softBV 1.2 / 1.3.1) 에 Li⁺–P³⁻ 가 있는지 — IUCr · PMC · NUS 사이트가 이 세션 네트워크 밖 · bvlain 이 옮긴 softBV 반경 표에는 P³⁻ (1.92 Å) · As³⁻ · Sb³⁻ 가 있어 softBV 자체는 인화물 음이온을 어떤 꼴로든 다룰 수 있어 보인다 (확인 아님)",
+   "bvlain eV 와 softBV 프로그램 eV 가 같은 척도인지 (Morse ×½ · f 고정 · 탐색 방식)",
+   "softBV 프로그램 라이선스 원문 (검색 요약만 봤다)",
+   "ions · cavd 의 내부 (PyPI 설명만 봤다)"
+  ]
+ },
+ "출처": [
+  "kb/reviews/agy_EV_reply_cascade_bundle3_space_card_2026_12_01.md",
+  "kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md",
+  "db/properties/cascade_axes_bundle3_space_estimand_2026_12_01.json",
+  "db/properties/cascade_axes_bundle2_closed_2026_11_11.json",
+  "db/properties/cascade_axes_bundle2_estimand_2026_11_10.json",
+  "db/properties/cascade_axes_bundle2_readout_2026_11_11.json",
+  "db/raw/cascade_axes_bundle2_2026_11_11/",
+  "db/inputs/cascade_bundle3c_space_2026_12_01/bvlain_feasibility_probe_2026_12_01.py",
+  "db/inputs/cascade_bundle3c_space_2026_12_01/bvlain_feasibility_probe_2026_12_01_out.json",
+  "db/inputs/cascade_bundle3c_space_2026_12_01/bvse_venv_freeze_2026_12_01.txt",
+  "kb/concepts/bvse.md",
+  "db/properties/bvse_bvlain_ev_4sys.json",
+  "litdb/papers/honrao2021_interpretable_ml_sse_anode_coatings.md",
+  "litdb/papers/banerjee2020_interfaces_interphases_assb_review.md",
+  "litdb/papers/kamaya2011_lgps_lithium_superionic_conductor.md",
+  "litdb/papers/rao2011_argyrodite_se_studies_bvse.md",
+  "litdb/papers/wu2026_asslsb_li2s_reaction_mechanisms_engineering_review.md",
+  "litdb/papers/lai2020_li2s_interfacial_layer_amorphous_sulfide_cse.md",
+  "litdb/papers/xiao2019_cathode_coating_screening.md",
+  "litdb/papers/wang2026_interface_stability_kinetics_sulfide_assb.md",
+  "kb/projects/space_battery_track_2026_11_29.md"
+ ],
+ "status_history": [
+  {
+   "at": "2026-12-01",
+   "state": "proposed",
+   "by": "agent",
+   "note": "EV NO-GO (P0 넷) · 사용자 'C 하나로 다시 짜기' (AskUserQuestion) → 시나리오 C 하나로 다시 쓴 판 · bvlain 0.25.1 실행 가능성 점검 (토이만 · 산물 · 기준 물질 계산 0 건) · 값 없음 · 반박 = agy EZ (다음)"
+  }
+ ]
+}

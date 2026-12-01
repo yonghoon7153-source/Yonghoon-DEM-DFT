@@ -1,0 +1,248 @@
+{
+ "probe": "bvlain_feasibility_probe_2026_12_01",
+ "python": "3.13.18",
+ "numpy": "2.5.5",
+ "settings": {
+  "mobile_ion": "Li1+",
+  "resolution": 0.1,
+  "r_cut": 10.0,
+  "k": 100,
+  "encut": 5.0,
+  "use_softbv_covalent_radii": true,
+  "f": 0.74
+ },
+ "audit": {
+  "bvlain_version": "0.25.1",
+  "data_sha256_16": {
+   "__init__.py": "e3b0c44298fc1c14",
+   "anion.pkl": "85e265b90c2af2d9",
+   "cation.pkl": "d5dd61b013db6f59",
+   "covalent_radii.py": "991f0dc991025908",
+   "covalent_radii_softvb.pkl": "746a2060a09c0850",
+   "quantum_n.pkl": "66b1c93c830083a5",
+   "shannon-radii.json": "70c4adede3a5434b"
+  },
+  "mobile_cation_entries": 164,
+  "cation_anion_pairs": 591,
+  "framework_anions_all_mobile_cations": [
+   "Br-1",
+   "Cl-1",
+   "F-1",
+   "I-1",
+   "N-3",
+   "O-2",
+   "S-2",
+   "Se-2",
+   "Te-2"
+  ],
+  "li_plus_pairs": {
+   "N-3": {
+    "r_min": 2.1326,
+    "alpha": 1.5699,
+    "d0": 2.055,
+    "r0": 1.1543
+   },
+   "O-2": {
+    "r_min": 1.94,
+    "alpha": 1.938,
+    "d0": 0.9882,
+    "r0": 1.171
+   },
+   "F-1": {
+    "r_min": 1.8726,
+    "alpha": 1.9685,
+    "d0": 0.4961,
+    "r0": 1.0867
+   },
+   "S-2": {
+    "r_min": 2.4097,
+    "alpha": 1.5314,
+    "d0": 1.0403,
+    "r0": 1.4665
+   },
+   "Cl-1": {
+    "r_min": 2.3965,
+    "alpha": 1.5773,
+    "d0": 0.493,
+    "r0": 1.3989
+   },
+   "Se-2": {
+    "r_min": 2.6839,
+    "alpha": 1.462,
+    "d0": 0.8875,
+    "r0": 1.6202
+   },
+   "Br-1": {
+    "r_min": 2.5825,
+    "alpha": 1.4815,
+    "d0": 0.4491,
+    "r0": 1.5129
+   },
+   "Te-2": {
+    "r_min": 2.7331,
+    "alpha": 1.3717,
+    "d0": 0.8854,
+    "r0": 1.7103
+   },
+   "I-1": {
+    "r_min": 2.7881,
+    "alpha": 1.3605,
+    "d0": 0.4412,
+    "r0": 1.6483
+   }
+  },
+  "required_anion_coverage": {
+   "S-2": true,
+   "P-3": false,
+   "Cl-1": true,
+   "O-2": true,
+   "F-1": true,
+   "Br-1": true,
+   "I-1": true,
+   "N-3": true,
+   "Se-2": true
+  }
+ },
+ "toy_runs": [
+  {
+   "label": "A_conventional_BVAnalyzer",
+   "n_sites": 12,
+   "abc_A": [
+    7.2,
+    7.2,
+    7.2
+   ],
+   "angles_deg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "grid": [
+    71,
+    71,
+    71
+   ],
+   "actual_spacing_A": [
+    0.1029,
+    0.1029,
+    0.1029
+   ],
+   "framework_contains_Li": false,
+   "barriers_eV": {
+    "E_1D": 0.5176,
+    "E_2D": 0.5176,
+    "E_3D": 0.5176
+   },
+   "status": "ok",
+   "bvlain_stdout": [],
+   "wall_s": 12.97,
+   "peak_rss_MB_process": 3168.4
+  },
+  {
+   "label": "A_primitive_BVAnalyzer",
+   "n_sites": 3,
+   "abc_A": [
+    5.0912,
+    5.0912,
+    5.0912
+   ],
+   "angles_deg": [
+    60.0,
+    60.0,
+    60.0
+   ],
+   "grid": [
+    50,
+    50,
+    50
+   ],
+   "actual_spacing_A": [
+    0.1039,
+    0.1039,
+    0.1039
+   ],
+   "framework_contains_Li": false,
+   "barriers_eV": {
+    "E_1D": 0.5078,
+    "E_2D": 0.5078,
+    "E_3D": 0.5078
+   },
+   "status": "ok",
+   "bvlain_stdout": [],
+   "wall_s": 3.37,
+   "peak_rss_MB_process": 3168.4
+  },
+  {
+   "label": "A_conventional_explicit_oxidation_states",
+   "n_sites": 12,
+   "abc_A": [
+    7.2,
+    7.2,
+    7.2
+   ],
+   "angles_deg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "grid": [
+    71,
+    71,
+    71
+   ],
+   "actual_spacing_A": [
+    0.1029,
+    0.1029,
+    0.1029
+   ],
+   "framework_contains_Li": false,
+   "barriers_eV": {
+    "E_1D": 0.5176,
+    "E_2D": 0.5176,
+    "E_3D": 0.5176
+   },
+   "status": "ok",
+   "bvlain_stdout": [],
+   "wall_s": 12.63,
+   "peak_rss_MB_process": 3210.9
+  },
+  {
+   "label": "B_default_forbidden_species_O-_P3-",
+   "n_sites": 16,
+   "abc_A": [
+    7.6,
+    7.6,
+    7.6
+   ],
+   "angles_deg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "status": "failed: ValueError: Valences cannot be assigned!",
+   "bvlain_stdout": [],
+   "wall_s": 0.02,
+   "peak_rss_MB_process": 3210.9
+  },
+  {
+   "label": "B_P3-_allowed",
+   "n_sites": 16,
+   "abc_A": [
+    7.6,
+    7.6,
+    7.6
+   ],
+   "angles_deg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "status": "failed: KeyError: np.int64(15)",
+   "bvlain_stdout": [
+    "Oops. No BVSE data for a given combination of oxidation states."
+   ],
+   "wall_s": 0.0,
+   "peak_rss_MB_process": 3210.9
+  }
+ ]
+}
