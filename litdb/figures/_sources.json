@@ -2488,6 +2488,13 @@
    "115. Li_FunctionallyDifferentiatedCompositeInterphase_MAIN.pdf"
   ]
  },
+ "li2026_insitu_em_mwcnt_contact_transport": {
+  "figures": 4,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf"
+  ]
+ },
  "li2026_li_kinetic_promoter_aqueous_mn_sulfur": {
   "figures": 32,
   "generated": "2026-09-27",
@@ -2732,7 +2739,7 @@
  },
  "lu2024_ligand_channel_ultrafast_li_conduction": {
   "figures": 54,
-  "generated": "2026-11-29",
+  "generated": "2026-12-01",
   "pdfs": [
    "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
    "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf"
@@ -4234,6 +4241,13 @@
    "c05bffd8-94._Sup_Unraveling_the_impact_of_the_degree_of_dry_mixing_on_dry-processed_lithium-ion_battery_electrodes.pdf"
   ]
  },
+ "tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity": {
+  "figures": 5,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "4. Electrical conductivity of a random nanowire network Comparison of two-dimensional and quasi-three-dimensional models.pdf"
+  ]
+ },
  "taufactor_tortuosity_factor_tomography_tool": {
   "figures": 8,
   "generated": "2026-08-05",
@@ -4539,6 +4553,13 @@
    "DFT 먹인 논문/52. Sup) Electronic Localization Enables Long-Cycling Sulfides-Based All-Solid-State Lithium Batteries.pdf"
   ]
  },
+ "wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity": {
+  "figures": 14,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "2. Statistical analysis of intertube tunneling contacts in the macroscopic electrical conductivity of carbon nanotube fibers.pdf"
+  ]
+ },
  "wang2025_miec_tis2_lps_three_phase_interface_lis_assb": {
   "figures": 55,
   "generated": "2026-09-23",
@@ -4780,6 +4801,14 @@
   "generated": "2026-09-11",
   "pdfs": [
    "main.pdf"
+  ]
+ },
+ "xu2026_dem_cnt_polymer_composite_conductivity": {
+  "figures": 21,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf"
   ]
  },
  "xu2026_ndo_codoping_argyrodite": {

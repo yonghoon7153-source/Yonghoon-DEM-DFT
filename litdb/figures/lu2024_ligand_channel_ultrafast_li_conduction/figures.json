@@ -2,7 +2,7 @@
  "slug": "lu2024_ligand_channel_ultrafast_li_conduction",
  "dpi": 300,
  "maxpx": 3000,
- "generated": "2026-11-29",
+ "generated": "2026-12-01",
  "sources": [
   "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
   "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf"
@@ -26,9 +26,7 @@
    "h": 1309,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.619,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.619
   },
   {
    "key": "f2",
@@ -48,9 +46,7 @@
    "h": 1375,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.934,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.934
   },
   {
    "key": "f3",
@@ -70,9 +66,7 @@
    "h": 995,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.778,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.778
   },
   {
    "key": "f4",
@@ -92,9 +86,7 @@
    "h": 1578,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.84,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.84
   },
   {
    "key": "fS1",
@@ -114,9 +106,7 @@
    "h": 789,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.732,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.732
   },
   {
    "key": "fS2",
@@ -136,9 +126,7 @@
    "h": 1904,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.785,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.785
   },
   {
    "key": "fS3",
@@ -158,9 +146,7 @@
    "h": 1227,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.571,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.571
   },
   {
    "key": "fS4",
@@ -180,9 +166,7 @@
    "h": 563,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.948,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.948
   },
   {
    "key": "fS5",
@@ -202,9 +186,7 @@
    "h": 1605,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.928,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.928
   },
   {
    "key": "fS6",
@@ -224,9 +206,7 @@
    "h": 773,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.926,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.926
   },
   {
    "key": "fS7",
@@ -246,9 +226,7 @@
    "h": 956,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.961,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.961
   },
   {
    "key": "fS8",
@@ -268,9 +246,7 @@
    "h": 775,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.757,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.757
   },
   {
    "key": "fS9",
@@ -290,9 +266,7 @@
    "h": 792,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.866,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.866
   },
   {
    "key": "fS10",
@@ -312,9 +286,7 @@
    "h": 1420,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.906,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.906
   },
   {
    "key": "fS11",
@@ -334,9 +306,7 @@
    "h": 1041,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.886,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.886
   },
   {
    "key": "fS12",
@@ -356,9 +326,7 @@
    "h": 933,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.337,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.337
   },
   {
    "key": "fS13",
@@ -378,9 +346,7 @@
    "h": 989,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.336,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.336
   },
   {
    "key": "fS14",
@@ -400,9 +366,7 @@
    "h": 1586,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.855,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.855
   },
   {
    "key": "fS15",
@@ -422,9 +386,7 @@
    "h": 772,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.812,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.812
   },
   {
    "key": "fS16",
@@ -444,9 +406,7 @@
    "h": 960,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.97,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.97
   },
   {
    "key": "fS17",
@@ -466,9 +426,7 @@
    "h": 600,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.909,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.909
   },
   {
    "key": "fS18",
@@ -488,9 +446,7 @@
    "h": 432,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.221,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.221
   },
   {
    "key": "fS19",
@@ -510,9 +466,7 @@
    "h": 706,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.956,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.956
   },
   {
    "key": "fS20",
@@ -532,9 +486,7 @@
    "h": 574,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.782,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.782
   },
   {
    "key": "fS21",
@@ -554,9 +506,7 @@
    "h": 1785,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.755,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.755
   },
   {
    "key": "fS22",
@@ -576,9 +526,7 @@
    "h": 1242,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.487,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.487
   },
   {
    "key": "fS23",
@@ -598,9 +546,7 @@
    "h": 1518,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.885,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.885
   },
   {
    "key": "fS24",
@@ -620,9 +566,7 @@
    "h": 718,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.916,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.916
   },
   {
    "key": "fS25",
@@ -642,9 +586,7 @@
    "h": 673,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.876,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.876
   },
   {
    "key": "fS26",
@@ -664,9 +606,7 @@
    "h": 436,
    "dpi": 300,
    "src": "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.258,
-   "viewed": true,
-   "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
+   "blank": 0.258
   },
   {
    "key": "fS27",
