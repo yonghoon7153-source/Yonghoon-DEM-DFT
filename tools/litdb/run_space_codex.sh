@@ -29,6 +29,18 @@
 #     digest) 로 · ENGINE=openai 만 · 도우미 --profile litdb (본보기 = DEM 프로필 [0] 7 · 12 · 13). 목록 항목 = key · slug · title · venue ·
 #     purpose (읽는 목적 → digest '## 0.' 절) · dir (PDF 폴더 · 없으면 Q). PDF = 그 폴더의 '<key>. *.pdf' (SI = 이름에 Sup — 바탕화면 규칙 그대로).
 #     예: PROFILE=litdb ENGINE=openai TOKCAP=… bash run_space_codex.sh 13 c1 c2   (인자 없으면 목록 순서 전부)
+#   ENGINE=anthropic (2026-12-01 · 1저자 Claude API 크레딧) — PROFILE=litdb 만 · Claude API (Anthropic Messages API) 직접:
+#     PROFILE=litdb ENGINE=anthropic LIST_JSON=litdb/_curation/api_litdb_list_20261201.json bash tools/litdb/run_space_codex.sh 1 2
+#     · 도우미 anthropic_digest.py (+ 같은 폴더의 openai_digest.py — 규칙 12 개 · 형식 검사 · 크롭 고르기를 불러 쓴다) · AHELPER= 로 직접 줄 수도
+#     · 키는 ANTHROPIC_API_KEY 환경 변수만 (read -rs) · 기본 모델 claude-opus-5-5 (MODEL=) · 도우미 가격표가 있는 모델이면
+#       달러 브레이크 (CAP_USD) 가 서서 MAX 편까지 돈다 (가격표 밖 모델은 TOKCAP · APRICES 없으면 1 편)
+#     · dir 은 openai 판과 같다 (상대 경로 = 저장소 뿌리 기준). 다른 점: 한 key 에 본문 PDF 가 둘 이상이면 멈춤 (rc 2) ·
+#       SI = '<key>. Sup) …' · 'Sup2) …' 꼴만 (제목 낱말 Super… 는 본문) · 폴더가 litdb/inbox 안이면 복사하지 않는다
+#     · 끊긴 스트림은 이어 받기가 없다 — 끝까지 받은 답 (_api_runs/anthropic_<slug>.response.json) 만 새 청구 없이 다시 검사한다
+#     · 기록 = _api_runs/anthropic_ledger.tsv (도우미가 쓴다 · 머리줄 · 11-30 ledger 열 + 캐시 읽기 · 쓰기 · 달러 · 모델)
+#     · anthropic 만: CACHE_TTL (1h 기본 · 5m · off) · FALLBACKS (default 기본 · off) · COUNT=1 (count_tokens 로 입력만 센다 · 생성 없음) ·
+#       NOTITLECHECK=1 (PDF 첫 쪽 ↔ 목록 제목 검사 건너뜀) · APRICES='입력,출력,쓰기5분,쓰기1시간,읽기' (달러 / 100만 토큰) ·
+#       ABASE (API 주소 바꾸기 — 시험 · 프록시용 · 기본 https://api.anthropic.com/v1)
 #
 # 배포 제한 표지 검사 (2026-11-29 · Starlink 발표 덱의 숨은 'EXPORT-CONTROLLED … PROPRIETARY & CONFIDENTIAL' 뒤):
 #   Codex 를 부르기 전에 그 편 PDF 글 층 (숨은 글 포함) 을 훑어 export-control · ITAR · EAR99 · proprietary ·
@@ -50,6 +62,7 @@ shopt -s nullglob
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." 2>/dev/null && pwd)"
 [ -f "$ROOT/litdb/_curation/space_reading_list.json" ] || ROOT="$HOME/litdb-api"
+MODEL_SET="${MODEL:-}"                     # 사용자가 MODEL 을 줬나 (anthropic 기본 모델을 고르려고)
 MODEL="${MODEL:-gpt-6.2-astra}"; EFFORT="${EFFORT:-xhigh}"
 Q="${Q:-/mnt/c/Users/Administrator/Desktop/우주 관련}"
 QA="${QA:-$ROOT/litdb/inbox/space_archive}"
@@ -58,7 +71,8 @@ RUNS="$ROOT/_api_runs"; ENGINE="${ENGINE:-codex}"; MAXOUT="${MAXOUT:-100000}"
 case "$ENGINE" in
   codex) COSTS="$RUNS/codex_costs.tsv" ;;
   openai) COSTS="$RUNS/openai_costs.tsv" ;;
-  *) echo "ENGINE 은 codex · openai 둘 중 하나 (받음: $ENGINE)"; exit 2 ;;
+  anthropic) COSTS="$RUNS/anthropic_ledger.tsv"; MODEL="${MODEL_SET:-claude-opus-5-5}" ;;   # 기록 = 도우미가 쓰는 기록 (머리줄 있음)
+  *) echo "ENGINE 은 codex · openai · anthropic 셋 중 하나 (받음: $ENGINE)"; exit 2 ;;
 esac
 PROFILE="${PROFILE:-space}"
 case "$PROFILE" in
@@ -71,6 +85,12 @@ EXTRACTOR="${EXTRACTOR:-$ROOT/tools/litdb/extract_figures.py}"
 HELPER="${HELPER:-}"
 if [ -z "$HELPER" ]; then
   for _h in "$(dirname "${BASH_SOURCE[0]}")/openai_digest.py" "$ROOT/tools/litdb/openai_digest.py"; do [ -f "$_h" ] && { HELPER="$_h"; break; }; done
+fi
+AHELPER="${AHELPER:-}"                      # anthropic 도우미 — 절대 경로로 (main 이 ROOT 로 cd 해도 찾게)
+if [ -z "$AHELPER" ]; then
+  for _h in "$(dirname "${BASH_SOURCE[0]}")/anthropic_digest.py" "$ROOT/tools/litdb/anthropic_digest.py"; do
+    [ -f "$_h" ] && { AHELPER="$(cd "$(dirname "$_h")" && pwd)/$(basename "$_h")"; break; }
+  done
 fi
 
 declare -A KEY=(
@@ -270,7 +290,135 @@ run_one_litdb() {  # key → 도우미 rc (litdb 프로필 · openai 엔진만 �
   PURPOSE="$pu" run_openai "$p" "$key" "" "$t" "$v"
 }
 
+in_inbox() {  # 폴더가 저장소 litdb/inbox 안인가 (그러면 복사하지 않는다 — inbox 의 '<key>. …' 를 더 섞지 않게)
+  local d ib
+  d=$(cd "$1" 2>/dev/null && pwd -P) || return 1
+  ib=$(cd "$ROOT/litdb/inbox" 2>/dev/null && pwd -P) || return 1
+  case "$d/" in "$ib"/*) return 0 ;; esac
+  return 1
+}
+
+run_one_litdb_anthropic() {  # key → 도우미 rc (litdb 프로필 · anthropic 엔진 · 2026-12-01)
+  # dir · 표지 검사는 run_one_litdb (openai) 와 같다. 다른 점: 한 key 에 본문 PDF 가 둘 이상이면 멈춤 (rc 2) · SI = '<key>. Sup) …' · 'Sup2) …' 만 ·
+  # 폴더가 litdb/inbox 안이면 복사하지 않는다 · 전역 pdfs = 본문 → SI 순서 · ASI = SI · 부속 메모 (실제 경로)
+  local p="$1" m key t v pu dir d f b mk mrc copy=1 x
+  local mains=() sis=() rest=()
+  pdfs=(); ASI=""
+  m=$(lmeta "$p") || { echo "== $p 목록 ($LIST_JSON) 에 없거나 slug 가 틀렸다 (^[a-z0-9_]+\$ — 자리표시 TODO_… 는 원문 확인 뒤 채운다) · 멈춤"; return 3; }
+  key=$(sed -n 1p <<< "$m"); t=$(sed -n 2p <<< "$m"); v=$(sed -n 3p <<< "$m"); pu=$(sed -n 4p <<< "$m"); dir=$(sed -n 5p <<< "$m")
+  [ -f "$ROOT/litdb/papers/$key.md" ] && { echo "== $key digest 이미 있음 · 건너뜀"; return 0; }
+  d="$Q"
+  if [ -n "$dir" ]; then case "$dir" in /*) d="$dir" ;; *) d="$ROOT/$dir" ;; esac; fi
+  for f in "$d/$p. "*; do
+    b=$(basename "$f")
+    case "$b" in
+      *.mp4|*.mov|*.avi) rest+=("(영상 · 안 봄) $b") ;;
+      "$p. Sup)"*.pdf|"$p. Sup)"*.PDF|"$p. Sup"[0-9]")"*.pdf|"$p. Sup"[0-9]")"*.PDF|"$p. Sup"[0-9][0-9]")"*.pdf|"$p. Sup"[0-9][0-9]")"*.PDF) sis+=("$f") ;;
+      "$p. Sup)"*|"$p. Sup"[0-9]")"*|"$p. Sup"[0-9][0-9]")"*) rest+=("$f") ;;
+      *.pdf|*.PDF) mains+=("$f") ;;
+      *) rest+=("$f") ;;
+    esac
+  done
+  if [ "${#mains[@]}" -eq 0 ]; then echo "== $key 본문 PDF 없음 ($d/$p. *.pdf) · 건너뜀"; return 0; fi
+  if [ "${#mains[@]}" -gt 1 ]; then
+    echo "■ $key — key '$p' 에 본문 PDF 가 ${#mains[@]} 개 ($d) — 어느 것인지 모른다 · 멈춘다 (안 보냄 · SI 는 '$p. Sup) …' 로 이름을 바꾸거나 폴더를 나눈다):"
+    for f in "${mains[@]}"; do echo "   · ${f##*/}"; done
+    return 2
+  fi
+  { [ -n "${NOCOPY:-}" ] || in_inbox "$d"; } && copy=0
+  for f in "${mains[@]}" "${sis[@]}" "${rest[@]}"; do
+    case "$f" in "(영상 · 안 봄) "*) continue ;; esac
+    if [ "$copy" = 1 ]; then
+      mkdir -p "$ROOT/litdb/inbox"; cp --update=none "$f" "$ROOT/litdb/inbox/" 2>/dev/null || cp -n "$f" "$ROOT/litdb/inbox/"
+    fi
+  done
+  for f in "${mains[@]}" "${sis[@]}"; do
+    if [ "$copy" = 1 ] && [ -f "$ROOT/litdb/inbox/${f##*/}" ]; then pdfs+=("$ROOT/litdb/inbox/${f##*/}"); else pdfs+=("$f"); fi
+  done
+  for f in "${sis[@]}" "${rest[@]}"; do
+    case "$f" in
+      "(영상 · 안 봄) "*) x="$f" ;;
+      *) if [ "$copy" = 1 ]; then x="litdb/inbox/${f##*/}"; else x="${f#"$ROOT"/}"; fi ;;
+    esac
+    ASI="$ASI · $x"
+  done
+  if [ -z "${NOMARKCHECK:-}" ]; then
+    mk=$(marks "${pdfs[@]}"); mrc=$?
+    if [ "$mrc" -eq 0 ]; then
+      printf '%s\n' "$mk" > "$RUNS/${ENGINE}_$key.hold.txt"
+      echo "■ $key 보류 — PDF 글 층에 배포 제한 표지 · digest 안 만듦 (공개 repo 전 사람 확인) · $RUNS/${ENGINE}_$key.hold.txt"
+      head -3 <<< "$mk"; return 0
+    elif [ "$mrc" -ne 1 ]; then
+      echo "■ $key 표지 검사를 못 했다 (rc=$mrc) — 멈춘다 · $(head -1 <<< "$mk")"; return 8
+    fi
+  fi
+  PURPOSE="$pu" run_anthropic "$p" "$key" "$t" "$v"
+}
+
+run_anthropic() {  # p key 제목 서지 → 도우미 rc (0 = digest 씀 · 보류 rc 10 은 0 으로) · 생성을 보냈거나 저장된 답을 다시 봤으면 전역 RAN=1
+  local p="$1" key="$2" f a=() rc u
+  [ "${#pdfs[@]}" -gt 0 ] || { echo "== $key 본문 PDF 없음 · 건너뜀"; return 0; }
+  [ -n "$AHELPER" ] && [ -f "$AHELPER" ] || { echo "■ anthropic_digest.py 를 못 찾았다 (실행기 옆 · tools/litdb · AHELPER=) — 멈춘다"; return 8; }
+  if [ -z "${NOEXTRACT:-}" ]; then   # API 는 도구를 못 돌린다 — 그림은 실행기가 자른다 (돈 안 듦 · DRY 에서도)
+    "$PYX" -W ignore "$EXTRACTOR" --slug "$key" --pdf "${pdfs[@]}" --clean > "$RUNS/anthropic_$key.extract.log" 2>&1 \
+      || { echo "■ $key 그림 자르기 실패 — 멈춘다 · $RUNS/anthropic_$key.extract.log"; tail -3 "$RUNS/anthropic_$key.extract.log"; return 8; }
+    local nfig; nfig=$(grep -c '"file"' "$ROOT/litdb/figures/$key/figures.json" 2>/dev/null)
+    echo "   그림 자르기: ${nfig:-0} 장 · $RUNS/anthropic_$key.extract.log"
+  fi
+  a=(run --profile litdb --root "$ROOT" --runs "$RUNS" --slug "$key" --list-key "$p" --title "$3" --venue "$4" --note "SI · 부속:${ASI:- 없음}"
+     --model "$MODEL" --effort "$EFFORT" --max-output "$MAXOUT" --figures-dir "$ROOT/litdb/figures/$key")
+  [ -n "${PURPOSE:-}" ] && a+=(--purpose "$PURPOSE")
+  for f in "${pdfs[@]}"; do a+=(--pdf "$f"); done
+  [ -n "${PDF_MODE:-}" ] && a+=(--pdf-mode "$PDF_MODE")
+  [ -n "${IMG_MAX:-}" ] && a+=(--img-max "$IMG_MAX")
+  [ -n "${IMG_MB:-}" ] && a+=(--img-mb "$IMG_MB")
+  [ -n "${CACHE_TTL:-}" ] && a+=(--cache-ttl "$CACHE_TTL")
+  [ -n "${FALLBACKS:-}" ] && a+=(--fallbacks "$FALLBACKS")
+  [ -n "${APRICES:-}" ] && a+=(--prices "$APRICES")
+  [ -n "${ABASE:-}" ] && a+=(--base-url "$ABASE")   # 시험 · 프록시용 (기본 = https://api.anthropic.com/v1)
+  [ -n "${NOMARKCHECK:-}" ] && a+=(--no-mark-check)
+  [ -n "${NOTITLECHECK:-}" ] && a+=(--no-title-check)
+  [ -n "${FRESH:-}" ] && a+=(--fresh)
+  [ -n "${DRY:-}" ] && a+=(--dry)
+  [ -n "${COUNT:-}" ] && a+=(--count)
+  echo "== $key 시작 $(date '+%m-%d %T') · Claude API · 모델 $MODEL · 추론 $EFFORT · 출력 상한 $MAXOUT${DRY:+ · DRY (안 보냄)}${COUNT:+ · COUNT (세기만)}"
+  "$PYX" -I -W ignore "$AHELPER" "${a[@]}" 2>&1 | tee "$RUNS/anthropic_$key.log"; rc=${PIPESTATUS[0]}
+  [ -z "${DRY:-}" ] && [ -z "${COUNT:-}" ] && [ -f "$RUNS/anthropic_$key.state.json" ] && RAN=1
+  u=$(grep -a '^USAGE' "$RUNS/anthropic_$key.log" | tail -1)
+  if [ -n "$u" ]; then
+    local tag i cr o th st id nw cw d sm
+    IFS=$'\t' read -r tag i cr o th st id nw cw d sm <<< "$u"   # 도우미는 빈 칸 대신 '-' 를 쓴다 (탭이 겹쳐 칸이 밀리지 않게)
+    [ "${d:-}" = "-" ] && d=""
+    if [ "$tag" = USAGE_UNKNOWN ]; then
+      echo "   끝 rc=$rc · 토큰을 못 읽었다 (stop_reason $i · 메시지 id $cr) — 브레이크를 못 믿는다 · Console 확인"
+    else
+      echo "   끝 rc=$rc · 토큰 (입력 · 캐시 읽기 · 캐시 쓰기 · 출력 · 그중 생각) $i $cr $cw $o $th · 모델 $sm${d:+ · 어림 \$$d}"
+    fi
+  fi
+  if [ "$rc" -eq 10 ]; then echo "■ $key 보류 — 도우미 표지 검사 · 안 보냄 · $RUNS/anthropic_$key.hold.txt"; return 0; fi
+  return "$rc"
+}
+
+anthropic_max() {  # 도우미 가격표에 없는 모델이고 TOKCAP · APRICES 도 없으면 브레이크가 없다 → 한 번에 1 편 (안내는 stderr)
+  if [ -z "${TOKCAP:-}" ] && [ -z "${APRICES:-}" ] && ! "$PYX" -I -W ignore "$AHELPER" price --model "$MODEL" >/dev/null 2>&1; then
+    [ "$MAX" -gt 1 ] && echo "■ 모델 $MODEL 의 가격을 모르고 TOKCAP · APRICES 도 없다 — 브레이크가 없으니 이번엔 1 편만" >&2
+    echo 1
+  else
+    echo "$MAX"
+  fi
+}
+
+brake_anthropic() {  # 0 = 멈춰야 함 · 도우미 기록 (머리줄) — 3 입력 (캐시 포함) · 5 출력 · 11 어림 달러 (숫자 칸만)
+  if [ -n "${TOKCAP:-}" ]; then
+    awk -F'\t' -v cap="$TOKCAP" 'NR>1{s+=$3+$5} END{exit !(s>=cap)}' "$COSTS" && { echo "■ 토큰 브레이크 — 누적 (입력 + 출력) 이 TOKCAP $TOKCAP 이상"; return 0; }
+  fi
+  awk -F'\t' -v cap="$CAP_USD" 'NR>1 && $11 ~ /^[0-9]+(\.[0-9]+)?$/ {s+=$11; if($11+0>m)m=$11+0} END{r=m*1.25; if(r<3)r=3; exit !(s+r>cap)}' "$COSTS" \
+    && { echo "■ 달러 브레이크 — 어림 쓴 돈 + 여유가 CAP_USD \$$CAP_USD 를 넘는다 (어림 = 도우미 가격표 · 청구 정본은 Console)"; return 0; }
+  return 1
+}
+
 run_one() {
+  [ "$PROFILE" = litdb ] && [ "$ENGINE" = anthropic ] && { run_one_litdb_anthropic "$1"; return $?; }
   [ "$PROFILE" = litdb ] && { run_one_litdb "$1"; return $?; }
   local p="$1" key="${KEY[$1]:-${ARCH[$1]:-}}" m c t v fl
   [ -n "$key" ] || { echo "== $p 모르는 번호 · 건너뜀"; return 2; }
@@ -366,6 +514,7 @@ openai_max() {  # 가격도 토큰 상한도 없으면 브레이크가 없다 �
 
 brake() {  # 0 = 멈춰야 함
   [ -f "$COSTS" ] || return 1
+  [ "$ENGINE" = anthropic ] && { brake_anthropic; return $?; }
   if [ -n "${TOKCAP:-}" ]; then
     awk -F'\t' -v cap="$TOKCAP" '{s+=$2+$4} END{exit !(s>=cap)}' "$COSTS" && { echo "■ 토큰 브레이크 — 누적이 TOKCAP $TOKCAP 이상"; return 0; }
   fi
@@ -393,6 +542,29 @@ if u:
 sys.exit(int(os.environ.get("FAKE_RC", "0")))
 PY
   printf 'import os, sys\nsys.exit(int(os.environ.get("FAKE_XRC", "0")))\n' > "$T/fakeextract.py"
+  cat > "$T/fakeahelper.py" <<'PY'
+import os, sys
+a = sys.argv[1:]
+if a[:1] == ["price"]:
+    sys.exit(0 if a[a.index("--model") + 1] == "claude-opus-5-5" else 1)
+runs, slug = a[a.index("--runs") + 1], a[a.index("--slug") + 1]
+if "--dry" not in a and "--count" not in a:
+    open(os.path.join(runs, "anthropic_%s.state.json" % slug), "w").write("{}")
+open(os.path.join(runs, "aargs_%s.txt" % slug), "w").write("\n".join(a))
+row = os.environ.get("FAKE_ALEDGER", "")
+if row:
+    p = os.path.join(runs, "anthropic_ledger.tsv")
+    new = not os.path.exists(p)
+    with open(p, "a") as fh:
+        if new:
+            fh.write("key\tslug\tinput_tokens\tcached_tokens\toutput_tokens\treasoning_tokens\trc\tresponse_id\tcache_read_tokens\t"
+                     "cache_write_tokens\tusd_est\tmodel\tstop_reason\twhen\n")
+        fh.write(row.replace("|", "\t") + "\n")
+u = os.environ.get("FAKE_AUSAGE", "")
+if u:
+    print(u.replace("|", "\t"))
+sys.exit(int(os.environ.get("FAKE_ARC", "0")))
+PY
   : > "$T/q/9z. Main paper.pdf"; : > "$T/q/9z. Sup) Main paper.pdf"; : > "$T/q/9z. Sup2) data.zip"
   : > "$T/q/V99 doc1.pdf"; : > "$T/q/V99 doc2.pdf"; : > "$T/q/V99 movie.mp4"
   KEY[9z]=miyazawa2025_iss_assb_demo; KEY[V99]=ascend_horizon; KEY[8x]=no_such_key_2026
@@ -437,6 +609,21 @@ PY
     chk "run_one: 표지 있는 편은 보류 (hold.txt · 지시문 없음)" 'ROOT="$TROOT" run_one 9h >/dev/null; [ $? -eq 0 ] && [ -s "$RUNS/codex_ascend_horizon.hold.txt" ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
     chk "run_one: 검사를 못 하면 8 · 지시문 없음 (음성)" 'rm -f "$RUNS"/codex_ascend_horizon.*; printf "#!/bin/sh\nexit 4\n" > "$T/fakepy"; chmod +x "$T/fakepy"; (ROOT="$TROOT" PYFITZ="$T/fakepy" run_one 9h >/dev/null 2>&1); r=$?; [ $r -eq 8 ] && [ ! -f "$RUNS/codex_ascend_horizon.prompt.txt" ]'
     chk "run_one (openai): 표지 있는 편은 보류 · 도우미 안 부름" 'rm -f "$RUNS"/*ascend_horizon*; (ROOT="$TROOT" ENGINE=openai HELPER="$T/fakehelper.py" EXTRACTOR="$T/fakeextract.py" PYX=python3 run_one 9h >/dev/null 2>&1); r=$?; [ $r -eq 0 ] && [ -s "$RUNS/openai_ascend_horizon.hold.txt" ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+    # anthropic (litdb): 실행기 표지 검사가 보류하면 도우미를 안 부른다 · 도우미 marks 와 실행기 marks() 는 같은 PDF 다섯에 같은 답
+    mkdir -p "$TROOT/litdb/inbox/hbatch"; cp "$T/hot.pdf" "$TROOT/litdb/inbox/hbatch/9H. hot.pdf"
+    printf '{"items": [{"key": "9H", "slug": "toy_claude_hold", "title": "Toy hold", "dir": "litdb/inbox/hbatch"}]}\n' > "$T/hl.json"
+    chk "run_one (anthropic): 표지 있는 편은 보류 (anthropic_<slug>.hold.txt) · 도우미 안 부름" 'rm -f "$RUNS"/*toy_claude_hold*; (PROFILE=litdb LIST_JSON="$T/hl.json" ROOT="$TROOT" ENGINE=anthropic AHELPER="$T/fakeahelper.py" EXTRACTOR="$T/fakeextract.py" PYX=python3 run_one 9H >/dev/null 2>&1); r=$?; [ $r -eq 0 ] && [ -s "$RUNS/anthropic_toy_claude_hold.hold.txt" ] && ! compgen -G "$RUNS/aargs_*" >/dev/null'
+    if [ -n "$AHELPER" ] && [ -f "$AHELPER" ]; then
+      local f2 pr ph same=1
+      for f2 in hot cold cui jpl broken; do
+        marks "$T/$f2.pdf" >/dev/null 2>&1; pr=$?; [ "$pr" -gt 1 ] && pr=2
+        "$PYF" -I -W ignore "$AHELPER" marks "$T/$f2.pdf" >/dev/null 2>&1; ph=$?
+        [ "$pr" = "$ph" ] || { same=0; echo "    (표지 검사 갈림: $f2 실행기 $pr · 도우미 $ph)"; }
+      done
+      chk "표지 검사: 도우미 marks = 실행기 marks() (같은 PDF 다섯 · 0 표지 · 1 없음 · 2 못 함)" '[ "$same" = 1 ]'
+    else
+      echo "  (anthropic_digest.py 없음 — 표지 검사 대조 건너뜀)"
+    fi
     RUNS="$oldR"
   else
     echo "  (PyMuPDF 없음 — 표지 검사 시험 셋 건너뜀 · 실제 실행은 이 때 멈춘다)"; bad=$((bad+1))
@@ -500,11 +687,67 @@ PY
   rm -f "$RUNS"/args_*
   (unset OPENAI_API_KEY; ROOT="$TROOT" ENGINE=openai NOMARKCHECK=1 main 9a >/dev/null 2>&1); r=$?   # 사용자가 키를 넣은 셸에서 돌려도 같은 시험
   chk "openai main: 키 없으면 rc 3 · 도우미 안 부름 (음성)" '[ $r -eq 3 ] && ! compgen -G "$RUNS/args_*" >/dev/null'
+  # anthropic 엔진 (2026-12-01 · litdb 프로필 · 가짜 도우미 — 진짜 API 안 부름)
+  local oldAH="$AHELPER" oldM="$MODEL" oldC4="$COSTS"
+  RUNS="$T/aruns"; mkdir -p "$RUNS"; COSTS="$RUNS/anthropic_ledger.tsv"; ENGINE=anthropic; MODEL=claude-opus-5-5; AHELPER="$T/fakeahelper.py"
+  local AB="$TROOT/litdb/inbox/abatch"; mkdir -p "$AB"
+  : > "$AB/9A. Main a.pdf"; : > "$AB/9A. Sup) Main a.pdf"; : > "$AB/9A. Sup2) data.zip"; : > "$AB/9B. One.pdf"; : > "$AB/9B. Two.pdf"
+  : > "$AB/9D. Second.pdf"; : > "$AB/9S. Superconducting fibers.pdf"; : > "$AB/9S. Sup) Superconducting fibers.pdf"
+  printf '%s\n' '{"items": [{"key": "9A", "slug": "toy_claude_2026", "title": "Toy claude", "venue": "J. 2026", "purpose": "접합 · 길이", "dir": "litdb/inbox/abatch"},' \
+    ' {"key": "9B", "slug": "toy_claude_amb", "title": "Toy amb", "dir": "litdb/inbox/abatch"},' \
+    ' {"key": "9C", "slug": "TODO_author2026_x", "title": "x", "dir": "litdb/inbox/abatch"},' \
+    ' {"key": "9D", "slug": "toy_claude_second", "title": "Second", "dir": "litdb/inbox/abatch"},' \
+    ' {"key": "9S", "slug": "toy_claude_super", "title": "Super", "dir": "litdb/inbox/abatch"}]}' > "$T/al.json"
+  local AA="$RUNS/aargs_toy_claude_2026.txt"
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 FAKE_AUSAGE="USAGE|2500|0|900|300|end_turn|msg_a1|new|500|0.0300|claude-opus-5-5" run_one 9A > "$T/a1.out" 2>&1); r=$?
+  chk "anthropic run_one: rc 0 · --profile litdb · --list-key · --purpose · 기본 모델 claude-opus-5-5 · NOMARKCHECK 넘김" '[ $r -eq 0 ] && grep -qx -- "--profile" "$AA" && grep -qx litdb "$AA" && grep -qx -- "--list-key" "$AA" && grep -qx 9A "$AA" && grep -qx "접합 · 길이" "$AA" && grep -qx claude-opus-5-5 "$AA" && grep -qx -- "--no-mark-check" "$AA" && grep -qx "Toy claude" "$AA" && grep -qx "J. 2026" "$AA"'
+  chk "anthropic run_one: 상대 dir (저장소 뿌리 기준) 의 본문 → SI 순서 · inbox 안이라 복사 안 함 · SI 메모에 zip" 'n1=$(grep -nx "$AB/9A. Main a.pdf" "$AA" | cut -d: -f1); n2=$(grep -nx "$AB/9A. Sup) Main a.pdf" "$AA" | cut -d: -f1); [ -n "$n1" ] && [ -n "$n2" ] && [ "$n1" -lt "$n2" ] && [ ! -e "$TROOT/litdb/inbox/9A. Main a.pdf" ] && grep -q "litdb/inbox/abatch/9A. Sup2) data.zip" "$AA"'
+  chk "anthropic run_one: USAGE 줄 → 캐시 읽기 · 쓰기 · 모델 · 어림 달러를 보여 줌" 'grep -q "2500 0 500 900 300 · 모델 claude-opus-5-5 · 어림 \$0.0300" "$T/a1.out"'
+  rm -f "$RUNS"/aargs_*
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 run_one 9B > "$T/amb.out" 2>&1); r=$?
+  chk "anthropic run_one: 한 key 에 본문 PDF 둘 → rc 2 · 이름 보여 줌 · 도우미 안 부름 (음성)" '[ $r -eq 2 ] && grep -q "본문 PDF 가 2 개" "$T/amb.out" && grep -q "9B. Two.pdf" "$T/amb.out" && ! compgen -G "$RUNS/aargs_*" >/dev/null'
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 run_one 9C > "$T/todo.out" 2>&1); r=$?
+  chk "anthropic run_one: slug 자리표시 (TODO_…) 면 rc 3 · 자리표시 안내 · 도우미 안 부름 (음성)" '[ $r -eq 3 ] && grep -q "자리표시" "$T/todo.out" && ! compgen -G "$RUNS/aargs_*" >/dev/null'
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 run_one 9S >/dev/null 2>&1); r=$?
+  chk "anthropic run_one: 제목 낱말 Superconducting 은 본문 · 'Sup)' 만 SI (둘이 아니라 본문 하나)" '[ $r -eq 0 ] && grep -qx "$AB/9S. Superconducting fibers.pdf" "$RUNS/aargs_toy_claude_super.txt" && grep -qx "$AB/9S. Sup) Superconducting fibers.pdf" "$RUNS/aargs_toy_claude_super.txt"'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 FAKE_ARC=10 run_one 9A > "$T/h10.out" 2>&1); r=$?
+  chk "anthropic run_one: 도우미 보류 rc 10 → 실행기 0 (다음 편으로) · 보류 안내" '[ $r -eq 0 ] && grep -q "보류" "$T/h10.out"'
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 FAKE_ARC=6 run_one 9A >/dev/null 2>&1); r=$?
+  chk "anthropic run_one: 도우미 rc 6 은 그대로 6 (음성)" '[ $r -eq 6 ]'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 DRY=1 COUNT=1 FRESH=1 CACHE_TTL=5m FALLBACKS=off NOTITLECHECK=1 run_one 9A >/dev/null 2>&1)
+  chk "anthropic run_one: DRY · COUNT · FRESH · CACHE_TTL · FALLBACKS · NOTITLECHECK 를 도우미 인자로" 'grep -qx -- "--dry" "$AA" && grep -qx -- "--count" "$AA" && grep -qx -- "--fresh" "$AA" && grep -qx 5m "$AA" && grep -qx off "$AA" && grep -qx -- "--no-title-check" "$AA"'
+  rm -f "$RUNS"/aargs_*
+  (PROFILE=space ROOT="$TROOT" ENGINE=anthropic ANTHROPIC_API_KEY=x main 9a >/dev/null 2>&1); r=$?
+  chk "anthropic main: PROFILE=space 면 rc 2 (litdb 만) · 도우미 안 부름 (음성)" '[ $r -eq 2 ] && ! compgen -G "$RUNS/aargs_*" >/dev/null'
+  (unset ANTHROPIC_API_KEY; PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" ENGINE=anthropic NOMARKCHECK=1 main 9A > "$T/nokey.out" 2>&1); r=$?
+  chk "anthropic main: 키 없으면 rc 3 · ANTHROPIC_API_KEY 안내 · 도우미 안 부름 (음성)" '[ $r -eq 3 ] && grep -q "ANTHROPIC_API_KEY" "$T/nokey.out" && ! compgen -G "$RUNS/aargs_*" >/dev/null'
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" ENGINE=anthropic ANTHROPIC_API_KEY=x NOMARKCHECK=1 FAKE_ARC=6 main 9A 9D >/dev/null 2>&1)
+  chk "anthropic main: rc 6 이면 다음 편으로 안 간다" '[ -f "$AA" ] && [ ! -f "$RUNS/aargs_toy_claude_second.txt" ]'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json "$COSTS"
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" ENGINE=anthropic ANTHROPIC_API_KEY=x MAX=5 NOMARKCHECK=1 FAKE_ARC=0 main 9A 9D >/dev/null 2>&1)
+  chk "anthropic main: 가격표에 있는 모델이면 TOKCAP 없어도 두 편 다 (달러 브레이크가 있다)" '[ -f "$AA" ] && [ -f "$RUNS/aargs_toy_claude_second.txt" ]'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json "$COSTS"
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" ENGINE=anthropic ANTHROPIC_API_KEY=x MODEL=claude-unknown-9 MAX=5 NOMARKCHECK=1 FAKE_ARC=0 main 9A 9D >/dev/null 2>&1)
+  chk "anthropic main: 가격 모르는 모델 · TOKCAP 없으면 MAX=5 여도 1 편만" '[ -f "$AA" ] && [ ! -f "$RUNS/aargs_toy_claude_second.txt" ] && grep -qx claude-unknown-9 "$AA"'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json "$COSTS"
+  printf 'key\tslug\tinput_tokens\tcached_tokens\toutput_tokens\treasoning_tokens\trc\tresponse_id\tcache_read_tokens\tcache_write_tokens\tusd_est\tmodel\tstop_reason\twhen\nk1\ts1\t100\t0\t50\t-\t0\tmsg_1\t0\t0\t1.00\tm\tend_turn\tt\nk2\ts2\t100\t0\t50\t-\t4\tmsg_2\t0\t0\t-\tm\tinterrupted\tt\nk3\ts3\t100\t0\t50\t-\t0\tmsg_3\t0\t0\t2.00\tm\tend_turn\tt\n' > "$COSTS"
+  chk "anthropic 달러 브레이크: 3 + 여유 3 > 5 → 멈춤 (머리줄 · '-' 칸은 건너뜀)" '(CAP_USD=5 brake >/dev/null)'
+  chk "anthropic 달러 브레이크: 한도 넉넉하면 안 멈춤 (음성)" '! (CAP_USD=50 brake >/dev/null)'
+  chk "anthropic 토큰 브레이크: 입력 + 출력 450 ≥ 400 → 멈춤 · 머리줄 안 셈" '(TOKCAP=400 brake >/dev/null) && ! (TOKCAP=451 CAP_USD=50 brake >/dev/null)'
+  rm -f "$COSTS"
+  AHELPER="$oldAH"; MODEL="$oldM"; COSTS="$oldC4"
   RUNS="$oldR2"; EXTRACTOR="$oldX"; ENGINE="$oldE"; COSTS="$oldC2"; HELPER="$oldH"; PYX="$oldP"
   if [ -n "$HELPER" ] && [ -f "$HELPER" ]; then
     chk "도우미 selftest (가짜 로컬 서버 · 양성 + 음성)" '"$PYX" -I -W ignore "$HELPER" --selftest >/dev/null 2>&1'
   else
     echo "  (openai_digest.py 없음 — 도우미 selftest 건너뜀 · ENGINE=openai 는 이때 멈춘다)"
+  fi
+  if [ -n "$AHELPER" ] && [ -f "$AHELPER" ]; then
+    chk "anthropic 도우미 selftest (가짜 로컬 SSE 서버 · 양성 + 음성 · 진짜 API 안 부름)" '"$PYX" -I -W ignore "$AHELPER" --selftest >/dev/null 2>&1'
+  else
+    echo "  (anthropic_digest.py 없음 — anthropic 도우미 selftest 건너뜀 · ENGINE=anthropic 는 이때 멈춘다)"
   fi
   local oldC="$COSTS"; COSTS="$T/c.tsv"
   printf 'k1\t100\t0\t50\t0\t1.00\nk2\t100\t0\t50\t0\t2.00\n' > "$COSTS"
@@ -519,14 +762,21 @@ PY
 
 main() {
   if [ "${1:-}" = "--selftest" ]; then selftest; exit $?; fi
-  if [ "$PROFILE" = litdb ] && [ "$ENGINE" != openai ]; then
-    echo "PROFILE=litdb 는 ENGINE=openai 만 된다 (codex 지시문은 우주 판)"; exit 2
+  if [ "$PROFILE" = litdb ] && [ "$ENGINE" = codex ]; then
+    echo "PROFILE=litdb 는 ENGINE=openai · anthropic 만 된다 (codex 지시문은 우주 판)"; exit 2
+  fi
+  if [ "$ENGINE" = anthropic ] && [ "$PROFILE" != litdb ]; then
+    echo "ENGINE=anthropic 은 PROFILE=litdb 만 된다 (우주 지시문은 codex · openai 판)"; exit 2
   fi
   cd "$ROOT" || exit 1
   mkdir -p "$RUNS" litdb/inbox
   if [ -z "${DRY:-}" ]; then
     if [ "$ENGINE" = codex ]; then
       command -v codex >/dev/null || { echo "codex 가 없다 — npm 으로 먼저 설치"; exit 1; }
+    elif [ "$ENGINE" = anthropic ]; then
+      [ -n "${ANTHROPIC_API_KEY:-}" ] || { echo "ANTHROPIC_API_KEY 가 없다 — read -rs ANTHROPIC_API_KEY 로 넣고 export (화면에 안 보인다 · 파일에 쓰지 않는다)"; exit 3; }
+      [ -n "$AHELPER" ] && [ -f "$AHELPER" ] || { echo "■ anthropic_digest.py 를 못 찾았다 (실행기 옆 · tools/litdb · AHELPER=) — 멈춘다"; exit 8; }
+      MAX=$(anthropic_max)
     else
       [ -n "${OPENAI_API_KEY:-}" ] || { echo "OPENAI_API_KEY 가 없다 — read -rs OPENAI_API_KEY 로 넣고 export (화면에 안 보인다 · 파일에 쓰지 않는다)"; exit 3; }
       MAX=$(openai_max)
@@ -544,6 +794,11 @@ main() {
     if [ "$ENGINE" = openai ]; then
       [ -n "$RAN" ] && n=$((n+1))
       [ "$rc" -eq 0 ] || { echo "■ $p rc=$rc — 멈춘다 (openai 엔진은 0 이 아니면 다음 편으로 안 간다)"; break; }
+      continue
+    fi
+    if [ "$ENGINE" = anthropic ]; then
+      [ -n "$RAN" ] && n=$((n+1))
+      [ "$rc" -eq 0 ] || { echo "■ $p rc=$rc — 멈춘다 (anthropic 엔진은 0 이 아니면 다음 편으로 안 간다)"; break; }
       continue
     fi
     [ "$rc" -eq 9 ] || [ "$rc" -eq 3 ] || [ "$rc" -eq 8 ] && break

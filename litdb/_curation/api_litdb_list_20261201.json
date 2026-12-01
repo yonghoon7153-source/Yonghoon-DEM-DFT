@@ -1,0 +1,37 @@
+{
+ "note": "PROFILE=litdb ENGINE=anthropic 실행 목록 (2026-12-01 · 1저자 Claude API 크레딧으로 네 편 · Rint ② 탄소 섬유 접합 저항) — tools/litdb/run_space_codex.sh 가 LIST_JSON= 으로 읽는다 (방법 = batch_2026_12_01_api_claude/README.md). key = PDF 파일 이름 앞머리 ('1. <원제>.pdf' · SI 는 '1. Sup) <원제>.pdf') · dir = 이 묶음 폴더 (저장소 뿌리 기준 상대 경로 — litdb/inbox 의 다른 묶음 '1. …' 와 섞이지 않게). slug 는 자리표시 (TODO_…) — 원문 1 저자 성을 확인한 뒤 '<성><연도>_<주제>' 로 채운다 (채우기 전에는 실행기가 rc 3 으로 멈춘다 · 주제 낱말은 자리표시 뒤쪽을 그대로 써도 된다). 서지 = 제목 · 저널 · 연도 · DOI 는 사용자가 준 값 그대로 · 저자 · 권 · 쪽은 [미확인] — 원문으로 확인한다. purpose = digest '## 0.' 절에서 답할 질문.",
+ "items": [
+  {
+   "key": "1",
+   "slug": "xu2026_dem_cnt_polymer_composite_conductivity",
+   "title": "The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite",
+   "venue": "저자 [미확인] · Polymers and Polymer Composites (2026) · DOI 10.1177/09673911261481109",
+   "purpose": "Rint ② 탄소 섬유 접합 저항 (황화물 전고체 복합 양극 · VGCF + SDCP + PTFE · 복셀 유한체적 전도도에 접합 저항 R_j · 긴 접촉 = 길이 비례 접합) — 이 논문이 말하는 접합 · 접촉 저항 모델 (식 · 매개변수 값과 출처) · 크기 (값 · 단위 · 조건) · 접촉 길이 의존 · 망 규모 전도도 스케일링 · code: https://github.com/ChenshengXU/DEM-ECP (1저자가 알려 준 공개 코드 저장소 — 원문에 적혀 있는지 · 원문 식과 어떻게 이어지는지만 적는다 · 저장소는 열어 보지 못한다)",
+   "dir": "litdb/inbox/rint_junction_20261201"
+  },
+  {
+   "key": "2",
+   "slug": "wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity",
+   "title": "Statistical Analysis of Intertube Tunneling Contacts in the Macroscopic Electrical Conductivity of Carbon Nanotube Fibers",
+   "venue": "저자 [미확인] · ACS Applied Electronic Materials (2025) · DOI 10.1021/acsaelm.4c02092",
+   "purpose": "Rint ② 탄소 섬유 접합 저항 (황화물 전고체 복합 양극 · VGCF + SDCP + PTFE · 복셀 유한체적 전도도에 접합 저항 R_j · 긴 접촉 = 길이 비례 접합) — 이 논문이 말하는 접합 · 접촉 저항 모델 (식 · 매개변수 값과 출처) · 크기 (값 · 단위 · 조건) · 접촉 길이 의존 · 망 규모 전도도 스케일링",
+   "dir": "litdb/inbox/rint_junction_20261201"
+  },
+  {
+   "key": "3",
+   "slug": "li2026_insitu_em_mwcnt_contact_transport",
+   "title": "Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy",
+   "venue": "저자 [미확인] · AIP Advances (2026) · DOI 10.1063/5.0313118",
+   "purpose": "Rint ② 탄소 섬유 접합 저항 (황화물 전고체 복합 양극 · VGCF + SDCP + PTFE · 복셀 유한체적 전도도에 접합 저항 R_j · 긴 접촉 = 길이 비례 접합) — 이 논문이 말하는 접합 · 접촉 저항 모델 (식 · 매개변수 값과 출처) · 크기 (값 · 단위 · 조건) · 접촉 길이 의존 · 망 규모 전도도 스케일링",
+   "dir": "litdb/inbox/rint_junction_20261201"
+  },
+  {
+   "key": "4",
+   "slug": "tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity",
+   "title": "Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models",
+   "venue": "저자 [미확인] · EPL (2026) · DOI 10.1209/0295-5075/ae4d83",
+   "purpose": "Rint ② 탄소 섬유 접합 저항 (황화물 전고체 복합 양극 · VGCF + SDCP + PTFE · 복셀 유한체적 전도도에 접합 저항 R_j · 긴 접촉 = 길이 비례 접합) — 이 논문이 말하는 접합 · 접촉 저항 모델 (식 · 매개변수 값과 출처) · 크기 (값 · 단위 · 조건) · 접촉 길이 의존 · 망 규모 전도도 스케일링",
+   "dir": "litdb/inbox/rint_junction_20261201"
+  }
+ ]
+}
