@@ -110,3 +110,11 @@ zip -r ~/claude_rint_junction_20261201.zip "${F[@]}" litdb/_curation/api_litdb_l
 - 진짜 API 로 시험하지 않았다 — 요청 꼴 (`anthropic-version 2026-10-21` · document · image 블록 · `cache_control` · `thinking adaptive` · `output_config.effort` ·
   `fallbacks "default"` + `server-side-fallback-2026-07-01`) 은 claude-api 스킬 문서대로다. 처음 실행에서 400 이 나면 그 메시지를 그대로 보내 준다 (생성 전 거절이라 청구 없음).
 - fallback 이 돈 편은 거절된 시도의 토큰 · 달러를 따로 못 센다 (Console 정본) · 표지 · 제목 검사는 글 층만 본다 (스캔본 · 그림 속 글자는 못 본다).
+
+## 실행 기록
+
+- **12-01 21:21–21:35 KST · 1 편 (`xu2026_dem_cnt_polymer_composite_conductivity`) 첫 시도 = 출력 상한에 닿음** — `stop_reason max_tokens` · rc 5 · digest 안 씀 · 부분 답은 1저자 PC `_api_runs/` 에만.
+  기록 한 줄 = 입력 127,926 (그중 캐시 쓰기 16,877 · 읽기 0) · 출력 100,000 (그중 생각 57,038) · 어림 $2.5792 · 모델 claude-opus-5-5 · 추론 xhigh.
+  원인 = 실행기 기본 `MAXOUT` 100,000 < Opus 5.5 출력 상한 128,000 (내 설정 잘못 · 글 약 4.3 만 토큰에서 끊김).  참고 = 정본 카드 765 장 길이 가운데값 4.3 만 자 · p90 6.3 만 자 · p97 7.8 만 자.
+  다음 = `MAXOUT=128000 FRESH=1` 로 다시 (다시 청구 · 한 편 최대 약 $3.0 어림) · 2 · 3 · 4 편도 같은 상한 · 또 끊기면 작업 예산 (`output_config.task_budget` · 베타 `task-budgets-2026-03-13` · 예산이 빠듯하면 덜 꼼꼼할 수 있음 → 켤지 · 값 = 1저자).
+  ⬜ 실행기 고침 = `ENGINE=anthropic` 일 때 `MAXOUT` 기본값을 128000 으로 (시험 먼저).
