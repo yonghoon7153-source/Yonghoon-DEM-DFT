@@ -123,7 +123,7 @@
   ]
  },
  "armstrong1974_elastic_recovery_surface_area_compacted_powders": {
-  "figures": 3,
+  "figures": 4,
   "generated": "2026-11-30",
   "pdfs": [
    "0b04cdbd-3._Elastic_recovery_and_surface_area_changes_in_compacted_powder_systems.pdf"
@@ -507,7 +507,7 @@
   ]
  },
  "capece2014_porosity_prediction_particle_interactions_dry_coating_cohesive_powders": {
-  "figures": 8,
+  "figures": 13,
   "generated": "2026-11-30",
   "pdfs": [
    "0f356841-7._Prediction_of_porosity_from_particle_scale_interactions_surface_modification_of_fine_cohesive_powders.pdf"
@@ -2983,8 +2983,8 @@
   ]
  },
  "lu2024_ligand_channel_ultrafast_li_conduction": {
-  "figures": 54,
-  "generated": "2026-11-29",
+  "figures": 55,
+  "generated": "2026-12-01",
   "pdfs": [
    "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
    "6a. Sup) Ligand-channel-enabled ultrafast Li-ion conduction.pdf"
@@ -4045,7 +4045,7 @@
   ]
  },
  "sakuda2017_assb_electrode_sheets_slurry_coating_sulfide": {
-  "figures": 8,
+  "figures": 9,
   "generated": "2026-11-30",
   "pdfs": [
    "29cc68f1-4._All-solid-state_battery_electrode_sheets_prepared_by_a_slurry_coating_process.pdf"
