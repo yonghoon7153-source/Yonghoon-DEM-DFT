@@ -183,6 +183,7 @@ evidenceScope: multi-source-primary
 | EX | 2026-12-01 | `agy_EX_prompt_hj01_video_script_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EX_reply_hj01_video_script_2026_12_01.md` · 대조표 `claude_EX_reconcile_hj01_video_script_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy 만 · GO 조건부 — `agy_EX_reply_hj01_video_script_2026_12_01.md` · 처분 `claude_EX_reconcile_hj01_video_script_2026_12_01.md`) · Codex 는 토큰이 열리면 (사용자 12-01) | 회신 본문의 `요청:` 역링크 |
 | EY | 2026-12-01 | `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EY_reply_space_k1_alpha_T_card_2026_12_01.md` · 대조표 `claude_EY_reconcile_space_k1_alpha_T_card_2026_12_01.md` | 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EZ | 2026-12-01 | `agy_EZ_prompt_cascade_bundle3c_space_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EZ_reply_cascade_bundle3c_space_card_2026_12_01.md` · 대조표 `claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — `agy_EZ_reply_cascade_bundle3c_space_card_2026_12_01.md` · 처분 `claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md`) · Codex 는 사용자가 토큰을 열면 같은 글 | 회신 본문의 `요청:` 역링크 |
+| FA | 2026-12-01 | `agy_FA_prompt_space_k1_alpha_T_card_r2_2026_12_01.md` | — | 초안 2026-12-01 — 보낼지는 사용자 (agy · 사용자 12-01 'agy 반박을 한번 더 받으면 좋을듯') · Codex 는 토큰이 열리면 같은 글 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
