@@ -1,0 +1,48 @@
+{
+ "adoption_hold": {
+  "hold": false,
+  "reasons": []
+ },
+ "commit": {
+  "argv": [
+   "commit",
+   "-q",
+   "-F",
+   "-"
+  ],
+  "attempted": true,
+  "changed_files_match": true,
+  "head_after": "1b0ce10433bd64e59e42fd6050cbc90ca8beb43c",
+  "new_commit": true,
+  "rc": 0,
+  "stderr_tail": "",
+  "timed_out": false
+ },
+ "disk": {
+  "after_commit": 556220297,
+  "limit": 2000000000,
+  "within": true
+ },
+ "files": {
+  "10_end_json_sha256": "fa62ba6a9db849b104c98f9c0f47e557d4116d3bf00f6b2fffe2d4451d0be206",
+  "staged": 97
+ },
+ "followups": [],
+ "kind": "C4ENV_RESEAL_AFTER_COMMIT",
+ "ok": true,
+ "protected_changed": [],
+ "s10": {
+  "allot_s": 90.0,
+  "elapsed_s": 0.309,
+  "end_rel": 38.668,
+  "start_rel": 38.359,
+  "within": true
+ },
+ "snapshot_note": "end_rel · within 은 마지막 du 뒤의 값 — 이 파일 쓰기와 그 뒤 반환은 담지 않는다",
+ "stopped": null,
+ "total": {
+  "end_rel": 38.668,
+  "limit_s": 1800.0,
+  "within": true
+ }
+}

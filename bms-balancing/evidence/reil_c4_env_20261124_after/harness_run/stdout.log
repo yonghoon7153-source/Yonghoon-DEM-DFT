@@ -1,0 +1,33 @@
+[2026-12-01T00:29:30.712Z +0.4s] 00_bundled_check start (timeout 59.6s)
+[2026-12-01T00:29:30.927Z +0.7s] 00_bundled_check end rc=0 timed_out=False elapsed=0.215s
+[2026-12-01T00:29:30.927Z +0.7s] S0 ok head=0e0e91454c6d
+[2026-12-01T00:29:30.929Z +0.7s] 01_venv start (timeout 120.0s)
+[2026-12-01T00:29:34.308Z +4.0s] 01_venv end rc=0 timed_out=False elapsed=3.379s
+[2026-12-01T00:29:34.309Z +4.0s] 02_download_science start (timeout 480.0s)
+[2026-12-01T00:29:48.073Z +17.8s] 02_download_science end rc=0 timed_out=False elapsed=13.764s
+[2026-12-01T00:29:48.083Z +17.8s] disk S2: 120139635 B
+[2026-12-01T00:29:48.083Z +17.8s] 03_download_test start (timeout 120.0s)
+[2026-12-01T00:29:49.454Z +19.2s] 03_download_test end rc=0 timed_out=False elapsed=1.37s
+[2026-12-01T00:29:49.463Z +19.2s] disk S3: 121812021 B
+[2026-12-01T00:29:49.463Z +19.2s] 04a_wheels_science start (timeout 30.0s)
+[2026-12-01T00:29:49.679Z +19.4s] 04a_wheels_science end rc=0 timed_out=False elapsed=0.216s
+[2026-12-01T00:29:49.680Z +19.4s] 04b_wheels_test start (timeout 29.8s)
+[2026-12-01T00:29:49.745Z +19.5s] 04b_wheels_test end rc=0 timed_out=False elapsed=0.065s
+[2026-12-01T00:29:49.745Z +19.5s] 05_install_science start (timeout 300.0s)
+[2026-12-01T00:30:02.610Z +32.3s] 05_install_science end rc=0 timed_out=False elapsed=12.864s
+[2026-12-01T00:30:02.640Z +32.4s] disk S5: 543040925 B
+[2026-12-01T00:30:02.641Z +32.4s] 06_install_test start (timeout 120.0s)
+[2026-12-01T00:30:04.312Z +34.0s] 06_install_test end rc=0 timed_out=False elapsed=1.671s
+[2026-12-01T00:30:04.338Z +34.1s] disk S6: 555058649 B
+[2026-12-01T00:30:04.339Z +34.1s] 07_emit start (timeout 180.0s)
+[2026-12-01T00:30:05.812Z +35.5s] 07_emit end rc=0 timed_out=False elapsed=1.472s
+[2026-12-01T00:30:05.812Z +35.5s] 08_check start (timeout 180.0s)
+[2026-12-01T00:30:06.982Z +36.7s] 08_check end rc=0 timed_out=False elapsed=1.169s
+[2026-12-01T00:30:07.007Z +36.7s] disk S8: 555096625 B
+[2026-12-01T00:30:07.008Z +36.7s] 09a_records start (timeout 120.0s)
+[2026-12-01T00:30:08.328Z +38.1s] 09a_records end rc=0 timed_out=False elapsed=1.32s
+[2026-12-01T00:30:08.329Z +38.1s] 09b_seal start (timeout 118.7s)
+[2026-12-01T00:30:08.594Z +38.3s] 09b_seal end rc=0 timed_out=False elapsed=0.265s
+[2026-12-01T00:30:08.627Z +38.4s] disk S9: 556207034 B
+[2026-12-01T00:30:08.742Z +38.5s] disk S10-pre-commit: 556207089 B
+[2026-12-01T00:30:08.935Z +38.7s] S10 done ok=True commit_rc=0 +38.668s
