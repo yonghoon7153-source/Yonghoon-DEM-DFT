@@ -2,8 +2,9 @@
 """k1_alpha.py — 우주 K1 α(T) (LPSCl comp1 · UMA 등방 MTK NPT) 의 **결과 전** 도구: 계획 · 환경 지문 · 판독 · 게이트.
 
 정본은 보고량 카드다 (이 도구는 카드를 코드로 옮긴 것이다 · 충돌하면 카드가 이긴다):
-  db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json — 결정 D-2026-12-01-space-k1-alpha-t (active)
-  카드 원문 + 덮어쓰는 세 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…)
+  db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json — 결정 D-2026-12-01-space-k1-lpscl-alpha-t (active)
+  카드 원문 + 덮어쓰는 네 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…) ·
+  ⏩_개정_3_열린_질문_일곱 (사용자 2026-12-01 저녁 '권고대로' — 열린 선택 일곱을 결정으로 · Q14 규칙)
   도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md (무엇을 하나 · sha256 · 실제 단계 순서 · 열린 질문)
 MD 를 도는 쪽 (UMA · ASE) 은 tools/modelc_v3/disorder_ensemble_diffusion.py 의 K1 경로 (--k1 …) 다. 이 파일은 numpy · scipy ·
 ASE (읽기 · selftest 의 싼 계산기) 만 쓴다 — UMA · torch 없이 돈다.
@@ -56,7 +57,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CARD_REL = "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json"
-DECISION_ID = "D-2026-12-01-space-k1-alpha-t"
+DECISION_ID = "D-2026-12-01-space-k1-lpscl-alpha-t"   # 결정 원장 id 그대로 (2026-12-01 개정 3 때 고침 · 옛 값은 줄인 이름이었다)
 CKPT_LEDGER_REL = "db/properties/uma_checkpoint_provenance_2026_09_13.json"
 EOS_LEDGER_REL = "db/properties/eos.json"
 DRIVER_REL = "tools/modelc_v3/disorder_ensemble_diffusion.py"
@@ -107,54 +108,74 @@ TAGS = ("고전 MD (classical MD)", "담금질 배치 (quenched configurations)"
 ENSEMBLE_CLASS = {"npt_mtk_iso": "IsotropicMTKNPT", "npt_mtk_full": "MTKNPT", "langevin_nvt": "Langevin"}
 BERENDSEN_CLASSES = ("NPTBerendsen", "NVTBerendsen", "Inhomogeneous_NPTBerendsen", "NPTBerendsenInhomogeneous")
 
-# ── 열린 선택 (카드가 정하지 않았다 · 권고값으로 돈다 · 메모 §열린 질문과 같은 번호) ──────────────────────────────
+# ── 열린 선택 (카드가 정하지 않았다 · 메모 §열린 질문과 같은 번호) ─────────────────────────────────────────────
+#   status '결정' = 카드 ⏩_개정_3 에 적힌 사용자 답 (판독 기록의 open_choices_decided) · '미정' = 권고값으로 돈다 (open_choices_pending)
+DECIDED_BY = "사용자 2026-12-01 저녁 '권고대로' · 카드 ⏩_개정_3_열린_질문_일곱_2026_12_01"
+CARD_AMEND3_KEY = "⏩_개정_3_열린_질문_일곱_2026_12_01 (결과 전 · 계산 0 건)"
 OPEN_CHOICES = {
-    "Q1_g8_label_precedence": {"value": "amend2_literal",
-                               "why": "개정 2 는 σ(βΔU) ≤ 2 이고 |δα| > 1e-5 면 'G8 fail' · 원문은 '2σ 밖에서 넘으면' — "
-                                      "권고: 개정 2 글자대로 (점 추정 > 1e-5 → fail) · 유의 여부는 따로 적는다"},
-    "Q2_g8_bulk_modulus": {"value": "B_T_NVT_C2",
+    "Q1_g8_label_precedence": {"value": "amend2_literal", "status": "결정", "by": DECIDED_BY,
+                               "why": "개정 2 문구를 글자 그대로 — σ(βΔU) ≤ 2 이고 공분산 항을 넣은 |δα| > 1e-5 (점 추정) → 'G8 fail (UMA bias exceeds "
+                                      "threshold)' · 2σ 유의 여부는 따로 적는다 · 나머지 두 이름표는 §4 G8 원문 그대로"},
+    "Q2_g8_bulk_modulus": {"value": "B_T_NVT_C2", "status": "결정", "by": DECIDED_BY,
                            "why": "δα = Δ(δP)/(80 K · B_T) 의 B_T 가 어느 것인지 없다 — 권고: G6 과 같은 C2 의 B_T (NVT 길)"},
-    "Q3_control_lengths_ps": {"value": {"C1": 200.0, "C2": 140.0, "C3": 200.0, "C4": "t_prod", "C5": "t_prod",
+    "Q3_control_lengths_ps": {"status": "결정", "by": DECIDED_BY, "value": {"C1": 200.0, "C2": 140.0, "C3": 200.0, "C4": "t_prod", "C5": "t_prod",
                                         "C6": "t_prod", "G8_uma": 200.0},
                               "why": "대조 런 길이는 §4c 비용 표에만 있다 (C1 2×220 · C2 4×160 · C3 2×220 · C4–C6 320 = 20 + t_prod)"},
-    "Q4_c5_damping": {"value": "time_fixed",
+    "Q4_c5_damping": {"value": "time_fixed", "status": "미정",
                       "why": "dt 1 fs 런의 감쇠를 스텝 (100 · 1000) 으로 둘지 시간 (200 fs · 2 ps) 으로 둘지 — 권고: 시간 고정 (dt 만 바꾼다)"},
-    "Q5_c3_c6_anneal_ps": {"value": 50.0,
+    "Q5_c3_c6_anneal_ps": {"value": 50.0, "status": "결정", "by": DECIDED_BY,
                            "why": "§4c 는 C3 담금질 30 ps · C6 50 ps · 개정 1 Q8 은 '같은 600 K 어닐' — 권고: 둘 다 50 ps (주 배치와 같은 규칙)"},
-    "Q6_c6_temperatures": {"value": [253.15, 333.15], "why": "C6 두 런의 온도가 없다 — 권고: 창 두 끝 (C3 와 같다)"},
-    "Q7_retry_position": {"value": "immediately_after",
+    "Q6_c6_temperatures": {"value": [253.15, 333.15], "status": "미정", "why": "C6 두 런의 온도가 없다 — 권고: 창 두 끝 (C3 와 같다)"},
+    "Q7_retry_position": {"value": "immediately_after", "status": "미정",
                           "why": "G2 재시도 (새 속도 시드 1 회) 를 어디에 넣는지 없다 — 권고: 떨어진 런 바로 뒤"},
-    "Q8_stationarity_rule_attempts": {"value": "any_attempt",
+    "Q8_stationarity_rule_attempts": {"value": "any_attempt", "status": "미정",
                                       "why": "§3 ⑦ '정상성이 떨어지면' 을 재시도로 통과한 런까지 세는지 — 권고: 모든 시도 (보수)"},
-    "Q9_discontinuity_counting": {"value": "configs_with_any_point",
+    "Q9_discontinuity_counting": {"value": "configs_with_any_point", "status": "미정",
                                   "why": "§3 ⑥ '어느 점이든 잔차 > 4σ 가 배치 둘 이상' — 권고: 어느 점이든 > 4σ 가 있는 배치 수 ≥ 2 (보수)"},
-    "Q10_g9_framework_mode": {"value": 0.5,
+    "Q10_g9_framework_mode": {"value": 0.5, "status": "미정",
                               "why": "'골격 (P · S · Cl) 허수 모드' 판정 기준이 없다 — 권고: 고유벡터 무게 Σ_골격 |e|² > 0.5"},
-    "Q11_g9_volume_and_relax": {"value": {"V0": "DFT_V0_structure_file", "fmax_eV_A": 0.005, "delta_A": 0.01,
+    "Q11_g9_volume_and_relax": {"status": "미정", "value": {"V0": "DFT_V0_structure_file", "fmax_eV_A": 0.005, "delta_A": 0.01,
                                           "q_set": "commensurate_2x2x2"},
                                 "why": "G9 의 V₀ (DFT V₀ 로 읽음) · 이완 문턱 · 변위 · q 집합이 없다 — 권고값"},
-    "Q12_gmode_pilot_T": {"value": 333.15,
+    "Q12_gmode_pilot_T": {"value": 333.15, "status": "결정", "by": DECIDED_BY,
                           "why": "G-mode 원문의 '파일럿 프레임 (293.15 K)' 은 개정 1 Q4 (파일럿 333 K) 전 문구 — 권고: 실제 파일럿 (333.15 K) 프레임"},
-    "Q13_extension_length": {"value": "scale_to_target",
+    "Q13_extension_length": {"value": "scale_to_target", "status": "미정",
                              "why": "연장 규칙 '같은 길이만큼 연장 (최대 600)' 의 길이가 없다 — 권고: t·(σ_within/σ_target)² 를 100 ps 로 올림 (최대 600)"},
-    "Q14_discard_extension": {"value": None,
-                              "why": "파일럿 과도 판정이 떨어지면 '모든 런의 버림 길이를 같은 값으로 늘린다' — 새 값이 없다 → 그때 사용자가 정한다 (도구는 안 고른다)"},
-    "Q15_nvt_stationarity": {"value": "P_total_halves",
+    "Q14_discard_extension": {"value": {"rule": "double_once_then_not_possible", "factor": 2.0, "max_checks": 2},
+                              "status": "결정", "by": DECIDED_BY,
+                              "why": "과도 판정이 떨어지면 버림을 한 번만 두 배 (20 → 40 ps · 모든 런) 하고 같은 판정을 한 번 더 · 그래도 떨어지면 "
+                                     "그 온도 '못 함 (not possible)' · 더 늘리지 않는다 (같은 파일럿 궤적에서 다시 본다 · 새 MD 없음)"},
+    "Q15_nvt_stationarity": {"value": "P_total_halves", "status": "미정",
                              "why": "NVT 런 (C2 · G-mode) 은 V 가 고정 — 권고: 같은 정상성 규칙을 P_total 에"},
-    "Q16_g1_relax_fmax": {"value": 0.01, "why": "G1 '셀 고정 이온 이완' 문턱이 없다 — 권고 0.01 eV/Å (수렴 못 하면 G1 판정 불가)"},
-    "Q17_g8_snapshot_grid": {"value": "40_grid_every_5ps",
+    "Q16_g1_relax_fmax": {"value": 0.01, "status": "미정", "why": "G1 '셀 고정 이온 이완' 문턱이 없다 — 권고 0.01 eV/Å (수렴 못 하면 G1 판정 불가)"},
+    "Q17_g8_snapshot_grid": {"value": "40_grid_every_5ps", "status": "미정",
                              "why": "M = 20 이면 어느 스냅숏인지 없다 — 권고: 5 ps (≥ 2τ_V) 격자 40 점 중 짝수 번째 · 탐침 5 장은 8 번째마다 (두 집합에 다 든다)"},
-    "Q18_anneal_redraw_seed": {"value": "seed_c_plus_1000k",
+    "Q18_anneal_redraw_seed": {"value": "seed_c_plus_1000k", "status": "미정",
                                "why": "담금질 검사에 떨어지면 '같은 규칙으로 다시 뽑는다' — 다시 뽑는 시드가 없다 — 권고: 담금질 시드 c + 1000·k"},
-    "Q19_order_seed": {"value": "sha256(decision_id)[:8]",
+    "Q19_order_seed": {"value": "sha256(decision_id)[:8]", "status": "미정",
                        "why": "섞는 순서의 시드 값 자체 — 권고: 결정 ID 의 sha256 앞 8 자리 (사람이 고르지 않는다)"},
-    "Q20_extension_restart": {"value": "positions_momenta_cell_only",
+    "Q20_extension_restart": {"value": "positions_momenta_cell_only", "status": "미정",
                               "why": "연장 (이어 돌리기) 에서 Nosé–Hoover 사슬 · 바로스탯 운동량은 0 에서 다시 — 권고: 그대로 · 버림 없음"},
-    "Q21_one_queue_per_root": {"value": "serial_single_queue",
+    "Q21_one_queue_per_root": {"value": "serial_single_queue", "status": "결정", "by": DECIDED_BY,
                                "why": "봉인 순서는 직렬이다 — 한 루트에 큐 하나 (잠금). GPU 여럿 병렬은 순서를 나누는 새 결정 — 권고: 직렬 하나로 시작"},
-    "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver",
+    "Q23_transient_se_source": {"value": "per_window_block_se", "status": "미정",
+                                "why": "개정 2 Q1 '2 SE (블록 평균)' 의 SE 를 어느 구간에서 재는지 없다 — 지금은 두 창 각각의 블록 SE (제곱합). "
+                                       "합성 시험 (2026-12-01 개정 3 때): 30 ps 까지 남는 1.5 % 경사 과도가 30 번 중 18 번 첫 판정을 통과했다 "
+                                       "(과도가 그 창의 SE 를 키운다) — 권고: 끝 창 (정상 구간) 의 블록 SE 를 두 창에 같이 쓴다 (√2 · SE_끝) · 결정 전까지 지금 판대로"},
+    "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver", "status": "미정",
                                    "why": "FA Q7 '드라이버 판' 을 MD 드라이버 sha256 과 NVIDIA 드라이버 판 둘 다로 읽었다 (둘 다 대조) — 권고: 그대로"},
 }
+
+
+TRANSIENT_FACTOR = OPEN_CHOICES["Q14_discard_extension"]["value"]["factor"]         # 개정 3 Q14 — 버림 두 배 (한 번만)
+TRANSIENT_MAX_CHECKS = OPEN_CHOICES["Q14_discard_extension"]["value"]["max_checks"]  # 판정은 두 번까지 (더 늘리지 않는다)
+
+
+def open_choices_split(choices=None):
+    """(결정 dict · 미정 목록) — 판독 기록이 둘을 따로 적는다 (개정 3 뒤 미정 15)."""
+    choices = OPEN_CHOICES if choices is None else choices
+    dec = {k: v["value"] for k, v in choices.items() if v.get("status") == "결정"}
+    return dec, sorted(k for k in choices if k not in dec)
 
 
 class RefuseStart(RuntimeError):
@@ -295,8 +316,38 @@ def build_roster(order_seed, configs=CONFIGS):
     return runs, [b1, b2]
 
 
+def decision_binding_problem(decision_id=None, ledger=None):
+    """결정 원장에 이 카드의 결정 id 가 정확히 하나 있고 card 칸이 이 카드인가 — 기록 · 시드가 원장과 이어지게
+    (2026-12-01 개정 3 때 잡았다: 도구가 줄인 id 'D-2026-12-01-space-k1-alpha-t' 를 쓰고 있었다 · 원장에는 없다)."""
+    decision_id = DECISION_ID if decision_id is None else decision_id
+    led = json.loads(Path(ledger or REPO / "db/governance/decisions.json").read_text())
+    hit = [x for x in led.get("decisions", []) if x.get("id") == decision_id]
+    if len(hit) != 1:
+        return f"결정 원장에 {decision_id} 가 {len(hit)} 개 (1 이어야 한다)"
+    if hit[0].get("card") != CARD_REL:
+        return f"{decision_id} 의 card 칸 {hit[0].get('card')!r} ≠ {CARD_REL}"
+    return None
+
+
+def card_amend3_problem(choices=None, card_path=None):
+    """카드 ⏩_개정_3 의 Q 번호 집합 = 도구가 '결정' 으로 적은 Q 번호 집합인가 (카드와 도구가 갈라지지 않게)."""
+    choices = OPEN_CHOICES if choices is None else choices
+    d = json.loads(Path(card_path or REPO / CARD_REL).read_text())
+    if CARD_AMEND3_KEY not in d:
+        return f"카드에 {CARD_AMEND3_KEY} 가 없다"
+    card_q = sorted({int(m.group(1)) for k in d[CARD_AMEND3_KEY] for m in [re.match(r"Q(\d+)_", k)] if m})
+    tool_q = sorted(int(re.match(r"Q(\d+)_", k).group(1)) for k, v in choices.items() if v.get("status") == "결정")
+    if card_q != tool_q:
+        return f"카드 개정 3 의 Q {card_q} ≠ 도구 결정 Q {tool_q}"
+    return None
+
+
 def seal_plan(card_path=None, order_seed=None, cap=CAP_GPU_H, calc="uma"):
-    """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 열린 선택 · 카드 해시."""
+    """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 열린 선택 · 카드 해시.
+    봉인 전에 결속을 본다 — 결정 id 가 원장에 있고 · 카드 개정 3 의 Q 집합이 도구의 '결정' 과 같아야 한다."""
+    bad = [x for x in (decision_binding_problem(), card_amend3_problem()) if x]
+    if bad:
+        raise RefuseStart("결속 문제 — 봉인하지 않는다: " + " · ".join(bad))
     card_path = Path(card_path or REPO / CARD_REL)
     seed = default_order_seed() if order_seed is None else int(order_seed)
     runs, blocks = build_roster(seed)
@@ -352,6 +403,14 @@ class MissingDecision(RefuseStart):
     pass
 
 
+class NotPossible(RefuseStart):
+    """개정 3 Q14 — 그 온도가 '못 함' 으로 적혔다 (과도 판정이 버림 두 배 한 번 뒤에도 떨어짐). 큐는 결측으로 적고 건너뛴다."""
+
+
+def not_possible_temps(plan):
+    return [round(float(x), 2) for x in (latest_decision(plan, "not_possible_T") or [])]
+
+
 def resolve_run(plan, run_id):
     """봉인 목록 + 단계 결정 → 실제 설정. 필요한 결정이 없으면 MissingDecision (조용히 기본값을 쓰지 않는다)."""
     S = plan["sealed"]
@@ -365,6 +424,8 @@ def resolve_run(plan, run_id):
         return r
     if latest_decision(plan, "g1") is not True:
         raise MissingDecision("G1 통과 결정이 없다 — G1 이 떨어지거나 아직이면 MD 를 던지지 않는다 (§4 G1)")
+    if r["group"] not in ("stage0", "pilot") and round(float(r["T_K"]), 2) in not_possible_temps(plan):
+        raise NotPossible(f"{run_id}: {float(r['T_K']):.2f} K 는 '못 함' (개정 3 Q14 — 과도 판정이 버림 두 배 한 번 뒤에도 떨어졌다)")
     if r["eq"] == "discard":
         v = latest_decision(plan, "discard_ps")
         if v is None:
@@ -1045,12 +1106,38 @@ def transient_check(lnV, dt_ps, edge_ps=PILOT_EDGE_PS):
     return {"pass": bool(abs(d) <= 2.0 * se), "nse": abs(d) / se if se > 0 else None}
 
 
+def transient_rule(t_ps, lnV, dt_ps, eq_ps=EQ_PS, T_K=PILOT_T):
+    """개정 2 Q1 + 개정 3 Q14 — 버림 eq_ps 뒤 과도 판정 → 떨어지면 버림을 **한 번만** 두 배 (모든 런) 하고 같은 판정을 한 번 더
+    (같은 파일럿 궤적 · 평형 구간도 thermo 에 있다 · 새 MD 없음) → 그래도 떨어지면 그 온도 '못 함' · 더 늘리지 않는다.
+    반환 verdict = pass · pass_after_doubling · not_possible · discard_ps (모든 런의 버림) · checks (최대 TRANSIENT_MAX_CHECKS)."""
+    t_ps, lnV = np.asarray(t_ps, float), np.asarray(lnV, float)
+    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]
+    checks = []
+    for dsc in discards:
+        c = transient_check(lnV[t_ps > dsc + 1e-9], dt_ps)
+        checks.append(dict(c, discard_ps=dsc))
+        if c["pass"]:
+            break
+    last = checks[-1]
+    if last["pass"]:
+        verdict = "pass" if len(checks) == 1 else "pass_after_doubling"
+    else:
+        verdict = "not_possible"
+    out = {"verdict": verdict, "pass": verdict != "not_possible", "discard_ps": last["discard_ps"], "checks": checks,
+           "once_only": True, "rule": "개정 3 Q14 (버림 두 배 한 번 · 판정 두 번까지)"}
+    if verdict == "not_possible":
+        out.update(not_possible_T=round(float(T_K), 2), label="못 함 (not possible · 개정 3 Q14)")
+    return out
+
+
 def pilot_readout(run_dir, spec, ref_fp=None):
-    """파일럿 판독 — τ_V · σ_V/⟨V⟩ · 과도 판정 · t_prod 만 (§3b · 카드 G0 ⑦: ⟨V⟩ 를 찍지 않는다 · 온도 하나라 기울기 없음)."""
+    """파일럿 판독 — τ_V · σ_V/⟨V⟩ · 과도 판정 (Q14 규칙) · t_prod 만 (§3b · 카드 G0 ⑦: ⟨V⟩ 를 찍지 않는다 · 온도 하나라 기울기 없음).
+    τ_V · σ_V 는 마지막 버림 (20 또는 40 ps) 뒤 구간에서 잰다 (버림이 두 배가 되면 모든 런이 그 버림을 쓴다)."""
     rec = json.loads((Path(run_dir) / "run.json").read_text())
     th = read_thermo(Path(run_dir) / "thermo.csv")
-    m = prod_rows(th)
     dt = float(spec["thermo_fs"]) / 1000.0
+    tr = transient_rule(th["t_ps"], np.log(th["V_A3"]), dt, eq_ps=float(spec["eq_ps"]), T_K=float(spec["T_K"]))
+    m = th["t_ps"] > tr["discard_ps"] + 1e-9
     V = th["V_A3"][m]
     b = block_se(V)
     if b is None:
@@ -1059,7 +1146,6 @@ def pilot_readout(run_dir, spec, ref_fp=None):
     srel = math.sqrt(b["var"]) / b["mean"]
     tp, raw = t_prod_rule(tau, srel)
     probs = settings_problems(rec, spec, ref_fp) + ([pressure_column_problem(th, 1)] if pressure_column_problem(th, 1) else [])
-    tr = transient_check(np.log(V), dt)
     return {"run_id": spec["run_id"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],
             "transient": tr, "t_prod_ps": tp, "t_prod_raw_ps": raw, "settings_problems": probs,
             "rule": "t_prod = ⌈1.5·2τ_V(σ_V/V)²/(n_c σ²·4000 K²)⌉₁₀₀ · 200–600 ps · 모든 (c, T) 같은 값",
@@ -1472,9 +1558,9 @@ def g8_evaluate(table, B_T_GPa, tau_V_by_T=None, seed=None, n_boot=G8["n_boot"])
         out["label"] = "G8 fail (UMA bias exceeds threshold)"
         out["significant_beyond_2sigma"] = bool(abs(da) - 2.0 * s > thr)
     elif 2.0 * s <= thr:
-        out["label"] = "DFT 응력 대조 해상도 안 (within DFT stress-check resolution)"
+        out["label"] = "DFT 응력 대조 해상도 안"
     else:
-        out["label"] = "DFT 대조 해상도 부족 (DFT check resolution insufficient)"
+        out["label"] = "DFT 대조 해상도 부족"
     return out
 
 
@@ -1565,7 +1651,8 @@ def campaign_readout(root, plan, summaries, extras=None, ref_fp=None):
     extras = extras or {}
     rows = read_ledger(root)
     rec = {"schema": "k1_readout/v1", "card": CARD_REL, "decision": DECISION_ID, "plan_sealed_sha256": plan["sealed_sha256"],
-           "utc": _utc(), "tags": list(TAGS), "open_choices_pending": sorted(OPEN_CHOICES), "flags": [], "headline": None,
+           "utc": _utc(), "tags": list(TAGS), "open_choices_pending": open_choices_split()[1],
+           "open_choices_decided": open_choices_split()[0], "flags": [], "headline": None,
            "withheld_because": [], "tool_sha256": readout_tool_shas()}
     check_pairing(summaries)
     use = {}                                             # run_id → 쓸 수 있는 요약 (재시도면 나중 시도)
@@ -1581,6 +1668,11 @@ def campaign_readout(root, plan, summaries, extras=None, ref_fp=None):
             rec["flags"].append({"run_id": s["run_id"], "flag": "홉을 못 셌다", "why": s["hops_why"]})
     rec["excluded_runs"] = [{"run_id": s["run_id"], "attempt": s["attempt"], "why": s["excluded"] or ["G2"]}
                             for s in summaries if not s["usable"]]
+    npT = not_possible_temps(plan)
+    if npT:                                              # 개정 3 Q14 — 그 온도의 런은 (있어도) 쓰지 않는다 · 결측 규칙이 α̅_V 를 막는다
+        rec["not_possible_T"] = npT
+        rec["withheld_because"].append(f"창 {npT} K 는 '못 함' (개정 3 Q14 — 버림 두 배 한 번 뒤에도 과도) · 결측 규칙으로 α̅_V 를 내지 않는다")
+        use = {k: v for k, v in use.items() if round(float(v["T_K"]), 2) not in npT}
     main = {k: v for k, v in use.items() if v["group"] in ("main", "outer")}
     cfgs = sorted({v["config_id"] for v in main.values()})
     pts = {c: {round(float(v["T_K"]), 2): (math.log(v["V_mean_A3"]), v["se_lnV"]) for v in main.values() if v["config_id"] == c}
@@ -2067,7 +2159,7 @@ def _selftest():
         Vp_ = 8133.123456 * (1 + _ar1(nP, 0.99, 0.0045, rng))
         Ek_ = np.full(nP, 1.5 * 416 * KB_EV * 333.15)
         _fake_thermo(pdir / "thermo.csv", Vp_, np.zeros(nP), 333.15, Ek_, int(EQ_PS * 100))
-        pspec = {"run_id": "pilot_c1_T333.15", "T_K": 333.15, "thermo_fs": 10.0, "ensemble": "npt_mtk_iso"}
+        pspec = {"run_id": "pilot_c1_T333.15", "T_K": 333.15, "thermo_fs": 10.0, "ensemble": "npt_mtk_iso", "eq_ps": EQ_PS}
         (pdir / "run.json").write_text(json.dumps({"spec": {}, "dynamics": {"class": "IsotropicMTKNPT"}}))
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -2452,6 +2544,100 @@ def _selftest():
         chk(g9l["defined"] or g9l["R"] is None, "[양성] Li 만의 허수 모드 하나 (< 1 %) 는 R 을 막지 않는다")
         g9c = g9_evaluate([Dv(0.99, lam0 * 50)], [Dv(1.0, lam0 * 50)], [Dv(1.01, lam0 * 50)], [np.zeros(3)], Vv, syms)
         chk(g9c["cold_caveat"] is not None, "[양성] 높은 주파수 (R(253) < 0.9) → 차가운 끝 과대평가 한 줄")
+        # ── 개정 3 (2026-12-01 저녁) — 결정 일곱 · 결속 · Q14 (난수는 따로 — 위 시험의 난수 흐름을 안 바꾼다) ──────────────
+        dec, pend = open_choices_split()
+        chk(sorted(int(re.match(r"Q(\d+)_", k).group(1)) for k in dec) == [1, 2, 3, 5, 12, 14, 21] and len(pend) == 16
+            and "Q23_transient_se_source" in pend,
+            "[양성] 개정 3: 결정 일곱 (Q1 · 2 · 3 · 5 · 12 · 14 · 21) · 미정 16 (원래 15 + 새 Q23)")
+        chk(set(rd5["open_choices_decided"]) == set(dec) and rd5["open_choices_pending"] == pend
+            and not set(rd5["open_choices_pending"]) & set(dec), "[양성] 판독 기록: 결정 일곱은 '미정' 목록에 없다")
+        chk(decision_binding_problem() is None, "[양성] 결정 id 가 원장에 하나 · card 칸이 이 카드")
+        chk(decision_binding_problem("D-2026-12-01-space-k1-alpha-t") is not None, "[음성] 옛 줄인 id 는 원장에 없다 → 결속 문제")
+        chk(card_amend3_problem() is None, "[양성] 카드 개정 3 의 Q 집합 = 도구 결정 Q 집합")
+        oc2 = json.loads(json.dumps(OPEN_CHOICES))
+        oc2["Q4_c5_damping"]["status"] = "결정"
+        chk(card_amend3_problem(oc2) is not None, "[음성] 도구가 카드에 없는 Q 를 결정으로 적으면 결속 문제")
+        card = json.loads((REPO / CARD_REL).read_text())
+        a2 = json.dumps({k: v for k, v in card.items() if k.startswith("⏩_개정_2")}, ensure_ascii=False)
+        g8txt = card["4_검증_게이트_결과_보기_전에_정한다"]["G8_UMA_동적"]
+        rng14 = np.random.default_rng(14)
+
+        def g8tab2(noise):
+            tb = []
+            for T in (253.15, 333.15):
+                Pu = rng14.normal(0.0, 0.05, 20)
+                for i in range(20):
+                    tb.append({"T_K": T, "t_ps": 25.0 + 5 * i, "P_uma_pot_GPa": Pu[i], "U_uma_eV": 0.0,
+                               "P_dft_GPa": Pu[i] + 0.1 + rng14.normal(0, noise), "U_dft_eV": rng14.normal(0, 0.002)})
+            return tb
+        r_ins = g8_evaluate(g8tab2(0.05), 25.0)
+        chk(r_ins["label"] == "DFT 대조 해상도 부족", f"[양성] G8 산포가 크면 '해상도 부족' ({r_ins['label']})")
+        chk(all(f"'{x}'" in a2 for x in (r_np["label"], r_b["label"]))
+            and all(f"'{x}'" in g8txt for x in (r_ok["label"], r_ins["label"])),
+            "[양성] Q1: G8 이름표 넷이 카드 문구와 글자 그대로 (개정 2 둘 · §4 G8 원문 둘)")
+        tq = np.arange(8001) * 0.01
+
+        def q14_series(kind, noise=0.0):                # 규칙 논리 시험은 잡음 없이 (판정 결과가 난수에 안 기댄다)
+            base = np.full(len(tq), np.log(8133.0)) + (_ar1(len(tq), 0.9, noise, rng14) if noise else 0.0)
+            if kind == "step40":                         # 40 ps 까지 0.2 % 높았다가 끝나는 과도 (창 안은 평평 — 첫 판정이 확실히 잡는다)
+                return base + 0.002 * (tq < 40.0)
+            if kind == "ramp80":                         # 끝까지 가는 과도
+                return base + 0.006 * (80.0 - tq) / 80.0
+            return base
+        q0 = transient_rule(tq, q14_series("none"), 0.01)
+        chk(q0["verdict"] == "pass" and q0["discard_ps"] == 20.0 and len(q0["checks"]) == 1, "[양성] Q14: 과도 없음 → 버림 20 ps 그대로 (판정 한 번)")
+        q1 = transient_rule(tq, q14_series("step40"), 0.01)
+        chk(q1["verdict"] == "pass_after_doubling" and q1["discard_ps"] == 40.0 and len(q1["checks"]) == 2
+            and not q1["checks"][0]["pass"], "[양성] Q14: 40 ps 까지 남는 과도 → 첫 판정 실패 · 버림 두 배 (40 ps) 뒤 통과")
+        q2 = transient_rule(tq, q14_series("ramp80"), 0.01)
+        chk(q2["verdict"] == "not_possible" and q2["discard_ps"] == 40.0 and len(q2["checks"]) == 2 and not q2["pass"]
+            and q2["not_possible_T"] == 333.15 and "못 함" in q2["label"],
+            "[음성] Q14: 끝까지 가는 과도 → 두 번 다 실패 → 333.15 K '못 함' · 버림 40 ps 그대로 (세 번째 판정 · 더 늘리기 없음)")
+        pdir2 = tmp / "pilot2"
+        pdir2.mkdir()
+        lnv2 = q14_series("step40", noise=0.001)
+        _fake_thermo(pdir2 / "thermo.csv", np.exp(lnv2), np.zeros(len(tq)), 333.15, np.full(len(tq), 1.5 * 416 * KB_EV * 333.15), 2001)
+        (pdir2 / "run.json").write_text(json.dumps({"spec": {}, "dynamics": {"class": "IsotropicMTKNPT"}}))
+        pr2 = pilot_readout(pdir2, pspec)
+        b40 = block_se(np.exp(lnv2)[tq > 40.0 + 1e-9])
+        chk(pr2["transient"]["verdict"] == "pass_after_doubling"
+            and abs(pr2["sigma_V_rel"] - math.sqrt(b40["var"]) / b40["mean"]) < 1e-12,
+            "[양성] Q14: 파일럿 판독은 버림이 두 배가 되면 τ_V · σ_V 를 40 ps 뒤 구간에서 잰다")
+        pl14 = json.loads(json.dumps(pl))
+        add_decision(pl14, "not_possible_T", [333.15], "selftest")
+        try:
+            resolve_run(pl14, "main_c1_T333.15")
+            chk(False, "[음성] 못 함 온도 런을 풀었다")
+        except NotPossible:
+            chk(True, "[음성] Q14: 못 함 온도 (333.15 K) 의 주 런은 풀지 않는다 (큐가 결측으로 건너뛴다)")
+        try:
+            resolve_run(pl14, "g8_uma_T333.15")
+            chk(False, "[음성] 못 함 온도의 G8 런을 풀었다")
+        except NotPossible:
+            chk(True, "[음성] Q14: 못 함 온도의 대조 런 (G8 UMA 333.15 K) 도 풀지 않는다")
+        chk(resolve_run(pl14, "main_c1_T313.15")["T_K"] == 313.15 and resolve_run(pl14, "pilot_c1_T333.15")["group"] == "pilot",
+            "[양성] Q14: 다른 온도 · 파일럿 (진단 런) 은 그대로 풀린다")
+        pl15 = json.loads(json.dumps(pl5))
+        add_decision(pl15, "not_possible_T", [333.15], "selftest")
+        rdq = campaign_readout(root2, pl15, S5, extras={"g8": g8x})
+        chk(rdq["headline"] is None and rdq.get("not_possible_T") == [333.15] and any("못 함" in x for x in rdq["withheld_because"])
+            and rdq["alpha_by_config"]["c1"]["n_points"] == 4,
+            "[음성] Q14: 판독은 못 함 온도의 런을 빼고 (α_c 4 점) · 결측 규칙으로 α̅_V 를 내지 않는다")
+        try:
+            seal_plan()
+            chk(True, "[양성] 결속이 맞으면 봉인한다")
+        except RefuseStart:
+            chk(False, "[양성] 결속이 맞는데 봉인을 거부했다")
+        _g = globals()
+        _old_id = _g["DECISION_ID"]
+        _g["DECISION_ID"] = "D-2026-12-01-space-k1-alpha-t"            # 옛 줄인 id 로 되돌려 본다
+        try:
+            seal_plan()
+            chk(False, "[음성] 결정 id 가 원장에 없는데 봉인했다")
+        except RefuseStart as e:
+            chk("결속 문제" in str(e), "[음성] 결정 id 가 원장과 안 맞으면 봉인하지 않는다 (시드 · 기록이 원장과 끊긴다)")
+        finally:
+            _g["DECISION_ID"] = _old_id
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -2629,10 +2815,13 @@ def main(argv=None):
             if _fin(thr):
                 add_decision(plan, "throughput_ps_per_h_416", float(thr), "§4c 파일럿이 처리량을 갈아끼운다",
                              evidence=str(Path(a.run_dir) / "run.json"))
-            if r["transient"]["pass"]:
-                add_decision(plan, "discard_ps", EQ_PS, "개정 2 Q1 과도 끝", evidence=str(Path(a.run_dir) / "thermo.csv"))
-            else:
-                print("⛔ 과도가 20 ps 안에 안 끝났다 — 모든 런의 버림 길이를 같은 값으로 늘린다 (값은 사용자가 정한다 · Q14)")
+            tr = r["transient"]
+            add_decision(plan, "discard_ps", tr["discard_ps"], f"개정 2 Q1 · 개정 3 Q14 — 과도 판정 {tr['verdict']} (판정 {len(tr['checks'])} 번)",
+                         evidence=str(Path(a.run_dir) / "thermo.csv"))
+            if tr["verdict"] == "not_possible":
+                add_decision(plan, "not_possible_T", [tr["not_possible_T"]], "개정 3 Q14 — 버림 두 배 한 번 뒤에도 과도 → 그 온도 못 함 · 더 늘리지 않는다",
+                             evidence=str(Path(a.run_dir) / "thermo.csv"))
+                print(f"⛔ {tr['not_possible_T']} K 못 함 (개정 3 Q14) — 버림 {tr['discard_ps']} ps 그대로 · 그 온도의 런은 큐가 결측으로 건너뛴다")
             _write_json(Path(a.root) / "k1_plan.json", plan)
         return 0
     if a.cmd == "run-summary":

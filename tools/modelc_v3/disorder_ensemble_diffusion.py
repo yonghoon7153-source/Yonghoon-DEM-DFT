@@ -48,7 +48,7 @@ Default comp1: (1 + 3) configs * 3 T = 12 MD * ~35-45 min = ~7-9 h. Run in bg.
 
 K1 (우주 K1 α(T) · 2026-12-01 · 결과 전) — NPT 경로는 --k1 로만 들어온다 (아래 'K1' 절 · 옛 경로는 그대로)
 ------------------------------------------------------------------------------------------------
-카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json (D-2026-12-01-space-k1-alpha-t · active) §4 G0 의
+카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json (D-2026-12-01-space-k1-lpscl-alpha-t · active · 개정 1–3) §4 G0 의
 '--ensemble npt_mtk_iso (C4 용 npt_mtk_full)' 이 여기 있다: 등방 MTK NPT (ASE IsotropicMTKNPT · Nosé–Hoover 사슬 ·
 열욕 100 스텝 · 바로스탯 1000 스텝 · P_ext = 운동 항 포함 총압) · 전체 셀 MTK (MTKNPT · C4 한 런) · Langevin NVT (C2 · G-mode).
 계획 · 환경 지문 · 판독 · 게이트는 tools/space/k1_alpha.py. 도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md.
@@ -862,7 +862,7 @@ def k1_execute(args, plan, rid, calcs, log=print):
                 return "continue"
             try:
                 spec = k1.resolve_run(plan, rid)
-            except k1.MissingDecision:
+            except (k1.MissingDecision, k1.NotPossible):
                 return "continue"
             last_att = max(int(r.get("attempt", 1)) for r in rows if r["run_id"] == rid and r["status"] == "done")
             rj = k1_run_dir(root, rid, last_att) / "run.json"
@@ -877,6 +877,11 @@ def k1_execute(args, plan, rid, calcs, log=print):
             return "stop"
         try:
             spec = k1.resolve_run(plan, rid)
+        except k1.NotPossible as e:                      # 개정 3 Q14 — 그 온도 못 함 → 결측으로 적고 건너뛴다 (MD 안 함)
+            k1.append_ledger(root, {"run_id": rid, "attempt": attempt, "status": "missing", "gpu_h": 0.0,
+                                    "note": f"개정 3 Q14 못 함 — {e}"})
+            log(f"  {rid}: 못 함 (개정 3 Q14) — 결측으로 적고 건너뛴다")
+            return "continue"
         except k1.MissingDecision as e:
             log(f"⏸ {rid}: {e}")
             return "stop"
@@ -1266,6 +1271,19 @@ def _k1_selftest(chk):
             chk("K1 ⛔음성: 봉인과 다른 계산기로 돌았다", False)
         except k1.RefuseStart as e:                       # 지문 (calc 칸) 도 막지만 — 이 시험은 계획 대조 자체를 본다
             chk("K1 ⛔음성: 계획에 봉인된 계산기와 다른 --calc 는 거부 (계획 대조)", "봉인됐다" in str(e))
+        # 개정 3 Q14 — 못 함 온도의 런은 큐가 결측으로 적고 건너뛴다 (MD 안 함 · 런 폴더 없음)
+        root5 = tmp / "camp5"
+        root5.mkdir()
+        pl6 = json.loads(json.dumps(plan))
+        k1.add_decision(pl6, "not_possible_T", [333.15], "selftest")
+        k1._write_json(root5 / "k1_plan.json", pl6)
+        ns = argparse.Namespace(k1_root=str(root5), calc="harmonic", device="cpu", k1_max_runs=None, k1_gpu_share=1.0, _k1_n=0)
+        r333 = next(i for i in k1.stop_order_ids(pl6) if i.startswith("main_") and i.endswith("T333.15"))
+        res5 = k1_execute(ns, pl6, r333, {}, log=lambda *x, **k: None)
+        rows5 = k1.read_ledger(root5)
+        chk("K1 양성: 못 함 온도 (Q14) 의 주 런 → 장부 '결측' (Q14 사유) · MD 없음 · 큐는 다음으로",
+            res5 == "continue" and len(rows5) == 1 and rows5[0]["status"] == "missing" and "Q14" in rows5[0]["note"]
+            and not k1_run_dir(root5, r333, 1).exists() and k1.run_state(rows5, r333) == "missing")
         # MTK 클래스가 없는 판 → 어떤 잡도 시작하지 않는다 (새 루트 · 장부가 비어 있어야 한다)
         import ase.md.nose_hoover_chain as _nhc
         root4 = tmp / "camp4"

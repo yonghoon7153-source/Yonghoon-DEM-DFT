@@ -131,6 +131,19 @@ M = [
   '    if False:\n        rec["withheld_because"]'),
  ("판독 G1 실패", '    if extras.get("g1", {}).get("pass") is False:', "    if False:"),
  ("판독 G8 미완", '    if "g8" not in extras or extras["g8"].get("label") is None:', "    if False:"),
+ # ── 개정 3 (2026-12-01 저녁) — 결정 일곱 · Q14 · 결속 ──
+ ("Q14 두 번째 판정", "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]", "    discards = [float(eq_ps)]"),
+ ("Q14 한 번만 늘림", "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]",
+  "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR, float(eq_ps) * TRANSIENT_FACTOR ** 2]"),
+ ("Q14 못 함 판정", '        verdict = "not_possible"', '        verdict = "pass_after_doubling"'),
+ ("Q14 못 함 온도 안 풂", '    if r["group"] not in ("stage0", "pilot") and round(float(r["T_K"]), 2) in not_possible_temps(plan):', "    if False:"),
+ ("Q14 판독 못 함 빼기", "    if npT:                                              # 개정 3 Q14", "    if False:                                            # 개정 3 Q14"),
+ ("Q14 파일럿 버림 뒤 구간", '    m = th["t_ps"] > tr["discard_ps"] + 1e-9', '    m = th["phase"] == "prod"'),
+ ("결정 원장 id 결속", "    if len(hit) != 1:", "    if False:"),
+ ("카드 개정 3 결속", "    if card_q != tool_q:", "    if False:"),
+ ("열린 선택 나눔", '    dec = {k: v["value"] for k, v in choices.items() if v.get("status") == "결정"}', "    dec = {}"),
+ ("봉인 전 결속", '    if bad:\n        raise RefuseStart("결속 문제', '    if False:\n        raise RefuseStart("결속 문제'),
+ ("G8 이름표 글자", '        out["label"] = "DFT 대조 해상도 부족"', '        out["label"] = "DFT 대조 해상도 부족 (insufficient)"'),
  ("쓸 수 있는 시도만", '            if s_.get("usable") and (best is None or s_["attempt"] > best[1]["attempt"]):',
   '            if best is None or s_["attempt"] > best[1]["attempt"]:'),
 ]
@@ -153,6 +166,8 @@ M_DRIVER = [
  ("옛 경로 NPT 거부", '    if args.ensemble != "langevin_nvt":\n        raise SystemExit', '    if False:\n        raise SystemExit'),
  ("큐 잠금", "        if alive:\n            raise k1.RefuseStart(f\"{p}: 다른 큐", "        if False:\n            raise k1.RefuseStart(f\"{p}: 다른 큐"),
  ("② 블록 순서", '    if args.k1_block == "2" and not k1.block1_complete(plan, k1.read_ledger(root)):', "    if False:"),
+ ("Q14 못 함 건너뛰기", "        except k1.NotPossible as e:                      # 개정 3 Q14",
+  "        except ZeroDivisionError as e:                   # 개정 3 Q14"),
  ("죽은 연장 잘라 내기", "        if prev:                                         # 지난 연장이 죽었다",
   "        if False:                                        # 지난 연장이 죽었다"),
 ]
