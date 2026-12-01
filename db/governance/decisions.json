@@ -15263,6 +15263,67 @@
      "note": "카드 §1–3 + 규칙 초안 · 값 없음 · 반박 = agy (EV · 다음)"
     }
    ]
+  },
+  {
+   "id": "D-2026-12-01-li-tetra-site-occupancy-amend1",
+   "schema_version": 2,
+   "kind": "estimand_amendment",
+   "scope": "lpscl.li_site_occupancy.tetrahedral",
+   "slot": "li_tetra_site_occupancy_comp1_modelc",
+   "applies_to": {
+    "systems": [
+     "comp1",
+     "modelc"
+    ],
+    "tasks": [
+     "li_tetrahedral_site_occupancy"
+    ],
+    "methods": [
+     "uma-s-1p1-omat"
+    ],
+    "use_cases": [
+     "internal",
+     "mechanism_reading"
+    ]
+   },
+   "title": "③ 사면체 자리 카드 개정 1 — agy EW 반영 (G1b 골격 음이온 · modelc 2×2×1 분석 타일링 · G2 겹침 0 · q(r) Δt 고침 · 설정 대조 새/옛 런 · 판독 규칙 시드 3 + 하한 · 800/1000 K 100 ps · 교란 문장)",
+   "statement": "카드 키 '⏩_개정_1_EW_반영_2026_12_01' 이 내용이다 — 결과 전 · 판독 0 건. 원 결정 D-2026-12-01-li-tetra-site-occupancy 의 문구는 봉인 그대로 두고 이 개정이 덮는다.",
+   "rationale": "agy EW (GO 조건부 · P1 일곱) 를 칸마다 우리가 점검해 받아들였다 · 엇갈림 하나 (옛 modelc 궤적의 기록 규칙) 는 사용자가 정했다 · gabia 실측으로 800 · 1000 K 궤적이 100 ps 임이 드러났다.",
+   "decision_state": "proposed",
+   "record_kind": "estimand_amendment",
+   "results_seen": false,
+   "exploratory": true,
+   "card": "db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json",
+   "amends": "D-2026-12-01-li-tetra-site-occupancy",
+   "evidence": [
+    "kb/reviews/agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md",
+    "kb/reviews/claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md"
+   ],
+   "user_decisions_2026_12_01": {
+    "옛_런_기록": "기록 계보로 확인 (Recommended)",
+    "잡음_하한": "자료 규칙 (Recommended)"
+   },
+   "track": {
+    "name": "우리 DFT 기준선",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "_note": "proposed — 도구 고침 (결과 전 커밋) 뒤 사용자 비준을 받는다. 사용자가 이미 정한 두 칸은 user_decisions_2026_12_01 에 적었다.",
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "proposed",
+     "by": "claude",
+     "note": "agy EW 처분 + 사용자 결정 둘 (AskUserQuestion) 반영"
+    }
+   ]
   }
  ]
 }
