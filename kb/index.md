@@ -7,6 +7,8 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 479건)
+- 2026-12-02 · `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용) · 1 차 ZIP 보냄 12-02 (sha256 ad704c0d… · 1…
+- 2026-12-02 · `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기) · 도구 덧붙임 2 판 (결과 전 · 계산 0 건) · 지금 = gabi…
 - 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
@@ -25,8 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 프롬프트 — W_ad Ag–C|Li 계면 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 (S0b · B8a 덧붙이기 · 옛 S0 기록 허용 목록) 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO …
 - 2026-12-01 · `kb/reviews/agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 회신 (agy · ⚑보조) — W_ad Ag–C|Li 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 반박 · GO (조건부 · P1 둘 + P2 둘) · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…
 - 2026-12-01 · `kb/reviews/agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` — FD 프롬프트 — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 (열린 질문 일곱 · Q14 파일럿 과도 = 캠페인 멈춤 · Q23 과도 판정 2√2 × SE · 파일럿 100 ps) 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO …
-- 2026-12-01 · `kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` — FD 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 반박 · GO (조건부 · P1 하나 + P2 넷) · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…
-- 2026-12-01 · `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -564,7 +564,7 @@
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
 - `kb/projects/PRESENTATION_digital_twin_overview.md` — AI 계산 기반 스크리닝 플랫폼 — 발표용 종합 정리 (구: Digital Twin)
-- `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용)  (2026-12-01 · 진행 — 목록만 · hj01 끝나면 1 차 ZIP · 검사 덧붙임 ·…)
+- `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용)  (2026-12-02 · 1 차 ZIP 보냄 12-02 (sha256 ad704c0d… · 1…)
 - `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 개정 7 비준 (12-01 · 운영값 · 도구 지문 · 상한 230 …)
 - `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 도구 · 블록 준비 (결과 전 · 2 번 후보 이완 · 12 단계 결…)
 - `kb/projects/cascade_bundle3c_axis7_blocks_2026_12_01.md` — cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙여넣기 블록 (gabia 구조 받기 → bvlain CPU)  (2026-12-01 · 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0…)
@@ -627,7 +627,7 @@
 - `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자)  (2026-12-01 · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기)
 - `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)  (2026-12-01 · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …)
 - `kb/projects/symposium_2026_competitive_analysis.md` — 전지기술 심포지엄 2026 — 경쟁 좌표 분석 (이상욱 / 문장혁)
-- `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기)  (2026-12-01 · 도구 덧붙임 2 판 (결과 전 · 계산 0 건) · 지금 = gabi…)
+- `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기)  (2026-12-02 · 도구 덧붙임 2 판 (결과 전 · 계산 0 건) · 지금 = gabi…)
 - `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3  (2026-11-30 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…)
 - `kb/projects/wad_dem_reply_4_send_2026_09_25.md` — DEM 회신 4 — 발송본 (부탁 1 잔류 응력 PBE/PBE+D3 · 부탁 2 수용 · 한 기하 뜻 확인 요청 · Ag 격자상수·변형률)  (2026-09-25 · 발송본 — 1저자 발송 (2026-09-25) · 아래 구분선 이후를…)
 - `kb/projects/wad_dem_reply_5_send_2026_09_26.md` — wad_dem_reply_5_send_2026_09_26
@@ -751,4 +751,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 765개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 769개 (정본 목록: litdb/INDEX.md)

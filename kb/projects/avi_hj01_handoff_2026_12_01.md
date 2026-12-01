@@ -1,9 +1,9 @@
 ---
 title: AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용)
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [avi, video, handoff, hj01, tts, skill]
-status: 진행 — 목록만 · hj01 끝나면 1 차 ZIP · 검사 덧붙임 · TTS 비교 끝나면 2 차 ZIP
+status: 1 차 ZIP 보냄 12-02 (sha256 ad704c0d… · 131 MB · 804 파일) · 2 차 ZIP = 검사 덧붙임 · TTS 비교 끝나면
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -32,7 +32,7 @@ evidenceScope: user-original
 
 | 무엇 | 자리 (scratch) | 비고 |
 |---|---|---|
-| 최종 영상 · 썸네일 · 자막 | `avi_hj/work/hj01_lzo_interface/` 의 `hj01_lzo_interface_final.mp4` · `thumbnail.png` · `hj01.srt` · `description_draft.md` | 최종 = r12c (조수가 렌더 중 · 12-01 밤) |
+| 최종 영상 · 썸네일 · 자막 | `avi_hj/work/hj01_lzo_interface/` 의 `hj01_lzo_interface_r12.mp4` · `thumbnail_r12.png` · `hj01.srt` · `description_draft.md` | 최종 = r12 (637 s · sha256 3a129372…) · 옛 `…_final.mp4` = r9 (828b0d62…) |
 | 장면 · 시간표 · 대본 | 같은 폴더 `scenes.json` · `timeline.json` · `script.md` · `script_header.md` · `tts_typecast.tsv` · `tts_plain.txt` · `sources.md` · `brief.md` | `say` 칸 = 읽는 꼴 |
 | 음성 장부 · 검사 | `audio_in/typecast_ledger.json` · `qc_report_final.json` (r8 · r9 판도 같이) · `qa/` | 공개판 = Typecast 문정 · smart · 1.0 |
 | 점수표 | `rubric_hj01_r9_final.md` + 최종판 점수표 (조수가 낼 것) | 10 점 기준표 |
@@ -112,3 +112,4 @@ evidenceScope: user-original
 ## 기록
 
 - 2026-12-01 밤: 목록 작성 (hj01 = r12c 렌더 마무리 중 · 비교 환경 설치 시작).
+- 2026-12-02 00:4x: **1 차 ZIP 보냄** — `avi_hj01_handoff_zip1_2026_12_02.zip` · sha256 `ad704c0d36acb960ef9955fdc140c7cc94dca40dc9725520c0bb4dd88dfb4116` · 804 파일 (A 278 · B 197 · C 324) · 뺀 것은 ZIP 안 `SKIPPED.tsv` · hj01 최종 = r12 (`3a129372…` · 637 s) · 빌더 = scratch `handoff_scripts/build_zip1.py` (2 차도 같은 꼴).
