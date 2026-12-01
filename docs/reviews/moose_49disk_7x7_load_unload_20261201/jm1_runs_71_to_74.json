@@ -1,12 +1,12 @@
 {
   "rule_ref": "docs/reviews/suyoung_u6c_force_rule_20261122/rule.json",
-  "note": "Exact union-of-native-samples piecewise-linear L_inf metric on monotone loading branch only.",
+  "note": "Deduplicated native displacement union, piecewise-linear L_inf on monotone loading branch. Cross-size Phi pairs are descriptive references outside rule.json.",
   "pairs": {
-    "71_7x7_m20_vs_55_2x2_m26_full_Phi_078_095": {
+    "71_7x7_m20_vs_55_2x2_m26_ref_outside_rule_Phi_078_095": {
       "x_axis": "phi",
       "support_min": 0.78,
       "support_max": 0.95,
-      "n_samples": 297,
+      "n_samples": 295,
       "max_abs_diff_MPa": 0.023608,
       "max_abs_fine_MPa": 0.511972,
       "rel_err_pct": 4.6112,
@@ -15,7 +15,7 @@
       "worst_coarse_MPa": 0.366133,
       "worst_fine_MPa": 0.389741
     },
-    "71_7x7_m20_vs_55_2x2_m26_Phi_078_084": {
+    "71_7x7_m20_vs_55_2x2_m26_ref_outside_rule_Phi_078_084": {
       "x_axis": "phi",
       "support_min": 0.78,
       "support_max": 0.84,
@@ -28,11 +28,11 @@
       "worst_coarse_MPa": 0.141172,
       "worst_fine_MPa": 0.154444
     },
-    "71_7x7_m20_vs_66_7x7_m20_checkpoint_equiv": {
+    "71_7x7_m20_vs_66_7x7_m20_dt_history_repro": {
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.08698,
-      "n_samples": 232,
+      "n_samples": 201,
       "max_abs_diff_MPa": 0.003525,
       "max_abs_fine_MPa": 0.341979,
       "rel_err_pct": 1.0309,
@@ -41,11 +41,11 @@
       "worst_coarse_MPa": 0.237322,
       "worst_fine_MPa": 0.240847
     },
-    "71_7x7_m20_vs_72_7x7_m26_c1e6_full_0_27p8mm": {
+    "71_7x7_m20_vs_72_7x7_m26_c1e6_full_0_27p805mm": {
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.027805,
-      "n_samples": 114,
+      "n_samples": 111,
       "max_abs_diff_MPa": 0.011274,
       "max_abs_fine_MPa": 0.138812,
       "rel_err_pct": 8.1218,
@@ -54,11 +54,11 @@
       "worst_coarse_MPa": 0.129184,
       "worst_fine_MPa": 0.11791
     },
-    "71_7x7_m20_vs_72_7x7_m26_c1e6_prebuckle_0_27p5mm": {
+    "71_7x7_m20_vs_72_7x7_m26_c1e6_sub_0_27p132mm": {
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.027132,
-      "n_samples": 100,
+      "n_samples": 97,
       "max_abs_diff_MPa": 0.009567,
       "max_abs_fine_MPa": 0.124819,
       "rel_err_pct": 7.6644,
@@ -67,11 +67,24 @@
       "worst_coarse_MPa": 0.106772,
       "worst_fine_MPa": 0.097205
     },
+    "71_7x7_m20_vs_72_7x7_m26_c1e6_sub_0_22mm": {
+      "x_axis": "u",
+      "support_min": 0.0,
+      "support_max": 0.021879,
+      "n_samples": 72,
+      "max_abs_diff_MPa": 0.008305,
+      "max_abs_fine_MPa": 0.095655,
+      "rel_err_pct": 8.6824,
+      "pass_5pct_rule_J_M1": false,
+      "worst_x": 0.021879,
+      "worst_coarse_MPa": 0.10396,
+      "worst_fine_MPa": 0.095655
+    },
     "71_7x7_m20_vs_73_7x7_m26_c1e5_nl35": {
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.023638,
-      "n_samples": 96,
+      "n_samples": 93,
       "max_abs_diff_MPa": 0.061349,
       "max_abs_fine_MPa": 0.174386,
       "rel_err_pct": 35.18,
@@ -84,7 +97,7 @@
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.022329,
-      "n_samples": 98,
+      "n_samples": 95,
       "max_abs_diff_MPa": 0.013967,
       "max_abs_fine_MPa": 0.099345,
       "rel_err_pct": 14.0589,
@@ -93,7 +106,7 @@
       "worst_coarse_MPa": 0.105753,
       "worst_fine_MPa": 0.091786
     },
-    "74_7x7_m26_hht30_vs_72_7x7_m26_hht05": {
+    "74_7x7_m26_hht30_nl35_vs_72_7x7_m26_hht05_nl22": {
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.022329,
