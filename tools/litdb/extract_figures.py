@@ -34,6 +34,11 @@ digest(`litdb/papers/<slug>.md`) 본문에 `Fig. 5e` 같은 언급이 나오면 
     그림 안 범례 · 그래픽과 12 pt 넘게 떨어진 라벨 줄은 여전히 경계로 읽혀 그림이 잘릴 수 있다.
   · 한 단 캡션 + 쪽 폭 그림 (Nature 꼴) 은 옆 단 그래픽으로 넓히지만 (`_widen_across`), 옆 단이 본문이거나 다른 캡션의 영역이면
     넓히지 않는다 · 그래픽 없이 글만 있는 옆 단 그림 조각 · 쪽 끝까지 번진 조각은 못 넣는다.
+  · 쪽 위 · 아래 9 % 띠의 짧은 글은 그림 그래픽이 그 높이까지 와 있으면 그림 안 글로 본다 (`_band_reach`) — 잘린 그림의 배치
+    사각형이 보이는 것보다 크면 러닝헤드도 그림 글로 볼 수 있고, 그래픽보다 위에 따로 떠 있는 띠 안 기호는 여전히 잘린다.
+  · 그림 · 도식은 그림이 캡션 단보다 12 pt 넘게 안쪽이면 그 쪽을 그래픽 + 그림 안 짧은 글 + 거기 붙은 가는 선 (축 틀 · 눈금 ·
+    괘선 · `_tight_extent`) 에 맞춰 자른다 — 그 바깥에 있는 긴 문장 꼴 그림 글 (산문으로 읽히는 범례) · 그림에 안 붙은 가는 선은
+    잘린다 · 표는 종전대로 캡션 단 폭이다.
   · 캡션과 그림이 다른 쪽인 배치 · 두 쪽에 걸친 표 · 그림 · docx SI 는 손 크롭이다 (manual_crop 표지).
 
 usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자동으로 짝지어 준다)
@@ -334,15 +339,24 @@ def graphics(page):
     ck = (page.parent.name, page.number)
     if ck in _GCACHE:
         return _GCACHE[ck]
-    out = []
+    out, thin = [], []
     for it in page.get_image_info():
         out.append(("img", fitz.Rect(it["bbox"])))
     for d in page.get_drawings():
         r = fitz.Rect(d["rect"])
         if r.width > 1.5 and r.height > 1.5:   # 밑줄·괘선 같은 1픽셀 요소 제외
             out.append(("draw", r))
+        elif r.width > 1.5 or r.height > 1.5:  # 가는 선 (축 틀 · 눈금 · 표 괘선) — 그래픽엔 안 넣고 tight 가로 범위에만 쓴다
+            thin.append(r)
     _GCACHE[ck] = out
+    _GCACHE[("thin",) + ck] = thin
     return out
+
+
+def _thin_lines(page):
+    """이 쪽의 가는 선 (한 변 ≤ 1.5 pt · 다른 변 > 1.5 pt) bbox 들 — `graphics` 가 그래픽에서 뺀 것 (같은 get_drawings 한 번 · 같은 캐시)."""
+    graphics(page)
+    return _GCACHE.get(("thin", page.parent.name, page.number), [])
 
 
 def band_overlap(a, b):
@@ -704,7 +718,83 @@ def _widen_across(u, rect, gfx, blocks, pr, cap, fig=None, margin=6.0, gap=WIDEN
     return w, added, f"넓힘 x {u.x0:.0f}–{u.x1:.0f} → {w.x0:.0f}–{w.x1:.0f} (옆 단 그래픽 {len(added)})"
 
 
-def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None):
+def _band_reach(blocks, w, pr, cap, up, fig):
+    """머리글 · 꼬리글 띠 (쪽 위 · 아래 9 %) 의 **짧은 경계 블록** 중 그림 그래픽 합 w 가 닿은 것 → {bbox} (그림 안 글로 돌린다).
+
+    ⛔⛔ 2026-12-01 저녁 (lu2024 *Nature* 재크롭 · 사용자 랩 기계 `--why --why_key f1 · f2 · f4`): 러닝헤드가 **없는** 쪽
+      (그림이 쪽 위 여백에서 바로 시작) 에서 패널 제목 · 기호 · 눈금 ('Vehicular mechanism a b c Structural mechanism' ·
+      '100' · 'a b' · 'MBO') 이 **맨 바깥 줄**이라 `_figure_text` ② (그보다 바깥에 다른 글이 있어야 한다) 를 못 넘어
+      러닝헤드로 남았다 → 경계 y 65 · 68 · 59 에서 잘려 위 10–20 pt (패널 기호 · 맨 윗줄) 가 빠졌다. 그때 캡션 위 그래픽 합은
+      이미 y 61 · 60 · 50 까지 올라와 있었다.
+    무엇을 돌리나: 띠 안 · 캡션의 그림 쪽 · 캡션 · 낱말 수 산문 꼴 (≥ 8 낱말 · 본문 첫 줄일 수 있다) 이 아닌 블록 중
+      w 와 가로로 겹치거나 WIDEN_GAP (24 pt) 안에 붙어 있고 (패널 기호 'a' 는 축 틀 **왼쪽**에 붙는다 · lu2024 f2 꼴)
+      w 가 그 블록의 세로 범위까지 들어온 것 (위 띠: w.y0 < 블록 아래 끝 · 아래 띠: w.y1 > 블록 위 끝).
+      진짜 러닝헤드는 그림이 그 **아래에서** 시작한다 (w.y0 ≥ 머리글 아래 끝) — 그대로 경계다.
+    w 에는 쪽만 한 그래픽 (PAGE_GFX · 쪽 틀 · 배경 · 스캔 한 장) 을 안 넣는다 (`_side_rect` 가 거른다).
+    ⛔ 못 하는 것: 그래픽 bbox 가 보이는 것보다 큰 (잘린 그림의 배치 사각형 · 쪽만 하지는 않은) 쪽에서는 러닝헤드도 닿은 것으로 본다 ·
+      그래픽보다 위에 따로 떠 있는 띠 안 기호 (그래픽 합이 안 닿는다) 는 그대로 경계다.
+    """
+    z = 0.09 * pr.height
+    out = set()
+    for b in blocks:
+        key = tuple(b[:4])
+        if fig and key in fig:
+            continue
+        t = " ".join((b[4] or "").split())
+        if not t or is_caption(t) or (len(t.split()) >= 8 and len(t) >= 45):
+            continue
+        if up:
+            if not (b[3] <= pr.y0 + z and b[3] <= cap[1] + 1 and w.y0 < b[3] - 0.5):
+                continue
+        elif not (b[1] >= pr.y1 - z and b[1] >= cap[3] - 1 and w.y1 > b[1] + 0.5):
+            continue
+        if b[2] >= w.x0 - WIDEN_GAP and b[0] <= w.x1 + WIDEN_GAP:   # 가로로 겹치거나 바로 옆 (패널 기호는 축 틀 왼쪽에 붙는다)
+            out.add(key)
+    return out
+
+
+TIGHT_GAP = 12.0          # pt — 그래픽 (+ 그림 안 글) 이 캡션 단 가장자리보다 이만큼 넘게 안쪽이면 그 쪽은 그림에 맞춰 자른다
+PAGE_GFX = 0.9            # 쪽 넓이의 이만큼 넘는 그래픽 (쪽 틀 · 배경 · 스캔 한 장) 은 머리글 띠 닿음 판정 (`_band_reach`) 에 안 쓴다
+
+
+def _tight_extent(page, u, blocks, pr, fig, ox0, ox1, y_lo, y_hi, gap=2.0):
+    """tight 가로 범위 → Rect. u (그래픽 + 그림 안 글) 에 **종전 크롭에 보이던 그림 조각** 을 더한다 — 가로로 줄여도 안 잘리게.
+
+    ⛔ 2026-12-01 밤 (tight 를 inbox 43 편에 dry 로 돌리고 옛 크롭에서 빠진 띠를 픽셀로 대조 · 바뀐 크롭 360 중 5 에 잉크):
+      ① 가는 선 — `graphics` 가 1.5 pt 문턱으로 뺀 축 틀 · 눈금 · 표 괘선이 잘렸다 (becker2026 SI Fig. S9 오른쪽 축 틀 x 409 ·
+         shen2026 SI Fig. S2 · S3 x 축 끝 · lee2020 SI Fig. S11 표 괘선 끝).
+      ② 반 넘게 안 든 그림 안 글 — 누운 축 제목 'Coulombic efficiency' (wang2020 Fig. 2 · 크롭 안 49 %) 가 잘렸다.
+    무엇을 더하나 (종전 가로 범위 ox0–ox1 를 넘지 않는다):
+      ① 크롭 (세로 y_lo–y_hi · 가로 ox0–ox1) 에 걸치는 가는 선 중 지금 범위에 gap (2 pt) 안으로 닿는 것 (크롭으로 잘라서) —
+         더 닿는 게 없을 때까지 (축 틀 아래 선 → 오른쪽 세로선 → 눈금). 그림에서 떨어진 쪽 세로줄 (Nature 꼴 x ≈ 36) 은 안 닿아서 안 든다
+         (닿는 쪽 · 단 사이 줄이 들어도 종전 범위까지다 — 덜 줄일 뿐 더 넓히지 않는다).
+      ② 경계가 아닌 글 (산문 · 캡션 · 머리글 띠 · 경계 블록이 아닌 것) 중 세로 범위에 걸치는 것 — 반 넘게 안 들어도.
+    ⛔ 못 하는 것: 세로 범위는 안 바꾼다 (위 · 아래로 삐져나온 축 틀 선은 종전처럼 잘릴 수 있다) · 산문 꼴 (≥ 8 낱말) 그림 안 글 ·
+      가는 선이 아닌 그래픽 중 `_side_rect` 의 겹침 문턱 (12 %) 을 못 넘은 것은 모른다.
+    """
+    # ⚠ 좌표로 넓힌다 — 두께 0 인 선의 Rect 는 비어 있어서 `|=` 가 무시한다 (그대로 두면 아무것도 안 더하고 루프가 안 끝난다)
+    ex0, ey0, ex1, ey1 = u.x0, u.y0, u.x1, u.y1
+    for b in blocks:
+        if is_prose(b, pr, fig):
+            continue
+        bx0, by0, bx1, by1 = b[:4]
+        if by1 > y_lo + 1 and by0 < y_hi - 1 and bx1 > ox0 and bx0 < ox1:
+            ex0, ey0 = min(ex0, max(bx0, ox0)), min(ey0, max(by0, y_lo))
+            ex1, ey1 = max(ex1, min(bx1, ox1)), max(ey1, min(by1, y_hi))
+    # 종전 범위 밖으로 뻗은 선 (단 끝을 넘는 x 축 선) 도 버리지 않고 **잘라서** 넣는다 — 버리면 안쪽 토막까지 잘린다
+    lines = [(max(r.x0, ox0), max(r.y0, y_lo), min(r.x1, ox1), min(r.y1, y_hi)) for r in _thin_lines(page)
+             if r.y1 >= y_lo and r.y0 <= y_hi and r.x1 >= ox0 and r.x0 <= ox1]
+    grow = True
+    while grow:                                   # 끝남: 선마다 한 번 들면 (잘린 좌표라) 다시 조건을 못 맞춘다 · e 는 늘기만 한다
+        grow = False
+        for lx0, ly0, lx1, ly1 in lines:
+            if (lx0 < ex0 or lx1 > ex1) and lx1 >= ex0 - gap and lx0 <= ex1 + gap and ly1 >= ey0 - gap and ly0 <= ey1 + gap:
+                ex0, ey0, ex1, ey1 = min(ex0, lx0), min(ey0, ly0), max(ex1, lx1), max(ey1, ly1)
+                grow = True
+    return fitz.Rect(ex0, ey0, ex1, ey1)
+
+
+def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None, tight=False):
     """캡션 기준 위(up=True)/아래 영역 → (rect, 이미지수, 벡터수).
 
     세로 경계는 "같은 단(column)에서 가장 가까운 **본문 문단**" — 위에 다른 그림의
@@ -712,31 +802,39 @@ def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None):
     2026-12-01: 그림 안 글 (라벨 줄 · 머리글 띠의 패널 기호 · `_figure_text`) 은 경계로 안 쓰고 크롭에 넣는다 ·
       캡션 단 밖으로 이어진 그림은 옆 단까지 넓힌다 (`_widen_across`). tables = 이 쪽의 표 검출 영역 (그 안 글은 늘 경계) ·
       diag = dict 를 주면 경계 · 그림 안 글 · 넓힘 사유를 채운다 (`--why`).
+    2026-12-01 저녁 (lu2024 재크롭에 남은 결함 둘):
+      · 머리글 띠의 짧은 블록에 그림 그래픽 합이 닿아 있으면 그림 안 글로 돌리고 경계 · 영역 · 그래픽을 **한 번 더** 잡는다 (`_band_reach`).
+      · tight (그림 · 도식 · region_for 가 켠다) — 그래픽 + 그림 안 글 (+ 거기 붙은 가는 선 · `_tight_extent`) 이 캡션 단
+        가장자리보다 TIGHT_GAP 넘게 안쪽이면 그 쪽은 그림에 맞춰 자른다. 종전엔 크롭이 늘 캡션 단 폭을 품어서
+        Nature 꼴 (캡션 x 40 · 그림 x 101–108) 에서 빈 왼쪽 여백과 쪽 세로줄 (x ≈ 34–40) 이 딸려 왔다.
+        종전보다 넓어지는 일은 없다 · 표 (글이 대부분 · 꺼 둔다) 는 종전 그대로.
     """
     x0, y0, x1, y1 = cap[:4]
     band, pr = (x0, x1), page.rect
     gk = graphics(page)
     fig = _figure_text(blocks, [r for _k, r in gk], pr, up=up, tables=tables)
-    if up:
-        lim, who = _up_bound(cap, blocks, pr, fig)
-        rect = fitz.Rect(x0, lim + 2, x1, y0 - 2)
-    else:
-        lim, who = _down_bound(cap, blocks, pr, fig)
-        rect = fitz.Rect(x0, y1 + 2, x1, lim - 2)
-    if diag is not None:
-        diag.update(lim=lim, by=who, widen=None, fig_all=fig,
-                    fig=[b for b in blocks if tuple(b[:4]) in fig
-                         and band_overlap(band, (b[0], b[2])) > 0.45
-                         and ((b[3] <= y0 + 1) if up else (b[1] >= y1 - 1))])
-    if rect.height < 36:
-        return None, 0, 0
-    # ⚠ 분모를 그래픽 넓이로만 잡으면 **스캔본**에서 무너진다 (2026-08-06 실측, Thornton 1998):
-    #   스캔 PDF 는 쪽 전체가 이미지 1장이라, 그림 영역이 아무리 맞아도 "쪽 넓이의 12%"를
-    #   못 넘으면 '그래픽 없음' 으로 버려진다 — 10장 중 7장이 그렇게 날아갔다.
-    #   둘 중 **작은 쪽** 기준으로 본다: 큰 그래픽이 영역을 덮는 경우도 통과한다.
-    hit = [(k, r) for k, r in gk if r.intersects(rect) and
-           (r & rect).get_area() > 0.12 * min(r.get_area(), rect.get_area())]
-    if hit:
+    for again in (False, True):
+        if up:
+            lim, who = _up_bound(cap, blocks, pr, fig)
+            rect = fitz.Rect(x0, lim + 2, x1, y0 - 2)
+        else:
+            lim, who = _down_bound(cap, blocks, pr, fig)
+            rect = fitz.Rect(x0, y1 + 2, x1, lim - 2)
+        if diag is not None:
+            diag.update(lim=lim, by=who, widen=None, fig_all=fig,
+                        fig=[b for b in blocks if tuple(b[:4]) in fig
+                             and band_overlap(band, (b[0], b[2])) > 0.45
+                             and ((b[3] <= y0 + 1) if up else (b[1] >= y1 - 1))])
+        if rect.height < 36:
+            return None, 0, 0
+        # ⚠ 분모를 그래픽 넓이로만 잡으면 **스캔본**에서 무너진다 (2026-08-06 실측, Thornton 1998):
+        #   스캔 PDF 는 쪽 전체가 이미지 1장이라, 그림 영역이 아무리 맞아도 "쪽 넓이의 12%"를
+        #   못 넘으면 '그래픽 없음' 으로 버려진다 — 10장 중 7장이 그렇게 날아갔다.
+        #   둘 중 **작은 쪽** 기준으로 본다: 큰 그래픽이 영역을 덮는 경우도 통과한다.
+        hit = [(k, r) for k, r in gk if r.intersects(rect) and
+               (r & rect).get_area() > 0.12 * min(r.get_area(), rect.get_area())]
+        if not hit:
+            break
         u = hit[0][1]
         for _k, r in hit[1:]:
             u |= r
@@ -744,6 +842,17 @@ def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None):
         w, added, note = _widen_across(u, rect, gk, blocks, pr, cap, fig, margin)
         if diag is not None:
             diag["widen"] = note
+        # 닿음 판정은 **자르지 않은** 그래픽 합으로 (넓힘의 w 는 단 경계에서 잘려 있다) · 쪽만 한 그래픽 (쪽 틀 · 배경 · 스캔 한 장) 은
+        #   빼고 — 그게 들면 띠의 모든 글이 닿는다 (alharbi2026 preprints.org 쪽 틀 0–595 × 0–842 → 쪽 번호 '3 of 34' 가 크롭에 들었다)
+        g_all = fitz.Rect()
+        for _k, r in hit + added:
+            if r.get_area() < PAGE_GFX * pr.get_area():
+                g_all |= r
+        reach = set() if again or g_all.is_empty else _band_reach(blocks, g_all, pr, cap, up, fig)
+        if not reach:
+            break
+        fig = fig | reach                              # 머리글 띠의 그림 글 → 경계 · 영역 · 그래픽을 다시 잡는다 (한 번만)
+    if hit:
         hit, u = hit + added, w
         # 그림 안의 짧은 텍스트(축 라벨·범례)도 그림의 일부다 — 안 넣으면 잘려 나간다
         #   (넓힌 옆 단의 라벨은 넓힌 그래픽의 세로 범위 근처 것만 — 옆 단의 짧은 소제목이 딸려 오지 않게)
@@ -764,8 +873,13 @@ def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None):
         # (2026-08-06 kraft2017 fig_S1 실측: 위쪽 절반이 여백).
         y_lo = max(u.y0 - margin, (lim + 2) if up else (y1 + 2))
         y_hi = min(u.y1 + margin, (y0 - 2) if up else (lim - 2))
-        rect = fitz.Rect(min(rect.x0, u.x0) - margin, y_lo,
-                         max(rect.x1, u.x1) + margin, y_hi) & pr
+        # 가로: 종전엔 캡션 단 폭을 늘 품었다 (빈 여백 · 쪽 세로줄). tight 면 그림이 단 가장자리보다 TIGHT_GAP 넘게 안쪽인 쪽만
+        #   그림 (그래픽 + 그림 안 글 + 거기 붙은 가는 선 · `_tight_extent`) 에 맞춘다 — 종전 범위 (ox0–ox1) 보다 넓어지지 않는다.
+        ox0, ox1 = min(rect.x0, u.x0), max(rect.x1, u.x1)
+        e = _tight_extent(page, u, blocks, pr, fig, ox0, ox1, y_lo, y_hi) if tight else u
+        cx0 = e.x0 if tight and e.x0 - rect.x0 > TIGHT_GAP else ox0
+        cx1 = e.x1 if tight and rect.x1 - e.x1 > TIGHT_GAP else ox1
+        rect = fitz.Rect(cx0 - margin, y_lo, cx1 + margin, y_hi) & pr
     ks = [k for k, _r in hit]
     return (rect if rect.height >= 36 else None), ks.count("img"), ks.count("draw")
 
@@ -884,10 +998,10 @@ def region_for(page, cap, kind, blocks, tables=(), min_draw=6, stop_y=1e9,
             return r, 1, 0
         return _side_rect(page, cap, blocks, up=False, tables=tables)
 
-    r, ni, nd = _side_rect(page, cap, blocks, up=True, tables=tables)
+    r, ni, nd = _side_rect(page, cap, blocks, up=True, tables=tables, tight=True)
     if r is not None and (ni or nd >= min_draw):
         return r, ni, nd
-    r2, ni2, nd2 = _side_rect(page, cap, blocks, up=False, tables=tables)
+    r2, ni2, nd2 = _side_rect(page, cap, blocks, up=False, tables=tables, tight=True)
     if r2 is not None and (ni2 or nd2 >= min_draw):
         return r2, ni2, nd2
     r3, ni3, nd3 = _beside_rect(page, cap, blocks)      # 옆캡션 (위·아래가 다 비었을 때만 · 2026-09-27)
@@ -2080,8 +2194,8 @@ def why(slug, pdfs, key=None):
                     continue
                 cr, captxt = merge_caption(blocks, cap)
                 du, dw = {}, {}
-                up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du)
-                dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw)
+                up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du, tight=kind != "table")
+                dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw, tight=kind != "table")
                 ok = (up is not None and (ui or ud >= 6)) or (dn is not None and (di or dd >= 6))
                 print(f"  p{pno+1} {k}{' (SI캡션)' if cap_si else ''} "
                       f"{'OK' if ok else '⛔'}")
@@ -3129,6 +3243,118 @@ def selftest():
                                                       p.insert_textbox(fitz.Rect(40, 320, 540, 350), NCAP, fontsize=7))))
         chk("⛔음성③: 맨 바깥 줄 (러닝헤드) 은 그림이 바로 밑에 붙어 있어도 경계 — 크롭에 안 든다 (y0 ≥ 33)",
             b13 is not None and b13[1] >= 33)
+
+        # (l) 2026-12-01 저녁 — lu2024 재크롭에 남은 결함 둘 (사용자 랩 기계 --why f1 · f2 · f4 좌표로 다시 짠 쪽)
+        #     러닝헤드 없음 · 그림이 쪽 위 여백 (y 50) 에서 시작 · 캡션 = 왼쪽 단 (x 40) · 그래픽은 x 114 부터 · 쪽 세로줄 x 36.
+        def _lu_top(p, head=None, gtop=50):
+            p.draw_line((36, 40), (36, 760), color=(0.3, 0.3, 0.3), width=0.8)      # 쪽 세로줄 (그래픽 아님 · 렌더엔 보인다)
+            if head:
+                p.insert_text((114, 48), head, fontsize=8)                        # 진짜 러닝헤드 (맨 바깥 줄)
+            p.insert_text((100, gtop + 9), "a", fontsize=10)                       # 패널 기호 — 맨 바깥 줄 · 머리글 띠
+            p.insert_text((273, gtop + 16), "100", fontsize=6)                     # 눈금 — 머리글 띠 · 그래픽과 같은 높이
+            p.insert_text((300, gtop + 9), "b", fontsize=10)
+            p.draw_rect(fitz.Rect(114, gtop + 10, 290, 250), color=(0, 0, 0), width=1.0)   # a 의 축 틀 (벡터)
+            p.draw_rect(fitz.Rect(310, gtop, 500, 250), color=(0, 0, 0), width=1.0)        # b
+            p.insert_text((110, 170), "Ionic conductivity", fontsize=7, rotate=90)  # 그래픽 왼쪽의 누운 축 제목
+            _img(p, (114, 270, 290, 520)); _img(p, (310, 270, 500, 520))           # 아래 패널
+            p.insert_textbox(fitz.Rect(40, 540, 296, 618), NCAP, fontsize=7)        # 캡션 = 왼쪽 단만
+            p.insert_textbox(fitz.Rect(305, 540, 555, 760), PROSE * 2, fontsize=8)  # 오른쪽 단 본문
+
+        lt = _crop(_doc("lu_top.pdf", _lu_top))
+        dl = fitz.open(_doc("lu_top_probe.pdf", _lu_top)); pl = dl[0]; bl = page_blocks(pl)
+        crt = tuple(merge_caption(bl, [x for x in bl if is_caption(x[4])][0])[0])
+        lim_old = _up_limit(crt, bl, pl.rect, _figure_text(bl, [r for _k, r in graphics(pl)], pl.rect, up=True))
+        dl.close()
+        chk("재현 확인: 러닝헤드 없는 쪽에서 맨 바깥 줄 (패널 기호 · 눈금 '100') 이 머리글로 남는다 — 첫 바퀴 경계 y ≈ 66 (lu2024 f2 의 68 꼴)",
+            60 < lim_old < 70)
+        chk("★결함 A: 그래픽 합이 닿은 머리글 띠 블록은 그림 안 글 — 크롭 위 끝 ≤ 50 (패널 기호 · 맨 윗줄 포함 · 고치기 전 ≈ 68)",
+            lt is not None and lt[1] <= 50)
+        chk("★결함 B: 그림이 캡션 단보다 안쪽이면 그 쪽은 그림에 맞춘다 — 크롭 x0 ≈ 94 (그래픽 114 · 누운 축 제목 104 · 기호 100 · "
+            "고치기 전 34 = 빈 여백 + 쪽 세로줄 x 36)",
+            lt is not None and 88 < lt[0] <= 100 and lt[2] > 495)
+        lh = _crop(_doc("lu_top_head.pdf", lambda p: _lu_top(p, head="Nature | Vol 627 | 7 March 2024", gtop=58)))
+        chk("⛔음성 A: 그림이 **아래에서** 시작하는 진짜 러닝헤드 (y 41–50 · 그래픽 58 부터) 는 그대로 경계 — 크롭에 안 든다 (y0 ≥ 50)",
+            lh is not None and lh[1] >= 50)
+        lr = _crop(_doc("lu_longrh.pdf", lambda p: (
+            p.insert_text((40, 48), "Article | Electro-chemo-mechanics of lithium in solid state batteries", fontsize=8),
+            _img(p, (52, 44, 290, 300)),                       # 배치 사각형이 러닝헤드 높이까지 올라온 그림 (잘린 그림 꼴)
+            p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7))))
+        chk("⛔음성 A 산문 꼴: 낱말 8 개 이상 긴 머리글 줄 (긴 러닝헤드 · 본문 첫 줄) 은 그래픽 bbox 가 닿아도 경계 — 크롭에 안 든다 (y0 ≥ 49)",
+            lr is not None and lr[1] >= 49)
+        pf = _crop(_doc("lu_pageframe.pdf", lambda p: (
+            p.draw_rect(fitz.Rect(0, 0, 595, 791), color=(0.6, 0.6, 0.6), width=0.5),   # 쪽만 한 틀 (그래픽 하나 · preprints.org 꼴)
+            p.insert_text((280, 45), "3 of 34", fontsize=8),                          # 쪽 번호 — 머리글 띠
+            _img(p, (101, 75, 494, 300)),
+            p.insert_textbox(fitz.Rect(40, 320, 555, 360), NCAP, fontsize=7))))
+        chk("⛔음성 A 쪽만 한 그래픽: 쪽 틀 · 배경 (alharbi2026 preprints.org 실측 0–595 × 0–842) 이 띠에 닿는 건 닿음이 아니다 — "
+            "쪽 번호 '3 of 34' 는 그대로 경계 (y0 ≥ 46)", pf is not None and pf[1] >= 46)
+        near = _crop(_doc("lu_near.pdf", lambda p: (_img(p, (48, 60, 290, 300)),
+                                                     p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7))))
+        chk("⛔음성 B: 그림이 캡션 단 가장자리 TIGHT_GAP (12 pt) 안이면 종전 그대로 (x0 = 캡션 x0 − 6 = 34) — 크롭이 출렁이지 않게",
+            near is not None and abs(near[0] - 34) < 0.5)
+        mid = _crop(_doc("lu_mid.pdf", lambda p: (_img(p, (150, 60, 400, 300)),
+                                                   p.insert_textbox(fitz.Rect(40, 320, 555, 360), NCAP, fontsize=7))))
+        chk("★결함 B 양쪽: 쪽 폭 캡션 아래 가운데 그림 (x 150–400) 은 양쪽 다 그림에 맞춘다 — 크롭 x 144–406 (종전 34–561)",
+            mid is not None and abs(mid[0] - 144) < 0.5 and abs(mid[2] - 406) < 0.5)
+        dt = fitz.open(); tpg = dt.new_page(width=595, height=791)
+        tpg.insert_image(fitz.Rect(150, 60, 400, 300), pixmap=_pix(), keep_proportion=False)
+        tpg.insert_textbox(fitz.Rect(40, 320, 555, 360), "Table 3. A synthetic table caption over a narrow grid.", fontsize=8)
+        tb = page_blocks(tpg)
+        tcap = tuple(merge_caption(tb, [x for x in tb if is_caption(x[4])][0])[0])
+        _GCACHE.clear()
+        r_t = _side_rect(tpg, tcap, tb, up=True)[0]                 # 표 경로 (tight 꺼짐 · 기본값)
+        r_f = _side_rect(tpg, tcap, tb, up=True, tight=True)[0]
+        dt.close()
+        chk("⛔음성 B 표: tight 를 안 켠 길 (표 · 기본값) 은 종전처럼 캡션 단 폭을 품는다 — 표 글 칸이 잘리지 않게",
+            r_t is not None and r_f is not None and r_t.x0 < 40 and r_f.x0 > 140)
+        # tight 를 inbox 43 편에 돌려 옛 크롭에서 빠진 띠를 픽셀로 대조했더니 5 곳에서 그림 조각이 잘렸다 (`_tight_extent`)
+        def _box(p, stray=False, long_=False):
+            # becker2026 SI Fig. S9 꼴: 상자 그림 (그래픽) 둘레의 축 틀 · 오른쪽 눈금이 가는 선뿐 · 캡션은 쪽 폭
+            _img(p, (200, 120, 250, 280)); _img(p, (330, 140, 390, 290))
+            xb = 580 if long_ else 420                                              # long_: 아래 축 선이 캡션 단 끝 (555) 너머까지
+            for a_, b_ in (((180, 95), (420, 95)), ((180, 300), (xb, 300)), ((180, 95), (180, 300)), ((420, 95), (420, 300))):
+                p.draw_line(a_, b_, color=(0, 0, 0), width=0.6)                     # 축 틀 (가는 선 넷)
+            for yy in (120, 160, 200, 240, 280):
+                p.draw_line((415, yy), (420, yy), color=(0, 0, 0), width=0.6)       # 오른쪽 눈금 (틀에 붙은 짧은 선)
+            for yy, t in ((100, "6"), (200, "3"), (298, "0")):
+                p.insert_text((168, yy), t, fontsize=7)                            # 왼쪽 눈금 글
+            if stray:
+                p.draw_line((60, 90), (60, 310), color=(0, 0, 0), width=0.6)        # 그림에 안 붙은 세로줄 (캡션 단 안)
+            p.insert_textbox(fitz.Rect(40, 320, 555, 380), "Figure S9. Aspect ratio (height / width) of the Li grains plated "
+                             "on each interlayer, measured on cross-sections after the first plating step; boxes show the "
+                             "quartiles and whiskers 1.5 IQR.", fontsize=8)
+        bx = _crop(_doc("lu_box.pdf", _box), "fS9")
+        chk("★tight 가는 선 (becker2026 SI Fig. S9 꼴): 그래픽 밖의 축 틀 · 오른쪽 눈금 (가는 선) 은 크롭 안 — x1 ≥ 425 (틀 420 + 6) · "
+            "왼쪽은 그래도 줄인다 (x0 ≈ 162 · 종전 34)", bx is not None and bx[2] >= 425 and 150 < bx[0] < 170)
+        bs = _crop(_doc("lu_box_stray.pdf", lambda p: _box(p, stray=True)), "fS9")
+        chk("⛔음성 tight 가는 선: 그림에 안 닿는 세로줄 (x 60 · 캡션 단 안) 은 안 넣는다 — x0 는 그대로 ≈ 162",
+            bs is not None and 150 < bs[0] < 170)
+        bl_ = _crop(_doc("lu_box_long.pdf", lambda p: _box(p, long_=True)), "fS9")
+        chk("⛔음성 tight 가는 선 자르기: 캡션 단 끝 너머까지 뻗은 축 선 (x 180–580) 은 버리지 않고 단 끝에서 잘라 넣는다 — "
+            "그 쪽은 안 줄인다 (x1 = 캡션 블록 끝 541 + 6 = 종전 · 버리면 426 이라 420–541 토막이 잘린다)", bl_ is not None and bl_[2] > 540)
+        _GCACHE.clear()
+        dtt = fitz.open(); pg_t = dtt.new_page(width=595, height=791)          # 빈 쪽 (가는 선 없음)
+        rot_p = (127.0, 120.0, 134.0, 260.0, "Coulombic efficiency", 0, 0)     # 세로 범위 (200–306) 에 43 % 만 걸친 누운 축 제목
+        far = (90.0, 100.0, 120.0, 190.0, "Voltage", 0, 0)                      # 세로 범위 밖
+        prs = (60.0, 230.0, 140.0, 290.0, PROSE, 0, 0)                           # 산문 꼴 (경계) — 걸쳐도 안 넣는다
+        et = _tight_extent(pg_t, fitz.Rect(150, 206, 400, 300), [rot_p, far, prs], pg_t.rect, set(), 40, 555, 200, 306)
+        dtt.close(); _GCACHE.clear()
+        chk("★tight 반만 든 그림 안 글 (wang2020 Fig. 2 꼴 'Coulombic efficiency' · 크롭 안 49 %) 은 가로 범위에 넣는다 · "
+            "⛔ 세로 범위 밖 글 · 산문 꼴은 안 넣는다", abs(et.x0 - 127) < 0.01 and abs(et.x1 - 400) < 0.01)
+        dn = _crop(_doc("lu_bottom.pdf", lambda p: (p.insert_textbox(fitz.Rect(40, 60, 555, 90), "Figure S3. A caption above "
+                                                                     "its figure that runs to the bottom margin.", fontsize=8),
+                                                    _img(p, (52, 100, 540, 760)),
+                                                    p.insert_text((200, 748), "10 um", fontsize=7))), "fS3")
+        # ⚠ '10 um' 은 캡션 단 (x 40–280) 안에 둔다 — 단 밖 (x 480) 이면 `_down_bound` 가 애초에 경계로 안 봐서
+        #   아래 띠 판정을 꺼도 초록이었다 (깨기 '아래 띠 끔' 이 살아남아 찾았다 · 헛것을 재던 시험).
+        chk("★결함 A 아래 띠 (캡션이 그림 위 · SI 꼴): 그래픽이 닿은 꼬리글 띠의 스케일 표기 '10 um' 은 그림 안 글 — 크롭 아래 끝 > 755",
+            dn is not None and dn[3] > 755)
+        pn = _crop(_doc("lu_pageno.pdf", lambda p: (p.insert_textbox(fitz.Rect(40, 60, 555, 90), "Figure S4. A caption above "
+                                                                     "its figure that ends above the page number.", fontsize=8),
+                                                    _img(p, (52, 100, 540, 740)),
+                                                    p.insert_text((290, 762), "12", fontsize=8))), "fS4")
+        chk("⛔음성 A 아래 띠: 그림이 그 위에서 끝나는 쪽 번호 ('12' · y 755–763) 는 그대로 경계 — 크롭 아래 끝 < 755",
+            pn is not None and pn[3] < 755)
         # 순수 함수 — 글 꼴 · 누운 축 제목 · 표 영역
         chk("_wordy: 스케일 막대 줄 0 · 본문 문장 > 0.5", _wordy("0.3 µm 0.5 µm 1 µm 1 µm") == 0.0
             and _wordy("Interlayers were free of large pores or delamination after cycling") > 0.5)
