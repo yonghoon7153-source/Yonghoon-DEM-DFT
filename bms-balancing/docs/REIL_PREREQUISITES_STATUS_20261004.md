@@ -3973,3 +3973,27 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   실행기 · 하네스 · 대조기 sha · 사용자 원문) → 하네스 precheck 1 회 → 문제 0 이면 run 1 회 → 결과 검토 (자동 채택 없음). Codex 를 다시 쓸 수 있게 되면 같은 발송 본문으로
   사후 확인을 받을 수 있다 (선택 · 실행 문턱에는 넣지 않는다 — 1저자 결정).
 - **하지 않은 것:** venv · 내려받기 · pip · 설치 · emit · check · precheck · 재봉인 · C4-A · COMSOL 0 · 검토자 코드 실행 0 (ZIP 에 코드 없음).
+
+## §145 C4-ENV 재봉인 v3 — 실행 승인 (사용자 원문 "요청서 v3 §6 대로 실행 승인") · 승인 블록 (실행기가 읽는 유일한 승인) (2026-12-01 KST · 덧붙임 — 위 §0–§144 는 그대로)
+
+- **사용자 원문 (2026-12-01):** "요청서 v3 §6 대로 실행 승인" — 요청서 v3 (`docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md` · `d5e2c18b…`) §6 문안의 범위로
+  C4-ENV 새 환경 세대 (CPython 3.11.18) 준비 1 건을 승인한다. 앞선 문턱: agy 한 창 ACCEPT (§144 · 1저자 결정).
+- **승인 범위 (§6 요지):** 원점 전 읽기 전용 점검 (precheck) 1 회 → run 1 회 (S0–S10) · emit 1 · check 1 (합성 COBYQA 총 2 · Sobol 생성 총 2) · 전체 1,800 s ·
+  디스크 2,000,000,000 B · 실패 · 불일치 · 한도 초과는 첫 원인과 확보된 기록을 남기고 멈춤 · 재시도 · 판 완화 · 다른 interpreter · 새 경로 fallback · 코드 수정 0 ·
+  새 봉인 자동 채택 없음 (결과 검토가 수용된 뒤에만 C4 환경으로 연결) · ensurepip pip wheel 출처 미확인은 남는 위험으로 수용 (§138).
+- **승인 밖:** REIL 원자료 · pickle · 노트북 개봉 · 실측 자료 맞춤 · E3a / H 실행 · C4-A 구현 · COMSOL · 기존 사본 정리.
+- **블록을 넣기 전에 확인한 것 (저장소 쪽만 · 환경 점검 아님):** 작업트리 · index 깨끗 · 원장 이력에 승인 머리줄을 넣은 커밋 0 · 블록의 sha 넷 = HEAD 의 파일 ·
+  요청 커밋 `6b86fd4` 가 HEAD 의 조상 · 그 뒤 바뀐 파일은 `.gitattributes` · 원장 · `reviews/` · `webapp/` 뿐 (보호 경로 밖). 환경 (interpreter · deb · `dpkg -V` ·
+  디스크 · `PIP_CERT`) 은 precheck 가 처음 본다.
+- **순서:** 이 커밋 → push → 하네스 precheck 1 회 (전경 · Bash 도구 timeout 300,000 ms) → 문제 0 이면 run 1 회 (배경 · 도구 timeout 2,400,000 ms). precheck 가
+  문제를 보고하면 run 을 부르지 않고 사용자에게 묻는다.
+
+```c4env-reseal-approval
+{"kind": "C4ENV_RESEAL_EXECUTION", "decision": "APPROVED",
+ "request": {"path": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md", "sha256": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e"},
+ "request_commit": "6b86fd45c92ae70c3b5e19c319864f7fad22797a",
+ "runner_sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+ "harness_sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+ "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+ "user_text": "요청서 v3 §6 대로 실행 승인"}
+```
