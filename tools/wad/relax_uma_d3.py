@@ -20,6 +20,12 @@ GPU 공유 안전장치 (2026-10-01 · SE 쌍 UMA 카드 · gabia 에서 li2s MD
   --mem_probe            : 힘 한 번만 계산하고 최대 메모리를 mem_probe.json 에 (이완·에너지 기록 없음)
   ⚠ 감시는 표본(기본 2 s)이다 — 표본 간격보다 빠른 급등은 못 막는다. 남의 잡(li2s·탄성)을 멈추거나 늦추지 않는다.
 
+W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg_2026_12_01 §7 · 카드 도구 agc_li.py 가 부른다):
+  relax_masked() · single_points() · atm_term() — **색인 마스크** 이완 (FixAtoms + FixedLine z · 셀 고정 · FIRE) 과 단일점.
+  ROLES · interface_check 는 원소로 두 몸체를 가르는데 이 카드는 Li 가 양쪽에 다 있다 (LPSCl|Li · Li₂S|Li …) — 그래서 ROLES 에 ALI_* 를
+  넣지 않고 빌더 meta 의 색인을 그대로 건다. 화면에는 진행 (잡 · 스텝 · 벽시계) 만 찍고 에너지 · 힘은 raw_result.json 에만 쓴다
+  (결과 전 규칙 — 판독은 사용자가 부를 때 agc_li.py --readout). calc "lj" = 시험용 Lennard-Jones (물리 아님 · 모든 원소).
+
 ⛔ 못 하는 것: **이완 모드는** W 를 내지 않는다 (W 는 --w_from · 이완 에너지는 원출력 로그에만 — 결과표·W·후보 선택·게이트 조정에 쓰지 않는다 · 카드 v5 S3 전 예외 규칙) ·
   turbo 모드는 받지 않는다 (카드 결박 = default) · 3체 D3 를 켜지 않는다 · 셀을 풀지 않는다.
 """
@@ -157,6 +163,11 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         base = EMT(); info["emt"] = "ase EMT (시험용 · 물리 아님)"
         if vram_cap_mib:
             info["vram_cap"] = "해당 없음 (EMT)"
+    elif kind == "lj":
+        from ase.calculators.lj import LennardJones
+        base = LennardJones(sigma=2.3, epsilon=0.02, rc=6.0, smooth=True); info["lj"] = "ase LennardJones σ 2.3 · ε 0.02 · rc 6 (시험용 · 물리 아님 · 모든 원소)"
+        if vram_cap_mib:
+            info["vram_cap"] = "해당 없음 (LJ)"
     elif kind == "uma":
         import fairchem.core as fc
         from fairchem.core import pretrained_mlip
@@ -399,6 +410,111 @@ def energies(paths, out=None, calc_kind="uma", device="cuda", vram_cap_mib=None,
     if guarded:
         rec["gpu_guard"] = {**guard, "peak": _peak_mem(), "gpu_total_after_MiB": _gpu_total_mib()}
     return rec, 0
+
+
+# ── W_ad Ag–C|Li U 단계 (2026-12-01) — 색인 마스크 이완 · 단일점 · ATM 열 ──
+def _progress(out_dir, job_id, step, t0, state):
+    rec = {"job": job_id, "step": int(step), "wall_s": round(time.time() - t0, 1), "state": state, "at": time.strftime("%Y-%m-%d %H:%M:%S")}
+    try:
+        tmp = os.path.join(out_dir, ".progress.json.tmp")
+        json.dump(rec, open(tmp, "w", encoding="utf-8"), ensure_ascii=False)
+        os.replace(tmp, os.path.join(out_dir, "progress.json"))
+    except OSError:
+        pass
+    return rec
+
+
+def relax_masked(atoms, fixed, lateral, calc, out_dir, job_id="", fmax=0.02, steps=3000, optimizer="fire", progress_s=60.0, quiet=False):
+    """셀 고정 · FixAtoms(fixed) + FixedLine(lateral · z 방향) · FIRE (또는 BFGS) · fmax · steps — 계산기 pbc 3축 (relax 와 같은 관례).
+
+    파일: relaxed.extxyz (좌표만 · 에너지 없음) · raw_result.json (원자료 — 에너지 · 힘 · 수렴 · 제약 변위 · 판독기만 읽는다) ·
+          progress.json (스텝 · 벽시계 · 상태만). 화면: '잡 · 스텝 · 벽시계' 줄만 (progress_s 초마다 · 끝날 때) — 에너지 · 힘 값을 찍지 않는다.
+    반환 (raw dict, rc) — rc 0 = 수렴 (fmax_free ≤ fmax · steps 안) · 2 = 미수렴 (파일은 남긴다 · 판독기가 G0 로 센다).
+    ⛔ 못 하는 것: 구조 무결성 (PS₄ · 가장자리) 판정 없음 (agc_li 판독기 몫) · 셀을 풀지 않는다 · 최적화 경로를 남기지 않는다 (궤적 없음 · 디스크)."""
+    from ase.constraints import FixAtoms, FixedLine
+    from ase.io import write
+    os.makedirs(out_dir, exist_ok=True)
+    init = atoms.copy(); init.set_constraint(); init.calc = None
+    x0 = init.get_positions().copy()
+    at = atoms.copy(); at.set_pbc((True, True, True))
+    fixed = [int(i) for i in fixed]; lateral = [int(i) for i in lateral]
+    if set(fixed) & set(lateral):
+        raise SlabError("relax_masked: 고정 · 측방 제약 색인이 겹친다")
+    if any(i < 0 or i >= len(at) for i in fixed + lateral):
+        raise SlabError("relax_masked: 제약 색인 범위 밖")
+    cons = []
+    if fixed:
+        cons.append(FixAtoms(indices=fixed))
+    if lateral:
+        cons.append(FixedLine(indices=lateral, direction=[0, 0, 1]))
+    at.set_constraint(cons)
+    at.calc = calc
+    t0 = time.time()
+    state = {"last": t0, "n": 0}
+    Opt = {"fire": __import__("ase.optimize", fromlist=["FIRE"]).FIRE, "bfgs": __import__("ase.optimize", fromlist=["BFGS"]).BFGS}[optimizer]
+    opt = Opt(at, logfile=None)
+
+    def obs():
+        state["n"] += 1
+        if time.time() - state["last"] >= progress_s:
+            state["last"] = time.time()
+            r = _progress(out_dir, job_id, opt.get_number_of_steps(), t0, "relax")
+            if not quiet:
+                print(f"[{r['at']}] {job_id} · 스텝 {r['step']} · {r['wall_s']:.0f} s", flush=True)
+    opt.attach(obs, interval=1)
+    _progress(out_dir, job_id, 0, t0, "relax")
+    converged = bool(opt.run(fmax=fmax, steps=steps))
+    f = at.get_forces()
+    free = np.ones(len(at), bool); free[fixed] = False
+    fz = f.copy()
+    if lateral:
+        fz[lateral, :2] = 0.0
+    fmax_free = float(np.linalg.norm(fz[free], axis=1).max()) if free.any() else 0.0
+    e1 = float(at.get_potential_energy())
+    wall = time.time() - t0
+    nstep = int(opt.get_number_of_steps())
+    at.set_constraint(); at.calc = None; at.set_pbc((True, True, False))
+    x1 = at.get_positions()
+    rp = os.path.join(out_dir, "relaxed.extxyz")
+    write(rp, at)
+    dfix = float(np.abs(x1[fixed] - x0[fixed]).max()) if fixed else 0.0
+    dlat = float(np.linalg.norm(x1[lateral, :2] - x0[lateral, :2], axis=1).max()) if lateral else 0.0
+    raw = {"schema": "wad_agc_li_relax_raw/v1", "job": job_id, "n_atoms": len(at), "fixed_n": len(fixed), "lateral_n": len(lateral),
+           "fmax_target_eV_A": fmax, "max_steps": steps, "optimizer": optimizer, "cell_fixed": True, "calculator_pbc": [True, True, True],
+           "steps_taken": nstep, "converged_fmax": converged and fmax_free <= fmax + 1e-12, "fmax_free_final_eV_A": fmax_free,
+           "fixed_disp_max_A": dfix, "lateral_inplane_disp_max_A": dlat, "wall_s": round(wall, 1),
+           "relaxed_sha256": _sha(rp), "E_final_eV": e1, "forces_final_eV_A": f.tolist(),
+           "⛔": "원자료 — 화면 · 로그 · 노트에 옮기지 않는다 (결과 전 · 판독은 agc_li.py --readout)"}
+    json.dump(raw, open(os.path.join(out_dir, "raw_result.json"), "w", encoding="utf-8"), ensure_ascii=False, default=float)
+    r = _progress(out_dir, job_id, nstep, t0, "done")
+    if not quiet:
+        print(f"[{r['at']}] {job_id} · 끝 · 스텝 {nstep} · {wall:.0f} s · 수렴 {'예' if raw['converged_fmax'] else '아니오'}", flush=True)
+    return raw, (0 if raw["converged_fmax"] else 2)
+
+
+def single_points(structs, calc, out_dir, job_id="", quiet=False):
+    """구조 목록 → 단일점 (에너지 · 힘) 원자료 [{E_eV, forces_eV_A}] — 계산기 pbc 3축 · 화면에는 진행 줄만 (값 없음)."""
+    t0 = time.time(); rows = []
+    for k, s in enumerate(structs):
+        x = s.copy(); x.set_constraint(); x.set_pbc((True, True, True)); x.calc = calc
+        rows.append({"E_eV": float(x.get_potential_energy()), "forces_eV_A": x.get_forces().tolist()})
+        r = _progress(out_dir, job_id, k + 1, t0, "single_points")
+        if not quiet and (k + 1 == len(structs) or (k + 1) % 4 == 0):
+            print(f"[{r['at']}] {job_id} · 단일점 {k + 1}/{len(structs)} · {r['wall_s']:.0f} s", flush=True)
+    return rows
+
+
+def atm_term(atoms):
+    """같은 기하의 E_D3(s9=1) − E_D3(s9=0) (eV · 3D 주기 · WAD-CC atm_column · _atm_delta 와 같은 매개변수) — simple-dftd3 없으면 None (0 아님)."""
+    try:
+        from dftd3.interface import DispersionModel, RationalDampingParam
+    except ImportError:
+        return None
+
+    def e_d3(at, s9):
+        mdl = DispersionModel(at.get_atomic_numbers(), at.get_positions() / BOHR_A, at.cell.array / BOHR_A, periodic=np.array([True, True, True]))
+        return mdl.get_dispersion(RationalDampingParam(s9=s9, **D3BJ_PBE_SDFTD3), grad=False)["energy"] * HARTREE_EV
+    return float(e_d3(atoms, 1.0) - e_d3(atoms, 0.0))
 
 
 def collect(run_dir, fmax_target=0.02, max_steps=3000):
@@ -745,6 +861,35 @@ def _selftest():
         ck("⛔음성 collect: W 기록이 빠지면 건너뛰지 않고 거부", bad)
         os.rename(wb + ".x", wb)
         ck("collect: 복구 뒤 다시 통과", collect(RD)["G1_pass"] == 2)
+        # ── W_ad Ag–C|Li (2026-12-01) relax_masked · single_points — LJ · 제약 · 화면에 값 없음 ──
+        import io, contextlib
+        from ase import Atoms
+        c0 = Atoms("Li4", positions=[[0, 0, 0], [1.6, 1.6, 0.4], [0, 1.6, 2.1], [1.6, 0, 2.6]], cell=[[3.2, 0, 0], [0, 3.2, 0], [0, 0, 20]], pbc=(True, True, False))
+        lj, _ = make_calc("lj", "cpu", "none")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            raw, rcm = relax_masked(c0, [0], [3], lj, os.path.join(T, "ali"), job_id="T1", fmax=0.01, steps=400, progress_s=0.0)
+        rel = read(os.path.join(T, "ali", "relaxed.extxyz"))
+        ck("relax_masked: 고정 원자 변위 0 · 측방 원자 면내 0 · z 움직임", np.abs(rel.positions[0] - c0.positions[0]).max() < 1e-12
+           and np.abs(rel.positions[3, :2] - c0.positions[3, :2]).max() < 1e-12 and abs(rel.positions[3, 2] - c0.positions[3, 2]) > 1e-6
+           and raw["fixed_disp_max_A"] < 1e-12 and raw["lateral_inplane_disp_max_A"] < 1e-12, (raw["fixed_disp_max_A"], raw["lateral_inplane_disp_max_A"]))
+        ck("relax_masked: raw_result 에 에너지 · relaxed sha · 수렴 · 셀 고정", raw["relaxed_sha256"] == _sha(os.path.join(T, "ali", "relaxed.extxyz"))
+           and np.isfinite(raw["E_final_eV"]) and raw["cell_fixed"] and np.allclose(rel.cell.array, c0.cell.array) and rcm in (0, 2))
+        out_txt = buf.getvalue()
+        ck("⛔음성 relax_masked: 화면 출력에 에너지 값 · 'eV' 가 없다 (진행 줄만)", f"{raw['E_final_eV']:.4f}" not in out_txt and "eV" not in out_txt
+           and "스텝" in out_txt and "T1" in out_txt, out_txt[-200:])
+        ck("relax_masked: progress.json = 상태 done · 스텝 · 벽시계 (에너지 키 없음)", (lambda q: q["state"] == "done" and "E" not in "".join(q))(json.load(open(os.path.join(T, "ali", "progress.json")))))
+        try:
+            relax_masked(c0, [0, 3], [3], lj, os.path.join(T, "ali2"), job_id="T2"); bad = False
+        except SlabError as e:
+            bad = "겹친다" in str(e)
+        ck("⛔음성 relax_masked: 고정 · 측방 색인 겹치면 거부", bad)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            sp_ = single_points([c0, c0], lj, os.path.join(T, "ali"), job_id="T3")
+        ck("single_points: 두 구조 같은 에너지 · 힘 모양 · 화면에 값 없음", len(sp_) == 2 and abs(sp_[0]["E_eV"] - sp_[1]["E_eV"]) < 1e-12
+           and np.array(sp_[0]["forces_eV_A"]).shape == (4, 3) and f"{sp_[0]['E_eV']:.4f}" not in buf.getvalue())
+        ck("atm_term: simple-dftd3 없으면 None (0 으로 채우지 않는다) · 있으면 유한", (lambda v: v is None or np.isfinite(v))(atm_term(c0)))
     print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 

@@ -664,7 +664,455 @@ def write_models(out_dir, models):
     return man
 
 
+# ═══════════════ W_ad Ag–C|Li (2026-12-01) 공용 기하 — 맞춤 · 위치 격자 · 층 슬랩 · 세 상자 ═══════════════
+#   사전등록 db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json §3 · §4 · §5 · §14 — 카드 상수 (쌍 · 문턱 · 두께 · d₀) 는
+#   tools/wad/agc_li.py 에만 둔다 (이 블록은 함수만 · 두 카드가 한 상수 블록을 공유하지 않게).
+#   coincidence_match · registry_lattice = db/raw/wad_agc_li_prereg_2026_12_01/{match.py, scan_record.py lam_basis} 를 산술 그대로 옮긴 것
+#   (agc_li --selftest 가 사전등록 §3 표 — 셀 · 변형 · Λ — 를 이 함수로 다시 낸다).
+#   ⛔ 이 블록이 못 하는 것: 에너지 없음 · 표면 에너지로 면 · 종단을 고르지 않는다 (규칙은 카드) · 변형 · 회전의 물리 타당성은 문턱 거부만 ·
+#     원시 셀이 아닌 bulk 를 주면 면내 벡터가 정수 조합이 아니어서 거부한다 (관습 셀 → 원시 셀 변환은 하지 않는다).
+
+STRAIN_AREA_MAX_PCT = 6.0      # G6 면적 변형 |ΔA/A₀| 상한 (주 변형 상한 = STRAIN_MAX_PCT 3.0)
+STRAIN_AREA_LABEL_PCT = 5.0    # 넘으면 '면적 변형 5–6 %' 라벨 (거부 아님)
+
+
+def hnf2(n):
+    """지수 n 인 2×2 Hermite 표준형 전부 (행 = 새 벡터) — match.py 그대로."""
+    out = []
+    for a in range(1, n + 1):
+        if n % a:
+            continue
+        d = n // a
+        for b in range(d):
+            out.append(np.array([[a, 0], [b, d]]))
+    return out
+
+
+def lagrange2(v1, v2):
+    """2D Lagrange–Gauss 축약 (짧은 쪽 먼저 · 예각 · 오른손) — match.py lagrange 그대로."""
+    v1, v2 = np.array(v1, float), np.array(v2, float)
+    for _ in range(100):
+        if v1 @ v1 > v2 @ v2:
+            v1, v2 = v2, v1
+        m = round((v1 @ v2) / (v1 @ v1))
+        if m == 0:
+            break
+        v2 = v2 - m * v1
+    if v1 @ v2 < 0:
+        v2 = -v2
+    if v1[0] * v2[1] - v1[1] * v2[0] < 0:
+        v1, v2 = v2, v1
+        if v1 @ v2 < 0:
+            v2 = -v2
+    return v1, v2
+
+
+def reduced_supercells(Bc, nmax, max_aspect=4.0):
+    """Bc: 2×2 (열 = 원시 벡터) → [(n, H, V (열 = 축약 초격자 벡터))] — 같은 (길이 · 길이 · |내적|) 는 하나만 (match.py 그대로)."""
+    out = []
+    for n in range(1, nmax + 1):
+        seen = set()
+        for H in hnf2(n):
+            Sv = H @ Bc.T
+            v1, v2 = lagrange2(Sv[0], Sv[1])
+            key = (round(float(np.linalg.norm(v1)), 3), round(float(np.linalg.norm(v2)), 3), round(float(abs(v1 @ v2)), 2))
+            if key in seen:
+                continue
+            seen.add(key)
+            if np.linalg.norm(v2) / np.linalg.norm(v1) > max_aspect:
+                continue
+            out.append((n, H, np.column_stack([v1, v2])))
+    return out
+
+
+def _relabelings(V):
+    v1, v2 = V[:, 0], V[:, 1]
+    cands = [(v1, v2), (v2, -v1), (-v1, -v2), (-v2, v1), (v1, v2 - v1), (v1 - v2, v1), (v2, v2 - v1), (v1 + v2, v2), (v1, v1 + v2)]
+    return [np.column_stack([a, b]) for a, b in cands if a[0] * b[1] - a[1] * b[0] > 0]
+
+
+def principal_stretch(V, U):
+    """오른쪽 늘임 S² = U⁻ᵀ G_V U⁻¹ 의 고윳값 → 주 변형 (소수) · 음 고윳값이면 None (match.py stretch 그대로)."""
+    Ui = np.linalg.inv(U)
+    G = V.T @ V
+    S2 = Ui.T @ G @ Ui
+    w = np.linalg.eigvalsh(0.5 * (S2 + S2.T))
+    if (w <= 0).any():
+        return None
+    return np.sqrt(w) - 1.0
+
+
+def coincidence_match(P, L, NP=8, NL=60, max_eps=0.030, max_area=0.060, max_aspect=4.0):
+    """Zur–McGill 꼴 맞춤 (match.py match 그대로): 상대 격자 P (고정) 의 지수 ≤ NP 부분격자마다 Li 쪽 L 의 지수 ≤ NL 부분격자 중
+    주 변형 max|ε| 가 가장 작은 것 (같으면 |면적 변형| 작은 쪽) · 문턱 밖은 버림 · 넓이 → 최대 변형 순으로 정렬.
+    반환 dict 에 '_U' (Li 축약 기저 · 열) · '_Vr' (상대 기저 · 열) · '_HL' · '_HP' 를 둔다 (빌더가 원자를 채울 때 쓴다)."""
+    import math
+    sp = reduced_supercells(P, NP, max_aspect)
+    sl = reduced_supercells(L, NL, max_aspect)
+    res = []
+    for nP, HP, V in sp:
+        A = abs(np.linalg.det(V))
+        best = None
+        for nL, HL, U in sl:
+            ratio = A / abs(np.linalg.det(U)) - 1.0
+            if abs(ratio) > max_area:
+                continue
+            for Vr in _relabelings(V):
+                e = principal_stretch(Vr, U)
+                if e is None:
+                    continue
+                m = float(np.max(np.abs(e)))
+                if m <= max_eps and (best is None or (m, abs(ratio)) < (best[0], abs(best[1]))):
+                    best = (m, ratio, nL, HL, U, Vr, e)
+        if best:
+            m, ratio, nL, HL, U, Vr, e = best
+            res.append({"nP": nP, "HNF_P": HP.tolist(), "V_A": Vr.T.round(4).tolist(), "_U": U, "_Vr": Vr, "_HL": HL, "_HP": HP,
+                        "len_A": [round(float(np.linalg.norm(Vr[:, 0])), 4), round(float(np.linalg.norm(Vr[:, 1])), 4)],
+                        "gamma_deg": round(math.degrees(math.acos(float(Vr[:, 0] @ Vr[:, 1]) / (np.linalg.norm(Vr[:, 0]) * np.linalg.norm(Vr[:, 1])))), 2),
+                        "area_A2": round(A, 3), "nLi_per_layer": int(nL), "HNF_Li": HL.tolist(),
+                        "eps_principal_pct": [round(100 * float(x), 3) for x in e], "area_strain_pct": round(100 * ratio, 3),
+                        "max_eps_pct": round(100 * m, 3)})
+    res.sort(key=lambda r: (r["area_A2"], r["max_eps_pct"]))
+    return res
+
+
+def registry_lattice(P, L, r):
+    """위치 격자 Λ = 상대 원시 벡터 + 변형된 Li 원시 벡터가 만드는 합 격자의 축약 기저 (scan_record.py lam_basis 산술 그대로).
+    반환 (λ (2×2 · 행 = λ₁ · λ₂ · 반올림 없음), 넓이 Å²)."""
+    from math import gcd
+    Vr, U = r["_Vr"], r["_U"]
+    F = Vr @ np.linalg.inv(U)
+    vecs = [P[:, 0], P[:, 1], F @ L[:, 0], F @ L[:, 1]]
+    D = r["nP"] * r["nLi_per_layer"]
+    ints = [np.rint(np.linalg.solve(Vr, v) * D).astype(int) for v in vecs]
+    for v, q in zip(vecs, ints):                                 # 정수 조합이어야 한다 (아니면 맞춤 기록이 틀렸다)
+        if np.abs(np.linalg.solve(Vr, v) * D - q).max() > 1e-6:
+            raise SlabError("registry_lattice: 원시 벡터가 초격자의 1/D 격자에 안 놓인다 — 맞춤 기록 불일치")
+    rows = [list(map(int, x)) for x in ints if any(x)]
+    while sum(1 for q in rows if q[0] != 0) > 1:
+        rows.sort(key=lambda q: abs(q[0]) if q[0] != 0 else 10 ** 18)
+        p = rows[0]
+        for q in rows[1:]:
+            if q[0] != 0:
+                k = q[0] // p[0]; q[0] -= k * p[0]; q[1] -= k * p[1]
+    piv = [q for q in rows if q[0] != 0][0]
+    g = 0
+    for q in rows:
+        if q[0] == 0:
+            g = gcd(g, abs(q[1]))
+    Bm = np.array([piv, [0, g]], float) / D
+    l1, l2 = lagrange2(Vr @ Bm[0], Vr @ Bm[1])
+    lam = np.array([l1, l2])
+    return lam, float(abs(np.linalg.det(lam)))
+
+
+def registry_grid(lam, n=3):
+    """Λ 축약 기저 위 n×n 균일 격자 s = (i/n)·λ₁ + (j/n)·λ₂ → [(이름 rIJ, (i/n, j/n), s_xy)] — 사전등록 §5 (n = 3 · 9 점)."""
+    lam = np.asarray(lam, float)
+    return [(f"r{i}{j}", (i / n, j / n), (i / n) * lam[0] + (j / n) * lam[1]) for i in range(n) for j in range(n)]
+
+
+def principal_strain_guard(eps_pct, area_pct, what, eps_max=STRAIN_MAX_PCT, area_max=STRAIN_AREA_MAX_PCT, area_label=STRAIN_AREA_LABEL_PCT):
+    """G6 — 주 변형 |ε_i| ≤ 3.0 % · 면적 |ΔA/A₀| ≤ 6.0 % 가 아니면 거부 · 5 % 를 넘으면 라벨 문장을 돌려준다 (_strain_guard 의 주 변형 판)."""
+    e = [float(x) for x in np.atleast_1d(eps_pct)]
+    if not all(np.isfinite(e)) or not np.isfinite(area_pct):
+        raise SlabError(f"{what}: 변형에 NaN/inf")
+    bad = [x for x in e if abs(x) > eps_max + 1e-9]
+    if bad:
+        raise SlabError(f"{what}: 주 변형 {[round(x, 3) for x in e]} % 가 {eps_max} % 를 넘는다 — G6 거부 (사전등록 §9 · 예외는 사용자 결정)")
+    if abs(area_pct) > area_max + 1e-9:
+        raise SlabError(f"{what}: 면적 변형 {area_pct:.3f} % 가 {area_max} % 를 넘는다 — G6 거부")
+    return f"면적 변형 {area_label:g}–{area_max:g} %" if abs(area_pct) > area_label else None
+
+
+def int_matrix(Bc, V, what="정수 조합"):
+    """V (열) = Bc (열) @ K 의 정수 K — 정수가 아니면 SlabError (조용히 반올림하지 않는다)."""
+    K = np.linalg.solve(np.asarray(Bc, float), np.asarray(V, float))
+    Ki = np.rint(K)
+    if np.abs(K - Ki).max() > 1e-6:
+        raise SlabError(f"{what}: 정수 조합이 아니다 (최대 어긋남 {np.abs(K - Ki).max():.2e})")
+    return Ki.astype(int)
+
+
+def frame_from(normal, u1):
+    """행 = (ex, ey, ez) — ez ∥ normal · ex ∥ u1 의 면내 성분 · 오른손."""
+    ez = np.asarray(normal, float); ez = ez / np.linalg.norm(ez)
+    ex = np.asarray(u1, float) - (np.asarray(u1, float) @ ez) * ez
+    if np.linalg.norm(ex) < 1e-9:
+        raise SlabError("frame_from: u1 이 법선과 평행하다")
+    ex = ex / np.linalg.norm(ex)
+    return np.array([ex, np.cross(ez, ex), ez])
+
+
+def oriented_period(bulk, normal, u1, u2, z_tol=1e-3):
+    """원시 bulk → (normal · u1 · u2) 방향의 한 주기 원자 면.
+
+    u1 · u2 = 면내 원시 벡터 (데카르트 · bulk 셀 행의 정수 조합이어야 한다 — 아니면 거부) · 셋째 벡터 u3 = det ±1 이 되는 정수 조합
+    (|성분| ≤ 3 전수 · 법선 성분 > 0 · 가장 짧은 것). 반환 dict: R (회전 · 행 = ex ey ez) · B2 (2×2 열 = 회전 뒤 u1 · u2 · 오른손) ·
+    h (한 주기 법선 길이 = V / 면적) · t (주기마다 면내 이동 · B2 분수) · planes [(z, [(sym, frac2)…])] (z ∈ [0, h) 오름차순 ·
+    frac2 ∈ [0, 1)² · 면 안은 (frac 사전순)) · n_per (주기 원자 수 = bulk 원자 수)."""
+    import itertools
+    A = bulk.cell.array
+    R = frame_from(normal, u1)
+    b1, b2 = R @ np.asarray(u1, float), R @ np.asarray(u2, float)
+    if abs(b1[2]) > 1e-8 or abs(b2[2]) > 1e-8:
+        raise SlabError("oriented_period: u1 · u2 가 면 (법선 ⊥) 안에 있지 않다")
+    B2 = np.column_stack([b1[:2], b2[:2]])
+    if np.linalg.det(B2) <= 1e-9:
+        raise SlabError("oriented_period: (u1, u2) 가 오른손이 아니다 (u1 × u2 · 법선 ≤ 0)")
+    n1 = np.linalg.solve(A.T, np.asarray(u1, float)); n2 = np.linalg.solve(A.T, np.asarray(u2, float))
+    for nn, nm in ((n1, "u1"), (n2, "u2")):
+        if np.abs(nn - np.rint(nn)).max() > 1e-6:
+            raise SlabError(f"oriented_period: {nm} 가 bulk 셀 벡터의 정수 조합이 아니다 (원시 셀을 준다)")
+    n1, n2 = np.rint(n1).astype(int), np.rint(n2).astype(int)
+    best = None
+    for n3 in itertools.product(range(-3, 4), repeat=3):
+        d = round(float(np.linalg.det(np.array([n1, n2, n3], float))))
+        if abs(d) != 1:
+            continue
+        u3 = np.array(n3, float) @ A
+        z3 = float((R @ u3)[2])
+        if z3 <= 1e-9:
+            continue
+        key = (round(float(np.linalg.norm(u3)), 8), tuple(n3))
+        if best is None or key < best[0]:
+            best = (key, u3)
+    if best is None:
+        raise SlabError("oriented_period: (u1, u2) 가 원시 면 격자가 아니다 (det ±1 인 셋째 벡터가 없다)")
+    u3 = best[1]
+    U3 = np.array([u1, u2, u3], float)
+    r3 = R @ u3
+    h = float(r3[2])
+    t = np.linalg.solve(B2, r3[:2])
+    rows = []
+    for s, x in zip(bulk.get_chemical_symbols(), bulk.get_positions()):
+        f = np.linalg.solve(U3.T, x)
+        f = f - np.floor(f + 1e-9)
+        z = f[2] * h
+        fr2 = np.array([f[0], f[1]]) + f[2] * t
+        fr2 = fr2 - np.floor(fr2 + 1e-9)
+        fr2[np.abs(fr2 - 1.0) < 1e-9] = 0.0
+        rows.append((float(z), s, (float(fr2[0]), float(fr2[1]))))
+    rows.sort(key=lambda q: q[0])
+    planes = []
+    for z, s, fr in rows:
+        if planes and abs(z - planes[-1][0]) < z_tol:
+            planes[-1][1].append((s, fr))
+        else:
+            planes.append([z, [(s, fr)]])
+    planes = [(round(z, 10), sorted(at, key=lambda q: (round(q[1][0], 8), round(q[1][1], 8), q[0]))) for z, at in planes]
+    return {"R": R, "B2": B2, "h": h, "t": t, "planes": planes, "n_per": len(bulk), "u3_cart": u3.tolist()}
+
+
+def stack_planes(per, n_planes, start=0):
+    """oriented_period 의 면을 아래부터 n_planes 개 — 면 start (주기 안 번호) 에서 시작 · 다음 주기는 z + h · 면내 + t."""
+    P, out = len(per["planes"]), []
+    for k in range(start, start + n_planes):
+        m, i = divmod(k, P)
+        z, at = per["planes"][i]
+        off = m * per["t"]
+        out.append((z + m * per["h"], [(s, ((fr[0] + off[0]) % 1.0, (fr[1] + off[1]) % 1.0)) for s, fr in at]))
+    z0 = out[0][0]
+    return [(z - z0, at) for z, at in out]
+
+
+def units_by_largest_gap(per, formula, z_tol=1e-6):
+    """한 주기의 면 목록을 **가장 넓은 틈 (주기 경계 포함 · 고리)** 마다 잘라 단위로 — 단위마다 화학량론 (formula 의 정수배) ·
+    z 거울 대칭 (면 높이 · 원소 구성) 을 확인한다 (아니면 거부 · 다른 틈으로 옮기지 않는다).
+    반환 (start 면 번호, 단위당 면 수) — stack_planes(per, n_units × 단위 면 수, start) 로 쌓는다.
+    쓰임: Li₂S(111) Li–S–Li 삼중층 · Li₃P(0001) Li(4f)–[Li(2b)P]–Li(4f) 샌드위치 (사전등록 §2)."""
+    from collections import Counter
+    pl = per["planes"]; P = len(pl); h = per["h"]
+    zs = [z for z, _ in pl]
+    gaps = [((zs[(i + 1) % P] + (h if i + 1 == P else 0.0)) - zs[i]) for i in range(P)]   # 면 i 위의 틈
+    gmax = max(gaps)
+    cuts = [i for i, g in enumerate(gaps) if g > gmax - z_tol]
+    starts = sorted(((i + 1) % P) for i in cuts)
+    lens = [((starts[(k + 1) % len(starts)] - starts[k]) % P) or P for k in range(len(starts))]
+    if len(set(lens)) != 1:
+        raise SlabError(f"units_by_largest_gap: 단위 길이가 다르다 {lens}")
+    nper = lens[0]
+    fu = Counter()
+    for k in range(nper):
+        for s, _ in pl[(starts[0] + k) % P][1]:
+            fu[s] += 1
+    ratio = {e: fu[e] / n for e, n in formula.items()}
+    if set(fu) != set(formula) or len({round(v, 9) for v in ratio.values()}) != 1 or abs(list(ratio.values())[0] - round(list(ratio.values())[0])) > 1e-9:
+        raise SlabError(f"units_by_largest_gap: 단위 조성 {dict(fu)} 가 {formula} 의 정수배가 아니다 (화학량론 아님)")
+    unit = stack_planes(per, nper, starts[0])
+    zz = [z for z, _ in unit]; th = zz[-1]
+    for k in range(nper):
+        a, b = unit[k], unit[nper - 1 - k]
+        if abs((a[0] + b[0]) - th) > 1e-6 or Counter(s for s, _ in a[1]) != Counter(s for s, _ in b[1]):
+            raise SlabError("units_by_largest_gap: 단위가 z 거울 대칭이 아니다 (면 높이 · 원소) — 쌍극자 0 종단 아님")
+    return starts[0], nper
+
+
+def layer_supercell(planes, B2, M, zs=None, F=None):
+    """면 목록 [(z, [(sym, frac2)])] 을 초격자 M (2×2 정수 · 행 = 초격자 벡터의 B2 성분) 칸 [0,1)² 에 채운다.
+    zs 를 주면 면 높이를 그 값으로 (포아송 층간) · F (2×2) 를 주면 면내 좌표에 곱한다 (변형 · 회전 — Li 쪽).
+    반환 (symbols, positions (n,3), 면 번호 (n,), cell2 (2×2 행 = 최종 면내 셀)) · 원자 수 = |det M| × 면 원자 수 (아니면 거부).
+    순서 = 면 (아래 → 위) · 면 안 (초격자 분수 사전순) — 결정적."""
+    M = np.asarray(M, int)
+    n = int(round(abs(np.linalg.det(M))))
+    if n < 1:
+        raise SlabError("layer_supercell: det M = 0")
+    Vc = np.asarray(B2, float) @ M.T                      # 열 = 초격자 벡터 (자기 틀)
+    Mi = np.linalg.inv(M.T.astype(float))
+    corners = M.T @ np.array([[0, 1, 0, 1], [0, 0, 1, 1]])
+    lo, hi = np.floor(corners.min(axis=1)).astype(int) - 1, np.ceil(corners.max(axis=1)).astype(int) + 1
+    Fm = np.eye(2) if F is None else np.asarray(F, float)
+    sym, pos, lay = [], [], []
+    for k, (z, at) in enumerate(planes):
+        zk = z if zs is None else zs[k]
+        got = []
+        for s, fr in at:
+            for i in range(lo[0], hi[0] + 1):
+                for j in range(lo[1], hi[1] + 1):
+                    g = Mi @ (np.array(fr) + np.array([i, j]))
+                    g = np.where(np.abs(g) < 1e-9, 0.0, g)
+                    g = np.where(np.abs(g - 1.0) < 1e-9, 1.0, g)
+                    if (g >= 0.0).all() and (g < 1.0).all():
+                        got.append((round(float(g[0]), 9), round(float(g[1]), 9), s, g))
+        if len(got) != n * len(at):
+            raise SlabError(f"layer_supercell: 면 {k} 원자 {len(got)} ≠ {n} × {len(at)}")
+        for g0, g1, s, g in sorted(got, key=lambda q: (q[0], q[1], q[2])):
+            xy = Fm @ (Vc @ g)
+            sym.append(s); pos.append([xy[0], xy[1], zk]); lay.append(k)
+    return sym, np.array(pos), np.array(lay, int), (Fm @ Vc).T
+
+
+def top_layer_min_id(atoms, tol=0.1, top=True):
+    """맨 위 (top) / 맨 아래 면 원자 중 ID 최소 — 위치 격자 앵커 (사전등록 §5 · LPSCl 은 registry_select 를 쓴다)."""
+    z = atoms.get_positions()[:, 2]
+    sel = np.where(z > z.max() - tol)[0] if top else np.where(z < z.min() + tol)[0]
+    return int(sel.min())
+
+
+def three_box(A, Bs, s_xy, d0, a_ref, b_ref, vac=15.0, margin=1.0):
+    """같은 상자 세 계산 (사전등록 §4 · §6 · 개정 1 W 정의): A (상대 · 아래) · Bs (위 · 같은 최종 면내 셀) → {bound, A, B}.
+
+    · 면내: B 를 (A[a_ref] − B[b_ref]) + s 만큼 옮긴다 (s = 0 이면 B 계면층 ID 최소 원자가 A 기준 원자 바로 위) · 셀 안으로 감는다 (면내만)
+    · z: A 바닥 = margin/2 · B 바닥 = A 꼭대기 + d0 · c = A 두께 + d0 + B 두께 + vac + margin (붙은 상태 진공 = vac + margin ≥ vac)
+    · 원자 순서 = A 다음 B (bound) · 고립 A · B 는 bound 와 같은 원자 · 같은 좌표 · 같은 셀 (같은 제약에서 시작)
+    · 쌍극자 구간 = dip_region([bound, A, B]) — 세 계산이 같은 자리.
+    ⛔ 못 하는 것: 겹침 (A · B 원자끼리 너무 가까움) 을 고치지 않는다 — 최단 A–B 거리를 meta 에 적고, 0.8 Å 아래면 거부한다."""
+    from ase import Atoms
+    if np.abs(A.cell.array[:2, :2] - Bs.cell.array[:2, :2]).max() > 1e-6:
+        raise SlabError("three_box: A · B 면내 셀이 다르다")
+    xa, xb = A.get_positions().copy(), Bs.get_positions().copy()
+    cell2 = A.cell.array[:2, :2]
+    xb[:, :2] += (xa[a_ref, :2] - xb[b_ref, :2]) + np.asarray(s_xy, float)
+    xa[:, 2] -= xa[:, 2].min(); xb[:, 2] -= xb[:, 2].min()
+    ta, tb = float(xa[:, 2].max()), float(xb[:, 2].max())
+    xa[:, 2] += margin / 2.0
+    xb[:, 2] += margin / 2.0 + ta + d0
+    c = ta + d0 + tb + vac + margin
+    fr = np.linalg.solve(cell2.T, xb[:, :2].T).T
+    fr = fr - np.floor(fr + 1e-12)
+    xb[:, :2] = fr @ cell2
+    C = np.zeros((3, 3)); C[:2, :2] = cell2; C[2, 2] = c
+    mk = lambda s, x: Atoms(s, positions=x, cell=C, pbc=(True, True, False))
+    sa, sb = A.get_chemical_symbols(), Bs.get_chemical_symbols()
+    bound = mk(sa + sb, np.vstack([xa, xb])); isoA = mk(sa, xa); isoB = mk(sb, xb)
+    vac_bound = c - (float(np.vstack([xa, xb])[:, 2].max()) - float(xa[:, 2].min()))
+    if vac_bound < vac - 1e-6:
+        raise SlabError(f"three_box: 붙은 상태 진공 {vac_bound:.3f} < {vac} Å (G3 ① 거부)")
+    # 최단 A–B 거리 (면내 최소영상)
+    dmin = np.inf
+    for na in (-1, 0, 1):
+        for nb in (-1, 0, 1):
+            sh = na * cell2[0] + nb * cell2[1]
+            d = xb[None, :, :] - xa[:, None, :]
+            d[:, :, 0] += sh[0]; d[:, :, 1] += sh[1]
+            dmin = min(dmin, float(np.linalg.norm(d, axis=2).min()))
+    if dmin < 0.8:
+        raise SlabError(f"three_box: A–B 최단 거리 {dmin:.3f} Å < 0.8 — 겹친 배치 (빌더가 고치지 않는다)")
+    dip = dip_region([bound, isoA, isoB])
+    meta = {"c_A": round(c, 6), "d0_A": d0, "vacuum_bound_A": round(vac_bound, 4), "vac_rule_A": vac, "margin_A": margin,
+            "s_xy_A": [round(float(v), 6) for v in s_xy], "a_ref": int(a_ref), "b_ref_in_B": int(b_ref),
+            "n_A": len(A), "n_B": len(Bs), "min_AB_dist_A": round(dmin, 4), "dipfield": dip}
+    return {"bound": bound, "A": isoA, "B": isoB, "meta": meta}
+
+
 # ─────────────────────────────── selftest ───────────────────────────────
+def _selftest_agc_li_geometry(ck):
+    """W_ad Ag–C|Li 공용 기하 (2026-12-01) — 양성 · 음성 (사전등록 표 재현은 agc_li --selftest)."""
+    import math
+    from ase import Atoms
+    from ase.build import bulk
+    hexl = lambda a: np.array([[a, a / 2.0], [0.0, a * math.sqrt(3) / 2.0]])
+    # 맞춤: 같은 격자 → 1×1 · 변형 0 / 3.5 % 다른 격자 → 지수 1 맞춤 없음 (문턱 거부)
+    m = coincidence_match(hexl(2.5), hexl(2.5), NP=2, NL=4)
+    ck("agc_li 맞춤: 같은 육방 격자 → 첫 맞춤 1×1 · 변형 0", m and m[0]["nP"] == 1 and m[0]["nLi_per_layer"] == 1 and m[0]["max_eps_pct"] < 1e-9, m[:1])
+    m2 = coincidence_match(hexl(2.5), hexl(2.5 * 1.035), NP=1, NL=1)
+    ck("⛔음성 agc_li 맞춤: 3.5 % 차 · 지수 1 끼리 → 맞춤 없음 (3 % 문턱)", m2 == [], m2[:1])
+    lam, ar = registry_lattice(hexl(2.5), hexl(2.5), m[0])
+    ck("agc_li Λ: 같은 격자 → Λ 넓이 = 원시 넓이", abs(ar - abs(np.linalg.det(hexl(2.5)))) < 1e-9, ar)
+    g = registry_grid(lam)
+    ck("agc_li 위치 격자: 9 점 · r00 = 0 · r11 = (λ₁+λ₂)/3", len(g) == 9 and np.allclose(g[0][2], 0) and np.allclose(g[4][2], (lam[0] + lam[1]) / 3) and g[4][0] == "r11")
+    # G6
+    ck("agc_li G6: 2.9 % · 면적 4 % → 통과 · 라벨 없음", principal_strain_guard([2.9, -1.0], 4.0, "t") is None)
+    ck("agc_li G6: 면적 5.5 % → 라벨 '면적 변형 5–6 %'", principal_strain_guard([2.0, 2.0], 5.5, "t") == "면적 변형 5–6 %")
+    for e, a_, nm in (([3.01, 0.0], 1.0, "주 변형 3.01 %"), ([1.0, 1.0], 6.01, "면적 6.01 %"), ([float("nan"), 0.0], 0.0, "NaN")):
+        try:
+            principal_strain_guard(e, a_, "t"); bad = False
+        except SlabError:
+            bad = True
+        ck(f"⛔음성 agc_li G6: {nm} → 거부", bad)
+    # 층 슬랩: bcc(110) 한 주기 = 면 1 · 이웃 면 최근접 = √3a/2 · 면간 a/√2
+    a = 3.43
+    li = bulk("Li", "bcc", a=a)
+    per = oriented_period(li, [1, 1, 0], [0, 0, a], [a / 2, -a / 2, a / 2])
+    ck("agc_li 층: bcc(110) 면내 기저 = (a,0) · (a/2, a/√2) · 주기 면 1 · h = a/√2",
+       np.allclose(per["B2"], [[a, a / 2], [0, a / math.sqrt(2)]]) and len(per["planes"]) == 1 and abs(per["h"] - a / math.sqrt(2)) < 1e-9, (per["B2"], per["h"]))
+    sy, xs, ly, c2 = layer_supercell(stack_planes(per, 4), per["B2"], [[2, 0], [0, 2]])
+    at = Atoms(sy, positions=xs + [0, 0, 1.0], cell=[[*c2[0], 0], [*c2[1], 0], [0, 0, 30]], pbc=(True, True, False))
+    from ase.neighborlist import neighbor_list
+    d = neighbor_list("d", at, 3.2)
+    ck("agc_li 층: bcc(110) 2×2×4 — 16 원자 · 최근접 √3a/2", len(sy) == 16 and abs(d.min() - math.sqrt(3) * a / 2) < 1e-6, (len(sy), d.min()))
+    try:
+        layer_supercell(stack_planes(per, 1), per["B2"], [[0, 0], [0, 1]]); bad = False
+    except SlabError:
+        bad = True
+    ck("⛔음성 agc_li 층: det M = 0 → 거부", bad)
+    try:
+        oriented_period(li, [1, 1, 0], [0, 0, a / 2], [a / 2, -a / 2, a / 2]); bad = False
+    except SlabError as e:
+        bad = "정수 조합" in str(e)
+    ck("⛔음성 agc_li 층: 면내 벡터가 격자 벡터가 아니면 거부 (a/2[001])", bad)
+    # Li₂S(111): 가장 넓은 틈 = Li–Li → Li–S–Li 삼중층 · 화학량론 · 거울
+    l2s = bulk("SLi2", "fluorite", a=5.69)
+    p2 = oriented_period(l2s, [1, 1, 1], [5.69 / 2, -5.69 / 2, 0], [5.69 / 2, 0, -5.69 / 2])
+    st, npl = units_by_largest_gap(p2, {"Li": 2, "S": 1})
+    u = stack_planes(p2, npl, st)
+    ck("agc_li 층: Li₂S(111) 단위 = Li · S · Li (삼중층 · 두께 2δ = a√3/6)", [sorted({s for s, _ in q}) for _, q in u] == [["Li"], ["S"], ["Li"]]
+       and abs(u[-1][0] - 5.69 * math.sqrt(3) / 6) < 1e-6, [(round(z, 3), [s for s, _ in q]) for z, q in u])
+    try:
+        units_by_largest_gap(p2, {"Li": 3, "S": 1}); bad = False
+    except SlabError as e:
+        bad = "화학량론" in str(e)
+    ck("⛔음성 agc_li 층: 조성이 틀리면 (Li₃S) 거부", bad)
+    # 세 상자: 진공 · 같은 c · 순서 · 겹침 거부
+    A_ = Atoms("Ag2", positions=[[0, 0, 0], [1.4, 1.4, 2.0]], cell=[[4, 0, 0], [0, 4, 0], [0, 0, 10]], pbc=(True, True, False))
+    B_ = Atoms("Li2", positions=[[0, 0, 0], [2.0, 2.0, 2.4]], cell=[[4, 0, 0], [0, 4, 0], [0, 0, 10]], pbc=(True, True, False))
+    tb = three_box(A_, B_, (0.5, 0.0), 2.7, 1, 0)
+    ck("agc_li 세 상자: 같은 c · bound = A + B 순서 · 진공 ≥ 15 · B 기준 원자가 A 기준 원자 + s 위 · 간격 d₀",
+       len({round(x.cell.array[2, 2], 9) for x in tb.values() if hasattr(x, "cell")}) == 1 and tb["bound"].get_chemical_symbols() == ["Ag", "Ag", "Li", "Li"]
+       and tb["meta"]["vacuum_bound_A"] >= 15.0 and np.allclose(tb["B"].positions[0, :2], [1.9, 1.4])
+       and abs(tb["B"].positions[:, 2].min() - tb["A"].positions[:, 2].max() - 2.7) < 1e-9, tb["meta"])
+    try:
+        three_box(A_, B_, (0.0, 0.0), 0.3, 1, 0); bad = False
+    except SlabError as e:
+        bad = "겹친" in str(e)
+    ck("⛔음성 agc_li 세 상자: d₀ 0.3 Å (겹침) → 거부", bad)
+    try:
+        three_box(A_, B_, (0.0, 0.0), 2.7, 1, 0, vac=15.0, margin=-0.5); bad = False
+    except SlabError as e:
+        bad = "진공" in str(e)
+    ck("⛔음성 agc_li 세 상자: 진공 < 15 Å → 거부 (G3 ①)", bad)
+
+
 def _selftest():
     from ase import Atoms
     n_ok, n_bad = 0, 0
@@ -938,6 +1386,7 @@ def _selftest():
     except SlabError as e:
         bad = "부모의 far 가 아니다" in str(e)
     ck("⛔음성 p05: 부모 far 가 아닌 far → 거부", bad)
+    _selftest_agc_li_geometry(ck)                     # W_ad Ag–C|Li 공용 기하 (2026-12-01)
     print(f"{'✅' if n_bad == 0 else '⛔'} build_aprime_interfaces selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 

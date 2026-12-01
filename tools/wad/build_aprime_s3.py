@@ -55,8 +55,11 @@ def _sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
-def qe_input(atoms, prefix, kpts, pseudo_dir, calc="scf", dip=None, fixed=(), lateral=(), ecut=(52.0, 520.0), electron_maxstep=200, d3=True):
-    """A′ 용 pw.in — se_sym_slab.qe_input 의 규약(52/520 · D3 2체 명시 · local-TF · disk_io medium) + Ag·C·H · 쌍극자 · if_pos 제약."""
+def qe_input(atoms, prefix, kpts, pseudo_dir, calc="scf", dip=None, fixed=(), lateral=(), ecut=(52.0, 520.0), electron_maxstep=200, d3=True,
+             smearing=None, tstress=False):
+    """A′ 용 pw.in — se_sym_slab.qe_input 의 규약(52/520 · D3 2체 명시 · local-TF · disk_io medium) + Ag·C·H · 쌍극자 · if_pos 제약.
+    smearing=(이름, degauss Ry) 를 주면 그 값으로 고정한다 (W_ad Ag–C|Li 사전등록 §8: 모든 상자 mv 0.01) · tstress=True 면 응력 줄 —
+    둘 다 안 주면 출력은 바이트 그대로 (Ag 있으면 mv 0.01 · 없으면 gaussian 0.005 · 2026-12-01 회귀 시험 sha 고정)."""
     syms = atoms.get_chemical_symbols()
     els = [e for e in ORDER if e in syms]
     missing = sorted(set(syms) - set(ORDER))
@@ -65,12 +68,15 @@ def qe_input(atoms, prefix, kpts, pseudo_dir, calc="scf", dip=None, fixed=(), la
     has_ag = "Ag" in els
     L = ["&CONTROL", f"  calculation = '{calc}'", f"  prefix = '{prefix}'", "  outdir = './tmp'", f"  pseudo_dir = '{pseudo_dir}'",
          "  tprnfor = .true.", "  disk_io = 'medium'"]
+    if tstress:
+        L += ["  tstress = .true."]
     if dip:
         L += ["  tefield = .true.", "  dipfield = .true."]
     if calc == "relax":
         L += ["  etot_conv_thr = 1.0d-5", "  forc_conv_thr = 1.0d-3", "  nstep = 200"]
     L += ["/", "&SYSTEM", "  ibrav = 0", f"  nat = {len(atoms)}", f"  ntyp = {len(els)}", f"  ecutwfc = {ecut[0]}", f"  ecutrho = {ecut[1]}",
-          "  occupations = 'smearing'", f"  smearing = '{'mv' if has_ag else 'gaussian'}'", f"  degauss = {0.01 if has_ag else 0.005}", "  nspin = 1"]
+          "  occupations = 'smearing'", f"  smearing = '{(smearing[0] if smearing else ('mv' if has_ag else 'gaussian'))}'",
+          f"  degauss = {(smearing[1] if smearing else (0.01 if has_ag else 0.005))}", "  nspin = 1"]
     if dip:
         L += ["  edir = 3", "  eamp = 0.0d0", f"  emaxpos = {dip['emaxpos']:.5f}", f"  eopreg = {dip['eopreg']:.5f}"]
     if d3:
