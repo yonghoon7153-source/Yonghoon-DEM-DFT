@@ -40,7 +40,8 @@
 #     · 기록 = _api_runs/anthropic_ledger.tsv (도우미가 쓴다 · 머리줄 · 11-30 ledger 열 + 캐시 읽기 · 쓰기 · 달러 · 모델)
 #     · anthropic 만: CACHE_TTL (1h 기본 · 5m · off) · FALLBACKS (default 기본 · off) · COUNT=1 (count_tokens 로 입력만 센다 · 생성 없음) ·
 #       NOTITLECHECK=1 (PDF 첫 쪽 ↔ 목록 제목 검사 건너뜀) · APRICES='입력,출력,쓰기5분,쓰기1시간,읽기' (달러 / 100만 토큰) ·
-#       ABASE (API 주소 바꾸기 — 시험 · 프록시용 · 기본 https://api.anthropic.com/v1)
+#       ABASE (API 주소 바꾸기 — 시험 · 프록시용 · 기본 https://api.anthropic.com/v1) ·
+#       CONT=1 (출력 상한 · rc 5 로 끊긴 편을 이어 쓴다 — 앞부분 그대로 · 입력 다시 + 남은 출력만 · FRESH 와 같이 못 씀 · 한 편씩)
 #
 # 배포 제한 표지 검사 (2026-11-29 · Starlink 발표 덱의 숨은 'EXPORT-CONTROLLED … PROPRIETARY & CONFIDENTIAL' 뒤):
 #   Codex 를 부르기 전에 그 편 PDF 글 층 (숨은 글 포함) 을 훑어 export-control · ITAR · EAR99 · proprietary ·
@@ -379,9 +380,10 @@ run_anthropic() {  # p key 제목 서지 → 도우미 rc (0 = digest 씀 · 보
   [ -n "${NOMARKCHECK:-}" ] && a+=(--no-mark-check)
   [ -n "${NOTITLECHECK:-}" ] && a+=(--no-title-check)
   [ -n "${FRESH:-}" ] && a+=(--fresh)
+  [ -n "${CONT:-}" ] && a+=(--continue-partial)
   [ -n "${DRY:-}" ] && a+=(--dry)
   [ -n "${COUNT:-}" ] && a+=(--count)
-  echo "== $key 시작 $(date '+%m-%d %T') · Claude API · 모델 $MODEL · 추론 $EFFORT · 출력 상한 $MAXOUT${DRY:+ · DRY (안 보냄)}${COUNT:+ · COUNT (세기만)}"
+  echo "== $key 시작 $(date '+%m-%d %T') · Claude API · 모델 $MODEL · 추론 $EFFORT · 출력 상한 $MAXOUT${CONT:+ · 이어 쓰기}${DRY:+ · DRY (안 보냄)}${COUNT:+ · COUNT (세기만)}"
   "$PYX" -I -W ignore "$AHELPER" "${a[@]}" 2>&1 | tee "$RUNS/anthropic_$key.log"; rc=${PIPESTATUS[0]}
   [ -z "${DRY:-}" ] && [ -z "${COUNT:-}" ] && [ -f "$RUNS/anthropic_$key.state.json" ] && RAN=1
   u=$(grep -a '^USAGE' "$RUNS/anthropic_$key.log" | tail -1)
@@ -718,6 +720,9 @@ PY
   rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json
   (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 DRY=1 COUNT=1 FRESH=1 CACHE_TTL=5m FALLBACKS=off NOTITLECHECK=1 run_one 9A >/dev/null 2>&1)
   chk "anthropic run_one: DRY · COUNT · FRESH · CACHE_TTL · FALLBACKS · NOTITLECHECK 를 도우미 인자로" 'grep -qx -- "--dry" "$AA" && grep -qx -- "--count" "$AA" && grep -qx -- "--fresh" "$AA" && grep -qx 5m "$AA" && grep -qx off "$AA" && grep -qx -- "--no-title-check" "$AA"'
+  rm -f "$RUNS"/aargs_* "$RUNS"/anthropic_*.state.json
+  (PROFILE=litdb LIST_JSON="$T/al.json" ROOT="$TROOT" NOMARKCHECK=1 CONT=1 run_one 9A >/dev/null 2>&1)
+  chk "anthropic run_one: CONT=1 → 도우미 인자 --continue-partial (이어 쓰기)" 'grep -qx -- "--continue-partial" "$AA"'
   rm -f "$RUNS"/aargs_*
   (PROFILE=space ROOT="$TROOT" ENGINE=anthropic ANTHROPIC_API_KEY=x main 9a >/dev/null 2>&1); r=$?
   chk "anthropic main: PROFILE=space 면 rc 2 (litdb 만) · 도우미 안 부름 (음성)" '[ $r -eq 2 ] && ! compgen -G "$RUNS/aargs_*" >/dev/null'
