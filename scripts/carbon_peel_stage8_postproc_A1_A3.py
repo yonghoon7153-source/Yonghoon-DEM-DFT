@@ -1,30 +1,31 @@
 #!/usr/bin/env python3
 """
-Stage 8 Zero-Run Post-Processing Engine (A1 + A2 + A3):
-  A1 (MUST): Energy decomposition of G_DEM and G_grip into
-             (1) JKR real-contact thermodynamic work (sum W_ij * pi * a_ij^2 / A_app),
-             (2) BPM bond-breakage upper-bound elastic work,
-             (3) Mechanical interlocking & Mindlin friction/rearrangement dissipation,
-             (4) Bulk/viscous dissipation outside interface band (G_grip - G_DEM).
+Stage 8 Zero-Run Post-Processing Engine (A1 + A2 + A3) — v2 (Claude P1-S8-0..4 / P2-S8-1..8 Fixed):
+  A1 (MUST): Causal energy comparison of G_DEM and G_grip against:
+             - JKR force-controlled pull-off work (0.4413 * W * pi * a0^2, LAMMPS jkr instability)
+             - JKR fixed-grip pull-off work (0.6367 * W * pi * a0^2; ratio = 0.6931)
+             - Dupre real-contact work (sum W_ij * pi * a_ij^2 / A_app, using exact dR = delta * Reff!)
+             - BPM bond-breakage elastic estimate (when bond_break_stats present)
+             - Unattributed residual ("미분해 잔여": G_DEM - G_JKR_ref - G_BPM) & bulk/elastic residual (G_grip - G_DEM).
   A2 (HIGH, 1-panel compact):
-             VGCF fiber orientation tensor A_zz (Sankar 2026),
-             contact fabric tensor deviator F'_zz (Stershic 2015),
-             strong force-chain fraction & top-10% load share (Du 2025).
+             VGCF fiber orientation tensor A_zz (noting generator contribution),
+             contact fabric tensor deviator F'_zz & force-chain stats on BOTH peak-loaded (pairs_peak_comp)
+             and unloaded equilibrium (pairs_step0) states.
   A3 (HIGH, STRICT 3-HAZARD LOCK):
-             (1) 3D voxel pore-throat D50 (EDT) & directional geometric tortuosity tau_z, tau_xy
-                 [LOCK: geometric_pore_channel_only — NEVER claim as Li deposition path, Sandoval 2025]
-             (2) DEM point-contact Holm/Hamasaki Kirchhoff network vs voxel continuum upper bound
-                 [LOCK: dimensionless Mold/Pouch relative ratio & constriction overhead ONLY —
-                  NEVER report absolute S/cm, Hamasaki 2022]
-             (3) 3D pore-radius shift ONLY [LOCK: NEVER compute Coble creep rate, Park 2025].
+             (1) 3D voxel inscribed pore diameter stats & transport tortuosity tau2 = eps / (D_eff/D0)
+                 [P1-S8-3: transport tau2, NOT geometric tortuosity; P2-S8-6: NO z-wrap in x/y;
+                  LOCK: geometric_pore_channel_only — NEVER claim as Li deposition path, Sandoval 2025]
+             (2) Bulk + Holm series contact network vs voxel continuum upper bound
+                 [P1-S8-4: series bulk + Holm resistance; P2-S8-7: no arbitrary CNF x2 factor;
+                  LOCK: dimensionless Mold/Pouch relative ratio ONLY — NEVER absolute S/cm]
+             (3) 3D pore-diameter distribution shift ONLY [LOCK: NEVER compute Coble creep rate, Park 2025].
 
-Matches locked preregistration:
+Matches locked preregistration (v2):
   docs/reviews/dft_carbon_peel_stage8_followup_20261201/stage8_followup_preregistration.md
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import math
 import sys
@@ -41,10 +42,9 @@ import carbon_peel_stage2_run as s2
 
 
 # ---------------------------------------------------------------------------
-# LAMMPS dump readers (first frame or specific frame)
+# LAMMPS dump readers
 # ---------------------------------------------------------------------------
 def read_atoms_dump_first(path: Path) -> tuple[tuple[float, float, float, float, float, float], np.ndarray]:
-    """Read first frame of custom dump `id type x y z radius` -> (box, array[N, 6])."""
     lines = path.read_text(encoding="utf-8").splitlines()
     idx = 0
     n_lines = len(lines)
@@ -76,7 +76,6 @@ def read_atoms_dump_first(path: Path) -> tuple[tuple[float, float, float, float,
 
 
 def read_pairs_dump_first(path: Path) -> list[tuple[int, int, int, int, float, float]]:
-    """Read first frame of local dump `index a1 a2 t1 t2 dist force` -> list of active pairs."""
     lines = path.read_text(encoding="utf-8").splitlines()
     idx = 0
     n_lines = len(lines)
@@ -98,103 +97,42 @@ def read_pairs_dump_first(path: Path) -> list[tuple[int, int, int, int, float, f
     return pairs
 
 
-def reconstruct_pairs_from_atoms(
-    box: tuple[float, float, float, float, float, float],
-    atoms: np.ndarray,
-    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
-) -> list[tuple[int, int, int, int, float, float]]:
-    """Fallback geometric pair reconstruction when local pairs dump is absent (e.g., Stage 6)."""
-    Lx = box[1] - box[0]
-    Ly = box[3] - box[2]
-    ids = atoms[:, 0].astype(np.int64)
-    types = atoms[:, 1].astype(np.int64)
-    pos = atoms[:, 2:5]
-    rad = atoms[:, 5]
-    max_r = float(np.max(rad))
-    cs = max(2.2 * max_r, 0.25)
-    nx = max(1, int(Lx / cs))
-    ny = max(1, int(Ly / cs))
-    z0 = float(np.min(pos[:, 2])) - max_r
-    cells: dict[tuple[int, int, int], list[int]] = {}
-    for k in range(len(atoms)):
-        ix = int(((pos[k, 0] - box[0]) % Lx) / cs) % nx
-        iy = int(((pos[k, 1] - box[2]) % Ly) / cs) % ny
-        iz = int((pos[k, 2] - z0) / cs)
-        cells.setdefault((ix, iy, iz), []).append(k)
-    pairs: list[tuple[int, int, int, int, float, float]] = []
-    for (ix, iy, iz), idxs in cells.items():
-        for dx_c in (-1, 0, 1):
-            for dy_c in (-1, 0, 1):
-                for dz_c in (-1, 0, 1):
-                    nbrs = cells.get(((ix + dx_c) % nx, (iy + dy_c) % ny, iz + dz_c))
-                    if not nbrs:
-                        continue
-                    for i in idxs:
-                        for j in nbrs:
-                            if j <= i:
-                                continue
-                            ddx = pos[j, 0] - pos[i, 0]
-                            if ddx > 0.5 * Lx:
-                                ddx -= Lx
-                            elif ddx < -0.5 * Lx:
-                                ddx += Lx
-                            ddy = pos[j, 1] - pos[i, 1]
-                            if ddy > 0.5 * Ly:
-                                ddy -= Ly
-                            elif ddy < -0.5 * Ly:
-                                ddy += Ly
-                            ddz = pos[j, 2] - pos[i, 2]
-                            dist2 = ddx * ddx + ddy * ddy + ddz * ddz
-                            rsum = rad[i] + rad[j]
-                            if dist2 < (rsum + 0.002) ** 2:
-                                dist = math.sqrt(dist2)
-                                t1, t2 = int(types[i]), int(types[j])
-                                key = (min(t1, t2), max(t1, t2))
-                                _, _, _, gamma, Emix = ptbl[key]
-                                Reff = (rad[i] * rad[j]) / (rad[i] + rad[j])
-                                delta = rsum - dist
-                                if delta > 0.0:
-                                    fn = (4.0 / 3.0) * Emix * math.sqrt(Reff) * (delta ** 1.5)
-                                    pairs.append((int(ids[i]), int(ids[j]), t1, t2, dist, fn))
-    return pairs
+# ---------------------------------------------------------------------------
+# A1: Exact JKR Pull-Off Work (P1-S8-1) & Causal Energy Comparison
+# ---------------------------------------------------------------------------
+def _jkr_work_antideriv(x: float) -> float:
+    """
+    Exact dimensionless JKR pull-off work antiderivative in units of (W * pi * a0^2):
+      a0 = (9*pi*W*R*^2 / (2*E*))^(1/3)
+      F(x) = 6*pi*W*R* * (x^3 - x^(3/2))  [tensile < 0 on x < 1]
+      delta(x) = (a0^2 / R*) * (x^2 - (2/3)*x^(1/2))
+      d(delta)/dx = (a0^2 / R*) * (2*x - (1/3)*x^(-1/2))
+      Integrand = (-F / (W*pi*a0^2)) * (d(delta)/dx) * (R*/a0^2)
+                = 6 * (x^(3/2) - x^3) * (2*x - (1/3)*x^(-1/2))
+                = 12*x^(5/2) - 2*x - 12*x^4 + 2*x^(5/2)
+                = 14*x^(5/2) - 2*x - 12*x^4
+    Antiderivative = 4*x^(7/2) - x^2 - (12/5)*x^5
+    """
+    return 4.0 * (x ** 3.5) - (x ** 2) - 2.4 * (x ** 5)
 
 
-# ---------------------------------------------------------------------------
-# A1: G_DEM & G_grip Causal Energy Decomposition
-# ---------------------------------------------------------------------------
-def jkr_exact_pulloff_work_J(Reff_um: float, E_star_kPa: float, W_Jm2: float) -> float:
-    """
-    Exact quasi-static JKR work to pull two elastic spheres from zero-load equilibrium (a_0)
-    to pull-off instability (a_c = a_0 / 4^(1/3)), integrated numerically in dimensionless JKR coordinates.
-    In units of (W * pi * a_0^2), the universal JKR coefficient is ~0.3519 (fixed-grip jump-off),
-    where a_0 = (9 * pi * W * R*^2 / (2 * E*))^(1/3).
-    Returns energy in Joules (J).
-    """
-    # Convert to SI: R* in m, E* in Pa, W in J/m^2
+def jkr_force_controlled_pulloff_work_J(Reff_um: float, E_star_kPa: float, W_Jm2: float) -> float:
+    """Exact JKR pull-off work to force-controlled instability x_fl = 4^(-1/3) = 0.629961 (coeff = 0.44127)."""
     R_m = Reff_um * 1e-6
     E_Pa = E_star_kPa * 1e3
     a0_m = (9.0 * math.pi * W_Jm2 * (R_m ** 2) / (2.0 * E_Pa)) ** (1.0 / 3.0)
-    # Exact dimensionless integral: let x = a / a0 from 1 down to 4^(-1/3) = 0.62996052
-    # F / F_pull = 2 * (x^3 - 2 * x^(3/2)) / (-1) => wait: F(a) = (4 E* a^3)/(3 R*) - sqrt(8 pi W E* a^3)
-    # With F(a0) = 0 -> (4 E* a0^3)/(3 R*) = sqrt(8 pi W E* a0^3) = 6 pi R* W = 4 * F_pulloff
-    # delta(a) = a^2/R* - sqrt(2 pi W a / E*) = (a0^2/R*) * (x^2 - (4/3) * x^(1/2))
-    # d(delta)/dx = (a0^2/R*) * (2 x - (2/3) x^(-1/2))
-    # Work U = integral_{x=1}^{x_c} (-F(x)) * (-d delta/dx) dx = integral_{x_c}^{1} F(x) (d delta/dx) dx?
-    # Note F(x) <= 0 (tensile) for x in [x_c, 1] and delta decreases as x decreases, so pull work > 0:
-    # U = integral_{x=1}^{x_c} (-F(x)) * (-d delta/dx) dx = integral_{x_c}^{1} (-F(x)) * (d delta/dx) dx
-    # Since F(x) = 6 pi R* W * (x^3 - x^(3/2)) <= 0, -F(x) = 6 pi R* W * (x^(3/2) - x^3) >= 0,
-    # and d delta/dx >= 0 on [x_c, 1] (since d delta/dx = 0 at x_c = (1/3)^(2/3)? Wait: fixed-grip instability
-    # is at d delta/da = 0 -> x_fg = (1/3)^(2/3) = 0.48075, whereas fixed-load is at dF/da = 0 -> x_fl = 4^(-1/3) = 0.62996).
-    # In displacement-controlled DEM peel (fixed grip!), contact survives down to x_fg = (1/3)^(2/3) = 0.48075!
-    # Analytical integral of 6*(x^(3/2) - x^3)*(2x - (2/3)x^(-1/2)) from x_fg to 1:
-    # Let's evaluate exact antiderivative!
-    def antideriv(x: float) -> float:
-        # integrand = 6 * (2 x^(5/2) - (2/3) x - 2 x^4 + (2/3) x^(5/2))
-        #           = 6 * ((8/3) x^(5/2) - (2/3) x - 2 x^4)
-        #           = 16 x^(5/2) - 4 x - 12 x^4
-        return (32.0 / 7.0) * (x ** 3.5) - 2.0 * (x ** 2) - 2.4 * (x ** 5)
-    x_fg = (1.0 / 3.0) ** (2.0 / 3.0)
-    dimless = antideriv(1.0) - antideriv(x_fg)  # exact ~0.278855 * (pi R* W) * (a0^2 / R*) = 0.278855 * W * pi * a0^2
+    x_fl = 4.0 ** (-1.0 / 3.0)
+    dimless = _jkr_work_antideriv(1.0) - _jkr_work_antideriv(x_fl)
+    return dimless * W_Jm2 * math.pi * (a0_m ** 2)
+
+
+def jkr_exact_pulloff_work_J(Reff_um: float, E_star_kPa: float, W_Jm2: float) -> float:
+    """Exact JKR pull-off work to fixed-grip instability x_fg = (1/6)^(2/3) = 0.302853 (coeff = 0.63668)."""
+    R_m = Reff_um * 1e-6
+    E_Pa = E_star_kPa * 1e3
+    a0_m = (9.0 * math.pi * W_Jm2 * (R_m ** 2) / (2.0 * E_Pa)) ** (1.0 / 3.0)
+    x_fg = (1.0 / 6.0) ** (2.0 / 3.0)
+    dimless = _jkr_work_antideriv(1.0) - _jkr_work_antideriv(x_fg)
     return dimless * W_Jm2 * math.pi * (a0_m ** 2)
 
 
@@ -212,21 +150,23 @@ def compute_A1_energy_decomposition(
     z_map = {int(atoms_step0[k, 0]): float(atoms_step0[k, 4]) for k in range(len(atoms_step0))}
 
     z_cnf_max = float(np.max(atoms_step0[atoms_step0[:, 1] == 1, 4])) if np.any(atoms_step0[:, 1] == 1) else 0.0
-    z_frac_band_lo = z_cnf_max - 0.15
-    z_frac_band_hi = z_cnf_max + 0.35
+    z_band_lo = z_cnf_max - 0.15
+    z_band_hi = z_cnf_max + 0.35
 
+    # Match LAMMPS deck pair table exactly: (3,3) Ag-Ag uses W_cc baseline (0.332) per Stage 1-7 pair table
     w_lookup = {
         (1, 1): W_cc, (1, 2): W_cc, (2, 2): W_cc,
-        (1, 3): W_agc, (2, 3): W_agc, (3, 3): W_agc,
+        (1, 3): W_agc, (2, 3): W_agc, (3, 3): W_cc,
     }
     area_inter = 0.0
-    G_dupre_inter_Jm2 = 0.0
-    G_jkr_fg_inter_Jm2 = 0.0
+    G_dupre_inter = 0.0
+    G_jkr_fl_inter = 0.0
+    G_jkr_fg_inter = 0.0
     area_band = 0.0
-    G_dupre_band_Jm2 = 0.0
-    G_jkr_fg_band_Jm2 = 0.0
+    G_dupre_band = 0.0
+    G_jkr_fl_band = 0.0
+    G_jkr_fg_band = 0.0
     n_inter = 0
-    n_band_cross = 0
     A_app_m2 = A_app_um2 * 1e-12
 
     for a1, a2, t1, t2, dist, _fn in pairs_step0:
@@ -237,63 +177,74 @@ def compute_A1_energy_decomposition(
         Reff = (r1 * r2) / (r1 + r2)
         delta = (r1 + r2) - dist
         _, _, _, gamma, Emix = ptbl[kpair]
-        ac = s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta)
+        # P1-S8-0 FIX: LAMMPS dR = delta * Reff (um^2), NOT raw delta!
+        ac = s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta * Reff)
         a_pair = math.pi * ac * ac  # um^2
         w_pair = w_lookup[kpair]    # J/m^2
+        u_fl_J = jkr_force_controlled_pulloff_work_J(Reff, Emix, w_pair)
         u_fg_J = jkr_exact_pulloff_work_J(Reff, Emix, w_pair)
         if kpair[0] == 1 and kpair[1] in (2, 3):
             n_inter += 1
             area_inter += a_pair
-            G_dupre_inter_Jm2 += w_pair * a_pair / A_app_um2
-            G_jkr_fg_inter_Jm2 += u_fg_J / A_app_m2
+            G_dupre_inter += w_pair * a_pair / A_app_um2
+            G_jkr_fl_inter += u_fl_J / A_app_m2
+            G_jkr_fg_inter += u_fg_J / A_app_m2
         z_mid = 0.5 * (z_map[a1] + z_map[a2])
-        if z_frac_band_lo <= z_mid <= z_frac_band_hi and abs(z_map[a1] - z_map[a2]) > 0.01:
-            n_band_cross += 1
+        if z_band_lo <= z_mid <= z_band_hi and abs(z_map[a1] - z_map[a2]) > 0.01:
             area_band += a_pair
-            G_dupre_band_Jm2 += w_pair * a_pair / A_app_um2
-            G_jkr_fg_band_Jm2 += u_fg_J / A_app_m2
+            G_dupre_band += w_pair * a_pair / A_app_um2
+            G_jkr_fl_band += u_fl_J / A_app_m2
+            G_jkr_fg_band += u_fg_J / A_app_m2
 
-    G_dem = float(case_rec.get("G_dem_J_m2", 0.0))
+    G_dem = float(case_rec["G_dem_J_m2"])
     G_grip = float(case_rec.get("G_dem_grip_J_m2", G_dem))
-    brk_peel = int(case_rec.get("bond_break_stats", {}).get("nbonds_broken_peel", 0))
-    # Upper-bound elastic break energy per CB neck bond (Stage 7 bond_type 3: Fcr=120 nN, Kr=8.64e4 nN/um)
-    e_bond_J = 0.5 * (120.0 ** 2) / 8.64e4 * 1e-15
-    G_bpm_break_Jm2 = (brk_peel * e_bond_J) / A_app_m2
+    bbs = case_rec.get("bond_break_stats")
+    if bbs is None:
+        G_bpm_est = None
+        bpm_val = 0.0
+    else:
+        brk_peel = int(bbs["nbonds_broken_peel"])
+        # Stage 7 bond_type 3 (CB neck): 0.5 * Fcr^2 / Kr = 0.0833 fJ per broken bond (estimate, not upper bound for binder)
+        e_bond_J = 0.5 * (120.0 ** 2) / 8.64e4 * 1e-15
+        bpm_val = (brk_peel * e_bond_J) / A_app_m2
+        G_bpm_est = round(bpm_val * 1e3, 4)
 
+    # P2-S8-2 FIX: explicit break_location dispatch (intralayer -> band, else interface)
     brk_loc = str(case_rec.get("break_location", "interface"))
-    # Unclamped physical fixed-grip JKR work baseline on the relevant fracture zone
-    G_jkr_ref = G_jkr_fg_inter_Jm2 if "interface" in brk_loc else G_jkr_fg_band_Jm2
-    G_interlock_fric = G_dem - G_jkr_ref - G_bpm_break_Jm2
-    G_bulk_visc = G_grip - G_dem
+    use_band = "intralayer" in brk_loc.lower()
+    G_jkr_ref_fg = G_jkr_fg_band if use_band else G_jkr_fg_inter
+    G_jkr_ref_fl = G_jkr_fl_band if use_band else G_jkr_fl_inter
+    G_unattributed_residual = G_dem - G_jkr_ref_fg - bpm_val
+    G_grip_minus_dem = G_grip - G_dem
 
     def pct(val: float, denom: float) -> float:
         return round(100.0 * val / denom, 2) if abs(denom) > 1e-12 else 0.0
 
     return {
         "break_location": brk_loc,
+        "ref_zone_used": "band_around_z_cnf" if use_band else "interface_type1_vs_2_3",
         "A_real_over_A_nom_inter": round(area_inter / A_app_um2, 5),
         "A_real_over_A_nom_band": round(area_band / A_app_um2, 5),
         "n_contacts_inter_step0": n_inter,
         "G_dem_mJm2": round(G_dem * 1e3, 4),
         "G_grip_mJm2": round(G_grip * 1e3, 4),
-        "G_dupre_area_inter_mJm2": round(G_dupre_inter_Jm2 * 1e3, 4),
-        "G_dupre_area_band_mJm2": round(G_dupre_band_Jm2 * 1e3, 4),
-        "G_jkr_fixedgrip_inter_mJm2": round(G_jkr_fg_inter_Jm2 * 1e3, 4),
-        "G_jkr_fixedgrip_ref_mJm2": round(G_jkr_ref * 1e3, 4),
-        "G_bpm_break_upper_mJm2": round(G_bpm_break_Jm2 * 1e3, 4),
-        "G_interlock_fric_mJm2": round(G_interlock_fric * 1e3, 4),
-        "G_bulk_visc_mJm2": round(G_bulk_visc * 1e3, 4),
+        "G_dupre_area_inter_mJm2": round(G_dupre_inter * 1e3, 4),
+        "G_jkr_force_ctrl_inter_mJm2": round(G_jkr_fl_inter * 1e3, 4),
+        "G_jkr_fixed_grip_inter_mJm2": round(G_jkr_fg_inter * 1e3, 4),
+        "G_jkr_force_ctrl_ref_mJm2": round(G_jkr_ref_fl * 1e3, 4),
+        "G_jkr_fixed_grip_ref_mJm2": round(G_jkr_ref_fg * 1e3, 4),
+        "G_bpm_break_cb3_est_mJm2": G_bpm_est,
+        "G_unattributed_residual_mJm2": round(G_unattributed_residual * 1e3, 4),
+        "G_grip_minus_G_dem_mJm2": round(G_grip_minus_dem * 1e3, 4),
         "share_of_G_dem_pct": {
-            "jkr_fixedgrip_contact_work": pct(G_jkr_ref, G_dem),
-            "bpm_bond_break_upper": pct(G_bpm_break_Jm2, G_dem),
-            "interlock_and_friction": pct(G_interlock_fric, G_dem),
+            "jkr_fixed_grip_ref": pct(G_jkr_ref_fg, G_dem),
+            "bpm_break_est": pct(bpm_val, G_dem) if G_bpm_est is not None else None,
+            "unattributed_residual": pct(G_unattributed_residual, G_dem),
         },
         "share_of_G_grip_pct": {
-            "interface_G_dem": pct(G_dem, G_grip),
-            "bulk_viscous_residual": pct(G_bulk_visc, G_grip),
+            "G_dem_band": pct(G_dem, G_grip),
+            "grip_minus_dem_bulk_elastic_viscous": pct(G_grip_minus_dem, G_grip),
         },
-        "closure_check_G_dem_err_mJm2": round((G_jkr_ref + G_bpm_break_Jm2 + G_interlock_fric - G_dem) * 1e3, 8),
-        "closure_check_G_grip_err_mJm2": round((G_dem + G_bulk_visc - G_grip) * 1e3, 8),
     }
 
 
@@ -304,6 +255,7 @@ def compute_A2_fabric_and_force_chains(
     box: tuple[float, float, float, float, float, float],
     atoms: np.ndarray,
     pairs: list[tuple[int, int, int, int, float, float]],
+    state_label: str = "step0_unloaded",
 ) -> dict[str, Any]:
     Lx, Ly = box[1] - box[0], box[3] - box[2]
     id_to_pos = {int(atoms[k, 0]): atoms[k, 2:5] for k in range(len(atoms))}
@@ -320,7 +272,6 @@ def compute_A2_fabric_and_force_chains(
             dv[1] += Ly
         return dv
 
-    # VGCF fiber orientation tensor A_ij from consecutive CNF bead pairs (type 1, distance < 0.28 um)
     cnf = atoms[atoms[:, 1] == 1]
     cnf_sorted = cnf[np.argsort(cnf[:, 0])]
     A_mat = np.zeros((3, 3), dtype=np.float64)
@@ -336,14 +287,10 @@ def compute_A2_fabric_and_force_chains(
     if n_seg > 0:
         A_mat /= n_seg
 
-    # Contact fabric tensor F_ij and force-chain statistics (Stershic 2015, Du 2025)
     F_mat = np.zeros((3, 3), dtype=np.float64)
     F_inter = np.zeros((3, 3), dtype=np.float64)
-    fn_all: list[float] = []
-    fn_agc: list[float] = []
-    fn_inter: list[float] = []
-    n_c = 0
-    n_ci = 0
+    fn_all, fn_agc, fn_inter = [], [], []
+    n_c, n_ci = 0, 0
     for a1, a2, t1, t2, _dist, fn in pairs:
         if a1 not in id_to_pos or a2 not in id_to_pos:
             continue
@@ -371,7 +318,7 @@ def compute_A2_fabric_and_force_chains(
 
     def fc_stats(arr: list[float]) -> dict[str, float]:
         if not arr:
-            return {"count": 0, "mean_nN": 0.0, "strong_frac_pct": 0.0, "top10_load_share_pct": 0.0}
+            return {"count": 0, "mean_nN": 0.0, "strong_gt_mean_frac_pct": 0.0, "top10_load_share_pct": 0.0}
         a = np.asarray(arr, dtype=np.float64)
         mu = float(np.mean(a))
         strong = float(np.mean(a > mu)) * 100.0
@@ -381,11 +328,13 @@ def compute_A2_fabric_and_force_chains(
         return {
             "count": int(len(a)),
             "mean_nN": round(mu, 4),
-            "strong_frac_pct": round(strong, 2),
+            "strong_gt_mean_frac_pct": round(strong, 2),
             "top10_load_share_pct": round(top10_share, 2),
         }
 
     return {
+        "state_label": state_label,
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
         "vgcf_n_segments": n_seg,
         "vgcf_A_zz": round(float(A_mat[2, 2]), 5),
         "vgcf_A_xx_yy_avg": round(0.5 * float(A_mat[0, 0] + A_mat[1, 1]), 5),
@@ -399,26 +348,30 @@ def compute_A2_fabric_and_force_chains(
 
 
 # ---------------------------------------------------------------------------
-# A3: 3D Geometric Pore-Throat / Tortuosity & Dimensionless Relative Conductance
-#     STRICT 3-HAZARD LOCK:
-#       1) Pores tagged geometric_pore_channel_only (NO Li path claim — Sandoval 2025)
-#       2) Conductance strictly dimensionless ratio (NO absolute S/cm — Hamasaki 2022)
-#       3) Pore radius distribution ONLY (NO Coble creep rate — Park 2025)
+# A3: Transport Tortuosity tau2 (P1-S8-3), Non-Wrapping z-BC (P2-S8-6),
+#     Inscribed Pore Diameter (P2-S8-6), Bulk+Holm Network (P1-S8-4)
 # ---------------------------------------------------------------------------
 def _solve_voxel_diffusion_axis(mask: np.ndarray, axis: int) -> float:
-    """Solve steady Laplace div(grad phi)=0 on boolean phase mask along `axis` -> D_eff/D_0 in [0,1]."""
+    """
+    Solve steady Laplace div(grad phi)=0 on boolean phase mask (shape [nz, nx, ny]) along `axis`.
+    CRITICAL FIX (P2-S8-6): Original axis 0 (z) is ALWAYS non-periodic (zero-flux Neumann);
+    only original axes 1 (x) and 2 (y) are periodic!
+    """
+    # Map original axes (0=z non-periodic, 1=x periodic, 2=y periodic) after moveaxis(mask, axis, 0)
+    orig_axes = [axis] + [a for a in (0, 1, 2) if a != axis]
+    periodic_t1 = orig_axes[1] in (1, 2)
+    periodic_t2 = orig_axes[2] in (1, 2)
+
     m = np.moveaxis(mask, axis, 0)
-    nz, nx, ny = m.shape
-    if nz < 3 or not np.any(m[0]) or not np.any(m[-1]):
+    n0, n1, n2 = m.shape
+    if n0 < 3 or not np.any(m[0]) or not np.any(m[-1]):
         return 0.0
-    # Interior nodes: z = 1 .. nz-2
     idx_map = np.full(m.shape, -1, dtype=np.int32)
-    interior_mask = m[1 : nz - 1]
+    interior_mask = m[1 : n0 - 1]
     n_int = int(np.sum(interior_mask))
     if n_int == 0:
-        # direct 2-layer bridge check
         return float(np.mean(m[0] & m[-1]))
-    idx_map[1 : nz - 1][interior_mask] = np.arange(n_int, dtype=np.int32)
+    idx_map[1 : n0 - 1][interior_mask] = np.arange(n_int, dtype=np.int32)
 
     rows_l: list[np.ndarray] = []
     cols_l: list[np.ndarray] = []
@@ -426,21 +379,34 @@ def _solve_voxel_diffusion_axis(mask: np.ndarray, axis: int) -> float:
     diag = np.zeros(n_int, dtype=np.float64)
     rhs = np.zeros(n_int, dtype=np.float64)
 
-    zi, xi, yi = np.nonzero(interior_mask)
-    zi = zi + 1
-    u = idx_map[zi, xi, yi]
+    i0, i1, i2 = np.nonzero(interior_mask)
+    i0 = i0 + 1
+    u = idx_map[i0, i1, i2]
 
-    # Periodic in x, y; Dirichlet in z (z=0 -> phi=1, z=nz-1 -> phi=0)
     shifts = [(-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1)]
-    for dz, dx, dy in shifts:
-        zn = zi + dz
-        xn = (xi + dx) % nx
-        yn = (yi + dy) % ny
-        active = m[zn, xn, yn]
-        u_a = u[active]
-        zn_a, xn_a, yn_a = zn[active], xn[active], yn[active]
-        v_a = idx_map[zn_a, xn_a, yn_a]
-        # Interior neighbor
+    for d0, d1, d2 in shifts:
+        j0 = i0 + d0
+        j1 = i1 + d1
+        j2 = i2 + d2
+        valid = np.ones(len(u), dtype=bool)
+        if d1 != 0:
+            if periodic_t1:
+                j1 = j1 % n1
+            else:
+                valid &= (j1 >= 0) & (j1 < n1)
+        if d2 != 0:
+            if periodic_t2:
+                j2 = j2 % n2
+            else:
+                valid &= (j2 >= 0) & (j2 < n2)
+        if not np.any(valid):
+            continue
+        u_v, j0_v, j1_v, j2_v = u[valid], j0[valid], j1[valid], j2[valid]
+        active = m[j0_v, j1_v, j2_v]
+        if not np.any(active):
+            continue
+        u_a, j0_a, j1_a, j2_a = u_v[active], j0_v[active], j1_v[active], j2_v[active]
+        v_a = idx_map[j0_a, j1_a, j2_a]
         is_int = v_a >= 0
         if np.any(is_int):
             ui, vi = u_a[is_int], v_a[is_int]
@@ -448,38 +414,49 @@ def _solve_voxel_diffusion_axis(mask: np.ndarray, axis: int) -> float:
             cols_l.append(vi)
             vals_l.append(np.full(len(ui), -1.0))
             np.add.at(diag, ui, 1.0)
-        # Boundary z=0 (phi=1) or z=nz-1 (phi=0)
-        is_b0 = (~is_int) & (zn_a == 0)
+        is_b0 = (~is_int) & (j0_a == 0)
         if np.any(is_b0):
             ub = u_a[is_b0]
             np.add.at(diag, ub, 1.0)
             np.add.at(rhs, ub, 1.0)
-        is_b1 = (~is_int) & (zn_a == nz - 1)
+        is_b1 = (~is_int) & (j0_a == n0 - 1)
         if np.any(is_b1):
             ub = u_a[is_b1]
             np.add.at(diag, ub, 1.0)
 
-    # Guard isolated interior components (diag==0)
     isolated = diag <= 0.0
     diag[isolated] = 1.0
     rhs[isolated] = 0.0
-
     rows_l.append(np.arange(n_int, dtype=np.int32))
     cols_l.append(np.arange(n_int, dtype=np.int32))
     vals_l.append(diag)
     A = sparse.coo_matrix((np.concatenate(vals_l), (np.concatenate(rows_l), np.concatenate(cols_l))), shape=(n_int, n_int)).tocsc()
-    phi_int = spsolve(A, rhs)
-    phi_int = np.nan_to_num(phi_int, nan=0.0)
+    phi_int = np.nan_to_num(spsolve(A, rhs), nan=0.0)
 
-    # Flux exiting z=0 face into z=1
     z1_mask = m[0] & m[1]
     u1 = idx_map[1][z1_mask]
     flux = float(np.sum(1.0 - phi_int[u1])) if len(u1) > 0 else 0.0
-    d_eff_ratio = flux * (nz - 1) / float(nx * ny)
-    return max(0.0, min(1.0, d_eff_ratio))
+    return max(0.0, min(1.0, flux * (n0 - 1) / float(n1 * n2)))
 
 
-def _solve_holm_network_dimensionless(
+def compute_pore_diameter_stats(pore: np.ndarray, dz: float, dx: float, dy: float) -> dict[str, float]:
+    """
+    Compute 3D Euclidean Distance Transform pore-size descriptors (explicitly NOT claiming GeoDict PSD D50):
+      - inscribed_max_diameter_nm: 2 * max(EDT) (exact D_true for a single spherical pore!)
+      - edt_2x_p90_nm / edt_2x_median_nm: voxel-weighted 2*EDT quantiles (clearly labeled as EDT local distance).
+    """
+    edt = ndimage.distance_transform_edt(pore, sampling=(dz, dx, dy))
+    vals = edt[pore] * 1000.0
+    if len(vals) == 0:
+        return {"inscribed_max_diameter_nm": 0.0, "edt_2x_p90_nm": 0.0, "edt_2x_median_nm": 0.0}
+    return {
+        "inscribed_max_diameter_nm": round(float(2.0 * np.max(vals)), 2),
+        "edt_2x_p90_nm": round(float(2.0 * np.percentile(vals, 90)), 2),
+        "edt_2x_median_nm": round(float(2.0 * np.median(vals)), 2),
+    }
+
+
+def _solve_bulk_plus_holm_network_dimensionless(
     atoms: np.ndarray,
     pairs: list[tuple[int, int, int, int, float, float]],
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
@@ -487,7 +464,13 @@ def _solve_holm_network_dimensionless(
     z_hi: float,
     A_app_um2: float,
 ) -> float:
-    """Dimensionless Holm/Hamasaki point-contact network z-conductance G_net * L_z / A_app (arb. units; ratio-only!)."""
+    """
+    Dimensionless series (particle bulk + Holm point-contact constriction) z-conductance (sigma_0 = 1):
+      R_bulk_ij = r_i / (pi * r_i^2) + r_j / (pi * r_j^2) = 1/(pi*r_i) + 1/(pi*r_j)
+      R_holm_ij = 1 / (2 * a_c)   [using exact dR = delta * Reff!]
+      g_ij = 1 / (R_bulk_ij + R_holm_ij)
+    Physically includes bulk resistance so constriction ratio vs voxel continuum is well-posed (P1-S8-4).
+    """
     n = len(atoms)
     id_to_i = {int(atoms[k, 0]): k for k in range(n)}
     z = atoms[:, 4]
@@ -517,11 +500,11 @@ def _solve_holm_network_dimensionless(
         Reff = (r[i] * r[j]) / (r[i] + r[j])
         delta = (r[i] + r[j]) - dist
         _, _, _, gamma, Emix = ptbl[kpair]
-        ac = s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta)
-        # Dimensionless Holm constriction conductance g_ij = 2 * a_c (normalized to unit bulk conductivity sigma_0 = 1)
-        g_ij = max(2.0 * ac, 1e-6)
-        if t1 == 1 and t2 == 1:
-            g_ij *= 2.0
+        # P1-S8-0 FIX: dR = delta * Reff!
+        ac = max(s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta * Reff), 1e-6)
+        r_holm = 1.0 / (2.0 * ac)
+        r_bulk = (1.0 / (math.pi * r[i])) + (1.0 / (math.pi * r[j]))
+        g_ij = 1.0 / (r_bulk + r_holm)
 
         fi, fj = int(f_idx[i]), int(f_idx[j])
         if fi >= 0 and fj >= 0:
@@ -545,8 +528,9 @@ def _solve_holm_network_dimensionless(
         elif (bot[i] and top[j]) or (bot[j] and top[i]):
             direct_current += g_ij
 
+    Lz = max(z_hi - z_lo, 0.1)
     if n_free == 0:
-        return max(0.0, float(direct_current * max(z_hi - z_lo, 0.1) / A_app_um2))
+        return max(0.0, float(direct_current * Lz / A_app_um2))
     iso = diag <= 0.0
     diag[iso] = 1.0
     rhs[iso] = 0.0
@@ -556,8 +540,6 @@ def _solve_holm_network_dimensionless(
     A = sparse.coo_matrix((vals_l, (rows_l, cols_l)), shape=(n_free, n_free)).tocsc()
     phi = np.nan_to_num(spsolve(A, rhs), nan=0.0)
     current = direct_current + sum(g * (1.0 - float(phi[fi])) for fi, g in bot_edges)
-    Lz = max(z_hi - z_lo, 0.1)
-    # Dimensionless normalized effective conductivity (relative to unit bulk sigma_0 = 1)
     return max(0.0, float(current * Lz / A_app_um2))
 
 
@@ -566,7 +548,7 @@ def compute_A3_pore_and_relative_conductance(
     atoms: np.ndarray,
     pairs: list[tuple[int, int, int, int, float, float]],
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
-    dx_um: float = 0.035,
+    dx_um: float = 0.020,
 ) -> dict[str, Any]:
     Lx, Ly = box[1] - box[0], box[3] - box[2]
     z_lo = float(np.min(atoms[:, 4] - atoms[:, 5])) + 0.05
@@ -601,152 +583,108 @@ def compute_A3_pore_and_relative_conductance(
         ddy = np.where(ddy > 0.5 * Ly, ddy - Ly, np.where(ddy < -0.5 * Ly, ddy + Ly, ddy))
         ddz = gz[izs] - z0
         d2 = ddz[:, None, None] ** 2 + ddx[None, :, None] ** 2 + ddy[None, None, :] ** 2
-        hit = d2 <= r0 * r0
-        solid[np.ix_(izs, ixs, iys)] |= hit
+        solid[np.ix_(izs, ixs, iys)] |= (d2 <= r0 * r0)
 
     pore = ~solid
     porosity = float(np.mean(pore))
-    # 3D EDT pore-throat inscribed radius distribution
-    edt = ndimage.distance_transform_edt(pore, sampling=(dz, dx, dy))
-    pore_radii_nm = edt[pore] * 1000.0
-    d50_nm = float(2.0 * np.median(pore_radii_nm)) if len(pore_radii_nm) > 0 else 0.0
-    d90_nm = float(2.0 * np.percentile(pore_radii_nm, 90)) if len(pore_radii_nm) > 0 else 0.0
+    p_stats = compute_pore_diameter_stats(pore, dz, dx, dy)
 
-    # Geometric tortuosity tau = eps / (D_eff / D_0)
+    # P1-S8-3 FIX: transport tortuosity tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison_vs_ours_DEM §J)
     deff_pore_z = _solve_voxel_diffusion_axis(pore, axis=0)
     deff_pore_x = _solve_voxel_diffusion_axis(pore, axis=1)
     deff_pore_y = _solve_voxel_diffusion_axis(pore, axis=2)
     deff_pore_xy = 0.5 * (deff_pore_x + deff_pore_y)
-    tau_z = round(porosity / deff_pore_z, 4) if deff_pore_z > 1e-6 else None
-    tau_xy = round(porosity / deff_pore_xy, 4) if deff_pore_xy > 1e-6 else None
+    tau2_z = round(porosity / deff_pore_z, 4) if deff_pore_z > 1e-6 else None
+    tau2_xy = round(porosity / deff_pore_xy, 4) if deff_pore_xy > 1e-6 else None
 
-    # Solid-phase voxel upper bound vs DEM Holm contact-network (BOTH strictly dimensionless, sigma_0 = 1!)
-    sigma_voxel_upper_dimless = _solve_voxel_diffusion_axis(solid, axis=0)
-    sigma_holm_net_dimless = _solve_holm_network_dimensionless(atoms, pairs, ptbl, z_lo, z_hi, Lx * Ly)
-    constriction_overhead = (
-        round(sigma_holm_net_dimless / sigma_voxel_upper_dimless, 5)
-        if sigma_voxel_upper_dimless > 1e-8
+    sigma_voxel_dimless = _solve_voxel_diffusion_axis(solid, axis=0)
+    sigma_bulk_holm_dimless = _solve_bulk_plus_holm_network_dimensionless(atoms, pairs, ptbl, z_lo, z_hi, Lx * Ly)
+    ratio_net_over_voxel = (
+        round(sigma_bulk_holm_dimless / sigma_voxel_dimless, 5)
+        if sigma_voxel_dimless > 1e-8
         else None
     )
 
     return {
         "hazard_locks": {
             "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
-            "conductance_scope": "dimensionless_carbon_contact_upper_bound_ratio_only_NO_absolute_S_per_cm (Hamasaki 2022)",
+            "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+            "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
             "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)",
         },
         "voxel_grid": [nz, nx, ny],
+        "voxel_dx_nm": round(dx * 1e3, 2),
         "porosity_3d": round(porosity, 5),
-        "pore_throat_D50_nm": round(d50_nm, 2),
-        "pore_throat_D90_nm": round(d90_nm, 2),
-        "geom_tortuosity_tau_z": tau_z,
-        "geom_tortuosity_tau_xy": tau_xy,
-        "sigma_solid_voxel_upper_dimless": round(sigma_voxel_upper_dimless, 6),
-        "sigma_holm_contact_net_dimless": round(sigma_holm_net_dimless, 6),
-        "constriction_ratio_holm_over_voxel": constriction_overhead,
+        **p_stats,
+        "transport_tortuosity_tau2_z": tau2_z,
+        "transport_tortuosity_tau2_xy": tau2_xy,
+        "sigma_solid_voxel_dimless": round(sigma_voxel_dimless, 6),
+        "sigma_bulk_plus_holm_net_dimless": round(sigma_bulk_holm_dimless, 6),
+        "net_over_voxel_ratio": ratio_net_over_voxel,
     }
 
 
-def analyze_stage_dir(stage_dir: Path, dx_um: float = 0.035) -> dict[str, Any]:
+def analyze_stage_dir(stage_dir: Path, dx_um: float = 0.020) -> dict[str, Any]:
     sum_files = sorted(stage_dir.glob("stage*_summary.json"))
     if not sum_files:
         raise FileNotFoundError(f"No stage*_summary.json found in {stage_dir}")
     summary = json.loads(sum_files[0].read_text(encoding="utf-8"))
-    ptbl = s2.build_pair_table_custom()
+    cases = summary.get("cases") or summary.get("runs") or []
+    if not cases:
+        raise RuntimeError(f"Empty cases/runs list in {sum_files[0]}")
 
     out_cases: list[dict[str, Any]] = []
-    for c in summary.get("cases", []):
+    for c in cases:
         cid = c["case_id"]
         cdir = stage_dir / "contacts"
-        tdir = stage_dir / "trajectories"
         atoms_p = cdir / f"atoms_step0_{cid}.dump"
-        if not atoms_p.exists():
-            atoms_p = tdir / f"peel_traj_{cid}.lammpstrj"
-        if not atoms_p.exists():
-            continue
-        box, atoms = read_atoms_dump_first(atoms_p)
         pairs_p = cdir / f"pairs_step0_{cid}.dump"
-        if pairs_p.exists():
-            pairs = read_pairs_dump_first(pairs_p)
-        else:
-            pairs = reconstruct_pairs_from_atoms(box, atoms, ptbl)
+        if not atoms_p.exists() or not pairs_p.exists():
+            raise FileNotFoundError(f"Missing required step0 contact/atom dump for {cid}: {atoms_p}, {pairs_p}")
+
+        # P2-S8-4 FIX: use exact per-case W and E parameters!
+        w_cc = float(c.get("W_CC_Jm2", 0.332))
+        w_agc = float(c.get("W_AgC_Jm2", 0.493))
+        e_cb = float(c.get("E_CB_GPa", 5.0))
+        e_cnf = float(c.get("E_CNF_GPa", 20.0))
+        ptbl = s2.build_pair_table_custom(W_cc=w_cc, W_agc=w_agc, E_cb_gpa=e_cb, E_cnf_gpa=e_cnf)
+
+        box, atoms = read_atoms_dump_first(atoms_p)
+        pairs = read_pairs_dump_first(pairs_p)
         A_app = (box[1] - box[0]) * (box[3] - box[2])
 
-        a1 = compute_A1_energy_decomposition(c, atoms, pairs, ptbl, A_app)
-        a2 = compute_A2_fabric_and_force_chains(box, atoms, pairs)
+        a1 = compute_A1_energy_decomposition(c, atoms, pairs, ptbl, A_app, W_cc=w_cc, W_agc=w_agc)
+        a2_step0 = compute_A2_fabric_and_force_chains(box, atoms, pairs, state_label="step0_unloaded")
+        a2_peak = None
+        pk_p = cdir / f"pairs_peak_comp_{cid}.dump"
+        pk_a = cdir / f"atoms_peak_comp_{cid}.dump"
+        if pk_p.exists() and pk_a.exists():
+            pk_box, pk_atoms = read_atoms_dump_first(pk_a)
+            pk_pairs = read_pairs_dump_first(pk_p)
+            a2_peak = compute_A2_fabric_and_force_chains(pk_box, pk_atoms, pk_pairs, state_label="peak_lamination_loaded")
         a3 = compute_A3_pore_and_relative_conductance(box, atoms, pairs, ptbl, dx_um=dx_um)
-        out_cases.append({"case_id": cid, "P_form_MPa": c.get("P_form_MPa"), "A1": a1, "A2": a2, "A3": a3})
+        out_cases.append({
+            "case_id": cid, "P_form_MPa": c.get("P_form_MPa"),
+            "A1": a1, "A2_unloaded": a2_step0, "A2_peak_loaded": a2_peak, "A3": a3,
+        })
 
-    # Compute dimensionless relative ratios vs lowest-P_form reference case (Pouch baseline)
-    if out_cases:
-        ref = min(out_cases, key=lambda x: float(x["P_form_MPa"] or 1e9))
-        ref_h = ref["A3"]["sigma_holm_contact_net_dimless"]
-        ref_v = ref["A3"]["sigma_solid_voxel_upper_dimless"]
-        for oc in out_cases:
-            oc["A3"]["sigma_holm_rel_vs_ref"] = round(oc["A3"]["sigma_holm_contact_net_dimless"] / ref_h, 4) if ref_h > 1e-12 else None
-            oc["A3"]["sigma_voxel_rel_vs_ref"] = round(oc["A3"]["sigma_solid_voxel_upper_dimless"] / ref_v, 4) if ref_v > 1e-12 else None
-            oc["A3"]["rel_reference_case_id"] = ref["case_id"]
+    ref = min(out_cases, key=lambda x: float(x["P_form_MPa"] or 1e9))
+    ref_h = ref["A3"]["sigma_bulk_plus_holm_net_dimless"]
+    ref_v = ref["A3"]["sigma_solid_voxel_dimless"]
+    for oc in out_cases:
+        oc["A3"]["sigma_net_rel_vs_ref"] = round(oc["A3"]["sigma_bulk_plus_holm_net_dimless"] / ref_h, 4) if ref_h > 1e-12 else None
+        oc["A3"]["sigma_voxel_rel_vs_ref"] = round(oc["A3"]["sigma_solid_voxel_dimless"] / ref_v, 4) if ref_v > 1e-12 else None
+        oc["A3"]["rel_reference_case_id"] = ref["case_id"]
 
     return {"source_dir": str(stage_dir.name), "n_cases": len(out_cases), "cases": out_cases}
 
 
-def self_test() -> None:
-    """Synthetic Pouch-like vs Mold-like verification of A1, A2, A3 identities & hazard locks."""
-    rng = np.random.default_rng(42)
-    ptbl = s2.build_pair_table_custom()
-    box = (0.0, 1.0, 0.0, 1.0, 0.0, 1.2)
-    results = []
-    for label, z_comp, G_dem, G_grip in [("Pouch_synth", 0.99, 0.015, 0.020), ("Mold_synth", 0.94, 0.065, 0.088)]:
-        atoms_list = []
-        aid = 1
-        # 2 CNF chains at bottom
-        for y0 in (0.25, 0.75):
-            for k in range(4):
-                atoms_list.append([aid, 1, 0.12 + 0.24 * k, y0, 0.13 + (0.05 if label == "Pouch_synth" else 0.01) * (k % 2), 0.125])
-                aid += 1
-        # Realistic slight-overlap CB bed above CNF (z_start = 0.322 -> ~3 nm contact overlap with CNF)
-        for ix in range(6):
-            for iy in range(6):
-                for iz in range(5):
-                    x = (ix + 0.5) / 6.0 + rng.uniform(-0.005, 0.005)
-                    y = (iy + 0.5) / 6.0 + rng.uniform(-0.005, 0.005)
-                    z = 0.322 + iz * 0.138 * z_comp + rng.uniform(-0.002, 0.002)
-                    atoms_list.append([aid, 2, x % 1.0, y % 1.0, z, 0.070])
-                    aid += 1
-        atoms = np.asarray(atoms_list, dtype=np.float64)
-        pairs = reconstruct_pairs_from_atoms(box, atoms, ptbl)
-        rec = {"case_id": label, "P_form_MPa": 1.0 if "Pouch" in label else 150.0, "G_dem_J_m2": G_dem, "G_dem_grip_J_m2": G_grip, "break_location": "interface" if "Pouch" in label else "intralayer_AgC", "bond_break_stats": {"nbonds_broken_peel": 0 if "Pouch" in label else 12}}
-        a1 = compute_A1_energy_decomposition(rec, atoms, pairs, ptbl, 1.0)
-        a2 = compute_A2_fabric_and_force_chains(box, atoms, pairs)
-        a3 = compute_A3_pore_and_relative_conductance(box, atoms, pairs, ptbl, dx_um=0.05)
-        assert abs(a1["closure_check_G_dem_err_mJm2"]) < 1e-6
-        assert abs(a1["closure_check_G_grip_err_mJm2"]) < 1e-6
-        assert "S_per_cm" not in json.dumps(a3).replace("NO_absolute_S_per_cm", "")
-        results.append({"case": label, "A1": a1, "A2": a2, "A3": a3})
-    r_p, r_m = results[0]["A3"]["sigma_holm_contact_net_dimless"], results[1]["A3"]["sigma_holm_contact_net_dimless"]
-    print(json.dumps({
-        "self_test": "PASS",
-        "pouch_A1_shares": results[0]["A1"]["share_of_G_dem_pct"],
-        "mold_A1_shares": results[1]["A1"]["share_of_G_dem_pct"],
-        "pouch_vs_mold_A_zz": [results[0]["A2"]["vgcf_A_zz"], results[1]["A2"]["vgcf_A_zz"]],
-        "pouch_vs_mold_porosity": [results[0]["A3"]["porosity_3d"], results[1]["A3"]["porosity_3d"]],
-        "pouch_vs_mold_D50_nm": [results[0]["A3"]["pore_throat_D50_nm"], results[1]["A3"]["pore_throat_D50_nm"]],
-        "mold_over_pouch_holm_rel": round(r_m / r_p, 3) if r_p > 0 else None,
-    }, indent=2))
-
-
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Stage 8 A1-A3 zero-run postprocessor.")
-    ap.add_argument("--stage-dir", type=Path, default=None)
+    ap = argparse.ArgumentParser(description="Stage 8 A1-A3 zero-run postprocessor (v2, Claude P1/P2 fixed).")
+    ap.add_argument("--stage-dir", type=Path, required=True)
     ap.add_argument("--out-json", type=Path, default=None)
-    ap.add_argument("--dx-um", type=float, default=0.035)
-    ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--dx-um", type=float, default=0.020)
     args = ap.parse_args()
-    if args.self_test:
-        self_test()
-        return
-    if not args.stage_dir:
-        raise SystemExit("Provide --stage-dir or --self-test")
     res = analyze_stage_dir(args.stage_dir, dx_um=args.dx_um)
     out = args.out_json or (args.stage_dir / "stage8_A1_A3_postproc.json")
     out.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

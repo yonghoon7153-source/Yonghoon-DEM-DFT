@@ -24,6 +24,8 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import datetime
+import hashlib
 import json
 import math
 import os
@@ -254,15 +256,47 @@ print "STATE_DONE ux=$(v_ux) uz=$(v_uz) Fx=$(v_Fx_top) Fz=$(v_Fz_top)"
 """
 
 
+MODE_PHYSICAL_LABELS = {
+    "mix45": "disp_path_45deg_mixed",
+    "mode2_freez": "zero_normal_load_freez_shear",
+    "mode2_constz": "fixed_height_constz_diagnostic",
+}
+
+
+def _file_sha256_short(path_str: str) -> str | None:
+    p = shutil.which(path_str) or path_str
+    pp = Path(p)
+    if not pp.is_file():
+        return None
+    h = hashlib.sha256()
+    with pp.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def _git_head_sha_short() -> str | None:
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(Path(__file__).resolve().parent.parent), "rev-parse", "--short=12", "HEAD"],
+            text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
 def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: float = 0.30) -> dict[str, Any]:
     rows = []
     seen = set()
+    dup_steps = 0
     for ln in trace_path.read_text(encoding="utf-8").splitlines()[1:]:
         p = ln.split()
         if len(p) < 9:
             continue
         st = int(p[0])
         if st in seen:
+            dup_steps += 1
             continue
         seen.add(st)
         # 1 nN / 1 um^2 = 1e-3 MPa -> MPa = F_nN / (A_app_um2 * 1000.0)
@@ -282,12 +316,16 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
     sigs = [r[4] for r in rows]
     # Compressive normal stress induced by dilatancy: sigma_zz_comp = max(0, -sig)
     sig_comp = [max(0.0, -s) for s in sigs]
-    teffs = [math.sqrt(t * t + s * s) for t, s in zip(taus, sigs)]
+    sig_tens = [max(0.0, s) for s in sigs]
+    # P2-S8-10: report both total |T| and tensile-only T_eff (excluding compressive dilatancy)
+    teffs_all = [math.sqrt(t * t + s * s) for t, s in zip(taus, sigs)]
+    teffs_tens = [math.sqrt(t * t + st * st) for t, st in zip(taus, sig_tens)]
 
     tau_max = max(taus)
     sig_max = max(sigs)
     sig_comp_max = max(sig_comp)
-    teff_max = max(teffs)
+    teff_max = max(teffs_all)
+    teff_tens_max = max(teffs_tens)
     uz_max = max(uzs)
 
     # Integral helper: MPa * um = J/m^2! (1 MPa * 1 um = 1e6 N/m^2 * 1e-6 m = 1 J/m^2)
@@ -298,7 +336,9 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         G_raw_z += 0.5 * (sigs[i - 1] + sigs[i]) * (uzs[i] - uzs[i - 1])
 
     out: dict[str, Any] = {
+        "mode_physical_label": MODE_PHYSICAL_LABELS.get(mode_tag, mode_tag),
         "n_rows": len(rows),
+        "dup_steps": dup_steps,
         "ux_end_um": round(uxs[-1], 5),
         "uz_end_um": round(uzs[-1], 5),
         "dilatancy_uz_max_um": round(uz_max, 5),
@@ -306,63 +346,87 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         "sigma_tensile_max_MPa": round(sig_max, 5),
         "sigma_comp_dilatancy_max_MPa": round(sig_comp_max, 5),
         "T_eff_max_MPa": round(teff_max, 5),
-        "end_T_eff_MPa": round(teffs[-1], 5),
+        "T_eff_tensile_only_max_MPa": round(teff_tens_max, 5),
+        "end_T_eff_MPa": round(teffs_all[-1], 5),
     }
 
     if mode_tag == "mix45":
-        out["G_45_total_J_m2"] = round(G_raw_x + G_raw_z, 6)
+        g_tot = G_raw_x + G_raw_z
+        out["G_45_total_J_m2"] = round(g_tot, 6)
         out["G_45_shear_part_J_m2"] = round(G_raw_x, 6)
         out["G_45_normal_part_J_m2"] = round(G_raw_z, 6)
-        out["truncated"] = bool(teffs[-1] > 0.01 * max(teff_max, 1e-6))
+        out["G_45_shear_fraction"] = round(G_raw_x / max(g_tot, 1e-9), 4)
+        out["truncated"] = bool(teffs_all[-1] > 0.01 * max(teff_max, 1e-6))
+        out["gate_status"] = "PASS" if (not out["truncated"] and dup_steps == 0) else "FAIL"
     else:
-        # Lock 2: Tail steady-state residual sliding plateau over u_x in [0.60, 0.80] um (or last 25% if shorter)
-        u_hi = uxs[-1]
-        u_lo = min(0.60, 0.75 * u_hi)
+        # Lock 2 (P2-S8-9 & P3-S8-3): explicit u_cut_um, tail window [0.60, u_cut], tail flatness check
+        u_cut = uxs[-1]
+        u_lo = 0.60 if u_cut >= 0.70 else 0.75 * u_cut
         tail_taus = [t for u, t in zip(uxs, taus) if u >= u_lo]
         tau_res = statistics.median(tail_taus) if tail_taus else 0.0
+        tail_std = statistics.pstdev(tail_taus) if len(tail_taus) >= 2 else float("nan")
+        tail_flat_ok = bool(len(tail_taus) >= 10 and (not math.isnan(tail_std)) and tail_std <= 0.05 * max(tau_max, 1e-6))
         G_II_ex = 0.0
-        G_II_eff_fric = 0.0
         for i in range(1, len(rows)):
             du = uxs[i] - uxs[i - 1]
             ex0 = max(0.0, taus[i - 1] - tau_res)
             ex1 = max(0.0, taus[i] - tau_res)
             G_II_ex += 0.5 * (ex0 + ex1) * du
-            # Friction-subtracted shear stress tau_eff = max(0, tau - mu * sigma_comp)
-            ef0 = max(0.0, taus[i - 1] - mu * sig_comp[i - 1])
-            ef1 = max(0.0, taus[i] - mu * sig_comp[i])
-            G_II_eff_fric += 0.5 * (ef0 + ef1) * du
+        dil_ratio = sig_comp_max / max(tau_max, 1e-6)
+        tens_ratio = sig_max / max(tau_max, 1e-6)
+        max_abs_sig_ratio = max(dil_ratio, tens_ratio)
+        gate_dil_pass = bool(max_abs_sig_ratio < 0.05)
+
+        out["u_cut_um"] = round(u_cut, 5)
+        out["tail_window_um"] = [round(u_lo, 5), round(u_cut, 5)]
+        out["tail_n_samples"] = len(tail_taus)
+        out["tail_std_MPa"] = round(tail_std, 6) if not math.isnan(tail_std) else None
+        out["tail_flat_ok"] = tail_flat_ok
         out["tau_res_tail_MPa"] = round(tau_res, 5)
         out["tau_excess_peak_MPa"] = round(max(0.0, tau_max - tau_res), 5)
-        out["G_II_excess_J_m2"] = round(G_II_ex, 6)
+        out["G_II_excess_protocol_J_m2"] = round(G_II_ex, 6)
         out["G_II_raw_divergent_diagnostic_J_m2"] = round(G_raw_x, 6)
         out["tau_eff_minus_mu_sigma_max_MPa"] = round(max(max(0.0, t - mu * sc) for t, sc in zip(taus, sig_comp)), 5)
-        out["dilatancy_ratio_sigcomp_over_taumax"] = round(sig_comp_max / max(tau_max, 1e-6), 4)
-        out["truncated"] = False  # Mode II is tail-plateau defined, not zero-force detach
+        out["dilatancy_ratio_sigcomp_over_taumax"] = round(dil_ratio, 4)
+        out["tensile_ratio_sigtens_over_taumax"] = round(tens_ratio, 4)
+        out["max_abs_sigzz_over_taumax"] = round(max_abs_sig_ratio, 4)
+        out["gate_dilatancy_lt_0p05_pass"] = gate_dil_pass
+        # P3-S8-3: do NOT hardcode truncated=False for Mode II
+        out["truncated"] = bool(not tail_flat_ok)
+        out["protocol_end_status"] = "tail_plateau_flat" if tail_flat_ok else "tail_not_flat"
+        if mode_tag == "mode2_freez":
+            out["gate_status"] = (
+                "PASS" if (gate_dil_pass and tail_flat_ok and dup_steps == 0)
+                else "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
+            )
+        else:
+            out["gate_status"] = "DIAGNOSTIC_CONTROL_ONLY"
     return out
 
 
-def build_stage8_b1_specs(pilot_only: bool = False) -> list[dict[str, Any]]:
+def build_stage8_b1_specs(pilot_only: bool = False, v_pull: float = 0.10) -> list[dict[str, Any]]:
     w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0}
+    v_tag = "" if abs(v_pull - 0.10) < 1e-6 else f"_v{str(v_pull).replace('.', 'p')}"
     if pilot_only:
         return [
-            {"case_id": "S8_pilot_mix45_pouch1_s101", "shear_mode": "mix45", "pressure_branch": "pouch",
-             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
-            {"case_id": "S8_pilot_mode2_freez_pouch1_s101", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
-             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
-            {"case_id": "S8_pilot_mode2_constz_pouch1_s101", "shear_mode": "mode2_constz", "pressure_branch": "pouch",
-             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+            {"case_id": f"S8_pilot_mix45_pouch1_s101{v_tag}", "shear_mode": "mix45", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
+            {"case_id": f"S8_pilot_mode2_freez_pouch1_s101{v_tag}", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
+            {"case_id": f"S8_pilot_mode2_constz_pouch1_s101{v_tag}", "shear_mode": "mode2_constz", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
         ]
     return [
-        {"case_id": "S8_mix45_pouch1_s101", "shear_mode": "mix45", "pressure_branch": "pouch",
-         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.90, **w_base},
-        {"case_id": "S8_mix45_mold20_s101", "shear_mode": "mix45", "pressure_branch": "mold",
-         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 1.20, **w_base},
-        {"case_id": "S8_mode2_freez_pouch1_s101", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
-         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
-        {"case_id": "S8_mode2_freez_mold20_s101", "shear_mode": "mode2_freez", "pressure_branch": "mold",
-         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
-        {"case_id": "S8_mode2_constz_mold20_diag_s101", "shear_mode": "mode2_constz", "pressure_branch": "mold",
-         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+        {"case_id": f"S8_mix45_pouch1_s101{v_tag}", "shear_mode": "mix45", "pressure_branch": "pouch",
+         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.90, **w_base},
+        {"case_id": f"S8_mix45_mold20_s101{v_tag}", "shear_mode": "mix45", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 1.20, **w_base},
+        {"case_id": f"S8_mode2_freez_pouch1_s101{v_tag}", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
+         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
+        {"case_id": f"S8_mode2_freez_mold20_s101{v_tag}", "shear_mode": "mode2_freez", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
+        {"case_id": f"S8_mode2_constz_mold20_diag_s101{v_tag}", "shear_mode": "mode2_constz", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": v_pull, "max_disp_um": 0.80, **w_base},
     ]
 
 
@@ -394,7 +458,18 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
             t_out = out_dir / "trajectories"
             t_out.mkdir(parents=True, exist_ok=True)
             shutil.copy2(traj_src, t_out / f"shear_traj_{cid}.lammpstrj")
-    res = {**spec, **metrics, "wall_s": round(wall, 2)}
+    # P2-S8-11: full reproducibility metadata
+    meta = {
+        "A_app_um2": round(float(bed["A_app_um2"]), 6),
+        "n_atoms": len(bed["atoms"]),
+        "n_bonds": len(bed["bonds"]),
+        "box_xy_um": [round(float(bed.get("Lx", math.sqrt(bed["A_app_um2"]))), 5), round(float(bed.get("Ly", math.sqrt(bed["A_app_um2"]))), 5)],
+        "unload_protocol": "Mode_B_unload_to_0MPa_before_shear",
+        "code_git_sha": _git_head_sha_short(),
+        "lammps_bin_sha256_16": _file_sha256_short(lmp_bin),
+        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+    }
+    res = {**spec, **meta, **metrics, "wall_s": round(wall, 2)}
     ckpt.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
     print(f"[DONE] {cid}: {json.dumps(metrics)} (wall={wall:.1f}s)", flush=True)
     return res
@@ -425,6 +500,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--pilot", action="store_true", help="Run 3-case Pouch 1 MPa local pilot (mix45 + free-z + const-z).")
+    ap.add_argument("--v-pull", type=float, default=0.10, help="Pull/shear velocity in m/s (use 0.05 for v/2 rate-sensitivity pilot).")
     args = ap.parse_args()
 
     if args.dry_run:
@@ -444,7 +520,7 @@ def main() -> None:
         settled_nw = s6.gravity_settle_nonwoven_cnf(args.lmp_bin, seed=101)
         nw_cache.write_text(json.dumps(settled_nw, indent=2) + "\n", encoding="utf-8")
 
-    specs = build_stage8_b1_specs(pilot_only=args.pilot)
+    specs = build_stage8_b1_specs(pilot_only=args.pilot, v_pull=args.v_pull)
     out_map: dict[str, dict[str, Any]] = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(_run_one, sp, args.lmp_bin, str(args.out_dir), settled_nw): sp["case_id"] for sp in specs}

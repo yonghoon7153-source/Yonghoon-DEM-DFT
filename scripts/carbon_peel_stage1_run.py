@@ -534,7 +534,7 @@ def parse_pairs_dump(path: Path, A_app_um2: float) -> dict[int, dict[str, Any]]:
                     t1, t2 = t2, t1
                     a1, a2 = a2, a1
                 r1, r2 = RADII_BY_TYPE[t1], RADII_BY_TYPE[t2]
-                dR = (r1 + r2) - dist
+                delta = (r1 + r2) - dist
                 if t1 == 1 and t2 in (2, 3):
                     n_inter += 1
                     if t2 == 2:
@@ -543,9 +543,9 @@ def parse_pairs_dump(path: Path, A_app_um2: float) -> dict[int, dict[str, Any]]:
                         n_inter_ag += 1
                     Reff = (r1 * r2) / (r1 + r2)
                     _, _, _, gamma, Emix = PAIR_TABLE[(t1, t2)]
-                    a_c = jkr_contact_radius_lammps(Reff, Emix, gamma, dR)
+                    a_c = jkr_contact_radius_lammps(Reff, Emix, gamma, delta * Reff)
                     area_inter += math.pi * a_c * a_c
-                    overlaps_inter.append(dR * 1000.0)  # nm
+                    overlaps_inter.append(delta * 1000.0)  # nm
                     inter_atoms_cnf.add(a1)
                     inter_atoms_agc.add(a2)
                 elif t1 == 1 and t2 == 1:

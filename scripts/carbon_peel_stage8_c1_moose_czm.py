@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
 Stage 8 C1 — DFT -> DEM -> MOOSE 2D Plane-Strain CZM Multiscale Conceptual Demo:
-  Demonstrates how the DEM-extracted Pouch vs Mold interface strength/toughness contrast
-  (sigma_max ~2.8-3.0x, G_DEM ~6-7x) flips localized Li-blister failure from
-  interfacial delamination (Ag-C | VGCF) under Pouch conditions to internal Ag-C cohesive
-  failure (intralayer_AgC) under Mold conditions.
+  Demonstrates how the DEM-extracted Pouch vs Mold interface contrast
+  (sigma_max ~2.8-3.0x; localized G_DEM ~2.4-2.8x; total G_grip ~6-7x including bulk/viscous
+  dissipation) flips localized Li-blister failure from interfacial delamination (Ag-C | VGCF)
+  under Pouch conditions to internal Ag-C cohesive failure (intralayer_AgC) under Mold conditions.
 
-EXPLICIT SCIENTIFIC GUARDRAIL (AGY Adversarial Review C1 Lock):
+EXPLICIT SCIENTIFIC GUARDRAIL (AGY Adversarial Review & Claude Rebuttal C1 Lock):
   - 2D plane-strain conceptual mode-transition demonstration ONLY (DEVELOPMENT_DATA_ONLY).
-  - Explicit 2-3 order scale gap: DEM G_DEM (~0.01-0.09 J/m^2, lower bound without macroscopic
-    plastic dissipation) != practical peel toughness Gamma (Liao 2025) != porous LPSCl bulk
-    G_c (~5.3-6.2 J/m^2, Song 2025). This model maps the relative strength/toughness ratio
-    between the interface (VGCF | Ag-C) and internal Ag-C cohesive plane, NOT absolute cell
-    failure load.
+  - Explicit scale-tier separation (NEVER mix into one Gamma tier!):
+      (1) W_sep (DFT thermodynamic work of separation)
+      (2) G_DEM (~0.0056-0.062 J/m^2, dry DEM lower bound without macroscopic plastic dissipation)
+      (3) Practical interface peel toughness Gamma (e.g., Liao 2025 carbon/LPSCl interface)
+      (4) Porous LPSCl bulk fracture toughness G_c (~5.3-6.2 J/m^2, Song 2025 — bulk, NOT interface)
+  - This model maps ONLY the relative strength/toughness ratio between the interface (VGCF | Ag-C)
+    and internal Ag-C cohesive plane; it makes NO absolute cell failure-load prediction.
 
 Units:
   Length: um, Stress/Modulus: MPa, Fracture Energy G_c: MPa*um == J/m^2 (exact 1:1!).
@@ -337,17 +339,24 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true", help="Run fast Pouch vs Mold 2-case conceptual smoke verification.")
     args = ap.parse_args()
 
-    # Representative DEM-anchored relative contrast (Pouch 1.0x vs Mold ~2.9x strength / ~6x energy)
+    # Representative DEM-anchored relative contrast:
+    #   sigma_max ~2.8-3.0x, localized G_DEM ~2.4-2.8x (NOT G_grip ~6-7x which includes bulk/viscous dissipation!)
     # Internal Ag-C cohesive strength lies between Pouch interface and Mold interface -> mode flip!
     pouch_params = dict(
         sig_inter_MPa=0.30, tau_inter_MPa=0.25, GI_inter_Jm2=0.012, GII_inter_Jm2=0.025,
-        sig_intra_MPa=0.55, tau_intra_MPa=0.45, GI_intra_Jm2=0.030, GII_intra_Jm2=0.055,
+        sig_intra_MPa=0.55, tau_intra_MPa=0.45, GI_intra_Jm2=0.024, GII_intra_Jm2=0.050,
         u_blister_max_um=0.18, nx=16 if args.smoke else 32, ny_each=3 if args.smoke else 5,
     )
     mold_params = dict(
-        sig_inter_MPa=0.87, tau_inter_MPa=0.72, GI_inter_Jm2=0.072, GII_inter_Jm2=0.140,
-        sig_intra_MPa=0.55, tau_intra_MPa=0.45, GI_intra_Jm2=0.030, GII_intra_Jm2=0.055,
+        sig_inter_MPa=0.87, tau_inter_MPa=0.72, GI_inter_Jm2=0.032, GII_inter_Jm2=0.068,
+        sig_intra_MPa=0.55, tau_intra_MPa=0.45, GI_intra_Jm2=0.024, GII_intra_Jm2=0.050,
         u_blister_max_um=0.18, nx=16 if args.smoke else 32, ny_each=3 if args.smoke else 5,
+    )
+
+    guardrail = (
+        "DEVELOPMENT_DATA_ONLY conceptual 2D plane-strain mode-flip demo only (NO absolute failure load); "
+        "G_DEM (~0.0056-0.062 J/m2, Mold/Pouch ~2.4-2.8x; G_grip ~6-7x includes bulk) != Liao 2025 practical interface Gamma "
+        "!= Song 2025 porous LPSCl bulk G_c (~5.3-6.2 J/m2)."
     )
 
     if args.smoke:
@@ -360,7 +369,8 @@ def main() -> None:
             print(json.dumps({
                 "smoke_c1": "PASS",
                 "conceptual_demo_scope": "2D_plane_strain_mode_transition_conceptual_demo",
-                "scale_gap_guardrail": "G_DEM (~0.01-0.09 J/m2) != Song 2025 bulk G_c (~5.3-6.2 J/m2); relative ratio transition demo only",
+                "no_absolute_failure_load_claim": True,
+                "scale_gap_guardrail": guardrail,
                 "Pouch_demo": r_p,
                 "Mold_demo": r_m,
             }, indent=2))
@@ -371,7 +381,8 @@ def main() -> None:
     r_m = run_one_moose_case(args.moose_bin, "Mold_2D_CZM", mold_params, args.out_dir)
     summary = {
         "stage": "Stage 8 C1 MOOSE 2D Plane-Strain Dual-CZM Conceptual Multiscale Demo",
-        "scale_gap_guardrail": "G_DEM (~0.01-0.09 J/m2) != Song 2025 bulk G_c (~5.3-6.2 J/m2); relative ratio transition demo only",
+        "no_absolute_failure_load_claim": True,
+        "scale_gap_guardrail": guardrail,
         "cases": [r_p, r_m],
     }
     (args.out_dir / "stage8_c1_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
