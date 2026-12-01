@@ -15324,6 +15324,73 @@
      "note": "agy EW 처분 + 사용자 결정 둘 (AskUserQuestion) 반영"
     }
    ]
+  },
+  {
+   "id": "D-2026-12-01-space-k1-lpscl-alpha-t",
+   "schema_version": 2,
+   "kind": "estimand",
+   "scope": "space_battery.k1.thermal_expansion",
+   "slot": "space_k1_lpscl_alpha_T",
+   "applies_to": {
+    "systems": [
+     "comp1 (Li6PS5Cl · comp1_V0_k444 · 2×2×2 416 원자)"
+    ],
+    "tasks": [
+     "thermal_expansion",
+     "npt_md"
+    ],
+    "methods": [
+     "UMA uma-s-1p1 omat · 등방 MTK NPT (Nosé–Hoover 사슬)",
+     "Langevin NVT 압력 길 (대조)",
+     "QE PBE USPP 응력 대조 (52 원자 스냅숏)",
+     "UMA 조화 포논 QHA 비 (ase.phonons)"
+    ],
+    "use_cases": [
+     "internal",
+     "space_battery_track"
+    ]
+   },
+   "title": "우주배터리 K1 — LPSCl (comp1) 부피 열팽창 α̅_V · 고전 UMA 등방 NPT · 기획 창 −20 … 60 °C (253.15–333.15 K)",
+   "statement": "카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json 이 정의다 — α̅_V = 배치 평균 (n_c = 3 · 담금질 · 같은 배치를 모든 온도에) 의 ln⟨V⟩ 대 T 가중 최소제곱 기울기 · 창 안 5 점 (253.15–333.15 K · 20 K) · 2×2×2 · 모양 고정 · P_ext 0 (운동 항 포함 총압) · 불확도 max(σ_within, σ_between) · 목표 σ ≤ 5×10⁻⁶ K⁻¹ · 길이는 파일럿의 잡음 성질만 보는 규칙 (200–600 ps) · 게이트 G0–G9 (UMA 정적 EOS 대 DFT · 앙상블 요동–압축률 · NVT 길 일치 · 크기 · DFT 응력 대조 · QHA 양자 비) · 고전 · 담금질 배치 · 모델 값이라 실제 물질 α 가 아니고 citable false.",
+   "rationale": "허브 §8 K1–K2 의 첫 빈칸 (α(T) 는 우리 값이 없고 문헌 소환값만) · 묶음 3 시나리오 B 가 α(T) 대신 분해 부피 변화를 대리로 쓴다 · 사용자 12-01 ⏭ 차례 ② 'K1 α(T) 보고량 카드 §1–3'.",
+   "decision_state": "proposed",
+   "record_kind": "estimand",
+   "results_seen": false,
+   "card": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json",
+   "evidence": [
+    "kb/projects/space_battery_track_2026_11_29.md",
+    "db/properties/cascade_axes_bundle3_space_estimand_2026_12_01.json",
+    "db/properties/eos.json",
+    "db/properties/uma_relax_check_hosts.json",
+    "db/properties/cell_policy_gap_2026_09_13.json",
+    "tools/ionic/melt_quench_uma.py",
+    "tools/modelc_v3/disorder_ensemble_diffusion.py"
+   ],
+   "reopen_criteria": [
+    "agy 반박 EY 의 P0 · P1 은 비준 전에 카드에 반영한다",
+    "G1 (UMA 정적 EOS 대 DFT) 이 떨어지면 MD 를 던지지 않고 카드를 개정한다",
+    "다른 조성 (modelc · 묶음 3 설계) · 짝 물질 (NCM · Li · 집전체) 의 α 는 이 카드를 고치지 않고 새 카드로 한다"
+   ],
+   "track": {
+    "name": "우주배터리 · K1 α(T)",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "worktree agent-a2dd81d6ca019400f (claude/friendly-meitner-lldvar 에서 갈림)"
+    }
+   ],
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "proposed",
+     "by": "claude",
+     "note": "카드 §1–3 + 게이트 뼈대 · 계산 0 건 · 값 없음 · 반박 = agy (EY · 다음)"
+    }
+   ]
   }
  ]
 }

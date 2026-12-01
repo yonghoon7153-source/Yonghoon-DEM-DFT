@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 664
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 665
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 455건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 456건)
 - 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
@@ -15,6 +15,7 @@
 - 2026-12-01 · `kb/reviews/agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 프롬프트 — ③ Li 사면체 자리 체류 분율 카드 + 도구 (tetra_site_occupancy.py) 반박 · 판독 규칙 세 칸 결과 전 — 보낸 곳 = agy 만 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…
 - 2026-12-01 · `kb/reviews/agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 회신 (agy · ⚑보조) — ③ Li 사면체 자리 체류 카드 + 도구 · GO (조건부 · P1 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 - 2026-12-01 · `kb/reviews/agy_EX_prompt_hj01_video_script_2026_12_01.md` — EX 프롬프트 — 혁주 편 설명 영상 (LZO 코팅 계면 계산 · 10 분) 대본 · 화면 · 출처 바깥 반박 (S4b) — 보낸 곳 = agy 만 · 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 …
+- 2026-12-01 · `kb/reviews/agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` — EY 프롬프트 — 우주배터리 K1 α(T) 보고량 카드 §1–3 (LPSCl comp1 · UMA 등방 NPT · 기획 창 −20 … 60 °C) 반박 — 보낸 곳 = agy 만 · 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는…
 - 2026-12-01 · `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …
 - 2026-12-01 · `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분 · 처분 끝 — 카드는 그대로 (proposed) · 다시 짤 길은 사용…
 - 2026-12-01 · `kb/reviews/claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 처분표 — ③ Li 사면체 자리 체류 카드 + 도구 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분 · 처분 끝 — 카드 개정 1 (결과 전) + 도구 고침으로 반영 · 사…
@@ -26,7 +27,6 @@
 - 2026-11-25 · `kb/projects/handoff_2026_11_25_evacuation.md` — 대피 인계 — 2026-11-25 (friendly 세션 토큰 소진 예상 · 오버나잇 → 서브 브랜치 · 머지 때 충돌 0 · b2o3 11b gabia 진행 · B 자리 DFT 11-28/29 예약 (V100)) · 진행
 - 2026-11-24 · `kb/reviews/codex_ES_prompt_wad_a5_er_fixes_2026_11_23.md` — ES 프롬프트 — W_ad a5 묶음 Codex ER (NO-GO) 고침 확인: 같은 트리 관문 위에 — 준비 폴더의 실행 기록 보존 · 끝 기록 · WAVECAR 지우기 전 관문 · 0 스텝은 0 행으로 설명될 때만 · 이력 줄 벽시계 = 끝 기록 · 기록 명령 · 포장 배타 잠금 · 중간 반송본 대비 관측 사실 후퇴 거부 · 끝 기록 잡 · 변형 · stage · POTCAR 해시 — 업체 발송 GO 여부 · 발송 · 회신 수령 2026-11-24 — NO-GO (P0 2 · …
 - 2026-11-24 · `kb/reviews/codex_ES_reply_wad_a5_er_fixes_2026_11_24.md` — ES 회신 — W_ad a5 묶음 1da64d0be (MANIFEST 50beb026…) · NO-GO (P0 2 · P1 2 · P2 1) · 회신 수령 2026-11-24 · NO-GO — 업체 발송 보류
-- 2026-11-24 · `kb/reviews/codex_ET_prompt_wad_a5_es_fixes_2026_11_24.md` — ET 프롬프트 — W_ad a5 묶음 Codex ES (NO-GO) 네 건 + P2 고침 확인만 (좁은 확인 한 번): 잠금 회수 한 명령만 · 중간 반송본 증거 보존 · 끝 기록 POTCAR 는 잰 값 · 이력 벽시계 원문 대조 · 잘린 열 제목 — 업체 발송 GO 여부 · 발송 · 회신 수령 2026-11-24 — GO (codex_ET_r…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (312)
+## reviews/ (313)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-01 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -226,6 +226,7 @@
 - `kb/reviews/agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 프롬프트 — ③ Li 사면체 자리 체류 분율 카드 + 도구 (tetra_site_occupancy.py) 반박 · 판독 규칙 세 칸 결과 전 — 보낸 곳 = agy 만  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…)
 - `kb/reviews/agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 회신 (agy · ⚑보조) — ③ Li 사면체 자리 체류 카드 + 도구 · GO (조건부 · P1 일곱)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …)
 - `kb/reviews/agy_EX_prompt_hj01_video_script_2026_12_01.md` — EX 프롬프트 — 혁주 편 설명 영상 (LZO 코팅 계면 계산 · 10 분) 대본 · 화면 · 출처 바깥 반박 (S4b) — 보낸 곳 = agy 만  (2026-12-01 · 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 …)
+- `kb/reviews/agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` — EY 프롬프트 — 우주배터리 K1 α(T) 보고량 카드 §1–3 (LPSCl comp1 · UMA 등방 NPT · 기획 창 −20 … 60 °C) 반박 — 보낸 곳 = agy 만  (2026-12-01 · 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드는 그대로 (proposed) · 다시 짤 길은 사용…)

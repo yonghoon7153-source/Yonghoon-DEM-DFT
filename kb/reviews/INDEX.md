@@ -96,7 +96,7 @@ evidenceScope: multi-source-primary
 | BQ6 | 2026-09-13 | `codex_BQ6_prompt_eprime_v51_2026_09_13.md` | `codex_BQ6_reply_eprime_v51_2026_09_13.md` | 회신됨-②미해제 | 같은 라벨 · 주제 토큰 일치 ['eprime', 'v51'] |
 | BQ7 | 2026-09-13 | `codex_BQ7_prompt_eprime_v52_2026_09_13.md` | — | 발송 대기 | — |
 | BQ | 2026-09-13 | `codex_BQ_prompt_eos_v0_disordered_2026_09_13.md` | `codex_BQ_reply_eos_v0_disordered_2026_09_13.md` | (frontmatter 없음) | 같은 라벨 · 주제 토큰 일치 ['disordered', 'eos', 'v0']; 판정 인용 16회 |
-| BR | 2026-09-14 | `codex_BR_prompt_li2s_layer1_g2_density_2026_09_14.md` | `codex_BR_reply_li2s_layer1_g2_density_2026_09_14.md` | 발송됨 | 같은 라벨 · 주제 토큰 일치 ['density', 'g2', 'layer1', 'li2s']; 판정 인용 17회 |
+| BR | 2026-09-14 | `codex_BR_prompt_li2s_layer1_g2_density_2026_09_14.md` | `codex_BR_reply_li2s_layer1_g2_density_2026_09_14.md` | 발송됨 | 같은 라벨 · 주제 토큰 일치 ['density', 'g2', 'layer1', 'li2s']; 판정 인용 20회 |
 | BS | 2026-09-22 | `li2s1a_BS_prompt_li2s_relax_provenance_2026_09_22.md` | `li2s1a_BS_reply_li2s_relax_provenance_2026_09_22.md` | 수신됨-회신함 | 같은 라벨 · 주제 토큰 일치 ['li2s', 'provenance', 'relax'] |
 | BT | 2026-09-22 | `li2s1a_BT_prompt_neff_window_bootstrap_2026_09_22.md` | `li2s1a_BT_reply_neff_window_bootstrap_2026_09_22.md` | 수신됨-회신함 | 같은 라벨 · 주제 토큰 일치 ['bootstrap', 'neff', 'window'] |
 | BU | 2026-09-22 | `li2s1a_BU_prompt_variance_ratio_rule_2026_09_22.md` | `li2s1a_BU_reply_variance_ratio_rule_2026_09_22.md` | 수신됨-회신함 | 같은 라벨 · 주제 토큰 일치 ['ratio', 'rule', 'variance'] |
@@ -181,6 +181,7 @@ evidenceScope: multi-source-primary
 | EV | 2026-12-01 | `agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EV_reply_cascade_bundle3_space_card_2026_12_01.md` · 대조표 `claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EW | 2026-12-01 | `agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` · 대조표 `claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EX | 2026-12-01 | `agy_EX_prompt_hj01_video_script_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 · 사용자 12-01) · 꾸러미 ZIP 을 같이 올린다 | — |
+| EY | 2026-12-01 | `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
