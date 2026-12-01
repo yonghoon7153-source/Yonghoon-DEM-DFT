@@ -15513,6 +15513,77 @@
       }
     },
     {
+      "id": "D-2026-12-01-space-k1-lpscl-alpha-t-amend4",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "space_battery.k1.thermal_expansion",
+      "slot": "space_k1_lpscl_alpha_t_amend4_fd",
+      "applies_to": {
+        "systems": [
+          "comp1 (Li6PS5Cl · comp1_V0_k444 · 2×2×2 416 원자)"
+        ],
+        "tasks": [
+          "thermal_expansion",
+          "npt_md"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 omat · 등방 MTK NPT (Nosé–Hoover 사슬)",
+          "Langevin NVT 압력 길 (대조)",
+          "QE PBE USPP 응력 대조 (52 원자 스냅숏)",
+          "UMA 조화 포논 QHA 비 (ase.phonons)"
+        ],
+        "use_cases": [
+          "internal",
+          "space_battery_track"
+        ]
+      },
+      "title": "K1 α(T) 카드 개정 4 (결과 전) — FD 반영: 과도 판정 W 30 ps · 기준 구간 10 ps 고정 블록 · Student-t · 파일럿 140 ps · G-mode 293.15 K NVT · 열린 질문 15 결정",
+      "statement": "카드 키 '⏩_개정_4_FD_반영_2026_12_01 (결과 전 · 계산 0 건)' 이 내용이다 — 결과 전 · 계산 0 건. 과도 판정 = 첫 창 대 끝 창 (W 30 ps) · 잣대 SE 는 첫 창 뒤 기준 구간을 10 ps 고정 블록으로 · t_{0.975, K−1} · √2 · SE_W (K < 4 → 창이 모자라다) · 파일럿 20 + 120 ps · 두 번째 판정도 같은 궤적 (Q14 그대로) · 도구 selftest 문 (τ_V 2 ps 거짓 멈춤 ≤ 3 % · 1.5 % 경사 첫 판정 통과 ≤ 3/30 · 못 내면 봉인 거부) · G-mode 세 온도 (293.15 K NVT 추가) · 열린 질문 15 (Q4 · Q6–Q11 · Q13 · Q15–Q20 · Q22) 를 도구 권고값 그대로 결정 · 기계 옮기기 점검은 다음 개정.",
+      "rationale": "agy FD (⚑보조 · GO 조건부) — P1 Q6 (결과 뒤 손잡이) · P2 Q1 · Q2 (거짓 멈춤 11–18 %) · Q4 · Q5 · Q7. 합성 재현 (AR(1) 1,000 번 · MD 0 건): agy 안 글자 그대로 (자동 고원 블록) 2.8 · 3.8 · 5.7 % · 10 ps 고정 블록 1.1 · 1.1 · 1.2 % (τ_V 0.1 · 1 · 2 ps) · 경사 첫 판정 통과 0/30 · 독립 파일럿 대안 6.9 · 12.1 % (τ_V 1 · 2 ps) — 처분표 kb/reviews/claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "card": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json",
+      "amends": [
+        "D-2026-12-01-space-k1-lpscl-alpha-t",
+        "D-2026-12-01-space-k1-lpscl-alpha-t-amend3"
+      ],
+      "review": "agy FD (⚑보조) · 회신 kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md · 처분 claude_FD_reconcile_… · Codex 는 토큰이 열리면 같은 요청서",
+      "tool_commits": "다음 커밋 (도구가 개정 4 를 읽는다 · 그 전 도구는 개정 3 규칙 — 계산 0 건이라 쓰인 적 없음)",
+      "open_questions_left": "없음 (15 개 결정) — 기계 옮기기 점검 (FD Q7) 은 학교 서버 정보 뒤 '기계 옮기기' 개정",
+      "track": {
+        "name": "우주배터리",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-01",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-01",
+          "state": "active",
+          "by": "사용자 (우주배터리 · 1저자 = 사용자)",
+          "note": "비준 (결과 전) — 개정 4 다섯 항목 (과도 판정 통계 · 같은 궤적 · G-mode 293.15 K · 열린 질문 15 결정 · 기계 옮기기는 다음) 설명을 들은 뒤 사용자 '권고대로해' (계산 0 건)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-01T12:25:35Z",
+        "commit": "cc770026c7cbcef92626bbb3fb2647d387b4ec28",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-01 '권고대로해' (K1 개정 4 다섯 항목 · 결과 전 · 계산 0 건)",
+        "decision_digest": "sha256:fe1385ea200715469be73e46c797a49499d99c02b1f92cafadd323b7a4f32b56"
+      }
+    },
+    {
       "id": "D-2026-12-01-wad-agc-li-interfaces-prereg",
       "schema_version": 2,
       "kind": "estimand_prereg",
@@ -15967,6 +16038,58 @@
         "근거_발화": "사용자 2026-12-01 저녁 '가로 해' (G6 멈춤 처리 (가) · 결과 전 · 산물 계산 0 건)",
         "decision_digest": "sha256:698a941eb32c5bc968fb0f443d7a94eb367ea949518e85a26e4c7a1989c4619d"
       }
+    },
+    {
+      "id": "D-2026-12-01-cascade-bundle3c-space-closed",
+      "schema_version": 2,
+      "kind": "closure",
+      "scope": "cascade.screening.space_bundle3c.axis7",
+      "slot": "cascade_bundle3c_space_closure",
+      "applies_to": {
+        "systems": [
+          "lpscl",
+          "bundle2_designs",
+          "li_side_products"
+        ],
+        "tasks": [
+          "cascade_axis7_product_bvse"
+        ],
+        "methods": [
+          "bvlain-0.25.1"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "cascade 묶음 3C (우주) 마감 — G3 불통과 (기준 물질 무리 간격 0.0097 eV < 0.10 eV) → 시나리오 C 판정 없음 · 산물 실행 0 건",
+      "statement": "마감 기록 db/properties/cascade_axes_bundle3c_closed_2026_12_01.json 이 내용이다 — 카드 §9 'G3 불통과도 닫는 조건이다 (bvlain ⑦ 이 기준 물질 무리를 못 가른다 → C 판정 없음)'. 허용 · 금지 서술 · 재개 조건 (§9 ① ② ③ 만) 은 그 파일에서만.",
+      "rationale": "gabia 블록 2R (850d0a3b6 · 최종 봉인 v2): 류 다시 = 1 차 시도와 같음 · G6 통과 (덧붙임 2 · 두 셀 대조 3/5) · G3 불통과 (max_F + 0.10 > min_P · 간격 0.0097 eV · 옛 문턱 0.05 로도 불통과) · ok_for_products 거짓 · 닫는 조건은 결과 전에 §9 에 박혔다.",
+      "decision_state": "proposed",
+      "record_kind": "closure",
+      "results_seen": true,
+      "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
+      "closure_file": "db/properties/cascade_axes_bundle3c_closed_2026_12_01.json",
+      "track": {
+        "name": "우주배터리",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-01",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-01",
+          "state": "proposed",
+          "by": "agent",
+          "note": "카드 §9 닫는 조건 (G3 불통과) 충족 — 사용자 비준 대기"
+        }
+      ]
     },
     {
       "id": "D-2026-12-01-b2o3-bo-placement-amend7-es",
