@@ -19,6 +19,23 @@ digest(`litdb/papers/<slug>.md`) 본문에 `Fig. 5e` 같은 언급이 나오면 
     ② **기하 검증** — 잘라낼 영역에 실제 그래픽(배치 이미지 or 벡터 경로)이 있어야 한다.
        본문 문단 위에는 본문 문단밖에 없으므로 여기서 확실히 걸린다.
 
+라벨 · 키 · 파일 이름 (2026-12-01 정리)
+  Figure 3 → f3 · fig_3.png · SI 는 fS3 · fig_S3.png · 표 t · tab_ · 도식 s · sch_ · 장-항 'Figure 2-1.' → f2-1 · fig_2-1.png.
+  같은 번호 캡션이 둘 이상이면 **크롭을 다 남긴다** — 가장 큰 크롭이 본 키 (f3 · fig_3.png) · 나머지는 쪽 꼬리표
+  (f3p6 · fig_3_p6.png · 라벨 '3 (p.6)') · 둘 다 duplicate_label · figures.json duplicate_labels · 실행 보고 ⚠ 줄.
+
+⛔ 이 도구가 못 하는 것 (모르는 채로 쓰면 틀린 그림을 인용한다)
+  · 장-항 번호는 **단수 키워드 + 붙임표 (hyphen-minus · U+2010 · U+2011) + 캡션 머리** 일 때만 받는다.
+    en-dash 'Figure 2–1.' 은 'Figure 2' + 구분자로 읽는다 (구분자 'Figure 2 – Schematic' 과 글만으로 못 가른다) — 같은 장에
+    둘 이상이면 같은 번호 경고 (duplicate_labels) 로 드러난다 · 빈칸을 둔 'Figure 2 - 1' 도 'Figure 2' 다 ·
+    복수 'Figs. 2-4' · 'Figures 2–4' 는 늘 범위 (본문) 다 · 장-항 문서 안의 본문 'Figure 2-4' 는 범위였어도 항으로 읽는다.
+  · 같은 번호 둘 중 어느 쪽이 본문이 말하는 그 그림인지 고르지 않는다 (크기로만 본 키를 정한다).
+  · 그림 안 글 (라벨 줄 · 누운 축 제목 · 쪽 맨 위 패널 기호) 은 글 꼴 + 기하로 가른다 (`_figure_text`) — 문장처럼 보이는
+    그림 안 범례 · 그래픽과 12 pt 넘게 떨어진 라벨 줄은 여전히 경계로 읽혀 그림이 잘릴 수 있다.
+  · 한 단 캡션 + 쪽 폭 그림 (Nature 꼴) 은 옆 단 그래픽으로 넓히지만 (`_widen_across`), 옆 단이 본문이거나 다른 캡션의 영역이면
+    넓히지 않는다 · 그래픽 없이 글만 있는 옆 단 그림 조각 · 쪽 끝까지 번진 조각은 못 넣는다.
+  · 캡션과 그림이 다른 쪽인 배치 · 두 쪽에 걸친 표 · 그림 · docx SI 는 손 크롭이다 (manual_crop 표지).
+
 usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자동으로 짝지어 준다)
   python3 tools/litdb/extract_figures.py --inbox           # 어느 PDF ↔ 어느 논문인지 표만
   python3 tools/litdb/extract_figures.py --inbox --run     # 실제로 자르기
@@ -26,6 +43,10 @@ usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자
 한 편만 콕 집을 때 (⚠ <slug> 는 자리표시자다 — litdb/papers/ 의 실제 파일 이름을 넣는다)
   python3 tools/litdb/extract_figures.py --slug kraft2017_lattice_polarizability_argyrodite_Li6PS5X \\
       --pdf "litdb/inbox/31. ….pdf" --pdf "litdb/inbox/31. Sup) ….pdf" --clean
+
+잘림 진단 (그림이 일부만 잘렸을 때 · 2026-12-01)
+  python3 tools/litdb/extract_figures.py --slug <slug> --pdf "<본문 PDF>" --why --why_key f2
+    → 그 캡션의 위 · 아래 경계를 만든 블록 · 경계로 안 쓴 그림 안 글 · 옆 단 넓힘 (또는 막힌 사유) · 최종 크롭 · 앞뒤 블록
 
 출력
   litdb/figures/<slug>/fig_<label>.png ...
@@ -70,11 +91,20 @@ SI_PRE = r"(?:Supplementary|Supplemental|Supporting|Extended\s+Data|Extended|Onl
 #   ⛔⛔ 2026-11-24 실측 (lepley2015 Phys. Rev. B · APS 꼴) — `TABLE I.` · `TABLE II.` 를 표로 못 찾아 손으로 잘랐다
 #     (`table_caption_vote` 0/0). **표만** 로마 숫자 라벨 (I–XXXIX · `S-I` · `SII`) 을 받아 아라비아 키 (t1 · tS2) 로 바꾼다 —
 #     그림 · 도식은 여전히 아라비아 숫자만 받는다 (is_caption 이 로마 숫자 그림을 버린다 · --selftest 음성).
+#   ⛔⛔ 2026-12-01 — **장-항 번호** (`Figure 2-1.` · `Fig. 3-2:` · `Table 2-1` · 보고서 · 학위논문 · NASA 규격 · 장비 사양서) 를
+#     못 읽었다. 번호 뒤 `-` 가 구분자 목록에 없어서 CAP_RE 가 통째로 안 맞았고 (캡션도 후보도 아님 → 흔적 없이 사라짐),
+#     JPL D-101146 (65 쪽) 은 그림 13 · 표 12 를 손으로 잘랐다 (figures.json `manual_crop` · 키 f2-1 · 파일 fig_2-1.png).
+#     붙임표 (hyphen-minus · U+2010 · U+2011) 로 이은 `N-M` 을 라벨 하나로 받는다 → 키 f2-1 · 파일 fig_2-1.png (그 손 크롭과 같은 꼴).
+#     ⚠ **단수** 키워드 + 캡션 머리에서만이다 — `Figs. 2-4` (복수) 는 범위라 본문 (is_caption) · 문장 가운데는 원래 캡션이 아니다.
+#     ⚠ en-dash `Figure 2–1` 은 종전대로 'Figure 2' + 구분자로 읽는다 (구분자인지 장-항인지 글만으로 못 가른다 · 아래 '못 하는 것').
+CHAP_HYPH = "-‐‑"
 CAP_RE = re.compile(
     r"^\s*(?P<si>" + SI_PRE + r")?"
     r"(?P<kind>F[i1l][gq9](?:ure|s)?[.:]?|Tab[l1]e[.:]?|Sche[mn]e[.:]?)\s*"
-    r"(?P<label>(?:ST|S)?\d+|(?:S-?)?[IVX]{1,6})(?![a-z0-9])\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)",
+    r"(?P<label>(?:ST|S)?\d+(?:[" + CHAP_HYPH + r"]\d+)?|(?:S-?)?[IVX]{1,6})(?![a-z0-9])"
+    r"\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)",
     re.S | re.I)
+CHAP_RE = re.compile(r"\d[" + CHAP_HYPH + r"]\d")     # 라벨이 장-항 꼴인가 ('2-1' · 'S2-1')
 #   ⚠ `Table ST1:` 양식 (2026-09-24 schlautmann2023 SI 실측) — 라벨이 `S?\d+` 뿐이라 **SI 표 4장이
 #     통째로** 안 나왔다.  ST 를 받고 is_caption 에서 S 로 정규화한다 (파일명은 여전히 tab_S1).
 # 본문 문단이 흔히 쓰는 동사 — 구두점이 없을 때 최종 판별
@@ -123,9 +153,12 @@ def _roman_int(s):
 
 def _norm_label(raw, kind):
     """CAP_RE 의 label → 파일 키에 쓰는 라벨 · 버릴 것이면 None.
-    ST1 → S1 · 아라비아 숫자는 그대로 · **표만** 로마 숫자 (IV → 4 · S-II / SII → S2) · 로마 숫자 그림 · 도식 → None."""
-    if raw[:2].upper() == "ST" and raw[2:].isdigit():
-        return "S" + raw[2:]
+    ST1 → S1 · 아라비아 숫자는 그대로 · 장-항 번호는 붙임표를 ASCII '-' 로 (2‐1 → 2-1 · 2026-12-01) ·
+    **표만** 로마 숫자 (IV → 4 · S-II / SII → S2) · 로마 숫자 그림 · 도식 → None."""
+    raw = raw.replace("‐", "-").replace("‑", "-")
+    m = re.fullmatch(r"ST(\d+(?:-\d+)?)", raw, re.I)
+    if m:
+        return "S" + m.group(1)
     if any(ch.isdigit() for ch in raw):
         return raw
     if kind != "table":
@@ -135,8 +168,30 @@ def _norm_label(raw, kind):
     return None if n is None else ("S" if m.group(1) else "") + str(n)
 
 
+def _plural_kw(m):
+    """CAP_RE 매치의 키워드가 복수 그림 ('Figs.' · 'FIGS') 인가 — 'Figure' 는 s 로 끝나지 않는다 · 'Tables' 는 CAP_RE 에 안 맞는다."""
+    kw = m.group("kind").lower().rstrip(".:")
+    return kw.startswith("f") and kw.endswith("s")
+
+
+def is_chapter_label(label):
+    """'2-1' · 'S2-1' 같은 장-항 라벨인가 (is_caption 이 낸 라벨 · 키 둘 다 받는다)."""
+    return bool(CHAP_RE.search(str(label or "")))
+
+
+def _label_sortkey(label):
+    """라벨 → 정렬 키 (S 여부, 번호 튜플, 꼬리). '2-1' → (False, (2, 1), '') · 'S3' → (True, (3,), '') ·
+    '3 (p.6)' (같은 번호 둘의 쪽 꼬리표) → (False, (3,), ' (p.6)'). 장-항은 장 → 항 순 (예전 int('21') 은 2-10 을 9-9 뒤로 보냈다)."""
+    m = re.match(r"(S?)(\d+)(?:-(\d+))?(.*)$", str(label or ""), re.S)
+    if not m:
+        return (str(label or "").startswith("S"), (0,), str(label or ""))
+    s, a, b, rest = m.groups()
+    return (bool(s), (int(a),) + ((int(b),) if b else ()), rest)
+
+
 def is_caption(text):
-    """캡션이면 (kind, label, si) 아니면 None. si=True 면 SI 번호(S를 붙인다)."""
+    """캡션이면 (kind, label, si) 아니면 None. si=True 면 SI 번호(S를 붙인다).
+    장-항 라벨 ('Figure 2-1.' → '2-1') 은 단수 키워드일 때만 · 복수 + 범위 · 목록 ('Figs. 2–4') 은 본문 (2026-12-01)."""
     t = " ".join(text.split())
     m = CAP_RE.match(t)
     if not m:
@@ -145,6 +200,10 @@ def is_caption(text):
     kind = "table" if kw.startswith("tab") else \
            ("scheme" if kw.startswith("sch") else "figure")
     rest, sep = m.group("rest"), m.group("sep")
+    # 복수 키워드 + 범위 · 목록 = 본문 참조 (2026-12-01) — 'Figs. 2–4 show' 는 종전에 en-dash 가 구분자로 읽혀
+    #   **캡션 f2 로 인정됐다** (기하 검증만 막아 줬다) · 'Figs. 2-4' 는 장-항 꼴이지만 복수라 범위다.
+    if _plural_kw(m) and (CHAP_RE.search(m.group("label")) or (sep in ",–—" and rest[:1].isdigit())):
+        return None
     if sep in ".|:,–—":              # "Figure 1." / "Figure 5 |" → 캡션 확정
         pass
     elif PANEL_RE.match(rest):                 # "Fig. 12 a Schematic …" → 캡션 (위 PANEL_RE 주석)
@@ -381,7 +440,106 @@ def table_rect_above(page, cap, tables, start_y=-1e9, margin=5.0):
                       u.x1 + margin, u.y1 + margin) & page.rect)
 
 
-def is_prose(b, pr=None):
+LABEL_ROW_GAP = 12.0      # pt — 낱말 수 산문 꼴 블록 바로 위 (아래) 에서 그래픽이 이 안에 끝나면 (시작하면) 그림 안 글
+HEAD_LABEL_GAP = 6.0      # pt — 머리글 띠 블록 바로 아래 (위) 에서 이 안에 그래픽이 시작하면 (끝나면) 그 그림의 패널 기호
+
+
+def _wordy(t):
+    """낱말 꼴 토큰 비율 — 글자가 3 개 이상이고 그 토큰의 70 % 이상이 글자인 것 ('interlayer' · 'Li6PS5Cl' · '(mAh' ○ /
+    '0.3' · 'µm' · 'cm–2' · 'of' ×). 본문 문단은 0.5 를 크게 넘고 (짧은 기능어 of · in · a 를 빼도), 눈금 · 스케일 막대 ·
+    패널 제목 줄은 숫자 · 단위가 대부분이라 낮다 (실측: ko2025 '0.3 µm 0.5 µm …' 0.00 · 'Ag = 200 nm Li-Ag alloy …' 0.07)."""
+    toks = (t or "").split()
+    if not toks:
+        return 0.0
+    n = 0
+    for w in toks:
+        core = w.strip(".,;:()[]{}|")
+        a = sum(ch.isalpha() for ch in core)
+        n += a >= 3 and a >= 0.7 * len(core)
+    return n / len(toks)
+
+
+def _figure_text(blocks, gfx, pr, up=True, tables=()):
+    """그림 **안**에 있는 글 블록 → {bbox 튜플} (경계로 쓰지 않을 것 · 크롭에는 그림 안 라벨로 넣는다).
+
+    ⛔⛔ 2026-12-01 (lu2024 *Nature* Fig. 2 · 위 패널 a · b 잘림 — 같은 꼴을 inbox 의 Nature 계열 PDF 둘에서 재현:
+      ko2025 *Nat. Commun.* p6 Fig. 3 · sandoval2025 *Nat. Mater.* p3 · p6 · 큐레이터 손 크롭 `recrop` 이 있는 그 그림들):
+      is_prose 는 '낱말 8 개 · 45 자 이상' 이거나 '쪽 위 · 아래 9 % 띠' 면 경계로 봤다. 그림 안의 두 가지가 거기 걸렸다 —
+      ① **라벨 줄**: 스케일 막대 · 눈금 · 패널 제목이 한 블록으로 묶여 낱말 수를 넘는다 (ko2025 '0.3 µm 0.5 µm 1 µm …' 17 낱말)
+         → _up_limit 이 그림 한가운데서 멈춰 아래 패널 e 만 잘렸다 (y 312–387 · 큐레이터 45–387).
+      ② **머리글 띠의 패널 기호**: 쪽 맨 위 그림의 'a' · 'Pristine' · 패널 제목 줄이 러닝헤드로 읽혀 기호가 잘렸다
+         (sandoval p3 · p6 · ko2025 p6 · p9 · 큐레이터가 y0 를 손으로 올림).
+    무엇을 그림 안 글로 보나 (둘 다 **글 꼴 + 기하** 를 같이 본다 — 하나만으로는 표 · 소속 · 제목 줄을 잘못 뺀다):
+      ① 낱말 수 산문 꼴 (≥ 8 · ≥ 45 자) 인데 _wordy < 0.5 이고, 같은 단 그래픽이 블록과 세로로 겹치거나
+         up 이면 바로 위 · 아래 영역이면 바로 아래 LABEL_ROW_GAP 안에서 이어진다 (그림이 그 줄 너머로 계속된다).
+         좁고 긴 블록 (폭 ≤ 16 pt · 높이 ≥ 폭 × 3) 은 **누운 축 제목** — 글자마다 갈려 뽑혀 낱말 수를 넘는다
+         (ko2025 p5 Fig. 2 '). b r a ( y ti s n e t n I' 가 경계가 되어 '영역 없음' · 큐레이터 손 크롭) — 옆 30 pt 안 그래픽이
+         그 높이의 절반 이상 겹치면 그림 안 글이다.
+      ② 머리글 띠 블록인데 그보다 바깥 (위 띠면 위 · 아래 띠면 아래) 에 다른 글이 있고 (= 러닝헤드가 아니다),
+         옆 40 pt 안 그래픽이 블록과 세로로 겹치며 띠 밖까지 이어지거나 HEAD_LABEL_GAP 안에서 바로 이어진다.
+      쪽 넓이 절반 이상인 그래픽 (스캔본의 쪽 그림 · 쪽 테두리) 은 기하 근거로 안 쓴다 · 캡션은 (merge_caption 으로 이어 붙인
+      꼬리 조각까지) 늘 경계 · 표 검출 영역 (tables) 안의 글은 늘 경계 (줄무늬 음영 표가 ① 에 걸리지 않게).
+    ⛔ 못 하는 것: 글 꼴이 문장처럼 보이는 그림 안 범례 (_wordy ≥ 0.5 · 예 'Allegro MACE NequIP PET …') 는 여전히 경계다 ·
+      그래픽과 떨어진 (12 pt 넘게) 라벨 줄 · 맨 바깥 줄인 패널 기호 (그 위에 러닝헤드가 없는 쪽) 도 그렇다.
+    """
+    z = 0.09 * pr.height
+    big = 0.5 * pr.get_area()
+    g = [fitz.Rect(r) for r in gfx if fitz.Rect(r).get_area() < big]
+    tabs = [fitz.Rect(t) for t in tables or ()]
+    # 캡션 (이어 붙인 꼬리까지 · merge_caption) 안의 글도 늘 경계 — 아래첨자 · 위첨자에서 갈린 캡션 꼬리
+    #   ('g = 0.067), and (d) high-conductivity SE (κel' · chatterjee2025 SI p10 Fig. S4) 가 숫자 · 기호뿐이라 ① 에 걸렸다 (inbox 대조).
+    capregs = [merge_caption(blocks, c)[0] for c in blocks if is_caption(c[4])]
+    out = set()
+    for b in blocks:
+        t = " ".join((b[4] or "").split())
+        if not t or is_caption(t):
+            continue
+        br = fitz.Rect(b[:4])
+        if any((br & tb).get_area() > 0.5 * max(br.get_area(), 1e-6) for tb in tabs + capregs):
+            continue
+        if len(t.split()) >= 8 and len(t) >= 45:
+            if _wordy(t) >= 0.5:
+                continue
+            tall = br.width <= 16 and br.height >= 3 * br.width   # 누운 축 제목 (글자마다 갈려 낱말 수를 넘는다 · ko2025 p5)
+            for r in g:
+                if tall:
+                    if (r.x0 - b[2] <= 30 and b[0] - r.x1 <= 30
+                            and min(r.y1, b[3]) - max(r.y0, b[1]) >= 0.5 * br.height):
+                        out.add(tuple(b[:4]))
+                        break
+                    continue
+                if band_overlap((b[0], b[2]), (r.x0, r.x1)) <= 0.2:
+                    continue
+                if (r.y0 < b[3] - 0.5 and r.y1 > b[1] + 0.5) or \
+                        (0 <= b[1] - r.y1 <= LABEL_ROW_GAP if up else 0 <= r.y0 - b[3] <= LABEL_ROW_GAP):
+                    out.add(tuple(b[:4]))
+                    break
+            continue
+        top, bot = b[3] <= pr.y0 + z, b[1] >= pr.y1 - z
+        if not (top or bot):
+            continue
+        if top:
+            outer = any(c is not b and c[3] <= b[1] + 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
+                        for c in blocks)
+        else:
+            outer = any(c is not b and c[1] >= b[3] - 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
+                        for c in blocks)
+        if not outer:
+            continue
+        for r in g:
+            if r.x0 > b[2] + 40 or r.x1 < b[0] - 40:
+                continue
+            vov = r.y0 < b[3] - 0.5 and r.y1 > b[1] + 0.5
+            if top and ((vov and r.y1 > pr.y0 + z + 2) or 0 <= r.y0 - b[3] <= HEAD_LABEL_GAP):
+                out.add(tuple(b[:4]))
+                break
+            if bot and ((vov and r.y0 < pr.y1 - z - 2) or 0 <= b[1] - r.y1 <= HEAD_LABEL_GAP):
+                out.add(tuple(b[:4]))
+                break
+    return out
+
+
+def is_prose(b, pr=None, fig=None):
     """이 블록이 **경계로 쓸 수 있는가** (본문 문단 · 다른 캡션 · 머리글/꼬리글).
 
     ⚠ 왜 (2026-08-06 실측, son2025·rao2011): 그림 **안**의 축 라벨·범례·눈금도 텍스트
@@ -391,9 +549,15 @@ def is_prose(b, pr=None):
         rao2011 p2: 캡션 (306,726,…) 바로 위 = "20 40 60 80 100 -2000" → 높이 11 pt
       산문은 낱말이 많다 — 축 라벨·범례는 짧다. 다른 그림의 캡션은 낱말 수와 무관하게
       진짜 경계이므로 그대로 인정한다.
+    fig = `_figure_text` 결과 (2026-12-01) — 거기 든 블록 (그림 안 라벨 줄 · 머리글 띠의 패널 기호) 은 경계가 아니다.
+      None 이면 종전과 똑같다 (PDF 없는 시험 · _beside_rect 는 이걸 안 넘긴다).
     """
     t = " ".join((b[4] or "").split())
-    if bool(is_caption(t)) or (len(t.split()) >= 8 and len(t) >= 45):
+    if bool(is_caption(t)):
+        return True
+    if fig and tuple(b[:4]) in fig:
+        return False
+    if len(t.split()) >= 8 and len(t) >= 45:
         return True
     # 학술지 머리글("Journal of the American Chemical Society")·쪽번호는 짧지만 진짜 경계다.
     #   안 넣으면 크롭 맨 위에 러닝헤드가 딸려 들어온다 (2026-08-06 kraft2017 실측).
@@ -404,22 +568,28 @@ def is_prose(b, pr=None):
     return False
 
 
-def _up_limit(cap, blocks, pr):
-    """캡션 **위** 영역의 위쪽 경계 y — 같은 단에서 가장 가까운 경계 블록(산문·캡션·머리글)의 아래 끝.
-
-    PDF 없이 시험할 수 있게 `_side_rect` 에서 떼어냈다 (blocks 는 `text_blocks` 형식 튜플,
-    pr 은 쪽 사각형).
-    """
+def _up_bound(cap, blocks, pr, fig=None):
+    """캡션 **위** 영역의 위쪽 경계 → (y, 그 경계를 만든 블록 or None = 쪽 위 24 pt). `--why` 가 '어디서 멈췄나' 를 찍는다."""
     x0, y0, x1, y1 = cap[:4]
     band = (x0, x1)
-    lim = pr.y0 + 24
+    lim, who = pr.y0 + 24, None
     for b in blocks:
-        if b[3] <= y0 + 1 and band_overlap(band, (b[0], b[2])) > 0.45 and is_prose(b, pr):
+        if b[3] <= y0 + 1 and band_overlap(band, (b[0], b[2])) > 0.45 and is_prose(b, pr, fig):
             yb = b[3]
             if is_caption(b[4]):
                 yb = max(yb, min(_caption_tail_y1(blocks, b), y0 + 1))
-            lim = max(lim, yb)
-    return lim
+            if yb > lim:
+                lim, who = yb, b
+    return lim, who
+
+
+def _up_limit(cap, blocks, pr, fig=None):
+    """캡션 **위** 영역의 위쪽 경계 y — 같은 단에서 가장 가까운 경계 블록(산문·캡션·머리글)의 아래 끝.
+
+    PDF 없이 시험할 수 있게 `_side_rect` 에서 떼어냈다 (blocks 는 `text_blocks` 형식 튜플,
+    pr 은 쪽 사각형). fig = `_figure_text` (그림 안 글은 경계가 아니다 · 2026-12-01 · None 이면 종전과 같다).
+    """
+    return _up_bound(cap, blocks, pr, fig)[0]
 
 
 def _caption_tail_y1(blocks, cap):
@@ -448,42 +618,147 @@ def _caption_tail_y1(blocks, cap):
     return y1
 
 
-def _side_rect(page, cap, blocks, up, margin=6.0):
+def _down_bound(cap, blocks, pr, fig=None):
+    """캡션 **아래** 영역의 아래쪽 경계 → (y, 그 경계를 만든 블록 or None = 쪽 아래 24 pt). _up_bound 의 거울."""
+    x0, y0, x1, y1 = cap[:4]
+    lim, who = pr.y1 - 24, None
+    for b in blocks:
+        if b[1] >= y1 - 1 and band_overlap((x0, x1), (b[0], b[2])) > 0.45 and is_prose(b, pr, fig):
+            if b[1] < lim:
+                lim, who = b[1], b
+    return lim, who
+
+
+WIDEN_GAP = 24.0          # pt — 캡션 단 그림과 옆 단 그래픽 사이가 이 안이면 한 그림으로 잇는다 (단 사이 여백 ≈ 10–20 pt)
+
+
+def _widen_across(u, rect, gfx, blocks, pr, cap, fig=None, margin=6.0, gap=WIDEN_GAP):
+    """캡션 단 밖으로 이어진 그림 (쪽 폭 그림 + **한 단 캡션** · Nature 꼴) → (넓힌 u, 넣은 그래픽 [(kind, rect)], 사유).
+
+    ⛔⛔ 2026-12-01 (lu2024 *Nature* · 크롭 4 장이 다 x 34–326 · 366 · 346 · 426 에서 잘림 — sandoval2025 *Nat. Mater.* p5 Fig. 3
+      에서 같은 꼴 재현: 큐레이터 '왼쪽 단만 잘림 · b · c · d 패널 빠짐'): Nature 계열은 그림이 쪽 폭인데 캡션은 **왼쪽 단**에만 있고
+      오른쪽 단은 캡션 높이부터 본문이다. `_side_rect` 는 캡션 단 (가로 띠) 과 겹치는 그래픽만 모아서 오른쪽 절반을 버렸다.
+    무엇을 더하나: 세로로 절반 이상이 캡션 단의 위 · 아래 경계 (rect 의 y 범위) 안에 있고, 지금 그림과 세로로 겹치며 가로로
+      gap 안에 이어진 그래픽 (사슬로 이어 간다 · 쪽 넓이 절반 이상인 그래픽은 뺀다).
+    ⛔ 막는 것 (하나라도 걸리면 **넓히지 않는다** — 종전 크롭 그대로):
+      ① 늘어날 크롭 띠 (새 가로 범위 − 옛 가로 범위 × 크롭 세로 범위) 에 **본문 문단 · 다른 캡션**이 걸린다
+         (낱말 수 산문 꼴 · 캡션 · 그림 안 글 (fig) 은 빼고 — 짧은 패널 기호 · 라벨은 막지 않는다)
+      ② 넣을 그래픽이 **다른 캡션의 영역** (그 캡션 단에서 위 · 아래 경계까지 · `_up_bound` · `_down_bound`) 안에 있다 —
+         그 그래픽은 그 캡션의 그림이다. 바로 밑 캡션 (옆 단 그림 + 제 캡션) 도, 멀리 있는 캡션의 긴 그림 꼭대기 조각도 같은 길로 잡는다
+         (kasemchainan2019 p3: Fig. 3 이 왼쪽 단 Fig. 2 의 윗부분을 물었다 · 그 캡션은 400 pt 아래 · inbox 대조에서 나옴)
+    쪽 가장자리 (3 pt 안) 에 닿는 그래픽 · 머리글 · 꼬리글 띠 (쪽 위 · 아래 9 %) 안에만 있는 그래픽은 넣지 않는다 — Cell Press 계열
+      쪽 끝 탭 · 머리 로고 (kazyak2020 · kotakadi2025 · wang2019 · shi2026 실측: 크롭이 x 0 · 603 까지 · 로고까지 번졌다).
+    사유: None = 넓힐 것 없음 · '넓힘 …' · '막힘: …' (`--why` 가 찍는다).
+    ⛔ 못 하는 것: 옆 단 그래픽이 캡션 단 경계보다 위로 올라간 부분은 그 경계에서 자른다 (캡션 단 기준 세로 범위) ·
+      다른 쪽에 캡션이 있는 옆 단 그림 (①② 다 못 봄) 은 잘못 붙일 수 있다 · 옆 단이 그래픽 없이 글만 있는 그림 부분은 못 넣는다 ·
+      쪽 끝까지 번진 (블리드) 옆 단 그림 조각은 못 넣는다 · 쪽 폭 캡션 아래 한 단 캡션이 섞인 쪽은 ② 가 보수적으로 막는다 (넓히지 않는다).
+    """
+    lo, hi = rect.y0, rect.y1
+    big = 0.5 * pr.get_area()
+    pool = [(k, fitz.Rect(r)) for k, r in gfx
+            if fitz.Rect(r).get_area() < big and r.height > 0
+            and min(r.y1, hi) - max(r.y0, lo) >= 0.5 * r.height
+            and r.x0 > pr.x0 + 3 and r.x1 < pr.x1 - 3            # 쪽 끝 탭 · 블리드는 뺀다
+            and r.y1 > pr.y0 + 0.09 * pr.height and r.y0 < pr.y1 - 0.09 * pr.height]   # 머리글 · 꼬리글 띠 안에만 있는 로고 · 괘선도
+    bx0, bx1 = min(rect.x0, u.x0), max(rect.x1, u.x1)     # 종전 크롭의 가로 범위 (그 안 그래픽은 이미 hit 이다)
+    pool = [(k, r) for k, r in pool if not (r.x0 >= bx0 - 0.5 and r.x1 <= bx1 + 0.5)]
+    w, added, used = fitz.Rect(u), [], set()
+    grown = True
+    while grown:                                       # 사슬 — 옆 단에서 아래 · 위 패널로도 이어 간다
+        grown = False
+        for i, (k, r) in enumerate(pool):
+            if i in used or r.y1 < w.y0 or r.y0 > w.y1 or r.x0 > w.x1 + gap or r.x1 < w.x0 - gap:
+                continue                               # 세로로 안 겹치거나 가로로 떨어져 있다
+            w |= r
+            added.append((k, r))
+            used.add(i)
+            grown = True
+    if not added:
+        return u, [], None
+    w = fitz.Rect(w.x0, max(w.y0, lo), w.x1, min(w.y1, hi))
+    Y0, Y1 = max(w.y0 - margin, lo), min(w.y1 + margin, hi)
+    ox0, ox1 = min(rect.x0, u.x0) - margin, max(rect.x1, u.x1) + margin
+    nx0, nx1 = min(rect.x0, w.x0) - margin, max(rect.x1, w.x1) + margin
+    strips = ([fitz.Rect(nx0, Y0, ox0, Y1)] if nx0 < ox0 - 0.5 else []) + \
+             ([fitz.Rect(ox1, Y0, nx1, Y1)] if nx1 > ox1 + 0.5 else [])
+    for b in blocks:
+        if tuple(b[:4]) == tuple(cap[:4]) or (fig and tuple(b[:4]) in fig):
+            continue
+        t = " ".join((b[4] or "").split())
+        capb = bool(is_caption(t))
+        if not (capb or (len(t.split()) >= 8 and len(t) >= 45)):
+            continue
+        br = fitz.Rect(b[:4])
+        for s in strips:
+            if br.intersects(s):
+                ov = br & s
+                if ov.height > min(4.0, 0.3 * br.height) and ov.width > 3.0:   # 좁은 띠라도 문단을 조금이라도 물면 막는다
+                    return u, [], f"막힘: 늘어날 띠에 {'캡션' if capb else '본문'} {t[:40]!r}"
+        if capb:
+            ulim = _up_bound(b, blocks, pr, fig)[0]     # ② 그 캡션의 영역 (그 단에서 위 · 아래 경계까지)
+            dlim = _down_bound(b, blocks, pr, fig)[0]
+            for _k, r in added:
+                cy = (r.y0 + r.y1) / 2
+                if band_overlap((br.x0, br.x1), (r.x0, r.x1)) > 0.5 and (ulim <= cy <= br.y0 or br.y1 <= cy <= dlim):
+                    return u, [], f"막힘: 넓힐 그래픽이 다른 캡션의 영역 안 {t[:40]!r}"
+    return w, added, f"넓힘 x {u.x0:.0f}–{u.x1:.0f} → {w.x0:.0f}–{w.x1:.0f} (옆 단 그래픽 {len(added)})"
+
+
+def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None):
     """캡션 기준 위(up=True)/아래 영역 → (rect, 이미지수, 벡터수).
 
     세로 경계는 "같은 단(column)에서 가장 가까운 **본문 문단**" — 위에 다른 그림의
     캡션이 있으면 거기서 끊긴다. 그다음 그래픽 + 그림 안 텍스트로 실제 범위를 잡는다.
+    2026-12-01: 그림 안 글 (라벨 줄 · 머리글 띠의 패널 기호 · `_figure_text`) 은 경계로 안 쓰고 크롭에 넣는다 ·
+      캡션 단 밖으로 이어진 그림은 옆 단까지 넓힌다 (`_widen_across`). tables = 이 쪽의 표 검출 영역 (그 안 글은 늘 경계) ·
+      diag = dict 를 주면 경계 · 그림 안 글 · 넓힘 사유를 채운다 (`--why`).
     """
     x0, y0, x1, y1 = cap[:4]
     band, pr = (x0, x1), page.rect
+    gk = graphics(page)
+    fig = _figure_text(blocks, [r for _k, r in gk], pr, up=up, tables=tables)
     if up:
-        lim = _up_limit(cap, blocks, pr)
+        lim, who = _up_bound(cap, blocks, pr, fig)
         rect = fitz.Rect(x0, lim + 2, x1, y0 - 2)
     else:
-        lim = pr.y1 - 24
-        for b in blocks:
-            if b[1] >= y1 - 1 and band_overlap(band, (b[0], b[2])) > 0.45 and is_prose(b, pr):
-                lim = min(lim, b[1])
+        lim, who = _down_bound(cap, blocks, pr, fig)
         rect = fitz.Rect(x0, y1 + 2, x1, lim - 2)
+    if diag is not None:
+        diag.update(lim=lim, by=who, widen=None, fig_all=fig,
+                    fig=[b for b in blocks if tuple(b[:4]) in fig
+                         and band_overlap(band, (b[0], b[2])) > 0.45
+                         and ((b[3] <= y0 + 1) if up else (b[1] >= y1 - 1))])
     if rect.height < 36:
         return None, 0, 0
     # ⚠ 분모를 그래픽 넓이로만 잡으면 **스캔본**에서 무너진다 (2026-08-06 실측, Thornton 1998):
     #   스캔 PDF 는 쪽 전체가 이미지 1장이라, 그림 영역이 아무리 맞아도 "쪽 넓이의 12%"를
     #   못 넘으면 '그래픽 없음' 으로 버려진다 — 10장 중 7장이 그렇게 날아갔다.
     #   둘 중 **작은 쪽** 기준으로 본다: 큰 그래픽이 영역을 덮는 경우도 통과한다.
-    hit = [(k, r) for k, r in graphics(page) if r.intersects(rect) and
+    hit = [(k, r) for k, r in gk if r.intersects(rect) and
            (r & rect).get_area() > 0.12 * min(r.get_area(), rect.get_area())]
     if hit:
         u = hit[0][1]
         for _k, r in hit[1:]:
             u |= r
+        old_x = (min(rect.x0, u.x0), max(rect.x1, u.x1))
+        w, added, note = _widen_across(u, rect, gk, blocks, pr, cap, fig, margin)
+        if diag is not None:
+            diag["widen"] = note
+        hit, u = hit + added, w
         # 그림 안의 짧은 텍스트(축 라벨·범례)도 그림의 일부다 — 안 넣으면 잘려 나간다
+        #   (넓힌 옆 단의 라벨은 넓힌 그래픽의 세로 범위 근처 것만 — 옆 단의 짧은 소제목이 딸려 오지 않게)
+        rect_l = fitz.Rect(min(rect.x0, u.x0), rect.y0, max(rect.x1, u.x1), rect.y1)
         for b in blocks:
-            if is_prose(b, pr):
+            if is_prose(b, pr, fig):
                 continue
             br = fitz.Rect(b[:4])
-            if br.intersects(rect) and (br & rect).get_area() > 0.5 * max(br.get_area(), 1e-6):
-                u |= br
+            if not (br.intersects(rect_l) and (br & rect_l).get_area() > 0.5 * max(br.get_area(), 1e-6)):
+                continue
+            cx = (br.x0 + br.x1) / 2
+            if (cx < old_x[0] or cx > old_x[1]) and not (
+                    br.y1 >= w.y0 - LABEL_ROW_GAP and br.y0 <= w.y1 + LABEL_ROW_GAP):
+                continue
+            u |= br
         # 그래픽(+그림 안 라벨)에 **딱 맞춘다**. 예전엔 min/max 로 느슨한 후보 사각형과
         # 합쳤는데, 그러면 그림 위 빈 칸이 통째로 딸려 와 크롭이 반쯤 백지가 된다
         # (2026-08-06 kraft2017 fig_S1 실측: 위쪽 절반이 여백).
@@ -602,17 +877,17 @@ def region_for(page, cap, kind, blocks, tables=(), min_draw=6, stop_y=1e9,
         r = table_rect(page, cap, free, stop_y)
         if r is not None and r.height >= 36:
             return r, 1, 0
-        return _side_rect(page, cap, blocks, up=True)   # 아래 캡션 문서에서 막연히 아래를 보면 본문 · 다음 표가 들어온다
+        return _side_rect(page, cap, blocks, up=True, tables=tables)   # 아래 캡션 문서에서 막연히 아래를 보면 본문 · 다음 표가 들어온다
     if kind == "table":
         r = table_rect(page, cap, tables, stop_y)
         if r is not None and r.height >= 36:
             return r, 1, 0
-        return _side_rect(page, cap, blocks, up=False)
+        return _side_rect(page, cap, blocks, up=False, tables=tables)
 
-    r, ni, nd = _side_rect(page, cap, blocks, up=True)
+    r, ni, nd = _side_rect(page, cap, blocks, up=True, tables=tables)
     if r is not None and (ni or nd >= min_draw):
         return r, ni, nd
-    r2, ni2, nd2 = _side_rect(page, cap, blocks, up=False)
+    r2, ni2, nd2 = _side_rect(page, cap, blocks, up=False, tables=tables)
     if r2 is not None and (ni2 or nd2 >= min_draw):
         return r2, ni2, nd2
     r3, ni3, nd3 = _beside_rect(page, cap, blocks)      # 옆캡션 (위·아래가 다 비었을 때만 · 2026-09-27)
@@ -772,14 +1047,18 @@ def _clean_refusal(lost, hand):
     return "\n".join(msg)
 
 
-def _near_key(text, si_file):
+def _near_key(text, si_file, chapter=False):
     """캡션 **모양**(키워드+번호로 시작)인데 is_caption 이 떨군 블록 → 'f12' 같은 키, 아니면 None.
-    extract 의 키 규칙(SI 파일이면 S 를 붙인다 · ST→S)과 같게 만든다 — 갈리면 번호 공백 대조가 헛돈다."""
+    extract 의 키 규칙(SI 파일이면 S 를 붙인다 · ST→S)과 같게 만든다 — 갈리면 번호 공백 대조가 헛돈다.
+    chapter = 이 문서가 장-항 캡션을 쓰나 (extract 가 첫 바퀴 뒤에 정한다 · 2026-12-01). 아니면 'Figure 2-4 shows …' 의
+      '2-4' 를 후보로 안 낸다 — 종전 (CAP_RE 가 '-' 를 못 받았다) 과 같다 · 복수 'Figs. 2-4' 는 늘 범위라 안 낸다."""
     m = CAP_RE.match(" ".join((text or "").split()))
     if not m:
         return None
     kw = m.group("kind").lower()
     kind = "table" if kw.startswith("tab") else ("scheme" if kw.startswith("sch") else "figure")
+    if CHAP_RE.search(m.group("label")) and (not chapter or _plural_kw(m)):
+        return None
     label = _norm_label(m.group("label"), kind)
     if label is None:
         return None
@@ -798,19 +1077,24 @@ def _near_key(text, si_file):
 REF_HEAD = re.compile(r"(?<![A-Za-z])(?P<si>" + SI_PRE + r")?"
                       r"(?P<kw>(?-i:F)ig(?:ure)?s?\.?|(?-i:T)ables?|(?-i:S)chemes?)\s*(?=S?\s?\d)", re.I)
 REF_NUM = re.compile(r"\s*(?P<s>S\s?)?(?P<n>\d+)(?:[a-z](?![a-z]))?")
+# 장-항 문서 (2026-12-01) — 'Figure 2-1' 은 2 와 1 의 범위가 아니라 항 하나다. 붙임표가 번호에 **붙어 있을 때만** (빈칸 없이).
+REF_NUM_CH = re.compile(r"\s*(?P<s>S\s?)?(?P<n>\d+)(?:[" + CHAP_HYPH + r"](?P<m>\d+))?(?:[a-z](?![a-z]))?")
 REF_SEP_RANGE = re.compile(r"\s*(?:–|—|-|to\b)\s*", re.I)
 REF_SEP_LIST = re.compile(r"\s*(?:,\s*and\b|,|and\b|&|–|—|-|to\b)\s*", re.I)
 REF_MAX = 150
 
 
-def text_refs(text, si_file):
+def text_refs(text, si_file, chapter=False):
     """본문 글에서 그림 · 표 · 스킴 참조 키 → ['f19', 'fS3', 't2', …] (같은 키가 여러 번 나오면 여러 번).
 
     키 규칙은 `_near_key` · extract 와 같다 (SI 파일이면 S 를 붙인다). 캡션 자신의 번호도 참조로 센다 —
     캡션 글이 있다는 것 자체가 그 번호가 있다는 뜻이다.
+    chapter = 이 문서가 장-항 캡션을 쓰나 (2026-12-01 · extract 가 첫 바퀴 뒤에 정한다). True 면 'Figure 2-1' → f2-1 ·
+      'Figures 2-1 and 2-3' → f2-1 · f2-3. False (기본) 면 종전대로 'Figure 2-1' 은 2 와 1 의 범위 (f2 · f1) 다.
     ⛔ 못 하는 것: 남의 논문 그림을 가리키는 'Figure 3 of ref. 12' 도 센다 (확인 대상으로만 쓴다) ·
       단수 키워드 뒤 쉼표 목록 ('Fig. 3, 4') 은 첫 번호만 · 로마 숫자 ('TABLE I') · 소문자 키워드 ('fig. 3') 는 안 센다 ·
-      'Extended Data' 는 SI 로 친다 (CAP_RE 와 같다) · 블록 경계에서 갈린 'Supplementary' ↵ 'Table 2' 는 본문 표로 읽힌다.
+      'Extended Data' 는 SI 로 친다 (CAP_RE 와 같다) · 블록 경계에서 갈린 'Supplementary' ↵ 'Table 2' 는 본문 표로 읽힌다 ·
+      장-항 문서에서 장-항 '범위' ('Figures 2-1–2-4') 는 양 끝만 센다 · 장-항 문서 안의 '2-4' 가 정말 범위였어도 항으로 읽는다.
     """
     # 줄 끝 하이픈을 먼저 잇는다 — 'Supple-\nmentary Table 2' (liu2026 Li-In-S p4 실측) 가 본문 'Table 2' 로 읽혀
     #   표가 없는 논문에 t1 · t2 누락이 떴다. 소프트 하이픈 (\xad) 도 같은 자리에 온다 (pandey2026 'sche\xad').
@@ -830,16 +1114,38 @@ def text_refs(text, si_file):
                 if not s:
                     break
                 pos = s.end()
-            n = REF_NUM.match(t, pos)
+            n = (REF_NUM_CH if chapter else REF_NUM).match(t, pos)
             if not n:
                 break
             pos, first = n.end(), False
             num = int(n.group("n"))
-            if not 0 < num <= REF_MAX:
+            item = n.groupdict().get("m")
+            if not 0 < num <= REF_MAX or (item is not None and not 0 < int(item) <= REF_MAX):
                 continue
             si_ = bool(si_file or m.group("si") or n.group("s"))
-            out.append(f"{kind}{'S' if si_ else ''}{num}")
+            out.append(f"{kind}{'S' if si_ else ''}{num}" + (f"-{int(item)}" if item is not None else ""))
     return out
+
+
+def _key_parts(k):
+    """그림 키 → (종류, SI?, 장 or None, 번호) — 'f2-1' → ('f', False, 2, 1) · 'fS3' → ('f', True, None, 3).
+    그 꼴이 아니면 None (같은 번호 쪽 꼬리표 키 'f3p6' · 손으로 붙인 키) — 번호 대조에서 뺀다."""
+    m = re.fullmatch(r"([fts])(S?)(\d+)(?:-(\d+))?", str(k or ""))
+    if not m:
+        return None
+    kind, s, a, b = m.groups()
+    return (kind, bool(s), int(a), int(b)) if b is not None else (kind, bool(s), None, int(a))
+
+
+def _group_order(g):
+    """missing_labels 묶음 (종류, SI, 장) 의 정렬 키 — 장 없는 묶음 (None) 이 먼저 (None 과 int 는 바로 못 견준다)."""
+    return (g[0], g[1], -1 if g[2] is None else g[2])
+
+
+def _key_order(k):
+    """키 정렬 — 종류 · SI · 장 · 번호 순 (꼴이 다른 키는 끝으로)."""
+    kp = _key_parts(k)
+    return (kp[0], kp[1], -1 if kp[2] is None else kp[2], kp[3]) if kp else (str(k)[:1], True, 10 ** 6, 0)
 
 
 def missing_labels(found_keys, near, skipped, refs=None, si_given=False):
@@ -857,15 +1163,17 @@ def missing_labels(found_keys, near, skipped, refs=None, si_given=False):
       SI 파일이 없는 경우가 많아서, 안 그러면 매번 SI 전체가 '누락' 으로 뜬다.
     found_keys = {'f1','fS3',…} · near = [(key, page, text)] · skipped = [(key, page, why)] ·
       refs = [(key, page)] (`text_refs`) · si_given = 입력 파일 중 SI 파일이 있었나.
+    장-항 키 (f2-1 · 2026-12-01) 는 **장마다 따로** 센다 — 묶음 (종류, SI, 장) 안에서 1..최대 항. 종전처럼 숫자만 이어 붙이면
+      'f2-1' 이 21 이 되어 1..20 이 통째로 '번호 공백' 으로 떴다. 같은 번호 쪽 꼬리표 키 (f3p6) 처럼 꼴이 다른 키는 세지 않는다.
     ⛔ 못 하는 것: 본문이 한 번도 안 가리키고 캡션도 안 잡힌 마지막 번호는 여전히 모른다 · ②④ 는 본문 참조나
-      본문 문단 오탐일 수도 있고 ③ 은 남의 논문 그림 참조일 수도 있다 (그렇게 적는다 — 확인 대상이지 판정이 아니다).
+      본문 문단 오탐일 수도 있고 ③ 은 남의 논문 그림 참조일 수도 있다 (그렇게 적는다 — 확인 대상이지 판정이 아니다) ·
+      그림이 한 장도 없는 장 (예: 1 장) 은 공백으로 안 본다 (장 번호 자체의 공백은 세지 않는다).
     """
     have = {}
     for k in found_keys:
-        kind, lab = k[0], k[1:]
-        num = re.sub(r"\D", "", lab)
-        if num:
-            have.setdefault((kind, lab.startswith("S")), set()).add(int(num))
+        kp = _key_parts(k)
+        if kp:
+            have.setdefault(kp[:3], set()).add(kp[3])
     near_by, skip_by, ref_by = {}, {}, {}
     for k, p, t in near:
         near_by.setdefault(k, []).append({"page": p, "text": t[:90]})
@@ -873,14 +1181,19 @@ def missing_labels(found_keys, near, skipped, refs=None, si_given=False):
         skip_by.setdefault(k, []).append(f"p{p} {why}")
     ref_max = {}
     for k, p in (refs or ()):
-        g = (k[0], k[1:].startswith("S"))
-        n = int(re.sub(r"\D", "", k[1:]))
+        kp = _key_parts(k)
+        if not kp:
+            continue
         ref_by.setdefault(k, [])
         if p not in ref_by[k]:
             ref_by[k].append(p)
-        ref_max[g] = max(ref_max.get(g, 0), n)
-    si_seen = si_given or any(si_ for (_k, si_) in have)
+        ref_max[kp[:3]] = max(ref_max.get(kp[:3], 0), kp[3])
+    si_seen = si_given or any(g[1] for g in have)
     out, seen = [], set()
+
+    def key_of(g, n):
+        kind, si_, ch = g
+        return f"{kind}{'S' if si_ else ''}{'' if ch is None else f'{ch}-'}{n}"
 
     def add(key, why):
         seen.add(key)
@@ -889,25 +1202,26 @@ def missing_labels(found_keys, near, skipped, refs=None, si_given=False):
             rec["refs"] = [f"p{p}" for p in ref_by[key][:4]]
         out.append(rec)
 
-    for g in sorted(set(have) | {g for g in ref_max if not g[1] or si_seen}):
-        kind, si_ = g
+    for g in sorted(set(have) | {g for g in ref_max if not g[1] or si_seen}, key=_group_order):
+        kind, si_, ch = g
         nums = have.get(g, set())
         top_have = max(nums) if nums else 0
         top_ref = ref_max.get(g, 0) if (not si_ or si_seen) else 0
-        lab = f"{({'f': 'Fig.', 't': 'Table', 's': 'Scheme'})[kind]} {'S' if si_ else ''}{top_ref}"
+        lab = f"{({'f': 'Fig.', 't': 'Table', 's': 'Scheme'})[kind]} {key_of(g, top_ref)[1:]}"
+        what = "이 종류가" if ch is None else f"{ch} 장 번호가"
         for n in range(1, max(top_have, top_ref) + 1):
             if n in nums:
                 continue
-            key = f"{kind}{'S' if si_ else ''}{n}"
+            key = key_of(g, n)
             if n <= top_have:
                 add(key, "번호 공백 — 이 번호가 추출되지 않았다")
             elif nums:
-                add(key, f"끝 번호 — 본문이 {lab} 까지 가리키는데 추출 최대는 {top_have} "
+                add(key, f"끝 번호 — 본문이 {lab} 까지 가리키는데 추출 최대는 {top_have if ch is None else f'{ch}-{top_have}'} "
                          f"(남의 논문 그림 참조일 수도 있다 · 확인)")
             else:
-                add(key, f"이 종류가 한 장도 추출되지 않았는데 본문이 {lab} 까지 가리킨다 "
+                add(key, f"{what} 한 장도 추출되지 않았는데 본문이 {lab} 까지 가리킨다 "
                          f"(남의 논문 참조일 수도 있다 · 확인)")
-    for key in sorted(skip_by, key=lambda k: (k[0], k[1:2] == "S", int(re.sub(r"\D", "", k[1:]) or 0))):
+    for key in sorted(skip_by, key=_key_order):
         if key in found_keys or key in seen:
             continue
         add(key, "캡션으로 인정됐는데 자르기에서 떨어졌고 추출 0 — 본문 문단 오탐일 수도 있다 (제외 사유 확인)")
@@ -918,10 +1232,44 @@ def missing_labels(found_keys, near, skipped, refs=None, si_given=False):
     return out
 
 
+DUP_RULE = ("같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 "
+            "'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · "
+            "라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다.")
+CONT_RE = re.compile(r"^\W*cont(?:inued|['’]?d|\.)?\b", re.I)
+
+
+def _is_cont(caption):
+    """캡션이 '이어지는 쪽' 인가 — 'Fig. S23 Cont’d' · 'Table S1 (continued)' · 'Figure 3. Continued.' (번호 뒤 글로 본다)."""
+    m = CAP_RE.match(" ".join((caption or "").split()))
+    return bool(m and CONT_RE.match(m.group("rest") or ""))
+
+
+def _dup_demote(rec, taken, out_dir=None):
+    """같은 번호 캡션의 **본 키가 아닌** 크롭에 쪽 꼬리표를 붙인다 (2026-12-01) — rec 을 제자리에서 고친다.
+
+    키 f3 → f3p6 · 파일 fig_3.png → fig_3_p6.png · 라벨 '3' → '3 (p.6)' (Starcloud 큐레이터 손 정리와 같은 꼴).
+    같은 쪽에 같은 번호가 또 있으면 _2 · _3 을 더 붙인다. out_dir 를 주면 **이미 쓴 PNG 를 새 이름으로 옮긴다**
+    (본 키를 뒤에 온 큰 크롭에 넘길 때 — 옮기지 않으면 그 큰 크롭이 같은 이름으로 덮어쓴다 · 종전 사고).
+    ⛔ 못 하는 것: 어느 크롭이 본문이 말하는 그 번호인지 고르지 않는다 (크기로만 정한다 · 결정론적 타이브레이크).
+    """
+    stem = rec["file"][:-4] if rec["file"].endswith(".png") else rec["file"]
+    for n in range(1, 1000):
+        tail = f"p{rec['page']}" + ("" if n == 1 else f"_{n}")
+        fn = f"{stem}_{tail}.png"
+        if fn not in taken:
+            break
+    if out_dir is not None and (Path(out_dir) / rec["file"]).exists():
+        os.replace(Path(out_dir) / rec["file"], Path(out_dir) / fn)
+    rec.update(key=rec["key"] + tail, file=fn,
+               label=f"{rec['label']} (p.{rec['page']}{'' if n == 1 else f' #{n}'})")
+    taken.add(fn)
+
+
 def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             maxpx=1500, relto=None):
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
+    taken = set()                              # 이번 실행에서 쓴 파일 이름 — 같은 번호 꼬리표가 겹치지 않게 (_dup_demote)
     si_given = any(SI_TAG.search(Path(p).stem) for p in pdf_paths)   # SI 번호의 끝 번호 대조는 SI 가 있을 때만
     for pdf_path in pdf_paths:
         _GCACHE.clear()                        # 문서마다 비운다 (위 주석 참고)
@@ -938,13 +1286,6 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             page = doc[pno]
             blocks = page_blocks(page)         # 캡션 위 끝 = 첫 글줄 (2026-11-16 · tighten_caption_tops)
             caps = [(b, is_caption(b[4])) for b in blocks]
-            for b in blocks:                   # 본문 참조 번호 — 끝 번호 대조 (2026-11-23 · missing_labels ③)
-                refs.extend((k, pno + 1) for k in text_refs(b[4], si))
-            for b, h in caps:                  # 캡션 모양인데 떨어진 블록 — 번호 공백 보고에 쓴다 (조용히 버리지 않는다)
-                if h is None:
-                    nk = _near_key(b[4], si)
-                    if nk:
-                        near.append((nk, pno + 1, " ".join(b[4].split())))
             tabs = ()
             if any(h and h[0] == "table" for _b, h in caps):
                 # 표가 있는 쪽에서만 (검출이 느리다). 괘선 없는 표는 lines 전략이 못 잡아서
@@ -957,6 +1298,17 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                     if tabs:
                         break
             pre.append((blocks, caps, tabs))
+        # 장-항 문서인가 (2026-12-01) — 캡션 하나라도 'Figure 2-1' 꼴이면 본문 참조 · 후보의 'N-M' 도 항으로 읽는다
+        #   (아니면 종전대로 'Figure 2-4' 는 2 와 4 의 범위). 그래서 참조 · 후보 모으기를 첫 바퀴 **뒤**로 옮겼다.
+        chap_doc = any(h and is_chapter_label(h[1]) for _b, caps, _t in pre for _c, h in caps)
+        for pno, (blocks, caps, _t) in enumerate(pre):
+            for b in blocks:                   # 본문 참조 번호 — 끝 번호 대조 (2026-11-23 · missing_labels ③)
+                refs.extend((k, pno + 1) for k in text_refs(b[4], si, chapter=chap_doc))
+            for b, h in caps:                  # 캡션 모양인데 떨어진 블록 — 번호 공백 보고에 쓴다 (조용히 버리지 않는다)
+                if h is None:
+                    nk = _near_key(b[4], si, chapter=chap_doc)
+                    if nk:
+                        near.append((nk, pno + 1, " ".join(b[4].split())))
         cap_below, n_above, n_below = table_caption_below([(c, t) for _b, c, t in pre])
         votes.append({"src": Path(pdf_path).name, "above_adjacent": n_above,
                       "below_adjacent": n_below, "caption_below": cap_below})
@@ -1006,7 +1358,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                     #   캡션 **위**를 한 번 더 본다 (같은 쪽 · 위 경계 = 가장 가까운 본문 · 캡션). 거기도 백지면 종전대로 버린다.
                     r2 = table_rect_above(page, tuple(cr), tabs, start_y)
                     if r2 is None or r2.height < 36:
-                        r2 = _side_rect(page, tuple(cr), blocks, up=True)[0]
+                        r2 = _side_rect(page, tuple(cr), blocks, up=True, tables=tabs)[0]
                     if r2 is not None and r2.height >= 36:
                         d2 = dpi if not maxpx else min(dpi, max(72, int(maxpx * 72.0 / max(r2.width, r2.height))))
                         pix2 = page.get_pixmap(clip=r2, dpi=d2)
@@ -1016,11 +1368,6 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                 if br > keep_blank:
                     skipped.append((key, pno + 1, f"거의 백지({br:.3f})"))
                     continue
-                if key in seen:                # 같은 번호가 또 나오면 큰 쪽만 (2단 재조판 등)
-                    if pix.width * pix.height <= seen[key]["px"]:
-                        skipped.append((key, pno + 1, "중복(작은 쪽)"))
-                        continue
-                    found = [f for f in found if f["key"] != key]
                 fn = f"{_fname_prefix(kind)}_{label.upper()}.png"
                 rec = {"key": key, "kind": kind, "label": label.upper(), "page": pno + 1,
                        "file": fn, "caption": caption[:900], "rotated_deg": rot,
@@ -1029,23 +1376,48 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                        "src": Path(pdf_path).name, "blank": round(br, 3)}
                 if fallback:
                     rec["auto_fallback"] = fallback
-                seen[key] = rec
+                if key in seen:
+                    # ⛔⛔ 2026-12-01 — 같은 번호 캡션이 또 나오면 종전엔 '큰 쪽만' 남겼다: 작은 쪽은 제외 목록 한 줄 (18 행 안에 묻힘 ·
+                    #   figures.json 엔 흔적 없음) · 큰 쪽이 뒤에 오면 앞 크롭의 PNG 를 **같은 이름으로 덮어쓰고 색인 행도 지웠다**.
+                    #   Starcloud 백서 (Figure 3 · 4 가 두 번씩 · 서로 다른 그림) 에서 큐레이터가 손으로 되살렸다 (f3p6 · f4p7).
+                    #   이제 **둘 다 남긴다** — 큰 크롭이 본 키 · 파일 (f3 · fig_3.png · 종전 '큰 쪽' 과 같은 것) 을 갖고,
+                    #   나머지는 쪽 꼬리표 (f3p6 · fig_3_p6.png · 라벨 '3 (p.6)' · 그 손 정리와 같은 꼴) 로 간다.
+                    #   둘 다 duplicate_label 을 달고, figures.json duplicate_labels · 실행 보고 ⚠ 에 올린다.
+                    #   ⚠ dedupe 의 dup_of (바이트 동일 크롭을 지운 표지) 와는 다른 뜻이라 이름을 따로 쓴다.
+                    #   ⚠ 'Fig. S23 Cont’d' · 'Table S1 (continued)' (이어지는 쪽) 은 크기와 상관없이 본 키를 안 가져간다 — inbox 대조
+                    #     (chu2026 SI): 종전 '큰 쪽만' 이 2 px 큰 Cont'd 쪽을 남기고 **캡션 본문이 있는 첫 쪽을 지웠다**.
+                    old = seen[key]
+                    if (not _is_cont(caption), rec["px"]) > (not _is_cont(old["caption"]), old["px"]):
+                        # 새 크롭이 크다 (또는 옛 것만 이어지는 쪽) → 본 키를 넘겨받고 옛 크롭은 꼬리표 이름으로 옮긴다 (지우지 않는다)
+                        _dup_demote(old, taken, None if dry else out_dir)
+                        seen[key] = rec
+                    else:
+                        _dup_demote(rec, taken)
+                    old["duplicate_label"] = rec["duplicate_label"] = label.upper()
+                else:
+                    seen[key] = rec
+                taken.add(rec["file"])
                 found.append(rec)
                 if not dry:
                     out_dir.mkdir(parents=True, exist_ok=True)
-                    pix.save(out_dir / fn)
+                    pix.save(out_dir / rec["file"])
                     if rot:
-                        _upright(out_dir / fn, rot)
-                    _shrink(out_dir / fn)
+                        _upright(out_dir / rec["file"], rot)
+                    _shrink(out_dir / rec["file"])
         doc.close()
 
-    def sortkey(r):
-        L = r["label"]
-        return (r["kind"] != "figure", L.startswith("S"),
-                int(re.sub(r"\D", "", L) or 0))
+    def sortkey(r):                            # 장-항 (2-1 · 2-10) · 같은 번호 꼬리표 ('3 (p.6)') 까지 (2026-12-01 · _label_sortkey)
+        return (r["kind"] != "figure",) + _label_sortkey(r["label"]) + (r["page"],)
     found.sort(key=sortkey)
     for r in found:
         r.pop("px", None)
+    dupl = {}
+    for r in found:
+        if r.get("duplicate_label"):
+            dupl.setdefault((r["kind"], r["duplicate_label"]), []).append(r)
+    duplicates = [{"kind": kd, "label": lab, "keys": [r["key"] for r in rs], "pages": [r["page"] for r in rs],
+                   "files": [r["file"] for r in rs], "src": sorted({r["src"] for r in rs}),
+                   "rule": DUP_RULE} for (kd, lab), rs in dupl.items()]
     meta = {"slug": slug, "dpi": dpi, "maxpx": maxpx,
             "generated": time.strftime("%Y-%m-%d"),
             # ⚠ 원본 PDF 는 repo 에 없다(litdb/inbox 는 .gitignore). 그래서 **어느 하위 폴더의
@@ -1055,6 +1427,8 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             # 번호 공백·떨어진 캡션 후보 (2026-09-27) — 빈 목록이 정상. 있으면 손 크롭(manual_crop) 대상 후보다.
             # 2026-11-23: 본문 참조 최댓값과의 끝 번호 대조 · 자르기에서 떨어진 번호도 위치와 상관없이 (pandey2026 Fig. 19).
             "missing_labels": missing_labels({r["key"] for r in found}, near, skipped, refs, si_given=si_given),
+            # 같은 번호 캡션 묶음 (2026-12-01) — 빈 목록이 정상. 있으면 크롭은 다 남았고, 어느 쪽이 본문의 그 번호인지 사람이 본다.
+            "duplicate_labels": duplicates,
             # PDF 마다 표 캡션 양식 다수결 (2026-11-16) — caption_below 가 True 인 파일만 표를 캡션 **위**에서 잘랐다.
             "table_caption_vote": votes}
     if not dry:
@@ -1503,6 +1877,12 @@ def _report(slug, meta, skipped, dry):
         print(f"--- 제외 {len(skipped)}건 (오탐 방지)")
         for k, p, why in skipped[:18]:
             print(f"  {k:<6} p{p:<3} {why}")
+    dup = meta.get("duplicate_labels") or []
+    if dup:                                    # 묶음마다 한 줄 — 종전엔 이 경로가 앞 크롭을 말없이 지웠다 (2026-12-01)
+        print(f"--- ⚠ 같은 번호 캡션 {len(dup)}묶음 — 크롭은 다 남겼다 (큰 크롭 = 본 키 · 나머지 = 쪽 꼬리표) · "
+              f"어느 쪽이 본문의 그 번호인지 확인할 것")
+        for g in dup:
+            print(f"  {g['keys'][0]:<6} " + " · ".join(f"{k} p{p} {f}" for k, p, f in zip(g["keys"], g["pages"], g["files"])))
     miss = meta.get("missing_labels") or []
     if miss:                                   # 18 행 제한 없이 전부 — 놓친 그림은 묻히면 안 된다
         print(f"--- ⚠ 번호 공백·끝 번호·놓친 캡션 후보 {len(miss)}건 — 조용히 넘기지 말고 확인할 것 "
@@ -1661,13 +2041,28 @@ def _write_sources_index(force=False):
     return True
 
 
-def why(slug, pdfs):
-    """왜 그 그림이 버려졌는지 좌표째로 — '영역 없음' 의 원인을 눈으로 본다.
+def _bound_why(b, pr):
+    """경계 블록이 왜 경계인가 — '캡션' · '산문 (낱말 수)' · '머리글 띠' · None = 쪽 위 · 아래 24 pt."""
+    if b is None:
+        return "쪽 끝 24 pt (경계 블록 없음)"
+    t = " ".join((b[4] or "").split())
+    why_ = "캡션" if is_caption(t) else ("산문 (낱말 수)" if len(t.split()) >= 8 and len(t) >= 45 else "머리글 띠")
+    return f"{why_} {t[:56]!r}"
+
+
+def why(slug, pdfs, key=None):
+    """왜 그 그림이 버려졌는지 (또는 짧게 잘렸는지) 좌표째로 — 원인을 눈으로 본다.
 
     캡션은 찾았는데 위/아래 어느 쪽도 36 pt 를 못 넘으면 버린다. 그 판단에 쓰인
     병합 캡션 bbox·경계선·후보 사각형·주변 그래픽을 전부 찍는다.
+    2026-12-01 — 캡션마다 **경계를 만든 블록** (산문 · 캡션 · 머리글 띠) · 경계로 안 쓴 그림 안 글 · 옆 단 넓힘 (또는 막힌 사유) ·
+      extract 와 같은 길로 낸 **최종 크롭** 을 찍는다. key (`--why_key f2`) 를 주면 그 캡션만 · 그리고 성공해도 캡션 앞뒤 블록 ·
+      그래픽까지 찍는다 (lu2024 Fig. 2 처럼 '잘리긴 했는데 일부만' 인 그림은 종전 출력 (실패 때만 블록 목록) 으로 원인이 안 보였다).
+    ⛔ 못 하는 것: 표의 최종 크롭은 안 찍는다 (문서 단위 다수결 · 표 검출이 extract 의 첫 바퀴에 있다) · 옆캡션 (_beside_rect) 의
+      막힌 사유는 안 찍는다 (최종 크롭으로만 보인다).
     """
     for pdf_path in pdfs:
+        _GCACHE.clear()
         doc = fitz.open(pdf_path)
         si_file = bool(SI_TAG.search(Path(pdf_path).stem))
         print(f"\n##### {Path(pdf_path).name[:78]}  (SI 파일? {si_file})")
@@ -1679,30 +2074,57 @@ def why(slug, pdfs):
                 if not hit:
                     continue
                 kind, label, cap_si = hit
+                lab = ("S" + label) if (si_file or cap_si) and not label.upper().startswith("S") else label
+                k = f"{kind[0]}{lab.upper()}"  # extract · figures.json 과 같은 키
+                if key and k != key:
+                    continue
                 cr, captxt = merge_caption(blocks, cap)
-                up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True)
-                dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False)
+                du, dw = {}, {}
+                up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du)
+                dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw)
                 ok = (up is not None and (ui or ud >= 6)) or (dn is not None and (di or dd >= 6))
-                print(f"  p{pno+1} {kind[0]}{label}{' (SI캡션)' if cap_si else ''} "
+                print(f"  p{pno+1} {k}{' (SI캡션)' if cap_si else ''} "
                       f"{'OK' if ok else '⛔'}")
                 print(f"      쪽 {tuple(round(v) for v in page.rect)} · "
                       f"캡션블록 {tuple(round(v) for v in cap[:4])} → 병합 "
                       f"{tuple(round(v) for v in cr)}")
-                for nm, r, ni, nd in (("위", up, ui, ud), ("아래", dn, di, dd)):
+                for nm, r, ni, nd, dg in (("위", up, ui, ud, du), ("아래", dn, di, dd, dw)):
+                    if "lim" in dg:
+                        print(f"      {nm} 경계 y={dg['lim']:.0f} ← {_bound_why(dg.get('by'), page.rect)}")
+                    if dg.get("fig"):
+                        print(f"        그림 안 글 (경계로 안 씀) {len(dg['fig'])}: "
+                              + " · ".join(repr(' '.join(b[4].split())[:28]) for b in dg["fig"][:4]))
                     if r is None:
                         print(f"      {nm}: 없음 (높이 36 pt 미만)")
                     else:
                         print(f"      {nm}: {tuple(round(v) for v in r)} "
-                              f"h={r.height:.0f} 이미지{ni} 벡터{nd}")
-                if not ok:
+                              f"h={r.height:.0f} 이미지{ni} 벡터{nd}"
+                              + (f" · {dg['widen']}" if dg.get("widen") else ""))
+                if kind != "table":
+                    fin = region_for(page, tuple(cr), kind, blocks)[0]
+                    print(f"      최종 (extract 와 같은 길): {tuple(round(v) for v in fin) if fin is not None else '없음'}")
+                if not ok or key:
                     g = graphics(page)
                     print(f"      쪽 전체 그래픽 {len(g)}개: "
                           + ", ".join(f"{k}{tuple(round(v) for v in r)}" for k, r in g[:4]))
-                    print(f"      캡션 앞뒤 블록:")
-                    for b in sorted(blocks, key=lambda b: b[1]):
-                        if abs(b[1] - cr.y0) < 260:
-                            print(f"        {tuple(round(v) for v in b[:4])} "
-                                  f"{' '.join(b[4].split())[:56]}")
+                    above = [r for _k, r in g if r.y1 <= cr.y0 + 1 and r.get_area() < 0.5 * page.rect.get_area()]
+                    if above:
+                        ua = fitz.Rect(above[0])
+                        for r in above[1:]:
+                            ua |= r
+                        print(f"      캡션 위 그래픽 {len(above)}개 · 합 {tuple(round(v) for v in ua)} "
+                              f"(캡션 단 x {cr.x0:.0f}–{cr.x1:.0f})")
+                    fig_up, fig_dn = du.get("fig_all") or set(), dw.get("fig_all") or set()   # 캡션 위 블록은 위 방향 판정으로
+                    top = min(du.get("lim", cr.y0), cr.y0 - 260) if key else cr.y0 - 260   # key: 위 경계부터 (큰 그림도 다 보이게)
+                    near = [b for b in sorted(blocks, key=lambda b: b[1]) if top - 10 <= b[1] < cr.y0 + 260]
+                    print(f"      캡션 앞뒤 블록 {len(near)}개 ([경계] = 경계로 쓰일 수 있음 · [그림안] = 경계로 안 씀 · [라벨] = 짧은 글):")
+                    for b in near[:80]:
+                        infig = tuple(b[:4]) in (fig_up if b[1] < cr.y0 else fig_dn)
+                        mark = ("그림안" if infig else ("경계" if is_prose(b, page.rect) else "라벨"))
+                        print(f"        {tuple(round(v) for v in b[:4])} [{mark}] "
+                              f"{' '.join(b[4].split())[:56]}")
+                    if len(near) > 80:
+                        print(f"        … 외 {len(near) - 80}개")
         doc.close()
     return 0
 
@@ -2436,6 +2858,307 @@ def selftest():
         chk("⛔음성: 위 · 아래 다 비면 (tS3) 종전대로 '거의 백지' 로 뺀다",
             "tS3" not in got and any(s[0] == "tS3" and "백지" in s[2] for s in sk))
 
+        # ── 2026-12-01 결함 셋 (복귀 카드 handoff_2026_12_01 · 우주배터리 큐레이션에서 나온 것) ──────────────
+        import contextlib as _cl, io as _io
+        # (i) 장-항 번호 'Figure 2-1' (JPL D-101146 · 손 크롭 25 장) — 캡션 판정 · 키 · 참조 · 번호 공백 · 정렬
+        for txt, want, why_ in (
+            ("Figure 2-1. Outer planet mission destinations", ("figure", "2-1", False), "★장-항 그림 캡션 (JPL 실측 꼴)"),
+            ("Fig. 3-2: Chemistry of a Li-CFx primary cell", ("figure", "3-2", False), "★장-항 + 콜론"),
+            ("Table 2-1. Energy storage system needs of future outer planet missions", ("table", "2-1", False), "★장-항 표"),
+            ("Figure 2‐1. Unicode hyphen between chapter and item", ("figure", "2-1", False),
+             "★U+2010 붙임표도 장-항 · 라벨은 ASCII '-' (파일 fig_2-1.png)"),
+            ("Table ST2-1. Chapter numbered SI table caption", ("table", "S2-1", False), "★ST + 장-항 → S2-1"),
+            ("Figure 2–1. En-dash chapter item stays ambiguous", ("figure", "2", False),
+             "한계 고정: en-dash 'Figure 2–1.' 은 종전대로 'Figure 2' + 구분자 (장-항인지 못 가른다 · 같은 번호 경고로 드러난다)"),
+        ):
+            chk(f"캡션판정 {why_}", is_caption(txt) == want)
+        for txt, why_ in (
+            ("Figs. 2–4 show the impedance spectra of the three cells", "★복수 + en-dash 범위 — 종전엔 **캡션 f2 로 인정**됐다 (고침)"),
+            ("Figures 2-4 show the impedance spectra of the three cells", "복수 'Figures' + 범위"),
+            ("Figs. 2-4. Comparison of the three cells in this work", "복수 + 장-항 꼴 = 범위 (캡션 아님)"),
+            ("Figs. 2, 3 and 4 compare the cycling of the three cells", "복수 + 쉼표 목록"),
+            ("Figure 2-1 shows the outer planet destinations in detail", "단수 장-항이어도 소문자 동사면 본문"),
+            ("Figure 2-1a shows the outer planet destinations", "장-항 + 패널 글자 (2-1a) 는 본문 참조"),
+        ):
+            chk(f"⛔음성: 캡션 아님 — {why_}", is_caption(txt) is None)
+        chk("near-key: 장-항 문서면 'Figure 2-4 shows …' → f2-4 · 아니면 종전대로 None (CAP_RE 가 '-' 를 못 받던 때와 같다)",
+            _near_key("Figure 2-4 shows the data here", False, chapter=True) == "f2-4"
+            and _near_key("Figure 2-4 shows the data here", False) is None)
+        chk("⛔음성: near-key — 복수 'Figs. 2-4 show' 는 장-항 문서에서도 후보 아님 · en-dash 'Figs. 2–4' 는 종전대로 f2",
+            _near_key("Figs. 2-4 show the data here", False, chapter=True) is None
+            and _near_key("Figs. 2–4 show the data here", False) == "f2")
+        chk("본문 참조: 장-항 문서 'Figure 2-1 · Table 3-2 · Figures 2-1 and 2-3' → f2-1 · t3-2 · f2-1 · f2-3",
+            text_refs("Figure 2-1 and Table 3-2", False, chapter=True) == ["f2-1", "t3-2"]
+            and text_refs("Figures 2-1 and 2-3 show", False, chapter=True) == ["f2-1", "f2-3"])
+        chk("⛔음성: 장-항 아닌 문서는 종전대로 'Figure 2-1' = 2 와 1 의 범위 (f2 · f1)",
+            text_refs("Figure 2-1 and Table 3-2", False) == ["f2", "f1", "t3", "t2"])
+        mlc = missing_labels({"f2-1", "f2-3", "f4-1", "t1", "t2-1"}, [], [], [("f4-2", 9), ("t2-1", 5)])
+        chk("★번호 공백은 장마다: f2-2 (공백) · f4-2 (끝 번호) 만 — 종전 셈 (int('21')) 이면 f1–f20 이 '공백' 으로 쏟아졌다",
+            [m["key"] for m in mlc] == ["f2-2", "f4-2"] and "끝 번호" in mlc[1]["why"] and "4-1" in mlc[1]["why"])
+        chk("⛔음성: 같은 번호 꼬리표 키 (f3p6) 는 번호 대조에 안 들어간다 (36 으로 읽혀 공백이 쏟아지지 않는다)",
+            missing_labels({"f1", "f2", "f3", "f3p6"}, [], []) == [])
+        chk("★정렬: 장 → 항 (2-1 · 2-2 · 2-10 · 3 · 3 (p.6) · 10-1 · S1) — 종전 int('210') 은 2-10 을 9-9 뒤로 보냈다",
+            sorted(["2-10", "10-1", "2-2", "3 (p.6)", "S1", "2-1", "3"], key=_label_sortkey)
+            == ["2-1", "2-2", "2-10", "3", "3 (p.6)", "10-1", "S1"])
+        chap = _mdoc("chapter.pdf", [
+            lambda p: (p.insert_image(fitz.Rect(60, 60, 540, 300), pixmap=_pix(), keep_proportion=False),
+                       p.insert_textbox(fitz.Rect(60, 310, 540, 340), "Figure 2-1. Outer planet mission destinations "
+                                                                       "and their thermal environments.", fontsize=9),
+                       p.insert_textbox(fitz.Rect(60, 380, 540, 440), "As Figure 2-2 shows, the inner planets need "
+                                                                       "a different storage system.", fontsize=9)),
+            lambda p: (p.insert_image(fitz.Rect(60, 60, 540, 300), pixmap=_pix(), keep_proportion=False),
+                       p.insert_textbox(fitz.Rect(60, 310, 540, 340), "Figure 2-2. Inner planet mission destinations "
+                                                                       "and their radiation environments.", fontsize=9)),
+            lambda p: (_cap(p, 100, "2-1"), _grid(p, 138, 278)),
+        ])
+        m, sk = extract([chap], "chapter_test", dry=True)
+        got = {f["key"]: f for f in m["figures"]}
+        chk("★합성 장-항 문서: 키 f2-1 · f2-2 · t2-1 · 파일 fig_2-1.png (JPL 손 크롭과 같은 꼴) · 장-항 순서",
+            [f["key"] for f in m["figures"]] == ["f2-1", "f2-2", "t2-1"] and got["f2-1"]["file"] == "fig_2-1.png"
+            and got["t2-1"]["file"] == "tab_2-1.png" and got["f2-1"]["label"] == "2-1")
+        chk("★호출부: 장-항 문서의 본문 'Figure 2-2' 는 f2-2 참조 — 번호 공백 · 끝 번호 보고 0 (종전이면 f1 · f2 가 '한 장도' 로 떴다)",
+            m["missing_labels"] == [])
+
+        # (j) 같은 번호 캡션 둘 — 앞 크롭이 기록 없이 지워지던 길 (Starcloud 백서 Figure 3 · 4 · 큐레이터 손 복구)
+        def _dupdoc(name, sizes, same_page=False):
+            def page(p, rects):
+                for i, r in enumerate(rects):
+                    p.insert_image(fitz.Rect(r), pixmap=_pix(), keep_proportion=False)
+                    p.insert_textbox(fitz.Rect(r[0], r[3] + 8, 540, r[3] + 40),
+                                     f"Figure 3. A synthetic figure with a repeated number, copy {i + 1}.", fontsize=9)
+            if same_page:
+                return _mdoc(name, [lambda p: page(p, sizes)])
+            return _mdoc(name, [(lambda rr: (lambda p: page(p, [rr])))(r) for r in sizes]
+                         + [lambda p: (p.insert_image(fitz.Rect(60, 60, 400, 300), pixmap=_pix(), keep_proportion=False),
+                                       p.insert_textbox(fitz.Rect(60, 310, 540, 340), "Figure 4. The figure after "
+                                                                                       "the repeated pair.", fontsize=9))])
+        keep_root, OUT_ROOT = OUT_ROOT, Path(td) / "dupout"
+        try:
+            dd = _dupdoc("dup_small_first.pdf", [(60, 60, 300, 250), (60, 60, 540, 500)])   # 작은 것이 먼저 · 큰 것이 뒤
+            m, sk = extract([dd], "dup_test", dpi=72, maxpx=0)
+            got = {f["key"]: f for f in m["figures"]}
+            for k_ in ("f3", "f3p1", "f4"):                # 빈 dict 로 채워 둔다 — 깨진 판에서도 시험이 KeyError 로 죽지 않게
+                got.setdefault(k_, {"w": 0})
+            od = OUT_ROOT / "dup_test"
+            chk("★같은 번호 둘 → 둘 다 남는다: f3 = 큰 크롭 (p2 · fig_3.png) · f3p1 = 앞 크롭 (fig_3_p1.png · 라벨 '3 (p.1)')",
+                {f["key"] for f in m["figures"]} == {"f3", "f3p1", "f4"} and got["f3"].get("page") == 2
+                and got["f3"].get("file") == "fig_3.png"
+                and got["f3p1"].get("file") == "fig_3_p1.png" and got["f3p1"].get("label") == "3 (p.1)")
+            chk("★앞 크롭 PNG 가 지워지지 않았다 (종전엔 큰 쪽이 같은 이름으로 덮어썼다) · 크기도 색인과 맞다",
+                (od / "fig_3_p1.png").exists() and (od / "fig_3.png").exists()
+                and fitz.Pixmap(str(od / "fig_3.png")).width == got["f3"]["w"]
+                and fitz.Pixmap(str(od / "fig_3_p1.png")).width == got["f3p1"]["w"] < got["f3"]["w"])
+            chk("★figures.json 에 기록: 두 행 다 duplicate_label '3' · duplicate_labels 묶음 1 (키 f3 · f3p1 · 쪽 2 · 1)",
+                got["f3"].get("duplicate_label") == got["f3p1"].get("duplicate_label") == "3"
+                and len(m["duplicate_labels"]) == 1 and m["duplicate_labels"][0]["keys"] == ["f3", "f3p1"]
+                and m["duplicate_labels"][0]["pages"] == [2, 1]
+                and json.loads((od / "figures.json").read_text(encoding="utf-8"))["duplicate_labels"] == m["duplicate_labels"])
+            buf = _io.StringIO()
+            with _cl.redirect_stdout(buf):
+                _report("dup_test", m, sk, dry=True)
+            chk("★실행 보고에 ⚠ 같은 번호 캡션 줄 (키 · 쪽 · 파일) — 제외 목록 18 행에 묻히지 않는다",
+                "같은 번호 캡션 1묶음" in buf.getvalue() and "f3p1 p1 fig_3_p1.png" in buf.getvalue())
+            chk("⛔음성: 같은 번호가 아닌 그림 (f4) 에는 표지가 없다 · 제외 목록에 '중복(작은 쪽)' 이 없다",
+                "duplicate_label" not in got["f4"] and not any("중복" in s[2] for s in sk))
+            m2, _ = extract([_dupdoc("dup_big_first.pdf", [(60, 60, 540, 500), (60, 60, 300, 250)])], "dup_test2", dpi=72, maxpx=0)
+            g2 = {f["key"]: f for f in m2["figures"]}
+            chk("★큰 것이 먼저면 그대로 본 키 (p1 · fig_3.png) · 뒤 작은 것이 f3p2",
+                g2.get("f3", {}).get("page") == 1 and g2.get("f3p2", {}).get("file") == "fig_3_p2.png"
+                and (OUT_ROOT / "dup_test2" / "fig_3_p2.png").exists())
+            m3, _ = extract([_dupdoc("dup_same.pdf", [(60, 60, 300, 200), (60, 300, 400, 500), (60, 560, 250, 700)],
+                                     same_page=True)], "dup_test3", dpi=72, maxpx=0)
+            chk("★한 쪽에 같은 번호 셋 → 파일 셋이 다 다르다 (fig_3 · fig_3_p1 · fig_3_p1_2) · 묶음 하나",
+                sorted(f["file"] for f in m3["figures"]) == ["fig_3.png", "fig_3_p1.png", "fig_3_p1_2.png"]
+                and len(m3["duplicate_labels"]) == 1 and len(m3["duplicate_labels"][0]["keys"]) == 3
+                and len(list((OUT_ROOT / "dup_test3").glob("*.png"))) == 3)
+            m4, _ = extract([gap], "dup_none", dry=True)
+            chk("⛔음성: 번호가 다 다른 문서는 duplicate_labels 빈 목록 · 표지 없음",
+                m4["duplicate_labels"] == [] and not any("duplicate_label" in f for f in m4["figures"]))
+            cont = _mdoc("dup_cont.pdf", [
+                lambda p: (p.insert_image(fitz.Rect(60, 60, 400, 300), pixmap=_pix(), keep_proportion=False),
+                           p.insert_textbox(fitz.Rect(60, 310, 540, 340),
+                                            "Figure S5. Atomic configurations of the stripped alloy systems.", fontsize=9)),
+                lambda p: (p.insert_image(fitz.Rect(60, 60, 540, 320), pixmap=_pix(), keep_proportion=False),
+                           p.insert_textbox(fitz.Rect(60, 330, 540, 350), "Figure S5 Cont’d", fontsize=9))])
+            m5, _ = extract([cont], "dup_cont", dry=True)
+            g5 = {f["key"]: f for f in m5["figures"]}
+            for k_ in ("fS5", "fS5p2"):                # 깨진 판에서도 KeyError 로 죽지 않게
+                g5.setdefault(k_, {"w": 0, "h": 0})
+            chk("★이어지는 쪽 ('Figure S5 Cont’d') 은 더 커도 본 키를 안 가져간다 — fS5 = 캡션 본문 쪽 (p1) · fS5p2 = 이어지는 쪽 "
+                "(chu2026 SI 실측: 종전엔 2 px 큰 Cont'd 를 남기고 첫 쪽을 지웠다)",
+                g5.get("fS5", {}).get("page") == 1 and g5.get("fS5p2", {}).get("page") == 2
+                and g5["fS5p2"]["w"] * g5["fS5p2"]["h"] > g5["fS5"]["w"] * g5["fS5"]["h"])
+            chk("_is_cont: Cont’d · (continued) · Continued. 은 이어짐 / ⛔ Contour · Contact 는 아님",
+                _is_cont("Fig. S23 Cont’d") and _is_cont("Table S1 (continued)") and _is_cont("Figure 3. Continued.")
+                and not _is_cont("Figure 3. Contour maps of the potential") and not _is_cont("Figure 4. Contact angle of Li on Ag"))
+            same = OUT_ROOT / "dup_bytes"
+            same.mkdir(parents=True)
+            for n in ("fig_3.png", "fig_3_p6.png"):
+                (same / n).write_bytes(b"\x89PNG-identical")
+            chk("⛔음성: 바이트 동일 정리 (dup_groups) 는 그대로 — 꼬리표 파일과 같으면 본 키 파일 (fig_3.png) 을 남긴다",
+                [p.name for p in dup_groups(same)[0]] == ["fig_3.png", "fig_3_p6.png"])
+        finally:
+            OUT_ROOT = keep_root
+
+        # (k) Nature 꼴 위 패널 잘림 (lu2024 Fig. 2 · 크롭 bbox [33.7, 199.5, 326.2, 529.4] = 왼쪽 단 + 아래 패널만)
+        #     같은 꼴을 inbox 의 Nature 계열 실물 둘에서 재현했다 (ko2025 p6 Fig. 3 · sandoval2025 p5 Fig. 3 — 큐레이터 recrop).
+        #     세 갈래: ① 캡션 단 밖 그래픽을 버림 ② 그림 안 라벨 줄이 경계 ③ 쪽 맨 위 패널 기호가 머리글로 읽힘.
+        RH = "Article https://doi.org/10.1038/s41586-024-07045-4"
+        NCAP = ("Fig. 2 | Physical properties and ion-transport mechanism of the electrolyte. a, Ionic conductivities "
+                "with different concentrations. b, Conductivities from 60 °C to −70 °C. c, Solvation environment.")
+        TICKS = "0.5     1.0     1.5     2.0     2.5     3.0     3.5     4.0     4.5     5.0     5.5     6.0"   # 낱말 12 · 47 자
+
+        def _img(p, r):
+            p.insert_image(fitz.Rect(r), pixmap=_pix(), keep_proportion=False)
+
+        def _lu(p, ticks=True, label_a=True, right=True):
+            p.insert_text((40, 30), RH, fontsize=8)
+            if label_a:
+                p.insert_text((42, 60), "a", fontsize=10)
+            _img(p, (52, 50, 290, 175))                                    # a (왼쪽 위)
+            if right:
+                p.insert_text((300, 60), "b", fontsize=10)
+                _img(p, (310, 50, 555, 175))                               # b (오른쪽 위)
+            if ticks:
+                p.insert_text((55, 186), TICKS, fontsize=6)                # a 의 눈금 줄 — 낱말 8 · 45 자 이상 (종전 경계)
+            _img(p, (52, 200, 280, 330))                                   # c 왼쪽 (분자 그림)
+            if right:
+                _img(p, (300, 200, 555, 330))                              # c 오른쪽 (궤적 그림)
+                _img(p, (310, 340, 555, 520))                              # e
+            _img(p, (52, 340, 290, 520))                                   # d
+            p.insert_textbox(fitz.Rect(40, 535, 290, 600), NCAP, fontsize=7)   # 캡션 = 왼쪽 단만
+            p.insert_textbox(fitz.Rect(305, 535, 555, 760), PROSE * 3, fontsize=8)  # 오른쪽 단 본문 (캡션 높이부터)
+
+        def _crop(path, key="f2"):
+            _GCACHE.clear()
+            mm, _s = extract([path], "lu_test", dry=True)
+            return {f["key"]: f for f in mm["figures"]}.get(key, {}).get("bbox")
+
+        b = _crop(_doc("lu.pdf", _lu))
+        chk("★lu2024 꼴 합성 (왼쪽 단 캡션 · 쪽 폭 그림 · 눈금 줄 · 쪽 맨 위 패널 기호) → 그림 전체 (x 34–561 · y ≤ 50 · 아래 ≥ 515)",
+            b is not None and b[0] < 40 and b[2] > 550 and b[1] < 50 and b[3] > 515)
+        dl = fitz.open(_doc("lu_probe.pdf", _lu)); pl = dl[0]; bl = page_blocks(pl)
+        cb = [x for x in bl if is_caption(x[4])][0]
+        crl = tuple(merge_caption(bl, cb)[0])
+        fg = _figure_text(bl, [r for _k, r in graphics(pl)], pl.rect, up=True)
+        tick_b = [x for x in bl if x[4].strip().startswith("0.5")]
+        chk("재현 확인: 그림 안 글 없이 (종전 경계) 는 눈금 줄 아래 끝에서 멈춘다 — lu2024 의 y 199.5 와 같은 꼴",
+            len(tick_b) == 1 and abs(_up_limit(crl, bl, pl.rect) - tick_b[0][3]) < 0.5)
+        chk("★눈금 줄 · 패널 기호 'a' 는 그림 안 글 → 경계는 러닝헤드 (y < 35)",
+            tuple(tick_b[0][:4]) in fg and any(x[4].split()[:1] == ["a"] and tuple(x[:4]) in fg for x in bl)
+            and _up_limit(crl, bl, pl.rect, fg) < 35)
+        dl.close()
+        b1 = _crop(_doc("lu_m1.pdf", lambda p: _lu(p, ticks=False, label_a=False)))
+        chk("★① 만 (눈금 줄 · 패널 기호 없음): 오른쪽 단 그래픽까지 넓힌다 (x1 > 550 · 종전 ≈ 296)",
+            b1 is not None and b1[2] > 550)
+        b2 = _crop(_doc("lu_m2.pdf", lambda p: _lu(p, label_a=False, right=False)))
+        chk("★② 만 (오른쪽 없음): 눈금 줄을 넘어 위 패널까지 (y0 < 52 · 종전 ≈ 188)", b2 is not None and b2[1] < 52)
+        b3 = _crop(_doc("lu_m3.pdf", lambda p: _lu(p, ticks=False, right=False)))
+        chk("★③ 만: 쪽 맨 위 패널 기호 'a' (머리글 띠) 를 크롭에 넣는다 (y0 ≤ 51) · 러닝헤드는 안 든다 (y0 > 32)",
+            b3 is not None and 32 < b3[1] <= 51)
+        b4 = _crop(_doc("lu_hdr2.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                  p.insert_text((40, 44), "Nature | Vol 627 | 7 March 2024", fontsize=8),
+                                                  _img(p, (52, 62, 540, 300)),
+                                                  p.insert_textbox(fitz.Rect(40, 320, 540, 350), NCAP, fontsize=7))))
+        chk("⛔음성③: 러닝헤드 아래 둘째 머리글 줄 (그림과 16 pt 떨어짐) 은 그대로 경계 — 크롭에 안 든다 (y0 ≥ 46)",
+            b4 is not None and b4[1] >= 46)
+        b5 = _crop(_doc("lu_prose.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                   p.insert_textbox(fitz.Rect(40, 60, 555, 110), PROSE, fontsize=8),
+                                                   _img(p, (52, 116, 540, 300)),
+                                                   p.insert_textbox(fitz.Rect(40, 320, 540, 350), NCAP, fontsize=7))))
+        chk("⛔음성②: 그림 바로 위 본문 문단은 그대로 경계 — 크롭에 안 든다 (y0 ≥ 100)", b5 is not None and b5[1] >= 100)
+        b6 = _crop(_doc("lu_table.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                   p.insert_text((60, 96), "1.25   2.50   3.75   5.00   6.25   7.50   8.75   "
+                                                                           "10.00   11.25   12.50", fontsize=8),
+                                                   _img(p, (52, 106, 540, 300)),
+                                                   p.insert_textbox(fitz.Rect(40, 320, 540, 350), NCAP, fontsize=7))))
+        chk("⛔음성②: 그래픽이 위에 없는 숫자 줄 (글 표의 행) 은 숫자뿐이어도 경계 — 크롭에 안 든다 (y0 ≥ 95)",
+            b6 is not None and b6[1] >= 95)
+        b7 = _crop(_doc("lu_eq.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                _img(p, (52, 50, 290, 300)),
+                                                p.insert_textbox(fitz.Rect(305, 50, 555, 150), PROSE, fontsize=8),
+                                                _img(p, (305, 155, 330, 175)),                # 오른쪽 단 본문 속 작은 식 그림
+                                                p.insert_textbox(fitz.Rect(305, 180, 555, 300), PROSE, fontsize=8),
+                                                p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7))))
+        chk("⛔음성①: 옆 단이 본문이면 (그 속 작은 그림이 24 pt 안이어도) 넓히지 않는다 — 크롭 x1 < 300",
+            b7 is not None and b7[2] < 300)
+        b8 = _doc("lu_owned.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                             _img(p, (52, 50, 290, 300)), _img(p, (300, 50, 555, 270)),
+                                             p.insert_textbox(fitz.Rect(300, 276, 555, 306), "Fig. 3 | The right-hand "
+                                                              "figure has its own caption directly below it.", fontsize=7),
+                                             p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7)))
+        c2, c3 = _crop(b8, "f2"), _crop(b8, "f3")
+        chk("⛔음성①: 옆 단 그림 바로 아래에 다른 캡션 (Fig. 3) 이 있으면 그 캡션의 그림 — f2 는 왼쪽만 (x1 < 300) · f3 는 제자리",
+            c2 is not None and c2[2] < 300 and c3 is not None and c3[0] > 290)
+        b9 = _doc("lu_far.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                           _img(p, (52, 50, 290, 110)), _img(p, (52, 120, 290, 480)),   # 왼쪽 단 긴 그림 (조각 둘 · 캡션은 400 pt 아래)
+                                           p.insert_textbox(fitz.Rect(40, 490, 290, 530), "Fig. 2 | The tall left-column "
+                                                            "figure has its caption far below its top.", fontsize=7),
+                                           _img(p, (300, 50, 555, 120)),                    # 오른쪽 단 위 그림
+                                           p.insert_textbox(fitz.Rect(300, 130, 555, 160), "Fig. 3 | A short right-column "
+                                                            "figure with its caption just below.", fontsize=7)))
+        c3f = _crop(b9, "f3")
+        chk("⛔음성②: 옆 단 긴 그림의 꼭대기 조각은 그 캡션 (400 pt 아래) 의 영역 — f3 크롭이 왼쪽 단으로 안 번진다 (kasemchainan2019 p3 꼴)",
+            c3f is not None and c3f[0] > 290)
+        b10 = _crop(_doc("lu_tab.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                  p.draw_rect(fitz.Rect(0, 50, 45, 85), color=None, fill=(0.8, 0.2, 0.2)),
+                                                  _img(p, (52, 60, 290, 300)),
+                                                  p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7))))
+        chk("⛔음성: 쪽 가장자리 탭 (Cell Press 쪽 끝 띠) 은 넓힘에 안 쓴다 — 크롭 x0 ≈ 34 (inbox 실측: x 0 까지 번졌다)",
+            b10 is not None and b10[0] > 30)
+        b14 = _crop(_doc("lu_logo.pdf", lambda p: (_img(p, (52, 45, 290, 300)),
+                                                   p.draw_rect(fitz.Rect(300, 40, 360, 62), color=None, fill=(0.1, 0.5, 0.8)),
+                                                   p.insert_textbox(fitz.Rect(40, 320, 290, 380), NCAP, fontsize=7))))
+        chk("⛔음성: 머리글 띠 안에만 있는 그래픽 (쪽 머리 로고) 은 넓힘에 안 쓴다 — 크롭 x1 < 300 (kotakadi2025 Joule 머리 로고 꼴)",
+            b14 is not None and b14[2] < 300)
+        b11 = _crop(_doc("lu_head.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                   _img(p, (52, 50, 290, 300)), _img(p, (300, 50, 555, 280)),
+                                                   p.insert_text((305, 330), "Methods", fontsize=9),   # 오른쪽 단 소제목 (그림과 40 pt)
+                                                   p.insert_textbox(fitz.Rect(40, 340, 290, 400), NCAP, fontsize=7))))
+        chk("⛔음성: 넓힌 옆 단의 짧은 소제목 ('Methods' · 그림과 떨어짐) 은 크롭에 안 끌려 온다 — 크롭 y1 < 315 · x1 > 550",
+            b11 is not None and b11[3] < 315 and b11[2] > 550)
+        b12 = _crop(_doc("lu_down.pdf", lambda p: (p.insert_textbox(fitz.Rect(40, 60, 555, 90), "Figure S3. A caption placed "
+                                                                    "above its figure, as many SI files do.", fontsize=8),
+                                                   _img(p, (52, 100, 540, 200)),
+                                                   p.insert_text((55, 229), TICKS, fontsize=6),   # 아래 패널 바로 위 눈금 줄
+                                                   _img(p, (52, 236, 540, 360)))), "fS3")
+        chk("★아래 방향 (캡션이 그림 위 · SI 꼴): 눈금 줄 너머 아래 패널까지 (y1 > 355 · 종전은 눈금 줄에서 멈춤)",
+            b12 is not None and b12[3] > 355)
+        b13 = _crop(_doc("lu_rhtouch.pdf", lambda p: (p.insert_text((40, 30), RH, fontsize=8),
+                                                      _img(p, (52, 35, 540, 300)),          # 러닝헤드 바로 밑 (3 pt) 에서 시작
+                                                      p.insert_textbox(fitz.Rect(40, 320, 540, 350), NCAP, fontsize=7))))
+        chk("⛔음성③: 맨 바깥 줄 (러닝헤드) 은 그림이 바로 밑에 붙어 있어도 경계 — 크롭에 안 든다 (y0 ≥ 33)",
+            b13 is not None and b13[1] >= 33)
+        # 순수 함수 — 글 꼴 · 누운 축 제목 · 표 영역
+        chk("_wordy: 스케일 막대 줄 0 · 본문 문장 > 0.5", _wordy("0.3 µm 0.5 µm 1 µm 1 µm") == 0.0
+            and _wordy("Interlayers were free of large pores or delamination after cycling") > 0.5)
+        pr8 = fitz.Rect(0, 0, 595, 791)
+        rot = (75.0, 176.0, 83.0, 391.0, "). b r a ( y ti s n e t n I ). b r a ( y ti s n e t n I", 0, 0)
+        chk("★누운 축 제목 (글자마다 갈린 'Intensity (arb.)' · ko2025 p5 Fig. 2 실측 좌표) 은 그림 안 글",
+            tuple(rot[:4]) in _figure_text([rot], [fitz.Rect(92, 58, 540, 396)], pr8))
+        chk("⛔음성: 옆 30 pt 안에 그래픽이 없으면 누운 줄이어도 경계 (쪽 여백의 세로 내려받기 표기 등)",
+            not _figure_text([rot], [fitz.Rect(200, 58, 540, 396)], pr8))
+        cap4 = (85.0, 357.8, 527.1, 388.7, "Fig. S4. Simulation domain for the simulations with polycrystal SE "
+                "separators. (a) Spatial distribution of the electrolyte", 0, 0)
+        tail4 = (85.0, 379.7, 527.0, 400.7, "g = 0.067), and (d) high-conductivity SE (κel", 1, 0)   # chatterjee2025 SI p10 실측
+        g4 = [fitz.Rect(-49.9, 96.3, 293.5, 389.4)]
+        chk("⛔음성: 캡션 바로 밑 꼬리 조각 (위 · 아래첨자에서 갈린 '…(κel') 은 숫자 · 기호뿐이어도 경계 (캡션 영역 안)",
+            tuple(tail4[:4]) in _figure_text([tail4], g4, pr8) and not _figure_text([cap4, tail4], g4, pr8))
+        para = (60.0, 200.0, 540.0, 240.0, PROSE, 0, 0)
+        chk("⛔음성: 음영 상자 위의 본문 문단 (그래픽과 겹침) 은 낱말 꼴이라 경계 — 소속 · 제목 · 본문을 그림 안 글로 안 뺀다",
+            not _figure_text([para], [fitz.Rect(50, 190, 550, 250)], pr8))
+        row = (60.0, 180.0, 500.0, 187.0, TICKS, 0, 0)
+        chk("⛔음성: 표 검출 영역 안의 숫자 줄은 그래픽 (음영 행) 과 겹쳐도 경계 — 표가 그림 크롭에 딸려 들지 않게",
+            tuple(row[:4]) in _figure_text([row], [fitz.Rect(52, 175, 540, 190)], pr8)
+            and not _figure_text([row], [fitz.Rect(52, 175, 540, 190)], pr8, tables=[(55, 170, 520, 200)]))
+        buf = _io.StringIO()
+        with _cl.redirect_stdout(buf):
+            globals()["why"]("lu_test", [_doc("lu_why.pdf", _lu)], key="f2")   # selftest 안의 루프 변수 why 가 함수를 가린다
+        wv = buf.getvalue()
+        chk("★--why --why_key f2: 경계 블록 · 그림 안 글 · 넓힘 · 최종 크롭 · 앞뒤 블록을 찍는다 (WSL 에서 lu2024 를 볼 길)",
+            "위 경계 y=" in wv and "그림 안 글" in wv and "넓힘 x" in wv and "최종 (extract 와 같은 길)" in wv
+            and "[그림안]" in wv and wv.count("  p1 f2 ") == 1)
+
     # ── 출처 색인 덮어쓰기 가드 (2026-11-29 · sparse-checkout 사고) ───────────────────
     import contextlib, io
     with tempfile.TemporaryDirectory() as td:
@@ -2661,6 +3384,8 @@ def main():
                     help="그림 없는 digest × 미매칭 PDF 후보표 (pdf_map.tsv 채우기용)")
     ap.add_argument("--why", action="store_true",
                     help="--slug 과 함께: 각 캡션이 왜 살았는지/버려졌는지 좌표째로")
+    ap.add_argument("--why_key", default="",
+                    help="--why 와 함께: 그 키 (figures.json 의 key · 예 f2 · fS3 · t2-1) 캡션만 · 성공해도 앞뒤 블록 · 그래픽까지")
     ap.add_argument("--slides", action="store_true",
                     help="발표 덱(PPT→PDF): 캡션이 없으므로 **슬라이드 1장 = 그림 1장**으로 렌더 "
                          "(litdb/talks 용. --slug --pdf 와 함께)")
@@ -2824,7 +3549,7 @@ def main():
         shutil.rmtree(OUT_ROOT / a.slug, ignore_errors=True)
 
     if a.why:
-        return why(a.slug, a.pdf)
+        return why(a.slug, a.pdf, key=a.why_key or None)
 
     if a.slides:
         if len(a.pdf) > 1:
