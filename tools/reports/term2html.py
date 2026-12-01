@@ -48,7 +48,7 @@ PRINT_CSS = ("@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere;"
              "-webkit-print-color-adjust:exact;print-color-adjust:exact;box-decoration-break:clone}}")
 
 
-def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ubuntu", source=None):
+def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ubuntu", source=None, print_px=None):
     if theme not in THEMES:
         raise ValueError(f"모르는 theme '{theme}' — {' · '.join(THEMES)}")
     if not text.strip():
@@ -68,7 +68,8 @@ def render(text, cmd=None, host=None, user="root", cwd="~", when=None, theme="ub
                     + (f' · source {html.escape(source)}' if source else '') + '</span>')
     title = html.escape(cmd or "terminal output")
     return (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{title}</title>'
-            f'<style>{THEMES[theme]}{PRINT_CSS}</style></head><body><pre>' + "\n".join(body) + "</pre></body></html>\n"), len(lines), sha
+            f'<style>{THEMES[theme]}{PRINT_CSS}' + (f'@media print{{pre{{font-size:{float(print_px):g}px}}}}' if print_px else '')
+            + '</style></head><body><pre>' + "\n".join(body) + "</pre></body></html>\n"), len(lines), sha
 
 
 _PDF_JS = r'''
@@ -140,6 +141,8 @@ def _selftest():
     except ValueError:
         refused = True
     ck("⛔[음성] 모르는 theme 은 거부", refused)
+    hp9, _, _ = render("x\n", print_px=9)
+    ck("[양성] --print-px 9 → 인쇄에서만 글자 9 px (화면 글자는 그대로)", "@media print{pre{font-size:9px}}" in hp9 and "font:14px" in hp9)
     d = tempfile.mkdtemp(prefix="t2h_")
     try:
         have = subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, timeout=60).returncode == 0
@@ -191,6 +194,7 @@ def main():
     ap.add_argument("--theme", default="ubuntu", choices=sorted(THEMES), help="ubuntu (9 월 캡처 색 · 기본) · win (10 월 4 번 PDF 꼴)")
     ap.add_argument("--source", help="꼬리 줄에 붙일 원문 출처 (예: kserver116-27:~/evid/x.txt) — 다른 기계에서 그릴 때")
     ap.add_argument("--pdf", help="HTML 을 쓴 뒤 이 경로에 PDF (A4) 도 만든다 — node + playwright 필요")
+    ap.add_argument("--print-px", type=float, help="인쇄 · PDF 에서만 글자 크기 (px) — 세로 쪽에 긴 줄을 접지 않고 넣을 때 (5 번 = 9)")
     ap.add_argument("--page", default="landscape", choices=["landscape", "portrait"], help="PDF 쪽 방향 (4 번 = landscape · 5 번 = portrait)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
@@ -201,7 +205,7 @@ def main():
     if not out:
         ap.error("표준 입력이면 -o 가 필요하다")
     try:
-        page, n, sha = render(text, a.cmd, a.host, cwd=a.cwd, theme=a.theme, source=a.source)
+        page, n, sha = render(text, a.cmd, a.host, cwd=a.cwd, theme=a.theme, source=a.source, print_px=a.print_px)
     except ValueError as e:
         print(f"⛔ {e}", file=sys.stderr); return 2
     open(out, "w", encoding="utf-8").write(page)
