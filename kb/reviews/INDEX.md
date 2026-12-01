@@ -180,6 +180,7 @@ evidenceScope: multi-source-primary
 | EU | 2026-12-01 | `agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` · 대조표 `claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — Codex 에는 보내지 않는다 (사용자 12-01 '이거는 안해도 돼') | 회신 본문의 `요청:` 역링크 |
 | EV | 2026-12-01 | `agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EV_reply_cascade_bundle3_space_card_2026_12_01.md` · 대조표 `claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EW | 2026-12-01 | `agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` · 대조표 `claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
+| EX | 2026-12-01 | `agy_EX_prompt_hj01_video_script_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 · 사용자 12-01) · 꾸러미 ZIP 을 같이 올린다 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
