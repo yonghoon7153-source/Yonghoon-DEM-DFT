@@ -113,8 +113,8 @@ LPSCl는 **단일 baseline 구조의 B0/E를 절대값으로 보고하면 안 �
 - Pseudo-cubic Model 2 (P1): B(298K) = **18.7 GPa**, G = 12.5 GPa, E = 30.7 GPa
 - Monoclinic Model 4 (Pm): B(298K) ≈ **26 GPa** (~30% stiffer, true ground state,
   ΔE = −0.31 eV/f.u. vs Model 2)
-- α(298K) = **6.55×10⁻⁵ K⁻¹** — oxide의 ~2배 → NCM과의 CTE mismatch가 cycling
-  crack의 1차 driver
+- 부피 열팽창 α_V(298K) = **6.55×10⁻⁵ K⁻¹** (D'Amore 2022 · QHA · PBE0 · 문헌 소환값) — 원문 비교 oxide 값의 ~2배 → NCM과의 CTE mismatch가 cycling
+  crack의 1차 driver 후보 (해석 · 12-01 정정: 부피 계수다 — 선 계수로 바꾸면 ≈ 2.2×10⁻⁵)
 
 **(2) Li site + S/Cl inversion 분산** — Pustorino et al. *Chem. Mater.* **2025**,
 *37*, 313 ([DB](../literature_db/pustorino_2025_lpscl_li_ordering_mechanical.md))
@@ -134,7 +134,7 @@ LPSCl는 **단일 baseline 구조의 B0/E를 절대값으로 보고하면 안 �
 | Dopant 효과는 **상대 ΔB0** 로 보고, 절댓값 비교 지양 | systematic error 캔슬 |
 | EOS strain **≤ 1%** (또는 hop artifact 검사) | 큰 strain 시 24g→48h hop이 shear instability로 잘못 측정 (Pustorino §3.2) |
 | Surface 모델은 **(110) 우선** 사용 | Wulff 81% dominant facet (D'Amore §3.3.2) |
-| α(T) effect는 V0 보정에 **무시 가능 (~0.6%)**, 단 NCM과 CTE mismatch는 **6× 차이** → adhesion model에 반영 | thermal cycling crack |
+| α(T) effect는 V0 보정에 **무시 가능 (0→298 K ≈ 1.1 % · 12-01 정정 — 옛 '~0.6%' 는 부피 계수를 선 계수로 읽은 3α 환산)**, NCM과 CTE mismatch는 같은 종류 (선 계수) 로 견주면 **≈ 2× 차이** (옛 '6×' 는 부피 ↔ 선 비교 · NCM 값 출처 미기재) → adhesion model에 반영 | thermal cycling crack |
 
 → 위 룰은 `scripts/doping/run_uma_screening.py`에 ensemble 모드, `substitute_struct.py`에
 `--li_ordering / --polymorph` 옵션으로 자동 반영 (Phase 1 doping pipeline).

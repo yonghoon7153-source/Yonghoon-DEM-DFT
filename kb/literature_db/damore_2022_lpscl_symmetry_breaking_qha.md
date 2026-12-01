@@ -8,7 +8,9 @@ N. L. Marana, S. M. Casassa, L. Maschio*, **A. M. Ferrari*** (U. Torino)
 **저널**: *Phys. Chem. Chem. Phys.* **2022**, *24*, 22978–22986
 **DOI**: [10.1039/d2cp03599e](https://pubs.rsc.org/en/content/articlelanding/2022/cp/d2cp03599e)
 **라이선스**: CC-BY-NC 3.0 (open access, 재인용 자유)
-**관련 PDF (로컬)**: `/root/.claude/uploads/.../bfeaf71f-From_symmeductor.pdf`
+**관련 PDF (로컬)**: `/root/.claude/uploads/.../bfeaf71f-From_symmeductor.pdf` · 12-01 다시 받은 원문 = 본문 sha256 `c28cd5933c4ff5d0e100069f282f311136319c2359eb3bc99c8eaf6ba3c54667` · SI sha256 `ea083022bc6b72a51c6d247472bb4a6ddd1f7ec8541aebd5fe46c22088231ffe` (SI 는 Model 1–4 CIF 만 · 열팽창 자료 없음)
+
+> ⚠ **2026-12-01 정정 (원문 대조)** — 이 digest 의 α 는 **부피 열팽창 계수 α_V** 다. 근거 = 원문 p.4 (§3.2.1) *"the ratio between the equilibrium volumes at T = 400 K and T = 298.3 K is 1.007"* (α_V 로 적분하면 exp(∫α dT) = 1.0071 · 선 계수로 읽으면 1.022 라 안 맞는다) · 결론 p.8 *"a relatively high value for the volumetric expansion coefficient"*. 그림 3 캡션의 'Lattice expansion coefficient' 는 낱말만 모호하다. 그래서 §8-B 의 '3α·ΔT' 환산 (선 계수로 읽은 것) 과 'NCM 과 6× 차이' (부피 계수를 선 계수와 견준 것) 를 고쳤다 · §5 의 '회전 + Li 홉 결합 효과' 는 원문에 없는 해석이라 표지를 달았다. 같은 결론이 `litdb/papers/damore2022_lpscl_symmetry_breaking_surface_energy_wulff_pbe0.md` §3-3 에 이미 있다.
 
 ---
 
@@ -28,8 +30,8 @@ N. L. Marana, S. M. Casassa, L. Maschio*, **A. M. Ferrari*** (U. Torino)
 1. **PBE0 hybrid functional + TZVP** — VASP/PBE 대비 더 정확한 reference
 2. **B0(T) 직접 계산 (QHA)** — 100~400 K, 0/0.093 GPa 둘 다
 3. **monoclinic이 pseudo-cubic보다 stiffer** (B0 ~26 vs ~18 GPa @ 298K)
-4. **열팽창계수 α(298K) = 6.55×10⁻⁵ K⁻¹** — perovskite/garnet의 ~2배 (battery
-   thermal cycling 시 실측 변동의 1차 reference)
+4. **부피 열팽창계수 α_V(298K) = 6.55×10⁻⁵ K⁻¹** (QHA · PBE0 · Model 2) — 원문 비교값 perovskite 3.6 · fluorite 3.1 · LSGM 3.1 × 10⁻⁵ K⁻¹ (ref 49) 의 ≈ 2배 (비교값이 부피 · 선 어느 쪽인지 원문에 없음 — 미확인 · garnet 은 열팽창 비교에 없다) (battery
+   thermal cycling 시 실측 변동의 1차 reference — 문헌 소환값 · 우리 값과 섞지 않는다)
 5. **Surface energy (111)/(001)/(110) = 0.297/0.344/0.291 J/m²** — Pustorino의
    (100)-Li2S-def 0.20 J/m²와 다른 cleavage 비교
 
@@ -131,7 +133,7 @@ factor 2 차이. Pustorino도 동일 정의.
 
 ---
 
-## 5. Thermal Expansion (Fig 3)
+## 5. Thermal Expansion (Fig 3) — 부피 계수 α_V (12-01 원문 대조)
 
 ### 298 K 값
 - **α(298K, 0 GPa) = 6.5481×10⁻⁵ K⁻¹** (pseudo-cubic Model 2)
@@ -146,8 +148,8 @@ factor 2 차이. Pustorino도 동일 정의.
 | Fluorite (typical) | 3.1 |
 | LSGM (oxide ion conductor) | 3.1 |
 
-→ **LPSCl은 oxide 대비 ~2× 큰 열팽창** (PSȢ tetrahedron 회전 + Li hopping
-결합 효과). Battery cycling 시 thermal mismatch에 취약.
+→ **LPSCl은 oxide 대비 ~2× 큰 열팽창** (원문: *"in all these cases we can notice smaller expansion of the lattice"* · 비교값이 부피 계수인지는 원문에 적혀 있지 않다 — 미확인).
+⚠ 예전 줄의 '(PS₄ tetrahedron 회전 + Li hopping 결합 효과)' 는 **원문에 없는 digest 해석**이다 — QHA 는 부피마다의 조화 진동만 쓰므로 Li 홉은 들어 있지 않다 (12-01 정정). Battery cycling 시 thermal mismatch에 취약 (해석).
 
 → 우리 SE/NCM coating work에서 **CTE mismatch가 adhesion 손상의 주요 origin**일 수
 있다는 점 추가 시사.
@@ -223,11 +225,11 @@ factor 2 차이. Pustorino도 동일 정의.
 
 ### B. 열팽창 효과 반영
 - 우리 EOS sweep은 0 K static. 실제 cell 작동 (~298 K, 사이클링 ~330 K)
-  보정에 α(298K) = 6.55×10⁻⁵ K⁻¹ 사용 가능
-- ΔV/V0 결과를 0K → 298K 변환: ΔV ≈ 3α·ΔT × V0 ≈ 5.9×10⁻³ (0.6%)
-  → 우리 ±6% volume sweep 대비 작음, 보정 무시 가능 수준
-- 그러나 NCM 캐소드 (α ~ 1×10⁻⁵)와의 mismatch는 **6× 차이** → adhesion crack의
-  중요 driver
+  보정에 α_V(298K) = 6.55×10⁻⁵ K⁻¹ 사용 가능 (문헌 소환값)
+- ΔV/V0 결과를 0K → 298K 변환 (12-01 정정): α 가 이미 **부피** 계수라 3 을 곱하지 않는다 — ΔV/V0 ≈ ∫₀²⁹⁸ α_V dT ≈ **1.1 %** (사다리꼴 어림 · 100 · 200 K 값 2.69 · 5.26 × 10⁻⁵ 은 그림 3 판독 ≈ · 298 K 는 인쇄값 · 0 K 쪽은 0 으로 둠 · 카드 산술) — 옛 줄의 '3α·ΔT ≈ 0.6 %' 는 계수 종류와 산술이 둘 다 틀렸다
+  → 우리 ±6% volume sweep 대비 여전히 작음 (보정 무시 판단은 그대로 · 크기는 1 % 쪽)
+- NCM 캐소드 (α ~ 1×10⁻⁵ · 출처 미기재 · 선 계수로 보임) 와 견주려면 같은 종류끼리: LPSCl 선 계수 ≈ α_V/3 ≈ 2.2×10⁻⁵ K⁻¹ (입방 · 등방 가정) → **≈ 2× 차이** (옛 줄의 '6× 차이' 는 부피 계수를 선 계수와 견준 것 · 12-01 정정) → adhesion crack의
+  중요 driver 후보 (해석)
 
 ### C. Surface energy 모델 검증
 - 우리가 Cl-coherent termination 사용했던 v2 paper의 surface energy를
@@ -246,7 +248,7 @@ factor 2 차이. Pustorino도 동일 정의.
 - "F-43m LPSCl is dynamically unstable (imaginary phonons at −146, −115 cm⁻¹)" —
   D'Amore PCCP 2022 ref
 - "Monoclinic Pm is true ground state, 0.310 eV/f.u. below pseudo-cubic" — same ref
-- "α_LPSCl = 6.55×10⁻⁵ K⁻¹ at 298K, ~2× larger than oxide conductors" — same ref
+- "volumetric α_LPSCl = 6.55×10⁻⁵ K⁻¹ at 298K (QHA · PBE0), ~2× the listed oxide values" — same ref (비교값의 계수 종류는 원문에 없음)
 - "(110) facet dominates Wulff (81%)" — same ref
 - "G/B = 0.667 indicates anti-perovskite-like brittleness" — same ref
 

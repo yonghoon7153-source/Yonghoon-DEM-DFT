@@ -132,6 +132,7 @@
 
 - **V(400 K)/V(298.3 K) = 1.007** (두 압력 모두 · 인쇄 p.4) — 부피 계수로 적분하면 exp(∫α dT) = 1.0071 (0 GPa) · 1.0070 (0.093 GPa) · 선 계수로 읽으면 1.0215 [카드 산술] ⇒ α = **부피** 팽창 계수 (결론 p.8 *"volumetric expansion coefficient"* 와 같다 · 그림 3 캡션은 *"Lattice expansion coefficient"*).
 - 비교: perovskite ~3.6 · fluorite ~3.1 · LSGM-8291 ~3.1 × 10⁻⁵ K⁻¹ (ref 49 Tietz 1999) — 그 값들이 부피 · 선 어느 계수인지 [미확인] · 저자: *"the expansion of solid electrolyte will be under control"* (p.4).
+- 12-01 원문 재대조 (본문 sha256 `c28cd593…a3c54667` · SI `ea083022…88231ffe` · SI 에는 열팽창 자료가 없다 · 그림 3 크롭도 다시 봄 — 100 K ≈ 2.7 · 200 K ≈ 5.25 figure-read ≈) — 위 결론 그대로 (부피 계수). 옛 digest `kb/literature_db/damore_2022_lpscl_symmetry_breaking_qha.md` 의 '3α' 환산 · 'NCM 6×' 는 같은 날 고쳤다.
 
 ### 3-4. ★ 탄성 (표 3 · 그림 4 · p.5 · `tab_3.png` · `txt_p5_elastic_moduli_…`)
 
