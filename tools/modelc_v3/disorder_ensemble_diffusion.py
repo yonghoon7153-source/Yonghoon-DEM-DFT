@@ -862,7 +862,7 @@ def k1_execute(args, plan, rid, calcs, log=print):
                 return "continue"
             try:
                 spec = k1.resolve_run(plan, rid)
-            except (k1.MissingDecision, k1.NotPossible):
+            except (k1.MissingDecision, k1.CampaignStopped):
                 return "continue"
             last_att = max(int(r.get("attempt", 1)) for r in rows if r["run_id"] == rid and r["status"] == "done")
             rj = k1_run_dir(root, rid, last_att) / "run.json"
@@ -871,19 +871,19 @@ def k1_execute(args, plan, rid, calcs, log=print):
             extend, attempt = True, last_att
         else:
             attempt = st[1] if isinstance(st, tuple) else 1
+        try:
+            spec = k1.resolve_run(plan, rid)
+        except k1.CampaignStopped as e:                  # 개정 3 Q14 (12-01 저녁) — 캠페인 전체 멈춤 → 어떤 잡도 시작하지 않는다 (장부에 안 적는다)
+            k1._write_json(root / "k1_stop.json", {"why": k1.CAMPAIGN_STOP_LABEL, "next": k1.CAMPAIGN_STOP_NEXT, "next_run": rid,
+                                                  "check": str(e), "utc": k1._utc()})
+            log(f"⛔ {e} (k1_stop.json)")
+            return "stop"
+        except k1.MissingDecision as e:
+            log(f"⏸ {rid}: {e}")
+            return "stop"
         if tmpl["kind"] == "external":
             log(f"⏸ 외부 잡 {rid} — 끝나면 'python3 tools/space/k1_alpha.py ledger-add --root {root} --run_id {rid} --gpu_h … "
                 f"--status done' 로 적고 다시 띄운다")
-            return "stop"
-        try:
-            spec = k1.resolve_run(plan, rid)
-        except k1.NotPossible as e:                      # 개정 3 Q14 — 그 온도 못 함 → 결측으로 적고 건너뛴다 (MD 안 함)
-            k1.append_ledger(root, {"run_id": rid, "attempt": attempt, "status": "missing", "gpu_h": 0.0,
-                                    "note": f"개정 3 Q14 못 함 — {e}"})
-            log(f"  {rid}: 못 함 (개정 3 Q14) — 결측으로 적고 건너뛴다")
-            return "continue"
-        except k1.MissingDecision as e:
-            log(f"⏸ {rid}: {e}")
             return "stop"
         if extend:
             spec_est = dict(spec, eq_ps=0.0, prod_ps=float(spec["prod_ps"]) - float(json.loads(rj.read_text())["spec"]["prod_ps"]))
@@ -1271,19 +1271,41 @@ def _k1_selftest(chk):
             chk("K1 ⛔음성: 봉인과 다른 계산기로 돌았다", False)
         except k1.RefuseStart as e:                       # 지문 (calc 칸) 도 막지만 — 이 시험은 계획 대조 자체를 본다
             chk("K1 ⛔음성: 계획에 봉인된 계산기와 다른 --calc 는 거부 (계획 대조)", "봉인됐다" in str(e))
-        # 개정 3 Q14 — 못 함 온도의 런은 큐가 결측으로 적고 건너뛴다 (MD 안 함 · 런 폴더 없음)
+        # 개정 3 Q14 (12-01 저녁 고침) — 파일럿 과도가 두 번 다 안 끝나 캠페인이 멈추면 큐는 파일럿 뒤의 어떤 잡도 시작하지 않는다
+        #   (같은 루트의 파일럿까지 장부 · 런 폴더를 새 루트에 복사해 '파일럿 뒤' 상태를 만든다 · 큐가 돈 뒤 장부 · 런 폴더가 그대로여야 한다)
         root5 = tmp / "camp5"
-        root5.mkdir()
+        (root5 / "runs").mkdir(parents=True)
         pl6 = json.loads(json.dumps(plan))
-        k1.add_decision(pl6, "not_possible_T", [333.15], "selftest")
+        k1.add_decision(pl6, k1.CAMPAIGN_STOP_KEY, {"label": k1.CAMPAIGN_STOP_LABEL, "next": k1.CAMPAIGN_STOP_NEXT,
+                                                    "checks": [{"pass": False, "discard_ps": 20.0}, {"pass": False, "discard_ps": 40.0}]},
+                        "selftest")
         k1._write_json(root5 / "k1_plan.json", pl6)
-        ns = argparse.Namespace(k1_root=str(root5), calc="harmonic", device="cpu", k1_max_runs=None, k1_gpu_share=1.0, _k1_n=0)
-        r333 = next(i for i in k1.stop_order_ids(pl6) if i.startswith("main_") and i.endswith("T333.15"))
-        res5 = k1_execute(ns, pl6, r333, {}, log=lambda *x, **k: None)
-        rows5 = k1.read_ledger(root5)
-        chk("K1 양성: 못 함 온도 (Q14) 의 주 런 → 장부 '결측' (Q14 사유) · MD 없음 · 큐는 다음으로",
-            res5 == "continue" and len(rows5) == 1 and rows5[0]["status"] == "missing" and "Q14" in rows5[0]["note"]
-            and not k1_run_dir(root5, r333, 1).exists() and k1.run_state(rows5, r333) == "missing")
+        ids6 = k1.stop_order_ids(pl6)
+        keep6 = ids6[:ids6.index("pilot_c1_T333.15") + 1]
+        rows0 = [r_ for r_ in k1.read_ledger(root) if r_["run_id"] in keep6]
+        for r_ in rows0:
+            k1.append_ledger(root5, r_)
+        for rid_ in {r_["run_id"] for r_ in rows0}:
+            if (root / "runs" / rid_).is_dir():
+                shutil.copytree(root / "runs" / rid_, root5 / "runs" / rid_)
+        dirs0 = sorted(p_.name for p_ in (root5 / "runs").iterdir())
+        n0 = len(k1.read_ledger(root5))
+        buf5 = _io.StringIO()
+        with _rs(buf5):
+            rc5 = k1_main(["--k1", "queue", "--k1_first_job", "--k1_root", str(root5), "--calc", "harmonic", "--device", "cpu"])
+        st5 = json.loads((root5 / "k1_stop.json").read_text()) if (root5 / "k1_stop.json").exists() else {}
+        chk("K1 ⛔음성: 캠페인 멈춤 (Q14) → 큐가 파일럿 뒤 잡을 하나도 안 연다 (장부 · 런 폴더 그대로 · k1_stop.json 'campaign stopped …')",
+            rc5 == 0 and all(k1.run_state(rows0, i) == "done" for i in keep6) and len(k1.read_ledger(root5)) == n0
+            and sorted(p_.name for p_ in (root5 / "runs").iterdir()) == dirs0 and st5.get("why") == k1.CAMPAIGN_STOP_LABEL
+            and st5.get("next_run") == ids6[len(keep6)] and k1.CAMPAIGN_STOP_LABEL in buf5.getvalue())
+        ns5 = argparse.Namespace(k1_root=str(root5), calc="harmonic", device="cpu", k1_max_runs=None, k1_gpu_share=1.0, _k1_n=0)
+        res5 = {}
+        for rid_ in ("main_c1_T293.15", "g8_dft", "anneal_c6", "c5_c1_T353.15_dt1"):   # 순서 가드를 거치지 않고 잡 하나씩 (멈춤 가지만 본다)
+            res5[rid_] = (k1_execute(ns5, pl6, rid_, {}, log=lambda *x, **k: None),
+                          json.loads((root5 / "k1_stop.json").read_text()).get("next_run"))
+        chk("K1 ⛔음성: 멈춘 캠페인 — 잡 하나씩 (주 · 외부 G8 DFT · C6 담금질 · C5) 도 'stop' · 멈춤 파일에 그 잡 · 장부 · 런 폴더 그대로",
+            all(v == ("stop", k) for k, v in res5.items()) and ns5._k1_n == 0 and len(k1.read_ledger(root5)) == n0
+            and sorted(p_.name for p_ in (root5 / "runs").iterdir()) == dirs0)
         # MTK 클래스가 없는 판 → 어떤 잡도 시작하지 않는다 (새 루트 · 장부가 비어 있어야 한다)
         import ase.md.nose_hoover_chain as _nhc
         root4 = tmp / "camp4"
