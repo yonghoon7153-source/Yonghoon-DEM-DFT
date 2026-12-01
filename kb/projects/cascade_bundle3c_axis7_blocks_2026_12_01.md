@@ -125,6 +125,8 @@ W=/data/work/wt_3c_axis7; P313=/data/apps/py313; V=/data/work/bvse_venv_3c; LOCK
 - ③ 이 안 맞으면 (패키지 하나라도 다르면) 러너가 모든 단계에서 거부한다 — 그 venv 를 지우고 ② 를 다시 (`--no-deps` · lock 밖 패키지를 깔지 않는다).
 - conda 의 Python 3.13 은 패치 판이 lock 기록 (3.13.18) 과 다를 수 있다 — 러너는 3.13 을 요구하고 전체 판을 manifest 에 적는다 (아래 질문 1).
 
+> ⏩ **12-01 저녁** — 최종 봉인 `db/inputs/cascade_bundle3c_space_2026_12_01/prereg_seal_final_2026_12_01.json` (sha256 3eb09d08… · 같은 입력 두 번 같은 바이트 · 할라이드 암염 LiCl mp-aaaabhwz · LiBr mp-aaaabikp · LiI mp-aaaabhwt) → 사용자 *'권고대로 해줘'* → 원장 `ratification.prereg_seal_final_sha256` (f19ce7b27 · 결정 본문 지문 그대로 · 덧붙임 1 sha256 을 옆에) · 블록 2 는 채팅으로 냈다 (1b 통과 뒤).
+
 ## 블록 2 · 3 — 꼴만 (다음 세션이 값을 채워 낸다 · 지금 붙여넣지 않는다)
 
 ```text
