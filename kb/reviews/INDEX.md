@@ -178,6 +178,7 @@ evidenceScope: multi-source-primary
 | ES | 2026-11-23 | `codex_ES_prompt_wad_a5_er_fixes_2026_11_23.md` | `codex_ES_reply_wad_a5_er_fixes_2026_11_24.md` | 발송 · 회신 수령 2026-11-24 — NO-GO (P0 2 · P1 2 · P2 1 · 회신 codex_ES_reply_wad_a5_er_fixes_2026_11_24.md) · 기준 1da64d0be · MANIFEST 50beb026… | 같은 라벨 · 주제 토큰 일치 ['a5', 'er', 'fixes', 'wad'] |
 | ET | 2026-11-24 | `codex_ET_prompt_wad_a5_es_fixes_2026_11_24.md` | `codex_ET_reply_wad_a5_es_fixes_2026_11_24.md` | 발송 · 회신 수령 2026-11-24 — GO (codex_ET_reply_wad_a5_es_fixes_2026_11_24.md · 업체 발송은 사용자) | 같은 라벨 · 주제 토큰 일치 ['a5', 'es', 'fixes', 'wad'] |
 | EU | 2026-12-01 | `agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` · 대조표 `claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — Codex 에는 보내지 않는다 (사용자 12-01 '이거는 안해도 돼') | 회신 본문의 `요청:` 역링크 |
+| EV | 2026-12-01 | `agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
