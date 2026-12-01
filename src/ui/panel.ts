@@ -311,7 +311,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       out.push(sec);
     }
 
-    // facts (図鑑)
+    // facts (図鑑) — unfolded from the start, also where I have notes (사용자: 「기본 정보도 열려 있는 걸 기본으로」); ▴ folds it
     const facts = el('div', { class: 'facts' });
     const dl = el('dl', {});
     dl.append(
@@ -323,7 +323,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       el('dd', {}, el('div', { class: 'hitokoto' }, el('span', { class: 'ja', lang: 'ja' }, p.hitokoto.ja), el('span', { class: 'ko' }, p.hitokoto.ko))),
     );
     facts.append(dl);
-    const details = el('details', my.items.length ? {} : { open: '' }, el('summary', {}, el('h3', {}, el('span', { class: 'emoji' }, '📘'), '図鑑', el('span', { class: 'n' }, '기본 정보'))), facts);
+    const details = el('details', { open: '' }, el('summary', {}, el('h3', {}, el('span', { class: 'emoji' }, '📘'), '図鑑', el('span', { class: 'n' }, '기본 정보'))), facts);
     out.push(el('section', { class: 'sec sec--facts' }, details));
 
     // prev / next
