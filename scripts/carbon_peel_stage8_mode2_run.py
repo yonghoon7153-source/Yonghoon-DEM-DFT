@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""
+Stage 8 B1 — Mixed-Mode (45 deg) & Mode II Pure Shear Peel (Wad Follow-Up Standalone):
+  Implements BOTH pre-execution P1 locks from AGY adversarial design review:
+    Lock 1 (Dilatancy control & decomposition):
+      - 45-deg mixed-mode (PRIMARY CZM metric): top grip moves at (v*cos45, 0, v*sin45), naturally
+        relieving dilatancy and achieving complete detachment (|F_tot| -> 0, truncated=False).
+      - Mode II free-z (PRIMARY pure-shear metric): top grip integrated via
+        `fix rigid/nve single force 1 off off on torque 1 off off off` with v_x = v_pull, v_y = 0,
+        allowing rigid z-dilation Delta_z(u_x) at P_zz = 0 (zero artificial normal clamping).
+      - Mode II const-z (DIAGNOSTIC control): fixed z-height shear recording induced normal stress
+        sigma_zz(u_x) and friction-subtracted tau_eff = tau - mu * max(0, sigma_zz) to expose
+        the dilatancy-clamping artifact explicitly.
+    Lock 2 (Periodic residual sliding subtraction):
+      - Under periodic x-y boundaries, Mode II converges to steady sliding friction tau_res > 0.
+      - Primary shear cohesive energy is defined strictly as excess cohesive work:
+          G_II_excess = integral_0^{u_cut} max(0, tau(u_x) - tau_res) du_x
+        where tau_res = median(tau) on the tail plateau u_x in [0.60, 0.80] um.
+
+Matches locked preregistration:
+  docs/reviews/dft_carbon_peel_stage8_followup_20261201/stage8_followup_preregistration.md
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import math
+import os
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import carbon_peel_stage1_run as s1
+import carbon_peel_stage2_run as s2
+import carbon_peel_stage6_bonus_run as s6
+
+
+def build_stage8_b1_deck(
+    spec: dict[str, Any],
+    bed: dict[str, Any],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+) -> str:
+    mode_tag = spec["shear_mode"]  # "mix45", "mode2_freez", "mode2_constz"
+    branch = spec["pressure_branch"]
+    P_form = float(spec["P_form_MPa"])
+    P_oper = float(spec["P_oper_MPa"])
+    v_pull = float(spec["velocity_mps"])
+    max_disp = float(spec["max_disp_um"])
+    dt = 5.0e-6
+    A_app = bed["A_app_um2"]
+    bot_ids_str = " ".join(str(i) for i in bed["bot_grip_ids"])
+
+    compaction_lmp = s2.build_compaction_lmp(branch, P_form, P_oper)
+    pb_lines = ["pair_style granular"]
+    for (i, j), (E_in, eta, nu, gamma, _) in sorted(ptbl.items()):
+        pb_lines.append(
+            f"pair_coeff {i} {j} jkr {E_in:.6e} {eta:.6e} {nu:.4f} {gamma:.4f} "
+            f"tangential mindlin NULL 1.0 0.30 damping viscoelastic"
+        )
+    pb_lines += [
+        "bond_style bpm/rotational overlay/pair yes smooth no break no",
+        "bond_coeff 1 1.9635e7 7.5519e6 5.8999e4 7.6699e4 0 0 0 0 180.0 110.0 0.80 0.90",
+        "bond_coeff 2 2.0000e6 1.0000e6 5.0000e3 5.0000e3 0 0 0 0 60.0 40.0 0.20 0.25",
+    ]
+    pb_block = "\n".join(pb_lines)
+
+    n_chunk_steps = 20000
+    max_chunks = int(math.ceil(max_disp / (v_pull * n_chunk_steps * dt)))
+    print_every = 200
+    traj_every = 4000
+
+    if mode_tag == "mix45":
+        vx = v_pull * math.sqrt(0.5)
+        vz = v_pull * math.sqrt(0.5)
+        pull_driver = f"""fix int_free free_grp nve/bpm/sphere
+fix f_bot bot_grip move linear 0.0 0.0 0.0
+fix f_top top_grip move linear {vx:.8f} 0.0 {vz:.8f}"""
+        disp_x_expr = f"{vx:.8f} * step * dt"
+        disp_z_expr = "c_z_tg - v_z_tg0"
+        f_stop = 10.0 if branch == "mold" else 5.0
+        peak_thr = 150.0 if branch == "mold" else 40.0
+        stop_block = f"""  variable ftot_now equal "sqrt(v_Fx_top*v_Fx_top + v_Fz_top*v_Fz_top)"
+  variable utot_now equal "sqrt(v_ux*v_ux + v_uz*v_uz)"
+  if "${{ftot_now}} > {peak_thr:.1f}" then "variable peak_seen equal 1"
+  variable zs_next equal "v_zero_streak + 1"
+  variable zs_val equal $(v_zs_next)
+  if "${{peak_seen}} == 1 && ${{utot_now}} >= 0.25 && ${{ftot_now}} < {f_stop:.1f}" then &
+    "variable zero_streak equal ${{zs_val}}" &
+  else &
+    "variable zero_streak equal 0"
+  if "${{zero_streak}} >= 2" then "jump SELF pull_done" """
+    elif mode_tag == "mode2_freez":
+        # Rigid horizontal top platen at constant v_x, free to dilate in z (P_zz = 0!)
+        pull_driver = f"""fix int_free free_grp nve/bpm/sphere
+fix f_bot bot_grip move linear 0.0 0.0 0.0
+velocity top_grip set {v_pull:.8f} 0.0 0.0
+fix f_top top_grip rigid/nve single force 1 off off on torque 1 off off off"""
+        disp_x_expr = f"{v_pull:.8f} * step * dt"
+        disp_z_expr = "c_z_tg - v_z_tg0"
+        stop_block = "  # Mode II runs to full max_disp to sample tail steady sliding plateau tau_res cleanly"
+    elif mode_tag == "mode2_constz":
+        pull_driver = f"""fix int_free free_grp nve/bpm/sphere
+fix f_bot bot_grip move linear 0.0 0.0 0.0
+fix f_top top_grip move linear {v_pull:.8f} 0.0 0.0"""
+        disp_x_expr = f"{v_pull:.8f} * step * dt"
+        disp_z_expr = "c_z_tg - v_z_tg0"
+        stop_block = "  # Diagnostic const-z Mode II runs to full max_disp to measure induced sigma_zz(u_x)"
+    else:
+        raise ValueError(f"Unknown shear_mode: {mode_tag}")
+
+    return f"""units micro
+dimension 3
+boundary p p f
+atom_style bpm/sphere
+atom_modify map yes
+newton on off
+comm_modify vel yes cutoff 0.55
+special_bonds lj/coul 1.0 1.0 1.0
+
+read_data bed.data extra/bond/per/atom 8 extra/special/per/atom 16
+set group all quat 1 0 0 0
+
+group cnf_grp type 1
+group agc_grp type 2 3
+group bot_grip id {bot_ids_str}
+
+{pb_block}
+
+neighbor 0.15 bin
+neigh_modify delay 0 every 1 check yes
+
+variable z_base equal {bed['z_top_start']:.8f}
+variable s0 equal 0
+variable v_p equal 0.0
+variable ztop equal "v_z_base + v_v_p * (step - v_s0) * dt"
+
+fix wbot all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane 0.0 NULL contacts
+fix wtop all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane NULL v_ztop contacts
+fix fdrag all viscous 0.12
+fix int all nve/bpm/sphere
+
+compute ftop all reduce sum f_wtop[4]
+compute fbot all reduce sum f_wbot[4]
+variable Ptop equal "-c_ftop / ({A_app:.4f} * 1000.0)"
+variable Pbot equal "c_fbot / ({A_app:.4f} * 1000.0)"
+
+timestep {dt:.8e}
+thermo 20000
+thermo_style custom step v_ztop v_Ptop v_Pbot ke
+
+{compaction_lmp}
+
+# Mode B: smooth unload to 0 MPa & free-contact equilibrium
+variable z_base equal $(v_ztop)
+variable s0 equal $(step)
+variable v_p equal 0.40
+variable i delete
+variable i loop 300
+label u_loop
+  run 500 pre yes post no
+  variable zcur equal $(v_ztop)
+  variable pcur equal $(v_Ptop)
+  variable scur equal $(step)
+  variable z_base equal ${{zcur}}
+  variable s0 equal ${{scur}}
+  variable v_p equal 0.40
+  if "${{pcur}} <= 1.0e-5" then "jump SELF u_done"
+next i
+jump SELF u_loop
+label u_done
+
+variable z_base equal $(v_ztop)
+variable s0 equal $(step)
+variable v_p equal 1.00
+run 2000
+thermo_style custom step v_Pbot ke
+variable Ptop delete
+unfix wtop
+uncompute ftop
+
+run 30000
+unfix fdrag
+run 35000
+
+compute zmax_agc agc_grp reduce max z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+variable z_agc_top_eq equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal "v_z_agc_top_eq - 0.25"
+
+region r_top_grip block INF INF INF INF ${{z_grip_cut}} INF
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp
+group grips union top_grip bot_grip
+group free_grp subtract all grips
+
+variable ke_eq equal $(ke)
+variable pbot_eq equal $(v_Pbot)
+print "STATE_ZERO z_agc_top=${{z_agc_top_eq}} z_cnf_top=${{z_cnf_top_eq}} ke=${{ke_eq}} Pbot=${{pbot_eq}}"
+
+thermo_style custom step ke
+variable Pbot delete
+unfix int
+unfix wbot
+uncompute fbot
+fix wfloor all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane -0.05 NULL
+
+reset_timestep 0
+velocity all set 0.0 0.0 0.0
+
+compute fx_top top_grip reduce sum fx
+compute fz_top top_grip reduce sum fz
+compute fx_bot bot_grip reduce sum fx
+compute fz_bot bot_grip reduce sum fz
+compute z_tg top_grip reduce ave z
+
+run 0
+variable z_tg0 equal $(c_z_tg)
+variable ux equal "{disp_x_expr}"
+variable uz equal "{disp_z_expr}"
+# Sign convention: Fx_top > 0 resists +x shear; Fz_top > 0 resists +z tension (negative = compressive dilatancy)
+variable Fx_top equal "-c_fx_top"
+variable Fz_top equal "-c_fz_top"
+variable Fx_bot equal "c_fx_bot"
+variable Fz_bot equal "c_fz_bot"
+variable t_us equal "step * dt"
+
+fix ftrace all print {print_every} "$(step) ${{t_us}} ${{ux}} ${{uz}} ${{Fx_top}} ${{Fz_top}} ${{Fx_bot}} ${{Fz_bot}} $(ke)" file shear_trace.txt screen no title "step time_us ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN ke"
+dump dtraj all custom {traj_every} shear_traj.lammpstrj id type x y z radius
+run 0
+
+{pull_driver}
+
+variable peak_seen equal 0
+variable zero_streak equal 0
+variable c loop {max_chunks}
+label pull_loop
+  run {n_chunk_steps}
+{stop_block}
+next c
+jump SELF pull_loop
+label pull_done
+print "STATE_DONE ux=$(v_ux) uz=$(v_uz) Fx=$(v_Fx_top) Fz=$(v_Fz_top)"
+"""
+
+
+def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: float = 0.30) -> dict[str, Any]:
+    rows = []
+    seen = set()
+    for ln in trace_path.read_text(encoding="utf-8").splitlines()[1:]:
+        p = ln.split()
+        if len(p) < 9:
+            continue
+        st = int(p[0])
+        if st in seen:
+            continue
+        seen.add(st)
+        # 1 nN / 1 um^2 = 1e-3 MPa -> MPa = F_nN / (A_app_um2 * 1000.0)
+        ux, uz = float(p[2]), float(p[3])
+        fx_t, fz_t = float(p[4]), float(p[5])
+        fx_b, fz_b = float(p[6]), float(p[7])
+        tau = fx_t / (A_app_um2 * 1000.0)
+        sig = fz_t / (A_app_um2 * 1000.0)  # + = tensile, - = compressive
+        tau_b = fx_b / (A_app_um2 * 1000.0)
+        sig_b = fz_b / (A_app_um2 * 1000.0)
+        rows.append((st, ux, uz, tau, sig, tau_b, sig_b))
+    assert len(rows) >= 5, "Too few trace rows"
+
+    uxs = [r[1] for r in rows]
+    uzs = [r[2] for r in rows]
+    taus = [r[3] for r in rows]
+    sigs = [r[4] for r in rows]
+    # Compressive normal stress induced by dilatancy: sigma_zz_comp = max(0, -sig)
+    sig_comp = [max(0.0, -s) for s in sigs]
+    teffs = [math.sqrt(t * t + s * s) for t, s in zip(taus, sigs)]
+
+    tau_max = max(taus)
+    sig_max = max(sigs)
+    sig_comp_max = max(sig_comp)
+    teff_max = max(teffs)
+    uz_max = max(uzs)
+
+    # Integral helper: MPa * um = J/m^2! (1 MPa * 1 um = 1e6 N/m^2 * 1e-6 m = 1 J/m^2)
+    G_raw_x = 0.0
+    G_raw_z = 0.0
+    for i in range(1, len(rows)):
+        G_raw_x += 0.5 * (taus[i - 1] + taus[i]) * (uxs[i] - uxs[i - 1])
+        G_raw_z += 0.5 * (sigs[i - 1] + sigs[i]) * (uzs[i] - uzs[i - 1])
+
+    out: dict[str, Any] = {
+        "n_rows": len(rows),
+        "ux_end_um": round(uxs[-1], 5),
+        "uz_end_um": round(uzs[-1], 5),
+        "dilatancy_uz_max_um": round(uz_max, 5),
+        "tau_max_MPa": round(tau_max, 5),
+        "sigma_tensile_max_MPa": round(sig_max, 5),
+        "sigma_comp_dilatancy_max_MPa": round(sig_comp_max, 5),
+        "T_eff_max_MPa": round(teff_max, 5),
+        "end_T_eff_MPa": round(teffs[-1], 5),
+    }
+
+    if mode_tag == "mix45":
+        out["G_45_total_J_m2"] = round(G_raw_x + G_raw_z, 6)
+        out["G_45_shear_part_J_m2"] = round(G_raw_x, 6)
+        out["G_45_normal_part_J_m2"] = round(G_raw_z, 6)
+        out["truncated"] = bool(teffs[-1] > 0.01 * max(teff_max, 1e-6))
+    else:
+        # Lock 2: Tail steady-state residual sliding plateau over u_x in [0.60, 0.80] um (or last 25% if shorter)
+        u_hi = uxs[-1]
+        u_lo = min(0.60, 0.75 * u_hi)
+        tail_taus = [t for u, t in zip(uxs, taus) if u >= u_lo]
+        tau_res = statistics.median(tail_taus) if tail_taus else 0.0
+        G_II_ex = 0.0
+        G_II_eff_fric = 0.0
+        for i in range(1, len(rows)):
+            du = uxs[i] - uxs[i - 1]
+            ex0 = max(0.0, taus[i - 1] - tau_res)
+            ex1 = max(0.0, taus[i] - tau_res)
+            G_II_ex += 0.5 * (ex0 + ex1) * du
+            # Friction-subtracted shear stress tau_eff = max(0, tau - mu * sigma_comp)
+            ef0 = max(0.0, taus[i - 1] - mu * sig_comp[i - 1])
+            ef1 = max(0.0, taus[i] - mu * sig_comp[i])
+            G_II_eff_fric += 0.5 * (ef0 + ef1) * du
+        out["tau_res_tail_MPa"] = round(tau_res, 5)
+        out["tau_excess_peak_MPa"] = round(max(0.0, tau_max - tau_res), 5)
+        out["G_II_excess_J_m2"] = round(G_II_ex, 6)
+        out["G_II_raw_divergent_diagnostic_J_m2"] = round(G_raw_x, 6)
+        out["tau_eff_minus_mu_sigma_max_MPa"] = round(max(max(0.0, t - mu * sc) for t, sc in zip(taus, sig_comp)), 5)
+        out["dilatancy_ratio_sigcomp_over_taumax"] = round(sig_comp_max / max(tau_max, 1e-6), 4)
+        out["truncated"] = False  # Mode II is tail-plateau defined, not zero-force detach
+    return out
+
+
+def build_stage8_b1_specs(pilot_only: bool = False) -> list[dict[str, Any]]:
+    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0}
+    if pilot_only:
+        return [
+            {"case_id": "S8_pilot_mix45_pouch1_s101", "shear_mode": "mix45", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+            {"case_id": "S8_pilot_mode2_freez_pouch1_s101", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+            {"case_id": "S8_pilot_mode2_constz_pouch1_s101", "shear_mode": "mode2_constz", "pressure_branch": "pouch",
+             "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+        ]
+    return [
+        {"case_id": "S8_mix45_pouch1_s101", "shear_mode": "mix45", "pressure_branch": "pouch",
+         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.90, **w_base},
+        {"case_id": "S8_mix45_mold20_s101", "shear_mode": "mix45", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 1.20, **w_base},
+        {"case_id": "S8_mode2_freez_pouch1_s101", "shear_mode": "mode2_freez", "pressure_branch": "pouch",
+         "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+        {"case_id": "S8_mode2_freez_mold20_s101", "shear_mode": "mode2_freez", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+        {"case_id": "S8_mode2_constz_mold20_diag_s101", "shear_mode": "mode2_constz", "pressure_branch": "mold",
+         "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "seed": 101, "velocity_mps": 0.10, "max_disp_um": 0.80, **w_base},
+    ]
+
+
+def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: dict[str, Any]) -> dict[str, Any]:
+    out_dir = Path(out_dir_str)
+    cid = spec["case_id"]
+    ckpt = out_dir / f"_done_{cid}.json"
+    if ckpt.exists():
+        return json.loads(ckpt.read_text(encoding="utf-8"))
+
+    bed = s6.add_agc_layer_on_cnf(settled_nw, seed=spec["seed"])
+    ptbl = s2.build_pair_table_custom(
+        W_cc=spec["W_CC_Jm2"], W_agc=spec["W_AgC_Jm2"], E_cb_gpa=spec["E_CB_GPa"], E_cnf_gpa=spec["E_CNF_GPa"]
+    )
+    deck = build_stage8_b1_deck(spec, bed, ptbl)
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix=f"s8_{cid}_") as td:
+        tdir = Path(td)
+        s6.write_lammps_data_2types(bed, tdir / "bed.data")
+        (tdir / "in.shear").write_text(deck, encoding="utf-8")
+        proc = subprocess.run([lmp_bin, "-log", "none", "-in", "in.shear"], cwd=td, capture_output=True, text=True)
+        wall = time.perf_counter() - t0
+        if proc.returncode != 0:
+            raise RuntimeError(f"{cid} failed:\n{proc.stdout[-2000:]}\n{proc.stderr[-1200:]}")
+        metrics = parse_shear_trace(tdir / "shear_trace.txt", bed["A_app_um2"], spec["shear_mode"])
+        shutil.copy2(tdir / "shear_trace.txt", out_dir / f"shear_trace_{cid}.txt")
+        traj_src = tdir / "shear_traj.lammpstrj"
+        if traj_src.exists():
+            t_out = out_dir / "trajectories"
+            t_out.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(traj_src, t_out / f"shear_traj_{cid}.lammpstrj")
+    res = {**spec, **metrics, "wall_s": round(wall, 2)}
+    ckpt.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    print(f"[DONE] {cid}: {json.dumps(metrics)} (wall={wall:.1f}s)", flush=True)
+    return res
+
+
+def dry_run_self_test() -> None:
+    nw0 = s6.build_nonwoven_initial_cnf(seed=101)
+    nw_mock = dict(nw0)
+    nw_mock["bot_grip_ids"] = list(range(1, 25))
+    nw_mock["n_cross_bonds"] = 20
+    bed = s6.add_agc_layer_on_cnf(nw_mock, seed=101)
+    ptbl = s2.build_pair_table_custom()
+    specs = build_stage8_b1_specs(pilot_only=False)
+    for sp in specs:
+        deck = build_stage8_b1_deck(sp, bed, ptbl)
+        if sp["shear_mode"] == "mode2_freez":
+            assert "rigid/nve single force 1 off off on torque 1 off off off" in deck
+        elif sp["shear_mode"] == "mix45":
+            assert "move linear 0.07071068 0.0 0.07071068" in deck
+    print(json.dumps({"dry_run": "PASS", "n_prod_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Stage 8 B1 Mode II (free-z + const-z diag) & 45-deg mixed-mode peel.")
+    ap.add_argument("--lmp-bin", default=os.environ.get("LAMMPS_BIN", "lmp_serial"))
+    ap.add_argument("--out-dir", type=Path, default=Path("docs/reviews/dft_carbon_peel_stage8_followup_20261201/b1_pilot"))
+    ap.add_argument("--stage6-cache", type=Path, default=None)
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--pilot", action="store_true", help="Run 3-case Pouch 1 MPa local pilot (mix45 + free-z + const-z).")
+    args = ap.parse_args()
+
+    if args.dry_run:
+        dry_run_self_test()
+        return
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    nw_cache = args.out_dir / "_settled_nonwoven_cnf_s101.json"
+    if args.stage6_cache and args.stage6_cache.exists() and not nw_cache.exists():
+        shutil.copy2(args.stage6_cache, nw_cache)
+    if nw_cache.exists():
+        settled_nw = json.loads(nw_cache.read_text(encoding="utf-8"))
+        settled_nw["atoms"] = [tuple(a) for a in settled_nw["atoms"]]
+        settled_nw["bonds"] = [tuple(b) for b in settled_nw["bonds"]]
+    else:
+        print("[STEP 1] Gravity-settling nonwoven VGCF mat...", flush=True)
+        settled_nw = s6.gravity_settle_nonwoven_cnf(args.lmp_bin, seed=101)
+        nw_cache.write_text(json.dumps(settled_nw, indent=2) + "\n", encoding="utf-8")
+
+    specs = build_stage8_b1_specs(pilot_only=args.pilot)
+    out_map: dict[str, dict[str, Any]] = {}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
+        futs = {ex.submit(_run_one, sp, args.lmp_bin, str(args.out_dir), settled_nw): sp["case_id"] for sp in specs}
+        for f in concurrent.futures.as_completed(futs):
+            out_map[futs[f]] = f.result()
+
+    ordered = [out_map[sp["case_id"]] for sp in specs]
+    summary = {"stage": "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production", "cases": ordered}
+    (args.out_dir / "stage8_b1_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(f"[STAGE 8 B1 COMPLETE] {len(ordered)} cases -> {args.out_dir / 'stage8_b1_summary.json'}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
