@@ -64,6 +64,7 @@
 
 ## 4. 절차
 
+0. **지난주 판 읽기 (Google Drive 커넥터가 있을 때).**  1저자가 랩 공유 드라이브 주간보고 폴더에 올린 지난주 최종 PDF 를 읽어, 그 판의 "금주 수행 업무" 칸 (= 이번 주 계획) 과 장마다 아래 한 줄을 이번 주 보고의 출발점으로 쓴다 (계획한 것 → 한 것 대조).  방법 · 지킬 것 = `docs/mcp/README.md` 주간보고 절 (읽기만 · 1저자 본인 파일만 · 내용은 리포에 쓰지 않음).  커넥터가 없으면 1저자에게 받는다.
 1. **재료 모으기.**  진행 기록 (`docs/session_20260923_progress.md` 그 주 줄), CLAUDE.md 날짜 줄, 데이터 README, Codex 쪽지 (`docs/collab/codex_to_claude/`) 를 본다.  숫자는 기록에서 그대로 옮긴다.
 2. **개요.**  JSON 으로 쓴다 (예: `docs/weekly_report/outline_20261123.json`).  장마다 아래 한 줄부터 쓴다.  ★ 다음 주부터는 아래 한 줄 목록을 1저자에게 먼저 보여 확인받고 만든다.
 3. **만들기.**  `python3 docs/weekly_report/build_weekly.py --outline <개요> --template <지난주 1저자 수정본.pptx> --out <덱>` 을 실행한다.  틀은 1저자가 고쳐 낸 지난주 판이며, 리포에 넣지 않는다.

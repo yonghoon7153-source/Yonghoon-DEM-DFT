@@ -24,3 +24,12 @@
   3. 실행: `python3 -I docs/avi/tools/avi_watch.py <영상> --out-dir <리포 밖 폴더> --whisper-python <venv>/bin/python --asr-model <모델 폴더> [--panels] [--script …]` (또는 `AVI_WHISPER_PYTHON` · `AVI_WHISPER_MODEL`).  시험 = `--selftest` (받아쓰기 없이) · `--selftest --with-asr …` (받아쓰기 과정까지).
 - 지킬 것: 받아쓰기는 이 컴퓨터에서만 (바깥 받아쓰기 API · HF Inference · Spaces 에 소리 · 영상 · 칸 · 받아쓰기를 보내지 않는다 · 도구가 그 과정을 `HF_HUB_OFFLINE=1` 로 돌린다) · 출력 폴더 = 리포 밖 · 리포에는 숫자와 우리 말로 쓴 짧은 메모만.
 - 다른 계정 · 다른 컴퓨터: 플러그인이 실리는 곳이면 플러그인을 써도 된다.  다만 레퍼런스와 견줄 숫자는 이 도구 (같은 검출기 · 같은 문턱) 로 잰 것만 쓴다 — 다른 도구의 숫자를 한 표에 섞지 않는다.
+
+## 스킬마다 붙이는 법 — 주간보고 생성 (Google Drive 읽기)
+
+- 무엇: 1저자가 매주 랩 공유 드라이브 주간보고 폴더에 올리는 최종 PDF 를 읽어, 지난주 "금주 수행 업무" 칸 (이번 주 계획) 과 장마다 아래 한 줄을 이번 주 보고의 출발점으로 쓴다 (손 업로드 대신 · `docs/weekly_report/README.md` §4 의 0 단계).
+- 찾는 법: `search_files` 쿼리 `'<주간보고 폴더 id>' in ancestors and creator = 'me'` · `orderBy` = `modifiedTime desc` · `pageSize` 1–3 · `excludeContentSnippets` = true → 맨 위 PDF 의 id 로 `read_file_content`.  ⚠ 공유 드라이브 파일은 소유자가 드라이브라 `owner = 'me'` 가 아니라 `creator = 'me'` 로 고른다 (12-01 확인 — 1저자 판 11-02 ~ 11-30 다섯 장이 나옴).  폴더 id 는 1저자에게서 받고 리포에 적지 않는다.
+- 틀 (PPTX): 최근 판은 PDF 만 올라가 있어 (드라이브의 1저자 PPTX 는 1 월이 마지막 · 12-01 확인) `build_weekly.py --template` 의 틀은 여전히 1저자가 준다.
+- 지킬 것: 읽기만 (쓰기 · 옮기기 · 공유 0) · 1저자 본인 파일만 (creator = me) — 동료 파일은 열지 않는다 · 읽은 내용 (계획 · 문장 · 사람 이름) 은 리포에 쓰지 않는다 (개요 · 덱은 리포 밖) · 연구실 전체 정리 (구성원별 현황) 는 이 길이 아니라 1저자 PC 로컬 일이다 (12-01 알림 ④).
+- 다른 계정 · 다른 컴퓨터: 그 계정에서 Google Drive 커넥터를 먼저 연결한다 (CLAUDE.md MCP 스킬 줄).  공유 드라이브 읽기 권한은 계정마다 다르다.
+- Gmail 초안: 주간보고는 메일이 아니라 공유 드라이브로 내므로 이 스킬에는 붙이지 않았다 (12-01 · 쓰는 곳이 생기면 받는 사람은 1저자가 정하고, 초안만 만들고 보내지 않는다).
