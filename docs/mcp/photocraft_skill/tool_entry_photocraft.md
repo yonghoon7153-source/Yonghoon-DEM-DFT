@@ -69,7 +69,7 @@ ls -l $CARGO_TARGET_DIR/release/photocraft-cli
 | 위험 | `--no-default-features` CLI 빌드는 CI 에 없다 (될 것 · 미검증) |
 
 ### 4-2. 1저자 Windows · WSL — 릴리스 꾸러미 (빌드 없음)
-받는 곳 = `https://github.com/storytold/photocraft/releases/latest` · 같은 릴리스의 `SHA256SUMS.txt` 로 대조 [문서 `photocraft:docs/user/getting-started/install.md`].  최신 릴리스 판 = **[미확인]** (이 세션에서 GitHub API 403).
+받는 곳 = `https://github.com/storytold/photocraft/releases/latest` · 같은 릴리스의 `SHA256SUMS.txt` 로 대조 [문서 `photocraft:docs/user/getting-started/install.md`].  최신 릴리스 판 = **[미확인]** (이 세션에서 GitHub API 403).  ✅ **12-02 1저자 PC 설치 (Windows MSI · 사용자 설치)** = 릴리스 `latest` 의 windows-x64 MSI · sha256 `de757802d8a12a41718ba24248c281d83f3bbecd64c5230f46f10c7f62070671` = 같은 릴리스 SHA256SUMS.txt 와 같음 (PowerShell 블록이 받기 · 대조 뒤에만 설치) · CLI = `%LOCALAPPDATA%\Programs\ArtCraft\PhotoCraft\photocraft-cli.exe` (레지스트리 HKCU InstallDir 로 찾음) · 판 = `photocraft-cli 0.23.1 (45066c482, 2026-11-12)`.
 
 | 기계 | 파일 | CLI 자리 | 근거 |
 |---|---|---|---|
@@ -120,6 +120,8 @@ py -3 -I -c "import subprocess,sys,json,tempfile,os; pc=sys.argv[1]; d=tempfile.
 # 4 — MCP 손 시험
 printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}' '{"jsonrpc":"2.0","method":"notifications/initialized"}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | photocraft-cli mcp --headless --no-gpu --automation-read-root ~/pc_work/in --automation-write-root ~/pc_work/out | grep -o '"name":"command_run"' | head -1
 ```
+
+- **12-02 1저자 PC (Windows) 결과**: 1 = `photocraft-cli 0.23.1 (45066c482, 2026-11-12)` · 2 = `image.crop  Crop  Image` 한 줄 · 3 = RC 0 · `{"command":"image.canvasSize","result":{"height":60,"offset":[8,6],"width":80}}` (offset [8,6] 추정 → 확인) · info 는 깊이 8 까지 보임 (출력을 300 자에서 잘라 width · height · warnings 칸은 안 보임) · 4 · 5 = 안 함 (Windows 에 `claude` 명령 없음 → MCP 등록 보류) · 6 = 이 컨테이너에서 확인.
 
 ## 7. 안전 규칙 (처음 지시 ①–⑥ 을 PhotoCraft 에 맞춘 꼴)
 
@@ -173,7 +175,7 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocol
 | Q5 | MCP 쓰임 | 탐색 · 미리보기만 · 최종 산출 = CLI `run` + action JSON · 등록 = 로컬 범위 · `~/pc_work/in` · `out` |
 | Q6 | MCP 권한 | 읽기 도구만 자동 허용 · 쓰기 · 명령 도구는 매번 묻기 |
 
-✅ **1저자 12-01 *"다 권고대로"*** — Q1–Q6 위 권고 그대로.  다음 = 1저자 PC 설치 블록 (Windows MSI · §4-2 · 확인 시험 §6 · 안전 규칙 §7) · 클라우드 소스 빌드는 그대로 하지 않음.
+✅ **1저자 12-01 *"다 권고대로"*** — Q1–Q6 위 권고 그대로.  ✅ **12-02 설치 끝** (Windows MSI · 확인 시험 1–3 통과 · §4-2 · §6) · MCP 등록 = 보류 (Windows 에 Claude Code CLI 없음 · 최종 산출 = CLI `run` 이라 지금 필요 없음 · 쓸 때 Claude Code 가 도는 OS 에 맞춰 §5 줄로).  다음 = 1저자 PC 설치 블록 (Windows MSI · §4-2 · 확인 시험 §6 · 안전 규칙 §7) · 클라우드 소스 빌드는 그대로 하지 않음.
 
 ---
 

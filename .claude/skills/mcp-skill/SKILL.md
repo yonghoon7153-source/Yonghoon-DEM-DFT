@@ -67,5 +67,5 @@ description: 1저자가 "MCP 스킬" · "커넥터 붙여" · "플러그인 붙�
 ## 4. 남은 것 (12-01)
 
 - ③-⑤ 음성 비교 결과 → §2-5.
-- PhotoCraft (그림 자르기 · 크기 · 썸네일 · SEM 사진 정리) = 1저자 12-01 Q1–Q6 *"다 권고대로"* → 1저자 PC 설치 블록 (Windows MSI) · `docs/mcp/photocraft_skill/tool_entry_photocraft.md` §10.
+- ✅ PhotoCraft (그림 자르기 · 크기 · 썸네일 · SEM 사진 정리) = 12-02 1저자 PC 설치 (Windows MSI · 0.23.1 · 해시 대조 · 확인 시험 1–3 통과) · MCP 등록 = 보류 (Windows 에 `claude` 명령 없음 · 최종 산출은 CLI) · `docs/mcp/photocraft_skill/tool_entry_photocraft.md` §4-2 · §6 · §10.
 - 1 단계 도구 (vtracer · typecast 자동 태그 · stdio MCP) · 랩 주간 · 연구세미나 자동 정리 (1저자 PC 로컬 · 리포에는 방법만).
