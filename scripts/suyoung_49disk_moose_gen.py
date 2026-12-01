@@ -6,8 +6,9 @@ Key architectural optimization:
   Instead of N*(N-1)*2 + 4*N = 112 separate Contact blocks (196 LM variables),
   merge all N collinear pairs along each column seam i (i=0..N-2) and each row seam j (j=0..N-2),
   plus 4 wall seams => ONLY 2*(N-1) + 4 = 16 Contact blocks (28 LM variables)!
-  Because every disk arc in seam i sits at the same x (or y) and faces strictly its own opposing arc,
-  zero cross-seam projection can occur while cutting MOOSE assembly/LM overhead by ~10-20x!
+  Note (AGY review P2-3): diagonal neighbors (s+1, j+1) share the same column/row seam; under
+  symmetric frictional compaction their diagonal gap stays positive and inactive, whereas during
+  lateral buckling (e.g. frictionless mu=0) oblique rays (+30..+45 deg) can project diagonally.
 """
 from __future__ import annotations
 
