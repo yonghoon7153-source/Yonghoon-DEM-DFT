@@ -1,0 +1,17 @@
+{
+ "approval_block": {
+  "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+  "decision": "APPROVED",
+  "harness_sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+  "kind": "C4ENV_RESEAL_EXECUTION",
+  "request": {
+   "path": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md",
+   "sha256": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e"
+  },
+  "request_commit": "6b86fd45c92ae70c3b5e19c319864f7fad22797a",
+  "runner_sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+  "user_text": "요청서 v3 §6 대로 실행 승인"
+ },
+ "approval_commit": "0e0e91454c6de8023233b9621a07cab4dc9fffe8",
+ "t0_utc": "2026-12-01T00:29:30.268Z"
+}

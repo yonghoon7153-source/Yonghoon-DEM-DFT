@@ -1,0 +1,256 @@
+{
+ "adoption_hold": {
+  "hold": false,
+  "reasons": []
+ },
+ "disk": [
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 179131,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 12009,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 119948495
+   },
+   "du_sb_total": 120139635,
+   "free_bytes": 25643114496,
+   "label": "S2",
+   "t_rel": 17.806,
+   "utc": "2026-12-01T00:29:48.073Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 186593,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 12228,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 121613200
+   },
+   "du_sb_total": 121812021,
+   "free_bytes": 25641422848,
+   "label": "S3",
+   "t_rel": 19.187,
+   "utc": "2026-12-01T00:29:49.454Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 216868,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 12783,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 542811274
+   },
+   "du_sb_total": 543040925,
+   "free_bytes": 25191571456,
+   "label": "S5",
+   "t_rel": 32.343,
+   "utc": "2026-12-01T00:30:02.610Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 223762,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 13001,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 554821886
+   },
+   "du_sb_total": 555058649,
+   "free_bytes": 25177550848,
+   "label": "S6",
+   "t_rel": 34.044,
+   "utc": "2026-12-01T00:30:04.312Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 235068,
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124": 26319,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 13352,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 554821886
+   },
+   "du_sb_total": 555096625,
+   "free_bytes": 25177473024,
+   "label": "S8",
+   "t_rel": 36.714,
+   "utc": "2026-12-01T00:30:06.982Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 1345119,
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124": 26319,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 13710,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 554821886
+   },
+   "du_sb_total": 556207034,
+   "free_bytes": 25176252416,
+   "label": "S9",
+   "t_rel": 38.327,
+   "utc": "2026-12-01T00:30:08.594Z"
+  },
+  {
+   "du_sb_parts": {
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124": 1345119,
+    "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124": 26319,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4env18_outer": 13765,
+    "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18": 554821886
+   },
+   "du_sb_total": 556207089,
+   "free_bytes": 25176252416,
+   "label": "S10-pre-commit",
+   "t_rel": 38.448,
+   "utc": "2026-12-01T00:30:08.715Z"
+  }
+ ],
+ "followups": [],
+ "head_before_commit": "0e0e91454c6de8023233b9621a07cab4dc9fffe8",
+ "phase": "PRE_COMMIT",
+ "protected_changed": [],
+ "protected_trees_end": {
+  "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+  "bms-balancing/evidence/reil_c4_env_20261013_outer_return": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+  "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+  "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+  "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+  "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+  "bms-balancing/evidence/reil_c5_impl_20261006": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+  "bms-balancing/evidence/reil_c5_pilot_20261006": "514e4dcd284f831a92e158ad4542136cc455f018",
+  "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+  "bms-balancing/evidence/reil_c6_n1_20261006": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+  "bms-balancing/evidence/reil_p0_20261006": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+  "bms-balancing/reil_c6_20261005": "3ec46373da366265242e92df9c6e112e5ff100e0",
+  "bms-balancing/reil_c6_rebuild_20261006": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+  "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde"
+ },
+ "protected_worktree_dirty_end": [],
+ "s10": {
+  "note": "이 파일은 커밋 전에 쓴다 — 커밋 결과 · S10 끝 · 한도 판정은 커밋 밖 11_after_commit.json",
+  "start_rel": 38.359,
+  "status": "PENDING"
+ },
+ "steps": [
+  {
+   "elapsed_s": 0.293,
+   "end_rel": 0.444,
+   "group": "S0",
+   "rc": 0,
+   "start_rel": 0.0,
+   "step": "S0-checks",
+   "timed_out": false,
+   "timeout_s": 60.0
+  },
+  {
+   "elapsed_s": 0.215,
+   "end_rel": 0.659,
+   "group": "S0",
+   "rc": 0,
+   "start_rel": 0.444,
+   "step": "00_bundled_check",
+   "timed_out": false,
+   "timeout_s": 59.556
+  },
+  {
+   "elapsed_s": 3.379,
+   "end_rel": 4.04,
+   "group": "S1",
+   "rc": 0,
+   "start_rel": 0.661,
+   "step": "01_venv",
+   "timed_out": false,
+   "timeout_s": 120.0
+  },
+  {
+   "elapsed_s": 13.764,
+   "end_rel": 17.805,
+   "group": "S2",
+   "rc": 0,
+   "start_rel": 4.041,
+   "step": "02_download_science",
+   "timed_out": false,
+   "timeout_s": 480.0
+  },
+  {
+   "elapsed_s": 1.37,
+   "end_rel": 19.186,
+   "group": "S3",
+   "rc": 0,
+   "start_rel": 17.816,
+   "step": "03_download_test",
+   "timed_out": false,
+   "timeout_s": 120.0
+  },
+  {
+   "elapsed_s": 0.216,
+   "end_rel": 19.411,
+   "group": "S4",
+   "rc": 0,
+   "start_rel": 19.196,
+   "step": "04a_wheels_science",
+   "timed_out": false,
+   "timeout_s": 30.0
+  },
+  {
+   "elapsed_s": 0.065,
+   "end_rel": 19.477,
+   "group": "S4",
+   "rc": 0,
+   "start_rel": 19.412,
+   "step": "04b_wheels_test",
+   "timed_out": false,
+   "timeout_s": 29.784
+  },
+  {
+   "elapsed_s": 12.864,
+   "end_rel": 32.342,
+   "group": "S5",
+   "rc": 0,
+   "start_rel": 19.478,
+   "step": "05_install_science",
+   "timed_out": false,
+   "timeout_s": 300.0
+  },
+  {
+   "elapsed_s": 1.671,
+   "end_rel": 34.044,
+   "group": "S6",
+   "rc": 0,
+   "start_rel": 32.373,
+   "step": "06_install_test",
+   "timed_out": false,
+   "timeout_s": 120.0
+  },
+  {
+   "elapsed_s": 1.472,
+   "end_rel": 35.544,
+   "group": "S7",
+   "rc": 0,
+   "start_rel": 34.071,
+   "step": "07_emit",
+   "timed_out": false,
+   "timeout_s": 180.0
+  },
+  {
+   "elapsed_s": 1.169,
+   "end_rel": 36.714,
+   "group": "S8",
+   "rc": 0,
+   "start_rel": 35.545,
+   "step": "08_check",
+   "timed_out": false,
+   "timeout_s": 180.0
+  },
+  {
+   "elapsed_s": 1.32,
+   "end_rel": 38.06,
+   "group": "S9",
+   "rc": 0,
+   "start_rel": 36.74,
+   "step": "09a_records",
+   "timed_out": false,
+   "timeout_s": 120.0
+  },
+  {
+   "elapsed_s": 0.265,
+   "end_rel": 38.326,
+   "group": "S9",
+   "rc": 0,
+   "start_rel": 38.061,
+   "step": "09b_seal",
+   "timed_out": false,
+   "timeout_s": 118.679
+  }
+ ],
+ "stopped": null,
+ "t0_utc": "2026-12-01T00:29:30.268Z",
+ "written_rel": 38.475
+}

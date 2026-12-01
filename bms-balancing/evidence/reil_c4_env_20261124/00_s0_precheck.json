@@ -1,0 +1,137 @@
+{
+ "approval": {
+  "checker_sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+  "decision": "APPROVED",
+  "harness_sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+  "kind": "C4ENV_RESEAL_EXECUTION",
+  "request": {
+   "path": "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md",
+   "sha256": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e"
+  },
+  "request_commit": "6b86fd45c92ae70c3b5e19c319864f7fad22797a",
+  "runner_sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+  "user_text": "요청서 v3 §6 대로 실행 승인"
+ },
+ "approval_commit": "0e0e91454c6de8023233b9621a07cab4dc9fffe8",
+ "deb": {
+  "libpython3.11-stdlib": "3.11.18-1+noble1",
+  "python3.11-minimal": "3.11.18-1+noble1",
+  "python3.11-venv": "3.11.18-1+noble1"
+ },
+ "dpkg_verify": {
+  "rc": 0,
+  "stdout": "??5??????   /usr/lib/python3.11/ensurepip/_bundled/pip-24.0-py3-none-any.whl\n"
+ },
+ "elapsed_s": 0.293,
+ "env_names": {
+  "ca_present": [
+   "CURL_CA_BUNDLE",
+   "REQUESTS_CA_BUNDLE",
+   "SSL_CERT_FILE"
+  ],
+  "pip_present": [
+   "PIP_CERT",
+   "PIP_CONFIG_FILE"
+  ],
+  "proxy_present": [
+   "CCR_AGENT_PROXY_CA_WATCH_ENABLED",
+   "CCR_AGENT_PROXY_ENABLED",
+   "CCR_UPSTREAM_PROXY_ENABLED",
+   "CLAUDE_CODE_PROXY_RESOLVES_HOSTS",
+   "CLOUDSDK_PROXY_ADDRESS",
+   "CLOUDSDK_PROXY_PORT",
+   "CLOUDSDK_PROXY_TYPE",
+   "DOCKER_HTTPS_PROXY",
+   "ELECTRON_GET_USE_PROXY",
+   "GLOBAL_AGENT_HTTPS_PROXY",
+   "GLOBAL_AGENT_NO_PROXY",
+   "HTTPS_PROXY",
+   "NO_PROXY",
+   "YARN_HTTPS_PROXY",
+   "https_proxy",
+   "no_proxy",
+   "npm_config_https_proxy",
+   "npm_config_noproxy"
+  ],
+  "secret_shaped_present": [
+   "AWS_ACCESS_KEY_ID",
+   "AWS_SECRET_ACCESS_KEY",
+   "CLAUDE_CODE_MESSAGING_TOKEN",
+   "CLAUDE_SESSION_INGRESS_TOKEN_FILE",
+   "CLOUDSDK_AUTH_ACCESS_TOKEN",
+   "GH_TOKEN",
+   "GITHUB_TOKEN",
+   "GIT_CONFIG_COUNT",
+   "GIT_CONFIG_KEY_0",
+   "GIT_CONFIG_KEY_1",
+   "GIT_CONFIG_KEY_2",
+   "GIT_CONFIG_VALUE_0",
+   "GIT_CONFIG_VALUE_1",
+   "GIT_CONFIG_VALUE_2",
+   "MAX_THINKING_TOKENS"
+  ]
+ },
+ "files": {
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",
+  "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+  "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt": "db63333bdaf1835444a86187215ed7faf06897eb8a247c667ed167a5ee1dc772",
+  "bms-balancing/scripts/reil_c4_env_compare.py": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0",
+  "bms-balancing/scripts/reil_c5_pilot.py": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6",
+  "bms-balancing/scripts/reil_c6_profile.py": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+  "degradation-degeneracy/tools/env_profile.py": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+ },
+ "free_bytes": 25768771584,
+ "head": "0e0e91454c6de8023233b9621a07cab4dc9fffe8",
+ "interpreter": {
+  "build": [
+   "main",
+   "Oct 26 2026 15:28:55"
+  ],
+  "compiler": "GCC 13.3.0",
+  "implementation": "CPython",
+  "is_symlink": false,
+  "libc": "glibc 2.39",
+  "machine": "x86_64",
+  "path": "/usr/bin/python3.11",
+  "sha256": "ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4",
+  "size": 6644312,
+  "system": "Linux",
+  "version": "3.11.18"
+ },
+ "netrc_present": false,
+ "pip_cert": {
+  "note": "경로는 적지 않는다",
+  "sha256": "acf326806878aa67065f5af7f523199a7945c005514fbbb16a36350174e99126",
+  "size": 186636
+ },
+ "porcelain_lines": 0,
+ "runner": {
+  "dont_write_bytecode": true,
+  "isolated": true,
+  "sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+  "sys_executable": "/usr/bin/python3.11"
+ },
+ "runner_copy_sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+ "source_sha": {
+  "/usr/lib/python3.11/ensurepip/__init__.py": "0f4e3b95882c914577a9045e27ac88f78d9a0a931a409d3d0287df1cd49e945a",
+  "/usr/lib/python3.11/venv/__init__.py": "8671bc5810ee3e52a5ae7aa3b625764688cf12513b2f8e1b0b82aaec93f118a6"
+ },
+ "staged_before": [],
+ "t0_utc": "2026-12-01T00:29:30.268Z",
+ "trees": {
+  "bms-balancing/evidence/reil_c4_env_20261013": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+  "bms-balancing/evidence/reil_c4_env_20261013_outer_return": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+  "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+  "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+  "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+  "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+  "bms-balancing/evidence/reil_c5_impl_20261006": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+  "bms-balancing/evidence/reil_c5_pilot_20261006": "514e4dcd284f831a92e158ad4542136cc455f018",
+  "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+  "bms-balancing/evidence/reil_c6_n1_20261006": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+  "bms-balancing/evidence/reil_p0_20261006": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+  "bms-balancing/reil_c6_20261005": "3ec46373da366265242e92df9c6e112e5ff100e0",
+  "bms-balancing/reil_c6_rebuild_20261006": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+  "bms-balancing/reil_c6_rebuild_20261013": "f4384bb265ccd73ffc39cd4a43d7507014234bde"
+ }
+}
