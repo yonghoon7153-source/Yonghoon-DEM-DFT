@@ -7,7 +7,7 @@ letter: EX
 track: hyeokju-lzo
 channel: agy
 kind: prompt
-status: 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 · 사용자 12-01) · 꾸러미 ZIP 을 같이 올린다
+status: 보냄 · 회신 받음 2026-12-01 (agy 만 · GO 조건부 — `agy_EX_reply_hj01_video_script_2026_12_01.md` · 처분 `claude_EX_reconcile_hj01_video_script_2026_12_01.md`) · Codex 는 토큰이 열리면 (사용자 12-01)
 confidence: medium
 verificationStatus: unverified
 explored: false
