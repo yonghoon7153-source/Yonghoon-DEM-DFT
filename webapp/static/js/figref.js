@@ -7,23 +7,21 @@
  * 넣어둔 것. /api/paper/<pid> 응답의 figures 배열로 온다.
  *
  * 하는 일
- *   ① 본문 텍스트 노드를 훑어 Fig/Table/Scheme 참조를 <a class="figref"> 로 감싼다
- *      (코드·수식·기존 링크 안은 건드리지 않는다 — 파일명 `fig_3.png` 오염 방지)
+ *   ① 서버가 단 그림 참조 표지 (<span data-figref="키">) 를 <a class="figref"> 로 바꾼다
+ *      — 어느 그림인지 (키) 는 **서버가** 정한다 (webapp/data.py `_figref_key` · `figref_mark`).
  *   ② 마우스 올리기 / **드래그 선택** 둘 다에서 오른쪽 여백에 그림 팝업
  *   ③ 본문 끝에 그림 카드 목록 + 클릭하면 큰 창
+ *
+ * ⛔⛔ 2026-12-01 — 여기 있던 RE · keyOf (참조를 브라우저에서 파싱해 키를 정하던 것) 를 뺐다.
+ *   그림 주석은 서버 (_keys_in) 가 따로 판정해서 판정이 둘이었고, 장-항 번호 'Fig. 2-1' 을 여기는 f2 로 읽었다
+ *   (JPL 보고서 그림 키는 f2-1 — 본문 링크가 안 붙거나, Fig. 2 가 있으면 엉뚱한 그림에 붙었다).
+ *   이제 키 판정은 서버 한 곳이고 여기는 표지를 링크로 바꾸기만 한다 (marked.parse 금지와 같은 이유).
+ *   ⛔ 이 파일이 못 하는 것: 서버가 표지를 안 단 글 (코드 · 기존 링크 안 · 색인에 없는 키) 은 링크가 안 된다 — 일부러다.
  */
 (function (global) {
   "use strict";
 
-  // Fig. 5e / Figure 5(e) / Figs 2-3 / Table S3 / Scheme 1
-  var RE = /\b(Fig(?:ures?|s)?\.?|FIGS?\.?|Tables?|Schemes?)\s*\.?\s*\(?(S?\d{1,3})\)?([a-z](?:\s*[–—,\-]\s*[a-z])*)?(?![\w.])/g;
-  var SKIP = { CODE: 1, PRE: 1, A: 1, SCRIPT: 1, STYLE: 1, TEXTAREA: 1, BUTTON: 1 };
   var PANE_MIN = 340, PANE_MAX = 680;   // 여백 크기에 맞춰 이 사이에서 정해진다
-
-  function keyOf(word, num) {
-    var c = word.toLowerCase().charAt(0);
-    return (c === "t" ? "t" : c === "s" ? "s" : "f") + num.toUpperCase();
-  }
 
   var SRCLAB = { set: "Figure set", sec: "본문 절" };
   var BODY = null;                 // 링크화한 digest 본문 (점프 대상)
@@ -152,41 +150,23 @@
     };
   }
 
-  /* ① 본문 링크화 ------------------------------------------------------- */
+  /* ① 본문 링크화 — 서버 표지만 바꾼다 ----------------------------------------
+   *   서버 (data.py figref_mark) 가 렌더된 본문의 참조에 <span data-figref="키"> 를 달아 보낸다.
+   *   여기서는 키를 **정하지 않는다** — 그 표지를 예전과 같은 <a class="figref" data-fig> 로 바꿀 뿐이다.
+   *   색인 (figs) 에 없는 키면 바꾸지 않는다 (서버와 화면의 색인이 어긋났다는 뜻 — 엉뚱한 그림으로 잇지 않는다). */
   function linkify(root, index) {
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue || n.nodeValue.length < 4) return NodeFilter.FILTER_REJECT;
-        for (var p = n.parentNode; p && p !== root; p = p.parentNode)
-          if (SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var todo = [], n;
-    while ((n = walker.nextNode())) if (RE.test(n.nodeValue)) { RE.lastIndex = 0; todo.push(n); }
-    RE.lastIndex = 0;
     var hits = 0;
-    todo.forEach(function (node) {
-      var s = node.nodeValue, out = document.createDocumentFragment(), last = 0, m;
-      RE.lastIndex = 0;
-      while ((m = RE.exec(s))) {
-        var k = keyOf(m[1], m[2]);
-        if (!index[k]) continue;                      // 없는 그림은 링크 안 함
-        if (m.index > last) out.appendChild(document.createTextNode(s.slice(last, m.index)));
-        var a = document.createElement("a");
-        a.className = "figref";
-        a.setAttribute("data-fig", k);
-        a.setAttribute("role", "button");
-        a.setAttribute("tabindex", "0");
-        a.textContent = m[0];
-        out.appendChild(a);
-        last = m.index + m[0].length;
-        hits++;
-      }
-      if (!hits && last === 0) return;
-      if (last === 0) return;
-      if (last < s.length) out.appendChild(document.createTextNode(s.slice(last)));
-      node.parentNode.replaceChild(out, node);
+    [].slice.call(root.querySelectorAll("span[data-figref]")).forEach(function (s) {
+      var k = s.getAttribute("data-figref");
+      if (!index[k]) return;
+      var a = document.createElement("a");
+      a.className = "figref";
+      a.setAttribute("data-fig", k);
+      a.setAttribute("role", "button");
+      a.setAttribute("tabindex", "0");
+      a.textContent = s.textContent;
+      s.parentNode.replaceChild(a, s);
+      hits++;
     });
     return hits;
   }
@@ -484,17 +464,17 @@
         e.preventDefault(); pane.show(index[a.dataset.fig], a, true);
       }
     });
-    // 드래그(선택)로도 — 선택한 글자 안에 Fig 참조가 있으면 그 그림을 띄운다
+    // 드래그(선택)로도 — 선택 범위에 걸친 **첫 링크** (서버가 정한 키) 의 그림을 띄운다.
+    //   ⛔ 2026-12-01 전에는 선택한 글을 RE 로 다시 읽어 키를 따로 정했다 — 링크와 다른 그림이 뜰 수 있었다.
     bodyEl.addEventListener("mouseup", function () {
       var sel = window.getSelection();
-      if (!sel || sel.isCollapsed) return;
-      var t = String(sel).slice(0, 120);
-      RE.lastIndex = 0;
-      var m = RE.exec(t);
-      if (!m) return;
-      var rec = index[keyOf(m[1], m[2])];
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      var r = sel.getRangeAt(0), rec = null;
+      [].some.call(bodyEl.querySelectorAll("a.figref"), function (a) {
+        if (index[a.dataset.fig] && r.intersectsNode(a)) { rec = index[a.dataset.fig]; return true; }
+        return false;
+      });
       if (!rec) return;
-      var r = sel.getRangeAt(0);
       pane.show(rec, { getBoundingClientRect: function () { return r.getBoundingClientRect(); } }, true);
     });
 

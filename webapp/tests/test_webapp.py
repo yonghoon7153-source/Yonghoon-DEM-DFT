@@ -4368,6 +4368,98 @@ def test_figure_notes_keep_set_rows_split_escaped_pipes_and_skip_movies(tmp_path
         assert bogus not in n, f"⛔ 동영상 행이 그림 주석 {bogus} 로 붙었다"
 
 
+# ── 그림 참조 키는 서버 한 곳에서 (2026-12-01 · 장-항 번호 'Fig. 2-1') ──────────────────────────
+#   전에는 본문 링크를 브라우저 (figref.js RE · keyOf) 가, 그림 주석을 서버 (_keys_in) 가 따로 판정했고,
+#   둘 다 'Fig. 2-1' 을 f2 로 읽었다 (JPL D-101146 — 그림 키는 f2-1 · 링크도 주석도 안 붙었다).
+def _figref_paper(tmp_path, monkeypatch, keys, body):
+    """합성 litdb (논문 x · 그림 키 keys · 본문 body) — D.ROOT · D.LITDB 를 거기로 돌린다."""
+    lit = tmp_path / "litdb"
+    (lit / "papers").mkdir(parents=True)
+    fd = lit / "figures" / "x"
+    fd.mkdir(parents=True)
+    figs = []
+    for k in keys:
+        kind = {"t": "table", "s": "scheme"}.get(k[0], "figure")
+        fn = f"{ {'table': 'tab', 'scheme': 'sch'}.get(kind, 'fig') }_{k[1:]}.png"
+        (fd / fn).write_bytes(b"\x89PNG")
+        figs.append({"key": k, "kind": kind, "label": k[1:], "file": fn, "page": 1, "caption": f"cap {k}"})
+    (fd / "figures.json").write_text(json.dumps({"slug": "x", "figures": figs}), encoding="utf-8")
+    (lit / "papers" / "x.md").write_text(body, encoding="utf-8")
+    monkeypatch.setattr(D, "ROOT", tmp_path)
+    monkeypatch.setattr(D, "LITDB", lit)
+    c = A.app.test_client()
+    r = c.get("/api/paper/x")
+    assert r.status_code == 200, r.status_code
+    page = c.get("/paper/x")
+    assert page.status_code == 200, page.status_code
+    return r.get_json()["html"], page.get_data(as_text=True)
+
+
+_FIGREF_SPAN = re.compile(r'<span data-figref="([^"]+)">(.*?)</span>', re.S)
+
+
+def test_figref_chapter_item_links_to_its_own_key(tmp_path, monkeypatch):
+    """양성: 장-항 키 (f2-1 · t2-1) 가 있는 논문의 'Fig. 2-1' · 'Figure 2-2' · 'Table 2-1' 은 **그 키**에 잇는다.
+
+    서버가 표지를 단다 (/api/paper 와 /paper/<slug> 둘 다 · 같은 판정). 'Fig. 2' 는 종전대로 f2 ·
+    'Fig. 4-3에서' 처럼 한글 조사가 붙어도 잇는다 (JPL digest 실제 꼴).
+    """
+    body = ("# x\n\nAs Fig. 2-1 shows, and Figure 2-2 too. Table 2-1 lists them. "
+            "Fig. 4-3에서 특히 · plain Fig. 2 here.\n")
+    for html in _figref_paper(tmp_path, monkeypatch, ["f2-1", "f2-2", "t2-1", "f4-3", "f2"], body):
+        got = _FIGREF_SPAN.findall(html)
+        assert ("f2-1", "Fig. 2-1") in got and ("f2-2", "Figure 2-2") in got, got
+        assert ("t2-1", "Table 2-1") in got and ("f4-3", "Fig. 4-3") in got, got
+        assert ("f2", "Fig. 2") in got, f"⛔ 종전 'Fig. 2' → f2 길이 깨졌다: {got}"
+        assert ("f2", "Fig. 2-1") not in got and ("f2", "Fig. 2") == got[-1], got
+
+
+def test_figref_chapter_ref_without_chapter_keys_links_nowhere(tmp_path, monkeypatch):
+    """⛔음성: 장-항 키가 **없는** 논문의 'Figure 2-1' 은 아무 데도 안 잇는다 — f2 로 떨어지지 않는다.
+
+    종전 브라우저 판정은 'Figure 2' 까지만 읽어 f2 에 붙였다 (엉뚱한 그림). 복수 범위 'Figs. 2–4' · 'Figs 2-3' 와
+    en-dash 'Fig. 2–4' 는 종전대로 첫 번호 f2 다 · 코드 · 기존 링크 안 · 문장 끝 'Fig. 2.' 은 종전대로 안 잇는다.
+    """
+    body = ("# x\n\nFigure 2-1 shows A. Fig. 2-1a shows B. Figs. 2–4 show C. Figs 2-3 too. "
+            "Fig. 2–4 also. `Fig. 2` in code. [Fig. 2](http://example.org) link. End with Fig. 2.\n")
+    api_html, page_html = _figref_paper(tmp_path, monkeypatch, ["f2", "f3"], body)
+    for html in (api_html, page_html):
+        got = _FIGREF_SPAN.findall(html)
+        assert all("-" not in t for _k, t in got), f"⛔ 장-항 참조가 다른 키에 붙었다: {got}"
+        assert got == [("f2", "Figs. 2"), ("f2", "Figs 2"), ("f2", "Fig. 2")], got
+        assert "<code>Fig. 2</code>" in html and ">Fig. 2</a>" in html
+
+
+def test_figref_note_and_link_use_the_same_key(tmp_path, monkeypatch):
+    """양성: 그림 주석 (_keys_in · Figure set 표) 과 본문 링크 (figref_mark) 가 **같은 키**를 낸다 — 판정은 하나.
+
+    JPL digest 꼴: Figure set 첫 칸이 `[Fig. 2-1](../figures/…/fig_2-1.png)` 이다 (종전엔 주석이 f2 로 가서 버려졌다).
+    """
+    md = ("# x\n\n## Figure set\n| Fig | 내용 |\n|---|---|\n"
+          "| [Fig. 2-1](../figures/x/fig_2-1.png) | 외행성 목적지 사진 |\n| Table 2-1 | 요구 조건 목록 |\n| Figs. 4-5 | 범위 두 그림 |\n")
+    (tmp_path / "papers").mkdir()
+    (tmp_path / "papers" / "x.md").write_text(md, encoding="utf-8")
+    monkeypatch.setattr(D, "LITDB", tmp_path)
+    n = D.paper_figure_notes("x")
+    assert {"f2-1", "t2-1", "f4"} <= set(n) and "f2" not in n, sorted(n)
+    for t in ("Fig. 2-1", "Figure 2-2", "Table 2-1", "Fig. 2", "Fig. S3", "Scheme 1", "Figs. 2-4", "Fig. 2–4"):
+        note_key = D._keys_in(t)[0]
+        marked = _FIGREF_SPAN.findall(D.figref_mark(f"<p>see {t} here</p>", {note_key})[0])
+        assert marked and marked[0][0] == note_key, f"⛔ 주석 {note_key!r} 과 링크 {marked!r} 가 갈렸다 ({t!r})"
+
+
+def test_figref_js_does_not_parse_references():
+    """⛔음성 (정적 린트): figref.js 가 참조를 **다시 파싱해 키를 정하지 않는다** — 서버 표지 (data-figref) 만 쓴다.
+
+    두 곳에서 파싱하면 두 판정이 갈린다 (marked.parse 금지와 같은 이유 · 2026-12-01 장-항 번호에서 실제로 갈렸다).
+    """
+    src = _strip_comments((Path(A.__file__).parent / "static/js/figref.js").read_text(encoding="utf-8"))
+    assert "data-figref" in src, "⛔ figref.js 가 서버 표지를 안 읽는다"
+    bad = [p for p in (r"\bkeyOf\b", r"/\\b\(Fig", r"Fig\(\?:ures") if re.search(p, src)]
+    assert not bad, f"⛔ figref.js 에 참조 파서가 다시 생겼다: {bad}"
+    assert re.search(r"/\\b\(Fig", r"var RE = /\b(Fig(?:ures?|s)?/g;"), "검사기 자기점검 (양성 대조)"
+
+
 #: 그림 크로핑을 **못 만드는** digest — 원본 PDF 가 `litdb/inbox/` 에 없다.
 #:   ⛔ 이것은 "안 해도 된다" 가 아니라 **"지금 못 한다 + 왜"** 를 적는 자리다. 조용히 건너뛰면
 #:     다음 사람이 그림이 없는 줄도 모른다. 아래 시험이 **면제가 아직 필요한지** 직접 확인한다 —

@@ -6985,9 +6985,30 @@ def _file_concept_index() -> dict[str, list[dict]]:
 
 # digest 본문에서 그림별 주석 뽑기 — 그림을 눌렀을 때 "논문 캡션"과 함께
 #   "우리 digest 가 뭐라 썼나"를 같이 보여준다 (2026-08-06 1저자 요청).
+# ⛔⛔ 2026-12-01 — 그림 참조의 **키 판정은 서버 한 곳**이다 (`_figref_key`). 전에는 둘이었다: 본문 링크는 브라우저
+#   (figref.js 의 RE · keyOf) 가, 그림 주석은 여기 (_FIGREF_RE · _keys_in) 가 따로 판정했다. 장-항 번호 'Fig. 2-1'
+#   (JPL D-101146 · extract_figures 가 이제 키 f2-1 · fig_2-1.png 로 자른다) 을 둘 다 'Fig. 2' 로 읽어서 본문 링크는
+#   안 붙거나 (f2 가 없을 때) 엉뚱한 Fig. 2 에 붙고 (있을 때), Figure set 주석은 없는 키 f2 로 가서 버려졌다.
+#   이제 본문 링크는 렌더된 HTML 에 서버가 표지 (`figref_mark` · `<span data-figref="키">`) 를 달고, figref.js 는
+#   그 표지만 링크로 바꾼다 — 브라우저는 참조를 다시 파싱하지 않는다 (marked.parse 금지와 같은 이유: 파서가 둘이면 판정도 둘).
+#   장-항 = **단수** 키워드 + 번호 + 붙임표 (-, U+2010, U+2011) + 번호 (빈칸 없이) → 'f2-1'. 그 키가 그 논문 그림에 없으면
+#   **아무 데도 안 잇는다** (f2 로 떨어지지 않는다). 복수 'Figs. 2-4' · en-dash 'Fig. 2–4' 는 종전대로 첫 번호 (범위).
+_CHAP_HY = "-‐‑"
 _FIGREF_RE = re.compile(
-    r"\b(?:Fig(?:ures?|s)?\.?|FIGS?\.?|Tables?|Schemes?)\s*\.?\s*\(?(S?\d{1,3})\)?", re.I)
+    r"\b(?P<kw>Fig(?:ures?|s)?\.?|FIGS?\.?|Tables?|Schemes?)\s*\.?\s*\(?(?P<num>S?\d{1,3})"
+    r"(?:[" + _CHAP_HY + r"](?P<item>\d{1,3}))?\)?", re.I)
 _FIGTBL_HEAD = re.compile(r"^\s*\|\s*\**\s*(fig|그림|figure)\b", re.I)
+#: 본문 링크용 — figref.js 의 옛 RE 를 **그대로** 옮긴 것 (B) + 장-항 (A). 대소문자 구분 · 'Fig. 2.' · 'Fig. 3A' 처럼
+#:   번호 바로 뒤에 '.' · 영숫자가 오면 안 잇는다 (종전 브라우저 판정 그대로 — 주석 쪽 _FIGREF_RE 는 원래 더 너그럽다).
+#:   A 는 꼬리 검사를 정규식 밖 (`figref_mark`) 에서 한다 — 꼬리에서 떨어져도 그 자리를 B 에 넘기지 않으려고
+#:   ('Fig. 2-1.' 이 B 의 'Fig. 2' → f2 로 새지 않게). 낱말 경계는 JS 처럼 ASCII 로 본다 ('Fig. 2는' 의 한글 조사는 잇는다).
+_FIGLINK_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?P<akw>Figure|Fig|FIG|Table|Scheme)\.?\s*\.?\s*\(?(?P<anum>S?[0-9]{1,3})"
+    r"[" + _CHAP_HY + r"](?P<aitem>[0-9]{1,3})\)?(?:[a-z](?:\s*[–—,\-]\s*[a-z])*)?"
+    r"|(?<![A-Za-z0-9_])(?P<bkw>Fig(?:ures?|s)?\.?|FIGS?\.?|Tables?|Schemes?)\s*\.?\s*\(?(?P<bnum>S?[0-9]{1,3})\)?"
+    r"(?:[a-z](?:\s*[–—,\-]\s*[a-z])*)?(?![A-Za-z0-9_.])")
+#: 표지를 달지 않는 조상 — figref.js 의 옛 SKIP 그대로 (코드 · 수식 원문 · 기존 링크 안은 건드리지 않는다)
+_FIGREF_SKIP = frozenset(("code", "pre", "a", "script", "style", "textarea", "button"))
 
 
 def _kind_of(word: str) -> str:
@@ -6995,15 +7016,74 @@ def _kind_of(word: str) -> str:
     return "t" if w.startswith("tab") else ("s" if w.startswith("scheme") else "f")
 
 
+def _figref_key(kw: str, num: str, item: str | None = None) -> str:
+    """그림 참조 토큰 → 그림 키 ('f2' · 'tS1' · 'f2-1') — 본문 링크와 그림 주석이 **같이** 쓰는 하나뿐인 판정.
+
+    kw = 'Fig.' · 'Figure' · 'Figs.' · 'Table' · 'Scheme' … · num = '2' · 'S3' · item = 장-항의 항 ('1') or None.
+    장-항은 **단수** 키워드만 받는다 — 복수 ('Figs. 2-4' · 'Tables 2-3') 는 범위라 item 을 버리고 첫 번호다 (종전과 같다).
+    ⛔ 못 하는 것: 키가 그 논문에 있는지는 안 본다 (부르는 쪽이 색인과 맞춘다) · en-dash 'Fig. 2–1' 은 장-항으로 안 읽는다.
+    """
+    w = (kw or "").strip()
+    plural = w.rstrip(".:").lower().endswith("s")
+    return _kind_of(w) + num.upper() + (f"-{int(item)}" if item and not plural else "")
+
+
+def figref_mark(html: str, keys) -> tuple[str, int]:
+    """렌더된 digest HTML 의 그림 참조에 **표지**를 단다 → (html, 단 개수). 키 판정은 `_figref_key` 하나다.
+
+    표지 = `<span data-figref="f2-1">Fig. 2-1</span>` — figref.js 가 이것만 링크 (`a.figref`) 로 바꾼다.
+    keys = 그 논문 그림 키 (paper_figures 와 같은 목록) · 거기 없는 키는 표지를 안 단다 (종전 '없는 그림은 링크 안 함').
+    태그 밖 글만 본다 · `_FIGREF_SKIP` 조상 안은 안 본다 · 글은 엔티티를 푼 뒤 판정한다 (브라우저 텍스트 노드와 같은 글).
+    span 은 class 가 없어 figref.js 를 안 싣는 화면 (cascade · benchmarks 의 digest 뷰어) 에서는 그냥 글이다.
+    ⛔ 못 하는 것: 태그로 갈린 참조 ('**Fig.** 2') 는 못 잇는다 (종전 브라우저 판정과 같다) · `<script>` · 주석 속 '>글<' 은
+      가르지 못한다 (마크다운 렌더 조각에만 쓴다 · 완전한 HTML 문서에 쓰지 않는다).
+    """
+    import html as _h
+    keys = set(keys or ())
+    if not keys or not html:
+        return html, 0
+    parts = re.split(r"(<[^>]*>)", html)
+    depth, n = 0, 0
+    for i, part in enumerate(parts):
+        if i % 2:                                         # 태그
+            m = re.match(r"<\s*(/?)\s*([A-Za-z][A-Za-z0-9]*)", part)
+            if m and m.group(2).lower() in _FIGREF_SKIP and not part.rstrip(">").rstrip().endswith("/"):
+                depth = max(0, depth + (-1 if m.group(1) else 1))
+            continue
+        if depth or not part.strip():
+            continue
+        text = _h.unescape(part)
+        out, last, hit = [], 0, False
+        for m in _FIGLINK_RE.finditer(text):
+            if m.group("akw"):                             # 장-항 — 꼬리에 '.' · 영숫자가 붙으면 잇지 않되 자리는 넘기지 않는다
+                if text[m.end():m.end() + 1] and re.match(r"[A-Za-z0-9_.]", text[m.end()]):
+                    continue
+                k = _figref_key(m.group("akw"), m.group("anum"), m.group("aitem"))
+            else:
+                k = _figref_key(m.group("bkw"), m.group("bnum"))
+            if k not in keys:
+                continue
+            out.append(_h.escape(text[last:m.start()], quote=False))
+            out.append(f'<span data-figref="{_h.escape(k)}">{_h.escape(m.group(0), quote=False)}</span>')
+            last, hit = m.end(), True
+            n += 1
+        if hit:
+            out.append(_h.escape(text[last:], quote=False))
+            parts[i] = "".join(out)
+    return "".join(parts), n
+
+
 def _keys_in(text: str, default_kind: str = "f", bare: bool = False) -> list[str]:
     """문장 안의 그림 참조 → ['f3','tS1'] (부분 패널 a/b 는 본 그림으로 합친다).
 
     ⚠ bare 는 **Figure set 표 첫 칸에만** 쓴다(`1a,b`·`S2` 처럼 Fig 없이 번호만 적는 칸).
       소제목에까지 켜면 `### 1. 한 줄 요약` 이 Fig 1 로 붙는다 (2026-08-06 실측).
+    키는 `_figref_key` 가 정한다 (본문 링크와 같은 판정 · 2026-12-01) — 'Fig. 2-1' → f2-1 · 'Figs. 2-4' → f2.
+    ⛔ 못 하는 것: bare 칸의 '2-1' (키워드 없이 번호만) 은 종전대로 2 와 1 로 읽는다 (범위인지 장-항인지 글만으로 못 가른다).
     """
     out, pos = [], 0
     for m in _FIGREF_RE.finditer(text):
-        out.append(_kind_of(m.group(0).strip()) + m.group(1).upper())
+        out.append(_figref_key(m.group("kw"), m.group("num"), m.group("item")))
         pos = 1
     if not pos and bare:              # 'Fig' 없이 숫자만 적힌 표 첫칸 (예: `1a,b`, `S2`)
         out = [default_kind + n.upper() for n in re.findall(r"\bS?\d{1,3}", text)]

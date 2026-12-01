@@ -2017,10 +2017,14 @@ def api_paper(pid):
     #   `suspect` 로 두고 감싸지 않는다 — 실측 오탐 17/18 (deng2026 H₂O 흡착 −0.199 eV 등).
     #   감싸면 원장이 남의 논문으로 부풀고 "미결속 0" 이 더 그럴듯하게 틀린 수가 된다.
     html = md_html(p.read_text(encoding="utf-8", errors="ignore"), origin="external")
-    # 크로핑된 논문 그림 — 본문의 "Fig. 5e" 를 브라우저에서 링크로 바꿔 여백에 띄운다.
+    # 크로핑된 논문 그림 — 본문의 "Fig. 5e" 를 링크로 바꿔 여백에 띄운다.
+    # ⛔ 2026-12-01 — 어느 그림인지 (키) 는 **서버가** 정한다 (D.figref_mark · 그 논문 그림 색인과 맞춘다).
+    #   브라우저 (figref.js) 는 서버가 단 표지 (`span[data-figref]`) 만 링크로 바꾼다 — 판정이 둘이면 갈린다.
     # ⚠ rel 을 같이 준다 — 여백 메모(docnote.js)가 이 경로에 붙는다. papers/ 인지
     #   talks/ 인지는 **서버만 안다**. 화면이 papers/ 로 찍으면 발표덱 메모가 조용히 실패한다.
-    return jsonify({"id": pid, "html": html, "figures": D.paper_figures(pid),
+    figs = D.paper_figures(pid)
+    html = D.figref_mark(html, [f["key"] for f in figs])[0]
+    return jsonify({"id": pid, "html": html, "figures": figs,
                     "rel": p.relative_to(D.ROOT).as_posix()})
 
 
@@ -2044,13 +2048,16 @@ def paper_page(slug):
     md = p.read_text(encoding="utf-8", errors="ignore")
     title = D.md_title(split_frontmatter(md)[1], slug)   # 본문과 같은 판정 (머리말 · 주석 · 펜스 건너뜀)
     notice = D.paper_notice(slug)
+    figs = D.paper_figures(slug)
     return render_template(
         "paper.html", active="lit", title=D.title_plain(title),
         # ⚠ litdb 는 남의 문서다 — origin="external" (결속 매처가 우리 값으로 안 세게)
-        content=md_html(md, ("tables", "fenced_code", "toc"), origin="external"),
+        # 그림 참조 표지는 서버가 단다 (D.figref_mark · /api/paper 와 같은 판정 · 2026-12-01)
+        content=D.figref_mark(md_html(md, ("tables", "fenced_code", "toc"), origin="external"),
+                              [f["key"] for f in figs])[0],
         parent={"url": "/literature", "label": "문헌 · litdb"},
         paper_notice=notice, paper_rel=p.relative_to(D.ROOT).as_posix(),
-        figures=D.paper_figures(slug),
+        figures=figs,
         subtitle=f"litdb/papers/{slug}.md · digest 원문")
 
 
