@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """agc_li.py — W_ad Ag–C 층 계면 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤) **U 단계** (UMA + D3 · 모든 쌍 · 모든 겹침 위치) + **S0** bulk 격자 (DFT 고정셀 EOS).
 
-카드 db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json (개정 1–3) · 세부 사전등록 PREREG (아래 · sha256 결속) · 결정
-D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 (active) · 공존 예외 D-2026-12-01-gabia-uma-coexist-bsite-wad-u (러너가 검사).
+카드 db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json (개정 1–3) · 세부 사전등록 PREREG (아래 · sha256 결속 · 덧붙임 1 포함) · 결정
+D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-prereg-addendum1 (active) · 공존 예외 D-2026-12-01-gabia-uma-coexist-bsite-wad-u (러너가 검사).
 
     python3 tools/wad/agc_li.py --selftest                                         # 모의 계산기 (LJ) · 합성 원자료 · 음성 경로
     # S0 — kgy · QE GPU · 고정셀 EOS (사전등록 §8 S0) · 실행은 tools/doping/run_force_check_scf.sh
@@ -47,9 +47,12 @@ import build_aprime_interfaces as B          # noqa: E402
 SlabError = S.SlabError
 REPO = S.REPO
 PREREG = "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json"
-PREREG_SHA256 = "70bc49090e01708dd9f3aa0136aaa71c083593aae298a35225d9af7dfe4a1093"   # 비준 판 (83ecdabb · 2026-12-01)
+PREREG_SHA256 = "14bd1d4e2cac474f7436a2200fe1bdd3ba622b316531cf42fe09b8398bafc551"   # 비준 판 83ecdabb + 덧붙임 1 2bbf48e9 (사용자 비준 2026-12-01)
+# ⚠ 12-01: 덧붙임 1 을 사전등록에 적은 뒤 이 줄을 안 고쳐서 gabia 블록 1 · kgy S0 가 ③ 에서 멈췄다 (옛 결속 70bc4909 = 덧붙임 전 판) —
+#   결속된 파일을 고치면 이 줄과 selftest 를 **같은 커밋**에서 같이 본다.
 CARD = "db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json"
-DECISIONS_REQUIRED = ("D-2026-12-01-wad-agc-li-interfaces-prereg", "D-2026-12-01-wad-agc-li-interfaces-amend3")
+DECISIONS_REQUIRED = ("D-2026-12-01-wad-agc-li-interfaces-prereg", "D-2026-12-01-wad-agc-li-interfaces-amend3",
+                      "D-2026-12-01-wad-agc-li-prereg-addendum1")
 EXCEPTION_ID = "D-2026-12-01-gabia-uma-coexist-bsite-wad-u"
 SCHEMA_PLAN, SCHEMA_S0, SCHEMA_LAT = "wad_agc_li_plan/v1", "wad_agc_li_s0_plan/v1", "wad_agc_li_s0_lattice/v1"
 
@@ -69,7 +72,8 @@ G10_CH_MAX, G10_HLI_MIN, G10_CC_MAX = 1.25, 1.8, 1.6
 G11_TOL_J, G12_TOL_J = 0.05, 0.02
 SLIP_A = 0.2                                  # §5 미끄러짐 라벨
 D0 = {"Li-S": 2.6, "Li-Cl": 2.6, "Li-P": 2.6, "Li-C": 2.4, "Li-adLi": 2.6, "Li-Ag": 2.7, "Li-Li": 2.43}   # §4 d₀ 시작
-D0_E2_SCAN, D0_E1_OPEN = 2.3, 2.6             # ⚠ 사전등록에 없다 — E2 = scan_record 의 2.3 · E1 = 질문 (권고 2.6 · LPSCl 접촉과 같은 값)
+D0_E2_SCAN, D0_E1_OPEN = 2.3, 2.6             # 덧붙임 1 ② (비준) — E2 = scan_record 의 2.3 · E1 2.6 (LPSCl 접촉과 같은 값) · 시작값이고 이완이 정한다
+B1L_A_SE = {"Li": 20, "P": 4, "S": 18, "Cl": 4}   # 덧붙임 1 ① (비준) — B1 Li 바깥 2 층 SE = 46 원자 · 중성 (사전등록 §1 의 '48 · Li₂₂' 는 전하 +2 오기)
 ADLI_H_A = 1.8                                # B6 흡착 Li 높이 시작 (scan_record B6 두께 8.5 = 흑연 6.7 + 1.8) — 이완이 정한다
 B1_D_SCAN = tuple(round(1.4 + 0.2 * k, 2) for k in range(12))        # §6 B1 U: 1.4–3.6 Å · 0.2 Å · 12 점
 POISSON_PTS = (-0.03, -0.02, -0.01, 0.0, 0.01, 0.02, 0.03)           # §4 포아송 7 점 ±3 %
@@ -1873,6 +1877,8 @@ PREREG_TEXT_CHECKS = (   # (이 코드 값, 사전등록 본문에 있어야 하
     (K_SPACING == 0.20, "ceil(|b_i| / 0.20 Å⁻¹)"),
     (D0 == {"Li-S": 2.6, "Li-Cl": 2.6, "Li-P": 2.6, "Li-C": 2.4, "Li-adLi": 2.6, "Li-Ag": 2.7, "Li-Li": 2.43}, "Li–S 2.6 · Li–Cl 2.6 · Li–P 2.6 · Li–C 2.4 (흡착 Li 2.6) · Li–Ag 2.7 · Li–Li 2.43"),
     (LI_LAYERS == {"110": 5, "100": 7, "111": 11}, "\"Li(110)\": \"5 층"),
+    (D0_E1_OPEN == 2.6 and D0_E2_SCAN == 2.3, "d₀ = 2.6 Å (E1) · 2.3 Å (E2)"),          # 덧붙임 1 ②
+    (sum(B1L_A_SE.values()) == 46 and B1L_A_SE["Li"] == 20, "46 원자 Li₂₀P₄S₁₈Cl₄"),     # 덧붙임 1 ①
     (GAMMA_N["110"] == (5, 7, 9, 11, 13) and GAMMA_N["100"][-1] == 17 and GAMMA_N["111"][-1] == 25, "(110) 5–13 · (100) 7–17 · (111) 11–25 층"),
     (CH_A == 1.09, "C–H 1.09 Å 시작"),
     (REG_N == 3, "3×3 균일 격자"),
@@ -1932,7 +1938,7 @@ def _selftest(quick=False):
     for ok, phrase in PREREG_TEXT_CHECKS:
         ck(f"상수 ↔ 사전등록 문구 '{phrase[:40]}'", ok and phrase in txt, phrase)
     st = decision_states(DECISIONS_REQUIRED + (EXCEPTION_ID,))
-    ck("결정 셋 (사전등록 · 개정 3 · 공존 예외) 이 원장에서 active", all(v == "active" for v in st.values()), st)
+    ck("결정 넷 (사전등록 · 개정 3 · 덧붙임 1 · 공존 예외) 이 원장에서 active", all(v == "active" for v in st.values()), st)
     with tempfile.TemporaryDirectory() as T:
         os.makedirs(os.path.join(T, "db", "properties")); os.makedirs(os.path.join(T, "db", "governance"))
         open(os.path.join(T, PREREG), "w", encoding="utf-8").write(txt.replace("0.15", "0.16", 1))
@@ -2068,7 +2074,7 @@ def _selftest(quick=False):
         nat = {p: js[f"{p}__r00"]["n_atoms"] for p in ("B2", "B3", "B4", "B5", "B5ctl", "B6", "B7", "B8b", "E1", "E2")}
         nat.update({"B1s": js["B1s__A"]["n_atoms"] + js["B1s__B"]["n_atoms"], "B1l": js["B1l__A"]["n_atoms"] + js["B1l__B"]["n_atoms"]})
         want_n = {"B1s": 121, "B1l": 109, "B2": 204, "B3": 171, "B4": 210, "B5": 219, "B5ctl": 35, "B6": 227, "B7": 98, "B8b": 88, "E1": 178, "E2": 76}
-        ck("원자 수 = 사전등록 §3 표준 (B1 Li 바깥만 109 = SE 46 + Li 63 — 사전등록 '48 · Li₂₂' 는 전하 +2 셈 · 질문)", nat == want_n, nat)
+        ck("원자 수 = 사전등록 §3 표준 (B1 Li 바깥만 109 = SE 46 + Li 63 — 덧붙임 1 ① 이 '48 · Li₂₂' 오기를 고침)", nat == want_n, nat)
         vac = [js[k]["meta"]["box"]["vacuum_bound_A"] for k in js if js[k]["meta"].get("role") == "bound"]
         ck("붙은 상태 진공 ≥ 15 Å (G3 ①) · 모든 위치", vac and min(vac) >= 15.0, min(vac) if vac else None)
         mask_ok, sto_ok, near_ok = True, True, True
@@ -2107,7 +2113,7 @@ def _selftest(quick=False):
         b6 = read(_jpath(run, "B6__A", "start.extxyz"))
         ck("B6: 흡착 Li 8 = C 144 / 18 · 맨 위", Counter(b6.get_chemical_symbols()) == Counter({"C": 144, "Li": 8}) and all(
             s != "Li" or z > b6.get_positions()[:, 2].max() - 0.01 for s, z in zip(b6.get_chemical_symbols(), b6.get_positions()[:, 2])))
-        ck("B1 Li 바깥 A = Li₂₀P₄S₁₈Cl₄ (전하 0 · se_sym_slab.build_slab n_layers=2)", Counter(read(_jpath(run, "B1l__A", "start.extxyz")).get_chemical_symbols()) == Counter({"Li": 20, "P": 4, "S": 18, "Cl": 4}))
+        ck("B1 Li 바깥 A = Li₂₀P₄S₁₈Cl₄ (전하 0 · se_sym_slab.build_slab n_layers=2)", Counter(read(_jpath(run, "B1l__A", "start.extxyz")).get_chemical_symbols()) == Counter(B1L_A_SE))
         ck("next_jobs: 다음 = P1 (고립 · γ) 먼저 · 값 없는 id 만", ready and all(js[r]["phase"] == "P1" for r in ready[:5]), ready[:5])
         vr = verify(run)
         ck("verify: 파일 sha · 기본 모형 다시 만들기 바이트 같음", not vr["mismatch"] and vr["rebuilt_compared"] > 100, vr)
