@@ -1,0 +1,108 @@
+{
+ "slug": "li2026_insitu_em_mwcnt_contact_transport",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-01",
+ "sources": [
+  "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. (a) Schematic and (b) the corre- sponding equivalent electrical circuit for in situ measurement of electrical con- tact resistance across a vdW contact between two 1D samples in SEM. (c) SEM image and (d) I–U curve of a representative test between vdW con- tact of two MWCNTs. (e) SEM image and (f) I–U curve of electrical resistance measurement of individual MWCNTs.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.1,
+    78.2,
+    410.6,
+    491.5
+   ],
+   "w": 1553,
+   "h": 1723,
+   "dpi": 300,
+   "src": "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf",
+   "blank": 0.659,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. [(a)–(f)] Real-time SEM images of contact morphologies before and after rotating the SEM stage with corresponding extracted electrical contact resistance. (g) Contribution of the contact, MWCNT-1, and MWCNT-2 to the total electrical resistance for different contact morphologies. Dependence of (h) electrical contact resistance and (i) overlapping area of the two MWCNTs in SEM image on the crossing angle between two MWCNTs.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    50.4,
+    548.6,
+    392.6
+   ],
+   "w": 2286,
+   "h": 1427,
+   "dpi": 300,
+   "src": "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf",
+   "blank": 0.534,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. (a) Averaged electrical contact resistance of the first and second tests, which shows a 70.5% reduction. [(b) and (c)] SEM images showing the strength of the vdW contact by the Joule heating.",
+   "rotated_deg": 0,
+   "bbox": [
+    40.3,
+    78.2,
+    290.6,
+    195.8
+   ],
+   "w": 1044,
+   "h": 491,
+   "dpi": 300,
+   "src": "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf",
+   "blank": 0.504,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. (a) SEM image of two MWCNTs in apparent contact but still forming an open circuit. TEM images of representative structural imperfections in MWCNTs from the same batch: (b) diameter fluctuation and axial bending, leading to lattice distortion and non-uniform electronic pathways; (c) surface attachments and particulate residues acting as scattering centers; (d) interlayer disorder and wall distortion disrupting the continuity of the conductive graphitic network; and (e) surface amorphous carbon attachments hindering direct electronic coupling at CNT–CNT junctions and increasing contact resistance.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.1,
+    524.6,
+    552.6,
+    650.5
+   ],
+   "w": 2128,
+   "h": 526,
+   "dpi": 300,
+   "src": "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf",
+   "blank": 0.479,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

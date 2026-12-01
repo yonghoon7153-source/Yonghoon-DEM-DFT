@@ -1,0 +1,658 @@
+{
+ "slug": "xu2026_dem_cnt_polymer_composite_conductivity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-01",
+ "sources": [
+  "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+  "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Workflow of the coupled morphology-conductivity simulation framework. Randomly distributed fillers are generated using Python scripts, evolved through controlled orientation or MD/LAMMPS simulations, converted into interparticle conductance matrices, and solved as equivalent resistor networks using Jacobi iteration.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    503.0,
+    547.1,
+    688.3
+   ],
+   "w": 2072,
+   "h": 773,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.883,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Percentage of cross-boundary conductive pathways to the total number of conductances during shear deformation for pure CNT and CNT/CB hybrid composites. The quantitative analysis was performed using the filler morphologies corresponding to the simulations shown in Figure 10. When the cross-boundary conductances count below 5% of the total number of conductances, the simulation domain is considered sufficiently representative for conductivity analysis.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    226.6,
+    547.8,
+    677.8
+   ],
+   "w": 2075,
+   "h": 1881,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Evolution of CNT waviness during long-time MD relaxation for a 1 vol.% CNT system in a 5 × 5 × 5 μm3 simulation domain. Long-time relaxation broadens the CNT waviness distribution and produces curved, entangled CNT morphologies comparable to experimentally observed CNT structures (the step 9 result, which corresponds the experimental waviness range mostly, is used for the electrical calculation in the present study).",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.9,
+    547.1,
+    384.2
+   ],
+   "w": 2072,
+   "h": 1294,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.806,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Distance-dependent inter-particle resistance model used for conductive filler interactions. Different electrical transport mechanisms are considered according to the surface separation distance between adjacent conductive particles, including particle penetration, tunneling conduction, neck formation, and polymer-dominated insulation. The corresponding resistance evolution is described as a function of inter-particle distance using characteristic cutoff values for each conduction regime31.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    282.8,
+    547.8,
+    677.8
+   ],
+   "w": 2075,
+   "h": 1647,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.956,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Figure 5. (A) Schematics of the discrete elements and the equivalent circuit of the fiber-like additive network; (B) equivalent circuit modeling between the boundary and connected nodes; schematic percolation states of the CNT network: (C-1) disconnected, (C- 2) partially connected, and (C-3) fully connected.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.9,
+    547.1,
+    395.9
+   ],
+   "w": 2072,
+   "h": 1343,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.917,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Comparison between simulated CNT morphology and TEM observations of CNT/polymer composites. (a) the simulated microstructure generated using the DEM-MD framework reproduces the curved and entangled CNT morphology in a 5 µm-scale simulation box; (b) transmission electron microscopy (TEM) image with 100 nm scale bar36.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    508.1,
+    547.1,
+    688.3
+   ],
+   "w": 2072,
+   "h": 752,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.419,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Comparison between simulated and experimental electrical conductivity of CNT/polymer composites20 as a function of CNT volume fraction. The DEM-based conductivity model reproduces the experimentally observed percolation behavior and conductivity increase with increasing CNT content. The predicted percolation threshold is approximately 0.5 vol.%.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.9,
+    547.1,
+    377.2
+   ],
+   "w": 2072,
+   "h": 1265,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.936,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Figure 8. CNT morphologies with different orientation constraints relative to the reference direction, which is also the electrical conduction direction. (A-1) 5.73° range of varying fiber orientation, (A-2) 31.4°, (A-3) 68.2°. Highly aligned CNT configurations exhibit reduced electrical conductivity due to limited inter-fiber contact, whereas broader orientation distributions promote conductive network formation and stabilize conductivity. The electrical conductivity regarding to the fiber orientation range is demonstrated in (B).",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.9,
+    547.1,
+    356.6
+   ],
+   "w": 2072,
+   "h": 1179,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.826
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 10,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Morphological evolution of CNT/CB/polymer composites under varying CB loading and shear deformation. The upper row shows three-dimensional filler networks with increasing CB content, while the lower row shows projected CNT alignment under increasing shear deformation. The schematic on the right illustrates CB-induced local bridging and CNT bending.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    479.4,
+    547.1,
+    688.3
+   ],
+   "w": 2072,
+   "h": 871,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.516
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 11,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Influence of CB concentration on the evolution of electrical conductivity under shear deformation. Simulations were performed at a fixed CNT content of 1 vol.% with varying CB concentrations from 0 to 0.3 vol.%. Increasing CB content shifts the conductivity enhancement toward larger shear deformation, indicating that CB particles hinder the formation of effective long- range CNT conductive pathways at low deformation levels.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.8,
+    547.1,
+    359.2
+   ],
+   "w": 2072,
+   "h": 1190,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.925,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 12,
+   "file": "fig_11.png",
+   "caption": "Figure 11. Evolution of CNT orientation distribution under shear deformation. Increasing shear deformation progressively reduces the orientation angle distribution of CNTs, indicating enhanced filler alignment along the shear direction. The violin plot represents the statistical distributions of CNT orientation angles at different deformation levels.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.9,
+    547.1,
+    389.5
+   ],
+   "w": 2072,
+   "h": 1316,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.732
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 13,
+   "file": "fig_12.png",
+   "caption": "Figure 12. Evolution of CNT alignment under shear deformation for different CB concentrations. Increasing shear deformation enhances CNT alignment along the shear direction, whereas increasing CB concentration suppresses the alignment process and reduces the overall orientation factor of the conductive network.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    73.8,
+    547.1,
+    364.5
+   ],
+   "w": 2072,
+   "h": 1212,
+   "dpi": 300,
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1: demonstration of different interactions between the nodes 40 The generated three-dimensional representative volume element (RVE) based on these defi- 41 nitions is shown in Fig. 1. 42 LAMMPS code: 43 pair_style lj/cut 25.0 44 pair_modify shift yes 45 pair_coeff 1 1 0.3 10.0 46 special_bonds lj 0.0 0.0 0.0 47 bond_style harmonic 48 bond_coeff 1 100.0 15.0 49 angle_style harmonic 50",
+   "rotated_deg": 0,
+   "bbox": [
+    54.9,
+    356.7,
+    511.5,
+    547.2
+   ],
+   "w": 1904,
+   "h": 795,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.947,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2: an relative error development of the Jacobi Iteration 174 Python code: 175 for i in range(used_cores): 176 nested_dict[i]=[] 177 try: 178 nested_dict[i] = 179 G[(num_task//used_cores+1)*i:(num_task//used_cores+1)*(i+1)][:] 180 param_dict.update({i: 181 list(range((num_task//used_cores+1)*i,(num_task//used_cores+1)*(i+1))) 182 }) 183 except IndexError: 184 nested_dict[i]=G[(num_task//used_cores+1)*i:num_task][:] 185",
+   "rotated_deg": 0,
+   "bbox": [
+    49.3,
+    278.6,
+    514.7,
+    561.8
+   ],
+   "w": 1940,
+   "h": 1181,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.925,
+   "viewed": true,
+   "viewed_how": "2026-12-01 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1. three conductance regimes between particles (4) 73 : Contact conductance (here , typically – ) 74",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    398.0,
+    515.0,
+    748.3
+   ],
+   "w": 1938,
+   "h": 1460,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.936,
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      50.0,
+      398.0,
+      515.0,
+      748.3
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 8,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Date of Fig. 2 198 waviness step 1 step 2 step 3 step 4 step 5 step 6 step 7 step 8 step 9 0-0.175 0 0 0 0 0 0 0 0 0 0.185 0 0 0 0 0 0 0 0 0.0188 0.195 0 0 0 0 0 0 0 0 0.0264 0.205 0 0 0 0 0 0 0 0 0.0377 0.215 0 0 0 0 0 0 0 0 0.102 0.225 0 0 0 0 0 0 0 0 0.277 0.235 0 0 0 0 0 0 0 0 0.719 0.245 0 0 0 0 0 0 0 0 1.07 0.255 0 0 0 0 0 0 0 0 3.09 0.265 0 0 0 0 0 0 0 0 7.00 0.275 0 0 0 0 0 0 0 0 10.1 0.285 0 0 0 0 0 0 0 0 27.5 0.295 0 0 0 0 0 0 0 0 19.2 0.305 0 0 0 0 0 0 0 0 19.3 0.315 0 0 0 0 0 0 0 0 5.91 0.325 0 0 0 0 0 0 0 0 3.16 0.335 0 0 0 0 0 0 0 0.00377 0.618 0.345 0 0 0 0 0 0 0 0.0264 0.233 0.355 0 0 0 0 0 0 0 0.0904 0.0102 0.365 0 0 0 0 0 0 0 0.286 0.00566 0.375 0 0 0 0 0 0 0 1.06 0 0.385 0 0 0 0 0 0 0 3.98 0 0.395 0 0 0 0 0 0 0 15.7 0 0.405 0 0 0 0 0 0 0 34.4 0 0.415 0 0 0 0 0 0 0 29.4 0 0.425 0 0 0 0 0 0 0 12.2 0 0.435 0 0 0 0 0 0 0 2.52835 0 0.445 0 0 0 0 0 0 0 0.309 0 0.45",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    113.0,
+    515.0,
+    294.1
+   ],
+   "w": 1938,
+   "h": 756,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.538,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      50.0,
+      113.0,
+      515.0,
+      294.1
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 10,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Date of Fig. 3 199 Exp Sim CNT vol. % El. conductivity [S/m] CNT vol. % El. conductivity [S/m] 1.59E-01 1.01E-08 2.00E-01 2.76E-07 5.05E-01 5.03E-03 3.00E-01 3.32E-07 6.00E-01 1.01E-01 4.00E-01 4.18E-06 6.70E-01 1.04E+00 5.00E-01 8.81E-04 8.40E-01 1.03E+01 6.00E-01 1.81E-02 1.01E+00 1.07E+02 7.00E-01 9.14E-01 8.00E-01 6.89E+00 9.00E-01 1.02E+02 1.00E+00 2.51E+02 1.10E+00 4.03E+02 1.20E+00 7.87E+02 1.30E+00 1.10E+03 1.40E+00 1.81E+03",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    67.0,
+    515.0,
+    189.4
+   ],
+   "w": 1080,
+   "h": 3009,
+   "dpi": 167,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.6,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      50.0,
+      294.1,
+      515.0,
+      760.0
+     ]
+    },
+    {
+     "page": 9,
+     "bbox": [
+      50.0,
+      67.0,
+      515.0,
+      770.0
+     ]
+    },
+    {
+     "page": 10,
+     "bbox": [
+      50.0,
+      67.0,
+      515.0,
+      189.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 10,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Date of Fig. 7 200 Rigid linear Orientation range [°] El. conductivity [S/m] 5.71 0.416 11.3 0.789 16.7 1.25 21.8 1.31 26.6 1.17 31.0 1.12 36.9 0.661 42.0 0.457 50.2 0.268 54.5 0.109 60.9 0.0627 68.2 0.0427 72.6 0.0359 80.0 0.228 90.0 0.0258",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    189.4,
+    515.0,
+    443.6
+   ],
+   "w": 1938,
+   "h": 1060,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.591,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      50.0,
+      189.4,
+      515.0,
+      443.6
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 10,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Date of Fig. 8 201 202 203",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    443.6,
+    515.0,
+    727.0
+   ],
+   "w": 1938,
+   "h": 1182,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.651,
+   "parts": [
+    {
+     "page": 10,
+     "bbox": [
+      50.0,
+      443.6,
+      515.0,
+      727.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 11,
+   "file": "tab_S6.png",
+   "caption": "Table S6. Date of Fig. 10 204 Herman orientation factor [-] shear de- formation [-] 1% CNT 0.1% CB / 1% CNT 0.2% CB / 1% CNT 0.3% CB / 1% CNT 0.0 2.68E-04 6.55E-04 1.04E-03 1.43E-03 0.1 -4.72E-06 1.01E-03 2.02E-03 3.04E-03 0.2 7.87E-04 1.97E-03 3.15E-03 4.34E-03 0.3 2.83E-03 3.52E-03 4.21E-03 4.90E-03 0.4 5.94E-03 5.67E-03 5.40E-03 5.13E-03 0.5 1.01E-02 8.41E-03 6.74E-03 5.07E-03 0.6 1.52E-02 1.18E-02 8.29E-03 4.83E-03 0.7 2.13E-02 1.56E-02 9.92E-03 4.25E-03 0.8 2.81E-02 1.98E-02 1.15E-02 3.21E-03 0.9 3.58E-02 2.50E-02 1.42E-02 3.41E-03 1.0 4.42E-02 3.11E-02 1.81E-02 5.06E-03 1.1 5.32E-02 3.82E-02 2.31E-02 8.01E-03 1.2 6.28E-02 4.60E-02 2.91E-02 1.22E-02 1.3 7.30E-02 5.45E-02 3.59E-02 1.74E-02 1.4 8.36E-02 6.36E-02 4.37E-02 2.37E-02 1.5 9.46E-02 7.34E-02 5.21E-02 3.09E-02 1.6 1.06E-01 8.37E-02 6.13E-02 3.90E-02 1.7 1.18E-01 9.44E-02 7.12E-02 4.79E-02 1.8 1.30E-01 1.06E-01 8.16E-02 5.75E-",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    67.0,
+    515.0,
+    228.6
+   ],
+   "w": 1938,
+   "h": 674,
+   "dpi": 300,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.516,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      50.0,
+      67.0,
+      515.0,
+      228.6
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 12,
+   "file": "tab_S7.png",
+   "caption": "Table S7. Date of Fig. 12 205 206 References 207 1. X. Zhao, Y. Nie, H. Li, H. Wu, Y. Gao, L. Zhang, Percolated network of mixed nano- 208 particles with different sizes in polymer nanocomposites: A coarse-grained molecular 209 dynamics simulation. Materials 14, 3301 (2021). DOI: 10.3390/ma14123301 210 2. N. Iwaoka, K. Hagita, H. Takano, Multipoint segmental repulsive potential for entan- 211 gled polymer simulations with dissipative particle dynamics. J. Chem. Phys. 149, 212 114901 (2018). DOI: 10.1063/1.5046755 213 3. C. Luo, J.-U. Sommer, Coding coarse grained polymer model for LAMMPS and its 214 application to polymer crystallization. Comput. Phys. Commun. 180, 1382–1391 215 (2009). DOI: 10.1016/j.cpc.2009.02.012 216 4. J. Bartels, J.-P. Jürgens, E. Kuhn, V. Ploshikhin, Effects of curvature and alignment of 217 carbon nanotubes on the electrical conductivity of carbon nanotube-reinfo",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    67.0,
+    515.0,
+    366.4
+   ],
+   "w": 1661,
+   "h": 2998,
+   "dpi": 257,
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "blank": 0.722,
+   "parts": [
+    {
+     "page": 11,
+     "bbox": [
+      50.0,
+      228.6,
+      515.0,
+      767.0
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      50.0,
+      67.0,
+      515.0,
+      366.4
+     ]
+    }
+   ],
+   "recrop": "2026-12-01 메인 세션: 캡션이 표 아래인 양식 — 캡션 경계로 다시 자름 (도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다). 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS3",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  },
+  {
+   "key": "fS4",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p5"
+   ]
+  },
+  {
+   "key": "fS5",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "fS6",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "fS7",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  },
+  {
+   "key": "fS8",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p10"
+   ]
+  },
+  {
+   "key": "fS9",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "fS10",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p11"
+   ]
+  },
+  {
+   "key": "fS11",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": []
+  },
+  {
+   "key": "fS12",
+   "why": "끝 번호 — 본문이 Fig. S12 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p12"
+   ]
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "above_adjacent": 6,
+   "below_adjacent": 3,
+   "caption_below": true
+  }
+ ]
+}
