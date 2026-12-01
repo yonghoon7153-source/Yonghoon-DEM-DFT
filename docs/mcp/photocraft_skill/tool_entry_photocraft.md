@@ -173,6 +173,8 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocol
 | Q5 | MCP 쓰임 | 탐색 · 미리보기만 · 최종 산출 = CLI `run` + action JSON · 등록 = 로컬 범위 · `~/pc_work/in` · `out` |
 | Q6 | MCP 권한 | 읽기 도구만 자동 허용 · 쓰기 · 명령 도구는 매번 묻기 |
 
+✅ **1저자 12-01 *"다 권고대로"*** — Q1–Q6 위 권고 그대로.  다음 = 1저자 PC 설치 블록 (Windows MSI · §4-2 · 확인 시험 §6 · 안전 규칙 §7) · 클라우드 소스 빌드는 그대로 하지 않음.
+
 ---
 
 ## 부록 A. 자동화 면 역설계 (근거)
