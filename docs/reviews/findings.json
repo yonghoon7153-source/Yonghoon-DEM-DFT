@@ -18925,6 +18925,16 @@
    "opened_in": "docs/mcp/README.md",
    "title": "litdb Claude API 준비 블록에서 PC 폴더 (~/litdb-api) 가 이미 있는지 확인하지 않고 git clone 다음에 git sparse-checkout set 줄을 이어 줌 — clone 은 건너뛰고 set 이 기존 작업 트리에서 돎",
    "note": "영향 0 (기존 sparse 목록이 같은 네 폴더 · 작업 트리 깨끗 · 1저자 출력으로 확인) · 교훈 = PC 에 줄 블록은 대상 폴더가 있으면 멈추게 (test -e … && 멈춤) 짠다"
+  },
+  {
+   "id": "SELF-210",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Wad Stage 8 내부 반박 리뷰 (독립 조수 · Codex 아님 · 12-01 밤) → 메인 세션 확인 (helper 시험)",
+   "opened_in": "docs/collab/claude_to_agy/20261201-2200_intake-wad-p2errata-delta.md",
+   "title": "Wad 코어 Stage 1–5 접촉 면적비 (파우치 3.20 % · 몰드 71.24 % 등) 를 12-01 19:30 · 22:00 대조에서 '같다' 로 통과시킴 — 값을 낸 함수 (jkr_contact_radius_lammps) 를 같은 잘못된 인자 (δ · 맞는 것은 δ·R*) 로 다시 불러 셈해 정의 결함을 못 잡음",
+   "note": "두 쪽지에 정정 표지 (같은 커밋) · 다시 계산 = agy 실무 (회신 패킷 [P1-S8-0]) · G_DEM · σ_max 는 영향 없음 · 교훈 = 값을 낸 함수로 다시 세는 대조는 정의를 검사하지 않는다 → 알려진 답 (무하중 a0) 시험으로 함수 자체를 먼저 본다 (규율 ⑤ 와 같은 꼴) · 닫는 조건 = 다시 계산한 면적비 반입 + 우리 독립 계산 대조"
   }
  ]
 }
