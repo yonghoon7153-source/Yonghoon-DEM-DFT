@@ -15360,7 +15360,7 @@
    "title": "우주배터리 K1 — LPSCl (comp1) 부피 열팽창 α̅_V · 고전 UMA 등방 NPT · 기획 창 −20 … 60 °C (253.15–333.15 K)",
    "statement": "카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json 이 정의다 — α̅_V = 배치 평균 (n_c = 3 · 담금질 · 같은 배치를 모든 온도에) 의 ln⟨V⟩ 대 T 가중 최소제곱 기울기 · 창 안 5 점 (253.15–333.15 K · 20 K) · 2×2×2 · 모양 고정 · P_ext 0 (운동 항 포함 총압) · 불확도 max(σ_within, σ_between) · 목표 σ ≤ 5×10⁻⁶ K⁻¹ · 길이는 파일럿의 잡음 성질만 보는 규칙 (200–600 ps) · 게이트 G0–G9 (UMA 정적 EOS 대 DFT · 앙상블 요동–압축률 · NVT 길 일치 · 크기 · DFT 응력 대조 · QHA 양자 비) · 고전 · 담금질 배치 · 모델 값이라 실제 물질 α 가 아니고 citable false.",
    "rationale": "허브 §8 K1–K2 의 첫 빈칸 (α(T) 는 우리 값이 없고 문헌 소환값만) · 묶음 3 시나리오 B 가 α(T) 대신 분해 부피 변화를 대리로 쓴다 · 사용자 12-01 ⏭ 차례 ② 'K1 α(T) 보고량 카드 §1–3'.",
-   "decision_state": "proposed",
+   "decision_state": "active",
    "record_kind": "estimand",
    "results_seen": false,
    "card": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json",
@@ -15402,8 +15402,27 @@
      "state": "proposed",
      "by": "사용자 (우주배터리 · 1저자 = 사용자)",
      "note": "사용자 2026-12-01 *'kgy는 지금 dem-mpm이 쓰고 있어 · 나머지는 권고대로 해 그리고 agy 반박을 한번 더 받으면 좋을듯'* → 확인 칸 ①–⑧ 결정 (④ = gabia 하나 · 나머지 권고대로) · 비준은 agy 2 차 반박 (FA) 처분 뒤"
+    },
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자 (우주배터리 · 1저자 = 사용자)",
+     "note": "사용자 2026-12-01 (AskUserQuestion) K1 '비준 (Recommended)' — agy EY · FA (⚑보조) 처분 · 개정 1 · 2 · 확인 칸 ①–⑧ (④ = gabia 하나) 그대로 · 결과 전 · 계산 0 건"
     }
-   ]
+   ],
+   "amendments_folded": [
+    "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json (⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영)"
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T08:06:06Z",
+    "commit": "fce56dbb3a167a7960025c29c108f6d043e9eaf1",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 (AskUserQuestion) K1 '비준 (Recommended)' — agy EY · FA (⚑보조) 처분 · 개정 1 · 2 · 확인 칸 ①–⑧ (④ = gabia 하나) 그대로 · 결과 전 · 계산 0 건",
+    "decision_digest": "sha256:e520dd77329bb80155c646699c4b25c1453f1fa9d6509ee6f84c019be24f1dc6"
+   }
   },
   {
    "id": "D-2026-12-01-wad-agc-li-interfaces-prereg",
@@ -15771,6 +15790,72 @@
     "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
     "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · 12 단계 결과 0 건): 운영값 '권고대로 비준 (Recommended)' · 기계·순서 'gabia 빈 뒤 (원래 순서)' · 비용 상한 '230 GPU-h 로 (Recommended)'",
     "decision_digest": "sha256:fea49057c7d937a5d356b4548258797d4cdeb0e054c82c2508f1a9b9ba3e0e20"
+   }
+  },
+  {
+   "id": "D-2026-12-01-wad-agc-li-prereg-addendum1",
+   "schema_version": 2,
+   "kind": "amendment",
+   "scope": "interface.adhesion.agc_li",
+   "slot": "wad_agc_li_prereg_addendum1_tool_gaps",
+   "applies_to": {
+    "systems": [
+     "ag",
+     "li",
+     "lpscl",
+     "li2s",
+     "li3p",
+     "licl",
+     "graphite"
+    ],
+    "tasks": [
+     "w_ad_agc_li_interfaces"
+    ],
+    "methods": [
+     "uma-s-1p1-omat+d3bj",
+     "qe-pbe+d3bj"
+    ],
+    "use_cases": [
+     "internal"
+    ]
+   },
+   "title": "W_ad Ag–C|Li 세부 사전등록 덧붙임 1 (결과 전) — 도구를 만들다 나온 빈칸 · 오류 다섯 · S0 = kgy (DEM-MPM 옆)",
+   "statement": "사전등록 키 '⏩_덧붙임_1_도구_빈칸_2026_12_01 (결과 전 · 계산 0 건)' 이 내용이다 — 결과 전 · 계산 0 건.",
+   "rationale": "U 단계 도구 (agc_li.py) 가 사전등록을 코드로 옮기며 오기 하나 (B1 전하 +2) 와 빈칸 넷을 찾았다 — 결과 전에 박는다.",
+   "decision_state": "active",
+   "record_kind": "amendment",
+   "results_seen": false,
+   "card": "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json",
+   "amends": "D-2026-12-01-wad-agc-li-interfaces-prereg",
+   "track": {
+    "name": "W_ad (DEM 협업)",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자",
+     "note": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · 계산 0 건): 사전등록 빈칸 · 오류 다섯 '권고대로 (Recommended)' · kgy S0 'DEM-MPM 옆에서 지금'"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon",
+    "timestamp": "2026-12-01T08:06:06Z",
+    "commit": "fce56dbb3a167a7960025c29c108f6d043e9eaf1",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 (AskUserQuestion · 결과 전 · 계산 0 건): 사전등록 빈칸 · 오류 다섯 '권고대로 (Recommended)' · kgy S0 'DEM-MPM 옆에서 지금'",
+    "decision_digest": "sha256:49d61ad54f95ae71f228bfcda73e60d848964913ddd39058ad317fda40fe9ffb"
    }
   }
  ]
