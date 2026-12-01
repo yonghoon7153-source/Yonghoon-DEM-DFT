@@ -6,7 +6,7 @@
   "machine": "kgy (RTX 3090 · 공유 기계)",
   "track": "운영 (계산 결과 · 값 변화 없음)",
   "citable": false,
-  "status": "DRY 대기 — 사용자 kgy 붙여넣기 (DRY · worktree 점검) → 지울 것 확정 → 실제 블록",
+  "status": "✅ 끝 — 사용자 kgy 실행 2026-12-01 · 파동함수 219.6 GB + 옛 worktree 14 개 · 92 → 61 % (여유 78 → 348 GB) · 남길 파일 없어진 것 0",
   "절차": "kb/methodology/qe_disk_reclaim_2026_09_12.md — 파동함수만 지운다 · .out · charge-density · data-file-schema.xml · NEB .dat/.path 는 남긴다",
   "앞_기록": "db/properties/kgy_disk_reclaim_2026_11_09.json (소유 범위 = ~/work 전체 + 저장소 사본 · 홈의 나머지는 안 건드림)",
   "요청_사용자_원문": [
@@ -30,5 +30,13 @@
     "CEI cei_gap_1027": "11-09 에는 판독 전이라 뺐다 · 출력은 11-02 회수 (db/raw/cei_product_gap_2026_10_27/kgy_results_1102) · 판독은 출력 · DOS 파일 · 전하밀도로 한다 (nscf 다시도 전하밀도에서) — 권고: 켠다 (INCLUDE_CEI=1)",
     "li3n_dft · Yonghoon-DEM-DFT/tmp (7 월)": "11-09 '사용자 판단 전엔 그대로' · 미완 출력 · 짝 출력 없음 때문에 일반 규칙이 건너뛴다 — 지우려면 닫힘 목록에 넣는다 (파동함수만 · 전하밀도 · 출력은 남음)",
     "b2o3_site_dft_2026_11_23": "sp_read_v2.json 아직 회수 안 함 (b2o3 런로그) — 이 도구는 json · 출력을 안 지운다 · 회수는 따로"
+  },
+  "사용자_결정": "CEI 포함 (권고 · 사용자가 INCLUDE_CEI=1 그대로 실행) · 7 월 것 (li3n_dft · Yonghoon-DEM-DFT/tmp) · pip 캐시는 그대로",
+  "결과": {
+    "출처": "사용자 붙여넣기 2026-12-01 (kgy · 실제 블록 · DRY 아님)",
+    "파동함수": "지움 219.6 GB (4,223 파일) — cei_gap_1027 97.36 · b2o3_site_dft_2026_11_23 69.54 · hj_s2a_1116 22.29 · hj_s2a_zro2_1117 16.33 · hj_md0_1117 14.05 (전부 '끝남' = 짝 QE 출력 JOB DONE · 미수렴 없음) · 건너뜀 45.5 GB (64 단위 · 미완 출력 · 짝 출력 없음) · 남겨야 할 출력·전하밀도 284 개 중 없어진 것 0 ✓ · 목록 kgy ~/reclaim_wfc_2026_12_01.log",
+    "worktree": "지움 14 / 14 (git worktree remove · 거부 0 · prune) — 지우기 전 DRY 에서 전부 바뀐·새 파일 0 · HEAD 가 origin friendly 에 있음 · 쓰는 프로세스 0 · 크기 합 ≈ 65.9 GB",
+    "df_뒤": "/dev/nvme0n1p2 916G · 사용 522G · 여유 348G · 61 % (전: 여유 78 GB · 92 %)",
+    "남은_일": "b2o3 sp_read_v2.json 회수 (이 정리와 무관 · 지워지지 않음) · DEM 쪽은 사용자가 DEM 세션과"
   }
 }
