@@ -3,7 +3,7 @@ title: cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙
 date: 2026-12-01
 updated: 2026-12-01
 tags: [cascade, space-battery, bundle3c, bvlain, bvse, prereg, paste-blocks, gabia]
-status: 도구 · 봉인 1 단계 커밋 (결과 전 · ⑦ 계산 0 건 · 기준 물질 · 산물 bvlain 0 건) · 지금 = gabia 블록 1 (구조 받기) · 블록 1b (lock venv) · 나중 = 봉인 최종 → 원장 → 블록 2 · 3
+status: 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0 건) → 덧붙임 2 (가 · 두 셀 대조 해당 없음) 도구 커밋 · 지금 = 최종 봉인 v2 (여기) → 원장 → gabia 블록 2R (보관 · 류 다시 · 기준 물질 다시) → 블록 3
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -18,6 +18,79 @@ evidenceScope: single-source
 트랙 우주배터리 · cascade (1저자 = 사용자). 카드 `db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json` (⏩ 개정 1 = EZ 반영) ·
 결정 `D-2026-12-01-cascade-bundle3c-space` (active). 처분표 `kb/reviews/claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md`.
 **결과 전** — 이 노트 · 봉인 · 블록 어디에도 ⑦ · τ · E_xD 값이 없다. 기준 물질 · 산물은 아직 bvlain 에 들어가지 않았다 (selftest 는 가짜 토이 KLiTe · K2LiP 만).
+
+## ⏩ 12-01 저녁 — 기준 물질 단계가 G6 에서 멈춤 → 덧붙임 2 (가) · 다시 돌리기 (지금은 이 절)
+
+**무슨 일 (문 상태 필드만 · τ · E 값은 안 봤다 · 이 노트에도 없다)** — gabia 블록 2 (`--classify` 통과 · 산물 64 · 구조 27 → `--refs`) 가 커밋 df274d3fb 로 들어왔다.
+τ 기록: 두 셀 대조 Li3N · Li6PS5Cl · Li3PO4 ok · **Li2S · LiF 는 Niggli 셀이 §3b 초셀 덮음 검사를 못 지나 (덮음 9.91 · 9.43 Å < r_cut 10 Å) Niggli 실행을 안 함 (G6-coverage)** ·
+결정론 같음 · g6.ok 거짓 → G3 판정 안 함 · ok_for_products 거짓 · 산물 실행 0 건. 원인은 bvlain `_scale_cell` 의 배수 근사가 60° 원시 셀 (fcc 계열) 에서 몇 % 덜 덮는 것으로 보인다.
+카드 틈 — §3b 는 '못 덮으면 표준 관용 셀로 바꾼다' · §4 G6 는 '다섯을 두 셀로 돌려 |ΔE_3D| ≤ 0.02' 라서 그 둘을 같이 못 지킨다.
+
+**사용자 2026-12-01 저녁 '가로 해'** (결과 전 · 산물 계산 0 건 · 문 상태만 보고 정함) → 덧붙임 `db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json`
+(결정 `D-2026-12-01-cascade-bundle3c-space-addendum2` — 원장 항목은 조정자가 적는다 · 카드 파일은 sha 로 묶여 안 고친다):
+- Niggli 셀이 §3b 덮음을 못 지나는 기준 물질은 두 셀 대조 **'해당 없음 (§3b 관용 셀)'** — 기준 물질로도 산물로도 같은 관용 셀 하나만 쓰므로 셀 선택 차이가 들어올 수 없다.
+- Niggli 셀이 덮는 기준 물질은 두 셀 대조 필수 · 모두 |ΔE_3D| ≤ 0.02 eV · 대조할 수 있는 기준 물질이 0 이면 멈춘다.
+- 나머지 G6 (실제 간격 ≤ 0.10 Å · 실제로 쓴 셀의 덮음 · k 번째 이웃 ≥ 6 Å · k = 200 · 결정론) 는 모든 구조에 그대로 — 해당 없음이 실제로 쓴 셀의 실패를 가리지 않는다.
+- 해당 없음 목록 · 사유 · 한계 문장 (**'상자 (셀 선택) 독립은 기준 물질 5 중 3 에서만 보였다'** — 다시 돈 τ 기록의 수를 그대로) 을 τ 기록 · 판독에 싣는다.
+
+**도구 바뀐 것** (브랜치 3c-g6-addendum2 · sha256 은 아래 표):
+- 러너 `tools/cascade/product_bvse_bvlain.py` — `refs_judge` 해당 없음 (Niggli 행이 실제로 G6-coverage · 덮음 기록 거짓 · 규칙 셀 관용일 때만 · 관용 행 status ok · 덮음 ok 필수 · 기록이 서로 안 맞으면 멈춤 · 대조 0 이면 멈춤 · 화면 문장에 E 값 없음) ·
+  `cell_check_summary` (대조한 · 해당 없음 · 한계 문장) · 새 단계 `--archive_attempt RUN --name attempt<N>_<설명>` (G6 로 멈춘 τ 만 · 산물 0 건일 때만 · 덮어쓰기 없음 · 파일 해시를 보관 기록 · manifest · SHA256SUMS 에) ·
+  τ 가 있으면 `--refs` 는 보관 안내와 함께 거부 · `--classify` 다시 = 보관된 시도의 류 (류 · 산화수 · 표 밖 음이온) 와 같아야 (다르면 멈춤) ·
+  원장은 정확한 자리 `ratification.prereg_seal_final_sha256` 만 본다 (덧붙임 1 의 7) · 최종 봉인이 덧붙임 1 · 2 sha256 을 묶고 그 파일이 지금도 같아야 시작.
+- 판독기 `tools/cascade/analyze_cathode_reactivity.py` — G0 가 보관 기록 (실행 번호 · 보관 기록 해시 · 옮긴 파일 해시 · G6 로 멈춘 τ) 을 확인한 뒤 보관된 옛 실행을 빼고 지금 시도만 본다 ·
+  해당 없음 요약 · 한계 문장을 판독 (`G6_refs.cell_check_summary` · `limits` · 결론) 에 · `--bundle3c_seal_finalize` 에 `--addenda` (덧붙임 sha256 · 카드 sha256 대조) · `--supersedes` (옛 최종 봉인 기록).
+- classes.json 은 다시 쓰지 않고 다시 정한다 — 1 차 시도 classes.json 은 옛 최종 봉인 sha256 에 묶여 있어 새 봉인에서는 러너가 받지 않는다 (봉인 규칙). 그래서 보관한 뒤 새 봉인으로 `--classify` 를 다시 하고 1 차 시도 류와 같은지 기계로 본다.
+
+| 파일 | sha256 |
+|---|---|
+| `tools/cascade/product_bvse_bvlain.py` | `6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8` |
+| `tools/cascade/analyze_cathode_reactivity.py` (B3C 구역 `b9d4247471c04d9b…`) | `ee9e2c96dd541d272e5cacb280cab50ca09f09dc76e91262c7e1e0b166e98bef` |
+| `tools/cascade/bundle3c_axis7_mutations.py` | `f2c5c74370089dbb30ef352814721f2deb162ab9d3226612d8119d7ebc29771f` |
+| `db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json` | `86504990d851d9959c1c021e76e47a13bad7b0acbd76a21295a663e29ff6598f` |
+| `db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json` (그대로) | `ba078d502bbb4e35b072cb8bd7ad451d01c6adb4c1df3ca8ca793128cc997d16` |
+
+시험 (이 세션 · 토이 · 가상 원자료): 러너 selftest **78/78** (lock venv) · 순수 33/33 (Python 3.11 · 3.13) · 판독기 3C **41/41** · 구조 받기 17/17 (그대로) · 깨기 **122/122 빨강 (러너 63 · 판독기 45 · 구조 받기 14 — 첫 전수 120/122 에서 가려진 음성 둘 (보관 덮어쓰기 · 보관 실행 번호) 을 따로 세운 시험을 더해 그 가족 18/18 을 다시)**
+(새 · 바뀐 함수 — `refs_judge` · `archive_main` · `class_view` · `classify_main` · `seal_check` · `addenda_problems` · `ledger_check` · `refs_main` · `b3c_g0_invocations` · `b3c_addenda_records` · `b3c_seal_finalize` · `b3c_readout` — 를 포함한 전수) ·
+과거 마감 재현 `--bundle1_repro` 다른 곳 0 (V2O5 · Sb2O5 · SiO2) · `--bundle2` 판독 다른 곳 0 · CSV 같음 · 실제 1 차 시도 사본으로 보관 → 류 다시 마른 실행 (BVAnalyzer 만 · bvlain 없음) = 1 차 시도 류와 같음.
+
+### 봉인 — 최종 봉인 v2 (여기 · 조정자 · 1 단계는 그대로 쓴다)
+
+1 단계 봉인 (`prereg_seal_stage1_2026_12_01.json` · 72bd5827…) 의 받기 계획 · 류 ①–④ · 문 통과 목록은 바뀌지 않았다 — 바뀐 것은 도구 해시 · 덧붙임이라 **finalize 만 다시** 한다
+(새 1 단계는 필요 없다 · 러너는 최종 봉인의 `tools_sha256` 만 본다). 이 브랜치가 올라간 판에서 (도구 해시가 gabia 가 돌릴 판과 같아야 한다):
+
+```bash
+D=db/inputs/cascade_bundle3c_space_2026_12_01; python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal_finalize --seal db/inputs/cascade_bundle3c_space_2026_12_01/prereg_seal_stage1_2026_12_01.json --seal_sha256 72bd5827c025d1e6502dae3669c45684e1393a1e2bf927abc67fabab3669bce3 --fetch_log db/raw/cascade_axes_bundle3c_2026_12_01/fetch_log.json --addenda db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json,db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json --supersedes db/inputs/cascade_bundle3c_space_2026_12_01/prereg_seal_final_2026_12_01.json --out $D/prereg_seal_final_v2_2026_12_01.json
+```
+
+→ 찍힌 sha256 을 원장 결정 `D-2026-12-01-cascade-bundle3c-space` 의 **`ratification.prereg_seal_final_sha256` 자리에 바꿔 넣는다** (러너는 이 자리만 본다 · 옛 3eb09d08… 는 다른 키로 옮겨 기록만) ·
+덧붙임 2 결정 항목을 원장에 · 커밋 · 푸시 → 아래 블록 2R 의 `SEALH` 에 그 값을 넣어 드린다. 같은 입력이면 같은 바이트다 (`finalized` 시각을 안 적는다 · 도구 해시 · 덧붙임 해시만 바뀐다).
+
+### 블록 2R — gabia (봉인 v2 가 원장에 들어간 뒤 · lock venv CPU · ≈ 3–5 분 · 값은 화면에 없음)
+
+```bash
+B=claude/friendly-meitner-lldvar; W=/data/work/wt_3c_axis7; V=/data/work/bvse_venv_3c; RUN=db/raw/cascade_axes_bundle3c_2026_12_01; D=db/inputs/cascade_bundle3c_space_2026_12_01; SEALF=$D/prereg_seal_final_v2_2026_12_01.json; SEALH=<최종 봉인 v2 sha256 — 조정자가 넣는다>
+( echo "== ① 판 받기 (같은 worktree 에서 받고 바꾼다 · FETCH_HEAD 는 worktree 마다)" && git -C $W fetch -q origin $B && git -C $W checkout -q --detach FETCH_HEAD && git -C $W log --oneline -1 | cut -c1-100 \
+ && echo "== ② 지문 (러너 · 덧붙임 2 · 최종 봉인 v2 — 이 블록이 쓰는 것만)" && ( cd $W && printf '%s\n' "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8  tools/cascade/product_bvse_bvlain.py" "86504990d851d9959c1c021e76e47a13bad7b0acbd76a21295a663e29ff6598f  db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json" "$SEALH  $SEALF" | sha256sum -c - ) \
+ && echo "== ③ 러너 selftest — 검사용 (가짜 토이만 · ≈ 30 초 · run 아님)" && $V/bin/python -I $W/tools/cascade/product_bvse_bvlain.py --selftest | tail -1 | tee /dev/stderr | grep -q "✅" \
+ && echo "== ④ 1 차 시도 보관 (classes · refs · τ · selftest 로그 → RUN/attempt1_g6_stop_2026_12_01/ · 덮어쓰기 없음 · 해시 기록)" && ( cd $W && $V/bin/python -I tools/cascade/product_bvse_bvlain.py --archive_attempt $RUN --name attempt1_g6_stop_2026_12_01 ) \
+ && echo "== ⑤ 류 다시 (새 봉인 · 1 차 시도 류와 같아야 — 다르면 멈춘다)" && ( cd $W && $V/bin/python -I tools/cascade/product_bvse_bvlain.py --classify $RUN --seal $SEALF --seal_sha256 $SEALH ) \
+ && echo "== ⑥ 기준 물질 다시 (해당 없음 = §3b 관용 셀 · 줄마다 status 만)" && mkdir -p /data/work/runs && ( cd $W && $V/bin/python -I tools/cascade/product_bvse_bvlain.py --refs $RUN --seal $SEALF --seal_sha256 $SEALH 2>&1 | tee /data/work/runs/b3c_refs_r2.log | tail -4 ) \
+ && echo "== ⑦ τ 기록 해시 (값 아님 · 다음 블록 3 에 넣는다)" && sha256sum $W/$RUN/tau_record.json | cut -c1-64 \
+ && echo "== 끝 — 위 출력 전체를 돌려준다 · 다음 = 푸시 줄" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
+- ④ 는 τ 기록이 G6 불통과 · 산물 0 건일 때만 된다 (아니면 거부 · 아무것도 안 옮긴다). 두 번 붙여넣어도 같은 이름이면 거부한다 — ④ 가 이미 끝났으면 ④ 줄만 빼고 ⑤ 부터.
+- ⑥ 의 끝 줄은 `G6 ⭕/⛔ · G3 ⭕/⛔ · 산물 단계 열림/닫힘` 과 `τ 기록 sha256` 뿐이다 (τ · E 값은 파일에만). G6 가 또 멈추면 그 사유 줄을 돌려준다 (다시 보관 → 새 시도 번호).
+
+### 푸시 줄 — gabia (블록 2R 뒤 · 받기 → 얹기 → 푸시 · 푸시가 맨 끝 · 인증을 묻는다)
+
+```bash
+cd /data/work/wt_3c_axis7 && git add db/raw/cascade_axes_bundle3c_2026_12_01 && git commit -q -m "cascade bundle 3C: reference stage rerun under addendum 2 (attempt 1 archived in RUN, classes re-derived and equal, tau record sealed before any product run)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_01QtbBQvJTvwH5CtkzA6CTzs" && git fetch -q origin claude/friendly-meitner-lldvar && git rebase -q FETCH_HEAD && git push origin HEAD:claude/friendly-meitner-lldvar
+```
+
+그 다음 블록 3 (산물 · `--products ... --tau_sha256 <τ 기록 sha256>`) 은 τ 기록이 푸시된 뒤 조정자가 값을 넣어 낸다 (아래 '블록 2 · 3 — 꼴만' 의 블록 3 꼴 그대로 · 봉인은 v2).
 
 ## 순서 (카드 §3b 순서_봉인) — 지금 붙여넣는 것 · 나중
 
@@ -43,6 +116,8 @@ evidenceScope: single-source
 - 판독 (`--bundle3c` · bvlain 없음) 은 여기서도 된다 (pymatgen 2026.3.23 venv = gabia uma env 와 같은 판).
 
 ## 도구 (이 노트와 같은 커밋 · 블록이 sha256 을 대조한다)
+
+> ⏩ 이 표 · 아래 블록 1 · 1b 는 **1 차 판 기록** (커밋 a32d6e198 · 최종 봉인 v1 3eb09d08…) — 지금 판 도구 해시 · 블록은 위 '12-01 저녁' 절.
 
 | 파일 | 무엇 | sha256 |
 |---|---|---|
@@ -165,3 +240,4 @@ watch -n 30 'cd /data/work/wt_3c_axis7 && tmux ls 2>/dev/null | grep b3c; /data/
 - 구조 받기가 실제 MP 에서 도는지는 gabia 에서만 안다 (여기는 MP 에 닿지 않는다) — 가짜 MP 대리로 길만 시험했다.
 - bvlain 의 eV 가 softBV 프로그램 척도와 같은지 · τ 를 장벽으로 읽는 법은 없다 (카드 개정 1 의 1 — 홉 수 줄 없음).
 - 원장 (`db/governance/decisions.json`) · `kb/open_items.md` 는 이 작업에서 고치지 않았다 — 최종 봉인 해시 · 진행 표시는 다음 세션.
+- 셀 선택 독립 (G6 두 셀 대조) 은 Niggli 셀이 r_cut 을 덮는 기준 물질에서만 보인다 (덧붙임 2 · 1 차 시도 문 상태로 5 중 3) — 해당 없음 물질 (Li2S · LiF) 의 E_3D 는 관용 셀 한 셀 값이다.

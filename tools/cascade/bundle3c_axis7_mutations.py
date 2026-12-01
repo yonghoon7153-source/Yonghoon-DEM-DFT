@@ -65,14 +65,50 @@ M = [
     ("runner", "두 셀 대조 0.02 eV", '    return d <= SETTINGS["ref_cell_check_dE3D_eV"] + 1e-12, d', "    return True, d"),
     ("runner", "결정론 (첫 기준 물질 두 번)", '            if not same:\n                g6["problems"]', '            if False:\n                g6["problems"]'),
     # ── 러너: 봉인 · lock · 순서 ──
-    ("runner", "원장 비준 칸 봉인 해시", '    if seal_sha not in json.dumps(x.get("ratification") or {}, ensure_ascii=False):', "    if False:"),
+    ("runner", "원장 비준 칸 봉인 해시 (정확한 자리)", '    if (x.get("ratification") or {}).get(LEDGER_SEAL_FIELD) != seal_sha:',
+     '    if seal_sha not in json.dumps(x.get("ratification") or {}, ensure_ascii=False):'),
+    ("runner", "원장 비준 칸 봉인 해시 (있어야)", '    if (x.get("ratification") or {}).get(LEDGER_SEAL_FIELD) != seal_sha:', "    if False:"),
     ("runner", "러너 sha = 봉인", '    if (seal.get("tools_sha256") or {}).get(SELF_REL) != want:', "    if False:"),
     ("runner", "설정 = 봉인", '    if seal.get("settings") != SETTINGS:', "    if False:"),
     ("runner", "pip freeze = lock", "    if fz != LOCK_SHA256:", "    if False:"),
     ("runner", "bvlain 파일 해시", "    bad = sorted(k for k in BVLAIN_FILES if got[k] != BVLAIN_FILES[k])", "    bad = []"),
     ("runner", "fetch_log 통과", '        if fl.get("ok") is not True or fl.get("same_mp_version") is not True:', "        if False:"),
     ("runner", "류는 한 번 (classify 순서)", '    for nm in ("classes", "refs", "tau", "products"):', "    for nm in ():"),
-    ("runner", "τ 는 한 번", '    if (run_dir / FILES["tau"]).exists() or (run_dir / FILES["products"]).exists():', "    if False:"),
+    ("runner", "τ 는 한 번 (τ 있으면 거부)", '    if (run_dir / FILES["tau"]).exists():\n        raise Refuse("tau_record.json 이 이미 있다', '    if False:\n        raise Refuse("tau_record.json 이 이미 있다'),
+    ("runner", "산물이 있으면 기준 물질 안 돌림", '    if (run_dir / FILES["products"]).exists():\n        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 다시 봉인',
+     '    if False:\n        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 다시 봉인'),
+    # ── 덧붙임 2 (G6 해당 없음 · refs_judge) ──
+    ("runner", "해당 없음 = Niggli 덮음 실패일 때만", '        if rule_mode == "conventional" and nig_short:', '        if rule_mode == "conventional":'),
+    ("runner", "Niggli 덮음 실패 = status + 덮음 기록", '        nig_short = nig.get("status") == "G6-coverage" and (nig.get("coverage") or {}).get("ok") is False',
+     '        nig_short = nig.get("status") == "G6-coverage"'),
+    ("runner", "해당 없음: 실제로 쓴 셀 덮음", '            if used.get("status") != "ok" or (used.get("coverage") or {}).get("ok") is not True:', '            if used.get("status") != "ok":'),
+    ("runner", "해당 없음: 실제로 쓴 셀 검사", '            if used.get("status") != "ok" or (used.get("coverage") or {}).get("ok") is not True:', "            if False:"),
+    ("runner", "대조할 기준 물질 0 → 멈춤", "    if refs and not app:", "    if False:"),
+    ("runner", "규칙 셀 · 덮음 기록 맞음", '            if rule_mode == "conventional" or nig_short:\n                g6["problems"].append(f"{n}: Niggli 덮음 기록',
+     '            if False:\n                g6["problems"].append(f"{n}: Niggli 덮음 기록'),
+    ("runner", "두 행 규칙 셀 같음", '        if rule_mode not in ("niggli", "conventional") or rr["conventional"].get("rule_cell") != rule_mode:',
+     '        if rule_mode not in ("niggli", "conventional"):'),
+    ("runner", "τ 는 규칙 셀 값", "        rule = rr[rule_mode]", '        rule = rr["niggli"]'),
+    ("runner", "한계 문장 (대조 수)", '        "limit": f"상자 (셀 선택) 독립은 기준 물질 {len(refs)} 중 {len(app)} 에서만 보였다',
+     '        "limit": f"상자 (셀 선택) 독립은 기준 물질 {len(refs)} 중 {len(refs)} 에서만 보였다'),
+    # ── 보관 (--archive_attempt) · 다시 정한 류 ──
+    ("runner", "보관 이름 꼴", '    if not re.fullmatch(r"attempt\\d+_[a-z0-9_]+", str(name or "")):', "    if False:"),
+    ("runner", "보관 덮어쓰기 금지", "    if dest.exists():\n        raise Refuse(f\"{name} 이 이미 있다", "    if False:\n        raise Refuse(f\"{name} 이 이미 있다"),
+    ("runner", "보관: 산물이 돈 뒤 금지", '    if (run_dir / FILES["products"]).exists():\n        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 보관',
+     '    if False:\n        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 보관'),
+    ("runner", "보관: G6 로 멈춘 τ 만", '    if (tau.get("g6") or {}).get("ok") is not False or tau.get("ok_for_products") is not False:\n        raise Refuse("τ 기록이 G6 불통과',
+     '    if False:\n        raise Refuse("τ 기록이 G6 불통과'),
+    ("runner", "보관: 파일 옮김", "        (run_dir / f).rename(dest / f)", "        pass"),
+    ("runner", "보관: manifest 기록", '    manifest_add(run_dir, {"step": "archive_attempt", "name": name,', '    (lambda *a: None)(run_dir, {"step": "archive_attempt", "name": name,'),
+    ("runner", "보관: 실행 번호 묶음", '    idx = [i for i, x in enumerate(invs) if x.get("step") != "archive_attempt" and i not in done]', "    idx = []"),
+    ("runner", "보관: SHA256SUMS", "    n = write_sums(run_dir)\n    print(f\"보관", "    n = 0\n    print(f\"보관"),
+    ("runner", "다시 정한 류 = 보관 류", '            if class_view(json.loads(pc.read_text(encoding="utf-8"))) != class_view({"items": items, "products": prods}):', "            if False:"),
+    ("runner", "류 비교에 산화수 포함", '    v = {"items": {k: [c.get("class"), c.get("oxidation_states"), c.get("anions_outside_table")] for k, c in (cl.get("items") or {}).items()},',
+     '    v = {"items": {k: [c.get("class")] for k, c in (cl.get("items") or {}).items()},'),
+    # ── 덧붙임 결속 (seal_check) ──
+    ("runner", "봉인이 덧붙임을 묶는다", "        prob += addenda_problems(seal, addenda_root)", "        prob += []"),
+    ("runner", "덧붙임 빠짐", '        if a is None:\n            prob.append(f"봉인에 덧붙임', '        if False:\n            prob.append(f"봉인에 덧붙임'),
+    ("runner", "덧붙임 파일 해시", '        elif not (root / rel).is_file() or sha256_file(root / rel) != a.get("sha256"):', "        elif False:"),
     ("runner", "산물: τ 해시", "    if sha256_file(tp) != tau_sha:", "    if False:"),
     ("runner", "산물: G3 · G6 가 열었나", '    if tau.get("ok_for_products") is not True:', "    if False:"),
     ("runner", "τ 기록 전 행 버리기", '        ok = (r.get("tau_record_sha256") == tau_sha and str(r.get("started_utc", "")) >= tau_created',
@@ -125,6 +161,22 @@ M = [
      "            if False:"),
     ("reader", "G6 k 번째 이웃 다시 보기", '            if km is None or km < B.SETTINGS["kth_min_A"] or r.get("k") not in (B.SETTINGS["k"], B.SETTINGS["k_fallback"]):', "            if False:"),
     ("reader", "문 통과 목록 = 봉인", '    G["gate_pass_list"] = {"ok": gp_now["sha256"] == (seal.get("gate_pass") or {}).get("sha256"),', '    G["gate_pass_list"] = {"ok": True,'),
+    # ── 판독기: 보관 반영 G0 · 해당 없음 · 덧붙임 결속 ──
+    ("reader", "G0 보관 반영 실행만", "    invs, archived, aprob = b3c_g0_invocations(invs_all, run_dir)", "    invs, archived, aprob = invs_all, set(), []"),
+    ("reader", "G0 보관 문제 싣기", "    g0 += aprob", "    g0 += []"),
+    ("reader", "보관: 실행 번호 검사", '        if not isinstance(idx, list) or any((not isinstance(j, int)) or j >= i or j < 0 or j in archived or invs[j].get("step") == "archive_attempt" for j in idx):',
+     "        if not isinstance(idx, list):"),
+    ("reader", "보관: 기록 파일 해시", '        if not ar.is_file() or _b3c_sha(ar) != x.get("archive_record_sha256"):', "        if not ar.is_file():"),
+    ("reader", "보관: 옮긴 파일 해시", '        if files != x.get("files_sha256") or any(not (d / f).is_file() or _b3c_sha(d / f) != h for f, h in files.items()):', "        if False:"),
+    ("reader", "보관: G6 로 멈춘 시도만", '        if tg.get("g6_ok") is not False or tg.get("ok_for_products") is not False:', "        if False:"),
+    ("reader", "보관: 보관된 τ 도 G6 불통과", '            if (t.get("g6") or {}).get("ok") is not False or t.get("ok_for_products") is not False:', "            if False:"),
+    ("reader", "보관: 묶은 실행 빼기", "        archived |= set(idx)", "        pass"),
+    ("reader", "해당 없음 요약을 판독에", '    G["G6_refs"] = {"ok": not g6r, "problems": g6r[:10], "cell_check_summary": (tau.get("g6") or {}).get("cell_check_summary") if tau else None}',
+     '    G["G6_refs"] = {"ok": not g6r, "problems": g6r[:10], "cell_check_summary": None}'),
+    ("reader", "한계 문장을 결론에", '    res["limits"] = [x for x in [((tau.get("g6") or {}).get("cell_check_summary") or {}).get("limit")] if x]', '    res["limits"] = []'),
+    ("reader", "덧붙임 빠짐 (봉인)", '    miss = sorted(set(B.ADDENDA_REL) - {a["path"] for a in out})', "    miss = []"),
+    ("reader", "덧붙임 카드 sha256", '        if j.get("card") != "db/properties/" + B3C_CARD.name or j.get("card_sha256_at_addendum") != card_sha:', "        if False:"),
+    ("reader", "대체 봉인 = 같은 1 단계 최종", '        if old.get("stage") != "final" or old.get("stage1_sha256") != stage1_sha:', "        if False:"),
     # ── 구조 받기 ──
     ("fetch", "한 실행 (이어 받기 없음)", '    if (out_dir / "fetch_log.json").exists():', "    if False:"),
     ("fetch", "봉인 sha256", "    if B.sha256_bytes(raw) != seal_sha:", "    if False:"),
@@ -202,10 +254,12 @@ def main(argv=None):
     ap.add_argument("--py_pm", help="pymatgen python (판독기 · 구조 받기 변이 — gabia uma env 또는 같은 판)")
     ap.add_argument("--only", choices=sorted(TOOLS))
     ap.add_argument("-j", type=int, default=1)
+    ap.add_argument("--match", help="이름에 이 글자 (쉼표로 여럿) 가 든 변이만 — 시험을 고친 뒤 그 가족만 다시 돌릴 때")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
-    jobs = [(i, *m) for i, m in enumerate(M) if a.only in (None, m[0])]
+    pats = [x for x in (a.match or "").split(",") if x]
+    jobs = [(i, *m) for i, m in enumerate(M) if a.only in (None, m[0]) and (not pats or any(x in m[1] for x in pats))]
     need = {t for _, t, *_ in jobs}
     if "runner" in need and not a.py_lock or (need & {"reader", "fetch"}) and not a.py_pm:
         print("⛔ --py_lock (러너) · --py_pm (판독기 · 구조 받기) 해석기를 준다")

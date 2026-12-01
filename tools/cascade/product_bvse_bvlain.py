@@ -8,6 +8,11 @@
   ①' 류 정하기 — `--classify` (지도 전 · 산화수 규칙 · X 류 · 부분 점유) → classes.json (해시 · '류는 지도 값을 보기 전에 정해 해시')
   ②  기준 물질만 — `--refs` (다섯 × Niggli · 관용 두 셀 · 첫 기준 물질 두 번 · G6 · G3 · τ · τ±) → refs_bvse.jsonl · tau_record.json (해시)
   ③  산물 — `--products --tau_sha256 <τ 기록 해시>` (τ 기록 전에 돈 산물 행은 버린다) → products_bvse.jsonl
+  ②' G6 로 멈춘 기준 물질 시도 다시 — `--archive_attempt RUN --name attempt<N>_<설명>` (덮어쓰지 않는다: classes · refs · τ · selftest 로그를
+      RUN/<이름>/ 로 옮기고 해시를 보관 기록 · manifest · SHA256SUMS 에) → 새 봉인으로 `--classify` (1 차 시도 류와 같아야) → `--refs`
+  덧붙임 2 (사용자 12-01 저녁 '가로 해') — Niggli 셀이 §3b 초셀 덮음을 못 지나는 기준 물질은 G6 두 셀 대조 '해당 없음 (§3b 관용 셀)' ·
+      덮는 기준 물질은 대조 필수 (|ΔE_3D| ≤ 0.02) · 대조할 수 있는 기준 물질이 0 이면 멈춤 · 나머지 G6 (간격 · 실제로 쓴 셀의 덮음 ·
+      k 번째 이웃 · 결정론) 은 그대로 · 해당 없음 목록 · 한계 문장 ('상자 독립은 기준 물질 N 중 M') 을 τ 기록에
   ④  판독 — `tools/cascade/analyze_cathode_reactivity.py --bundle3c <RUN>` (분류 C/N · ⑦ · 게이트 · 1등 — 판정은 판독기 한 곳)
 
   <lock venv>/bin/python -I tools/cascade/product_bvse_bvlain.py --selftest            # 토이 구조만 (가짜 KLiTe · K2LiP) — 순수 + bvlain 길
@@ -18,7 +23,8 @@
   python3 tools/cascade/product_bvse_bvlain.py --status RUN                           # 진행만 (값 없음)
 
 러너가 시작하는 조건 (하나라도 아니면 거부 · 종료 ≠ 0 · 아무것도 안 쓴다):
-  봉인 기록 = 최종 (stage final) · 그 sha256 = --seal_sha256 · 결정 원장 그 결정의 비준 칸 (ratification) 에 같은 sha256 이 있다 ·
+  봉인 기록 = 최종 (stage final) · 그 sha256 = --seal_sha256 · 결정 원장 그 결정의 ratification.prereg_seal_final_sha256 = 그 sha256 (덧붙임 1 의 7) ·
+  봉인이 덧붙임 1 · 2 의 sha256 을 묶고 그 파일이 지금도 같다 ·
   결정 active · 카드 sha256 = 봉인 · 카드 조각 대조 (CARD_FRAGMENTS) · 이 러너 sha256 = 봉인 · pip freeze sha256 = lock = 봉인 ·
   Python 3.13 · bvlain 0.25.1 · 설치된 bvlain 파일 해시 (개정 1 의 2 · data 여섯 + core.py · potentials.py) = 봉인 ·
   bvlain Li⁺ 음이온 표 (cation.pkl · 제한 unpickler) = 카드 표 · 설정 = 봉인 · fetch_log sha256 = 봉인 · 구조 파일 해시 = fetch_log ·
@@ -107,6 +113,13 @@ CARD_FRAGMENTS = ("mobile_ion 'Li1+'", "resolution 0.09 Å", "r_cut 10.0 Å", "k
                   LOCK_SHA256, WHEEL["sha256"], "Fm-3m 최저 엔트리", "공간군 225 · 에너지 최저")
 FILES = {"fetch": "fetch_log.json", "classes": "classes.json", "refs": "refs_bvse.jsonl", "tau": "tau_record.json",
          "products": "products_bvse.jsonl", "manifest": "manifest.json", "sums": "SHA256SUMS"}
+#: 덧붙임 (카드 파일은 sha 로 묶여 안 고친다 — 결정 항목 + 이 파일들 · 최종 봉인이 sha256 을 묶는다)
+ADDENDA_REL = ("db/properties/cascade_axes_bundle3c_space_addendum1_2026_12_01.json",
+               "db/properties/cascade_axes_bundle3c_space_addendum2_2026_12_01.json")
+LEDGER_SEAL_FIELD = "prereg_seal_final_sha256"     # 덧붙임 1 의 7 — 결정 ratification 의 봉인 해시 자리
+#: --archive_attempt 가 옮기는 기준 물질 시도 파일 (있는 것만 · refs_bvse_aborted_* 도) — products_bvse.jsonl 이 있으면 보관하지 않는다
+ARCHIVE_FILES = ("classes.json", "refs_bvse.jsonl", "tau_record.json", "selftest_runner_classify.log", "selftest_runner_refs.log")
+NA_WHY = "Niggli 셀 초셀 덮음 < r_cut — §3b 관용 셀 하나만 쓴다 (기준 물질 · 산물 같은 셀) · 두 셀 대조 해당 없음 (덧붙임 2)"
 
 
 class Refuse(Exception):
@@ -416,13 +429,28 @@ def ledger_check(seal_sha, ledger_path=None, decision=DECISION, card_rel=CARD_RE
     x = x[0]
     if x.get("decision_state") != "active" or x.get("card") != card_rel:
         return False, f"결정 {decision} 이 active 가 아니거나 카드가 다르다 ({x.get('decision_state')} · {x.get('card')})"
-    if seal_sha not in json.dumps(x.get("ratification") or {}, ensure_ascii=False):
-        return False, "결정 원장 비준 칸 (ratification) 에 이 봉인 기록 sha256 이 없다 — 봉인 해시를 원장에 적은 뒤 돈다 (카드 §3b 봉인_기록)"
+    if (x.get("ratification") or {}).get(LEDGER_SEAL_FIELD) != seal_sha:
+        return False, (f"결정 원장 ratification.{LEDGER_SEAL_FIELD} 이 이 봉인 기록 sha256 이 아니다 — 최종 봉인 해시를 그 칸에 적은 뒤 돈다 "
+                       f"(카드 §3b 봉인_기록 · 덧붙임 1 의 7)")
     return True, None
 
 
-def seal_check(seal_path, seal_sha, ledger_path=None, card_path=None, need_final=True, self_sha=None):
-    """봉인 기록 — (seal, problems). sha256 · 최종 판 · 원장 · 카드 해시 · 카드 조각 · 설정 · lock · bvlain 해시 · 이 러너 해시."""
+def addenda_problems(seal, root=None):
+    """최종 봉인의 덧붙임 결속 — 문제 목록. ADDENDA_REL 마다 봉인 addenda 에 (path · sha256) 가 있고 그 파일의 지금 sha256 이 같아야 한다."""
+    root = Path(root or ROOT)
+    have = {a.get("path"): a for a in (seal.get("addenda") or []) if isinstance(a, dict)}
+    prob = []
+    for rel in ADDENDA_REL:
+        a = have.get(rel)
+        if a is None:
+            prob.append(f"봉인에 덧붙임 {Path(rel).name} 이 없다 (최종 봉인 v2 가 묶어야 한다)")
+        elif not (root / rel).is_file() or sha256_file(root / rel) != a.get("sha256"):
+            prob.append(f"덧붙임 {Path(rel).name} sha256 ≠ 봉인 (덧붙임 파일이 봉인 뒤 바뀌었다)")
+    return prob
+
+
+def seal_check(seal_path, seal_sha, ledger_path=None, card_path=None, need_final=True, self_sha=None, addenda_root=None):
+    """봉인 기록 — (seal, problems). sha256 · 최종 판 · 원장 · 덧붙임 · 카드 해시 · 카드 조각 · 설정 · lock · bvlain 해시 · 이 러너 해시."""
     prob = []
     try:
         raw = Path(seal_path).read_bytes()
@@ -443,6 +471,7 @@ def seal_check(seal_path, seal_sha, ledger_path=None, card_path=None, need_final
         ok, why = ledger_check(seal_sha, ledger_path)
         if not ok:
             prob.append(why)
+        prob += addenda_problems(seal, addenda_root)
     cp = Path(card_path or CARD)
     try:
         ct = cp.read_text(encoding="utf-8")
@@ -794,6 +823,62 @@ def items_by_key(fl):
     return {it["key"]: it for it in fl.get("items") or []}
 
 
+def class_view(cl):
+    """류 비교용 꼴 — 구조 항목 (류 · 산화수 · 표 밖 음이온) 과 산물 (류 · 항목) 만 (봉인 · 시각 · 러너 해시는 뺀다 · JSON 왕복 꼴)."""
+    v = {"items": {k: [c.get("class"), c.get("oxidation_states"), c.get("anions_outside_table")] for k, c in (cl.get("items") or {}).items()},
+         "products": {f: [c.get("class"), c.get("item_key")] for f, c in (cl.get("products") or {}).items()}}
+    return json.loads(json.dumps(v, sort_keys=True))
+
+
+def archive_main(run_dir, name):
+    """②' — G6 로 멈춘 기준 물질 시도를 RUN/<name>/ 로 옮긴다 (지우지 않는다 · 덮어쓰지 않는다). 조건: τ 기록이 있고 g6.ok 거짓 ·
+    산물 단계를 안 열었다 (ok_for_products 거짓) · products_bvse.jsonl 없음 · 이름 = attempt<N>_<소문자 · 숫자 · _> · 그 폴더가 없다.
+    보관 기록 (파일 sha256 · τ 문 상태 · 가리키는 manifest 실행 번호) 을 그 폴더 · manifest 에 적고 SHA256SUMS 를 다시 쓴다.
+    ⛔ G3 불통과 (닫힘) · 산물을 연 τ 는 보관 · 다시 하지 않는다. τ · E 값은 화면에 안 낸다."""
+    run_dir = Path(run_dir)
+    if not re.fullmatch(r"attempt\d+_[a-z0-9_]+", str(name or "")):
+        raise Refuse("보관 이름은 attempt<N>_<설명> (소문자 · 숫자 · _) 꼴")
+    dest = run_dir / name
+    if dest.exists():
+        raise Refuse(f"{name} 이 이미 있다 — 보관은 덮어쓰지 않는다")
+    if (run_dir / FILES["products"]).exists():
+        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 보관 · 다시 하지 않는다")
+    tp = run_dir / FILES["tau"]
+    if not tp.is_file():
+        raise Refuse("tau_record.json 이 없다 — 보관할 멈춘 기준 물질 시도가 없다")
+    tau = json.loads(tp.read_text(encoding="utf-8"))
+    if (tau.get("g6") or {}).get("ok") is not False or tau.get("ok_for_products") is not False:
+        raise Refuse("τ 기록이 G6 불통과 (멈춤) 가 아니다 — G6 로 멈춘 시도만 보관하고 다시 돈다 (G3 불통과는 닫힘 · 산물을 연 τ 는 다시 하지 않는다)")
+    files = [f for f in ARCHIVE_FILES if (run_dir / f).is_file()] + sorted(x.name for x in run_dir.glob("refs_bvse_aborted_*.jsonl"))
+    if FILES["refs"] not in files:
+        raise Refuse("refs_bvse.jsonl 이 없다 — τ 기록과 짝이 안 맞는다")
+    mp = run_dir / FILES["manifest"]
+    invs = (json.loads(mp.read_text(encoding="utf-8")) if mp.is_file() else {}).get("invocations") or []
+    done = set()
+    for x in invs:
+        if x.get("step") == "archive_attempt":
+            done |= set(x.get("archived_invocations") or [])
+    idx = [i for i, x in enumerate(invs) if x.get("step") != "archive_attempt" and i not in done]
+    rec = {"schema": "cascade_bundle3c_archive/v1", "name": name, "archived_utc": utc_now(),
+           "why": "G6 불통과로 멈춘 기준 물질 시도 — 산물 실행 0 건 · 다시 돈 시도만 판독에 쓴다 (덧붙임 2)",
+           "files_sha256": {f: sha256_file(run_dir / f) for f in files},
+           "tau_gate": {"g6_ok": False, "g6_problems": (tau.get("g6") or {}).get("problems"), "g3_pass": (tau.get("g3") or {}).get("pass"),
+                        "ok_for_products": False, "cell_check_ok": {k: v.get("ok") for k, v in ((tau.get("g6") or {}).get("cell_check") or {}).items()}},
+           "manifest_invocations_archived": idx, "runner_sha256": sha256_file(SELF)}
+    dest.mkdir()
+    for f in files:
+        (run_dir / f).rename(dest / f)
+    if any(sha256_file(dest / f) != h for f, h in rec["files_sha256"].items()):
+        raise RuntimeError("옮긴 파일의 해시가 다르다 (보관 중 손상)")
+    write_json(dest / "archive_record.json", rec)
+    manifest_add(run_dir, {"step": "archive_attempt", "name": name, "started_utc": rec["archived_utc"], "finished_utc": utc_now(),
+                           "archived_invocations": idx, "files_sha256": rec["files_sha256"],
+                           "archive_record_sha256": sha256_file(dest / "archive_record.json"), "runner_sha256": rec["runner_sha256"]})
+    n = write_sums(run_dir)
+    print(f"보관 {name}: 파일 {len(files)} · manifest 실행 {idx} 를 이 시도로 묶음 · SHA256SUMS {n} 줄 (τ · E 값은 화면에 안 낸다)")
+    return 0
+
+
 def classify_main(run_dir, seal_path, seal_sha, **kw):
     """①' — fetch_log 의 구조마다 ⑤–⑧ (U-struct · U-disorder · U-oxi · X · MAP) + 봉인의 ①–④ → classes.json (지도 전 · 해시)."""
     run_dir = Path(run_dir)
@@ -826,10 +911,17 @@ def classify_main(run_dir, seal_path, seal_sha, **kw):
     for f, rs in (seal.get("halide_rocksalt") or {}).items():
         if not rs or rs.get("key") not in items:
             raise Refuse(f"할라이드 암염 판 {f} 구조가 fetch_log 에 없다")
+    same_as = []
+    for ar in sorted(run_dir.glob("attempt*/archive_record.json")):
+        pc = ar.parent / FILES["classes"]
+        if pc.is_file():
+            if class_view(json.loads(pc.read_text(encoding="utf-8"))) != class_view({"items": items, "products": prods}):
+                raise Refuse(f"다시 정한 류가 보관된 시도 {ar.parent.name} 의 류와 다르다 — 멈춘다 (류는 지도 값을 보기 전에 정해 해시 · 바뀌면 안 된다)")
+            same_as.append(ar.parent.name)
     cnt = {}
     for p in prods.values():
         cnt[p["class"]] = cnt.get(p["class"], 0) + 1
-    out = {"schema": "cascade_bundle3c_classes/v1", "created_utc": utc_now(), "seal_sha256": seal_sha,
+    out = {"schema": "cascade_bundle3c_classes/v1", "created_utc": utc_now(), "seal_sha256": seal_sha, "same_as_archived_attempts": same_as,
            "fetch_log_sha256": sha256_file(run_dir / FILES["fetch"]), "runner_sha256": inv["runner_sha256"],
            "lock_python": inv["lock"]["python"], "items": items, "products": prods, "product_class_counts": cnt,
            "rule": "§2 ①–④ = 봉인 (묶음 2 등급) · ⑤–⑧ = 받은 구조 (U-struct → U-disorder → U-oxi → X · 앞 칸이 이긴다) · 지도 값을 보기 전"}
@@ -855,7 +947,10 @@ def _ref_cell_check(a, b):
 
 
 def refs_judge(refs, rows):
-    """G6 (기준 물질) + G3 + τ — rows = refs_bvse.jsonl 행. ({g6, g3, ok_for_products}, e3d_rule)."""
+    """G6 (기준 물질) + G3 + τ — rows = refs_bvse.jsonl 행. ({g6, g3, ok_for_products}, e3d_rule).
+    덧붙임 2: Niggli 행이 실제로 초셀 덮음 실패 (status G6-coverage · coverage.ok 거짓) 이고 규칙 셀이 관용이면 두 셀 대조 '해당 없음' —
+    그 물질은 관용 셀 실행 (실제로 쓴 셀) 이 status ok · 덮음 ok 여야 한다 (해당 없음이 그 셀의 G6 실패를 가리지 않는다).
+    Niggli 셀이 덮는 기준 물질은 두 셀 다 ok · |ΔE_3D| ≤ 0.02 · 대조한 기준 물질이 0 이면 멈춘다. 화면에 내는 문제 문장에는 E 값을 넣지 않는다."""
     by = {}
     for r in rows:
         by.setdefault((r["ref"], r["purpose"]), []).append(r)
@@ -865,16 +960,31 @@ def refs_judge(refs, rows):
         n = rf["name"]
         rr = {p: (by.get((n, p)) or [None])[0] for p in ("niggli", "conventional")}
         if any(v is None for v in rr.values()):
-            g6["problems"].append(f"{n}: Niggli · 관용 실행이 다 없다")
+            g6["problems"].append(f"{n}: Niggli · 관용 실행 행이 다 없다")
             continue
-        for p, v in rr.items():
-            if v["status"] != "ok":
-                g6["problems"].append(f"{n} ({p}): {v['status']} — {v.get('why')}")
-        ok, d = _ref_cell_check(rr["niggli"], rr["conventional"])
-        g6["cell_check"][n] = {"ok": ok, "abs_dE3D_eV": d}
-        if not ok and all(v["status"] == "ok" for v in rr.values()):
-            g6["problems"].append(f"{n}: Niggli · 관용 |ΔE_3D| {d} > {SETTINGS['ref_cell_check_dE3D_eV']} eV — 셀 규칙이 모자라다 (멈춘다)")
-        rule = rr[rr["niggli"].get("rule_cell") or "niggli"]
+        rule_mode = rr["niggli"].get("rule_cell")
+        if rule_mode not in ("niggli", "conventional") or rr["conventional"].get("rule_cell") != rule_mode:
+            g6["problems"].append(f"{n}: 규칙 셀 기록이 없거나 두 행이 다르다")
+            continue
+        nig = rr["niggli"]
+        nig_short = nig.get("status") == "G6-coverage" and (nig.get("coverage") or {}).get("ok") is False
+        if rule_mode == "conventional" and nig_short:
+            used = rr["conventional"]
+            if used.get("status") != "ok" or (used.get("coverage") or {}).get("ok") is not True:
+                g6["problems"].append(f"{n} (관용 · 실제로 쓴 셀): {used.get('status')} — {used.get('why')} (해당 없음이 이 셀의 G6 를 가리지 않는다)")
+            g6["cell_check"][n] = {"ok": None, "applicable": False, "abs_dE3D_eV": None, "n_a_why": NA_WHY,
+                                   "niggli_coverage_A": (nig.get("coverage") or {}).get("coverage_A")}
+        else:
+            if rule_mode == "conventional" or nig_short:
+                g6["problems"].append(f"{n}: Niggli 덮음 기록 · 규칙 셀이 서로 안 맞다 (해당 없음으로 보지 않는다)")
+            for p, v in rr.items():
+                if v.get("status") != "ok":
+                    g6["problems"].append(f"{n} ({p}): {v.get('status')} — {v.get('why')}")
+            ok, d = _ref_cell_check(rr["niggli"], rr["conventional"])
+            g6["cell_check"][n] = {"ok": ok, "applicable": True, "abs_dE3D_eV": d}
+            if not ok and all(v.get("status") == "ok" for v in rr.values()):
+                g6["problems"].append(f"{n}: Niggli · 관용 |ΔE_3D| > {SETTINGS['ref_cell_check_dE3D_eV']} eV — 셀 규칙이 모자라다 (멈춘다)")
+        rule = rr[rule_mode]
         e3d[n] = e_in(rule["barriers"]["E_3D"]) if rule.get("status") == "ok" else None
         if i == 0:
             rep = (by.get((n, "determinism")) or [None])[0]
@@ -883,6 +993,13 @@ def refs_judge(refs, rows):
             g6["determinism"] = {"ref": n, "same": same}
             if not same:
                 g6["problems"].append(f"{n}: 두 번 돌린 출력이 다르다 (결정론 · 멈춘다)")
+    app = [n for n, v in g6["cell_check"].items() if v["applicable"]]
+    na = [n for n, v in g6["cell_check"].items() if not v["applicable"]]
+    if refs and not app:
+        g6["problems"].append("두 셀로 대조할 수 있는 기준 물질이 하나도 없다 — 셀 선택 독립을 보일 수 없다 (덧붙임 2 · 멈춘다)")
+    g6["cell_check_summary"] = {"applicable": app, "n_a": na, "n_refs": len(refs), "n_applicable": len(app),
+                                "limit": f"상자 (셀 선택) 독립은 기준 물질 {len(refs)} 중 {len(app)} 에서만 보였다 (두 셀 대조 해당 없음: "
+                                         f"{' · '.join(na) if na else '없음'} — §3b 관용 셀 · 덧붙임 2)"}
     g6["ok"] = not g6["problems"]
     g3 = g3_tau(refs, e3d) if g6["ok"] else {"pass": False, "why": "G6 불통과 — G3 를 판정하지 않는다 (멈춘다)"}
     return {"g6": g6, "g3": g3, "ok_for_products": bool(g6["ok"] and g3.get("pass"))}, e3d
@@ -892,8 +1009,11 @@ def refs_main(run_dir, seal_path, seal_sha, runner=None, mem=None, **kw):
     """② — 기준 물질 다섯 × (Niggli · 관용) + 첫 기준 물질 규칙 셀 한 번 더 → refs_bvse.jsonl → G6 · G3 · τ → tau_record.json."""
     run_dir = Path(run_dir)
     seal, fl, inv = preflight(run_dir, seal_path, seal_sha, "refs", **kw)
-    if (run_dir / FILES["tau"]).exists() or (run_dir / FILES["products"]).exists():
-        raise Refuse("tau_record.json · products_bvse.jsonl 이 이미 있다 — τ 는 한 번만 봉인한다")
+    if (run_dir / FILES["products"]).exists():
+        raise Refuse("products_bvse.jsonl 이 있다 — 산물 단계가 돈 τ 는 다시 봉인하지 않는다")
+    if (run_dir / FILES["tau"]).exists():
+        raise Refuse("tau_record.json 이 이미 있다 — τ 는 한 번만 봉인한다 · G6 로 멈춘 시도를 다시 돌리려면 먼저 "
+                     "--archive_attempt RUN --name attempt<N>_<설명> (덮어쓰지 않고 RUN 안에 보관) → --classify → --refs")
     cp = run_dir / FILES["classes"]
     if not cp.is_file():
         raise Refuse("classes.json 이 없다 — --classify 먼저 (류는 지도 전에 정해 해시)")
@@ -1165,16 +1285,87 @@ def _selftest_pure(chk):
     k_, d_ = stale_product_rows(rows, "T", "2026-12-02T00:00:00.000000Z", "R", "S")
     chk([r["key"] for r in k_] == ["a"] and [r["key"] for r in d_] == ["b", "c", "d"],
         "[음성] τ 기록 전에 시작한 행 · 다른 τ 해시 · 다른 러너로 돈 산물 행은 버린다 (카드 §3b 순서_봉인 · §6)")
+    # ── 덧붙임 2 — G6 두 셀 대조 '해당 없음' (refs_judge · 순수) ──
+    def rrow(ref, purpose, status="ok", e3=0.3, rule="niggli", cov_ok=True):
+        return {"ref": ref, "purpose": purpose, "status": status, "rule_cell": rule,
+                "cell": purpose if purpose != "determinism" else rule, "coverage": {"ok": cov_ok, "coverage_A": [11.0] * 3 if cov_ok else [9.4] * 3},
+                "barriers": {"E_1D": e3, "E_2D": e3, "E_3D": e3} if status == "ok" else None, "map_sha256": "m", "why": None if status == "ok" else "x"}
+    E5 = {"a": 0.30, "b": 0.40, "c": 0.60, "d": 0.75, "e": 0.62}
+
+    def rows5(na=(), conv_bad=(), diff=None, odd=None):
+        out = []
+        for n in "abcde":
+            rule = "conventional" if n in na else "niggli"
+            out.append(rrow(n, "niggli", status="G6-coverage" if n in na else "ok", e3=E5[n], rule=rule, cov_ok=n not in na))
+            ce = E5[n] + (diff[1] if diff and diff[0] == n else 0.0)
+            out.append(rrow(n, "conventional", status="G6-coverage" if n in conv_bad else "ok", e3=ce, rule=rule, cov_ok=n not in conv_bad))
+        out.append(rrow("a", "determinism", e3=E5["a"], rule="conventional" if "a" in na else "niggli"))
+        if odd:
+            odd(out)
+        return out
+    jn, _ = refs_judge(R5, rows5(na=("c",)))
+    cs = jn["g6"]["cell_check_summary"]
+    chk(jn["g6"]["ok"] and jn["g6"]["cell_check"]["c"]["applicable"] is False and "§3b 관용" in jn["g6"]["cell_check"]["c"]["n_a_why"]
+        and cs["n_a"] == ["c"] and cs["n_applicable"] == 4 and "5 중 4" in cs["limit"] and jn["g3"]["pass"] and jn["ok_for_products"],
+        "[양성] 덧붙임 2: Niggli 셀이 덮음 실패 (G6-coverage · 규칙 셀 관용) 인 기준 물질은 두 셀 대조 '해당 없음' · 관용 셀 실행으로 G3 · τ · 한계 '5 중 4'")
+    jd, _ = refs_judge(R5, rows5(na=("c",), diff=("b", 0.03)))
+    chk(not jd["g6"]["ok"] and jd["g6"]["cell_check"]["b"]["ok"] is False and any("셀 규칙이 모자라다" in x for x in jd["g6"]["problems"])
+        and not any("0.03" in x for x in jd["g6"]["problems"]) and not jd["ok_for_products"],
+        "[음성] 대조할 수 있는 쌍이 |ΔE_3D| 0.03 > 0.02 로 갈리면 다른 물질이 해당 없음이어도 멈춘다 (문제 문장에 E 값 없음)")
+    j0, _ = refs_judge(R5, rows5(na=tuple("abcde")))
+    chk(not j0["g6"]["ok"] and any("하나도 없다" in x for x in j0["g6"]["problems"]) and j0["g6"]["cell_check_summary"]["n_applicable"] == 0,
+        "[음성] 두 셀로 대조할 수 있는 기준 물질이 0 이면 멈춘다 (덧붙임 2)")
+    jh, _ = refs_judge(R5, rows5(na=("c",), conv_bad=("c",)))
+    chk(not jh["g6"]["ok"] and any("실제로 쓴 셀" in x for x in jh["g6"]["problems"]),
+        "[음성] 해당 없음이 실제로 쓴 셀 (관용) 의 덮음 실패를 가리지 않는다 — 두 셀 다 못 덮으면 멈춘다")
+
+    def tamper_cov(rows):
+        for r in rows:
+            if r["ref"] == "c" and r["purpose"] == "conventional":
+                r["coverage"]["ok"] = False
+    jt, _ = refs_judge(R5, rows5(na=("c",), odd=tamper_cov))
+
+    def rule_niggli(rows):
+        for r in rows:
+            if r["ref"] == "c":
+                r["rule_cell"] = "niggli"
+    jr, _ = refs_judge(R5, rows5(na=("c",), odd=rule_niggli))
+
+    def cov_true(rows):
+        for r in rows:
+            if r["ref"] == "c" and r["purpose"] == "niggli":
+                r["coverage"]["ok"] = True
+    jc, _ = refs_judge(R5, rows5(na=("c",), odd=cov_true))
+
+    def rule_mix(rows):
+        for r in rows:
+            if r["ref"] == "d" and r["purpose"] == "conventional":
+                r["rule_cell"] = "conventional"
+    jm, _ = refs_judge(R5, rows5(odd=rule_mix))
+
+    def rule_conv_ok(rows):
+        for r in rows:
+            if r["ref"] == "e":
+                r["rule_cell"] = "conventional"
+    jo, _ = refs_judge(R5, rows5(odd=rule_conv_ok))
+    chk(not jo["g6"]["ok"] and any("서로 안 맞다" in x for x in jo["g6"]["problems"]),
+        "[음성] Niggli 셀이 덮고 두 셀 다 정상인데 규칙 셀이 관용으로 적혀 있으면 (§3b 와 다름) 멈춘다")
+    chk(not jt["g6"]["ok"] and not jr["g6"]["ok"] and not jc["g6"]["ok"] and not jm["g6"]["ok"],
+        "[음성] 해당 없음은 기록이 맞을 때만: 관용 행 status ok 인데 덮음 거짓 · Niggli 덮음 실패인데 규칙 셀 Niggli · Niggli status G6-coverage 인데 덮음 참 · "
+        "두 행의 규칙 셀이 다름 → 멈춘다")
     # 원장 · lock
     with tempfile.TemporaryDirectory() as td:
         lp = Path(td) / "dec.json"
-        dec_ok = {"id": DECISION, "decision_state": "active", "card": CARD_REL, "ratification": {"prereg_seal_sha256": "ab" * 32}}
+        dec_ok = {"id": DECISION, "decision_state": "active", "card": CARD_REL, "ratification": {LEDGER_SEAL_FIELD: "ab" * 32}}
         write_json(lp, {"decisions": [dec_ok]})
         a1 = ledger_check("ab" * 32, lp)
         a2 = ledger_check("cd" * 32, lp)
         write_json(lp, {"decisions": [{**dec_ok, "decision_state": "proposed"}]})
         a3 = ledger_check("ab" * 32, lp)
-        chk(a1[0] and not a2[0] and not a3[0], "[양성 · 음성] 원장: 비준 칸에 봉인 sha256 이 있어야 · 없거나 결정이 active 가 아니면 거부")
+        write_json(lp, {"decisions": [{**dec_ok, "ratification": {LEDGER_SEAL_FIELD: "00" * 32, "old": {"seal": "ab" * 32}}}]})
+        a4 = ledger_check("ab" * 32, lp)
+        chk(a1[0] and not a2[0] and not a3[0] and not a4[0],
+            "[양성 · 음성] 원장: ratification.prereg_seal_final_sha256 = 봉인 sha256 이어야 (덧붙임 1 의 7) · 다른 칸에만 있거나 · 결정이 active 가 아니면 거부")
         lk = Path(td) / "lock.txt"
         lk.write_text("x==1\n")
         ok1, r1 = lock_check("x==1\n", lk)
@@ -1293,7 +1484,7 @@ def _e2e_world(td, e3d_by_key, ledger_hash=True, tamper=None):
     run = td / "run"
     (run / "structures").mkdir(parents=True)
     toys = {}
-    names = [("tF1", "F", 6.0), ("tF2", "F", 6.2), ("tP1", "P", 6.4), ("tP2", "P", 6.6), ("tP3", "P", 6.8)]
+    names = [("tF1", "F", 6.0), ("tF2", "F", 6.2), ("tP1", "P", 6.4), ("tP2", "P", 5.6), ("tP3", "P", 6.8)]
     items = []
     for n, g, a in names:
         toys[n] = _toy_klite(a).get_primitive_structure()
@@ -1321,15 +1512,19 @@ def _e2e_world(td, e3d_by_key, ledger_hash=True, tamper=None):
             "products": {"KLiTe": {"pre_class": "needs_structure", "item_key": "pA"}, "K2LiP": {"pre_class": "needs_structure", "item_key": "pX"},
                          "Ag": {"pre_class": "M", "pre_basis": "원소 금속"}},
             "halide_rocksalt": {"toyHal": {"key": "rsA"}}, "fetch_log": {"sha256": sha256_file(run / FILES["fetch"])},
-            "gate_pass": {"sha256": "g" * 64}}
+            "gate_pass": {"sha256": "g" * 64}, "addenda": [{"path": rel, "sha256": sha256_file(ROOT / rel)} for rel in ADDENDA_REL]}
     if tamper == "settings":
         seal["settings"] = {**SETTINGS, "k": 50}
+    if tamper == "addendum":
+        seal["addenda"][1]["sha256"] = "0" * 64
+    if tamper == "addendum_missing":
+        seal.pop("addenda")
     sp = td / "seal.json"
     write_json(sp, seal)
     ss = sha256_file(sp)
     lp = td / "dec.json"
     write_json(lp, {"decisions": [{"id": DECISION, "decision_state": "active", "card": CARD_REL,
-                                   "ratification": {"prereg_seal_sha256": ss if ledger_hash else "0" * 64}}]})
+                                   "ratification": {LEDGER_SEAL_FIELD: ss if ledger_hash else "0" * 64}}]})
     lock_txt = (ROOT / LOCK_REL).read_text(encoding="utf-8")
 
     def fake_runner(spec, d):
@@ -1395,6 +1590,14 @@ def _selftest_e2e(chk):
             except Refuse:
                 again = True
             chk(again, "[음성] classify 두 번 → 거부 (류는 한 번)")
+            (run / FILES["products"]).write_text("", encoding="utf-8")
+            try:
+                refs_main(run, sp, ss, runner=runner, mem=(64e9, 60e9), **kw)
+                prod_first = False
+            except Refuse as ex:
+                prod_first = "products_bvse.jsonl" in str(ex)
+            (run / FILES["products"]).unlink()
+            chk(prod_first and not (run / FILES["tau"]).exists(), "[음성] products_bvse.jsonl 이 있으면 (τ 가 없어도) 기준 물질 단계를 돌리지 않는다")
             rc1 = refs_main(run, sp, ss, runner=runner, mem=(64e9, 60e9), **kw)
             tau = json.loads((run / FILES["tau"]).read_text(encoding="utf-8"))
             refrows = read_jsonl(run / FILES["refs"])
@@ -1402,6 +1605,19 @@ def _selftest_e2e(chk):
                 and sum(1 for r in refrows if r["purpose"] == "determinism") == 1 and tau["g6"]["determinism"]["same"]
                 and tau["classes_sha256"] == sha256_file(run / FILES["classes"]) and tau["gate_pass_sha256"] == "g" * 64,
                 f"[양성] refs: 다섯 × 두 셀 + 첫 기준 물질 한 번 더 = 11 행 · G6 · G3 통과 · τ 0.50 · τ 기록이 classes · 문 통과 목록 해시를 묶는다 ({rc1})")
+            cc = tau["g6"]["cell_check"]
+            chk(cc["tP2"]["applicable"] is False and cc["tF1"]["applicable"] is True and tau["g6"]["cell_check_summary"]["n_a"] == ["tP2"]
+                and "5 중 4" in tau["g6"]["cell_check_summary"]["limit"]
+                and [r["status"] for r in refrows if r["ref"] == "tP2" and r["purpose"] == "niggli"] == ["G6-coverage"]
+                and [r["rule_cell"] for r in refrows if r["ref"] == "tP2"] == ["conventional", "conventional"] and key_of.get("tP2") == 1,
+                "[양성] 덧붙임 2 (refs 흐름): Niggli 셀이 못 덮는 토이 (fcc 원시 · a 5.6 Å · 덮음 9.70) 는 Niggli 를 안 돌리고 G6-coverage 행 · 규칙 셀 관용 · "
+                "두 셀 대조 해당 없음 · 나머지 넷 대조 통과 · 한계 '5 중 4'")
+            try:
+                archive_main(run, "attempt1_ok_tau")
+                arc_ok = False
+            except Refuse as ex:
+                arc_ok = "G6 불통과" in str(ex)
+            chk(arc_ok and not (run / "attempt1_ok_tau").exists(), "[음성] 산물 단계를 연 τ (G6 · G3 통과) 는 보관 · 다시 하지 않는다")
             ts = sha256_file(run / FILES["tau"])
             try:
                 refs_main(run, sp, ss, runner=runner, mem=(64e9, 60e9), **kw)
@@ -1432,7 +1648,13 @@ def _selftest_e2e(chk):
             sums = (run / FILES["sums"]).read_text(encoding="utf-8")
             chk("tau_record.json" in sums and "classes.json" in sums and "products_bvse.jsonl" in sums and "_tmp" not in sums,
                 "[양성] SHA256SUMS 가 단계마다 다시 쓰인다 (τ · classes · products 포함 · _tmp 제외)")
-        for tamper, word in (("settings", "설정"), ("fetch_fail", "fetch_log")):
+            try:
+                archive_main(run, "attempt1_after_products")
+                arc_p = False
+            except Refuse as ex:
+                arc_p = "products_bvse.jsonl" in str(ex)
+            chk(arc_p, "[음성] 산물 단계가 돈 뒤에는 보관 · 다시 하지 않는다")
+        for tamper, word in (("settings", "설정"), ("fetch_fail", "fetch_log"), ("addendum", "덧붙임"), ("addendum_missing", "덧붙임")):
             with tempfile.TemporaryDirectory() as td:
                 run, sp, ss, kw, fr, toys = _e2e_world(td, E, tamper=tamper)
                 try:
@@ -1447,8 +1669,8 @@ def _selftest_e2e(chk):
                 classify_main(run, sp, ss, **kw)
                 ok_ = False
             except Refuse as ex:
-                ok_ = "비준 칸" in str(ex)
-            chk(ok_, "[음성] 원장 비준 칸에 봉인 해시가 없으면 시작 거부")
+                ok_ = f"ratification.{LEDGER_SEAL_FIELD}" in str(ex)
+            chk(ok_, "[음성] 원장 ratification.prereg_seal_final_sha256 이 봉인 해시가 아니면 시작 거부")
             try:
                 classify_main(run, sp, "1" * 64, **kw)
                 ok_ = False
@@ -1508,6 +1730,80 @@ def _selftest_e2e(chk):
                     good = good and not tx["g6"]["ok"] and tx["g6"]["determinism"]["same"] is False
                 why_ = {"G3": "간격 0.05 < 0.10", "G6": "Niggli · 관용 |ΔE_3D| 0.05 > 0.02", "결정론": "첫 기준 물질 두 번째 실행 지도가 다르다"}[word]
                 chk(good, f"[음성] {word} 불통과 → τ 기록은 남되 산물 단계 거부 ({why_})")
+                if word == "G3":
+                    try:
+                        archive_main(run, "attempt1_g3")
+                        a3 = False
+                    except Refuse as ex:
+                        a3 = "G6 불통과 (멈춤) 가 아니다" in str(ex)
+                    chk(a3, "[음성] G3 불통과 (닫힘) 시도는 보관 · 다시 하지 않는다 — G6 로 멈춘 시도만")
+                elif word == "G6":
+                    try:
+                        refs_main(run, sp, ss, runner=runner2, mem=(64e9, 60e9), **kw)
+                        again = False
+                    except Refuse as ex:
+                        again = "--archive_attempt" in str(ex)
+                    try:
+                        archive_main(run, "Attempt-1")
+                        badname = False
+                    except Refuse:
+                        badname = True
+                    t_sha, r_sha = sha256_file(run / FILES["tau"]), sha256_file(run / FILES["refs"])
+                    (run / "attempt9_preexisting").mkdir()
+                    try:
+                        archive_main(run, "attempt9_preexisting")
+                        pre = False
+                    except Refuse as ex:
+                        pre = "이미 있다" in str(ex)
+                    chk(pre and (run / FILES["tau"]).is_file() and not any((run / "attempt9_preexisting").iterdir()),
+                        "[음성] 보관 폴더가 이미 있으면 (τ 가 있어도) 거부 · 아무것도 옮기지 않는다 (덮어쓰기 없음)")
+                    (run / "attempt9_preexisting").rmdir()
+                    rca = archive_main(run, "attempt1_g6_stop_test")
+                    dst = run / "attempt1_g6_stop_test"
+                    rec = json.loads((dst / "archive_record.json").read_text(encoding="utf-8"))
+                    man = json.loads((run / FILES["manifest"]).read_text(encoding="utf-8"))["invocations"]
+                    sums = (run / FILES["sums"]).read_text(encoding="utf-8")
+                    chk(again and badname and rca == 0 and not (run / FILES["tau"]).exists() and not (run / FILES["refs"]).exists()
+                        and not (run / FILES["classes"]).exists() and sha256_file(dst / FILES["tau"]) == t_sha and rec["files_sha256"][FILES["refs"]] == r_sha
+                        and man[-1]["step"] == "archive_attempt" and man[-1]["archived_invocations"] == [0, 1]
+                        and f"attempt1_g6_stop_test/{FILES['tau']}" in sums and "attempt1_g6_stop_test/archive_record.json" in sums,
+                        "[양성 · 음성] 다시 돌리기: τ 가 있으면 --refs 거부 (보관 안내) · 이름 꼴 검사 · 보관 = classes · refs · τ 를 RUN/attempt…/ 로 옮기고 "
+                        "해시를 보관 기록 · manifest (실행 0 · 1 을 묶음) · SHA256SUMS 에 (덮어쓰기 없음)")
+                    try:
+                        archive_main(run, "attempt1_g6_stop_test")
+                        dup = False
+                    except Refuse:
+                        dup = True
+                    classify_main(run, sp, ss, **kw)
+                    cl2 = json.loads((run / FILES["classes"]).read_text(encoding="utf-8"))
+                    clean = lambda spec, d, toys=toys, fr=fr: fr({**spec, "_key": next(k_ for k_, t_ in toys.items() if abs(
+                        __import__("pymatgen.core", fromlist=["Structure"]).Structure.from_dict(spec["structure"]).volume
+                        / len(spec["structure"]["sites"]) - t_.volume / len(t_)) < 1e-6),
+                        "_scale": coverage(__import__("pymatgen.core", fromlist=["Structure"]).Structure.from_dict(spec["structure"]).lattice.matrix.tolist(), 10.0)["scale"]}, d)
+                    rcb = refs_main(run, sp, ss, runner=clean, mem=(64e9, 60e9), **kw)
+                    tb = json.loads((run / FILES["tau"]).read_text(encoding="utf-8"))
+                    chk(dup and cl2["same_as_archived_attempts"] == ["attempt1_g6_stop_test"] and rcb == 0 and tb["ok_for_products"]
+                        and tb["g6"]["cell_check_summary"]["n_a"] == ["tP2"],
+                        "[양성] 보관 뒤: 같은 이름 다시 보관 거부 · --classify 다시 (1 차 시도 류와 같음 확인) · --refs 다시 → 새 τ 기록 (산물 단계 열림)")
+                else:
+                    archive_main(run, "attempt1_det")
+                    pa = run / "attempt1_det" / FILES["classes"]
+                    j0 = pa.read_text(encoding="utf-8")
+                    res_ = []
+                    for change in ("class", "oxi"):
+                        j = json.loads(j0)
+                        if change == "class":
+                            j["items"]["pA"]["class"] = "X"
+                        else:
+                            j["items"]["pA"]["oxidation_states"]["K"] = 2
+                        pa.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+                        try:
+                            classify_main(run, sp, ss, **kw)
+                            res_.append(False)
+                        except Refuse as ex:
+                            res_.append("류와 다르다" in str(ex))
+                    chk(all(res_) and not (run / FILES["classes"]).exists(),
+                        "[음성] 다시 정한 류가 보관된 시도와 다르면 (류 · 산화수 어느 하나라도) 멈춘다 (classes.json 을 쓰지 않는다)")
     finally:
         globals()["bvlain_files_check"] = real_bv
         globals()["bvlain_li_anions"] = real_tab
@@ -1550,6 +1846,8 @@ def main(argv):
             return selftest()
         if "--status" in argv:
             return status_main(_arg(argv, "--status"))
+        if "--archive_attempt" in argv:
+            return archive_main(_arg(argv, "--archive_attempt"), _arg(argv, "--name"))
         for mode, fn in (("--classify", classify_main), ("--refs", refs_main)):
             if mode in argv:
                 return fn(_arg(argv, mode), _arg(argv, "--seal"), _arg(argv, "--seal_sha256"))

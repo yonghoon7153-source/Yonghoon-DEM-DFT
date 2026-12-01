@@ -1,0 +1,31 @@
+{
+ "title": "cascade 묶음 3C (우주) 덧붙임 2 — G6 두 셀 대조: Niggli 셀이 r_cut 을 못 덮는 기준 물질은 '해당 없음 (§3b 관용 셀)' (결과 전 · 산물 계산 0 건)",
+ "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
+ "card_sha256_at_addendum": "244687462671813352e8e1a1931f0212d0e76e83194ce8de8305947ca523d4d7",
+ "decision": "D-2026-12-01-cascade-bundle3c-space-addendum2",
+ "amends": [
+  "D-2026-12-01-cascade-bundle3c-space",
+  "D-2026-12-01-cascade-bundle3c-space-addendum1"
+ ],
+ "why_separate_file": "카드 파일은 봉인 (1 단계 · 최종) · gabia 블록이 sha256 으로 묶는다 — 덧붙임 1 과 같은 꼴 (이 파일 + 결정 항목 · 최종 봉인 v2 가 이 파일과 덧붙임 1 의 sha256 을 같이 묶고 러너 · 판독기가 지금 파일과 대조한다)",
+ "근거": "사용자 2026-12-01 저녁 '가로 해' (결과 전 · 산물 계산 0 건 · 문 상태만 보고 정함)",
+ "계기_문_상태만": "기준 물질 단계 1 차 시도 (커밋 df274d3fb · RUN db/raw/cascade_axes_bundle3c_2026_12_01) 가 G6 에서 멈췄다 — Li2S · LiF 의 Niggli 셀이 §3b 초셀 덮음 검사를 못 지나 (덮음 9.91 · 9.43 Å < r_cut 10 Å) Niggli 실행을 안 했고 (G6-coverage) 두 셀 대조가 ok 거짓 · Li3N · Li6PS5Cl · Li3PO4 는 두 셀 대조 ok · 결정론 같음 · g6.ok 거짓 → G3 판정 안 함 · ok_for_products 거짓 · 산물 실행 0 건. τ · E 값은 보지 않았다 (문 상태 필드만).",
+ "카드_틈": "§3b 셀: 'Niggli 셀이 r_cut 을 못 덮으면 표준 관용 셀로 바꾼다' · §4 G6: '기준 물질 다섯은 Niggli 셀과 표준 관용 셀로 두 번 돌려 |ΔE_3D| ≤ 0.02 eV' — Niggli 셀이 못 덮는 기준 물질에서는 두 문장을 같이 지킬 수 없다 (그 Niggli 셀로는 §3b 가 실행을 허락하지 않는다).",
+ "decided_가": {
+  "1_해당_없음": "Niggli 셀이 §3b 초셀 덮음 검사를 못 지나는 기준 물질은 G6 두 셀 대조 '해당 없음 (§3b 관용 셀)' — 그 물질은 기준 물질로도 산물로도 같은 관용 셀 하나만 쓰므로 셀 선택 차이가 들어올 수 없다 (산물 단계는 기준 물질의 규칙 셀 실행을 그대로 쓴다).",
+  "2_대조_필수": "Niggli 셀이 r_cut 을 덮는 기준 물질은 두 셀 대조를 그대로 한다 — 그 물질 모두 두 셀 실행이 정상이고 |ΔE_3D| ≤ 0.02 eV 여야 한다 (하나라도 넘거나 못 돌면 멈춘다).",
+  "3_대조_0_건": "두 셀로 대조할 수 있는 기준 물질이 하나도 없으면 멈춘다.",
+  "4_나머지_G6_그대로": "실제 격자 간격 ≤ 0.10 Å (r 0.09) · 실제로 쓴 셀의 초셀 덮음 ≥ r_cut · k 번째 이웃 ≥ 6.0 Å (k = 200 대체 · 그 뒤 모름) · 첫 기준 물질 결정론 — 모든 구조에 그대로. 해당 없음은 실제로 쓴 셀 (관용 셀) 의 G6 실패를 가리지 않는다 (관용 셀 실행이 정상 · 덮음 ok 가 아니면 멈춘다).",
+  "5_기록": "해당 없음인 기준 물질 · 사유 · Niggli 덮음 값을 τ 기록 g6.cell_check 에 · 대조한 / 해당 없음 목록과 한계 문장을 g6.cell_check_summary 에 적는다 — 한계: '상자 (셀 선택) 독립은 기준 물질 5 중 3 에서만 보였다' (1 차 시도 문 상태 기준 · 판독은 다시 돈 τ 기록의 수를 그대로 싣는다)."
+ },
+ "다시_돌리기": "1 차 시도 출력 (classes.json · refs_bvse.jsonl · tau_record.json · selftest 로그) 은 지우거나 덮어쓰지 않는다 — 러너 --archive_attempt 가 RUN 안 attempt1_g6_stop_2026_12_01/ 로 옮기고 파일 sha256 을 보관 기록 · manifest · SHA256SUMS 에 적는다 (G6 불통과 · 산물을 열지 않은 τ 만 보관 가능 · G3 불통과는 닫힘) · 새 최종 봉인 (v2) 으로 --classify 를 다시 하고 그 류는 1 차 시도 류와 같아야 한다 (다르면 멈춘다) · 그 다음 --refs · 판독은 다시 돈 시도만 쓴다 (보관된 실행은 manifest 에서 묶어 G0 가 따로 본다).",
+ "바뀌지_않는_것": "τ 규칙 (τ-R · 반값 올림) · 기준 물질 다섯 · 무리 · G3 간격 0.10 eV · 두 셀 허용 0.02 eV · 설정 (r 0.09 · r_cut 10 · k 100 / 200 · f 0.74 · encut 5 · softBV 반경 · n_jobs 1) · 셀 규칙 · 류 규칙 · 1등 규칙 · 문 목록 · 덧붙임 1 — 그대로.",
+ "한계": "셀 선택 독립 (두 셀 대조) 은 Niggli 셀이 r_cut 을 덮는 기준 물질에서만 보인다 — 해당 없음 물질의 E_3D 는 관용 셀 한 셀 값이다 · bvlain _scale_cell 의 배수 근사가 60° 원시 셀 (fcc 계열 Li2S · LiF) 에서 r_cut 을 몇 % 덜 덮는 것이 원인으로 보인다 (덮음 9.91 · 9.43 Å).",
+ "tools_sha256": {
+  "tools/cascade/product_bvse_bvlain.py": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8",
+  "tools/cascade/analyze_cathode_reactivity.py": "ee9e2c96dd541d272e5cacb280cab50ca09f09dc76e91262c7e1e0b166e98bef",
+  "tools/cascade/analyze_cathode_reactivity.py#B3C": "b9d4247471c04d9b9df9a60b0fddded5e71a39cb0480b31bac020e828c0fe191",
+  "tools/oxidation/interface_reactivity_v2.py": "36b8091b3a9adc09c867a4b527594b5d693bb2e1332d904d6bc758d4d15e0625"
+ },
+ "status": "active (사용자 2026-12-01 저녁 '가로 해' · 원장 결정 항목 D-2026-12-01-cascade-bundle3c-space-addendum2 은 조정자가 적는다)"
+}

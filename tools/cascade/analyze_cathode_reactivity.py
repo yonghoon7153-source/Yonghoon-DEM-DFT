@@ -3581,8 +3581,9 @@ def b1_repro_main(argv):
 # 카드 db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json (⏩ 개정 1 = EZ 반영) · 결정 D-2026-12-01-cascade-bundle3c-space
 #   실행:  python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal [--out PATH]
 #              → 봉인 1 단계 (결과 전 · ⑦ 계산 0 건 · 산물 류 ①–④ · 받기 계획 · 묶음 2 문 통과 목록 · 설정 · 해시)
-#          python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal_finalize --seal STAGE1 --seal_sha256 H --fetch_log RUN/fetch_log.json [--out PATH]
-#              → 봉인 최종 (구조 받기 뒤 · bvlain 전 · 할라이드 암염 판 mp-id 칸을 채운다 · 그 sha256 을 결정 원장 비준 칸에 — 사용자)
+#          python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal_finalize --seal STAGE1 --seal_sha256 H --fetch_log RUN/fetch_log.json
+#                  --addenda ADD1,ADD2 [--supersedes OLD_FINAL] [--out PATH]
+#              → 봉인 최종 (구조 받기 뒤 · bvlain 전 · 할라이드 암염 판 mp-id 칸 · 덧붙임 sha256 · 그 sha256 을 원장 ratification.prereg_seal_final_sha256 에 — 사용자)
 #          python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c RUN_DIR --seal FINAL --seal_sha256 H [--out PATH]
 #              → 판독 (산물 bvlain 뒤 · G0 · G1 · G2 · G3 · G5 · G6 막는 게이트 → ⑦ 네 판 · G4 · G7 · 1등 · 근접 탈락표 · 묶음 2 나란히)
 #          python3 tools/cascade/analyze_cathode_reactivity.py --selftest_bundle3c   (가상 원자료 · 토이 값만)
@@ -3892,8 +3893,28 @@ def b3c_tools_sha():
             "tools/oxidation/interface_reactivity_v2.py": _b3c_sha(ROOT / "tools" / "oxidation" / "interface_reactivity_v2.py")}
 
 
-def b3c_seal_finalize(stage1_path, stage1_sha, fetch_log_path, tools=None):
-    """봉인 최종 — 1 단계 + fetch_log (sha · 할라이드 암염 판 mp-id) — 사전. ValueError = 안 맞음."""
+def b3c_addenda_records(paths, card_sha):
+    """덧붙임 파일들 → [{path, sha256, decision}] — 파일이 있어야 하고 카드 경로 · 카드 sha256 (그 덧붙임이 적은 때) 이 지금 카드와 같아야 한다.
+    러너 ADDENDA_REL 이 다 있어야 한다 (덧붙임 2 의 G6 '해당 없음' 규칙을 러너 · 판독기가 쓰므로). ValueError = 안 맞음."""
+    B = _b3c_runner()
+    out = []
+    for raw in paths:
+        rel = str(raw)
+        fp = Path(rel) if Path(rel).is_absolute() else ROOT / rel
+        if not fp.is_file():
+            raise ValueError(f"덧붙임 {rel} 이 없다")
+        j = json.loads(fp.read_text(encoding="utf-8"))
+        if j.get("card") != "db/properties/" + B3C_CARD.name or j.get("card_sha256_at_addendum") != card_sha:
+            raise ValueError(f"덧붙임 {fp.name} 의 카드 · 카드 sha256 이 지금 카드와 다르다")
+        out.append({"path": str(fp.relative_to(ROOT)) if fp.is_relative_to(ROOT) else rel, "sha256": _b3c_sha(fp), "decision": j.get("decision")})
+    miss = sorted(set(B.ADDENDA_REL) - {a["path"] for a in out})
+    if miss:
+        raise ValueError(f"묶어야 할 덧붙임이 빠졌다 {miss}")
+    return out
+
+
+def b3c_seal_finalize(stage1_path, stage1_sha, fetch_log_path, tools=None, addenda=None, supersedes=None):
+    """봉인 최종 — 1 단계 + fetch_log (sha · 할라이드 암염 판 mp-id) + 덧붙임 sha256 (+ 대체하는 옛 최종 봉인 기록) — 사전. ValueError = 안 맞음."""
     raw = Path(stage1_path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != stage1_sha:
         raise ValueError("봉인 1 단계 sha256 이 받은 값과 다르다")
@@ -3925,7 +3946,16 @@ def b3c_seal_finalize(stage1_path, stage1_sha, fetch_log_path, tools=None):
            "fetch_log": {"path": str(fp.relative_to(ROOT)) if fp.is_absolute() and fp.is_relative_to(ROOT) else str(fp),
                          "sha256": _b3c_sha(fp), "mp_db_version": fl.get("mp_db_version_before"),
                          "mp_version_equals_bundle2": fl.get("mp_version_equals_bundle2"), "verdict_counts": fl.get("verdict_counts")},
-           "tools_sha256_stage1": s1.get("tools_sha256"), "tools_sha256": tools if tools is not None else b3c_tools_sha()}
+           "tools_sha256_stage1": s1.get("tools_sha256"), "tools_sha256": tools if tools is not None else b3c_tools_sha(),
+           "addenda": b3c_addenda_records(addenda if addenda is not None else _b3c_runner().ADDENDA_REL, s1["card"]["sha256"])}
+    if supersedes:
+        sp_ = Path(supersedes)
+        old = json.loads(sp_.read_text(encoding="utf-8"))
+        if old.get("stage") != "final" or old.get("stage1_sha256") != stage1_sha:
+            raise ValueError("대체하는 옛 봉인이 같은 1 단계의 최종 봉인이 아니다")
+        fin["supersedes_final"] = {"path": str(sp_.relative_to(ROOT)) if sp_.is_absolute() and sp_.is_relative_to(ROOT) else str(sp_),
+                                   "sha256": _b3c_sha(sp_),
+                                   "why": "러너 · 판독기가 바뀌었다 (덧붙임 2 — G6 두 셀 대조 해당 없음 · G6 로 멈춘 시도 보관) — 도구 해시를 다시 묶는다"}
     return fin
 
 
@@ -4140,6 +4170,42 @@ def _b3c_load(run_dir):
     return out
 
 
+def b3c_g0_invocations(invs, run_dir):
+    """보관 (--archive_attempt) 을 반영한 실행 기록 — (지금 시도의 실행들, 보관된 실행 번호, 문제). 보관 실행은 앞선 번호만 가리켜야 하고
+    (겹치지 않게) · 그 보관 기록 파일 sha256 · 옮긴 파일 해시가 지금과 같아야 하고 · 보관된 τ 기록은 G6 불통과 (산물 안 엶) 여야 한다.
+    보관된 실행은 지금 봉인과 다른 러너 · 봉인으로 돌았어도 된다 (G0 가 지금 시도에만 같은 해시를 요구한다)."""
+    archived, prob = set(), []
+    for i, x in enumerate(invs):
+        if x.get("step") != "archive_attempt":
+            continue
+        idx = x.get("archived_invocations")
+        if not isinstance(idx, list) or any((not isinstance(j, int)) or j >= i or j < 0 or j in archived or invs[j].get("step") == "archive_attempt" for j in idx):
+            prob.append(f"보관 {x.get('name')}: 가리키는 실행 번호가 이상하다 ({idx})")
+            continue
+        d = Path(run_dir) / str(x.get("name"))
+        ar = d / "archive_record.json"
+        if not ar.is_file() or _b3c_sha(ar) != x.get("archive_record_sha256"):
+            prob.append(f"보관 {x.get('name')}: 보관 기록 파일이 없거나 해시가 다르다")
+            continue
+        rec = json.loads(ar.read_text(encoding="utf-8"))
+        files = rec.get("files_sha256") or {}
+        if files != x.get("files_sha256") or any(not (d / f).is_file() or _b3c_sha(d / f) != h for f, h in files.items()):
+            prob.append(f"보관 {x.get('name')}: 옮긴 파일 해시가 보관 기록과 다르다")
+            continue
+        tg = rec.get("tau_gate") or {}
+        if tg.get("g6_ok") is not False or tg.get("ok_for_products") is not False:
+            prob.append(f"보관 {x.get('name')}: G6 로 멈춘 시도가 아니다 (그런 τ 는 보관 · 다시 하지 않는다)")
+            continue
+        if "tau_record.json" in files:
+            t = json.loads((d / "tau_record.json").read_text(encoding="utf-8"))
+            if (t.get("g6") or {}).get("ok") is not False or t.get("ok_for_products") is not False:
+                prob.append(f"보관 {x.get('name')}: 보관된 τ 기록이 G6 불통과가 아니다")
+                continue
+        archived |= set(idx)
+    active = [x for i, x in enumerate(invs) if i not in archived and x.get("step") != "archive_attempt"]
+    return active, archived, prob
+
+
 def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
     """카드 §4 · §5 대로 판독. ov = selftest 주입 (ledger · card_path · b2_raw · b2_readout_path · closed_path · b2_overrides · card_refs ·
     skip_g1). 막는 게이트 (결정 · 봉인 · G0 · G1 · G2 · G5 · G6) 하나라도 불통과면 표 없음 (멈춘다) · G3 불통과면 'C 판정 없음' 으로 닫는다."""
@@ -4164,7 +4230,9 @@ def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
     D = _b3c_load(run_dir)
     # G0 — 실행 기록 (lock · bvlain 해시 · 러너 selftest · 러너 · 봉인 해시가 실행마다 같다)
     g0 = list(D["problems"])
-    invs = (D.get("manifest") or {}).get("invocations") or []
+    invs_all = (D.get("manifest") or {}).get("invocations") or []
+    invs, archived, aprob = b3c_g0_invocations(invs_all, run_dir)
+    g0 += aprob
     steps = [x.get("step") for x in invs]
     for need in ("classify", "refs", "products"):
         if need not in steps:
@@ -4180,7 +4248,8 @@ def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
             g0.append(f"{x.get('step')}: 러너 selftest 기록이 통과가 아니다")
         if x.get("runner_sha256") != rsh or x.get("seal_sha256") != seal_sha:
             g0.append(f"{x.get('step')}: 러너 · 봉인 sha256 이 봉인 기록과 다르다")
-    G["G0"] = {"ok": not g0, "problems": g0[:20], "n_invocations": len(invs)}
+    G["G0"] = {"ok": not g0, "problems": g0[:20], "n_invocations": len(invs), "n_archived_invocations": len(archived),
+               "archived_attempts": sorted({str(x.get("name")) for x in invs_all if x.get("step") == "archive_attempt"})}
     # G1 — 묶음 2 마감 판독 재현 (묶음 1 재현 포함 = B1)
     if ov.get("skip_g1"):
         G["G1"] = {"ok": True, "why": "selftest 주입 (재현 생략)"}
@@ -4212,7 +4281,7 @@ def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
         if json.loads(json.dumps(judge)) != {k: tau.get(k) for k in ("g6", "g3", "ok_for_products")}:
             g6r.append("기준 물질 판정을 다시 내면 τ 기록과 다르다")
         g6r += [f"기준 물질 G6: {x}" for x in (tau.get("g6") or {}).get("problems") or []]
-    G["G6_refs"] = {"ok": not g6r, "problems": g6r[:10]}
+    G["G6_refs"] = {"ok": not g6r, "problems": g6r[:10], "cell_check_summary": (tau.get("g6") or {}).get("cell_check_summary") if tau else None}
     G["G3"] = {k: (tau.get("g3") or {}).get(k) for k in ("pass", "why", "max_F", "min_P", "gap")} if tau else {"pass": None}
     pre_block = [k for k in ("seal", "G0", "G1", "G6_refs") if not G[k]["ok"]]
     if pre_block:
@@ -4441,6 +4510,8 @@ def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
                                  "class_at_tau": (B.classify_cn(runs[k]["barriers"]["E_3D"], taus["tau"]) if runs[k]["status"] == "ok" else "U-run")}
                              for k in need}
     res["texts"] = texts
+    res["limits"] = [x for x in [((tau.get("g6") or {}).get("cell_check_summary") or {}).get("limit")] if x]
+    res["conclusion"]["limits"] = res["limits"]
     return res
 
 
@@ -4495,10 +4566,13 @@ def b3c_main(argv):
             if out.exists():
                 print(f"⛔ {out} 이 이미 있다 — 봉인은 덮어쓰지 않는다")
                 return 2
-            fin = b3c_seal_finalize(arg("--seal"), arg("--seal_sha256"), arg("--fetch_log"))
+            ad = arg("--addenda")
+            fin = b3c_seal_finalize(arg("--seal"), arg("--seal_sha256"), arg("--fetch_log"),
+                                    addenda=[x for x in ad.split(",") if x] if ad else None, supersedes=arg("--supersedes"))
             B.write_json(out, fin)
-            print(f"봉인 최종 → {out}\n  sha256 {B.sha256_file(out)}  ← 이 값을 결정 원장 비준 칸 (ratification) 에 적는다 (사용자) — 그 전에는 러너가 거부한다\n"
-                  f"  할라이드 암염 판 {[(h, v['material_id']) for h, v in fin['halide_rocksalt'].items()]}")
+            print(f"봉인 최종 → {out}\n  sha256 {B.sha256_file(out)}  ← 이 값을 결정 원장 ratification.{B.LEDGER_SEAL_FIELD} 에 적는다 (사용자) — 그 전에는 러너가 거부한다\n"
+                  f"  할라이드 암염 판 {[(h, v['material_id']) for h, v in fin['halide_rocksalt'].items()]} · 덧붙임 {[(Path(a['path']).name, a['sha256'][:16]) for a in fin['addenda']]}"
+                  + (f" · 대체 {fin['supersedes_final']['sha256'][:16]}" if fin.get("supersedes_final") else ""))
             return 0
         if "--bundle3c" in argv:
             run_dir = arg("--bundle3c")
@@ -4527,7 +4601,8 @@ def b3c_main(argv):
 
 
 
-def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=None, man_mut=None, final_mut=None, ledger_hash=True):
+def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=None, man_mut=None, final_mut=None, ledger_hash=True,
+               na_refs=(), archive=None):
     """selftest — 가상 묶음 2 (_b2_synth · 지어낸 수) + 가상 3C 실행 폴더 (토이 값 · bvlain 없음). (run_dir, seal_path, seal_sha, ov)."""
     B = _b3c_runner()
     td = Path(td)
@@ -4571,7 +4646,7 @@ def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=No
     fs = B.sha256_file(fp)
     lp = td / "dec.json"
     B.write_json(lp, {"decisions": [{"id": B3C_DECISION, "decision_state": "active", "card": "db/properties/" + B3C_CARD.name,
-                                     "ratification": {"prereg_seal_sha256": fs if ledger_hash else "0" * 64}}]})
+                                     "ratification": {B.LEDGER_SEAL_FIELD: fs if ledger_hash else "0" * 64}}]})
     oxi = {"Li2O": {"Li": 1, "O": -2}, "LiF": {"Li": 1, "F": -1}, "Li2S": {"Li": 1, "S": -2}, "LiCl": {"Li": 1, "Cl": -1},
            "LiBr": {"Li": 1, "Br": -1}, "LiI": {"Li": 1, "I": -1}, "Li3P": {"Li": 1, "P": -3}}
     cit = {}
@@ -4594,10 +4669,15 @@ def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=No
     t0 = "2026-12-02T00:00:00.000000Z"
     rr = []
     for i, r in enumerate(fin["refs"]):
+        na = r["name"] in na_refs
         for purpose in ("niggli", "conventional") + (("determinism",) if i == 0 else ()):
-            rr.append({"kind": "ref", "ref": r["name"], "group": r["group"], "key": r["key"], "purpose": purpose, "rule_cell": "niggli",
-                       **base, "cell": "niggli" if purpose != "conventional" else "conventional",
-                       "barriers": {"E_1D": E[r["name"]], "E_2D": E[r["name"]], "E_3D": E[r["name"]]}, "started_utc": t0})
+            row = {"kind": "ref", "ref": r["name"], "group": r["group"], "key": r["key"], "purpose": purpose,
+                   "rule_cell": "conventional" if na else "niggli", **base, "cell": "niggli" if purpose != "conventional" else "conventional",
+                   "barriers": {"E_1D": E[r["name"]], "E_2D": E[r["name"]], "E_3D": E[r["name"]]}, "started_utc": t0}
+            if na and purpose == "niggli":
+                row.update(status="G6-coverage", coverage={"ok": False, "scale": [3, 3, 3], "coverage_A": [9.4] * 3}, barriers=None,
+                           why="초셀 덮음 [9.4, 9.4, 9.4] < r_cut (niggli)")
+            rr.append(row)
     (run / B.FILES["refs"]).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rr), encoding="utf-8")
     judge, _ = B.refs_judge(fin["refs"], rr)
     tau = {"schema": "cascade_bundle3c_tau/v1", "created_utc": "2026-12-02T01:00:00.000000Z", "seal_sha256": fs,
@@ -4624,6 +4704,30 @@ def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=No
     inv = lambda st: {"step": st, "lock": {"freeze_sha256": B.LOCK_SHA256, "python": B.PYTHON_LOCK}, "bvlain": {"why": None},
                       "selftest_ok": True, "runner_sha256": rsha, "seal_sha256": fs}
     man = {"invocations": [inv("classify"), inv("refs"), inv("products")]}
+    if archive:
+        ad = run / "attempt1_g6_stop_test"
+        ad.mkdir()
+        (ad / "classes.json").write_text(json.dumps(cl, ensure_ascii=False), encoding="utf-8")
+        (ad / "refs_bvse.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rr), encoding="utf-8")
+        old_tau = {"g6": {"ok": archive == "g6ok", "problems": ["x"]}, "g3": {"pass": False}, "ok_for_products": False}
+        B.write_json(ad / "tau_record.json", old_tau)
+        files = {f: B.sha256_file(ad / f) for f in ("classes.json", "refs_bvse.jsonl", "tau_record.json")}
+        rec = {"name": ad.name, "files_sha256": files, "tau_gate": {"g6_ok": archive == "g6ok_rec", "ok_for_products": False}}
+        B.write_json(ad / "archive_record.json", rec)
+        old = lambda st: {**inv(st), "runner_sha256": "OLD-RUNNER", "seal_sha256": "OLD-SEAL"}
+        arc = {"step": "archive_attempt", "name": ad.name, "archived_invocations": [0, 1], "files_sha256": files,
+               "archive_record_sha256": B.sha256_file(ad / "archive_record.json")}
+        if archive == "badidx":
+            arc["archived_invocations"] = [0, 1, 6]
+        if archive == "empty_tampered":
+            man["invocations"] = [{**arc, "archived_invocations": []}] + man["invocations"]
+            B.write_json(ad / "archive_record.json", {**rec, "note": "고침"})
+        else:
+            man["invocations"] = [old("classify"), old("refs")] + ([] if archive == "unarchived" else [arc]) + man["invocations"]
+        if archive == "tampered":
+            (ad / "refs_bvse.jsonl").write_text("tampered\n", encoding="utf-8")
+        if archive == "rec_tampered":
+            B.write_json(ad / "archive_record.json", {**rec, "note": "고침"})
     if man_mut:
         man_mut(man)
     B.write_json(run / B.FILES["manifest"], man)
@@ -4790,6 +4894,49 @@ def b3c_selftest():
         "[음성] 호스트 산물 (Li3P 60/331) 이 U 류 (U-oxi) 로 0.01 을 넘으면 호스트 ⑦ 이 정의되지 않는다 → G5 멈춤")
     rGP = run_with(final_mut=lambda s: s["gate_pass"].update(sha256="0" * 64))
     chk(rGP.get("blocking") == ["gate_pass_list"], "[음성] 봉인의 문 통과 목록 해시가 닫힌 묶음 2 판독에서 다시 낸 목록과 다르면 멈춤 (개정 1 의 6)")
+    rNA = run_with(na_refs=("LiCl",))
+    cs = ((rNA.get("gates") or {}).get("G6_refs") or {}).get("cell_check_summary") or {}
+    hNA = {bk: (rNA.get("host") or {}).get(bk, {}).get("f") for bk in B3C_BRACKETS}
+    chk(not rNA.get("blocking") and cs.get("n_a") == ["LiCl"] and cs.get("n_applicable") == 3 and any("4 중 3" in x for x in rNA.get("limits") or [])
+        and abs((hNA["lo_rs"] or 0) - 34.0 / 331.0) < 1e-12 and "4 중 3" in " ".join(rNA["conclusion"].get("limits") or []),
+        "[양성] 덧붙임 2: Niggli 셀이 못 덮은 기준 물질 (LiCl · 규칙 셀 관용) 은 두 셀 대조 해당 없음으로 판독이 받는다 · 한계 문장 ('4 중 3') 을 결론에 싣는다")
+    rA = run_with(archive="ok")
+    chk(not rA.get("blocking") and rA["gates"]["G0"]["ok"] and rA["gates"]["G0"]["archived_attempts"] == ["attempt1_g6_stop_test"]
+        and rA["gates"]["G0"]["n_archived_invocations"] == 2,
+        "[양성] G0: G6 로 멈춰 보관된 1 차 시도 (옛 러너 · 옛 봉인 실행 둘) 는 보관 기록으로 묶여 지금 시도 검사에서 빠진다")
+    for mode, why in (("unarchived", "보관 없이 섞인 옛 봉인 실행"), ("tampered", "옮긴 파일 해시가 다르다"), ("g6ok_rec", "G6 로 멈춘 시도가 아닌 보관"),
+                      ("g6ok", "보관된 τ 가 G6 불통과가 아님"), ("rec_tampered", "보관 기록 파일 해시가 manifest 와 다르다"),
+                      ("badidx", "보관이 뒤 실행 번호를 가리킨다"), ("empty_tampered", "아무것도 안 묶은 보관 기록이라도 해시가 다르다")):
+        rx = run_with(archive=mode)
+        chk("G0" in (rx.get("blocking") or []), f"[음성] G0: {why} → 멈춤")
+    with tempfile.TemporaryDirectory() as td:
+        bad = Path(td) / "bad_addendum.json"
+        bad.write_text(json.dumps({"card": "db/properties/" + B3C_CARD.name, "card_sha256_at_addendum": "0" * 64}), encoding="utf-8")
+        csha = B.sha256_file(B3C_CARD)
+        errs = []
+        for adds in ([B.ADDENDA_REL[0]], [B.ADDENDA_REL[0], str(bad)], [B.ADDENDA_REL[0], str(Path(td) / "none.json")]):
+            try:
+                b3c_addenda_records(adds, csha)
+                errs.append(None)
+            except ValueError as ex:
+                errs.append(str(ex))
+        okr = b3c_addenda_records(list(B.ADDENDA_REL), csha)
+        (Path(td) / "w").mkdir()
+        run2, sp2, ss2, ov2 = _b3c_world(Path(td) / "w")
+        s1p = Path(td) / "w" / "seal1.json"
+        fin2 = b3c_seal_finalize(s1p, B.sha256_file(s1p), run2 / B.FILES["fetch"], supersedes=sp2)
+        nf = Path(td) / "notfinal.json"
+        nf.write_text(json.dumps({"stage": "stage1", "stage1_sha256": B.sha256_file(s1p)}), encoding="utf-8")
+        try:
+            b3c_seal_finalize(s1p, B.sha256_file(s1p), run2 / B.FILES["fetch"], supersedes=nf)
+            sup_bad = False
+        except ValueError:
+            sup_bad = True
+    chk(fin2["supersedes_final"]["sha256"] == ss2 and sup_bad,
+        "[양성 · 음성] 최종 봉인 v2 는 대체하는 옛 최종 봉인의 sha256 을 적는다 · 같은 1 단계의 최종 봉인이 아니면 거부")
+    chk(all(errs) and "빠졌다" in errs[0] and "카드" in errs[1] and "없다" in errs[2] and [a["path"] for a in okr] == list(B.ADDENDA_REL)
+        and all(a["sha256"] == B.sha256_file(ROOT / a["path"]) for a in okr),
+        "[양성 · 음성] 최종 봉인의 덧붙임 결속: 덧붙임 1 · 2 둘 다 · 파일 sha256 · 카드 sha256 이 지금 카드와 같아야 (빠짐 · 다른 카드 · 없는 파일 → 거부)")
     rT = run_with(tau_mut=lambda t: t["g3"].update(tau="0.55"))
     chk("G6_refs" in (rT.get("blocking") or []), "[음성] τ 기록의 판정을 손으로 고치면 (다시 낸 판정과 다르다) 멈춤")
     # 거의 겹치는 kink — 판 하나의 f 가 w 를 넘게 다르면 그 판 모름
