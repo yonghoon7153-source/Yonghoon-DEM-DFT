@@ -15020,6 +15020,84 @@
     "근거_발화": "사용자 2026-11-29 AskUserQuestion 'Cap 500, keep going (Recommended)' — 대피 세션 · 결과 전 (단계 2 에너지 0 건 읽음 · 본 것은 SCF 반복 수 · 시간뿐)",
     "decision_digest": "sha256:aef99dd9821f675814bf4363c81103a6c0e061ebf5d02d8c5c4aa6569f32a717"
    }
+  },
+  {
+   "id": "D-2026-12-01-li-tetra-site-occupancy",
+   "schema_version": 2,
+   "kind": "estimand",
+   "scope": "lpscl.li_site_occupancy.tetrahedral",
+   "slot": "li_tetra_site_occupancy_comp1_modelc",
+   "applies_to": {
+    "systems": [
+     "comp1",
+     "modelc"
+    ],
+    "tasks": [
+     "li_tetrahedral_site_occupancy"
+    ],
+    "methods": [
+     "uma-s-1p1-omat"
+    ],
+    "use_cases": [
+     "internal",
+     "mechanism_reading"
+    ]
+   },
+   "title": "Li 사면체 자리 체류 분율 (Morgan 형 0–5 + 24g 근방) — comp1 대 modelc · UMA MD · site-analysis 1.11.0 (🔔 ③)",
+   "statement": "카드 db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json 이 정의다 — 형 매기기 (이상 틀 · 공유면 규칙) · 머무름 (commitment 0.5 Å 주 · 24g r 0.5 Å · 연속 2 프레임) · 게이트 G0–G6 · 허용 · 금지 문장 · 닫는 조건. comp1 은 kgy 에서 새로 (run_highT_reseed.sh 에 comp1 · 600 K 시드 3 먼저 · 게이트 뒤 800 · 1000 K) · modelc 는 gabia highT_reseed_traj 궤적 9 개 (같은 드라이버 · 같은 설정) 를 kgy 로 옮겨 쓴다.",
+   "rationale": "Feng 2020 · Wang 2020 이 기전으로 내세우는 '24g 체류' 를 우리 궤적에서 같은 정의로 센 적이 없다 (open_items 🔔 ③ · 10-14 탐색은 문턱에 따라 21–39 % 로 갈렸다). Morgan 2021 의 형 분류가 '48h · 24g 두 자리' 관행보다 넓다. comp1 은 프레임이 남은 궤적이 없다 (시드 러너가 --save_traj 를 안 줬다).",
+   "decision_state": "active",
+   "record_kind": "estimand",
+   "results_seen": false,
+   "exploratory": true,
+   "card": "db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json",
+   "evidence": [
+    "kb/open_items.md 🔔 ③",
+    "litdb/papers/morgan2021_anion_disorder_superionic_mechanism_li6ps5x.md",
+    "db/properties/md_run_ledger.json"
+   ],
+   "reopen_criteria": [
+    "G1 (사면체 셈 · 음이온 짝짓기) 가 멈추면 형 매기기를 고치는 개정 (결과 전) 을 먼저 받는다",
+    "comp1 600 K 가 G4 (정상성) 를 못 지나면 800 · 1000 K 로 갈지 다시 묻는다",
+    "판독 도구를 결과 뒤에 고치면 그 판독은 버리고 고친 도구로 처음부터"
+   ],
+   "track": {
+    "name": "우리 DFT 기준선",
+    "first_author": "사용자"
+   },
+   "proposed_by": [
+    {
+     "actor_type": "agent",
+     "actor_id": "claude",
+     "date": "2026-12-01",
+     "session": "본 세션 claude/friendly-meitner-lldvar"
+    }
+   ],
+   "_note": "active — 사용자 비준 2026-12-01 (AskUserQuestion · 결과 전). 10-14 탐색 판독 (modelc 600 K 한 궤적의 '면 위' 몫 · 보고량 아님) 은 카드 results_seen 칸에 적었다 — 이 결정의 양 (형별 점유 · 24g 근방 체류 · comp1) 은 아무도 안 봤다.",
+   "status_history": [
+    {
+     "at": "2026-12-01",
+     "state": "proposed",
+     "by": "claude",
+     "note": "카드 초안 · 빈 음이온 틀 기하 확인 (점유 아님) 뒤 형 매기기 고침"
+    },
+    {
+     "at": "2026-12-01",
+     "state": "active",
+     "by": "사용자",
+     "note": "사용자 2026-12-01 AskUserQuestion — '🔔 ③ Li 24g/48h(사면체 자리) 체류 분율 보고량 카드를 비준할까요? … comp1 은 kgy 에서 새 MD 9 런 (600 K 시드 3 먼저 · 게이트 뒤 800 · 1000 K) · modelc 는 gabia 의 같은 설정 궤적 9 개를 kgy 로 · site-analysis 1.11.0 · G0–G6 결과 전 · kgy 단계 1 ≈ 30 · 단계 2 ≈ 60 GPU-h' → '비준 — 카드 그대로 (Recommended)' — 결과 전 (도구 · comp1 런 0 건)"
+    }
+   ],
+   "ratification": {
+    "state": "ratified",
+    "role": "scientific_owner",
+    "actor_id": "yonghoon7153@gmail.com",
+    "timestamp": "2026-12-01T00:37:04Z",
+    "commit": "f79f0f4df3b19c03aa92ae135f404c66ed33abfb",
+    "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+    "근거_발화": "사용자 2026-12-01 AskUserQuestion — '🔔 ③ Li 24g/48h(사면체 자리) 체류 분율 보고량 카드를 비준할까요? … comp1 은 kgy 에서 새 MD 9 런 (600 K 시드 3 먼저 · 게이트 뒤 800 · 1000 K) · modelc 는 gabia 의 같은 설정 궤적 9 개를 kgy 로 · site-analysis 1.11.0 · G0–G6 결과 전 · kgy 단계 1 ≈ 30 · 단계 2 ≈ 60 GPU-h' → '비준 — 카드 그대로 (Recommended)' — 결과 전 (도구 · comp1 런 0 건)",
+    "decision_digest": "sha256:5b307ae9ee4ffdaceac565d5959f9476d45f5593b5bb34f9bd21353fa3f84102"
+   }
   }
  ]
 }

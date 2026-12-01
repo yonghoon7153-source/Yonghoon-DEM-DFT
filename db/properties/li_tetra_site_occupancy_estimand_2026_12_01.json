@@ -3,7 +3,7 @@
  "kind": "estimand",
  "record_kind": "card",
  "date": "2026-12-01",
- "status": "proposed — 사용자 (우리 DFT 기준선 1저자) 비준 대기",
+ "status": "active — 사용자 (우리 DFT 기준선 1저자) 비준 2026-12-01 · 결정 D-2026-12-01-li-tetra-site-occupancy",
  "track": "우리 DFT 기준선 — 1저자 = 사용자 (CLAUDE.md '1저자' 절 · 통지할 제3자 없음)",
  "results_seen": "부분 — 2026-10-14 탐색 판독 (보고량 아님) 이 modelc 600 K 한 궤적 (modelc_full d0.00_cfg0) 의 '면 위' 몫을 봤다 (사면체 무게중심 좌표 λ_min 문턱에 따라 21–39 % · open_items 🔔 ③ 하위 줄). 이 카드의 양 (사면체 형별 점유 · 24g 근방 체류) · comp1 · 다른 시드 · 800 / 1000 K 는 아무도 안 봤다.",
  "citable": "계 간 상대 비교 (같은 UMA MD · 같은 온도 · 시드 범위) 만 — 점유 % 절대값을 실험 (NMR) 값과 같은 축에 놓지 않는다.",
@@ -77,6 +77,12 @@
    "state": "proposed",
    "by": "agent",
    "note": "기하 확인 (빈 음이온 틀 · 점유 아님) 뒤 형 매기기 고침 — 형 2 · 5 는 꼭짓점 묶음이 같아 공유면 규칙으로 가른다 · modelc 는 실제 구조 Delaunay 127 ≠ 170 이라 이상 틀로 만든다"
+  },
+  {
+   "at": "2026-12-01",
+   "state": "active",
+   "by": "사용자",
+   "note": "사용자 2026-12-01 AskUserQuestion — '🔔 ③ Li 24g/48h(사면체 자리) 체류 분율 보고량 카드를 비준할까요? … comp1 은 kgy 에서 새 MD 9 런 (600 K 시드 3 먼저 · 게이트 뒤 800 · 1000 K) · modelc 는 gabia 의 같은 설정 궤적 9 개를 kgy 로 · site-analysis 1.11.0 · G0–G6 결과 전 · kgy 단계 1 ≈ 30 · 단계 2 ≈ 60 GPU-h' → '비준 — 카드 그대로 (Recommended)' — 결과 전 (도구 · comp1 런 0 건)"
   }
  ]
 }
