@@ -245,7 +245,7 @@
 - `kb/reviews/claude_EY_reconcile_space_k1_alpha_T_card_2026_12_01.md` — EY 처분표 — 우주 K1 LPSCl 열팽창 α(T) 카드 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 (카…)
 - `kb/reviews/claude_EZ_reconcile_cascade_bundle3c_space_card_2026_12_01.md` — EZ 처분표 — cascade 묶음 3C 카드 2 차 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 반영 · 사용자 비준 2026…)
 - `kb/reviews/claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md` — FA 처분표 — 우주 K1 LPSCl 열팽창 α(T) 카드 2 차 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 2 (결과 전) 로 반영 · 사용자 비준 대기)
-- `kb/reviews/claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 처분표 — W_ad 사전등록 덧붙임 2 (B8a Li₃Ag | Li) 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 제안 — 덧붙임 3 (결과 전 · 따로 파일) 후보 · 사용자 …)
+- `kb/reviews/claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 처분표 — W_ad 사전등록 덧붙임 2 (B8a Li₃Ag | Li) 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 덧붙임 3 비준 2026-12-01 (사용자 'ㅇㅇ 권고…)
 - `kb/reviews/claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` — FD 처분표 — 우주 K1 열팽창 α(T) 카드 개정 3 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 합성 재현 · 처분  (2026-12-01 · 처분 제안 — 카드 개정 4 (결과 전) 후보 · 사용자 비준 대기)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))

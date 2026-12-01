@@ -16322,6 +16322,77 @@
         "근거_발화": "사용자 2026-12-01 저녁 (설명을 들은 뒤) '권고대로 해줘' (결과 전 · 계산 0 건)",
         "decision_digest": "sha256:fc3df905b33073f2c15964ead7a3c93b5206df25ac217f0bb471dbc189a99c3b"
       }
+    },
+    {
+      "id": "D-2026-12-01-wad-agc-li-prereg-addendum3",
+      "schema_version": 2,
+      "kind": "amendment",
+      "scope": "interface.adhesion.agc_li",
+      "slot": "wad_agc_li_prereg_addendum3_reporting_rules",
+      "applies_to": {
+        "systems": [
+          "li3ag",
+          "li"
+        ],
+        "tasks": [
+          "w_ad_agc_li_interfaces"
+        ],
+        "methods": [
+          "uma-s-1p1-omat+d3bj",
+          "qe-pbe+d3bj"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "W_ad Ag–C|Li 사전등록 덧붙임 3 (결과 전) — 보고 · 마감 규칙: 계면 방식 열 · 평균형 열 · 'U 단계만' 라벨 · 큐 창 미완주 pending · 두께 대조 §4 그대로 · 동률 기록 (따로 파일)",
+      "statement": "덧붙임 파일 db/properties/wad_agc_li_interfaces_prereg_addendum3_2026_12_01.json 이 내용이다 — 결과 전 · 계산 0 건. ① 요약표 계면 방식 열 + 모든 쌍의 평균형 W_D 병기 · 방식이 다른 쌍끼리는 평균형 열로만 견준다 ② D 단계에 안 든 쌍 (B8a) 은 'U 단계만 (DFT 검증 없음)' ③ B8a 가 큐 창 안에 못 끝나면 U 표를 끝난 쌍으로 닫고 'pending' · 같은 계획으로만 채우거나 사용자 결정 'not run' ④ 두께 대조는 §4 그대로 (0.02 J/m² 라벨 · 보정 없음 · 자동 승격 안 함) ⑤ 셀 맞춤 동률 = 넓이 → 최대 주변형 → 나열 순서 (도구 그대로). 사전등록 파일 · 도구는 안 고친다.",
+      "rationale": "agy FC (⚑보조 · GO 조건부) — P1 둘 (Q2 추정량 섞임 · Q7 표시 · 채택) · P2 둘 (Q6 · Q3). Q7-1 자동 승격은 §4 의 모든 쌍 규칙 (라벨만 · 0.02) 과 갈라져 받지 않음 (처분표 · 사용자 확인).",
+      "decision_state": "active",
+      "record_kind": "amendment",
+      "results_seen": false,
+      "card": "db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json",
+      "addendum_file": "db/properties/wad_agc_li_interfaces_prereg_addendum3_2026_12_01.json",
+      "addendum_sha256": "d50e94d88900469fe0559df69527b7195942c20564e2852064894fb9cc6b1422",
+      "evidence": [
+        "kb/reviews/agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md",
+        "kb/reviews/claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md"
+      ],
+      "amends": [
+        "D-2026-12-01-wad-agc-li-interfaces-prereg",
+        "D-2026-12-01-wad-agc-li-prereg-addendum2"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-01",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-01",
+          "state": "active",
+          "by": "사용자 (W_ad · 1저자 = 사용자)",
+          "note": "비준 (결과 전) — 사용자 2026-12-01 'ㅇㅇ 권고대로 해' (FC 처분 설명을 들은 뒤 · 결과 전 · 계산 0 건)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-01T13:55:57Z",
+        "commit": "eb5edb0fd987a45ed0cfd531dab5d819c9ee691e",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-01 'ㅇㅇ 권고대로 해' (FC 처분 설명을 들은 뒤 · 결과 전 · 계산 0 건)",
+        "decision_digest": "sha256:3a8c2486908d953aa9110384aaa0884e2676010f8a2c46e6a0e8165e56e6e47b"
+      }
     }
   ]
 }

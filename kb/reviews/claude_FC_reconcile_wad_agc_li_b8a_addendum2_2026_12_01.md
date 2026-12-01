@@ -7,7 +7,7 @@ letter: FC
 track: wad
 channel: claude
 kind: reconcile
-status: 처분 제안 — 덧붙임 3 (결과 전 · 따로 파일) 후보 · 사용자 비준 대기
+status: 처분 끝 — 덧붙임 3 비준 2026-12-01 (사용자 'ㅇㅇ 권고대로 해' · db/properties/wad_agc_li_interfaces_prereg_addendum3_2026_12_01.json)
 confidence: medium
 verificationStatus: unverified
 explored: false
