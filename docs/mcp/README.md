@@ -10,3 +10,17 @@
 
 - 바탕 조사 = `docs/reviews/mcp_skill_survey_20261125/survey.md` (GitHub 요즘 뜨는 리포 + 세 분야 도구 · 1 단계 도구 목록 · 받은 코드 실행 0).
 - 리포 공개 — 이 폴더에는 방법만 둔다.  주간보고 · 연구세미나 자동 정리 같은 랩 자료의 내용 · 결과는 1저자 PC 로컬에서만 다룬다 (리포에 쓰지 않는다).
+
+## 스킬마다 붙이는 법 — AVI (watch-video)
+
+- 무엇: watch-video 플러그인 (ffmpeg 칸 + faster-whisper 받아쓰기 + 마크다운 증거) 은 계정에 켜져 있지만 (12-01 `ListPlugins`) 클라우드 세션의 스킬 목록에는 실리지 않는다.  그 플러그인의 바깥 받아쓰기 길 (Groq · OpenAI) 은 쓰지 않는다.  같은 일을 로컬 도구 `docs/avi/tools/avi_watch.py` 가 한다 — 영상 하나 → 장면 바뀜 칸 · 1 s 칸 대조표 · 시각 붙은 받아쓰기 · AVI 측정 도구의 값 (11-25 레퍼런스와 같은 문턱) → `evidence.md` + `evidence.json`.
+- 언제 쓰나:
+  - **S1 레퍼런스 재기** — 남의 영상의 장면 리듬 · 자막 · 음량 · 빠르기 · 쉼 · 높이 · 음악 · 장 카드 · 문헌 크롭 배치 (`--panels`).  잰 숫자 · 짧은 양식 메모만 `docs/video_reference/README.md` 로.
+  - **S8 · S9 점검** — 우리 렌더를 같은 검출기로 잰다 (레퍼런스와 같은 자로) + `--script <편>/scenes.json --script-timing <편>/audio/timing.json` = 대본 (읽는 꼴) ↔ 받아쓰기 CER 과 어긋난 곳의 시각 (TTS 가 잘못 읽은 곳 후보 · 받아쓰기 오류일 수도 → 귀 확인 = 1저자).
+  - **S9c 꾸러미** — 바깥 반박 창에 우리 편의 `evidence.md` (숫자 · 받아쓰기 · 어긋난 곳) 를 같이 낸다.  내부 자료 편은 S0 에서 정한 전송 범위대로 (기본 보내지 않음).  남의 영상 칸 · 받아쓰기는 꾸러미에 넣지 않는다.
+- 붙이는 법 (한 번):
+  1. 리포 밖 venv: `uv venv <작업 폴더>/venv_whisper && uv pip install --python <작업 폴더>/venv_whisper/bin/python faster-whisper`.
+  2. 모델 받기 (네트워크는 이때만): CTranslate2 int8 판 large-v3-turbo (`Zoont/faster-whisper-large-v3-turbo-int8-ct2` · 원본 openai/whisper-large-v3-turbo · MIT · model.bin 814 MB · sha256 `7482f978…`) 를 리포 밖 모델 폴더로.  xet 경로가 막히면 `huggingface.co/<repo>/resolve/main/model.bin` 을 그대로 받고 sha256 을 맞춘다.
+  3. 실행: `python3 -I docs/avi/tools/avi_watch.py <영상> --out-dir <리포 밖 폴더> --whisper-python <venv>/bin/python --asr-model <모델 폴더> [--panels] [--script …]` (또는 `AVI_WHISPER_PYTHON` · `AVI_WHISPER_MODEL`).  시험 = `--selftest` (받아쓰기 없이) · `--selftest --with-asr …` (받아쓰기 과정까지).
+- 지킬 것: 받아쓰기는 이 컴퓨터에서만 (바깥 받아쓰기 API · HF Inference · Spaces 에 소리 · 영상 · 칸 · 받아쓰기를 보내지 않는다 · 도구가 그 과정을 `HF_HUB_OFFLINE=1` 로 돌린다) · 출력 폴더 = 리포 밖 · 리포에는 숫자와 우리 말로 쓴 짧은 메모만.
+- 다른 계정 · 다른 컴퓨터: 플러그인이 실리는 곳이면 플러그인을 써도 된다.  다만 레퍼런스와 견줄 숫자는 이 도구 (같은 검출기 · 같은 문턱) 로 잰 것만 쓴다 — 다른 도구의 숫자를 한 표에 섞지 않는다.
