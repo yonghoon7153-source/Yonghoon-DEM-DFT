@@ -18904,12 +18904,17 @@
   {
    "id": "SELF-208",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "메인 세션 (12-01 밤 · agy 반박 판정서 P2-W1 을 Stage 1 원 CSV 와 대조하다가)",
    "opened_in": "docs/collab/claude_to_agy/20261201-1110_intake-deltas-sha-map-and-stage4-check.md",
    "title": "11:10 쪽지 §3-4 가 Stage 4 결과 표의 오기 (2 µm 파우치 = interlayer 3/3) 를 원 CSV 확인 없이 전제로 옮겨 \"4×4 = mixed 는 자동 분류 문턱 가까이에서 갈린 것\" 이라고 적었다 — Stage 1 peel_summary.csv (11-30 첫 판 · 12-01 두 판) · stage1_results.md L35 = mixed 3/3 · 갈림 없음",
-   "note": "개발 자료 쪽지의 문장 (숫자 · 판정 무영향) · 이 전제대로면 agy 가 Stage 4 결과 문서에 틀린 해석 (\"분류가 갈림\") 을 적을 뻔했다 · 고침 = 11:10 쪽지 §3-4 거둠 표지 + 19:30 쪽지 §3-3 · Stage 4 표 쪽은 agy 반박 판정서 P2-W1 이 먼저 잡았다 · 교훈 = 결과 표의 값을 쪽지에 옮길 때 원 CSV 를 한 번 대조한다"
+   "note": "개발 자료 쪽지의 문장 (숫자 · 판정 무영향) · 이 전제대로면 agy 가 Stage 4 결과 문서에 틀린 해석 (\"분류가 갈림\") 을 적을 뻔했다 · 고침 = 11:10 쪽지 §3-4 거둠 표지 + 19:30 쪽지 §3-3 · Stage 4 표 쪽은 agy 반박 판정서 P2-W1 이 먼저 잡았다 · 교훈 = 결과 표의 값을 쪽지에 옮길 때 원 CSV 를 한 번 대조한다",
+   "claimed_fixed_sha": "c892f4fce",
+   "evidence_tests": [
+    "docs/reviews/dft_carbon_peel_stage1_20261130/peel_summary.csv 세 판 (ac23dd80a · a1a770b25 · d9dd233e7) break_location = 파우치 mixed 3/3 (python csv 판독 · 12-01 밤)",
+    "docs/collab/claude_to_agy/20261201-1110_intake-deltas-sha-map-and-stage4-check.md §3-4 거둠 표지 · docs/collab/claude_to_agy/20261201-1930_rebuttal-all5-intake-and-wad-doc-fixes.md §3-3"
+   ]
   }
  ]
 }
