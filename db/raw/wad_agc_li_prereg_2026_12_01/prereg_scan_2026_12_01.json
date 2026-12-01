@@ -1,0 +1,1079 @@
+{
+ "schema": "wad_agc_li_prereg_scan/v1",
+ "provisional_lattice_A": {
+  "a_Li_bcc": 3.43,
+  "a_SE_comp1": 10.0550956357,
+  "a_Li2S": 5.69,
+  "a_Li3P": 4.25,
+  "c_Li3P": 7.58,
+  "a_LiCl": 5.1,
+  "a_Ag": 4.07045,
+  "a_C": 2.46604,
+  "d_graphite": 3.35
+ },
+ "rules": {
+  "matcher": "HNF 부분격자 (상대 ≤ NP · Li ≤ 80) → Lagrange 축약 → 기저 다시 붙이기 9 가지 → 오른쪽 늘임 S² = U⁻ᵀ G_V U⁻¹ → 주 변형 · 면적 변형",
+  "limits": "Li 주 변형 |ε| ≤ 3.0 % · 면적 |ΔA/A| ≤ 6.0 % · 셀 긴/짧은 변 ≤ 6",
+  "pick": "메모리 모형이 가장 작은 맞춤 (같으면 최대 변형이 작은 쪽)",
+  "box": "c = 상대 두께 + d0 + Li 두께 + 진공 15 + 여유 1 Å (붙은 상태 · 고립 슬랩 둘도 같은 상자)",
+  "memory": "M = 16 B · [ngm·(max_t(nij_t + nab_t) + 137) + N_pw·(N_β + nbnd)] (ngm = 1351·V · N_pw = 42.7·V · 52/520 Ry) — V4 33.55 GB 로 상수 137 을 맞춤 · v5lite A/B/C · V5 e70 에 −13 ~ −5 % · GPU 중심 = 1.15 × 모형 (gabia V4 실측 비 1.142 · 1.147) · 상한 = 1.32 × 모형"
+ },
+ "rows": {
+  "B1_s_outer": {
+   "Li_facet": "100",
+   "Li_layers": 7,
+   "supercell_A": [
+    [
+     10.0551,
+     0.0
+    ],
+    [
+     0.0,
+     10.0551
+    ]
+   ],
+   "len_A": [
+    10.0551,
+    10.0551
+   ],
+   "gamma_deg": 90.0,
+   "area_A2": 101.105,
+   "partner_index": 1,
+   "HNF_partner": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "Li_per_layer": 9,
+   "HNF_Li": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -2.283,
+    -2.283
+   ],
+   "area_strain_pct": -4.514,
+   "n_partner": 58,
+   "n_Li_slab": 63,
+   "nat_bound": 121,
+   "box_c_A": 37.49,
+   "registry_Lambda_A": [
+    [
+     3.3517,
+     0.0
+    ],
+    [
+     0.0,
+     3.3517
+    ]
+   ],
+   "registry_Lambda_area_A2": 11.2339,
+   "mem_model_GB": 32.2,
+   "mem_gpu_central_GB": 37.0,
+   "mem_gpu_upper_GB": 42.6,
+   "nbnd": 271
+  },
+  "B1_li_outer": {
+   "Li_facet": "100",
+   "Li_layers": 7,
+   "supercell_A": [
+    [
+     10.0551,
+     0.0
+    ],
+    [
+     0.0,
+     10.0551
+    ]
+   ],
+   "len_A": [
+    10.0551,
+    10.0551
+   ],
+   "gamma_deg": 90.0,
+   "area_A2": 101.105,
+   "partner_index": 1,
+   "HNF_partner": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "Li_per_layer": 9,
+   "HNF_Li": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -2.283,
+    -2.283
+   ],
+   "area_strain_pct": -4.514,
+   "n_partner": 48,
+   "n_Li_slab": 63,
+   "nat_bound": 111,
+   "box_c_A": 36.89,
+   "registry_Lambda_A": [
+    [
+     3.3517,
+     0.0
+    ],
+    [
+     0.0,
+     3.3517
+    ]
+   ],
+   "registry_Lambda_area_A2": 11.2339,
+   "mem_model_GB": 30.9,
+   "mem_gpu_central_GB": 35.5,
+   "mem_gpu_upper_GB": 40.9,
+   "nbnd": 246
+  },
+  "B2_thin": {
+   "Li_facet": "100",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     12.0703,
+     -6.9688
+    ],
+    [
+     8.0469,
+     6.9688
+    ]
+   ],
+   "len_A": [
+    13.9376,
+    10.645
+   ],
+   "gamma_deg": 70.89,
+   "area_A2": 140.193,
+   "partner_index": 10,
+   "HNF_partner": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 12,
+   "HNF_Li": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -2.249,
+    1.586
+   ],
+   "area_strain_pct": -0.699,
+   "n_partner": 90,
+   "n_Li_slab": 60,
+   "nat_bound": 150,
+   "box_c_A": 33.66,
+   "registry_Lambda_A": [
+    [
+     0.3353,
+     0.5807
+    ],
+    [
+     -3.0176,
+     1.7422
+    ]
+   ],
+   "registry_Lambda_area_A2": 2.3365,
+   "mem_model_GB": 43.3,
+   "mem_gpu_central_GB": 49.8,
+   "mem_gpu_upper_GB": 57.3,
+   "nbnd": 324
+  },
+  "B2_std": {
+   "Li_facet": "100",
+   "Li_layers": 7,
+   "supercell_A": [
+    [
+     12.0703,
+     -6.9688
+    ],
+    [
+     8.0469,
+     6.9688
+    ]
+   ],
+   "len_A": [
+    13.9376,
+    10.645
+   ],
+   "gamma_deg": 70.89,
+   "area_A2": 140.193,
+   "partner_index": 10,
+   "HNF_partner": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 12,
+   "HNF_Li": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -2.249,
+    1.586
+   ],
+   "area_strain_pct": -0.699,
+   "n_partner": 120,
+   "n_Li_slab": 84,
+   "nat_bound": 204,
+   "box_c_A": 40.39,
+   "registry_Lambda_A": [
+    [
+     0.3353,
+     0.5807
+    ],
+    [
+     -3.0176,
+     1.7422
+    ]
+   ],
+   "registry_Lambda_area_A2": 2.3365,
+   "mem_model_GB": 60.7,
+   "mem_gpu_central_GB": 69.8,
+   "mem_gpu_upper_GB": 80.3,
+   "nbnd": 439
+  },
+  "B3_thin": {
+   "Li_facet": "110",
+   "Li_layers": 4,
+   "supercell_A": [
+    [
+     8.5,
+     -7.3612
+    ],
+    [
+     8.5,
+     7.3612
+    ]
+   ],
+   "len_A": [
+    11.2444,
+    11.2444
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 125.141,
+   "partner_index": 8,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.875,
+    1.169
+   ],
+   "area_strain_pct": 0.285,
+   "n_partner": 64,
+   "n_Li_slab": 60,
+   "nat_bound": 124,
+   "box_c_A": 32.18,
+   "registry_Lambda_A": [
+    [
+     0.85,
+     -0.0
+    ],
+    [
+     0.425,
+     1.2269
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0428,
+   "mem_model_GB": 34.6,
+   "mem_gpu_central_GB": 39.8,
+   "mem_gpu_upper_GB": 45.7,
+   "nbnd": 242
+  },
+  "B3_std": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     8.5,
+     -7.3612
+    ],
+    [
+     8.5,
+     7.3612
+    ]
+   ],
+   "len_A": [
+    11.2444,
+    11.2444
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 125.141,
+   "partner_index": 8,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.875,
+    1.169
+   ],
+   "area_strain_pct": 0.285,
+   "n_partner": 96,
+   "n_Li_slab": 75,
+   "nat_bound": 171,
+   "box_c_A": 38.4,
+   "registry_Lambda_A": [
+    [
+     0.85,
+     -0.0
+    ],
+    [
+     0.425,
+     1.2269
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0428,
+   "mem_model_GB": 47.7,
+   "mem_gpu_central_GB": 54.9,
+   "mem_gpu_upper_GB": 63.1,
+   "nbnd": 336
+  },
+  "B4_std": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     14.425,
+     0.0
+    ],
+    [
+     3.6062,
+     10.8187
+    ]
+   ],
+   "len_A": [
+    14.425,
+    11.4039
+   ],
+   "gamma_deg": 71.57,
+   "area_A2": 156.06,
+   "partner_index": 12,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "Li_per_layer": 18,
+   "HNF_Li": [
+    [
+     6,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    1.376,
+    2.804
+   ],
+   "area_strain_pct": 4.219,
+   "n_partner": 120,
+   "n_Li_slab": 90,
+   "nat_bound": 210,
+   "box_c_A": 38.5,
+   "registry_Lambda_A": [
+    [
+     1.0017,
+     0.601
+    ],
+    [
+     -0.2003,
+     0.601
+    ]
+   ],
+   "registry_Lambda_area_A2": 0.7225,
+   "mem_model_GB": 63.7,
+   "mem_gpu_central_GB": 73.3,
+   "mem_gpu_upper_GB": 84.2,
+   "nbnd": 522
+  },
+  "B4_thin": {
+   "Li_facet": "110",
+   "Li_layers": 4,
+   "supercell_A": [
+    [
+     14.425,
+     0.0
+    ],
+    [
+     3.6062,
+     10.8187
+    ]
+   ],
+   "len_A": [
+    14.425,
+    11.4039
+   ],
+   "gamma_deg": 71.57,
+   "area_A2": 156.06,
+   "partner_index": 12,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "Li_per_layer": 18,
+   "HNF_Li": [
+    [
+     6,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    1.376,
+    2.804
+   ],
+   "area_strain_pct": 4.219,
+   "n_partner": 96,
+   "n_Li_slab": 72,
+   "nat_bound": 168,
+   "box_c_A": 33.53,
+   "registry_Lambda_A": [
+    [
+     1.0017,
+     0.601
+    ],
+    [
+     -0.2003,
+     0.601
+    ]
+   ],
+   "registry_Lambda_area_A2": 0.7225,
+   "mem_model_GB": 50.4,
+   "mem_gpu_central_GB": 58.0,
+   "mem_gpu_upper_GB": 66.7,
+   "nbnd": 417
+  },
+  "B4alt_LiCl110": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     5.1,
+     7.2125
+    ],
+    [
+     -5.1,
+     7.2125
+    ]
+   ],
+   "len_A": [
+    8.8335,
+    8.8335
+   ],
+   "gamma_deg": 70.53,
+   "area_A2": 73.567,
+   "partner_index": 4,
+   "HNF_partner": [
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 9,
+   "HNF_Li": [
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.875,
+    -0.875
+   ],
+   "area_strain_pct": -1.742,
+   "n_partner": 48,
+   "n_Li_slab": 45,
+   "nat_bound": 93,
+   "box_c_A": 37.3,
+   "registry_Lambda_A": [
+    [
+     0.0,
+     1.2021
+    ],
+    [
+     -1.7,
+     0.0
+    ]
+   ],
+   "registry_Lambda_area_A2": 2.0435,
+   "mem_model_GB": 22.6,
+   "mem_gpu_central_GB": 26.0,
+   "mem_gpu_upper_GB": 29.9,
+   "nbnd": 225
+  },
+  "B5_thin": {
+   "Li_facet": "110",
+   "Li_layers": 4,
+   "supercell_A": [
+    [
+     7.3981,
+     8.5426
+    ],
+    [
+     -7.3981,
+     8.5426
+    ]
+   ],
+   "len_A": [
+    11.3008,
+    11.3008
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 126.399,
+   "partner_index": 24,
+   "HNF_partner": [
+    [
+     6,
+     0
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.378,
+    1.677
+   ],
+   "area_strain_pct": 1.293,
+   "n_partner": 96,
+   "n_Li_slab": 60,
+   "nat_bound": 156,
+   "box_c_A": 29.03,
+   "registry_Lambda_A": [
+    [
+     1.233,
+     0.4271
+    ],
+    [
+     0.0,
+     0.8543
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0533,
+   "mem_model_GB": 27.6,
+   "mem_gpu_central_GB": 31.7,
+   "mem_gpu_upper_GB": 36.5,
+   "nbnd": 338
+  },
+  "B5_std": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     7.3981,
+     8.5426
+    ],
+    [
+     -7.3981,
+     8.5426
+    ]
+   ],
+   "len_A": [
+    11.3008,
+    11.3008
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 126.399,
+   "partner_index": 24,
+   "HNF_partner": [
+    [
+     6,
+     0
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.378,
+    1.677
+   ],
+   "area_strain_pct": 1.293,
+   "n_partner": 144,
+   "n_Li_slab": 75,
+   "nat_bound": 219,
+   "box_c_A": 34.8,
+   "registry_Lambda_A": [
+    [
+     1.233,
+     0.4271
+    ],
+    [
+     0.0,
+     0.8543
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0533,
+   "mem_model_GB": 38.0,
+   "mem_gpu_central_GB": 43.7,
+   "mem_gpu_upper_GB": 50.2,
+   "nbnd": 480
+  },
+  "B5ctl_Li111": {
+   "Li_facet": "111",
+   "Li_layers": 11,
+   "supercell_A": [
+    [
+     2.466,
+     4.2713
+    ],
+    [
+     -2.466,
+     4.2713
+    ]
+   ],
+   "len_A": [
+    4.9321,
+    4.9321
+   ],
+   "gamma_deg": 60.0,
+   "area_A2": 21.066,
+   "partner_index": 4,
+   "HNF_partner": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "Li_per_layer": 1,
+   "HNF_Li": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    1.677,
+    1.677
+   ],
+   "area_strain_pct": 3.381,
+   "n_partner": 24,
+   "n_Li_slab": 11,
+   "nat_bound": 35,
+   "box_c_A": 35.0,
+   "registry_Lambda_A": [
+    [
+     1.233,
+     2.1357
+    ],
+    [
+     -1.233,
+     2.1357
+    ]
+   ],
+   "registry_Lambda_area_A2": 5.2666,
+   "mem_model_GB": 4.0,
+   "mem_gpu_central_GB": 4.6,
+   "mem_gpu_upper_GB": 5.3,
+   "nbnd": 77
+  },
+  "B6_thin": {
+   "Li_facet": "110",
+   "Li_layers": 4,
+   "supercell_A": [
+    [
+     8.5426,
+     -7.3981
+    ],
+    [
+     8.5426,
+     7.3981
+    ]
+   ],
+   "len_A": [
+    11.3008,
+    11.3008
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 126.399,
+   "partner_index": 8,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.378,
+    1.677
+   ],
+   "area_strain_pct": 1.293,
+   "n_partner": 104,
+   "n_Li_slab": 60,
+   "nat_bound": 164,
+   "box_c_A": 31.03,
+   "registry_Lambda_A": [
+    [
+     0.4271,
+     -1.233
+    ],
+    [
+     0.8543,
+     0.0
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0533,
+   "mem_model_GB": 30.5,
+   "mem_gpu_central_GB": 35.1,
+   "mem_gpu_upper_GB": 40.3,
+   "nbnd": 352
+  },
+  "B6_std": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     8.5426,
+     -7.3981
+    ],
+    [
+     8.5426,
+     7.3981
+    ]
+   ],
+   "len_A": [
+    11.3008,
+    11.3008
+   ],
+   "gamma_deg": 81.79,
+   "area_A2": 126.399,
+   "partner_index": 8,
+   "HNF_partner": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "Li_per_layer": 15,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -0.378,
+    1.677
+   ],
+   "area_strain_pct": 1.293,
+   "n_partner": 152,
+   "n_Li_slab": 75,
+   "nat_bound": 227,
+   "box_c_A": 36.8,
+   "registry_Lambda_A": [
+    [
+     0.4271,
+     -1.233
+    ],
+    [
+     0.8543,
+     0.0
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.0533,
+   "mem_model_GB": 40.5,
+   "mem_gpu_central_GB": 46.6,
+   "mem_gpu_upper_GB": 53.6,
+   "nbnd": 495
+  },
+  "B7": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     8.6347,
+     0.0
+    ],
+    [
+     2.8782,
+     9.9705
+    ]
+   ],
+   "len_A": [
+    8.6347,
+    10.3777
+   ],
+   "gamma_deg": 73.9,
+   "area_A2": 86.093,
+   "partner_index": 12,
+   "HNF_partner": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "Li_per_layer": 10,
+   "HNF_Li": [
+    [
+     5,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    0.697,
+    2.773
+   ],
+   "area_strain_pct": 3.489,
+   "n_partner": 48,
+   "n_Li_slab": 50,
+   "nat_bound": 98,
+   "box_c_A": 35.45,
+   "registry_Lambda_A": [
+    [
+     -1.4391,
+     -0.4985
+    ],
+    [
+     -0.0,
+     -0.9971
+    ]
+   ],
+   "registry_Lambda_area_A2": 1.4349,
+   "mem_model_GB": 22.8,
+   "mem_gpu_central_GB": 26.2,
+   "mem_gpu_upper_GB": 30.2,
+   "nbnd": 637
+  },
+  "E2_AB": {
+   "Li_facet": "110",
+   "Li_layers": 5,
+   "supercell_A": [
+    [
+     0.0,
+     6.7
+    ],
+    [
+     -4.9321,
+     -0.0
+    ]
+   ],
+   "len_A": [
+    6.7,
+    4.9321
+   ],
+   "gamma_deg": 90.0,
+   "area_A2": 33.045,
+   "partner_index": 2,
+   "HNF_partner": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "Li_per_layer": 4,
+   "HNF_Li": [
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "eps_Li_principal_pct": [
+    -2.332,
+    1.677
+   ],
+   "area_strain_pct": -0.695,
+   "n_partner": 56,
+   "n_Li_slab": 20,
+   "nat_bound": 76,
+   "box_c_A": 38.7,
+   "registry_Lambda_A": [
+    [
+     0.0,
+     1.675
+    ],
+    [
+     -2.466,
+     0.0
+    ]
+   ],
+   "registry_Lambda_area_A2": 4.1306,
+   "mem_model_GB": 7.6,
+   "mem_gpu_central_GB": 8.7,
+   "mem_gpu_upper_GB": 10.0,
+   "nbnd": 156
+  }
+ }
+}
