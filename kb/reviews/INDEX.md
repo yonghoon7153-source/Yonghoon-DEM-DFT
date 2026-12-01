@@ -181,10 +181,11 @@ evidenceScope: multi-source-primary
 | EV | 2026-12-01 | `agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EV_reply_cascade_bundle3_space_card_2026_12_01.md` · 대조표 `claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EW | 2026-12-01 | `agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` · 대조표 `claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md` | 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 | EX | 2026-12-01 | `agy_EX_prompt_hj01_video_script_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 (Codex 는 토큰이 열리면 · 사용자 12-01) · 꾸러미 ZIP 을 같이 올린다 | — |
-| EY | 2026-12-01 | `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | — |
+| EY | 2026-12-01 | `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_EY_reply_space_k1_alpha_T_card_2026_12_01.md` · 대조표 `claude_EY_reconcile_space_k1_alpha_T_card_2026_12_01.md` | 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다) | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
+- `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` [발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다)] — 회신 파일이 있다: agy_EY_reply_space_k1_alpha_T_card_2026_12_01.md
 - `codex_AS_prompt_c12_v16_2026_08_31.md` [발송 대기] — 판정이 5회 인용됐다 — 회신을 받은 것으로 보인다 (원문 파일 없음)
 - `codex_AY_prompt_c12_v19_2026_09_01.md` [발송 대기] — 판정이 8회 인용됐다 — 회신을 받은 것으로 보인다 (원문 파일 없음)
 - `codex_AZ_prompt_c12_v20_2026_09_01.md` [발송 대기] — 판정이 27회 인용됐다 — 회신을 받은 것으로 보인다 (원문 파일 없음)
@@ -209,3 +210,4 @@ evidenceScope: multi-source-primary
 - `agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
