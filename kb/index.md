@@ -1,17 +1,18 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 654
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 655
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 445건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 446건)
+- 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보…
 - 2026-12-01 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
 - 2026-11-30 · `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건) · 준비 끝 — 대피 세션이 friendly 8e97d237b 를 1bf…
 - 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…
 - 2026-11-29 · `kb/methodology/design_judgment_2026_11_29.md` — 화면 디자인 판단 틀 — 실수 점검 · 기계 티 · 짝 비교 · 사용 중 (사용자 2026-11-29 '디자인을 판단할 때 이걸 바탕…
-- 2026-11-26 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-11-26 · `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…
 - 2026-11-25 · `kb/projects/handoff_2026_11_25_evacuation.md` — 대피 인계 — 2026-11-25 (friendly 세션 토큰 소진 예상 · 오버나잇 → 서브 브랜치 · 머지 때 충돌 0 · b2o3 11b gabia 진행 · B 자리 DFT 11-28/29 예약 (V100)) · 진행
 - 2026-11-24 · `kb/reviews/codex_ES_prompt_wad_a5_er_fixes_2026_11_23.md` — ES 프롬프트 — W_ad a5 묶음 Codex ER (NO-GO) 고침 확인: 같은 트리 관문 위에 — 준비 폴더의 실행 기록 보존 · 끝 기록 · WAVECAR 지우기 전 관문 · 0 스텝은 0 행으로 설명될 때만 · 이력 줄 벽시계 = 끝 기록 · 기록 명령 · 포장 배타 잠금 · 중간 반송본 대비 관측 사실 후퇴 거부 · 끝 기록 잡 · 변형 · stage · POTCAR 해시 — 업체 발송 GO 여부 · 발송 · 회신 수령 2026-11-24 — NO-GO (P0 2 · …
@@ -26,7 +27,6 @@
 - 2026-11-23 · `kb/reviews/codex_EQ_reply_wad_a5_ep_fixes_2026_11_23.md` — EQ 회신 — W_ad a5 묶음 (EP 고침) 확인: NO-GO — EP 원래 반례는 막힘 · 위협 범위 §1b 수용 (GO) · 범위 안 지적: 앞 공백 두 칸 뒤 'SDA' 절단 → 0 스텝 · 310 자리 숫자 행 → RUN_FAILED · 648,001 s 완료 시도에 남의 killed.json → c2 채택 · run/ 하나를 옛 체크포인트로 복구하면 유효한 기존 반송본을 덮어씀 · 0 바이트 status.tsv · 잘린 종료 기록으로 계속 · 재포장이 현장 오류를 지움 · final.json code 0 + REVIEW · 공백 세 칸 잡 ID · 저장 뒤 사유 바이트 손상 · 수령 2026-11-23 (사용자 붙여넣기 · 첨부 둘) · NO-G…
 - 2026-11-23 · `kb/reviews/codex_ER_prompt_wad_a5_eq_fixes_2026_11_23.md` — ER 프롬프트 — W_ad a5 묶음 Codex EQ (NO-GO) 고침 확인: 트리 관문 하나 (러너 모든 진입점 — 다시 돌림 · 단 발사 직전 · PACK_ONLY · 포장 덮어쓰기 전 · 기록 명령 · 검사기 같은 규칙 · 같은 낱말) — 기록 문법 엄격 · 끝 기록 원자적 쓰기 · 끝 기록 + 끊김 기록 공존 거부 · 끊김 기록 결속 · 잔여 · 모르는 파일 · 기존 반송본 대조 · 끝 기록 code/state 조합 · 앞 빈칸 머리 조각 · 칸 길이 ≤ 24 · 필수 칸 빈칸 문자 · 기록 UTF-8 · 장부 단 순서 — 업체 발송 GO 여부 · 발송 2026-11-23 (사용자) · 회신 NO-GO 수령 2026…
 - 2026-11-23 · `kb/reviews/codex_ER_reply_wad_a5_eq_fixes_2026_11_23.md` — ER 회신 — W_ad a5 묶음 (EQ 고침 · 트리 관문 하나) 확인: NO-GO — EQ 반례 (남의 killed.json · 완료 반송본 옆 과거 복구 · 잘린 종료 기록 · 재포장 .part) 는 막힘 · 필수 칸 · UTF-8 · 장부 순서 GO · 범위 안 지적: 준비 폴더 이름으로 옮긴 중단 c1 을 러너가 지움 · 마지막 단 종결 (final.json OK · A5 WAVECAR 삭제) 이 검사보다 먼저 · 첫 행 콜론 한 바이트 손상 ('SDA;' · 'SDA') 이 0 스텝 · attempt.json 648,001 → 48,001 한 자리 유실 (이력 행과 대조 안 함) · 기록 명령 둘 겹침 (잠금 없음) · 중간 반송본 전자행 7 개 후퇴 · 확정 영수증 UNKNOWN 후퇴 · 종료 기록 job/stage/attempt · POTCAR.sha256 대조 없음 · 수령 2026-11-23 (사용자 붙여넣기 · 첨부 둘) · NO-G…
-- 2026-11-23 · `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안) · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,10 +215,11 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (302)
+## reviews/ (303)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-11-26 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-01 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
+- `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))

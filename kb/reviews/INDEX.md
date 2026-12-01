@@ -1,13 +1,13 @@
 ---
 title: "리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)"
-date: 2026-11-26
-updated: 2026-11-26
+date: 2026-12-01
+updated: 2026-12-01
 tags: [index, review, codex]
 status: 자동생성
 kind: index
 confidence: high
 verificationStatus: verified
-verifiedAt: 2026-11-26
+verifiedAt: 2026-12-01
 verifiedBy: tools/kb_wiki.py reviews --write (산출물에서 재구성)
 explored: false
 authoredBy: agent
@@ -84,7 +84,7 @@ evidenceScope: multi-source-primary
 | BJ2 | 2026-09-09 | `codex_BJ2_prompt_cascade_redesign_2026_09_09.md` | `codex_BJ2_reply_2026_09_09.md` | 초안 | 회신 본문의 `요청:` 역링크; 판정 인용 6회 |
 | BJ | 2026-09-09 | `codex_BJ_prompt_cascade_redesign_2026_09_09.md` | — | 회신됨-NO-GO | — |
 | BK | 2026-09-09 | `codex_BK_prompt_doping_question_2026_09_09.md` | — | 초안 | — |
-| BL | 2026-09-11 | `codex_BL_prompt_lpsocl_gate_ambiguity_2026_09_11.md` | `codex_BL_reply_lpsocl_gate_ambiguity_2026_09_11.md` | 진행 | 같은 라벨 · 주제 토큰 일치 ['ambiguity', 'gate', 'lpsocl']; 판정 인용 1회 |
+| BL | 2026-09-11 | `codex_BL_prompt_lpsocl_gate_ambiguity_2026_09_11.md` | `codex_BL_reply_lpsocl_gate_ambiguity_2026_09_11.md` | 진행 | 같은 라벨 · 주제 토큰 일치 ['ambiguity', 'gate', 'lpsocl']; 판정 인용 2회 |
 | BM | 2026-09-12 | `codex_BM_prompt_li2s_layer1_density_gate_2026_09_12.md` | `codex_BM_reply_li2s_layer1_density_gate_2026_09_12.md` | 발송대기 | 회신 본문의 `요청:` 역링크 |
 | BN | 2026-09-12 | `codex_BN_prompt_cascade_rebuild_2026_09_12.md` | `codex_BN_reply_cascade_rebuild_2026_09_12.md` | (frontmatter 없음) | 같은 라벨 · 주제 토큰 일치 ['cascade', 'rebuild']; 판정 인용 7회 |
 | BO | 2026-09-12 | `codex_BO_prompt_cascade_rebuild_v2_2026_09_12.md` | `codex_BO_reply_cascade_rebuild_v2_2026_09_12.md` | (frontmatter 없음) | 같은 라벨 · 주제 토큰 일치 ['cascade', 'rebuild', 'v2']; 판정 인용 2회 |
@@ -177,6 +177,7 @@ evidenceScope: multi-source-primary
 | ER | 2026-11-23 | `codex_ER_prompt_wad_a5_eq_fixes_2026_11_23.md` | `codex_ER_reply_wad_a5_eq_fixes_2026_11_23.md` | 발송 2026-11-23 (사용자) · 회신 NO-GO 수령 2026-11-23 (codex_ER_reply_wad_a5_eq_fixes_2026_11_23.md · Q-ER-6 GO · 범위 안 P0 셋 · P1 둘) · 기준 891e106e5 (EQ 가 본 묶음 · MANIFEST 679d7050…) → 고침 c14d52abb (도구 · 시험) · cc3873047 (묶음 · 빌드 기록 ⑬) · 묶음 MANIFEST 8e295bae… · selftest a5 266/266 · 돌연변이 191 (첫 전체 판 186 · 살아남은 5 시험 떼어 5/5) | 같은 라벨 · 주제 토큰 일치 ['a5', 'eq', 'fixes', 'wad'] |
 | ES | 2026-11-23 | `codex_ES_prompt_wad_a5_er_fixes_2026_11_23.md` | `codex_ES_reply_wad_a5_er_fixes_2026_11_24.md` | 발송 · 회신 수령 2026-11-24 — NO-GO (P0 2 · P1 2 · P2 1 · 회신 codex_ES_reply_wad_a5_er_fixes_2026_11_24.md) · 기준 1da64d0be · MANIFEST 50beb026… | 같은 라벨 · 주제 토큰 일치 ['a5', 'er', 'fixes', 'wad'] |
 | ET | 2026-11-24 | `codex_ET_prompt_wad_a5_es_fixes_2026_11_24.md` | `codex_ET_reply_wad_a5_es_fixes_2026_11_24.md` | 발송 · 회신 수령 2026-11-24 — GO (codex_ET_reply_wad_a5_es_fixes_2026_11_24.md · 업체 발송은 사용자) | 같은 라벨 · 주제 토큰 일치 ['a5', 'es', 'fixes', 'wad'] |
+| EU | 2026-12-01 | `agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` | — | 발송 대기 — 보낸 곳 = agy 만 · Codex = 토큰 없어 보류 (사용자 12-01 '우선은 agy에만 해 codex 지금 토큰이 없어서') | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
