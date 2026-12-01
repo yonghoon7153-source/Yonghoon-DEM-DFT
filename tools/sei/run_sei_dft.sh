@@ -107,6 +107,24 @@ _vram_wait() {  # $1 = 무엇을 띄우려는가
   done
 }
 
+# ── 01 · 04 단계 표지 (2026-12-01 · b2o3 B·O 배치 12a/12b — tools/doping/b2o3_bo_dft_es.py prepare 가 쓴다) ──────
+#  01_NONE.json : 이완 단계가 없다 — 기하는 02 · 03 입력에 이미 있다 (사유 · 계보를 그 파일에 적는다). 01_*.in 과 같이 있으면 멈춘다.
+#  04_NONE.json : DOS 용 nscf (04) 가 없다 — 05 dos.x · 06 projwfc.x 는 03 (fixed nscf) 의 파동함수를 읽는다. 03 입력이 있어야 하고
+#                 04_nscf_dos.in 과 같이 있으면 멈춘다 (어느 파동함수로 DOS 를 낼지 모른다).
+#  표지가 없으면 옛 동작 그대로다 (01: relax 또는 vc-relax · 둘 다면 멈춤 · 04: 돈다).
+_relax_policy() {  # $1 = 대상 폴더 → none | relax | vcrelax | conflict
+  local d=$1 n=0
+  [ -f "$d/01_relax.in" ] && n=$((n+1)); [ -f "$d/01_vcrelax.in" ] && n=$((n+1)); [ -f "$d/01_NONE.json" ] && n=$((n+1))
+  if [ "$n" -gt 1 ]; then echo conflict; return; fi
+  if [ -f "$d/01_NONE.json" ]; then echo none; elif [ -f "$d/01_relax.in" ]; then echo relax; else echo vcrelax; fi
+}
+_dos_policy() {    # $1 = 대상 폴더 → nscf_dos | from_gap | conflict
+  local d=$1
+  if [ -f "$d/04_NONE.json" ]; then
+    if [ -f "$d/04_nscf_dos.in" ] || [ ! -f "$d/03_nscf_gap.in" ]; then echo conflict; else echo from_gap; fi
+  else echo nscf_dos; fi
+}
+
 # ── --selftest (2026-09-18) — **음성 경로 포함**. 양성만 있는 시험은 아무것도 보증 못 한다.
 if [ "${1:-}" = "--selftest" ]; then
   _T=$(mktemp -d); trap 'rm -rf "$_T"' EXIT
@@ -150,6 +168,22 @@ if [ "${1:-}" = "--selftest" ]; then
   _st=$(date +%s); SEI_NVSMI=$_T/nv3k SEI_MIN_FREE_MIB=16000 SEI_VRAM_WAIT_S=2 SEI_VRAM_POLL_S=1 \
     _vram_wait x >/dev/null 2>&1; _rc=$?; _el=$(( $(date +%s) - _st ))
   _chk "$_rc:$([ "$_el" -ge 2 ] && echo waited)" "1:waited" "[음성] 모자라면 정말 기다린 뒤 거부"
+  # 01 · 04 표지 (2026-12-01) — 표지가 없으면 옛 동작 그대로인지가 먼저다
+  for _c in p0 pr pv pb pn pnr q0 qn qnd qnx; do mkdir -p "$_T/$_c"; done
+  : > "$_T/pr/01_relax.in"; : > "$_T/pv/01_vcrelax.in"; : > "$_T/pb/01_relax.in"; : > "$_T/pb/01_vcrelax.in"
+  : > "$_T/pn/01_NONE.json"; : > "$_T/pnr/01_NONE.json"; : > "$_T/pnr/01_relax.in"
+  : > "$_T/qn/04_NONE.json"; : > "$_T/qn/03_nscf_gap.in"
+  : > "$_T/qnd/04_NONE.json"; : > "$_T/qnd/03_nscf_gap.in"; : > "$_T/qnd/04_nscf_dos.in"; : > "$_T/qnx/04_NONE.json"
+  _chk "$(_relax_policy "$_T/p0")"  "vcrelax"  "표지 없음 · 01 입력 없음 → 옛 동작 (vc-relax 를 찾는다)"
+  _chk "$(_relax_policy "$_T/pr")"  "relax"    "01_relax.in → relax (옛 동작)"
+  _chk "$(_relax_policy "$_T/pv")"  "vcrelax"  "01_vcrelax.in → vc-relax (옛 동작)"
+  _chk "$(_relax_policy "$_T/pb")"  "conflict" "[음성] 01_relax.in + 01_vcrelax.in → 멈춤 (옛 동작)"
+  _chk "$(_relax_policy "$_T/pn")"  "none"     "01_NONE.json → 이완 건너뜀"
+  _chk "$(_relax_policy "$_T/pnr")" "conflict" "[음성] 01_NONE.json + 01_relax.in → 멈춤 (이완 정책이 둘)"
+  _chk "$(_dos_policy "$_T/q0")"    "nscf_dos" "표지 없음 → 04 를 돈다 (옛 동작)"
+  _chk "$(_dos_policy "$_T/qn")"    "from_gap" "04_NONE.json + 03 입력 → 05 · 06 은 03 의 파동함수"
+  _chk "$(_dos_policy "$_T/qnd")"   "conflict" "[음성] 04_NONE.json + 04_nscf_dos.in → 멈춤"
+  _chk "$(_dos_policy "$_T/qnx")"   "conflict" "[음성] 04_NONE.json 인데 03 입력이 없다 → 멈춤"
   echo "selftest $([ "$_fail" = 0 ] && echo PASS || echo FAIL)  ($_ok/$((_ok+_fail)))"
   [ "$_fail" = 0 ]; exit $?
 fi
@@ -209,22 +243,25 @@ for t in "${TARGETS[@]}"; do
   # ★ 2026-10-27 — 고정셀 태그(분자결정)는 01_relax.in 이다 (build_dft_inputs --fixed_cell).
   #   셀이 안 변하니 relax 출력엔 CELL_PARAMETERS 가 없다 → 좌표만 승계한다.
   #   둘 다 있으면 어느 쪽인지 모른다 — 멈춘다 (생성기는 반대쪽을 지운다).
-  if [ -f 01_relax.in ] && [ -f 01_vcrelax.in ]; then
-    ts "  ⛔ 01_relax.in 과 01_vcrelax.in 이 둘 다 있다 — 셀 정책을 모른다. 이 상은 멈춘다"; continue
-  fi
+  #   ★ 2026-12-01 — 01_NONE.json (이완 없음 · 기하가 02 · 03 에 이미 있다) 도 정책 하나로 센다 (_relax_policy).
   _gtargets=""; for _x in 02_scf.in 03_nscf_gap.in 04_nscf_dos.in; do [ -f "$_x" ] && _gtargets="$_gtargets $_x"; done
-  if [ -f 01_relax.in ]; then
+  case "$(_relax_policy .)" in        # cd "$d" 뒤라 '.' (WORK 가 상대경로여도 옛 판의 [ -f 01_relax.in ] 과 같은 자리)
+  conflict)
+    ts "  ⛔ 01 정책이 둘 이상 (01_relax.in · 01_vcrelax.in · 01_NONE.json 중 둘 이상) — 셀 정책을 모른다. 이 상은 멈춘다"; continue ;;
+  none)
+    ts "  ⏭ 01 없음 (01_NONE.json) — 기하는 02 · 03 입력에 이미 있다 · 승계하지 않는다" ;;
+  relax)
     run 01_relax.in 01_relax.out || continue
     # shellcheck disable=SC2086
     python3 "$REPO/tools/sei/splice_relaxed.py" --out 01_relax.out --positions_only \
-        --targets $_gtargets || { ts "  ✗ 기하 승계 실패"; continue; }
-  else
+        --targets $_gtargets || { ts "  ✗ 기하 승계 실패"; continue; } ;;
+  *)
   run 01_vcrelax.in 01_vcrelax.out || continue
   # ⚠ vc-relax 의 최종 좌표·셀을 scf 이후 입력에 반영해야 한다.
   #   QE 는 vc-relax 뒤 'Begin final coordinates' 블록을 찍는다 — 그걸 스플라이스한다.
   python3 "$REPO/tools/sei/splice_relaxed.py" --out 01_vcrelax.out \
-      --targets 02_scf.in 03_nscf_gap.in 04_nscf_dos.in || { ts "  ✗ 기하 승계 실패"; continue; }
-  fi
+      --targets 02_scf.in 03_nscf_gap.in 04_nscf_dos.in || { ts "  ✗ 기하 승계 실패"; continue; } ;;
+  esac
 
   run 02_scf.in 02_scf.out || continue
   # ⚠ 스핀분극 계는 scf 가 **자기 모멘트를 스스로 찾는데**(smearing), 03 은 fixed 라
@@ -248,7 +285,17 @@ for t in "${TARGETS[@]}"; do
       || ts "     ⚠ 사유 파일도 없다 — build_dft_inputs.py 를 다시 돌릴 것"
   fi
 
-  run 04_nscf_dos.in 04_nscf_dos.out || continue
+  case "$(_dos_policy .)" in
+  conflict)
+    ts "  ⛔ 04_NONE.json 인데 04_nscf_dos.in 이 있거나 03 (fixed nscf) 입력이 없다 — DOS 를 어느 파동함수로 낼지 모른다. 이 상은 멈춘다"
+    continue ;;
+  from_gap)
+    grep -aq "JOB DONE" 03_nscf_gap.out 2>/dev/null \
+      || { ts "  ⛔ 04_NONE.json — 03 (fixed nscf) 이 안 끝났다. 05 · 06 을 띄우지 않는다"; continue; }
+    ts "  ⏭ 04 없음 (04_NONE.json) — 05 dos.x · 06 projwfc.x 는 03 (fixed nscf) 의 파동함수를 읽는다" ;;
+  *)
+    run 04_nscf_dos.in 04_nscf_dos.out || continue ;;
+  esac
   run 05_dos.in 05_dos.out "$DOSX" || true
   run 06_projwfc.in 06_projwfc.out "$PROJ" || true
   fails=0

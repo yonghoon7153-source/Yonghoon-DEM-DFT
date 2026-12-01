@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 670
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-01 · managed-files: 671
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 461건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 462건)
 - 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
@@ -24,9 +24,9 @@
 - 2026-12-01 · `kb/reviews/claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 처분표 — ③ Li 사면체 자리 체류 카드 + 도구 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분 · 처분 끝 — 카드 개정 1 (결과 전) + 도구 고침으로 반영 · 사…
 - 2026-12-01 · `kb/reviews/claude_EX_reconcile_hj01_video_script_2026_12_01.md` — EX 처분표 — 혁주 편 설명 영상 대본 · 화면 · 출처 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분 · 점검 끝 — 사용자 결정 둘 (길이 예산 · s08 추가 문장) 대기…
 - 2026-12-01 · `kb/reviews/claude_EY_reconcile_space_k1_alpha_T_card_2026_12_01.md` — EY 처분표 — 우주 K1 LPSCl 열팽창 α(T) 카드 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 (카…
+- 2026-12-01 · `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전) · 제안 · 결과 0 건 · 설계 비준됨 (개정 1 v1.3) · 운영값…
 - 2026-12-01 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기
 - 2026-11-30 · `kb/projects/handoff_2026_12_01_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-11-25 를 friendly 로 (2026-12-01 새벽 · 우주배터리 인계 · litdb API 묶음 · W_ad 별건) · 준비 끝 — 대피 세션이 friendly 8e97d237b 를 1bf…
-- 2026-11-30 · `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -548,11 +548,12 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (69)
+## projects/ (70)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
 - `kb/projects/PRESENTATION_digital_twin_overview.md` — AI 계산 기반 스크리닝 플랫폼 — 발표용 종합 정리 (구: Digital Twin)
+- `kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md` — b2o3 B·O 배치 12a/12b (띠틈 · DOS/PDOS) — kgy 로 당겨 돌리기 검토 · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 제안 · 결과 0 건 · 설계 비준됨 (개정 1 v1.3) · 운영값…)
 - `kb/projects/cascade_pipeline_fixes_2026_08_19.md` — cascade 파이프라인 수정 목록 — codex 교차리뷰용 (2026-08-19 전수 정독 산물)  (2026-08-19 · 진행 — 진단 확정, 수정 미착수 (내일 codex 교차리뷰 예정))
 - `kb/projects/cascade_rebuild_log_2026_09.md` — cascade 재건 일지 — 2026-09 (누적)  (2026-10-04 · open)
 - `kb/projects/cascade_v23_review_2026_07_11.md` — Cascade v23 전체 리뷰 — 의도 지도 · 빠진 것 점검 · 후보군 구축 (2026-07-11)
