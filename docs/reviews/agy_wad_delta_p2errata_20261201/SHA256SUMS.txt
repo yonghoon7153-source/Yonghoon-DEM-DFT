@@ -1,0 +1,5 @@
+a54a1b1f0d29495eaa2ce056da69250ab7ad58a70093329065e275b8047afd19  files/docs/collab/agy_to_claude/20261201-1915_wad-p2-errata-and-claude-3checks.md
+812515da1b13aa29fc7b39fd5135cfee1888a4788ac4628355e81ad6f0076b85  files/docs/reviews/dft_carbon_peel_stage4_20261201/stage4_results.md
+7a040378e341adcf0dbd53e37e864b7fabbacecfc0823d9552b5b5176e5251a1  files/docs/reviews/dft_carbon_peel_stage5_p1_closure_20261201/stage5_results.md
+edb16b76a53d85929f54ab4f69cd846b2e7634c7aa006e1a6e8552b496d7f241  patches/0001-carbon-peel-fix-Wad-P2-W1-P2-W2-doc-tables-and-add-C.patch
+5f8239030b675da01b6394a79e2438abb1596cfd3778ecc612a758f533e08e68  README.md
