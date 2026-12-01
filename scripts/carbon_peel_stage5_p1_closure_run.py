@@ -145,12 +145,10 @@ def postprocess_stage5(
     start_snap = pair_snaps[snap_steps[0]]
     end_snap = pair_snaps[snap_steps[-1]]
 
-    # Break location from atoms_key.dump (identical definition to Stage 1-3)
-    atom_snaps = s1.parse_atoms_dump(tdir / "atoms_key.dump")
-    a_steps = sorted(atom_snaps.keys())
-    a0, a1 = atom_snaps[a_steps[0]], atom_snaps[a_steps[-1]]
+    # Break location from atoms_key.dump (exact definition matching Stage 1-3)
+    a0, a1 = s1.parse_last_and_first_atoms(tdir / "atoms_key.dump")
     dz_grip = trace[-1]["disp_grip_um"]
-    thresh = 0.5 * dz_grip if dz_grip > 0.05 else 0.05
+    thresh = 0.5 * max(dz_grip, 0.05)
     n_agc_tot = n_agc_up = n_cnf_tot = n_cnf_dn = 0
     for aid, (tp, z0) in a0.items():
         if aid not in a1:
@@ -158,20 +156,20 @@ def postprocess_stage5(
         dz = a1[aid][1] - z0
         if tp in (2, 3):
             n_agc_tot += 1
-            if dz >= thresh:
+            if dz > thresh:
                 n_agc_up += 1
         elif tp == 1:
             n_cnf_tot += 1
-            if dz < thresh:
+            if dz <= thresh:
                 n_cnf_dn += 1
     frac_agc_up = n_agc_up / max(n_agc_tot, 1)
     frac_cnf_dn = n_cnf_dn / max(n_cnf_tot, 1)
     inter_lost_frac = (start_snap["n_inter"] - end_snap["n_inter"]) / max(start_snap["n_inter"], 1)
-    if frac_agc_up >= 0.85 and frac_cnf_dn >= 0.85 and inter_lost_frac >= 0.70:
-        break_loc = "interlayer_AgC_VGCF"
-    elif frac_agc_up < 0.85 and frac_cnf_dn >= 0.85:
+    if frac_agc_up >= 0.80 and frac_cnf_dn >= 0.80 and inter_lost_frac >= 0.80:
+        break_loc = "interlayer"
+    elif frac_agc_up < 0.80 and frac_cnf_dn >= 0.80:
         break_loc = "mixed_interlayer_AgC" if inter_lost_frac >= 0.50 else "intralayer_AgC"
-    elif frac_cnf_dn < 0.85 and frac_agc_up >= 0.85:
+    elif frac_cnf_dn < 0.80 and frac_agc_up >= 0.80:
         break_loc = "mixed_interlayer_VGCF" if inter_lost_frac >= 0.50 else "intralayer_VGCF"
     else:
         break_loc = "mixed"
@@ -902,7 +900,48 @@ def main() -> None:
         for sp in none_ext_specs:
             dk = build_none_ext_deck(sp, bed, ptbl)
             assert "PULL_DONE" in dk and "10.0" in dk
-        print(f"[DRY-RUN OK] {len(bonded_specs)} bonded + {len(none_ext_specs)} none-ext = {len(all_specs)} runs validated; bed n_total={bed['n_total']}, A_app={bed['A_app_um2']} um^2")
+        # End-to-end synthetic postprocess_stage5 + estimate_contact_pe_micro verification!
+        with tempfile.TemporaryDirectory(prefix="s5_dry_") as td:
+            tdir = Path(td)
+            odir = tdir / "out"
+            odir.mkdir()
+            (tdir / "pull_trace.txt").write_text(
+                "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke nbonds\n"
+                "0 0.0 0.0 0.0 0.0 0.0 1e-10 6800\n"
+                "200 0.001 0.001 0.001 200.0 200.0 1e-5 6800\n"
+                "400 0.002 0.002 0.002 400.0 400.0 1e-5 6800\n"
+                "400 0.002 0.002 0.002 400.0 400.0 1e-5 6800\n"
+                "600 0.003 0.003 0.003 1000.0 1000.0 1e-5 6790\n"
+                "800 0.004 0.100 0.100 2.0 2.0 1e-5 6750\n",
+                encoding="utf-8",
+            )
+            pairs_txt = (
+                "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n1\nITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 3\n"
+                "ITEM: ENTRIES index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]\n"
+                "1 1 2 1 2 0.194 10.0\n"
+                "ITEM: TIMESTEP\n800\nITEM: NUMBER OF ENTRIES\n0\nITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 3\n"
+                "ITEM: ENTRIES index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]\n"
+            )
+            (tdir / "pairs.dump").write_text(pairs_txt, encoding="utf-8")
+            (tdir / "pairs_eq.dump").write_text(pairs_txt, encoding="utf-8")
+            (tdir / "atoms_key.dump").write_text(
+                "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ATOMS\n2\nITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 3\n"
+                "ITEM: ATOMS id type x y z\n1 1 0.5 0.5 0.5\n2 2 0.5 0.5 1.5\n"
+                "ITEM: TIMESTEP\n800\nITEM: NUMBER OF ATOMS\n2\nITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 3\n"
+                "ITEM: ATOMS id type x y z\n1 1 0.5 0.5 0.5\n2 2 0.5 0.5 1.6\n",
+                encoding="utf-8",
+            )
+            pe_c = estimate_contact_pe_micro(tdir / "pairs_eq.dump", ptbl)
+            assert pe_c > 0.0
+            res_dry = postprocess_stage5(
+                bonded_specs[0], bed, ptbl,
+                {"STATE_FORM": {"Ptop": 1.0, "Pbot": 1.0}, "STATE_OPER": {"Ptop": 1.0, "Pbot": 1.0}},
+                tdir, odir, 1.0,
+                bond_stats={"n_inter_bridges": 1, "n_agc_bridges": 1, "total_bonds": 6800},
+                eq_diag={"nbonds_broken_during_eq": 0, "ke_over_pe_total": 1e-12, "pass_ke_over_pe_le_1e4": True},
+            )
+            assert res_dry["trace_rows_dedup"] == 5 and res_dry["break_location"] == "interlayer" and not res_dry["truncated"]
+        print(f"[DRY-RUN + END-TO-END POSTPROCESS OK] {len(bonded_specs)} bonded + {len(none_ext_specs)} none-ext = {len(all_specs)} runs validated; pe_c={pe_c:.4f}")
         return
 
     out_dir = Path(args.out_dir)
