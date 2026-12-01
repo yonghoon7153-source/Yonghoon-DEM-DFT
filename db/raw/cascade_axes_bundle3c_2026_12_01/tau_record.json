@@ -1,11 +1,11 @@
 {
  "schema": "cascade_bundle3c_tau/v1",
- "created_utc": "2026-12-01T11:01:46.864450Z",
- "seal_sha256": "3eb09d08d710d4fd16cbef7b444c5a66fe706de3d4fdda7505e87dd7d9b7f0f0",
- "classes_sha256": "69e22aef9096c844e71185e8b2efa44b3c7717f90ca01d322d300617633f7891",
- "refs_bvse_sha256": "2d6886b63dd1116b73701a0c61522d65071c3261e1b00ce4dd1121bc4ff409dd",
+ "created_utc": "2026-12-01T12:14:48.273638Z",
+ "seal_sha256": "f5f6adc08df2171ce980dcaf6475379ee025767d262a857311e841a56701c41e",
+ "classes_sha256": "521d45376fb7467c727f5b537fa539dcaa22f045ab456851da25281e72b6e35d",
+ "refs_bvse_sha256": "87e5f817a141b76cdf742cd00274db4ab5b2ad225506cf9c578971f0ba3a817d",
  "gate_pass_sha256": "3d738a6a91e79d545c8e7075ca95fb94e1fba48055840df073c17cd131c3577c",
- "runner_sha256": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+ "runner_sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8",
  "refs": [
   {
    "name": "Li3N",
@@ -34,29 +34,43 @@
   }
  ],
  "g6": {
-  "problems": [
-   "Li2S (niggli): G6-coverage — 초셀 덮음 [9.91, 9.91, 9.91] < r_cut (niggli)",
-   "LiF (niggli): G6-coverage — 초셀 덮음 [9.43, 9.43, 9.43] < r_cut (niggli)"
-  ],
+  "problems": [],
   "cell_check": {
    "Li3N": {
     "ok": true,
+    "applicable": true,
     "abs_dE3D_eV": 0.0
    },
    "Li6PS5Cl": {
     "ok": true,
+    "applicable": true,
     "abs_dE3D_eV": 0.0097
    },
    "Li2S": {
-    "ok": false,
-    "abs_dE3D_eV": null
+    "ok": null,
+    "applicable": false,
+    "abs_dE3D_eV": null,
+    "n_a_why": "Niggli 셀 초셀 덮음 < r_cut — §3b 관용 셀 하나만 쓴다 (기준 물질 · 산물 같은 셀) · 두 셀 대조 해당 없음 (덧붙임 2)",
+    "niggli_coverage_A": [
+     9.909689672493887,
+     9.909689672493887,
+     9.909689672493887
+    ]
    },
    "LiF": {
-    "ok": false,
-    "abs_dE3D_eV": null
+    "ok": null,
+    "applicable": false,
+    "abs_dE3D_eV": null,
+    "n_a_why": "Niggli 셀 초셀 덮음 < r_cut — §3b 관용 셀 하나만 쓴다 (기준 물질 · 산물 같은 셀) · 두 셀 대조 해당 없음 (덧붙임 2)",
+    "niggli_coverage_A": [
+     9.43027302006582,
+     9.43027302006582,
+     9.43027302006582
+    ]
    },
    "Li3PO4": {
     "ok": true,
+    "applicable": true,
     "abs_dE3D_eV": 0.0
    }
   },
@@ -64,11 +78,38 @@
    "ref": "Li3N",
    "same": true
   },
-  "ok": false
+  "cell_check_summary": {
+   "applicable": [
+    "Li3N",
+    "Li6PS5Cl",
+    "Li3PO4"
+   ],
+   "n_a": [
+    "Li2S",
+    "LiF"
+   ],
+   "n_refs": 5,
+   "n_applicable": 3,
+   "limit": "상자 (셀 선택) 독립은 기준 물질 5 중 3 에서만 보였다 (두 셀 대조 해당 없음: Li2S · LiF — §3b 관용 셀 · 덧붙임 2)"
+  },
+  "ok": true
  },
  "g3": {
+  "rule": "τ-R 기준 물질 중간점 (카드 §3b · 사용자 12-01)",
+  "g3_gap_eV": "0.10",
+  "rounding": "0.01 ROUND_HALF_UP (Decimal · bvlain 값의 최단 repr)",
+  "e3d": {
+   "Li3N": 0.2246,
+   "Li6PS5Cl": 0.3223,
+   "Li2S": 0.332,
+   "LiF": 0.4688,
+   "Li3PO4": 0.8887
+  },
   "pass": false,
-  "why": "G6 불통과 — G3 를 판정하지 않는다 (멈춘다)"
+  "max_F": "0.3223",
+  "min_P": "0.332",
+  "gap": "0.0097",
+  "why": "max_F + 0.10 > min_P (간격 0.0097) — G3 불통과"
  },
  "ok_for_products": false,
  "⛔": "τ · E_xD 는 bvlain 0.25.1 내부 eV 척도의 분류 문턱 · 퍼콜레이션 에너지 — 활성화 에너지 · 장벽 · 홉 속도로 읽지 않는다"

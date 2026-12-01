@@ -122,6 +122,147 @@
    "tau_record_sha256": "dc1e83561ee98a3858682af6c2de3318295fa9045d1559c2413cb7085f38d91d",
    "g6_ok": false,
    "g3_pass": false
+  },
+  {
+   "step": "archive_attempt",
+   "name": "attempt1_g6_stop_2026_12_01",
+   "started_utc": "2026-12-01T12:12:11.020626Z",
+   "finished_utc": "2026-12-01T12:12:11.021856Z",
+   "archived_invocations": [
+    0,
+    1
+   ],
+   "files_sha256": {
+    "classes.json": "69e22aef9096c844e71185e8b2efa44b3c7717f90ca01d322d300617633f7891",
+    "refs_bvse.jsonl": "2d6886b63dd1116b73701a0c61522d65071c3261e1b00ce4dd1121bc4ff409dd",
+    "tau_record.json": "dc1e83561ee98a3858682af6c2de3318295fa9045d1559c2413cb7085f38d91d",
+    "selftest_runner_classify.log": "b4c7289903733807fdc76fb0d76851bb58bf05b4fbbb028fceaf19ecd7dfa434",
+    "selftest_runner_refs.log": "032c71a8dfff56b18f217eb559b288bfe88173649ab8827be7b6bf8b5a5a3fc3"
+   },
+   "archive_record_sha256": "28f61955441162f268725aba5650466a5ba659ec9a6e9e19821ab579db9a0a9f",
+   "runner_sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8"
+  },
+  {
+   "step": "classify",
+   "started_utc": "2026-12-01T12:12:26.297027Z",
+   "host": "kserver116-27",
+   "repo_head": "e1cb23c1b41c12dfe7ae28ae39adbc097d5c39d1",
+   "runner_sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8",
+   "seal_sha256": "f5f6adc08df2171ce980dcaf6475379ee025767d262a857311e841a56701c41e",
+   "lock": {
+    "python": "3.13.18",
+    "executable": "/data/work/bvse_venv_3c/bin/python",
+    "lock_sha256": "e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e",
+    "freeze_sha256": "e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e",
+    "why": null,
+    "python_equals_lock": true
+   },
+   "bvlain": {
+    "dir": "/data/work/bvse_venv_3c/lib/python3.13/site-packages/bvlain",
+    "version": "0.25.1",
+    "files_sha256": {
+     "data/anion.pkl": "85e265b90c2af2d97fe751728d33356e43c47b8ee53011b6f974e964f3b4143d",
+     "data/cation.pkl": "d5dd61b013db6f59e8e835f2152a7826d09a5c91034539a9bd9c680aae00ad8f",
+     "data/covalent_radii_softvb.pkl": "746a2060a09c0850d9b0119b081412aa3e40b7e1bcdec0aa18a5f1166b07c2db",
+     "data/covalent_radii.py": "991f0dc99102590873c1436f785fe1d8610efdca291a23981f2d2c14ecc4ef46",
+     "data/quantum_n.pkl": "66b1c93c830083a5e35d6fc032c9ad794fcbb68617be8f5dfbd7d03e444bfa36",
+     "data/shannon-radii.json": "70c4adede3a5434b45013c1fe463d20ab752ae2a7276a145a6cf61300a013e65",
+     "core.py": "9dc668a840b5039da99c0abb9b04cdcc80cec44145602ed2b26e1c31ba045187",
+     "potentials.py": "c54c5157c1b0bd1ff8eff0d6eaf8005027530cc93a038c1d6af284d21b186a15"
+    },
+    "why": null
+   },
+   "settings": {
+    "mobile_ion": "Li1+",
+    "resolution_A": 0.09,
+    "max_spacing_A": 0.1,
+    "r_cut_A": 10.0,
+    "k": 100,
+    "k_fallback": 200,
+    "kth_min_A": 6.0,
+    "f": 0.74,
+    "use_softbv_covalent_radii": true,
+    "encut_eV": 5.0,
+    "n_jobs": 1,
+    "backend": "threading",
+    "bvlain_oxi_check": false,
+    "forbidden_species": [
+     "O-"
+    ],
+    "conventional_symprec": 0.01,
+    "ref_cell_check_dE3D_eV": 0.02,
+    "bisection_resolution_eV": 0.01,
+    "li_removal": "bvlain 기본 — 골격 = Li 를 뺀 원자 (시험 Li 하나 · Li–Li 반발 없음)"
+   },
+   "selftest_ok": true,
+   "finished_utc": "2026-12-01T12:12:27.613850Z",
+   "classes_sha256": "521d45376fb7467c727f5b537fa539dcaa22f045ab456851da25281e72b6e35d",
+   "product_class_counts": {
+    "B0": 13,
+    "U-gap": 11,
+    "M": 19,
+    "MAP": 14,
+    "X": 6,
+    "U-oxi": 1
+   }
+  },
+  {
+   "step": "refs",
+   "started_utc": "2026-12-01T12:12:42.906250Z",
+   "host": "kserver116-27",
+   "repo_head": "e1cb23c1b41c12dfe7ae28ae39adbc097d5c39d1",
+   "runner_sha256": "6d28e2e2d8169f34295d073bc363f157a83159e45c22602c1c31609a183f66d8",
+   "seal_sha256": "f5f6adc08df2171ce980dcaf6475379ee025767d262a857311e841a56701c41e",
+   "lock": {
+    "python": "3.13.18",
+    "executable": "/data/work/bvse_venv_3c/bin/python",
+    "lock_sha256": "e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e",
+    "freeze_sha256": "e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e",
+    "why": null,
+    "python_equals_lock": true
+   },
+   "bvlain": {
+    "dir": "/data/work/bvse_venv_3c/lib/python3.13/site-packages/bvlain",
+    "version": "0.25.1",
+    "files_sha256": {
+     "data/anion.pkl": "85e265b90c2af2d97fe751728d33356e43c47b8ee53011b6f974e964f3b4143d",
+     "data/cation.pkl": "d5dd61b013db6f59e8e835f2152a7826d09a5c91034539a9bd9c680aae00ad8f",
+     "data/covalent_radii_softvb.pkl": "746a2060a09c0850d9b0119b081412aa3e40b7e1bcdec0aa18a5f1166b07c2db",
+     "data/covalent_radii.py": "991f0dc99102590873c1436f785fe1d8610efdca291a23981f2d2c14ecc4ef46",
+     "data/quantum_n.pkl": "66b1c93c830083a5e35d6fc032c9ad794fcbb68617be8f5dfbd7d03e444bfa36",
+     "data/shannon-radii.json": "70c4adede3a5434b45013c1fe463d20ab752ae2a7276a145a6cf61300a013e65",
+     "core.py": "9dc668a840b5039da99c0abb9b04cdcc80cec44145602ed2b26e1c31ba045187",
+     "potentials.py": "c54c5157c1b0bd1ff8eff0d6eaf8005027530cc93a038c1d6af284d21b186a15"
+    },
+    "why": null
+   },
+   "settings": {
+    "mobile_ion": "Li1+",
+    "resolution_A": 0.09,
+    "max_spacing_A": 0.1,
+    "r_cut_A": 10.0,
+    "k": 100,
+    "k_fallback": 200,
+    "kth_min_A": 6.0,
+    "f": 0.74,
+    "use_softbv_covalent_radii": true,
+    "encut_eV": 5.0,
+    "n_jobs": 1,
+    "backend": "threading",
+    "bvlain_oxi_check": false,
+    "forbidden_species": [
+     "O-"
+    ],
+    "conventional_symprec": 0.01,
+    "ref_cell_check_dE3D_eV": 0.02,
+    "bisection_resolution_eV": 0.01,
+    "li_removal": "bvlain 기본 — 골격 = Li 를 뺀 원자 (시험 Li 하나 · Li–Li 반발 없음)"
+   },
+   "selftest_ok": true,
+   "finished_utc": "2026-12-01T12:14:48.274720Z",
+   "tau_record_sha256": "bc38af8ae1f3d6381d667edf9bfb19f04f31a750b0ebb99f05cbd5d904fea1dc",
+   "g6_ok": true,
+   "g3_pass": false
   }
  ]
 }
