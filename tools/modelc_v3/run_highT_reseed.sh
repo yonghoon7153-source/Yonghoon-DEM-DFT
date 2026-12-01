@@ -38,6 +38,10 @@ DRIVER=$REPO/tools/modelc_v3/disorder_ensemble_diffusion.py
 declare -A V0
 V0[b2o3]=$REPO/db/structures/b2o3_relaxV0.xyz        # 128-atom
 V0[modelc]=$REPO/db/structures/modelc_V0_k663.xyz    # 62-atom
+# comp1 (2026-12-01) — 카드 db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json (D-2026-12-01-li-tetra-site-occupancy)
+#   의 comp1 궤적용. 기본 SYSTEMS 에는 안 넣는다 — 카드대로 SYSTEMS=comp1 PROD_PS=200 SEEDS='2 3 4' 를 주고
+#   OUTROOT 는 따로 (예: ~/work/runs/highT_reseed_traj_comp1 · md_run_ledger '같은 경로 이름 · 다른 내용' 경고).
+V0[comp1]=$REPO/db/structures/comp1_V0_k444.xyz      # 52-atom · cubic 10.055 Å
 
 # ── 가드 1: 중복 실행 (flock 만 쓴다) ────────────────────────────────────────
 #   ⚠ pgrep 은 쓰지 않는다 — tmux/nohup 래퍼(`sh -c 'bash … | tee …'`)까지 세서
@@ -99,10 +103,27 @@ if [ -n "$SUPERCELL" ]; then
   esac
 fi
 for _s in $SYSTEMS; do
-  case "$_s" in b2o3|modelc) : ;;
-    *) echo "⛔ SYSTEMS='$SYSTEMS' 에 모르는 계가 있다: $_s (b2o3|modelc)"; exit 1 ;;
+  case "$_s" in b2o3|modelc|comp1) : ;;
+    *) echo "⛔ SYSTEMS='$SYSTEMS' 에 모르는 계가 있다: $_s (b2o3|modelc|comp1)"; exit 1 ;;
   esac
 done
+# ── comp1 가드 (2026-12-01 · 카드 li_tetra_site_occupancy) — 카드 설정 밖이면 GPU 를 쓰기 전에 멈춘다 ─────────────
+#   카드 §6: 저장 간격 · 생산 길이 · 시드가 하나라도 다르면 그 런은 비교에서 빠진다 (판독 도구가 excluded 로 적는다).
+#   아래 600 K 가드는 TEMPS 가 정확히 "600" 일 때만 걸려서, 2 단계 TEMPS='800 1000' 에 PROD_PS 를 빠뜨리면 100 ps 로
+#   돈다 — 그래서 comp1 은 여기서 따로 본다. SYSTEMS 에 comp1 이 없으면 (modelc · b2o3) 이 블록은 아무것도 안 한다.
+case " $SYSTEMS " in
+  *" comp1 "*)
+    [ "$SYSTEMS" = "comp1" ] || { echo "⛔ comp1 은 혼자 돌린다 (SYSTEMS=comp1 · 따로 둔 OUTROOT) — 지금 '$SYSTEMS'"; exit 1; }
+    [ "${PROD_PS:-100}" = "200" ] || { echo "⛔ comp1 은 카드대로 PROD_PS=200 이다 (지금 ${PROD_PS:-100})"; exit 1; }
+    [ -z "$SUPERCELL" ] || { echo "⛔ comp1 은 원본 셀이다 (카드 1b · SUPERCELL 을 비운다)"; exit 1; }
+    for _v in $SEEDS; do case "$_v" in 2|3|4) : ;; *) echo "⛔ comp1 시드는 카드의 2 3 4 만 (지금 $_v)"; exit 1 ;; esac; done
+    for _v in ${TEMPS:-800 1000}; do case "$_v" in 600|800|1000) : ;;
+      *) echo "⛔ comp1 온도는 카드의 600 800 1000 만 (지금 $_v)"; exit 1 ;; esac; done
+    case "$(basename "$OUTROOT")" in *comp1*) : ;;
+      *) echo "⛔ comp1 OUTROOT 는 따로 둔다 (이름에 comp1 · 예 \$HOME/work/runs/highT_reseed_traj_comp1)"
+         echo "   md_run_ledger '같은 경로 이름 · 다른 내용' — highT_reseed_traj 는 kgy b2o3 · gabia modelc 다"; exit 1 ;;
+    esac ;;
+esac
 
 # ⭐ 2026-08-23 — 온도·생산시간을 env 로 받는다. 헤더는 "600K is already 3-seeded for
 #   **both**" 라고 단언했지만 **modelc 쪽 실물이 없었다** (b2o3 만 b2o3_600K_reseed_errorbar.csv
@@ -119,8 +140,11 @@ if [ "${TEMPS:-}" = "600" ] && [ "${PROD_PS:-100}" -lt 200 ]; then
 fi
 echo "OUT=$OUTROOT  DEVICE=$DEVICE  SYSTEMS=$SYSTEMS  TEMPS=${TEMPS:-800 1000}  PROD_PS=${PROD_PS:-100} ps  SEEDS=$SEEDS  SUPERCELL=${SUPERCELL:-1 1 1 (원본 셀)}"
 echo "⚠ 재실행분은 **새 런**이다 — D 와 beta 를 이 궤적들에서 같이 뽑아 Ea 를 다시 적합할 것."
-[ "$SYSTEMS" = "b2o3 modelc" ] || \
+if [ "$SYSTEMS" = "comp1" ]; then
+  echo "⚠ comp1 = 카드 li_tetra_site_occupancy (D-2026-12-01) 의 궤적 — Ea 재적합용이 아니다 · 판독은 tools/ionic/tetra_site_occupancy.py"
+elif [ "$SYSTEMS" != "b2o3 modelc" ]; then
   echo "⚠ 계를 갈라 돌린다 ($SYSTEMS) — 나머지 계를 다른 서버에서 돌리고 **합친 뒤** Ea 재적합."
+fi
 # ── COLLECT_ONLY / env 함정 (2026-08-25 실측) ────────────────────────────────
 #   드라이버는 **전부 resume-skip 인 경우에도** fairchem 을 import 한다 — (base)
 #   env 에서 "수집만" 하려던 호출이 ModuleNotFoundError 로 죽고, set -e 라 collect
