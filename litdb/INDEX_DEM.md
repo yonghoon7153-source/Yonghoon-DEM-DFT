@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 431편 · 생성 2026-11-30
+> digest 438편 · 생성 2026-12-01
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -73,7 +73,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `stomakhin2013_mpm_snow_elastoplastic` | 눈(snow) 시뮬레이션을 위한 Material Point Method — Stomakhin (ACM TOG 2013, SIGGRAPH) | MPM | 2026-06-26 | 🖼 12 |
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 
-## 접촉역학 · 소성 (DEM 이론) (103편)
+## 접촉역학 · 소성 (DEM 이론) (105편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -132,6 +132,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `li2003_cohesive_mixing_segregation_pairwise_bond_hierarchy` | 액체 다리로 점착한 이원 구슬의 혼합 ↔ 분리를 '쌍별 입상 Bond 수 위계' 로 가른다 — Bo_g,12 > {Bo_g,11 · Bo_g,22} 이면 점착이 분리를 줄이고 (M 상) 같은 쌍 하나라도 더 크면 점착이 분리를 키운다 (E 상) · 상태도 축 = 크기비 R1/R2 × 젖음비 cos θ1/cos θ2 (밀도 | experiment + analytical pair-force theory (pairwise granular | 2026-11-23 | 🖼 20 |
 | `li2005_cohesive_mixing_phase_diagrams_bond_ratio_dem_validation` | 액체 다리 점착 이원 구슬의 혼합 ↔ 분리 상태도 — 쌍별 입상 Bond 수의 비 ℜ1 = Bo_g11/Bo_g12 · ℜ2 = Bo_g22/Bo_g12 (식 3–6) 로 M 상 (둘 다 < 1 · 점착이 분리를 줄임) 과 E 상 (하나라도 > 1 · 점착이 분리를 키움) 의 경계를 식 7–8 로 인쇄 · 상태도 축 =  | experiment + DEM + analytical pair-force theory (pairwise gr | 2026-11-23 | 🖼 39 |
 | `li2006_cohesive_mixing_shear_cell_collision_number_phase_diagram` | 액체 다리 점착 이원 구슬의 혼합 ↔ 분리를 '전단' 에서 가른다 — 무게 대신 Bagnold 충돌력으로 나눈 충돌 수 Co = F_c/F_Bg (식 2–3 · (ρR⁴)_e = 충돌에 더 휘둘리는 쪽) 의 쌍 비 ℜ1 = Co11/Co12 · ℜ2 = Co22/Co12 (식 4–11 · 밀도비 세 구간) 로 그린 동적  | experiment + analytical pair-force theory (binary capillary  | 2026-11-23 | 🖼 45 |
+| `li2026_insitu_em_mwcnt_contact_transport` | Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy — Li et al. (AIP Advances 2026, 16, 025311) | exp (in situ SEM 나노조작 + 2 단자 DC I–U + TEM 관찰 · 모형 · 계산 0) | 2026-12-01 | 🖼 4 |
 | `liao2025_interfacial_adhesion_li_plating_carbon_interlayer` | 탄소 인터레이어 ↔ LPSCl 계면의 박리 인성 Γ 가 anode-free 전지의 Li 석출 위치를 정한다 — lamination(제조 압착)압 100 → 400 MPa 에서 Γ 9 → 41 J m⁻² · 문턱 ≈10 J m⁻² · 180° peel + tape 소성굽힘 보정 — Liao · Zeng · Mulla · M | exp (180° peel 박리시험 + tape 소성굽힘 보정 해석 · adhesive/cohesive fa | 2026-09-23 | 🖼 17 |
 | `liu2013_wet_cohesive_particles_transverse_mixing_rotating_drum_circulation_period` | 젖은 (액체 다리) 입자의 회전 드럼 가로 혼합 DEM — 1.3 mm 같은 구 15,000–47,000 개 · 드럼 70 × 26 mm · 표면장력 0–0.093 N/m (액량 0.5 % · 원문 '이른바 Bond 수 0–약 7') × 5–35 rpm (Fr 0.001–0.05) × 충전율 30–92 % · Lacey  | DEM (in-house soft-sphere: Hertz + nonlinear viscous damping | 2026-11-24 | 🖼 75 |
 | `lommen2014_dem_speedup_contact_stiffness_reduction_bulk_behavior` | DEM 계산 속도를 위해 입자 강성 (전단탄성률 G) 을 낮추면 벌크 거동이 어디서부터 바뀌나 — EDEM Hertz–Mindlin 3D 구 · G 10⁴–10¹¹ Pa 스윕: 구–벽 충돌 힘 ∝ G^0.40 · 접촉 시간 ∝ G^−0.40 [판독] · 50 kg 블록 낙하 벌크 강성 'linear correlation' | DEM (EDEM commercial · built-in Hertz–Mindlin with Tsuji-typ | 2026-11-12 | 🖼 40 |
@@ -172,6 +173,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `vuquoc1999_elastoplastic_normal_contact_force_displacement_model` | 탄소성 구의 법선 접촉력–변위 (NFD) 법칙 — 접촉 반지름을 탄성 + 소성으로 더하고 (a^ep = a^e + a^p · a^p = C_a⟨P − P_Y⟩) 접촉 곡률을 고친다 (R*_p = C_R R* · C_R = 1 + K_c⟨P − P_Y⟩) · ABAQUS 축대칭 FEA (알루미늄 합금 구 R 0.1 m ·  | DEM contact law (elastoplastic normal force-displacement, di | 2026-11-17 | 🖼 97 |
 | `walton1993_chute_flow_hysteretic_normal_3d_tangential_contact_dem` | 경사 슈트 (17°) 중력 흐름의 3D DEM — Walton–Braun (WB) 이력 법선 접촉 (재하 K₁α · 제하 K₂(α − α₀) · e = √(K₁/K₂) · 충돌 속도 무관) 의 3D 판 + 2D 면 증분 접선 마찰 (식 (1) K_T · 기억 T* · 평행 / 수직 분해 · μF_N 절단 · γ = 0 이 | DEM (자체 코드 · 3D 구 · 단분산 1 mm · WB 이력 선형 법선 K₁ / K₂ + 2D 면 증분 | 2026-11-16 | 🖼 47 |
 | `wang2024_hot_pressed_lpscl_pressure_invariant_conductivity` | 열간 가압 (hot pressing) 한 Li₆PS₅Cl 단독 펠릿 — 가압 온도 20–200 °C · 압력 150–450 MPa · 분말 질량 스윕의 겉보기 밀도 (densification · porosity) 와 이온전도도, 측정 스택압 0–8 MPa 에서 σ ≈2.7 mS/cm 불변 ↔ 냉간 펠릿 ≈20 배 변동 — | experiment (hot-press powder compaction · densification · po | 2026-10-14 | 🖼 27 |
+| `wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity` | Statistical Analysis of Intertube Tunneling Contacts in the Macroscopic Electrical Conductivity of Carbon Nanotube Fibers — Wang, Banerjee & Zhang (ACS Appl. Electron. Mater. 2025, | model (2D 전송선 모형 TLM + Simmons 터널링 자기일관 접합 · 직·병렬 저항망 · 가우시안 | 2026-12-01 | 🖼 14 |
 | `wensrich2012_rolling_friction_shape_contact_eccentricity_dem` | 구름마찰로 입자 모양을 대리하는 기법의 정량 점검 (DEM) — 접촉 편심으로 μ_r 를 추정 (μ_r ≈ ⟨e⟩/R_r · 식 9) 하고 PFC3D 안식각 150 런 (구 + 모델 C 구름마찰 ↔ 이중 · 삼중 점묶음) 으로 견줌 → 같은 안식각에 드는 구름마찰은 추정의 ≈절반 (구 μ_r 0.18 줄 0.35–0.59 | DEM 이론 + DEM 수치 비교 (PFC3D 3D · 안식각 150 런 · 구름 저항 모델 C = 탄소성  | 2026-11-13 | 🖼 52 |
 | `xu2017_nmc532_nanoindentation_modulus_hardness_toughness` | NMC532 이차입자의 E · H · 계면 K_c 를 SOC · 사이클의 함수로 — 글러브박스 나노압입 (Berkovich Oliver–Pharr + cube-corner pop-in), 소결 펠릿 · 제일원리 E 대비 — Xu, Sun, de Vasconcelos, Zhao (J. Electrochem. Soc. 201 | exp (instrumented nanoindentation in Ar glovebox — Berkovich | 2026-09-25 | 🖼 9 |
 | `yano2023_eepa_bimodal_size_plasticity_compression_dem` | 크기 이원 (bimodal) 분말의 탄소성 단축 압축 — EDEM-EEPA DEM (3D · GPU · 큰 입자 지름 50 µm + 작은 입자 12.5 µm (크기비 4 · 대조 = 크기비 1 단분산) · 작은 입자 부피 몫 Vf 0 · 0.1 · 0.3 · 0.5 · 물성은 모두 NCM111 (E 만 절반 71 GPa) | DEM (EDEM 2019 EEPA, 3D GPU, bimodal-size NCM-property spher | 2026-11-12 | 🖼 70 |
@@ -181,11 +183,12 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (65편)
+## 복합양극 미세구조 · percolation (66편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
 | `asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity` | NMC111–Li₃PS₄ 유리 복합 양극의 전자 · 이온 전도도 — DC 분극 (이온 차단 / 전자 차단 대칭셀) vs AC 임피던스 (TLM 물방울) · NMC 48 / 55 / 62 vol% · SOC 0 → 50 % 에서 σ_e 26–45 배 · 식 없는 "tortuosity 4–6" — Asano (J. Elect | exp (DC 분극 · AC 임피던스 TLM — 이온 차단 · 전자 차단 대칭셀; 황화물 ASSB 복합 양극 | 2026-10-03 | 🖼 7 |
+| `becker2025_li_microstructure_steel_lpscl_anode_free` | Microstructure of Lithium Metal Electrodeposited at the Steel\|Li₆PS₅Cl Interface in “Anode-Free” Solid-State Batteries — Becker et al. (Advanced Energy Materials 2025, 15, 2404975) | mixed | 2026-11-30 | 🖼 30 |
 | `becker2026_electrodeposited_li_microstructure_metal_interlayers_anode_free` | Microstructure of electrodeposited lithium and its evolution during cycling when using metal interlayers in "anode-free" solid-state batteries — Becker et al. (Energy Environ. Sci. | exp (cryo-BIB 단면 EBSD · EDS · XRD · 전기화학) + Monte Carlo Pott | 2026-11-24 | 🖼 29 |
 | `beutl2024_round_robin_coin_cell_sulfide_assb` | 황화물 전고체전지 코인셀 (CR2032) 조립 · 시험의 4 기관 round robin — Li₆PS₅Cl (NEI "LPSCl fine" ≈1 µm) 펠릿 100 mg · ⌀10 mm · 360 MPa → 겉보기 밀도 1.49–1.60 g/cm³ ("crystallographic 1.64" 기준 상대밀도 > 90 % — | experiment (interlab round robin · CR2032 coin cell · EIS im | 2026-10-14 | 🖼 17 |
 | `bielefeld2019_microstructural_modeling_composite_cathode` | 복합 양극의 3D 미세구조 모델링 — percolation 이론으로 이온·전자 전도 클러스터 분석 — Bielefeld (J. Phys. Chem. C 2019) | continuum (geometric microstructure + percolation) | 2026-06-26 | 🖼 11 |
@@ -400,7 +403,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `park2020_digitaltwin_assb_foundational` | Park 2020 (Adv. Energy Mater. 10, 2001563) — Digital-Twin-Driven All-Solid-State Battery: 물리·전기화학 거동 규명 ★ DTBL 디지털트윈 계보의 시조(FOUNDATIONAL ROOT, 2020) | FEM·digital-twin | 2026-07-28 | 🖼 26 |
 | `suharno2026_planetary_ballmill_dem_fea_nd2o3_nmc811_hybrid_supercapacitor` | Morphological optimization and discrete element method simulation of kinetic energy during Li₁.₁Ni₀.₈Mn₀.₁Co₀.₁O₂ particle bonding with Nd₂O₃ additives: toward hybrid supercapacito | mixed — DEM (Altair EDEM 2022.3 · 분쇄 매체 (알루미나 공) 만 · 분체 없음 · | 2026-11-26 | 🖼 88 |
 
-## 기타 (77편)
+## 기타 (81편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -453,6 +456,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `masias2019_li_metal_elastic_plastic_creep_properties` | Elastic, plastic, and creep mechanical properties of lithium metal — Masias et al. (J. Mater. Sci. 54, 2585–2600 (2019)) | exp (Li 금속 역학 — 다결정 Li 막대 99.9 % · 초음파 펄스-에코 (5 MHz contact  | 2026-11-24 | 🖼 15 |
 | `matsusaka2010_triboelectric_charging_powders_review` | Triboelectric charging of powders: A review — 분말은 손대는 공정마다 마찰 대전된다 · 전하 이동 기전 (전자 · 이온 · 물질) · 축전기 모형 Δq = k_c·C·V 와 전하 완화 (Paschen) 모형 이 반복 충돌에서 같은 지수식 q = q₀e^{−n/n₀} + q∞(1 − e^ | review (triboelectric / contact charging of powders: electro | 2026-10-13 | 🖼 92 |
 | `minnmann2022_designing_cathodes_solidstate` | Minnmann 2022 (Adv. Energy Mater. 12, 2201425) — "Designing Cathodes and Cathode Active Materials for Solid-State Batteries" (설계 Perspective) | DEM | 2026-07-28 | 🖼 7 |
+| `miyazawa2025_iss_assb_demo` | Space Demonstration of All-Solid-State Lithium-Ion Batteries Aboard the International Space Station — Miyazawa et al. (Aerospace 2025, 12, 514) | exp 전용 (셀·팩 전기화학 + 지상 환경시험 + ISS 궤도 실증 · 원자단위 계산 0) | 2026-11-29 | 🖼 17 |
 | `mullikin1993_surface_area_estimation_digitized_planes` | Surface area estimation of digitized planes — Mullikin & Verbeek (Bioimaging 1993) · 6-연결 표면 복셀 9 부류 넓이 가중의 원전: 무작위 방향 · 위치 평면에서 치우침 0 + 평균 제곱 오차 최소 (W₁ 0.8940 · W₂ 1.3409 · W₃ 1.5 | method (digital geometry — six-connected surface-voxel area  | 2026-11-16 | 🖼 52 |
 | `nadeem2023_gnn_mixing_index` | 입자 스케일 혼합도(mixedness)를 이웃 구성으로 재는 지표 — GNN (generalized nearest neighbor) mixing index: Godlieb 의 50:50 전용 이웃지표를 불균등 조성과 3종 이상으로 일반화하고, X-ray CT 로 잰 이성분 침대에서 Lacey(SD계)·MGMMI(위치계)와 | metric/method (X-ray CT 실험 + 혼합지표 정식화; DEM 없음) | 2026-09-19 | 🖼 9 |
 | `nase2001_granular_bond_collision_number_wet_cohesion` | 점착 분체의 두 무차원 수 — 입자 Bond 수 Bo_g = F_c/W (정지 더미 · 호퍼는 Bo_g ≈ 1 에서 급변) 와 충돌 수 Co = F_c/F_Bagnold (회전 드럼의 동적 안식각은 Bo_g 로는 전이가 안 보이고 Co 로 보면 전이) — 모세관 (액체 다리) 점착 · 유리구 0.5–10 mm · 실험 + | exp + DEM (particle dynamics with capillary liquid-bridge co | 2026-10-13 | 🖼 11 |
@@ -465,6 +469,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `pan2026_thesis_rate_capable_energy_dense_cathode_composites` | 액체 LIB 양극 복합체의 수송을 세 층위로 손본 CMU 박사학위논문 — ① NCM811 2 층 기공 구배 (캘린더한 조밀 하층 + 분무 다공 상층 · μCT 0.5 µm + OpenPNM) ② Co-free LMR 에 SWCNT + 그래핀 혼성 도전재 (전극 밀도 1.1–2.7 g/cm³ · GITT-EIS-DRT ·  | thesis · exp (액체 전해질 LIB 양극 · Li 금속 반쪽셀 · 습식 PVDF/NMP 슬러리 ·  | 2026-10-13 | 🖼 45 |
 | `park2019_electrode_design_methodology_assb_3d` | 전고체 전극 설계 방법론 — GeoDict 복셀 3D 구조 (GrainGeo) → 접촉면적 (PoroDict) · 유효전도도 · MacMullin 수 N_m = τ/ε (ConductoDict FVM) → COMSOL P2D 성능 예측 (흑연 NG + 산화물 LSTP 음극 · 실험 없음) — Park (Energy Sto | sim (GeoDict voxel microstructure → ConductoDict FVM · MacMu | 2026-10-03 | 🖼 16 |
 | `park2026_ceramic_pp_separator` | Park 2026 (Chemical Engineering Journal 532 (2026) 174523, DOI 10.1016/j.cej.2026.174523) — 초박막 세라믹(Al₂O₃ 스퍼터) 코팅 건식 이축연신 PP 분리막(C-DB-PP): 이온수송 ↔ 내부단락저항 균형 (Li metal battery) | DEM | 2026-07-28 | — |
+| `pei2025_assb_abnormal_thermal_crack_dendrite` | All-solid-state battery safety in abnormal thermal situations: Crack propagation and lithium dendrite growth — Pei et al. (Nano Res. Energy 2025, 4, e9120155) | continuum 모델 전용 (2D 열–전기화학–기계 결합 phase-field · COMSOL · 실험 0 | 2026-11-29 | 🖼 23 |
 | `pinson1998_coordination_number_binary_sphere_mixtures` | 강철구 이원 충전층의 전체 평균 배위수는 6.29 부근에 머물지만 큰 구 한 개가 만나는 작은 구의 수는 수십까지 늘어난다 — 혼합지표의 분모를 정하려면 입자 수와 접촉 끝점 수를 구별해야 한다 · Pinson et al. (J. Phys. D: Appl. Phys. 1998) | 실험 · 3D 강철구 중력 충전 · 액교 흔적으로 실접촉을 구별해 크기쌍별 계수 | 2026-11-29 | 🖼 10 |
 | `sakuda2013_sulfide_mechanical_property` | 황화물 SE의 "유리한 기계적 물성" — 상온 가압소결·Young's modulus·이온전도도 — Sakuda (Sci. Rep. 2013) | DEM | 2026-07-28 | 🖼 5 |
 | `sakuda2017_assb_electrode_sheets_slurry_coating_sulfide` | Li₃PS₄–SBS 자립 시트를 330·410 MPa로 성형하면 상대밀도 80·85%, 25 °C 이온전도도 0.1·0.2 mS cm⁻¹ — 제조압 두 점은 수송의 결과 전 대조에 쓸 수 있지만 측정 중 스택압 곡선은 아니며, 양극 반쪽 셀의 결합제 임피던스와도 별개다 — Sakuda et al. (Journal of T | 실험 · 황화물 유리 전해질/복합전극 슬러리 코팅 · 시트 성형압–상대밀도–이온전도도 · 반쪽 셀 EIS 및 | 2026-11-30 | 🖼 9 |
@@ -472,12 +477,14 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `shi2026_argyrodite_stack_pressure_viscoplastic_deformation` | Stack pressure effects and viscoplastic deformation in argyrodite solid-state electrolyte — Shi et al. (Matter 2026, 9, 102767) | exp + FEM (Li/LPSCl/Li 대칭셀 CCD · 영전류 유지 · nanoindentation ·  | 2026-11-24 | 🖼 25 |
 | `song2025_electrochemo_mechanical_microelectrode_ees` | Song 2025 (Energy & Environmental Science 18, 3129-3147) — 미세전극(microelectrode) electrochemo-mechanical 디지털트윈: FIB-SEM 재구성 + 전성분 고유물성 → 셀전압 >98% 검증 + 입자↔셀 괴리 3메커니즘 + 폴리머 바인더 VISCOP | FEM·electrochemo-mechanical | 2026-07-28 | — |
 | `strauss2020_conductive_additive_argyrodite_ssb_cycling` | 같은 1 wt% 도전재라도 LiNbO₃ 코팅 NCM622–Li₆PS₅Cl 펠릿에서 Super C65는 무첨가보다 방전용량과 율특성을 높이고, Ketjenblack은 첫 효율 78%·50회 유지율 73%·가장 큰 계면저항을 보인다 — 탄소의 전도 이득과 전해질 분해를 구별하는 실험이지 압밀 모델은 아니다 — Strauss  | 실험 · 냉간 압축 펠릿 전고체전지 · 양극 도전재 대조 · 충방전/EIS/SEM–EDS/XPS/XRD | 2026-11-29 | 🖼 13 |
+| `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models — Tarasevich & Eserkepov (EPL 2026, 153, 51001) | theory (평균장 해석식) + 시뮬레이션 (2D 무작위 선분 망 · '기억' 모형) · Q3D 자료는 r | 2026-12-01 | 🖼 5 |
 | `thiel1981_comment_ordered_random_mixture_nomenclature` | ‘ordered’는 더 균일하다는 뜻이 아니다 — 응집체 해체는 완전 ordered 혼합의 세 조건 중 하나이며, 혼합 유형과 표본 조성의 균일도를 따로 써야 한다는 논평 · 새 실험 없음 — W. J. Thiel 외 (Powder Technology, 1981) | Letter to the Editor · 분말 혼합 명명법 논평 · 신규 실험·시뮬레이션 없음 | 2026-11-29 | — |
 | `walther2020_carbon_additive_decomposition_thiophosphate_cathode` | VGCF는 NCM622를 전자망에 더 연결하지만 전위를 가한 VGCF–β-Li₃PS₄ 접촉 자체도 분해 자리다 — NCM 없는 대조 전극의 CV·XPS, 복합 양극의 긴 황 사슬 조각, 62회 뒤 뒤집힌 용량 이득을 함께 읽어야 한다 — Walther et al. (Chemistry of Materials, 2020) | 실험 · 펠릿형 ASSB · VGCF 유무 장기 사이클 · NCM 없는 CV 대조 · 사후 XPS 및 표면/ | 2026-11-29 | 🖼 18 |
 | `wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni` | LCO · NMC333/532/622/811 의 전자·이온 전도도를 Ni 함량의 함수로 분리 측정 (SPS 치밀 펠릿 · 이온차단 Ag 전극) — Wang et al. (J. Power Sources 2018, Univ. of Washington) | experiment (impedance + DC polarization, SPS-sintered pellet | 2026-09-25 | 🖼 20 |
 | `wang2020_thermodynamic_origin_reaction_nonuniformity_porous_electrode` | 먼저 반응한 곳의 평형전위가 얼마나 떨어지는지가 다음 반응의 폭을 정한다 — 전도도 비는 초기 우세면을, OCV–SOC 기울기는 편재의 지속을 설명하지만, 방전 중간에 전극 중앙을 지나는 피크는 저전류 NMC811의 고정된 내부 최대를 입증하지 않는다 — Fan Wang · Journal of The Electrochem | 이론 · Li 금속 반쪽전지 정전류 방전 P2D + 두 구역 등가회로 · 수송/반응 계산 (DEM·MPM·가 | 2026-11-29 | 🖼 8 |
 | `wiedenmann2013_pore_structure_ion_conductivity_ceramic_diaphragms` | Three-Dimensional Pore Structure and Ion Conductivity of Porous Ceramic Diaphragms — 단층촬영 기하 τ_geo · constriction factor β 와 EIS σ_eff 를 맞대는 "확장 기공 구조 모형" σ_eff/σ₀ = ε·β/τ_geo (지수  | exp + 3D image analysis (tortuosity · constriction · porosit | 2026-10-03 | 🖼 10 |
 | `windreich2003_voxel_based_surface_area_estimation` | Voxel-based surface area estimation: from theory to practice — Windreich (Pattern Recognition 2003) · 복셀 그대로 (다각형화 없이) 곡면 넓이를 재는 Mullikin–Verbeek 9-부류 가중 추정기를 고곡률 표면까지 넓힌 실용판 | method (digital geometry — voxel surface-area estimator · 합성 | 2026-11-03 | 🖼 14 |
+| `xu2026_dem_cnt_polymer_composite_conductivity` | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite — Xu et al. (Polymers and Polymer Composites 2026, 34: 1–17) | 모형 — 선형 섬유 = 구 요소 사슬 · coarse-grained MD (LAMMPS) 로 형상 생성 ·  | 2026-12-01 | 🖼 21 |
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | 후막(80 µm · 6 mAh/cm²) NMC811 양극을 PFIB-SEM 으로 전(全)두께 3D 실측 → 그 복셀을 그대로 4D(공간+시간) Newman 모델에 넣어 열화 기전 규명 — Zhang & Chouchane / Meng (UCSD) + Franco (LRCS) (Joule 2023) | exp (PFIB-SEM 3D 대용적 + cryo-(S)TEM/EDX + 코인셀) + 3D-resolved  | 2026-08-19 | 🖼 19 |
 | `zhang2026_polymer_electrolyte_modeling_perspective` | 고분자계 전해질 (SPE · 겔 · 이온겔 · 복합) 모델링을 고르는 틀 — 목적 (기전 · 예측 · 선별/최적화 · 신호 분류) × 근거 (물리 · 데이터 · 혼성) × 결합도 (비결합 · 뭉뚱그림 · 약결합 · 완전결합) × 축척 (분자 · 메조 · 연속체/소자 · 신호/데이터) · 이온겔 모델 연구 24 편 지도 = | perspective (모델링 방법론 틀 · 고분자계 전해질 · 이온겔 문헌 지도 · 복합전극 microst | 2026-10-13 | 🖼 7 |
 | `ziegel2010_surface_area_measure_digitizations` | Estimation of surface area and surface area measure of three-dimensional sets from digitizations — Ziegel & Kiderlen (Image and Vision Computing 2010) · 2×2×2 배치 수의 점근 이론 (h-함수) 으로 | method/theory (stochastic & integral geometry — asymptotic s | 2026-11-03 | 🖼 13 |

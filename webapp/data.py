@@ -3238,6 +3238,9 @@ LIT_TRACK_OVERRIDE = {
     #   2026-11-24 배치 — 낱말 하나로 겨우 dem 이라 제목·type 을 고치면 뒤집힌다 (보고서 실측: masias 'contact' 1 점 · chatterjee 'homo' 가 dft 1 점)
     "masias2019_li_metal_elastic_plastic_creep_properties": "dem",          # Li 금속 탄성·소성·크리프 = 공극·적층압 모델 입력
     "chatterjee2025_diffuse_interface_metal_anode_void_model": "dem",       # 연속체 (MOOSE) 공극 상장 모델
+    #   2026-12-01 배치 (Rint ② 탄소 섬유 접합 · Claude API) — 섬유 · 선분 망의 전도 모형인데 'conductivity' 낱말이 dft 점수로 간다
+    "xu2026_dem_cnt_polymer_composite_conductivity": "dem",                 # DEM (구 사슬 섬유) + 접촉 저항망
+    "tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity": "dem", # 나노선 망 전도 (평균장 + 2D 선분 망)
     "han2025_icep_conductive_elastic_binder": "dem",
     "kang2025_bollard_anchored_binder_dry_electrode": "dem",
     "duquesnoy2023_ml_multiobjective_manufacturing_optimization": "dem",
