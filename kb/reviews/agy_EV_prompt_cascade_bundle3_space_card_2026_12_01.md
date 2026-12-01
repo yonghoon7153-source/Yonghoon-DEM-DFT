@@ -7,7 +7,7 @@ letter: EV
 track: cascade
 channel: agy
 kind: prompt
-status: 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다)
+status: 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12-01 — Codex 에는 보내지 않는다 (사용자 12-01 — Codex 토큰이 열리면 사용자가 알려 준다)
 confidence: medium
 verificationStatus: unverified
 explored: false
