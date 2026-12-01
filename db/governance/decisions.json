@@ -16064,7 +16064,7 @@
       "title": "cascade 묶음 3C (우주) 마감 — G3 불통과 (기준 물질 무리 간격 0.0097 eV < 0.10 eV) → 시나리오 C 판정 없음 · 산물 실행 0 건",
       "statement": "마감 기록 db/properties/cascade_axes_bundle3c_closed_2026_12_01.json 이 내용이다 — 카드 §9 'G3 불통과도 닫는 조건이다 (bvlain ⑦ 이 기준 물질 무리를 못 가른다 → C 판정 없음)'. 허용 · 금지 서술 · 재개 조건 (§9 ① ② ③ 만) 은 그 파일에서만.",
       "rationale": "gabia 블록 2R (850d0a3b6 · 최종 봉인 v2): 류 다시 = 1 차 시도와 같음 · G6 통과 (덧붙임 2 · 두 셀 대조 3/5) · G3 불통과 (max_F + 0.10 > min_P · 간격 0.0097 eV · 옛 문턱 0.05 로도 불통과) · ok_for_products 거짓 · 닫는 조건은 결과 전에 §9 에 박혔다.",
-      "decision_state": "proposed",
+      "decision_state": "active",
       "record_kind": "closure",
       "results_seen": true,
       "card": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
@@ -16081,15 +16081,31 @@
           "session": "본 세션 claude/friendly-meitner-lldvar"
         }
       ],
-      "status": "proposed",
+      "status": "active",
       "status_history": [
         {
           "at": "2026-12-01",
           "state": "proposed",
           "by": "agent",
           "note": "카드 §9 닫는 조건 (G3 불통과) 충족 — 사용자 비준 대기"
+        },
+        {
+          "at": "2026-12-01",
+          "state": "active",
+          "by": "사용자 (우주배터리 · 1저자 = 사용자)",
+          "note": "비준 — 사용자 2026-12-01 '비준해' (3C 마감 — G3 불통과 · 간격 0.0097 eV < 0.10 eV · 시나리오 C 판정 없음 · 산물 0 건)"
         }
-      ]
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-01T12:45:44Z",
+        "commit": "4822e909e6b0d899b8826d90fa249e0ca2ad0471",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-01 '비준해' (3C 마감 — G3 불통과 · 간격 0.0097 eV < 0.10 eV · 시나리오 C 판정 없음 · 산물 0 건)",
+        "decision_digest": "sha256:31b1e7484a5676050d6cbd9d77461bd548c7647492f75302702c105edf7c0ed5"
+      }
     },
     {
       "id": "D-2026-12-01-b2o3-bo-placement-amend7-es",
