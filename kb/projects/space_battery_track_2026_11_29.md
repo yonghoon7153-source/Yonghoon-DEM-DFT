@@ -104,7 +104,7 @@ evidenceScope: single-source
 | R1 트랙 등록 (CLAUDE.md 1저자 절 · open_items ⏭) | 끝 (11-29) |
 | R2 기획 원문 반입 + 출처 해시 + 이 허브 | 끝 (11-29) |
 | R3 문헌 표지 · 읽기 목록 · 에이전트 절 · 웹앱 우주 묶음 | 끝 (11-29) — 시험 `webapp/tests/test_space_literature.py` 11 |
-| R3b 기획 ZIP 문헌 16 편 digest | 끝 15/16 (11-29 · Codex · OpenAI API) — 남은 하나 Starlink ABW 덱은 공개 확인 전 보류 · 읽기 목록 전체 39 중 digest 37 (나머지 = ESA ECSS 문서) · 옛 digest 넷 (§5) 표지는 복귀 뒤 (복귀 카드 `kb/projects/handoff_2026_12_01_return_to_origin.md` §0 ■6) |
+| R3b 기획 ZIP 문헌 16 편 digest | 끝 15/16 (11-29 · Codex · OpenAI API) — 남은 하나 Starlink ABW 덱은 공개 확인 전 보류 (12-01 다시 봄: 웹 검색 · NTRS 결과에 SpaceX · Starlink 발표 없음 · nasa.gov 는 이 환경에서 못 엶 → 그대로 보류 · 공개 확인은 사용자) · 읽기 목록 전체 39 중 digest 37 (나머지 = ESA ECSS 문서) · 옛 digest 넷 (§5) 표지는 복귀 뒤 (복귀 카드 `kb/projects/handoff_2026_12_01_return_to_origin.md` §0 ■6) |
 | R4–R6 우주 사이트 — **독립 웹앱 · 독립 호스트** (사용자 11-29) · 우주 느낌 + 기업 페이지 꼴 · `space/` + 데이터 `space/data/atlas.json` (도구 `tools/space/build_atlas.py`) · 기본 호스트 claude.ai 공유 페이지 · 연구실 PC 는 `space/serve.py` · DFT 웹앱에 끼우지 않는다 | 첫 판 (11-29) — 여섯 절 · 공유 페이지 https://claude.ai/artifact/Fw1PvpghUbKY19uhiJfmYR (비공개 시작 · 11-29 까지 13 판 · 'A 와 B' 는 `#ab`) · 실행법 `space/README.md` · 장면마다 다듬기 대기 (사용자 점수) |
 
 ## 7. 열린 것 · 사용자 결정
