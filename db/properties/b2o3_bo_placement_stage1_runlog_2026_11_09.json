@@ -942,5 +942,13 @@
   "⚠_결정_칸": "개정 6 결정의 enforcement 칸 ('도구 아직 없음') 은 비준 지문 때문에 고치지 않는다 — 도구가 생긴 사실은 이 런로그 줄이 정본",
   "블록": "kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md (a) → (b) → (c) · 감시 (d) · 판독 (e) (f) 는 잡이 끝난 뒤",
   "못_본_것": "gabia 의 dos.x · projwfc.x 경로 ((b) ⑥ 이 확인) · gabia 디스크 여유 · uma python 판 · 12 단계 VRAM"
+ },
+ "12단계_사슬_무장_2026_12_01": {
+  "at": "2026-12-01 19:37:45 KST (gabia · 사용자 블록 (a) · (b) · (c))",
+  "a": "worktree /data/work/wt_b2o3_chain = f39e8d4b0 · 지문 10 OK · selftest 다섯 통과 · 대조 잡 같음 (9 단계 relax_verdict ede4ba0881123626)",
+  "b": "2 번 후보 입력 셋 sha256 = 저장소 회수본 (27d3db46 · ba4bde9a · f215a37c) · 계획 78c283e5b57c91ba 결속 · 결정 active D-2026-11-23-b2o3-bo-placement-amend6-relax2 · DRY_RUN 셋 · 12 단계 미리 보기 계획 fb5d820b2f473229 (FB cfg0040 · FP cfg0015 · Ffree cfg0039) · GPU bin · ldd · 디스크 1.7T 남음",
+  "c": "tmux b2o3_chain · 드라이버 판 고정 driver_c7a50715a0f1a21b.sh · DRY_RUN 끝 · 누계 100.72 GPU-h / 상한 230 · 기다림 tmux [bsite_s2] + GPU compute 0 · 600 초마다 본다",
+  "⚠_옛_문구": "(b) ⑤ 의 '⚠ 운영값은 제안 (개정 7 비준 전) — GPU run 은 비준 뒤' 는 b2o3_bo_dft_es.py prepare 에 박힌 옛 출력 문구다 (원장 상태를 읽지 않는다) — 실제 문은 사슬 드라이버가 원장에서 개정 7 (D-2026-12-01-b2o3-bo-placement-amend7-es) active 를 다시 본다 (DEC_AM7). 도구 지문이 사슬 · 블록에 묶여 있어 지금 고치지 않는다 (다음에 그 도구를 고칠 때 같이).",
+  "값": "없음 — 결과 전"
  }
 }
