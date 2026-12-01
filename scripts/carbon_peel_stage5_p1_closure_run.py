@@ -364,8 +364,8 @@ def postprocess_stage5(
     if bond_stats:
         nb0 = int(round(trace[0].get("nbonds", 0)))
         nb1 = int(round(trace[-1].get("nbonds", 0)))
-        res["binder_bridges_inter_added"] = bond_stats["n_inter_bridges"]
-        res["binder_bridges_agc_added"] = bond_stats["n_agc_bridges"]
+        res["binder_bridges_inter_added"] = bond_stats.get("n_inter_bridges", 0)
+        res["binder_bridges_agc_added"] = bond_stats.get("n_agc_bridges", 0)
         res["nbonds_start"] = nb0
         res["nbonds_end"] = nb1
         res["nbonds_broken"] = max(0, nb0 - nb1)
