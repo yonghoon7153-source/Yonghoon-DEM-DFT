@@ -1,0 +1,2688 @@
+#!/usr/bin/env python3
+"""k1_alpha.py — 우주 K1 α(T) (LPSCl comp1 · UMA 등방 MTK NPT) 의 **결과 전** 도구: 계획 · 환경 지문 · 판독 · 게이트.
+
+정본은 보고량 카드다 (이 도구는 카드를 코드로 옮긴 것이다 · 충돌하면 카드가 이긴다):
+  db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json — 결정 D-2026-12-01-space-k1-alpha-t (active)
+  카드 원문 + 덮어쓰는 세 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…)
+  도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md (무엇을 하나 · sha256 · 실제 단계 순서 · 열린 질문)
+MD 를 도는 쪽 (UMA · ASE) 은 tools/modelc_v3/disorder_ensemble_diffusion.py 의 K1 경로 (--k1 …) 다. 이 파일은 numpy · scipy ·
+ASE (읽기 · selftest 의 싼 계산기) 만 쓴다 — UMA · torch 없이 돈다.
+
+하위 명령
+  plan seal --root R [--order_seed N]     봉인 계획 (실행 목록 · 섞은 (T, 배치) 순서 · 멈춤 순서 ①② · 상한 450 GPU-h · 열린 선택)
+  plan check --root R                      봉인 해시 · 카드 해시 대조
+  plan decide --root R KEY VALUE --why …   단계 결정을 덧붙인다 (봉인 부분은 안 바뀐다)
+  ledger-add --root R --run_id ID --gpu_h X --status done   외부 잡 (G8 DFT 등) 의 비용 기록
+  g1 --root R --points eos_points.json [--apply]           UMA EOS 대 DFT comp1_v3 (같은 맞춤기 fit_bm_eos.fit_bm3)
+  gmode --root R --eval gmode_eval.json [--apply]          turbo − default 퍼텐셜 압력 차 통계만 → 모드
+  pilot --root R --run_dir D [--apply]                     τ_V · σ_V/⟨V⟩ · 과도 판정 · t_prod 규칙 (⟨V⟩ 는 찍지 않는다)
+  run-summary --root R --run_dir D                         런 하나 G2 (+ 홉 · 유도값) → run_summary.json
+  g8-table --root R --uma_run D --dft_dir X --T K …        G8 표 (QE 출력 + 같은 스텝 UMA thermo)
+  g9 --npz phonons.npz                                     R(T) (질량 가중 동역학 행렬 섭동 · 허수 모드 규칙)
+  readout --root R                                         캠페인 판독 → <R>/k1_readout_provisional.json (정본 레지스트리에 안 쓴다)
+  --selftest                                               음성 경로 포함 (아래 _selftest 머리)
+
+⛔ 이 도구가 못 하는 것 (한계)
+  · MD · DFT 를 돌리지 않는다 — 기록을 읽고 판정만 한다 (MD 는 드라이버 · DFT 단일점은 tools/doping/run_force_check_scf.sh).
+  · 카드가 정하지 않은 것은 정하지 않는다 — 계획의 open_choices 에 '권고값 · 사용자 미정' 으로 싣고 그 값으로 돈다.
+    판독 기록은 늘 provisional 이고 열린 선택 목록을 같이 적는다 (메모 §열린 질문). 사용자가 정하면 plan decide 로 덮는다.
+  · 블록 평균 표준오차는 Flyvbjerg–Petersen 블록 변환 + Jonsson (Phys. Rev. E 98, 043304, 2018) 의 자동 고원 판정이다.
+    자기상관이 런 길이에 견줄 만하면 (고원 없음) SE 는 하한이다 — 'se_warn' 으로 적을 뿐 고치지 못한다.
+    tools/ionic/msd_diffusive_check.py::tau_int_geyer 를 쓰지 않은 이유: 순수 파이썬 O(n²) 라 60,000 점 thermo 에 못 쓰고
+    카드는 블록 평균 (FP) 을 지정한다.
+  · 케이지 판정은 tools/ionic/tetra_site_occupancy.py::build_frame 의 이상 음이온 틀 ('4d' = 둘레 P 4 개 = Morgan 4c 자리)
+    을 런의 시작 구조에서 한 번 세운다. 셀이 등방이 아니게 크게 비틀리면 (C4) 분율 좌표 틀이 맞는다는 가정이 약해진다.
+    0.5 ps 사이의 움직임은 못 본다 · '≥ 2 ps 머묾' = 같은 케이지에 연속 프레임 수 × 0.5 ps ≥ 2 ps (4 프레임).
+  · G8 의 1 차 섭동식 · G9 의 준조화 비는 어림이다 — 판정 이름표를 붙일 뿐 UMA 를 보정하지 않는다.
+  · 실험 · 문헌 α 와 대조하지 않는다 (카드 5b · 5c). 정본 레지스트리 (canonical_registry.json) 에는 쓰지 않는다 — 쓰려 하면 멈춘다.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import itertools
+import json
+import math
+import os
+import platform
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+CARD_REL = "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json"
+DECISION_ID = "D-2026-12-01-space-k1-alpha-t"
+CKPT_LEDGER_REL = "db/properties/uma_checkpoint_provenance_2026_09_13.json"
+EOS_LEDGER_REL = "db/properties/eos.json"
+DRIVER_REL = "tools/modelc_v3/disorder_ensemble_diffusion.py"
+SELF_REL = "tools/space/k1_alpha.py"
+
+KB_EV = 8.617333262e-5           # eV/K (정본 자릿수 · convention_check ③)
+EV_A3_TO_GPA = 160.21766208
+THZ_PER_SQRT_EV_A2_AMU = 15.633302    # sqrt(eV/Å²/amu) → THz (ν = √λ / 2π)
+H_EV_PER_THZ = 4.135667696e-3
+
+# ── 카드 값 (결과 전 고정 · 여기서 바꾸지 않는다 — 바꾸려면 카드 개정) ─────────────────────────────────────────
+T_WINDOW = (253.15, 273.15, 293.15, 313.15, 333.15)       # §1b 온도_격자 · 머리값 5 점
+T_OUTER = (233.15, 353.15)                               # 곡률 · 불연속 보기만
+T_ALL = tuple(sorted(T_WINDOW + T_OUTER))
+T_CENTER = 293.15
+CONFIGS = ("c1", "c2", "c3")                              # §3 ⑤ n_c = 3
+CONFIGS_EXTRA = ("c4", "c5")                              # G5 · 연장 규칙 (최대 5)
+SIGMA_TARGET = 5e-6                                      # §3b 목표 · 확인 칸 ⑦
+DT_FS = 2.0
+TDAMP_STEPS, PDAMP_STEPS = 100, 1000                     # §1b MD_설정 (통상 값)
+TCHAIN = PCHAIN = 3                                      # ASE 기본 사슬 길이 (카드: 'Nosé–Hoover 사슬' — 길이 미정 · 기록)
+FRICTION = 0.02                                          # Langevin 관례 (C2 · G-mode NVT · 담금질)
+EQ_PS = 20.0
+THERMO_FS = 10.0
+FRAME_PS = 0.5
+TPROD_MIN, TPROD_MAX, TPROD_STEP = 200.0, 600.0, 100.0
+PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 60.0, 20.0   # 개정 1 Q4 (333 K) · 개정 2 Q1 (첫 · 마지막 20 ps)
+CAP_GPU_H = 450.0                                        # §4c 상한_제안 (사용자 비준)
+N_LI_2X2X2 = 192
+
+G2 = {"T_kin_rel": 0.01, "T_elem_rel": 0.03, "stat_nse": 3.0, "P_nse": 3.0, "P_floor_GPa": 0.01,
+      "anion_msd_A2": 1.0, "ps_bond_A": 2.6, "blowup_rel": 0.10}
+MIN_WINDOW_PASS = 4                                      # 결측 규칙: 창 5 점 중 ≥ 4
+G1 = {"V0_rel": 0.01, "B0_rel": 0.20, "B0p_abs": 1.5}
+GMODE = {"end_diff_GPa": 0.002, "max_abs_GPa": 0.01, "n_frames_each": 10}
+G3_REL = 0.20
+G5_PMIN = 0.01
+G8 = {"thr_K": 1e-5, "overlap_max": 2.0, "M_min": 20, "M_max": 40, "spacing_min_ps": 4.0, "n_boot": 1000,
+      "probe_n": 5, "dP_target_GPa": 0.0087}
+G9 = {"imag_THz": 0.3, "imag_frac_max": 0.01, "R_cold_min": 0.9, "vol_scales": (0.99, 1.00, 1.01)}
+HOP = {"sustain_ps": 2.0, "flag_frac": {333.15: 0.05, 353.15: 0.10}, "mobile_frac": 0.20, "mobile_T": 333.15,
+       "mobile_n_configs": 2}
+CURV = {"resid_nsig": 4.0, "resid_n_configs": 2, "c_nsig": 2.0}
+FLEX = {"angle_deg": 1.5, "aniso_rel": 0.015, "vol_rel": 0.010, "nsig": 2.0, "catastrophic_vol_rel": 0.05}
+TAGS = ("고전 MD (classical MD)", "담금질 배치 (quenched configurations)", "모양 고정 (fixed cubic shape)",
+        "UMA 모델 값 (uma-s-1p1 · omat)")
+
+ENSEMBLE_CLASS = {"npt_mtk_iso": "IsotropicMTKNPT", "npt_mtk_full": "MTKNPT", "langevin_nvt": "Langevin"}
+BERENDSEN_CLASSES = ("NPTBerendsen", "NVTBerendsen", "Inhomogeneous_NPTBerendsen", "NPTBerendsenInhomogeneous")
+
+# ── 열린 선택 (카드가 정하지 않았다 · 권고값으로 돈다 · 메모 §열린 질문과 같은 번호) ──────────────────────────────
+OPEN_CHOICES = {
+    "Q1_g8_label_precedence": {"value": "amend2_literal",
+                               "why": "개정 2 는 σ(βΔU) ≤ 2 이고 |δα| > 1e-5 면 'G8 fail' · 원문은 '2σ 밖에서 넘으면' — "
+                                      "권고: 개정 2 글자대로 (점 추정 > 1e-5 → fail) · 유의 여부는 따로 적는다"},
+    "Q2_g8_bulk_modulus": {"value": "B_T_NVT_C2",
+                           "why": "δα = Δ(δP)/(80 K · B_T) 의 B_T 가 어느 것인지 없다 — 권고: G6 과 같은 C2 의 B_T (NVT 길)"},
+    "Q3_control_lengths_ps": {"value": {"C1": 200.0, "C2": 140.0, "C3": 200.0, "C4": "t_prod", "C5": "t_prod",
+                                        "C6": "t_prod", "G8_uma": 200.0},
+                              "why": "대조 런 길이는 §4c 비용 표에만 있다 (C1 2×220 · C2 4×160 · C3 2×220 · C4–C6 320 = 20 + t_prod)"},
+    "Q4_c5_damping": {"value": "time_fixed",
+                      "why": "dt 1 fs 런의 감쇠를 스텝 (100 · 1000) 으로 둘지 시간 (200 fs · 2 ps) 으로 둘지 — 권고: 시간 고정 (dt 만 바꾼다)"},
+    "Q5_c3_c6_anneal_ps": {"value": 50.0,
+                           "why": "§4c 는 C3 담금질 30 ps · C6 50 ps · 개정 1 Q8 은 '같은 600 K 어닐' — 권고: 둘 다 50 ps (주 배치와 같은 규칙)"},
+    "Q6_c6_temperatures": {"value": [253.15, 333.15], "why": "C6 두 런의 온도가 없다 — 권고: 창 두 끝 (C3 와 같다)"},
+    "Q7_retry_position": {"value": "immediately_after",
+                          "why": "G2 재시도 (새 속도 시드 1 회) 를 어디에 넣는지 없다 — 권고: 떨어진 런 바로 뒤"},
+    "Q8_stationarity_rule_attempts": {"value": "any_attempt",
+                                      "why": "§3 ⑦ '정상성이 떨어지면' 을 재시도로 통과한 런까지 세는지 — 권고: 모든 시도 (보수)"},
+    "Q9_discontinuity_counting": {"value": "configs_with_any_point",
+                                  "why": "§3 ⑥ '어느 점이든 잔차 > 4σ 가 배치 둘 이상' — 권고: 어느 점이든 > 4σ 가 있는 배치 수 ≥ 2 (보수)"},
+    "Q10_g9_framework_mode": {"value": 0.5,
+                              "why": "'골격 (P · S · Cl) 허수 모드' 판정 기준이 없다 — 권고: 고유벡터 무게 Σ_골격 |e|² > 0.5"},
+    "Q11_g9_volume_and_relax": {"value": {"V0": "DFT_V0_structure_file", "fmax_eV_A": 0.005, "delta_A": 0.01,
+                                          "q_set": "commensurate_2x2x2"},
+                                "why": "G9 의 V₀ (DFT V₀ 로 읽음) · 이완 문턱 · 변위 · q 집합이 없다 — 권고값"},
+    "Q12_gmode_pilot_T": {"value": 333.15,
+                          "why": "G-mode 원문의 '파일럿 프레임 (293.15 K)' 은 개정 1 Q4 (파일럿 333 K) 전 문구 — 권고: 실제 파일럿 (333.15 K) 프레임"},
+    "Q13_extension_length": {"value": "scale_to_target",
+                             "why": "연장 규칙 '같은 길이만큼 연장 (최대 600)' 의 길이가 없다 — 권고: t·(σ_within/σ_target)² 를 100 ps 로 올림 (최대 600)"},
+    "Q14_discard_extension": {"value": None,
+                              "why": "파일럿 과도 판정이 떨어지면 '모든 런의 버림 길이를 같은 값으로 늘린다' — 새 값이 없다 → 그때 사용자가 정한다 (도구는 안 고른다)"},
+    "Q15_nvt_stationarity": {"value": "P_total_halves",
+                             "why": "NVT 런 (C2 · G-mode) 은 V 가 고정 — 권고: 같은 정상성 규칙을 P_total 에"},
+    "Q16_g1_relax_fmax": {"value": 0.01, "why": "G1 '셀 고정 이온 이완' 문턱이 없다 — 권고 0.01 eV/Å (수렴 못 하면 G1 판정 불가)"},
+    "Q17_g8_snapshot_grid": {"value": "40_grid_every_5ps",
+                             "why": "M = 20 이면 어느 스냅숏인지 없다 — 권고: 5 ps (≥ 2τ_V) 격자 40 점 중 짝수 번째 · 탐침 5 장은 8 번째마다 (두 집합에 다 든다)"},
+    "Q18_anneal_redraw_seed": {"value": "seed_c_plus_1000k",
+                               "why": "담금질 검사에 떨어지면 '같은 규칙으로 다시 뽑는다' — 다시 뽑는 시드가 없다 — 권고: 담금질 시드 c + 1000·k"},
+    "Q19_order_seed": {"value": "sha256(decision_id)[:8]",
+                       "why": "섞는 순서의 시드 값 자체 — 권고: 결정 ID 의 sha256 앞 8 자리 (사람이 고르지 않는다)"},
+    "Q20_extension_restart": {"value": "positions_momenta_cell_only",
+                              "why": "연장 (이어 돌리기) 에서 Nosé–Hoover 사슬 · 바로스탯 운동량은 0 에서 다시 — 권고: 그대로 · 버림 없음"},
+    "Q21_one_queue_per_root": {"value": "serial_single_queue",
+                               "why": "봉인 순서는 직렬이다 — 한 루트에 큐 하나 (잠금). GPU 여럿 병렬은 순서를 나누는 새 결정 — 권고: 직렬 하나로 시작"},
+    "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver",
+                                   "why": "FA Q7 '드라이버 판' 을 MD 드라이버 sha256 과 NVIDIA 드라이버 판 둘 다로 읽었다 (둘 다 대조) — 권고: 그대로"},
+}
+
+
+class RefuseStart(RuntimeError):
+    """시작하지 않는다 (카드 규칙) — 환경 지문 · MTK 클래스 · 봉인 · 순서 · 상한 · 결정 누락."""
+
+
+class StopReadout(RuntimeError):
+    """판독하지 않는다 (짝 깨짐 · 잘못된 기록 · 정본 레지스트리 쓰기)."""
+
+
+# ═══════════════════════════════════════════ 작은 도구 ════════════════════════════════════════════════════════
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _sha256_json(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+def _utc():
+    return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _tkey(T):
+    return f"T{float(T):.2f}"
+
+
+def _fin(x):
+    try:
+        return x is not None and math.isfinite(float(x))
+    except (TypeError, ValueError):
+        return False
+
+
+def _write_json(path, obj):
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=float))
+    os.replace(tmp, path)
+
+
+# ═══════════════════════════════════════════ ① 계획 · 순서 · 시드 · 상한 ═══════════════════════════════════════
+def default_order_seed():
+    """Q19 권고 — 결정 ID 의 sha256 앞 8 자리 (사람이 고른 수가 아니다)."""
+    return int(hashlib.sha256(DECISION_ID.encode()).hexdigest()[:8], 16)
+
+
+def velocity_seed(run_id, attempt=1):
+    """런마다 결정적 속도 시드 (§3 ⑤ '(c · T) 에서 결정적으로') — 재시도는 attempt 로 새 시드 (G2)."""
+    return int(hashlib.sha256(f"{DECISION_ID}|{run_id}|attempt{int(attempt)}".encode()).hexdigest()[:8], 16)
+
+
+def interleave(run_ids, seed, salt):
+    """봉인 순열 (FA Q7) — 같은 시드 · 같은 목록이면 늘 같은 순서. salt 로 블록마다 다른 순열."""
+    ids = sorted(run_ids)
+    rng = np.random.default_rng([int(seed), int(hashlib.sha256(salt.encode()).hexdigest()[:8], 16)])
+    return [ids[i] for i in rng.permutation(len(ids))]
+
+
+def _md(run_id, group, block, T, *, structure, ensemble="npt_mtk_iso", P=0.0, sc=(2, 2, 2), dt=DT_FS,
+        eq="discard", prod, config=None, vscale=None, volume="none", source=""):
+    return {"run_id": run_id, "kind": "md", "group": group, "block": block, "T_K": float(T), "P_ext_GPa": float(P),
+            "ensemble": ensemble, "supercell": list(sc), "dt_fs": float(dt), "eq": eq, "prod": prod,
+            "config_id": config, "structure": structure, "volume": volume, "volume_scale": vscale,
+            "thermo_fs": THERMO_FS, "frame_ps": FRAME_PS, "tchain": TCHAIN, "pchain": PCHAIN, "friction": FRICTION,
+            "source": source}
+
+
+def _job(run_id, kind, group, block, source, **kw):
+    d = {"run_id": run_id, "kind": kind, "group": group, "block": block, "source": source}
+    d.update(kw)
+    return d
+
+
+def build_roster(order_seed, configs=CONFIGS):
+    """카드 §4c 멈춤 순서 ① · ② 그대로의 실행 목록. 반환 (runs dict, blocks [[id…], [id…]])."""
+    L = OPEN_CHOICES["Q3_control_lengths_ps"]["value"]
+    runs, b1, b2 = {}, [], []
+
+    def add(lst, r):
+        runs[r["run_id"]] = r
+        lst.append(r["run_id"])
+
+    # ① 0 단계 — G1 · G9 (MD 아님) · G-mode NVT · 담금질 (파일럿이 c1 을 쓴다) · 파일럿 · G-mode 판독
+    add(b1, _job("g1_eos", "eos", "stage0", 1, "§4 G1 · 개정 없음", structure="v0", supercell=[1, 1, 1]))
+    add(b1, _job("g9_phonons", "phonons", "stage0", 1, "§2 R(T) · 개정 1 Q6 · 개정 2 정의", structure="v0",
+                 supercell=[1, 1, 1], phonon_supercell=[2, 2, 2]))
+    for T in (253.15, 333.15):
+        add(b1, _md(f"gmode_nvt_{_tkey(T)}", "stage0", 1, T, structure="v0", ensemble="langevin_nvt", eq=5.0, prod=5.0,
+                    volume="structure", source="§4 G-mode (DFT V₀ × 8 · 평형 5 + 5 ps)"))
+    for c in configs:
+        add(b1, _job(f"anneal_{c}", "anneal", "anneal", 1, "§1b 배열_층 (600 K · 50 ps · FIRE 0.03)", config_id=c,
+                     supercell=[2, 2, 2], anneal_T=600.0, anneal_ps=50.0, fmax=0.03, d_disorder=0.0))
+    add(b1, _md(f"pilot_c1_{_tkey(PILOT_T)}", "pilot", 1, PILOT_T, structure="config:c1", eq=EQ_PS, prod=PILOT_PROD_PS,
+                config="c1", source="§3b 길이_규칙 · 개정 1 Q4 (333 K) · 본 런에 안 쓴다"))
+    add(b1, _job("gmode_eval", "gmode", "stage0", 1, "§4 G-mode (프레임 각 10 · Q12)"))
+    main = [_md(f"main_{c}_{_tkey(T)}", "main", 1, T, structure=f"config:{c}", prod="t_prod", config=c,
+                source="§2 머리값 · §1b") for c in configs for T in T_WINDOW]
+    for r in main:
+        runs[r["run_id"]] = r
+    b1 += interleave([r["run_id"] for r in main], order_seed, "main_window")
+    for T in (253.15, 333.15):
+        add(b1, _md(f"g8_uma_{_tkey(T)}", "G8", 1, T, structure="v0", sc=(1, 1, 1), prod=L["G8_uma"],
+                    source="§4 G8 (52 원자 · 평형 20 + 생산 200)"))
+    add(b1, _job("g8_dft", "external", "G8", 1, "§4 G8 DFT 단일점 (QE GPU · 이 드라이버 밖)"))
+    for P in (+0.2, -0.2):
+        add(b1, _md(f"c1_c1_{_tkey(T_CENTER)}_P{P:+.2f}", "C1", 1, T_CENTER, structure="config:c1", P=P, prod=L["C1"],
+                    config="c1", source="§2 B_T,resp (C1)"))
+    for T, vs, tag in ((253.15, 1.0, "Vfix"), (333.15, 1.0, "Vfix"), (T_CENTER, 1.01, "Vp1"), (T_CENTER, 0.99, "Vm1")):
+        add(b1, _md(f"c2_c1_{_tkey(T)}_{tag}", "C2", 1, T, structure="config:c1", ensemble="langevin_nvt",
+                    prod=L["C2"], config="c1", vscale=vs, volume="c2_volume",
+                    source="§2 α_NVT (C2) · 개정 1 Q2 (⟨V⟩_NPT(293 K) 중심)"))
+    # ② 바깥 2 점 → C3 → C4 → C5 → C6
+    outer = [_md(f"main_{c}_{_tkey(T)}", "outer", 2, T, structure=f"config:{c}", prod="t_prod", config=c,
+                 source="§1b 바깥 2 점 (곡률 · 불연속)") for c in configs for T in T_OUTER]
+    for r in outer:
+        runs[r["run_id"]] = r
+    b2 += interleave([r["run_id"] for r in outer], order_seed, "outer")
+    add(b2, _job("anneal_c3x3", "anneal", "C3", 2, "§3 ③ · 개정 1 Q8 (같은 600 K 어닐 · 다른 배치) · Q5",
+                 config_id="c3x3", supercell=[3, 3, 3], anneal_T=600.0,
+                 anneal_ps=OPEN_CHOICES["Q5_c3_c6_anneal_ps"]["value"], fmax=0.03, d_disorder=0.0))
+    for T in (253.15, 333.15):
+        add(b2, _md(f"c3_c3x3_{_tkey(T)}", "C3", 2, T, structure="config:c3x3", sc=(3, 3, 3), prod=L["C3"],
+                    config="c3x3", source="§3 ③ C3 · G7"))
+    add(b2, _md(f"c4_c1_{_tkey(T_CENTER)}_full", "C4", 2, T_CENTER, structure="config:c1", ensemble="npt_mtk_full",
+                prod="t_prod", config="c1", source="§3 ② C4 · 개정 1 Q3 · 개정 2 Q5 · 확인 칸 ⑥"))
+    add(b2, _md(f"c5_c1_{_tkey(353.15)}_dt1", "C5", 2, 353.15, structure="config:c1", dt=1.0, prod="t_prod",
+                config="c1", source="§3 ⑫ C5 · 개정 1 Q2 · Q8 · Q4"))
+    add(b2, _job("anneal_c6", "anneal", "C6", 2, "§1c C6 (d = 0.5 · 민감도 기록)", config_id="c6", supercell=[2, 2, 2],
+                 anneal_T=600.0, anneal_ps=OPEN_CHOICES["Q5_c3_c6_anneal_ps"]["value"], fmax=0.03, d_disorder=0.5))
+    for T in OPEN_CHOICES["Q6_c6_temperatures"]["value"]:
+        add(b2, _md(f"c6_c6_{_tkey(T)}", "C6", 2, T, structure="config:c6", prod="t_prod", config="c6",
+                    source="§1c C6 · Q6"))
+    return runs, [b1, b2]
+
+
+def seal_plan(card_path=None, order_seed=None, cap=CAP_GPU_H, calc="uma"):
+    """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 열린 선택 · 카드 해시."""
+    card_path = Path(card_path or REPO / CARD_REL)
+    seed = default_order_seed() if order_seed is None else int(order_seed)
+    runs, blocks = build_roster(seed)
+    sealed = {"schema": "k1_plan/v1", "card": CARD_REL, "card_sha256": _sha256_file(card_path), "decision": DECISION_ID,
+              "calc": calc, "order_seed": seed,
+              "order_seed_rule": "Q19 권고 sha256(decision_id)[:8]" if order_seed is None else "사용자가 준 값",
+              "cap_gpu_h": float(cap), "stop_order": {"1": blocks[0], "2": blocks[1]}, "runs": runs,
+              "open_choices": OPEN_CHOICES,
+              "stop_rule": "누적 + 다음 런 견적 > 상한이면 새 런을 시작하지 않는다 · ① 이 끝나기 전에 멈추면 α̅_V 를 내지 않는다 (§4c)",
+              "velocity_seed_rule": "sha256('<결정 ID>|<run_id>|attempt<k>')[:8] (재시도마다 새 시드)",
+              "sealed_utc": _utc()}
+    plan = {"sealed": sealed, "sealed_sha256": _sha256_json(sealed), "decisions": []}
+    return plan
+
+
+def verify_plan(plan, card_path=None):
+    """봉인 해시 · 카드 해시. 하나라도 다르면 RefuseStart (봉인 뒤에 계획이나 카드가 바뀌었다)."""
+    if _sha256_json(plan["sealed"]) != plan.get("sealed_sha256"):
+        raise RefuseStart("봉인 계획의 해시가 맞지 않는다 — 봉인 뒤에 실행 목록 · 순서 · 상한이 바뀌었다")
+    card_path = Path(card_path or REPO / plan["sealed"]["card"])
+    if card_path.exists() and _sha256_file(card_path) != plan["sealed"]["card_sha256"]:
+        raise RefuseStart(f"카드 {card_path.name} 가 봉인 뒤에 바뀌었다 — 새 결정으로 다시 봉인한다")
+    return True
+
+
+def load_plan(root):
+    p = Path(root) / "k1_plan.json"
+    if not p.exists():
+        raise RefuseStart(f"{p} 가 없다 — 'plan seal' 로 먼저 봉인한다")
+    plan = json.loads(p.read_text())
+    verify_plan(plan)
+    return plan
+
+
+def add_decision(plan, key, value, why, evidence=None, by="agent"):
+    rec = {"key": key, "value": value, "why": why, "by": by, "utc": _utc()}
+    if evidence:
+        rec["evidence"] = str(evidence)
+        if Path(evidence).exists():
+            rec["evidence_sha256"] = _sha256_file(evidence)
+    plan["decisions"].append(rec)
+    return rec
+
+
+def latest_decision(plan, key):
+    for d in reversed(plan.get("decisions", [])):
+        if d["key"] == key:
+            return d["value"]
+    return None
+
+
+class MissingDecision(RefuseStart):
+    pass
+
+
+def resolve_run(plan, run_id):
+    """봉인 목록 + 단계 결정 → 실제 설정. 필요한 결정이 없으면 MissingDecision (조용히 기본값을 쓰지 않는다)."""
+    S = plan["sealed"]
+    try:
+        r = dict(run_spec_any(plan, run_id))
+    except KeyError:
+        raise RefuseStart(f"{run_id} 는 봉인 목록 (add_configs 포함) 에 없다")
+    r["plan_sealed_sha256"] = plan["sealed_sha256"]
+    r["calc"] = S["calc"]
+    if r["kind"] != "md":
+        return r
+    if latest_decision(plan, "g1") is not True:
+        raise MissingDecision("G1 통과 결정이 없다 — G1 이 떨어지거나 아직이면 MD 를 던지지 않는다 (§4 G1)")
+    if r["eq"] == "discard":
+        v = latest_decision(plan, "discard_ps")
+        if v is None:
+            raise MissingDecision(f"{run_id}: 버림 길이 결정 (discard_ps) 이 없다 — 333 K 파일럿 과도 판정 뒤 (개정 2 Q1)")
+        r["eq_ps"] = float(v)
+    else:
+        r["eq_ps"] = float(r["eq"])
+    if r["prod"] == "t_prod":
+        v = latest_decision(plan, "t_prod_ps")
+        if v is None:
+            raise MissingDecision(f"{run_id}: t_prod 결정이 없다 — 파일럿 길이 규칙 뒤 (§3b)")
+        ext = latest_decision(plan, "extend_to_ps")
+        r["prod_ps"] = float(max(float(v), float(ext))) if ext is not None and r["group"] in ("main", "outer") else float(v)
+    else:
+        r["prod_ps"] = float(r["prod"])
+    early = r["group"] in ("stage0", "pilot")
+    mode = latest_decision(plan, "inference_mode")
+    if mode is None and not early:
+        raise MissingDecision(f"{run_id}: G-mode 결정 (inference_mode) 이 없다 — 0 단계 뒤")
+    r["inference_mode"] = "default" if early else mode
+    if r["volume"] == "c2_volume":
+        v = latest_decision(plan, "c2_volume_A3")
+        if v is None:
+            raise MissingDecision(f"{run_id}: C2 고정 부피 (⟨V⟩_NPT(293 K) of c1) 결정이 없다 — 주 런 c1 293.15 K 판독 뒤")
+        r["volume_A3"] = float(v) * float(r["volume_scale"])
+    if r["group"] == "C5" and OPEN_CHOICES["Q4_c5_damping"]["value"] == "time_fixed":
+        r["tdamp_fs"], r["pdamp_fs"] = TDAMP_STEPS * DT_FS, PDAMP_STEPS * DT_FS
+    else:
+        r["tdamp_fs"], r["pdamp_fs"] = TDAMP_STEPS * r["dt_fs"], PDAMP_STEPS * r["dt_fs"]
+    for k in ("thermo_fs", "frame_ps"):
+        n = (r[k] * (1000.0 if k == "frame_ps" else 1.0)) / r["dt_fs"]
+        if abs(n - round(n)) > 1e-9:
+            raise RefuseStart(f"{run_id}: {k} 가 dt 의 정수배가 아니다")
+    return r
+
+
+def estimate_gpu_h(spec, plan):
+    """다음 런 견적 (GPU-h). MD = (평형 + 생산) ps × (2 fs / dt) / 처리량 · 처리량은 파일럿이 갈아끼운다 (§4c)."""
+    k = spec["kind"]
+    if k == "eos":
+        return 0.5
+    if k == "phonons":
+        return 1.5
+    if k == "gmode":
+        return 0.2
+    if k == "external":
+        return 0.0
+    ps_h_416 = latest_decision(plan, "throughput_ps_per_h_416") or 35.0
+    sc = spec.get("supercell") or [2, 2, 2]
+    n_cells = int(np.prod(sc))
+    scale = {1: 1.0 / 2.0, 8: 1.0, 27: 2.6}.get(n_cells, n_cells / 8.0)   # §4c: 1404 원자 ≈ 2.6 배 · 52 원자 ≈ 73 ps/h
+    if k == "anneal":
+        return float(spec.get("anneal_ps", 50.0)) / float(ps_h_416) * scale
+    ps = float(spec.get("eq_ps", 0.0)) + float(spec.get("prod_ps", 0.0))
+    return ps * (DT_FS / float(spec["dt_fs"])) / float(ps_h_416) * scale
+
+
+def ledger_path(root):
+    return Path(root) / "k1_ledger.jsonl"
+
+
+def read_ledger(root):
+    p = ledger_path(root)
+    if not p.exists():
+        return []
+    rows = []
+    for i, ln in enumerate(p.read_text().splitlines(), 1):
+        if ln.strip():
+            try:
+                rows.append(json.loads(ln))
+            except json.JSONDecodeError as e:
+                raise RefuseStart(f"장부 {p} 의 {i} 째 줄이 깨졌다 ({e}) — 고치기 전에 새 런을 시작하지 않는다")
+    return rows
+
+
+def append_ledger(root, row):
+    row = dict(row)
+    row.setdefault("utc", _utc())
+    for k in ("run_id", "status", "gpu_h"):
+        if k not in row:
+            raise ValueError(f"장부 행에 {k} 가 없다")
+    if row["status"] not in ("done", "g2_fail", "failed", "missing", "running", "crashed"):
+        raise ValueError(f"장부 status 어휘 밖: {row['status']}")
+    with open(ledger_path(root), "a") as f:
+        f.write(json.dumps(row, ensure_ascii=False, default=float) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    return row
+
+
+def cumulative_gpu_h(rows):
+    return float(sum(float(r.get("gpu_h") or 0.0) for r in rows if r.get("status") != "running"))
+
+
+def cap_check(rows, next_estimate, cap):
+    """§4c — 누적 + 다음 런 견적 > 상한이면 False (새 런을 시작하지 않는다)."""
+    cum = cumulative_gpu_h(rows)
+    ok = cum + float(next_estimate) <= float(cap) + 1e-12
+    return ok, cum, (f"누적 {cum:.2f} + 견적 {float(next_estimate):.2f} {'≤' if ok else '>'} 상한 {float(cap):.1f} GPU-h")
+
+
+def run_state(rows, run_id):
+    """'done' · 'missing' · ('retry', k) · 'pending' — 시도 (attempt) 마다 마지막 행이 그 시도의 상태다 (연장 뒤 G2 실패가
+    'done' 을 덮을 수 있게). G2 두 번 떨어지면 결측 (§4 G2). 'crashed' (드라이버가 죽음) 는 시도로 세지 않는다 — 비용만 센다."""
+    last = {}
+    for r in rows:
+        if r["run_id"] != run_id or r["status"] in ("running", "crashed"):
+            continue
+        if r["status"] == "missing":
+            return "missing"
+        last[int(r.get("attempt", 1))] = r["status"]
+    if any(v == "done" for v in last.values()):
+        return "done"
+    fails = sum(1 for v in last.values() if v in ("g2_fail", "failed"))
+    if fails >= 2:
+        return "missing"
+    if fails == 1:
+        return ("retry", max(last) + 1)
+    return "pending"
+
+
+def stop_order_ids(plan):
+    S = plan["sealed"]
+    ids = list(S["stop_order"]["1"]) + list(S["stop_order"]["2"])
+    extra = latest_decision(plan, "add_configs") or []
+    if extra:                                            # G5 · 연장 규칙 → c4 · c5 를 모든 온도에 (① 창 끝 · ② 바깥 끝에 섞어 붙인다)
+        runs, _ = build_roster(S["order_seed"], configs=tuple(extra))
+        add1 = [k for k, v in runs.items() if v.get("group") in ("anneal", "main")]
+        add2 = [k for k, v in runs.items() if v.get("group") == "outer"]
+        i1 = len(S["stop_order"]["1"])
+        ids = ids[:i1] + interleave(add1, S["order_seed"], "add_window") + ids[i1:] + interleave(add2, S["order_seed"], "add_outer")
+    return ids
+
+
+def block_of(plan, run_id):
+    S = plan["sealed"]
+    if run_id in S["stop_order"]["1"]:
+        return 1
+    if run_id in S["stop_order"]["2"]:
+        return 2
+    return 1 if (run_id.startswith("anneal_") or run_id.split("_")[-1] in [_tkey(t) for t in T_WINDOW]) else 2
+
+
+def run_spec_any(plan, run_id):
+    """봉인 목록 또는 add_configs 로 붙은 런의 틀."""
+    S = plan["sealed"]
+    if run_id in S["runs"]:
+        return S["runs"][run_id]
+    extra = latest_decision(plan, "add_configs") or []
+    runs, _ = build_roster(S["order_seed"], configs=tuple(extra))
+    return runs[run_id]
+
+
+def block1_complete(plan, rows):
+    """멈춤 순서 ① 이 다 끝났나 (모든 런이 done 또는 결측)."""
+    ids = [i for i in stop_order_ids(plan) if block_of(plan, i) == 1]
+    return all(run_state(rows, i) in ("done", "missing") for i in ids)
+
+
+# ═══════════════════════════════════════════ ② 환경 지문 ═══════════════════════════════════════════════════════
+FP_KEYS = ("calc", "uma_checkpoint_sha256", "fairchem_core", "ase", "torch", "cuda", "nvidia_driver", "gpu_name",
+           "numpy", "python", "hostname", "md_driver_sha256", "k1_module_sha256")
+
+
+def _pkg_version(name):
+    from importlib import metadata
+    try:
+        return metadata.version(name)
+    except Exception:
+        return None
+
+
+def find_uma_checkpoints():
+    """fairchem 캐시의 uma-s-1p1.pt — 기계마다 캐시가 다르면 환경 변수 K1_UMA_CHECKPOINT 로 그 파일 하나를 준다 (기계 중립)."""
+    import glob
+    if os.environ.get("K1_UMA_CHECKPOINT"):
+        return [os.path.realpath(os.environ["K1_UMA_CHECKPOINT"])]
+    pats = ["~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt",
+            "~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"]
+    out = []
+    for p in pats:
+        out += glob.glob(os.path.expanduser(p), recursive=True)
+    return sorted(set(os.path.realpath(x) for x in out))
+
+
+def ledger_checkpoint_sha():
+    d = json.loads((REPO / CKPT_LEDGER_REL).read_text())
+    return d["기준_체크포인트"]["sha256"]
+
+
+def collect_fingerprint(calc_kind, driver_path=None, checkpoint_paths=None):
+    """잡 시작 때의 환경 지문 (FA Q7): UMA 체크포인트 sha256 · ASE · PyTorch · CUDA · NVIDIA 드라이버 · MD 드라이버 판 (sha256) ·
+    이 모듈 판 · fairchem · numpy · python · 호스트 · GPU 이름. 못 읽은 칸은 None 으로 적는다 (지어내지 않는다)."""
+    fp = {"calc": calc_kind, "ase": _pkg_version("ase"), "numpy": _pkg_version("numpy"),
+          "python": platform.python_version(), "hostname": platform.node(),
+          "fairchem_core": _pkg_version("fairchem-core"), "torch": None, "cuda": None, "gpu_name": None,
+          "nvidia_driver": None, "uma_checkpoint_sha256": None, "uma_checkpoints": None,
+          "md_driver_sha256": _sha256_file(driver_path or REPO / DRIVER_REL),
+          "k1_module_sha256": _sha256_file(__file__)}
+    try:
+        import torch                                     # noqa: F401
+        fp["torch"] = torch.__version__
+        fp["cuda"] = torch.version.cuda
+        if torch.cuda.is_available():
+            fp["gpu_name"] = torch.cuda.get_device_name(0)
+    except Exception:
+        pass
+    try:
+        r = subprocess.run(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
+                           capture_output=True, text=True, timeout=20)
+        if r.returncode == 0 and r.stdout.strip():
+            fp["nvidia_driver"] = sorted(set(x.strip() for x in r.stdout.splitlines() if x.strip()))[0]
+    except Exception:
+        pass
+    fp["tools_git"] = tools_git_state([Path(driver_path or REPO / DRIVER_REL), Path(__file__)])
+    if calc_kind == "uma":
+        paths = find_uma_checkpoints() if checkpoint_paths is None else list(checkpoint_paths)
+        shas = sorted(set(_sha256_file(p) for p in paths))
+        fp["uma_checkpoints"] = [{"path": p} for p in paths]
+        fp["uma_checkpoint_sha256"] = shas[0] if len(shas) == 1 else (None if not shas else "AMBIGUOUS:" + ",".join(shas))
+    return fp
+
+
+def tools_git_state(paths):
+    """도구 파일이 커밋된 판 그대로인가 (G0 '결과 전 커밋 · sha 를 결과에'). HEAD 는 적기만 한다 (다른 파일 커밋으로 바뀐다)."""
+    out = {"head": None, "clean": {}}
+    try:
+        r = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=20)
+        out["head"] = r.stdout.strip() or None
+        for p in paths:
+            q = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", str(p)], capture_output=True, text=True,
+                               timeout=20)
+            out["clean"][Path(p).name] = (q.returncode == 0 and q.stdout.strip() == "")
+    except Exception as e:
+        out["error"] = f"{type(e).__name__}: {e}"
+    return out
+
+
+def fingerprint_problems(fp, calc_kind):
+    """지문 자체의 문제 (첫 잡이든 아니든). UMA 면 체크포인트가 하나로 정해지고 원장 값과 같아야 한다."""
+    q = []
+    if fp.get("ase") is None:
+        q.append("ASE 판을 못 읽었다")
+    if calc_kind == "uma":
+        s = fp.get("uma_checkpoint_sha256")
+        if not s:
+            q.append("UMA 체크포인트 파일을 못 찾았다 — 해시 없이 시작하지 않는다")
+        elif s.startswith("AMBIGUOUS"):
+            q.append(f"UMA 체크포인트가 여럿이고 해시가 다르다 ({s}) — 어느 것을 쓰는지 정해지지 않는다")
+        elif s != ledger_checkpoint_sha():
+            q.append(f"UMA 체크포인트 sha256 {s[:16]}… ≠ 원장 {CKPT_LEDGER_REL} 의 기준값 — 다른 가중치다")
+        if not fp.get("torch") or not fp.get("fairchem_core"):
+            q.append("torch · fairchem 판을 못 읽었다")
+        tg = fp.get("tools_git") or {}
+        if not tg.get("head") or not tg.get("clean") or not all(tg["clean"].values()):
+            q.append(f"드라이버 · k1 모듈이 커밋된 판이 아니다 ({tg}) — 결과 전 커밋된 도구로만 돈다 (G0)")
+    return q
+
+
+def compare_fingerprint(ref, now):
+    return [f"{k}: 첫 잡 {ref.get(k)!r} ≠ 지금 {now.get(k)!r}" for k in FP_KEYS if ref.get(k) != now.get(k)]
+
+
+def check_or_init_reference(root, fp, first_job=False):
+    """첫 잡 지문과 대조 — 다르면 RefuseStart. 기준 파일은 **첫 잡임을 밝힐 때만** 만든다 (경로 오타로 새 기준이 조용히
+    생기는 길을 막는다)."""
+    p = Path(root) / "k1_env_reference.json"
+    probs = fingerprint_problems(fp, fp.get("calc"))
+    if probs:
+        raise RefuseStart("환경 지문 문제 — " + " · ".join(probs))
+    if p.exists():
+        if first_job:
+            raise RefuseStart(f"{p} 가 이미 있다 — 첫 잡 기준을 다시 만들지 않는다 (기계 · 판을 바꾸려면 새 결정)")
+        ref = json.loads(p.read_text())
+        bad = compare_fingerprint(ref["fingerprint"], fp)
+        if bad:
+            raise RefuseStart("환경 지문이 첫 잡과 다르다 — 시작하지 않는다 (FA Q7): " + " · ".join(bad))
+        return ref
+    if not first_job:
+        raise RefuseStart(f"첫 잡 기준 {p} 가 없다 — 첫 잡이면 --k1_first_job 을 밝힌다 (자동으로 만들지 않는다)")
+    ref = {"fingerprint": fp, "fingerprint_sha256": _sha256_json({k: fp.get(k) for k in FP_KEYS}), "utc": _utc()}
+    _write_json(p, ref)
+    return ref
+
+
+def require_mtk(module=None):
+    """카드 §1b · §3 ①: 설치 판에 IsotropicMTKNPT · MTKNPT 가 없으면 시작하지 않는다 (다른 바로스탯으로 바꾸지 않는다)."""
+    if module is None:
+        try:
+            import ase.md.nose_hoover_chain as module
+        except Exception as e:
+            raise RefuseStart(f"ase.md.nose_hoover_chain 를 못 읽는다 ({type(e).__name__}: {e}) — MTK 없이 시작하지 않는다")
+    missing = [n for n in ("IsotropicMTKNPT", "MTKNPT") if not hasattr(module, n)]
+    if missing:
+        import ase
+        raise RefuseStart(f"ASE {getattr(ase, '__version__', '?')} 에 {missing} 가 없다 — 시작하지 않는다 "
+                          "(바로스탯을 바꾸려면 카드 개정 · Berendsen 금지)")
+    return module.IsotropicMTKNPT, module.MTKNPT
+
+
+# ═══════════════════════════════════════════ ③ 읽기 · 블록 평균 ═════════════════════════════════════════════════
+THERMO_REQUIRED = ("step", "t_ps", "phase", "V_A3", "P_total_GPa", "P_pot_GPa", "T_K", "E_kin_eV")
+
+
+def read_thermo(path):
+    """드라이버의 thermo.csv → 열 dict (숫자 열은 float 배열 · phase 는 문자열 배열). 필수 열이 없으면 StopReadout."""
+    with open(path) as f:
+        head = f.readline().strip().split(",")
+        rows = [ln.rstrip("\n").split(",") for ln in f if ln.strip()]
+    miss = [c for c in THERMO_REQUIRED if c not in head]
+    if miss:
+        raise StopReadout(f"{path}: 필수 열 {miss} 이 없다")
+    cols = {}
+    for j, c in enumerate(head):
+        v = [r[j] if j < len(r) else "nan" for r in rows]
+        cols[c] = np.array(v) if c == "phase" else np.array([float(x) for x in v])
+    st = cols["step"]
+    if len(st) > 1 and np.any(np.diff(st) <= 0):
+        raise StopReadout(f"{path}: step 이 단조 증가가 아니다 (두 런을 이어 붙였거나 기록이 깨졌다)")
+    return cols
+
+
+def prod_rows(th):
+    return th["phase"] == "prod"
+
+
+def block_se(x):
+    """Flyvbjerg–Petersen 블록 변환 + Jonsson (2018) 자동 고원 판정 → 평균 · SE · τ (스텝 단위 g/2).
+    n 이 2 의 거듭제곱이 아니면 단계마다 홀수 끝 하나를 버린다 (FP 원문 방식). 반환 dict · 못 내면 None."""
+    from scipy.stats import chi2
+    x = np.asarray(x, float)
+    if len(x) < 32 or not np.all(np.isfinite(x)):
+        return None
+    mu = float(x.mean())
+    var0 = float(x.var())
+    if var0 <= 0:
+        return {"mean": mu, "se": 0.0, "var": 0.0, "g": 1.0, "level": 0, "n_blocks": len(x), "warn": "분산 0"}
+    lv, y = [], x.copy()
+    while len(y) >= 4:
+        n = len(y)
+        s = float(y.var())
+        gam = float(((y[:-1] - mu) * (y[1:] - mu)).sum() / n)
+        lv.append((n, s, gam))
+        if n % 2:
+            y = y[:-1]
+        y = 0.5 * (y[0::2] + y[1::2])
+    d = len(lv)
+    stat = np.array([n * (g / s) ** 2 if s > 0 else 0.0 for n, s, g in lv])
+    M = np.cumsum(stat[::-1])[::-1]
+    k = d - 1
+    for j in range(d):
+        if M[j] < chi2.ppf(0.99, d - j):
+            k = j
+            break
+    n_k, s_k, _ = lv[k]
+    se = math.sqrt(s_k / (n_k - 1)) if n_k > 1 else float("nan")
+    g = max(1.0, se * se * len(x) / var0)
+    warn = "고원 없음 (Jonsson: 자료가 모자라다) — SE 는 하한" if k >= d - 1 else None
+    return {"mean": mu, "se": se, "var": var0, "g": g, "level": int(k), "n_blocks": int(n_k), "warn": warn}
+
+
+def tau_from_block(b, dt_ps):
+    """적분 자기상관 시간 τ = g·Δt/2 (g = n·SE²/σ² · §3b 의 SE ≈ σ√(2τ/t) 와 같은 정의)."""
+    return None if b is None else 0.5 * b["g"] * dt_ps
+
+
+def read_frames(path):
+    """traj.xyz (extxyz) → symbols, pos (T,N,3), cells (T,3,3), steps (T,)."""
+    from ase.io import iread
+    sym, pos, cells, steps = None, [], [], []
+    for a in iread(str(path), index=":"):
+        s = a.get_chemical_symbols()
+        if sym is None:
+            sym = s
+        elif s != sym:
+            raise StopReadout(f"{path}: 프레임마다 원자 순서 · 종이 다르다")
+        pos.append(a.get_positions())
+        cells.append(a.cell.array.copy())
+        steps.append(int(a.info.get("step", -1)))
+    if not pos:
+        raise StopReadout(f"{path}: 프레임이 없다")
+    return np.array(sym), np.array(pos), np.array(cells), np.array(steps)
+
+
+FRAMEWORK = ("P", "S", "Cl")
+ANIONS = ("S", "Cl")
+MASS = {"Li": 6.94, "P": 30.974, "S": 32.06, "Cl": 35.45}
+
+
+def framework_disp(sym, pos, cells):
+    """프레임 0 기준 변위 (Cartesian) — 분수좌표에서 이어 붙이고 (MIC) 그 프레임 셀을 곱한다 (아핀 셀 변형은 변위가 아니다) ·
+    골격 (P · S · Cl) 질량 중심 이동을 뺀다 (§2 Li 홉 '골격 COM 을 뺀 궤적'). 반환 disp (T,N,3) · 골격 COM 분율 이동 (T,3)."""
+    sym = np.asarray(sym)
+    frac = np.einsum("tnj,tjk->tnk", pos, np.linalg.inv(cells))
+    df = np.diff(frac, axis=0)
+    df -= np.round(df)
+    uw = np.concatenate([frac[:1], frac[:1] + np.cumsum(df, axis=0)], axis=0)
+    ds = uw - uw[:1]
+    fw = np.isin(sym, FRAMEWORK)
+    m = np.array([MASS.get(e, 1.0) for e in sym])[fw]
+    com = (ds[:, fw] * m[None, :, None]).sum(1) / m.sum()
+    ds = ds - com[:, None, :]
+    return np.einsum("tnj,tjk->tnk", ds, cells), com
+
+
+def ps4_fraction(sym, pos, cells, bond=G2["ps_bond_A"]):
+    """(프레임, P) 중 P–S ≤ 2.6 Å 가 정확히 넷인 몫 — 1.000 이어야 한다 (G2 골격)."""
+    sym = np.asarray(sym)
+    iP, iS = np.where(sym == "P")[0], np.where(sym == "S")[0]
+    if len(iP) == 0:
+        return None
+    ok = tot = 0
+    for t in range(len(pos)):
+        inv = np.linalg.inv(cells[t])
+        d = (pos[t][iS][None, :, :] - pos[t][iP][:, None, :]) @ inv
+        d -= np.round(d)
+        r = np.linalg.norm(d @ cells[t], axis=-1)
+        ok += int(((r <= bond).sum(1) == 4).sum())
+        tot += len(iP)
+    return ok / tot
+
+
+def cage_sites(sym0, pos0, cell0):
+    """이상 음이온 틀 (tools/ionic/tetra_site_occupancy.build_frame) 의 '4d' 자리 (= 둘레 P 4 개 · Morgan 4c · Li 케이지 중심)
+    의 분율 좌표. comp1 2×2×2 실측: Li 모두 자기 4d 에서 2.32–2.52 Å · 둘째 4d ≥ 5.09 Å · 케이지마다 6."""
+    sys.path.insert(0, str(REPO / "tools/ionic"))
+    import tetra_site_occupancy as tso
+    fr = tso.build_frame(np.asarray(sym0), np.asarray(pos0, float), np.asarray(cell0, float))
+    by, ideal = fr["labels"]["by_atom"], fr["ideal_anion_frac_by_atom"]
+    f = np.array([ideal[k] for k, v in by.items() if v == "4d"], float)
+    return f, {"n_cages": len(f), "a_A": fr["a_A"], "frame_tool": "tools/ionic/tetra_site_occupancy.py::build_frame"}
+
+
+def cage_index(sym, pos, cells, sites):
+    """프레임마다 Li 의 케이지 (가장 가까운 4d 이상 자리 · 골격 COM 이동을 뺀 분율 좌표 · 그 프레임 셀의 MIC)."""
+    sym = np.asarray(sym)
+    li = np.where(sym == "Li")[0]
+    _, com = framework_disp(sym, pos, cells)
+    out = np.empty((len(pos), len(li)), int)
+    for t in range(len(pos)):
+        f = pos[t][li] @ np.linalg.inv(cells[t]) - com[t]
+        d = sites[None, :, :] - f[:, None, :]
+        d -= np.round(d)
+        r = np.linalg.norm(d @ cells[t], axis=-1)
+        out[t] = r.argmin(1)
+    return out
+
+
+def hop_stats(cage, frame_ps, sustain_ps=HOP["sustain_ps"]):
+    """지속 케이지 사이 홉 (개정 2 Q4): 처음 케이지를 떠나 다른 케이지에 연속 ≥ 2 ps 머문 Li 수 · f_hop = 그 수 / n_Li.
+    케이지 안 48h ↔ 48h 이동은 케이지가 안 바뀌어 세지 않는다 (개정 1 Q5). 이벤트 = 지속 체류 구간 사이의 케이지 바뀜."""
+    nmin = int(math.ceil(sustain_ps / frame_ps - 1e-9))
+    T, n = cage.shape
+    hopped, events, unconfirmed = 0, 0, 0
+    for i in range(n):
+        c = cage[:, i]
+        segs, s = [], 0
+        for t in range(1, T + 1):
+            if t == T or c[t] != c[s]:
+                segs.append((int(c[s]), t - s, t == T))
+                s = t
+        sust = [g for g in segs if g[1] >= nmin]
+        if any(g[0] != c[0] for g in sust):
+            hopped += 1
+        events += sum(1 for a, b in zip(sust, sust[1:]) if a[0] != b[0])
+        if segs and segs[-1][2] and segs[-1][1] < nmin and segs[-1][0] != c[0]:
+            unconfirmed += 1
+    return {"n_li": int(n), "n_hopped_li": int(hopped), "f_hop": hopped / n if n else None, "n_events": int(events),
+            "n_unconfirmed_at_end": int(unconfirmed), "min_frames": nmin, "frame_ps": frame_ps}
+
+
+def hop_flag(T, hs):
+    """333 K ≤ 5 % · 353 K ≤ 10 % — 넘으면 'configuration changed' (빼지 않는다 · 개정 2 Q4). 정수 비교 (192 의 ≤ 9 · ≤ 19)."""
+    lim = HOP["flag_frac"].get(round(float(T), 2))
+    if lim is None or hs is None:
+        return None
+    over = hs["n_hopped_li"] * 100 > round(lim * 100) * hs["n_li"]
+    return "configuration changed" if over else None
+
+
+# ═══════════════════════════════════════════ ④ 런 하나 — 설정 대조 · G2 ═══════════════════════════════════════
+SETTINGS_KEYS = ("ensemble", "T_K", "P_ext_GPa", "dt_fs", "tdamp_fs", "pdamp_fs", "tchain", "pchain", "eq_ps", "prod_ps",
+                 "thermo_fs", "frame_ps", "supercell", "inference_mode", "calc", "friction", "volume_A3")
+
+
+def settings_problems(rec, spec, ref_fp=None):
+    """카드 · 계획과 다른 런은 뺀다 (G0 ⑥): 모드 · dt · 바로스탯 매개변수 · 판 · 열욕 · 길이 · 속도 시드 규칙 · 지문."""
+    q = []
+    rs = rec.get("spec", {})
+    for k in SETTINGS_KEYS:
+        a, b = rs.get(k), spec.get(k)
+        if k == "friction" and spec.get("ensemble") != "langevin_nvt":
+            continue
+        if k == "volume_A3" and b is None:
+            continue
+        if isinstance(b, float) or isinstance(a, float):
+            if not (_fin(a) and _fin(b) and abs(float(a) - float(b)) <= 1e-9 * max(1.0, abs(float(b)))):
+                q.append(f"{k}: 런 {a!r} ≠ 계획 {b!r}")
+        elif a != b:
+            q.append(f"{k}: 런 {a!r} ≠ 계획 {b!r}")
+    dyn = rec.get("dynamics", {}).get("class")
+    if dyn in BERENDSEN_CLASSES:
+        q.append(f"동역학 {dyn} — Berendsen 은 K1 어디에도 쓰지 않는다 (§3 ①)")
+    elif dyn != ENSEMBLE_CLASS.get(spec.get("ensemble")):
+        q.append(f"동역학 클래스 {dyn!r} ≠ 앙상블 {spec.get('ensemble')!r} 의 {ENSEMBLE_CLASS.get(spec.get('ensemble'))!r}")
+    att = int(rec.get("attempt", 1))
+    if rec.get("velocity_seed") != velocity_seed(spec["run_id"], att):
+        q.append("속도 시드가 결정 규칙 (run_id · attempt) 과 다르다")
+    if ref_fp is not None:
+        bad = compare_fingerprint(ref_fp, rec.get("fingerprint", {}))
+        if bad:
+            q.append("환경 지문이 첫 잡과 다르다 — " + " · ".join(bad))
+    if rec.get("plan_sealed_sha256") != spec.get("plan_sealed_sha256"):
+        q.append("런이 다른 봉인 계획으로 돌았다")
+    return q
+
+
+def pressure_column_problem(th, n_atoms):
+    """P_total 열이 정말 운동 항을 포함하는가 — P_total − P_pot = 2E_kin/(3V) (줄마다 · 상대 1e-3). 아니면 문제 문장."""
+    pk = 2.0 * th["E_kin_eV"] / (3.0 * th["V_A3"]) * EV_A3_TO_GPA
+    d = th["P_total_GPa"] - th["P_pot_GPa"]
+    bad = np.abs(d - pk) > 1e-3 * np.maximum(np.abs(pk), 1e-6) + 1e-6
+    if np.any(bad):
+        return (f"P_total − P_pot 이 운동 항 2E_kin/(3V) 와 {int(bad.sum())}/{len(bad)} 줄에서 다르다 — "
+                "압력 열이 운동 항을 빼먹었거나 바뀌었다 (§3 ⑩) · 판정은 총압으로만")
+    return None
+
+
+def _halves(x):
+    h = len(x) // 2
+    return x[:h], x[h:]
+
+
+def stationarity(x):
+    """앞 · 뒤 반 평균 차 ≤ 3 SE_comb (각 반의 블록 SE · 제곱합)."""
+    a, b = _halves(np.asarray(x, float))
+    ba, bb = block_se(a), block_se(b)
+    if ba is None or bb is None:
+        return {"pass": False, "why": "반쪽이 블록 평균에 너무 짧다"}
+    se = math.hypot(ba["se"], bb["se"])
+    d = bb["mean"] - ba["mean"]
+    ok = abs(d) <= G2["stat_nse"] * se if se > 0 else abs(d) == 0
+    return {"pass": bool(ok), "diff": d, "se_comb": se, "nse": (abs(d) / se if se > 0 else None)}
+
+
+def g2_run(th, frames, spec, symbols_order=None):
+    """G2 (런 유효) — 운동 온도 ±1 % · 원소별 ±3 % (생산 구간 시간 평균 · 개정 2) · 정상성 · 압력 · 골격 · NaN · 셀 폭주."""
+    m = prod_rows(th)
+    out = {"criteria": {}}
+    C = out["criteria"]
+    T = float(spec["T_K"])
+    fin = all(np.all(np.isfinite(th[k][m])) for k in ("V_A3", "P_total_GPa", "T_K"))
+    C["finite"] = {"pass": bool(fin)}
+    Tm = float(np.mean(th["T_K"][m]))
+    C["T_kin"] = {"pass": abs(Tm / T - 1) <= G2["T_kin_rel"], "mean_K": Tm}
+    el = {}
+    for c in th:
+        if c.startswith("T_") and c != "T_K":
+            v = float(np.mean(th[c][m]))
+            el[c[2:]] = {"mean_K": v, "pass": abs(v / T - 1) <= G2["T_elem_rel"]}
+    C["T_elements"] = {"pass": bool(el) and all(v["pass"] for v in el.values()), "by_element": el}
+    npt = spec["ensemble"].startswith("npt")
+    if npt:
+        C["stationarity"] = stationarity(np.log(th["V_A3"][m]))
+        C["stationarity"]["series"] = "ln V"
+        bp = block_se(th["P_total_GPa"][m])
+        dP = bp["mean"] - float(spec["P_ext_GPa"]) if bp else float("nan")
+        lim = max(G2["P_nse"] * bp["se"], G2["P_floor_GPa"]) if bp else float("nan")
+        C["pressure"] = {"pass": bool(bp is not None and abs(dP) <= lim), "mean_minus_Pext_GPa": dP, "limit_GPa": lim}
+    else:
+        C["stationarity"] = stationarity(th["P_total_GPa"][m])
+        C["stationarity"]["series"] = "P_total (NVT · Q15)"
+    V = th["V_A3"][m]
+    blow = bool(np.any(np.abs(V / V[0] - 1) > G2["blowup_rel"])) if len(V) else True
+    C["cell_blowup"] = {"pass": not blow}
+    if frames is not None:
+        sym, pos, cells, steps = frames
+        disp, _ = framework_disp(sym, pos, cells)
+        an = np.isin(sym, ANIONS)
+        msd = (disp[:, an] ** 2).sum(-1).mean(-1)
+        ps4 = ps4_fraction(sym, pos, cells)
+        C["framework"] = {"pass": bool(float(msd.max()) < G2["anion_msd_A2"] and ps4 == 1.0),
+                          "anion_msd_max_A2": float(msd.max()), "ps4_fraction": ps4}
+    else:
+        C["framework"] = {"pass": False, "why": "프레임이 없다"}
+    out["pass"] = all(v.get("pass") for v in C.values())
+    return out
+
+
+def summarize_run(run_dir, spec, ref_fp=None, with_hops=True, cage_cache=None):
+    """런 하나 — 설정 대조 · 압력 열 · G2 · 유도값 (⟨V⟩ · SE · τ_V · B_T,fluct · ⟨P⟩ · ⟨σ_dev⟩ · 셀 모양) · 홉."""
+    run_dir = Path(run_dir)
+    rec = json.loads((run_dir / "run.json").read_text())
+    th = read_thermo(run_dir / "thermo.csv")
+    fr = read_frames(run_dir / "traj.xyz")
+    sym, pos, cells, steps = fr
+    eq_steps = int(round(float(spec["eq_ps"]) * 1000.0 / float(spec["dt_fs"])))
+    keep = steps >= eq_steps
+    frames = (sym, pos[keep], cells[keep], steps[keep])
+    m = prod_rows(th)
+    dt_th = float(spec["thermo_fs"]) / 1000.0
+    out = {"run_id": spec["run_id"], "attempt": int(rec.get("attempt", 1)), "group": spec["group"], "T_K": spec["T_K"],
+           "config_id": spec.get("config_id"), "config_sha256": rec.get("config", {}).get("sha256"),
+           "n_atoms": len(sym), "excluded": [], "status": rec.get("status")}
+    out["excluded"] += settings_problems(rec, spec, ref_fp)
+    pp = pressure_column_problem(th, len(sym))
+    if pp:
+        out["excluded"].append(pp)
+    if rec.get("status") != "done":
+        out["excluded"].append(f"런 상태 {rec.get('status')!r} (done 이 아니다)")
+    nprod = int(m.sum())
+    want = int(round(float(spec["prod_ps"]) * 1000.0 / float(spec["thermo_fs"])))
+    if nprod != want:
+        out["excluded"].append(f"생산 thermo 줄 {nprod} ≠ 계획 {want}")
+    out["G2"] = g2_run(th, frames, spec)
+    bV = block_se(th["V_A3"][m])
+    out["V_mean_A3"] = bV["mean"] if bV else None
+    out["se_lnV"] = bV["se"] / bV["mean"] if bV else None
+    out["se_warn"] = bV["warn"] if bV else "블록 평균 불가"
+    out["tau_V_ps"] = tau_from_block(bV, dt_th)
+    out["sigma_V_rel"] = math.sqrt(bV["var"]) / bV["mean"] if bV else None
+    if bV and bV["var"] > 0:
+        out["B_T_fluct_GPa"] = KB_EV * float(spec["T_K"]) * bV["mean"] / bV["var"] * EV_A3_TO_GPA
+    bp = block_se(th["P_total_GPa"][m])
+    out["P_total_mean_GPa"], out["P_total_se_GPa"] = (bp["mean"], bp["se"]) if bp else (None, None)
+    bq = block_se(th["P_pot_GPa"][m])
+    out["P_pot_mean_GPa"] = bq["mean"] if bq else None
+    dev = [c for c in ("sdev_xx", "sdev_yy", "sdev_zz", "sdev_yz", "sdev_xz", "sdev_xy") if c in th]
+    if dev:
+        out["sigma_dev_mean_GPa"] = {c: float(np.mean(th[c][m])) for c in dev}
+    if "a_A" in th:
+        cellpar = {k: (float(np.mean(th[k][m])), (block_se(th[k][m]) or {}).get("se")) for k in
+                   ("a_A", "b_A", "c_A", "alpha_deg", "beta_deg", "gamma_deg") if k in th}
+        out["cellpar_mean_se"] = cellpar
+    if "E_cons_eV" in th and np.all(np.isfinite(th["E_cons_eV"][m])):
+        t = th["t_ps"][m]
+        out["E_cons_drift_eV_per_ps_atom"] = float(np.polyfit(t, th["E_cons_eV"][m], 1)[0]) / len(sym)
+    if with_hops and "Li" in set(sym.tolist()):
+        key = rec.get("config", {}).get("sha256")
+        try:
+            if cage_cache is not None and key in cage_cache:
+                sites = cage_cache[key]
+            else:
+                s0 = read_frames(run_dir / "start.xyz")
+                sites, _ = cage_sites(s0[0], s0[1][0], s0[2][0])
+                if cage_cache is not None:
+                    cage_cache[key] = sites
+            ci = cage_index(*frames[:3], sites)
+            hs = hop_stats(ci, float(spec["frame_ps"]))
+            out["hops"] = hs
+            out["hop_flag"] = hop_flag(spec["T_K"], hs)
+        except Exception as e:                           # 이상 틀을 못 세우면 홉을 '0' 으로 두지 않는다 — 못 셌다고 적는다
+            out["hops"], out["hop_flag"] = None, None
+            out["hops_why"] = f"{type(e).__name__}: {e}"
+            if round(float(spec["T_K"]), 2) in HOP["flag_frac"]:
+                out["excluded"].append(f"333 · 353 K 홉 표지 규칙을 못 본다 (케이지 틀 실패: {out['hops_why'][:80]})")
+    out["usable"] = not out["excluded"] and out["G2"]["pass"]
+    return out
+
+
+# ═══════════════════════════════════════════ ⑤ 파일럿 · 길이 규칙 ═══════════════════════════════════════════════
+def t_prod_rule(tau_V_ps, sigma_V_rel, n_c=len(CONFIGS)):
+    """§3b 길이 규칙 — t_prod = 100 ps 단위 올림 [1.5 × 2τ_V (σ_V/V)² / (n_c σ_target² · 4000 K²)] · 200–600 ps."""
+    raw = 1.5 * 2.0 * tau_V_ps * sigma_V_rel ** 2 / (n_c * SIGMA_TARGET ** 2 * 4000.0)
+    t = math.ceil(raw / TPROD_STEP - 1e-12) * TPROD_STEP
+    return float(min(TPROD_MAX, max(TPROD_MIN, t))), float(raw)
+
+
+def transient_check(lnV, dt_ps, edge_ps=PILOT_EDGE_PS):
+    """개정 2 Q1 — 버림 뒤 첫 20 ps 와 마지막 20 ps 의 ln V 평균 차가 2 SE (각 창 블록 SE · 제곱합) 안이면 '과도 끝'."""
+    n = int(round(edge_ps / dt_ps))
+    a, b = lnV[:n], lnV[-n:]
+    ba, bb = block_se(a), block_se(b)
+    if ba is None or bb is None or len(lnV) < 2 * n:
+        return {"pass": False, "why": "창이 모자라다"}
+    se = math.hypot(ba["se"], bb["se"])
+    d = bb["mean"] - ba["mean"]
+    return {"pass": bool(abs(d) <= 2.0 * se), "nse": abs(d) / se if se > 0 else None}
+
+
+def pilot_readout(run_dir, spec, ref_fp=None):
+    """파일럿 판독 — τ_V · σ_V/⟨V⟩ · 과도 판정 · t_prod 만 (§3b · 카드 G0 ⑦: ⟨V⟩ 를 찍지 않는다 · 온도 하나라 기울기 없음)."""
+    rec = json.loads((Path(run_dir) / "run.json").read_text())
+    th = read_thermo(Path(run_dir) / "thermo.csv")
+    m = prod_rows(th)
+    dt = float(spec["thermo_fs"]) / 1000.0
+    V = th["V_A3"][m]
+    b = block_se(V)
+    if b is None:
+        raise StopReadout("파일럿 생산 구간이 블록 평균에 너무 짧다")
+    tau = tau_from_block(b, dt)
+    srel = math.sqrt(b["var"]) / b["mean"]
+    tp, raw = t_prod_rule(tau, srel)
+    probs = settings_problems(rec, spec, ref_fp) + ([pressure_column_problem(th, 1)] if pressure_column_problem(th, 1) else [])
+    tr = transient_check(np.log(V), dt)
+    return {"run_id": spec["run_id"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],
+            "transient": tr, "t_prod_ps": tp, "t_prod_raw_ps": raw, "settings_problems": probs,
+            "rule": "t_prod = ⌈1.5·2τ_V(σ_V/V)²/(n_c σ²·4000 K²)⌉₁₀₀ · 200–600 ps · 모든 (c, T) 같은 값",
+            "⛔": "파일럿의 ⟨V⟩ 는 이 판독에 없다 (카드 G0 ⑦ · 본 런 맞춤에 안 쓴다 · §6)"}
+
+
+# ═══════════════════════════════════════════ ⑥ 기울기 · 배치 · 곡률 ════════════════════════════════════════════
+def wls_line(x, y, se):
+    """가중 최소제곱 직선 (가중 1/SE²) — 기울기의 SE 는 런 안 오차의 전파다 (맞춤 잔차로 키우지 않는다 · §2 불확도)."""
+    x, y, se = (np.asarray(v, float) for v in (x, y, se))
+    w = 1.0 / se ** 2
+    xb = (w * x).sum() / w.sum()
+    S = (w * (x - xb) ** 2).sum()
+    b = (w * (x - xb) * y).sum() / S
+    a = (w * y).sum() / w.sum()
+    r = (y - a - b * (x - xb)) / se
+    return {"slope": float(b), "se_slope": float(math.sqrt(1.0 / S)), "x_bar": float(xb), "y_bar": float(a),
+            "chi2": float((r ** 2).sum()), "n": int(len(x))}
+
+
+def wls_quad(x, y, se, xc=T_CENTER):
+    """가중 2 차 맞춤 y = a + b(x−x̄) + c(x−x̄)² → (a, b, c) · 공분산 · 표준화 잔차."""
+    x, y, se = (np.asarray(v, float) for v in (x, y, se))
+    X = np.vstack([np.ones_like(x), x - xc, (x - xc) ** 2]).T
+    W = np.diag(1.0 / se ** 2)
+    cov = np.linalg.inv(X.T @ W @ X)
+    p = cov @ X.T @ W @ y
+    r = (y - X @ p) / se
+    return {"a": float(p[0]), "b": float(p[1]), "c": float(p[2]), "se_c": float(math.sqrt(cov[2, 2])),
+            "se_b": float(math.sqrt(cov[1, 1])), "resid_nsig": r.tolist()}
+
+
+def check_pairing(summaries):
+    """짝 설계 (§1b · §6) — 한 배치의 모든 온도가 같은 시작 구조 (sha256) 여야 한다. 깨지면 StopReadout."""
+    by = {}
+    for s in summaries:
+        if s.get("config_id") is None:
+            continue
+        by.setdefault(s["config_id"], set()).add(s.get("config_sha256"))
+    bad = {c: sorted(str(x) for x in v) for c, v in by.items() if len(v) != 1 or None in v}
+    if bad:
+        raise StopReadout(f"배치 짝이 깨졌다 (한 배치가 온도마다 다른 구조) — 판독하지 않는다 (§6): {bad}")
+    return True
+
+
+def alpha_per_config(points):
+    """points = {T: (lnV_mean, se)} (G2 통과 런만) → 창 5 점 중 ≥ 4 일 때 α_c (결측 규칙)."""
+    Ts = [T for T in T_WINDOW if T in points]
+    if len(Ts) < MIN_WINDOW_PASS:
+        return None
+    return wls_line(Ts, [points[T][0] for T in Ts], [points[T][1] for T in Ts])
+
+
+def aggregate(alpha_c):
+    """α̅_V = 배치 평균 · σ_within = √ΣSE²/n_c · σ_between = sd/√n_c · 머리값 σ = max (§2 불확도) · 범위 · 배치별 표 (개정 1 Q4)."""
+    cs = sorted(alpha_c)
+    a = np.array([alpha_c[c]["slope"] for c in cs])
+    s = np.array([alpha_c[c]["se_slope"] for c in cs])
+    n = len(a)
+    sw = float(math.sqrt((s ** 2).sum()) / n)
+    sb = float(np.std(a, ddof=1) / math.sqrt(n)) if n > 1 else float("nan")
+    return {"alpha_bar": float(a.mean()), "sigma_within": sw, "sigma_between": sb,
+            "sigma_head": float(max(sw, sb)) if _fin(sb) else sw, "range": [float(a.min()), float(a.max())],
+            "n_c": n, "table": [{"config": c, "alpha": float(x), "sigma": float(y)} for c, x, y in zip(cs, a, s)]}
+
+
+def g5_check(alpha_c, n_added=0):
+    """G5 — χ² = Σ (α_c − α̅_w)²/SE² (자유도 n_c − 1) · p ≥ 0.01 일치 · 아니면 c4 · c5 → 그래도 '배치 의존' + 머리값 σ = σ_between."""
+    from scipy.stats import chi2
+    a = np.array([v["slope"] for v in alpha_c.values()])
+    s = np.array([v["se_slope"] for v in alpha_c.values()])
+    w = 1.0 / s ** 2
+    aw = (w * a).sum() / w.sum()
+    x2 = float((w * (a - aw) ** 2).sum())
+    p = float(chi2.sf(x2, len(a) - 1))
+    if p >= G5_PMIN:
+        act = "consistent"
+    elif n_added == 0 and len(a) < len(CONFIGS) + len(CONFIGS_EXTRA):
+        act = "add c4 c5 (모든 온도)"
+    else:
+        act = f"configuration dependent (p = {p:.3g}) — 머리값 σ = σ_between"
+    return {"chi2": x2, "dof": len(a) - 1, "p": p, "action": act}
+
+
+def extension_decision(sigma_within, t_prod, n_added=0):
+    """§3b 연장 규칙 — σ_within > 목표면 ① 모든 (c, T) 연장 (최대 600 · 길이 Q13) → ② c4 · c5 → ③ '해상도 부족'."""
+    if sigma_within <= SIGMA_TARGET:
+        return {"action": "none"}
+    if t_prod < TPROD_MAX:
+        new = math.ceil(t_prod * (sigma_within / SIGMA_TARGET) ** 2 / TPROD_STEP - 1e-12) * TPROD_STEP
+        return {"action": "extend", "extend_to_ps": float(min(TPROD_MAX, max(new, t_prod + TPROD_STEP))),
+                "choice": "Q13 scale_to_target (권고 · 미정)"}
+    if n_added == 0:
+        return {"action": "add c4 c5"}
+    return {"action": "resolution insufficient", "label": f"해상도 부족 — σ = {sigma_within:.3g} K⁻¹ 로 기록 · 판정 문장 없음"}
+
+
+def curvature_rule(points_by_c):
+    """7 점 2 차 맞춤 (배치마다) — c̄ · σ_c = max(SE 전파, 배치 흩어짐) (개정 2 Q2) · |c̄| ≥ 2σ_c 일 때만 양 끝 α = b̄ + 2c̄(T − T̄)
+    (개정 1 Q1) · 불연속 의심 (§3 ⑥: 잔차 > 4σ 가 있는 배치 ≥ 2 · Q9)."""
+    fits = {}
+    for c, pts in points_by_c.items():
+        Ts = [T for T in T_ALL if T in pts]
+        if len(Ts) < len(T_ALL):
+            return {"evaluated": False, "why": f"{c}: 7 점이 다 없다 ({len(Ts)})"}
+        fits[c] = wls_quad(Ts, [pts[T][0] for T in Ts], [pts[T][1] for T in Ts])
+    cs = np.array([f["c"] for f in fits.values()])
+    bs = np.array([f["b"] for f in fits.values()])
+    se = np.array([f["se_c"] for f in fits.values()])
+    n = len(cs)
+    s_prop = math.sqrt((se ** 2).sum()) / n
+    s_betw = float(np.std(cs, ddof=1) / math.sqrt(n)) if n > 1 else 0.0
+    sc = max(s_prop, s_betw)
+    cbar, bbar = float(cs.mean()), float(bs.mean())
+    out = {"evaluated": True, "c_bar": cbar, "sigma_c": sc, "b_bar": bbar,
+           "configs_with_resid_gt4": sorted(c for c, f in fits.items()
+                                           if max(abs(r) for r in f["resid_nsig"]) > CURV["resid_nsig"])}
+    out["discontinuity_suspected"] = len(out["configs_with_resid_gt4"]) >= CURV["resid_n_configs"]
+    if abs(cbar) >= CURV["c_nsig"] * sc:
+        out["alpha_ends"] = {_tkey(T): bbar + 2.0 * cbar * (T - T_CENTER) for T in (253.15, 333.15)}
+    else:
+        out["alpha_ends"] = None
+        out["sentence"] = "창 안 α 의 온도 변화는 이 해상도로 판정 안 함"
+    return out
+
+
+# ═══════════════════════════════════════════ ⑦ 게이트 G1 · G-mode · G3 · G6 · G7 · C4 · C5 ═══════════════════════
+def eos_scales_from_ledger():
+    """eos.json comp1_v3 data_source 의 'v{096,…}' → 부피 비 8 개 (G1 '같은 부피 8 점'). 꼴이 다르면 멈춘다."""
+    d = json.loads((REPO / EOS_LEDGER_REL).read_text())
+    e = [r for r in d["results"] if r.get("id") == "comp1_v3"]
+    if len(e) != 1:
+        raise StopReadout("eos.json 에 comp1_v3 가 하나가 아니다")
+    return parse_eos_scales(e[0]["data_source"]), e[0]
+
+
+def parse_eos_scales(src):
+    m = re.search(r"v\{([0-9,]+)\}", src)
+    if not m:
+        raise StopReadout(f"data_source 에서 부피 목록을 못 읽었다: {src!r}")
+    sc = [int(x) / 100.0 for x in m.group(1).split(",")]
+    if len(sc) != 8 or sorted(sc) != sc:
+        raise StopReadout(f"부피 목록이 8 개 오름차순이 아니다: {sc}")
+    return sc
+
+
+def g1_check(points, dft=None):
+    """G1 — UMA EOS (셀 고정 이온 이완 8 점) 를 같은 맞춤기 (tools/modelc_v3/fit_bm_eos.fit_bm3) 로 → DFT comp1_v3 와
+    |V₀ 비 − 1| ≤ 1 % · |B₀ 비 − 1| ≤ 20 % · |ΔB′| ≤ 1.5. 이완 미수렴 점이 있으면 판정 불가 (값을 안 낸다)."""
+    sys.path.insert(0, str(REPO / "tools/modelc_v3"))
+    import fit_bm_eos
+    if dft is None:
+        _, dft = eos_scales_from_ledger()
+    bad = [p for p in points if not p.get("converged")]
+    if bad:
+        return {"pass": None, "why": f"이완 미수렴 {len(bad)} 점 — G1 판정 불가 (MD 를 던지지 않는다)"}
+    V = np.array([p["V_A3"] for p in points])
+    E = np.array([p["E_eV"] for p in points])
+    fit = fit_bm_eos.fit_bm3(V, E)
+    r = {"V0": fit["V0_A3"] / dft["V0_A3"] - 1, "B0": fit["B0_GPa"] / dft["B0_GPa"] - 1, "B0p": fit["B0_prime"] - dft["B0_prime"]}
+    ok = abs(r["V0"]) <= G1["V0_rel"] and abs(r["B0"]) <= G1["B0_rel"] and abs(r["B0p"]) <= G1["B0p_abs"]
+    return {"pass": bool(ok), "uma_fit": fit, "dft": {k: dft[k] for k in ("V0_A3", "B0_GPa", "B0_prime")},
+            "rel_or_abs_diff": r, "thresholds": G1, "B_ratio_uma_over_dft": fit["B0_GPa"] / dft["B0_GPa"]}
+
+
+def gmode_decide(rows):
+    """G-mode — 같은 좌표의 turbo − default 퍼텐셜 압력 차만 받는다 (P · V 는 받지 않는다). 두 끝 (253 · 333 NVT) 평균 차
+    ≤ 0.002 GPa 이고 모든 프레임 |ΔP| ≤ 0.01 GPa 면 turbo · 아니면 default. 그룹마다 프레임 10 개여야 한다."""
+    g = {}
+    for r in rows:
+        if set(r) - {"group", "frame", "dP_mode_GPa"}:
+            raise StopReadout("G-mode 입력에 ΔP_mode 밖의 열이 있다 (P · V 를 판독기에 넣지 않는다)")
+        g.setdefault(r["group"], []).append(float(r["dP_mode_GPa"]))
+    need = ("nvt_T253.15", "nvt_T333.15", "pilot")
+    miss = [k for k in need if len(g.get(k, [])) != GMODE["n_frames_each"]]
+    if miss:
+        return {"mode": None, "why": f"그룹 {miss} 의 프레임이 {GMODE['n_frames_each']} 개가 아니다"}
+    d_end = abs(np.mean(g["nvt_T333.15"]) - np.mean(g["nvt_T253.15"]))
+    mx = max(abs(x) for v in g.values() for x in v)
+    ok = d_end <= GMODE["end_diff_GPa"] and mx <= GMODE["max_abs_GPa"]
+    return {"mode": "turbo" if ok else "default", "end_mean_diff_GPa": float(d_end), "max_abs_GPa": float(mx),
+            "thresholds": {k: GMODE[k] for k in ("end_diff_GPa", "max_abs_GPa")}}
+
+
+def g3_check(B_fluct, V_plus, se_plus, V_minus, se_minus, dP=0.4):
+    """G3 — B_T,resp = −⟨V⟩ ΔP/Δ⟨V⟩ (C1 ±0.2 GPa) · |B_fluct/B_resp − 1| ≤ 0.20. 못 지나면 오차는 블록 평균만 · 머리값은 G6 필수."""
+    dV = V_plus - V_minus
+    Vm = 0.5 * (V_plus + V_minus)
+    B = -Vm * dP / dV
+    sB = abs(B) * math.hypot(se_plus, se_minus) / abs(dV)
+    rel = B_fluct / B - 1.0
+    return {"pass": bool(abs(rel) <= G3_REL), "B_resp_GPa": float(B), "B_resp_se_GPa": float(sB),
+            "B_fluct_GPa": float(B_fluct), "rel": float(rel),
+            "if_fail": "MTK 요동을 믿지 않는다 → 오차는 블록 평균만 · 머리값은 G6 이 지나야만"}
+
+
+def g6_check(alpha_npt, se_npt, P253, se253, P333, se333, Pp, sep, Pm, sem, V):
+    """G6 — α_NVT = (∂⟨P⟩/∂T)_V / B_T · B_T = −V ∂⟨P⟩/∂V (293 K · V(1 ± 0.01)) · 중심 V = ⟨V⟩_NPT(293 K) (개정 1 Q2).
+    |α_NPT(c1) − α_NVT(c1)| ≤ 2σ_comb 아니면 α̅_V 를 내지 않는다."""
+    dPdT = (P333 - P253) / (333.15 - 253.15)
+    s_dPdT = math.hypot(se253, se333) / 80.0
+    B = -(Pp - Pm) / 0.02
+    sB = math.hypot(sep, sem) / 0.02
+    a = dPdT / B
+    sa = abs(a) * math.hypot(s_dPdT / abs(dPdT) if dPdT else float("inf"), sB / abs(B))
+    sc = math.hypot(se_npt, sa)
+    return {"pass": bool(abs(alpha_npt - a) <= 2.0 * sc), "alpha_NVT": a, "sigma_NVT": sa, "B_T_NVT_GPa": B,
+            "B_T_NVT_se_GPa": sB, "sigma_comb": sc, "volume_A3": V}
+
+
+def g7_check(lnV253, se253, lnV333, se333, alpha_bar, sigma_head):
+    """G7 — α(3×3×3) 두 점 기울기 대 2×2×2 α̅_V (σ_between 포함 · 개정 1 Q8) · 2σ_comb 밖이면 '크기 미수렴' 표지."""
+    a3 = (lnV333 - lnV253) / 80.0
+    s3 = math.hypot(se253, se333) / 80.0
+    sc = math.hypot(s3, sigma_head)
+    ok = abs(a3 - alpha_bar) <= 2.0 * sc
+    return {"pass": bool(ok), "alpha_3x3x3": a3, "sigma_3x3x3": s3, "sigma_comb": sc,
+            "label": None if ok else "크기 미수렴 (size not converged)"}
+
+
+def c5_check(lnV_dt1, se1, lnV_dt2, se2, drift_dt1=None, drift_dt2=None):
+    """C5 (dt) — 353 K ⟨V⟩ 차 ≤ 2σ_comb (개정 1 Q8) · 확장 해밀토니안 드리프트 기록 (개정 1 Q2). 못 지나면 dt 1 fs 로 카드 개정."""
+    sc = math.hypot(se1, se2)
+    ok = abs(lnV_dt1 - lnV_dt2) <= 2.0 * sc
+    return {"pass": bool(ok), "dlnV": lnV_dt1 - lnV_dt2, "sigma_comb": sc, "E_cons_drift_dt1": drift_dt1,
+            "E_cons_drift_dt2": drift_dt2, "if_fail": "dt 1 fs 로 카드 개정 (모든 런을 다시) — 이 카드의 머리값 없음"}
+
+
+def flex_cell_check(flex, iso):
+    """C4 유연 셀 (개정 1 Q3 · 개정 2 Q5) — 각 |θ − 90°| > 1.5° · 축 비등방 > 1.5 % · |V_flex − V_iso|/V_iso > 1.0 % 를
+    각각 '문턱 초과가 2σ 유의' 일 때만 넘은 것으로 · 하나라도 넘으면 보고량 이름 바꿈 · 파국 (PS₄ 깨짐 또는 |ΔV|/V > 5 %) 만 머리값 보류."""
+    cp = flex["cellpar_mean_se"]
+    exc = {}
+    for k in ("alpha_deg", "beta_deg", "gamma_deg"):
+        m, se = cp[k]
+        exc[k] = (abs(m - 90.0) - FLEX["angle_deg"]) > FLEX["nsig"] * (se or 0.0)
+    L = {k: cp[k] for k in ("a_A", "b_A", "c_A")}
+    ms = [v[0] for v in L.values()]
+    i_max, i_min = int(np.argmax(ms)), int(np.argmin(ms))
+    ses = [v[1] or 0.0 for v in L.values()]
+    an = (ms[i_max] - ms[i_min]) / np.mean(ms)
+    san = math.hypot(ses[i_max], ses[i_min]) / np.mean(ms)
+    exc["axis_anisotropy"] = (an - FLEX["aniso_rel"]) > FLEX["nsig"] * san
+    dv = (flex["V_mean_A3"] - iso["V_mean_A3"]) / iso["V_mean_A3"]
+    sdv = math.hypot(flex["se_lnV"], iso["se_lnV"])
+    exc["volume"] = (abs(dv) - FLEX["vol_rel"]) > FLEX["nsig"] * sdv
+    branch = not flex["G2"]["criteria"]["stationarity"]["pass"]       # '다른 가지로 빠짐' = 부피 계단 (정상성 실패)
+    exc["other_branch"] = bool(branch)
+    ps4 = flex["G2"]["criteria"]["framework"].get("ps4_fraction")
+    catastrophic = (ps4 is not None and ps4 < 1.0) or abs(dv) > FLEX["catastrophic_vol_rel"]
+    renamed = any(exc.values())
+    return {"exceeded": {k: bool(v) for k, v in exc.items()}, "axis_anisotropy": float(an), "dV_rel": float(dv),
+            "renamed": bool(renamed), "catastrophic": bool(catastrophic),
+            "name": ("모양 제약 정렬 모델 α̅_V,iso (정육면체 계량 불안정)" if renamed else "α̅_V"),
+            "headline_withheld": bool(catastrophic)}
+
+
+# ═══════════════════════════════════════════ ⑧ G8 ══════════════════════════════════════════════════════════════
+def g8_grid(t_prod_start_ps, prod_ps, tau_V_ps, M):
+    """스냅숏 시각 (Q17 권고) — 간격 Δ = max(5 ps, 2τ_V 를 0.5 ps 로 올림) 격자에서 M 개 (M = 20 이면 짝수 번째) · 탐침 = 8 번째마다."""
+    step = max(5.0, math.ceil(2.0 * tau_V_ps / FRAME_PS - 1e-12) * FRAME_PS)
+    grid = [t_prod_start_ps + step * (k + 1) for k in range(int(prod_ps // step))]
+    if M == G8["M_max"]:
+        pick = grid[:M]
+    else:
+        pick = grid[0:2 * M:2]
+    probe = grid[0:40:8]
+    return {"spacing_ps": step, "times_ps": pick, "probe_times_ps": probe, "enough": len(pick) >= M}
+
+
+def g8_choose_M(probe_dP_by_T):
+    """다섯 장 탐침 → n = ⌈2s²/(0.0087 GPa)²⌉ 로 20 과 40 중 고른다 (개정 2 Q3)."""
+    n = max(math.ceil(2.0 * np.var(v, ddof=1) / G8["dP_target_GPa"] ** 2) for v in probe_dP_by_T.values())
+    return G8["M_min"] if n <= G8["M_min"] else G8["M_max"]
+
+
+def g8_dft_input(template_text, atoms, prefix):
+    """runs/static_ab/a/scf.in 승계 — prefix · CELL_PARAMETERS · ATOMIC_POSITIONS 만 바꾼다 (나머지 바이트 그대로 · 점마다 같은 설정)."""
+    lines = template_text.splitlines()
+    out, i = [], 0
+    while i < len(lines):
+        ln = lines[i]
+        if re.match(r"\s*prefix\s*=", ln):
+            out.append(f"    prefix      = '{prefix}'")
+        elif ln.strip().startswith("CELL_PARAMETERS"):
+            out.append("CELL_PARAMETERS angstrom")
+            out += ["   " + "  ".join(f"{x:.10f}" for x in row) for row in atoms.cell.array]
+            i += 3
+        elif ln.strip().startswith("ATOMIC_POSITIONS"):
+            out.append("ATOMIC_POSITIONS crystal")
+            nat = len(atoms)
+            for s, f in zip(atoms.get_chemical_symbols(), atoms.get_scaled_positions(wrap=False)):
+                out.append(f"  {s}  {f[0]:.10f}  {f[1]:.10f}  {f[2]:.10f}")
+            i += nat
+        else:
+            out.append(ln)
+        i += 1
+    return "\n".join(out) + "\n"
+
+
+def _settings_part(scf_text):
+    """구조 · prefix 를 뺀 입력 (점마다 같아야 하는 부분)."""
+    keep, skip = [], 0
+    lines = scf_text.splitlines()
+    nat = int(re.search(r"nat\s*=\s*(\d+)", scf_text).group(1))
+    for ln in lines:
+        if skip:
+            skip -= 1
+            continue
+        if re.match(r"\s*prefix\s*=", ln):
+            continue
+        if ln.strip().startswith("CELL_PARAMETERS"):
+            skip = 3
+            continue
+        if ln.strip().startswith("ATOMIC_POSITIONS"):
+            skip = nat
+            continue
+        keep.append(ln.rstrip())
+    return "\n".join(keep)
+
+
+def g8_table(rows_uma, dft_dirs, template_text):
+    """G8 표 — (UMA 스냅숏 행: T · step · t_ps · P_pot · E_pot · 좌표) 과 그 점의 QE 출력 (scf.in · scf.out). 설정이 템플릿과
+    다르거나 좌표가 다르면 멈춘다 (같은 좌표 · 점마다 같은 설정). QE 판독은 tools/doping/generate_dft_inputs.py 의 파서."""
+    sys.path.insert(0, str(REPO / "tools/doping"))
+    from generate_dft_inputs import parse_pw_out, parse_pw_stress
+    ref = _settings_part(template_text)
+    table = []
+    for r, d in zip(rows_uma, dft_dirs):
+        d = Path(d)
+        sin = (d / "scf.in").read_text()
+        if _settings_part(sin) != ref:
+            raise StopReadout(f"{d}: scf.in 설정이 승계 템플릿과 다르다 — 점마다 다른 설정 금지 (§4 G8)")
+        fr = re.findall(r"^\s*([A-Z][a-z]?)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*$",
+                        sin.split("ATOMIC_POSITIONS")[1], re.M)
+        f = np.array([[float(a), float(b), float(c)] for _, a, b, c in fr])
+        cell = np.array(r["cell"], float)
+        dpos = (f @ cell) - np.array(r["positions"], float)
+        if f.shape != np.array(r["positions"]).shape or np.abs(dpos).max() > 1e-6:
+            raise StopReadout(f"{d}: DFT 좌표가 UMA 스냅숏과 다르다 (같은 좌표의 퍼텐셜 압력끼리 · 회신 BR Q4)")
+        txt = (d / "scf.out").read_text(errors="replace")
+        E, _, flags = parse_pw_out(txt)
+        if not (flags["converged"] and flags["job_done"]):
+            raise StopReadout(f"{d}: SCF 미수렴 또는 미완 — 모든 점을 같은 다른 설정으로 다시 봉인한다 (§4 G8)")
+        P = parse_pw_stress(txt)["P_GPa"]
+        table.append({"T_K": r["T_K"], "t_ps": r["t_ps"], "step": r["step"], "P_uma_pot_GPa": r["P_pot_GPa"],
+                      "U_uma_eV": r["E_pot_eV"], "P_dft_GPa": P, "U_dft_eV": E})
+    return table
+
+
+def g8_evaluate(table, B_T_GPa, tau_V_by_T=None, seed=None, n_boot=G8["n_boot"]):
+    """G8 — δ⟨P⟩(T) = ⟨ΔP⟩_UMA − β Cov_UMA(P_UMA,pot, ΔU) (개정 1 Q7 · 두 항 따로 · 합쳐) · σ(βΔU) 겹침 진단 ·
+    δα = [δP(333) − δP(253)]/(80 K · B_T) · 2σ = 부트스트랩 (1000 · 시드 고정 · 개정 2 Q3) · 이름표 (개정 2 Q1 · Q1 선택)."""
+    seed = int(hashlib.sha256((DECISION_ID + "|G8").encode()).hexdigest()[:8], 16) if seed is None else seed
+    byT = {}
+    for r in table:
+        byT.setdefault(round(float(r["T_K"]), 2), []).append(r)
+    if sorted(byT) != [253.15, 333.15]:
+        return {"label": None, "why": f"온도가 253.15 · 333.15 둘이 아니다 ({sorted(byT)})"}
+    out = {"per_T": {}}
+    arrs = {}
+    for T, rs in byT.items():
+        rs = sorted(rs, key=lambda x: x["t_ps"])
+        if len(rs) < G8["M_min"]:
+            return {"label": None, "why": f"{T} K 스냅숏 {len(rs)} < {G8['M_min']} (개정 2 Q3)"}
+        t = np.array([x["t_ps"] for x in rs])
+        sp = float(np.min(np.diff(t)))
+        need = max(G8["spacing_min_ps"], 2.0 * (tau_V_by_T or {}).get(T, 0.0))
+        if sp + 1e-9 < need:
+            return {"label": None, "why": f"{T} K 스냅숏 간격 {sp} ps < {need} ps (≥ 2τ_V · 적어도 4 ps)"}
+        P = np.array([x["P_uma_pot_GPa"] for x in rs])
+        dP = np.array([x["P_dft_GPa"] - x["P_uma_pot_GPa"] for x in rs])
+        dU = np.array([x["U_dft_eV"] - x["U_uma_eV"] for x in rs])
+        arrs[T] = (P, dP, dU)
+    beta = {T: 1.0 / (KB_EV * T) for T in arrs}
+
+    def dpress(T, idx=None):
+        P, dP, dU = arrs[T]
+        if idx is not None:
+            P, dP, dU = P[idx], dP[idx], dU[idx]
+        cov = float(np.cov(P, dU, ddof=1)[0, 1])
+        return float(dP.mean()), -beta[T] * cov
+
+    for T in arrs:
+        t1, t2 = dpress(T)
+        out["per_T"][_tkey(T)] = {"M": len(arrs[T][0]), "mean_dP_GPa": t1, "cov_term_GPa": t2, "delta_P_GPa": t1 + t2,
+                                  "sigma_beta_dU": float(beta[T] * np.std(arrs[T][2], ddof=1))}
+    d = lambda a, b: (a - b) / (80.0 * B_T_GPa)
+    lo, hi = out["per_T"]["T253.15"], out["per_T"]["T333.15"]
+    da = d(hi["delta_P_GPa"], lo["delta_P_GPa"])
+    out["delta_alpha"] = da
+    out["delta_alpha_no_cov"] = d(hi["mean_dP_GPa"], lo["mean_dP_GPa"])
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(int(n_boot)):
+        v = {}
+        for T in arrs:
+            idx = rng.integers(0, len(arrs[T][0]), len(arrs[T][0]))
+            a, b = dpress(T, idx)
+            v[T] = a + b
+        boots.append(d(v[333.15], v[253.15]))
+    s = float(np.std(boots, ddof=1))
+    out.update({"sigma_boot": s, "two_sigma": 2.0 * s, "n_boot": int(n_boot), "boot_seed": seed, "B_T_GPa": B_T_GPa,
+                "B_T_choice": "Q2 " + OPEN_CHOICES["Q2_g8_bulk_modulus"]["value"] + " (권고 · 미정)"})
+    thr = G8["thr_K"]
+    over = max(v["sigma_beta_dU"] for v in out["per_T"].values()) > G8["overlap_max"]
+    if over:
+        out["label"] = "non-perturbative mismatch (inconclusive · 1 차 검사 불가)"
+    elif abs(da) > thr:
+        out["label"] = "G8 fail (UMA bias exceeds threshold)"
+        out["significant_beyond_2sigma"] = bool(abs(da) - 2.0 * s > thr)
+    elif 2.0 * s <= thr:
+        out["label"] = "DFT 응력 대조 해상도 안 (within DFT stress-check resolution)"
+    else:
+        out["label"] = "DFT 대조 해상도 부족 (DFT check resolution insufficient)"
+    return out
+
+
+# ═══════════════════════════════════════════ ⑨ G9 R(T) ═════════════════════════════════════════════════════════
+def g9_evaluate(D_minus, D0, D_plus, q_list, V0, symbols, temps=T_ALL, framework_w=None):
+    """R(T) = Σ γ_i c_V,i / (k_B Σ γ_i) — γ_i = −(V/2ω_i²) e_i† [(D(1.01V₀) − D(0.99V₀))/(0.02 V₀)] e_i (개정 1 Q6 · 순번 짝짓기
+    안 함) · D = M^{-1/2} Φ M^{-1/2} (질량 가중 · 개정 2) · Γ 의 병진 셋을 뺀다 · 허수 (> 0.3 THz) 비율 > 1 % 이거나 골격
+    (P · S · Cl) 허수 모드 하나라도 있으면 R 미정의. 입력 D 는 q 마다 (3N×3N 복소 · eV/Å²/amu)."""
+    framework_w = OPEN_CHOICES["Q10_g9_framework_mode"]["value"] if framework_w is None else framework_w
+    sym = np.repeat(np.asarray(symbols), 3)
+    fw = np.isin(sym, FRAMEWORK)
+    gam, nu, n_imag, n_soft, fw_imag, n_tot = [], [], 0, 0, 0, 0
+    for q, Dm, Dc, Dp in zip(q_list, D_minus, D0, D_plus):
+        lam, E = np.linalg.eigh(np.asarray(Dc))
+        dD = (np.asarray(Dp) - np.asarray(Dm)) / 0.02 / V0
+        is_gamma = np.allclose(q, 0.0)
+        order = np.argsort(np.abs(lam))
+        skip = set(order[:3].tolist()) if is_gamma else set()
+        for i in range(len(lam)):
+            if i in skip:
+                continue
+            n_tot += 1
+            f = math.copysign(math.sqrt(abs(lam[i])), lam[i]) * THZ_PER_SQRT_EV_A2_AMU
+            if lam[i] < 0:
+                if abs(f) > G9["imag_THz"]:
+                    n_imag += 1
+                    if float((np.abs(E[fw, i]) ** 2).sum()) > framework_w:
+                        fw_imag += 1
+                else:
+                    n_soft += 1
+                continue
+            e = E[:, i]
+            dl = float(np.real(np.conj(e) @ dD @ e))
+            gam.append(-V0 / (2.0 * lam[i]) * dl)
+            nu.append(f)
+    gam, nu = np.array(gam), np.array(nu)
+    frac = n_imag / n_tot if n_tot else 1.0
+    out = {"n_modes": n_tot, "n_imag": n_imag, "imag_fraction": frac, "n_soft_excluded": n_soft,
+           "n_framework_imag": fw_imag, "gamma_mean": float(gam.mean()) if len(gam) else None}
+    if frac > G9["imag_frac_max"] or fw_imag > 0:
+        out.update({"R": None, "defined": False,
+                    "why": f"허수 비율 {frac:.3%} (> 1 %?) · 골격 허수 {fw_imag} — R(T) 미정의 (개정 1 Q6)"})
+        return out
+    sg = gam.sum()
+    R = {}
+    for T in temps:
+        x = H_EV_PER_THZ * nu / (KB_EV * T)
+        cv = x ** 2 * np.exp(x) / np.expm1(x) ** 2
+        R[_tkey(T)] = float((gam * cv).sum() / sg) if sg != 0 else None
+    out.update({"R": R, "defined": True})
+    r253 = R.get("T253.15")
+    out["cold_caveat"] = ("고전 MD 는 차가운 끝에서 α 를 약 1/R 배 과대평가할 수 있다 (UMA QHA 어림)"
+                          if r253 is not None and r253 < G9["R_cold_min"] else None)
+    return out
+
+
+# ═══════════════════════════════════════════ ⑩ 캠페인 판독 · 잠정 기록 ════════════════════════════════════════════
+READOUT_TOOLS = (SELF_REL, DRIVER_REL, "tools/modelc_v3/fit_bm_eos.py", "tools/ionic/tetra_site_occupancy.py",
+                 "tools/ionic/aimd_jump_stats.py", "tools/doping/generate_dft_inputs.py")
+
+
+def readout_tool_shas():
+    """판독이 읽는 도구들의 sha256 (판독 도구를 결과 뒤에 고치면 과거 판독을 재현해야 한다 · §6)."""
+    return {r: (_sha256_file(REPO / r) if (REPO / r).exists() else None) for r in READOUT_TOOLS}
+
+
+def canonical_path_guard(path):
+    """정본 레지스트리 (canonical_registry.json) 경로면 StopReadout — 쓰기 전에 부른다 (개정 2 Q6)."""
+    p = Path(path).resolve()
+    if p.name == "canonical_registry.json" or p == (REPO / "db/properties/canonical_registry.json").resolve():
+        raise StopReadout("정본 레지스트리에는 쓰지 않는다 — 런로그 (잠정 기록) 에만 (개정 2 Q6)")
+    return p
+
+
+def write_provisional(path, rec):
+    """잠정 기록만 쓴다 — 정본 레지스트리에는 쓰지 않는다 (개정 2 Q6). citable false · provisional 을 늘 박는다."""
+    p = canonical_path_guard(path)
+    rec = dict(rec)
+    rec["citable"] = False
+    rec["provisional"] = True
+    _write_json(p, rec)
+    return p
+
+
+def campaign_readout(root, plan, summaries, extras=None, ref_fp=None):
+    """판독 한 번 (§8 5) — 짝 · 결측 · α_c · 집계 · G3–G9 · 홉 표지 · 유연 셀 · dt · 곡률 · 상한 멈춤 규칙 → 기록 dict.
+    summaries = summarize_run() 결과 목록 (재시도 포함) · extras = {g1, gmode, g8, g9, B_T_for_g8}."""
+    extras = extras or {}
+    rows = read_ledger(root)
+    rec = {"schema": "k1_readout/v1", "card": CARD_REL, "decision": DECISION_ID, "plan_sealed_sha256": plan["sealed_sha256"],
+           "utc": _utc(), "tags": list(TAGS), "open_choices_pending": sorted(OPEN_CHOICES), "flags": [], "headline": None,
+           "withheld_because": [], "tool_sha256": readout_tool_shas()}
+    check_pairing(summaries)
+    use = {}                                             # run_id → 쓸 수 있는 요약 (재시도면 나중 시도)
+    stat_fail = {}
+    for s in sorted(summaries, key=lambda x: int(x.get("attempt", 1))):
+        if s["group"] in ("main", "outer") and not s["G2"]["criteria"].get("stationarity", {}).get("pass", True):
+            stat_fail.setdefault((s.get("config_id"), round(float(s["T_K"]), 2)), set()).add(s["attempt"])
+        if s["usable"]:
+            use[s["run_id"]] = s
+        if s.get("hop_flag"):
+            rec["flags"].append({"run_id": s["run_id"], "flag": s["hop_flag"], "f_hop": s["hops"]["f_hop"]})
+        if s.get("hops_why"):
+            rec["flags"].append({"run_id": s["run_id"], "flag": "홉을 못 셌다", "why": s["hops_why"]})
+    rec["excluded_runs"] = [{"run_id": s["run_id"], "attempt": s["attempt"], "why": s["excluded"] or ["G2"]}
+                            for s in summaries if not s["usable"]]
+    main = {k: v for k, v in use.items() if v["group"] in ("main", "outer")}
+    cfgs = sorted({v["config_id"] for v in main.values()})
+    pts = {c: {round(float(v["T_K"]), 2): (math.log(v["V_mean_A3"]), v["se_lnV"]) for v in main.values() if v["config_id"] == c}
+           for c in cfgs}
+    # 결측 규칙 · §3 ⑦ 정상성
+    for T in T_WINDOW:
+        miss = [c for c in cfgs if T not in pts[c]]
+        if len(miss) >= 2:
+            rec["withheld_because"].append(f"창 {T} K 가 배치 {miss} 에서 G2 를 못 지났다 (결측 규칙)")
+        st = [c for c in cfgs if (c, T) in stat_fail]
+        if len(st) >= 2:
+            rec["withheld_because"].append(f"창 {T} K 정상성이 배치 {st} 에서 떨어졌다 (§3 ⑦ · Q8 모든 시도)")
+    ac = {c: a for c in cfgs if (a := alpha_per_config(pts[c])) is not None}
+    rec["alpha_by_config"] = {c: {"alpha": a["slope"], "sigma": a["se_slope"], "n_points": a["n"]} for c, a in ac.items()}
+    blk1 = block1_complete(plan, rows)
+    stop = Path(root) / "k1_stop.json"
+    capped = stop.exists()
+    rec["cap"] = {"stopped": capped, "block1_complete": blk1, "cumulative_gpu_h": cumulative_gpu_h(rows),
+                  "cap_gpu_h": plan["sealed"]["cap_gpu_h"]}
+    g6_done = all(run_state(rows, i) == "done" for i in stop_order_ids(plan) if i.startswith("c2_"))
+    g8_done = run_state(rows, "g8_dft") == "done" and "g8" in extras
+    if capped and not blk1:
+        rec["withheld_because"].append("상한으로 멈춤 순서 ① 이 끝나기 전에 멈췄다 — α̅_V 를 내지 않는다 (§4c)")
+        rec["incomplete_provisional"] = {"label": "미완결 · 잠정 (비준 불가 · 머리값 아님)",
+                                         "G6_done": g6_done, "G8_done": g8_done,
+                                         "alpha_by_config": rec.pop("alpha_by_config")}
+        return rec
+    if len(ac) < len(CONFIGS):
+        rec["withheld_because"].append(f"α_c 가 배치 {len(ac)} 개에서만 나왔다 (≥ {len(CONFIGS)} 필요 · §9)")
+        return rec
+    agg = aggregate(ac)
+    rec["aggregate"] = agg
+    g5 = g5_check(ac, n_added=len(latest_decision(plan, "add_configs") or []))
+    rec["G5"] = g5
+    if g5["action"].startswith("add"):
+        rec["withheld_because"].append("G5 불일치 — c4 · c5 를 모든 온도에 더한다 (결과 전 규칙)")
+    sigma = agg["sigma_between"] if g5["action"].startswith("configuration dependent") else agg["sigma_head"]
+    if g5["action"].startswith("configuration dependent"):
+        rec["flags"].append({"flag": g5["action"]})
+    tp = latest_decision(plan, "t_prod_ps") or TPROD_MIN
+    ext = extension_decision(agg["sigma_within"], max(tp, latest_decision(plan, "extend_to_ps") or 0),
+                             n_added=len(latest_decision(plan, "add_configs") or []))
+    rec["extension"] = ext
+    if ext["action"] in ("extend", "add c4 c5"):
+        rec["withheld_because"].append(f"연장 규칙 발동 ({ext['action']}) — 생산 뒤 σ_within > 목표")
+    rec["G4"] = {"pass": sigma <= SIGMA_TARGET, "sigma": sigma,
+                 "label": None if sigma <= SIGMA_TARGET else "해상도 부족 (resolution insufficient)"}
+    # G3 · G6 · G7 · C4 · C5 · 곡률 · G8 · G9 · G1 · G-mode
+    m293 = use.get(f"main_c1_{_tkey(T_CENTER)}")
+    c1p = use.get(f"c1_c1_{_tkey(T_CENTER)}_P+0.20")
+    c1m = use.get(f"c1_c1_{_tkey(T_CENTER)}_P-0.20")
+    if m293 and c1p and c1m and m293.get("B_T_fluct_GPa"):
+        rec["G3"] = g3_check(m293["B_T_fluct_GPa"], c1p["V_mean_A3"], c1p["V_mean_A3"] * c1p["se_lnV"],
+                             c1m["V_mean_A3"], c1m["V_mean_A3"] * c1m["se_lnV"])
+    else:
+        rec["G3"] = {"pass": None, "why": "C1 또는 c1 293.15 K 주 런이 없다"}
+    c2 = {v["run_id"].split("_")[-1] + "_" + _tkey(v["T_K"]): v for v in use.values() if v["group"] == "C2"}
+    try:
+        a1 = ac["c1"]
+        g6 = g6_check(a1["slope"], a1["se_slope"], c2["Vfix_T253.15"]["P_total_mean_GPa"], c2["Vfix_T253.15"]["P_total_se_GPa"],
+                      c2["Vfix_T333.15"]["P_total_mean_GPa"], c2["Vfix_T333.15"]["P_total_se_GPa"],
+                      c2["Vp1_T293.15"]["P_total_mean_GPa"], c2["Vp1_T293.15"]["P_total_se_GPa"],
+                      c2["Vm1_T293.15"]["P_total_mean_GPa"], c2["Vm1_T293.15"]["P_total_se_GPa"],
+                      latest_decision(plan, "c2_volume_A3"))
+        rec["G6"] = g6
+        if not g6["pass"]:
+            rec["withheld_because"].append("G6 — NPT 와 NVT 길이 2σ_comb 밖 (바로스탯 인공물 또는 비선형)")
+    except KeyError:
+        rec["G6"] = {"pass": None, "why": "C2 네 런 또는 c1 기울기가 없다"}
+        rec["withheld_because"].append("G6 미완 — 머리값 없음")
+    if rec["G3"].get("pass") is False and not rec["G6"].get("pass"):
+        rec["withheld_because"].append("G3 실패 · G6 미통과 — 머리값은 G6 이 지나야만 (§4 G3)")
+    c3 = {round(float(v["T_K"]), 2): v for v in use.values() if v["group"] == "C3"}
+    if 253.15 in c3 and 333.15 in c3:
+        rec["G7"] = g7_check(math.log(c3[253.15]["V_mean_A3"]), c3[253.15]["se_lnV"], math.log(c3[333.15]["V_mean_A3"]),
+                             c3[333.15]["se_lnV"], agg["alpha_bar"], agg["sigma_head"])
+        if rec["G7"]["label"]:
+            rec["flags"].append({"flag": rec["G7"]["label"]})
+    flex = next((v for v in use.values() if v["group"] == "C4"), None)
+    if flex is not None and m293 is not None:
+        rec["C4"] = flex_cell_check(flex, m293)
+        if rec["C4"]["headline_withheld"]:
+            rec["withheld_because"].append("C4 파국 붕괴 (PS₄ 깨짐 또는 |ΔV|/V > 5 %) — 머리값 보류 (개정 2 Q5)")
+    c5 = next((v for v in use.values() if v["group"] == "C5"), None)
+    m353 = use.get(f"main_c1_{_tkey(353.15)}")
+    if c5 is not None and m353 is not None:
+        rec["C5"] = c5_check(math.log(c5["V_mean_A3"]), c5["se_lnV"], math.log(m353["V_mean_A3"]), m353["se_lnV"],
+                             c5.get("E_cons_drift_eV_per_ps_atom"), m353.get("E_cons_drift_eV_per_ps_atom"))
+        if not rec["C5"]["pass"]:
+            rec["withheld_because"].append("C5 — dt 1 fs 와 2 fs 의 353 K ⟨V⟩ 가 2σ_comb 밖 → dt 1 fs 로 카드 개정")
+    curv = curvature_rule(pts) if all(len(pts[c]) == len(T_ALL) for c in cfgs) else {"evaluated": False, "why": "바깥 2 점 미완"}
+    rec["curvature"] = curv
+    if curv.get("discontinuity_suspected"):
+        rec["withheld_because"].append("불연속 의심 (7 점 잔차 > 4σ 가 배치 둘 이상) — α̅_V 를 내지 않고 카드 개정 (§3 ⑥)")
+    mob = sorted({s["config_id"] for s in summaries if s["group"] == "main" and round(float(s["T_K"]), 2) == HOP["mobile_T"]
+                  and s.get("hops") and s["hops"]["f_hop"] > HOP["mobile_frac"]})
+    if len(mob) >= HOP["mobile_n_configs"]:
+        rec["flags"].append({"flag": "partially mobile at 333 K", "configs": mob})
+    for k in ("g1", "gmode", "g8", "g9"):
+        if k in extras:
+            rec[k.upper()] = extras[k]
+    if latest_decision(plan, "g1") is not True:
+        rec["withheld_because"].append("G1 통과 결정이 계획에 없다")
+    if extras.get("g1", {}).get("pass") is False:
+        rec["withheld_because"].append("G1 실패 — UMA 정적 EOS 불일치 · 이 모델로 K1 보고량을 정의하지 않는다 (§9)")
+    if "g8" not in extras or extras["g8"].get("label") is None:
+        rec["withheld_because"].append("G8 미완 또는 표본 부족 — 머리값 없음 (개정 2 Q6)")
+    if not rec["withheld_because"]:
+        name = rec.get("C4", {}).get("name", "α̅_V")
+        rec["headline"] = {"name": name, "alpha_bar_V_per_K": agg["alpha_bar"], "sigma": sigma, "range": agg["range"],
+                           "table": agg["table"], "n_c": agg["n_c"], "tags": list(TAGS),
+                           "G8_phrase": extras.get("g8", {}).get("label"),
+                           "status": "잠정 — 사용자 비준 전 (정본 레지스트리 아님 · citable false)"}
+    return rec
+
+
+# ═══════════════════════════════════════════ ⑪ selftest 용 싼 계산기 ═══════════════════════════════════════════
+def harmonic_box_calc(frac0, k, B0_GPa, V0):
+    """조화 상자 — 원자마다 셀을 따라 움직이는 자리 (분율 frac0) 에 용수철 k_i + 부피 탄성 ½(B₀/V₀)(V − V₀)².
+    stress = Σ k d⊗d / V + (B₀/V₀)(V − V₀) I (ASE 부호). 용수철 비리얼 −NkT/V 가 운동 항 +NkT/V 를 지워 ⟨P_total⟩ = 0 ↔ ⟨V⟩ = V₀ ·
+    B_T = B₀ V/V₀ 로 안다 — G3 · 압력 운동 항 시험에 쓴다 (물리 아님)."""
+    from ase.calculators.calculator import Calculator, all_changes
+    st = {"frac0": np.asarray(frac0, float), "k": np.asarray(k, float), "V0": float(V0)}
+
+    class _HB(Calculator):
+        implemented_properties = ["energy", "forces", "stress"]
+
+        def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
+            super().calculate(atoms, properties, system_changes)
+            h = self.atoms.cell.array
+            V = abs(np.linalg.det(h))
+            if len(self.atoms) != len(st["frac0"]):              # 다른 원자 수 (포논 초격자) — 처음 본 구조를 자리로
+                st.update(frac0=self.atoms.get_scaled_positions(), k=np.full(len(self.atoms), float(st["k"].mean())), V0=V)
+            frac0, k, V0 = st["frac0"], st["k"], st["V0"]
+            ds = self.atoms.positions @ np.linalg.inv(h) - frac0
+            ds -= np.round(ds)
+            d = ds @ h
+            kd = k[:, None] * d
+            B0 = B0_GPa / EV_A3_TO_GPA
+            sig = (d.T @ kd) / V + B0 / V0 * (V - V0) * np.eye(3)
+            self.results = {"energy": float(0.5 * (kd * d).sum() + 0.5 * B0 / V0 * (V - V0) ** 2), "forces": -kd,
+                            "stress": np.array([sig[0, 0], sig[1, 1], sig[2, 2], sig[1, 2], sig[0, 2], sig[0, 1]])}
+    return _HB()
+
+
+# ═══════════════════════════════════════════ ⑫ selftest ════════════════════════════════════════════════════════
+def _ar1(n, phi, sd, rng):
+    from scipy.signal import lfilter
+    e = rng.normal(0.0, sd * math.sqrt(1 - phi * phi), n)
+    return lfilter([1.0], [1.0, -phi], e)
+
+
+def _fake_thermo(path, V, P_total, T_set, E_kin, phase_n_eq, extra=None, P_pot=None):
+    n = len(V)
+    cols = {"step": np.arange(n) * 5, "t_ps": np.arange(n) * 0.01, "phase": ["eq"] * phase_n_eq + ["prod"] * (n - phase_n_eq),
+            "V_A3": V, "P_total_GPa": P_total,
+            "P_pot_GPa": P_total - 2.0 * E_kin / (3.0 * V) * EV_A3_TO_GPA if P_pot is None else P_pot,
+            "T_K": np.full(n, T_set), "E_kin_eV": E_kin}
+    cols.update(extra or {})
+    keys = list(cols)
+    with open(path, "w") as f:
+        f.write(",".join(keys) + "\n")
+        for i in range(n):
+            f.write(",".join(str(cols[k][i]) for k in keys) + "\n")
+
+
+def _selftest():
+    """양성 + 음성. 카드 G0 의 일곱 + 과제 목록:
+      ① 운동 항을 뺀 압력 → 압력 열 검사 · G2 압력 게이트가 잡는다 (조화 상자 MTK MD)
+      ② Berendsen 궤적 → G3 가 떨어진다 (조화 상자 · 같은 계산기) · 설정 대조도 Berendsen 을 뺀다
+      ③ 부피 계단 → G2 정상성이 잡는다            ④ 아는 기울기를 오차 안에서 되찾는다 (배치 셋 · AR(1))
+      ⑤ 온도마다 다른 배치 (짝 깨짐) → 멈춘다       ⑥ 모드 · dt · 바로스탯 매개변수 · 판 · 지문이 다른 런을 뺀다
+      ⑦ 파일럿 판독이 ⟨V⟩ 를 찍지 않는다             · 환경 지문 불일치 · 첫 잡 기준 없이 시작 · MTK 클래스 없음 → 시작 거부
+      · 홉 > 문턱 → 표지 (빼지 않는다) · 2 ps 미만 이탈은 안 센다    · G8 겹침 상실과 편향 실패는 다른 이름표
+      · 상한 멈춤 (① 미완) → α̅_V 없음 · 정본 레지스트리에 안 쓴다    · G1 · G-mode · G5 · G6 · G7 · C4 · C5 · 곡률 · G9 · 블록 SE"""
+    import io
+    import tempfile
+    from contextlib import redirect_stdout
+    from ase.io import read as aread
+    ok = [0, 0]
+
+    def chk(c, m):
+        ok[0] += 1
+        ok[1] += bool(c)
+        print(("  ✓ " if c else "  ✗ ") + m, flush=True)
+
+    rng = np.random.default_rng(20261201)
+    tmp = Path(tempfile.mkdtemp(prefix="k1sel_", dir=str(REPO / ".k1tmp") if (REPO / ".k1tmp").is_dir() else None))
+    try:
+        # ── 블록 SE (Jonsson) — AR(1) 참값 대비 ──────────────────────────────────────────────────────────────
+        phi, n = 0.98, 40000
+        cover = 0
+        for i in range(20):
+            x = _ar1(n, phi, 1.0, rng)
+            b = block_se(x)
+            g_true = (1 + phi) / (1 - phi)
+            se_true = math.sqrt(g_true / n)
+            cover += abs(b["mean"]) <= 2.0 * b["se"]
+            if i == 0:
+                chk(0.75 < b["se"] / se_true < 1.3, f"[양성] 블록 SE ≈ AR(1) 참값 (비 {b['se'] / se_true:.2f})")
+                chk(abs(tau_from_block(b, 1.0) - 0.5 * g_true) / (0.5 * g_true) < 0.35, "[양성] τ = g/2 가 AR(1) 참값 근처")
+        chk(cover >= 16, f"[양성] 20 번 중 평균 0 이 2 SE 안 {cover} (≥ 16)")
+        chk(block_se(np.ones(10)) is None, "[음성] 32 점 미만은 None (못 구한 것 · 0 이 아니다)")
+        chk(block_se(np.r_[np.zeros(100), np.nan]) is None, "[음성] NaN 이 있으면 None")
+
+        # ── ④ 아는 기울기 되찾기 ──────────────────────────────────────────────────────────────────────────
+        a_true, hit = 5e-5, 0
+        for rep in range(12):
+            ac = {}
+            for ci, off in enumerate((0.0, 2e-4, -1e-4)):
+                pts = {}
+                for T in T_WINDOW:
+                    V = 8133.0 * math.exp(off + a_true * (T - T_CENTER)) * (1 + _ar1(20000, 0.95, 0.0045, rng))
+                    b = block_se(V)
+                    pts[T] = (math.log(b["mean"]), b["se"] / b["mean"])
+                ac[f"c{ci + 1}"] = alpha_per_config(pts)
+            agg = aggregate(ac)
+            hit += abs(agg["alpha_bar"] - a_true) <= 2.0 * agg["sigma_head"]
+        chk(hit >= 10, f"[양성] 기울기 5e-5 를 2σ 안에서 되찾음 {hit}/12 (≥ 10)")
+        chk(abs(wls_line([1, 2, 3], [2, 4, 6], [1, 1, 1])["slope"] - 2) < 1e-12, "[양성] WLS 기울기 (정확한 직선)")
+        w1 = wls_line(T_WINDOW, [0, 0, 0, 0, 0], [1e-4] * 5)
+        chk(abs(w1["se_slope"] - 1e-4 / math.sqrt(4000.0)) < 1e-12, "[양성] SE(α_c) = SE/√Σ(T−T̄)² = SE/63.2 K (§3b)")
+        pts4 = {T: (0.0, 1e-4) for T in T_WINDOW[:3]}
+        chk(alpha_per_config(pts4) is None, "[음성] 창 5 점 중 3 점이면 α_c 없음 (결측 규칙 ≥ 4)")
+        agg2 = aggregate({"c1": {"slope": 1e-5, "se_slope": 1e-7}, "c2": {"slope": 3e-5, "se_slope": 1e-7},
+                          "c3": {"slope": 2e-5, "se_slope": 1e-7}})
+        chk(agg2["sigma_head"] == agg2["sigma_between"] > agg2["sigma_within"], "[양성] 머리값 σ = max(σ_within, σ_between)")
+        g5a = g5_check({"c1": {"slope": 1e-5, "se_slope": 1e-7}, "c2": {"slope": 3e-5, "se_slope": 1e-7},
+                        "c3": {"slope": 2e-5, "se_slope": 1e-7}})
+        chk(g5a["action"].startswith("add"), "[음성] G5: 배치가 엇갈리면 c4 · c5 를 부른다")
+        g5b = g5_check({"c1": {"slope": 1e-5, "se_slope": 1e-7}, "c2": {"slope": 3e-5, "se_slope": 1e-7},
+                        "c3": {"slope": 2e-5, "se_slope": 1e-7}}, n_added=2)
+        chk(g5b["action"].startswith("configuration dependent"), "[음성] G5: c4 · c5 뒤에도 엇갈리면 '배치 의존' 표지")
+        chk(g5_check({c: {"slope": 2e-5, "se_slope": 1e-6} for c in CONFIGS})["action"] == "consistent", "[양성] G5 일치")
+        e1 = extension_decision(1e-5, 300.0)
+        chk(e1["action"] == "extend" and e1["extend_to_ps"] == 600.0, "[음성] 연장 규칙: σ_within > 목표 → 연장 (최대 600)")
+        chk(extension_decision(1e-5, 600.0)["action"] == "add c4 c5", "[음성] 600 ps 에서도 넘으면 c4 · c5")
+        chk(extension_decision(1e-5, 600.0, 2)["action"] == "resolution insufficient", "[음성] 그래도 넘으면 '해상도 부족'")
+        chk(extension_decision(4e-6, 300.0)["action"] == "none", "[양성] 목표 안이면 연장 없음")
+
+        # ── 곡률 · 불연속 ─────────────────────────────────────────────────────────────────────────────────
+        def pts7(c2v, noise=1e-5, bump=None):
+            out = {}
+            for ci in range(3):
+                d = {}
+                for T in T_ALL:
+                    y = 5e-5 * (T - T_CENTER) + c2v * (T - T_CENTER) ** 2 + rng.normal(0, noise)
+                    if bump and T == bump[0] and ci < bump[1]:
+                        y += 10 * noise
+                    d[T] = (y, noise)
+                out[f"c{ci + 1}"] = d
+            return out
+        cr = curvature_rule(pts7(5e-7))
+        chk(cr["alpha_ends"] is not None, "[양성] 곡률 |c| ≥ 2σ_c → 양 끝 α 병기")
+        cr0 = curvature_rule(pts7(0.0, noise=1e-4))
+        chk(cr0["alpha_ends"] is None and "판정 안 함" in cr0["sentence"], "[음성] 곡률이 작으면 양 끝 α 없음 · 판정 안 함 문장")
+        crb = curvature_rule(pts7(0.0, bump=(273.15, 2)))
+        chk(crb["discontinuity_suspected"], "[음성] 잔차 > 4σ 가 배치 둘 → 불연속 의심")
+        chk(not curvature_rule(pts7(0.0, bump=(273.15, 1)))["discontinuity_suspected"], "[양성] 배치 하나뿐이면 불연속 의심 아님")
+
+        # ── ⑤ 짝 깨짐 ───────────────────────────────────────────────────────────────────────────────────
+        s_ok = [{"config_id": "c1", "config_sha256": "aa"}, {"config_id": "c1", "config_sha256": "aa"}]
+        chk(check_pairing(s_ok) is True, "[양성] 같은 배치 · 같은 구조 해시 → 짝 유지")
+        try:
+            check_pairing(s_ok + [{"config_id": "c1", "config_sha256": "bb"}])
+            chk(False, "[음성] 짝 깨짐을 못 잡았다")
+        except StopReadout:
+            chk(True, "[음성] 온도마다 다른 배치 구조 → 판독 멈춤 (⑤)")
+
+        # ── 계획 · 순서 · 시드 · 상한 ──────────────────────────────────────────────────────────────────────
+        plan = seal_plan()
+        p2 = seal_plan()
+        chk(p2["sealed"]["stop_order"] == plan["sealed"]["stop_order"], "[양성] 같은 시드 → 같은 섞은 순서 (봉인 재현)")
+        mains = [i for i in plan["sealed"]["stop_order"]["1"] if i.startswith("main_")]
+        chk(len(mains) == 15 and mains != sorted(mains), "[양성] 주 창 15 런이 섞인 순서 (시드 고정 순열)")
+        chk(seal_plan(order_seed=7)["sealed"]["stop_order"] != plan["sealed"]["stop_order"], "[양성] 시드가 다르면 순서가 다르다")
+        b1 = plan["sealed"]["stop_order"]["1"]
+        order_groups = [plan["sealed"]["runs"][i]["group"] for i in b1]
+        firsts = [order_groups.index(g) for g in ("stage0", "anneal", "pilot", "main", "G8", "C1", "C2")]
+        chk(firsts == sorted(firsts), "[양성] 멈춤 순서 ① = 0 단계 → 담금질 → 파일럿 → 주 창 → G8 → C1 → C2")
+        chk([plan["sealed"]["runs"][i]["group"] for i in plan["sealed"]["stop_order"]["2"]][:6] == ["outer"] * 6,
+            "[양성] ② 는 바깥 2 점 × 3 배치부터")
+        chk(velocity_seed("main_c1_T293.15") == velocity_seed("main_c1_T293.15")
+            and velocity_seed("main_c1_T293.15", 2) != velocity_seed("main_c1_T293.15")
+            and velocity_seed("main_c2_T293.15") != velocity_seed("main_c1_T293.15"), "[양성] 속도 시드 결정적 · 런 · 시도마다 다르다")
+        bad = json.loads(json.dumps(plan))
+        bad["sealed"]["cap_gpu_h"] = 900.0
+        try:
+            verify_plan(bad)
+            chk(False, "[음성] 봉인 뒤 상한 바꿈을 못 잡았다")
+        except RefuseStart:
+            chk(True, "[음성] 봉인 뒤 계획을 바꾸면 시작 거부")
+        try:
+            resolve_run(plan, "main_c1_T293.15")
+            chk(False, "[음성] 결정 없이 주 런을 풀었다")
+        except MissingDecision as e:
+            chk("G1" in str(e), "[음성] G1 통과 결정 없이는 MD 를 풀지 않는다")
+        pl = json.loads(json.dumps(plan))
+        add_decision(pl, "g1", True, "selftest")
+        try:
+            resolve_run(pl, "main_c1_T293.15")
+            chk(False, "[음성] 버림 길이 결정 없이 풀었다")
+        except MissingDecision:
+            chk(True, "[음성] 파일럿 판정 전 (discard · t_prod · 모드 없음) 주 런을 풀지 않는다")
+        for k, v in (("discard_ps", 20.0), ("t_prod_ps", 300.0), ("inference_mode", "default")):
+            add_decision(pl, k, v, "selftest")
+        sp = resolve_run(pl, "main_c1_T293.15")
+        chk(sp["eq_ps"] == 20.0 and sp["prod_ps"] == 300.0 and sp["tdamp_fs"] == 200.0 and sp["pdamp_fs"] == 2000.0,
+            "[양성] 주 런 설정: 평형 20 · 생산 t_prod · 열욕 100 스텝 (200 fs) · 바로스탯 1000 스텝 (2 ps)")
+        s5 = resolve_run(pl, "c5_c1_T353.15_dt1")
+        chk(s5["dt_fs"] == 1.0 and s5["tdamp_fs"] == 200.0, "[양성] C5 dt 1 fs · 감쇠 시간 고정 (Q4 권고)")
+        try:
+            resolve_run(pl, "c2_c1_T253.15_Vfix")
+            chk(False, "[음성] C2 부피 없이 풀었다")
+        except MissingDecision:
+            chk(True, "[음성] C2 는 ⟨V⟩_NPT(293 K) 결정 없이 풀지 않는다")
+        rows = [{"run_id": "x", "status": "done", "gpu_h": 440.0}]
+        chk(cap_check(rows, 9.0, 450)[0] and not cap_check(rows, 11.0, 450)[0], "[음성] 누적 + 견적 > 상한이면 시작 안 함")
+        chk(run_state([{"run_id": "r", "status": "g2_fail"}], "r") == ("retry", 2)
+            and run_state([{"run_id": "r", "status": "g2_fail", "attempt": 1}, {"run_id": "r", "status": "g2_fail", "attempt": 2}], "r")
+            == "missing", "[양성] G2 한 번 → 재시도 · 두 번 → 결측")
+        chk(run_state([{"run_id": "r", "status": "done", "attempt": 1}, {"run_id": "r", "status": "g2_fail", "attempt": 1}], "r")
+            == ("retry", 2), "[음성] 연장 뒤 G2 실패는 그 시도의 'done' 을 덮는다 → 새 시드로 재시도")
+        chk(run_state([{"run_id": "r", "status": "crashed", "attempt": 1}], "r") == "pending", "[양성] 죽은 시도 (crashed) 는 시도로 세지 않는다")
+
+        # ── 환경 지문 · MTK ───────────────────────────────────────────────────────────────────────────────
+        fp = collect_fingerprint("harmonic")
+        r = tmp / "camp"
+        r.mkdir()
+        try:
+            check_or_init_reference(r, fp, first_job=False)
+            chk(False, "[음성] 첫 잡 기준 없이 시작했다")
+        except RefuseStart:
+            chk(True, "[음성] 첫 잡 기준이 없으면 (밝히지 않으면) 시작 거부")
+        check_or_init_reference(r, fp, first_job=True)
+        chk(check_or_init_reference(r, dict(fp)) is not None, "[양성] 같은 지문 → 시작")
+        for key, val in (("ase", "0.0.1"), ("torch", "9.9"), ("uma_checkpoint_sha256", "0" * 64), ("md_driver_sha256", "f" * 64)):
+            fp2 = dict(fp)
+            fp2[key] = val
+            try:
+                check_or_init_reference(r, fp2)
+                chk(False, f"[음성] 지문 {key} 불일치를 못 잡았다")
+            except RefuseStart:
+                chk(True, f"[음성] 지문 {key} 가 첫 잡과 다르면 시작 거부")
+        fpu = dict(fp, calc="uma", uma_checkpoint_sha256="1" * 64, torch="2.8", fairchem_core="2.19")
+        chk(any("원장" in x for x in fingerprint_problems(fpu, "uma")), "[음성] UMA 체크포인트 해시가 원장과 다르면 문제")
+        fpu["uma_checkpoint_sha256"] = ledger_checkpoint_sha()
+        fpu["tools_git"] = {"head": "x", "clean": {"a.py": True, "b.py": True}}
+        chk(fingerprint_problems(fpu, "uma") == [], "[양성] 원장과 같은 체크포인트 해시 · 커밋된 도구면 문제 없음")
+        fpu["tools_git"] = {"head": "x", "clean": {"a.py": True, "b.py": False}}
+        chk(any("커밋" in x for x in fingerprint_problems(fpu, "uma")), "[음성] 도구가 커밋된 판이 아니면 (UMA 본 런) 문제")
+        chk(all(require_mtk()), "[양성] 이 ASE 에 IsotropicMTKNPT · MTKNPT 가 있다")
+        import types
+        try:
+            require_mtk(types.SimpleNamespace(MTKNPT=object))
+            chk(False, "[음성] MTK 클래스 없음을 못 잡았다")
+        except RefuseStart:
+            chk(True, "[음성] IsotropicMTKNPT 가 없는 판이면 시작 거부 (다른 바로스탯으로 안 바꾼다)")
+
+        # ── ① · ② 조화 상자 MD — 운동 항 · Berendsen ─────────────────────────────────────────────────────
+        from ase import Atoms, units
+        from ase.md.nptberendsen import NPTBerendsen
+        from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
+        IsoMTK, _ = require_mtk()
+        nn, a0 = 3, 3.0
+        s0 = np.array(list(itertools.product(range(nn), repeat=3)), float) / nn
+        N = len(s0)
+        cell = np.eye(3) * a0 * nn
+        V0 = float(np.linalg.det(cell))
+        kk = rng.uniform(1.0, 3.0, N)
+        mm = rng.uniform(20.0, 40.0, N)
+
+        def box():
+            at = Atoms("Ar%d" % N, scaled_positions=s0, cell=cell, pbc=True)
+            at.set_masses(mm)
+            at.calc = harmonic_box_calc(s0, kk, 20.0, V0)
+            MaxwellBoltzmannDistribution(at, temperature_K=300.0, rng=np.random.default_rng(5))
+            Stationary(at)
+            return at
+
+        def series(dyn, at, nsteps, every=2):
+            V, Pt, Pp, Ek = [], [], [], []
+            for i in range(nsteps):
+                dyn.run(1)
+                if i % every == 0:
+                    st = at.get_stress(include_ideal_gas=False)
+                    V.append(at.get_volume())
+                    Ek.append(at.get_kinetic_energy())
+                    Pp.append(-st[:3].mean() * EV_A3_TO_GPA)
+                    Pt.append(Pp[-1] + 2 * Ek[-1] / (3 * V[-1]) * EV_A3_TO_GPA)
+            return np.array(V), np.array(Pt), np.array(Pp), np.array(Ek)
+
+        at = box()
+        dyn = IsoMTK(at, 4 * units.fs, temperature_K=300.0, pressure_au=0.0, tdamp=100 * units.fs, pdamp=400 * units.fs)
+        Vm, Ptm, Ppm, Ekm = series(dyn, at, 2000)
+        th = tmp / "thermo_mtk.csv"
+        _fake_thermo(th, Vm, Ptm, 300.0, Ekm, 0)
+        thd = read_thermo(th)
+        chk(pressure_column_problem(thd, N) is None, "[양성] MTK: P_total − P_pot = 2E_kin/(3V) (운동 항 포함)")
+        spec_h = {"T_K": 300.0, "ensemble": "npt_mtk_iso", "P_ext_GPa": 0.0}
+        g2a = g2_run(thd, None, spec_h)
+        chk(g2a["criteria"]["pressure"]["pass"], f"[양성] 총압 게이트 통과 (⟨P_total⟩ − 0 = {g2a['criteria']['pressure']['mean_minus_Pext_GPa']:.3f} GPa)")
+        _fake_thermo(th, Vm, Ppm, 300.0, Ekm, 0, P_pot=Ppm)
+        thb = read_thermo(th)
+        chk(pressure_column_problem(thb, N) is not None, "[음성] ① 운동 항을 뺀 압력을 총압 열에 넣으면 압력 열 검사가 잡는다")
+        chk(not g2_run(thb, None, spec_h)["criteria"]["pressure"]["pass"], "[음성] ① 운동 항 뺀 압력 → G2 압력 게이트 실패")
+        at = box()
+        dyn = NPTBerendsen(at, 4 * units.fs, temperature_K=300.0, pressure_au=0.0, taut=100 * units.fs,
+                           taup=400 * units.fs, compressibility_au=1.0 / (20.0 * units.GPa))
+        Vb, _, _, _ = series(dyn, at, 1500)
+        bb = block_se(Vb)
+        Bb = KB_EV * 300.0 * bb["mean"] / bb["var"] * EV_A3_TO_GPA
+        Vp, Vmn = V0 * (1 - 0.2 / 20.0), V0 * (1 + 0.2 / 20.0)
+        g3b = g3_check(Bb, Vp, 0.01, Vmn, 0.01)
+        chk(not g3b["pass"], f"[음성] ② Berendsen 궤적의 B_fluct {Bb:.3g} GPa → G3 실패 (B_resp {g3b['B_resp_GPa']:.1f})")
+        Vg = V0 * (1 + _ar1(60000, 0.9, math.sqrt(KB_EV * 300.0 / (20.0 / EV_A3_TO_GPA * V0)), rng))
+        bg = block_se(Vg)
+        Bg = KB_EV * 300.0 * bg["mean"] / bg["var"] * EV_A3_TO_GPA
+        chk(g3_check(Bg, Vp, 0.01, Vmn, 0.01)["pass"], f"[양성] 바른 요동 (B {Bg:.1f} GPa) → G3 통과")
+        rec_b = {"spec": {"ensemble": "npt_mtk_iso"}, "dynamics": {"class": "NPTBerendsen"}, "attempt": 1}
+        chk(any("§3 ①" in x for x in settings_problems(rec_b, {"run_id": "x", "ensemble": "npt_mtk_iso"})),
+            "[음성] ② 설정 대조: Berendsen 동역학 런은 뺀다 (Berendsen 금지 문장)")
+
+        # ── ③ 계단 · 정상성 · G2 의 다른 기준 (가짜 thermo · 프레임) ─────────────────────────────────────────────
+        base = _ar1(30000, 0.95, 0.004, rng)
+        chk(stationarity(base)["pass"], "[양성] 계단 없는 ln V → 정상성 통과")
+        step = base.copy()
+        step[15000:] += 0.003
+        chk(not stationarity(step)["pass"], "[음성] ③ 부피 계단 (0.3 %) → 정상성 실패")
+        nT = 6000
+        Vok = 8133.0 * np.exp(_ar1(nT, 0.95, 0.004, rng))
+        Ek0 = np.full(nT, 1.5 * 416 * KB_EV * 293.15)
+        elem = {f"T_{e}": np.full(nT, 293.15) for e in ("Cl", "Li", "P", "S")}
+        sp2 = {"T_K": 293.15, "ensemble": "npt_mtk_iso", "P_ext_GPa": 0.0}
+        a8x = aread(str(REPO / "db/structures/comp1_V0_k444.xyz"))
+        fr_ok = (np.array(a8x.get_chemical_symbols()), np.repeat(a8x.get_positions()[None], 5, 0),
+                 np.repeat(a8x.cell.array[None], 5, 0), np.arange(5))
+
+        def g2_of(V=Vok, T=293.15, el=elem, frames=fr_ok):
+            _fake_thermo(th, V, np.zeros(len(V)), T, Ek0[:len(V)], 0, extra=el)
+            return g2_run(read_thermo(th), frames, sp2)
+        chk(g2_of()["pass"], "[양성] G2 전부 통과 (운동 온도 · 원소별 · 정상성 · 압력 · 골격 · 폭주)")
+        Vst = Vok.copy()
+        Vst[nT // 2:] *= 1.003
+        chk(not g2_of(V=Vst)["criteria"]["stationarity"]["pass"], "[음성] ③ 계단이 든 V(t) → G2 가 잡는다")
+        chk(not g2_of(T=300.0)["criteria"]["T_kin"]["pass"], "[음성] G2: ⟨T_kin⟩ 이 설정의 ±1 % 밖 → 실패")
+        chk(not g2_of(el=dict(elem, T_Li=np.full(nT, 303.0)))["criteria"]["T_elements"]["pass"],
+            "[음성] G2: 원소 하나 (Li) 운동 온도가 ±3 % 밖 → 실패 (등분배)")
+        pb = fr_ok[1].copy()
+        iS0 = int(np.where(fr_ok[0] == "S")[0][0])
+        pb[2:, iS0] += np.array([1.2, 0.0, 0.0])
+        chk(not g2_of(frames=(fr_ok[0], pb, fr_ok[2], fr_ok[3]))["criteria"]["framework"]["pass"],
+            "[음성] G2: P–S 결합 하나 2.6 Å 밖 (PS₄ < 1.000) → 골격 실패")
+        pa = fr_ok[1].copy()
+        iA = np.where(np.isin(fr_ok[0], ANIONS))[0]
+        pa[:, iA[-1]] += np.array([0.0, 0.0, 1.0])[None, :] * np.array([0.0, 0.0, 2.0, 4.0, 6.0])[:, None]   # 2 Å 씩 (이어 붙일 수 있게)
+        chk(not g2_of(frames=(fr_ok[0], pa, fr_ok[2], fr_ok[3]))["criteria"]["framework"]["pass"],
+            "[음성] G2: 자유 음이온 하나 6 Å 이동 (음이온 MSD > 1 Å²) → 골격 실패")
+        Vb2 = Vok.copy()
+        Vb2[-100:] *= 1.2
+        chk(not g2_of(V=Vb2)["criteria"]["cell_blowup"]["pass"], "[음성] G2: 셀 폭주 (부피 +20 %) → 실패")
+
+        # ── ⑥ 설정 불일치 ─────────────────────────────────────────────────────────────────────────────────
+        spec_s = dict(sp)
+        recg = {"spec": {k: spec_s.get(k) for k in SETTINGS_KEYS}, "dynamics": {"class": "IsotropicMTKNPT"},
+                "attempt": 1, "velocity_seed": velocity_seed(spec_s["run_id"], 1), "fingerprint": fp,
+                "plan_sealed_sha256": spec_s["plan_sealed_sha256"]}
+        chk(settings_problems(recg, spec_s, fp) == [], "[양성] 계획과 같은 런 → 설정 문제 없음")
+        for k, v in (("inference_mode", "turbo"), ("dt_fs", 1.0), ("pdamp_fs", 1000.0), ("tchain", 1)):
+            rr = json.loads(json.dumps(recg))
+            rr["spec"][k] = v
+            chk(settings_problems(rr, spec_s, fp), f"[음성] ⑥ {k} 가 계획과 다른 런은 뺀다")
+        rr = json.loads(json.dumps(recg))
+        rr["fingerprint"]["ase"] = "3.28.0"
+        chk(any("지문" in x for x in settings_problems(rr, spec_s, fp)), "[음성] ⑥ 판 (지문) 이 첫 잡과 다른 런은 뺀다")
+        rr = json.loads(json.dumps(recg))
+        rr["velocity_seed"] = 1
+        chk(any("속도 시드" in x for x in settings_problems(rr, spec_s, fp)), "[음성] 속도 시드가 규칙과 다른 런은 뺀다")
+
+        # ── ⑦ 파일럿 — ⟨V⟩ 를 찍지 않는다 ───────────────────────────────────────────────────────────────
+        pdir = tmp / "pilot"
+        pdir.mkdir()
+        nP = int((EQ_PS + PILOT_PROD_PS) * 100)
+        Vp_ = 8133.123456 * (1 + _ar1(nP, 0.99, 0.0045, rng))
+        Ek_ = np.full(nP, 1.5 * 416 * KB_EV * 333.15)
+        _fake_thermo(pdir / "thermo.csv", Vp_, np.zeros(nP), 333.15, Ek_, int(EQ_PS * 100))
+        pspec = {"run_id": "pilot_c1_T333.15", "T_K": 333.15, "thermo_fs": 10.0, "ensemble": "npt_mtk_iso"}
+        (pdir / "run.json").write_text(json.dumps({"spec": {}, "dynamics": {"class": "IsotropicMTKNPT"}}))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            pr = pilot_readout(pdir, pspec)
+            print(json.dumps(pr, ensure_ascii=False, default=float))
+        vmean = float(np.mean(Vp_[int(EQ_PS * 100):]))
+        txt = buf.getvalue()
+        chk(not any(k.startswith("V_mean") or k == "V_A3" for k in pr) and f"{vmean:.1f}" not in txt and "8133" not in txt,
+            "[음성] ⑦ 파일럿 판독은 ⟨V⟩ 를 찍지 않는다 (열쇠 · 출력 글자)")
+        chk(TPROD_MIN <= pr["t_prod_ps"] <= TPROD_MAX and pr["t_prod_ps"] % 100 == 0, f"[양성] t_prod 규칙 → {pr['t_prod_ps']:.0f} ps")
+        chk(t_prod_rule(1.0, 0.004)[0] == 200.0 and t_prod_rule(2.0, 0.0048)[0] == 500.0 and t_prod_rule(50.0, 0.01)[0] == 600.0,
+            "[양성] t_prod 규칙 값 (τ 1 ps · 0.4 % → 200 · τ 2 · 0.48 % → 500 (카드 §3b 917/3 × 1.5) · 상한 600)")
+        drift = np.log(8133.0) + np.r_[np.linspace(0.004, 0.0, 2000), np.zeros(4000)] + _ar1(6000, 0.9, 0.001, rng)
+        chk(not transient_check(drift, 0.01)["pass"], "[음성] 버림 뒤에도 남은 부피 과도 → '과도 끝' 아님")
+        chk(transient_check(_ar1(6000, 0.9, 0.001, rng), 0.01)["pass"], "[양성] 과도 없는 파일럿 → '과도 끝'")
+
+        # ── 홉 — 문턱 넘으면 표지 · 2 ps 미만 이탈은 안 센다 ───────────────────────────────────────────────
+        a52 = aread(str(REPO / "db/structures/comp1_V0_k444.xyz"))
+        a8 = a52.repeat((2, 2, 2))
+        sym8 = np.array(a8.get_chemical_symbols())
+        sites, info = cage_sites(sym8, a8.get_positions(), a8.cell.array)
+        chk(info["n_cages"] == 32, "[양성] comp1 2×2×2 케이지 (이상 틀 4d) 32 개")
+        li = np.where(sym8 == "Li")[0]
+        T_fr = 40
+        pos = np.repeat(a8.get_positions()[None], T_fr, axis=0)
+        cells = np.repeat(a8.cell.array[None], T_fr, axis=0)
+        ci0 = cage_index(sym8, pos[:1], cells[:1], sites)[0]
+        tgt = {}
+        for j in range(12):                                   # Li 12 개를 이웃 케이지 자리로 (≥ 2 ps = 4 프레임 이상)
+            i = li[j]
+            other = np.argsort(np.linalg.norm((((sites - a8.get_scaled_positions()[i]) + 0.5) % 1 - 0.5) @ a8.cell.array, axis=1))
+            k = next(x for x in other if x != ci0[j])
+            tgt[j] = k
+            pos[10:20, i] = sites[k] @ a8.cell.array + np.array([0.3, 0.0, 0.0])
+        j_short = 12                                          # 1.5 ps (3 프레임) 만 나갔다 오는 Li
+        i = li[j_short]
+        k = next(x for x in np.argsort(np.linalg.norm((((sites - a8.get_scaled_positions()[i]) + 0.5) % 1 - 0.5) @ a8.cell.array, axis=1)) if x != ci0[j_short])
+        pos[25:28, i] = sites[k] @ a8.cell.array
+        pos += rng.normal(0, 0.05, pos.shape)
+        hs = hop_stats(cage_index(sym8, pos, cells, sites), FRAME_PS)
+        chk(hs["n_hopped_li"] == 12, f"[양성] 지속 이탈 (≥ 2 ps) Li 12 개를 센다 ({hs['n_hopped_li']})")
+        chk(hs["n_events"] == 24, f"[양성] 이벤트 = 가고 돌아옴 24 ({hs['n_events']})")
+        chk(hop_flag(333.15, hs) == "configuration changed", "[음성] 333 K f_hop 12/192 > 5 % → 'configuration changed' 표지")
+        chk(hop_flag(353.15, hs) is None, "[양성] 353 K 문턱 10 % (≤ 19) 안이면 표지 없음")
+        chk(hop_flag(333.15, dict(hs, n_hopped_li=9)) is None and hop_flag(333.15, dict(hs, n_hopped_li=10)) is not None,
+            "[양성] 333 K 경계: 9/192 표지 없음 · 10/192 표지")
+        hs2 = hop_stats(cage_index(sym8, pos[:, :], cells, sites)[:, 12:13], FRAME_PS)
+        chk(hs2["n_hopped_li"] == 0, "[음성] 1.5 ps 만 나갔다 온 Li 는 홉이 아니다 (2 ps 규칙)")
+        drift_pos = pos + np.linspace(0, 1, T_fr)[:, None, None] * np.array([2.5, 0, 0])   # 골격 · Li 가 같이 2.5 Å 표류
+        hs3 = hop_stats(cage_index(sym8, drift_pos, cells, sites), FRAME_PS)
+        chk(hs3["n_hopped_li"] == 12, "[양성] 골격 COM 표류를 빼고 센다 (같이 2.5 Å 움직여도 홉 수 그대로)")
+
+        # ── 캠페인 판독: 표지는 빼지 않는다 · 상한 멈춤 · 정본 레지스트리 ──────────────────────────────────────
+        def summ(c, T, a=5e-5, hop=None, grp="main", stat=True):
+            lnv = math.log(8133.0) + a * (T - T_CENTER) + {"c1": 0.0, "c2": 1e-4, "c3": -1e-4}.get(c, 0.0)
+            s = {"run_id": f"main_{c}_{_tkey(T)}", "attempt": 1, "group": grp, "T_K": T, "config_id": c,
+                 "config_sha256": c * 4, "usable": True, "excluded": [], "V_mean_A3": math.exp(lnv), "se_lnV": 2e-6,
+                 "G2": {"pass": True, "criteria": {"stationarity": {"pass": stat}}}}
+            if hop is not None:
+                s["hops"] = {"f_hop": hop / 192, "n_hopped_li": hop, "n_li": 192}
+                s["hop_flag"] = hop_flag(T, s["hops"])
+            return s
+        root2 = tmp / "camp2"
+        root2.mkdir()
+        S = [summ(c, T, hop=(12 if T == 333.15 and c == "c1" else 0)) for c in CONFIGS for T in T_WINDOW]
+        rd = campaign_readout(root2, pl, S)
+        chk(rd["headline"] is None and any("G6" in x for x in rd["withheld_because"]), "[양성] G6 · G8 없으면 머리값 없음")
+        chk("c1" in rd["alpha_by_config"] and any(f.get("flag") == "configuration changed" for f in rd["flags"]),
+            "[양성] 홉 문턱 넘은 런은 표지만 · 기울기에서 빼지 않는다 (c1 α 있음)")
+        S2 = [summ(c, T, hop=(50 if T == 333.15 and c != "c3" else 0)) for c in CONFIGS for T in T_WINDOW]
+        rd2 = campaign_readout(root2, pl, S2)
+        chk(any(f.get("flag") == "partially mobile at 333 K" for f in rd2["flags"]), "[음성] 333 K 배치 둘이 f_hop > 20 % → 'partially mobile'")
+        S3 = [summ(c, T, stat=not (T == 273.15 and c in ("c1", "c2"))) for c in CONFIGS for T in T_WINDOW]
+        rd3 = campaign_readout(root2, pl, S3)
+        chk(any("§3 ⑦" in x for x in rd3["withheld_because"]), "[음성] 창 한 온도 정상성이 배치 둘에서 떨어지면 α̅_V 를 내지 않는다")
+        def ctl(rid, grp, T, V=8133.0, se=2e-6, P=0.0, Pse=1e-4, B=None):
+            return {"run_id": rid, "attempt": 1, "group": grp, "T_K": T, "config_id": "c1", "config_sha256": "c1" * 4,
+                    "usable": True, "excluded": [], "V_mean_A3": V, "se_lnV": se, "P_total_mean_GPa": P, "P_total_se_GPa": Pse,
+                    "B_T_fluct_GPa": B, "G2": {"pass": True, "criteria": {"stationarity": {"pass": True}}}}
+        Bm, aa = 25.0, 5e-5
+        S5 = [summ(c, T) for c in CONFIGS for T in T_WINDOW]
+        S5[[s_["run_id"] for s_ in S5].index("main_c1_T293.15")]["B_T_fluct_GPa"] = Bm
+        S5 += [ctl("c1_c1_T293.15_P+0.20", "C1", T_CENTER, V=8133.0 * (1 - 0.2 / Bm)),
+               ctl("c1_c1_T293.15_P-0.20", "C1", T_CENTER, V=8133.0 * (1 + 0.2 / Bm)),
+               ctl("c2_c1_T253.15_Vfix", "C2", 253.15, P=-40 * aa * Bm), ctl("c2_c1_T333.15_Vfix", "C2", 333.15, P=40 * aa * Bm),
+               ctl("c2_c1_T293.15_Vp1", "C2", T_CENTER, P=-0.01 * Bm), ctl("c2_c1_T293.15_Vm1", "C2", T_CENTER, P=0.01 * Bm)]
+        pl5 = json.loads(json.dumps(pl))
+        add_decision(pl5, "c2_volume_A3", 8133.0, "selftest")
+        rd5 = campaign_readout(root2, pl5, S5)
+        chk(rd5["G3"].get("pass") is True and rd5["G6"].get("pass") is True and abs(rd5["G6"]["B_T_NVT_GPa"] - Bm) < 1e-9,
+            "[양성] C1 두 런 · C2 네 런이 서로 덮지 않는다 → G3 · G6 계산 (run_id 로 구별)")
+        root3 = tmp / "camp3"
+        root3.mkdir()
+        append_ledger(root3, {"run_id": "g1_eos", "status": "done", "gpu_h": 449.0})
+        (root3 / "k1_stop.json").write_text(json.dumps({"why": "cap"}))
+        rd4 = campaign_readout(root3, pl, S)
+        chk("aggregate" not in rd4 and rd4["headline"] is None and "incomplete_provisional" in rd4
+            and "비준 불가" in rd4["incomplete_provisional"]["label"], "[음성] 상한 멈춤 (① 미완) → α̅_V 없음 · '미완결 · 잠정'")
+        try:
+            canonical_path_guard(REPO / "db/properties/canonical_registry.json")       # 쓰지 않고 가드만 (변이가 진짜 파일을 못 건드리게)
+            chk(False, "[음성] 정본 레지스트리 경로를 못 막았다")
+        except StopReadout:
+            chk(True, "[음성] 정본 레지스트리 경로 (db/properties/canonical_registry.json) 는 막는다")
+        try:
+            write_provisional(tmp / "canonical_registry.json", rd4)
+            chk(False, "[음성] 이름이 canonical_registry.json 인 곳에 썼다")
+        except StopReadout:
+            chk(True, "[음성] 이름이 canonical_registry.json 이면 어디든 쓰지 않는다 (잠정 기록만)")
+        wp = write_provisional(root3 / "k1_readout_provisional.json", rd4)
+        chk(json.loads(wp.read_text())["citable"] is False, "[양성] 잠정 기록은 citable false · provisional")
+
+        def flexs(ang=90.0, ab=(20.1, 20.1, 20.1), V=8133.0, stat=True, ps4=1.0):
+            return {"cellpar_mean_se": {"a_A": (ab[0], 0.001), "b_A": (ab[1], 0.001), "c_A": (ab[2], 0.001),
+                                        "alpha_deg": (ang, 0.05), "beta_deg": (90.0, 0.05), "gamma_deg": (90.0, 0.05)},
+                    "V_mean_A3": V, "se_lnV": 1e-4,
+                    "G2": {"criteria": {"stationarity": {"pass": stat}, "framework": {"ps4_fraction": ps4}}}}
+        iso = {"V_mean_A3": 8133.0, "se_lnV": 1e-4}
+
+        # ── summarize_run — 가짜 런 폴더 (드라이버 꼴) ─────────────────────────────────────────────────────────
+        from ase.io import write as awrite
+        rdir = tmp / "runs" / "main_c1_T293.15"
+        rdir.mkdir(parents=True)
+        spr = dict(sp, eq_ps=2.0, prod_ps=40.0)                # 짧게 (시험 시간) — 설정 대조는 같은 spec 끼리
+        neq = int(spr["eq_ps"] * 100)
+        npr = int(spr["prod_ps"] * 100)
+        ntot = neq + 1 + npr                               # 드라이버 꼴: 줄 n = 0, 5, … · n ≤ eq 는 'eq' (n = 0 포함) · 그 뒤 생산
+        Vr = 1016.6 * np.exp(_ar1(ntot, 0.95, 0.004, rng))
+        _fake_thermo(rdir / "thermo.csv", Vr, np.zeros(ntot), 293.15, np.full(ntot, 1.5 * 52 * KB_EV * 293.15), neq + 1,
+                     extra={f"T_{e}": np.full(ntot, 293.15) for e in ("Cl", "Li", "P", "S")})
+        awrite(str(rdir / "start.xyz"), a8x, format="extxyz")
+        for k_ in range(0, (neq + npr) * 5, 250):
+            fr_ = a8x.copy()
+            fr_.info = {"step": k_}
+            awrite(str(rdir / "traj.xyz"), fr_, format="extxyz", append=True)
+        rj = {"run_id": spr["run_id"], "attempt": 1, "spec": {k: spr.get(k) for k in SETTINGS_KEYS},
+              "dynamics": {"class": "IsotropicMTKNPT"}, "velocity_seed": velocity_seed(spr["run_id"], 1),
+              "fingerprint": fp, "plan_sealed_sha256": spr["plan_sealed_sha256"], "status": "done",
+              "config": {"sha256": "abc", "config_id": "c1"}}
+        (rdir / "run.json").write_text(json.dumps(rj))
+        sr = summarize_run(rdir, spr, fp)
+        chk(sr["excluded"] == [] and sr["V_mean_A3"] and sr["tau_V_ps"] and sr["hops"]["n_li"] == 24,
+            "[양성] summarize_run: 드라이버 꼴 런 폴더 → 제외 없음 · ⟨V⟩ · τ_V · 홉 (Li 24)")
+        rj2 = dict(rj, status="running")
+        (rdir / "run.json").write_text(json.dumps(rj2))
+        chk(any("done 이 아니다" in x for x in summarize_run(rdir, spr, fp)["excluded"]), "[음성] 끝나지 않은 런 (running) 은 뺀다")
+        (rdir / "run.json").write_text(json.dumps(rj))
+        chk(any("생산 thermo 줄" in x for x in summarize_run(rdir, dict(spr, prod_ps=spr["prod_ps"] + 1.0), fp)["excluded"]),
+            "[음성] 생산 thermo 줄 수가 계획과 다르면 뺀다 (잘린 런 · 다른 길이)")
+
+        (rdir / "run_summary.json").write_text(json.dumps(dict(sr, usable=False, attempt=1)))
+        r2d = tmp / "runs" / "main_c1_T293.15__a2"
+        r2d.mkdir()
+        (r2d / "run_summary.json").write_text(json.dumps(dict(sr, usable=True, attempt=2)))
+        (tmp / "runs" / "main_c1_T293.15_other").mkdir()
+        chk(usable_run(tmp, "main_c1_T293.15")[0] == r2d, "[양성] 재시도로 통과한 시도 (__a2) 를 고른다 (이름이 비슷한 다른 런은 안 섞는다)")
+        (r2d / "run_summary.json").write_text(json.dumps(dict(sr, usable=False, attempt=2)))
+        try:
+            usable_run(tmp, "main_c1_T293.15")
+            chk(False, "[음성] 쓸 수 없는 시도만 있는데 골랐다")
+        except SystemExit:
+            chk(True, "[음성] 쓸 수 있는 시도가 없으면 그 값을 쓰는 결정을 내리지 않는다")
+
+        # ── 캠페인 머리값 길 (G3 · G6 · G8 · C4 다 있을 때) · G4 · G1 결정 ─────────────────────────────────────
+        g8x = {"label": "DFT 응력 대조 해상도 안 (within DFT stress-check resolution)"}
+        rd6 = campaign_readout(root2, pl5, S5)
+        chk(rd6["headline"] is None and rd6["withheld_because"] and all("G8" in x for x in rd6["withheld_because"]),
+            "[음성] G8 만 없으면 그 이유 하나로 머리값 없음")
+        rd7 = campaign_readout(root2, pl5, S5, extras={"g8": g8x})
+        chk(rd7["headline"] is not None and rd7["headline"]["name"] == "α̅_V" and abs(rd7["headline"]["alpha_bar_V_per_K"] - 5e-5) < 1e-7
+            and rd7["headline"]["G8_phrase"] == g8x["label"] and len(rd7["headline"]["tags"]) == 4,
+            "[양성] 게이트가 다 지나면 잠정 머리값 (α̅ = 5e-5 · 표지 넷 · G8 문구)")
+        fl = ctl("c4_c1_T293.15_full", "C4", T_CENTER)
+        fl.update(flexs(ang=92.0))
+        fl["usable"] = True
+        rd8 = campaign_readout(root2, pl5, S5 + [fl], extras={"g8": g8x})
+        chk(rd8["headline"] is not None and "정육면체 계량 불안정" in rd8["headline"]["name"], "[음성] 유연 셀이 넘으면 머리값 이름이 바뀐다")
+        S9 = [dict(x, se_lnV=1e-3) if x["group"] == "main" else x for x in S5]
+        rd9 = campaign_readout(root2, pl5, S9, extras={"g8": g8x})
+        chk(rd9["G4"]["pass"] is False and rd9["extension"]["action"] == "extend" and rd9["headline"] is None,
+            "[음성] σ 가 목표를 넘으면 G4 '해상도 부족' · 연장 규칙 발동 · 머리값 없음")
+        def wh(rd_, needle):
+            return rd_["headline"] is None and any(needle in x for x in rd_["withheld_because"])
+        S6 = [dict(x, P_total_mean_GPa=x["P_total_mean_GPa"] * 1.6) if x["run_id"] == "c2_c1_T333.15_Vfix" else x for x in S5]
+        chk(wh(campaign_readout(root2, pl5, S6, extras={"g8": g8x}), "G6"), "[음성] 판독: G6 실패 (NVT 길 1.6 배) → 머리값 보류")
+        flc = dict(fl)
+        flc.update(flexs(ps4=0.99))
+        flc["usable"] = True
+        chk(wh(campaign_readout(root2, pl5, S5 + [flc], extras={"g8": g8x}), "C4"), "[음성] 판독: C4 파국 (PS₄ 깨짐) → 머리값 보류")
+        S7 = S5 + [summ(c, T, grp="outer") for c in CONFIGS for T in T_OUTER]
+        c5r = ctl("c5_c1_T353.15_dt1", "C5", 353.15, V=math.exp(math.log(8133.0) + 5e-5 * 60) * 1.001)
+        chk(wh(campaign_readout(root2, pl5, S7 + [c5r], extras={"g8": g8x}), "C5"), "[음성] 판독: C5 (dt 1 fs 와 ⟨V⟩ 0.1 % 차) → 머리값 보류")
+        chk(campaign_readout(root2, pl5, S7, extras={"g8": g8x})["curvature"]["evaluated"], "[양성] 판독: 7 점이 다 있으면 곡률을 본다")
+        S8 = [dict(x, V_mean_A3=x["V_mean_A3"] * (1 + 4e-5)) if (x["T_K"] == 273.15 and x["config_id"] in ("c1", "c2")
+              and x["group"] == "main") else x for x in S7]
+        chk(wh(campaign_readout(root2, pl5, S8, extras={"g8": g8x}), "불연속"), "[음성] 판독: 7 점 잔차 > 4σ 가 배치 둘 → 불연속 의심 · 보류")
+        S10 = [dict(x, V_mean_A3=x["V_mean_A3"] * math.exp(3e-5 * (x["T_K"] - T_CENTER))) if x["config_id"] == "c2"
+               and x["group"] == "main" else x for x in S5]
+        chk(wh(campaign_readout(root2, pl5, S10, extras={"g8": g8x}), "G5"), "[음성] 판독: 배치 α 가 엇갈리면 (G5) c4 · c5 · 보류")
+        S11 = [x for x in S5 if not (x["T_K"] == 273.15 and x["config_id"] in ("c1", "c2") and x["group"] == "main")]
+        chk(wh(campaign_readout(root2, pl5, S11, extras={"g8": g8x}), "결측"), "[음성] 판독: 창 한 온도가 배치 둘에서 빠지면 보류 (결측 규칙)")
+        chk(wh(campaign_readout(root2, pl5, S5, extras={"g8": g8x, "g1": {"pass": False}}), "G1 실패"),
+            "[음성] 판독: G1 실패면 보류 (이 모델로 보고량을 정의하지 않는다)")
+        S12 = [x for x in S5 if x.get("config_id") != "c3"]
+        chk(wh(campaign_readout(root2, pl5, S12, extras={"g8": g8x}), "배치 2 개"), "[음성] 판독: α_c 가 배치 둘뿐이면 보류 (§9 배치 ≥ 3)")
+        pl0 = json.loads(json.dumps(pl5))
+        pl0["decisions"] = [d_ for d_ in pl0["decisions"] if d_["key"] != "g1"]
+        chk(any("G1" in x for x in campaign_readout(root2, pl0, S5, extras={"g8": g8x})["withheld_because"]),
+            "[음성] G1 통과 결정이 없으면 머리값 없음")
+
+        # ── G1 · G-mode · G6 · G7 · C4 · C5 ────────────────────────────────────────────────────────────────
+        sc8, dft = eos_scales_from_ledger()
+        chk(sc8 == [0.96, 0.97, 0.98, 0.99, 1.0, 1.02, 1.04, 1.06], "[양성] G1 부피 8 점을 원장 data_source 에서 읽는다")
+        try:
+            parse_eos_scales("v{096,100}")
+            chk(False, "[음성] 부피 목록 꼴 오류를 못 잡았다")
+        except StopReadout:
+            chk(True, "[음성] 부피 목록이 8 개가 아니면 멈춘다")
+        sys.path.insert(0, str(REPO / "tools/modelc_v3"))
+        import fit_bm_eos
+        Vd = np.array(sc8) * dft["V0_A3"]
+
+        def eos_pts(V0s, B0s, Bps):
+            E = fit_bm_eos.bm3(Vd, V0s, -1000.0, B0s, Bps)
+            return [{"V_A3": float(v), "E_eV": float(e), "converged": True} for v, e in zip(Vd, E)]
+        chk(g1_check(eos_pts(dft["V0_A3"] * 1.005, dft["B0_GPa"] * 0.9, dft["B0_prime"] + 1.0))["pass"], "[양성] G1 문턱 안 → 통과")
+        chk(g1_check(eos_pts(dft["V0_A3"] * 1.02, dft["B0_GPa"], dft["B0_prime"]))["pass"] is False, "[음성] G1 V₀ 2 % → 실패")
+        chk(g1_check(eos_pts(dft["V0_A3"], dft["B0_GPa"] * 0.75, dft["B0_prime"]))["pass"] is False, "[음성] G1 B₀ −25 % → 실패")
+        chk(g1_check(eos_pts(dft["V0_A3"], dft["B0_GPa"], dft["B0_prime"] + 2.0))["pass"] is False, "[음성] G1 B′ +2 → 실패")
+        pts_nc = eos_pts(dft["V0_A3"], dft["B0_GPa"], dft["B0_prime"])
+        pts_nc[3]["converged"] = False
+        chk(g1_check(pts_nc)["pass"] is None, "[음성] 이완 미수렴 점이 있으면 G1 판정 불가 (통과로 안 친다)")
+        rows_g = [{"group": g, "frame": i, "dP_mode_GPa": 0.001} for g in ("nvt_T253.15", "nvt_T333.15", "pilot") for i in range(10)]
+        chk(gmode_decide(rows_g)["mode"] == "turbo", "[양성] G-mode 문턱 안 → turbo")
+        rows_g2 = [dict(r, dP_mode_GPa=(0.004 if r["group"] == "nvt_T333.15" else 0.001)) for r in rows_g]
+        chk(gmode_decide(rows_g2)["mode"] == "default", "[음성] G-mode 두 끝 차 0.003 > 0.002 → default")
+        rows_g3 = [dict(r) for r in rows_g]
+        rows_g3[5]["dP_mode_GPa"] = 0.02
+        chk(gmode_decide(rows_g3)["mode"] == "default", "[음성] G-mode 프레임 하나 |ΔP| 0.02 > 0.01 → default")
+        try:
+            gmode_decide([dict(r, P_GPa=1.0) for r in rows_g])
+            chk(False, "[음성] G-mode 에 P 를 넣었는데 안 막았다")
+        except StopReadout:
+            chk(True, "[음성] G-mode 판독기에 P · V 열을 넣으면 멈춘다 (ΔP_mode 만)")
+        chk(gmode_decide(rows_g[:-1])["mode"] is None, "[음성] 프레임 10 개가 아니면 모드를 정하지 않는다")
+        B = 25.0
+        aN = 5e-5
+        dPdT = aN * B
+        g6p = g6_check(aN, 3e-6, 0.0, 1e-4, dPdT * 80, 1e-4, -0.01 * B, 1e-4, 0.01 * B, 1e-4, 8133.0)
+        chk(g6p["pass"] and abs(g6p["B_T_NVT_GPa"] - B) < 1e-9, "[양성] G6: NVT 길 α = NPT α → 통과 · B_T = −V∂P/∂V")
+        chk(not g6_check(aN * 1.5, 3e-6, 0.0, 1e-4, dPdT * 80, 1e-4, -0.01 * B, 1e-4, 0.01 * B, 1e-4, 8133.0)["pass"],
+            "[음성] G6: 두 길이 2σ 밖 → 실패")
+        chk(g7_check(0.0, 1e-5, 80 * 5e-5, 1e-5, 5e-5, 3e-6)["pass"], "[양성] G7 크기 일치")
+        g7f = g7_check(0.0, 1e-6, 80 * 8e-5, 1e-6, 5e-5, 3e-6)
+        chk(not g7f["pass"] and "미수렴" in g7f["label"], "[음성] G7 크기 어긋남 → '크기 미수렴' 표지")
+        chk(c5_check(0.0, 1e-5, 1e-5, 1e-5)["pass"] and not c5_check(0.0, 1e-5, 1e-4, 1e-5)["pass"], "[양성·음성] C5 dt 대조 2σ_comb")
+
+        chk(not flex_cell_check(flexs(), iso)["renamed"], "[양성] 유연 셀이 정육면체에 머물면 이름 그대로")
+        fx = flex_cell_check(flexs(ang=92.0), iso)
+        chk(fx["renamed"] and not fx["headline_withheld"] and "정육면체 계량 불안정" in fx["name"], "[음성] 각 2° → 이름 바꿈 (보고는 한다)")
+        chk(not flex_cell_check(dict(flexs(ang=91.55), cellpar_mean_se=dict(flexs()["cellpar_mean_se"], alpha_deg=(91.55, 0.05))),
+                                iso)["renamed"], "[양성] 문턱 초과가 2σ 유의가 아니면 넘은 것으로 안 친다")
+        chk(flex_cell_check(flexs(ab=(20.1, 20.1, 20.6)), iso)["exceeded"]["axis_anisotropy"], "[음성] 축 비등방 2.5 % → 넘음")
+        chk(flex_cell_check(flexs(V=8133.0 * 1.06), iso)["headline_withheld"], "[음성] |ΔV|/V 6 % → 파국 · 머리값 보류")
+        chk(flex_cell_check(flexs(ps4=0.99), iso)["headline_withheld"], "[음성] PS₄ 깨짐 → 파국 · 머리값 보류")
+
+        # ── G8 — 겹침 상실 대 편향 실패 ─────────────────────────────────────────────────────────────────────
+        def g8tab(sdU, bias, M=20, spacing=5.0, cov=0.0):
+            tb = []
+            for T in (253.15, 333.15):
+                Pu = rng.normal(0.0, 0.05, M)
+                dU = rng.normal(0.0, sdU, M) + cov * Pu
+                for i in range(M):
+                    tb.append({"T_K": T, "t_ps": 20 + spacing * (i + 1), "P_uma_pot_GPa": Pu[i], "U_uma_eV": 0.0,
+                               "P_dft_GPa": Pu[i] + 0.1 + (bias * 80 * 25.0 if T == 333.15 else 0.0) + rng.normal(0, 0.002),
+                               "U_dft_eV": dU[i]})
+            return tb
+        r_ok = g8_evaluate(g8tab(0.002, 0.0), 25.0)
+        chk(r_ok["label"].startswith("DFT 응력 대조 해상도 안"), f"[양성] G8 작은 차 → 해상도 안 ({r_ok['label']})")
+        r_np = g8_evaluate(g8tab(0.2, 0.0), 25.0)
+        chk(r_np["label"].startswith("non-perturbative"), "[음성] σ(βΔU) > 2 → 'non-perturbative mismatch (inconclusive)'")
+        r_b = g8_evaluate(g8tab(0.002, 3e-5), 25.0)
+        chk(r_b["label"].startswith("G8 fail") and r_b["label"] != r_np["label"], "[음성] 겹침 유지 · |δα| > 1e-5 → 'G8 fail (UMA bias)' (다른 이름표)")
+        r_c = g8_evaluate(g8tab(0.002, 0.0, cov=0.05), 25.0)
+        chk(abs(r_c["per_T"]["T253.15"]["cov_term_GPa"]) > 0 and r_c["delta_alpha"] != r_c["delta_alpha_no_cov"],
+            "[양성] 공분산 항을 따로 · 합쳐 적는다")
+        chk(g8_evaluate(g8tab(0.002, 0.0, M=19), 25.0)["label"] is None, "[음성] 온도당 스냅숏 < 20 → 판정 안 함")
+        chk(g8_evaluate(g8tab(0.002, 0.0, spacing=3.0), 25.0)["label"] is None, "[음성] 스냅숏 간격 < 4 ps → 판정 안 함")
+        chk(g8_evaluate(g8tab(0.002, 0.0, spacing=5.0), 25.0, tau_V_by_T={253.15: 3.0, 333.15: 3.0})["label"] is None,
+            "[음성] 간격 < 2τ_V → 판정 안 함")
+        t1 = g8tab(0.002, 0.0)
+        chk(g8_evaluate(t1, 25.0)["sigma_boot"] == g8_evaluate(t1, 25.0)["sigma_boot"], "[양성] 부트스트랩 시드 고정 → 재현")
+        gr = g8_grid(20.0, 200.0, 1.0, 20)
+        chk(gr["spacing_ps"] == 5.0 and len(gr["times_ps"]) == 20 and set(gr["probe_times_ps"]) <= set(gr["times_ps"]),
+            "[양성] G8 격자 5 ps · M = 20 · 탐침 5 장이 집합 안")
+        chk(g8_grid(20.0, 200.0, 4.0, 40)["enough"] is False, "[음성] 2τ_V 8 ps 면 200 ps 에 40 장이 안 나온다 → 모자람")
+        chk(g8_choose_M({253.15: [0, 0.001, -0.001, 0.0005, 0], 333.15: [0] * 5}) == 20
+            and g8_choose_M({253.15: [0, 0.05, -0.05, 0.025, 0], 333.15: [0] * 5}) == 40, "[양성] 탐침 산포로 M 20 · 40 고르기")
+        tmpl = (REPO / "runs/static_ab/a/scf.in").read_text()
+        a_sn = a52.copy()
+        a_sn.positions += rng.normal(0, 0.1, a_sn.positions.shape)
+        txt_in = g8_dft_input(tmpl, a_sn, "k1g8_x")
+        chk(_settings_part(txt_in) == _settings_part(tmpl), "[양성] G8 DFT 입력 = 승계 템플릿 (구조 · prefix 만 바뀜)")
+        chk(_settings_part(txt_in.replace("conv_thr     = 1.0d-9", "conv_thr     = 1.0d-8")) != _settings_part(tmpl),
+            "[음성] 설정 한 줄이라도 바뀌면 템플릿과 다르다 (점마다 다른 설정 금지)")
+
+        # ── G8 표 — QE 출력 (가짜) + 같은 좌표 · 같은 설정 ───────────────────────────────────────────────────────
+        def qe_out(E_ry, P_kbar, n, conv=True):
+            f = "\n".join(f"     atom {i + 1:4d} type  1   force =     0.00000000    0.00000000    0.00000000" for i in range(n))
+            rows3 = "".join("   0.0 0.0 0.0  " + " ".join(f"{(P_kbar if i == k else 0.0):10.2f}" for k in range(3)) + "\n"
+                            for i in range(3))
+            return ("     Program PWSCF v.7.4.1 starts on  1Dec2026\n"
+                    f"!    total energy              =   {E_ry:.8f} Ry\n"
+                    + ("     convergence has been achieved in  12 iterations\n" if conv else "")
+                    + "     Forces acting on atoms (cartesian axes, Ry/au):\n\n" + f + "\n\n"
+                    + f"     total   stress  (Ry/bohr**3)                   (kbar)     P=  {P_kbar:12.2f}\n" + rows3
+                    + "\n     JOB DONE.\n")
+        g8d = tmp / "g8"
+        rows_u, dirs = [], []
+        for i in range(3):
+            w = g8d / f"p{i}"
+            w.mkdir(parents=True)
+            an = a52.copy()
+            an.positions += rng.normal(0, 0.05, an.positions.shape)
+            (w / "scf.in").write_text(g8_dft_input(tmpl, an, f"p{i}"))
+            (w / "scf.out").write_text(qe_out(-1000.0 - i, -10.0 * (i + 1), len(an)))
+            rows_u.append({"T_K": 253.15, "t_ps": 25.0 + 5 * i, "step": 12500 + 2500 * i, "P_pot_GPa": -0.5, "E_pot_eV": -13900.0,
+                           "positions": an.get_positions().tolist(), "cell": an.cell.array.tolist()})
+            dirs.append(w)
+        tb = g8_table(rows_u, dirs, tmpl)
+        chk(len(tb) == 3 and abs(tb[1]["P_dft_GPa"] - (-2.0)) < 1e-9 and abs(tb[1]["U_dft_eV"] - (-1001.0 * 13.605693122994)) < 1e-6,
+            "[양성] G8 표: QE 에너지 · 압력 (kbar → GPa) 과 UMA 행을 같은 점끼리 묶는다")
+        bad_rows = json.loads(json.dumps(rows_u))
+        bad_rows[2]["positions"][0][0] += 0.01
+        try:
+            g8_table(bad_rows, dirs, tmpl)
+            chk(False, "[음성] 좌표 다른 점을 못 잡았다")
+        except StopReadout:
+            chk(True, "[음성] G8: DFT 좌표가 UMA 스냅숏과 다르면 멈춘다 (같은 좌표끼리)")
+        (dirs[1] / "scf.in").write_text((dirs[1] / "scf.in").read_text().replace("degauss     = 0.01", "degauss     = 0.02"))
+        try:
+            g8_table(rows_u, dirs, tmpl)
+            chk(False, "[음성] 설정 다른 점을 못 잡았다")
+        except StopReadout:
+            chk(True, "[음성] G8: 한 점이라도 설정이 다르면 멈춘다 (점마다 다른 설정 금지)")
+        (dirs[1] / "scf.in").write_text((dirs[1] / "scf.in").read_text().replace("degauss     = 0.02", "degauss     = 0.01"))
+        (dirs[0] / "scf.out").write_text(qe_out(-1000.0, -10.0, len(a52), conv=False))
+        try:
+            g8_table(rows_u, dirs, tmpl)
+            chk(False, "[음성] 미수렴 SCF 를 못 잡았다")
+        except StopReadout:
+            chk(True, "[음성] G8: SCF 미수렴 점이 있으면 멈춘다 (다른 설정으로 전부 다시 봉인)")
+
+        # ── G9 — 아는 γ · 허수 모드 규칙 ──────────────────────────────────────────────────────────────────────
+        nat = 4
+        syms = ["Li", "Li", "S", "S"]
+        lam0 = np.array([0.0, 0.0, 0.0] + list(np.linspace(0.02, 0.2, 3 * nat - 3)))
+        gam_true = np.array([0, 0, 0] + list(np.linspace(0.5, 2.5, 3 * nat - 3)))
+        Q, _ = np.linalg.qr(rng.normal(size=(3 * nat, 3 * nat)))
+
+        def Dv(s, lam=lam0):
+            return Q @ np.diag(lam * s ** (-2 * gam_true)) @ Q.T
+        Vv = 100.0
+        g9 = g9_evaluate([Dv(0.99)], [Dv(1.0)], [Dv(1.01)], [np.zeros(3)], Vv, syms)
+        nu = np.sqrt(lam0[3:]) * THZ_PER_SQRT_EV_A2_AMU
+        x = H_EV_PER_THZ * nu / (KB_EV * 253.15)
+        cv = x ** 2 * np.exp(x) / np.expm1(x) ** 2
+        R_true = (gam_true[3:] * cv).sum() / gam_true[3:].sum()
+        chk(g9["defined"] and abs(g9["R"]["T253.15"] - R_true) < 2e-3, f"[양성] G9 아는 γ 에서 R(253) = {g9['R']['T253.15']:.4f} (참 {R_true:.4f})")
+        lam_i = lam0.copy()
+        lam_i[5] = -0.01
+        g9i = g9_evaluate([Dv(0.99, lam_i)], [Dv(1.0, lam_i)], [Dv(1.01, lam_i)], [np.zeros(3)], Vv, syms)
+        chk(not g9i["defined"], "[음성] 허수 모드 비율 > 1 % → R(T) 미정의")
+        big = 51
+        lamb = np.array([0, 0, 0] + list(np.linspace(0.02, 0.2, 3 * big - 3)))
+        lamb[10] = -0.002
+        Qb, _ = np.linalg.qr(rng.normal(size=(3 * big, 3 * big)))
+        Db = Qb @ np.diag(lamb) @ Qb.T
+        g9f = g9_evaluate([Db], [Db], [Db], [np.zeros(3)], Vv, ["S"] * big)
+        chk(not g9f["defined"] and g9f["n_framework_imag"] == 1 and g9f["imag_fraction"] < 0.01,
+            "[음성] 허수 비율 < 1 % 여도 골격 (S) 허수 모드가 있으면 R 미정의")
+        g9l = g9_evaluate([Db], [Db], [Db], [np.zeros(3)], Vv, ["Li"] * big)
+        chk(g9l["defined"] or g9l["R"] is None, "[양성] Li 만의 허수 모드 하나 (< 1 %) 는 R 을 막지 않는다")
+        g9c = g9_evaluate([Dv(0.99, lam0 * 50)], [Dv(1.0, lam0 * 50)], [Dv(1.01, lam0 * 50)], [np.zeros(3)], Vv, syms)
+        chk(g9c["cold_caveat"] is not None, "[양성] 높은 주파수 (R(253) < 0.9) → 차가운 끝 과대평가 한 줄")
+    finally:
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+    print(f"selftest: {ok[1]}/{ok[0]}")
+    return 0 if ok[0] == ok[1] else 1
+
+
+# ═══════════════════════════════════════════ CLI ═══════════════════════════════════════════════════════════════
+def usable_run(root, run_id):
+    """그 런의 쓸 수 있는 시도 (G2 재시도면 runs/<id>__a2 …) — 가장 나중 시도 중 usable 인 것. 없으면 SystemExit (지어내지 않는다)."""
+    best = None
+    for d in sorted(Path(root).glob(f"runs/{run_id}*")):
+        if d.name != run_id and not re.fullmatch(re.escape(run_id) + r"__a\d+", d.name):
+            continue
+        f = d / "run_summary.json"
+        if f.exists():
+            s_ = json.loads(f.read_text())
+            if s_.get("usable") and (best is None or s_["attempt"] > best[1]["attempt"]):
+                best = (d, s_)
+    if best is None:
+        raise SystemExit(f"⛔ {run_id}: 쓸 수 있는 시도가 없다 (G2 · 설정) — 이 값을 쓰는 결정을 내리지 않는다")
+    return best
+
+
+def _g8_runs(root):
+    out = {}
+    for T in (253.15, 333.15):
+        d, summ = usable_run(root, f"g8_uma_{_tkey(T)}")
+        out[T] = (d, summ, json.loads((d / "run.json").read_text()))
+    return out
+
+
+def _cli_g8_inputs(a, plan, root):
+    """G8 DFT 입력 (승계 템플릿 runs/static_ab/a/scf.in) — 탐침 5 장 또는 M 장. 점마다 frame.json (좌표 · 셀 · 스텝 · UMA P_pot · E_pot)."""
+    from ase.io import iread
+    tmpl = (REPO / "runs/static_ab/a/scf.in").read_text()
+    out_root = Path(a.dft_root)
+    n = 0
+    for T, (d, summ, rec) in _g8_runs(root).items():
+        if not summ["usable"]:
+            raise SystemExit(f"⛔ {d.name} 를 쓸 수 없다 (G2 · 설정) — G8 입력을 만들지 않는다")
+        sp = rec["spec"]
+        g = g8_grid(sp["eq_ps"], sp["prod_ps"], summ["tau_V_ps"], a.M or G8["M_min"])
+        times = g["probe_times_ps"] if a.probe else g["times_ps"]
+        if not a.probe and (a.M not in (G8["M_min"], G8["M_max"]) or not g["enough"]):
+            raise SystemExit(f"⛔ M 은 20 또는 40 (탐침 뒤) · 격자가 모자라면 만들지 않는다 ({g})")
+        th = read_thermo(d / "thermo.csv")
+        steps = {int(round(t * 1000.0 / sp["dt_fs"])) for t in times}
+        for at in iread(str(d / "traj.xyz"), index=":"):
+            st = int(at.info.get("step", -1))
+            if st not in steps:
+                continue
+            j = int(np.where(th["step"] == st)[0][0])
+            name = f"k1g8_{_tkey(T)}_s{st}"
+            w = out_root / name
+            w.mkdir(parents=True, exist_ok=True)
+            (w / "scf.in").write_text(g8_dft_input(tmpl, at, name))
+            _write_json(w / "frame.json", {"T_K": T, "step": st, "t_ps": st * sp["dt_fs"] / 1000.0,
+                                           "positions": at.get_positions().tolist(), "cell": at.cell.array.tolist(),
+                                           "P_pot_GPa": float(th["P_pot_GPa"][j]), "E_pot_eV": float(th["E_pot_eV"][j]),
+                                           "uma_run": d.name, "uma_run_traj_sha256": _sha256_file(d / "traj.xyz")})
+            n += 1
+    print(f"G8 DFT 입력 {n} 점 → {out_root} (실행은 tools/doping/run_force_check_scf.sh · QE GPU)")
+    return 0
+
+
+def _cli_g8_table(a, plan, root):
+    dirs = sorted(p for p in Path(a.dft_root).iterdir() if (p / "frame.json").exists() and (p / "scf.out").exists())
+    rows = [json.loads((p / "frame.json").read_text()) for p in dirs]
+    tmpl = (REPO / "runs/static_ab/a/scf.in").read_text()
+    tb = g8_table(rows, dirs, tmpl)
+    _write_json(root / "g8_table.json", {"rows": tb, "n": len(tb), "dft_root": str(a.dft_root)})
+    print(f"G8 표 {len(tb)} 행 → {root / 'g8_table.json'}")
+    return 0
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if "--selftest" in argv:
+        return _selftest()
+    ap = argparse.ArgumentParser(prog="k1_alpha.py", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("plan")
+    p.add_argument("action", choices=("seal", "check", "decide", "show"))
+    p.add_argument("key", nargs="?")
+    p.add_argument("value", nargs="?")
+    p.add_argument("--root", required=True)
+    p.add_argument("--order_seed", type=int, default=None)
+    p.add_argument("--why", default="")
+    p.add_argument("--by", default="사용자")
+    p.add_argument("--calc", default="uma")
+    lg = sub.add_parser("ledger-add")
+    lg.add_argument("--root", required=True)
+    lg.add_argument("--run_id", required=True)
+    lg.add_argument("--gpu_h", type=float, required=True)
+    lg.add_argument("--status", required=True)
+    lg.add_argument("--note", default="")
+    for name in ("g1", "gmode", "pilot", "run-summary", "readout", "c2-volume", "g8-inputs", "g8-table", "g8", "g9"):
+        q = sub.add_parser(name)
+        q.add_argument("--root", required=True)
+        q.add_argument("--points")
+        q.add_argument("--eval")
+        q.add_argument("--run_dir")
+        q.add_argument("--npz")
+        q.add_argument("--dft_root")
+        q.add_argument("--probe", action="store_true", help="g8-inputs: 탐침 5 장만")
+        q.add_argument("--M", type=int, default=None, help="g8-inputs: 20 또는 40 (탐침 뒤 g8 --choose_M 결과)")
+        q.add_argument("--choose_M", action="store_true", help="g8: 탐침 표로 M 만 고른다")
+        q.add_argument("--apply", action="store_true")
+    a = ap.parse_args(argv)
+    if a.cmd == "plan":
+        path = Path(a.root) / "k1_plan.json"
+        if a.action == "seal":
+            if path.exists():
+                raise SystemExit(f"⛔ {path} 가 이미 있다 — 다시 봉인하지 않는다 (새 결정 · 새 루트)")
+            Path(a.root).mkdir(parents=True, exist_ok=True)
+            _write_json(path, seal_plan(order_seed=a.order_seed, calc=a.calc))
+            print(f"봉인 → {path}")
+            return 0
+        plan = load_plan(a.root)
+        if a.action == "check":
+            print(f"봉인 해시 · 카드 해시 맞음 ({plan['sealed_sha256'][:16]}…) · 결정 {len(plan['decisions'])} 건")
+            return 0
+        if a.action == "show":
+            print(json.dumps({"stop_order": plan["sealed"]["stop_order"], "decisions": plan["decisions"]}, ensure_ascii=False, indent=1))
+            return 0
+        try:
+            val = json.loads(a.value)
+        except (TypeError, json.JSONDecodeError):
+            val = a.value
+        add_decision(plan, a.key, val, a.why, by=a.by)
+        _write_json(path, plan)
+        print(f"결정 덧붙임 {a.key} = {val!r}")
+        return 0
+    if a.cmd == "ledger-add":
+        append_ledger(a.root, {"run_id": a.run_id, "status": a.status, "gpu_h": a.gpu_h, "note": a.note, "kind": "manual"})
+        return 0
+    plan = load_plan(a.root)
+    root = Path(a.root)
+    if a.cmd == "g9":
+        z = np.load(a.npz, allow_pickle=False)
+        r = g9_evaluate(z["D_minus"], z["D0"], z["D_plus"], z["q"], float(z["V0"]), [str(s) for s in z["symbols"]])
+        r["npz"], r["npz_sha256"] = str(a.npz), _sha256_file(a.npz)
+        _write_json(root / "g9_result.json", r)
+        print(json.dumps({k: r[k] for k in ("defined", "R", "imag_fraction", "n_framework_imag") if k in r}, ensure_ascii=False, default=float))
+        return 0
+    ref = json.loads((Path(a.root) / "k1_env_reference.json").read_text())["fingerprint"] \
+        if (Path(a.root) / "k1_env_reference.json").exists() else None
+    if a.cmd == "g1":
+        r = g1_check(json.loads(Path(a.points).read_text())["points"])
+        _write_json(root / "g1_result.json", r)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
+        if a.apply and r["pass"] is not None:
+            add_decision(plan, "g1", bool(r["pass"]), "G1 판독 (k1_alpha.py g1)", evidence=a.points)
+            _write_json(Path(a.root) / "k1_plan.json", plan)
+        return 0
+    if a.cmd == "gmode":
+        r = gmode_decide(json.loads(Path(a.eval).read_text())["rows"])
+        _write_json(root / "gmode_result.json", r)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
+        if a.apply and r["mode"]:
+            add_decision(plan, "inference_mode", r["mode"], "G-mode 판독", evidence=a.eval)
+            _write_json(Path(a.root) / "k1_plan.json", plan)
+        return 0
+    run_id = json.loads((Path(a.run_dir) / "run.json").read_text())["run_id"] if a.run_dir else None
+    if a.cmd == "pilot":
+        spec = resolve_run(plan, run_id)
+        r = pilot_readout(a.run_dir, spec, ref)
+        print(json.dumps(r, ensure_ascii=False, indent=1, default=float))
+        if a.apply:
+            if r["settings_problems"]:
+                raise SystemExit("⛔ 파일럿 설정 문제 — 결정을 쓰지 않는다: " + " · ".join(r["settings_problems"]))
+            add_decision(plan, "t_prod_ps", r["t_prod_ps"], "§3b 길이 규칙", evidence=str(Path(a.run_dir) / "thermo.csv"))
+            thr = json.loads((Path(a.run_dir) / "run.json").read_text()).get("throughput_ps_per_h")
+            if _fin(thr):
+                add_decision(plan, "throughput_ps_per_h_416", float(thr), "§4c 파일럿이 처리량을 갈아끼운다",
+                             evidence=str(Path(a.run_dir) / "run.json"))
+            if r["transient"]["pass"]:
+                add_decision(plan, "discard_ps", EQ_PS, "개정 2 Q1 과도 끝", evidence=str(Path(a.run_dir) / "thermo.csv"))
+            else:
+                print("⛔ 과도가 20 ps 안에 안 끝났다 — 모든 런의 버림 길이를 같은 값으로 늘린다 (값은 사용자가 정한다 · Q14)")
+            _write_json(Path(a.root) / "k1_plan.json", plan)
+        return 0
+    if a.cmd == "run-summary":
+        spec = resolve_run(plan, run_id)
+        s = summarize_run(a.run_dir, spec, ref)
+        _write_json(Path(a.run_dir) / "run_summary.json", s)
+        print(json.dumps({k: s[k] for k in ("run_id", "usable", "excluded")}, ensure_ascii=False, indent=1) + "\n G2 " + str(s["G2"]["pass"]))
+        return 0
+    if a.cmd == "c2-volume":
+        dsum, s = usable_run(root, f"main_c1_{_tkey(T_CENTER)}")
+        if a.apply:
+            add_decision(plan, "c2_volume_A3", s["V_mean_A3"], "개정 1 Q2 — C2 중심 부피 = ⟨V⟩_NPT(293 K) of c1",
+                         evidence=str(dsum / "run_summary.json"))
+            _write_json(root / "k1_plan.json", plan)
+        print("C2 중심 부피 결정을 " + ("덧붙였다" if a.apply else "계산했다 (--apply 없이 쓰지 않음)"))
+        return 0
+    if a.cmd == "g8-inputs":
+        return _cli_g8_inputs(a, plan, root)
+    if a.cmd == "g8-table":
+        return _cli_g8_table(a, plan, root)
+    if a.cmd == "g8":
+        tb = json.loads((root / "g8_table.json").read_text())["rows"]
+        if a.choose_M:
+            byT = {}
+            for r in tb:
+                byT.setdefault(round(float(r["T_K"]), 2), []).append(r["P_dft_GPa"] - r["P_uma_pot_GPa"])
+            print(f"M = {g8_choose_M(byT)} (개정 2 Q3)")
+            return 0
+        rd = json.loads((root / "k1_readout_provisional.json").read_text()) if (root / "k1_readout_provisional.json").exists() else {}
+        B = (rd.get("G6") or {}).get("B_T_NVT_GPa")
+        if not _fin(B):
+            raise SystemExit("⛔ G8 의 B_T (Q2 권고 = C2 의 B_T) 가 아직 없다 — C2 판독 뒤")
+        tau = {T: summ["tau_V_ps"] for T, (_, summ, _) in _g8_runs(root).items()}
+        r = g8_evaluate(tb, float(B), tau_V_by_T=tau)
+        _write_json(root / "g8_result.json", r)
+        print(json.dumps({k: r.get(k) for k in ("label", "delta_alpha", "two_sigma")}, ensure_ascii=False, default=float))
+        return 0
+    if a.cmd == "readout":
+        sums = [json.loads(p.read_text()) for p in sorted(root.glob("runs/*/run_summary.json"))]
+        ex = {}
+        for k in ("g1", "gmode", "g8", "g9"):
+            f = root / f"{k}_result.json"
+            if f.exists():
+                ex[k] = json.loads(f.read_text())
+        rec = campaign_readout(root, plan, sums, ex, ref)
+        out = write_provisional(root / "k1_readout_provisional.json", rec)
+        print(f"잠정 기록 → {out} · 머리값 {'있음 (잠정)' if rec['headline'] else '없음'} · 보류 이유 {len(rec['withheld_because'])}")
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

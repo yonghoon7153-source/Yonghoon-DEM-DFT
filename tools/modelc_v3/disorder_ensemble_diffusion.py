@@ -45,6 +45,18 @@ Then the same for modelc (--v0_xyz <modelc V0 xyz> --label modelc ...).
 
 Cost ~ (n_levels with d=0 counts as 1 replica) * n_configs * n_T MD runs.
 Default comp1: (1 + 3) configs * 3 T = 12 MD * ~35-45 min = ~7-9 h. Run in bg.
+
+K1 (우주 K1 α(T) · 2026-12-01 · 결과 전) — NPT 경로는 --k1 로만 들어온다 (아래 'K1' 절 · 옛 경로는 그대로)
+------------------------------------------------------------------------------------------------
+카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json (D-2026-12-01-space-k1-alpha-t · active) §4 G0 의
+'--ensemble npt_mtk_iso (C4 용 npt_mtk_full)' 이 여기 있다: 등방 MTK NPT (ASE IsotropicMTKNPT · Nosé–Hoover 사슬 ·
+열욕 100 스텝 · 바로스탯 1000 스텝 · P_ext = 운동 항 포함 총압) · 전체 셀 MTK (MTKNPT · C4 한 런) · Langevin NVT (C2 · G-mode).
+계획 · 환경 지문 · 판독 · 게이트는 tools/space/k1_alpha.py. 도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md.
+    python3 tools/space/k1_alpha.py plan seal --root <R>                      # 봉인 (파일럿 전)
+    python3 disorder_ensemble_diffusion.py --k1 queue --k1_root <R> --k1_first_job   # 첫 잡 (지문 기준을 만든다)
+    python3 disorder_ensemble_diffusion.py --k1 queue --k1_root <R>           # 그다음부터 (결정이 빠지면 멈춘다)
+⚠ 질량 중심 운동량을 0 에서 시작한다 (Stationary) — ASE MTK 사슬은 3N 자유도로 데우므로 내부 온도는 T·3N/(3N−3)
+  (416 원자 +0.24 % · 52 원자 +1.9 %) 이다. thermo 의 T 는 3N 으로 재서 목표와 같다 (G2). 고칠 수 없다 (MTKNPT 는 구속을 안 받는다).
 """
 import argparse
 import sys
@@ -56,8 +68,11 @@ import numpy as np
 from ase import units
 from ase.io import read, write
 from ase.md.langevin import Langevin
-from ase.md.velocitydistribution import MaxwellBoltzmannDistribution
+from ase.md.velocitydistribution import MaxwellBoltzmannDistribution, Stationary
 from ase.optimize import FIRE
+import itertools
+import os
+import platform
 
 kB_eV = 8.617333262e-5  # eV/K
 
@@ -402,14 +417,880 @@ def selftest():
     chk("⛔음성: 그래도 **N_eff 는 살아 있다** — 창과 무관한 양이다",
         ex2.get("msd_max_A2") is not None and ex2.get("n_eff_he2018") is not None)
 
+    _k1_selftest(lambda name, cond: chk(name, cond))     # K1 (우주 α(T)) NPT 경로 — 조화 상자 계산기 · UMA 없이
+
     print(f"\n  selftest {ok[0]}/{ok[0]+ok[1]} 통과")
     return 1 if ok[1] else 0
+
+
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# K1 — 우주 K1 α(T) 의 NPT 경로 (2026-12-01 · 결과 전 · 카드 db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json)
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+#  카드 §4 G0: 'NPT 경로는 기존 드라이버 … 에 --ensemble npt_mtk_iso (C4 용 npt_mtk_full) 를 더한다'. 여기는 **UMA 를 도는
+#  쪽** 만 있다 — 계획 (봉인 순서 · 멈춤 순서 · 상한) · 환경 지문 대조 · 판독 · 게이트는 tools/space/k1_alpha.py (UMA 없이 돈다).
+#  옛 경로 (Langevin NVT · MSD · 아레니우스) 는 바이트 하나 안 바뀐다 — K1 은 --k1 로만 들어온다.
+#
+#  하위 명령 (--k1 …)
+#    queue    봉인 순서대로 다음 잡들을 돈다 (0 단계 G1 EOS · G9 포논 · G-mode NVT · 담금질 · 파일럿 · G-mode 판독 · 주 런 …) —
+#             잡마다 시작 전: 결정 누락 (G1 통과 · 버림 · t_prod · 모드 · C2 부피) 이면 멈춤 · 누적 + 견적 > 상한이면 k1_stop.json
+#             쓰고 멈춤 · 외부 잡 (G8 DFT) 이면 멈춤. MD 가 끝나면 G2 (k1_alpha.summarize_run) — 떨어지면 새 속도 시드로 바로 한 번
+#             (Q7) · 두 번이면 결측. 연장 결정 (extend_to_ps) 이 있으면 끝난 런을 이어 돈다.
+#    run      한 잡만 (봉인 순서에서 앞선 잡이 다 끝났을 때만 · --ensemble 이 계획과 같을 때만)
+#  잡 시작 때마다: ASE MTK 클래스 확인 (없으면 거부) · 환경 지문 (UMA 체크포인트 sha256 · ASE · PyTorch · CUDA · NVIDIA 드라이버 ·
+#  이 드라이버 sha256 · k1 모듈 sha256 · 호스트 · GPU) 을 첫 잡 기준 (<root>/k1_env_reference.json) 과 대조 — 다르면 거부.
+#
+#  ⛔ K1 경로가 못 하는 것
+#    · Berendsen · Langevin-NPT · 다른 바로스탯을 고를 수 없다 (카드 §3 ①) — 앙상블은 npt_mtk_iso · npt_mtk_full · langevin_nvt 뿐.
+#    · turbo 를 요청했는데 안 걸리면 기본 모드로 **내려가지 않는다** (옛 경로와 다르다) — K1 은 한 모드라 멈춘다.
+#    · 이어 돌리기 (연장) 는 위치 · 운동량 · 셀만 잇는다 — Nosé–Hoover 사슬 · 바로스탯 운동량은 0 에서 다시 시작한다 (Q20).
+#    · 비용 (GPU-h) 은 벽시계 × --k1_gpu_share 다 — 공유 점유를 재지 못한다 (카드 §4c 셈법 · 기본 1.0 = 보수).
+#    · G8 DFT 단일점 · QE 는 돌리지 않는다 (tools/doping/run_force_check_scf.sh · 끝나면 k1_alpha.py ledger-add).
+#    · 판독하지 않는다 — G2 는 재시도 결정에만 쓰고 ⟨V⟩ · α 를 찍지 않는다 (화면에 부피 요약 없음 · 결과 전 규율).
+K1_ENSEMBLES = ("langevin_nvt", "npt_mtk_iso", "npt_mtk_full")
+K1_V0_XYZ = Path(__file__).resolve().parents[2] / "db/structures/comp1_V0_k444.xyz"
+K1_MAX_REDRAW = 5
+_K1_MOD = None
+
+
+def _k1():
+    """tools/space/k1_alpha.py (계획 · 지문 · 판독) — 같은 저장소의 다른 폴더."""
+    global _K1_MOD
+    if _K1_MOD is None:
+        p = str(Path(__file__).resolve().parents[2] / "tools" / "space")
+        if p not in sys.path:
+            sys.path.insert(0, p)
+        import k1_alpha as _m
+        _K1_MOD = _m
+    return _K1_MOD
+
+
+def k1_make_calc(kind, atoms=None, device="cuda", mode="default"):
+    """K1 계산기. uma = uma-s-1p1 · omat (turbo 실패 시 멈춤 — 내려가지 않는다). harmonic · lj = selftest 용 (물리 아님)."""
+    if kind == "uma":
+        from fairchem.core import pretrained_mlip
+        from fairchem.core.calculate.ase_calculator import FAIRChemCalculator
+        kw = {"inference_settings": "turbo"} if mode == "turbo" else {}
+        pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, **kw)
+        c = FAIRChemCalculator(pu, task_name="omat")
+        c._k1_mode = mode
+        return c
+    if kind == "harmonic":
+        return _k1().harmonic_box_calc(atoms.get_scaled_positions(), np.full(len(atoms), 3.0), 25.0, atoms.get_volume())
+    if kind == "lj":
+        from ase.calculators.lj import LennardJones
+        return LennardJones(sigma=2.3, epsilon=0.02, rc=6.0, smooth=True)
+    raise _k1().RefuseStart(f"K1 계산기 {kind!r} 는 없다 (uma · harmonic · lj)")
+
+
+def k1_dynamics(atoms, spec, seed):
+    """앙상블 → ASE 동역학. 등방 MTK (IsotropicMTKNPT) · 전체 셀 MTK (MTKNPT) · Langevin NVT (관례 friction). 그 밖은 거부."""
+    k1 = _k1()
+    iso_cls, full_cls = k1.require_mtk()
+    ens, T = spec["ensemble"], float(spec["T_K"])
+    dt = float(spec["dt_fs"]) * units.fs
+    if ens in ("npt_mtk_iso", "npt_mtk_full"):
+        cls = iso_cls if ens == "npt_mtk_iso" else full_cls
+        dyn = cls(atoms, dt, temperature_K=T, pressure_au=float(spec["P_ext_GPa"]) * units.GPa,
+                  tdamp=float(spec["tdamp_fs"]) * units.fs, pdamp=float(spec["pdamp_fs"]) * units.fs,
+                  tchain=int(spec["tchain"]), pchain=int(spec["pchain"]))
+        info = {"tdamp_fs": spec["tdamp_fs"], "pdamp_fs": spec["pdamp_fs"], "tchain": spec["tchain"], "pchain": spec["pchain"],
+                "tloop": 1, "ploop": 1, "P_ext_GPa": spec["P_ext_GPa"], "pressure_controlled": "total (kinetic included)"}
+    elif ens == "langevin_nvt":
+        dyn = Langevin(atoms, dt, temperature_K=T, friction=float(spec["friction"]), fixcm=True,
+                       rng=np.random.default_rng([int(seed), 1]))
+        info = {"friction": spec["friction"], "fixcm": True, "noise_seed": [int(seed), 1]}
+    else:
+        raise k1.RefuseStart(f"앙상블 {ens!r} 는 K1 에 없다 (npt_mtk_iso · npt_mtk_full · langevin_nvt · Berendsen 금지)")
+    info.update({"class": type(dyn).__name__, "module": type(dyn).__module__})
+    return dyn, info
+
+
+class K1Thermo:
+    """thermo.csv — 10 fs 마다: V · 총압 (운동 항 포함 = 바로스탯이 조절하는 양) · 퍼텐셜 (virial) 압 · T · 원소별 운동 온도 ·
+    E_pot · E_kin · 확장 해밀토니안 · 총 응력 6 성분 · 편차 응력 6 성분 · 셀 길이 · 각. 단계 (eq · prod) 를 줄마다 적는다."""
+
+    def __init__(self, atoms, dyn, path, eq_steps, dt_fs, step0=0, skip_first=False):
+        self.a, self.dyn, self.eq, self.dt, self.step0, self.skip = atoms, dyn, eq_steps, dt_fs, step0, skip_first
+        sy = atoms.get_chemical_symbols()
+        self.el = sorted(set(sy))
+        self.idx = {e: np.array([i for i, s in enumerate(sy) if s == e]) for e in self.el}
+        self.m = atoms.get_masses()
+        self.cols = (["step", "t_ps", "phase", "V_A3", "P_total_GPa", "P_pot_GPa", "T_K"] + [f"T_{e}" for e in self.el]
+                     + ["E_pot_eV", "E_kin_eV", "E_cons_eV", "s_xx", "s_yy", "s_zz", "s_yz", "s_xz", "s_xy",
+                        "sdev_xx", "sdev_yy", "sdev_zz", "sdev_yz", "sdev_xz", "sdev_xy",
+                        "a_A", "b_A", "c_A", "alpha_deg", "beta_deg", "gamma_deg"])
+        new = not Path(path).exists()
+        self.f = open(path, "a")
+        if new:
+            self.f.write(",".join(self.cols) + "\n")
+        self.n = 0
+
+    def __call__(self):
+        if self.skip and self.dyn.nsteps == 0:
+            return
+        k1, a = _k1(), self.a
+        n = self.step0 + self.dyn.nsteps
+        V = a.get_volume()
+        sp = np.asarray(a.get_stress(voigt=False, include_ideal_gas=False), float)
+        p = a.get_momenta()
+        st = sp - (p.T @ (p / self.m[:, None])) / V
+        G = k1.EV_A3_TO_GPA
+        ke = (p ** 2).sum(1) / (2.0 * self.m)
+        T = 2.0 * ke.sum() / (3.0 * len(a) * kB_eV)
+        Te = [2.0 * ke[self.idx[e]].sum() / (3.0 * len(self.idx[e]) * kB_eV) for e in self.el]
+        try:
+            ec = float(self.dyn.get_conserved_energy())
+        except Exception:
+            ec = float("nan")
+        dev = st - np.trace(st) / 3.0 * np.eye(3)
+        cp = a.cell.cellpar()
+        vo = lambda s: [s[0, 0], s[1, 1], s[2, 2], s[1, 2], s[0, 2], s[0, 1]]
+        row = ([n, n * self.dt / 1000.0, "prod" if n > self.eq else "eq", V, -np.trace(st) / 3.0 * G, -np.trace(sp) / 3.0 * G, T]
+               + Te + [a.get_potential_energy(), ke.sum(), ec] + [x * G for x in vo(st)] + [x * G for x in vo(dev)] + list(cp))
+        self.f.write(",".join(x if isinstance(x, str) else repr(float(x)) for x in row) + "\n")
+        self.n += 1
+        if self.n % 200 == 0:
+            self.f.flush()
+
+    def close(self):
+        self.f.flush()
+        os.fsync(self.f.fileno())
+        self.f.close()
+
+
+class K1Frames:
+    """traj.xyz — 0.5 ps 마다 좌표 · 셀 (extxyz · info step · t_ps) 를 진행 중에 덧붙인다."""
+
+    def __init__(self, atoms, dyn, path, dt_fs, step0=0, skip_first=False):
+        self.a, self.dyn, self.path, self.dt, self.step0, self.skip = atoms, dyn, str(path), dt_fs, step0, skip_first
+
+    def __call__(self):
+        if self.skip and self.dyn.nsteps == 0:
+            return
+        from ase import Atoms as _A
+        n = self.step0 + self.dyn.nsteps
+        fr = _A(numbers=self.a.numbers, positions=self.a.positions, cell=self.a.cell.array, pbc=True)
+        fr.info = {"step": int(n), "t_ps": n * self.dt / 1000.0}
+        write(self.path, fr, format="extxyz", append=True)
+
+
+def k1_run_dir(root, run_id, attempt):
+    return Path(root) / "runs" / (run_id if int(attempt) == 1 else f"{run_id}__a{int(attempt)}")
+
+
+def k1_structure(root, spec):
+    """런의 시작 구조 — 'v0' = comp1_V0_k444 (DFT V₀ · 계획 셀 배수) · 'config:cX' = 담금질 잡의 config.xyz. C2 는 고정 부피로 등방 스케일."""
+    k1 = _k1()
+    s = spec["structure"]
+    if s == "v0":
+        p = K1_V0_XYZ
+        a = read(str(p)).repeat(tuple(spec.get("supercell") or (1, 1, 1)))
+        cid = None
+    elif s.startswith("config:"):
+        cid = s.split(":", 1)[1]
+        p = Path(root) / "configs" / cid / "config.xyz"
+        if not p.exists():
+            raise k1.MissingDecision(f"{spec['run_id']}: 배치 {cid} 의 config.xyz 가 없다 — 담금질 잡 먼저")
+        a = read(str(p))
+    else:
+        raise k1.RefuseStart(f"구조 {s!r} 를 모른다")
+    want = 52 * int(np.prod(spec.get("supercell") or [1, 1, 1]))
+    if len(a) != want:
+        raise k1.RefuseStart(f"{spec['run_id']}: 원자 {len(a)} ≠ 계획 셀 {spec.get('supercell')} 의 {want}")
+    if spec.get("volume_A3"):
+        f = (float(spec["volume_A3"]) / a.get_volume()) ** (1.0 / 3.0)
+        a.set_cell(a.cell.array * f, scale_atoms=True)
+    return a, {"path": str(p), "sha256": k1._sha256_file(p), "config_id": cid}
+
+
+def k1_run_md(root, spec, calc, attempt, fp_ref_sha, gpu_share=1.0, extend=False, log=print):
+    """MD 한 런 (또는 연장 한 마디). 반환 (run_dir, wall_h). 진행 중 run.json status 'running' → 끝나면 'done'."""
+    k1 = _k1()
+    d = k1_run_dir(root, spec["run_id"], attempt)
+    seed = k1.velocity_seed(spec["run_id"], attempt)
+    eq_steps = int(round(float(spec["eq_ps"]) * 1000.0 / float(spec["dt_fs"])))
+    th_int = int(round(float(spec["thermo_fs"]) / float(spec["dt_fs"])))
+    fr_int = int(round(float(spec["frame_ps"]) * 1000.0 / float(spec["dt_fs"])))
+    t0 = time.time()
+    if extend:
+        rec = json.loads((d / "run.json").read_text())
+        prev = rec.get("extend_in_progress")
+        if prev:                                         # 지난 연장이 죽었다 — 연장 전 크기로 되돌린다 (같은 스텝을 두 번 쓰지 않게)
+            for key, fn in (("thermo_bytes", "thermo.csv"), ("traj_bytes", "traj.xyz")):
+                with open(d / fn, "r+b") as fh:
+                    fh.truncate(int(prev[key]))
+            log(f"  ⚠ {d.name}: 죽은 연장의 덧붙은 줄을 잘라 냈다 (thermo {prev['thermo_bytes']} · traj {prev['traj_bytes']} 바이트로)")
+        done_ps = float(rec["spec"]["prod_ps"])
+        add_ps = float(spec["prod_ps"]) - done_ps
+        if add_ps <= 0:
+            raise k1.RefuseStart(f"{spec['run_id']}: 연장할 길이가 없다 ({done_ps} ≥ {spec['prod_ps']})")
+        atoms = read(str(d / "final_state.extxyz"))
+        step0 = int(rec["last_step"])
+        n_steps = int(round(add_ps * 1000.0 / float(spec["dt_fs"])))
+        rec["extend_in_progress"] = {"thermo_bytes": (d / "thermo.csv").stat().st_size,
+                                     "traj_bytes": (d / "traj.xyz").stat().st_size, "from_step": step0,
+                                     "recovered_from_crash": bool(prev)}
+    else:
+        if d.exists():
+            old = json.loads((d / "run.json").read_text()) if (d / "run.json").exists() else {}
+            if old.get("status") == "done":
+                raise k1.RefuseStart(f"{d} 가 이미 끝난 런이다 — 덮어쓰지 않는다")
+            d.rename(d.parent / f"{d.name}__crashed_{k1._utc().replace(':', '')}")
+        d.mkdir(parents=True)
+        atoms, cfg = k1_structure(root, spec)
+        write(str(d / "start.xyz"), atoms, format="extxyz")
+        MaxwellBoltzmannDistribution(atoms, temperature_K=float(spec["T_K"]), rng=np.random.default_rng(seed))
+        Stationary(atoms)
+        step0 = 0
+        n_steps = eq_steps + int(round(float(spec["prod_ps"]) * 1000.0 / float(spec["dt_fs"])))
+        rec = {"schema": "k1_run/v1", "run_id": spec["run_id"], "attempt": int(attempt), "spec": spec,
+               "plan_sealed_sha256": spec["plan_sealed_sha256"], "velocity_seed": seed, "config": cfg,
+               "fingerprint_sha256": fp_ref_sha, "segments": []}
+    atoms.calc = calc
+    dyn, info = k1_dynamics(atoms, spec, seed)
+    rec.update({"dynamics": info, "status": "running", "fingerprint": _K1_FP})
+    (d / "run.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+    th = K1Thermo(atoms, dyn, d / "thermo.csv", eq_steps, float(spec["dt_fs"]), step0=step0, skip_first=extend)
+    dyn.attach(th, interval=th_int)
+    dyn.attach(K1Frames(atoms, dyn, d / "traj.xyz", float(spec["dt_fs"]), step0=step0, skip_first=extend), interval=fr_int)
+    log(f"  [{spec['run_id']} a{attempt}] {'연장 ' if extend else ''}{n_steps} 스텝 · {info['class']} · {len(atoms)} 원자 "
+        f"· T {spec['T_K']} K · seed {seed}", flush=True)
+    dyn.run(n_steps)
+    th.close()
+    write(str(d / "final_state.extxyz"), atoms, format="extxyz")
+    wall_h = (time.time() - t0) / 3600.0
+    rec["segments"].append({"steps": n_steps, "step0": step0, "wall_h": wall_h, "gpu_share": gpu_share, "utc_end": k1._utc(),
+                            "restart_note": ("위치 · 운동량 · 셀 승계 · 열욕/바로스탯 사슬 변수는 0 에서 (Q20)" if extend else None)})
+    rec["last_step"] = step0 + n_steps
+    rec.pop("extend_in_progress", None)
+    rec["status"] = "done"
+    rec["spec"] = spec
+    sim_ps = sum(s_["steps"] for s_ in rec["segments"]) * float(spec["dt_fs"]) / 1000.0
+    tot_h = sum(s_["wall_h"] for s_ in rec["segments"])
+    rec["throughput_ps_per_h"] = sim_ps * (float(spec["dt_fs"]) / k1.DT_FS) / tot_h if tot_h > 0 else None
+    rec["thermo_sha256"] = k1._sha256_file(d / "thermo.csv")
+    rec["traj_sha256"] = k1._sha256_file(d / "traj.xyz")
+    (d / "run.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+    return d, wall_h
+
+
+def k1_anion_msd(a0, a1):
+    """두 구조 사이 음이온 MSD (골격 COM 을 뺀 · 분율 MIC) — 담금질 뒤 검사."""
+    k1 = _k1()
+    sym = np.array(a0.get_chemical_symbols())
+    pos = np.array([a0.get_positions(), a1.get_positions()])
+    cells = np.array([a0.cell.array, a1.cell.array])
+    disp, _ = k1.framework_disp(sym, pos, cells)
+    an = np.isin(sym, k1.ANIONS)
+    return float((disp[1, an] ** 2).sum(-1).mean())
+
+
+def k1_job_anneal(root, spec, calc_factory, log=print):
+    """§1b 배열_층 — 600 K · 50 ps Langevin NVT (DFT V₀ × 셀 고정 · friction 0.02 · 담금질 시드 c) → 셀 고정 FIRE (fmax 0.03) =
+    anneal_relax_config. 검사: PS₄ 1.000 · 음이온 MSD < 1 Å² · FIRE 수렴 — 못 지나면 시드 c + 1000·k 로 다시 (Q18 · 수를 적는다)."""
+    k1 = _k1()
+    cid = spec["config_id"]
+    out = Path(root) / "configs" / cid
+    out.mkdir(parents=True, exist_ok=True)
+    if (out / "config.xyz").exists():
+        raise k1.RefuseStart(f"{out}/config.xyz 가 이미 있다 — 덮어쓰지 않는다 (짝 설계)")
+    base = read(str(K1_V0_XYZ)).repeat(tuple(spec["supercell"]))
+    swaps = []
+    if float(spec.get("d_disorder", 0.0)) > 0:
+        free_S, cl_idx = identify_free_anions(base)
+        n_sites = len(free_S) + len(cl_idx)
+        n_sw = min(int(round(float(spec["d_disorder"]) * n_sites / 2.0)), min(len(free_S), len(cl_idx)))
+        base, swaps = make_disordered(base, n_sw, free_S, cl_idx, np.random.default_rng(k1.velocity_seed(spec["run_id"] + "|swap")))
+    seed0 = {"c3x3": 33, "c6": 6}.get(cid, int(cid[1:]) if cid[1:].isdigit() else None)
+    if seed0 is None:
+        raise k1.RefuseStart(f"배치 {cid} 의 담금질 시드 규칙이 없다")
+    tries = []
+    for k in range(K1_MAX_REDRAW):
+        seed = seed0 + 1000 * k
+        calc = calc_factory(base)
+        r, E0, E1 = anneal_relax_config(base, calc, float(spec["anneal_T"]), float(spec["anneal_ps"]), 2.0, k1.FRICTION,
+                                        float(spec["fmax"]), seed)
+        fm = float(np.abs(r.get_forces()).max())
+        extra = 0
+        if fm > float(spec["fmax"]):
+            opt = FIRE(r, logfile=None)
+            opt.run(fmax=float(spec["fmax"]), steps=2000)
+            extra = int(opt.nsteps)
+            fm = float(np.abs(r.get_forces()).max())
+        sym = np.array(r.get_chemical_symbols())
+        ps4 = k1.ps4_fraction(sym, r.get_positions()[None], r.cell.array[None])
+        msd = k1_anion_msd(base, r)
+        ok = ps4 == 1.0 and msd < k1.G2["anion_msd_A2"] and fm <= float(spec["fmax"])
+        tries.append({"seed": seed, "E_before_eV": E0, "E_after_eV": E1, "fmax_eV_A": fm, "extra_fire_steps": extra,
+                      "ps4_fraction": ps4, "anion_msd_A2": msd, "pass": bool(ok)})
+        if ok:
+            break
+    rec = {"config_id": cid, "spec": spec, "tries": tries, "n_redraws": len(tries) - 1, "swaps": swaps,
+           "source_structure": str(K1_V0_XYZ), "source_sha256": k1._sha256_file(K1_V0_XYZ), "utc": k1._utc()}
+    (out / "prepare.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=float))
+    if not tries[-1]["pass"]:
+        raise k1.RefuseStart(f"배치 {cid}: {K1_MAX_REDRAW} 번 다시 뽑아도 검사를 못 지났다 — 카드 개정 (prepare.json)")
+    write(str(out / "config.xyz"), r, format="extxyz")
+    return rec
+
+
+def k1_job_eos(root, spec, calc, base=None, log=print):
+    """G1 — comp1_V0_k444 를 원장 8 부피 (eos.json comp1_v3 data_source) 로 등방 스케일 · 셀 고정 FIRE (Q16) → eos_points.json."""
+    k1 = _k1()
+    scales, _ = k1.eos_scales_from_ledger()
+    base = read(str(K1_V0_XYZ)) if base is None else base
+    fmax = float(k1.OPEN_CHOICES["Q16_g1_relax_fmax"]["value"])
+    pts = []
+    for s in scales:
+        a = base.copy()
+        a.set_cell(base.cell.array * s ** (1.0 / 3.0), scale_atoms=True)
+        a.calc = calc
+        FIRE(a, logfile=None).run(fmax=fmax, steps=3000)
+        fm = float(np.abs(a.get_forces()).max())
+        pts.append({"scale": s, "V_A3": float(a.get_volume()), "E_eV": float(a.get_potential_energy()), "fmax_eV_A": fm,
+                    "converged": bool(fm <= fmax)})
+    out = Path(root) / "g1"
+    out.mkdir(parents=True, exist_ok=True)
+    rec = {"points": pts, "fmax_target": fmax, "fingerprint": _K1_FP, "utc": k1._utc()}
+    (out / "eos_points.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+    return rec
+
+
+def k1_job_phonons(root, spec, calc, base=None, supercell=(2, 2, 2), log=print):
+    """G9 — V₀ × {0.99, 1.00, 1.01} 에서 셀 고정 이온 이완 (Q11) → ase.phonons 유한 변위 (2×2×2) → D(q) (질량 가중 · 같은 2×2×2 의
+    맞는 q 8 개) → phonons.npz. R(T) 는 k1_alpha.py g9 가 낸다."""
+    from ase.phonons import Phonons
+    k1 = _k1()
+    ch = k1.OPEN_CHOICES["Q11_g9_volume_and_relax"]["value"]
+    base = read(str(K1_V0_XYZ)) if base is None else base
+    out = Path(root) / "g9"
+    out.mkdir(parents=True, exist_ok=True)
+    qs = [np.array(q, float) * 0.5 for q in itertools.product((0, 1), repeat=3)]
+    D, vol, rel = {}, {}, {}
+    for s in k1.G9["vol_scales"]:
+        a = base.copy()
+        a.set_cell(base.cell.array * s ** (1.0 / 3.0), scale_atoms=True)
+        a.calc = calc
+        FIRE(a, logfile=None).run(fmax=float(ch["fmax_eV_A"]), steps=5000)
+        fm = float(np.abs(a.get_forces()).max())
+        if fm > float(ch["fmax_eV_A"]):
+            raise k1.RefuseStart(f"G9: V × {s} 이완이 {ch['fmax_eV_A']} eV/Å 에 수렴하지 않았다 ({fm:.4f})")
+        ph = Phonons(a, calc, supercell=tuple(supercell), delta=float(ch["delta_A"]), name=str(out / f"ph_{s:.2f}"))
+        ph.run()
+        ph.read(acoustic=True)
+        D[s] = np.array([ph.compute_dynamical_matrix(q, ph.D_N) for q in qs])
+        vol[s], rel[s] = float(a.get_volume()), fm
+    sc = k1.G9["vol_scales"]
+    np.savez(out / "phonons.npz", D_minus=D[sc[0]], D0=D[sc[1]], D_plus=D[sc[2]], q=np.array(qs), V0=vol[sc[1]],
+             symbols=np.array(base.get_chemical_symbols()))
+    rec = {"volumes_A3": {str(k): v for k, v in vol.items()}, "fmax_after_relax": {str(k): v for k, v in rel.items()},
+           "supercell": list(supercell), "delta_A": ch["delta_A"], "fingerprint": _K1_FP, "utc": k1._utc()}
+    (out / "phonons.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+    return rec
+
+
+def k1_job_gmode(root, plan, calc_default, calc_turbo, log=print):
+    """G-mode — G-mode NVT 두 런 (253.15 · 333.15 K) 과 파일럿 (Q12: 333.15 K) 의 생산 프레임 각 10 (고르게) 에서 같은 좌표의
+    turbo − default 퍼텐셜 압력 차만 적는다 (P · V 는 적지 않는다) → gmode_eval.json."""
+    from ase.io import iread
+    k1 = _k1()
+    src = {"nvt_T253.15": "gmode_nvt_T253.15", "nvt_T333.15": "gmode_nvt_T333.15", "pilot": "pilot_c1_T333.15"}
+    rows, shas = [], {}
+    for g, rid in src.items():
+        d = k1_run_dir(root, rid, 1)
+        rec = json.loads((d / "run.json").read_text())
+        eq = int(round(float(rec["spec"]["eq_ps"]) * 1000.0 / float(rec["spec"]["dt_fs"])))
+        frs = [x for x in iread(str(d / "traj.xyz"), index=":") if int(x.info.get("step", -1)) >= eq]
+        pick = np.unique(np.linspace(0, len(frs) - 1, k1.GMODE["n_frames_each"]).round().astype(int))
+        if len(pick) != k1.GMODE["n_frames_each"]:
+            raise k1.RefuseStart(f"G-mode: {rid} 생산 프레임이 {len(frs)} 개라 10 개를 못 고른다")
+        for i, j in enumerate(pick):
+            a = frs[int(j)]
+            ps = []
+            for c in (calc_turbo, calc_default):
+                a.calc = c
+                ps.append(-float(np.mean(a.get_stress(voigt=True, include_ideal_gas=False)[:3])) * k1.EV_A3_TO_GPA)
+            rows.append({"group": g, "frame": i, "dP_mode_GPa": ps[0] - ps[1]})
+        shas[rid] = k1._sha256_file(d / "traj.xyz")
+    out = Path(root) / "gmode"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "gmode_eval.json").write_text(json.dumps({"rows": rows, "traj_sha256": shas, "fingerprint": _K1_FP,
+                                                     "utc": k1._utc()}, ensure_ascii=False, indent=1))
+    return rows
+
+
+_K1_FP = None
+
+
+def k1_note_crashes(root, log=print):
+    """run.json 이 'running' 인 폴더 = 드라이버가 죽은 시도 → 장부에 'crashed' (비용만 · 시도로 세지 않음) 를 적는다."""
+    k1 = _k1()
+    for rj in sorted(Path(root).glob("runs/*/run.json")):
+        rec = json.loads(rj.read_text())
+        if rec.get("status") == "running" and not rec.get("crash_noted"):
+            th = rj.parent / "thermo.csv"
+            age_h = (time.time() - rj.stat().st_mtime) / 3600.0 if not th.exists() else (th.stat().st_mtime - rj.stat().st_mtime) / 3600.0
+            k1.append_ledger(root, {"run_id": rec["run_id"], "attempt": rec.get("attempt", 1), "status": "crashed",
+                                    "gpu_h": max(0.0, age_h), "note": "드라이버가 죽은 시도 — 같은 시드로 다시 (crashed 는 시도가 아니다)"})
+            rec["crash_noted"] = True
+            rj.write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str))
+            log(f"  ⚠ {rj.parent.name}: 죽은 시도를 장부에 적었다 (crashed)")
+
+
+def _k1_calc(args, calcs, mode="default", atoms=None):
+    """UMA 는 모드마다 한 번만 싣는다 (setdefault 는 기본값을 먼저 만들어 매번 다시 싣는다 — 쓰지 않는다)."""
+    if args.calc != "uma":
+        return k1_make_calc(args.calc, atoms=atoms)
+    if mode not in calcs:
+        calcs[mode] = k1_make_calc("uma", device=args.device, mode=mode)
+    return calcs[mode]
+
+
+def k1_execute(args, plan, rid, calcs, log=print):
+    """잡 하나 (시도 포함). 반환 'continue' (다음 잡으로) 또는 'stop' (멈춤 — 이유는 화면에)."""
+    k1 = _k1()
+    root = Path(args.k1_root)
+    while True:
+        rows = k1.read_ledger(root)
+        st = k1.run_state(rows, rid)
+        tmpl = k1.run_spec_any(plan, rid)
+        extend = False
+        if st == "missing":
+            return "continue"
+        if st == "done":
+            if tmpl["kind"] != "md":
+                return "continue"
+            try:
+                spec = k1.resolve_run(plan, rid)
+            except k1.MissingDecision:
+                return "continue"
+            last_att = max(int(r.get("attempt", 1)) for r in rows if r["run_id"] == rid and r["status"] == "done")
+            rj = k1_run_dir(root, rid, last_att) / "run.json"
+            if float(json.loads(rj.read_text())["spec"]["prod_ps"]) + 1e-9 >= float(spec["prod_ps"]):
+                return "continue"
+            extend, attempt = True, last_att
+        else:
+            attempt = st[1] if isinstance(st, tuple) else 1
+        if tmpl["kind"] == "external":
+            log(f"⏸ 외부 잡 {rid} — 끝나면 'python3 tools/space/k1_alpha.py ledger-add --root {root} --run_id {rid} --gpu_h … "
+                f"--status done' 로 적고 다시 띄운다")
+            return "stop"
+        try:
+            spec = k1.resolve_run(plan, rid)
+        except k1.MissingDecision as e:
+            log(f"⏸ {rid}: {e}")
+            return "stop"
+        if extend:
+            spec_est = dict(spec, eq_ps=0.0, prod_ps=float(spec["prod_ps"]) - float(json.loads(rj.read_text())["spec"]["prod_ps"]))
+        else:
+            spec_est = spec
+        est = k1.estimate_gpu_h(spec_est, plan)
+        ok, cum, msg = k1.cap_check(rows, est, plan["sealed"]["cap_gpu_h"])
+        if not ok:
+            k1._write_json(root / "k1_stop.json", {"why": "상한 (§4c)", "check": msg, "next_run": rid, "utc": k1._utc(),
+                                                  "block1_complete": k1.block1_complete(plan, rows)})
+            log(f"⛔ 상한 — 새 런을 시작하지 않는다: {msg} (k1_stop.json)")
+            return "stop"
+        if args.k1_max_runs is not None and args._k1_n >= args.k1_max_runs:
+            log(f"⏸ --k1_max_runs {args.k1_max_runs} 에 닿았다")
+            return "stop"
+        global _K1_FP                                    # FA Q7: 잡마다 시작 때 지문을 다시 재서 첫 잡과 대조 (다르면 거부)
+        _K1_FP = k1.collect_fingerprint(args.calc, driver_path=__file__)
+        k1.check_or_init_reference(root, _K1_FP)
+        args._k1_n += 1
+        t0 = time.time()
+        kind = spec["kind"]
+        if kind == "md":
+            calc = _k1_calc(args, calcs, spec["inference_mode"],
+                            atoms=None if args.calc == "uma" else k1_structure(root, spec)[0])
+            d, wall_h = k1_run_md(root, spec, calc, attempt, _K1_REF_SHA, args.k1_gpu_share, extend=extend, log=log)
+            ref_fp = json.loads((root / "k1_env_reference.json").read_text())["fingerprint"]
+            s = k1.summarize_run(d, spec, ref_fp)
+            k1._write_json(d / "run_summary.json", s)
+            gate_free = spec["group"] in ("pilot", "stage0")
+            if s["excluded"]:
+                k1.append_ledger(root, {"run_id": rid, "attempt": attempt, "status": "failed", "gpu_h": wall_h * args.k1_gpu_share,
+                                        "note": "설정 · 기록 문제: " + " · ".join(s["excluded"])})
+                log(f"⛔ {rid}: 설정 · 기록 문제 — 큐를 멈춘다 (버그다 · 시드를 바꿔 다시 돌 일이 아니다): {s['excluded']}")
+                return "stop"
+            good = s["G2"]["pass"] or gate_free
+            k1.append_ledger(root, {"run_id": rid, "attempt": attempt, "status": "done" if good else "g2_fail",
+                                    "gpu_h": wall_h * args.k1_gpu_share, "segment": "extend" if extend else "first",
+                                    "g2": s["G2"]["pass"]})
+            if not good:
+                failed = [k for k, v in s["G2"]["criteria"].items() if not v.get("pass")]
+                if attempt >= 2:
+                    k1.append_ledger(root, {"run_id": rid, "attempt": attempt, "status": "missing", "gpu_h": 0.0,
+                                            "note": "G2 두 번 실패 → 결측"})
+                    log(f"  {rid}: G2 두 번 실패 ({failed}) → 결측")
+                    return "continue"
+                log(f"  {rid}: G2 실패 ({failed}) → 새 속도 시드로 바로 한 번 (Q7)")
+                continue
+            return "continue"
+        if kind == "anneal":
+            k1_job_anneal(root, spec, lambda at: _k1_calc(args, calcs, "default", atoms=at), log=log)
+        elif kind == "eos":
+            k1_job_eos(root, spec, _k1_calc(args, calcs, "default", atoms=read(str(K1_V0_XYZ))), log=log)
+        elif kind == "phonons":
+            k1_job_phonons(root, spec, _k1_calc(args, calcs, "default", atoms=read(str(K1_V0_XYZ))), log=log)
+        elif kind == "gmode":
+            if args.calc == "uma":
+                cd, ct = _k1_calc(args, calcs, "default"), _k1_calc(args, calcs, "turbo")
+            else:
+                a0 = read(str(k1_run_dir(root, "pilot_c1_T333.15", 1) / "start.xyz"))
+                cd = ct = k1_make_calc(args.calc, atoms=a0)
+            k1_job_gmode(root, plan, cd, ct, log=log)
+        else:
+            raise k1.RefuseStart(f"잡 종류 {kind!r} 를 모른다")
+        k1.append_ledger(root, {"run_id": rid, "attempt": 1, "status": "done", "gpu_h": (time.time() - t0) / 3600.0 * args.k1_gpu_share})
+        return "continue"
+
+
+_K1_REF_SHA = None
+
+
+def k1_lock(root):
+    """한 루트에 큐 하나 (Q21) — <root>/k1_queue.lock (PID · 호스트). 살아 있는 잠금이면 거부 · 죽은 PID 의 잠금은 덮는다."""
+    k1 = _k1()
+    p = Path(root) / "k1_queue.lock"
+    if p.exists():
+        try:
+            d = json.loads(p.read_text())
+        except Exception:
+            d = {}
+        pid, host = d.get("pid"), d.get("host")
+        alive = True                                     # 모르면 살아 있다고 본다 (다른 기계 · 깨진 잠금 파일)
+        if host == platform.node() and isinstance(pid, int):
+            try:
+                os.kill(pid, 0)
+            except OSError:
+                alive = False
+        if alive:
+            raise k1.RefuseStart(f"{p}: 다른 큐 (pid {pid} · {host}) 가 이 루트를 돌고 있다 — 한 루트에 큐 하나 (Q21) · "
+                                 "그 큐가 죽었는데 이 메시지가 나오면 잠금 파일을 확인하고 지운다")
+    p.write_text(json.dumps({"pid": os.getpid(), "host": platform.node(), "utc": k1._utc()}))
+    return p
+
+
+def k1_main(argv):
+    """--k1 queue | run — 봉인 계획 (tools/space/k1_alpha.py plan seal) 을 따라 돈다."""
+    global _K1_FP, _K1_REF_SHA
+    ap = argparse.ArgumentParser(prog="disorder_ensemble_diffusion.py --k1")
+    # ⚠ required=True 를 쓰지 않는다 — tools/convention_check.py 의 셸 러너 대조가 하위 파서의 required 도 옛 경로의 필수로 읽는다
+    #   (옛 러너 run_b2o3_md.sh 등이 --k1_root 를 안 넘긴다고 잡혔다 · 2026-12-01). 아래에서 손으로 거부한다.
+    ap.add_argument("--k1", choices=("queue", "run"), default=None)
+    ap.add_argument("--k1_root", default=None, help="캠페인 루트 (k1_plan.json · k1_ledger.jsonl · runs/ · configs/) · 필수")
+    ap.add_argument("--k1_first_job", action="store_true", help="첫 잡 — 환경 지문 기준을 이 잡에서 만든다 (한 번만)")
+    ap.add_argument("--k1_block", default="all", choices=("1", "2", "all"))
+    ap.add_argument("--k1_run_id", default=None, help="run: 이 잡 하나")
+    ap.add_argument("--ensemble", choices=K1_ENSEMBLES, default=None,
+                    help="run: 계획의 앙상블과 같아야 한다 (카드 G0 의 --ensemble npt_mtk_iso · npt_mtk_full)")
+    ap.add_argument("--k1_max_runs", type=int, default=None, help="이 수만큼 잡을 돌고 멈춘다 (쪼개 돌리기)")
+    ap.add_argument("--k1_gpu_share", type=float, default=1.0, help="GPU 점유 몫 (비용 = 벽시계 × 몫 · §4c · 기본 1 = 보수)")
+    ap.add_argument("--calc", choices=("uma", "harmonic", "lj"), default="uma")
+    ap.add_argument("--device", default="cuda")
+    args = ap.parse_args(argv)
+    args._k1_n = 0
+    k1 = _k1()
+    if args.k1 is None or not args.k1_root:
+        raise k1.RefuseStart("--k1 (queue · run) 와 --k1_root 는 필수다")
+    root = Path(args.k1_root)
+    k1.require_mtk()
+    plan = k1.load_plan(root)
+    if plan["sealed"]["calc"] != args.calc:
+        raise k1.RefuseStart(f"계획은 calc={plan['sealed']['calc']!r} 로 봉인됐다 — --calc {args.calc} 로 돌지 않는다")
+    _K1_FP = k1.collect_fingerprint(args.calc, driver_path=__file__)
+    ref = k1.check_or_init_reference(root, _K1_FP, first_job=args.k1_first_job)
+    _K1_REF_SHA = ref["fingerprint_sha256"]
+    lock = k1_lock(root)
+    try:
+        return _k1_main_locked(args, k1, root, plan)
+    finally:
+        try:
+            if json.loads(lock.read_text()).get("pid") == os.getpid():
+                lock.unlink()
+        except Exception:
+            pass
+
+
+def _k1_main_locked(args, k1, root, plan):
+    print(f"[K1] 환경 지문 = 첫 잡 기준 ({_K1_REF_SHA[:16]}…) · 계획 {plan['sealed_sha256'][:16]}… · 누적 "
+          f"{k1.cumulative_gpu_h(k1.read_ledger(root)):.2f} GPU-h / 상한 {plan['sealed']['cap_gpu_h']}", flush=True)
+    k1_note_crashes(root)
+    calcs = {}
+    ids = k1.stop_order_ids(plan)
+    if args.k1 == "run":
+        if args.k1_run_id not in ids:
+            raise k1.RefuseStart(f"{args.k1_run_id} 는 봉인 순서에 없다")
+        rows = k1.read_ledger(root)
+        before = ids[:ids.index(args.k1_run_id)]
+        undone = [i for i in before if k1.run_state(rows, i) not in ("done", "missing")]
+        if undone:
+            raise k1.RefuseStart(f"순서 밖 — 앞선 잡 {undone[:3]}{'…' if len(undone) > 3 else ''} 가 안 끝났다 (멈춤 순서 §4c)")
+        tmpl = k1.run_spec_any(plan, args.k1_run_id)
+        if tmpl["kind"] == "md" and args.ensemble != tmpl["ensemble"]:
+            raise k1.RefuseStart(f"--ensemble {args.ensemble!r} ≠ 계획 {tmpl['ensemble']!r}")
+        return 0 if k1_execute(args, plan, args.k1_run_id, calcs) in ("continue", "stop") else 1
+    if args.k1_block == "2" and not k1.block1_complete(plan, k1.read_ledger(root)):
+        raise k1.RefuseStart("멈춤 순서 ① 이 끝나기 전에 ② 를 돌리지 않는다 (§4c)")
+    for rid in ids:
+        if args.k1_block != "all" and k1.block_of(plan, rid) != int(args.k1_block):
+            continue
+        if k1_execute(args, plan, rid, calcs) == "stop":
+            return 0
+    print("[K1] 봉인 순서 끝 (이 블록)", flush=True)
+    return 0
+
+
+def _k1_selftest(chk):
+    """K1 경로 (UMA 없이 조화 상자 계산기) — 앙상블 · 시작 거부 · thermo 운동 항 · 결정적 시드 · 순서 · 상한 · 지문."""
+    import tempfile
+    import shutil
+    k1 = _k1()
+    tmp = Path(tempfile.mkdtemp(prefix="k1drv_", dir=str(Path(__file__).resolve().parents[2] / ".k1tmp")
+                                if (Path(__file__).resolve().parents[2] / ".k1tmp").is_dir() else None))
+    try:
+        a52 = read(str(K1_V0_XYZ))
+        spec = {"run_id": "t", "ensemble": "npt_mtk_iso", "T_K": 300.0, "P_ext_GPa": 0.0, "dt_fs": 2.0, "tdamp_fs": 200.0,
+                "pdamp_fs": 2000.0, "tchain": 3, "pchain": 3, "friction": 0.02}
+        a = a52.copy()
+        a.calc = k1_make_calc("harmonic", atoms=a)
+        d1, _ = k1_dynamics(a, spec, 1)
+        d2, _ = k1_dynamics(a, dict(spec, ensemble="npt_mtk_full"), 1)
+        d3, _ = k1_dynamics(a, dict(spec, ensemble="langevin_nvt"), 1)
+        chk("K1 양성: 앙상블 → IsotropicMTKNPT · MTKNPT · Langevin",
+            [type(x).__name__ for x in (d1, d2, d3)] == ["IsotropicMTKNPT", "MTKNPT", "Langevin"])
+        try:
+            k1_dynamics(a, dict(spec, ensemble="npt_berendsen"), 1)
+            chk("K1 ⛔음성: Berendsen 앙상블을 못 막았다", False)
+        except k1.RefuseStart:
+            chk("K1 ⛔음성: Berendsen (목록 밖 앙상블) 은 시작 거부", True)
+        # ── 작은 캠페인 (52 원자 · 아주 짧은 길이 · 조화 상자) ───────────────────────────────────────────────────
+        root = tmp / "camp"
+        root.mkdir()
+        plan = k1.seal_plan(calc="harmonic")
+        S = plan["sealed"]
+        for r in S["runs"].values():                      # 시험용으로만 줄인다 (봉인 해시를 다시 낸다)
+            r["supercell"] = [1, 1, 1]
+            if r["kind"] == "md":
+                r["frame_ps"] = 0.05                      # G-mode 가 생산 프레임 10 개를 고를 수 있게 (시험만)
+                r["eq"] = 0.1 if r["eq"] != "discard" else r["eq"]
+                if not isinstance(r["prod"], str):
+                    r["prod"] = 0.5
+            if r["kind"] == "anneal":
+                r["anneal_ps"] = 0.2
+        plan["sealed_sha256"] = k1._sha256_json(S)
+        for k, v in (("g1", True), ("discard_ps", 0.1), ("t_prod_ps", 0.5), ("inference_mode", "default")):
+            k1.add_decision(plan, k, v, "selftest")
+        k1._write_json(root / "k1_plan.json", plan)
+        base = ["--k1_root", str(root), "--calc", "harmonic", "--device", "cpu"]
+        try:
+            k1_main(["--k1", "queue"] + base)
+            chk("K1 ⛔음성: 첫 잡 기준 없이 시작했다", False)
+        except k1.RefuseStart:
+            chk("K1 ⛔음성: 첫 잡을 밝히지 않으면 지문 기준을 안 만들고 거부", True)
+        try:
+            k1_main(["--k1", "run", "--k1_run_id", "main_c1_T293.15", "--ensemble", "npt_mtk_iso", "--k1_first_job"] + base)
+            chk("K1 ⛔음성: 순서 밖 런을 돌렸다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: 봉인 순서에서 앞선 잡이 안 끝났으면 run 거부 (멈춤 순서)", "순서 밖" in str(e))
+        k1_main(["--k1", "queue", "--k1_max_runs", "6"] + base)
+        rows = k1.read_ledger(root)
+        done = [r["run_id"] for r in rows if r["status"] == "done"]
+        chk("K1 양성: 큐가 봉인 순서대로 (G1 EOS · G9 포논 · G-mode NVT 둘 · 담금질 c1 · c2)",
+            done == ["g1_eos", "g9_phonons", "gmode_nvt_T253.15", "gmode_nvt_T333.15", "anneal_c1", "anneal_c2"])
+        prep = json.loads((root / "configs/c1/prepare.json").read_text())
+        chk("K1 양성: 담금질 검사 (PS₄ 1.000 · 음이온 MSD < 1 Å² · FIRE 수렴) 와 시도 수를 적는다",
+            prep["tries"][-1]["pass"] and prep["tries"][-1]["ps4_fraction"] == 1.0 and "n_redraws" in prep)
+        k1_main(["--k1", "queue", "--k1_max_runs", "3"] + base)
+        dP = k1_run_dir(root, "pilot_c1_T333.15", 1)
+        th = k1.read_thermo(dP / "thermo.csv")
+        chk("K1 양성: thermo 총압 = 퍼텐셜 압 + 2E_kin/(3V) (운동 항 포함 · 바로스탯이 조절하는 양)",
+            k1.pressure_column_problem(th, 52) is None and {"T_Li", "T_P", "T_S", "T_Cl", "sdev_xy", "E_cons_eV"} <= set(th))
+        chk("K1 양성: 등방 MTK 는 셀 모양을 지킨다 (각 90° · 길이비 1)",
+            np.allclose(th["alpha_deg"], 90.0) and np.allclose(th["a_A"], th["c_A"]))
+        chk("K1 양성: 단계 열 (eq → prod) · 생산 줄 수 = 계획 (0.5 ps / 10 fs)",
+            int((th["phase"] == "prod").sum()) == 50 and th["phase"][0] == "eq")
+        gm = json.loads((root / "gmode/gmode_eval.json").read_text())
+        chk("K1 양성: G-mode 판독 입력은 ΔP_mode 만 (그룹마다 10 프레임 · P · V 없음)",
+            len(gm["rows"]) == 30 and all(set(r) == {"group", "frame", "dP_mode_GPa"} for r in gm["rows"]))
+        rec = json.loads((dP / "run.json").read_text())
+        chk("K1 양성: run.json 에 속도 시드 · 동역학 클래스 · 지문 · 봉인 해시 · 파일 해시",
+            rec["velocity_seed"] == k1.velocity_seed("pilot_c1_T333.15", 1) and rec["dynamics"]["class"] == "IsotropicMTKNPT"
+            and rec["fingerprint"]["md_driver_sha256"] == k1._sha256_file(__file__) and rec.get("thermo_sha256"))
+        # 드라이버 출력 → 판독 (같은 파일 꼴로 이어지는가 · CLI 포함)
+        pts = json.loads((root / "g1/eos_points.json").read_text())["points"]
+        g1r = k1.g1_check(pts)
+        chk("K1 양성: G1 판독이 드라이버 EOS 출력 (8 점) 을 읽는다 (조화 상자 B′ ≈ −1 → 실패가 맞다)",
+            len(pts) == 8 and all(p_["converged"] for p_ in pts) and g1r["pass"] is False)
+        z = np.load(root / "g9/phonons.npz")
+        g9r = k1.g9_evaluate(z["D_minus"], z["D0"], z["D_plus"], z["q"], float(z["V0"]), [str(x) for x in z["symbols"]])
+        chk("K1 양성: G9 판독이 드라이버 포논 출력 (q 8 개 · 156×156) 을 읽는다",
+            z["D0"].shape == (8, 156, 156) and g9r["n_modes"] == 8 * 156 - 3)
+        chk("K1 양성: G-mode 판독 (같은 계산기 → ΔP 0 → turbo)", k1.gmode_decide(gm["rows"])["mode"] == "turbo")
+        sumP = json.loads((dP / "run_summary.json").read_text())
+        chk("K1 양성: 런마다 G2 요약 (run_summary.json) — 설정 문제 없음 · 홉 셈",
+            sumP["excluded"] == [] and "criteria" in sumP["G2"] and sumP.get("hops") is not None)
+        import io as _io
+        from contextlib import redirect_stdout as _rs
+        buf = _io.StringIO()
+        with _rs(buf):
+            rc = [k1.main(["plan", "check", "--root", str(root)]),
+                  k1.main(["gmode", "--root", str(root), "--eval", str(root / "gmode/gmode_eval.json")]),
+                  k1.main(["pilot", "--root", str(root), "--run_dir", str(dP)]),
+                  k1.main(["run-summary", "--root", str(root), "--run_dir", str(dP)]),
+                  k1.main(["g9", "--root", str(root), "--npz", str(root / "g9/phonons.npz")]),
+                  k1.main(["readout", "--root", str(root)])]
+        prov = json.loads((root / "k1_readout_provisional.json").read_text())
+        chk("K1 양성: k1_alpha CLI (plan check · gmode · pilot · run-summary · g9 · readout) 가 드라이버 출력을 읽는다",
+            rc == [0] * 6 and prov["headline"] is None and prov["citable"] is False
+            and f"{float(np.mean(th['V_A3'][th['phase'] == 'prod'])):.1f}" not in buf.getvalue())
+        # 결정적 시드 — 같은 설정 두 번 → 같은 thermo
+        sp2 = k1.resolve_run(plan, "main_c1_T293.15")
+        outs = []
+        for tag in ("x", "y"):
+            rr = tmp / tag
+            rr.mkdir()
+            (rr / "configs").symlink_to(root / "configs")
+            a0 = k1_structure(root, sp2)[0]
+            k1_run_md(rr, sp2, k1_make_calc("harmonic", atoms=a0), 1, "sha", log=lambda *x, **k: None)
+            outs.append((k1_run_dir(rr, sp2["run_id"], 1) / "thermo.csv").read_text())
+        chk("K1 양성: 같은 (run_id · attempt) → 같은 속도 시드 → 같은 궤적 (thermo 바이트 같음)", outs[0] == outs[1])
+        # 연장이 죽었을 때 — 덧붙은 줄을 잘라 내고 다시 잇는다 (스텝이 겹치지 않는다)
+        rx = tmp / "x"
+        dx = k1_run_dir(rx, sp2["run_id"], 1)
+        recx = json.loads((dx / "run.json").read_text())
+        recx["extend_in_progress"] = {"thermo_bytes": (dx / "thermo.csv").stat().st_size,
+                                      "traj_bytes": (dx / "traj.xyz").stat().st_size, "from_step": recx["last_step"]}
+        recx["status"] = "running"
+        (dx / "run.json").write_text(json.dumps(recx, default=str))
+        with open(dx / "thermo.csv", "a") as fh:
+            fh.write("999999,1.0,prod,0\n")
+        with open(dx / "traj.xyz", "a") as fh:
+            fh.write("garbage\n")
+        sp3 = dict(sp2, prod_ps=1.0)
+        k1_run_md(rx, sp3, k1_make_calc("harmonic", atoms=k1_structure(root, sp2)[0]), 1, "sha", extend=True,
+                  log=lambda *x, **k: None)
+        thx = k1.read_thermo(dx / "thermo.csv")
+        recx = json.loads((dx / "run.json").read_text())
+        chk("K1 양성: 죽은 연장 뒤 다시 이으면 덧붙은 줄을 잘라 내고 스텝이 이어진다 (생산 1.0 ps = 100 줄)",
+            int((thx["phase"] == "prod").sum()) == 100 and recx["status"] == "done" and "extend_in_progress" not in recx
+            and len(recx["segments"]) == 2 and k1.read_frames(dx / "traj.xyz")[3][-1] == recx["last_step"])
+        # 큐 잠금 — 같은 루트에 살아 있는 큐가 있으면 거부 · 죽은 PID 의 잠금은 덮는다
+        lk = root / "k1_queue.lock"
+        lk.write_text(json.dumps({"pid": os.getpid(), "host": platform.node(), "utc": "x"}))
+        try:
+            k1_main(["--k1", "queue", "--k1_max_runs", "0"] + base)
+            chk("K1 ⛔음성: 같은 루트에 두 번째 큐가 돌았다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: 같은 루트에 살아 있는 큐가 있으면 거부 (한 루트에 큐 하나 · Q21)", "다른 큐" in str(e))
+        lk.write_text(json.dumps({"pid": 2 ** 22 + 12345, "host": platform.node(), "utc": "x"}))
+        k1_main(["--k1", "queue", "--k1_max_runs", "0"] + base)
+        chk("K1 양성: 죽은 PID 의 잠금은 덮고 · 끝나면 잠금을 지운다", not lk.exists())
+        # G2 재시도 — 짧은 주 런은 정상성 (반쪽이 블록 평균에 짧다) 에서 떨어진다 → 새 시드로 한 번 → 또 떨어지면 결측
+        k1_main(["--k1", "queue", "--k1_max_runs", "2"] + base)
+        rows = k1.read_ledger(root)
+        m1 = next(i for i in k1.stop_order_ids(plan) if i.startswith("main_"))
+        mine = [r_["status"] for r_ in rows if r_["run_id"] == m1]
+        r1 = json.loads((k1_run_dir(root, m1, 1) / "run.json").read_text())
+        r2 = json.loads((k1_run_dir(root, m1, 2) / "run.json").read_text())
+        chk("K1 양성: G2 실패 → 새 속도 시드로 바로 한 번 (Q7) → 또 실패 → 결측 (장부 g2_fail · g2_fail · missing)",
+            mine == ["g2_fail", "g2_fail", "missing"] and r1["velocity_seed"] != r2["velocity_seed"]
+            and k1.run_state(rows, m1) == "missing")
+        # 지문 불일치 → 거부
+        refp = root / "k1_env_reference.json"
+        good = refp.read_text()
+        bad = json.loads(good)
+        bad["fingerprint"]["ase"] = "0.0.0"
+        refp.write_text(json.dumps(bad))
+        try:
+            k1_main(["--k1", "queue"] + base)
+            chk("K1 ⛔음성: 지문 불일치인데 시작했다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: 환경 지문 (ASE 판) 이 첫 잡과 다르면 시작 거부", "첫 잡과 다르다" in str(e))
+        try:
+            k1_main(["--k1", "queue", "--k1_max_runs", "0"] + base)
+            chk("K1 ⛔음성: 시작 때 지문 대조를 건너뛰었다", False)
+        except k1.RefuseStart:
+            chk("K1 ⛔음성: 시작 때 지문 대조 (잡을 하나도 안 돌아도) — 다르면 거부", True)
+        refp.write_text(good)
+        _orig = k1.collect_fingerprint                      # 큐가 도는 사이 환경이 바뀐다 (둘째 측정부터 torch 판이 다르다)
+        _n = [0]
+
+        def _flaky(*a_, **k_):
+            _n[0] += 1
+            f_ = _orig(*a_, **k_)
+            return f_ if _n[0] == 1 else dict(f_, torch="9.9.9")
+        k1.collect_fingerprint = _flaky
+        try:
+            k1_main(["--k1", "queue", "--k1_max_runs", "1"] + base)
+            chk("K1 ⛔음성: 잡 시작 때 바뀐 지문을 못 잡았다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: 잡마다 시작 때 지문을 다시 재서 첫 잡과 다르면 거부 (FA Q7)", "첫 잡과 다르다" in str(e))
+        finally:
+            k1.collect_fingerprint = _orig
+        # 옛 경로에 NPT 앙상블을 주면 거부 (MSD 가 고정 셀을 가정한다)
+        _argv = sys.argv
+        sys.argv = ["x", "--v0_xyz", str(K1_V0_XYZ), "--label", "t", "--out_root", str(tmp / "legacy"), "--ensemble", "npt_mtk_iso"]
+        try:
+            main()
+            chk("K1 ⛔음성: 옛 경로가 NPT 를 받았다", False)
+        except SystemExit as e:
+            chk("K1 ⛔음성: 옛 (Langevin · MSD) 경로에 --ensemble npt_* 를 주면 거부", "NPT" in str(e))
+        finally:
+            sys.argv = _argv
+        # 상한 → k1_stop.json 쓰고 새 런 안 함
+        k1.append_ledger(root, {"run_id": "selftest_cost", "status": "done", "gpu_h": 449.999, "kind": "manual"})
+        n0 = len(k1.read_ledger(root))
+        k1_main(["--k1", "queue", "--k1_max_runs", "1"] + base)
+        chk("K1 ⛔음성: 누적 + 다음 견적 > 상한 → k1_stop.json · 새 런 없음",
+            (root / "k1_stop.json").exists() and len(k1.read_ledger(root)) == n0)
+        try:
+            k1_main(["--k1", "run", "--k1_run_id", "c4_c1_T293.15_full", "--ensemble", "npt_mtk_full"] + base)
+            chk("K1 ⛔음성: 순서 밖 런 (② 블록) 을 돌렸다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: ② 블록 런은 ① 이 끝나기 전에 거부 (순서 밖)", "순서 밖" in str(e))
+        try:
+            k1_main(["--k1", "queue", "--k1_block", "2", "--k1_max_runs", "1"] + base)
+            chk("K1 ⛔음성: ① 이 안 끝났는데 ② 블록 큐를 돌렸다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: --k1_block 2 는 ① 이 끝나기 전에 거부 (멈춤 순서)", "① 이 끝나기 전" in str(e))
+        nxt = next(i for i in k1.stop_order_ids(plan) if k1.run_state(k1.read_ledger(root), i) not in ("done", "missing"))
+        try:
+            k1_main(["--k1", "run", "--k1_run_id", nxt, "--ensemble", "langevin_nvt"] + base)
+            chk("K1 ⛔음성: --ensemble 불일치를 못 잡았다", False)
+        except k1.RefuseStart as e:
+            chk(f"K1 ⛔음성: 다음 차례 런 ({nxt}) 이라도 --ensemble 이 계획과 다르면 거부", "≠ 계획" in str(e))
+        try:
+            k1_main(["--k1", "queue", "--calc", "lj", "--k1_root", str(root)])
+            chk("K1 ⛔음성: 봉인과 다른 계산기로 돌았다", False)
+        except k1.RefuseStart as e:                       # 지문 (calc 칸) 도 막지만 — 이 시험은 계획 대조 자체를 본다
+            chk("K1 ⛔음성: 계획에 봉인된 계산기와 다른 --calc 는 거부 (계획 대조)", "봉인됐다" in str(e))
+        # MTK 클래스가 없는 판 → 어떤 잡도 시작하지 않는다 (새 루트 · 장부가 비어 있어야 한다)
+        import ase.md.nose_hoover_chain as _nhc
+        root4 = tmp / "camp4"
+        root4.mkdir()
+        k1._write_json(root4 / "k1_plan.json", plan)
+        saved = _nhc.IsotropicMTKNPT
+        del _nhc.IsotropicMTKNPT
+        try:
+            k1_main(["--k1", "queue", "--k1_first_job", "--k1_root", str(root4), "--calc", "harmonic", "--device", "cpu"])
+            chk("K1 ⛔음성: MTK 클래스 없이 시작했다", False)
+        except k1.RefuseStart as e:
+            chk("K1 ⛔음성: ASE 에 IsotropicMTKNPT 가 없으면 아무 잡도 시작하지 않는다 (카드 규칙)",
+                "IsotropicMTKNPT" in str(e) and k1.read_ledger(root4) == [])
+        finally:
+            _nhc.IsotropicMTKNPT = saved
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     if "--selftest" in sys.argv:
         raise SystemExit(selftest())
+    if "--k1" in sys.argv:                       # 우주 K1 α(T) NPT 경로 (2026-12-01 · 아래 K1 절) — 옛 경로와 안 섞인다
+        raise SystemExit(k1_main(sys.argv[1:]))
     ap.add_argument("--v0_xyz", required=True)
     ap.add_argument("--supercell", type=int, nargs=3, default=None, metavar=("NA", "NB", "NC"),
                     help="V0 를 이 배수로 타일링한 뒤 MD 를 돈다 (예: 2 2 2). "
@@ -460,7 +1341,11 @@ def main():
                          "내려가고 실제 모드를 결과 json 에 적는다. ⛔ 한 캠페인 안에서 섞지 말 것 — "
                          "등가성 근거는 db/properties/uma_turbo_equivalence_2026_09_11.json")
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--ensemble", choices=K1_ENSEMBLES, default="langevin_nvt",
+                    help="이 (옛) 경로는 langevin_nvt 만 — npt_mtk_iso · npt_mtk_full 은 --k1 경로로만 (MSD 가 고정 셀을 가정한다)")
     args = ap.parse_args()
+    if args.ensemble != "langevin_nvt":
+        raise SystemExit("⛔ NPT 앙상블은 --k1 경로로만 돈다 (이 경로의 MSD · D 는 고정 셀을 가정한다 · 카드 K1 G0)")
 
     out_root = Path(args.out_root)
     out_root.mkdir(parents=True, exist_ok=True)

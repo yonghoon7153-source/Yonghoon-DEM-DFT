@@ -32,6 +32,39 @@ def bm3(V, V0, E0, B0_GPa, B0p):
     )
 
 
+def fit_bm3(Vs, Es, b0p_fixed=None):
+    """BM3 맞춤 — main() 과 **같은 맞춤기** (같은 p0 · maxfev). 2026-12-01 main 에서 떼어 냈다 (우주 K1 G1 이 '같은 BM3 맞춤기'
+    로 이 함수를 부른다 · tools/space/k1_alpha.py::g1_check). 자유 맞춤 경로의 숫자 · 출력은 떼기 전과 바이트까지 같다
+    (합성 8 점 대조 · kb/projects/space_k1_alpha_T_tools_2026_12_01.md).
+    ⚠ 떼면서 고친 것 하나: b0p_fixed 경로는 옛 main 에서 R² 줄의 `popt` 가 정의되지 않아 **늘 죽었다** (UnboundLocalError ·
+    2026-12-01 재현) — 그 경로로 나간 숫자는 없다. 이제 고정 B0' 로 R² 를 낸다.
+    실패하면 RuntimeError (curve_fit) 를 그대로 올린다. 반환 dict."""
+    Vs = np.asarray(Vs, float)
+    Es = np.asarray(Es, float)
+    V0_guess = Vs[np.argmin(Es)]
+    E0_guess = Es.min()
+    if b0p_fixed is not None:
+        def bm3_fixed(V, V0, E0, B0_GPa):
+            return bm3(V, V0, E0, B0_GPa, b0p_fixed)
+        popt3, pcov3 = curve_fit(bm3_fixed, Vs, Es, p0=[V0_guess, E0_guess, 20.0], maxfev=20000)
+        V0, E0, B0_GPa = popt3
+        B0p = b0p_fixed
+        perr3 = np.sqrt(np.diag(pcov3))
+        perr = np.array([perr3[0], perr3[1], perr3[2], 0.0])
+    else:
+        popt, pcov = curve_fit(bm3, Vs, Es, p0=[V0_guess, E0_guess, 20.0, 4.0], maxfev=20000)
+        V0, E0, B0_GPa, B0p = popt
+        perr = np.sqrt(np.diag(pcov))
+    E_fit = bm3(Vs, V0, E0, B0_GPa, B0p)
+    ss_res = ((Es - E_fit) ** 2).sum()
+    ss_tot = ((Es - Es.mean()) ** 2).sum()
+    R2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
+    return {"V0_A3": float(V0), "V0_std": float(perr[0]), "E0_eV": float(E0), "E0_std": float(perr[1]),
+            "B0_GPa": float(B0_GPa), "B0_std_GPa": float(perr[2]), "B0_prime": float(B0p),
+            "B0_prime_std": float(perr[3]), "R_squared": float(R2),
+            "mode": "fixed" if b0p_fixed is not None else "free", "n_points": int(len(Vs))}
+
+
 def parse_volume_and_energy(out_path):
     """Return (V_A3, E_eV) from a relax output (last !! line)."""
     text = out_path.read_text()
@@ -79,40 +112,18 @@ def main():
 
     Vs = np.array(Vs); Es = np.array(Es)
 
-    # Initial guesses
-    V0_guess = Vs[np.argmin(Es)]
-    E0_guess = Es.min()
-
+    try:
+        f = fit_bm3(Vs, Es, args.b0p_fixed)
+    except RuntimeError as e:
+        tag = "BM3 (B0' fixed) fit failed" if args.b0p_fixed is not None else "BM3 fit failed"
+        raise SystemExit(f"{tag}: {e}")
+    V0, E0, B0_GPa, B0p, R2 = f["V0_A3"], f["E0_eV"], f["B0_GPa"], f["B0_prime"], f["R_squared"]
+    popt = (V0, E0, B0_GPa, B0p)
+    perr = np.array([f["V0_std"], f["E0_std"], f["B0_std_GPa"], f["B0_prime_std"]])
     if args.b0p_fixed is not None:
-        # Fix B0' — 3-parameter fit (V0, E0, B0)
-        b0p_fixed = args.b0p_fixed
-        def bm3_fixed(V, V0, E0, B0_GPa):
-            return bm3(V, V0, E0, B0_GPa, b0p_fixed)
-        p0 = [V0_guess, E0_guess, 20.0]
-        try:
-            popt3, pcov3 = curve_fit(bm3_fixed, Vs, Es, p0=p0, maxfev=20000)
-        except RuntimeError as e:
-            raise SystemExit(f"BM3 (B0' fixed) fit failed: {e}")
-        V0, E0, B0_GPa = popt3
-        B0p = b0p_fixed
-        perr3 = np.sqrt(np.diag(pcov3))
-        perr = np.array([perr3[0], perr3[1], perr3[2], 0.0])
-        print(f"\n  fit mode: B0' CONSTRAINED to {b0p_fixed}")
+        print(f"\n  fit mode: B0' CONSTRAINED to {args.b0p_fixed}")
     else:
-        p0 = [V0_guess, E0_guess, 20.0, 4.0]
-        try:
-            popt, pcov = curve_fit(bm3, Vs, Es, p0=p0, maxfev=20000)
-        except RuntimeError as e:
-            raise SystemExit(f"BM3 fit failed: {e}")
-        V0, E0, B0_GPa, B0p = popt
-        perr = np.sqrt(np.diag(pcov))
         print(f"\n  fit mode: B0' FREE (4-parameter)")
-
-    # R²
-    E_fit = bm3(Vs, *popt)
-    ss_res = ((Es - E_fit) ** 2).sum()
-    ss_tot = ((Es - Es.mean()) ** 2).sum()
-    R2 = 1.0 - ss_res / ss_tot if ss_tot > 0 else 0.0
 
     print(f"\n=== BM3 fit ===")
     print(f"  V0  = {V0:.4f} ± {perr[0]:.4f} Å³")
