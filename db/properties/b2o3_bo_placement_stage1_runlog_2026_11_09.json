@@ -934,5 +934,13 @@
   "내용": "12a/12b 운영값 · 도구 지문 (b2o3_bo_dft_es.py dfdb6e44 · run_sei_dft.sh b99c3880) · DFT 합계 상한 230 GPU-h · 기계 gabia (원래 순서 · kgy 안 씀)",
   "kgy_검토": "kb/projects/b2o3_bo_stage12_kgy_2026_12_01.md — 여유 0.5–2 GB 어림 · 블록은 기록만 (사용자 'gabia 빈 뒤 (원래 순서)')",
   "다음": "11b 이어 돌리기 → 2 번 후보 이완 셋 (도구 b2o3_bo_dft_relax2.py 아직 없음) → 12a/12b gabia 블록 (새로)"
+ },
+ "개정_6_7_도구_결과_전_2026_12_01 (2 번 후보 이완 도구 · gabia 사슬 · 계산 0 건)": {
+  "도구": "tools/doping/b2o3_bo_dft_relax2.py sha256 697d1c01918cc5b1d00d7a4c02abfa8a14784104e3c9722648166ff06fe96657 — 개정 6 (D-2026-11-23-b2o3-bo-placement-amend6-relax2) 의 enforcement 에 적힌 '얇은 새 도구 (아직 없음)' 가 이것 · selftest 80/80 · 검사 하나씩 끈 사본 61/61 빨강",
+  "사슬": "tools/doping/run_b2o3_relax2_es_chain.sh sha256 c7a50715a0f1a21ba3abcdefbd539255e9b26e41500239bcfd725570c5c5a2a2 — bsite_s2 끝 + GPU compute 0 을 기다림 → rx_FP_cfg0019 → rx_FB_cfg0015 → rx_Ffree_cfg0017 (run_force_check_scf.sh · GPU 독점) → 개정 7 결정 확인 → es prepare · check → es 잡 셋 (run_sei_dft.sh · QE_FROM_LDD=1) · 끝난 잡 건너뜀 · 실패하면 STOP · 상한 230 GPU-h 넘기 전에 멈춤 · selftest 35/35 · 30/30 빨강",
+  "대조_잡": "저장소 회수본 9 단계 relax_verdict (ede4ba08) 를 같은 판독 경로로 다시 냄 → 키 13 개 전부 같음 · 9 단계 이완 입력 바이트 재현 3/3 → 2 번 후보 입력 sha 셋 (27d3db46 · ba4bde9a · f215a37c) 은 gabia 블록 (b) 가 대조",
+  "⚠_결정_칸": "개정 6 결정의 enforcement 칸 ('도구 아직 없음') 은 비준 지문 때문에 고치지 않는다 — 도구가 생긴 사실은 이 런로그 줄이 정본",
+  "블록": "kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md (a) → (b) → (c) · 감시 (d) · 판독 (e) (f) 는 잡이 끝난 뒤",
+  "못_본_것": "gabia 의 dos.x · projwfc.x 경로 ((b) ⑥ 이 확인) · gabia 디스크 여유 · uma python 판 · 12 단계 VRAM"
  }
 }
