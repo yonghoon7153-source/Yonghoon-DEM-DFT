@@ -790,11 +790,12 @@ def k1_job_phonons(root, spec, calc, base=None, supercell=(2, 2, 2), log=print):
 
 
 def k1_job_gmode(root, plan, calc_default, calc_turbo, log=print):
-    """G-mode — G-mode NVT 두 런 (253.15 · 333.15 K) 과 파일럿 (Q12: 333.15 K) 의 생산 프레임 각 10 (고르게) 에서 같은 좌표의
-    turbo − default 퍼텐셜 압력 차만 적는다 (P · V 는 적지 않는다) → gmode_eval.json."""
+    """G-mode — G-mode NVT 세 런 (253.15 · 293.15 · 333.15 K · 카드 개정 4 FD Q5) 과 파일럿 (Q12: 333.15 K) 의 생산 프레임 각 10
+    (고르게) 에서 같은 좌표의 turbo − default 퍼텐셜 압력 차만 적는다 (P · V 는 적지 않는다) → gmode_eval.json.
+    묶음 → 런 표는 k1_alpha.GMODE_SOURCES 하나에서 온다 (판독 gmode_decide 와 같은 표 · 여기서 다시 적지 않는다)."""
     from ase.io import iread
     k1 = _k1()
-    src = {"nvt_T253.15": "gmode_nvt_T253.15", "nvt_T333.15": "gmode_nvt_T333.15", "pilot": "pilot_c1_T333.15"}
+    src = dict(k1.GMODE_SOURCES)
     rows, shas = [], {}
     for g, rid in src.items():
         d = k1_run_dir(root, rid, 1)
@@ -1099,11 +1100,11 @@ def _k1_selftest(chk):
             chk("K1 ⛔음성: 순서 밖 런을 돌렸다", False)
         except k1.RefuseStart as e:
             chk("K1 ⛔음성: 봉인 순서에서 앞선 잡이 안 끝났으면 run 거부 (멈춤 순서)", "순서 밖" in str(e))
-        k1_main(["--k1", "queue", "--k1_max_runs", "6"] + base)
+        k1_main(["--k1", "queue", "--k1_max_runs", "7"] + base)
         rows = k1.read_ledger(root)
         done = [r["run_id"] for r in rows if r["status"] == "done"]
-        chk("K1 양성: 큐가 봉인 순서대로 (G1 EOS · G9 포논 · G-mode NVT 둘 · 담금질 c1 · c2)",
-            done == ["g1_eos", "g9_phonons", "gmode_nvt_T253.15", "gmode_nvt_T333.15", "anneal_c1", "anneal_c2"])
+        chk("K1 양성: 큐가 봉인 순서대로 (G1 EOS · G9 포논 · G-mode NVT 셋 (253.15 · 293.15 · 333.15 K · 개정 4) · 담금질 c1 · c2)",
+            done == ["g1_eos", "g9_phonons", "gmode_nvt_T253.15", "gmode_nvt_T293.15", "gmode_nvt_T333.15", "anneal_c1", "anneal_c2"])
         prep = json.loads((root / "configs/c1/prepare.json").read_text())
         chk("K1 양성: 담금질 검사 (PS₄ 1.000 · 음이온 MSD < 1 Å² · FIRE 수렴) 와 시도 수를 적는다",
             prep["tries"][-1]["pass"] and prep["tries"][-1]["ps4_fraction"] == 1.0 and "n_redraws" in prep)
@@ -1117,8 +1118,9 @@ def _k1_selftest(chk):
         chk("K1 양성: 단계 열 (eq → prod) · 생산 줄 수 = 계획 (0.5 ps / 10 fs)",
             int((th["phase"] == "prod").sum()) == 50 and th["phase"][0] == "eq")
         gm = json.loads((root / "gmode/gmode_eval.json").read_text())
-        chk("K1 양성: G-mode 판독 입력은 ΔP_mode 만 (그룹마다 10 프레임 · P · V 없음)",
-            len(gm["rows"]) == 30 and all(set(r) == {"group", "frame", "dP_mode_GPa"} for r in gm["rows"]))
+        chk("K1 양성: G-mode 판독 입력은 ΔP_mode 만 (네 묶음 — NVT 세 온도 + 파일럿 · 묶음마다 10 프레임 · P · V 없음)",
+            len(gm["rows"]) == 40 and all(set(r) == {"group", "frame", "dP_mode_GPa"} for r in gm["rows"])
+            and {r["group"] for r in gm["rows"]} == set(k1.GMODE_SOURCES) and "gmode_nvt_T293.15" in gm["traj_sha256"])
         rec = json.loads((dP / "run.json").read_text())
         chk("K1 양성: run.json 에 속도 시드 · 동역학 클래스 · 지문 · 봉인 해시 · 파일 해시",
             rec["velocity_seed"] == k1.velocity_seed("pilot_c1_T333.15", 1) and rec["dynamics"]["class"] == "IsotropicMTKNPT"

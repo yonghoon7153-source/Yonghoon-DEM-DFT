@@ -3,7 +3,7 @@
 
   python3 tools/space/k1_alpha_mutations.py --selftest   # 정적 검사 (몇 초) — 대상이 정확히 한 번씩 · 바꾼 소스가 문법상 맞는지
                                                          #   + 음성 (없는 대상 · 두 번 있는 대상 · 문법이 깨지는 변이를 잡는지)
-  python3 tools/space/k1_alpha_mutations.py              # 변이 전부 (판독 · 드라이버 · 약 15–20 분 · CPU 1 코어) → '깨기 N/N 빨강'
+  python3 tools/space/k1_alpha_mutations.py              # 변이 전부 (판독 · 드라이버 · 약 25–30 분 · CPU 1 코어) → '깨기 N/N 빨강'
 
 변이마다 고친 사본 (tools/space/_mut_k1.py · tools/modelc_v3/_mut_dd.py) 을 만들어 '--selftest' 를 돌리고 지운다 (같은 폴더라 import
 경로가 같다). 빨강 = selftest 가 'N/N' 이 아님 (crash 포함) · 줄마다 처음 ✗ 난 시험 이름을 같이 찍는다.
@@ -74,7 +74,7 @@ M = [
  ("생산 줄 수", "    if nprod != want:", "    if False:"),
  # ── 파일럿 · 길이 ──
  ("t_prod 범위", "    return float(min(TPROD_MAX, max(TPROD_MIN, t))), float(raw)", "    return float(t), float(raw)"),
- ("과도 판정", '    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse":', '    return {"pass": True, "nse":'),
+ ("과도 판정", '    out.update({"pass": bool(abs(d) <= thr), "nu": int(nu),', '    out.update({"pass": True, "nu": int(nu),'),
  ("파일럿 ⟨V⟩ 숨김", '    return {"run_id": spec["run_id"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],',
   '    return {"run_id": spec["run_id"], "V_mean_A3": b["mean"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],'),
  # ── 기울기 · 배치 · 곡률 ──
@@ -131,7 +131,7 @@ M = [
   '    if False:\n        rec["withheld_because"]'),
  ("판독 G1 실패", '    if extras.get("g1", {}).get("pass") is False:', "    if False:"),
  ("판독 G8 미완", '    if "g8" not in extras or extras["g8"].get("label") is None:', "    if False:"),
- # ── 개정 3 (2026-12-01 저녁 · 같은 날 고침) — 결정 여덟 · Q14 캠페인 멈춤 · Q23 끝 창 SE · 결속 ──
+ # ── 개정 3 (2026-12-01 저녁 · 같은 날 고침) — Q14 캠페인 멈춤 · 결속 (Q23 끝 창 SE 변이 셋은 개정 4 에서 FD 변이로 바뀌었다) ──
  ("Q14 두 번째 판정", "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]", "    discards = [float(eq_ps)]"),
  ("Q14 한 번만 늘림", "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]",
   "    discards = [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR, float(eq_ps) * TRANSIENT_FACTOR ** 2]"),
@@ -148,16 +148,55 @@ M = [
   '    if False:\n        add_decision(plan, CAMPAIGN_STOP_KEY'),
  ("Q14 멈춤 이름표 글자", 'CAMPAIGN_STOP_LABEL = "campaign stopped — pilot transient not settled (Q14)"',
   'CAMPAIGN_STOP_LABEL = "campaign stopped (Q14)"'),
- ("Q23 끝 창 SE", '    se = bb["se"]                                        # Q23', '    se = math.hypot(ba["se"], bb["se"])  # Q23'),
- ("Q23 첫 창 SE 아님", '    se = bb["se"]                                        # Q23', '    se = ba["se"]                        # Q23'),
- ("Q23 2√2 × SE_끝 (지시 문구 2 × 로)", '    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse":',
-  '    return {"pass": bool(abs(d) <= 2.0 * se), "nse":'),
- ("파일럿 생산 80 ps", "PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 80.0, 20.0", "PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 60.0, 20.0"),
- ("파일럿 여유 검사", "    if after - need < PILOT_MIN_MARGIN_POINTS:", "    if False:"),
+ # ── 개정 4 (2026-12-01 · FD 반영) — 과도 판정 (FD Q1 · Q2) · 파일럿 140 ps · 합성 문 · G-mode 세 온도 · 결정 23 · 원장 active · 글자 핀 ──
+ ("FD 첫 창 SE 합침 (풀링)", "    se_d = math.sqrt(2.0) * se_w", '    se_d = math.hypot(block_se(a)["se"], se_w)'),
+ ("FD √2", "    se_d = math.sqrt(2.0) * se_w", "    se_d = se_w"),
+ ("FD 정규 2 (t 대신)", "    tq = _t_quantile(TRANSIENT_T_QUANTILE, nu)", "    tq = 2.0"),
+ ("FD ν = K − 1", "    nu = K - 1\n", "    nu = K\n"),
+ ("FD 자동 고원 블록 (agy 글자 그대로)",
+  "    se_ref = float(bm.std(ddof=1)) / math.sqrt(K)                  # SE_ref = sd(블록 평균, ddof 1)/√K\n    nu = K - 1\n",
+  '    _bj = block_se(ref)\n    se_ref = _bj["se"] * math.sqrt(len(ref) / (K * nB))\n    nu = max(1, _bj["n_blocks"] - 1)\n'),
+ ("FD 블록 끝에 맞춤 (앞 나머지 버림)", "    bm = ref[len(ref) - K * nB:].reshape(K, nB).mean(axis=1)", "    bm = ref[:K * nB].reshape(K, nB).mean(axis=1)"),
+ ("FD ddof 1", "    se_ref = float(bm.std(ddof=1)) / math.sqrt(K)", "    se_ref = float(bm.std(ddof=0)) / math.sqrt(K)"),
+ ("FD SE_W 축척 √(K·B/W)", "    se_w = se_ref * math.sqrt(K * nB / nW)", "    se_w = se_ref"),
+ ("FD 첫 창 대 끝 창 (기준 구간 평균 아님)", "    d = float(x[-nW:].mean() - a.mean())", "    d = float(ref.mean() - a.mean())"),
+ ("FD K < 4 창이 모자라다", "    if K < TRANSIENT_K_MIN:\n        return dict(out, why=TRANSIENT_SHORT)",
+  "    if False:\n        return dict(out, why=TRANSIENT_SHORT)"),
+ ("FD 비유한 값", '    if not np.all(np.isfinite(x)):\n        return dict(out, why="유한하지', '    if False:\n        return dict(out, why="유한하지'),
+ ("Q23 값 W 30 ps", '"window_ps": 30.0,', '"window_ps": 20.0,'),
+ ("Q23 값 B 10 ps", '"block_ps": 10.0, "K_min": 4', '"block_ps": 5.0, "K_min": 4'),
+ ("Q23 값 K ≥ 4", '"K_min": 4, "t_quantile"', '"K_min": 3, "t_quantile"'),
+ ("Q23 값 t 0.975", '"t_quantile": 0.975}', '"t_quantile": 0.95}'),
+ ("파일럿 생산 120 ps", "PILOT_T, PILOT_PROD_PS = 333.15, 120.0", "PILOT_T, PILOT_PROD_PS = 333.15, 80.0"),
+ ("파일럿 여유 K ≥ 4 · 창 둘", "        if n < 2 * nW or K < TRANSIENT_K_MIN:", "        if False:"),
  ("봉인 전 파일럿 여유", "    pm = pilot_margin_problem()\n    if pm:", "    pm = pilot_margin_problem()\n    if False:"),
  ("Q14 파일럿 버림 뒤 구간", '    m = th["t_ps"] > tr["discard_ps"] + 1e-9', '    m = th["phase"] == "prod"'),
  ("결정 원장 id 결속", "    if len(hit) != 1:", "    if False:"),
- ("카드 개정 3 결속", "    if card_q != tool_q:", "    if False:"),
+ ("카드 결속 Q 집합 (개정 3 ∪ 4)", "    if card_q != tool_dec:", "    if False:"),
+ ("개정 3 ∩ 4 = ∅", "    if both:\n        probs.append", "    if False:\n        probs.append"),
+ ("FD 키 안 셈 (re.match · 'FD_…' 는 Q 결정 아님)", '    return {int(m.group(1)): k for k in block for m in [re.match(r"Q(\\d+)_", k)] if m}',
+  '    return {int(m.group(1)): k for k in block for m in [re.search(r"Q(\\d+)_", k)] if m}'),
+ ("미정 0 (결과 뒤 손잡이)", '    if pend:\n        probs.append(f"도구에 미정', '    if False:\n        probs.append(f"도구에 미정'),
+ ("개정 4 값 글자 (카드 = 도구 값 · 까닭)", "            if d[CARD_AMEND4_KEY][ck] != want:", "            if False:"),
+ ("FD 글자 핀", '    if miss:\n        return "카드 개정 4 FD 글자', '    if False:\n        return "카드 개정 4 FD 글자'),
+ ("원장 결정 active", '    if hit[0].get("decision_state") != "active":', "    if False:"),
+ ("개정은 본 결정을 amends", "        if DECISION_ID not in am:", "        if False:"),
+ ("개정 4 결정을 봉인 전에", "AMEND_DECISIONS = (AMEND3_DECISION_ID, AMEND4_DECISION_ID)", "AMEND_DECISIONS = (AMEND3_DECISION_ID,)"),
+ ("봉인 전 카드 결속", '    if cp:\n        raise RefuseStart("카드 결속 문제', '    if False:\n        raise RefuseStart("카드 결속 문제'),
+ ("봉인 전 합성 문", '    if not sg["pass"]:\n        raise RefuseStart("합성 문', '    if False:\n        raise RefuseStart("합성 문'),
+ ("합성 문 ① 멈춤 문턱", '    ok_noise = stop_frac <= G["stop_max_frac"] + 1e-12', "    ok_noise = True"),
+ ("합성 문 ② 경사 문턱", '    ok_ramp = ramp["pass"] <= G["ramp_first_pass_max"]', "    ok_ramp = True"),
+ ("합성 문 τ_V 2 ps", '"tau_V_ps": 2.0, "sigma_rel"', '"tau_V_ps": 0.1, "sigma_rel"'),
+ ("합성 문 1,000 번", '{"n_trials": 1000,', '{"n_trials": 100,'),
+ ("G-mode 세 온도 (293.15 K)", "GMODE_NVT_T = (253.15, 293.15, 333.15)", "GMODE_NVT_T = (253.15, 333.15)"),
+ ("G-mode 두 끝 (253 대 333)", 'GMODE_ENDS = (f"nvt_T{min(GMODE_NVT_T):.2f}", f"nvt_T{max(GMODE_NVT_T):.2f}")',
+  'GMODE_ENDS = (f"nvt_T{min(GMODE_NVT_T):.2f}", "nvt_T293.15")'),
+ ("G-mode 묶음 표 (판독)", "    need = tuple(GMODE_SOURCES)", '    need = ("nvt_T253.15", "nvt_T333.15", "pilot")'),
+ ("τ̂_V 기록 문턱", "    if _fin(tau_V_ps) and float(tau_V_ps) > TRANSIENT_TAU_FLAG_PS:", "    if False:"),
+ ("τ̂_V 문턱 = B/4", "TRANSIENT_TAU_FLAG_PS = TRANSIENT_BLOCK_PS / 4.0", "TRANSIENT_TAU_FLAG_PS = TRANSIENT_BLOCK_PS / 2.0"),
+ ("τ̂_V 기록 → 계획", '    if r.get("transient_tau_flag"):\n        add_decision(plan, TAU_FLAG_KEY', '    if False:\n        add_decision(plan, TAU_FLAG_KEY'),
+ ("τ̂_V 기록 → 판독 flags", "    if tf:                                               # 개정 4 FD Q1",
+  "    if False:                                            # 개정 4 FD Q1"),
  ("열린 선택 나눔", '    dec = {k: v["value"] for k, v in choices.items() if v.get("status") == "결정"}', "    dec = {}"),
  ("봉인 전 결속", '    if bad:\n        raise RefuseStart("결속 문제', '    if False:\n        raise RefuseStart("결속 문제'),
  ("G8 이름표 글자", '        out["label"] = "DFT 대조 해상도 부족"', '        out["label"] = "DFT 대조 해상도 부족 (insufficient)"'),
@@ -189,6 +228,8 @@ M_DRIVER = [
   '        if tmpl["kind"] == "external":\n            return "stop"\n        try:\n            spec = k1.resolve_run(plan, rid)\n        except k1.CampaignStopped as e:'),
  ("죽은 연장 잘라 내기", "        if prev:                                         # 지난 연장이 죽었다",
   "        if False:                                        # 지난 연장이 죽었다"),
+ ("G-mode 세 온도 (드라이버 · k1 표)", "    src = dict(k1.GMODE_SOURCES)",
+  '    src = {"nvt_T253.15": "gmode_nvt_T253.15", "nvt_T333.15": "gmode_nvt_T333.15", "pilot": "pilot_c1_T333.15"}'),
 ]
 
 

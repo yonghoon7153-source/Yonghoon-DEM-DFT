@@ -3,16 +3,21 @@
 
 정본은 보고량 카드다 (이 도구는 카드를 코드로 옮긴 것이다 · 충돌하면 카드가 이긴다):
   db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json — 결정 D-2026-12-01-space-k1-lpscl-alpha-t (active)
-  카드 원문 + 덮어쓰는 네 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…) ·
-  ⏩_개정_3_열린_질문_일곱 (사용자 2026-12-01 저녁 '권고대로' — 열린 선택 일곱 + 새 Q23 을 결정으로 · Q14 규칙 ·
-  12-01 저녁 고침: 과도 판정이 두 번 다 떨어지면 α(T) 캠페인 전체 멈춤 · Q23 = |Δ| ≤ 2√2 × 끝 창 블록 SE ·
-  파일럿 생산 60 → 80 ps (두 번째 판정에 창 최소 + 2,000 점))
-  도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md (무엇을 하나 · sha256 · 실제 단계 순서 · 열린 질문)
+  카드 원문 + 덮어쓰는 다섯 키: ⏩_개정_1_EY_반영 · ⏩_사용자_결정 · ⏩_개정_2_FA_반영 (처분표 kb/reviews/claude_EY_… · claude_FA_…) ·
+  ⏩_개정_3_열린_질문_일곱 (사용자 2026-12-01 저녁 '권고대로' — 열린 선택 일곱 + Q23 을 결정으로 · Q14 규칙 · 과도 판정이
+  두 번 다 떨어지면 α(T) 캠페인 전체 멈춤) ·
+  ⏩_개정_4_FD_반영 (사용자 2026-12-01 '권고대로해' · 결정 D-2026-12-01-space-k1-lpscl-alpha-t-amend4 · 처분표
+  kb/reviews/claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md — 개정 3 의 Q23 · 파일럿 길이 · §4 G-mode 프레임 온도를 덮는다:
+  과도 판정 = 첫 창 대 끝 창 (W 30 ps) · 잣대 SE 는 첫 창 뒤 기준 구간 [D + W, 끝] 의 10 ps 고정 블록 (끝에 맞춤) · Student-t ·
+  K < 4 → 창이 모자라다 · 파일럿 20 + 120 ps · 합성 문 (봉인 전) · G-mode 부피 고정 NVT 253.15 · 293.15 · 333.15 K · 남은 열린 선택 15 결정)
+  도구 메모 kb/projects/space_k1_alpha_T_tools_2026_12_01.md (무엇을 하나 · sha256 · 실제 단계 순서 · 결정된 선택)
 MD 를 도는 쪽 (UMA · ASE) 은 tools/modelc_v3/disorder_ensemble_diffusion.py 의 K1 경로 (--k1 …) 다. 이 파일은 numpy · scipy ·
 ASE (읽기 · selftest 의 싼 계산기) 만 쓴다 — UMA · torch 없이 돈다.
 
 하위 명령
-  plan seal --root R [--order_seed N]     봉인 계획 (실행 목록 · 섞은 (T, 배치) 순서 · 멈춤 순서 ①② · 상한 450 GPU-h · 열린 선택)
+  plan seal --root R [--order_seed N]     봉인 계획 (실행 목록 · 섞은 (T, 배치) 순서 · 멈춤 순서 ①② · 상한 450 GPU-h · 결정된 선택 ·
+                                           비용 어림) — 봉인 전에 원장 결정 셋 active · 카드 개정 3 · 4 결속 · 파일럿 여유 · 합성 문을 본다
+  synth-gate [--tau 0.1,1,2] [--n 1000]    개정 4 합성 문 (봉인 때와 같은 계산 · τ_V 를 바꿔 비율만 볼 수도 · 기록 아님)
   plan check --root R                      봉인 해시 · 카드 해시 대조
   plan decide --root R KEY VALUE --why …   단계 결정을 덧붙인다 (봉인 부분은 안 바뀐다)
   ledger-add --root R --run_id ID --gpu_h X --status done   외부 잡 (G8 DFT 등) 의 비용 기록
@@ -27,12 +32,18 @@ ASE (읽기 · selftest 의 싼 계산기) 만 쓴다 — UMA · torch 없이 �
 
 ⛔ 이 도구가 못 하는 것 (한계)
   · MD · DFT 를 돌리지 않는다 — 기록을 읽고 판정만 한다 (MD 는 드라이버 · DFT 단일점은 tools/doping/run_force_check_scf.sh).
-  · 카드가 정하지 않은 것은 정하지 않는다 — 계획의 open_choices 에 '권고값 · 사용자 미정' 으로 싣고 그 값으로 돈다.
-    판독 기록은 늘 provisional 이고 열린 선택 목록을 같이 적는다 (메모 §열린 질문). 사용자가 정하면 plan decide 로 덮는다.
-  · 블록 평균 표준오차는 Flyvbjerg–Petersen 블록 변환 + Jonsson (Phys. Rev. E 98, 043304, 2018) 의 자동 고원 판정이다.
-    자기상관이 런 길이에 견줄 만하면 (고원 없음) SE 는 하한이다 — 'se_warn' 으로 적을 뿐 고치지 못한다.
+  · 카드가 정하지 않은 것은 정하지 않는다 — 열린 선택 23 개는 개정 3 (여덟) · 개정 4 (열다섯) 로 전부 '결정' 이다. 미정이 하나라도
+    남거나 도구 값이 카드 글자와 갈라지면 봉인하지 않는다 (card_amend_problem · 개정 4 FD Q6 '결과 뒤 손잡이'). 새 선택은 카드
+    개정 뒤에만 넣는다. 판독 기록은 늘 provisional 이고 open_choices_pending 칸은 남지만 비어 있다.
+  · 블록 평균 표준오차 (block_se — G2 · τ_V · σ_V · 런 SE) 는 Flyvbjerg–Petersen 블록 변환 + Jonsson (Phys. Rev. E 98, 043304,
+    2018) 의 자동 고원 판정이다. 자기상관이 런 길이에 견줄 만하면 (고원 없음) SE 는 하한이다 — 'se_warn' 으로 적을 뿐 고치지 못한다.
     tools/ionic/msd_diffusive_check.py::tau_int_geyer 를 쓰지 않은 이유: 순수 파이썬 O(n²) 라 60,000 점 thermo 에 못 쓰고
     카드는 블록 평균 (FP) 을 지정한다.
+  · 과도 판정 (개정 4 FD Q1) 의 잣대는 자동 고원이 아니라 기준 구간을 B = 10 ps 고정 블록으로 자른 SE 다 (카드 §3b 사전값 τ_V 상한
+    2 ps × 4 위). 파일럿 τ̂_V 가 B/4 = 2.5 ps 를 넘으면 블록이 짧아 SE 가 작게 나오고 판정이 거짓 멈춤 쪽 (보수) 으로 기운다 —
+    기록 (transient_tau_flag) 만 하고 B 를 바꾸지 않는다 (결과 뒤 손잡이 없음). 기준 구간이 블록 수에 맞지 않으면 앞 나머지를 버린다.
+  · 합성 문 (synthetic_gate · 봉인 전) 은 AR(1) 합성 잡음 (Δt 10 fs · σ 0.1 % · τ_V 2 ps) 위의 비율이다 — 실제 UMA 파일럿의 거짓
+    멈춤 비율이 아니다. 작은 과도를 보는 힘은 실제 파일럿 잡음 크기에 달렸다 (경사 시험은 σ 0.1 % · φ 0.9 ≈ τ_V 0.1 ps 하나뿐).
   · 케이지 판정은 tools/ionic/tetra_site_occupancy.py::build_frame 의 이상 음이온 틀 ('4d' = 둘레 P 4 개 = Morgan 4c 자리)
     을 런의 시작 구조에서 한 번 세운다. 셀이 등방이 아니게 크게 비틀리면 (C4) 분율 좌표 틀이 맞는다는 가정이 약해진다.
     0.5 ps 사이의 움직임은 못 본다 · '≥ 2 ps 머묾' = 같은 케이지에 연속 프레임 수 × 0.5 ps ≥ 2 ps (4 프레임).
@@ -43,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import functools
 import hashlib
 import itertools
 import json
@@ -52,6 +64,7 @@ import platform
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +73,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 CARD_REL = "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json"
 DECISION_ID = "D-2026-12-01-space-k1-lpscl-alpha-t"   # 결정 원장 id 그대로 (2026-12-01 개정 3 때 고침 · 옛 값은 줄인 이름이었다)
+AMEND3_DECISION_ID = "D-2026-12-01-space-k1-lpscl-alpha-t-amend3"   # 개정 3 (열린 선택 일곱 · Q14 · Q23)
+AMEND4_DECISION_ID = "D-2026-12-01-space-k1-lpscl-alpha-t-amend4"   # 개정 4 (FD 반영) — 봉인 전에 원장에서 active 여야 한다
+AMEND_DECISIONS = (AMEND3_DECISION_ID, AMEND4_DECISION_ID)           # 이 도구가 옮긴 개정 — 봉인 전에 셋 (본 결정 포함) 다 active
 CKPT_LEDGER_REL = "db/properties/uma_checkpoint_provenance_2026_09_13.json"
 EOS_LEDGER_REL = "db/properties/eos.json"
 DRIVER_REL = "tools/modelc_v3/disorder_ensemble_diffusion.py"
@@ -86,8 +102,7 @@ EQ_PS = 20.0
 THERMO_FS = 10.0
 FRAME_PS = 0.5
 TPROD_MIN, TPROD_MAX, TPROD_STEP = 200.0, 600.0, 100.0
-PILOT_T, PILOT_PROD_PS, PILOT_EDGE_PS = 333.15, 80.0, 20.0   # 개정 1 Q4 (333 K) · 개정 2 Q1 (첫 · 마지막 20 ps) · 개정 3 생산 60 → 80 ps
-PILOT_MIN_MARGIN_POINTS = 2000   # 개정 3 (12-01 저녁) — 두 번째 판정 (버림 40 ps) 뒤 점이 창 최소 (2 × 2,000) 보다 이만큼 남아야 한다
+PILOT_T, PILOT_PROD_PS = 333.15, 120.0   # 개정 1 Q4 (333 K) · 개정 4 FD Q2 (생산 80 → 120 ps · 20 + 120 = 140 ps · 14,001 줄)
 CAP_GPU_H = 450.0                                        # §4c 상한_제안 (사용자 비준)
 N_LI_2X2X2 = 192
 
@@ -96,6 +111,10 @@ G2 = {"T_kin_rel": 0.01, "T_elem_rel": 0.03, "stat_nse": 3.0, "P_nse": 3.0, "P_f
 MIN_WINDOW_PASS = 4                                      # 결측 규칙: 창 5 점 중 ≥ 4
 G1 = {"V0_rel": 0.01, "B0_rel": 0.20, "B0p_abs": 1.5}
 GMODE = {"end_diff_GPa": 0.002, "max_abs_GPa": 0.01, "n_frames_each": 10}
+GMODE_NVT_T = (253.15, 293.15, 333.15)   # 개정 4 FD Q5 — 부피 고정 NVT 짧은 런 세 온도 (개정 3 Q12 로 빠진 가운데 293.15 K 를 되살림)
+GMODE_SOURCES = {**{f"nvt_T{T:.2f}": f"gmode_nvt_T{T:.2f}" for T in GMODE_NVT_T},
+                 "pilot": f"pilot_c1_T{PILOT_T:.2f}"}            # G-mode 판독 묶음 → 런 (드라이버 k1_job_gmode 가 이 표를 읽는다)
+GMODE_ENDS = (f"nvt_T{min(GMODE_NVT_T):.2f}", f"nvt_T{max(GMODE_NVT_T):.2f}")   # 판정식 그대로 — 두 끝 (253.15 대 333.15 K) 평균 차
 G3_REL = 0.20
 G5_PMIN = 0.01
 G8 = {"thr_K": 1e-5, "overlap_max": 2.0, "M_min": 20, "M_max": 40, "spacing_min_ps": 4.0, "n_boot": 1000,
@@ -111,10 +130,14 @@ TAGS = ("고전 MD (classical MD)", "담금질 배치 (quenched configurations)"
 ENSEMBLE_CLASS = {"npt_mtk_iso": "IsotropicMTKNPT", "npt_mtk_full": "MTKNPT", "langevin_nvt": "Langevin"}
 BERENDSEN_CLASSES = ("NPTBerendsen", "NVTBerendsen", "Inhomogeneous_NPTBerendsen", "NPTBerendsenInhomogeneous")
 
-# ── 열린 선택 (카드가 정하지 않았다 · 메모 §열린 질문과 같은 번호) ─────────────────────────────────────────────
-#   status '결정' = 카드 ⏩_개정_3 에 적힌 사용자 답 (판독 기록의 open_choices_decided) · '미정' = 권고값으로 돈다 (open_choices_pending)
+# ── 열린 선택 (카드 원문이 정하지 않았던 것 · 메모 §5 와 같은 번호) — 개정 3 (여덟) · 개정 4 (열다섯) 로 전부 '결정' ──────────
+#   by = 그 Q 를 정한 개정 (카드 키 'Q<번호>_…' 가 있는 곳) · Q23 은 개정 3 에서 정했고 개정 4 FD Q1 이 규칙을 덮었다 (amended_by).
+#   미정이 하나라도 남으면 봉인하지 않는다 (card_amend_problem · 개정 4 FD Q6 — 결과 뒤 손잡이) · 판독의 open_choices_pending 은 빈 칸.
 DECIDED_BY = "사용자 2026-12-01 저녁 '권고대로' · 카드 ⏩_개정_3_열린_질문_일곱_2026_12_01"
+DECIDED_BY4 = "사용자 2026-12-01 '권고대로해' · 카드 ⏩_개정_4_FD_반영_2026_12_01 (권고 그대로)"
 CARD_AMEND3_KEY = "⏩_개정_3_열린_질문_일곱_2026_12_01 (결과 전 · 계산 0 건)"
+CARD_AMEND4_KEY = "⏩_개정_4_FD_반영_2026_12_01 (결과 전 · 계산 0 건)"
+AMEND4_DECIDED_PREFIX = "결정 (권고 그대로) — "      # 개정 4 의 'Q<번호>_' 칸 글자 = 이 머리 + json(값) + ' · ' + 까닭 (card_amend_problem 이 본다)
 OPEN_CHOICES = {
     "Q1_g8_label_precedence": {"value": "amend2_literal", "status": "결정", "by": DECIDED_BY,
                                "why": "개정 2 문구를 글자 그대로 — σ(βΔU) ≤ 2 이고 공분산 항을 넣은 |δα| > 1e-5 (점 추정) → 'G8 fail (UMA bias exceeds "
@@ -124,77 +147,95 @@ OPEN_CHOICES = {
     "Q3_control_lengths_ps": {"status": "결정", "by": DECIDED_BY, "value": {"C1": 200.0, "C2": 140.0, "C3": 200.0, "C4": "t_prod", "C5": "t_prod",
                                         "C6": "t_prod", "G8_uma": 200.0},
                               "why": "대조 런 길이는 §4c 비용 표에만 있다 (C1 2×220 · C2 4×160 · C3 2×220 · C4–C6 320 = 20 + t_prod)"},
-    "Q4_c5_damping": {"value": "time_fixed", "status": "미정",
+    "Q4_c5_damping": {"value": "time_fixed", "status": "결정", "by": DECIDED_BY4,
                       "why": "dt 1 fs 런의 감쇠를 스텝 (100 · 1000) 으로 둘지 시간 (200 fs · 2 ps) 으로 둘지 — 권고: 시간 고정 (dt 만 바꾼다)"},
     "Q5_c3_c6_anneal_ps": {"value": 50.0, "status": "결정", "by": DECIDED_BY,
                            "why": "§4c 는 C3 담금질 30 ps · C6 50 ps · 개정 1 Q8 은 '같은 600 K 어닐' — 권고: 둘 다 50 ps (주 배치와 같은 규칙)"},
-    "Q6_c6_temperatures": {"value": [253.15, 333.15], "status": "미정", "why": "C6 두 런의 온도가 없다 — 권고: 창 두 끝 (C3 와 같다)"},
-    "Q7_retry_position": {"value": "immediately_after", "status": "미정",
+    "Q6_c6_temperatures": {"value": [253.15, 333.15], "status": "결정", "by": DECIDED_BY4, "why": "C6 두 런의 온도가 없다 — 권고: 창 두 끝 (C3 와 같다)"},
+    "Q7_retry_position": {"value": "immediately_after", "status": "결정", "by": DECIDED_BY4,
                           "why": "G2 재시도 (새 속도 시드 1 회) 를 어디에 넣는지 없다 — 권고: 떨어진 런 바로 뒤"},
-    "Q8_stationarity_rule_attempts": {"value": "any_attempt", "status": "미정",
+    "Q8_stationarity_rule_attempts": {"value": "any_attempt", "status": "결정", "by": DECIDED_BY4,
                                       "why": "§3 ⑦ '정상성이 떨어지면' 을 재시도로 통과한 런까지 세는지 — 권고: 모든 시도 (보수)"},
-    "Q9_discontinuity_counting": {"value": "configs_with_any_point", "status": "미정",
+    "Q9_discontinuity_counting": {"value": "configs_with_any_point", "status": "결정", "by": DECIDED_BY4,
                                   "why": "§3 ⑥ '어느 점이든 잔차 > 4σ 가 배치 둘 이상' — 권고: 어느 점이든 > 4σ 가 있는 배치 수 ≥ 2 (보수)"},
-    "Q10_g9_framework_mode": {"value": 0.5, "status": "미정",
+    "Q10_g9_framework_mode": {"value": 0.5, "status": "결정", "by": DECIDED_BY4,
                               "why": "'골격 (P · S · Cl) 허수 모드' 판정 기준이 없다 — 권고: 고유벡터 무게 Σ_골격 |e|² > 0.5"},
-    "Q11_g9_volume_and_relax": {"status": "미정", "value": {"V0": "DFT_V0_structure_file", "fmax_eV_A": 0.005, "delta_A": 0.01,
+    "Q11_g9_volume_and_relax": {"status": "결정", "by": DECIDED_BY4, "value": {"V0": "DFT_V0_structure_file", "fmax_eV_A": 0.005, "delta_A": 0.01,
                                           "q_set": "commensurate_2x2x2"},
                                 "why": "G9 의 V₀ (DFT V₀ 로 읽음) · 이완 문턱 · 변위 · q 집합이 없다 — 권고값"},
     "Q12_gmode_pilot_T": {"value": 333.15, "status": "결정", "by": DECIDED_BY,
                           "why": "G-mode 원문의 '파일럿 프레임 (293.15 K)' 은 개정 1 Q4 (파일럿 333 K) 전 문구 — 권고: 실제 파일럿 (333.15 K) 프레임"},
-    "Q13_extension_length": {"value": "scale_to_target", "status": "미정",
+    "Q13_extension_length": {"value": "scale_to_target", "status": "결정", "by": DECIDED_BY4,
                              "why": "연장 규칙 '같은 길이만큼 연장 (최대 600)' 의 길이가 없다 — 권고: t·(σ_within/σ_target)² 를 100 ps 로 올림 (최대 600)"},
     "Q14_discard_extension": {"value": {"rule": "double_once_then_campaign_stop", "factor": 2.0, "max_checks": 2},
                               "status": "결정", "by": DECIDED_BY,
                               "why": "과도 판정이 떨어지면 버림을 한 번만 두 배 (20 → 40 ps · 모든 런) 하고 같은 판정을 한 번 더 (같은 파일럿 궤적 · "
                                      "새 MD 없음) · 그래도 떨어지면 α(T) 캠페인 전체 멈춤 (파일럿 뒤의 어떤 잡도 시작하지 않는다 · 다음은 새 사용자 결정) · "
                                      "더 늘리지 않는다 — 12-01 저녁 고침 (옛 읽기: 333.15 K 런만 결측으로 건너뜀)"},
-    "Q15_nvt_stationarity": {"value": "P_total_halves", "status": "미정",
+    "Q15_nvt_stationarity": {"value": "P_total_halves", "status": "결정", "by": DECIDED_BY4,
                              "why": "NVT 런 (C2 · G-mode) 은 V 가 고정 — 권고: 같은 정상성 규칙을 P_total 에"},
-    "Q16_g1_relax_fmax": {"value": 0.01, "status": "미정", "why": "G1 '셀 고정 이온 이완' 문턱이 없다 — 권고 0.01 eV/Å (수렴 못 하면 G1 판정 불가)"},
-    "Q17_g8_snapshot_grid": {"value": "40_grid_every_5ps", "status": "미정",
+    "Q16_g1_relax_fmax": {"value": 0.01, "status": "결정", "by": DECIDED_BY4, "why": "G1 '셀 고정 이온 이완' 문턱이 없다 — 권고 0.01 eV/Å (수렴 못 하면 G1 판정 불가)"},
+    "Q17_g8_snapshot_grid": {"value": "40_grid_every_5ps", "status": "결정", "by": DECIDED_BY4,
                              "why": "M = 20 이면 어느 스냅숏인지 없다 — 권고: 5 ps (≥ 2τ_V) 격자 40 점 중 짝수 번째 · 탐침 5 장은 8 번째마다 (두 집합에 다 든다)"},
-    "Q18_anneal_redraw_seed": {"value": "seed_c_plus_1000k", "status": "미정",
+    "Q18_anneal_redraw_seed": {"value": "seed_c_plus_1000k", "status": "결정", "by": DECIDED_BY4,
                                "why": "담금질 검사에 떨어지면 '같은 규칙으로 다시 뽑는다' — 다시 뽑는 시드가 없다 — 권고: 담금질 시드 c + 1000·k"},
-    "Q19_order_seed": {"value": "sha256(decision_id)[:8]", "status": "미정",
+    "Q19_order_seed": {"value": "sha256(decision_id)[:8]", "status": "결정", "by": DECIDED_BY4,
                        "why": "섞는 순서의 시드 값 자체 — 권고: 결정 ID 의 sha256 앞 8 자리 (사람이 고르지 않는다)"},
-    "Q20_extension_restart": {"value": "positions_momenta_cell_only", "status": "미정",
+    "Q20_extension_restart": {"value": "positions_momenta_cell_only", "status": "결정", "by": DECIDED_BY4,
                               "why": "연장 (이어 돌리기) 에서 Nosé–Hoover 사슬 · 바로스탯 운동량은 0 에서 다시 — 권고: 그대로 · 버림 없음"},
     "Q21_one_queue_per_root": {"value": "serial_single_queue", "status": "결정", "by": DECIDED_BY,
                                "why": "봉인 순서는 직렬이다 — 한 루트에 큐 하나 (잠금). GPU 여럿 병렬은 순서를 나누는 새 결정 — 권고: 직렬 하나로 시작"},
-    "Q23_transient_se_source": {"value": "end_window_block_se_2sqrt2", "status": "결정", "by": DECIDED_BY,
-                                "why": "개정 2 Q1 '2 SE (블록 평균)' = 두 평균의 차에 대한 2 SE 판정 · 두 창 모두 끝 창 (마지막 20 ps · 정상 구간) 의 "
-                                       "블록 SE — 차의 SE = √2 × SE_끝 → |평균(버림 뒤 첫 20 ps) − 평균(마지막 20 ps)| ≤ 2√2 × SE_끝 · 첫 창의 SE 는 안 쓴다 "
-                                       "(과도가 남은 창은 제 SE 를 키운다 — 옛 판 (두 창 SE 제곱합) 에서 30 ps 까지 남는 1.5 % 경사 과도가 30 번 중 18 번 "
-                                       "첫 판정을 지났다) · 12-01 저녁 지시 문구 '2 × SE_끝' 을 사용자가 2√2 로 확인"},
-    "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver", "status": "미정",
+    "Q23_transient_se_source": {"value": {"rule": "first_vs_last_window_ref_fixed_blocks_student_t", "window_ps": 30.0,
+                                          "block_ps": 10.0, "K_min": 4, "t_quantile": 0.975},
+                                "status": "결정", "by": DECIDED_BY, "amended_by": DECIDED_BY4 + " · FD_Q1_Q2 (개정 3 Q23 을 덮는다)",
+                                "why": "개정 4 FD Q1 · Q2 — 버림 D 뒤 ln V 의 첫 창 (W = 30 ps) 평균 대 끝 창 (W) 평균 · 잣대 SE 는 첫 창 뒤 기준 구간 "
+                                       "[D + W, 끝] 을 B = 10 ps 고정 블록 (끝에 맞춰 K = ⌊구간/B⌋ · 앞 나머지 버림) 으로 — SE_ref = sd(블록 평균, ddof 1)/√K · "
+                                       "SE_W = SE_ref·√(K·B/W) · 지남 ⇔ |Δ| ≤ t_{0.975, K−1}·√2·SE_W · K < 4 → 창이 모자라다 · 첫 창의 SE 는 안 쓴다 · "
+                                       "파일럿 τ̂_V > 2.5 ps (B < 4 τ̂_V) 면 기록만 (B 를 안 바꾼다). 옛 판 (개정 3 · 20 ps 창 · 2√2 × 끝 창 블록 SE) 은 "
+                                       "합성 AR(1) 에서 τ_V 1 · 2 ps 거짓 멈춤 11.4 · 18.3 % 였다 (agy FD Q1 · Q2)"},
+    "Q22_driver_version_reading": {"value": "md_driver_sha256_and_nvidia_driver", "status": "결정", "by": DECIDED_BY4,
                                    "why": "FA Q7 '드라이버 판' 을 MD 드라이버 sha256 과 NVIDIA 드라이버 판 둘 다로 읽었다 (둘 다 대조) — 권고: 그대로"},
 }
 
 
 TRANSIENT_FACTOR = OPEN_CHOICES["Q14_discard_extension"]["value"]["factor"]         # 개정 3 Q14 — 버림 두 배 (한 번만)
 TRANSIENT_MAX_CHECKS = OPEN_CHOICES["Q14_discard_extension"]["value"]["max_checks"]  # 판정은 두 번까지 (더 늘리지 않는다)
+_Q23 = OPEN_CHOICES["Q23_transient_se_source"]["value"]                               # 개정 4 FD Q1 · Q2 (개정 3 Q23 을 덮는다)
+TRANSIENT_WINDOW_PS = float(_Q23["window_ps"])        # 첫 창 · 끝 창 폭 W
+TRANSIENT_BLOCK_PS = float(_Q23["block_ps"])          # 기준 구간 [D + W, 끝] 의 고정 블록 폭 B (끝에 맞춤 · 결과 뒤 안 바꾼다)
+TRANSIENT_K_MIN = int(_Q23["K_min"])                  # 블록 K < 4 → 창이 모자라다
+TRANSIENT_T_QUANTILE = float(_Q23["t_quantile"])      # t_{0.975, K−1} (양측 95 %)
+TRANSIENT_TAU_FLAG_PS = TRANSIENT_BLOCK_PS / 4.0      # 파일럿 τ̂_V > B/4 (= 2.5 ps · B < 4 τ̂_V) → 기록만
+TRANSIENT_SHORT = "창이 모자라다"                      # 카드 FD_Q1_Q2 글자 그대로 (card_fd_text_problem 이 본다)
+TAU_FLAG_KEY = "transient_tau_flag"                                                   # 계획 결정 키 (기록만 · pilot --apply 가 쓴다)
 CAMPAIGN_STOP_KEY = "campaign_stop"                                                   # 계획 결정 키 (pilot --apply 가 쓴다 · 개정 3 Q14)
 CAMPAIGN_STOP_LABEL = "campaign stopped — pilot transient not settled (Q14)"          # 카드 Q14_도구_읽기 와 글자 그대로 (selftest 가 본다)
 CAMPAIGN_STOP_NEXT = "새 사용자 결정 (next step: a new user decision)"
+#: 개정 4 '합성 문' (FD_합성_문) — 봉인 전 · selftest. 합성 AR(1) 위에서 이 도구의 transient_rule 을 그대로 돌린다.
+#   ① 과도 없는 파일럿 n_trials 번 (τ_V 2 ps) → 캠페인 멈춤 비율 ≤ 3 % ② 30 ps 까지 남는 1.5 % 경사 (φ 0.9 · 시드 0–29) → 첫 판정 통과 ≤ 3/30
+SYNTH_GATE = {"n_trials": 1000, "tau_V_ps": 2.0, "sigma_rel": 0.001, "dt_ps": 0.01, "stop_max_frac": 0.03,
+              "ramp_rel": 0.015, "ramp_until_ps": 30.0, "ramp_phi": 0.9, "ramp_seeds": 30, "ramp_first_pass_max": 3}
 
 
-def pilot_margin_problem(prod_ps=None, eq_ps=EQ_PS, edge_ps=PILOT_EDGE_PS, thermo_fs=THERMO_FS):
-    """파일럿 길이가 두 번째 과도 판정 (버림 eq × TRANSIENT_FACTOR) 에 창 최소 (첫 · 끝 창) + PILOT_MIN_MARGIN_POINTS 를 남기는가.
-    점은 드라이버 thermo 꼴 (0 스텝 줄 포함 · thermo_fs 마다) 로 센다 — 버림 D 뒤 점 = (eq + prod − D) / Δt. 문제 문자열 또는 None.
-    (개정 3 · 12-01 저녁: 20 + 60 ps 판은 버림 40 뒤 4,000 점 = 창 최소와 딱 같아서 줄 하나만 모자라도 캠페인이 멈출 수 있었다.)"""
+def pilot_margin_problem(prod_ps=None, eq_ps=EQ_PS, thermo_fs=THERMO_FS):
+    """개정 4 FD Q2 — 파일럿 길이가 두 판정 (버림 eq · eq × TRANSIENT_FACTOR) 모두에 창 둘 (첫 · 끝 창 W) 과 기준 구간 블록
+    K ≥ TRANSIENT_K_MIN 을 남기는가. 점은 드라이버 thermo 꼴 (0 스텝 줄부터 thermo_fs 마다 · 끝 스텝 포함) 로 센다 — 버림 D 뒤 점 =
+    (eq + prod − D)/Δt · K = ⌊(점 − W/Δt) / (B/Δt)⌋. 문제 문자열 또는 None. (20 + 120 ps → 버림 20 뒤 K 9 · 버림 40 뒤 K 7 ·
+    개정 3 의 20 + 80 ps 는 버림 40 뒤 K 3 → 막는다.)"""
     prod_ps = PILOT_PROD_PS if prod_ps is None else float(prod_ps)
     dt = float(thermo_fs) / 1000.0
-    after = int(round((eq_ps + prod_ps - eq_ps * TRANSIENT_FACTOR) / dt))
-    need = 2 * int(round(edge_ps / dt))
-    if after - need < PILOT_MIN_MARGIN_POINTS:
-        return (f"파일럿 {eq_ps:g} + {prod_ps:g} ps — 버림 {eq_ps * TRANSIENT_FACTOR:g} ps 뒤 {after} 점 · 창 최소 {need} · "
-                f"여유 {after - need} < {PILOT_MIN_MARGIN_POINTS} (개정 3)")
+    nW, nB = int(round(TRANSIENT_WINDOW_PS / dt)), int(round(TRANSIENT_BLOCK_PS / dt))
+    for dsc in [float(eq_ps), float(eq_ps) * TRANSIENT_FACTOR][:TRANSIENT_MAX_CHECKS]:
+        n = int(round((eq_ps + prod_ps - dsc) / dt))
+        K = (n - nW) // nB if n >= 2 * nW else 0
+        if n < 2 * nW or K < TRANSIENT_K_MIN:
+            return (f"파일럿 {eq_ps:g} + {prod_ps:g} ps — 버림 {dsc:g} ps 뒤 {n} 점 · 창 둘 {2 * nW} 점 · 기준 구간 블록 K = {K} "
+                    f"< {TRANSIENT_K_MIN} (개정 4 FD Q2)")
     return None
 
 
 def open_choices_split(choices=None):
-    """(결정 dict · 미정 목록) — 판독 기록이 둘을 따로 적는다 (개정 3 뒤 결정 여덟 · 미정 15)."""
+    """(결정 dict · 미정 목록) — 판독 기록이 둘을 따로 적는다 (개정 4 뒤 결정 23 · 미정 0 — 칸은 남긴다)."""
     choices = OPEN_CHOICES if choices is None else choices
     dec = {k: v["value"] for k, v in choices.items() if v.get("status") == "결정"}
     return dec, sorted(k for k in choices if k not in dec)
@@ -289,15 +330,15 @@ def build_roster(order_seed, configs=CONFIGS):
     add(b1, _job("g1_eos", "eos", "stage0", 1, "§4 G1 · 개정 없음", structure="v0", supercell=[1, 1, 1]))
     add(b1, _job("g9_phonons", "phonons", "stage0", 1, "§2 R(T) · 개정 1 Q6 · 개정 2 정의", structure="v0",
                  supercell=[1, 1, 1], phonon_supercell=[2, 2, 2]))
-    for T in (253.15, 333.15):
+    for T in GMODE_NVT_T:                                # 개정 4 FD Q5 — 253.15 · 293.15 · 333.15 K (293.15 K 를 되살림)
         add(b1, _md(f"gmode_nvt_{_tkey(T)}", "stage0", 1, T, structure="v0", ensemble="langevin_nvt", eq=5.0, prod=5.0,
-                    volume="structure", source="§4 G-mode (DFT V₀ × 8 · 평형 5 + 5 ps)"))
+                    volume="structure", source="§4 G-mode (DFT V₀ × 8 · 평형 5 + 5 ps) · 개정 4 FD Q5 (세 온도)"))
     for c in configs:
         add(b1, _job(f"anneal_{c}", "anneal", "anneal", 1, "§1b 배열_층 (600 K · 50 ps · FIRE 0.03)", config_id=c,
                      supercell=[2, 2, 2], anneal_T=600.0, anneal_ps=50.0, fmax=0.03, d_disorder=0.0))
     add(b1, _md(f"pilot_c1_{_tkey(PILOT_T)}", "pilot", 1, PILOT_T, structure="config:c1", eq=EQ_PS, prod=PILOT_PROD_PS,
-                config="c1", source="§3b 길이_규칙 · 개정 1 Q4 (333 K) · 개정 3 (생산 80 ps) · 본 런에 안 쓴다"))
-    add(b1, _job("gmode_eval", "gmode", "stage0", 1, "§4 G-mode (프레임 각 10 · Q12)"))
+                config="c1", source="§3b 길이_규칙 · 개정 1 Q4 (333 K) · 개정 4 FD Q2 (생산 120 ps) · 본 런에 안 쓴다"))
+    add(b1, _job("gmode_eval", "gmode", "stage0", 1, "§4 G-mode (프레임 각 10 · Q12 · 개정 4 FD Q5 — NVT 세 온도 + 파일럿)"))
     main = [_md(f"main_{c}_{_tkey(T)}", "main", 1, T, structure=f"config:{c}", prod="t_prod", config=c,
                 source="§2 머리값 · §1b") for c in configs for T in T_WINDOW]
     for r in main:
@@ -338,50 +379,147 @@ def build_roster(order_seed, configs=CONFIGS):
     return runs, [b1, b2]
 
 
+def _ledger(ledger=None):
+    """결정 원장 (경로 · 이미 읽은 dict · 기본 db/governance/decisions.json)."""
+    if isinstance(ledger, dict):
+        return ledger
+    return json.loads(Path(ledger or REPO / "db/governance/decisions.json").read_text())
+
+
 def decision_binding_problem(decision_id=None, ledger=None):
-    """결정 원장에 이 카드의 결정 id 가 정확히 하나 있고 card 칸이 이 카드인가 — 기록 · 시드가 원장과 이어지게
-    (2026-12-01 개정 3 때 잡았다: 도구가 줄인 id 'D-2026-12-01-space-k1-alpha-t' 를 쓰고 있었다 · 원장에는 없다)."""
+    """결정 원장에 그 결정 id 가 정확히 하나 · card 칸이 이 카드 · decision_state 'active' · 개정이면 amends 에 본 결정이 있는가 —
+    기록 · 시드가 원장과 이어지게 (2026-12-01 개정 3 때 잡았다: 도구가 줄인 id 'D-2026-12-01-space-k1-alpha-t' 를 쓰고 있었다 ·
+    원장에는 없다). 개정 4 (FD 반영) 부터 active 도 본다 — 비준 전 (proposed) · 대체된 개정으로 봉인하지 않는다."""
     decision_id = DECISION_ID if decision_id is None else decision_id
-    led = json.loads(Path(ledger or REPO / "db/governance/decisions.json").read_text())
+    led = _ledger(ledger)
     hit = [x for x in led.get("decisions", []) if x.get("id") == decision_id]
     if len(hit) != 1:
         return f"결정 원장에 {decision_id} 가 {len(hit)} 개 (1 이어야 한다)"
     if hit[0].get("card") != CARD_REL:
         return f"{decision_id} 의 card 칸 {hit[0].get('card')!r} ≠ {CARD_REL}"
+    if hit[0].get("decision_state") != "active":
+        return f"{decision_id} 의 decision_state {hit[0].get('decision_state')!r} ≠ 'active' (비준 전 · 대체된 결정으로 봉인하지 않는다)"
+    if decision_id != DECISION_ID:
+        am = hit[0].get("amends")
+        am = [am] if isinstance(am, str) else list(am or [])
+        if DECISION_ID not in am:
+            return f"{decision_id} 의 amends {am} 에 {DECISION_ID} 가 없다 (이 카드의 개정이 아니다)"
     return None
 
 
-def card_amend3_problem(choices=None, card_path=None):
-    """카드 ⏩_개정_3 의 Q 번호 집합 = 도구가 '결정' 으로 적은 Q 번호 집합인가 (카드와 도구가 갈라지지 않게)."""
+def decisions_binding_problems(ledger=None):
+    """봉인 전 원장 결속 — 본 결정 + 이 도구가 옮긴 개정 (AMEND_DECISIONS: 개정 3 · 개정 4) 이 다 원장에 하나씩 · 이 카드 · active."""
+    led = _ledger(ledger)
+    return [x for x in (decision_binding_problem(i, led) for i in (DECISION_ID,) + AMEND_DECISIONS) if x]
+
+
+def _card_q_numbers(block):
+    """개정 키 안의 'Q<번호>_' 로 **시작하는** 키만 센다 → {번호: 카드 키}. 개정 4 의 규칙 키 'FD_…' (예: 'FD_Q1_Q2_…' ·
+    'FD_Q7_…') 는 Q 결정이 아니라 세지 않는다 (앞에 붙은 'FD_' 때문에 re.match 가 안 맞는다 · re.search 면 센다 — 쓰지 않는다)."""
+    return {int(m.group(1)): k for k in block for m in [re.match(r"Q(\d+)_", k)] if m}
+
+
+def card_fd_text_problem(block):
+    """개정 4 FD 규칙 키의 글자 핀 — 도구 상수 (W · B · K 최소 · t 분위 · τ̂_V 기록 문턱 · 파일럿 길이 · thermo 줄 · 판정마다 K ·
+    합성 문 · G-mode 세 온도 · 판정식) 가 카드 글자에 그대로 있는가. 카드는 봉인 (고치지 않는다) — 갈라지면 도구를 고친다."""
+    G = SYNTH_GATE
+    dt = THERMO_FS / 1000.0
+    nW, nB = int(round(TRANSIENT_WINDOW_PS / dt)), int(round(TRANSIENT_BLOCK_PS / dt))
+    T_end = EQ_PS + PILOT_PROD_PS
+    n_lines = int(round(T_end / dt)) + 1
+    Ks = [(int(round((T_end - d_) / dt)) - nW) // nB for d_ in (EQ_PS, EQ_PS * TRANSIENT_FACTOR)]
+    want = {
+        "FD_Q1_Q2_과도_판정_통계 (개정 3 Q23 을 덮는다)": [
+            f"첫 창 (W = {TRANSIENT_WINDOW_PS:g} ps)", f"폭 B = {TRANSIENT_BLOCK_PS:g} ps 고정 블록", "끝에 맞춰 K = ⌊구간/B⌋ 블록 (앞 나머지는 버림)",
+            "SE_ref = sd(블록 평균, ddof 1)/√K", "SE_W = SE_ref · √(K·B/W)", f"t_{{{TRANSIENT_T_QUANTILE:g}, K−1}} · √2 · SE_W",
+            f"K < {TRANSIENT_K_MIN} → '{TRANSIENT_SHORT}'", "첫 창의 SE 는 판정에 안 쓴다",
+            f"τ̂_V 가 {TRANSIENT_TAU_FLAG_PS:g} ps 를 넘으면 (B < 4 τ̂_V) 판독에 기록만"],
+        "FD_Q2_파일럿_길이 (개정 3 파일럿_길이 를 덮는다)": [
+            f"{PILOT_T:g} K 파일럿 = 평형 (버림) {EQ_PS:g} ps + 생산 {PILOT_PROD_PS:g} ps = {T_end:g} ps", f"→ {n_lines:,} 줄",
+            f"기준 구간 [{EQ_PS + TRANSIENT_WINDOW_PS:g}, {T_end:g}] ps (K = {Ks[0]})",
+            f"기준 구간 [{EQ_PS * TRANSIENT_FACTOR + TRANSIENT_WINDOW_PS:g}, {T_end:g}] ps (K = {Ks[1]})"],
+        "FD_Q4_같은_궤적": ["같은 파일럿 궤적에서 한다"],
+        "FD_합성_문 (도구 봉인 전 · selftest)": [
+            f"(Δt {G['dt_ps'] * 1000:g} fs · σ {G['sigma_rel'] * 100:g} %)", f"과도 없는 {T_end:g} ps 파일럿 {G['n_trials']:,} 번",
+            f"τ_V {G['tau_V_ps']:g} ps 에서 ≤ {G['stop_max_frac'] * 100:g} %",
+            f"{G['ramp_until_ps']:g} ps 까지 남는 {G['ramp_rel'] * 100:g} % 경사 과도", f"시드 0–{G['ramp_seeds'] - 1}",
+            f"첫 판정 통과 ≤ {G['ramp_first_pass_max']}/{G['ramp_seeds']}", "도구가 봉인을 거부한다"],
+        "FD_Q5_G-mode_세_온도 (§4 G-mode 프레임 온도를 덮는다)": [
+            f"{PILOT_T:g} K 파일럿 프레임 {GMODE['n_frames_each']}", " · ".join(f"{T:g}" for T in GMODE_NVT_T) + " K 부피 고정 NVT 짧은 런",
+            "평형 5 + 5 ps", f"프레임 각 {GMODE['n_frames_each']}",
+            f"두 끝 ({min(GMODE_NVT_T):g} 대 {max(GMODE_NVT_T):g} K) 평균 차 ≤ {GMODE['end_diff_GPa']:g} GPa",
+            f"프레임 최대 |ΔP_mode| ≤ {GMODE['max_abs_GPa']:g} GPa"],
+    }
+    miss = [f"{k} 에 '{f}' 가 없다" for k, frags in want.items() for f in frags if f not in str(block.get(k, ""))]
+    if miss:
+        return "카드 개정 4 FD 글자 ≠ 도구 상수 — " + " · ".join(miss)
+    return None
+
+
+def card_amend_problem(choices=None, card_path=None):
+    """카드 개정 3 · 4 ↔ 도구 열린 선택 (개정 4 · 2026-12-01 — 옛 card_amend3_problem 을 넓혔다). 문제 문자열 또는 None.
+      ① 도구 '결정' Q 집합 = 카드 개정 3 의 Q 키 ∪ 개정 4 의 Q 키 ('Q<번호>_' 로 시작하는 키만 · 개정 4 의 규칙 키 'FD_…' 는 안 센다)
+      ② 두 개정이 같은 Q 를 둘 다 정하지 않는다 (개정 4 는 남은 미정 15 만)  ③ 도구에 미정이 없다 (결과 뒤 손잡이 · FD Q6)
+      ④ 개정 4 의 Q 칸 글자 = '결정 (권고 그대로) — ' + json(도구 값) + ' · ' + 도구 까닭 (값이 권고 그대로인지)
+      ⑤ FD 규칙 키의 글자 핀 (card_fd_text_problem)."""
     choices = OPEN_CHOICES if choices is None else choices
     d = json.loads(Path(card_path or REPO / CARD_REL).read_text())
-    if CARD_AMEND3_KEY not in d:
-        return f"카드에 {CARD_AMEND3_KEY} 가 없다"
-    card_q = sorted({int(m.group(1)) for k in d[CARD_AMEND3_KEY] for m in [re.match(r"Q(\d+)_", k)] if m})
-    tool_q = sorted(int(re.match(r"Q(\d+)_", k).group(1)) for k, v in choices.items() if v.get("status") == "결정")
-    if card_q != tool_q:
-        return f"카드 개정 3 의 Q {card_q} ≠ 도구 결정 Q {tool_q}"
-    return None
+    miss = [k for k in (CARD_AMEND3_KEY, CARD_AMEND4_KEY) if k not in d]
+    if miss:
+        return f"카드에 {miss} 가 없다"
+    q3, q4 = _card_q_numbers(d[CARD_AMEND3_KEY]), _card_q_numbers(d[CARD_AMEND4_KEY])
+    tool = {int(re.match(r"Q(\d+)_", k).group(1)): (k, v) for k, v in choices.items()}
+    probs = []
+    both = sorted(set(q3) & set(q4))
+    if both:
+        probs.append(f"카드 개정 3 · 4 가 같은 Q {both} 를 둘 다 정한다 (개정 4 는 남은 미정만)")
+    card_q = sorted(set(q3) | set(q4))
+    tool_dec = sorted(q for q, (k, v) in tool.items() if v.get("status") == "결정")
+    if card_q != tool_dec:
+        probs.append(f"카드 개정 3 ∪ 4 의 Q {card_q} ≠ 도구 결정 Q {tool_dec}")
+    pend = sorted(k for q, (k, v) in tool.items() if v.get("status") != "결정")
+    if pend:
+        probs.append(f"도구에 미정 {pend} — 결과 뒤 손잡이 (개정 4 FD Q6) · 미정이 있으면 봉인하지 않는다")
+    for q, ck in sorted(q4.items()):
+        if q in tool:
+            k, v = tool[q]
+            want = f"{AMEND4_DECIDED_PREFIX}{json.dumps(v['value'], ensure_ascii=False)} · {v['why']}"
+            if d[CARD_AMEND4_KEY][ck] != want:
+                probs.append(f"카드 {ck} 글자 ≠ 도구 {k} 의 값 · 까닭 (권고 그대로여야 한다)")
+    fd = card_fd_text_problem(d[CARD_AMEND4_KEY])
+    if fd:
+        probs.append(fd)
+    return " · ".join(probs) if probs else None
 
 
-def seal_plan(card_path=None, order_seed=None, cap=CAP_GPU_H, calc="uma"):
-    """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 열린 선택 · 카드 해시.
-    봉인 전에 결속을 본다 — 결정 id 가 원장에 있고 · 카드 개정 3 의 Q 집합이 도구의 '결정' 과 같아야 한다 · 파일럿이 두 번째
-    과도 판정에 여유를 남겨야 한다 (pilot_margin_problem)."""
-    bad = [x for x in (decision_binding_problem(), card_amend3_problem()) if x]
+def seal_plan(card_path=None, order_seed=None, cap=CAP_GPU_H, calc="uma", ledger=None):
+    """봉인 계획 (파일럿 전 · FA Q7 · Q8). 봉인 부분 = 실행 목록 · 순서 · 멈춤 순서 · 상한 · 결정된 선택 · 카드 해시 · 합성 문 · 비용 어림.
+    봉인 전에 차례로 본다 (하나라도 걸리면 RefuseStart): ① 원장 — 본 결정 · 개정 3 · 개정 4 가 하나씩 · 이 카드 · active
+    ② 파일럿 여유 (pilot_margin_problem — 두 판정 모두 창 둘 · K ≥ 4) ③ 카드 결속 (card_amend_problem — 결정 Q 집합 · 미정 0 ·
+    개정 4 값 글자 · FD 글자 핀) ④ 합성 문 (synthetic_gate — 개정 4 FD: 못 지나면 봉인 거부)."""
+    bad = decisions_binding_problems(ledger)
     if bad:
         raise RefuseStart("결속 문제 — 봉인하지 않는다: " + " · ".join(bad))
     pm = pilot_margin_problem()
     if pm:
         raise RefuseStart("파일럿이 짧다 — 봉인하지 않는다: " + pm)
+    cp = card_amend_problem(card_path=card_path)
+    if cp:
+        raise RefuseStart("카드 결속 문제 — 봉인하지 않는다: " + cp)
+    sg = synthetic_gate()
+    if not sg["pass"]:
+        raise RefuseStart("합성 문을 못 지났다 — 봉인하지 않는다 (개정 4 FD_합성_문): " + synthetic_gate_line(sg))
     card_path = Path(card_path or REPO / CARD_REL)
     seed = default_order_seed() if order_seed is None else int(order_seed)
     runs, blocks = build_roster(seed)
     sealed = {"schema": "k1_plan/v1", "card": CARD_REL, "card_sha256": _sha256_file(card_path), "decision": DECISION_ID,
+              "amend_decisions": list(AMEND_DECISIONS),
               "calc": calc, "order_seed": seed,
-              "order_seed_rule": "Q19 권고 sha256(decision_id)[:8]" if order_seed is None else "사용자가 준 값",
+              "order_seed_rule": "Q19 sha256(decision_id)[:8] (개정 4 결정)" if order_seed is None else "사용자가 준 값",
               "cap_gpu_h": float(cap), "stop_order": {"1": blocks[0], "2": blocks[1]}, "runs": runs,
               "open_choices": OPEN_CHOICES,
+              "synthetic_gate": {k: v for k, v in sg.items() if k not in ("runtime_s", "memo")},
+              "cost_estimate_gpu_h": cost_estimate(runs, blocks),
               "stop_rule": "누적 + 다음 런 견적 > 상한이면 새 런을 시작하지 않는다 · ① 이 끝나기 전에 멈추면 α̅_V 를 내지 않는다 (§4c)",
               "velocity_seed_rule": "sha256('<결정 ID>|<run_id>|attempt<k>')[:8] (재시도마다 새 시드)",
               "sealed_utc": _utc()}
@@ -522,6 +660,27 @@ def estimate_gpu_h(spec, plan):
         return float(spec.get("anneal_ps", 50.0)) / float(ps_h_416) * scale
     ps = float(spec.get("eq_ps", 0.0)) + float(spec.get("prod_ps", 0.0))
     return ps * (DT_FS / float(spec["dt_fs"])) / float(ps_h_416) * scale
+
+
+def cost_estimate(runs, blocks, t_prod_ps=300.0, discard_ps=EQ_PS, ps_per_h_416=35.0):
+    """봉인 때 비용 어림 (GPU-h · 판정 · 상한 검사에 안 쓴다 — 큐는 잡마다 estimate_gpu_h 로 다시 잰다). 실행 목록의 런마다
+    estimate_gpu_h 를 §4c 가운데 가정 (35 ps/h · t_prod 300 ps · 버림 20 ps) 으로 — 묶음 (group) · 멈춤 블록 ① ② · 전체 합.
+    개정 4 의 293.15 K G-mode NVT 런 (10 ps) 과 140 ps 파일럿이 0 단계 (stage0 · pilot) 몫에 든다."""
+    plan0 = {"decisions": [{"key": "throughput_ps_per_h_416", "value": float(ps_per_h_416)}]}
+    by_run = {}
+    for rid, r in runs.items():
+        s = dict(r)
+        if s["kind"] == "md":
+            s["eq_ps"] = float(discard_ps) if s["eq"] == "discard" else float(s["eq"])
+            s["prod_ps"] = float(t_prod_ps) if s["prod"] == "t_prod" else float(s["prod"])
+        by_run[rid] = estimate_gpu_h(s, plan0)
+    by_group = {}
+    for rid, r in runs.items():
+        by_group[r["group"]] = by_group.get(r["group"], 0.0) + by_run[rid]
+    b1, b2 = (float(sum(by_run[i] for i in b)) for b in blocks)
+    return {"assumptions": f"{ps_per_h_416:g} ps/h (416 원자) · t_prod {t_prod_ps:g} ps · 버림 {discard_ps:g} ps (§4c 가운데 · 어림)",
+            "by_group": {k: round(v, 4) for k, v in sorted(by_group.items())}, "block1": round(b1, 4), "block2": round(b2, 4),
+            "total": round(b1 + b2, 4), "gmode_nvt_runs": {i: round(by_run[i], 4) for i in sorted(by_run) if i.startswith("gmode_nvt_")}}
 
 
 def ledger_path(root):
@@ -1135,27 +1294,51 @@ def t_prod_rule(tau_V_ps, sigma_V_rel, n_c=len(CONFIGS)):
     return float(min(TPROD_MAX, max(TPROD_MIN, t))), float(raw)
 
 
-def transient_check(lnV, dt_ps, edge_ps=PILOT_EDGE_PS):
-    """개정 2 Q1 + 개정 3 Q23 — 버림 뒤 첫 20 ps 와 마지막 20 ps 의 ln V 평균 차 |Δ| ≤ 2√2 × SE_끝 이면 '과도 끝'.
-    두 평균의 차에 대한 2 SE 판정이다 — 두 창 모두 끝 창 (정상 구간) 의 블록 SE 를 쓰므로 차의 SE = √2 × SE_끝 (Q23 · 2026-12-01 저녁 ·
-    지시 문구 '2 × SE_끝' 을 사용자가 2√2 로 확인). 첫 창의 SE 는 판정에 안 쓴다 — 과도가 남은 창은 제 SE 를 키운다
-    (옛 판 = 두 창 SE 제곱합: 1.5 % 경사 과도가 30 번 중 18 번 첫 판정을 지났다)."""
-    n = int(round(edge_ps / dt_ps))
-    a, b = lnV[:n], lnV[-n:]
-    ba, bb = block_se(a), block_se(b)
-    if ba is None or bb is None or len(lnV) < 2 * n:
-        return {"pass": False, "why": "창이 모자라다"}
-    se = bb["se"]                                        # Q23 — 끝 창의 블록 SE 하나 (두 창 모두)
-    d = bb["mean"] - ba["mean"]
-    return {"pass": bool(abs(d) <= 2.0 * math.sqrt(2.0) * se), "nse": abs(d) / se if se > 0 else None, "d_lnV": float(d),
-            "se_end": float(se), "se_diff": math.sqrt(2.0) * float(se), "se_first": float(ba["se"]), "se_end_warn": bb["warn"],
-            "rule": "|Δ| ≤ 2√2 × SE_끝 (개정 3 Q23 · nse = |Δ| / SE_끝 · 문턱 2.83)"}
+@functools.lru_cache(maxsize=None)
+def _t_quantile(q, nu):
+    """Student-t 분위 t_{q, ν} (scipy) — 판정마다 같은 (q, ν) 를 다시 셈하지 않게 담아 둔다."""
+    from scipy.stats import t as _tdist
+    return float(_tdist.ppf(float(q), int(nu)))
+
+
+def transient_check(lnV, dt_ps, window_ps=None, block_ps=None):
+    """개정 4 FD Q1 · Q2 (개정 3 Q23 을 덮는다) — 버림 D 뒤 ln V 의 첫 창 (W = 30 ps) 평균 대 끝 창 (W) 평균.
+    잣대 SE 는 첫 창 뒤 기준 구간 [D + W, 끝] 을 폭 B = 10 ps 고정 블록으로 나눈 블록 평균에서 잰다 — 끝에 맞춰 K = ⌊구간/B⌋
+    블록 (앞 나머지는 버림) · SE_ref = sd(블록 평균, ddof 1)/√K · SE_W = SE_ref·√(K·B/W). 지남 ⇔ |평균(끝 창) − 평균(첫 창)|
+    ≤ t_{0.975, K−1}·√2·SE_W (양측 95 %) · 창 둘이 안 남거나 K < 4 → '창이 모자라다' (지나지 않음).
+    첫 창의 SE 는 판정에 안 쓴다 (과도가 남은 창은 제 SE 를 키운다 · 개정 3 Q23 취지 그대로) · B 는 τ̂_V 로 바꾸지 않는다.
+    window_ps · block_ps 를 주지 않으면 부를 때의 TRANSIENT_WINDOW_PS · TRANSIENT_BLOCK_PS (카드 값) 를 쓴다."""
+    W = TRANSIENT_WINDOW_PS if window_ps is None else float(window_ps)
+    B = TRANSIENT_BLOCK_PS if block_ps is None else float(block_ps)
+    x = np.asarray(lnV, float)
+    nW, nB = int(round(W / dt_ps)), int(round(B / dt_ps))
+    out = {"pass": False, "window_ps": W, "block_ps": B, "n_points": int(len(x)), "K": 0,
+           "rule": "|Δ| ≤ t_{0.975, K−1} · √2 · SE_W (개정 4 FD Q1 · SE_W = 기준 구간 10 ps 고정 블록 · nse = |Δ| / SE_W)"}
+    if not np.all(np.isfinite(x)):
+        return dict(out, why="유한하지 않은 값 (기록이 깨졌다)")
+    K = (len(x) - nW) // nB if len(x) >= 2 * nW else 0
+    out["K"] = int(K)
+    if K < TRANSIENT_K_MIN:
+        return dict(out, why=TRANSIENT_SHORT)
+    a, ref = x[:nW], x[nW:]
+    bm = ref[len(ref) - K * nB:].reshape(K, nB).mean(axis=1)      # 끝에 맞춘 고정 블록 (앞 나머지 버림)
+    se_ref = float(bm.std(ddof=1)) / math.sqrt(K)                  # SE_ref = sd(블록 평균, ddof 1)/√K
+    nu = K - 1
+    se_w = se_ref * math.sqrt(K * nB / nW)                          # SE_W = SE_ref·√(K·B/W) — 창 W 하나의 평균 SE
+    tq = _t_quantile(TRANSIENT_T_QUANTILE, nu)
+    se_d = math.sqrt(2.0) * se_w                                    # 두 창 평균 차의 SE (첫 창의 SE 는 안 쓴다)
+    d = float(x[-nW:].mean() - a.mean())                            # 끝 창 − 첫 창
+    thr = tq * se_d
+    out.update({"pass": bool(abs(d) <= thr), "nu": int(nu), "t_q": tq, "d_lnV": d, "se_ref": se_ref, "se_W": se_w,
+                "se_diff": se_d, "threshold": thr, "nse": abs(d) / se_w if se_w > 0 else None,
+                "n_dropped_leading": int(len(ref) - K * nB)})
+    return out
 
 
 def transient_rule(t_ps, lnV, dt_ps, eq_ps=EQ_PS):
-    """개정 2 Q1 + 개정 3 Q14 · Q23 — 버림 eq_ps 뒤 과도 판정 (|Δ| ≤ 2√2 × SE_끝) → 떨어지면 버림을 **한 번만** 두 배 (모든 런) 하고
-    같은 판정을 한 번 더 (같은 파일럿 궤적 · 평형 구간도 thermo 에 있다 · 새 MD 없음) → 그래도 떨어지면 **α(T) 캠페인 전체 멈춤**
-    (개정 3 Q14 읽기 · 12-01 저녁 고침 — 파일럿 뒤의 어떤 잡도 시작하지 않는다 · 다음은 새 사용자 결정) · 더 늘리지 않는다.
+    """개정 3 Q14 + 개정 4 FD Q1 · Q4 — 버림 eq_ps 뒤 과도 판정 (transient_check) → 떨어지면 버림을 **한 번만** 두 배 (모든 런) 하고
+    같은 판정을 한 번 더 (같은 파일럿 궤적 · 평형 구간도 thermo 에 있다 · 새 MD 없음 · FD Q4) → 그래도 떨어지면 **α(T) 캠페인 전체
+    멈춤** (개정 3 Q14 읽기 — 파일럿 뒤의 어떤 잡도 시작하지 않는다 · 다음은 새 사용자 결정) · 더 늘리지 않는다.
     반환 verdict = pass · pass_after_doubling · campaign_stop · discard_ps (모든 런의 버림 · 멈춤이면 마지막에 본 값) ·
     checks (최대 TRANSIENT_MAX_CHECKS)."""
     t_ps, lnV = np.asarray(t_ps, float), np.asarray(lnV, float)
@@ -1172,15 +1355,112 @@ def transient_rule(t_ps, lnV, dt_ps, eq_ps=EQ_PS):
     else:
         verdict = "campaign_stop"
     out = {"verdict": verdict, "pass": verdict != "campaign_stop", "discard_ps": last["discard_ps"], "checks": checks,
-           "once_only": True, "rule": "개정 3 Q14 · Q23 (|Δ| ≤ 2√2 × SE_끝 · 버림 두 배 한 번 · 판정 두 번까지 · 두 번 다 떨어지면 캠페인 멈춤)"}
+           "once_only": True, "rule": "개정 3 Q14 · 개정 4 FD Q1 (첫 창 대 끝 창 W 30 ps · 기준 구간 10 ps 고정 블록 · Student-t · "
+                                     "버림 두 배 한 번 · 판정 두 번까지 · 같은 궤적 · 두 번 다 떨어지면 캠페인 멈춤)"}
     if verdict == "campaign_stop":
         out.update(label=CAMPAIGN_STOP_LABEL, next=CAMPAIGN_STOP_NEXT)
     return out
 
 
+def transient_tau_flag(tau_V_ps):
+    """개정 4 FD Q1 — 파일럿 τ̂_V > B/4 (= 2.5 ps · B < 4 τ̂_V) 면 기록 한 줄 (dict) · 아니면 None. 그때 판정은 거짓 멈춤 쪽 (보수) 으로
+    기울 뿐이다 — B 를 바꾸지 않는다 (결과 뒤 손잡이 없음 · 판정은 이 기록을 읽지 않는다)."""
+    if _fin(tau_V_ps) and float(tau_V_ps) > TRANSIENT_TAU_FLAG_PS:
+        return {"flag": f"pilot τ̂_V {float(tau_V_ps):.2f} ps > {TRANSIENT_TAU_FLAG_PS:g} ps (B = {TRANSIENT_BLOCK_PS:g} ps < 4 τ̂_V) — 기록만 · "
+                        "판정은 거짓 멈춤 쪽 (보수) 으로 기울 뿐 · B 를 바꾸지 않는다 (개정 4 FD Q1)",
+                "tau_V_ps": float(tau_V_ps), "threshold_ps": TRANSIENT_TAU_FLAG_PS, "block_ps": TRANSIENT_BLOCK_PS}
+    return None
+
+
+# ── 개정 4 합성 문 (FD_합성_문 · 봉인 전 · selftest) ─────────────────────────────────────────────────────────────
+def _ar1(n, phi, sd, rng):
+    """AR(1) 합성 잡음 (정상 분산 sd² · x₀ = e₀) — 합성 문 · selftest 가 쓴다 (실데이터 아님)."""
+    from scipy.signal import lfilter
+    e = rng.normal(0.0, sd * math.sqrt(1 - phi * phi), n)
+    return lfilter([1.0], [1.0, -phi], e)
+
+
+def ar1_phi(tau_ps, dt_ps):
+    """적분 자기상관 시간 τ (tau_from_block 과 같은 정의 τ = g·Δt/2) 의 AR(1) 계수 φ = (2τ/Δt − 1)/(2τ/Δt + 1)."""
+    r = 2.0 * float(tau_ps) / float(dt_ps)
+    return (r - 1.0) / (r + 1.0)
+
+
+def pilot_layout(dt_ps=None, prod_ps=None):
+    """드라이버 thermo 꼴 시각 — 0 스텝 줄부터 Δt 마다 끝 스텝까지 (20 + 120 ps · 10 fs → 14,001 줄)."""
+    dt = THERMO_FS / 1000.0 if dt_ps is None else float(dt_ps)
+    prod = PILOT_PROD_PS if prod_ps is None else float(prod_ps)
+    return np.arange(int(round((EQ_PS + prod) / dt)) + 1) * dt
+
+
+def synthetic_seed():
+    """합성 문 잡음 시드 = 개정 4 결정 id 의 sha256 앞 8 자리 (사람이 고르지 않는다 · Q19 와 같은 꼴) · 경사는 시드 0–29."""
+    return int(hashlib.sha256(AMEND4_DECISION_ID.encode()).hexdigest()[:8], 16)
+
+
+_SYNTH_MEMO = {}
+
+
+def synthetic_gate(n_trials=None, tau_ps=None):
+    """개정 4 합성 문 — 합성 AR(1) (Δt 10 fs · σ 0.1 %) 위에서 이 도구의 transient_rule (버림 20 → 40 · 같은 궤적) 을 그대로 돌린다.
+      ① 과도 없는 파일럿 (EQ_PS + PILOT_PROD_PS · 드라이버 thermo 꼴) n_trials 번 · τ_V (φ = ar1_phi) → 캠페인 멈춤 비율 ≤ 3 %
+      ② 30 ps 까지 남는 1.5 % 경사 과도 (φ 0.9 ≈ τ_V 0.1 ps · 시드 0–29 · selftest 의 경사 그대로) → 첫 판정 통과 ≤ 3/30
+    반환 dict — pass (둘 다) · 셈 · 시드 · runtime_s. seal_plan 이 pass False 면 봉인을 거부한다. 같은 프로세스에서는 ① 의 셈을
+    규칙 상수 (W · B · K 최소 · t 분위 · 버림 · 파일럿 길이 · 잡음) 를 열쇠로 담아 둔다 (memo) — 문턱 비교는 부를 때마다 다시 한다.
+    못 하는 것: 실제 UMA 파일럿의 거짓 멈춤 비율이 아니다 (AR(1) 하나 · τ_V 하나) · 작은 과도를 보는 힘은 실제 잡음에 달렸다."""
+    G = SYNTH_GATE
+    n = int(G["n_trials"] if n_trials is None else n_trials)
+    tau = float(G["tau_V_ps"] if tau_ps is None else tau_ps)
+    dt = float(G["dt_ps"])
+    L = pilot_layout(dt)
+    seed = synthetic_seed()
+    phi = ar1_phi(tau, dt)
+    verdicts = ("pass", "pass_after_doubling", "campaign_stop")
+    key = (n, tau, seed, len(L), dt, EQ_PS, TRANSIENT_WINDOW_PS, TRANSIENT_BLOCK_PS, TRANSIENT_K_MIN, TRANSIENT_T_QUANTILE,
+           TRANSIENT_FACTOR, TRANSIENT_MAX_CHECKS, float(G["sigma_rel"]))
+    memo = key in _SYNTH_MEMO
+    if not memo:
+        t0 = time.perf_counter()
+        rng = np.random.default_rng(seed)
+        cnt = dict.fromkeys(verdicts, 0)
+        for _ in range(n):
+            cnt[transient_rule(L, _ar1(len(L), phi, G["sigma_rel"], rng), dt)["verdict"]] += 1
+        _SYNTH_MEMO[key] = (cnt, time.perf_counter() - t0)
+    cnt, t_noise = _SYNTH_MEMO[key]
+    t1 = time.perf_counter()
+    ramp = dict.fromkeys(verdicts, 0)
+    for sd in range(int(G["ramp_seeds"])):
+        x = (math.log(8133.0) + _ar1(len(L), G["ramp_phi"], G["sigma_rel"], np.random.default_rng(sd))
+             + G["ramp_rel"] * np.clip(G["ramp_until_ps"] - L, 0.0, None) / G["ramp_until_ps"])
+        ramp[transient_rule(L, x, dt)["verdict"]] += 1
+    t_ramp = time.perf_counter() - t1
+    stop_frac = cnt["campaign_stop"] / n
+    ok_noise = stop_frac <= G["stop_max_frac"] + 1e-12
+    ok_ramp = ramp["pass"] <= G["ramp_first_pass_max"]
+    return {"pass": bool(ok_noise and ok_ramp),
+            "rule": "개정 4 FD_합성_문 — ① 과도 없는 파일럿 캠페인 멈춤 ≤ 3 % (τ_V 2 ps) ② 1.5 % 경사 (30 ps 까지) 첫 판정 통과 ≤ 3/30",
+            "pilot_ps": float(EQ_PS + PILOT_PROD_PS), "n_lines": int(len(L)),
+            "noise": {"pass": bool(ok_noise), "n_trials": n, "tau_V_ps": tau, "phi": phi, "sigma_rel": float(G["sigma_rel"]),
+                      "seed": seed, "seed_rule": "sha256(개정 4 결정 id)[:8]", "counts": cnt, "stop_frac": stop_frac,
+                      "stop_max_frac": float(G["stop_max_frac"])},
+            "ramp": {"pass": bool(ok_ramp), "rel": float(G["ramp_rel"]), "until_ps": float(G["ramp_until_ps"]),
+                     "phi": float(G["ramp_phi"]), "seeds": f"0–{int(G['ramp_seeds']) - 1}", "counts": ramp,
+                     "first_pass_max": int(G["ramp_first_pass_max"])},
+            "runtime_s": float(t_noise + t_ramp), "memo": memo}
+
+
+def synthetic_gate_line(sg):
+    """합성 문 한 줄 (봉인 거부 · selftest · CLI)."""
+    nz, rp = sg["noise"], sg["ramp"]
+    return (f"τ_V {nz['tau_V_ps']:g} ps 파일럿 {nz['n_trials']:,} 번 캠페인 멈춤 {nz['counts']['campaign_stop']} "
+            f"({100 * nz['stop_frac']:.1f} % · 문 ≤ {100 * nz['stop_max_frac']:g} %) · 경사 30 번 첫 통과 {rp['counts']['pass']} · "
+            f"둘째 통과 {rp['counts']['pass_after_doubling']} · 멈춤 {rp['counts']['campaign_stop']} (문 첫 통과 ≤ {rp['first_pass_max']})")
+
+
 def pilot_readout(run_dir, spec, ref_fp=None):
-    """파일럿 판독 — τ_V · σ_V/⟨V⟩ · 과도 판정 (Q14 · Q23 규칙) · t_prod 만 (§3b · 카드 G0 ⑦: ⟨V⟩ 를 찍지 않는다 · 온도 하나라 기울기 없음).
-    τ_V · σ_V 는 마지막 버림 (20 또는 40 ps) 뒤 구간에서 잰다 (버림이 두 배가 되면 모든 런이 그 버림을 쓴다).
+    """파일럿 판독 — τ_V · σ_V/⟨V⟩ · 과도 판정 (Q14 · 개정 4 FD Q1) · t_prod 만 (§3b · 카드 G0 ⑦: ⟨V⟩ 를 찍지 않는다 · 온도 하나라
+    기울기 없음). τ_V · σ_V 는 마지막 버림 (20 또는 40 ps) 뒤 구간에서 잰다 (버림이 두 배가 되면 모든 런이 그 버림을 쓴다).
+    τ̂_V > 2.5 ps 면 transient_tau_flag 를 같이 적는다 (기록만 · 판정은 이미 끝났다 · B 를 안 바꾼다).
     과도 판정이 campaign_stop 이어도 판독은 낸다 (기록용) — 결정을 쓰는 것은 pilot_apply 다."""
     rec = json.loads((Path(run_dir) / "run.json").read_text())
     th = read_thermo(Path(run_dir) / "thermo.csv")
@@ -1196,7 +1476,8 @@ def pilot_readout(run_dir, spec, ref_fp=None):
     tp, raw = t_prod_rule(tau, srel)
     probs = settings_problems(rec, spec, ref_fp) + ([pressure_column_problem(th, 1)] if pressure_column_problem(th, 1) else [])
     return {"run_id": spec["run_id"], "tau_V_ps": tau, "sigma_V_rel": srel, "se_warn": b["warn"],
-            "transient": tr, "t_prod_ps": tp, "t_prod_raw_ps": raw, "settings_problems": probs,
+            "transient": tr, "transient_tau_flag": transient_tau_flag(tau), "t_prod_ps": tp, "t_prod_raw_ps": raw,
+            "settings_problems": probs,
             "rule": "t_prod = ⌈1.5·2τ_V(σ_V/V)²/(n_c σ²·4000 K²)⌉₁₀₀ · 200–600 ps · 모든 (c, T) 같은 값",
             "⛔": "파일럿의 ⟨V⟩ 는 이 판독에 없다 (카드 G0 ⑦ · 본 런 맞춤에 안 쓴다 · §6)"}
 
@@ -1204,7 +1485,8 @@ def pilot_readout(run_dir, spec, ref_fp=None):
 def pilot_apply(plan, r, run_dir):
     """`pilot --apply` — 파일럿 판독 (pilot_readout) → 계획 결정. 반환 = 이번에 쓴 결정 키 목록.
     개정 3 Q14 (12-01 저녁 고침): 과도 판정이 두 번 다 떨어지면 t_prod · 버림 결정을 쓰지 않고 campaign_stop 하나만 쓴다
-    (그 뒤 resolve_run 이 파일럿 뒤의 모든 잡을 거부한다 · 다음은 새 사용자 결정). 처리량은 측정이라 늘 적는다."""
+    (그 뒤 resolve_run 이 파일럿 뒤의 모든 잡을 거부한다 · 다음은 새 사용자 결정). 처리량은 측정이라 늘 적는다 ·
+    τ̂_V 기록 (개정 4 FD Q1 · 기록만) 도 있으면 늘 적는다 (판독 기록의 flags 로 이어진다)."""
     if r["settings_problems"]:
         raise SystemExit("⛔ 파일럿 설정 문제 — 결정을 쓰지 않는다: " + " · ".join(r["settings_problems"]))
     th, rj = str(Path(run_dir) / "thermo.csv"), str(Path(run_dir) / "run.json")
@@ -1213,14 +1495,19 @@ def pilot_apply(plan, r, run_dir):
     if _fin(thr):
         add_decision(plan, "throughput_ps_per_h_416", float(thr), "§4c 파일럿이 처리량을 갈아끼운다", evidence=rj)
         keys.append("throughput_ps_per_h_416")
+    if r.get("transient_tau_flag"):
+        add_decision(plan, TAU_FLAG_KEY, r["transient_tau_flag"], "개정 4 FD Q1 — 파일럿 τ̂_V > B/4 · 기록만 (B 를 바꾸지 않는다)",
+                     evidence=th)
+        keys.append(TAU_FLAG_KEY)
     tr = r["transient"]
     if tr["verdict"] == "campaign_stop":
         add_decision(plan, CAMPAIGN_STOP_KEY, {"label": CAMPAIGN_STOP_LABEL, "next": CAMPAIGN_STOP_NEXT, "run_id": r["run_id"],
                                                 "checks": tr["checks"]},
-                     "개정 3 Q14 · Q23 — 333 K 파일럿 과도 판정이 버림 20 · 40 ps 두 번 다 떨어졌다 → α(T) 캠페인 전체 멈춤", evidence=th)
+                     "개정 3 Q14 · 개정 4 FD Q1 — 333 K 파일럿 과도 판정이 버림 20 · 40 ps 두 번 다 떨어졌다 → α(T) 캠페인 전체 멈춤",
+                     evidence=th)
         return keys + [CAMPAIGN_STOP_KEY]
     add_decision(plan, "t_prod_ps", r["t_prod_ps"], "§3b 길이 규칙", evidence=th)
-    add_decision(plan, "discard_ps", tr["discard_ps"], f"개정 2 Q1 · 개정 3 Q14 · Q23 — 과도 판정 {tr['verdict']} (판정 {len(tr['checks'])} 번)",
+    add_decision(plan, "discard_ps", tr["discard_ps"], f"개정 3 Q14 · 개정 4 FD Q1 — 과도 판정 {tr['verdict']} (판정 {len(tr['checks'])} 번)",
                  evidence=th)
     return keys + ["t_prod_ps", "discard_ps"]
 
@@ -1385,21 +1672,25 @@ def g1_check(points, dft=None):
 
 
 def gmode_decide(rows):
-    """G-mode — 같은 좌표의 turbo − default 퍼텐셜 압력 차만 받는다 (P · V 는 받지 않는다). 두 끝 (253 · 333 NVT) 평균 차
-    ≤ 0.002 GPa 이고 모든 프레임 |ΔP| ≤ 0.01 GPa 면 turbo · 아니면 default. 그룹마다 프레임 10 개여야 한다."""
+    """G-mode — 같은 좌표의 turbo − default 퍼텐셜 압력 차만 받는다 (P · V 는 받지 않는다). 묶음 = 부피 고정 NVT 세 온도
+    (253.15 · 293.15 · 333.15 K · 개정 4 FD Q5) + 파일럿 (333.15 K · 개정 3 Q12) — 묶음마다 프레임 10 개여야 한다.
+    판정식 그대로: 두 끝 (253.15 대 333.15 K NVT) 평균 차 ≤ 0.002 GPa 이고 모든 프레임 (네 묶음) |ΔP| ≤ 0.01 GPa 면 turbo ·
+    아니면 default."""
     g = {}
     for r in rows:
         if set(r) - {"group", "frame", "dP_mode_GPa"}:
             raise StopReadout("G-mode 입력에 ΔP_mode 밖의 열이 있다 (P · V 를 판독기에 넣지 않는다)")
         g.setdefault(r["group"], []).append(float(r["dP_mode_GPa"]))
-    need = ("nvt_T253.15", "nvt_T333.15", "pilot")
+    need = tuple(GMODE_SOURCES)
     miss = [k for k in need if len(g.get(k, [])) != GMODE["n_frames_each"]]
     if miss:
         return {"mode": None, "why": f"그룹 {miss} 의 프레임이 {GMODE['n_frames_each']} 개가 아니다"}
-    d_end = abs(np.mean(g["nvt_T333.15"]) - np.mean(g["nvt_T253.15"]))
+    lo, hi = GMODE_ENDS
+    d_end = abs(np.mean(g[hi]) - np.mean(g[lo]))
     mx = max(abs(x) for v in g.values() for x in v)
     ok = d_end <= GMODE["end_diff_GPa"] and mx <= GMODE["max_abs_GPa"]
     return {"mode": "turbo" if ok else "default", "end_mean_diff_GPa": float(d_end), "max_abs_GPa": float(mx),
+            "groups": sorted(g), "ends": list(GMODE_ENDS),
             "thresholds": {k: GMODE[k] for k in ("end_diff_GPa", "max_abs_GPa")}}
 
 
@@ -1741,6 +2032,9 @@ def campaign_readout(root, plan, summaries, extras=None, ref_fp=None):
             rec["flags"].append({"run_id": s["run_id"], "flag": "홉을 못 셌다", "why": s["hops_why"]})
     rec["excluded_runs"] = [{"run_id": s["run_id"], "attempt": s["attempt"], "why": s["excluded"] or ["G2"]}
                             for s in summaries if not s["usable"]]
+    tf = latest_decision(plan, TAU_FLAG_KEY)
+    if tf:                                               # 개정 4 FD Q1 — 파일럿 τ̂_V > 2.5 ps 기록 (판정은 바꾸지 않는다 · 멈춘 캠페인에도 싣는다)
+        rec["flags"].append(dict(tf, source="pilot (개정 4 FD Q1 · 기록만)"))
     stop = campaign_stop_record(plan)
     if stop:                                             # 개정 3 Q14 (12-01 저녁) — 캠페인 멈춤 · 파일럿 뒤 런은 (있어도) 안 읽는다 · α 숫자 없음
         rec.update(campaign_stop=stop, next=CAMPAIGN_STOP_NEXT)
@@ -1892,12 +2186,6 @@ def harmonic_box_calc(frac0, k, B0_GPa, V0):
 
 
 # ═══════════════════════════════════════════ ⑫ selftest ════════════════════════════════════════════════════════
-def _ar1(n, phi, sd, rng):
-    from scipy.signal import lfilter
-    e = rng.normal(0.0, sd * math.sqrt(1 - phi * phi), n)
-    return lfilter([1.0], [1.0, -phi], e)
-
-
 def _fake_thermo(path, V, P_total, T_set, E_kin, phase_n_eq, extra=None, P_pot=None):
     n = len(V)
     cols = {"step": np.arange(n) * 5, "t_ps": np.arange(n) * 0.01, "phase": ["eq"] * phase_n_eq + ["prod"] * (n - phase_n_eq),
@@ -1920,7 +2208,9 @@ def _selftest():
       ⑤ 온도마다 다른 배치 (짝 깨짐) → 멈춘다       ⑥ 모드 · dt · 바로스탯 매개변수 · 판 · 지문이 다른 런을 뺀다
       ⑦ 파일럿 판독이 ⟨V⟩ 를 찍지 않는다             · 환경 지문 불일치 · 첫 잡 기준 없이 시작 · MTK 클래스 없음 → 시작 거부
       · 홉 > 문턱 → 표지 (빼지 않는다) · 2 ps 미만 이탈은 안 센다    · G8 겹침 상실과 편향 실패는 다른 이름표
-      · 상한 멈춤 (① 미완) → α̅_V 없음 · 정본 레지스트리에 안 쓴다    · G1 · G-mode · G5 · G6 · G7 · C4 · C5 · 곡률 · G9 · 블록 SE"""
+      · 상한 멈춤 (① 미완) → α̅_V 없음 · 정본 레지스트리에 안 쓴다    · G1 · G-mode · G5 · G6 · G7 · C4 · C5 · 곡률 · G9 · 블록 SE
+      · 개정 4: 과도 판정 (첫 창 대 끝 창 · 10 ps 고정 블록 · 끝에 맞춤 · ddof 1 · Student-t · K < 4 → 창이 모자라다) · 파일럿 140 ps 여유 ·
+        합성 문 (봉인 거부 길 · 짧은 블록 · 경사 없음이면 문이 떨어진다) · τ̂_V 기록만 · G-mode 세 온도 · 결정 23 · 원장 active · 카드 글자 핀"""
     import io
     import tempfile
     from contextlib import redirect_stdout
@@ -2028,6 +2318,23 @@ def _selftest():
         chk(firsts == sorted(firsts), "[양성] 멈춤 순서 ① = 0 단계 → 담금질 → 파일럿 → 주 창 → G8 → C1 → C2")
         chk([plan["sealed"]["runs"][i]["group"] for i in plan["sealed"]["stop_order"]["2"]][:6] == ["outer"] * 6,
             "[양성] ② 는 바깥 2 점 × 3 배치부터")
+        RS = plan["sealed"]["runs"]
+        gmn = [i for i in b1 if i.startswith("gmode_nvt_")]
+        chk(gmn == ["gmode_nvt_T253.15", "gmode_nvt_T293.15", "gmode_nvt_T333.15"]
+            and all(RS[i]["ensemble"] == "langevin_nvt" and RS[i]["eq"] == 5.0 and RS[i]["prod"] == 5.0 and RS[i]["volume"] == "structure"
+                    and RS[i]["structure"] == "v0" and RS[i]["supercell"] == [2, 2, 2] for i in gmn)
+            and b1.index(gmn[-1]) < b1.index("anneal_c1") and set(GMODE_SOURCES.values()) <= set(b1),
+            "[양성] 개정 4 FD Q5: G-mode 부피 고정 NVT 세 런 (253.15 · 293.15 · 333.15 K · DFT V₀ × 8 · 5 + 5 ps) — 담금질 전 · "
+            "G-mode 묶음의 런이 다 봉인 목록에 있다")
+        ps_ = RS[f"pilot_c1_{_tkey(PILOT_T)}"]
+        chk(ps_["eq"] == 20.0 and ps_["prod"] == 120.0 and len(pilot_layout()) == 14001,
+            "[양성] 개정 4 FD Q2: 파일럿 333.15 K = 평형 20 + 생산 120 ps (thermo 0 스텝 줄부터 14,001 줄)")
+        ce = plan["sealed"]["cost_estimate_gpu_h"]
+        chk(abs(ce["gmode_nvt_runs"]["gmode_nvt_T293.15"] - 10.0 / 35.0) < 1e-4 and len(ce["gmode_nvt_runs"]) == 3
+            and abs(ce["by_group"]["pilot"] - 140.0 / 35.0) < 1e-4 and abs(ce["by_group"]["stage0"] - (0.5 + 1.5 + 0.2 + 30.0 / 35.0)) < 1e-3
+            and abs(ce["total"] - ce["block1"] - ce["block2"]) < 1e-3,
+            f"[양성] 비용 어림 (35 ps/h · t_prod 300): 293.15 K NVT 런 {ce['gmode_nvt_runs']['gmode_nvt_T293.15']:.2f} · 파일럿 "
+            f"{ce['by_group']['pilot']:.2f} · 0 단계 {ce['by_group']['stage0']:.2f} · ① {ce['block1']:.1f} · 합 {ce['total']:.1f} GPU-h")
         chk(velocity_seed("main_c1_T293.15") == velocity_seed("main_c1_T293.15")
             and velocity_seed("main_c1_T293.15", 2) != velocity_seed("main_c1_T293.15")
             and velocity_seed("main_c2_T293.15") != velocity_seed("main_c1_T293.15"), "[양성] 속도 시드 결정적 · 런 · 시도마다 다르다")
@@ -2056,7 +2363,12 @@ def _selftest():
         chk(sp["eq_ps"] == 20.0 and sp["prod_ps"] == 300.0 and sp["tdamp_fs"] == 200.0 and sp["pdamp_fs"] == 2000.0,
             "[양성] 주 런 설정: 평형 20 · 생산 t_prod · 열욕 100 스텝 (200 fs) · 바로스탯 1000 스텝 (2 ps)")
         s5 = resolve_run(pl, "c5_c1_T353.15_dt1")
-        chk(s5["dt_fs"] == 1.0 and s5["tdamp_fs"] == 200.0, "[양성] C5 dt 1 fs · 감쇠 시간 고정 (Q4 권고)")
+        chk(s5["dt_fs"] == 1.0 and s5["tdamp_fs"] == 200.0, "[양성] C5 dt 1 fs · 감쇠 시간 고정 (Q4 · 개정 4 결정)")
+        g293 = resolve_run(pl, "gmode_nvt_T293.15")
+        chk(g293["eq_ps"] == 5.0 and g293["prod_ps"] == 5.0 and g293["inference_mode"] == "default"
+            and abs(estimate_gpu_h(g293, pl) - estimate_gpu_h(resolve_run(pl, "gmode_nvt_T253.15"), pl)) < 1e-12
+            and abs(estimate_gpu_h(g293, pl) - 10.0 / 35.0) < 1e-12,
+            "[양성] 293.15 K G-mode NVT 런: 5 + 5 ps · 기본 모드 · 잡마다 상한 견적 (10 ps / 35 ps/h) 이 253 · 333 K 런과 같다")
         try:
             resolve_run(pl, "c2_c1_T253.15_Vfix")
             chk(False, "[음성] C2 부피 없이 풀었다")
@@ -2245,9 +2557,19 @@ def _selftest():
         chk(TPROD_MIN <= pr["t_prod_ps"] <= TPROD_MAX and pr["t_prod_ps"] % 100 == 0, f"[양성] t_prod 규칙 → {pr['t_prod_ps']:.0f} ps")
         chk(t_prod_rule(1.0, 0.004)[0] == 200.0 and t_prod_rule(2.0, 0.0048)[0] == 500.0 and t_prod_rule(50.0, 0.01)[0] == 600.0,
             "[양성] t_prod 규칙 값 (τ 1 ps · 0.4 % → 200 · τ 2 · 0.48 % → 500 (카드 §3b 917/3 × 1.5) · 상한 600)")
-        drift = np.log(8133.0) + np.r_[np.linspace(0.004, 0.0, 2000), np.zeros(4000)] + _ar1(6000, 0.9, 0.001, rng)
-        chk(not transient_check(drift, 0.01)["pass"], "[음성] 버림 뒤에도 남은 부피 과도 → '과도 끝' 아님")
-        chk(transient_check(_ar1(6000, 0.9, 0.001, rng), 0.01)["pass"], "[양성] 과도 없는 파일럿 → '과도 끝'")
+        nz1 = _ar1(6000, 0.9, 0.001, rng)                 # 이 자리의 난수 쓰임은 개정 3 판과 같은 수 (6,000 점 둘) — 위 파일럿 고정물이 140 ps 로 길어져 흐름 자체는 바뀌었다
+        nz2 = _ar1(6000, 0.9, 0.001, rng)
+        nz12 = np.r_[nz1, nz2]                            # 버림 20 뒤 파일럿 120 ps (12,000 점 · K 9)
+        drift = np.log(8133.0) + np.r_[np.linspace(0.004, 0.0, 2000), np.zeros(10000)] + nz12
+        cdr = transient_check(drift, 0.01)
+        chk(not cdr["pass"] and cdr["K"] == 9, "[음성] 버림 뒤에도 남은 부피 과도 (첫 20 ps 0.4 % → 0) → '과도 끝' 아님 (K 9)")
+        chk(transient_check(nz12, 0.01)["pass"], "[양성] 과도 없는 파일럿 (120 ps) → '과도 끝'")
+        c60 = transient_check(nz1, 0.01)
+        chk(not c60["pass"] and c60.get("why") == TRANSIENT_SHORT and c60["K"] == 3,
+            "[음성] 버림 뒤 60 ps (개정 3 의 100 ps 파일럿 · 버림 40 뒤 길이) → 첫 창 30 + 기준 구간 30 ps · K 3 < 4 → '창이 모자라다'")
+        cnan = transient_check(np.r_[nz12[:-1], np.nan], 0.01)
+        chk(not cnan["pass"] and str(cnan.get("why", "")).startswith("유한하지 않은"),
+            "[음성] ln V 에 NaN 이 있으면 지나지 않는다 (기록이 깨졌다 · '창이 모자라다' 와 다른 까닭)")
 
         # ── 홉 — 문턱 넘으면 표지 · 2 ps 미만 이탈은 안 센다 ───────────────────────────────────────────────
         a52 = aread(str(REPO / "db/structures/comp1_V0_k444.xyz"))
@@ -2464,8 +2786,20 @@ def _selftest():
         pts_nc = eos_pts(dft["V0_A3"], dft["B0_GPa"], dft["B0_prime"])
         pts_nc[3]["converged"] = False
         chk(g1_check(pts_nc)["pass"] is None, "[음성] 이완 미수렴 점이 있으면 G1 판정 불가 (통과로 안 친다)")
-        rows_g = [{"group": g, "frame": i, "dP_mode_GPa": 0.001} for g in ("nvt_T253.15", "nvt_T333.15", "pilot") for i in range(10)]
-        chk(gmode_decide(rows_g)["mode"] == "turbo", "[양성] G-mode 문턱 안 → turbo")
+        rows_g = [{"group": g, "frame": i, "dP_mode_GPa": 0.001} for g in ("nvt_T253.15", "nvt_T293.15", "nvt_T333.15", "pilot")
+                  for i in range(10)]
+        chk(gmode_decide(rows_g)["mode"] == "turbo" and set(GMODE_SOURCES) == {"nvt_T253.15", "nvt_T293.15", "nvt_T333.15", "pilot"}
+            and GMODE_SOURCES["pilot"] == "pilot_c1_T333.15",
+            "[양성] G-mode 문턱 안 → turbo (네 묶음 — NVT 253.15 · 293.15 · 333.15 K + 파일럿 333.15 K · 개정 4 FD Q5)")
+        chk(gmode_decide([r for r in rows_g if r["group"] != "nvt_T293.15"])["mode"] is None,
+            "[음성] 293.15 K NVT 프레임이 없으면 모드를 정하지 않는다 (개정 4 FD Q5 — 세 온도)")
+        rows_g293 = [dict(r, dP_mode_GPa=(0.004 if r["group"] == "nvt_T293.15" else 0.001)) for r in rows_g]
+        chk(gmode_decide(rows_g293)["mode"] == "turbo" and gmode_decide(rows_g293)["end_mean_diff_GPa"] == 0.0,
+            "[양성] 293.15 K 는 두 끝이 아니다 — 293 묶음 평균이 0.003 달라도 두 끝 (253.15 대 333.15 K) 차는 0 → turbo (판정식 그대로)")
+        rows_g293b = [dict(r) for r in rows_g]
+        rows_g293b[15]["dP_mode_GPa"] = 0.02                 # 293.15 K 묶음의 프레임 하나
+        chk(rows_g293b[15]["group"] == "nvt_T293.15" and gmode_decide(rows_g293b)["mode"] == "default",
+            "[음성] 293.15 K 프레임 하나 |ΔP| 0.02 > 0.01 → default (프레임 최대 규칙에 293 이 든다)")
         rows_g2 = [dict(r, dP_mode_GPa=(0.004 if r["group"] == "nvt_T333.15" else 0.001)) for r in rows_g]
         chk(gmode_decide(rows_g2)["mode"] == "default", "[음성] G-mode 두 끝 차 0.003 > 0.002 → default")
         rows_g3 = [dict(r) for r in rows_g]
@@ -2603,8 +2937,9 @@ def _selftest():
         chk(g9["defined"] and abs(g9["R"]["T253.15"] - R_true) < 2e-3, f"[양성] G9 아는 γ 에서 R(253) = {g9['R']['T253.15']:.4f} (참 {R_true:.4f})")
         lam_i = lam0.copy()
         lam_i[5] = -0.01
-        g9i = g9_evaluate([Dv(0.99, lam_i)], [Dv(1.0, lam_i)], [Dv(1.01, lam_i)], [np.zeros(3)], Vv, syms)
-        chk(not g9i["defined"], "[음성] 허수 모드 비율 > 1 % → R(T) 미정의")
+        g9i = g9_evaluate([Dv(0.99, lam_i)], [Dv(1.0, lam_i)], [Dv(1.01, lam_i)], [np.zeros(3)], Vv, ["Li"] * nat)
+        chk(not g9i["defined"] and g9i["n_framework_imag"] == 0 and g9i["imag_fraction"] > 0.01,
+            "[음성] 허수 모드 비율 > 1 % → R(T) 미정의 (Li 만의 모드 — 골격 규칙이 아니라 비율 규칙이 막는다)")
         big = 51
         lamb = np.array([0, 0, 0] + list(np.linspace(0.02, 0.2, 3 * big - 3)))
         lamb[10] = -0.002
@@ -2617,20 +2952,62 @@ def _selftest():
         chk(g9l["defined"] or g9l["R"] is None, "[양성] Li 만의 허수 모드 하나 (< 1 %) 는 R 을 막지 않는다")
         g9c = g9_evaluate([Dv(0.99, lam0 * 50)], [Dv(1.0, lam0 * 50)], [Dv(1.01, lam0 * 50)], [np.zeros(3)], Vv, syms)
         chk(g9c["cold_caveat"] is not None, "[양성] 높은 주파수 (R(253) < 0.9) → 차가운 끝 과대평가 한 줄")
-        # ── 개정 3 (2026-12-01 저녁 · 같은 날 고침) — 결정 여덟 · 결속 · Q14 · Q23 (난수는 따로 — 위 시험의 난수 흐름을 안 바꾼다) ──────
+        # ── 개정 3 · 개정 4 (2026-12-01) — 결정 23 · 원장 · 카드 결속 · Q14 · FD 과도 판정 · 합성 문 (난수는 따로 — 위 시험의 난수 흐름을 안 바꾼다) ──
         dec, pend = open_choices_split()
-        chk(sorted(int(re.match(r"Q(\d+)_", k).group(1)) for k in dec) == [1, 2, 3, 5, 12, 14, 21, 23] and len(pend) == 15
-            and "Q23_transient_se_source" not in pend,
-            "[양성] 개정 3: 결정 여덟 (Q1 · 2 · 3 · 5 · 12 · 14 · 21 + 새 Q23) · 미정 15")
-        chk(set(rd5["open_choices_decided"]) == set(dec) and rd5["open_choices_pending"] == pend
-            and not set(rd5["open_choices_pending"]) & set(dec), "[양성] 판독 기록: 결정 여덟은 '미정' 목록에 없다")
-        chk(decision_binding_problem() is None, "[양성] 결정 id 가 원장에 하나 · card 칸이 이 카드")
+        chk(sorted(int(re.match(r"Q(\d+)_", k).group(1)) for k in dec) == list(range(1, 24)) and pend == [],
+            "[양성] 개정 3 · 4: 열린 선택 23 개 모두 결정 (개정 3 여덟 · 개정 4 열다섯) · 미정 0")
+        chk(rd5["open_choices_pending"] == [] and set(rd5["open_choices_decided"]) == set(dec),
+            "[양성] 판독 기록: '미정' 칸은 남지만 비었다 · 결정 23 이 다 실린다")
+        chk(decision_binding_problem() is None and decisions_binding_problems() == [],
+            "[양성] 원장: 본 결정 · 개정 3 · 개정 4 가 하나씩 · 이 카드 · active · 개정은 본 결정을 amends 로")
         chk(decision_binding_problem("D-2026-12-01-space-k1-alpha-t") is not None, "[음성] 옛 줄인 id 는 원장에 없다 → 결속 문제")
-        chk(card_amend3_problem() is None, "[양성] 카드 개정 3 의 Q 집합 = 도구 결정 Q 집합")
+        led0 = json.loads((REPO / "db/governance/decisions.json").read_text())
+        mini = {"decisions": [json.loads(json.dumps(e)) for e in led0["decisions"] if e.get("id") in (DECISION_ID,) + AMEND_DECISIONS]}
+        chk(len(mini["decisions"]) == 3 and decisions_binding_problems(mini) == [], "[양성] 원장의 결정 셋만 떼어 낸 시험 원장도 결속 맞음")
+
+        def led_with(**chg):
+            m_ = json.loads(json.dumps(mini))
+            for e_ in m_["decisions"]:
+                if e_["id"] == AMEND4_DECISION_ID:
+                    e_.update(chg)
+            return m_
+        chk(any("'proposed'" in x for x in decisions_binding_problems(led_with(decision_state="proposed"))),
+            "[음성] 개정 4 결정이 proposed (비준 전) 면 결속 문제")
+        chk(any("amends" in x for x in decisions_binding_problems(led_with(amends=["D-x"]))),
+            "[음성] 개정 4 결정의 amends 에 본 결정이 없으면 결속 문제 (이 카드의 개정이 아니다)")
+        mini_no4 = {"decisions": [e_ for e_ in mini["decisions"] if e_["id"] != AMEND4_DECISION_ID]}
+        chk(any(AMEND4_DECISION_ID in x and "0 개" in x for x in decisions_binding_problems(mini_no4)),
+            "[음성] 원장에 개정 4 결정이 없으면 결속 문제")
+        chk(card_amend_problem() is None,
+            "[양성] 카드 개정 3 ∪ 4 의 Q 집합 = 도구 결정 Q 집합 · 미정 0 · 개정 4 값 · 까닭 글자 그대로 · FD 규칙 글자 핀")
         oc2 = json.loads(json.dumps(OPEN_CHOICES))
-        oc2["Q4_c5_damping"]["status"] = "결정"
-        chk(card_amend3_problem(oc2) is not None, "[음성] 도구가 카드에 없는 Q 를 결정으로 적으면 결속 문제")
+        oc2["Q4_c5_damping"]["status"] = "미정"
+        chk("미정" in (card_amend_problem(oc2) or ""), "[음성] 미정이 하나라도 남으면 결속 문제 (결과 뒤 손잡이 · 개정 4 FD Q6)")
+        oc3 = json.loads(json.dumps(OPEN_CHOICES))
+        oc3["Q24_new_choice"] = {"value": 1, "status": "결정", "by": DECIDED_BY4, "why": "x"}
+        chk(card_amend_problem(oc3) is not None, "[음성] 도구가 카드 (개정 3 · 4) 에 없는 Q 를 결정으로 적으면 결속 문제")
+        oc4 = json.loads(json.dumps(OPEN_CHOICES))
+        oc4["Q6_c6_temperatures"]["value"] = [253.15, 353.15]
+        chk("Q6" in (card_amend_problem(oc4) or ""), "[음성] 개정 4 칸의 값과 도구 값이 다르면 (권고 그대로가 아니면) 결속 문제")
         card = json.loads((REPO / CARD_REL).read_text())
+
+        def card_with(key, text=None, replace=None):
+            c_ = json.loads(json.dumps(card))
+            blk = c_[CARD_AMEND4_KEY]
+            blk[key] = text if replace is None else blk[key].replace(*replace)
+            p_ = tmp / f"card_{len(list(tmp.glob('card_*.json')))}.json"
+            p_.write_text(json.dumps(c_, ensure_ascii=False))
+            return p_
+        chk(card_amend_problem(card_path=card_with("FD_Q24_새_규칙 (시험)", "규칙 키 — Q 결정이 아니다")) is None,
+            "[양성] 개정 4 의 'FD_…' 규칙 키 (FD_Q24_…) 는 Q 결정으로 세지 않는다")
+        chk("둘 다" in (card_amend_problem(card_path=card_with("Q1_G8_이름표 (시험)", "결정 — 두 번")) or ""),
+            "[음성] 개정 3 · 4 가 같은 Q (Q1) 를 둘 다 정하면 결속 문제")
+        kfd = "FD_Q1_Q2_과도_판정_통계 (개정 3 Q23 을 덮는다)"
+        chk("W = 30 ps" in (card_amend_problem(card_path=card_with(kfd, replace=("(W = 30 ps)", "(W = 20 ps)"))) or ""),
+            "[음성] FD 규칙 글자 (W = 30 ps) 가 도구 상수와 갈라지면 결속 문제 (글자 핀)")
+        chk("293.15" in (card_amend_problem(card_path=card_with("FD_Q5_G-mode_세_온도 (§4 G-mode 프레임 온도를 덮는다)",
+                                                                replace=("253.15 · 293.15 · 333.15 K", "253.15 · 333.15 K"))) or ""),
+            "[음성] FD G-mode 세 온도 글자가 도구 (GMODE_NVT_T) 와 갈라지면 결속 문제 (글자 핀)")
         a2 = json.dumps({k: v for k, v in card.items() if k.startswith("⏩_개정_2")}, ensure_ascii=False)
         g8txt = card["4_검증_게이트_결과_보기_전에_정한다"]["G8_UMA_동적"]
         rng14 = np.random.default_rng(14)
@@ -2651,54 +3028,102 @@ def _selftest():
         q14txt = card[CARD_AMEND3_KEY]["Q14_도구_읽기"]
         chk(f"'{CAMPAIGN_STOP_LABEL}'" in q14txt and "캠페인 전체 멈춤" in q14txt,
             "[양성] Q14: 멈춤 기록 문구가 카드 Q14_도구_읽기 와 글자 그대로 ('campaign stopped — …')")
+
         def layout(T_end, short=0):                     # 드라이버 thermo 꼴 — 0 스텝 줄부터 10 fs 마다 끝 스텝까지 (short = 끝에서 모자란 줄)
             return np.arange(int(round(T_end / 0.01)) + 1 - short) * 0.01
-        tq = layout(EQ_PS + PILOT_PROD_PS)               # 파일럿 20 + 80 ps = 10,001 줄 (개정 3 · 12-01 저녁)
-        n20 = int(round(PILOT_EDGE_PS / 0.01))
+        tq = layout(EQ_PS + PILOT_PROD_PS)               # 파일럿 20 + 120 ps = 14,001 줄 (개정 4 FD Q2)
+        nW = int(round(TRANSIENT_WINDOW_PS / 0.01))
+        chk(len(tq) == 14001 and np.array_equal(tq, pilot_layout()), "[양성] 파일럿 시각 = 드라이버 thermo 꼴 (0 스텝 줄부터 14,001 줄)")
 
         def settled(copy_from=None):
-            """정상 궤적 (AR1 · σ 0.1 %) — copy_from = t0 이면 t > t0 의 첫 20 ps 를 마지막 20 ps 의 잡음으로 바꾼다 (두 창 평균이 같다 · Δ = 0)."""
+            """정상 궤적 (AR1 · σ 0.1 %) — copy_from = t0 이면 t > t0 의 첫 창 (W) 을 끝 창의 잡음으로 바꾼다 (두 창 평균이 같다 · Δ = 0)."""
             x = np.full(len(tq), np.log(8133.0)) + _ar1(len(tq), 0.9, 0.001, rng14)
             if copy_from is not None:
                 j = int(np.searchsorted(tq, copy_from + 1e-9))
-                x[j:j + n20] = x[-n20:]
+                x[j:j + nW] = x[-nW:]
             return x
-        # Q23 — 문턱 = 2√2 × 끝 창 블록 SE (두 평균의 차에 2 SE · 첫 창 SE · 두 창 제곱합을 안 쓴다)
+        # FD Q1 — 첫 창 대 끝 창 · 잣대 = 기준 구간 [D + W, 끝] 의 10 ps 고정 블록 (끝에 맞춤) · t_{0.975, K−1}·√2·SE_W
         xb = settled(copy_from=EQ_PS)
-        cb = transient_check(xb[tq > EQ_PS + 1e-9], 0.01)
-        chk(cb["pass"] and cb["se_end"] > 0 and cb["d_lnV"] == 0.0, "[양성] Q23: 정상 궤적 (두 창 평균 같음 · SE_끝 > 0) → '과도 끝'")
+        xa = xb[tq > EQ_PS + 1e-9]
+        cb = transient_check(xa, 0.01)
+        bm_ = xa[nW:].reshape(9, 1000).mean(axis=1)
+        se_ref_ = float(bm_.std(ddof=1)) / 3.0
+        chk(cb["pass"] and cb["d_lnV"] == 0.0 and cb["K"] == 9 and cb["nu"] == 8 and cb["n_dropped_leading"] == 0
+            and abs(cb["t_q"] - 2.306004) < 1e-6 and cb["se_ref"] == se_ref_ and abs(cb["se_W"] - se_ref_ * math.sqrt(3.0)) < 1e-15,
+            "[양성] FD Q1: 정상 궤적 (두 창 평균 같음) → 지남 · 기준 구간 [50, 140] ps K 9 · ν 8 · t 2.306 · "
+            "SE_ref = sd(블록 평균 9, ddof 1)/√9 · SE_W = SE_ref·√(9·10/30)")
+        rem = np.r_[xa[:nW], np.full(500, xa[nW] + 0.01), xa[nW:]]    # 기준 구간 앞에 5 ps (500 점) 덧붙임 — 블록 밖 앞 나머지
+        crm = transient_check(rem, 0.01)
+        chk(crm["K"] == 9 and crm["n_dropped_leading"] == 500 and crm["se_ref"] == cb["se_ref"] and crm["d_lnV"] == cb["d_lnV"],
+            "[양성] FD Q1: 기준 구간이 블록에 안 맞으면 끝에 맞춰 자르고 앞 나머지 (500 점 · 0.01 튐) 를 버린다 (블록이 안 본다)")
         jb = int(np.searchsorted(tq, EQ_PS + 1e-9))
 
         def shifted(c):
             y = xb.copy()
-            y[jb:jb + n20] += c * cb["se_end"]
+            y[jb:jb + nW] += c * cb["se_W"]
             return transient_check(y[tq > EQ_PS + 1e-9], 0.01)
-        b27, b29 = shifted(2.7), shifted(2.9)
-        chk(b27["pass"] and abs(b27["nse"] - 2.7) < 1e-6, "[양성] Q23: |Δ| = 2.7 SE_끝 → 지남 (문턱 2√2 ≈ 2.83 SE_끝)")
-        chk(not b29["pass"] and abs(b29["nse"] - 2.9) < 1e-6, "[음성] Q23: |Δ| = 2.9 SE_끝 → 떨어짐 (문턱 2√2 ≈ 2.83 SE_끝 · 지시 문구의 2 × 도 아니다)")
+        b_in, b_out = shifted(3.23), shifted(3.29)
+        chk(b_in["pass"] and abs(b_in["nse"] - 3.23) < 1e-6,
+            "[양성] FD Q1: |Δ| = 3.23 SE_W → 지남 (문턱 t_{0.975, 8}·√2 = 3.26 SE_W · 정규 2·√2 = 2.83 이나 ν = K (3.20) 면 떨어졌을 것)")
+        chk(not b_out["pass"] and abs(b_out["nse"] - 3.29) < 1e-6, "[음성] FD Q1: |Δ| = 3.29 SE_W → 떨어짐 (문턱 3.26 SE_W)")
 
-        def ramp15(seed):                                # 개정 3 때의 합성 시험 그대로 (시드 0–29 · 30 ps 까지 남는 1.5 % 경사)
+        def ramp15(seed):                                # 개정 3 때의 합성 시험 그대로 (시드 0–29 · 30 ps 까지 남는 1.5 % 경사 · φ 0.9)
             return (np.log(8133.0) + _ar1(len(tq), 0.9, 0.001, np.random.default_rng(seed))
                     + 0.015 * np.clip(30.0 - tq, 0.0, None) / 30.0)
         v15 = [transient_rule(tq, ramp15(sd), 0.01)["verdict"] for sd in range(30)]
         n15 = {k_: v15.count(k_) for k_ in ("pass", "pass_after_doubling", "campaign_stop")}
-        chk(n15["pass"] <= 3, f"[음성] Q23: 30 ps 까지 남는 1.5 % 경사 과도 (100 ps 파일럿) → 첫 판정 통과 {n15['pass']}/30 · "
-                              f"두 번째 통과 {n15['pass_after_doubling']} · 멈춤 {n15['campaign_stop']} (옛 판 첫 판정 18/30 · 3 이하여야)")
-        # 파일럿 길이 (개정 3 · 12-01 저녁) — 두 번째 판정 (버림 40 ps) 이 창 최소 (4,000 점) 에 붙지 않게 생산 60 → 80 ps
+        chk(n15["pass"] <= 3, f"[음성] FD 합성 문 ②: 30 ps 까지 남는 1.5 % 경사 과도 (140 ps 파일럿) → 첫 판정 통과 {n15['pass']}/30 · "
+                              f"두 번째 통과 {n15['pass_after_doubling']} · 멈춤 {n15['campaign_stop']} (3 이하여야)")
+        chk(n15 == {"pass": 0, "pass_after_doubling": 28, "campaign_stop": 2},
+            "[양성] 처분표 재현 (claude_FD_reconcile V2 · 경사 30 번 · 같은 시드): 첫 통과 0 · 둘째 통과 28 · 멈춤 2")
+        # 파일럿 길이 (개정 4 FD Q2) — 두 번째 판정 (버림 40 ps) 에도 창 둘 + 기준 구간 K ≥ 4
 
         def second_check(tt):                            # 정상 궤적 · 버림 40 뒤 첫 창 = 끝 창 잡음 (창만 되면 확실히 지난다)
             x = np.full(len(tt), np.log(8133.0)) + _ar1(len(tt), 0.9, 0.001, rng14)
             j = np.flatnonzero(tt > EQ_PS * TRANSIENT_FACTOR + 1e-9)
-            if len(j) >= 2 * n20:
-                x[j[0]:j[0] + n20] = x[-n20:]
+            if len(j) >= 2 * nW:
+                x[j[0]:j[0] + nW] = x[-nW:]
             return transient_check(x[j], 0.01), len(j)
-        (cn0, pn0), (co0, po0) = second_check(layout(EQ_PS + PILOT_PROD_PS)), second_check(layout(80.0))
-        chk(pn0 == 6000 == 2 * n20 + PILOT_MIN_MARGIN_POINTS and po0 == 4000 == 2 * n20 and cn0["pass"]
-            and pilot_margin_problem() is None and pilot_margin_problem(prod_ps=60.0) is not None,
-            f"[양성] 파일럿 {EQ_PS:g} + {PILOT_PROD_PS:g} ps: 버림 40 뒤 {pn0} 점 (창 최소 4,000 + 여유 2,000) · 옛 20 + 60 ps 는 {po0} 점 (여유 0 → 봉인 전 검사가 막는다)")
-        (cn1, pn1), (co1, po1) = second_check(layout(EQ_PS + PILOT_PROD_PS, short=1)), second_check(layout(80.0, short=1))
-        chk(cn1["pass"] and pn1 == 5999 and not co1["pass"] and co1.get("why") == "창이 모자라다" and po1 == 3999,
-            "[양성 · 음성] 같은 줄 하나 모자람 (thermo 끝 줄 없음): 새 100 ps 파일럿 → 5,999 점 · 두 번째 판정 지남 · 옛 80 ps → 3,999 점 → '창이 모자라다' (캠페인 멈춤)")
+        (cn0, pn0), (co0, po0) = second_check(layout(EQ_PS + PILOT_PROD_PS)), second_check(layout(100.0))
+        chk(pn0 == 10000 and cn0["pass"] and cn0["K"] == 7 and cn0["nu"] == 6 and abs(cn0["t_q"] - 2.446912) < 1e-6
+            and po0 == 6000 and not co0["pass"] and co0.get("why") == TRANSIENT_SHORT and co0["K"] == 3
+            and pilot_margin_problem() is None and pilot_margin_problem(prod_ps=80.0) is not None,
+            "[양성 · 음성] 파일럿 20 + 120 ps: 버림 40 뒤 10,000 점 → 기준 구간 [70, 140] ps K 7 · ν 6 · 지남 · 개정 3 의 20 + 80 ps 는 "
+            "6,000 점 → K 3 → '창이 모자라다' (봉인 전 여유 검사가 막는다)")
+        (cn1, pn1), (co1, po1) = second_check(layout(EQ_PS + PILOT_PROD_PS, short=1)), second_check(layout(100.0, short=1))
+        chk(cn1["pass"] and pn1 == 9999 and cn1["K"] == 6 and cn1["n_dropped_leading"] == 999 and not co1["pass"]
+            and co1.get("why") == TRANSIENT_SHORT and po1 == 5999,
+            "[양성 · 음성] thermo 끝 줄 하나 모자람: 140 ps 파일럿 → 9,999 점 · 끝에 맞춘 블록 K 6 (앞 999 점 버림) · 지남 · "
+            "100 ps 파일럿 → 5,999 점 → '창이 모자라다'")
+        chk(pilot_margin_problem(prod_ps=90.0) is None and pilot_margin_problem(prod_ps=89.99) is not None,
+            "[양성 · 음성] 파일럿 여유 경계: 20 + 90 ps → 버림 40 뒤 K 4 (지남) · 20 + 89.99 ps → K 3 (막음)")
+        # 합성 문 (개정 4 FD_합성_문 · 봉인 전) — 봉인이 부르는 그 함수
+        sg = synthetic_gate()
+        chk(sg["pass"] and sg["noise"]["n_trials"] == 1000 and sg["noise"]["tau_V_ps"] == 2.0 and sg["noise"]["stop_frac"] <= 0.03
+            and sg["ramp"]["counts"] == n15 and sg["n_lines"] == 14001 and sg["noise"]["seed"] == synthetic_seed(),
+            f"[양성] 개정 4 합성 문: {synthetic_gate_line(sg)} · {sg['runtime_s']:.2f} s")
+        chk(abs(ar1_phi(2.0, 0.01) - 399.0 / 401.0) < 1e-15 and abs(ar1_phi(0.1, 0.01) - 19.0 / 21.0) < 1e-15,
+            "[양성] 합성 문 잡음: φ = (2τ/Δt − 1)/(2τ/Δt + 1) (τ_V 2 ps → 399/401)")
+        _g = globals()
+        _old_B = _g["TRANSIENT_BLOCK_PS"]
+        _g["TRANSIENT_BLOCK_PS"] = 2.0                   # 블록 2 ps (< 4 τ_V) — 짧은 블록이면 SE 가 작아 거짓 멈춤이 는다
+        try:
+            sgb = synthetic_gate()
+        finally:
+            _g["TRANSIENT_BLOCK_PS"] = _old_B
+        chk(not sgb["pass"] and not sgb["noise"]["pass"],
+            f"[음성] 합성 문 ①: 기준 구간 블록 2 ps 판정이면 τ_V 2 ps 거짓 멈춤 {100 * sgb['noise']['stop_frac']:.1f} % > 3 % → 못 지난다 (빈 문이 아니다)")
+        _old_rr = SYNTH_GATE["ramp_rel"]
+        SYNTH_GATE["ramp_rel"] = 0.0                     # 경사 없음 — 첫 판정 통과가 많아 문 ② 가 막아야 한다
+        try:
+            sgr = synthetic_gate()
+        finally:
+            SYNTH_GATE["ramp_rel"] = _old_rr
+        chk(not sgr["pass"] and not sgr["ramp"]["pass"] and sgr["ramp"]["counts"]["pass"] > 3,
+            f"[음성] 합성 문 ②: 경사가 없으면 첫 판정 통과 {sgr['ramp']['counts']['pass']}/30 > 3 → 못 지난다 (경사 검출 문이 빈 문이 아니다)")
+        # τ̂_V 기록 (개정 4 FD Q1 — 기록만 · B 를 안 바꾼다)
+        chk(TRANSIENT_TAU_FLAG_PS == 2.5 and transient_tau_flag(2.4) is None and transient_tau_flag(2.6) is not None
+            and transient_tau_flag(None) is None, "[양성 · 음성] τ̂_V 기록 문턱 = B/4 = 2.5 ps (2.4 → 없음 · 2.6 → 기록)")
 
         def q14_series(kind):                            # 규칙 논리 시험은 잡음 없이 (판정 결과가 난수에 안 기댄다)
             base = np.full(len(tq), np.log(8133.0))
@@ -2743,10 +3168,11 @@ def _selftest():
         n16 = len(pl16["decisions"])
         k16 = pilot_apply(pl16, dict(pr3, settings_problems=[]), pdir3)
         stop16 = campaign_stop_record(pl16)
-        chk(pr3["transient"]["verdict"] == "campaign_stop"
-            and k16 == ["throughput_ps_per_h_416", CAMPAIGN_STOP_KEY] == [x["key"] for x in pl16["decisions"][n16:]]
+        chk(pr3["transient"]["verdict"] == "campaign_stop" and pr3["transient_tau_flag"] is not None
+            and k16 == ["throughput_ps_per_h_416", TAU_FLAG_KEY, CAMPAIGN_STOP_KEY] == [x["key"] for x in pl16["decisions"][n16:]]
             and stop16["label"] == CAMPAIGN_STOP_LABEL and [c_["discard_ps"] for c_ in stop16["checks"]] == [20.0, 40.0],
-            "[음성] Q14: 파일럿 과도가 두 번 다 안 끝나면 계획에 캠페인 멈춤만 적는다 (버림 · t_prod 결정을 안 쓴다)")
+            f"[음성] Q14: 파일럿 과도가 두 번 다 안 끝나면 계획에 캠페인 멈춤만 적는다 (버림 · t_prod 결정을 안 쓴다 · 끝까지 가는 경사가 "
+            f"τ̂_V 를 {pr3['tau_V_ps']:.1f} ps 로 키운 기록은 따로 남는다)")
         ids16 = stop_order_ids(pl16)
         ip16 = ids16.index(f"pilot_c1_{_tkey(PILOT_T)}")
         refused = []
@@ -2765,12 +3191,33 @@ def _selftest():
         chk(rdq["headline"] is None and rdq["campaign_stop"]["label"] == CAMPAIGN_STOP_LABEL and rdq["next"] == CAMPAIGN_STOP_NEXT
             and rdq["withheld_because"] == [f"{CAMPAIGN_STOP_LABEL} — 다음은 새 사용자 결정 (개정 3 Q14)"] and "alpha_by_config" not in rdq,
             "[음성] Q14: 멈춘 캠페인의 판독 — 'campaign stopped …' · 다음은 새 사용자 결정 · α 숫자를 안 낸다 (주 런 요약이 있어도)")
+        pdir4 = tmp / "pilot4"
+        pdir4.mkdir()
+        lnv4 = np.log(8133.0) + _ar1(len(tq), ar1_phi(8.0, 0.01), 0.001, rng14)    # τ_V 8 ps 잡음 (τ̂_V > 2.5 ps 가 나와야)
+        _fake_thermo(pdir4 / "thermo.csv", np.exp(lnv4), *thermo_args)
+        (pdir4 / "run.json").write_text(json.dumps({"spec": {}, "dynamics": {"class": "IsotropicMTKNPT"}, "throughput_ps_per_h": 12.5}))
+        pr4 = pilot_readout(pdir4, pspec)
+        tf4 = pr4["transient_tau_flag"]
+        chk(tf4 is not None and pr4["tau_V_ps"] > 2.5 and abs(tf4["tau_V_ps"] - pr4["tau_V_ps"]) < 1e-12
+            and all(c_["block_ps"] == 10.0 and c_["window_ps"] == 30.0 for c_ in pr4["transient"]["checks"]),
+            f"[양성] τ̂_V {pr4['tau_V_ps']:.2f} ps > 2.5 ps 파일럿 → 판독에 기록 · 판정 블록은 그대로 10 ps (B 를 안 바꾼다)")
+        pl18 = json.loads(json.dumps(pl))
+        k18 = pilot_apply(pl18, dict(pr4, settings_problems=[]), pdir4)
+        chk(k18[:2] == ["throughput_ps_per_h_416", TAU_FLAG_KEY] and latest_decision(pl18, TAU_FLAG_KEY)["tau_V_ps"] == tf4["tau_V_ps"],
+            "[양성] pilot --apply: τ̂_V 기록을 계획에 적는다 (기록만 · 판정 결정과 따로)")
+        pl19 = json.loads(json.dumps(pl5))
+        add_decision(pl19, TAU_FLAG_KEY, tf4, "selftest")
+        rdt = campaign_readout(root2, pl19, S5, extras={"g8": g8x})
+        chk(any(str(f_.get("flag", "")).startswith("pilot τ̂_V") for f_ in rdt["flags"]) and rdt["headline"] is not None
+            and rdt["headline"]["alpha_bar_V_per_K"] == rd7["headline"]["alpha_bar_V_per_K"],
+            "[양성] 판독 기록: 파일럿 τ̂_V 기록이 flags 에 실린다 · 머리값 · 판정은 그대로 (기록만)")
         try:
-            seal_plan()
-            chk(True, "[양성] 결속이 맞으면 봉인한다")
-        except RefuseStart:
-            chk(False, "[양성] 결속이 맞는데 봉인을 거부했다")
-        _g = globals()
+            sp_ok = seal_plan()
+            chk(sp_ok["sealed"]["synthetic_gate"]["pass"] and "runtime_s" not in sp_ok["sealed"]["synthetic_gate"]
+                and sp_ok["sealed"]["amend_decisions"] == list(AMEND_DECISIONS),
+                "[양성] 결속이 맞으면 봉인한다 (합성 문 결과 · 개정 결정 둘이 봉인에 실린다)")
+        except RefuseStart as e:
+            chk(False, f"[양성] 결속이 맞는데 봉인을 거부했다 ({e})")
         _old_id = _g["DECISION_ID"]
         _g["DECISION_ID"] = "D-2026-12-01-space-k1-alpha-t"            # 옛 줄인 id 로 되돌려 본다
         try:
@@ -2780,15 +3227,47 @@ def _selftest():
             chk("결속 문제" in str(e), "[음성] 결정 id 가 원장과 안 맞으면 봉인하지 않는다 (시드 · 기록이 원장과 끊긴다)")
         finally:
             _g["DECISION_ID"] = _old_id
+        for tag_, led_obj in (("proposed", led_with(decision_state="proposed")), ("없음", mini_no4)):
+            led_p = tmp / f"ledger_{len(list(tmp.glob('ledger_*.json')))}.json"
+            led_p.write_text(json.dumps(led_obj, ensure_ascii=False))
+            try:
+                seal_plan(ledger=led_p)
+                chk(False, f"[음성] 개정 4 결정이 {tag_} 인데 봉인했다")
+            except RefuseStart as e:
+                chk("결속 문제" in str(e) and AMEND4_DECISION_ID in str(e),
+                    f"[음성] 원장의 개정 4 결정이 {tag_} 이면 봉인하지 않는다 (active 여야)")
         _old_pp = _g["PILOT_PROD_PS"]
-        _g["PILOT_PROD_PS"] = 60.0                                    # 옛 파일럿 길이 (20 + 60 ps) 로 되돌려 본다
+        _g["PILOT_PROD_PS"] = 80.0                                    # 개정 3 의 파일럿 (20 + 80 = 100 ps) 로 되돌려 본다
         try:
             seal_plan()
-            chk(False, "[음성] 옛 파일럿 길이 (20 + 60 ps) 로 봉인했다")
+            chk(False, "[음성] 100 ps 파일럿 (개정 3 길이) 로 봉인했다")
         except RefuseStart as e:
-            chk("파일럿이 짧다" in str(e), "[음성] 파일럿이 두 번째 과도 판정에 여유 2,000 점을 안 남기면 봉인하지 않는다 (옛 20 + 60 ps)")
+            chk("파일럿이 짧다" in str(e), "[음성] 100 ps 파일럿 (버림 40 뒤 K 3) 이면 봉인하지 않는다 (봉인 전 여유 검사 · 카드 글자 핀보다 먼저)")
         finally:
             _g["PILOT_PROD_PS"] = _old_pp
+        _q4 = OPEN_CHOICES["Q4_c5_damping"]["status"]
+        OPEN_CHOICES["Q4_c5_damping"]["status"] = "미정"              # 미정 하나를 남겨 본다
+        try:
+            seal_plan()
+            chk(False, "[음성] 미정이 남았는데 봉인했다")
+        except RefuseStart as e:
+            chk("카드 결속 문제" in str(e) and "미정" in str(e), "[음성] 열린 선택에 미정이 하나라도 남으면 봉인하지 않는다 (결과 뒤 손잡이)")
+        finally:
+            OPEN_CHOICES["Q4_c5_damping"]["status"] = _q4
+        try:
+            seal_plan(card_path=card_with("Q6_C6_온도", replace=("[253.15, 333.15]", "[253.15, 353.15]")))
+            chk(False, "[음성] 카드 값과 도구 값이 다른데 봉인했다")
+        except RefuseStart as e:
+            chk("카드 결속 문제" in str(e) and "Q6" in str(e), "[음성] 카드 개정 4 의 값 글자와 도구 값이 갈라지면 봉인하지 않는다")
+        _old_sg = _g["synthetic_gate"]
+        _g["synthetic_gate"] = lambda *a_, **k_: dict(sg, **{"pass": False})   # 합성 문이 떨어진 결과 (봉인이 그 결과를 따르는가)
+        try:
+            seal_plan()
+            chk(False, "[음성] 합성 문이 떨어졌는데 봉인했다")
+        except RefuseStart as e:
+            chk("합성 문" in str(e), "[음성] 합성 문을 못 지나면 봉인하지 않는다 (개정 4 FD_합성_문)")
+        finally:
+            _g["synthetic_gate"] = _old_sg
     finally:
         import shutil
         shutil.rmtree(tmp, ignore_errors=True)
@@ -2886,6 +3365,9 @@ def main(argv=None):
     lg.add_argument("--gpu_h", type=float, required=True)
     lg.add_argument("--status", required=True)
     lg.add_argument("--note", default="")
+    sgp = sub.add_parser("synth-gate", help="개정 4 합성 문 (봉인 때와 같은 계산) — --tau 로 다른 τ_V 의 비율도 (문은 τ_V 2 ps)")
+    sgp.add_argument("--tau", default=None, help="τ_V (ps) — 쉼표로 여럿 (예 0.1,1,2) · 기본 2")
+    sgp.add_argument("--n", type=int, default=None, help="잡음 시행 수 (기본 1000)")
     for name in ("g1", "gmode", "pilot", "run-summary", "readout", "c2-volume", "g8-inputs", "g8-table", "g8", "g9"):
         q = sub.add_parser(name)
         q.add_argument("--root", required=True)
@@ -2926,6 +3408,12 @@ def main(argv=None):
     if a.cmd == "ledger-add":
         append_ledger(a.root, {"run_id": a.run_id, "status": a.status, "gpu_h": a.gpu_h, "note": a.note, "kind": "manual"})
         return 0
+    if a.cmd == "synth-gate":
+        taus = [float(x) for x in a.tau.split(",")] if a.tau else [SYNTH_GATE["tau_V_ps"]]
+        res = [synthetic_gate(n_trials=a.n, tau_ps=t_) for t_ in taus]
+        for r_ in res:
+            print(f"{'지남' if r_['pass'] else '못 지남'} · {synthetic_gate_line(r_)} · {r_['runtime_s']:.2f} s")
+        return 0 if all(r_["pass"] for r_ in res) else 1
     plan = load_plan(a.root)
     root = Path(a.root)
     if a.cmd == "g9":
