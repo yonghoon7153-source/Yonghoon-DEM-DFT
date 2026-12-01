@@ -1,6 +1,6 @@
 # 고체전지 복합양극
 
-전지 진단 · BMS · 장 `bms-assb-cathode` · 논문 35편 · 읽기 카드 16편
+전지 진단 · BMS · 장 `bms-assb-cathode` · 논문 34편 · 읽기 카드 19편
 
 > 복합양극 미세구조, 이온 · 전자 수송과 반응 속도, 그 모델과 측정.
 
@@ -8,7 +8,7 @@
 
 *아직 없다 — 읽기 카드가 세 편 이상이면 센서가 자정 뒤에 쓴다.*
 
-## 이 장의 논문 (35편)
+## 이 장의 논문 (34편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -33,7 +33,7 @@
 | `miss2022_exchange-current-density-tlm-thickness-lco-nmc-assb` | Miß et al. 2022 | Which Exchange Current Densities Can Be Achieved in Composite Cathodes of Bulk-Type All-Solid-State Batteries? A Comparative Case Study | (카드 없음) |
 | `naik2022_kinetics-vs-transport-ssb-cathode-mesoscale-regime-map` | Naik K.G. et al. 2022 | Kinetics or Transport: Whither Goes the Solid-State Battery Cathode? | (카드 없음) |
 | `sakka2022_operando_xct_pressure_porosity_tortuosity_anisotropy_ncm111_lgps` | Sakka et al. 2022 | Pressure dependence on the three-dimensional structure of a composite electrode in an all-solid-state battery | 일축으로 누를수록 기공이 줄고 NCM과 LGPS의 접촉이 늘어 전하 이동 저항이 줄지만, 옆에서 미는 힘이 없어 NCM 옆면의 틈은 남는다. |
-| `asheri2023_data-driven-multiscale-ssb-delamination-surrogate` | Asheri et al. 2023 | Data-driven multiscale simulation of solid-state batteries via machine learning | (카드 없음) |
+| `asheri2023_data-driven-multiscale-ssb-delamination-surrogate` | Asheri et al. 2023 | Data-driven multiscale simulation of solid-state batteries via machine learning | 입자 계산을 신경망으로 대신한 셀 모형에서는 계면 파괴 에너지가 낮을수록 손상이 빨리 자라 같은 전류에서 방전이 일찍 끝났다. |
 | `bielefeld2023_useful-models-ssb-simplicity-perspective` | Bielefeld A. 2023 | How to Develop Useful Models for Solid-State Batteries – A Plea for Simplicity and Interdisciplinary Cooperation | (카드 없음) |
 | `clausnitzer2023_optimizing-composite-cathode-structure-resolved` | Clausnitzer et al. 2023 | Optimizing the Composite Cathode Microstructure in All-Solid-State Batteries by Structure-Resolved Simulations | (카드 없음) |
 | `jiao2023_electro-chemo-mechanical-se-modulus-conductivity-intergranular-czm` | Jiao X. et al. 2023 | Insight of electro-chemo-mechanical process inside integrated configuration of composite cathode for solid-state batteries | (카드 없음) |
@@ -41,9 +41,8 @@
 | `ren2023_oxide-ssb-composite-cathode-architecture-perspective` | Ren et al. 2023 | Oxide-Based Solid-State Batteries: A Perspective on Composite Cathode Architecture | (카드 없음) |
 | `schlautmann2023_se_particle_size_composite_transport` | Schlautmann et al. 2023 | Impact of the Solid Electrolyte Particle Size Distribution in Sulfide‐Based Solid‐State Battery Composites | Li₆PS₅Cl 입도를 줄이면 무탄소 NCM811 복합양극의 공극이 줄어 이온전도와 용량이 오르지만, 전자전도는 거의 그대로다. |
 | `stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity` | Stavola et al. 2023 | Lithiation Gradients and Tortuosity Factors in Thick NMC111-Argyrodite Solid-State Cathodes | 후막 무탄소 NMC111–LPSC 양극은 C/10에서도 두께 방향 반응 분포가 크고, CAM 70과 80 wt% 사이에서 먼저 반응하는 쪽이 뒤집힌다. |
-| `li2024_assb-composite-cathode-model-contact-area-edl` | Li et al. 2024 | Modeling of an all-solid-state battery with a composite positive electrode | (카드 없음) |
-| `park2024_asymmetric-kinetics-low-mass-loading-nmc111-latp-li-metal` | Park 2024 | Unraveling Asymmetric Electrochemical Kinetics in Low-Mass-Loading LiNi1/3Mn1/3Co1/3O2 (NMC111) Li-Metal All-Solid-State Batteries | (카드 없음) |
+| `li2024_assb-composite-cathode-model-contact-area-edl` | Li et al. 2024 | Modeling of an all-solid-state battery with a composite positive electrode | 0.4 C 모의 방전에서 양극과 음극의 접촉 분율을 함께 줄이면 전압 곡선은 낮아졌지만 방전 용량의 끝점은 거의 그대로였다. |
 | `schmidt2024_nitsche-contact-delamination-resolved-ssb-cathode` | Schmidt C.P. et al. 2024 | An Electro-Chemo-Mechanic Model Resolving Delamination between Components in Complex Microstructures of Solid-State Batteries | (카드 없음) |
 | `wang2024_fast-kinetics-hierarchical-catholyte-anode-design-ssb` | Wang Y. et al. 2024 | Fast Kinetics Design for Solid-State Battery Device | (카드 없음) |
-| `yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode` | Yanev et al. 2024 | Quantifying Resistive and Diffusive Kinetic Limitations of Thiophosphate Composite Cathodes in All-Solid-State Batteries | (카드 없음) |
+| `yanev2024_resistive-diffusive-limitations-thiophosphate-composite-cathode` | Yanev et al. 2024 | Quantifying Resistive and Diffusive Kinetic Limitations of Thiophosphate Composite Cathodes in All-Solid-State Batteries | 방전 곡선에서 저율 용량과 고율 손실을 나눴지만, 저율에서 용량이 평탄해지지 않으면 두 몫을 따로 정하기 어렵다. |
 | `tailored_cathode_microstructure_low_pressure_assb` | Zhou et al. 2025 | Tailored Cathode Composite Microstructure Enables Long Cycle Life at Low Pressure for All-Solid-State Batteries | LPSC를 ~1 µm로 잘게 만들면 NCM811을 고르게 덮어 2 MPa 작동압에서도 100 사이클 뒤 85.6 %를 유지한다. |

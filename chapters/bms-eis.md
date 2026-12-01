@@ -1,6 +1,6 @@
 # 임피던스 · DRT · 기준전극
 
-전지 진단 · BMS · 장 `bms-eis` · 논문 19편 · 읽기 카드 0편
+전지 진단 · BMS · 장 `bms-eis` · 논문 20편 · 읽기 카드 1편
 
 > 고체전지 임피던스 해석과 DRT, 3전극 · 기준전극 셀, 확산계수 측정.
 
@@ -8,7 +8,7 @@
 
 *아직 없다 — 읽기 카드가 세 편 이상이면 센서가 자정 뒤에 쓴다.*
 
-## 이 장의 논문 (19편)
+## 이 장의 논문 (20편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | `hertle2023_micro-reference-electrode-lithiated-gold-wire-assb` | Hertle et al. 2023 | Miniaturization of Reference Electrodes for Solid-State Lithium-Ion Batteries | (카드 없음) |
 | `oruemendizabal2023_multiconfiguration-geis-drt-nmc622-lpscl-li-interfaces` | Orue Mendizabal A. et al. 2023 | Understanding Interfaces at the Positive and Negative Electrodes on Sulfide-Based Solid-State Batteries | (카드 없음) |
 | `sedlmeier2023_micro-reference-electrode-assb-pouch-inli-anode` | Sedlmeier et al. 2023 | A Micro-Reference Electrode for Electrode-Resolved Impedance and Potential Measurements in All-Solid-State Battery Pouch Cells and Its Application to the Study of Indium-Lithium Anodes | (카드 없음) |
+| `park2024_asymmetric-kinetics-low-mass-loading-nmc111-latp-li-metal` | Park 2024 | Unraveling Asymmetric Electrochemical Kinetics in Low-Mass-Loading LiNi1/3Mn1/3Co1/3O2 (NMC111) Li-Metal All-Solid-State Batteries | 검토 측은 충방전 비대칭이 셀 전류에는 나타나지만 양극 내부의 확산과 리튬 금속 계면의 영향은 분리되지 않았다고 본다. |
 | `yoshida2024_four-electrode-assb-cell-li-transport` | Yoshida et al. 2024 | An all-solid-state electrochemical four-electrode cell: application to Li-ion transport between two sulfide solid electrolytes | (카드 없음) |
 | `yu2024_drt-time-resolved-aging-sulfide-assb-fullcell` | Yu et al. 2024 | Time-resolved impedance spectroscopy analysis of aging in sulfide-based all-solid-state battery full-cells using distribution of relaxation times technique | (카드 없음) |
 | `truong2025_calendar-vs-cycle-aging-protocols-drt-assb` | Truong T.K. et al. 2025 | Probing solid-state battery aging: evaluating calendar vs. cycle aging protocols via time-resolved electrochemical impedance spectroscopy | (카드 없음) |
