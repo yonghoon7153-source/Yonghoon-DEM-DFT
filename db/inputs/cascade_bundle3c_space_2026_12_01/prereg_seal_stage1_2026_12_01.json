@@ -1,0 +1,4820 @@
+{
+ "schema": "cascade_bundle3c_prereg_seal/v1",
+ "stage": "stage1",
+ "decision": "D-2026-12-01-cascade-bundle3c-space",
+ "card": {
+  "path": "db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json",
+  "sha256": "244687462671813352e8e1a1931f0212d0e76e83194ce8de8305947ca523d4d7"
+ },
+ "⛔": "결과 전 — ⑦ 값 · 산물 부피 몫 · 지도 · τ 없음 (이 기록은 규칙 · 설정 · 목록 · 해시만)",
+ "bvlain": {
+  "version": "0.25.1",
+  "wheel": {
+   "name": "bvlain-0.25.1-py3-none-any.whl",
+   "sha256": "8c785978dc69c0dab1939ec3b5e1832518ccd3237eea2c572ba65b0a5ae78701"
+  },
+  "files_sha256": {
+   "data/anion.pkl": "85e265b90c2af2d97fe751728d33356e43c47b8ee53011b6f974e964f3b4143d",
+   "data/cation.pkl": "d5dd61b013db6f59e8e835f2152a7826d09a5c91034539a9bd9c680aae00ad8f",
+   "data/covalent_radii_softvb.pkl": "746a2060a09c0850d9b0119b081412aa3e40b7e1bcdec0aa18a5f1166b07c2db",
+   "data/covalent_radii.py": "991f0dc99102590873c1436f785fe1d8610efdca291a23981f2d2c14ecc4ef46",
+   "data/quantum_n.pkl": "66b1c93c830083a5e35d6fc032c9ad794fcbb68617be8f5dfbd7d03e444bfa36",
+   "data/shannon-radii.json": "70c4adede3a5434b45013c1fe463d20ab752ae2a7276a145a6cf61300a013e65",
+   "core.py": "9dc668a840b5039da99c0abb9b04cdcc80cec44145602ed2b26e1c31ba045187",
+   "potentials.py": "c54c5157c1b0bd1ff8eff0d6eaf8005027530cc93a038c1d6af284d21b186a15"
+  }
+ },
+ "lock": {
+  "path": "db/inputs/cascade_bundle3c_space_2026_12_01/bvse_venv_freeze_2026_12_01.txt",
+  "sha256": "e3c259bd641ac26c14afccf9aa1916238bd34b7db10748086534d7eb1454b84e",
+  "python": "3.13.18"
+ },
+ "settings": {
+  "mobile_ion": "Li1+",
+  "resolution_A": 0.09,
+  "max_spacing_A": 0.1,
+  "r_cut_A": 10.0,
+  "k": 100,
+  "k_fallback": 200,
+  "kth_min_A": 6.0,
+  "f": 0.74,
+  "use_softbv_covalent_radii": true,
+  "encut_eV": 5.0,
+  "n_jobs": 1,
+  "backend": "threading",
+  "bvlain_oxi_check": false,
+  "forbidden_species": [
+   "O-"
+  ],
+  "conventional_symprec": 0.01,
+  "ref_cell_check_dE3D_eV": 0.02,
+  "bisection_resolution_eV": 0.01,
+  "li_removal": "bvlain 기본 — 골격 = Li 를 뺀 원자 (시험 Li 하나 · Li–Li 반발 없음)"
+ },
+ "oxidation_rule": "① Li +1 ② pymatgen BVAnalyzer (lock 판) · forbidden_species ['O-'] — bvlain 기본의 'P3-' 금지는 풀어 인화물이 산화수 실패 (U-oxi) 가 아니라 X 류로 가게 한다 (탐침: 기본값이면 '원자가를 못 정한다' 로 멈춘다) ③ 교차: 원소별 산화수가 Composition.oxi_state_guesses() 첫 추정과 같아야 한다 ④ 한 원소에 원자가가 둘 이상 → U-oxi ⑤ 정한 산화수를 붙인 구조를 oxi_check=False 로 넣는다 (탐침: BVAnalyzer 길과 지도가 같았다)",
+ "cell_rule": "받은 MP 구조의 Niggli 환원 셀 · 그 셀에서 bvlain 이웃 초셀 (_scale_cell) 이 중앙 셀 밖으로 축마다 r_cut 이상을 덮는지 면 간격으로 정확히 재서 못 덮으면 표준 관용 셀 (SpacegroupAnalyzer symprec 0.01) 로 바꾼다 — 바꾼 것은 기록 (bvlain _scale_cell 은 c 축에 β 를 두 번 쓰는 근사다 · §11)",
+ "class_rules": {
+  "order": [
+   "M",
+   "U-gap",
+   "V",
+   "B0",
+   "U-struct",
+   "U-disorder",
+   "U-oxi",
+   "X",
+   "U-run",
+   "C/N"
+  ],
+  "card_text": [
+   "① M 금속성 — 묶음 2 산물 등급 '금속성' (MP 갭 < 0.1 eV · 원소 금속 · 음이온 없는 금속간 · Li–M 합금) → 분자 0 · 분모 포함 · φ_met 로 따로 싣는다 · '막는 상' 으로 부르지 않는다",
+   "② U-gap 전자 류 미정 — 묶음 2 등급 '미판정' 중 +U 원소 (Co Cr Fe Mn Mo Ni V W) · Cu 의 음이온 있는 산물 · MP 갭 없음 · 4f (Nd Sm Gd) 산물 중 갭 하한 < 0.1 eV (하한 ≥ 0.1 eV 면 비금속으로 본다 — ⑦ 은 금속 / 비금속만 가른다)",
+   "③ V 휘발 — 묶음 2 휘발 목록 (축 ④ 휘발_분자_산물 · pymatgen reduced composition 대조) → 분자 0 · 분모 포함 (⑥ 과 같다)",
+   "④ B0 Li 없는 비금속 — Li 운반자가 없다 → 분자 0 · 지도를 그리지 않는다 · φ_B0",
+   "⑤ U-struct — 기록된 mp-id 의 구조를 못 받음 · 화학식 · 공간군 · 자리 수가 묶음 2 기록과 다름 · 원자 부피가 기록과 0.5 % 넘게 다름",
+   "⑥ U-disorder — 받은 구조가 부분 점유 (is_ordered 거짓) · MP 는 정렬 구조만 주므로 0 건 예상 · 실험에서 무질서인 상의 정렬 근사는 그대로 쓰고 기록만",
+   "⑦ U-oxi — §3b 산화수 규칙 실패 · 두 판정 불일치 · 한 원소에 원자가 둘 이상",
+   "⑧ X 변수 밖 — Li 가 든 비금속 산물인데 음이온 하나라도 bvlain Li⁺ 표 (N³⁻ O²⁻ F⁻ S²⁻ Cl⁻ Se²⁻ Br⁻ Te²⁻ I⁻) 밖 (P³⁻ · As³⁻ · Sb³⁻ · H⁻ · 다황화 S⁻ · 과산화 O⁻ 등) → 지도를 그리지 않는다 · 아래 X_두_판",
+   "⑨ U-run — bvlain 실행 실패 · 메모리 한계 · 양이온 반경 표 없음",
+   "⑩ C / N — 지도를 그린 산물: bvlain E_3D ≤ τ 면 C (3D Li 길 열림) · 아니면 N (inf 포함)"
+  ],
+  "li_plus_anions": [
+   [
+    "N",
+    -3
+   ],
+   [
+    "O",
+    -2
+   ],
+   [
+    "F",
+    -1
+   ],
+   [
+    "S",
+    -2
+   ],
+   [
+    "Cl",
+    -1
+   ],
+   [
+    "Se",
+    -2
+   ],
+   [
+    "Br",
+    -1
+   ],
+   [
+    "Te",
+    -2
+   ],
+   [
+    "I",
+    -1
+   ]
+  ],
+  "phi_U_max": 0.01,
+  "ledger_tol": 1e-09,
+  "near_tie_dE_eV_per_atom": 1e-05,
+  "volatile_list": [
+   "O2",
+   "N2",
+   "Cl2",
+   "Br2",
+   "BrCl",
+   "SO2",
+   "SO3",
+   "H2S",
+   "PH3",
+   "PF5",
+   "PCl3",
+   "POCl3",
+   "SF4",
+   "SF6",
+   "S2Cl2",
+   "SCl2",
+   "SOCl2",
+   "BF3",
+   "BCl3",
+   "SiF4",
+   "SiCl4",
+   "GeF4",
+   "GeCl4",
+   "SnCl4",
+   "TiCl4",
+   "VCl4",
+   "AsCl3",
+   "SbCl5",
+   "MoF6",
+   "WF6",
+   "SO2Cl2",
+   "PSCl3",
+   "VOCl3",
+   "CrO2Cl2"
+  ],
+  "plusU_elements": [
+   "Co",
+   "Cr",
+   "Cu",
+   "Fe",
+   "Mn",
+   "Mo",
+   "Ni",
+   "V",
+   "W"
+  ],
+  "f4_elements": [
+   "Gd",
+   "Nd",
+   "Sm"
+  ],
+  "metal_gap_eV": 0.1
+ },
+ "tau_rule": {
+  "rule": "τ-R 기준 물질 중간점 (§3b · §10 ①)",
+  "g3_gap_eV": "0.10",
+  "round": "0.01 ROUND_HALF_UP",
+  "step": "s = ¼ (min_P − max_F)",
+  "tau_pm": "τ ± s (반올림 안 함)",
+  "classify": "E_3D ≤ τ → C · 아니면 N (inf 포함)",
+  "tau_pm_use": "표지 (거부권 아님 · §10 ⑦)"
+ },
+ "w7": 0.01,
+ "winner_rule": {
+  "brackets": [
+   "lo_hull",
+   "hi_hull",
+   "lo_rs",
+   "hi_rs"
+  ],
+  "plus_w": "1등 (공동) 의 ⑦ ≥ +w (판마다)",
+  "co_winner": "판 최대와 w 안",
+  "g4_min_n": 9,
+  "rho": 0.8
+ },
+ "refs": [
+  {
+   "name": "Li3N",
+   "group": "F",
+   "mp_id": "mp-aaaaadip",
+   "spacegroup": "P6/mmm",
+   "nsites_card": 4,
+   "key": "Li3N_mp-aaaaadip",
+   "recorded": {
+    "phase": "Li3N",
+    "material_id": "mp-aaaaadip",
+    "entry_id": "mp-aaaaadip-GGA",
+    "spacegroup": "P6/mmm",
+    "nsites": 4,
+    "volume_per_atom_A3": 11.220641707299489,
+    "energy_per_atom_eV": -3.972608
+   }
+  },
+  {
+   "name": "Li6PS5Cl",
+   "group": "F",
+   "mp_id": "mp-aaacebzk",
+   "spacegroup": "F-43m",
+   "nsites_card": 13,
+   "key": "Li6PS5Cl_mp-aaacebzk",
+   "recorded": {
+    "phase": "Li6PS5Cl",
+    "material_id": "mp-aaacebzk",
+    "entry_id": "mp-aaacebzk-GGA",
+    "spacegroup": "F-43m",
+    "nsites": 13,
+    "volume_per_atom_A3": 20.88874630963994,
+    "energy_per_atom_eV": -4.351718
+   }
+  },
+  {
+   "name": "Li2S",
+   "group": "P",
+   "mp_id": "mp-aaaaabsj",
+   "spacegroup": "Fm-3m",
+   "nsites_card": null,
+   "key": "Li2S_mp-aaaaabsj",
+   "recorded": {
+    "phase": "Li2S",
+    "material_id": "mp-aaaaabsj",
+    "entry_id": "mp-aaaaabsj-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 15.606913934790134,
+    "energy_per_atom_eV": -4.155201
+   }
+  },
+  {
+   "name": "LiF",
+   "group": "P",
+   "mp_id": "mp-aaaaabru",
+   "spacegroup": "Fm-3m",
+   "nsites_card": null,
+   "key": "LiF_mp-aaaaabru",
+   "recorded": {
+    "phase": "LiF",
+    "material_id": "mp-aaaaabru",
+    "entry_id": "mp-aaaaabru-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 8.5110809315469,
+    "energy_per_atom_eV": -5.076146
+   }
+  },
+  {
+   "name": "Li3PO4",
+   "group": "P",
+   "mp_id": "mp-aaaaauhx",
+   "spacegroup": "Pmn2_1",
+   "nsites_card": null,
+   "key": "Li3PO4_mp-aaaaauhx",
+   "recorded": {
+    "phase": "Li3PO4",
+    "material_id": "mp-aaaaauhx",
+    "entry_id": "mp-aaaaauhx-GGA",
+    "spacegroup": "Pmn2_1",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.063729290528228,
+    "energy_per_atom_eV": -6.619987
+   }
+  }
+ ],
+ "gates_bundle2": {
+  "widths": {
+   "d_ncm": 10.0,
+   "d_li": 10.0,
+   "f_ins": 0.125,
+   "sv_ncm": 1.0,
+   "dphi_li": 0.01
+  },
+  "directions": {
+   "d_ncm": "larger",
+   "d_li": "larger",
+   "f_ins": "larger",
+   "sv_ncm": "smaller",
+   "dphi_li": "larger"
+  },
+  "host_values": {
+   "d_ncm": 0.0,
+   "d_li": 0.0,
+   "f_ins": 1.0,
+   "sv_ncm": 0.0,
+   "dphi_li": 0.0
+  },
+  "f_ins_host_convention": 1.0
+ },
+ "gate_pass": {
+  "rule": "§5 비퇴보 문 — ① δ_NCM ≥ −10 · ③ δ_Li ≥ −10 · ④ f_ins ≥ 7/8 (호스트 = 1) · ⑤NCM s_V,NCM ≤ +1 · ⑥ δφ_wide ≥ −0.01 · 모름 = 탈락",
+  "line_A": {
+   "units": [
+    [
+     "As2S3"
+    ],
+    [
+     "BaCl2"
+    ],
+    [
+     "BaO"
+    ],
+    [
+     "CaBr2"
+    ],
+    [
+     "CaCl2",
+     "CaS"
+    ],
+    [
+     "CaF2"
+    ],
+    [
+     "CaO"
+    ],
+    [
+     "LiBr"
+    ],
+    [
+     "LiF"
+    ],
+    [
+     "LiI"
+    ],
+    [
+     "Na2O"
+    ],
+    [
+     "Na2S"
+    ],
+    [
+     "NaI"
+    ],
+    [
+     "SiO2"
+    ],
+    [
+     "SiS2"
+    ],
+    [
+     "SrCl2"
+    ],
+    [
+     "SrO"
+    ]
+   ],
+   "n_units": 17,
+   "pass_units": [
+    [
+     "BaCl2"
+    ],
+    [
+     "BaO"
+    ],
+    [
+     "LiBr"
+    ],
+    [
+     "SrCl2"
+    ],
+    [
+     "SrO"
+    ]
+   ],
+   "n_pass": 5
+  },
+  "all_91": {
+   "n": 91,
+   "pass_species": [
+    "BaCl2",
+    "BaO",
+    "LiBr",
+    "SrCl2",
+    "SrO"
+   ],
+   "n_pass": 5
+  },
+  "per_design": {
+   "Ag2O": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 22.32
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -5.130000000000001
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.9120552681843539
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.020728599956654777
+    }
+   },
+   "Al2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 12.08
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -31.630000000000003
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.854455025811637
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.004417653949325908
+    }
+   },
+   "Al2S3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -61.879999999999995
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -105.93
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -21.969828090407123
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.03307235583551526
+    }
+   },
+   "AlBr3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -4.9
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 24.09
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.376650986239923
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.022431291121379864
+    }
+   },
+   "AlCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -14.45
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -19.43
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.141643096280038
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.020625571805691682
+    }
+   },
+   "AlF3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -14.45
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -19.43
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.606392442356922
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0105719081111627
+    }
+   },
+   "AlI3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -14.45
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -19.43
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -4.728596750146346
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.029328849070737066
+    }
+   },
+   "AlN": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -7.949999999999999
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -19.22
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.7102234764227213
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0065928832275147144
+    }
+   },
+   "As2S3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 54.5
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 81.31
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 4.800164726198377
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.002758583759779878
+    }
+   },
+   "B2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 11.56
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -51.57
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.5
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.379212901695359
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.006473565173538911
+    }
+   },
+   "BaCl2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.01
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 5.06
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.581248490830323
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.01220357242907332
+    }
+   },
+   "BaO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 18.439999999999998
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 22.75
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.961303050062552
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.00941265930121137
+    }
+   },
+   "Ca3N2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 13.91
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 34.93
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.9413669219559373
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0248615013099096
+    }
+   },
+   "CaBr2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.34
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 3.1799999999999997
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.37038000697018036
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.012869281643755217
+    }
+   },
+   "CaCl2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.34
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 3.1799999999999997
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.419722024105607
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.010473644957392106
+    }
+   },
+   "CaF2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.34
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 3.1799999999999997
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.559112732696669
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.003588199971259245
+    }
+   },
+   "CaO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 19.58
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 19.490000000000002
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.0757154203462238
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.007548375138559207
+    }
+   },
+   "CaS": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.34
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 3.1799999999999997
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.419722024105607
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.010473644957392106
+    }
+   },
+   "CoO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 22.77
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -6.969999999999999
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.1337549271367231
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Cr2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 29.94
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -21.7
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.0144737750134034
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "CrCl3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 8.58
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.33
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.72796970599318
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "CrO3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 22.21
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -56.06
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -23.003440321894974
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Cu2O": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 24.47
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -1.75
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.406452520244343
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Fe2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 21.66
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -43.21
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.498676844928187
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "FeCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -22.08
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -42.82
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.255000296047548
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Ga2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 34.230000000000004
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -19.07
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -4.438663126256722
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.0303839568398483
+    }
+   },
+   "Ga2S3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -12.14
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -69.96
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.318332880954763
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.020370259159336553
+    }
+   },
+   "GaCl3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.09
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.79
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.0
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.4801755004891746
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.01030625783510942
+    }
+   },
+   "GaN": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 4.81
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -9.309999999999999
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.6813062874176237
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.000477894529233849
+    }
+   },
+   "Gd2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 25.08
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 9.11
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.03415688010645
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "GeO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 57.15
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 85.33
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.625
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 3.541750573101833
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.019403913528378884
+    }
+   },
+   "GeS2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 34.370000000000005
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 49.51
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.625
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.7372169050526884
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.024831747118755125
+    }
+   },
+   "HfCl4": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -26.43
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -40.85
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -5.076439778280214
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.024164974436521762
+    }
+   },
+   "HfO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 3.0199999999999996
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -14.59
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -4.572221481850979
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.007959319141747847
+    }
+   },
+   "In2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 44.6
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -25.79
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.9067500658062855
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.03216687701701782
+    }
+   },
+   "La2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 28.66
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 12.34
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.5531124874997215
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.015041681520489339
+    }
+   },
+   "LaCl3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 9.64
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 27.94
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.8537227621191943
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.014940468927789876
+    }
+   },
+   "LaF3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -1.2799999999999994
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -15.719999999999999
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.8684230763375491
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.006392790063783673
+    }
+   },
+   "Li2O": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 21.43
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 27.48
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.3653362582596893
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.007137034317838622
+    }
+   },
+   "Li2S": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.9999999999998748
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.010000000000000333
+    }
+   },
+   "Li3N": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 15.26
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 32.09
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.3791687689026633
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.01648590707153951
+    }
+   },
+   "LiBr": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0173119212295827
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.01120865267325443
+    }
+   },
+   "LiCl": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 13.41
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 24.16
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.701604955360938
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.009420630097974217
+    }
+   },
+   "LiF": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.9519896630511342
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.006616562251242844
+    }
+   },
+   "LiI": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.625
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0454561279067716
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.01316087998522474
+    }
+   },
+   "Mg3N2": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -7.329999999999998
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 6.91
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.113261147646112
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0338295941407064
+    }
+   },
+   "MgBr2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 8.01
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 24.240000000000002
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.036026465806073
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.013953383669652588
+    }
+   },
+   "MgCl2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 1.1799999999999997
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -4.43
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.3532717074285485
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.012698968725356577
+    }
+   },
+   "MgF2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 1.1799999999999997
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -4.43
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.49170500671219264
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.005882054095164171
+    }
+   },
+   "MgI2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 1.1799999999999997
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -4.43
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.625
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.22564647315854947
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.018832578765814227
+    }
+   },
+   "MgO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 14.379999999999999
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 1.5500000000000007
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.386609613638916
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.005718850160264291
+    }
+   },
+   "MgS": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 1.1799999999999997
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -4.43
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.3532717074285485
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.012698968725356577
+    }
+   },
+   "MnO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 16.93
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -1.0299999999999994
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.1701408632704111
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "MoO3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 74.82
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 64.68
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -7.769563157408658
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Na2O": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 21.43
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 27.48
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.37813075178829
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.008128668427602062
+    }
+   },
+   "Na2S": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0137451823483734
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.010960125163917303
+    }
+   },
+   "NaI": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 10.0
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0502978910597789
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.013495156201805183
+    }
+   },
+   "Nb2O5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 97.44
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 168.18
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.375
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.7221641803066992
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.09378662409493675
+    }
+   },
+   "NbCl5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 51.19
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 127.1
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.6188896677123688
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0521116560773982
+    }
+   },
+   "Nd2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 31.09
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 2.5599999999999996
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.526958546494012
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "NdCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -1.9700000000000006
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -17.15
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.6234548556283621
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "NdF3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -1.9700000000000006
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -17.15
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.8505806799935436
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "NiO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 22.11
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -8.309999999999999
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.20986954700514326
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "Sb2O5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 111.13
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 83.29
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 4.110888001504135
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.020521808542136373
+    }
+   },
+   "Sb2S3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 45.18
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 37.53
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.75
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 3.940599483304113
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.002449012328406228
+    }
+   },
+   "Sc2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 16.11
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -5.59
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.0
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -3.339254371113295
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.006090145792620674
+    }
+   },
+   "ScCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -7.600000000000001
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -17.03
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.0
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.708148711298874
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.023268935340178258
+    }
+   },
+   "ScF3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -7.600000000000001
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -17.03
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.9891472954427658
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.013343322583187147
+    }
+   },
+   "SiO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 43.0
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 91.37
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.5
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.6809478922246437
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.035037461162535914
+    }
+   },
+   "SiS2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 7.5
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 20.34
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.625
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -8.702143862988123
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.035304018264054264
+    }
+   },
+   "Sm2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 28.02
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 0.4399999999999995
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.5420650138594962
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0015420927848477286
+    }
+   },
+   "SmCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -2.960000000000001
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -17.27
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.878486475181385
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "SnO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 59.89
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 82.63
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 4.232215105061173
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0012125524979724658
+    }
+   },
+   "SnS2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 37.2
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 47.35
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.0793679886028458
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.020577048726519435
+    }
+   },
+   "SrCl2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 15.32
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 34.8
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.0
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.7880839443548848
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.010010374349283637
+    }
+   },
+   "SrO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 18.509999999999998
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 21.16
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.0
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0764379553063077
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.008332611921782576
+    }
+   },
+   "Ta2O5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 84.32
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 172.54
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.0115113493007382
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0886398175423244
+    }
+   },
+   "TaCl5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 42.52
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 128.15
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 0.48978410386670523
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.064243120444171
+    }
+   },
+   "TiCl4": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 43.49
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 133.94
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.056264736303102
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.05280154433456007
+    }
+   },
+   "TiF4": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 25.310000000000002
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 66.77000000000001
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.375
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 1.9375895287013942
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.05648983411819596
+    }
+   },
+   "TiO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 47.71
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 101.03
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.875
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.8434140779445842
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.046065787091251635
+    }
+   },
+   "V2O5": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 112.71
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 160.7
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.3924029467379224
+    },
+    "dphi_li": {
+     "pass": null,
+     "margin": null
+    }
+   },
+   "WO3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 46.59
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -55.349999999999994
+    },
+    "f_ins": {
+     "pass": null,
+     "margin": null
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -16.071482604172722
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.009760920979598806
+    }
+   },
+   "Y2O3": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 22.97
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 6.109999999999999
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -2.0586101006722877
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.0012380128934761283
+    }
+   },
+   "YCl3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -3.58
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -16.5
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -0.8489663383029113
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.018078474750135125
+    }
+   },
+   "YF3": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -3.58
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -16.5
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.085489578295928
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.007902435843403435
+    }
+   },
+   "ZnO": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 24.05
+    },
+    "d_li": {
+     "pass": false,
+     "margin": -1.4399999999999995
+    },
+    "f_ins": {
+     "pass": true,
+     "margin": 0.125
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -1.3229327786786897
+    },
+    "dphi_li": {
+     "pass": false,
+     "margin": -0.005481640234510374
+    }
+   },
+   "ZrBr4": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 26.97
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 70.06
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.125
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.6033972690699447
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.06585709186950749
+    }
+   },
+   "ZrCl4": {
+    "d_ncm": {
+     "pass": false,
+     "margin": -4.4399999999999995
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 12.32
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": false,
+     "margin": -4.566836946440715
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.021056571382677573
+    }
+   },
+   "ZrF4": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 26.97
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 70.06
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 2.450802594442208
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.05155336945078159
+    }
+   },
+   "ZrO2": {
+    "d_ncm": {
+     "pass": true,
+     "margin": 48.6
+    },
+    "d_li": {
+     "pass": true,
+     "margin": 105.31
+    },
+    "f_ins": {
+     "pass": false,
+     "margin": -0.25
+    },
+    "sv_ncm": {
+     "pass": true,
+     "margin": 4.643844033712137
+    },
+    "dphi_li": {
+     "pass": true,
+     "margin": 0.048919138825606605
+    }
+   }
+  },
+  "sha256": "3d738a6a91e79d545c8e7075ca95fb94e1fba48055840df073c17cd131c3577c"
+ },
+ "bundle2_side_by_side": {
+  "pareto_layer1": [
+   "As2S3",
+   "BaO",
+   "Na2O",
+   "SiO2",
+   "SrCl2",
+   "SrO"
+  ],
+  "leximin_top10": [
+   "BaO",
+   "SrCl2",
+   "SrO",
+   "Na2O",
+   "LiBr",
+   "Na2S",
+   "LiF",
+   "BaCl2",
+   "CaO",
+   "SiO2"
+  ]
+ },
+ "products": {
+  "Li2S": {
+   "printed": "Li2S",
+   "elements": [
+    "Li",
+    "S"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabsj",
+    "entry_id": "mp-aaaaabsj-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 15.606913934790134,
+    "energy_per_atom_eV": -4.155201
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.386",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 3.386",
+   "designs": [
+    "Ag2O",
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN",
+    "As2S3",
+    "B2O3",
+    "BaCl2",
+    "BaO",
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "CoO",
+    "Cr2O3",
+    "CrCl3",
+    "CrO3",
+    "Cu2O",
+    "Fe2O3",
+    "FeCl3",
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN",
+    "Gd2O3",
+    "GeO2",
+    "GeS2",
+    "HOST",
+    "HfCl4",
+    "HfO2",
+    "In2O3",
+    "La2O3",
+    "LaCl3",
+    "LaF3",
+    "Li2O",
+    "Li2S",
+    "Li3N",
+    "LiBr",
+    "LiCl",
+    "LiF",
+    "LiI",
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS",
+    "MnO",
+    "MoO3",
+    "Na2O",
+    "Na2S",
+    "NaI",
+    "Nb2O5",
+    "NbCl5",
+    "Nd2O3",
+    "NdCl3",
+    "NdF3",
+    "NiO",
+    "Sb2O5",
+    "Sb2S3",
+    "Sc2O3",
+    "ScCl3",
+    "ScF3",
+    "SiO2",
+    "SiS2",
+    "Sm2O3",
+    "SmCl3",
+    "SnO2",
+    "SnS2",
+    "SrCl2",
+    "SrO",
+    "Ta2O5",
+    "TaCl5",
+    "TiCl4",
+    "TiF4",
+    "TiO2",
+    "V2O5",
+    "WO3",
+    "Y2O3",
+    "YCl3",
+    "YF3",
+    "ZnO",
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrO2"
+   ],
+   "item_key": "Li2S_mp-aaaaabsj"
+  },
+  "Li3P": {
+   "printed": "Li3P",
+   "elements": [
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabci",
+    "entry_id": "mp-aaaaabci-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 14.704848107620249,
+    "energy_per_atom_eV": -3.481591
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 0.7",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 0.7",
+   "designs": [
+    "Ag2O",
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN",
+    "As2S3",
+    "B2O3",
+    "BaCl2",
+    "BaO",
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "CoO",
+    "Cr2O3",
+    "CrCl3",
+    "CrO3",
+    "Cu2O",
+    "Fe2O3",
+    "FeCl3",
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN",
+    "Gd2O3",
+    "GeO2",
+    "GeS2",
+    "HOST",
+    "HfCl4",
+    "HfO2",
+    "In2O3",
+    "LaCl3",
+    "LaF3",
+    "Li2O",
+    "Li2S",
+    "Li3N",
+    "LiBr",
+    "LiCl",
+    "LiF",
+    "LiI",
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS",
+    "MnO",
+    "MoO3",
+    "Na2O",
+    "Na2S",
+    "NaI",
+    "Nb2O5",
+    "NbCl5",
+    "Nd2O3",
+    "NdCl3",
+    "NdF3",
+    "NiO",
+    "Sb2O5",
+    "Sb2S3",
+    "Sc2O3",
+    "ScCl3",
+    "ScF3",
+    "SiO2",
+    "SiS2",
+    "Sm2O3",
+    "SmCl3",
+    "SnO2",
+    "SnS2",
+    "SrCl2",
+    "SrO",
+    "Ta2O5",
+    "TaCl5",
+    "TiCl4",
+    "TiF4",
+    "TiO2",
+    "V2O5",
+    "WO3",
+    "Y2O3",
+    "YCl3",
+    "YF3",
+    "ZnO",
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrO2"
+   ],
+   "item_key": "Li3P_mp-aaaaabci"
+  },
+  "LiAg3": {
+   "printed": "LiAg3",
+   "elements": [
+    "Ag",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabxcfk",
+    "entry_id": "mp-aaabxcfk-GGA",
+    "spacegroup": "I4/mmm",
+    "nsites": 4,
+    "volume_per_atom_A3": 17.372144295545315,
+    "energy_per_atom_eV": -2.749611
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "Ag2O"
+   ]
+  },
+  "Li2O": {
+   "printed": "Li2O",
+   "elements": [
+    "Li",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaacxk",
+    "entry_id": "mp-aaaaacxk-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 8.42660622922699,
+    "energy_per_atom_eV": -4.983533
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.899",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.899",
+   "designs": [
+    "Ag2O",
+    "BaO",
+    "CoO",
+    "Cr2O3",
+    "CrO3",
+    "Cu2O",
+    "Fe2O3",
+    "Ga2O3",
+    "GeO2",
+    "In2O3",
+    "La2O3",
+    "Li2O",
+    "MnO",
+    "MoO3",
+    "Na2O",
+    "Nb2O5",
+    "Nd2O3",
+    "NiO",
+    "Sb2O5",
+    "SnO2",
+    "SrO",
+    "Ta2O5",
+    "V2O5",
+    "WO3",
+    "ZnO"
+   ],
+   "item_key": "Li2O_mp-aaaaacxk"
+  },
+  "LiCl": {
+   "printed": "LiCl",
+   "elements": [
+    "Cl",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacpllf",
+    "entry_id": "mp-aaacpllf-GGA",
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 21.20250239958806,
+    "energy_per_atom_eV": -4.015654
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 6.25",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 6.25",
+   "designs": [
+    "Ag2O",
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3",
+    "AlN",
+    "As2S3",
+    "B2O3",
+    "BaCl2",
+    "BaO",
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaO",
+    "CaS",
+    "CoO",
+    "Cr2O3",
+    "CrCl3",
+    "CrO3",
+    "Cu2O",
+    "Fe2O3",
+    "FeCl3",
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN",
+    "Gd2O3",
+    "GeO2",
+    "GeS2",
+    "HOST",
+    "HfCl4",
+    "HfO2",
+    "In2O3",
+    "La2O3",
+    "LaCl3",
+    "LaF3",
+    "Li2O",
+    "Li2S",
+    "Li3N",
+    "LiBr",
+    "LiCl",
+    "LiF",
+    "LiI",
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgO",
+    "MgS",
+    "MnO",
+    "MoO3",
+    "Na2O",
+    "Na2S",
+    "NaI",
+    "Nb2O5",
+    "NbCl5",
+    "Nd2O3",
+    "NdCl3",
+    "NdF3",
+    "NiO",
+    "Sb2O5",
+    "Sb2S3",
+    "Sc2O3",
+    "ScCl3",
+    "ScF3",
+    "SiO2",
+    "SiS2",
+    "Sm2O3",
+    "SmCl3",
+    "SnO2",
+    "SnS2",
+    "SrCl2",
+    "SrO",
+    "Ta2O5",
+    "TaCl5",
+    "TiCl4",
+    "TiO2",
+    "V2O5",
+    "WO3",
+    "Y2O3",
+    "YCl3",
+    "YF3",
+    "ZnO",
+    "ZrCl4",
+    "ZrO2"
+   ],
+   "item_key": "LiCl_mp-aaacpllf"
+  },
+  "LiAlO2": {
+   "printed": "LiAlO2",
+   "elements": [
+    "Al",
+    "Li",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaafbv",
+    "entry_id": "mp-aaaaafbv-GGA",
+    "spacegroup": "P4_12_12",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.816471437540583,
+    "energy_per_atom_eV": -6.970488
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 6.118",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 6.118",
+   "designs": [
+    "Al2O3"
+   ],
+   "item_key": "LiAlO2_mp-aaaaafbv"
+  },
+  "AlP": {
+   "printed": "AlP",
+   "elements": [
+    "Al",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaachq",
+    "entry_id": "mp-aaaaachq-GGA",
+    "spacegroup": "F-43m",
+    "nsites": 2,
+    "volume_per_atom_A3": 20.877656117338105,
+    "energy_per_atom_eV": -5.189211
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 1.629",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 1.629)",
+   "designs": [
+    "Al2O3",
+    "Al2S3",
+    "AlBr3",
+    "AlCl3",
+    "AlF3",
+    "AlI3"
+   ]
+  },
+  "LiBr": {
+   "printed": "LiBr",
+   "elements": [
+    "Br",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacdofg",
+    "entry_id": "mp-aaacdofg-GGA",
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 25.855724220937113,
+    "energy_per_atom_eV": -3.608829
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.935",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.935",
+   "designs": [
+    "AlBr3",
+    "CaBr2",
+    "LiBr",
+    "MgBr2",
+    "ZrBr4"
+   ],
+   "item_key": "LiBr_mp-aaacdofg"
+  },
+  "LiF": {
+   "printed": "LiF",
+   "elements": [
+    "F",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabru",
+    "entry_id": "mp-aaaaabru-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 8.5110809315469,
+    "energy_per_atom_eV": -5.076146
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 8.716",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 8.716",
+   "designs": [
+    "AlF3",
+    "CaF2",
+    "LaF3",
+    "LiF",
+    "MgF2",
+    "NdF3",
+    "ScF3",
+    "TiF4",
+    "YF3",
+    "ZrF4"
+   ],
+   "item_key": "LiF_mp-aaaaabru"
+  },
+  "LiI": {
+   "printed": "LiI",
+   "elements": [
+    "I",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabgmpb",
+    "entry_id": "mp-aaabgmpb-GGA",
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 33.509575677593645,
+    "energy_per_atom_eV": -3.138792
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.382",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.382",
+   "designs": [
+    "AlI3",
+    "LiI",
+    "MgI2"
+   ],
+   "item_key": "LiI_mp-aaabgmpb"
+  },
+  "AlN": {
+   "printed": "AlN",
+   "elements": [
+    "Al",
+    "N"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaazl",
+    "entry_id": "mp-aaaaaazl-GGA",
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 10.631820769545108,
+    "energy_per_atom_eV": -7.625432
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.054",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.054)",
+   "designs": [
+    "AlN"
+   ]
+  },
+  "Li3As": {
+   "printed": "Li3As",
+   "elements": [
+    "As",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabdd",
+    "entry_id": "mp-aaaaabdd-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 16.190288908621913,
+    "energy_per_atom_eV": -3.30835
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 0.636",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 0.636",
+   "designs": [
+    "As2S3"
+   ],
+   "item_key": "Li3As_mp-aaaaabdd"
+  },
+  "B6P": {
+   "printed": "B6P",
+   "elements": [
+    "B",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabqad",
+    "entry_id": "mp-aaaabqad-GGA",
+    "spacegroup": "R-3m",
+    "nsites": 14,
+    "volume_per_atom_A3": 8.781808668668381,
+    "energy_per_atom_eV": -6.788778
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 2.482",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 2.482)",
+   "designs": [
+    "B2O3"
+   ]
+  },
+  "Li3BO3": {
+   "printed": "Li3BO3",
+   "elements": [
+    "B",
+    "Li",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabojb",
+    "entry_id": "mp-aaaabojb-GGA",
+    "spacegroup": "P2_1/c",
+    "nsites": 28,
+    "volume_per_atom_A3": 9.030670383253042,
+    "energy_per_atom_eV": -6.448305
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 5.147",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 5.147",
+   "designs": [
+    "B2O3"
+   ],
+   "item_key": "Li3BO3_mp-aaaabojb"
+  },
+  "BaCl2": {
+   "printed": "BaCl2",
+   "elements": [
+    "Ba",
+    "Cl"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabgjfq",
+    "entry_id": "mp-aaabgjfq-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 33.958216022566255,
+    "energy_per_atom_eV": -4.840255
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 5.429",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 5.429)",
+   "designs": [
+    "BaCl2",
+    "BaO"
+   ]
+  },
+  "Li7PN4": {
+   "printed": "Li7PN4",
+   "elements": [
+    "Li",
+    "N",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaavtw",
+    "entry_id": "mp-aaaaavtw-GGA",
+    "spacegroup": "P-43n",
+    "nsites": 96,
+    "volume_per_atom_A3": 8.65848458042892,
+    "energy_per_atom_eV": -5.178079
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.474",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 3.474",
+   "designs": [
+    "Ca3N2",
+    "GaN",
+    "Li3N"
+   ],
+   "item_key": "Li7PN4_mp-aaaaavtw"
+  },
+  "LiCaP": {
+   "printed": "LiCaP",
+   "elements": [
+    "Ca",
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacqxoi",
+    "entry_id": "mp-aaacqxoi-GGA",
+    "spacegroup": "Pnma",
+    "nsites": 12,
+    "volume_per_atom_A3": 19.349795179187975,
+    "energy_per_atom_eV": -4.142308
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 1.727",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 1.727",
+   "designs": [
+    "Ca3N2",
+    "CaBr2",
+    "CaCl2",
+    "CaF2",
+    "CaS"
+   ],
+   "item_key": "LiCaP_mp-aaacqxoi"
+  },
+  "CaO": {
+   "printed": "CaO",
+   "elements": [
+    "Ca",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaadwf",
+    "entry_id": "mp-aaaaadwf-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 14.166041081392711,
+    "energy_per_atom_eV": -6.7828
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.636",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.636)",
+   "designs": [
+    "CaO"
+   ]
+  },
+  "Li2Co12P7": {
+   "printed": "Li2Co12P7",
+   "elements": [
+    "Co",
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacpvbp",
+    "entry_id": "mp-aaacpvbp-GGA",
+    "spacegroup": "P-6",
+    "nsites": 21,
+    "volume_per_atom_A3": 11.367959968347254,
+    "energy_per_atom_eV": -6.688282
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "CoO"
+   ]
+  },
+  "Cr3P": {
+   "printed": "Cr3P",
+   "elements": [
+    "Cr",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaalog",
+    "entry_id": "mp-aaaaalog-GGA",
+    "spacegroup": "I-4",
+    "nsites": 16,
+    "volume_per_atom_A3": 11.622293434599186,
+    "energy_per_atom_eV": -8.932733
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "Cr2O3",
+    "CrCl3",
+    "CrO3"
+   ]
+  },
+  "Li2CuP": {
+   "printed": "Li2CuP",
+   "elements": [
+    "Cu",
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaarur",
+    "entry_id": "mp-aaaaarur-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 13.546699483223358,
+    "energy_per_atom_eV": -3.896891
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "Cu2O"
+   ]
+  },
+  "LiFeP": {
+   "printed": "LiFeP",
+   "elements": [
+    "Fe",
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabdrd",
+    "entry_id": "mp-aaaabdrd-GGA",
+    "spacegroup": "P4/nmm",
+    "nsites": 6,
+    "volume_per_atom_A3": 13.393545508037896,
+    "energy_per_atom_eV": -5.916778
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "Fe2O3",
+    "FeCl3"
+   ]
+  },
+  "Li2Ga7": {
+   "printed": "Li2Ga7",
+   "elements": [
+    "Ga",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacrovp",
+    "entry_id": "mp-aaacrovp-GGA",
+    "spacegroup": "Cm",
+    "nsites": 18,
+    "volume_per_atom_A3": 19.94630566853958,
+    "energy_per_atom_eV": -2.969082
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "Ga2O3",
+    "Ga2S3",
+    "GaCl3",
+    "GaN"
+   ]
+  },
+  "LiGa": {
+   "printed": "LiGa",
+   "elements": [
+    "Ga",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabyh",
+    "entry_id": "mp-aaaaabyh-GGA",
+    "spacegroup": "Fd-3m",
+    "nsites": 4,
+    "volume_per_atom_A3": 15.320659607166071,
+    "energy_per_atom_eV": -2.783727
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "GaCl3"
+   ]
+  },
+  "LiGdO2": {
+   "printed": "LiGdO2",
+   "elements": [
+    "Gd",
+    "Li",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabfom",
+    "entry_id": "mp-aaaabfom-GGA",
+    "spacegroup": "Pnma",
+    "nsites": 16,
+    "volume_per_atom_A3": 13.20309629340198,
+    "energy_per_atom_eV": -9.684084
+   },
+   "b2_grade": "wide",
+   "b2_basis": "4f 하한 3.28 ≥ 2.0",
+   "pre_class": "needs_structure",
+   "pre_basis": "4f 하한 3.28 ≥ 2.0",
+   "designs": [
+    "Gd2O3"
+   ],
+   "item_key": "LiGdO2_mp-aaaabfom"
+  },
+  "GdP": {
+   "printed": "GdP",
+   "elements": [
+    "Gd",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabdbav",
+    "entry_id": "mp-aaabdbav-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 23.39434309312674,
+    "energy_per_atom_eV": -11.34238
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "4f 하한 0 < 2.0",
+   "pre_class": "U-gap",
+   "pre_basis": "4f 하한 0 < 2.0",
+   "designs": [
+    "Gd2O3"
+   ]
+  },
+  "LiGe": {
+   "printed": "LiGe",
+   "elements": [
+    "Ge",
+    "Li"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaorm",
+    "entry_id": "mp-aaaaaorm-GGA",
+    "spacegroup": "I4_1/a",
+    "nsites": 16,
+    "volume_per_atom_A3": 17.559889684761277,
+    "energy_per_atom_eV": -3.546776
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "GeO2",
+    "GeS2"
+   ]
+  },
+  "HfP": {
+   "printed": "HfP",
+   "elements": [
+    "Hf",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaosv",
+    "entry_id": "mp-aaaaaosv-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 18.08361035429201,
+    "energy_per_atom_eV": -8.97886
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "HfCl4",
+    "HfO2"
+   ]
+  },
+  "Li2HfO3": {
+   "printed": "Li2HfO3",
+   "elements": [
+    "Hf",
+    "Li",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaafyztd",
+    "entry_id": "mp-aaafyztd-GGA",
+    "spacegroup": "Cmmm",
+    "nsites": 6,
+    "volume_per_atom_A3": 10.803879831264174,
+    "energy_per_atom_eV": -7.940228
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.057",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.057",
+   "designs": [
+    "HfO2"
+   ],
+   "item_key": "Li2HfO3_mp-aaafyztd"
+  },
+  "In": {
+   "printed": "In",
+   "elements": [
+    "In"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacpkfu",
+    "entry_id": "mp-aaacpkfu-GGA",
+    "spacegroup": "R-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 27.158292089453283,
+    "energy_per_atom_eV": -2.751684
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "원소 금속",
+   "pre_class": "M",
+   "pre_basis": "원소 금속",
+   "designs": [
+    "In2O3"
+   ]
+  },
+  "Li3LaP2": {
+   "printed": "Li3LaP2",
+   "elements": [
+    "La",
+    "Li",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaamlj",
+    "entry_id": "mp-aaaaamlj-GGA",
+    "spacegroup": "P-3m1",
+    "nsites": 6,
+    "volume_per_atom_A3": 17.82133346734879,
+    "energy_per_atom_eV": -4.592838
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 0.612",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 0.612",
+   "designs": [
+    "La2O3",
+    "LaCl3",
+    "LaF3"
+   ],
+   "item_key": "Li3LaP2_mp-aaaaamlj"
+  },
+  "LiMgP": {
+   "printed": "LiMgP",
+   "elements": [
+    "Li",
+    "Mg",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaacbkx",
+    "entry_id": "mp-aaaacbkx-GGA",
+    "spacegroup": "F-43m",
+    "nsites": 3,
+    "volume_per_atom_A3": 18.147822822835504,
+    "energy_per_atom_eV": -3.736253
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 1.539",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 1.539",
+   "designs": [
+    "Mg3N2",
+    "MgBr2",
+    "MgCl2",
+    "MgF2",
+    "MgI2",
+    "MgS"
+   ],
+   "item_key": "LiMgP_mp-aaaacbkx"
+  },
+  "Mg2PN3": {
+   "printed": "Mg2PN3",
+   "elements": [
+    "Mg",
+    "N",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaafvh",
+    "entry_id": "mp-aaaaafvh-GGA",
+    "spacegroup": "Cmc2_1",
+    "nsites": 12,
+    "volume_per_atom_A3": 11.050706964628093,
+    "energy_per_atom_eV": -6.720306
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.537",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.537)",
+   "designs": [
+    "Mg3N2"
+   ]
+  },
+  "MgO": {
+   "printed": "MgO",
+   "elements": [
+    "Mg",
+    "O"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabwr",
+    "entry_id": "mp-aaaaabwr-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 9.63968913267075,
+    "energy_per_atom_eV": -6.327525
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.429",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.429)",
+   "designs": [
+    "MgO"
+   ]
+  },
+  "Mn2P": {
+   "printed": "Mn2P",
+   "elements": [
+    "Mn",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaactd",
+    "entry_id": "mp-aaaaactd-GGA",
+    "spacegroup": "P-62m",
+    "nsites": 9,
+    "volume_per_atom_A3": 11.624241470953178,
+    "energy_per_atom_eV": -8.426316
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "MnO"
+   ]
+  },
+  "Mo3P": {
+   "printed": "Mo3P",
+   "elements": [
+    "Mo",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaouu",
+    "entry_id": "mp-aaaaaouu-GGA",
+    "spacegroup": "I-42m",
+    "nsites": 16,
+    "volume_per_atom_A3": 14.718763891701538,
+    "energy_per_atom_eV": -9.837471
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "MoO3"
+   ]
+  },
+  "NaCl": {
+   "printed": "NaCl",
+   "elements": [
+    "Cl",
+    "Na"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabhvi",
+    "entry_id": "mp-aaaabhvi-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 23.04807416621846,
+    "energy_per_atom_eV": -3.695148
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 5.004",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 5.004)",
+   "designs": [
+    "Na2O",
+    "Na2S"
+   ]
+  },
+  "NaI": {
+   "printed": "NaI",
+   "elements": [
+    "I",
+    "Na"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabiky",
+    "entry_id": "mp-aaaabiky-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 34.8375610955032,
+    "energy_per_atom_eV": -2.882909
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.569",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 3.569)",
+   "designs": [
+    "NaI"
+   ]
+  },
+  "Nb7P4": {
+   "printed": "Nb7P4",
+   "elements": [
+    "Nb",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabbac",
+    "entry_id": "mp-aaaabbac-GGA",
+    "spacegroup": "C2/m",
+    "nsites": 22,
+    "volume_per_atom_A3": 15.997570744310691,
+    "energy_per_atom_eV": -9.256339
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "Nb2O5"
+   ]
+  },
+  "Nb5P3": {
+   "printed": "Nb5P3",
+   "elements": [
+    "Nb",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabkybn",
+    "entry_id": "mp-aaabkybn-GGA",
+    "spacegroup": "Pnma",
+    "nsites": 64,
+    "volume_per_atom_A3": 15.964534866723008,
+    "energy_per_atom_eV": -9.215326
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "NbCl5"
+   ]
+  },
+  "NdP": {
+   "printed": "NdP",
+   "elements": [
+    "Nd",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaeep",
+    "entry_id": "mp-aaaaaeep-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 25.603330437443162,
+    "energy_per_atom_eV": -6.623108
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "4f 하한 0 < 2.0",
+   "pre_class": "U-gap",
+   "pre_basis": "4f 하한 0 < 2.0",
+   "designs": [
+    "Nd2O3",
+    "NdCl3",
+    "NdF3"
+   ]
+  },
+  "Li5Ni9P7": {
+   "printed": "Li5Ni9P7",
+   "elements": [
+    "Li",
+    "Ni",
+    "P"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacqxqg",
+    "entry_id": "mp-aaacqxqg-GGA",
+    "spacegroup": "P-6",
+    "nsites": 21,
+    "volume_per_atom_A3": 12.20680496446046,
+    "energy_per_atom_eV": -5.372947
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "NiO"
+   ]
+  },
+  "Li3Sb": {
+   "printed": "Li3Sb",
+   "elements": [
+    "Li",
+    "Sb"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaadbu",
+    "entry_id": "mp-aaaaadbu-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 4,
+    "volume_per_atom_A3": 17.65793245965194,
+    "energy_per_atom_eV": -3.143819
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 0.483",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 0.483",
+   "designs": [
+    "Sb2O5",
+    "Sb2S3"
+   ],
+   "item_key": "Li3Sb_mp-aaaaadbu"
+  },
+  "LiScO2": {
+   "printed": "LiScO2",
+   "elements": [
+    "Li",
+    "O",
+    "Sc"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaiqq",
+    "entry_id": "mp-aaaaaiqq-GGA",
+    "spacegroup": "I4_1/amd",
+    "nsites": 8,
+    "volume_per_atom_A3": 10.434587949718953,
+    "energy_per_atom_eV": -7.87895
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.904",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 3.904",
+   "designs": [
+    "Sc2O3"
+   ],
+   "item_key": "LiScO2_mp-aaaaaiqq"
+  },
+  "ScP": {
+   "printed": "ScP",
+   "elements": [
+    "P",
+    "Sc"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaedz",
+    "entry_id": "mp-aaaaaedz-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 18.78872248248092,
+    "energy_per_atom_eV": -7.363763
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "Sc2O3",
+    "ScCl3",
+    "ScF3"
+   ]
+  },
+  "Li4SiO4": {
+   "printed": "Li4SiO4",
+   "elements": [
+    "Li",
+    "O",
+    "Si"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaarjl",
+    "entry_id": "mp-aaaaarjl-GGA",
+    "spacegroup": "P-1",
+    "nsites": 18,
+    "volume_per_atom_A3": 9.420154353185024,
+    "energy_per_atom_eV": -6.3252
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.784",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.784",
+   "designs": [
+    "SiO2"
+   ],
+   "item_key": "Li4SiO4_mp-aaaaarjl"
+  },
+  "Si": {
+   "printed": "Si",
+   "elements": [
+    "Si"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaaft",
+    "entry_id": "mp-aaaaaaft-GGA",
+    "spacegroup": "Fd-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 20.444146424332416,
+    "energy_per_atom_eV": -5.425318
+   },
+   "b2_grade": "narrow",
+   "b2_basis": "MP 갭 0.61",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 0.61)",
+   "designs": [
+    "SiO2",
+    "SiS2"
+   ]
+  },
+  "Sm2O3": {
+   "printed": "Sm2O3",
+   "elements": [
+    "O",
+    "Sm"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaaik",
+    "entry_id": "mp-aaaaaaik-GGA",
+    "spacegroup": "Ia-3",
+    "nsites": 40,
+    "volume_per_atom_A3": 16.635440060021683,
+    "energy_per_atom_eV": -8.718164
+   },
+   "b2_grade": "wide",
+   "b2_basis": "4f 하한 3.782 ≥ 2.0",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (4f 하한 3.782 ≥ 2.0)",
+   "designs": [
+    "Sm2O3"
+   ]
+  },
+  "SmP": {
+   "printed": "SmP",
+   "elements": [
+    "P",
+    "Sm"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabbi",
+    "entry_id": "mp-aaaaabbi-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 24.530003806085166,
+    "energy_per_atom_eV": -6.632186
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "4f 하한 0 < 2.0",
+   "pre_class": "U-gap",
+   "pre_basis": "4f 하한 0 < 2.0",
+   "designs": [
+    "SmCl3"
+   ]
+  },
+  "Li5Sn2": {
+   "printed": "Li5Sn2",
+   "elements": [
+    "Li",
+    "Sn"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabtni",
+    "entry_id": "mp-aaaabtni-GGA",
+    "spacegroup": "R-3m",
+    "nsites": 7,
+    "volume_per_atom_A3": 18.154328135637847,
+    "energy_per_atom_eV": -2.908669
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "SnO2"
+   ]
+  },
+  "LiSn": {
+   "printed": "LiSn",
+   "elements": [
+    "Li",
+    "Sn"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabgjvl",
+    "entry_id": "mp-aaabgjvl-GGA",
+    "spacegroup": "P2/m",
+    "nsites": 6,
+    "volume_per_atom_A3": 20.916125361431487,
+    "energy_per_atom_eV": -3.285114
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "SnS2"
+   ]
+  },
+  "SrS": {
+   "printed": "SrS",
+   "elements": [
+    "S",
+    "Sr"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabpv",
+    "entry_id": "mp-aaaaabpv-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 27.865775507487427,
+    "energy_per_atom_eV": -5.308038
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 2.497",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 2.497)",
+   "designs": [
+    "SrCl2",
+    "SrO"
+   ]
+  },
+  "Ta2P": {
+   "printed": "Ta2P",
+   "elements": [
+    "P",
+    "Ta"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaabhgn",
+    "entry_id": "mp-aaaabhgn-GGA",
+    "spacegroup": "Pnnm",
+    "nsites": 36,
+    "volume_per_atom_A3": 16.045929919778303,
+    "energy_per_atom_eV": -10.444982
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "Ta2O5"
+   ]
+  },
+  "TaP": {
+   "printed": "TaP",
+   "elements": [
+    "P",
+    "Ta"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacithb",
+    "entry_id": "mp-aaacithb-GGA",
+    "spacegroup": "I4_1md",
+    "nsites": 4,
+    "volume_per_atom_A3": 15.903387847202513,
+    "energy_per_atom_eV": -9.574255
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "TaCl5"
+   ]
+  },
+  "Ti7P4": {
+   "printed": "Ti7P4",
+   "elements": [
+    "P",
+    "Ti"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacptyt",
+    "entry_id": "mp-aaacptyt-GGA",
+    "spacegroup": "C2/m",
+    "nsites": 22,
+    "volume_per_atom_A3": 14.981941832478828,
+    "energy_per_atom_eV": -8.12369
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "TiCl4",
+    "TiO2"
+   ]
+  },
+  "TiP": {
+   "printed": "TiP",
+   "elements": [
+    "P",
+    "Ti"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabcl",
+    "entry_id": "mp-aaaaabcl-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 15.51305933784443,
+    "energy_per_atom_eV": -7.836293
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "TiF4"
+   ]
+  },
+  "Li4TiO4": {
+   "printed": "Li4TiO4",
+   "elements": [
+    "Li",
+    "O",
+    "Ti"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaanou",
+    "entry_id": "mp-aaaaanou-GGA",
+    "spacegroup": "Cmcm",
+    "nsites": 18,
+    "volume_per_atom_A3": 10.314845944452658,
+    "energy_per_atom_eV": -6.632326
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.557",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 4.557",
+   "designs": [
+    "TiO2"
+   ],
+   "item_key": "Li4TiO4_mp-aaaaanou"
+  },
+  "V12P7": {
+   "printed": "V12P7",
+   "elements": [
+    "P",
+    "V"
+   ],
+   "recorded": {
+    "material_id": "mp-aaabmyvr",
+    "entry_id": "mp-aaabmyvr-GGA",
+    "spacegroup": "P-6",
+    "nsites": 19,
+    "volume_per_atom_A3": 12.745529263525865,
+    "energy_per_atom_eV": -8.566832
+   },
+   "b2_grade": "undetermined",
+   "b2_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "pre_class": "U-gap",
+   "pre_basis": "+U 전이금속 · Cu 포함 (자성 · +U 의존 · 금속 선언 아님)",
+   "designs": [
+    "V2O5"
+   ]
+  },
+  "W": {
+   "printed": "W",
+   "elements": [
+    "W"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaadn",
+    "entry_id": "mp-aaaaaadn-GGA",
+    "spacegroup": "Im-3m",
+    "nsites": 1,
+    "volume_per_atom_A3": 16.191438398643058,
+    "energy_per_atom_eV": -12.95813
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "원소 금속",
+   "pre_class": "M",
+   "pre_basis": "원소 금속",
+   "designs": [
+    "WO3"
+   ]
+  },
+  "Y2O3": {
+   "printed": "Y2O3",
+   "elements": [
+    "O",
+    "Y"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaadya",
+    "entry_id": "mp-aaaaadya-GGA",
+    "spacegroup": "Ia-3",
+    "nsites": 40,
+    "volume_per_atom_A3": 15.32974480124092,
+    "energy_per_atom_eV": -9.526285
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 4.097",
+   "pre_class": "B0",
+   "pre_basis": "Li 없는 비금속 — Li 운반자가 없다 (MP 갭 4.097)",
+   "designs": [
+    "Y2O3"
+   ]
+  },
+  "YP": {
+   "printed": "YP",
+   "elements": [
+    "P",
+    "Y"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaabmg",
+    "entry_id": "mp-aaaaabmg-GGA",
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 22.90306178178271,
+    "energy_per_atom_eV": -7.565503
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "YCl3",
+    "YF3"
+   ]
+  },
+  "LiZn3": {
+   "printed": "LiZn3",
+   "elements": [
+    "Li",
+    "Zn"
+   ],
+   "recorded": {
+    "material_id": "mp-aaacdnmt",
+    "entry_id": "mp-aaacdnmt-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 14.655778079824131,
+    "energy_per_atom_eV": -1.593074
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "음이온 없는 금속간 (합금)",
+   "pre_class": "M",
+   "pre_basis": "음이온 없는 금속간 (합금)",
+   "designs": [
+    "ZnO"
+   ]
+  },
+  "ZrP": {
+   "printed": "ZrP",
+   "elements": [
+    "P",
+    "Zr"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaquj",
+    "entry_id": "mp-aaaaaquj-GGA",
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 18.799215642836373,
+    "energy_per_atom_eV": -8.354605
+   },
+   "b2_grade": "metallic",
+   "b2_basis": "MP 갭 0 < 0.1",
+   "pre_class": "M",
+   "pre_basis": "MP 갭 0 < 0.1",
+   "designs": [
+    "ZrBr4",
+    "ZrCl4",
+    "ZrF4",
+    "ZrO2"
+   ]
+  },
+  "Li6Zr2O7": {
+   "printed": "Li6Zr2O7",
+   "elements": [
+    "Li",
+    "O",
+    "Zr"
+   ],
+   "recorded": {
+    "material_id": "mp-aaaaaiak",
+    "entry_id": "mp-aaaaaiak-GGA",
+    "spacegroup": "C2/c",
+    "nsites": 30,
+    "volume_per_atom_A3": 10.837167413492597,
+    "energy_per_atom_eV": -7.077727
+   },
+   "b2_grade": "wide",
+   "b2_basis": "MP 갭 3.944",
+   "pre_class": "needs_structure",
+   "pre_basis": "MP 갭 3.944",
+   "designs": [
+    "ZrO2"
+   ],
+   "item_key": "Li6Zr2O7_mp-aaaaaiak"
+  }
+ },
+ "product_counts_pre": {
+  "needs_structure": 21,
+  "M": 19,
+  "B0": 13,
+  "U-gap": 11
+ },
+ "fetch_plan": [
+  {
+   "key": "Li2HfO3_mp-aaafyztd",
+   "formula": "Li2HfO3",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Hf",
+    "Li",
+    "O"
+   ],
+   "request": {
+    "material_id": "mp-aaafyztd",
+    "entry_id": "mp-aaafyztd-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Cmmm",
+    "nsites": 6,
+    "volume_per_atom_A3": 10.803879831264174,
+    "energy_per_atom_eV": -7.940228
+   }
+  },
+  {
+   "key": "Li2O_mp-aaaaacxk",
+   "formula": "Li2O",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "O"
+   ],
+   "request": {
+    "material_id": "mp-aaaaacxk",
+    "entry_id": "mp-aaaaacxk-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 8.42660622922699,
+    "energy_per_atom_eV": -4.983533
+   }
+  },
+  {
+   "key": "Li2S_mp-aaaaabsj",
+   "formula": "Li2S",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "chemsys": [
+    "Li",
+    "S"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabsj",
+    "entry_id": "mp-aaaaabsj-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 15.606913934790134,
+    "energy_per_atom_eV": -4.155201
+   }
+  },
+  {
+   "key": "Li3As_mp-aaaaabdd",
+   "formula": "Li3As",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "As",
+    "Li"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabdd",
+    "entry_id": "mp-aaaaabdd-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 16.190288908621913,
+    "energy_per_atom_eV": -3.30835
+   }
+  },
+  {
+   "key": "Li3BO3_mp-aaaabojb",
+   "formula": "Li3BO3",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "B",
+    "Li",
+    "O"
+   ],
+   "request": {
+    "material_id": "mp-aaaabojb",
+    "entry_id": "mp-aaaabojb-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P2_1/c",
+    "nsites": 28,
+    "volume_per_atom_A3": 9.030670383253042,
+    "energy_per_atom_eV": -6.448305
+   }
+  },
+  {
+   "key": "Li3LaP2_mp-aaaaamlj",
+   "formula": "Li3LaP2",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "La",
+    "Li",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaaaamlj",
+    "entry_id": "mp-aaaaamlj-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-3m1",
+    "nsites": 6,
+    "volume_per_atom_A3": 17.82133346734879,
+    "energy_per_atom_eV": -4.592838
+   }
+  },
+  {
+   "key": "Li3N_mp-aaaaadip",
+   "formula": "Li3N",
+   "roles": [
+    "ref"
+   ],
+   "chemsys": [
+    "Li",
+    "N"
+   ],
+   "request": {
+    "material_id": "mp-aaaaadip",
+    "entry_id": "mp-aaaaadip-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6/mmm",
+    "nsites": 4,
+    "volume_per_atom_A3": 11.220641707299489,
+    "energy_per_atom_eV": -3.972608
+   }
+  },
+  {
+   "key": "Li3PO4_mp-aaaaauhx",
+   "formula": "Li3PO4",
+   "roles": [
+    "ref"
+   ],
+   "chemsys": [
+    "Li",
+    "O",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaaaauhx",
+    "entry_id": "mp-aaaaauhx-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pmn2_1",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.063729290528228,
+    "energy_per_atom_eV": -6.619987
+   }
+  },
+  {
+   "key": "Li3P_mp-aaaaabci",
+   "formula": "Li3P",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabci",
+    "entry_id": "mp-aaaaabci-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 14.704848107620249,
+    "energy_per_atom_eV": -3.481591
+   }
+  },
+  {
+   "key": "Li3Sb_mp-aaaaadbu",
+   "formula": "Li3Sb",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "Sb"
+   ],
+   "request": {
+    "material_id": "mp-aaaaadbu",
+    "entry_id": "mp-aaaaadbu-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 4,
+    "volume_per_atom_A3": 17.65793245965194,
+    "energy_per_atom_eV": -3.143819
+   }
+  },
+  {
+   "key": "Li4SiO4_mp-aaaaarjl",
+   "formula": "Li4SiO4",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "O",
+    "Si"
+   ],
+   "request": {
+    "material_id": "mp-aaaaarjl",
+    "entry_id": "mp-aaaaarjl-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-1",
+    "nsites": 18,
+    "volume_per_atom_A3": 9.420154353185024,
+    "energy_per_atom_eV": -6.3252
+   }
+  },
+  {
+   "key": "Li4TiO4_mp-aaaaanou",
+   "formula": "Li4TiO4",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "O",
+    "Ti"
+   ],
+   "request": {
+    "material_id": "mp-aaaaanou",
+    "entry_id": "mp-aaaaanou-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Cmcm",
+    "nsites": 18,
+    "volume_per_atom_A3": 10.314845944452658,
+    "energy_per_atom_eV": -6.632326
+   }
+  },
+  {
+   "key": "Li6PS5Cl_mp-aaacebzk",
+   "formula": "Li6PS5Cl",
+   "roles": [
+    "ref"
+   ],
+   "chemsys": [
+    "Cl",
+    "Li",
+    "P",
+    "S"
+   ],
+   "request": {
+    "material_id": "mp-aaacebzk",
+    "entry_id": "mp-aaacebzk-GGA"
+   },
+   "recorded": {
+    "spacegroup": "F-43m",
+    "nsites": 13,
+    "volume_per_atom_A3": 20.88874630963994,
+    "energy_per_atom_eV": -4.351718
+   }
+  },
+  {
+   "key": "Li6Zr2O7_mp-aaaaaiak",
+   "formula": "Li6Zr2O7",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "O",
+    "Zr"
+   ],
+   "request": {
+    "material_id": "mp-aaaaaiak",
+    "entry_id": "mp-aaaaaiak-GGA"
+   },
+   "recorded": {
+    "spacegroup": "C2/c",
+    "nsites": 30,
+    "volume_per_atom_A3": 10.837167413492597,
+    "energy_per_atom_eV": -7.077727
+   }
+  },
+  {
+   "key": "Li7PN4_mp-aaaaavtw",
+   "formula": "Li7PN4",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "N",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaaaavtw",
+    "entry_id": "mp-aaaaavtw-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-43n",
+    "nsites": 96,
+    "volume_per_atom_A3": 8.65848458042892,
+    "energy_per_atom_eV": -5.178079
+   }
+  },
+  {
+   "key": "LiAlO2_mp-aaaaafbv",
+   "formula": "LiAlO2",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Al",
+    "Li",
+    "O"
+   ],
+   "request": {
+    "material_id": "mp-aaaaafbv",
+    "entry_id": "mp-aaaaafbv-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P4_12_12",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.816471437540583,
+    "energy_per_atom_eV": -6.970488
+   }
+  },
+  {
+   "key": "LiBr_mp-aaacdofg",
+   "formula": "LiBr",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Br",
+    "Li"
+   ],
+   "request": {
+    "material_id": "mp-aaacdofg",
+    "entry_id": "mp-aaacdofg-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 25.855724220937113,
+    "energy_per_atom_eV": -3.608829
+   }
+  },
+  {
+   "key": "LiCaP_mp-aaacqxoi",
+   "formula": "LiCaP",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Ca",
+    "Li",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaacqxoi",
+    "entry_id": "mp-aaacqxoi-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pnma",
+    "nsites": 12,
+    "volume_per_atom_A3": 19.349795179187975,
+    "energy_per_atom_eV": -4.142308
+   }
+  },
+  {
+   "key": "LiCl_mp-aaacpllf",
+   "formula": "LiCl",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Cl",
+    "Li"
+   ],
+   "request": {
+    "material_id": "mp-aaacpllf",
+    "entry_id": "mp-aaacpllf-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 21.20250239958806,
+    "energy_per_atom_eV": -4.015654
+   }
+  },
+  {
+   "key": "LiF_mp-aaaaabru",
+   "formula": "LiF",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "chemsys": [
+    "F",
+    "Li"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabru",
+    "entry_id": "mp-aaaaabru-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 8.5110809315469,
+    "energy_per_atom_eV": -5.076146
+   }
+  },
+  {
+   "key": "LiGdO2_mp-aaaabfom",
+   "formula": "LiGdO2",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Gd",
+    "Li",
+    "O"
+   ],
+   "request": {
+    "material_id": "mp-aaaabfom",
+    "entry_id": "mp-aaaabfom-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pnma",
+    "nsites": 16,
+    "volume_per_atom_A3": 13.20309629340198,
+    "energy_per_atom_eV": -9.684084
+   }
+  },
+  {
+   "key": "LiI_mp-aaabgmpb",
+   "formula": "LiI",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "I",
+    "Li"
+   ],
+   "request": {
+    "material_id": "mp-aaabgmpb",
+    "entry_id": "mp-aaabgmpb-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 33.509575677593645,
+    "energy_per_atom_eV": -3.138792
+   }
+  },
+  {
+   "key": "LiMgP_mp-aaaacbkx",
+   "formula": "LiMgP",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "Mg",
+    "P"
+   ],
+   "request": {
+    "material_id": "mp-aaaacbkx",
+    "entry_id": "mp-aaaacbkx-GGA"
+   },
+   "recorded": {
+    "spacegroup": "F-43m",
+    "nsites": 3,
+    "volume_per_atom_A3": 18.147822822835504,
+    "energy_per_atom_eV": -3.736253
+   }
+  },
+  {
+   "key": "LiScO2_mp-aaaaaiqq",
+   "formula": "LiScO2",
+   "roles": [
+    "product"
+   ],
+   "chemsys": [
+    "Li",
+    "O",
+    "Sc"
+   ],
+   "request": {
+    "material_id": "mp-aaaaaiqq",
+    "entry_id": "mp-aaaaaiqq-GGA"
+   },
+   "recorded": {
+    "spacegroup": "I4_1/amd",
+    "nsites": 8,
+    "volume_per_atom_A3": 10.434587949718953,
+    "energy_per_atom_eV": -7.87895
+   }
+  },
+  {
+   "key": null,
+   "formula": "LiCl",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "chemsys": [
+    "Cl",
+    "Li"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null
+  },
+  {
+   "key": null,
+   "formula": "LiBr",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "chemsys": [
+    "Br",
+    "Li"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null
+  },
+  {
+   "key": null,
+   "formula": "LiI",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "chemsys": [
+    "I",
+    "Li"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null
+  }
+ ],
+ "halide_rocksalt": {
+  "LiCl": null,
+  "LiBr": null,
+  "LiI": null
+ },
+ "bundle2_sources": {
+  "closed": {
+   "path": "db/properties/cascade_axes_bundle2_closed_2026_11_11.json",
+   "sha256": "0888330c2675d76b955c86e4e5767e268c6b566ad5fc75ffb6ed6b7ff7cac599"
+  },
+  "readout": {
+   "path": "db/properties/cascade_axes_bundle2_readout_2026_11_11.json",
+   "sha256": "877401dffdd08592321e52e6bcb0fc44bfdcafd34f973f0b00cc6da85254bd99"
+  },
+  "raw_SHA256SUMS": {
+   "path": "db/raw/cascade_axes_bundle2_2026_11_11/SHA256SUMS",
+   "sha256": "cd52783c8b3a9743039a2620e5ba38df1ee5ec9019550314fec3bd1c15cb14ef"
+  }
+ },
+ "tools_sha256": {
+  "tools/cascade/product_bvse_bvlain.py": "a9cd0600cac3c30533ab213649e903d0c923060e0ba5a2e449b112529d777a68",
+  "tools/cascade/analyze_cathode_reactivity.py#B3C": "f220c90db6e4539ce42c930487b98b898405eb32e98b295a97b9e6a53505710d",
+  "tools/oxidation/interface_reactivity_v2.py": "36b8091b3a9adc09c867a4b527594b5d693bb2e1332d904d6bc758d4d15e0625"
+ },
+ "order": "① 구조 받기 (기준 물질 + 지도를 그릴 산물 + 할라이드 암염 판 · 한 실행) → ② 기준 물질만 bvlain (G6 셀 대조 포함) → G3 판정 · τ · τ± 계산 → τ 기록 해시 → ③ 산물 bvlain (러너가 τ 기록 해시를 확인해야 시작 · τ 기록 전에 돈 산물 실행은 버린다) → ④ 판독"
+}

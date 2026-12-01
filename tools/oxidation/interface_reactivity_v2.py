@@ -32,6 +32,11 @@ cascade 묶음 2 (2026-11-10 · 카드 db/properties/cascade_axes_bundle2_estima
   --closed_repro NEW.jsonl … --closed_repro_ref OLD.jsonl … : G3b 대조기 (최소 kink 반응식 · x* · dE · Composition 계수 사전).
   ⛔ 이 둘이 못 하는 것: ΔV/V · 등급 · 순위를 내지 않는다 (판독기 몫) · 구조 없는 엔트리의 부피를 추측하지 않는다 ·
      kink 목록 · 부피는 G3b 대상이 아니다 (최소 kink 만) · pymatgen 없이는 둘 다 안 돈다 (selftest 도 그 부분은 불통과로 센다).
+
+cascade 묶음 3C (2026-12-01 · 카드 db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json §3b 순서_봉인 ①)
+  --fetch_structures --seal SEAL --seal_sha256 H --out_dir DIR : 기준 물질 · 지도용 산물 · 할라이드 암염 판 구조를 한 실행에 받는다
+      (mp_api · get_entries_in_chemsys + GGA_GGA+U · entry_volume_record 로 묶음 2 기록과 대조 · 구조 JSON + CIF + fetch_log.json).
+  --selftest_fetch3c : 그 부분 selftest 만 (가짜 MP 대리 · 토이 엔트리). ⛔ 못 하는 것은 그 절 머리 주석.
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -1508,6 +1513,7 @@ def _selftest():
     chk(_vga["G0_reproduce"]["tol"] == 0.002 and _vga["tol"] == 0.0010,
         "[양성] GA — G0 허용폭은 reproduce_check 에서 읽고 · GA 문턱은 x002 G2 문턱 0.0010 이다")
     _selftest_bundle2(chk)
+    _selftest_fetch3c(chk)
 
     print("selftest PASS" if ok else "selftest FAIL")
     return 0 if ok else 1
@@ -3275,6 +3281,403 @@ def dopant_fate(csv_path, dopant="Nd"):
                   "Cl·S 가 없어 이 채널들을 볼 수 없었다.")}
 
 
+# ══════════════════════════════════════════════════════════════════════════════════════════════════
+# cascade 묶음 3C 구조 받기 (2026-12-01 · 카드 db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json §3b 순서_봉인 ① ·
+#   결정 D-2026-12-01-cascade-bundle3c-space · 도구 사다리 '구조 받기는 기록기에 --fetch_structures 를 더한다')
+#   --fetch_structures --seal <봉인 1 단계> --seal_sha256 <해시> --out_dir db/raw/cascade_axes_bundle3c_<날짜>
+#   기준 물질 다섯 · 지도를 그릴 (구조가 필요한) 산물 · LiCl · LiBr · LiI 암염 판 (같은 MP 판 · GGA_GGA+U · 공간군 225 · 에너지 최저) 을
+#   **한 실행**에 받는다 — 묶음 2 와 같은 호출 (get_entries_in_chemsys + thermo_types GGA_GGA+U) · 같은 부피 · 공간군 함수
+#   (entry_volume_record · symprec 0.1) 로 묶음 2 기록과 대조한다.
+#   ⛔ 못 하는 것: bvlain · 산화수 · 류 판정을 하지 않는다 (러너 --classify 몫) · 구조를 고치지 않는다 · 산물의 대조 실패는 U-struct 로
+#      적기만 한다 (기준 물질 · 암염 판 · 카드와의 불일치는 거부) · urllib 길이 없다 (mp_api 만 — CLAUDE.md: 기본 UA 는 Cloudflare 403 ·
+#      키 문제로 읽지 말 것) · 이어 받기 없음 (출력 폴더에 fetch_log.json 이 있으면 거부 — 한 실행).
+# ══════════════════════════════════════════════════════════════════════════════════════════════════
+B3C_FETCH_SCHEMA = "cascade_bundle3c_fetch/v1"
+B3C_VOL_RTOL = 0.005          # 카드 §2 ⑤ '원자 부피가 기록과 0.5 % 넘게 다름'
+B3C_SG_ID_SYMPREC = 0.1       # 묶음 2 기록 (entry_volume_record) 과 같은 판정
+B3C_THERMO = ["GGA_GGA+U"]
+
+
+def _b3c_runner():
+    """tools/cascade/product_bvse_bvlain.py (카드 상수 · 해시 · 카드 파서 — 순수 함수만 쓴다)."""
+    cd = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cascade")
+    if cd not in sys.path:
+        sys.path.insert(0, cd)
+    import importlib
+    return importlib.import_module("product_bvse_bvlain")
+
+
+def _b3c_client(key):
+    from mp_api.client import MPRester
+    return MPRester(key)
+
+
+def _b3c_sg(st, symprec):
+    from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
+    a = SpacegroupAnalyzer(st, symprec=symprec)
+    return a.get_space_group_symbol(), int(a.get_space_group_number())
+
+
+def b3c_fetch(seal_path, seal_sha, out_dir, client=None, card_path=None, ledger_path=None, card_refs=None):
+    """카드 §3b ① — (기록, rc). rc 0 = 다 받음 · 2 = 거부 (기록에 refused · ok 거짓). client = MP 대리 (selftest 는 가짜)."""
+    B = _b3c_runner()
+    from pathlib import Path as _P
+    out_dir = _P(out_dir)
+    log = {"schema": B3C_FETCH_SCHEMA, "tool": "tools/oxidation/interface_reactivity_v2.py --fetch_structures",
+           "tool_sha256": B.sha256_file(os.path.abspath(__file__)), "seal": {"path": str(seal_path), "sha256": seal_sha},
+           "started_utc": B.utc_now(), "host": __import__("platform").node(), "python": sys.executable,
+           "thermo_types": B3C_THERMO, "items": [], "refused": [], "ok": False}
+    for mod in ("pymatgen", "mp_api"):
+        try:
+            from importlib.metadata import version as _v
+            log[mod] = _v(mod)
+        except Exception:
+            log[mod] = None
+    if (out_dir / "fetch_log.json").exists():
+        return {**log, "refused": ["fetch_log.json 이 이미 있다 — 구조 받기는 한 실행이다 (이어 받기 없음)"]}, 2
+    try:
+        raw = _P(seal_path).read_bytes()
+    except OSError as ex:
+        return {**log, "refused": [f"봉인 기록을 못 읽는다 ({ex})"]}, 2
+    if B.sha256_bytes(raw) != seal_sha:
+        return {**log, "refused": [f"봉인 기록 sha256 {B.sha256_bytes(raw)} ≠ 받은 값"]}, 2
+    seal = json.loads(raw.decode("utf-8"))
+    ref = []
+    if seal.get("stage") != "stage1":
+        ref.append(f"봉인 기록이 1 단계 판이 아니다 (stage {seal.get('stage')})")
+    cp = _P(card_path or B.CARD)
+    ct = cp.read_text(encoding="utf-8") if cp.is_file() else ""
+    log["card_sha256"] = B.sha256_bytes(ct.encode("utf-8"))
+    if log["card_sha256"] != (seal.get("card") or {}).get("sha256"):
+        ref.append("카드 sha256 ≠ 봉인 (카드가 바뀌었다)")
+    miss = B.card_check(ct)
+    if miss:
+        ref.append(f"카드에 없는 설정 조각 {miss[:3]}")
+    if card_refs is None:
+        card_refs, rp = B.parse_card_refs(json.loads(ct)) if ct else ([], ["카드 없음"])
+        ref += rp
+    seal_refs = [(r["name"], r["group"], r["mp_id"], r["spacegroup"], r.get("nsites_card")) for r in seal.get("refs") or []]
+    if seal_refs != [(r["name"], r["group"], r["mp_id"], r["spacegroup"], r.get("nsites_card")) for r in card_refs]:
+        ref.append("봉인의 기준 물질 (이름 · 무리 · mp-id · 공간군 · 자리 수) ≠ 카드 §4 G3")
+    try:
+        d = json.loads(_P(ledger_path or B.LEDGER).read_text(encoding="utf-8"))
+        x = [y for y in d.get("decisions", []) if y.get("id") == B.DECISION]
+        if not (len(x) == 1 and x[0].get("decision_state") == "active" and x[0].get("card") == B.CARD_REL):
+            ref.append(f"결정 {B.DECISION} 이 active 가 아니거나 카드가 다르다")
+    except (OSError, ValueError):
+        ref.append("결정 원장을 못 읽는다")
+    plan = seal.get("fetch_plan") or []
+    if not plan:
+        ref.append("봉인에 받기 계획 (fetch_plan) 이 없다")
+    if ref:
+        return {**log, "refused": ref}, 2
+    if client is None:
+        key = os.environ.get("MP_API_KEY") or os.environ.get("PMG_MAPI_KEY")
+        if not key:
+            return {**log, "refused": ["MP_API_KEY 가 환경에 없다"]}, 2
+        client = _b3c_client(key)
+    by_role = {r["name"]: r for r in card_refs}
+    try:
+        log["mp_db_version_before"] = client.get_database_version()
+        cache, sgc = {}, {}
+
+        def entries(chemsys):
+            k = tuple(sorted(chemsys))
+            if k not in cache:
+                cache[k] = list(client.get_entries_in_chemsys(list(k), additional_criteria={"thermo_types": B3C_THERMO}))
+            return cache[k]
+        (out_dir / "structures").mkdir(parents=True, exist_ok=True)
+        for it in plan:
+            roles, f = list(it["roles"]), it["formula"]
+            row = {"key": it.get("key"), "formula": f, "roles": roles, "request": it.get("request"), "recorded": it.get("recorded"),
+                   "why": [], "verdict": None}
+            es = entries(it["chemsys"])
+            if "halide_rocksalt" in roles:
+                cand = []
+                for e in es:
+                    if e.composition.reduced_formula != f or getattr(e, "structure", None) is None:
+                        continue
+                    sym, num = _b3c_sg(e.structure, B3C_SG_ID_SYMPREC)
+                    if num == 225:
+                        cand.append((float(e.energy_per_atom), _entry_id(e), e))
+                cand.sort(key=lambda t: (t[0], t[1]))
+                row["rocksalt_candidates"] = [{"entry_id": c[1], "energy_per_atom_eV": round(c[0], 6)} for c in cand]
+                if not cand:
+                    log["refused"].append(f"{f}: 같은 MP 판에 공간군 225 (Fm-3m) 엔트리가 없다 (암염 판 · 카드 개정 1 의 3)")
+                    log["items"].append({**row, "verdict": "refused"})
+                    continue
+                e = cand[0][2]
+                row["selection_rule"] = "reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저 (같으면 entry_id 순)"
+            else:
+                rq = it["request"]
+                hit = [e for e in es if _entry_id(e) == rq["entry_id"]]
+                if not hit:
+                    hit = [e for e in es if str((getattr(e, "data", None) or {}).get("material_id")) == rq["material_id"]]
+                if not hit:
+                    new = None
+                    try:
+                        docs = client.materials.search(material_ids=[rq["material_id"]], fields=["material_id"])
+                        new = str(getattr(docs[0], "material_id", None) or docs[0]["material_id"]) if docs else None
+                    except Exception as ex:  # noqa: BLE001 — 못 받은 것을 사유로 남긴다
+                        row["why"].append(f"materials.search 실패 ({type(ex).__name__})")
+                    if new and new != rq["material_id"]:
+                        row["id_migrated_to"] = new
+                        hit = [e for e in es if str((getattr(e, "data", None) or {}).get("material_id")) == new]
+                if len(hit) != 1:
+                    row["why"].append(f"기록된 엔트리를 하나로 못 찾는다 ({len(hit)} 개)")
+                    row["verdict"] = "U-struct"
+                    if "ref" in roles:
+                        log["refused"].append(f"기준 물질 {f}: 기록된 엔트리를 못 받는다")
+                    log["items"].append(row)
+                    continue
+                e = hit[0]
+            st = e.structure
+            vr, w = entry_volume_record(e, sgc)
+            if w:
+                row["why"].append(w)
+                row["verdict"] = "U-struct"
+                if "ref" in roles or "halide_rocksalt" in roles:
+                    log["refused"].append(f"{f}: {w}")
+                log["items"].append(row)
+                continue
+            sym, num = _b3c_sg(st, B3C_SG_ID_SYMPREC)
+            sym2, num2 = _b3c_sg(st, 0.01)
+            mid = vr["material_id"]
+            row["returned"] = {"material_id": mid, "entry_id": vr["entry_id"]}
+            row["id_changed"] = bool(it.get("request") and (it["request"].get("material_id") != mid or it["request"].get("entry_id") != vr["entry_id"]))
+            row["fetched"] = {"reduced_formula": vr["phase"], "spacegroup": vr["spacegroup"], "spacegroup_number": num,
+                              "spacegroup_symprec_0.01": sym2, "nsites": vr["nsites"], "volume_per_atom_A3": vr["volume_per_atom_A3"],
+                              "energy_per_atom_eV": vr["energy_per_atom_eV"], "is_ordered": bool(st.is_ordered)}
+            chk = {"formula": vr["phase"] == f}
+            rec = it.get("recorded")
+            if rec:
+                rel = abs(vr["volume_per_atom_A3"] - rec["volume_per_atom_A3"]) / rec["volume_per_atom_A3"]
+                chk.update(spacegroup=vr["spacegroup"] == rec["spacegroup"], nsites=vr["nsites"] == rec["nsites"],
+                           volume_rel_diff=rel, volume=rel <= B3C_VOL_RTOL + 1e-12)
+            if "ref" in roles:
+                cr = by_role.get(f) or {}
+                chk.update(card_mp_id=(it["request"] or {}).get("material_id") == cr.get("mp_id"), card_spacegroup=vr["spacegroup"] == cr.get("spacegroup"),
+                           card_nsites=cr.get("nsites_card") in (None, vr["nsites"]))
+            if "halide_rocksalt" in roles:
+                chk.update(spacegroup_225=num == 225)
+            row["checks"] = chk
+            bad = [k for k, v in chk.items() if v is False]
+            row["why"] += [f"대조 실패 {bad}"] if bad else []
+            row["verdict"] = "ok" if not bad else "U-struct"
+            if bad and ("ref" in roles or "halide_rocksalt" in roles):
+                log["refused"].append(f"{f} ({'기준 물질' if 'ref' in roles else '암염 판'}): 카드 · 기록과 다르다 {bad}")
+            if row["key"] is None:
+                row["key"] = f"{f}_{mid}_rocksalt"
+            jp = out_dir / "structures" / f"{row['key']}.json"
+            jraw = json.dumps(st.as_dict(), sort_keys=True, separators=(",", ":")).encode("utf-8")
+            jp.write_bytes(jraw)
+            from pymatgen.io.cif import CifWriter
+            cpath = out_dir / "structures" / f"{row['key']}.cif"
+            CifWriter(st).write_file(str(cpath))
+            row["files"] = {"json": f"structures/{row['key']}.json", "json_sha256": B.sha256_bytes(jraw),
+                            "cif": f"structures/{row['key']}.cif", "cif_sha256": B.sha256_file(cpath)}
+            row["structure_sha256"] = row["files"]["json_sha256"]
+            log["items"].append(row)
+        log["mp_db_version_after"] = client.get_database_version()
+    except Exception as ex:  # noqa: BLE001 — MP 오류는 거부로 남긴다 (403 은 UA · Cloudflare 일 수 있다 — CLAUDE.md)
+        log["refused"].append(f"MP 조회 실패 ({type(ex).__name__}: {str(ex)[:160]}) — 403 이면 키가 아니라 UA (Cloudflare) 를 먼저 의심")
+    b, a = log.get("mp_db_version_before"), log.get("mp_db_version_after")
+    log["same_mp_version"] = b is not None and b == a
+    if not log["same_mp_version"] and "mp_db_version_after" in log:
+        log["refused"].append(f"MP 판이 받는 동안 바뀌었다 ({b} → {a})")
+    log["mp_version_equals_bundle2"] = b == "2026.09.28"
+    log["finished_utc"] = B.utc_now()
+    cnt = {}
+    for r in log["items"]:
+        cnt[r.get("verdict")] = cnt.get(r.get("verdict"), 0) + 1
+    log["verdict_counts"] = cnt
+    log["ok"] = not log["refused"]
+    return log, (0 if log["ok"] else 2)
+
+
+def b3c_fetch_main(a):
+    from pathlib import Path as _P
+    if not (a.seal and a.seal_sha256 and a.out_dir):
+        print("⛔ --fetch_structures 는 --seal · --seal_sha256 · --out_dir 가 있어야 한다")
+        return 2
+    B = _b3c_runner()
+    out = _P(a.out_dir)
+    log, rc = b3c_fetch(a.seal, a.seal_sha256, out)
+    if rc != 0 and not out.is_dir():
+        print("⛔ 거부 — " + "; ".join(log["refused"]))
+        return rc
+    out.mkdir(parents=True, exist_ok=True)
+    if not (out / "fetch_log.json").exists():
+        (out / "fetch_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    B.write_sums(out)
+    print(f"구조 받기 {'⭕' if log['ok'] else '⛔'} · 항목 {len(log['items'])} · 판정 {log.get('verdict_counts')} · MP 판 "
+          f"{log.get('mp_db_version_before')} → {log.get('mp_db_version_after')} · fetch_log sha256 {B.sha256_file(out / 'fetch_log.json')}")
+    for x in log["refused"][:10]:
+        print("   ⛔", x)
+    return rc
+
+
+def _selftest_fetch3c(chk):
+    """묶음 3C 구조 받기 — 가짜 MP 대리 (토이 엔트리 · MP 조회 없음) 로 양성 · 음성."""
+    import tempfile
+    from pathlib import Path as _P
+    try:
+        from pymatgen.core import Lattice, Structure
+        try:
+            from pymatgen.core.entries import ComputedStructureEntry
+        except ImportError:
+            from pymatgen.entries.computed_entries import ComputedStructureEntry
+    except ImportError:
+        chk(False, "[전제] 묶음 3C 구조 받기 시험은 pymatgen 이 있어야 돈다 — 안 돈 것은 통과가 아니다")
+        return
+    B = _b3c_runner()
+
+    def rocksalt(a, A="Li", X="F"):
+        return Structure.from_spacegroup("Fm-3m", Lattice.cubic(a), [A, X], [[0, 0, 0], [.5, .5, .5]]).get_primitive_structure()
+
+    def antifluorite(a):
+        return Structure.from_spacegroup("Fm-3m", Lattice.cubic(a), ["O", "Li"], [[0, 0, 0], [.25, .25, .25]]).get_primitive_structure()
+
+    def li3n(a=3.6, c=3.9):
+        return Structure(Lattice.hexagonal(a, c), ["N", "Li", "Li", "Li"], [[0, 0, 0], [0, 0, .5], [1 / 3, 2 / 3, 0], [2 / 3, 1 / 3, 0]])
+
+    def wurtzite(a=3.9, c=6.3, X="Cl"):
+        return Structure.from_spacegroup("P6_3mc", Lattice.hexagonal(a, c), ["Li", X], [[1 / 3, 2 / 3, 0], [1 / 3, 2 / 3, .38]])
+
+    def ent(st, mid, e_pa):
+        return ComputedStructureEntry(st, e_pa * len(st), entry_id=f"{mid}-GGA", data={"material_id": mid})
+
+    def vrec(e):
+        v, _ = entry_volume_record(e)
+        return {k: v[k] for k in ("spacegroup", "nsites", "volume_per_atom_A3", "energy_per_atom_eV")}
+
+    E = {"refF": ent(antifluorite(4.6), "toy-2", -4.0), "refP": ent(rocksalt(4.0), "toy-1", -4.5), "p3n": ent(li3n(), "toy-new-3", -3.0),
+         "hull": ent(wurtzite(), "toy-4", -4.10), "rs_hi": ent(rocksalt(5.1, X="Cl"), "toy-5", -4.05),
+         "rs_lo": ent(rocksalt(5.2, X="Cl"), "toy-6", -4.08), "pv": ent(rocksalt(4.2, A="Li", X="F"), "toy-7", -4.4)}
+    E["pv"] = ent(rocksalt(4.2), "toy-7", -4.4)
+
+    class Fake:
+        def __init__(self, ents, versions=("2026.09.28", "2026.09.28"), migrate=None):
+            self.ents, self.v, self.mig = list(ents), list(versions), migrate or {}
+            self.materials = self
+
+        def get_database_version(self):
+            return self.v.pop(0) if len(self.v) > 1 else self.v[0]
+
+        def get_entries_in_chemsys(self, els, additional_criteria=None):
+            assert additional_criteria == {"thermo_types": B3C_THERMO}
+            return [e for e in self.ents if {x.symbol for x in e.composition.elements} <= set(els)]
+
+        def search(self, material_ids=None, fields=None):
+            return [{"material_id": self.mig[m]} for m in material_ids or [] if m in self.mig]
+    cref = [{"name": "Li2O", "group": "F", "mp_id": "toy-2", "spacegroup": "Fm-3m", "nsites_card": 3},
+            {"name": "LiF", "group": "P", "mp_id": "toy-1", "spacegroup": "Fm-3m", "nsites_card": None}]
+    pv_rec = vrec(E["pv"])
+    pv_rec["volume_per_atom_A3"] *= 1.01
+
+    def plan():
+        return [{"key": "Li2O_toy-2", "formula": "Li2O", "roles": ["ref"], "chemsys": ["Li", "O"],
+                 "request": {"material_id": "toy-2", "entry_id": "toy-2-GGA"}, "recorded": vrec(E["refF"])},
+                {"key": "LiF_toy-1", "formula": "LiF", "roles": ["product", "ref"], "chemsys": ["F", "Li"],
+                 "request": {"material_id": "toy-1", "entry_id": "toy-1-GGA"}, "recorded": vrec(E["refP"])},
+                {"key": "Li3N_toy-old-3", "formula": "Li3N", "roles": ["product"], "chemsys": ["Li", "N"],
+                 "request": {"material_id": "toy-old-3", "entry_id": "toy-old-3-GGA"}, "recorded": vrec(E["p3n"])},
+                {"key": "LiF_toy-7", "formula": "LiF", "roles": ["product"], "chemsys": ["F", "Li"],
+                 "request": {"material_id": "toy-7", "entry_id": "toy-7-GGA"}, "recorded": pv_rec},
+                {"key": None, "formula": "LiCl", "roles": ["halide_rocksalt"], "chemsys": ["Cl", "Li"], "request": {"spacegroup_number": 225},
+                 "recorded": None}]
+
+    def world(td, seal_mut=None, ledger_state="active"):
+        td = _P(td)
+        ct = B.CARD.read_text(encoding="utf-8")
+        seal = {"stage": "stage1", "card": {"sha256": B.sha256_bytes(ct.encode("utf-8"))}, "refs": json.loads(json.dumps(cref)),
+                "fetch_plan": plan()}
+        if seal_mut:
+            seal_mut(seal)
+        sp = td / "seal.json"
+        sp.write_text(json.dumps(seal), encoding="utf-8")
+        lp = td / "dec.json"
+        lp.write_text(json.dumps({"decisions": [{"id": B.DECISION, "decision_state": ledger_state, "card": B.CARD_REL}]}), encoding="utf-8")
+        return sp, B.sha256_file(sp), lp, td / "out"
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(E.values(), migrate={"toy-old-3": "toy-new-3"}), ledger_path=lp, card_refs=cref)
+        it = {r["key"]: r for r in log["items"]}
+        rs = [r for r in log["items"] if "halide_rocksalt" in r["roles"]]
+        chk(rc == 0 and log["ok"] and log["same_mp_version"] and len(log["items"]) == 5 and it["Li2O_toy-2"]["verdict"] == "ok"
+            and it["LiF_toy-1"]["checks"]["card_spacegroup"] is True,
+            f"[양성] 3C 구조 받기: 기준 물질 둘 · 산물 둘 · 암염 판 하나를 한 실행에 · MP 판 앞뒤 같음 ({log['refused']})")
+        chk(it["Li3N_toy-old-3"]["verdict"] == "ok" and it["Li3N_toy-old-3"].get("id_migrated_to") == "toy-new-3" and it["Li3N_toy-old-3"]["id_changed"]
+            and it["Li3N_toy-old-3"]["returned"]["material_id"] == "toy-new-3" and it["Li3N_toy-old-3"]["request"]["material_id"] == "toy-old-3",
+            "[양성] id 가 옮겨졌으면 (옛 → 새) 둘 다 적는다 (materials.search 로 새 id · CLAUDE.md MP id 이동)")
+        chk(it["LiF_toy-7"]["verdict"] == "U-struct" and abs(it["LiF_toy-7"]["checks"]["volume_rel_diff"] - 0.0099) < 2e-4 and log["ok"],
+            "[음성] 산물의 원자 부피가 기록과 0.5 % 넘게 다르면 U-struct 로 적는다 (산물은 거부가 아니다)")
+        chk(len(rs) == 1 and rs[0]["returned"]["material_id"] == "toy-6" and len(rs[0]["rocksalt_candidates"]) == 2
+            and rs[0]["fetched"]["spacegroup_number"] == 225 and rs[0]["key"] == "LiCl_toy-6_rocksalt",
+            "[양성] 암염 판 = 같은 MP 판 · 공간군 225 후보 중 energy_per_atom 최저 (wurtzite hull 엔트리는 후보 아님)")
+        files_ok = all(B.sha256_file(out / r["files"]["json"]) == r["files"]["json_sha256"] for r in log["items"] if r.get("files"))
+        st_back = Structure.from_dict(json.loads((out / it["Li2O_toy-2"]["files"]["json"]).read_text()))
+        chk(files_ok and st_back.composition.reduced_formula == "Li2O" and (out / it["Li2O_toy-2"]["files"]["cif"]).is_file(),
+            "[양성] 구조 JSON (러너가 읽는다) · CIF (사람이 본다) 를 쓰고 해시를 적는다 · JSON 은 그대로 되읽힌다")
+        (out / "fetch_log.json").write_text("{}")
+        log2, rc2 = b3c_fetch(sp, ss, out, client=Fake(E.values()), ledger_path=lp, card_refs=cref)
+        chk(rc2 == 2 and "한 실행" in log2["refused"][0], "[음성] fetch_log.json 이 이미 있으면 거부 (한 실행 · 이어 받기 없음)")
+    cases = [
+        ("봉인 기록 sha256", lambda: None, {"bad_sha": True}),
+        ("1 단계", lambda s: s.update(stage="final"), {}),
+        ("카드 sha256", lambda s: s["card"].update(sha256="0" * 64), {}),
+        ("기준 물질", lambda s: s["refs"][0].update(spacegroup="P1"), {}),
+        ("active", None, {"ledger_state": "proposed"}),
+    ]
+    for word, mut, opt in cases:
+        with tempfile.TemporaryDirectory() as td:
+            sp, ss, lp, out = world(td, seal_mut=mut if callable(mut) and mut.__code__.co_argcount == 1 else None,
+                                    ledger_state=opt.get("ledger_state", "active"))
+            log, rc = b3c_fetch(sp, "f" * 64 if opt.get("bad_sha") else ss, out, client=Fake(E.values()), ledger_path=lp, card_refs=cref)
+            chk(rc == 2 and any(word in x for x in log["refused"]) and not log["items"], f"[음성] {word} 이 맞지 않으면 받기 전에 거부")
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake([e for k, e in E.items() if k not in ("rs_hi", "rs_lo")]), ledger_path=lp, card_refs=cref)
+        chk(rc == 2 and any("225" in x for x in log["refused"]), "[음성] 같은 MP 판에 Fm-3m 엔트리가 없으면 거부 (암염 판은 카드가 요구한다)")
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td)
+        bad = dict(E)
+        bad["refF"] = ent(antifluorite(4.9), "toy-2", -4.0)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(bad.values()), ledger_path=lp, card_refs=cref)
+        chk(rc == 2 and any("기준 물질" in x for x in log["refused"]), "[음성] 기준 물질의 원자 부피가 기록과 다르면 거부 (U-struct 로 넘기지 않는다)")
+    cref_sg = json.loads(json.dumps(cref))
+    cref_sg[0]["spacegroup"] = "P1"
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td, seal_mut=lambda s: s["refs"][0].update(spacegroup="P1"))
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(E.values(), migrate={"toy-old-3": "toy-new-3"}), ledger_path=lp, card_refs=cref_sg)
+        chk(rc == 2 and any("기준 물질" in x and "card_spacegroup" in x for x in log["refused"]),
+            "[음성] 봉인 · 카드가 같아도 받은 기준 물질의 공간군이 카드 (P1) 와 다르면 거부")
+
+    def wrong_formula(s):
+        s["fetch_plan"][3].update(request={"material_id": "toy-2", "entry_id": "toy-2-GGA"}, chemsys=["F", "Li", "O"])
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td, seal_mut=wrong_formula)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(E.values(), migrate={"toy-old-3": "toy-new-3"}), ledger_path=lp, card_refs=cref)
+        it = {r["key"]: r for r in log["items"]}
+        chk(it["LiF_toy-7"]["verdict"] == "U-struct" and it["LiF_toy-7"]["checks"]["formula"] is False,
+            "[음성] 기록된 id 로 받은 엔트리의 화학식이 산물과 다르면 U-struct (화학식 대조)")
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(E.values(), versions=("2026.09.28", "2026.12.01")), ledger_path=lp, card_refs=cref)
+        chk(rc == 2 and not log["same_mp_version"] and any("바뀌었다" in x for x in log["refused"]),
+            "[음성] MP 판이 받는 동안 바뀌면 거부 (앞 · 뒤 판을 둘 다 적는다)")
+    dis_st = Structure(Lattice.cubic(4.2), [{"Li": 0.5, "F": 0.5}, {"F": 0.5, "Li": 0.5}], [[0, 0, 0], [.5, .5, .5]])
+    E["pv"] = ent(dis_st, "toy-7", -4.4)
+    pv_rec.clear()
+    pv_rec.update(vrec(E["pv"]))
+    with tempfile.TemporaryDirectory() as td:
+        sp, ss, lp, out = world(td)
+        log, rc = b3c_fetch(sp, ss, out, client=Fake(E.values(), migrate={"toy-old-3": "toy-new-3"}), ledger_path=lp, card_refs=cref)
+        it = {r["key"]: r for r in log["items"]}
+        chk(rc == 0 and it["LiF_toy-7"]["verdict"] == "ok" and it["LiF_toy-7"]["fetched"]["is_ordered"] is False
+            and all(r["fetched"]["is_ordered"] is True for k, r in it.items() if k != "LiF_toy-7" and r.get("fetched")),
+            "[양성] 받은 구조마다 is_ordered 를 적는다 (부분 점유 토이 = 거짓 · 판정은 러너 --classify 의 U-disorder)")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--electrolytes", nargs="+",
@@ -3352,9 +3755,25 @@ def main():
     ap.add_argument("--li_identity", metavar="RESULTS_JSON",
                     help="Li 장부 항등식(dE/dV = −ρ · 계수 1) 확인 + 09-19 β≈2 분해 "
                          "— 이미 나온 결과만 읽는다 (MP 불필요 · 기준 조성은 --li_ledger_base)")
+    ap.add_argument("--fetch_structures", action="store_true",
+                    help="cascade 묶음 3C 구조 받기 (카드 §3b ① · 한 실행) — --seal (1 단계 봉인) · --seal_sha256 · --out_dir")
+    ap.add_argument("--seal", metavar="JSON", help="--fetch_structures 의 봉인 기록 (1 단계)")
+    ap.add_argument("--seal_sha256", metavar="HEX", help="--fetch_structures 의 봉인 기록 sha256 (노트 · 원장 값)")
+    ap.add_argument("--out_dir", metavar="DIR", help="--fetch_structures 출력 폴더 (db/raw/cascade_axes_bundle3c_<날짜>)")
+    if "--selftest_fetch3c" in __import__("sys").argv:
+        _n = [0, 0]
+
+        def _c(c, m):
+            _n[0 if c else 1] += 1
+            print(("  ✓ " if c else "  ✗ ") + m)
+        _selftest_fetch3c(_c)
+        print(f"fetch3c selftest: ✓ {_n[0]} · ✗ {_n[1]} — {'PASS' if not _n[1] else 'FAIL'}")
+        raise SystemExit(0 if not _n[1] else 1)
     if "--selftest" in __import__("sys").argv:
         raise SystemExit(_selftest())
     a = ap.parse_args()
+    if a.fetch_structures:
+        return b3c_fetch_main(a)
     if a.closed_repro or a.closed_repro_ref:
         if not (a.closed_repro and a.closed_repro_ref):
             ap.error("⛔ --closed_repro 와 --closed_repro_ref 는 같이 준다")

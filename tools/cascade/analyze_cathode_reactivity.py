@@ -28,6 +28,10 @@ cathode_reactivity.py 가 만든 94쌍 CSV 를 읽어 세 가지를 낸다.
 5) ⭐ **묶음 2 판독** (2026-11-10 · 카드 cascade_axes_bundle2_estimand_2026_11_10.json · 결정 D-2026-11-10-cascade-axes-bundle2) —
    `--bundle2 <run_dir>` (AXIS=vol · win 출력) → 축 ④ ⑤ ⑥ · G1–G8 · R7–R13 (약점 순위 · Pareto 층 · 선택 · R12 기록) ·
    `--bundle1_repro` → 묶음 1 판독 · 합치기 (V2O5) · +U 민감도 (Sb2O5 · SiO2) 재현만. 못 하는 것은 그 절 머리 주석 (pymatgen 필요).
+
+6) ⭐ **묶음 3C 판독** (2026-12-01 · 카드 cascade_axes_bundle3c_space_estimand_2026_12_01.json · 결정 D-2026-12-01-cascade-bundle3c-space) —
+   `--bundle3c_seal` (봉인 1 단계 · 결과 전) · `--bundle3c_seal_finalize` (구조 받기 뒤) · `--bundle3c <run_dir>` (⑦ 네 판 · 문 · G0–G7 · 1등) ·
+   `--selftest_bundle3c`. 러너 = tools/cascade/product_bvse_bvlain.py (lock venv). 못 하는 것은 B3C 구역 머리 주석.
 """
 import csv
 import datetime
@@ -3572,9 +3576,1255 @@ def b1_repro_main(argv):
     return 0 if not bind and not r["problems"] and r["selection"] == ["V2O5"] and r["selection_sensitivity"] == ["Sb2O5", "SiO2"] else 1
 
 
+
+# ▼▼▼ B3C 구역 시작 — 묶음 3C 판독 (이 구역 텍스트의 sha256 을 봉인 기록이 묶는다 · 바꾸면 판독이 멈춘다) ▼▼▼
+# 카드 db/properties/cascade_axes_bundle3c_space_estimand_2026_12_01.json (⏩ 개정 1 = EZ 반영) · 결정 D-2026-12-01-cascade-bundle3c-space
+#   실행:  python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal [--out PATH]
+#              → 봉인 1 단계 (결과 전 · ⑦ 계산 0 건 · 산물 류 ①–④ · 받기 계획 · 묶음 2 문 통과 목록 · 설정 · 해시)
+#          python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c_seal_finalize --seal STAGE1 --seal_sha256 H --fetch_log RUN/fetch_log.json [--out PATH]
+#              → 봉인 최종 (구조 받기 뒤 · bvlain 전 · 할라이드 암염 판 mp-id 칸을 채운다 · 그 sha256 을 결정 원장 비준 칸에 — 사용자)
+#          python3 tools/cascade/analyze_cathode_reactivity.py --bundle3c RUN_DIR --seal FINAL --seal_sha256 H [--out PATH]
+#              → 판독 (산물 bvlain 뒤 · G0 · G1 · G2 · G3 · G5 · G6 막는 게이트 → ⑦ 네 판 · G4 · G7 · 1등 · 근접 탈락표 · 묶음 2 나란히)
+#          python3 tools/cascade/analyze_cathode_reactivity.py --selftest_bundle3c   (가상 원자료 · 토이 값만)
+#   ⛔ 이 판독기가 못 하는 것:
+#     · bvlain · MP 조회를 하지 않는다 — 러너 (tools/cascade/product_bvse_bvlain.py) · 구조 받기 (interface_reactivity_v2.py --fetch_structures)
+#       출력과 묶음 2 원자료 · 마감 판독만 읽는다. pymatgen 없이 돌지 않는다 (산물 조성 · 반응식 계수 · 휘발 목록 대조).
+#     · 묶음 2 를 다시 뽑지 않는다 — G1 은 묶음 2 마감 판독을 같은 원자료에서 그대로 다시 내서 비교만 한다 (다른 곳 0 이어야 판독).
+#     · ⑦ 은 빈 격자 정적 길 열림 대리다 — 전도도 · 확산 · 활성화 에너지 · 계면 저항 · SEI 성장 속도가 아니다 (카드 §1c · §5b).
+#       τ · E_xD 를 장벽 · Ea · 홉 속도로 쓰지 않는다 (개정 1 의 1 — 홉 수 줄 없음).
+#     · X 류 (P³⁻ · As³⁻ · Sb³⁻ …) 는 계산하지 않았다 — lo (닫힘) · hi (열림) 두 판으로 묶기만 한다.
+#     · 봉인된 것 (τ 규칙 · 기준 물질 · w · 류 규칙 · 설정 · 셀 규칙 · 문 목록 · ④ 호스트 규약 · 1등 규칙 · 게이트 순서) 을 바꾸는 손잡이가 없다.
+#     · 카드가 정하지 않아 정한 것 (질문으로 올림): 네 판 모두에 G4 · G7 을 건다 · +w 는 1등 (공동) 하나하나에 · τ± 1등에는 G4 · G7 을
+#       다시 걸지 않는다 (표지) · 거의 겹치는 kink · φ_U 모름은 판마다 · ρ 를 못 내면 '독립 승자 없음' 쪽.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+B3C_CARD = PROP / "cascade_axes_bundle3c_space_estimand_2026_12_01.json"
+B3C_DECISION = "D-2026-12-01-cascade-bundle3c-space"
+B3C_B2_CLOSED = PROP / "cascade_axes_bundle2_closed_2026_11_11.json"
+B3C_B2_READOUT = PROP / "cascade_axes_bundle2_readout_2026_11_11.json"
+B3C_B2_READOUT_SHA16 = "877401dffdd08592"                 # 카드 §1b · 마감 1_확정 판독
+B3C_B2_RAW = ROOT / "db" / "raw" / "cascade_axes_bundle2_2026_11_11"
+B3C_SEAL_DIR = ROOT / "db" / "inputs" / "cascade_bundle3c_space_2026_12_01"
+B3C_MARK_START = "# ▼▼▼ " + "B3C 구역 시작"
+B3C_MARK_END = "# ▲▲▲ " + "B3C 구역 끝"
+B3C_W = 0.01                                             # w_⑦ (§1b · §10 · 사용자 12-01)
+B3C_PHI_U = 0.01                                         # φ_U > 0.01 이면 모름 (§2 판독량)
+B3C_LEDGER_TOL = 1e-9                                    # 부피 장부 (G5)
+B3C_EQ_TOL = 1e-9                                        # Li2S ≡ 호스트 · 같은 조성 (G5)
+B3C_G4_MIN_N = 9                                         # G4 '아는 설계가 9 개 미만이면 C 판정 못 함'
+B3C_RHO = 0.8                                            # G7 |ρ| ≥ 0.8
+B3C_BOUNDARY_EV = 0.02                                   # 기록만 — 경계 몫 |E_3D − τ| ≤ 0.02 eV
+B3C_HALIDES = ("LiCl", "LiBr", "LiI")
+#: 네 판 (개정 1 의 3 · X 두 판 × 할라이드 두 판) — 판 이름 → (X 를 열림으로?, 할라이드 구조)
+B3C_BRACKETS = {"lo_hull": (False, "hull"), "hi_hull": (True, "hull"), "lo_rs": (False, "rs"), "hi_rs": (True, "rs")}
+#: 비퇴보 문 다섯 (§5 · 묶음 2 봉인 폭 그대로 · ④ 호스트 = 1 규약) — 축 → (호스트 값, 이름)
+B3C_GATES = {"d_ncm": (0.0, "①"), "d_li": (0.0, "③"), "f_ins": (1.0, "④"), "sv_ncm": (0.0, "⑤NCM"), "dphi_li": (0.0, "⑥")}
+#: 카드 본문 조각 (G5 꼴 — 판독기 상수가 카드에서 왔다)
+B3C_CARD_TEXT = ("δ_NCM ≥ −10 meV/atom", "δ_Li ≥ −10 meV/atom", "f_ins ≥ 7/8", "s_V,NCM ≤ +1 %p", "δφ_wide ≥ −0.01", "w 0.01",
+                 "φ_U (U-gap + U-struct + U-disorder + U-oxi + U-run) > 0.01", "|1 − 합| ≤ 1e-9", "|ΔdE| ≤ 1e-5 eV/atom",
+                 "statistics.quantiles(n=4, method='inclusive')", "9 개 미만", "|ρ| ≥ 0.8", "ρ ≤ −0.8 도 같다", "⑦ ≥ +w",
+                 "lo 판 ⑦ ≥ +w", "그와 w 안인 설계 (공동)", "네 판 (lo · hi × hull · 암염) 모두에서", "Li2S 설계 (조성 = 호스트) 의 ⑦ = 0 (|Δ| ≤ 1e-9)",
+                 "CaCl2 ≡ CaS · MgCl2 ≡ MgS", "|E_3D − τ| ≤ 0.02 eV", "MP 갭 < 0.1 eV", "Co Cr Fe Mn Mo Ni V W", "4f (Nd Sm Gd)",
+                 "갭 하한 < 0.1 eV", "Li 운반자가 없다 → 분자 0", "묶음 2 휘발 목록", "부피 회계는 두 판 모두 ⑥ 과 같은 hull 엔트리 그대로",
+                 "호스트 = 1 (도펀트가 낳는 좁은 갭 · 금속 산물이 없다)", "877401dffdd08592")
+
+
+def _b3c_runner():
+    """러너 모듈 (순수 함수 · 상수 · 해시 — bvlain 을 import 하지 않는다)."""
+    import importlib
+    cd = str(ROOT / "tools" / "cascade")
+    if cd not in sys.path:
+        sys.path.insert(0, cd)
+    return importlib.import_module("product_bvse_bvlain")
+
+
+def b3c_section_sha(path=None):
+    """이 판독기의 B3C 구역 (시작 표지 ~ 끝 표지) 텍스트 sha256 — 봉인 기록이 묶는다 (다른 구역 편집은 영향 없음 · 묶음 2 길은 G1 이 본다)."""
+    t = Path(path or __file__).read_text(encoding="utf-8")
+    i, j = t.index(B3C_MARK_START), t.index(B3C_MARK_END)
+    return hashlib.sha256(t[i:j + len(B3C_MARK_END)].encode("utf-8")).hexdigest()
+
+
+def b3c_card_check(card_text):
+    B = _b3c_runner()
+    return B.card_check(card_text) + [t for t in B3C_CARD_TEXT if t not in (card_text or "")]
+
+
+def b3c_pre_class(f, gaps):
+    """§2 ① → ④ (지도 · 구조 전 · 묶음 2 등급) — (류, 근거). 류 = M · U-gap · V · B0 · needs_structure (⑤ → ⑩ 은 구조 뒤).
+    4f (Nd Sm Gd) 산물은 갭 하한 ≥ 0.1 eV 면 비금속 (⑦ 은 금속 / 비금속만 가른다) — +U · Cu 가 같이 있으면 U-gap 그대로."""
+    g, basis = b2_product_class(f, gaps)
+    els = set(_ax_pf(f))
+    if g == "metallic":
+        return "M", basis
+    if g == "volatile":
+        return "V", basis
+    if g == "undetermined":
+        gp = ((gaps or {}).get(f) or {}).get("band_gap_MP_eV")
+        ok4f = (els & AX_4F and not (els & AX_TM_U) and isinstance(gp, (int, float)) and not isinstance(gp, bool)
+                and math.isfinite(gp) and gp >= AX["metal_eV"])
+        if not ok4f:
+            return "U-gap", basis
+        basis = f"{basis} → 4f 갭 하한 {gp:g} ≥ {AX['metal_eV']} 이라 비금속 (⑦ 은 금속 / 비금속만)"
+    elif g not in ("wide", "narrow"):
+        raise ValueError(f"{f}: 묶음 2 등급 {g} 를 모른다")
+    if "Li" not in els:
+        return "B0", f"Li 없는 비금속 — Li 운반자가 없다 ({basis})"
+    return "needs_structure", basis
+
+
+def b3c_li_rows(L):
+    """묶음 2 원자료 Li 쪽 행 {종: 행} (설계 91 + HOST) · 문제 목록."""
+    ix = ax_index((L.get("designs_vol") or []) + (L.get("host_vol") or []))
+    rows, prob = {}, []
+    for (sp, cat), rs in ix.items():
+        if cat != "Li":
+            continue
+        if len(rs) != 1 or not _ax_ok(rs[0]):
+            prob.append(f"{sp} × Li: 정상 행 {len(rs)} 개")
+            continue
+        rows[sp] = rs[0]
+    return rows, prob
+
+
+def b3c_li_products(L, gaps):
+    """Li 쪽 끝점 (최소 kink + |ΔdE| ≤ 1e-5 kink) 산물 종류 → {reduced formula: {printed, recorded, b2 등급, 류 ①–④, designs}} · 문제.
+    부피 · 몫은 세지 않는다 (§8 입력_미리_세기 — 종류만)."""
+    rows, prob = b3c_li_rows(L)
+    prods = {}
+    for sp in sorted(rows):
+        r = rows[sp]
+        kk, why = b2_kinks(r, lambda rx: rx)
+        if kk is None:
+            prob.append(f"{sp} × Li: {why}")
+            continue
+        pv = (r.get("volumes") or {}).get("products") or {}
+        names = set()
+        for rx in [r["reaction"]] + [x for _, x in kk["tie"]]:
+            try:
+                _, R = _b2_sides(r, rx)
+            except ValueError as ex:
+                prob.append(f"{sp} × Li: {ex}")
+                continue
+            for c, f, comp in R:
+                rf = comp.reduced_formula
+                rec = pv.get(rf) or pv.get(f)
+                if not isinstance(rec, dict):
+                    prob.append(f"{sp} × Li: 산물 {rf} 기록 없음")
+                    continue
+                d = {k: rec.get(k) for k in ("material_id", "entry_id", "spacegroup", "nsites", "volume_per_atom_A3", "energy_per_atom_eV")}
+                old = prods.get(rf)
+                if old is None:
+                    g, basis = b2_product_class(f, gaps)
+                    pc, pb = b3c_pre_class(f, gaps)
+                    prods[rf] = {"printed": f, "elements": sorted({e.symbol for e in comp.elements}), "recorded": d, "b2_grade": g,
+                                 "b2_basis": basis, "pre_class": pc, "pre_basis": pb, "designs": []}
+                elif old["recorded"] != d:
+                    prob.append(f"산물 {rf}: 설계마다 기록 (mp-id · 부피) 이 다르다")
+                names.add(rf)
+        for rf in names:
+            prods[rf]["designs"].append(sp)
+    for p in prods.values():
+        p["designs"].sort()
+    return prods, prob
+
+
+def b3c_records_by_mid(L):
+    """묶음 2 원자료의 엔트리 기록 (산물 · 반응물 분해 · 아지로다이트) — {material_id: 기록} (기준 물질 대조용)."""
+    out = {}
+    for r in (L.get("designs_vol") or []) + (L.get("host_vol") or []):
+        v = r.get("volumes") or {}
+        recs = list((v.get("products") or {}).values())
+        for t in ("c1", "c2"):
+            recs += ((v.get("reactants") or {}).get(t) or {}).get("decomposition") or []
+        if isinstance(v.get("argyrodite_Li6PS5Cl"), dict):
+            recs.append(v["argyrodite_Li6PS5Cl"])
+        for x in recs:
+            if isinstance(x, dict) and x.get("material_id"):
+                out.setdefault(x["material_id"], {k: x.get(k) for k in ("phase", "material_id", "entry_id", "spacegroup", "nsites",
+                                                                        "volume_per_atom_A3", "energy_per_atom_eV")})
+    return out
+
+
+def b3c_gate_eval(values):
+    """비퇴보 문 다섯 — {축: {pass, margin, value}} · pass None = 모름 ('모름' 으로 탈락). 문턱 = 호스트 ± 봉인 폭 (방향 = 묶음 2 방향 표)."""
+    out = {}
+    for a, (h, _) in B3C_GATES.items():
+        x = (values or {}).get(a)
+        if x is None or (isinstance(x, float) and not math.isfinite(x)):
+            out[a] = {"pass": None, "margin": None, "value": None}
+            continue
+        m = (x - (h - B2_W[a])) if B2_DIR[a] == "larger" else ((h + B2_W[a]) - x)
+        out[a] = {"pass": m >= 0, "margin": m, "value": x}
+    return out
+
+
+def b3c_gates_all(ev):
+    return all(v["pass"] is True for v in ev.values())
+
+
+def b3c_line_a(rows):
+    """묶음 2 판독 줄 A — [(조성 열쇠, [종…])] (무리 A · in_line · 같은 조성은 한 줄 · 카드 §1b)."""
+    u = {}
+    for r in rows:
+        if r.get("group") == "A" and r.get("in_line"):
+            u.setdefault(_b2_key(r["formula"]), []).append(r["species"])
+    return sorted(((k, sorted(v)) for k, v in u.items()), key=lambda t: t[1])
+
+
+def b3c_gate_pass(readout):
+    """개정 1 의 6 — 닫힌 묶음 2 판독 (값 그대로 · 새 순위 아님) 에서 문 다섯을 지나는 설계 목록 · 개수 (줄 A · 91). 기계적."""
+    rows = readout["rows"]
+    per = {r["species"]: b3c_gate_eval(r.get("values")) for r in rows}
+    line = b3c_line_a(rows)
+    pa = [sp for _, sp in line if b3c_gates_all(per[sp[0]])]
+    p91 = sorted(s for s in per if b3c_gates_all(per[s]))
+    gp = {"rule": "§5 비퇴보 문 — ① δ_NCM ≥ −10 · ③ δ_Li ≥ −10 · ④ f_ins ≥ 7/8 (호스트 = 1) · ⑤NCM s_V,NCM ≤ +1 · ⑥ δφ_wide ≥ −0.01 · 모름 = 탈락",
+          "line_A": {"units": [sp for _, sp in line], "n_units": len(line), "pass_units": pa, "n_pass": len(pa)},
+          "all_91": {"n": len(per), "pass_species": p91, "n_pass": len(p91)},
+          "per_design": {s: {a: {k: v[k] for k in ("pass", "margin")} for a, v in ev.items()} for s, ev in sorted(per.items())}}
+    gp["sha256"] = hashlib.sha256(json.dumps(gp, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return gp
+
+
+def _b3c_sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def b3c_seal_stage1(card_path=None, readout_path=None, raw_dir=None, closed_path=None, card_refs=None, check_sha16=True, tools=None):
+    """봉인 1 단계 (§3b 봉인_기록 · 결과 전) — 사전 하나. ValueError = 카드 · 묶음 2 기록과 안 맞음 (쓰지 않는다)."""
+    B = _b3c_runner()
+    cp = Path(card_path or B3C_CARD)
+    ct = cp.read_text(encoding="utf-8")
+    miss = b3c_card_check(ct)
+    if miss:
+        raise ValueError(f"카드에 없는 조각 {miss[:4]}")
+    card = json.loads(ct)
+    if card_refs is None:
+        card_refs, rp = B.parse_card_refs(card)
+        if rp:
+            raise ValueError("; ".join(rp))
+    rop = Path(readout_path or B3C_B2_READOUT)
+    raw = rop.read_bytes()
+    if check_sha16 and hashlib.sha256(raw).hexdigest()[:16] != B3C_B2_READOUT_SHA16:
+        raise ValueError("묶음 2 판독 sha16 이 카드 §1b 와 다르다")
+    ro = json.loads(raw.decode("utf-8"))
+    rd = Path(raw_dir or B3C_B2_RAW)
+    L = b2_load(rd)
+    if L["problems"] or not isinstance(L.get("gaps_vol"), dict):
+        raise ValueError(f"묶음 2 원자료를 못 읽는다 {L['problems'][:3]}")
+    gv = L["gaps_vol"]["gaps"]
+    prods, prob = b3c_li_products(L, gv)
+    if prob:
+        raise ValueError("; ".join(prob[:5]))
+    bym = b3c_records_by_mid(L)
+    refs = []
+    for r in card_refs:
+        rec = bym.get(r["mp_id"])
+        if not rec or rec["phase"] != r["name"] or rec["spacegroup"] != r["spacegroup"] or r.get("nsites_card") not in (None, rec["nsites"]):
+            raise ValueError(f"기준 물질 {r['name']} ({r['mp_id']}) 의 묶음 2 기록이 카드와 다르다 ({rec})")
+        refs.append({**r, "key": f"{r['name']}_{r['mp_id']}", "recorded": rec})
+    plan = {}
+    for rf, p in sorted(prods.items()):
+        if p["pre_class"] != "needs_structure":
+            continue
+        rec = p["recorded"]
+        key = f"{rf}_{rec['material_id']}"
+        p["item_key"] = key
+        plan[key] = {"key": key, "formula": rf, "roles": ["product"], "chemsys": p["elements"],
+                     "request": {"material_id": rec["material_id"], "entry_id": rec["entry_id"]},
+                     "recorded": {k: rec[k] for k in ("spacegroup", "nsites", "volume_per_atom_A3", "energy_per_atom_eV")}}
+    from pymatgen.core import Composition
+    for r in refs:
+        if r["key"] in plan:
+            plan[r["key"]]["roles"].append("ref")
+        else:
+            rec = r["recorded"]
+            plan[r["key"]] = {"key": r["key"], "formula": r["name"], "roles": ["ref"],
+                              "chemsys": sorted({e.symbol for e in Composition(r["name"]).elements}),
+                              "request": {"material_id": rec["material_id"], "entry_id": rec["entry_id"]},
+                              "recorded": {k: rec[k] for k in ("spacegroup", "nsites", "volume_per_atom_A3", "energy_per_atom_eV")}}
+    fetch = [plan[k] for k in sorted(plan)] + [
+        {"key": None, "formula": h, "roles": ["halide_rocksalt"], "chemsys": sorted({e.symbol for e in Composition(h).elements}),
+         "request": {"spacegroup_number": 225, "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"},
+         "recorded": None} for h in B3C_HALIDES]
+    cnt = {}
+    for p in prods.values():
+        cnt[p["pre_class"]] = cnt.get(p["pre_class"], 0) + 1
+    clo = json.loads(Path(closed_path or B3C_B2_CLOSED).read_text(encoding="utf-8"))
+    sums = rd / "SHA256SUMS"
+    seal = {"schema": "cascade_bundle3c_prereg_seal/v1", "stage": "stage1", "decision": B3C_DECISION,
+            "card": {"path": "db/properties/" + cp.name, "sha256": hashlib.sha256(ct.encode("utf-8")).hexdigest()},
+            "⛔": "결과 전 — ⑦ 값 · 산물 부피 몫 · 지도 · τ 없음 (이 기록은 규칙 · 설정 · 목록 · 해시만)",
+            "bvlain": {"version": B.BVLAIN_VERSION, "wheel": B.WHEEL, "files_sha256": B.BVLAIN_FILES},
+            "lock": {"path": B.LOCK_REL, "sha256": B.LOCK_SHA256, "python": B.PYTHON_LOCK},
+            "settings": B.SETTINGS,
+            "oxidation_rule": card["3b_계산_설정_봉인 (결과 전 · 해시로 묶는다)"]["산화수"],
+            "cell_rule": card["3b_계산_설정_봉인 (결과 전 · 해시로 묶는다)"]["셀"],
+            "class_rules": {"order": list(B.CLASS_ORDER), "card_text": card["2_그것을_재는_양"]["산물_류 (앞 칸이 이긴다 · 결과 전 봉인)"],
+                            "li_plus_anions": [list(x) for x in B.LI_ANIONS], "phi_U_max": B3C_PHI_U, "ledger_tol": B3C_LEDGER_TOL,
+                            "near_tie_dE_eV_per_atom": B2_T["tie_dE_eV"], "volatile_list": list(B2_VOLATILE),
+                            "plusU_elements": sorted(AX_TM_U), "f4_elements": sorted(AX_4F), "metal_gap_eV": AX["metal_eV"]},
+            "tau_rule": {"rule": "τ-R 기준 물질 중간점 (§3b · §10 ①)", "g3_gap_eV": str(B.G3_GAP_EV), "round": f"{B.TAU_QUANT} ROUND_HALF_UP",
+                         "step": "s = ¼ (min_P − max_F)", "tau_pm": "τ ± s (반올림 안 함)", "classify": "E_3D ≤ τ → C · 아니면 N (inf 포함)",
+                         "tau_pm_use": "표지 (거부권 아님 · §10 ⑦)"},
+            "w7": B3C_W, "winner_rule": {"brackets": list(B3C_BRACKETS), "plus_w": "1등 (공동) 의 ⑦ ≥ +w (판마다)", "co_winner": "판 최대와 w 안",
+                                          "g4_min_n": B3C_G4_MIN_N, "rho": B3C_RHO},
+            "refs": refs, "gates_bundle2": {"widths": {a: B2_W[a] for a in B3C_GATES}, "directions": {a: B2_DIR[a] for a in B3C_GATES},
+                                             "host_values": {a: h for a, (h, _) in B3C_GATES.items()}, "f_ins_host_convention": 1.0},
+            "gate_pass": b3c_gate_pass(ro),
+            "bundle2_side_by_side": {"pareto_layer1": clo["1_확정"]["R13_선택 (무리 A 줄의 Pareto 층 1 · DFT 확인 후보 · 결론 아님)"],
+                                     "leximin_top10": clo["1_확정"]["R10_약점_순위_상위_10 (leximin 순)"]},
+            "products": prods, "product_counts_pre": cnt, "fetch_plan": fetch,
+            "halide_rocksalt": {h: None for h in B3C_HALIDES},
+            "bundle2_sources": {"closed": {"path": str(Path(closed_path or B3C_B2_CLOSED).relative_to(ROOT)) if Path(closed_path or B3C_B2_CLOSED).is_relative_to(ROOT) else str(closed_path),
+                                           "sha256": _b3c_sha(closed_path or B3C_B2_CLOSED)},
+                                "readout": {"path": str(rop.relative_to(ROOT)) if rop.is_relative_to(ROOT) else str(rop), "sha256": hashlib.sha256(raw).hexdigest()},
+                                "raw_SHA256SUMS": {"path": str(sums.relative_to(ROOT)) if sums.is_relative_to(ROOT) else str(sums),
+                                                   "sha256": _b3c_sha(sums) if sums.is_file() else None}},
+            "tools_sha256": tools if tools is not None else b3c_tools_sha(),
+            "order": card["3b_계산_설정_봉인 (결과 전 · 해시로 묶는다)"]["순서_봉인"]}
+    return seal
+
+
+def b3c_tools_sha():
+    B = _b3c_runner()
+    return {B.SELF_REL: _b3c_sha(ROOT / B.SELF_REL), "tools/cascade/analyze_cathode_reactivity.py#B3C": b3c_section_sha(),
+            "tools/oxidation/interface_reactivity_v2.py": _b3c_sha(ROOT / "tools" / "oxidation" / "interface_reactivity_v2.py")}
+
+
+def b3c_seal_finalize(stage1_path, stage1_sha, fetch_log_path, tools=None):
+    """봉인 최종 — 1 단계 + fetch_log (sha · 할라이드 암염 판 mp-id) — 사전. ValueError = 안 맞음."""
+    raw = Path(stage1_path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != stage1_sha:
+        raise ValueError("봉인 1 단계 sha256 이 받은 값과 다르다")
+    s1 = json.loads(raw.decode("utf-8"))
+    if s1.get("stage") != "stage1":
+        raise ValueError("1 단계 봉인이 아니다")
+    fp = Path(fetch_log_path)
+    fl = json.loads(fp.read_text(encoding="utf-8"))
+    if (fl.get("seal") or {}).get("sha256") != stage1_sha:
+        raise ValueError("fetch_log 가 이 봉인 1 단계로 받은 것이 아니다")
+    if fl.get("ok") is not True or fl.get("same_mp_version") is not True:
+        raise ValueError(f"fetch_log 가 통과가 아니다 ({fl.get('refused')})")
+    hal = {}
+    for it in fl.get("items") or []:
+        if "halide_rocksalt" in it.get("roles", []):
+            fe = it.get("fetched") or {}
+            hal[it["formula"]] = {"key": it["key"], "material_id": (it.get("returned") or {}).get("material_id"),
+                                  "entry_id": (it.get("returned") or {}).get("entry_id"), "spacegroup": fe.get("spacegroup"),
+                                  "spacegroup_number": fe.get("spacegroup_number"), "nsites": fe.get("nsites"),
+                                  "volume_per_atom_A3": fe.get("volume_per_atom_A3"), "energy_per_atom_eV": fe.get("energy_per_atom_eV"),
+                                  "n_candidates": len(it.get("rocksalt_candidates") or []), "structure_sha256": it.get("structure_sha256")}
+    if sorted(hal) != sorted(B3C_HALIDES) or any(v["spacegroup_number"] != 225 for v in hal.values()):
+        raise ValueError(f"할라이드 암염 판이 셋 다 없다 · 공간군 225 아님 ({sorted(hal)})")
+    keys = {it["key"] for it in fl.get("items") or []}
+    need = {p["key"] for p in s1["fetch_plan"] if p.get("key")}
+    if not need <= keys:
+        raise ValueError(f"받기 계획의 항목이 fetch_log 에 없다 {sorted(need - keys)[:4]}")
+    fin = {**s1, "stage": "final", "stage1_sha256": stage1_sha, "halide_rocksalt": hal,
+           "fetch_log": {"path": str(fp.relative_to(ROOT)) if fp.is_absolute() and fp.is_relative_to(ROOT) else str(fp),
+                         "sha256": _b3c_sha(fp), "mp_db_version": fl.get("mp_db_version_before"),
+                         "mp_version_equals_bundle2": fl.get("mp_version_equals_bundle2"), "verdict_counts": fl.get("verdict_counts")},
+           "tools_sha256_stage1": s1.get("tools_sha256"), "tools_sha256": tools if tools is not None else b3c_tools_sha()}
+    return fin
+
+
+# ── 판독 ────────────────────────────────────────────────────────────────────────────────────────────────────────
+def b3c_classifier(classes, runs, seal, tau):
+    """류 → 판마다의 이름. cls(rf, which_halide) — 'C' · 'N' · 'X' · 'B0' · 'M' · 'V' · U-*. τ = Decimal 문자열.
+    지도를 그린 산물 = 실행 status ok → E_3D ≤ τ 면 C · U-run → U-run. 할라이드 rs 판 = 암염 판 구조의 류 · 실행 (부피는 hull 그대로)."""
+    B = _b3c_runner()
+    hal = seal.get("halide_rocksalt") or {}
+
+    def item_label(key, e="E_3D"):
+        c = classes["items"][key]["class"]
+        if c != "MAP":
+            return c
+        r = runs[key]
+        if r["status"] == "U-run":
+            return "U-run"
+        if r["status"] != "ok":
+            raise ValueError(f"{key}: 실행 status {r['status']} (G6)")
+        return B.classify_cn(r["barriers"][e], tau)
+
+    def cls(rf, poly, e="E_3D"):
+        p = classes["products"][rf]
+        if poly == "rs" and rf in hal:
+            return item_label(hal[rf]["key"], e)
+        if p["class"] != "MAP":
+            return p["class"]
+        return item_label(p["item_key"], e)
+    return cls
+
+
+def b3c_frac(row, rxn, gaps, cls, extra=None):
+    """한 반응식 (⑥ 과 같은 회계 · b2_phi 의 산물 부피) → 판마다 몫 · 장부. (사전, None) | (None, 사유).
+    extra(rf, poly) → {'e3d': …, 'anions': …} (기록만 열 — 경계 몫 · 음이온 군 · 1D/2D)."""
+    ph, why = b2_phi(row, rxn, gaps)
+    if ph is None:
+        return None, why
+    from pymatgen.core import Composition
+    tot = ph["V_products_A3"]
+    out = {}
+    for bk, (x_open, poly) in B3C_BRACKETS.items():
+        V = {"C": 0.0, "N": 0.0, "B0": 0.0, "M": 0.0, "V": 0.0, "X": 0.0}
+        U, prods, xs, c1, c2, bd, grp = {}, [], [], 0.0, 0.0, 0.0, {}
+        for p in ph["products"]:
+            rf = Composition(p["product"]).reduced_formula
+            c = cls(rf, poly)
+            v = float(p["volume_A3"])
+            if c in V:
+                V[c] += v
+            elif c.startswith("U-"):
+                U[c] = U.get(c, 0.0) + v
+            else:
+                raise ValueError(f"{rf}: 모르는 류 {c}")
+            if c == "X":
+                xs.append(rf)
+            if extra is not None and c in ("C", "N"):
+                ex = extra(rf, poly)
+                c1 += v if cls(rf, poly, "E_1D") == "C" else 0.0
+                c2 += v if cls(rf, poly, "E_2D") == "C" else 0.0
+                bd += v if ex.get("boundary") else 0.0
+                g = ex.get("anion_group") or "?"
+                grp.setdefault(g, {"C": 0.0, "N": 0.0})[c] += v / tot
+            prods.append({"product": rf, "class": c, "volume_share": v / tot, "material_id_hull": p.get("material_id_hull")})
+        fx = V["X"] / tot
+        f = V["C"] / tot + (fx if x_open else 0.0)
+        phi = {"phi_N": V["N"] / tot, "phi_B0": V["B0"] / tot, "phi_met": V["M"] / tot, "phi_V": V["V"] / tot, "phi_X": fx,
+               "phi_U": sum(U.values()) / tot}
+        led = f + phi["phi_N"] + phi["phi_B0"] + phi["phi_met"] + phi["phi_V"] + phi["phi_U"] + (0.0 if x_open else fx)
+        out[bk] = {"f": f, **phi, "phi_U_by_reason": {k: v / tot for k, v in sorted(U.items())}, "ledger_sum": led,
+                   "X_phases": sorted(set(xs)), "products": prods,
+                   **({"f_1D_기록만": c1 / tot + (fx if x_open else 0.0), "f_2D_기록만": c2 / tot + (fx if x_open else 0.0),
+                       "boundary_share_기록만": bd / tot, "anion_group_기록만": grp} if extra is not None else {})}
+    return out, None
+
+
+def b3c_row7(row, gaps, cls, extra=None):
+    """한 행 (설계 · 호스트 × Li) — 판마다 {value (= f · 모름이면 None), why, frac, n_tie, tie_spread}.
+    φ_U > 0.01 이면 모름 (사유별 몫) · 거의 겹치는 kink (|ΔdE| ≤ 1e-5) 의 f 가 w 를 넘게 다르거나 그 kink 의 φ_U > 0.01 · 못 읽음이면 모름."""
+    base, why = b3c_frac(row, None, gaps, cls, extra)
+    if base is None:
+        return {bk: {"value": None, "why": why} for bk in B3C_BRACKETS}
+    kk, kwhy = b2_kinks(row, lambda rx: b3c_frac(row, rx, gaps, cls)[0])
+    out = {}
+    for bk in B3C_BRACKETS:
+        b = base[bk]
+        o = {"frac": b, "value": None, "why": None}
+        if b["phi_U"] > B3C_PHI_U:
+            o["why"] = f"φ_U {b['phi_U']:.4f} > 0.01 ({', '.join(f'{k} {v:.4f}' for k, v in b['phi_U_by_reason'].items())})"
+        elif kk is None:
+            o["why"] = kwhy
+        else:
+            tv = [v for _, v in kk["tie"]]
+            o["n_tie"] = len(tv)
+            if any(v is None for v in tv):
+                o["why"] = "거의 겹치는 kink 의 몫을 못 낸다"
+            elif any(v[bk]["phi_U"] > B3C_PHI_U for v in tv):
+                o["why"] = "거의 겹치는 kink 의 φ_U > 0.01"
+            else:
+                sp = max((abs(v[bk]["f"] - b["f"]) for v in tv), default=0.0)
+                o["tie_spread"] = sp
+                if sp > B3C_W:
+                    o["why"] = f"거의 겹치는 kink (|ΔdE| ≤ 1e-5) 와 f 차 {sp:.4f} > w"
+                else:
+                    o["value"] = b["f"]
+        out[bk] = o
+    return out
+
+
+def b3c_iqr_g4(units_vals):
+    """G4 (판 하나) — units_vals = [⑦ | None] (줄 A 조성마다). {n, iqr, pass, why}."""
+    v = [x for x in units_vals if x is not None]
+    if len(v) < B3C_G4_MIN_N:
+        return {"n": len(v), "iqr": b2_iqr(v), "pass": False, "why": f"C 판정 못 함 (모름이 많다 · ⑦ 을 아는 줄 A 조성 {len(v)} < 9)"}
+    iq = b2_iqr(v)
+    if iq is None or iq < B3C_W:
+        return {"n": len(v), "iqr": iq, "pass": False, "why": "C 후보 사이에서 ⑦ 이 갈리지 않는다 — 1등 없음 (IQR < w)"}
+    return {"n": len(v), "iqr": iq, "pass": True, "why": None}
+
+
+def b3c_rho(pairs):
+    """Spearman ρ — pairs = [(⑦, ⑥)] (둘 다 '클수록' · 둘 다 아는 것만). (ρ, n)."""
+    pr = [(a, b) for a, b in pairs if a is not None and b is not None]
+    return _spearman([a for a, _ in pr], [b for _, b in pr]), len(pr)
+
+
+def b3c_winners(cands, vals):
+    """1등 규칙 (§5 · 개정 1 의 3) — cands = 문 다섯을 지나고 네 판 ⑦ 이 다 있는 줄 A 조성 · vals[조성][판] = ⑦.
+    판마다: 최대 m · 1등 (공동) = ⑦ ≥ m − w 이고 ⑦ ≥ +w 인 조성 · 최종 = 네 판 1등 (공동) 의 교집합. ({판: [..]}, [최종])."""
+    per = {}
+    for bk in B3C_BRACKETS:
+        if not cands:
+            per[bk] = []
+            continue
+        m = max(vals[u][bk] for u in cands)
+        per[bk] = sorted(u for u in cands if vals[u][bk] >= m - B3C_W and vals[u][bk] >= B3C_W)
+    fin = sorted(set.intersection(*(set(v) for v in per.values()))) if per else []
+    return per, fin
+
+
+def b3c_overlap(rho_line_a, rho_91):
+    """G7 (판 하나) — 줄 A 와 91 중 어느 쪽이든 |ρ| ≥ 0.8 이면 겹침 (ρ ≤ −0.8 도 · 사용자 12-01) · ρ 를 못 내면 독립을 보일 수 없어 겹침 쪽."""
+    return any(r is None or abs(r) >= B3C_RHO for r in (rho_line_a, rho_91))
+
+
+def b3c_g5(per_tau, same_groups, brackets=None):
+    """G5 — 문제 목록 (빈 목록 = 통과). per_tau[τ] = {host, designs, d7} · 호스트 ⑦ 이 판마다 정의 (τ) · 장부 합 = 1 (|1 − 합| ≤ 1e-9 ·
+    설계 · 호스트 · τ± 모두) · Li2S 설계 ⑦ = 0 (|Δ| ≤ 1e-9) · 같은 조성 설계 (CaCl2 ≡ CaS · MgCl2 ≡ MgS 꼴) ⑦ 같음."""
+    bks = list(brackets or B3C_BRACKETS)
+    g5 = []
+    P0 = per_tau["tau"]
+    for bk in bks:
+        if P0["host"][bk]["value"] is None:
+            g5.append(f"호스트 ⑦ 이 {bk} 판에서 정의되지 않는다 ({P0['host'][bk].get('why')})")
+    for tn, P in per_tau.items():
+        for sp, d in [("HOST", P["host"])] + list(P["designs"].items()):
+            for bk, o in d.items():
+                fr = o.get("frac")
+                if fr is not None and abs(1.0 - fr["ledger_sum"]) > B3C_LEDGER_TOL:
+                    g5.append(f"{sp} {bk} ({tn}): 부피 장부 합 {fr['ledger_sum']:.12f} ≠ 1")
+    if "Li2S" in P0["d7"]:
+        for bk in bks:
+            v = P0["d7"]["Li2S"][bk]
+            if v is None or abs(v) > B3C_EQ_TOL:
+                g5.append(f"Li2S 설계 ⑦ ({bk}) = {v} ≠ 0 (조성 = 호스트)")
+    for grp in same_groups:
+        a = grp[0]
+        for b in grp[1:]:
+            for tn, P in per_tau.items():
+                for bk in bks:
+                    x, y = P["d7"][a][bk], P["d7"][b][bk]
+                    if (x is None) != (y is None) or (x is not None and abs(x - y) > B3C_EQ_TOL):
+                        g5.append(f"{a} ≢ {b}: ⑦ {bk} ({tn})")
+    return g5
+
+
+def b3c_tau_label(final, fin_minus, fin_plus):
+    """τ± 표지 (§3b 민감도_쓰는_법 · 거부권 아님) — 주 τ 의 1등이 τ− · τ+ 모두에서도 1등 (공동 포함) 이면 'τ 강건' · 아니면 'τ 민감'."""
+    return {u: ("τ 강건" if (u in fin_minus and u in fin_plus) else "τ 민감") for u in final}
+
+
+def b3c_rank(units, vals, bk):
+    """⑦ 순위 (기록만 · 묶음 2 R9 꼴) — r = 1 + #(⑦ 가 w 를 넘게 큰 조성)."""
+    k = [u for u in units if vals[u][bk] is not None]
+    return {u: 1 + sum(1 for v in k if vals[v][bk] - vals[u][bk] > B3C_W) for u in k}
+
+
+def b3c_texts(card):
+    """카드 §5a · §5b (+ 개정 1 의 1 이 더한 금지) · §5c 원문 (판독은 문장을 새로 쓰지 않는다)."""
+    am = [v for k, v in card.items() if k.startswith("⏩_개정_1")][0]
+    return {"allowed_5a": card["5a_나오면_말할_수_있는_것"], "forbidden_5b": card["5b_나와도_말하지_않을_것"],
+            "forbidden_amendment1_1": am["1_홉_수_줄_빼기 (EZ Q2 P1)"], "not_same_table_5c": card["5c_한_표에_놓으면_안_되는_것"]}
+
+
+def _b3c_load(run_dir):
+    """실행 폴더 → {fetch, classes, refs, tau, products, manifest, problems}."""
+    B = _b3c_runner()
+    d, out = Path(run_dir), {"problems": []}
+    for k in ("fetch", "classes", "tau", "manifest"):
+        p = d / B.FILES[k]
+        try:
+            out[k] = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else None
+        except ValueError:
+            out[k] = None
+            out["problems"].append(f"{p.name} 를 못 읽는다")
+    for k in ("refs", "products"):
+        p = d / B.FILES[k]
+        try:
+            out[k] = B.read_jsonl(p) if p.is_file() else None
+        except ValueError as ex:
+            out[k] = None
+            out["problems"].append(str(ex))
+    return out
+
+
+def b3c_readout(run_dir, seal_path, seal_sha, ov=None):
+    """카드 §4 · §5 대로 판독. ov = selftest 주입 (ledger · card_path · b2_raw · b2_readout_path · closed_path · b2_overrides · card_refs ·
+    skip_g1). 막는 게이트 (결정 · 봉인 · G0 · G1 · G2 · G5 · G6) 하나라도 불통과면 표 없음 (멈춘다) · G3 불통과면 'C 판정 없음' 으로 닫는다."""
+    ov = ov or {}
+    B = _b3c_runner()
+    res = {"card": "db/properties/" + B3C_CARD.name, "decision": B3C_DECISION, "run_dir": str(run_dir),
+           "constants": {"w7": B3C_W, "phi_U_max": B3C_PHI_U, "ledger_tol": B3C_LEDGER_TOL, "g4_min_n": B3C_G4_MIN_N, "rho": B3C_RHO,
+                         "brackets": {k: {"X_open": v[0], "halide": v[1]} for k, v in B3C_BRACKETS.items()},
+                         "gates": {a: {"host": h, "width": B2_W[a], "direction": B2_DIR[a], "name": n} for a, (h, n) in B3C_GATES.items()}},
+           "⛔": "⑦ 은 빈 격자 정적 길 열림 대리 — 전도도 · 확산 · Ea · 계면 저항이 아니다 · τ · E_xD 는 bvlain 내부 eV 척도 (장벽 아님) · 값은 이 파일에서만"}
+    if not _b2_has_pm():
+        res.update(blocking=["pymatgen"], **{"⛔_표_없음": "pymatgen 이 없다"})
+        return res
+    G = {}
+    ct = Path(ov.get("card_path") or B3C_CARD).read_text(encoding="utf-8")
+    card = json.loads(ct)
+    seal, sprob = B.seal_check(seal_path, seal_sha, ledger_path=ov.get("ledger"), card_path=ov.get("card_path"))
+    miss = b3c_card_check(ct)
+    if seal is not None and (seal.get("tools_sha256") or {}).get("tools/cascade/analyze_cathode_reactivity.py#B3C") != b3c_section_sha():
+        sprob.append("판독기 B3C 구역 sha256 ≠ 봉인 (판독 규칙이 봉인 뒤 바뀌었다 — 새 봉인 · 재개 조건 ③)")
+    G["seal"] = {"ok": seal is not None and not sprob and not miss, "problems": sprob[:10], "card_missing": miss[:10]}
+    D = _b3c_load(run_dir)
+    # G0 — 실행 기록 (lock · bvlain 해시 · 러너 selftest · 러너 · 봉인 해시가 실행마다 같다)
+    g0 = list(D["problems"])
+    invs = (D.get("manifest") or {}).get("invocations") or []
+    steps = [x.get("step") for x in invs]
+    for need in ("classify", "refs", "products"):
+        if need not in steps:
+            g0.append(f"실행 기록에 {need} 단계가 없다")
+    rsh = (seal or {}).get("tools_sha256", {}).get(B.SELF_REL)
+    for x in invs:
+        lk = x.get("lock") or {}
+        if lk.get("freeze_sha256") != B.LOCK_SHA256 or not str(lk.get("python", "")).startswith("3.13."):
+            g0.append(f"{x.get('step')}: lock (pip freeze · Python 3.13) 불일치")
+        if (x.get("bvlain") or {}).get("why") is not None:
+            g0.append(f"{x.get('step')}: bvlain 해시 불일치")
+        if x.get("selftest_ok") is not True:
+            g0.append(f"{x.get('step')}: 러너 selftest 기록이 통과가 아니다")
+        if x.get("runner_sha256") != rsh or x.get("seal_sha256") != seal_sha:
+            g0.append(f"{x.get('step')}: 러너 · 봉인 sha256 이 봉인 기록과 다르다")
+    G["G0"] = {"ok": not g0, "problems": g0[:20], "n_invocations": len(invs)}
+    # G1 — 묶음 2 마감 판독 재현 (묶음 1 재현 포함 = B1)
+    if ov.get("skip_g1"):
+        G["G1"] = {"ok": True, "why": "selftest 주입 (재현 생략)"}
+        b2ro = json.loads(Path(ov["b2_readout_path"]).read_text(encoding="utf-8"))
+    else:
+        b2ro = json.loads(Path(ov.get("b2_readout_path") or B3C_B2_READOUT).read_text(encoding="utf-8"))
+        rep = b2_readout(Path(ov.get("b2_raw") or B3C_B2_RAW), **(ov.get("b2_overrides") or {}))
+        dif = _b2_diff(_b2_strip(b2ro), _b2_strip(json.loads(json.dumps(rep, ensure_ascii=False, default=str))))
+        G["G1"] = {"ok": not rep.get("blocking") and not dif, "n_diff": len(dif), "diff": dif[:10], "blocking": rep.get("blocking")}
+    res["gates"] = G
+    if seal is None:
+        res["blocking"] = ["seal"]
+        res["⛔_표_없음"] = "봉인 기록을 못 읽는다 — 판독하지 않는다"
+        return res
+    # 기준 물질 — G6 · G3 (러너 판정을 같은 순수 함수로 다시 내서 τ 기록과 같아야 한다)
+    tau = D.get("tau") or {}
+    rows_ref = D.get("refs") or []
+    g6r = []
+    if not tau:
+        g6r.append("tau_record.json 이 없다")
+    else:
+        if tau.get("seal_sha256") != seal_sha or tau.get("runner_sha256") != rsh:
+            g6r.append("τ 기록의 봉인 · 러너 해시가 다르다")
+        if tau.get("gate_pass_sha256") != (seal.get("gate_pass") or {}).get("sha256"):
+            g6r.append("τ 기록의 문 통과 목록 해시가 봉인과 다르다 (개정 1 의 6)")
+        if tau.get("refs_bvse_sha256") != (_b3c_sha(Path(run_dir) / B.FILES["refs"]) if (Path(run_dir) / B.FILES["refs"]).is_file() else None):
+            g6r.append("τ 기록의 refs_bvse 해시가 지금 파일과 다르다")
+        judge, _ = B.refs_judge(seal["refs"], rows_ref)
+        if json.loads(json.dumps(judge)) != {k: tau.get(k) for k in ("g6", "g3", "ok_for_products")}:
+            g6r.append("기준 물질 판정을 다시 내면 τ 기록과 다르다")
+        g6r += [f"기준 물질 G6: {x}" for x in (tau.get("g6") or {}).get("problems") or []]
+    G["G6_refs"] = {"ok": not g6r, "problems": g6r[:10]}
+    G["G3"] = {k: (tau.get("g3") or {}).get(k) for k in ("pass", "why", "max_F", "min_P", "gap")} if tau else {"pass": None}
+    pre_block = [k for k in ("seal", "G0", "G1", "G6_refs") if not G[k]["ok"]]
+    if pre_block:
+        res["blocking"] = pre_block
+        res["⛔_표_없음"] = f"막는 게이트 불통과 {pre_block} — 판독하지 않는다 (멈춘다 · 닫는 것이 아니다 · 카드 §9)"
+        return res
+    texts = b3c_texts(card)
+    if not G["G3"].get("pass"):
+        res["blocking"] = []
+        res["closure"] = {"kind": "G3 불통과", "statement_5a": texts["allowed_5a"][2],
+                          "why": G["G3"].get("why"), "rule": "기준 물질 · τ 규칙을 바꾸지 않는다 · §9 'G3 불통과' 로 닫는다"}
+        res["texts"] = texts
+        return res
+    taus = {"tau": tau["g3"]["tau"], "tau_minus": tau["g3"]["tau_minus"], "tau_plus": tau["g3"]["tau_plus"]}
+    # G2 — 산물 목록 · 류 · 구조 · 실행 (부분 판독 금지)
+    g2 = []
+    L = b2_load(Path(ov.get("b2_raw") or B3C_B2_RAW))
+    gv = (L.get("gaps_vol") or {}).get("gaps") or {}
+    prods, pprob = b3c_li_products(L, gv)
+    g2 += pprob
+    sp_ = seal.get("products") or {}
+    if sorted(prods) != sorted(sp_) or any(prods[f]["pre_class"] != sp_[f]["pre_class"] for f in prods if f in sp_):
+        g2.append("산물 종류 · 류 ①–④ 가 봉인과 다르다")
+    cl = D.get("classes") or {}
+    if not cl:
+        g2.append("classes.json 이 없다")
+    else:
+        if cl.get("seal_sha256") != seal_sha or _b3c_sha(Path(run_dir) / B.FILES["classes"]) != tau.get("classes_sha256"):
+            g2.append("classes.json 해시가 봉인 · τ 기록과 다르다 (류는 지도 전에 정해 해시)")
+        if sorted(cl.get("products") or {}) != sorted(prods):
+            g2.append("classes.json 의 산물 목록이 원자료와 다르다")
+    fl = D.get("fetch") or {}
+    if _b3c_sha(Path(run_dir) / B.FILES["fetch"]) != (seal.get("fetch_log") or {}).get("sha256") if (Path(run_dir) / B.FILES["fetch"]).is_file() else True:
+        g2.append("fetch_log.json 해시가 봉인과 다르다")
+    items = {it["key"]: it for it in fl.get("items") or []}
+    for f, p in prods.items():
+        c = (cl.get("products") or {}).get(f) or {}
+        if p["pre_class"] == "needs_structure":
+            it = items.get(c.get("item_key"))
+            if not it or (it.get("request") or {}).get("material_id") != p["recorded"]["material_id"]:
+                g2.append(f"산물 {f}: 받은 구조 항목이 묶음 2 기록 mp-id 와 다르다")
+    pr_all = D.get("products") or []
+    keep, drop = B.stale_product_rows(pr_all, _b3c_sha(Path(run_dir) / B.FILES["tau"]), tau.get("created_utc", ""), rsh, seal_sha)
+    runs = {}
+    for r in keep:
+        if r["key"] in runs:
+            g2.append(f"산물 실행 {r['key']} 행이 둘 이상")
+        runs[r["key"]] = r
+    need = sorted(k for k, c in (cl.get("items") or {}).items() if c["class"] == "MAP" and set(c["roles"]) & {"product", "halide_rocksalt"})
+    miss_r = [k for k in need if k not in runs]
+    if miss_r:
+        g2.append(f"지도를 그릴 산물 실행이 없다 {miss_r[:5]} (부분 판독 금지)")
+    G["G2"] = {"ok": not g2, "problems": g2[:20], "n_products": len(prods), "n_dropped_rows_before_tau": len(drop),
+               "product_classes_pre_map": {k: sum(1 for c in (cl.get("products") or {}).values() if c["class"] == k)
+                                           for k in sorted({c["class"] for c in (cl.get("products") or {}).values()})}}
+    # G6 — 산물 실행 (실제 간격 · 초셀 덮음 · k 번째 이웃 · 초셀 배수) — 기록을 다시 본다 (status 만 믿지 않는다)
+    g6 = []
+    for k in need:
+        r = runs.get(k)
+        if r is None:
+            continue
+        if r["status"] not in ("ok", "U-run"):
+            g6.append(f"{k}: {r['status']} — {r.get('why')}")
+            continue
+        if r["status"] == "ok":
+            if not (r.get("coverage") or {}).get("ok") or any(s > B.SETTINGS["max_spacing_A"] for s in r.get("spacing_A") or [1e9]):
+                g6.append(f"{k}: 덮음 · 실제 간격 기록이 G6 를 못 지난다")
+            if r.get("scale_used") != (r.get("coverage") or {}).get("scale"):
+                g6.append(f"{k}: bvlain 초셀 배수 ≠ 덮음 계산")
+            km = B.e_in(r.get("kth_min_A"))
+            if km is None or km < B.SETTINGS["kth_min_A"] or r.get("k") not in (B.SETTINGS["k"], B.SETTINGS["k_fallback"]):
+                g6.append(f"{k}: k 번째 이웃 기록이 G6 를 못 지난다")
+    G["G6"] = {"ok": not g6, "problems": g6[:20]}
+    blk = [k for k in ("G2", "G6") if not G[k]["ok"]]
+    if blk:
+        res["blocking"] = blk
+        res["⛔_표_없음"] = f"막는 게이트 불통과 {blk} — 판독하지 않는다 (멈춘다 · 카드 §9)"
+        return res
+    # ⑦ — τ · τ− · τ+ 마다 (판마다 값 · 모름 사유)
+    rows_li, rprob = b3c_li_rows(L)
+    anion_of = {}
+    for k_, c in (cl.get("items") or {}).items():
+        an = sorted(el for el, q in (c.get("oxidation_states") or {}).items() if q < 0)
+        anion_of[k_] = "·".join(an) if an else None
+
+    def mk_extra(tv):
+        def ex(rf, poly):
+            hal = seal.get("halide_rocksalt") or {}
+            key = hal[rf]["key"] if (poly == "rs" and rf in hal) else cl["products"][rf].get("item_key")
+            r = runs.get(key) or {}
+            e3 = B.e_in((r.get("barriers") or {}).get("E_3D"))
+            import decimal as _d
+            bd = e3 is not None and math.isfinite(e3) and abs(_d.Decimal(repr(e3)) - _d.Decimal(tv)) <= _d.Decimal(str(B3C_BOUNDARY_EV))
+            return {"boundary": bd, "anion_group": anion_of.get(key)}
+        return ex
+    per_tau = {}
+    for tn, tv in taus.items():
+        cls = b3c_classifier(cl, runs, seal, tv)
+        host = b3c_row7(rows_li["HOST"], gv, cls, mk_extra(tv) if tn == "tau" else None)
+        designs = {sp: b3c_row7(rows_li[sp], gv, cls, mk_extra(tv) if tn == "tau" else None) for sp in sorted(rows_li) if sp != "HOST"}
+        d7 = {sp: {bk: (None if (d[bk]["value"] is None or host[bk]["value"] is None) else d[bk]["value"] - host[bk]["value"])
+                   for bk in B3C_BRACKETS} for sp, d in designs.items()}
+        per_tau[tn] = {"host": host, "designs": designs, "d7": d7}
+    # G5 — 호스트 정의 · 장부 · Li2S ≡ 호스트 · 같은 조성
+    P0 = per_tau["tau"]
+    groups = {}
+    for r in b2ro["rows"]:
+        groups.setdefault(_b2_key(r["formula"]), []).append(r["species"])
+    same = sorted(sorted(v) for v in groups.values() if len(v) > 1)
+    g5 = b3c_g5(per_tau, same)
+    G["G5"] = {"ok": not g5, "problems": g5[:20], "same_composition_groups": same}
+    if not G["G5"]["ok"]:
+        res["blocking"] = ["G5"]
+        res["⛔_표_없음"] = "막는 게이트 불통과 ['G5'] — 판독하지 않는다 (멈춘다 · 카드 §9)"
+        return res
+    res["blocking"] = []
+    # 줄 A · 문 · G4 · G7 · 1등
+    rows_b2 = {r["species"]: r for r in b2ro["rows"]}
+    gate = {sp: b3c_gate_eval(r.get("values")) for sp, r in rows_b2.items()}
+    gp_now = b3c_gate_pass(b2ro)
+    G["gate_pass_list"] = {"ok": gp_now["sha256"] == (seal.get("gate_pass") or {}).get("sha256"), "line_A_n_pass": gp_now["line_A"]["n_pass"],
+                           "all_91_n_pass": gp_now["all_91"]["n_pass"]}
+    if not G["gate_pass_list"]["ok"]:
+        res["blocking"] = ["gate_pass_list"]
+        res["⛔_표_없음"] = "문 통과 목록이 봉인 (개정 1 의 6) 과 다르다 — 판독하지 않는다"
+        return res
+    line = b3c_line_a(b2ro["rows"])
+    U = {"·".join(sp): sp for _, sp in line}
+
+    def uval(P, u):
+        return {bk: P["d7"][U[u][0]][bk] for bk in B3C_BRACKETS}
+    vals = {tn: {u: uval(P, u) for u in U} for tn, P in per_tau.items()}
+    g4 = {bk: b3c_iqr_g4([vals["tau"][u][bk] for u in U]) for bk in B3C_BRACKETS}
+    for bk in B3C_BRACKETS:
+        v91 = [P0["d7"][s][bk] for s in P0["d7"] if P0["d7"][s][bk] is not None]
+        g4[bk]["iqr_91_기록만"] = b2_iqr(v91)
+        cnt = {}
+        for x in v91:
+            cnt[round(x, 6)] = cnt.get(round(x, 6), 0) + 1
+        g4[bk]["distribution_91"] = [[x, c] for x, c in sorted(cnt.items())]
+    g7 = {}
+    for bk in B3C_BRACKETS:
+        ra, na = b3c_rho([(vals["tau"][u][bk], rows_b2[U[u][0]]["values"].get("dphi_li")) for u in U])
+        r9, n9 = b3c_rho([(P0["d7"][s][bk], rows_b2[s]["values"].get("dphi_li")) for s in P0["d7"]])
+        others = {}
+        for a in ("d_ncm", "d_li", "f_ins", "sv_ncm"):
+            rr, nn = b3c_rho([(P0["d7"][s][bk], None if rows_b2[s]["values"].get(a) is None else b2_aligned(a, rows_b2[s]["values"][a]))
+                              for s in P0["d7"]])
+            others[a] = {"rho": rr, "n": nn}
+        over = b3c_overlap(ra, r9)
+        g7[bk] = {"rho_line_A": ra, "n_line_A": na, "rho_91": r9, "n_91": n9, "overlap": over, "others_기록만": others}
+    G["G4"] = {"ok": all(v["pass"] for v in g4.values()), "per_bracket": g4}
+    G["G7"] = {"ok": not any(v["overlap"] for v in g7.values()), "per_bracket": g7}
+    gpass = {u: b3c_gates_all(gate[U[u][0]]) for u in U}
+    win = {}
+    for tn in taus:
+        cands = [u for u in U if gpass[u] and all(vals[tn][u][bk] is not None for bk in B3C_BRACKETS)]
+        per, fin = b3c_winners(cands, vals[tn])
+        win[tn] = {"candidates": cands, "per_bracket": per, "final": fin}
+    final = win["tau"]["final"] if (G["G4"]["ok"] and G["G7"]["ok"]) else []
+    tau_label = b3c_tau_label(final, win["tau_minus"]["final"], win["tau_plus"]["final"])
+    # 근접 탈락표 (진단 · 승자 아님)
+    near = {"one_gate_failed": [], "gates_passed_but_below_w": [], "unknown_7": []}
+    for u in U:
+        ev = gate[U[u][0]]
+        bad = [a for a, v in ev.items() if v["pass"] is not True]
+        if len(bad) == 1:
+            near["one_gate_failed"].append({"unit": U[u], "gate": B3C_GATES[bad[0]][1], "margin": ev[bad[0]]["margin"]})
+        known = all(vals["tau"][u][bk] is not None for bk in B3C_BRACKETS)
+        if not bad and known and any(vals["tau"][u][bk] < B3C_W for bk in B3C_BRACKETS):
+            near["gates_passed_but_below_w"].append({"unit": U[u], "margin_vs_w": {bk: vals["tau"][u][bk] - B3C_W for bk in B3C_BRACKETS}})
+        if not known:
+            d = P0["designs"][U[u][0]]
+            near["unknown_7"].append({"unit": U[u], "why": {bk: d[bk]["why"] for bk in B3C_BRACKETS if d[bk]["value"] is None},
+                                      "phi_U_by_reason": {bk: (d[bk].get("frac") or {}).get("phi_U_by_reason") for bk in B3C_BRACKETS}})
+    # 결론 (§5a 문장 원문 · 채울 칸만)
+    if not G["G4"]["ok"]:
+        concl = {"kind": "G4 — 1등 없음", "why": {bk: v["why"] for bk, v in g4.items() if not v["pass"]}, "statement_5a": texts["allowed_5a"][2]}
+    elif not G["G7"]["ok"]:
+        concl = {"kind": "G7 — 독립 C 승자 없음 (⑦ 순위는 기록만)", "statement_5a": texts["allowed_5a"][2]}
+    elif final:
+        concl = {"kind": "1등 (공동 포함)", "winners": [U[u] for u in final], "tau_label": {"·".join(U[u]): tau_label[u] for u in final},
+                 "statement_5a": texts["allowed_5a"][0],
+                 "fill": {"<설계>": [U[u] for u in final], "φ_X": {"·".join(U[u]): {bk: (P0["designs"][U[u][0]][bk]["frac"] or {}).get("phi_X") for bk in B3C_BRACKETS} for u in final},
+                          "X_phases": {"·".join(U[u]): sorted({x for bk in B3C_BRACKETS for x in (P0["designs"][U[u][0]][bk]["frac"] or {}).get("X_phases", [])}) for u in final}}}
+    else:
+        split = {"X 두 판에 달렸다": bool(set(win["tau"]["per_bracket"]["lo_hull"]) ^ set(win["tau"]["per_bracket"]["hi_hull"])
+                                         or set(win["tau"]["per_bracket"]["lo_rs"]) ^ set(win["tau"]["per_bracket"]["hi_rs"])),
+                 "할라이드 두 판에 달렸다": bool(set(win["tau"]["per_bracket"]["lo_hull"]) ^ set(win["tau"]["per_bracket"]["lo_rs"])
+                                            or set(win["tau"]["per_bracket"]["hi_hull"]) ^ set(win["tau"]["per_bracket"]["hi_rs"]))}
+        any_b = any(win["tau"]["per_bracket"][bk] for bk in B3C_BRACKETS)
+        concl = {"kind": "통과 0 건" if not any_b else "네 판 모두에서 버티는 1등이 없다", "split": split if any_b else None,
+                 "statement_5a": texts["allowed_5a"][1], "near_miss": "근접 탈락표는 진단이다 (승자 · 후보 아님 · 문을 느슨하게 하지 않는다)"}
+    ranks = {bk: b3c_rank(list(U), vals["tau"], bk) for bk in B3C_BRACKETS}
+    # 할라이드 두 판 C/N 이 갈린 산물 (결과표 표시)
+    cls0 = b3c_classifier(cl, runs, seal, taus["tau"])
+    hsplit = [h for h in B3C_HALIDES if h in (cl.get("products") or {}) and cls0(h, "hull") != cls0(h, "rs")]
+    # 묶음 2 나란히 (§5_나란히_묶음_2 · 마감 그대로)
+    side = seal.get("bundle2_side_by_side") or {}
+    top = side.get("leximin_top10") or []
+    sp2u = {s: u for u in U for s in U[u]}
+    top_pass = [{"species": s, "passes_C_gates": bool(s in sp2u and gpass[sp2u[s]]), "rank_7_lo_hull": ranks["lo_hull"].get(sp2u.get(s))}
+                for s in top]
+    res["bundle2_side_by_side"] = {"pareto_layer1": side.get("pareto_layer1"), "leximin_top10": top, "top10_C": top_pass,
+                                   "C_winner_in_top10": sorted(s for u in final for s in U[u] if s in top),
+                                   "C_winner_in_layer1": sorted(s for u in final for s in U[u] if s in (side.get("pareto_layer1") or []))}
+    res["tau"] = {"tau_record_sha256": _b3c_sha(Path(run_dir) / B.FILES["tau"]), **{k: taus[k] for k in taus},
+                  "⛔": "bvlain 0.25.1 내부 eV 척도의 분류 문턱 — 장벽 · Ea 아님 (홉 수 줄 없음)"}
+    res["conclusion"] = concl
+    res["winners"] = {tn: w for tn, w in win.items()}
+    res["near_miss"] = near
+    res["halide_split_products"] = hsplit
+    res["line_A"] = [{"unit": U[u], "gates": {B3C_GATES[a][1]: gate[U[u][0]][a] for a in B3C_GATES}, "gates_pass": gpass[u],
+                      "d7": vals["tau"][u], "d7_tau_minus": vals["tau_minus"][u], "d7_tau_plus": vals["tau_plus"][u],
+                      "rank_7": {bk: ranks[bk].get(u) for bk in B3C_BRACKETS},
+                      "fractions": {bk: {k: (P0["designs"][U[u][0]][bk]["frac"] or {}).get(k)
+                                         for k in ("phi_met", "phi_X", "phi_B0", "phi_U", "phi_U_by_reason", "phi_V", "phi_N", "X_phases")}
+                                    for bk in B3C_BRACKETS},
+                      "tau_pm_winner": {"tau_minus": u in win["tau_minus"]["final"], "tau_plus": u in win["tau_plus"]["final"]}} for u in U]
+    res["rows"] = [{"species": sp, "group": rows_b2[sp]["group"], "in_line": rows_b2[sp].get("in_line"), "d7": P0["d7"][sp],
+                    "f": {bk: P0["designs"][sp][bk]["value"] for bk in B3C_BRACKETS}, "why": {bk: P0["designs"][sp][bk]["why"] for bk in B3C_BRACKETS},
+                    "frac": {bk: P0["designs"][sp][bk].get("frac") for bk in B3C_BRACKETS}, "gates": gate[sp]} for sp in sorted(P0["d7"])]
+    res["host"] = {bk: {"f": P0["host"][bk]["value"], "frac": P0["host"][bk].get("frac")} for bk in B3C_BRACKETS}
+    res["products_table"] = {k: {"formula": runs[k]["formula"], "roles": runs[k]["roles"], "status": runs[k]["status"],
+                                 "barriers": runs[k].get("barriers"), "cell": runs[k].get("cell"), "k": runs[k].get("k"),
+                                 "class_at_tau": (B.classify_cn(runs[k]["barriers"]["E_3D"], taus["tau"]) if runs[k]["status"] == "ok" else "U-run")}
+                             for k in need}
+    res["texts"] = texts
+    return res
+
+
+def b3c_write_csv(res, path):
+    """Origin 용 CSV (설계마다 한 줄 · 열 이름 명시) — ⑦ 네 판 · 몫 · 문 · 순위."""
+    BK = list(B3C_BRACKETS)
+    cols = ["species", "group", "in_line"] + [f"d7_{b}" for b in BK] + [f"f_{b}" for b in BK] + \
+           [f"phi_{k}_{b}" for k in ("met", "X", "B0", "U", "V", "N") for b in BK] + [f"gate_{a}_margin" for a in B3C_GATES]
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write("# cascade 묶음 3C (카드 " + res["card"] + ") — d7 = f_cond,3D(τ) 설계 − 호스트 (lo · hi × hull · rs) · 빈 격자 정적 대리 · "
+                 "bvlain 0.25.1 내부 eV 척도 · 전도도 · Ea 아님 · 값은 이 파일 · 판독 JSON 에서만\n")
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for r in res.get("rows") or []:
+            line = [r["species"], r["group"], r["in_line"]] + [r["d7"][b] for b in BK] + [r["f"][b] for b in BK]
+            for k in ("met", "X", "B0", "U", "V", "N"):
+                line += [(r["frac"][b] or {}).get(f"phi_{k}") for b in BK]
+            line += [r["gates"][a]["margin"] for a in B3C_GATES]
+            w.writerow(["" if x is None else x for x in line])
+
+
+def _b3c_out_refused(out):
+    o = Path(out)
+    return "bundle3c" not in o.name or o.resolve() in {p.resolve() for p in (B3C_B2_READOUT, B3C_B2_CLOSED, B3C_CARD)}
+
+
+# ▲▲▲ B3C 구역 끝 ▲▲▲
+
+
+def b3c_main(argv):
+    """--bundle3c_seal · --bundle3c_seal_finalize · --bundle3c 실행 입구."""
+    B = _b3c_runner()
+
+    def arg(n):
+        if n in argv and argv.index(n) + 1 < len(argv):
+            return argv[argv.index(n) + 1]
+        return None
+    try:
+        if "--bundle3c_seal" in argv:
+            out = Path(arg("--out") or (B3C_SEAL_DIR / "prereg_seal_stage1_2026_12_01.json"))
+            if out.exists():
+                print(f"⛔ {out} 이 이미 있다 — 봉인은 덮어쓰지 않는다")
+                return 2
+            seal = b3c_seal_stage1()
+            B.write_json(out, seal)
+            print(f"봉인 1 단계 → {out}\n  sha256 {B.sha256_file(out)}\n  산물 {len(seal['products'])} 종 · 류 ①–④ {seal['product_counts_pre']} · "
+                  f"받기 {len(seal['fetch_plan'])} 항목 · 문 통과 줄 A {seal['gate_pass']['line_A']['n_pass']} / {seal['gate_pass']['line_A']['n_units']} · "
+                  f"91 {seal['gate_pass']['all_91']['n_pass']} / {seal['gate_pass']['all_91']['n']} (값 · ⑦ 없음)")
+            return 0
+        if "--bundle3c_seal_finalize" in argv:
+            out = Path(arg("--out") or (B3C_SEAL_DIR / "prereg_seal_final_2026_12_01.json"))
+            if out.exists():
+                print(f"⛔ {out} 이 이미 있다 — 봉인은 덮어쓰지 않는다")
+                return 2
+            fin = b3c_seal_finalize(arg("--seal"), arg("--seal_sha256"), arg("--fetch_log"))
+            B.write_json(out, fin)
+            print(f"봉인 최종 → {out}\n  sha256 {B.sha256_file(out)}  ← 이 값을 결정 원장 비준 칸 (ratification) 에 적는다 (사용자) — 그 전에는 러너가 거부한다\n"
+                  f"  할라이드 암염 판 {[(h, v['material_id']) for h, v in fin['halide_rocksalt'].items()]}")
+            return 0
+        if "--bundle3c" in argv:
+            run_dir = arg("--bundle3c")
+            out = Path(arg("--out") or (PROP / f"cascade_axes_bundle3c_readout_{datetime.date.today().strftime('%Y_%m_%d')}.json"))
+            if _b3c_out_refused(out):
+                print(f"⛔ --out {out} — 'bundle3c' 가 없는 이름 · 봉인 파일에는 쓰지 않는다")
+                return 2
+            res = b3c_readout(run_dir, arg("--seal"), arg("--seal_sha256"))
+            out.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+            for k, g in (res.get("gates") or {}).items():
+                if isinstance(g, dict):
+                    print(f"  {k:15s} {'⭕' if g.get('ok', g.get('pass')) else '⛔'}  " +
+                          json.dumps({x: y for x, y in g.items() if x in ("problems", "why", "n_diff", "n_pass", "line_A_n_pass")}, ensure_ascii=False, default=str)[:150])
+            if res.get("blocking"):
+                print(f"⛔ 막는 게이트 {res['blocking']} — 표 없음 → {out}")
+                return 2
+            if res.get("rows"):
+                b3c_write_csv(res, out.with_name(out.stem + "_designs.csv"))
+            c = res.get("conclusion") or res.get("closure") or {}
+            print(f"결론: {c.get('kind')} → {out}")
+            return 0
+    except (ValueError, KeyError, OSError) as ex:
+        print(f"⛔ {type(ex).__name__}: {ex}")
+        return 2
+    return 2
+
+
+
+def _b3c_world(td, E3=None, b2_mut=None, cls_mut=None, prod_mut=None, tau_mut=None, man_mut=None, final_mut=None, ledger_hash=True):
+    """selftest — 가상 묶음 2 (_b2_synth · 지어낸 수) + 가상 3C 실행 폴더 (토이 값 · bvlain 없음). (run_dir, seal_path, seal_sha, ov)."""
+    B = _b3c_runner()
+    td = Path(td)
+    (td / "b2").mkdir()
+    d, sealed, ref, exp = _b2_synth(td / "b2", b2_mut)
+    card2 = B2_CARD.read_text(encoding="utf-8")
+    b2o = {"expected": exp, "card_text": card2, "decision": ("active", "db/properties/" + B2_CARD.name), "sealed": sealed, "b1_ref": ref,
+           "b1_repro": {"problems": []}, "plus_u_b1": (sealed["ncm"], sealed["li"])}
+    r0 = b2_readout(d, **b2o)
+    rop = td / "b2_readout.json"
+    rop.write_text(json.dumps(r0, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
+    clo = td / "closed.json"
+    clo.write_text(json.dumps({"1_확정": {"R13_선택 (무리 A 줄의 Pareto 층 1 · DFT 확인 후보 · 결론 아님)": r0["ranking"]["selection"],
+                                         "R10_약점_순위_상위_10 (leximin 순)": r0["ranking"]["top"]}}, ensure_ascii=False), encoding="utf-8")
+    refs = [{"name": n, "group": g, "mp_id": f"syn-{n}", "spacegroup": None, "nsites_card": None}
+            for n, g in (("Li2O", "F"), ("LiF", "F"), ("Li2S", "P"), ("LiCl", "P"))]
+    s1 = b3c_seal_stage1(readout_path=rop, raw_dir=d, closed_path=clo, card_refs=refs, check_sha16=False)
+    s1p = td / "seal1.json"
+    B.write_json(s1p, s1)
+    s1s = B.sha256_file(s1p)
+    run = td / "run"
+    run.mkdir()
+    E3 = E3 or {}
+    items = []
+    for p in s1["fetch_plan"]:
+        key = p["key"] or f"{p['formula']}_syn-rs-{p['formula']}_rocksalt"
+        mid = (p.get("request") or {}).get("material_id") or f"syn-rs-{p['formula']}"
+        items.append({"key": key, "formula": p["formula"], "roles": p["roles"], "request": p.get("request"), "verdict": "ok",
+                      "returned": {"material_id": mid, "entry_id": f"{mid}-GGA"}, "structure_sha256": "s" * 64,
+                      "fetched": {"spacegroup": "Fm-3m" if "halide_rocksalt" in p["roles"] else None,
+                                  "spacegroup_number": 225 if "halide_rocksalt" in p["roles"] else None},
+                      **({"rocksalt_candidates": [{"entry_id": f"{mid}-GGA"}]} if "halide_rocksalt" in p["roles"] else {})})
+    fl = {"schema": "cascade_bundle3c_fetch/v1", "seal": {"sha256": s1s}, "ok": True, "same_mp_version": True, "items": items,
+          "mp_db_version_before": "2026.09.28", "mp_version_equals_bundle2": True}
+    B.write_json(run / B.FILES["fetch"], fl)
+    fin = b3c_seal_finalize(s1p, s1s, run / B.FILES["fetch"])
+    if final_mut:
+        final_mut(fin)
+    fp = td / "seal_final.json"
+    B.write_json(fp, fin)
+    fs = B.sha256_file(fp)
+    lp = td / "dec.json"
+    B.write_json(lp, {"decisions": [{"id": B3C_DECISION, "decision_state": "active", "card": "db/properties/" + B3C_CARD.name,
+                                     "ratification": {"prereg_seal_sha256": fs if ledger_hash else "0" * 64}}]})
+    oxi = {"Li2O": {"Li": 1, "O": -2}, "LiF": {"Li": 1, "F": -1}, "Li2S": {"Li": 1, "S": -2}, "LiCl": {"Li": 1, "Cl": -1},
+           "LiBr": {"Li": 1, "Br": -1}, "LiI": {"Li": 1, "I": -1}, "Li3P": {"Li": 1, "P": -3}}
+    cit = {}
+    for it in items:
+        c = "X" if it["formula"] == "Li3P" else "MAP"
+        cit[it["key"]] = {"formula": it["formula"], "roles": it["roles"], "class": c, "oxidation_states": oxi.get(it["formula"])}
+    cprod = {}
+    for f, p in fin["products"].items():
+        cprod[f] = ({"class": cit[p["item_key"]]["class"], "item_key": p["item_key"]} if p["pre_class"] == "needs_structure"
+                    else {"class": p["pre_class"], "item_key": None})
+    cl = {"schema": "cascade_bundle3c_classes/v1", "seal_sha256": fs, "fetch_log_sha256": B.sha256_file(run / B.FILES["fetch"]),
+          "items": cit, "products": cprod}
+    if cls_mut:
+        cls_mut(cl)
+    B.write_json(run / B.FILES["classes"], cl)
+    rsha = fin["tools_sha256"][B.SELF_REL]
+    E = {"Li2O": 0.30, "LiF": 0.40, "Li2S": 0.62, "LiCl": 0.75, **E3}
+    base = {"status": "ok", "coverage": {"ok": True, "scale": [3, 3, 3]}, "scale_used": [3, 3, 3], "spacing_A": [0.09] * 3,
+            "kth_min_A": "inf", "k": 100, "map_sha256": "m"}
+    t0 = "2026-12-02T00:00:00.000000Z"
+    rr = []
+    for i, r in enumerate(fin["refs"]):
+        for purpose in ("niggli", "conventional") + (("determinism",) if i == 0 else ()):
+            rr.append({"kind": "ref", "ref": r["name"], "group": r["group"], "key": r["key"], "purpose": purpose, "rule_cell": "niggli",
+                       **base, "cell": "niggli" if purpose != "conventional" else "conventional",
+                       "barriers": {"E_1D": E[r["name"]], "E_2D": E[r["name"]], "E_3D": E[r["name"]]}, "started_utc": t0})
+    (run / B.FILES["refs"]).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rr), encoding="utf-8")
+    judge, _ = B.refs_judge(fin["refs"], rr)
+    tau = {"schema": "cascade_bundle3c_tau/v1", "created_utc": "2026-12-02T01:00:00.000000Z", "seal_sha256": fs,
+           "classes_sha256": B.sha256_file(run / B.FILES["classes"]), "refs_bvse_sha256": B.sha256_file(run / B.FILES["refs"]),
+           "gate_pass_sha256": fin["gate_pass"]["sha256"], "runner_sha256": rsha, **judge}
+    if tau_mut:
+        tau_mut(tau)
+    B.write_json(run / B.FILES["tau"], tau)
+    ts = B.sha256_file(run / B.FILES["tau"])
+    Ep = {"Li2O": (0.30, 0.30, 0.30), "LiF": (0.40, 0.40, 0.40), "Li2S": (0.62, 0.62, 0.62), "LiCl": (0.75, 0.75, 0.75),
+          "LiCl_rs": (0.45, 0.45, 0.45), "LiBr_rs": (0.5, 0.5, 0.5), "LiI_rs": (0.5, 0.5, 0.5)}
+    prow = []
+    for k, c in cit.items():
+        if c["class"] != "MAP" or not set(c["roles"]) & {"product", "halide_rocksalt"}:
+            continue
+        nm = c["formula"] + ("_rs" if "halide_rocksalt" in c["roles"] else "")
+        e1, e2, e3 = Ep.get(nm, (0.9, 0.9, 0.9))
+        prow.append({"kind": "product", "key": k, "formula": c["formula"], "roles": c["roles"], **base,
+                     "barriers": {"E_1D": e1, "E_2D": e2, "E_3D": e3}, "tau_record_sha256": ts, "seal_sha256": fs, "runner_sha256": rsha,
+                     "started_utc": "2026-12-02T02:00:00.000000Z", "source": "run"})
+    if prod_mut:
+        prod_mut(prow)
+    (run / B.FILES["products"]).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in prow), encoding="utf-8")
+    inv = lambda st: {"step": st, "lock": {"freeze_sha256": B.LOCK_SHA256, "python": B.PYTHON_LOCK}, "bvlain": {"why": None},
+                      "selftest_ok": True, "runner_sha256": rsha, "seal_sha256": fs}
+    man = {"invocations": [inv("classify"), inv("refs"), inv("products")]}
+    if man_mut:
+        man_mut(man)
+    B.write_json(run / B.FILES["manifest"], man)
+    ov = {"ledger": lp, "b2_raw": d, "b2_readout_path": rop, "b2_overrides": b2o}
+    return run, fp, fs, ov
+
+
+def b3c_selftest():
+    """묶음 3C 판독기 — 류 ①–④ · 문 · 1등 규칙 · G4 · G7 단위 시험 + 가상 원자료 끝까지 (양성 · 막는 게이트마다 음성 · G3 닫힘 · 판마다 손 계산).
+    ⛔ pymatgen 이 없으면 안 돈 것 — 통과로 세지 않는다. 실제 MP 구조 · bvlain 은 쓰지 않는다 (가상 값)."""
+    import tempfile
+    n, ok_all = [0, 0], [True]
+
+    def chk(c, msg):
+        n[0 if c else 1] += 1
+        ok_all[0] &= bool(c)
+        print(("  ⭕ " if c else "  ⛔ ") + msg)
+    if not _b2_has_pm():
+        chk(False, "[전제] 묶음 3C 판독기 시험은 pymatgen 이 있어야 돈다")
+        print(f"bundle3c selftest: ⭕ {n[0]} · ⛔ {n[1]}")
+        return 1
+    B = _b3c_runner()
+    ct = B3C_CARD.read_text(encoding="utf-8")
+    chk(not b3c_card_check(ct), "[양성] 카드 본문에 판독기 · 러너 조각이 다 있다 (상수 = 카드)")
+    chk(b3c_card_check(ct.replace("f_ins ≥ 7/8", "f_ins ≥ 6/8")) == ["f_ins ≥ 7/8"], "[음성] 카드의 ④ 문 문턱을 바꾸면 잡는다")
+    # ── 류 ①–④ (묶음 2 등급) ──
+    gp = {"Li2S": {"band_gap_MP_eV": 3.4}, "LiGdO2": {"band_gap_MP_eV": 0.5}, "GdP": {"band_gap_MP_eV": 0.0}, "NdP": {"band_gap_MP_eV": 0.3},
+          "LiZnP": {"band_gap_MP_eV": 0.0}, "Li3P": {"band_gap_MP_eV": 0.7}, "CaS": {"band_gap_MP_eV": 3.5}, "LiFeP": {"band_gap_MP_eV": 1.0},
+          "LiGdFeO3": {"band_gap_MP_eV": 1.0}}
+    pc = {f: b3c_pre_class(f, gp)[0] for f in ("Li2S", "LiGdO2", "GdP", "NdP", "LiZnP", "Li3P", "CaS", "LiFeP", "LiAl", "SiCl4", "LiGdFeO3", "LiNdS2")}
+    chk(pc == {"Li2S": "needs_structure", "LiGdO2": "needs_structure", "GdP": "U-gap", "NdP": "B0", "LiZnP": "M", "Li3P": "needs_structure",
+               "CaS": "B0", "LiFeP": "U-gap", "LiAl": "M", "SiCl4": "V", "LiGdFeO3": "U-gap", "LiNdS2": "U-gap"},
+        f"[양성 · 음성] 류 ①–④: 금속 (LiZnP 갭 0 — P 가 있어도 M · X 보다 앞) · +U (LiFeP) · 4f 하한 < 0.1 (GdP) · 4f 갭 없음 (LiNdS2) → U-gap · "
+        f"4f 하한 ≥ 0.1 은 비금속 (LiGdO2 지도 · NdP 는 Li 없어 B0) · +U 가 같이 있으면 4f 예외 없음 · 휘발 SiCl4 = V · Li 없는 비금속 = B0 ({pc})")
+    # ── 문 다섯 (봉인 폭 · ④ 호스트 = 1) ──
+    ev = b3c_gate_eval({"d_ncm": -10.0, "d_li": -10.0, "f_ins": 0.875, "sv_ncm": 1.0, "dphi_li": -0.01})
+    ev2 = b3c_gate_eval({"d_ncm": -10.01, "d_li": 5.0, "f_ins": 0.75, "sv_ncm": 1.001, "dphi_li": -0.0101})
+    ev3 = b3c_gate_eval({"d_ncm": 1.0, "d_li": 1.0, "f_ins": None, "sv_ncm": 0.0, "dphi_li": 0.0})
+    chk(b3c_gates_all(ev) and abs(ev["f_ins"]["margin"]) < 1e-12 and [ev2[a]["pass"] for a in B3C_GATES] == [False, True, False, False, False]
+        and not b3c_gates_all(ev3) and ev3["f_ins"]["pass"] is None,
+        "[양성 · 음성] 문: ① ③ ≥ −10 · ④ f_ins ≥ 7/8 (호스트 = 1 − 1/8) · ⑤NCM ≤ +1 · ⑥ ≥ −0.01 — 경계는 지난다 · 넘으면 탈락 · 모름 = 탈락")
+    # ── 1등 규칙 (판마다 최대와 w 안 · ⑦ ≥ +w · 네 판 교집합) ──
+    V = {"a": {"lo_hull": 0.050, "hi_hull": 0.050, "lo_rs": 0.050, "hi_rs": 0.050},
+         "b": {"lo_hull": 0.041, "hi_hull": 0.041, "lo_rs": 0.041, "hi_rs": 0.041},
+         "c": {"lo_hull": 0.039, "hi_hull": 0.060, "lo_rs": 0.039, "hi_rs": 0.060},
+         "d": {"lo_hull": 0.012, "hi_hull": 0.012, "lo_rs": 0.012, "hi_rs": 0.012}}
+    per, fin = b3c_winners(["a", "b", "c", "d"], V)
+    chk(per["lo_hull"] == ["a", "b"] and per["hi_hull"] == ["a", "c"] and fin == ["a"],
+        "[양성] 1등 (공동): 판 최대와 w 안 (a 0.050 · b 0.041 · c 는 lo 0.039 로 w 밖) · 판마다 달라도 네 판 교집합만 (a)")
+    per2, fin2 = b3c_winners(["d", "e"], {"d": {k: 0.012 for k in B3C_BRACKETS}, "e": {k: 0.005 for k in B3C_BRACKETS}})
+    per3, fin3 = b3c_winners(["e"], {"e": {k: 0.009 for k in B3C_BRACKETS}})
+    chk(fin2 == ["d"] and per2["lo_hull"] == ["d"] and fin3 == [] and b3c_winners([], {})[1] == [],
+        "[음성] +w: 최대 (0.012) 와 w 안이어도 ⑦ < +w (0.005) 인 설계는 1등이 아니다 · 최대가 0.009 < w 면 1등 없음 · 후보 0 → 없음")
+    # ── G4 · G7 ──
+    g_few = b3c_iqr_g4([0.02, 0.03, None] + [0.0] * 5)
+    g_flat = b3c_iqr_g4([0.010, 0.012, 0.011, 0.013, 0.012, 0.011, 0.010, 0.014, 0.012])
+    g_ok = b3c_iqr_g4([0.0, 0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, None])
+    chk(not g_few["pass"] and "모름이 많다" in g_few["why"] and not g_flat["pass"] and "갈리지 않는다" in g_flat["why"] and g_ok["pass"] and g_ok["n"] == 9,
+        "[양성 · 음성] G4: 아는 조성 9 개 미만 → 'C 판정 못 함' · IQR < w → '갈리지 않는다 · 1등 없음' · 9 개 · IQR ≥ w → 통과")
+    up = [(i * 0.01, i * 0.001) for i in range(10)]
+    dn = [(i * 0.01, -i * 0.001) for i in range(10)]
+    mix = [(i * 0.01, ((i * 7) % 10) * 0.001) for i in range(10)]
+    chk(abs(b3c_rho(up)[0] - 1.0) < 1e-12 and abs(b3c_rho(dn)[0] + 1.0) < 1e-12 and abs(b3c_rho(mix)[0]) < 0.8 and b3c_rho([(None, 1.0)] * 5)[0] is None,
+        "[양성 · 음성] G7 ρ: 같은 순서 +1 · 반대 −1 · 섞이면 |ρ| < 0.8 · 둘 다 아는 것만")
+    chk(b3c_overlap(-0.85, 0.1) and b3c_overlap(0.2, 0.8) and b3c_overlap(None, 0.1) and not b3c_overlap(0.79, -0.79),
+        "[양성 · 음성] G7 겹침: 줄 A 든 91 이든 |ρ| ≥ 0.8 (ρ ≤ −0.8 도 · 사용자 12-01) · ρ 를 못 내면 겹침 쪽 · 둘 다 < 0.8 이면 독립")
+    chk(b3c_tau_label(["a", "b"], ["a", "b"], ["a"]) == {"a": "τ 강건", "b": "τ 민감"} and b3c_tau_label([], ["a"], ["a"]) == {},
+        "[양성 · 음성] τ± 표지: τ− · τ+ 둘 다에서 1등이면 'τ 강건' · 하나라도 빠지면 'τ 민감' (거부권 아님)")
+    BK4 = list(B3C_BRACKETS)
+    ok_o = {bk: {"value": 0.1, "frac": {"ledger_sum": 1.0}} for bk in BK4}
+    def P5(host=None, li2s=0.0, ca=(0.02, 0.02), led=1.0):
+        h = host or ok_o
+        des = {"Li2S": {bk: {"value": 0.1, "frac": {"ledger_sum": led}} for bk in BK4}, "CaCl2": ok_o, "CaS": ok_o}
+        d7 = {"Li2S": {bk: li2s for bk in BK4}, "CaCl2": {bk: ca[0] for bk in BK4}, "CaS": {bk: ca[1] for bk in BK4}}
+        return {"tau": {"host": h, "designs": des, "d7": d7}}
+    grp = [["CaCl2", "CaS"]]
+    chk(b3c_g5(P5(), grp) == [] and any("호스트" in x for x in b3c_g5(P5(host={**ok_o, "lo_rs": {"value": None, "why": "x"}}), grp))
+        and any("장부" in x for x in b3c_g5(P5(led=0.999), grp)) and any("Li2S" in x for x in b3c_g5(P5(li2s=1e-6), grp))
+        and any("≢" in x for x in b3c_g5(P5(ca=(0.02, 0.021)), grp)) and any("Li2S" in x for x in b3c_g5(P5(li2s=None), grp)),
+        "[양성 · 음성] G5: 호스트 ⑦ 판 하나라도 모름 · 장부 합 ≠ 1 · Li2S ⑦ ≠ 0 (1e-6 · 모름) · 같은 조성 ⑦ 다름 → 멈춤")
+    # ── 가상 원자료 끝까지 ──
+    with tempfile.TemporaryDirectory() as td:
+        run, sp, ss, ov = _b3c_world(td)
+        r = b3c_readout(run, sp, ss, ov)
+        h = r.get("host") or {}
+        want = {"lo_hull": 0.0, "hi_hull": 60.0 / 331.0, "lo_rs": 34.0 / 331.0, "hi_rs": 94.0 / 331.0}
+        got = {bk: (h.get(bk) or {}).get("f") for bk in B3C_BRACKETS}
+        chk(not r.get("blocking") and all(got[bk] is not None and abs(got[bk] - want[bk]) < 1e-12 for bk in B3C_BRACKETS),
+            f"[양성] 호스트 (Li6PS5Cl + 8 Li → Li3P + 5 Li2S + LiCl · 부피 60 · 237 · 34): f lo·hull 0 (Li2S · LiCl 닫힘 · Li3P = X 닫힘) · "
+            f"hi·hull 60/331 (X 열림) · lo·rs 34/331 (암염 LiCl 열림) · hi·rs 94/331 ({r.get('blocking')} · {got})")
+        rows = {x["species"]: x for x in r.get("rows") or []}
+        mg = rows.get("MgO", {}).get("frac", {}).get("lo_hull") or {}
+        chk(rows and abs(rows["MgO"]["d7"]["lo_hull"] - 37.2 / 1298.4) < 1e-9 and abs(rows["Li2S"]["d7"]["hi_rs"]) < 1e-12
+            and abs(mg.get("ledger_sum", 0) - 1.0) < 1e-12 and abs(mg.get("phi_B0", 0) - 32.0 / 1298.4) < 1e-9 and mg.get("X_phases") == ["Li3P"],
+            "[양성] MgO: ⑦ lo·hull = Li2O 몫 37.2/1298.4 (MgS = B0 · 분자 0) · 장부 합 1 · X 상 이름 (Li3P) · Li2S 설계 ⑦ = 0")
+        chk(r.get("halide_split_products") == ["LiCl"] and r["gates"]["G4"]["ok"] is False
+            and "모름이 많다" in r["gates"]["G4"]["per_bracket"]["lo_hull"]["why"] and r["conclusion"]["kind"].startswith("G4"),
+            "[양성] 할라이드 두 판 C/N 이 갈린 산물 (LiCl) 표시 · 가상 줄 A 8 조성 < 9 → G4 'C 판정 못 함' → 1등 없음")
+        al = [x for x in r.get("line_A") or [] if x["unit"] == ["MgO"]]
+        chk(al and al[0]["gates_pass"] and r["gates"]["gate_pass_list"]["ok"] and r["gates"]["G1"]["ok"] and r["gates"]["G1"]["n_diff"] == 0,
+            "[양성] G1: 가상 묶음 2 판독을 같은 원자료에서 다시 내면 다른 곳 0 · 문 통과 목록 = 봉인 (개정 1 의 6)")
+        real_min = globals()["B3C_G4_MIN_N"]
+        try:
+            globals()["B3C_G4_MIN_N"] = 3
+            r3 = b3c_readout(run, sp, ss, ov)
+        finally:
+            globals()["B3C_G4_MIN_N"] = real_min
+        c3 = r3.get("conclusion") or {}
+        chk(c3.get("kind") == "1등 (공동 포함)" and c3.get("winners") == [["MgO"]] and r3["winners"]["tau"]["candidates"] == ["CaCl2·CaS", "MgO", "NaCl"]
+            and c3["fill"]["X_phases"]["MgO"] == ["Li3P"] and c3["tau_label"]["MgO"] == "τ 강건"
+            and r3["bundle2_side_by_side"]["leximin_top10"]
+            and sorted("·".join(x["unit"]) for x in r3["near_miss"]["gates_passed_but_below_w"]) == ["CaCl2·CaS", "NaCl"],
+            f"[양성] (G4 하한만 3 으로 바꾼 길 · 1등 길 시험) 문 지난 후보 CaCl2·CaS · MgO · NaCl 중 네 판 모두 1등 = MgO (CaCl2 0.0004 · NaCl < 0 은 +w 못 넘음) · "
+            f"X 상 이름 · τ± 표지 · 묶음 2 나란히 ({c3.get('kind')} · {c3.get('winners')})")
+    # ── 음성 (막는 게이트마다) ──
+    def run_with(**kw):
+        with tempfile.TemporaryDirectory() as td:
+            run, sp, ss, ov = _b3c_world(td, **{k: v for k, v in kw.items() if k != "post"})
+            if kw.get("post"):
+                kw["post"](run, ov)
+            return b3c_readout(run, sp, ss, ov)
+    rL = run_with(ledger_hash=False)
+    chk(rL.get("blocking") == ["seal"] and "rows" not in rL, "[음성] 원장 비준 칸에 최종 봉인 해시가 없으면 판독하지 않는다")
+    rR = run_with(final_mut=lambda s: s["tools_sha256"].update({"tools/cascade/analyze_cathode_reactivity.py#B3C": "0" * 64}))
+    chk(rR.get("blocking") == ["seal"] and any("B3C 구역" in x for x in rR["gates"]["seal"]["problems"]),
+        "[음성] 판독기 B3C 구역이 봉인 뒤 바뀌면 (봉인의 구역 해시 ≠ 지금) 판독하지 않는다")
+
+    def tamper_b2(run, ov):
+        j = json.loads(Path(ov["b2_readout_path"]).read_text(encoding="utf-8"))
+        j["rows"][0]["values"]["d_ncm"] = 99.0
+        Path(ov["b2_readout_path"]).write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+    rG1 = run_with(post=tamper_b2)
+    chk("G1" in (rG1.get("blocking") or []) and rG1["gates"]["G1"]["n_diff"] >= 1, "[음성] 묶음 2 마감 판독과 다시 낸 판독이 다르면 G1 멈춤")
+    rM = run_with(man_mut=lambda m: m["invocations"][1]["lock"].update(freeze_sha256="0" * 64))
+    chk("G0" in (rM.get("blocking") or []), "[음성] 실행 기록의 pip freeze 해시가 lock 과 다르면 G0 멈춤")
+    rP = run_with(prod_mut=lambda pr: pr.pop(0))
+    chk("G2" in (rP.get("blocking") or []) and any("실행이 없다" in x for x in rP["gates"]["G2"]["problems"]),
+        "[음성] 지도를 그릴 산물 실행이 하나라도 없으면 G2 멈춤 (부분 판독 금지)")
+    rS = run_with(prod_mut=lambda pr: pr[0].update(started_utc="2026-12-02T00:30:00.000000Z"))
+    chk("G2" in (rS.get("blocking") or []) and rS["gates"]["G2"]["n_dropped_rows_before_tau"] == 1,
+        "[음성] τ 기록 전에 시작한 산물 행은 버린다 → 그 산물 실행이 없어 G2 멈춤")
+
+    def tamper_cls(run, ov):
+        p = run / "classes.json"
+        j = json.loads(p.read_text(encoding="utf-8"))
+        j["note"] = "τ 뒤에 고침"
+        p.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
+    rC = run_with(post=tamper_cls)
+    chk("G2" in (rC.get("blocking") or []) and any("classes.json 해시" in x for x in rC["gates"]["G2"]["problems"]),
+        "[음성] 류 (classes.json) 를 τ 기록 뒤에 고치면 G2 멈춤 (류는 지도 전에 정해 해시)")
+    rG6 = run_with(prod_mut=lambda pr: pr[0].update(spacing_A=[0.09, 0.11, 0.09]))
+    chk(rG6.get("blocking") == ["G6"], "[음성] 산물 실행 기록의 실제 간격 > 0.10 Å 이면 G6 멈춤 (status 만 믿지 않는다)")
+    rK = run_with(prod_mut=lambda pr: pr[0].update(kth_min_A=5.0))
+    chk(rK.get("blocking") == ["G6"], "[음성] 산물 실행 기록의 k 번째 이웃 < 6 Å 이면 G6 멈춤")
+    r3x = run_with(E3={"Li2S": 0.45})
+    chk(not r3x.get("blocking") and (r3x.get("closure") or {}).get("kind") == "G3 불통과" and "rows" not in r3x,
+        "[음성] 기준 물질 간격 < 0.10 eV → G3 불통과 — '⑦ 로 C 를 판정하지 않는다' 로 닫는다 (⑦ 표 없음 · 멈춤이 아니다)")
+    def u_oxi(c):
+        k = c["products"]["Li3P"]["item_key"]
+        c["items"][k]["class"] = "U-oxi"
+        c["products"]["Li3P"]["class"] = "U-oxi"
+    rU = run_with(cls_mut=u_oxi)
+    chk(rU.get("blocking") == ["G5"] and any("호스트 ⑦" in x for x in rU["gates"]["G5"]["problems"]),
+        "[음성] 호스트 산물 (Li3P 60/331) 이 U 류 (U-oxi) 로 0.01 을 넘으면 호스트 ⑦ 이 정의되지 않는다 → G5 멈춤")
+    rGP = run_with(final_mut=lambda s: s["gate_pass"].update(sha256="0" * 64))
+    chk(rGP.get("blocking") == ["gate_pass_list"], "[음성] 봉인의 문 통과 목록 해시가 닫힌 묶음 2 판독에서 다시 낸 목록과 다르면 멈춤 (개정 1 의 6)")
+    rT = run_with(tau_mut=lambda t: t["g3"].update(tau="0.55"))
+    chk("G6_refs" in (rT.get("blocking") or []), "[음성] τ 기록의 판정을 손으로 고치면 (다시 낸 판정과 다르다) 멈춤")
+    # 거의 겹치는 kink — 판 하나의 f 가 w 를 넘게 다르면 그 판 모름
+    real_k = globals()["b2_kinks"]
+    with tempfile.TemporaryDirectory() as td:
+        run, sp, ss, ov = _b3c_world(td)
+        rr = None
+        try:
+            def fake_k(row, q):
+                if str(row.get("formula", "")).startswith("Li22MgP4S19Cl4O") and row.get("cathode") == "Li":
+                    v = q(row["reaction"])
+                    if not (isinstance(v, dict) and "lo_hull" in v):
+                        return real_k(row, q)
+                    v2 = json.loads(json.dumps(v))
+                    v2["lo_hull"]["f"] += 0.02
+                    return {"min_index": 0, "tie": [(1, v2)], "near": []}, None
+                return real_k(row, q)
+            globals()["b2_kinks"] = fake_k
+            rr = b3c_readout(run, sp, ss, ov)
+        finally:
+            globals()["b2_kinks"] = real_k
+        mrow = {x["species"]: x for x in (rr or {}).get("rows") or []}.get("MgO") or {}
+        chk(mrow.get("d7", {}).get("lo_hull") is None and "w" in str(mrow.get("why", {}).get("lo_hull")) and mrow["d7"]["hi_hull"] is not None,
+            "[음성] 거의 겹치는 kink (|ΔdE| ≤ 1e-5) 와 f 차 > w → 그 판 ⑦ 모름 (다른 판은 그대로)")
+    print(f"bundle3c selftest: ⭕ {n[0]} · ⛔ {n[1]}")
+    return 0 if ok_all[0] else 1
+
+
 if __name__ == "__main__":
+    if "--selftest_bundle3c" in sys.argv:
+        raise SystemExit(b3c_selftest())
     if "--selftest" in sys.argv:
-        raise SystemExit(max(ax_selftest(), hy_selftest(), li_selftest(), sens_selftest(), b2_selftest()))
+        raise SystemExit(max(ax_selftest(), hy_selftest(), li_selftest(), sens_selftest(), b2_selftest(), b3c_selftest()))
+    if any(a in sys.argv for a in ("--bundle3c", "--bundle3c_seal", "--bundle3c_seal_finalize")):
+        raise SystemExit(b3c_main(sys.argv))
     if "--bundle2" in sys.argv:
         raise SystemExit(b2_main(sys.argv))
     if "--bundle1_repro" in sys.argv:
