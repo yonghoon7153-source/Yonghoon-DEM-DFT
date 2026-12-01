@@ -1,0 +1,1340 @@
+{
+ "schema": "cascade_bundle3c_fetch/v1",
+ "tool": "tools/oxidation/interface_reactivity_v2.py --fetch_structures",
+ "tool_sha256": "36b8091b3a9adc09c867a4b527594b5d693bb2e1332d904d6bc758d4d15e0625",
+ "seal": {
+  "path": "db/inputs/cascade_bundle3c_space_2026_12_01/prereg_seal_stage1_2026_12_01.json",
+  "sha256": "72bd5827c025d1e6502dae3669c45684e1393a1e2bf927abc67fabab3669bce3"
+ },
+ "started_utc": "2026-12-01T10:21:54.841842Z",
+ "host": "kserver116-27",
+ "python": "/data/apps/miniforge3/envs/uma/bin/python",
+ "thermo_types": [
+  "GGA_GGA+U"
+ ],
+ "items": [
+  {
+   "key": "Li2HfO3_mp-aaafyztd",
+   "formula": "Li2HfO3",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaafyztd",
+    "entry_id": "mp-aaafyztd-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Cmmm",
+    "nsites": 6,
+    "volume_per_atom_A3": 10.803879831264174,
+    "energy_per_atom_eV": -7.940228
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaafyztd",
+    "entry_id": "mp-aaafyztd-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li2HfO3",
+    "spacegroup": "Cmmm",
+    "spacegroup_number": 65,
+    "spacegroup_symprec_0.01": "C2/m",
+    "nsites": 6,
+    "volume_per_atom_A3": 10.803879831264174,
+    "energy_per_atom_eV": -7.940228,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li2HfO3_mp-aaafyztd.json",
+    "json_sha256": "3dd2f8aa3d7ea7ae08061a7610476aa387da685ececfd46f5acd497e7b21beb1",
+    "cif": "structures/Li2HfO3_mp-aaafyztd.cif",
+    "cif_sha256": "dd9f319efff633e1a958f0408c05f314d6edeb04987f3e0aebcf6538bf84e5a3"
+   },
+   "structure_sha256": "3dd2f8aa3d7ea7ae08061a7610476aa387da685ececfd46f5acd497e7b21beb1"
+  },
+  {
+   "key": "Li2O_mp-aaaaacxk",
+   "formula": "Li2O",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaacxk",
+    "entry_id": "mp-aaaaacxk-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 8.42660622922699,
+    "energy_per_atom_eV": -4.983533
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaacxk",
+    "entry_id": "mp-aaaaacxk-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li2O",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 8.42660622922699,
+    "energy_per_atom_eV": -4.983533,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li2O_mp-aaaaacxk.json",
+    "json_sha256": "4a5cb5c412c43f2e4b376690229199391f2908c6f53834c7d176bc22a7dfcd59",
+    "cif": "structures/Li2O_mp-aaaaacxk.cif",
+    "cif_sha256": "35539dc25fa284a8f8f06f05ed057b1619b7d3ed87d01982cbd70538b16918fa"
+   },
+   "structure_sha256": "4a5cb5c412c43f2e4b376690229199391f2908c6f53834c7d176bc22a7dfcd59"
+  },
+  {
+   "key": "Li2S_mp-aaaaabsj",
+   "formula": "Li2S",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabsj",
+    "entry_id": "mp-aaaaabsj-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 15.606913934790134,
+    "energy_per_atom_eV": -4.155201
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaabsj",
+    "entry_id": "mp-aaaaabsj-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li2S",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 3,
+    "volume_per_atom_A3": 15.606913934790134,
+    "energy_per_atom_eV": -4.155201,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true,
+    "card_mp_id": true,
+    "card_spacegroup": true,
+    "card_nsites": true
+   },
+   "files": {
+    "json": "structures/Li2S_mp-aaaaabsj.json",
+    "json_sha256": "5a18061f956d2fa59a293bb94709f54a8b40214a441a7130e33c654266a66dd2",
+    "cif": "structures/Li2S_mp-aaaaabsj.cif",
+    "cif_sha256": "0d84d29471bc2ef92384e3778bf211f80871a8771bbf44a7200017c8b35cc345"
+   },
+   "structure_sha256": "5a18061f956d2fa59a293bb94709f54a8b40214a441a7130e33c654266a66dd2"
+  },
+  {
+   "key": "Li3As_mp-aaaaabdd",
+   "formula": "Li3As",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabdd",
+    "entry_id": "mp-aaaaabdd-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 16.190288908621913,
+    "energy_per_atom_eV": -3.30835
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaabdd",
+    "entry_id": "mp-aaaaabdd-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3As",
+    "spacegroup": "P6_3/mmc",
+    "spacegroup_number": 194,
+    "spacegroup_symprec_0.01": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 16.190288908621913,
+    "energy_per_atom_eV": -3.30835,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li3As_mp-aaaaabdd.json",
+    "json_sha256": "9e11554b98ab2e9340d6e2d4cec11e3be675fd743f6a4c0e2ea1b1398c31d140",
+    "cif": "structures/Li3As_mp-aaaaabdd.cif",
+    "cif_sha256": "5a686dee9e5ceadb243702314fdd63f82cac67dbcbf0a5b94da8c94ca51fccfa"
+   },
+   "structure_sha256": "9e11554b98ab2e9340d6e2d4cec11e3be675fd743f6a4c0e2ea1b1398c31d140"
+  },
+  {
+   "key": "Li3BO3_mp-aaaabojb",
+   "formula": "Li3BO3",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaabojb",
+    "entry_id": "mp-aaaabojb-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P2_1/c",
+    "nsites": 28,
+    "volume_per_atom_A3": 9.030670383253042,
+    "energy_per_atom_eV": -6.448305
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaabojb",
+    "entry_id": "mp-aaaabojb-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3BO3",
+    "spacegroup": "P2_1/c",
+    "spacegroup_number": 14,
+    "spacegroup_symprec_0.01": "P2_1/c",
+    "nsites": 28,
+    "volume_per_atom_A3": 9.030670383253042,
+    "energy_per_atom_eV": -6.448305,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li3BO3_mp-aaaabojb.json",
+    "json_sha256": "4162b1b92892b3361de0cd257e657312972d4baba043c299c5878229af157b2a",
+    "cif": "structures/Li3BO3_mp-aaaabojb.cif",
+    "cif_sha256": "0cf5bc44e4882ae601b3a664f70ea77baa85afe562b8d25aefc0b0ae805d5da6"
+   },
+   "structure_sha256": "4162b1b92892b3361de0cd257e657312972d4baba043c299c5878229af157b2a"
+  },
+  {
+   "key": "Li3LaP2_mp-aaaaamlj",
+   "formula": "Li3LaP2",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaamlj",
+    "entry_id": "mp-aaaaamlj-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-3m1",
+    "nsites": 6,
+    "volume_per_atom_A3": 17.82133346734879,
+    "energy_per_atom_eV": -4.592838
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaamlj",
+    "entry_id": "mp-aaaaamlj-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3LaP2",
+    "spacegroup": "P-3m1",
+    "spacegroup_number": 164,
+    "spacegroup_symprec_0.01": "P-3m1",
+    "nsites": 6,
+    "volume_per_atom_A3": 17.82133346734879,
+    "energy_per_atom_eV": -4.592838,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li3LaP2_mp-aaaaamlj.json",
+    "json_sha256": "c468d671ecc18630612226d3d7a3cb5fa50870a92671bc136c9f0179d15f5468",
+    "cif": "structures/Li3LaP2_mp-aaaaamlj.cif",
+    "cif_sha256": "e72a1ee3a1777976b9f157f49a9e327a2fc1c42597f582bb2d9c0532e82c7fb6"
+   },
+   "structure_sha256": "c468d671ecc18630612226d3d7a3cb5fa50870a92671bc136c9f0179d15f5468"
+  },
+  {
+   "key": "Li3N_mp-aaaaadip",
+   "formula": "Li3N",
+   "roles": [
+    "ref"
+   ],
+   "request": {
+    "material_id": "mp-aaaaadip",
+    "entry_id": "mp-aaaaadip-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6/mmm",
+    "nsites": 4,
+    "volume_per_atom_A3": 11.220641707299489,
+    "energy_per_atom_eV": -3.972608
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaadip",
+    "entry_id": "mp-aaaaadip-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3N",
+    "spacegroup": "P6/mmm",
+    "spacegroup_number": 191,
+    "spacegroup_symprec_0.01": "P6/mmm",
+    "nsites": 4,
+    "volume_per_atom_A3": 11.220641707299489,
+    "energy_per_atom_eV": -3.972608,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true,
+    "card_mp_id": true,
+    "card_spacegroup": true,
+    "card_nsites": true
+   },
+   "files": {
+    "json": "structures/Li3N_mp-aaaaadip.json",
+    "json_sha256": "d3a36296da349ab104764fe1d2426d68222db46b8fc6f2e2813a39e6a5503932",
+    "cif": "structures/Li3N_mp-aaaaadip.cif",
+    "cif_sha256": "ceda9691e72fd5141b9d7cb29fd2740a56e4b3ca82358e01c6eaea208d026987"
+   },
+   "structure_sha256": "d3a36296da349ab104764fe1d2426d68222db46b8fc6f2e2813a39e6a5503932"
+  },
+  {
+   "key": "Li3PO4_mp-aaaaauhx",
+   "formula": "Li3PO4",
+   "roles": [
+    "ref"
+   ],
+   "request": {
+    "material_id": "mp-aaaaauhx",
+    "entry_id": "mp-aaaaauhx-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pmn2_1",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.063729290528228,
+    "energy_per_atom_eV": -6.619987
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaauhx",
+    "entry_id": "mp-aaaaauhx-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3PO4",
+    "spacegroup": "Pmn2_1",
+    "spacegroup_number": 31,
+    "spacegroup_symprec_0.01": "Pmn2_1",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.063729290528228,
+    "energy_per_atom_eV": -6.619987,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true,
+    "card_mp_id": true,
+    "card_spacegroup": true,
+    "card_nsites": true
+   },
+   "files": {
+    "json": "structures/Li3PO4_mp-aaaaauhx.json",
+    "json_sha256": "f685725c8279095399313cad71f47611909542c4bec5e5728eb36889f79c7b47",
+    "cif": "structures/Li3PO4_mp-aaaaauhx.cif",
+    "cif_sha256": "f059ad0f6351492a28b99d41f3f897e4f7299f80bdea4d8b910eb75e789bd0c7"
+   },
+   "structure_sha256": "f685725c8279095399313cad71f47611909542c4bec5e5728eb36889f79c7b47"
+  },
+  {
+   "key": "Li3P_mp-aaaaabci",
+   "formula": "Li3P",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabci",
+    "entry_id": "mp-aaaaabci-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 14.704848107620249,
+    "energy_per_atom_eV": -3.481591
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaabci",
+    "entry_id": "mp-aaaaabci-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3P",
+    "spacegroup": "P6_3/mmc",
+    "spacegroup_number": 194,
+    "spacegroup_symprec_0.01": "P6_3/mmc",
+    "nsites": 8,
+    "volume_per_atom_A3": 14.704848107620249,
+    "energy_per_atom_eV": -3.481591,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li3P_mp-aaaaabci.json",
+    "json_sha256": "d2dfd53f63a265a0129e9164dd3a957594794a54b43a002404d152aa2a27d2c4",
+    "cif": "structures/Li3P_mp-aaaaabci.cif",
+    "cif_sha256": "1b359ac4fb01962a8aba50d019c4b6c996718ee0f70d8feefd17eb6c29986319"
+   },
+   "structure_sha256": "d2dfd53f63a265a0129e9164dd3a957594794a54b43a002404d152aa2a27d2c4"
+  },
+  {
+   "key": "Li3Sb_mp-aaaaadbu",
+   "formula": "Li3Sb",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaadbu",
+    "entry_id": "mp-aaaaadbu-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 4,
+    "volume_per_atom_A3": 17.65793245965194,
+    "energy_per_atom_eV": -3.143819
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaadbu",
+    "entry_id": "mp-aaaaadbu-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li3Sb",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 4,
+    "volume_per_atom_A3": 17.65793245965194,
+    "energy_per_atom_eV": -3.143819,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li3Sb_mp-aaaaadbu.json",
+    "json_sha256": "94022aa8668b906539f2b8d1fc30dbaca1eb89537de1e7b03ff6a826978942fc",
+    "cif": "structures/Li3Sb_mp-aaaaadbu.cif",
+    "cif_sha256": "1d96d6fe81bbce9be9793343e6dcbb72bd974a8a740268b91be8f2da98d3380f"
+   },
+   "structure_sha256": "94022aa8668b906539f2b8d1fc30dbaca1eb89537de1e7b03ff6a826978942fc"
+  },
+  {
+   "key": "Li4SiO4_mp-aaaaarjl",
+   "formula": "Li4SiO4",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaarjl",
+    "entry_id": "mp-aaaaarjl-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-1",
+    "nsites": 18,
+    "volume_per_atom_A3": 9.420154353185024,
+    "energy_per_atom_eV": -6.3252
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaarjl",
+    "entry_id": "mp-aaaaarjl-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li4SiO4",
+    "spacegroup": "P-1",
+    "spacegroup_number": 2,
+    "spacegroup_symprec_0.01": "P-1",
+    "nsites": 18,
+    "volume_per_atom_A3": 9.420154353185024,
+    "energy_per_atom_eV": -6.3252,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li4SiO4_mp-aaaaarjl.json",
+    "json_sha256": "c0f51a9aaecd3f08098574f74d72dac3328b000c1c3fe44681842fe44c5c6dca",
+    "cif": "structures/Li4SiO4_mp-aaaaarjl.cif",
+    "cif_sha256": "a7e1b99ef3569707625e955358a3324f0e1a39e5982a3455178ef1db585f1d41"
+   },
+   "structure_sha256": "c0f51a9aaecd3f08098574f74d72dac3328b000c1c3fe44681842fe44c5c6dca"
+  },
+  {
+   "key": "Li4TiO4_mp-aaaaanou",
+   "formula": "Li4TiO4",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaanou",
+    "entry_id": "mp-aaaaanou-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Cmcm",
+    "nsites": 18,
+    "volume_per_atom_A3": 10.314845944452658,
+    "energy_per_atom_eV": -6.632326
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaanou",
+    "entry_id": "mp-aaaaanou-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li4TiO4",
+    "spacegroup": "Cmcm",
+    "spacegroup_number": 63,
+    "spacegroup_symprec_0.01": "Cmcm",
+    "nsites": 18,
+    "volume_per_atom_A3": 10.314845944452658,
+    "energy_per_atom_eV": -6.632326,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li4TiO4_mp-aaaaanou.json",
+    "json_sha256": "f31fc96d79e8069aa6ed33b3b95df9b32e43855485ca7472cb8ef796eb7202ab",
+    "cif": "structures/Li4TiO4_mp-aaaaanou.cif",
+    "cif_sha256": "d6adcdb8b8e75079f67478ab331a9b8ed916eab719b3a2e428aab6a8fdc67fe0"
+   },
+   "structure_sha256": "f31fc96d79e8069aa6ed33b3b95df9b32e43855485ca7472cb8ef796eb7202ab"
+  },
+  {
+   "key": "Li6PS5Cl_mp-aaacebzk",
+   "formula": "Li6PS5Cl",
+   "roles": [
+    "ref"
+   ],
+   "request": {
+    "material_id": "mp-aaacebzk",
+    "entry_id": "mp-aaacebzk-GGA"
+   },
+   "recorded": {
+    "spacegroup": "F-43m",
+    "nsites": 13,
+    "volume_per_atom_A3": 20.88874630963994,
+    "energy_per_atom_eV": -4.351718
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaacebzk",
+    "entry_id": "mp-aaacebzk-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li6PS5Cl",
+    "spacegroup": "F-43m",
+    "spacegroup_number": 216,
+    "spacegroup_symprec_0.01": "F-43m",
+    "nsites": 13,
+    "volume_per_atom_A3": 20.88874630963994,
+    "energy_per_atom_eV": -4.351718,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true,
+    "card_mp_id": true,
+    "card_spacegroup": true,
+    "card_nsites": true
+   },
+   "files": {
+    "json": "structures/Li6PS5Cl_mp-aaacebzk.json",
+    "json_sha256": "e89078b798574c437465de54e28180be7755857e67fd2be78e6ba215fef02724",
+    "cif": "structures/Li6PS5Cl_mp-aaacebzk.cif",
+    "cif_sha256": "9d0dca8f2116499b0b5007c4a408b45eefe28c02d08e6d89006049ee7db95898"
+   },
+   "structure_sha256": "e89078b798574c437465de54e28180be7755857e67fd2be78e6ba215fef02724"
+  },
+  {
+   "key": "Li6Zr2O7_mp-aaaaaiak",
+   "formula": "Li6Zr2O7",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaaiak",
+    "entry_id": "mp-aaaaaiak-GGA"
+   },
+   "recorded": {
+    "spacegroup": "C2/c",
+    "nsites": 30,
+    "volume_per_atom_A3": 10.837167413492597,
+    "energy_per_atom_eV": -7.077727
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaaiak",
+    "entry_id": "mp-aaaaaiak-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li6Zr2O7",
+    "spacegroup": "C2/c",
+    "spacegroup_number": 15,
+    "spacegroup_symprec_0.01": "C2/c",
+    "nsites": 30,
+    "volume_per_atom_A3": 10.837167413492597,
+    "energy_per_atom_eV": -7.077727,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li6Zr2O7_mp-aaaaaiak.json",
+    "json_sha256": "5ecbfdb701f520c61989be9ca50ce1a8e461625d34816281ada1f5d41f6db047",
+    "cif": "structures/Li6Zr2O7_mp-aaaaaiak.cif",
+    "cif_sha256": "45f5b5c315e0088ac4e12e913f97f2d0c8c90ad9e4545b895a79c4d5b744e52c"
+   },
+   "structure_sha256": "5ecbfdb701f520c61989be9ca50ce1a8e461625d34816281ada1f5d41f6db047"
+  },
+  {
+   "key": "Li7PN4_mp-aaaaavtw",
+   "formula": "Li7PN4",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaavtw",
+    "entry_id": "mp-aaaaavtw-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P-43n",
+    "nsites": 96,
+    "volume_per_atom_A3": 8.65848458042892,
+    "energy_per_atom_eV": -5.178079
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaavtw",
+    "entry_id": "mp-aaaaavtw-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "Li7PN4",
+    "spacegroup": "P-43n",
+    "spacegroup_number": 218,
+    "spacegroup_symprec_0.01": "P-43n",
+    "nsites": 96,
+    "volume_per_atom_A3": 8.65848458042892,
+    "energy_per_atom_eV": -5.178079,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/Li7PN4_mp-aaaaavtw.json",
+    "json_sha256": "e202395b0358fc0bbd9016095a7656b6d6290e6370e1cec8d67bce1440f69f33",
+    "cif": "structures/Li7PN4_mp-aaaaavtw.cif",
+    "cif_sha256": "523acb1c39b4354ef5ce14f1735ab89bc6fa3f6e1fa919497f1d126a841ac793"
+   },
+   "structure_sha256": "e202395b0358fc0bbd9016095a7656b6d6290e6370e1cec8d67bce1440f69f33"
+  },
+  {
+   "key": "LiAlO2_mp-aaaaafbv",
+   "formula": "LiAlO2",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaafbv",
+    "entry_id": "mp-aaaaafbv-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P4_12_12",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.816471437540583,
+    "energy_per_atom_eV": -6.970488
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaafbv",
+    "entry_id": "mp-aaaaafbv-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiAlO2",
+    "spacegroup": "P4_12_12",
+    "spacegroup_number": 92,
+    "spacegroup_symprec_0.01": "P4_12_12",
+    "nsites": 16,
+    "volume_per_atom_A3": 10.816471437540583,
+    "energy_per_atom_eV": -6.970488,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiAlO2_mp-aaaaafbv.json",
+    "json_sha256": "17a1df22064958b41ffa2c6d386dfc45bc444160a33206126d0395ad177e66e9",
+    "cif": "structures/LiAlO2_mp-aaaaafbv.cif",
+    "cif_sha256": "956ff09cb80f7caccdb83da92bd9e46d7ce55272ac2511e5a3a03635b58c6b3e"
+   },
+   "structure_sha256": "17a1df22064958b41ffa2c6d386dfc45bc444160a33206126d0395ad177e66e9"
+  },
+  {
+   "key": "LiBr_mp-aaacdofg",
+   "formula": "LiBr",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaacdofg",
+    "entry_id": "mp-aaacdofg-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 25.855724220937113,
+    "energy_per_atom_eV": -3.608829
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaacdofg",
+    "entry_id": "mp-aaacdofg-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiBr",
+    "spacegroup": "P6_3mc",
+    "spacegroup_number": 186,
+    "spacegroup_symprec_0.01": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 25.855724220937113,
+    "energy_per_atom_eV": -3.608829,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiBr_mp-aaacdofg.json",
+    "json_sha256": "050ef38c70fa4f46b3eab8c7c6578e5eaeb22070c44d1fb1b7ed06471ff7683a",
+    "cif": "structures/LiBr_mp-aaacdofg.cif",
+    "cif_sha256": "a874709037c643cb8a8bababf69cea33a32f960f70146606327fc24afe869c0a"
+   },
+   "structure_sha256": "050ef38c70fa4f46b3eab8c7c6578e5eaeb22070c44d1fb1b7ed06471ff7683a"
+  },
+  {
+   "key": "LiCaP_mp-aaacqxoi",
+   "formula": "LiCaP",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaacqxoi",
+    "entry_id": "mp-aaacqxoi-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pnma",
+    "nsites": 12,
+    "volume_per_atom_A3": 19.349795179187975,
+    "energy_per_atom_eV": -4.142308
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaacqxoi",
+    "entry_id": "mp-aaacqxoi-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiCaP",
+    "spacegroup": "Pnma",
+    "spacegroup_number": 62,
+    "spacegroup_symprec_0.01": "Pnma",
+    "nsites": 12,
+    "volume_per_atom_A3": 19.349795179187975,
+    "energy_per_atom_eV": -4.142308,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiCaP_mp-aaacqxoi.json",
+    "json_sha256": "53b6e110b9bcc9d4773034a0e71dbb6ed06930639a7286d626e149f84fe6b01a",
+    "cif": "structures/LiCaP_mp-aaacqxoi.cif",
+    "cif_sha256": "145de490dd77908933cc73efa05cb0a45c45e5f32ffe261d98e9bd3b808d04ec"
+   },
+   "structure_sha256": "53b6e110b9bcc9d4773034a0e71dbb6ed06930639a7286d626e149f84fe6b01a"
+  },
+  {
+   "key": "LiCl_mp-aaacpllf",
+   "formula": "LiCl",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaacpllf",
+    "entry_id": "mp-aaacpllf-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 21.20250239958806,
+    "energy_per_atom_eV": -4.015654
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaacpllf",
+    "entry_id": "mp-aaacpllf-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiCl",
+    "spacegroup": "P6_3mc",
+    "spacegroup_number": 186,
+    "spacegroup_symprec_0.01": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 21.20250239958806,
+    "energy_per_atom_eV": -4.015654,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiCl_mp-aaacpllf.json",
+    "json_sha256": "165883e685e2cf0784c55b11f377ed44ba448494480ef08a275258b84cfcb17e",
+    "cif": "structures/LiCl_mp-aaacpllf.cif",
+    "cif_sha256": "b6452f57123fa3d6084070fb75dcfbfff17a3a0a1a2219bc4b2a637b42e43316"
+   },
+   "structure_sha256": "165883e685e2cf0784c55b11f377ed44ba448494480ef08a275258b84cfcb17e"
+  },
+  {
+   "key": "LiF_mp-aaaaabru",
+   "formula": "LiF",
+   "roles": [
+    "product",
+    "ref"
+   ],
+   "request": {
+    "material_id": "mp-aaaaabru",
+    "entry_id": "mp-aaaaabru-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 8.5110809315469,
+    "energy_per_atom_eV": -5.076146
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaabru",
+    "entry_id": "mp-aaaaabru-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiF",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 8.5110809315469,
+    "energy_per_atom_eV": -5.076146,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true,
+    "card_mp_id": true,
+    "card_spacegroup": true,
+    "card_nsites": true
+   },
+   "files": {
+    "json": "structures/LiF_mp-aaaaabru.json",
+    "json_sha256": "2649a430a31aceb6f402a3751aa37066e4f969136a0efc100edb8cc3a2cb098a",
+    "cif": "structures/LiF_mp-aaaaabru.cif",
+    "cif_sha256": "4812e6dd1193070844a6de0988cf5cf2d335c02b78a409337ba5ccc2ba6a9f95"
+   },
+   "structure_sha256": "2649a430a31aceb6f402a3751aa37066e4f969136a0efc100edb8cc3a2cb098a"
+  },
+  {
+   "key": "LiGdO2_mp-aaaabfom",
+   "formula": "LiGdO2",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaabfom",
+    "entry_id": "mp-aaaabfom-GGA"
+   },
+   "recorded": {
+    "spacegroup": "Pnma",
+    "nsites": 16,
+    "volume_per_atom_A3": 13.20309629340198,
+    "energy_per_atom_eV": -9.684084
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaabfom",
+    "entry_id": "mp-aaaabfom-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiGdO2",
+    "spacegroup": "Pnma",
+    "spacegroup_number": 62,
+    "spacegroup_symprec_0.01": "Pnma",
+    "nsites": 16,
+    "volume_per_atom_A3": 13.20309629340198,
+    "energy_per_atom_eV": -9.684084,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiGdO2_mp-aaaabfom.json",
+    "json_sha256": "dd10081c5382def0a8b37ec9fcb1fe5ce9e07a2092e260e5fbba750edd0e325c",
+    "cif": "structures/LiGdO2_mp-aaaabfom.cif",
+    "cif_sha256": "d821f62b55b98590a190d1d377cf9f79c9d03a7b0d46557d68f778abaa5d1ded"
+   },
+   "structure_sha256": "dd10081c5382def0a8b37ec9fcb1fe5ce9e07a2092e260e5fbba750edd0e325c"
+  },
+  {
+   "key": "LiI_mp-aaabgmpb",
+   "formula": "LiI",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaabgmpb",
+    "entry_id": "mp-aaabgmpb-GGA"
+   },
+   "recorded": {
+    "spacegroup": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 33.509575677593645,
+    "energy_per_atom_eV": -3.138792
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaabgmpb",
+    "entry_id": "mp-aaabgmpb-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiI",
+    "spacegroup": "P6_3mc",
+    "spacegroup_number": 186,
+    "spacegroup_symprec_0.01": "P6_3mc",
+    "nsites": 4,
+    "volume_per_atom_A3": 33.509575677593645,
+    "energy_per_atom_eV": -3.138792,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiI_mp-aaabgmpb.json",
+    "json_sha256": "2419da156e83923db07479a1f1a47d7c1b4843656fb428c1290fa2f23861f63f",
+    "cif": "structures/LiI_mp-aaabgmpb.cif",
+    "cif_sha256": "453b5e9b7f57a8c03409781f0db7662251c8077d3e58e1b8ad787f3f6069b7da"
+   },
+   "structure_sha256": "2419da156e83923db07479a1f1a47d7c1b4843656fb428c1290fa2f23861f63f"
+  },
+  {
+   "key": "LiMgP_mp-aaaacbkx",
+   "formula": "LiMgP",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaacbkx",
+    "entry_id": "mp-aaaacbkx-GGA"
+   },
+   "recorded": {
+    "spacegroup": "F-43m",
+    "nsites": 3,
+    "volume_per_atom_A3": 18.147822822835504,
+    "energy_per_atom_eV": -3.736253
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaacbkx",
+    "entry_id": "mp-aaaacbkx-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiMgP",
+    "spacegroup": "F-43m",
+    "spacegroup_number": 216,
+    "spacegroup_symprec_0.01": "F-43m",
+    "nsites": 3,
+    "volume_per_atom_A3": 18.147822822835504,
+    "energy_per_atom_eV": -3.736253,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiMgP_mp-aaaacbkx.json",
+    "json_sha256": "a6dc7e034468bd2c076a26f835382dfc49cdaa24329a887c87cd7a4b4494813a",
+    "cif": "structures/LiMgP_mp-aaaacbkx.cif",
+    "cif_sha256": "eddb3a6066f3f0d78fc6de72476f1608a7c2f4f10dd70c88c668a8099434ae18"
+   },
+   "structure_sha256": "a6dc7e034468bd2c076a26f835382dfc49cdaa24329a887c87cd7a4b4494813a"
+  },
+  {
+   "key": "LiScO2_mp-aaaaaiqq",
+   "formula": "LiScO2",
+   "roles": [
+    "product"
+   ],
+   "request": {
+    "material_id": "mp-aaaaaiqq",
+    "entry_id": "mp-aaaaaiqq-GGA"
+   },
+   "recorded": {
+    "spacegroup": "I4_1/amd",
+    "nsites": 8,
+    "volume_per_atom_A3": 10.434587949718953,
+    "energy_per_atom_eV": -7.87895
+   },
+   "why": [],
+   "verdict": "ok",
+   "returned": {
+    "material_id": "mp-aaaaaiqq",
+    "entry_id": "mp-aaaaaiqq-GGA"
+   },
+   "id_changed": false,
+   "fetched": {
+    "reduced_formula": "LiScO2",
+    "spacegroup": "I4_1/amd",
+    "spacegroup_number": 141,
+    "spacegroup_symprec_0.01": "I4_1/amd",
+    "nsites": 8,
+    "volume_per_atom_A3": 10.434587949718953,
+    "energy_per_atom_eV": -7.87895,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup": true,
+    "nsites": true,
+    "volume_rel_diff": 0.0,
+    "volume": true
+   },
+   "files": {
+    "json": "structures/LiScO2_mp-aaaaaiqq.json",
+    "json_sha256": "fe1281a9434b91b9b007a5ba8f21d5fae5498f68da9c59934fba101d702b0765",
+    "cif": "structures/LiScO2_mp-aaaaaiqq.cif",
+    "cif_sha256": "34e008fd1534fc4eab2168ea12ad78af782f7d1195b295a893d71f28e00d977a"
+   },
+   "structure_sha256": "fe1281a9434b91b9b007a5ba8f21d5fae5498f68da9c59934fba101d702b0765"
+  },
+  {
+   "key": "LiCl_mp-aaaabhwz_rocksalt",
+   "formula": "LiCl",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null,
+   "why": [],
+   "verdict": "ok",
+   "rocksalt_candidates": [
+    {
+     "entry_id": "mp-aaaabhwz-GGA",
+     "energy_per_atom_eV": -3.995192
+    }
+   ],
+   "selection_rule": "reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저 (같으면 entry_id 순)",
+   "returned": {
+    "material_id": "mp-aaaabhwz",
+    "entry_id": "mp-aaaabhwz-GGA"
+   },
+   "id_changed": true,
+   "fetched": {
+    "reduced_formula": "LiCl",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 17.10120539768604,
+    "energy_per_atom_eV": -3.995192,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup_225": true
+   },
+   "files": {
+    "json": "structures/LiCl_mp-aaaabhwz_rocksalt.json",
+    "json_sha256": "71f460e9cb2582d4c6958a68a88cff1af5ae70707ad35903f80ff4bb4f49e227",
+    "cif": "structures/LiCl_mp-aaaabhwz_rocksalt.cif",
+    "cif_sha256": "805dcc4488850c32755e3bd9453391126237d24486edb32b3922915c8f1caf4f"
+   },
+   "structure_sha256": "71f460e9cb2582d4c6958a68a88cff1af5ae70707ad35903f80ff4bb4f49e227"
+  },
+  {
+   "key": "LiBr_mp-aaaabikp_rocksalt",
+   "formula": "LiBr",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null,
+   "why": [],
+   "verdict": "ok",
+   "rocksalt_candidates": [
+    {
+     "entry_id": "mp-aaaabikp-GGA",
+     "energy_per_atom_eV": -3.583332
+    }
+   ],
+   "selection_rule": "reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저 (같으면 entry_id 순)",
+   "returned": {
+    "material_id": "mp-aaaabikp",
+    "entry_id": "mp-aaaabikp-GGA"
+   },
+   "id_changed": true,
+   "fetched": {
+    "reduced_formula": "LiBr",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 20.949571069469325,
+    "energy_per_atom_eV": -3.583332,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup_225": true
+   },
+   "files": {
+    "json": "structures/LiBr_mp-aaaabikp_rocksalt.json",
+    "json_sha256": "bbf1f08e750dcbc9128998ba3be9162cfda75787e42e6e529267e2b914d79a1b",
+    "cif": "structures/LiBr_mp-aaaabikp_rocksalt.cif",
+    "cif_sha256": "912483a0a6b2f72dd510570caaf8f69c2fe39557e716ce74c9d162e8bbbb2c86"
+   },
+   "structure_sha256": "bbf1f08e750dcbc9128998ba3be9162cfda75787e42e6e529267e2b914d79a1b"
+  },
+  {
+   "key": "LiI_mp-aaaabhwt_rocksalt",
+   "formula": "LiI",
+   "roles": [
+    "halide_rocksalt"
+   ],
+   "request": {
+    "spacegroup_number": 225,
+    "rule": "같은 MP 판 · GGA_GGA+U · reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저"
+   },
+   "recorded": null,
+   "why": [],
+   "verdict": "ok",
+   "rocksalt_candidates": [
+    {
+     "entry_id": "mp-aaaabhwt-GGA",
+     "energy_per_atom_eV": -3.102256
+    }
+   ],
+   "selection_rule": "reduced formula 같음 · 공간군 225 (symprec 0.1) · energy_per_atom 최저 (같으면 entry_id 순)",
+   "returned": {
+    "material_id": "mp-aaaabhwt",
+    "entry_id": "mp-aaaabhwt-GGA"
+   },
+   "id_changed": true,
+   "fetched": {
+    "reduced_formula": "LiI",
+    "spacegroup": "Fm-3m",
+    "spacegroup_number": 225,
+    "spacegroup_symprec_0.01": "Fm-3m",
+    "nsites": 2,
+    "volume_per_atom_A3": 27.348438224324116,
+    "energy_per_atom_eV": -3.102256,
+    "is_ordered": true
+   },
+   "checks": {
+    "formula": true,
+    "spacegroup_225": true
+   },
+   "files": {
+    "json": "structures/LiI_mp-aaaabhwt_rocksalt.json",
+    "json_sha256": "e1ff80322cff11fe0570bcc0ac2b5ac5f738a8785b6effe85f3d19a757c445c5",
+    "cif": "structures/LiI_mp-aaaabhwt_rocksalt.cif",
+    "cif_sha256": "7fcf5274eecd3aad53c9bd5e12ad12008d82a8a985377fd86afecff45a3bb17a"
+   },
+   "structure_sha256": "e1ff80322cff11fe0570bcc0ac2b5ac5f738a8785b6effe85f3d19a757c445c5"
+  }
+ ],
+ "refused": [],
+ "ok": true,
+ "pymatgen": "2026.3.23",
+ "mp_api": "0.46.1",
+ "card_sha256": "244687462671813352e8e1a1931f0212d0e76e83194ce8de8305947ca523d4d7",
+ "mp_db_version_before": "2026.09.28",
+ "mp_db_version_after": "2026.09.28",
+ "same_mp_version": true,
+ "mp_version_equals_bundle2": true,
+ "finished_utc": "2026-12-01T10:23:02.224373Z",
+ "verdict_counts": {
+  "ok": 27
+ }
+}
