@@ -7,7 +7,7 @@ letter: FA
 track: space-battery
 channel: agy
 kind: prompt
-status: 초안 2026-12-01 — 보낼지는 사용자 (agy · 사용자 12-01 'agy 반박을 한번 더 받으면 좋을듯') · Codex 는 토큰이 열리면 같은 글
+status: 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — `agy_FA_reply_space_k1_alpha_T_card_r2_2026_12_01.md` · 처분 `claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md`) · Codex 는 토큰이 열리면 같은 글
 confidence: medium
 verificationStatus: unverified
 explored: false
