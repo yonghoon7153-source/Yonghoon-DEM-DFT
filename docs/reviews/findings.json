@@ -18964,7 +18964,7 @@
    "found_by": "1저자 12-02 01:34 감시 화면 (시도 24 멈춤) → `last` 화면 대조 (메인 세션)",
    "opened_in": "docs/data/rint2_r_ops_20261121/README.md",
    "title": "1저자 12-02 01:0x *\"wsl shutdown하고 와도 kgy 도는거 괜찮나?\"* 에 nohup 으로 띄웠으니 괜찮다고 답함 — 틀림: 띄운 SSH 접속이 01:11 에 끊긴 바로 그 시각에 시도 24 러너가 끝남 (GROUP_UNCONFIRMED · 약 1.4 h 잃음)",
-   "note": "시도 25 는 `setsid nohup … < /dev/null &` 로 띄움 (12-02 01:38) · 교훈 = 확인하지 않은 '괜찮다' 를 말하지 않는다 · 신호 종류는 미확인 · 닫는 조건 = 시도 25 러너의 SID = PID · TTY ? 확인 + 다음 점 블록 모두 setsid 꼴"
+   "note": "시도 25 는 `setsid nohup … < /dev/null &` 로 띄움 (12-02 01:38) · 교훈 = 확인하지 않은 '괜찮다' 를 말하지 않는다 · 신호 종류는 미확인 · 닫는 조건 = 시도 25 러너의 SID = PID · TTY ? 확인 + 다음 점 블록 모두 setsid 꼴 · 12-02 02:0x 1저자 화면 = 시도 25 SID = PID · TTY ? (앞 절반 충족 · 뒤 절반 = 다음 점 블록)"
   },
   {
    "id": "SELF-214",

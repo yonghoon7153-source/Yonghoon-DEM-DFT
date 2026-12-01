@@ -58,7 +58,11 @@ EXTRA = ('shapely', 'trimesh', 'skimage', 'h5py', 'weasyprint', 'pyamg',
          'skopt', 'gplearn', 'impedance', 'galvani', 'pybamm', 'pysr')
 
 # ── GPU/전용 — 이 기계에 안 깐다 (uma·V100 소관) ──────────────────────────
-EXEMPT = ('taichi', 'cupy', 'cupyx', 'mph', 'pysisso', 'msvcrt')
+# agy 실무 PC 에만 있는 Stage 6 · 7 실행기 (리포 밖) — Wad Stage 8 B1 실행기
+# (scripts/carbon_peel_stage8_mode2_run.py) 가 맨 위에서 import 한다.  웹앱 분석 경로 아님 ·
+# 이 기계에서는 그 실행기를 돌리지 않는다 (12-02 밤 게이트 ④ · Wad 고침 재확인 P2-S8-11).
+EXEMPT = ('taichi', 'cupy', 'cupyx', 'mph', 'pysisso', 'msvcrt',
+          'carbon_peel_stage6_bonus_run', 'carbon_peel_stage7_physics_run')
 
 # flask 가 끌고 오므로 따로 안 적는다
 BUNDLED = ('jinja2', 'markupsafe', 'werkzeug', 'mpl_toolkits', 'security')
