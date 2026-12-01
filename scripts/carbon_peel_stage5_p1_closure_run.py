@@ -54,7 +54,7 @@ MANDATORY_TAIL = (
 )
 
 
-def estimate_contact_pe_micro(pairs_dump_path: Path, ptbl: dict[tuple[int, int], dict[str, float]]) -> float:
+def estimate_contact_pe_micro(pairs_dump_path: Path, ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]]) -> float:
     """Estimate Hertz-like elastic contact strain energy sum_ij (2/5) E* sqrt(R*) delta^(5/2) in units micro (pg*um^2/us^2)."""
     pe_sum = 0.0
     if not pairs_dump_path.exists():
@@ -80,11 +80,13 @@ def estimate_contact_pe_micro(pairs_dump_path: Path, ptbl: dict[tuple[int, int],
             p = ptbl.get(key)
             if p is None:
                 continue
-            rsum = p["r1"] + p["r2"]
-            delta = rsum - dist
+            _, _, _, _, e_star_kpa = p
+            r1, r2 = s1.RADII_BY_TYPE[t1], s1.RADII_BY_TYPE[t2]
+            r_star = (r1 * r2) / (r1 + r2)
+            delta = (r1 + r2) - dist
             if delta > 0.0:
                 # E_star in kPa (= pg/(um*us^2)), R_star & delta in um => E* sqrt(R*) delta^(5/2) is pg*um^2/us^2
-                pe_sum += 0.4 * p["E_star_kPa"] * math.sqrt(p["R_star_um"]) * (delta ** 2.5)
+                pe_sum += 0.4 * e_star_kpa * math.sqrt(r_star) * (delta ** 2.5)
     return pe_sum
 
 
@@ -377,21 +379,59 @@ def postprocess_stage5(
 def build_bonded_pull_deck(
     spec: dict[str, Any],
     bed: dict[str, Any],
-    ptbl: dict[tuple[int, int], dict[str, float]],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    eq_only: bool = False,
 ) -> str:
     """Build P1-1 fixed LAMMPS deck: post-bond 0 MPa free-surface re-equilibration + pull."""
     binder_scale = float(spec["binder_scale"])
     v_pull = float(spec["velocity_mps"])
     max_disp = float(spec["max_disp_um"])
-    dt = 5.0e-6
+    # 10x BPM rotational damping on 60 nm Ag spheres requires dt <= 1.0e-6 us for explicit stability
+    step_mult = 5 if binder_scale >= 5.0 else 1
+    dt = 5.0e-6 / step_mult
     A_app = bed["A_app_um2"]
     bot_ids_str = " ".join(str(i) for i in bed["bot_grip_ids"])
-    n_chunk_steps = 20000
-    max_chunks = int(math.ceil(max_disp / (v_pull * n_chunk_steps * dt)))
-    trace_every = 200 if v_pull >= 0.08 else 400
-    dump_every = 2000 if v_pull >= 0.08 else 4000
+    n_chunk_steps = 20000 * step_mult
+    max_chunks = 0 if eq_only else int(math.ceil(max_disp / (v_pull * n_chunk_steps * dt)))
+    trace_every = (200 if v_pull >= 0.08 else 400) * step_mult
+    dump_every = (2000 if v_pull >= 0.08 else 4000) * step_mult
+    eq_damp_steps = 35000 * step_mult
+    eq_free_steps = 25000 * step_mult
     f_stop_nN = 10.0 if spec["pressure_branch"] == "mold" else 5.0
     dg_min_stop = 0.25 if spec["pressure_branch"] == "mold" else 0.20
+
+    pull_block = "" if eq_only else f"""
+fix ftrace all print {trace_every} "$(step) ${{t_us}} ${{disp_band}} ${{disp_grip}} ${{F_top}} ${{F_bot}} $(ke) ${{nb_live}}" file pull_trace.txt screen no title "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke nbonds"
+
+compute ploc all property/local patom1 patom2 ptype1 ptype2
+compute pdat all pair/local dist force
+dump dpair all local {dump_every} pairs.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]
+dump datom all custom {n_chunk_steps} atoms_key.dump id type x y z
+
+thermo {n_chunk_steps}
+thermo_style custom step v_disp_grip v_F_top v_nb_live ke
+
+variable peak_seen equal 0
+variable zero_streak equal 0
+variable c loop {max_chunks}
+label pull_loop
+  run {n_chunk_steps}
+  variable dg_now equal $(v_disp_grip)
+  variable ft_now equal $(v_F_top)
+  variable abs_ft equal "abs(v_ft_now)"
+  if "${{ft_now}} > 200.0" then "variable peak_seen equal 1"
+  variable zs_next equal "v_zero_streak + 1"
+  variable zs_val equal $(v_zs_next)
+  if "${{peak_seen}} == 1 && ${{dg_now}} >= {dg_min_stop:.2f} && ${{abs_ft}} < {f_stop_nN:.1f}" then &
+    "variable zero_streak equal ${{zs_val}}" &
+  else &
+    "variable zero_streak equal 0"
+  if "${{zero_streak}} >= 2" then "jump SELF pull_done"
+next c
+jump SELF pull_loop
+label pull_done
+print "PULL_DONE final_step=$(step) final_disp_grip=$(v_disp_grip) final_disp_band=$(v_disp_band) final_F_top=$(v_F_top) final_nb=$(v_nb_live)"
+"""
 
     return f"""units micro
 dimension 3
@@ -424,7 +464,7 @@ timestep {dt:.8e}
 velocity all set 0.0 0.0 0.0
 fix f_bot bot_grip move linear 0.0 0.0 0.0
 
-thermo 20000
+thermo {20000 * step_mult}
 thermo_style custom step ke pe ebond v_nb_live
 
 run 0
@@ -435,9 +475,9 @@ fix int_eq free_all nve/bpm/sphere
 variable eq_cyc loop 3
 label eq_loop
   fix fdrag_eq free_all viscous 0.15
-  run 35000
+  run {eq_damp_steps}
   unfix fdrag_eq
-  run 25000
+  run {eq_free_steps}
   variable ke_now equal $(ke)
   if "${{ke_now}} < 1.0e-6" then "jump SELF eq_done"
 next eq_cyc
@@ -490,7 +530,6 @@ group free_grp subtract all grips
 unfix int_eq
 reset_timestep 0
 velocity all set 0.0 0.0 0.0
-velocity top_grip set 0.0 0.0 {v_pull:.8f}
 
 fix int_free free_grp nve/bpm/sphere
 fix f_top top_grip move linear 0.0 0.0 {v_pull:.8f}
@@ -514,38 +553,7 @@ variable sig_start equal "v_F_top / ({A_app:.4f} * 1000.0)"
 variable t_us equal "step * dt"
 
 print "STATE_BOND_EQ nb_pre=${{nb_pre_eq}} nb_post=${{nb_post_eq}} ke=${{ke_post_eq}} pe=${{pe_post_eq}} ebond=${{ebond_post_eq}} sig_start=$(v_sig_start) z_agc_top=${{z_agc_top_eq}} z_cnf_top=${{z_cnf_top_eq}}"
-
-fix ftrace all print {trace_every} "$(step) ${{t_us}} ${{disp_band}} ${{disp_grip}} ${{F_top}} ${{F_bot}} $(ke) ${{nb_live}}" file pull_trace.txt screen no title "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke nbonds"
-
-compute ploc all property/local patom1 patom2 ptype1 ptype2
-compute pdat all pair/local dist force
-dump dpair all local {dump_every} pairs.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]
-dump datom all custom {n_chunk_steps} atoms_key.dump id type x y z
-
-thermo 20000
-thermo_style custom step v_disp_grip v_F_top v_nb_live ke
-
-variable peak_seen equal 0
-variable zero_streak equal 0
-variable c loop {max_chunks}
-label pull_loop
-  run {n_chunk_steps}
-  variable dg_now equal $(v_disp_grip)
-  variable ft_now equal $(v_F_top)
-  variable abs_ft equal "abs(v_ft_now)"
-  if "${{ft_now}} > 200.0" then "variable peak_seen equal 1"
-  variable zs_next equal "v_zero_streak + 1"
-  variable zs_val equal $(v_zs_next)
-  if "${{peak_seen}} == 1 && ${{dg_now}} >= {dg_min_stop:.2f} && ${{abs_ft}} < {f_stop_nN:.1f}" then &
-    "variable zero_streak equal ${{zs_val}}" &
-  else &
-    "variable zero_streak equal 0"
-  if "${{zero_streak}} >= 2" then "jump SELF pull_done"
-next c
-jump SELF pull_loop
-label pull_done
-print "PULL_DONE final_step=$(step) final_disp_grip=$(v_disp_grip) final_disp_band=$(v_disp_band) final_F_top=$(v_F_top) final_nb=$(v_nb_live)"
-"""
+{pull_block}"""
 
 
 def build_none_ext_deck(
@@ -914,48 +922,77 @@ def main() -> None:
     rem_bonded = [sp for sp in bonded_specs if sp["case_id"] not in results_by_id]
     rem_none = [sp for sp in none_ext_specs if sp["case_id"] not in results_by_id]
 
+    prep_root = out_dir / "_preps"
+    prep_root.mkdir(exist_ok=True)
     prep_keys_needed = sorted({(sp["pressure_branch"], int(sp["seed"])) for sp in rem_bonded})
-    with tempfile.TemporaryDirectory(prefix="s5_prep_") as prep_root:
-        proot = Path(prep_root)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-            prep_futs: dict[concurrent.futures.Future, tuple[str, int]] = {}
-            for br, sd in prep_keys_needed:
-                P_f, P_o = (1.0, 1.0) if br == "pouch" else (150.0, 20.0)
-                fut = ex.submit(s2.prepare_eq_zero_for_bonds, br, P_f, P_o, sd, args.lmp, proot / f"{br}_s{sd}")
-                prep_futs[fut] = (br, sd)
 
-            run_futs: dict[concurrent.futures.Future, str] = {}
-            for sp in rem_none:
-                fut = ex.submit(run_stage5_none_ext_case, sp, args.lmp, out_dir)
-                run_futs[fut] = sp["case_id"]
+    def load_or_run_prep(br: str, sd: int) -> dict[str, Any]:
+        pdir = prep_root / f"{br}_s{sd}"
+        st_file = pdir / "prep_states.json"
+        if st_file.exists() and (pdir / "eq_zero.data").exists() and (pdir / "pairs_zero.dump").exists():
+            ptbl_p = s2.build_pair_table_custom(0.332, 0.493, 5.0, 20.0, 20.0)
+            bed_p = s1.build_stage1_bed(seed=sd, include_agc=True)
+            _, tpairs = s2.parse_pairs_dump_custom(pdir / "pairs_zero.dump", bed_p["A_app_um2"], ptbl_p)
+            return {
+                "bed": bed_p,
+                "states": json.loads(st_file.read_text(encoding="utf-8")),
+                "eq_data_path": pdir / "eq_zero.data",
+                "touch_pairs": tpairs,
+                "prep_wall_s": 0.0,
+            }
+        P_f, P_o = (1.0, 1.0) if br == "pouch" else (150.0, 20.0)
+        res_p = s2.prepare_eq_zero_for_bonds(br, P_f, P_o, sd, args.lmp, pdir)
+        st_file.write_text(json.dumps(res_p["states"], indent=2) + "\n", encoding="utf-8")
+        return res_p
 
-            pending: set[concurrent.futures.Future] = set(prep_futs.keys()) | set(run_futs.keys())
-            while pending:
-                done, pending = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
-                for fut in done:
-                    if fut in prep_futs:
-                        br, sd = prep_futs.pop(fut)
-                        prep = fut.result()
-                        print(f"[PREP DONE] {br}_s{sd} ({len(prep['touch_pairs'])} pairs, {prep['prep_wall_s']:.1f}s)", flush=True)
-                        for sp in rem_bonded:
-                            if sp["pressure_branch"] == br and int(sp["seed"]) == sd:
-                                f2 = ex.submit(run_stage5_bonded_case, sp, prep, args.lmp, out_dir)
-                                run_futs[f2] = sp["case_id"]
-                                pending.add(f2)
-                    else:
-                        cid = run_futs.pop(fut)
-                        res = fut.result()
-                        results_by_id[cid] = res
-                        (ckpt_dir / f"{cid}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
-                        eq_s = ""
-                        if "eq_diag" in res:
-                            ed = res["eq_diag"]
-                            eq_s = f" | eq: sig0={res['sigma_start_MPa']:+.4f} MPa, ke/pe={ed['ke_over_pe_total']:.2e}, brk_eq={ed['nbonds_broken_during_eq']}"
-                        print(
-                            f"[DONE] {cid}: sigma_max={res['sigma_max_MPa']:.4f} MPa, G_dem={res['G_dem_J_m2']:.5f} (grip={res['G_dem_grip_J_m2']:.5f}), "
-                            f"end_sig={res['end_sigma_MPa']:.4f} (trunc={res['truncated']}), break={res['break_location']}{eq_s}, wall={res['wall_s']}s",
-                            flush=True,
-                        )
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)
+    try:
+        prep_futs: dict[concurrent.futures.Future, tuple[str, int]] = {}
+        for br, sd in prep_keys_needed:
+            fut = ex.submit(load_or_run_prep, br, sd)
+            prep_futs[fut] = (br, sd)
+
+        run_futs: dict[concurrent.futures.Future, str] = {}
+        for sp in rem_none:
+            fut = ex.submit(run_stage5_none_ext_case, sp, args.lmp, out_dir)
+            run_futs[fut] = sp["case_id"]
+
+        pending: set[concurrent.futures.Future] = set(prep_futs.keys()) | set(run_futs.keys())
+        while pending:
+            done, pending = concurrent.futures.wait(pending, return_when=concurrent.futures.FIRST_COMPLETED)
+            for fut in done:
+                if fut in prep_futs:
+                    br, sd = prep_futs.pop(fut)
+                    prep = fut.result()
+                    print(f"[PREP DONE] {br}_s{sd} ({len(prep['touch_pairs'])} pairs, {prep['prep_wall_s']:.1f}s)", flush=True)
+                    for sp in rem_bonded:
+                        if sp["pressure_branch"] == br and int(sp["seed"]) == sd:
+                            f2 = ex.submit(run_stage5_bonded_case, sp, prep, args.lmp, out_dir)
+                            run_futs[f2] = sp["case_id"]
+                            pending.add(f2)
+                else:
+                    cid = run_futs.pop(fut)
+                    res = fut.result()
+                    results_by_id[cid] = res
+                    (ckpt_dir / f"{cid}.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+                    eq_s = ""
+                    if "eq_diag" in res:
+                        ed = res["eq_diag"]
+                        eq_s = f" | eq: sig0={res['sigma_start_MPa']:+.4f} MPa, ke/pe={ed['ke_over_pe_total']:.2e}, brk_eq={ed['nbonds_broken_during_eq']}"
+                    print(
+                        f"[DONE] {cid}: sigma_max={res['sigma_max_MPa']:.4f} MPa, G_dem={res['G_dem_J_m2']:.5f} (grip={res['G_dem_grip_J_m2']:.5f}), "
+                        f"end_sig={res['end_sigma_MPa']:.4f} (trunc={res['truncated']}), break={res['break_location']}{eq_s}, wall={res['wall_s']}s",
+                        flush=True,
+                    )
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        ex.shutdown(wait=False, cancel_futures=True)
+        raise
+    else:
+        ex.shutdown(wait=True)
 
     ordered = [results_by_id[sp["case_id"]] for sp in all_specs]
     s_base = results_by_id["S5_bind1x_pouch1_B_s101"]["sigma_max_MPa"]

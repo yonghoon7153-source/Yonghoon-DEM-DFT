@@ -9,8 +9,9 @@
 ## 1. 해소 대상 및 통과 관문 (실행 전 고정)
 
 1. **P1-1 (`binder = bonds` 10런 · 결합 주입 후 `0 MPa` 자유표면 재평형)**:
-   - `read_data bonded.data` 직후 상부 그립 고정·당김을 금지하고, 하부 그립(`bot_grip`)만 고정한 상태에서 나머지 전 입자(`free_all`)를 상부 자유표면(`0 MPa`) 조건으로 감쇠 완화(`viscous 0.15`, `35,000`스텝) + 무감쇠 정착(`25,000`스텝, 필요 시 추가 사이클)한다.
-   - 재평형 직후 상부 그립·계면 띠를 정의하고 초기 접촉 스냅샷(`pairs_start.dump`) 및 `sigma_start` 를 측정한 뒤 `pull_loop` 를 시작한다.
+   - `read_data bonded.data` 직후 상부 그립 고정·당김을 금지하고, 하부 그립(`bot_grip`)만 고정한 상태에서 나머지 전 입자(`free_all`)를 상부 자유표면(`0 MPa`) 조건으로 감쇠 완화(`viscous 0.15`, `0.175 µs`) + 무감쇠 정착(`0.125 µs`, 필요 시 최대 3사이클)한다.
+   - `binder_scale = 10.0` 극단 강성 2런은 60 nm Ag 구의 `bpm/rotational` 회전 감쇠 명시적 안정 조건(`(Σγ_b / I_Ag) Δt < 2`)을 충족하도록 `dt = 1.0e-6 µs` (`5.0e-6 µs` 의 정확 `1/5`, 동일 물리 시간·출력 간격 유지)를 적용한다(`0.1×/1×` 는 `dt = 5.0e-6 µs`).
+   - 재평형 직후 상부 그립·계면 띠를 정의하고 정지 상태(`velocity all set 0 0 0`)에서 `step 0` 초기 접촉 스냅샷(`pairs_start.dump`) 및 정적 `sigma_start` 를 측정한 뒤 `step 1` 부터 `fix move linear` 로 `pull_loop` 를 시작한다.
    - **통과 기준**: 전 10런에서 **`|sigma_start_MPa| < 0.03 MPa`**, **`KE / PE_total ≤ 10⁻⁴`** (`PE_total = ebond + PE_contact_JKR`), 재평형 중 결합 파단 수(`nbonds_broken_during_eq`) 투명 보고.
 2. **P1-2 (`Mold` 조기 절단 5런 완전 박리 연장)**:
    - 조기 절단된 `binder = none` 몰드 4런(`S1_mold20_B_s101/202/303`, `S2_modeA_mold20_s101`) 및 `binder = bonds` 몰드 4런(`S2_bind1x/10x_mold20_B_s101`, `S3_bind1x_mold20_B_s202/303`) 전부의 상한 그립 변위를 **`1.20 µm`** (파우치 `0.80 µm`)로 확장하고, 조기 종료 임계치를 몰드 `|F_top| < 10 nN` (`< 2.5 kPa`, `< 0.5% σ_max`), 파우치 `|F_top| < 5 nN` (`< 1.25 kPa`) 2연속 청크로 강화한다.
