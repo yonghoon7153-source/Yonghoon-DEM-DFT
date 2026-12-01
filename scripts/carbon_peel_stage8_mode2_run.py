@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import carbon_peel_stage1_run as s1
 import carbon_peel_stage2_run as s2
 import carbon_peel_stage6_bonus_run as s6
+import carbon_peel_stage7_physics_run as s7
 
 
 def build_stage8_b1_deck(
@@ -380,7 +381,7 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
     t0 = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix=f"s8_{cid}_") as td:
         tdir = Path(td)
-        s6.write_lammps_data_2types(bed, tdir / "bed.data")
+        s7.write_lammps_data_ntypes(bed, tdir / "bed.data", n_bond_types=2)
         (tdir / "in.shear").write_text(deck, encoding="utf-8")
         proc = subprocess.run([lmp_bin, "-log", "none", "-in", "in.shear"], cwd=td, capture_output=True, text=True)
         wall = time.perf_counter() - t0
