@@ -7,7 +7,7 @@ letter: EV
 track: cascade
 channel: claude
 kind: reconcile
-status: 처분 끝 — 카드는 그대로 (proposed) · 다시 짤 길은 사용자 결정 대기
+status: 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 묶음 3C (`cascade_axes_bundle3c_space_estimand_2026_12_01.json` · `D-2026-12-01-cascade-bundle3c-space` proposed · 옛 결정은 superseded) · 2 차 반박 EZ 초안 (agy 먼저)
 confidence: medium
 verificationStatus: unverified
 explored: false
