@@ -48,3 +48,8 @@
 - **등록 1줄**: Q13 49원판(`7×7`) 침대 그대로에서 **`#75 (64각형 m26)`** 와 **`#76 (48각형 m20)`** 를 **동일 솔버 설정(`--quasi-static`, `line_search = none`, `dt_max = 0.5 mm`, `trim1`, `c = 1e6`, `nl_max_its = 35`, `V0/100`, 단조 가압 `0 → 125.70 mm`, `8 MPI`)** 으로 실행한다.
 - **판정 규칙**: 지지 구간 `[0, min(u_end_m20, u_end_m26)]` 에서 `rule.json (J-M1)` **≤ 5% (fine-mesh peak 기준)** 를 적용하고, 목표 `Φ_m = 0.84 / 0.90 / 0.95` 압력과 불확도 **`U = |P_64 − P_48|`** 를 보고한다.
 - **중단·시간 한도 규율**: 각 런 벽시계 상한 **`4시간 (14,400 s)`** 을 미리 잠그고 `#75 (m26)` 를 먼저 실행한다. **`#75 (m26)` 가 `Φ_m = 0.84` (`u = 50.17 mm`) 전에 다시 멈추면 `#76` 을 돌리지 않고 즉시 `FE_TECHNICAL_INCOMPLETE` 로 닫는다.**
+
+### 선택 B 실행 결과 및 종결 판정 (`#75`, 2026-12-02 00:19–00:54 KST)
+- **실행 기록**: `#75` (`7×7 m26 [64-gon]`, `--quasi-static`, `--line-search none`, `dt_max = 0.5 mm`, `c_normal = c_tangential = 1e6`, `nl_max_its = 35`, `trim1`, `8 MPI ranks`) — `34m 40s` 실행 후 `Time Step 35` (`34` 스텝 수렴, `t = 0.355572 s`, **`u = 7.0992 mm`**, **`Φ_m = 0.7880`**) 에서 `dtmin = 1e-7 s` 도달 (`Solve failed and timestep already at dtmin, cannot continue!`, **`RC = 1`**).
+- **판정 (`FE_TECHNICAL_INCOMPLETE` 종결)**: 관성 없는 순수 준정적(`--quasi-static`)은 HHT 동적 감쇠 런(`#72/#73` `27.13 mm`, `#74` `22.33 mm`)보다 더 일찍(`7.10 mm`, `Φ_m = 0.7880`) `dtmin` 에 도달했다. 사전등록 조건 (c) 에 따라 `#76 (m20)` 는 실행하지 않고 건너뛰었으며(`RC76 = 99`), 49-원판 `64-gon (m26)` 메시 민감도 시도는 **`FE_TECHNICAL_INCOMPLETE`** 로 공식 종결한다.
+- **원고 반영 문구 (Claude 리뷰 가이드 준수)**: *"The 49-disk FE reference is single-mesh: the 64-gon model stopped at Φ_m ≈ 0.81 after differing from the 48-gon model by up to ~9 % near Φ_m ≈ 0.80, so pressures at Φ_m ≥ 0.84 are descriptive values with unquantified mesh error."* (수렴 차수 · 제하 · 되튐 값 · 좌굴 기전 미기재).
