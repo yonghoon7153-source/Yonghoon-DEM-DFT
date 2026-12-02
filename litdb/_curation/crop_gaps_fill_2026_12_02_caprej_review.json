@@ -7,7 +7,8 @@
  },
  "lab": {
   "regress_census": "8fabee4f8",
-  "census_gate_and_apply": "8dc73232d"
+  "census_gate_and_apply": "8dc73232d",
+  "pranami_apply_and_why_refresh": "4b1601296"
  },
  "census": {
   "pdf": 148,
@@ -102,11 +103,41 @@
    "verdict": "맞음",
    "seen": "d/dt MSD(t≈5 · 10 · 20 · 30 ps) vs d/dt MSD(t≈40 ps) 네 칸 — 캡션 'estimate from the slope of the MSD at t′ = 40 ps against the estimates at 5 ps, 10 ps, 20 ps, and 30 ps' 와 맞다",
    "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "key": "fS2",
+   "file": "fig_S2.png",
+   "page": 2,
+   "bbox": [
+    53.3,
+    408.5,
+    321.7,
+    556.8
+   ],
+   "sha256": "ee4f7b9829efa5651687801d301d7d8ae6a2a448e877b1dedc0eaf89eae9daea",
+   "verdict": "맞음",
+   "seen": "패널 (b) — D 분포 막대그래프 + 정규분포 맞춤 (빨강) + 위 상자그림 · 캡션 'Figure 2(b): Distribution of D for a given L = 5.63, N = 125' 와 맞다 · 가로축 눈금 0.257–0.2595 아래는 흰 띠 (원본에 가로축 제목이 없다 — 크롭 아래 끝 556.8 pt = 캡션 바로 위)",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "key": "fS2p2",
+   "file": "fig_S2_p2.png",
+   "page": 2,
+   "bbox": [
+    54.8,
+    113.2,
+    301.7,
+    253.2
+   ],
+   "sha256": "1aa115ebd2a3e57efaeee6d9386a484df62ccddffe75e1e37788c46ffb2b73e0",
+   "verdict": "맞음",
+   "seen": "패널 (a) — D 분포 막대그래프 + 정규분포 맞춤 + 위 상자그림 · 가로축 제목 'D, 1/L = 0.08879039' (= 1/11.26) · 캡션 'Figure 2(a): Distribution of D for L = 11.26, N=1000' 와 맞다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
   }
  ],
- "pending": {
-  "pranami2015_estimating_error_diffusion_coefficients_md": "fS2 · fS2p2 — lab 작업 폴더가 그 편 PNG 를 안 꺼내 (sparse) 채우기가 png_not_on_disk 로 멈춤 → 꺼낸 뒤 다시"
- },
+ "pending": {},
  "not_added_now": {
   "kahle2020 표 1 · S2–S4 · pranami 그림 S1 (a)(b)": "이제 잘리지만 digest 가 다루는 빠진 번호 (gap key) 가 아니라 --fill_gaps 대상이 아니다"
  },
@@ -114,5 +145,39 @@
   "chen2011 f5": "수식 글꼴로 캡션 블록이 'Fig. 5. ˜V' 조각으로 갈림 (too_short) — 손 크롭",
   "kahle2020 f7 · f13": "② 가운데 줄 막이 prose_wrap (글꼴 이름이 가려져 굵기 근거가 안 섬) — ⏭ 글꼴 짝 근거를 가운데 줄에도"
  },
- "lesson": "lab 블록의 --why_gaps 를 `| head -16` 으로 끊어 BrokenPipeError 로 보고 파일이 안 써졌다 (14/43 편에서 멈춤) — 긴 출력은 tail 로만 자른다"
+ "lesson": "lab 블록의 --why_gaps 를 `| head -16` 으로 끊어 BrokenPipeError 로 보고 파일이 안 써졌다 (14/43 편에서 멈춤) — 긴 출력은 tail 로만 자른다",
+ "panel_naming_note": "같은 번호 패널 묶음은 큰 크롭이 본 키다 (종전 duplicate_labels 규칙) — pranami 는 fS2 = 패널 (b) · fS2p2 = 패널 (a) (라벨 'S2 (p.2)' 의 쪽 꼬리표는 같은 쪽이어도 붙는다). 패널 글자 순서로 본 키를 고르지 않는다 (바꾸면 이미 쓴 파일 이름이 바뀐다).",
+ "why_after": {
+  "report": "litdb/_curation/crop_gaps_why_2026_12_02_caprej2.json",
+  "keys": 83,
+  "papers": 42,
+  "by_cause": {
+   "found_now": 6,
+   "crop_no_region": 12,
+   "crop_no_graphics": 14,
+   "crop_blank": 2,
+   "caption_mid_block": 3,
+   "caption_rejected": 1,
+   "pdf_not_found": 16,
+   "refs_only": 1,
+   "no_text_layer": 2,
+   "no_text": 26
+  },
+  "note": "found_now 6 = 사람이 뺀 키 (withdrawn) · page_order 로 막힌 키 — 지금 추출기는 자르지만 채우기가 안 옮기는 것"
+ },
+ "step3_tally": {
+  "처음 caption_rejected 7 키": {
+   "채움": [
+    "kahle2020 f2",
+    "kahle2020 f5",
+    "kahle2020 fS1",
+    "kahle2020 fS2",
+    "kahle2020 fS3",
+    "pranami2015 fS2 (+ 패널 fS2p2)"
+   ],
+   "남음": [
+    "chen2011 f5 (수식 글꼴로 캡션 블록이 갈림 · 손 크롭)"
+   ]
+  }
+ }
 }
