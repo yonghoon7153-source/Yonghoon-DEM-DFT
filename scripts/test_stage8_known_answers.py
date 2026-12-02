@@ -188,12 +188,19 @@ def test_T6_floating_2cluster_singularity_guard() -> dict:
     sig_float = a3._solve_bulk_plus_holm_network_dimensionless(atoms_float, pairs_float, ptbl, z_lo, z_hi, A_app)
     rel_err = abs(sig_float - sig_base) / sig_base
     assert rel_err < 1e-12, f"T6b FAIL: floating 2-node cluster corrupted sig_float={sig_float} vs {sig_base}"
+
+    # T6c (P3-01 / CE-5): duplicate reverse-order pair (2, 1) must not double-count conductance
+    pairs_dup = pairs_base + [(2, 1, 2, 2, d12, 1.0)]
+    sig_dup = a3._solve_bulk_plus_holm_network_dimensionless(atoms_base, pairs_dup, ptbl, z_lo, z_hi, A_app)
+    dup_rel_err = abs(sig_dup - sig_base) / sig_base
+    assert dup_rel_err < 1e-12, f"T6c FAIL: duplicate pair corrupted sig_dup={sig_dup} vs {sig_base}"
     return {
         "id": "T6",
         "status": "PASS",
         "f_voxel_with_1x1x2_island": round(f_voxel, 6),
         "f_voxel_periodic_wrap": round(f_wrap, 6),
         "net_rel_err_with_floating_pair": rel_err,
+        "net_rel_err_with_duplicate_pair": dup_rel_err,
     }
 
 

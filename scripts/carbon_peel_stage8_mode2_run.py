@@ -41,8 +41,16 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import carbon_peel_stage1_run as s1
 import carbon_peel_stage2_run as s2
-import carbon_peel_stage6_bonus_run as s6
-import carbon_peel_stage7_physics_run as s7
+
+
+def _import_s6():
+    import carbon_peel_stage6_bonus_run as s6  # type: ignore[import-not-found]
+    return s6
+
+
+def _import_s7():
+    import carbon_peel_stage7_physics_run as s7  # type: ignore[import-not-found]
+    return s7
 
 
 def build_stage8_b1_deck(
@@ -440,6 +448,8 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
     if ckpt.exists():
         return json.loads(ckpt.read_text(encoding="utf-8"))
 
+    s6 = _import_s6()
+    s7 = _import_s7()
     bed = s6.add_agc_layer_on_cnf(settled_nw, seed=spec["seed"])
     ptbl = s2.build_pair_table_custom(
         W_cc=spec["W_CC_Jm2"], W_agc=spec["W_AgC_Jm2"], E_cb_gpa=spec["E_CB_GPa"], E_cnf_gpa=spec["E_CNF_GPa"]
@@ -479,11 +489,17 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
 
 
 def dry_run_self_test() -> None:
-    nw0 = s6.build_nonwoven_initial_cnf(seed=101)
-    nw_mock = dict(nw0)
-    nw_mock["bot_grip_ids"] = list(range(1, 25))
-    nw_mock["n_cross_bonds"] = 20
-    bed = s6.add_agc_layer_on_cnf(nw_mock, seed=101)
+    try:
+        s6 = _import_s6()
+        nw0 = s6.build_nonwoven_initial_cnf(seed=101)
+        nw_mock = dict(nw0)
+        nw_mock["bot_grip_ids"] = list(range(1, 25))
+        nw_mock["n_cross_bonds"] = 20
+        bed = s6.add_agc_layer_on_cnf(nw_mock, seed=101)
+        bed_source = "s6_nonwoven"
+    except ModuleNotFoundError:
+        bed = {"A_app_um2": 4.0, "bot_grip_ids": list(range(1, 25)), "z_top_start": 4.20}
+        bed_source = "standalone_mock_bed"
     ptbl = s2.build_pair_table_custom()
     specs = build_stage8_b1_specs(pilot_only=False)
     for sp in specs:
@@ -492,7 +508,7 @@ def dry_run_self_test() -> None:
             assert "rigid/nve single force 1 off off on torque 1 off off off" in deck
         elif sp["shear_mode"] == "mix45":
             assert "move linear 0.07071068 0.0 0.07071068" in deck
-    print(json.dumps({"dry_run": "PASS", "n_prod_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
+    print(json.dumps({"dry_run": "PASS", "bed_source": bed_source, "n_prod_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
 
 
 def main() -> None:
@@ -521,7 +537,7 @@ def main() -> None:
         settled_nw["bonds"] = [tuple(b) for b in settled_nw["bonds"]]
     else:
         print("[STEP 1] Gravity-settling nonwoven VGCF mat...", flush=True)
-        settled_nw = s6.gravity_settle_nonwoven_cnf(args.lmp_bin, seed=101)
+        settled_nw = _import_s6().gravity_settle_nonwoven_cnf(args.lmp_bin, seed=101)
         nw_cache.write_text(json.dumps(settled_nw, indent=2) + "\n", encoding="utf-8")
 
     specs = build_stage8_b1_specs(pilot_only=args.pilot, v_pull=args.v_pull)

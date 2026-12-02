@@ -576,7 +576,9 @@ def _solve_bulk_plus_holm_network_dimensionless(
         return 0.0
 
     # Precompute edges and extract spanning connected component(s) touching BOTH bot and top
+    # Deduplicate undirected edges (P3-01 / CE-5 guard against duplicate reverse-order pair rows)
     edges: list[tuple[int, int, float]] = []
+    seen_edges: set[tuple[int, int]] = set()
     adj_r: list[int] = []
     adj_c: list[int] = []
     for a1, a2, t1, t2, dist, _fn in pairs:
@@ -585,6 +587,10 @@ def _solve_bulk_plus_holm_network_dimensionless(
         i, j = id_to_i[a1], id_to_i[a2]
         if i == j:
             continue
+        ekey = (i, j) if i < j else (j, i)
+        if ekey in seen_edges:
+            continue
+        seen_edges.add(ekey)
         kpair = (min(t1, t2), max(t1, t2))
         Reff = (r[i] * r[j]) / (r[i] + r[j])
         delta = (r[i] + r[j]) - dist
