@@ -100,6 +100,7 @@ mkdir -p ~/apps && cd ~/apps && { [ -x ~/apps/miniforge3/bin/conda ] || { curl -
 
 
 ##############################################################################
+# ⚠ 12-02 실측: '--gres=gpu:1' (종류 없음) 은 qos 한도 (gres/gpu:rtx3090=3 · gres/gpu:a100=0) 에 걸려 QOSMaxGRES… 로 대기 → GPU 요청은 늘 'gpu:rtx3090:N'
 # PHASE 4 — 빌드 잡 (GPU 1 장 · 3 시간 상한): NVHPC 24.11 (gabia 에서 옮겨 왔으면 이 노드 gcc 로 makelocalrc · 없으면 NVIDIA 에서 받고 md5 대조) → QE 7.4.1 GPU pw + neb
 #   빌드는 tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh 그대로 (kgy · V100 와 같은 configure) · cuda-cc 는 그 노드의 3090 에서 읽는다
 ##############################################################################
@@ -112,7 +113,7 @@ mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <
 #SBATCH -N 1
 #SBATCH -n 1
 #SBATCH -c 16
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:rtx3090:1
 #SBATCH -t 03:00:00
 #SBATCH -o build_%j.log
 set -o pipefail
@@ -207,15 +208,15 @@ T0=$(date +%s)
 echo "RC=$RC WALL_S=$(( $(date +%s) - T0 ))" > done.txt
 kill $SMI 2>/dev/null; wait $SMI 2>/dev/null; rm -rf tmp
 EOF
-J1=$(sbatch --parsable ${ACCT:+-A $ACCT} -J A_G1 -n 1 -c 20 --gres=gpu:1 -t 01:00:00 --export=ALL,NK=1,VERIFY=1 bench.sbatch) && echo "A_G1 $J1"
+J1=$(sbatch --parsable ${ACCT:+-A $ACCT} -J A_G1 -n 1 -c 20 --gres=gpu:rtx3090:1 -t 01:00:00 --export=ALL,NK=1,VERIFY=1 bench.sbatch) && echo "A_G1 $J1"
 
 
 ##############################################################################
 # PHASE 7 — 3 장 · CPU 60 시험 (A_G1 이 끝나고 PWSCF v.7.4.1 · JOB DONE 이 보이면) · 관리자 답 12-02 조건 · 모두 --time 3 h 이하 (한도 7 일)
 #   한 노드 3 장:  A_G3p = A_s3 (Γ) 평면파 나눔 (-nk 1) · K_G3p = k222 (k 8 · 한 장 추정 29.4 GB → 24 GB 에 안 듦) 평면파 나눔 ·
 #                  K_G3k = 같은 것을 k 풀 3 (-nk 3 · 장마다 메모리가 넘칠 수 있다 — 넘치면 그것이 답) · gabia 같은 입력 55m02s
-#   두 노드 3 장:  K_X3p · K_X3k = 위 둘을 노드 둘에 2 + 1 장으로 (--gpus-per-task=1 · 고속망 · node.txt 에 망 종류 · 속도)
-#                  이 꼴을 Slurm 이 거부하면 (gpus-per-task 미지원) 노드마다 1 장 (-N 2 --ntasks-per-node=1 --gres=gpu:1) 로 바꿔 2 장 시험
+#   두 노드 3 장:  K_X3p · K_X3k = 위 둘을 노드 둘에 2 + 1 장으로 (--gpus-per-task=rtx3090:1 · 고속망 · node.txt 에 망 종류 · 속도)
+#                  이 꼴을 Slurm 이 거부하면 (gpus-per-task 미지원) 노드마다 1 장 (-N 2 --ntasks-per-node=1 --gres=gpu:rtx3090:1) 로 바꿔 2 장 시험
 #   CPU 60 (검사용 · 속도 비교 · run 아님 · 각 1 시간 30 분 뒤 자동 종료) — 7 월 CPU 빌드 ~/qe-7.4.1 · 랭크 30 × 2 스레드 몫:
 #                  A_C60g = GPU 노드 CPU 만 (GPU 0 장 · 그동안 남의 GPU 잡이 기다릴 수 있어 짧게) · A_C60c = cpu-60 노드 — 둘은 따로 동시에 돈다
 #   GPU 잡은 qos 한도 3 장이라 차례로 하나씩 (afterany 사슬) · CPU 둘은 바로
@@ -236,7 +237,7 @@ cd "$HOME/work/ibb_bench_2026_12/$SLURM_JOB_NAME" || exit 2
 T0=$(date +%s); mpirun -np "$SLURM_NTASKS" "$HOME/qe-7.4.1/bin/pw.x" -nk 1 -in scf.in > scf.out 2> scf.err; RC=$?
 echo "RC=$RC WALL_S=$(( $(date +%s) - T0 ))" > done.txt; rm -rf tmp
 EOF
-A=${ACCT:+-A $ACCT}; J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:3 -t 01:00:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && J5=$(sbatch --parsable $A -J K_X3p -N 2 -n 3 --gpus-per-task=1 -c 20 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J4 bench.sbatch) && J6=$(sbatch --parsable $A -J K_X3k -N 2 -n 3 --gpus-per-task=1 -c 20 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J5 bench.sbatch) && echo "한 노드: A_G3p $J2 · K_G3p $J3 · K_G3k $J4 · 두 노드: K_X3p $J5 · K_X3k $J6"; if [ -x ~/qe-7.4.1/bin/pw.x ]; then echo "검사용 CPU 60 둘 (run 아님 · 1 시간 30 분 뒤 자동 종료):"; sbatch $A -J A_C60g -p rtx3090 --qos=rtx3090-3 cpu60.sbatch; sbatch $A -J A_C60c -p cpu --qos=cpu-60 cpu60.sbatch; else echo "CPU 60 보류 — ~/qe-7.4.1/bin/pw.x 없음"; fi; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.4D %.12b %R'
+A=${ACCT:+-A $ACCT}; J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:00:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:rtx3090:3 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && J5=$(sbatch --parsable $A -J K_X3p -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J4 bench.sbatch) && J6=$(sbatch --parsable $A -J K_X3k -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J5 bench.sbatch) && echo "한 노드: A_G3p $J2 · K_G3p $J3 · K_G3k $J4 · 두 노드: K_X3p $J5 · K_X3k $J6"; if [ -x ~/qe-7.4.1/bin/pw.x ]; then echo "검사용 CPU 60 둘 (run 아님 · 1 시간 30 분 뒤 자동 종료):"; sbatch $A -J A_C60g -p rtx3090 --qos=rtx3090-3 cpu60.sbatch; sbatch $A -J A_C60c -p cpu --qos=cpu-60 cpu60.sbatch; else echo "CPU 60 보류 — ~/qe-7.4.1/bin/pw.x 없음"; fi; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.4D %.12b %R'
 
 
 ##############################################################################
