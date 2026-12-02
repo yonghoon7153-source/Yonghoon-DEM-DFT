@@ -53,12 +53,19 @@ usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자
   python3 tools/litdb/extract_figures.py --slug <slug> --pdf "<본문 PDF>" --why --why_key f2
     → 그 캡션의 위 · 아래 경계를 만든 블록 · 경계로 안 쓴 그림 안 글 · 옆 단 넓힘 (또는 막힌 사유) · 최종 크롭 · 앞뒤 블록
 
+빠진 그림 묶음 진단 (여러 논문을 한 번에 · 읽기만 · 2026-12-02)
+  python3 tools/litdb/extract_figures.py --why_gaps --inbox_dir <PDF 폴더> [--only <slug 일부>]
+    → --audit 의 번호 구멍 중 digest 가 그 번호를 다루는 논문 + 그림 0 개 논문 · 빠진 키마다 원인 (GAP_CAUSES) ·
+      litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json (화면은 원인별 개수 · 예만). 크롭 · figures.json · digest 는 안 고친다.
+
 출력
   litdb/figures/<slug>/fig_<label>.png ...
   litdb/figures/<slug>/figures.json     ← webapp 이 읽는 색인
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import math
 import os
@@ -66,6 +73,7 @@ import re
 import shutil
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 try:
@@ -1195,6 +1203,10 @@ def _clean_refusal(lost, hand):
     return "\n".join(msg)
 
 
+# extract 의 '제외' 사유 머리 — `--why_gaps` 가 원인 어휘 (GAP_CAUSES) 로 옮긴다. 말을 바꾸면 여기 한 곳만 바꾼다 (2026-12-02).
+SKIP_NO_REGION, SKIP_NO_GFX, SKIP_BLANK = "영역 없음", "그래픽 없음", "거의 백지"
+
+
 def _cap_key(hit, si_file):
     """is_caption 결과 → (키, 라벨) — SI 파일 · SI 머리말 캡션이면 S 를 붙인다 ('Figure 3' in SI → ('fS3', 'S3')).
     extract · why · `--why_gaps` 가 같이 쓴다 (키 규칙이 갈리면 figures.json 키와 진단 키가 어긋난다)."""
@@ -1427,7 +1439,8 @@ def _dup_demote(rec, taken, out_dir=None):
 def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             maxpx=1500, relto=None, diag=None):
     """diag = dict 를 주면 PDF 마다 이 실행의 판정 재료를 담는다 (`--why_gaps` · 2026-12-02) —
-      diag['by_src'] = [{src, si, chapter, pages, chars, near, refs, skipped}, …] (near · refs · skipped 는 아래 목록의 그 PDF 몫 그대로).
+      diag['by_src'] = [{src, si, chapter, pages, chars, blocks, near, refs, skipped}, …] (near · refs · skipped 는 아래 목록의 그 PDF 몫
+      그대로 · blocks = 쪽마다 쓴 page_blocks).
       None 이면 종전과 똑같다 (아무것도 안 담는다 · 판정은 안 바뀐다)."""
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
@@ -1495,11 +1508,11 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                                                  min_draw=min_draw, stop_y=stop_y,
                                                  cap_below=cap_below, start_y=start_y)
                 if rect is None:
-                    skipped.append((key, pno + 1, "영역 없음"))
+                    skipped.append((key, pno + 1, SKIP_NO_REGION))
                     continue
                 # ② 기하 검증 — 그래픽이 없으면 본문 문단 오탐
                 if kind != "table" and n_img == 0 and n_draw < min_draw:
-                    skipped.append((key, pno + 1, f"그래픽 없음(img{n_img}/draw{n_draw})"))
+                    skipped.append((key, pno + 1, f"{SKIP_NO_GFX}(img{n_img}/draw{n_draw})"))
                     continue
                 # 긴 변이 maxpx 를 넘지 않도록 이 그림만 dpi 를 낮춘다.
                 #   ⚠ repo 에 커밋하는 파일이라 크기가 중요하다: 200 dpi 고정이면 논문 1편에
@@ -1527,7 +1540,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                             rect, pix, d_eff, br = r2, pix2, d2, blank_ratio(pix2)
                             fallback = "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)"
                 if br > keep_blank:
-                    skipped.append((key, pno + 1, f"거의 백지({br:.3f})"))
+                    skipped.append((key, pno + 1, f"{SKIP_BLANK}({br:.3f})"))
                     continue
                 fn = f"{_fname_prefix(kind)}_{label.upper()}.png"
                 rec = {"key": key, "kind": kind, "label": label.upper(), "page": pno + 1,
@@ -1569,6 +1582,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             diag.setdefault("by_src", []).append({
                 "src": str(pdf_path), "si": si, "chapter": chap_doc, "pages": doc.page_count,
                 "chars": sum(len(b[4]) for blocks_, _c, _t in pre for b in blocks_),
+                "blocks": [blocks_ for blocks_, _c, _t in pre],   # 쪽마다 extract 가 쓴 그 블록 (page_blocks) — 진단이 다시 안 읽게
                 "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:]})
         doc.close()
 
@@ -2356,6 +2370,369 @@ def why(slug, pdfs, key=None):
                     if len(near) > 80:
                         print(f"        … 외 {len(near) - 80}개")
         doc.close()
+    return 0
+
+
+# ── 빠진 그림 묶음 진단 (`--why_gaps` · 2026-12-02) ────────────────────────────────
+#   `--audit` 의 번호 구멍 (그림 0 개 포함) 중 digest 가 그 번호를 다루는 것만 골라, 빠진 키마다 `--why` 와 같은 길로 원인을 적는다.
+#   읽기만 한다 — extract 는 dry 로만 부르고 (크롭 · figures.json 안 씀) · _sources.json 도 안 쓴다 · 쓰는 것은 보고 파일 하나.
+# 빠진 키 하나의 원인 — **고정 어휘** (보고 파일의 cause · 원인별로 묶는 열쇠). 차례 = 판정 차례 (앞에서 걸리면 그것).
+GAP_CAUSES = {
+    "pdf_error": "PDF 를 열거나 읽다가 오류 (error 칸)",
+    "found_now": "지금 추출기로는 잘린다 — figures.json 이 옛 판 (그 논문만 --slug <slug> --clean 으로 다시 · 손작업 가드 확인)",
+    "crop_rotated": "캡션이 누운 쪽 (90°) 이라 위 · 아래 영역이 안 맞았다 (그림은 표와 달리 쪽 통째 처리가 없다)",
+    "crop_no_region": "캡션은 찾았는데 위 · 아래 영역이 36 pt 미만 — 경계 블록이 막았다 (extract '영역 없음')",
+    "crop_no_graphics": "캡션은 찾았는데 영역 안에 그래픽이 없다 (extract '그래픽 없음' · 그림이 다른 쪽 · 글로 된 그림 · 본문 오탐)",
+    "crop_blank": "캡션은 찾았는데 크롭이 거의 백지 (extract '거의 백지')",
+    "crop_other": "캡션은 찾았는데 추출 기록에 사유가 없다 (예상 밖 — 도구 결함 후보)",
+    "caption_mid_block": "캡션 꼴 줄이 블록 가운데에 있다 — 블록 머리만 캡션으로 본다 (그 줄부터 읽으면 캡션)",
+    "caption_rejected": "캡션 머리 꼴 줄을 is_caption 이 떨궜다 — 갈래는 branch (CAPTION_BRANCHES) · 본문 문단일 수도 있다",
+    "pdf_not_found": "그 키 쪽 PDF (본문 / SI) 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+    "refs_only": "그 번호를 가리키는 본문 참조만 있고 캡션 꼴 줄이 없다 (캡션이 이미지 · 그림 속 글 · 다른 판 PDF)",
+    "no_text_layer": "PDF 글 층이 거의 없다 (쪽당 50 자 미만 · 스캔본)",
+    "no_text": "그 번호를 가리키는 글이 PDF 에 없다 (번호가 정말 없거나 다른 판 PDF)",
+}
+SKIP_CAUSES = ((SKIP_NO_REGION, "crop_no_region"), (SKIP_NO_GFX, "crop_no_graphics"), (SKIP_BLANK, "crop_blank"))
+# 후보 줄의 꼴 — 'mid_caption' (블록 가운데 줄부터 읽으면 캡션) · 'head_rejected' (블록 머리가 캡션 머리 꼴인데 떨굼 = extract 의 near) ·
+#   'line_label' (블록 가운데 'Figure 5' · 'Fig. 5.' 만 있는 줄) · 'ref' (그 밖의 본문 참조). 보고 파일은 이 차례로 싣는다.
+CAND_ORDER = ("mid_caption", "head_rejected", "line_label", "ref")
+NO_TEXT_CPP = 50                               # 쪽당 글자 수가 이보다 적으면 글 층이 없는 PDF (스캔본) 로 본다
+GAP_MAX_LINES = 6                              # 키마다 보고 파일에 싣는 후보 줄 수 (개수는 n_lines 에 다 센다)
+# 한글 그림 · 표 참조 — digest 는 '그림 5' 를 많이 쓴다 (2026-12-02 실측: 'Fig. N' 53k 곳 · '그림 N' 8.6k 곳). 낱말 가운데 ('지표 2') 는 안 본다.
+KO_REF_RE = re.compile(r"(?<![가-힣A-Za-z])(그림|표)(?=\s*S?\s?\d)")
+
+
+def digest_mentions(text, chapter=False):
+    """digest 글 → Counter{키: 언급 수} ('f5' · 'fS3' · 't2' …). 키 판정은 `text_refs` 한 곳 (PDF 본문 참조와 같은 판정) —
+    한글 '그림 N' · '표 N' 만 그 앞에서 'Fig.' · 'Table' 로 바꿔 읽는다.
+    ⛔ 못 하는 것: text_refs 의 한계 그대로 (단수 쉼표 목록 'Fig. 3, 4' 는 첫 번호만 · 범위 'Figs. 3–5' 는 양 끝만 · 소문자 'fig. 3' 은
+      안 센다 · 남의 논문 그림 'Fig. 3 of ref. 12' 도 센다) · '보충 그림 3' 은 본문 그림 3 으로 센다 · Figure set 표 첫 칸의 맨 번호
+      ('| 5 |') 는 안 센다 — 셈은 '다루는가' 거름용이지 정확한 인용 수가 아니다."""
+    t = KO_REF_RE.sub(lambda m: "Fig. " if m.group(1) == "그림" else "Table ", text or "")
+    return Counter(text_refs(t, False, chapter=chapter))
+
+
+def _gap_scan(pdf_path, keys, si_file, chapter, blocks_by_page):
+    """빠진 키들을 PDF 한 벌에서 찾는다 → {key: {"captions": [...], "lines": [...]}} (읽기만).
+
+    blocks_by_page = extract 가 그 PDF 에 쓴 쪽별 블록 (diag · 같은 블록을 다시 안 읽는다).
+    captions = is_caption 이 받은 그 키의 캡션 (블록 머리) 마다 `_why_caption` 진단 (`_why_json` · detail) — `--why --why_key` 와 같은 길.
+    lines = 그 키를 가리키는 줄 (cand = CAND_ORDER 하나 · branch = `_caption_verdict` 갈래 · 블록 bbox · 몇째 줄).
+    ⛔ 못 하는 것: 한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. Schematic …') 은 본문 참조로 본다 · 블록 경계에서 갈린 참조
+      ('Fig.' ↵ 다음 블록 '5') 는 못 센다.
+    """
+    keys = set(keys)
+    out = {k: {"captions": [], "lines": []} for k in keys}
+    name = Path(pdf_path).name
+    _GCACHE.clear()
+    doc = None
+    try:
+        for pno, blocks in enumerate(blocks_by_page):
+            for b in blocks:
+                hit = is_caption(b[4])
+                if hit and _cap_key(hit, si_file)[0] in keys:
+                    if doc is None:
+                        doc = fitz.open(pdf_path)
+                    j = _why_json(_why_caption(doc[pno], blocks, b, hit[0], detail=True))
+                    out[_cap_key(hit, si_file)[0]]["captions"].append({"src": name, "page": pno + 1, **j})
+                if not set(text_refs(b[4], si_file, chapter)) & keys:
+                    continue                   # 이 블록은 빠진 키를 안 가리킨다 ('Figure 5' 한 줄도 text_refs 가 f5 로 센다)
+                lines = [x for x in (" ".join(y.split()) for y in (b[4] or "").split("\n")) if x]
+                got = set()
+
+                def add(k, i, ln, cand, branch):
+                    out[k]["lines"].append({"src": name, "page": pno + 1, "block": _r1(b[:4]), "line": i,
+                                            "text": ln[:120], "cand": cand, "branch": branch})
+                    got.add(k)
+                for i, ln in enumerate(lines):
+                    seg = " ".join(lines[i:])  # 이 줄부터 블록 끝까지 — 블록이 여기서 시작했으면 캡션인가
+                    k = _near_key(seg, si_file, chapter, head_only=True)
+                    if k in keys:
+                        v, branch = _caption_verdict(seg)
+                        if v and i == 0:       # 블록 머리 캡션 = 위 captions (is_caption 이 받았다)
+                            got.add(k)
+                            continue
+                        add(k, i, ln, "mid_caption" if v else "head_rejected" if i == 0
+                            else "line_label" if branch in ("no_separator", "too_short") else "ref",
+                            None if v else branch)
+                        continue
+                    for rk in dict.fromkeys(text_refs(ln, si_file, chapter)):
+                        if rk in keys:
+                            add(rk, i, ln, "ref", None)
+                for rk in sorted((set(text_refs(b[4], si_file, chapter)) & keys) - got):
+                    add(rk, None, " ".join((b[4] or "").split()), "ref", None)   # 줄을 건너 갈린 참조 ('Fig.' ↵ '5')
+    finally:
+        if doc is not None:
+            doc.close()
+    return out
+
+
+def _gap_targets(only="", slug=None):
+    """`--why_gaps` 대상 → (대상 [{slug, zero, keys, gap_keys, mentions, digest, sources}], 뺀 논문 {사유: [...]}).
+
+    번호 구멍 (`audit_one`) 이 있는 논문 중 digest 가 그 빠진 번호를 한 번이라도 다루는 것 (keys = 그 번호만) +
+    그림 0 개 논문 (keys = digest 가 대는 번호 · 없으면 빈 목록 → 논문 단위로 본다). 뺀 논문도 사유와 함께 돌려준다 (조용히 안 버린다).
+    """
+    tg, out = [], {"no_digest_mention": [], "no_digest": [], "unreadable_json": []}
+    for j in sorted(OUT_ROOT.glob("*/figures.json")):
+        s = j.parent.name
+        if (slug and s != slug) or (only and only.lower() not in s.lower()):
+            continue
+        try:
+            m = json.loads(j.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            out["unreadable_json"].append(s)
+            continue
+        a = audit_one(m, j.parent, files=False)
+        if not a["gap_keys"] and not a["zero"]:
+            continue
+        md = PAPERS / f"{s}.md"
+        text = md.read_text(encoding="utf-8", errors="ignore") if md.is_file() else None
+        chapter = any(is_chapter_label(r.get("label")) for r in m.get("figures", []))
+        men = digest_mentions(text, chapter=chapter) if text is not None else Counter()
+        base = {"slug": s, "zero": a["zero"], "gap_keys": a["gap_keys"], "digest": text is not None,
+                "sources": m.get("sources") or [], "generated": m.get("generated")}
+        if a["zero"]:
+            tg.append(dict(base, keys=sorted((k for k in men if _key_parts(k)), key=_key_order), mentions=men))
+        elif text is None:
+            out["no_digest"].append({"slug": s, "gap_keys": a["gap_keys"]})
+        elif not any(men.get(k) for k in a["gap_keys"]):
+            out["no_digest_mention"].append({"slug": s, "gap_keys": a["gap_keys"]})
+        else:
+            tg.append(dict(base, keys=[k for k in a["gap_keys"] if men.get(k)], mentions=men))
+    return tg, out
+
+
+def _sh(x):
+    """셸 한 낱말로 (빈칸 · 따옴표가 든 PDF 이름 · 'litdb/inbox/31. Sup) ….pdf')."""
+    x = str(x)
+    return x if re.fullmatch(r"[A-Za-z0-9_./=:+-]+", x) else "'" + x.replace("'", "'\\''") + "'"
+
+
+def _gap_detail(cause, kr):
+    """원인 한 줄 설명 (보고 파일 detail · 화면 예) — 칸에 있는 값만 쓴다."""
+    cap = kr["captions"][0] if kr.get("captions") else None
+    cand = kr["candidates"][0] if kr.get("candidates") else None
+
+    def side(nm, sd):
+        if not sd or sd.get("limit_y") is None:
+            return f"{nm} ?"
+        lim = BOUND_KINDS.get(sd.get("limit_kind"), "?") + (f" {sd['limit_text'][:40]!r}" if sd.get("limit_text") else "")
+        return f"{nm} 공간 {sd.get('space')} pt ← {lim}"
+    if cause == "found_now" and kr.get("now"):
+        n = kr["now"]
+        return f"{n['src']} p{n['page']} 지금 크롭 {n['bbox']}"
+    if cause in ("crop_no_region", "crop_rotated") and cap:
+        return (f"{cap['src']} p{cap['page']} " + (f"캡션 {cap.get('rotated_deg')}° · " if cause == "crop_rotated" else "")
+                + side("위", cap.get("up")) + " · " + side("아래", cap.get("down")))
+    if cause == "crop_no_graphics" and cap:
+        u, d = cap.get("up") or {}, cap.get("down") or {}
+        return (f"{cap['src']} p{cap['page']} 쪽 그래픽 {cap.get('graphics_on_page')} · 캡션 위 그래픽 {cap.get('graphics_above')} · "
+                f"위 영역 img{u.get('img')}/draw{u.get('draw')} · 아래 img{d.get('img')}/draw{d.get('draw')}")
+    if cause in ("crop_blank", "crop_other") and kr.get("skipped"):
+        return "; ".join(kr["skipped"][:2])
+    if cause in ("caption_mid_block", "caption_rejected") and cand:
+        return f"{cand['src']} p{cand['page']} {cand['line']}째 줄 [{cand.get('branch') or 'caption'}] {cand['text'][:70]!r}"
+    if cause == "pdf_not_found":
+        return f"{kr.get('side')} PDF 없음" + (f" · 본문 참조 {sum(kr['n_lines'].values())} 줄" if kr.get("n_lines") else "")
+    if cause == "refs_only" and cand:
+        return f"참조 {sum(kr['n_lines'].values())} 줄 · 첫 {cand['src']} p{cand['page']} {cand['text'][:60]!r}"
+    if cause == "no_text_layer":
+        return f"글 {kr.get('chars')} 자 / {kr.get('pages')} 쪽"
+    if cause == "pdf_error":
+        return kr.get("error") or ""
+    return ""
+
+
+def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000):
+    """대상 한 편 → 보고 파일의 논문 항목 (읽기만 · extract 는 dry).
+
+    t = `_gap_targets` 의 한 항목 · v = match_inbox 의 그 slug 짝 ({main, si, why}) or None. v 가 없으면 figures.json 의 sources
+    (그 크롭을 만든 원본의 inbox 상대경로) 가 box 에 그대로 있는지 본다.
+    """
+    slug, keys = t["slug"], list(t["keys"])
+    main, si, how = ([Path(p) for p in v["main"]], [Path(p) for p in v["si"]], v["why"]) if v else ([], [], None)
+    if not main and not si:
+        for rel in t.get("sources") or []:
+            p = Path(box) / rel
+            if p.is_file() and p.suffix.lower() == ".pdf":
+                (si if SI_TAG.search(p.stem) else main).append(p)
+        how = "figures.json sources" if (main or si) else None
+    rec = {"slug": slug, "zero_figures": t["zero"], "digest": t["digest"], "figures_json_generated": t.get("generated"),
+           "gap_keys": t["gap_keys"], "gap_keys_not_mentioned": [k for k in t["gap_keys"] if k not in keys],
+           "pdf": {"main": [_relto(p, box) for p in main], "si": [_relto(p, box) for p in si], "how": how},
+           "now_figures": None, "error": None, "keys": []}
+
+    def krec(k, **kw):
+        kp = _key_parts(k)
+        r = {"key": k, "side": "SI" if kp and kp[1] else "본문", "digest_mentions": t["mentions"].get(k, 0),
+             "pdf_found": bool(main or si), "cause": None, "branch": None, "detail": "", "captions": [], "skipped": [],
+             "now": None, "candidates": [], "n_lines": {}}
+        r.update(kw)
+        return r
+    if not main and not si:
+        for k in keys or ["*"]:
+            kr = krec(k, cause="pdf_not_found")
+            kr["detail"] = "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)"
+            rec["keys"].append(kr)
+        return rec
+    d = {}
+    try:
+        meta, _skipped = extract([str(p) for p in main + si], slug, dry=True, dpi=dpi, maxpx=maxpx, diag=d)
+    except Exception as e:                     # 한 편이 깨져도 나머지는 계속 (그 편은 pdf_error 로 남긴다)
+        rec["error"] = f"{type(e).__name__}: {e}"
+        for k in keys or ["*"]:
+            rec["keys"].append(krec(k, cause="pdf_error", detail=rec["error"]))
+        return rec
+    src = d.get("by_src", [])
+    found = {}
+    for r in meta["figures"]:
+        found.setdefault(r["key"], r)
+    rec["now_figures"] = len(meta["figures"])
+    chars, pages = sum(s["chars"] for s in src), sum(s["pages"] for s in src)
+    notext = chars < NO_TEXT_CPP * max(1, pages)
+    if t["zero"] and not keys:                 # digest 가 번호를 안 대는 그림 0 개 논문 — PDF 가 스스로 대는 번호로 본다
+        pk = set(found)
+        for s in src:
+            pk |= {x[0] for x in s["near"] + s["skipped"]} | {x[0] for x in s["refs"]}
+        keys = sorted((k for k in pk if _key_parts(k)), key=_key_order)[:30]
+        rec["keys_from"] = "PDF"
+    if not keys:
+        rec["keys"].append(krec("*", cause="no_text_layer" if notext else "no_text", chars=chars, pages=pages,
+                                detail=f"글 {chars} 자 / {pages} 쪽 · 캡션 꼴 · 참조 번호 0"))
+        return rec
+    pending = [k for k in keys if k not in found]
+    scan = {k: {"captions": [], "lines": []} for k in pending}
+    for s in src if pending else ():
+        for k, x in _gap_scan(s["src"], pending, s["si"], s["chapter"], s["blocks"]).items():
+            scan[k]["captions"] += x["captions"]
+            scan[k]["lines"] += x["lines"]
+    for k in keys:
+        kr = krec(k)
+        side_ok = bool(si) if kr["side"] == "SI" else bool(main)
+        if k in found:
+            r = found[k]
+            kr.update(cause="found_now", now={"src": r["src"], "page": r["page"], "bbox": r["bbox"],
+                                              "caption": r["caption"][:160], "w": r["w"], "h": r["h"]})
+        else:
+            sk = [(Path(s["src"]).name, p, w) for s in src for kk, p, w in s["skipped"] if kk == k]
+            caps, lines = scan[k]["captions"], scan[k]["lines"]
+            lines.sort(key=lambda x: (CAND_ORDER.index(x["cand"]), x["src"], x["page"]))
+            kr.update(captions=caps, skipped=[f"{n} p{p} {w}" for n, p, w in sk], candidates=lines[:GAP_MAX_LINES],
+                      n_lines={c: n for c in CAND_ORDER if (n := sum(1 for x in lines if x["cand"] == c))})
+            cap0 = next((c for c in caps if sk and (c["src"], c["page"]) == sk[0][:2]), caps[0] if caps else None)
+            if cap0 is not None and kr["captions"][0] is not cap0:
+                kr["captions"] = [cap0] + [c for c in caps if c is not cap0]   # 떨어진 그 캡션을 맨 앞에 (detail 이 그걸 쓴다)
+            mid = [x for x in lines if x["cand"] == "mid_caption"]
+            rej = [x for x in lines if x["cand"] in ("head_rejected", "line_label")]
+            if sk:
+                m_ = cap0 and cap0.get("merged")
+                if cap0 and cap0.get("rotated_deg") == 90 and m_ and (m_[3] - m_[1]) > (m_[2] - m_[0]):
+                    kr["cause"] = "crop_rotated"   # 누운 캡션 (세로로 긴 띠) — 사유 글보다 이게 뿌리다
+                else:
+                    kr["cause"] = next((c for h, c in SKIP_CAUSES if sk[0][2].startswith(h)), "crop_other")
+            elif caps:
+                kr["cause"] = "crop_other"     # 캡션은 받았는데 크롭도 제외 기록도 없다 — 있으면 안 되는 길
+            elif mid:
+                kr["cause"] = "caption_mid_block"
+            elif rej:
+                kr.update(cause="caption_rejected", branch=rej[0]["branch"])
+            elif not side_ok:
+                kr["cause"] = "pdf_not_found"
+            elif lines:
+                kr["cause"] = "refs_only"
+            elif notext:
+                kr.update(cause="no_text_layer", chars=chars, pages=pages)
+            else:
+                kr["cause"] = "no_text"
+        kr["detail"] = _gap_detail(kr["cause"], kr)
+        # 한 키를 깊이 볼 명령 (`--why --why_key`) — 그 캡션 · 후보가 나온 PDF (없으면 그 쪽 PDF) · 지금 돌린 파이썬 · 절대 경로
+        byname = {p.name: p for p in main + si}
+        hit_src = [x["src"] for x in kr["captions"] + kr["candidates"] if x.get("src") in byname]
+        pdf_k = [byname[hit_src[0]]] if hit_src else ((si if kr["side"] == "SI" else main) or main + si)
+        kr["why_cmd"] = " ".join(_sh(x) for x in [sys.executable, str(Path(__file__).resolve()), "--why", "--why_key", k,
+                                                  "--slug", slug, "--pdf"] + [str(q) for q in pdf_k])
+        rec["keys"].append(kr)
+    return rec
+
+
+def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000):
+    """빠진 그림 묶음 진단 (`--why_gaps`) — `--audit` 의 번호 구멍 · 그림 0 개 논문을 한 번에 `--why` 처럼 본다 (읽기만).
+
+    ① 대상: `_gap_targets` (번호 구멍 중 digest 가 그 번호를 다루는 것 + 그림 0 개 · `--only` 부분 일치 · `--slug` 정확히)
+    ② PDF: match_inbox (box = `--inbox_dir` · pdf_map.tsv 우선) → 없으면 figures.json sources → 없으면 pdf_not_found 로 적는다
+    ③ 원인: extract(dry) 가 지금 그 키를 자르나 (found_now) · 제외 사유 (영역 없음 · 그래픽 없음 · 거의 백지) · 캡션을 못 찾았으면
+       그 번호를 가리키는 줄 (블록 가운데 캡션 · 떨어진 캡션 머리 + is_caption 갈래 · 본문 참조) — 어휘는 GAP_CAUSES · CAPTION_BRANCHES
+    ④ 출력: 보고 파일 (기본 litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json) · 화면은 논문마다 한 줄 + 원인별 개수 + 원인마다 예 2 개
+    반환 0 · 보고 파일이 그림 폴더 · digest 폴더 안이면 2 (쓰지 않는다).
+    ⛔ 못 하는 것: 크롭을 고치거나 다시 자르지 않는다 (원인만 적는다) · found_now 는 '지금 판으로 다시 돌리면 생긴다' 는 뜻이지 그 크롭이
+      맞는 그림이라는 뜻이 아니다 · 매처가 엉뚱한 PDF 를 붙이면 원인도 엉뚱하다 (pdf.how 칸을 본다) · 캡션과 그림이 다른 쪽인 배치 ·
+      두 쪽에 걸친 그림은 crop_no_graphics · crop_no_region 으로만 보인다 · 번호 구멍은 그림만 (표 · 도식 · 끝 번호는 대상 아님) ·
+      digest 언급 수는 `digest_mentions` 의 셈 (정확한 인용 수 아님).
+    """
+    box = Path(box)
+    out_path = Path(out_path) if out_path else ROOT / "litdb" / "_curation" / f"crop_gaps_why_{time.strftime('%Y_%m_%d')}.json"
+    op = out_path.resolve()
+    for guard in (OUT_ROOT, PAPERS):
+        g = Path(guard).resolve()
+        if op == g or g in op.parents:
+            print(f"⛔ 보고 파일을 {guard} 안에 쓰지 않는다 (--why_gaps 는 읽기만 — 크롭 · figures.json · digest 를 안 건드린다): {out_path}")
+            return 2
+    targets, excluded = _gap_targets(only, slug)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):      # pdf_map 점검 줄은 보고 파일로 (화면에는 개수만)
+        assign, _orphan = match_inbox(box)
+    notes = [ln.rstrip() for ln in buf.getvalue().splitlines() if ln.strip()]
+    nkey = sum(len(t["keys"]) or 1 for t in targets)
+    print(f"=== --why_gaps: 대상 {len(targets)}편 (번호 공백 + digest 언급 {sum(1 for t in targets if not t['zero'])} · "
+          f"그림 0 개 {sum(1 for t in targets if t['zero'])}) · 빠진 키 {nkey} · inbox {box}")
+    print(f"   뺀 논문: digest 가 빠진 번호를 안 다룸 {len(excluded['no_digest_mention'])} · digest 없음 {len(excluded['no_digest'])}"
+          f" · 색인 못 읽음 {len(excluded['unreadable_json'])} (목록은 보고 파일)"
+          + (f" · pdf_map 점검 {len(notes)} 줄 (보고 파일)" if notes else ""))
+    papers, t_all = [], time.time()
+    for i, t in enumerate(targets, 1):
+        print(f"[{i}/{len(targets)}] {t['slug'][:60]} … ", end="", flush=True)
+        t0 = time.time()
+        try:
+            rec = _why_gaps_paper(t, assign.get(t["slug"]), box, dpi=dpi, maxpx=maxpx)
+        except Exception as e:                 # 진단 쪽 결함 — 그 편만 pdf_error 로 남기고 계속
+            rec = {"slug": t["slug"], "error": f"{type(e).__name__}: {e}", "keys": [
+                {"key": k, "cause": "pdf_error", "branch": None, "detail": f"진단 오류 {type(e).__name__}: {e}",
+                 "digest_mentions": t["mentions"].get(k, 0)} for k in (t["keys"] or ["*"])]}
+        rec["elapsed_s"] = round(time.time() - t0, 1)
+        papers.append(rec)
+        pdf = rec.get("pdf") or {}
+        print(f"({len(pdf.get('main', []))}+{len(pdf.get('si', []))} PDF · {rec['elapsed_s']} s) "
+              + " · ".join(f"{x['key']} {x['cause']}{'/' + x['branch'] if x.get('branch') else ''}" for x in rec["keys"][:6])
+              + (f" · 외 {len(rec['keys']) - 6}" if len(rec["keys"]) > 6 else ""), flush=True)
+    keys = [(p["slug"], x) for p in papers for x in p["keys"]]
+    by = Counter(x["cause"] for _s, x in keys)
+    br = Counter(x["branch"] for _s, x in keys if x["cause"] == "caption_rejected")
+    report = {
+        "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": "tools/litdb/extract_figures.py --why_gaps",
+        "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
+        "elapsed_s": round(time.time() - t_all, 1),
+        "causes": GAP_CAUSES, "caption_branches": CAPTION_BRANCHES, "bound_kinds": BOUND_KINDS,
+        "summary": {"papers": len(papers), "keys": len(keys), "by_cause": dict(by.most_common()),
+                    "caption_rejected_by_branch": dict(br.most_common()),
+                    "papers_pdf_not_found": sum(1 for p in papers if p.get("pdf") and not (p["pdf"]["main"] or p["pdf"]["si"]))},
+        "excluded": excluded, "match_notes": notes, "papers": papers}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n=== 원인별 (키 {len(keys)} 개 · {len(papers)} 편 · {report['elapsed_s']} s)")
+    for c in GAP_CAUSES:
+        if by.get(c):
+            sub = (" (" + " · ".join(f"{b} {n}" for b, n in br.most_common()) + ")") if c == "caption_rejected" else ""
+            print(f"  {c:<18} {by[c]:>4}{sub}")
+    print("=== 원인마다 예 (2 개씩 · 나머지는 보고 파일)")
+    for c in GAP_CAUSES:
+        for s, x in [(s, x) for s, x in keys if x["cause"] == c][:2]:
+            print(f"  {c:<18} {s[:40]} {x['key']}: {x.get('detail', '')[:110]}")
+    try:
+        shown = out_path.relative_to(ROOT)
+    except ValueError:
+        shown = out_path
+    print(f"→ {shown}")
     return 0
 
 
@@ -3559,6 +3936,65 @@ def selftest():
     return 1 if fail else 0
 
 
+def audit_one(m, slug_dir, files=True):
+    """figures.json 한 편 → `--audit` 의 한 줄 재료 + 번호 공백 키 (`--why_gaps` 가 같은 판정을 쓴다 · 2026-12-02 에 audit 에서 떼어냄).
+
+    반환 {slug, main, si, tab, flags, gap_keys, zero} — gap_keys = 번호 구멍의 그림 키 ('f5' · 'fS8' · 1..최대 사이만 · 끝 번호 아님) ·
+    zero = 색인에 그림 · 표가 하나도 없다. files=False 면 PNG 바이트를 안 읽는다 (중복 크롭 깃발만 빠진다 — `--why_gaps` 는 안 쓴다).
+    ⛔ 못 하는 것: 그림 번호 구멍만 본다 (표 · 도식 · 장-항 번호 · 끝 번호는 안 센다 — 그건 추출 때 missing_labels 가 본다).
+    """
+    figs = m.get("figures", [])
+    slug = m.get("slug", Path(slug_dir).name)
+    main = [r for r in figs if r["kind"] != "table" and not r["label"].startswith("S")]
+    si = [r for r in figs if r["kind"] != "table" and r["label"].startswith("S")]
+    tab = [r for r in figs if r["kind"] == "table"]
+    flags = []
+    if not figs:
+        flags.append("그림 0개 — 캡션을 못 찾음 (원고형 PDF: 캡션이 뒤쪽 "
+                     "'Figure captions' 절에 몰려 있거나 / OCR 이 심하게 깨졌거나)")
+    if not main and si:
+        flags.append(f"본문 없이 SI {len(si)}장뿐")
+
+    def gaps(lst, pre=""):
+        # 번호 구멍은 **그림 번호** 에만 뜻이 있다.  글 · 식 크롭 (kind text · equation) 의 라벨은 쪽 번호와
+        # 값이 섞인 긴 숫자열이라 (예: 'p2728-dry-0p59-expansion-0p550' → 27,280,590,550) 번호로 읽으면
+        # range() 가 수백억이 되어 MemoryError 로 --audit 전체가 죽는다 (2026-11-12 정본에서 실제로 남).
+        # ⇒ kind 가 figure 이고 라벨이 그림 번호 꼴 ('3' · '3a' · 'S5') 인 것만 센다.
+        ns = sorted({int(mm.group(1)) for r in lst if r.get("kind") == "figure"
+                     for mm in [re.fullmatch(r"S?(\d{1,3})[A-Za-z]?", str(r.get("label", "")))] if mm})
+        if not ns:
+            return []
+        return [f"{pre}{k}" for k in range(1, max(ns)) if k not in ns]
+    g = gaps(main) + gaps(si, "S")
+    if g:
+        flags.append("번호 구멍 " + ",".join(g[:6]) + ("…" if len(g) > 6 else ""))
+    # ⚠ '거의 백지' 검사는 뺐다 (2026-08-06 실물 확인): 추출 단계가 이미 blank > 0.985 를
+    #   버리므로, audit 이 0.965 로 잡던 건 **성긴 선그래프뿐**이었다 — 실제로 열어 보니
+    #   liu2013 f4(3점 직선)·fujimura2013 f2(아레니우스 산점도) 전부 정상 크롭.
+    #   경보가 다 거짓이면 진짜를 가린다.
+    tall = [r["key"] for r in figs if r["kind"] != "table"
+            and r.get("w") and r["h"] / r["w"] >= 4.5]
+    if tall:
+        flags.append("극단 세로비 " + ",".join(tall[:4]))
+    dg = dup_groups(slug_dir) if files else []
+    if dg:
+        flags.append(f"중복 크롭 {sum(len(g) - 1 for g in dg)}장 "
+                     + ",".join(g[0].name for g in dg[:3]) + " (--dedupe)")
+    # 항목 둘이 **같은 파일**을 가리키는 경우 — 파일은 하나뿐이라 --dedupe 가 못 잡는다.
+    # (webapp 은 그림을 두 번 그리고 파일명→키 사전에서는 하나가 지워진다)
+    seen_f = {}
+    for r in figs:
+        if r.get("file"):
+            seen_f.setdefault(r["file"], []).append(r.get("key"))
+    shared = {f: ks for f, ks in seen_f.items() if len(ks) > 1}
+    if shared:
+        flags.append("한 파일을 여러 항목이 가리킴 "
+                     + ",".join(f"{f}({'/'.join(map(str, ks))})"
+                                for f, ks in list(shared.items())[:2]))
+    return {"slug": slug, "main": len(main), "si": len(si), "tab": len(tab), "flags": flags,
+            "gap_keys": [f"f{x}" for x in g], "zero": not figs}
+
+
 def audit():
     """이미 잘라둔 것 전체 점검 — 53편을 눈으로 다 볼 수는 없으니 **의심스러운 것만** 띄운다.
 
@@ -3578,56 +4014,9 @@ def audit():
             print(f"⛔ {j.parent.name}: figures.json 을 못 읽는다")
             warn += 1
             continue
-        figs = m.get("figures", [])
-        slug = m.get("slug", j.parent.name)
-        main = [r for r in figs if r["kind"] != "table" and not r["label"].startswith("S")]
-        si = [r for r in figs if r["kind"] != "table" and r["label"].startswith("S")]
-        tab = [r for r in figs if r["kind"] == "table"]
-        flags = []
-        if not figs:
-            flags.append("그림 0개 — 캡션을 못 찾음 (원고형 PDF: 캡션이 뒤쪽 "
-                         "'Figure captions' 절에 몰려 있거나 / OCR 이 심하게 깨졌거나)")
-        if not main and si:
-            flags.append(f"본문 없이 SI {len(si)}장뿐")
-
-        def gaps(lst, pre=""):
-            # 번호 구멍은 **그림 번호** 에만 뜻이 있다.  글 · 식 크롭 (kind text · equation) 의 라벨은 쪽 번호와
-            # 값이 섞인 긴 숫자열이라 (예: 'p2728-dry-0p59-expansion-0p550' → 27,280,590,550) 번호로 읽으면
-            # range() 가 수백억이 되어 MemoryError 로 --audit 전체가 죽는다 (2026-11-12 정본에서 실제로 남).
-            # ⇒ kind 가 figure 이고 라벨이 그림 번호 꼴 ('3' · '3a' · 'S5') 인 것만 센다.
-            ns = sorted({int(mm.group(1)) for r in lst if r.get("kind") == "figure"
-                         for mm in [re.fullmatch(r"S?(\d{1,3})[A-Za-z]?", str(r.get("label", "")))] if mm})
-            if not ns:
-                return []
-            return [f"{pre}{k}" for k in range(1, max(ns)) if k not in ns]
-        g = gaps(main) + gaps(si, "S")
-        if g:
-            flags.append("번호 구멍 " + ",".join(g[:6]) + ("…" if len(g) > 6 else ""))
-        # ⚠ '거의 백지' 검사는 뺐다 (2026-08-06 실물 확인): 추출 단계가 이미 blank > 0.985 를
-        #   버리므로, audit 이 0.965 로 잡던 건 **성긴 선그래프뿐**이었다 — 실제로 열어 보니
-        #   liu2013 f4(3점 직선)·fujimura2013 f2(아레니우스 산점도) 전부 정상 크롭.
-        #   경보가 다 거짓이면 진짜를 가린다.
-        tall = [r["key"] for r in figs if r["kind"] != "table"
-                and r.get("w") and r["h"] / r["w"] >= 4.5]
-        if tall:
-            flags.append("극단 세로비 " + ",".join(tall[:4]))
-        dg = dup_groups(j.parent)
-        if dg:
-            flags.append(f"중복 크롭 {sum(len(g) - 1 for g in dg)}장 "
-                         + ",".join(g[0].name for g in dg[:3]) + " (--dedupe)")
-        # 항목 둘이 **같은 파일**을 가리키는 경우 — 파일은 하나뿐이라 --dedupe 가 못 잡는다.
-        # (webapp 은 그림을 두 번 그리고 파일명→키 사전에서는 하나가 지워진다)
-        seen_f = {}
-        for r in figs:
-            if r.get("file"):
-                seen_f.setdefault(r["file"], []).append(r.get("key"))
-        shared = {f: ks for f, ks in seen_f.items() if len(ks) > 1}
-        if shared:
-            flags.append("한 파일을 여러 항목이 가리킴 "
-                         + ",".join(f"{f}({'/'.join(map(str, ks))})"
-                                    for f, ks in list(shared.items())[:2]))
-        rows.append((slug, len(main), len(si), len(tab), flags))
-        warn += bool(flags)
+        a = audit_one(m, j.parent)
+        rows.append((a["slug"], a["main"], a["si"], a["tab"], a["flags"]))
+        warn += bool(a["flags"])
 
     print(f"=== 점검: {len(rows)}편 · 그림 "
           f"{sum(r[1] for r in rows)}(본문) + {sum(r[2] for r in rows)}(SI) + "
@@ -3706,7 +4095,7 @@ def main():
                     help="litdb/inbox/ 를 훑어 digest 와 자동 매칭 (기본은 매칭표만, --run 이면 실행)")
     ap.add_argument("--run", action="store_true", help="--inbox 에서 실제로 추출까지")
     ap.add_argument("--inbox_dir", default="", help="inbox 위치를 바꿔서 (기본 litdb/inbox)")
-    ap.add_argument("--only", default="", help="--inbox 에서 slug 에 이 문자열이 든 것만")
+    ap.add_argument("--only", default="", help="--inbox · --why_gaps 에서 slug 에 이 문자열이 든 것만")
     ap.add_argument("--skip-done", action="store_true",
                     help="--inbox 에서 이미 figures.json 이 있는 논문은 건너뛴다")
     # ⚠ 기본값을 None 으로 두고 아래에서 모드별로 푼다 — 덱(--slides)은 **쪽 통째로** 렌더라
@@ -3737,6 +4126,11 @@ def main():
                     help="--slug 과 함께: 각 캡션이 왜 살았는지/버려졌는지 좌표째로")
     ap.add_argument("--why_key", default="",
                     help="--why 와 함께: 그 키 (figures.json 의 key · 예 f2 · fS3 · t2-1) 캡션만 · 성공해도 앞뒤 블록 · 그래픽까지")
+    ap.add_argument("--why_gaps", action="store_true",
+                    help="빠진 그림 묶음 진단 (읽기만): --audit 의 번호 구멍 중 digest 가 그 번호를 다루는 논문 + 그림 0 개 논문을 "
+                         "--inbox_dir 의 PDF 로 --why 처럼 본다 → litdb/_curation/crop_gaps_why_<날짜>.json (--only · --slug 로 좁힌다)")
+    ap.add_argument("--why_out", default="",
+                    help="--why_gaps 보고 파일 경로 (기본 litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json · 그림 · digest 폴더 안은 거부)")
     ap.add_argument("--slides", action="store_true",
                     help="발표 덱(PPT→PDF): 캡션이 없으므로 **슬라이드 1장 = 그림 1장**으로 렌더 "
                          "(litdb/talks 용. --slug --pdf 와 함께)")
@@ -3765,6 +4159,12 @@ def main():
 
     if a.dedupe:
         return dedupe(apply_it=a.apply)
+
+    if a.why_gaps:                  # --slug 보다 먼저 (아래 --slug 자동 PDF 탐색 · 추출 길로 새지 않게)
+        box = Path(a.inbox_dir).expanduser() if a.inbox_dir else INBOX
+        if not box.is_dir():
+            raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 PDF 폴더를 가리킨다 (랩 WSL: ~/litdb-api/litdb/inbox)")
+        return why_gaps(box, only=a.only, slug=a.slug, out_path=a.why_out or None, dpi=a.dpi, maxpx=a.maxpx)
 
     if a.drop_blank:
         return drop_blank(a.slug, apply_it=a.apply)
