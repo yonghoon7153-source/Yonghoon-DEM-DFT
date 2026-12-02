@@ -40,6 +40,11 @@ digest(`litdb/papers/<slug>.md`) 본문에 `Fig. 5e` 같은 언급이 나오면 
     괘선 · `_tight_extent`) 에 맞춰 자른다 — 그 바깥에 있는 긴 문장 꼴 그림 글 (산문으로 읽히는 범례) · 그림에 안 붙은 가는 선은
     잘린다 · 표는 종전대로 캡션 단 폭이다.
   · 캡션과 그림이 다른 쪽인 배치 · 두 쪽에 걸친 표 · 그림 · docx SI 는 손 크롭이다 (manual_crop 표지).
+  · 글 블록 **가운데**에서 시작하는 캡션 (그림 속 라벨 줄과 한 블록으로 묶인 캡션) 은 그 줄에서 블록을 나눠 읽는다
+    (2026-12-02 · `doc_page_blocks`). 막이 (MID_GUARDS) 에 걸린 줄은 안 나눈다 — 앞 줄이 본문 꼴이고 문장 중간에서 끊김 ·
+    같은 블록 캡션 문장 안 · 약한 머리 ('Fig. 8 Distribution …' · 쉼표 · en-dash) · 같은 번호 블록 머리 캡션이 이미 있음 ·
+    같은 번호 가운데 줄이 둘 이상. 앞 셋은 머리가 굵고 앞 줄 끝이 안 굵으면 풀린다 — 굵기 정보가 없는 스캔 · OCR 본은 글로만 가른다.
+    한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. …') 은 여전히 못 읽는다.
 
 usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자동으로 짝지어 준다)
   python3 tools/litdb/extract_figures.py --inbox           # 어느 PDF ↔ 어느 논문인지 표만
@@ -346,6 +351,206 @@ def page_blocks(page):
     if any(is_caption(b[4]) for b in blocks):
         blocks = tighten_caption_tops(blocks, _ink_lines(page))
     return blocks
+
+
+# ── 덩어리 가운데 캡션 나누기 (2026-12-02 · 빠진 그림 ② · 사용자 '개선할 수 있는부분이면 끝까지가도 되고') ─────────────
+# lab 진단 (`litdb/_curation/crop_gaps_why_2026_12_02_found.json`): 빠진 키 15 개가 캡션 줄이 글 블록 **가운데** 있어서 못 잡혔다.
+#   PyMuPDF 가 그림 속 라벨 줄 (축 이름 · 눈금 · 범례 · 순서도 글) 과 그 아래 캡션을 한 블록으로 묶는다
+#   (huang2022 p2 블록 9 번째 줄 'Figure 2. (a) …' · kahle2020 p9 머리만 있는 줄 'Fig. 7' · zaby2026 p12 'FIGURE 5' …).
+#   is_caption 은 블록 **머리**만 본다 — 그 줄은 캡션 판정을 받아 본 적이 없다.
+# 고침 (doc_page_blocks): 블록의 둘째 줄부터, 그 줄 ~ 블록 끝이 캡션 판정 (is_caption · 같은 한 곳) 을 받으면 그 줄에서 블록을 나눈다.
+#   본문 줄바꿈 ('… are shown in ↵ Fig. 4. The …') · 캡션 글 속 'Fig. 2' 줄을 캡션으로 나누지 않게 아래 막이를 건다.
+#   막이에 걸린 줄은 종전대로 블록 가운데 글이다 (`--why_gaps` 원인 caption_mid_block · 갈래 = 막이 열쇠) ·
+#   나눈 줄 · 안 나눈 줄을 다 기록한다 (extract diag 'mid_split' · `--why` 가 찍는다).
+MID_GUARDS = {
+    "weak_head": "머리 뒤가 약한 구분 (쉼표 · 빈칸 · en-dash — 'Figure 7, Schematic' · 'Fig. 8 Distribution' · 'Fig. 2–4') 이고 "
+                 "머리 글꼴이 앞 줄과 다르지 않다 (굵은 머리 + 앞 줄 끝은 안 굵음 이 아니다)",
+    "prose_wrap": "앞 줄이 본문 꼴 (30 자 · 5 낱말 이상 · 낱말 비율 0.5 이상) 이고 . ! ? 없이 끝난다 — "
+                  "'… shown in ↵ Fig. 3. The …' 일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 나눈다)",
+    "in_caption": "같은 블록의 캡션 글 안이다 (블록 머리 · 앞 가운데 캡션 뒤로 . ! ? 로 끝난 줄이 아직 없다) — 캡션 속 "
+                  "'Fig. 2. …' 로 시작하는 줄일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 나눈다)",
+    "key_has_caption": "이 PDF 에 같은 번호의 블록 머리 캡션이 이미 있다 — 그 캡션이 이긴다 (가운데 줄은 본문 · 이어지는 쪽일 수 있다)",
+    "key_ambiguous": "막이를 통과한 같은 번호 가운데 줄이 이 PDF 에 둘 이상 — 어느 것이 캡션인지 모른다 (둘 다 안 나눈다)",
+    "no_line_geometry": "줄 좌표를 못 맞췄다 (dict 블록 번호 · bbox · 빈 줄 뺀 줄 글이 blocks 와 다르다) — 나누지 않는다",
+}
+_BOLD_FONT = re.compile(r"bold|black|heavy|demi|semibold|[-,](?:b|bd|bi|bo)$", re.I)
+
+
+def _mid_head_kind(line):
+    """블록 가운데 줄이 캡션 머리로 시작하는가 → 'head_only' (머리만 — 'Fig. 7' · 'FIGURE 5' · 'Fig. 1.') ·
+    'strong' (머리 뒤 '.' · '|' · ':' · '—' — 'Fig. 13. The …' · 'Figure 5 | …' · 'Figure 3: …') · 'weak' (그 밖 — 쉼표 · 빈칸 ·
+    en-dash ('Fig. 2–4' 범위와 글로 못 가른다)) · None (머리 아님). 순수 문자열 함수."""
+    t = " ".join((line or "").split())
+    m = CAP_HEAD_RE.match(t)
+    if not m:
+        return None
+    tail = t[m.end():].lstrip()
+    if tail in ("", ".", ":", "|", "—"):
+        return "head_only"
+    return "strong" if tail[:1] in ".|:—" else "weak"
+
+
+def _mid_prose_wrap(prev):
+    """앞 줄이 '문장 가운데서 끊긴 본문 줄' 인가 — 본문 꼴 (30 자 · 5 낱말 이상 · _wordy ≥ 0.5) 이고 . ! ? 로 안 끝난다.
+    그림 라벨 줄 ('Time (ps)' · '0 10 20 30') 은 짧거나 숫자라 아니다 · 문단 끝 줄 ('… of the bulk phase.') 도 아니다."""
+    p = " ".join((prev or "").split())
+    if len(p) < 30 or len(p.split()) < 5 or _wordy(p) < 0.5:
+        return False
+    return p[-1:] not in ".!?"
+
+
+def _span_bold(sp):
+    return bool((sp.get("flags") or 0) & 16) or bool(_BOLD_FONT.search(sp.get("font") or ""))
+
+
+def _head_bold(spans, line):
+    """줄 머리 ('Fig. 4') 글자를 담은 span 이 다 굵은가 → True · False · None (span 이 머리 글자 수보다 모자람)."""
+    t = " ".join((line or "").split())
+    m = CAP_HEAD_RE.match(t)
+    need = sum(not ch.isspace() for ch in (t[:m.end()] if m else ""))
+    got, bold = 0, None
+    for sp in spans or ():
+        b = _span_bold(sp)
+        for ch in sp.get("text", ""):
+            if got >= need:
+                break
+            if not ch.isspace():
+                got += 1
+                bold = b if bold is None else (bold and b)
+        if got >= need:
+            break
+    return bold if need and got >= need else None
+
+
+def _end_bold(spans):
+    """줄 끝 (글자가 있는 마지막 span) 이 굵은가 → True · False · None (글자 없음)."""
+    for sp in reversed(list(spans or ())):
+        if (sp.get("text") or "").strip():
+            return _span_bold(sp)
+    return None
+
+
+def _dict_lines_by_block(page):
+    """쪽의 글 블록 번호 → (bbox, [(줄 글, 줄 bbox, spans)]) — get_text('blocks') 와 **같은 깃발**로 뽑아 번호가 맞게 한다
+    (dict 기본 깃발은 그림 블록을 보존해 번호가 밀릴 수 있다 · 깃발 상수가 없는 옛 PyMuPDF 면 기본 깃발 + 아래 bbox · 글 대조)."""
+    fl = getattr(fitz, "TEXTFLAGS_BLOCKS", None)
+    d = page.get_text("dict", flags=fl) if fl is not None else page.get_text("dict")
+    out = {}
+    for bl in d.get("blocks", []):
+        if bl.get("type", 0) != 0:
+            continue
+        out[bl.get("number")] = (tuple(bl["bbox"]), [("".join(sp.get("text", "") for sp in ln.get("spans", [])),
+                                                       tuple(ln["bbox"]), ln.get("spans", [])) for ln in bl.get("lines", [])])
+    return out
+
+
+def _block_dict_lines(b, by_no):
+    """text_blocks 의 블록 b 에 맞는 dict 줄 (빈 줄 뺌) → [(글, bbox, spans)] · 못 맞추면 None.
+    맞춤 = 블록 번호 (b[5]) · bbox 의 x0 · x1 · y1 (y0 는 tighten_caption_tops 가 내렸을 수 있다) · 빈 줄 뺀 줄 글이 하나하나 같다."""
+    e = by_no.get(b[5]) if len(b) > 5 else None
+    if e is None or any(abs(e[0][j] - b[j]) > 0.5 for j in (0, 2, 3)):
+        return None
+    dl = [x for x in e[1] if x[0].strip()]
+    tl = [x for x in (" ".join(y.split()) for y in (b[4] or "").split("\n")) if x]
+    if len(dl) != len(tl) or any(" ".join(x[0].split()) != t for x, t in zip(dl, tl)):
+        return None
+    return dl
+
+
+def _split_block(b, dl, points):
+    """블록 b 를 빈 줄 뺀 줄 번호 points (1 ≤ i < 줄 수) 에서 나눈 블록 튜플 목록. bbox = 그 조각 줄들의 합 ·
+    글 = 원래 줄 그대로 (조각마다 줄 끝 '\n') · 블록 번호 · 종류는 원래 것. 줄 좌표 수가 다르거나 points 가 범위 밖이면 None."""
+    raw = (b[4] or "").split("\n")
+    ridx = [j for j, x in enumerate(raw) if x.strip()]
+    n, pts = len(ridx), sorted(set(points or ()))
+    if n != len(dl) or not pts or pts[0] < 1 or pts[-1] >= n:
+        return None
+    cuts, out = [0] + pts + [n], []
+    for a, c in zip(cuts, cuts[1:]):
+        r0 = 0 if a == 0 else ridx[a]
+        txt = "\n".join(raw[r0:ridx[c]]) + "\n" if c < n else "\n".join(raw[r0:])
+        rs = [x[1] for x in dl[a:c]]
+        out.append((min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs), txt)
+                   + tuple(b[5:]))
+    return out
+
+
+def doc_page_blocks(doc, si_file, log=None):
+    """문서 전체의 쪽별 블록 = 쪽마다 page_blocks + **덩어리 가운데 캡션 줄에서 나눈 블록** (2026-12-02 · 위 MID_GUARDS 주석).
+
+    extract · why 가 이것을 쓴다 (`--why_gaps` 는 extract 의 diag 블록을 그대로 받는다) — 한쪽만 나누면 진단이 크롭과 갈린다.
+    문서 단위인 까닭: 막이 key_has_caption · key_ambiguous 는 그 PDF 의 다른 쪽을 봐야 정한다.
+    log = list 를 주면 후보 줄마다 {page, block, line, key, text, head, split, why} 를 더한다 (why = MID_GUARDS 열쇠 · 나눴으면 None ·
+    line = 그 블록의 빈 줄 뺀 줄 번호 · `--why_gaps` 후보 줄과 같은 셈).
+    가운데 캡션 후보가 없는 문서는 page_blocks 그대로다 (dict 추출도 안 한다).
+    ⛔ 못 하는 것: 한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. …') · 블록 경계에서 갈린 머리 ('Fig.' ↵ 다음 블록 '5') ·
+      굵기 정보가 없는 스캔 · OCR 본의 약한 머리 · 본문 꼴 앞 줄 뒤 캡션 (보수 쪽 — 안 나눈다) · 나눈 뒤 위쪽 조각 (그림 글) 이
+      본문 꼴이면 그 조각이 위 경계가 되어 그림이 잘릴 수 있다 (`_figure_text` 가 그림 안 글로 못 보면 · `--why --why_key` 로 본다).
+    """
+    pages = [page_blocks(doc[p]) for p in range(doc.page_count)]
+    have = {_cap_key(h, si_file)[0] for bl in pages for b in bl if (h := is_caption(b[4]))}
+    cands = []
+    for pno, bl in enumerate(pages):
+        for bi, b in enumerate(bl):
+            tl = [x for x in (" ".join(y.split()) for y in (b[4] or "").split("\n")) if x]
+            in_cap = bool(tl) and bool(is_caption(b[4]))
+            for i in range(1, len(tl)):
+                in_cap = in_cap and tl[i - 1][-1:] not in ".!?"      # 앞 줄이 . ! ? 로 끝나면 캡션 문장이 끝났다
+                hk = _mid_head_kind(tl[i])
+                hit = is_caption(" ".join(tl[i:])) if hk else None
+                if hit:
+                    cands.append({"pno": pno, "bi": bi, "i": i, "head": hk, "key": _cap_key(hit, si_file)[0],
+                                  "text": tl[i], "prev": tl[i - 1], "in_cap": in_cap, "why": None, "block": b[:4]})
+                    in_cap = True                                    # 이 줄부터는 (나누든 말든) 캡션 꼴 글이다
+    if not cands:
+        return pages
+    dcache, dlines = {}, {}
+    for c in cands:
+        if c["key"] in have:
+            c["why"] = "key_has_caption"
+            continue
+        pno, bi = c["pno"], c["bi"]
+        if pno not in dcache:
+            dcache[pno] = _dict_lines_by_block(doc[pno])
+        if (pno, bi) not in dlines:
+            dlines[(pno, bi)] = _block_dict_lines(pages[pno][bi], dcache[pno])
+        dl = dlines[(pno, bi)]
+        if dl is None:
+            c["why"] = "no_line_geometry"
+            continue
+        distinct = _head_bold(dl[c["i"]][2], c["text"]) is True and _end_bold(dl[c["i"] - 1][2]) is False
+        if not distinct:
+            if c["head"] == "weak":
+                c["why"] = "weak_head"
+            elif c["in_cap"]:
+                c["why"] = "in_caption"
+            elif _mid_prose_wrap(c["prev"]):
+                c["why"] = "prose_wrap"
+    nk = {}
+    for c in cands:
+        if c["why"] is None:
+            nk[c["key"]] = nk.get(c["key"], 0) + 1
+    for c in cands:
+        if c["why"] is None and nk[c["key"]] > 1:
+            c["why"] = "key_ambiguous"
+    at = {}
+    for c in cands:
+        if c["why"] is None:
+            at.setdefault((c["pno"], c["bi"]), []).append(c["i"])
+    for pno in sorted({p for p, _b in at}):
+        nb = []
+        for bi, b in enumerate(pages[pno]):
+            segs = _split_block(b, dlines[(pno, bi)], at[(pno, bi)]) if (pno, bi) in at else None
+            if (pno, bi) in at and segs is None:   # 줄 수는 위에서 맞췄다 — 오면 안 되는 길 (그래도 조용히 나누지 않는다)
+                for c in cands:
+                    if (c["pno"], c["bi"]) == (pno, bi) and c["why"] is None:
+                        c["why"] = "no_line_geometry"
+            nb.extend(segs or [b])
+        pages[pno] = nb
+    if log is not None:
+        log.extend({"page": c["pno"] + 1, "block": _r1(c["block"]), "line": c["i"], "key": c["key"], "text": c["text"][:120],
+                    "head": c["head"], "split": c["why"] is None, "why": c["why"]} for c in cands)
+    return pages
 
 
 def merge_caption(blocks, cap, gap=14.0):
@@ -1448,8 +1653,8 @@ def _dup_demote(rec, taken, out_dir=None):
 def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             maxpx=1500, relto=None, diag=None):
     """diag = dict 를 주면 PDF 마다 이 실행의 판정 재료를 담는다 (`--why_gaps` · 2026-12-02) —
-      diag['by_src'] = [{src, si, chapter, pages, chars, blocks, near, refs, skipped}, …] (near · refs · skipped 는 아래 목록의 그 PDF 몫
-      그대로 · blocks = 쪽마다 쓴 page_blocks).
+      diag['by_src'] = [{src, si, chapter, pages, chars, blocks, near, refs, skipped, mid_split}, …] (near · refs · skipped 는 아래 목록의
+      그 PDF 몫 그대로 · blocks = 쪽마다 쓴 블록 (doc_page_blocks) · mid_split = 덩어리 가운데 캡션 줄 기록 (나눔 · 막이)).
       None 이면 종전과 똑같다 (아무것도 안 담는다 · 판정은 안 바뀐다)."""
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
@@ -1467,9 +1672,11 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
         # 첫 바퀴 (2026-11-16): 쪽마다 블록 · 캡션 · 표를 먼저 다 모은다 — 표 캡션이 표 위/아래 어느 쪽에 붙는
         #   양식인지 **문서 단위 다수결** (table_caption_below) 로 정한 뒤 자른다. 표 검출은 여기서 한 번만 한다.
         pre = []
+        mid_log = []                           # 덩어리 가운데 캡션 줄 (나눔 · 안 나눔 + 막이) — diag 'mid_split' (2026-12-02)
+        dblocks = doc_page_blocks(doc, si, log=mid_log)
         for pno in range(doc.page_count):
             page = doc[pno]
-            blocks = page_blocks(page)         # 캡션 위 끝 = 첫 글줄 (2026-11-16 · tighten_caption_tops)
+            blocks = dblocks[pno]              # page_blocks (캡션 위 끝 = 첫 글줄) + 덩어리 가운데 캡션 줄에서 나눈 블록 (why 와 같은 길)
             caps = [(b, is_caption(b[4])) for b in blocks]
             tabs = ()
             if any(h and h[0] == "table" for _b, h in caps):
@@ -1592,7 +1799,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                 "src": str(pdf_path), "si": si, "chapter": chap_doc, "pages": doc.page_count,
                 "chars": sum(len(b[4]) for blocks_, _c, _t in pre for b in blocks_),
                 "blocks": [blocks_ for blocks_, _c, _t in pre],   # 쪽마다 extract 가 쓴 그 블록 (page_blocks) — 진단이 다시 안 읽게
-                "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:]})
+                "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:], "mid_split": mid_log})
         doc.close()
 
     def sortkey(r):                            # 장-항 (2-1 · 2-10) · 같은 번호 꼬리표 ('3 (p.6)') 까지 (2026-12-01 · _label_sortkey)
@@ -2329,9 +2536,17 @@ def why(slug, pdfs, key=None):
         doc = fitz.open(pdf_path)
         si_file = bool(SI_TAG.search(Path(pdf_path).stem))
         print(f"\n##### {Path(pdf_path).name[:78]}  (SI 파일? {si_file})")
+        mid_log = []
+        dblocks = doc_page_blocks(doc, si_file, log=mid_log)   # extract() 와 같은 블록 (덩어리 가운데 캡션 줄에서 나눔 · 2026-12-02)
+        for e in mid_log:
+            if key and e["key"] != key:
+                continue
+            print(f"  p{e['page']} {e['key']} 덩어리 가운데 캡션 (블록 {e['line'] + 1}번째 줄) — "
+                  + ("나눔" if e["split"] else f"안 나눔 [{e['why']}] {MID_GUARDS.get(e['why'], '')[:70]}")
+                  + f" · {e['text'][:60]!r}")
         for pno in range(doc.page_count):
             page = doc[pno]
-            blocks = page_blocks(page)         # extract() 와 같은 블록 — 진단이 실제 크롭과 갈리지 않게
+            blocks = dblocks[pno]              # extract() 와 같은 블록 — 진단이 실제 크롭과 갈리지 않게
             caps = [(b, is_caption(b[4])) for b in blocks]
             for cap, hit in caps:
                 if not hit:
@@ -2394,7 +2609,8 @@ GAP_CAUSES = {
     "crop_no_graphics": "캡션은 찾았는데 영역 안에 그래픽이 없다 (extract '그래픽 없음' · 그림이 다른 쪽 · 글로 된 그림 · 본문 오탐)",
     "crop_blank": "캡션은 찾았는데 크롭이 거의 백지 (extract '거의 백지')",
     "crop_other": "캡션은 찾았는데 추출 기록에 사유가 없다 (예상 밖 — 도구 결함 후보)",
-    "caption_mid_block": "캡션 꼴 줄이 블록 가운데에 있다 — 블록 머리만 캡션으로 본다 (그 줄부터 읽으면 캡션)",
+    "caption_mid_block": "캡션 꼴 줄이 블록 가운데에 있고 나누기 막이에 걸렸다 (branch = MID_GUARDS 열쇠) — 막이를 통과한 줄은 "
+                         "2026-12-02 부터 그 줄에서 블록을 나눠 캡션으로 읽는다 (doc_page_blocks)",
     "caption_rejected": "캡션 머리 꼴 줄을 is_caption 이 떨궜다 — 갈래는 branch (CAPTION_BRANCHES) · 본문 문단일 수도 있다",
     "pdf_not_found": "그 키 쪽 PDF (본문 / SI) 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
     "refs_only": "그 번호를 가리키는 본문 참조만 있고 캡션 꼴 줄이 없다 (캡션이 이미지 · 그림 속 글 · 다른 판 PDF)",
@@ -2421,17 +2637,19 @@ def digest_mentions(text, chapter=False):
     return Counter(text_refs(t, False, chapter=chapter))
 
 
-def _gap_scan(pdf_path, keys, si_file, chapter, blocks_by_page):
+def _gap_scan(pdf_path, keys, si_file, chapter, blocks_by_page, mid_log=None):
     """빠진 키들을 PDF 한 벌에서 찾는다 → {key: {"captions": [...], "lines": [...]}} (읽기만).
 
     blocks_by_page = extract 가 그 PDF 에 쓴 쪽별 블록 (diag · 같은 블록을 다시 안 읽는다).
     captions = is_caption 이 받은 그 키의 캡션 (블록 머리) 마다 `_why_caption` 진단 (`_why_json` · detail) — `--why --why_key` 와 같은 길.
     lines = 그 키를 가리키는 줄 (cand = CAND_ORDER 하나 · branch = `_caption_verdict` 갈래 · 블록 bbox · 몇째 줄).
+      mid_log = extract diag 의 mid_split — 블록 가운데 캡션 줄 (mid_caption) 의 branch 에 나누지 않은 막이 (MID_GUARDS 열쇠) 를 단다.
     ⛔ 못 하는 것: 한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. Schematic …') 은 본문 참조로 본다 · 블록 경계에서 갈린 참조
       ('Fig.' ↵ 다음 블록 '5') 는 못 센다.
     """
     keys = set(keys)
     out = {k: {"captions": [], "lines": []} for k in keys}
+    mwhy = {(e["page"], e["text"]): e["why"] for e in (mid_log or ()) if not e.get("split")}
     name = Path(pdf_path).name
     _GCACHE.clear()
     doc = None
@@ -2463,7 +2681,7 @@ def _gap_scan(pdf_path, keys, si_file, chapter, blocks_by_page):
                             continue
                         add(k, i, ln, "mid_caption" if v else "head_rejected" if i == 0
                             else "line_label" if branch in ("no_separator", "too_short") else "ref",
-                            None if v else branch)
+                            mwhy.get((pno + 1, ln[:120])) if v else branch)
                         continue
                     for rk in dict.fromkeys(text_refs(ln, si_file, chapter)):
                         if rk in keys:
@@ -2616,7 +2834,7 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000):
     pending = [k for k in keys if k not in found]
     scan = {k: {"captions": [], "lines": []} for k in pending}
     for s in src if pending else ():
-        for k, x in _gap_scan(s["src"], pending, s["si"], s["chapter"], s["blocks"]).items():
+        for k, x in _gap_scan(s["src"], pending, s["si"], s["chapter"], s["blocks"], s.get("mid_split")).items():
             scan[k]["captions"] += x["captions"]
             scan[k]["lines"] += x["lines"]
     for k in keys:
@@ -2646,7 +2864,7 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000):
             elif caps:
                 kr["cause"] = "crop_other"     # 캡션은 받았는데 크롭도 제외 기록도 없다 — 있으면 안 되는 길
             elif mid:
-                kr["cause"] = "caption_mid_block"
+                kr.update(cause="caption_mid_block", branch=mid[0]["branch"])   # branch = 나누지 않은 막이 (MID_GUARDS)
             elif rej:
                 kr.update(cause="caption_rejected", branch=rej[0]["branch"])
             elif not side_ok:
@@ -2725,7 +2943,7 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000):
         "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": "tools/litdb/extract_figures.py --why_gaps",
         "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
         "elapsed_s": round(time.time() - t_all, 1),
-        "causes": GAP_CAUSES, "caption_branches": CAPTION_BRANCHES, "bound_kinds": BOUND_KINDS,
+        "causes": GAP_CAUSES, "caption_branches": CAPTION_BRANCHES, "mid_guards": MID_GUARDS, "bound_kinds": BOUND_KINDS,
         "summary": {"papers": len(papers), "keys": len(keys), "by_cause": dict(by.most_common()),
                     "caption_rejected_by_branch": dict(br.most_common()),
                     "papers_pdf_not_found": sum(1 for p in papers if p.get("pdf") and not (p["pdf"]["main"] or p["pdf"]["si"]))},
@@ -4425,6 +4643,11 @@ def selftest():
         _wpdf("gpg_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)),
                                                      _gtb(p, (60, 326, 540, 372), "a   b   c\nFig. 2. Mid-block caption of "
                                                           "the synthetic figure after a label line.")), _gfig(3)])
+        # ② 막이 (2026-12-02): 본문 꼴 앞 줄이 문장 중간에서 끊긴 가운데 'Fig. 2.' 줄은 안 나눈다 → caption_mid_block · 갈래 prose_wrap
+        _wpdf("gpm_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)),
+                                                     _gtb(p, (60, 326, 540, 372), "The synthetic paper reports the measured "
+                                                          "voltage data that are shown in\nFig. 2. Mid-block line after a prose "
+                                                          "line that ends without a period.")), _gfig(3)])
         _wpdf("gpy_main.pdf", [lambda p: None])
         _wpdf("gph_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)), p.insert_text((60, 336), "Figure 2", fontsize=9),
                                                      _gtb(p, (60, 356, 540, 390), "Schematic of the synthetic cell stack with all "
@@ -4432,7 +4655,8 @@ def selftest():
         _wpdf("gpr_main.pdf", [_gfig(1), lambda p: p.insert_text((300, 700), "Fig. 2. Rotated caption of a sideways figure "
                                                                  "on a landscape page.", fontsize=9, rotate=90), _gfig(3)])
         (T / "pdf_map.tsv").write_text("".join(f"{s_}\t{s_.split('_')[0]}_main\n" for s_ in
-                                               ("gpa_nogfx", "gpb_bodycap", "gpf_now", "gpg_mid", "gpy_blank", "gpr_rot", "gph_label")),
+                                               ("gpa_nogfx", "gpb_bodycap", "gpf_now", "gpg_mid", "gpm_mid", "gpy_blank", "gpr_rot",
+                                                "gph_label")),
                                        encoding="utf-8")
 
         def _gjson(slug_, labs):
@@ -4443,7 +4667,8 @@ def selftest():
         for slug_, labs, men_ in (("gpa_nogfx", ["1", "3"], "Fig. 2 와 그림 2 를 본다."), ("gpb_bodycap", ["1", "3"], "Fig. 2 참고."),
                                   ("gpc_clean", ["1", "2"], "Fig. 2 참고."), ("gpd_nopdf", ["1", "3"], "Fig. 2 · Fig. 2b."),
                                   ("gpe_nomention", ["1", "3"], "Fig. 1 만 본다."), ("gpf_now", ["1", "3"], "Fig. 2 참고."),
-                                  ("gpg_mid", ["1", "3"], "Fig. 2 참고."), ("gpz_zero", [], "Table 1 · Table 1 의 값."),
+                                  ("gpg_mid", ["1", "3"], "Fig. 2 참고."), ("gpm_mid", ["1", "3"], "Fig. 2 참고."),
+                                  ("gpz_zero", [], "Table 1 · Table 1 의 값."),
                                   ("gpr_rot", ["1", "3"], "그림 2 참고."), ("gph_label", ["1", "3"], "Fig. 2 참고."),
                                   ("gpy_blank", [], "")):
             _gjson(slug_, labs)
@@ -4486,9 +4711,15 @@ def selftest():
             chk("(f) 지금 추출기로는 잘린다 → found_now (쪽 2 · 크롭 좌표)",
                 kf.get("cause") == "found_now" and (kf.get("now") or {}).get("page") == 2)
             kg = K.get(("gpg_mid", "f2"), {})
-            cg = (kg.get("candidates") or [{}])[0]
-            chk("(g) 블록 가운데 캡션 줄 → caption_mid_block (둘째 줄 · 그 줄 글)",
-                kg.get("cause") == "caption_mid_block" and cg.get("line") == 1 and cg.get("text", "").startswith("Fig. 2."))
+            chk("★(g) 블록 가운데 캡션 줄 (라벨 줄 뒤 'Fig. 2.') → 2026-12-02 부터 그 줄에서 나눠 잘린다 → found_now (쪽 2 · 캡션 'Fig. 2.' 부터)",
+                kg.get("cause") == "found_now" and (kg.get("now") or {}).get("page") == 2
+                and (kg.get("now") or {}).get("caption", "").startswith("Fig. 2. Mid-block"))
+            km = K.get(("gpm_mid", "f2"), {})
+            cm = (km.get("candidates") or [{}])[0]
+            chk("★(g2) 막이에 걸린 가운데 줄 (본문 꼴 앞 줄 'shown in' 뒤 'Fig. 2.') → caption_mid_block · 갈래 prose_wrap (둘째 줄 · 그 줄 글)",
+                km.get("cause") == "caption_mid_block" and km.get("branch") == "prose_wrap" and cm.get("cand") == "mid_caption"
+                and cm.get("line") == 1 and cm.get("branch") == "prose_wrap" and cm.get("text", "").startswith("Fig. 2.")
+                and "prose_wrap" in rj.get("mid_guards", {}))
             kz, ky = K.get(("gpz_zero", "t1"), {}), K.get(("gpy_blank", "*"), {})
             chk("(h) 그림 0 개 논문은 따로 넣는다 — digest 의 'Table 1' → t1 (PDF 없음) · 번호도 글도 없으면 '*' · 글 층 없음",
                 P.get("gpz_zero", {}).get("zero_figures") is True and kz.get("cause") == "pdf_not_found"
@@ -4501,13 +4732,14 @@ def selftest():
             chk("(i) 누운 캡션 (90° · 세로로 긴 띠) 이 떨어졌으면 → crop_rotated (사유 글 '그래픽 없음' 보다 회전이 뿌리)",
                 kr_.get("cause") == "crop_rotated" and (kr_.get("captions") or [{}])[0].get("rotated_deg") == 90
                 and "그래픽 없음" in " ".join(kr_.get("skipped") or []))
-            chk("어휘: 모든 원인은 GAP_CAUSES · caption_rejected 의 갈래는 CAPTION_BRANCHES",
+            chk("어휘: 모든 원인은 GAP_CAUSES · caption_rejected 의 갈래는 CAPTION_BRANCHES · caption_mid_block 의 갈래는 MID_GUARDS",
                 all(x.get("cause") in GAP_CAUSES for x in K.values())
-                and all(x.get("branch") in CAPTION_BRANCHES for x in K.values() if x.get("cause") == "caption_rejected"))
+                and all(x.get("branch") in CAPTION_BRANCHES for x in K.values() if x.get("cause") == "caption_rejected")
+                and all(x.get("branch") in MID_GUARDS for x in K.values() if x.get("cause") == "caption_mid_block"))
             scr = buf.getvalue()
             exl = [ln.split()[0] for ln in scr.split("=== 원인마다 예")[-1].splitlines()[1:] if ln.startswith("  ")]
             chk("화면: 논문마다 진행 줄 하나 · 원인별 개수 · 예는 원인마다 2 줄 이하 · 깊이 볼 명령 (why_cmd) · 후보 목록은 파일에만",
-                "=== 원인별" in scr and sum(1 for ln in scr.splitlines() if ln.startswith("[")) == len(P) == 9
+                "=== 원인별" in scr and sum(1 for ln in scr.splitlines() if ln.startswith("[")) == len(P) == 10
                 and exl and max(Counter(exl).values()) <= 2 and "--why_key" not in scr and "head_rejected" not in scr
                 and all((x.get("why_cmd") or "").count("--why_key") == (x["key"] != "*") and " --why " in x["why_cmd"]
                         for x in K.values() if x.get("cause") != "pdf_not_found"))
@@ -4784,6 +5016,149 @@ def selftest():
             gt_ == {"fig_9.png"} and gn_ is None)
     else:
         print("  ⚠ git 이 없어 _git_tracked 시험은 건너뛴다")
+
+    # --- 덩어리 가운데 캡션 나누기 (2026-12-02 · 빠진 그림 ② · doc_page_blocks · MID_GUARDS) — 음성 경로 포함
+    chk("_mid_head_kind: 머리만 → head_only · '.' '|' ':' 구분 → strong · 쉼표 · 빈칸 · en-dash → weak · 라벨 줄 · 'Fig. 7a' → None",
+        [_mid_head_kind(x) for x in ("Fig. 7", "FIGURE 5", "Fig. 1.", "Fig. 13. The MPR predicted", "Figure 5 | Young’s modulus",
+                                     "Figure 3: Application of", "Supplementary Fig. 7 | Linear sweep", "Figure 1, Schematic of",
+                                     "Fig. 8 Distribution of", "Fig. 2–4 show the cells", "Time (ps)", "Fig. 7a shows")]
+        == ["head_only", "head_only", "head_only", "strong", "strong", "strong", "strong", "weak", "weak", "weak", None, None])
+    chk("_mid_prose_wrap: 본문 꼴 + 문장 중간 끝 → True · ⛔ 라벨 줄 · 숫자 줄 · 마침표로 끝난 본문 · 짧은 줄 → False",
+        _mid_prose_wrap("the diffusion data for all temperatures are shown in") is True
+        and not any(_mid_prose_wrap(x) for x in ("Time (ps)", "0 10 20 30 40 50 60 70 80 90 100 110 120",
+                                                 "This completes the analysis of the bulk phase.", "see also")))
+    sp_b = [{"text": "Fig. 4.", "font": "Helvetica-Bold", "flags": 16}, {"text": " The second", "font": "Helvetica", "flags": 0}]
+    sp_n = [{"text": "Fig.", "font": "TimesNewRoman,Bold", "flags": 0}, {"text": " 4. The", "font": "Times", "flags": 0}]
+    chk("_head_bold: 머리 글자 span 이 다 굵으면 True · ⛔ 머리 가운데 안 굵은 글자 ('Fig.' 만 굵음) · 보통 → False · span 모자람 → None",
+        _head_bold(sp_b, "Fig. 4. The second") is True and _head_bold(sp_n, "Fig. 4. The") is False
+        and _head_bold([{"text": "Fig. 4. The second", "font": "Helvetica", "flags": 0}], "Fig. 4. The second") is False
+        and _head_bold([{"text": "Fi", "flags": 16}], "Fig. 4.") is None)
+    chk("_end_bold: 줄 끝 글자 span 의 굵기 (빈 span 은 건너뜀) · 글자 없으면 None",
+        _end_bold([{"text": "shown in", "flags": 0}, {"text": "  ", "flags": 16}]) is False
+        and _end_bold([{"text": "Label", "flags": 16}]) is True and _end_bold([]) is None)
+    b0 = (10.0, 100.0, 300.0, 160.0, "Time (ps)\n0 10 20\nFig. 3. Caption here.\nMore caption.\n", 7, 0)
+    dl0 = [("Time (ps)", (10.0, 100.0, 60.0, 110.0), []), ("0 10 20", (10.0, 110.0, 50.0, 120.0), []),
+           ("Fig. 3. Caption here.", (10.0, 125.0, 300.0, 135.0), []), ("More caption.", (10.0, 135.0, 120.0, 145.0), [])]
+    chk("_split_block: 줄 2 에서 나눔 → 두 조각 · bbox = 조각 줄의 합 · 글 그대로 (조각 끝 줄바꿈) · 블록 번호 · 종류 유지",
+        _split_block(b0, dl0, [2]) == [(10.0, 100.0, 60.0, 120.0, "Time (ps)\n0 10 20\n", 7, 0),
+                                       (10.0, 125.0, 300.0, 145.0, "Fig. 3. Caption here.\nMore caption.\n", 7, 0)])
+    chk("⛔음성 _split_block: 줄 좌표 수가 다르면 · 0 번 줄 · 범위 밖 · 빈 points 면 None (조용히 엉뚱하게 안 나눈다)",
+        _split_block(b0, dl0[:3], [2]) is None and _split_block(b0, dl0, [0]) is None
+        and _split_block(b0, dl0, [4]) is None and _split_block(b0, dl0, []) is None)
+    byno = {7: ((10.0, 100.0, 300.0, 160.0), dl0)}
+    chk("_block_dict_lines: 번호 · bbox (x0 · x1 · y1) · 줄 글이 맞으면 줄 목록 (y0 는 캡션 위 끝 보정으로 달라도 된다) · "
+        "⛔ 줄 글이 다르면 · 번호가 없으면 · x1 이 다르면 None",
+        _block_dict_lines(b0, byno) == dl0 and _block_dict_lines((10.0, 104.0, 300.0, 160.0) + b0[4:], byno) == dl0
+        and _block_dict_lines(b0[:4] + ("Time (ps)\n0 10 20\nFig. 3. Other text.\nMore caption.\n",) + b0[5:], byno) is None
+        and _block_dict_lines(b0[:5] + (8, 0), byno) is None
+        and _block_dict_lines((10.0, 100.0, 280.0, 160.0) + b0[4:], byno) is None)
+
+    with tempfile.TemporaryDirectory() as td:
+        def _mdoc(name, builds):
+            d = fitz.open()
+            for bu in builds:
+                bu(d.new_page(width=595, height=791))
+            path = str(Path(td) / name)
+            d.save(path)
+            d.close()
+            return path
+
+        def _img(p, r=(60, 60, 540, 300)):
+            p.insert_image(fitz.Rect(*r), pixmap=_pix(), keep_proportion=False)
+
+        def _mid(path, si=False):
+            dd = fitz.open(path)
+            lg = []
+            try:
+                pb = doc_page_blocks(dd, si, log=lg)
+                base = [page_blocks(dd[i]) for i in range(dd.page_count)]
+            finally:
+                dd.close()
+            return pb, base, lg
+
+        def _txt(y, t, fs=8, x=60, font="helv"):
+            return lambda p: p.insert_text((x, y), t, fontsize=fs, fontname=font)
+        LBL = "0 10 20 30 40\nTime (ps)\n"
+        t0 = _mdoc("mid_t0.pdf", [lambda p: (_img(p), _txt(318, "Fig. 1. A normal caption at the head of its block.")(p))])
+        pb, base, lg = _mid(t0)
+        chk("⛔음성: 가운데 캡션 후보가 없는 문서는 page_blocks 그대로 (블록 · 순서 같음) · 기록 없음", pb == base and lg == [])
+        t1 = _mdoc("mid_t1.pdf", [lambda p: (_img(p), _txt(318, LBL + "Fig. 3. Mean squared displacement of Li in the synthetic "
+                                                         "glass.\nThe dashed line marks the fit window.")(p))])
+        pb, base, lg = _mid(t1)
+        m1, _s1 = extract([t1], "mid_t1", dry=True)
+        f3 = [f for f in m1["figures"] if f["key"] == "f3"]
+        chk("★가운데 캡션 (라벨 줄 + 'Fig. 3.' 한 블록 · huang2022 · zaby2026 꼴) → 그 줄에서 나눠 f3 를 자른다 · 크롭 = 캡션 위 그림 · "
+            "캡션 글은 'Fig. 3.' 부터 · 기록 split (strong · 셋째 줄)",
+            len(f3) == 1 and f3[0]["caption"].startswith("Fig. 3. Mean") and f3[0]["bbox"][3] <= 330 and f3[0]["bbox"][1] < 80
+            and len(pb[0]) == len(base[0]) + 1 and [(e["key"], e["split"], e["head"], e["line"]) for e in lg] == [("f3", True, "strong", 2)])
+        chk("SI 파일이면 가운데 캡션 'Fig. 3.' 의 키도 fS3 (extract 와 같은 _cap_key)", [e["key"] for e in _mid(t1, si=True)[2]] == ["fS3"])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            globals()["why"]("mid_t1", [t1], key="f3")   # selftest 안에서 why 는 지역 이름 (for txt, want, why …)
+        wo = buf.getvalue()
+        chk("--why 도 같은 블록 — 나눈 캡션의 진단 (캡션블록 · 최종 크롭 줄) 과 '덩어리 가운데 캡션 … 나눔' 줄을 찍는다",
+            "캡션블록" in wo and "최종 (extract 와 같은 길): (" in wo and "덩어리 가운데 캡션" in wo and "— 나눔" in wo)
+        PR = "the diffusion data for all temperatures of the cells are shown in"
+        t2 = _mdoc("mid_t2.pdf", [lambda p: (_img(p), _txt(318, PR + "\nFig. 4. The second panel shows the fitted curves for "
+                                                         "every sample.", fs=9)(p))])
+        pb, base, lg = _mid(t2)
+        chk("⛔음성 prose_wrap: 본문 꼴 앞 줄이 'shown in' 으로 끊기고 'Fig. 4.' 가 같은 글꼴 → 안 나눈다 (기록 why=prose_wrap)",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f4", False, "prose_wrap")])
+        t3 = _mdoc("mid_t3.pdf", [lambda p: (_img(p), _txt(318, PR, fs=9)(p), _txt(329, "Fig. 4.", fs=9, font="hebo")(p),
+                                             _txt(329, " The second panel shows the fitted curves for every sample.", fs=9, x=88)(p))])
+        pb, base, lg = _mid(t3)
+        chk("굵은 머리 'Fig. 4.' + 앞 줄 끝 보통 → 본문 꼴 앞 줄이어도 나눈다 (기록 split · 블록 하나 더)",
+            [(e["key"], e["split"]) for e in lg] == [("f4", True)] and len(pb[0]) == len(base[0]) + 1)
+        t3b = _mdoc("mid_t3b.pdf", [lambda p: (_img(p), _txt(318, PR, fs=9, font="hebo")(p), _txt(329, "Fig. 4.", fs=9, font="hebo")(p),
+                                               _txt(329, " The second panel shows the fitted curves for every sample.", fs=9, x=88)(p))])
+        pb, base, lg = _mid(t3b)
+        chk("⛔음성: 앞 줄 끝도 굵으면 굵은 머리가 구별 근거가 아니다 → 글 규칙대로 prose_wrap (안 나눔)",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f4", False, "prose_wrap")])
+        t4 = _mdoc("mid_t4.pdf", [lambda p: (_img(p), _txt(318, "Fig. 5. The real caption at the head of its block.")(p)),
+                                  lambda p: (_img(p), _txt(318, LBL + "Fig. 5. A second line with the same number inside a label "
+                                                           "block.")(p))])
+        pb, base, lg = _mid(t4)
+        chk("⛔음성 key_has_caption: 같은 번호 블록 머리 캡션이 다른 쪽에 있으면 가운데 줄은 안 나눈다",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f5", False, "key_has_caption")])
+        t5 = _mdoc("mid_t5.pdf", [lambda p: (_img(p), _txt(318, LBL + "Fig. 6. First mid-block line with this number.")(p)),
+                                  lambda p: (_img(p), _txt(318, LBL + "Fig. 6. Second mid-block line with this number.")(p))])
+        pb, base, lg = _mid(t5)
+        chk("⛔음성 key_ambiguous: 막이를 통과한 같은 번호 가운데 줄이 둘 → 둘 다 안 나눈다",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f6", False, "key_ambiguous")] * 2)
+        t6 = _mdoc("mid_t6.pdf", [lambda p: (_img(p), _txt(318, LBL + "Figure 7, Schematic of the synthetic cell stack.")(p))])
+        pb, base, lg = _mid(t6)
+        chk("⛔음성 weak_head: 'Figure 7, Schematic …' (쉼표 · 같은 글꼴) → 안 나눈다",
+            pb == base and [(e["key"], e["split"], e["why"], e["head"]) for e in lg] == [("f7", False, "weak_head", "weak")])
+        t7 = _mdoc("mid_t7.pdf", [lambda p: (_img(p), _txt(318, "0 10 20 30 40")(p), _txt(329, "Fig. 8", font="hebo")(p),
+                                             _txt(329, " Distribution of particle sizes in the mixer.", x=84)(p))])
+        pb, base, lg = _mid(t7)
+        m7, _s7 = extract([t7], "mid_t7", dry=True)
+        chk("약한 머리라도 굵은 'Fig. 8' (Springer 꼴 'Fig. 8 Distribution …') + 앞 줄 끝 보통 → 나눠 f8 을 자른다",
+            [(e["key"], e["split"], e["head"]) for e in lg] == [("f8", True, "weak")] and [f["key"] for f in m7["figures"]] == ["f8"])
+        t8 = _mdoc("mid_t8.pdf", [lambda p: (_img(p, (60, 60, 540, 200)), _txt(318, "0 10 20\nFig. 9. First caption of the stacked "
+                                                                             "pair ends here.\na b c\nFig. 10. Second caption of "
+                                                                             "the stacked pair ends here.")(p))])
+        pb, base, lg = _mid(t8)
+        chk("한 블록에 가운데 캡션 둘 (앞 캡션이 마침표로 끝남 · 사이에 라벨 줄) → 두 줄 다 나눈다 (조각 셋)",
+            [(e["key"], e["split"]) for e in lg] == [("f9", True), ("f10", True)] and len(pb[0]) == len(base[0]) + 2)
+        t9 = _mdoc("mid_t9.pdf", [lambda p: (_img(p), _txt(318, "Fig. 11. Same as in\nFig. 12. The other cell at 600 K.")(p))])
+        pb, base, lg = _mid(t9)
+        chk("⛔음성 in_caption: 블록 머리 캡션 문장 안 ('Fig. 11. Same as in ↵ Fig. 12. …' · 앞 줄이 짧아 본문 꼴 아님) → 안 나눈다",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f12", False, "in_caption")])
+        t9b = _mdoc("mid_t9b.pdf", [lambda p: (_img(p), _txt(318, "0 10 20\nFig. 14. First caption as in\nFig. 15. The other "
+                                                                  "cell at 600 K.")(p))])
+        pb, base, lg = _mid(t9b)
+        chk("⛔음성 in_caption: 앞 가운데 캡션 줄 ('Fig. 14. First caption as in') 의 문장 안 'Fig. 15.' 줄은 안 나눈다 (f14 만 나눔)",
+            [(e["key"], e["split"], e["why"]) for e in lg] == [("f14", True, None), ("f15", False, "in_caption")]
+            and len(pb[0]) == len(base[0]) + 1)
+        t10 = _mdoc("mid_t10.pdf", [lambda p: (_img(p), _txt(318, LBL + "Fig. 13\nDistribution of the particle size in the mixer "
+                                                                  "at 60 rpm.")(p))])
+        pb, base, lg = _mid(t10)
+        m10, _s10 = extract([t10], "mid_t10", dry=True)
+        cap10 = " ".join((m10["figures"][0]["caption"] if m10["figures"] else "").split())
+        chk("머리만 있는 가운데 줄 'Fig. 13' (kahle2020 꼴) + 다음 줄 캡션 글 → 나눠 f13 을 자른다 · 캡션은 두 줄을 잇는다",
+            [(e["key"], e["split"], e["head"]) for e in lg] == [("f13", True, "head_only")]
+            and [f["key"] for f in m10["figures"]] == ["f13"] and cap10.startswith("Fig. 13 Distribution"))
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
