@@ -3,7 +3,11 @@
 
 카드 db/properties/wad_agc_li_interfaces_estimand_2026_12_01.json (개정 1–3) · 세부 사전등록 PREREG (아래 · sha256 결속 · 덧붙임 1 · 2 포함) · 결정
 D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-prereg-addendum1 · -addendum2 (active) · 공존 예외 D-2026-12-01-gabia-uma-coexist-bsite-wad-u (러너가 검사) ·
-덧붙임 4 (따로 파일 ADDENDUM4_FILE · sha256 결속 · 결정 D-2026-12-02-wad-agc-li-prereg-addendum4 — check_addendum4 가 다시 재기 · 합치기 · 합친 격자 읽기 전에 본다).
+덧붙임 4 (따로 파일 ADDENDUM4_FILE · sha256 결속 · 결정 D-2026-12-02-wad-agc-li-prereg-addendum4 — check_addendum4 가 다시 재기 · 합치기 · 합친 격자 읽기 전에 본다) ·
+덧붙임 5 (따로 파일 ADDENDUM5_FILE · sha256 결속 · 결정 D-2026-12-02-wad-agc-li-prereg-addendum5 — check_addendum5 를 계획 (--plan) 이 먼저 보고 plan.json 에 지문을 적는다 ·
+  _plan 이 그 지문을 본다): 합친 S0 격자에서 사전등록 짝 §3 맞춤이 없어진 네 쌍 — ① B4 = LiCl(110) 6 층 (라벨 'LiCl(110) — LiCl(100) 아님') ② B5ctl 뺌
+  (라벨 '맞춤 없음 (S0 격자 · 덧붙임 5 ②)') ③ B6 상대 지수 상한 20 · 'U 단계만 (DFT 검증 없음)' · 큐 맨 뒤 ④ E2 = Li(100) 7 층 (라벨 'Li(100) — 다른 쌍은 Li(110)').
+  §3 맞춤 표는 둘 — PICK (덧붙임 5 판 · 계획 · --match) · PICK_PREREG (사전등록 §3 판 · 얼림 · 사전등록 표 재현 · 잠정 격자 시험에만).
 
     python3 tools/wad/agc_li.py --selftest                                         # 모의 계산기 (LJ) · 합성 원자료 · 음성 경로
     # S0 — kgy · QE GPU · 고정셀 EOS (사전등록 §8 S0) · 실행은 tools/doping/run_force_check_scf.sh
@@ -21,7 +25,7 @@ D-2026-12-01-wad-agc-li-interfaces-prereg · -amend3 · D-2026-12-01-wad-agc-li-
     python3 tools/wad/agc_li.py --fetch_li3ag --out_dir db/structures
     python3 tools/wad/agc_li.py --li3ag_report --li3ag_dir db/structures           # 기하만 (규칙 (a) 덧붙임 2 판정 · 바탕 (110) 면 · d_hkl)
     # U 단계 — gabia (러너 tools/wad/agc_li_queue_gabia.sh 가 부른다)
-    python3 tools/wad/agc_li.py --match [--lattice <s0_lattice.json>]             # §3 맞춤 표 (기하만) · 사전등록 표와 다르면 둘 다
+    python3 tools/wad/agc_li.py --match [--lattice <s0_lattice.json>]             # §3 맞춤 표 (덧붙임 5 판 · 기하만) · 사전등록 표와 다르면 둘 다 · B5ctl 은 '계획 밖' 라벨
     python3 tools/wad/agc_li.py --plan <RUN> --lattice <s0_lattice.json>           # 계획 + P0 잡 (포아송 · Li₁₅Ag UMA EOS) — 격자 판은 허용 목록으로 본다
     python3 tools/wad/agc_li.py --append_b8a <RUN> --s0b_lattice <s0b_lattice.json> --li3ag_dir db/structures [--dry_run]
                                                                                    # B8a 를 도는 큐에 덧붙인다 (plan_b8a.json + 잡 하나 · plan.json 안 바꿈)
@@ -42,7 +46,13 @@ B8a (덧붙임 2): 규칙 (a) = 아핀 사상 주 늘림 ≤ 1 % · 모든 원�
   도는 큐는 다음 잡 차례에 그것을 보고 (러너는 안 바뀐다), B8a 잡은 다른 쌍의 준비된 잡 뒤에 선다 · B8a 가 규칙에서 막히면 b8a_blocked.json 에 적고 B8a 만 멈춘다.
 ⛔ 결과 전 규칙: 화면 · 로그에는 잡 id · 스텝 · 벽시계 · 게이트 통과 여부만 — W · 에너지 · γLi 는 원자료 파일에만 (판독은 --readout).
 ⛔ 못 하는 것: DFT 확인 (V 단계 B7 · 개정 3) 입력을 만들지 않는다 · B8a 의 D 단계 입력을 만들지 않는다 (덧붙임 2 ⑥ — '1차 D 값을 본 뒤 다시') ·
-   B2 · B4 의 DFT 프로브 · 외주 · LiCl(110) 대체 (U4 갈래) 는 안 한다 · UMA 값을 DEM 에 넘기지 않는다 (개정 1 · 3) ·
+   B2 · B4 의 DFT 프로브 · 외주는 안 한다 (B4 는 덧붙임 5 ① 로 LiCl(110) — 옛 U4 대체 면이 이제 B4 다) · UMA 값을 DEM 에 넘기지 않는다 (개정 1 · 3) ·
+   덧붙임 5: B4 (LiCl(110)) · E2 (Li(100)) 는 면을 바꿨다 — 사전등록 원래 면의 W 와 같은 양이 아니다 (계획 · 모형 메타 · 판독에 면 표지를 늘 단다 ·
+   면 표지 없이 견주지 않는다) · B6 은 U 단계만 — V · D 입력 · D 위치를 내지 않는다 (판독의 §10 고르기는 U 대조 (두께 · G12) 에만 쓰고 'D 위치 아님' 을 단다) ·
+   B5ctl 이 빠져 B5 의 Li 면 (110) 선택이 면 대조로 확인되지 않는다 (판독 B5 줄에 그 한계를 싣는다) · B6 맨 뒤는 큐 정렬만이다 — B8a 가 덧붙을 때까지
+   B6 을 붙잡아 두지 않는다 (B8a 가 늦게 덧붙으면 그 전에 이미 돈 B6 잡이 있을 수 있다) · 시험 격자 (s0dir_lattice — S0 원형 셀 × 첫 판 극소 방향) 는 시험용이다
+   (합친 격자 값은 gabia 에만 있어 여기서 재현하지 못한다 · 결과를 본 선택 아님) · B8b (고정 4×2 정합 셀) · E1 (고정 SE 셀) 은 §3 맞춤이 아니라 G6 만 본다 —
+   --match 표에 없다 (합친 격자의 B8b G6 는 계획 (--plan) 이 처음 본다) ·
    표면 에너지로 면 · 종단을 고르지 않는다 · 대칭 등가 위치를 줄이지 않는다 (다 돈다) ·
    규칙 (a) 의 늘림은 Minkowski 축약 기저끼리 (순열 · 부호) 견준 값이다 — bcc 근처 격자에는 정확하지만 먼 격자 (fcc 58.74 %) 는 최솟값 (Bain ≈ 20.6 %) 이 아니라 위 어림 ·
    보고의 fcc 칸도 같은 위 어림이다 (fcc 축약 기저는 꼴이 여럿이라 완전 fcc 도 0 이 아닐 수 있다 — L1₂ 장난감 41.42 %) · 판정에는 bcc 칸만 쓴다 ·
@@ -100,6 +110,16 @@ RC_LIM_V, RC_LIM_LI3P = 0.18, 0.06              # ② 이동 한계 — 입방 |
 RC_LABEL_LIMIT, RC_LABEL_FAIL = "S0 창 이동 한계", "S0 FAIL"          # ② 넘음 · ⑤ 다시 잰 판도 FAIL — 그 격자가 필요한 쌍은 만들지 않는다 (사용자에게)
 RC_LABEL_RULE = "S0 다시 잡기 규칙 밖"           # 도구 칸 (덧붙임에 없음) — ② 가 방향을 정하지 않는 경우 (맞춤 실패인데 가장 낮은 점이 창 안 등) · 지어내지 않는다
 RC_ROUND = 9                                    # 경계 비교 자리 (정확히 경계 = 끝 아님 · 한계와 같음 = 됨 — 부동소수 잡음 ≪ 1e-9 가 경계를 넘기지 않게)
+# ── 덧붙임 5 (합친 S0 격자에서 사전등록 짝 §3 맞춤이 없어진 네 쌍의 갈래 · 따로 파일 · 사전등록 · 덧붙임 4 파일은 안 바뀐다 · 결과 전 · W 0 건) ──
+ADDENDUM5_FILE = "db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json"
+ADDENDUM5_SHA256 = "eb02e7677389bdbde51ca62e781a09fa0709922f16c7de29108f27f932114c22"
+ADDENDUM5_DECISION = "D-2026-12-02-wad-agc-li-prereg-addendum5"
+B4_LABEL = "LiCl(110) — LiCl(100) 아님"                 # ① 요약표 · 보고 스칼라 옆에 늘 (B2–B4 최솟값 칸에 들어가는 쌍이라 면 표지를 같이 넘긴다)
+E2_LABEL = "Li(100) — 다른 쌍은 Li(110)"                # ④ B1 과 같은 표지 · γLi 짝도 Li(100)
+B6_STAGE = "U 단계만 (DFT 검증 없음 · 덧붙임 5 ③)"       # ③ 덧붙임 3 ② 라벨 · V · D 잡 없음 · 큐 맨 뒤
+B5CTL_LABEL = "맞춤 없음 (S0 격자 · 덧붙임 5 ②)"          # ② 계획 · 잡 · 표에서 계산하지 않는다 · 요약표 면 대조 칸에 라벨만
+B5CTL_LIMIT = "B5 의 Li 면 (110) 선택이 면 대조로 확인되지 않는다"     # 덧붙임 5 '못 하는 것' 셋째 — 판독 B5 줄에 싣는다
+A5_LINE = "합친 S0 격자에서 네 쌍 (B4 · B5ctl · B6 · E2) 의 사전등록 짝 맞춤이 없어 덧붙임 5 로 바꿨다"   # '보고할_때' 한 줄
 # ── 사전등록 판 허용 목록 (덧붙임 2 · 잠금 경로) ──
 #   S0 격자 파일은 그 S0 를 만든 판의 사전등록 지문 (prereg_sha256) 을 들고 온다. 지금 판이 아니면 **이 목록에 있을 때만** 받는다 —
 #   항목마다 '그 판 = 지금 판에서 keys_added 를 뺀 것' 을 도구가 바이트로 다시 만들어 본다 (적어 둔 이유가 맞는지 기계가 확인한다 ·
@@ -227,6 +247,23 @@ def check_addendum4(repo=REPO):
     return s
 
 
+def check_addendum5(repo=REPO):
+    """덧붙임 5 결속 (check_addendum4 와 같은 꼴) — 파일 sha256 = ADDENDUM5_SHA256 · 결정 ADDENDUM5_DECISION 이 원장에서 active · 그 원장 항목의
+    addendum_sha256 도 같은 값 (셋 중 하나라도 아니면 SlabError). 계획 (make_plan) 이 먼저 보고 plan.json 에 지문을 적는다 — 그 뒤 계획을 읽는 곳 (_plan) 은 그 지문을 본다."""
+    p = os.path.join(repo, ADDENDUM5_FILE)
+    s = _sha(p) if os.path.isfile(p) else "없음"
+    if s != ADDENDUM5_SHA256:
+        raise SlabError(f"덧붙임 5 {ADDENDUM5_FILE} sha256 {s[:16]} ≠ 결속 {ADDENDUM5_SHA256[:16]} — 비준 판에만 쓴다")
+    st = decision_states((ADDENDUM5_DECISION,), repo).get(ADDENDUM5_DECISION, "")
+    if st != "active":
+        raise SlabError(f"결정 {ADDENDUM5_DECISION} 가 원장에서 active 가 아니다 ({st or '없음'}) — 덧붙임 5 는 active 일 때만")
+    D = json.load(open(os.path.join(repo, "db", "governance", "decisions.json"), encoding="utf-8"))
+    e = next((x for x in (D["decisions"] if isinstance(D, dict) else D) if x.get("id") == ADDENDUM5_DECISION), {})
+    if e.get("addendum_sha256") != ADDENDUM5_SHA256:
+        raise SlabError(f"원장 {ADDENDUM5_DECISION} 의 addendum_sha256 {str(e.get('addendum_sha256'))[:16]} ≠ 결속 {ADDENDUM5_SHA256[:16]} — 결정과 파일이 다른 판이다")
+    return s
+
+
 # ─────────────────────────────── 격자 (S0 또는 잠정) ───────────────────────────────
 def hexl(a):
     return np.array([[a, a / 2.0], [0.0, a * math.sqrt(3) / 2.0]])
@@ -289,6 +326,27 @@ def load_lattice(path=None, allow_provisional=False):
     return L
 
 
+# 시험 격자 (덧붙임 5 시험용 · 결과를 본 선택 아님) — 합친 S0 격자 값은 gabia 에만 있어 여기서 재현하지 못한다. S0 첫 판 극소 방향 (12-02 00:10 게이트 기록 ·
+#   기하: bcc Li V₀/V_ref 0.907 · Li₁₅Ag 0.837 · Li₂S 0.947 · LiCl 0.972 → a 배율 0.968 · 0.942 · 0.982 · 0.990 · Li₃P a −2.6 % · c −3.1 %) 을 **S0 원형 셀** 에 건다
+#   (s0_prototypes — bcc Li · Li₁₅Ag 는 a 3.43 · Li₂S · LiCl · Li₃P 는 MP 파일 · 원형 = 그 배율의 기준). 잠정 격자 PROV (Li₁₅Ag 3.40 · Li₂S 5.69 · LiCl 5.10 ·
+#   Li₃P 4.25/7.58 — 원형과 다르다) 에 바로 걸면 B2 (Li₂S 5.588 · 맞춤 없음) · B8b (Li₁₅Ag 3.203 → 고정 4×2 셀 주 변형 −3.54 % · G6 거부) 가 깨진다 —
+#   원형 기준이면 계획용 쌍 전부가 맞고 사전등록 짝 넷 (B4 LiCl(100) · B5ctl · B6 상한 10 · E2 Li(110)) 은 맞춤이 없다 (gabia 블록 2 ③ 과 같은 꼴 · selftest).
+TEST_S0_DIR = {"a_Li": 0.968, "a_Li15Ag": 0.942, "a_Li2S": 0.982, "a_LiCl": 0.990, "a_Li3P": 0.974, "c_Li3P": 0.969}
+
+
+def s0dir_lattice():
+    """시험 격자 dict (위 주석) — PROV + {k: S0 원형 값 × TEST_S0_DIR[k]} · source '시험 격자 …' (S0 아님 — 계획은 allow_provisional 시험에서만 받는다)."""
+    protos, mp = s0_prototypes()
+    c3 = protos["Li3P"].cell.array
+    ref = {"a_Li": PROV["a_Li"], "a_Li15Ag": PROV["a_Li"], "a_Li2S": mp["Li2S_a_MP_A"], "a_LiCl": mp["LiCl_a_MP_A"],
+           "a_Li3P": float(np.linalg.norm(c3[0])), "c_Li3P": float(np.linalg.norm(c3[2]))}
+    L = dict(PROV)
+    L.update({k: ref[k] * f for k, f in TEST_S0_DIR.items()})
+    L.update({"source": "시험 격자 (S0 원형 셀 × 첫 판 극소 방향 · 시험용 · 결과를 본 선택 아님)", "sha256": None, "li3ag": None,
+              "test_scale": dict(TEST_S0_DIR), "test_ref_A": ref})
+    return L
+
+
 # ─────────────────────────────── 메모리 모형 (scan_record pick 규칙) ───────────────────────────────
 ZV = {"Li": 3, "P": 5, "S": 6, "Cl": 7, "C": 4, "H": 1, "Ag": 19}
 NH = {"Li": 13, "P": 18, "S": 18, "Cl": 18, "C": 8, "H": 2, "Ag": 18}
@@ -306,14 +364,57 @@ def mem_model_GB(comp, V_A3):
 
 
 # scan_record.py 의 D 표 (std 행) — (상대 원시칸 조성, 상대 두께 Å, Li 면, Li 층, d₀, NP) · 고르기 규칙의 일부라 그대로 옮긴다
-PICK = {"B1": ({"Li": 28, "P": 4, "S": 22, "Cl": 4}, 8.6, "100", 7, 2.6, 2),
-        "B2": ({"Li": 8, "S": 4}, 11.5, "100", 7, 2.6, 12), "B3": ({"Li": 9, "P": 3}, 10.1, "110", 5, 2.6, 12),
-        "B4": ({"Li": 5, "Cl": 5}, 10.2, "110", 5, 2.6, 16), "B5": ({"C": 6}, 6.7, "110", 5, 2.4, 30),
-        "B5ctl": ({"C": 6}, 6.7, "111", 11, 2.4, 8), "B6": ({"C": 18, "Li": 1}, 8.5, "110", 5, 2.6, 10),
-        "B7": ({"Ag": 4}, 7.05, "110", 5, 2.7, 16), "E2": ({"C": 24, "H": 4}, 10.7, "110", 5, 2.3, 4)}
+# ⛔ 덧붙임 5 (2026-12-02): 이 표는 사전등록 §3 판으로 **얼린다** (PICK_PREREG · 바꾸지 않는다) — 사전등록 §3 표 재현 (compare_prereg_table · 잠정 격자 시험) 에만 쓴다.
+#   계획 · --match 는 아래 PICK (덧붙임 5 판) 을 쓴다.
+PICK_PREREG = {"B1": ({"Li": 28, "P": 4, "S": 22, "Cl": 4}, 8.6, "100", 7, 2.6, 2),
+               "B2": ({"Li": 8, "S": 4}, 11.5, "100", 7, 2.6, 12), "B3": ({"Li": 9, "P": 3}, 10.1, "110", 5, 2.6, 12),
+               "B4": ({"Li": 5, "Cl": 5}, 10.2, "110", 5, 2.6, 16), "B5": ({"C": 6}, 6.7, "110", 5, 2.4, 30),
+               "B5ctl": ({"C": 6}, 6.7, "111", 11, 2.4, 8), "B6": ({"C": 18, "Li": 1}, 8.5, "110", 5, 2.6, 10),
+               "B7": ({"Ag": 4}, 7.05, "110", 5, 2.7, 16), "E2": ({"C": 24, "H": 4}, 10.7, "110", 5, 2.3, 4)}
+B4_PLANES = 6                                     # 덧붙임 5 ① — LiCl(110) 판 6 층 (사전등록 §3 대체 행 · §4 'LiCl(110) 6 층 (9.0 Å)' 과 같은 층 수)
 
 
-def partner_lattice(pair, L):
+def licl110_d(a):
+    """암염 (110) 면 간격 d₁₁₀ = a/(2√2) — 면마다 Li 1 · Cl 1 (원시 면칸 rect(a, a/√2) 하나에)."""
+    return a / (2.0 * math.sqrt(2.0))
+
+
+def b4_thick_A(L):
+    """덧붙임 5 ① B4 상대 두께 tA = (6 − 1)·d₁₁₀ — 격자 (S0 LiCl a) 에서 낸다 (§3 고르기 메모리 모형의 c 에 들어간다 · partner_slab B4 판의 z 폭과 같다)."""
+    return (B4_PLANES - 1) * licl110_d(L["a_LiCl"])
+
+
+# 덧붙임 5 판 (계획용) — ① B4 = LiCl(110) (조성 6 면 × (Li 1 · Cl 1) · 두께는 격자에서) ② B5ctl 뺌 ③ B6 상한 10 → 20 (나머지 그대로) ④ E2 = Li(100) 7 층 · d₀ 2.3 · 상한 4
+PICK = {k: v for k, v in PICK_PREREG.items() if k != "B5ctl"}
+PICK.update({"B4": ({"Li": 6, "Cl": 6}, b4_thick_A, "110", 5, 2.6, 16),
+             "B6": ({"C": 18, "Li": 1}, 8.5, "110", 5, 2.6, 20),
+             "E2": ({"C": 24, "H": 4}, 10.7, "100", 7, 2.3, 4)})
+PICK_TABLES = {"a5": PICK, "prereg": PICK_PREREG}       # 표 이름 → 표 (partner_lattice · pick_match · match_table 의 table 인자)
+A5_PREREG_PAIR = {"B4": "사전등록 짝 LiCl(100) | Li(110) · 상한 16 → 덧붙임 5 ① LiCl(110) (LiCl(100) 아님)",
+                  "B6": "사전등록 짝 상대 지수 상한 10 → 덧붙임 5 ③ 상한 20 · U 단계만 (DFT 검증 없음)",
+                  "E2": "사전등록 짝 Li(110) 5 층 → 덧붙임 5 ④ Li(100) 7 층 (다른 쌍은 Li(110))",
+                  "B5ctl": "사전등록 짝 흑연 2×2 | Li(111) 1×1 · 상한 8 (B5 면 대조)"}
+
+
+def _pick_table(table):
+    """표 이름 ('a5' = 덧붙임 5 · 계획 · 'prereg' = 사전등록 §3 판 · 표 재현만) → 표 — 모르는 이름이면 SlabError (조용히 다른 표를 쓰지 않는다)."""
+    if table not in PICK_TABLES:
+        raise SlabError(f"맞춤 표 {table!r} 를 모른다 — 'a5' (덧붙임 5 · 계획) 또는 'prereg' (사전등록 §3 판 · 표 재현만)")
+    return PICK_TABLES[table]
+
+
+def pick_row(pair, L, table="a5"):
+    """표의 쌍 한 줄 (조성, 두께, Li 면, Li 층, d₀, NP) — 두께가 함수면 (덧붙임 5 ① B4) 격자 L 에서 낸다 · 표에 없는 쌍이면 SlabError."""
+    T = _pick_table(table)
+    if pair not in T:
+        raise SlabError(f"맞춤 표 {table} 에 {pair} 가 없다" + (f" — {B5CTL_LABEL} · 계획 밖" if pair == "B5ctl" else ""))
+    pc, tA, f, NL, d0, NP = T[pair]
+    return pc, (float(tA(L)) if callable(tA) else tA), f, NL, d0, NP
+
+
+def partner_lattice(pair, L, table="a5"):
+    """§3 맞춤의 상대 면 격자 (열) — 표 (table) 마다 같고 B4 만 다르다: 사전등록 = LiCl(100) (원시 a/√2 정사각) · 덧붙임 5 ① = LiCl(110) (a × a/√2 직사각)."""
+    _pick_table(table)
     if pair == "B1":
         return sq(L["a_SE"])
     if pair == "B2":
@@ -321,7 +422,9 @@ def partner_lattice(pair, L):
     if pair == "B3":
         return hexl(L["a_Li3P"])
     if pair == "B4":
-        return sq(L["a_LiCl"] / math.sqrt(2))
+        if table == "prereg":
+            return sq(L["a_LiCl"] / math.sqrt(2))
+        return rect(L["a_LiCl"], L["a_LiCl"] / math.sqrt(2))       # 덧붙임 5 ① — [001] (a) · [1-10]/2 (a/√2) · licl110_period 의 B2 와 같은 틀
     if pair in ("B5", "B5ctl"):
         return hexl(L["a_C"])
     if pair == "B6":
@@ -334,7 +437,7 @@ def partner_lattice(pair, L):
 
 
 def _pick(P, Lf, pc, tA, f, NL, d0, NP, a_li, what):
-    """§3 맞춤 + 고르기 (scan_record 와 같은 규칙: 상위 10 개 중 메모리 모형 최소 · 같으면 최대 변형 작은 쪽) — 쌍 표 (PICK) · B8a 가 같은 함수."""
+    """§3 맞춤 + 고르기 (scan_record 와 같은 규칙: 상위 10 개 중 메모리 모형 최소 · 같으면 최대 변형 작은 쪽) — 쌍 표 (PICK · PICK_PREREG) · B8a 가 같은 함수."""
     m = B.coincidence_match(P, Lf, NP=NP, NL=80, max_aspect=6.0)
     if not m:
         raise SlabError(f"{what}: 변형 ≤ {EPS_MAX} % · 면적 ≤ {AREA_MAX} % 맞춤이 없다 — §17 U3 · U4 갈래 (사용자)")
@@ -351,10 +454,10 @@ def _pick(P, Lf, pc, tA, f, NL, d0, NP, a_li, what):
     return best[1]
 
 
-def pick_match(pair, L):
-    """§3 맞춤 + 고르기 → (r, P, Lf) — 표 PICK 의 쌍 (B8a 는 b8a_pick)."""
-    pc, tA, f, NL, d0, NP = PICK[pair]
-    P, Lf = partner_lattice(pair, L), li2d(L["a_Li"], f)
+def pick_match(pair, L, table="a5"):
+    """§3 맞춤 + 고르기 → (r, P, Lf) — 표 (기본 PICK = 덧붙임 5 · 'prereg' = 사전등록 §3 판) 의 쌍 (B8a 는 b8a_pick)."""
+    pc, tA, f, NL, d0, NP = pick_row(pair, L, table)
+    P, Lf = partner_lattice(pair, L, table), li2d(L["a_Li"], f)
     return _pick(P, Lf, pc, tA, f, NL, d0, NP, L["a_Li"], pair), P, Lf
 
 
@@ -408,19 +511,25 @@ def b8a_bccx_shift(F, a_li, a3):
     return t_li
 
 
-def match_table(L):
-    """--match 표 (기하만) — 쌍마다 셀 · 변형 · Λ · 지수."""
+def match_table(L, table="a5"):
+    """--match 표 (기하만) — 쌍마다 셀 · 변형 · Λ · 지수 (table = 'a5' 덧붙임 5 판 · 'prereg' 사전등록 §3 판).
+    덧붙임 5 판은 B4 · B6 · E2 줄에 사전등록 짝 (prereg_pair) 을 적고, B5ctl 은 계산하지 않고 라벨 줄만 둔다 ('맞춤 없음 (S0 격자 · 덧붙임 5 ②) — 계획 밖')."""
+    T = _pick_table(table)
     rows = {}
-    for pair in PICK:
+    for pair in T:
         try:
-            r, P, Lf = pick_match(pair, L)
+            r, P, Lf = pick_match(pair, L, table)
         except SlabError as e:
             rows[pair] = {"match": None, "why": str(e)}
-            continue
-        lam, la = B.registry_lattice(P, Lf, r)
-        rows[pair] = {"Li_facet": PICK[pair][2], "cell_A": r["V_A"], "area_A2": r["area_A2"], "partner_index": r["nP"], "HNF_partner": r["HNF_P"],
-                      "Li_per_layer": r["nLi_per_layer"], "HNF_Li": r["HNF_Li"], "eps_Li_principal_pct": r["eps_principal_pct"],
-                      "area_strain_pct": r["area_strain_pct"], "Lambda_A": lam.round(4).tolist(), "Lambda_area_A2": round(la, 4)}
+        else:
+            lam, la = B.registry_lattice(P, Lf, r)
+            rows[pair] = {"Li_facet": T[pair][2], "cell_A": r["V_A"], "area_A2": r["area_A2"], "partner_index": r["nP"], "HNF_partner": r["HNF_P"],
+                          "Li_per_layer": r["nLi_per_layer"], "HNF_Li": r["HNF_Li"], "eps_Li_principal_pct": r["eps_principal_pct"],
+                          "area_strain_pct": r["area_strain_pct"], "Lambda_A": lam.round(4).tolist(), "Lambda_area_A2": round(la, 4)}
+        if table == "a5" and pair in A5_PREREG_PAIR:
+            rows[pair]["prereg_pair"] = A5_PREREG_PAIR[pair]
+    if table == "a5":
+        rows["B5ctl"] = {"match": None, "label": f"{B5CTL_LABEL} — 계획 밖", "prereg_pair": A5_PREREG_PAIR["B5ctl"]}
     return rows
 
 
@@ -438,10 +547,35 @@ PREREG_TABLE = {
 }
 
 
-def compare_prereg_table(rows, tol=2e-3):
-    """맞춤 표 ↔ 사전등록 §3 표 — 다른 칸을 돌려준다 (S0 격자에서는 달라도 된다: §3 '둘 다 적고 새 셀을 쓴다')."""
+PREREG_B4ALT = ("3_셀_맞춤 (계산함 · 잠정 격자)", "표 (D 모형 · 잠정)", "B4 대체 LiCl(110) | Li(110)")   # 사전등록 파일 안 자리 (덧붙임 5 ① 의 B4 = 이 행의 면)
+
+
+def prereg_b4alt_row(repo=REPO):
+    """사전등록 §3 '대체 LiCl(110) | Li(110)' 행 그대로 (파일 sha256 결속을 먼저 본다) — 덧붙임 5 ① B4 의 잠정 격자 대조 · --match 대조에 쓴다."""
+    check_prereg(repo)
+    d = json.load(open(os.path.join(repo, PREREG), encoding="utf-8"))
+    for k in PREREG_B4ALT:
+        d = d[k]
+    return d
+
+
+def prereg_table_for(table="prereg"):
+    """compare_prereg_table 의 대조 행 — 'prereg' = 사전등록 §3 표 (9 쌍) · 'a5' = 같은 면 · 같은 짝이 남은 쌍 (B1 · B2 · B3 · B5 · B6 · B7) +
+    B4 = 사전등록 §3 '대체 LiCl(110)' 행 (파일에서) · E2 Li(100) · B5ctl 은 견줄 행이 없다 (덧붙임 5 ② ④)."""
+    if table == "prereg":
+        return PREREG_TABLE
+    _pick_table(table)
+    row = prereg_b4alt_row()
+    want = {k: v for k, v in PREREG_TABLE.items() if k not in ("B4", "B5ctl", "E2")}
+    want["B4"] = {"cell_A": row["셀_Å"], "HNF_P": row["HNF_상대"], "HNF_Li": row["HNF_Li"], "eps": row["Li_변형_%"], "lam_area": row["Λ_넓이_Å²"],
+                  "area_pct": row["면적_%"]}
+    return want
+
+
+def compare_prereg_table(rows, tol=2e-3, want_table=None):
+    """맞춤 표 ↔ 사전등록 §3 표 — 다른 칸을 돌려준다 (S0 격자에서는 달라도 된다: §3 '둘 다 적고 새 셀을 쓴다') · want_table = prereg_table_for(…) (기본 사전등록 표)."""
     diff = {}
-    for k, want in PREREG_TABLE.items():
+    for k, want in (PREREG_TABLE if want_table is None else want_table).items():
         got = rows.get(k) or {}
         if not got.get("cell_A"):
             diff[k] = "맞춤 없음"
@@ -1368,14 +1502,16 @@ def li3ag_report(dir_, tol=RULE_A_TOL_A):
 # ─────────────────────────────── 슬랩 (상대 · Li) ───────────────────────────────
 LI_ORIENT = {"110": ((1, 1, 0), (0, 0, 1), (0.5, -0.5, 0.5)), "100": ((0, 0, 1), (1, 0, 0), (0, 1, 0)), "111": ((1, 1, 1), (1, -1, 0), (1, 0, -1))}
 FCC111 = ((1, 1, 1), (0.5, -0.5, 0.0), (0.5, 0.0, -0.5))
-PAIRS_U = ("B1s", "B1l", "B2", "B3", "B4", "B5", "B5ctl", "B6", "B7", "B7rev", "B8b", "E1", "E2")   # B8a 는 덧붙임 2 — S0b 뒤 --append_b8a (plan_b8a.json)
+PAIRS_U = ("B1s", "B1l", "B2", "B3", "B4", "B5", "B6", "B7", "B7rev", "B8b", "E1", "E2")   # B8a 는 덧붙임 2 — S0b 뒤 --append_b8a · B5ctl 은 덧붙임 5 ② 로 뺌
 B1_TERM = {"B1s": "s_outer", "B1l": "li_outer"}
 PAIR_NOTE = {"B1s": "LPSCl(001) S 바깥 | Li(100) — 반응 전 · 강체 + Li 이완판", "B1l": "LPSCl(001) Li·PS₄ 바깥 | Li(100) — 반응 전 · 강체 + Li 이완판",
-             "B2": "Li₂S(111) | Li(100)", "B3": "Li₃P(0001) | Li(110)", "B4": "LiCl(100) | Li(110)", "B5": "흑연(0001) AB 3 | Li(110)",
-             "B5ctl": "흑연 2×2 | Li(111) 1×1 (면 대조 · 정보)", "B6": "Li √3 흡착 흑연 | Li(110) (면 (i))", "B7": "Ag(111) | Li(110)",
+             "B2": "Li₂S(111) | Li(100)", "B3": "Li₃P(0001) | Li(110)", "B4": f"LiCl(110) 6 층 | Li(110) · {B4_LABEL} (덧붙임 5 ①)", "B5": "흑연(0001) AB 3 | Li(110)",
+             "B5ctl": f"흑연 2×2 | Li(111) 1×1 (B5 면 대조) — {B5CTL_LABEL} — 계산하지 않는다 (계획 밖)",
+             "B6": f"Li √3 흡착 흑연 | Li(110) (면 (i)) · {B6_STAGE}", "B7": "Ag(111) | Li(110)",
              "B7rev": "Ag(111) | Li(110) 역하중 (Li 무변형 · Ag 변형 · 민감도)", "B8b": "Li(Ag) 6.25 % bcc(110) | Li(110) (정합 · bcc 이어짐 덧점)",
              "B8a": "Li₃Ag (mp-865875 · D0₃) 바탕 bcc(110) 4 면 | Li(110) 5 층 (덧붙임 2 · 정합 판정은 S0 · S0b 격자)",
-             "E1": "흑연 zigzag 가장자리 (ABC) | LPSCl(001) 1×1 (S 바깥)", "E2": "흑연 zigzag 가장자리 (AB) | Li(110)"}
+             "E1": "흑연 zigzag 가장자리 (ABC) | LPSCl(001) 1×1 (S 바깥)", "E2": f"흑연 zigzag 가장자리 (AB) | Li(100) 7 층 · {E2_LABEL} (덧붙임 5 ④)"}
+A5_FACE_LABEL = {"B4": B4_LABEL, "E2": E2_LABEL}         # 덧붙임 5 ① ④ — 면을 바꾼 쌍 (계획 쌍 기록 · 판독에 늘)
 
 
 def _slab(sym, pos, cell2, c=40.0):
@@ -1401,6 +1537,20 @@ def fcc111_period(a, el):
     from ase.build import bulk
     n, u1, u2 = FCC111
     return B.oriented_period(bulk(el, "fcc", a=a), n, a * np.array(u1), a * np.array(u2))
+
+
+LICL110 = ((1, 1, 0), (0.0, 0.0, 1.0), (0.5, -0.5, 0.0))      # 덧붙임 5 ① — 법선 (110) · u1 = a[001] · u2 = (a/2)[1-10] (오른손: u1 × u2 ∥ +(110))
+
+
+def licl110_period(a):
+    """덧붙임 5 ① — 암염 LiCl 의 (110) 방향 한 주기: 면내 B2 = rect(a, a/√2) (맞춤 상대 격자 그대로 — M_P 가 정수 · 판 셀 = 맞춤 셀) ·
+    주기 = 면 하나 (간격 d₁₁₀ = a/(2√2)) · 면마다 Li 1 · Cl 1 (화학량론 · 비극성 · Tasker I) · 아니면 SlabError."""
+    from ase.build import bulk
+    n, u1, u2 = LICL110
+    per = B.oriented_period(bulk("LiCl", "rocksalt", a=a), n, a * np.array(u1), a * np.array(u2))
+    if np.abs(per["B2"] - rect(a, a / math.sqrt(2))).max() > 1e-9 or abs(per["h"] - licl110_d(a)) > 1e-9 or len(per["planes"]) != 1:
+        raise SlabError("LiCl(110) 주기: 면내 기저가 rect(a, a/√2) 가 아니거나 · 면 간격이 a/(2√2) 가 아니거나 · 주기당 면이 하나가 아니다")
+    return per
 
 
 def layer_slab(per, n_planes, M, spacing=None, F=None, start=0, el_map=None):
@@ -1486,6 +1636,25 @@ def zigzag_edge(a, n_along, stacking, depth, d=None, ch=CH_A):
     return sym, pos, np.array([[n_along * a, 0.0], [0.0, nsh * d]]), lid
 
 
+def edge_supercell(a, stacking, depth, M, d=None):
+    """덧붙임 5 ④ — zigzag 가장자리 판을 **원시 가장자리 셀** (zigzag_edge(a, 1, …) · rect(a, n_sheet·d)) 에서 정수 초격자 M 으로 (일반 꼴 · det 제한 없음).
+    M = 행 = 초격자 벡터의 원시 성분 (layer_supercell 과 같은 뜻 · 맞춤의 M_P). 원자 = |det M| × 원시 원자 (아니면 layer_supercell 이 거부) ·
+    순서 = 원시 원자 순서 (시트 · 깊이 · 사슬 · H) → 초격자 분수 사전순 (결정적) · 면내 좌표는 셀 [0,1)² 안 (감김) · z = 원시 판 그대로 (쌓임 이동 그대로) ·
+    layer_id = 원시 원자의 (시트, 사슬) — 초격자가 쌓임 방향으로 원시 주기 여럿이면 같은 시트 번호가 되풀이된다 (back_layers 는 시트마다 같은 사슬 번호를 고르므로
+    병진으로 같은 시트끼리 뜻이 같다). 반환 (sym, pos (n,3), cell2 (2×2 행), layer_id 목록).
+    ⛔ 못 하는 것: 쌓임 순서는 원시 셀 (AB · ABC) 그대로다 (초격자로 쌓임을 바꾸지 않는다) · 깊이 (판 두께) 도 그대로 — 면내 초격자만 만든다."""
+    d = d or D_GR
+    sym0, pos0, rc, lid0 = zigzag_edge(a, 1, stacking, depth, d=d)
+    B2 = rc.T                                                     # 열 = 원시 벡터 (a, 0) · (0, n_sheet·d)
+    planes = []
+    for s, p in zip(sym0, pos0):
+        f = np.linalg.solve(B2, p[:2])
+        f = f - np.floor(f + 1e-12)
+        planes.append((float(p[2]), [(s, (float(f[0]), float(f[1])))]))   # 원자 하나 = '면' 하나 (z 를 그대로 · 순서 = 원시 원자)
+    sym, pos, lay, c2 = B.layer_supercell(planes, B2, M)
+    return sym, pos, c2, [tuple(lid0[k]) for k in lay]
+
+
 def _wrap_to_cell(pos, cell2):
     fr = np.linalg.solve(np.asarray(cell2, float).T, pos[:, :2].T).T
     fr = fr - np.floor(fr + 1e-12)
@@ -1547,7 +1716,7 @@ def pair_geometry(pair, L):
 
 def _pair_geometry(pair, L):
     g = {"pair": pair, "note": PAIR_NOTE[pair]}
-    if pair in ("B1s", "B1l", "B2", "B3", "B4", "B5", "B5ctl", "B6", "B7", "B7rev", "E2"):
+    if pair in ("B1s", "B1l", "B2", "B3", "B4", "B5", "B6", "B7", "B7rev", "E2"):            # B5ctl 은 덧붙임 5 ② 로 뺐다 (모르는 쌍 → 거부)
         base = "B1" if pair in ("B1s", "B1l") else ("B7" if pair == "B7rev" else pair)
         r, P, Lf = pick_match(base, L)
         Vr, U = r["_Vr"], r["_U"]
@@ -1683,13 +1852,16 @@ def partner_slab(pair, g, L, n_units=None, se_layers=2):
         nu = n_units or 3
         at, lay = layer_slab(per, nu * npl, g["M_P"], start=st)
         meta.update({"term": "Li(4f)–[Li(2b)P]–Li(4f) 샌드위치 (가장 넓은 틈에서 자름)", "units": nu, "internal_z": "MP 분수좌표 그대로 (S0 a · c 로 늘임)"})
-    elif pair == "B4":
-        a = L["a_LiCl"]
-        per = B.oriented_period(bulk("LiCl", "rocksalt", a=a), (0, 0, 1), a * np.array([0.5, 0.5, 0.0]), a * np.array([-0.5, 0.5, 0.0]))
-        nu = n_units or 5
+    elif pair == "B4":                                            # 덧붙임 5 ① — LiCl(110) (LiCl(100) 아님) · 기본 6 면 · 두께 대조 6 + 2
+        per = licl110_period(L["a_LiCl"])
+        nu = n_units or B4_PLANES
         at, lay = layer_slab(per, nu, g["M_P"])
-        meta.update({"term": "암염 (100) 층마다 화학량론", "units": nu})
-    elif pair in ("B5", "B5ctl"):
+        if np.abs(at.cell.array[:2, :2] - np.asarray(g["cell2"], float)).max() > 1e-9:
+            raise SlabError("B4: LiCl(110) 판의 면내 셀이 맞춤 셀과 다르다 (rect(a, a/√2) 틀 · M_P)")
+        plane_stoich_check(at, lay, {"Cl": 1, "Li": 1}, f"B4 LiCl(110) 판 ({nu} 면)")          # 면마다 LiCl 정수배 (암염 (110) · 비극성)
+        meta.update({"term": f"암염 (110) 면마다 화학량론 · 비극성 — {B4_LABEL} (덧붙임 5 ①)", "units": nu, "unit": "LiCl(110) 면",
+                     "normal": [1, 1, 0], "d110_A": licl110_d(L["a_LiCl"])})
+    elif pair == "B5":
         nu = n_units or 3
         planes = graphite_planes(L["a_C"], nu, d=L["d_gr"])
         sym, pos, lay, c2 = B.layer_supercell(planes, hexl(L["a_C"]), g["M_P"])
@@ -1720,14 +1892,16 @@ def partner_slab(pair, g, L, n_units=None, se_layers=2):
         plane_stoich_check(at, lay, per["formula"], f"B8a Li₃Ag 판 ({nu} 면)")
         meta.update({"term": "Li₃Ag 바탕 bcc(110) — 면마다 Li₃Ag (화학량론 · 비극성 · 덧붙임 2 ②)", "units": nu, "unit": "바탕 (110) 면",
                      "plane_index": per["index"], "material_id": B8A_MATERIAL_ID})
-    elif pair == "E2":
+    elif pair == "E2":                                            # 덧붙임 5 ④ — Li(100) 맞춤은 원시 가장자리 칸의 4 배 꼴 → 원시 칸 × 정수 초격자 (일반 꼴)
         nu = n_units or 3
-        sym, pos, rc, lid = zigzag_edge(L["a_C"], 2, "AB", nu, d=L["d_gr"])
-        Bm = B.int_matrix(rc.T, g["Vr"], "E2 가장자리 셀")
-        if abs(round(abs(np.linalg.det(Bm)))) != 1:
-            raise SlabError("E2: 맞춤 셀이 가장자리 직사각과 같은 격자가 아니다")
-        at = _slab(sym, _wrap_to_cell(pos, g["cell2"]), g["cell2"])
-        meta.update({"term": "zigzag (10-10) H 종단 대칭 판 · AB", "units": nu, "layer_id": lid})
+        if np.abs(rect(L["a_C"], 2 * L["d_gr"]) - np.asarray(g["P"], float)).max() > 1e-9:
+            raise SlabError("E2: 맞춤 상대 격자가 원시 가장자리 칸 rect(a, 2d) 가 아니다")
+        sym, pos, c2, lid = edge_supercell(L["a_C"], "AB", nu, g["M_P"], d=L["d_gr"])
+        if np.abs(np.asarray(c2) - np.asarray(g["cell2"], float)).max() > 1e-9:
+            raise SlabError("E2: 가장자리 초격자의 면내 셀이 맞춤 셀과 다르다")
+        at = _slab(sym, pos, g["cell2"])
+        meta.update({"term": f"zigzag (10-10) H 종단 대칭 판 · AB · 원시 칸 × 정수 초격자 · {E2_LABEL} (덧붙임 5 ④)", "units": nu, "layer_id": lid,
+                     "supercell_index": int(round(abs(np.linalg.det(np.asarray(g["M_P"], float)))))})
         lay = None
     else:
         raise SlabError(f"상대 슬랩 없음 {pair}")
@@ -1786,9 +1960,9 @@ PHASES = ("P0", "P1", "P2", "P3", "P4", "P5")
 PHASE_NOTE = {"P0": "포아송 층간 (변형된 쪽) · Li₁₅Ag UMA EOS (정보)", "P1": "고립 슬랩 (A · B) · γLi 두께 사다리 · B1 고립 SE · Li",
               "P2": "붙은 상태 9 위치 (+ bcc 이어짐) · B7 역하중", "P3": "B1 강체 d 훑기 (위치마다 12 점)",
               "P4": "B1 Li 이완판 (강체 극소에서)", "P5": "평균형 위치 두께 대조 · G11 SE 4 층 · G12 B6 면 (ii) · γLi 변형본"}
-THICK_PAIRS = ("B2", "B3", "B4", "B5", "B5ctl", "B6", "B7", "B8b", "E2")      # §4 두께 대조 (B1 · E1 은 아래 따로) — B7rev 는 B7 의 민감도라 뺀다
-THICK_UNITS = {"B2": 4, "B3": 3, "B4": 5, "B5": 3, "B5ctl": 3, "B6": 3, "B7": 4, "B8b": 6, "E2": 3, "B8a": B8A_PLANES}   # B8a 단위 = 바탕 (110) 면
-PAIR_D0 = {"B1s": None, "B1l": None, "B2": 2.6, "B3": 2.6, "B4": 2.6, "B5": 2.4, "B5ctl": 2.4, "B6": D0["Li-adLi"], "B7": D0["Li-Ag"],
+THICK_PAIRS = ("B2", "B3", "B4", "B5", "B6", "B7", "B8b", "E2")      # §4 두께 대조 (B1 · E1 은 아래 따로) — B7rev 는 B7 의 민감도라 뺀다 · B5ctl 은 덧붙임 5 ② 로 뺌
+THICK_UNITS = {"B2": 4, "B3": 3, "B4": B4_PLANES, "B5": 3, "B6": 3, "B7": 4, "B8b": 6, "E2": 3, "B8a": B8A_PLANES}   # B4 단위 = LiCl(110) 면 (덧붙임 5 ①) · B8a = 바탕 (110) 면
+PAIR_D0 = {"B1s": None, "B1l": None, "B2": 2.6, "B3": 2.6, "B4": 2.6, "B5": 2.4, "B6": D0["Li-adLi"], "B7": D0["Li-Ag"],
            "B7rev": D0["Li-Ag"], "B8b": D0["Li-Li"], "E1": D0_E1_OPEN, "E2": D0_E2_SCAN, "B8a": B8A_D0}
 B8A_P0 = "P0__poisson_B8a"
 B8A_BLOCKED = "b8a_blocked.json"
@@ -1797,6 +1971,17 @@ B8A_BLOCKED = "b8a_blocked.json"
 def _is_b8a(jid):
     """B8a 잡 id (P0__poisson_B8a · B8a__* · thick__B8a__* · gamstr__B8a) — 다른 쌍 id 에는 'B8a' 가 없다 (B8b ≠ B8a)."""
     return "B8a" in jid
+
+
+def _is_b6(jid):
+    """B6 잡 id (B6__A · B6__B · B6__rIJ · thick__B6__A/B/bound · gamstr__B6 · g12__B6__A2/B2) — '__' 로 나눈 토막 하나가 정확히 'B6' 인 것만
+    (덧붙임 5 ③ 큐 맨 뒤). 다른 쌍 (B5 · B7 · B8a · B8b …) · P0 · γ 사다리 id 에는 그 토막이 없다 · 'B60__…' · 'xB6__…' 같은 꼴도 잡지 않는다."""
+    return "B6" in jid.split("__")
+
+
+def _queue_key(j):
+    """next_jobs 정렬 — (B6 인가 (덧붙임 5 ③ 맨 뒤), B8a 인가 (덧붙임 2 · 다른 쌍 뒤), 상 순서, id) → 다른 쌍 → B8a → B6 (순서만 · 붙잡아 두지 않는다)."""
+    return (_is_b6(j["id"]), _is_b8a(j["id"]), PHASES.index(j["phase"]), j["id"])
 
 
 def tools_sha():
@@ -1864,11 +2049,16 @@ def all_jobs(run):
     return out
 
 
-def make_plan(run, lattice_path, allow_provisional=False, li3ag_dir=None):
-    """계획 — 격자 · 쌍 기하 (맞춤 · 변형 · Λ) · 결속 sha · P0 잡 둘. ⛔ 격자는 S0 만 (잠정 격자는 시험에서만 allow_provisional) ·
-    격자 판 = 지금 판 또는 허용 목록 (load_lattice → prereg_version_ok) · B8a 는 여기 없다 (S0b 뒤 --append_b8a)."""
-    check_prereg(); check_decisions()
-    L = load_lattice(lattice_path, allow_provisional=allow_provisional)
+def make_plan(run, lattice_path, allow_provisional=False, li3ag_dir=None, test_lattice=None):
+    """계획 — 격자 · 쌍 기하 (맞춤 · 변형 · Λ) · 결속 sha · P0 잡 둘. ⛔ 격자는 S0 만 (잠정 · 시험 격자는 시험에서만 allow_provisional) ·
+    격자 판 = 지금 판 또는 허용 목록 (load_lattice → prereg_version_ok) · B8a 는 여기 없다 (S0b 뒤 --append_b8a).
+    덧붙임 5: 결속 (check_addendum5) 을 먼저 본다 · 쌍 = PAIRS_U (B5ctl 없음) · 맞춤 = PICK (덧붙임 5 판) · plan.json 에 덧붙임 5 파일 · sha256 · 결정 ·
+    B4 · E2 면 표지 (label_face) · B6 단계 ('U 단계만') · not_in_plan (B5ctl · 사전등록 B4 짝 LiCl(100)) 을 적는다 (_plan 이 지문 · 쌍을 다시 본다).
+    test_lattice (시험만 · 격자 파일 없이 · allow_provisional) — 잠정 격자 PROV 에는 덧붙임 5 ④ E2 Li(100) 맞춤이 없어 시험 계획은 s0dir_lattice() 로 만든다."""
+    check_prereg(); check_decisions(); check_addendum5()
+    if test_lattice is not None and (lattice_path or not allow_provisional):
+        raise SlabError("시험 격자 (test_lattice) 는 시험에서만 — 격자 파일 없이 · allow_provisional 일 때")
+    L = dict(test_lattice) if test_lattice is not None else load_lattice(lattice_path, allow_provisional=allow_provisional)
     if os.path.isfile(os.path.join(run, "plan.json")):
         raise SlabError(f"{run}/plan.json 이 이미 있다 — 다른 계획을 덮지 않는다 (새 RUN 폴더를 쓴다)")
     pairs = {}
@@ -1877,13 +2067,20 @@ def make_plan(run, lattice_path, allow_provisional=False, li3ag_dir=None):
         pairs[p] = {"note": g["note"], "facet": g.get("facet"), "cell2_A": np.asarray(g["cell2"]).tolist(), "eps_pct": g["eps_pct"], "area_pct": g["area_pct"],
                     "label_area": g["label_area"], "strained": g["strained"], "Lambda_A": np.asarray(g["lam"]).tolist(), "Lambda_area_A2": g["lam_area"],
                     "n_registry": REG_N * REG_N + (1 if p == "B8b" else 0)}
+        if p in A5_FACE_LABEL:
+            pairs[p]["label_face"] = A5_FACE_LABEL[p]                 # 덧붙임 5 ① ④ — 면을 바꾼 쌍
+        if p == "B6":
+            pairs[p]["stage"] = B6_STAGE                             # 덧붙임 5 ③ — V · D 잡을 만들지 않는다 · 큐 맨 뒤
     plan = {"schema": SCHEMA_PLAN, "created": time.strftime("%Y-%m-%d %H:%M:%S"), "prereg": PREREG, "prereg_sha256": PREREG_SHA256, "card": CARD,
             "decisions": list(DECISIONS_REQUIRED), "exception": EXCEPTION_ID, "lattice": L, "lattice_file": os.path.abspath(lattice_path) if lattice_path else None,
+            "addendum5": ADDENDUM5_FILE, "addendum5_sha256": ADDENDUM5_SHA256, "addendum5_decision": ADDENDUM5_DECISION, "addendum5_line": A5_LINE,
             "tools_sha256": tools_sha(), "pairs": pairs, "poisson": poisson_specs(L),
             "uma": {"model": "uma-s-1p1", "task": "omat", "inference_settings": "default", "d3": "BJ 2체 (simple-dftd3 · PBE s6 1 · s8 0.7875 · a1 0.4289 · a2 4.4407)",
                     "fmax_eV_A": FMAX, "max_steps": MAX_STEPS, "optimizer": "FIRE", "cell": "고정"},
             "not_in_plan": {"B8a": "Li₃Ag — 덧붙임 2 · S0b 격자가 오면 --append_b8a 가 plan_b8a.json + 잡을 더한다 (이 파일은 안 바뀐다 · 다른 쌍은 기다리지 않는다)",
-                            "B4alt": "LiCl(110) — U4 갈래 (외주가 안 될 때만 · 사용자)"},
+                            "B5ctl": f"{B5CTL_LABEL} — 계산하지 않는다 (한계: {B5CTL_LIMIT})",
+                            "B4_LiCl100": f"LiCl(100) | Li(110) — 사전등록 B4 짝 · 합친 S0 격자에서 상한 16 맞춤 없음 → 덧붙임 5 ① 로 B4 = LiCl(110) ({B4_LABEL}) · "
+                                          "계산하지 않는다"},
             "⛔": "결과 전 — 화면 · 로그에는 진행만 · 값은 jobs/*/raw_result.json (판독은 --readout)"}
     os.makedirs(run, exist_ok=True)
     _jdump(plan, os.path.join(run, "plan.json"))
@@ -1900,9 +2097,16 @@ def make_plan(run, lattice_path, allow_provisional=False, li3ag_dir=None):
 
 
 def _plan(run):
+    """plan.json — schema · 사전등록 결속 · 덧붙임 5 지문 (없거나 다르면 거부 — 덧붙임 5 전 계획 · 다른 판) · 쌍 = PAIRS_U (B5ctl 이 있거나 쌍이 다르면 거부 · 덧붙임 5 ②)."""
     p = json.load(open(os.path.join(run, "plan.json"), encoding="utf-8"))
     if p.get("schema") != SCHEMA_PLAN or p.get("prereg_sha256") != PREREG_SHA256:
         raise SlabError("plan.json schema · 사전등록 결속이 다르다")
+    if p.get("addendum5_sha256") != ADDENDUM5_SHA256:
+        raise SlabError(f"plan.json 의 덧붙임 5 지문 {str(p.get('addendum5_sha256'))[:16]} ≠ 결속 {ADDENDUM5_SHA256[:16]} — 덧붙임 5 전 (또는 다른 판) 계획은 "
+                        "쓰지 않는다 (새 RUN 에 --plan)")
+    pairs = p.get("pairs") or {}
+    if set(pairs) != set(PAIRS_U):
+        raise SlabError(f"plan.json 쌍 {sorted(pairs)} ≠ 도구 쌍 {sorted(PAIRS_U)} — B5ctl 은 덧붙임 5 ② 로 뺐다 (계획에 있으면 거부) · 다른 판 계획을 쓰지 않는다")
     return p
 
 
@@ -2599,7 +2803,8 @@ def _b8a_step(run):
 # ─────────────────────────────── 큐 · 잡 실행 · 진행 · 대조 ───────────────────────────────
 def next_jobs(run):
     """준비된 잡 id (상 순서 → id) — P0 이 끝났으면 기본 모형을 한 번 만들고 · 파생 잡을 만든다 · 값은 안 찍는다.
-    B8a (덧붙임 2 · plan_b8a.json 이 있을 때만) 잡은 다른 쌍의 준비된 잡 **뒤** 에 선다 · B8a 가 막히면 (b8a_blocked.json) B8a 잡은 내지 않는다."""
+    B8a (덧붙임 2 · plan_b8a.json 이 있을 때만) 잡은 다른 쌍의 준비된 잡 **뒤** 에 선다 · B8a 가 막히면 (b8a_blocked.json) B8a 잡은 내지 않는다 ·
+    B6 잡 (덧붙임 5 ③) 은 B8a 를 포함한 다른 모든 준비된 잡 뒤 (_queue_key — 순서만 · B8a 가 덧붙을 때까지 기다리게 하지 않는다)."""
     _plan(run)
     if all(job_done(run, j) for j in ("P0__poisson", "P0__eos_Li15Ag")) and not os.path.isfile(os.path.join(run, "build_base.json")):
         build_base(run)
@@ -2611,7 +2816,7 @@ def next_jobs(run):
     ready = [j for j in jobs if j["id"] not in done and not job_failed(run, j["id"]) and all(d in done for d in j.get("deps", []))]
     if b8a != "active":
         ready = [j for j in ready if not _is_b8a(j["id"])]
-    ready.sort(key=lambda j: (_is_b8a(j["id"]), PHASES.index(j["phase"]), j["id"]))
+    ready.sort(key=_queue_key)                                   # 다른 쌍 → B8a → B6 (덧붙임 5 ③ 맨 뒤)
     return [j["id"] for j in ready]
 
 
@@ -2777,10 +2982,15 @@ def theta_eff(W, g):
 
 def readout(run):
     """U 단계 판독 — 쌍마다 위치 W (UMA 표지) · G0 · G5 · §10 고르기 · 미끄러짐 · 두께 · G10 · G11 · G12 · B1 강체 · Li 이완판 (G7) ·
-    γLi 사다리 (G9 ①) · 변형본 · 판정 둘. ⛔ UMA 값 — 훑기 · 위치 고르기로만 (개정 1 · 3) · DEM 에 넘기지 않는다 · 보고값 아님."""
+    γLi 사다리 (G9 ①) · 변형본 · 판정 둘. ⛔ UMA 값 — 훑기 · 위치 고르기로만 (개정 1 · 3) · DEM 에 넘기지 않는다 · 보고값 아님.
+    덧붙임 5: B4 · E2 줄에 면 표지 (label_face) · B6 줄에 'U 단계만' (stage · §10 고르기는 U 대조에만 · D 위치 아님) · B5 줄에 면 대조 (B5ctl) 라벨과 한계 ·
+    B5ctl 은 not_computed 에 라벨만 · 맨 위에 덧붙임 5 한 줄 (addendum5) — 늘 싣는다."""
     plan = _plan(run); L = plan["lattice"]
     res = {"schema": "wad_agc_li_u_readout/v1", "run": os.path.abspath(run), "plan_sha256": _sha(os.path.join(run, "plan.json")), "prereg_sha256": PREREG_SHA256,
-           "label": "UMA (uma-s-1p1 omat + D3(BJ) 2체) — U 단계 훑기 · 위치 고르기 전용 · 보고값 · DEM 넘김 아님 (카드 개정 1 · 3)", "pairs": {}, "gamma": {}}
+           "label": "UMA (uma-s-1p1 omat + D3(BJ) 2체) — U 단계 훑기 · 위치 고르기 전용 · 보고값 · DEM 넘김 아님 (카드 개정 1 · 3)", "pairs": {}, "gamma": {},
+           "addendum5": {"file": ADDENDUM5_FILE, "sha256": ADDENDUM5_SHA256, "decision": ADDENDUM5_DECISION, "line": A5_LINE,
+                         "labels": {"B4": B4_LABEL, "E2": E2_LABEL, "B6": B6_STAGE, "B5ctl": B5CTL_LABEL}},
+           "not_computed": {"B5ctl": {"note": PAIR_NOTE["B5ctl"], "status": f"{B5CTL_LABEL} — 계산하지 않는다", "limit": B5CTL_LIMIT}}}
     sp = spacings(run, plan)
     for facet in GAMMA_N:
         res["gamma"][facet] = gamma_ladder(run, facet)
@@ -2799,6 +3009,12 @@ def readout(run):
         coh = _has_bccx(run, pair)                                 # 정합 쌍 (B8b · 정합 B8a) = 최대 W · 덧점 포함
         if pair == "B8a":
             rec["coherence"] = pb["coherence"]
+        if pair in A5_FACE_LABEL:                                  # 덧붙임 5 ① ④ — 면을 바꾼 쌍 (요약표 · 보고 스칼라 옆에 늘)
+            rec["label_face"] = A5_FACE_LABEL[pair]
+        if pair == "B6":                                           # 덧붙임 5 ③ — 늘 (값이 없어도)
+            rec["stage"] = B6_STAGE
+        if pair == "B5":                                           # 덧붙임 5 ② — 면 대조 쌍 (B5ctl) 을 뺐다: 라벨 · 한계
+            rec["facet_control"] = {"pair": "B5ctl", "status": B5CTL_LABEL, "limit": B5CTL_LIMIT}
         if pair in ("B1s", "B1l"):
             pts = b1_rigid_points(run, pair)
             rec["rigid"] = pts
@@ -2819,6 +3035,8 @@ def readout(run):
         rec["points"] = pts
         rec["selection"] = select_positions(pts, coherent=coh)
         sel = rec["selection"]
+        if pair == "B6":                                           # 덧붙임 5 ③ — §10 고르기 (최대 · 평균형 · 최소) 는 D 위치 (§10 D_위치) 가 아니다
+            sel["D_stage"] = f"{B6_STAGE} — §10 고르기는 U 대조 (두께 · G12) 에만 · D 위치 아님"
         if sel.get("n_valid"):
             reg = sel["pick_mean_type"]
             for tag, tol, ids in (("thick", THICK_LABEL_J, (f"thick__{pair}__A", f"thick__{pair}__B", f"thick__{pair}__bound")),
@@ -2929,6 +3147,33 @@ def addendum4_text_problems(txt):
     return [phrase for ok, phrase in ADDENDUM4_TEXT_CHECKS if not (ok and phrase in txt)]
 
 
+ADDENDUM5_TEXT_CHECKS = (   # (이 코드 값, 덧붙임 5 본문에 있어야 하는 문구) — 표 · 판 · 라벨 · 큐 순서 ↔ 덧붙임 문구 (파일은 sha256 로도 결속)
+    (B4_PLANES == 6 and PICK["B4"][0] == {"Li": 6, "Cl": 6} and PICK["B4"][2:] == ("110", 5, 2.6, 16) and THICK_UNITS["B4"] == B4_PLANES and PAIR_D0["B4"] == 2.6,
+     "판 = LiCl(110) 6 층 (사전등록 §3 대체 행과 같은 층 수) · Li(110) 5 층 · d₀ 2.6 Å (사전등록 B4 그대로) · 상대 지수 상한 16 (사전등록 B4 그대로)"),
+    (np.allclose(partner_lattice("B4", {"a_LiCl": 5.0}), rect(5.0, 5.0 / math.sqrt(2))) and LICL110[0] == (1, 1, 0) and abs(licl110_d(5.0) - 5.0 / (2 * math.sqrt(2))) < 1e-15,
+     "상대 = LiCl(110) (암염 (110) 면 · 면 격자 a × a/√2 직사각"),
+    (B4_LABEL == "LiCl(110) — LiCl(100) 아님", "라벨 'LiCl(110) — LiCl(100) 아님'"),
+    (all("B5ctl" not in T for T in (PICK, PAIRS_U, THICK_PAIRS, THICK_UNITS, PAIR_D0)) and "B5ctl" in PICK_PREREG, "뺀다 — 계획 · 잡 · 표에서 계산하지 않고"),
+    (B5CTL_LABEL == "맞춤 없음 (S0 격자 · 덧붙임 5 ②)", "'맞춤 없음 (S0 격자 · 덧붙임 5)' 라벨만 남긴다"),
+    (B5CTL_LIMIT == "B5 의 Li 면 (110) 선택이 면 대조로 확인되지 않는다", "B5ctl 이 빠져 B5 의 Li 면 선택 (110) 이 면 대조로 확인되지 않는다"),
+    (PICK["B6"][5] == 20 and PICK_PREREG["B6"][5] == 10 and PICK["B6"][:5] == PICK_PREREG["B6"][:5], "상대 지수 상한 10 → 20 (같은 함수 · 같은 고르기 · 나머지 PICK 값 그대로)"),
+    (B6_STAGE.startswith("U 단계만 (DFT 검증 없음"), "'U 단계만 (DFT 검증 없음)' (덧붙임 3 ② 라벨 · V · D 단계 잡을 만들지 않는다)"),
+    (_queue_key({"id": "B6__A", "phase": "P1"}) > _queue_key({"id": "thick__B8a__A", "phase": "P5"}) > _queue_key({"id": "B5__r00", "phase": "P5"}),
+     "큐 순서는 **맨 뒤** (B8a 를 포함한 다른 모든 쌍의 준비된 잡 뒤"),
+    (PICK["E2"][2:] == ("100", 7, 2.3, 4) and PICK["E2"][:2] == PICK_PREREG["E2"][:2] and LI_LAYERS["100"] == 7 and PAIR_D0["E2"] == 2.3,
+     "Li 면 (110) → (100) · Li 층 수는 (100) 관례 7 (B1 · B2 와 같다) · d₀ 2.3 Å · 상대 지수 상한 4 (사전등록 E2 그대로)"),
+    (E2_LABEL == "Li(100) — 다른 쌍은 Li(110)", "라벨 'Li(100) — 다른 쌍은 Li(110)' (B1 과 같은 표지)"),
+    (all(PICK[k] == PICK_PREREG[k] for k in ("B1", "B2", "B3", "B5", "B7")), "B1 · B2 · B3 · B5 · B7 은 §3 규칙대로 새 셀을 쓴다"),
+    (EPS_MAX == 3.0 and AREA_MAX == 6.0 and AREA_LABEL == 5.0, "G6 문턱 (3.0 % · 6.0 % · 5 % 넘으면 면적 라벨)"),
+    (A5_LINE.endswith("의 사전등록 짝 맞춤이 없어 덧붙임 5 로 바꿨다"), "네 쌍의 사전등록 짝 맞춤이 없어 덧붙임 5 로 바꿨다"),
+)
+
+
+def addendum5_text_problems(txt):
+    """ADDENDUM5_TEXT_CHECKS 가운데 지금 맞지 않는 것 — selftest 와 음성 시험이 같은 함수."""
+    return [phrase for ok, phrase in ADDENDUM5_TEXT_CHECKS if not (ok and phrase in txt)]
+
+
 def _fake_s0_out(path, E_eV, V_A3):
     E_ry = E_eV / 13.605693122994
     open(path, "w").write(f"     unit-cell volume = {V_A3 / 0.148184711:.4f} (a.u.)^3\n!    total energy              = {E_ry:.10f} Ry\n"
@@ -2965,6 +3210,7 @@ def _selftest(quick=False):
     import re
     import shutil
     import tempfile
+    from collections import Counter
     from ase.io import read, write
     n_ok = n_bad = 0
 
@@ -2998,10 +3244,47 @@ def _selftest(quick=False):
     def runner_key(path):    # run_force_check_scf.sh _settings_key 그대로 (grep · 공백 지움 · sort · md5 앞 8) — kgy S0 실측 key 588427be
         ls = sorted(x.replace(" ", "").replace("\t", "") for x in open(path, encoding="utf-8").read().splitlines() if re.match(_KNOB, x))
         return hashlib.md5(("\n".join(ls) + "\n").encode()).hexdigest()[:8]
-    # ② 맞춤 = 사전등록 §3 표 (잠정 격자) · 음성
+    # ② 맞춤 = 사전등록 §3 표 (잠정 격자 · PICK_PREREG) · 덧붙임 5 판 (PICK) · 시험 격자 · 음성
     L0 = load_lattice(allow_provisional=True)
-    rows = match_table(L0)
-    ck("맞춤: 사전등록 §3 표 9 쌍 재현 (셀 · HNF · 주 변형 · Λ · 면적)", compare_prereg_table(rows) == {}, compare_prereg_table(rows))
+    rows = match_table(L0, table="prereg")
+    ck("맞춤: 사전등록 §3 표 9 쌍 재현 (셀 · HNF · 주 변형 · Λ · 면적 · 얼린 표 PICK_PREREG)", compare_prereg_table(rows) == {}, compare_prereg_table(rows))
+    alt = prereg_b4alt_row()
+    r5 = match_table(L0)
+    rB4 = r5["B4"]
+    gB4 = pair_geometry("B4", L0)
+    AB4, mB4, _k = partner_slab("B4", gB4, L0)
+    BB4, _ = li_side("B4", gB4, L0, None)
+    ck("덧붙임 5 ① B4 (잠정 격자) = 사전등록 §3 '대체 LiCl(110) | Li(110)' 행 (파일에서) — 셀 · 73.6 Å² · 지수 4 · HNF · Li 층당 9 · −0.875 % 등방 · 면적 · Λ · 원자 93 (6 층 48 + 5 층 45)",
+       np.abs(np.array(rB4["cell_A"]) - np.array(alt["셀_Å"])).max() < 2e-3 and abs(rB4["area_A2"] - alt["넓이_Å²"]) < 2e-3 and rB4["partner_index"] == alt["상대_지수"]
+       and rB4["HNF_partner"] == alt["HNF_상대"] and rB4["Li_per_layer"] == alt["Li_층당"] and rB4["HNF_Li"] == alt["HNF_Li"]
+       and np.abs(np.array(rB4["eps_Li_principal_pct"]) - np.array(alt["Li_변형_%"])).max() < 2e-3 and abs(rB4["area_strain_pct"] - alt["면적_%"]) < 2e-3
+       and np.abs(np.array(rB4["Lambda_A"]) - np.array(alt["Λ_Å"])).max() < 2e-3 and abs(rB4["Lambda_area_A2"] - alt["Λ_넓이_Å²"]) < 2e-3
+       and (len(AB4), len(BB4)) == (48, 45) and len(AB4) + len(BB4) == int(alt["원자"].split()[0]) == 93 and abs(alt["넓이_Å²"] - 73.6) < 0.05, (rB4, len(AB4), len(BB4)))
+    ck("덧붙임 5 판 (잠정 격자): 같은 면이 남은 쌍 (B1 · B2 · B3 · B5 · B6 상한 20 · B7) + B4 대체 행 = 사전등록 표 그대로 · E2 Li(100) 맞춤 없음 · B5ctl 은 '계획 밖' 라벨 줄",
+       compare_prereg_table(r5, want_table=prereg_table_for("a5")) == {} and r5["E2"].get("match", 0) is None and "맞춤이 없다" in r5["E2"]["why"]
+       and r5["B5ctl"] == {"match": None, "label": f"{B5CTL_LABEL} — 계획 밖", "prereg_pair": A5_PREREG_PAIR["B5ctl"]}
+       and all(r5[k]["prereg_pair"] == A5_PREREG_PAIR[k] for k in ("B4", "B6", "E2")) and set(r5) == set(PICK) | {"B5ctl"}
+       and set(prereg_table_for("a5")) == {"B1", "B2", "B3", "B4", "B5", "B6", "B7"} and prereg_table_for("a5")["B4"]["cell_A"] == alt["셀_Å"],
+       compare_prereg_table(r5, want_table=prereg_table_for("a5")))
+    LT = s0dir_lattice()
+    gT, badT = {}, {}
+    for p_ in PAIRS_U:
+        try:
+            gT[p_] = pair_geometry(p_, LT)
+        except SlabError as e:
+            badT[p_] = str(e)[:80]
+    rT = match_table(LT, table="prereg")
+    ck("시험 격자 (S0 원형 × 첫 판 극소 방향): 계획용 쌍 12 전부 맞는다 · 사전등록 짝 넷 (B4 · B5ctl · B6 · E2) 맞춤 없음 · 나머지 다섯 맞춤 (gabia 블록 2 ③ 꼴)",
+       not badT and len(gT) == 12 and {k for k, v in rT.items() if not v.get("cell_A")} == {"B4", "B5ctl", "B6", "E2"}
+       and {k for k, v in rT.items() if v.get("cell_A")} == {"B1", "B2", "B3", "B5", "B7"}, (badT, {k: bool(v.get("cell_A")) for k, v in rT.items()}))
+    Lraw = dict(PROV); Lraw.update({k: PROV[k] * f for k, f in TEST_S0_DIR.items()})
+    brk = []
+    for p_ in ("B2", "B8b"):
+        try:
+            pair_geometry(p_, Lraw)
+        except SlabError as e:
+            brk.append((p_, "맞춤이 없다" in str(e) or "G6 거부" in str(e)))
+    ck("시험 격자 기준: 배율을 잠정 격자 PROV 에 바로 걸면 B2 (맞춤 없음) · B8b (고정 4×2 셀 G6 거부) 가 깨진다 → 원형 (S0 기준 셀) 에 건다", brk == [("B2", True), ("B8b", True)], brk)
     try:
         pick_match("B1", dict(L0, a_Li=3.50)); bad = False
     except SlabError as e:
@@ -3212,13 +3495,33 @@ def _selftest(quick=False):
         except SlabError as e:
             bad = "공간군" in str(e)
         ck("⛔음성 Li₃Ag: MP 공간군 ≠ 우리 검사 → 기록 · 쓰지 않는다 (cubic False)", bad and not rec2["cubic"] and not rec2["spacegroup_agree"])
-    # ⑤ 모형 (잠정 격자 · 합성 포아송) — 쌍 · 위치 · 원자 수 · 진공 · 마스크 · 화학량론 · 대칭
+    # ⑤ 모형 (시험 격자 · 합성 포아송) — 쌍 · 위치 · 원자 수 · 진공 · 마스크 · 화학량론 · 대칭 (잠정 격자 PROV 에는 덧붙임 5 ④ E2 Li(100) 맞춤이 없다)
     with tempfile.TemporaryDirectory() as T:
         run = os.path.join(T, "run")
-        plan = make_plan(run, None, allow_provisional=True)
-        ck("계획: P0 잡 둘 · 쌍 13 · 포아송 키 12 (Li 11 + Ag 1)", len(all_jobs(run)) == 2 and len(plan["pairs"]) == 13 and len(plan["poisson"]) == 12, sorted(plan["poisson"]))
         try:
-            make_plan(run, None, allow_provisional=True); bad = False
+            make_plan(os.path.join(T, "run_prov"), None, allow_provisional=True); bad = False
+        except SlabError as e:
+            bad = "E2" in str(e) and "맞춤이 없다" in str(e)
+        ck("⛔음성 계획: 잠정 격자 (PROV) 로는 덧붙임 5 ④ E2 Li(100) 맞춤이 없다 → 거부 · 계획 안 씀 (그래서 시험 계획은 시험 격자)", bad
+           and not os.path.exists(os.path.join(T, "run_prov", "plan.json")))
+        try:
+            make_plan(os.path.join(T, "run_tl"), "x.json", allow_provisional=True, test_lattice=LT); bad = False
+        except SlabError as e:
+            bad = "시험에서만" in str(e)
+        ck("⛔음성 계획: 시험 격자를 격자 파일과 같이 (또는 allow_provisional 없이) → 거부", bad)
+        plan = make_plan(run, None, allow_provisional=True, test_lattice=LT)
+        ck("계획: P0 잡 둘 · 쌍 12 (B5ctl 없음) · 포아송 키 11 (Li 10 + Ag 1 · E2 = Li100__E2)", len(all_jobs(run)) == 2 and len(plan["pairs"]) == 12 and len(plan["poisson"]) == 11
+           and "B5ctl" not in plan["pairs"] and "Li100__E2" in plan["poisson"] and "Li110__E2" not in plan["poisson"] and plan["poisson"]["Li100__E2"]["facet"] == "100",
+           sorted(plan["poisson"]))
+        ck("계획 (덧붙임 5): 파일 · sha256 · 결정 · 한 줄 · B4 · E2 면 표지 · B6 'U 단계만' · not_in_plan (B5ctl 라벨 · 한계 · 사전등록 B4 LiCl(100)) · 옛 B4alt 없음",
+           plan["addendum5"] == ADDENDUM5_FILE and plan["addendum5_sha256"] == ADDENDUM5_SHA256 and plan["addendum5_decision"] == ADDENDUM5_DECISION
+           and plan["addendum5_line"] == A5_LINE and plan["pairs"]["B4"]["label_face"] == B4_LABEL and plan["pairs"]["E2"]["label_face"] == E2_LABEL
+           and plan["pairs"]["E2"]["facet"] == "100" and plan["pairs"]["B6"]["stage"] == B6_STAGE and "stage" not in plan["pairs"]["B5"]
+           and plan["not_in_plan"]["B5ctl"].startswith(f"{B5CTL_LABEL} — 계산하지 않는다") and B5CTL_LIMIT in plan["not_in_plan"]["B5ctl"]
+           and "LiCl(100)" in plan["not_in_plan"]["B4_LiCl100"] and "B4alt" not in plan["not_in_plan"] and B4_LABEL in plan["pairs"]["B4"]["note"]
+           and E2_LABEL in plan["pairs"]["E2"]["note"] and B6_STAGE in plan["pairs"]["B6"]["note"], {k: plan["pairs"][k].get("label_face") for k in ("B4", "E2")})
+        try:
+            make_plan(run, None, allow_provisional=True, test_lattice=LT); bad = False
         except SlabError as e:
             bad = "덮지" in str(e)
         ck("⛔음성 계획: 같은 RUN 에 두 번 → 거부", bad)
@@ -3231,13 +3534,25 @@ def _selftest(quick=False):
         cnt = {}
         for j in js.values():
             cnt[j["meta"].get("pair", "P0")] = cnt.get(j["meta"].get("pair", "P0"), 0) + 1
-        want = {"B1s": 2, "B1l": 2, "B2": 11, "B3": 11, "B4": 11, "B5": 11, "B5ctl": 11, "B6": 11, "B7": 11, "B7rev": 11, "B8b": 12, "E1": 11, "E2": 11,
+        want = {"B1s": 2, "B1l": 2, "B2": 11, "B3": 11, "B4": 11, "B5": 11, "B6": 11, "B7": 11, "B7rev": 11, "B8b": 12, "E1": 11, "E2": 11,
                 "gam110": 5, "gam100": 6, "gam111": 8}
-        ck(f"기본 모형: 쌍마다 잡 수 (고립 2 + 위치 9 · B8b +1 · B1 고립 2 · γ 사다리 19) · {tb:.0f} s", all(cnt.get(k) == v for k, v in want.items()), cnt)
-        nat = {p: js[f"{p}__r00"]["n_atoms"] for p in ("B2", "B3", "B4", "B5", "B5ctl", "B6", "B7", "B8b", "E1", "E2")}
+        ck(f"기본 모형: 쌍마다 잡 수 (고립 2 + 위치 9 · B8b +1 · B1 고립 2 · γ 사다리 19 · B5ctl 없음) · {tb:.0f} s", all(cnt.get(k) == v for k, v in want.items())
+           and set(cnt) == set(want) | {"P0"}, cnt)
+        nat = {p: js[f"{p}__r00"]["n_atoms"] for p in ("B2", "B3", "B4", "B5", "B6", "B7", "B8b", "E1", "E2")}
         nat.update({"B1s": js["B1s__A"]["n_atoms"] + js["B1s__B"]["n_atoms"], "B1l": js["B1l__A"]["n_atoms"] + js["B1l__B"]["n_atoms"]})
-        want_n = {"B1s": 121, "B1l": 109, "B2": 204, "B3": 171, "B4": 210, "B5": 219, "B5ctl": 35, "B6": 227, "B7": 98, "B8b": 88, "E1": 178, "E2": 76}
-        ck("원자 수 = 사전등록 §3 표준 (B1 Li 바깥만 109 = SE 46 + Li 63 — 덧붙임 1 ① 이 '48 · Li₂₂' 오기를 고침)", nat == want_n, nat)
+        want_n = {"B1s": 121, "B1l": 109, "B2": 204, "B3": 171, "B4": 93, "B5": 246, "B6": 469, "B7": 103, "B8b": 88, "E1": 178, "E2": 154}
+        ck("원자 수 (시험 격자 · 판 수는 사전등록 §4 그대로 · B1 Li 바깥 109 = SE 46 + Li 63 — 덧붙임 1 ①) · B4 93 = LiCl(110) 48 + Li 45 · E2 154 = C 96 + H 16 + Li(100) 42 · "
+           "B6 469 = C 288 + 흡착 16 + Li 165 (gabia 대안 훑기와 같은 원자 수)", nat == want_n, nat)
+        aB4 = read(_jpath(run, "B4__A", "start.extxyz")); zB4 = np.round(aB4.get_positions()[:, 2], 4); syB4 = np.array(aB4.get_chemical_symbols())
+        plB4 = sorted(set(zB4.tolist()))
+        ck("B4 판 (덧붙임 5 ①): LiCl(110) 6 면 × (Li 4 · Cl 4) · 면 간격 d₁₁₀ = a/(2√2) · 두께 = PICK 두께 5·d₁₁₀ (b4_thick_A) · 면내 셀 = 맞춤 셀 · term 에 'LiCl(100) 아님'",
+           len(plB4) == B4_PLANES == 6 and all(Counter(syB4[zB4 == z_].tolist()) == Counter({"Li": 4, "Cl": 4}) for z_ in plB4)
+           and np.allclose(np.diff(plB4), licl110_d(LT["a_LiCl"]), atol=2e-4) and abs((max(plB4) - min(plB4)) - b4_thick_A(LT)) < 2e-4
+           and abs(pick_row("B4", LT)[1] - b4_thick_A(LT)) < 1e-12 and np.abs(aB4.cell.array[:2, :2] - np.array(plan["pairs"]["B4"]["cell2_A"])).max() < 1e-9
+           and B4_LABEL in js["B4__A"]["meta"]["partner"]["term"] and js["B4__A"]["meta"]["partner"]["units"] == 6, (len(plB4), np.round(np.diff(plB4), 4).tolist()))
+        e2B = js["E2__B"]["meta"]
+        ck("E2 (덧붙임 5 ④): Li(100) 7 층 × 6 (B 42) · 포아송 키 Li100__E2 · 계획 면 100", e2B["n_B"] == 42 and plan["pairs"]["E2"]["facet"] == "100"
+           and len(set(np.round(read(_jpath(run, "E2__B", "start.extxyz")).get_positions()[:, 2], 3).tolist())) == 7, e2B["n_B"])
         vac = [js[k]["meta"]["box"]["vacuum_bound_A"] for k in js if js[k]["meta"].get("role") == "bound"]
         ck("붙은 상태 진공 ≥ 15 Å (G3 ①) · 모든 위치", vac and min(vac) >= 15.0, min(vac) if vac else None)
         mask_ok, sto_ok, near_ok = True, True, True
@@ -3272,12 +3587,14 @@ def _selftest(quick=False):
         nA8 = js["B8b__r00"]["meta"]["n_A"]
         ck("B8b: Ag 3 / Li(Ag) 48 = 6.25 % · 계면층에 하나", len(ag) == 3 and nA8 == 48 and max(b8.get_positions()[ag, 2]) > b8.get_positions()[:nA8, 2].max() - 0.1)
         e2 = read(_jpath(run, "E2__A", "start.extxyz"))
-        ck("E2 가장자리: C 48 · H 8 · 대칭 판 (양면 H)", Counter(e2.get_chemical_symbols()) == Counter({"C": 48, "H": 8}))
+        ck("E2 가장자리: C 96 · H 16 (원시 칸 × 4 · 덧붙임 5 ④) · 대칭 판 (양면 H)", Counter(e2.get_chemical_symbols()) == Counter({"C": 96, "H": 16}))
         b6 = read(_jpath(run, "B6__A", "start.extxyz"))
-        ck("B6: 흡착 Li 8 = C 144 / 18 · 맨 위", Counter(b6.get_chemical_symbols()) == Counter({"C": 144, "Li": 8}) and all(
+        ck("B6: 흡착 Li 16 = C 288 / 18 · 맨 위 (상한 20 · √3 셀 16)", Counter(b6.get_chemical_symbols()) == Counter({"C": 288, "Li": 16}) and all(
             s != "Li" or z > b6.get_positions()[:, 2].max() - 0.01 for s, z in zip(b6.get_chemical_symbols(), b6.get_positions()[:, 2])))
         ck("B1 Li 바깥 A = Li₂₀P₄S₁₈Cl₄ (전하 0 · se_sym_slab.build_slab n_layers=2)", Counter(read(_jpath(run, "B1l__A", "start.extxyz")).get_chemical_symbols()) == Counter(B1L_A_SE))
         ck("next_jobs: 다음 = P1 (고립 · γ) 먼저 · 값 없는 id 만", ready and all(js[r]["phase"] == "P1" for r in ready[:5]), ready[:5])
+        i6 = [i for i, x in enumerate(ready) if _is_b6(x)]
+        ck("큐 순서 (덧붙임 5 ③): B6 잡 (고립 둘) 은 준비된 다른 잡 (γ 사다리 P1 포함) 뒤 맨 끝", ready[-2:] == ["B6__A", "B6__B"] and i6 == [len(ready) - 2, len(ready) - 1], ready[-4:])
         vr = verify(run)
         ck("verify: 파일 sha · 기본 모형 다시 만들기 바이트 같음", not vr["mismatch"] and vr["rebuilt_compared"] > 100, vr)
         open(_jpath(run, "B3__r11", "start.extxyz"), "a").write("\n")
@@ -3320,7 +3637,7 @@ def _selftest(quick=False):
                 continue
             m = j["meta"]
             if m.get("role") == "gamma":
-                E = -1.9 * m["N"] + 0.5 * m["area_A2"] / EV_A2_J * 2      # γ = 0.5 J/m² 정확히
+                E = -1.9 * m["N"] + (0.6 if m["facet"] == "100" else 0.5) * m["area_A2"] / EV_A2_J * 2      # γ = 0.5 J/m² 정확히 ((100) 만 0.6 — E2 짝 면 시험)
             elif m.get("role") == "A":
                 E = -100.0
             elif m.get("role") == "B":
@@ -3353,10 +3670,11 @@ def _selftest(quick=False):
         ck("⛔음성 G0 LPSCl: S 하나 3 Å 뗌 → PS₄ 깨짐 → INCOMPLETE", not ok_e1 and any("PS₄" in w for w in why), why)
         _synth_done(run, "E1__A", -100.0)
         e2b = read(_jpath(run, "E2__r00", "relaxed.extxyz")); x2 = e2b.get_positions(); s2 = e2b.get_chemical_symbols()
-        iH = [i for i, s in enumerate(s2) if s == "H"][0]; x2[iH, 2] -= 0.5; e2b.set_positions(x2)
+        iH = min((i for i, s in enumerate(s2) if s == "H"), key=lambda i: (x2[i, 2], i)); x2[iH, 2] -= 0.5; e2b.set_positions(x2)     # 바닥 H (C 아래) 를 더 아래로
         _synth_done(run, "E2__r00", -150.0, relaxed=e2b)
         ok_e2, why2 = g0(run, "E2__r00")
         ck("⛔음성 G10: C–H 1.59 Å → '가장자리 반응' INCOMPLETE", not ok_e2 and any("G10" in w for w in why2), why2)
+        _synth_done(run, "E2__r00", -150.0 - 0.30 * js["E2__r00"]["meta"]["area_A2"] / EV_A2_J)          # 되돌림 (판독 시험용)
         gl = gamma_ladder(run, "110")
         ck("G9 ①: 합성 γ = 0.5 J/m² 복원 · 가장 작은 수렴 N = 5 · E_bulk 기울기 −1.9", gl["status"] == "OK" and abs(gl["gamma_J_m2"]["5"] - 0.5) < 1e-6 and gl["N_conv"] == 5
            and abs(gl["E_bulk_eV"] + 1.9) < 1e-9, gl)
@@ -3369,6 +3687,17 @@ def _selftest(quick=False):
            and "gamstr__B3" in js, sorted(k for k in js if js[k]["phase"] == "P5")[:12])
         ck("파생 P5: 평균형 위치 = r11 (합성) 에서 두께 대조", js["thick__B3__bound"]["meta"]["registry"] == "r11")
         ck("두께 대조 B3: 상대 +2 단위 (샌드위치 5) · Li +4 층 (9) → 원자 = 5·32 + 9·15", js["thick__B3__bound"]["n_atoms"] == 5 * 32 + 9 * 15, js["thick__B3__bound"]["n_atoms"])
+        ck("두께 대조 B4 (덧붙임 5 ①): LiCl(110) 6 + 2 = 8 면 (64) · Li(110) 5 + 4 = 9 층 (81) → 145 · 단위 = (110) 면", js["thick__B4__A"]["n_atoms"] == 8 * 8
+           and js["thick__B4__B"]["n_atoms"] == 9 * 9 and js["thick__B4__bound"]["n_atoms"] == 145 and js["thick__B4__A"]["meta"]["partner"]["units"] == 8
+           and THICK_UNITS["B4"] == B4_PLANES, (js["thick__B4__A"]["n_atoms"], js["thick__B4__bound"]["n_atoms"]))
+        b6ids = {k for k in js if js[k]["meta"].get("pair") == "B6" or js[k]["meta"].get("base_pair") == "B6"}
+        ck("_is_b6 = 실제 B6 잡 (메타 pair · base_pair = B6 — 고립 · 위치 9 · 두께 3 · G12 2 · 변형본 1) 과 정확히 같은 집합 · 다른 잡은 안 잡는다",
+           {k for k in js if _is_b6(k)} == b6ids and len(b6ids) == 17, sorted({k for k in js if _is_b6(k)} ^ b6ids))
+        g2m = js.get("gamstr__E2", {}).get("meta", {})
+        ck("γLi 짝 (덧붙임 5 ④): gamstr__E2 = Li(100) 면 · 포아송 키 Li100__E2 · (100) 사다리 N_conv 7 에 묶임 · Li(110) 변형본 아님",
+           g2m.get("facet") == "100" and g2m.get("poisson_key") == "Li100__E2" and js["gamstr__E2"]["deps"] == ["gam100__N07"] and g2m.get("N") == 7, g2m)
+        spE = spacings(run, plan)["Li100__E2"]["E_bulk_per_atom_eV"]
+        _synth_done(run, "gamstr__E2", g2m["N"] * spE + 2 * g2m["area_A2"] * 0.65 / EV_A2_J)          # 변형본 γ = 0.65 (E2 짝 면 시험)
         for k in [k for k in js if "__rigid_r" in k]:
             ds = np.array(B1_D_SCAN); _synth_done(run, k, list(5.0 * (ds - 2.4) ** 2 - 160.0))
         next_jobs(run)
@@ -3389,8 +3718,32 @@ def _selftest(quick=False):
         ck("status: B1 고립 G0 실패 → '강체 훑기 막힘' 줄", any("B1l 강체 훑기 막힘" in x for x in status(run)), status(run)[-2:])
         _synth_done(run, "B1l__A", -100.0)
         res = readout(run)
-        ck("판독: 13 쌍 · γ 세 면 · UMA 표지 · B3 θ (γ 변형본 없으면 무변형)", len(res["pairs"]) == 13 and set(res["gamma"]) == {"110", "100", "111"}
-           and "보고값" in res["label"] and res["pairs"]["B3"]["judgement_U"]["theta_eff_deg"] is not None, res["pairs"]["B3"].get("judgement_U"))
+        ck("판독: 12 쌍 (B5ctl 없음) · γ 세 면 · UMA 표지 · B3 θ (γ 변형본 없으면 무변형 (110) 0.5)", len(res["pairs"]) == 12 and "B5ctl" not in res["pairs"]
+           and set(res["gamma"]) == {"110", "100", "111"} and "보고값" in res["label"] and res["pairs"]["B3"]["judgement_U"]["theta_eff_deg"] is not None
+           and abs(res["pairs"]["B3"]["gamma_pair"]["unstrained_same_facet_J_m2"] - 0.5) < 1e-6, res["pairs"]["B3"].get("judgement_U"))
+        rE2 = res["pairs"]["E2"]; gpE = rE2["gamma_pair"]; jE = rE2["judgement_U"]
+        ck("판독 E2 (덧붙임 5 ④): W 조립 (9 점 평균 0.34) · γ 짝 = (100) 변형본 0.65 · 무변형 같은 면 = (100) 0.6 · θ = arccos(W/γ − 1) 로 그 γ · 면 표지",
+           abs(rE2["selection"]["mean"] - 0.34) < 1e-9 and rE2["geometry"]["facet"] == "100" and abs(gpE["strained_same_F_J_m2"] - 0.65) < 1e-6
+           and abs(gpE["unstrained_same_facet_J_m2"] - 0.6) < 1e-6 and gpE["used"] == "변형본" and abs(jE["theta_eff_deg"] - math.degrees(math.acos(0.34 / 0.65 - 1))) < 1e-6
+           and rE2["label_face"] == E2_LABEL, (gpE, jE))
+        ck("판독 (덧붙임 5): B4 면 표지 · B6 'U 단계만' (값 줄 · §10 고르기 'D 위치 아님') · B5 면 대조 라벨 · 한계 · B5ctl 계산 안 함 · 한 줄",
+           res["pairs"]["B4"]["label_face"] == B4_LABEL and res["pairs"]["B6"]["stage"] == B6_STAGE and "D 위치 아님" in res["pairs"]["B6"]["selection"]["D_stage"]
+           and "D_stage" not in res["pairs"]["B5"]["selection"] and res["pairs"]["B5"]["facet_control"] == {"pair": "B5ctl", "status": B5CTL_LABEL, "limit": B5CTL_LIMIT}
+           and res["not_computed"]["B5ctl"]["limit"] == B5CTL_LIMIT and res["not_computed"]["B5ctl"]["status"].startswith(B5CTL_LABEL)
+           and res["addendum5"]["line"] == A5_LINE and res["addendum5"]["sha256"] == ADDENDUM5_SHA256 and "stage" not in res["pairs"]["B5"], res["pairs"]["B6"].get("stage"))
+        argv0 = sys.argv
+        bo = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(bo):
+                sys.argv = ["agc_li.py", "--readout", run]
+                rc_r = main()
+        finally:
+            sys.argv = argv0
+        lines_r = bo.getvalue().splitlines()
+        ck("--readout (CLI): B6 줄에 'U 단계만' · B4 · E2 줄에 면 표지 · B5 아래 면 대조 줄 (한계) · B5ctl 줄 · 덧붙임 5 한 줄 (값이 없는 줄에도 표지)",
+           rc_r == 0 and any(x.startswith("  B6:") and B6_STAGE in x for x in lines_r) and any(x.startswith("  B4:") and B4_LABEL in x for x in lines_r)
+           and any(x.startswith("  E2:") and E2_LABEL in x for x in lines_r) and any(x.startswith("    면 대조 B5ctl") and B5CTL_LIMIT in x for x in lines_r)
+           and any(x.startswith("  B5ctl:") for x in lines_r) and any(A5_LINE in x for x in lines_r), lines_r[-6:])
     # ⑧ 덧붙임 2 — B8a (규칙 (a) · 바탕 (110) · 면 조성 · 정합 판정 두 갈래 · NP 불변 · 덧붙이기 · 큐 순서 · 막힘 격리 · 파생 · 판독 · 대조)
     from collections import Counter
     OLD14 = "14bd1d4e2cac474f7436a2200fe1bdd3ba622b316531cf42fe09b8398bafc551"
@@ -3519,14 +3872,14 @@ def _selftest(quick=False):
         except SlabError as e:
             bad = "계획" in str(e)
         ck("⛔음성 덧붙이기: 계획 (plan.json) 이 없으면 거부", bad)
-        plan = make_plan(run, None, allow_provisional=True)
+        plan = make_plan(run, None, allow_provisional=True, test_lattice=LT)
         psha = _sha(os.path.join(run, "plan.json"))
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             run_job(run, "P0__poisson", calc_kind="lj", device="cpu", progress_s=0.0)
         rp0 = load_raw(run, "P0__poisson")
-        ck("run_job P0__poisson (LJ): 포아송 표 12 키 × 7 점 원자료 (옛 판은 'sp' 종류라 단일점 하나 · build_base KeyError)", json.load(open(_jpath(run, "P0__poisson", "job.json")))["kind"] == "poisson"
-           and len(rp0.get("scans", {})) == 12 and all(len(v["E_per_atom_eV"]) == 7 for v in rp0["scans"].values()), sorted(rp0))
+        ck("run_job P0__poisson (LJ): 포아송 표 11 키 × 7 점 원자료 (옛 판은 'sp' 종류라 단일점 하나 · build_base KeyError)", json.load(open(_jpath(run, "P0__poisson", "job.json")))["kind"] == "poisson"
+           and len(rp0.get("scans", {})) == 11 and all(len(v["E_per_atom_eV"]) == 7 for v in rp0["scans"].values()), sorted(rp0))
         os.remove(_jpath(run, "P0__poisson", "raw_result.json"))
         sb = s0b_inputs(os.path.join(T, "s0b"), "/x", LIDIR)
         phb = sb["phases"]["Li3Ag"]; Vb = abs(np.linalg.det(np.array(phb["ref_cell_A"])))
@@ -3535,7 +3888,7 @@ def _selftest(quick=False):
         s0bl = os.path.join(T, "s0b_lattice.json")
         _jdump(s0_collect(os.path.join(T, "s0b"), "s0b"), s0bl)
         pbd = append_b8a(run, s0bl, LIDIR, dry_run=True, allow_provisional=True)
-        ck("덧붙이기 미리 보기: 아무것도 안 쓴다 · 부정합 (≈ −6.3 %) · 위치 9", not os.path.exists(os.path.join(run, "plan_b8a.json")) and not os.path.exists(_jpath(run, B8A_P0))
+        ck("덧붙이기 미리 보기: 아무것도 안 쓴다 · 부정합 (시험 격자 ≈ −3.2 %) · 위치 9", not os.path.exists(os.path.join(run, "plan_b8a.json")) and not os.path.exists(_jpath(run, B8A_P0))
            and pbd["coherence"]["branch"] == "incoherent" and pbd["pair"]["n_registry"] == 9, pbd["coherence"])
         try:
             append_b8a(run, s0bl, LIDIR); bad = False
@@ -3551,9 +3904,9 @@ def _selftest(quick=False):
         pb = append_b8a(run, s0bl, LIDIR, allow_provisional=True)
         ck("덧붙이기: plan_b8a.json + 잡 P0__poisson_B8a 하나 · plan.json 바이트 그대로 · 다른 잡 그대로", _sha(os.path.join(run, "plan.json")) == psha
            and sorted(j["id"] for j in all_jobs(run)) == ["P0__eos_Li15Ag", "P0__poisson", B8A_P0] and pb["plan_sha256"] == psha)
-        ck("덧붙이기 기록: 부정합 · 이유 · 규칙 (a) · §3 셀 (지수 8 · Li 층당 27) · 원자 128 + 135 · 9 점 · d₀ 2.43", pb["coherence"]["branch"] == "incoherent"
-           and "> 1 %" in pb["coherence"]["why"] and pb["rule_a"]["pass"] and pb["pair"]["partner_index"] == 8 and pb["pair"]["Li_per_layer"] == 27
-           and pb["pair"]["n_A"] == 128 and pb["pair"]["n_B"] == 135 and pb["pair"]["n_registry"] == 9 and pb["pair"]["d0_A"] == 2.43, pb["pair"])
+        ck("덧붙이기 기록 (시험 격자): 부정합 · 이유 · 규칙 (a) · §3 셀 (지수 8 · Li 층당 30) · 원자 128 + 150 · 9 점 · d₀ 2.43", pb["coherence"]["branch"] == "incoherent"
+           and "> 1 %" in pb["coherence"]["why"] and pb["rule_a"]["pass"] and pb["pair"]["partner_index"] == 8 and pb["pair"]["Li_per_layer"] == 30
+           and pb["pair"]["n_A"] == 128 and pb["pair"]["n_B"] == 150 and pb["pair"]["n_registry"] == 9 and pb["pair"]["d0_A"] == 2.43, pb["pair"])
         try:
             append_b8a(run, s0bl, LIDIR, allow_provisional=True); bad = False
         except SlabError as e:
@@ -3575,13 +3928,13 @@ def _selftest(quick=False):
         A8 = read(_jpath(run, "B8a__A", "start.extxyz")); z8 = np.round(A8.get_positions()[:, 2], 3); sy8 = np.array(A8.get_chemical_symbols())
         pl8 = [Counter(sy8[z8 == z_].tolist()) for z_ in sorted(set(z8.tolist()))]
         m8 = js["B8a__r11"]["meta"]
-        ck("B8a 모형: A = 4 면 × (Li 24 · Ag 8) · 면 간격 a₃/√2 · A 아래 절반 고정 (64) · B = Li 5 층 × 27 · 뒤 2 층 면내 고정 · d₀ 2.43 · 진공 ≥ 15",
+        ck("B8a 모형: A = 4 면 × (Li 24 · Ag 8) · 면 간격 a₃/√2 · A 아래 절반 고정 (64) · B = Li 5 층 × 30 · 뒤 2 층 면내 고정 (60) · d₀ 2.43 · 진공 ≥ 15",
            pl8 == [Counter({"Li": 24, "Ag": 8})] * 4 and np.allclose(np.diff(sorted(set(z8.tolist()))), pb["lattice_b8a"]["a_Li3Ag_bcc"] / math.sqrt(2), atol=2e-3)
-           and len(m8["fixed"]) == 64 and m8["n_B"] == 135 and len(m8["lateral"]) == 54 and m8["box"]["d0_A"] == 2.43 and m8["box"]["vacuum_bound_A"] >= 15.0
+           and len(m8["fixed"]) == 64 and m8["n_B"] == 150 and len(m8["lateral"]) == 60 and m8["box"]["d0_A"] == 2.43 and m8["box"]["vacuum_bound_A"] >= 15.0
            and m8["coherence"]["branch"] == "incoherent", (pl8, len(m8["fixed"]), len(m8["lateral"])))
         # 막힘 격리 — 따로 RUN 에서 B8a 포아송 곡률 ≤ 0 → B8a 만 멈춘다 (다른 쌍 그대로 · 예외 없음 · stderr 없음)
         run2 = os.path.join(T, "run2")
-        make_plan(run2, None, allow_provisional=True)
+        make_plan(run2, None, allow_provisional=True, test_lattice=LT)
         append_b8a(run2, s0bl, LIDIR, allow_provisional=True)
         _jdump({"job": B8A_P0, "kind": "poisson", "scans": {"Li110__B8a": {"lams": lam8, "E_per_atom_eV": [-10 * (l - 1.0) ** 2 for l in lam8]}}}, _jpath(run2, B8A_P0, "raw_result.json"))
         eb = io.StringIO()
@@ -3608,18 +3961,30 @@ def _selftest(quick=False):
                 _synth_done(run, jid, -1.9 * m["N"] + 0.5 * m["area_A2"] / EV_A2_J * 2)
         nb3 = next_jobs(run)
         js = {j["id"]: j for j in all_jobs(run)}
-        ck("B8a 파생: 평균형 위치 (r11) 두께 대조 3 (Li₃Ag 6 면 + Li 9 층 = 192 + 243) · γLi 변형본 1 (B8a 의 F · 포아송 키 Li110__B8a)",
+        ck("B8a 파생: 평균형 위치 (r11) 두께 대조 3 (Li₃Ag 6 면 + Li 9 층 = 192 + 270) · γLi 변형본 1 (B8a 의 F · 포아송 키 Li110__B8a)",
            all(f"thick__B8a__{r}" in js for r in ("A", "B", "bound")) and js["thick__B8a__bound"]["meta"]["registry"] == "r11"
-           and js["thick__B8a__bound"]["n_atoms"] == 192 + 243 and js.get("gamstr__B8a", {}).get("meta", {}).get("poisson_key") == "Li110__B8a", sorted(k for k in js if "B8a" in k and "__r" not in k))
+           and js["thick__B8a__bound"]["n_atoms"] == 192 + 270 and js.get("gamstr__B8a", {}).get("meta", {}).get("poisson_key") == "Li110__B8a", sorted(k for k in js if "B8a" in k and "__r" not in k))
         b8_ready = [i for i, x in enumerate(nb3) if _is_b8a(x)]
-        ck("큐 순서 (파생 뒤): B8a 잡은 준비된 다른 쌍 잡 뒤에만", b8_ready and min(b8_ready) > max(i for i, x in enumerate(nb3) if not _is_b8a(x)), nb3[-4:])
+        b6_ready = [i for i, x in enumerate(nb3) if _is_b6(x)]
+        rest = [i for i, x in enumerate(nb3) if not (_is_b8a(x) or _is_b6(x))]
+        ck("큐 순서 (파생 뒤): B8a 잡은 준비된 다른 쌍 잡 뒤 · B6 잡 (덧붙임 5 ③) 은 그 B8a 뒤 맨 끝", b8_ready and b6_ready and rest
+           and min(b8_ready) > max(rest) and min(b6_ready) > max(b8_ready) and max(b6_ready) == len(nb3) - 1, nb3[-6:])
+        bo8 = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(bo8):
+                sys.argv = ["agc_li.py", "--readout", run]
+                main()
+        finally:
+            sys.argv = argv0
+        ck("--readout (CLI): B6 값이 아직 없어도 줄에 'U 단계만' (늘) · 판독 기록에도 stage", any(x.startswith("  B6: 유효 위치 없음") and B6_STAGE in x for x in bo8.getvalue().splitlines())
+           and readout(run)["pairs"]["B6"]["stage"] == B6_STAGE, [x for x in bo8.getvalue().splitlines() if x.startswith("  B6")])
         res8 = readout(run)["pairs"]["B8a"]
         sel8 = res8["selection"]
         ck("판독 B8a (부정합): 9 점 평균 0.34 (합성) · 덧점 없음 · W_rep = 평균 · 갈래 기록", abs(sel8["mean"] - 0.34) < 1e-9 and "bccx" not in res8["points"]
            and abs(res8["judgement_U"]["W_rep_J_m2"] - 0.34) < 1e-9 and res8["coherence"]["branch"] == "incoherent", sel8)
         ck("status: B8a 줄 (부정합 · 잡 끝/전체 · 값 없음)", any(x.startswith("B8a: 덧붙임 2 · 부정합") for x in status(run)) and all("eV" not in x and "J/m" not in x for x in status(run)))
         vr8 = verify(run)
-        ck("verify: 다른 쌍 + B8a 기본 모형을 다시 만들어 바이트 같음 (B8a 11 포함)", not vr8["mismatch"] and vr8["rebuilt_compared"] >= 145 + 11, vr8)
+        ck("verify: 다른 쌍 + B8a 기본 모형을 다시 만들어 바이트 같음 (B8a 11 포함 · B5ctl 없음 134 + 11)", not vr8["mismatch"] and vr8["rebuilt_compared"] == 134 + 11, vr8)
         open(_jpath(run, "B8a__r11", "start.extxyz"), "a").write("\n")
         ck("⛔음성 verify: B8a 모형 하나 손대면 잡힌다", any("B8a__r11" in x for x in verify(run)["mismatch"]))
         pbj = json.load(open(os.path.join(run, "plan_b8a.json"), encoding="utf-8"))
@@ -4030,6 +4395,114 @@ def _selftest(quick=False):
            M6["schema"] == SCHEMA_LAT_B and M6["merged"]["phase_source"] == {"Li3Ag": "s0br"} and S8m["a_Li3Ag_bcc"] == rl6["phases"]["Li3Ag"]["a_bcc_A"]
            and abs(S8m["li3ag_scale"] ** 3 * Vp / rl6["phases"]["Li3Ag"]["V0_A3"] - 1) < 1e-9 and per_ok and M6["li3ag"] == l6["li3ag"], (S8m.get("li3ag_scale"), per_ok))
         ck("⛔음성 덧붙임 4 결정 proposed → 합친 S0b 격자 읽기 (load_s0b_lattice) 거부", _patched("decision_states", prop4, lambda: load_s0b_lattice(m6), "active"))
+    # ⑩ 덧붙임 5 — 결속 (파일 · 결정 · 원장) · 문구 대조 · 계획 거부 · _plan 거부 (지문 · 쌍) · B4 판 (LiCl(110)) 음성 · E2 초격자 (일반 꼴) · B6 큐 순서 · _is_b6
+    txt5 = open(os.path.join(REPO, ADDENDUM5_FILE), encoding="utf-8").read()
+    ck("덧붙임 5 결속: 파일 sha256 · 결정 active · 원장 항목 addendum_sha256 = 결속", check_addendum5() == ADDENDUM5_SHA256)
+    for ok, phrase in ADDENDUM5_TEXT_CHECKS:
+        ck(f"상수 ↔ 덧붙임 5 문구 '{phrase[:40]}'", ok and phrase in txt5, phrase)
+    bad5 = txt5.replace("라벨 'Li(100) — 다른 쌍은 Li(110)'", "라벨 'Li(100)'")
+    ck("⛔음성 덧붙임 5 문구 대조: E2 라벨 문구가 바뀌면 그 대조만 빨강", addendum5_text_problems(txt5) == []
+       and addendum5_text_problems(bad5) == ["라벨 'Li(100) — 다른 쌍은 Li(110)' (B1 과 같은 표지)"], addendum5_text_problems(bad5))
+    led = json.load(open(os.path.join(REPO, "db", "governance", "decisions.json"), encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as T:
+        os.makedirs(os.path.join(T, "db", "properties")); os.makedirs(os.path.join(T, "db", "governance"))
+
+        def _led(**upd):
+            d_ = json.loads(json.dumps(led))
+            for e_ in (d_["decisions"] if isinstance(d_, dict) else d_):
+                if e_.get("id") == ADDENDUM5_DECISION:
+                    e_.update(upd)
+            return d_
+        for nm, body, ledger, word in (("덧붙임 파일 한 글자 바뀜 (상한 10 → 21)", txt5.replace("10 → 20", "10 → 21", 1), _led(), "비준 판"),
+                                       ("결정 proposed (원장을 고친 임시 복사본)", txt5, _led(decision_state="proposed"), "active"),
+                                       ("원장 항목의 addendum_sha256 이 다른 판 (원장 임시 복사본)", txt5, _led(addendum_sha256="0" * 64), "다른 판"),
+                                       ("같은 파일 · 원장 그대로 (대조군 — 받아야 한다)", txt5, _led(), None)):
+            open(os.path.join(T, ADDENDUM5_FILE), "w", encoding="utf-8").write(body)
+            _jdump(ledger, os.path.join(T, "db", "governance", "decisions.json"))
+            if word is None:
+                ck(f"덧붙임 5 결속 (임시 저장소): {nm}", check_addendum5(T) == ADDENDUM5_SHA256)
+            else:
+                ck(f"⛔음성 덧붙임 5 결속: {nm} → 거부", _refuse(lambda: check_addendum5(T), word))
+    prop5 = lambda ids, repo=REPO: {i: ("proposed" if i == ADDENDUM5_DECISION else "active") for i in ids}     # noqa: E731
+    with tempfile.TemporaryDirectory() as T:
+        r10 = os.path.join(T, "run")
+        ck("⛔음성 계획: 덧붙임 5 결정 proposed → make_plan 거부 · 계획 안 씀", _patched("decision_states", prop5,
+           lambda: make_plan(r10, None, allow_provisional=True, test_lattice=LT), "active") and not os.path.exists(os.path.join(r10, "plan.json")))
+        ck("⛔음성 계획: 덧붙임 5 지문 (도구 상수) 이 파일과 다름 → make_plan 거부 · 계획 안 씀", _patched("ADDENDUM5_SHA256", "0" * 64,
+           lambda: make_plan(r10, None, allow_provisional=True, test_lattice=LT), "비준 판") and not os.path.exists(os.path.join(r10, "plan.json")))
+        make_plan(r10, None, allow_provisional=True, test_lattice=LT)
+        pj10 = open(os.path.join(r10, "plan.json"), encoding="utf-8").read()
+        for nm, mut, word in (("덧붙임 5 지문이 없음 (덧붙임 5 전 계획)", lambda d_: d_.pop("addendum5_sha256"), "덧붙임 5 지문"),
+                              ("덧붙임 5 지문이 다름", lambda d_: d_.update(addendum5_sha256="0" * 64), "덧붙임 5 지문"),
+                              ("쌍에 B5ctl 이 있음 (덧붙임 5 ② 앞 계획)", lambda d_: d_["pairs"].update(B5ctl=dict(d_["pairs"]["B5"])), "B5ctl"),
+                              ("쌍 하나가 빠짐 (B6)", lambda d_: d_["pairs"].pop("B6"), "도구 쌍")):
+            d_ = json.loads(pj10); mut(d_); _jdump(d_, os.path.join(r10, "plan.json"))
+            ck(f"⛔음성 _plan: {nm} → 거부 (next_jobs 도 계획을 안 받는다)", _refuse(lambda: _plan(r10), word) and _refuse(lambda: next_jobs(r10), word))
+        open(os.path.join(r10, "plan.json"), "w", encoding="utf-8").write(pj10)
+        ck("_plan: 되돌린 계획은 받는다 · 다음 잡 P0 둘", _plan(r10)["addendum5_sha256"] == ADDENDUM5_SHA256 and next_jobs(r10) == ["P0__eos_Li15Ag", "P0__poisson"])
+    # B4 판 음성 — 면 화학량론 검사 호출 · 주기 틀 (LiCl(100) 틀이면 거부)
+    gB4T = pair_geometry("B4", LT)
+    _lp = _G["licl110_period"]
+
+    def _polar(a):
+        per_ = dict(_lp(a)); z_, at_ = per_["planes"][0]
+        per_["planes"] = [(z_, [("Li", f_) for _s, f_ in at_])]
+        return per_
+    ck("⛔음성 B4 판: 면마다 LiCl 이 아닌 주기 (Cl → Li 장난감) → partner_slab 이 면 화학량론 (plane_stoich_check) 에서 거부",
+       _patched("licl110_period", _polar, lambda: partner_slab("B4", gB4T, LT), "화학량론"))
+    ck("⛔음성 B4 주기: 법선 (001) · 옛 LiCl(100) 면내 틀로 바꾸면 licl110_period 가 거부 (rect(a, a/√2) · d₁₁₀ · 면 하나)",
+       _patched("LICL110", ((0, 0, 1), (0.5, 0.5, 0.0), (-0.5, 0.5, 0.0)), lambda: licl110_period(5.0), "rect(a, a/√2)"))
+    ck("⛔음성 B4 판: 맞춤 셀과 다른 면내 셀 (cell2 를 손댐) → 거부", _refuse(lambda: partner_slab("B4", dict(gB4T, cell2=np.asarray(gB4T["cell2"]) * 1.01), LT), "맞춤 셀과 다르다"))
+    try:
+        pick_row("B5ctl", LT); bad = False
+    except SlabError as e:
+        bad = B5CTL_LABEL in str(e)
+    ck("⛔음성 덧붙임 5 표에 B5ctl 이 없다 → pick_row 거부 (라벨) · 모르는 표 이름 거부 · 쌍 기하도 '모르는 쌍'", bad and _refuse(lambda: match_table(LT, table="x"), "모른다")
+       and _refuse(lambda: _pair_geometry("B5ctl", LT), "모르는 쌍"))
+
+    # E2 초격자 — 원시 가장자리 칸 × 정수 행렬 (일반 꼴) ↔ 직접 만든 직사각 판 (옛 경로) · 시트/사슬 id · 감김 · 쌓임
+    def _edge_set(sym, pos, lid, cell2):
+        C2 = np.asarray(cell2, float)
+        fr = np.linalg.solve(C2.T, np.asarray(pos)[:, :2].T).T
+        fr = np.round(fr - np.floor(fr + 1e-9), 6) % 1.0
+        return Counter((s, float(f[0]), float(f[1]), round(float(p[2]), 6), tuple(l_)) for s, f, p, l_ in zip(sym, fr, pos, lid))
+    for nm, L_, tab in (("덧붙임 5 E2 (시험 격자 · Li(100) · 원시 칸 × 4)", LT, "a5"), ("사전등록 E2 (잠정 격자 · Li(110) · 원시 칸 × 2 — 옛 경로의 판)", L0, "prereg")):
+        r_, P_, _Lf = pick_match("E2", L_, tab)
+        Vr_ = r_["_Vr"]; K_ = B.int_matrix(P_, Vr_, "E2")
+        g_ = {"P": P_, "Vr": Vr_, "M_P": K_.T, "cell2": Vr_.T}
+        A_, m_, _k = partner_slab("E2", g_, L_)
+        n_ = int(round(abs(np.linalg.det(K_))))
+        sym_d, pos_d, rc_d, lid_d = zigzag_edge(L_["a_C"], n_, "AB", 3, d=L_["d_gr"])
+        same_lat = round(abs(np.linalg.det(B.int_matrix(rc_d.T, Vr_, "E2 직사각")))) == 1
+        fr_ = np.linalg.solve(np.asarray(g_["cell2"]).T, A_.get_positions()[:, :2].T).T
+        ck(f"E2 초격자 {nm}: 원자 {len(A_)} = {n_} × 28 · 직접 만든 직사각 판과 같은 자리 (원소 · 셀 분수 · z · 시트/사슬 id) · 셀 안 감김 · 메타 지수",
+           same_lat and len(A_) == 28 * n_ and _edge_set(A_.get_chemical_symbols(), A_.get_positions(), m_["layer_id"], g_["cell2"]) == _edge_set(sym_d, pos_d, lid_d, g_["cell2"])
+           and (fr_ > -1e-9).all() and (fr_ < 1 - 1e-9).all() and m_["supercell_index"] == n_ and E2_LABEL in m_["term"], (nm, len(A_), n_))
+    a_c, d_c = LT["a_C"], LT["d_gr"]
+    Msh = np.array([[2, 0], [1, 2]])
+    sym_s, pos_s, c2_s, lid_s = edge_supercell(a_c, "AB", 3, Msh, d=d_c)
+    sym_1, pos_1, rc_1, lid_1 = zigzag_edge(a_c, 1, "AB", 3, d=d_c)
+    prim = lambda sy, ps, li: Counter((s, round(float(p[0]) % a_c, 6) % round(a_c, 6), round(float(p[1]) % (2 * d_c), 6) % round(2 * d_c, 6), round(float(p[2]), 6), tuple(l_))   # noqa: E731
+                                      for s, p, l_ in zip(sy, ps, li))
+    frs = np.linalg.solve(np.asarray(c2_s).T, pos_s[:, :2].T).T
+    ck("E2 초격자 (기운 정수 행렬 [[2,0],[1,2]]): 원자 4 × 28 · 원시 격자로 접으면 원시 칸의 자리가 4 번씩 (빠짐 · 겹침 없음) · 셀 안 감김 · 면내 셀 = M·원시",
+       len(sym_s) == 4 * 28 and prim(sym_s, pos_s, lid_s) == Counter({k: 4 * v for k, v in prim(sym_1, pos_1, lid_1).items()})
+       and (frs > -1e-9).all() and (frs < 1 - 1e-9).all() and np.allclose(c2_s, Msh @ rc_1), len(sym_s))
+    gE = pair_geometry("E2", LT)
+    for nm, gx, word in (("맞춤 상대 격자가 원시 가장자리 칸이 아님 (2a × 2d)", dict(gE, P=rect(2 * a_c, 2 * d_c)), "원시 가장자리 칸"),
+                         ("면내 셀이 초격자와 다름 (cell2 를 손댐)", dict(gE, cell2=np.asarray(gE["cell2"]) * 1.01), "맞춤 셀과 다르다")):
+        ck(f"⛔음성 E2 판: {nm} → 거부", _refuse(lambda: partner_slab("E2", gx, LT), word))
+    # B6 큐 — _is_b6 (실제 잡 id 문법) · 합성 ready 목록 정렬
+    pos6 = ["B6__A", "B6__B", "B6__r00", "B6__r22", "thick__B6__A", "thick__B6__B", "thick__B6__bound", "gamstr__B6", "g12__B6__A2", "g12__B6__B2"]
+    neg6 = ["B5__A", "B5__r00", "B8a__A", "B8b__r00", "thick__B5__bound", "gamstr__B7", "g11__E1__A", "gam110__N05", "P0__poisson", "P0__poisson_B8a",
+            "B60__A", "xB6__r00", "B6x__A", "thick__B66__A", "gamstr__B6b", "B1s__rigid_r00"]
+    ck("_is_b6: B6 잡 id 꼴 (고립 · 위치 · 두께 · 변형본 · G12) 만 · 다른 쌍 · P0 · γ · 'B60' · 'xB6' · 'B6x' 꼴은 아니다", all(_is_b6(x) for x in pos6)
+       and not any(_is_b6(x) for x in neg6), [x for x in pos6 if not _is_b6(x)] + [x for x in neg6 if _is_b6(x)])
+    synth = [{"id": i_, "phase": ph_} for i_, ph_ in (("B6__A", "P1"), ("B8a__A", "P1"), ("B3__A", "P1"), ("gamstr__B6", "P5"), ("thick__B8a__A", "P5"),
+                                                    ("thick__B3__A", "P5"), ("P0__poisson_B8a", "P0"), ("g12__B6__A2", "P5"), ("gam110__N05", "P1"), ("B6__r00", "P2"))]
+    order = [j["id"] for j in sorted(synth, key=_queue_key)]
+    ck("큐 정렬 (합성 ready 목록 · 덧붙임 5 ③): 다른 쌍 (상 순서) → B8a → B6 맨 뒤", order == ["B3__A", "gam110__N05", "thick__B3__A", "P0__poisson_B8a", "B8a__A",
+                                                                                   "thick__B8a__A", "B6__A", "B6__r00", "g12__B6__A2", "gamstr__B6"], order)
     print(f"{'✅' if n_bad == 0 else '⛔'} agc_li selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 
@@ -4137,19 +4610,20 @@ def main():
         return 0
     if a.match:
         L = load_lattice(a.lattice, allow_provisional=a.lattice is None)
-        rows = match_table(L)
+        rows = match_table(L)                                     # 덧붙임 5 판 (B4 LiCl(110) · B6 상한 20 · E2 Li(100) · B5ctl 계획 밖 라벨)
         for k, v in rows.items():
             print(f"  {k}: " + (f"셀 {v['cell_A']} · {v['area_A2']} Å² · Li({v['Li_facet']}) 층당 {v['Li_per_layer']} · 주 변형 {v['eps_Li_principal_pct']} % · 면적 {v['area_strain_pct']} % · Λ {v['Lambda_area_A2']} Å²"
-                                if v.get("cell_A") else v.get("why")))
-        d = compare_prereg_table(rows)
-        print(f"사전등록 §3 표와 다른 칸: {d if d else '없음'} (격자 출처 {L['source']}) — S0 격자에서는 달라도 된다 (§3: 둘 다 적고 새 셀)")
+                                if v.get("cell_A") else (v.get("label") or v.get("why"))) + (f" · [{v['prereg_pair']}]" if v.get("prereg_pair") else ""))
+        d = compare_prereg_table(rows, want_table=prereg_table_for("a5"))
+        print(f"사전등록 §3 표와 다른 칸 (덧붙임 5 판 — B4 는 사전등록 '대체 LiCl(110)' 행과 · E2 Li(100) · B5ctl 은 견줄 행 없음): {d if d else '없음'} "
+              f"(격자 출처 {L['source']}) — S0 격자에서는 달라도 된다 (§3: 둘 다 적고 새 셀)")
         return 0
     if a.plan:
         if not a.lattice:
             ap.error("--plan 에는 --lattice (S0 격자 JSON)")
         p = make_plan(a.plan, a.lattice)
         print(f"계획 → {a.plan}/plan.json · 쌍 {len(p['pairs'])} · 포아송 {len(p['poisson'])} · P0 잡 2 · 격자 판 {str(p['lattice'].get('prereg_accept'))[:48]} · "
-              f"B8a 는 S0b 뒤 --append_b8a")
+              f"B8a 는 S0b 뒤 --append_b8a · 덧붙임 5 (B4 LiCl(110) · B5ctl 뺌 · B6 U 단계만 · 큐 맨 뒤 · E2 Li(100))")
         return 0
     if a.next_jobs:
         ids = next_jobs(a.next_jobs)
@@ -4170,11 +4644,17 @@ def main():
             _jdump(r, a.out)
         for k, v in r["pairs"].items():
             s = v.get("selection") or v.get("selection_rigid") or {}
+            tag = "".join(f" · {x}" for x in (v.get("label_face"), v.get("stage")) if x)          # 덧붙임 5 표지 — 늘 (값이 없어도)
             if s.get("n_valid"):
                 print(f"  {k}: W_U 평균 {s['mean']:.3f} · [{s['min']:.3f}, {s['max']:.3f}] J/m² · 유효 {s['n_valid']}/{s.get('n_grid', 9)} · 최대 {s['pick_max']} · 평균형 {s['pick_mean_type']}"
-                      + (f" · 최소 {s['pick_min']}" if s.get("pick_min") else ""))
+                      + (f" · 최소 {s['pick_min']}" if s.get("pick_min") else "") + tag)
             else:
-                print(f"  {k}: 유효 위치 없음")
+                print(f"  {k}: 유효 위치 없음{tag}")
+            if v.get("facet_control"):
+                print(f"    면 대조 {v['facet_control']['pair']}: {v['facet_control']['status']} — {v['facet_control']['limit']}")
+        for k, v in (r.get("not_computed") or {}).items():
+            print(f"  {k}: {v['status']} — {v['limit']}")
+        print(f"덧붙임 5 — {r['addendum5']['line']}")
         print(f"UMA 표지 — {r['label']}" + (f" → {a.out}" if a.out else ""))
         return 0
     ap.error("명령이 없다 — --selftest · --s0_inputs · --s0_collect · --s0b_inputs · --s0b_collect · --s0_recenter · --s0r_collect · --s0br_collect · --s0_merge · "

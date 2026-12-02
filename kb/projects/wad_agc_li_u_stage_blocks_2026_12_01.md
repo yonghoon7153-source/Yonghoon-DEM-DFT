@@ -3,7 +3,7 @@ title: W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia �
 date: 2026-12-01
 updated: 2026-12-02
 tags: [wad, agc-li, uma, u-stage, s0-eos, s0b, s0r, addendum4, b8a, paste-blocks, gabia, kgy]
-status: 도구 덧붙임 4 판 (결과 전 · W 0 건) · 지금 = kgy 블록 S0r (S0b 끝을 기다림) · gabia 블록 1 (새 판) · 나중 = (합친 S0 격자 PASS 뒤) gabia 블록 2 (큐 wad_u) · (S0b 격자 뒤) gabia B8a 덧붙이기 블록
+status: 도구 덧붙임 5 판 (결과 전 · W 0 건) · 지금 = kgy 블록 S0r (S0b 끝을 기다림) · gabia 블록 1 (새 판) · 나중 = (합친 S0 격자 PASS 뒤) gabia 블록 2 (큐 wad_u) · (S0b 격자 뒤) gabia B8a 덧붙이기 블록
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -19,6 +19,8 @@ evidenceScope: single-source
 `db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json` (덧붙임 1 · 2) · 결정 `D-2026-12-01-wad-agc-li-interfaces-prereg` · `-amend3` ·
 `D-2026-12-01-wad-agc-li-prereg-addendum1` · `-addendum2` · 공존 예외 `D-2026-12-01-gabia-uma-coexist-bsite-wad-u` (전부 active — 러너 · 도구가 원장에서 다시 본다).
 **결과 전** — 이 노트 · 블록 · 감시 화면 · 큐 로그에는 W · 에너지 · γLi 가 없다. 값은 잡 원자료 (`jobs/*/raw_result.json`) 에만 있고 판독은 사용자가 부를 때 (`--readout`).
+
+> ⏩ **12-02 — 덧붙임 5 도구 반영 (지문 `d91bf64b909398ca…` · 깨기 `22656c7e8e241530…`)** — 결과 전 · W 0 건 · 기하만 · 덧붙임 5 (`db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json` `eb02e767…` · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum5` active · 덧붙임 · 사전등록 파일 · 원장은 안 고쳤다): B4 = LiCl(110) 6 층 ('LiCl(110) — LiCl(100) 아님') · B5ctl 뺌 ('맞춤 없음 (S0 격자 · 덧붙임 5 ②)') · B6 상한 20 · 'U 단계만 (DFT 검증 없음)' · 큐 맨 뒤 · E2 = Li(100) 7 층 ('Li(100) — 다른 쌍은 Li(110)') · 맞춤 표 둘 (`PICK` 계획 · `PICK_PREREG` 사전등록 재현) · 계획이 덧붙임 5 지문을 plan.json 에 적고 `_plan` 이 본다 — 블록 1 · 2 · B8a 의 도구 지문을 새 판으로 · 덧붙임 5 파일 줄을 더했다 (옛 S0 · S0b · S0r 블록은 기록이라 그대로) · selftest 328/328 · 깨기 250/250 빨강 · 큐 러너 안 바꿈.
 
 > ⏩ **12-02 — 덧붙임 4 를 도구에 넣었다** (결과 전 · W 0 건 · 기하만 · 덧붙임 `db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json` `123af4e8…` · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum4` active · 사전등록 파일 · 덧붙임 파일은 안 고쳤다):
 > · `--s0_recenter` — 첫 판 격자 (`--lattice` · 그 파일이 첫 판 계획에 묶였고 지금 첫 판 출력으로 다시 낸 집계와 같아야 한다) 에서 ① 다시 잴 상을 규칙으로 고르고 (FAIL · PASS 인데 창 끝 한 칸 안) ② 새 가운데 = 첫 판 맞춤 극소 (입방 BM3 V₀ 등방 축척 · Li₃P 2 차 극소 `li3p_ideal(a, c)`) · 한계 (부피 18 % · Li₃P 6 %) 를 넘으면 라벨 'S0 창 이동 한계' 만 (값을 안 자른다 · 점 없음) ③ 같은 함수 `_s0_phase` · 같은 꼴 · 같은 설정 (키 588427be) · k 0.20 규칙을 새 셀에 — 원형을 늘리기 전에 첫 판 점을 같은 함수로 다시 만들어 바이트로 대조한다 · 한 번만 (다시 잰 판 · 이름 바꾼 다시 잰 판 거부) · INCOMPLETE 상이 있으면 통째로 거부.
@@ -57,10 +59,10 @@ evidenceScope: single-source
 | 언제 | 어디 | 블록 | 하는 일 | 끝 표지 |
 |---|---|---|---|---|
 | **지금 ①** | kgy | **블록 S0r (새 · 덧붙임 4)** | 새 worktree `~/wt_wad_s0r` · 지문 (도구 · 사전등록 · 덧붙임 4 · 실행기) · selftest 둘 (검사용 CPU) · 다시 잴 상 미리 보기 · S0r 입력 (합성 꼴이면 46 점) · DRY_RUN (키 588427be) · tmux `wad_s0r` (`=wad_s0b` 가 끝나고 잠금 `.s0.lock` 이 풀리면 GPU pw.x · 모으기 · 합치기 · 모든 상 PASS 면 gabia 로 · 그 뒤 S0b 가 다시 잴 상이면 s0br 도 같은 규칙) | `s0_lattice_merged.json` 이 gabia RUN 에 |
-| **지금 ②** (① 과 순서 없음) | gabia | 블록 1 (새 판 `661be331…`) | worktree `/data/work/wt_wad_u` 를 새 판으로 · 도구 · 사전등록 sha256 · selftest 넷 (CPU python · QE 아님 · GPU 안 씀) · Li₃Ag 기하 보고 (덧붙임 2 판정) · RUN 폴더 | `== 끝` |
+| **지금 ②** (① 과 순서 없음) | gabia | 블록 1 (새 판 `d91bf64b…` · 덧붙임 5) | worktree `/data/work/wt_wad_u` 를 새 판으로 · 도구 · 사전등록 sha256 · selftest 넷 (CPU python · QE 아님 · GPU 안 씀) · Li₃Ag 기하 보고 (덧붙임 2 판정) · RUN 폴더 | `== 끝` |
 | 돌고 있음 | kgy | S0b 블록 (12-02 00:30 고친 판) | tmux `wad_s0b` (Li₃Ag 7 점 · 끝나면 집계 · PASS 면 `s0b_lattice.json` 을 gabia 로) | `s0b_lattice.json` |
 | 끝남 | kgy | S0 블록 | 53/53 · 게이트 셋 FAIL (위 ⏩ 12-02 00:10) · `s0_lattice.json` 은 kgy 에만 · **다시 붙이지 않는다** (덧붙임 4 다시 재기는 블록 S0r) | — |
-| 나중 ③ (합친 S0 격자가 온 뒤) | gabia | 블록 2 (새 판) | 합친 격자 확인 (판 · 출처 · 게이트) · §3 맞춤 다시 (기하만) · 계획 (격자 판 이유가 찍힌다) · 큐 DRY_RUN · tmux `wad_u` | 큐 로그 `■ U 단계 잡 끝` |
+| 나중 ③ (합친 S0 격자가 온 뒤) | gabia | 블록 2 (새 판 · 덧붙임 5) | 합친 격자 확인 (판 · 출처 · 게이트) · §3 맞춤 다시 (기하만 · 덧붙임 5 판) · 계획 (덧붙임 5 결속 · 격자 판 이유가 찍힌다) · 큐 DRY_RUN · tmux `wad_u` | 큐 로그 `■ U 단계 잡 끝` |
 | 나중 ④ (S0b 격자가 온 뒤 · ③ 뒤) | gabia | B8a 덧붙이기 블록 (새 판) | (합친 S0b 격자가 있으면 그것 · 없으면 첫 판 `s0b_lattice.json` — 창 끝이면 도구가 거부) · 미리 보기 (정합 판정 · 셀 · 원자 수) · `--append_b8a` · 큐가 돌면 그대로 (다음 차례에 본다) · 안 돌면 다시 건다 | `--status` 의 `B8a: 덧붙임 2 · …` 줄 |
 | 나중 ⑤ | gabia · kgy | 감시 | `watch -n 30` — 진행만 | — |
 | 사용자가 부를 때만 | gabia | 판독 | `agc_li.py --readout` (W 를 찍는다 · UMA 표지 · 보고값 아님 · B8a 갈래 포함) | — |
@@ -74,10 +76,11 @@ evidenceScope: single-source
 
 | 파일 | 무엇 | sha256 |
 |---|---|---|
-| `tools/wad/agc_li.py` | 카드 도구 — S0 · S0b 입력 · 집계 · **덧붙임 4 다시 재기 (`--s0_recenter`) · 모으기 (`--s0r_collect` · `--s0br_collect`) · 합치기 (`--s0_merge`) · 합친 격자 읽기** · Li₃Ag 보고 (규칙 (a) 덧붙임 2) · §3 맞춤 · 계획 (격자 판 허용 목록) · B8a 덧붙이기 · 잡 · 파생 잡 · 실행 · 진행 · 대조 · 판독 | `661be331b1ca0e96369c94e48531d930383727c97ff1e045b726c7bf70b3b534` |
-| `tools/wad/agc_li_mutations.py` | agc_li 깨기 시험 (잠금 함수 조건마다 · 새 검사 · 결속 · 덧붙임 4 변이 100 더함 · `--selftest` 음성 포함) | `a6c03a8f013587c12632bbf1db24938fb0fdce56dbfd2468bdeb00ca5c7aba46` |
+| `tools/wad/agc_li.py` | 카드 도구 — **덧붙임 5 (맞춤 표 둘 · B4 LiCl(110) · B5ctl 뺌 · B6 U 단계만 · 큐 맨 뒤 · E2 Li(100) 원시 칸 × 정수 초격자 · 결속)** · S0 · S0b 입력 · 집계 · **덧붙임 4 다시 재기 (`--s0_recenter`) · 모으기 (`--s0r_collect` · `--s0br_collect`) · 합치기 (`--s0_merge`) · 합친 격자 읽기** · Li₃Ag 보고 (규칙 (a) 덧붙임 2) · §3 맞춤 · 계획 (격자 판 허용 목록) · B8a 덧붙이기 · 잡 · 파생 잡 · 실행 · 진행 · 대조 · 판독 | `d91bf64b909398caa770876d2609480723bbee29dd0d7f26fca483669ceee840` |
+| `tools/wad/agc_li_mutations.py` | agc_li 깨기 시험 (잠금 함수 조건마다 · 새 검사 · 결속 · 덧붙임 4 변이 100 · 덧붙임 5 변이 71 더함 · `--selftest` 음성 포함) | `22656c7e8e241530a20c413d9cde928b16ae1e149875ac01d05f4e70f19e8c0a` |
 | `db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json` | 사전등록 (덧붙임 2 판 · 안 바뀜) | `c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59` |
 | `db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json` | 덧붙임 4 (따로 파일 · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum4` active · 도구가 파일 · 결정 · 원장 지문을 본다) | `123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b` |
+| `db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json` | 덧붙임 5 (따로 파일 · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum5` active · 계획이 파일 · 결정 · 원장 지문을 보고 plan.json 에 지문을 적는다) | `eb02e7677389bdbde51ca62e781a09fa0709922f16c7de29108f27f932114c22` |
 | `tools/wad/agc_li_queue_gabia.sh` | ⏩ 12-02 고침 — B 자리 생존을 **정확한 tmux 이름** (`=$BSITE_TMUX`) 으로 (앞글자 일치 결함 · 시험 37 · 변이 13) · gabia 공존 큐 (가드 ①–⑦ · selftest · `--mutate`) | `8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822` |
 | `tools/wad/build_aprime_interfaces.py` | 그대로 — 맞춤 (match.py 이식) · Λ · G6 주 변형 · 층 슬랩 · 세 상자 | `f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a` |
 | `tools/wad/relax_uma_d3.py` | 그대로 — 색인 마스크 이완 · 단일점 · ATM 열 · LJ 시험 계산기 | `392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794` |
@@ -85,7 +88,8 @@ evidenceScope: single-source
 | `tools/wad/se_sym_slab.py` | 그대로 | `bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d` |
 | `tools/doping/run_force_check_scf.sh` | 그대로 — kgy S0 · S0b 실행기 (ldd 런타임 · GPU · 완료 판정 · 이어 돌리기) | `e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9` |
 
-시험 (덧붙임 4 판 · CPU · 모의 계산기 · QE · GPU 없음): agc_li selftest 273/273 (옛 175 그대로 통과 · 덧붙임 4 새 98 — 결속 · 문구 대조 · ① 경계 (정확히 0.96 · 1.04 V_ref · |x| 0.01 = 끝 아님) · ② 가운데 · 한계 (정확히 0.18 · 0.06 = 됨 · 넘으면 라벨 · 자르지 않음) · 맞춤 실패 가지 · 거부 (결정 proposed · 지문 · 폴더 · PP · 묶임 · 손댄 격자 · 원형 셀 · 원형 자리 · 설정 · 두 번 · 다시 잰 판 다시 · 이름 바꾼 판 · 계획 둘 · INCOMPLETE · 다시 잴 상 없음) · 모으기 (새 점만 · 'S0 FAIL' · 한계 라벨) · 합치기 (출처 · 다른 첫 판 · 손댄 고르기 · 옛 판 · 짝) · 합친 격자 읽기 (일곱 결속) · 합치지 않은 첫 판 창 끝 · S0b 갈래 (B8a 상대가 합친 배율 · a 를 받는다) · CLI 셋) · 깨기 179/179 빨강 (전수 · 옛 79 + 덧붙임 4 100 · P1 잠금 경로라 CLAUDE.md '전수') ·
+시험 (덧붙임 5 판 · CPU · 모의 계산기 · QE · GPU 없음): agc_li selftest 328/328 (옛 273 — 계획 흐름은 시험 격자 (S0 원형 × 첫 판 극소 방향) 로 옮겨 원자 수 · B8a 칸 값을 그 격자로 고침 · 새 55 — 결속 셋 음성 · 문구 대조 14 · 사전등록 '대체 LiCl(110)' 행 재현 (73.6 Å² · −0.875 % 등방 · 93 = 48 + 45) · 시험 격자에서 계획용 쌍 12 맞춤 · 사전등록 짝 넷 맞춤 없음 · B4 판 (6 면 · d₁₁₀ · 두께 = PICK 두께 · 면 화학량론 음성) · E2 초격자 (직사각 판과 같은 자리 · 기운 행렬 · 층 id · 감김 · 음성) · E2 γLi 짝 = (100) · 포아송 Li100__E2 · B5ctl 없는 계획 · _plan 거부 넷 · B6 단계 라벨 · 판독 줄 · 큐 순서 (합성 목록 · 실제 큐) · _is_b6) · 깨기 250/250 빨강 (전수 · ≈ 48 분 · -j 4 · 컨테이너 재시작으로 끊겨 같은 원본 (도구 `d91bf64b…` · 깨기 `22656c7e…`) 으로 끝난 110 을 빼고 남은 140 을 이어 돌림 · 옛 179 (낡은 대상 둘 고침) + 덧붙임 5 71 · 계획 · 고르기 · 큐 순서를 바꾸는 P1 길이라 CLAUDE.md '전수') · 큐 러너 selftest 37/37 (안 바꿈 — 쌍 목록 · B5ctl · 순서 가정 없음 · 다음 잡은 도구 정렬).
+(아래 = 덧붙임 4 판 기록) 시험 (덧붙임 4 판 · CPU · 모의 계산기 · QE · GPU 없음): agc_li selftest 273/273 (옛 175 그대로 통과 · 덧붙임 4 새 98 — 결속 · 문구 대조 · ① 경계 (정확히 0.96 · 1.04 V_ref · |x| 0.01 = 끝 아님) · ② 가운데 · 한계 (정확히 0.18 · 0.06 = 됨 · 넘으면 라벨 · 자르지 않음) · 맞춤 실패 가지 · 거부 (결정 proposed · 지문 · 폴더 · PP · 묶임 · 손댄 격자 · 원형 셀 · 원형 자리 · 설정 · 두 번 · 다시 잰 판 다시 · 이름 바꾼 판 · 계획 둘 · INCOMPLETE · 다시 잴 상 없음) · 모으기 (새 점만 · 'S0 FAIL' · 한계 라벨) · 합치기 (출처 · 다른 첫 판 · 손댄 고르기 · 옛 판 · 짝) · 합친 격자 읽기 (일곱 결속) · 합치지 않은 첫 판 창 끝 · S0b 갈래 (B8a 상대가 합친 배율 · a 를 받는다) · CLI 셋) · 깨기 179/179 빨강 (전수 · 옛 79 + 덧붙임 4 100 · P1 잠금 경로라 CLAUDE.md '전수') ·
 옛 도구 (6e6917012 · 사전등록 14bd1d4e) 로 만든 첫 판 계획 · 격자 → 새 도구 다시 재기 · 합치기 · 읽기 (두 도구 집계 바이트 같음 · 허용 목록 이유가 합친 파일에 남는다) · 실행기 설정 키 (`run_force_check_scf.sh` 의 grep · tr · sort · md5 를 bash 로 그대로) 새 입력 46 + 7 모두 588427be ·
 블록 셋 (S0r · 2 · B8a) 을 이 노트에서 그대로 꺼내 모래상자 (① git 만 건너뜀 · 가짜 tmux · scp · 실행기 · 진짜 도구) 에서 끝까지 — 양성 셋 `== 끝` (합친 두 파일만 보냄 · 다시 붙여도 보낸 파일 바이트 같음 · plan.json · plan_b8a.json 이 합친 격자로 · 출처 기록) · 음성 다섯이 그 단계에서 `⛔ 멈췄다` (손댄 첫 판 격자 → S0r ⑤ · 손댄 합친 파일 → 블록 2 ③ · §3 셀 없어짐 → 블록 2 ④ · 합친 S0b 없이 첫 판 창 끝 → B8a ④ · 다시 FAIL → 안 보냄) · S0b 가 창 안쪽이면 s0br 를 안 만든다.
 (아래 = 덧붙임 2 판 기록) 시험 (이 세션 · CPU · 모의 계산기): agc_li selftest 175/175 (옛 89 그대로 통과 · 옛 'Li₃Ag 7 점' 하나는 S0b 로 옮김 · 새 86) · 깨기 79/79 빨강 (전수 78/79 → 남은 하나 '조성 비' 는 시험 (같은 원소 · 틀린 비) 을 더해 빨강 · 면 조성 묶음 넷 다시 4/4 — 시험을 더하기만 해 나머지 78 은 그대로 빨강이라 전수를 다시 돌리지 않았다) (agc_li_mutations · 잠금 함수 조건마다 · 새 검사 · 결속 — CLAUDE.md '잠금 경로는 전수') ·
@@ -97,18 +101,19 @@ UMA (fairchem) 는 이 세션에 없다 — 계산기는 시험용 LJ 로 대신
 | 쌍 | 잡 | 내용 |
 |---|---|---|
 | B1s · B1l (LPSCl\|Li(100) 두 종단) | 각 26 | 고립 SE · Li 2 · 강체 d 훑기 9 위치 × 12 점 (단일점 108) · Li 이완판 9 · 평균형 대조 6 (SE 4 층 + Li 11 층 · SE 4 층만 — 고립 2 + 강체 12 점씩) |
-| B2 · B3 · B4 · B5 · B5ctl · B7 · E2 | 각 15 | 고립 2 · 붙음 9 · 두께 대조 3 · γLi 변형본 1 |
-| B6 | 17 | 위 15 + G12 면 (ii) 고립 2 |
+| B2 · B3 · B4 (LiCl(110) · 덧붙임 5 ①) · B5 · B7 · E2 (Li(100) · 덧붙임 5 ④) | 각 15 | 고립 2 · 붙음 9 · 두께 대조 3 · γLi 변형본 1 (E2 = (100) 사다리) |
+| B6 (U 단계만 · 큐 맨 뒤 · 덧붙임 5 ③) | 17 | 위 15 + G12 면 (ii) 고립 2 |
+| B5ctl | 0 | 맞춤 없음 (S0 격자 · 덧붙임 5 ②) — 계산하지 않는다 |
 | B8b | 16 | 고립 2 · 붙음 9 + bcc 이어짐 1 · 두께 대조 3 · γLi 변형본 1 |
 | B7rev (역하중) | 11 | 고립 2 · 붙음 9 |
 | E1 | 17 | 고립 2 · 붙음 9 · 두께 대조 3 · G11 (SE 4 층) 3 |
 | γLi 사다리 | 19 | (110) 5–13 · (100) 7–17 · (111) 11–25 (홀수) |
-| P0 | 2 | 포아송 층간 (12 변형 × 7 점) · Li₁₅Ag UMA EOS (7 점 · 정보) |
-| **합 (계획)** | **240 잡** | 이완 ≈ 223 · 단일점 ≈ 350 |
+| P0 | 2 | 포아송 층간 (11 변형 × 7 점) · Li₁₅Ag UMA EOS (7 점 · 정보) |
+| **합 (계획 · 덧붙임 5)** | **225 잡** (B5ctl 15 뺌) | 이완 ≈ 208 · 단일점 ≈ 341 |
 | **B8a (덧붙이기 뒤)** | 16 (부정합) · 17 (정합) | B8a 포아송 1 (Li(110) · B8a 의 F · 7 점) · 고립 2 · 붙음 9 (+ 정합이면 bcc 이어짐 1) · 두께 대조 3 (Li₃Ag 6 면 + Li 9 층) · γLi 변형본 1 |
 
-자원 (어림 · 결과 전): 사전등록 §7 — 이완 하나 1–10 분 (SE 쌍 UMA 실측 42–485 s @ 308–666 원자) ⇒ U 단계 ≈ 10–20 GPU-h (이 큐는 35–435 원자 · 단일점은 초 단위).
-메모리 — §16 어림: 잡 하나 최대 예약 ≈ 1.5–3.5 GB (SE 쌍 실측 308–332 원자 2.4–2.7 GB) + CUDA 컨텍스트 ≈ 0.5 GB · 상한 6,000 MiB (가드 ③ · torch 상한) · B8a 두께 대조 435 원자도 이 안 어림 (666 원자 실측 범위 안).
+자원 (어림 · 결과 전): 사전등록 §7 — 이완 하나 1–10 분 (SE 쌍 UMA 실측 42–485 s @ 308–666 원자) ⇒ U 단계 ≈ 10–20 GPU-h (쌍 잡 ≈ 88–793 원자 — 시험 격자 어림 · 단일점은 초 단위).
+메모리 — §16 어림: 잡 하나 최대 예약 ≈ 1.5–3.5 GB (SE 쌍 실측 308–332 원자 2.4–2.7 GB) + CUDA 컨텍스트 ≈ 0.5 GB · 상한 6,000 MiB (가드 ③ · torch 상한) · B8a 두께 대조 ≈ 460 원자는 실측 범위 (≤ 666) 안 · **B6 (덧붙임 5 ③ · 시험 격자 어림) 잡별 원자: 고립 A 304 · B 165 · 붙음 469 (× 9) · 두께 대조 A 496 · B 297 · 붙음 793 · G12 A2 288 · B2 181 · γLi 변형본 5–13** — 두께 대조 붙음 793 은 실측 범위 밖이라 가드 ③ (6,000 MiB) 에 걸릴 수 있다 (걸리면 큐가 선다 · 종료 2 · B6 은 맨 뒤라 그때 다른 쌍은 끝나 있다).
 B 자리 pw.x 36.2 GB (12-01 07:40 실측) + 우리 ≤ 4 GB ≈ 40 / 48 GB — 시작 문턱 38,000 · 합계 감시 45,500.
 S0 (kgy): 53 점 (bcc Li 1 원자 7 · Li₂S 3 원자 7 · LiCl 2 원자 7 · Li₁₅Ag 16 원자 7 · Li₃P 8 원자 25) · 점마다 GPU 수 분 어림 · 메모리 ≤ 2 GB 어림.
 S0b (kgy): Li₃Ag 원시 4 원자 · 7 점 · k 9 9 9 (0.20 규칙) · 같은 설정 (실행기 키 588427be) · 점마다 GPU 수 분 어림 — S0 가 끝난 뒤 같은 잠금으로 (두 pw.x 를 겹치지 않는다).
@@ -119,7 +124,7 @@ S0r (kgy · 덧붙임 4): 고른 상만 — 12-02 게이트 꼴이면 46 점 (bc
 ```bash
 B=claude/friendly-meitner-lldvar; MAIN=/data/work/repo; W=/data/work/wt_wad_u; R=/data/work/runs/wad_agc_li_u_2026_12_01; PY=/data/apps/miniforge3/envs/uma/bin/python
 ( echo "== ① 판 받기 ($W · 받은 Li₃Ag 셋이 untracked 로 남아 있으면 저장소 판과 sha256 가 같을 때만 지우고 checkout 이 되살린다 · /data/work/wt_bsite 는 안 건드린다)" && if [ -e $W ]; then git -C $W fetch -q origin $B && ( cd $W && for f in $(git ls-files --others --exclude-standard db/structures | grep 'li3ag_'); do [ "$(git show FETCH_HEAD:$f 2>/dev/null | sha256sum)" = "$(sha256sum < $f)" ] && rm -f $f && echo "  untracked $f = 저장소 판 → 지움"; done; true ) && git -C $W checkout -q --detach FETCH_HEAD; else git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --detach $W FETCH_HEAD; fi && git -C $W log --oneline -1 | cut -c1-100 \
- && echo "== ② 도구 · 사전등록 · 덧붙임 4 지문 (sha256)" && ( cd $W && printf '%s\n' "661be331b1ca0e96369c94e48531d930383727c97ff1e045b726c7bf70b3b534  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" | sha256sum -c - ) \
+ && echo "== ② 도구 · 사전등록 · 덧붙임 4 · 5 지문 (sha256)" && ( cd $W && printf '%s\n' "d91bf64b909398caa770876d2609480723bbee29dd0d7f26fca483669ceee840  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" "eb02e7677389bdbde51ca62e781a09fa0709922f16c7de29108f27f932114c22  db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json" | sha256sum -c - ) \
  && echo "== ③ selftest 넷 — 검사용 (CPU python · LJ/EMT 모의 계산기 · QE 아님 · GPU 안 씀 · 합 ≈ 4 분)" \
  && $PY $W/tools/wad/build_aprime_interfaces.py --selftest | tail -1 | tee /dev/stderr | grep -q "✅" \
  && $PY $W/tools/wad/relax_uma_d3.py --selftest | tail -1 | tee /dev/stderr | grep -q "✅" \
@@ -206,17 +211,19 @@ B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/wt_wad_s0r; R=$HOME
 ```bash
 W=/data/work/wt_wad_u; R=/data/work/runs/wad_agc_li_u_2026_12_01; PY=/data/apps/miniforge3/envs/uma/bin/python; S=$R/s0_lattice_merged.json
 ( echo "== ① 합친 S0 격자 (kgy 가 보낸 것 · 덧붙임 4 ⑥) · 사전등록 판 · 첫 판 판 · 덧붙임 4 · 상마다 출처 · 게이트 (값은 안 찍는다)" && ls -l $S && sha256sum $S | cut -c1-16 && $PY -c "import json,sys; d=json.load(open(sys.argv[1])); m=d.get('merged') or {}; print('  prereg', d.get('prereg_sha256', '없음')[:16], '· 첫 판', str(m.get('first_prereg_sha256'))[:16], '· 덧붙임 4', str(m.get('addendum4_sha256'))[:16], '· 출처', m.get('phase_source'), '· 게이트', {k: v.get('gate') for k, v in d['phases'].items()})" $S \
- && echo "== ② 도구 · 사전등록 · 덧붙임 4 지문 다시 (블록 1 과 같은 판)" && ( cd $W && printf '%s\n' "661be331b1ca0e96369c94e48531d930383727c97ff1e045b726c7bf70b3b534  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" | sha256sum -c --quiet - ) && echo "  같음" \
- && echo "== ③ §3 맞춤 다시 (합친 S0 격자 · 기하만 — 사전등록 표와 다른 칸은 둘 다 적힌다 · 격자 판 · 합친 파일 결속이 안 맞으면 여기서 멈춘다)" && { O=$($PY $W/tools/wad/agc_li.py --match --lattice $S 2>&1); r=$?; printf '%s\n' "$O" > $R/match_s0.txt; printf '%s\n' "$O" | tail -12 | cut -c1-170; [ $r = 0 ]; } \
- && echo "== ④ 계획 (P0 잡 둘 · 격자 판 이유가 찍힌다 · 있으면 건너뜀 · B8a 는 S0b 뒤 따로)" && { { [ -e $R/plan.json ] && echo "  이미 있음 — 건너뜀"; } || { O=$($PY $W/tools/wad/agc_li.py --plan $R --lattice $S 2>&1); r=$?; printf '%s\n' "$O" | cut -c1-200; [ $r = 0 ]; }; } \
- && echo "== ⑤ 큐 점검 (DRY_RUN · 결정 셋 · B 자리 생존 · 감시 파일 · 다음 잡 · 안 띄움)" && DRY_RUN=1 TOOL_SHA16=661be331b1ca0e96 bash $W/tools/wad/agc_li_queue_gabia.sh | tail -4 | tee /dev/stderr | grep -q "DRY_RUN — 띄우지 않았다" \
- && echo "== ⑥ tmux wad_u (B 자리 옆 · 한 번에 하나 · 가드 ①–⑦)" && { { tmux has-session -t =wad_u 2>/dev/null && echo "  이미 걸려 있음 — 건너뜀"; } || tmux new -d -s wad_u "TOOL_SHA16=661be331b1ca0e96 bash $W/tools/wad/agc_li_queue_gabia.sh >> $R/queue.log 2>&1; sleep 5"; } && sleep 20 && tail -n 4 $R/queue.log | cut -c1-150 \
+ && echo "== ② 도구 · 사전등록 · 덧붙임 4 · 5 지문 다시 (블록 1 과 같은 판)" && ( cd $W && printf '%s\n' "d91bf64b909398caa770876d2609480723bbee29dd0d7f26fca483669ceee840  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" "eb02e7677389bdbde51ca62e781a09fa0709922f16c7de29108f27f932114c22  db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json" | sha256sum -c --quiet - ) && echo "  같음" \
+ && echo "== ③ §3 맞춤 다시 (합친 S0 격자 · 기하만 · 덧붙임 5 판 — B4 LiCl(110) · B6 상한 20 · E2 Li(100) · B5ctl 계획 밖 라벨 · 사전등록 표와 다른 칸은 둘 다 적힌다 · 격자 판 · 합친 파일 결속이 안 맞으면 여기서 멈춘다)" && { O=$($PY $W/tools/wad/agc_li.py --match --lattice $S 2>&1); r=$?; printf '%s\n' "$O" > $R/match_s0.txt; printf '%s\n' "$O" | tail -12 | cut -c1-170; [ $r = 0 ]; } \
+ && echo "== ④ 계획 (덧붙임 5 결속을 본다 · 쌍 12 · P0 잡 둘 · 격자 판 이유가 찍힌다 · 있으면 건너뜀 · B8a 는 S0b 뒤 따로)" && { { [ -e $R/plan.json ] && echo "  이미 있음 — 건너뜀"; } || { O=$($PY $W/tools/wad/agc_li.py --plan $R --lattice $S 2>&1); r=$?; printf '%s\n' "$O" | cut -c1-200; [ $r = 0 ]; }; } \
+ && echo "== ⑤ 큐 점검 (DRY_RUN · 결정 셋 · B 자리 생존 · 감시 파일 · 다음 잡 · 안 띄움)" && DRY_RUN=1 TOOL_SHA16=d91bf64b909398ca bash $W/tools/wad/agc_li_queue_gabia.sh | tail -4 | tee /dev/stderr | grep -q "DRY_RUN — 띄우지 않았다" \
+ && echo "== ⑥ tmux wad_u (B 자리 옆 · 한 번에 하나 · 가드 ①–⑦)" && { { tmux has-session -t =wad_u 2>/dev/null && echo "  이미 걸려 있음 — 건너뜀"; } || tmux new -d -s wad_u "TOOL_SHA16=d91bf64b909398ca bash $W/tools/wad/agc_li_queue_gabia.sh >> $R/queue.log 2>&1; sleep 5"; } && sleep 20 && tail -n 4 $R/queue.log | cut -c1-150 \
  && echo "== 끝 (감시 블록으로)" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
 
 - ① 의 `출처` = 상마다 첫 판 (`s0`) · 다시 잰 판 (`s0r`) · 게이트가 다섯 다 PASS 여야 kgy 가 보낸다 (아니면 파일이 안 온다). ④ 의 줄 `격자 판 지금 판` = 합친 파일의 판 (지금 판) — 첫 판의 판 이유 (`덧붙임 1 판 — kgy S0 …` · 허용 목록) 는 계획의 `lattice.merged_from.first_prereg_accept` 에 남는다. 합친 파일의 결속 (덧붙임 4 파일 · 결정 · 묶임 · 출처 ↔ ①) 이 안 맞으면 ③ 에서 `⛔` 로 멈춘다 · 다시 잰 판 파일 (`s0r_lattice.json`) 이나 합치지 않은 첫 판 (`s0_lattice.json`) 을 주면 도구가 거부한다.
 - `--match` 표는 기하 (셀 · 변형 · Λ) 만 — 사전등록 §3 표와 다른 칸이 있으면 둘 다 적힌다 (§3 '둘 다 적고 새 셀을 쓴다' · 결과를 본 선택 아님).
+  덧붙임 5 판: B4 · B6 · E2 줄 끝 `[사전등록 짝 …]` · B5ctl 줄 '맞춤 없음 (S0 격자 · 덧붙임 5 ②) — 계획 밖' · 대조 줄은 B4 를 사전등록 '대체 LiCl(110)' 행과 견준다 (E2 Li(100) · B5ctl 은 견줄 행 없음).
+  ⚠ B8b (고정 4×2 정합 셀) · E1 (고정 SE 셀) 은 §3 맞춤이 아니라 이 표에 없다 — 합친 격자의 B8b G6 (|a(Li₁₅Ag)/a(Li) − 1| ≤ 3 %) 는 ④ 계획이 처음 본다 (넘으면 ④ 에서 `⛔ … G6 거부` 로 멈춘다).
   셀이 없어지는 쌍이 있으면 계획이 멈춘다 (§17 U1 · U3 · U4 갈래 — 사용자).
 - 큐는 tmux `wad_u` — 멈추면 이유가 `$R/queue_STOPPED.txt` 에 남는다 (종료 코드는 큐 머리글).
 
@@ -225,11 +232,11 @@ W=/data/work/wt_wad_u; R=/data/work/runs/wad_agc_li_u_2026_12_01; PY=/data/apps/
 ```bash
 W=/data/work/wt_wad_u; R=/data/work/runs/wad_agc_li_u_2026_12_01; PY=/data/apps/miniforge3/envs/uma/bin/python; SB=$R/s0b_lattice_merged.json; [ -e $SB ] || SB=$R/s0b_lattice.json
 ( echo "== ① S0b 격자 (kgy 가 보낸 것 · 합친 파일 s0b_lattice_merged.json 이 있으면 그것 · 덧붙임 4 ⑦) · 판 · 출처 · 게이트 · 구조 (값은 안 찍는다)" && ls -l $SB && $PY -c "import json,sys; d=json.load(open(sys.argv[1])); m=d.get('merged') or {}; print('  prereg', d.get('prereg_sha256', '없음')[:16], '· 출처', m.get('phase_source', '첫 판 그대로'), '· 게이트', d['phases']['Li3Ag'].get('gate'), '·', d['li3ag']['material_id'])" $SB \
- && echo "== ② 도구 지문 (도는 큐와 같은 판 — 이 블록은 worktree 를 안 바꾼다)" && ( cd $W && printf '%s\n' "661be331b1ca0e96369c94e48531d930383727c97ff1e045b726c7bf70b3b534  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" | sha256sum -c --quiet - ) && echo "  같음" \
+ && echo "== ② 도구 지문 (도는 큐와 같은 판 — 이 블록은 worktree 를 안 바꾼다)" && ( cd $W && printf '%s\n' "d91bf64b909398caa770876d2609480723bbee29dd0d7f26fca483669ceee840  tools/wad/agc_li.py" "8146ddb756f92cd78ac6d79bb40f227e3307516a1d8005cba177e8b05b0aa822  tools/wad/agc_li_queue_gabia.sh" "f479c4d0ccc3ac2886cf9f03b25137210a80cdbb5c0c001d2687258ae3d1330a  tools/wad/build_aprime_interfaces.py" "392064fecdaf3672020c1ecde91774984fda703e687537cb6801fb1abbef6794  tools/wad/relax_uma_d3.py" "5894625b88645e7e1fd39b429f576c1e2f014483cb49c55d4828945edf298f52  tools/wad/build_aprime_s3.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" "c3a62f0806e1c1f776bf22777aec1443c757f99408690e379807074d132aeb59  db/properties/wad_agc_li_interfaces_prereg_2026_12_01.json" "123af4e826830732a4b2bd6ad5f80f79bff924d629f26cf69d6d70cc456baf2b  db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json" "eb02e7677389bdbde51ca62e781a09fa0709922f16c7de29108f27f932114c22  db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json" | sha256sum -c --quiet - ) && echo "  같음" \
  && echo "== ③ 계획 · 큐 (plan.json 이 먼저 · 큐 wad_u 는 그대로 둔다)" && ls -l $R/plan.json && { tmux has-session -t =wad_u 2>/dev/null && echo "  큐 wad_u 도는 중 — 건드리지 않는다 (다음 잡 차례에 B8a 를 본다)" || echo "  큐 wad_u 없음 — ⑥ 에서 다시 건다"; true; } \
  && echo "== ④ 미리 보기 (아무것도 안 쓴다 · 정합 판정 · §3 셀 · 판 · 원자 수 — 기하만)" && { O=$($PY $W/tools/wad/agc_li.py --append_b8a $R --s0b_lattice $SB --li3ag_dir $W/db/structures --dry_run 2>&1); r=$?; printf '%s\n' "$O" | cut -c1-210; [ $r = 0 ]; } \
  && echo "== ⑤ 덧붙이기 (plan_b8a.json + 잡 P0__poisson_B8a · plan.json · 다른 잡 · 러너는 안 바뀐다 · 있으면 건너뜀)" && { { [ -e $R/plan_b8a.json ] && echo "  이미 있음 — 건너뜀"; } || { O=$($PY $W/tools/wad/agc_li.py --append_b8a $R --s0b_lattice $SB --li3ag_dir $W/db/structures 2>&1); r=$?; printf '%s\n' "$O" | head -1 | cut -c1-210; [ $r = 0 ]; }; } \
- && echo "== ⑥ 큐 (돌면 그대로 · 없으면 점검 뒤 다시 건다 — 끝난 잡은 건너뛴다 · B 자리가 끝났으면 종료 15 로 안 건다)" && { if tmux has-session -t =wad_u 2>/dev/null; then echo "  도는 중 — 그대로"; else DRY_RUN=1 TOOL_SHA16=661be331b1ca0e96 bash $W/tools/wad/agc_li_queue_gabia.sh | tail -3 | tee /dev/stderr | grep -q "DRY_RUN — 띄우지 않았다" && tmux new -d -s wad_u "TOOL_SHA16=661be331b1ca0e96 bash $W/tools/wad/agc_li_queue_gabia.sh >> $R/queue.log 2>&1; sleep 5" && sleep 20 && tail -n 3 $R/queue.log | cut -c1-150; fi; } \
+ && echo "== ⑥ 큐 (돌면 그대로 · 없으면 점검 뒤 다시 건다 — 끝난 잡은 건너뛴다 · B 자리가 끝났으면 종료 15 로 안 건다)" && { if tmux has-session -t =wad_u 2>/dev/null; then echo "  도는 중 — 그대로"; else DRY_RUN=1 TOOL_SHA16=d91bf64b909398ca bash $W/tools/wad/agc_li_queue_gabia.sh | tail -3 | tee /dev/stderr | grep -q "DRY_RUN — 띄우지 않았다" && tmux new -d -s wad_u "TOOL_SHA16=d91bf64b909398ca bash $W/tools/wad/agc_li_queue_gabia.sh >> $R/queue.log 2>&1; sleep 5" && sleep 20 && tail -n 3 $R/queue.log | cut -c1-150; fi; } \
  && echo "== ⑦ 진행 (값 없음 · B8a 줄)" && $PY $W/tools/wad/agc_li.py --status $R | grep -E "^P0|B8a" | cut -c1-170 \
  && echo "== 끝" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
@@ -306,7 +313,8 @@ B8a (덧붙였으면) = 갈래 기록 + 정합이면 최대 W (덧점 포함) ·
 ## 이 노트 · 도구가 못 하는 것
 
 - V 확인 (B7 DFT 단일점 · 개정 3 ②) 입력을 만들지 않는다 — U 단계 끝 + B 자리 뒤 (gabia) 다음 일. B8a 의 D 단계 입력도 만들지 않는다 (덧붙임 2 ⑥).
-- B2 · B4 DFT 프로브 · 외주 · LiCl(110) 대체 (U3 · U4) 는 D 단계를 다시 열 때만 (개정 3).
+- B2 DFT 프로브 · 외주 (U3) 는 D 단계를 다시 열 때만 (개정 3) · B4 는 덧붙임 5 ① 로 LiCl(110) (옛 U4 대체 면 · 'LiCl(100) 아님') — 사전등록 LiCl(100) 과 같은 양이 아니다 (면 표지 없이 견주지 않는다).
+- 덧붙임 5: B6 은 U 단계만 (V · D 잡 · D 위치를 내지 않는다 · 판독 §10 고르기는 U 대조에만 'D 위치 아님') · B5ctl 이 빠져 B5 의 Li 면 (110) 선택이 면 대조로 확인되지 않는다 · B6 맨 뒤는 큐 정렬만 (B8a 가 늦게 덧붙으면 그 전에 이미 돈 B6 잡이 있을 수 있다) · 시험 격자 값은 시험용 (합친 격자는 gabia 에만).
 - UMA 값을 DEM 에 넘기지 않는다 · 표면 에너지로 면 · 종단을 고르지 않는다 · 대칭 등가 위치를 줄이지 않는다.
 - 표본 간격 (2 s) 보다 빠른 VRAM 급등은 못 막는다 (그때 가드 ⑤ 가 예외를 닫는다).
 - 허용 목록은 '지금 판 − 더한 키 = 옛 판' 만 증명한다 — 그 키 (덧붙임 2) 가 S0 설정을 안 바꿨다는 것은 덧붙임 문구 (④) 와 S0 입력 바이트 대조 (옛 도구 = 새 도구 · 53 개) 로 본 것이다.
