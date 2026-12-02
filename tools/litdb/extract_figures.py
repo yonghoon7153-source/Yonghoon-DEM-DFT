@@ -45,6 +45,12 @@ digest(`litdb/papers/<slug>.md`) 본문에 `Fig. 5e` 같은 언급이 나오면 
     같은 블록 캡션 문장 안 · 약한 머리 ('Fig. 8 Distribution …' · 쉼표 · en-dash) · 같은 번호 블록 머리 캡션이 이미 있음 ·
     같은 번호 가운데 줄이 둘 이상. 앞 셋은 머리가 굵고 앞 줄 끝이 안 굵으면 풀린다 — 굵기 정보가 없는 스캔 · OCR 본은 글로만 가른다.
     한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. …') 은 여전히 못 읽는다.
+  · 본문 표지 낱말로 시작하는 블록 머리 캡션 ('Fig. S2 We plot …' · RSC 꼴) 은 머리 (키워드 + 번호) 가 굵고 뒤 첫 글자가 안 굵을 때만
+    캡션으로 받는다 (2026-12-02 · `_typo_register` · `_TYPO_CAPS`). 굵기 정보가 없는 스캔 · OCR 본 · 머리와 뒤를 같은 굵기로
+    찍는 저널은 여전히 본문이다 · 소문자로 시작하는 뒤 글 ('Figure 3 shows …') 은 굵어도 본문이다.
+  · 번호에 붙은 괄호 패널 ('Figure 2(a): …') 은 바로 뒤가 . : | 일 때만 캡션 머리로 받고 라벨은 번호만이다 — (a) · (b) 가 따로
+    캡션이면 같은 번호 둘 (duplicate_labels · 큰 크롭이 본 키) 이 된다. 블록이 수식 글꼴에서 갈려 머리만 남은 조각
+    ('Fig. 5. ˜V' · chen2011) 은 여전히 too_short 로 떨어진다 (손 크롭).
 
 usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자동으로 짝지어 준다)
   python3 tools/litdb/extract_figures.py --inbox           # 어느 PDF ↔ 어느 논문인지 표만
@@ -130,7 +136,12 @@ CHAP_HYPH = "-‐‑"
 CAP_HEAD = (r"^\s*(?P<si>" + SI_PRE + r")?"
             r"(?P<kind>F[i1l][gq9](?:ure|s)?[.:]?|Tab[l1]e[.:]?|Sche[mn]e[.:]?)\s*"
             r"(?P<label>(?:ST|S)?\d+(?:[" + CHAP_HYPH + r"]\d+)?|(?:S-?)?[IVX]{1,6})(?![a-z0-9])")
-CAP_RE = re.compile(CAP_HEAD + r"\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)", re.S | re.I)
+#   ⛔⛔ 2026-12-02 실측 (pranami2015 SI p2 · 빠진 그림 ③) — `Figure 2(a): Distribution of D …` · `Figure 2(b): …` 를 번호 바로 뒤
+#     '(' 때문에 구분자 없는 머리 (no_separator) 로 떨궜다 (그림 S2 가 통째로 안 나왔다). 번호에 **붙은** 괄호 패널 한 글자는
+#     강한 구분자 (. : |) 가 바로 이어질 때만 받는다 — 라벨은 2 그대로 (패널 둘이면 같은 번호 둘 → duplicate_labels 로 둘 다 남는다).
+#     `Figure 2(a) shows …` · `Figure 2(a), (b) and (c) …` 는 이 꼴이 아니라 종전대로 no_separator 다 (--selftest 음성).
+PANEL_SUFFIX = r"(?:\((?P<panel>[a-z])\)(?=\s*[.:|]))?"
+CAP_RE = re.compile(CAP_HEAD + PANEL_SUFFIX + r"\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)", re.S | re.I)
 CAP_HEAD_RE = re.compile(CAP_HEAD, re.S | re.I)
 CHAP_RE = re.compile(r"\d[" + CHAP_HYPH + r"]\d")     # 라벨이 장-항 꼴인가 ('2-1' · 'S2-1')
 #   ⚠ `Table ST1:` 양식 (2026-09-24 schlautmann2023 SI 실측) — 라벨이 `S?\d+` 뿐이라 **SI 표 4장이
@@ -234,14 +245,31 @@ def is_caption(text):
 # is_caption 이 캡션 머리 꼴 글을 떨군 갈래 — **고정 어휘** (`--why_gaps` 보고 파일의 branch · 원인별로 묶는 열쇠 · 2026-12-02).
 #   'no_head' (키워드 + 번호로 시작하지 않는다) 는 캡션 후보가 아니라 보고에 안 나온다.
 CAPTION_BRANCHES = {
-    "no_separator": "키워드 + 번호 뒤에 구분자 · 글이 없다 ('Figure 5' 한 줄 — 캡션 글이 다른 블록에 있을 수 있다)",
+    "no_separator": "키워드 + 번호 뒤에 구분자 · 글이 없다 ('Figure 5' 한 줄 — 캡션 글이 다른 블록에 있을 수 있다 · "
+                    "번호에 붙은 패널 'Figure 2(a)' 는 바로 뒤가 . : | 일 때만 캡션)",
     "plural_range": "복수 키워드 + 범위 · 목록 ('Figs. 2–4') — 본문 참조로 본다",
     "comma_ref": "번호 뒤 쉼표 + SI 머리말 · 소문자 · 본문 동사 ('Table S1, Supporting …') — 본문 참조로 본다",
     "lowercase_rest": "번호 뒤가 소문자 ('Figure 3 shows …') — 본문으로 본다",
-    "verb_rest": "번호 뒤가 본문 표지 낱말 (VERBS · 'Figure 3 And …' · 'Fig. 2 We …') — 본문으로 본다",
+    "verb_rest": "번호 뒤가 본문 표지 낱말 (VERBS · 'Figure 3 And …' · 'Fig. 2 We …') — 본문으로 본다 "
+                 "(머리 굵음 + 뒤 보통인 블록 머리는 캡션 · 여기 남은 것은 글꼴로도 못 가른 것)",
     "too_short": "12 자 미만 조각 ('Fig. 5.' 만) — 상호참조 조각으로 본다",
     "roman_label": "로마 숫자 그림 · 도식 라벨이거나 정식 꼴이 아닌 로마 숫자",
 }
+
+
+# ── 굵은 머리 캡션 (2026-12-02 · 빠진 그림 ③ · 사용자 '개선할 수 있는부분이면 끝까지가도 되고') ─────────────────────────
+# lab 진단 (`litdb/_curation/crop_gaps_why_2026_12_02_mid.json` caption_rejected · 갈래 verb_rest 5 키): kahle2020 (EES · RSC 꼴) 의
+#   캡션이 `Fig. S2 We plot the diffusion coefficient …` · `Fig. 2` ↵ 다음 줄 글 처럼 **본문 표지 낱말 (We …) 로 시작**해서 본문
+#   ('Figure 3 We present …') 으로 떨어졌다 — 그림 2 · 5 · S1 · S2 · S3 이 통째로 안 나왔다.
+# 글만으로는 둘을 못 가른다. 글꼴로 가른다: 블록 머리의 캡션 머리 (키워드 + 번호) 글자가 **다 굵고**, 그 뒤 첫 글자는 **안 굵으면**
+#   조판이 머리를 따로 찍은 캡션이다 (본문 참조는 머리와 뒤 글이 같은 글꼴). 확인된 블록 글 (빈칸 정규화) 을 여기 적어 두고
+#   `_caption_verdict` 가 verb_rest 갈래에서만 본다 — 판정은 여전히 한 곳 · 적는 곳도 한 곳 (`text_blocks` → `_typo_register`).
+#   ⚠ 갈래 verb_rest (대문자 표지 낱말) 만 푼다 — lowercase_rest ('Figure 3 shows …') 는 그대로 본문이다
+#     (Angew 처럼 본문 참조 'Figure 2' 를 굵게 찍는 저널이 있다 · 'Figure 2 We …' 로 문단을 여는 본문은 문법상 드물다).
+#   ⚠ 열쇠가 글이라 같은 실행 안에서 같은 글이면 어느 문서에서 왔든 캡션이다 — extract · why 가 논문마다 비운다.
+#   ⛔ 못 하는 것: 굵기 정보가 없는 스캔 · OCR 본 · 머리와 뒤 글을 같은 굵기로 찍는 저널 · 머리 글자가 span 에 다 안 들어 있는 블록
+#     (dict 줄을 blocks 와 못 맞추면 안 푼다).
+_TYPO_CAPS = {}
 
 
 def _caption_verdict(text):
@@ -269,8 +297,9 @@ def _caption_verdict(text):
         pass
     elif rest[:1].islower():                   # "Figure 3 shows ..." → 본문
         return None, "lowercase_rest"
-    elif VERBS.match(rest) and not ELEMENT_IN.match(rest):
+    elif VERBS.match(rest) and not ELEMENT_IN.match(rest) and t not in _TYPO_CAPS:
         return None, "verb_rest"               # "Figure 3 And …" → 본문 ('In 3d' · 'In situ' 는 캡션 · 위 ELEMENT_IN 주석)
+        #   _TYPO_CAPS = 머리 굵음 + 뒤 보통이 확인된 블록 글 ('Fig. S2 We plot …' · 아래 _TYPO_CAPS 주석) → 캡션
     if len(t) < 12:                            # "Figure 1" 만 있는 상호참조 조각
         return None, "too_short"
     label = _norm_label(m.group("label"), kind)   # "Table ST1" → S1 · "TABLE II." → 2 (위 CAP_RE 주석)
@@ -301,7 +330,11 @@ def caption_rotation(page, cap_bbox):
 
 
 def text_blocks(page):
-    return [b for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
+    """쪽의 글 블록. 블록 머리가 본문 표지 낱말 (verb_rest) 로 떨어지는 블록은 여기서 글꼴을 한 번 더 본다 (`_typo_register` ·
+    위 _TYPO_CAPS 주석) — 블록을 읽는 모든 길 (extract · why · why_gaps · fill_gaps) 이 같은 판정을 받게 읽는 곳 하나에 둔다."""
+    blocks = [b for b in page.get_text("blocks") if b[6] == 0 and b[4].strip()]
+    _typo_register(page, blocks)
+    return blocks
 
 
 def _ink_lines(page):
@@ -455,6 +488,68 @@ def _block_dict_lines(b, by_no):
     if len(dl) != len(tl) or any(" ".join(x[0].split()) != t for x, t in zip(dl, tl)):
         return None
     return dl
+
+
+def _typo_head(dl, text):
+    """블록 머리의 캡션 머리 (키워드 + 번호) 글자가 다 굵고 그 뒤 첫 글자는 안 굵은가 → (판정, 머리 글꼴, 뒤 글꼴).
+    판정 True · False · None (dl 이 None · 머리 꼴이 아님 · span 글자가 머리 + 1 자보다 모자람). dl = `_block_dict_lines` 결과
+    (빈 줄 뺀 줄 · 줄 글이 blocks 와 같다) — 줄을 건너 span 글자를 차례로 세어 머리 글자 수만큼이 머리다
+    ('Fig.' ↵ 'S1 We plot …' 처럼 머리가 두 줄에 갈려도 센다). 순수 함수 (dict span 만 본다)."""
+    t = " ".join((text or "").split())
+    m = CAP_RE.match(t)
+    if dl is None or not m:
+        return None, None, None
+    need = sum(not ch.isspace() for ch in t[:m.end("label")])
+    got, hb, hf, rb, rf = 0, None, None, None, None
+    for _txt, _bb, spans in dl:
+        for sp in spans:
+            b = _span_bold(sp)
+            for ch in sp.get("text", ""):
+                if ch.isspace():
+                    continue
+                if got < need:
+                    got += 1
+                    hb = b if hb is None else (hb and b)
+                    hf = hf or sp.get("font")
+                    continue
+                rb, rf = b, sp.get("font")
+                break
+            if rb is not None:
+                break
+        if rb is not None:
+            break
+    if hb is None or rb is None:
+        return None, hf, rf
+    return bool(hb and not rb), hf, rf
+
+
+def _typo_register(page, blocks):
+    """쪽의 블록 중 판정 갈래가 verb_rest 인 것만 글꼴로 다시 본다 — 머리 굵음 + 뒤 보통이면 `_TYPO_CAPS` 에 적는다
+    (열쇠 = 빈칸 정규화한 블록 글 · 값 = 쪽 · 블록 · 글꼴 근거). verb_rest 블록이 없는 쪽은 dict 추출을 안 한다.
+    줄 좌표를 못 맞추면 (`_block_dict_lines` None) 적지 않는다 — 보수 쪽 (종전처럼 본문)."""
+    cand = [b for b in blocks if _caption_verdict(b[4])[1] == "verb_rest"]
+    if not cand:
+        return
+    by_no = _dict_lines_by_block(page)
+    for b in cand:
+        ok, hf, rf = _typo_head(_block_dict_lines(b, by_no), b[4])
+        if ok:
+            _TYPO_CAPS[" ".join(b[4].split())] = {"src": Path(page.parent.name or "").name, "page": page.number + 1,
+                                                   "block": _r1(b[:4]), "head_font": hf, "rest_font": rf}
+
+
+def _typo_log(dblocks, si_file):
+    """쪽별 블록 중 굵은 머리로 받은 블록 머리 캡션 → [{page, block, key, text, head_font, rest_font}] (extract diag 'typo_head' ·
+    `--why` 가 찍는다 · 회귀 대조가 하나하나 본다). 읽기만 한다."""
+    out = []
+    for pno, bl in enumerate(dblocks):
+        for b in bl:
+            ev = _TYPO_CAPS.get(" ".join((b[4] or "").split()))
+            h = is_caption(b[4]) if ev else None
+            if h:
+                out.append({"page": pno + 1, "block": _r1(b[:4]), "key": _cap_key(h, si_file)[0],
+                            "text": " ".join(b[4].split())[:120], "head_font": ev["head_font"], "rest_font": ev["rest_font"]})
+    return out
 
 
 def _split_block(b, dl, points):
@@ -1653,12 +1748,14 @@ def _dup_demote(rec, taken, out_dir=None):
 def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             maxpx=1500, relto=None, diag=None):
     """diag = dict 를 주면 PDF 마다 이 실행의 판정 재료를 담는다 (`--why_gaps` · 2026-12-02) —
-      diag['by_src'] = [{src, si, chapter, pages, chars, blocks, near, refs, skipped, mid_split}, …] (near · refs · skipped 는 아래 목록의
-      그 PDF 몫 그대로 · blocks = 쪽마다 쓴 블록 (doc_page_blocks) · mid_split = 덩어리 가운데 캡션 줄 기록 (나눔 · 막이)).
+      diag['by_src'] = [{src, si, chapter, pages, chars, blocks, near, refs, skipped, mid_split, typo_head}, …] (near · refs · skipped 는
+      아래 목록의 그 PDF 몫 그대로 · blocks = 쪽마다 쓴 블록 (doc_page_blocks) · mid_split = 덩어리 가운데 캡션 줄 기록 (나눔 · 막이) ·
+      typo_head = 굵은 머리로 받은 블록 머리 캡션 (`_typo_log` · 2026-12-02 ③)).
       None 이면 종전과 똑같다 (아무것도 안 담는다 · 판정은 안 바뀐다)."""
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
     taken = set()                              # 이번 실행에서 쓴 파일 이름 — 같은 번호 꼬리표가 겹치지 않게 (_dup_demote)
+    _TYPO_CAPS.clear()                         # 굵은 머리 캡션 기록은 논문 (이 실행의 PDF 묶음) 마다 새로 (위 _TYPO_CAPS 주석)
     si_given = any(SI_TAG.search(Path(p).stem) for p in pdf_paths)   # SI 번호의 끝 번호 대조는 SI 가 있을 때만
     for pdf_path in pdf_paths:
         _GCACHE.clear()                        # 문서마다 비운다 (위 주석 참고)
@@ -1799,7 +1896,8 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                 "src": str(pdf_path), "si": si, "chapter": chap_doc, "pages": doc.page_count,
                 "chars": sum(len(b[4]) for blocks_, _c, _t in pre for b in blocks_),
                 "blocks": [blocks_ for blocks_, _c, _t in pre],   # 쪽마다 extract 가 쓴 그 블록 (page_blocks) — 진단이 다시 안 읽게
-                "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:], "mid_split": mid_log})
+                "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:], "mid_split": mid_log,
+                "typo_head": _typo_log(dblocks, si)})
         doc.close()
 
     def sortkey(r):                            # 장-항 (2-1 · 2-10) · 같은 번호 꼬리표 ('3 (p.6)') 까지 (2026-12-01 · _label_sortkey)
@@ -2531,6 +2629,7 @@ def why(slug, pdfs, key=None):
     ⛔ 못 하는 것: 표의 최종 크롭은 안 찍는다 (문서 단위 다수결 · 표 검출이 extract 의 첫 바퀴에 있다) · 옆캡션 (_beside_rect) 의
       막힌 사유는 안 찍는다 (최종 크롭으로만 보인다).
     """
+    _TYPO_CAPS.clear()                         # extract 와 같다 — 굵은 머리 캡션 기록은 논문마다 새로
     for pdf_path in pdfs:
         _GCACHE.clear()
         doc = fitz.open(pdf_path)
@@ -2538,6 +2637,11 @@ def why(slug, pdfs, key=None):
         print(f"\n##### {Path(pdf_path).name[:78]}  (SI 파일? {si_file})")
         mid_log = []
         dblocks = doc_page_blocks(doc, si_file, log=mid_log)   # extract() 와 같은 블록 (덩어리 가운데 캡션 줄에서 나눔 · 2026-12-02)
+        for e in _typo_log(dblocks, si_file):
+            if key and e["key"] != key:
+                continue
+            print(f"  p{e['page']} {e['key']} 굵은 머리 캡션 — 본문 표지 낱말 (verb_rest) 로 시작하지만 머리 굵음 ({e['head_font']}) · "
+                  f"뒤 보통 ({e['rest_font']}) → 캡션 · {e['text'][:60]!r}")
         for e in mid_log:
             if key and e["key"] != key:
                 continue
@@ -5178,6 +5282,77 @@ def selftest():
         chk("머리만 있는 가운데 줄 'Fig. 13' (kahle2020 꼴) + 다음 줄 캡션 글 → 나눠 f13 을 자른다 · 캡션은 두 줄을 잇는다",
             [(e["key"], e["split"], e["head"]) for e in lg] == [("f13", True, "head_only")]
             and [f["key"] for f in m10["figures"]] == ["f13"] and cap10.startswith("Fig. 13 Distribution"))
+
+        # --- 굵은 머리 캡션 · 괄호 패널 (2026-12-02 · 빠진 그림 ③ · _TYPO_CAPS · PANEL_SUFFIX) — 음성 경로 포함
+        WE = " We plot the diffusion coefficient estimated from the total mean squared displacement."
+        c1 = _mdoc("typo_c1.pdf", [lambda p: (_img(p), _txt(318, "Fig. 2", font="hebo")(p), _txt(318, WE, x=86)(p))])
+        m1, _s1 = extract([c1], "typo_c1", dry=True, diag=(dg1 := {}))
+        t1k = [k for k in _TYPO_CAPS]
+        th1 = [e for s_ in dg1.get("by_src", []) for e in s_.get("typo_head", [])]
+        chk("★굵은 머리 'Fig. 2' + 보통 'We plot …' (kahle2020 RSC 꼴 · 종전 verb_rest 로 탈락) → 캡션 f2 를 자른다 · "
+            "diag typo_head 한 줄 (키 · 글꼴 근거)",
+            [f["key"] for f in m1["figures"]] == ["f2"] and m1["figures"][0]["caption"].startswith("Fig. 2 We plot")
+            and len(t1k) == 1 and [(e["key"], "Bold" in e["head_font"], "Bold" in (e["rest_font"] or "")) for e in th1]
+            == [("f2", True, False)])
+        c2 = _mdoc("typo_c2.pdf", [lambda p: (_img(p), _txt(318, "Fig. 2")(p), _txt(318, WE, x=86)(p))])
+        m2, _s2 = extract([c2], "typo_c2", dry=True)
+        chk("⛔음성: 같은 글을 머리까지 보통 글꼴로 → 종전대로 본문 (verb_rest) · 그림 없음 · 앞 실행 (c1) 의 기록이 안 샌다 "
+            "(extract 가 논문마다 _TYPO_CAPS 를 비운다)",
+            m2["figures"] == [] and _TYPO_CAPS == {} and _caption_verdict("Fig. 2" + WE)[1] == "verb_rest")
+        c3 = _mdoc("typo_c3.pdf", [lambda p: (_img(p), _txt(318, "Fig. 2")(p), _txt(318, WE, x=86, font="hebo")(p))])
+        m3, _s3 = extract([c3], "typo_c3", dry=True)
+        c3b = _mdoc("typo_c3b.pdf", [lambda p: (_img(p), _txt(318, "Fig. 2", font="hebo")(p), _txt(318, WE, x=86, font="hebo")(p))])
+        m3b, _s3b = extract([c3b], "typo_c3b", dry=True)
+        chk("⛔음성: 머리 보통 + 뒤 굵음 · 머리 · 뒤 다 굵음 → 머리가 따로 찍힌 게 아니다 → 본문 (그림 없음)",
+            m3["figures"] == [] and m3b["figures"] == [])
+        c4 = _mdoc("typo_c4.pdf", [lambda p: (_img(p), _txt(318, "Fig. 3", font="hebo")(p),
+                                              _txt(318, " shows the diffusion coefficient estimated from the total MSD.", x=86)(p))])
+        m4, _s4 = extract([c4], "typo_c4", dry=True)
+        chk("⛔음성: 굵은 머리여도 뒤가 소문자 ('Fig. 3 shows …' · lowercase_rest) 는 본문 — 굵은 본문 참조 저널 (Angew 꼴) 이 있다",
+            m4["figures"] == [] and _TYPO_CAPS == {})
+        c5 = _mdoc("typo_c5.pdf", [lambda p: (_img(p), _txt(318, "Fig. 4", font="hebo")(p),
+                                              _txt(329, "We show the provenance graph of the screening workflow.")(p))])
+        m5, _s5 = extract([c5], "typo_c5", dry=True)
+        chk("머리만 있는 첫 줄 'Fig. 4' (굵음) ↵ 'We show …' (보통 · kahle2020 그림 2 · 5 꼴) → 줄을 건너 세어 캡션 f4",
+            [f["key"] for f in m5["figures"]] == ["f4"])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            globals()["why"]("typo_c1", [c1], key="f2")
+        chk("--why 도 같은 판정 — '굵은 머리 캡션 … → 캡션' 줄 + 그 캡션의 최종 크롭 줄을 찍는다",
+            "굵은 머리 캡션" in buf.getvalue() and "최종 (extract 와 같은 길): (" in buf.getvalue())
+        sp_h = [{"text": "Fig.", "font": "Helvetica-Bold", "flags": 16}]
+        sp_r = [{"text": "S1", "font": "Helvetica-Bold", "flags": 16}, {"text": " We plot", "font": "Helvetica", "flags": 0}]
+        chk("_typo_head: 두 줄에 갈린 머리 ('Fig.' ↵ 'S1 We …') 도 센다 → True · ⛔ 'S1' 이 보통 → False · 뒤 글자 없음 · dl None → None",
+            _typo_head([("Fig.", (0, 0, 1, 1), sp_h), ("S1 We plot", (0, 1, 1, 2), sp_r)], "Fig.\nS1 We plot")[0] is True
+            and _typo_head([("Fig.", (0, 0, 1, 1), sp_h), ("S1 We plot", (0, 1, 1, 2),
+                                                             [{"text": "S1 We plot", "font": "Helvetica", "flags": 0}])],
+                           "Fig.\nS1 We plot")[0] is False
+            and _typo_head([("Fig. S1", (0, 0, 1, 1), [{"text": "Fig. S1", "flags": 16}])], "Fig. S1 We")[0] is None
+            and _typo_head(None, "Fig. S1 We plot")[0] is None)
+        chk("⛔음성 _typo_head: 머리 일부만 굵음 ('Fig.' 보통 · 'S1' 굵음 · 뒤 보통) → False (머리 글자가 **다** 굵어야 한다)",
+            _typo_head([("Fig.", (0, 0, 1, 1), [{"text": "Fig.", "font": "Helvetica", "flags": 0}]), ("S1 We plot", (0, 1, 1, 2), sp_r)],
+                       "Fig.\nS1 We plot")[0] is False)
+        extract([c1], "typo_c1", dry=True)                 # 기록에 c1 의 글이 남은 채로 —
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            globals()["why"]("typo_c2", [c2], key="f2")   # 같은 글 · 보통 글꼴 문서를 why 로 본다
+        chk("⛔음성: --why 도 논문마다 기록을 비운다 — 앞 실행 (c1 · 굵은 머리) 의 같은 글이 보통 글꼴 문서 (c2) 를 캡션으로 만들지 않는다",
+            "굵은 머리 캡션" not in buf.getvalue() and "최종 (extract 와 같은 길)" not in buf.getvalue())
+        chk("괄호 패널 'Figure 2(a): …' (pranami2015 SI 꼴) → 캡션 · 라벨 2 · 'Table 3(b). …' → 표 3 · ⛔ 'Figure 2(a) shows …' · "
+            "'Figure 2(a), (b) and (c) …' · 'Figure 2(ab): …' 는 종전대로 no_separator",
+            is_caption("Figure 2(a): Distribution of D for L = 11.26, N=1000. Red curve represents a fit.") == ("figure", "2", False)
+            and is_caption("Table 3(b). Lattice parameters of the relaxed cells") == ("table", "3", False)
+            and [_caption_verdict(x)[1] for x in ("Figure 2(a) shows the distribution of D for all of the cells",
+                                                  "Figure 2(a), (b) and (c) display the data for the cells",
+                                                  "Figure 2(ab): Distribution of D for the cells")] == ["no_separator"] * 3)
+        c6 = _mdoc("typo_c6.pdf", [lambda p: (_img(p, (60, 60, 540, 240)),
+                                              _txt(258, "Figure 2(a): Distribution of D for L = 11.26, N=1000.")(p),
+                                              _img(p, (60, 280, 540, 520)),
+                                              _txt(538, "Figure 2(b): Distribution of D for a given L = 5.63, N = 125.")(p))])
+        m6, _s6 = extract([c6], "typo_c6", dry=True)
+        chk("패널 캡션 둘 (같은 쪽 'Figure 2(a):' · 'Figure 2(b):') → 크롭 둘 다 남는다 (같은 번호 · 본 키 f2 + 쪽 꼬리표 f2p1) · "
+            "duplicate_labels",
+            sorted(f["key"] for f in m6["figures"]) == ["f2", "f2p1"] and bool(m6.get("duplicate_labels")))
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
