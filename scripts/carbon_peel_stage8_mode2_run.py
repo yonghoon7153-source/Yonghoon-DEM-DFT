@@ -366,50 +366,64 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         out["G_45_total_J_m2"] = round(g_tot, 6)
         out["G_45_shear_part_J_m2"] = round(G_raw_x, 6)
         out["G_45_normal_part_J_m2"] = round(G_raw_z, 6)
-        out["G_45_shear_fraction"] = round(G_raw_x / max(g_tot, 1e-9), 4)
-        out["truncated"] = bool(teffs_all[-1] > 0.01 * max(teff_max, 1e-6))
-        out["gate_status"] = "PASS" if (not out["truncated"] and dup_steps == 0) else "FAIL"
+        out["G_45_shear_fraction"] = round(G_raw_x / g_tot, 4) if g_tot > 0.0 else None
+        if not math.isfinite(teff_max) or teff_max <= 0.0:
+            out["truncated"] = True
+            out["gate_status"] = "INDETERMINATE_NONPOSITIVE_PEAK"
+        else:
+            out["truncated"] = bool(teffs_all[-1] > 0.01 * teff_max)
+            out["gate_status"] = "PASS" if (not out["truncated"] and dup_steps == 0) else "FAIL"
     else:
-        # Lock 2 (P2-S8-9 & P3-S8-3): explicit u_cut_um, tail window [0.60, u_cut], tail flatness check
+        # Lock 2 (P2-S8-9 & P3-S8-3 & NSQ-W8-02): explicit u_cut_um, tail flatness, exact positive tau_max (no 1e-6 floor!)
         u_cut = uxs[-1]
         u_lo = 0.60 if u_cut >= 0.70 else 0.75 * u_cut
         tail_taus = [t for u, t in zip(uxs, taus) if u >= u_lo]
         tau_res = statistics.median(tail_taus) if tail_taus else 0.0
         tail_std = statistics.pstdev(tail_taus) if len(tail_taus) >= 2 else float("nan")
-        tail_flat_ok = bool(len(tail_taus) >= 10 and (not math.isnan(tail_std)) and tail_std <= 0.05 * max(tau_max, 1e-6))
+        valid_peak = bool(math.isfinite(tau_max) and tau_max > 0.0)
+        tail_flat_ok = bool(valid_peak and len(tail_taus) >= 10 and math.isfinite(tail_std) and tail_std <= 0.05 * tau_max)
         G_II_ex = 0.0
         for i in range(1, len(rows)):
             du = uxs[i] - uxs[i - 1]
             ex0 = max(0.0, taus[i - 1] - tau_res)
             ex1 = max(0.0, taus[i] - tau_res)
             G_II_ex += 0.5 * (ex0 + ex1) * du
-        dil_ratio = sig_comp_max / max(tau_max, 1e-6)
-        tens_ratio = sig_max / max(tau_max, 1e-6)
-        max_abs_sig_ratio = max(dil_ratio, tens_ratio)
-        gate_dil_pass = bool(max_abs_sig_ratio < 0.05)
+        if valid_peak:
+            dil_ratio = sig_comp_max / tau_max
+            tens_ratio = sig_max / tau_max
+            max_abs_sig_ratio = max(dil_ratio, tens_ratio)
+            gate_dil_pass = bool(math.isfinite(max_abs_sig_ratio) and max_abs_sig_ratio < 0.05)
+        else:
+            dil_ratio = None
+            tens_ratio = None
+            max_abs_sig_ratio = None
+            gate_dil_pass = False
 
         out["u_cut_um"] = round(u_cut, 5)
         out["tail_window_um"] = [round(u_lo, 5), round(u_cut, 5)]
         out["tail_n_samples"] = len(tail_taus)
-        out["tail_std_MPa"] = round(tail_std, 6) if not math.isnan(tail_std) else None
+        out["tail_std_MPa"] = round(tail_std, 6) if math.isfinite(tail_std) else None
         out["tail_flat_ok"] = tail_flat_ok
         out["tau_res_tail_MPa"] = round(tau_res, 5)
         out["tau_excess_peak_MPa"] = round(max(0.0, tau_max - tau_res), 5)
         out["G_II_excess_protocol_J_m2"] = round(G_II_ex, 6)
         out["G_II_raw_divergent_diagnostic_J_m2"] = round(G_raw_x, 6)
         out["tau_eff_minus_mu_sigma_max_MPa"] = round(max(max(0.0, t - mu * sc) for t, sc in zip(taus, sig_comp)), 5)
-        out["dilatancy_ratio_sigcomp_over_taumax"] = round(dil_ratio, 4)
-        out["tensile_ratio_sigtens_over_taumax"] = round(tens_ratio, 4)
-        out["max_abs_sigzz_over_taumax"] = round(max_abs_sig_ratio, 4)
+        out["dilatancy_ratio_sigcomp_over_taumax"] = round(dil_ratio, 4) if dil_ratio is not None else None
+        out["tensile_ratio_sigtens_over_taumax"] = round(tens_ratio, 4) if tens_ratio is not None else None
+        out["max_abs_sigzz_over_taumax"] = round(max_abs_sig_ratio, 4) if max_abs_sig_ratio is not None else None
         out["gate_dilatancy_lt_0p05_pass"] = gate_dil_pass
         # P3-S8-3: do NOT hardcode truncated=False for Mode II
         out["truncated"] = bool(not tail_flat_ok)
-        out["protocol_end_status"] = "tail_plateau_flat" if tail_flat_ok else "tail_not_flat"
+        out["protocol_end_status"] = "tail_plateau_flat" if tail_flat_ok else ("nonpositive_peak" if not valid_peak else "tail_not_flat")
         if mode_tag == "mode2_freez":
-            out["gate_status"] = (
-                "PASS" if (gate_dil_pass and tail_flat_ok and dup_steps == 0)
-                else "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
-            )
+            if not valid_peak:
+                out["gate_status"] = "INDETERMINATE_NONPOSITIVE_PEAK"
+            else:
+                out["gate_status"] = (
+                    "PASS" if (gate_dil_pass and tail_flat_ok and dup_steps == 0)
+                    else "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
+                )
         else:
             out["gate_status"] = "DIAGNOSTIC_CONTROL_ONLY"
     return out

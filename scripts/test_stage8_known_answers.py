@@ -204,6 +204,42 @@ def test_T6_floating_2cluster_singularity_guard() -> dict:
     }
 
 
+def test_T7_mode2_zero_and_tiny_peak_guard() -> dict:
+    """NSQ-W8-02: tiny peak (tau=1e-8, sig=4e-8 -> ratio=4.0) and zero peak must NEVER pass."""
+    import tempfile
+    import carbon_peel_stage8_mode2_run as m2
+
+    def _make_trace(path: Path, tau_mpa: float, sig_mpa: float) -> None:
+        # Fx_top_nN = tau_MPa * A_app_um2 * 1e3 = tau_MPa * 4000
+        fx = tau_mpa * 4000.0
+        fz = sig_mpa * 4000.0
+        lines = ["# step time_ns ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN n_inter"]
+        for i in range(20):
+            ux = 0.04 * i  # 0.0 .. 0.76 um (>= 10 samples in tail)
+            lines.append(f"{i*100} {i*1.0:.4f} {ux:.6f} 0.0 {fx:.12e} {fz:.12e} {fx:.12e} {fz:.12e} 10")
+        path.write_text("\n".join(lines) + "\n", encoding="ascii")
+
+    with tempfile.TemporaryDirectory() as td:
+        p_tiny = Path(td) / "tiny.txt"
+        _make_trace(p_tiny, 1e-8, 4e-8)
+        r_tiny = m2.parse_shear_trace(p_tiny, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert abs(r_tiny["max_abs_sigzz_over_taumax"] - 4.0) < 1e-6, f"T7a FAIL: {r_tiny}"
+        assert r_tiny["gate_status"] != "PASS", f"T7a FAIL: tiny peak passed! {r_tiny}"
+
+        p_zero = Path(td) / "zero.txt"
+        _make_trace(p_zero, 0.0, 0.0)
+        r_zero = m2.parse_shear_trace(p_zero, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_zero["max_abs_sigzz_over_taumax"] is None, f"T7b FAIL: {r_zero}"
+        assert r_zero["gate_status"] == "INDETERMINATE_NONPOSITIVE_PEAK", f"T7b FAIL: {r_zero}"
+    return {
+        "id": "T7",
+        "status": "PASS",
+        "tiny_peak_ratio": r_tiny["max_abs_sigzz_over_taumax"],
+        "tiny_peak_gate": r_tiny["gate_status"],
+        "zero_peak_gate": r_zero["gate_status"],
+    }
+
+
 def main() -> None:
     results = [
         test_T0_jkr_contact_radius(),
@@ -213,8 +249,9 @@ def main() -> None:
         test_T4_spherical_pore_inscribed_diameter(),
         test_T5_network_series_resistor_known_answer(),
         test_T6_floating_2cluster_singularity_guard(),
+        test_T7_mode2_zero_and_tiny_peak_guard(),
     ]
-    print(json.dumps({"suite": "Stage 8 Known-Answer Suite (T0-T6)", "passed": len(results), "total": len(results), "results": results}, indent=2))
+    print(json.dumps({"suite": "Stage 8 Known-Answer Suite (T0-T7)", "passed": len(results), "total": len(results), "results": results}, indent=2))
 
 
 if __name__ == "__main__":

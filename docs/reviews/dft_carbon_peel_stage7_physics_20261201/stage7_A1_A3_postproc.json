@@ -847,27 +847,29 @@
         "A_real_over_A_nom_inter": 0.05775,
         "A_real_over_A_nom_band": 0.14753,
         "n_contacts_inter_step0": 592,
-        "G_dem_mJm2": 0.0,
-        "G_grip_mJm2": 0.0,
+        "peel_valid": false,
+        "invalid_reason": "INVALID_GRIP_FLYER_ARTIFACT",
+        "G_dem_mJm2": null,
+        "G_grip_mJm2": null,
         "G_dupre_area_inter_mJm2": 20.567,
         "G_jkr_force_ctrl_inter_mJm2": 8.996,
         "G_jkr_fixed_grip_inter_mJm2": 12.9802,
         "G_jkr_force_ctrl_ref_mJm2": 24.6161,
         "G_jkr_fixed_grip_ref_mJm2": 35.5183,
-        "G_bpm_break_cb3_est_mJm2": 0.0,
-        "G_unattributed_residual_mJm2": -24.6161,
-        "G_unattributed_residual_fg_ref_mJm2": -35.5183,
-        "G_grip_minus_G_dem_mJm2": 0.0,
+        "G_bpm_break_cb3_est_mJm2": null,
+        "G_unattributed_residual_mJm2": null,
+        "G_unattributed_residual_fg_ref_mJm2": null,
+        "G_grip_minus_G_dem_mJm2": null,
         "share_of_G_dem_pct": {
-          "jkr_force_ctrl_ref_primary": 0.0,
-          "jkr_fixed_grip_ref_secondary": 0.0,
-          "bpm_break_est": 0.0,
-          "unattributed_residual_primary_U_fl": 0.0,
-          "unattributed_residual_secondary_U_fg": 0.0
+          "jkr_force_ctrl_ref_primary": null,
+          "jkr_fixed_grip_ref_secondary": null,
+          "bpm_break_est": null,
+          "unattributed_residual_primary_U_fl": null,
+          "unattributed_residual_secondary_U_fg": null
         },
         "share_of_G_grip_pct": {
-          "G_dem_band": 0.0,
-          "grip_minus_dem_bulk_elastic_viscous": 0.0
+          "G_dem_band": null,
+          "grip_minus_dem_bulk_elastic_viscous": null
         }
       },
       "A2_unloaded": {
