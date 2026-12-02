@@ -1,0 +1,14 @@
+{
+  "n_rows": 16001,
+  "tau_max_MPa": 0.22978,
+  "median_abs_sigzz_over_taumax_pct": 0.414,
+  "p95_abs_sigzz_over_taumax_pct": 1.191,
+  "p99_abs_sigzz_over_taumax_pct": 2.206,
+  "max_abs_sigzz_over_taumax_pct": 6.855,
+  "rows_gt_5pct": 6,
+  "rows_gt_5pct_share_pct": 0.0375,
+  "rows_gt_5pct_ux_range_um": [
+    0.0421,
+    0.04425
+  ]
+}
