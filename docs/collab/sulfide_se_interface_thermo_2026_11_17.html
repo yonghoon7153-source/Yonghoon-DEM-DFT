@@ -96,6 +96,7 @@ table.energy th { white-space: nowrap; }
 
 <h1>황화물 고체전해질 계면 부반응 — 열역학 계산 보고</h1>
 <p class="byline"><time datetime="2026-11-17">2026-11-17</time> · 안용훈</p>
+<p class="byline"><time datetime="2026-12-02">2026-12-02</time> 판 — 3 절에 LZO 자체의 안정 창 (B.4) 과 ZrO₂ 띠틈 (B.5) 을 더했다. 다른 값은 그대로다.</p>
 <p>고체전해질 Li₆PS₅Cl (이하 LPSCl) 이 다른 물질과 맞닿는 두 자리에서 어떤 반응이 열역학적으로 가능한지 계산했다. 두 사례 모두 공개 데이터베이스 Materials Project 의 화합물 에너지로 같은 방법을 썼다. 사례 B 끝에는 우리 DFT 로 따로 계산한 띠틈을 참고로 붙였다.</p>
 
 <nav class="toc" aria-label="차례">
@@ -325,15 +326,28 @@ table.energy th { white-space: nowrap; }
 </div>
 <p class="caveat">산물은 열역학 후보다. 실제 계면 (CEI) 성분을 확정한 것이 아니고, 얼마나 생기는지도 알려 주지 않는다. XPS 로 볼 성분을 고를 때 출발점으로 쓴다.</p>
 
-<h3 id="b-gap">B.4 참고 — Li₂ZrO₃ 띠틈 (우리 DFT · Materials Project 아님)</h3>
+<h3 id="b-window">B.4 LZO 자체의 안정 창 (Materials Project · Li 가 드나드는 조건)</h3>
+<ul>
+<li>MP (GGA/GGA+U · 0 K) grand-potential 기준 Li₂ZrO₃ 는 0.05 V (vs Li/Li⁺) 아래에서 환원 분해하고 3.40 V 위에서 산화 분해한다 (산화 첫 계단 산물 ZrO₂ + O₂ — Li 2 개를 한 계단에 다 내놓는다).</li>
+<li>요청 문서의 셀의 화성 상한 3.8 · 4.4 V (vs Li/Li⁺) 는 이 창의 밖 (산화 쪽) 이다 (열역학 위치).</li>
+</ul>
+<p class="caveat">열역학적 위치다 — 'LZO 코팅이 3.8 · 4.4 V 에서 분해된다' 거나 '보호하지 못한다' 는 뜻이 아니고, O₂ 가 얼마나 나오는지도 알려 주지 않는다. 반응 속도 · 생성량 · 보호 효과는 실험과 함께 판단한다. 0 K 결정 Li₂ZrO₃ 에서 Li 만 드나들게 한 창이라 엔트로피 · 계면 반응 · 비정질이나 비화학량 코팅은 들어 있지 않다. O₂ 는 Materials Project 의 보정 에너지를 기준으로 했으므로, 셀 안의 O₂ 분압이 다르면 산화 한계가 옮겨 간다. 이 창은 띠틈이나 실험 CV 창과 같은 값이 아니다.</p>
+
+<h3 id="b-gap">B.5 참고 — Li₂ZrO₃ · ZrO₂ 띠틈 (우리 DFT · Materials Project 아님)</h3>
+<p><strong>Li₂ZrO₃</strong> (코팅)</p>
 <ul>
 <li>우리 PBE (fixed-occupation nscf) 계산으로 Li₂ZrO₃ 의 띠틈은 <strong>3.93 eV</strong> 다. 띠틈 바로 아래 (VBM) 는 주로 O 2p, 바로 위 (CBM) 는 주로 Zr 4d 상태가 만든다 (PDOS — 띠 가장자리 1 eV 안에서 각각 93 % · 82 %).</li>
-<li>같은 방법으로 계산한 산물 후보 Li₃PO₄ (5.93 eV) · LiCl (6.26 eV) 보다 좁다.</li>
-<li>계산 확인: 같은 조건의 대조 잡 P₂O₅ 가 기준값과 0.0005 eV 안에서 맞았고, 컷오프를 올려도 (90/720 Ry) 띠틈이 0.004 eV 만 바뀌었다.</li>
+<li>같은 방법으로 계산한 산물 후보 Li₃PO₄ (5.93 eV) · LiCl (6.26 eV) 보다 좁다 (상대 · PBE 끼리).</li>
+<li>계산 확인: 컷오프를 올려도 (90/720 Ry) 띠틈이 0.004 eV 만 바뀌었다.</li>
 </ul>
-<p class="caveat">PBE 띠틈은 이런 절연체에서 실제보다 30–50 % 작게 나온다. 띠틈은 산화 안정 전압과 같지 않고, 전자 전도도 · 누설전류 · 코팅의 보호 효과를 혼자서 정하지 않는다. 실험 띠틈이나 문헌 값과 나란히 놓지 않는다.</p>
+<p><strong>ZrO₂</strong> (B.3 · B.4 의 산물 후보)</p>
+<ul>
+<li>우리 PBE (fixed-occupation nscf · 컷오프 90/720 Ry) 기준 단사정 ZrO₂ (P2₁/c) 띠틈은 <strong>3.66 eV</strong> 이고 VBM 은 O 2p · CBM 은 Zr 4d 가 주로 만든다 (띠 가장자리 1 eV 창 O p 93 % · Zr d 86 %).</li>
+<li>같은 방법으로 계산한 Li₂ZrO₃ (3.93 eV) 보다 0.28 eV 좁다 (상대 · PBE 끼리 · 둘 다 컷오프 90/720 Ry 로 맞춰도 0.28 eV).</li>
+</ul>
+<p class="caveat"><strong>띠틈은 버티는 전압이 아니다</strong> — B.4 의 안정 창과 같은 축에 놓지 않는다. 띠틈은 전자 전도도 · 누설전류 · 코팅의 보호 효과도 혼자서 정하지 않는다. ZrO₂ 띠틈만으로 'ZrO₂ 가 생기면 전자를 막는다' 고 말하지 않는다 — ZrO₂ 가 실제로 생기는지, 얼마나 생기고 어떻게 이어지는지는 이 계산 밖이다. PBE 띠틈은 이런 절연체에서 실제보다 30–50 % 작게 나온다. 실험 띠틈이나 문헌 값과 나란히 놓지 않는다.</p>
 
-<h3 id="b-interpretation">B.5 해석</h3>
+<h3 id="b-interpretation">B.6 해석</h3>
 <ul>
 <li>같은 기준에서 NCA–LZO 쌍의 최소 반응에너지는 NCA–LPSCl 쌍의 1/10 아래다. 이것은 두 계면 쌍의 열역학 구동력을 비교한 것이다.</li>
 <li>LZO–LPSCl 쪽은 O 와 S 를 바꾸는 반응이 가능해서, 그 계면에서는 Li₃PO₄ · ZrO₂ · Li₂S · LiCl 이 후보 성분이다.</li>
@@ -377,7 +391,7 @@ table.energy th { white-space: nowrap; }
 <li><strong>양극</strong>: Li<sub>y</sub>(Ni,Co,Al)O₂ 를 y = 1.0 부터 0.1 까지 0.1 간격으로 두고, 그 조성의 에너지를 상평형도 (hull) 에서 읽었다.</li>
 <li><strong>닫힌계 혼합 곡선</strong>: (1−x) A + x B 의 혼합 반응에너지를 x 에 따라 구하고 가장 깊은 점을 최소 반응에너지로 했다 (혼합물 원자당).</li>
 <li><strong>확인</strong>: 같은 도구로 다시 낸 LPSCl–LiCoO₂ (−322.7 meV/atom) · LPSCl–Li₀.₅CoO₂ (−454.9 meV/atom) 가 앞선 계산과 같았다. 열린계는 전위 격자의 끝점 칸 (한쪽 물질만 남는 칸) 을 판독에서 뺐다.</li>
-<li><strong>띠틈 (B.4)</strong>: Materials Project 의 관측 구조 (Li₂ZrO₃ · C2/c) 에서 Quantum ESPRESSO PBE 로 셀까지 이완한 뒤, 고정 점유 nscf 의 고유값으로 VBM · CBM 을 읽었다 (DOS 문턱 판독 아님). 컷오프 60/480 Ry · 균일 k 격자 452 점 · Zr 은 GBRV 퍼텐셜.</li>
+<li><strong>띠틈 (B.5)</strong>: Materials Project 의 관측 구조 (Li₂ZrO₃ · C2/c) 에서 Quantum ESPRESSO PBE 로 셀까지 이완한 뒤, 고정 점유 nscf 의 고유값으로 VBM · CBM 을 읽었다 (DOS 문턱 판독 아님). 컷오프 60/480 Ry · 균일 k 격자 452 점 · Zr 은 GBRV 퍼텐셜.</li>
 </ul>
 
 <h2 id="glossary">부록 B. 용어</h2>
