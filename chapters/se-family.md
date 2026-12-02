@@ -1,12 +1,12 @@
 # 다른 전해질 계열
 
-전해질 · 계면 · 장 `se-family` · 논문 20편 · 읽기 카드 20편
+전해질 · 계면 · 장 `se-family` · 논문 20편 · 읽기 카드 19편
 
 > 할라이드, 가넷 산화물, LGPS 계, 안티페로브스카이트, Na 계.
 
 ## 장 서문 — 계열이 달라도 전도와 전극 앞 안정은 따로 움직인다
 
-*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 LGPS형 황화물, 가넷 산화물, 할라이드에서 전도도는 음이온과 골격의 짜임, 자리무질서, 도펀트 자리에 따라 크게 움직였다. [근거: Ong et al. 2013 (`ong2013_lgps_family_substitution`); Kim et al. 2025 (`kim2025_li3ycl6_new_crystal_structure`); Schlem et al. 2020 (`schlem2020_li3mcl6_cation_site_disorder`); Anderson et al. 2024 (`anderson2024_llzo_comprehensive_dopant_screening`)]
 
@@ -94,5 +94,5 @@ LGPS형 황화물, 가넷 산화물, 할라이드에서 전도도는 음이온�
 | `park2026_llzo_li13si4_dopant_interface_thermal_battery` | Park et al. 2026 | Dopant-controlled early-stage stability of LLZO/Li13Si4 interfaces for thermal batteries | 773 K, 8 ps AIMD에서 Ta 도핑 LLZO 계면의 접착 감소가 가장 작았다. 다만 차이는 시간 요동 안에 있어 정성 경향에 그친다. |
 | `ren2026_li2zrcl6_low_ion_potential_doping` | Ren et al. 2026 | Regulation of the Lattice dynamics of Li2ZrCl6 solid electrolytes via low-ion-potential element doping for all-solid-state batteries | 저-이온퍼텐셜 희토류 치환이 Li를 늘려 전도도를 올렸다고 보고하지만, 서술자와 계산 근거는 약한 프리프린트다 |
 | `zeng2026_ga_llzto_site_specific_substitution` | Zeng et al. 2026 | Unlocking the naturally chemical stable garnet electrolytes via lithium site-specific decoupling substitution | 저온 기상 교환으로 LLZTO의 팔면체 Li 자리만 Ga³⁺로 막으면 Li⁺/H⁺ 교환이 끊기고 전도도는 유지된다. |
-| `zhou2026_high_entropy_lgps_multicationic` | Zhou et al. 2026 | A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries | 다섯 4가 원소로 치환한 LGPS는 Li 금속 내성이 좋아졌지만, 검토 측은 전도도 향상이 엔트로피보다 Ge 유무와 열간가압에서 왔다고 본다. |
+| `zhou2026_high_entropy_lgps_multicationic` | Zhou et al. 2026 | A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries | (카드 없음) |
 | `ziemke2026_li3ocl_substitutional_defects` | Ziemke et al. 2026 | Ab initio Study of Substitutional Defects in Li₃OCl Solid Electrolyte for Li-ion Batteries | Li₃OCl의 Li 자리 치환 열 종을 5원자 셀로 계산했으나, 검토 측은 33.3 % 치환과 부호 반전 해석 때문에 결함 값으로 쓸 수 없다고 본다. |
