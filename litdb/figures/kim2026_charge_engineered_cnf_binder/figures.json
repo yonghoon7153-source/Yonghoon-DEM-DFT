@@ -123,6 +123,27 @@
    "blank": 0.421
   },
   {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Fig. 7 | Linear sweep voltammetry (LSV) profiles of PVDF and c-CNF binders.",
+   "rotated_deg": 0,
+   "bbox": [
+    150.7,
+    107.4,
+    443.8,
+    332.9
+   ],
+   "w": 1221,
+   "h": 941,
+   "dpi": 300,
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "blank": 0.964,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "fS9",
    "kind": "figure",
    "label": "S9",
@@ -824,6 +845,20 @@
    "dpi": 300,
    "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
    "blank": 0.946
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS7"
+   ],
+   "src": [
+    "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

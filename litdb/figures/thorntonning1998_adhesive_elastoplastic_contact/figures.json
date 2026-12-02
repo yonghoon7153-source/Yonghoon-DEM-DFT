@@ -8,6 +8,48 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "F19. 1. N0rma1 tract10n d15tr16ut10n f0r e1a5t1c-perfect1y p1a5t1c 5phere5. 3P, P: = 22ra~ (14)",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    49.4,
+    627.0,
+    220.0
+   ],
+   "w": 2613,
+   "h": 712,
+   "dpi": 300,
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "blank": 0.937,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "F19.2. F0rce--d15p1acen1ent re1at10n5h1p f0r e1a5t1c-perfect1y p1a5t1c 5phere5.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    514.9,
+    627.0,
+    719.3
+   ],
+   "w": 2613,
+   "h": 853,
+   "dpi": 300,
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "blank": 0.945,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -103,6 +145,27 @@
    "blank": 0.867
   },
   {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "F19. 8. Effect 0f 1mpact ve10c1ty 0n the n0rma1 c0ntact f0rce-d15p1acement re5p0n5e f0r adhe51ve, e1a5t1c-perfect1y p1a5t1c 5phere5.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    473.8,
+    627.0,
+    709.5
+   ],
+   "w": 2613,
+   "h": 983,
+   "dpi": 300,
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "blank": 0.943,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f9",
    "kind": "figure",
    "label": "9",
@@ -141,6 +204,22 @@
    "blank": 0.976,
    "dup_of": "fig_9.png",
    "note": "크롭이 fig_9.png 와 바이트 동일 → 이 번호는 실제로 잘린 적이 없다. 삭제하고 재추출 대상으로 남김."
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1",
+    "f2",
+    "f8"
+   ],
+   "src": [
+    "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

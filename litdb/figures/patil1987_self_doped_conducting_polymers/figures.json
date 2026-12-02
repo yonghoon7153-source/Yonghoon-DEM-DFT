@@ -28,6 +28,27 @@
    "blank": 0.985
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. In situ absorption spectra of P3-ETSH; the electrolyte was fluoroboric acid- triflouroacetic acid (at a ratio of 3 to 10) at a concentration of about 0.2 M in aceto- nitrile. The series of spectra were taken with the cell charged to successively higher open circuit voltages. In this case, the polymer was abserved to dope spontaneously in the strongly acidic electrolyte solution (see text).",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    227.5,
+    468.0,
+    295.8
+   ],
+   "w": 1950,
+   "h": 285,
+   "dpi": 300,
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "blank": 0.97,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -46,6 +67,20 @@
    "dpi": 300,
    "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
    "blank": 0.981
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5"
+   ],
+   "src": [
+    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

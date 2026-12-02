@@ -236,6 +236,27 @@
    "blank": 0.9
   },
   {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 16,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. The MPR predicted - Simulated effective thermal conductivity keff graph for the cathodes, overall porosity of samples is εoverall=21.1 %.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    524.9,
+    293.9,
+    721.3
+   ],
+   "w": 1094,
+   "h": 819,
+   "dpi": 300,
+   "src": "26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf",
+   "blank": 0.959,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f14",
    "kind": "figure",
    "label": "14",
@@ -405,6 +426,20 @@
    "dpi": 300,
    "src": "26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf",
    "blank": 0.904
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f13"
+   ],
+   "src": [
+    "26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

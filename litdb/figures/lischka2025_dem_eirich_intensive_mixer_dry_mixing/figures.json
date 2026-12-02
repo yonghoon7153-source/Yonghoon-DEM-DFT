@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Scetch of the Eirich EL1.0 mixer with internals.",
+   "rotated_deg": 0,
+   "bbox": [
+    33.6,
+    567.1,
+    293.5,
+    732.9
+   ],
+   "w": 1083,
+   "h": 692,
+   "dpi": 300,
+   "src": "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf",
+   "blank": 0.892,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -426,6 +447,20 @@
    "dpi": 300,
    "src": "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf",
    "blank": 0.842
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

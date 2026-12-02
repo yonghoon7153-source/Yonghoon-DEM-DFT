@@ -1656,7 +1656,7 @@
   ]
  },
  "huang2025_dem_lbm_heat_conduction_composite_cathode": {
-  "figures": 21,
+  "figures": 22,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf"
@@ -2236,7 +2236,7 @@
   ]
  },
  "kim2026_charge_engineered_cnf_binder": {
-  "figures": 43,
+  "figures": 44,
   "generated": "2026-08-05",
   "pdfs": [
    "이용민 교수님/04. Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
@@ -2821,7 +2821,7 @@
   ]
  },
  "lischka2025_dem_eirich_intensive_mixer_dry_mixing": {
-  "figures": 21,
+  "figures": 22,
   "generated": "2026-09-19",
   "pdfs": [
    "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf"
@@ -3373,7 +3373,7 @@
   ]
  },
  "nadeem2023_gnn_mixing_index": {
-  "figures": 9,
+  "figures": 10,
   "generated": "2026-09-19",
   "pdfs": [
    "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf"
@@ -3797,7 +3797,7 @@
   ]
  },
  "patil1987_self_doped_conducting_polymers": {
-  "figures": 2,
+  "figures": 3,
   "generated": "2026-09-03",
   "pdfs": [
    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
@@ -4625,7 +4625,7 @@
   ]
  },
  "thorntonning1998_adhesive_elastoplastic_contact": {
-  "figures": 7,
+  "figures": 10,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf"

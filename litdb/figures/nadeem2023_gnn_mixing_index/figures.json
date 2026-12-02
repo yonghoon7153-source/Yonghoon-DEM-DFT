@@ -68,6 +68,27 @@
    "blank": 0.666
   },
   {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 4,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Sub-samples division in Lacey’s index measurements. Sub-samples 1 and 2 show an initially segregated state, while 3 and 4 are the sub-samples after mixing.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    615.2,
+    294.7,
+    738.1
+   ],
+   "w": 1097,
+   "h": 513,
+   "dpi": 300,
+   "src": "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf",
+   "blank": 0.424,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f5",
    "kind": "figure",
    "label": "5",
@@ -186,6 +207,20 @@
    "dpi": 300,
    "src": "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf",
    "blank": 0.888
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f4"
+   ],
+   "src": [
+    "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }
