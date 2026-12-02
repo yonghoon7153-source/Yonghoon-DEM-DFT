@@ -43,7 +43,8 @@ digest(`litdb/papers/<slug>.md`) 본문에 `Fig. 5e` 같은 언급이 나오면 
   · 글 블록 **가운데**에서 시작하는 캡션 (그림 속 라벨 줄과 한 블록으로 묶인 캡션) 은 그 줄에서 블록을 나눠 읽는다
     (2026-12-02 · `doc_page_blocks`). 막이 (MID_GUARDS) 에 걸린 줄은 안 나눈다 — 앞 줄이 본문 꼴이고 문장 중간에서 끊김 ·
     같은 블록 캡션 문장 안 · 약한 머리 ('Fig. 8 Distribution …' · 쉼표 · en-dash) · 같은 번호 블록 머리 캡션이 이미 있음 ·
-    같은 번호 가운데 줄이 둘 이상. 앞 셋은 머리가 굵고 앞 줄 끝이 안 굵으면 풀린다 — 굵기 정보가 없는 스캔 · OCR 본은 글로만 가른다.
+    같은 번호 가운데 줄이 둘 이상. 앞 셋은 머리가 굵고 앞 줄 끝이 안 굵으면 풀린다 · 굵기를 못 읽는 PDF 는 그 줄의 머리 · 뒤 글꼴 짝이
+    이 문서에서 글로 받은 캡션 짝과 같고 앞 줄 끝 글꼴이 머리와 다르면 풀린다 (②b) — 글꼴 정보가 없는 스캔 · OCR 본은 글로만 가른다.
     한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. …') 은 여전히 못 읽는다.
   · 본문 표지 낱말로 시작하는 블록 머리 캡션 ('Fig. S2 We plot …' · RSC 꼴) 은 머리 (키워드 + 번호) 가 굵고 뒤 첫 글자가 안 굵을 때만
     캡션으로 받는다 (2026-12-02 · `_typo_register` · `_TYPO_CAPS`). 굵기 정보가 없는 스캔 · OCR 본 · 머리와 뒤를 같은 굵기로
@@ -409,9 +410,10 @@ def page_blocks(page):
 #   나눈 줄 · 안 나눈 줄을 다 기록한다 (extract diag 'mid_split' · `--why` 가 찍는다).
 MID_GUARDS = {
     "weak_head": "머리 뒤가 약한 구분 (쉼표 · 빈칸 · en-dash — 'Figure 7, Schematic' · 'Fig. 8 Distribution' · 'Fig. 2–4') 이고 "
-                 "머리 글꼴이 앞 줄과 다르지 않다 (굵은 머리 + 앞 줄 끝은 안 굵음 이 아니다)",
+                 "머리 글꼴이 앞 줄과 다르지 않다 (굵은 머리 + 앞 줄 끝은 안 굵음 · 또는 문서 캡션 글꼴 짝 + 앞 줄 끝 글꼴 ≠ 머리 가 아니다)",
     "prose_wrap": "앞 줄이 본문 꼴 (30 자 · 5 낱말 이상 · 낱말 비율 0.5 이상) 이고 . ! ? 없이 끝난다 — "
-                  "'… shown in ↵ Fig. 3. The …' 일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 나눈다)",
+                  "'… shown in ↵ Fig. 3. The …' 일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 · 또는 머리 · 뒤 글꼴 짝이 이 문서 캡션 짝이고 "
+                  "앞 줄 끝 글꼴이 머리와 다르면 나눈다)",
     "in_caption": "같은 블록의 캡션 글 안이다 (블록 머리 · 앞 가운데 캡션 뒤로 . ! ? 로 끝난 줄이 아직 없다) — 캡션 속 "
                   "'Fig. 2. …' 로 시작하는 줄일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 나눈다)",
     "key_has_caption": "이 PDF 에 같은 번호의 블록 머리 캡션이 이미 있다 — 그 캡션이 이긴다 (가운데 줄은 본문 · 이어지는 쪽일 수 있다)",
@@ -637,12 +639,35 @@ def _split_block(b, dl, points):
     return out
 
 
+def _end_font(spans):
+    """줄 끝 (글자가 있는 마지막 span) 의 글꼴 이름 · 글자 없으면 None."""
+    for sp in reversed(list(spans or ())):
+        if (sp.get("text") or "").strip():
+            return sp.get("font")
+    return None
+
+
+def _mid_style_distinct(doc, dl, i):
+    """블록 가운데 줄 i 가 글꼴로 따로 찍힌 캡션 머리인가 (②b · 2026-12-02) — 그 줄부터의 머리 (한 글꼴) · 뒤 첫 글자 글꼴 짝이 이 문서에서
+    **글로 받은** 캡션들의 짝 (`_doc_caption_styles`) 이고 (머리 ≠ 뒤) 앞 줄 끝 글꼴이 머리 글꼴과 다르다.
+    왜: kahle2020 본문 (RSC 출판 PDF) 은 글꼴 이름이 가려져 ('AdvOT…') 굵은 머리 근거 (`_head_bold`) 가 안 선다 — 그림 7 · 13 의 머리만 있는
+    가운데 줄 ('Fig. 7' ↵ 캡션 글) 이 앞 줄이 본문 꼴이라 prose_wrap 막이에 걸려 남았다. 본문 줄바꿈 참조 ('… shown in ↵ Fig. 3. The …') 는
+    머리가 앞 줄과 같은 본문 글꼴이라 여기 안 걸린다. ⛔ 못 하는 것: 글로 받은 캡션이 하나도 없는 문서 · 캡션 머리를 본문 글꼴로 찍는 문서."""
+    sub = dl[i:]
+    h, r = _head_rest_fonts(sub, " ".join(x[0] for x in sub))
+    if not (h and r and h != r):
+        return False
+    pe = _end_font(dl[i - 1][2]) if i >= 1 else None
+    return pe is not None and pe != h and (h, r) in _doc_caption_styles(doc)
+
+
 def doc_page_blocks(doc, si_file, log=None):
     """문서 전체의 쪽별 블록 = 쪽마다 page_blocks + **덩어리 가운데 캡션 줄에서 나눈 블록** (2026-12-02 · 위 MID_GUARDS 주석).
 
     extract · why 가 이것을 쓴다 (`--why_gaps` 는 extract 의 diag 블록을 그대로 받는다) — 한쪽만 나누면 진단이 크롭과 갈린다.
     문서 단위인 까닭: 막이 key_has_caption · key_ambiguous 는 그 PDF 의 다른 쪽을 봐야 정한다.
-    log = list 를 주면 후보 줄마다 {page, block, line, key, text, head, split, why} 를 더한다 (why = MID_GUARDS 열쇠 · 나눴으면 None ·
+    log = list 를 주면 후보 줄마다 {page, block, line, key, text, head, split, why, by} 를 더한다 (why = MID_GUARDS 열쇠 · 나눴으면 None ·
+    by = 글꼴 근거 'bold' (굵은 머리 + 앞 줄 끝 안 굵음) · 'doc_style' (문서 캡션 글꼴 짝 + 앞 줄 끝 글꼴 ≠ 머리 · ②b) · None ·
     line = 그 블록의 빈 줄 뺀 줄 번호 · `--why_gaps` 후보 줄과 같은 셈).
     가운데 캡션 후보가 없는 문서는 page_blocks 그대로다 (dict 추출도 안 한다).
     ⛔ 못 하는 것: 한 줄 가운데서 시작하는 캡션 ('… text. Figure 5. …') · 블록 경계에서 갈린 머리 ('Fig.' ↵ 다음 블록 '5') ·
@@ -681,6 +706,9 @@ def doc_page_blocks(doc, si_file, log=None):
             c["why"] = "no_line_geometry"
             continue
         distinct = _head_bold(dl[c["i"]][2], c["text"]) is True and _end_bold(dl[c["i"] - 1][2]) is False
+        c["by"] = "bold" if distinct else None
+        if not distinct and _mid_style_distinct(doc, dl, c["i"]):     # 굵기를 못 읽는 PDF (글꼴 이름이 가려짐 · ②b)
+            distinct, c["by"] = True, "doc_style"
         if not distinct:
             if c["head"] == "weak":
                 c["why"] = "weak_head"
@@ -711,7 +739,7 @@ def doc_page_blocks(doc, si_file, log=None):
         pages[pno] = nb
     if log is not None:
         log.extend({"page": c["pno"] + 1, "block": _r1(c["block"]), "line": c["i"], "key": c["key"], "text": c["text"][:120],
-                    "head": c["head"], "split": c["why"] is None, "why": c["why"]} for c in cands)
+                    "head": c["head"], "split": c["why"] is None, "why": c["why"], "by": c.get("by")} for c in cands)
     return pages
 
 
@@ -5531,6 +5559,34 @@ def selftest():
                                                {"text": " We", "font": "B"}])], "Fig. 2 We") == (None, "B")
             and _head_rest_fonts([("x", None, [{"text": "Fig. 2", "font": "A"}])], "Fig. 2") == (None, None)
             and _head_rest_fonts(None, "Fig. 2 We show") == (None, None))
+        # ②b 가운데 줄 — 굵기를 못 읽는 PDF 는 머리 · 뒤 글꼴 짝이 문서 캡션 짝이고 앞 줄 끝 글꼴 ≠ 머리면 나눈다 (kahle2020 그림 7 · 13 꼴)
+        SC1 = " Schematic of the synthetic cell stack used in this test paper."
+        DIS = "Distribution of the particle size in the mixer at 60 rpm."
+
+        def _p1(head_font, rest_font="helv", x=84):
+            return lambda p: (_img(p), _txt(318, "Fig. 1", font=head_font)(p), _txt(318, SC1, x=x, font=rest_font)(p))
+
+        def _p2(prev_font="helv", head_font="tiro", rest_font="helv"):
+            return lambda p: (_img(p), _txt(318, PR, fs=9, font=prev_font)(p), _txt(329, "Fig. 2", fs=9, font=head_font)(p),
+                              _txt(340, DIS, fs=9, font=rest_font)(p))
+        t11 = _mdoc("mid_t11.pdf", [_p1("tiro"), _p2()])
+        pb, base, lg = _mid(t11)
+        m11, _s11 = extract([t11], "mid_t11", dry=True)
+        chk("★②b 머리만 있는 가운데 줄 'Fig. 2' (Times · 굵지 않음) ↵ 캡션 글 (Helvetica) · 앞 줄은 본문 꼴 (Helvetica) — 문서 캡션 'Fig. 1 …' 이 "
+            "같은 짝 (Times → Helvetica) → 나눠 f2 를 자른다 · 기록 by doc_style (kahle2020 그림 7 · 13 꼴)",
+            [(e["key"], e["split"], e["by"]) for e in lg] == [("f2", True, "doc_style")] and sorted(f["key"] for f in m11["figures"]) == ["f1", "f2"])
+        t12 = _mdoc("mid_t12.pdf", [_p1("cour", x=90), _p2()])
+        pb, base, lg = _mid(t12)
+        chk("⛔음성 ②b: 문서 캡션 짝 (Courier → Helvetica) 과 가운데 줄 짝 (Times → Helvetica) 이 다르면 → 종전대로 prose_wrap (안 나눔)",
+            pb == base and [(e["key"], e["split"], e["why"], e["by"]) for e in lg] == [("f2", False, "prose_wrap", None)])
+        t13 = _mdoc("mid_t13.pdf", [_p1("tiro"), _p2(prev_font="tiro")])
+        pb, base, lg = _mid(t13)
+        chk("⛔음성 ②b: 앞 줄 끝도 머리와 같은 글꼴 (Times) 이면 머리가 따로 찍힌 근거가 아니다 → prose_wrap (안 나눔)",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f2", False, "prose_wrap")])
+        t14 = _mdoc("mid_t14.pdf", [_p1("helv"), _p2(prev_font="cour", head_font="helv")])
+        pb, base, lg = _mid(t14)
+        chk("⛔음성 ②b: 머리와 뒤가 같은 글꼴 (문서 캡션도 가운데 줄도 Helvetica 한 글꼴 · 앞 줄만 Courier) 은 짝 근거가 아니다 → prose_wrap (안 나눔)",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f2", False, "prose_wrap")])
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
