@@ -120,7 +120,11 @@ set -o pipefail
 echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader)"
 # ⚠ ibb 는 7 월 conda env (myenv) 의 gcc · make 가 PATH 앞에 있다 — NVHPC 설치 · makelocalrc 가 그 gcc 를 박지 않게 conda 경로를 뺀다 (빌드 스크립트와 같은 거름)
 CURL=$(command -v curl) || { echo "STOP: curl 없음"; exit 1; }   # ibb 의 curl · wget 은 anaconda3 경로 — 경로를 빼기 전에 잡아 둔다
+# ⚠ 12-02 실측 (잡 381097): QE 7.4 configure 가 git 을 요구한다 (GPU 빌드 외부 코드를 git 으로 받음 · "configure: error: git needed") —
+#   ibb 의 git 은 myenv (conda) 안이라 아래 거름에서 빠진다 → git 하나만 담은 폴더 (~/apps/bin_extra · 이름에 conda 없음) 를 PATH 에 남긴다
+GIT=$(command -v git) || { echo "STOP: git 없음"; exit 1; }; mkdir -p "$HOME/apps/bin_extra" && ln -sf "$GIT" "$HOME/apps/bin_extra/git"
 PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE 'conda|miniforge|mamba|/envs/' | paste -sd: -)"; export PATH
+export PATH="$HOME/apps/bin_extra:$PATH"; git --version || { echo "STOP: git 링크가 안 돈다"; exit 1; }
 unset CFLAGS CPPFLAGS CXXFLAGS FFLAGS FCFLAGS LDFLAGS
 # ⚠ 12-02 실측 (잡 381096): GPU 노드에 /usr/bin/g++ 가 없다 (gcc 8.5 · gfortran · make 만) → OpenHPC 모듈 gnu12 (12.2 · gcc · g++ · gfortran)
 #   NVHPC 설치가 이 gcc 를 localrc 에 박는다 — 실행 잡 (bench.sbatch) 과 qegpu() 도 같은 모듈을 부른다 (libstdc++ 판)
