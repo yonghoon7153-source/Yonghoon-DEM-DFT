@@ -1,0 +1,196 @@
+{
+  "Stage 7": {
+    "stage": "Stage 7",
+    "status": "CHECK_FLAGS",
+    "n_cases": 8,
+    "csv_rows": 16,
+    "csv_cols": 40,
+    "trunc_fails": [
+      "S7_plam20_B_s101",
+      "S7_plam150_B_s101"
+    ],
+    "dup_fails": [],
+    "missing_qc_keys": [
+      "S7_cbcluster_pouch1_B_s101:missing_dup_steps",
+      "S7_cbcluster_mold20_B_s101:missing_dup_steps",
+      "S7_plam1_B_s101:missing_dup_steps",
+      "S7_plam5_B_s101:missing_dup_steps",
+      "S7_plam20_B_s101:missing_dup_steps",
+      "S7_plam50_B_s101:missing_dup_steps",
+      "S7_plam100_B_s101:missing_dup_steps",
+      "S7_plam150_B_s101:missing_dup_steps"
+    ],
+    "cases": [
+      {
+        "case_id": "S7_cbcluster_pouch1_B_s101",
+        "arm": "A_cbcluster",
+        "P_form_MPa": 1.0,
+        "sigma_max_MPa": 0.3558,
+        "G_dem_mJm2": 47.866,
+        "G_grip_mJm2": 62.39,
+        "break_location": "mixed",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "206/11"
+      },
+      {
+        "case_id": "S7_cbcluster_mold20_B_s101",
+        "arm": "A_cbcluster",
+        "P_form_MPa": 150.0,
+        "sigma_max_MPa": 0.8012,
+        "G_dem_mJm2": 37.459,
+        "G_grip_mJm2": 107.111,
+        "break_location": "intralayer_AgC",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "5249/0"
+      },
+      {
+        "case_id": "S7_plam1_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 1.0,
+        "sigma_max_MPa": 0.2259,
+        "G_dem_mJm2": 5.067,
+        "G_grip_mJm2": 5.196,
+        "break_location": "mixed",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      },
+      {
+        "case_id": "S7_plam5_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 5.0,
+        "sigma_max_MPa": 0.5033,
+        "G_dem_mJm2": 39.88,
+        "G_grip_mJm2": 44.659,
+        "break_location": "mixed",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      },
+      {
+        "case_id": "S7_plam20_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 20.0,
+        "sigma_max_MPa": 0.6581,
+        "G_dem_mJm2": 48.653,
+        "G_grip_mJm2": 96.503,
+        "break_location": "mixed",
+        "truncated": true,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      },
+      {
+        "case_id": "S7_plam50_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 50.0,
+        "sigma_max_MPa": 0.5391,
+        "G_dem_mJm2": 25.127,
+        "G_grip_mJm2": 65.151,
+        "break_location": "intralayer_AgC",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      },
+      {
+        "case_id": "S7_plam100_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 100.0,
+        "sigma_max_MPa": 0.5063,
+        "G_dem_mJm2": 19.05,
+        "G_grip_mJm2": 70.187,
+        "break_location": "intralayer_AgC",
+        "truncated": false,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      },
+      {
+        "case_id": "S7_plam150_B_s101",
+        "arm": "B_plam_sweep",
+        "P_form_MPa": 150.0,
+        "sigma_max_MPa": 0.0,
+        "G_dem_mJm2": 0.0,
+        "G_grip_mJm2": 0.0,
+        "break_location": "intralayer_AgC",
+        "truncated": true,
+        "dup_steps": "missing",
+        "brk_comp_peel": "0/0"
+      }
+    ],
+    "peak_comp_hertz_audit": [
+      {
+        "case_id": "S7_cbcluster_pouch1_B_s101",
+        "P_form_MPa": 1.0,
+        "max_dR_all": 0.10736,
+        "p95_dR_cb": 0.05465,
+        "max_dR_cb": 0.09843,
+        "area_ratio_inter_peak": 0.12601,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_cbcluster_mold20_B_s101",
+        "P_form_MPa": 150.0,
+        "max_dR_all": 0.83229,
+        "p95_dR_cb": 0.35236,
+        "max_dR_cb": 0.67424,
+        "area_ratio_inter_peak": 7.44943,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam1_B_s101",
+        "P_form_MPa": 1.0,
+        "max_dR_all": 0.11693,
+        "p95_dR_cb": 0.039,
+        "max_dR_cb": 0.08306,
+        "area_ratio_inter_peak": 0.07014,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam5_B_s101",
+        "P_form_MPa": 5.0,
+        "max_dR_all": 0.23916,
+        "p95_dR_cb": 0.0757,
+        "max_dR_cb": 0.14186,
+        "area_ratio_inter_peak": 0.29128,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam20_B_s101",
+        "P_form_MPa": 20.0,
+        "max_dR_all": 0.36321,
+        "p95_dR_cb": 0.14174,
+        "max_dR_cb": 0.2748,
+        "area_ratio_inter_peak": 0.90492,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam50_B_s101",
+        "P_form_MPa": 50.0,
+        "max_dR_all": 0.52135,
+        "p95_dR_cb": 0.21336,
+        "max_dR_cb": 0.38984,
+        "area_ratio_inter_peak": 1.98753,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam100_B_s101",
+        "P_form_MPa": 100.0,
+        "max_dR_all": 0.69006,
+        "p95_dR_cb": 0.28773,
+        "max_dR_cb": 0.53641,
+        "area_ratio_inter_peak": 3.51806,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      },
+      {
+        "case_id": "S7_plam150_B_s101",
+        "P_form_MPa": 150.0,
+        "max_dR_all": 0.8199,
+        "p95_dR_cb": 0.34043,
+        "max_dR_cb": 0.58978,
+        "area_ratio_inter_peak": 5.24487,
+        "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting"
+      }
+    ]
+  }
+}

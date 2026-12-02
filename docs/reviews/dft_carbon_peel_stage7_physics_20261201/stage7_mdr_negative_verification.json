@@ -1,0 +1,13 @@
+{
+  "case_id": "S7_mdr_2sphere_check",
+  "status": "HALTED_PRE_EXECUTION",
+  "W_CC_Jm2": 0.332,
+  "R_star_um": 0.035,
+  "F_jkr_analytical_nN": 54.758,
+  "live_smoke_elastic_1p0W_f_pull_nN": 0.0186,
+  "live_smoke_elastic_0p5W_f_pull_nN": 0.0186,
+  "live_smoke_Y400MPa_14nm_f_pull_nN": 0.0186,
+  "live_smoke_ratio_vs_jkr": 0.0003,
+  "root_cause": "Upstream LAMMPS GranSubModNormalMDR does not override touch() or pulloff_distance(), terminating contacts at r >= R_i + R_j (delta <= 0). Elastic contacts (Yflag=0, Pouch 1-5 MPa) therefore lose adhesion (~0 nN), whereas plastically yielded contacts (Yflag=1, Mold) jump to 3-5x JKR inside 0 < delta < delta_p, creating a spurious elastic-vs-plastic ratio artifact. Additionally, individual nano-CB/Ag/CNF yield stresses Y are unmeasured.",
+  "replacement": "Arm B replaced by B2 P_lam in {1, 5, 20, 50, 100, 150} MPa Mode B sweep (hard cap <= 150 MPa)."
+}

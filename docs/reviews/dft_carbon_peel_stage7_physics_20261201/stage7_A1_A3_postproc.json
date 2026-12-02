@@ -1,0 +1,958 @@
+{
+  "source_dir": "stage7_out",
+  "n_cases": 8,
+  "cases": [
+    {
+      "case_id": "S7_cbcluster_pouch1_B_s101",
+      "P_form_MPa": 1.0,
+      "A1": {
+        "break_location": "mixed",
+        "break_location_missing": false,
+        "ref_zone_used": "interface_type1_vs_2_3",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.00703,
+        "A_real_over_A_nom_band": 0.12781,
+        "n_contacts_inter_step0": 86,
+        "G_dem_mJm2": 47.866,
+        "G_grip_mJm2": 62.39,
+        "G_dupre_area_inter_mJm2": 2.3811,
+        "G_jkr_force_ctrl_inter_mJm2": 1.0495,
+        "G_jkr_fixed_grip_inter_mJm2": 1.5144,
+        "G_jkr_force_ctrl_ref_mJm2": 1.0495,
+        "G_jkr_fixed_grip_ref_mJm2": 1.5144,
+        "G_bpm_break_cb3_est_mJm2": 0.2292,
+        "G_unattributed_residual_mJm2": 46.5873,
+        "G_unattributed_residual_fg_ref_mJm2": 46.1225,
+        "G_grip_minus_G_dem_mJm2": 14.524,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 2.19,
+          "jkr_fixed_grip_ref_secondary": 3.16,
+          "bpm_break_est": 0.48,
+          "unattributed_residual_primary_U_fl": 97.33,
+          "unattributed_residual_secondary_U_fg": 96.36
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 76.72,
+          "grip_minus_dem_bulk_elastic_viscous": 23.28
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00609,
+        "vgcf_A_xx_yy_avg": 0.49696,
+        "contact_F_zz_all": 0.34095,
+        "contact_F_dev_zz_all": 0.00762,
+        "contact_F_dev_zz_inter": 0.17198,
+        "force_chains_all": {
+          "count": 14601,
+          "mean_nN": 15.7122,
+          "strong_gt_mean_frac_pct": 47.99,
+          "top10_load_share_pct": 21.97
+        },
+        "force_chains_inter": {
+          "count": 86,
+          "mean_nN": 16.7727,
+          "strong_gt_mean_frac_pct": 41.86,
+          "top10_load_share_pct": 27.61
+        },
+        "force_chains_agc_internal": {
+          "count": 14430,
+          "mean_nN": 15.12,
+          "strong_gt_mean_frac_pct": 48.7,
+          "top10_load_share_pct": 19.24
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00603,
+        "vgcf_A_xx_yy_avg": 0.49699,
+        "contact_F_zz_all": 0.33535,
+        "contact_F_dev_zz_all": 0.00201,
+        "contact_F_dev_zz_inter": 0.15674,
+        "force_chains_all": {
+          "count": 14598,
+          "mean_nN": 19.5007,
+          "strong_gt_mean_frac_pct": 51.29,
+          "top10_load_share_pct": 26.17
+        },
+        "force_chains_inter": {
+          "count": 88,
+          "mean_nN": 46.3789,
+          "strong_gt_mean_frac_pct": 42.05,
+          "top10_load_share_pct": 28.84
+        },
+        "force_chains_agc_internal": {
+          "count": 14422,
+          "mean_nN": 18.505,
+          "strong_gt_mean_frac_pct": 53.24,
+          "top10_load_share_pct": 22.72
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          173,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.73881,
+        "inscribed_max_diameter_nm": 832.35,
+        "edt_2x_p90_nm": 314.96,
+        "edt_2x_median_nm": 80.0,
+        "transport_tortuosity_tau2_z": 1.3892,
+        "transport_tortuosity_tau2_xy": 1.3373,
+        "sigma_solid_voxel_dimless": 0.0,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": null,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_cbcluster_mold20_B_s101",
+      "P_form_MPa": 150.0,
+      "A1": {
+        "break_location": "intralayer_AgC",
+        "break_location_missing": false,
+        "ref_zone_used": "band_around_z_cnf",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.10498,
+        "A_real_over_A_nom_band": 0.50388,
+        "n_contacts_inter_step0": 1215,
+        "G_dem_mJm2": 37.459,
+        "G_grip_mJm2": 107.111,
+        "G_dupre_area_inter_mJm2": 35.7777,
+        "G_jkr_force_ctrl_inter_mJm2": 14.6697,
+        "G_jkr_fixed_grip_inter_mJm2": 21.1667,
+        "G_jkr_force_ctrl_ref_mJm2": 72.4873,
+        "G_jkr_fixed_grip_ref_mJm2": 104.5909,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": -35.0283,
+        "G_unattributed_residual_fg_ref_mJm2": -67.1319,
+        "G_grip_minus_G_dem_mJm2": 69.652,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 193.51,
+          "jkr_fixed_grip_ref_secondary": 279.21,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": -93.51,
+          "unattributed_residual_secondary_U_fg": -179.21
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 34.97,
+          "grip_minus_dem_bulk_elastic_viscous": 65.03
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00607,
+        "vgcf_A_xx_yy_avg": 0.49696,
+        "contact_F_zz_all": 0.29316,
+        "contact_F_dev_zz_all": -0.04017,
+        "contact_F_dev_zz_inter": -0.0271,
+        "force_chains_all": {
+          "count": 21789,
+          "mean_nN": 26.4053,
+          "strong_gt_mean_frac_pct": 33.08,
+          "top10_load_share_pct": 36.84
+        },
+        "force_chains_inter": {
+          "count": 1215,
+          "mean_nN": 35.8189,
+          "strong_gt_mean_frac_pct": 28.48,
+          "top10_load_share_pct": 43.45
+        },
+        "force_chains_agc_internal": {
+          "count": 20488,
+          "mean_nN": 25.4661,
+          "strong_gt_mean_frac_pct": 34.15,
+          "top10_load_share_pct": 35.81
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00604,
+        "vgcf_A_xx_yy_avg": 0.49698,
+        "contact_F_zz_all": 0.32417,
+        "contact_F_dev_zz_all": -0.00916,
+        "contact_F_dev_zz_inter": 0.00548,
+        "force_chains_all": {
+          "count": 30356,
+          "mean_nN": 387.7807,
+          "strong_gt_mean_frac_pct": 33.24,
+          "top10_load_share_pct": 42.19
+        },
+        "force_chains_inter": {
+          "count": 1575,
+          "mean_nN": 575.6936,
+          "strong_gt_mean_frac_pct": 32.7,
+          "top10_load_share_pct": 39.37
+        },
+        "force_chains_agc_internal": {
+          "count": 28645,
+          "mean_nN": 327.9799,
+          "strong_gt_mean_frac_pct": 38.66,
+          "top10_load_share_pct": 32.93
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          100,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.54469,
+        "inscribed_max_diameter_nm": 831.96,
+        "edt_2x_p90_nm": 270.39,
+        "edt_2x_median_nm": 40.0,
+        "transport_tortuosity_tau2_z": 2.9731,
+        "transport_tortuosity_tau2_xy": 1.7212,
+        "sigma_solid_voxel_dimless": 0.023986,
+        "sigma_bulk_plus_holm_net_dimless": 0.013528,
+        "net_over_voxel_ratio": 0.56399,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam1_B_s101",
+      "P_form_MPa": 1.0,
+      "A1": {
+        "break_location": "mixed",
+        "break_location_missing": false,
+        "ref_zone_used": "interface_type1_vs_2_3",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.00334,
+        "A_real_over_A_nom_band": 0.10625,
+        "n_contacts_inter_step0": 26,
+        "G_dem_mJm2": 5.067,
+        "G_grip_mJm2": 5.196,
+        "G_dupre_area_inter_mJm2": 1.1154,
+        "G_jkr_force_ctrl_inter_mJm2": 0.4878,
+        "G_jkr_fixed_grip_inter_mJm2": 0.7039,
+        "G_jkr_force_ctrl_ref_mJm2": 0.4878,
+        "G_jkr_fixed_grip_ref_mJm2": 0.7039,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": 4.5792,
+        "G_unattributed_residual_fg_ref_mJm2": 4.3631,
+        "G_grip_minus_G_dem_mJm2": 0.129,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 9.63,
+          "jkr_fixed_grip_ref_secondary": 13.89,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": 90.37,
+          "unattributed_residual_secondary_U_fg": 86.11
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 97.52,
+          "grip_minus_dem_bulk_elastic_viscous": 2.48
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00608,
+        "vgcf_A_xx_yy_avg": 0.49696,
+        "contact_F_zz_all": 0.32932,
+        "contact_F_dev_zz_all": -0.00401,
+        "contact_F_dev_zz_inter": 0.33212,
+        "force_chains_all": {
+          "count": 6858,
+          "mean_nN": 10.9515,
+          "strong_gt_mean_frac_pct": 32.95,
+          "top10_load_share_pct": 39.35
+        },
+        "force_chains_inter": {
+          "count": 26,
+          "mean_nN": 34.6128,
+          "strong_gt_mean_frac_pct": 38.46,
+          "top10_load_share_pct": 27.91
+        },
+        "force_chains_agc_internal": {
+          "count": 6746,
+          "mean_nN": 9.5557,
+          "strong_gt_mean_frac_pct": 37.62,
+          "top10_load_share_pct": 32.12
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00602,
+        "vgcf_A_xx_yy_avg": 0.49699,
+        "contact_F_zz_all": 0.32956,
+        "contact_F_dev_zz_all": -0.00378,
+        "contact_F_dev_zz_inter": 0.32183,
+        "force_chains_all": {
+          "count": 6815,
+          "mean_nN": 18.7735,
+          "strong_gt_mean_frac_pct": 31.49,
+          "top10_load_share_pct": 41.72
+        },
+        "force_chains_inter": {
+          "count": 29,
+          "mean_nN": 146.7001,
+          "strong_gt_mean_frac_pct": 44.83,
+          "top10_load_share_pct": 22.47
+        },
+        "force_chains_agc_internal": {
+          "count": 6698,
+          "mean_nN": 16.3744,
+          "strong_gt_mean_frac_pct": 35.04,
+          "top10_load_share_pct": 35.45
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          139,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.67604,
+        "inscribed_max_diameter_nm": 794.21,
+        "edt_2x_p90_nm": 360.06,
+        "edt_2x_median_nm": 97.99,
+        "transport_tortuosity_tau2_z": 1.6619,
+        "transport_tortuosity_tau2_xy": 1.3456,
+        "sigma_solid_voxel_dimless": 0.0,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": null,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam5_B_s101",
+      "P_form_MPa": 5.0,
+      "A1": {
+        "break_location": "mixed",
+        "break_location_missing": false,
+        "ref_zone_used": "interface_type1_vs_2_3",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.0124,
+        "A_real_over_A_nom_band": 0.1788,
+        "n_contacts_inter_step0": 96,
+        "G_dem_mJm2": 39.88,
+        "G_grip_mJm2": 44.659,
+        "G_dupre_area_inter_mJm2": 4.1642,
+        "G_jkr_force_ctrl_inter_mJm2": 1.756,
+        "G_jkr_fixed_grip_inter_mJm2": 2.5338,
+        "G_jkr_force_ctrl_ref_mJm2": 1.756,
+        "G_jkr_fixed_grip_ref_mJm2": 2.5338,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": 38.124,
+        "G_unattributed_residual_fg_ref_mJm2": 37.3462,
+        "G_grip_minus_G_dem_mJm2": 4.779,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 4.4,
+          "jkr_fixed_grip_ref_secondary": 6.35,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": 95.6,
+          "unattributed_residual_secondary_U_fg": 93.65
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 89.3,
+          "grip_minus_dem_bulk_elastic_viscous": 10.7
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00609,
+        "vgcf_A_xx_yy_avg": 0.49696,
+        "contact_F_zz_all": 0.32835,
+        "contact_F_dev_zz_all": -0.00498,
+        "contact_F_dev_zz_inter": 0.08488,
+        "force_chains_all": {
+          "count": 7284,
+          "mean_nN": 27.0758,
+          "strong_gt_mean_frac_pct": 36.56,
+          "top10_load_share_pct": 34.1
+        },
+        "force_chains_inter": {
+          "count": 96,
+          "mean_nN": 44.1533,
+          "strong_gt_mean_frac_pct": 39.58,
+          "top10_load_share_pct": 33.54
+        },
+        "force_chains_agc_internal": {
+          "count": 7102,
+          "mean_nN": 25.7959,
+          "strong_gt_mean_frac_pct": 37.48,
+          "top10_load_share_pct": 32.6
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00595,
+        "vgcf_A_xx_yy_avg": 0.49703,
+        "contact_F_zz_all": 0.32812,
+        "contact_F_dev_zz_all": -0.00521,
+        "contact_F_dev_zz_inter": 0.08459,
+        "force_chains_all": {
+          "count": 7281,
+          "mean_nN": 66.2886,
+          "strong_gt_mean_frac_pct": 33.46,
+          "top10_load_share_pct": 38.4
+        },
+        "force_chains_inter": {
+          "count": 103,
+          "mean_nN": 222.2203,
+          "strong_gt_mean_frac_pct": 43.69,
+          "top10_load_share_pct": 28.3
+        },
+        "force_chains_agc_internal": {
+          "count": 7089,
+          "mean_nN": 60.3591,
+          "strong_gt_mean_frac_pct": 34.65,
+          "top10_load_share_pct": 35.18
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          130,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.65371,
+        "inscribed_max_diameter_nm": 764.12,
+        "edt_2x_p90_nm": 359.98,
+        "edt_2x_median_nm": 97.96,
+        "transport_tortuosity_tau2_z": 1.8349,
+        "transport_tortuosity_tau2_xy": 1.3699,
+        "sigma_solid_voxel_dimless": 0.002065,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": 0.0,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam20_B_s101",
+      "P_form_MPa": 20.0,
+      "A1": {
+        "break_location": "mixed",
+        "break_location_missing": false,
+        "ref_zone_used": "interface_type1_vs_2_3",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.02778,
+        "A_real_over_A_nom_band": 0.2531,
+        "n_contacts_inter_step0": 220,
+        "G_dem_mJm2": 48.653,
+        "G_grip_mJm2": 96.503,
+        "G_dupre_area_inter_mJm2": 9.4296,
+        "G_jkr_force_ctrl_inter_mJm2": 3.8598,
+        "G_jkr_fixed_grip_inter_mJm2": 5.5693,
+        "G_jkr_force_ctrl_ref_mJm2": 3.8598,
+        "G_jkr_fixed_grip_ref_mJm2": 5.5693,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": 44.7932,
+        "G_unattributed_residual_fg_ref_mJm2": 43.0837,
+        "G_grip_minus_G_dem_mJm2": 47.85,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 7.93,
+          "jkr_fixed_grip_ref_secondary": 11.45,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": 92.07,
+          "unattributed_residual_secondary_U_fg": 88.55
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 50.42,
+          "grip_minus_dem_bulk_elastic_viscous": 49.58
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00607,
+        "vgcf_A_xx_yy_avg": 0.49696,
+        "contact_F_zz_all": 0.30602,
+        "contact_F_dev_zz_all": -0.02731,
+        "contact_F_dev_zz_inter": -0.02972,
+        "force_chains_all": {
+          "count": 7627,
+          "mean_nN": 38.9773,
+          "strong_gt_mean_frac_pct": 32.29,
+          "top10_load_share_pct": 37.21
+        },
+        "force_chains_inter": {
+          "count": 220,
+          "mean_nN": 46.5064,
+          "strong_gt_mean_frac_pct": 31.36,
+          "top10_load_share_pct": 40.04
+        },
+        "force_chains_agc_internal": {
+          "count": 7321,
+          "mean_nN": 37.8615,
+          "strong_gt_mean_frac_pct": 32.69,
+          "top10_load_share_pct": 37.07
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00582,
+        "vgcf_A_xx_yy_avg": 0.49709,
+        "contact_F_zz_all": 0.32403,
+        "contact_F_dev_zz_all": -0.0093,
+        "contact_F_dev_zz_inter": 0.01694,
+        "force_chains_all": {
+          "count": 8359,
+          "mean_nN": 180.5029,
+          "strong_gt_mean_frac_pct": 33.7,
+          "top10_load_share_pct": 41.23
+        },
+        "force_chains_inter": {
+          "count": 267,
+          "mean_nN": 367.1217,
+          "strong_gt_mean_frac_pct": 35.21,
+          "top10_load_share_pct": 40.83
+        },
+        "force_chains_agc_internal": {
+          "count": 7998,
+          "mean_nN": 163.0488,
+          "strong_gt_mean_frac_pct": 36.28,
+          "top10_load_share_pct": 36.59
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          118,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.6158,
+        "inscribed_max_diameter_nm": 797.98,
+        "edt_2x_p90_nm": 350.8,
+        "edt_2x_median_nm": 89.42,
+        "transport_tortuosity_tau2_z": 2.1788,
+        "transport_tortuosity_tau2_xy": 1.4111,
+        "sigma_solid_voxel_dimless": 0.0,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": null,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam50_B_s101",
+      "P_form_MPa": 50.0,
+      "A1": {
+        "break_location": "intralayer_AgC",
+        "break_location_missing": false,
+        "ref_zone_used": "band_around_z_cnf",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.04649,
+        "A_real_over_A_nom_band": 0.24481,
+        "n_contacts_inter_step0": 400,
+        "G_dem_mJm2": 25.127,
+        "G_grip_mJm2": 65.151,
+        "G_dupre_area_inter_mJm2": 15.9506,
+        "G_jkr_force_ctrl_inter_mJm2": 6.7851,
+        "G_jkr_fixed_grip_inter_mJm2": 9.7902,
+        "G_jkr_force_ctrl_ref_mJm2": 37.7934,
+        "G_jkr_fixed_grip_ref_mJm2": 54.5316,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": -12.6664,
+        "G_unattributed_residual_fg_ref_mJm2": -29.4046,
+        "G_grip_minus_G_dem_mJm2": 40.024,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 150.41,
+          "jkr_fixed_grip_ref_secondary": 217.02,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": -50.41,
+          "unattributed_residual_secondary_U_fg": -117.02
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 38.57,
+          "grip_minus_dem_bulk_elastic_viscous": 61.43
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.0061,
+        "vgcf_A_xx_yy_avg": 0.49695,
+        "contact_F_zz_all": 0.29336,
+        "contact_F_dev_zz_all": -0.03998,
+        "contact_F_dev_zz_inter": -0.03107,
+        "force_chains_all": {
+          "count": 7582,
+          "mean_nN": 33.6912,
+          "strong_gt_mean_frac_pct": 31.28,
+          "top10_load_share_pct": 39.71
+        },
+        "force_chains_inter": {
+          "count": 400,
+          "mean_nN": 41.4178,
+          "strong_gt_mean_frac_pct": 27.75,
+          "top10_load_share_pct": 46.32
+        },
+        "force_chains_agc_internal": {
+          "count": 7098,
+          "mean_nN": 32.272,
+          "strong_gt_mean_frac_pct": 31.9,
+          "top10_load_share_pct": 38.84
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.006,
+        "vgcf_A_xx_yy_avg": 0.497,
+        "contact_F_zz_all": 0.32268,
+        "contact_F_dev_zz_all": -0.01065,
+        "contact_F_dev_zz_inter": 0.00762,
+        "force_chains_all": {
+          "count": 8979,
+          "mean_nN": 345.5044,
+          "strong_gt_mean_frac_pct": 32.28,
+          "top10_load_share_pct": 44.83
+        },
+        "force_chains_inter": {
+          "count": 477,
+          "mean_nN": 557.7554,
+          "strong_gt_mean_frac_pct": 32.29,
+          "top10_load_share_pct": 43.25
+        },
+        "force_chains_agc_internal": {
+          "count": 8393,
+          "mean_nN": 298.0283,
+          "strong_gt_mean_frac_pct": 36.02,
+          "top10_load_share_pct": 37.64
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          114,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.59869,
+        "inscribed_max_diameter_nm": 964.97,
+        "edt_2x_p90_nm": 352.58,
+        "edt_2x_median_nm": 79.75,
+        "transport_tortuosity_tau2_z": 2.2756,
+        "transport_tortuosity_tau2_xy": 1.4327,
+        "sigma_solid_voxel_dimless": 0.003403,
+        "sigma_bulk_plus_holm_net_dimless": 0.00159,
+        "net_over_voxel_ratio": 0.46707,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam100_B_s101",
+      "P_form_MPa": 100.0,
+      "A1": {
+        "break_location": "intralayer_AgC",
+        "break_location_missing": false,
+        "ref_zone_used": "band_around_z_cnf",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.05723,
+        "A_real_over_A_nom_band": 0.19094,
+        "n_contacts_inter_step0": 535,
+        "G_dem_mJm2": 19.05,
+        "G_grip_mJm2": 70.187,
+        "G_dupre_area_inter_mJm2": 19.9224,
+        "G_jkr_force_ctrl_inter_mJm2": 8.7115,
+        "G_jkr_fixed_grip_inter_mJm2": 12.5697,
+        "G_jkr_force_ctrl_ref_mJm2": 31.8989,
+        "G_jkr_fixed_grip_ref_mJm2": 46.0265,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": -12.8489,
+        "G_unattributed_residual_fg_ref_mJm2": -26.9765,
+        "G_grip_minus_G_dem_mJm2": 51.137,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 167.45,
+          "jkr_fixed_grip_ref_secondary": 241.61,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": -67.45,
+          "unattributed_residual_secondary_U_fg": -141.61
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 27.14,
+          "grip_minus_dem_bulk_elastic_viscous": 72.86
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00613,
+        "vgcf_A_xx_yy_avg": 0.49693,
+        "contact_F_zz_all": 0.29691,
+        "contact_F_dev_zz_all": -0.03642,
+        "contact_F_dev_zz_inter": -0.00919,
+        "force_chains_all": {
+          "count": 7025,
+          "mean_nN": 14.0262,
+          "strong_gt_mean_frac_pct": 34.88,
+          "top10_load_share_pct": 36.61
+        },
+        "force_chains_inter": {
+          "count": 535,
+          "mean_nN": 18.6102,
+          "strong_gt_mean_frac_pct": 39.07,
+          "top10_load_share_pct": 32.92
+        },
+        "force_chains_agc_internal": {
+          "count": 6407,
+          "mean_nN": 12.3018,
+          "strong_gt_mean_frac_pct": 38.79,
+          "top10_load_share_pct": 31.18
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00582,
+        "vgcf_A_xx_yy_avg": 0.49709,
+        "contact_F_zz_all": 0.31939,
+        "contact_F_dev_zz_all": -0.01395,
+        "contact_F_dev_zz_inter": -0.01047,
+        "force_chains_all": {
+          "count": 9693,
+          "mean_nN": 586.9174,
+          "strong_gt_mean_frac_pct": 30.73,
+          "top10_load_share_pct": 47.5
+        },
+        "force_chains_inter": {
+          "count": 671,
+          "mean_nN": 837.2459,
+          "strong_gt_mean_frac_pct": 29.81,
+          "top10_load_share_pct": 45.69
+        },
+        "force_chains_agc_internal": {
+          "count": 8897,
+          "mean_nN": 480.7495,
+          "strong_gt_mean_frac_pct": 35.96,
+          "top10_load_share_pct": 37.54
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          131,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.65119,
+        "inscribed_max_diameter_nm": 934.64,
+        "edt_2x_p90_nm": 417.36,
+        "edt_2x_median_nm": 89.42,
+        "transport_tortuosity_tau2_z": 1.9939,
+        "transport_tortuosity_tau2_xy": 1.3352,
+        "sigma_solid_voxel_dimless": 0.0,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": null,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    },
+    {
+      "case_id": "S7_plam150_B_s101",
+      "P_form_MPa": 150.0,
+      "A1": {
+        "break_location": "intralayer_AgC",
+        "break_location_missing": false,
+        "ref_zone_used": "band_around_z_cnf",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": "cb3_elastic_estimate",
+        "A_real_over_A_nom_inter": 0.05775,
+        "A_real_over_A_nom_band": 0.14753,
+        "n_contacts_inter_step0": 592,
+        "G_dem_mJm2": 0.0,
+        "G_grip_mJm2": 0.0,
+        "G_dupre_area_inter_mJm2": 20.567,
+        "G_jkr_force_ctrl_inter_mJm2": 8.996,
+        "G_jkr_fixed_grip_inter_mJm2": 12.9802,
+        "G_jkr_force_ctrl_ref_mJm2": 24.6161,
+        "G_jkr_fixed_grip_ref_mJm2": 35.5183,
+        "G_bpm_break_cb3_est_mJm2": 0.0,
+        "G_unattributed_residual_mJm2": -24.6161,
+        "G_unattributed_residual_fg_ref_mJm2": -35.5183,
+        "G_grip_minus_G_dem_mJm2": 0.0,
+        "share_of_G_dem_pct": {
+          "jkr_force_ctrl_ref_primary": 0.0,
+          "jkr_fixed_grip_ref_secondary": 0.0,
+          "bpm_break_est": 0.0,
+          "unattributed_residual_primary_U_fl": 0.0,
+          "unattributed_residual_secondary_U_fg": 0.0
+        },
+        "share_of_G_grip_pct": {
+          "G_dem_band": 0.0,
+          "grip_minus_dem_bulk_elastic_viscous": 0.0
+        }
+      },
+      "A2_unloaded": {
+        "state_label": "step0_unloaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00618,
+        "vgcf_A_xx_yy_avg": 0.49691,
+        "contact_F_zz_all": 0.3082,
+        "contact_F_dev_zz_all": -0.02513,
+        "contact_F_dev_zz_inter": -0.01242,
+        "force_chains_all": {
+          "count": 6742,
+          "mean_nN": 12.4546,
+          "strong_gt_mean_frac_pct": 33.34,
+          "top10_load_share_pct": 39.58
+        },
+        "force_chains_inter": {
+          "count": 592,
+          "mean_nN": 20.1616,
+          "strong_gt_mean_frac_pct": 29.05,
+          "top10_load_share_pct": 45.02
+        },
+        "force_chains_agc_internal": {
+          "count": 6067,
+          "mean_nN": 10.267,
+          "strong_gt_mean_frac_pct": 38.65,
+          "top10_load_share_pct": 31.12
+        }
+      },
+      "A2_peak_loaded": {
+        "state_label": "peak_lamination_loaded",
+        "vgcf_orientation_note": "includes initial nonwoven generator horizontal bias + compaction flattening",
+        "vgcf_n_segments": 109,
+        "vgcf_A_zz": 0.00599,
+        "vgcf_A_xx_yy_avg": 0.49701,
+        "contact_F_zz_all": 0.31697,
+        "contact_F_dev_zz_all": -0.01636,
+        "contact_F_dev_zz_inter": 0.0182,
+        "force_chains_all": {
+          "count": 10145,
+          "mean_nN": 799.9716,
+          "strong_gt_mean_frac_pct": 30.04,
+          "top10_load_share_pct": 48.19
+        },
+        "force_chains_inter": {
+          "count": 844,
+          "mean_nN": 1081.5389,
+          "strong_gt_mean_frac_pct": 33.06,
+          "top10_load_share_pct": 42.2
+        },
+        "force_chains_agc_internal": {
+          "count": 9169,
+          "mean_nN": 630.4841,
+          "strong_gt_mean_frac_pct": 35.61,
+          "top10_load_share_pct": 36.89
+        }
+      },
+      "A2_peak_status": "ok",
+      "A3": {
+        "hazard_locks": {
+          "pore_scope": "geometric_pore_channel_only_NOT_Li_deposition_path (Sandoval 2025)",
+          "tortuosity_def": "transport_tortuosity_tau2 = eps / (D_eff / D0) (CLAUDE.md & comparison §J)",
+          "conductance_scope": "dimensionless_bulk_plus_Holm_relative_ratio_only_NO_absolute_S_per_cm",
+          "creep_scope": "3D_pore_diameter_distribution_shift_only_NO_Coble_creep_rate (Park 2025)"
+        },
+        "voxel_grid": [
+          212,
+          100,
+          100
+        ],
+        "voxel_dx_nm": 20.0,
+        "porosity_3d": 0.78419,
+        "inscribed_max_diameter_nm": 2681.36,
+        "edt_2x_p90_nm": 1082.33,
+        "edt_2x_median_nm": 279.93,
+        "transport_tortuosity_tau2_z": 1.6289,
+        "transport_tortuosity_tau2_xy": 1.165,
+        "sigma_solid_voxel_dimless": 0.0,
+        "sigma_bulk_plus_holm_net_dimless": 0.0,
+        "net_over_voxel_ratio": null,
+        "sigma_net_rel_vs_ref": null,
+        "sigma_voxel_rel_vs_ref": null,
+        "rel_reference_case_id": "S7_cbcluster_pouch1_B_s101"
+      }
+    }
+  ]
+}
