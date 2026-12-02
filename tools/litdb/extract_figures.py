@@ -2979,6 +2979,8 @@ FILL_SKIPS = {
     "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
     "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
     "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
+    "withdrawn": "사람이 판정해서 뺀 키다 (figures.json withdrawn · 판정 기록) — 다시 잘려도 넣지 않는다 (손으로 다시 자르거나 "
+                 "사람이 withdrawn 항목을 지운 뒤 · 실측 2026-12-02 ② 미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 도로 넣으려 했다)",
     "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
     "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다)",
     "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
@@ -3166,6 +3168,7 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
     m = json.loads(old_text)
     figs = list(m.get("figures") or [])
     have = {r.get("key") for r in figs}
+    wd = {x.get("key"): x for x in (m.get("withdrawn") or []) if isinstance(x, dict) and x.get("key")}   # 사람이 뺀 키 (판정 기록)
     used = {r.get("file") for r in figs if r.get("file")}
     known = {Path(x).name for x in (m.get("sources") or [])} | {r["src"] for r in figs if r.get("src")}
     # ⚠ `m.get("maxpx") or maxpx` 로 쓰면 안 된다 — maxpx 0 (상한 없음) 이 유효한 값이다 (CLAUDE.md 조용히 틀린 경로).
@@ -3185,6 +3188,8 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
             r = newby.get(k)
             if k in have:
                 sk.append((k, "key_present", ""))
+            elif k in wd:
+                sk.append((k, "withdrawn", f"{wd[k].get('date') or '?'} · {' '.join(str(wd[k].get('why') or '').split())[:90]}"))
             elif r is None:
                 sk.append((k, "not_cropped_now", ""))
             elif k in dup or r.get("duplicate_label"):
@@ -4909,6 +4914,20 @@ def selftest():
                 and [x["key"] for x in rg_["added"]] == ["f2"] and _fhash() == h0)
             chk("해상도는 그 figures.json 의 값 (dpi 72 · maxpx 0 — 0 은 '상한 없음' 이라 유효 · 인자 300 · 3000 이 아니다)",
                 rg_.get("dpi") == 72 and rg_.get("maxpx") == 0)
+            fjw_ = froot / "gfa_fill" / "figures.json"
+            raw_w = fjw_.read_bytes()
+            mw_ = json.loads(raw_w)
+            mw_["withdrawn"] = [{"key": "f2", "file": "fig_2.png", "date": "2026-12-02", "why": "사람이 본 판정 — 옆 그림의 위쪽만"}]
+            fjw_.write_text(json.dumps(mw_, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rw_ = _fill_paper(tg_, None, box, dpi=300, maxpx=3000)
+            finally:
+                fjw_.write_bytes(raw_w)
+            chk("⛔음성 (G2) 사람이 뺀 키 (figures.json withdrawn) 는 다시 잘려도 안 넣는다 → withdrawn (날짜 · 사유) · 더할 것 0 "
+                "(2026-12-02 ② 미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 도로 넣으려 했다)",
+                [x["skip"] for x in rw_["skipped"] if x["key"] == "f2"] == ["withdrawn"] and rw_["added"] == []
+                and "2026-12-02" in next((x["detail"] for x in rw_["skipped"] if x["key"] == "f2"), "") and _fhash() == h0)
             keep_ex = extract
 
             def _ex_shift(pdfs, slug_, dry=False, **kw):   # (J) 실제 추출만 크롭이 1 pt 어긋나는 꼴
