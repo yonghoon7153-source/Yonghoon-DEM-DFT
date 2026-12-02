@@ -127,6 +127,27 @@
    "blank": 0.485
   },
   {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 Similar to Fig. 5, we show the MSD of Li and the most prominent host-lattice species in Li56Ta8O48 (top), Li4Ga4I16 (center), and Li8Ga8Br24 (bottom) at 750 K. The diﬀusion is estimated from the linear fit (dashed lines) to the MSD of uncorrelated blocks of the trajectory.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    457.7
+   ],
+   "w": 1090,
+   "h": 1726,
+   "dpi": 300,
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.905,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f8",
    "kind": "figure",
    "label": "8",
@@ -220,6 +241,27 @@
    "dpi": 300,
    "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
    "blank": 0.308
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 11,
+   "file": "fig_13.png",
+   "caption": "Fig. 13 Li-Ionic density of Li24Y4B12O36 at 750 K in the left panel and 500 K on the right panel.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.0,
+    483.7,
+    284.6,
+    696.4
+   ],
+   "w": 979,
+   "h": 887,
+   "dpi": 300,
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.44,
+   "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
    "key": "f14",
@@ -2650,6 +2692,19 @@
    "src": [
     "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
     "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f7",
+    "f13"
+   ],
+   "src": [
+    "41. High-throughput computational screening for solid-state Li-ion conductors.pdf"
    ],
    "dpi": 300,
    "maxpx": 3000

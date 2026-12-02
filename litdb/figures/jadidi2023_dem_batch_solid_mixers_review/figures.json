@@ -48,6 +48,27 @@
    "blank": 0.955
   },
   {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Figure 3: Application of Newton’s second law and contact models in DEM.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    450.9,
+    292.3,
+    695.3
+   ],
+   "w": 1031,
+   "h": 1020,
+   "dpi": 300,
+   "src": "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf",
+   "blank": 0.74,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f4",
    "kind": "figure",
    "label": "4",
@@ -66,6 +87,20 @@
    "dpi": 300,
    "src": "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf",
    "blank": 0.724
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f3"
+   ],
+   "src": [
+    "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

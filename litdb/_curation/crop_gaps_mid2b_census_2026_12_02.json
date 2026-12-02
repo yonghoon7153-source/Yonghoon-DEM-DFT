@@ -1,0 +1,61 @@
+{
+ "old": "tools/litdb/_ef_old_9608.py",
+ "new": "tools/litdb/extract_figures.py",
+ "dirs": [
+  "/home/yonghoon71/litdb_gap_inbox",
+  "/home/yonghoon71/litdb-api/litdb/inbox"
+ ],
+ "counts": {
+  "pdf": 148,
+  "cand": 102,
+  "split_new": 32,
+  "split_old": 28
+ },
+ "flips": [
+  {
+   "pdf": "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf",
+   "page": 7,
+   "line": 22,
+   "key": "f3",
+   "old_why": "prose_wrap",
+   "new_split": true,
+   "new_why": null,
+   "by": "doc_style",
+   "text": "Figure 3: Application of Newton’s second law and contact models in"
+  },
+  {
+   "pdf": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 9,
+   "line": 7,
+   "key": "f7",
+   "old_why": "prose_wrap",
+   "new_split": true,
+   "new_why": null,
+   "by": "doc_style",
+   "text": "Fig. 7"
+  },
+  {
+   "pdf": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 11,
+   "line": 2,
+   "key": "f13",
+   "old_why": "prose_wrap",
+   "new_split": true,
+   "new_why": null,
+   "by": "doc_style",
+   "text": "Fig. 13"
+  },
+  {
+   "pdf": "d32d0af1-93._Finetuning_universal_machinelearned_interatomic_potentials_A_Tutorial_on_methods_and_applications.pdf",
+   "page": 14,
+   "line": 2,
+   "key": "f8",
+   "old_why": "prose_wrap",
+   "new_split": true,
+   "new_why": null,
+   "by": "doc_style",
+   "text": "FIG. 8. Atomic structure of the graphene–water interface used in this study."
+  }
+ ],
+ "elapsed_s": 202.6
+}
