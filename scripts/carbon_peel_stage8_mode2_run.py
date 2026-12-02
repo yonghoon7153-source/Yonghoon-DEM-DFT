@@ -308,8 +308,8 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         if not stripped or stripped.startswith("#"):
             continue
         p = stripped.split()
-        # WAD07-R02 FULL FIX: NEVER silently drop short/malformed data rows!
-        if len(p) < 9:
+        # WAD07-R02 + WAD18-01 FULL FIX: reject BOTH short (<9) AND extra-column (>9) malformed rows!
+        if len(p) != 9:
             malformed_line_numbers.append(line_no)
             continue
         try:

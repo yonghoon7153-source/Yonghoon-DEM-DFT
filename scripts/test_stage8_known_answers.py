@@ -350,6 +350,15 @@ def test_T9_mode2_nonfinite_single_cell_guard() -> dict:
         r_short_nan = m2.parse_shear_trace(p_short_nan, A_app_um2=4.0, mode_tag="mode2_freez")
         assert r_short_nan["has_malformed"] is True and r_short_nan["gate_status"] == "INVALID_MALFORMED_ROW", f"T9d FAIL: {r_short_nan}"
 
+        # WAD18-01 FIX: extra-column (10-column) malformed row must also fail as INVALID_MALFORMED_ROW
+        p_extra = Path(td) / "extra_col.txt"
+        lines_extra = list(lines_short)
+        lines_extra[1] = "0 0.0000 0.000000 0.0 200.0 0.0 200.0 0.0 10 999.0"
+        p_extra.write_text("\n".join(lines_extra) + "\n", encoding="ascii")
+        r_extra = m2.parse_shear_trace(p_extra, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_extra["has_malformed"] is True and r_extra["malformed_line_numbers"] == [2], f"T9e FAIL: {r_extra}"
+        assert r_extra["gate_status"] == "INVALID_MALFORMED_ROW", f"T9e FAIL: {r_extra}"
+
     # Verify committed v010 and v005 raw pilot traces remain 100% finite and well-formed
     repo = Path(__file__).resolve().parents[1]
     p_v005 = repo / "docs/reviews/dft_carbon_peel_stage8_followup_20261201/b1_pilot_v005_raw/shear_trace_S8_pilot_mode2_freez_pouch1_s101_v0p05.txt"

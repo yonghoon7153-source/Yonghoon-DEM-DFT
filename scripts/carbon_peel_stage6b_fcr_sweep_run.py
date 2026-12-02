@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+"""
+Stage 6B Overnight Follow-Up — VGCF Bond-Breakage F_cr Sweep + Exact Per-Stage & Per-Type Bond Logging:
+  Directly resolves WAD17-01 (unknown stage timing & bond_type 1 vs 2 breakdown of the 43/148 drop in
+  Stage 6 Arm B) and maps the bond failure threshold (1x, 2x, 4x, 8x all + 4x type2-only decoupling)
+  at strictly fixed elastic stiffness (5 MPa E_sec = 111.54 MPa invariant).
+
+Key guarantees:
+  - 100% generic CLI (--lmp-bin, --workers, --out-dir); zero hardcoded hostnames/paths.
+  - Exact per-stage surviving bond dumps via `compute bprop all property/local btype batom1 batom2`
+    at 5 stages: init, after_form (150/1 MPa), after_oper (20 MPa), after_unload (0 MPa), end_peel.
+  - Exact dR = delta * R* contact area and peak Hertz p95/max (delta/R) computed from archived
+    contacts_raw/ dumps (zero old delta-only area formula!).
+  - Strict non-truncation (Mold max_disp=1.20 um, Pouch 0.80 um), dup_steps == 0.
+  - Supports --dry-run (pure Python) and --smoke-lmp <bin> (real short LAMMPS syntax/parser test).
+
+Matches locked preregistration:
+  docs/reviews/dft_carbon_peel_stage6_bonus_20261201/stage6b_fcr_and_b1_v025_preregistration.md
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import csv
+import datetime
+import hashlib
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import carbon_peel_stage1_run as s1
+import carbon_peel_stage2_run as s2
+import carbon_peel_stage5_p1_closure_run as s5
+import carbon_peel_stage6_bonus_run as s6
+
+
+# Base Stage 6 Arm B failure thresholds (Kr, Ks, Kt, Kb and damping gr, gs, gt, gb stay STRICTLY FIXED!)
+# bond_coeff 1 (intra-fiber, 120 bonds): Kr Ks Kt Kb  Fcr Fcs Tct Tcb  gr gs gt gb
+B1_STIFF = "1.9635e7 2.6432e6 2.0650e4 2.6845e4"
+B1_DAMP = "180.0 65.0 0.47 0.53"
+B1_THRESH_BASE = (1.2300e5, 6.0000e4, 3.8000e3, 3.8000e3)
+
+# bond_coeff 2 (cross-link, 28 bonds): Kr Ks Kt Kb  Fcr Fcs Tct Tcb  gr gs gt gb
+B2_STIFF = "7.0000e5 3.5000e5 1.7500e3 1.7500e3"
+B2_DAMP = "35.0 24.0 0.12 0.15"
+B2_THRESH_BASE = (1.2000e3, 5.0000e4, 5.0000e3, 5.0000e3)
+
+STAGE_ORDER = ("init", "after_form", "after_oper", "after_unload", "end_peel")
+
+
+def build_pair_bond_block_fcr(
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    t1_scale: float,
+    t2_scale: float,
+) -> str:
+    lines = ["pair_style granular"]
+    for (i, j), (E_in, eta, nu, gamma, _) in sorted(ptbl.items()):
+        lines.append(
+            f"pair_coeff {i} {j} jkr {E_in:.6e} {eta:.6e} {nu:.4f} {gamma:.4f} "
+            f"tangential mindlin NULL 1.0 0.30 damping viscoelastic"
+        )
+    t1 = [v * float(t1_scale) for v in B1_THRESH_BASE]
+    t2 = [v * float(t2_scale) for v in B2_THRESH_BASE]
+    lines += [
+        "bond_style bpm/rotational overlay/pair yes smooth no frame particle break yes",
+        f"bond_coeff 1 {B1_STIFF} {t1[0]:.6e} {t1[1]:.6e} {t1[2]:.6e} {t1[3]:.6e} {B1_DAMP}",
+        f"bond_coeff 2 {B2_STIFF} {t2[0]:.6e} {t2[1]:.6e} {t2[2]:.6e} {t2[3]:.6e} {B2_DAMP}",
+    ]
+    return "\n".join(lines)
+
+
+def _bond_snapshot_block(tag: str) -> str:
+    """Emit LAMMPS commands to dump exact surviving (btype, batom1, batom2) list cleanly."""
+    return f"""dump db_{tag} all local 1 bonds_{tag}.dump index c_bprop[1] c_bprop[2] c_bprop[3]
+run 0
+undump db_{tag}
+variable nb_{tag} equal $(bonds)
+print "STATE_BONDS_{tag.upper()} nb=${{nb_{tag}}}" """
+
+
+def _inject_compaction_dumps(compaction_lmp: str) -> str:
+    """Insert exact bond & peak-contact dumps right after STATE_FORM and STATE_OPER without altering physics."""
+    form_marker = 'print "STATE_FORM Ptop=${Ptop_form} Pbot=${Pbot_form} ztop=${z_form}"'
+    oper_marker = 'print "STATE_OPER Ptop=${Ptop_oper} Pbot=${Pbot_oper} ztop=${z_oper}"'
+    assert form_marker in compaction_lmp, "Missing STATE_FORM marker in build_compaction_lmp"
+    assert oper_marker in compaction_lmp, "Missing STATE_OPER marker in build_compaction_lmp"
+
+    form_inject = (
+        form_marker
+        + "\n"
+        + _bond_snapshot_block("after_form")
+        + "\n"
+        + """compute ploc_pk all property/local patom1 patom2 ptype1 ptype2
+compute pdat_pk all pair/local dist force
+dump dp_pk all local 1 pairs_peak_comp.dump index c_ploc_pk[1] c_ploc_pk[2] c_ploc_pk[3] c_ploc_pk[4] c_pdat_pk[1] c_pdat_pk[2]
+dump da_pk all custom 1 atoms_peak_comp.dump id type x y z radius
+run 0
+undump dp_pk
+undump da_pk
+uncompute ploc_pk
+uncompute pdat_pk"""
+    )
+    oper_inject = oper_marker + "\n" + _bond_snapshot_block("after_oper")
+    out = compaction_lmp.replace(form_marker, form_inject, 1)
+    out = out.replace(oper_marker, oper_inject, 1)
+    return out
+
+
+def build_stage6b_peel_deck(
+    spec: dict[str, Any],
+    bed: dict[str, Any],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    smoke_mode: bool = False,
+) -> str:
+    branch = spec["pressure_branch"]
+    P_form = float(spec["P_form_MPa"])
+    P_oper = float(spec["P_oper_MPa"])
+    v_pull = float(spec["velocity_mps"])
+    max_disp = float(spec["max_disp_um"])
+    t1_scale = float(spec["type1_thresh_scale"])
+    t2_scale = float(spec["type2_thresh_scale"])
+    save_traj = bool(spec.get("save_traj", True))
+    dt = 5.0e-6
+    A_app = bed["A_app_um2"]
+    area_scale = A_app / 4.0
+    f_stop_nN = (10.0 if branch == "mold" else 5.0) * area_scale
+    peak_thr_nN = (150.0 if branch == "mold" else 50.0) * area_scale
+    bot_ids_str = " ".join(str(i) for i in bed["bot_grip_ids"])
+    pb_block = build_pair_bond_block_fcr(ptbl, t1_scale=t1_scale, t2_scale=t2_scale)
+
+    if smoke_mode:
+        compaction_lmp = f"""run 20
+variable Ptop_form equal $(v_Ptop)
+variable Pbot_form equal $(v_Pbot)
+variable z_form equal $(v_ztop)
+print "STATE_FORM Ptop=${{Ptop_form}} Pbot=${{Pbot_form}} ztop=${{z_form}}"
+{_bond_snapshot_block("after_form")}
+compute ploc_pk all property/local patom1 patom2 ptype1 ptype2
+compute pdat_pk all pair/local dist force
+dump dp_pk all local 1 pairs_peak_comp.dump index c_ploc_pk[1] c_ploc_pk[2] c_ploc_pk[3] c_ploc_pk[4] c_pdat_pk[1] c_pdat_pk[2]
+dump da_pk all custom 1 atoms_peak_comp.dump id type x y z radius
+run 0
+undump dp_pk
+undump da_pk
+uncompute ploc_pk
+uncompute pdat_pk
+run 20
+variable Ptop_oper equal $(v_Ptop)
+variable Pbot_oper equal $(v_Pbot)
+variable z_oper equal $(v_ztop)
+print "STATE_OPER Ptop=${{Ptop_oper}} Pbot=${{Pbot_oper}} ztop=${{z_oper}}"
+{_bond_snapshot_block("after_oper")}
+"""
+        unload_block = """thermo_style custom step v_Pbot ke bonds
+variable Ptop delete
+unfix wtop
+uncompute ftop
+run 20
+unfix fdrag
+run 20"""
+        n_chunk_steps = 40
+        max_chunks = 1
+        print_every = 10
+        pair_every = 20
+        traj_line = ""
+    else:
+        compaction_lmp = _inject_compaction_dumps(s2.build_compaction_lmp(branch, P_form, P_oper))
+        unload_block = """# Mode B: smooth unload to 0 MPa & free-contact equilibrium
+variable z_base equal $(v_ztop)
+variable s0 equal $(step)
+variable v_p equal 0.40
+variable i delete
+variable i loop 300
+label u_loop
+  run 500 pre yes post no
+  variable zcur equal $(v_ztop)
+  variable pcur equal $(v_Ptop)
+  variable scur equal $(step)
+  variable z_base equal ${zcur}
+  variable s0 equal ${scur}
+  variable v_p equal 0.40
+  if "${pcur} <= 1.0e-5" then "jump SELF u_done"
+next i
+jump SELF u_loop
+label u_done
+
+variable z_base equal $(v_ztop)
+variable s0 equal $(step)
+variable v_p equal 1.00
+run 2000
+thermo_style custom step v_Pbot ke bonds
+variable Ptop delete
+unfix wtop
+uncompute ftop
+
+run 30000
+unfix fdrag
+run 35000"""
+        n_chunk_steps = 20000
+        max_chunks = int(math.ceil(max_disp / (v_pull * n_chunk_steps * dt)))
+        print_every = 200
+        pair_every = 2000
+        traj_line = "dump dtraj all custom 4000 peel_traj.lammpstrj id type x y z radius" if save_traj else ""
+
+    return f"""units micro
+dimension 3
+boundary p p f
+atom_style bpm/sphere
+atom_modify map yes
+newton on off
+comm_modify vel yes cutoff 0.55
+special_bonds lj/coul 1.0 1.0 1.0
+
+read_data bed.data extra/bond/per/atom 8 extra/special/per/atom 16
+set group all quat 1 0 0 0
+
+group cnf_grp type 1
+group agc_grp type 2 3
+group bot_grip id {bot_ids_str}
+
+{pb_block}
+
+neighbor 0.15 bin
+neigh_modify delay 0 every 1 check yes
+
+compute bprop all property/local btype batom1 batom2
+
+variable z_base equal {bed['z_top_start']:.8f}
+variable s0 equal 0
+variable v_p equal 0.0
+variable ztop equal "v_z_base + v_v_p * (step - v_s0) * dt"
+
+fix wbot all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane 0.0 NULL contacts
+fix wtop all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane NULL v_ztop contacts
+fix fdrag all viscous 0.12
+fix int all nve/bpm/sphere
+
+compute ftop all reduce sum f_wtop[4]
+compute fbot all reduce sum f_wbot[4]
+variable Ptop equal "-c_ftop / ({A_app:.4f} * 1000.0)"
+variable Pbot equal "c_fbot / ({A_app:.4f} * 1000.0)"
+
+timestep {dt:.8e}
+thermo 20000
+thermo_style custom step v_ztop v_Ptop v_Pbot ke bonds
+
+{_bond_snapshot_block("init")}
+
+{compaction_lmp}
+
+{unload_block}
+
+compute zmax_agc agc_grp reduce max z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+variable z_agc_top_eq equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal "v_z_agc_top_eq - 0.25"
+variable z_int_eq equal "v_z_cnf_top_eq - 0.10"
+variable z_tb_lo equal "v_z_int_eq - 0.30"
+variable z_tb_hi equal "v_z_int_eq + 0.45"
+variable z_bb_lo equal "v_z_int_eq - 0.55"
+variable z_bb_hi equal "v_z_int_eq + 0.35"
+
+region r_top_grip block INF INF INF INF ${{z_grip_cut}} INF
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp
+
+region r_top_band block INF INF INF INF ${{z_tb_lo}} ${{z_tb_hi}}
+group tmp_tb region r_top_band
+group tmp_tb2 intersect tmp_tb agc_grp
+group top_band subtract tmp_tb2 top_grip
+
+region r_bot_band block INF INF INF INF ${{z_bb_lo}} ${{z_bb_hi}}
+group tmp_bb region r_bot_band
+group tmp_bb2 intersect tmp_bb cnf_grp
+group bot_band subtract tmp_bb2 bot_grip
+
+group grips union top_grip bot_grip
+group free_grp subtract all grips
+
+variable ke_eq equal $(ke)
+variable pbot_eq equal $(v_Pbot)
+variable nb_post_comp equal $(bonds)
+print "STATE_ZERO z_agc_top=${{z_agc_top_eq}} z_cnf_top=${{z_cnf_top_eq}} z_int=${{z_int_eq}} ke=${{ke_eq}} Pbot=${{pbot_eq}} nb=${{nb_post_comp}}"
+{_bond_snapshot_block("after_unload")}
+
+thermo_style custom step ke bonds
+variable Pbot delete
+unfix int
+unfix wbot
+uncompute fbot
+fix wfloor all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane -0.05 NULL
+
+reset_timestep 0
+velocity all set 0.0 0.0 0.0
+
+compute fz_top top_grip reduce sum fz
+compute fz_bot bot_grip reduce sum fz
+compute z_tb top_band reduce ave z
+compute z_bb bot_band reduce ave z
+compute z_tg top_grip reduce ave z
+
+run 0
+variable z_tb0 equal $(c_z_tb)
+variable z_bb0 equal $(c_z_bb)
+variable z_tg0 equal $(c_z_tg)
+variable disp_band equal "(c_z_tb - c_z_bb) - (v_z_tb0 - v_z_bb0)"
+variable disp_grip equal "c_z_tg - v_z_tg0"
+variable F_top equal "-c_fz_top"
+variable F_bot equal "c_fz_bot"
+variable t_us equal "step * dt"
+
+fix ftrace all print {print_every} "$(step) ${{t_us}} ${{disp_band}} ${{disp_grip}} ${{F_top}} ${{F_bot}} $(ke)" file pull_trace.txt screen no title "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke"
+compute ploc all property/local patom1 patom2 ptype1 ptype2
+compute pdat all pair/local dist force
+dump dp_s0 all local 1 pairs_step0.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]
+dump da_s0 all custom 1 atoms_step0.dump id type x y z radius
+dump dpair all local {pair_every} pairs.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]
+dump datom all custom {n_chunk_steps} atoms_key.dump id type x y z
+{traj_line}
+
+# Snapshot static step 0 before engaging top_grip velocity
+run 0
+undump dp_s0
+undump da_s0
+
+fix int_free free_grp nve/bpm/sphere
+fix f_bot bot_grip move linear 0.0 0.0 0.0
+fix f_top top_grip move linear 0.0 0.0 {v_pull:.8f}
+
+variable peak_seen equal 0
+variable zero_streak equal 0
+variable c loop {max_chunks}
+label pull_loop
+  run {n_chunk_steps}
+  variable dg_now equal $(v_disp_grip)
+  variable ft_now equal $(v_F_top)
+  variable abs_ft equal "abs(v_ft_now)"
+  if "${{ft_now}} > {peak_thr_nN:.1f}" then "variable peak_seen equal 1"
+  variable zs_next equal "v_zero_streak + 1"
+  variable zs_val equal $(v_zs_next)
+  if "${{peak_seen}} == 1 && ${{dg_now}} >= 0.25 && ${{abs_ft}} < {f_stop_nN:.1f}" then &
+    "variable zero_streak equal ${{zs_val}}" &
+  else &
+    "variable zero_streak equal 0"
+  if "${{zero_streak}} >= 2" then "jump SELF pull_done"
+next c
+jump SELF pull_loop
+label pull_done
+
+{_bond_snapshot_block("end_peel")}
+"""
+
+
+def parse_bond_dump(path: Path) -> set[tuple[int, int, int]]:
+    """Parse LAMMPS local bond dump (index btype batom1 batom2) into canonical set((btype, min(a1,a2), max(a1,a2)))."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    idx = 0
+    n = len(lines)
+    bonds: set[tuple[int, int, int]] = set()
+    while idx < n:
+        if lines[idx].strip() == "ITEM: NUMBER OF ENTRIES":
+            n_entries = int(lines[idx + 1].strip())
+            idx += 2
+            while idx < n and not lines[idx].startswith("ITEM: ENTRIES"):
+                idx += 1
+            idx += 1
+            for _ in range(n_entries):
+                parts = lines[idx].split()
+                idx += 1
+                if len(parts) < 4:
+                    continue
+                bt = int(float(parts[1]))
+                a1 = int(float(parts[2]))
+                a2 = int(float(parts[3]))
+                if a1 > a2:
+                    a1, a2 = a2, a1
+                bonds.add((bt, a1, a2))
+            break
+        idx += 1
+    return bonds
+
+
+def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict[str, Any]:
+    """Compute exact per-stage surviving counts & per-transition broken counts by bond type (1=intra, 2=cross)."""
+    sets: dict[str, set[tuple[int, int, int]]] = {}
+    counts: dict[str, dict[str, int]] = {}
+    for st in STAGE_ORDER:
+        p = tdir / f"bonds_{st}.dump"
+        bset = parse_bond_dump(p) if p.exists() else set()
+        sets[st] = bset
+        t1 = sum(1 for bt, _, _ in bset if bt == 1)
+        t2 = sum(1 for bt, _, _ in bset if bt == 2)
+        other = len(bset) - t1 - t2
+        lmp_nb = int(round(states.get(f"STATE_BONDS_{st.upper()}", {}).get("nb", len(bset))))
+        counts[st] = {
+            "total": len(bset),
+            "type1_intra": t1,
+            "type2_cross": t2,
+            "other": other,
+            "lammps_bonds_var": lmp_nb,
+            "dump_matches_lammps": (len(bset) == lmp_nb),
+        }
+
+    transitions: dict[str, dict[str, int]] = {}
+    for a, b in zip(STAGE_ORDER[:-1], STAGE_ORDER[1:]):
+        lost = sets[a] - sets[b]
+        gained = sets[b] - sets[a]
+        transitions[f"{a}_to_{b}"] = {
+            "broken_total": len(lost),
+            "broken_type1_intra": sum(1 for bt, _, _ in lost if bt == 1),
+            "broken_type2_cross": sum(1 for bt, _, _ in lost if bt == 2),
+            "gained_unexpected": len(gained),
+        }
+    return {"stages": counts, "transitions": transitions}
+
+
+def compute_exact_contact_metrics(
+    pairs_path: Path,
+    A_app_um2: float,
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+) -> dict[str, Any]:
+    """Exact dR = delta * R* contact area & Hertz delta/R quantiles (abs(fn) > 1e-12, method='nearest')."""
+    snaps, _ = s2.parse_pairs_dump_custom(pairs_path, A_app_um2, ptbl)
+    snap = next(iter(snaps.values())) if snaps else {}
+    # Also compute p95/max delta/R across all active contacts (abs(fn) > 1e-12)
+    dR_ratios: list[float] = []
+    lines = pairs_path.read_text(encoding="utf-8").splitlines()
+    idx = 0
+    n = len(lines)
+    while idx < n:
+        if lines[idx].strip() == "ITEM: NUMBER OF ENTRIES":
+            n_entries = int(lines[idx + 1].strip())
+            idx += 2
+            while idx < n and not lines[idx].startswith("ITEM: ENTRIES"):
+                idx += 1
+            idx += 1
+            for _ in range(n_entries):
+                parts = lines[idx].split()
+                idx += 1
+                if len(parts) < 7:
+                    continue
+                fn = float(parts[6])
+                if abs(fn) <= 1e-12:
+                    continue
+                t1, t2 = int(parts[3]), int(parts[4])
+                dist = float(parts[5])
+                r1, r2 = s1.RADII_BY_TYPE[t1], s1.RADII_BY_TYPE[t2]
+                delta = max(0.0, (r1 + r2) - dist)
+                dR_ratios.append(delta / min(r1, r2))
+            break
+        idx += 1
+    arr = np.array(dR_ratios, dtype=float)
+    return {
+        "n_active_all": int(len(arr)),
+        "n_inter": int(snap.get("n_inter", 0)),
+        "A_real_over_A_app_exact_dR": round(float(snap.get("area_ratio_inter", 0.0)), 6),
+        "p95_delta_over_R_all": round(float(np.quantile(arr, 0.95, method="nearest")), 5) if len(arr) else 0.0,
+        "max_delta_over_R_all": round(float(np.max(arr)), 5) if len(arr) else 0.0,
+    }
+
+
+def build_stage6b_specs() -> list[dict[str, Any]]:
+    w_base = {
+        "W_scenario": "DFT_CC_0p332_AgC_0p493",
+        "W_CC_Jm2": 0.332,
+        "W_AgC_Jm2": 0.493,
+        "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+        "mode": "B",
+        "binder": "none",
+        "seed": 101,
+        "velocity_mps": 0.10,
+        "E_CB_GPa": 5.0,
+        "E_CNF_GPa": 10.0,
+        "save_traj": True,
+    }
+
+    def note(tag: str) -> str:
+        return (
+            f"결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B {tag} · 5시점 유형별 결합 원덤프 로깅); "
+            f"축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); "
+            f"실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); "
+            f"JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적"
+        )
+
+    return [
+        {
+            "case_id": "S6B_fcr1x_pouch1_s101", "supersedes": "S6_vgcfbreak_pouch1_B_s101_audit",
+            "pressure_branch": "pouch", "P_form_MPa": 1.0, "P_oper_MPa": 1.0, "max_disp_um": 0.80,
+            "type1_thresh_scale": 1.0, "type2_thresh_scale": 1.0,
+            "limits_note": note("fcr1x_pouch1"), **w_base,
+        },
+        {
+            "case_id": "S6B_fcr1x_mold20_s101", "supersedes": "S6_vgcfbreak_mold20_B_s101_audit",
+            "pressure_branch": "mold", "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "max_disp_um": 1.20,
+            "type1_thresh_scale": 1.0, "type2_thresh_scale": 1.0,
+            "limits_note": note("fcr1x_mold20"), **w_base,
+        },
+        {
+            "case_id": "S6B_fcr2x_all_mold20_s101", "supersedes": "new_fcr_sweep_2x",
+            "pressure_branch": "mold", "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "max_disp_um": 1.20,
+            "type1_thresh_scale": 2.0, "type2_thresh_scale": 2.0,
+            "limits_note": note("fcr2x_all_mold20"), **w_base,
+        },
+        {
+            "case_id": "S6B_fcr4x_all_mold20_s101", "supersedes": "new_fcr_sweep_4x",
+            "pressure_branch": "mold", "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "max_disp_um": 1.20,
+            "type1_thresh_scale": 4.0, "type2_thresh_scale": 4.0,
+            "limits_note": note("fcr4x_all_mold20"), **w_base,
+        },
+        {
+            "case_id": "S6B_fcr8x_all_mold20_s101", "supersedes": "new_fcr_sweep_8x",
+            "pressure_branch": "mold", "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "max_disp_um": 1.20,
+            "type1_thresh_scale": 8.0, "type2_thresh_scale": 8.0,
+            "limits_note": note("fcr8x_all_mold20"), **w_base,
+        },
+        {
+            "case_id": "S6B_t2only_4x_mold20_s101", "supersedes": "new_t2only_4x_decoupling",
+            "pressure_branch": "mold", "P_form_MPa": 150.0, "P_oper_MPa": 20.0, "max_disp_um": 1.20,
+            "type1_thresh_scale": 1.0, "type2_thresh_scale": 4.0,
+            "limits_note": note("t2only_4x_mold20"), **w_base,
+        },
+    ]
+
+
+def run_one_case(spec: dict[str, Any], lmp_bin: str, out_dir: Path, smoke_mode: bool = False) -> dict[str, Any]:
+    cid = spec["case_id"]
+    ckpt = out_dir / f"_done_{cid}.json"
+    if ckpt.exists() and not smoke_mode:
+        print(f"[SKIP-CKPT] {cid}", flush=True)
+        return json.loads(ckpt.read_text(encoding="utf-8"))
+
+    bed = s1.build_stage1_bed(seed=spec["seed"], include_agc=True)
+    ptbl = s2.build_pair_table_custom(
+        W_cc=spec["W_CC_Jm2"], W_agc=spec["W_AgC_Jm2"],
+        E_cb_gpa=spec["E_CB_GPa"], E_cnf_gpa=spec["E_CNF_GPa"],
+    )
+    deck = build_stage6b_peel_deck(spec, bed, ptbl, smoke_mode=smoke_mode)
+
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix=f"s6b_{cid}_") as td:
+        tdir = Path(td)
+        s1.write_lammps_data(bed, tdir / "bed.data")
+        (tdir / "in.peel").write_text(deck, encoding="utf-8")
+        proc = subprocess.run([lmp_bin, "-log", "none", "-in", "in.peel"], cwd=td, capture_output=True, text=True)
+        wall = time.perf_counter() - t0
+        if proc.returncode != 0:
+            raise RuntimeError(f"{cid} failed (rc={proc.returncode}):\n{proc.stdout[-2500:]}\n{proc.stderr[-1500:]}")
+
+        states = s6.parse_states(proc.stdout)
+        bond_audit = analyze_bond_stages(tdir, states)
+        st_c = bond_audit["stages"]
+        bond_stats = {
+            "nbonds_vgcf_init": st_c["init"]["total"],
+            "nbonds_vgcf_post_comp": st_c["after_unload"]["total"],
+            "nbonds_vgcf_end": st_c["end_peel"]["total"],
+            "nbonds_broken_comp": max(0, st_c["init"]["total"] - st_c["after_unload"]["total"]),
+            "nbonds_broken_peel": max(0, st_c["after_unload"]["total"] - st_c["end_peel"]["total"]),
+        }
+        exact_peak = compute_exact_contact_metrics(tdir / "pairs_peak_comp.dump", bed["A_app_um2"], ptbl)
+        exact_step0 = compute_exact_contact_metrics(tdir / "pairs_step0.dump", bed["A_app_um2"], ptbl)
+
+        if smoke_mode:
+            return {
+                "smoke_status": "PASS",
+                "case_id": cid,
+                "wall_s": round(wall, 2),
+                "bond_audit": bond_audit,
+                "exact_peak": exact_peak,
+                "exact_step0": exact_step0,
+            }
+
+        res = s5.postprocess_stage5(spec, bed, ptbl, states, tdir, out_dir, wall, bond_stats=bond_stats)
+        res["type1_thresh_scale"] = spec["type1_thresh_scale"]
+        res["type2_thresh_scale"] = spec["type2_thresh_scale"]
+        res["type2_Fcr_nN"] = round(B2_THRESH_BASE[0] * spec["type2_thresh_scale"], 2)
+        res["vgcf_bond_stats"] = bond_stats
+        res["bond_stage_type_audit"] = bond_audit
+        res["exact_dR_peak_comp"] = exact_peak
+        res["exact_dR_step0"] = exact_step0
+        res["timestamp_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+        # Archive raw dumps for independent verification
+        bdir = out_dir / "bonds_raw" / cid
+        bdir.mkdir(parents=True, exist_ok=True)
+        for st in STAGE_ORDER:
+            src = tdir / f"bonds_{st}.dump"
+            if src.exists():
+                shutil.copy2(src, bdir / f"bonds_{st}.dump")
+        cdir = out_dir / "contacts_raw"
+        cdir.mkdir(parents=True, exist_ok=True)
+        for fn in ("pairs_peak_comp.dump", "atoms_peak_comp.dump", "pairs_step0.dump", "atoms_step0.dump"):
+            src = tdir / fn
+            if src.exists():
+                shutil.copy2(src, cdir / f"{fn[:-5]}_{cid}.dump")
+        traj_src = tdir / "peel_traj.lammpstrj"
+        if traj_src.exists():
+            tdir_out = out_dir / "trajectories"
+            tdir_out.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(traj_src, tdir_out / f"peel_traj_{cid}.lammpstrj")
+
+    ckpt.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tr = bond_audit["transitions"]
+    print(
+        f"[DONE] {cid}: sig={res['sigma_max_MPa']:.4f} MPa, G_DEM={res['G_dem_J_m2']*1e3:.2f}, "
+        f"G_grip={res['G_dem_grip_J_m2']*1e3:.2f}, loc={res['break_location']}, trunc={res['truncated']}, "
+        f"brk(form/oper/unld/peel)=({tr['init_to_after_form']['broken_total']}/"
+        f"{tr['after_form_to_after_oper']['broken_total']}/"
+        f"{tr['after_oper_to_after_unload']['broken_total']}/"
+        f"{tr['after_unload_to_end_peel']['broken_total']}), "
+        f"t1/t2_end=({st_c['end_peel']['type1_intra']}/{st_c['end_peel']['type2_cross']}), wall={wall:.1f}s",
+        flush=True,
+    )
+    return res
+
+
+def dry_run_self_test() -> None:
+    bed = s1.build_stage1_bed(seed=101, include_agc=True)
+    specs = build_stage6b_specs()
+    assert len(specs) == 6
+    for sp in specs:
+        ptbl = s2.build_pair_table_custom(E_cb_gpa=sp["E_CB_GPa"], E_cnf_gpa=sp["E_CNF_GPa"])
+        deck = build_stage6b_peel_deck(sp, bed, ptbl)
+        for st in STAGE_ORDER:
+            assert f"bonds_{st}.dump" in deck and f"STATE_BONDS_{st.upper()}" in deck
+        assert "pairs_peak_comp.dump" in deck and "pairs_step0.dump" in deck
+        assert B1_STIFF in deck and B2_STIFF in deck  # stiffness strictly invariant!
+    # Synthetic bond dump parser test
+    with tempfile.TemporaryDirectory(prefix="s6b_dry_") as td:
+        tdir = Path(td)
+        def _wb(st: str, rows: list[tuple[int, int, int]]) -> None:
+            hdr = f"ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n{len(rows)}\nITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\nITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+            body = "".join(f"{i+1} {bt} {a} {b}\n" for i, (bt, a, b) in enumerate(rows))
+            (tdir / f"bonds_{st}.dump").write_text(hdr + body, encoding="utf-8")
+        r0 = [(1, 1, 2), (1, 2, 3), (2, 1, 10)]
+        r1 = [(1, 1, 2), (2, 1, 10)]  # broke 1 type1 in form
+        r2 = [(1, 1, 2)]              # broke 1 type2 in oper
+        _wb("init", r0); _wb("after_form", r1); _wb("after_oper", r2); _wb("after_unload", r2); _wb("end_peel", r2)
+        states = {f"STATE_BONDS_{k.upper()}": {"nb": float(v)} for k, v in [("init", 3), ("after_form", 2), ("after_oper", 1), ("after_unload", 1), ("end_peel", 1)]}
+        aud = analyze_bond_stages(tdir, states)
+        assert aud["transitions"]["init_to_after_form"]["broken_type1_intra"] == 1
+        assert aud["transitions"]["after_form_to_after_oper"]["broken_type2_cross"] == 1
+        assert all(aud["stages"][s]["dump_matches_lammps"] for s in STAGE_ORDER)
+    print(json.dumps({"dry_run": "PASS", "n_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Stage 6B VGCF F_cr sweep + per-stage/type bond audit.")
+    ap.add_argument("--lmp-bin", default=os.environ.get("LAMMPS_BIN", "lmp_serial"))
+    ap.add_argument("--out-dir", type=Path, default=Path("stage6b_fcr_out"))
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--smoke-lmp", action="store_true", help="Run real 20-step LAMMPS smoke check on 1 case.")
+    args = ap.parse_args()
+
+    if args.dry_run:
+        dry_run_self_test()
+        return
+
+    if args.smoke_lmp:
+        sp = build_stage6b_specs()[1]  # S6B_fcr1x_mold20_s101
+        res = run_one_case(sp, args.lmp_bin, args.out_dir, smoke_mode=True)
+        assert all(res["bond_audit"]["stages"][s]["dump_matches_lammps"] for s in STAGE_ORDER), res
+        assert res["bond_audit"]["stages"]["init"]["type1_intra"] == 120
+        assert res["bond_audit"]["stages"]["init"]["type2_cross"] == 28
+        print(json.dumps(res, indent=2))
+        return
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    specs = build_stage6b_specs()
+    t0 = time.perf_counter()
+    results = []
+    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
+        futs = [ex.submit(run_one_case, sp, args.lmp_bin, args.out_dir, False) for sp in specs]
+        for fut in futs:
+            results.append(fut.result())
+
+    order = {sp["case_id"]: i for i, sp in enumerate(specs)}
+    results.sort(key=lambda r: order[r["case_id"]])
+    summary = {
+        "stage": "Stage 6B F_cr Sweep + Per-Stage/Type Bond Audit",
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "n_cases": len(results),
+        "total_wall_s": round(time.perf_counter() - t0, 2),
+        "runs": results,
+    }
+    (args.out_dir / "stage6b_fcr_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(f"=== ALL {len(results)}/6 STAGE 6B CASES COMPLETE (wall={summary['total_wall_s']:.1f}s) ===", flush=True)
+
+
+if __name__ == "__main__":
+    main()
