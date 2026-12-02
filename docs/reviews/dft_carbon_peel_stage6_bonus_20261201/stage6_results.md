@@ -1,30 +1,35 @@
-# Stage 6 실측 결과 보고 — `W_ad` 심사자 방어 보강 3팔 (`9/9` 박리 + `2/2` Fig. S12 · `DEVELOPMENT_DATA_ONLY`)
+# Stage 6 실측 결과 보고 — `W_ad` 심사자 방어 보강 3팔 (`9/9` 박리 + `2/2` Fig. S12 · `DEVELOPMENT_DATA_ONLY` · `Codex NONRINT-SEQ17` 정정 반영)
 
 > **필수 라벨 (모든 수치·표·CSV 공통 적용)**
 > 1. **지위**: 개발 검증 자료 (`DEVELOPMENT_DATA_ONLY`, 외부 DFT 팀 발송 금지 · `W` 역보정 0건 · `45 °C` 가정 `[미확인]` · `W_sep ≠ G_DEM ≠ Γ`).
 > 2. **계면·Ag–C 결합제 없음 (`binder = none`)**: 순수 DFT `W_CC = 0.332` (흑연 기저면 한정) / `W_AgC = 0.493 J/m²` · 실제 입자 1:1 (`2×2 µm` `A_app = 4 µm²` 또는 `4×4 µm` `A_app = 16 µm²`) · `LAMMPS granular jkr` 힘 제어 이탈점 절단(`F_pull 1.000×` · 고정 변위 JKR 일 대비 `0.6931×`) · `×2.25` 해당 없음.
-> 3. **`[P1-S8-0]` 구 `δ`-단독 면적 열 폐기 표지 (`NSQ-DOC-01` 연동)**: Stage 6 원격 실행 산출물(`stage6_summary.json`, `peel_summary.csv`, `peel_curve_S6_*.csv`) 내 `contact_area_ratio_start` 및 `contact_area_ratio_interlayer` 열은 구 `δ`-단독 면적식(`~8.8–12×` 과대)으로 계산되었음이 확인되어 **폐기**한다(역사적 원격 코드 배치 시점 자체는 `[미확인]`). Stage 6 은 별도 `contacts_raw/` 덤프를 저장하지 않았으므로 정확한 `dR = δ·R*` 계면 실접촉 면적률은 **`[미확인 / 구 면적열 폐기]`** 로 둔다. **`σ_max`, `G_DEM`, `G_grip`, `n_contacts_interlayer_start`, `residual_overlap_at_zero_nm`, `break_location`, `frac_agc_moved_up`, `frac_cnf_stayed_bot`, `vgcf_bond_stats` 및 3D 궤적은 이 열을 사용하지 않으며 100% 무영향**이다.
-> 4. **원곡선 무결성 (`stage6_ingest_audit.json`)**: `9/9` 건 전수 `peel_curve_S6_*.csv` (`52,109` 행) 에서 **`dup_steps = 0/9`**, **`strict_monotonic_step = True (9/9)`**, **비유한값 `0/9`**, **`truncated = False (9/9)`** (`|σ_end|/σ_max = 0.05%–0.93% < 1.0%`), 공식 `validate_stage_dir` **`PASS`** 및 원곡선 사다리꼴 적분(`max(0, σ)`)과 `stage6_summary.json` 의 `G_DEM` · `G_grip` 일치(`Δ < 0.002 mJ/m²`)를 확인했다.
+> 3. **`[P1-S8-0 · WAD17-04]` 구 `δ`-단독 면적 열 폐기 표지 (`NSQ-DOC-01` 연동)**: Stage 1/5 (`8.8–10.5×` 과대 관측) 및 Stage 7 (`step0` `8.85–12.84×` 과대 관측)과 동일한 구 `δ`-단독 면적식 코드가 Stage 6 원격 실행에도 사용되었음이 확인되어 `stage6_summary.json` · `peel_summary.csv` · `peel_curve_S6_*.csv` 의 `contact_area_ratio_start` 및 `contact_area_ratio_interlayer` 열을 **폐기**한다(역사적 원격 코드 배치 시점 자체는 `[미확인]`). Stage 6 은 별도 `contacts_raw/` 덤프를 저장하지 않았으므로 **Stage 6 자체의 정확한 `dR = δ·R*` 실접촉 면적률과 과대 배수는 모두 `[미확인 / 구 면적열 폐기]`** 로 두며 수치 근거에서 제외한다. **`σ_max`, `G_DEM`, `G_grip`, `n_contacts_interlayer_start`, `residual_overlap_at_zero_nm`, `break_location`, `frac_agc_moved_up`, `frac_cnf_stayed_bot`, `vgcf_bond_stats` 및 3D 궤적은 이 열을 사용하지 않으며 100% 무영향**이다.
+> 4. **원곡선 무결성 (`stage6_ingest_audit.json`)**: `9/9` 건 전수 `peel_curve_S6_*.csv` (`52,109` 행, step 간격 `200`) 에서 **`dup_steps = 0/9`**, **`strict_monotonic_step = True (9/9)`**, **비유한값 `0/9`**, **`truncated = False (9/9)`** (`|σ_end|/σ_max = 0.05%–0.93% < 1.0%`), 원곡선 사다리꼴 적분(`max(0, σ)`)과 `stage6_summary.json` 의 `G_DEM` · `G_grip` 일치(최대 차 `0.000906 mJ/m² < 0.002 mJ/m²`)를 확인했다.
 
-- **사전등록 정본**: `docs/reviews/dft_carbon_peel_stage6_bonus_20261201/stage6_bonus_preregistration.md`
+- **사전등록 정본 및 실행 러너 (`WAD17-03` 불변 blob · 접근 전제 명시, 선행 커밋 `152e6d928 → b558bbd3c`, `ff453d953` 이전 `agy/carbon-peel-1130` 기준 트리에 수록 · `SEQ-18` 인계 ZIP `reference_blobs/` 동봉)**:
+  - 사전등록 정본: `docs/reviews/dft_carbon_peel_stage6_bonus_20261201/stage6_bonus_preregistration.md` (`6,628 B`, Git blob `c77ef1bdf1e511f8c0e420dddfbfddd7a9ac51d5`, SHA-256 `43a7235dbebd5258f96e8ebc20598a5130f47470fbc0bb4ee59457cf132d21c0`)
+  - 실행 러너: `scripts/carbon_peel_stage6_bonus_run.py` (`50,914 B`, Git blob `6729bcd763c3617779b5951f5882d3ae52f2314f`, SHA-256 `c14005c59f6c34c6011e7276b8c255b1b9c3bdb9caccc499706a43e91e2e2789`)
 - **수록 산출물**: `stage6_summary.json`, `stage6_vgcf_5mpa_checks.json`, `_settled_nonwoven_cnf_s101.json`, `peel_summary.csv` (`18`행×`40`열), `peel_curve_S6_*.csv` (`9`건), `stage6_ingest_audit.json`.
 
 ---
 
-## 1. Fig. S12 독립 대조 — VGCF 매트 `5 MPa` 일축 압축 (`2/2` 건, `W`·강성 역보정 없음)
+## 1. 예비 시험 후 고정한 입력의 `5 MPa` 강성 범위 대조 (`Fig. S12` · `2/2` 건, `WAD17-02` 반영)
 
 | `case_id` | 팔 | `H_0 → H_5` (`µm`) | `P_avg` (`MPa`) | 변형률 (`%`) | **`E_sec` (`MPa`)** | **Fig. S12 (`90 MPa`) 대비 비** | VGCF 결합 (`init → 5 MPa`) |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `S6_nonwoven_vgcf_5MPa` | A (`nonwoven`, `116`구, `cross=20`) | `1.5371 → 1.4322` | `4.9998` | `6.8275` | **`73.23`** | **`0.814×`** | `136 → 136` (`0` 파단) |
 | `S6_vgcfbreak_5MPa` | B (`vgcfbreak`, `120`구, 연질 `0.35×`) | `1.4966 → 1.4296` | `4.9938` | `4.4770` | **`111.54`** | **`1.239×`** | `148 → 148` (`0` 파단) |
 
-- Stage 1 직교 격자(`286 MPa`, `3.18×`) 대비 중력 침강 무작위 부직포(`73.23 MPa`, `0.814×`)와 연질 파단 허용 매트(`111.54 MPa`, `1.239×`) 모두 사전등록 구간(`[60, 160] MPa`) 내에서 문헌 Fig. S12 (`~90 MPa`) 근방에 진입했으며 `5 MPa` 압축 중 결합 파단은 `0`건이었다.
+- **`W` 입력 유지와 강성 조정 이력 구분 (`WAD17-02`)**:
+  - **계면 접착에너지 `W` (무보정 유지)**: 전 팔에서 DFT 2체 입력(`W_CC = 0.332 / W_AgC = 0.493 J/m²`)을 역보정 없이 그대로 유지했다.
+  - **팔 B 강성 입력 조정 이력**: 팔 B 는 Fig. S12 예비 시험 이후 커밋 `152e6d928 → b558bbd3c` 에서 교차 강성 계수 `0.15 → 0.35`, VGCF 영률 `E_CNF` `5 → 10 GPa`, 파단 기준 `Fcr` `450 → 1,200 nN` 으로 변경하여 사전등록 입력으로 고정한 팔이다(`90 MPa` 를 목적함수로 한 정량 최적화 여부는 `[미확인]`).
+  - 두 값(`73.23 / 111.54 MPa`)은 저장된 높이·평균압력(`P_avg / [(H_0 − H_5)/H_0]`)에서 재현되며 사전등록 범위(`[60, 160] MPa`) 안에 든다(`5 MPa` 압축 중 저장 결합 감소 `0`). 다만 원시 `5 MPa` 압력 시계열은 전달본에 없어 평균압력 생성 과정은 `[미확인]` 이며, 두 JSON(`stage6_summary.json` · `stage6_vgcf_5mpa_checks.json`)에 수록된 동일 결과의 별도 독립 반복 여부 역시 `[미확인]` 이다.
 
 ---
 
 ## 2. Stage 6 박리 전 `9/9` 런 실측 집계표 (구 `contact_area_ratio_*` 열 폐기 · 원곡선 독립 재계산 일치)
 
-| `case_id` | 팔 | 상자 (`µm`) | `P_form` (실측 `MPa`) | `σ_max` (`MPa`) | `G_DEM` (`mJ/m²`) | `G_grip` (`mJ/m²`) | `n_inter0` | `ovl_0` (`nm`) | VGCF 파단 *(압착 / 박리 · 총)* | `break_location` (`AgC up%` / `CNF bot%`) | `|σ_end|/σ_max` (`trunc`) |
+| `case_id` | 팔 | 상자 (`µm`) | `P_form` (실측 `MPa`) | `σ_max` (`MPa`) | `G_DEM` (`mJ/m²`) | `G_grip` (`mJ/m²`) | `n_inter0` | `ovl_0` (`nm`) | VGCF 결합 감소 *(박리 전 / 박리 중 · 초기)* | `break_location` (`AgC up%` / `CNF bot%`) | `|σ_end|/σ_max` (`trunc`) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
 | `S6_nonwoven_pouch1_B_s101` | A | `2×2` | `1` (`0.981`) | **`0.2259`** | `5.111` | `5.239` | `26` | `1.257` | `0 / 0` (`136`) | `mixed` (`99.8%` / `100.0%`) | `0.39%` (`False`) |
 | `S6_nonwoven_mold20_B_s101` | A | `2×2` | `150→20` (`145.0→20.7`) | **`0.4913`** *(2.17×)* | **`22.151`** *(4.33×)* | **`69.989`** *(13.36×)* | `627` | `1.327` | `0 / 0` (`136`) | **`intralayer_AgC`** (`46.1%` / `100.0%`) | `0.19%` (`False`) |
@@ -38,11 +43,11 @@
 
 ---
 
-## 3. 팔 C `4×4 µm` (`12,254`구, `n = 3`) vs `2×2 µm` (`3,063`구, `n = 3`) 크기 불변성 대조
+## 3. 팔 C `4×4 µm` (`12,254`구, `n = 3`) 와 `2×2 µm` (`3,063`구, `n = 3`) 두 상자 크기 대조 (`WAD17-05` 반영)
 
 - `4×4` 파우치 `n = 3`: Stage 4 기완료 비절단 `S4_box4x4_pouch1_B_s101` (`σ_max = 0.16324 MPa`, `G_DEM = 9.925`, `G_grip = 10.737 mJ/m²`, `mixed`, `trunc = False`) + Stage 6 `s202 · s303`.
 - `4×4` 몰드 `n = 3`: Stage 6 `S6_box4x4_mold20_B_s101/s202/s303_ext1p2` (`3/3` 비절단 · `intralayer_AgC`).
-- `2×2` 대조 `n = 3`: Stage 1 `S1_pouch1_B_s101..s303` vs Stage 5 `S5_mold20_B_s101..s303_ext1p2` (`6/6` 비절단).
+- `2×2` 기존 비교군 `n = 3`: Stage 1 `S1_pouch1_B_s101..s303` vs Stage 5 `S5_mold20_B_s101..s303_ext1p2` (`6/6` 비절단).
 
 | 상자 (`n = 3` 중앙값 `[범위]`) | `pouch1` `σ_max` (`MPa`) | `mold20` `σ_max` (`MPa`) | **`σ_max` 배수** | `pouch1` `G_DEM` (`mJ/m²`) | `mold20` `G_DEM` (`mJ/m²`) | **`G_DEM` 배수** | `pouch1` `G_grip` (`mJ/m²`) | `mold20` `G_grip` (`mJ/m²`) | **`G_grip` 배수** |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -51,14 +56,18 @@
 
 ---
 
-## 4. 사전등록 예측 (`S6-P1`–`S6-P3`) 투명 채점 및 핵심 경계 메커니즘
+## 4. 사전등록 예측 (`S6-P1`–`S6-P3`) 투명 채점 및 관측·가설 경계 (`WAD17-01 · 02 · 05` 반영)
 
 1. **`S6-P1` (팔 A · 중력 침강 무작위 각도 부직포 VGCF `H = 1.6256 µm`, `cross = 20`) — PASS**:
-   - `0°/90°` 직교 격자를 제거하고 중력 침강 6각도 부직포(`E_sec = 73.23 MPa`, `0.814×` Fig. S12)로 치환해도 몰드/파우치 **`σ_max = 2.17×` (`> 2.0×` PASS)**, `G_DEM = 4.33×` (`5.111 → 22.151 mJ/m²`), `G_grip = 13.36×` (`5.239 → 69.989 mJ/m²`), 그리고 **`intralayer_AgC` 파단면 전환(`AgC up 99.8% → 46.1%`, `CNF bot 100%`)** 이 유지되었다.
-2. **`S6-P2` (팔 B · VGCF 교차결합 파단 허용 `break yes` + 연질 `0.35×` SBR, `Fcr = 1,200 nN`) — 부분 FAIL (핵심 경계 조건 발견)**:
-   - **5 MPa 강성 예측 PASS**: `E_sec = 111.54 MPa` (`1.239×` Fig. S12, 사전 구간 `[60, 160] MPa` 이내, `5 MPa` 파단 `0/148`).
-   - **몰드/파우치 `σ_max > 2.0×` 예측 FAIL (`0.48×`)**: 파우치(`1 MPa`)에서는 VGCF 결합이 전원 온전(`0/148` 파단, `mixed`, `σ_max = 0.2710 MPa`, `G_DEM = 16.595 mJ/m²`)했으나, 몰드(`150→20→0 MPa`)에서는 **박리가 아니라 `150 MPa` 성형 압착 단계에서 이미 VGCF 결합 `43 / 148`개(`29.1%`)가 파단(`nbonds_broken_comp = 43`, `nbonds_broken_peel = 0`)** 되었다.
-   - 그 결과 박리 시 Ag–C 계면(`n_inter0 = 450`)이 하중을 받기 전에 손상된 VGCF 매트 내부가 먼저 찢어지며 **`break_location = intralayer_VGCF`** (`CNF bot = 24.2%`, 즉 VGCF 입자의 `75.8%` 가 Ag–C 와 함께 상부로 들림) 로 전환되었고 `σ_max = 0.1292 MPa` (`0.48×`), `G_DEM = 0.620 mJ/m²` (`0.037×`), `G_grip = 10.969 mJ/m²` (`0.62×`) 로 급락했다.
-   - **해석 경계**: 로그·요약은 전체 VGCF 결합 파단 총수(`43/148`)만 집계하며 `bond_type 1`(섬유내) 대 `bond_type 2`(교차접합) 개별 파단 내역은 분리 저장되지 않아 `[미확인]` 이다. 또한 이 결과는 `Fcr = 1,200 nN (~25 MPa)` 가상 연질 교차결합 조건의 개발 결과이며, **성형 압력(`150 MPa`)으로 인한 계면 강화(`2.2–3.1×`)가 발현되려면 VGCF 골격 교차접합이 성형 압착 하중에서 사전 파괴되지 않아야 한다는 조건부 경계**를 제시한다.
-3. **`S6-P3` (팔 C · `4×4 µm` `n = 3` 비절단 완성) — FULL PASS**:
-   - `4×4 µm` (`12,254`구) `n = 3` 중앙값 기준 **`σ_max` 배수 `3.09×` (`∈ [2.4×, 3.4×]` PASS)**, **`G_grip` 배수 `8.41×` (`> 5×` PASS)**, **`G_DEM` 배수 `2.59×`** 로 `2×2 µm` (`2.79×`, `7.54×`, `2.49×`)와 스케일 불변이 확인되었다. 몰드 `3/3 intralayer_AgC` 및 `5/5` Stage 6 팔 C `truncated = False` (기완료 `S4_pouch1_s101` 포함 `6/6` 비절단) 달성.
+   - `0°/90°` 직교 격자를 제거하고 중력 침강 6각도 부직포(`5 MPa` 할선계수 `73.23 MPa`)로 치환해도 몰드/파우치 **`σ_max = 2.17×` (`> 2.0×` PASS)**, `G_DEM = 4.33×` (`5.111 → 22.151 mJ/m²`), `G_grip = 13.36×` (`5.239 → 69.989 mJ/m²`), 그리고 종점 분류 **`intralayer_AgC` (`AgC up 99.8% → 46.1%`, `CNF bot 100%`)** 가 관측되었다.
+2. **`S6-P2` (팔 B · VGCF 결합 파단 허용 `break yes` + 예비 시험 후 고정 연질 `0.35×` 입력) — 부분 FAIL (`WAD17-01` · `WAD17-02` 반영)**:
+   - **`5 MPa` 강성 범위 충족**: 예비 시험 후 고정한 팔 B 입력의 `5 MPa` 할선계수는 `111.54 MPa` 로 사전등록 범위(`[60, 160] MPa`) 안에 들었다(`5 MPa` 저장 결합 감소 `0/148`).
+   - **몰드/파우치 `σ_max > 2.0×` 예측 FAIL (`0.48×`) — 직접 관측 사실**:
+     - 파우치(`1 MPa`)에서는 VGCF 결합 감소가 `0/148` (`nbonds: 148 → 148 → 148`)이었고 `σ_max = 0.2710 MPa`, `G_DEM = 16.595 mJ/m²`, `G_grip = 17.740 mJ/m²`, 종점 분류 `mixed` (`AgC up 99.5%`, `CNF bot 100%`)였다.
+     - 몰드(`150→20→0 MPa`)에서는 **박리 전 성형·유지·감압·평형 전체 과정에 걸쳐 VGCF 결합이 `43 / 148`개(`29.1%`) 감소(`nbonds_vgcf_init = 148 → nbonds_vgcf_post_comp = 105`)했고, 박리 중 추가 감소는 `0`건(`nbonds_vgcf_end = 105`)** 이었다. 종점 입자 변위 기반 분류는 **`intralayer_VGCF`** (`AgC up 99.7%`, `CNF bot 24.2%`)였으며, `σ_max = 0.1292 MPa` (`0.48×`), `G_DEM = 0.620 mJ/m²` (`0.037×`), `G_grip = 10.969 mJ/m²` (`0.62×`) 로 낮아졌다.
+   - **관측 한계 및 `[가설 / 미확인]` 구분**:
+     - **파단 시점 분리 불가 `[미확인]`**: 저장된 결합 수는 성형 전(`init`), 감압·평형 완료 후(`post_comp`), 박리 끝(`end`)의 3시점 총수뿐이므로, `43`개 감소가 `150 MPa` 압착 중 발생했는지 `20 → 0 MPa` 감압·평형 중 발생했는지 구분할 수 없다.
+     - **결합 유형 분리 불가 `[미확인]`**: 팔 B 원 생성 기하에는 섬유내 결합(`bond_type 1`) `120`개와 교차결합(`bond_type 2`) `28`개가 있으므로, 총 `43`개 감소에는 **최소 `15`개의 섬유내 결합(`bond_type 1`)이 반드시 포함**되며 `(섬유내, 교차) = (43, 0) .. (15, 28)` 범위 내 정확한 유형별 파단 내역은 분리 저장되지 않아 `[미확인]` 이다.
+     - **기전 해석은 `[가설]`**: `150 MPa` 단계에서의 선파단, 계면 하중 전달과 VGCF 파단의 선후 관계, 그리고 교차결합 비파괴가 고압 성형 강화의 필수 조건이라는 해석은 모두 본 자료로 확정되지 않은 **`[가설 / 미확인]`** 으로 표기한다.
+3. **`S6-P3` (팔 C · `4×4 µm` `n = 3` 비절단 완성) — PASS (`WAD17-05` 반영)**:
+   - 검토한 `2×2 µm` (`σ_max 2.79×`, `G_DEM 2.49×`, `G_grip 7.54×`) 와 `4×4 µm` (`σ_max 3.09×`, `G_DEM 2.59×`, `G_grip 8.41×`) 두 상자에서 모두 같은 방향의 몰드/파우치 차이가 관측되었으며, `4×4 µm` `n = 3` 군이 사전등록 기준(`σ_max ∈ [2.4×, 3.4×]`, `G_grip > 5×`, 몰드 `3/3` 종점 `intralayer_AgC`, 기완료 `S4_pouch1_s101` 포함 `6/6` 비절단)을 충족했다 *(두 상자 크기 간 형식적 등가성 허용폭은 사전등록에 미정의)*.

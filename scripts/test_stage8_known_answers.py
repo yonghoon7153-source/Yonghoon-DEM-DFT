@@ -325,18 +325,46 @@ def test_T9_mode2_nonfinite_single_cell_guard() -> dict:
         r_inf_mix = m2.parse_shear_trace(p_inf_mix, A_app_um2=4.0, mode_tag="mix45")
         assert r_inf_mix["gate_status"] == "INVALID_NONFINITE" and r_inf_mix["truncated"] is True, f"T9b FAIL: {r_inf_mix}"
 
-    # Verify committed v010 and v005 raw pilot traces remain 100% finite
+        # WAD07-R02 FULL FIX (Codex NONRINT-SEQ17 counterexample):
+        # High normal-stress (2 MPa) row missing its last column (n_inter) must NOT be silently dropped to PASS!
+        p_short = Path(td) / "short_row.txt"
+        lines_short = ["# step time_ns ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN n_inter"]
+        for i in range(13):
+            ux = 0.06 * i if i < 2 else 0.60 + 0.02 * (i - 2)  # 11 samples in [0.60, 0.80]
+            fx = 4000.0 if i == 1 else 200.0  # 1 MPa peak, flat 0.05 MPa tail
+            if i == 0:
+                # 2 MPa normal stress row missing the 9th column (line 2 in file)
+                lines_short.append(f"0 0.0000 0.000000 0.0 {fx:.6f} -8000.0 {fx:.6f} 8000.0")
+            else:
+                lines_short.append(f"{i*100} {i*1.0:.4f} {ux:.6f} 0.0 {fx:.6f} 0.0 {fx:.6f} 0.0 10")
+        p_short.write_text("\n".join(lines_short) + "\n", encoding="ascii")
+        r_short = m2.parse_shear_trace(p_short, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_short["has_malformed"] is True and r_short["malformed_line_numbers"] == [2], f"T9c FAIL: {r_short}"
+        assert r_short["gate_status"] == "INVALID_MALFORMED_ROW", f"T9c FAIL: {r_short}"
+        assert r_short["gate_dilatancy_lt_0p05_pass"] is False, f"T9c FAIL: {r_short}"
+
+        # Short row with NaN force must also fail as malformed
+        p_short_nan = Path(td) / "short_nan.txt"
+        lines_short[1] = "0 0.0000 0.000000 0.0 200.0 nan 200.0 0.0"
+        p_short_nan.write_text("\n".join(lines_short) + "\n", encoding="ascii")
+        r_short_nan = m2.parse_shear_trace(p_short_nan, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_short_nan["has_malformed"] is True and r_short_nan["gate_status"] == "INVALID_MALFORMED_ROW", f"T9d FAIL: {r_short_nan}"
+
+    # Verify committed v010 and v005 raw pilot traces remain 100% finite and well-formed
     repo = Path(__file__).resolve().parents[1]
     p_v005 = repo / "docs/reviews/dft_carbon_peel_stage8_followup_20261201/b1_pilot_v005_raw/shear_trace_S8_pilot_mode2_freez_pouch1_s101_v0p05.txt"
     r_v005 = m2.parse_shear_trace(p_v005, A_app_um2=4.0, mode_tag="mode2_freez")
-    assert r_v005["has_nonfinite"] is False and r_v005["gate_status"] == "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
+    assert r_v005["has_nonfinite"] is False and r_v005["has_malformed"] is False
+    assert r_v005["gate_status"] == "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
     return {
         "id": "T9",
         "status": "PASS",
         "clean_gate": r_ok["gate_status"],
         "single_nan_sig_gate": r_nan_sig["gate_status"],
         "mix45_inf_gate": r_inf_mix["gate_status"],
-        "v005_pilot_finite": not r_v005["has_nonfinite"],
+        "short_row_gate": r_short["gate_status"],
+        "short_row_lines": r_short["malformed_line_numbers"],
+        "v005_pilot_finite_and_wellformed": (not r_v005["has_nonfinite"]) and (not r_v005["has_malformed"]),
     }
 
 

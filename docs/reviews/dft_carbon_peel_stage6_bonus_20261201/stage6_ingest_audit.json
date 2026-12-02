@@ -127,7 +127,7 @@
   "all_strict_monotonic": true,
   "all_finite": true,
   "all_untruncated": true,
-  "p1_s8_0_area_column_status": "DISCARDED_OLD_DELTA_FORMULA: contact_area_ratio_start and peel_curve contact_area_ratio_interlayer were computed with the pre-fix delta-only argument (~8.8-12x overestimate); no contacts_raw dump was saved in Stage 6 so exact dR=delta*Reff real contact area is [unverified]. sigma_max, G_DEM, G_grip, n_inter, residual_overlap_at_zero_nm, break_location, and vgcf_bond_stats are 100% unaffected.",
+  "p1_s8_0_area_column_status": "DISCARDED_OLD_DELTA_FORMULA: contact_area_ratio_start and peel_curve contact_area_ratio_interlayer were produced by the pre-fix delta-only argument code (observed 8.8-10.5x overestimate in Stage 1/5 and 8.85-12.84x at step0 in Stage 7); no contacts_raw dump was saved in Stage 6 so Stage 6 exact dR=delta*Reff real contact area and Stage 6 overestimate multiplier are both [unverified]. sigma_max, G_DEM, G_grip, n_inter, residual_overlap_at_zero_nm, break_location, and vgcf_bond_stats are 100% unaffected.",
   "vgcf_5mpa_checks": [
     {
       "case_id": "S6_nonwoven_vgcf_5MPa",

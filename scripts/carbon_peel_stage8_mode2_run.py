@@ -302,22 +302,33 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
     seen = set()
     dup_steps = 0
     nonfinite_rows = 0
-    for ln in trace_path.read_text(encoding="utf-8").splitlines()[1:]:
-        p = ln.split()
-        if len(p) < 9:
+    malformed_line_numbers: list[int] = []
+    for line_no, ln in enumerate(trace_path.read_text(encoding="utf-8").splitlines()[1:], start=2):
+        stripped = ln.strip()
+        if not stripped or stripped.startswith("#"):
             continue
-        st = int(p[0])
+        p = stripped.split()
+        # WAD07-R02 FULL FIX: NEVER silently drop short/malformed data rows!
+        if len(p) < 9:
+            malformed_line_numbers.append(line_no)
+            continue
+        try:
+            st = int(p[0])
+            t_ns = float(p[1])
+            ux, uz = float(p[2]), float(p[3])
+            fx_t, fz_t = float(p[4]), float(p[5])
+            fx_b, fz_b = float(p[6]), float(p[7])
+            n_inter = float(p[8])
+        except ValueError:
+            malformed_line_numbers.append(line_no)
+            continue
         if st in seen:
             dup_steps += 1
             continue
         seen.add(st)
         # WAD07-R02 FIX: check finiteness across ALL required numeric columns on EVERY row
         # (Python max() silently ignores NaN when the first element is finite!)
-        t_ns = float(p[1])
-        ux, uz = float(p[2]), float(p[3])
-        fx_t, fz_t = float(p[4]), float(p[5])
-        fx_b, fz_b = float(p[6]), float(p[7])
-        if not all(math.isfinite(v) for v in (t_ns, ux, uz, fx_t, fz_t, fx_b, fz_b)):
+        if not all(math.isfinite(v) for v in (t_ns, ux, uz, fx_t, fz_t, fx_b, fz_b, n_inter)):
             nonfinite_rows += 1
         # 1 nN / 1 um^2 = 1e-3 MPa -> MPa = F_nN / (A_app_um2 * 1000.0)
         tau = fx_t / (A_app_um2 * 1000.0)
@@ -325,12 +336,14 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         tau_b = fx_b / (A_app_um2 * 1000.0)
         sig_b = fz_b / (A_app_um2 * 1000.0)
         rows.append((st, ux, uz, tau, sig, tau_b, sig_b))
-    assert len(rows) >= 5, "Too few trace rows"
+    assert len(rows) >= 5 or malformed_line_numbers, "Too few trace rows"
 
     has_nonfinite = nonfinite_rows > 0
+    has_malformed = len(malformed_line_numbers) > 0
+    has_corrupt = has_nonfinite or has_malformed
 
     def _safe_round(val: float, digits: int) -> float | None:
-        return round(val, digits) if (not has_nonfinite and math.isfinite(val)) else None
+        return round(val, digits) if (not has_corrupt and math.isfinite(val)) else None
 
     uxs = [r[1] for r in rows]
     uzs = [r[2] for r in rows]
@@ -343,17 +356,17 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
     teffs_all = [math.sqrt(t * t + s * s) for t, s in zip(taus, sigs)]
     teffs_tens = [math.sqrt(t * t + st * st) for t, st in zip(taus, sig_tens)]
 
-    tau_max = float("nan") if has_nonfinite else max(taus)
-    sig_max = float("nan") if has_nonfinite else max(sigs)
-    sig_comp_max = float("nan") if has_nonfinite else max(sig_comp)
-    teff_max = float("nan") if has_nonfinite else max(teffs_all)
-    teff_tens_max = float("nan") if has_nonfinite else max(teffs_tens)
-    uz_max = float("nan") if has_nonfinite else max(uzs)
+    tau_max = float("nan") if (has_corrupt or not rows) else max(taus)
+    sig_max = float("nan") if (has_corrupt or not rows) else max(sigs)
+    sig_comp_max = float("nan") if (has_corrupt or not rows) else max(sig_comp)
+    teff_max = float("nan") if (has_corrupt or not rows) else max(teffs_all)
+    teff_tens_max = float("nan") if (has_corrupt or not rows) else max(teffs_tens)
+    uz_max = float("nan") if (has_corrupt or not rows) else max(uzs)
 
     # Integral helper: MPa * um = J/m^2! (1 MPa * 1 um = 1e6 N/m^2 * 1e-6 m = 1 J/m^2)
     G_raw_x = 0.0
     G_raw_z = 0.0
-    if not has_nonfinite:
+    if not has_corrupt and rows:
         for i in range(1, len(rows)):
             G_raw_x += 0.5 * (taus[i - 1] + taus[i]) * (uxs[i] - uxs[i - 1])
             G_raw_z += 0.5 * (sigs[i - 1] + sigs[i]) * (uzs[i] - uzs[i - 1])
@@ -367,15 +380,18 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         "dup_steps": dup_steps,
         "nonfinite_rows": nonfinite_rows,
         "has_nonfinite": has_nonfinite,
-        "ux_end_um": _safe_round(uxs[-1], 5),
-        "uz_end_um": _safe_round(uzs[-1], 5),
+        "malformed_rows": len(malformed_line_numbers),
+        "malformed_line_numbers": malformed_line_numbers,
+        "has_malformed": has_malformed,
+        "ux_end_um": _safe_round(uxs[-1], 5) if rows else None,
+        "uz_end_um": _safe_round(uzs[-1], 5) if rows else None,
         "dilatancy_uz_max_um": _safe_round(uz_max, 5),
         "tau_max_MPa": _safe_round(tau_max, 5),
         "sigma_tensile_max_MPa": _safe_round(sig_max, 5),
         "sigma_comp_dilatancy_max_MPa": _safe_round(sig_comp_max, 5),
         "T_eff_max_MPa": _safe_round(teff_max, 5),
         "T_eff_tensile_only_max_MPa": _safe_round(teff_tens_max, 5),
-        "end_T_eff_MPa": _safe_round(teffs_all[-1], 5),
+        "end_T_eff_MPa": _safe_round(teffs_all[-1], 5) if rows else None,
     }
 
     if mode_tag == "mix45":
@@ -383,8 +399,11 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
         out["G_45_total_J_m2"] = _safe_round(g_tot, 6)
         out["G_45_shear_part_J_m2"] = _safe_round(G_raw_x, 6)
         out["G_45_normal_part_J_m2"] = _safe_round(G_raw_z, 6)
-        out["G_45_shear_fraction"] = _safe_round(G_raw_x / g_tot, 4) if (not has_nonfinite and g_tot > 0.0) else None
-        if has_nonfinite:
+        out["G_45_shear_fraction"] = _safe_round(G_raw_x / g_tot, 4) if (not has_corrupt and g_tot > 0.0) else None
+        if has_malformed:
+            out["truncated"] = True
+            out["gate_status"] = "INVALID_MALFORMED_ROW"
+        elif has_nonfinite:
             out["truncated"] = True
             out["gate_status"] = "INVALID_NONFINITE"
         elif not math.isfinite(teff_max) or teff_max <= 0.0:
@@ -394,16 +413,16 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
             out["truncated"] = bool(teffs_all[-1] > 0.01 * teff_max)
             out["gate_status"] = "PASS" if (not out["truncated"] and dup_steps == 0) else "FAIL"
     else:
-        # Lock 2 (P2-S8-9 & P3-S8-3 & NSQ-W8-02 & WAD07-R02): finite-all-rows guard + explicit u_cut_um + exact positive tau_max
-        u_cut = uxs[-1]
-        u_lo = (0.60 if u_cut >= 0.70 else 0.75 * u_cut) if math.isfinite(u_cut) else float("nan")
-        tail_taus = [t for u, t in zip(uxs, taus) if (not has_nonfinite and u >= u_lo)]
-        tau_res = statistics.median(tail_taus) if (not has_nonfinite and tail_taus) else float("nan")
-        tail_std = statistics.pstdev(tail_taus) if (not has_nonfinite and len(tail_taus) >= 2) else float("nan")
-        valid_peak = bool((not has_nonfinite) and math.isfinite(tau_max) and tau_max > 0.0)
+        # Lock 2 (P2-S8-9 & P3-S8-3 & NSQ-W8-02 & WAD07-R02): finite + complete-column guard + explicit u_cut_um + exact positive tau_max
+        u_cut = uxs[-1] if rows else float("nan")
+        u_lo = (0.60 if u_cut >= 0.70 else 0.75 * u_cut) if (not has_corrupt and math.isfinite(u_cut)) else float("nan")
+        tail_taus = [t for u, t in zip(uxs, taus) if (not has_corrupt and u >= u_lo)]
+        tau_res = statistics.median(tail_taus) if (not has_corrupt and tail_taus) else float("nan")
+        tail_std = statistics.pstdev(tail_taus) if (not has_corrupt and len(tail_taus) >= 2) else float("nan")
+        valid_peak = bool((not has_corrupt) and math.isfinite(tau_max) and tau_max > 0.0)
         tail_flat_ok = bool(valid_peak and len(tail_taus) >= 10 and math.isfinite(tail_std) and tail_std <= 0.05 * tau_max)
-        G_II_ex = 0.0 if not has_nonfinite else float("nan")
-        if not has_nonfinite:
+        G_II_ex = 0.0 if not has_corrupt else float("nan")
+        if not has_corrupt:
             for i in range(1, len(rows)):
                 du = uxs[i] - uxs[i - 1]
                 ex0 = max(0.0, taus[i - 1] - tau_res)
@@ -421,29 +440,32 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
             gate_dil_pass = False
 
         out["u_cut_um"] = _safe_round(u_cut, 5)
-        out["tail_window_um"] = [_safe_round(u_lo, 5), _safe_round(u_cut, 5)] if not has_nonfinite else None
+        out["tail_window_um"] = [_safe_round(u_lo, 5), _safe_round(u_cut, 5)] if not has_corrupt else None
         out["tail_n_samples"] = len(tail_taus)
         out["tail_std_MPa"] = _safe_round(tail_std, 6)
         out["tail_flat_ok"] = tail_flat_ok
         out["tau_res_tail_MPa"] = _safe_round(tau_res, 5)
-        out["tau_excess_peak_MPa"] = _safe_round(max(0.0, tau_max - tau_res), 5) if not has_nonfinite else None
+        out["tau_excess_peak_MPa"] = _safe_round(max(0.0, tau_max - tau_res), 5) if not has_corrupt else None
         out["G_II_excess_protocol_J_m2"] = _safe_round(G_II_ex, 6)
         out["G_II_raw_divergent_diagnostic_J_m2"] = _safe_round(G_raw_x, 6)
         out["tau_eff_minus_mu_sigma_max_MPa"] = (
             round(max(max(0.0, t - mu * sc) for t, sc in zip(taus, sig_comp)), 5)
-            if not has_nonfinite else None
+            if (not has_corrupt and rows) else None
         )
         out["dilatancy_ratio_sigcomp_over_taumax"] = round(dil_ratio, 4) if dil_ratio is not None else None
         out["tensile_ratio_sigtens_over_taumax"] = round(tens_ratio, 4) if tens_ratio is not None else None
         out["max_abs_sigzz_over_taumax"] = round(max_abs_sig_ratio, 4) if max_abs_sig_ratio is not None else None
         out["gate_dilatancy_lt_0p05_pass"] = gate_dil_pass
         # P3-S8-3: do NOT hardcode truncated=False for Mode II
-        out["truncated"] = bool(has_nonfinite or (not tail_flat_ok))
+        out["truncated"] = bool(has_corrupt or (not tail_flat_ok))
         out["protocol_end_status"] = (
-            "nonfinite_trace_values" if has_nonfinite
-            else ("tail_plateau_flat" if tail_flat_ok else ("nonpositive_peak" if not valid_peak else "tail_not_flat"))
+            "malformed_trace_rows" if has_malformed
+            else ("nonfinite_trace_values" if has_nonfinite
+                  else ("tail_plateau_flat" if tail_flat_ok else ("nonpositive_peak" if not valid_peak else "tail_not_flat")))
         )
-        if has_nonfinite:
+        if has_malformed:
+            out["gate_status"] = "INVALID_MALFORMED_ROW"
+        elif has_nonfinite:
             out["gate_status"] = "INVALID_NONFINITE"
         elif mode_tag == "mode2_freez":
             if not valid_peak:
