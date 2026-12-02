@@ -100,6 +100,172 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         ok = s3d.evaluate_real_load_u4_verdict(True, 0.315, 0.30, 0, 0, 0.0)
         self.assertTrue(ok["u4_real_load_verified"])
 
+    def test_bspline_node_gradient_matches_finite_difference(self):
+        inv_dx = 200.0
+        dx = 1.0 / inv_dx
+        eps = 1e-7 * dx
+        for fx in (0.55, 0.73, 1.0, 1.28, 1.47):
+            w = s3d.bspline_w_1d(fx)
+            gw = s3d.bspline_grad_w_node_1d(fx, inv_dx)
+            self.assertAlmostEqual(sum(w), 1.0, places=14)
+            self.assertAlmostEqual(sum(gw), 0.0, places=10)
+            # Moving node coordinate x_I -> x_I + eps changes s=(x_I - x_p)/dx by +eps*inv_dx,
+            # which is equivalent to shifting fx = (x_p - base*dx)/dx by -eps*inv_dx.
+            wp = s3d.bspline_w_1d(fx - eps * inv_dx)
+            wm = s3d.bspline_w_1d(fx + eps * inv_dx)
+            for idx in range(3):
+                fd = (wp[idx] - wm[idx]) / (2.0 * eps)
+                self.assertAlmostEqual(gw[idx], fd, places=6)
+
+    def test_bspline_3d_two_spheres_normal_sign_points_a_to_b(self):
+        centers = np.array([[1.5, 2.0, 2.0], [2.5, 2.0, 2.0]], dtype=np.float64)
+        radii = np.array([0.5, 0.5], dtype=np.float64)
+        pts, pvol, fids, _ = s3d.seed_3d_spheres_points(
+            centers, radii, 4.0, 4.0, 4.0, cells_per_d=4, ppc_axis=2, colors=np.array([0, 1], dtype=np.int32)
+        )
+        gm, gg = s3d.p2g_mass_grad_numpy(pts, pvol, fids, n_fields=2, nx=16, ny=16, nz=16)
+        ov = np.argwhere((gm[0] > 1e-12) & (gm[1] > 1e-12))
+        self.assertGreater(len(ov), 0)
+        nx_list = []
+        mid_nx_list = []
+        for i, j, k in ov:
+            d01 = gg[1, i, j, k] / gm[1, i, j, k] - gg[0, i, j, k] / gm[0, i, j, k]
+            n01 = d01 / np.linalg.norm(d01)
+            nx_list.append(float(n01[0]))
+            if i == 8:
+                mid_nx_list.append(float(n01[0]))
+            # Approaching (+1 vs -1) must arrest normal closing speed
+            v_app, n_act = s3d.multifield_contact_node_3d(
+                gm[:, i, j, k], np.array([[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]]), gg[:, i, j, k], mu=0.0
+            )
+            self.assertEqual(n_act, 2)
+            self.assertLessEqual(float(np.dot(v_app[0] - v_app[1], n01)), 1e-13)
+            # Separating (-1 vs +1) must yield exact zero impulse
+            v_sep_in = np.array([[-1.0, 0.2, -0.1], [1.0, -0.3, 0.4]])
+            v_sep, _ = s3d.multifield_contact_node_3d(gm[:, i, j, k], v_sep_in, gg[:, i, j, k], mu=0.5)
+            np.testing.assert_allclose(v_sep, v_sep_in, atol=1e-15)
+        self.assertGreater(len(mid_nx_list), 0)
+        self.assertGreater(float(np.min(mid_nx_list)), 0.9999)
+        self.assertGreater(float(np.mean(nx_list)), 0.85)
+        self.assertGreater(float(np.min(nx_list)), 0.5)
+
+    def test_multifield_contact_2body_approaching_frictionless(self):
+        n = np.array([1.0, 2.0, -2.0]) / 3.0
+        masses = np.array([2.5, 1.0, 0.0, 0.0])
+        grads = np.zeros((4, 3))
+        grads[0] = -masses[0] * n
+        grads[1] = +masses[1] * n
+        vels = np.zeros((4, 3))
+        vels[0] = np.array([1.8, 0.6, -1.1])
+        vels[1] = np.array([-0.4, -0.9, 0.7])
+        self.assertGreater(float(np.dot(vels[0] - vels[1], n)), 0.0)
+        v_new, n_act = s3d.multifield_contact_node_3d(masses, vels, grads, mu=0.0)
+        self.assertEqual(n_act, 2)
+        # Normal closing eliminated, tangential untouched
+        self.assertAlmostEqual(float(np.dot(v_new[0] - v_new[1], n)), 0.0, places=13)
+        for idx in (0, 1):
+            vt_before = vels[idx] - np.dot(vels[idx], n) * n
+            vt_after = v_new[idx] - np.dot(v_new[idx], n) * n
+            np.testing.assert_allclose(vt_after, vt_before, atol=1e-13)
+        # Exact linear momentum conservation & kinetic energy dissipation
+        p0 = masses[0] * vels[0] + masses[1] * vels[1]
+        p1 = masses[0] * v_new[0] + masses[1] * v_new[1]
+        np.testing.assert_allclose(p1, p0, atol=1e-13)
+        ke0 = 0.5 * (masses[0] * np.dot(vels[0], vels[0]) + masses[1] * np.dot(vels[1], vels[1]))
+        ke1 = 0.5 * (masses[0] * np.dot(v_new[0], v_new[0]) + masses[1] * np.dot(v_new[1], v_new[1]))
+        self.assertLess(ke1, ke0)
+
+    def test_multifield_contact_2body_separating_unilateral_nonstick(self):
+        masses = np.array([1.5, 2.0])
+        grads = np.array([[-1.5, 0.0, 0.0], [2.0, 0.0, 0.0]])  # n_01 = +x
+        for v_in in (
+            np.array([[-0.5, 1.0, -0.3], [0.8, -0.2, 0.5]]),   # separating (v_n < 0)
+            np.array([[0.3, 2.0, 1.0], [0.3, -1.0, 0.0]]),     # pure grazing (v_n == 0)
+        ):
+            v_out, n_act = s3d.multifield_contact_node_3d(masses, v_in, grads, mu=0.8)
+            self.assertEqual(n_act, 2)
+            np.testing.assert_allclose(v_out, v_in, atol=1e-15)
+
+    def test_multifield_contact_3d_coulomb_stick_and_slip(self):
+        n = np.array([0.0, 0.0, 1.0])
+        masses = np.array([1.2, 0.8])
+        m_star = (1.2 * 0.8) / (1.2 + 0.8)
+        grads = np.array([[0.0, 0.0, -1.2], [0.0, 0.0, 0.8]])  # n_01 = +z
+        # Stick: v_n = 2.0, ||v_t|| = 0.5 <= mu * v_n = 1.0
+        v_stick_in = np.array([[0.3, 0.4, 1.0], [0.0, 0.0, -1.0]])
+        v_stick, _ = s3d.multifield_contact_node_3d(masses, v_stick_in, grads, mu=0.5)
+        np.testing.assert_allclose(v_stick[0] - v_stick[1], np.zeros(3), atol=1e-13)
+        np.testing.assert_allclose(
+            masses[0] * v_stick[0] + masses[1] * v_stick[1],
+            masses[0] * v_stick_in[0] + masses[1] * v_stick_in[1],
+            atol=1e-13,
+        )
+        # Slip: v_n = 2.0, ||v_t|| = 2.0 > mu * v_n = 0.5 (mu=0.25)
+        v_slip_in = np.array([[1.2, 1.6, 1.0], [0.0, 0.0, -1.0]])
+        v_slip, _ = s3d.multifield_contact_node_3d(masses, v_slip_in, grads, mu=0.25)
+        j_vec = masses[0] * (v_slip_in[0] - v_slip[0])
+        j_n = float(np.dot(j_vec, n))
+        j_t = j_vec - j_n * n
+        self.assertAlmostEqual(j_n, m_star * 2.0, places=13)
+        self.assertAlmostEqual(float(np.linalg.norm(j_t)), 0.25 * j_n, places=13)
+        np.testing.assert_allclose(
+            masses[0] * v_slip[0] + masses[1] * v_slip[1],
+            masses[0] * v_slip_in[0] + masses[1] * v_slip_in[1],
+            atol=1e-13,
+        )
+        ke0 = 0.5 * float(np.sum(masses * np.sum(v_slip_in ** 2, axis=1)))
+        ke1 = 0.5 * float(np.sum(masses * np.sum(v_slip ** 2, axis=1)))
+        self.assertLess(ke1, ke0)
+
+    def test_multifield_contact_3body_momentum_and_energy_dissipation(self):
+        masses = np.zeros(8)
+        vels = np.zeros((8, 3))
+        grads = np.zeros((8, 3))
+        masses[0], masses[2], masses[5] = 1.5, 1.0, 2.0
+        vels[0] = [1.2, 0.4, -0.2]
+        vels[2] = [-0.5, 0.9, 0.3]
+        vels[5] = [-0.3, -0.8, 0.1]
+        grads[0] = [-1.5, -0.3, 0.0]
+        grads[2] = [0.2, -1.0, 0.1]
+        grads[5] = [1.8, 1.2, -0.2]
+        v_new, n_act = s3d.multifield_contact_node_3d(masses, vels, grads, mu=0.25, max_sweeps=8)
+        self.assertEqual(n_act, 3)
+        p0 = np.sum(masses[:, None] * vels, axis=0)
+        p1 = np.sum(masses[:, None] * v_new, axis=0)
+        np.testing.assert_allclose(p1, p0, atol=1e-13)
+        ke0 = 0.5 * float(np.sum(masses * np.sum(vels ** 2, axis=1)))
+        ke1 = 0.5 * float(np.sum(masses * np.sum(v_new ** 2, axis=1)))
+        self.assertLess(ke1, ke0)
+        # Single active field must be exact no-op
+        m_one = np.zeros(8); m_one[3] = 2.0
+        v_one = np.zeros((8, 3)); v_one[3] = [0.7, -0.4, 0.9]
+        v_one_out, n_one = s3d.multifield_contact_node_3d(m_one, v_one, grads, mu=0.25)
+        self.assertEqual(n_one, 1)
+        np.testing.assert_allclose(v_one_out, v_one, atol=1e-15)
+
+    def test_auto_detachment_unload_logic_and_vram_grad(self):
+        # Partial unload at 55.9 MPa never detaches; transient re-contact resets counter
+        c = 0
+        for p_val in (0.0559, 0.01, 5e-5, 5e-5, 2e-4):
+            c, det = s3d.update_detach_counter(p_val, c, threshold_gpa=1e-4, req_frames=20)
+            self.assertFalse(det)
+        self.assertEqual(c, 0)
+        for step in range(1, 21):
+            c, det = s3d.update_detach_counter(0.0, c, threshold_gpa=1e-4, req_frames=20)
+            self.assertEqual(det, step == 20)
+        # Verdict fails closed if require_detach=True and detached=False
+        v_fail = s3d.evaluate_real_load_u4_verdict(True, 0.31, 0.30, 0, 0, 0.0, require_detach=True, detached=False)
+        self.assertFalse(v_fail["detach_ok"])
+        self.assertFalse(v_fail["u4_real_load_verified"])
+        v_pass = s3d.evaluate_real_load_u4_verdict(True, 0.31, 0.30, 0, 0, 0.0, require_detach=True, detached=True)
+        self.assertTrue(v_pass["detach_ok"])
+        self.assertTrue(v_pass["u4_real_load_verified"])
+        # VRAM estimate with grid_grad for 25x25x15 and 25x25x30 at K=8 stays comfortably under 24 GB
+        e15 = s3d.estimate_vram_bytes(200, 200, 130, 15_226_980, n_fields=8, has_grad=True)
+        e30 = s3d.estimate_vram_bytes(200, 200, 250, 33_499_356, n_fields=8, has_grad=True)
+        self.assertLess(e15["total_est_gb"], 4.0)
+        self.assertLess(e30["total_est_gb"], 8.0)
+
 
 if __name__ == "__main__":
     unittest.main()

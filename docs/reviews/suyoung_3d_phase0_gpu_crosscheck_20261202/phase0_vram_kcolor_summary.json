@@ -1,0 +1,522 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "archive_sha256": "6890969b35c7a08d4291e83d8260e3988783942c4db3cdf7f8891f1dd40c66f6",
+  "env": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "taichi": "1.7.3",
+    "gpu": "NVIDIA GeForce RTX 3090 (24576 MiB)",
+    "cuda_driver": "12.8"
+  },
+  "u8_3d_unit": {
+    "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+    "physics_result": false,
+    "stage3_go": false,
+    "three_dimensional_go": false,
+    "test": "U8_3D_UNIT",
+    "arch": "cuda",
+    "status": "U8_3D_UNIT_PASS",
+    "unilateral": {
+      "faster_downward": {
+        "v_after": -2.0,
+        "impulse": 0.0
+      },
+      "normal_push": {
+        "v_after": -1.0,
+        "impulse": 1.0
+      },
+      "unload_lift": {
+        "v_after": 0.0,
+        "impulse": 0.0
+      }
+    },
+    "bilateral": {
+      "faster_downward": {
+        "v_after": -1.0,
+        "impulse": -1.0
+      },
+      "normal_push": {
+        "v_after": -1.0,
+        "impulse": 1.0
+      },
+      "unload_lift": {
+        "v_after": 1.0,
+        "impulse": -1.0
+      }
+    },
+    "gpu_mem": {
+      "total_mb": 24576,
+      "used_mb": 392,
+      "free_mb": 23744
+    }
+  },
+  "vram_and_kcolor_probes": {
+    "s_soft_8c_smoke": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "S_SOFT_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 1,
+      "graph_colors_needed": 1,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 500,
+      "steps_unload": 200,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5914475706564504,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.081,
+        "total_est_gb": 1.664
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "run_s": 16.827,
+      "total_s": 27.552,
+      "steps_per_sec": 41.6,
+      "status": "COMPLETE"
+    },
+    "s_real_8c_smoke": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "S_REAL_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 1,
+      "graph_colors_needed": 1,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 22.06,
+      "nu": 0.36,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00016423122368257388,
+      "v_wall": 0.11391431248194976,
+      "steps_load": 500,
+      "steps_unload": 200,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5868757251498324,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.081,
+        "total_est_gb": 1.664
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "run_s": 16.884,
+      "total_s": 27.28,
+      "steps_per_sec": 41.46,
+      "status": "COMPLETE"
+    },
+    "vram_12c_25x25x15": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "VRAM_25x25x15_12C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 12,
+      "grid": [
+        300,
+        300,
+        186
+      ],
+      "n_fields": 1,
+      "graph_colors_needed": 1,
+      "n_spheres": 7220,
+      "n_points": 51586900,
+      "points_per_sphere": 7145,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00013028249575360403,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 50,
+      "steps_unload": 10,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.594379453716958,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 5.365,
+        "grid_gb": 0.268,
+        "total_est_gb": 5.633
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 5544,
+        "free_mb": 18592
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 5544,
+        "free_mb": 18592
+      },
+      "run_s": 4.207,
+      "total_s": 16.671,
+      "steps_per_sec": 14.26,
+      "status": "COMPLETE"
+    },
+    "vram_8c_25x25x30": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "VRAM_25x25x30_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        30.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        246
+      ],
+      "n_fields": 1,
+      "graph_colors_needed": 1,
+      "n_spheres": 15884,
+      "n_points": 33499356,
+      "points_per_sphere": 2109,
+      "phi0": 0.44356495741884683,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 50,
+      "steps_unload": 10,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5544747149832443,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 3.484,
+        "grid_gb": 0.157,
+        "total_est_gb": 3.641
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 3720,
+        "free_mb": 20416
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 3720,
+        "free_mb": 20416
+      },
+      "run_s": 3.156,
+      "total_s": 15.066,
+      "steps_per_sec": 19.01,
+      "status": "COMPLETE"
+    },
+    "kcolor_k1": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "KCOLOR_K1_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 1,
+      "graph_colors_needed": 1,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 20,
+      "steps_unload": 5,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5932939832167033,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.081,
+        "total_est_gb": 1.664
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 1896,
+        "free_mb": 22240
+      },
+      "run_s": 0.636,
+      "total_s": 3.319,
+      "steps_per_sec": 39.33,
+      "status": "COMPLETE"
+    },
+    "kcolor_k4": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "KCOLOR_K4_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 4,
+      "graph_colors_needed": 7,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 20,
+      "steps_unload": 5,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5932939832167033,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.323,
+        "total_est_gb": 1.906
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 2120,
+        "free_mb": 22016
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 2120,
+        "free_mb": 22016
+      },
+      "run_s": 0.697,
+      "total_s": 12.096,
+      "steps_per_sec": 35.88,
+      "status": "COMPLETE"
+    },
+    "kcolor_k8": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "KCOLOR_K8_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 8,
+      "graph_colors_needed": 7,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 20,
+      "steps_unload": 5,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5932939832167033,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.645,
+        "total_est_gb": 2.229
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 2440,
+        "free_mb": 21696
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 2440,
+        "free_mb": 21696
+      },
+      "run_s": 0.711,
+      "total_s": 11.95,
+      "steps_per_sec": 35.18,
+      "status": "COMPLETE"
+    },
+    "kcolor_k12": {
+      "label": "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "name": "KCOLOR_K12_25x25x15_8C",
+      "arch": "cuda",
+      "box_um": [
+        25.0,
+        25.0,
+        15.0
+      ],
+      "cells_per_d": 8,
+      "grid": [
+        200,
+        200,
+        126
+      ],
+      "n_fields": 12,
+      "graph_colors_needed": 7,
+      "n_spheres": 7220,
+      "n_points": 15226980,
+      "points_per_sphere": 2109,
+      "phi0": 0.4032408703807699,
+      "e_gpa": 1.53,
+      "nu": 0.49,
+      "sigma_y_gpa": 0.3,
+      "dt": 0.00019542374363040602,
+      "v_wall": 0.02866141151560952,
+      "steps_load": 20,
+      "steps_unload": 5,
+      "nonfinite_count": 0,
+      "max_p_top_load_gpa": 0.0,
+      "max_p_bot_load_gpa": 0.0,
+      "porosity_after_load": 0.5932939832167033,
+      "min_p_top_unload_gpa": 0.0,
+      "u4_neg_top_steps": 0,
+      "u4_pass": true,
+      "vram_est": {
+        "pts_gb": 1.584,
+        "grid_gb": 0.968,
+        "total_est_gb": 2.551
+      },
+      "gpu_mem_after_alloc": {
+        "total_mb": 24576,
+        "used_mb": 2760,
+        "free_mb": 21376
+      },
+      "gpu_mem_end": {
+        "total_mb": 24576,
+        "used_mb": 2760,
+        "free_mb": 21376
+      },
+      "run_s": 0.726,
+      "total_s": 12.046,
+      "steps_per_sec": 34.43,
+      "status": "COMPLETE"
+    }
+  }
+}
