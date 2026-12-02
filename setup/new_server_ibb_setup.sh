@@ -2,6 +2,8 @@
 # =============================================================================
 # new_server_ibb_setup.sh — 학교 GPU 클러스터 (ibb · Slurm · 1저자 몫 RTX 3090 24 GB × 3) 를 kgy · gabia 와 같은 환경으로.
 #   붙여넣기 단계별 (한 번에 다 돌리는 스크립트가 아니다) · 1저자가 붙여넣고 출력을 Claude 에게 돌려준다.
+#   관리자 답 (12-02): GPU 노드끼리 고속망 · 3090 최대 4 장 묶기 가능 (우리 한도 동시 3 장) · 연속 최대 7 일 · 붐비면 사용자끼리 일정 조정 ·
+#     GPU 노드에서 CPU 만 쓰는 잡도 됨 (카드 한 장 몫 20 스레드 · 최대 60 · 그동안 남의 GPU 잡이 기다릴 수 있다) · GPU 노드 CPU 60 과 cpu-60 은 따로 동시에 된다
 #
 #   원본: setup/new_server_esp_setup.sh (kgy · Phase 1–9) · 기록 kb/methodology/esp_z590_setup.md (kgy) · kserver116_setup.md (gabia)
 #   ⭐ 새로 짜지 않고 있는 도구를 쓴다 (코드 규율 사다리):
@@ -18,8 +20,8 @@
 #     · 경로 배치 = kgy 와 같다 (~/apps/nvhpc/Linux_x86_64/24.11 · ~/apps/qe-7.4.1-gpu · ~/apps/miniforge3 · ~/work)
 #   다른 것
 #     ① sudo · apt 없음 — 점검만 (Phase 0)
-#     ② 계산은 전부 Slurm 잡 (sbatch) — tmux 러너가 아니다 · 잡 최대 14 일 (긴 이완은 다시 잇기를 미리 정한다)
-#     ③ 빌드 · 검증도 GPU 1 장을 잡은 잡 안에서 — GPU 노드에 CPU 전용 잡은 관리자 허락 전에는 띄우지 않는다
+#     ② 계산은 전부 Slurm 잡 (sbatch) — tmux 러너가 아니다 · --time 은 7 일 이하 (긴 이완은 다시 잇기를 미리 정한다)
+#     ③ 빌드 · 검증은 GPU 1 장을 잡은 잡 안에서 (CPU 전용 잡도 관리자가 허락했지만 — 빌드 직후 그 GPU 로 바로 확인하려고)
 #     ④ ibb 의 주소 · 포트 · 계정은 이 파일에 쓰지 않는다 — ibb 에서 당기므로 필요 없다 (lab 우회 때만 1저자 ssh 이름 $IBB) · Slurm 계정은 필요하면 ACCT=… 로
 #     ⑤ 7 월 CPU 빌드 ~/qe-7.4.1 · ~/comp2_eps 는 그대로 둔다 (새 것은 ~/apps · ~/work 아래)
 #   ⛔ 못 하는 것: 관리자 설정 (모듈 · 파티션 · 노드 사이 연결) 은 안 바꾼다 · 노드 사이 연결 속도는 [미확인] (Phase 7 이 node.txt 에 적기만 한다)
@@ -68,6 +70,15 @@ set +H
 G=root@121.78.116.27; K=kgy@59.12.161.91; ok=1; for h in $G $K; do ssh -o BatchMode=yes -o ConnectTimeout=10 $h 'echo "OK $(whoami)@$(hostname)"' || { echo "⛔ ibb → $h 비밀번호 없는 ssh 안 됨"; ok=0; }; done; [ $ok = 1 ] && for src in "$G:/data/work/pseudo/" "$K:.cache/fairchem/" "$G:/data/apps/nvhpc/Linux_x86_64/"; do echo "== $src"; rsync -an --stats "$src" /tmp/rsync_probe_$$/ 2>&1 | grep -E "Number of files:|Total file size" ; done; rm -rf /tmp/rsync_probe_$$
 set +H
 G=root@121.78.116.27; K=kgy@59.12.161.91; mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs ~/apps/nvhpc/Linux_x86_64 && rsync -a --partial $G:/data/work/pseudo/ ~/work/pseudo/ && rsync -a --partial $K:.cache/fairchem/ ~/.cache/fairchem/ && rsync -a "$K:env_*_kgy_*.txt" ~/apps/env_specs/ && rsync -a --partial $G:/data/apps/nvhpc/Linux_x86_64/ ~/apps/nvhpc/Linux_x86_64/ && du -sh ~/work/pseudo ~/.cache/fairchem ~/apps/nvhpc && ls ~/apps/env_specs ~/apps/nvhpc/Linux_x86_64 && echo PULL_OK
+
+# ⏩ 12-02 실측 (2b 첫 줄): ibb → gabia 'Permission denied (publickey)' · ibb → kgy 'Permission denied (publickey,password)' —
+#   망은 닿는다 (호스트 키 받음) · ibb 의 공개키가 두 서버에 없다. ⇒ 2b' (반대 방향 확인) 먼저 · 안 되면 2c (lab 우회) ·
+#   ibb 키를 gabia root 에 넣는 길은 권하지 않는다 (공용 클러스터 계정이 gabia root 를 얻는다 — 넣을지는 사용자 결정).
+# 2b' — gabia 에서 한 번 · kgy 에서 한 번 (읽기만): 그 기계의 ~/.ssh/config 에 ibb 이름이 있으면 그 이름으로 (주소 · 포트는 여기 안 쓴다)
+set +H
+: "${IBB:?먼저 export IBB=<이 기계 ~/.ssh/config 의 ibb 이름>}" && ssh -o BatchMode=yes -o ConnectTimeout=10 "$IBB" 'echo "OK $(whoami)@$(hostname)"' || echo "⛔ $(hostname) → ibb 비밀번호 없는 ssh 안 됨"
+#   둘 다 OK 면 밀어 넣기 (gabia: rsync -a --partial /data/work/pseudo/ $IBB:work/pseudo/ && rsync -a --partial /data/apps/nvhpc/Linux_x86_64/ $IBB:apps/nvhpc/Linux_x86_64/ ·
+#   kgy: rsync -a --partial ~/.cache/fairchem/ $IBB:.cache/fairchem/ && rsync -a ~/env_*_kgy_*.txt $IBB:apps/env_specs/) — 받는 쪽 폴더는 ibb 에서 먼저 mkdir -p
 
 # 2c — (2b 의 연결 확인이 안 될 때만) lab (yonghoon71@DESKTOP-IK8J81H · WSL) 을 거친다 · IBB 는 1저자 ssh 이름 (주소는 여기 안 쓴다)
 # set +H
@@ -146,7 +157,7 @@ tail -3 ~/.bashrc
 #   V4 같은 입력 (유리 검사 A_s3 · 120 원자 · Γ · 52/520) — 그 입력 그대로 kgy 9m45s · gabia 2m42s (db/raw/lpscl_glass_model_check_2026_10_19)
 ##############################################################################
 set +H
-B=~/work/ibb_bench_2026_12; mkdir -p $B/A_G1 $B/A_G3p $B/K_G3p $B/K_G3k $B/A_C60 && cd ~/work/Yonghoon-DEM-DFT && S=db/raw/lpscl_glass_model_check_2026_10_19/qe_sp && for d in A_G1 A_G3p A_C60; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/sp/A_s3/scf.in > $B/$d/scf.in; done && for d in K_G3p K_G3k; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/kpt/k222_A_s3/scf.in > $B/$d/scf.in; done && grep -h "pseudo_dir\|outdir" $B/A_G1/scf.in && ls $HOME/work/pseudo/{cl_pbe_v1.4.uspp.F.UPF,li_pbe_v1.4.uspp.F.UPF,P.pbe-n-rrkjus_psl.1.0.0.UPF,s_pbe_v1.4.uspp.F.UPF}
+B=~/work/ibb_bench_2026_12; mkdir -p $B/A_G1 $B/A_G3p $B/K_G3p $B/K_G3k && cd ~/work/Yonghoon-DEM-DFT && S=db/raw/lpscl_glass_model_check_2026_10_19/qe_sp && for d in A_G1 A_G3p; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/sp/A_s3/scf.in > $B/$d/scf.in; done && for d in K_G3p K_G3k; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/kpt/k222_A_s3/scf.in > $B/$d/scf.in; done && grep -h "pseudo_dir\|outdir" $B/A_G1/scf.in && ls $HOME/work/pseudo/{cl_pbe_v1.4.uspp.F.UPF,li_pbe_v1.4.uspp.F.UPF,P.pbe-n-rrkjus_psl.1.0.0.UPF,s_pbe_v1.4.uspp.F.UPF}
 cd ~/work/ibb_jobs && cat > bench.sbatch <<'EOF'
 #!/bin/bash
 #SBATCH -p rtx3090
@@ -187,13 +198,32 @@ J1=$(sbatch --parsable ${ACCT:+-A $ACCT} -J A_G1 -n 1 -c 20 --gres=gpu:1 -t 01:0
 
 
 ##############################################################################
-# PHASE 7 — 3 장 시험 잡 (A_G1 이 끝나고 PWSCF v.7.4.1 · JOB DONE 이 보이면): 차례로 하나씩 (qos 3 장)
-#   A_G3p = A_s3 (Γ) 를 3 장에 평면파 나눔 (-nk 1) · K_G3p = k222 (k 8 · 한 장 추정 29.4 GB — 24 GB 에 안 든다) 를 평면파 나눔 ·
-#   K_G3k = 같은 것을 k 풀 3 (-nk 3 · 장마다 메모리가 넘칠 수 있다 — 넘치면 그것이 답) · gabia 같은 입력 55m02s
-#   [A_C60] CPU 60 은 cpu 파티션이 GPU 노드가 아닐 때만 — 검사용 (속도 비교 · run 아님 · 1 시간 30 분 뒤 자동 종료)
+# PHASE 7 — 3 장 · CPU 60 시험 (A_G1 이 끝나고 PWSCF v.7.4.1 · JOB DONE 이 보이면) · 관리자 답 12-02 조건 · 모두 --time 3 h 이하 (한도 7 일)
+#   한 노드 3 장:  A_G3p = A_s3 (Γ) 평면파 나눔 (-nk 1) · K_G3p = k222 (k 8 · 한 장 추정 29.4 GB → 24 GB 에 안 듦) 평면파 나눔 ·
+#                  K_G3k = 같은 것을 k 풀 3 (-nk 3 · 장마다 메모리가 넘칠 수 있다 — 넘치면 그것이 답) · gabia 같은 입력 55m02s
+#   두 노드 3 장:  K_X3p · K_X3k = 위 둘을 노드 둘에 2 + 1 장으로 (--gpus-per-task=1 · 고속망 · node.txt 에 망 종류 · 속도)
+#                  이 꼴을 Slurm 이 거부하면 (gpus-per-task 미지원) 노드마다 1 장 (-N 2 --ntasks-per-node=1 --gres=gpu:1) 로 바꿔 2 장 시험
+#   CPU 60 (검사용 · 속도 비교 · run 아님 · 각 1 시간 30 분 뒤 자동 종료) — 7 월 CPU 빌드 ~/qe-7.4.1 · 랭크 30 × 2 스레드 몫:
+#                  A_C60g = GPU 노드 CPU 만 (GPU 0 장 · 그동안 남의 GPU 잡이 기다릴 수 있어 짧게) · A_C60c = cpu-60 노드 — 둘은 따로 동시에 돈다
+#   GPU 잡은 qos 한도 3 장이라 차례로 하나씩 (afterany 사슬) · CPU 둘은 바로
 ##############################################################################
 set +H
-cd ~/work/ibb_jobs && A=${ACCT:+-A $ACCT} && J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:3 -t 01:00:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && echo "A_G3p $J2 · K_G3p $J3 · K_G3k $J4"; SH=$(comm -12 <(sinfo -h -p cpu -N -o %N | sort -u) <(sinfo -h -p rtx3090 -N -o %N | sort -u)); if [ -n "$SH" ] || sinfo -h -p cpu -N -o %G | grep -qi gpu; then echo "A_C60 보류 — cpu 파티션이 GPU 노드 ($SH) · 관리자 허락 뒤"; elif [ ! -x ~/qe-7.4.1/bin/pw.x ]; then echo "A_C60 보류 — 7 월 CPU 빌드 없음"; else J5=$(sbatch --parsable $A -J A_C60 -p cpu --qos=cpu-60 -N 1 --ntasks=30 --cpus-per-task=2 -t 01:30:00 -o '%x_%j.log' --wrap "source /opt/ohpc/pub/apps/anaconda3/etc/profile.d/conda.sh 2>/dev/null; conda activate myenv 2>/dev/null; export OMP_NUM_THREADS=1; cd ~/work/ibb_bench_2026_12/A_C60 && T0=\$(date +%s); mpirun -np 30 ~/qe-7.4.1/bin/pw.x -nk 1 -in scf.in > scf.out 2> scf.err; echo RC=\$? WALL_S=\$(( \$(date +%s) - T0 )) > done.txt; rm -rf tmp") && echo "A_C60 $J5 (검사용 · run 아님)"; fi; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.12b %R'
+B=~/work/ibb_bench_2026_12; mkdir -p $B/K_X3p $B/K_X3k $B/A_C60g $B/A_C60c && cp $B/K_G3p/scf.in $B/K_X3p/ && cp $B/K_G3p/scf.in $B/K_X3k/ && cp $B/A_G1/scf.in $B/A_C60g/ && cp $B/A_G1/scf.in $B/A_C60c/ && cd ~/work/ibb_jobs && cat > cpu60.sbatch <<'EOF'
+#!/bin/bash
+#SBATCH -N 1
+#SBATCH --ntasks=30
+#SBATCH --cpus-per-task=2
+#SBATCH -t 01:30:00
+#SBATCH -o %x_%j.log
+# 검사용 속도 비교 (run 아님 · SCF 한 번 · 1 시간 30 분 뒤 자동 종료) — 7 월 CPU 빌드 · 랭크 30 (물리 코어) · OMP 1
+source /opt/ohpc/pub/apps/anaconda3/etc/profile.d/conda.sh 2>/dev/null; conda activate myenv 2>/dev/null
+export OMP_NUM_THREADS=1
+cd "$HOME/work/ibb_bench_2026_12/$SLURM_JOB_NAME" || exit 2
+{ hostname; lscpu | grep -E "Model name|^CPU\(s\)|Thread|Socket"; } > node.txt
+T0=$(date +%s); mpirun -np "$SLURM_NTASKS" "$HOME/qe-7.4.1/bin/pw.x" -nk 1 -in scf.in > scf.out 2> scf.err; RC=$?
+echo "RC=$RC WALL_S=$(( $(date +%s) - T0 ))" > done.txt; rm -rf tmp
+EOF
+A=${ACCT:+-A $ACCT}; J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:3 -t 01:00:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && J5=$(sbatch --parsable $A -J K_X3p -N 2 -n 3 --gpus-per-task=1 -c 20 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J4 bench.sbatch) && J6=$(sbatch --parsable $A -J K_X3k -N 2 -n 3 --gpus-per-task=1 -c 20 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J5 bench.sbatch) && echo "한 노드: A_G3p $J2 · K_G3p $J3 · K_G3k $J4 · 두 노드: K_X3p $J5 · K_X3k $J6"; if [ -x ~/qe-7.4.1/bin/pw.x ]; then echo "검사용 CPU 60 둘 (run 아님 · 1 시간 30 분 뒤 자동 종료):"; sbatch $A -J A_C60g -p rtx3090 --qos=rtx3090-3 cpu60.sbatch; sbatch $A -J A_C60c -p cpu --qos=cpu-60 cpu60.sbatch; else echo "CPU 60 보류 — ~/qe-7.4.1/bin/pw.x 없음"; fi; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.4D %.12b %R'
 
 
 ##############################################################################
@@ -201,4 +231,4 @@ cd ~/work/ibb_jobs && A=${ACCT:+-A $ACCT} && J2=$(sbatch --parsable $A -J A_G3p 
 #   에너지는 같은 입력의 gabia · kgy 값과 같아야 한다 (병렬 꼴만 다르다) — 다르면 속도보다 그게 먼저다
 ##############################################################################
 set +H
-cd ~/work/ibb_bench_2026_12 && for d in A_G1 A_G3p K_G3p K_G3k A_C60; do [ -f $d/scf.out ] || { echo "== $d (출력 없음)"; continue; }; echo "== $d  $(cat $d/done.txt 2>/dev/null)"; grep -a -m1 "Program PWSCF" $d/scf.out; grep -a -m4 -E "Number of MPI processes|K-points division|R & G space division|GPU acceleration is ACTIVE" $d/scf.out; grep -a -m1 "Estimated max dynamical RAM" $d/scf.out; grep -a -E "^!|convergence has been achieved|PWSCF.*WALL|JOB DONE" $d/scf.out | tail -4; grep -a -iE "out of memory|cudaErrorMemory|error" $d/scf.err $d/scf.out 2>/dev/null | head -3; [ -s $d/gpumem.csv ] && awk -F', *' '$2+0>m[$1]{m[$1]=$2+0} END{for(i in m) printf "  GPU%s 최대 %d MiB\n",i,m[i]}' $d/gpumem.csv; done; echo "== 검증"; cat A_G1/uma_smoke.txt A_G1/env_record.json 2>/dev/null; echo "== 노드 · 연결"; sed -n 1,16p A_G3p/node.txt 2>/dev/null; echo "== 참고 (저장소 · 같은 입력)"; grep -a -h "^!" ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/sp/A_s3/scf.out ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/kpt/k222_A_s3/scf.out 2>/dev/null
+cd ~/work/ibb_bench_2026_12 && for d in A_G1 A_G3p K_G3p K_G3k K_X3p K_X3k A_C60g A_C60c; do [ -f $d/scf.out ] || { echo "== $d (출력 없음)"; continue; }; echo "== $d  $(cat $d/done.txt 2>/dev/null)"; grep -a -m1 "Program PWSCF" $d/scf.out; grep -a -m4 -E "Number of MPI processes|K-points division|R & G space division|GPU acceleration is ACTIVE" $d/scf.out; grep -a -m1 "Estimated max dynamical RAM" $d/scf.out; grep -a -E "^!|convergence has been achieved|PWSCF.*WALL|JOB DONE" $d/scf.out | tail -4; grep -a -iE "out of memory|cudaErrorMemory|error" $d/scf.err $d/scf.out 2>/dev/null | head -3; [ -s $d/gpumem.csv ] && awk -F', *' '$2+0>m[$1]{m[$1]=$2+0} END{for(i in m) printf "  GPU%s 최대 %d MiB\n",i,m[i]}' $d/gpumem.csv; done; echo "== 검증"; cat A_G1/uma_smoke.txt A_G1/env_record.json 2>/dev/null; echo "== 노드 · 연결 (한 노드 · 두 노드)"; sed -n 1,16p A_G3p/node.txt 2>/dev/null; head -20 K_X3p/node.txt 2>/dev/null; echo "== 참고 (저장소 · 같은 입력)"; grep -a -h "^!" ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/sp/A_s3/scf.out ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/kpt/k222_A_s3/scf.out 2>/dev/null
