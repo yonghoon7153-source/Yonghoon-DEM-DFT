@@ -30,9 +30,9 @@ description: 1저자가 "로컬 GPU" · "BML PC 에서 돌려" · "GPU 로 넘�
 
 > **메모리 (1저자 12-02 · WSL 설정)** — 연구실 PC 메모리 24 GB (Windows 에 보이는 것 22.6 GB) · WSL 한도 18 GB (`.wslconfig` = `memory=18GB` · `vmIdleTimeout=-1` · `instanceIdleTimeout=-1` · `[experimental] autoMemoryReclaim=gradual` · 전 판 = `memory=52GB` 가 두 번 들어간 중복 판 · 사실상 PC 전부) → 큰 침대 · 큰 배열은 kgy · gabia.
 
-1. 드라이버: 새 세대 (Blackwell) 라 새 드라이버 · `nvidia-smi` 가 Windows 와 (쓴다면) WSL 양쪽에서 카드를 본다.
+1. 드라이버: 고른 카드에 맞는 드라이버 (카드 미정 · §6) · `nvidia-smi` 가 Windows 와 (쓴다면) WSL 양쪽에서 카드를 본다.
 2. 리포 폴더: 그 PC 에 **새 clone** (`git clone --config core.autocrlf=false …`) — 실행 블록 · 다른 앱 (Codex · agy) 이 쓰는 기존 클론과 따로 · 홈 디렉터리 바로 아래 숨은 폴더가 아닌 곳.
-3. 파이썬: 그 폴더 안 venv · CUDA 12.8 이상과 맞는 판 (cupy · torch) · Taichi 가 이 칩을 도는지 작은 시험 (안 되면 MPM 은 이 PC 에서 돌리지 않는다).
+3. 파이썬: 그 폴더 안 venv · 그 카드 · 드라이버의 CUDA 와 맞는 판 (cupy · torch · Blackwell 세대면 CUDA 12.8 이상) · Taichi 가 이 칩을 도는지 작은 시험 (안 되면 MPM 은 이 PC 에서 돌리지 않는다).
 4. 같은 결과 대조: 작은 STEP3 σ 한 건 (또는 작은 MPM 한 건) 을 kgy 와 같은 입력 · 같은 코드 핀으로 돌려 값 차이를 기록한다.  봉인 밖 Rint 일을 이 PC 에서 돌리기 전 관문 (봉인 env_unit 과 같은 뜻 — 기록일 뿐 봉인 판정 아님).
 5. 길 A 를 쓸 거면 데스크톱 앱에서 Remote Control 켜고 2 의 폴더를 목록에 넣는다.
 
@@ -57,5 +57,5 @@ description: 1저자가 "로컬 GPU" · "BML PC 에서 돌려" · "GPU 로 넘�
 
 ## 6. 1저자 확인 대기
 
-- 카드 설치 · 8 핀 선 · 높이 여유 (12-02 견적 확인 · 워크스테이션 열어 확인 예정).
+- 카드 (1저자 12-02): ASUS 5060 Ti (높이 120 mm + 위쪽 8 핀) = Precision 7920 에 안 들어감 (옆판 평평 · 기판→틀 가장자리 ≈ 11–12 cm [사진 어림] · Dell 한도 111 mm) → 구매 안 함 · 업체에 '높이 111 mm 이하 · 전원 단자 끝 (또는 보조 전원 없음)' 카드 문의 중 · 그동안 GPU 일 = ibb 3090 × 3 (`docs/ibb_gpu_20261203/README.md`).
 - 길 A 를 기본으로 둘지 (권고 = 예 · 기록 · push 가 한 세션에 남는다).
