@@ -1,4 +1,150 @@
 {
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "registration": "coating_mpm_impact_pilot_20261202",
+  "n_arms": 11,
+  "wall_s": 69.22,
+  "ct14_01_note": "theta_cov_at_max_load_deg (registered) is separated from theta_cov_whole_trace_max_deg (auxiliary); original arm_receipts preserved untouched.",
+  "recounted_registered_metrics": {
+    "IMP_V002_A0_MU05_G12": {
+      "load_peak_step": 1014,
+      "theta_cov_at_max_load_deg": 18.063450897988062,
+      "whole_trace_arc_peak_step": 1099,
+      "theta_cov_whole_trace_max_deg": 18.080651826795773,
+      "theta_cov_end_deg": 17.915646955661224,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 1.2842225558992726,
+      "flat_change_pp": 0.016422810400718024,
+      "end_ke": 6.008253227960968e-08,
+      "cm_gap_min": -0.0009734884509086661
+    },
+    "IMP_V008_A0_MU05_G12": {
+      "load_peak_step": 352,
+      "theta_cov_at_max_load_deg": 21.378646464586392,
+      "whole_trace_arc_peak_step": 357,
+      "theta_cov_whole_trace_max_deg": 21.379786276108565,
+      "theta_cov_end_deg": 12.50463464214922,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 1.5620127553247598,
+      "flat_change_pp": 0.29421300982620524,
+      "end_ke": 2.54834492975691e-06,
+      "cm_gap_min": -0.004362838638259203
+    },
+    "IMP_V020_A0_BILAT_G12": {
+      "load_peak_step": 25,
+      "theta_cov_at_max_load_deg": 0.0,
+      "whole_trace_arc_peak_step": 0,
+      "theta_cov_whole_trace_max_deg": 0.0,
+      "theta_cov_end_deg": 0.0,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 9.83208693828599,
+      "flat_change_pp": 8.564287192787436,
+      "end_ke": 2.3534903894049747e-06,
+      "cm_gap_min": 0.0008288606643488405
+    },
+    "IMP_V020_A0_MU05_G12": {
+      "load_peak_step": 158,
+      "theta_cov_at_max_load_deg": 27.324438728746482,
+      "whole_trace_arc_peak_step": 226,
+      "theta_cov_whole_trace_max_deg": 30.093867760243235,
+      "theta_cov_end_deg": 15.687075348971112,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 7.246359600428098,
+      "flat_change_pp": 5.978559854929544,
+      "end_ke": 5.711023910370555e-06,
+      "cm_gap_min": -0.013395938228695337
+    },
+    "IMP_V020_A0_MU05_G16": {
+      "load_peak_step": 165,
+      "theta_cov_at_max_load_deg": 26.490179703875157,
+      "whole_trace_arc_peak_step": 279,
+      "theta_cov_whole_trace_max_deg": 31.683310982509585,
+      "theta_cov_end_deg": 0.0,
+      "flat_initial_pct": 0.4519308687804702,
+      "flat_end_pct": 7.738183391385389,
+      "flat_change_pp": 7.286252522604919,
+      "end_ke": 5.458660033306784e-06,
+      "cm_gap_min": -0.013395224064376376
+    },
+    "IMP_V020_A30_MU05_G12": {
+      "load_peak_step": 129,
+      "theta_cov_at_max_load_deg": 24.237405904649734,
+      "whole_trace_arc_peak_step": 239,
+      "theta_cov_whole_trace_max_deg": 30.39463428444859,
+      "theta_cov_end_deg": 10.792636466231496,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 8.137682288253833,
+      "flat_change_pp": 6.8698825427552785,
+      "end_ke": 1.826741939070081e-05,
+      "cm_gap_min": -0.013200536331237495
+    },
+    "IMP_V020_A45_MU05_G12": {
+      "load_peak_step": 125,
+      "theta_cov_at_max_load_deg": 22.97137303843807,
+      "whole_trace_arc_peak_step": 241,
+      "theta_cov_whole_trace_max_deg": 29.072392797191537,
+      "theta_cov_end_deg": 10.079440769278877,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 6.430901689706614,
+      "flat_change_pp": 5.1631019442080595,
+      "end_ke": 4.8196736518064694e-05,
+      "cm_gap_min": -0.011958623227672605
+    },
+    "PINCH35_NORM_MU05_G12": {
+      "load_peak_step": 1580,
+      "theta_cov_at_max_load_deg": 33.88803096082765,
+      "whole_trace_arc_peak_step": 1677,
+      "theta_cov_whole_trace_max_deg": 35.44396550274391,
+      "theta_cov_end_deg": 27.426000091359565,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 21.635385859653024,
+      "flat_change_pp": 20.36758611415447,
+      "end_ke": 5.518508532049704e-08,
+      "end_blade_n_over_sy": 0.0,
+      "end_am_n_over_syD": 0.0
+    },
+    "PINCH35_SHEAR60_MU00_G12": {
+      "load_peak_step": 1580,
+      "theta_cov_at_max_load_deg": 33.8501810690834,
+      "whole_trace_arc_peak_step": 1678,
+      "theta_cov_whole_trace_max_deg": 34.88887527342824,
+      "theta_cov_end_deg": 28.081184843792933,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 18.76268621134104,
+      "flat_change_pp": 17.494886465842487,
+      "end_ke": 1.5469330190496725e-07,
+      "end_blade_n_over_sy": 0.0,
+      "end_am_n_over_syD": 0.0
+    },
+    "PINCH35_SHEAR60_MU05_G12": {
+      "load_peak_step": 1580,
+      "theta_cov_at_max_load_deg": 33.88803096082765,
+      "whole_trace_arc_peak_step": 2882,
+      "theta_cov_whole_trace_max_deg": 35.691053591451585,
+      "theta_cov_end_deg": 31.092448119313833,
+      "flat_initial_pct": 1.2677997454985546,
+      "flat_end_pct": 22.624834427854733,
+      "flat_change_pp": 21.35703468235618,
+      "end_ke": 6.082064395254612e-07,
+      "end_blade_n_over_sy": 0.0,
+      "end_am_n_over_syD": 3.3581132535743355e-06
+    },
+    "PINCH35_SHEAR60_MU05_G16": {
+      "load_peak_step": 1925,
+      "theta_cov_at_max_load_deg": 32.221900105408935,
+      "whole_trace_arc_peak_step": 3531,
+      "theta_cov_whole_trace_max_deg": 36.72224967117142,
+      "theta_cov_end_deg": 31.921121836799266,
+      "flat_initial_pct": 0.4519308687805035,
+      "flat_end_pct": 22.707653478014635,
+      "flat_change_pp": 22.25572260923413,
+      "end_ke": 3.5634189991543936e-07,
+      "end_blade_n_over_sy": 0.0,
+      "end_am_n_over_syD": 9.06318731857693e-07
+    }
+  },
   "arms": {
     "IMP_V002_A0_MU05_G12": {
       "angle_deg": 0.0,
@@ -534,12 +680,5 @@
       "three_dimensional_go": false,
       "trace_sha256": "70768d98b4c8f04303964cb1ab88d105fc685e779e01c27670abe06317e6fdd9"
     }
-  },
-  "label": "DEVELOPMENT_DATA_ONLY",
-  "n_arms": 11,
-  "physics_result": false,
-  "registration": "coating_mpm_impact_pilot_20261202",
-  "stage3_go": false,
-  "three_dimensional_go": false,
-  "wall_s": 69.22
+  }
 }

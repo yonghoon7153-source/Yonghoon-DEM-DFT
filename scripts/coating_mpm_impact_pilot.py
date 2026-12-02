@@ -471,8 +471,11 @@ def run_impact_arm(
     # Cap post-separation free flight so oblique particles never approach domain boundary [0, 1]
     min_fn = math.inf
     max_fn = 0.0
+    max_load_step = 0
+    theta_at_max_load = 0.0
     max_exc = 0.0
     peak_cov_deg = 0.0
+    max_arc_step = 0
     peak_ar = sh0["aspect_ratio"]
     max_p_res = 0.0
     max_l_res = 0.0
@@ -497,12 +500,18 @@ def run_impact_arm(
             ft_norm = (st["am_jt"] / dt) / (sigma_y * d_se)
             exc_norm = (st["am_exc"] / dt) / (sigma_y * d_se)
             min_fn = min(min_fn, fn_norm)
-            max_fn = max(max_fn, fn_norm)
             max_exc = max(max_exc, exc_norm)
 
             sh = compute_shape_metrics(stepper.x, stepper.volume, d_se)
             cov_deg, _ = compute_conformal_arc_deg(stepper.x, am.x, am.radius, grid)
-            peak_cov_deg = max(peak_cov_deg, cov_deg)
+            # CT14-01: track registered arc at first maximum normal load separately from whole-trace max arc
+            if fn_norm > max_fn:
+                max_fn = fn_norm
+                max_load_step = k
+                theta_at_max_load = cov_deg
+            if cov_deg > peak_cov_deg:
+                peak_cov_deg = cov_deg
+                max_arc_step = k
             peak_ar = max(peak_ar, sh["aspect_ratio"])
 
             ke_tot, _, _ = stepper.kinetic_energy()
@@ -565,10 +574,16 @@ def run_impact_arm(
         ar_initial=sh0["aspect_ratio"],
         ar_peak=peak_ar,
         ar_final=sh_end["aspect_ratio"],
+        flat_pct_initial=sh0["flat_pct"],
         flat_pct_final=sh_end["flat_pct"],
+        flat_change_pp=sh_end["flat_pct"] - sh0["flat_pct"],
+        max_load_step=max_load_step,
+        max_arc_step=max_arc_step,
+        theta_cov_at_max_load_deg=theta_at_max_load,
+        theta_cov_whole_trace_max_deg=peak_cov_deg,
         theta_cov_peak_deg=peak_cov_deg,
         theta_cov_final_deg=cov_end,
-        max_f_am_n_over_syD=max_fn,
+        max_f_am_n_over_syD=0.0 if math.isinf(max_fn) else max_fn,
         min_f_am_n_over_syD=0.0 if math.isinf(min_fn) else min_fn,
         max_coulomb_exc_over_syD=max_exc,
         end_am_omega=float(am.omega),
@@ -646,9 +661,12 @@ def run_pinch_shear_arm(
     y_blade = y_blade0
     x_blade_disp = 0.0
     peak_p_blade = 0.0
+    max_load_step = 0
+    theta_at_max_load = 0.0
     min_blade_n = math.inf
     min_am_n = math.inf
     peak_cov_deg = 0.0
+    max_arc_step = 0
     peak_ar = sh0["aspect_ratio"]
     cov_at_pinch_end = 0.0
     cov_at_shear_end = 0.0
@@ -673,13 +691,19 @@ def run_pinch_shear_arm(
                 p_bn = (st["blade_jn"] / dt) / (sigma_y * d_se)
                 p_bt = (st["blade_jt"] / dt) / (sigma_y * d_se)
                 f_amn = (st["am_jn"] / dt) / (sigma_y * d_se)
-                peak_p_blade = max(peak_p_blade, p_bn)
                 min_blade_n = min(min_blade_n, p_bn)
                 min_am_n = min(min_am_n, f_amn)
 
                 sh = compute_shape_metrics(stepper.x, stepper.volume, d_se)
                 cov_deg, _ = compute_conformal_arc_deg(stepper.x, am.x, am.radius, grid)
-                peak_cov_deg = max(peak_cov_deg, cov_deg)
+                # CT14-01: track registered arc at first maximum normal load separately from whole-trace max arc
+                if p_bn > peak_p_blade:
+                    peak_p_blade = p_bn
+                    max_load_step = steps_done
+                    theta_at_max_load = cov_deg
+                if cov_deg > peak_cov_deg:
+                    peak_cov_deg = cov_deg
+                    max_arc_step = steps_done
                 peak_ar = max(peak_ar, sh["aspect_ratio"])
                 _, ke_se, _ = stepper.kinetic_energy()
                 w.writerow([
@@ -720,14 +744,20 @@ def run_pinch_shear_arm(
         ar_initial=sh0["aspect_ratio"],
         ar_peak=peak_ar,
         ar_final=sh_end["aspect_ratio"],
+        flat_pct_initial=sh0["flat_pct"],
         flat_pct_final=sh_end["flat_pct"],
+        flat_change_pp=sh_end["flat_pct"] - sh0["flat_pct"],
         se_cm_dx_over_D=(sh_end["cm_x"] - sh0["cm_x"]) / d_se,
+        max_load_step=max_load_step,
+        max_arc_step=max_arc_step,
+        theta_cov_at_max_load_deg=theta_at_max_load,
+        theta_cov_whole_trace_max_deg=peak_cov_deg,
         theta_cov_pinch_end_deg=cov_at_pinch_end,
         theta_cov_shear_end_deg=cov_at_shear_end if n_shear > 0 else cov_at_pinch_end,
         theta_cov_peak_deg=peak_cov_deg,
         theta_cov_final_deg=cov_end,
         n_near_am_final=n_near_end,
-        peak_p_blade_over_sy=peak_p_blade,
+        peak_p_blade_over_sy=0.0 if math.isinf(peak_p_blade) else peak_p_blade,
         min_blade_n_over_sy=0.0 if math.isinf(min_blade_n) else min_blade_n,
         min_am_n_over_sy=0.0 if math.isinf(min_am_n) else min_am_n,
         sources=engine.source_record(),

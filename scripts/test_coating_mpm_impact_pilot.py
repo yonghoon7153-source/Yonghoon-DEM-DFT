@@ -2,6 +2,7 @@
 
 DEVELOPMENT_DATA_ONLY. Runs tiny truncated checks (< 5 s); no full arm executed here.
 """
+import csv
 import math
 from pathlib import Path
 import sys
@@ -109,6 +110,17 @@ class TestCoatingMPMImpactPilot(unittest.TestCase):
             self.assertLess(r_imp["monitors"]["max_lin_mom_res"], 1e-12)
             self.assertLess(r_imp["monitors"]["max_ang_mom_res"], 1e-12)
             self.assertGreaterEqual(r_imp["min_f_am_n_over_syD"], 0.0)
+            self.assertIn("theta_cov_at_max_load_deg", r_imp)
+            self.assertIn("theta_cov_whole_trace_max_deg", r_imp)
+            self.assertLessEqual(r_imp["theta_cov_at_max_load_deg"], r_imp["theta_cov_whole_trace_max_deg"] + 1e-12)
+            with (root / "imp" / "trace.csv").open("r", encoding="ascii") as f_csv:
+                rows_imp = list(csv.DictReader(f_csv))
+            i_pk_imp = max(range(len(rows_imp)), key=lambda i: float(rows_imp[i]["f_am_n_over_syD"]))
+            i_arc_imp = max(range(len(rows_imp)), key=lambda i: float(rows_imp[i]["theta_cov_deg"]))
+            self.assertEqual(r_imp["max_load_step"], int(rows_imp[i_pk_imp]["step"]))
+            self.assertEqual(r_imp["max_arc_step"], int(rows_imp[i_arc_imp]["step"]))
+            self.assertAlmostEqual(r_imp["theta_cov_at_max_load_deg"], float(rows_imp[i_pk_imp]["theta_cov_deg"]), places=12)
+            self.assertAlmostEqual(r_imp["theta_cov_whole_trace_max_deg"], float(rows_imp[i_arc_imp]["theta_cov_deg"]), places=12)
 
             r_ps = cmp.run_pinch_shear_arm(
                 self.engine, "SMOKE_PS", pinch_over_d=0.35, shear_over_d=0.60,
@@ -117,6 +129,17 @@ class TestCoatingMPMImpactPilot(unittest.TestCase):
             self.assertEqual(r_ps["status"], "COMPLETE")
             self.assertGreaterEqual(r_ps["min_blade_n_over_sy"], 0.0)
             self.assertGreaterEqual(r_ps["min_am_n_over_sy"], 0.0)
+            self.assertIn("theta_cov_at_max_load_deg", r_ps)
+            self.assertIn("theta_cov_whole_trace_max_deg", r_ps)
+            self.assertLessEqual(r_ps["theta_cov_at_max_load_deg"], r_ps["theta_cov_whole_trace_max_deg"] + 1e-12)
+            with (root / "ps" / "trace.csv").open("r", encoding="ascii") as f_csv:
+                rows_ps = list(csv.DictReader(f_csv))
+            i_pk_ps = max(range(len(rows_ps)), key=lambda i: float(rows_ps[i]["p_blade_n_over_sy"]))
+            i_arc_ps = max(range(len(rows_ps)), key=lambda i: float(rows_ps[i]["theta_cov_deg"]))
+            self.assertEqual(r_ps["max_load_step"], int(rows_ps[i_pk_ps]["step"]))
+            self.assertEqual(r_ps["max_arc_step"], int(rows_ps[i_arc_ps]["step"]))
+            self.assertAlmostEqual(r_ps["theta_cov_at_max_load_deg"], float(rows_ps[i_pk_ps]["theta_cov_deg"]), places=12)
+            self.assertAlmostEqual(r_ps["theta_cov_whole_trace_max_deg"], float(rows_ps[i_arc_ps]["theta_cov_deg"]), places=12)
 
 
 if __name__ == "__main__":
