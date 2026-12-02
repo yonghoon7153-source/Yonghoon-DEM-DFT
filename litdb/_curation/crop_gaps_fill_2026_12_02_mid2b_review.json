@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-02",
+ "step": "②b 블록 가운데 캡션 줄 — 굵기 대신 문서 캡션 글꼴 짝 근거 (dc1391e04)",
+ "lab": {
+  "census_fill_why": "7917a2897"
+ },
+ "census_mid": {
+  "pdf": 148,
+  "candidates": 102,
+  "split_old": 28,
+  "split_new": 32,
+  "flips": 4,
+  "flips_list": [
+   "jadidi2023 p7 f3 'Figure 3: Application of Newton’s second law …' (빠진 키)",
+   "kahle2020 p9 f7 'Fig. 7' (빠진 키)",
+   "kahle2020 p11 f13 'Fig. 13' (빠진 키)",
+   "liu2026 tutorial p14 f8 'FIG. 8. Atomic structure of the graphene–water interface …' (진짜 캡션 · digest 가 안 다루는 번호 구멍)"
+  ],
+  "note": "바뀐 4 줄 모두 prose_wrap → 나눔 (by doc_style) · 전부 진짜 캡션 · 본문 줄을 캡션으로 잘못 나눈 것 0 · 본문 줄 kim2026 'Fig. S1. To refine …' · ma2024 'Fig. S10 (ESI) …' 는 그대로 안 나눔"
+ },
+ "reviewed": [
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "f7",
+   "file": "fig_7.png",
+   "page": 9,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    457.7
+   ],
+   "sha256": "26dd0e0a8b6a75c60dab2bdec2070f12a9c0b0b6d0b139065b42e27e8be8ebe9",
+   "verdict": "맞음",
+   "seen": "750 K MSD 세 칸 (Li56Ta8O48 · Li4Ga4I16 · Li8Ga8Br24 · 각 칸 D 범례) — 캡션 'Similar to Fig. 5, we show the MSD of Li … in Li56Ta8O48 (top), Li4Ga4I…' 와 맞다 · 세 칸 · 축 이름 다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "f13",
+   "file": "fig_13.png",
+   "page": 11,
+   "bbox": [
+    50.0,
+    483.7,
+    284.6,
+    696.4
+   ],
+   "sha256": "db214bae6da52b71b4b939200427b34a7f2d9140ed54921c1bf1a874305a5a64",
+   "verdict": "맞음",
+   "seen": "Li 이온 밀도 등위면 두 칸 (같은 셀 · 왼쪽 750 K · 오른쪽 500 K) — 캡션 'Li-Ionic density of Li24Y4B12O36 at 750 K in the left panel and 500 K on the right panel' 와 맞다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "jadidi2023_dem_batch_solid_mixers_review",
+   "key": "f3",
+   "file": "fig_3.png",
+   "page": 7,
+   "bbox": [
+    45.0,
+    508.5,
+    292.3,
+    695.3
+   ],
+   "sha256": "95c4ed01cc98345211b28f4750639310cbedae863539034c039b676d9f7d4081",
+   "verdict": "맞음 (위 본문 식 잘라냄)",
+   "seen": "Newton's second law (속도 · 위치 · 가속도) + Contact models (접촉 · 힘) 순환 그림 — 캡션 'Application of Newton’s second law and contact models in DEM' 와 맞다 · ⚠ 처음 크롭은 위에 본문 식 (1) (m_i dv_i/dt = Σ …) 이 같이 들어가 위 240 px 를 잘라냈다 (식과 그림 사이 빈 띠 130–251 px · 같은 300 dpi 렌더의 부분)",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)",
+   "trim": {
+    "trim_top_px": 240,
+    "px_per_pt": 4.169,
+    "old_bbox": [
+     45.0,
+     450.9,
+     292.3,
+     695.3
+    ],
+    "new_bbox": [
+     45.0,
+     508.5,
+     292.3,
+     695.3
+    ],
+    "before_sha256": "4f6c678334671b85ed15e3b7c621002f31a9b3164c509fb930dd6824606fe112",
+    "after_sha256": "95c4ed01cc98345211b28f4750639310cbedae863539034c039b676d9f7d4081",
+    "blank_after": 0.671,
+    "new_px": [
+     1031,
+     780
+    ]
+   }
+  }
+ ],
+ "why_after": {
+  "report": "litdb/_curation/crop_gaps_why_2026_12_02_mid2b.json",
+  "papers": 40,
+  "keys": 80,
+  "by_cause": {
+   "no_text": 26,
+   "pdf_not_found": 16,
+   "crop_no_graphics": 14,
+   "crop_no_region": 12,
+   "found_now": 6,
+   "no_text_layer": 2,
+   "crop_blank": 2,
+   "caption_rejected": 1,
+   "refs_only": 1
+  },
+  "caption_mid_block": 0
+ },
+ "not_added_now": {
+  "liu2026_finetuning_umlip_tutorial f8": "figures.json 에 f8 만 빠진 번호 구멍 (f1–f7 · f9–f11) · 이제 잘리지만 digest 가 그림 8 을 다루지 않아 --fill_gaps 대상이 아니다"
+ }
+}

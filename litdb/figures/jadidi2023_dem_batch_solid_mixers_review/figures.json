@@ -57,16 +57,17 @@
    "rotated_deg": 0,
    "bbox": [
     45.0,
-    450.9,
+    508.5,
     292.3,
     695.3
    ],
    "w": 1031,
-   "h": 1020,
+   "h": 780,
    "dpi": 300,
    "src": "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf",
-   "blank": 0.74,
-   "gap_fill": "2026-12-02 --fill_gaps"
+   "blank": 0.671,
+   "gap_fill": "2026-12-02 --fill_gaps",
+   "recrop": "2026-12-02 · 크롭 위쪽에 본문 식 (1) (m_i dv_i/dt = Σ … · 그림 3 바로 위 본문) 이 같이 들어갔다 → 식과 그림 사이 빈 띠 (130–251 px) 에서 위 240 px 를 잘라냈다 (같은 300 dpi 렌더의 부분 · bbox [45.0, 450.9, 292.3, 695.3] → [45.0, 508.5, 292.3, 695.3]) · litdb/_curation/crop_gaps_fill_2026_12_02_mid2b_review.json"
   },
   {
    "key": "f4",
