@@ -94,19 +94,20 @@
    "label": "6",
    "page": 12,
    "file": "fig_6.png",
-   "caption": "FIGURE 6 | Conductivities for the LiFSI/DME system obtained from the Einstein–Helfand (top) or Green–Kubo approach (bottom) with dif- ferent fitting strategies. Experimental reference values are shown as dashed lines and were interpolated from refs. [86, 87]; see Section S4. FIGURE 5 | Integral of the autocorrelation functions used to calculate the ionic conductivity within the GK approach for the LiFSI/DME system at 1.0 and 3.5 M. The black curves are the averaged integrals, while the colored ones are moving averages of the individual replicas over a 200-fs window. detected diffusive regions. A fixed fit window may still yield acceptable estimates if the chosen window appropriately captures the diffusive regime across all replicas. However, the optimal window location is system dependent, and intermediate-time devi- ations from linearity can bias the fitted slope and distort the final e",
+   "caption": "FIGURE 6 | Conductivities for the LiFSI/DME system obtained from the Einstein–Helfand (top) or Green–Kubo approach (bottom) with dif- ferent fitting strategies. Experimental reference values are shown as dashed lines and were interpolated from refs. [86, 87]; see Section S4.",
    "rotated_deg": 0,
    "bbox": [
-    39.4,
-    26.0,
-    556.0,
+    326.6,
+    28.4,
+    529.2,
     255.2
    ],
-   "w": 2154,
-   "h": 956,
+   "w": 845,
+   "h": 946,
    "dpi": 300,
    "src": "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.808
+   "blank": 0.693,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 5 (아래 잘림) + 그림 6) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [39.4, 26.0, 556.0, 255.2] → [326.6, 28.4, 529.2, 255.2] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "f7",

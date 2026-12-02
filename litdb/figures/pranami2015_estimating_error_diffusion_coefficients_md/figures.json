@@ -174,19 +174,20 @@
    "label": "S5",
    "page": 4,
    "file": "fig_S5.png",
-   "caption": "Figure 5: Residuals vs 1/L indicates missing term(s). Figure 6: Residual distribution is normally distributed. Summary of Fit RSquare 0.990292 Analysis of Variance Source DF Sum of Squares Mean Square F Ratio Model 1 0.02504288 0.025043 40597.37 Error 398 0.00024551 6.169e-7 Prob > F C. Total 399 0.02528839 <.0001* P < 0.0001 shows that the model is significant compared to D = \u000e\u000f",
+   "caption": "Figure 5: Residuals vs 1/L indicates missing term(s).",
    "rotated_deg": 0,
    "bbox": [
     66.0,
     384.9,
-    550.7,
-    514.0
+    279.4,
+    526.3
    ],
-   "w": 2020,
-   "h": 539,
+   "w": 889,
+   "h": 591,
    "dpi": 300,
    "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.856
+   "blank": 0.942,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 5 + 그림 6 (아래 x 축 이름 잘림)) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [66.0, 384.9, 550.7, 514.0] → [66.0, 384.9, 279.4, 526.3] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "fS7",
@@ -234,19 +235,20 @@
    "label": "S9",
    "page": 6,
    "file": "fig_S9.png",
-   "caption": "Figure 9: Residuals vs 1/L indicates missing term(s). Figure 10: Pearson’s Residuals are normally distributed, N = 1000 Summary of Fit RSquare 0.989298 Analysis of Variance Source DF Sum of Squares Mean Square F Ratio Model 1 104240.19 104240 36792.18 Error 398 1127.62 2.833216 Prob > F C. Total 399 105367.81 <.0001* Lack Of Fit Source DF Sum of Squares Mean Square F Ratio Lack Of Fit 2 731.6200 365.810 365.8099 Pure Error 396 396.0001 1.000 Prob > F Total Error 398 1127.6201 <.0001* Parameter Estimates Term Estimate Std Error t Ratio Prob>|t| Lower 95% Upper 95% Intercept 0.3026702 0.000138 2194.0 <.0001* 0.302399 0.3029414 1/L -0.225606 0.001176 -191.8 <.0001* -0.227918 -0.223294 Goodness-of-Fit Test Shapiro-Wilk W Test W Prob<W 0.995644 0.9884 Note: Ho = The data is from the Normal distribution. Small p-values reject Ho. Performing weight least square fitting remedied non-constant var",
+   "caption": "Figure 9: Residuals vs 1/L indicates missing term(s).",
    "rotated_deg": 0,
    "bbox": [
     64.6,
-    56.4,
-    556.2,
-    204.4
+    72.0,
+    259.9,
+    216.6
    ],
-   "w": 2049,
-   "h": 617,
+   "w": 814,
+   "h": 603,
    "dpi": 300,
    "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.842
+   "blank": 0.946,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 9 + 그림 10 + 쪽 머리 띠 (새 렌더도 쪽 폭이라 단 사이 빈 띠 x 784–926 px 에서 왼쪽만 · 위 88 px (머리 띠) 잘라냄)) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [64.6, 56.4, 556.2, 204.4] → [64.6, 72.0, 259.9, 216.6] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "fS11",
@@ -294,19 +296,20 @@
    "label": "S13",
    "page": 7,
    "file": "fig_S13.png",
-   "caption": "Figure 13: Residuals vs 1/L indicates missing term(s). Figure 14: Pearson’s Residuals are normally distributed. Summary of Fit RSquare 0.881493 Analysis of Variance Source DF Sum of Squares Mean Square F Ratio Model 1 268.19525 268.195 282.6553 Error 38 36.05600 0.949 Prob > F C. Total 39 304.25124 <.0001* Lack Of Fit Source DF Sum of Squares Mean Square F Ratio Lack Of Fit 2 0.055997 0.02800 0.0280 Pure Error 36 36.000000 1.00000 Prob > F Total Error 38 36.055997 0.9724 Parameter Estimates Term Estimate Std Error t Ratio Prob>|t| Lower 95% Upper 95% Intercept 0.0070069 0.000117 60.14 <.0001* 0.006771 0.0072427 1/L -0.057123 0.003398 -16.81 <.0001* -0.064002 -0.050245",
+   "caption": "Figure 13: Residuals vs 1/L indicates missing term(s).",
    "rotated_deg": 0,
    "bbox": [
     66.0,
     325.5,
-    550.6,
-    454.5
+    262.8,
+    466.8
    ],
-   "w": 2019,
-   "h": 538,
+   "w": 820,
+   "h": 590,
    "dpi": 300,
    "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.892
+   "blank": 0.971,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 13 + 그림 14) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [66.0, 325.5, 550.6, 454.5] → [66.0, 325.5, 262.8, 466.8] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "fS16",

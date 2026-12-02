@@ -70,18 +70,19 @@
    "label": "4",
    "page": 3,
    "file": "fig_4.png",
-   "caption": "Figure 4 | Relationship between molding pressure and ionic conductivity of 75Li2S?25P2S5 glass. Dashed line indicates the conductivity of 75Li2S?25P2S5 bulk glass. Figure 5 | Young’s modulus of Li2S–P2S5 glassy solid electrolytes for four different Li2S contents.",
+   "caption": "Figure 4 | Relationship between molding pressure and ionic conductivity of 75Li2S?25P2S5 glass. Dashed line indicates the conductivity of 75Li2S?25P2S5 bulk glass.",
    "bbox": [
-    36.9,
-    531.5,
-    558.9,
-    713.6
+    61.6,
+    526.0,
+    273.3,
+    713.3
    ],
-   "w": 2176,
-   "h": 760,
+   "w": 883,
+   "h": 782,
    "dpi": 300,
    "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
-   "blank": 0.949
+   "blank": 0.934,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 4 + 그림 5 (아래 x 축 이름 잘림)) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [36.9, 531.5, 558.9, 713.6] → [61.6, 526.0, 273.3, 713.3] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "f6",

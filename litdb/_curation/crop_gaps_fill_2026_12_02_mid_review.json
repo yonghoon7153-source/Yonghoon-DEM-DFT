@@ -63,5 +63,232 @@
   "나눴지만 안 잘린 빠진 키 — patil1987 f1 · f4 · storakers1997 f5 · f7 (스캔본 · 영역 없음 · 거의 백지) · clausnitzer2024 fS5 (그래픽 없음) — ⑤ (crop_no_region · crop_no_graphics) 와 같이",
   "patil1987 f5 진짜 그림 전체 · thornton f2 · f8 아래 끝 꼬리표 — 손 크롭 (PDF 가 있는 lab)",
   "① 에서 남은 것 그대로: zaby2026 S2 · S4 · S17 · nisar2024 그림 5 · luo2022 S2 진짜 그래픽"
- ]
+ ],
+ "side_by_side": {
+  "generated": "2026-12-02 21:20",
+  "what": "회귀의 '좌표 바뀜' 6 키 + 겹침에 막힌 짝 셋 — lab 이 새 판으로 렌더한 크롭 12 장 (7a365c21a · review_sbs_2026_12_02/) 을 옛 PNG 와 나란히 열어 봄",
+  "seen": [
+   "huang2022 fig_1 (옛) · f1 · f2 (새)",
+   "sakuda2013 fig_4 (옛) · f4 · f5 (새)",
+   "zaby2026 fig_6 (옛) · f5 · f6 (새)",
+   "pranami2015 fig_S5 · fig_S9 (옛) · fS5 · fS6 · fS13 (새) · fS9 (새 · 자른 뒤)"
+  ],
+  "verdicts": {
+   "huang2022 f1": "옛 = 그림 1 (a · b) + 그림 2 위쪽 (틀림) · 새 = 그림 1 만 (맞음) → 바꿈",
+   "huang2022 f2": "새 = 그림 2 전체 (a 회절 · b · c 구조 · 범례) 맞음 → lab 채우기로 더함 (겹침이 풀린 뒤)",
+   "sakuda2013 f4": "옛 = 그림 4 + 그림 5 (틀림) · 새 = 그림 4 만 (맞음) → 바꿈",
+   "sakuda2013 f5": "새 = 그림 5 전체 (x 축 이름 포함) 맞음 → 더함",
+   "zaby2026 f6": "옛 = 그림 5 (아래 잘림) + 그림 6 (틀림) · 새 = 그림 6 만 (맞음) → 바꿈",
+   "zaby2026 f5": "새 = 그림 5 전체 (두 판 · x 축 이름) 맞음 → 더함",
+   "pranami2015 fS5": "옛 = 그림 5 + 그림 6 (틀림) · 새 = 그림 5 만 (맞음) → 바꿈",
+   "pranami2015 fS13": "옛 = 그림 13 + 그림 14 · 새 = 그림 13 만 (맞음) → 바꿈",
+   "pranami2015 fS9": "옛 · 새 둘 다 그림 9 + 그림 10 + 쪽 머리 띠 (새 판도 쪽 폭) → 새 렌더에서 단 사이 빈 띠 (x 784–926 px) 왼쪽 · 위 88 px 아래만 남김 = 그림 9 (맞음)",
+   "pranami2015 fS6 · fS10 · fS14": "새 렌더가 두 그림을 다 담은 쪽 폭 (틀림) · digest 가 안 쓰는 번호 → 안 넣음"
+  },
+  "captions": "바꾼 여섯 행의 캡션은 다음 (다른 번호) 그림 머리 앞에서 잘랐다 — 옛 캡션은 두 그림의 캡션 (pranami 는 뒤 표 글까지) 이 한 행이었다 (예 huang2022 f1 900 → 482 자 · 'Figure 2. (a) Time-of-flight …' 앞)",
+  "apply_log": {
+   "huang2022_li2sis3_anomalous_conductivity_bvse": {
+    "before_sha256": "15591459d4adb9ebefecbf9226c489d3eaa44c2cf3e9ecc6ba6e7bd1bf1049db",
+    "f1": {
+     "old_bbox": [
+      45.5,
+      260.3,
+      561.5,
+      387.2
+     ],
+     "new_bbox": [
+      45.5,
+      265.4,
+      297.5,
+      386.4
+     ],
+     "old_px": [
+      2151,
+      530
+     ],
+     "new_px": [
+      1051,
+      504
+     ],
+     "old_png_sha256": "4c5d67b605796c2ace1c8aba18c29e01389777dcd3dfff9145b376f840f7fa68",
+     "caption_cut_at": "Figure 2. (a) Time-of-ﬂight neutron diﬀr",
+     "caption_chars": [
+      900,
+      482
+     ],
+     "new_png_sha256": "99d68cd146f11c16ee937ddcaf503e6362447363718a810d0b07116d80d35d3b",
+     "blank_after": 0.827
+    },
+    "after_sha256": "3004421e65b93469629853aa9d4964ed1669a19bd2ead651d18f01357df165a6"
+   },
+   "sakuda2013_sulfide_mechanical_property": {
+    "before_sha256": "1640e7cc4e876875d9e9f9834fb979c7fd35598c4afa5e144eb64f4ba7fd2241",
+    "f4": {
+     "old_bbox": [
+      36.9,
+      531.5,
+      558.9,
+      713.6
+     ],
+     "new_bbox": [
+      61.6,
+      526.0,
+      273.3,
+      713.3
+     ],
+     "old_px": [
+      2176,
+      760
+     ],
+     "new_px": [
+      883,
+      782
+     ],
+     "old_png_sha256": "bb24273b8d9239cb7c3b6a941bcf2e1c2ec56b1ba4811193abe69dd969066843",
+     "caption_cut_at": "Figure 5 | Young’s modulus of Li2S–P2S5 ",
+     "caption_chars": [
+      263,
+      163
+     ],
+     "new_png_sha256": "4bce8dc91714a228dd90b132f5157392a814ae094aab7454e1428b64d2ba0691",
+     "blank_after": 0.934
+    },
+    "after_sha256": "6968d9fc23382d5e1e6b38cc777991d083e0fa472d1a053c29d896b380d56f02"
+   },
+   "zaby2026_reliable_conductivity_estimates_md": {
+    "before_sha256": "7533d0a398735e8e527e5717ccf90ca03cb60fad30ba6cb61b6a2c602e51c21c",
+    "f6": {
+     "old_bbox": [
+      39.4,
+      26.0,
+      556.0,
+      255.2
+     ],
+     "new_bbox": [
+      326.6,
+      28.4,
+      529.2,
+      255.2
+     ],
+     "old_px": [
+      2154,
+      956
+     ],
+     "new_px": [
+      845,
+      946
+     ],
+     "old_png_sha256": "7ea7c495c82eb12a21f313b0877fd47e40cffb526ddacba5c3d7377022a8652e",
+     "caption_cut_at": "FIGURE 5 | Integral of the autocorrelati",
+     "caption_chars": [
+      900,
+      275
+     ],
+     "new_png_sha256": "f7532ef312fef64f0d3b19069477149b30e84a14bfdadb6d3b23f22f7579ead2",
+     "blank_after": 0.693
+    },
+    "after_sha256": "76e8e83c9b115834041ec083ed11a052aac7ca75e2c4ec0912ecff09f7504af1"
+   },
+   "pranami2015_estimating_error_diffusion_coefficients_md": {
+    "before_sha256": "5e2240286b84e7d9e5b7cc30f3b7df981fc6e9116e3caaea59843766693865ca",
+    "fS5": {
+     "old_bbox": [
+      66.0,
+      384.9,
+      550.7,
+      514.0
+     ],
+     "new_bbox": [
+      66.0,
+      384.9,
+      279.4,
+      526.3
+     ],
+     "old_px": [
+      2020,
+      539
+     ],
+     "new_px": [
+      889,
+      591
+     ],
+     "old_png_sha256": "e31a0ae06a815053b7e76675ba8ec0dd2f73b9b78473ec7c0c37775b06fce74e",
+     "caption_cut_at": "Figure 6: Residual distribution is norma",
+     "caption_chars": [
+      382,
+      53
+     ],
+     "new_png_sha256": "ee2b1ead2545ca9f5abec0292a4dc4446c2087935d3077b973c45a2ad5ab4351",
+     "blank_after": 0.942
+    },
+    "fS13": {
+     "old_bbox": [
+      66.0,
+      325.5,
+      550.6,
+      454.5
+     ],
+     "new_bbox": [
+      66.0,
+      325.5,
+      262.8,
+      466.8
+     ],
+     "old_px": [
+      2019,
+      538
+     ],
+     "new_px": [
+      820,
+      590
+     ],
+     "old_png_sha256": "c6c2efb1173ea27909e80704de368d3159e31a713d5cb82911e6601e9de93c95",
+     "caption_cut_at": "Figure 14: Pearson’s Residuals are norma",
+     "caption_chars": [
+      676,
+      54
+     ],
+     "new_png_sha256": "c17132f0bf95350beaf8314b488545a6caf45dac0a3b74723fed1e2dd66a9afc",
+     "blank_after": 0.971
+    },
+    "fS9": {
+     "old_bbox": [
+      64.6,
+      56.4,
+      556.2,
+      204.4
+     ],
+     "new_bbox": [
+      64.6,
+      72.0,
+      259.9,
+      216.6
+     ],
+     "old_px": [
+      2049,
+      617
+     ],
+     "new_px": [
+      814,
+      603
+     ],
+     "old_png_sha256": "236a46cc28a598efb7c13b6210504f46d21292d3ebeeb1578de2213ca38ea2be",
+     "caption_cut_at": "Figure 10: Pearson’s Residuals are norma",
+     "caption_chars": [
+      900,
+      53
+     ],
+     "new_png_sha256": "c7c48dfe7b6af36628cd9d939ef7f2bdaa8303a14d310f8c43d144c9c1c1af47",
+     "blank_after": 0.946
+    },
+    "after_sha256": "4ed8ed4eb30f6fb87de17f8c9b63807467e09dd19187877638c188fa26e32170"
+   }
+  },
+  "partner_png_sha256 (lab 렌더 · 더한 PNG 와 대조)": {
+   "huang2022_li2sis3_anomalous_conductivity_bvse__f2": "08761c0251922ab3ad1e3fc4eea69d01cd4e0e42668f496268de6db89691effb",
+   "sakuda2013_sulfide_mechanical_property__f5": "6c302d7054fd7ef464cb86b57b5e1866e8c1c586ca05c787bafdb21a86211384",
+   "zaby2026_reliable_conductivity_estimates_md__f5": "1510f52d20d76638a4b1c97517e19a216541f1009ee5fb84bcdc6dadd5624f93"
+  },
+  "review_pngs": "검토 뒤 저장소 트리에서 지웠다 (커밋 7a365c21a 에 남아 있다) · new_crops.json 은 남김"
+ }
 }

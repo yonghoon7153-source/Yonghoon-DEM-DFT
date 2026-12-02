@@ -14,18 +14,19 @@
    "label": "1",
    "page": 2,
    "file": "fig_1.png",
-   "caption": "Figure 1. (a) Ternary diagram of Li2S−SiS2−P2S5. The solid electrolytes synthesized in this study are summarized here. The pink area indicates the solid electrolyte region, which mainly consists of the Li2SiS3-type structure. (b) X-ray diﬀraction patterns of the Li2SiS3-type solid electrolytes. The upper pattern (marked in red) represents the material synthesized in this study, while the lower two patterns (marked in blue and green) are reference spectra from the ICDD database. Figure 2. (a) Time-of-ﬂight neutron diﬀraction patterns and the corresponding Rietveld reﬁnement ﬁts of n-Li2SiS3 at 298 K. The experimental proﬁle is represented by red crosses; the green line denotes the calculated pattern; the diﬀerence proﬁle is shown in blue, and the calculated positions of the Bragg reﬂections are given in dark green (n-Li2SiS3, 99.17%) and orange (Si, 0.83%) at the bottom of the plot. (b, c",
+   "caption": "Figure 1. (a) Ternary diagram of Li2S−SiS2−P2S5. The solid electrolytes synthesized in this study are summarized here. The pink area indicates the solid electrolyte region, which mainly consists of the Li2SiS3-type structure. (b) X-ray diﬀraction patterns of the Li2SiS3-type solid electrolytes. The upper pattern (marked in red) represents the material synthesized in this study, while the lower two patterns (marked in blue and green) are reference spectra from the ICDD database.",
    "bbox": [
     45.5,
-    260.3,
-    561.5,
-    387.2
+    265.4,
+    297.5,
+    386.4
    ],
-   "w": 2151,
-   "h": 530,
+   "w": 1051,
+   "h": 504,
    "dpi": 300,
    "src": "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
-   "blank": 0.85
+   "blank": 0.827,
+   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 1 (a · b) + 그림 2 위쪽) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [45.5, 260.3, 561.5, 387.2] → [45.5, 265.4, 297.5, 386.4] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
    "key": "f3",
