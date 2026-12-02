@@ -1,0 +1,288 @@
+{
+  "schema": "coating-s1a-bundle-v1",
+  "prereg_ref": "docs/reviews/coating_dem_s1a_prereg_draft_20261127.md (Rev 4: scraper outer-root ext + 0.5*omega swirl)",
+  "wall_local_mode": "full_ft",
+  "geometry": {
+    "cgf": 90.0,
+    "d_am_m": 0.00081,
+    "d_se_m": 9e-05,
+    "skin_m": 4.5e-05,
+    "R_chamber_m": 0.0125,
+    "R_inner_m": 0.005,
+    "inner_center_m": [
+      0.0,
+      -0.00525
+    ],
+    "h_gap_m": 0.0022500000000000003,
+    "L_z_m": 0.002025,
+    "n_poly": 120,
+    "scraper": {
+      "outer_tip": [
+        -0.010825317547305485,
+        -0.0062499999999999995
+      ],
+      "outer_back_center": [
+        -0.010915904213091366,
+        -0.006588074039201174
+      ],
+      "inner_tip": [
+        -0.010307679457100443,
+        -0.004318148347421863
+      ],
+      "u": [
+        0.25881904510252074,
+        0.9659258262890683
+      ],
+      "v": [
+        -0.9659258262890683,
+        0.25881904510252074
+      ],
+      "corners_ccw": [
+        [
+          -0.010722719047833553,
+          -0.006639837848221678
+        ],
+        [
+          -0.01011449429184263,
+          -0.004369912156442367
+        ],
+        [
+          -0.010500864622358256,
+          -0.004266384538401359
+        ],
+        [
+          -0.01110908937834918,
+          -0.00653631023018067
+        ]
+      ],
+      "centerline_penetration_m": 0.0013243720113511014,
+      "centerline_inner_clearance_m": 0.005349715130994818,
+      "closest_corner_inner_clearance_m": 0.0051527114305536656,
+      "min_outer_corner_radius_m": 0.01261206368638573,
+      "max_corner_radius_m": 0.012889345144006154,
+      "outer_protrusion_beyond_Rc_m": 0.0003893451440061535,
+      "max_abs_xy_m": 0.01110908937834918
+    }
+  },
+  "cohesion": {
+    "U": {
+      "matrix_J_m3": [
+        [
+          184467.64213330427,
+          221774.9334093755,
+          89277.67813652514
+        ],
+        [
+          221774.9334093755,
+          281484.908346923,
+          120542.46380776269
+        ],
+        [
+          89277.67813652514,
+          120542.46380776269,
+          0.0
+        ]
+      ],
+      "coh_set": "U",
+      "bo_g": 21.244,
+      "gamma_rel": {
+        "AM_P": 0.1,
+        "SE": 1.0,
+        "WALL": 0.00256
+      },
+      "max_static_overlap_over_r": 7.285263816248965e-05,
+      "pair_overlaps": {
+        "AM_P-AM_P": 1.2352011646321253e-06,
+        "AM_P-SE": 2.924071184688905e-05,
+        "AM_P-WALL": 4.0835228004305366e-07,
+        "SE-SE": 7.285263816248965e-05,
+        "SE-WALL": 8.607565125635264e-06
+      }
+    },
+    "C": {
+      "matrix_J_m3": [
+        [
+          397423.48740037787,
+          325521.0848352146,
+          131041.71058379044
+        ],
+        [
+          325521.0848352146,
+          281484.908346923,
+          120542.46380776269
+        ],
+        [
+          131041.71058379044,
+          120542.46380776269,
+          0.0
+        ]
+      ],
+      "coh_set": "C",
+      "bo_g": 21.244,
+      "gamma_rel": {
+        "AM_P": 1.0,
+        "SE": 1.0,
+        "WALL": 0.00256
+      },
+      "max_static_overlap_over_r": 7.285263816248965e-05,
+      "pair_overlaps": {
+        "AM_P-AM_P": 5.733295933021972e-06,
+        "AM_P-SE": 6.299720396416403e-05,
+        "AM_P-WALL": 8.797683178783694e-07,
+        "SE-SE": 7.285263816248965e-05,
+        "SE-WALL": 8.607565125635264e-06
+      }
+    },
+    "N0": {
+      "matrix_J_m3": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "coh_set": "N0",
+      "max_static_overlap_over_r": 0.0,
+      "pair_overlaps": {}
+    }
+  },
+  "schedule": {
+    "dt_literal": "1.411e-07",
+    "dt_s": 1.411e-07,
+    "total_steps": 3540000,
+    "half_steps": 1770000,
+    "t_phys_s": 0.49949400000000005,
+    "ave_every": 100,
+    "snap_every": 35400,
+    "burst_starts": [
+      1947000,
+      2301000,
+      2655000,
+      3009000,
+      3363000
+    ],
+    "burst_len": 1000,
+    "burst_every": 5,
+    "dry_1k_steps": 1000,
+    "dry_10k_steps": 10000,
+    "dry_wallclock_limit_h": 36.0,
+    "dry_min_sps": 27.314814814814813,
+    "prod_wallclock_limit_h": 48.0
+  },
+  "common_files": {
+    "Chamber.stl": "6d23bc8ceeb85bf1dcf22d3ebcd3aa274231cc94c1d61178383bcf8c1a898ac1",
+    "InnerPiece.stl": "27a8be5710deddef269357c044895bd03beb92a71dd0b92f194a1bbf9265b588",
+    "Scraper.stl": "30dc15d807fe3c3c61ba56c9f063fcecd368bb2bb6af887cffc3e9946beca057",
+    "init_s1a_N54328_seed32452843_rpm1000.data": "b0870832c9aaa681b5c971c7119803af89046e42266c9d67d95b9e421c9d322f",
+    "init_s1a_N54328_seed32452843_rpm2000.data": "3b721e1b13d698b663b2791bfcc74dec4a2840c517a4b96292e23134e9e21550"
+  },
+  "init_stats": {
+    "n_am": 226,
+    "n_se": 54102,
+    "n_total": 54328,
+    "am_candidate_pool": 568,
+    "se_candidate_pool": 82644,
+    "seed": 32452843,
+    "total_mass_g": 0.3388703353301404,
+    "se_wt_pct": 9.99423981625805,
+    "phi_free_pct": 10.004845714285711,
+    "min_am_y_m": 0.0007661086930376415,
+    "max_se_y_m": -0.00027112956489727875,
+    "min_am_se_surface_gap_m": 0.0005872382579349202,
+    "min_am_am_center_dist_m": 0.0008668347210476708,
+    "min_se_se_center_dist_m": 0.00014498052650402407,
+    "am_wall_surface_gaps_m": {
+      "Chamber": 0.0005162087990539634,
+      "InnerPiece": 0.0006290358428663011,
+      "Scraper": 0.0046496836975094755
+    },
+    "se_wall_surface_gaps_m": {
+      "Chamber": 4.628501662194338e-05,
+      "InnerPiece": 4.585536420590668e-05,
+      "Scraper": 5.322782135309162e-05
+    },
+    "initial_am_se_contacts": 0,
+    "initial_se_se_overlaps": 0,
+    "max_init_speed_m_s": 0.049999949999999994,
+    "net_linear_momentum_kg_m_s": [
+      -8.734780271095278e-23,
+      -8.54266609303931e-23,
+      2.893524516901276e-22
+    ],
+    "init_swirl_frac": 0.5
+  },
+  "arms": {
+    "S1A-0": {
+      "kind": "dry",
+      "rpm": 2000,
+      "coh_set": "C",
+      "steps": 10000,
+      "desc": "Dry gate (2000 rpm, C, 1k + 10k cohesive contact/throughput/disk probe)",
+      "froude": 55.89310454801991,
+      "deck_1k_rel": "S1A-0/in.s1a_1k",
+      "deck_1k_sha256": "8a3d4482d7edc00078765a5eb027126cbdb18e05aa889cf2a7dd76f1a745affb",
+      "deck_10k_rel": "S1A-0/in.s1a_10k",
+      "deck_10k_sha256": "d74c8b1fc27bebd00988837548ec318b0aff95c4f5f341e483ef4c711f473121"
+    },
+    "S1A-1": {
+      "kind": "prod",
+      "rpm": 1000,
+      "coh_set": "U",
+      "steps": 3540000,
+      "desc": "Core 2x2 low-speed uncoated baseline (1000 rpm, U, Bo_g=21.244)",
+      "froude": 13.973276137004978,
+      "deck_rel": "S1A-1/in.s1a",
+      "deck_sha256": "6487d61f497abb0b6110c15f5b3cf57c07d81e80a14d10687e1c83575172f70b"
+    },
+    "S1A-2": {
+      "kind": "prod",
+      "rpm": 1000,
+      "coh_set": "C",
+      "steps": 3540000,
+      "desc": "Core 2x2 low-speed cohesive contrast (1000 rpm, C, Bo_g=21.244)",
+      "froude": 13.973276137004978,
+      "deck_rel": "S1A-2/in.s1a",
+      "deck_sha256": "57863720e0525300d0efcfa973738a95acbfe09790c398ea5d9875edf1e15371"
+    },
+    "S1A-3": {
+      "kind": "prod",
+      "rpm": 2000,
+      "coh_set": "U",
+      "steps": 3540000,
+      "desc": "Core 2x2 high-speed uncoated baseline (2000 rpm, U, Bo_g=21.244)",
+      "froude": 55.89310454801991,
+      "deck_rel": "S1A-3/in.s1a",
+      "deck_sha256": "cde94622c2b83e64d708b3b8988cd42f735ff0e30dd53c3629914868a53bc588"
+    },
+    "S1A-4": {
+      "kind": "prod",
+      "rpm": 2000,
+      "coh_set": "C",
+      "steps": 3540000,
+      "desc": "Core 2x2 high-speed cohesive primary target (2000 rpm, C, Bo_g=21.244)",
+      "froude": 55.89310454801991,
+      "deck_rel": "S1A-4/in.s1a",
+      "deck_sha256": "8ab079ecb7a23e7687bb02c8027841c0565bcadf67ceddb54fd62de93c490fe6"
+    },
+    "S1A-5": {
+      "kind": "prod",
+      "rpm": 2000,
+      "coh_set": "N0",
+      "steps": 3540000,
+      "desc": "Null cohesionless 2-phase control (2000 rpm, N0, Bo_g=0)",
+      "froude": 55.89310454801991,
+      "deck_rel": "S1A-5/in.s1a",
+      "deck_sha256": "ddb582b6c05d5f4eac905c5ae4c38e9ae46b9e86884abca58ccc539306cf3f3c"
+    }
+  }
+}

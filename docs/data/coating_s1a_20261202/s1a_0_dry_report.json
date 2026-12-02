@@ -1,0 +1,160 @@
+{
+  "mode": "dry",
+  "disposition": "S1A_0_DRY_PASS",
+  "rule_row": 0,
+  "recommended_np": 10,
+  "D1-T3": true,
+  "disk_free_bytes": 860840443904,
+  "runs": {
+    "np4": {
+      "rc_1k": 0,
+      "elapsed_1k_s": 16.122,
+      "rc_10k": 0,
+      "elapsed_10k_s": 126.013,
+      "sps_10k": 79.35689174926397,
+      "projected_h_per_arm": 12.391278333333332,
+      "measured_1win_burst_bytes": 1525111669,
+      "projected_gb_per_arm": 8.391557354,
+      "projected_gb_5arms": 41.95778677,
+      "disk_free_gb": 860.840443904,
+      "burst_10k": {
+        "samples_seen": 201,
+        "samples_expected": 201,
+        "pw_col_count": 16,
+        "pw16_layout": "ft_before_delta",
+        "has_ft_cols": true,
+        "pp_positive_rows": 41894,
+        "pw_positive_rows": 19702,
+        "pp_delta_max_diff_m": 4.999667299095925e-13,
+        "pw_delta_max_diff_m": 4.9874866424547986e-08,
+        "pw_orth_max": 5.991178637025814e-06,
+        "mesh_id_wall_counts": {
+          "0": {
+            "Chamber": 11968
+          },
+          "1": {
+            "InnerPiece": 3934
+          },
+          "2": {
+            "Scraper": 3800
+          }
+        },
+        "births_se_am_zone": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "births_se_se_zone": {
+          "1": 527,
+          "2": 2324,
+          "3": 1556,
+          "4": 55
+        },
+        "births_se_wall_zone": {
+          "1": 322,
+          "2": 557,
+          "3": 612,
+          "4": 22
+        },
+        "births_pinch_zone": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "births_pinch_unique_se": 0,
+        "pinch_right_censored": 0,
+        "se_se_right_censored": 216,
+        "se_am_right_censored": 0,
+        "inner_fn_loc_sum": 0.07275989466433853,
+        "inner_ft_loc_sum": 0.037002822240428127,
+        "inner_fn_ft_loc": 1.966333654000136,
+        "inner_fn_ft_status": "OK"
+      },
+      "gates": {
+        "D1-T1": true,
+        "D1-T2": true,
+        "D1-T3": true,
+        "D1-T4": true,
+        "D1-T4_time": true,
+        "D1-T4_disk": true
+      }
+    },
+    "np10": {
+      "rc_1k": 0,
+      "elapsed_1k_s": 10.836,
+      "rc_10k": 0,
+      "elapsed_10k_s": 82.053,
+      "sps_10k": 121.87244829561381,
+      "projected_h_per_arm": 8.068545,
+      "measured_1win_burst_bytes": 1525110230,
+      "projected_gb_per_arm": 8.391549688,
+      "projected_gb_5arms": 41.95774844,
+      "disk_free_gb": 860.840443904,
+      "burst_10k": {
+        "samples_seen": 201,
+        "samples_expected": 201,
+        "pw_col_count": 16,
+        "pw16_layout": "ft_before_delta",
+        "has_ft_cols": true,
+        "pp_positive_rows": 41865,
+        "pw_positive_rows": 19719,
+        "pp_delta_max_diff_m": 4.999226744819261e-13,
+        "pw_delta_max_diff_m": 4.9874866424547986e-08,
+        "pw_orth_max": 5.991178637025814e-06,
+        "mesh_id_wall_counts": {
+          "0": {
+            "Chamber": 11968
+          },
+          "1": {
+            "InnerPiece": 3934
+          },
+          "2": {
+            "Scraper": 3817
+          }
+        },
+        "births_se_am_zone": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "births_se_se_zone": {
+          "1": 527,
+          "2": 2325,
+          "3": 1556,
+          "4": 55
+        },
+        "births_se_wall_zone": {
+          "1": 322,
+          "2": 556,
+          "3": 612,
+          "4": 22
+        },
+        "births_pinch_zone": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0
+        },
+        "births_pinch_unique_se": 0,
+        "pinch_right_censored": 0,
+        "se_se_right_censored": 217,
+        "se_am_right_censored": 0,
+        "inner_fn_loc_sum": 0.07275989466433853,
+        "inner_ft_loc_sum": 0.037002822240428127,
+        "inner_fn_ft_loc": 1.966333654000136,
+        "inner_fn_ft_status": "OK"
+      },
+      "gates": {
+        "D1-T1": true,
+        "D1-T2": true,
+        "D1-T3": true,
+        "D1-T4": true,
+        "D1-T4_time": true,
+        "D1-T4_disk": true
+      }
+    }
+  }
+}
