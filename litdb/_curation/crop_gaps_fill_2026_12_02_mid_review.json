@@ -1,0 +1,67 @@
+{
+ "generated": "2026-12-02 20:40",
+ "about": "빠진 그림 ② (덩어리 가운데 캡션 · doc_page_blocks · 415576237 · withdrawn 막이 bf57aaccf) — lab 회귀 · 진단 · 미리보기 · 적용 8 장의 판정 (사람이 PNG 를 다 열어 봄)",
+ "report": {
+  "regress": "litdb/_curation/crop_gaps_mid_regress_2026_12_02.json",
+  "why_gaps": "litdb/_curation/crop_gaps_why_2026_12_02_mid.json",
+  "fill_preview": "litdb/_curation/crop_gaps_fill_2026_12_02_mid_preview.json",
+  "fill_apply": "litdb/_curation/crop_gaps_fill_2026_12_02_mid.json",
+  "lab_commits": [
+   "a5b7dc0e4 (회귀 · 진단 · 미리보기)",
+   "23ca8ce61 (적용 8 키 · 6 편)"
+  ]
+ },
+ "regress_summary": "57 편 · 오류 0 · 크롭 옛 796 → 새 810 · 더함 14 (빠진 키 11) · 잃음 0 · 좌표 바뀜 6 · 나눔 21 · 안 나눔 20 (key_has_caption 14 · prose_wrap 5 · weak_head 1)",
+ "seen": [
+  "huang2025_dem_lbm_heat_conduction_composite_cathode/fig_13.png",
+  "kim2026_charge_engineered_cnf_binder/fig_S7.png",
+  "lischka2025_dem_eirich_intensive_mixer_dry_mixing/fig_1.png",
+  "nadeem2023_gnn_mixing_index/fig_4.png",
+  "patil1987_self_doped_conducting_polymers/fig_5.png",
+  "thorntonning1998_adhesive_elastoplastic_contact/fig_1.png (자르기 전 · 뒤)",
+  "thorntonning1998_adhesive_elastoplastic_contact/fig_2.png (자르기 전 · 뒤)",
+  "thorntonning1998_adhesive_elastoplastic_contact/fig_8.png (자르기 전 · 뒤)"
+ ],
+ "summary": {
+  "applied": 8,
+  "ok": 4,
+  "ok_trimmed": 3,
+  "wrong": 1,
+  "ok_keys": [
+   "huang2025 f13",
+   "kim2026 fS7",
+   "lischka2025 f1",
+   "nadeem2023 f4"
+  ],
+  "ok_trimmed_keys": [
+   "thorntonning1998 f1",
+   "thorntonning1998 f2",
+   "thorntonning1998 f8"
+  ],
+  "wrong_keys": [
+   "patil1987 f5"
+  ]
+ },
+ "verdicts": {
+  "huang2025 f13": "맞음 — MPR 예측 대 시뮬레이션 k_eff 산점도 + R²=1 선 · 축 · 범례 다 있음",
+  "kim2026 fS7": "맞음 — PVDF · c-CNF LSV 곡선 (캡션 그대로)",
+  "lischka2025 f1": "맞음 — Eirich EL1.0 혼합기 스케치 (mixing tool · rotating vessel wall · wall scraper)",
+  "nadeem2023 f4": "맞음 — Lacey 지수 부분 표본 1–4 나눔 (두 원)",
+  "patil1987 f5": "틀림 (잘림) — 그래프 아래 30 % 만 (위 곡선 · 세로축 이름 빠짐 · 높이 68 pt) → 뺌 (withdrawn)",
+  "thorntonning1998 f1": "그림 맞음 · 너무 넓음 — 스캔본이라 쪽 전체가 그림으로 읽혀 왼쪽 단 본문 · 식 (6)–(7) 이 같이 잘렸다 → 왼쪽 1327 px · 위 40 px 잘라냄 (recrop)",
+  "thorntonning1998 f2": "그림 맞음 · 너무 넓음 — 왼쪽 단 식 (12)–(13) + 그림 위 식 (19) · 본문 한 줄 → 왼쪽 1327 px · 위 199 px 잘라냄 · 맨 아래 α 꼬리표는 원래 크롭 끝에 걸쳐 살짝 잘림",
+  "thorntonning1998 f8": "그림 맞음 · 너무 넓음 — 왼쪽 단 식 (72)–(76) → 왼쪽 1337 px · 위 143 px 잘라냄 · x 축 이름은 원래 크롭 끝에 걸쳐 반쯤 잘림"
+ },
+ "actions": "한 번 쓰는 스크립트 (저장소 밖) — patil1987 f5 행 · PNG 빼고 figures.json withdrawn 에 기록 (PNG sha256 · 사유) · thornton 셋은 PNG 를 같은 300 dpi 렌더의 부분으로 자르고 bbox · w · h · px · blank · recrop 을 고침 · extract_figures._dump_like 로 같은 꼴 · _sources.json 다시 씀",
+ "preview_notes": {
+  "withdrawn_guard": "미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 '더할 것' 으로 냈다 → --fill_gaps 에 withdrawn 막이 (bf57aaccf) · 적용 때 withdrawn 4 (zaby fS2 · fS17 · luo2022 fS2 · nisar2024 f5) 가 건너뛰어졌다",
+  "overlap": "huang2022 f2 (기존 f1 과 62 %) · sakuda2013 f5 (기존 f4 와 94 %) · zaby2026 f5 (기존 f6 과 88 %) — 셋 다 회귀의 '좌표 바뀜' 짝이다: 나란히 놓인 두 그림의 캡션이 한 덩어리라 옛 판이 두 그림을 쪽 폭 한 크롭으로 잘랐던 꼴로 보인다 (새 판은 반쪽씩) · 그림을 봐야 안다"
+ },
+ "follow_ups": [
+  "나란히 놓인 두 그림 다시 자르기 판정 — huang2022 f1 ↔ f2 · sakuda2013 f4 ↔ f5 · zaby2026 f6 ↔ f5 · pranami2015 fS5 · fS9 · fS13 (↔ fS6 · fS10 · fS14) — lab 에서 옛 · 새 크롭을 나란히 렌더해 본 뒤 기존 행을 새 판으로 바꾸고 (recrop) 막힌 키를 더한다",
+  "prose_wrap 으로 안 나눈 빠진 키 셋 — kahle2020 f7 · f13 ('Fig. 7' 머리만 있는 줄 · 앞 줄이 본문 꼴) · jadidi2023 f3 (순서도 글 뒤) · 앞 줄 글을 보고 막이가 맞았는지 가른다 (mid_split 기록에 앞 줄 글이 없다 — 필요하면 기록에 더함)",
+  "나눴지만 안 잘린 빠진 키 — patil1987 f1 · f4 · storakers1997 f5 · f7 (스캔본 · 영역 없음 · 거의 백지) · clausnitzer2024 fS5 (그래픽 없음) — ⑤ (crop_no_region · crop_no_graphics) 와 같이",
+  "patil1987 f5 진짜 그림 전체 · thornton f2 · f8 아래 끝 꼬리표 — 손 크롭 (PDF 가 있는 lab)",
+  "① 에서 남은 것 그대로: zaby2026 S2 · S4 · S17 · nisar2024 그림 5 · luo2022 S2 진짜 그래픽"
+ ]
+}

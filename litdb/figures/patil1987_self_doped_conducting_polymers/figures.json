@@ -28,27 +28,6 @@
    "blank": 0.985
   },
   {
-   "key": "f5",
-   "kind": "figure",
-   "label": "5",
-   "page": 7,
-   "file": "fig_5.png",
-   "caption": "Fig. 5. In situ absorption spectra of P3-ETSH; the electrolyte was fluoroboric acid- triflouroacetic acid (at a ratio of 3 to 10) at a concentration of about 0.2 M in aceto- nitrile. The series of spectra were taken with the cell charged to successively higher open circuit voltages. In this case, the polymer was abserved to dope spontaneously in the strongly acidic electrolyte solution (see text).",
-   "rotated_deg": 0,
-   "bbox": [
-    0.0,
-    227.5,
-    468.0,
-    295.8
-   ],
-   "w": 1950,
-   "h": 285,
-   "dpi": 300,
-   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
-   "blank": 0.97,
-   "gap_fill": "2026-12-02 --fill_gaps"
-  },
-  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -81,6 +60,26 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "f5",
+   "file": "fig_5.png",
+   "page": 7,
+   "bbox": [
+    0.0,
+    227.5,
+    468.0,
+    295.8
+   ],
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "caption": "Fig. 5. In situ absorption spectra of P3-ETSH; the electrolyte was fluoroboric acid- triflouroacetic acid (at a ratio of",
+   "png_sha256": "e781bde9f1d8a8dc2987d611289a2b6fa79584667f518fe44661bb7d930cf926",
+   "date": "2026-12-02",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json",
+   "added_by": "--fill_gaps 2026-12-02 (②)",
+   "why": "그림 5 그래프의 아래 30 % 만 (위 곡선 · 세로축 이름 · 위쪽 전압 꼬리표가 잘렸다 · 높이 68 pt) — 스캔본이라 캡션 위 영역이 그림 안 OCR 글줄에서 멈췄다 · 진짜 그림 5 전체는 아직 안 잘렸다 (손 크롭 · PDF 가 있는 lab)"
   }
  ]
 }
