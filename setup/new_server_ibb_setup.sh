@@ -122,8 +122,12 @@ echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_ver
 CURL=$(command -v curl) || { echo "STOP: curl 없음"; exit 1; }   # ibb 의 curl · wget 은 anaconda3 경로 — 경로를 빼기 전에 잡아 둔다
 PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE 'conda|miniforge|mamba|/envs/' | paste -sd: -)"; export PATH
 unset CFLAGS CPPFLAGS CXXFLAGS FFLAGS FCFLAGS LDFLAGS
+# ⚠ 12-02 실측 (잡 381096): GPU 노드에 /usr/bin/g++ 가 없다 (gcc 8.5 · gfortran · make 만) → OpenHPC 모듈 gnu12 (12.2 · gcc · g++ · gfortran)
+#   NVHPC 설치가 이 gcc 를 localrc 에 박는다 — 실행 잡 (bench.sbatch) 과 qegpu() 도 같은 모듈을 부른다 (libstdc++ 판)
+type module >/dev/null 2>&1 || source /etc/profile.d/lmod.sh 2>/dev/null || source /opt/ohpc/admin/lmod/lmod/init/bash 2>/dev/null
+module load gnu12/12.2.0 || { echo "STOP: module load gnu12 실패"; exit 1; }
 for c in gcc g++ gfortran make; do printf '%-9s %s\n' $c "$(command -v $c || echo 없음)"; done; gcc --version | head -1
-command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null || { echo "STOP: conda 밖 gcc · g++ · make 가 없다 (module avail gnu 로 찾아 module load 뒤 다시)"; exit 1; }
+command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null || { echo "STOP: gnu12 를 불렀는데도 gcc · g++ · make 중 없는 것이 있다"; exit 1; }
 NVROOT=$HOME/apps/nvhpc; NV=$NVROOT/Linux_x86_64/24.11; F=nvhpc_2024_2411_Linux_x86_64_cuda_12.6.tar.gz
 if [ -x "$NV/compilers/bin/nvfortran" ] && [ ! -f "$NV/compilers/bin/.ibb_localrc_done" ]; then   # gabia 에서 옮겨 온 트리 — 이 노드의 gcc 로 localrc 를 다시 만든다 (esp 5.3 · 안 하면 gabia 의 gcc-13 경로를 잡는다)
   GF=$(command -v gfortran || true)
@@ -160,7 +164,7 @@ export HF_HUB_OFFLINE=1
 export NVVER="24.11" NV="$HOME/apps/nvhpc/Linux_x86_64/24.11"
 export QEGPU="$HOME/apps/qe-7.4.1-gpu/bin"
 # qegpu: 이 셸만 GPU-QE 런타임으로 — MPI · 라이브러리는 ldd 로 pw.x 에게 묻는다 (tools/lib/qe_gpu_runtime.sh · 못 읽으면 멈춘다)
-qegpu() { conda deactivate 2>/dev/null; . "$HOME/work/Yonghoon-DEM-DFT/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$QEGPU/pw.x" && export OMP_NUM_THREADS=1 && echo "GPU-QE: mpirun=$QE_GPU_MPIRUN"; }
+qegpu() { conda deactivate 2>/dev/null; module load gnu12/12.2.0 2>/dev/null; . "$HOME/work/Yonghoon-DEM-DFT/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$QEGPU/pw.x" && export OMP_NUM_THREADS=1 && echo "GPU-QE: mpirun=$QE_GPU_MPIRUN"; }
 # ===== end ibb DFT/ML environment =====
 EOF
 tail -3 ~/.bashrc
@@ -200,6 +204,8 @@ print(json.dumps({"machine": "ibb", "gpu_driver": smi, "pw_x_sha256": sha('~/app
                   "uma_pip_list_sha256": hashlib.sha256(lst.encode()).hexdigest(), "versions": v, "python": sys.version.split()[0]}, ensure_ascii=False))
 PY
 fi
+type module >/dev/null 2>&1 || source /etc/profile.d/lmod.sh 2>/dev/null || source /opt/ohpc/admin/lmod/lmod/init/bash 2>/dev/null
+module load gnu12/12.2.0 2>/dev/null   # 빌드와 같은 C++ 런타임 (libstdc++)
 source "$REPO/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$PW" || exit 2
 export OMP_NUM_THREADS=1
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l 5 > gpumem.csv 2>/dev/null & SMI=$!
