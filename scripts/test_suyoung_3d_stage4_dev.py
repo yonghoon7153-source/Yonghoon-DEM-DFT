@@ -72,6 +72,34 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         est = s3d.estimate_vram_bytes(200, 200, 126, 2_000_000, n_fields=1, fp_bytes=4)
         self.assertLess(est["total_est_gb"], 2.0)
 
+    def test_quasistatic_v_wall_caps_both_cp_and_cs(self):
+        for e_gpa, nu in ((1.53, 0.49), (22.06, 0.36)):
+            cfl = s3d.compute_cfl_dt_3d(e_gpa, nu, dx=1.0 / 200.0)
+            vw = s3d.compute_quasistatic_v_wall(cfl["c_p"], cfl["c_s"], platen_mach=0.01, max_v_over_cs=0.04)
+            self.assertLessEqual(vw["v_over_cp"], 0.01 + 1e-12)
+            self.assertLessEqual(vw["v_over_cs"], 0.04 + 1e-12)
+            self.assertGreater(vw["v_wall"], 0.0)
+
+    def test_floor_padding_clears_unilateral_floor_and_preserves_mass(self):
+        pk = s3d.generate_loose_3d_sphere_packing(8.0, 8.0, 6.0, d_se_um=1.0, target_phi=0.45, seed=11)
+        pts0, pv0, _, m0 = s3d.seed_3d_spheres_points(pk["centers_um"], pk["radii_um"], 8.0, 8.0, 6.0, 8, z_floor_pad_dx=0.0)
+        pts1, pv1, _, m1 = s3d.seed_3d_spheres_points(pk["centers_um"], pk["radii_um"], 8.0, 8.0, 6.0, 8, z_floor_pad_dx=1.5)
+        self.assertEqual(len(pts0), len(pts1))
+        self.assertEqual(m0, m1)
+        self.assertAlmostEqual(float(pv0), float(pv1), places=12)
+        dx = 1.0 / (8.0 * 8.0)
+        self.assertGreaterEqual(float(np.min(pts1[:, 2])), 1.5 * dx - 1e-6)
+
+    def test_real_load_u4_verdict_rejects_vacuous_zero_load(self):
+        vac = s3d.evaluate_real_load_u4_verdict(False, 0.0, 0.30, 0, 0, 0.0)
+        self.assertFalse(vac["u4_real_load_verified"])
+        neg = s3d.evaluate_real_load_u4_verdict(True, 0.32, 0.30, 1, 0, -0.01)
+        self.assertFalse(neg["u4_real_load_verified"])
+        nan = s3d.evaluate_real_load_u4_verdict(True, 0.32, 0.30, 0, 1, 0.0)
+        self.assertFalse(nan["u4_real_load_verified"])
+        ok = s3d.evaluate_real_load_u4_verdict(True, 0.315, 0.30, 0, 0, 0.0)
+        self.assertTrue(ok["u4_real_load_verified"])
+
 
 if __name__ == "__main__":
     unittest.main()
