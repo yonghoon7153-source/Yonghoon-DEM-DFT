@@ -298,21 +298,50 @@ class TestStepA1UnitAndWiring(unittest.TestCase):
         })
         self.assertEqual(ev_nan["decision"], "TECHNICAL_INCOMPLETE")
 
+        # NSQ-SU-04 residual: C2 trace containing [0.010, NaN] must return TECHNICAL_INCOMPLETE, NOT U7_PASS!
+        hdr = "step,phase,push_disp,f_pair_n_MPa,p_band_MPa\n"
+        c2_nan_trace = (hdr + "1,PUSH,0.010,0.010,0.010\n2,PUSH,0.020,nan,nan\n").encode("ascii")
+        c2_nan_arm = dict(arm(-0.12, None), n_load=0, n_push=2, steps_done=2, trace_bytes=c2_nan_trace)
+        ev_c2_nan = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, 0.030), ("F2", 16): arm(0.0, 0.031),
+            ("C2", 12): c2_nan_arm, ("C2", 16): arm(-0.12, None),
+        })
+        self.assertEqual(ev_c2_nan["decision"], "TECHNICAL_INCOMPLETE")
+
+        # NSQ-SU-04 residual: truncated 1-row F2/16 trace must return TECHNICAL_INCOMPLETE, NOT U7_PASS!
+        f2_trunc_trace = (hdr + "1,PUSH,0.045,0.001,0.001\n").encode("ascii")
+        f2_trunc_arm = dict(arm(0.0, 0.045), n_load=0, n_push=10, steps_done=1, trace_bytes=f2_trunc_trace)
+        ev_f2_trunc = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, 0.044), ("F2", 16): f2_trunc_arm,
+            ("C2", 12): arm(-0.12, None), ("C2", 16): arm(-0.12, None),
+        })
+        self.assertEqual(ev_f2_trunc["decision"], "TECHNICAL_INCOMPLETE")
+
     def test_u7_s_rel_guards_sustained_tension_and_nan(self):
         # P3-S5-01 (CE-S4): sustained negative tension must NOT trigger false release
-        hdr = "phase,push_disp,f_pair_n_MPa,p_band_MPa\n"
-        ten_csv = (hdr + "PUSH,0.01,-0.10,-0.10\nPUSH,0.02,-0.12,-0.12\nPUSH,0.03,-0.15,-0.15\n").encode("ascii")
-        self.assertIsNone(s1._compute_u7_s_rel_from_bytes(ten_csv, "C2"))
+        hdr = "step,phase,push_disp,f_pair_n_MPa,p_band_MPa\n"
+        ten_csv = (hdr + "1,PUSH,0.01,-0.10,-0.10\n2,PUSH,0.02,-0.12,-0.12\n3,PUSH,0.03,-0.15,-0.15\n").encode("ascii")
+        info_c2 = s1._inspect_u7_trace_bytes(ten_csv, "C2", expected_n_push=3, expected_n_load=0)
+        self.assertTrue(info_c2["valid"])
+        self.assertIsNone(info_c2["s_rel"])
         self.assertIsNone(s1._compute_u7_s_rel_from_bytes(ten_csv, "S"))
-        # NSQ-SU-04: NaN after positive stress must NOT trigger false release
-        nan_csv = (hdr + "PUSH,0.01,0.010,0.010\nPUSH,0.02,nan,nan\n").encode("ascii")
+        # NSQ-SU-04: NaN after positive stress must report valid=False (distinguished from valid non-release!)
+        nan_csv = (hdr + "1,PUSH,0.01,0.010,0.010\n2,PUSH,0.02,nan,nan\n").encode("ascii")
+        info_nan = s1._inspect_u7_trace_bytes(nan_csv, "C2", expected_n_push=2, expected_n_load=0)
+        self.assertFalse(info_nan["valid"])
+        self.assertEqual(info_nan["reason"], "non_finite_push_value")
         self.assertIsNone(s1._compute_u7_s_rel_from_bytes(nan_csv, "F2"))
+        # NSQ-SU-04: non-contiguous step or truncated row count rejected
+        gap_csv = (hdr + "1,PUSH,0.01,0.050,0.050\n3,PUSH,0.02,0.001,0.001\n").encode("ascii")
+        self.assertFalse(s1._inspect_u7_trace_bytes(gap_csv, "F2")["valid"])
         # Normal sustained release (|val| <= 0.008) still works identically
-        ok_csv = (hdr + "PUSH,0.01,0.050,0.050\nPUSH,0.02,0.005,0.005\nPUSH,0.03,0.000,0.000\n").encode("ascii")
-        self.assertAlmostEqual(s1._compute_u7_s_rel_from_bytes(ok_csv, "F2"), 0.02, places=12)
+        ok_csv = (hdr + "1,PUSH,0.01,0.050,0.050\n2,PUSH,0.02,0.005,0.005\n3,PUSH,0.03,0.000,0.000\n").encode("ascii")
+        info_ok = s1._inspect_u7_trace_bytes(ok_csv, "F2", expected_n_push=3, expected_n_load=0)
+        self.assertTrue(info_ok["valid"])
+        self.assertAlmostEqual(info_ok["s_rel"], 0.02, places=12)
 
     def test_a1a_evaluator_requires_q13_file_and_points(self):
-        # NSQ-SU-04: missing Q13 summary must yield q13_loading_identity_ok=False & TECHNICAL_INCOMPLETE
+        # NSQ-SU-04: missing Q13 summary, missing Q13 target, zero ref, missing F2/16, missing C2/24
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             arm_dirs = {}
@@ -325,17 +354,65 @@ class TestStepA1UnitAndWiring(unittest.TestCase):
                         w = csv.writer(f)
                         w.writerow(cols)
                         w.writerow([0, 0.0, 0.60, 0.0, 0.78, "INITIAL", 0.0, 0.0, 0.0, 0.0, 0.0] + [0.0] * (len(cols) - 11))
-                        w.writerow([1, 0.01, 0.50, 0.10, 0.95, "LOAD", 0.10, 0.07, 0.07, 1.00, 1.00] + [0.0] * (len(cols) - 11))
-                        w.writerow([2, 0.02, 0.52, 0.002, 0.91, "UNLOAD", 0.08, 0.001, 0.0, 0.02, 0.0] + [0.0] * (len(cols) - 11))
+                        w.writerow([1, 0.01, 0.56, 0.02, 0.84, "LOAD", 0.04, 0.014, 0.014, 0.20, 0.20] + [0.0] * (len(cols) - 11))
+                        w.writerow([2, 0.02, 0.53, 0.06, 0.90, "LOAD", 0.07, 0.042, 0.042, 0.60, 0.60] + [0.0] * (len(cols) - 11))
+                        w.writerow([3, 0.03, 0.50, 0.10, 0.95, "LOAD", 0.10, 0.070, 0.070, 1.00, 1.00] + [0.0] * (len(cols) - 11))
+                        h_sep = 0.53 if c == "F2" else 0.52
+                        w.writerow([4, 0.04, h_sep, 0.002, 0.91, "UNLOAD", 0.08, 0.001, 0.0, 0.02, 0.0] + [0.0] * (len(cols) - 11))
                     (d / "result.json").write_text(json.dumps({
                         "status": "COMPLETE", "arm": {"contact": c, "cells": g},
                         "unloading": {"h_u": 0.50, "bottom_pressure_E_u": 0.10},
                         "last_step_pairs": [],
                     }), encoding="ascii")
                     arm_dirs[(c, g)] = d
+            # 1) Missing Q13 file -> TECHNICAL_INCOMPLETE
             ev = s1.evaluate_a1a_results(arm_dirs, q13_path=root / "nonexistent_q13.json")
             self.assertFalse(ev["q13_loading_identity_ok"])
             self.assertEqual(ev["decision"], "TECHNICAL_INCOMPLETE")
+
+            # Build a valid synthetic Q13 summary matching 0.20 / 0.60 / 1.00 MPa
+            def make_q13(p84=0.20, include_90=True):
+                targets = {}
+                for k, v in (("0.84", p84), ("0.90", 0.60), ("0.95", 1.00)):
+                    if k == "0.90" and not include_90:
+                        continue
+                    pts = [{"pressure_MPa": v}] * 4
+                    targets[k] = {"arms": {"S": {"points_in_grid_order": pts}, "F": {"points_in_grid_order": pts}}}
+                return {"targets": targets}
+
+            # 2) Missing target "0.90" -> TECHNICAL_INCOMPLETE (no KeyError!)
+            q_no90 = root / "q13_no90.json"
+            q_no90.write_text(json.dumps(make_q13(include_90=False)), encoding="ascii")
+            ev_no90 = s1.evaluate_a1a_results(arm_dirs, q13_path=q_no90)
+            self.assertFalse(ev_no90["q13_loading_identity_ok"])
+            self.assertEqual(ev_no90["decision"], "TECHNICAL_INCOMPLETE")
+
+            # 3) Zero Q13 reference -> TECHNICAL_INCOMPLETE (no ZeroDivisionError!)
+            q_zero = root / "q13_zero.json"
+            q_zero.write_text(json.dumps(make_q13(p84=0.0)), encoding="ascii")
+            ev_zero = s1.evaluate_a1a_results(arm_dirs, q13_path=q_zero)
+            self.assertFalse(ev_zero["q13_loading_identity_ok"])
+            self.assertEqual(ev_zero["decision"], "TECHNICAL_INCOMPLETE")
+
+            # 4) Valid Q13, but drop F2/16 -> q13_loading_identity_ok=False & TECHNICAL_INCOMPLETE
+            q_ok = root / "q13_ok.json"
+            q_ok.write_text(json.dumps(make_q13()), encoding="ascii")
+            drop_f2_16 = {k: v for k, v in arm_dirs.items() if k != ("F2", 16)}
+            ev_drop_f = s1.evaluate_a1a_results(drop_f2_16, q13_path=q_ok)
+            self.assertFalse(ev_drop_f["q13_loading_identity_ok"])
+            self.assertEqual(ev_drop_f["decision"], "TECHNICAL_INCOMPLETE")
+
+            # 5) Valid Q13, drop C2/24 -> NOT SLIM_A1A_SF_SEPARATED! Must be PARTIAL_REPORT_ONLY & complete_8_arms=False
+            drop_c2_24 = {k: v for k, v in arm_dirs.items() if k != ("C2", 24)}
+            ev_drop_c = s1.evaluate_a1a_results(drop_c2_24, q13_path=q_ok)
+            self.assertFalse(ev_drop_c["complete_8_arms"])
+            self.assertEqual(ev_drop_c["decision"], "PARTIAL_REPORT_ONLY")
+
+            # 6) Full 8 arms + valid Q13 -> SLIM_A1A_SF_SEPARATED (e_F2=0.06 vs e_S=0.04)
+            ev_full = s1.evaluate_a1a_results(arm_dirs, q13_path=q_ok)
+            self.assertTrue(ev_full["q13_loading_identity_ok"])
+            self.assertTrue(ev_full["complete_8_arms"])
+            self.assertEqual(ev_full["decision"], "SLIM_A1A_SF_SEPARATED")
 
     def test_smoke_c2_bit_identical_to_f2_before_contact_and_u7_u8_wiring(self):
         with tempfile.TemporaryDirectory() as td:

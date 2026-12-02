@@ -1,0 +1,39 @@
+{
+  "cells": 12,
+  "dt": 0.001497578010986372,
+  "elapsed_s": 45.60265054299816,
+  "end_rigid_dx_over_D": 2.190979614199352,
+  "end_rigid_theta_rad": -1.6530994901749356,
+  "end_se_dx_over_D": 1.2455935819692598,
+  "f_hold_MPa": 0.2802748445185478,
+  "grid": 120,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "max_coulomb_excess_MPa": 0.45796716207789956,
+  "max_tension_MPa": 0.08700772024098857,
+  "min_f_am_se_n_MPa": -0.08700772024098857,
+  "mode": "BILATERAL_AM",
+  "monitors": {
+    "max_abs_momentum_residual": 5.421010862427522e-19,
+    "max_floor_penetration": 0.0
+  },
+  "n_load": 1698,
+  "n_push": 13378,
+  "registration": "planA_step2_u7a",
+  "s_rel": null,
+  "schedule_kind": "RUN",
+  "smoke_dummy_f_hold": false,
+  "sources": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "stage3_go": false,
+  "status": "COMPLETE",
+  "steps_done": 15076,
+  "three_dimensional_go": false,
+  "trace_sha256": "ee0a31fd3053c2190d37db72069cdbd4d2cc67b8eea5182ed6f5c6ecfdfd5b08"
+}

@@ -804,9 +804,12 @@ def run_u7_arm(engine, contact, cells, out, s_max_over_d=0.5,
     if math.isinf(push_metrics["min_f_pair_n_MPa"]):
         push_metrics["min_f_pair_n_MPa"] = None
 
-    # Parse sustained release s_rel directly from written trace
+    # Parse sustained release s_rel directly from written trace with full continuity & finiteness checks
     trace_raw = (out / "trace.csv").read_bytes()
-    s_rel = _compute_u7_s_rel_from_bytes(trace_raw, contact)
+    trace_info = _inspect_u7_trace_bytes(
+        trace_raw, contact, expected_n_push=n_push, expected_n_load=n_load
+    )
+    s_rel = trace_info["s_rel"]
 
     result = dict(
         label=LABEL, physics_result=False, registration="planA_step1_u7",
@@ -817,6 +820,8 @@ def run_u7_arm(engine, contact, cells, out, s_max_over_d=0.5,
         smoke_dummy_f_hold=smoke_dummy_f_hold,
         servo_cfg=cfg, x_push0=x_push0, y_band_lo=y_band_lo, anvil_y_cut=anvil_y_cut,
         s_rel=s_rel,
+        u7_trace_valid=trace_info["valid"],
+        u7_trace_error=trace_info["reason"],
         min_f_pair_n_MPa=push_metrics["min_f_pair_n_MPa"],
         max_tension_MPa=None if push_metrics["min_f_pair_n_MPa"] is None else max(0.0, -push_metrics["min_f_pair_n_MPa"]),
         max_coulomb_excess_MPa=push_metrics["max_coulomb_excess_MPa"],
@@ -839,17 +844,66 @@ def run_u7_arm(engine, contact, cells, out, s_max_over_d=0.5,
     return result
 
 
-def _compute_u7_s_rel_from_bytes(raw_csv_bytes, contact):
-    rows = list(csv.DictReader(io.StringIO(raw_csv_bytes.decode("ascii"), newline="")))
-    push_rows = [r for r in rows if r["phase"] == "PUSH"]
+def _is_finite_number(val):
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
+def _inspect_u7_trace_bytes(raw_csv_bytes, contact, expected_n_push=None, expected_n_load=None):
+    """Inspect a U7 trace and distinguish valid release, valid non-release, and technical defects (NSQ-SU-04)."""
+    try:
+        rows = list(csv.DictReader(io.StringIO(raw_csv_bytes.decode("ascii"), newline="")))
+    except Exception as exc:
+        return dict(valid=False, reason=f"decode_error:{exc}", s_rel=None, push_rows=0)
+    push_rows = [r for r in rows if r.get("phase") == "PUSH"]
     if not push_rows:
-        return None
+        return dict(valid=False, reason="empty_push_rows", s_rel=None, push_rows=0)
+    if expected_n_push is not None and len(push_rows) != int(expected_n_push):
+        return dict(
+            valid=False,
+            reason=f"push_row_count_mismatch:{len(push_rows)}!={int(expected_n_push)}",
+            s_rel=None,
+            push_rows=len(push_rows),
+        )
+    # Check contiguous step progression when step column is present
+    if "step" in push_rows[0]:
+        try:
+            steps = [int(r["step"]) for r in push_rows]
+        except (TypeError, ValueError):
+            return dict(valid=False, reason="non_integer_push_step", s_rel=None, push_rows=len(push_rows))
+        if expected_n_load is not None and steps[0] != int(expected_n_load) + 1:
+            return dict(
+                valid=False,
+                reason=f"push_start_step_mismatch:{steps[0]}!={int(expected_n_load) + 1}",
+                s_rel=None,
+                push_rows=len(push_rows),
+            )
+        for i in range(1, len(steps)):
+            if steps[i] != steps[i - 1] + 1:
+                return dict(
+                    valid=False,
+                    reason=f"non_contiguous_push_step:{steps[i - 1]}->{steps[i]}",
+                    s_rel=None,
+                    push_rows=len(push_rows),
+                )
     col = "p_band_MPa" if contact == "S" else "f_pair_n_MPa"
-    vals = [float(r[col]) for r in push_rows]
-    disps = [float(r["push_disp"]) for r in push_rows]
-    # Reject non-finite values anywhere in the PUSH trajectory (NSQ-SU-04)
-    if any((not math.isfinite(v)) or (not math.isfinite(d)) for v, d in zip(vals, disps)):
-        return None
+    vals = []
+    disps = []
+    for r in push_rows:
+        if col not in r or "push_disp" not in r:
+            return dict(valid=False, reason="missing_required_column", s_rel=None, push_rows=len(push_rows))
+        try:
+            v = float(r[col])
+            d = float(r["push_disp"])
+        except (TypeError, ValueError):
+            return dict(valid=False, reason="unparseable_numeric", s_rel=None, push_rows=len(push_rows))
+        if (not math.isfinite(v)) or (not math.isfinite(d)):
+            return dict(valid=False, reason="non_finite_push_value", s_rel=None, push_rows=len(push_rows))
+        vals.append(v)
+        disps.append(d)
+    for i in range(1, len(disps)):
+        if disps[i] < disps[i - 1] - 1e-12:
+            return dict(valid=False, reason="non_monotonic_push_disp", s_rel=None, push_rows=len(push_rows))
+
     # Suffix-max on |normal contact stress| so sustained tension never yields false release (P3-S5-01)
     n = len(vals)
     suffix_abs_max = [0.0] * n
@@ -859,8 +913,15 @@ def _compute_u7_s_rel_from_bytes(raw_csv_bytes, contact):
         suffix_abs_max[i] = cur
     for i in range(n):
         if suffix_abs_max[i] <= THETA_MPA:
-            return disps[i]
-    return None
+            return dict(valid=True, reason=None, s_rel=disps[i], push_rows=n)
+    return dict(valid=True, reason=None, s_rel=None, push_rows=n)
+
+
+def _compute_u7_s_rel_from_bytes(raw_csv_bytes, contact, expected_n_push=None, expected_n_load=None):
+    info = _inspect_u7_trace_bytes(
+        raw_csv_bytes, contact, expected_n_push=expected_n_push, expected_n_load=expected_n_load
+    )
+    return info["s_rel"] if info["valid"] else None
 
 
 def evaluate_u7_results(arms_by_key, d_disk=0.1):
@@ -873,14 +934,61 @@ def evaluate_u7_results(arms_by_key, d_disk=0.1):
     f12, f16 = arms_by_key[("F2", 12)], arms_by_key[("F2", 16)]
     c12, c16 = arms_by_key[("C2", 12)], arms_by_key[("C2", 16)]
 
-    # Guard non-finite required numeric metrics (NSQ-SU-04)
+    # Guard technical trace validity, schedule completion, and finite numeric metrics (NSQ-SU-04)
     for key, arm in ((("F2", 12), f12), (("F2", 16), f16), (("C2", 12), c12), (("C2", 16), c16)):
+        if arm.get("u7_trace_valid") is False:
+            return dict(
+                decision="TECHNICAL_INCOMPLETE",
+                invalid_trace=dict(arm=list(key), reason=arm.get("u7_trace_error", "invalid_trace")),
+            )
+        if "steps_scheduled" in arm and "steps_done" in arm:
+            if arm["steps_done"] != arm["steps_scheduled"]:
+                return dict(
+                    decision="TECHNICAL_INCOMPLETE",
+                    step_count_mismatch=dict(arm=list(key), done=arm["steps_done"], scheduled=arm["steps_scheduled"]),
+                )
+        if "n_load" in arm and "n_push" in arm and "steps_done" in arm:
+            if arm["n_push"] < 2 or arm["steps_done"] != int(arm["n_load"]) + int(arm["n_push"]):
+                return dict(
+                    decision="TECHNICAL_INCOMPLETE",
+                    push_schedule_mismatch=dict(
+                        arm=list(key), n_load=arm["n_load"], n_push=arm["n_push"], steps_done=arm["steps_done"]
+                    ),
+                )
+        trace_bytes = arm.get("trace_bytes")
+        if trace_bytes is None and arm.get("trace_path") is not None:
+            tp = Path(arm["trace_path"])
+            if not tp.is_file():
+                return dict(decision="TECHNICAL_INCOMPLETE", missing_trace=dict(arm=list(key)))
+            trace_bytes = tp.read_bytes()
+        if trace_bytes is not None:
+            tinfo = _inspect_u7_trace_bytes(
+                trace_bytes,
+                key[0],
+                expected_n_push=arm.get("n_push"),
+                expected_n_load=arm.get("n_load"),
+            )
+            if not tinfo["valid"]:
+                return dict(
+                    decision="TECHNICAL_INCOMPLETE",
+                    invalid_trace=dict(arm=list(key), reason=tinfo["reason"]),
+                )
+            if tinfo["s_rel"] != arm.get("s_rel"):
+                if not (
+                    _is_finite_number(tinfo["s_rel"])
+                    and _is_finite_number(arm.get("s_rel"))
+                    and abs(tinfo["s_rel"] - arm["s_rel"]) <= 1e-12
+                ):
+                    return dict(
+                        decision="TECHNICAL_INCOMPLETE",
+                        s_rel_trace_mismatch=dict(arm=list(key), trace_s_rel=tinfo["s_rel"], arm_s_rel=arm.get("s_rel")),
+                    )
         for fld in ("min_f_pair_n_MPa", "max_tension_MPa", "max_coulomb_excess_MPa"):
             val = arm.get(fld)
-            if val is None or not isinstance(val, (int, float)) or not math.isfinite(val):
+            if not _is_finite_number(val):
                 return dict(decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(key), field=fld))
         sr = arm.get("s_rel")
-        if sr is not None and (not isinstance(sr, (int, float)) or not math.isfinite(sr)):
+        if sr is not None and not _is_finite_number(sr):
             return dict(decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(key), field="s_rel"))
 
     # 1. No tension in F2
@@ -1181,36 +1289,78 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
     metrics = {f"{c}_{g}": parse_a1a_arm_metrics(path) for (c, g), path in sorted(arm_dirs_by_key.items())}
     u4_pass_all = all(m["u4_pass"] for m in metrics.values())
 
-    # Cross-check S and F2 loading pressures against Q13 summary.json (NSQ-SU-04: require file & all expected points)
+    # Required arm sets (NSQ-SU-04): lock the full 8-arm set and required Q13 S/F2 16&24 set
+    required_core_arms = {(c, g) for c in ("S", "F2", "C1", "C2") for g in (16, 24)}
+    required_q13_arms = {(c, g) for c in ("S", "F2") for g in (16, 24)}
+    present_keys = set(arm_dirs_by_key.keys())
+    missing_core_arms = sorted(required_core_arms - present_keys)
+    missing_q13_arms = sorted(required_q13_arms - present_keys)
+
+    # Cross-check S and F2 loading pressures against Q13 summary.json (NSQ-SU-04: safe key & denom guards)
     q13_check = {}
     grid_idx_map = {12: 0, 16: 1, 24: 2, 36: 3}
-    expected_q13_arms = [(c, g) for (c, g) in sorted(arm_dirs_by_key) if c in ("S", "F2") and g in grid_idx_map]
+    expected_q13_arms = sorted(
+        required_q13_arms | {(c, g) for (c, g) in present_keys if c in ("S", "F2") and g in grid_idx_map}
+    )
     expected_q13_pts = 3 * len(expected_q13_arms)
     checked_q13_pts = 0
-    if not expected_q13_arms or not Path(q13_path).is_file():
+    q13_error = None
+    if missing_q13_arms:
         q13_ok = False
+        q13_error = f"missing_required_q13_arms:{missing_q13_arms}"
+    elif not Path(q13_path).is_file():
+        q13_ok = False
+        q13_error = "missing_q13_file"
     else:
         q13_ok = True
-        q13 = json.loads(Path(q13_path).read_text(encoding="ascii"))
-        for (contact, cells) in expected_q13_arms:
-            q_arm = "S" if contact == "S" else "F"
-            gidx = grid_idx_map[cells]
-            m = metrics[f"{contact}_{cells}"]
-            diffs = {}
-            for phi_str in ("0.84", "0.90", "0.95"):
-                ref = q13["targets"][phi_str]["arms"][q_arm]["points_in_grid_order"][gidx]["pressure_MPa"]
-                got = m["load_pressures_MPa"][phi_str]
-                rel = None if (got is None or not math.isfinite(got)) else abs(got - ref) / ref
-                diffs[phi_str] = dict(ref_MPa=ref, got_MPa=got, rel_diff=rel)
-                if rel is None or not math.isfinite(rel) or rel > 1e-6:
-                    q13_ok = False
-                else:
-                    checked_q13_pts += 1
-            q13_check[f"{contact}_{cells}"] = diffs
-        if checked_q13_pts != expected_q13_pts:
+        try:
+            q13 = json.loads(Path(q13_path).read_text(encoding="ascii"))
+            if not isinstance(q13, dict):
+                raise ValueError("q13 root is not dict")
+        except Exception as exc:
             q13_ok = False
-    # Also require all loaded arms to be COMPLETE with finite springback when deciding
-    all_complete = all(m.get("status") == "COMPLETE" for m in metrics.values())
+            q13_error = f"q13_parse_error:{exc}"
+            q13 = {}
+        if q13_ok:
+            targets = q13.get("targets")
+            if not isinstance(targets, dict):
+                q13_ok = False
+                q13_error = "missing_q13_targets"
+            else:
+                for (contact, cells) in expected_q13_arms:
+                    q_arm = "S" if contact == "S" else "F"
+                    gidx = grid_idx_map[cells]
+                    m = metrics[f"{contact}_{cells}"]
+                    diffs = {}
+                    for phi_str in ("0.84", "0.90", "0.95"):
+                        ref = None
+                        try:
+                            pts = targets[phi_str]["arms"][q_arm]["points_in_grid_order"]
+                            ref = pts[gidx]["pressure_MPa"]
+                        except (KeyError, IndexError, TypeError):
+                            ref = None
+                        got = m["load_pressures_MPa"].get(phi_str)
+                        if (
+                            not _is_finite_number(ref)
+                            or ref <= 0.0
+                            or not _is_finite_number(got)
+                        ):
+                            rel = None
+                            q13_ok = False
+                            if q13_error is None:
+                                q13_error = f"invalid_q13_point:{contact}_{cells}@{phi_str}"
+                        else:
+                            rel = abs(got - ref) / ref
+                            if not math.isfinite(rel) or rel > 1e-6:
+                                q13_ok = False
+                            else:
+                                checked_q13_pts += 1
+                        diffs[phi_str] = dict(ref_MPa=ref, got_MPa=got, rel_diff=rel)
+                    q13_check[f"{contact}_{cells}"] = diffs
+            if checked_q13_pts != expected_q13_pts:
+                q13_ok = False
+    # Also require all loaded arms to be COMPLETE when deciding
+    all_complete = bool(metrics) and all(m.get("status") == "COMPLETE" for m in metrics.values())
     if not all_complete:
         q13_ok = False
 
@@ -1221,12 +1371,12 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
             e_s = metrics[f"S_{g}"]["e_springback"]
             e_f = metrics[f"F2_{g}"]["e_springback"]
             entry = dict(e_S=e_s, e_F2=e_f,
-                         S_over_F2=(e_s / e_f) if (e_s and e_f and e_s > 0 and e_f > 0) else None)
+                         S_over_F2=(e_s / e_f) if (_is_finite_number(e_s) and _is_finite_number(e_f) and e_s > 0 and e_f > 0) else None)
             for ctrl in ("C1", "C2"):
                 if f"{ctrl}_{g}" in metrics:
                     e_c = metrics[f"{ctrl}_{g}"]["e_springback"]
                     entry[f"e_{ctrl}"] = e_c
-                    entry[f"F2_over_{ctrl}"] = (e_f / e_c) if (e_f and e_c and e_f > 0 and e_c > 0) else None
+                    entry[f"F2_over_{ctrl}"] = (e_f / e_c) if (_is_finite_number(e_f) and _is_finite_number(e_c) and e_f > 0 and e_c > 0) else None
             ratios[str(g)] = entry
 
     drift_16_24 = {}
@@ -1234,12 +1384,15 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
         if f"{c}_16" in metrics and f"{c}_24" in metrics:
             e16 = metrics[f"{c}_16"]["e_springback"]
             e24 = metrics[f"{c}_24"]["e_springback"]
-            drift_16_24[c] = abs(math.log(e24 / e16)) if (e16 and e24 and e16 > 0 and e24 > 0) else None
+            drift_16_24[c] = abs(math.log(e24 / e16)) if (_is_finite_number(e16) and _is_finite_number(e24) and e16 > 0 and e24 > 0) else None
 
-    # Slim decision code (when 16 & 24 S/F2/C1/C2 are present)
+    # Slim decision code requires full 8-arm core set {S, F2, C1, C2} x {16, 24} + Q13 identity (NSQ-SU-04)
+    complete_8_arms = (len(missing_core_arms) == 0)
     decision = "PARTIAL_REPORT_ONLY"
-    if not q13_ok:
+    if not all_complete or not q13_ok:
         decision = "TECHNICAL_INCOMPLETE"
+    elif not complete_8_arms:
+        decision = "PARTIAL_REPORT_ONLY"
     elif "24" in ratios and drift_16_24.get("S") is not None and drift_16_24.get("F2") is not None:
         band = max(0.08, 3.0 * max(drift_16_24["S"], drift_16_24["F2"]) + 0.04)
         sf24 = ratios["24"]["S_over_F2"]
@@ -1259,13 +1412,17 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
 
     return dict(
         label=LABEL,
+        physics_result=False,
         full_reg2_ladder_complete=False,
         not_physical_pellet_springback=True,
         stage3_go=False,
         three_dimensional_go=False,
         decision=decision,
+        complete_8_arms=complete_8_arms,
+        missing_core_arms=[list(k) for k in missing_core_arms],
         u4_pass_all=u4_pass_all,
         q13_loading_identity_ok=q13_ok,
+        q13_error=q13_error,
         q13_loading_check=q13_check,
         same_grid_ratios=ratios,
         drift_16_24_ln=drift_16_24,

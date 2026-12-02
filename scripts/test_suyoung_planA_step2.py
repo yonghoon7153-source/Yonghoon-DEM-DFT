@@ -248,6 +248,53 @@ class TestStepA2UnitAndWiring(unittest.TestCase):
         self.assertEqual(s2.classify_3b_delta_phi(0.025), "SLIM_3B_A_INSUFFICIENT")
         self.assertEqual(s2.classify_3b_delta_phi(0.015), "SLIM_3B_A_INTERMEDIATE")
 
+    def test_u7a_trace_and_evaluator_guards(self):
+        hdr = "step,phase,push_disp,f_am_se_n_MPa\n"
+        # Sustained negative tension must NOT trigger false release (abs suffix-max!)
+        ten_csv = (hdr + "1,PUSH,0.01,-0.08\n2,PUSH,0.02,-0.10\n").encode("ascii")
+        info_ten = s2._inspect_u7a_trace_bytes(ten_csv, expected_n_push=2, expected_n_load=0)
+        self.assertTrue(info_ten["valid"])
+        self.assertIsNone(info_ten["s_rel"])
+        # NaN in PUSH -> valid=False
+        nan_csv = (hdr + "1,PUSH,0.01,0.010\n2,PUSH,0.02,nan\n").encode("ascii")
+        info_nan = s2._inspect_u7a_trace_bytes(nan_csv, expected_n_push=2, expected_n_load=0)
+        self.assertFalse(info_nan["valid"])
+        self.assertEqual(info_nan["reason"], "non_finite_push_value")
+        # Truncated 1-row PUSH when 10 expected -> valid=False
+        trunc_csv = (hdr + "1,PUSH,0.02,0.001\n").encode("ascii")
+        self.assertFalse(s2._inspect_u7a_trace_bytes(trunc_csv, expected_n_push=10, expected_n_load=0)["valid"])
+        # Valid release
+        ok_csv = (hdr + "1,PUSH,0.01,0.05\n2,PUSH,0.02,0.004\n3,PUSH,0.03,0.000\n").encode("ascii")
+        info_ok = s2._inspect_u7a_trace_bytes(ok_csv, expected_n_push=3, expected_n_load=0)
+        self.assertTrue(info_ok["valid"])
+        self.assertAlmostEqual(info_ok["s_rel"], 0.02, places=12)
+
+        def arm(min_fn, s_rel, exc=0.0):
+            return dict(status="COMPLETE", min_f_am_se_n_MPa=min_fn, max_tension_MPa=max(0.0, -min_fn),
+                        max_coulomb_excess_MPa=exc, s_rel=s_rel)
+
+        ev_pass = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, 0.0195), ("A_PRIME_0", 16): arm(0.0, 0.0197),
+            ("BILATERAL_AM", 12): arm(-0.08, None, 0.40), ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
+        })
+        self.assertEqual(ev_pass["decision"], "U7A_PASS")
+        self.assertEqual(ev_pass["label"], "DEVELOPMENT_DATA_ONLY")
+        self.assertFalse(ev_pass["physics_result"])
+
+        # NaN s_rel or invalid trace -> TECHNICAL_INCOMPLETE
+        ev_nan = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, float("nan")), ("A_PRIME_0", 16): arm(0.0, 0.0197),
+            ("BILATERAL_AM", 12): arm(-0.08, None, 0.40), ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
+        })
+        self.assertEqual(ev_nan["decision"], "TECHNICAL_INCOMPLETE")
+
+        ev_bad_tr = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, 0.0195), ("A_PRIME_0", 16): arm(0.0, 0.0197),
+            ("BILATERAL_AM", 12): dict(arm(-0.08, None, 0.40), n_load=0, n_push=2, steps_done=2, trace_bytes=nan_csv),
+            ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
+        })
+        self.assertEqual(ev_bad_tr["decision"], "TECHNICAL_INCOMPLETE")
+
     def test_end_to_end_smoke_u7a_and_3b_kappa1_and_kappa02(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
