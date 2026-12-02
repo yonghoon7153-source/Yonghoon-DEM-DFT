@@ -46,6 +46,27 @@
    "blank": 0.751
   },
   {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Comparison between the percolation micro-model results (lines) and the results based on the random packing reconstruction method (points) [20]. \u0003V TPB,per as functions of ed, \u0007′ ed and \u0007′ el with ¯red = ¯rel = 0.25 \u0002m, \u0005 = 29.5◦and \u0006g = 30 %.",
+   "rotated_deg": 0,
+   "bbox": [
+    305.4,
+    64.5,
+    569.0,
+    255.4
+   ],
+   "w": 1099,
+   "h": 797,
+   "dpi": 300,
+   "src": "52. Percolation micro-model to predict the effective properties of the composites.pdf",
+   "blank": 0.933,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f4",
    "kind": "figure",
    "label": "4",
@@ -139,6 +160,20 @@
    "dpi": 300,
    "src": "52. Percolation micro-model to predict the effective properties of the composites.pdf",
    "blank": 0.908
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f3"
+   ],
+   "src": [
+    "52. Percolation micro-model to predict the effective properties of the composites.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

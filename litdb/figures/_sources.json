@@ -456,7 +456,7 @@
   ]
  },
  "bucci2017_chemomech_failure_assb_cycling_czm": {
-  "figures": 5,
+  "figures": 7,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/25. Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design.pdf"
@@ -623,7 +623,7 @@
   ]
  },
  "chen2011_percolation_micromodel_composite_electrode": {
-  "figures": 7,
+  "figures": 8,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/52. Percolation micro-model to predict the effective properties of the composites.pdf"
@@ -1890,7 +1890,7 @@
   ]
  },
  "kahle2020_ht_aimd_screening": {
-  "figures": 131,
+  "figures": 132,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
@@ -2205,7 +2205,7 @@
   ]
  },
  "kim2025_li3ycl6_new_crystal_structure": {
-  "figures": 4,
+  "figures": 6,
   "generated": "2026-08-05",
   "pdfs": [
    "이상욱 교수님/5. New crystal structure of Li₃YCl₆ structural relationship and ionic conductivity for solid-state electrolytes.pdf"
@@ -2252,7 +2252,7 @@
   ]
  },
  "kim2026_hts_li3sc2po43_coating_midni_ncm": {
-  "figures": 14,
+  "figures": 16,
   "generated": "2026-08-05",
   "pdfs": [
    "이상욱 교수님/1. High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf",
@@ -2389,7 +2389,7 @@
   ]
  },
  "koo2026_swcnt_sheath_thick_electrode": {
-  "figures": 59,
+  "figures": 60,
   "generated": "2026-09-03",
   "pdfs": [
    "fac1d7bf-63._A_continuous_carbon_nanotube_sheath_enables_ultrahigh_energy_density_and_fast_charging_in_dryprocessed_thick_electrodes.pdf",
@@ -2716,6 +2716,13 @@
    "115. Li_FunctionallyDifferentiatedCompositeInterphase_MAIN.pdf"
   ]
  },
+ "li2026_insitu_em_mwcnt_contact_transport": {
+  "figures": 4,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf"
+  ]
+ },
  "li2026_li_kinetic_promoter_aqueous_mn_sulfur": {
   "figures": 32,
   "generated": "2026-09-27",
@@ -2922,7 +2929,7 @@
   ]
  },
  "liu2026_finetuning_umlip_tutorial": {
-  "figures": 9,
+  "figures": 10,
   "generated": "2026-09-09",
   "pdfs": [
    "d32d0af1-93._Finetuning_universal_machinelearned_interatomic_potentials_A_Tutorial_on_methods_and_applications.pdf"
@@ -3028,7 +3035,7 @@
   ]
  },
  "luo2022_cryotem_li_dendrite_sulfide_interphase": {
-  "figures": 10,
+  "figures": 11,
   "generated": "2026-08-26",
   "pdfs": [
    "72. Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
@@ -3069,7 +3076,7 @@
   ]
  },
  "ma2024_sb_doping_lpsc_conductivity": {
-  "figures": 4,
+  "figures": 6,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/22. High performance P-based argyrodite sulfide electrolytes enabled by Sb-based argyrodite doping for all-solid-state lithium metal batteries†.pdf"
@@ -3463,7 +3470,7 @@
   ]
  },
  "ngandjong2021_dem_calendering_digital_twin": {
-  "figures": 10,
+  "figures": 11,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/15. Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model Towards a digital twin of Li-Ion battery manufacturing.pdf"
@@ -3500,7 +3507,7 @@
   ]
  },
  "nisar2024_dem_effective_electrical_conductivity_sps": {
-  "figures": 10,
+  "figures": 11,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
@@ -3835,7 +3842,7 @@
   ]
  },
  "petmad2026_lightweight_universal_interatomic_potential_mad": {
-  "figures": 26,
+  "figures": 27,
   "generated": "2026-08-19",
   "pdfs": [
    "34b02e87-63._PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
@@ -4574,6 +4581,13 @@
    "c05bffd8-94._Sup_Unraveling_the_impact_of_the_degree_of_dry_mixing_on_dry-processed_lithium-ion_battery_electrodes.pdf"
   ]
  },
+ "tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity": {
+  "figures": 5,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "4. Electrical conductivity of a random nanowire network Comparison of two-dimensional and quasi-three-dimensional models.pdf"
+  ]
+ },
  "taufactor_tortuosity_factor_tomography_tool": {
   "figures": 8,
   "generated": "2026-08-05",
@@ -4880,7 +4894,7 @@
   ]
  },
  "wang2022_sulfide_thermal_stability_th_descriptor": {
-  "figures": 5,
+  "figures": 6,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/29. InfoMat - 2022 - Wang - Improving thermal stability of sulfide solid electrolytes  An intrinsic theoretical paradigm.pdf"
@@ -4915,6 +4929,13 @@
   "pdfs": [
    "DFT 먹인 논문/52. Electronic Localization Enables Long-Cycling Sulfides-Based All-Solid-State Lithium Batteries.pdf",
    "DFT 먹인 논문/52. Sup) Electronic Localization Enables Long-Cycling Sulfides-Based All-Solid-State Lithium Batteries.pdf"
+  ]
+ },
+ "wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity": {
+  "figures": 14,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "2. Statistical analysis of intertube tunneling contacts in the macroscopic electrical conductivity of carbon nanotube fibers.pdf"
   ]
  },
  "wang2025_miec_tis2_lps_three_phase_interface_lis_assb": {
@@ -5041,7 +5062,7 @@
   ]
  },
  "whitten2023_ups_practical_best_practices": {
-  "figures": 6,
+  "figures": 7,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf"
@@ -5167,6 +5188,14 @@
   "generated": "2026-09-11",
   "pdfs": [
    "main.pdf"
+  ]
+ },
+ "xu2026_dem_cnt_polymer_composite_conductivity": {
+  "figures": 21,
+  "generated": "2026-12-01",
+  "pdfs": [
+   "1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf",
+   "1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf"
   ]
  },
  "xu2026_ndo_codoping_argyrodite": {
@@ -5320,7 +5349,7 @@
   ]
  },
  "zaby2026_reliable_conductivity_estimates_md": {
-  "figures": 47,
+  "figures": 50,
   "generated": "2026-09-09",
   "pdfs": [
    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",

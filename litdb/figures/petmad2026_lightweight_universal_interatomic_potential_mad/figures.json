@@ -189,6 +189,27 @@
    "blank": 0.797
   },
   {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure 1 Pareto frontier of the PET-MAD models performance with different architectures. Each architecture is represented as a single point on a scatterplot. Inference time per atom on a single NVIDIA GH200 GPU with a batch size of 1 is plotted along the x-axis. The mean absolute error (MAE) in predicting energies on the validation set is plotted along the y-axis. The Pareto frontier is drawn as a solid red line. A few selected architectures are highlighted using the following notation: Rcut/NGNN/Ntrans/dPET/Nheads. The optimal model has hyperparameters of 4.5/2/2/256/8.",
+   "rotated_deg": 0,
+   "bbox": [
+    167.5,
+    77.3,
+    398.2,
+    245.1
+   ],
+   "w": 963,
+   "h": 701,
+   "dpi": 300,
+   "src": "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
+   "blank": 0.837,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "fS4",
    "kind": "figure",
    "label": "S4",
@@ -527,6 +548,20 @@
    "dpi": 300,
    "src": "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
    "blank": 0.915
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS1"
+   ],
+   "src": [
+    "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

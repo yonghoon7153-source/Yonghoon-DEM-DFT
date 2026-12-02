@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 In-situ observation of sulfur precipitation experiments from sulfide solid electrolytes (SEs). (A) Schematic illustration of the experimental process of sulfur precipitation from sulfide SEs. The sulfide SEs are sealed into quartz tubes, heated at one end in a hot inert atmosphere and cooled at the other end by a cold medium. Sulfur precipitation process is recorded by a camera. (B) Experimental photos of typical sulfide SEs in the range of 300–900 \u0001C. From left to right, the pictures show the results of the sulfur precipitation reactions of Li3PS4, Li7P3S11, Li6PS5Cl, Li9.54Si1.74P1.44S11.7Cl0.3, and Li4SnS4 in order. Different colors represent different temperatures from room temperature to 900\u0001C. The size of the different colored circles indicates the amount of sulfur precipitated by the sulfide SEs at different temperatures",
+   "rotated_deg": 0,
+   "bbox": [
+    39.6,
+    26.0,
+    555.6,
+    453.9
+   ],
+   "w": 2151,
+   "h": 1784,
+   "dpi": 300,
+   "src": "29. InfoMat - 2022 - Wang - Improving thermal stability of sulfide solid electrolytes  An intrinsic theoretical paradigm.pdf",
+   "blank": 0.811,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -101,6 +122,20 @@
    "dpi": 300,
    "src": "29. InfoMat - 2022 - Wang - Improving thermal stability of sulfide solid electrolytes  An intrinsic theoretical paradigm.pdf",
    "blank": 0.816
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "29. InfoMat - 2022 - Wang - Improving thermal stability of sulfide solid electrolytes  An intrinsic theoretical paradigm.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

@@ -29,6 +29,27 @@
    "blank": 0.665
   },
   {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Charge-transport uniformity of SWCNT-dry compared with CB-wet (A) Comparison of the electronic and ionic con­ duction networks in CB-wet and SWCNT-dry cathodes. (B) Powder conductivities of bare Ni-rich NCMA particles and CB-mixed powder (weight ratio = 99:1) and SWCNT-wrapped Ni-rich particles. (C) Electrode resistances of CB-wet and SWCNT- dry cathodes at varying areal capacities Qareal values (Qareal = 5, 6.5, and 8.5 mAh cm−2). (D) Rate capabilities of CB-wet and SWCNT-dry cathodes at different C-rates and Qareal values (Qareal = 5, 6.5, and 8.5 mAh cm−2). (E–J) Comparison of charge depth and surface properties at a charging rate of 1 C (1 C = 8.5 mA cm−2) between (E)–(G) CB-wet and (H)–(J) SWCNT-dry cathodes. (E and H) AFM surface topography images; (F and I) KPFM work function mapping images of the same areas; (The scale bar in E, F, G, and I indicates 5 μm.) (G and J) wo",
+   "rotated_deg": 0,
+   "bbox": [
+    53.8,
+    95.7,
+    388.9,
+    511.0
+   ],
+   "w": 1398,
+   "h": 1732,
+   "dpi": 300,
+   "src": "fac1d7bf-63._A_continuous_carbon_nanotube_sheath_enables_ultrahigh_energy_density_and_fast_charging_in_dryprocessed_thick_electrodes.pdf",
+   "blank": 0.613,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -1187,6 +1208,20 @@
    "dpi": 300,
    "src": "83d6e287-63._Sup_A_continuous_carbon_nanotube_sheath_enables_ultrahigh_energy_density_and_fast_charging_in_dryprocessed_thick_electrodes.pdf",
    "blank": 0.853
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f2"
+   ],
+   "src": [
+    "fac1d7bf-63._A_continuous_carbon_nanotube_sheath_enables_ultrahigh_energy_density_and_fast_charging_in_dryprocessed_thick_electrodes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

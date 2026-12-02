@@ -8,6 +8,48 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 a Representative halide crystal structures along c-direction: a Li3YCl6 (space group: P3m1) [29, 53]; b Li3YbCl6 (space group: Pnma) [54]; c Li2.53Er0.53Zr0.47Cl6 (space group: Pnma) [38]; d Li3ScCl6 (space group: C2=m) [31] prediction (CSP) study for Li3YCl6 using CALYPSO software with the particle swarm optimization (PSO) method, as shown in Fig. 2a. Using the calculation results, we obtained a new structure that exhibited the lowest enthalpy over 50 generations. CSP revealed a novel C2 space group (hcp_4) featuring hcp anion sublattices. Speciﬁcally, this structure is considered metastable, attributed to its low space group number (5), and charac- terized by [YCl6]3- octahedrons aligned in equivalent orientations with Li-ions situated between them, forming a Li-layered arrangement, as shown in Figs. 2b, S2. This unique crystallographic arrangement showcases a distinct differenc",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    53.2,
+    550.3,
+    393.6
+   ],
+   "w": 2106,
+   "h": 1420,
+   "dpi": 300,
+   "src": "5. New crystal structure of Li₃YCl₆ structural relationship and ionic conductivity for solid-state electrolytes.pdf",
+   "blank": 0.823,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 a Schematic image of Li3YCl6 structure prediction (crystal structure prediction is conducted up to 50 generations with DFT calculation); b new crystal structure of Li3YCl6 (space group: C2) predicted in CALYPSO with PSO algorithm (purple, blue and green balls represent Li, Y and Cl, respectively) octahedrons, from green and orange triangles of [YCl6]3- compositions. First, we standardized the metal species and Li-ion occupancies across all structures to those of the LYC, except for hcp_1 and hcp_4, as detailed in Supple- mentary Note S1. To assess the uniqueness of the hcp_4 structure, we performed RDF analysis for each atom type, as shown in Fig. S3. While the Cl-Cl pair arrangements showed nearly identical peak positions and intensities across all structures, consistent with [MCl6]3- octahedrons surrounded by Cl-, the RDF for the Y-Y and Li–Li pairs in hcp_4 revealed signiﬁcant ",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    53.2,
+    550.3,
+    409.7
+   ],
+   "w": 2106,
+   "h": 1486,
+   "dpi": 300,
+   "src": "5. New crystal structure of Li₃YCl₆ structural relationship and ionic conductivity for solid-state electrolytes.pdf",
+   "blank": 0.727,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -82,6 +124,21 @@
    "dpi": 281,
    "src": "5. New crystal structure of Li₃YCl₆ structural relationship and ionic conductivity for solid-state electrolytes.pdf",
    "blank": 0.837
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1",
+    "f2"
+   ],
+   "src": [
+    "5. New crystal structure of Li₃YCl₆ structural relationship and ionic conductivity for solid-state electrolytes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

@@ -218,6 +218,27 @@
    "blank": 0.849
   },
   {
+   "key": "f16",
+   "kind": "figure",
+   "label": "16",
+   "page": 15,
+   "file": "fig_16.png",
+   "caption": "Fig. 16 The total node hours used in each cluster is above every pie chart, which gives the relative usage for each type of calculation in this cluster. The pinball simulations are in red, all simulations that were done for the fitting of the model in green, variable-cell relaxations are shown in orange, and single point SCF-calculations in blue.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    43.8,
+    558.7,
+    259.7
+   ],
+   "w": 1090,
+   "h": 900,
+   "dpi": 300,
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.691,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f17",
    "kind": "figure",
    "label": "17",
@@ -2496,6 +2517,20 @@
    "dpi": 300,
    "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
    "blank": 0.916
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f16"
+   ],
+   "src": [
+    "41. High-throughput computational screening for solid-state Li-ion conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

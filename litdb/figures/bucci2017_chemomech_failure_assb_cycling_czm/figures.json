@@ -46,6 +46,48 @@
    "blank": 0.417
   },
   {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 The extension of micro-cracks within the solid electrolyte material has been computed by a mesoscale ﬁnite element model. The curves represent ﬁve cases of SE fracture energies in the range Gc ¼ 0.25–4.0 J m\u00022. The propagation rate (slope of the curve in stage b) increases with decreasing fracture energy.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    298.0,
+    213.7
+   ],
+   "w": 1090,
+   "h": 706,
+   "dpi": 300,
+   "src": "25. Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design.pdf",
+   "blank": 0.885,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 The extension of crack (normalized with respect to the elec- trode thickness) is plotted for three cases characterized by diﬀerent Young's moduli of the solid electrolyte material, i.e., ESE ¼ 15, 25, 50, 150 GPa. Other input parameters are the same of the baseline case (see Table 2), and the Young's modulus of the active material remain ﬁxed at ESE ¼ 100 GPa. As the stiﬀness of the SE increases, a lower velocity of fracture propagation is predicted. A stiﬀer SE tends to contain the chemical expansion of the active material. Shearing and tension—responsible for crack growth—are less likely to arise in a less deformable material.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.3,
+    44.6,
+    558.8,
+    214.0
+   ],
+   "w": 1091,
+   "h": 707,
+   "dpi": 300,
+   "src": "25. Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design.pdf",
+   "blank": 0.897,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f5",
    "kind": "figure",
    "label": "5",
@@ -101,6 +143,21 @@
    "dpi": 289,
    "src": "25. Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design.pdf",
    "blank": 0.793
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f3",
+    "f4"
+   ],
+   "src": [
+    "25. Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

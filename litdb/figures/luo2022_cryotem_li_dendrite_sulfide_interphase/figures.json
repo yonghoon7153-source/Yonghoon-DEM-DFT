@@ -109,6 +109,27 @@
    "blank": 0.834
   },
   {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Figure 2 Two-transistor analogy of the p-n-p-n diode.",
+   "rotated_deg": 0,
+   "bbox": [
+    23.0,
+    305.5,
+    2362.0,
+    452.6
+   ],
+   "w": 2990,
+   "h": 189,
+   "dpi": 92,
+   "src": "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
+   "blank": 0.968,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "fS3",
    "kind": "figure",
    "label": "S3",
@@ -207,6 +228,20 @@
    "dpi": 300,
    "src": "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
    "blank": 0.885
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS2"
+   ],
+   "src": [
+    "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

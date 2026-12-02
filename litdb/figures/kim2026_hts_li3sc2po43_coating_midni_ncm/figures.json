@@ -28,6 +28,48 @@
    "blank": 0.614
   },
   {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 a Electrochemical stability window of 4634 screened materials. b Magnified view of the electrochemical stability region highlighted in green re­ gion in (a). c Interface reaction energy (∆Erxn) of 265 candidate materials with both LPSC and NCM523. d Band gap of 154 screened compositions, grouped by their element categories. The green shaded regions in each panel indicate materials that passed the corresponding screening criteria. Blue, green, red, purple, orange, and gray circles represent materials containing metal (M), semi-metal (S), non-metal (N), metal + semi-metal (M + S), metal + non-mental (M + N), and semi-metal + non-metal (S + N), respectively, excluding Li and O with both theoretical predictions and experimentally observed trends. insulation properties, further validating their suitability for practical application. In addition, coating materials must exhibit sufficien",
+   "rotated_deg": 0,
+   "bbox": [
+    50.7,
+    78.0,
+    546.9,
+    443.3
+   ],
+   "w": 2068,
+   "h": 1522,
+   "dpi": 300,
+   "src": "1. High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf",
+   "blank": 0.634,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 7,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 a Crystal structures of 8 coating material candidates identified through high-throughput screening, along with their b electrochemical stability windows (vs. Li/Li+) and c interface stability with both NCM523 cathode and LPSC. ∆Erxn values close to zero (green) indicate more stable interfaces.",
+   "rotated_deg": 0,
+   "bbox": [
+    50.7,
+    391.2,
+    546.3,
+    711.7
+   ],
+   "w": 2066,
+   "h": 1336,
+   "dpi": 300,
+   "src": "1. High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf",
+   "blank": 0.667,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f4",
    "kind": "figure",
    "label": "4",
@@ -273,6 +315,21 @@
    "dpi": 300,
    "src": "1. Sup) High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf",
    "blank": 0.968
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f2",
+    "f3"
+   ],
+   "src": [
+    "1. High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

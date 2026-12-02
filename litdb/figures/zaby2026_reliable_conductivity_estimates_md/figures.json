@@ -209,6 +209,27 @@
    "blank": 0.823
   },
   {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 15,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. CACF integrals of the LiFSI/DME system at different salt concentrations. The black curve shows the integral of the averaged CACF. The colored curves show 200 fs moving averages of the individual replica integrals.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.9,
+    244.8,
+    547.6,
+    357.8
+   ],
+   "w": 2012,
+   "h": 472,
+   "dpi": 300,
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.842,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "fS4",
    "kind": "figure",
    "label": "S4",
@@ -227,6 +248,27 @@
    "dpi": 300,
    "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.72
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 16,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. CACF integrals as computed from different [EMIm][DCA] simulations. The black curve shows the integral of the averaged CACF. The colored curves show 200 fs moving averages of the individual replica integrals.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.9,
+    425.4,
+    547.3,
+    644.8
+   ],
+   "w": 2011,
+   "h": 915,
+   "dpi": 300,
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.75,
+   "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
    "key": "fS9",
@@ -407,6 +449,27 @@
    "dpi": 300,
    "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.927
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 26,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. EH conductivity, NE conductivity, and anion-cation cross contribution as obtained from the [EMIm][DCA] simulations with different maximum correlation depths (top) and the corresponding standard error (bottom).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.9,
+    317.7,
+    547.3,
+    658.2
+   ],
+   "w": 2011,
+   "h": 1420,
+   "dpi": 300,
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.93,
+   "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
    "key": "fS19",
@@ -947,6 +1010,22 @@
    "dpi": 300,
    "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.927
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS3",
+    "fS5",
+    "fS18"
+   ],
+   "src": [
+    "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

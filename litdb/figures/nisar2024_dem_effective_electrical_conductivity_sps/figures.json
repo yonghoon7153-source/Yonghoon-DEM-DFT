@@ -84,6 +84,27 @@
    "blank": 0.952
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 SEM image showing grain boundaries in sintered NiAl sample with porosity 0.05 a multiple grain boundaries visible, b zoomed image of one boundary with a measured thickness of 0.36µm",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    229.9,
+    292.0,
+    400.6
+   ],
+   "w": 1030,
+   "h": 712,
+   "dpi": 300,
+   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
+   "blank": 0.9,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -196,6 +217,20 @@
    "dpi": 298,
    "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
    "blank": 0.931
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5"
+   ],
+   "src": [
+    "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

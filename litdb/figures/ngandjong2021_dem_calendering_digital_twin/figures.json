@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Computational workflow adop­ ted in this work. First, the slurry phase (left) is simulated through CGMD using as input the experimental composition and AM particle size distribution. Af­ terwards, the dried electrode (middle left) is obtained by performing another CGMD simulation, using as input the slurry mesostructure, whose CBD parti­ cles (containing also the solvent at the slurry phase) are shrunk in order to mimic the solvent evaporation. The calendering (middle right) is simulated through a DEM model by applying a pressure through a moving plane initially placed in the upper limit of the simulation box. Lastly, the electro­ chemical performance (right) is assesed through continuum (FEM) models. The legend at the bottom reports the colour and the radius associated to all the particle types considered along the manufacturing simulations. (For inter­ pretation of the referenc",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    491.1,
+    427.3,
+    709.7
+   ],
+   "w": 1650,
+   "h": 912,
+   "dpi": 300,
+   "src": "15. Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model Towards a digital twin of Li-Ion battery manufacturing.pdf",
+   "blank": 0.748,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -196,6 +217,20 @@
    "dpi": 300,
    "src": "15. Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model Towards a digital twin of Li-Ion battery manufacturing.pdf",
    "blank": 0.843
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "15. Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model Towards a digital twin of Li-Ion battery manufacturing.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

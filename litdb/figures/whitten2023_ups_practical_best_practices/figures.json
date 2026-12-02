@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Illustration of the processes leading to a UPS spectrum. a) Deep UV light with energy (hν) impinges on the sample (a metal in this schematic) and causes excitation of electrons from the valence band to above the vacuum level (EVAC). b) When the excited electrons are transported from below the surface to the surface-vacuum interface (as they escape), some do not make it without losing energy; these become “secondary electrons”. c) The combination of photoelectrons that reach the surface elastically and secondary electrons above EVAC comprise the observed spectrum. EF is the Fermi level of the spectrometer. The sum of the width (w) of the observed spectrum and the work function (Φ) equals the photon energy.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    445.6,
+    403.6,
+    738.4
+   ],
+   "w": 1551,
+   "h": 1221,
+   "dpi": 300,
+   "src": "10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf",
+   "blank": 0.901,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -120,6 +141,20 @@
    "dpi": 300,
    "src": "10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf",
    "blank": 0.92
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }
