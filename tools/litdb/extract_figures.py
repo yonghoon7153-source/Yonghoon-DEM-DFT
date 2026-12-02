@@ -103,12 +103,13 @@ SI_PRE = r"(?:Supplementary|Supplemental|Supporting|Extended\s+Data|Extended|Onl
 #     ⚠ **단수** 키워드 + 캡션 머리에서만이다 — `Figs. 2-4` (복수) 는 범위라 본문 (is_caption) · 문장 가운데는 원래 캡션이 아니다.
 #     ⚠ en-dash `Figure 2–1` 은 종전대로 'Figure 2' + 구분자로 읽는다 (구분자인지 장-항인지 글만으로 못 가른다 · 아래 '못 하는 것').
 CHAP_HYPH = "-‐‑"
-CAP_RE = re.compile(
-    r"^\s*(?P<si>" + SI_PRE + r")?"
-    r"(?P<kind>F[i1l][gq9](?:ure|s)?[.:]?|Tab[l1]e[.:]?|Sche[mn]e[.:]?)\s*"
-    r"(?P<label>(?:ST|S)?\d+(?:[" + CHAP_HYPH + r"]\d+)?|(?:S-?)?[IVX]{1,6})(?![a-z0-9])"
-    r"\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)",
-    re.S | re.I)
+#   캡션 머리 (키워드 + 번호) 만 — CAP_RE 는 이 뒤에 구분자 + 글을 더 요구한다. 머리만 맞고 CAP_RE 가 안 맞으면
+#   'Figure 5' 한 줄 (번호만 있는 줄 · 캡션 글은 다른 블록) 이다 (`_caption_verdict` 의 no_separator · `--why_gaps` 후보 줄 · 2026-12-02).
+CAP_HEAD = (r"^\s*(?P<si>" + SI_PRE + r")?"
+            r"(?P<kind>F[i1l][gq9](?:ure|s)?[.:]?|Tab[l1]e[.:]?|Sche[mn]e[.:]?)\s*"
+            r"(?P<label>(?:ST|S)?\d+(?:[" + CHAP_HYPH + r"]\d+)?|(?:S-?)?[IVX]{1,6})(?![a-z0-9])")
+CAP_RE = re.compile(CAP_HEAD + r"\s*(?P<sep>[.|:,–—]|\s)\s*(?P<rest>.*)", re.S | re.I)
+CAP_HEAD_RE = re.compile(CAP_HEAD, re.S | re.I)
 CHAP_RE = re.compile(r"\d[" + CHAP_HYPH + r"]\d")     # 라벨이 장-항 꼴인가 ('2-1' · 'S2-1')
 #   ⚠ `Table ST1:` 양식 (2026-09-24 schlautmann2023 SI 실측) — 라벨이 `S?\d+` 뿐이라 **SI 표 4장이
 #     통째로** 안 나왔다.  ST 를 받고 is_caption 에서 S 로 정규화한다 (파일명은 여전히 tab_S1).
@@ -203,11 +204,31 @@ COMMA_REF_RE = re.compile(r"(?:Supporting|Supplementary|Supplemental|Electronic\
 
 def is_caption(text):
     """캡션이면 (kind, label, si) 아니면 None. si=True 면 SI 번호(S를 붙인다).
-    장-항 라벨 ('Figure 2-1.' → '2-1') 은 단수 키워드일 때만 · 복수 + 범위 · 목록 ('Figs. 2–4') 은 본문 (2026-12-01)."""
+    장-항 라벨 ('Figure 2-1.' → '2-1') 은 단수 키워드일 때만 · 복수 + 범위 · 목록 ('Figs. 2–4') 은 본문 (2026-12-01).
+    판정은 `_caption_verdict` 한 곳이다 (떨군 갈래 이름까지 낸다 · `--why_gaps`)."""
+    return _caption_verdict(text)[0]
+
+
+# is_caption 이 캡션 머리 꼴 글을 떨군 갈래 — **고정 어휘** (`--why_gaps` 보고 파일의 branch · 원인별로 묶는 열쇠 · 2026-12-02).
+#   'no_head' (키워드 + 번호로 시작하지 않는다) 는 캡션 후보가 아니라 보고에 안 나온다.
+CAPTION_BRANCHES = {
+    "no_separator": "키워드 + 번호 뒤에 구분자 · 글이 없다 ('Figure 5' 한 줄 — 캡션 글이 다른 블록에 있을 수 있다)",
+    "plural_range": "복수 키워드 + 범위 · 목록 ('Figs. 2–4') — 본문 참조로 본다",
+    "comma_ref": "번호 뒤 쉼표 + SI 머리말 · 소문자 · 본문 동사 ('Table S1, Supporting …') — 본문 참조로 본다",
+    "lowercase_rest": "번호 뒤가 소문자 ('Figure 3 shows …') — 본문으로 본다",
+    "verb_rest": "번호 뒤가 본문 표지 낱말 (VERBS · 'Figure 3 And …' · 'Fig. 2 We …') — 본문으로 본다",
+    "too_short": "12 자 미만 조각 ('Fig. 5.' 만) — 상호참조 조각으로 본다",
+    "roman_label": "로마 숫자 그림 · 도식 라벨이거나 정식 꼴이 아닌 로마 숫자",
+}
+
+
+def _caption_verdict(text):
+    """is_caption 의 판정 본체 → (hit, 갈래). hit = (kind, label, si) or None · 갈래 = 'caption' · 'no_head' · CAPTION_BRANCHES 의 열쇠.
+    ⚠ 판정은 이 한 곳이다 — 갈래를 알려고 조건을 다른 데 다시 쓰지 않는다 (같은 판정이 두 곳이면 갈린다)."""
     t = " ".join(text.split())
     m = CAP_RE.match(t)
     if not m:
-        return None
+        return None, ("no_separator" if CAP_HEAD_RE.match(t) else "no_head")
     kw = m.group("kind").lower()
     kind = "table" if kw.startswith("tab") else \
            ("scheme" if kw.startswith("sch") else "figure")
@@ -215,23 +236,25 @@ def is_caption(text):
     # 복수 키워드 + 범위 · 목록 = 본문 참조 (2026-12-01) — 'Figs. 2–4 show' 는 종전에 en-dash 가 구분자로 읽혀
     #   **캡션 f2 로 인정됐다** (기하 검증만 막아 줬다) · 'Figs. 2-4' 는 장-항 꼴이지만 복수라 범위다.
     if _plural_kw(m) and (CHAP_RE.search(m.group("label")) or (sep in ",–—" and rest[:1].isdigit())):
-        return None
+        return None, "plural_range"
     if sep in ".|:–—":               # "Figure 1." / "Figure 5 |" → 캡션 확정
         pass
     elif sep == "," and not PANEL_RE.match(rest) and (COMMA_REF_RE.match(rest) or rest[:1].islower() or (VERBS.match(rest) and not ELEMENT_IN.match(rest))):
-        return None                            # "Table S1, Supporting Information …" · "Figure 2, which shows …" → 본문 (위 COMMA_REF_RE 주석)
+        return None, "comma_ref"               # "Table S1, Supporting Information …" · "Figure 2, which shows …" → 본문 (위 COMMA_REF_RE 주석)
     elif sep == ",":                           # 쉼표 뒤가 대문자 문장 ("Figure 1, Schematic …") 이면 종전처럼 캡션
         pass
     elif PANEL_RE.match(rest):                 # "Fig. 12 a Schematic …" → 캡션 (위 PANEL_RE 주석)
         pass
-    elif rest[:1].islower() or (VERBS.match(rest) and not ELEMENT_IN.match(rest)):
-        return None                            # "Figure 3 shows ..." → 본문 ('In 3d' · 'In situ' 는 캡션 · 위 ELEMENT_IN 주석)
+    elif rest[:1].islower():                   # "Figure 3 shows ..." → 본문
+        return None, "lowercase_rest"
+    elif VERBS.match(rest) and not ELEMENT_IN.match(rest):
+        return None, "verb_rest"               # "Figure 3 And …" → 본문 ('In 3d' · 'In situ' 는 캡션 · 위 ELEMENT_IN 주석)
     if len(t) < 12:                            # "Figure 1" 만 있는 상호참조 조각
-        return None
+        return None, "too_short"
     label = _norm_label(m.group("label"), kind)   # "Table ST1" → S1 · "TABLE II." → 2 (위 CAP_RE 주석)
     if label is None:                          # 로마 숫자 그림 · 정식 꼴이 아닌 로마 숫자
-        return None
-    return kind, label, bool(m.group("si"))
+        return None, "roman_label"
+    return (kind, label, bool(m.group("si"))), "caption"
 
 
 def caption_rotation(page, cap_bbox):
@@ -1172,12 +1195,23 @@ def _clean_refusal(lost, hand):
     return "\n".join(msg)
 
 
-def _near_key(text, si_file, chapter=False):
+def _cap_key(hit, si_file):
+    """is_caption 결과 → (키, 라벨) — SI 파일 · SI 머리말 캡션이면 S 를 붙인다 ('Figure 3' in SI → ('fS3', 'S3')).
+    extract · why · `--why_gaps` 가 같이 쓴다 (키 규칙이 갈리면 figures.json 키와 진단 키가 어긋난다)."""
+    kind, label, cap_si = hit
+    if (si_file or cap_si) and not label.upper().startswith("S"):
+        label = "S" + label                    # SI 의 "Figure 3" 은 곧 Fig S3
+    return f"{kind[0]}{label.upper()}", label
+
+
+def _near_key(text, si_file, chapter=False, head_only=False):
     """캡션 **모양**(키워드+번호로 시작)인데 is_caption 이 떨군 블록 → 'f12' 같은 키, 아니면 None.
     extract 의 키 규칙(SI 파일이면 S 를 붙인다 · ST→S)과 같게 만든다 — 갈리면 번호 공백 대조가 헛돈다.
     chapter = 이 문서가 장-항 캡션을 쓰나 (extract 가 첫 바퀴 뒤에 정한다 · 2026-12-01). 아니면 'Figure 2-4 shows …' 의
-      '2-4' 를 후보로 안 낸다 — 종전 (CAP_RE 가 '-' 를 못 받았다) 과 같다 · 복수 'Figs. 2-4' 는 늘 범위라 안 낸다."""
-    m = CAP_RE.match(" ".join((text or "").split()))
+      '2-4' 를 후보로 안 낸다 — 종전 (CAP_RE 가 '-' 를 못 받았다) 과 같다 · 복수 'Figs. 2-4' 는 늘 범위라 안 낸다.
+    head_only = 캡션 머리 (CAP_HEAD) 만 맞아도 키를 낸다 — 'Figure 5' 한 줄 (구분자 없음) 까지. `--why_gaps` 후보 줄만 켠다
+      (extract 의 near 는 종전 그대로 CAP_RE)."""
+    m = (CAP_HEAD_RE if head_only else CAP_RE).match(" ".join((text or "").split()))
     if not m:
         return None
     kw = m.group("kind").lower()
@@ -1391,13 +1425,17 @@ def _dup_demote(rec, taken, out_dir=None):
 
 
 def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
-            maxpx=1500, relto=None):
+            maxpx=1500, relto=None, diag=None):
+    """diag = dict 를 주면 PDF 마다 이 실행의 판정 재료를 담는다 (`--why_gaps` · 2026-12-02) —
+      diag['by_src'] = [{src, si, chapter, pages, chars, near, refs, skipped}, …] (near · refs · skipped 는 아래 목록의 그 PDF 몫 그대로).
+      None 이면 종전과 똑같다 (아무것도 안 담는다 · 판정은 안 바뀐다)."""
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
     taken = set()                              # 이번 실행에서 쓴 파일 이름 — 같은 번호 꼬리표가 겹치지 않게 (_dup_demote)
     si_given = any(SI_TAG.search(Path(p).stem) for p in pdf_paths)   # SI 번호의 끝 번호 대조는 SI 가 있을 때만
     for pdf_path in pdf_paths:
         _GCACHE.clear()                        # 문서마다 비운다 (위 주석 참고)
+        n0 = (len(near), len(refs), len(skipped))   # diag: 이 PDF 몫의 시작 자리
         doc = fitz.open(pdf_path)
         # ⚠ 여기 예전에 `\bsup|\bsi\b|…` 라는 **별도 정규식**이 있었다 (2026-08-06 실측 사고):
         #   `\bsup` 이 "**Sup**erionic"·"**sup**erconductor" 를 잡아, 제목에 그 낱말이 든
@@ -1442,10 +1480,8 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
             for cap, hit in caps:
                 if not hit:
                     continue
-                kind, label, cap_si = hit
-                if (si or cap_si) and not label.upper().startswith("S"):
-                    label = "S" + label        # SI 의 "Figure 3" 은 곧 Fig S3
-                key = f"{kind[0]}{label.upper()}"
+                kind = hit[0]
+                key, label = _cap_key(hit, si)  # SI 의 "Figure 3" 은 곧 Fig S3
                 cr, caption = merge_caption(blocks, cap)
                 # 같은 쪽에서 이 캡션 다음에 오는 캡션의 시작선 — 표 크롭의 아래 한계
                 stop_y = min([b[1] for b, h in caps
@@ -1529,6 +1565,11 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                     if rot:
                         _upright(out_dir / rec["file"], rot)
                     _shrink(out_dir / rec["file"])
+        if diag is not None:                   # 이 PDF 몫 판정 재료 (읽기만 · 위 목록을 그대로 자른다)
+            diag.setdefault("by_src", []).append({
+                "src": str(pdf_path), "si": si, "chapter": chap_doc, "pages": doc.page_count,
+                "chars": sum(len(b[4]) for blocks_, _c, _t in pre for b in blocks_),
+                "near": near[n0[0]:], "refs": refs[n0[1]:], "skipped": skipped[n0[2]:]})
         doc.close()
 
     def sortkey(r):                            # 장-항 (2-1 · 2-10) · 같은 번호 꼬리표 ('3 (p.6)') 까지 (2026-12-01 · _label_sortkey)
@@ -2166,13 +2207,85 @@ def _write_sources_index(force=False):
     return True
 
 
+# 경계 블록의 종류 — **고정 어휘** (`--why` 가 찍는 말 · `--why_gaps` 보고 파일의 limit_kind · 2026-12-02)
+BOUND_KINDS = {"page_edge": "쪽 끝 24 pt (경계 블록 없음)", "caption": "캡션",
+               "prose": "산문 (낱말 수)", "band": "머리글 띠"}
+
+
+def _bound_kind(b):
+    """경계 블록 → BOUND_KINDS 의 열쇠 (None = 쪽 위 · 아래 24 pt). is_prose 가 경계로 받는 세 갈래 (캡션 · 낱말 수 · 머리글 띠)."""
+    if b is None:
+        return "page_edge"
+    t = " ".join((b[4] or "").split())
+    return "caption" if is_caption(t) else ("prose" if len(t.split()) >= 8 and len(t) >= 45 else "band")
+
+
 def _bound_why(b, pr):
     """경계 블록이 왜 경계인가 — '캡션' · '산문 (낱말 수)' · '머리글 띠' · None = 쪽 위 · 아래 24 pt."""
+    k = _bound_kind(b)
     if b is None:
-        return "쪽 끝 24 pt (경계 블록 없음)"
-    t = " ".join((b[4] or "").split())
-    why_ = "캡션" if is_caption(t) else ("산문 (낱말 수)" if len(t.split()) >= 8 and len(t) >= 45 else "머리글 띠")
-    return f"{why_} {t[:56]!r}"
+        return BOUND_KINDS[k]
+    return f"{BOUND_KINDS[k]} {' '.join((b[4] or '').split())[:56]!r}"
+
+
+def _why_caption(page, blocks, cap, kind, detail=False):
+    """캡션 하나의 `--why` 진단 → dict (why() 가 찍고 `--why_gaps` 가 `_why_json` 으로 보고 파일에 싣는다 · 계산은 이 한 곳).
+
+    extract 와 같은 블록 (page_blocks 를 부르는 쪽이 준다) · 같은 병합 (merge_caption) · 같은 위 · 아래 영역 (_side_rect · diag) ·
+    같은 최종 크롭 (region_for · 그림 · 도식만) 이다. detail = 성공해도 쪽 그래픽 · 캡션 위 그래픽 · 앞뒤 블록 · 캡션 회전까지
+    (`--why_key`) — 실패 (ok 거짓) 면 늘 담는다.
+    ⛔ 못 하는 것: 표의 최종 크롭 (문서 단위 다수결 · 표 검출은 extract 의 첫 바퀴) · 옆캡션 (_beside_rect) 의 막힌 사유 ·
+      '거의 백지' (렌더해야 안다 — extract 가 판정한다).
+    """
+    cr, captxt = merge_caption(blocks, cap)
+    du, dw = {}, {}
+    up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du, tight=kind != "table")
+    dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw, tight=kind != "table")
+    ok = (up is not None and (ui or ud >= 6)) or (dn is not None and (di or dd >= 6))
+    r = {"ok": ok, "kind": kind, "cap": cap, "merged": cr, "caption": captxt, "page_rect": page.rect,
+         "sides": (("위", up, ui, ud, du), ("아래", dn, di, dd, dw)),
+         "final": region_for(page, tuple(cr), kind, blocks)[0] if kind != "table" else None,
+         "detail": bool(not ok or detail)}
+    if r["detail"]:
+        g = graphics(page)
+        above = [x for _k, x in g if x.y1 <= cr.y0 + 1 and x.get_area() < 0.5 * page.rect.get_area()]
+        ua = None
+        if above:
+            ua = fitz.Rect(above[0])
+            for x in above[1:]:
+                ua |= x
+        fig_up, fig_dn = du.get("fig_all") or set(), dw.get("fig_all") or set()   # 캡션 위 블록은 위 방향 판정으로
+        top = min(du.get("lim", cr.y0), cr.y0 - 260) if detail else cr.y0 - 260   # detail: 위 경계부터 (큰 그림도 다 보이게)
+        near = [b for b in sorted(blocks, key=lambda b: b[1]) if top - 10 <= b[1] < cr.y0 + 260]
+        marks = [(b, "그림안" if tuple(b[:4]) in (fig_up if b[1] < cr.y0 else fig_dn)
+                  else ("경계" if is_prose(b, page.rect) else "라벨")) for b in near]
+        r.update(graphics=g, above=above, above_union=ua, near=marks,
+                 rotated_deg=caption_rotation(page, tuple(cr)))   # get_text('dict') 가 비싸서 detail 때만
+    return r
+
+
+def _r1(x):
+    """Rect · 튜플 → [x0, y0, x1, y1] (소수 1 자리) · None 은 None."""
+    return None if x is None else [round(float(v), 1) for v in tuple(x)[:4]]
+
+
+def _why_json(r):
+    """`_why_caption` 결과 → 보고 파일용 dict (같은 값을 글 대신 칸으로 · 쪽 좌표는 pt)."""
+    out = {"ok": bool(r["ok"]), "caption_block": _r1(r["cap"]), "merged": _r1(r["merged"]),
+           "caption": r["caption"][:200], "page_rect": _r1(r["page_rect"]), "final": _r1(r["final"])}
+    for nm, rect, ni, nd, dg in r["sides"]:
+        side = {"limit_y": round(dg["lim"], 1) if "lim" in dg else None,
+                "limit_kind": _bound_kind(dg.get("by")) if "lim" in dg else None,
+                "limit_text": " ".join((dg["by"][4] or "").split())[:80] if dg.get("by") is not None else None,
+                "fig_text": [" ".join((b[4] or "").split())[:40] for b in (dg.get("fig") or [])[:4]],
+                "rect": _r1(rect), "img": int(ni), "draw": int(nd), "widen": dg.get("widen")}
+        if "lim" in dg:                        # 그래픽에 맞추기 전 빈 높이 (경계 ↔ 캡션 · _side_rect 가 ±2 pt 를 뺀다)
+            side["space"] = round((r["merged"].y0 - dg["lim"] if nm == "위" else dg["lim"] - r["merged"].y1) - 4, 1)
+        out["up" if nm == "위" else "down"] = side
+    if r["detail"]:
+        out.update(graphics_on_page=len(r["graphics"]), graphics_above=len(r["above"]),
+                   above_union=_r1(r["above_union"]), rotated_deg=r["rotated_deg"])
+    return out
 
 
 def why(slug, pdfs, key=None):
@@ -2183,6 +2296,8 @@ def why(slug, pdfs, key=None):
     2026-12-01 — 캡션마다 **경계를 만든 블록** (산문 · 캡션 · 머리글 띠) · 경계로 안 쓴 그림 안 글 · 옆 단 넓힘 (또는 막힌 사유) ·
       extract 와 같은 길로 낸 **최종 크롭** 을 찍는다. key (`--why_key f2`) 를 주면 그 캡션만 · 그리고 성공해도 캡션 앞뒤 블록 ·
       그래픽까지 찍는다 (lu2024 Fig. 2 처럼 '잘리긴 했는데 일부만' 인 그림은 종전 출력 (실패 때만 블록 목록) 으로 원인이 안 보였다).
+    2026-12-02 — 계산은 `_why_caption` 으로 옮겼다 (`--why_gaps` 가 같은 진단을 보고 파일에 싣는다) · 여기는 찍기만 한다.
+      캡션이 누운 쪽 (90°) 이면 한 줄 더 찍는다 (detail 때만 잰다).
     ⛔ 못 하는 것: 표의 최종 크롭은 안 찍는다 (문서 단위 다수결 · 표 검출이 extract 의 첫 바퀴에 있다) · 옆캡션 (_beside_rect) 의
       막힌 사유는 안 찍는다 (최종 크롭으로만 보인다).
     """
@@ -2198,54 +2313,44 @@ def why(slug, pdfs, key=None):
             for cap, hit in caps:
                 if not hit:
                     continue
-                kind, label, cap_si = hit
-                lab = ("S" + label) if (si_file or cap_si) and not label.upper().startswith("S") else label
-                k = f"{kind[0]}{lab.upper()}"  # extract · figures.json 과 같은 키
+                kind, cap_si = hit[0], hit[2]
+                k = _cap_key(hit, si_file)[0]  # extract · figures.json 과 같은 키
                 if key and k != key:
                     continue
-                cr, captxt = merge_caption(blocks, cap)
-                du, dw = {}, {}
-                up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du, tight=kind != "table")
-                dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw, tight=kind != "table")
-                ok = (up is not None and (ui or ud >= 6)) or (dn is not None and (di or dd >= 6))
+                r = _why_caption(page, blocks, cap, kind, detail=bool(key))
+                cr = r["merged"]
                 print(f"  p{pno+1} {k}{' (SI캡션)' if cap_si else ''} "
-                      f"{'OK' if ok else '⛔'}")
+                      f"{'OK' if r['ok'] else '⛔'}")
                 print(f"      쪽 {tuple(round(v) for v in page.rect)} · "
                       f"캡션블록 {tuple(round(v) for v in cap[:4])} → 병합 "
                       f"{tuple(round(v) for v in cr)}")
-                for nm, r, ni, nd, dg in (("위", up, ui, ud, du), ("아래", dn, di, dd, dw)):
+                for nm, rr, ni, nd, dg in r["sides"]:
                     if "lim" in dg:
                         print(f"      {nm} 경계 y={dg['lim']:.0f} ← {_bound_why(dg.get('by'), page.rect)}")
                     if dg.get("fig"):
                         print(f"        그림 안 글 (경계로 안 씀) {len(dg['fig'])}: "
                               + " · ".join(repr(' '.join(b[4].split())[:28]) for b in dg["fig"][:4]))
-                    if r is None:
+                    if rr is None:
                         print(f"      {nm}: 없음 (높이 36 pt 미만)")
                     else:
-                        print(f"      {nm}: {tuple(round(v) for v in r)} "
-                              f"h={r.height:.0f} 이미지{ni} 벡터{nd}"
+                        print(f"      {nm}: {tuple(round(v) for v in rr)} "
+                              f"h={rr.height:.0f} 이미지{ni} 벡터{nd}"
                               + (f" · {dg['widen']}" if dg.get("widen") else ""))
                 if kind != "table":
-                    fin = region_for(page, tuple(cr), kind, blocks)[0]
+                    fin = r["final"]
                     print(f"      최종 (extract 와 같은 길): {tuple(round(v) for v in fin) if fin is not None else '없음'}")
-                if not ok or key:
-                    g = graphics(page)
+                if r["detail"]:
+                    g = r["graphics"]
+                    if r["rotated_deg"]:
+                        print(f"      캡션 회전 {r['rotated_deg']}° — 누운 캡션 (위 · 아래 영역 판정이 안 맞는다)")
                     print(f"      쪽 전체 그래픽 {len(g)}개: "
-                          + ", ".join(f"{k}{tuple(round(v) for v in r)}" for k, r in g[:4]))
-                    above = [r for _k, r in g if r.y1 <= cr.y0 + 1 and r.get_area() < 0.5 * page.rect.get_area()]
-                    if above:
-                        ua = fitz.Rect(above[0])
-                        for r in above[1:]:
-                            ua |= r
-                        print(f"      캡션 위 그래픽 {len(above)}개 · 합 {tuple(round(v) for v in ua)} "
+                          + ", ".join(f"{gk}{tuple(round(v) for v in gr)}" for gk, gr in g[:4]))
+                    if r["above"]:
+                        print(f"      캡션 위 그래픽 {len(r['above'])}개 · 합 {tuple(round(v) for v in r['above_union'])} "
                               f"(캡션 단 x {cr.x0:.0f}–{cr.x1:.0f})")
-                    fig_up, fig_dn = du.get("fig_all") or set(), dw.get("fig_all") or set()   # 캡션 위 블록은 위 방향 판정으로
-                    top = min(du.get("lim", cr.y0), cr.y0 - 260) if key else cr.y0 - 260   # key: 위 경계부터 (큰 그림도 다 보이게)
-                    near = [b for b in sorted(blocks, key=lambda b: b[1]) if top - 10 <= b[1] < cr.y0 + 260]
+                    near = r["near"]
                     print(f"      캡션 앞뒤 블록 {len(near)}개 ([경계] = 경계로 쓰일 수 있음 · [그림안] = 경계로 안 씀 · [라벨] = 짧은 글):")
-                    for b in near[:80]:
-                        infig = tuple(b[:4]) in (fig_up if b[1] < cr.y0 else fig_dn)
-                        mark = ("그림안" if infig else ("경계" if is_prose(b, page.rect) else "라벨"))
+                    for b, mark in near[:80]:
                         print(f"        {tuple(round(v) for v in b[:4])} [{mark}] "
                               f"{' '.join(b[4].split())[:56]}")
                     if len(near) > 80:
