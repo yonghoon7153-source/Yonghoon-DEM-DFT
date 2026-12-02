@@ -1,0 +1,100 @@
+{
+ "generated": "2026-12-02 21:00",
+ "tool": "tools/litdb/extract_figures.py --fill_gaps",
+ "apply": true,
+ "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "only": "pranami2015",
+ "slug": null,
+ "dpi": 300,
+ "maxpx": 3000,
+ "elapsed_s": 4.9,
+ "skips": {
+  "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
+  "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+  "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
+  "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
+  "withdrawn": "사람이 판정해서 뺀 키다 (figures.json withdrawn · 판정 기록) — 다시 잘려도 넣지 않는다 (손으로 다시 자르거나 사람이 withdrawn 항목을 지운 뒤 · 실측 2026-12-02 ② 미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 도로 넣으려 했다)",
+  "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
+  "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다 · 캡션마다 패널 글자가 다른 묶음 'Figure 2(a):' · 'Figure 2(b):' 은 한 그림의 패널이라 묶음째 더한다 · 2026-12-02 ③ pranami2015 fS2)",
+  "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
+  "page_order": "새 크롭의 쪽이 번호 차례를 깬다 (같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽) — 다른 문서의 같은 번호를 잘랐을 수 있다 (실측 2026-12-02 luo2022 fS2 = SI p1 의 남의 'Figure 2')",
+  "overlap": "새 그림 크롭이 같은 쪽 기존 그림 크롭 (다른 번호 · 추출기가 자른 행) 과 크게 겹친다 (작은 쪽 넓이의 절반 이상) — 둘 중 하나는 틀렸다 · 어느 쪽인지 도구는 모른다 (실측 2026-12-02 nisar2024 f5 · zaby2026 fS2/fS3)",
+  "file_taken": "그 파일 이름이 이미 있다 (디스크 · 다른 행 · git 색인) — 덮어쓰지 않는다",
+  "png_not_on_disk": "이 폴더의 기존 PNG 가 디스크에 없다 (sparse-checkout?) — 그 편은 안 쓴다 (git sparse-checkout add '/litdb/figures/<slug>/*.png' 뒤 다시)",
+  "json_format": "figures.json 을 같은 꼴 (들여쓰기 · 이스케이프 · 끝 줄바꿈) 로 다시 쓸 수 없다 (손으로 고친 꼴) — 그 편은 안 쓴다"
+ },
+ "summary": {
+  "papers": 1,
+  "keys": 1,
+  "added": 0,
+  "papers_with_added": 0,
+  "papers_written": 0,
+  "by_skip": {
+   "png_not_on_disk": 2
+  }
+ },
+ "needs_checkout": [
+  "pranami2015_estimating_error_diffusion_coefficients_md"
+ ],
+ "written": [],
+ "excluded": {
+  "no_digest_mention": [],
+  "no_digest": [],
+  "unreadable_json": []
+ },
+ "match_notes": [
+  "⚠ litdb/pdf_map.tsv 점검",
+  "   아무 PDF 도 못 맞춘 패턴: jacksongreen2005_fem_elastoplastic_hemispherical_contact  ←  'a finite element study of elasto-plastic hemispheric'",
+  "   아무 PDF 도 못 맞춘 패턴: pasha2014_linear_elastoplastic_adhesive_contact  ←  'a linear model of elasto-plastic and adhesive contac'",
+  "   아무 PDF 도 못 맞춘 패턴: thakur2014_eepa_adhesive_elastoplastic_dem  ←  'micromechanical analysis of cohesive granular materi'",
+  "   아무 PDF 도 못 맞춘 패턴: taufactor_tortuosity_factor_tomography_tool  ←  'taufactor an open-source application'",
+  "   아무 PDF 도 못 맞춘 패턴: minnmann2021_jes_charge_transport_bottlenecks  ←  'minnmann_2021_j._electrochem'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_dem_electrical_conductive_paths_assb  ←  'sangrós giménez - modeling the electrical conductive'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2019_dem_calendering_lib_electrode  ←  'numerical simulation of the behavior of lithium-ion '",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional discrete element simulation of ele'",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional_discrete_element_simulation_of_ele'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_lib_electrode_dem_mech_elec_ionic  ←  'mechanical, electrical, and ionic behavior of lithiu'",
+  "   … 외 292개 (이 폴더에 그 PDF 가 없으면 정상)"
+ ],
+ "papers": [
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "pdf": {
+    "main": [
+     "f64f1065-83._Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "si": [
+     "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "how": "제목 85%"
+   },
+   "keys": [
+    "fS2"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS2",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 16 장이 디스크에 없다 (예 fig_1.png)"
+    },
+    {
+     "key": "fS2p2",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 16 장이 디스크에 없다 (예 fig_1.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+    "f64f1065-83._Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 4.9
+  }
+ ]
+}

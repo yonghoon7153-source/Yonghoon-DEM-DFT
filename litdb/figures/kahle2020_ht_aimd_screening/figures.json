@@ -28,6 +28,27 @@
    "blank": 0.61
   },
   {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 We show above how every calculation and data-instance is stored in a directed acyclic graph in AiiDA for one specific material (Li7TaO6). Every node in the graph is either a calculation instance or a data instance. We enlarge, as an example, the orange inset, which shows how a CIF file (represented as a CifData instance) and a dictionary containing parameters (represented by a ParameterData instance) are input to calculation that extracts the structure and standardizes it. A data being input to or output of a calculation is shown by black connecting edges.40 In addition, green lines denote logical provenance (a workflow returning a data instance) and red lines refer to operational provenance (a workflow calling a workflow or calculation). The subgraph corresponding to the structure ingestion is given inside the blue rectangle; the subsequent calculations of band structures, variab",
+   "rotated_deg": 0,
+   "bbox": [
+    75.3,
+    43.8,
+    520.2,
+    292.3
+   ],
+   "w": 1855,
+   "h": 1036,
+   "dpi": 300,
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.79,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -64,6 +85,27 @@
    "dpi": 300,
    "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
    "blank": 0.836
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 We show the MSD of Li and the most prominent host-lattice species at 750 K from FPMD in Li20Ge2P4S24 (top), Li40Cl24O8 (center), and Li20Cl12O4 (bottom). The MSD of the entire trajectory is shown as a solid line, calculated using eqn (2). The thin lines show the tracer diﬀusion calculated for diﬀerent blocks of the trajectory; from each such line, we calculate the mean and error of the diﬀusion coeﬃcient from the slope of the linear fit between 20 ps and 30 ps (dashed lines).",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    466.9
+   ],
+   "w": 1090,
+   "h": 1764,
+   "dpi": 300,
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.899,
+   "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
    "key": "f6",
@@ -256,6 +298,69 @@
    "dpi": 300,
    "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
    "blank": 0.858
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 We plot the bandgap at Vexp on the x-axis against the bandgap at Vrel on the y-axis, with color encoding the relative vol- ume change.",
+   "rotated_deg": 0,
+   "bbox": [
+    326.3,
+    150.5,
+    575.5,
+    340.9
+   ],
+   "w": 1039,
+   "h": 794,
+   "dpi": 300,
+   "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.926,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 1,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 We plot the diffusion coefﬁcient estimated from the to- tal MSD at 50 ps on the y-axis against the diffusion coefﬁcients estimate from the slope of the MSD between 8 ps and 10 ps.",
+   "rotated_deg": 0,
+   "bbox": [
+    336.9,
+    450.3,
+    575.5,
+    632.2
+   ],
+   "w": 995,
+   "h": 759,
+   "dpi": 300,
+   "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.921,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 We plot the estimate from the slope of the MSD at t′ = 40 ps against the estimates at 5 ps, 10 ps, 20 ps, and 30 ps in the top left, top right, bottom left, and bottom right corner, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    35.9,
+    303.2,
+    575.5,
+    711.1
+   ],
+   "w": 2249,
+   "h": 1700,
+   "dpi": 300,
+   "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "blank": 0.943,
+   "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
    "key": "fS4",
@@ -2528,6 +2633,23 @@
    ],
    "src": [
     "41. High-throughput computational screening for solid-state Li-ion conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f2",
+    "f5",
+    "fS1",
+    "fS2",
+    "fS3"
+   ],
+   "src": [
+    "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+    "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
    ],
    "dpi": 300,
    "maxpx": 3000

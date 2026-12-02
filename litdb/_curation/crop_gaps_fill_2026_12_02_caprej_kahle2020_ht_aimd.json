@@ -1,0 +1,191 @@
+{
+ "generated": "2026-12-02 21:00",
+ "tool": "tools/litdb/extract_figures.py --fill_gaps",
+ "apply": true,
+ "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "only": "kahle2020_ht_aimd",
+ "slug": null,
+ "dpi": 300,
+ "maxpx": 3000,
+ "elapsed_s": 89.4,
+ "skips": {
+  "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
+  "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+  "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
+  "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
+  "withdrawn": "사람이 판정해서 뺀 키다 (figures.json withdrawn · 판정 기록) — 다시 잘려도 넣지 않는다 (손으로 다시 자르거나 사람이 withdrawn 항목을 지운 뒤 · 실측 2026-12-02 ② 미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 도로 넣으려 했다)",
+  "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
+  "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다 · 캡션마다 패널 글자가 다른 묶음 'Figure 2(a):' · 'Figure 2(b):' 은 한 그림의 패널이라 묶음째 더한다 · 2026-12-02 ③ pranami2015 fS2)",
+  "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
+  "page_order": "새 크롭의 쪽이 번호 차례를 깬다 (같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽) — 다른 문서의 같은 번호를 잘랐을 수 있다 (실측 2026-12-02 luo2022 fS2 = SI p1 의 남의 'Figure 2')",
+  "overlap": "새 그림 크롭이 같은 쪽 기존 그림 크롭 (다른 번호 · 추출기가 자른 행) 과 크게 겹친다 (작은 쪽 넓이의 절반 이상) — 둘 중 하나는 틀렸다 · 어느 쪽인지 도구는 모른다 (실측 2026-12-02 nisar2024 f5 · zaby2026 fS2/fS3)",
+  "file_taken": "그 파일 이름이 이미 있다 (디스크 · 다른 행 · git 색인) — 덮어쓰지 않는다",
+  "png_not_on_disk": "이 폴더의 기존 PNG 가 디스크에 없다 (sparse-checkout?) — 그 편은 안 쓴다 (git sparse-checkout add '/litdb/figures/<slug>/*.png' 뒤 다시)",
+  "json_format": "figures.json 을 같은 꼴 (들여쓰기 · 이스케이프 · 끝 줄바꿈) 로 다시 쓸 수 없다 (손으로 고친 꼴) — 그 편은 안 쓴다"
+ },
+ "summary": {
+  "papers": 1,
+  "keys": 7,
+  "added": 5,
+  "papers_with_added": 1,
+  "papers_written": 1,
+  "by_skip": {
+   "not_cropped_now": 2
+  }
+ },
+ "needs_checkout": [],
+ "written": [
+  "kahle2020_ht_aimd_screening"
+ ],
+ "excluded": {
+  "no_digest_mention": [],
+  "no_digest": [],
+  "unreadable_json": []
+ },
+ "match_notes": [
+  "⚠ litdb/pdf_map.tsv 점검",
+  "   아무 PDF 도 못 맞춘 패턴: jacksongreen2005_fem_elastoplastic_hemispherical_contact  ←  'a finite element study of elasto-plastic hemispheric'",
+  "   아무 PDF 도 못 맞춘 패턴: pasha2014_linear_elastoplastic_adhesive_contact  ←  'a linear model of elasto-plastic and adhesive contac'",
+  "   아무 PDF 도 못 맞춘 패턴: thakur2014_eepa_adhesive_elastoplastic_dem  ←  'micromechanical analysis of cohesive granular materi'",
+  "   아무 PDF 도 못 맞춘 패턴: taufactor_tortuosity_factor_tomography_tool  ←  'taufactor an open-source application'",
+  "   아무 PDF 도 못 맞춘 패턴: minnmann2021_jes_charge_transport_bottlenecks  ←  'minnmann_2021_j._electrochem'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_dem_electrical_conductive_paths_assb  ←  'sangrós giménez - modeling the electrical conductive'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2019_dem_calendering_lib_electrode  ←  'numerical simulation of the behavior of lithium-ion '",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional discrete element simulation of ele'",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional_discrete_element_simulation_of_ele'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_lib_electrode_dem_mech_elec_ionic  ←  'mechanical, electrical, and ionic behavior of lithiu'",
+  "   … 외 292개 (이 폴더에 그 PDF 가 없으면 정상)"
+ ],
+ "papers": [
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf"
+    ],
+    "si": [
+     "DFT 먹인 논문/41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f2",
+    "f5",
+    "f7",
+    "f13",
+    "fS1",
+    "fS2",
+    "fS3"
+   ],
+   "added": [
+    {
+     "key": "f2",
+     "file": "fig_2.png",
+     "page": 4,
+     "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+     "bbox": [
+      75.3,
+      43.8,
+      520.2,
+      292.3
+     ],
+     "w": 1855,
+     "h": 1036,
+     "bytes": 1264991,
+     "sha256": "69bc810984a81fc8cb543acf4d5f3ff0edf5555088d91d1f4c7093df02dea2a0"
+    },
+    {
+     "key": "f5",
+     "file": "fig_5.png",
+     "page": 8,
+     "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+     "bbox": [
+      36.5,
+      43.8,
+      298.0,
+      466.9
+     ],
+     "w": 1090,
+     "h": 1764,
+     "bytes": 337137,
+     "sha256": "114c41fa19f7183c766d797ef5d43f67fcafa42fe13dd994f28aef6fc423c38e"
+    },
+    {
+     "key": "fS1",
+     "file": "fig_S1.png",
+     "page": 1,
+     "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+     "bbox": [
+      326.3,
+      150.5,
+      575.5,
+      340.9
+     ],
+     "w": 1039,
+     "h": 794,
+     "bytes": 30596,
+     "sha256": "4d1ce245f35a05b0e02e2d530e3f9b618e193dc28252090ccb98c17042d6fb6e"
+    },
+    {
+     "key": "fS2",
+     "file": "fig_S2.png",
+     "page": 1,
+     "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+     "bbox": [
+      336.9,
+      450.3,
+      575.5,
+      632.2
+     ],
+     "w": 995,
+     "h": 759,
+     "bytes": 16093,
+     "sha256": "375fa6cfeabfb64dabe98b66026f78f88170a3db0fb43745cb7f66b1598f32b1"
+    },
+    {
+     "key": "fS3",
+     "file": "fig_S3.png",
+     "page": 2,
+     "src": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+     "bbox": [
+      35.9,
+      303.2,
+      575.5,
+      711.1
+     ],
+     "w": 2249,
+     "h": 1700,
+     "bytes": 129374,
+     "sha256": "7afebaf24a85129360f6682b5ca65c7aa97b1c7f395f0ea6c5228eab8204c234"
+    }
+   ],
+   "skipped": [
+    {
+     "key": "f7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f13",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": true,
+   "error": null,
+   "known_src": [
+    "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+    "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "figures_json_sha256": {
+    "before": "1e3a813ce8296e84fc83b3e8c195ff49dc766a69b0de05b30b253067615f82dc",
+    "after": "a138d8b94055d78074a3d169d26354528f84b3047dacb9063d9b2783fe208220"
+   },
+   "elapsed_s": 89.4
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "old": "tools/litdb/_ef_old_8b87.py",
+ "new": "tools/litdb/extract_figures.py",
+ "dirs": [
+  "/home/yonghoon71/litdb_gap_inbox",
+  "/home/yonghoon71/litdb-api/litdb/inbox"
+ ],
+ "counts": {
+  "pdf": 148,
+  "page": 2211,
+  "block": 41948
+ },
+ "changed": [
+  {
+   "pdf": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 4,
+   "block": [
+    42.5,
+    294.3,
+    552.7,
+    371.6
+   ],
+   "old": "verb_rest",
+   "new": [
+    "figure",
+    "2",
+    false
+   ],
+   "why": "typo:doc_style",
+   "fonts": [
+    "AdvOTd3a5f740",
+    "AdvOT9b12cd41"
+   ],
+   "text": "Fig. 2 We show above how every calculation and data-instance is stored in a directed acyclic graph in AiiDA for one specific material (Li7TaO6). Every node in t"
+  },
+  {
+   "pdf": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 7,
+   "block": [
+    42.5,
+    601.0,
+    552.8,
+    628.4
+   ],
+   "old": "verb_rest",
+   "new": [
+    "table",
+    "1",
+    false
+   ],
+   "why": "typo:doc_style",
+   "fonts": [
+    "AdvOTd3a5f740",
+    "AdvOT9b12cd41"
+   ],
+   "text": "Table 1 For all structures that we classify as fast-ionic conductors, we report the stoichiometric formula, the database and identifier of the repository this s"
+  },
+  {
+   "pdf": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 8,
+   "block": [
+    42.5,
+    468.9,
+    292.0,
+    536.1
+   ],
+   "old": "verb_rest",
+   "new": [
+    "figure",
+    "5",
+    false
+   ],
+   "why": "typo:doc_style",
+   "fonts": [
+    "AdvOTd3a5f740",
+    "AdvOT9b12cd41"
+   ],
+   "text": "Fig. 5 We show the MSD of Li and the most prominent host-lattice species at 750 K from FPMD in Li20Ge2P4S24 (top), Li40Cl24O8 (center), and Li20Cl12O4 (bottom)."
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 1,
+   "block": [
+    332.3,
+    345.2,
+    569.5,
+    373.4
+   ],
+   "old": "verb_rest",
+   "new": [
+    "figure",
+    "S1",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Fig. S1 We plot the bandgap at Vexp on the x-axis against the bandgap at Vrel on the y-axis, with color encoding the relative vol- ume change."
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 1,
+   "block": [
+    342.9,
+    637.1,
+    569.5,
+    665.3
+   ],
+   "old": "verb_rest",
+   "new": [
+    "figure",
+    "S2",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Fig. S2 We plot the diffusion coefﬁcient estimated from the to- tal MSD at 50 ps on the y-axis against the diffusion coefﬁcients estimate from the slope of the "
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 2,
+   "block": [
+    42.5,
+    713.1,
+    569.5,
+    734.1
+   ],
+   "old": "verb_rest",
+   "new": [
+    "figure",
+    "S3",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Fig. S3 We plot the estimate from the slope of the MSD at t′ = 40 ps against the estimates at 5 ps, 10 ps, 20 ps, and 30 ps in the top left, top right, bottom l"
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 18,
+   "block": [
+    42.5,
+    51.5,
+    569.5,
+    69.6
+   ],
+   "old": "verb_rest",
+   "new": [
+    "table",
+    "S2",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Table S2 We list all the structures that have been calculated only at 1000 K, and where we ﬁnd diffusion of Li ions, although not high enough to warrant a calcu"
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 22,
+   "block": [
+    42.5,
+    78.1,
+    554.0,
+    86.1
+   ],
+   "old": "verb_rest",
+   "new": [
+    "table",
+    "S3",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Table S3 We list the structures that we ﬁnd to be non-diffusive structures. We only calculated the diffusion at 1000 K. This is the ﬁrst of two tables"
+  },
+  {
+   "pdf": "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "page": 23,
+   "block": [
+    42.5,
+    51.5,
+    414.2,
+    59.5
+   ],
+   "old": "verb_rest",
+   "new": [
+    "table",
+    "S4",
+    false
+   ],
+   "why": "typo:bold",
+   "fonts": [
+    "NimbusSanL-Bold",
+    "NimbusSanL-Regu"
+   ],
+   "text": "Table S4 We list the structures that we ﬁnd to be non-diffusive structures. This is the second of two tables"
+  },
+  {
+   "pdf": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "page": 1,
+   "block": [
+    72.0,
+    242.5,
+    542.0,
+    265.6
+   ],
+   "old": "no_separator",
+   "new": [
+    "figure",
+    "1",
+    false
+   ],
+   "why": "panel",
+   "fonts": null,
+   "text": "Figure 1(a): Distribution of SD for a representative (τ = 1) obtained from the simulation of N = 125 LJ particles. Red curve represents a fit to normal distribu"
+  },
+  {
+   "pdf": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "page": 1,
+   "block": [
+    72.0,
+    549.0,
+    536.5,
+    572.6
+   ],
+   "old": "no_separator",
+   "new": [
+    "figure",
+    "1",
+    false
+   ],
+   "why": "panel",
+   "fonts": null,
+   "text": "Figure 1(b): Distribution of magnitude of displacements for a representative (τ = 1) obtained from the simulation of N = 125 LJ particles. Red curve represents "
+  },
+  {
+   "pdf": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "page": 2,
+   "block": [
+    72.0,
+    255.2,
+    487.1,
+    267.2
+   ],
+   "old": "no_separator",
+   "new": [
+    "figure",
+    "2",
+    false
+   ],
+   "why": "panel",
+   "fonts": null,
+   "text": "Figure 2(a): Distribution of D for L = 11.26, N=1000. Red curve represents a fit to normal distribution."
+  },
+  {
+   "pdf": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "page": 2,
+   "block": [
+    72.0,
+    558.8,
+    513.8,
+    568.8
+   ],
+   "old": "no_separator",
+   "new": [
+    "figure",
+    "2",
+    false
+   ],
+   "why": "panel",
+   "fonts": null,
+   "text": "Figure 2(b): Distribution of D for a given L = 5.63, N = 125. Red curve represents a fit to normal distribution."
+  }
+ ],
+ "by_why": {
+  "typo:doc_style": 3,
+  "typo:bold": 6,
+  "panel": 4
+ },
+ "verb_rest_left": [],
+ "elapsed_s": 51.8
+}
