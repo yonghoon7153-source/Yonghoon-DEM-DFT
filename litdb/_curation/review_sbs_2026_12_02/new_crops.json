@@ -1,0 +1,202 @@
+{
+ "huang2022_li2sis3_anomalous_conductivity_bvse": {
+  "f1": {
+   "page": 2,
+   "bbox": [
+    45.5,
+    265.4,
+    297.5,
+    386.4
+   ],
+   "w": 1051,
+   "h": 504,
+   "dpi": 300,
+   "blank": 0.827,
+   "src": "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
+   "file": "fig_1.png",
+   "caption": "Figure 1. (a) Ternary diagram of Li2S−SiS2−P2S5. The solid electrolytes synthesized in this study are summarized here. The pink area indicat"
+  },
+  "f2": {
+   "page": 2,
+   "bbox": [
+    309.4,
+    253.0,
+    561.5,
+    457.9
+   ],
+   "w": 1051,
+   "h": 854,
+   "dpi": 300,
+   "blank": 0.845,
+   "src": "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Time-of-ﬂight neutron diﬀraction patterns and the corresponding Rietveld reﬁnement ﬁts of n-Li2SiS3 at 298 K. The experimental"
+  }
+ },
+ "sakuda2013_sulfide_mechanical_property": {
+  "f4": {
+   "page": 3,
+   "bbox": [
+    61.6,
+    526.0,
+    273.3,
+    713.3
+   ],
+   "w": 883,
+   "h": 782,
+   "dpi": 300,
+   "blank": 0.934,
+   "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "file": "fig_4.png",
+   "caption": "Figure 4 | Relationship between molding pressure and ionic conductivity of 75Li2S?25P2S5 glass. Dashed line indicates the conductivity of 75"
+  },
+  "f5": {
+   "page": 3,
+   "bbox": [
+    322.6,
+    536.9,
+    534.4,
+    724.2
+   ],
+   "w": 883,
+   "h": 781,
+   "dpi": 300,
+   "blank": 0.939,
+   "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "file": "fig_5.png",
+   "caption": "Figure 5 | Young’s modulus of Li2S–P2S5 glassy solid electrolytes for four different Li2S contents."
+  }
+ },
+ "zaby2026_reliable_conductivity_estimates_md": {
+  "f5": {
+   "page": 12,
+   "bbox": [
+    61.4,
+    26.0,
+    272.9,
+    286.2
+   ],
+   "w": 883,
+   "h": 1085,
+   "dpi": 300,
+   "blank": 0.821,
+   "src": "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | Integral of the autocorrelation functions used to calculate the ionic conductivity within the GK approach for the LiFSI/DME syste"
+  },
+  "f6": {
+   "page": 12,
+   "bbox": [
+    326.6,
+    28.4,
+    529.2,
+    255.2
+   ],
+   "w": 845,
+   "h": 946,
+   "dpi": 300,
+   "blank": 0.693,
+   "src": "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 | Conductivities for the LiFSI/DME system obtained from the Einstein–Helfand (top) or Green–Kubo approach (bottom) with dif- ferent"
+  }
+ },
+ "pranami2015_estimating_error_diffusion_coefficients_md": {
+  "fS5": {
+   "page": 4,
+   "bbox": [
+    66.0,
+    384.9,
+    279.4,
+    526.3
+   ],
+   "w": 889,
+   "h": 591,
+   "dpi": 300,
+   "blank": 0.942,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S5.png",
+   "caption": "Figure 5: Residuals vs 1/L indicates missing term(s)."
+  },
+  "fS6": {
+   "page": 4,
+   "bbox": [
+    66.0,
+    384.9,
+    550.7,
+    526.2
+   ],
+   "w": 2020,
+   "h": 590,
+   "dpi": 300,
+   "blank": 0.865,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S6.png",
+   "caption": "Figure 6: Residual distribution is normally distributed. Summary of Fit RSquare 0.990292 Analysis of Variance Source DF Sum of Squares Mean "
+  },
+  "fS9": {
+   "page": 6,
+   "bbox": [
+    64.6,
+    50.9,
+    547.4,
+    216.6
+   ],
+   "w": 2012,
+   "h": 691,
+   "dpi": 300,
+   "blank": 0.851,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S9.png",
+   "caption": "Figure 9: Residuals vs 1/L indicates missing term(s)."
+  },
+  "fS10": {
+   "page": 6,
+   "bbox": [
+    64.6,
+    56.4,
+    556.2,
+    216.6
+   ],
+   "w": 2049,
+   "h": 668,
+   "dpi": 300,
+   "blank": 0.853,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S10.png",
+   "caption": "Figure 10: Pearson’s Residuals are normally distributed, N = 1000 Summary of Fit RSquare 0.989298 Analysis of Variance Source DF Sum of Squa"
+  },
+  "fS13": {
+   "page": 7,
+   "bbox": [
+    66.0,
+    325.5,
+    262.8,
+    466.8
+   ],
+   "w": 820,
+   "h": 590,
+   "dpi": 300,
+   "blank": 0.971,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S13.png",
+   "caption": "Figure 13: Residuals vs 1/L indicates missing term(s)."
+  },
+  "fS14": {
+   "page": 7,
+   "bbox": [
+    66.0,
+    325.5,
+    550.6,
+    466.8
+   ],
+   "w": 2019,
+   "h": 590,
+   "dpi": 300,
+   "blank": 0.897,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "file": "fig_S14.png",
+   "caption": "Figure 14: Pearson’s Residuals are normally distributed. Summary of Fit RSquare 0.881493 Analysis of Variance Source DF Sum of Squares Mean "
+  }
+ }
+}
