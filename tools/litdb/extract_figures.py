@@ -269,7 +269,19 @@ CAPTION_BRANCHES = {
 #   ⚠ 열쇠가 글이라 같은 실행 안에서 같은 글이면 어느 문서에서 왔든 캡션이다 — extract · why 가 논문마다 비운다.
 #   ⛔ 못 하는 것: 굵기 정보가 없는 스캔 · OCR 본 · 머리와 뒤 글을 같은 굵기로 찍는 저널 · 머리 글자가 span 에 다 안 들어 있는 블록
 #     (dict 줄을 blocks 와 못 맞추면 안 푼다).
+# ⛔⛔ 2026-12-02 lab 진단 (`crop_gaps_caprej_regress_2026_12_02.json` · spans) — kahle2020 **본문** (RSC 출판 PDF) 은 글꼴 이름이 가려져
+#   있다 ('AdvOTd3a5f740' · 굵음 깃발 없음) — 머리 'Fig. 2' 와 뒤 글은 **다른 글꼴**인데 굵은지는 못 읽어 그림 2 · 5 가 그대로 남았다.
+#   그래서 두 번째 근거를 둔다: 머리 (한 글꼴) 와 뒤 첫 글자의 **글꼴 짝이 같은 문서에서 글로 받은 캡션의 짝과 같으면** 캡션이다
+#   (`_doc_caption_styles` · 그 논문의 'Fig. 6 Li-Ionic density …' 가 같은 짝 AdvOTd3a5f740 → AdvOT9b12cd41). 같은 글꼴 짝 (머리 = 뒤) 은
+#   근거가 아니다. 근거는 기록의 how ('bold' · 'doc_style') 에 남는다.
 _TYPO_CAPS = {}
+_TYPO_STYLE = {}                               # (id(doc), 이름, 쪽 수) → {(머리 글꼴, 뒤 글꼴)} — 글로 받은 캡션의 글꼴 짝 (논문마다 비움)
+
+
+def _typo_reset():
+    """굵은 머리 · 글꼴 짝 기록을 비운다 — extract · why 가 논문 (PDF 묶음) 마다 부른다."""
+    _TYPO_CAPS.clear()
+    _TYPO_STYLE.clear()
 
 
 def _caption_verdict(text):
@@ -523,19 +535,73 @@ def _typo_head(dl, text):
     return bool(hb and not rb), hf, rf
 
 
+def _head_rest_fonts(dl, text):
+    """블록 머리 캡션의 (머리 글꼴, 뒤 첫 글자 글꼴) — 머리 (키워드 + 번호) 글자가 한 글꼴이 아니면 머리는 None · 뒤 글이 없거나
+    span 글자가 모자라면 뒤는 None. 뒤 첫 글자 = CAP_RE 의 rest 첫 글자 (구분자 '.' ':' 는 건너뛴다). 순수 함수."""
+    t = " ".join((text or "").split())
+    m = CAP_RE.match(t)
+    if dl is None or not m:
+        return None, None
+    nh = sum(not ch.isspace() for ch in t[:m.end("label")])
+    nr = sum(not ch.isspace() for ch in t[:m.start("rest")]) if m.group("rest") else None
+    i, hf, rf, mixed = 0, None, None, False
+    for _txt, _bb, spans in dl:
+        for sp in spans:
+            for ch in sp.get("text", ""):
+                if ch.isspace():
+                    continue
+                if i < nh:
+                    f = sp.get("font")
+                    mixed = mixed or (hf is not None and f != hf)
+                    hf = f if hf is None else hf
+                elif nr is not None and i == nr:
+                    rf = sp.get("font")
+                i += 1
+    if i < nh:
+        hf = None
+    return (None if mixed else hf), rf
+
+
+def _doc_caption_styles(doc):
+    """문서에서 **글로 받은** 블록 머리 캡션들의 (머리 글꼴, 뒤 글꼴) 짝 (머리 ≠ 뒤 인 것만) — `_TYPO_STYLE` 에 논문마다 한 번.
+    블록은 get_text('blocks') 로 따로 읽는다 (text_blocks 를 부르면 다시 이리 들어온다). 캡션이 있는 쪽만 dict 를 뽑는다."""
+    k = (id(doc), doc.name, doc.page_count)
+    if k not in _TYPO_STYLE:
+        st = set()
+        for pno in range(doc.page_count):
+            page = doc[pno]
+            caps = [b for b in page.get_text("blocks") if b[6] == 0 and b[4].strip() and _caption_verdict(b[4])[0]]
+            if not caps:
+                continue
+            by_no = _dict_lines_by_block(page)
+            for b in caps:
+                hf, rf = _head_rest_fonts(_block_dict_lines(b, by_no), b[4])
+                if hf and rf and hf != rf:
+                    st.add((hf, rf))
+        _TYPO_STYLE[k] = st
+    return _TYPO_STYLE[k]
+
+
 def _typo_register(page, blocks):
-    """쪽의 블록 중 판정 갈래가 verb_rest 인 것만 글꼴로 다시 본다 — 머리 굵음 + 뒤 보통이면 `_TYPO_CAPS` 에 적는다
-    (열쇠 = 빈칸 정규화한 블록 글 · 값 = 쪽 · 블록 · 글꼴 근거). verb_rest 블록이 없는 쪽은 dict 추출을 안 한다.
+    """쪽의 블록 중 판정 갈래가 verb_rest 인 것만 글꼴로 다시 본다 — ① 머리 굵음 + 뒤 보통 (how 'bold') · 아니면 ② 머리 (한 글꼴) ≠ 뒤
+    글꼴이고 그 짝이 같은 문서의 글로 받은 캡션 짝 (`_doc_caption_styles`) 이면 (how 'doc_style') `_TYPO_CAPS` 에 적는다
+    (열쇠 = 빈칸 정규화한 블록 글 · 값 = 쪽 · 블록 · 글꼴 근거 · how). verb_rest 블록이 없는 쪽은 dict 추출을 안 한다.
     줄 좌표를 못 맞추면 (`_block_dict_lines` None) 적지 않는다 — 보수 쪽 (종전처럼 본문)."""
     cand = [b for b in blocks if _caption_verdict(b[4])[1] == "verb_rest"]
     if not cand:
         return
     by_no = _dict_lines_by_block(page)
     for b in cand:
-        ok, hf, rf = _typo_head(_block_dict_lines(b, by_no), b[4])
+        dl = _block_dict_lines(b, by_no)
+        ok, hf, rf = _typo_head(dl, b[4])
+        how = "bold"
+        if not ok:
+            h2, r2 = _head_rest_fonts(dl, b[4])
+            if h2 and r2 and h2 != r2 and (h2, r2) in _doc_caption_styles(page.parent):
+                ok, hf, rf, how = True, h2, r2, "doc_style"
         if ok:
             _TYPO_CAPS[" ".join(b[4].split())] = {"src": Path(page.parent.name or "").name, "page": page.number + 1,
-                                                   "block": _r1(b[:4]), "head_font": hf, "rest_font": rf}
+                                                   "block": _r1(b[:4]), "head_font": hf, "rest_font": rf, "how": how}
 
 
 def _typo_log(dblocks, si_file):
@@ -548,7 +614,8 @@ def _typo_log(dblocks, si_file):
             h = is_caption(b[4]) if ev else None
             if h:
                 out.append({"page": pno + 1, "block": _r1(b[:4]), "key": _cap_key(h, si_file)[0],
-                            "text": " ".join(b[4].split())[:120], "head_font": ev["head_font"], "rest_font": ev["rest_font"]})
+                            "text": " ".join(b[4].split())[:120], "head_font": ev["head_font"], "rest_font": ev["rest_font"],
+                            "how": ev.get("how")})
     return out
 
 
@@ -1755,7 +1822,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
     out_dir = OUT_ROOT / slug
     found, seen, skipped, near, votes, refs = [], {}, [], [], [], []
     taken = set()                              # 이번 실행에서 쓴 파일 이름 — 같은 번호 꼬리표가 겹치지 않게 (_dup_demote)
-    _TYPO_CAPS.clear()                         # 굵은 머리 캡션 기록은 논문 (이 실행의 PDF 묶음) 마다 새로 (위 _TYPO_CAPS 주석)
+    _typo_reset()                              # 굵은 머리 · 글꼴 짝 기록은 논문 (이 실행의 PDF 묶음) 마다 새로 (위 _TYPO_CAPS 주석)
     si_given = any(SI_TAG.search(Path(p).stem) for p in pdf_paths)   # SI 번호의 끝 번호 대조는 SI 가 있을 때만
     for pdf_path in pdf_paths:
         _GCACHE.clear()                        # 문서마다 비운다 (위 주석 참고)
@@ -2629,7 +2696,7 @@ def why(slug, pdfs, key=None):
     ⛔ 못 하는 것: 표의 최종 크롭은 안 찍는다 (문서 단위 다수결 · 표 검출이 extract 의 첫 바퀴에 있다) · 옆캡션 (_beside_rect) 의
       막힌 사유는 안 찍는다 (최종 크롭으로만 보인다).
     """
-    _TYPO_CAPS.clear()                         # extract 와 같다 — 굵은 머리 캡션 기록은 논문마다 새로
+    _typo_reset()                              # extract 와 같다 — 굵은 머리 · 글꼴 짝 기록은 논문마다 새로
     for pdf_path in pdfs:
         _GCACHE.clear()
         doc = fitz.open(pdf_path)
@@ -2640,8 +2707,9 @@ def why(slug, pdfs, key=None):
         for e in _typo_log(dblocks, si_file):
             if key and e["key"] != key:
                 continue
-            print(f"  p{e['page']} {e['key']} 굵은 머리 캡션 — 본문 표지 낱말 (verb_rest) 로 시작하지만 머리 굵음 ({e['head_font']}) · "
-                  f"뒤 보통 ({e['rest_font']}) → 캡션 · {e['text'][:60]!r}")
+            basis = (f"머리 굵음 ({e['head_font']}) · 뒤 보통 ({e['rest_font']})" if e.get("how") == "bold" else
+                     f"머리 · 뒤 글꼴 짝 ({e['head_font']} → {e['rest_font']}) 이 이 문서의 다른 캡션과 같음")
+            print(f"  p{e['page']} {e['key']} 굵은 머리 캡션 — 본문 표지 낱말 (verb_rest) 로 시작하지만 {basis} → 캡션 · {e['text'][:60]!r}")
         for e in mid_log:
             if key and e["key"] != key:
                 continue
@@ -3086,7 +3154,8 @@ FILL_SKIPS = {
     "withdrawn": "사람이 판정해서 뺀 키다 (figures.json withdrawn · 판정 기록) — 다시 잘려도 넣지 않는다 (손으로 다시 자르거나 "
                  "사람이 withdrawn 항목을 지운 뒤 · 실측 2026-12-02 ② 미리보기가 ① 에서 뺀 zaby2026 fS2 · fS17 을 도로 넣으려 했다)",
     "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
-    "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다)",
+    "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다 · 캡션마다 패널 글자가 "
+                 "다른 묶음 'Figure 2(a):' · 'Figure 2(b):' 은 한 그림의 패널이라 묶음째 더한다 · 2026-12-02 ③ pranami2015 fS2)",
     "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
     "page_order": "새 크롭의 쪽이 번호 차례를 깬다 (같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽) — "
                   "다른 문서의 같은 번호를 잘랐을 수 있다 (실측 2026-12-02 luo2022 fS2 = SI p1 의 남의 'Figure 2')",
@@ -3116,6 +3185,28 @@ def _int_page(r):
         return int(r.get("page"))
     except (TypeError, ValueError):
         return None
+
+
+def _panel_letter(caption):
+    """캡션 머리의 번호에 붙은 괄호 패널 글자 ('Figure 2(a): …' → 'a') · 없으면 None (CAP_RE 의 panel · 2026-12-02 ③)."""
+    m = CAP_RE.match(" ".join((caption or "").split()))
+    return m.group("panel").lower() if m and m.group("panel") else None
+
+
+def _panel_group(meta, r):
+    """새 추출의 같은 번호 묶음 (duplicate_labels) 중 r 이 든 묶음이 **한 그림의 패널들**이면 그 행들 (meta 차례) · 아니면 None.
+    패널 묶음 = 묶음의 모든 캡션이 번호에 붙은 패널 글자를 갖고 ('Figure 2(a):' · 'Figure 2(b):') 그 글자가 다 다르다.
+    ⛔ 못 하는 것: 패널 글자 없이 같은 번호인 묶음 (두 문서 · 이어지는 쪽 · 오인) 은 여전히 사람이 고른다 (dup_label)."""
+    for d_ in meta.get("duplicate_labels") or []:
+        ks = list(d_.get("keys") or [])
+        if r.get("key") not in ks:
+            continue
+        rows = [x for x in meta.get("figures") or [] if x.get("key") in ks]
+        lets = [_panel_letter(x.get("caption")) for x in rows]
+        if len(rows) == len(ks) >= 2 and all(lets) and len(set(lets)) == len(lets):
+            return rows
+        return None
+    return None
 
 
 def _fill_page_order(r, figs):
@@ -3288,6 +3379,19 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
         dup = {k for d_ in meta.get("duplicate_labels") or [] for k in d_.get("keys", [])}
         tracked = _git_tracked(sd)
         out, sk = [], []
+
+        def check(r):                          # 한 행의 거르기 (src · 쪽 차례 · 겹침 · 파일 이름) → (사유, 사정) or None
+            if known and r["src"] not in known:
+                return "src_mismatch", f"새 {r['src']} · 기존 {', '.join(sorted(known))}"[:200]
+            if (po_ := _fill_page_order(r, figs)):
+                return "page_order", po_
+            if (ov_ := _fill_overlap(r, figs)):
+                return "overlap", ov_
+            if r["file"] in used or (sd / r["file"]).exists() or (tracked is not None and r["file"] in tracked):
+                where = ("다른 행" if r["file"] in used else "디스크" if (sd / r["file"]).exists()
+                         else "git 색인 (디스크에는 없다 · sparse?)")
+                return "file_taken", f"{r['file']} ← {where}"
+            return None
         for k in keys:
             r = newby.get(k)
             if k in have:
@@ -3296,20 +3400,22 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
                 sk.append((k, "withdrawn", f"{wd[k].get('date') or '?'} · {' '.join(str(wd[k].get('why') or '').split())[:90]}"))
             elif r is None:
                 sk.append((k, "not_cropped_now", ""))
-            elif k in dup or r.get("duplicate_label"):
-                sk.append((k, "dup_label", f"같은 번호 {r.get('duplicate_label') or r.get('label')}"))
-            elif known and r["src"] not in known:
-                sk.append((k, "src_mismatch", f"새 {r['src']} · 기존 {', '.join(sorted(known))}"[:200]))
-            elif (po_ := _fill_page_order(r, figs)):
-                sk.append((k, "page_order", po_))
-            elif (ov_ := _fill_overlap(r, figs)):
-                sk.append((k, "overlap", ov_))
-            elif r["file"] in used or (sd / r["file"]).exists() or (tracked is not None and r["file"] in tracked):
-                where = ("다른 행" if r["file"] in used else "디스크" if (sd / r["file"]).exists()
-                         else "git 색인 (디스크에는 없다 · sparse?)")
-                sk.append((k, "file_taken", f"{r['file']} ← {where}"))
             else:
-                out.append(r)
+                grp = [r]
+                if k in dup or r.get("duplicate_label"):
+                    grp = _panel_group(meta, r)
+                    if grp is None:
+                        sk.append((k, "dup_label", f"같은 번호 {r.get('duplicate_label') or r.get('label')}"))
+                        continue
+                    present = [g["key"] for g in grp if g["key"] in have]
+                    if present:                # 패널 하나만 이미 있으면 묶음이 어긋났다 — 통째로 안 옮긴다
+                        sk.append((k, "key_present", f"패널 묶음의 {', '.join(present)} 이 이미 있다"))
+                        continue
+                bad = next((b_ for g in grp if (b_ := check(g))), None)
+                if bad:
+                    sk.append((k,) + bad)      # 묶음은 통째로 — 패널 하나라도 걸리면 다 안 옮긴다
+                else:
+                    out.extend(g for g in grp if g not in out)
         return out, sk, tracked
     try:
         meta0, _sk0 = extract(pdfs, slug, dry=True, dpi=dpi, maxpx=maxpx)      # ① 고르기 — 아무것도 안 쓴다
@@ -5120,6 +5226,49 @@ def selftest():
             chk("두 번째 적용은 더할 것 0 · 쓴 편 0 · 폴더 그대로 (gfa_fill 은 이제 빈 번호가 없어 대상도 아니다)",
                 rc_2 == 0 and r2["summary"]["added"] == 0 and r2["written"] == [] and _fhash() == h1
                 and "gfa_fill" not in [p_["slug"] for p_ in r2["papers"]])
+            # (M) 패널 캡션 묶음 (2026-12-02 ③ · pranami2015 SI 꼴) — 같은 번호 둘이어도 캡션마다 패널 글자가 다르면 묶음째 더한다
+            mp_ = {"figures": [{"key": "f2", "caption": "Figure 2(b): small"}, {"key": "f2p2", "caption": "Figure 2(a): large"}],
+                   "duplicate_labels": [{"keys": ["f2", "f2p2"]}]}
+            chk("_panel_group: 패널 글자가 다 다르면 묶음 행 · ⛔ 같은 글자 둘 · 패널 없는 캡션 하나 · 묶음 밖 키 → None",
+                [x["key"] for x in (_panel_group(mp_, mp_["figures"][0]) or [])] == ["f2", "f2p2"]
+                and _panel_group(dict(mp_, figures=[dict(mp_["figures"][0], caption="Figure 2(a): x"), mp_["figures"][1]]),
+                                 mp_["figures"][0]) is None
+                and _panel_group(dict(mp_, figures=[dict(mp_["figures"][0], caption="Figure 2: x"), mp_["figures"][1]]),
+                                 mp_["figures"][0]) is None
+                and _panel_group(mp_, {"key": "f9"}) is None)
+            _fpdf("gfj_main.pdf", [_ffig(1), lambda p: (
+                p.insert_image(fitz.Rect(60, 60, 540, 240), pixmap=_pix(), keep_proportion=False),
+                p.insert_textbox(fitz.Rect(60, 246, 540, 270), "Figure 2(a): Distribution of D for the large synthetic cell.", fontsize=9),
+                p.insert_image(fitz.Rect(60, 300, 540, 560), pixmap=_pix(), keep_proportion=False),
+                p.insert_textbox(fitz.Rect(60, 566, 540, 590), "Figure 2(b): Distribution of D for the small synthetic cell.", fontsize=9)),
+                _ffig(3)])
+            sdj = froot / "gfj_panel"
+            sdj.mkdir()
+            mj_ = {"slug": "gfj_panel", "dpi": 72, "maxpx": 0, "generated": "2026-01-01", "sources": ["gfj_main.pdf"],
+                   "figures": [_row("1", "gfj_main.pdf"), _row("3", "gfj_main.pdf")],
+                   "missing_labels": [{"key": "f2", "why": "번호 공백 — 이 번호가 추출되지 않았다", "skipped": [], "near_miss": []}]}
+            (sdj / "figures.json").write_text(json.dumps(mj_, ensure_ascii=False, indent=1), encoding="utf-8")
+            for lb in ("1", "3"):
+                (sdj / f"fig_{lb}.png").write_bytes(f"\x89PNG-old-gfj-{lb}".encode())
+            tj_ = {"slug": "gfj_panel", "keys": ["f2"], "sources": ["gfj_main.pdf"], "zero": False}
+            with contextlib.redirect_stdout(io.StringIO()):
+                rjp = _fill_paper(tj_, None, box, dpi=72, maxpx=0)
+                rja = _fill_paper(tj_, None, box, dpi=72, maxpx=0, apply_it=True)
+            mj2 = json.loads((sdj / "figures.json").read_text(encoding="utf-8"))
+            chk("★(M) 패널 캡션 묶음 ('Figure 2(a):' · 'Figure 2(b):' 같은 쪽) → dup_label 이 아니라 묶음째 더한다 (f2 = 큰 크롭 · f2p2) · "
+                "적용하면 PNG 둘 · 행 둘 (gap_fill) · 차례 f1 f2 f2p2 f3",
+                sorted(x["key"] for x in rjp["added"]) == ["f2", "f2p2"] and not rjp["skipped"]
+                and rja.get("written") is True and all((sdj / f_).is_file() for f_ in ("fig_2.png", "fig_2_p2.png"))
+                and [r_["key"] for r_ in mj2["figures"]] == ["f1", "f2", "f2p2", "f3"]
+                and all(r_.get("gap_fill") for r_ in mj2["figures"] if r_["key"] in ("f2", "f2p2")))
+            mj3 = dict(mj2, figures=[r_ for r_ in mj2["figures"] if r_["key"] != "f2"])
+            (sdj / "figures.json").write_text(json.dumps(mj3, ensure_ascii=False, indent=1), encoding="utf-8")
+            (sdj / "fig_2.png").unlink()
+            with contextlib.redirect_stdout(io.StringIO()):
+                rjq = _fill_paper(tj_, None, box, dpi=72, maxpx=0)
+            chk("⛔음성 (M2) 패널 하나 (f2p2) 만 이미 있으면 묶음이 어긋났다 → 통째로 안 옮긴다 (key_present · 사정에 f2p2)",
+                [(x["key"], x["skip"]) for x in rjq["skipped"]] == [("f2", "key_present")] and "f2p2" in rjq["skipped"][0]["detail"]
+                and not rjq["added"])
         finally:
             globals()["_git_tracked"] = keep_gt
             OUT_ROOT, PAPERS, PDF_MAP = keep
@@ -5353,6 +5502,35 @@ def selftest():
         chk("패널 캡션 둘 (같은 쪽 'Figure 2(a):' · 'Figure 2(b):') → 크롭 둘 다 남는다 (같은 번호 · 본 키 f2 + 쪽 꼬리표 f2p1) · "
             "duplicate_labels",
             sorted(f["key"] for f in m6["figures"]) == ["f2", "f2p1"] and bool(m6.get("duplicate_labels")))
+        # 글꼴 이름이 가려진 PDF (kahle2020 본문 'AdvOT…' 꼴) — 머리 · 뒤 글꼴 짝이 같은 문서의 글로 받은 캡션 짝과 같으면 캡션 (how doc_style)
+        SCH = " Schematic of the synthetic cell stack used in this test paper."
+        WS = " We show the MSD of Li in the synthetic glass at 600 K for every seed."
+        d1 = _mdoc("typo_d1.pdf", [lambda p: (_img(p), _txt(318, "Fig. 1", font="tiro")(p), _txt(318, SCH, x=84)(p)),
+                                   lambda p: (_img(p), _txt(318, "Fig. 2", font="tiro")(p), _txt(318, WS, x=84)(p))])
+        md1, _sd1 = extract([d1], "typo_d1", dry=True, diag=(dgd := {}))
+        thd = [e for s_ in dgd.get("by_src", []) for e in s_.get("typo_head", [])]
+        chk("★글꼴 짝 (머리 Times · 뒤 Helvetica · 굵지 않음) 이 같은 문서의 캡션 'Fig. 1 Schematic …' 과 같으면 'Fig. 2 We show …' 도 캡션 "
+            "(kahle2020 본문 그림 2 · 5 꼴) · 기록 how doc_style",
+            sorted(f["key"] for f in md1["figures"]) == ["f1", "f2"] and [(e["key"], e["how"]) for e in thd] == [("f2", "doc_style")])
+        d2 = _mdoc("typo_d2.pdf", [lambda p: (_img(p), _txt(318, "Fig. 1", font="cour")(p), _txt(318, SCH, x=90)(p)),
+                                   lambda p: (_img(p), _txt(318, "Fig. 2", font="tiro")(p), _txt(318, WS, x=84)(p))])
+        md2, _sd2 = extract([d2], "typo_d2", dry=True)
+        chk("⛔음성: 문서의 캡션 짝 (Courier → Helvetica) 과 후보 짝 (Times → Helvetica) 이 다르면 본문 (f1 만)",
+            [f["key"] for f in md2["figures"]] == ["f1"])
+        d3 = _mdoc("typo_d3.pdf", [lambda p: (_img(p), _txt(318, "Fig. 1" + SCH)(p)),
+                                   lambda p: (_img(p), _txt(318, "Fig. 2" + WS)(p))])
+        md3, _sd3 = extract([d3], "typo_d3", dry=True)
+        chk("⛔음성: 머리와 뒤가 같은 글꼴 (캡션도 후보도 Helvetica 한 글꼴) 은 짝 근거가 아니다 → 본문 (f1 만)",
+            [f["key"] for f in md3["figures"]] == ["f1"])
+        chk("_head_rest_fonts: 머리 한 글꼴 · 뒤 첫 글자 글꼴 · 구분자 '.' 는 건너뛴다 · ⛔ 머리 글꼴이 섞이면 머리 None · 머리 꼴 아님 · dl None → None",
+            _head_rest_fonts([("x", None, [{"text": "Fig. 2", "font": "A"}, {"text": " We show", "font": "B"}])], "Fig. 2 We show")
+            == ("A", "B")
+            and _head_rest_fonts([("x", None, [{"text": "Fig. 2.", "font": "A"}, {"text": " The cell", "font": "B"}])],
+                                 "Fig. 2. The cell") == ("A", "B")
+            and _head_rest_fonts([("x", None, [{"text": "Fig.", "font": "A"}, {"text": " 2", "font": "C"},
+                                               {"text": " We", "font": "B"}])], "Fig. 2 We") == (None, "B")
+            and _head_rest_fonts([("x", None, [{"text": "Fig. 2", "font": "A"}])], "Fig. 2") == (None, None)
+            and _head_rest_fonts(None, "Fig. 2 We show") == (None, None))
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
