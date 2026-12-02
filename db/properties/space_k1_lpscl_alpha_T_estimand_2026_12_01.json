@@ -395,5 +395,29 @@
     "빌드": "Slurm 381111 · BUILD_OK 2026-12-02 16:33 · DFLAGS -D__PGI -D__CUDA -D__FFTW -D__MPI -D__MPI_MODULE -D__SCALAPACK · GPU_ARCH=86 · ldd not found 0 · hpcx-2.20 libmpi · libnvomp (381097 은 configure 'git needed' 로 멈췄다 — 5227e2e96 로 고침)",
     "남은_시작_조건": "② 환경 해시 봉인 (Phase 6 env_record.json 값 회수 → 이 카드 런 장부 첫 줄) ③ G0 selftest 를 ibb 에서 다시 · 그 뒤 VRAM 드라이런 (416 · 1,404 원자) · G1 · G-mode · 파일럿 · 큐 나누기는 Phase 7 결과를 본 뒤 새 결정 (Q21)",
     "status": "기록 — 개정 5 시작 조건 ① 의 판정 (기계 검증 · K1 보고량 값이 아니다)"
+  },
+  "⏩_개정_5_시작_조건_②_ibb_환경_기록_2026_12_02 (기계 기록 · α 결과 아님)": {
+    "출처": "ibb Phase 8 요약 (사용자 화면 12-02 · ~/work/ibb_bench_2026_12/A_G1/env_record.json)",
+    "env_record": {
+      "machine": "ibb",
+      "gpu_driver": "NVIDIA GeForce RTX 3090, 570.124.06",
+      "pw_x_sha256": "33989c41760b9a301bc06d29c1345a8d1d6de1ecd8efb89b3d662b95b99cd35e",
+      "neb_x_sha256": "1eacdeecbd2600f431399166aeb7d98195ec42dc2341bd1908b65b0a650c8fe1",
+      "uma_pip_list_sha256": "52340c7e994938f3cc61c2162869f7efc4d1595b79bc4ad82313d3ae2e9e3627",
+      "versions": {
+        "torch": "2.8.0+cu128",
+        "fairchem-core": "2.21.0",
+        "ase": "3.29.0",
+        "numpy": "2.4.6"
+      },
+      "python": "3.11.18"
+    },
+    "메모": "python 은 kgy 3.11.15 와 패치 판만 다르다 (torch · fairchem · ase 같음) · UMA 한 점 natoms 128 E −543.9497 eV · D3 OK",
+    "남은_시작_조건": [
+      "③ ibb 에서 G0 selftest",
+      "VRAM 마른 시험 416 · 1,404 원자",
+      "G1 · G-모드 · 파일럿",
+      "Q21 큐 나누기 (Phase 7 결과 반영)"
+    ]
   }
 }
