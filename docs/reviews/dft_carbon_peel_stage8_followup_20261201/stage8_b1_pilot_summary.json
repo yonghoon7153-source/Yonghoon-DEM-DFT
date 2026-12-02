@@ -1,5 +1,6 @@
 {
-  "stage": "Stage 8 B1 Pilot",
+  "stage": "Stage 8 B1 Pilot (v=0.10 m/s, re-parsed with v3 parse_shear_trace + raw traces attached)",
+  "v_pull_mps": 0.1,
   "cases": [
     {
       "case_id": "S8_pilot_mix45_pouch1_s101",
@@ -14,7 +15,17 @@
       "W_AgC_Jm2": 0.493,
       "E_CB_GPa": 5.0,
       "E_CNF_GPa": 20.0,
+      "A_app_um2": 4.0,
+      "box_xy_um": [
+        2.0,
+        2.0
+      ],
+      "n_atoms": 3059,
+      "unload_protocol": "Mode_B_unload_to_0MPa_before_shear",
+      "raw_trace_file": "b1_pilot_v010_raw/shear_trace_S8_pilot_mix45_pouch1_s101.txt",
+      "mode_physical_label": "disp_path_45deg_mixed",
       "n_rows": 3201,
+      "dup_steps": 32,
       "ux_end_um": 0.22627,
       "uz_end_um": 0.22627,
       "dilatancy_uz_max_um": 0.22627,
@@ -22,11 +33,14 @@
       "sigma_tensile_max_MPa": 0.17903,
       "sigma_comp_dilatancy_max_MPa": 0.02818,
       "T_eff_max_MPa": 0.19515,
+      "T_eff_tensile_only_max_MPa": 0.19515,
       "end_T_eff_MPa": 0.00026,
       "G_45_total_J_m2": 0.006386,
       "G_45_shear_part_J_m2": 0.001153,
       "G_45_normal_part_J_m2": 0.005232,
+      "G_45_shear_fraction": 0.1806,
       "truncated": false,
+      "gate_status": "FAIL",
       "wall_s": 940.98
     },
     {
@@ -42,7 +56,17 @@
       "W_AgC_Jm2": 0.493,
       "E_CB_GPa": 5.0,
       "E_CNF_GPa": 20.0,
+      "A_app_um2": 4.0,
+      "box_xy_um": [
+        2.0,
+        2.0
+      ],
+      "n_atoms": 3059,
+      "unload_protocol": "Mode_B_unload_to_0MPa_before_shear",
+      "raw_trace_file": "b1_pilot_v010_raw/shear_trace_S8_pilot_mode2_freez_pouch1_s101.txt",
+      "mode_physical_label": "zero_normal_load_freez_shear",
       "n_rows": 8001,
+      "dup_steps": 80,
       "ux_end_um": 0.8,
       "uz_end_um": 0.12859,
       "dilatancy_uz_max_um": 0.20725,
@@ -50,14 +74,28 @@
       "sigma_tensile_max_MPa": 0.01432,
       "sigma_comp_dilatancy_max_MPa": 0.01674,
       "T_eff_max_MPa": 0.2331,
+      "T_eff_tensile_only_max_MPa": 0.2331,
       "end_T_eff_MPa": 0.00766,
+      "u_cut_um": 0.8,
+      "tail_window_um": [
+        0.6,
+        0.8
+      ],
+      "tail_n_samples": 2001,
+      "tail_std_MPa": 0.004962,
+      "tail_flat_ok": true,
       "tau_res_tail_MPa": 0.00396,
       "tau_excess_peak_MPa": 0.22914,
-      "G_II_excess_J_m2": 0.025865,
+      "G_II_excess_protocol_J_m2": 0.025865,
       "G_II_raw_divergent_diagnostic_J_m2": 0.028046,
       "tau_eff_minus_mu_sigma_max_MPa": 0.2331,
       "dilatancy_ratio_sigcomp_over_taumax": 0.0718,
+      "tensile_ratio_sigtens_over_taumax": 0.0614,
+      "max_abs_sigzz_over_taumax": 0.0718,
+      "gate_dilatancy_lt_0p05_pass": false,
       "truncated": false,
+      "protocol_end_status": "tail_plateau_flat",
+      "gate_status": "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD",
       "wall_s": 2006.72
     },
     {
@@ -73,7 +111,17 @@
       "W_AgC_Jm2": 0.493,
       "E_CB_GPa": 5.0,
       "E_CNF_GPa": 20.0,
+      "A_app_um2": 4.0,
+      "box_xy_um": [
+        2.0,
+        2.0
+      ],
+      "n_atoms": 3059,
+      "unload_protocol": "Mode_B_unload_to_0MPa_before_shear",
+      "raw_trace_file": "b1_pilot_v010_raw/shear_trace_S8_pilot_mode2_constz_pouch1_s101.txt",
+      "mode_physical_label": "fixed_height_constz_diagnostic",
       "n_rows": 8001,
+      "dup_steps": 80,
       "ux_end_um": 0.8,
       "uz_end_um": 0.0,
       "dilatancy_uz_max_um": 0.0,
@@ -81,14 +129,28 @@
       "sigma_tensile_max_MPa": 0.00222,
       "sigma_comp_dilatancy_max_MPa": 0.59902,
       "T_eff_max_MPa": 0.77661,
+      "T_eff_tensile_only_max_MPa": 0.55906,
       "end_T_eff_MPa": 0.59834,
+      "u_cut_um": 0.8,
+      "tail_window_um": [
+        0.6,
+        0.8
+      ],
+      "tail_n_samples": 2001,
+      "tail_std_MPa": 0.051382,
+      "tail_flat_ok": false,
       "tau_res_tail_MPa": 0.42246,
       "tau_excess_peak_MPa": 0.1366,
-      "G_II_excess_J_m2": 0.006251,
+      "G_II_excess_protocol_J_m2": 0.006251,
       "G_II_raw_divergent_diagnostic_J_m2": 0.282587,
       "tau_eff_minus_mu_sigma_max_MPa": 0.40267,
       "dilatancy_ratio_sigcomp_over_taumax": 1.0715,
-      "truncated": false,
+      "tensile_ratio_sigtens_over_taumax": 0.004,
+      "max_abs_sigzz_over_taumax": 1.0715,
+      "gate_dilatancy_lt_0p05_pass": false,
+      "truncated": true,
+      "protocol_end_status": "tail_not_flat",
+      "gate_status": "DIAGNOSTIC_CONTROL_ONLY",
       "wall_s": 2020.34
     }
   ]

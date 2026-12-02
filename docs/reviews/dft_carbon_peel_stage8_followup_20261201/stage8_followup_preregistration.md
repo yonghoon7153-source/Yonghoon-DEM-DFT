@@ -72,12 +72,14 @@
   - **`[결과 뒤 추가 (post-result tightening, 초기 3런 판정 불변)]`**: `u_cut_um`, `tail_window_um` (`[0.60, u_cut]` · `u_cut < 0.70` 시 대체 규칙 `[0.75 u_cut, u_cut]` 즉 꼬리 25%), `tail_n_samples ≥ 10`, `tail_std ≤ 0.05 τ_max`, `dup_steps = 0`, `truncated = not tail_flat_ok`.
   - `G_II_excess_protocol_J_m2` 는 프로토콜 의존 값이며, `A_app`, 상자 크기, 원자 수, `code_git_sha`, `lammps_bin_sha256_16`, `timestamp_utc`, `dup_steps` 를 모든 JSON 에 자동 기록한다 (`P2-S8-11`; 참고: `s6 · s7` 은 agy PC 로컬 전용, seed `101` 기준).
 
-#### §2.1 `B1` 초기 3런 파일럿 실측 (`v = 0.10 m/s`, `seed 101`, `stage8_b1_pilot_summary.json`)
+#### §2.1 `B1` 초기 3런 파일럿 실측 (`v = 0.10 m/s`, `seed 101`, `stage8_b1_pilot_summary.json` · 원곡선 3건 `b1_pilot_v010_raw/` 수록)
 | 파일럿 케이스 (`Pouch 1 MPa`, `v = 0.10 m/s`) | $\tau_{\max}$ (`MPa`) | $\sigma_{\text{comp,dil}}$ (`MPa`) | $\sigma_{\text{tens}}$ (`MPa`) | $\max|\sigma_{zz}|/\tau_{\max}$ | 최대 $u_z$ (`nm`) | 꼬리 $\tau_{\text{res}}$ / 끝 $T_{\text{eff}}$ (`MPa`) | 주 에너지 (`mJ/m²`) | 원적분 (`mJ/m²`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`mix45`** | `0.0868` ($T_{\text{eff}}=0.1952$) | `0.0282` | `0.1790` | — | `+226.3` | 끝 $T_{\text{eff}} = 0.00026$ (`trunc=False`) | **`6.39`** (전단 `18%`) | `6.39` |
-| **`mode2_freez`** | **`0.2331`** | **`0.0167`** | `0.0143` | **`0.0718`** (`> 0.05` **FAIL**) | **`+207.3`** | $\tau_{\text{res}} = 0.0040$ (`tail_std = 0.00124`, `flat=True`) | **`25.87`** ($G_{II,\text{ex}}$) | `28.05` |
-| **`mode2_constz`** | `0.5591` | `0.5990` | `0.0022` | `1.0715` (진단 대조) | `0.0` | $\tau_{\text{res}} = 0.4225$ (`tail_std = 0.0128`, **`flat=True`** *[P3 정정: `0.0128/0.5591 = 0.0229 ≤ 0.05`]*) | `6.25` ($G_{II,\text{ex}}$) | **`282.59`** |
+| **`mix45`** | `0.0868` ($T_{\text{eff}}=0.1952$) | `0.0282` | `0.1790` | — | `+226.3` | 끝 $T_{\text{eff}} = 0.00026$ (`trunc=False`, 구 청크 `dup=32`) | **`6.39`** (전단 `18%`) | `6.39` |
+| **`mode2_freez`** | **`0.2331`** | **`0.0167`** | `0.0143` | **`0.0718`** (`> 0.05` **FAIL**) | **`+207.3`** | $\tau_{\text{res}} = 0.0040$ (**`tail_std = 0.004962`**, `2.13% ≤ 5%`, **`flat=True`**, 구 청크 `dup=80`) | **`25.87`** ($G_{II,\text{ex}}$) | `28.05` |
+| **`mode2_constz`** | `0.5591` | `0.5990` | `0.0022` | `1.0715` (진단 대조) | `0.0` | $\tau_{\text{res}} = 0.4225$ (**`tail_std = 0.051382`**, `9.19% > 5%`, **`flat=False`, `trunc=True`**, 구 청크 `dup=80`) | `6.25` ($G_{II,\text{ex}}$) | **`282.59`** |
+
+- **원곡선 실검산 정정 (`P2-S8-11` · `P3` 완전 해소)**: 초기 `v2` 문서의 `tail_std = 0.00124 / 0.0128 MPa` 는 `A_app = 4.0` 으로 이중 나눗셈된 오기였다. `b1_pilot_v010_raw/shear_trace_*.txt` 3건 원자료에서 `parse_shear_trace` 로 실검산한 정확한 값은 `mode2_freez` **`0.004962 MPa` (`2.13%`, `flat=True`)**, `mode2_constz` **`0.051382 MPa` (`9.19%`, `flat=False`, `truncated=True`)** 이다. 또한 초기 청크 루프(`run 20000`)에서 발생하던 경계 중복행(`dup_steps = 32 / 80`)을 `mode2_freez/constz` 단일 연속 `run` 및 `mix45` `pre no` 로 수정하여 §2.2 감속 파일럿부터 **`dup_steps = 0`** 을 강제한다.
 
 #### §2.2 `B1 v/2 = 0.05 m/s` 감속 파일럿 사전등록 (실행 전 잠금 · Claude 조건부 승인 반영)
 - **실행 범위**: agy PC 로컬 단독 실행, **`mode2_freez` 1런** (`Pouch 1 MPa`, `seed 101`, `v_pull = 0.05 m/s`, `max_disp = 0.80 µm`).

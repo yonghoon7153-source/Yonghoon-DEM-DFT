@@ -75,6 +75,7 @@ def build_stage8_b1_deck(
     pb_block = "\n".join(pb_lines)
 
     n_chunk_steps = 20000
+    total_steps = int(math.ceil(max_disp / (v_pull * dt)))
     max_chunks = int(math.ceil(max_disp / (v_pull * n_chunk_steps * dt)))
     print_every = 200
     traj_every = 4000
@@ -89,7 +90,12 @@ fix f_top top_grip move linear {vx:.8f} 0.0 {vz:.8f}"""
         disp_z_expr = "c_z_tg - v_z_tg0"
         f_stop = 10.0 if branch == "mold" else 5.0
         peak_thr = 150.0 if branch == "mold" else 40.0
-        stop_block = f"""  variable ftot_now equal "sqrt(v_Fx_top*v_Fx_top + v_Fz_top*v_Fz_top)"
+        run_block = f"""variable peak_seen equal 0
+variable zero_streak equal 0
+variable c loop {max_chunks}
+label pull_loop
+  if "${{c}} == 1" then "run {n_chunk_steps} pre yes post no" else "run {n_chunk_steps} pre no post no"
+  variable ftot_now equal "sqrt(v_Fx_top*v_Fx_top + v_Fz_top*v_Fz_top)"
   variable utot_now equal "sqrt(v_ux*v_ux + v_uz*v_uz)"
   if "${{ftot_now}} > {peak_thr:.1f}" then "variable peak_seen equal 1"
   variable zs_next equal "v_zero_streak + 1"
@@ -98,7 +104,10 @@ fix f_top top_grip move linear {vx:.8f} 0.0 {vz:.8f}"""
     "variable zero_streak equal ${{zs_val}}" &
   else &
     "variable zero_streak equal 0"
-  if "${{zero_streak}} >= 2" then "jump SELF pull_done" """
+  if "${{zero_streak}} >= 2" then "jump SELF pull_done"
+next c
+jump SELF pull_loop
+label pull_done"""
     elif mode_tag == "mode2_freez":
         # Rigid horizontal top platen at constant v_x, free to dilate in z (P_zz = 0!)
         pull_driver = f"""fix int_free free_grp nve/bpm/sphere
@@ -107,14 +116,17 @@ velocity top_grip set {v_pull:.8f} 0.0 0.0
 fix f_top top_grip rigid/nve single force 1 off off on torque 1 off off off"""
         disp_x_expr = f"{v_pull:.8f} * step * dt"
         disp_z_expr = "c_z_tg - v_z_tg0"
-        stop_block = "  # Mode II runs to full max_disp to sample tail steady sliding plateau tau_res cleanly"
+        # Single continuous run -> zero chunk-boundary duplicate steps (dup_steps == 0) & zero pre-yes re-evaluation!
+        run_block = f"""# Mode II free-z single continuous run to full max_disp ({total_steps} steps -> dup_steps == 0)
+run {total_steps}"""
     elif mode_tag == "mode2_constz":
         pull_driver = f"""fix int_free free_grp nve/bpm/sphere
 fix f_bot bot_grip move linear 0.0 0.0 0.0
 fix f_top top_grip move linear {v_pull:.8f} 0.0 0.0"""
         disp_x_expr = f"{v_pull:.8f} * step * dt"
         disp_z_expr = "c_z_tg - v_z_tg0"
-        stop_block = "  # Diagnostic const-z Mode II runs to full max_disp to measure induced sigma_zz(u_x)"
+        run_block = f"""# Diagnostic const-z Mode II single continuous run ({total_steps} steps -> dup_steps == 0)
+run {total_steps}"""
     else:
         raise ValueError(f"Unknown shear_mode: {mode_tag}")
 
@@ -237,21 +249,12 @@ variable Fx_bot equal "c_fx_bot"
 variable Fz_bot equal "c_fz_bot"
 variable t_us equal "step * dt"
 
-fix ftrace all print {print_every} "$(step) ${{t_us}} ${{ux}} ${{uz}} ${{Fx_top}} ${{Fz_top}} ${{Fx_bot}} ${{Fz_bot}} $(ke)" file shear_trace.txt screen no title "step time_us ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN ke"
-dump dtraj all custom {traj_every} shear_traj.lammpstrj id type x y z radius
-run 0
-
 {pull_driver}
 
-variable peak_seen equal 0
-variable zero_streak equal 0
-variable c loop {max_chunks}
-label pull_loop
-  run {n_chunk_steps}
-{stop_block}
-next c
-jump SELF pull_loop
-label pull_done
+fix ftrace all print {print_every} "$(step) ${{t_us}} ${{ux}} ${{uz}} ${{Fx_top}} ${{Fz_top}} ${{Fx_bot}} ${{Fz_bot}} $(ke)" file shear_trace.txt screen no title "step time_us ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN ke"
+dump dtraj all custom {traj_every} shear_traj.lammpstrj id type x y z radius
+
+{run_block}
 print "STATE_DONE ux=$(v_ux) uz=$(v_uz) Fx=$(v_Fx_top) Fz=$(v_Fz_top)"
 """
 
