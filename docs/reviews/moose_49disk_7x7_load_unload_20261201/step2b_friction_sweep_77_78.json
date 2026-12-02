@@ -1,0 +1,90 @@
+{
+  "step": "Step 2-(b) 7x7 m20 10x friction sweep (#77 mu=0.2, #71 mu=0.5, #78 mu=2.0)",
+  "status": "DEVELOPMENT_DATA_ONLY (single-mesh m20 descriptive comparison; #77/#78 stopped at dtmin RC=1 before Phi_m=0.95)",
+  "shared_msh_sha256": "426cd1323ebc946a1e31bb0e462627b0262d5620fd7fce0270c9dab1351ab837",
+  "runs": [
+    {
+      "run": "#77",
+      "mu": 0.2,
+      "input_sha256": "6f55abcf74357888bc10af36c19edf0bfcd02d9569fdd4faa98a1ad81019890f",
+      "curve_csv": "curve_run77_7x7_m20_mu02.csv",
+      "n_load_rows": 134,
+      "u_peak_mm": 87.5296,
+      "phi_peak": 0.89103,
+      "P_floor_end_MPa": 0.345816,
+      "TB_end_pct": 0.0172,
+      "LR_end_pct": 0.006,
+      "max_pen_um": 0.1589,
+      "n_rows_pen_gt_0p1um": 26,
+      "n_rows_LR_gt_1pct": 0,
+      "P_floor_at_phi": {
+        "0.80": 0.077749,
+        "0.84": 0.230399,
+        "0.88": 0.327009,
+        "0.90": null
+      },
+      "exit_note": "dtmin stop (RC=1) at u=87.53 mm (Phi_m=0.8910)"
+    },
+    {
+      "run": "#71",
+      "mu": 0.5,
+      "curve_csv": "curve_run71_7x7_m20_load_unload.csv",
+      "n_load_rows": 213,
+      "u_peak_mm": 125.6959,
+      "phi_peak": 0.95,
+      "P_floor_end_MPa": 0.503856,
+      "TB_end_pct": 0.0,
+      "LR_end_pct": 0.0131,
+      "max_pen_um": 0.7937,
+      "n_rows_pen_gt_0p1um": 115,
+      "n_rows_LR_gt_1pct": 0,
+      "P_floor_at_phi": {
+        "0.80": 0.07778,
+        "0.84": 0.23038,
+        "0.88": 0.327089,
+        "0.90": 0.36178
+      },
+      "exit_note": "loading reached Phi_m=0.9500; unloading stopped at dtmin (RC=1)"
+    },
+    {
+      "run": "#78",
+      "mu": 2.0,
+      "input_sha256": "269ddf61947a881c8749363e8583a83b07ec19d059c3e7874b94d4673ac45644",
+      "curve_csv": "curve_run78_7x7_m20_mu20.csv",
+      "n_load_rows": 206,
+      "u_peak_mm": 98.7761,
+      "phi_peak": 0.90763,
+      "P_floor_end_MPa": 0.389711,
+      "TB_end_pct": 0.9582,
+      "LR_end_pct": 0.1418,
+      "max_pen_um": 0.5624,
+      "n_rows_pen_gt_0p1um": 82,
+      "n_rows_LR_gt_1pct": 0,
+      "P_floor_at_phi": {
+        "0.80": 0.077776,
+        "0.84": 0.230417,
+        "0.88": 0.327302,
+        "0.90": 0.361657
+      },
+      "exit_note": "dtmin stop (RC=1) at u=98.78 mm (Phi_m=0.9076)"
+    }
+  ],
+  "jm1_descriptive_comparisons": {
+    "77_vs_71_over_0_to_87p53mm": {
+      "max_diff_MPa": 0.001191,
+      "at_u_mm": 61.8802,
+      "jm1_pct": 0.3446
+    },
+    "78_vs_71_over_0_to_98p78mm": {
+      "max_diff_MPa": 0.001054,
+      "at_u_mm": 33.1625,
+      "jm1_pct": 0.2708
+    },
+    "77_vs_78_10x_mu_over_0_to_87p53mm": {
+      "max_diff_MPa": 0.001514,
+      "at_u_mm": 61.6763,
+      "jm1_pct": 0.4382
+    }
+  },
+  "physical_conclusion": "In symmetric 7x7 square packing under monotonic loading (Phi_m <= 0.89-0.90), a 10x friction shift (mu = 0.2 to 2.0) moves P_floor by < 0.07% at target Phi_m (full-curve J-M1 = 0.44%), independently corroborating Huang 2017 and explaining why Q13 square-packing loading could not separate MPM S vs F."
+}
