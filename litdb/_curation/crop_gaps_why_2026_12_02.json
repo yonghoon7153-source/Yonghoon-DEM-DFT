@@ -1,0 +1,3337 @@
+{
+ "generated": "2026-12-02 13:18",
+ "tool": "tools/litdb/extract_figures.py --why_gaps",
+ "inbox": "/home/yonghoon71/litdb-api/litdb/inbox",
+ "only": null,
+ "slug": null,
+ "dpi": 300,
+ "maxpx": 3000,
+ "elapsed_s": 1.8,
+ "causes": {
+  "pdf_error": "PDF 를 열거나 읽다가 오류 (error 칸)",
+  "found_now": "지금 추출기로는 잘린다 — figures.json 이 옛 판 (그 논문만 --slug <slug> --clean 으로 다시 · 손작업 가드 확인)",
+  "crop_rotated": "캡션이 누운 쪽 (90°) 이라 위 · 아래 영역이 안 맞았다 (그림은 표와 달리 쪽 통째 처리가 없다)",
+  "crop_no_region": "캡션은 찾았는데 위 · 아래 영역이 36 pt 미만 — 경계 블록이 막았다 (extract '영역 없음')",
+  "crop_no_graphics": "캡션은 찾았는데 영역 안에 그래픽이 없다 (extract '그래픽 없음' · 그림이 다른 쪽 · 글로 된 그림 · 본문 오탐)",
+  "crop_blank": "캡션은 찾았는데 크롭이 거의 백지 (extract '거의 백지')",
+  "crop_other": "캡션은 찾았는데 추출 기록에 사유가 없다 (예상 밖 — 도구 결함 후보)",
+  "caption_mid_block": "캡션 꼴 줄이 블록 가운데에 있다 — 블록 머리만 캡션으로 본다 (그 줄부터 읽으면 캡션)",
+  "caption_rejected": "캡션 머리 꼴 줄을 is_caption 이 떨궜다 — 갈래는 branch (CAPTION_BRANCHES) · 본문 문단일 수도 있다",
+  "pdf_not_found": "그 키 쪽 PDF (본문 / SI) 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+  "refs_only": "그 번호를 가리키는 본문 참조만 있고 캡션 꼴 줄이 없다 (캡션이 이미지 · 그림 속 글 · 다른 판 PDF)",
+  "no_text_layer": "PDF 글 층이 거의 없다 (쪽당 50 자 미만 · 스캔본)",
+  "no_text": "그 번호를 가리키는 글이 PDF 에 없다 (번호가 정말 없거나 다른 판 PDF)"
+ },
+ "caption_branches": {
+  "no_separator": "키워드 + 번호 뒤에 구분자 · 글이 없다 ('Figure 5' 한 줄 — 캡션 글이 다른 블록에 있을 수 있다)",
+  "plural_range": "복수 키워드 + 범위 · 목록 ('Figs. 2–4') — 본문 참조로 본다",
+  "comma_ref": "번호 뒤 쉼표 + SI 머리말 · 소문자 · 본문 동사 ('Table S1, Supporting …') — 본문 참조로 본다",
+  "lowercase_rest": "번호 뒤가 소문자 ('Figure 3 shows …') — 본문으로 본다",
+  "verb_rest": "번호 뒤가 본문 표지 낱말 (VERBS · 'Figure 3 And …' · 'Fig. 2 We …') — 본문으로 본다",
+  "too_short": "12 자 미만 조각 ('Fig. 5.' 만) — 상호참조 조각으로 본다",
+  "roman_label": "로마 숫자 그림 · 도식 라벨이거나 정식 꼴이 아닌 로마 숫자"
+ },
+ "bound_kinds": {
+  "page_edge": "쪽 끝 24 pt (경계 블록 없음)",
+  "caption": "캡션",
+  "prose": "산문 (낱말 수)",
+  "band": "머리글 띠"
+ },
+ "summary": {
+  "papers": 57,
+  "keys": 116,
+  "by_cause": {
+   "pdf_not_found": 111,
+   "no_text_layer": 2,
+   "no_text": 1,
+   "crop_no_region": 1,
+   "crop_no_graphics": 1
+  },
+  "caption_rejected_by_branch": {},
+  "papers_pdf_not_found": 53
+ },
+ "excluded": {
+  "no_digest_mention": [
+   {
+    "slug": "boschpadros2014_dem_liggghts_msc_thesis",
+    "gap_keys": [
+     "f3"
+    ]
+   },
+   {
+    "slug": "dmt1975_adhesion_contact_deformation",
+    "gap_keys": [
+     "f2"
+    ]
+   },
+   {
+    "slug": "duquesnoy2020_calendering_ml_mesostructure_generator",
+    "gap_keys": [
+     "fS1"
+    ]
+   },
+   {
+    "slug": "ebner2013_srxtm_nmc_cathode_microstructure_open_dataset_segmentation",
+    "gap_keys": [
+     "fS2",
+     "fS3"
+    ]
+   },
+   {
+    "slug": "heck2026_densification_sulfide_se_binder_scalable",
+    "gap_keys": [
+     "fS3"
+    ]
+   },
+   {
+    "slug": "larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity",
+    "gap_keys": [
+     "fS2"
+    ]
+   },
+   {
+    "slug": "sangros2019_dem_calendering_lib_electrode",
+    "gap_keys": [
+     "f9"
+    ]
+   },
+   {
+    "slug": "shapeev2016_moment_tensor_potentials",
+    "gap_keys": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "slug": "spencer2022_review_tco_band_structure_oxides",
+    "gap_keys": [
+     "f7",
+     "f9",
+     "f12",
+     "f17",
+     "f25"
+    ]
+   },
+   {
+    "slug": "thakur2014_eepa_adhesive_elastoplastic_dem",
+    "gap_keys": [
+     "f9"
+    ]
+   },
+   {
+    "slug": "var2026_sulfide_se_mechanical_properties_local_indentation_pellet",
+    "gap_keys": [
+     "fS4"
+    ]
+   }
+  ],
+  "no_digest": [
+   {
+    "slug": "do2026_bml_alzib_preconditioning",
+    "gap_keys": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f12",
+     "f14",
+     "f15",
+     "f18",
+     "f22"
+    ]
+   }
+  ],
+  "unreadable_json": []
+ },
+ "match_notes": [
+  "⚠ litdb/pdf_map.tsv 점검",
+  "   아무 PDF 도 못 맞춘 패턴: jacksongreen2005_fem_elastoplastic_hemispherical_contact  ←  'a finite element study of elasto-plastic hemispheric'",
+  "   아무 PDF 도 못 맞춘 패턴: mesarovicfleck2000_dissimilar_elastoplastic_indentation  ←  'frictionless indentation of dissimilar'",
+  "   아무 PDF 도 못 맞춘 패턴: thorntonning1998_adhesive_elastoplastic_contact  ←  'stick bounce behaviour of adhesive'",
+  "   아무 PDF 도 못 맞춘 패턴: pasha2014_linear_elastoplastic_adhesive_contact  ←  'a linear model of elasto-plastic and adhesive contac'",
+  "   아무 PDF 도 못 맞춘 패턴: thakur2014_eepa_adhesive_elastoplastic_dem  ←  'micromechanical analysis of cohesive granular materi'",
+  "   아무 PDF 도 못 맞춘 패턴: chen2011_percolation_micromodel_composite_electrode  ←  'percolation micro-model to predict the effective pro'",
+  "   아무 PDF 도 못 맞춘 패턴: taufactor_tortuosity_factor_tomography_tool  ←  'taufactor an open-source application'",
+  "   아무 PDF 도 못 맞춘 패턴: nisar2024_dem_effective_electrical_conductivity_sps  ←  'discrete element model for effective electrical cond'",
+  "   아무 PDF 도 못 맞춘 패턴: minnmann2021_jes_charge_transport_bottlenecks  ←  'minnmann_2021_j._electrochem'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_dem_electrical_conductive_paths_assb  ←  'sangrós giménez - modeling the electrical conductive'",
+  "   … 외 281개 (이 폴더에 그 PDF 가 없으면 정상)"
+ ],
+ "papers": [
+  {
+   "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "aqib2026_multifidelity_active_learning_alloy_design",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "fS8"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS8",
+     "side": "SI",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "ascend_horizon",
+   "zero_figures": true,
+   "digest": true,
+   "figures_json_generated": "2026-11-29",
+   "gap_keys": [],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [
+     "V07 ASCEND1.pdf",
+     "V07 ASCEND2.pdf",
+     "V07 ASCEND3.pdf",
+     "V07 ASCEND4.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "now_figures": 0,
+   "error": null,
+   "keys": [
+    {
+     "key": "*",
+     "side": "본문",
+     "digest_mentions": 0,
+     "pdf_found": true,
+     "cause": "no_text_layer",
+     "branch": null,
+     "detail": "글 0 자 / 12 쪽 · 캡션 꼴 · 참조 번호 0",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {},
+     "chars": 0,
+     "pages": 12,
+     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug ascend_horizon --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND1.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND2.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND3.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND4.pdf'"
+    }
+   ],
+   "keys_from": "PDF",
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "bucci2017_chemomech_failure_assb_cycling_czm",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f3",
+    "f4"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "chen2011_percolation_micromodel_composite_electrode",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f3",
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 7,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 11,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "clausnitzer2024_degradation_mechanisms_cathode_llzo",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-22",
+   "gap_keys": [
+    "fS5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS5",
+     "side": "SI",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "fS4",
+    "fS5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS4",
+     "side": "SI",
+     "digest_mentions": 9,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS5",
+     "side": "SI",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "huang2022_li2sis3_anomalous_conductivity_bvse",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f2"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "huang2025_dem_lbm_heat_conduction_composite_cathode",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f13"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f13",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "jadidi2023_dem_batch_solid_mixers_review",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-19",
+   "gap_keys": [
+    "f3"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f2",
+    "f5",
+    "f7",
+    "f13",
+    "f16",
+    "fS1",
+    "fS2",
+    "fS3"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 7,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f7",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f13",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f16",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS1",
+     "side": "SI",
+     "digest_mentions": 7,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS2",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS3",
+     "side": "SI",
+     "digest_mentions": 7,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kang2025_bollard_anchored_binder_dry_electrode",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-29",
+   "gap_keys": [
+    "fS1",
+    "fS29",
+    "fS30",
+    "fS31",
+    "fS36"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS29",
+    "fS30",
+    "fS31",
+    "fS36"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS1",
+     "side": "SI",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kim2025_li3ycl6_new_crystal_structure",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f2"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "fS7",
+    "fS8",
+    "fS12",
+    "fS13",
+    "fS21",
+    "fS24",
+    "fS25"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS24",
+    "fS25"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS7",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS8",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS12",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS13",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS21",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kim2026_hts_li3sc2po43_coating_midni_ncm",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f2",
+    "f3"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 12,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "klar2016_dp_sand_animation",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f4",
+    "f9",
+    "f10",
+    "f17"
+   ],
+   "gap_keys_not_mentioned": [
+    "f4",
+    "f9",
+    "f10"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f17",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "koo2026_swcnt_sheath_thick_electrode",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-03",
+   "gap_keys": [
+    "f2"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 13,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "kurniawan2025_comparative_ensemble_uq_nnip",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "f3",
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "lai2020_li2s_interfacial_layer_amorphous_sulfide_cse",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-01",
+   "gap_keys": [
+    "fS3",
+    "fS5",
+    "fS6",
+    "fS7",
+    "fS8",
+    "fS9",
+    "fS10"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS5"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS3",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS6",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS7",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS8",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS9",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS10",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "li2026_mci_vs_sei_na3ps4_na_mlip_md",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-23",
+   "gap_keys": [
+    "fS6"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS6",
+     "side": "SI",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "lischka2025_dem_eirich_intensive_mixer_dry_mixing",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-19",
+   "gap_keys": [
+    "f1"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "liu2024_pband_center_sbo_dual_interface",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-01",
+   "gap_keys": [
+    "fS2",
+    "fS3",
+    "fS4",
+    "fS5",
+    "fS6",
+    "fS7",
+    "fS8",
+    "fS9",
+    "fS10",
+    "fS11",
+    "fS12",
+    "fS13",
+    "fS14",
+    "fS15",
+    "fS16",
+    "fS17",
+    "fS18",
+    "fS19",
+    "fS20",
+    "fS21",
+    "fS22",
+    "fS23",
+    "fS24",
+    "fS25",
+    "fS26",
+    "fS27",
+    "fS28",
+    "fS29",
+    "fS30",
+    "fS31",
+    "fS33",
+    "fS34",
+    "fS35"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS3",
+    "fS4",
+    "fS5",
+    "fS6",
+    "fS8",
+    "fS9",
+    "fS12",
+    "fS15",
+    "fS16",
+    "fS19",
+    "fS20",
+    "fS21",
+    "fS22",
+    "fS24",
+    "fS25",
+    "fS26",
+    "fS27",
+    "fS29",
+    "fS33",
+    "fS34"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS2",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS7",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS10",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS11",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS13",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS14",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS17",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS18",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS23",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS28",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS30",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS31",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS35",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-11-30",
+   "gap_keys": [
+    "fS2"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS2",
+     "side": "SI",
+     "digest_mentions": 12,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "liu2026_finetuning_umlip_tutorial",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "f8",
+    "f10"
+   ],
+   "gap_keys_not_mentioned": [
+    "f8"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f10",
+     "side": "본문",
+     "digest_mentions": 6,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "liyaru_gaf3_codoping_argyrodite",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "fS9"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS9",
+     "side": "SI",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "luo2022_cryotem_li_dendrite_sulfide_interphase",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-26",
+   "gap_keys": [
+    "fS2",
+    "fS4"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS2",
+     "side": "SI",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS4",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "ma2024_sb_doping_lpsc_conductivity",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f3",
+    "f4"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f3",
+     "side": "본문",
+     "digest_mentions": 11,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "mesarovicfleck2000_dissimilar_elastoplastic_indentation",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f6"
+   ],
+   "gap_keys_not_mentioned": [
+    "f1"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f6",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "mun2025_dry_electrode_technology_assb_review",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f6"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f6",
+     "side": "본문",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nadeem2023_gnn_mixing_index",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-19",
+   "gap_keys": [
+    "f4"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nasa_sabers_patents",
+   "zero_figures": true,
+   "digest": true,
+   "figures_json_generated": "2026-11-29",
+   "gap_keys": [],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [
+     "V05 NASA SABERS 특허1.pdf",
+     "V05 NASA SABERS 특허2.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "now_figures": 0,
+   "error": null,
+   "keys": [
+    {
+     "key": "*",
+     "side": "본문",
+     "digest_mentions": 0,
+     "pdf_found": true,
+     "cause": "no_text",
+     "branch": null,
+     "detail": "글 11150 자 / 4 쪽 · 캡션 꼴 · 참조 번호 0",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {},
+     "chars": 11150,
+     "pages": 4,
+     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_sabers_patents --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V05 NASA SABERS 특허1.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V05 NASA SABERS 특허2.pdf'"
+    }
+   ],
+   "keys_from": "PDF",
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nasa_spears_2026",
+   "zero_figures": true,
+   "digest": true,
+   "figures_json_generated": "2026-11-29",
+   "gap_keys": [],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [
+     "V04 NASA Langley SPEARS.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "now_figures": 0,
+   "error": null,
+   "keys": [
+    {
+     "key": "*",
+     "side": "본문",
+     "digest_mentions": 0,
+     "pdf_found": true,
+     "cause": "no_text_layer",
+     "branch": null,
+     "detail": "글 0 자 / 4 쪽 · 캡션 꼴 · 참조 번호 0",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {},
+     "chars": 0,
+     "pages": 4,
+     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_spears_2026 --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V04 NASA Langley SPEARS.pdf'"
+    }
+   ],
+   "keys_from": "PDF",
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "ngandjong2021_dem_calendering_digital_twin",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nguyen2020_electrode_tortuosity_factor",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-10-02",
+   "gap_keys": [
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 18,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-22",
+   "gap_keys": [
+    "f2",
+    "f4"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 10,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 10,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-03",
+   "gap_keys": [
+    "f1",
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-11-29",
+   "gap_keys": [
+    "f1",
+    "fS9"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [
+     "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+    ],
+    "si": [
+     "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "now_figures": 17,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 11,
+     "pdf_found": true,
+     "cause": "crop_no_region",
+     "branch": null,
+     "detail": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf p2 위 공간 36.8 pt ← 산문 (낱말 수) 'Figure 2A shows the in situ Li growth in' · 아래 공간 1.8 pt ← 쪽 끝 24 pt (경계 블록 없음)",
+     "captions": [
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "ok": false,
+       "caption_block": [
+        36.0,
+        648.8,
+        291.0,
+        706.3
+       ],
+       "merged": [
+        35.0,
+        648.8,
+        559.0,
+        726.2
+       ],
+       "caption": "Fig. 1. In situ formation of Li metal from LLZO at room temperature. Schematic of the experimental process of Li metal growth on the surface of LLZO under (A) TEM and (B) SEM, respectively. (C) Sequen",
+       "page_rect": [
+        0.0,
+        0.0,
+        594.0,
+        756.0
+       ],
+       "final": null,
+       "up": {
+        "limit_y": 608.1,
+        "limit_kind": "prose",
+        "limit_text": "Figure 2A shows the in situ Li growth in cryo-TEM with the same dose rate as use",
+        "fig_text": [],
+        "rect": null,
+        "img": 1,
+        "draw": 0,
+        "widen": null,
+        "space": 36.8
+       },
+       "down": {
+        "limit_y": 732.0,
+        "limit_kind": "page_edge",
+        "limit_text": null,
+        "fig_text": [],
+        "rect": null,
+        "img": 0,
+        "draw": 0,
+        "widen": null,
+        "space": 1.8
+       },
+       "graphics_on_page": 1,
+       "graphics_above": 1,
+       "above_union": [
+        37.5,
+        360.5,
+        289.5,
+        639.5
+       ],
+       "rotated_deg": 0
+      }
+     ],
+     "skipped": [
+      "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf p2 영역 없음"
+     ],
+     "now": null,
+     "candidates": [
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        36.0,
+        103.7,
+        291.0,
+        344.1
+       ],
+       "line": 3,
+       "text": "Figure 1 (A and B) shows the experimental setup to study the",
+       "cand": "mid_caption",
+       "branch": null
+      },
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        36.0,
+        103.7,
+        291.0,
+        344.1
+       ],
+       "line": 15,
+       "text": "Fig. 1C. A clear “growth-destruction” behavior, with an initial",
+       "cand": "ref",
+       "branch": null
+      },
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        36.0,
+        103.7,
+        291.0,
+        344.1
+       ],
+       "line": 17,
+       "text": "particles (the gray areas in Fig. 1C) on LLZO was observed from the",
+       "cand": "ref",
+       "branch": null
+      },
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        303.0,
+        125.5,
+        558.0,
+        245.1
+       ],
+       "line": 1,
+       "text": "LLZO surface in SEM with the results shown in Fig. 1D. The LLZO",
+       "cand": "ref",
+       "branch": null
+      },
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        303.0,
+        125.5,
+        558.0,
+        245.1
+       ],
+       "line": 10,
+       "text": "clean LLZO surface in both TEM (Fig. 1C) and SEM (Fig. 1D).",
+       "cand": "ref",
+       "branch": null
+      },
+      {
+       "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 2,
+       "block": [
+        303.0,
+        411.5,
+        558.0,
+        608.1
+       ],
+       "line": 1,
+       "text": "same dose rate as used in Fig. 1C (50 e−/Å2 · s). Notably, the Li",
+       "cand": "ref",
+       "branch": null
+      }
+     ],
+     "n_lines": {
+      "mid_caption": 1,
+      "ref": 7
+     },
+     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb-api/litdb/inbox/5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+    },
+    {
+     "key": "fS9",
+     "side": "SI",
+     "digest_mentions": 4,
+     "pdf_found": true,
+     "cause": "crop_no_graphics",
+     "branch": null,
+     "detail": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf p10 쪽 그래픽 3 · 캡션 위 그래픽 3 · 위 영역 img0/draw3 · 아래 img0/draw0",
+     "captions": [
+      {
+       "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+       "page": 10,
+       "ok": false,
+       "caption_block": [
+        162.0,
+        342.4,
+        452.9,
+        355.7
+       ],
+       "merged": [
+        162.0,
+        342.4,
+        452.9,
+        355.7
+       ],
+       "caption": "Fig. S9. XRD pattern of the LLZO pellet after polishing.",
+       "page_rect": [
+        0.0,
+        0.0,
+        612.0,
+        792.0
+       ],
+       "final": [
+        154.3,
+        144.1,
+        471.0,
+        338.3
+       ],
+       "up": {
+        "limit_y": 24.0,
+        "limit_kind": "page_edge",
+        "limit_text": null,
+        "fig_text": [],
+        "rect": [
+         154.3,
+         144.1,
+         471.0,
+         338.3
+        ],
+        "img": 0,
+        "draw": 3,
+        "widen": null,
+        "space": 314.4
+       },
+       "down": {
+        "limit_y": 768.0,
+        "limit_kind": "page_edge",
+        "limit_text": null,
+        "fig_text": [],
+        "rect": [
+         162.0,
+         357.7,
+         452.9,
+         766.0
+        ],
+        "img": 0,
+        "draw": 0,
+        "widen": null,
+        "space": 408.3
+       },
+       "graphics_on_page": 3,
+       "graphics_above": 3,
+       "above_union": [
+        160.3,
+        180.5,
+        458.4,
+        285.4
+       ],
+       "rotated_deg": 0
+      }
+     ],
+     "skipped": [
+      "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf p10 그래픽 없음(img0/draw3)"
+     ],
+     "now": null,
+     "candidates": [],
+     "n_lines": {},
+     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb-api/litdb/inbox/5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+    }
+   ],
+   "elapsed_s": 1.7
+  },
+  {
+   "slug": "petmad2026_lightweight_universal_interatomic_potential_mad",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-19",
+   "gap_keys": [
+    "fS1",
+    "fS2",
+    "fS3"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS2"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS1",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS3",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "fS1",
+    "fS2",
+    "fS6",
+    "fS10",
+    "fS14",
+    "fS15"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS1",
+    "fS6",
+    "fS10",
+    "fS14",
+    "fS15"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS2",
+     "side": "SI",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-11-30",
+   "gap_keys": [
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 6,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f4",
+     "side": "본문",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 10,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "sakuda2013_sulfide_mechanical_property",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "schreiner2020_dem_calendering_lib",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "schwietert2020_redox_activity_vs_electrochemical_stability",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-22",
+   "gap_keys": [
+    "fS5",
+    "fS8"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS5",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS8",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "shenouda2020_dem_metal_powder_am_liggghts_tutorial",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f24"
+   ],
+   "gap_keys_not_mentioned": [
+    "f24"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f2"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f5",
+    "f6",
+    "f7"
+   ],
+   "gap_keys_not_mentioned": [
+    "f6"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 8,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f7",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "thiel1981_comment_ordered_random_mixture_nomenclature",
+   "zero_figures": true,
+   "digest": true,
+   "figures_json_generated": "2026-11-29",
+   "gap_keys": [],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "t1",
+     "side": "본문",
+     "digest_mentions": 11,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f2",
+    "f8"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 4,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f2",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f8",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "wang2022_resistive_decomposing_interfaces_se_alkali_metal",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-22",
+   "gap_keys": [
+    "fS10"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS10",
+     "side": "SI",
+     "digest_mentions": 10,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "wang2022_sulfide_thermal_stability_th_descriptor",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 6,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "whitten2023_ups_practical_best_practices",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-05",
+   "gap_keys": [
+    "f1",
+    "f5"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f1",
+     "side": "본문",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "wu2026_ta_argyrodite_selfpassivating",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-19",
+   "gap_keys": [
+    "fS15",
+    "fS16",
+    "fS21"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS16"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS15",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS21",
+     "side": "SI",
+     "digest_mentions": 3,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "yu2026_pvdf_mos2_anion_solvent_confinement",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-12",
+   "gap_keys": [
+    "fS19"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS19",
+     "side": "SI",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-10-04",
+   "gap_keys": [
+    "fS7",
+    "fS18",
+    "fS23",
+    "fS24",
+    "fS28",
+    "fS30",
+    "fS35"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS18",
+    "fS24"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS7",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS23",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS28",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS30",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS35",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-09-09",
+   "gap_keys": [
+    "f5",
+    "fS3",
+    "fS5",
+    "fS6",
+    "fS7",
+    "fS8",
+    "fS18"
+   ],
+   "gap_keys_not_mentioned": [
+    "fS7",
+    "fS8"
+   ],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "f5",
+     "side": "본문",
+     "digest_mentions": 5,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS3",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS5",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS6",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    },
+    {
+     "key": "fS18",
+     "side": "SI",
+     "digest_mentions": 2,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill",
+   "zero_figures": false,
+   "digest": true,
+   "figures_json_generated": "2026-08-19",
+   "gap_keys": [
+    "fS8"
+   ],
+   "gap_keys_not_mentioned": [],
+   "pdf": {
+    "main": [],
+    "si": [],
+    "how": null
+   },
+   "now_figures": null,
+   "error": null,
+   "keys": [
+    {
+     "key": "fS8",
+     "side": "SI",
+     "digest_mentions": 1,
+     "pdf_found": false,
+     "cause": "pdf_not_found",
+     "branch": null,
+     "detail": "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)",
+     "captions": [],
+     "skipped": [],
+     "now": null,
+     "candidates": [],
+     "n_lines": {}
+    }
+   ],
+   "elapsed_s": 0.0
+  }
+ ]
+}
