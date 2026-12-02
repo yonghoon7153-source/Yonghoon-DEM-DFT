@@ -55,7 +55,7 @@ mkdir -p ~/work && cd ~/work && git clone --filter=blob:none --no-checkout -b cl
 
 
 ##############################################################################
-# PHASE 2 — 옮기기 — ibb 에서 kgy · gabia 로 바로 당긴다 (사용자 12-02 *'이미 ibb랑 kgy나 gabia나 rsync 되어 있어서'*)
+# PHASE 2 — 옮기기 — 12-02 실측으로 ibb ↔ gabia · kgy 직접 길은 둘 다 막힘 (키 없음 · banner 시간초과) → 2c (lab 경유) 가 기본 · 2b · 2b' 는 기록으로 남긴다
 #   ⚠ 기록상 11-09 에는 kgy → ibb ssh 가 banner 교환에서 시간초과였다 (kgy_disk_reclaim_2026_11_09.json) — 방향이 반대 (ibb → kgy · gabia) 라
 #     먼저 BatchMode 로 셋 다 묻고 (비밀번호 안 물음 · 10 초), 하나라도 안 되면 아무것도 안 옮기고 멈춘다 → 그때만 맨 아래 lab 우회.
 ##############################################################################
@@ -80,10 +80,13 @@ set +H
 #   둘 다 OK 면 밀어 넣기 (gabia: rsync -a --partial /data/work/pseudo/ $IBB:work/pseudo/ && rsync -a --partial /data/apps/nvhpc/Linux_x86_64/ $IBB:apps/nvhpc/Linux_x86_64/ ·
 #   kgy: rsync -a --partial ~/.cache/fairchem/ $IBB:.cache/fairchem/ && rsync -a ~/env_*_kgy_*.txt $IBB:apps/env_specs/) — 받는 쪽 폴더는 ibb 에서 먼저 mkdir -p
 
-# 2c — (2b 의 연결 확인이 안 될 때만) lab (yonghoon71@DESKTOP-IK8J81H · WSL) 을 거친다 · IBB 는 1저자 ssh 이름 (주소는 여기 안 쓴다)
-# set +H
-# : "${IBB:?먼저 export IBB=<1저자 ssh 이름>}" && R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work/pseudo/ $R/pseudo/ && rsync -a --partial kgy@59.12.161.91:.cache/fairchem/ $R/fairchem/ && scp 'kgy@59.12.161.91:~/env_*_kgy_*.txt' $R/ && ssh $IBB 'mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs' && rsync -a --partial $R/pseudo/ $IBB:work/pseudo/ && rsync -a --partial $R/fairchem/ $IBB:.cache/fairchem/ && rsync -a $R/env_*_kgy_*.txt $IBB:apps/env_specs/ && echo RELAY_OK
-#   (NVHPC 는 이때 Phase 4 잡이 NVIDIA 에서 받는다)
+# ⏩ 12-02 실측 (2b'): gabia → ibb · kgy → ibb 둘 다 'Connection timed out during banner exchange' (11-09 kgy 와 같은 증상 — 학교 쪽이 바깥에서
+#   들어오는 ssh 를 안 받는다) ⇒ **2c (lab 경유) 가 기본 길** · NVHPC 는 Phase 4 잡이 NVIDIA 에서 직접 받는다 (옮기지 않는다) · 서버 접근 설정은 안 바꾼다.
+# 2c-1 — kgy 에서 (읽기만): 2a 블록 그대로 (pip 목록 둘)
+# 2c-2 — lab (yonghoon71@DESKTOP-IK8J81H · WSL) 에서: lab 의 ~/.ssh/config 에 'Host ibb' 별칭 (주소 · 포트 · 계정은 그 파일에만 · 이 저장소엔 안 쓴다)
+#   gabia pseudo · kgy UMA 캐시 · kgy pip 목록 → lab → ibb · 인증을 묻는 줄들이라 한 줄로 잇는다
+set +H
+R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work/pseudo/ $R/pseudo/ && rsync -a --partial kgy@59.12.161.91:.cache/fairchem/ $R/fairchem/ && rsync -a 'kgy@59.12.161.91:env_*_kgy_*.txt' $R/ && du -sh $R/* && ssh ibb 'mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs' && rsync -a --partial $R/pseudo/ ibb:work/pseudo/ && rsync -a --partial $R/fairchem/ ibb:.cache/fairchem/ && rsync -a $R/env_*_kgy_*.txt ibb:apps/env_specs/ && ssh ibb 'du -sh ~/work/pseudo ~/.cache/fairchem; ls ~/apps/env_specs' && echo RELAY_OK
 
 
 ##############################################################################
