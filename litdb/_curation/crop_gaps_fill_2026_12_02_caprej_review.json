@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02",
+ "step": "③ caption_rejected (빠진 그림 · 캡션을 본문으로 본 갈래)",
+ "tool": {
+  "bold_head_and_panel": "a4613148a",
+  "doc_style_and_panel_fill": "6a2636dd1"
+ },
+ "lab": {
+  "regress_census": "8fabee4f8",
+  "census_gate_and_apply": "8dc73232d"
+ },
+ "census": {
+  "pdf": 148,
+  "blocks": 41948,
+  "changed": 13,
+  "by_why": {
+   "typo:doc_style": 3,
+   "typo:bold": 6,
+   "panel": 4
+  },
+  "outside_kahle_pranami": 0,
+  "verb_rest_left": 0,
+  "note": "판정 바뀐 블록 13 개 전부 진짜 캡션 (kahle 본문 그림 2 · 5 · 표 1 · SI 그림 S1–S3 · 표 S2–S4 · pranami SI 그림 1 · 2 의 (a)(b)) — 본문을 캡션으로 잘못 잡은 것 0"
+ },
+ "reviewed": [
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "f2",
+   "file": "fig_2.png",
+   "page": 4,
+   "bbox": [
+    75.3,
+    43.8,
+    520.2,
+    292.3
+   ],
+   "sha256": "69bc810984a81fc8cb543acf4d5f3ff0edf5555088d91d1f4c7093df02dea2a0",
+   "verdict": "맞음",
+   "seen": "AiiDA 출처 그래프 (DAG) 전체 + 오른쪽 위 CifData → standardize_structure_inline() → StructureData (Li7TaO6) 확대 상자 — 캡션 'We show above how every calculation and data-instance is stored in a directed acyclic graph' 와 맞다 · 잘림 없음",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "f5",
+   "file": "fig_5.png",
+   "page": 8,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    466.9
+   ],
+   "sha256": "114c41fa19f7183c766d797ef5d43f67fcafa42fe13dd994f28aef6fc423c38e",
+   "verdict": "맞음",
+   "seen": "750 K MSD 세 칸 (Li20Ge2P4S24 · Li40Cl24O8 · Li20Cl12O4 · 각 칸 D 범례) — 캡션 'We show the MSD of Li and the most prominent host-lattice species at 750 K' 와 맞다 · 세 칸 다 · 축 이름 다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "fS1",
+   "file": "fig_S1.png",
+   "page": 1,
+   "bbox": [
+    326.3,
+    150.5,
+    575.5,
+    340.9
+   ],
+   "sha256": "4d1ce245f35a05b0e02e2d530e3f9b618e193dc28252090ccb98c17042d6fb6e",
+   "verdict": "맞음",
+   "seen": "Bandgap at V_rel vs V_exp 산점도 + V_rel/V_exp 색 막대 — 캡션 'We plot the bandgap at Vexp on the x-axis against the bandgap at Vrel' 와 맞다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "fS2",
+   "file": "fig_S2.png",
+   "page": 1,
+   "bbox": [
+    336.9,
+    450.3,
+    575.5,
+    632.2
+   ],
+   "sha256": "375fa6cfeabfb64dabe98b66026f78f88170a3db0fb43745cb7f66b1598f32b1",
+   "verdict": "맞음",
+   "seen": "D_Li from max displacement vs D_Li from linear fit (로그-로그 · 빨간 y=x) — 캡션 'diffusion coefficient estimated from the total MSD at 50 ps … against' 와 맞다 (캡션 바로 위 그림)",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "fS3",
+   "file": "fig_S3.png",
+   "page": 2,
+   "bbox": [
+    35.9,
+    303.2,
+    575.5,
+    711.1
+   ],
+   "sha256": "7afebaf24a85129360f6682b5ca65c7aa97b1c7f395f0ea6c5228eab8204c234",
+   "verdict": "맞음",
+   "seen": "d/dt MSD(t≈5 · 10 · 20 · 30 ps) vs d/dt MSD(t≈40 ps) 네 칸 — 캡션 'estimate from the slope of the MSD at t′ = 40 ps against the estimates at 5 ps, 10 ps, 20 ps, and 30 ps' 와 맞다",
+   "how": "Read 로 PNG 를 직접 봄 (2026-12-02)"
+  }
+ ],
+ "pending": {
+  "pranami2015_estimating_error_diffusion_coefficients_md": "fS2 · fS2p2 — lab 작업 폴더가 그 편 PNG 를 안 꺼내 (sparse) 채우기가 png_not_on_disk 로 멈춤 → 꺼낸 뒤 다시"
+ },
+ "not_added_now": {
+  "kahle2020 표 1 · S2–S4 · pranami 그림 S1 (a)(b)": "이제 잘리지만 digest 가 다루는 빠진 번호 (gap key) 가 아니라 --fill_gaps 대상이 아니다"
+ },
+ "left": {
+  "chen2011 f5": "수식 글꼴로 캡션 블록이 'Fig. 5. ˜V' 조각으로 갈림 (too_short) — 손 크롭",
+  "kahle2020 f7 · f13": "② 가운데 줄 막이 prose_wrap (글꼴 이름이 가려져 굵기 근거가 안 섬) — ⏭ 글꼴 짝 근거를 가운데 줄에도"
+ },
+ "lesson": "lab 블록의 --why_gaps 를 `| head -16` 으로 끊어 BrokenPipeError 로 보고 파일이 안 써졌다 (14/43 편에서 멈춤) — 긴 출력은 tail 로만 자른다"
+}
