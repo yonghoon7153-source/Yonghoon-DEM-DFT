@@ -85,6 +85,27 @@
    "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 4 + 그림 5 (아래 x 축 이름 잘림)) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [36.9, 531.5, 558.9, 713.6] → [61.6, 526.0, 273.3, 713.3] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 3,
+   "file": "fig_5.png",
+   "caption": "Figure 5 | Young’s modulus of Li2S–P2S5 glassy solid electrolytes for four different Li2S contents.",
+   "rotated_deg": 0,
+   "bbox": [
+    322.6,
+    536.9,
+    534.4,
+    724.2
+   ],
+   "w": 883,
+   "h": 781,
+   "dpi": 300,
+   "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "blank": 0.939,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -102,6 +123,20 @@
    "dpi": 300,
    "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
    "blank": 0.787
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5"
+   ],
+   "src": [
+    "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

@@ -29,6 +29,27 @@
    "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 1 (a · b) + 그림 2 위쪽) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [45.5, 260.3, 561.5, 387.2] → [45.5, 265.4, 297.5, 386.4] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
   },
   {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 2,
+   "file": "fig_2.png",
+   "caption": "Figure 2. (a) Time-of-ﬂight neutron diﬀraction patterns and the corresponding Rietveld reﬁnement ﬁts of n-Li2SiS3 at 298 K. The experimental proﬁle is represented by red crosses; the green line denotes the calculated pattern; the diﬀerence proﬁle is shown in blue, and the calculated positions of the Bragg reﬂections are given in dark green (n-Li2SiS3, 99.17%) and orange (Si, 0.83%) at the bottom of the plot. (b, c) Crystal structure of n-Li2SiS3. Views along the [010] and the [001] directions, respectively. Conducting lithium is located on the Li(8g) and Li(4d) interstitial sites. The edge-shared (Si/P)S4 tetrahedra form the framework.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.4,
+    253.0,
+    561.5,
+    457.9
+   ],
+   "w": 1051,
+   "h": 854,
+   "dpi": 300,
+   "src": "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
+   "blank": 0.845,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -217,6 +238,20 @@
    "dpi": 300,
    "src": "47. Sup) Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
    "blank": 0.978
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f2"
+   ],
+   "src": [
+    "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

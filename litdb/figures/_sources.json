@@ -1648,7 +1648,7 @@
   ]
  },
  "huang2022_li2sis3_anomalous_conductivity_bvse": {
-  "figures": 11,
+  "figures": 12,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
@@ -4038,7 +4038,7 @@
   ]
  },
  "sakuda2013_sulfide_mechanical_property": {
-  "figures": 5,
+  "figures": 6,
   "generated": "2026-08-05",
   "pdfs": [
    "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
@@ -5349,7 +5349,7 @@
   ]
  },
  "zaby2026_reliable_conductivity_estimates_md": {
-  "figures": 47,
+  "figures": 48,
   "generated": "2026-09-09",
   "pdfs": [
    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",

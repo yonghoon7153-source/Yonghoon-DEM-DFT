@@ -89,6 +89,27 @@
    "blank": 0.927
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 12,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | Integral of the autocorrelation functions used to calculate the ionic conductivity within the GK approach for the LiFSI/DME system at 1.0 and 3.5 M. The black curves are the averaged integrals, while the colored ones are moving averages of the individual replicas over a 200-fs window.",
+   "rotated_deg": 0,
+   "bbox": [
+    61.4,
+    26.0,
+    272.9,
+    286.2
+   ],
+   "w": 883,
+   "h": 1085,
+   "dpi": 300,
+   "src": "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.821,
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -964,6 +985,18 @@
    ],
    "src": [
     "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5"
+   ],
+   "src": [
+    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
    ],
    "dpi": 300,
    "maxpx": 3000
