@@ -2532,7 +2532,8 @@ def _gap_detail(cause, kr):
     if cause in ("crop_blank", "crop_other") and kr.get("skipped"):
         return "; ".join(kr["skipped"][:2])
     if cause in ("caption_mid_block", "caption_rejected") and cand:
-        return f"{cand['src']} p{cand['page']} {cand['line']}째 줄 [{cand.get('branch') or 'caption'}] {cand['text'][:70]!r}"
+        at = "블록에 걸친 참조" if cand["line"] is None else f"블록 {cand['line'] + 1}번째 줄"
+        return f"{cand['src']} p{cand['page']} {at} [{cand.get('branch') or 'caption'}] {cand['text'][:70]!r}"
     if cause == "pdf_not_found":
         return f"{kr.get('side')} PDF 없음" + (f" · 본문 참조 {sum(kr['n_lines'].values())} 줄" if kr.get("n_lines") else "")
     if cause == "refs_only" and cand:
@@ -2597,9 +2598,11 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000):
             pk |= {x[0] for x in s["near"] + s["skipped"]} | {x[0] for x in s["refs"]}
         keys = sorted((k for k in pk if _key_parts(k)), key=_key_order)[:30]
         rec["keys_from"] = "PDF"
-    if not keys:
+    if not keys:                               # 깊이 볼 명령은 키 없이 --why (그 PDF 의 캡션 전부)
         rec["keys"].append(krec("*", cause="no_text_layer" if notext else "no_text", chars=chars, pages=pages,
-                                detail=f"글 {chars} 자 / {pages} 쪽 · 캡션 꼴 · 참조 번호 0"))
+                                detail=f"글 {chars} 자 / {pages} 쪽 · 캡션 꼴 · 참조 번호 0",
+                                why_cmd=" ".join(_sh(x) for x in [sys.executable, str(Path(__file__).resolve()), "--why",
+                                                                  "--slug", slug, "--pdf"] + [str(q) for q in main + si])))
         return rec
     pending = [k for k in keys if k not in found]
     scan = {k: {"captions": [], "lines": []} for k in pending}
@@ -2679,9 +2682,10 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000):
             print(f"⛔ 보고 파일을 {guard} 안에 쓰지 않는다 (--why_gaps 는 읽기만 — 크롭 · figures.json · digest 를 안 건드린다): {out_path}")
             return 2
     targets, excluded = _gap_targets(only, slug)
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):      # pdf_map 점검 줄은 보고 파일로 (화면에는 개수만)
-        assign, _orphan = match_inbox(box)
+    buf, assign = io.StringIO(), {}
+    if targets:                                # 대상이 없으면 inbox 를 안 훑는다 (랩 inbox 는 수백 편 · 1 쪽씩 연다)
+        with contextlib.redirect_stdout(buf):  # pdf_map 점검 줄은 보고 파일로 (화면에는 개수만)
+            assign, _orphan = match_inbox(box)
     notes = [ln.rstrip() for ln in buf.getvalue().splitlines() if ln.strip()]
     nkey = sum(len(t["keys"]) or 1 for t in targets)
     print(f"=== --why_gaps: 대상 {len(targets)}편 (번호 공백 + digest 언급 {sum(1 for t in targets if not t['zero'])} · "
@@ -2876,7 +2880,7 @@ def selftest():
       ⚠ **영역 산정**은 여전히 PDF 가 필요해서 못 본다 — 그건 `--audit` 이 맡는다.
     """
     import tempfile
-    global OUT_ROOT
+    global OUT_ROOT, PAPERS, PDF_MAP
     ok = fail = 0
 
     def chk(name, cond):
@@ -3931,6 +3935,199 @@ def selftest():
                 os.environ["LITDB_FORCE_SOURCES"] = saved_env
             else:
                 os.environ.pop("LITDB_FORCE_SOURCES", None)
+
+
+    # ── --why_gaps (2026-12-02) — 빠진 그림 묶음 진단 · 읽기만 ───────────────────────────────────
+    #   갈래 어휘 · digest 언급 셈 · audit_one (--audit 과 같은 판정) · 합성 PDF 로 (a) 캡션은 있는데 그래픽 없는 쪽 · (b) 본문 줄 꼴 캡션 ·
+    #   (c) 공백 없는 논문 · (d) PDF 못 찾음 · (e) digest 가 그 번호를 안 다룸 · (f) 지금은 잘린다 · (g) 블록 가운데 캡션 줄 ·
+    #   (h) 그림 0 개 + digest 'Table 1' · 글 층 없는 PDF · 전후 해시 (읽기만) · 보고 파일 거부 가드 · CLI 결속 (--slug 가 자동 탐색으로 안 샌다)
+    gv_seen = set()
+    for txt, want in (("Figure 5", "no_separator"), ("Figs. 2–4 show the impedance of the cells", "plural_range"),
+                      ("Table S1, Supporting Information summarizes the energies", "comma_ref"),
+                      ("Figure 3 shows the trajectory of Li ions in the cell", "lowercase_rest"),
+                      ("Figure 3 We present the data for all of the cells", "verb_rest"), ("Fig. 5.", "too_short"),
+                      ("Figure: S-II. List of parameters used in the model", "roman_label"),
+                      ("The Figure 3 shows the data", "no_head"), ("Fig. 1. Schematic of the workflow", "caption")):
+        v_, b_ = _caption_verdict(txt)
+        gv_seen.add(b_)
+        chk(f"갈래 {want}: {txt[:36]!r}", b_ == want and ((v_ is not None) == (want == "caption")))
+    chk("갈래 어휘: 떨군 갈래는 다 CAPTION_BRANCHES 열쇠 (보고 파일에서 묶는 이름이 갈리지 않는다)",
+        gv_seen - {"caption", "no_head"} == set(CAPTION_BRANCHES))
+    dm = digest_mentions("Fig 5 와 그림 5 · Figs. 3 and 5 · Supplementary Fig. 4 · Fig. S4 · 표 S2 참고")
+    chk("digest 언급: 'Fig 5' · '그림 5' · 'Figs. 3 and 5' → f5 3 · 'Supplementary Fig. 4' · 'Fig. S4' → fS4 2 · '표 S2' → tS2",
+        dm["f5"] == 3 and dm["f3"] == 1 and dm["fS4"] == 2 and dm["tS2"] == 1)
+    chk("⛔음성: 낱말 가운데 '목표 3' · '지표 2' · '그림자 4' 는 참조가 아니다 (ascend_horizon '목표 3' 실측)",
+        not digest_mentions("목표 3 · 지표 2 · 그림자 4 · 대표 5"))
+    with tempfile.TemporaryDirectory() as td:
+        sd = Path(td) / "au"
+        sd.mkdir()
+        figs_ = [{"key": k, "kind": "figure", "label": lb, "file": f"fig_{lb}.png", "w": 10, "h": 10}
+                 for k, lb in (("f1", "1"), ("f2", "2"), ("f4", "4"), ("fS1", "S1"), ("fS3", "S3"))]
+        (sd / "fig_1.png").write_bytes(b"\x89PNG-same")
+        (sd / "fig_2.png").write_bytes(b"\x89PNG-same")
+        (sd / "figures.json").write_text(json.dumps({"slug": "au", "figures": figs_}), encoding="utf-8")
+        a1, a0 = audit_one({"slug": "au", "figures": figs_}, sd), audit_one({"slug": "au", "figures": figs_}, sd, files=False)
+        chk("audit_one: 번호 구멍 키 f3 · fS2 · 깃발은 --audit 그대로 ('번호 구멍 3,S2' · 중복 크롭)",
+            a1["gap_keys"] == ["f3", "fS2"] and "번호 구멍 3,S2" in a1["flags"] and any("중복 크롭" in f for f in a1["flags"]))
+        chk("audit_one files=False: PNG 를 안 읽는다 — 중복 크롭 깃발만 빠지고 번호 구멍은 같다",
+            a0["gap_keys"] == a1["gap_keys"] and not any("중복 크롭" in f for f in a0["flags"]))
+        chk("audit_one: 그림 0 개 → zero", audit_one({"slug": "z", "figures": []}, sd, files=False)["zero"] is True
+            and audit_one({"slug": "au", "figures": figs_}, sd, files=False)["zero"] is False)
+        keep_root, OUT_ROOT = OUT_ROOT, Path(td)
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                audit()
+            chk("★호출부: --audit 이 audit_one 의 깃발을 찍는다 ('번호 구멍 3,S2' · 중복 크롭)",
+                "번호 구멍 3,S2" in buf.getvalue() and "중복 크롭 1장" in buf.getvalue())
+        finally:
+            OUT_ROOT = keep_root
+    with tempfile.TemporaryDirectory() as td:
+        T = Path(td)
+        froot, pap, box, rep = T / "figures", T / "papers", T / "inbox", T / "rep"
+        for d_ in (froot, pap, box, rep):
+            d_.mkdir()
+
+        def _wpdf(name, pages):
+            dd_ = fitz.open()
+            for build in pages:
+                build(dd_.new_page(width=595, height=791))
+            dd_.save(str(box / name))
+            dd_.close()
+
+        def _gimg(p, r):
+            p.insert_image(fitz.Rect(*r), pixmap=_pix(), keep_proportion=False)
+
+        def _gtb(p, r, t):
+            p.insert_textbox(fitz.Rect(*r), t, fontsize=9)
+
+        def _gfig(n):
+            return lambda p: (_gimg(p, (60, 60, 540, 320)),
+                              _gtb(p, (60, 326, 540, 360), f"Fig. {n}. Synthetic figure number {n} of the test paper."))
+        GPROSE = "The synthetic paper reports measured data for all cells and compares them in detail here. " * 3
+        _wpdf("gpa_main.pdf", [_gfig(1), lambda p: (_gtb(p, (60, 300, 540, 340), "Fig. 2. Second figure caption with no "
+                                                     "drawing anywhere on this page of the paper."),
+                                                     _gtb(p, (60, 400, 540, 470), GPROSE)), _gfig(3)])
+        _wpdf("gpb_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)),
+                                                     _gtb(p, (60, 326, 540, 360), "Figure 2 shows the measured voltage "
+                                                          "profile of the synthetic cell in detail.")), _gfig(3)])
+        _wpdf("gpf_main.pdf", [_gfig(1), _gfig(2), _gfig(3)])
+        _wpdf("gpg_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)),
+                                                     _gtb(p, (60, 326, 540, 372), "a   b   c\nFig. 2. Mid-block caption of "
+                                                          "the synthetic figure after a label line.")), _gfig(3)])
+        _wpdf("gpy_main.pdf", [lambda p: None])
+        _wpdf("gph_main.pdf", [_gfig(1), lambda p: (_gimg(p, (60, 60, 540, 320)), p.insert_text((60, 336), "Figure 2", fontsize=9),
+                                                     _gtb(p, (60, 356, 540, 390), "Schematic of the synthetic cell stack with all "
+                                                          "of its layers.")), _gfig(3)])
+        _wpdf("gpr_main.pdf", [_gfig(1), lambda p: p.insert_text((300, 700), "Fig. 2. Rotated caption of a sideways figure "
+                                                                 "on a landscape page.", fontsize=9, rotate=90), _gfig(3)])
+        (T / "pdf_map.tsv").write_text("".join(f"{s_}\t{s_.split('_')[0]}_main\n" for s_ in
+                                               ("gpa_nogfx", "gpb_bodycap", "gpf_now", "gpg_mid", "gpy_blank", "gpr_rot", "gph_label")),
+                                       encoding="utf-8")
+
+        def _gjson(slug_, labs):
+            (froot / slug_).mkdir()
+            (froot / slug_ / "figures.json").write_text(json.dumps({"slug": slug_, "figures": [
+                {"key": f"f{lb}", "kind": "figure", "label": lb, "file": f"fig_{lb}.png", "w": 10, "h": 10} for lb in labs]}),
+                encoding="utf-8")
+        for slug_, labs, men_ in (("gpa_nogfx", ["1", "3"], "Fig. 2 와 그림 2 를 본다."), ("gpb_bodycap", ["1", "3"], "Fig. 2 참고."),
+                                  ("gpc_clean", ["1", "2"], "Fig. 2 참고."), ("gpd_nopdf", ["1", "3"], "Fig. 2 · Fig. 2b."),
+                                  ("gpe_nomention", ["1", "3"], "Fig. 1 만 본다."), ("gpf_now", ["1", "3"], "Fig. 2 참고."),
+                                  ("gpg_mid", ["1", "3"], "Fig. 2 참고."), ("gpz_zero", [], "Table 1 · Table 1 의 값."),
+                                  ("gpr_rot", ["1", "3"], "그림 2 참고."), ("gph_label", ["1", "3"], "Fig. 2 참고."),
+                                  ("gpy_blank", [], "")):
+            _gjson(slug_, labs)
+            (pap / f"{slug_}.md").write_text(f"# {slug_} synthetic\n\n{men_}\n", encoding="utf-8")
+
+        def _ghash():
+            return {str(q.relative_to(T)): hashlib.sha1(q.read_bytes()).hexdigest()
+                    for q in sorted(T.rglob("*")) if q.is_file() and rep not in q.parents}
+        keep = (OUT_ROOT, PAPERS, PDF_MAP)
+        OUT_ROOT, PAPERS, PDF_MAP = froot, pap, T / "pdf_map.tsv"
+        try:
+            h0 = _ghash()
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = why_gaps(box, out_path=rep / "r.json", dpi=72, maxpx=0)
+            h1 = _ghash()
+            rj = json.loads((rep / "r.json").read_text(encoding="utf-8"))
+            P = {p_["slug"]: p_ for p_ in rj["papers"]}
+            K = {(s_, x["key"]): x for s_, p_ in P.items() for x in p_["keys"]}
+            chk("★읽기만: why_gaps 전후로 그림 폴더 · figures.json · digest · PDF · pdf_map 해시가 같다 · 새 파일은 보고 파일 하나",
+                rc == 0 and h0 == h1 and sorted(q.name for q in rep.iterdir()) == ["r.json"])
+            ka = K.get(("gpa_nogfx", "f2"), {})
+            ca = (ka.get("captions") or [{}])[0]
+            chk("★(a) 캡션은 있는데 그 쪽에 그래픽이 없다 → crop_no_graphics · 쪽 · 위 경계 = 쪽 끝 · 아래 경계 = 산문 · 쪽 그래픽 0",
+                ka.get("cause") == "crop_no_graphics" and ca.get("page") == 2 and ca.get("graphics_on_page") == 0
+                and (ca.get("up") or {}).get("limit_kind") == "page_edge" and (ca.get("down") or {}).get("limit_kind") == "prose"
+                and ka.get("digest_mentions") == 2 and "그래픽 없음" in " ".join(ka.get("skipped") or []))
+            kb = K.get(("gpb_bodycap", "f2"), {})
+            cb = (kb.get("candidates") or [{}])[0]
+            chk("★(b) 본문 줄처럼 쓴 캡션 → caption_rejected · 갈래 lowercase_rest · 후보 줄 (쪽 2 · 블록 머리 · 글)",
+                kb.get("cause") == "caption_rejected" and kb.get("branch") == "lowercase_rest" and cb.get("page") == 2
+                and cb.get("line") == 0 and cb.get("cand") == "head_rejected" and cb.get("text", "").startswith("Figure 2 shows"))
+            chk("(c) 공백 없는 논문은 대상이 아니다 · ⛔음성 (e) digest 가 빠진 번호를 안 다루면 빼고 '뺀 논문' 에 적는다",
+                "gpc_clean" not in P and "gpe_nomention" not in P
+                and [x["slug"] for x in rj["excluded"]["no_digest_mention"]] == ["gpe_nomention"])
+            kd = K.get(("gpd_nopdf", "f2"), {})
+            chk("★(d) PDF 를 못 찾으면 '못 찾음' 으로 적는다 (조용히 안 뺀다) · pdf_found 거짓 · digest 언급 2",
+                kd.get("cause") == "pdf_not_found" and kd.get("pdf_found") is False and kd.get("digest_mentions") == 2)
+            kf = K.get(("gpf_now", "f2"), {})
+            chk("(f) 지금 추출기로는 잘린다 → found_now (쪽 2 · 크롭 좌표)",
+                kf.get("cause") == "found_now" and (kf.get("now") or {}).get("page") == 2)
+            kg = K.get(("gpg_mid", "f2"), {})
+            cg = (kg.get("candidates") or [{}])[0]
+            chk("(g) 블록 가운데 캡션 줄 → caption_mid_block (둘째 줄 · 그 줄 글)",
+                kg.get("cause") == "caption_mid_block" and cg.get("line") == 1 and cg.get("text", "").startswith("Fig. 2."))
+            kz, ky = K.get(("gpz_zero", "t1"), {}), K.get(("gpy_blank", "*"), {})
+            chk("(h) 그림 0 개 논문은 따로 넣는다 — digest 의 'Table 1' → t1 (PDF 없음) · 번호도 글도 없으면 '*' · 글 층 없음",
+                P.get("gpz_zero", {}).get("zero_figures") is True and kz.get("cause") == "pdf_not_found"
+                and ky.get("cause") == "no_text_layer")
+            kh = K.get(("gph_label", "f2"), {})
+            ch_ = (kh.get("candidates") or [{}])[0]
+            chk("(j) 번호만 있는 블록 'Figure 2' (캡션 글은 다음 블록 · extract 는 흔적 없이 놓친다) → caption_rejected · 갈래 no_separator",
+                kh.get("cause") == "caption_rejected" and kh.get("branch") == "no_separator" and ch_.get("text") == "Figure 2")
+            kr_ = K.get(("gpr_rot", "f2"), {})
+            chk("(i) 누운 캡션 (90° · 세로로 긴 띠) 이 떨어졌으면 → crop_rotated (사유 글 '그래픽 없음' 보다 회전이 뿌리)",
+                kr_.get("cause") == "crop_rotated" and (kr_.get("captions") or [{}])[0].get("rotated_deg") == 90
+                and "그래픽 없음" in " ".join(kr_.get("skipped") or []))
+            chk("어휘: 모든 원인은 GAP_CAUSES · caption_rejected 의 갈래는 CAPTION_BRANCHES",
+                all(x.get("cause") in GAP_CAUSES for x in K.values())
+                and all(x.get("branch") in CAPTION_BRANCHES for x in K.values() if x.get("cause") == "caption_rejected"))
+            scr = buf.getvalue()
+            exl = [ln.split()[0] for ln in scr.split("=== 원인마다 예")[-1].splitlines()[1:] if ln.startswith("  ")]
+            chk("화면: 논문마다 진행 줄 하나 · 원인별 개수 · 예는 원인마다 2 줄 이하 · 깊이 볼 명령 (why_cmd) · 후보 목록은 파일에만",
+                "=== 원인별" in scr and sum(1 for ln in scr.splitlines() if ln.startswith("[")) == len(P) == 9
+                and exl and max(Counter(exl).values()) <= 2 and "--why_key" not in scr and "head_rejected" not in scr
+                and all((x.get("why_cmd") or "").count("--why_key") == (x["key"] != "*") and " --why " in x["why_cmd"]
+                        for x in K.values() if x.get("cause") != "pdf_not_found"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc_c = why_gaps(box, only="gpc", out_path=rep / "c.json", dpi=72, maxpx=0)
+            chk("(c) --only 로 공백 없는 논문만 고르면 빈 보고 (papers 0 · keys 0)",
+                rc_c == 0 and json.loads((rep / "c.json").read_text(encoding="utf-8"))["summary"]["keys"] == 0)
+            fj = froot / "gpa_nogfx" / "figures.json"
+            before = fj.read_bytes()
+            with contextlib.redirect_stdout(io.StringIO()):
+                g1 = why_gaps(box, out_path=fj, dpi=72, maxpx=0)
+                g2 = why_gaps(box, out_path=pap / "x.json", dpi=72, maxpx=0)
+            chk("⛔음성: 보고 파일이 그림 폴더 (figures.json 자리) · digest 폴더 안이면 거부 (2) · 그 파일은 그대로 · 새 파일 없음",
+                g1 == 2 and g2 == 2 and fj.read_bytes() == before and not (pap / "x.json").exists())
+            argv_keep = sys.argv
+            sys.argv = ["extract_figures.py", "--why_gaps", "--slug", "gpa_nogfx", "--inbox_dir", str(box),
+                        "--why_out", str(rep / "cli.json"), "--dpi", "72", "--maxpx", "0"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_m = main()
+            except SystemExit as e:            # 다른 길로 새면 (예: --slug 자동 PDF 탐색) 여기서 빨간불로 남긴다 (selftest 가 죽지 않게)
+                rc_m = f"SystemExit {e}"
+            finally:
+                sys.argv = argv_keep
+            cj = json.loads((rep / "cli.json").read_text(encoding="utf-8")) if (rep / "cli.json").exists() else {}
+            chk("★호출부: CLI --why_gaps --slug 은 그 한 편만 (자동 PDF 탐색 · 추출 길로 안 샌다)",
+                rc_m == 0 and [p_["slug"] for p_ in cj.get("papers", [])] == ["gpa_nogfx"] and _ghash() == h0)
+        finally:
+            OUT_ROOT, PAPERS, PDF_MAP = keep
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
