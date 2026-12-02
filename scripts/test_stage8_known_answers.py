@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Stage 8 Known-Answer Verification Suite (T0-T6) — Repo-Committed Quality Gate.
-Verifies all analytical benchmarks & adversarial counterexamples from Claude reviews:
+Stage 8 Known-Answer Verification Suite (T0-T9) — Repo-Committed Quality Gate.
+Verifies all analytical benchmarks & adversarial counterexamples from Claude/Codex reviews:
   - T0 (P1-S8-0): jkr_contact_radius_lammps with dR = delta * Reff recovers exact zero-load a0.
   - T1 (P1-S8-1): Exact JKR pull-off work coefficients c_fl = 0.4413, c_fg = 0.6367, ratio = 0.6931.
   - T2 (P1-S8-3): Straight pore channel -> transport_tortuosity_tau2 = eps / (D_eff/D0) = 1.00000.
@@ -10,6 +10,9 @@ Verifies all analytical benchmarks & adversarial counterexamples from Claude rev
   - T5 (P1-S8-4): Analytical 3-sphere series resistor chain -> exact Kirchhoff network conductance (rel_err < 1e-12).
   - T6 (N-P1-2):  Floating 1x1x2 voxel island + straight channel (f = 0.0625) AND floating 2-node pair in network
                   -> exact analytical answer with zero singularity/NaN corruption.
+  - T7 (NSQ-W8-02): Tiny peak (ratio=4.0) and zero peak in Mode II shear trace must NEVER pass.
+  - T8 (WAD07-R01): Production A1 function propagates S7_plam150_B_s101 invalid flyer-grip -> null peel budget/shares.
+  - T9 (WAD07-R02): Single non-finite (NaN/Inf) cell in Mode II / mix45 shear trace -> INVALID_NONFINITE (never PASS).
 """
 from __future__ import annotations
 
@@ -240,6 +243,103 @@ def test_T7_mode2_zero_and_tiny_peak_guard() -> dict:
     }
 
 
+def test_T8_a1_plam150_invalid_flyer_propagation() -> dict:
+    """WAD07-R01: production compute_A1_energy_decomposition must nullify peel budget/shares on S7_plam150 flyer."""
+    repo = Path(__file__).resolve().parents[1]
+    s7_sum = json.loads(
+        (repo / "docs/reviews/dft_carbon_peel_stage7_physics_20261201/stage7_summary.json").read_text(encoding="utf-8")
+    )
+    s7_post = json.loads(
+        (repo / "docs/reviews/dft_carbon_peel_stage7_physics_20261201/stage7_A1_A3_postproc.json").read_text(encoding="utf-8")
+    )
+    raw_rec = next(c for c in s7_sum["cases"] if c["case_id"] == "S7_plam150_B_s101")
+    saved_a1 = next(c["A1"] for c in s7_post["cases"] if c["case_id"] == "S7_plam150_B_s101")
+
+    ptbl = s2.build_pair_table_custom(W_cc=0.332, W_agc=0.493, E_cb_gpa=5.0, E_cnf_gpa=20.0)
+    # Minimal 2-sphere interface (CNF type 1 + CB type 2) to test production A1 invalid-peel propagation
+    atoms = np.array([
+        [1, 1, 0.5, 0.5, 1.00, 0.125],
+        [2, 2, 0.5, 0.5, 1.19, 0.070],
+    ], dtype=np.float64)
+    pairs = [(1, 2, 1, 2, 0.190, 5.0)]
+    out_a1 = a3.compute_A1_energy_decomposition(raw_rec, atoms, pairs, ptbl, A_app_um2=4.0, W_cc=0.332, W_agc=0.493)
+
+    assert set(out_a1.keys()) == set(saved_a1.keys()), f"T8 key mismatch: {set(out_a1.keys()) ^ set(saved_a1.keys())}"
+    assert out_a1["peel_valid"] is False, f"T8 FAIL: peel_valid={out_a1.get('peel_valid')}"
+    assert out_a1["invalid_reason"] == "INVALID_GRIP_FLYER_ARTIFACT", f"T8 FAIL: {out_a1.get('invalid_reason')}"
+    for k in (
+        "G_dem_mJm2", "G_grip_mJm2", "G_bpm_break_cb3_est_mJm2",
+        "G_unattributed_residual_mJm2", "G_unattributed_residual_fg_ref_mJm2", "G_grip_minus_G_dem_mJm2",
+    ):
+        assert out_a1[k] is None, f"T8 FAIL: {k}={out_a1[k]} (expected None)"
+    assert all(v is None for v in out_a1["share_of_G_dem_pct"].values()), f"T8 FAIL: {out_a1['share_of_G_dem_pct']}"
+    assert all(v is None for v in out_a1["share_of_G_grip_pct"].values()), f"T8 FAIL: {out_a1['share_of_G_grip_pct']}"
+    assert out_a1["G_jkr_force_ctrl_inter_mJm2"] > 0.0, "T8 FAIL: step0 unloaded JKR integral should still be computed"
+    return {
+        "id": "T8",
+        "status": "PASS",
+        "peel_valid": out_a1["peel_valid"],
+        "invalid_reason": out_a1["invalid_reason"],
+        "keys_match_saved_json": True,
+    }
+
+
+def test_T9_mode2_nonfinite_single_cell_guard() -> dict:
+    """WAD07-R02: a single NaN/Inf in any required column must fail with INVALID_NONFINITE (never PASS)."""
+    import tempfile
+    import carbon_peel_stage8_mode2_run as m2
+
+    def _write_flat_tail(path: Path, bad_idx: int | None = None, bad_col: str = "fz_t", bad_val: str = "nan") -> None:
+        lines = ["# step time_ns ux_um uz_um Fx_top_nN Fz_top_nN Fx_bot_nN Fz_bot_nN n_inter"]
+        for i in range(41):
+            ux = 0.02 * i  # 0.00 .. 0.80 um -> 11 samples in [0.60, 0.80]
+            tau_mpa = 1.0 if i == 5 else 0.05  # peak 1 MPa, flat tail 0.05 MPa (tail_std = 0)
+            fx = f"{tau_mpa * 4000.0:.6f}"
+            fz = "0.0"
+            if bad_idx is not None and i == bad_idx:
+                if bad_col == "fz_t":
+                    fz = bad_val
+                elif bad_col == "fx_t":
+                    fx = bad_val
+            lines.append(f"{i*100} {i*1.0:.4f} {ux:.6f} 0.0 {fx} {fz} {fx} 0.0 10")
+        path.write_text("\n".join(lines) + "\n", encoding="ascii")
+
+    with tempfile.TemporaryDirectory() as td:
+        p_ok = Path(td) / "clean.txt"
+        _write_flat_tail(p_ok)
+        r_ok = m2.parse_shear_trace(p_ok, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_ok["gate_status"] == "PASS" and r_ok["has_nonfinite"] is False, f"T9-clean FAIL: {r_ok}"
+
+        # Codex exact counterexample: 1 MPa peak, 11-point flat tail, ONE middle row Fz_top = nan
+        p_nan_sig = Path(td) / "nan_sig.txt"
+        _write_flat_tail(p_nan_sig, bad_idx=10, bad_col="fz_t", bad_val="nan")
+        r_nan_sig = m2.parse_shear_trace(p_nan_sig, A_app_um2=4.0, mode_tag="mode2_freez")
+        assert r_nan_sig["has_nonfinite"] is True and r_nan_sig["nonfinite_rows"] == 1, f"T9a FAIL: {r_nan_sig}"
+        assert r_nan_sig["gate_status"] == "INVALID_NONFINITE", f"T9a FAIL: {r_nan_sig}"
+        assert r_nan_sig["gate_dilatancy_lt_0p05_pass"] is False, f"T9a FAIL: {r_nan_sig}"
+        assert r_nan_sig["max_abs_sigzz_over_taumax"] is None, f"T9a FAIL: {r_nan_sig}"
+
+        # Also test mix45 with a single inf
+        p_inf_mix = Path(td) / "inf_mix.txt"
+        _write_flat_tail(p_inf_mix, bad_idx=12, bad_col="fz_t", bad_val="inf")
+        r_inf_mix = m2.parse_shear_trace(p_inf_mix, A_app_um2=4.0, mode_tag="mix45")
+        assert r_inf_mix["gate_status"] == "INVALID_NONFINITE" and r_inf_mix["truncated"] is True, f"T9b FAIL: {r_inf_mix}"
+
+    # Verify committed v010 and v005 raw pilot traces remain 100% finite
+    repo = Path(__file__).resolve().parents[1]
+    p_v005 = repo / "docs/reviews/dft_carbon_peel_stage8_followup_20261201/b1_pilot_v005_raw/shear_trace_S8_pilot_mode2_freez_pouch1_s101_v0p05.txt"
+    r_v005 = m2.parse_shear_trace(p_v005, A_app_um2=4.0, mode_tag="mode2_freez")
+    assert r_v005["has_nonfinite"] is False and r_v005["gate_status"] == "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"
+    return {
+        "id": "T9",
+        "status": "PASS",
+        "clean_gate": r_ok["gate_status"],
+        "single_nan_sig_gate": r_nan_sig["gate_status"],
+        "mix45_inf_gate": r_inf_mix["gate_status"],
+        "v005_pilot_finite": not r_v005["has_nonfinite"],
+    }
+
+
 def main() -> None:
     results = [
         test_T0_jkr_contact_radius(),
@@ -250,8 +350,10 @@ def main() -> None:
         test_T5_network_series_resistor_known_answer(),
         test_T6_floating_2cluster_singularity_guard(),
         test_T7_mode2_zero_and_tiny_peak_guard(),
+        test_T8_a1_plam150_invalid_flyer_propagation(),
+        test_T9_mode2_nonfinite_single_cell_guard(),
     ]
-    print(json.dumps({"suite": "Stage 8 Known-Answer Suite (T0-T7)", "passed": len(results), "total": len(results), "results": results}, indent=2))
+    print(json.dumps({"suite": "Stage 8 Known-Answer Suite (T0-T9)", "passed": len(results), "total": len(results), "results": results}, indent=2))
 
 
 if __name__ == "__main__":

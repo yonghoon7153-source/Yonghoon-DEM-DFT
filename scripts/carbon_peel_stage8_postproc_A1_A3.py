@@ -202,6 +202,8 @@ def compute_A1_energy_decomposition(
 
     G_dem = float(case_rec["G_dem_J_m2"])
     G_grip = float(case_rec.get("G_dem_grip_J_m2", G_dem))
+    sigma_max = case_rec.get("sigma_max_MPa")
+    frac_up = case_rec.get("frac_agc_moved_up")
     bbs = case_rec.get("bond_break_stats")
     if bbs is None:
         G_bpm_est = None
@@ -222,6 +224,62 @@ def compute_A1_energy_decomposition(
     use_band = "intralayer" in brk_loc.lower()
     G_jkr_ref_fg = G_jkr_fg_band if use_band else G_jkr_fg_inter
     G_jkr_ref_fl = G_jkr_fl_band if use_band else G_jkr_fl_inter
+
+    # WAD07-R01 FIX: propagate invalid peel / flyer-grip artifact directly inside production A1 function
+    explicit_invalid = (case_rec.get("peel_valid") is False) or bool(case_rec.get("invalid_reason"))
+    nonpositive_peel = (
+        (not math.isfinite(G_dem)) or G_dem <= 0.0
+        or (not math.isfinite(G_grip)) or G_grip <= 0.0
+        or (sigma_max is not None and (not math.isfinite(float(sigma_max)) or float(sigma_max) <= 0.0))
+    )
+    flyer_artifact = (
+        nonpositive_peel
+        and frac_up is not None
+        and math.isfinite(float(frac_up))
+        and float(frac_up) < 0.01
+    )
+    peel_invalid = explicit_invalid or nonpositive_peel
+    if peel_invalid:
+        inv_reason = (
+            str(case_rec["invalid_reason"])
+            if case_rec.get("invalid_reason")
+            else ("INVALID_GRIP_FLYER_ARTIFACT" if flyer_artifact else "INVALID_NONPOSITIVE_PEEL")
+        )
+        return {
+            "break_location": brk_loc,
+            "break_location_missing": brk_missing,
+            "ref_zone_used": "band_around_z_cnf" if use_band else "interface_type1_vs_2_3",
+            "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+            "bond_break_status": bpm_status,
+            "A_real_over_A_nom_inter": round(area_inter / A_app_um2, 5),
+            "A_real_over_A_nom_band": round(area_band / A_app_um2, 5),
+            "n_contacts_inter_step0": n_inter,
+            "peel_valid": False,
+            "invalid_reason": inv_reason,
+            "G_dem_mJm2": None,
+            "G_grip_mJm2": None,
+            "G_dupre_area_inter_mJm2": round(G_dupre_inter * 1e3, 4),
+            "G_jkr_force_ctrl_inter_mJm2": round(G_jkr_fl_inter * 1e3, 4),
+            "G_jkr_fixed_grip_inter_mJm2": round(G_jkr_fg_inter * 1e3, 4),
+            "G_jkr_force_ctrl_ref_mJm2": round(G_jkr_ref_fl * 1e3, 4),
+            "G_jkr_fixed_grip_ref_mJm2": round(G_jkr_ref_fg * 1e3, 4),
+            "G_bpm_break_cb3_est_mJm2": None,
+            "G_unattributed_residual_mJm2": None,
+            "G_unattributed_residual_fg_ref_mJm2": None,
+            "G_grip_minus_G_dem_mJm2": None,
+            "share_of_G_dem_pct": {
+                "jkr_force_ctrl_ref_primary": None,
+                "jkr_fixed_grip_ref_secondary": None,
+                "bpm_break_est": None,
+                "unattributed_residual_primary_U_fl": None,
+                "unattributed_residual_secondary_U_fg": None,
+            },
+            "share_of_G_grip_pct": {
+                "G_dem_band": None,
+                "grip_minus_dem_bulk_elastic_viscous": None,
+            },
+        }
+
     # N-P2-1 FIX: PRIMARY baseline is U_fl (force-controlled, 0.4413, matching LAMMPS jkr B2 W_sep/W_fc = 1.0000)
     G_unattributed_residual_fl = G_dem - G_jkr_ref_fl - bpm_val
     G_unattributed_residual_fg = G_dem - G_jkr_ref_fg - bpm_val

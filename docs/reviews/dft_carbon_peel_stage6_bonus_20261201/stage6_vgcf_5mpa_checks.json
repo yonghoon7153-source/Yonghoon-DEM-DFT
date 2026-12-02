@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "S6_nonwoven_vgcf_5MPa",
+    "arm": "A_nonwoven",
+    "H0_um": 1.537105,
+    "H5_um": 1.43216,
+    "P_avg_MPa": 4.9998,
+    "strain_pct": 6.8275,
+    "E_sec_MPa": 73.23,
+    "ratio_vs_FigS12_90MPa": 0.814,
+    "nbonds_init": 136,
+    "nbonds_5MPa": 136,
+    "wall_s": 44.45
+  },
+  {
+    "case_id": "S6_vgcfbreak_5MPa",
+    "arm": "B_vgcfbreak",
+    "H0_um": 1.496647,
+    "H5_um": 1.429642,
+    "P_avg_MPa": 4.9938,
+    "strain_pct": 4.477,
+    "E_sec_MPa": 111.54,
+    "ratio_vs_FigS12_90MPa": 1.239,
+    "nbonds_init": 148,
+    "nbonds_5MPa": 148,
+    "wall_s": 28.5
+  }
+]

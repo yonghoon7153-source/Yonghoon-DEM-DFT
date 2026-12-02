@@ -96,10 +96,21 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
             missing_qc_keys.append(f"{cid}:missing_truncated")
         elif c["truncated"]:
             trunc_fails.append(cid)
-        if "dup_steps" not in c:
-            missing_qc_keys.append(f"{cid}:missing_dup_steps")
-        elif int(c["dup_steps"]) != 0:
-            dup_fails.append(cid)
+        if "dup_steps" in c:
+            case_dup = int(c["dup_steps"])
+            if case_dup != 0:
+                dup_fails.append(cid)
+        else:
+            curve_p = stage_dir / f"peel_curve_{cid}.csv"
+            if curve_p.exists():
+                with curve_p.open(newline="", encoding="utf-8") as cf:
+                    steps = [int(float(row["step"])) for row in csv.DictReader(cf)]
+                case_dup = len(steps) - len(set(steps))
+                if case_dup != 0:
+                    dup_fails.append(cid)
+            else:
+                case_dup = "missing"
+                missing_qc_keys.append(f"{cid}:missing_dup_steps")
         ha = c.get("peak_comp_hertz_audit") or {}
         if ha.get("available"):
             hertz_table.append({
@@ -111,6 +122,7 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
                 "area_ratio_inter_peak": ha.get("area_ratio_inter_peak"),
                 "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting",
             })
+        bbs = c.get("bond_break_stats") or c.get("vgcf_bond_stats") or {}
         rows_compact.append({
             "case_id": cid,
             "arm": c.get("arm", ""),
@@ -120,10 +132,10 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
             "G_grip_mJm2": round(float(c.get("G_dem_grip_J_m2", 0.0)) * 1e3, 3),
             "break_location": c.get("break_location", "missing_break_location"),
             "truncated": c.get("truncated", "missing"),
-            "dup_steps": c.get("dup_steps", "missing"),
+            "dup_steps": case_dup,
             "brk_comp_peel": (
-                f"{c.get('bond_break_stats', {}).get('nbonds_broken_comp', 0)}/"
-                f"{c.get('bond_break_stats', {}).get('nbonds_broken_peel', 0)}"
+                f"{bbs.get('nbonds_broken_comp', 0)}/"
+                f"{bbs.get('nbonds_broken_peel', 0)}"
             ),
         })
 
