@@ -358,7 +358,7 @@
 - **desktop WSL**: ORCA r2SCAN-3c (SDCP 분자 계열).
   · ⭐ **로컬 Windows 는 둘이다 — 블록을 낼 때 이름을 맞게 쓴다** (사용자 2026-12-01 *'여기서 하는건 hit 아니고 lab이야'* · 내가 lab 을 'hit WSL' 로 불렀다):
     **lab** = `yonghoon71@DESKTOP-IK8J81H` (Windows 사용자 Administrator · 로컬 체크아웃 `$DFT_REPO` · `dftpull` · litdb PDF 는 `~/litdb-api/litdb/inbox` · 바탕화면 '우주 관련' · api-pilots) ·
-    **hit** = `bml@DESKTOP-L60RV2M` (Dell Precision 7920 · Windows 사용자 BML · DEM LIGGGHTS · 12-01 WSL 메모리 진단 · RTX 5060 Ti 를 달 기계).
+    **hit** = `bml@DESKTOP-L60RV2M` (Dell Precision 7920 · Windows 사용자 BML · DEM LIGGGHTS · 12-01 WSL 메모리 진단 · GPU 카드 고르는 중 — 12-02 ASUS 5060 Ti 는 높이 120 mm + 위쪽 8 핀이라 7920 (한도 111 mm) 에 안 들어가 취소 · '높이 111 mm 이하 · 전원 단자 끝 (또는 보조 전원 없음)' 카드 문의 중 · 그동안 GPU 일 = ibb 3090 × 3).
 - 공통: 실행 스크립트에 pgrep 중복실행 가드, 출력 grep은 `grep -a`(NUL 오염 대비), watch 스크립트 관례 유지.
   · ⭐ **감시 블록은 `watch -n 30 '…'` 꼴로 준다** (사용자 2026-10-16 *"어느샌가 계속 loop로 주는데 watch 30 으로 줘"*) — 스크립트의 `--loop` · `while :; do …; sleep` 꼴로 주지 않는다.
     따옴표 안에서는 `~` 대신 `$HOME` 을 쓴다 (watch 가 `sh -c` 로 돈다). watch 는 화면 폭보다 긴 줄을 자르니 창을 넓히거나 `cut -c` 로 줄인다.
