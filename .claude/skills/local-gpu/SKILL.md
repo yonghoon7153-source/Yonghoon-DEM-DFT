@@ -28,6 +28,8 @@ description: 1저자가 "로컬 GPU" · "BML PC 에서 돌려" · "GPU 로 넘�
 
 ## 3. 첫 설정 (카드 설치 뒤 · 한 번 · 결과를 진행 기록에)
 
+> **메모리 (1저자 12-02 · WSL 설정)** — 연구실 PC 메모리 24 GB (Windows 에 보이는 것 22.6 GB) · WSL 한도 18 GB (`.wslconfig` = `memory=18GB` · `vmIdleTimeout=-1` · `instanceIdleTimeout=-1` · `[experimental] autoMemoryReclaim=gradual` · 전 판 = `memory=52GB` 가 두 번 들어간 중복 판 · 사실상 PC 전부) → 큰 침대 · 큰 배열은 kgy · gabia.
+
 1. 드라이버: 새 세대 (Blackwell) 라 새 드라이버 · `nvidia-smi` 가 Windows 와 (쓴다면) WSL 양쪽에서 카드를 본다.
 2. 리포 폴더: 그 PC 에 **새 clone** (`git clone --config core.autocrlf=false …`) — 실행 블록 · 다른 앱 (Codex · agy) 이 쓰는 기존 클론과 따로 · 홈 디렉터리 바로 아래 숨은 폴더가 아닌 곳.
 3. 파이썬: 그 폴더 안 venv · CUDA 12.8 이상과 맞는 판 (cupy · torch) · Taichi 가 이 칩을 도는지 작은 시험 (안 되면 MPM 은 이 PC 에서 돌리지 않는다).
