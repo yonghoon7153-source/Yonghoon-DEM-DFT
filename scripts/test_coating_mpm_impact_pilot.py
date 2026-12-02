@@ -141,6 +141,26 @@ class TestCoatingMPMImpactPilot(unittest.TestCase):
             self.assertAlmostEqual(r_ps["theta_cov_at_max_load_deg"], float(rows_ps[i_pk_ps]["theta_cov_deg"]), places=12)
             self.assertAlmostEqual(r_ps["theta_cov_whole_trace_max_deg"], float(rows_ps[i_arc_ps]["theta_cov_deg"]), places=12)
 
+    def test_axis_a_max_load_arc_strictly_distinct_from_whole_trace_max(self):
+        """CT16-G02: verify Axis A distinguishes theta_cov@Pmax from whole-trace max arc."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            r = cmp.run_impact_arm(
+                self.engine, "CT16_G02_AXIS_A", vn_over_cs=0.20, angle_deg=0.0, mu=0.5,
+                bilateral=False, cells=6, out=root / "g02", n_steps_override=160,
+            )
+            with (root / "g02" / "trace.csv").open("r", encoding="ascii") as f_csv:
+                rows = list(csv.DictReader(f_csv))
+            i_pk = max(range(len(rows)), key=lambda i: float(rows[i]["f_am_n_over_syD"]))
+            i_arc = max(range(len(rows)), key=lambda i: float(rows[i]["theta_cov_deg"]))
+            self.assertNotEqual(i_pk, i_arc)
+            self.assertLess(float(rows[i_pk]["theta_cov_deg"]), float(rows[i_arc]["theta_cov_deg"]) - 0.5)
+            self.assertEqual(r["max_load_step"], int(rows[i_pk]["step"]))
+            self.assertEqual(r["max_arc_step"], int(rows[i_arc]["step"]))
+            self.assertAlmostEqual(r["theta_cov_at_max_load_deg"], float(rows[i_pk]["theta_cov_deg"]), places=12)
+            self.assertAlmostEqual(r["theta_cov_whole_trace_max_deg"], float(rows[i_arc]["theta_cov_deg"]), places=12)
+            self.assertLess(r["theta_cov_at_max_load_deg"], r["theta_cov_whole_trace_max_deg"] - 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -193,16 +193,19 @@ def run_cluster_arm(
         cov_deg, _ = pilot.compute_conformal_arc_deg(x, am.x, am.radius, grid)
         return sh_all["aspect_ratio"], float(np.mean(g_ars)), cov_deg, n_touch
 
+    cl_ar0, gr_ar0, cov0, nt0 = diag_metrics()
     y_blade = y_blade0
     x_blade_disp = 0.0
     peak_p_blade = 0.0
+    max_load_step = 0
+    theta_at_max_load = cov0
     min_blade_n = math.inf
     min_am_n = math.inf
-    peak_cov = 0.0
+    peak_cov = cov0
+    max_arc_step = 0
     steps_done = 0
     nn = (grid + 1) ** 2
 
-    cl_ar0, gr_ar0, cov0, nt0 = diag_metrics()
     phases = [("PINCH", n_pinch, 0.0, -v_pinch)]
     if n_shear > 0:
         phases.append(("SHEAR", n_shear, v_shear, 0.0))
@@ -262,13 +265,18 @@ def run_cluster_arm(
                 p_bn = (j_bn / dt) / (sigma_y * d_se * 3.0)  # normalized by 3*D_SE cluster footprint
                 p_bt = (j_bt / dt) / (sigma_y * d_se * 3.0)
                 f_amn = ((st1["jn_sum"] + st2["jn_sum"]) / dt) / (sigma_y * d_se * 3.0)
-                peak_p_blade = max(peak_p_blade, p_bn)
                 min_blade_n = min(min_blade_n, p_bn)
                 min_am_n = min(min_am_n, f_amn)
 
                 # Log shape metrics every step (lightweight, N_pts ~ 1100)
                 cl_ar, gr_ar, cov_d, nt = diag_metrics()
-                peak_cov = max(peak_cov, cov_d)
+                if p_bn > peak_p_blade:
+                    peak_p_blade = p_bn
+                    max_load_step = steps_done
+                    theta_at_max_load = cov_d
+                if cov_d > peak_cov:
+                    peak_cov = cov_d
+                    max_arc_step = steps_done
                 ke_se = 0.5 * float(volume @ np.einsum("pi,pi->p", v, v))
                 w.writerow([steps_done, steps_done * dt, phase, y_blade, x_blade_disp / d_se,
                             p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_d, nt, ke_se])
@@ -298,6 +306,10 @@ def run_cluster_arm(
         cluster_ar_initial=cl_ar0,
         cluster_ar_final=cl_ar_end,
         mean_grain_ar_final=gr_ar_end,
+        max_load_step=max_load_step,
+        max_arc_step=max_arc_step,
+        theta_cov_at_max_load_deg=theta_at_max_load,
+        theta_cov_whole_trace_max_deg=peak_cov,
         theta_cov_peak_deg=peak_cov,
         theta_cov_final_deg=cov_end,
         n_se_touch_final=nt_end,
@@ -320,7 +332,7 @@ def _run_spec(args):
     arm_id, contact, pinch, shear, mu, cells, out_root = args
     eng = load_engine(REPO)
     r = run_cluster_arm(eng, arm_id, contact=contact, pinch_frac=pinch, shear_over_d=shear, mu=mu, cells=cells, out=Path(out_root) / arm_id)
-    print(f"[DONE] {arm_id}: cov_pk={r['theta_cov_peak_deg']:.1f} cov_end={r['theta_cov_final_deg']:.1f} touch={r['n_se_touch_final']}/7 cl_AR={r['cluster_ar_final']:.3f} gr_AR={r['mean_grain_ar_final']:.3f} wall={r['elapsed_s']:.1f}s", flush=True)
+    print(f"[DONE] {arm_id}: cov@Pmax={r['theta_cov_at_max_load_deg']:.1f} cov_max={r['theta_cov_whole_trace_max_deg']:.1f} cov_end={r['theta_cov_final_deg']:.1f} touch={r['n_se_touch_final']}/7 cl_AR={r['cluster_ar_final']:.3f} gr_AR={r['mean_grain_ar_final']:.3f} wall={r['elapsed_s']:.1f}s", flush=True)
     return arm_id, r
 
 

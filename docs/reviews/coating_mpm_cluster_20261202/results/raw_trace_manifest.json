@@ -1,0 +1,33 @@
+{
+  "archive": "AGY_COATING_MPM_CLUSTER_RAW_TRACES_20261202.tar.gz",
+  "archive_bytes": 3216309,
+  "archive_sha256": "200800a3c493b7ce20263540e35a823854081f2de2a3e8c9e4d4b17a1ae627e2",
+  "n_arms": 4,
+  "total_csv_rows": 42514,
+  "traces": [
+    {
+      "arm_id": "CLUST7_F_NORM_MU05",
+      "file": "CLUST7_F_NORM_MU05/trace.csv",
+      "bytes": 1448167,
+      "sha256": "96062da9bb305ed4a34a0127b6ad78cb446aa91f089582a197f450f8db6d8c1d"
+    },
+    {
+      "arm_id": "CLUST7_F_SHEAR_MU05",
+      "file": "CLUST7_F_SHEAR_MU05/trace.csv",
+      "bytes": 2415865,
+      "sha256": "4f2bf86633efc3afbf562af2c48931bfed692b59e641f3f50b45ff7d90499428"
+    },
+    {
+      "arm_id": "CLUST7_S_NORM_MU05",
+      "file": "CLUST7_S_NORM_MU05/trace.csv",
+      "bytes": 1464686,
+      "sha256": "3af62586220951bccce4e05262cbb6ee2b4aa02c7ca3ae83a9b43b538ec020c5"
+    },
+    {
+      "arm_id": "CLUST7_S_SHEAR_MU05",
+      "file": "CLUST7_S_SHEAR_MU05/trace.csv",
+      "bytes": 2458731,
+      "sha256": "c9b89b8aa9b485370a227389b2f3f6fe1e4a85b99f75f171050e76016a68f293"
+    }
+  ]
+}

@@ -803,7 +803,8 @@ def run_all_pilot_arms(out_root):
         results[arm_id] = r
         print(
             f"[DONE] {arm_id}: Y*={r['y_star']:.4f} e_n={r['e_n']:.3f} f_diss={r['f_diss']:.3f} "
-            f"AR={r['ar_final']:.3f} flat={r['flat_pct_final']:.1f}% cov_pk={r['theta_cov_peak_deg']:.1f}deg "
+            f"AR={r['ar_final']:.3f} flat={r['flat_pct_final']:.1f}% "
+            f"cov@Pmax={r['theta_cov_at_max_load_deg']:.1f}deg cov_max={r['theta_cov_whole_trace_max_deg']:.1f}deg "
             f"min_fn={r['min_f_am_n_over_syD']:.4f} wall={r['elapsed_s']:.1f}s",
             flush=True,
         )
@@ -813,7 +814,8 @@ def run_all_pilot_arms(out_root):
         results[arm_id] = r
         print(
             f"[DONE] {arm_id}: AR={r['ar_final']:.3f} flat={r['flat_pct_final']:.1f}% "
-            f"cov_pk={r['theta_cov_peak_deg']:.1f}deg cov_end={r['theta_cov_final_deg']:.1f}deg "
+            f"cov@Pmax={r['theta_cov_at_max_load_deg']:.1f}deg cov_max={r['theta_cov_whole_trace_max_deg']:.1f}deg "
+            f"cov_end={r['theta_cov_final_deg']:.1f}deg "
             f"P_pk/sy={r['peak_p_blade_over_sy']:.2f} min_bn={r['min_blade_n_over_sy']:.4f} "
             f"wall={r['elapsed_s']:.1f}s",
             flush=True,
