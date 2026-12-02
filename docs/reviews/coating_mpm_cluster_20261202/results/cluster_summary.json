@@ -353,5 +353,84 @@
       ],
       "final_n_near_pts_1p5dx": 0
     }
+  },
+  "audit_notes_seq20": {
+    "codex_review_ref": "NONRINT-SEQ19",
+    "ct19_01_registered_vs_posthoc_arc": {
+      "cluster_preregistered_peak_key": "theta_cov_peak_deg (whole-trace max; F 46.46 deg > S 43.10/43.12 deg)",
+      "cluster_preregistered_final_key": "theta_cov_final_deg (RELEASE end; 0.00/0.00/0.00/0.90 deg)",
+      "posthoc_recounted_max_load_key": "theta_cov_at_max_load_deg (S 41.07 deg > F 28.91 deg)",
+      "note": "Role labels corrected to match preregistration.md line 29 and pre-result commit 9fa80dbaa; both series and original keys preserved."
+    },
+    "ct19_02_grain_shape_vs_minor_axis_flattening": {
+      "init_discrete_disk_mean_d_minor": 0.05923932015270095,
+      "nominal_D_SE": 0.06,
+      "init_discrete_disk_flat_pct_vs_nominal": 1.2677997454984213,
+      "arms": {
+        "CLUST7_S_NORM_MU05": {
+          "mean_grain_ar_final": 1.2724138737601933,
+          "mean_minor_reduction_vs_init_disk_pct": 9.2531,
+          "mean_flat_pct_vs_nominal_D_SE": 10.4035
+        },
+        "CLUST7_S_SHEAR_MU05": {
+          "mean_grain_ar_final": 1.2924636977069965,
+          "mean_minor_reduction_vs_init_disk_pct": 9.8179,
+          "mean_flat_pct_vs_nominal_D_SE": 10.9612
+        },
+        "CLUST7_F_NORM_MU05": {
+          "mean_grain_ar_final": 1.0123169251910742,
+          "mean_minor_reduction_vs_init_disk_pct": 0.5731,
+          "mean_flat_pct_vs_nominal_D_SE": 1.8336
+        },
+        "CLUST7_F_SHEAR_MU05": {
+          "mean_grain_ar_final": 1.012970150263339,
+          "mean_minor_reduction_vs_init_disk_pct": 0.6066,
+          "mean_flat_pct_vs_nominal_D_SE": 1.8667
+        }
+      }
+    },
+    "ct19_03_model_comparison_scope": {
+      "s_peak_p_blade_over_sy": 0.6491455762198817,
+      "f_peak_p_blade_over_sy": 0.3565102702131452,
+      "s_over_f_ratio": 1.8208327441068757,
+      "s_higher_than_f_pct": 82.0833,
+      "f_lower_than_s_pct": -45.0801,
+      "note": "Model-to-model comparison only (S shared velocity field vs F non-adhesive multi-field); no physical reference pressure or permanent bond/welding break observable."
+    },
+    "ct19_04_pinch_travel_and_indentation": {
+      "H_clust0": 0.1709483,
+      "n_pinch_steps": 4573,
+      "pinch_setting_frac": 0.4,
+      "actual_blade_travel_over_H0": 0.4234473,
+      "geometric_indentation_over_H0": 0.40882299,
+      "note": "Same +0.5dx initial blade gap, +0.8dx stroke offset, and integer ceil step rounding applied identically to all 4 arms."
+    },
+    "ct19_05_raw_csv_normalization_dictionary": {
+      "p_blade_n_over_sy": "(j_bn / dt) / (sigma_y * 3 * D_SE)",
+      "p_blade_t_over_sy": "(j_bt / dt) / (sigma_y * 3 * D_SE)",
+      "f_am_n_over_syD": "((st1['jn_sum'] + st2['jn_sum']) / dt) / (sigma_y * 3 * D_SE)  [column name preserved verbatim; single-D_SE value = 3 * stored]",
+      "peak_f_am_n_by_arm": {
+        "CLUST7_S_NORM_MU05": {
+          "stored_over_3syD": 0.61311,
+          "single_syD": 1.83932,
+          "step": 4618
+        },
+        "CLUST7_S_SHEAR_MU05": {
+          "stored_over_3syD": 0.61312,
+          "single_syD": 1.83935,
+          "step": 4619
+        },
+        "CLUST7_F_NORM_MU05": {
+          "stored_over_3syD": 0.27604,
+          "single_syD": 0.82813,
+          "step": 1792
+        },
+        "CLUST7_F_SHEAR_MU05": {
+          "stored_over_3syD": 0.27604,
+          "single_syD": 0.82813,
+          "step": 1792
+        }
+      }
+    }
   }
 }
