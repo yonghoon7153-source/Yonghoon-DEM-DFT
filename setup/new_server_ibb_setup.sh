@@ -20,12 +20,12 @@
 #     ① sudo · apt 없음 — 점검만 (Phase 0)
 #     ② 계산은 전부 Slurm 잡 (sbatch) — tmux 러너가 아니다 · 잡 최대 14 일 (긴 이완은 다시 잇기를 미리 정한다)
 #     ③ 빌드 · 검증도 GPU 1 장을 잡은 잡 안에서 — GPU 노드에 CPU 전용 잡은 관리자 허락 전에는 띄우지 않는다
-#     ④ 주소 · 포트 · 계정은 이 파일에 쓰지 않는다 — 옮기기는 1저자 ssh 이름 ($IBB), Slurm 계정은 필요하면 ACCT=… 로
+#     ④ ibb 의 주소 · 포트 · 계정은 이 파일에 쓰지 않는다 — ibb 에서 당기므로 필요 없다 (lab 우회 때만 1저자 ssh 이름 $IBB) · Slurm 계정은 필요하면 ACCT=… 로
 #     ⑤ 7 월 CPU 빌드 ~/qe-7.4.1 · ~/comp2_eps 는 그대로 둔다 (새 것은 ~/apps · ~/work 아래)
 #   ⛔ 못 하는 것: 관리자 설정 (모듈 · 파티션 · 노드 사이 연결) 은 안 바꾼다 · 노드 사이 연결 속도는 [미확인] (Phase 7 이 node.txt 에 적기만 한다)
 #     · kgy pip 목록이 그대로 안 깔리는 줄 (로컬 · git 설치) 은 Phase 3 이 이름만 보여 준다 — 손으로 맞춘다
 #
-#   차례: 0 점검 → 1 저장소 → 2 옮기기 (kgy 목록 · gabia pseudo · UMA 체크포인트) → 3 conda → 4 빌드 잡 → 5 ~/.bashrc
+#   차례: 0 점검 → 1 저장소 → 2 옮기기 (ibb 에서 직접 · kgy 목록 · gabia pseudo · UMA 체크포인트 · NVHPC) → 3 conda → 4 빌드 잡 → 5 ~/.bashrc
 #         → 6 검증 + 보정 잡 (UMA · 환경 기록 · 같은 입력 kgy 9m45s / gabia 2m42s 와 대조) → 7 3 장 시험 잡 → 8 요약
 # =============================================================================
 
@@ -53,17 +53,26 @@ mkdir -p ~/work && cd ~/work && git clone --filter=blob:none --no-checkout -b cl
 
 
 ##############################################################################
-# PHASE 2 — 옮기기 (계산 서버 사이는 직접 안 된 적이 있다 — 11-09 kgy → ibb ssh banner 시간초과 · 그래서 lab 을 거친다)
+# PHASE 2 — 옮기기 — ibb 에서 kgy · gabia 로 바로 당긴다 (사용자 12-02 *'이미 ibb랑 kgy나 gabia나 rsync 되어 있어서'*)
+#   ⚠ 기록상 11-09 에는 kgy → ibb ssh 가 banner 교환에서 시간초과였다 (kgy_disk_reclaim_2026_11_09.json) — 방향이 반대 (ibb → kgy · gabia) 라
+#     먼저 BatchMode 로 셋 다 묻고 (비밀번호 안 물음 · 10 초), 하나라도 안 되면 아무것도 안 옮기고 멈춘다 → 그때만 맨 아래 lab 우회.
 ##############################################################################
 # 2a — kgy 에서 (읽기만): uma · dft env 의 pip 목록 (pip freeze 말고 list — conda 로 깐 것도 '이름==판' 으로 나온다)
 set +H
 for e in uma dft; do /home/kgy/apps/miniforge3/envs/$e/bin/python -m pip list --format=freeze > ~/env_${e}_kgy_$(date +%Y%m%d).txt; done; /home/kgy/apps/miniforge3/envs/uma/bin/python -c "import sys,torch,ase,fairchem.core as f;print('python',sys.version.split()[0],'torch',torch.__version__,'fairchem',getattr(f,'__version__','?'),'ase',ase.__version__)"; wc -l ~/env_*_kgy_*.txt
 
-# 2b — lab (yonghoon71@DESKTOP-IK8J81H · WSL) 에서: gabia pseudo · UMA 체크포인트 + kgy 목록 → lab → ibb
-#   IBB 는 1저자의 ssh 이름 (주소를 여기 쓰지 않는다) · 인증을 묻는 줄들이라 한 줄로 잇는다
-#   UMA 캐시는 통째로 (blobs · snapshots · refs) · rsync -a 로 링크 그대로 (-L 금지 — kgy Phase 7.2)
+# 2b — ibb 로그인 노드에서: 연결 확인 → 크기 미리보기 (-n · 안 씀) → 당기기
+#   pseudo = gabia /data/work/pseudo (원본 · kgy 것은 사본) · UMA 캐시 = kgy ~/.cache/fairchem (env 를 kgy 판으로 맞추니 같은 쪽 · 통째로 · -L 금지)
+#   NVHPC 24.11 = gabia /data/apps/nvhpc/Linux_x86_64 (≈ 11 GB · kgy 도 이렇게 들였다 — esp Phase 5.1a · 옮긴 뒤 makelocalrc 는 Phase 4 잡이 한다)
 set +H
-: "${IBB:?먼저 export IBB=<1저자 ssh 이름> — 주소는 여기 안 쓴다}" && R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work/pseudo/ $R/pseudo/ && rsync -a --partial root@121.78.116.27:/root/.cache/fairchem/ $R/fairchem/ && scp 'kgy@59.12.161.91:~/env_*_kgy_*.txt' $R/ && du -sh $R/* && ssh $IBB 'mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs' && rsync -a --partial $R/pseudo/ $IBB:work/pseudo/ && rsync -a --partial $R/fairchem/ $IBB:.cache/fairchem/ && rsync -a $R/env_*_kgy_*.txt $IBB:apps/env_specs/ && echo RELAY_OK
+G=root@121.78.116.27; K=kgy@59.12.161.91; ok=1; for h in $G $K; do ssh -o BatchMode=yes -o ConnectTimeout=10 $h 'echo "OK $(whoami)@$(hostname)"' || { echo "⛔ ibb → $h 비밀번호 없는 ssh 안 됨"; ok=0; }; done; [ $ok = 1 ] && for src in "$G:/data/work/pseudo/" "$K:.cache/fairchem/" "$G:/data/apps/nvhpc/Linux_x86_64/"; do echo "== $src"; rsync -an --stats "$src" /tmp/rsync_probe_$$/ 2>&1 | grep -E "Number of files:|Total file size" ; done; rm -rf /tmp/rsync_probe_$$
+set +H
+G=root@121.78.116.27; K=kgy@59.12.161.91; mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs ~/apps/nvhpc/Linux_x86_64 && rsync -a --partial $G:/data/work/pseudo/ ~/work/pseudo/ && rsync -a --partial $K:.cache/fairchem/ ~/.cache/fairchem/ && rsync -a "$K:env_*_kgy_*.txt" ~/apps/env_specs/ && rsync -a --partial $G:/data/apps/nvhpc/Linux_x86_64/ ~/apps/nvhpc/Linux_x86_64/ && du -sh ~/work/pseudo ~/.cache/fairchem ~/apps/nvhpc && ls ~/apps/env_specs ~/apps/nvhpc/Linux_x86_64 && echo PULL_OK
+
+# 2c — (2b 의 연결 확인이 안 될 때만) lab (yonghoon71@DESKTOP-IK8J81H · WSL) 을 거친다 · IBB 는 1저자 ssh 이름 (주소는 여기 안 쓴다)
+# set +H
+# : "${IBB:?먼저 export IBB=<1저자 ssh 이름>}" && R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work/pseudo/ $R/pseudo/ && rsync -a --partial kgy@59.12.161.91:.cache/fairchem/ $R/fairchem/ && scp 'kgy@59.12.161.91:~/env_*_kgy_*.txt' $R/ && ssh $IBB 'mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs' && rsync -a --partial $R/pseudo/ $IBB:work/pseudo/ && rsync -a --partial $R/fairchem/ $IBB:.cache/fairchem/ && rsync -a $R/env_*_kgy_*.txt $IBB:apps/env_specs/ && echo RELAY_OK
+#   (NVHPC 는 이때 Phase 4 잡이 NVIDIA 에서 받는다)
 
 
 ##############################################################################
@@ -75,7 +84,7 @@ mkdir -p ~/apps && cd ~/apps && { [ -x ~/apps/miniforge3/bin/conda ] || { curl -
 
 
 ##############################################################################
-# PHASE 4 — 빌드 잡 (GPU 1 장 · 3 시간 상한): NVHPC 24.11 (없으면 받고 md5 대조) → QE 7.4.1 GPU pw + neb
+# PHASE 4 — 빌드 잡 (GPU 1 장 · 3 시간 상한): NVHPC 24.11 (gabia 에서 옮겨 왔으면 이 노드 gcc 로 makelocalrc · 없으면 NVIDIA 에서 받고 md5 대조) → QE 7.4.1 GPU pw + neb
 #   빌드는 tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh 그대로 (kgy · V100 와 같은 configure) · cuda-cc 는 그 노드의 3090 에서 읽는다
 ##############################################################################
 set +H
@@ -93,7 +102,11 @@ mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <
 set -o pipefail
 echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader)"
 NVROOT=$HOME/apps/nvhpc; NV=$NVROOT/Linux_x86_64/24.11; F=nvhpc_2024_2411_Linux_x86_64_cuda_12.6.tar.gz
-if [ ! -x "$NV/compilers/bin/nvfortran" ]; then
+if [ -x "$NV/compilers/bin/nvfortran" ] && [ ! -f "$NV/compilers/bin/.ibb_localrc_done" ]; then   # gabia 에서 옮겨 온 트리 — 이 노드의 gcc 로 localrc 를 다시 만든다 (esp 5.3 · 안 하면 gabia 의 gcc-13 경로를 잡는다)
+  GF=$(command -v gfortran || true)
+  "$NV/compilers/bin/makelocalrc" "$NV/compilers/bin" -x -gcc "$(command -v gcc)" -gpp "$(command -v g++)" ${GF:+-g77 "$GF"} && touch "$NV/compilers/bin/.ibb_localrc_done" || { echo "STOP: makelocalrc 실패"; exit 1; }
+fi
+if [ ! -x "$NV/compilers/bin/nvfortran" ]; then                                 # 옮겨 온 트리가 없을 때만 NVIDIA 에서 받는다 (md5 대조)
   mkdir -p ~/work/src && cd ~/work/src || exit 1
   [ -s "$F" ] || curl -fL --retry 3 -o "$F" "https://developer.download.nvidia.com/hpc-sdk/24.11/$F" || { echo "STOP: NVHPC 받기 실패 (CDN 403 이면 gabia /data/apps/nvhpc 를 lab 거쳐 옮기고 makelocalrc — esp Phase 5.1a · 5.3)"; exit 1; }
   curl -fsSL https://developer.download.nvidia.com/hpc-sdk/24.11/md5sum.txt | grep " $F\$" | md5sum -c - || { echo "STOP: md5 불일치"; exit 1; }
