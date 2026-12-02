@@ -18,15 +18,16 @@
    "rotated_deg": 0,
    "bbox": [
     90.4,
-    44.5,
+    45.2,
     510.2,
     380.5
    ],
    "w": 1750,
-   "h": 1401,
+   "h": 1398,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.583
+   "blank": 0.583,
+   "recrop": "2026-12-02 raster: trimmed the top 3 px (journal page-header rule caught at the crop's top edge; bbox y0 +0.72 pt) — keep on --clean/--refresh"
   },
   {
    "key": "f2",
@@ -78,15 +79,16 @@
    "rotated_deg": 0,
    "bbox": [
     95.5,
-    44.5,
+    45.2,
     505.0,
     439.0
    ],
    "w": 1708,
-   "h": 1645,
+   "h": 1642,
    "dpi": 300,
    "src": "6a. Ligand-channel-enabled ultrafast Li-ion conduction.pdf",
-   "blank": 0.799
+   "blank": 0.799,
+   "recrop": "2026-12-02 raster: trimmed the top 3 px (journal page-header rule caught at the crop's top edge; bbox y0 +0.72 pt) — keep on --clean/--refresh"
   },
   {
    "key": "fS1",
