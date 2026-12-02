@@ -58,6 +58,13 @@ usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자
     → --audit 의 번호 구멍 중 digest 가 그 번호를 다루는 논문 + 그림 0 개 논문 · 빠진 키마다 원인 (GAP_CAUSES) ·
       litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json (화면은 원인별 개수 · 예만). 크롭 · figures.json · digest 는 안 고친다.
 
+빠진 것만 채우는 다시 자르기 (같은 대상 · 지금 추출기가 자르는 빠진 키만 · 2026-12-02)
+  python3 tools/litdb/extract_figures.py --fill_gaps --inbox_dir <PDF 폴더> [--only <slug 일부>]           # 미리보기 (아무것도 안 씀)
+  python3 tools/litdb/extract_figures.py --fill_gaps --inbox_dir <PDF 폴더> [--only <slug 일부>] --apply   # PNG · 행을 더한다
+    → 있는 행 · PNG (recrop · manual_crop) · 다른 키는 안 건드린다 · 더한 행에 gap_fill 표지 · litdb/_curation/crop_gaps_fill_<날짜>.json
+      sparse 작업 폴더는 그 편의 PNG 를 먼저 꺼낸다 (보고의 needs_checkout → git sparse-checkout add '/litdb/figures/<slug>/*.png' ·
+      ⚠ '/litdb/figures/<slug>/' 꼴은 '!/litdb/figures/**/*.png' 를 못 이겨 PNG 가 안 나온다 — 12-02 임시 저장소 실측).
+
 출력
   litdb/figures/<slug>/fig_<label>.png ...
   litdb/figures/<slug>/figures.json     ← webapp 이 읽는 색인
@@ -71,7 +78,9 @@ import math
 import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
@@ -2740,6 +2749,306 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000):
     return 0
 
 
+# ── 빠진 것만 채우는 다시 자르기 (`--fill_gaps` · 2026-12-02 · 대피 세션 · 인계 카드 §2 다음 1) ─────────────────────────────
+#   대상 · PDF 찾기는 `--why_gaps` 와 같은 길 (_gap_targets · match_inbox → figures.json sources).
+#   ① extract(dry) 로 지금 잘리는 빠진 키를 고르고 ② 그런 키가 있는 논문만 extract 를 **임시 폴더**에 그대로 돌려 (OUT_ROOT 를 잠깐
+#   바꾼다 — 보통 실행과 같은 PNG 바이트) ③ 지금 figures.json 에 없는 키만 PNG · 색인 행으로 옮긴다.
+#   있는 행 · PNG (recrop · manual_crop 포함) · 다른 키 · 맨 위 칸은 안 건드린다 — figures.json 은 줄이 더해질 뿐이다 (같은 꼴로 못 쓰면 그 편은 안 쓴다).
+#   기본은 미리보기 (보고 파일만 · 크롭 · figures.json · _sources.json 안 씀) · --apply 로 실제로 더한다.
+# 키를 안 옮긴 사유 — **고정 어휘** (보고 파일의 skip · 사유별로 묶는 열쇠). 차례 = 거르는 차례.
+FILL_SKIPS = {
+    "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
+    "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+    "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
+    "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
+    "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
+    "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다)",
+    "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
+    "file_taken": "그 파일 이름이 이미 있다 (디스크 · 다른 행 · git 색인) — 덮어쓰지 않는다",
+    "png_not_on_disk": "이 폴더의 기존 PNG 가 디스크에 없다 (sparse-checkout?) — 그 편은 안 쓴다 (git sparse-checkout add '/litdb/figures/<slug>/*.png' 뒤 다시)",
+    "json_format": "figures.json 을 같은 꼴 (들여쓰기 · 이스케이프 · 끝 줄바꿈) 로 다시 쓸 수 없다 (손으로 고친 꼴) — 그 편은 안 쓴다",
+}
+GAP_FILL_TAG = "--fill_gaps"                   # 더한 행의 gap_fill 값 = '<날짜> --fill_gaps'
+
+
+def _dump_like(old_text, obj):
+    """old_text 와 같은 꼴로 obj 를 쓴 글 → str · 그 꼴을 못 찾으면 None.
+
+    꼴 = json.dumps 의 indent (1 · 2 · 4 · None) × ensure_ascii × 끝 줄바꿈 유무. old 를 읽은 것을 그 꼴로 다시 쓰면 old 와 바이트가
+    같아야 그 꼴이다 (extract 는 indent=1 · ensure_ascii=False · 끝 줄바꿈 없음). 손으로 고친 꼴이면 None — 그대로 다시 쓰면 더한 줄
+    말고도 바뀌는 줄이 생긴다 (리뷰가 어렵고 머지가 꼬인다)."""
+    try:
+        old_obj = json.loads(old_text)
+    except ValueError:
+        return None
+    for indent in (1, 2, 4, None):
+        for ea in (False, True):
+            s = json.dumps(old_obj, ensure_ascii=ea, indent=indent)
+            for tail in ("", "\n"):
+                if s + tail == old_text:
+                    return json.dumps(obj, ensure_ascii=ea, indent=indent) + tail
+    return None
+
+
+def _git_tracked(d):
+    """폴더 d 바로 아래에서 git 색인에 있는 파일 이름 → set · git 저장소가 아니거나 못 물으면 None.
+
+    sparse-checkout (랩 ~/wt_litdb_gaps 는 PNG 를 안 꺼낸다) 은 PNG 를 디스크에 안 두고 색인에만 둔다 — 디스크만 보면 '빈 이름' 으로
+    착각해 같은 이름 PNG 를 새로 쓰고, 그 뒤 `git add --sparse` 가 원래 크롭을 덮어쓴다."""
+    try:
+        r = subprocess.run(["git", "-C", str(d), "ls-files", "-z", "--", "."], capture_output=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    return {x for x in r.stdout.decode("utf-8", "surrogateescape").split("\0") if x and "/" not in x}
+
+
+def _fig_sortkey(r):
+    """extract 의 정렬과 같은 키 (그림 먼저 · 라벨 · 쪽) — 읽을 수 없는 행은 None (그 행과는 안 견준다)."""
+    try:
+        return (r.get("kind") != "figure",) + _label_sortkey(r.get("label")) + (int(r.get("page") or 0),)
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def _insert_sorted(figs, new):
+    """figs (기존 행 · 순서 그대로) 에 new 를 정렬 자리에 끼운 새 목록 — 기존 행끼리의 순서는 안 바꾼다 (손으로 뒤에 붙인 행도 그 자리)."""
+    out = list(figs)
+    for r in sorted(new, key=_fig_sortkey):
+        k = _fig_sortkey(r)
+        i = next((j for j, x in enumerate(out) if (kx := _fig_sortkey(x)) is not None and kx > k), len(out))
+        out.insert(i, r)
+    return out
+
+
+def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
+    """대상 한 편 → 보고 파일의 논문 항목. apply_it 이면 고른 키의 PNG · 행을 실제로 더한다 (아니면 아무것도 안 쓴다).
+
+    t = `_gap_targets` 의 한 항목 · v = match_inbox 의 그 slug 짝 ({main, si, why}) or None (그러면 figures.json sources 로 찾는다).
+    dpi · maxpx 는 그 figures.json 에 적힌 값이 있으면 그것 (기존 크롭과 같은 해상도) · 없으면 인자."""
+    global OUT_ROOT
+    today = today or time.strftime("%Y-%m-%d")
+    slug, keys = t["slug"], list(t["keys"])
+    main, si, how = ([Path(p) for p in v["main"]], [Path(p) for p in v["si"]], v["why"]) if v else ([], [], None)
+    if not main and not si:
+        for rel in t.get("sources") or []:
+            p = Path(box) / rel
+            if p.is_file() and p.suffix.lower() == ".pdf":
+                (si if SI_TAG.search(p.stem) else main).append(p)
+        how = "figures.json sources" if (main or si) else None
+    sd = OUT_ROOT / slug
+    fj = sd / "figures.json"
+    rec = {"slug": slug, "pdf": {"main": [_relto(p, box) for p in main], "si": [_relto(p, box) for p in si], "how": how},
+           "keys": keys, "added": [], "skipped": [], "needs_checkout": False, "written": False, "error": None}
+
+    def skip(k, why, detail=""):
+        rec["skipped"].append({"key": k, "skip": why, "detail": detail})
+    if not keys:
+        skip("*", "no_keys")
+        return rec
+    if not main and not si:
+        for k in keys:
+            skip(k, "pdf_not_found")
+        return rec
+    old_text = fj.read_text(encoding="utf-8")
+    m = json.loads(old_text)
+    figs = list(m.get("figures") or [])
+    have = {r.get("key") for r in figs}
+    used = {r.get("file") for r in figs if r.get("file")}
+    known = {Path(x).name for x in (m.get("sources") or [])} | {r["src"] for r in figs if r.get("src")}
+    # ⚠ `m.get("maxpx") or maxpx` 로 쓰면 안 된다 — maxpx 0 (상한 없음) 이 유효한 값이다 (CLAUDE.md 조용히 틀린 경로).
+    dpi = m["dpi"] if isinstance(m.get("dpi"), int) and m["dpi"] > 0 else dpi
+    maxpx = m["maxpx"] if isinstance(m.get("maxpx"), int) and m["maxpx"] >= 0 else maxpx
+    rec.update(known_src=sorted(known), dpi=dpi, maxpx=maxpx)
+    pdfs = [str(p) for p in main + si]
+
+    def pick(meta):
+        newby = {}
+        for r in meta["figures"]:
+            newby.setdefault(r["key"], r)
+        dup = {k for d_ in meta.get("duplicate_labels") or [] for k in d_.get("keys", [])}
+        tracked = _git_tracked(sd)
+        out, sk = [], []
+        for k in keys:
+            r = newby.get(k)
+            if k in have:
+                sk.append((k, "key_present", ""))
+            elif r is None:
+                sk.append((k, "not_cropped_now", ""))
+            elif k in dup or r.get("duplicate_label"):
+                sk.append((k, "dup_label", f"같은 번호 {r.get('duplicate_label') or r.get('label')}"))
+            elif known and r["src"] not in known:
+                sk.append((k, "src_mismatch", f"새 {r['src']} · 기존 {', '.join(sorted(known))}"[:200]))
+            elif r["file"] in used or (sd / r["file"]).exists() or (tracked is not None and r["file"] in tracked):
+                where = ("다른 행" if r["file"] in used else "디스크" if (sd / r["file"]).exists()
+                         else "git 색인 (디스크에는 없다 · sparse?)")
+                sk.append((k, "file_taken", f"{r['file']} ← {where}"))
+            else:
+                out.append(r)
+        return out, sk, tracked
+    try:
+        meta0, _sk0 = extract(pdfs, slug, dry=True, dpi=dpi, maxpx=maxpx)      # ① 고르기 — 아무것도 안 쓴다
+    except Exception as e:                     # 한 편이 깨져도 나머지는 계속 (그 편은 pdf_error 로 남긴다)
+        rec["error"] = f"{type(e).__name__}: {e}"
+        for k in keys:
+            skip(k, "pdf_error", rec["error"])
+        return rec
+    cand, sk, tracked = pick(meta0)
+    rec["git_index"] = tracked is not None
+    for k, w, d_ in sk:
+        skip(k, w, d_)
+    if not cand:
+        return rec
+    missing = [r.get("file") for r in figs if r.get("file") and not (sd / r["file"]).is_file()]
+    if missing:                                # sparse 로 PNG 가 안 꺼내진 폴더 — 쓰지 않는다 (덮어쓰기 · 깨진 폴더를 막는다)
+        rec["needs_checkout"] = True
+        for r in cand:
+            skip(r["key"], "png_not_on_disk", f"기존 PNG {len(missing)} 장이 디스크에 없다 (예 {missing[0]})")
+        return rec
+    with tempfile.TemporaryDirectory(prefix="fill_gaps_") as td:
+        keep = OUT_ROOT
+        OUT_ROOT = Path(td)                    # ② 보통 실행과 같은 길 — PNG 는 임시 폴더에 생긴다
+        try:
+            meta1, _sk1 = extract(pdfs, slug, dpi=dpi, maxpx=maxpx, relto=box)
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {e}"
+            for r in cand:
+                skip(r["key"], "pdf_error", rec["error"])
+            return rec
+        finally:
+            OUT_ROOT = keep
+        cand1, _s1, _t1 = pick(meta1)
+        same = {r["key"]: r for r in cand1}
+        add = []
+        for r in cand:
+            r1 = same.get(r["key"])
+            if r1 is None or (r1["page"], r1["bbox"], r1["file"], r1["src"]) != (r["page"], r["bbox"], r["file"], r["src"]):
+                skip(r["key"], "pdf_error", "미리보기 (dry) 와 실제 추출의 크롭이 다르다")
+                continue
+            row = dict(r1)
+            row["gap_fill"] = f"{today} {GAP_FILL_TAG}"
+            add.append(row)
+        if not add:
+            return rec
+        new_m = dict(m)                        # 칸 순서 그대로 — figures 는 제자리 · 새 칸은 끝에
+        new_m["figures"] = _insert_sorted(figs, add)
+        if not m.get("sources"):
+            new_m["sources"] = meta1["sources"]
+        keys_added = {r["key"] for r in add}
+        if m.get("missing_labels"):            # 큐레이터 손 크롭과 같은 꼴 — 그 번호 공백 항목에 'resolved' 한 칸 (선례 wang2026 · agarwal2026)
+            ml = []
+            for x in m["missing_labels"]:
+                if isinstance(x, dict) and x.get("key") in keys_added and not x.get("resolved"):
+                    fn = next(r["file"] for r in add if r["key"] == x["key"])
+                    x = dict(x, resolved=f"gap_fill {fn} ({today}, extract_figures.py {GAP_FILL_TAG}) - see figures[{x['key']}].gap_fill")
+                ml.append(x)
+            new_m["missing_labels"] = ml
+        new_m["gap_fill_log"] = list(m.get("gap_fill_log") or []) + [
+            {"date": today, "tool": f"tools/litdb/extract_figures.py {GAP_FILL_TAG}", "keys": [r["key"] for r in add],
+             "src": sorted({r["src"] for r in add}), "dpi": dpi, "maxpx": maxpx}]
+        new_text = _dump_like(old_text, new_m)
+        if new_text is None:
+            for r in add:
+                skip(r["key"], "json_format", "figures.json 을 같은 꼴로 다시 쓸 수 없다")
+            return rec
+        for r in add:
+            png = Path(td) / slug / r["file"]
+            rec["added"].append({"key": r["key"], "file": r["file"], "page": r["page"], "src": r["src"], "bbox": r["bbox"],
+                                 "w": r["w"], "h": r["h"], "bytes": png.stat().st_size,
+                                 "sha256": hashlib.sha256(png.read_bytes()).hexdigest()})
+        rec["figures_json_sha256"] = {"before": hashlib.sha256(old_text.encode("utf-8")).hexdigest(),
+                                      "after": hashlib.sha256(new_text.encode("utf-8")).hexdigest()}
+        if apply_it:
+            late = [r["file"] for r in add if (sd / r["file"]).exists()]
+            if late or fj.read_text(encoding="utf-8") != old_text:   # 그 사이 바뀌었으면 아무것도 안 쓴다
+                rec["error"] = f"쓰기 직전에 폴더가 바뀌었다 ({', '.join(late) or 'figures.json'}) — 아무것도 안 썼다"
+                rec["added"] = []
+                return rec
+            for r in add:
+                shutil.copyfile(Path(td) / slug / r["file"], sd / r["file"])
+            tmp = fj.with_name(fj.name + ".fill_tmp")
+            tmp.write_text(new_text, encoding="utf-8")
+            os.replace(tmp, fj)
+            rec["written"] = True
+    return rec
+
+
+def fill_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, apply_it=False):
+    """빠진 것만 채우는 다시 자르기 (`--fill_gaps`) — `--why_gaps` 대상 중 지금 추출기가 자르는 빠진 키만 figures.json · PNG 에 더한다.
+
+    ① 대상 · PDF: `--why_gaps` 와 같다 (_gap_targets · match_inbox → figures.json sources · `--only` · `--slug`)
+    ② 논문마다 extract(dry) 로 고르고 → 고른 키가 있으면 extract 를 임시 폴더에 그대로 돌려 그 키의 PNG 만 옮긴다
+    ③ 거르기 (FILL_SKIPS 차례): 이미 있는 키 · 지금도 안 잘림 · 같은 번호 둘 · 기존 크롭과 다른 PDF · 이미 있는 파일 이름 (디스크 ·
+       다른 행 · git 색인) · 기존 PNG 가 디스크에 없는 폴더 (sparse) · 같은 꼴로 다시 못 쓰는 figures.json
+    ④ 더한 행에 gap_fill = '<날짜> --fill_gaps' · 그 번호의 missing_labels 항목에 resolved · 맨 위에 gap_fill_log 한 줄 —
+       다른 행 · 칸은 그대로 (figures.json 은 줄이 더해질 뿐이다)
+    ⑤ 보고 파일 (기본 litdb/_curation/crop_gaps_fill_<YYYY_MM_DD>.json · 미리보기에도 쓴다) · --apply 로 쓴 편이 있으면 _sources.json 도 다시 쓴다
+    반환 0 · 보고 파일이 그림 · digest 폴더 안이면 2 · 출처 색인 쓰기를 거부하면 3.
+    ⛔ 못 하는 것: 새 크롭이 **맞는 그림인지는 모른다** — 더한 뒤 PNG 를 열어 본다 (CLAUDE.md litdb 규칙 · 본 그림 / 안 본 그림) ·
+      found_now 밖의 원인 (덩어리 가운데 캡션 · 그래픽 없음 · 영역 막힘 · …) 은 못 채운다 (추출기를 고친 뒤 다시) · 기존 크롭을 고치거나
+      지우지 않는다 · 손작업 (recrop · manual_crop) 이 같은 그림을 다른 키로 갖고 있으면 못 알아본다 · 그림 0 개 논문은 digest 가 대는
+      번호만 본다 (번호를 안 대면 no_keys) · git 색인 확인은 git 저장소 안에서만 (밖이면 디스크 · 다른 행만 본다 — 보고 git_index 칸).
+    """
+    box = Path(box)
+    out_path = Path(out_path) if out_path else ROOT / "litdb" / "_curation" / f"crop_gaps_fill_{time.strftime('%Y_%m_%d')}.json"
+    op = out_path.resolve()
+    for guard in (OUT_ROOT, PAPERS):
+        g = Path(guard).resolve()
+        if op == g or g in op.parents:
+            print(f"⛔ 보고 파일을 {guard} 안에 쓰지 않는다 (그림 · digest 폴더): {out_path}")
+            return 2
+    targets, excluded = _gap_targets(only, slug)
+    buf, assign = io.StringIO(), {}
+    if targets:
+        with contextlib.redirect_stdout(buf):  # pdf_map 점검 줄은 보고 파일로 (화면에는 개수만)
+            assign, _orphan = match_inbox(box)
+    notes = [ln.rstrip() for ln in buf.getvalue().splitlines() if ln.strip()]
+    mode = "쓰기 (--apply)" if apply_it else "미리보기 (아무것도 안 쓴다 · --apply 로 쓴다)"
+    print(f"=== --fill_gaps {mode}: 대상 {len(targets)}편 · inbox {box}")
+    papers, t_all, today = [], time.time(), time.strftime("%Y-%m-%d")
+    for i, t in enumerate(targets, 1):
+        print(f"[{i}/{len(targets)}] {t['slug'][:60]} … ", end="", flush=True)
+        t0 = time.time()
+        try:
+            rec = _fill_paper(t, assign.get(t["slug"]), box, dpi=dpi, maxpx=maxpx, apply_it=apply_it, today=today)
+        except Exception as e:                 # 도구 쪽 결함 — 그 편만 pdf_error 로 남기고 계속
+            rec = {"slug": t["slug"], "error": f"{type(e).__name__}: {e}", "added": [], "written": False, "needs_checkout": False,
+                   "skipped": [{"key": k, "skip": "pdf_error", "detail": f"{type(e).__name__}: {e}"} for k in (t["keys"] or ["*"])]}
+        rec["elapsed_s"] = round(time.time() - t0, 1)
+        papers.append(rec)
+        print(" · ".join([f"+{x['key']}" for x in rec["added"]] + [f"{x['key']} {x['skip']}" for x in rec["skipped"][:6]])
+              + (f" · 외 {len(rec['skipped']) - 6}" if len(rec["skipped"]) > 6 else "") + f" ({rec['elapsed_s']} s)", flush=True)
+    by = Counter(x["skip"] for p in papers for x in p["skipped"])
+    n_add = sum(len(p["added"]) for p in papers)
+    need = [p["slug"] for p in papers if p.get("needs_checkout")]
+    written = [p["slug"] for p in papers if p.get("written")]
+    report = {
+        "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": f"tools/litdb/extract_figures.py {GAP_FILL_TAG}",
+        "apply": bool(apply_it), "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
+        "elapsed_s": round(time.time() - t_all, 1), "skips": FILL_SKIPS,
+        "summary": {"papers": len(papers), "keys": sum(len(p.get("keys") or []) or 1 for p in papers), "added": n_add,
+                    "papers_with_added": sum(1 for p in papers if p["added"]), "papers_written": len(written),
+                    "by_skip": dict(by.most_common())},
+        "needs_checkout": need, "written": written, "excluded": excluded, "match_notes": notes, "papers": papers}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n=== {'더함' if apply_it else '더할 것'} {n_add} 키 ({report['summary']['papers_with_added']} 편)"
+          + (f" · 쓴 편 {len(written)}" if apply_it else "") + " · 안 옮긴 사유: "
+          + (" · ".join(f"{k} {n}" for k, n in by.most_common()) or "없음"))
+    if need:
+        print(f"⚠ PNG 가 디스크에 없는 폴더 {len(need)} 편 (sparse?) — 꺼낸 뒤 다시 (git sparse-checkout add): "
+              + " ".join(f"'/litdb/figures/{s}/*.png'" for s in need)[:400])
+    try:
+        shown = out_path.relative_to(ROOT)
+    except ValueError:
+        shown = out_path
+    print(f"→ {shown}")
+    if apply_it and written:
+        return 0 if _write_sources_index() else 3
+    return 0
+
+
 def audit_src():
     """**남의 논문 그림이 섞였는지** 점검 (2026-08-06 1저자 발견 뒤 신설).
 
@@ -4129,6 +4438,207 @@ def selftest():
         finally:
             OUT_ROOT, PAPERS, PDF_MAP = keep
 
+    # ── --fill_gaps (2026-12-02) — 빠진 것만 채우는 다시 자르기 ───────────────────────────────────────────────────────
+    #   (A) 빠진 키만 더한다 · 있는 행 (recrop 포함) · PNG 바이트 · 맨 위 칸 그대로 · 줄만 더해진다 · gap_fill 표지 · missing_labels resolved ·
+    #   음성: (B) 같은 이름 파일 · (C) 다른 PDF · (D) 기존 PNG 가 디스크에 없는 폴더 (sparse) · (E) 손으로 고친 꼴 · (F) 지금도 안 잘림 ·
+    #   (G) 이미 있는 키 · (H) git 색인에만 있는 이름 (호출부) · (I) 같은 번호 둘 · 미리보기는 아무것도 안 쓴다 · 보고 파일 가드 · CLI 결속 ·
+    #   (J) 미리보기와 실제 추출이 다름 · 해상도는 그 figures.json 값 · 두 번째 적용은 0 · _sources 장수
+    import difflib
+    with tempfile.TemporaryDirectory() as td:
+        T = Path(td)
+        froot, pap, box, rep = T / "figures", T / "papers", T / "inbox", T / "rep"
+        for d_ in (froot, pap, box, rep):
+            d_.mkdir()
+
+        def _fpdf(name, pages):
+            dd_ = fitz.open()
+            for build in pages:
+                build(dd_.new_page(width=595, height=791))
+            dd_.save(str(box / name))
+            dd_.close()
+
+        def _ffig(n):
+            return lambda p: (p.insert_image(fitz.Rect(60, 60, 540, 320), pixmap=_pix(), keep_proportion=False),
+                              p.insert_textbox(fitz.Rect(60, 326, 540, 360),
+                                               f"Fig. {n}. Synthetic figure number {n} of the test paper.", fontsize=9))
+        FPROSE = "The synthetic paper reports measured data for all cells and compares them in detail here. " * 3
+        for s_ in ("gfa", "gfb", "gfc", "gfd", "gfe"):
+            _fpdf(f"{s_}_main.pdf", [_ffig(1), _ffig(2), _ffig(3)])
+        _fpdf("gff_main.pdf", [_ffig(1), lambda p: (
+            p.insert_textbox(fitz.Rect(60, 300, 540, 340), "Fig. 2. Second figure caption with no drawing anywhere on this "
+                             "page of the paper.", fontsize=9),
+            p.insert_textbox(fitz.Rect(60, 400, 540, 470), FPROSE, fontsize=9)), _ffig(3)])
+        _fpdf("gfg_main.pdf", [_ffig(1), _ffig(2), _ffig(2), _ffig(3)])          # (I) 같은 번호 캡션이 두 쪽에
+        names = {"gfa": "gfa_fill", "gfb": "gfb_taken", "gfc": "gfc_src", "gfd": "gfd_sparse", "gfe": "gfe_format",
+                 "gff": "gff_nocrop", "gfg": "gfg_dup"}
+        (T / "pdf_map.tsv").write_text("".join(f"{v_}\t{k_}_main\n" for k_, v_ in names.items()), encoding="utf-8")
+
+        def _row(lb, src, **kw):
+            return dict({"key": f"f{lb}", "kind": "figure", "label": lb, "page": int(lb), "file": f"fig_{lb}.png",
+                         "caption": f"Fig. {lb}. old crop", "w": 10, "h": 10, "src": src}, **kw)
+        for k_, slug_ in names.items():
+            src_ = "other_main.pdf" if k_ == "gfc" else f"{k_}_main.pdf"
+            m_ = {"slug": slug_, "dpi": 72, "maxpx": 0, "generated": "2026-01-01", "sources": [src_],
+                  "figures": [_row("1", src_), _row("3", src_, recrop="hand fixed (selftest)")],
+                  "missing_labels": [{"key": "f2", "why": "번호 공백 — 이 번호가 추출되지 않았다", "skipped": [], "near_miss": []}]}
+            (froot / slug_).mkdir()
+            txt_ = json.dumps(m_, ensure_ascii=False, indent=1)
+            if k_ == "gfe":                    # (E) 손으로 고친 꼴 — 한 줄만 들여쓰기가 다르다
+                txt_ = txt_.replace('\n "generated"', '\n    "generated"')
+            (froot / slug_ / "figures.json").write_text(txt_, encoding="utf-8")
+            for lb in ("1", "3"):
+                if not (k_ == "gfd" and lb == "1"):     # (D) sparse 꼴 — fig_1.png 가 디스크에 없다
+                    (froot / slug_ / f"fig_{lb}.png").write_bytes(f"\x89PNG-old-{slug_}-{lb}".encode())
+            (pap / f"{slug_}.md").write_text(f"# {slug_}\n\nFig. 2 참고.\n", encoding="utf-8")
+        (froot / "gfb_taken" / "fig_2.png").write_bytes(b"\x89PNG-orphan")   # (B) 행은 없는데 같은 이름 파일이 있다
+
+        def _fhash():
+            return {q.relative_to(T).as_posix(): hashlib.sha1(q.read_bytes()).hexdigest()
+                    for q in sorted(T.rglob("*")) if q.is_file() and rep not in q.parents}
+        keep = (OUT_ROOT, PAPERS, PDF_MAP)
+        keep_gt = _git_tracked
+        OUT_ROOT, PAPERS, PDF_MAP = froot, pap, T / "pdf_map.tsv"
+        try:
+            h0 = _fhash()
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_d = fill_gaps(box, out_path=rep / "dry.json", dpi=72, maxpx=0)
+            rd = json.loads((rep / "dry.json").read_text(encoding="utf-8"))
+            P = {p_["slug"]: p_ for p_ in rd["papers"]}
+            S = {(s_, x["key"]): x["skip"] for s_, p_ in P.items() for x in p_["skipped"]}
+            ga = P.get("gfa_fill", {}).get("added") or [{}]
+            chk("★미리보기: 아무것도 안 쓴다 (그림 폴더 · figures.json · digest · PDF 해시 그대로 · 새 파일은 보고 하나)",
+                rc_d == 0 and _fhash() == h0 and sorted(q.name for q in rep.iterdir()) == ["dry.json"] and rd["apply"] is False)
+            chk("(A) 미리보기 보고: gfa_fill 은 f2 를 더할 것 (fig_2.png · 쪽 2 · sha256) · 쓴 편 0",
+                [x.get("key") for x in ga] == ["f2"] and ga[0].get("file") == "fig_2.png" and ga[0].get("page") == 2
+                and len(ga[0].get("sha256", "")) == 64 and rd["written"] == [])
+            chk("⛔음성 (B) 행은 없는데 같은 이름 파일이 디스크에 있으면 file_taken (덮어쓰지 않는다)",
+                S.get(("gfb_taken", "f2")) == "file_taken")
+            chk("⛔음성 (C) 새 크롭의 PDF 가 기존 크롭 · sources 의 PDF 와 다르면 src_mismatch",
+                S.get(("gfc_src", "f2")) == "src_mismatch")
+            chk("⛔음성 (D) 기존 PNG 가 디스크에 없는 폴더 (sparse) → png_not_on_disk · needs_checkout 에 오른다",
+                S.get(("gfd_sparse", "f2")) == "png_not_on_disk" and rd["needs_checkout"] == ["gfd_sparse"])
+            chk("⛔음성 (E) 손으로 고친 꼴 (같은 꼴로 다시 못 씀) → json_format", S.get(("gfe_format", "f2")) == "json_format")
+            chk("⛔음성 (F) 지금 추출기로도 안 잘리면 (캡션 쪽에 그래픽 없음) → not_cropped_now",
+                S.get(("gff_nocrop", "f2")) == "not_cropped_now")
+            chk("⛔음성 (I) 새 추출에서 같은 번호 캡션이 둘 (두 쪽) 이면 dup_label — 어느 쪽인지 사람이 고른다",
+                S.get(("gfg_dup", "f2")) == "dup_label")
+            chk("어휘: 모든 사유는 FILL_SKIPS 열쇠 · 대상 일곱 편", all(v_ in FILL_SKIPS for v_ in S.values()) and len(P) == 7)
+            tg_ = {"slug": "gfa_fill", "keys": ["f1", "f2"], "sources": ["gfa_main.pdf"], "zero": False}
+            with contextlib.redirect_stdout(io.StringIO()):
+                rg_ = _fill_paper(tg_, None, box, dpi=300, maxpx=3000)  # v=None → figures.json sources 로 PDF 를 찾는다
+            chk("⛔음성 (G) 이미 있는 키 f1 은 key_present (다시 잘려도 안 옮긴다) · f2 만 더할 것 · 미리보기라 안 씀",
+                [x["skip"] for x in rg_["skipped"] if x["key"] == "f1"] == ["key_present"]
+                and [x["key"] for x in rg_["added"]] == ["f2"] and _fhash() == h0)
+            chk("해상도는 그 figures.json 의 값 (dpi 72 · maxpx 0 — 0 은 '상한 없음' 이라 유효 · 인자 300 · 3000 이 아니다)",
+                rg_.get("dpi") == 72 and rg_.get("maxpx") == 0)
+            keep_ex = extract
+
+            def _ex_shift(pdfs, slug_, dry=False, **kw):   # (J) 실제 추출만 크롭이 1 pt 어긋나는 꼴
+                m0, s0 = keep_ex(pdfs, slug_, dry=dry, **kw)
+                if not dry:
+                    for r_ in m0["figures"]:
+                        r_["bbox"] = [v_ + 1.0 for v_ in r_["bbox"]]
+                return m0, s0
+            globals()["extract"] = _ex_shift
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rj_ = _fill_paper(dict(tg_, keys=["f2"]), None, box, dpi=72, maxpx=0, apply_it=True)
+            finally:
+                globals()["extract"] = keep_ex
+            chk("⛔음성 (J) 미리보기 (dry) 와 실제 추출의 크롭이 다르면 pdf_error · 적용이어도 아무것도 안 쓴다",
+                [x["skip"] for x in rj_["skipped"]] == ["pdf_error"] and "미리보기" in rj_["skipped"][0]["detail"]
+                and not rj_["added"] and not rj_["written"] and _fhash() == h0)
+            # ⚠ 맨 이름에 대입하면 selftest 안에서 _git_tracked 가 지역 이름이 된다 — globals() 로만 바꾼다
+            globals()["_git_tracked"] = lambda d: {"fig_2.png"} if Path(d).name == "gfa_fill" else None
+            with contextlib.redirect_stdout(io.StringIO()):
+                rh_ = _fill_paper(dict(tg_, keys=["f2"]), None, box, dpi=72, maxpx=0)
+            globals()["_git_tracked"] = keep_gt
+            chk("★⛔음성 (H) git 색인에만 있는 이름 (sparse 로 디스크에 없다) → file_taken — 디스크만 보면 '빈 이름' 으로 착각해 덮어쓴다",
+                [x["skip"] for x in rh_["skipped"]] == ["file_taken"] and "git 색인" in rh_["skipped"][0]["detail"]
+                and not rh_["added"])
+            fj_ = froot / "gfa_fill" / "figures.json"
+            with contextlib.redirect_stdout(io.StringIO()):
+                g1 = fill_gaps(box, out_path=fj_.parent / "r.json", dpi=72, maxpx=0)
+                g2 = fill_gaps(box, out_path=pap / "r.json", dpi=72, maxpx=0)
+            chk("⛔음성: 보고 파일이 그림 폴더 · digest 폴더 안이면 거부 (2) · 아무것도 안 씀", g1 == 2 and g2 == 2 and _fhash() == h0)
+            argv_keep = sys.argv
+            sys.argv = ["extract_figures.py", "--fill_gaps", "--slug", "gfa_fill", "--inbox_dir", str(box),
+                        "--fill_out", str(rep / "cli.json"), "--dpi", "72", "--maxpx", "0"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_m = main()
+            except SystemExit as e:            # 다른 길로 새면 (예: --slug 자동 PDF 탐색) 빨간불로 남긴다
+                rc_m = f"SystemExit {e}"
+            finally:
+                sys.argv = argv_keep
+            cj = json.loads((rep / "cli.json").read_text(encoding="utf-8")) if (rep / "cli.json").exists() else {}
+            chk("★호출부: CLI --fill_gaps --slug 은 그 한 편만 · --apply 없으면 미리보기 (아무것도 안 씀)",
+                rc_m == 0 and [p_["slug"] for p_ in cj.get("papers", [])] == ["gfa_fill"] and cj.get("apply") is False
+                and _fhash() == h0)
+            old_txt = fj_.read_text(encoding="utf-8")
+            old_m = json.loads(old_txt)
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_a = fill_gaps(box, out_path=rep / "apply.json", dpi=72, maxpx=0, apply_it=True)
+            ra = json.loads((rep / "apply.json").read_text(encoding="utf-8"))
+            h1 = _fhash()
+            new_txt = fj_.read_text(encoding="utf-8")
+            new_m = json.loads(new_txt)
+            nf = {r["key"]: r for r in new_m["figures"]}
+            png2 = froot / "gfa_fill" / "fig_2.png"
+            ra_a = next((p_["added"] for p_ in ra["papers"] if p_["slug"] == "gfa_fill"), None) or [{}]
+            chk("★(A) 적용: fig_2.png 생김 (보고 sha256 과 같다) · 행 f2 에 gap_fill 표지 · 차례 f1 f2 f3 · 쓴 편 gfa_fill 하나",
+                rc_a == 0 and png2.is_file() and hashlib.sha256(png2.read_bytes()).hexdigest() == ra_a[0].get("sha256")
+                and str(nf.get("f2", {}).get("gap_fill", "")).endswith(GAP_FILL_TAG)
+                and [r["key"] for r in new_m["figures"]] == ["f1", "f2", "f3"] and ra["written"] == ["gfa_fill"])
+            chk("★(A) 있는 행 그대로 (f1 · f3 · recrop 표지까지) · 맨 위 칸 그대로 · gap_fill_log 한 줄 · missing_labels f2 에 resolved",
+                nf["f1"] == old_m["figures"][0] and nf["f3"] == old_m["figures"][1] and bool(nf["f3"].get("recrop"))
+                and all(new_m[k_] == old_m[k_] for k_ in ("slug", "dpi", "maxpx", "generated", "sources"))
+                and [x.get("keys") for x in new_m.get("gap_fill_log", [])] == [["f2"]]
+                and "gap_fill fig_2.png" in str(new_m["missing_labels"][0].get("resolved", "")))
+            ops_ = [ln for ln in difflib.unified_diff(old_txt.splitlines(), new_txt.splitlines(), lineterm="", n=0)
+                    if ln[:1] in "+-" and not ln.startswith(("+++", "---"))]
+            ca_ = Counter(ln[1:] for ln in ops_ if ln.startswith("+"))
+            rm_ok = True
+            for r_ in (ln[1:] for ln in ops_ if ln.startswith("-")):
+                if ca_[r_] > 0:
+                    ca_[r_] -= 1               # 맞춤이 엇갈려 지웠다 다시 쓴 같은 줄
+                elif ca_[r_ + ","] > 0:
+                    ca_[r_ + ","] -= 1         # 목록 · 객체 끝에 더해 쉼표가 붙은 줄
+                else:
+                    rm_ok = False
+            chk("★(A) figures.json 은 줄이 더해질 뿐 — 지운 줄은 모두 그대로 또는 끝 ',' 만 붙어 돌아온다 (손으로 고친 행 · 줄바꿈 바뀜 없음)",
+                bool(ops_) and rm_ok)
+            chk("★(A) 기존 PNG 바이트 그대로 · 다른 편 (B–I) 은 하나도 안 바뀜 · 새 파일은 fig_2.png 와 _sources.json 뿐",
+                all(h1.get(k_) == v_ for k_, v_ in h0.items() if k_ != "figures/gfa_fill/figures.json")
+                and set(h1) - set(h0) <= {"figures/gfa_fill/fig_2.png", "figures/_sources.json"})
+            sj = json.loads((froot / "_sources.json").read_text(encoding="utf-8")) if (froot / "_sources.json").exists() else {}
+            chk("(A) 쓴 편이 있으면 _sources.json 장수를 다시 쓴다 (gfa_fill 3 장)", sj.get("gfa_fill", {}).get("figures") == 3)
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_2 = fill_gaps(box, out_path=rep / "again.json", dpi=72, maxpx=0, apply_it=True)
+            r2 = json.loads((rep / "again.json").read_text(encoding="utf-8"))
+            chk("두 번째 적용은 더할 것 0 · 쓴 편 0 · 폴더 그대로 (gfa_fill 은 이제 빈 번호가 없어 대상도 아니다)",
+                rc_2 == 0 and r2["summary"]["added"] == 0 and r2["written"] == [] and _fhash() == h1
+                and "gfa_fill" not in [p_["slug"] for p_ in r2["papers"]])
+        finally:
+            globals()["_git_tracked"] = keep_gt
+            OUT_ROOT, PAPERS, PDF_MAP = keep
+    if shutil.which("git"):                    # _git_tracked 자체 — sparse 로 디스크에 없는 파일도 색인에 있으면 낸다 · git 밖이면 None
+        with tempfile.TemporaryDirectory() as td:
+            g_ = Path(td)
+            subprocess.run(["git", "init", "-q", str(g_)], check=True)
+            (g_ / "fig_9.png").write_bytes(b"x")
+            (g_ / "sub").mkdir()
+            (g_ / "sub" / "fig_8.png").write_bytes(b"y")
+            subprocess.run(["git", "-C", str(g_), "add", "fig_9.png", "sub/fig_8.png"], check=True)
+            (g_ / "fig_9.png").unlink()
+            gt_ = _git_tracked(g_)
+        with tempfile.TemporaryDirectory() as td:
+            gn_ = _git_tracked(Path(td))
+        chk("_git_tracked: 디스크에서 지운 (sparse 꼴) 파일도 색인에 있으면 이름을 낸다 · 하위 폴더 파일은 안 낸다 · git 밖이면 None",
+            gt_ == {"fig_9.png"} and gn_ is None)
+    else:
+        print("  ⚠ git 이 없어 _git_tracked 시험은 건너뛴다")
+
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
 
@@ -4292,7 +4802,7 @@ def main():
                     help="litdb/inbox/ 를 훑어 digest 와 자동 매칭 (기본은 매칭표만, --run 이면 실행)")
     ap.add_argument("--run", action="store_true", help="--inbox 에서 실제로 추출까지")
     ap.add_argument("--inbox_dir", default="", help="inbox 위치를 바꿔서 (기본 litdb/inbox)")
-    ap.add_argument("--only", default="", help="--inbox · --why_gaps 에서 slug 에 이 문자열이 든 것만")
+    ap.add_argument("--only", default="", help="--inbox · --why_gaps · --fill_gaps 에서 slug 에 이 문자열이 든 것만")
     ap.add_argument("--skip-done", action="store_true",
                     help="--inbox 에서 이미 figures.json 이 있는 논문은 건너뛴다")
     # ⚠ 기본값을 None 으로 두고 아래에서 모드별로 푼다 — 덱(--slides)은 **쪽 통째로** 렌더라
@@ -4316,7 +4826,7 @@ def main():
                     help="자체 점검 (양성 + 음성 경로)")
     ap.add_argument("--refresh", action="store_true",
                     help="추출기를 고친 뒤 **장수가 달라지는 논문만** 골라 재추출 (--apply 로 실행)")
-    ap.add_argument("--apply", action="store_true", help="--refresh 에서 실제로 덮어쓴다")
+    ap.add_argument("--apply", action="store_true", help="--refresh 에서 실제로 덮어쓴다 · --fill_gaps 에서 실제로 더한다 · --dedupe · --drop-blank")
     ap.add_argument("--suggest", action="store_true",
                     help="그림 없는 digest × 미매칭 PDF 후보표 (pdf_map.tsv 채우기용)")
     ap.add_argument("--why", action="store_true",
@@ -4328,6 +4838,11 @@ def main():
                          "--inbox_dir 의 PDF 로 --why 처럼 본다 → litdb/_curation/crop_gaps_why_<날짜>.json (--only · --slug 로 좁힌다)")
     ap.add_argument("--why_out", default="",
                     help="--why_gaps 보고 파일 경로 (기본 litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json · 그림 · digest 폴더 안은 거부)")
+    ap.add_argument("--fill_gaps", action="store_true",
+                    help="빠진 것만 채우는 다시 자르기: --why_gaps 와 같은 대상 중 지금 추출기가 자르는 빠진 키만 figures.json · PNG 에 더한다 "
+                         "(기본 미리보기 · --apply 로 쓴다 · 있는 행 · 손작업은 안 건드린다 · --only · --slug 로 좁힌다)")
+    ap.add_argument("--fill_out", default="",
+                    help="--fill_gaps 보고 파일 경로 (기본 litdb/_curation/crop_gaps_fill_<YYYY_MM_DD>.json · 그림 · digest 폴더 안은 거부)")
     ap.add_argument("--slides", action="store_true",
                     help="발표 덱(PPT→PDF): 캡션이 없으므로 **슬라이드 1장 = 그림 1장**으로 렌더 "
                          "(litdb/talks 용. --slug --pdf 와 함께)")
@@ -4362,6 +4877,13 @@ def main():
         if not box.is_dir():
             raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 PDF 폴더를 가리킨다 (랩 WSL: ~/litdb-api/litdb/inbox)")
         return why_gaps(box, only=a.only, slug=a.slug, out_path=a.why_out or None, dpi=a.dpi, maxpx=a.maxpx)
+
+    if a.fill_gaps:                 # --slug 보다 먼저 (why_gaps 와 같은 까닭 — 자동 PDF 탐색 · 통째 추출 길로 새지 않게)
+        box = Path(a.inbox_dir).expanduser() if a.inbox_dir else INBOX
+        if not box.is_dir():
+            raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 PDF 폴더를 가리킨다 (랩 WSL: ~/litdb_gap_inbox · ~/litdb-api/litdb/inbox)")
+        return fill_gaps(box, only=a.only, slug=a.slug, out_path=a.fill_out or None, dpi=a.dpi, maxpx=a.maxpx,
+                         apply_it=a.apply)
 
     if a.drop_blank:
         return drop_blank(a.slug, apply_it=a.apply)
