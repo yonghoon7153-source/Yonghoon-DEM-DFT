@@ -1,0 +1,2077 @@
+{
+ "generated": "2026-12-02 19:36",
+ "tool": "tools/litdb/extract_figures.py --fill_gaps",
+ "apply": false,
+ "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "only": null,
+ "slug": null,
+ "dpi": 300,
+ "maxpx": 3000,
+ "elapsed_s": 185.4,
+ "skips": {
+  "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
+  "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+  "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
+  "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
+  "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
+  "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다)",
+  "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
+  "page_order": "새 크롭의 쪽이 번호 차례를 깬다 (같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽) — 다른 문서의 같은 번호를 잘랐을 수 있다 (실측 2026-12-02 luo2022 fS2 = SI p1 의 남의 'Figure 2')",
+  "overlap": "새 그림 크롭이 같은 쪽 기존 그림 크롭 (다른 번호 · 추출기가 자른 행) 과 크게 겹친다 (작은 쪽 넓이의 절반 이상) — 둘 중 하나는 틀렸다 · 어느 쪽인지 도구는 모른다 (실측 2026-12-02 nisar2024 f5 · zaby2026 fS2/fS3)",
+  "file_taken": "그 파일 이름이 이미 있다 (디스크 · 다른 행 · git 색인) — 덮어쓰지 않는다",
+  "png_not_on_disk": "이 폴더의 기존 PNG 가 디스크에 없다 (sparse-checkout?) — 그 편은 안 쓴다 (git sparse-checkout add '/litdb/figures/<slug>/*.png' 뒤 다시)",
+  "json_format": "figures.json 을 같은 꼴 (들여쓰기 · 이스케이프 · 끝 줄바꿈) 로 다시 쓸 수 없다 (손으로 고친 꼴) — 그 편은 안 쓴다"
+ },
+ "summary": {
+  "papers": 49,
+  "keys": 99,
+  "added": 2,
+  "papers_with_added": 1,
+  "papers_written": 0,
+  "by_skip": {
+   "not_cropped_now": 80,
+   "png_not_on_disk": 8,
+   "overlap": 4,
+   "no_keys": 3,
+   "page_order": 1,
+   "dup_label": 1
+  }
+ },
+ "needs_checkout": [
+  "huang2025_dem_lbm_heat_conduction_composite_cathode",
+  "kim2026_charge_engineered_cnf_binder",
+  "lischka2025_dem_eirich_intensive_mixer_dry_mixing",
+  "nadeem2023_gnn_mixing_index",
+  "patil1987_self_doped_conducting_polymers",
+  "thorntonning1998_adhesive_elastoplastic_contact"
+ ],
+ "written": [],
+ "excluded": {
+  "no_digest_mention": [
+   {
+    "slug": "boschpadros2014_dem_liggghts_msc_thesis",
+    "gap_keys": [
+     "f3"
+    ]
+   },
+   {
+    "slug": "dmt1975_adhesion_contact_deformation",
+    "gap_keys": [
+     "f2"
+    ]
+   },
+   {
+    "slug": "duquesnoy2020_calendering_ml_mesostructure_generator",
+    "gap_keys": [
+     "fS1"
+    ]
+   },
+   {
+    "slug": "ebner2013_srxtm_nmc_cathode_microstructure_open_dataset_segmentation",
+    "gap_keys": [
+     "fS2",
+     "fS3"
+    ]
+   },
+   {
+    "slug": "heck2026_densification_sulfide_se_binder_scalable",
+    "gap_keys": [
+     "fS3"
+    ]
+   },
+   {
+    "slug": "larson2025_hot_pressing_argyrodite_low_stack_pressure_conductivity",
+    "gap_keys": [
+     "fS2"
+    ]
+   },
+   {
+    "slug": "liu2026_finetuning_umlip_tutorial",
+    "gap_keys": [
+     "f8"
+    ]
+   },
+   {
+    "slug": "sangros2019_dem_calendering_lib_electrode",
+    "gap_keys": [
+     "f9"
+    ]
+   },
+   {
+    "slug": "shapeev2016_moment_tensor_potentials",
+    "gap_keys": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "slug": "spencer2022_review_tco_band_structure_oxides",
+    "gap_keys": [
+     "f7",
+     "f9",
+     "f12",
+     "f17",
+     "f25"
+    ]
+   },
+   {
+    "slug": "thakur2014_eepa_adhesive_elastoplastic_dem",
+    "gap_keys": [
+     "f9"
+    ]
+   },
+   {
+    "slug": "var2026_sulfide_se_mechanical_properties_local_indentation_pellet",
+    "gap_keys": [
+     "fS4"
+    ]
+   }
+  ],
+  "no_digest": [
+   {
+    "slug": "do2026_bml_alzib_preconditioning",
+    "gap_keys": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f12",
+     "f14",
+     "f15",
+     "f18",
+     "f22"
+    ]
+   }
+  ],
+  "unreadable_json": []
+ },
+ "match_notes": [
+  "⚠ litdb/pdf_map.tsv 점검",
+  "   아무 PDF 도 못 맞춘 패턴: jacksongreen2005_fem_elastoplastic_hemispherical_contact  ←  'a finite element study of elasto-plastic hemispheric'",
+  "   아무 PDF 도 못 맞춘 패턴: pasha2014_linear_elastoplastic_adhesive_contact  ←  'a linear model of elasto-plastic and adhesive contac'",
+  "   아무 PDF 도 못 맞춘 패턴: thakur2014_eepa_adhesive_elastoplastic_dem  ←  'micromechanical analysis of cohesive granular materi'",
+  "   아무 PDF 도 못 맞춘 패턴: taufactor_tortuosity_factor_tomography_tool  ←  'taufactor an open-source application'",
+  "   아무 PDF 도 못 맞춘 패턴: minnmann2021_jes_charge_transport_bottlenecks  ←  'minnmann_2021_j._electrochem'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_dem_electrical_conductive_paths_assb  ←  'sangrós giménez - modeling the electrical conductive'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2019_dem_calendering_lib_electrode  ←  'numerical simulation of the behavior of lithium-ion '",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional discrete element simulation of ele'",
+  "   아무 PDF 도 못 맞춘 패턴: lyu2025_3d_dem_drying_calendering_lib  ←  'three-dimensional_discrete_element_simulation_of_ele'",
+  "   아무 PDF 도 못 맞춘 패턴: sangros2020_lib_electrode_dem_mech_elec_ionic  ←  'mechanical, electrical, and ionic behavior of lithiu'",
+  "   … 외 292개 (이 폴더에 그 PDF 가 없으면 정상)"
+ ],
+ "papers": [
+  {
+   "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf"
+    ],
+    "si": [
+     "DFT 먹인 논문/33. Sup) Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf"
+    ],
+    "how": "inbox #33"
+   },
+   "keys": [
+    "f1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf",
+    "33. Sup) Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 3.4
+  },
+  {
+   "slug": "aqib2026_multifidelity_active_learning_alloy_design",
+   "pdf": {
+    "main": [
+     "27e9937a-99._A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
+    ],
+    "si": [
+     "02976f90-99._Sup_A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
+    ],
+    "how": "제목 82%"
+   },
+   "keys": [
+    "fS8"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS8",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "02976f90-99._Sup_A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf",
+    "27e9937a-99._A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 12.7
+  },
+  {
+   "slug": "ascend_horizon",
+   "pdf": {
+    "main": [
+     "V07 ASCEND1.pdf",
+     "V07 ASCEND2.pdf",
+     "V07 ASCEND3.pdf",
+     "V07 ASCEND4.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [],
+   "added": [],
+   "skipped": [
+    {
+     "key": "*",
+     "skip": "no_keys",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "chen2011_percolation_micromodel_composite_electrode",
+   "pdf": {
+    "main": [
+     "DEM 논문/52. Percolation micro-model to predict the effective properties of the composites.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "52. Percolation micro-model to predict the effective properties of the composites.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.7
+  },
+  {
+   "slug": "clausnitzer2024_degradation_mechanisms_cathode_llzo",
+   "pdf": {
+    "main": [
+     "654e8db5-18._Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf"
+    ],
+    "si": [
+     "a4da61d2-18._Sup_Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf"
+    ],
+    "how": "제목 69%"
+   },
+   "keys": [
+    "fS5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "654e8db5-18._Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf",
+    "a4da61d2-18._Sup_Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 4.0
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "pdf": {
+    "main": [
+     "564a5b44-86._Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+    ],
+    "si": [
+     "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+    ],
+    "how": "제목 55%"
+   },
+   "keys": [
+    "fS4",
+    "fS5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS4",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
+    "564a5b44-86._Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.9
+  },
+  {
+   "slug": "huang2022_li2sis3_anomalous_conductivity_bvse",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf"
+    ],
+    "si": [
+     "DFT 먹인 논문/47. Sup) Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf"
+    ],
+    "how": "inbox #47"
+   },
+   "keys": [
+    "f2"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f2",
+     "skip": "overlap",
+     "detail": "기존 f1 와 62% 겹침 (쪽 2 · 새 [309.4, 253.0, 561.5, 457.9] · 기존 [45.5, 260.3, 561.5, 387.2])"
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
+    "47. Sup) Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.4
+  },
+  {
+   "slug": "huang2025_dem_lbm_heat_conduction_composite_cathode",
+   "pdf": {
+    "main": [
+     "DEM 논문/26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "f13"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f13",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 21 장이 디스크에 없다 (예 fig_1.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 6.1
+  },
+  {
+   "slug": "jadidi2023_dem_batch_solid_mixers_review",
+   "pdf": {
+    "main": [
+     "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
+    ],
+    "si": [],
+    "how": "제목 46%"
+   },
+   "keys": [
+    "f3"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f3",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.6
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf"
+    ],
+    "si": [
+     "DFT 먹인 논문/41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f2",
+    "f5",
+    "f7",
+    "f13",
+    "fS1",
+    "fS2",
+    "fS3"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f13",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS3",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+    "41. Sup) High-throughput computational screening for solid-state Li-ion conductors.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 26.7
+  },
+  {
+   "slug": "kang2025_bollard_anchored_binder_dry_electrode",
+   "pdf": {
+    "main": [
+     "f5fb19c3-Advanced_Materials__2025__Kang__Bollard_Anchored_Binder_System_for_High_Loading_Cathodes_Fabricated_via_Dry_Electrode.pdf"
+    ],
+    "si": [],
+    "how": "제목 70%"
+   },
+   "keys": [
+    "fS1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "26749347-adma202416872sup0001suppmat.pdf",
+    "adma202416872sup0002movies1.mp4",
+    "adma202416872sup0003movies2.mp4",
+    "adma202416872sup0004movies3.mp4",
+    "f5fb19c3-Advanced_Materials__2025__Kang__Bollard_Anchored_Binder_System_for_High_Loading_Cathodes_Fabricated_via_Dry_Electrode.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.0
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "pdf": {
+    "main": [
+     "이용민 교수님/04. Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"
+    ],
+    "si": [
+     "이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"
+    ],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "fS7",
+    "fS8",
+    "fS12",
+    "fS13",
+    "fS21"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS8",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS12",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS13",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS21",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS7",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 43 장이 디스크에 없다 (예 fig_S1.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "04. Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+    "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 4.4
+  },
+  {
+   "slug": "klar2016_dp_sand_animation",
+   "pdf": {
+    "main": [
+     "DEM 논문/13. Drucker-Prager Elastoplasticity for Sand Animation.pdf"
+    ],
+    "si": [],
+    "how": "제목 64%"
+   },
+   "keys": [
+    "f17"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f17",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "13. Drucker-Prager Elastoplasticity for Sand Animation.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 8.0
+  },
+  {
+   "slug": "kurniawan2025_comparative_ensemble_uq_nnip",
+   "pdf": {
+    "main": [
+     "3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
+    ],
+    "si": [],
+    "how": "제목 67%"
+   },
+   "keys": [
+    "f3",
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f3",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 3.4
+  },
+  {
+   "slug": "lai2020_li2s_interfacial_layer_amorphous_sulfide_cse",
+   "pdf": {
+    "main": [
+     "85. Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf"
+    ],
+    "si": [
+     "85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "fS3",
+    "fS6",
+    "fS7",
+    "fS8",
+    "fS9",
+    "fS10"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS3",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS6",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS8",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS9",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS10",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "85. Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf",
+    "85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.2
+  },
+  {
+   "slug": "li2026_mci_vs_sei_na3ps4_na_mlip_md",
+   "pdf": {
+    "main": [
+     "132. MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_Na3PS4_Na_MAIN.pdf"
+    ],
+    "si": [
+     "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf"
+    ],
+    "how": "inbox #132"
+   },
+   "keys": [
+    "fS6"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS6",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "132. MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_Na3PS4_Na_MAIN.pdf",
+    "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "lischka2025_dem_eirich_intensive_mixer_dry_mixing",
+   "pdf": {
+    "main": [
+     "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "f1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 21 장이 디스크에 없다 (예 fig_2.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 3.6
+  },
+  {
+   "slug": "liu2024_pband_center_sbo_dual_interface",
+   "pdf": {
+    "main": [
+     "84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf"
+    ],
+    "si": [],
+    "how": "제목 90%"
+   },
+   "keys": [
+    "fS2",
+    "fS7",
+    "fS10",
+    "fS11",
+    "fS13",
+    "fS14",
+    "fS17",
+    "fS18",
+    "fS23",
+    "fS28",
+    "fS30",
+    "fS31",
+    "fS35"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS10",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS11",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS13",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS14",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS17",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS18",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS23",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS28",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS30",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS31",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS35",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf",
+    "84. Sup) …docx word/media/image2.png (수동 매핑)",
+    "84. Sup) …docx word/media/image33.png (수동 매핑)",
+    "84. Sup) …docx word/media/image37.png (수동 매핑)",
+    "media 수동 매핑: imageN ↔ Figure S(N-1))"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free",
+   "pdf": {
+    "main": [
+     "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf"
+    ],
+    "si": [
+     "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "fS2"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "c1. Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf",
+    "c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 5.5
+  },
+  {
+   "slug": "liyaru_gaf3_codoping_argyrodite",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/45. Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf"
+    ],
+    "si": [
+     "DFT 먹인 논문/45. Sup) ﻿Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf"
+    ],
+    "how": "제목 75%"
+   },
+   "keys": [
+    "fS9"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS9",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "45. Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf",
+    "45. Sup) ﻿Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 2.7
+  },
+  {
+   "slug": "luo2022_cryotem_li_dendrite_sulfide_interphase",
+   "pdf": {
+    "main": [
+     "72. Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf"
+    ],
+    "si": [
+     "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf"
+    ],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "fS2",
+    "fS4"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS2",
+     "skip": "page_order",
+     "detail": "새 fS2 p1 < 앞 번호 fS1 p5"
+    },
+    {
+     "key": "fS4",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "72. Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
+    "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.2
+  },
+  {
+   "slug": "mesarovicfleck2000_dissimilar_elastoplastic_indentation",
+   "pdf": {
+    "main": [
+     "DEM 논문/04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f6"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f6",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.3
+  },
+  {
+   "slug": "mun2025_dry_electrode_technology_assb_review",
+   "pdf": {
+    "main": [
+     "DEM 논문/30. Advanced Materials - 2025 - Mun - Paving the Way for Next‐Generation All‐Solid‐State Batteries Dry Electrode Technology.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f6"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f6",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "30. Advanced Materials - 2025 - Mun - Paving the Way for Next‐Generation All‐Solid‐State Batteries Dry Electrode Technology.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.4
+  },
+  {
+   "slug": "nadeem2023_gnn_mixing_index",
+   "pdf": {
+    "main": [
+     "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "f4"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f4",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 9 장이 디스크에 없다 (예 fig_1.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.1
+  },
+  {
+   "slug": "nasa_sabers_patents",
+   "pdf": {
+    "main": [
+     "V05 NASA SABERS 특허1.pdf",
+     "V05 NASA SABERS 특허2.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [],
+   "added": [],
+   "skipped": [
+    {
+     "key": "*",
+     "skip": "no_keys",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nasa_spears_2026",
+   "pdf": {
+    "main": [
+     "V04 NASA Langley SPEARS.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [],
+   "added": [],
+   "skipped": [
+    {
+     "key": "*",
+     "skip": "no_keys",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "elapsed_s": 0.0
+  },
+  {
+   "slug": "nguyen2020_electrode_tortuosity_factor",
+   "pdf": {
+    "main": [
+     "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.0
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "pdf": {
+    "main": [
+     "DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "overlap",
+     "detail": "기존 f6 와 100% 겹침 (쪽 7 · 새 [45.0, 229.9, 292.0, 400.6] · 기존 [45.0, 229.9, 292.0, 400.6])"
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.8
+  },
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "pdf": {
+    "main": [],
+    "si": [
+     "125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf"
+    ],
+    "how": "제목 57%"
+   },
+   "keys": [
+    "f2",
+    "f4"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f4",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
+    "125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "pdf": {
+    "main": [
+     "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+    ],
+    "si": [],
+    "how": "제목 52%"
+   },
+   "keys": [
+    "f1",
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f4",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f5",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 2 장이 디스크에 없다 (예 fig_3.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.3
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "pdf": {
+    "main": [
+     "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+    ],
+    "si": [
+     "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f1",
+    "fS9"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS9",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+    "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.7
+  },
+  {
+   "slug": "petmad2026_lightweight_universal_interatomic_potential_mad",
+   "pdf": {
+    "main": [
+     "34b02e87-63._PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+    ],
+    "si": [
+     "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+    ],
+    "how": "제목 78%"
+   },
+   "keys": [
+    "fS3"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS3",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "34b02e87-63._PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
+    "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 36.8
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "pdf": {
+    "main": [
+     "f64f1065-83._Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "si": [
+     "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "how": "제목 85%"
+   },
+   "keys": [
+    "fS2"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+    "f64f1065-83._Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 4.5
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "pdf": {
+    "main": [
+     "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf"
+    ],
+    "si": [
+     "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f2",
+    "f4",
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f2",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f4",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
+    "c2. Sup) Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 5.9
+  },
+  {
+   "slug": "sakuda2013_sulfide_mechanical_property",
+   "pdf": {
+    "main": [
+     "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "overlap",
+     "detail": "기존 f4 와 94% 겹침 (쪽 3 · 새 [322.6, 536.9, 534.4, 724.2] · 기존 [36.9, 531.5, 558.9, 713.6])"
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.4
+  },
+  {
+   "slug": "schreiner2020_dem_calendering_lib",
+   "pdf": {
+    "main": [
+     "DEM 논문/50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.9
+  },
+  {
+   "slug": "schwietert2020_redox_activity_vs_electrochemical_stability",
+   "pdf": {
+    "main": [
+     "6. NatMater_2020_Schwietert_Clarifying_redox_activity_vs_ESW_MAIN.pdf"
+    ],
+    "si": [
+     "6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf"
+    ],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "fS5",
+    "fS8"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS8",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "6. NatMater_2020_Schwietert_Clarifying_redox_activity_vs_ESW_MAIN.pdf",
+    "6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "shenouda2020_dem_metal_powder_am_liggghts_tutorial",
+   "pdf": {
+    "main": [
+     "DEM 논문/20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf"
+    ],
+    "si": [],
+    "how": "1쪽 본문 53%"
+   },
+   "keys": [
+    "f1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.1
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "pdf": {
+    "main": [
+     "DEM 논문/18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+     "DEM 논문/41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "f2"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f2",
+     "skip": "dup_label",
+     "detail": "같은 번호 2"
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+    "41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.6
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "pdf": {
+    "main": [
+     "DEM 논문/06. Similarity analysis of inelastic contact.pdf"
+    ],
+    "si": [],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f1",
+    "f5",
+    "f7"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "f7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "06. Similarity analysis of inelastic contact.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.5
+  },
+  {
+   "slug": "thiel1981_comment_ordered_random_mixture_nomenclature",
+   "pdf": {
+    "main": [
+     "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+    ],
+    "si": [],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "t1"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "t1",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "pdf": {
+    "main": [
+     "DEM 논문/05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf"
+    ],
+    "si": [],
+    "how": "수동 지정"
+   },
+   "keys": [
+    "f1",
+    "f2",
+    "f8"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f1",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 6 장이 디스크에 없다 (예 fig_3.png)"
+    },
+    {
+     "key": "f2",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 6 장이 디스크에 없다 (예 fig_3.png)"
+    },
+    {
+     "key": "f8",
+     "skip": "png_not_on_disk",
+     "detail": "기존 PNG 6 장이 디스크에 없다 (예 fig_3.png)"
+    }
+   ],
+   "needs_checkout": true,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 1.1
+  },
+  {
+   "slug": "wang2022_resistive_decomposing_interfaces_se_alkali_metal",
+   "pdf": {
+    "main": [
+     "3. JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_interfaces_SE_alkali_metal_MAIN.pdf"
+    ],
+    "si": [
+     "3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf"
+    ],
+    "how": "제목 57%"
+   },
+   "keys": [
+    "fS10"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS10",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "3. JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_interfaces_SE_alkali_metal_MAIN.pdf",
+    "3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "whitten2023_ups_practical_best_practices",
+   "pdf": {
+    "main": [
+     "DFT 먹인 논문/10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf"
+    ],
+    "si": [],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "f5"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.7
+  },
+  {
+   "slug": "wu2026_ta_argyrodite_selfpassivating",
+   "pdf": {
+    "main": [
+     "58. Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf"
+    ],
+    "si": [
+     "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf"
+    ],
+    "how": "제목 80%"
+   },
+   "keys": [
+    "fS15",
+    "fS21"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS15",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS21",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
+    "58. Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "yu2026_pvdf_mos2_anion_solvent_confinement",
+   "pdf": {
+    "main": [
+     "114. AdvEnergyMater_aenm71556_MAIN.pdf"
+    ],
+    "si": [
+     "114. Sup) AdvEnergyMater_aenm71556_SI.pdf"
+    ],
+    "how": "figures.json sources"
+   },
+   "keys": [
+    "fS19"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS19",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "114. AdvEnergyMater_aenm71556_MAIN.pdf",
+    "114. Sup) AdvEnergyMater_aenm71556_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  },
+  {
+   "slug": "yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal",
+   "pdf": {
+    "main": [
+     "Yuan 2026 - Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0).pdf"
+    ],
+    "si": [
+     "Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf"
+    ],
+    "how": "제목 60%"
+   },
+   "keys": [
+    "fS7",
+    "fS23",
+    "fS28",
+    "fS30",
+    "fS35"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS7",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS23",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS28",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS30",
+     "skip": "not_cropped_now",
+     "detail": ""
+    },
+    {
+     "key": "fS35",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "Yuan 2026 - Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0).pdf",
+    "Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 5.4
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "pdf": {
+    "main": [
+     "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "si": [
+     "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+    ],
+    "how": "제목 87%"
+   },
+   "keys": [
+    "f5",
+    "fS2",
+    "fS6",
+    "fS17"
+   ],
+   "added": [
+    {
+     "key": "fS2",
+     "file": "fig_S2.png",
+     "page": 15,
+     "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+     "bbox": [
+      64.5,
+      67.1,
+      549.4,
+      202.9
+     ],
+     "w": 2022,
+     "h": 567,
+     "bytes": 124373,
+     "sha256": "848c23f5ac8416ebaeacab9d9f02fe60532d5a0577d3c68df25ad7754c3986d2"
+    },
+    {
+     "key": "fS17",
+     "file": "fig_S17.png",
+     "page": 26,
+     "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+     "bbox": [
+      64.9,
+      67.1,
+      547.3,
+      263.3
+     ],
+     "w": 2011,
+     "h": 818,
+     "bytes": 81518,
+     "sha256": "6c39a235904583ba337710f7a525a442d2faa300b638bb17d50b2eb7cbceb8c7"
+    }
+   ],
+   "skipped": [
+    {
+     "key": "f5",
+     "skip": "overlap",
+     "detail": "기존 f6 와 88% 겹침 (쪽 12 · 새 [61.4, 26.0, 272.9, 286.2] · 기존 [39.4, 26.0, 556.0, 255.2])"
+    },
+    {
+     "key": "fS6",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+    "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "figures_json_sha256": {
+    "before": "7533d0a398735e8e527e5717ccf90ca03cb60fad30ba6cb61b6a2c602e51c21c",
+    "after": "a2ed7a6fffa1b42bbf68bef11b671d95bd50e3e4ee9fcf6286788266d8a44876"
+   },
+   "elapsed_s": 32.4
+  },
+  {
+   "slug": "zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill",
+   "pdf": {
+    "main": [
+     "61. Zhang2026_Minimum_AbInitio_Data_MLIP.pdf"
+    ],
+    "si": [
+     "61. Sup) Zhang2026_Minimum_AbInitio_Data_MLIP.pdf"
+    ],
+    "how": "제목 100%"
+   },
+   "keys": [
+    "fS8"
+   ],
+   "added": [],
+   "skipped": [
+    {
+     "key": "fS8",
+     "skip": "not_cropped_now",
+     "detail": ""
+    }
+   ],
+   "needs_checkout": false,
+   "written": false,
+   "error": null,
+   "known_src": [
+    "61. Sup) Zhang2026_Minimum_AbInitio_Data_MLIP.pdf",
+    "61. Zhang2026_Minimum_AbInitio_Data_MLIP.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000,
+   "git_index": true,
+   "elapsed_s": 0.1
+  }
+ ]
+}

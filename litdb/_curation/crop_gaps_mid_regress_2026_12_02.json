@@ -1,0 +1,1144 @@
+{
+ "old": "tools/litdb/_ef_old_5a14.py",
+ "new": "tools/litdb/extract_figures.py",
+ "report": "litdb/_curation/crop_gaps_why_2026_12_02_found.json",
+ "papers": [
+  {
+   "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+   "old": 19,
+   "new": 19,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "aqib2026_multifidelity_active_learning_alloy_design",
+   "old": 37,
+   "new": 37,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "ascend_horizon",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "bucci2017_chemomech_failure_assb_cycling_czm",
+   "old": 7,
+   "new": 7,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "chen2011_percolation_micromodel_composite_electrode",
+   "old": 9,
+   "new": 9,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "clausnitzer2024_degradation_mechanisms_cathode_llzo",
+   "old": 19,
+   "new": 19,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "old": 18,
+   "new": 18,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "huang2022_li2sis3_anomalous_conductivity_bvse",
+   "old": 11,
+   "new": 12,
+   "added": [
+    "f2"
+   ],
+   "lost": [],
+   "moved": {
+    "f1": [
+     [
+      2,
+      [
+       45.5,
+       260.3,
+       561.5,
+       387.2
+      ]
+     ],
+     [
+      2,
+      [
+       45.5,
+       265.4,
+       297.5,
+       386.4
+      ]
+     ]
+    ]
+   },
+   "gap_added": [
+    "f2"
+   ]
+  },
+  {
+   "slug": "huang2025_dem_lbm_heat_conduction_composite_cathode",
+   "old": 23,
+   "new": 24,
+   "added": [
+    "f13"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "f13"
+   ]
+  },
+  {
+   "slug": "jadidi2023_dem_batch_solid_mixers_review",
+   "old": 3,
+   "new": 3,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "old": 133,
+   "new": 133,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "kang2025_bollard_anchored_binder_dry_electrode",
+   "old": 5,
+   "new": 5,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "kim2025_li3ycl6_new_crystal_structure",
+   "old": 7,
+   "new": 7,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "old": 43,
+   "new": 44,
+   "added": [
+    "fS7"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "fS7"
+   ]
+  },
+  {
+   "slug": "kim2026_hts_li3sc2po43_coating_midni_ncm",
+   "old": 16,
+   "new": 16,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "klar2016_dp_sand_animation",
+   "old": 18,
+   "new": 18,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "koo2026_swcnt_sheath_thick_electrode",
+   "old": 61,
+   "new": 61,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "kurniawan2025_comparative_ensemble_uq_nnip",
+   "old": 12,
+   "new": 12,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "lai2020_li2s_interfacial_layer_amorphous_sulfide_cse",
+   "old": 4,
+   "new": 4,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "li2026_mci_vs_sei_na3ps4_na_mlip_md",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "lischka2025_dem_eirich_intensive_mixer_dry_mixing",
+   "old": 21,
+   "new": 22,
+   "added": [
+    "f1"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "f1"
+   ]
+  },
+  {
+   "slug": "liu2024_pband_center_sbo_dual_interface",
+   "old": 2,
+   "new": 2,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "liu2026_finetuning_umlip_tutorial",
+   "old": 20,
+   "new": 20,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "liyaru_gaf3_codoping_argyrodite",
+   "old": 35,
+   "new": 35,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "luo2022_cryotem_li_dendrite_sulfide_interphase",
+   "old": 4,
+   "new": 4,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "ma2024_sb_doping_lpsc_conductivity",
+   "old": 6,
+   "new": 6,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "mesarovicfleck2000_dissimilar_elastoplastic_indentation",
+   "old": 10,
+   "new": 10,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "mun2025_dry_electrode_technology_assb_review",
+   "old": 8,
+   "new": 8,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "nadeem2023_gnn_mixing_index",
+   "old": 10,
+   "new": 11,
+   "added": [
+    "f4"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "f4"
+   ]
+  },
+  {
+   "slug": "nasa_sabers_patents",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "nasa_spears_2026",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "ngandjong2021_dem_calendering_digital_twin",
+   "old": 11,
+   "new": 11,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "nguyen2020_electrode_tortuosity_factor",
+   "old": 8,
+   "new": 8,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "old": 11,
+   "new": 11,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "old": 2,
+   "new": 3,
+   "added": [
+    "f5"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "f5"
+   ]
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "old": 17,
+   "new": 17,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "petmad2026_lightweight_universal_interatomic_potential_mad",
+   "old": 30,
+   "new": 30,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "old": 20,
+   "new": 23,
+   "added": [
+    "fS10",
+    "fS14",
+    "fS6"
+   ],
+   "lost": [],
+   "moved": {
+    "fS13": [
+     [
+      7,
+      [
+       66.0,
+       325.5,
+       550.6,
+       454.5
+      ]
+     ],
+     [
+      7,
+      [
+       66.0,
+       325.5,
+       262.8,
+       466.8
+      ]
+     ]
+    ],
+    "fS5": [
+     [
+      4,
+      [
+       66.0,
+       384.9,
+       550.7,
+       514.0
+      ]
+     ],
+     [
+      4,
+      [
+       66.0,
+       384.9,
+       279.4,
+       526.3
+      ]
+     ]
+    ],
+    "fS9": [
+     [
+      6,
+      [
+       64.6,
+       56.4,
+       556.2,
+       204.4
+      ]
+     ],
+     [
+      6,
+      [
+       64.6,
+       50.9,
+       547.4,
+       216.6
+      ]
+     ]
+    ]
+   },
+   "gap_added": []
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "sakuda2013_sulfide_mechanical_property",
+   "old": 5,
+   "new": 6,
+   "added": [
+    "f5"
+   ],
+   "lost": [],
+   "moved": {
+    "f4": [
+     [
+      3,
+      [
+       61.6,
+       531.5,
+       534.4,
+       713.6
+      ]
+     ],
+     [
+      3,
+      [
+       61.6,
+       526.0,
+       273.3,
+       713.3
+      ]
+     ]
+    ]
+   },
+   "gap_added": [
+    "f5"
+   ]
+  },
+  {
+   "slug": "schreiner2020_dem_calendering_lib",
+   "old": 6,
+   "new": 6,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "schwietert2020_redox_activity_vs_electrochemical_stability",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "shenouda2020_dem_metal_powder_am_liggghts_tutorial",
+   "old": 25,
+   "new": 25,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "old": 22,
+   "new": 22,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "old": 5,
+   "new": 5,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "thiel1981_comment_ordered_random_mixture_nomenclature",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "old": 10,
+   "new": 13,
+   "added": [
+    "f1",
+    "f2",
+    "f8"
+   ],
+   "lost": [],
+   "moved": {},
+   "gap_added": [
+    "f1",
+    "f2",
+    "f8"
+   ]
+  },
+  {
+   "slug": "wang2022_resistive_decomposing_interfaces_se_alkali_metal",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "wang2022_sulfide_thermal_stability_th_descriptor",
+   "old": 6,
+   "new": 6,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "whitten2023_ups_practical_best_practices",
+   "old": 7,
+   "new": 7,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "wu2026_ta_argyrodite_selfpassivating",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "yu2026_pvdf_mos2_anion_solvent_confinement",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "old": 50,
+   "new": 51,
+   "added": [
+    "f5"
+   ],
+   "lost": [],
+   "moved": {
+    "f6": [
+     [
+      12,
+      [
+       61.4,
+       26.0,
+       529.2,
+       255.2
+      ]
+     ],
+     [
+      12,
+      [
+       326.6,
+       28.4,
+       529.2,
+       255.2
+      ]
+     ]
+    ]
+   },
+   "gap_added": [
+    "f5"
+   ]
+  },
+  {
+   "slug": "zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill",
+   "old": 0,
+   "new": 0,
+   "added": [],
+   "lost": [],
+   "moved": {},
+   "gap_added": []
+  }
+ ],
+ "splits": [
+  {
+   "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+   "src": "33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf",
+   "gap_key": false,
+   "page": 5,
+   "key": "fS8",
+   "line": 13,
+   "head": "head_only",
+   "why": null,
+   "text": "Figure S8."
+  },
+  {
+   "slug": "clausnitzer2024_degradation_mechanisms_cathode_llzo",
+   "src": "654e8db5-18._Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf",
+   "gap_key": true,
+   "page": 10,
+   "key": "fS5",
+   "line": 7,
+   "head": "strong",
+   "why": null,
+   "text": "Figure S5: 0% Al-LCO)."
+  },
+  {
+   "slug": "huang2022_li2sis3_anomalous_conductivity_bvse",
+   "src": "47. Anomalously High Ionic Conductivity of Li2SiS3‑Type Conductors.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f2",
+   "line": 8,
+   "head": "strong",
+   "why": null,
+   "text": "Figure 2. (a) Time-of-ﬂight neutron diﬀraction patterns and the"
+  },
+  {
+   "slug": "huang2025_dem_lbm_heat_conduction_composite_cathode",
+   "src": "26. Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries.pdf",
+   "gap_key": true,
+   "page": 16,
+   "key": "f13",
+   "line": 4,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 13. The MPR predicted - Simulated effective thermal conductivity keff"
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "gap_key": true,
+   "page": 8,
+   "key": "fS7",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "Supplementary Fig. 7 | Linear sweep voltammetry (LSV) profiles of PVDF and c-CNF binders."
+  },
+  {
+   "slug": "lischka2025_dem_eirich_intensive_mixer_dry_mixing",
+   "src": "03. Simulation of an intensive lab mixer for dry mixing of Li-ion cathode materials via the discrete element method.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f1",
+   "line": 15,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 1. Scetch of the Eirich EL1.0 mixer with internals."
+  },
+  {
+   "slug": "nadeem2023_gnn_mixing_index",
+   "src": "801db51f-05._A_particle_scale_mixing_measurement_method_using_a_generalized_nearest_neighbor_mixing_index.pdf",
+   "gap_key": true,
+   "page": 4,
+   "key": "f4",
+   "line": 2,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 4. Sub-samples division in Lacey’s index measurements. Sub-samples 1 and 2"
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "gap_key": true,
+   "page": 4,
+   "key": "f1",
+   "line": 5,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 1. Electronic (u.v.-visible) absorption spectra of cast films of P3-ETSNa (curve 1),"
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "gap_key": true,
+   "page": 6,
+   "key": "f4",
+   "line": 19,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 4. A series of spectra obtained from P3-ETSNa taken at different cell voltages in the"
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "gap_key": true,
+   "page": 7,
+   "key": "f5",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 5. In situ absorption spectra of P3-ETSH; the electrolyte was fluoroboric acid-"
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "gap_key": false,
+   "page": 4,
+   "key": "fS6",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "Figure 6: Residual distribution is normally distributed."
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "gap_key": false,
+   "page": 6,
+   "key": "fS10",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "Figure 10: Pearson’s Residuals are normally distributed, N = 1000"
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "fS14",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "Figure 14: Pearson’s Residuals are normally distributed."
+  },
+  {
+   "slug": "sakuda2013_sulfide_mechanical_property",
+   "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "gap_key": true,
+   "page": 3,
+   "key": "f5",
+   "line": 3,
+   "head": "strong",
+   "why": null,
+   "text": "Figure 5 | Young’s modulus of Li2S–P2S5 glassy solid electrolytes for four"
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "src": "06. Similarity analysis of inelastic contact.pdf",
+   "gap_key": true,
+   "page": 16,
+   "key": "f5",
+   "line": 13,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 5. Relative height c2-1 = -U3/h above the contour as function of llm+ lln at spherical"
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "src": "06. Similarity analysis of inelastic contact.pdf",
+   "gap_key": false,
+   "page": 17,
+   "key": "f6",
+   "line": 11,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 6. Deformed surface shape at spherical indentation of vis co plastic materials for I/m+ I/n = I,"
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "src": "06. Similarity analysis of inelastic contact.pdf",
+   "gap_key": true,
+   "page": 18,
+   "key": "f7",
+   "line": 12,
+   "head": "strong",
+   "why": null,
+   "text": "Fig. 7. Reduced mean pressure £ as function of I/m+ I/n at spherical indentation of viscoplastic"
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f1",
+   "line": 7,
+   "head": "strong",
+   "why": null,
+   "text": "F19. 1. N0rma1 tract10n d15tr16ut10n f0r e1a5t1c-perfect1y p1a5t1c 5phere5."
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f2",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "F19.2. F0rce--d15p1acen1ent re1at10n5h1p f0r e1a5t1c-perfect1y p1a5t1c 5phere5."
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "gap_key": true,
+   "page": 7,
+   "key": "f8",
+   "line": 1,
+   "head": "strong",
+   "why": null,
+   "text": "F19. 8. Effect 0f 1mpact ve10c1ty 0n the n0rma1 c0ntact f0rce-d15p1acement"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "src": "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "gap_key": true,
+   "page": 12,
+   "key": "f5",
+   "line": 6,
+   "head": "head_only",
+   "why": null,
+   "text": "FIGURE 5"
+  }
+ ],
+ "kept": [
+  {
+   "slug": "aqib2026_multifidelity_active_learning_alloy_design",
+   "src": "27e9937a-99._A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf",
+   "gap_key": false,
+   "page": 10,
+   "key": "f8",
+   "line": 4,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Fig. 8. Both methods successfully converge to the global optimum with"
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "src": "564a5b44-86._Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "f9",
+   "line": 6,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Figure 9. The percentage of collective jumps displays a strong"
+  },
+  {
+   "slug": "jadidi2023_dem_batch_solid_mixers_review",
+   "src": "5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf",
+   "gap_key": true,
+   "page": 7,
+   "key": "f3",
+   "line": 22,
+   "head": "strong",
+   "why": "prose_wrap",
+   "text": "Figure 3: Application of Newton’s second law and contact models in"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "gap_key": true,
+   "page": 9,
+   "key": "f7",
+   "line": 7,
+   "head": "head_only",
+   "why": "prose_wrap",
+   "text": "Fig. 7"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "src": "41. High-throughput computational screening for solid-state Li-ion conductors.pdf",
+   "gap_key": true,
+   "page": 11,
+   "key": "f13",
+   "line": 2,
+   "head": "head_only",
+   "why": "prose_wrap",
+   "text": "Fig. 13"
+  },
+  {
+   "slug": "kim2026_hts_li3sc2po43_coating_midni_ncm",
+   "src": "1. High-Throughput Discovery of Li3Sc2(PO4)3 as a Protective Coating for Stabilizing Mid-Ni NCM Interfaces in All-Solid-State Batteries.pdf",
+   "gap_key": false,
+   "page": 4,
+   "key": "fS1",
+   "line": 8,
+   "head": "strong",
+   "why": "prose_wrap",
+   "text": "Fig. S1. To refine these datasets, we excluded structures"
+  },
+  {
+   "slug": "klar2016_dp_sand_animation",
+   "src": "13. Drucker-Prager Elastoplasticity for Sand Animation.pdf",
+   "gap_key": false,
+   "page": 11,
+   "key": "t4",
+   "line": 5,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Table 4. Two particle counts (initial and ﬁnal) are listed for Narain"
+  },
+  {
+   "slug": "liu2026_finetuning_umlip_tutorial",
+   "src": "d32d0af1-93._Finetuning_universal_machinelearned_interatomic_potentials_A_Tutorial_on_methods_and_applications.pdf",
+   "gap_key": false,
+   "page": 14,
+   "key": "f8",
+   "line": 2,
+   "head": "strong",
+   "why": "prose_wrap",
+   "text": "FIG. 8. Atomic structure of the graphene–water interface used in this study."
+  },
+  {
+   "slug": "ma2024_sb_doping_lpsc_conductivity",
+   "src": "22. High performance P-based argyrodite sulfide electrolytes enabled by Sb-based argyrodite doping for all-solid-state lithium metal batteries†.pdf",
+   "gap_key": false,
+   "page": 6,
+   "key": "fS10",
+   "line": 12,
+   "head": "weak",
+   "why": "weak_head",
+   "text": "Fig. S10 (ESI),† the Li/LPSC-0/Li symmetric cell suﬀers a short"
+  },
+  {
+   "slug": "ngandjong2021_dem_calendering_digital_twin",
+   "src": "15. Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model Towards a digital twin of Li-Ion battery manufacturing.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f1",
+   "line": 1,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Fig. 1. First, the slurry phase is simulated through CGMD by using as"
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
+   "gap_key": false,
+   "page": 3,
+   "key": "t1",
+   "line": 5,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Table 1. Fig.1 illustrates temperature and pressure proﬁles"
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
+   "gap_key": false,
+   "page": 3,
+   "key": "f3",
+   "line": 3,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Fig.3. The formulation follows ﬁrst Kirchhoff’s law, which"
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
+   "gap_key": false,
+   "page": 5,
+   "key": "f4",
+   "line": 2,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Fig.4. It is assumedthat thevolumeof overlapis redistributed"
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "gap_key": true,
+   "page": 2,
+   "key": "f1",
+   "line": 3,
+   "head": "weak",
+   "why": "key_has_caption",
+   "text": "Figure 1 (A and B) shows the experimental setup to study the"
+  },
+  {
+   "slug": "pranami2015_estimating_error_diffusion_coefficients_md",
+   "src": "f64f1065-83._Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "gap_key": false,
+   "page": 3,
+   "key": "f1",
+   "line": 2,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Figure 1. If the displacement of NP particles over a time interval"
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "src": "18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "f6",
+   "line": 2,
+   "head": "weak",
+   "why": "key_has_caption",
+   "text": "Fig. 6 (a-c). A monodisperse simulation was conducted to calibrate the parameters c spring , c area , and"
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "src": "18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "t2",
+   "line": 7,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Table 2 . In the coated simulations, the AM and SE particles sizes and their relative volume fractions"
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "src": "41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "f6",
+   "line": 2,
+   "head": "weak",
+   "why": "key_has_caption",
+   "text": "Fig. 6 (a-c). A monodisperse simulation was conducted to calibrate the parameters c spring , c area , and"
+  },
+  {
+   "slug": "so2022_dem_contact_model_assb_compaction_sintering",
+   "src": "41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "t2",
+   "line": 7,
+   "head": "strong",
+   "why": "key_has_caption",
+   "text": "Table 2 . In the coated simulations, the AM and SE particles sizes and their relative volume fractions"
+  },
+  {
+   "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+   "src": "05. A theoretical model for the stick bounce behaviour of adhesive, elastic-plastic spheres.pdf",
+   "gap_key": false,
+   "page": 7,
+   "key": "f9",
+   "line": 2,
+   "head": "weak",
+   "why": "key_has_caption",
+   "text": "F19. 9 5h0w5 the effect 0f 1nterface ener9y 0n the c0eff1c1ent"
+  }
+ ],
+ "elapsed_s": 361.3
+}
