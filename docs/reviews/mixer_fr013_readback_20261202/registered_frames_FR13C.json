@@ -1,0 +1,1729 @@
+{
+  "scope": "SINGLE_ARM_DEVELOPMENT_ONLY",
+  "role": "FR13C",
+  "job": "378906",
+  "seed": 32452843,
+  "fr": 0.13,
+  "ratio": 1.0,
+  "source_packet_sha256": "d1cc06819076fb7e93375a52d2e591ac196cc0efa7e9669a4a19cde8cce125e7",
+  "archive_sha256": "5cdeb33825b52a5d7bbf5887ce48b81b4d993788e82228d81d4672848f66b0ce",
+  "observer_sha256": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710",
+  "baseline_step": 1104684,
+  "se_count": 99158,
+  "frames": [
+    {
+      "step": 3761186,
+      "ordinal": 143,
+      "sha256": "64bae4bb6da84fb7b65de154e55e98adcfbebbb0473295b3126730a50a841b3f",
+      "se_frac_in_clusters": 0.736632445188487,
+      "se_attached_any_frac": 0.11433268117549769,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7364610016337563,
+          "se_attached_any_frac": 0.11402004881098853
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7369753322979488,
+          "se_attached_any_frac": 0.11458480405010185
+        }
+      }
+    },
+    {
+      "step": 3787488,
+      "ordinal": 144,
+      "sha256": "bbd629266fe61bbe13f7ded0e6979a67260048137f893a0e34602ee91208ce86",
+      "se_frac_in_clusters": 0.7386292583553521,
+      "se_attached_any_frac": 0.11155932955485186,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7384275600556688,
+          "se_attached_any_frac": 0.11130720668024768
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7388309566550354,
+          "se_attached_any_frac": 0.11181145242945602
+        }
+      }
+    },
+    {
+      "step": 3813790,
+      "ordinal": 145,
+      "sha256": "a01f9320c30e5f0c049b4e22f8bab7f9cd854c7d4d0f19342c27a8fb28fa06ff",
+      "se_frac_in_clusters": 0.7395570705338954,
+      "se_attached_any_frac": 0.11085338550596019,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7394562213840538,
+          "se_attached_any_frac": 0.11056092297141935
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7396680045987213,
+          "se_attached_any_frac": 0.11103491397567518
+        }
+      }
+    },
+    {
+      "step": 3840092,
+      "ordinal": 146,
+      "sha256": "247adb31dff846e291caf180b13de70986019d4157d17850cd786a8c58b4a107",
+      "se_frac_in_clusters": 0.7424615260493354,
+      "se_attached_any_frac": 0.11424191694064019,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7422497428346679,
+          "se_attached_any_frac": 0.11392928457613102
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7426228846890821,
+          "se_attached_any_frac": 0.11445370015530769
+        }
+      }
+    },
+    {
+      "step": 3866394,
+      "ordinal": 147,
+      "sha256": "96deba494c75d1e1ad31e8453ea6a2d2e5aa4e814a4b8abd5204c20bcf63b2e4",
+      "se_frac_in_clusters": 0.7380443332862704,
+      "se_attached_any_frac": 0.11166017870469352,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7378628048165554,
+          "se_attached_any_frac": 0.11130720668024768
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7381754371810646,
+          "se_attached_any_frac": 0.11191230157929768
+        }
+      }
+    },
+    {
+      "step": 3892696,
+      "ordinal": 148,
+      "sha256": "d2f8478d543217f16224269559dd6c560cd1578ee3e640df5a5f2025633d7844",
+      "se_frac_in_clusters": 0.7418160914903488,
+      "se_attached_any_frac": 0.11385869017124185,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7416749026805705,
+          "se_attached_any_frac": 0.11358639746666936
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7420581294499687,
+          "se_attached_any_frac": 0.11415115270578269
+        }
+      }
+    },
+    {
+      "step": 3918998,
+      "ordinal": 149,
+      "sha256": "842637852b8c8fd3963656ed3c1d494d589c342e680bf30b47a5b6630225373f",
+      "se_frac_in_clusters": 0.7399302123883096,
+      "se_attached_any_frac": 0.11094414974081769,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.739708344258658,
+          "se_attached_any_frac": 0.11066177212126102
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7401218257730088,
+          "se_attached_any_frac": 0.11117610278545352
+        }
+      }
+    },
+    {
+      "step": 3945300,
+      "ordinal": 150,
+      "sha256": "01da76affb1b169a773708606d164c53799dadee63cb3005847c4dcfd05ed817",
+      "se_frac_in_clusters": 0.7316807519312613,
+      "se_attached_any_frac": 0.10982472417757519,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7314790536315778,
+          "se_attached_any_frac": 0.10947175215312935
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7318824502309446,
+          "se_attached_any_frac": 0.11006676213719518
+        }
+      }
+    },
+    {
+      "step": 3971602,
+      "ordinal": 151,
+      "sha256": "b8ab239af4da9617b131e6e655ad2d21b7aef2cf3ef9e32ecd1928cbfc3e4335",
+      "se_frac_in_clusters": 0.7378123802416345,
+      "se_attached_any_frac": 0.11534117267391436,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7376913612618246,
+          "se_attached_any_frac": 0.1150285403094052
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7380947578611913,
+          "se_attached_any_frac": 0.11558321063353436
+        }
+      }
+    },
+    {
+      "step": 3997904,
+      "ordinal": 152,
+      "sha256": "bdcbea45c055bed78203ddc4d3ca0bb1d1e4121bed270cd439bb9ba6c36c1c51",
+      "se_frac_in_clusters": 0.7310353173722746,
+      "se_attached_any_frac": 0.11137780108513685,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7308336190725913,
+          "se_attached_any_frac": 0.11112567821053268
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7313176949918312,
+          "se_attached_any_frac": 0.11162992395974101
+        }
+      }
+    },
+    {
+      "step": 4024206,
+      "ordinal": 153,
+      "sha256": "003e6a5056f7e270ecd5c68ef851957ec7d451cfa194945822881506a6fa078a",
+      "se_frac_in_clusters": 0.7363601524839145,
+      "se_attached_any_frac": 0.1172673914358902,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7362492184190887,
+          "se_attached_any_frac": 0.11706569313620686
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7364811714637246,
+          "se_attached_any_frac": 0.11748925956554186
+        }
+      }
+    },
+    {
+      "step": 4050508,
+      "ordinal": 154,
+      "sha256": "2da03eba009fd3b618ee97419582c670b2c0c80f9097086466a382de61bc96e6",
+      "se_frac_in_clusters": 0.7398697028984046,
+      "se_attached_any_frac": 0.12543617257306522,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7395974101938321,
+          "se_attached_any_frac": 0.12512354020855604
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7401520805179612,
+          "se_attached_any_frac": 0.1257084652776377
+        }
+      }
+    },
+    {
+      "step": 4076810,
+      "ordinal": 155,
+      "sha256": "1aeb6036f137a8b168c48a2e7d78aace804990d23ed14d4e38fb47d3de290681",
+      "se_frac_in_clusters": 0.7331128098590128,
+      "se_attached_any_frac": 0.1219266221585752,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7329917908792029,
+          "se_attached_any_frac": 0.12169466911393936
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.733425442223522,
+          "se_attached_any_frac": 0.12221908469311604
+        }
+      }
+    },
+    {
+      "step": 4103112,
+      "ordinal": 156,
+      "sha256": "5a7e7ad7b002032e3537e89ea3d1e87ae6b17af012056437f73c45c4cc817cfa",
+      "se_frac_in_clusters": 0.7305411565380504,
+      "se_attached_any_frac": 0.12643457915649772,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7303797978983038,
+          "se_attached_any_frac": 0.12620262611186187
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7306722604328445,
+          "se_attached_any_frac": 0.12659593779624437
+        }
+      }
+    },
+    {
+      "step": 4129414,
+      "ordinal": 157,
+      "sha256": "f572693936cdc4152bd2be0ed4d6241f07701b215e78eaf9679abdd0ab0ecbd9",
+      "se_frac_in_clusters": 0.7167449928397104,
+      "se_attached_any_frac": 0.1214425462393352,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7165634643699954,
+          "se_attached_any_frac": 0.12119042336473103
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7169265213094254,
+          "se_attached_any_frac": 0.12163415962403437
+        }
+      }
+    },
+    {
+      "step": 4155716,
+      "ordinal": 158,
+      "sha256": "c0490c53ad26db8cba96047389a892863fb0fe735b2627abfcded15cc0db8b68",
+      "se_frac_in_clusters": 0.7192258819258154,
+      "se_attached_any_frac": 0.12845156215333103,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7190846931160371,
+          "se_attached_any_frac": 0.12811875995885355
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7193973254805462,
+          "se_attached_any_frac": 0.12867343028298273
+        }
+      }
+    },
+    {
+      "step": 4182018,
+      "ordinal": 159,
+      "sha256": "d75ba3dcb12bfa15f66dfa251df97d0f7648b835e49de29ecbef3324f1908c26",
+      "se_frac_in_clusters": 0.7084652776377095,
+      "se_attached_any_frac": 0.1290062324774602,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7083644284878678,
+          "se_attached_any_frac": 0.12874402468787188
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7086871457673611,
+          "se_attached_any_frac": 0.12915750620222272
+        }
+      }
+    },
+    {
+      "step": 4208320,
+      "ordinal": 160,
+      "sha256": "b183983ed52eb01c5d38c954b784c02acc46c7ed524bcbacd8c1c919279b4c0b",
+      "se_frac_in_clusters": 0.6921478851933278,
+      "se_attached_any_frac": 0.12197704673349603,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6919361019786603,
+          "se_attached_any_frac": 0.12171483894390771
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6923697533229795,
+          "se_attached_any_frac": 0.1221989148631477
+        }
+      }
+    },
+    {
+      "step": 4234622,
+      "ordinal": 161,
+      "sha256": "d7c839b97d59d6eec9e890426cbf2e3a9704e4d933413c6f15672c110a6e03cf",
+      "se_frac_in_clusters": 0.6843219911656144,
+      "se_attached_any_frac": 0.1173581556707477,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6840799532059945,
+          "se_attached_any_frac": 0.11709594788115936
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6844833498053612,
+          "se_attached_any_frac": 0.11761027854535186
+        }
+      }
+    },
+    {
+      "step": 4260924,
+      "ordinal": 162,
+      "sha256": "1972831ac370ca6c7322dcf871fc94297490a133fd372f058a2aa2f1bc3d9e4a",
+      "se_frac_in_clusters": 0.6741664817765586,
+      "se_attached_any_frac": 0.11256782105326853,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6739446136469069,
+          "se_attached_any_frac": 0.11229552834869602
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6744791141410678,
+          "se_attached_any_frac": 0.11288045341777769
+        }
+      }
+    },
+    {
+      "step": 4287226,
+      "ordinal": 163,
+      "sha256": "65fd43db5eab03af654b5a1d846ddf8b791e2a0df3d22d56a0d8aeb1195f6a89",
+      "se_frac_in_clusters": 0.6535730853788903,
+      "se_attached_any_frac": 0.10263417979386434,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6533411323342544,
+          "se_attached_any_frac": 0.10227112285443433
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6538151233385102,
+          "se_attached_any_frac": 0.1028863026684685
+        }
+      }
+    },
+    {
+      "step": 4313528,
+      "ordinal": 164,
+      "sha256": "2399d5f5c22a2c4976fb7dd92650d8caa45e9c2ff21a54eca98c64e65dc75427",
+      "se_frac_in_clusters": 0.6477238346880736,
+      "se_attached_any_frac": 0.0999818471530285,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6474817967284536,
+          "se_attached_any_frac": 0.09969946953347184
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6479759575626778,
+          "se_attached_any_frac": 0.10023397002763267
+        }
+      }
+    },
+    {
+      "step": 4339830,
+      "ordinal": 165,
+      "sha256": "9c848dcb349fed62214174aeaa6800f85067c5376c436deb7e1d7f82dbce16c0",
+      "se_frac_in_clusters": 0.6378607878335586,
+      "se_attached_any_frac": 0.1013130559309385,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6376086649589544,
+          "se_attached_any_frac": 0.10100042356642934
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6382137598580044,
+          "se_attached_any_frac": 0.101464329655701
+        }
+      }
+    },
+    {
+      "step": 4366132,
+      "ordinal": 166,
+      "sha256": "d08f5e17d846eccb31ad3de81c1c9bc1cf4aa0af9595655964a73a3289e449ca",
+      "se_frac_in_clusters": 0.6305290546400694,
+      "se_attached_any_frac": 0.09714798604247767,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6302265071905444,
+          "se_attached_any_frac": 0.09672441961314267
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6307004981948002,
+          "se_attached_any_frac": 0.09743036366203432
+        }
+      }
+    },
+    {
+      "step": 4392434,
+      "ordinal": 167,
+      "sha256": "0943500f11f7ed2a02bb025da623d3033e2c1c76de82a507c5d817b0ea45fb4a",
+      "se_frac_in_clusters": 0.6375380705540652,
+      "se_attached_any_frac": 0.10841283607979185,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6372657778494927,
+          "se_attached_any_frac": 0.10820105286512435
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6377599386837169,
+          "se_attached_any_frac": 0.10878597793420601
+        }
+      }
+    },
+    {
+      "step": 4418736,
+      "ordinal": 168,
+      "sha256": "08245d3197312436052f16fd6deb0aeff970e1f70e7133bb975a66d0706b023d",
+      "se_frac_in_clusters": 0.6487424111014745,
+      "se_attached_any_frac": 0.1150285403094052,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6483894390770286,
+          "se_attached_any_frac": 0.11461505879505436
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6490449585509994,
+          "se_attached_any_frac": 0.1153310877589302
+        }
+      }
+    },
+    {
+      "step": 4445038,
+      "ordinal": 169,
+      "sha256": "6f3db676909232967ef15fa0fbaeb90b6f5233645874b65634b3beb1a370ede9",
+      "se_frac_in_clusters": 0.6397164121906452,
+      "se_attached_any_frac": 0.11354605780673269,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6394441194860727,
+          "se_attached_any_frac": 0.11309223663244519
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6399685350652494,
+          "se_attached_any_frac": 0.11390911474616269
+        }
+      }
+    },
+    {
+      "step": 4471340,
+      "ordinal": 170,
+      "sha256": "d6bb40a947a183ba57444432faa08017e9eda94a63c3bf9c28856cb492b3f386",
+      "se_frac_in_clusters": 0.6389600435668328,
+      "se_attached_any_frac": 0.11672280602674519,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6386373262873394,
+          "se_attached_any_frac": 0.11640008874725186
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6392827608463261,
+          "se_attached_any_frac": 0.11701526856128602
+        }
+      }
+    },
+    {
+      "step": 4497642,
+      "ordinal": 171,
+      "sha256": "a450396e38666c9a8ddb027f26bb86a277fde026289d25235e9c08ddf1111c1b",
+      "se_frac_in_clusters": 0.6367312773553319,
+      "se_attached_any_frac": 0.11372758627644769,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6365699187155852,
+          "se_attached_any_frac": 0.11329393493212853
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6371447588696827,
+          "se_attached_any_frac": 0.11415115270578269
+        }
+      }
+    },
+    {
+      "step": 4523944,
+      "ordinal": 172,
+      "sha256": "7956f7cd1bc6ce3c6ef7a1adb7e2ffa037c8061177e69f036e1a6d69b9e06977",
+      "se_frac_in_clusters": 0.6353193892575486,
+      "se_attached_any_frac": 0.11668246636680853,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6350571814679602,
+          "se_attached_any_frac": 0.11631940942737853
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6355815970471369,
+          "se_attached_any_frac": 0.11698501381633353
+        }
+      }
+    },
+    {
+      "step": 4550246,
+      "ordinal": 173,
+      "sha256": "d9d13d645e5dd67bd9f5c7ab58047df576a53862841cc4c86c3db4bde9f66a48",
+      "se_frac_in_clusters": 0.6312551685189294,
+      "se_attached_any_frac": 0.11780189193005103,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6310333003892777,
+          "se_attached_any_frac": 0.11749934448052603
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6314972064785493,
+          "se_attached_any_frac": 0.11809435446459186
+        }
+      }
+    },
+    {
+      "step": 4576548,
+      "ordinal": 174,
+      "sha256": "939c4cc099e7a5c066b8078afd50a637ce68bb3b622338aec033fb38c9fdebd0",
+      "se_frac_in_clusters": 0.6311543193690877,
+      "se_attached_any_frac": 0.11319308578228686,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.630750922769721,
+          "se_attached_any_frac": 0.11275943443796768
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6314366969886444,
+          "se_attached_any_frac": 0.11338469916698603
+        }
+      }
+    },
+    {
+      "step": 4602850,
+      "ordinal": 175,
+      "sha256": "a5d055475df59e2ba0416af3a37ff386f3b0438741d838353db487d5e99b1acc",
+      "se_frac_in_clusters": 0.6296314972064786,
+      "se_attached_any_frac": 0.11199298089917102,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6293592045019061,
+          "se_attached_any_frac": 0.11159966921478852
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6299340446560036,
+          "se_attached_any_frac": 0.11216442445390186
+        }
+      }
+    },
+    {
+      "step": 4629152,
+      "ordinal": 176,
+      "sha256": "c49d4126d8d920d6b76c4eef22ff4d0900e9e592b534b8af31de042be80163c3",
+      "se_frac_in_clusters": 0.6287440246878718,
+      "se_attached_any_frac": 0.10868512878436434,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6284616470683152,
+          "se_attached_any_frac": 0.10833215675991852
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6290969967123177,
+          "se_attached_any_frac": 0.10897759131890518
+        }
+      }
+    },
+    {
+      "step": 4655454,
+      "ordinal": 177,
+      "sha256": "1ddf78e3881853dfd7b3a7ef9a48e2d215bc989da8d59eb4673f23d4522c6676",
+      "se_frac_in_clusters": 0.6323947639121402,
+      "se_attached_any_frac": 0.11119627261542185,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6320720466326469,
+          "se_attached_any_frac": 0.11083321567599184
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6327275661066177,
+          "se_attached_any_frac": 0.11151898989491518
+        }
+      }
+    },
+    {
+      "step": 4681756,
+      "ordinal": 178,
+      "sha256": "3113a334422f6adf89afeea5025c750a45936249d44b6dbd6281853ffe35f018",
+      "se_frac_in_clusters": 0.6339780955646543,
+      "se_attached_any_frac": 0.11101474414570685,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.633715887775066,
+          "se_attached_any_frac": 0.11065168720627686
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6342503882692269,
+          "se_attached_any_frac": 0.11129712176526352
+        }
+      }
+    },
+    {
+      "step": 4708058,
+      "ordinal": 179,
+      "sha256": "6558bcbb8cf7733e27b5af65b470640094182fa580ce6d0dff6cb7301802f096",
+      "se_frac_in_clusters": 0.628149014703806,
+      "se_attached_any_frac": 0.11305189697250852,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6279271465741544,
+          "se_attached_any_frac": 0.11260816071320519
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6283507130034893,
+          "se_attached_any_frac": 0.11332418967708102
+        }
+      }
+    },
+    {
+      "step": 4734360,
+      "ordinal": 180,
+      "sha256": "c6d9f01a5350341cdd44a40036c7a7bb2ae496ef5c8084f1bd2ee383d033fa4e",
+      "se_frac_in_clusters": 0.647562476048327,
+      "se_attached_any_frac": 0.11976845035196353,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6473103531737228,
+          "se_attached_any_frac": 0.11927428951773937
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6477843441779786,
+          "se_attached_any_frac": 0.12009116763145687
+        }
+      }
+    },
+    {
+      "step": 4760662,
+      "ordinal": 181,
+      "sha256": "9be0d9536f17161e50243054d5cbf256344348cf5d8c8dac0057634939c753c1",
+      "se_frac_in_clusters": 0.6616712721111762,
+      "se_attached_any_frac": 0.12717077795034187,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6614090643215877,
+          "se_attached_any_frac": 0.12674721152100688
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6618729704108595,
+          "se_attached_any_frac": 0.12746324048488272
+        }
+      }
+    },
+    {
+      "step": 4786964,
+      "ordinal": 182,
+      "sha256": "b16d7e48a8c98aa3df2d31b9ad9374dcb5e4ad7db6d89bb9b3c33c2171304504",
+      "se_frac_in_clusters": 0.667833155166502,
+      "se_attached_any_frac": 0.13143669698864438,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6676112870368502,
+          "se_attached_any_frac": 0.1311644042840719
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.668075193126122,
+          "se_attached_any_frac": 0.13180983884305855
+        }
+      }
+    },
+    {
+      "step": 4813266,
+      "ordinal": 183,
+      "sha256": "a7fff0ff9891da3eef8990b24cd197c82bd6b79c6985c35f1116c3fed2eea28a",
+      "se_frac_in_clusters": 0.6772322959317453,
+      "se_attached_any_frac": 0.1392424211863894,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6769297484822203,
+          "se_attached_any_frac": 0.13889953407692773
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6774541640613969,
+          "se_attached_any_frac": 0.1394844591460094
+        }
+      }
+    },
+    {
+      "step": 4839568,
+      "ordinal": 184,
+      "sha256": "28fd397a5bd5b372ea2faaa0c14e3117ee92f9a4b93eb38781391208c054a70d",
+      "se_frac_in_clusters": 0.6821033098690978,
+      "se_attached_any_frac": 0.13843562798765607,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6819016115694144,
+          "se_attached_any_frac": 0.13820367494302024
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6822545835938603,
+          "se_attached_any_frac": 0.1386675810322919
+        }
+      }
+    },
+    {
+      "step": 4865870,
+      "ordinal": 185,
+      "sha256": "382b2a0c1c6cd2bf64c9ee3c5cec5eeca1e319a7e4253b1221a3203dfadc4874",
+      "se_frac_in_clusters": 0.6912503277597369,
+      "se_attached_any_frac": 0.14391173682405858,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6910990540349745,
+          "se_attached_any_frac": 0.14348817039472359
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.691431856229452,
+          "se_attached_any_frac": 0.14411343512374192
+        }
+      }
+    },
+    {
+      "step": 4892172,
+      "ordinal": 186,
+      "sha256": "1af6a39de91640be6faaf706c240faf6be3c95b93281cdf8571f811f2813ef08",
+      "se_frac_in_clusters": 0.6900804776215737,
+      "se_attached_any_frac": 0.14191492365719358,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6898989491518587,
+          "se_attached_any_frac": 0.1416022912926844
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6902620060912886,
+          "se_attached_any_frac": 0.14213679178684524
+        }
+      }
+    },
+    {
+      "step": 4918474,
+      "ordinal": 187,
+      "sha256": "e49a7580dd01237e1d79635c2a7bb27fde477cc7cbc3372790f202c1658de72d",
+      "se_frac_in_clusters": 0.6945178402146069,
+      "se_attached_any_frac": 0.14434538816837775,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6942556324250186,
+          "se_attached_any_frac": 0.1440831803787894
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6947195385142904,
+          "se_attached_any_frac": 0.14461768087295024
+        }
+      }
+    },
+    {
+      "step": 4944776,
+      "ordinal": 188,
+      "sha256": "295a4647d1955e2c9177d2abf84a24527cfdb491b3971132519225d65cafeb93",
+      "se_frac_in_clusters": 0.7019403376429537,
+      "se_attached_any_frac": 0.14466810544787106,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7017386393432703,
+          "se_attached_any_frac": 0.1443554730833619
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7021622057726054,
+          "se_attached_any_frac": 0.14498073781238024
+        }
+      }
+    },
+    {
+      "step": 4971078,
+      "ordinal": 189,
+      "sha256": "58c1c973f69db5f67b56248e14c7110d0dd8478da7bc43f226063525412f987c",
+      "se_frac_in_clusters": 0.7009217612295529,
+      "se_attached_any_frac": 0.14364952903447023,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.700750317674822,
+          "se_attached_any_frac": 0.14337723632989774
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7011637991891728,
+          "se_attached_any_frac": 0.14393190665402691
+        }
+      }
+    },
+    {
+      "step": 4997380,
+      "ordinal": 190,
+      "sha256": "90dde705519cd69f6816461ab8b11f74845430ca7566f118636f0647c7b92158",
+      "se_frac_in_clusters": 0.6942253776800662,
+      "se_attached_any_frac": 0.13846588273260857,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6939631698904778,
+          "se_attached_any_frac": 0.1380322313882894
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.694396821234797,
+          "se_attached_any_frac": 0.13865749611730774
+        }
+      }
+    },
+    {
+      "step": 5023682,
+      "ordinal": 191,
+      "sha256": "456f0ee21152e7c5fde89eccac4f854ca4093adea69b04355374721670b2c1af",
+      "se_frac_in_clusters": 0.6962625305068678,
+      "se_attached_any_frac": 0.13656991871558521,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6959599830573429,
+          "se_attached_any_frac": 0.13631779584098105
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6963835494866778,
+          "se_attached_any_frac": 0.13693297565501522
+        }
+      }
+    },
+    {
+      "step": 5049984,
+      "ordinal": 192,
+      "sha256": "4a2ecb804c8416e401bc79458ac91f474ef3d972a6ceb286ecabb9f348254937",
+      "se_frac_in_clusters": 0.6974928901349362,
+      "se_attached_any_frac": 0.13495633231811857,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6972710220052845,
+          "se_attached_any_frac": 0.13456302063373607
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6977550979245245,
+          "se_attached_any_frac": 0.13531938925754855
+        }
+      }
+    },
+    {
+      "step": 5076286,
+      "ordinal": 193,
+      "sha256": "d6060e7b5552227d7cc866df9cabcc3a475e26569f0f8684063b22d1ec82ecec",
+      "se_frac_in_clusters": 0.6949716613888945,
+      "se_attached_any_frac": 0.13236450916718773,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6947195385142904,
+          "se_attached_any_frac": 0.13191068799290023
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6952641239234353,
+          "se_attached_any_frac": 0.13271748119163357
+        }
+      }
+    },
+    {
+      "step": 5102588,
+      "ordinal": 194,
+      "sha256": "eb006b363f9acc409087f399005bdc51a72d4d7ef6775f0085f8ba3609e1315f",
+      "se_frac_in_clusters": 0.7024647532221303,
+      "se_attached_any_frac": 0.1364589846507594,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7022832247524153,
+          "se_attached_any_frac": 0.13616652211621855
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7026765364367978,
+          "se_attached_any_frac": 0.13677161701526855
+        }
+      }
+    },
+    {
+      "step": 5128890,
+      "ordinal": 195,
+      "sha256": "feb3bec63fe9af01850b3469cadc428eabeaf21f9695db1781374dfd59d80595",
+      "se_frac_in_clusters": 0.7000342887109462,
+      "se_attached_any_frac": 0.13453276588878355,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6998023356663103,
+          "se_attached_any_frac": 0.13416970894935357
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7001956473506928,
+          "se_attached_any_frac": 0.1347647189334194
+        }
+      }
+    },
+    {
+      "step": 5155192,
+      "ordinal": 196,
+      "sha256": "d0819b033ebf9013018138b50d98322c53550538d3074075b8fb01a2c15542df",
+      "se_frac_in_clusters": 0.6985921458682103,
+      "se_attached_any_frac": 0.12926844026704856,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.698390447568527,
+          "se_attached_any_frac": 0.12896589281752355
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.698753504507957,
+          "se_attached_any_frac": 0.12963149720647854
+        }
+      }
+    },
+    {
+      "step": 5181494,
+      "ordinal": 197,
+      "sha256": "cd37c5a5f713289db1c13e413aebaa68ce52a8b6041214c506d496b19ca062c6",
+      "se_frac_in_clusters": 0.7095645333709837,
+      "se_attached_any_frac": 0.13473446418846688,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.709342665241332,
+          "se_attached_any_frac": 0.1342503882692269
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7097964864156195,
+          "se_attached_any_frac": 0.1350370116379919
+        }
+      }
+    },
+    {
+      "step": 5207796,
+      "ordinal": 198,
+      "sha256": "20d47b55d8769e9fba30ff6df34dbb63494dc033f9b3e2096a0fb73338b81afa",
+      "se_frac_in_clusters": 0.7060448980415095,
+      "se_attached_any_frac": 0.13051896972508523,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7059037092317312,
+          "se_attached_any_frac": 0.13029710159543356
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7062365114262087,
+          "se_attached_any_frac": 0.1307710925996894
+        }
+      }
+    },
+    {
+      "step": 5234098,
+      "ordinal": 199,
+      "sha256": "c19a2664451493cf8e7ea7b619fb3aea15ea1e32d4f114ec5711c2633e625141",
+      "se_frac_in_clusters": 0.7002561568405978,
+      "se_attached_any_frac": 0.12958107263155771,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.700084713285867,
+          "se_attached_any_frac": 0.12926844026704856
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7005284495451704,
+          "se_attached_any_frac": 0.12987353516609854
+        }
+      }
+    },
+    {
+      "step": 5260400,
+      "ordinal": 200,
+      "sha256": "66254c982c9e27d0d7ac772da6e2b37ec8e6323e18dc44487dcfce709f77ce6b",
+      "se_frac_in_clusters": 0.7012646483390145,
+      "se_attached_any_frac": 0.12680772101091187,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7009621008894895,
+          "se_attached_any_frac": 0.12651525847637105
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.701476431553682,
+          "se_attached_any_frac": 0.12712035337542105
+        }
+      }
+    },
+    {
+      "step": 5286702,
+      "ordinal": 201,
+      "sha256": "3e0068b9f728aaa2586e3f95d1c4a057c6c9a5ce78b72225e87222846fc19771",
+      "se_frac_in_clusters": 0.7033219709957845,
+      "se_attached_any_frac": 0.13289900966134854,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7031303576110853,
+          "se_attached_any_frac": 0.1325258678069344
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7035841787853728,
+          "se_attached_any_frac": 0.13329232134573105
+        }
+      }
+    },
+    {
+      "step": 5313004,
+      "ordinal": 202,
+      "sha256": "90fb45660da1e3d885ee23945779e96221095e4145f98d06aebecafa5ad301d1",
+      "se_frac_in_clusters": 0.701476431553682,
+      "se_attached_any_frac": 0.12938945924685855,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7012646483390145,
+          "se_attached_any_frac": 0.12893563807257105
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7015571108735553,
+          "se_attached_any_frac": 0.12963149720647854
+        }
+      }
+    },
+    {
+      "step": 5339306,
+      "ordinal": 203,
+      "sha256": "634ad9f1cc8200ec94983ace341b8efd4a539776b8f64393c6ee8c66adeb9a85",
+      "se_frac_in_clusters": 0.7029589140563545,
+      "se_attached_any_frac": 0.1263135601766877,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.702807640331592,
+          "se_attached_any_frac": 0.1260110127271627
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7032715464208636,
+          "se_attached_any_frac": 0.12669678694608605
+        }
+      }
+    },
+    {
+      "step": 5365608,
+      "ordinal": 204,
+      "sha256": "6f6c700ab585651d03cf7f127196b57e4f88df8ce9e93a623215e93b86fbd2df",
+      "se_frac_in_clusters": 0.7065289739607495,
+      "se_attached_any_frac": 0.12827003368361606,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7062768510861454,
+          "se_attached_any_frac": 0.12783638233929687
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.706740757175417,
+          "se_attached_any_frac": 0.12859275096310938
+        }
+      }
+    },
+    {
+      "step": 5391910,
+      "ordinal": 205,
+      "sha256": "0232f305f7263592bda2fbfa0ee89fffe98c6a71b3892ef2a202ad1409aca2c5",
+      "se_frac_in_clusters": 0.702989168801307,
+      "se_attached_any_frac": 0.12808850521390105,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7027874705016237,
+          "se_attached_any_frac": 0.1277960426793602
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7031202726961012,
+          "se_attached_any_frac": 0.1283708828334577
+        }
+      }
+    },
+    {
+      "step": 5418212,
+      "ordinal": 206,
+      "sha256": "5010cee35958177c05ecb7d20d8d5d7c556f4a3752a22e6305c5e103b33af3ca",
+      "se_frac_in_clusters": 0.7068214364952904,
+      "se_attached_any_frac": 0.12943988382177937,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7065793985356703,
+          "se_attached_any_frac": 0.12915750620222272
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7070533895399261,
+          "se_attached_any_frac": 0.1296819217813994
+        }
+      }
+    },
+    {
+      "step": 5444514,
+      "ordinal": 207,
+      "sha256": "cecd1a9ca20fa2954491dd65cb9e7b4c5018f89b726061984c85e1b8da80fa21",
+      "se_frac_in_clusters": 0.703836301659977,
+      "se_attached_any_frac": 0.12896589281752355,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7036446882752778,
+          "se_attached_any_frac": 0.12860283587809354
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7040581697896287,
+          "se_attached_any_frac": 0.12925835535206437
+        }
+      }
+    },
+    {
+      "step": 5470816,
+      "ordinal": 208,
+      "sha256": "417a5856d3dcaf1c6d2f5e296ca8d438c4f2bc3d55f1fc8a45d69c4110338310",
+      "se_frac_in_clusters": 0.7042901228342645,
+      "se_attached_any_frac": 0.1310635551342302,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7039270658948346,
+          "se_attached_any_frac": 0.13072066802476856
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7044514814740112,
+          "se_attached_any_frac": 0.13135601766877106
+        }
+      }
+    },
+    {
+      "step": 5497118,
+      "ordinal": 209,
+      "sha256": "371134ceeccbea723f8dff3f9cc2ed06bc636dd82d7549a0e9903c7e46b20433",
+      "se_frac_in_clusters": 0.6975231448798886,
+      "se_attached_any_frac": 0.12788680691421772,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6972710220052845,
+          "se_attached_any_frac": 0.12741281590996187
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6978357772443978,
+          "se_attached_any_frac": 0.12814901470380605
+        }
+      }
+    },
+    {
+      "step": 5523420,
+      "ordinal": 210,
+      "sha256": "672ae6593979bb440c89597686234328a6b4d50c706a753208d47e2da9e1ea59",
+      "se_frac_in_clusters": 0.6993787692369753,
+      "se_attached_any_frac": 0.12887512858266606,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6992174105972286,
+          "se_attached_any_frac": 0.12838096774844188
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6996409770265637,
+          "se_attached_any_frac": 0.12929869501200106
+        }
+      }
+    },
+    {
+      "step": 5549722,
+      "ordinal": 211,
+      "sha256": "7b2a1bac62f05453823f34f89c0875e1f1882f4c275cccd86ec198b8ed7dbf48",
+      "se_frac_in_clusters": 0.7063676153210029,
+      "se_attached_any_frac": 0.13465378486859356,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7061054075314145,
+          "se_attached_any_frac": 0.13431089775913188
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7066399080255753,
+          "se_attached_any_frac": 0.13495633231811857
+        }
+      }
+    },
+    {
+      "step": 5576024,
+      "ordinal": 212,
+      "sha256": "ec2c95b7c7deee66ae7de5a177a1083266701c3c66b9d52b1495fb8082ea9485",
+      "se_frac_in_clusters": 0.7080921357832953,
+      "se_attached_any_frac": 0.13747756106416023,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7077895883337704,
+          "se_attached_any_frac": 0.1370943342947619
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7083442586578995,
+          "se_attached_any_frac": 0.1378809576635269
+        }
+      }
+    },
+    {
+      "step": 5602326,
+      "ordinal": 213,
+      "sha256": "4c5a3bbe079545696699f4bffa9ef9a538491c603b79dac1885e04c0c85317d7",
+      "se_frac_in_clusters": 0.7069928800500211,
+      "se_attached_any_frac": 0.13995845015026523,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.7068012666653221,
+          "se_attached_any_frac": 0.1396054781258194
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7072147481796729,
+          "se_attached_any_frac": 0.1403618467496319
+        }
+      }
+    },
+    {
+      "step": 5628628,
+      "ordinal": 214,
+      "sha256": "2061dd042e8105e407b727ebdbaa6cd590ab8aedf13fd7fea9b236277d05f038",
+      "se_frac_in_clusters": 0.7001754775207245,
+      "se_attached_any_frac": 0.13861715645737108,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6998729300711996,
+          "se_attached_any_frac": 0.13834486375279856
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.7004780249702495,
+          "se_attached_any_frac": 0.13886927933197524
+        }
+      }
+    },
+    {
+      "step": 5654930,
+      "ordinal": 215,
+      "sha256": "fd33567f06faded994e48e5136f185b62b2bfd9ecc8986baec126c50ad5118da",
+      "se_frac_in_clusters": 0.6991367312773553,
+      "se_attached_any_frac": 0.14022065793985355,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6989047782327195,
+          "se_attached_any_frac": 0.13982734625547108
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6993686843219912,
+          "se_attached_any_frac": 0.1406038847092519
+        }
+      }
+    },
+    {
+      "step": 5681232,
+      "ordinal": 216,
+      "sha256": "b9f07b3b4bd9ef384e0615de95149953ce552b89195bf9803d97bf40b755cd59",
+      "se_frac_in_clusters": 0.6922588192581537,
+      "se_attached_any_frac": 0.1402710825147744,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6920268662135178,
+          "se_attached_any_frac": 0.13982734625547108
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6925008572177737,
+          "se_attached_any_frac": 0.14056354504931523
+        }
+      }
+    },
+    {
+      "step": 5707534,
+      "ordinal": 217,
+      "sha256": "5a41f513feb229b05a590ee8cad81308baf57f7cb97f2ebefebab304886c53bf",
+      "se_frac_in_clusters": 0.6882147683495028,
+      "se_attached_any_frac": 0.1395752233808669,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6880130700498195,
+          "se_attached_any_frac": 0.13925250610137357
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6883862119042337,
+          "se_attached_any_frac": 0.1400290445551544
+        }
+      }
+    },
+    {
+      "step": 5733836,
+      "ordinal": 218,
+      "sha256": "8ffc69b7f3d38f536d9ffb4e2ca4bd3eb985b23a50b5bd49cc99fd2052f185d2",
+      "se_frac_in_clusters": 0.6788862219891486,
+      "se_attached_any_frac": 0.13817342019806772,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6787450331793703,
+          "se_attached_any_frac": 0.13787087274854273
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6791786845236895,
+          "se_attached_any_frac": 0.13850622239254523
+        }
+      }
+    },
+    {
+      "step": 5760138,
+      "ordinal": 219,
+      "sha256": "953583bce44fcc541d34f6221e6d85ed592c7ee6e368dac77ca7573524a0d736",
+      "se_frac_in_clusters": 0.6691643639444119,
+      "se_attached_any_frac": 0.1331612174509369,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6689424958147603,
+          "se_attached_any_frac": 0.13277799068153856
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6694164868190161,
+          "se_attached_any_frac": 0.1334032554105569
+        }
+      }
+    },
+    {
+      "step": 5786440,
+      "ordinal": 220,
+      "sha256": "73f213253cf3febd9fdfa76d722f0e3c908d9ff2a8e51726c319c5f2509c8df6",
+      "se_frac_in_clusters": 0.6655237096351277,
+      "se_attached_any_frac": 0.13135601766877106,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6652816716755078,
+          "se_attached_any_frac": 0.13094253615442022
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6657556626797636,
+          "se_attached_any_frac": 0.13156780088343856
+        }
+      }
+    },
+    {
+      "step": 5812742,
+      "ordinal": 221,
+      "sha256": "3771a2707131f59526bae92b485994f112954e6c7570b1ee033c0325a859f115",
+      "se_frac_in_clusters": 0.6500736198793844,
+      "se_attached_any_frac": 0.12171483894390771,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6497408176849069,
+          "se_attached_any_frac": 0.12134169708949354
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6503055729240202,
+          "se_attached_any_frac": 0.12202747130841687
+        }
+      }
+    },
+    {
+      "step": 5839044,
+      "ordinal": 222,
+      "sha256": "1518acf2ab78e516eabe33b81ab79f0a92bea3f72d4d1e117e03894d70fb6518",
+      "se_frac_in_clusters": 0.6461909276104802,
+      "se_attached_any_frac": 0.1191431856229452,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6459388047358761,
+          "se_attached_any_frac": 0.11879021359849937
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6465338147199419,
+          "se_attached_any_frac": 0.11945581798745436
+        }
+      }
+    },
+    {
+      "step": 5865346,
+      "ordinal": 223,
+      "sha256": "a95be63bae4719b833e6692a0595269579eb678b195a92e46f70db6ced719371",
+      "se_frac_in_clusters": 0.6442243691885677,
+      "se_attached_any_frac": 0.12379233143064604,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6439419915690111,
+          "se_attached_any_frac": 0.12344944432118438
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6444764920631719,
+          "se_attached_any_frac": 0.1242259827749652
+        }
+      }
+    },
+    {
+      "step": 5891648,
+      "ordinal": 224,
+      "sha256": "535737c6cfbe98a0ea23c09a88c77f9b7ff4cbc367b2379a22bc6a07f21207ca",
+      "se_frac_in_clusters": 0.6428326509207527,
+      "se_attached_any_frac": 0.1235906331309627,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6425704431311644,
+          "se_attached_any_frac": 0.12317715161661187
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6431049436253252,
+          "se_attached_any_frac": 0.12397385990036104
+        }
+      }
+    },
+    {
+      "step": 5917950,
+      "ordinal": 225,
+      "sha256": "43aee8f081d5e70b13b1fa8a10ec75b58ceadb88948384138ac00894960f5b2e",
+      "se_frac_in_clusters": 0.6300449787208294,
+      "se_attached_any_frac": 0.1168438250065552,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6296113273765103,
+          "se_attached_any_frac": 0.11640008874725186
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.630387865830291,
+          "se_attached_any_frac": 0.11718671211601686
+        }
+      }
+    },
+    {
+      "step": 5944252,
+      "ordinal": 226,
+      "sha256": "21c6fb2612e94873aa45213fe8bd3bfea5134c4aaadb3d319082cb4ca1290cae",
+      "se_frac_in_clusters": 0.6279574013191069,
+      "se_attached_any_frac": 0.11106516872062769,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6276044292946611,
+          "se_attached_any_frac": 0.11057100788640352
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6282397789386636,
+          "se_attached_any_frac": 0.11139797091510519
+        }
+      }
+    },
+    {
+      "step": 5970554,
+      "ordinal": 227,
+      "sha256": "b5c71762abc63cfe958d58cae954e1c24232b0f4f27a2388ec69ab2391f08304",
+      "se_frac_in_clusters": 0.6344520865689103,
+      "se_attached_any_frac": 0.11307206680247686,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6340386050545594,
+          "se_attached_any_frac": 0.11264850037314185
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6346537848685936,
+          "se_attached_any_frac": 0.11353597289174852
+        }
+      }
+    },
+    {
+      "step": 5996856,
+      "ordinal": 228,
+      "sha256": "62ae4c3237661705378bc3644ae6f7851928c3b9feb43104ebfae3cbc40d508c",
+      "se_frac_in_clusters": 0.6411988946933177,
+      "se_attached_any_frac": 0.11617822061760019,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6408358377538877,
+          "se_attached_any_frac": 0.11570422961334435
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6414409326529378,
+          "se_attached_any_frac": 0.1165412775570302
+        }
+      }
+    },
+    {
+      "step": 6023158,
+      "ordinal": 229,
+      "sha256": "f79411cd6a7defe8f4b43f91d5c63baf4d8e91fe7cbbda0ca379da9c9e65d9a8",
+      "se_frac_in_clusters": 0.641098045543476,
+      "se_attached_any_frac": 0.11921378002783437,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6408560075838561,
+          "se_attached_any_frac": 0.11874987393856269
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6415014421428428,
+          "se_attached_any_frac": 0.1197180257770427
+        }
+      }
+    },
+    {
+      "step": 6049460,
+      "ordinal": 230,
+      "sha256": "f6bd35d1c8adee181dd3cbf1cea76e36013c56600a0a8371d9b7492c1beaf500",
+      "se_frac_in_clusters": 0.6447588696827286,
+      "se_attached_any_frac": 0.1212307630246677,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.644486576978156,
+          "se_attached_any_frac": 0.12079711168034854
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6449807378123802,
+          "se_attached_any_frac": 0.12171483894390771
+        }
+      }
+    },
+    {
+      "step": 6075762,
+      "ordinal": 231,
+      "sha256": "e69bc8cbbd1146150fe42713709ca591935dff13e786c283f2f12f1f8f272235",
+      "se_frac_in_clusters": 0.649922346154622,
+      "se_attached_any_frac": 0.1219568769035277,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6496298836200811,
+          "se_attached_any_frac": 0.12145263115431937
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6503660824139252,
+          "se_attached_any_frac": 0.12234010367292604
+        }
+      }
+    },
+    {
+      "step": 6102064,
+      "ordinal": 232,
+      "sha256": "b02b051cc20df25416da2785f70ea2d16b8ee3d46cad29f016ae0e4980b9c1f8",
+      "se_frac_in_clusters": 0.6605518465479336,
+      "se_attached_any_frac": 0.13029710159543356,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6601383650335828,
+          "se_attached_any_frac": 0.12980294076120938
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6608443090824744,
+          "se_attached_any_frac": 0.13065007361987938
+        }
+      }
+    },
+    {
+      "step": 6128366,
+      "ordinal": 233,
+      "sha256": "baf023f34b6f678fa5a14b59aed8fbd47f6f6d7bb241023e04ad5ddc11cbd7e6",
+      "se_frac_in_clusters": 0.6598358175840577,
+      "se_attached_any_frac": 0.13120474394400855,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6596240343693902,
+          "se_attached_any_frac": 0.1308921115794994
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6600778555436778,
+          "se_attached_any_frac": 0.1315879707134069
+        }
+      }
+    },
+    {
+      "step": 6154668,
+      "ordinal": 234,
+      "sha256": "f5e437f89a0f2b1a5e85322db25daaaf04d617da434ff98be74132500d0fdee8",
+      "se_frac_in_clusters": 0.6568204280037919,
+      "se_attached_any_frac": 0.1330906230460477,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6565380503842353,
+          "se_attached_any_frac": 0.1325561225518869
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6570523810484278,
+          "se_attached_any_frac": 0.1334335101555094
+        }
+      }
+    },
+    {
+      "step": 6180970,
+      "ordinal": 235,
+      "sha256": "76eabfeaeeaa966df24a6b4f12387151cb52cead7307c01d51714f00bf28ed76",
+      "se_frac_in_clusters": 0.6580709574618286,
+      "se_attached_any_frac": 0.13634805058593355,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6578490893321769,
+          "se_attached_any_frac": 0.13604550313640856
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6582928255914803,
+          "se_attached_any_frac": 0.13665059803545856
+        }
+      }
+    },
+    {
+      "step": 6207272,
+      "ordinal": 236,
+      "sha256": "1d1c29b50ce69285d76f867d2c285df5d93a3bc71c93078565bcd3e79099ca1e",
+      "se_frac_in_clusters": 0.6634159624034369,
+      "se_attached_any_frac": 0.13583371992174106,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6631033300389277,
+          "se_attached_any_frac": 0.13551100264224772
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6635974908731519,
+          "se_attached_any_frac": 0.13608584279634522
+        }
+      }
+    },
+    {
+      "step": 6233574,
+      "ordinal": 237,
+      "sha256": "d27c2c18c910cb50b5ed3cb7b5df6549cd27a6d40717c6407436f32ad000db8d",
+      "se_frac_in_clusters": 0.6689324108997761,
+      "se_attached_any_frac": 0.1422376409366869,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.668680288025172,
+          "se_attached_any_frac": 0.1419048387422094
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6691744488593961,
+          "se_attached_any_frac": 0.1425704431311644
+        }
+      }
+    },
+    {
+      "step": 6259876,
+      "ordinal": 238,
+      "sha256": "86d115903a905b177722133714ecd215e8c3367462375287c25031c52647c56e",
+      "se_frac_in_clusters": 0.6796526755279453,
+      "se_attached_any_frac": 0.14330664192500858,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6793097884184837,
+          "se_attached_any_frac": 0.14289316041065775
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6798442889126445,
+          "se_attached_any_frac": 0.1435688497145969
+        }
+      }
+    },
+    {
+      "step": 6286178,
+      "ordinal": 239,
+      "sha256": "391e6ac7d3b730a792207694e032fe36b6c47aa9e6299ac8e9ec9b4353eeee9a",
+      "se_frac_in_clusters": 0.6753766715746586,
+      "se_attached_any_frac": 0.13868775086226023,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.675215312934912,
+          "se_attached_any_frac": 0.1383347788378144
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6755884547893262,
+          "se_attached_any_frac": 0.13899029831178522
+        }
+      }
+    },
+    {
+      "step": 6312480,
+      "ordinal": 240,
+      "sha256": "076ef816440b746263872837b05e0034916e0c6ec5d0bc70906542bd37498674",
+      "se_frac_in_clusters": 0.6739546985618912,
+      "se_attached_any_frac": 0.1389398737368644,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6736924907723028,
+          "se_attached_any_frac": 0.13858690171241855
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6742068214364952,
+          "se_attached_any_frac": 0.13917182678150022
+        }
+      }
+    },
+    {
+      "step": 6338782,
+      "ordinal": 241,
+      "sha256": "8664a3bd13e7269b83c629c29f2bad10a9e9503d810a1dd97bc7f51b118671bf",
+      "se_frac_in_clusters": 0.6754876056394845,
+      "se_attached_any_frac": 0.13789104257851106,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6753060771697694,
+          "se_attached_any_frac": 0.13746747614917607
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6756187095342786,
+          "se_attached_any_frac": 0.13813308053813106
+        }
+      }
+    },
+    {
+      "step": 6365084,
+      "ordinal": 242,
+      "sha256": "76ab3632c782b892165dc63738880fbd1bea068c101f35c03060a225941e79f7",
+      "se_frac_in_clusters": 0.6849371709796487,
+      "se_attached_any_frac": 0.14391173682405858,
+      "resolution": {
+        "lo": {
+          "se_frac_in_clusters": 0.6846951330200286,
+          "se_attached_any_frac": 0.14358901954456524
+        },
+        "hi": {
+          "se_frac_in_clusters": 0.6852699731741262,
+          "se_attached_any_frac": 0.1441436898686944
+        }
+      }
+    }
+  ],
+  "mean_fraction": {
+    "se_frac_in_clusters": 0.6820457250045381,
+    "se_attached_any_frac": 0.12541005264325622
+  },
+  "mean_coordinate_precision": {
+    "lo": {
+      "se_frac_in_clusters": 0.6818076201617619,
+      "se_attached_any_frac": 0.12505697976966054
+    },
+    "hi": {
+      "se_frac_in_clusters": 0.682284031545614,
+      "se_attached_any_frac": 0.12570594404889165
+    }
+  }
+}
