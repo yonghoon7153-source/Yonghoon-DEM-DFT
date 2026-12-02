@@ -1,8 +1,9 @@
 {
   "rule_ref": "docs/reviews/suyoung_u6c_force_rule_20261122/rule.json",
-  "note": "Deduplicated native displacement union, piecewise-linear L_inf on monotone loading branch. Cross-size Phi pairs are descriptive references outside rule.json.",
+  "note": "Deduplicated native displacement union, piecewise-linear L_inf on monotone loading branch. Per rule.json item 4, truncated or cross-size pairs are reported strictly as descriptive ratios (NOT formal J-M1 PASS/FAIL).",
   "pairs": {
     "71_7x7_m20_vs_55_2x2_m26_ref_outside_rule_Phi_078_095": {
+      "metric_role": "descriptive_ratio_outside_rule_cross_size_and_mesh",
       "x_axis": "phi",
       "support_min": 0.78,
       "support_max": 0.95,
@@ -10,12 +11,12 @@
       "max_abs_diff_MPa": 0.023608,
       "max_abs_fine_MPa": 0.511972,
       "rel_err_pct": 4.6112,
-      "pass_5pct_rule_J_M1": true,
       "worst_x": 0.903789,
       "worst_coarse_MPa": 0.366133,
       "worst_fine_MPa": 0.389741
     },
     "71_7x7_m20_vs_55_2x2_m26_ref_outside_rule_Phi_078_084": {
+      "metric_role": "descriptive_ratio_outside_rule_cross_size_and_mesh",
       "x_axis": "phi",
       "support_min": 0.78,
       "support_max": 0.84,
@@ -23,12 +24,12 @@
       "max_abs_diff_MPa": 0.013272,
       "max_abs_fine_MPa": 0.229233,
       "rel_err_pct": 5.7896,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.818038,
       "worst_coarse_MPa": 0.141172,
       "worst_fine_MPa": 0.154444
     },
     "71_7x7_m20_vs_66_7x7_m20_dt_history_repro": {
+      "metric_role": "descriptive_ratio_truncated_support",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.08698,
@@ -36,12 +37,12 @@
       "max_abs_diff_MPa": 0.003525,
       "max_abs_fine_MPa": 0.341979,
       "rel_err_pct": 1.0309,
-      "pass_5pct_rule_J_M1": true,
       "worst_x": 0.055055,
       "worst_coarse_MPa": 0.237322,
       "worst_fine_MPa": 0.240847
     },
     "71_7x7_m20_vs_72_7x7_m26_c1e6_full_0_27p805mm": {
+      "metric_role": "descriptive_ratio_truncated_pair_rule4",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.027805,
@@ -49,12 +50,12 @@
       "max_abs_diff_MPa": 0.011274,
       "max_abs_fine_MPa": 0.138812,
       "rel_err_pct": 8.1218,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.027805,
       "worst_coarse_MPa": 0.129184,
       "worst_fine_MPa": 0.11791
     },
     "71_7x7_m20_vs_72_7x7_m26_c1e6_sub_0_27p132mm": {
+      "metric_role": "descriptive_ratio_diagnostic_window_rule4",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.027132,
@@ -62,12 +63,12 @@
       "max_abs_diff_MPa": 0.009567,
       "max_abs_fine_MPa": 0.124819,
       "rel_err_pct": 7.6644,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.022414,
       "worst_coarse_MPa": 0.106772,
       "worst_fine_MPa": 0.097205
     },
-    "71_7x7_m20_vs_72_7x7_m26_c1e6_sub_0_22mm": {
+    "71_7x7_m20_vs_72_7x7_m26_c1e6_sub_0_21p879mm": {
+      "metric_role": "descriptive_ratio_diagnostic_window_rule4",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.021879,
@@ -75,12 +76,13 @@
       "max_abs_diff_MPa": 0.008305,
       "max_abs_fine_MPa": 0.095655,
       "rel_err_pct": 8.6824,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.021879,
       "worst_coarse_MPa": 0.10396,
       "worst_fine_MPa": 0.095655
     },
     "71_7x7_m20_vs_73_7x7_m26_c1e5_nl35": {
+      "metric_role": "descriptive_ratio_truncated_pair_rule4",
+      "note": "Dominated by penultimate non-equilibrated row (P_floor=0.17439 MPa, TB=41.4%).",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.023638,
@@ -88,12 +90,12 @@
       "max_abs_diff_MPa": 0.061349,
       "max_abs_fine_MPa": 0.174386,
       "rel_err_pct": 35.18,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.023638,
       "worst_coarse_MPa": 0.113037,
       "worst_fine_MPa": 0.174386
     },
     "71_7x7_m20_vs_74_7x7_m26_hht30_trim1": {
+      "metric_role": "descriptive_ratio_truncated_pair_rule4",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.022329,
@@ -101,12 +103,13 @@
       "max_abs_diff_MPa": 0.013967,
       "max_abs_fine_MPa": 0.099345,
       "rel_err_pct": 14.0589,
-      "pass_5pct_rule_J_M1": false,
       "worst_x": 0.022221,
       "worst_coarse_MPa": 0.105753,
       "worst_fine_MPa": 0.091786
     },
     "74_7x7_m26_hht30_nl35_vs_72_7x7_m26_hht05_nl22": {
+      "metric_role": "descriptive_ratio_truncated_pair_rule4",
+      "note": "Simultaneous HHT and nl_max_its change; swapping denominator to #72 gives 4.97%.",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.022329,
@@ -114,7 +117,7 @@
       "max_abs_diff_MPa": 0.004933,
       "max_abs_fine_MPa": 0.097045,
       "rel_err_pct": 5.0835,
-      "pass_5pct_rule_J_M1": false,
+      "rel_err_pct_denom_72": 4.97,
       "worst_x": 0.022221,
       "worst_coarse_MPa": 0.091786,
       "worst_fine_MPa": 0.096719

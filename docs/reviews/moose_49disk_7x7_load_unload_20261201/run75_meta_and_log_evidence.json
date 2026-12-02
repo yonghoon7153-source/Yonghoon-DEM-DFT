@@ -65,6 +65,17 @@
       "checkpoint": false,
       "unload_disp_m": 0.0
     },
+    "solver_log_last_converged_steps": [
+      "Time Step 33, time = 0.355572, dt = 1e-07",
+      "Time Step 34, time = 0.355572, dt = 1.5e-07",
+      "Time Step 35, time = 0.355572, dt = 1e-07 (failed at dtmin)"
+    ],
+    "disks_i_quasi_static_verification": {
+      "time_integrator": "ImplicitEuler",
+      "inertial_force_kernels_present": false,
+      "hht_newmark_in_disks_i": false,
+      "note": "hht_alpha/newmark_beta/newmark_gamma in meta.json are unused CLI-default metadata fields when quasi_static=true; verified directly in disks.i (SHA256 acc2dafc...)."
+    },
     "solver_log_tail_30": [
       "*** ERROR ***",
       "<agy 작업 폴더>/suyoung_moose_49disk_m26_qs_dt05mm_trim1_20261202/disks.i:612.3:",
@@ -107,6 +118,6 @@
       "c_tangential": 100000.0,
       "nl_max_its": 35
     },
-    "load_phase_note": "Rows 1..223 (load phase through Phi_m=0.95) are inherited directly from #71 checkpoint out_cp/0222."
+    "load_phase_note": "Rows 1..223 (213 loading rows through Phi_m=0.95 + 10 unloading rows) are inherited directly from #71 checkpoint out_cp/0222."
   }
 }
