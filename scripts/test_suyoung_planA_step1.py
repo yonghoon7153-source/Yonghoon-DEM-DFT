@@ -252,9 +252,14 @@ class TestStepA1UnitAndWiring(unittest.TestCase):
             self.assertFalse(m_bad["u4_pass"])
 
     def test_u7_evaluator_all_decision_codes(self):
-        def arm(min_fn, s_rel, max_tex=0.0):
-            return dict(status="COMPLETE", min_f_pair_n_MPa=min_fn, max_tension_MPa=max(0.0, -min_fn),
-                        s_rel=s_rel, max_coulomb_excess_MPa=max_tex)
+        def arm(min_fn, s_rel, max_tex=0.0, verified=True):
+            d = dict(
+                status="COMPLETE", min_f_pair_n_MPa=min_fn, max_tension_MPa=max(0.0, -min_fn),
+                s_rel=s_rel, max_coulomb_excess_MPa=max_tex,
+            )
+            if verified:
+                d.update(u7_trace_valid=True, n_load=10, n_push=10, steps_done=20, steps_scheduled=20)
+            return d
         # PASS via tensile difference
         ev = s1.evaluate_u7_results({
             ("F2", 12): arm(0.0, 0.030), ("F2", 16): arm(-0.002, 0.033),
@@ -298,24 +303,49 @@ class TestStepA1UnitAndWiring(unittest.TestCase):
         })
         self.assertEqual(ev_nan["decision"], "TECHNICAL_INCOMPLETE")
 
+        # NSQ-SU-04 (all-path closure): legacy scalar-only dict WITHOUT trace_bytes or u7_trace_valid=True -> TECHNICAL_INCOMPLETE!
+        ev_legacy = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, 0.030, verified=False), ("F2", 16): arm(0.0, 0.031, verified=False),
+            ("C2", 12): arm(-0.12, None, verified=False), ("C2", 16): arm(-0.12, None, verified=False),
+        })
+        self.assertEqual(ev_legacy["decision"], "TECHNICAL_INCOMPLETE")
+
         # NSQ-SU-04 residual: C2 trace containing [0.010, NaN] must return TECHNICAL_INCOMPLETE, NOT U7_PASS!
         hdr = "step,phase,push_disp,f_pair_n_MPa,p_band_MPa\n"
         c2_nan_trace = (hdr + "1,PUSH,0.010,0.010,0.010\n2,PUSH,0.020,nan,nan\n").encode("ascii")
-        c2_nan_arm = dict(arm(-0.12, None), n_load=0, n_push=2, steps_done=2, trace_bytes=c2_nan_trace)
+        c2_nan_arm = dict(arm(-0.12, None, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=c2_nan_trace)
         ev_c2_nan = s1.evaluate_u7_results({
             ("F2", 12): arm(0.0, 0.030), ("F2", 16): arm(0.0, 0.031),
             ("C2", 12): c2_nan_arm, ("C2", 16): arm(-0.12, None),
         })
         self.assertEqual(ev_c2_nan["decision"], "TECHNICAL_INCOMPLETE")
 
-        # NSQ-SU-04 residual: truncated 1-row F2/16 trace must return TECHNICAL_INCOMPLETE, NOT U7_PASS!
+        # NSQ-SU-04 residual: truncated 1-row F2/16 trace must return TECHNICAL_INCOMPLETE (and _compute returns None)!
         f2_trunc_trace = (hdr + "1,PUSH,0.045,0.001,0.001\n").encode("ascii")
-        f2_trunc_arm = dict(arm(0.0, 0.045), n_load=0, n_push=10, steps_done=1, trace_bytes=f2_trunc_trace)
+        self.assertIsNone(s1._compute_u7_s_rel_from_bytes(f2_trunc_trace, "F2"))
+        f2_trunc_arm = dict(arm(0.0, 0.045, verified=False), n_load=0, n_push=10, steps_done=1, trace_bytes=f2_trunc_trace)
         ev_f2_trunc = s1.evaluate_u7_results({
             ("F2", 12): arm(0.0, 0.044), ("F2", 16): f2_trunc_arm,
             ("C2", 12): arm(-0.12, None), ("C2", 16): arm(-0.12, None),
         })
         self.assertEqual(ev_f2_trunc["decision"], "TECHNICAL_INCOMPLETE")
+
+        # SU13-G01: renamed `step` header or tampered force cell mismatching summary -> TECHNICAL_INCOMPLETE!
+        bad_hdr_trace = ("idx,phase,push_disp,f_pair_n_MPa,p_band_MPa\n1,PUSH,0.01,0.05,0.05\n2,PUSH,0.03,0.001,0.001\n").encode("ascii")
+        ev_bad_hdr = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, 0.030),
+            ("F2", 16): dict(arm(0.0, 0.030, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=bad_hdr_trace),
+            ("C2", 12): arm(-0.12, None), ("C2", 16): arm(-0.12, None),
+        })
+        self.assertEqual(ev_bad_hdr["decision"], "TECHNICAL_INCOMPLETE")
+
+        tampered_fn_trace = (hdr + "1,PUSH,0.01,-1.0,-1.0\n2,PUSH,0.03,0.001,0.001\n").encode("ascii")
+        ev_tamper = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, 0.030),
+            ("F2", 16): dict(arm(0.0, 0.030, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=tampered_fn_trace),
+            ("C2", 12): arm(-0.12, None), ("C2", 16): arm(-0.12, None),
+        })
+        self.assertEqual(ev_tamper["decision"], "TECHNICAL_INCOMPLETE")
 
     def test_u7_s_rel_guards_sustained_tension_and_nan(self):
         # P3-S5-01 (CE-S4): sustained negative tension must NOT trigger false release

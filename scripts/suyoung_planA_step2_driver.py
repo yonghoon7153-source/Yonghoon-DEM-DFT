@@ -1066,58 +1066,61 @@ def _is_finite_number(val):
 
 
 def _inspect_u7a_trace_bytes(raw_csv_bytes, expected_n_push=None, expected_n_load=None):
-    """Inspect a U7(a) trace: suffix-max on |f_am_se_n_MPa|, continuity, and finiteness guards."""
-    try:
-        rows = list(csv.DictReader(io.StringIO(raw_csv_bytes.decode("ascii"), newline="")))
-    except Exception as exc:
-        return dict(valid=False, reason=f"decode_error:{exc}", s_rel=None, push_rows=0)
-    push_rows = [r for r in rows if r.get("phase") == "PUSH"]
-    if not push_rows:
-        return dict(valid=False, reason="empty_push_rows", s_rel=None, push_rows=0)
-    if expected_n_push is not None and len(push_rows) != int(expected_n_push):
+    """Inspect a U7(a) trace: required step column, continuity, finiteness, and force summary (SU13-G01)."""
+    def _bad(reason, push_rows=0):
         return dict(
-            valid=False,
-            reason=f"push_row_count_mismatch:{len(push_rows)}!={int(expected_n_push)}",
-            s_rel=None,
-            push_rows=len(push_rows),
+            valid=False, reason=reason, s_rel=None, push_rows=push_rows,
+            min_f_n=None, max_tension=None, max_coulomb_excess=None,
         )
-    if "step" in push_rows[0]:
-        try:
-            steps = [int(r["step"]) for r in push_rows]
-        except (TypeError, ValueError):
-            return dict(valid=False, reason="non_integer_push_step", s_rel=None, push_rows=len(push_rows))
-        if expected_n_load is not None and steps[0] != int(expected_n_load) + 1:
-            return dict(
-                valid=False,
-                reason=f"push_start_step_mismatch:{steps[0]}!={int(expected_n_load) + 1}",
-                s_rel=None,
-                push_rows=len(push_rows),
-            )
-        for i in range(1, len(steps)):
-            if steps[i] != steps[i - 1] + 1:
-                return dict(
-                    valid=False,
-                    reason=f"non_contiguous_push_step:{steps[i - 1]}->{steps[i]}",
-                    s_rel=None,
-                    push_rows=len(push_rows),
-                )
+
+    try:
+        reader = csv.DictReader(io.StringIO(raw_csv_bytes.decode("ascii"), newline=""))
+        fieldnames = reader.fieldnames or []
+        rows = list(reader)
+    except Exception as exc:
+        return _bad(f"decode_error:{exc}")
+    for req_col in ("step", "phase", "push_disp", "f_am_se_n_MPa"):
+        if req_col not in fieldnames:
+            return _bad(f"missing_required_column:{req_col}")
+    push_rows = [r for r in rows if r.get("phase") == "PUSH"]
+    if len(push_rows) < 2:
+        return _bad(f"insufficient_push_rows:{len(push_rows)}", push_rows=len(push_rows))
+    if expected_n_push is not None and len(push_rows) != int(expected_n_push):
+        return _bad(f"push_row_count_mismatch:{len(push_rows)}!={int(expected_n_push)}", push_rows=len(push_rows))
+    try:
+        steps = [int(r["step"]) for r in push_rows]
+    except (TypeError, ValueError):
+        return _bad("non_integer_push_step", push_rows=len(push_rows))
+    if expected_n_load is not None and steps[0] != int(expected_n_load) + 1:
+        return _bad(f"push_start_step_mismatch:{steps[0]}!={int(expected_n_load) + 1}", push_rows=len(push_rows))
+    for i in range(1, len(steps)):
+        if steps[i] != steps[i - 1] + 1:
+            return _bad(f"non_contiguous_push_step:{steps[i - 1]}->{steps[i]}", push_rows=len(push_rows))
+
+    has_exc = "f_am_se_coulomb_excess_MPa" in fieldnames
     vals = []
     disps = []
+    excs = []
     for r in push_rows:
-        if "f_am_se_n_MPa" not in r or "push_disp" not in r:
-            return dict(valid=False, reason="missing_required_column", s_rel=None, push_rows=len(push_rows))
         try:
             v = float(r["f_am_se_n_MPa"])
             d = float(r["push_disp"])
+            ex = float(r["f_am_se_coulomb_excess_MPa"]) if has_exc else None
         except (TypeError, ValueError):
-            return dict(valid=False, reason="unparseable_numeric", s_rel=None, push_rows=len(push_rows))
-        if (not math.isfinite(v)) or (not math.isfinite(d)):
-            return dict(valid=False, reason="non_finite_push_value", s_rel=None, push_rows=len(push_rows))
+            return _bad("unparseable_numeric", push_rows=len(push_rows))
+        if (not math.isfinite(v)) or (not math.isfinite(d)) or (has_exc and not math.isfinite(ex)):
+            return _bad("non_finite_push_value", push_rows=len(push_rows))
         vals.append(v)
         disps.append(d)
+        if has_exc:
+            excs.append(ex)
     for i in range(1, len(disps)):
         if disps[i] < disps[i - 1] - 1e-12:
-            return dict(valid=False, reason="non_monotonic_push_disp", s_rel=None, push_rows=len(push_rows))
+            return _bad("non_monotonic_push_disp", push_rows=len(push_rows))
+
+    min_fn = min(vals)
+    max_tens = max(0.0, -min_fn)
+    max_exc = max(excs) if has_exc else None
 
     n = len(vals)
     smax = [0.0] * n
@@ -1125,10 +1128,15 @@ def _inspect_u7a_trace_bytes(raw_csv_bytes, expected_n_push=None, expected_n_loa
     for i in range(n - 1, -1, -1):
         cur = max(cur, abs(vals[i]))
         smax[i] = cur
+    s_rel = None
     for i in range(n):
         if smax[i] <= THETA_MPA:
-            return dict(valid=True, reason=None, s_rel=disps[i], push_rows=n)
-    return dict(valid=True, reason=None, s_rel=None, push_rows=n)
+            s_rel = disps[i]
+            break
+    return dict(
+        valid=True, reason=None, s_rel=s_rel, push_rows=n,
+        min_f_n=min_fn, max_tension=max_tens, max_coulomb_excess=max_exc,
+    )
 
 
 def evaluate_u7a_results(arms_by_key, d_disk=0.1):
@@ -1154,7 +1162,17 @@ def evaluate_u7a_results(arms_by_key, d_disk=0.1):
             if not tp.is_file():
                 return dict(base, decision="TECHNICAL_INCOMPLETE", missing_trace=dict(arm=list(k)))
             trace_bytes = tp.read_bytes()
+        if trace_bytes is None and arm.get("u7a_trace_valid") is not True:
+            return dict(base, decision="TECHNICAL_INCOMPLETE",
+                        unverified_trace=dict(arm=list(k), reason="missing_trace_or_u7a_trace_valid_flag"))
+        for fld in ("min_f_am_se_n_MPa", "max_tension_MPa", "max_coulomb_excess_MPa"):
+            if not _is_finite_number(arm.get(fld)):
+                return dict(base, decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(k), field=fld))
+        if arm.get("s_rel") is not None and not _is_finite_number(arm.get("s_rel")):
+            return dict(base, decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(k), field="s_rel"))
         if trace_bytes is not None:
+            if arm.get("trace_sha256") is not None and driver.sha(trace_bytes) != arm["trace_sha256"]:
+                return dict(base, decision="TECHNICAL_INCOMPLETE", trace_sha256_mismatch=dict(arm=list(k)))
             tinfo = _inspect_u7a_trace_bytes(
                 trace_bytes, expected_n_push=arm.get("n_push"), expected_n_load=arm.get("n_load")
             )
@@ -1169,11 +1187,12 @@ def evaluate_u7a_results(arms_by_key, d_disk=0.1):
                 ):
                     return dict(base, decision="TECHNICAL_INCOMPLETE",
                                 s_rel_trace_mismatch=dict(arm=list(k), trace_s_rel=tinfo["s_rel"], arm_s_rel=arm.get("s_rel")))
-        for fld in ("min_f_am_se_n_MPa", "max_tension_MPa", "max_coulomb_excess_MPa"):
-            if not _is_finite_number(arm.get(fld)):
-                return dict(base, decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(k), field=fld))
-        if arm.get("s_rel") is not None and not _is_finite_number(arm.get("s_rel")):
-            return dict(base, decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(k), field="s_rel"))
+            if abs(tinfo["min_f_n"] - arm["min_f_am_se_n_MPa"]) > 1e-9 or abs(tinfo["max_tension"] - arm["max_tension_MPa"]) > 1e-9:
+                return dict(base, decision="TECHNICAL_INCOMPLETE",
+                            force_trace_mismatch=dict(arm=list(k), trace_min_fn=tinfo["min_f_n"], arm_min_fn=arm["min_f_am_se_n_MPa"]))
+            if tinfo["max_coulomb_excess"] is not None and abs(tinfo["max_coulomb_excess"] - arm["max_coulomb_excess_MPa"]) > 1e-9:
+                return dict(base, decision="TECHNICAL_INCOMPLETE",
+                            coulomb_trace_mismatch=dict(arm=list(k), trace_exc=tinfo["max_coulomb_excess"], arm_exc=arm["max_coulomb_excess_MPa"]))
     if a12["min_f_am_se_n_MPa"] < -THETA_MPA or a16["min_f_am_se_n_MPa"] < -THETA_MPA:
         return dict(base, decision="U7A_FAIL_TENSION")
     if a12["s_rel"] is None or a16["s_rel"] is None:
@@ -1333,16 +1352,18 @@ def run_3b_arm(
             if o10_at_086 is None and st["phi_m"] >= 0.86:
                 o10_at_086 = o10
             if max_steps_override is None and len(p_bot_hist) >= 25:
-                if p_bot_smooth >= p_target:
+                # SU13-04: check safety pressure cap BEFORE target arrival so p >= p_cap sets hit_cap=True
+                stop_kind = check_3b_load_stop(p_bot_smooth, p_target, p_cap)
+                if stop_kind == "CAP":
+                    hit_cap = True
+                    k_u, h_u, p_u = k, height, p_bot_smooth
+                    break
+                if stop_kind == "TARGET":
                     phi_m_at_target = st["phi_m"]
                     phi_d_at_target = st["phi_d"]
                     am_share_at_target = am_share
                     o10_at_target = o10
                     theta_am_at_target = mean_th
-                    k_u, h_u, p_u = k, height, p_bot_smooth
-                    break
-                if p_bot_smooth >= p_cap:
-                    hit_cap = True
                     k_u, h_u, p_u = k, height, p_bot_smooth
                     break
 
@@ -1464,9 +1485,18 @@ def run_3b_arm(
     return res
 
 
+def check_3b_load_stop(p_bot_smooth, p_target, p_cap):
+    """Evaluate 3b loading stop condition: check cap BEFORE target (SU13-04)."""
+    if p_bot_smooth >= p_cap:
+        return "CAP"
+    if p_bot_smooth >= p_target:
+        return "TARGET"
+    return None
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="Slim Plan A Step A-2 driver (Stage 3b moving rigid AM + SE + U7(a))")
-    sub = p.add_subparsers(dest="mode", required=True)
+    sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("CHECK_ONLY", help="Verify pinned sources and packing generator (0 MPM steps)")
     u7a = sub.add_parser("RUN_U7A", help="Run U7(a) rigid-AM + plastic-SE lateral push-off")
     u7a.add_argument("--mode", required=True, choices=("A_PRIME_0", "BILATERAL_AM"))
@@ -1485,7 +1515,7 @@ def main(argv=None):
 
     args = p.parse_args(argv)
     engine = load_engine(REPO)
-    if args.mode == "CHECK_ONLY":
+    if args.command == "CHECK_ONLY":
         pk1 = generate_loose_polydisperse_packing(64, 1.0, 0.70, seed=101)
         pk02 = generate_loose_polydisperse_packing(64, 0.20, 0.70, seed=101)
         print(json.dumps(dict(
@@ -1495,11 +1525,11 @@ def main(argv=None):
             mpm_steps=0,
         ), indent=2))
         return 0
-    if args.mode == "RUN_U7A":
+    if args.command == "RUN_U7A":
         res = run_u7a_arm(engine, mode=args.mode, cells=args.cells, out=args.out)
         print(f"U7A_DONE mode={args.mode} cells={args.cells} s_rel={res['s_rel']} min_fn={res['min_f_am_se_n_MPa']} exc={res['max_coulomb_excess_MPa']} wall={res['elapsed_s']:.1f}s")
         return 0 if res["status"] == "COMPLETE" else 3
-    if args.mode == "RUN_3B":
+    if args.command == "RUN_3B":
         res = run_3b_arm(
             engine, kappa_target=args.kappa, contact=args.contact, mu=args.mu,
             cells_min_d=args.cells, n_disks=args.n_disks, seed=args.seed,

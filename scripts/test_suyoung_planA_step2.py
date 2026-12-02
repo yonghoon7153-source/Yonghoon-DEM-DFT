@@ -269,9 +269,12 @@ class TestStepA2UnitAndWiring(unittest.TestCase):
         self.assertTrue(info_ok["valid"])
         self.assertAlmostEqual(info_ok["s_rel"], 0.02, places=12)
 
-        def arm(min_fn, s_rel, exc=0.0):
-            return dict(status="COMPLETE", min_f_am_se_n_MPa=min_fn, max_tension_MPa=max(0.0, -min_fn),
-                        max_coulomb_excess_MPa=exc, s_rel=s_rel)
+        def arm(min_fn, s_rel, exc=0.0, verified=True):
+            d = dict(status="COMPLETE", min_f_am_se_n_MPa=min_fn, max_tension_MPa=max(0.0, -min_fn),
+                     max_coulomb_excess_MPa=exc, s_rel=s_rel)
+            if verified:
+                d.update(u7a_trace_valid=True, n_load=10, n_push=10, steps_done=20)
+            return d
 
         ev_pass = s2.evaluate_u7a_results({
             ("A_PRIME_0", 12): arm(0.0, 0.0195), ("A_PRIME_0", 16): arm(0.0, 0.0197),
@@ -280,6 +283,13 @@ class TestStepA2UnitAndWiring(unittest.TestCase):
         self.assertEqual(ev_pass["decision"], "U7A_PASS")
         self.assertEqual(ev_pass["label"], "DEVELOPMENT_DATA_ONLY")
         self.assertFalse(ev_pass["physics_result"])
+
+        # Legacy unverified scalar-only dict -> TECHNICAL_INCOMPLETE
+        ev_leg = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, 0.0195, verified=False), ("A_PRIME_0", 16): arm(0.0, 0.0197, verified=False),
+            ("BILATERAL_AM", 12): arm(-0.08, None, 0.40, verified=False), ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30, verified=False),
+        })
+        self.assertEqual(ev_leg["decision"], "TECHNICAL_INCOMPLETE")
 
         # NaN s_rel or invalid trace -> TECHNICAL_INCOMPLETE
         ev_nan = s2.evaluate_u7a_results({
@@ -290,10 +300,52 @@ class TestStepA2UnitAndWiring(unittest.TestCase):
 
         ev_bad_tr = s2.evaluate_u7a_results({
             ("A_PRIME_0", 12): arm(0.0, 0.0195), ("A_PRIME_0", 16): arm(0.0, 0.0197),
-            ("BILATERAL_AM", 12): dict(arm(-0.08, None, 0.40), n_load=0, n_push=2, steps_done=2, trace_bytes=nan_csv),
+            ("BILATERAL_AM", 12): dict(arm(-0.08, None, 0.40, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=nan_csv),
             ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
         })
         self.assertEqual(ev_bad_tr["decision"], "TECHNICAL_INCOMPLETE")
+
+        # SU13-G01: missing step column or tampered force cell (-1.0 MPa) -> TECHNICAL_INCOMPLETE
+        no_step = ("idx,phase,push_disp,f_am_se_n_MPa\n1,PUSH,0.01,0.05\n2,PUSH,0.0197,0.001\n").encode("ascii")
+        ev_nostep = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, 0.0195),
+            ("A_PRIME_0", 16): dict(arm(0.0, 0.0197, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=no_step),
+            ("BILATERAL_AM", 12): arm(-0.08, None, 0.40), ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
+        })
+        self.assertEqual(ev_nostep["decision"], "TECHNICAL_INCOMPLETE")
+
+        tamper_fn = (hdr + "1,PUSH,0.01,-1.0\n2,PUSH,0.0197,0.001\n").encode("ascii")
+        ev_tamp = s2.evaluate_u7a_results({
+            ("A_PRIME_0", 12): arm(0.0, 0.0195),
+            ("A_PRIME_0", 16): dict(arm(0.0, 0.0197, verified=False), n_load=0, n_push=2, steps_done=2, trace_bytes=tamper_fn),
+            ("BILATERAL_AM", 12): arm(-0.08, None, 0.40), ("BILATERAL_AM", 16): arm(-0.06, 0.099, 0.30),
+        })
+        self.assertEqual(ev_tamp["decision"], "TECHNICAL_INCOMPLETE")
+
+    def test_su13_04_cap_checked_before_target_and_su13_g02_cli_u7a_dispatch(self):
+        # SU13-04: p_bot_smooth >= p_cap (0.50) must return CAP, not TARGET (0.40)
+        self.assertEqual(s2.check_3b_load_stop(0.51, 0.40, 0.50), "CAP")
+        self.assertEqual(s2.check_3b_load_stop(0.50, 0.25, 0.50), "CAP")
+        self.assertEqual(s2.check_3b_load_stop(0.41, 0.40, 0.50), "TARGET")
+        self.assertIsNone(s2.check_3b_load_stop(0.39, 0.40, 0.50))
+
+        # SU13-G02: RUN_U7A CLI dispatches both A_PRIME_0 and BILATERAL_AM without argparse dest collision
+        calls = []
+        orig_load = s2.load_engine
+        orig_run = s2.run_u7a_arm
+        try:
+            s2.load_engine = lambda _root: "STUB_ENGINE"
+            def stub_run(_eng, mode, cells, out):
+                calls.append((mode, cells, str(out)))
+                return dict(status="COMPLETE", s_rel=0.02, min_f_am_se_n_MPa=0.0, max_coulomb_excess_MPa=0.0, elapsed_s=0.1)
+            s2.run_u7a_arm = stub_run
+            for m in ("A_PRIME_0", "BILATERAL_AM"):
+                rc = s2.main(["RUN_U7A", "--mode", m, "--cells", "12", "--out", f"/tmp/u7a_{m}"])
+                self.assertEqual(rc, 0)
+        finally:
+            s2.load_engine = orig_load
+            s2.run_u7a_arm = orig_run
+        self.assertEqual([c[0] for c in calls], ["A_PRIME_0", "BILATERAL_AM"])
 
     def test_end_to_end_smoke_u7a_and_3b_kappa1_and_kappa02(self):
         with tempfile.TemporaryDirectory() as td:
