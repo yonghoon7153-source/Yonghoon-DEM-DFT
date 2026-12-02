@@ -1,0 +1,293 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "full_reg2_ladder_complete": false,
+  "not_physical_pellet_springback": true,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "decision": "SLIM_A1A_SF_SEPARATED",
+  "u4_pass_all": true,
+  "q13_loading_identity_ok": true,
+  "q13_loading_check": {
+    "F2_16": {
+      "0.84": {
+        "ref_MPa": 0.30963929860635087,
+        "got_MPa": 0.30963929832452536,
+        "rel_diff": 9.101735750081027e-10
+      },
+      "0.90": {
+        "ref_MPa": 0.48705768876608674,
+        "got_MPa": 0.48705768722575826,
+        "rel_diff": 3.1625175239138027e-09
+      },
+      "0.95": {
+        "ref_MPa": 0.6944581165092508,
+        "got_MPa": 0.6944581156561365,
+        "rel_diff": 1.2284604883357672e-09
+      }
+    },
+    "F2_24": {
+      "0.84": {
+        "ref_MPa": 0.26455859734663045,
+        "got_MPa": 0.26455859732289244,
+        "rel_diff": 8.972685746937114e-11
+      },
+      "0.90": {
+        "ref_MPa": 0.4489796469845586,
+        "got_MPa": 0.44897964697176496,
+        "rel_diff": 2.8494955417673962e-11
+      },
+      "0.95": {
+        "ref_MPa": 0.642208799288277,
+        "got_MPa": 0.6422087982631063,
+        "rel_diff": 1.596319962018432e-09
+      }
+    },
+    "S_16": {
+      "0.84": {
+        "ref_MPa": 0.3248103403624505,
+        "got_MPa": 0.3248103398294483,
+        "rel_diff": 1.6409643773610076e-09
+      },
+      "0.90": {
+        "ref_MPa": 0.4922677413464982,
+        "got_MPa": 0.4922677393922529,
+        "rel_diff": 3.969882966081715e-09
+      },
+      "0.95": {
+        "ref_MPa": 0.7062805121188245,
+        "got_MPa": 0.7062805108985862,
+        "rel_diff": 1.7276963229827048e-09
+      }
+    },
+    "S_24": {
+      "0.84": {
+        "ref_MPa": 0.2747422086016012,
+        "got_MPa": 0.2747422085603333,
+        "rel_diff": 1.5020581735068813e-10
+      },
+      "0.90": {
+        "ref_MPa": 0.45292663855032783,
+        "got_MPa": 0.4529266389669595,
+        "rel_diff": 9.198656871649193e-10
+      },
+      "0.95": {
+        "ref_MPa": 0.6496925237679237,
+        "got_MPa": 0.6496925225226775,
+        "rel_diff": 1.9166701076294592e-09
+      }
+    }
+  },
+  "same_grid_ratios": {
+    "16": {
+      "e_S": 0.030057795636633244,
+      "e_F2": 0.0376791771952103,
+      "S_over_F2": 0.7977296181630561,
+      "e_C1": 0.05124990252145212,
+      "F2_over_C1": 0.7352048558421862,
+      "e_C2": 0.030057795636633244,
+      "F2_over_C2": 1.2535575679172035
+    },
+    "24": {
+      "e_S": 0.03159939894159569,
+      "e_F2": 0.038961358990334816,
+      "S_over_F2": 0.8110445775116465,
+      "e_C1": 0.05057459174327561,
+      "F2_over_C1": 0.7703741670937979,
+      "e_C2": 0.03159939894159569,
+      "F2_over_C2": 1.2329778506972882
+    }
+  },
+  "drift_16_24_ln": {
+    "S": 0.050016050055153714,
+    "F2": 0.0334627470235103,
+    "C1": 0.013264405278037492,
+    "C2": 0.050016050055153714
+  },
+  "arms": {
+    "C1_16": {
+      "status": "COMPLETE",
+      "contact": "C1",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.5101057407606582,
+      "h_sep": 0.6062600782987725,
+      "h_sep_step": 6924,
+      "e_springback": 0.05124990252145212,
+      "m2_secant_MPa": 131.82686602063768,
+      "m3_final_bottom_MPa": 0.006899953445885661,
+      "m3_open_pairs": 21,
+      "m3_active_pairs": 37,
+      "m3_undetermined_multi_pairs": 60,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": 0.00018478050262581096,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.30628228706050764,
+        "0.90": 0.3130781158358602,
+        "0.95": 0.5099398362965897
+      }
+    },
+    "C1_24": {
+      "status": "COMPLETE",
+      "contact": "C1",
+      "cells": 24,
+      "h_u": 0.5767190017948585,
+      "p_u_MPa": 0.4990017311666449,
+      "h_sep": 0.6058863298612229,
+      "h_sep_step": 10359,
+      "e_springback": 0.05057459174327561,
+      "m2_secant_MPa": 92.7309248724353,
+      "m3_final_bottom_MPa": 0.00038271429730526155,
+      "m3_open_pairs": 26,
+      "m3_active_pairs": 78,
+      "m3_undetermined_multi_pairs": 6,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.26744792545153717,
+        "0.90": 0.36370505888595667,
+        "0.95": 0.4989151782313941
+      }
+    },
+    "C2_16": {
+      "status": "COMPLETE",
+      "contact": "C2",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.7064471851368714,
+      "h_sep": 0.5940385043909032,
+      "h_sep_step": 6379,
+      "e_springback": 0.030057795636633244,
+      "m2_secant_MPa": 197.6940772332705,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 0,
+      "m3_active_pairs": 5,
+      "m3_undetermined_multi_pairs": 136,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.3248103398293449,
+        "0.90": 0.4922677393922207,
+        "0.95": 0.7062822493792457
+      }
+    },
+    "C2_24": {
+      "status": "COMPLETE",
+      "contact": "C2",
+      "cells": 24,
+      "h_u": 0.5767190017948585,
+      "p_u_MPa": 0.6497536880722198,
+      "h_sep": 0.594942975609773,
+      "h_sep_step": 9627,
+      "e_springback": 0.03159939894159569,
+      "m2_secant_MPa": 149.86266423912565,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 0,
+      "m3_active_pairs": 84,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.27474220856034004,
+        "0.90": 0.4529266389669526,
+        "0.95": 0.6496925225229794
+      }
+    },
+    "F2_16": {
+      "status": "COMPLETE",
+      "contact": "F2",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.6945734923919737,
+      "h_sep": 0.5984337860164856,
+      "h_sep_step": 6575,
+      "e_springback": 0.0376791771952103,
+      "m2_secant_MPa": 185.93534755968676,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 13,
+      "m3_active_pairs": 71,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.30963929832452536,
+        "0.90": 0.48705768722575826,
+        "0.95": 0.6944581156561365
+      }
+    },
+    "F2_24": {
+      "status": "COMPLETE",
+      "contact": "F2",
+      "cells": 24,
+      "h_u": 0.5767190017948585,
+      "p_u_MPa": 0.642259127905057,
+      "h_sep": 0.5991887578603355,
+      "h_sep_step": 9911,
+      "e_springback": 0.038961358990334816,
+      "m2_secant_MPa": 129.29783199073157,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 10,
+      "m3_active_pairs": 74,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.26455859732289244,
+        "0.90": 0.44897964697176496,
+        "0.95": 0.6422087982631063
+      }
+    },
+    "S_16": {
+      "status": "COMPLETE",
+      "contact": "S",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.7064454364914821,
+      "h_sep": 0.5940385043909032,
+      "h_sep_step": 6379,
+      "e_springback": 0.030057795636633244,
+      "m2_secant_MPa": 197.6930211460685,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 0,
+      "m3_active_pairs": 0,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.3248103398294483,
+        "0.90": 0.4922677393922529,
+        "0.95": 0.7062805108985862
+      }
+    },
+    "S_24": {
+      "status": "COMPLETE",
+      "contact": "S",
+      "cells": 24,
+      "h_u": 0.5767190017948585,
+      "p_u_MPa": 0.6497536880718163,
+      "h_sep": 0.594942975609773,
+      "h_sep_step": 9627,
+      "e_springback": 0.03159939894159569,
+      "m2_secant_MPa": 149.86266423914088,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 0,
+      "m3_active_pairs": 0,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.2747422085603333,
+        "0.90": 0.4529266389669595,
+        "0.95": 0.6496925225226775
+      }
+    }
+  },
+  "wall_s_24_batch": 7799.59
+}

@@ -1,0 +1,9 @@
+{
+  "first_force_u_on": null,
+  "label": "DEVELOPMENT_ONLY",
+  "load_steps_in_trace": 5606,
+  "result_sha256": "de7bca040658fb67eb00c02691c14488412d8a40166a985c9ed9e9a51759a9c9",
+  "rows": 8283,
+  "trace_sha256": "492216f9b833b752b0915dddf2099de7e2e946de0f815b92fb67e33663bd8fc3",
+  "unload_steps_in_trace": 2676
+}

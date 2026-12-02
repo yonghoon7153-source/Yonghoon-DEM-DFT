@@ -1,0 +1,154 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "companion_raw_tar": "AGY_SUYOUNG_PLANA_STEP1_RAW_TRACES_20261202.tar.gz",
+  "companion_raw_tar_bytes": 25495806,
+  "companion_raw_tar_sha256": "a5a61ad28d5e2f0155c00619f3f8fc68ecf12d016aa4039086682c9d7b69bece",
+  "n_arms": 18,
+  "all_dup_steps_zero": true,
+  "arms": [
+    {
+      "arm": "a1a/A1A_C1_16",
+      "status": "COMPLETE",
+      "rows": 8283,
+      "dup_steps": 0,
+      "trace_bytes": 2425882,
+      "trace_sha256": "6894e69193907844557cadd19517d0275b064063c0caac155d3d2be451e3c2a6"
+    },
+    {
+      "arm": "a1a/A1A_C1_24",
+      "status": "COMPLETE",
+      "rows": 12423,
+      "dup_steps": 0,
+      "trace_bytes": 3610054,
+      "trace_sha256": "0b9a28034e837d710b31b542989c1db126659f0599448b8e5c770cb66db2d5af"
+    },
+    {
+      "arm": "a1a/A1A_C2_16",
+      "status": "COMPLETE",
+      "rows": 8283,
+      "dup_steps": 0,
+      "trace_bytes": 2299790,
+      "trace_sha256": "492216f9b833b752b0915dddf2099de7e2e946de0f815b92fb67e33663bd8fc3"
+    },
+    {
+      "arm": "a1a/A1A_C2_24",
+      "status": "COMPLETE",
+      "rows": 12423,
+      "dup_steps": 0,
+      "trace_bytes": 3430592,
+      "trace_sha256": "46089741fd1b474f08f8b33b1542a8b235afbc7046d22daaf2fda8a36c69641f"
+    },
+    {
+      "arm": "a1a/A1A_F2_16",
+      "status": "COMPLETE",
+      "rows": 8283,
+      "dup_steps": 0,
+      "trace_bytes": 2350816,
+      "trace_sha256": "45ee1b0abdb1b539066a9fe0d2efe2e2970657673d1ae103ce809e1923ae27c4"
+    },
+    {
+      "arm": "a1a/A1A_F2_24",
+      "status": "COMPLETE",
+      "rows": 12423,
+      "dup_steps": 0,
+      "trace_bytes": 3499706,
+      "trace_sha256": "cadacab76573006fa9c61645465669a4dad415f01f1d4b9950ae8bdaa5a71c3a"
+    },
+    {
+      "arm": "a1a/A1A_S_16",
+      "status": "COMPLETE",
+      "rows": 8283,
+      "dup_steps": 0,
+      "trace_bytes": 2076786,
+      "trace_sha256": "68a1c89b06ed54da13701993d0315b34f698a6bce23841157e62cf28738747b4"
+    },
+    {
+      "arm": "a1a/A1A_S_24",
+      "status": "COMPLETE",
+      "rows": 12423,
+      "dup_steps": 0,
+      "trace_bytes": 3100611,
+      "trace_sha256": "11b15be277967a4d5a8babebfbcaa1867e1d3c06fc727c0afe704873c1c2fdea"
+    },
+    {
+      "arm": "a1a_rate16/A1A_F2_U4_16",
+      "status": "COMPLETE",
+      "rows": 16310,
+      "dup_steps": 0,
+      "trace_bytes": 4586979,
+      "trace_sha256": "1e3b3be5333220def316f02eafe0c04a7eda61c00c94575dce99a855f2da0b54"
+    },
+    {
+      "arm": "a1a_rate16/A1A_S_U4_16",
+      "status": "COMPLETE",
+      "rows": 16310,
+      "dup_steps": 0,
+      "trace_bytes": 3878763,
+      "trace_sha256": "fbabd6f71b7ef1ab7a4ff66a186c6d0a132272dcc3c07cd8fc45ba4b8e0ba201"
+    },
+    {
+      "arm": "u7/U7_C2_12",
+      "status": "COMPLETE",
+      "rows": 16148,
+      "dup_steps": 0,
+      "trace_bytes": 5247499,
+      "trace_sha256": "aa03564c841f8bf4fba782f59ea0501fbe524e9429bce22678696bebe5fa5229"
+    },
+    {
+      "arm": "u7/U7_C2_16",
+      "status": "COMPLETE",
+      "rows": 21530,
+      "dup_steps": 0,
+      "trace_bytes": 7019179,
+      "trace_sha256": "b018976cf2d7367f5282ba5740eb70436906e684154bc86ff8b5fd2d240b84dd"
+    },
+    {
+      "arm": "u7/U7_F2_12",
+      "status": "COMPLETE",
+      "rows": 16148,
+      "dup_steps": 0,
+      "trace_bytes": 4706312,
+      "trace_sha256": "a05060857e331cc24a889d894482a2c819ed53a70aede2c6c5e24d0b8a2ebb08"
+    },
+    {
+      "arm": "u7/U7_F2_16",
+      "status": "COMPLETE",
+      "rows": 21530,
+      "dup_steps": 0,
+      "trace_bytes": 6284561,
+      "trace_sha256": "c34747fd9c09cf3b201c48a4fb216ecbdc979119e823beaeca9bd72f504eda40"
+    },
+    {
+      "arm": "u7/U7_S_12",
+      "status": "COMPLETE",
+      "rows": 16148,
+      "dup_steps": 0,
+      "trace_bytes": 4907650,
+      "trace_sha256": "799c6735f255b499a04f50887428002349e154dbf0f1e93bf9fd94f80684839d"
+    },
+    {
+      "arm": "u7/U7_S_16",
+      "status": "COMPLETE",
+      "rows": 21530,
+      "dup_steps": 0,
+      "trace_bytes": 6550334,
+      "trace_sha256": "6ea3083b8394cf858cdb14eb67100e7a773c60c52bf87b0f7e278d911220e7da"
+    },
+    {
+      "arm": "u8_dense/U8D_F2_16",
+      "status": "COMPLETE",
+      "rows": 5607,
+      "dup_steps": 0,
+      "trace_bytes": 1622198,
+      "trace_sha256": "8b4932b61809a77141066a6a9111894ce0a7060a2e688ae891ca9ce0389ac9fb"
+    },
+    {
+      "arm": "u8_dense/U8D_S_16",
+      "status": "COMPLETE",
+      "rows": 5607,
+      "dup_steps": 0,
+      "trace_bytes": 1480598,
+      "trace_sha256": "8b453d0766bbf567f5b82c6b9bed3cde62ca9529de6625fa59da09d4f5e2a961"
+    }
+  ]
+}

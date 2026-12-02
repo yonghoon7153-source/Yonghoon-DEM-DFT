@@ -1,0 +1,72 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "status": "U8_UNIT_PASS",
+  "cases": {
+    "drd07_faster_downward_node": {
+      "inputs": {
+        "mass": 1.0,
+        "v_plate": -1.0,
+        "v_node": -2.0
+      },
+      "unilateral_u6_walls": {
+        "v_after": -2.0,
+        "plate_impulse": 0.0
+      },
+      "unilateral_material_floor": {
+        "v_after": -2.0,
+        "plate_impulse": 0.0
+      },
+      "bilateral_negative_control": {
+        "v_after": -1.0,
+        "plate_impulse": -1.0
+      }
+    },
+    "normal_downward_push": {
+      "inputs": {
+        "mass": 1.0,
+        "v_plate": -1.0,
+        "v_node": 0.0
+      },
+      "unilateral_u6_walls": {
+        "v_after": -1.0,
+        "plate_impulse": 1.0
+      },
+      "unilateral_material_floor": {
+        "v_after": -1.0,
+        "plate_impulse": 1.0
+      },
+      "bilateral_negative_control": {
+        "v_after": -1.0,
+        "plate_impulse": 1.0
+      }
+    },
+    "unloading_upward_separation": {
+      "inputs": {
+        "mass": 1.0,
+        "v_plate": 1.0,
+        "v_node": 0.0
+      },
+      "unilateral_u6_walls": {
+        "v_after": 0.0,
+        "plate_impulse": 0.0
+      },
+      "unilateral_material_floor": {
+        "v_after": 0.0,
+        "plate_impulse": 0.0
+      },
+      "bilateral_negative_control": {
+        "v_after": 1.0,
+        "plate_impulse": -1.0
+      }
+    }
+  },
+  "sources": {
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08"
+  }
+}

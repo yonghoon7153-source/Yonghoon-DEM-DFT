@@ -1,0 +1,54 @@
+{
+  "S_16": {
+    "pressures": {
+      "0.84": {
+        "p_unilateral_MPa": 0.32481,
+        "p_bilateral_MPa": 0.32481,
+        "ln_bi_over_uni": -0.0,
+        "pct_diff": -0.0
+      },
+      "0.90": {
+        "p_unilateral_MPa": 0.492268,
+        "p_bilateral_MPa": 0.492271,
+        "ln_bi_over_uni": 6e-06,
+        "pct_diff": 0.0006
+      },
+      "0.95": {
+        "p_unilateral_MPa": 0.706281,
+        "p_bilateral_MPa": 0.706279,
+        "ln_bi_over_uni": -3e-06,
+        "pct_diff": -0.0003
+      }
+    },
+    "load_neg_top_steps_uni": 0,
+    "load_neg_top_steps_bi": 0,
+    "min_top_MPa_uni": 0.01151,
+    "min_top_MPa_bi": 0.01151
+  },
+  "F2_16": {
+    "pressures": {
+      "0.84": {
+        "p_unilateral_MPa": 0.309639,
+        "p_bilateral_MPa": 0.309639,
+        "ln_bi_over_uni": -0.0,
+        "pct_diff": -0.0
+      },
+      "0.90": {
+        "p_unilateral_MPa": 0.487058,
+        "p_bilateral_MPa": 0.48706,
+        "ln_bi_over_uni": 5e-06,
+        "pct_diff": 0.0005
+      },
+      "0.95": {
+        "p_unilateral_MPa": 0.694458,
+        "p_bilateral_MPa": 0.694451,
+        "ln_bi_over_uni": -1e-05,
+        "pct_diff": -0.001
+      }
+    },
+    "load_neg_top_steps_uni": 0,
+    "load_neg_top_steps_bi": 0,
+    "min_top_MPa_uni": 0.01151,
+    "min_top_MPa_bi": 0.01151
+  }
+}

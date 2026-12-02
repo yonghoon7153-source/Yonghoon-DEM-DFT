@@ -1,0 +1,176 @@
+{
+  "arm": {
+    "cells": 16,
+    "contact": "S",
+    "geometry": "BED",
+    "load_div": 1,
+    "material": "P",
+    "name": "R2-BED-S-P-V0-16",
+    "reg": "reg2",
+    "unload_div": 1
+  },
+  "boundary_sha256": [
+    "9cd9c19f80726ca109497579e2a2fb7eb0155cae6404de8f6f02eee32cf3dc09",
+    "5466994c1c91996e4b2005e955464e397db27f54771bbc8aba5a4355e8bffe1d",
+    "c7ed01f07cdc4b4dcc076f195492aa8e5c1807b4aaa7ed597c0ccb77981f9a04"
+  ],
+  "box_width": 0.7024180763115129,
+  "disks": 49,
+  "dt": 0.0011231835082397789,
+  "elapsed_s": 1263.0082740340004,
+  "ended_ns": 1796177132490130244,
+  "environment": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "matches_wsl_target": false,
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wsl_target": {
+      "numpy": "2.5.2",
+      "python": "3.12.3"
+    }
+  },
+  "final_state_sha256": [
+    "404559b277dbdde52ae380e7e7dda3d9f77ab0f9a1546a30db7524719f36a25b",
+    "04ef467b06bc990a1f0539a337a657464d5e2bb5128a7dca354464c12a1e38c2",
+    "5e6680d10736455c0db390e1b93fe108272281b0927f98876c26a4c334c20aa7",
+    "5b85e75d6c6593abb161b2c1ab3222f8e7dabf1bcc762118212000fa7ee02855"
+  ],
+  "first_force": null,
+  "floor": 0.15,
+  "floor_audit": {
+    "accumulated_impulse": 0.18668088435638058,
+    "disk_boundary_vertices": 256,
+    "floor_passes": 16564,
+    "max_g2p_momentum_error": 4.85722573273506e-17,
+    "max_grid_impulse_error": 8.131516293641283e-20,
+    "max_penetration": 0.0,
+    "positive_passes": 5978,
+    "steps": 8282
+  },
+  "grid": 160,
+  "initial_height": 0.7024180763115129,
+  "label": "DEVELOPMENT_ONLY",
+  "last_step_pairs": [],
+  "limit_s": 3600,
+  "monitors": {
+    "first_lateral_violation_step": null,
+    "first_side_wall_step": 5,
+    "lateral_limit_D": null,
+    "max_abs_momentum_residual": 6.497081518619385e-17,
+    "max_abs_upper_dx_over_D": null,
+    "max_floor_penetration": 0.0,
+    "penetration_limit": 2e-12,
+    "side_wall_hits_total": 1708644,
+    "side_walls_watched": false,
+    "technical_hold_reasons": []
+  },
+  "note": "wiring and recording only; no J1-J5, H_S or U4 judgement is made by this driver",
+  "observed_functions": [
+    "material_floor._other_walls"
+  ],
+  "observer_calls": {
+    "contact": 8282,
+    "other_walls": 16564
+  },
+  "physics_result": false,
+  "plan": {
+    "cells": 16,
+    "dt": 0.0011231835082397789,
+    "est_high_s": 1399.6580000000001,
+    "est_low_s": 1399.6580000000001,
+    "grid": 160,
+    "height_at_stop_nominal": 0.5767222100241894,
+    "limit_s": 3600,
+    "load_speed": 0.01996548746349992,
+    "n_load": 5606,
+    "n_unload": 2676,
+    "name": "R2-BED-S-P-V0-16",
+    "points": 39053,
+    "rate_kind": "S",
+    "reg": "reg2",
+    "steps": 8282,
+    "unload_speed": 0.01996548746349992,
+    "unload_v_over_cP": 0.010251385715643963,
+    "v_over_cP": 0.010251385715643963
+  },
+  "points": 39053,
+  "private_constants": {
+    "box_width": 0.7024180763115129,
+    "contact_friction_passed": 0.5,
+    "material_yield": "pinned 3a",
+    "plate_speed_load": 0.01996548746349992,
+    "plate_speed_unload": -0.01996548746349992
+  },
+  "registration": "reg2",
+  "schedule_kind": "RUN",
+  "seed_sha256": [
+    "ce12e262721141b2c4fc36cc72733686055a9e22ce62a8cc733a1e2ad591858a",
+    "da5560998c5a66797d7928279d5b43f6e26cb8432aac52a37f99d7cef5a3d7b2",
+    "06f4c3ce49ffece1d401bdcae453605728c4ba0e7731b4c2c6027e337cdc88b4"
+  ],
+  "sources": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "stage3_go": false,
+  "started_ns": 1796175793539608077,
+  "status": "COMPLETE",
+  "steps_done": 8282,
+  "steps_planned": 8282,
+  "steps_scheduled": 8282,
+  "three_dimensional_go": false,
+  "trace_sha256": "68a1c89b06ed54da13701993d0315b34f698a6bce23841157e62cf28738747b4",
+  "unloading": {
+    "bottom_pressure_E_u": 0.07064454364914821,
+    "first_native_target_step": null,
+    "h_u": 0.5767040518573565,
+    "k_u": 5606,
+    "phi_u": 0.9500299118038716,
+    "unload_speed": 0.01996548746349992,
+    "unload_steps_done": 2676,
+    "unload_travel_done": 0.0600090491329508
+  }
+}

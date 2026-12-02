@@ -1,0 +1,53 @@
+{
+  "stage": "A1a_16_rate_sensitivity_V0_over_4",
+  "wall_s": 2320.84,
+  "S_over_F2_U4": 0.7055868167202579,
+  "arms": {
+    "S": {
+      "status": "COMPLETE",
+      "contact": "S",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.7064454364914821,
+      "h_sep": 0.596387513320902,
+      "h_sep_step": 9117,
+      "e_springback": 0.03413095746449524,
+      "m2_secant_MPa": 584.6223903630155,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 0,
+      "m3_active_pairs": 0,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.3248103398294483,
+        "0.90": 0.4922677393922529,
+        "0.95": 0.7062805108985862
+      }
+    },
+    "F2": {
+      "status": "COMPLETE",
+      "contact": "F2",
+      "cells": 16,
+      "h_u": 0.5767040518573565,
+      "p_u_MPa": 0.6945734923919737,
+      "h_sep": 0.6046006352360527,
+      "h_sep_step": 10582,
+      "e_springback": 0.048372442137091465,
+      "m2_secant_MPa": 554.4827441488723,
+      "m3_final_bottom_MPa": 0.0,
+      "m3_open_pairs": 6,
+      "m3_active_pairs": 78,
+      "m3_undetermined_multi_pairs": 0,
+      "u4_negative_top_steps": 0,
+      "u4_min_top_unload_MPa": -0.0,
+      "u4_pass": true,
+      "load_pressures_MPa": {
+        "0.84": 0.30963929832452536,
+        "0.90": 0.48705768722575826,
+        "0.95": 0.6944581156561365
+      }
+    }
+  }
+}

@@ -1,0 +1,1437 @@
+{
+  "arm": {
+    "cells": 16,
+    "contact": "C2",
+    "geometry": "BED",
+    "load_div": 1,
+    "material": "P",
+    "name": "R2-BED-C2-P-V0-16",
+    "reg": "reg2",
+    "unload_div": 1
+  },
+  "boundary_sha256": [
+    "9cd9c19f80726ca109497579e2a2fb7eb0155cae6404de8f6f02eee32cf3dc09",
+    "5466994c1c91996e4b2005e955464e397db27f54771bbc8aba5a4355e8bffe1d",
+    "31dcccbb0f1f17bb8c27a456de74423f72c06c2b6d5b41dfe4ea8ff6a00617ed"
+  ],
+  "box_width": 0.7024180763115129,
+  "c2_bonded_pair_count": 103,
+  "disks": 49,
+  "dt": 0.0011231835082397789,
+  "elapsed_s": 1096.6603653330021,
+  "ended_ns": 1796178287404504624,
+  "environment": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "matches_wsl_target": false,
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wsl_target": {
+      "numpy": "2.5.2",
+      "python": "3.12.3"
+    }
+  },
+  "final_state_sha256": [
+    "0f4568beab2a6b900f8d6ca0962d8586854485c7c3ce1578d1a40148e8831679",
+    "5b63220959c00105f776fd7d3c9bf2d37f330bff286be2718a342faec86bd91f",
+    "3a13540b6ffb0196ddb306ccac5b2105cb67a2ebc79ba557a268bdd7c0d8a269",
+    "ea2ce9030c86bfe9b98f50fb4b66c2994ec8cb384d883e43a0c84691f8039fa8"
+  ],
+  "first_force": null,
+  "floor": 0.15,
+  "floor_audit": {
+    "accumulated_impulse": 0.1866813218569509,
+    "disk_boundary_vertices": 256,
+    "floor_passes": 16564,
+    "max_g2p_momentum_error": 4.85722573273506e-17,
+    "max_grid_impulse_error": 8.131516293641283e-20,
+    "max_penetration": 0.0,
+    "positive_passes": 5978,
+    "steps": 8282
+  },
+  "grid": 160,
+  "initial_height": 0.7024180763115129,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "last_step_pairs": [
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        0,
+        1
+      ],
+      "two_field_impulse_norm_sum": 1.9119541824744e-06,
+      "two_field_nodes": 34
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        0,
+        7
+      ],
+      "two_field_impulse_norm_sum": 8.466660370812264e-07,
+      "two_field_nodes": 26
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        0,
+        8
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        1,
+        2
+      ],
+      "two_field_impulse_norm_sum": 2.1794486569492382e-06,
+      "two_field_nodes": 31
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        1,
+        7
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        1,
+        8
+      ],
+      "two_field_impulse_norm_sum": 1.011375314897353e-06,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        1,
+        9
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        2,
+        3
+      ],
+      "two_field_impulse_norm_sum": 1.973313622065537e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        2,
+        9
+      ],
+      "two_field_impulse_norm_sum": 1.0421700084772683e-06,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        2,
+        10
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 0,
+      "pair": [
+        3,
+        4
+      ],
+      "two_field_impulse_norm_sum": 1.8601621923216227e-06,
+      "two_field_nodes": 45
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        3,
+        10
+      ],
+      "two_field_impulse_norm_sum": 1.0351443894607754e-06,
+      "two_field_nodes": 23
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        4,
+        5
+      ],
+      "two_field_impulse_norm_sum": 1.9393881868025164e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 0,
+      "pair": [
+        4,
+        11
+      ],
+      "two_field_impulse_norm_sum": 1.0321583640347154e-06,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        4,
+        12
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        5,
+        6
+      ],
+      "two_field_impulse_norm_sum": 1.8791500013806553e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        5,
+        12
+      ],
+      "two_field_impulse_norm_sum": 9.612079434971627e-07,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        5,
+        13
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        6,
+        13
+      ],
+      "two_field_impulse_norm_sum": 6.919054581106947e-07,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        7,
+        8
+      ],
+      "two_field_impulse_norm_sum": 2.019061927111762e-06,
+      "two_field_nodes": 37
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        7,
+        14
+      ],
+      "two_field_impulse_norm_sum": 8.167505934238228e-07,
+      "two_field_nodes": 28
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        7,
+        15
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        8,
+        9
+      ],
+      "two_field_impulse_norm_sum": 2.185053189259729e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        8,
+        15
+      ],
+      "two_field_impulse_norm_sum": 8.648834282073299e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        8,
+        16
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        9,
+        10
+      ],
+      "two_field_impulse_norm_sum": 1.9926985155131235e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        9,
+        15
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        9,
+        16
+      ],
+      "two_field_impulse_norm_sum": 9.05036390676208e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        9,
+        17
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 0,
+      "pair": [
+        10,
+        11
+      ],
+      "two_field_impulse_norm_sum": 1.9049960836897767e-06,
+      "two_field_nodes": 44
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        10,
+        16
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        10,
+        17
+      ],
+      "two_field_impulse_norm_sum": 9.238176294830544e-07,
+      "two_field_nodes": 26
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        10,
+        18
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        11,
+        12
+      ],
+      "two_field_impulse_norm_sum": 1.961645949134387e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 0,
+      "pair": [
+        11,
+        18
+      ],
+      "two_field_impulse_norm_sum": 9.034293637294719e-07,
+      "two_field_nodes": 28
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        11,
+        19
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        12,
+        13
+      ],
+      "two_field_impulse_norm_sum": 1.8947663190201532e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        12,
+        19
+      ],
+      "two_field_impulse_norm_sum": 8.757746790089614e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        12,
+        20
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        13,
+        19
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        13,
+        20
+      ],
+      "two_field_impulse_norm_sum": 5.966081066122608e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        14,
+        15
+      ],
+      "two_field_impulse_norm_sum": 1.952301146594966e-06,
+      "two_field_nodes": 37
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        14,
+        21
+      ],
+      "two_field_impulse_norm_sum": 9.183440304263786e-07,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        14,
+        22
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        15,
+        16
+      ],
+      "two_field_impulse_norm_sum": 2.12878760985255e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        15,
+        21
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        15,
+        22
+      ],
+      "two_field_impulse_norm_sum": 8.471184780415094e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        15,
+        23
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        16,
+        17
+      ],
+      "two_field_impulse_norm_sum": 1.9735428266007716e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        16,
+        22
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        16,
+        23
+      ],
+      "two_field_impulse_norm_sum": 8.940598522222132e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        16,
+        24
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        17,
+        18
+      ],
+      "two_field_impulse_norm_sum": 1.8542811870627525e-06,
+      "two_field_nodes": 44
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        17,
+        23
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 3,
+      "pair": [
+        17,
+        24
+      ],
+      "two_field_impulse_norm_sum": 9.681126052471062e-07,
+      "two_field_nodes": 26
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        17,
+        25
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        18,
+        19
+      ],
+      "two_field_impulse_norm_sum": 1.9267369269838597e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 0,
+      "pair": [
+        18,
+        25
+      ],
+      "two_field_impulse_norm_sum": 9.227561200812717e-07,
+      "two_field_nodes": 28
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        18,
+        26
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        19,
+        20
+      ],
+      "two_field_impulse_norm_sum": 1.8961087957161284e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        19,
+        26
+      ],
+      "two_field_impulse_norm_sum": 9.308370220865962e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        19,
+        27
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        20,
+        26
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        20,
+        27
+      ],
+      "two_field_impulse_norm_sum": 6.578420641721797e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        21,
+        22
+      ],
+      "two_field_impulse_norm_sum": 1.9115748238644406e-06,
+      "two_field_nodes": 38
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        21,
+        28
+      ],
+      "two_field_impulse_norm_sum": 9.272920103294066e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        21,
+        29
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        22,
+        23
+      ],
+      "two_field_impulse_norm_sum": 2.074636332698025e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        22,
+        28
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        22,
+        29
+      ],
+      "two_field_impulse_norm_sum": 8.451196350817594e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        22,
+        30
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 3,
+      "pair": [
+        23,
+        24
+      ],
+      "two_field_impulse_norm_sum": 2.0267650232576163e-06,
+      "two_field_nodes": 32
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        23,
+        29
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 4,
+      "pair": [
+        23,
+        30
+      ],
+      "two_field_impulse_norm_sum": 8.913913002878856e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        23,
+        31
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        24,
+        25
+      ],
+      "two_field_impulse_norm_sum": 1.858894516658579e-06,
+      "two_field_nodes": 44
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        24,
+        30
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        24,
+        31
+      ],
+      "two_field_impulse_norm_sum": 9.67321220079985e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        25,
+        26
+      ],
+      "two_field_impulse_norm_sum": 1.914126417798489e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        25,
+        31
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        25,
+        32
+      ],
+      "two_field_impulse_norm_sum": 9.574929147115628e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        25,
+        33
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        26,
+        27
+      ],
+      "two_field_impulse_norm_sum": 1.9085773190615368e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        26,
+        32
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 4,
+      "pair": [
+        26,
+        33
+      ],
+      "two_field_impulse_norm_sum": 9.394682224068193e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        26,
+        34
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        27,
+        33
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        27,
+        34
+      ],
+      "two_field_impulse_norm_sum": 6.700700374298041e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        28,
+        29
+      ],
+      "two_field_impulse_norm_sum": 1.908791185825136e-06,
+      "two_field_nodes": 41
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        28,
+        35
+      ],
+      "two_field_impulse_norm_sum": 8.794224787780988e-07,
+      "two_field_nodes": 28
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        28,
+        36
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 4,
+      "pair": [
+        29,
+        30
+      ],
+      "two_field_impulse_norm_sum": 2.048401637836871e-06,
+      "two_field_nodes": 31
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        29,
+        36
+      ],
+      "two_field_impulse_norm_sum": 8.585359664213844e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        29,
+        37
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        30,
+        31
+      ],
+      "two_field_impulse_norm_sum": 2.058372290349146e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        30,
+        36
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 3,
+      "pair": [
+        30,
+        37
+      ],
+      "two_field_impulse_norm_sum": 9.245051631292714e-07,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        30,
+        38
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        31,
+        32
+      ],
+      "two_field_impulse_norm_sum": 1.8673015887615825e-06,
+      "two_field_nodes": 42
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        31,
+        37
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        31,
+        38
+      ],
+      "two_field_impulse_norm_sum": 9.753159662866858e-07,
+      "two_field_nodes": 23
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        31,
+        39
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 3,
+      "pair": [
+        32,
+        33
+      ],
+      "two_field_impulse_norm_sum": 1.896813174323269e-06,
+      "two_field_nodes": 31
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        32,
+        38
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        32,
+        39
+      ],
+      "two_field_impulse_norm_sum": 9.513080853252208e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        32,
+        40
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 4,
+      "pair": [
+        33,
+        34
+      ],
+      "two_field_impulse_norm_sum": 1.9118387121065994e-06,
+      "two_field_nodes": 31
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        33,
+        39
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 4,
+      "pair": [
+        33,
+        40
+      ],
+      "two_field_impulse_norm_sum": 8.920740676909574e-07,
+      "two_field_nodes": 24
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        33,
+        41
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        34,
+        40
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        34,
+        41
+      ],
+      "two_field_impulse_norm_sum": 6.460318644927912e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        35,
+        36
+      ],
+      "two_field_impulse_norm_sum": 1.9033781053859353e-06,
+      "two_field_nodes": 42
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        35,
+        42
+      ],
+      "two_field_impulse_norm_sum": 8.719384695473871e-07,
+      "two_field_nodes": 28
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        36,
+        37
+      ],
+      "two_field_impulse_norm_sum": 2.062004745471497e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        36,
+        42
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        36,
+        43
+      ],
+      "two_field_impulse_norm_sum": 9.260475983402873e-07,
+      "two_field_nodes": 26
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        36,
+        44
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        37,
+        38
+      ],
+      "two_field_impulse_norm_sum": 2.0620144169016764e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        37,
+        43
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        37,
+        44
+      ],
+      "two_field_impulse_norm_sum": 9.773529649364745e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        37,
+        45
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 3,
+      "pair": [
+        38,
+        39
+      ],
+      "two_field_impulse_norm_sum": 1.906983658704761e-06,
+      "two_field_nodes": 43
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        38,
+        44
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        38,
+        45
+      ],
+      "two_field_impulse_norm_sum": 9.940642276173276e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        38,
+        46
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        39,
+        40
+      ],
+      "two_field_impulse_norm_sum": 1.9150470555140147e-06,
+      "two_field_nodes": 32
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        39,
+        45
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        39,
+        46
+      ],
+      "two_field_impulse_norm_sum": 9.491095935905809e-07,
+      "two_field_nodes": 26
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        40,
+        41
+      ],
+      "two_field_impulse_norm_sum": 1.9077478936425447e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        40,
+        46
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        40,
+        47
+      ],
+      "two_field_impulse_norm_sum": 9.000620927286317e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        40,
+        48
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        41,
+        47
+      ],
+      "two_field_impulse_norm_sum": 0.0,
+      "two_field_nodes": 0
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        41,
+        48
+      ],
+      "two_field_impulse_norm_sum": 6.337071282509085e-07,
+      "two_field_nodes": 27
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        42,
+        43
+      ],
+      "two_field_impulse_norm_sum": 1.8028105432203765e-06,
+      "two_field_nodes": 44
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        43,
+        44
+      ],
+      "two_field_impulse_norm_sum": 1.9774376003829816e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        44,
+        45
+      ],
+      "two_field_impulse_norm_sum": 1.9682242884329936e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        45,
+        46
+      ],
+      "two_field_impulse_norm_sum": 1.8015347512967804e-06,
+      "two_field_nodes": 43
+    },
+    {
+      "multi_field_nodes": 1,
+      "pair": [
+        46,
+        47
+      ],
+      "two_field_impulse_norm_sum": 1.8310893701741488e-06,
+      "two_field_nodes": 33
+    },
+    {
+      "multi_field_nodes": 2,
+      "pair": [
+        47,
+        48
+      ],
+      "two_field_impulse_norm_sum": 1.8415656121605374e-06,
+      "two_field_nodes": 33
+    }
+  ],
+  "limit_s": 3600,
+  "monitors": {
+    "first_lateral_violation_step": null,
+    "first_side_wall_step": 5,
+    "lateral_limit_D": null,
+    "max_abs_momentum_residual": 5.884168477986174e-17,
+    "max_abs_upper_dx_over_D": null,
+    "max_floor_penetration": 0.0,
+    "penetration_limit": 2e-12,
+    "side_wall_hits_total": 1719928,
+    "side_walls_watched": false,
+    "technical_hold_reasons": []
+  },
+  "note": "C2 test-only negative control (always-stick after first positive normal contact impulse)",
+  "observer_calls": {
+    "contact": 8282,
+    "other_walls": 16564
+  },
+  "physics_result": false,
+  "plan": {
+    "cells": 16,
+    "dt": 0.0011231835082397789,
+    "est_high_s": 1109.788,
+    "est_low_s": 1109.788,
+    "grid": 160,
+    "height_at_stop_nominal": 0.5767222100241894,
+    "limit_s": 3600,
+    "load_speed": 0.01996548746349992,
+    "n_load": 5606,
+    "n_unload": 2676,
+    "name": "R2-BED-F2-P-V0-16",
+    "points": 39053,
+    "rate_kind": "F",
+    "reg": "reg2",
+    "steps": 8282,
+    "unload_speed": 0.01996548746349992,
+    "unload_v_over_cP": 0.010251385715643963,
+    "v_over_cP": 0.010251385715643963
+  },
+  "points": 39053,
+  "registration": "planA_step1_a1a",
+  "schedule_kind": "RUN",
+  "seed_sha256": [
+    "ce12e262721141b2c4fc36cc72733686055a9e22ce62a8cc733a1e2ad591858a",
+    "da5560998c5a66797d7928279d5b43f6e26cb8432aac52a37f99d7cef5a3d7b2",
+    "06f4c3ce49ffece1d401bdcae453605728c4ba0e7731b4c2c6027e337cdc88b4"
+  ],
+  "sources": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "stage3_go": false,
+  "started_ns": 1796177132604630336,
+  "status": "COMPLETE",
+  "steps_done": 8282,
+  "steps_planned": 8282,
+  "steps_scheduled": 8282,
+  "three_dimensional_go": false,
+  "trace_sha256": "492216f9b833b752b0915dddf2099de7e2e946de0f815b92fb67e33663bd8fc3",
+  "unloading": {
+    "bottom_pressure_E_u": 0.07064471851368714,
+    "first_native_target_step": null,
+    "h_u": 0.5767040518573565,
+    "k_u": 5606,
+    "phi_u": 0.9500299118038716,
+    "unload_speed": 0.01996548746349992,
+    "unload_steps_done": 2676,
+    "unload_travel_done": 0.0600090491329508
+  }
+}

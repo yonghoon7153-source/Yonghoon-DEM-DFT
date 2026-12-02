@@ -1,0 +1,112 @@
+{
+  "anvil_y_cut": 0.1625,
+  "arm": {
+    "cells": 12,
+    "contact": "C2",
+    "name": "U7-G2-C2-P-V4-12",
+    "s_max_over_d": 1.0
+  },
+  "c2_bonded_pair_count": 1,
+  "dt": 0.001497578010986372,
+  "elapsed_s": 57.94359955700202,
+  "environment": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "matches_wsl_target": false,
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wsl_target": {
+      "numpy": "2.5.2",
+      "python": "3.12.3"
+    }
+  },
+  "f_hold_MPa": 0.24732603641295553,
+  "f_hold_code": 0.0024732603641295556,
+  "final_state_sha256": [
+    "63d256ce123c0fc96923c44cec8ed321934031a74ac6a4c4a2957e928a2316ac",
+    "4e876521da5500c9d4f939c6e5752014d818b2cbc2f5c3fb9e062574e607df91",
+    "d8cff9b0843f7cb06ec7ef2295ced317fed3409be87813e688486223560cc482",
+    "e6b181a6edbba2b889adc58bdaec554819977025f3b0a04186b7791c8de4d036"
+  ],
+  "grid": 120,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "max_coulomb_excess_MPa": 0.08266739697446818,
+  "max_s_band_tension_MPa": null,
+  "max_tension_MPa": 0.05772928141526807,
+  "min_f_pair_n_MPa": -0.05772928141526807,
+  "monitors": {
+    "max_abs_momentum_residual": 5.543830639779396e-19,
+    "max_floor_penetration": 0.0
+  },
+  "n_load": 2769,
+  "n_push": 13378,
+  "physics_result": false,
+  "registration": "planA_step1_u7",
+  "s_rel": null,
+  "schedule_kind": "RUN",
+  "servo_cfg": {
+    "alpha": 0.05,
+    "beta": 0.2,
+    "h_min_over_d": 0.95,
+    "ki": 0.08,
+    "kp": 4.0,
+    "v_max_div": 2
+  },
+  "servo_rel_err_max": 0.9999999999999728,
+  "servo_rel_err_p95": 0.996678278897257,
+  "smoke_dummy_f_hold": false,
+  "sources": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "stage3_go": false,
+  "status": "COMPLETE",
+  "steps_done": 16147,
+  "steps_scheduled": 16147,
+  "three_dimensional_go": false,
+  "trace_sha256": "aa03564c841f8bf4fba782f59ea0501fbe524e9429bce22678696bebe5fa5229",
+  "x_push0": 0.4485351037441368,
+  "y_band_lo": 0.25499634523732706
+}

@@ -1,0 +1,101 @@
+{
+  "arm": {
+    "cells": 16,
+    "contact": "F2",
+    "geometry": "BED",
+    "load_div": 1,
+    "material": "P",
+    "name": "U8-BED-F2-BI-V0-16",
+    "reg": "reg2",
+    "unload_div": 1
+  },
+  "dt": 0.0011231835082397789,
+  "elapsed_s": 725.8644326110007,
+  "environment": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "matches_wsl_target": false,
+    "numpy": "2.5.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.14.10",
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "wsl_target": {
+      "numpy": "2.5.2",
+      "python": "3.12.3"
+    }
+  },
+  "final_state_sha256": [
+    "343842d61d7df03715bc938c38875b9e52ef164fb0ebeeec986621de1515dcbd",
+    "5c6f5aad27511c0f6d3d70c2114509241426890a019dff370367fe9da0be2b36",
+    "14d8c29bcf8ba7d0b166ed7c3719d3517381cff22383d940c05117ad8b0bd9d4",
+    "f0a34ea352c14253b13df033e1d9c428946ae785fa88bbb2d79b4cda8c494b82"
+  ],
+  "grid": 160,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "monitors": {
+    "first_lateral_violation_step": null,
+    "first_side_wall_step": 5,
+    "lateral_limit_D": null,
+    "max_abs_momentum_residual": 5.3732382042023796e-17,
+    "max_abs_upper_dx_over_D": null,
+    "max_floor_penetration": 0.0,
+    "penetration_limit": 2e-12,
+    "side_wall_hits_total": 1127491,
+    "side_walls_watched": false,
+    "technical_hold_reasons": []
+  },
+  "physics_result": false,
+  "plate_rule": "bilateral_overwrite",
+  "registration": "planA_step1_u8_dense",
+  "schedule_kind": "RUN",
+  "sources": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "stage3_go": false,
+  "status": "COMPLETE",
+  "steps_done": 5606,
+  "steps_scheduled": 5606,
+  "three_dimensional_go": false,
+  "trace_sha256": "8b4932b61809a77141066a6a9111894ce0a7060a2e688ae891ca9ce0389ac9fb"
+}
