@@ -354,10 +354,25 @@ def main() -> None:
     )
 
     guardrail = (
-        "DEVELOPMENT_DATA_ONLY conceptual 2D plane-strain mode-flip demo only (NO absolute failure load); "
+        "DEVELOPMENT_DATA_ONLY conceptual 2D plane-strain mode-flip demo only (NO absolute failure load; "
+        "manuscript/report status = HOLD until B1 production + full parameter provenance). "
+        "Mode switching is determined by parameter placement (sig_inter < sig_intra for Pouch vs sig_inter > sig_intra for Mold); "
+        "Mold interface strength is a DEM LOWER BOUND only (DEM broke intralayer). "
         "G_DEM (~0.0056-0.062 J/m2, Mold/Pouch ~2.4-2.8x; G_grip ~6-7x includes bulk) != Liao 2025 practical interface Gamma "
         "!= Song 2025 porous LPSCl bulk G_c (~5.3-6.2 J/m2)."
     )
+
+    parameter_source_table = {
+        "E_vgcf_MPa": {"value": 90.0, "source": "Fig. S12 macroscopic VGCF 5 MPa secant modulus (literature target, NOT DEM)"},
+        "E_agc_MPa": {"value": 500.0, "source": "assumed_unverified [미확인] continuum modulus"},
+        "sig_inter_MPa_pouch": {"value": 0.30, "source": "Stage 1-3 DEM pouch binder=none/1x sigma_max (0.21-0.31 MPa)"},
+        "sig_inter_MPa_mold": {"value": 0.87, "source": "DEM_LOWER_BOUND_ONLY (DEM broke intralayer at 0.58-0.83 MPa; placed above sig_intra to illustrate mode flip)"},
+        "sig_intra_MPa": {"value": 0.55, "source": "Mold anchored to Stage 1-3 intralayer_AgC (0.54-0.61 MPa); applying same value to Pouch is assumed_unverified [미확인]"},
+        "GI_inter_Jm2_pouch": {"value": 0.012, "source": "Stage 1-3 DEM pouch G_DEM (~0.011 J/m2)"},
+        "GI_inter_Jm2_mold": {"value": 0.032, "source": "Illustrative 2.67x vs Pouch (consistent with localized G_DEM ratio ~2.4-2.8x; DEM Mold G_DEM is intralayer lower bound)"},
+        "GI_intra_Jm2": {"value": 0.024, "source": "Stage 1-3 DEM Mold G_DEM intralayer lower bound (~0.026 J/m2)"},
+        "tau_and_GII": {"value": "tau_inter=0.25/0.72, tau_intra=0.45, GII=0.025/0.068/0.050", "source": "NO_DEM_SOURCE_YET [미확인] (B1 production on HOLD; illustrative placeholders only)"},
+    }
 
     if args.smoke:
         with tempfile.TemporaryDirectory(prefix="s8_c1_smoke_") as td:
@@ -369,11 +384,13 @@ def main() -> None:
             print(json.dumps({
                 "smoke_c1": "PASS",
                 "conceptual_demo_scope": "2D_plane_strain_mode_transition_conceptual_demo",
+                "manuscript_status": "HOLD_LOCAL_DEV_ONLY",
                 "no_absolute_failure_load_claim": True,
                 "scale_gap_guardrail": guardrail,
+                "parameter_source_table": parameter_source_table,
                 "Pouch_demo": r_p,
                 "Mold_demo": r_m,
-            }, indent=2))
+            }, indent=2, ensure_ascii=False))
             return
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -381,8 +398,10 @@ def main() -> None:
     r_m = run_one_moose_case(args.moose_bin, "Mold_2D_CZM", mold_params, args.out_dir)
     summary = {
         "stage": "Stage 8 C1 MOOSE 2D Plane-Strain Dual-CZM Conceptual Multiscale Demo",
+        "manuscript_status": "HOLD_LOCAL_DEV_ONLY",
         "no_absolute_failure_load_claim": True,
         "scale_gap_guardrail": guardrail,
+        "parameter_source_table": parameter_source_table,
         "cases": [r_p, r_m],
     }
     (args.out_dir / "stage8_c1_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

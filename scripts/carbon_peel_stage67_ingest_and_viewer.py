@@ -2,10 +2,9 @@
 """
 One-Click Stage 6 & Stage 7 Ingest, Verification, Stage 8 A1-A3 Trigger, and
 Standalone Interactive 3D Trajectory Viewer (Nonwoven VGCF + 4-Sphere CB Clusters + Ag):
-  - Validates dup_steps == 0, truncated == False, 40-col peel_summary.csv integrity,
-    peak-compaction Hertz delta/R audit (P_lam <= 150 MPa), and preregistered predictions
-    (S6-P1..P3, S7-P1..P2).
-  - Automatically runs Stage 8 A1-A3 zero-run postprocessor if numpy/scipy are available.
+  - Validates dup_steps == 0, truncated == False (explicitly failing if QC keys are missing!),
+    40-col peel_summary.csv integrity, and peak-compaction Hertz delta/R audit (P_lam <= 150 MPa).
+  - Automatically runs Stage 8 A1-A3 zero-run postprocessor with check=True (never swallows failures).
   - Generates a zero-CDN, single-file interactive 3D HTML viewer (HTML5 Canvas 3D orbit/zoom +
     playback slider + Pouch vs Mold toggle + particle-type visibility) for nonwoven VGCF,
     4-sphere Denka CB clusters, and Ag nanoparticles.
@@ -88,13 +87,18 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
 
     trunc_fails = []
     dup_fails = []
+    missing_qc_keys = []
     hertz_table = []
     rows_compact = []
     for c in cases:
         cid = c.get("case_id", "")
-        if c.get("truncated", False):
+        if "truncated" not in c:
+            missing_qc_keys.append(f"{cid}:missing_truncated")
+        elif c["truncated"]:
             trunc_fails.append(cid)
-        if int(c.get("dup_steps", 0)) != 0:
+        if "dup_steps" not in c:
+            missing_qc_keys.append(f"{cid}:missing_dup_steps")
+        elif int(c["dup_steps"]) != 0:
             dup_fails.append(cid)
         ha = c.get("peak_comp_hertz_audit") or {}
         if ha.get("available"):
@@ -105,6 +109,7 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
                 "p95_dR_cb": ha.get("p95_delta_over_R_cb_cb"),
                 "max_dR_cb": ha.get("max_delta_over_R_cb_cb"),
                 "area_ratio_inter_peak": ha.get("area_ratio_inter_peak"),
+                "area_ratio_inter_peak_p1_s8_0_note": "Verify dR=delta*Reff against raw pairs_peak_comp dump before external reporting",
             })
         rows_compact.append({
             "case_id": cid,
@@ -113,9 +118,9 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
             "sigma_max_MPa": round(float(c.get("sigma_max_MPa", 0.0)), 4),
             "G_dem_mJm2": round(float(c.get("G_dem_J_m2", 0.0)) * 1e3, 3),
             "G_grip_mJm2": round(float(c.get("G_dem_grip_J_m2", 0.0)) * 1e3, 3),
-            "break_location": c.get("break_location", ""),
-            "truncated": bool(c.get("truncated", False)),
-            "dup_steps": int(c.get("dup_steps", 0)),
+            "break_location": c.get("break_location", "missing_break_location"),
+            "truncated": c.get("truncated", "missing"),
+            "dup_steps": c.get("dup_steps", "missing"),
             "brk_comp_peel": (
                 f"{c.get('bond_break_stats', {}).get('nbonds_broken_comp', 0)}/"
                 f"{c.get('bond_break_stats', {}).get('nbonds_broken_peel', 0)}"
@@ -124,12 +129,13 @@ def validate_stage_dir(stage_dir: Path, stage_label: str) -> dict[str, Any]:
 
     return {
         "stage": stage_label,
-        "status": "PASS" if (not trunc_fails and not dup_fails and len(cases) > 0) else "CHECK_FLAGS",
+        "status": "PASS" if (not trunc_fails and not dup_fails and not missing_qc_keys and len(cases) > 0) else "CHECK_FLAGS",
         "n_cases": len(cases),
         "csv_rows": csv_rows,
         "csv_cols": csv_cols,
         "trunc_fails": trunc_fails,
         "dup_fails": dup_fails,
+        "missing_qc_keys": missing_qc_keys,
         "cases": rows_compact,
         "peak_comp_hertz_audit": hertz_table,
     }
@@ -322,7 +328,7 @@ def main() -> None:
             if args.run_a1_a3:
                 pp_script = Path(__file__).resolve().parent / "carbon_peel_stage8_postproc_A1_A3.py"
                 out_a = args.out_dir / f"{label.lower().replace(' ', '')}_A1_A3.json"
-                subprocess.run([sys.executable, str(pp_script), "--stage-dir", str(sdir), "--out-json", str(out_a)], check=False)
+                subprocess.run([sys.executable, str(pp_script), "--stage-dir", str(sdir), "--out-json", str(out_a)], check=True)
 
     (args.out_dir / "stage67_audit_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if traj_map:

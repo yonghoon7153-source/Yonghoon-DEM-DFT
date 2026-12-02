@@ -499,7 +499,8 @@ def main() -> None:
     ap.add_argument("--stage6-cache", type=Path, default=None)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--pilot", action="store_true", help="Run 3-case Pouch 1 MPa local pilot (mix45 + free-z + const-z).")
+    ap.add_argument("--pilot", action="store_true", help="Run Pouch 1 MPa local pilot (mix45 + free-z + const-z, or subset via --modes).")
+    ap.add_argument("--modes", nargs="+", default=None, choices=["mix45", "mode2_freez", "mode2_constz"], help="Optional subset of shear_modes to run.")
     ap.add_argument("--v-pull", type=float, default=0.10, help="Pull/shear velocity in m/s (use 0.05 for v/2 rate-sensitivity pilot).")
     args = ap.parse_args()
 
@@ -521,6 +522,8 @@ def main() -> None:
         nw_cache.write_text(json.dumps(settled_nw, indent=2) + "\n", encoding="utf-8")
 
     specs = build_stage8_b1_specs(pilot_only=args.pilot, v_pull=args.v_pull)
+    if args.modes:
+        specs = [sp for sp in specs if sp["shear_mode"] in args.modes]
     out_map: dict[str, dict[str, Any]] = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(_run_one, sp, args.lmp_bin, str(args.out_dir), settled_nw): sp["case_id"] for sp in specs}
@@ -528,9 +531,11 @@ def main() -> None:
             out_map[futs[f]] = f.result()
 
     ordered = [out_map[sp["case_id"]] for sp in specs]
-    summary = {"stage": "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production", "cases": ordered}
-    (args.out_dir / "stage8_b1_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(f"[STAGE 8 B1 COMPLETE] {len(ordered)} cases -> {args.out_dir / 'stage8_b1_summary.json'}", flush=True)
+    v_suffix = "" if abs(args.v_pull - 0.10) < 1e-6 else f"_v{str(args.v_pull).replace('.', 'p')}"
+    summary_name = f"stage8_b1_summary{v_suffix}.json"
+    summary = {"stage": "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production", "v_pull_mps": args.v_pull, "cases": ordered}
+    (args.out_dir / summary_name).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    print(f"[STAGE 8 B1 COMPLETE] {len(ordered)} cases -> {args.out_dir / summary_name}", flush=True)
 
 
 if __name__ == "__main__":

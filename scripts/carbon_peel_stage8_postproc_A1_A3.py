@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
 """
-Stage 8 Zero-Run Post-Processing Engine (A1 + A2 + A3) — v2 (Claude P1-S8-0..4 / P2-S8-1..8 Fixed):
+Stage 8 Zero-Run Post-Processing Engine (A1 + A2 + A3) — v3 (Claude N-P1-1..2 / N-P2-1..2 / P1-S8-4 Fixed):
   A1 (MUST): Causal energy comparison of G_DEM and G_grip against:
-             - JKR force-controlled pull-off work (0.4413 * W * pi * a0^2, LAMMPS jkr instability)
-             - JKR fixed-grip pull-off work (0.6367 * W * pi * a0^2; ratio = 0.6931)
-             - Dupre real-contact work (sum W_ij * pi * a_ij^2 / A_app, using exact dR = delta * Reff!)
-             - BPM bond-breakage elastic estimate (when bond_break_stats present)
-             - Unattributed residual ("미분해 잔여": G_DEM - G_JKR_ref - G_BPM) & bulk/elastic residual (G_grip - G_DEM).
+             - JKR force-controlled pull-off work U_fl = 0.4413 * W * pi * a0^2 (PRIMARY baseline; matches LAMMPS jkr B2 W_sep/W_fc = 1.0000)
+             - JKR fixed-grip pull-off work U_fg = 0.6367 * W * pi * a0^2 (secondary reference; ratio = 0.6931)
+             - Dupre real-contact work (sum W_ij * pi * a_ij^2 / A_app, using exact dR = delta * Reff)
+             - BPM bond-breakage elastic estimate (when bond_break_stats present; explicitly flagged if absent)
+             - Unattributed residual ("미분해 잔여": G_DEM - G_JKR_fl_ref - G_BPM) & bulk/elastic residual (G_grip - G_DEM).
   A2 (HIGH, 1-panel compact):
              VGCF fiber orientation tensor A_zz (noting generator contribution),
              contact fabric tensor deviator F'_zz & force-chain stats on BOTH peak-loaded (pairs_peak_comp)
-             and unloaded equilibrium (pairs_step0) states.
+             and unloaded equilibrium (pairs_step0) states (explicit missing_peak_dump flag if absent).
   A3 (HIGH, STRICT 3-HAZARD LOCK):
              (1) 3D voxel inscribed pore diameter stats & transport tortuosity tau2 = eps / (D_eff/D0)
                  [P1-S8-3: transport tau2, NOT geometric tortuosity; P2-S8-6: NO z-wrap in x/y;
+                  N-P1-2: percolating-component-only solve + strict NaN/singularity error;
                   LOCK: geometric_pore_channel_only — NEVER claim as Li deposition path, Sandoval 2025]
-             (2) Bulk + Holm series contact network vs voxel continuum upper bound
-                 [P1-S8-4: series bulk + Holm resistance; P2-S8-7: no arbitrary CNF x2 factor;
+             (2) Bulk + Holm series contact network vs voxel continuum reference (grid/alignment sensitive; NOT an upper bound)
+                 [P1-S8-4: series bulk + Holm resistance, no upper-bound claim; P2-S8-7: no arbitrary CNF x2 factor;
+                  N-P1-2: percolating-component-only solve + strict NaN/singularity error;
                   LOCK: dimensionless Mold/Pouch relative ratio ONLY — NEVER absolute S/cm]
              (3) 3D pore-diameter distribution shift ONLY [LOCK: NEVER compute Coble creep rate, Park 2025].
 
-Matches locked preregistration (v2):
+Matches locked preregistration (v3):
   docs/reviews/dft_carbon_peel_stage8_followup_20261201/stage8_followup_preregistration.md
 """
 from __future__ import annotations
@@ -29,12 +31,14 @@ import argparse
 import json
 import math
 import sys
+import warnings
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from scipy import ndimage, sparse
-from scipy.sparse.linalg import spsolve
+from scipy.sparse.csgraph import connected_components
+from scipy.sparse.linalg import LinearOperator, MatrixRankWarning, cg, spsolve
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import carbon_peel_stage1_run as s1
@@ -202,19 +206,25 @@ def compute_A1_energy_decomposition(
     if bbs is None:
         G_bpm_est = None
         bpm_val = 0.0
+        bpm_status = "not_provided"
     else:
         brk_peel = int(bbs["nbonds_broken_peel"])
         # Stage 7 bond_type 3 (CB neck): 0.5 * Fcr^2 / Kr = 0.0833 fJ per broken bond (estimate, not upper bound for binder)
         e_bond_J = 0.5 * (120.0 ** 2) / 8.64e4 * 1e-15
         bpm_val = (brk_peel * e_bond_J) / A_app_m2
         G_bpm_est = round(bpm_val * 1e3, 4)
+        bpm_status = "cb3_elastic_estimate"
 
-    # P2-S8-2 FIX: explicit break_location dispatch (intralayer -> band, else interface)
-    brk_loc = str(case_rec.get("break_location", "interface"))
+    # P2-S8-2 & P3 FIX: do NOT silently default missing break_location to 'interface'
+    raw_brk = case_rec.get("break_location")
+    brk_missing = raw_brk is None or str(raw_brk).strip() == ""
+    brk_loc = "missing_break_location" if brk_missing else str(raw_brk)
     use_band = "intralayer" in brk_loc.lower()
     G_jkr_ref_fg = G_jkr_fg_band if use_band else G_jkr_fg_inter
     G_jkr_ref_fl = G_jkr_fl_band if use_band else G_jkr_fl_inter
-    G_unattributed_residual = G_dem - G_jkr_ref_fg - bpm_val
+    # N-P2-1 FIX: PRIMARY baseline is U_fl (force-controlled, 0.4413, matching LAMMPS jkr B2 W_sep/W_fc = 1.0000)
+    G_unattributed_residual_fl = G_dem - G_jkr_ref_fl - bpm_val
+    G_unattributed_residual_fg = G_dem - G_jkr_ref_fg - bpm_val
     G_grip_minus_dem = G_grip - G_dem
 
     def pct(val: float, denom: float) -> float:
@@ -222,7 +232,10 @@ def compute_A1_energy_decomposition(
 
     return {
         "break_location": brk_loc,
+        "break_location_missing": brk_missing,
         "ref_zone_used": "band_around_z_cnf" if use_band else "interface_type1_vs_2_3",
+        "primary_jkr_baseline": "force_controlled_U_fl_0p4413",
+        "bond_break_status": bpm_status,
         "A_real_over_A_nom_inter": round(area_inter / A_app_um2, 5),
         "A_real_over_A_nom_band": round(area_band / A_app_um2, 5),
         "n_contacts_inter_step0": n_inter,
@@ -234,12 +247,15 @@ def compute_A1_energy_decomposition(
         "G_jkr_force_ctrl_ref_mJm2": round(G_jkr_ref_fl * 1e3, 4),
         "G_jkr_fixed_grip_ref_mJm2": round(G_jkr_ref_fg * 1e3, 4),
         "G_bpm_break_cb3_est_mJm2": G_bpm_est,
-        "G_unattributed_residual_mJm2": round(G_unattributed_residual * 1e3, 4),
+        "G_unattributed_residual_mJm2": round(G_unattributed_residual_fl * 1e3, 4),
+        "G_unattributed_residual_fg_ref_mJm2": round(G_unattributed_residual_fg * 1e3, 4),
         "G_grip_minus_G_dem_mJm2": round(G_grip_minus_dem * 1e3, 4),
         "share_of_G_dem_pct": {
-            "jkr_fixed_grip_ref": pct(G_jkr_ref_fg, G_dem),
+            "jkr_force_ctrl_ref_primary": pct(G_jkr_ref_fl, G_dem),
+            "jkr_fixed_grip_ref_secondary": pct(G_jkr_ref_fg, G_dem),
             "bpm_break_est": pct(bpm_val, G_dem) if G_bpm_est is not None else None,
-            "unattributed_residual": pct(G_unattributed_residual, G_dem),
+            "unattributed_residual_primary_U_fl": pct(G_unattributed_residual_fl, G_dem),
+            "unattributed_residual_secondary_U_fg": pct(G_unattributed_residual_fg, G_dem),
         },
         "share_of_G_grip_pct": {
             "G_dem_band": pct(G_dem, G_grip),
@@ -351,21 +367,84 @@ def compute_A2_fabric_and_force_chains(
 # A3: Transport Tortuosity tau2 (P1-S8-3), Non-Wrapping z-BC (P2-S8-6),
 #     Inscribed Pore Diameter (P2-S8-6), Bulk+Holm Network (P1-S8-4)
 # ---------------------------------------------------------------------------
+def _extract_percolating_mask(m: np.ndarray, periodic_t1: bool, periodic_t2: bool) -> np.ndarray:
+    """
+    [N-P1-2 FIX] Keep ONLY connected components (6-connectivity, respecting periodic transverse BCs)
+    that touch BOTH face 0 (m[0]) AND face -1 (m[-1]).
+    Eliminates floating disconnected clusters (e.g. 1x1x2 islands) that make the interior Laplacian
+    exactly singular.
+    """
+    labels, n_comp = ndimage.label(m)  # 6-connectivity default structure
+    if n_comp == 0:
+        return np.zeros_like(m, dtype=bool)
+    parent = np.arange(n_comp + 1, dtype=np.int32)
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = int(parent[x])
+        return x
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            if ra < rb:
+                parent[rb] = ra
+            else:
+                parent[ra] = rb
+
+    if periodic_t1 and m.shape[1] > 1:
+        a = labels[:, 0, :]
+        b = labels[:, -1, :]
+        both = (a > 0) & (b > 0) & (a != b)
+        if np.any(both):
+            pairs = np.unique(np.stack([a[both], b[both]], axis=1), axis=0)
+            for la, lb in pairs:
+                union(int(la), int(lb))
+    if periodic_t2 and m.shape[2] > 1:
+        a = labels[:, :, 0]
+        b = labels[:, :, -1]
+        both = (a > 0) & (b > 0) & (a != b)
+        if np.any(both):
+            pairs = np.unique(np.stack([a[both], b[both]], axis=1), axis=0)
+            for la, lb in pairs:
+                union(int(la), int(lb))
+
+    roots = np.array([find(i) for i in range(n_comp + 1)], dtype=np.int32)
+    r_f0 = set(int(roots[x]) for x in np.unique(labels[0]) if x > 0)
+    r_f1 = set(int(roots[x]) for x in np.unique(labels[-1]) if x > 0)
+    span = r_f0 & r_f1
+    if not span:
+        return np.zeros_like(m, dtype=bool)
+    keep_lut = np.zeros(n_comp + 1, dtype=bool)
+    for i in range(1, n_comp + 1):
+        if int(roots[i]) in span:
+            keep_lut[i] = True
+    return keep_lut[labels]
+
+
 def _solve_voxel_diffusion_axis(mask: np.ndarray, axis: int) -> float:
     """
     Solve steady Laplace div(grad phi)=0 on boolean phase mask (shape [nz, nx, ny]) along `axis`.
-    CRITICAL FIX (P2-S8-6): Original axis 0 (z) is ALWAYS non-periodic (zero-flux Neumann);
-    only original axes 1 (x) and 2 (y) are periodic!
+    CRITICAL FIXES:
+      - P2-S8-6: Original axis 0 (z) is ALWAYS non-periodic (zero-flux Neumann);
+        only original axes 1 (x) and 2 (y) are periodic!
+      - N-P1-2: Solve ONLY on the percolating connected component(s) spanning BOTH opposite faces;
+        raise RuntimeError immediately on any MatrixRankWarning or non-finite solution (no silent nan_to_num).
     """
     # Map original axes (0=z non-periodic, 1=x periodic, 2=y periodic) after moveaxis(mask, axis, 0)
     orig_axes = [axis] + [a for a in (0, 1, 2) if a != axis]
     periodic_t1 = orig_axes[1] in (1, 2)
     periodic_t2 = orig_axes[2] in (1, 2)
 
-    m = np.moveaxis(mask, axis, 0)
-    n0, n1, n2 = m.shape
-    if n0 < 3 or not np.any(m[0]) or not np.any(m[-1]):
+    m_raw = np.moveaxis(mask, axis, 0)
+    n0, n1, n2 = m_raw.shape
+    if n0 < 3 or not np.any(m_raw[0]) or not np.any(m_raw[-1]):
         return 0.0
+    m = _extract_percolating_mask(m_raw, periodic_t1, periodic_t2)
+    if not np.any(m):
+        return 0.0
+
     idx_map = np.full(m.shape, -1, dtype=np.int32)
     interior_mask = m[1 : n0 - 1]
     n_int = int(np.sum(interior_mask))
@@ -424,14 +503,28 @@ def _solve_voxel_diffusion_axis(mask: np.ndarray, axis: int) -> float:
             ub = u_a[is_b1]
             np.add.at(diag, ub, 1.0)
 
-    isolated = diag <= 0.0
-    diag[isolated] = 1.0
-    rhs[isolated] = 0.0
+    if np.any(diag <= 0.0):
+        raise RuntimeError("N-P1-2 guard: zero-diagonal voxel found after percolating-component extraction!")
     rows_l.append(np.arange(n_int, dtype=np.int32))
     cols_l.append(np.arange(n_int, dtype=np.int32))
     vals_l.append(diag)
-    A = sparse.coo_matrix((np.concatenate(vals_l), (np.concatenate(rows_l), np.concatenate(cols_l))), shape=(n_int, n_int)).tocsc()
-    phi_int = np.nan_to_num(spsolve(A, rhs), nan=0.0)
+    if n_int <= 4000:
+        A = sparse.coo_matrix((np.concatenate(vals_l), (np.concatenate(rows_l), np.concatenate(cols_l))), shape=(n_int, n_int)).tocsc()
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", MatrixRankWarning)
+            phi_int = spsolve(A, rhs)
+    else:
+        # [N-P2-4 FIX] On percolating component, A is strictly SPD -> Jacobi-preconditioned CG is O(N) RAM & fast at dx=20 nm!
+        A = sparse.coo_matrix((np.concatenate(vals_l), (np.concatenate(rows_l), np.concatenate(cols_l))), shape=(n_int, n_int)).tocsr()
+        inv_diag = 1.0 / diag
+        M = LinearOperator((n_int, n_int), matvec=lambda v: inv_diag * v, dtype=np.float64)
+        # Linear initial guess along transport axis accelerates CG convergence
+        x0 = 1.0 - (i0.astype(np.float64) / float(n0 - 1))
+        phi_int, info = cg(A, rhs, x0=x0, rtol=1e-8, atol=0.0, maxiter=20000, M=M)
+        if info != 0:
+            raise RuntimeError(f"N-P1-2/N-P2-4 guard: CG failed to converge (info={info}) in _solve_voxel_diffusion_axis!")
+    if not np.all(np.isfinite(phi_int)):
+        raise RuntimeError("N-P1-2 guard: non-finite solution in _solve_voxel_diffusion_axis!")
 
     z1_mask = m[0] & m[1]
     u1 = idx_map[1][z1_mask]
@@ -469,7 +562,9 @@ def _solve_bulk_plus_holm_network_dimensionless(
       R_bulk_ij = r_i / (pi * r_i^2) + r_j / (pi * r_j^2) = 1/(pi*r_i) + 1/(pi*r_j)
       R_holm_ij = 1 / (2 * a_c)   [using exact dR = delta * Reff!]
       g_ij = 1 / (R_bulk_ij + R_holm_ij)
-    Physically includes bulk resistance so constriction ratio vs voxel continuum is well-posed (P1-S8-4).
+    CRITICAL FIX (N-P1-2): Solve ONLY on connected component(s) spanning BOTH bottom and top electrodes;
+    raise RuntimeError on any MatrixRankWarning or non-finite solution (no silent nan_to_num).
+    Note (P1-S8-4): Complementary model to voxel continuum (grid/alignment sensitive; NOT bounded above by voxel).
     """
     n = len(atoms)
     id_to_i = {int(atoms[k, 0]): k for k in range(n)}
@@ -479,7 +574,41 @@ def _solve_bulk_plus_holm_network_dimensionless(
     top = (z + r) >= (z_hi - 0.12)
     if not np.any(bot) or not np.any(top):
         return 0.0
-    free = ~(bot | top)
+
+    # Precompute edges and extract spanning connected component(s) touching BOTH bot and top
+    edges: list[tuple[int, int, float]] = []
+    adj_r: list[int] = []
+    adj_c: list[int] = []
+    for a1, a2, t1, t2, dist, _fn in pairs:
+        if a1 not in id_to_i or a2 not in id_to_i:
+            continue
+        i, j = id_to_i[a1], id_to_i[a2]
+        if i == j:
+            continue
+        kpair = (min(t1, t2), max(t1, t2))
+        Reff = (r[i] * r[j]) / (r[i] + r[j])
+        delta = (r[i] + r[j]) - dist
+        _, _, _, gamma, Emix = ptbl[kpair]
+        ac = max(s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta * Reff), 1e-6)
+        r_holm = 1.0 / (2.0 * ac)
+        r_bulk = (1.0 / (math.pi * r[i])) + (1.0 / (math.pi * r[j]))
+        g_ij = 1.0 / (r_bulk + r_holm)
+        edges.append((i, j, g_ij))
+        adj_r.extend([i, j])
+        adj_c.extend([j, i])
+
+    if not edges:
+        return 0.0
+    adj = sparse.coo_matrix((np.ones(len(adj_r), dtype=np.int8), (adj_r, adj_c)), shape=(n, n))
+    _n_cc, cc_labels = connected_components(adj, directed=False)
+    bot_ccs = set(int(c) for c in cc_labels[bot])
+    top_ccs = set(int(c) for c in cc_labels[top])
+    span_ccs = bot_ccs & top_ccs
+    if not span_ccs:
+        return 0.0
+    in_span = np.isin(cc_labels, list(span_ccs))
+
+    free = in_span & (~(bot | top))
     f_idx = np.full(n, -1, dtype=np.int32)
     n_free = int(np.sum(free))
     f_idx[free] = np.arange(n_free, dtype=np.int32)
@@ -492,20 +621,9 @@ def _solve_bulk_plus_holm_network_dimensionless(
     bot_edges: list[tuple[int, float]] = []
     direct_current = 0.0
 
-    for a1, a2, t1, t2, dist, _fn in pairs:
-        if a1 not in id_to_i or a2 not in id_to_i:
+    for i, j, g_ij in edges:
+        if not (in_span[i] and in_span[j]):
             continue
-        i, j = id_to_i[a1], id_to_i[a2]
-        kpair = (min(t1, t2), max(t1, t2))
-        Reff = (r[i] * r[j]) / (r[i] + r[j])
-        delta = (r[i] + r[j]) - dist
-        _, _, _, gamma, Emix = ptbl[kpair]
-        # P1-S8-0 FIX: dR = delta * Reff!
-        ac = max(s1.jkr_contact_radius_lammps(Reff, Emix, gamma, delta * Reff), 1e-6)
-        r_holm = 1.0 / (2.0 * ac)
-        r_bulk = (1.0 / (math.pi * r[i])) + (1.0 / (math.pi * r[j]))
-        g_ij = 1.0 / (r_bulk + r_holm)
-
         fi, fj = int(f_idx[i]), int(f_idx[j])
         if fi >= 0 and fj >= 0:
             rows_l.extend([fi, fj])
@@ -531,14 +649,17 @@ def _solve_bulk_plus_holm_network_dimensionless(
     Lz = max(z_hi - z_lo, 0.1)
     if n_free == 0:
         return max(0.0, float(direct_current * Lz / A_app_um2))
-    iso = diag <= 0.0
-    diag[iso] = 1.0
-    rhs[iso] = 0.0
+    if np.any(diag <= 0.0):
+        raise RuntimeError("N-P1-2 guard: zero-diagonal node in _solve_bulk_plus_holm_network_dimensionless!")
     rows_l.extend(range(n_free))
     cols_l.extend(range(n_free))
     vals_l.extend(diag.tolist())
     A = sparse.coo_matrix((vals_l, (rows_l, cols_l)), shape=(n_free, n_free)).tocsc()
-    phi = np.nan_to_num(spsolve(A, rhs), nan=0.0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", MatrixRankWarning)
+        phi = spsolve(A, rhs)
+    if not np.all(np.isfinite(phi)):
+        raise RuntimeError("N-P1-2 guard: non-finite solution in _solve_bulk_plus_holm_network_dimensionless!")
     current = direct_current + sum(g * (1.0 - float(phi[fi])) for fi, g in bot_edges)
     return max(0.0, float(current * Lz / A_app_um2))
 
@@ -656,16 +777,18 @@ def analyze_stage_dir(stage_dir: Path, dx_um: float = 0.020) -> dict[str, Any]:
         a1 = compute_A1_energy_decomposition(c, atoms, pairs, ptbl, A_app, W_cc=w_cc, W_agc=w_agc)
         a2_step0 = compute_A2_fabric_and_force_chains(box, atoms, pairs, state_label="step0_unloaded")
         a2_peak = None
+        a2_peak_status = "missing_peak_dump"
         pk_p = cdir / f"pairs_peak_comp_{cid}.dump"
         pk_a = cdir / f"atoms_peak_comp_{cid}.dump"
         if pk_p.exists() and pk_a.exists():
             pk_box, pk_atoms = read_atoms_dump_first(pk_a)
             pk_pairs = read_pairs_dump_first(pk_p)
             a2_peak = compute_A2_fabric_and_force_chains(pk_box, pk_atoms, pk_pairs, state_label="peak_lamination_loaded")
+            a2_peak_status = "ok"
         a3 = compute_A3_pore_and_relative_conductance(box, atoms, pairs, ptbl, dx_um=dx_um)
         out_cases.append({
             "case_id": cid, "P_form_MPa": c.get("P_form_MPa"),
-            "A1": a1, "A2_unloaded": a2_step0, "A2_peak_loaded": a2_peak, "A3": a3,
+            "A1": a1, "A2_unloaded": a2_step0, "A2_peak_loaded": a2_peak, "A2_peak_status": a2_peak_status, "A3": a3,
         })
 
     ref = min(out_cases, key=lambda x: float(x["P_form_MPa"] or 1e9))

@@ -42,7 +42,7 @@ INVROOT6 = 1.0 / math.sqrt(6.0)
 
 
 def jkr_contact_radius_lammps(Reff: float, Emix: float, gamma: float, dR: float) -> float:
-    """Exact LAMMPS JKR contact radius a(dR) in units micro (um), valid for dR >= -delta_pulloff."""
+    """Exact LAMMPS JKR contact radius a(dR) in units micro (um), where dR = delta * Reff (um^2), valid for delta >= -delta_pulloff."""
     R2 = Reff * Reff
     dR2 = dR * dR
     t0 = gamma * gamma * R2 * R2 * Emix
