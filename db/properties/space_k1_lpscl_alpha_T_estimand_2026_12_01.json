@@ -386,5 +386,14 @@
     "비용": "카드 상한 450 GPU-h 그대로 (어림 가운데 ≈ 330 은 kgy 3090 기준 — ibb 값은 보정 뒤 다시 어림)",
     "못_하는_것": "ibb 와 kgy 의 수치가 같다는 보증은 A_s3 한 입력 (QE) 과 UMA smoke 한 점뿐이다 — UMA MD 궤적이 기계 사이에 같다고 쓰지 않는다 (그래서 α 런은 한 기계)",
     "status": "active — 사용자 2026-12-02 '권고대로 하고' (권고: K1 을 ibb 로 옮기되 처음엔 카드대로 직렬 하나 · 보정 뒤 나누기 결정 / ③ 사면체 자리 MD 기계 = ibb / 11-09 기록의 ibb 주소 가림) · 결정 D-2026-12-02-space-k1-lpscl-alpha-t-amend5-ibb"
+  },
+  "⏩_개정_5_시작_조건_①_ibb_보정_통과_2026_12_02 (기계 검증 · α 결과 아님)": {
+    "잡": "A_G1 (Slurm 381750 · rtx3090 1 장 · 2026-12-02 19:34 시작 · Phase 6 bench.sbatch VERIFY=1)",
+    "판정": "통과 — '! total energy = -2428.95245987 Ry' 가 kgy · gabia 값과 찍힌 자리 전부 같다 (기준 1 × 10⁻⁶ Ry) · Program PWSCF v.7.4.1 · GPU acceleration is ACTIVE · SCF 18 회 수렴",
+    "시간": "PWSCF 2m49.29s WALL (같은 입력 gabia A6000 2m42s · kgy 3090 9m45s — kgy 는 GPU 를 나눠 쓴다) · 잡 전체 RC=0 WALL_S=208 (UMA 한 점 · D3 · 환경 기록 포함)",
+    "UMA_한_점": "tools/modelc_v3/uma_smoke.py (b2o3_relaxV0 · 128 원자 · task omat · cuda) 가 돌았다 · D3 import OK — 이 한 점의 다른 기계 기준값 기록은 저장소에 없다 (기능 확인만 · 비교 판정 아님)",
+    "빌드": "Slurm 381111 · BUILD_OK 2026-12-02 16:33 · DFLAGS -D__PGI -D__CUDA -D__FFTW -D__MPI -D__MPI_MODULE -D__SCALAPACK · GPU_ARCH=86 · ldd not found 0 · hpcx-2.20 libmpi · libnvomp (381097 은 configure 'git needed' 로 멈췄다 — 5227e2e96 로 고침)",
+    "남은_시작_조건": "② 환경 해시 봉인 (Phase 6 env_record.json 값 회수 → 이 카드 런 장부 첫 줄) ③ G0 selftest 를 ibb 에서 다시 · 그 뒤 VRAM 드라이런 (416 · 1,404 원자) · G1 · G-mode · 파일럿 · 큐 나누기는 Phase 7 결과를 본 뒤 새 결정 (Q21)",
+    "status": "기록 — 개정 5 시작 조건 ① 의 판정 (기계 검증 · K1 보고량 값이 아니다)"
   }
 }
