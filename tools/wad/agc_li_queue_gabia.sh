@@ -80,7 +80,7 @@ PY
 decisions_active(){ local d s; for d in "$EXCEPTION_ID" $CARD_DECISIONS; do s=$(decision_state_of "$d")
     [ "$s" = active ] || { echo "$d=${s:-없음}"; return 1; }; done; return 0; }   # MUT:dec
 # ⑦ B 자리 생존 — tmux 세션 또는 BSITE_DIR 아래에서 도는 pw.x (comm 정확히 pw.x · cwd 로 가린다 — 이름으로 남의 잡을 잡지 않는다)
-bsite_alive(){ tmux has-session -t "$BSITE_TMUX" 2>/dev/null && return 0          # MUT:alive
+bsite_alive(){ tmux has-session -t "=$BSITE_TMUX" 2>/dev/null && return 0         # MUT:alive · "=" = 정확한 이름 (12-02 앞글자 일치 결함 — bsite_s2 로 bsite_s2… 를 잡지 않는다)
   local x; for x in $(pgrep -x pw.x 2>/dev/null); do case "$(readlink "/proc/$x/cwd" 2>/dev/null)" in "$BSITE_DIR"|"$BSITE_DIR"/*) return 0;; esac; done
   return 1; }
 # ⑤ B 자리 작업방 *.out — 파일별 오프셋 (우리 잡 시작 뒤 새로 쓰인 부분만 · 시작 뒤 새로 생긴 파일은 처음부터)
@@ -110,7 +110,11 @@ esac
 EOF
   cat > "$T/bin/tmux" <<EOF
 #!/bin/bash
-case "\$*" in has-session*) [ -e "$T/tmux_alive" ];; *) exit 1;; esac
+# 가짜 tmux (has-session -t 만) — 진짜 tmux 처럼 '=이름' 은 정확히 · 아니면 정확히 → 앞글자 순으로 찾는다 (12-02 앞글자 일치 결함을 재려고)
+# 세션 목록 = $T/tmux_sessions 줄마다 + ($T/tmux_alive 가 있으면) bsite_test
+[ "\$1" = has-session ] || exit 1
+t=\$3; L=\$( { cat "$T/tmux_sessions" 2>/dev/null; [ -e "$T/tmux_alive" ] && echo bsite_test; } )
+case "\$t" in =*) printf '%s\n' "\$L" | grep -qxF -- "\${t#=}";; *) printf '%s\n' "\$L" | grep -qxF -- "\$t" || printf '%s\n' "\$L" | grep -q -- "^\$t";; esac
 EOF
   chmod +x "$T/bin/nvidia-smi" "$T/bin/tmux"
   # 가짜 도구 — next_jobs 는 fake_queue 에서 아직 안 끝난 첫 잡 · run_job 은 FAKE_* 에 따라
@@ -145,7 +149,7 @@ if a[0] == "--run_job":
 EOF
   printf '%s' '{"decisions":[{"id":"D-EX","decision_state":"active"},{"id":"D-C1","decision_state":"active"},{"id":"D-C2","decision_state":"active"},{"id":"D-PROP","decision_state":"proposed"}]}' \
     > "$T/repo/db/governance/decisions.json"
-  newrun(){ rm -rf "$T/run"; mkdir -p "$T/run"; echo "$1" > "$T/run/fake_queue"; : > "$T/apps"; echo 30000 > "$T/base"; echo 50000 > "$T/host"; touch "$T/tmux_alive"; }
+  newrun(){ rm -rf "$T/run"; mkdir -p "$T/run"; echo "$1" > "$T/run/fake_queue"; : > "$T/apps"; echo 30000 > "$T/base"; echo 50000 > "$T/host"; touch "$T/tmux_alive"; rm -f "$T/tmux_sessions"; }
   run(){ ( timeout 120 env RUN="$T/run" PY=python3 TOOL="$T/tool.py" REPO="$T/repo" EXCEPTION_ID=D-EX CARD_DECISIONS="D-C1 D-C2" \
       BSITE_DIR="$T/bsite" BSITE_TMUX=bsite_test SAMPLE=0.2 POLL=0.5 WARM=0 KILL_GRACE=2 FAKE_APPS="$T/apps" FAKE_HOST_MIB_FILE="$T/host" \
       PATH="$T/bin:$PATH" "$@" bash "$SELF" > "$T/out" 2>&1 ); echo $?; }
@@ -169,6 +173,10 @@ EOF
     newrun "j1"; rm -f "$T/tmux_alive"
     ck "⛔음성 B 자리 잡이 이미 끝 (tmux 없음 · pw.x 없음) → 15 · 안 띄움" "$(run)/$(ls "$T"/run/jobs 2>/dev/null | wc -l)" 15/0
     ck "B 자리 끝 → queue_STOPPED.txt 에 이유"                  "$(grep -c '예외 소멸' "$T/run/queue_STOPPED.txt" 2>/dev/null)" 1
+    newrun "j1"; rm -f "$T/tmux_alive"; echo bsite_test_other > "$T/tmux_sessions"
+    ck "⛔음성 이름 앞글자만 같은 세션 (bsite_test_other) 은 B 자리가 아니다 → 15 · 안 띄움" "$(run)/$(ls "$T"/run/jobs 2>/dev/null | wc -l)" 15/0
+    newrun "j1"; rm -f "$T/tmux_alive"; echo bsite_test > "$T/tmux_sessions"
+    ck "정확한 이름의 B 자리 세션 (목록에서) 은 살아 있다 → 0"            "$(run FAKE_SLEEP=0.5)" 0
     newrun "j1"; rm -f "$T/tmux_alive"; cp /bin/sleep "$T/bin/pw.x"
     ( cd "$T/bsite/relax_dft/r1" && exec "$T/bin/pw.x" 30 ) & PW=$!
     ck "B 자리 tmux 없어도 그 작업방의 pw.x 가 살아 있으면 돈다 → 0" "$(run FAKE_SLEEP=0.5)" 0
@@ -267,6 +275,7 @@ if [ "${1:-}" = "--mutate" ]; then
   mut start   start     '/MUT:start/s/\[ "\$u" -le "\$START_MAX" \]/true/'
   mut hostst  hoststart '/MUT:start/s/\[ "\$h" -ge "\$HOST_START" \]/true/'
   mut alive   alive     '/MUT:alive/s/^bsite_alive(){ tmux has-session/bsite_alive(){ return 0; tmux has-session/'
+  mut aliveq  alive     '/MUT:alive/s/has-session -t "=\$BSITE_TMUX"/has-session -t "\$BSITE_TMUX"/'
   mut dec     dec       '/MUT:dec/s/\[ "\$s" = active \] ||/true ||/'
   mut stop    g2        '/MUT:stop/s/exit "\$kcode"/continue/'
   mut oom     misc      '/MUT:oom/s/grep -aqiE "CUDA out of memory|OutOfMemoryError"/false/'
