@@ -189,26 +189,6 @@
    "blank": 0.836
   },
   {
-   "key": "fS2",
-   "kind": "figure",
-   "label": "S2",
-   "page": 15,
-   "file": "fig_S2.png",
-   "caption": "Figure S2. Charge autocorrelation functions (CACFs) of LiFSI/DME at different salt concentrations. The black curve shows the averaged CACF. The colored curves show the individual replica CACFs.",
-   "rotated_deg": 0,
-   "bbox": [
-    64.5,
-    244.8,
-    549.4,
-    338.0
-   ],
-   "w": 2022,
-   "h": 390,
-   "dpi": 300,
-   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.823
-  },
-  {
    "key": "fS3",
    "kind": "figure",
    "label": "S3",
@@ -228,26 +208,6 @@
    "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.842,
    "gap_fill": "2026-12-02 --fill_gaps"
-  },
-  {
-   "key": "fS4",
-   "kind": "figure",
-   "label": "S4",
-   "page": 16,
-   "file": "fig_S4.png",
-   "caption": "Figure S4. Charge autocorrelation functions (CACFs) as computed from different [EMIm][DCA] simulations. The black curve shows the averaged CACF. The colored curves show the individual replica CACFs.",
-   "rotated_deg": 0,
-   "bbox": [
-    64.9,
-    425.4,
-    547.3,
-    518.6
-   ],
-   "w": 2011,
-   "h": 389,
-   "dpi": 300,
-   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.72
   },
   {
    "key": "fS5",
@@ -429,26 +389,6 @@
    "dpi": 300,
    "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.925
-  },
-  {
-   "key": "fS17",
-   "kind": "figure",
-   "label": "S17",
-   "page": 26,
-   "file": "fig_S17.png",
-   "caption": "Figure S17. EH conductivity, NE conductivity, and anion-cation cross contribution as obtained from the LiFSI/DME simulations with different maximum correlation depths (top) and the corresponding standard error (bottom).",
-   "rotated_deg": 0,
-   "bbox": [
-    64.9,
-    317.7,
-    547.3,
-    462.7
-   ],
-   "w": 2011,
-   "h": 605,
-   "dpi": 300,
-   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
-   "blank": 0.927
   },
   {
    "key": "fS18",
@@ -1026,6 +966,62 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "fS2",
+   "file": "fig_S2.png",
+   "page": 15,
+   "bbox": [
+    64.5,
+    244.8,
+    549.4,
+    338.0
+   ],
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "caption": "Figure S2. Charge autocorrelation functions (CACFs) of LiFSI/DME at different salt concentrations. The black curve shows",
+   "png_sha256": "fa97fb454d3f365e34260f8d0417ef49d9e52a5207383bddffb38bcecd6acff0",
+   "date": "2026-12-02",
+   "why": "이 PNG 는 그림 S3 (CACF 적분 · 세로축 'CACF Integral' · LiFSI/DME 1.0/2.0/3.5 M) 그래픽의 위쪽 (가로축 눈금 글자 없음) — 그림 S2 (CACF 자체) 가 아니다 · 같은 그래픽 전체는 fS3 (2026-12-02 fill) · 진짜 S2 그래픽은 아직 안 잘렸다 (캡션 p15 · 그래픽 자리 미확인)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_review.json",
+   "added_by": "extract 2026-09-09"
+  },
+  {
+   "key": "fS4",
+   "file": "fig_S4.png",
+   "page": 16,
+   "bbox": [
+    64.9,
+    425.4,
+    547.3,
+    518.6
+   ],
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "caption": "Figure S4. Charge autocorrelation functions (CACFs) as computed from different [EMIm][DCA] simulations. The black curve ",
+   "png_sha256": "f1d0f626cb3a0559e4b00c02a011c456476c6277d4a7c80ab9c306e75e079b37",
+   "date": "2026-12-02",
+   "why": "이 PNG 는 그림 S5 (CACF 적분 · [EMIm][DCA] IL¹²⁵ · IL¹²⁵long · IL²⁵⁰) 그래픽의 위쪽 — 그림 S4 (CACF 자체) 가 아니다 · 전체는 fS5 (2026-12-02 fill) · 진짜 S4 그래픽은 아직 안 잘렸다 (캡션 p16)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_review.json",
+   "added_by": "extract 2026-09-09"
+  },
+  {
+   "key": "fS17",
+   "file": "fig_S17.png",
+   "page": 26,
+   "bbox": [
+    64.9,
+    317.7,
+    547.3,
+    462.7
+   ],
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "caption": "Figure S17. EH conductivity, NE conductivity, and anion-cation cross contribution as obtained from the LiFSI/DME simulat",
+   "png_sha256": "143a3852d0fee536bd8dfcd41acc978886e6024a89705f074bd4a72d8b708fd3",
+   "date": "2026-12-02",
+   "why": "이 PNG 는 그림 S18 ([EMIm][DCA] 여섯 계 중 윗줄 셋 · 가로축 글자 없음) — 그림 S17 (LiFSI/DME) 이 아니다 · 전체는 fS18 (2026-12-02 fill) · 진짜 S17 그래픽은 아직 안 잘렸다 (캡션 p26)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_review.json",
+   "added_by": "extract 2026-09-09"
   }
  ]
 }

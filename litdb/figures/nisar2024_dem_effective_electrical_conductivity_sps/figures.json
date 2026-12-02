@@ -84,13 +84,12 @@
    "blank": 0.952
   },
   {
-   "key": "f5",
+   "key": "f6",
    "kind": "figure",
-   "label": "5",
+   "label": "6",
    "page": 7,
-   "file": "fig_5.png",
-   "caption": "Fig. 5 SEM image showing grain boundaries in sintered NiAl sample with porosity 0.05 a multiple grain boundaries visible, b zoomed image of one boundary with a measured thickness of 0.36µm",
-   "rotated_deg": 0,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 Neck size distribution w.r.t porosity",
    "bbox": [
     45.0,
     229.9,
@@ -102,26 +101,7 @@
    "dpi": 300,
    "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
    "blank": 0.9,
-   "gap_fill": "2026-12-02 --fill_gaps"
-  },
-  {
-   "key": "f6",
-   "kind": "figure",
-   "label": "6",
-   "page": 7,
-   "file": "fig_6.png",
-   "caption": "Fig. 6 Neck size distribution w.r.t porosity",
-   "bbox": [
-    45.0,
-    273.8,
-    292.0,
-    400.6
-   ],
-   "w": 1030,
-   "h": 530,
-   "dpi": 300,
-   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
-   "blank": 0.898
+   "recrop": "2026-12-02 · 기존 크롭 [45.0, 273.8, 292.0, 400.6] 이 위쪽 (범례 넷 · 세로축 약 18 % 위) 을 잘랐다 → --fill_gaps 가 f5 로 잘못 붙인 크롭 (그 PNG 바이트 그대로 · bbox [45.0, 229.9, 292.0, 400.6]) 이 이 그림 전체라 옮겼다 · litdb/_curation/crop_gaps_fill_2026_12_02_review.json"
   },
   {
    "key": "f7",
@@ -231,6 +211,27 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "f5",
+   "file": "fig_5.png",
+   "page": 7,
+   "bbox": [
+    45.0,
+    229.9,
+    292.0,
+    400.6
+   ],
+   "src": "39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf",
+   "caption": "Fig. 5 SEM image showing grain boundaries in sintered NiAl sample with porosity 0.05 a multiple grain boundaries visible",
+   "png_sha256": "a2fd8e33aa59b86ffa90df175ad1a75bd232e3fe579eb8ce81e613717f991c5d",
+   "date": "2026-12-02",
+   "why": "이 크롭은 그림 6 (목 크기 분포 히스토그램) 전체다 — 그림 5 (SEM) 가 아니다 · 같은 PNG 를 f6 크롭으로 옮겼다 (f6 recrop) · 진짜 그림 5 는 아직 안 잘렸다",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_review.json",
+   "added_by": "--fill_gaps 2026-12-02",
+   "moved_to": "f6"
   }
  ]
 }

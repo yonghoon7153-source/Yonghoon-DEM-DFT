@@ -17,16 +17,17 @@
    "rotated_deg": 0,
    "bbox": [
     39.6,
-    26.0,
+    36.3,
     555.6,
     453.9
    ],
    "w": 2151,
-   "h": 1784,
+   "h": 1741,
    "dpi": 300,
    "src": "29. InfoMat - 2022 - Wang - Improving thermal stability of sulfide solid electrolytes  An intrinsic theoretical paradigm.pdf",
-   "blank": 0.811,
-   "gap_fill": "2026-12-02 --fill_gaps"
+   "blank": 0.812,
+   "gap_fill": "2026-12-02 --fill_gaps",
+   "recrop": "2026-12-02 · 위 43 px (쪽 머리말 '4 of 16 | WILEY … WANG ET AL.' 줄 · 아래는 빈 줄) 를 잘라냈다 (같은 300 dpi 렌더의 부분 · bbox 윗변 26.0 → 36.3 pt) · litdb/_curation/crop_gaps_fill_2026_12_02_review.json"
   },
   {
    "key": "f2",

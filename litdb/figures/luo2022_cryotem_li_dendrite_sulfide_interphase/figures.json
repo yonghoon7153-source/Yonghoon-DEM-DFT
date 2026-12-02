@@ -109,27 +109,6 @@
    "blank": 0.834
   },
   {
-   "key": "fS2",
-   "kind": "figure",
-   "label": "S2",
-   "page": 1,
-   "file": "fig_S2.png",
-   "caption": "Figure 2 Two-transistor analogy of the p-n-p-n diode.",
-   "rotated_deg": 0,
-   "bbox": [
-    23.0,
-    305.5,
-    2362.0,
-    452.6
-   ],
-   "w": 2990,
-   "h": 189,
-   "dpi": 92,
-   "src": "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
-   "blank": 0.968,
-   "gap_fill": "2026-12-02 --fill_gaps"
-  },
-  {
    "key": "fS3",
    "kind": "figure",
    "label": "S3",
@@ -242,6 +221,26 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "fS2",
+   "file": "fig_S2.png",
+   "page": 1,
+   "bbox": [
+    23.0,
+    305.5,
+    2362.0,
+    452.6
+   ],
+   "src": "72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
+   "caption": "Figure 2 Two-transistor analogy of the p-n-p-n diode.",
+   "png_sha256": "5552e8a6cf998080ff32fa88a3c00d96c9f0133db6ca46f3aa96806d82ca3255",
+   "date": "2026-12-02",
+   "why": "SI p1 의 다른 문서 쪽 'Figure 2 Two-transistor analogy of the p-n-p-n diode' 를 잘랐다 — 이 논문의 그림 S2 (계면 Raman vs 표준 Li2S) 가 아니다 · 번호 차례도 깬다 (fS1 p5 · fS3 p6) · 진짜 S2 는 벡터 그래픽이라 아직 안 잘렸다 (digest 도 그렇게 적었다)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_02_review.json",
+   "added_by": "--fill_gaps 2026-12-02"
   }
  ]
 }

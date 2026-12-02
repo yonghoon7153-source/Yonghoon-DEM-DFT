@@ -1,0 +1,570 @@
+{
+ "generated": "2026-12-02",
+ "about": "--fill_gaps 첫 적용 (lab 커밋 d065568d3 · 21 장 · 15 편) 을 한 장씩 열어 본 판정과 처분 · 그 뒤 도구에 더한 검사 둘 (page_order · overlap)",
+ "report": "litdb/_curation/crop_gaps_fill_2026_12_02.json",
+ "seen": "21/21 — PNG 를 Read 로 열어 캡션과 대조 (기존 크롭 zaby fS2 · fS4 · fS17 · nisar f6 도 열어 봄 · ngandjong t1 은 bbox 로만 판단 · 안 봄)",
+ "summary": {
+  "ok": 18,
+  "wrong": 2,
+  "cosmetic": 1,
+  "wrong_keys": [
+   "luo2022 fS2",
+   "nisar2024 f5"
+  ],
+  "cosmetic_keys": [
+   "wang2022 f1"
+  ],
+  "existing_wrong": [
+   "zaby2026 fS2 · fS4 · fS17 (옆 그림 S3 · S5 · S18 의 위쪽만 — 09-09 추출)",
+   "nisar2024 f6 (위쪽 범례가 잘림 — 08-05 추출)"
+  ]
+ },
+ "verdicts": [
+  {
+   "slug": "bucci2017_chemomech_failure_assb_cycling_czm",
+   "key": "f3",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "c62b6a60a056fffd92319688bd842366026b23aebfe8f8a3694e09ea2d09b9c0"
+  },
+  {
+   "slug": "bucci2017_chemomech_failure_assb_cycling_czm",
+   "key": "f4",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "abed3a578ea2d6bf717ec7d8179d8c2e5e5c81fbf486ac8d47be6a88e9979b4e"
+  },
+  {
+   "slug": "chen2011_percolation_micromodel_composite_electrode",
+   "key": "f3",
+   "page": 4,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "c4c47fbc3d73a571d60e86ef3c81c04b66d5a4c943ed373276e29d02fde7ae21"
+  },
+  {
+   "slug": "kahle2020_ht_aimd_screening",
+   "key": "f16",
+   "page": 15,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "01d977a3762182174507b2fa5decdfad09580cf186a9a71770465e1a8790a482"
+  },
+  {
+   "slug": "kim2025_li3ycl6_new_crystal_structure",
+   "key": "f1",
+   "page": 4,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "b37b7d755d514fb4a2fe325a2979608af72930939fcb46a2a440081dbab3699b"
+  },
+  {
+   "slug": "kim2025_li3ycl6_new_crystal_structure",
+   "key": "f2",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "1f88b6b3fe3ea40ad5d7ca85062c173235c0545f73af6b9e9d7bf007ba78838d"
+  },
+  {
+   "slug": "kim2026_hts_li3sc2po43_coating_midni_ncm",
+   "key": "f2",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "a4e026f9f88ded11002cb8365dc87b2692f434d27bb7b3f321ea543a4769d3c2"
+  },
+  {
+   "slug": "kim2026_hts_li3sc2po43_coating_midni_ncm",
+   "key": "f3",
+   "page": 7,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "0919148555d6322acca88db030627ef1e70d52d6bcfead63239ad55035af21b7"
+  },
+  {
+   "slug": "koo2026_swcnt_sheath_thick_electrode",
+   "key": "f2",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "bba639faab2db88fa27f6bd86d1f2ab05c9693dd9dbfaf2103b5df99198fb047"
+  },
+  {
+   "slug": "liu2026_finetuning_umlip_tutorial",
+   "key": "f10",
+   "page": 16,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "3cad0b63e0242ce3767f6a5329a4cca027739e3b506aae156159914a4262928c"
+  },
+  {
+   "slug": "luo2022_cryotem_li_dendrite_sulfide_interphase",
+   "key": "fS2",
+   "page": 1,
+   "verdict": "wrong",
+   "note": "SI p1 의 다른 문서 쪽 'Figure 2 Two-transistor analogy of the p-n-p-n diode' — 이 논문 그림 S2 (계면 Raman vs 표준 Li₂S) 가 아니다 → 뺌",
+   "png_sha256_lab": "5552e8a6cf998080ff32fa88a3c00d96c9f0133db6ca46f3aa96806d82ca3255"
+  },
+  {
+   "slug": "ma2024_sb_doping_lpsc_conductivity",
+   "key": "f3",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "ea2eb3b20f11ad681a988999012c07c90d79c6e7bb5b331e9b5293dabfd773e3"
+  },
+  {
+   "slug": "ma2024_sb_doping_lpsc_conductivity",
+   "key": "f4",
+   "page": 7,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "81ea1b0dec5581cf051d2a8d9798bfd8a5dcbe8db0a8367841fdadeea015b0f8"
+  },
+  {
+   "slug": "ngandjong2021_dem_calendering_digital_twin",
+   "key": "f1",
+   "page": 3,
+   "verdict": "ok",
+   "note": "캡션과 맞음 (계산 흐름도) · 같은 쪽 기존 t1 은 쪽 전체 크롭 (표 크롭의 흔한 꼴 · bbox 로만 판단 · 그림은 안 봄 · 손대지 않음)",
+   "png_sha256_lab": "4265a2c9be09422aa1db0a6527a2193b8a82826a8d0faa75095d0a4373c21e99"
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "key": "f5",
+   "page": 7,
+   "verdict": "wrong",
+   "note": "그림 6 (목 크기 분포 히스토그램) 전체 — 그림 5 (SEM) 가 아니다 → 뺌 · 같은 PNG 를 f6 크롭으로 옮김 (기존 f6 는 위쪽이 잘렸었다)",
+   "png_sha256_lab": "a2fd8e33aa59b86ffa90df175ad1a75bd232e3fe579eb8ce81e613717f991c5d"
+  },
+  {
+   "slug": "petmad2026_lightweight_universal_interatomic_potential_mad",
+   "key": "fS1",
+   "page": 3,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "a53821c93a7494ae6ecbe4cb770b682b803eb1367b68f538b8d2b63009cb8c0c"
+  },
+  {
+   "slug": "wang2022_sulfide_thermal_stability_th_descriptor",
+   "key": "f1",
+   "page": 4,
+   "verdict": "cosmetic",
+   "note": "그림은 맞다 · 위에 쪽 머리말 줄 ('4 of 16 | WILEY … WANG ET AL.') 이 들어감 → 위 43 px 잘라냄",
+   "png_sha256_lab": "a62f715a4c960d6aa610e502b10a5550127f7490caca8990e91f3de30098961f"
+  },
+  {
+   "slug": "whitten2023_ups_practical_best_practices",
+   "key": "f1",
+   "page": 2,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "7f1bd35770048f52c61f657f760ce14c11340e8d37add56a0f7bca42c10af48b"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "key": "fS3",
+   "page": 15,
+   "verdict": "ok",
+   "note": "캡션과 맞음 (LiFSI/DME CACF 적분 · 세 농도) · 기존 fS2 가 이 그래픽의 위쪽만 잘라 놓았던 것 (fS2 뺌)",
+   "png_sha256_lab": "f635e7b96a536320dd5eece259947609f516bad842fe7379c7a6a467f7997f22"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "key": "fS5",
+   "page": 16,
+   "verdict": "ok",
+   "note": "캡션과 맞음 ([EMIm][DCA] CACF 적분) · 기존 fS4 가 이 그래픽의 위쪽만 (fS4 뺌)",
+   "png_sha256_lab": "c57b0c0760d0b8efa6283de3b1ac26f6cce5286e20116d96b72af76a22f35e08"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "key": "fS18",
+   "page": 26,
+   "verdict": "ok",
+   "note": "캡션과 맞음 ([EMIm][DCA] 여섯 계 · 가로축 · 범례까지) · 기존 fS17 이 이 그래픽의 윗줄만 (fS17 뺌)",
+   "png_sha256_lab": "40185aba4307d52fd2da8d58bcc8baf8f166e967cc434e1ddb30afb46ee3c677"
+  }
+ ],
+ "actions": [
+  {
+   "slug": "luo2022_cryotem_li_dendrite_sulfide_interphase",
+   "do": "fS2 행 · PNG 뺌 (figures.json withdrawn 에 기록)"
+  },
+  {
+   "slug": "nisar2024_dem_effective_electrical_conductivity_sps",
+   "do": "f5 행 뺌 · 그 PNG (바이트 그대로) 를 fig_6.png 로 옮기고 f6 bbox · h · blank 갱신 + recrop 표지 (withdrawn 에 moved_to f6)"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "do": "기존 fS2 · fS4 · fS17 행 · PNG 뺌 (withdrawn 에 기록 · 그래픽은 아직 안 잘렸다 — 다음 할 일)"
+  },
+  {
+   "slug": "wang2022_sulfide_thermal_stability_th_descriptor",
+   "do": "f1 PNG 위 43 px 잘라냄 (같은 300 dpi 렌더의 부분) · bbox 윗변 26.0 → 36.3 · h 1784 → 1741 · blank 다시 잼 + recrop 표지"
+  },
+  {
+   "slug": "*",
+   "do": "litdb/figures/_sources.json 장수 다시 씀 (extract_figures._write_sources_index · luo 11→10 · nisar 11→10 · zaby 50→47)"
+  }
+ ],
+ "how": "한 번 쓰는 스크립트 (저장소 밖) — extract_figures._dump_like 로 figures.json 을 같은 꼴로 다시 씀 · 행 · PNG 대조 (빠진 PNG 0 · 남는 PNG 0)",
+ "digest_check": "zaby digest 는 S2 · S4 · S17 을 번호로만 댄다 (값은 본문 · 표에서) — digest 는 안 고친다 · luo digest 는 이미 'S2 · S4 는 벡터 그래픽이라 안 잘렸다' 고 적었다 (fill 크롭이 틀린 것과 맞다)",
+ "guards_added": {
+  "page_order": "새 크롭의 쪽이 같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 번호 차례를 깨면 옮기지 않는다 (luo2022 fS2 꼴)",
+  "overlap": "새 그림 크롭이 같은 쪽 기존 그림 크롭 (다른 번호 · 추출기 행 · 표 · 손 크롭 · 같은 번호 패널 제외) 과 작은 쪽 넓이의 50 % 이상 겹치면 옮기지 않는다 (nisar2024 f5 · zaby2026 꼴)",
+  "replay_21": "이번 21 장에 걸면 5 장이 멈춘다 — 틀린 둘 (luo fS2 · nisar f5) + 맞지만 기존 이웃이 틀린 셋 (zaby fS3 · fS5 · fS18) · 나머지 16 장 통과",
+  "selftest": "293 통과 / 0 실패 (전 287)",
+  "mutations": "32/32 빨강 (기존 16 + 새 16 · 같은 값이 되는 변이 1 개는 뺌)"
+ },
+ "survey_existing_rows": {
+  "note": "기존 행끼리 (손 크롭 제외) 에 같은 두 검사를 건 목록 — 손대지 않았다 · 사람이 볼 후보 (2 단 조판의 진짜 차례 바뀜 · 쪽 전체로 잡은 크롭 짝 · 옆 그림 크롭이 섞여 있다)",
+  "page_order": {
+   "rows": 30,
+   "papers": 5,
+   "list": [
+    {
+     "slug": "feilden2024_starcloud_train_ai_in_space",
+     "key": "f4p7",
+     "why": "새 f4p7 p7 < 앞 번호 f3 p8"
+    },
+    {
+     "slug": "feilden2024_starcloud_train_ai_in_space",
+     "key": "f3",
+     "why": "새 f3 p8 > 뒤 번호 f4p7 p7"
+    },
+    {
+     "slug": "hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load",
+     "key": "f6",
+     "why": "새 f6 p5 < 앞 번호 f5 p12"
+    },
+    {
+     "slug": "hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load",
+     "key": "f8",
+     "why": "새 f8 p6 < 앞 번호 f7 p14"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f1",
+     "why": "새 f1 p128 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f2",
+     "why": "새 f2 p129 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f3",
+     "why": "새 f3 p131 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f4",
+     "why": "새 f4 p131 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f5",
+     "why": "새 f5 p134 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f6",
+     "why": "새 f6 p136 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f7",
+     "why": "새 f7 p203 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f8",
+     "why": "새 f8 p205 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f9",
+     "why": "새 f9 p207 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f10",
+     "why": "새 f10 p208 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f11",
+     "why": "새 f11 p208 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f12",
+     "why": "새 f12 p209 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f13",
+     "why": "새 f13 p209 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f14",
+     "why": "새 f14 p210 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f15",
+     "why": "새 f15 p210 > 뒤 번호 f19 p27"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f16",
+     "why": "새 f16 p148 < 앞 번호 f14 p210"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f17",
+     "why": "새 f17 p148 < 앞 번호 f14 p210"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f18",
+     "why": "새 f18 p177 < 앞 번호 f14 p210"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f19",
+     "why": "새 f19 p27 < 앞 번호 f14 p210"
+    },
+    {
+     "slug": "lynch2026_greenkubo_mlip_conductivity_thesis",
+     "key": "f20",
+     "why": "새 f20 p31 < 앞 번호 f14 p210"
+    },
+    {
+     "slug": "stomakhin2013_mpm_snow_elastoplastic",
+     "key": "f9",
+     "why": "새 f9 p7 > 뒤 번호 f10 p6"
+    },
+    {
+     "slug": "stomakhin2013_mpm_snow_elastoplastic",
+     "key": "f10",
+     "why": "새 f10 p6 < 앞 번호 f9 p7"
+    },
+    {
+     "slug": "zhang2026_dryprocess_electrode_architecture_cell_level",
+     "key": "tS1",
+     "why": "새 tS1 p3 > 뒤 번호 tS4 p2"
+    },
+    {
+     "slug": "zhang2026_dryprocess_electrode_architecture_cell_level",
+     "key": "tS2",
+     "why": "새 tS2 p7 > 뒤 번호 tS4 p2"
+    },
+    {
+     "slug": "zhang2026_dryprocess_electrode_architecture_cell_level",
+     "key": "tS3",
+     "why": "새 tS3 p8 > 뒤 번호 tS4 p2"
+    },
+    {
+     "slug": "zhang2026_dryprocess_electrode_architecture_cell_level",
+     "key": "tS4",
+     "why": "새 tS4 p2 < 앞 번호 tS3 p8"
+    }
+   ]
+  },
+  "overlap": {
+   "rows": 35,
+   "papers": 15,
+   "list": [
+    {
+     "slug": "chen2024_space_charge_layer_ncm_linbo3_lpscl",
+     "key": "fS26",
+     "why": "기존 fS27 와 100% 겹침 (쪽 21 · 새 [84.0, 204.9, 514.3, 609.5] · 기존 [84.0, 204.9, 514.4, 609.5])"
+    },
+    {
+     "slug": "chen2024_space_charge_layer_ncm_linbo3_lpscl",
+     "key": "fS27",
+     "why": "기존 fS26 와 100% 겹침 (쪽 21 · 새 [84.0, 204.9, 514.4, 609.5] · 기존 [84.0, 204.9, 514.3, 609.5])"
+    },
+    {
+     "slug": "hlushkou2018_void_space_ion_transport_assb_cathode",
+     "key": "f4",
+     "why": "기존 f5 와 100% 겹침 (쪽 5 · 새 [31.6, 50.6, 413.4, 319.1] · 기존 [31.6, 50.6, 413.4, 473.7])"
+    },
+    {
+     "slug": "hlushkou2018_void_space_ion_transport_assb_cathode",
+     "key": "f5",
+     "why": "기존 f4 와 100% 겹침 (쪽 5 · 새 [31.6, 50.6, 413.4, 473.7] · 기존 [31.6, 50.6, 413.4, 319.1])"
+    },
+    {
+     "slug": "jarray2019_cohesion_driven_mixing_segregation_drum",
+     "key": "fV1",
+     "why": "기존 fV1f 와 100% 겹침 (쪽 1 · 새 [26, 42, 712, 514] · 기존 [422, 92, 600, 495])"
+    },
+    {
+     "slug": "jarray2019_cohesion_driven_mixing_segregation_drum",
+     "key": "fV1f",
+     "why": "기존 fV1 와 100% 겹침 (쪽 1 · 새 [422, 92, 600, 495] · 기존 [26, 42, 712, 514])"
+    },
+    {
+     "slug": "jarray2019_cohesion_driven_mixing_segregation_drum",
+     "key": "fV2",
+     "why": "기존 fV2f 와 100% 겹침 (쪽 2 · 새 [26, 36, 712, 508] · 기존 [422, 86, 600, 490])"
+    },
+    {
+     "slug": "jarray2019_cohesion_driven_mixing_segregation_drum",
+     "key": "fV2f",
+     "why": "기존 fV2 와 100% 겹침 (쪽 2 · 새 [422, 86, 600, 490] · 기존 [26, 36, 712, 508])"
+    },
+    {
+     "slug": "ke2025_orbital_hybridization_mgclo",
+     "key": "fS19",
+     "why": "기존 fS20 와 100% 겹침 (쪽 11 · 새 [84.0, 94.4, 522.7, 221.2] · 기존 [84.0, 94.4, 522.7, 221.2])"
+    },
+    {
+     "slug": "ke2025_orbital_hybridization_mgclo",
+     "key": "fS20",
+     "why": "기존 fS19 와 100% 겹침 (쪽 11 · 새 [84.0, 94.4, 522.7, 221.2] · 기존 [84.0, 94.4, 522.7, 221.2])"
+    },
+    {
+     "slug": "lomeli2024_predicting_reactivity_passivation_ssb_interfaces",
+     "key": "fS2",
+     "why": "기존 fS3 와 100% 겹침 (쪽 4 · 새 [84.0, 464.5, 528.1, 649.3] · 기존 [84.0, 464.5, 528.1, 649.3])"
+    },
+    {
+     "slug": "lomeli2024_predicting_reactivity_passivation_ssb_interfaces",
+     "key": "fS3",
+     "why": "기존 fS2 와 100% 겹침 (쪽 4 · 새 [84.0, 464.5, 528.1, 649.3] · 기존 [84.0, 464.5, 528.1, 649.3])"
+    },
+    {
+     "slug": "lu2024_lowtemp_assb_li2zro3_interface",
+     "key": "fS8",
+     "why": "기존 fS9 와 100% 겹침 (쪽 7 · 새 [84.0, 344.2, 505.8, 748.0] · 기존 [84.0, 344.2, 514.3, 748.0])"
+    },
+    {
+     "slug": "lu2024_lowtemp_assb_li2zro3_interface",
+     "key": "fS9",
+     "why": "기존 fS8 와 100% 겹침 (쪽 7 · 새 [84.0, 344.2, 514.3, 748.0] · 기존 [84.0, 344.2, 505.8, 748.0])"
+    },
+    {
+     "slug": "maginn2019_best_practices_transport_selfdiffusivity_viscosity",
+     "key": "f3",
+     "why": "기존 f4 와 100% 겹침 (쪽 11 · 새 [50.4, 26.0, 587.1, 400.2] · 기존 [319.1, 50.7, 581.4, 230.8])"
+    },
+    {
+     "slug": "maginn2019_best_practices_transport_selfdiffusivity_viscosity",
+     "key": "f4",
+     "why": "기존 f3 와 100% 겹침 (쪽 11 · 새 [319.1, 50.7, 581.4, 230.8] · 기존 [50.4, 26.0, 587.1, 400.2])"
+    },
+    {
+     "slug": "maginn2019_best_practices_transport_selfdiffusivity_viscosity",
+     "key": "f5",
+     "why": "기존 f3 와 55% 겹침 (쪽 11 · 새 [319.1, 305.3, 582.6, 478.0] · 기존 [50.4, 26.0, 587.1, 400.2])"
+    },
+    {
+     "slug": "maginn2019_best_practices_transport_selfdiffusivity_viscosity",
+     "key": "f6",
+     "why": "기존 f7 와 86% 겹침 (쪽 12 · 새 [50.5, 26.0, 587.1, 218.6] · 기존 [319.1, 50.7, 581.3, 245.9])"
+    },
+    {
+     "slug": "maginn2019_best_practices_transport_selfdiffusivity_viscosity",
+     "key": "f7",
+     "why": "기존 f6 와 86% 겹침 (쪽 12 · 새 [319.1, 50.7, 581.3, 245.9] · 기존 [50.5, 26.0, 587.1, 218.6])"
+    },
+    {
+     "slug": "ngandjong2021_dem_calendering_digital_twin",
+     "key": "f7",
+     "why": "기존 f8 와 100% 겹침 (쪽 9 · 새 [407.6, 363.9, 565.8, 586.3] · 기존 [31.6, 238.1, 566.0, 622.1])"
+    },
+    {
+     "slug": "ngandjong2021_dem_calendering_digital_twin",
+     "key": "f8",
+     "why": "기존 f7 와 100% 겹침 (쪽 9 · 새 [31.6, 238.1, 566.0, 622.1] · 기존 [407.6, 363.9, 565.8, 586.3])"
+    },
+    {
+     "slug": "okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces",
+     "key": "fS13",
+     "why": "기존 fS14 와 100% 겹침 (쪽 15 · 새 [79.5, 144.0, 503.7, 289.6] · 기존 [79.5, 144.0, 558.9, 289.6])"
+    },
+    {
+     "slug": "okuno2020_sulfide_vs_oxide_electrolyte_cathode_interfaces",
+     "key": "fS14",
+     "why": "기존 fS13 와 100% 겹침 (쪽 15 · 새 [79.5, 144.0, 558.9, 289.6] · 기존 [79.5, 144.0, 503.7, 289.6])"
+    },
+    {
+     "slug": "qian2026_decanoate_coating_lpscl_moisture_interface",
+     "key": "fS2",
+     "why": "기존 fS3 와 100% 겹침 (쪽 7 · 새 [48.0, 191.2, 567.0, 568.5] · 기존 [48.0, 90.0, 567.0, 568.5])"
+    },
+    {
+     "slug": "qian2026_decanoate_coating_lpscl_moisture_interface",
+     "key": "fS3",
+     "why": "기존 fS2 와 100% 겹침 (쪽 7 · 새 [48.0, 90.0, 567.0, 568.5] · 기존 [48.0, 191.2, 567.0, 568.5])"
+    },
+    {
+     "slug": "so2021_dem_mold_pressure_assb_coldpress",
+     "key": "f3",
+     "why": "기존 f4 와 100% 겹침 (쪽 5 · 새 [94.1, 447.9, 501.2, 730.8] · 기존 [94.1, 447.9, 566.0, 730.8])"
+    },
+    {
+     "slug": "so2021_dem_mold_pressure_assb_coldpress",
+     "key": "f4",
+     "why": "기존 f3 와 100% 겹침 (쪽 5 · 새 [94.1, 447.9, 566.0, 730.8] · 기존 [94.1, 447.9, 501.2, 730.8])"
+    },
+    {
+     "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+     "key": "f9",
+     "why": "기존 f10 와 100% 겹침 (쪽 8 · 새 [0.0, 331.7, 627.0, 613.0] · 기존 [0.0, 331.7, 627.0, 613.0])"
+    },
+    {
+     "slug": "thorntonning1998_adhesive_elastoplastic_contact",
+     "key": "f10",
+     "why": "기존 f9 와 100% 겹침 (쪽 8 · 새 [0.0, 331.7, 627.0, 613.0] · 기존 [0.0, 331.7, 627.0, 613.0])"
+    },
+    {
+     "slug": "warren2026_liquid_phase_thiophosphate_lpscl_synthesis",
+     "key": "fS3",
+     "why": "기존 fS4 와 100% 겹침 (쪽 7 · 새 [79.1, 92.6, 427.0, 293.5] · 기존 [79.1, 92.6, 427.0, 293.5])"
+    },
+    {
+     "slug": "warren2026_liquid_phase_thiophosphate_lpscl_synthesis",
+     "key": "fS4",
+     "why": "기존 fS3 와 100% 겹침 (쪽 7 · 새 [79.1, 92.6, 427.0, 293.5] · 기존 [79.1, 92.6, 427.0, 293.5])"
+    },
+    {
+     "slug": "xu2023_realistic_am_shape_cgmd_calendering",
+     "key": "f4",
+     "why": "기존 f5 와 99% 겹침 (쪽 7 · 새 [302.6, 371.2, 565.8, 697.8] · 기존 [31.6, 171.2, 563.7, 697.8])"
+    },
+    {
+     "slug": "xu2023_realistic_am_shape_cgmd_calendering",
+     "key": "f5",
+     "why": "기존 f4 와 99% 겹침 (쪽 7 · 새 [31.6, 171.2, 563.7, 697.8] · 기존 [302.6, 371.2, 565.8, 697.8])"
+    },
+    {
+     "slug": "xu2026_ndo_codoping_argyrodite",
+     "key": "fS2",
+     "why": "기존 fS3 와 100% 겹침 (쪽 4 · 새 [84.0, 490.7, 503.2, 662.0] · 기존 [84.0, 490.7, 481.3, 662.0])"
+    },
+    {
+     "slug": "xu2026_ndo_codoping_argyrodite",
+     "key": "fS3",
+     "why": "기존 fS2 와 100% 겹침 (쪽 4 · 새 [84.0, 490.7, 481.3, 662.0] · 기존 [84.0, 490.7, 503.2, 662.0])"
+    }
+   ]
+  }
+ },
+ "follow_ups": [
+  "zaby2026 S2 · S4 · S17 의 진짜 그래픽 자르기 — 캡션 p15 · p16 · p26 · 그래픽 자리 미확인 (앞 쪽 아래로 밀렸을 수 있다) · PDF 가 있는 lab 에서",
+  "nisar2024 그림 5 (SEM) 자르기 — 아직 없다",
+  "luo2022 S2 (벡터 Raman) 손 크롭 — digest 가 이미 '안 잘렸다' 로 적어 둠",
+  "wang2022 f1 머리말이 크롭에 들어간 원인 (추출기 위 여백) — PDF 로 확인",
+  "기존 행 겹침 · 차례 목록 (survey_existing_rows) — 인계 카드 §2 다음 ⑤ (키마다) 와 같이 본다"
+ ]
+}

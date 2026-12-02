@@ -3035,7 +3035,7 @@
   ]
  },
  "luo2022_cryotem_li_dendrite_sulfide_interphase": {
-  "figures": 11,
+  "figures": 10,
   "generated": "2026-08-26",
   "pdfs": [
    "72. Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf",
@@ -3507,7 +3507,7 @@
   ]
  },
  "nisar2024_dem_effective_electrical_conductivity_sps": {
-  "figures": 11,
+  "figures": 10,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
@@ -5349,7 +5349,7 @@
   ]
  },
  "zaby2026_reliable_conductivity_estimates_md": {
-  "figures": 50,
+  "figures": 47,
   "generated": "2026-09-09",
   "pdfs": [
    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",

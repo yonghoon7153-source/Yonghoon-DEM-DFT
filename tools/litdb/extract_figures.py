@@ -2764,11 +2764,104 @@ FILL_SKIPS = {
     "not_cropped_now": "지금 추출기로도 안 잘린다 — 원인은 --why_gaps 보고",
     "dup_label": "새 추출에서 같은 번호 캡션이 둘 이상 — 어느 쪽이 그 번호인지 사람이 고른다 (옮기지 않는다)",
     "src_mismatch": "새 크롭의 PDF 가 이 논문의 기존 크롭 · sources 의 PDF 와 다르다 (매처가 다른 판 · 다른 논문을 붙였을 수 있다)",
+    "page_order": "새 크롭의 쪽이 번호 차례를 깬다 (같은 PDF · 같은 종류 · 같은 계열 (본문 / S) 의 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽) — "
+                  "다른 문서의 같은 번호를 잘랐을 수 있다 (실측 2026-12-02 luo2022 fS2 = SI p1 의 남의 'Figure 2')",
+    "overlap": "새 그림 크롭이 같은 쪽 기존 그림 크롭 (다른 번호 · 추출기가 자른 행) 과 크게 겹친다 (작은 쪽 넓이의 절반 이상) — "
+               "둘 중 하나는 틀렸다 · 어느 쪽인지 도구는 모른다 (실측 2026-12-02 nisar2024 f5 · zaby2026 fS2/fS3)",
     "file_taken": "그 파일 이름이 이미 있다 (디스크 · 다른 행 · git 색인) — 덮어쓰지 않는다",
     "png_not_on_disk": "이 폴더의 기존 PNG 가 디스크에 없다 (sparse-checkout?) — 그 편은 안 쓴다 (git sparse-checkout add '/litdb/figures/<slug>/*.png' 뒤 다시)",
     "json_format": "figures.json 을 같은 꼴 (들여쓰기 · 이스케이프 · 끝 줄바꿈) 로 다시 쓸 수 없다 (손으로 고친 꼴) — 그 편은 안 쓴다",
 }
 GAP_FILL_TAG = "--fill_gaps"                   # 더한 행의 gap_fill 값 = '<날짜> --fill_gaps'
+FILL_OVERLAP = 0.5                             # overlap 문턱 — 겹친 넓이 / 두 크롭 중 작은 넓이 (이 값 이상이면 옮기지 않는다)
+_LABEL_NUM_RE = re.compile(r"(S?)(\d+)(?:-(\d+))?(.*)$", re.S)
+
+
+def _label_num(label):
+    """라벨 → (S 여부, 번호 튜플) · 번호로 시작하지 않는 라벨 ('eq1' · 'V1' · 없음) 은 None — 차례 견주기에서 뺀다.
+    (_label_sortkey 는 못 읽는 라벨을 번호 0 으로 두는데, 그대로 쓰면 그 행이 모든 번호의 '앞 번호' 가 된다.)"""
+    m = _LABEL_NUM_RE.match(str(label or ""))
+    if not m:
+        return None
+    s, a, b, _ = m.groups()
+    return (bool(s), (int(a),) + ((int(b),) if b else ()))
+
+
+def _int_page(r):
+    try:
+        return int(r.get("page"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _fill_page_order(r, figs):
+    """새 행 r 의 쪽이 기존 행들의 번호 차례를 깨면 그 사정 (str) · 아니면 None.
+
+    견주는 행 = 같은 PDF (src) · 같은 종류 (kind) · 같은 계열 (본문 / S) · 번호로 읽히는 라벨 · 쪽이 있는 행.
+    앞 번호들 중 가장 뒤 쪽보다 앞이거나 · 뒤 번호들 중 가장 앞 쪽보다 뒤면 깬다 (같은 쪽은 통과 · 같은 번호 (패널 꼬리) 는 안 견준다).
+    ⛔ 못 하는 것: 2 단 조판에서 폭 넓은 그림 (figure*) 이 다음 쪽으로 밀려 번호 차례가 정말로 뒤바뀐 논문도 막는다 (보고에 남는다 ·
+      사람이 본다 — 2026-12-02 기존 행 전수에서 이런 행이 6 편 32 행) · 기존 행 하나가 틀린 쪽에 있으면 맞는 새 크롭도 막힌다 (detail 에 그 행)."""
+    kr, p = _label_num(r.get("label")), _int_page(r)
+    if kr is None or p is None:
+        return None
+    lo = hi = None
+    for x in figs:
+        if x.get("key") == r.get("key") or x.get("src") != r.get("src") or x.get("kind") != r.get("kind"):
+            continue
+        kx, px = _label_num(x.get("label")), _int_page(x)
+        if kx is None or px is None or kx[0] != kr[0] or kx[1] == kr[1]:
+            continue
+        if kx[1] < kr[1] and (lo is None or px > lo[1]):
+            lo = (x.get("key"), px)
+        if kx[1] > kr[1] and (hi is None or px < hi[1]):
+            hi = (x.get("key"), px)
+    if lo and p < lo[1]:
+        return f"새 {r.get('key')} p{p} < 앞 번호 {lo[0]} p{lo[1]}"
+    if hi and p > hi[1]:
+        return f"새 {r.get('key')} p{p} > 뒤 번호 {hi[0]} p{hi[1]}"
+    return None
+
+
+def _pt_bbox(b):
+    """[x0, y0, x1, y1] 이 유한한 수 넷이고 넓이가 있으면 그대로 · 아니면 None."""
+    if not (isinstance(b, (list, tuple)) and len(b) == 4):
+        return None
+    if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in b):
+        return None
+    return list(b) if b[2] > b[0] and b[3] > b[1] else None
+
+
+def _fill_overlap(r, figs, frac=FILL_OVERLAP):
+    """새 그림 행 r 의 크롭이 같은 PDF · 같은 쪽 기존 그림 크롭 (다른 번호) 과 겹친 넓이 / 작은 쪽 넓이 ≥ frac 이면 그 사정 (str) · 아니면 None.
+
+    다른 번호 두 그림이 같은 자리를 차지할 수는 없다 — 둘 중 하나는 틀렸다. 어느 쪽인지는 도구가 모른다 (2026-12-02 실측:
+    nisar2024 f5 는 새 크롭이 그림 6 자리였고 · zaby2026 fS3 · fS5 · fS18 은 기존 fS2 · fS4 · fS17 이 옆 그림을 잘라 놓은 것이었다).
+    견주지 않는 행: 표 (표 크롭은 쪽 전체로 잡히는 일이 흔하다) · 손 크롭 (manual_crop — bbox 가 픽셀 단위인 행이 있다) ·
+    같은 번호 (패널 · 부분 크롭 'f2c' 등) · bbox 가 없거나 깨진 행. 새 행이 표면 견주지 않는다."""
+    b = _pt_bbox(r.get("bbox"))
+    if r.get("kind") != "figure" or b is None:
+        return None
+    kr, p = _label_num(r.get("label")), _int_page(r)
+    best = None
+    for x in figs:
+        if (x.get("key") == r.get("key") or x.get("kind") != "figure" or x.get("manual_crop")
+                or x.get("src") != r.get("src") or _int_page(x) != p):
+            continue
+        kx = _label_num(x.get("label"))
+        if kr is not None and kx is not None and kx == kr:
+            continue                           # 같은 번호의 패널 · 부분 크롭은 안에 들어 있는 게 맞다
+        c = _pt_bbox(x.get("bbox"))
+        if c is None:
+            continue
+        iw, ih = min(b[2], c[2]) - max(b[0], c[0]), min(b[3], c[3]) - max(b[1], c[1])
+        if iw <= 0 or ih <= 0:
+            continue
+        q = iw * ih / min((b[2] - b[0]) * (b[3] - b[1]), (c[2] - c[0]) * (c[3] - c[1]))
+        if q >= frac and (best is None or q > best[1]):
+            best = (x.get("key"), q, c)
+    if best is None:
+        return None
+    return f"기존 {best[0]} 와 {best[1]:.0%} 겹침 (쪽 {p} · 새 {[round(v, 1) for v in b]} · 기존 {[round(v, 1) for v in best[2]]})"
 
 
 def _dump_like(old_text, obj):
@@ -2880,6 +2973,10 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
                 sk.append((k, "dup_label", f"같은 번호 {r.get('duplicate_label') or r.get('label')}"))
             elif known and r["src"] not in known:
                 sk.append((k, "src_mismatch", f"새 {r['src']} · 기존 {', '.join(sorted(known))}"[:200]))
+            elif (po_ := _fill_page_order(r, figs)):
+                sk.append((k, "page_order", po_))
+            elif (ov_ := _fill_overlap(r, figs)):
+                sk.append((k, "overlap", ov_))
             elif r["file"] in used or (sd / r["file"]).exists() or (tracked is not None and r["file"] in tracked):
                 where = ("다른 행" if r["file"] in used else "디스크" if (sd / r["file"]).exists()
                          else "git 색인 (디스크에는 없다 · sparse?)")
@@ -2979,13 +3076,17 @@ def fill_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, apply
 
     ① 대상 · PDF: `--why_gaps` 와 같다 (_gap_targets · match_inbox → figures.json sources · `--only` · `--slug`)
     ② 논문마다 extract(dry) 로 고르고 → 고른 키가 있으면 extract 를 임시 폴더에 그대로 돌려 그 키의 PNG 만 옮긴다
-    ③ 거르기 (FILL_SKIPS 차례): 이미 있는 키 · 지금도 안 잘림 · 같은 번호 둘 · 기존 크롭과 다른 PDF · 이미 있는 파일 이름 (디스크 ·
-       다른 행 · git 색인) · 기존 PNG 가 디스크에 없는 폴더 (sparse) · 같은 꼴로 다시 못 쓰는 figures.json
+    ③ 거르기 (FILL_SKIPS 차례): 이미 있는 키 · 지금도 안 잘림 · 같은 번호 둘 · 기존 크롭과 다른 PDF · 번호 차례를 깨는 쪽 ·
+       같은 쪽 기존 그림 크롭과 크게 겹침 · 이미 있는 파일 이름 (디스크 · 다른 행 · git 색인) · 기존 PNG 가 디스크에 없는 폴더 (sparse) ·
+       같은 꼴로 다시 못 쓰는 figures.json
     ④ 더한 행에 gap_fill = '<날짜> --fill_gaps' · 그 번호의 missing_labels 항목에 resolved · 맨 위에 gap_fill_log 한 줄 —
        다른 행 · 칸은 그대로 (figures.json 은 줄이 더해질 뿐이다)
     ⑤ 보고 파일 (기본 litdb/_curation/crop_gaps_fill_<YYYY_MM_DD>.json · 미리보기에도 쓴다) · --apply 로 쓴 편이 있으면 _sources.json 도 다시 쓴다
     반환 0 · 보고 파일이 그림 · digest 폴더 안이면 2 · 출처 색인 쓰기를 거부하면 3.
-    ⛔ 못 하는 것: 새 크롭이 **맞는 그림인지는 모른다** — 더한 뒤 PNG 를 열어 본다 (CLAUDE.md litdb 규칙 · 본 그림 / 안 본 그림) ·
+    ⛔ 못 하는 것: 새 크롭이 **맞는 그림인지는 모른다** — 더한 뒤 PNG 를 열어 본다 (CLAUDE.md litdb 규칙 · 본 그림 / 안 본 그림 ·
+      2026-12-02 첫 적용 21 장 중 2 장이 틀렸다 → page_order · overlap 을 더했지만 둘 다 '이상하다' 신호일 뿐이다) ·
+      overlap 은 표 · 손 크롭 (manual_crop) 과는 안 견준다 (쪽 전체 표 크롭 · 픽셀 단위 bbox) — 그 자리에 잘못 잘린 새 그림은 못 막는다 ·
+      overlap 으로 막힌 짝은 어느 쪽이 틀렸는지 모른다 (기존 크롭이 틀린 경우도 있다 — 보고의 detail 로 둘 다 본다) ·
       found_now 밖의 원인 (덩어리 가운데 캡션 · 그래픽 없음 · 영역 막힘 · …) 은 못 채운다 (추출기를 고친 뒤 다시) · 기존 크롭을 고치거나
       지우지 않는다 · 손작업 (recrop · manual_crop) 이 같은 그림을 다른 키로 갖고 있으면 못 알아본다 · 그림 0 개 논문은 digest 가 대는
       번호만 본다 (번호를 안 대면 no_keys) · git 색인 확인은 git 저장소 안에서만 (밖이면 디스크 · 다른 행만 본다 — 보고 git_index 칸).
@@ -4442,7 +4543,8 @@ def selftest():
     #   (A) 빠진 키만 더한다 · 있는 행 (recrop 포함) · PNG 바이트 · 맨 위 칸 그대로 · 줄만 더해진다 · gap_fill 표지 · missing_labels resolved ·
     #   음성: (B) 같은 이름 파일 · (C) 다른 PDF · (D) 기존 PNG 가 디스크에 없는 폴더 (sparse) · (E) 손으로 고친 꼴 · (F) 지금도 안 잘림 ·
     #   (G) 이미 있는 키 · (H) git 색인에만 있는 이름 (호출부) · (I) 같은 번호 둘 · 미리보기는 아무것도 안 쓴다 · 보고 파일 가드 · CLI 결속 ·
-    #   (J) 미리보기와 실제 추출이 다름 · 해상도는 그 figures.json 값 · 두 번째 적용은 0 · _sources 장수
+    #   (J) 미리보기와 실제 추출이 다름 · 해상도는 그 figures.json 값 · 두 번째 적용은 0 · _sources 장수 ·
+    #   (K) 번호 차례를 깨는 쪽 (page_order) · (L) 같은 쪽 다른 번호 그림 크롭과 겹침 (overlap) · 두 판정 함수의 '막으면 안 되는 것'
     import difflib
     with tempfile.TemporaryDirectory() as td:
         T = Path(td)
@@ -4469,8 +4571,10 @@ def selftest():
                              "page of the paper.", fontsize=9),
             p.insert_textbox(fitz.Rect(60, 400, 540, 470), FPROSE, fontsize=9)), _ffig(3)])
         _fpdf("gfg_main.pdf", [_ffig(1), _ffig(2), _ffig(2), _ffig(3)])          # (I) 같은 번호 캡션이 두 쪽에
+        _fpdf("gfh_main.pdf", [_ffig(2), _ffig(1), _ffig(3)])          # (K) 남의 'Fig. 2' 쪽이 맨 앞에 (luo2022 SI p1 꼴)
+        _fpdf("gfi_main.pdf", [_ffig(1), _ffig(2), _ffig(3)])          # (L) 그림 2 자리에 다른 번호 기존 크롭 (zaby2026 fS2 꼴)
         names = {"gfa": "gfa_fill", "gfb": "gfb_taken", "gfc": "gfc_src", "gfd": "gfd_sparse", "gfe": "gfe_format",
-                 "gff": "gff_nocrop", "gfg": "gfg_dup"}
+                 "gff": "gff_nocrop", "gfg": "gfg_dup", "gfh": "gfh_order", "gfi": "gfi_overlap"}
         (T / "pdf_map.tsv").write_text("".join(f"{v_}\t{k_}_main\n" for k_, v_ in names.items()), encoding="utf-8")
 
         def _row(lb, src, **kw):
@@ -4478,8 +4582,13 @@ def selftest():
                          "caption": f"Fig. {lb}. old crop", "w": 10, "h": 10, "src": src}, **kw)
         for k_, slug_ in names.items():
             src_ = "other_main.pdf" if k_ == "gfc" else f"{k_}_main.pdf"
+            rows_ = [_row("1", src_), _row("3", src_, recrop="hand fixed (selftest)")]
+            if k_ == "gfh":                    # (K) 기존 f1 은 진짜로 쪽 2 에 있다 — 새 'Fig. 2' 는 쪽 1 (앞 번호보다 앞)
+                rows_[0]["page"] = 2
+            if k_ == "gfi":                    # (L) 기존 f3 크롭이 쪽 2 의 그림 2 자리에 잘못 놓여 있다
+                rows_[1].update(page=2, bbox=[60.0, 60.0, 540.0, 320.0])
             m_ = {"slug": slug_, "dpi": 72, "maxpx": 0, "generated": "2026-01-01", "sources": [src_],
-                  "figures": [_row("1", src_), _row("3", src_, recrop="hand fixed (selftest)")],
+                  "figures": rows_,
                   "missing_labels": [{"key": "f2", "why": "번호 공백 — 이 번호가 추출되지 않았다", "skipped": [], "near_miss": []}]}
             (froot / slug_).mkdir()
             txt_ = json.dumps(m_, ensure_ascii=False, indent=1)
@@ -4522,7 +4631,44 @@ def selftest():
                 S.get(("gff_nocrop", "f2")) == "not_cropped_now")
             chk("⛔음성 (I) 새 추출에서 같은 번호 캡션이 둘 (두 쪽) 이면 dup_label — 어느 쪽인지 사람이 고른다",
                 S.get(("gfg_dup", "f2")) == "dup_label")
-            chk("어휘: 모든 사유는 FILL_SKIPS 열쇠 · 대상 일곱 편", all(v_ in FILL_SKIPS for v_ in S.values()) and len(P) == 7)
+            D = {(s_, x["key"]): x["detail"] for s_, p_ in P.items() for x in p_["skipped"]}
+            chk("★⛔음성 (K) 새 크롭 쪽이 번호 차례를 깨면 (앞 번호 f1 이 p2 인데 새 f2 가 p1 — 남의 'Fig. 2' 쪽) → page_order · detail 에 그 행",
+                S.get(("gfh_order", "f2")) == "page_order" and "f1 p2" in D.get(("gfh_order", "f2"), ""))
+            chk("★⛔음성 (L) 새 그림 크롭이 같은 쪽 다른 번호 기존 그림 크롭 (f3) 과 겹치면 → overlap · detail 에 f3 · 아무것도 안 더함",
+                S.get(("gfi_overlap", "f2")) == "overlap" and "f3" in D.get(("gfi_overlap", "f2"), "")
+                and not P.get("gfi_overlap", {}).get("added") and not P.get("gfh_order", {}).get("added"))
+            chk("어휘: 모든 사유는 FILL_SKIPS 열쇠 · 대상 아홉 편", all(v_ in FILL_SKIPS for v_ in S.values()) and len(P) == 9)
+            # page_order · overlap 판정 함수 자체 — 막아야 할 것과 막으면 안 되는 것 (표 · 손 크롭 · 패널 · 다른 쪽 · 다른 PDF · 다른 계열)
+            def _R(key, lab, page, **kw):
+                return dict({"key": key, "label": lab, "page": page, "src": "a.pdf", "kind": "figure"}, **kw)
+            po = _fill_page_order
+            chk("page_order: 앞 번호보다 앞 쪽 · 뒤 번호보다 뒤 쪽은 잡는다 (양쪽) · 장-항 번호 (1-3 p4 뒤의 2-1 p3) 도",
+                "f1 p2" in (po(_R("f2", "2", 1), [_R("f1", "1", 2), _R("f3", "3", 3)]) or "")
+                and "f3 p3" in (po(_R("f2", "2", 4), [_R("f1", "1", 1), _R("f3", "3", 3)]) or "")
+                and "f1-3 p4" in (po(_R("f2-1", "2-1", 3), [_R("f1-3", "1-3", 4)]) or ""))
+            chk("⛔음성 page_order 가 막으면 안 되는 것: 같은 쪽 · 사이 쪽 · 다른 PDF · 다른 종류 · 다른 계열 (본문 / S) · 못 읽는 라벨 · 같은 번호 패널",
+                po(_R("f2", "2", 2), [_R("f1", "1", 2), _R("f3", "3", 2)]) is None
+                and po(_R("f2", "2", 2), [_R("f1", "1", 1), _R("f3", "3", 3)]) is None
+                and po(_R("f2", "2", 1), [_R("f1", "1", 5, src="b.pdf")]) is None
+                and po(_R("f2", "2", 1), [_R("t1", "1", 5, kind="table")]) is None
+                and po(_R("fS2", "S2", 1), [_R("f1", "1", 5)]) is None and po(_R("f2", "2", 1), [_R("fS1", "S1", 5)]) is None
+                and po(_R("f2", "2", 1), [_R("e1", "eq1", 9)]) is None and po(_R("f2", "2", 1), [_R("f2c", "2c", 5)]) is None)
+            ov, bx = _fill_overlap, [60.0, 60.0, 540.0, 320.0]
+            chk("overlap: 같은 쪽 다른 번호 그림 크롭과 겹치면 잡는다 · 문턱은 '이상' (작은 쪽 넓이의 정확히 절반이면 잡고 49 % 면 안 잡는다)",
+                "f3" in (ov(_R("f2", "2", 2, bbox=bx), [_R("f3", "3", 2, bbox=bx)]) or "")
+                and ov(_R("f2", "2", 2, bbox=[0, 0, 100, 100]), [_R("f3", "3", 2, bbox=[0, 50, 100, 150])]) is not None
+                and ov(_R("f2", "2", 2, bbox=[0, 0, 100, 100]), [_R("f3", "3", 2, bbox=[0, 51, 100, 151])]) is None)
+            chk("⛔음성 overlap 이 막으면 안 되는 것: 다른 쪽 · 다른 PDF · 표 크롭 (쪽 전체) · 손 크롭 (픽셀 bbox) · 같은 번호 패널 · 깨진 bbox · 새 행이 표",
+                ov(_R("f2", "2", 2, bbox=bx), [_R("f3", "3", 3, bbox=bx)]) is None
+                and ov(_R("f2", "2", 2, bbox=bx), [_R("f3", "3", 2, bbox=bx, src="b.pdf")]) is None
+                and ov(_R("f2", "2", 2, bbox=bx), [_R("t1", "1", 2, kind="table", bbox=[30, 30, 565, 760])]) is None
+                and ov(_R("f2", "2", 2, bbox=bx), [_R("f7", "7", 2, bbox=[50, 50, 2250, 1330], manual_crop="hand")]) is None
+                and ov(_R("f2", "2", 2, bbox=bx), [_R("f2c", "2c", 2, bbox=bx)]) is None
+                and ov(_R("f2", "2", 2, bbox=bx), [_R("f3", "3", 2, bbox=[60, 60, float("nan"), 320]),
+                                                    _R("f6", "6", 2, bbox=[60, 60, float("inf"), 320]),   # json.loads 는 Infinity 를 받는다
+                                                    _R("f4", "4", 2, bbox=[60, 60, 540]), _R("f5", "5", 2)]) is None
+                and ov(_R("t2", "2", 2, kind="table", bbox=bx), [_R("t3", "3", 2, kind="table", bbox=bx)]) is None
+                and ov(_R("t2", "2", 2, kind="table", bbox=bx), [_R("f3", "3", 2, bbox=bx)]) is None)
             tg_ = {"slug": "gfa_fill", "keys": ["f1", "f2"], "sources": ["gfa_main.pdf"], "zero": False}
             with contextlib.redirect_stdout(io.StringIO()):
                 rg_ = _fill_paper(tg_, None, box, dpi=300, maxpx=3000)  # v=None → figures.json sources 로 PDF 를 찾는다

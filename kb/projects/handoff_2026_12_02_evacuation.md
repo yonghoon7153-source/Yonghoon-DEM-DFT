@@ -165,6 +165,7 @@ watch -n 30 'R=/data/work/runs/wad_agc_li_u_2026_12_01; tmux ls 2>/dev/null | gr
 - `~/litdb-api` = 브랜치 `litdb-api/2026-11-29` (**바꾸지 않는다** · 다른 일이 쓴다) · PDF inbox `~/litdb-api/litdb/inbox`.
 - `~/wt_litdb_gaps` = 우리 브랜치를 꺼낸 sparse worktree (그림 PNG 없음 · `'/*' '!/litdb/figures/**/*.png'` · detached `a9535a2a5`).
   ⚠ 다시 자르기 (1) 는 PNG 를 써야 한다 — 그 슬러그 폴더를 sparse 에 넣거나 (`git sparse-checkout add '/litdb/figures/<slug>/'`) `git add --sparse` 로 올린다. 대피 동안 push 는 `HEAD:<이 세션 브랜치>`.
+  ⏩ **12-02 (대피 세션)**: 위 `'/litdb/figures/<slug>/'` 는 PNG 를 못 꺼낸다 (`'!/litdb/figures/**/*.png'` 가 이긴다 · 임시 저장소 실측) → **`'/litdb/figures/<slug>/*.png'`** 로 쓴다 (`--fill_gaps` 안내 줄도 고침). 다음 (1) 은 끝났다 — lab d065568d3 · 21 장 · 판정 · 처분 `litdb/_curation/crop_gaps_fill_2026_12_02_review.json`.
 - `~/litdb_gap_inbox` = 원본 PDF 링크 폴더 (`figures.json` sources 경로 그대로 · 복사 아님) · 만든 스크립트 `~/link_gap_pdfs.py` (뿌리: inbox · 바탕화면 · 문서 · 다운로드 · OneDrive).
 - lab python = `~/.venvs/litdb/bin/python3`.
 
