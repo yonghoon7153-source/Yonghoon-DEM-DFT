@@ -289,6 +289,49 @@
    "sakuda2013_sulfide_mechanical_property__f5": "6c302d7054fd7ef464cb86b57b5e1866e8c1c586ca05c787bafdb21a86211384",
    "zaby2026_reliable_conductivity_estimates_md__f5": "1510f52d20d76638a4b1c97517e19a216541f1009ee5fb84bcdc6dadd5624f93"
   },
-  "review_pngs": "검토 뒤 저장소 트리에서 지웠다 (커밋 7a365c21a 에 남아 있다) · new_crops.json 은 남김"
+  "review_pngs": "검토 뒤 저장소 트리에서 지웠다 (커밋 7a365c21a 에 남아 있다) · new_crops.json 은 남김",
+  "partners_added": {
+   "lab_commit": "dec11f3d9",
+   "report": "litdb/_curation/crop_gaps_fill_2026_12_02_mid_sbs.json",
+   "sha256_match": true,
+   "note": "lab --fill_gaps --apply 가 더한 PNG 3 장이 사람이 본 렌더와 바이트까지 같다 (다시 열어 볼 필요 없음) · 이번 적용에서 withdrawn 5 (patil1987 f5 포함) 가 건너뛰어졌다"
+  }
+ },
+ "step2_tally": {
+  "빠진 키 채움": [
+   "huang2025 f13",
+   "kim2026 fS7",
+   "lischka2025 f1",
+   "nadeem2023 f4",
+   "thorntonning1998 f1 · f2 · f8 (왼쪽 단 잘라냄)",
+   "huang2022 f2",
+   "sakuda2013 f5",
+   "zaby2026 f5"
+  ],
+  "기존 크롭 고침": [
+   "huang2022 f1",
+   "sakuda2013 f4",
+   "zaby2026 f6",
+   "pranami2015 fS5 · fS9 · fS13 (두 그림 → 한 그림 · 캡션 자름)"
+  ],
+  "뺌": [
+   "patil1987 f5"
+  ],
+  "처음 15 키 중 안 풀린 것": {
+   "prose_wrap 막이": [
+    "jadidi2023 f3",
+    "kahle2020 f7",
+    "kahle2020 f13"
+   ],
+   "나눴지만 영역 · 그래픽 없음 (스캔본)": [
+    "patil1987 f1",
+    "patil1987 f4",
+    "storakers1997 f5",
+    "storakers1997 f7"
+   ],
+   "뺌": [
+    "patil1987 f5"
+   ]
+  }
  }
 }
