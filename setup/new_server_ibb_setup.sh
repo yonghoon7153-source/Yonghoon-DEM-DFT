@@ -118,6 +118,7 @@ mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <
 set -o pipefail
 echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader)"
 # ⚠ ibb 는 7 월 conda env (myenv) 의 gcc · make 가 PATH 앞에 있다 — NVHPC 설치 · makelocalrc 가 그 gcc 를 박지 않게 conda 경로를 뺀다 (빌드 스크립트와 같은 거름)
+CURL=$(command -v curl) || { echo "STOP: curl 없음"; exit 1; }   # ibb 의 curl · wget 은 anaconda3 경로 — 경로를 빼기 전에 잡아 둔다
 PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE 'conda|miniforge|mamba|/envs/' | paste -sd: -)"; export PATH
 unset CFLAGS CPPFLAGS CXXFLAGS FFLAGS FCFLAGS LDFLAGS
 for c in gcc g++ gfortran make; do printf '%-9s %s\n' $c "$(command -v $c || echo 없음)"; done; gcc --version | head -1
@@ -129,10 +130,12 @@ if [ -x "$NV/compilers/bin/nvfortran" ] && [ ! -f "$NV/compilers/bin/.ibb_localr
 fi
 if [ ! -x "$NV/compilers/bin/nvfortran" ]; then                                 # 옮겨 온 트리가 없을 때만 NVIDIA 에서 받는다 (md5 대조)
   mkdir -p ~/work/src && cd ~/work/src || exit 1
-  [ -s "$F" ] || curl -fL --retry 3 -o "$F" "https://developer.download.nvidia.com/hpc-sdk/24.11/$F" || { echo "STOP: NVHPC 받기 실패 (CDN 403 이면 gabia /data/apps/nvhpc 를 lab 거쳐 옮기고 makelocalrc — esp Phase 5.1a · 5.3)"; exit 1; }
-  curl -fsSL https://developer.download.nvidia.com/hpc-sdk/24.11/md5sum.txt | grep " $F\$" | md5sum -c - || { echo "STOP: md5 불일치"; exit 1; }
+  [ -s "$F" ] || "$CURL" -fL --retry 3 -o "$F" "https://developer.download.nvidia.com/hpc-sdk/24.11/$F" || { echo "STOP: NVHPC 받기 실패 (CDN 403 이면 gabia /data/apps/nvhpc 를 lab 거쳐 옮기고 makelocalrc — esp Phase 5.1a · 5.3)"; exit 1; }
+  "$CURL" -fsSL https://developer.download.nvidia.com/hpc-sdk/24.11/md5sum.txt | grep " $F\$" | md5sum -c - || { echo "STOP: md5 불일치"; exit 1; }
   tar xpzf "$F" && NVHPC_SILENT=true NVHPC_INSTALL_DIR="$NVROOT" NVHPC_INSTALL_TYPE=single "./${F%.tar.gz}/install" || exit 1
 fi
+# QE 7.4.1 소스는 여기서 받아 둔다 — 빌드 스크립트는 없을 때만 wget 으로 받는데 ibb 의 wget 은 conda 경로라 위에서 빠졌다
+[ -f ~/apps/qe-7.4.1-src/configure ] || { cd ~/apps && "$CURL" -fL --retry 3 -o qe741.tar.gz https://gitlab.com/QEF/q-e/-/archive/qe-7.4.1/q-e-qe-7.4.1.tar.gz && tar xzf qe741.tar.gz && rm -rf qe-7.4.1-src && mv q-e-qe-7.4.1 qe-7.4.1-src; } || { echo "STOP: QE 소스 받기 실패"; exit 1; }
 cd ~/work/Yonghoon-DEM-DFT || exit 1
 JOBS=${SLURM_CPUS_PER_TASK:-16} bash tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh configure || exit 1
 grep -q -- "-D__CUDA" ~/apps/qe-7.4.1-src/make.inc || { echo "STOP: make.inc 에 -D__CUDA 없음"; exit 1; }
