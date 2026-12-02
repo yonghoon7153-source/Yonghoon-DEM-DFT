@@ -1,4 +1,9 @@
 {
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "scope": "designated_checkpoints_Phi_0p84_0p90_0p95_only",
   "S_16": {
     "pressures": {
       "0.84": {

@@ -109,18 +109,20 @@
     },
     "74_7x7_m26_hht30_nl35_vs_72_7x7_m26_hht05_nl22": {
       "metric_role": "descriptive_ratio_truncated_pair_rule4",
-      "note": "Simultaneous HHT and nl_max_its change; swapping denominator to #72 gives 4.97%.",
+      "note": "Simultaneous HHT and nl_max_its change on truncated support [0, 22.329 mm]; dividing max_abs_diff (0.00493325 MPa) by #72 peak (0.09704484 MPa) gives 5.0835%, whereas dividing by #74 peak (0.09934543 MPa) gives 4.9658%.",
       "x_axis": "u",
       "support_min": 0.0,
       "support_max": 0.022329,
       "n_samples": 105,
       "max_abs_diff_MPa": 0.004933,
-      "max_abs_fine_MPa": 0.097045,
-      "rel_err_pct": 5.0835,
-      "rel_err_pct_denom_72": 4.97,
+      "denom_arm": "#72",
+      "max_abs_denom_72_MPa": 0.097045,
+      "rel_err_pct_denom_72": 5.0835,
+      "max_abs_denom_74_MPa": 0.099345,
+      "rel_err_pct_denom_74": 4.9658,
       "worst_x": 0.022221,
-      "worst_coarse_MPa": 0.091786,
-      "worst_fine_MPa": 0.096719
+      "worst_arm_74_MPa": 0.091786,
+      "worst_arm_72_MPa": 0.096719
     }
   }
 }

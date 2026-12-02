@@ -291,6 +291,51 @@ class TestStepA1UnitAndWiring(unittest.TestCase):
             ("C2", 12): arm(-0.01, 0.030, max_tex=0.01), ("C2", 16): arm(-0.01, 0.031, max_tex=0.01),
         })
         self.assertEqual(ev_np["decision"], "U7_NO_POWER")
+        # NSQ-SU-04: NaN s_rel must return TECHNICAL_INCOMPLETE (never U7_PASS)
+        ev_nan = s1.evaluate_u7_results({
+            ("F2", 12): arm(0.0, float("nan")), ("F2", 16): arm(0.0, 0.031),
+            ("C2", 12): arm(-0.12, None), ("C2", 16): arm(-0.12, None),
+        })
+        self.assertEqual(ev_nan["decision"], "TECHNICAL_INCOMPLETE")
+
+    def test_u7_s_rel_guards_sustained_tension_and_nan(self):
+        # P3-S5-01 (CE-S4): sustained negative tension must NOT trigger false release
+        hdr = "phase,push_disp,f_pair_n_MPa,p_band_MPa\n"
+        ten_csv = (hdr + "PUSH,0.01,-0.10,-0.10\nPUSH,0.02,-0.12,-0.12\nPUSH,0.03,-0.15,-0.15\n").encode("ascii")
+        self.assertIsNone(s1._compute_u7_s_rel_from_bytes(ten_csv, "C2"))
+        self.assertIsNone(s1._compute_u7_s_rel_from_bytes(ten_csv, "S"))
+        # NSQ-SU-04: NaN after positive stress must NOT trigger false release
+        nan_csv = (hdr + "PUSH,0.01,0.010,0.010\nPUSH,0.02,nan,nan\n").encode("ascii")
+        self.assertIsNone(s1._compute_u7_s_rel_from_bytes(nan_csv, "F2"))
+        # Normal sustained release (|val| <= 0.008) still works identically
+        ok_csv = (hdr + "PUSH,0.01,0.050,0.050\nPUSH,0.02,0.005,0.005\nPUSH,0.03,0.000,0.000\n").encode("ascii")
+        self.assertAlmostEqual(s1._compute_u7_s_rel_from_bytes(ok_csv, "F2"), 0.02, places=12)
+
+    def test_a1a_evaluator_requires_q13_file_and_points(self):
+        # NSQ-SU-04: missing Q13 summary must yield q13_loading_identity_ok=False & TECHNICAL_INCOMPLETE
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            arm_dirs = {}
+            cols = s1.driver.COLUMNS
+            for c in ("S", "F2", "C1", "C2"):
+                for g in (16, 24):
+                    d = root / f"{c}_{g}"
+                    d.mkdir()
+                    with (d / "trace.csv").open("w", encoding="ascii", newline="") as f:
+                        w = csv.writer(f)
+                        w.writerow(cols)
+                        w.writerow([0, 0.0, 0.60, 0.0, 0.78, "INITIAL", 0.0, 0.0, 0.0, 0.0, 0.0] + [0.0] * (len(cols) - 11))
+                        w.writerow([1, 0.01, 0.50, 0.10, 0.95, "LOAD", 0.10, 0.07, 0.07, 1.00, 1.00] + [0.0] * (len(cols) - 11))
+                        w.writerow([2, 0.02, 0.52, 0.002, 0.91, "UNLOAD", 0.08, 0.001, 0.0, 0.02, 0.0] + [0.0] * (len(cols) - 11))
+                    (d / "result.json").write_text(json.dumps({
+                        "status": "COMPLETE", "arm": {"contact": c, "cells": g},
+                        "unloading": {"h_u": 0.50, "bottom_pressure_E_u": 0.10},
+                        "last_step_pairs": [],
+                    }), encoding="ascii")
+                    arm_dirs[(c, g)] = d
+            ev = s1.evaluate_a1a_results(arm_dirs, q13_path=root / "nonexistent_q13.json")
+            self.assertFalse(ev["q13_loading_identity_ok"])
+            self.assertEqual(ev["decision"], "TECHNICAL_INCOMPLETE")
 
     def test_smoke_c2_bit_identical_to_f2_before_contact_and_u7_u8_wiring(self):
         with tempfile.TemporaryDirectory() as td:

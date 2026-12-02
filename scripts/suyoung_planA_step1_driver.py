@@ -847,15 +847,18 @@ def _compute_u7_s_rel_from_bytes(raw_csv_bytes, contact):
     col = "p_band_MPa" if contact == "S" else "f_pair_n_MPa"
     vals = [float(r[col]) for r in push_rows]
     disps = [float(r["push_disp"]) for r in push_rows]
-    # Suffix-max: first push step where normal contact stress stays <= THETA_MPA through end
+    # Reject non-finite values anywhere in the PUSH trajectory (NSQ-SU-04)
+    if any((not math.isfinite(v)) or (not math.isfinite(d)) for v, d in zip(vals, disps)):
+        return None
+    # Suffix-max on |normal contact stress| so sustained tension never yields false release (P3-S5-01)
     n = len(vals)
-    suffix_max = [0.0] * n
+    suffix_abs_max = [0.0] * n
     cur = -math.inf
     for i in range(n - 1, -1, -1):
-        cur = max(cur, vals[i])
-        suffix_max[i] = cur
+        cur = max(cur, abs(vals[i]))
+        suffix_abs_max[i] = cur
     for i in range(n):
-        if suffix_max[i] <= THETA_MPA:
+        if suffix_abs_max[i] <= THETA_MPA:
             return disps[i]
     return None
 
@@ -870,6 +873,16 @@ def evaluate_u7_results(arms_by_key, d_disk=0.1):
     f12, f16 = arms_by_key[("F2", 12)], arms_by_key[("F2", 16)]
     c12, c16 = arms_by_key[("C2", 12)], arms_by_key[("C2", 16)]
 
+    # Guard non-finite required numeric metrics (NSQ-SU-04)
+    for key, arm in ((("F2", 12), f12), (("F2", 16), f16), (("C2", 12), c12), (("C2", 16), c16)):
+        for fld in ("min_f_pair_n_MPa", "max_tension_MPa", "max_coulomb_excess_MPa"):
+            val = arm.get(fld)
+            if val is None or not isinstance(val, (int, float)) or not math.isfinite(val):
+                return dict(decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(key), field=fld))
+        sr = arm.get("s_rel")
+        if sr is not None and (not isinstance(sr, (int, float)) or not math.isfinite(sr)):
+            return dict(decision="TECHNICAL_INCOMPLETE", non_finite=dict(arm=list(key), field="s_rel"))
+
     # 1. No tension in F2
     if f12["min_f_pair_n_MPa"] < -THETA_MPA or f16["min_f_pair_n_MPa"] < -THETA_MPA:
         return dict(decision="U7_FAIL_TENSION", f12_min_MPa=f12["min_f_pair_n_MPa"], f16_min_MPa=f16["min_f_pair_n_MPa"])
@@ -881,7 +894,7 @@ def evaluate_u7_results(arms_by_key, d_disk=0.1):
     # 3. Grid agreement |s_rel(12) - s_rel(16)| <= D/16
     grid_tol = d_disk / 16.0
     grid_diff = abs(f12["s_rel"] - f16["s_rel"])
-    if grid_diff > grid_tol:
+    if not math.isfinite(grid_diff) or grid_diff > grid_tol:
         return dict(decision="U7_FAIL_GRID", grid_diff=grid_diff, grid_tol=grid_tol,
                     s_rel_12=f12["s_rel"], s_rel_16=f16["s_rel"])
 
@@ -1168,15 +1181,18 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
     metrics = {f"{c}_{g}": parse_a1a_arm_metrics(path) for (c, g), path in sorted(arm_dirs_by_key.items())}
     u4_pass_all = all(m["u4_pass"] for m in metrics.values())
 
-    # Cross-check S and F2 loading pressures against Q13 summary.json
+    # Cross-check S and F2 loading pressures against Q13 summary.json (NSQ-SU-04: require file & all expected points)
     q13_check = {}
-    q13_ok = True
-    if Path(q13_path).is_file():
+    grid_idx_map = {12: 0, 16: 1, 24: 2, 36: 3}
+    expected_q13_arms = [(c, g) for (c, g) in sorted(arm_dirs_by_key) if c in ("S", "F2") and g in grid_idx_map]
+    expected_q13_pts = 3 * len(expected_q13_arms)
+    checked_q13_pts = 0
+    if not expected_q13_arms or not Path(q13_path).is_file():
+        q13_ok = False
+    else:
+        q13_ok = True
         q13 = json.loads(Path(q13_path).read_text(encoding="ascii"))
-        grid_idx_map = {12: 0, 16: 1, 24: 2, 36: 3}
-        for (contact, cells), _ in sorted(arm_dirs_by_key.items()):
-            if contact not in ("S", "F2") or cells not in grid_idx_map:
-                continue
+        for (contact, cells) in expected_q13_arms:
             q_arm = "S" if contact == "S" else "F"
             gidx = grid_idx_map[cells]
             m = metrics[f"{contact}_{cells}"]
@@ -1184,11 +1200,19 @@ def evaluate_a1a_results(arm_dirs_by_key, q13_path=Q13_SUMMARY_PATH):
             for phi_str in ("0.84", "0.90", "0.95"):
                 ref = q13["targets"][phi_str]["arms"][q_arm]["points_in_grid_order"][gidx]["pressure_MPa"]
                 got = m["load_pressures_MPa"][phi_str]
-                rel = None if got is None else abs(got - ref) / ref
+                rel = None if (got is None or not math.isfinite(got)) else abs(got - ref) / ref
                 diffs[phi_str] = dict(ref_MPa=ref, got_MPa=got, rel_diff=rel)
-                if rel is None or rel > 1e-6:
+                if rel is None or not math.isfinite(rel) or rel > 1e-6:
                     q13_ok = False
+                else:
+                    checked_q13_pts += 1
             q13_check[f"{contact}_{cells}"] = diffs
+        if checked_q13_pts != expected_q13_pts:
+            q13_ok = False
+    # Also require all loaded arms to be COMPLETE with finite springback when deciding
+    all_complete = all(m.get("status") == "COMPLETE" for m in metrics.values())
+    if not all_complete:
+        q13_ok = False
 
     # Same-grid ratios and 16 -> 24 grid drift
     ratios = {}

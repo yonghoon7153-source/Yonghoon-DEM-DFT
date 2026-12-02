@@ -84,7 +84,14 @@
       "max_diff_MPa": 0.001514,
       "at_u_mm": 61.6763,
       "jm1_pct": 0.4382
-    }
+    },
+    "direct_10x_78_over_77_at_common_phi_pct": {
+      "0.80": 0.035312,
+      "0.84": 0.007695,
+      "0.88": 0.089566,
+      "0.90": null
+    },
+    "max_abs_shift_vs_middle_71_at_common_phi_pct": 0.065129
   },
-  "physical_conclusion": "In symmetric 7x7 square packing under monotonic loading (Phi_m <= 0.89-0.90), a 10x friction shift (mu = 0.2 to 2.0) moves P_floor by < 0.07% at target Phi_m (full-curve J-M1 = 0.44%), independently corroborating Huang 2017 and explaining why Q13 square-packing loading could not separate MPM S vs F."
+  "physical_conclusion": "In symmetric 7x7 square packing under monotonic loading, a direct 10x friction shift (#77 mu=0.2 to #78 mu=2.0) moves P_floor at common checkpoints Phi_m=0.80/0.84/0.88 by +0.0353%/+0.0077%/+0.0896% (Phi_m=0.90 unreached by #77; max shift vs middle #71 mu=0.5 is 0.0651%; full-curve J-M1 over [0, 87.53 mm] = 0.4382%). Tangential slip fields and timestep-discretization effects were not separated."
 }

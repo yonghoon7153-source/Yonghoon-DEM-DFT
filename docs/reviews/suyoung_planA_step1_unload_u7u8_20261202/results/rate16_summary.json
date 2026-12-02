@@ -1,4 +1,8 @@
 {
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
   "stage": "A1a_16_rate_sensitivity_V0_over_4",
   "wall_s": 2320.84,
   "S_over_F2_U4": 0.7055868167202579,

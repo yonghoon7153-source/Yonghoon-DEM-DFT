@@ -1,4 +1,8 @@
 {
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
   "decision": "U7_PASS",
   "s_rel_12": 0.04500678684971313,
   "s_rel_16": 0.04838173524078528,
