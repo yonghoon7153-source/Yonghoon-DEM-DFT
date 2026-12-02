@@ -20,6 +20,8 @@ evidenceScope: single-source
 `D-2026-12-01-wad-agc-li-prereg-addendum1` · `-addendum2` · 공존 예외 `D-2026-12-01-gabia-uma-coexist-bsite-wad-u` (전부 active — 러너 · 도구가 원장에서 다시 본다).
 **결과 전** — 이 노트 · 블록 · 감시 화면 · 큐 로그에는 W · 에너지 · γLi 가 없다. 값은 잡 원자료 (`jobs/*/raw_result.json`) 에만 있고 판독은 사용자가 부를 때 (`--readout`).
 
+> ⏩ **12-02 13:17:57 — U 단계 큐 시작 (gabia tmux `wad_u`)** — 블록 1 · 2 · B8a 덧붙이기 지나감 (사용자 감시 출력 13:18:40) · 결정 active ✓ · 판 torch 2.8.0+cu128 · fairchem 2.19.0 · ase 3.28.0 · repo `b09a823ad` · 첫 잡 `P0__eos_Li15Ag` (시작 전 GPU 36,216 MiB · host 51,437 MiB · B 자리 pw.x 옆) · 계획 ④ 통과 (B8b G6 3 % 안) · **B8a = 부정합 쌍 (|−6.160 %| > 1 %)** → 9 위치 · bcc 이어짐 덧점 없음 (덧붙임 2 ③) · P0 잡 3 (포아송 · Li₁₅Ag EOS · B8a 포아송). 값은 아직 0 건 (판독은 사용자가 부를 때만).
+
 > ⏩ **12-02 — 덧붙임 5 도구 반영 (지문 `d91bf64b909398ca…` · 깨기 `22656c7e8e241530…`)** — 결과 전 · W 0 건 · 기하만 · 덧붙임 5 (`db/properties/wad_agc_li_interfaces_prereg_addendum5_2026_12_02.json` `eb02e767…` · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum5` active · 덧붙임 · 사전등록 파일 · 원장은 안 고쳤다): B4 = LiCl(110) 6 층 ('LiCl(110) — LiCl(100) 아님') · B5ctl 뺌 ('맞춤 없음 (S0 격자 · 덧붙임 5 ②)') · B6 상한 20 · 'U 단계만 (DFT 검증 없음)' · 큐 맨 뒤 · E2 = Li(100) 7 층 ('Li(100) — 다른 쌍은 Li(110)') · 맞춤 표 둘 (`PICK` 계획 · `PICK_PREREG` 사전등록 재현) · 계획이 덧붙임 5 지문을 plan.json 에 적고 `_plan` 이 본다 — 블록 1 · 2 · B8a 의 도구 지문을 새 판으로 · 덧붙임 5 파일 줄을 더했다 (옛 S0 · S0b · S0r 블록은 기록이라 그대로) · selftest 328/328 · 깨기 250/250 빨강 · 큐 러너 안 바꿈.
 
 > ⏩ **12-02 — 덧붙임 4 를 도구에 넣었다** (결과 전 · W 0 건 · 기하만 · 덧붙임 `db/properties/wad_agc_li_interfaces_prereg_addendum4_2026_12_02.json` `123af4e8…` · 결정 `D-2026-12-02-wad-agc-li-prereg-addendum4` active · 사전등록 파일 · 덧붙임 파일은 안 고쳤다):
