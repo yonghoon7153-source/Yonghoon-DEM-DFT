@@ -1,0 +1,12 @@
+# 1저자가 GPU 노드 안 (srun --qos=rtx3090-3 --partition=rtx3090 --gres=gpu:rtx3090:1 --cpus-per-task=20 --time=01:00:00 --pty bash) 에서 붙여 넣은 설치 블록 (12-02) — 시험 파일 본문은 gpu_test_1203.py
+set +H
+which python3; python3 --version
+module load cuda/12.1 && echo "cuda module ok"
+if [ -x ~/gpu-venv/bin/python ] && ~/gpu-venv/bin/python --version 2>&1 | grep -q '3\.10'; then echo "venv 3.10 그대로 씀"; elif [ -e ~/gpu-venv ]; then mv ~/gpu-venv ~/gpu-venv.bak_$(date +%m%d%H%M); echo "옛 venv 옮겨 둠"; fi
+[ -d ~/gpu-venv ] || python3 -m venv ~/gpu-venv
+source ~/gpu-venv/bin/activate
+python -m pip install -q -U pip
+python -m pip install -q "numpy<2" scipy pandas matplotlib taichi==1.7.3 cupy-cuda12x
+python -m pip freeze > ~/gpu-venv-freeze.txt; wc -l < ~/gpu-venv-freeze.txt
+python ~/gpu_test_1203.py 2>&1 | tail -15
+exit
