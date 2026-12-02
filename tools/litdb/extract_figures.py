@@ -194,6 +194,13 @@ def _label_sortkey(label):
     return (bool(s), (int(a),) + ((int(b),) if b else ()), rest)
 
 
+# ⛔⛔ 2026-12-02 실측 (yang2021 flat-Li SI p8) — 쉼표가 '캡션 확정' 구분자 목록에 있어서, 본문 참조 줄
+#   `Table S1, Supporting Information …` 이 표 S1 캡션으로 읽혔다 (진짜 표 S1 과 겹쳐 같은 번호 경고 tS1p8 로만 드러났다).
+#   같은 길로 `Figure 2, which shows …` 같은 본문 문장도 캡션이 됐다. 쉼표 뒤가 SI 머리말 (Supporting · Supplementary …) ·
+#   소문자 · 본문 동사면 본문 참조다. 쉼표 뒤가 대문자 문장 (`Figure 1, Schematic …`) 이면 종전처럼 캡션으로 받는다 (--selftest 양성 · 음성).
+COMMA_REF_RE = re.compile(r"(?:Supporting|Supplementary|Supplemental|Electronic\s+Supplementary|Extended\s+Data|Online|ESI|SI)\b", re.I)
+
+
 def is_caption(text):
     """캡션이면 (kind, label, si) 아니면 None. si=True 면 SI 번호(S를 붙인다).
     장-항 라벨 ('Figure 2-1.' → '2-1') 은 단수 키워드일 때만 · 복수 + 범위 · 목록 ('Figs. 2–4') 은 본문 (2026-12-01)."""
@@ -209,7 +216,11 @@ def is_caption(text):
     #   **캡션 f2 로 인정됐다** (기하 검증만 막아 줬다) · 'Figs. 2-4' 는 장-항 꼴이지만 복수라 범위다.
     if _plural_kw(m) and (CHAP_RE.search(m.group("label")) or (sep in ",–—" and rest[:1].isdigit())):
         return None
-    if sep in ".|:,–—":              # "Figure 1." / "Figure 5 |" → 캡션 확정
+    if sep in ".|:–—":               # "Figure 1." / "Figure 5 |" → 캡션 확정
+        pass
+    elif sep == "," and not PANEL_RE.match(rest) and (COMMA_REF_RE.match(rest) or rest[:1].islower() or (VERBS.match(rest) and not ELEMENT_IN.match(rest))):
+        return None                            # "Table S1, Supporting Information …" · "Figure 2, which shows …" → 본문 (위 COMMA_REF_RE 주석)
+    elif sep == ",":                           # 쉼표 뒤가 대문자 문장 ("Figure 1, Schematic …") 이면 종전처럼 캡션
         pass
     elif PANEL_RE.match(rest):                 # "Fig. 12 a Schematic …" → 캡션 (위 PANEL_RE 주석)
         pass
@@ -2526,6 +2537,15 @@ def selftest():
          True, "키워드 뒤 콜론 + 본문 번호"),
         ("Figure: 3 shows the trajectory of Li ions in the cell",
          False, "⛔음성: 콜론이 있어도 본문은 본문 (shows)"),
+        # ── 쉼표 구분 (2026-12-02 yang2021 SI p8 실측 — 본문 참조 줄이 표 S1 캡션으로 읽혔다)
+        ("Table S1, Supporting Information summarizes the vacancy energies",
+         False, "⛔음성: 쉼표 + SI 머리말 = 본문 참조 (yang2021 tS1p8)"),
+        ("Table S1, Supplementary Information.", False, "⛔음성: 쉼표 + Supplementary"),
+        ("Figure 2, which shows the cell after cycling", False, "⛔음성: 쉼표 + 소문자 = 본문"),
+        ("Figure 4, shows the impedance of the cells", False, "⛔음성: 쉼표 + 본문 동사"),
+        ("Figure 1, Schematic illustration of the cell stack", True, "쉼표 + 대문자 문장 = 캡션 (종전 그대로)"),
+        ("Fig. 3, a) Cross-section of the composite cathode", True, "쉼표 + 패널 기호 = 캡션"),
+        ("Table S2, Comparison of the Li vacancy formation energy", True, "쉼표 + 대문자 (SI 표) = 캡션"),
     ):
         chk(f"캡션판정 {why}", (is_caption(txt) is not None) == want)
 

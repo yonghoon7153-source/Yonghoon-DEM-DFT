@@ -206,7 +206,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.869,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-1.'), reported as missing fS3; clip = embedded raster xref 65 (1336x373 px) + 3 pt, 300 dpi, 28-pp SI p8",
-   "note": "SI Fig. 3-1 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)",
+   "note": "SI Fig. 3-1 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)",
    "viewed": true
   },
   {
@@ -229,7 +229,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.869,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-2.'), reported as missing fS3; clip = embedded raster xref 67 (1318x370 px) + 3 pt, 300 dpi, 28-pp SI p8",
-   "note": "SI Fig. 3-2 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-2 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-3",
@@ -251,7 +251,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.877,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-3.'), reported as missing fS3; clip = embedded raster xref 69 (1323x372 px) + 3 pt, 300 dpi, 28-pp SI p8",
-   "note": "SI Fig. 3-3 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-3 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-4",
@@ -273,7 +273,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.879,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-4.'), reported as missing fS3; clip = embedded raster xref 73 (1307x468 px) + 3 pt, 300 dpi, 28-pp SI p9",
-   "note": "SI Fig. 3-4 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)",
+   "note": "SI Fig. 3-4 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)",
    "viewed": true
   },
   {
@@ -296,7 +296,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.889,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-5.'), reported as missing fS3; clip = embedded raster xref 75 (963x463 px) + 3 pt, 300 dpi, 28-pp SI p9",
-   "note": "SI Fig. 3-5 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)",
+   "note": "SI Fig. 3-5 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)",
    "viewed": true
   },
   {
@@ -319,7 +319,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.88,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-6.'), reported as missing fS3; clip = embedded raster xref 77 (1284x341 px) + 3 pt, 300 dpi, 28-pp SI p9",
-   "note": "SI Fig. 3-6 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-6 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-7",
@@ -341,7 +341,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.874,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-7.'), reported as missing fS3; clip = embedded raster xref 81 (1353x341 px) + 3 pt, 300 dpi, 28-pp SI p10",
-   "note": "SI Fig. 3-7 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-7 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-8",
@@ -363,7 +363,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.875,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-8.'), reported as missing fS3; clip = embedded raster xref 83 (1361x362 px) + 3 pt, 300 dpi, 28-pp SI p10",
-   "note": "SI Fig. 3-8 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-8 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-9",
@@ -385,7 +385,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.87,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-9.'), reported as missing fS3; clip = embedded raster xref 85 (1295x320 px) + 3 pt, 300 dpi, 28-pp SI p10",
-   "note": "SI Fig. 3-9 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-9 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
    "key": "fS3-10",
@@ -407,10 +407,10 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.869,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-10.'), reported as missing fS3; clip = embedded raster xref 89 (1279x331 px) + 3 pt, 300 dpi, 28-pp SI p11",
-   "note": "SI Fig. 3-10 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)"
+   "note": "SI Fig. 3-10 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)"
   },
   {
-   "key": "fS3",
+   "key": "fS3-11",
    "kind": "figure",
    "label": "S3",
    "page": 11,
@@ -429,7 +429,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.885,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-11.'), reported as missing fS3; clip = embedded raster xref 91 (816x694 px) + 3 pt, 300 dpi, 28-pp SI p11",
-   "note": "SI Fig. 3-11 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)",
+   "note": "SI Fig. 3-11 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)",
    "viewed": true
   },
   {
@@ -452,7 +452,7 @@
    "src": "Sup) Zhou2026 ChemEngJ A high-entropy multicationic substituted Li10GeP2S12 solid electrolyte enabling stable all-solid-state batteries.pdf",
    "blank": 0.09,
    "manual_crop": "added 2026-10-13: extractor cannot parse sub-numbered SI labels ('Supplementary Fig. 3-12.'), reported as missing fS3; clip = embedded raster xref 93 (422x316 px) + 3 pt, 300 dpi, 28-pp SI p11",
-   "note": "SI Fig. 3-12 (label kept 'S3' so audit gap logic stays numeric; key fS3 = 3-11 so that 'Fig. S3-11' mentions link here)",
+   "note": "SI Fig. 3-12 (label kept 'S3' so audit gap logic stays numeric; 2026-12-02 key fS3 → fS3-11: the webapp now reads chapter-item references ('Fig. S3-11' → fS3-11, never falls back to fS3), so every SI Fig. 3-n crop keeps its own key)",
    "viewed": true
   },
   {
