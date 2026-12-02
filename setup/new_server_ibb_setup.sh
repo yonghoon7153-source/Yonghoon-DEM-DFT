@@ -1,0 +1,191 @@
+#!/usr/bin/env bash
+# =============================================================================
+# new_server_ibb_setup.sh — 학교 GPU 클러스터 (ibb · Slurm · 1저자 몫 RTX 3090 24 GB × 3) 를 kgy · gabia 와 같은 환경으로.
+#   붙여넣기 단계별 (한 번에 다 돌리는 스크립트가 아니다) · 1저자가 붙여넣고 출력을 Claude 에게 돌려준다.
+#
+#   원본: setup/new_server_esp_setup.sh (kgy · Phase 1–9) · 기록 kb/methodology/esp_z590_setup.md (kgy) · kserver116_setup.md (gabia)
+#   ⭐ 새로 짜지 않고 있는 도구를 쓴다 (코드 규율 사다리):
+#      빌드   tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh  (QE 7.4.1 GPU pw + neb · NVHPC 루트 · cuda-cc 를 기계에서 유도 · V100 도 이것)
+#      실행   tools/lib/qe_gpu_runtime.sh             (MPI · 라이브러리를 ldd 로 바이너리에게 묻는다 · 못 읽으면 시작 안 함)
+#      UMA    tools/modelc_v3/uma_smoke.py            (체크포인트 · GPU 한 점)
+#
+#   kgy · gabia 와 같은 것
+#     · QE 7.4.1 GPU — NVHPC 24.11 · 번들 CUDA 12.6 · HPC-X · cc86 (3090) · pw.x + neb.x (ph.x 는 GPU 판 없음 — CPU 빌드)
+#       ⚠ 우리 도구가 출력 머리 'Program PWSCF v.7.4.1' 을 검사한다 (b2o3_bo_dft.py · b2o3_site_dft.py) — NGC 컨테이너 (최신 7.3.1) 는 안 된다
+#     · conda (miniforge3) envs dft · uma — uma = kgy 의 pip 목록 그대로 (torch 2.8.0+cu128 · fairchem · ASE · simple-dftd3)
+#       ⚠ K1 카드: gabia (fairchem 2.19 · ASE 3.28) 와 kgy (2.21 · 3.29) 는 판이 다르다 · 'α 에 들어가는 런은 한 기계 · 한 판'
+#     · ~/work/pseudo (gabia /data/work/pseudo 사본 · SSSP 1.3.0 PBE + Nd + pslibrary PAW) · ~/.cache/fairchem (uma-s-1p1 · HF_HUB_OFFLINE=1)
+#     · 경로 배치 = kgy 와 같다 (~/apps/nvhpc/Linux_x86_64/24.11 · ~/apps/qe-7.4.1-gpu · ~/apps/miniforge3 · ~/work)
+#   다른 것
+#     ① sudo · apt 없음 — 점검만 (Phase 0)
+#     ② 계산은 전부 Slurm 잡 (sbatch) — tmux 러너가 아니다 · 잡 최대 14 일 (긴 이완은 다시 잇기를 미리 정한다)
+#     ③ 빌드 · 검증도 GPU 1 장을 잡은 잡 안에서 — GPU 노드에 CPU 전용 잡은 관리자 허락 전에는 띄우지 않는다
+#     ④ 주소 · 포트 · 계정은 이 파일에 쓰지 않는다 — 옮기기는 1저자 ssh 이름 ($IBB), Slurm 계정은 필요하면 ACCT=… 로
+#     ⑤ 7 월 CPU 빌드 ~/qe-7.4.1 · ~/comp2_eps 는 그대로 둔다 (새 것은 ~/apps · ~/work 아래)
+#   ⛔ 못 하는 것: 관리자 설정 (모듈 · 파티션 · 노드 사이 연결) 은 안 바꾼다 · 노드 사이 연결 속도는 [미확인] (Phase 7 이 node.txt 에 적기만 한다)
+#     · kgy pip 목록이 그대로 안 깔리는 줄 (로컬 · git 설치) 은 Phase 3 이 이름만 보여 준다 — 손으로 맞춘다
+#
+#   차례: 0 점검 → 1 저장소 → 2 옮기기 (kgy 목록 · gabia pseudo · UMA 체크포인트) → 3 conda → 4 빌드 잡 → 5 ~/.bashrc
+#         → 6 검증 + 보정 잡 (UMA · 환경 기록 · 같은 입력 kgy 9m45s / gabia 2m42s 와 대조) → 7 3 장 시험 잡 → 8 요약
+# =============================================================================
+
+
+##############################################################################
+# PHASE 0 — 점검 (ibb 로그인 노드 · 읽기만)
+##############################################################################
+set +H
+echo "== 파티션 · GPU"; sinfo -h -o '%P %a %l %D %G' | sort -u
+echo "== 노드"; sinfo -h -N -p rtx3090,cpu -o '%N %P %G %c %m %t' 2>/dev/null | sort -u
+echo "== qos"; sacctmgr -nP show qos format=name,maxtresperuser,maxwall 2>/dev/null | grep -E "rtx3090|cpu-60" || true
+echo "== 홈 디스크 (NVHPC 설치 ≈ 11 GB · 저장소 ≈ 4 GB · conda ≈ 10 GB)"; df -h ~ | tail -1; (quota -s 2>/dev/null | tail -2) || true
+echo "== 도구"; for c in gcc g++ gfortran make git rsync curl wget python3; do printf '%-9s %s\n' $c "$(command -v $c || echo 없음)"; done
+gcc --version | head -1; git --version
+echo "== 7 월 것"; ls -d ~/qe-7.4.1/bin/pw.x ~/comp2_eps/pseudo ~/apps ~/work 2>&1
+echo "== 인터넷"; for u in https://developer.download.nvidia.com/hpc-sdk/24.11/md5sum.txt https://download.pytorch.org/whl/cu128/ https://gitlab.com https://github.com https://pypi.org/simple/; do printf '%-66s %s\n' $u "$(curl -s -o /dev/null -w '%{http_code}' -m 20 $u)"; done
+
+
+##############################################################################
+# PHASE 1 — 저장소 (ibb 로그인 노드) · 그림 PNG 는 안 꺼낸다 (lab 과 같은 sparse) · 대피 동안은 대피 브랜치
+#   ⚠ 인증을 묻는 줄이라 맨 끝에 한 줄로 둔다 (뒤 일은 && 로 잇는다) · git 이 2.25 보다 낮으면 (Phase 0) Phase 3 의 conda 로 git 을 깔고 그 git 으로
+##############################################################################
+set +H
+mkdir -p ~/work && cd ~/work && git clone --filter=blob:none --no-checkout -b claude/evac-2026-12-02 https://github.com/yonghoon7153-source/Yonghoon-DEM-DFT.git && cd Yonghoon-DEM-DFT && ( git sparse-checkout set --no-cone '/*' '!/litdb/figures/**/*.png' 2>/dev/null || { git sparse-checkout init && git sparse-checkout set '/*' '!/litdb/figures/**/*.png'; } ) && git checkout claude/evac-2026-12-02 && git log --oneline -1
+
+
+##############################################################################
+# PHASE 2 — 옮기기 (계산 서버 사이는 직접 안 된 적이 있다 — 11-09 kgy → ibb ssh banner 시간초과 · 그래서 lab 을 거친다)
+##############################################################################
+# 2a — kgy 에서 (읽기만): uma · dft env 의 pip 목록 (pip freeze 말고 list — conda 로 깐 것도 '이름==판' 으로 나온다)
+set +H
+for e in uma dft; do /home/kgy/apps/miniforge3/envs/$e/bin/python -m pip list --format=freeze > ~/env_${e}_kgy_$(date +%Y%m%d).txt; done; /home/kgy/apps/miniforge3/envs/uma/bin/python -c "import sys,torch,ase,fairchem.core as f;print('python',sys.version.split()[0],'torch',torch.__version__,'fairchem',getattr(f,'__version__','?'),'ase',ase.__version__)"; wc -l ~/env_*_kgy_*.txt
+
+# 2b — lab (yonghoon71@DESKTOP-IK8J81H · WSL) 에서: gabia pseudo · UMA 체크포인트 + kgy 목록 → lab → ibb
+#   IBB 는 1저자의 ssh 이름 (주소를 여기 쓰지 않는다) · 인증을 묻는 줄들이라 한 줄로 잇는다
+#   UMA 캐시는 통째로 (blobs · snapshots · refs) · rsync -a 로 링크 그대로 (-L 금지 — kgy Phase 7.2)
+set +H
+: "${IBB:?먼저 export IBB=<1저자 ssh 이름> — 주소는 여기 안 쓴다}" && R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work/pseudo/ $R/pseudo/ && rsync -a --partial root@121.78.116.27:/root/.cache/fairchem/ $R/fairchem/ && scp 'kgy@59.12.161.91:~/env_*_kgy_*.txt' $R/ && du -sh $R/* && ssh $IBB 'mkdir -p ~/work/pseudo ~/.cache/fairchem ~/apps/env_specs' && rsync -a --partial $R/pseudo/ $IBB:work/pseudo/ && rsync -a --partial $R/fairchem/ $IBB:.cache/fairchem/ && rsync -a $R/env_*_kgy_*.txt $IBB:apps/env_specs/ && echo RELAY_OK
+
+
+##############################################################################
+# PHASE 3 — conda (ibb 로그인 노드 · 패키지 설치만 · 계산 아님): miniforge3 → env uma · dft = kgy 목록 그대로
+#   torch +cu128 는 PyTorch 색인에서 · 드라이버 570 (CUDA 12.8) 이라 cu128 가 돈다
+##############################################################################
+set +H
+mkdir -p ~/apps && cd ~/apps && { [ -x ~/apps/miniforge3/bin/conda ] || { curl -fL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh && bash Miniforge3.sh -b -p ~/apps/miniforge3; }; } && source ~/apps/miniforge3/etc/profile.d/conda.sh && for e in uma dft; do L=$(ls ~/apps/env_specs/env_${e}_kgy_*.txt | tail -1); [ -s "$L" ] || { echo "목록 없음: $e (Phase 2)"; continue; }; conda env list | grep -q "^$e " || conda create -y -q -n $e python=3.11; grep -vE '^(pip|setuptools|wheel)==' "$L" > /tmp/req_$e.txt; ~/apps/miniforge3/envs/$e/bin/python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cu128 -r /tmp/req_$e.txt || echo "⚠ $e: 일부 실패 — 아래 줄을 Claude 에게"; done; for e in uma dft; do ~/apps/miniforge3/envs/$e/bin/python -m pip list --format=freeze > ~/apps/env_specs/env_${e}_ibb.txt; echo "== $e kgy 와 다른 줄"; diff <(sort ~/apps/env_specs/env_${e}_kgy_*.txt) <(sort ~/apps/env_specs/env_${e}_ibb.txt) | grep '^[<>]' | head -20; done
+
+
+##############################################################################
+# PHASE 4 — 빌드 잡 (GPU 1 장 · 3 시간 상한): NVHPC 24.11 (없으면 받고 md5 대조) → QE 7.4.1 GPU pw + neb
+#   빌드는 tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh 그대로 (kgy · V100 와 같은 configure) · cuda-cc 는 그 노드의 3090 에서 읽는다
+##############################################################################
+set +H
+mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <<'EOF'
+#!/bin/bash
+#SBATCH -J qe741_build
+#SBATCH -p rtx3090
+#SBATCH --qos=rtx3090-3
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 16
+#SBATCH --gres=gpu:1
+#SBATCH -t 03:00:00
+#SBATCH -o build_%j.log
+set -o pipefail
+echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader)"
+NVROOT=$HOME/apps/nvhpc; NV=$NVROOT/Linux_x86_64/24.11; F=nvhpc_2024_2411_Linux_x86_64_cuda_12.6.tar.gz
+if [ ! -x "$NV/compilers/bin/nvfortran" ]; then
+  mkdir -p ~/work/src && cd ~/work/src || exit 1
+  [ -s "$F" ] || curl -fL --retry 3 -o "$F" "https://developer.download.nvidia.com/hpc-sdk/24.11/$F" || { echo "STOP: NVHPC 받기 실패 (CDN 403 이면 gabia /data/apps/nvhpc 를 lab 거쳐 옮기고 makelocalrc — esp Phase 5.1a · 5.3)"; exit 1; }
+  curl -fsSL https://developer.download.nvidia.com/hpc-sdk/24.11/md5sum.txt | grep " $F\$" | md5sum -c - || { echo "STOP: md5 불일치"; exit 1; }
+  tar xpzf "$F" && NVHPC_SILENT=true NVHPC_INSTALL_DIR="$NVROOT" NVHPC_INSTALL_TYPE=single "./${F%.tar.gz}/install" || exit 1
+fi
+cd ~/work/Yonghoon-DEM-DFT || exit 1
+JOBS=${SLURM_CPUS_PER_TASK:-16} bash tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh configure || exit 1
+grep -q -- "-D__CUDA" ~/apps/qe-7.4.1-src/make.inc || { echo "STOP: make.inc 에 -D__CUDA 없음"; exit 1; }
+JOBS=${SLURM_CPUS_PER_TASK:-16} bash tools/vgcf_hbn/build_qe_neb_gpu_kgy.sh build || exit 1
+ls -l ~/apps/qe-7.4.1-gpu/bin/pw.x ~/apps/qe-7.4.1-gpu/bin/neb.x
+ldd ~/apps/qe-7.4.1-gpu/bin/pw.x | grep -E "libmpi|libnvomp|libgomp|not found"
+echo "[$(date '+%F %T')] BUILD_OK"
+EOF
+sbatch --parsable ${ACCT:+-A $ACCT} build_qe741_gpu.sbatch
+
+
+##############################################################################
+# PHASE 5 — ~/.bashrc 블록 (한 번만 · kgy Phase 8 과 같은 이름 · qegpu 는 ldd 로 묻는 도구를 부른다)
+##############################################################################
+set +H
+grep -q "ibb DFT/ML environment" ~/.bashrc || cat >> ~/.bashrc <<'EOF'
+# ===== ibb DFT/ML environment (setup/new_server_ibb_setup.sh) =====
+__conda="$HOME/apps/miniforge3/etc/profile.d/conda.sh"; [ -f "$__conda" ] && . "$__conda"
+export PSEUDO_DIR="$HOME/work/pseudo" ESPRESSO_PSEUDO="$HOME/work/pseudo"
+export HF_HUB_OFFLINE=1
+export NVVER="24.11" NV="$HOME/apps/nvhpc/Linux_x86_64/24.11"
+export QEGPU="$HOME/apps/qe-7.4.1-gpu/bin"
+# qegpu: 이 셸만 GPU-QE 런타임으로 — MPI · 라이브러리는 ldd 로 pw.x 에게 묻는다 (tools/lib/qe_gpu_runtime.sh · 못 읽으면 멈춘다)
+qegpu() { conda deactivate 2>/dev/null; . "$HOME/work/Yonghoon-DEM-DFT/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$QEGPU/pw.x" && export OMP_NUM_THREADS=1 && echo "GPU-QE: mpirun=$QE_GPU_MPIRUN"; }
+# ===== end ibb DFT/ML environment =====
+EOF
+tail -3 ~/.bashrc
+
+
+##############################################################################
+# PHASE 6 — 검증 + 보정 잡 (GPU 1 장 · 빌드 뒤): V0 GPU · torch · V1 UMA 한 점 · V2 D3 · V3 환경 기록 ·
+#   V4 같은 입력 (유리 검사 A_s3 · 120 원자 · Γ · 52/520) — 그 입력 그대로 kgy 9m45s · gabia 2m42s (db/raw/lpscl_glass_model_check_2026_10_19)
+##############################################################################
+set +H
+B=~/work/ibb_bench_2026_12; mkdir -p $B/A_G1 $B/A_G3p $B/K_G3p $B/K_G3k $B/A_C60 && cd ~/work/Yonghoon-DEM-DFT && S=db/raw/lpscl_glass_model_check_2026_10_19/qe_sp && for d in A_G1 A_G3p A_C60; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/sp/A_s3/scf.in > $B/$d/scf.in; done && for d in K_G3p K_G3k; do sed -e "s#pseudo_dir *= *'[^']*'#pseudo_dir  = '$HOME/work/pseudo'#" -e "s#outdir *= *'[^']*'#outdir      = './tmp'#" $S/kpt/k222_A_s3/scf.in > $B/$d/scf.in; done && grep -h "pseudo_dir\|outdir" $B/A_G1/scf.in && ls $HOME/work/pseudo/{cl_pbe_v1.4.uspp.F.UPF,li_pbe_v1.4.uspp.F.UPF,P.pbe-n-rrkjus_psl.1.0.0.UPF,s_pbe_v1.4.uspp.F.UPF}
+cd ~/work/ibb_jobs && cat > bench.sbatch <<'EOF'
+#!/bin/bash
+#SBATCH -p rtx3090
+#SBATCH --qos=rtx3090-3
+#SBATCH -N 1
+#SBATCH -o %x_%j.log
+# 한 갈래 = 폴더 하나 (-J 이름) · 랭크 하나에 GPU 한 장 · NK = 풀 수 · VERIFY=1 이면 앞에 UMA · D3 · 환경 기록
+B=$HOME/work/ibb_bench_2026_12; REPO=$HOME/work/Yonghoon-DEM-DFT; PW=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+cd "$B/$SLURM_JOB_NAME" || exit 2
+{ hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader; nvidia-smi topo -m; nvidia-smi topo -p2p r 2>&1 || true
+  ls /sys/class/infiniband 2>/dev/null; for n in /sys/class/net/*; do echo "$n $(cat $n/speed 2>/dev/null)"; done; } > node.txt
+if [ "${VERIFY:-0}" = 1 ]; then
+  U=$HOME/apps/miniforge3/envs/uma/bin/python
+  (cd "$REPO" && HF_HUB_OFFLINE=1 $U tools/modelc_v3/uma_smoke.py db/structures/b2o3_relaxV0.xyz cuda) > uma_smoke.txt 2>&1
+  $U -c "import dftd3; print('D3 import OK')" >> uma_smoke.txt 2>&1
+  $U - <<'PY' > env_record.json
+import json, hashlib, subprocess, sys, os, importlib.metadata as md
+H = os.path.expanduser
+def sha(p):
+    try: return hashlib.sha256(open(H(p), 'rb').read()).hexdigest()
+    except OSError: return None
+lst = subprocess.run([sys.executable, '-m', 'pip', 'list', '--format=freeze'], capture_output=True, text=True).stdout
+smi = subprocess.run(['nvidia-smi', '--query-gpu=name,driver_version', '--format=csv,noheader'], capture_output=True, text=True).stdout.strip()
+v = {d: (md.version(d) if d in {x.metadata['Name'].lower() for x in md.distributions()} else None) for d in ('torch', 'fairchem-core', 'ase', 'numpy')}
+print(json.dumps({"machine": "ibb", "gpu_driver": smi, "pw_x_sha256": sha('~/apps/qe-7.4.1-gpu/bin/pw.x'), "neb_x_sha256": sha('~/apps/qe-7.4.1-gpu/bin/neb.x'),
+                  "uma_pip_list_sha256": hashlib.sha256(lst.encode()).hexdigest(), "versions": v, "python": sys.version.split()[0]}, ensure_ascii=False))
+PY
+fi
+source "$REPO/tools/lib/qe_gpu_runtime.sh" && qe_gpu_require "$PW" || exit 2
+export OMP_NUM_THREADS=1
+nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l 5 > gpumem.csv 2>/dev/null & SMI=$!
+T0=$(date +%s)
+"$QE_GPU_MPIRUN" --oversubscribe --bind-to none -np "$SLURM_NTASKS" "$PW" -nk "${NK:-1}" -in scf.in > scf.out 2> scf.err; RC=$?
+echo "RC=$RC WALL_S=$(( $(date +%s) - T0 ))" > done.txt
+kill $SMI 2>/dev/null; wait $SMI 2>/dev/null; rm -rf tmp
+EOF
+J1=$(sbatch --parsable ${ACCT:+-A $ACCT} -J A_G1 -n 1 -c 20 --gres=gpu:1 -t 01:00:00 --export=ALL,NK=1,VERIFY=1 bench.sbatch) && echo "A_G1 $J1"
+
+
+##############################################################################
+# PHASE 7 — 3 장 시험 잡 (A_G1 이 끝나고 PWSCF v.7.4.1 · JOB DONE 이 보이면): 차례로 하나씩 (qos 3 장)
+#   A_G3p = A_s3 (Γ) 를 3 장에 평면파 나눔 (-nk 1) · K_G3p = k222 (k 8 · 한 장 추정 29.4 GB — 24 GB 에 안 든다) 를 평면파 나눔 ·
+#   K_G3k = 같은 것을 k 풀 3 (-nk 3 · 장마다 메모리가 넘칠 수 있다 — 넘치면 그것이 답) · gabia 같은 입력 55m02s
+#   [A_C60] CPU 60 은 cpu 파티션이 GPU 노드가 아닐 때만 — 검사용 (속도 비교 · run 아님 · 1 시간 30 분 뒤 자동 종료)
+##############################################################################
+set +H
+cd ~/work/ibb_jobs && A=${ACCT:+-A $ACCT} && J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:3 -t 01:00:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:3 -t 03:00:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && echo "A_G3p $J2 · K_G3p $J3 · K_G3k $J4"; SH=$(comm -12 <(sinfo -h -p cpu -N -o %N | sort -u) <(sinfo -h -p rtx3090 -N -o %N | sort -u)); if [ -n "$SH" ] || sinfo -h -p cpu -N -o %G | grep -qi gpu; then echo "A_C60 보류 — cpu 파티션이 GPU 노드 ($SH) · 관리자 허락 뒤"; elif [ ! -x ~/qe-7.4.1/bin/pw.x ]; then echo "A_C60 보류 — 7 월 CPU 빌드 없음"; else J5=$(sbatch --parsable $A -J A_C60 -p cpu --qos=cpu-60 -N 1 --ntasks=30 --cpus-per-task=2 -t 01:30:00 -o '%x_%j.log' --wrap "source /opt/ohpc/pub/apps/anaconda3/etc/profile.d/conda.sh 2>/dev/null; conda activate myenv 2>/dev/null; export OMP_NUM_THREADS=1; cd ~/work/ibb_bench_2026_12/A_C60 && T0=\$(date +%s); mpirun -np 30 ~/qe-7.4.1/bin/pw.x -nk 1 -in scf.in > scf.out 2> scf.err; echo RC=\$? WALL_S=\$(( \$(date +%s) - T0 )) > done.txt; rm -rf tmp") && echo "A_C60 $J5 (검사용 · run 아님)"; fi; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.12b %R'
+
+
+##############################################################################
+# PHASE 8 — 요약 (잡이 다 끝난 뒤 · 읽기만) — 갈래마다 판 · 병렬 꼴 · 메모리 · 벽시계 · 에너지 · GPU 메모리 최대
+#   에너지는 같은 입력의 gabia · kgy 값과 같아야 한다 (병렬 꼴만 다르다) — 다르면 속도보다 그게 먼저다
+##############################################################################
+set +H
+cd ~/work/ibb_bench_2026_12 && for d in A_G1 A_G3p K_G3p K_G3k A_C60; do [ -f $d/scf.out ] || { echo "== $d (출력 없음)"; continue; }; echo "== $d  $(cat $d/done.txt 2>/dev/null)"; grep -a -m1 "Program PWSCF" $d/scf.out; grep -a -m4 -E "Number of MPI processes|K-points division|R & G space division|GPU acceleration is ACTIVE" $d/scf.out; grep -a -m1 "Estimated max dynamical RAM" $d/scf.out; grep -a -E "^!|convergence has been achieved|PWSCF.*WALL|JOB DONE" $d/scf.out | tail -4; grep -a -iE "out of memory|cudaErrorMemory|error" $d/scf.err $d/scf.out 2>/dev/null | head -3; [ -s $d/gpumem.csv ] && awk -F', *' '$2+0>m[$1]{m[$1]=$2+0} END{for(i in m) printf "  GPU%s 최대 %d MiB\n",i,m[i]}' $d/gpumem.csv; done; echo "== 검증"; cat A_G1/uma_smoke.txt A_G1/env_record.json 2>/dev/null; echo "== 노드 · 연결"; sed -n 1,16p A_G3p/node.txt 2>/dev/null; echo "== 참고 (저장소 · 같은 입력)"; grep -a -h "^!" ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/sp/A_s3/scf.out ~/work/Yonghoon-DEM-DFT/db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/kpt/k222_A_s3/scf.out 2>/dev/null
