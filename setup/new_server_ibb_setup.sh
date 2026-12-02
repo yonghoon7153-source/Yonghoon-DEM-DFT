@@ -91,10 +91,12 @@ R=~/relay_ibb && mkdir -p $R && rsync -a --partial root@121.78.116.27:/data/work
 
 ##############################################################################
 # PHASE 3 — conda (ibb 로그인 노드 · 패키지 설치만 · 계산 아님): miniforge3 → env uma · dft = kgy 목록 그대로
+#   ⚠ 12-02 Phase 0: ibb 에는 7 월 conda (anaconda3 · ~/.conda/envs/myenv) 가 이미 PATH 앞에 있다 — 새 것은 conda.sh 를 켜지 않고
+#     ~/apps/miniforge3/bin/conda 를 경로 그대로 · env 는 -p (경로) 로 만든다 (이름으로 찾으면 ~/.conda/envs 와 섞인다) · myenv 는 안 건드린다
 #   torch +cu128 는 PyTorch 색인에서 · 드라이버 570 (CUDA 12.8) 이라 cu128 가 돈다
 ##############################################################################
 set +H
-mkdir -p ~/apps && cd ~/apps && { [ -x ~/apps/miniforge3/bin/conda ] || { curl -fL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh && bash Miniforge3.sh -b -p ~/apps/miniforge3; }; } && source ~/apps/miniforge3/etc/profile.d/conda.sh && for e in uma dft; do L=$(ls ~/apps/env_specs/env_${e}_kgy_*.txt | tail -1); [ -s "$L" ] || { echo "목록 없음: $e (Phase 2)"; continue; }; conda env list | grep -q "^$e " || conda create -y -q -n $e python=3.11; grep -vE '^(pip|setuptools|wheel)==' "$L" > /tmp/req_$e.txt; ~/apps/miniforge3/envs/$e/bin/python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cu128 -r /tmp/req_$e.txt || echo "⚠ $e: 일부 실패 — 아래 줄을 Claude 에게"; done; for e in uma dft; do ~/apps/miniforge3/envs/$e/bin/python -m pip list --format=freeze > ~/apps/env_specs/env_${e}_ibb.txt; echo "== $e kgy 와 다른 줄"; diff <(sort ~/apps/env_specs/env_${e}_kgy_*.txt) <(sort ~/apps/env_specs/env_${e}_ibb.txt) | grep '^[<>]' | head -20; done
+mkdir -p ~/apps && cd ~/apps && { [ -x ~/apps/miniforge3/bin/conda ] || { curl -fL -o Miniforge3.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh && bash Miniforge3.sh -b -p ~/apps/miniforge3; }; } && for e in uma dft; do L=$(ls ~/apps/env_specs/env_${e}_kgy_*.txt | tail -1); [ -s "$L" ] || { echo "목록 없음: $e (Phase 2)"; continue; }; [ -x ~/apps/miniforge3/envs/$e/bin/python ] || ~/apps/miniforge3/bin/conda create -y -q --override-channels -c conda-forge -p ~/apps/miniforge3/envs/$e python=3.11; grep -vE '^(pip|setuptools|wheel)==' "$L" > /tmp/req_$e.txt; ~/apps/miniforge3/envs/$e/bin/python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cu128 -r /tmp/req_$e.txt || echo "⚠ $e: 일부 실패 — 위 줄을 Claude 에게"; done; for e in uma dft; do ~/apps/miniforge3/envs/$e/bin/python -m pip list --format=freeze > ~/apps/env_specs/env_${e}_ibb.txt; echo "== $e kgy 와 다른 줄"; diff <(sort ~/apps/env_specs/env_${e}_kgy_*.txt) <(sort ~/apps/env_specs/env_${e}_ibb.txt) | grep '^[<>]' | head -20; done; ~/apps/miniforge3/envs/uma/bin/python -c "import sys,torch,ase,fairchem.core as f;print('python',sys.version.split()[0],'torch',torch.__version__,'fairchem',getattr(f,'__version__','?'),'ase',ase.__version__)"
 
 
 ##############################################################################
@@ -115,6 +117,11 @@ mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <
 #SBATCH -o build_%j.log
 set -o pipefail
 echo "[$(date '+%F %T')] $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,compute_cap --format=csv,noheader)"
+# ⚠ ibb 는 7 월 conda env (myenv) 의 gcc · make 가 PATH 앞에 있다 — NVHPC 설치 · makelocalrc 가 그 gcc 를 박지 않게 conda 경로를 뺀다 (빌드 스크립트와 같은 거름)
+PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -viE 'conda|miniforge|mamba|/envs/' | paste -sd: -)"; export PATH
+unset CFLAGS CPPFLAGS CXXFLAGS FFLAGS FCFLAGS LDFLAGS
+for c in gcc g++ gfortran make; do printf '%-9s %s\n' $c "$(command -v $c || echo 없음)"; done; gcc --version | head -1
+command -v gcc >/dev/null && command -v g++ >/dev/null && command -v make >/dev/null || { echo "STOP: conda 밖 gcc · g++ · make 가 없다 (module avail gnu 로 찾아 module load 뒤 다시)"; exit 1; }
 NVROOT=$HOME/apps/nvhpc; NV=$NVROOT/Linux_x86_64/24.11; F=nvhpc_2024_2411_Linux_x86_64_cuda_12.6.tar.gz
 if [ -x "$NV/compilers/bin/nvfortran" ] && [ ! -f "$NV/compilers/bin/.ibb_localrc_done" ]; then   # gabia 에서 옮겨 온 트리 — 이 노드의 gcc 로 localrc 를 다시 만든다 (esp 5.3 · 안 하면 gabia 의 gcc-13 경로를 잡는다)
   GF=$(command -v gfortran || true)
@@ -143,7 +150,7 @@ sbatch --parsable ${ACCT:+-A $ACCT} build_qe741_gpu.sbatch
 set +H
 grep -q "ibb DFT/ML environment" ~/.bashrc || cat >> ~/.bashrc <<'EOF'
 # ===== ibb DFT/ML environment (setup/new_server_ibb_setup.sh) =====
-__conda="$HOME/apps/miniforge3/etc/profile.d/conda.sh"; [ -f "$__conda" ] && . "$__conda"
+# conda 는 켜지 않는다 — 7 월 anaconda3 · myenv 가 그대로 쓰인다 · 우리 env 는 절대경로 ($HOME/apps/miniforge3/envs/uma/bin/python)
 export PSEUDO_DIR="$HOME/work/pseudo" ESPRESSO_PSEUDO="$HOME/work/pseudo"
 export HF_HUB_OFFLINE=1
 export NVVER="24.11" NV="$HOME/apps/nvhpc/Linux_x86_64/24.11"
