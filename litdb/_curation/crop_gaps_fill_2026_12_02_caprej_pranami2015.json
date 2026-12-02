@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 21:00",
+ "generated": "2026-12-02 21:09",
  "tool": "tools/litdb/extract_figures.py --fill_gaps",
  "apply": true,
  "inbox": "/home/yonghoon71/litdb_gap_inbox",
@@ -7,7 +7,7 @@
  "slug": null,
  "dpi": 300,
  "maxpx": 3000,
- "elapsed_s": 4.9,
+ "elapsed_s": 11.2,
  "skips": {
   "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
   "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
@@ -26,17 +26,15 @@
  "summary": {
   "papers": 1,
   "keys": 1,
-  "added": 0,
-  "papers_with_added": 0,
-  "papers_written": 0,
-  "by_skip": {
-   "png_not_on_disk": 2
-  }
+  "added": 2,
+  "papers_with_added": 1,
+  "papers_written": 1,
+  "by_skip": {}
  },
- "needs_checkout": [
+ "needs_checkout": [],
+ "written": [
   "pranami2015_estimating_error_diffusion_coefficients_md"
  ],
- "written": [],
  "excluded": {
   "no_digest_mention": [],
   "no_digest": [],
@@ -71,21 +69,43 @@
    "keys": [
     "fS2"
    ],
-   "added": [],
-   "skipped": [
+   "added": [
     {
      "key": "fS2",
-     "skip": "png_not_on_disk",
-     "detail": "기존 PNG 16 장이 디스크에 없다 (예 fig_1.png)"
+     "file": "fig_S2.png",
+     "page": 2,
+     "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+     "bbox": [
+      53.3,
+      408.5,
+      321.7,
+      556.8
+     ],
+     "w": 1119,
+     "h": 619,
+     "bytes": 17469,
+     "sha256": "ee4f7b9829efa5651687801d301d7d8ae6a2a448e877b1dedc0eaf89eae9daea"
     },
     {
      "key": "fS2p2",
-     "skip": "png_not_on_disk",
-     "detail": "기존 PNG 16 장이 디스크에 없다 (예 fig_1.png)"
+     "file": "fig_S2_p2.png",
+     "page": 2,
+     "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+     "bbox": [
+      54.8,
+      113.2,
+      301.7,
+      253.2
+     ],
+     "w": 1029,
+     "h": 585,
+     "bytes": 18303,
+     "sha256": "1aa115ebd2a3e57efaeee6d9386a484df62ccddffe75e1e37788c46ffb2b73e0"
     }
    ],
-   "needs_checkout": true,
-   "written": false,
+   "skipped": [],
+   "needs_checkout": false,
+   "written": true,
    "error": null,
    "known_src": [
     "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
@@ -94,7 +114,11 @@
    "dpi": 300,
    "maxpx": 3000,
    "git_index": true,
-   "elapsed_s": 4.9
+   "figures_json_sha256": {
+    "before": "4ed8ed4eb30f6fb87de17f8c9b63807467e09dd19187877638c188fa26e32170",
+    "after": "e073167256ab3f08b22d476fdb49b5c532e126fb913506e6bcec7ba81682f602"
+   },
+   "elapsed_s": 11.2
   }
  ]
 }

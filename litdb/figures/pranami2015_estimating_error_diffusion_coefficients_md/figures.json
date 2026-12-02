@@ -129,6 +129,50 @@
    "blank": 0.953
   },
   {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure 2(b): Distribution of D for a given L = 5.63, N = 125. Red curve represents a fit to normal distribution. Parameter Estimates Type Parameter Estimate Lower 95% Upper 95% Location µ 0.2579971 0.2578964 0.2580978 Dispersion σ 0.0005075 0.0004456 0.0005895 -2log(Likelihood) = -1234.41696171489 Goodness-of-Fit Test Shapiro-Wilk W Test W Prob<W 0.985206 0.3286 Note: Ho = The data is from the Normal distribution. Small p-values reject Ho. 2",
+   "rotated_deg": 0,
+   "bbox": [
+    53.3,
+    408.5,
+    321.7,
+    556.8
+   ],
+   "w": 1119,
+   "h": 619,
+   "dpi": 300,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.823,
+   "duplicate_label": "S2",
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
+   "key": "fS2p2",
+   "kind": "figure",
+   "label": "S2 (p.2)",
+   "page": 2,
+   "file": "fig_S2_p2.png",
+   "caption": "Figure 2(a): Distribution of D for L = 11.26, N=1000. Red curve represents a fit to normal distribution. Parameter Estimates Type Parameter Estimate Lower 95% Upper 95% Location µ 0.2822721 0.2822106 0.2823335 Dispersion σ 0.0003096 0.0002718 0.0003597 -2log(Likelihood) = -1333.25177705118 Goodness-of-Fit Test Shapiro-Wilk W Test W Prob<W 0.981969 0.1887 Note: Ho = The data is from the Normal distribution. Small p-values reject Ho.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.8,
+    113.2,
+    301.7,
+    253.2
+   ],
+   "w": 1029,
+   "h": 585,
+   "dpi": 300,
+   "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.845,
+   "duplicate_label": "S2",
+   "gap_fill": "2026-12-02 --fill_gaps"
+  },
+  {
    "key": "fS3",
    "kind": "figure",
    "label": "S3",
@@ -330,6 +374,21 @@
    "dpi": 300,
    "src": "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf",
    "blank": 0.936
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-02",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS2",
+    "fS2p2"
+   ],
+   "src": [
+    "cb320579-83._sup_Estimating_Error_in_Diffusion_Coefficients_Derived_from_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }
