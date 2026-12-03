@@ -526,7 +526,12 @@ def parse_shear_trace(trace_path: Path, A_app_um2: float, mode_tag: str, mu: flo
 
 
 def build_stage8_b1_specs(pilot_only: bool = False, v_pull: float = 0.10) -> list[dict[str, Any]]:
-    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0}
+    status_tags = (
+        {"study_status": "PILOT_DIAGNOSTIC", "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL"}
+        if pilot_only
+        else {"study_status": "EXPLORATORY_POST_STRUCTURAL_HOLD", "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL"}
+    )
+    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0, **status_tags}
     v_tag = "" if abs(v_pull - 0.10) < 1e-6 else f"_v{str(v_pull).replace('.', 'p')}"
     if pilot_only:
         return [
@@ -612,12 +617,25 @@ def _parse_state_grip(stdout: str) -> dict[str, Any]:
     return out
 
 
+def _enforce_b1_status_tags(rec: dict[str, Any], spec: dict[str, Any]) -> dict[str, Any]:
+    """Return a non-mutating copy with required R2-B101 disposition & exploratory tags enforced on all paths."""
+    out = dict(rec)
+    req_status = spec.get("study_status", "EXPLORATORY_POST_STRUCTURAL_HOLD")
+    req_disp = spec.get("prereg_b1_disposition", "STRUCTURAL_HOLD_FINAL")
+    if out.get("study_status") != req_status or out.get("prereg_b1_disposition") != req_disp:
+        out["legacy_cache_retagged"] = True
+    out["study_status"] = req_status
+    out["prereg_b1_disposition"] = req_disp
+    return out
+
+
 def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: dict[str, Any]) -> dict[str, Any]:
     out_dir = Path(out_dir_str)
     cid = spec["case_id"]
     ckpt = out_dir / f"_done_{cid}.json"
     if ckpt.exists():
-        return json.loads(ckpt.read_text(encoding="utf-8"))
+        prev = json.loads(ckpt.read_text(encoding="utf-8"))
+        return _enforce_b1_status_tags(prev, spec)
 
     s6 = _import_s6()
     s7 = _import_s7()
@@ -681,7 +699,7 @@ def dry_run_self_test() -> None:
             assert "rigid/nve single force 1 off off on torque 1 off off off" in deck
         elif sp["shear_mode"] == "mix45":
             assert "move linear 0.07071068 0.0 0.07071068" in deck
-    print(json.dumps({"dry_run": "PASS", "bed_source": bed_source, "n_prod_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
+    print(json.dumps({"dry_run": "PASS", "bed_source": bed_source, "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL", "n_exploratory_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
 
 
 def main() -> None:
@@ -737,15 +755,31 @@ def main() -> None:
         for f in concurrent.futures.as_completed(futs):
             out_map[futs[f]] = f.result()
 
-    ordered = [out_map[sp["case_id"]] for sp in specs]
+    ordered = [_enforce_b1_status_tags(out_map[sp["case_id"]], sp) for sp in specs]
     if args.multiseed_pack:
         summary_name = "stage8_b1_multiseed_pack_summary.json"
-        stage_label = "Stage 8 B1 Multiseed & Rate-Convergence Pack (18 cases, z_p95 grip)"
+        stage_label = "Stage 8 B1 Exploratory Post-HOLD Multiseed & Rate Pack (18 cases, z_p95 grip)"
+        study_status = "EXPLORATORY_POST_STRUCTURAL_HOLD"
     else:
         v_suffix = "" if abs(args.v_pull - 0.10) < 1e-6 else f"_v{str(args.v_pull).replace('.', 'p')}"
         summary_name = f"stage8_b1_summary{v_suffix}.json"
-        stage_label = "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production"
-    summary = {"stage": stage_label, "v_pull_mps": "0.025/0.05" if args.multiseed_pack else args.v_pull, "n_cases": len(ordered), "cases": ordered}
+        if args.pilot:
+            stage_label = "Stage 8 B1 Pilot (Preregistered B1 = STRUCTURAL_HOLD_FINAL)"
+            study_status = "PILOT_DIAGNOSTIC"
+        else:
+            stage_label = "Stage 8 B1 Exploratory Post-HOLD (Preregistered B1 = STRUCTURAL_HOLD_FINAL)"
+            study_status = "EXPLORATORY_POST_STRUCTURAL_HOLD"
+    for r in ordered:
+        assert r.get("study_status") == study_status, f"Missing/wrong study_status on {r.get('case_id')}"
+        assert r.get("prereg_b1_disposition") == "STRUCTURAL_HOLD_FINAL"
+    summary = {
+        "stage": stage_label,
+        "study_status": study_status,
+        "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL",
+        "v_pull_mps": "0.025/0.05" if args.multiseed_pack else args.v_pull,
+        "n_cases": len(ordered),
+        "cases": ordered,
+    }
     (args.out_dir / summary_name).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"[STAGE 8 B1 COMPLETE] {len(ordered)} cases -> {args.out_dir / summary_name}", flush=True)
 

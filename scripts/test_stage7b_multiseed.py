@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import sys
 import tempfile
 import unittest
@@ -170,8 +171,118 @@ class TestStage7BMultiseed(unittest.TestCase):
             for st in s6b.STAGE_ORDER:
                 c = aud_ok["stages"][st]
                 self.assertEqual(c["lammps_bonds_var"], 2)
+                self.assertIs(c["dump_file_present"], True)
                 self.assertIs(c["engine_marker_present"], True)
                 self.assertIs(c["dump_matches_lammps"], True)
+
+            # Reverse direction (R2-6B03): missing dump file + engine says nb=0 MUST NOT return True!
+            with tempfile.TemporaryDirectory() as empty_td:
+                zero_states = {f"STATE_BONDS_{st.upper()}": {"nb": 0.0} for st in s6b.STAGE_ORDER}
+                aud_nodump = s6b.analyze_bond_stages(Path(empty_td), zero_states)
+                for st in s6b.STAGE_ORDER:
+                    c = aud_nodump["stages"][st]
+                    self.assertIs(c["dump_file_present"], False)
+                    self.assertIsNone(c["total"])
+                    self.assertIs(c["engine_marker_present"], True)
+                    self.assertIsNone(c["dump_matches_lammps"])
+
+            # Legacy cache replay (R2-6B03): reusing legacy receipt without engine_state_markers.txt
+            # MUST preserve original file verbatim and downgrade returned derived audit to None/False!
+            with tempfile.TemporaryDirectory() as replay_td:
+                rdir = Path(replay_td)
+                sp = s6b.build_stage6b_specs()[0]
+                cid = sp["case_id"]
+                legacy_rec = {
+                    "case_id": cid,
+                    "bond_stage_type_audit": {
+                        "stages": {
+                            st: {"total": 148, "lammps_bonds_var": 148, "dump_matches_lammps": True}
+                            for st in s6b.STAGE_ORDER
+                        },
+                        "transitions": {},
+                    },
+                }
+                ckpt = rdir / f"_done_{cid}.json"
+                raw_orig = json.dumps(legacy_rec, indent=2) + "\n"
+                ckpt.write_text(raw_orig, encoding="utf-8")
+                got = s6b.run_one_case(sp, "lmp_serial", rdir, smoke_mode=False)
+                # Original file untouched on disk
+                self.assertEqual(ckpt.read_text(encoding="utf-8"), raw_orig)
+                # Returned derived audit MUST NOT claim True without independent engine markers
+                for st in s6b.STAGE_ORDER:
+                    st_d = got["bond_stage_type_audit"]["stages"][st]
+                    self.assertIs(st_d["engine_marker_present"], False)
+                    self.assertIsNone(st_d["lammps_bonds_var"])
+                    self.assertIsNone(st_d["dump_matches_lammps"])
+
+    def test_r2_b101_all_nonpilot_paths_and_legacy_cache_replay_tagged(self) -> None:
+        """R2-B101: general CLI (0.05/0.025) & 18-pack MUST enforce exploratory tags on fresh & cached paths."""
+        import json
+        from unittest import mock
+        import carbon_peel_stage8_mode2_run as s8b1
+
+        class _SyncPool:
+            def __init__(self, max_workers: int = 1) -> None:
+                pass
+            def __enter__(self):
+                return self
+            def __exit__(self, *exc):
+                return False
+            def submit(self, fn, *a, **kw):
+                res = fn(*a, **kw)
+                class _F:
+                    def result(self_inner):
+                        return res
+                return _F()
+
+        # 1) General non-pilot specs at BOTH v=0.05 and v=0.025 carry both tags (10/10)
+        for vp in (0.05, 0.025):
+            specs = s8b1.build_stage8_b1_specs(pilot_only=False, v_pull=vp)
+            self.assertEqual(len(specs), 5)
+            for sp in specs:
+                self.assertEqual(sp["study_status"], "EXPLORATORY_POST_STRUCTURAL_HOLD")
+                self.assertEqual(sp["prereg_b1_disposition"], "STRUCTURAL_HOLD_FINAL")
+
+        # 2) Legacy untagged cache replay via real main() for general CLI (0.05 & 0.025) AND 18-pack
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            for sd in (101, 202, 303):
+                (out_dir / f"_settled_nonwoven_cnf_s{sd}.json").write_text(
+                    json.dumps({"settled_height_um": 1.0, "atoms": [], "bonds": []}), encoding="utf-8"
+                )
+            # Seed untagged legacy _done_*.json receipts for 18-pack + 5@0.05 + 5@0.025
+            all_specs = (
+                s8b1.build_stage8_b1_multiseed_pack_specs()
+                + s8b1.build_stage8_b1_specs(pilot_only=False, v_pull=0.05)
+                + s8b1.build_stage8_b1_specs(pilot_only=False, v_pull=0.025)
+            )
+            orig_bytes = {}
+            for sp in all_specs:
+                p = out_dir / f"_done_{sp['case_id']}.json"
+                raw = json.dumps({"case_id": sp["case_id"], "tau_max_MPa": 0.22}) + "\n"
+                p.write_text(raw, encoding="utf-8")
+                orig_bytes[p] = raw
+
+            with mock.patch.object(s8b1.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+                 mock.patch.object(s8b1.concurrent.futures, "as_completed", lambda fs: list(fs)):
+                for argv, sname, n_exp in (
+                    (["prog", "--out-dir", str(out_dir), "--multiseed-pack"], "stage8_b1_multiseed_pack_summary.json", 18),
+                    (["prog", "--out-dir", str(out_dir), "--v-pull", "0.05"], "stage8_b1_summary_v0p05.json", 5),
+                    (["prog", "--out-dir", str(out_dir), "--v-pull", "0.025"], "stage8_b1_summary_v0p025.json", 5),
+                ):
+                    with mock.patch.object(sys, "argv", argv):
+                        s8b1.main()
+                    sm = json.loads((out_dir / sname).read_text(encoding="utf-8"))
+                    self.assertNotIn("Production", sm["stage"])
+                    self.assertEqual(sm["study_status"], "EXPLORATORY_POST_STRUCTURAL_HOLD")
+                    self.assertEqual(sm["prereg_b1_disposition"], "STRUCTURAL_HOLD_FINAL")
+                    self.assertEqual(len(sm["cases"]), n_exp)
+                    for c in sm["cases"]:
+                        self.assertEqual(c["study_status"], "EXPLORATORY_POST_STRUCTURAL_HOLD")
+                        self.assertEqual(c["prereg_b1_disposition"], "STRUCTURAL_HOLD_FINAL")
+            # Original legacy receipts preserved verbatim on disk
+            for p, raw in orig_bytes.items():
+                self.assertEqual(p.read_text(encoding="utf-8"), raw)
 
 
 if __name__ == "__main__":

@@ -396,43 +396,101 @@ def parse_bond_dump(path: Path) -> set[tuple[int, int, int]]:
 def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict[str, Any]:
     """Compute exact per-stage surviving counts & per-transition broken counts by bond type (1=intra, 2=cross).
 
-    R2-6B03 fix: Never fabricate a match by defaulting missing engine STATE_BONDS_* markers to len(bset).
-    If the engine marker is absent, record lammps_bonds_var=None, dump_matches_lammps=None,
-    and engine_marker_present=False so unverified engine counters cannot pass as verified.
+    R2-6B03 fix: Independently require BOTH the raw bond dump file AND the engine STATE_BONDS_* marker.
+    If either the dump file or the engine marker is absent, dump_matches_lammps is None (never fabricated True).
     """
-    sets: dict[str, set[tuple[int, int, int]]] = {}
+    sets: dict[str, set[tuple[int, int, int]] | None] = {}
     counts: dict[str, dict[str, Any]] = {}
     for st in STAGE_ORDER:
         p = tdir / f"bonds_{st}.dump"
-        bset = parse_bond_dump(p) if p.exists() else set()
+        dump_present = p.is_file()
+        bset = parse_bond_dump(p) if dump_present else None
         sets[st] = bset
-        t1 = sum(1 for bt, _, _ in bset if bt == 1)
-        t2 = sum(1 for bt, _, _ in bset if bt == 2)
-        other = len(bset) - t1 - t2
         st_entry = states.get(f"STATE_BONDS_{st.upper()}")
         raw_nb = st_entry.get("nb") if isinstance(st_entry, dict) else None
         lmp_nb = int(round(raw_nb)) if raw_nb is not None else None
+        marker_present = (lmp_nb is not None)
+        if dump_present and bset is not None:
+            t1 = sum(1 for bt, _, _ in bset if bt == 1)
+            t2 = sum(1 for bt, _, _ in bset if bt == 2)
+            other = len(bset) - t1 - t2
+            tot: int | None = len(bset)
+        else:
+            t1 = t2 = other = tot = None
         counts[st] = {
-            "total": len(bset),
+            "dump_file_present": dump_present,
+            "total": tot,
             "type1_intra": t1,
             "type2_cross": t2,
             "other": other,
             "lammps_bonds_var": lmp_nb,
-            "engine_marker_present": (lmp_nb is not None),
-            "dump_matches_lammps": (len(bset) == lmp_nb) if lmp_nb is not None else None,
+            "engine_marker_present": marker_present,
+            "dump_matches_lammps": (tot == lmp_nb) if (dump_present and marker_present) else None,
         }
 
-    transitions: dict[str, dict[str, int]] = {}
+    transitions: dict[str, dict[str, int | None]] = {}
     for a, b in zip(STAGE_ORDER[:-1], STAGE_ORDER[1:]):
-        lost = sets[a] - sets[b]
-        gained = sets[b] - sets[a]
-        transitions[f"{a}_to_{b}"] = {
-            "broken_total": len(lost),
-            "broken_type1_intra": sum(1 for bt, _, _ in lost if bt == 1),
-            "broken_type2_cross": sum(1 for bt, _, _ in lost if bt == 2),
-            "gained_unexpected": len(gained),
-        }
+        sa, sb = sets[a], sets[b]
+        if sa is None or sb is None:
+            transitions[f"{a}_to_{b}"] = {
+                "broken_total": None,
+                "broken_type1_intra": None,
+                "broken_type2_cross": None,
+                "gained_unexpected": None,
+            }
+        else:
+            lost = sa - sb
+            gained = sb - sa
+            transitions[f"{a}_to_{b}"] = {
+                "broken_total": len(lost),
+                "broken_type1_intra": sum(1 for bt, _, _ in lost if bt == 1),
+                "broken_type2_cross": sum(1 for bt, _, _ in lost if bt == 2),
+                "gained_unexpected": len(gained),
+            }
     return {"stages": counts, "transitions": transitions}
+
+
+def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: str) -> dict[str, Any]:
+    """Return a non-mutating derived copy of a reused receipt, verifying raw dumps & engine markers on disk (R2-6B03).
+
+    Legacy receipts archived without raw engine_state_markers.txt are preserved verbatim on disk, while their
+    derived in-memory/summary stage checks are downgraded to engine_marker_present=False, dump_matches_lammps=None.
+    """
+    derived = json.loads(json.dumps(prev))
+    bdir = out_dir / "bonds_raw" / cid
+    marker_file = bdir / "engine_state_markers.txt"
+    raw_states = s6.parse_states(marker_file.read_text(encoding="utf-8")) if marker_file.is_file() else {}
+
+    audit = derived.get("bond_stage_type_audit")
+    if isinstance(audit, dict) and isinstance(audit.get("stages"), dict):
+        stages = audit["stages"]
+        for st in STAGE_ORDER:
+            st_d = stages.get(st)
+            if not isinstance(st_d, dict):
+                st_d = {}
+                stages[st] = st_d
+            dump_path = bdir / f"bonds_{st}.dump"
+            dump_present = dump_path.is_file()
+            st_entry = raw_states.get(f"STATE_BONDS_{st.upper()}")
+            raw_nb = st_entry.get("nb") if isinstance(st_entry, dict) else None
+            lmp_nb = int(round(raw_nb)) if raw_nb is not None else None
+            marker_present = (lmp_nb is not None)
+            st_d["dump_file_present"] = dump_present
+            st_d["engine_marker_present"] = marker_present
+            st_d["lammps_bonds_var"] = lmp_nb
+            if dump_present and marker_present:
+                dump_tot = len(parse_bond_dump(dump_path))
+                st_d["dump_matches_lammps"] = (dump_tot == lmp_nb)
+                st_d["verification_scope"] = "independent_engine_marker_verified"
+            elif not marker_present:
+                st_d["dump_matches_lammps"] = None
+                st_d["verification_scope"] = "unverified_missing_engine_marker"
+            else:
+                st_d["dump_matches_lammps"] = None
+                st_d["verification_scope"] = "unverified_missing_dump"
+    derived["audit_schema_version"] = "r2_6b03_v2"
+    derived["derived_on_reuse"] = True
+    return derived
 
 
 def compute_exact_contact_metrics(
@@ -548,7 +606,8 @@ def run_one_case(spec: dict[str, Any], lmp_bin: str, out_dir: Path, smoke_mode: 
     ckpt = out_dir / f"_done_{cid}.json"
     if ckpt.exists() and not smoke_mode:
         print(f"[SKIP-CKPT] {cid}", flush=True)
-        return json.loads(ckpt.read_text(encoding="utf-8"))
+        prev = json.loads(ckpt.read_text(encoding="utf-8"))
+        return normalize_stage6b_reused_receipt(prev, out_dir, cid)
 
     bed = s1.build_stage1_bed(seed=spec["seed"], include_agc=True)
     ptbl = s2.build_pair_table_custom(
