@@ -1,0 +1,944 @@
+{
+  "stage": "Stage 6B F_cr Sweep + Per-Stage/Type Bond Audit",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "n_cases": 6,
+  "total_wall_s": 8129.5,
+  "runs": [
+    {
+      "case_id": "S6B_fcr1x_pouch1_s101",
+      "supersedes": "S6_vgcfbreak_pouch1_B_s101_audit",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "pouch",
+      "P_form_MPa": 1.0,
+      "P_oper_MPa": 1.0,
+      "P_form_achieved_MPa": 0.976,
+      "P_oper_achieved_MPa": 0.976,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 0.8,
+      "final_disp_grip_um": 0.34,
+      "sigma_start_MPa": -6e-05,
+      "end_sigma_MPa": 0.00058,
+      "truncated": false,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.22776,
+      "sigma_max_MPa": 0.27094,
+      "delta_at_max_um": 0.008682,
+      "delta_full_um": 0.166598,
+      "K_MPa_per_um": 43.191,
+      "K_fit_range_um": "[0.00000, 0.00217]",
+      "G_dem_J_m2": 0.020541,
+      "G_dem_grip_J_m2": 0.02204,
+      "G_dem_over_W": 0.06187,
+      "delta_0_um": 0.006273,
+      "delta_f_energy_um": 0.151622,
+      "G_czm_energy_J_m2": 0.020541,
+      "delta_f_full_um": 0.166598,
+      "G_czm_full_J_m2": 0.022569,
+      "G_czm_full_over_G_dem": 1.0988,
+      "break_location": "mixed",
+      "frac_agc_moved_up": 0.9942,
+      "frac_cnf_stayed_bot": 1.0,
+      "n_contacts_interlayer_start": 36,
+      "n_contacts_interlayer_cb_start": 34,
+      "n_contacts_interlayer_ag_start": 2,
+      "n_contacts_interlayer_end": 17,
+      "contact_area_ratio_start": 0.005234,
+      "residual_overlap_at_zero_nm": 1.4499,
+      "action_reaction_diff_peak_pct": 3.701,
+      "trace_rows_dedup": 3401,
+      "wall_s": 2930.55,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B fcr1x_pouch1 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 1.0,
+      "type2_thresh_scale": 1.0,
+      "type2_Fcr_nN": 1200.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 148,
+        "nbonds_vgcf_end": 148,
+        "nbonds_broken_comp": 0,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 6777,
+        "n_inter": 38,
+        "A_real_over_A_app_exact_dR": 0.007634,
+        "p95_delta_over_R_all": 0.05416,
+        "max_delta_over_R_all": 0.09407
+      },
+      "exact_dR_step0": {
+        "n_active_all": 6795,
+        "n_inter": 36,
+        "A_real_over_A_app_exact_dR": 0.005234,
+        "p95_delta_over_R_all": 0.04705,
+        "max_delta_over_R_all": 0.08056
+      },
+      "timestamp_utc": "2026-12-02T12:43:48+00:00"
+    },
+    {
+      "case_id": "S6B_fcr1x_mold20_s101",
+      "supersedes": "S6_vgcfbreak_mold20_B_s101_audit",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "mold",
+      "P_form_MPa": 150.0,
+      "P_oper_MPa": 20.0,
+      "P_form_achieved_MPa": 145.923,
+      "P_oper_achieved_MPa": 20.588,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 1.2,
+      "final_disp_grip_um": 0.86,
+      "sigma_start_MPa": -1e-05,
+      "end_sigma_MPa": 0.00219,
+      "truncated": true,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.01697,
+      "sigma_max_MPa": 0.20088,
+      "delta_at_max_um": 0.006818,
+      "delta_full_um": 0.088999,
+      "K_MPa_per_um": 27.122,
+      "K_fit_range_um": "[0.00000, 0.00181]",
+      "G_dem_J_m2": 0.008055,
+      "G_dem_grip_J_m2": 0.061307,
+      "G_dem_over_W": 0.02426,
+      "delta_0_um": 0.007407,
+      "delta_f_energy_um": 0.080198,
+      "G_czm_energy_J_m2": 0.008055,
+      "delta_f_full_um": 0.088999,
+      "G_czm_full_J_m2": 0.008939,
+      "G_czm_full_over_G_dem": 1.1097,
+      "break_location": "intralayer_VGCF",
+      "frac_agc_moved_up": 0.9864,
+      "frac_cnf_stayed_bot": 0.3083,
+      "n_contacts_interlayer_start": 395,
+      "n_contacts_interlayer_cb_start": 324,
+      "n_contacts_interlayer_ag_start": 71,
+      "n_contacts_interlayer_end": 386,
+      "contact_area_ratio_start": 0.056696,
+      "residual_overlap_at_zero_nm": 1.6379,
+      "action_reaction_diff_peak_pct": 5.27,
+      "trace_rows_dedup": 8601,
+      "wall_s": 7327.34,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B fcr1x_mold20 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 1.0,
+      "type2_thresh_scale": 1.0,
+      "type2_Fcr_nN": 1200.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 108,
+        "nbonds_vgcf_end": 108,
+        "nbonds_broken_comp": 40,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 108,
+            "type1_intra": 107,
+            "type2_cross": 1,
+            "other": 0,
+            "lammps_bonds_var": 108,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 108,
+            "type1_intra": 107,
+            "type2_cross": 1,
+            "other": 0,
+            "lammps_bonds_var": 108,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 108,
+            "type1_intra": 107,
+            "type2_cross": 1,
+            "other": 0,
+            "lammps_bonds_var": 108,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 108,
+            "type1_intra": 107,
+            "type2_cross": 1,
+            "other": 0,
+            "lammps_bonds_var": 108,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 40,
+            "broken_type1_intra": 13,
+            "broken_type2_cross": 27,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 11077,
+        "n_inter": 622,
+        "A_real_over_A_app_exact_dR": 0.323074,
+        "p95_delta_over_R_all": 0.37441,
+        "max_delta_over_R_all": 0.89236
+      },
+      "exact_dR_step0": {
+        "n_active_all": 7813,
+        "n_inter": 395,
+        "A_real_over_A_app_exact_dR": 0.056696,
+        "p95_delta_over_R_all": 0.07466,
+        "max_delta_over_R_all": 0.16249
+      },
+      "timestamp_utc": "2026-12-02T13:57:07+00:00"
+    },
+    {
+      "case_id": "S6B_fcr2x_all_mold20_s101",
+      "supersedes": "new_fcr_sweep_2x",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "mold",
+      "P_form_MPa": 150.0,
+      "P_oper_MPa": 20.0,
+      "P_form_achieved_MPa": 145.956,
+      "P_oper_achieved_MPa": 20.68,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 1.2,
+      "final_disp_grip_um": 0.66,
+      "sigma_start_MPa": 0.00019,
+      "end_sigma_MPa": -0.0001,
+      "truncated": false,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.05153,
+      "sigma_max_MPa": 0.48402,
+      "delta_at_max_um": 0.021633,
+      "delta_full_um": 0.168099,
+      "K_MPa_per_um": 58.789,
+      "K_fit_range_um": "[0.00031, 0.00466]",
+      "G_dem_J_m2": 0.035969,
+      "G_dem_grip_J_m2": 0.082934,
+      "G_dem_over_W": 0.10834,
+      "delta_0_um": 0.008233,
+      "delta_f_energy_um": 0.148624,
+      "G_czm_energy_J_m2": 0.035969,
+      "delta_f_full_um": 0.168099,
+      "G_czm_full_J_m2": 0.040682,
+      "G_czm_full_over_G_dem": 1.131,
+      "break_location": "intralayer_AgC",
+      "frac_agc_moved_up": 0.7424,
+      "frac_cnf_stayed_bot": 1.0,
+      "n_contacts_interlayer_start": 485,
+      "n_contacts_interlayer_cb_start": 343,
+      "n_contacts_interlayer_ag_start": 142,
+      "n_contacts_interlayer_end": 488,
+      "contact_area_ratio_start": 0.06192,
+      "residual_overlap_at_zero_nm": 1.4563,
+      "action_reaction_diff_peak_pct": 1.293,
+      "trace_rows_dedup": 6601,
+      "wall_s": 7969.71,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B fcr2x_all_mold20 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 2.0,
+      "type2_thresh_scale": 2.0,
+      "type2_Fcr_nN": 2400.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 127,
+        "nbonds_vgcf_end": 127,
+        "nbonds_broken_comp": 21,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 134,
+            "type1_intra": 109,
+            "type2_cross": 25,
+            "other": 0,
+            "lammps_bonds_var": 134,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 133,
+            "type1_intra": 109,
+            "type2_cross": 24,
+            "other": 0,
+            "lammps_bonds_var": 133,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 127,
+            "type1_intra": 109,
+            "type2_cross": 18,
+            "other": 0,
+            "lammps_bonds_var": 127,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 127,
+            "type1_intra": 109,
+            "type2_cross": 18,
+            "other": 0,
+            "lammps_bonds_var": 127,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 14,
+            "broken_type1_intra": 11,
+            "broken_type2_cross": 3,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 1,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 1,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 6,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 6,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 10887,
+        "n_inter": 792,
+        "A_real_over_A_app_exact_dR": 0.388395,
+        "p95_delta_over_R_all": 0.37347,
+        "max_delta_over_R_all": 0.85863
+      },
+      "exact_dR_step0": {
+        "n_active_all": 7382,
+        "n_inter": 485,
+        "A_real_over_A_app_exact_dR": 0.06192,
+        "p95_delta_over_R_all": 0.06319,
+        "max_delta_over_R_all": 0.22026
+      },
+      "timestamp_utc": "2026-12-02T14:07:54+00:00"
+    },
+    {
+      "case_id": "S6B_fcr4x_all_mold20_s101",
+      "supersedes": "new_fcr_sweep_4x",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "mold",
+      "P_form_MPa": 150.0,
+      "P_oper_MPa": 20.0,
+      "P_form_achieved_MPa": 145.041,
+      "P_oper_achieved_MPa": 22.431,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 1.2,
+      "final_disp_grip_um": 0.69,
+      "sigma_start_MPa": -0.00022,
+      "end_sigma_MPa": -0.00119,
+      "truncated": false,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.48129,
+      "sigma_max_MPa": 0.53921,
+      "delta_at_max_um": 0.003907,
+      "delta_full_um": 0.133398,
+      "K_MPa_per_um": 271.506,
+      "K_fit_range_um": "[0.00021, 0.00098]",
+      "G_dem_J_m2": 0.023122,
+      "G_dem_grip_J_m2": 0.068007,
+      "G_dem_over_W": 0.06964,
+      "delta_0_um": 0.001986,
+      "delta_f_energy_um": 0.085762,
+      "G_czm_energy_J_m2": 0.023122,
+      "delta_f_full_um": 0.133398,
+      "G_czm_full_J_m2": 0.035965,
+      "G_czm_full_over_G_dem": 1.5554,
+      "break_location": "intralayer_AgC",
+      "frac_agc_moved_up": 0.6606,
+      "frac_cnf_stayed_bot": 1.0,
+      "n_contacts_interlayer_start": 492,
+      "n_contacts_interlayer_cb_start": 377,
+      "n_contacts_interlayer_ag_start": 115,
+      "n_contacts_interlayer_end": 488,
+      "contact_area_ratio_start": 0.065856,
+      "residual_overlap_at_zero_nm": 1.5016,
+      "action_reaction_diff_peak_pct": 3.492,
+      "trace_rows_dedup": 6901,
+      "wall_s": 6675.09,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B fcr4x_all_mold20 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 4.0,
+      "type2_thresh_scale": 4.0,
+      "type2_Fcr_nN": 4800.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 148,
+        "nbonds_vgcf_end": 148,
+        "nbonds_broken_comp": 0,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 10815,
+        "n_inter": 719,
+        "A_real_over_A_app_exact_dR": 0.356148,
+        "p95_delta_over_R_all": 0.37868,
+        "max_delta_over_R_all": 0.85782
+      },
+      "exact_dR_step0": {
+        "n_active_all": 7266,
+        "n_inter": 492,
+        "A_real_over_A_app_exact_dR": 0.065856,
+        "p95_delta_over_R_all": 0.05811,
+        "max_delta_over_R_all": 0.2019
+      },
+      "timestamp_utc": "2026-12-02T13:46:14+00:00"
+    },
+    {
+      "case_id": "S6B_fcr8x_all_mold20_s101",
+      "supersedes": "new_fcr_sweep_8x",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "mold",
+      "P_form_MPa": 150.0,
+      "P_oper_MPa": 20.0,
+      "P_form_achieved_MPa": 145.041,
+      "P_oper_achieved_MPa": 22.431,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 1.2,
+      "final_disp_grip_um": 0.69,
+      "sigma_start_MPa": -0.00022,
+      "end_sigma_MPa": -0.00119,
+      "truncated": false,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.48129,
+      "sigma_max_MPa": 0.53921,
+      "delta_at_max_um": 0.003907,
+      "delta_full_um": 0.133398,
+      "K_MPa_per_um": 271.506,
+      "K_fit_range_um": "[0.00021, 0.00098]",
+      "G_dem_J_m2": 0.023122,
+      "G_dem_grip_J_m2": 0.068007,
+      "G_dem_over_W": 0.06964,
+      "delta_0_um": 0.001986,
+      "delta_f_energy_um": 0.085762,
+      "G_czm_energy_J_m2": 0.023122,
+      "delta_f_full_um": 0.133398,
+      "G_czm_full_J_m2": 0.035965,
+      "G_czm_full_over_G_dem": 1.5554,
+      "break_location": "intralayer_AgC",
+      "frac_agc_moved_up": 0.6606,
+      "frac_cnf_stayed_bot": 1.0,
+      "n_contacts_interlayer_start": 492,
+      "n_contacts_interlayer_cb_start": 377,
+      "n_contacts_interlayer_ag_start": 115,
+      "n_contacts_interlayer_end": 488,
+      "contact_area_ratio_start": 0.065856,
+      "residual_overlap_at_zero_nm": 1.5016,
+      "action_reaction_diff_peak_pct": 3.492,
+      "trace_rows_dedup": 6901,
+      "wall_s": 7772.22,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B fcr8x_all_mold20 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 8.0,
+      "type2_thresh_scale": 8.0,
+      "type2_Fcr_nN": 9600.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 148,
+        "nbonds_vgcf_end": 148,
+        "nbonds_broken_comp": 0,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 10815,
+        "n_inter": 719,
+        "A_real_over_A_app_exact_dR": 0.356148,
+        "p95_delta_over_R_all": 0.37868,
+        "max_delta_over_R_all": 0.85782
+      },
+      "exact_dR_step0": {
+        "n_active_all": 7266,
+        "n_inter": 492,
+        "A_real_over_A_app_exact_dR": 0.065856,
+        "p95_delta_over_R_all": 0.05811,
+        "max_delta_over_R_all": 0.2019
+      },
+      "timestamp_utc": "2026-12-02T14:04:30+00:00"
+    },
+    {
+      "case_id": "S6B_t2only_4x_mold20_s101",
+      "supersedes": "new_t2only_4x_decoupling",
+      "seed": 101,
+      "branch_id": "A_LAMMPS_JKR",
+      "engine": "LAMMPS_granular_jkr_bpm_micro",
+      "pressure_branch": "mold",
+      "P_form_MPa": 150.0,
+      "P_oper_MPa": 20.0,
+      "P_form_achieved_MPa": 146.076,
+      "P_oper_achieved_MPa": 20.646,
+      "mode": "B",
+      "binder": "none",
+      "binder_scale": 0.0,
+      "W_scenario": "DFT_CC_0p332_AgC_0p493",
+      "W_CC_Jm2": 0.332,
+      "W_AgC_Jm2": 0.493,
+      "W_label": "DFT_2body_basal_CC_0.332__graphite3L_AgC_0.493",
+      "E_CB_GPa": 5.0,
+      "E_CNF_GPa": 10.0,
+      "velocity_mps": 0.1,
+      "max_disp_limit_um": 1.2,
+      "final_disp_grip_um": 0.8,
+      "sigma_start_MPa": 0.00011,
+      "end_sigma_MPa": 0.0023,
+      "truncated": false,
+      "delta_zero_um": 0.0,
+      "sigma_first_MPa": 0.11171,
+      "sigma_max_MPa": 0.35791,
+      "delta_at_max_um": 0.031747,
+      "delta_full_um": 0.317658,
+      "K_MPa_per_um": 82.388,
+      "K_fit_range_um": "[0.00002, 0.00192]",
+      "G_dem_J_m2": 0.057458,
+      "G_dem_grip_J_m2": 0.112159,
+      "G_dem_over_W": 0.17307,
+      "delta_0_um": 0.004344,
+      "delta_f_energy_um": 0.321071,
+      "G_czm_energy_J_m2": 0.057458,
+      "delta_f_full_um": 0.317658,
+      "G_czm_full_J_m2": 0.056847,
+      "G_czm_full_over_G_dem": 0.9894,
+      "break_location": "mixed",
+      "frac_agc_moved_up": 0.8468,
+      "frac_cnf_stayed_bot": 0.9417,
+      "n_contacts_interlayer_start": 410,
+      "n_contacts_interlayer_cb_start": 311,
+      "n_contacts_interlayer_ag_start": 99,
+      "n_contacts_interlayer_end": 370,
+      "contact_area_ratio_start": 0.054256,
+      "residual_overlap_at_zero_nm": 1.4687,
+      "action_reaction_diff_peak_pct": 3.572,
+      "trace_rows_dedup": 8001,
+      "wall_s": 8120.52,
+      "limits_note": "결합제: 계면·Ag-C 결합제 없음 (binder=none, Stage 6B t2only_4x_mold20 · 5시점 유형별 결합 원덤프 로깅); 축척: 실제 입자 1:1 (2x2 um, A_app=4 um^2); 강성: E_CB=5.0/E_CNF=10.0 GPa (5 MPa E_sec=111.54 MPa 불변); 실물 표면: W_CC=0.332/W_AgC=0.493 (DFT 2체 기저면 한정 · 45 C 가정 [미확인] · W 역보정 0건 · W_ad!=G_DEM); JKR 절단: LAMMPS granular jkr 힘 제어 (0.6931x); dR=delta*R* 정확 면적",
+      "binder_bridges_inter_added": 0,
+      "binder_bridges_agc_added": 0,
+      "nbonds_start": 0,
+      "nbonds_end": 0,
+      "nbonds_broken": 0,
+      "type1_thresh_scale": 1.0,
+      "type2_thresh_scale": 4.0,
+      "type2_Fcr_nN": 4800.0,
+      "vgcf_bond_stats": {
+        "nbonds_vgcf_init": 148,
+        "nbonds_vgcf_post_comp": 115,
+        "nbonds_vgcf_end": 115,
+        "nbonds_broken_comp": 33,
+        "nbonds_broken_peel": 0
+      },
+      "bond_stage_type_audit": {
+        "stages": {
+          "init": {
+            "total": 148,
+            "type1_intra": 120,
+            "type2_cross": 28,
+            "other": 0,
+            "lammps_bonds_var": 148,
+            "dump_matches_lammps": true
+          },
+          "after_form": {
+            "total": 116,
+            "type1_intra": 96,
+            "type2_cross": 20,
+            "other": 0,
+            "lammps_bonds_var": 116,
+            "dump_matches_lammps": true
+          },
+          "after_oper": {
+            "total": 116,
+            "type1_intra": 96,
+            "type2_cross": 20,
+            "other": 0,
+            "lammps_bonds_var": 116,
+            "dump_matches_lammps": true
+          },
+          "after_unload": {
+            "total": 115,
+            "type1_intra": 96,
+            "type2_cross": 19,
+            "other": 0,
+            "lammps_bonds_var": 115,
+            "dump_matches_lammps": true
+          },
+          "end_peel": {
+            "total": 115,
+            "type1_intra": 96,
+            "type2_cross": 19,
+            "other": 0,
+            "lammps_bonds_var": 115,
+            "dump_matches_lammps": true
+          }
+        },
+        "transitions": {
+          "init_to_after_form": {
+            "broken_total": 32,
+            "broken_type1_intra": 24,
+            "broken_type2_cross": 8,
+            "gained_unexpected": 0
+          },
+          "after_form_to_after_oper": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          },
+          "after_oper_to_after_unload": {
+            "broken_total": 1,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 1,
+            "gained_unexpected": 0
+          },
+          "after_unload_to_end_peel": {
+            "broken_total": 0,
+            "broken_type1_intra": 0,
+            "broken_type2_cross": 0,
+            "gained_unexpected": 0
+          }
+        }
+      },
+      "exact_dR_peak_comp": {
+        "n_active_all": 11008,
+        "n_inter": 726,
+        "A_real_over_A_app_exact_dR": 0.368462,
+        "p95_delta_over_R_all": 0.37191,
+        "max_delta_over_R_all": 0.76944
+      },
+      "exact_dR_step0": {
+        "n_active_all": 7643,
+        "n_inter": 410,
+        "A_real_over_A_app_exact_dR": 0.054256,
+        "p95_delta_over_R_all": 0.06911,
+        "max_delta_over_R_all": 0.15806
+      },
+      "timestamp_utc": "2026-12-02T14:10:20+00:00"
+    }
+  ]
+}
