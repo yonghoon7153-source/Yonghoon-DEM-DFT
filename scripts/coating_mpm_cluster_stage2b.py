@@ -171,9 +171,23 @@ def run_cluster_arm_seeded(
     out.mkdir(parents=True, exist_ok=True)
     res_path = out / "result.json"
     rcpt_path = out / "receipt.json"
-    if res_path.exists() and rcpt_path.exists() and n_steps_override is None:
-        print(f"[SKIP-CKPT] {arm_id}", flush=True)
-        return json.loads(res_path.read_text(encoding="utf-8"))
+    trace_path = out / "trace.csv"
+    if res_path.exists() and rcpt_path.exists() and trace_path.exists() and n_steps_override is None:
+        try:
+            prev_res = json.loads(res_path.read_text(encoding="utf-8"))
+            prev_rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
+            actual_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
+            if (
+                prev_res.get("arm_id") == arm_id
+                and prev_rcpt.get("arm_id") == arm_id
+                and prev_res.get("trace_sha256") == actual_sha
+                and prev_rcpt.get("trace_sha256") == actual_sha
+                and prev_res.get("status") in ("COMPLETE", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_PINCH")
+            ):
+                print(f"[SKIP-CKPT] {arm_id}", flush=True)
+                return prev_res
+        except (OSError, ValueError, KeyError):
+            pass
 
     t0 = time.monotonic()
     mat = engine.solver.model  # byte-pinned 3a J2 plastic SE (E=1, nu=0.45, sigma_y=0.04)

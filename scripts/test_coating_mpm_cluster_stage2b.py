@@ -66,6 +66,36 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 self.assertIn("flat_pct_vs_init_discrete", r)
                 self.assertIn("flat_pct_vs_nominal_d_se", r)
 
+    def test_r4a_summary_invariants_and_resume_guard(self) -> None:
+        import json
+        sum_path = REPO / "docs/reviews/coating_mpm_cluster_stage2b_20261203/results/stage2b_summary.json"
+        data = json.loads(sum_path.read_text(encoding="utf-8"))
+        # 4A-C01: S/SHEAR/mu=0 excludes DOMAIN_EXIT_RELEASE s303 from RELEASE endpoint medians
+        cells = {(c["contact"], c["mode"], c["mu"]): c for c in data["balanced_36arm_factorial_medians"]}
+        c_ss0 = cells[("S", "SHEAR", 0.0)]
+        self.assertEqual(c_ss0["n_peak_seeds"], 3)
+        self.assertEqual(c_ss0["n_endpoint_complete"], 2)
+        self.assertEqual(c_ss0["endpoint_complete_seed_ids"], [101, 202])
+        self.assertEqual(c_ss0["touch_end_by_seed"], [0, 0, None])
+        self.assertAlmostEqual(c_ss0["flat_vs_init_median_pct"], 5.0325, delta=0.005)
+        self.assertAlmostEqual(c_ss0["mean_grain_ar_median"], 1.13084, delta=0.001)
+        # 4A-C02: s101 mu=0.5 restored from raw NPZ -> exact 3-seed medians & 16/18 F <= 0.2%
+        self.assertAlmostEqual(cells[("S", "NORM", 0.5)]["flat_vs_init_median_pct"], 9.221, delta=0.005)
+        self.assertAlmostEqual(cells[("S", "SHEAR", 0.5)]["flat_vs_init_median_pct"], 9.550, delta=0.005)
+        self.assertAlmostEqual(cells[("F", "NORM", 0.5)]["flat_vs_init_median_pct"], 0.182, delta=0.005)
+        self.assertAlmostEqual(cells[("F", "SHEAR", 0.5)]["flat_vs_init_median_pct"], 0.196, delta=0.005)
+        r4a = data["r4a_audit_corrections"]
+        self.assertEqual(r4a["p1_02_s101_mu50_flattening_restored"]["f_arms_le_0p2_pct"], "16/18")
+        self.assertAlmostEqual(
+            r4a["p1_02_s101_mu50_flattening_restored"]["f_max_individual_arm"]["flat_pct_vs_init_discrete"],
+            0.60658, delta=1e-4,
+        )
+        self.assertEqual(r4a["p1_01_domain_exit_release"]["planned_steps_breakdown"]["total"], 13060)
+        self.assertEqual(r4a["p1_01_domain_exit_release"]["steps_recorded"], 12090)
+        # Verify runner resume guard checks trace.csv & trace_sha256
+        src = (REPO / "scripts/coating_mpm_cluster_stage2b.py").read_text(encoding="utf-8")
+        self.assertIn("actual_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()", src)
+
 
 if __name__ == "__main__":
     unittest.main()

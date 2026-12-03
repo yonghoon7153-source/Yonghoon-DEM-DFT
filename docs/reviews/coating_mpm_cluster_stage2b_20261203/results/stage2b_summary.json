@@ -1845,23 +1845,39 @@
       "contact": "S",
       "mode": "NORM",
       "mu": 0.0,
-      "n_seeds": 3,
-      "p_pk_median": 0.5962,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.596224,
       "p_pk_range": [
-        0.5784,
-        0.5992
+        0.578383,
+        0.599248
       ],
-      "cov_at_pmax_median_deg": 31.07,
+      "cov_at_pmax_median_deg": 31.0707,
       "cov_at_pmax_range_deg": [
-        30.45,
-        32.82
+        30.4484,
+        32.8191
       ],
-      "mean_grain_ar_median": 1.0914,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.09141,
       "mean_grain_ar_range": [
-        1.0759,
+        1.07587,
         1.1692
       ],
-      "flat_vs_init_median_pct": 3.94,
+      "flat_vs_init_median_pct": 3.936,
+      "flat_vs_init_range_pct": [
+        3.321,
+        6.091
+      ],
       "touch_end_by_seed": [
         0,
         0,
@@ -1877,23 +1893,39 @@
       "contact": "S",
       "mode": "NORM",
       "mu": 0.25,
-      "n_seeds": 3,
-      "p_pk_median": 0.6141,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.614116,
       "p_pk_range": [
-        0.5896,
-        0.7159
+        0.589568,
+        0.715894
       ],
-      "cov_at_pmax_median_deg": 37.02,
+      "cov_at_pmax_median_deg": 37.0155,
       "cov_at_pmax_range_deg": [
-        33.16,
-        42.06
+        33.1613,
+        42.0623
       ],
-      "mean_grain_ar_median": 1.2426,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.24256,
       "mean_grain_ar_range": [
-        1.155,
-        1.2553
+        1.15496,
+        1.25528
       ],
-      "flat_vs_init_median_pct": 8.39,
+      "flat_vs_init_median_pct": 8.388,
+      "flat_vs_init_range_pct": [
+        6.048,
+        8.72
+      ],
       "touch_end_by_seed": [
         0,
         0,
@@ -1909,23 +1941,182 @@
       "contact": "S",
       "mode": "NORM",
       "mu": 0.5,
-      "n_seeds": 3,
-      "p_pk_median": 0.6491,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.649146,
       "p_pk_range": [
-        0.612,
-        0.7277
+        0.611962,
+        0.727704
       ],
-      "cov_at_pmax_median_deg": 41.2,
+      "cov_at_pmax_median_deg": 41.1992,
       "cov_at_pmax_range_deg": [
-        41.07,
-        42.33
+        41.0662,
+        42.3316
       ],
-      "mean_grain_ar_median": 1.2724,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.27241,
       "mean_grain_ar_range": [
-        1.2128,
-        1.2764
+        1.21279,
+        1.27644
       ],
-      "flat_vs_init_median_pct": 8.49,
+      "flat_vs_init_median_pct": 9.221,
+      "flat_vs_init_range_pct": [
+        7.759,
+        9.25306
+      ],
+      "touch_end_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ]
+    },
+    {
+      "contact": "S",
+      "mode": "SHEAR",
+      "mu": 0.0,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "all_observed_peaks_in_PINCH_full_planned_for_35_arms_and_through_step_12090_of_13060_for_S_SHEAR_MU00_S303",
+      "p_pk_median": 0.596224,
+      "p_pk_range": [
+        0.578383,
+        0.599248
+      ],
+      "cov_at_pmax_median_deg": 31.0707,
+      "cov_at_pmax_range_deg": [
+        30.4484,
+        32.8191
+      ],
+      "endpoint_complete_seed_ids": [
+        101,
+        202
+      ],
+      "n_endpoint_complete": 2,
+      "mean_grain_ar_median": 1.13084,
+      "mean_grain_ar_range": [
+        1.09217,
+        1.1695
+      ],
+      "flat_vs_init_median_pct": 5.0325,
+      "flat_vs_init_range_pct": [
+        3.967,
+        6.098
+      ],
+      "touch_end_by_seed": [
+        0,
+        0,
+        null
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "DOMAIN_EXIT_RELEASE"
+      ]
+    },
+    {
+      "contact": "S",
+      "mode": "SHEAR",
+      "mu": 0.25,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.614116,
+      "p_pk_range": [
+        0.589568,
+        0.715894
+      ],
+      "cov_at_pmax_median_deg": 37.0155,
+      "cov_at_pmax_range_deg": [
+        33.1613,
+        42.0623
+      ],
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.25076,
+      "mean_grain_ar_range": [
+        1.15639,
+        1.26187
+      ],
+      "flat_vs_init_median_pct": 8.639,
+      "flat_vs_init_range_pct": [
+        6.083,
+        8.939
+      ],
+      "touch_end_by_seed": [
+        0,
+        0,
+        0
+      ],
+      "statuses": [
+        "COMPLETE",
+        "COMPLETE",
+        "COMPLETE"
+      ]
+    },
+    {
+      "contact": "S",
+      "mode": "SHEAR",
+      "mu": 0.5,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.649146,
+      "p_pk_range": [
+        0.611962,
+        0.727704
+      ],
+      "cov_at_pmax_median_deg": 41.1992,
+      "cov_at_pmax_range_deg": [
+        41.0662,
+        42.3316
+      ],
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.28674,
+      "mean_grain_ar_range": [
+        1.2407,
+        1.29246
+      ],
+      "flat_vs_init_median_pct": 9.55,
+      "flat_vs_init_range_pct": [
+        8.681,
+        9.81788
+      ],
       "touch_end_by_seed": [
         0,
         0,
@@ -1941,23 +2132,39 @@
       "contact": "F",
       "mode": "NORM",
       "mu": 0.0,
-      "n_seeds": 3,
-      "p_pk_median": 0.1161,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.116134,
       "p_pk_range": [
-        0.1127,
-        0.268
+        0.112704,
+        0.267994
       ],
-      "cov_at_pmax_median_deg": 23.89,
+      "cov_at_pmax_median_deg": 23.8876,
       "cov_at_pmax_range_deg": [
-        20.9,
-        24.91
+        20.8966,
+        24.9087
       ],
-      "mean_grain_ar_median": 1.0003,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00025,
       "mean_grain_ar_range": [
-        1.0002,
-        1.0004
+        1.00023,
+        1.00041
       ],
-      "flat_vs_init_median_pct": 0.01,
+      "flat_vs_init_median_pct": 0.015,
+      "flat_vs_init_range_pct": [
+        0.012,
+        0.023
+      ],
       "touch_end_by_seed": [
         2,
         2,
@@ -1973,23 +2180,39 @@
       "contact": "F",
       "mode": "NORM",
       "mu": 0.25,
-      "n_seeds": 3,
-      "p_pk_median": 0.1611,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.161136,
       "p_pk_range": [
-        0.1605,
-        0.271
+        0.16045,
+        0.270989
       ],
-      "cov_at_pmax_median_deg": 28.92,
+      "cov_at_pmax_median_deg": 28.9245,
       "cov_at_pmax_range_deg": [
-        23.89,
-        30.18
+        23.887,
+        30.1781
       ],
-      "mean_grain_ar_median": 1.0007,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00074,
       "mean_grain_ar_range": [
-        1.0005,
-        1.0008
+        1.00048,
+        1.00075
       ],
-      "flat_vs_init_median_pct": 0.04,
+      "flat_vs_init_median_pct": 0.039,
+      "flat_vs_init_range_pct": [
+        0.026,
+        0.04
+      ],
       "touch_end_by_seed": [
         1,
         0,
@@ -2005,119 +2228,39 @@
       "contact": "F",
       "mode": "NORM",
       "mu": 0.5,
-      "n_seeds": 3,
-      "p_pk_median": 0.2613,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.261273,
       "p_pk_range": [
-        0.2335,
-        0.3565
+        0.233468,
+        0.35651
       ],
-      "cov_at_pmax_median_deg": 30.98,
+      "cov_at_pmax_median_deg": 30.9819,
       "cov_at_pmax_range_deg": [
-        28.91,
-        31.01
+        28.9102,
+        31.0144
       ],
-      "mean_grain_ar_median": 1.0037,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00369,
       "mean_grain_ar_range": [
-        1.0025,
-        1.0123
+        1.00255,
+        1.01232
       ],
-      "flat_vs_init_median_pct": 0.15,
-      "touch_end_by_seed": [
-        0,
-        0,
-        0
+      "flat_vs_init_median_pct": 0.182,
+      "flat_vs_init_range_pct": [
+        0.128,
+        0.57306
       ],
-      "statuses": [
-        "COMPLETE",
-        "COMPLETE",
-        "COMPLETE"
-      ]
-    },
-    {
-      "contact": "S",
-      "mode": "SHEAR",
-      "mu": 0.0,
-      "n_seeds": 3,
-      "p_pk_median": 0.5962,
-      "p_pk_range": [
-        0.5784,
-        0.5992
-      ],
-      "cov_at_pmax_median_deg": 31.07,
-      "cov_at_pmax_range_deg": [
-        30.45,
-        32.82
-      ],
-      "mean_grain_ar_median": 1.0922,
-      "mean_grain_ar_range": [
-        1.0754,
-        1.1695
-      ],
-      "flat_vs_init_median_pct": 3.97,
-      "touch_end_by_seed": [
-        0,
-        0,
-        0
-      ],
-      "statuses": [
-        "COMPLETE",
-        "COMPLETE",
-        "DOMAIN_EXIT_RELEASE"
-      ]
-    },
-    {
-      "contact": "S",
-      "mode": "SHEAR",
-      "mu": 0.25,
-      "n_seeds": 3,
-      "p_pk_median": 0.6141,
-      "p_pk_range": [
-        0.5896,
-        0.7159
-      ],
-      "cov_at_pmax_median_deg": 37.02,
-      "cov_at_pmax_range_deg": [
-        33.16,
-        42.06
-      ],
-      "mean_grain_ar_median": 1.2508,
-      "mean_grain_ar_range": [
-        1.1564,
-        1.2619
-      ],
-      "flat_vs_init_median_pct": 8.64,
-      "touch_end_by_seed": [
-        0,
-        0,
-        0
-      ],
-      "statuses": [
-        "COMPLETE",
-        "COMPLETE",
-        "COMPLETE"
-      ]
-    },
-    {
-      "contact": "S",
-      "mode": "SHEAR",
-      "mu": 0.5,
-      "n_seeds": 3,
-      "p_pk_median": 0.6491,
-      "p_pk_range": [
-        0.612,
-        0.7277
-      ],
-      "cov_at_pmax_median_deg": 41.2,
-      "cov_at_pmax_range_deg": [
-        41.07,
-        42.33
-      ],
-      "mean_grain_ar_median": 1.2867,
-      "mean_grain_ar_range": [
-        1.2407,
-        1.2925
-      ],
-      "flat_vs_init_median_pct": 9.12,
       "touch_end_by_seed": [
         0,
         0,
@@ -2133,23 +2276,39 @@
       "contact": "F",
       "mode": "SHEAR",
       "mu": 0.0,
-      "n_seeds": 3,
-      "p_pk_median": 0.1161,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.116134,
       "p_pk_range": [
-        0.1127,
-        0.268
+        0.112704,
+        0.267994
       ],
-      "cov_at_pmax_median_deg": 23.89,
+      "cov_at_pmax_median_deg": 23.8876,
       "cov_at_pmax_range_deg": [
-        20.9,
-        24.91
+        20.8966,
+        24.9087
       ],
-      "mean_grain_ar_median": 1.0001,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00015,
       "mean_grain_ar_range": [
-        1.0001,
-        1.0002
+        1.00011,
+        1.00018
       ],
-      "flat_vs_init_median_pct": 0.01,
+      "flat_vs_init_median_pct": 0.009,
+      "flat_vs_init_range_pct": [
+        0.008,
+        0.011
+      ],
       "touch_end_by_seed": [
         0,
         0,
@@ -2165,23 +2324,39 @@
       "contact": "F",
       "mode": "SHEAR",
       "mu": 0.25,
-      "n_seeds": 3,
-      "p_pk_median": 0.1611,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.161136,
       "p_pk_range": [
-        0.1605,
-        0.271
+        0.16045,
+        0.270989
       ],
-      "cov_at_pmax_median_deg": 28.92,
+      "cov_at_pmax_median_deg": 28.9245,
       "cov_at_pmax_range_deg": [
-        23.89,
-        30.18
+        23.887,
+        30.1781
       ],
-      "mean_grain_ar_median": 1.0003,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00034,
       "mean_grain_ar_range": [
-        1.0003,
-        1.0006
+        1.00033,
+        1.00056
       ],
       "flat_vs_init_median_pct": 0.02,
+      "flat_vs_init_range_pct": [
+        0.019,
+        0.031
+      ],
       "touch_end_by_seed": [
         0,
         0,
@@ -2197,23 +2372,39 @@
       "contact": "F",
       "mode": "SHEAR",
       "mu": 0.5,
-      "n_seeds": 3,
-      "p_pk_median": 0.2613,
+      "peak_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_peak_seeds": 3,
+      "peak_observation_scope": "full_planned_trajectory_all_peaks_in_PINCH",
+      "p_pk_median": 0.261273,
       "p_pk_range": [
-        0.2335,
-        0.3565
+        0.233468,
+        0.35651
       ],
-      "cov_at_pmax_median_deg": 30.98,
+      "cov_at_pmax_median_deg": 30.9819,
       "cov_at_pmax_range_deg": [
-        28.91,
-        31.01
+        28.9102,
+        31.0144
       ],
-      "mean_grain_ar_median": 1.0039,
+      "endpoint_complete_seed_ids": [
+        101,
+        202,
+        303
+      ],
+      "n_endpoint_complete": 3,
+      "mean_grain_ar_median": 1.00394,
       "mean_grain_ar_range": [
-        1.0025,
-        1.013
+        1.00249,
+        1.01297
       ],
-      "flat_vs_init_median_pct": 0.16,
+      "flat_vs_init_median_pct": 0.196,
+      "flat_vs_init_range_pct": [
+        0.127,
+        0.60658
+      ],
       "touch_end_by_seed": [
         1,
         0,
@@ -2225,5 +2416,240 @@
         "COMPLETE"
       ]
     }
-  ]
+  ],
+  "stage2_baseline_s101_mu50_arms": {
+    "CLUST7_S_NORM_MU50_S101": {
+      "arm_id": "CLUST7_S_NORM_MU05",
+      "cells": 12,
+      "cluster_ar_final": 2.180139830441218,
+      "cluster_ar_initial": 1.0163522858906686,
+      "contact": "S",
+      "dt": 0.0008985468065918232,
+      "elapsed_s": 393.8668286400002,
+      "grid": 200,
+      "label": "DEVELOPMENT_DATA_ONLY",
+      "mean_grain_ar_final": 1.2724138737601933,
+      "min_am_n_over_sy": 0.0,
+      "min_blade_n_over_sy": 0.0,
+      "mu": 0.5,
+      "n_se_disks": 7,
+      "n_se_points": 3087,
+      "n_se_touch_final": 0,
+      "peak_p_blade_over_sy": 0.6491455762198817,
+      "physics_result": false,
+      "pinch_frac": 0.4,
+      "r_am_over_r_se": 6.0,
+      "registration": "coating_mpm_cluster_20261202",
+      "shear_over_d": 0.0,
+      "sources": {
+        "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+        "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+        "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+        "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+        "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+        "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+        "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+      },
+      "stage3_go": false,
+      "status": "COMPLETE",
+      "steps_done": 8353,
+      "theta_cov_final_deg": 0.0,
+      "theta_cov_peak_deg": 43.09986274432459,
+      "three_dimensional_go": false,
+      "trace_sha256": "3af62586220951bccce4e05262cbb6ee2b4aa02c7ca3ae83a9b43b538ec020c5",
+      "seed": 101,
+      "stage2b_alias_id": "CLUST7_S_NORM_MU50_S101",
+      "max_load_step": 4403,
+      "theta_cov_at_max_load_deg": 41.06620696205893,
+      "mean_d_minor_initial": 0.05923932,
+      "mean_d_minor_final": 0.05375787,
+      "flat_pct_vs_init_discrete": 9.25306,
+      "flat_recovered_from_raw_npz": true,
+      "final_state_npz_sha256": "b448cedec73dcc53ef16e1d7a7a1e99229aec589e36b42c71083f10865cdc45a"
+    },
+    "CLUST7_S_SHEAR_MU50_S101": {
+      "arm_id": "CLUST7_S_SHEAR_MU05",
+      "cells": 12,
+      "cluster_ar_final": 2.233194560104551,
+      "cluster_ar_initial": 1.0163522858906686,
+      "contact": "S",
+      "dt": 0.0008985468065918232,
+      "elapsed_s": 605.0642996189999,
+      "grid": 200,
+      "label": "DEVELOPMENT_DATA_ONLY",
+      "mean_grain_ar_final": 1.2924636977069965,
+      "min_am_n_over_sy": 0.0,
+      "min_blade_n_over_sy": 0.0,
+      "mu": 0.5,
+      "n_se_disks": 7,
+      "n_se_points": 3087,
+      "n_se_touch_final": 0,
+      "peak_p_blade_over_sy": 0.6491455762198817,
+      "physics_result": false,
+      "pinch_frac": 0.4,
+      "r_am_over_r_se": 6.0,
+      "registration": "coating_mpm_cluster_20261202",
+      "shear_over_d": 1.2,
+      "sources": {
+        "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+        "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+        "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+        "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+        "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+        "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+        "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+      },
+      "stage3_go": false,
+      "status": "COMPLETE",
+      "steps_done": 12902,
+      "theta_cov_final_deg": 0.0,
+      "theta_cov_peak_deg": 43.11745552261706,
+      "three_dimensional_go": false,
+      "trace_sha256": "c9b89b8aa9b485370a227389b2f3f6fe1e4a85b99f75f171050e76016a68f293",
+      "seed": 101,
+      "stage2b_alias_id": "CLUST7_S_SHEAR_MU50_S101",
+      "max_load_step": 4403,
+      "theta_cov_at_max_load_deg": 41.06620696205893,
+      "mean_d_minor_initial": 0.05923932,
+      "mean_d_minor_final": 0.05342328,
+      "flat_pct_vs_init_discrete": 9.81788,
+      "flat_recovered_from_raw_npz": true,
+      "final_state_npz_sha256": "93e0287a69facc581784369e02901300371574dd04c455652c5ac1cee3b8461b"
+    },
+    "CLUST7_F_NORM_MU50_S101": {
+      "arm_id": "CLUST7_F_NORM_MU05",
+      "cells": 12,
+      "cluster_ar_final": 3.3511091542846536,
+      "cluster_ar_initial": 1.0163522858906686,
+      "contact": "F",
+      "dt": 0.0008985468065918232,
+      "elapsed_s": 411.7644068039999,
+      "grid": 200,
+      "label": "DEVELOPMENT_DATA_ONLY",
+      "mean_grain_ar_final": 1.0123169251910742,
+      "min_am_n_over_sy": 0.0,
+      "min_blade_n_over_sy": 0.0,
+      "mu": 0.5,
+      "n_se_disks": 7,
+      "n_se_points": 3087,
+      "n_se_touch_final": 0,
+      "peak_p_blade_over_sy": 0.3565102702131452,
+      "physics_result": false,
+      "pinch_frac": 0.4,
+      "r_am_over_r_se": 6.0,
+      "registration": "coating_mpm_cluster_20261202",
+      "shear_over_d": 0.0,
+      "sources": {
+        "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+        "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+        "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+        "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+        "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+        "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+        "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+      },
+      "stage3_go": false,
+      "status": "COMPLETE",
+      "steps_done": 8353,
+      "theta_cov_final_deg": 0.0,
+      "theta_cov_peak_deg": 46.45858403217173,
+      "three_dimensional_go": false,
+      "trace_sha256": "96062da9bb305ed4a34a0127b6ad78cb446aa91f089582a197f450f8db6d8c1d",
+      "seed": 101,
+      "stage2b_alias_id": "CLUST7_F_NORM_MU50_S101",
+      "max_load_step": 1333,
+      "theta_cov_at_max_load_deg": 28.91017820281331,
+      "mean_d_minor_initial": 0.05923932,
+      "mean_d_minor_final": 0.05889985,
+      "flat_pct_vs_init_discrete": 0.57306,
+      "flat_recovered_from_raw_npz": true,
+      "final_state_npz_sha256": "b76e7f4dfe51c4cf44ea82b63d442223db3e2194a7654fea168265bdc09d78d3"
+    },
+    "CLUST7_F_SHEAR_MU50_S101": {
+      "arm_id": "CLUST7_F_SHEAR_MU05",
+      "cells": 12,
+      "cluster_ar_final": 7.5345151268870785,
+      "cluster_ar_initial": 1.0163522858906686,
+      "contact": "F",
+      "dt": 0.0008985468065918232,
+      "elapsed_s": 611.416703372,
+      "grid": 200,
+      "label": "DEVELOPMENT_DATA_ONLY",
+      "mean_grain_ar_final": 1.012970150263339,
+      "min_am_n_over_sy": 0.0,
+      "min_blade_n_over_sy": 0.0,
+      "mu": 0.5,
+      "n_se_disks": 7,
+      "n_se_points": 3087,
+      "n_se_touch_final": 1,
+      "peak_p_blade_over_sy": 0.3565102702131452,
+      "physics_result": false,
+      "pinch_frac": 0.4,
+      "r_am_over_r_se": 6.0,
+      "registration": "coating_mpm_cluster_20261202",
+      "shear_over_d": 1.2,
+      "sources": {
+        "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+        "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+        "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+        "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+        "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+        "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+        "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+      },
+      "stage3_go": false,
+      "status": "COMPLETE",
+      "steps_done": 12902,
+      "theta_cov_final_deg": 0.896065824572029,
+      "theta_cov_peak_deg": 46.45858403217173,
+      "three_dimensional_go": false,
+      "trace_sha256": "4f2bf86633efc3afbf562af2c48931bfed692b59e641f3f50b45ff7d90499428",
+      "seed": 101,
+      "stage2b_alias_id": "CLUST7_F_SHEAR_MU50_S101",
+      "max_load_step": 1333,
+      "theta_cov_at_max_load_deg": 28.91017820281331,
+      "mean_d_minor_initial": 0.05923932,
+      "mean_d_minor_final": 0.05887998,
+      "flat_pct_vs_init_discrete": 0.60658,
+      "flat_recovered_from_raw_npz": true,
+      "final_state_npz_sha256": "2d44c30e025e8fff42ada467e53b0fe1bd0afce952af479927fe64d67641846a"
+    }
+  },
+  "r4a_audit_corrections": {
+    "codex_review_ref": "audit_round4a_1203 (commit 33cf7fda1)",
+    "p1_01_domain_exit_release": {
+      "arm_id": "CLUST7_S_SHEAR_MU00_S303",
+      "planned_steps_breakdown": {
+        "pinch": 4657,
+        "shear": 4549,
+        "release": 3854,
+        "total": 13060
+      },
+      "steps_recorded": 12090,
+      "exit_attempt_step": 12091,
+      "unobserved_release_steps": 970,
+      "stencil_support_limit_x": 0.9975,
+      "excluded_from_release_endpoint_medians": true,
+      "endpoint_complete_denominator": "2/3 (seeds 101, 202; s303 marked null/unobserved)",
+      "pinch_peak_step": 1691,
+      "pinch_peak_p_blade_over_sy": 0.5783826,
+      "pinch_peak_theta_deg": 31.07066
+    },
+    "p1_02_s101_mu50_flattening_restored": {
+      "source": "recovered from archived Stage 2 final_state.npz (SHA-256 recorded per arm)",
+      "f_arms_le_0p2_pct": "16/18",
+      "f_all_mu_medians_le_0p2_pct": true,
+      "f_max_individual_arm": {
+        "arm_id": "CLUST7_F_SHEAR_MU05",
+        "seed": 101,
+        "flat_pct_vs_init_discrete": 0.60658
+      }
+    },
+    "full_precision_sf_peak_ratios": {
+      "mu_0.00": 5.133936,
+      "mu_0.25": 3.81117,
+      "mu_0.50": 2.484546
+    },
+    "f_median_peak_increase_mu0_to_mu05_pct": 124.98
+  }
 }
