@@ -165,6 +165,7 @@ def run_cluster_arm_seeded(
     cells: int = 12,
     out: Path | None = None,
     n_steps_override: int | None = None,
+    x_shift_cells: int = 0,
 ) -> dict[str, Any]:
     driver.require(contact in ("S", "F"), f"unknown contact {contact}")
     out = Path(out)
@@ -199,7 +200,7 @@ def run_cluster_arm_seeded(
     c_s = math.sqrt(mat.MU / mat.RHO)
     sigma_y = 0.04 * mat.E
 
-    am_center = np.array([0.50, 0.22], dtype=float)
+    am_center = np.array([0.50 + float(x_shift_cells) / float(grid), 0.22], dtype=float)
     am = pilot.RigidDisk(
         x=am_center.copy(), v=np.zeros(2, dtype=float), theta=0.0, omega=0.0,
         radius=r_am, mass=math.inf, inertia=math.inf,
@@ -469,6 +470,9 @@ def main(argv: list[str] | None = None) -> int:
     ra = sub.add_parser("RUN_ALL", help="Run all 32 preregistered Stage 2B arms in parallel.")
     ra.add_argument("--out", required=True, type=Path)
     ra.add_argument("--workers", type=int, default=6)
+    rw = sub.add_parser("RUN_S303_WIDE", help="Rerun CLUST7_S_SHEAR_MU00_S303 with integer-cell x-shift for full 13,060-step RELEASE completion")
+    rw.add_argument("--out", required=True, type=Path)
+    rw.add_argument("--x-shift-cells", type=int, default=-30)
     args = ap.parse_args(argv)
 
     eng = cl.load_engine(REPO)
@@ -529,6 +533,26 @@ def main(argv: list[str] | None = None) -> int:
         )
         driver.write_json(args.out / "stage2b_summary.json", summary)
         print(f"[ALL STAGE 2B COMPLETE] {len(results)}/32 arms in {summary['wall_s']}s | QC={qc}", flush=True)
+        return 0
+
+    if args.cmd == "RUN_S303_WIDE":
+        args.out.mkdir(parents=True, exist_ok=True)
+        arm_id = f"CLUST7_S_SHEAR_MU00_S303_XSHIFT{int(args.x_shift_cells)}"
+        r = run_cluster_arm_seeded(
+            eng,
+            arm_id,
+            contact="S",
+            pinch_frac=0.40,
+            shear_over_d=1.20,
+            mu=0.0,
+            seed=303,
+            cells=12,
+            out=args.out / arm_id,
+            x_shift_cells=int(args.x_shift_cells),
+        )
+        r["x_shift_cells"] = int(args.x_shift_cells)
+        driver.write_json(args.out / f"{arm_id}_summary.json", r)
+        print(f"[S303 WIDE DONE] {arm_id}: status={r['status']} steps={r['steps_done']} p_pk={r['peak_p_blade_over_sy']:.6f}", flush=True)
         return 0
     return 2
 

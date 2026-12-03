@@ -96,6 +96,21 @@ class TestCoatingClusterStage2B(unittest.TestCase):
         src = (REPO / "scripts/coating_mpm_cluster_stage2b.py").read_text(encoding="utf-8")
         self.assertIn("actual_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()", src)
 
+    def test_integer_cell_xshift_exact_parity(self) -> None:
+        eng = cl.load_engine(REPO)
+        with tempfile.TemporaryDirectory(prefix="ct2b_xshift_") as td:
+            r0 = c2b.run_cluster_arm_seeded(
+                eng, "PAR_0", contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0,
+                seed=303, cells=8, out=Path(td) / "p0", n_steps_override=2, x_shift_cells=0,
+            )
+            r1 = c2b.run_cluster_arm_seeded(
+                eng, "PAR_M20", contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0,
+                seed=303, cells=8, out=Path(td) / "pm20", n_steps_override=2, x_shift_cells=-20,
+            )
+            self.assertAlmostEqual(r0["peak_p_blade_over_sy"], r1["peak_p_blade_over_sy"], places=12)
+            self.assertAlmostEqual(r0["mean_grain_ar_final"], r1["mean_grain_ar_final"], places=12)
+            self.assertAlmostEqual(r0["flat_pct_vs_init_discrete"], r1["flat_pct_vs_init_discrete"], places=12)
+
 
 if __name__ == "__main__":
     unittest.main()
