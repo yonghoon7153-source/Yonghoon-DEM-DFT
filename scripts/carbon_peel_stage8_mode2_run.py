@@ -552,23 +552,32 @@ def build_stage8_b1_specs(pilot_only: bool = False, v_pull: float = 0.10) -> lis
 
 
 def build_stage8_b1_multiseed_pack_specs() -> list[dict[str, Any]]:
-    """Build 18-case Stage 8 B1 pack (longest-first, all z_p95 grip):
-      - 5 cases @ v=0.025 m/s (s101): full rate-convergence matrix (mix45 + mode2_freez + mode2_constz)
-      - 5 cases @ v=0.05 m/s  (s101): primary B1 production matrix
-      - 8 cases @ v=0.05 m/s  (s202, s303): multiseed 3/3 completion for mix45 & mode2_freez (pouch1 & mold20)
+    """Build 18-case Stage 8 B1 EXPLORATORY post-HOLD pack (longest-first, all z_p95 grip):
+      - Official preregistered B1 disposition is STRUCTURAL_HOLD_FINAL (R2-B101: v=0.025 gave
+        d_tau=-1.7807% <= 3% with max|sig_zz|/tau_max=7.5644% >= 5%).
+      - Therefore all 18 runs below are explicitly tagged EXPLORATORY_POST_STRUCTURAL_HOLD
+        (not eligible as preregistered B1 production):
+          * 5 cases @ v=0.025 m/s (s101): rate-sensitivity diagnostic matrix
+          * 5 cases @ v=0.05 m/s  (s101): paired diagnostic matrix
+          * 8 cases @ v=0.05 m/s  (s202, s303): multiseed dispersion diagnostic for mix45 & mode2_freez
     """
-    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0, "p95_grip": True}
+    exploratory_tags = {
+        "p95_grip": True,
+        "study_status": "EXPLORATORY_POST_STRUCTURAL_HOLD",
+        "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL",
+    }
+    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0, **exploratory_tags}
     specs: list[dict[str, Any]] = []
-    # 1) Longest first: v=0.025 m/s 5-case rate-convergence matrix on s101
+    # 1) Longest first: v=0.025 m/s 5-case exploratory rate matrix on s101
     for sp in build_stage8_b1_specs(pilot_only=False, v_pull=0.025):
         s_new = dict(sp)
-        s_new["p95_grip"] = True
+        s_new.update(exploratory_tags)
         s_new["case_id"] = sp["case_id"] + "_p95"
         specs.append(s_new)
-    # 2) Primary v=0.05 m/s 5-case matrix on s101
+    # 2) Paired v=0.05 m/s 5-case exploratory matrix on s101
     for sp in build_stage8_b1_specs(pilot_only=False, v_pull=0.05):
         s_new = dict(sp)
-        s_new["p95_grip"] = True
+        s_new.update(exploratory_tags)
         s_new["case_id"] = sp["case_id"] + "_p95"
         specs.append(s_new)
     # 3) Multiseed s202 & s303 @ v=0.05 m/s for mix45 & mode2_freez (mold20 before pouch1 for load balance)

@@ -155,7 +155,10 @@ if "${ngrip_top} < 300" then "print 'ERROR_NGRIP_TOO_LOW ngrip=${ngrip_top}'" "q
         assert deck.count(grip_anchor) == 1, "top_grip anchor not found in Stage 7 deck!"
         deck = deck.replace(
             grip_anchor,
-            grip_anchor + '\nvariable ngrip_top equal count(top_grip)\nprint "STATE_GRIP ngrip=${ngrip_top}"',
+            grip_anchor
+            + '\nvariable ngrip_top equal $(count(top_grip))'
+            + '\nprint "STATE_GRIP ngrip=${ngrip_top}"'
+            + '\nif "${ngrip_top} < 100" then "print \'ERROR_NGRIP_BELOW_PREREG_MIN ngrip=${ngrip_top}\'" "quit 1"',
             1,
         )
 
@@ -439,6 +442,21 @@ def _settle_seed_if_needed(seed: int, lmp_bin: str, out_dir: Path, stage6_s101_c
     return seed, nw
 
 
+def min_required_ngrip(spec: dict[str, Any]) -> int:
+    """Preregistered minimum top-grip atom count (R2-7B02): 300 for z_p95, 100 for legacy max-z."""
+    return 300 if spec.get("p95_grip", False) else 100
+
+
+def validate_grip_qc(case_id: str, n_top_grip: int, spec: dict[str, Any]) -> None:
+    """Explicitly reject runs/receipts that violate preregistered minimum top-grip count (R2-7B02)."""
+    min_req = min_required_ngrip(spec)
+    if n_top_grip < min_req:
+        raise RuntimeError(
+            f"QC_FAIL_NGRIP_TOO_LOW ({case_id}): n_top_grip={n_top_grip} < required {min_req} "
+            f"(p95_grip={bool(spec.get('p95_grip', False))}); refusing to accept or write passing receipt."
+        )
+
+
 def _worker_run_case(
     spec: dict[str, Any],
     lmp_bin: str,
@@ -449,8 +467,10 @@ def _worker_run_case(
     cid = spec["case_id"]
     ckpt = out_dir / f"_done_{cid}.json"
     if ckpt.exists():
-        print(f"[SKIP-CKPT] {cid} already complete", flush=True)
-        return json.loads(ckpt.read_text(encoding="utf-8"))
+        prev = json.loads(ckpt.read_text(encoding="utf-8"))
+        validate_grip_qc(cid, int(prev.get("n_top_grip", -1)), spec)
+        print(f"[SKIP-CKPT] {cid} already complete (ngrip={prev.get('n_top_grip')})", flush=True)
+        return prev
 
     arm = spec["arm"]
     if arm == "A_cbcluster":
@@ -485,6 +505,7 @@ def _worker_run_case(
         nb_comp = int(round(states.get("STATE_ZERO", {}).get("nb", nb0)))
         nb_end = int(round(states.get("STATE_BONDS_END", {}).get("nb", nb_comp)))
         n_top_grip = int(round(states.get("STATE_GRIP", {}).get("ngrip", -1)))
+        validate_grip_qc(cid, n_top_grip, spec)
         bond_stats = {
             "nbonds_init": nb0,
             "nbonds_post_comp": nb_comp,
@@ -571,6 +592,7 @@ def dry_run_self_test() -> dict[str, Any]:
             bed = cb_bed if sp["arm"] == "A_cbcluster" else b2_bed
             deck = build_stage7b_peel_deck(sp, bed, ptbl)
             assert 'print "STATE_GRIP ngrip=${ngrip_top}"' in deck
+            assert "ERROR_NGRIP_BELOW_PREREG_MIN" in deck
             assert "dump_modify dpair_pk first yes" in deck
             assert "dump_modify datom_pk first yes" in deck
             assert " mdr " not in deck

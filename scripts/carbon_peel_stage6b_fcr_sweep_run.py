@@ -394,9 +394,14 @@ def parse_bond_dump(path: Path) -> set[tuple[int, int, int]]:
 
 
 def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict[str, Any]:
-    """Compute exact per-stage surviving counts & per-transition broken counts by bond type (1=intra, 2=cross)."""
+    """Compute exact per-stage surviving counts & per-transition broken counts by bond type (1=intra, 2=cross).
+
+    R2-6B03 fix: Never fabricate a match by defaulting missing engine STATE_BONDS_* markers to len(bset).
+    If the engine marker is absent, record lammps_bonds_var=None, dump_matches_lammps=None,
+    and engine_marker_present=False so unverified engine counters cannot pass as verified.
+    """
     sets: dict[str, set[tuple[int, int, int]]] = {}
-    counts: dict[str, dict[str, int]] = {}
+    counts: dict[str, dict[str, Any]] = {}
     for st in STAGE_ORDER:
         p = tdir / f"bonds_{st}.dump"
         bset = parse_bond_dump(p) if p.exists() else set()
@@ -404,14 +409,17 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
         t1 = sum(1 for bt, _, _ in bset if bt == 1)
         t2 = sum(1 for bt, _, _ in bset if bt == 2)
         other = len(bset) - t1 - t2
-        lmp_nb = int(round(states.get(f"STATE_BONDS_{st.upper()}", {}).get("nb", len(bset))))
+        st_entry = states.get(f"STATE_BONDS_{st.upper()}")
+        raw_nb = st_entry.get("nb") if isinstance(st_entry, dict) else None
+        lmp_nb = int(round(raw_nb)) if raw_nb is not None else None
         counts[st] = {
             "total": len(bset),
             "type1_intra": t1,
             "type2_cross": t2,
             "other": other,
             "lammps_bonds_var": lmp_nb,
-            "dump_matches_lammps": (len(bset) == lmp_nb),
+            "engine_marker_present": (lmp_nb is not None),
+            "dump_matches_lammps": (len(bset) == lmp_nb) if lmp_nb is not None else None,
         }
 
     transitions: dict[str, dict[str, int]] = {}
@@ -592,13 +600,15 @@ def run_one_case(spec: dict[str, Any], lmp_bin: str, out_dir: Path, smoke_mode: 
         res["exact_dR_step0"] = exact_step0
         res["timestamp_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
 
-        # Archive raw dumps for independent verification
+        # Archive raw dumps & raw engine STATE_* markers for independent verification (R2-6B03)
         bdir = out_dir / "bonds_raw" / cid
         bdir.mkdir(parents=True, exist_ok=True)
         for st in STAGE_ORDER:
             src = tdir / f"bonds_{st}.dump"
             if src.exists():
                 shutil.copy2(src, bdir / f"bonds_{st}.dump")
+        marker_lines = [ln for ln in proc.stdout.splitlines() if ln.strip().startswith("STATE_")]
+        (bdir / "engine_state_markers.txt").write_text("\n".join(marker_lines) + ("\n" if marker_lines else ""), encoding="utf-8")
         cdir = out_dir / "contacts_raw"
         cdir.mkdir(parents=True, exist_ok=True)
         for fn in ("pairs_peak_comp.dump", "atoms_peak_comp.dump", "pairs_step0.dump", "atoms_step0.dump"):
@@ -652,7 +662,12 @@ def dry_run_self_test() -> None:
         aud = analyze_bond_stages(tdir, states)
         assert aud["transitions"]["init_to_after_form"]["broken_type1_intra"] == 1
         assert aud["transitions"]["after_form_to_after_oper"]["broken_type2_cross"] == 1
-        assert all(aud["stages"][s]["dump_matches_lammps"] for s in STAGE_ORDER)
+        assert all(aud["stages"][s]["dump_matches_lammps"] is True for s in STAGE_ORDER)
+        # R2-6B03 negative check: empty engine state table MUST return None/False, never True
+        aud_empty = analyze_bond_stages(tdir, {})
+        assert all(aud_empty["stages"][s]["lammps_bonds_var"] is None for s in STAGE_ORDER)
+        assert all(aud_empty["stages"][s]["engine_marker_present"] is False for s in STAGE_ORDER)
+        assert all(aud_empty["stages"][s]["dump_matches_lammps"] is None for s in STAGE_ORDER)
     print(json.dumps({"dry_run": "PASS", "n_specs": len(specs), "cases": [s["case_id"] for s in specs]}, indent=2))
 
 

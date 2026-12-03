@@ -105,10 +105,73 @@ class TestStage7BMultiseed(unittest.TestCase):
         bed = s7b.s6.add_agc_layer_on_cnf(nw_mock, seed=101)
         for sp in s8_specs:
             self.assertTrue(sp.get("p95_grip"))
+            self.assertEqual(sp.get("study_status"), "EXPLORATORY_POST_STRUCTURAL_HOLD")
+            self.assertEqual(sp.get("prereg_b1_disposition"), "STRUCTURAL_HOLD_FINAL")
             deck = s8b1.build_stage8_b1_deck(sp, bed, ptbl)
             self.assertIn("label p95_loop", deck)
             self.assertIn("ERROR_NGRIP_TOO_LOW", deck)
             self.assertIn("STATE_GRIP ngrip=${ngrip_top}", deck)
+
+    def test_r2_7b02_legacy_ngrip_guard_and_receipt_rejection(self) -> None:
+        """R2-7B02: legacy branch MUST enforce ngrip >= 100 in deck and reject ngrip < 100 receipts."""
+        specs = s7b.build_stage7b_specs()
+        legacy_sp = specs[0]
+        self.assertFalse(legacy_sp.get("p95_grip", False))
+        # Python post-check rejects ngrip=1/2/99 and accepts >=100
+        for bad_n in (-1, 0, 1, 2, 99):
+            with self.assertRaises(RuntimeError):
+                s7b.validate_grip_qc(legacy_sp["case_id"], bad_n, legacy_sp)
+        s7b.validate_grip_qc(legacy_sp["case_id"], 100, legacy_sp)
+        # p95 branch requires >=300
+        p95_sp = s7b.build_stage7b_p95_patch_specs()[0]
+        with self.assertRaises(RuntimeError):
+            s7b.validate_grip_qc(p95_sp["case_id"], 299, p95_sp)
+        s7b.validate_grip_qc(p95_sp["case_id"], 300, p95_sp)
+        # Existing low-ngrip checkpoint MUST be rejected on resume (not silently accepted as PASS)
+        with tempfile.TemporaryDirectory() as td:
+            ckpt = Path(td) / f"_done_{legacy_sp['case_id']}.json"
+            ckpt.write_text('{"case_id": "x", "n_top_grip": 1}\n', encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                s7b._worker_run_case(legacy_sp, "lmp_serial", td, {})
+
+    def test_r2_6b03_missing_engine_state_markers_never_verify_true(self) -> None:
+        """R2-6B03: analyze_bond_stages MUST return None/False when engine STATE_BONDS_* markers are absent."""
+        import carbon_peel_stage6b_fcr_sweep_run as s6b
+
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            for st in s6b.STAGE_ORDER:
+                hdr = (
+                    "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n2\n"
+                    "ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\n"
+                    "ITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+                    "1 1 1 2\n2 2 1 10\n"
+                )
+                (tdir / f"bonds_{st}.dump").write_text(hdr, encoding="utf-8")
+            # Empty engine state table -> MUST NOT return True!
+            aud_missing = s6b.analyze_bond_stages(tdir, {})
+            for st in s6b.STAGE_ORDER:
+                c = aud_missing["stages"][st]
+                self.assertEqual(c["total"], 2)
+                self.assertIsNone(c["lammps_bonds_var"])
+                self.assertIs(c["engine_marker_present"], False)
+                self.assertIsNone(c["dump_matches_lammps"])
+            # Mismatched engine state table -> MUST return False!
+            bad_states = {f"STATE_BONDS_{st.upper()}": {"nb": 99.0} for st in s6b.STAGE_ORDER}
+            aud_bad = s6b.analyze_bond_stages(tdir, bad_states)
+            for st in s6b.STAGE_ORDER:
+                c = aud_bad["stages"][st]
+                self.assertEqual(c["lammps_bonds_var"], 99)
+                self.assertIs(c["engine_marker_present"], True)
+                self.assertIs(c["dump_matches_lammps"], False)
+            # Exact matching engine state table -> MUST return True!
+            good_states = {f"STATE_BONDS_{st.upper()}": {"nb": 2.0} for st in s6b.STAGE_ORDER}
+            aud_ok = s6b.analyze_bond_stages(tdir, good_states)
+            for st in s6b.STAGE_ORDER:
+                c = aud_ok["stages"][st]
+                self.assertEqual(c["lammps_bonds_var"], 2)
+                self.assertIs(c["engine_marker_present"], True)
+                self.assertIs(c["dump_matches_lammps"], True)
 
 
 if __name__ == "__main__":
