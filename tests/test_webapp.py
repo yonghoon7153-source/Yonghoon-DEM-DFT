@@ -14,7 +14,7 @@ import app as web_app  # noqa: E402
 
 def test_all_pages_return_200_and_strict_csp():
     client = web_app.app.test_client()
-    for route in ("/", "/screener", "/comic", "/guide"):
+    for route in ("/", "/screener", "/comic", "/guide", "/faq"):
         resp = client.get(route)
         assert resp.status_code == 200, f"{route} failed with {resp.status_code}"
         csp = resp.headers.get("Content-Security-Policy", "")
@@ -96,3 +96,50 @@ def test_static_freeze_clean_output():
     assert "object-src 'none'" in headers_txt
     assert (ROOT / "functions" / "api" / "live-macro.js").exists()
     assert (ROOT / "functions" / "api" / "refresh-signal.js").exists()
+    assert (ROOT / "functions" / "api" / "faq.js").exists()
+    assert (dist / "faq.html").exists()
+
+
+def test_faq_api_lifecycle_and_security(tmp_path, monkeypatch):
+    """F&Q 작성·답글·정리됨·다시열기·삭제·허니팟·CSRF 차단 검증."""
+    test_db = tmp_path / "faq_test.db"
+    monkeypatch.setattr(web_app, "DB_PATH", test_db)
+    client = web_app.app.test_client()
+
+    # Cross-origin POST rejected with 403
+    r_csrf = client.post(
+        "/api/faq",
+        json={"kind": "idea", "body": "csrf test"},
+        headers={"Origin": "https://evil.example.com"},
+    )
+    assert r_csrf.status_code == 403
+
+    # Honeypot trap silently returns 201 without saving
+    r_bot = client.post("/api/faq", json={"kind": "idea", "body": "spam", "website": "http://bot.test"})
+    assert r_bot.status_code == 201
+    assert client.get("/api/faq").get_json()["items"] == []
+
+    # Create note
+    r_new = client.post("/api/faq", json={"kind": "idea", "screen": "screener", "name": "테스터", "body": "시총 필터 **추가** 요청"})
+    assert r_new.status_code == 201
+    note_id = r_new.get_json()["note"]["id"]
+
+    # Add reply
+    r_rep = client.post("/api/faq", json={"action": "reply", "note_id": note_id, "name": "답변자", "body": "반영 검토하겠습니다"})
+    assert r_rep.status_code == 201
+    reply_id = r_rep.get_json()["reply"]["id"]
+
+    # Resolve -> Reopen
+    r_res = client.patch("/api/faq", json={"id": note_id, "resolved": True})
+    assert r_res.status_code == 200 and r_res.get_json()["note"]["resolved_at"] is not None
+    r_reopen = client.patch("/api/faq", json={"id": note_id, "resolved": False})
+    assert r_reopen.status_code == 200 and r_reopen.get_json()["note"]["resolved_at"] is None
+
+    # Meta endpoint
+    meta = client.get("/api/faq?meta=1").get_json()
+    assert meta["enabled"] is True and meta["open_count"] == 1 and meta["latest_updated_at"] > 0
+
+    # Delete reply then note
+    assert client.delete(f"/api/faq?id={note_id}&reply_id={reply_id}").status_code == 200
+    assert client.delete(f"/api/faq?id={note_id}").status_code == 200
+    assert client.get("/api/faq").get_json()["items"] == []

@@ -239,6 +239,7 @@ def palette_items(snapshot: dict[str, Any], stocks_idx: dict[str, Any]) -> list[
         {"kind": "화면", "title": "반등 신호 스크리너 (TOP 30 / 100 / 전종목)", "sub": "4,300+ 종목 재무·기술 조건 분석표", "href": "/screener"},
         {"kind": "화면", "title": "💬 오늘의 국장 · 핫이슈 · 유튜브", "sub": "오늘의 6컷 시황 만화와 팩트체크 핫이슈", "href": "/comic"},
         {"kind": "화면", "title": "초보자 가이드 · 분석 기준", "sub": "재무 4/4 · 기술 조건 5/5 · 주의사항", "href": "/guide"},
+        {"kind": "화면", "title": "F&Q · 불편·질문·제안 게시판", "sub": "쓰다가 걸린 점·궁금한 것·기능 제안 남기기", "href": "/faq"},
     ]
     for sec in snapshot.get("sectors", [])[:15]:
         items.append({

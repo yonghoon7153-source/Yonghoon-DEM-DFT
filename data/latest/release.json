@@ -1,12 +1,12 @@
 {
-  "run_id": 14,
+  "run_id": 15,
   "as_of_date": "2026-12-03",
-  "promoted_at": "2026-12-04 02:46:15",
+  "promoted_at": "2026-12-04 02:55:49",
   "analyzed_count": 4392,
   "checksums": {
-    "snapshot.json": "68f0637e0cc387d977bc472f0b61af1113769434786e9f47e4b9b5a3e026e49c",
+    "snapshot.json": "0ade9be89f14e985d6472bf68c5da90f983017093aee9c767b400334ac8b71cb",
     "stocks_index.json": "5edd9e3bf0f4f446cacceb4bdb53b141230b8d84e153f57a5f10c40c22f77500",
     "featured_details.json": "76eb0448e69fd01d36346d945cfff1215babcb526ddd2bc531a9c1e5d17d5c7f",
-    "briefing.json": "836886fb3a3034d53f0fe9ccb20bf798e6c99f08cb0c53429348154a925425f9"
+    "briefing.json": "a4b3d5d24f2c50530f3e3f3e34f363b9dcb0fc958b88eb15910a70d3f39bb282"
   }
 }

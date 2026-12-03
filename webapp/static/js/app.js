@@ -1449,10 +1449,595 @@
     });
   }
 
+  /* ── F&Q 의견·질문·제안 게시판 + 상단 알림 점 (battery Feedback + nihonchizu comments 패턴) ── */
+  var FAQ_SEEN_KEY = "krx_faq_seen_v1";
+  var FAQ_API = "/api/faq";
+  var FAQ_MAX = 600;
+  var FAQ_KINDS = {
+    issue: { label: "불편", hint: "쓰다가 막히거나 숫자가 이상한 것", ph: "예) 모바일에서 특정 종목 차트가 잘려서 보입니다" },
+    question: { label: "질문", hint: "이 지표·기능은 어떻게 보나요?", ph: "예) 재무 4/4에서 영업이익 감소 경고는 어떤 기준인가요?" },
+    idea: { label: "제안", hint: "이런 기능·종목 정보도 넣어 주세요", ph: "예) 스크리너에서 시가총액 1조 이상만 보는 필터도 넣어주세요!" },
+  };
+  var FAQ_SCREENS = {
+    home: "모닝 브리핑",
+    screener: "반등 스크리너",
+    comic: "오늘의 국장",
+    guide: "초보자 가이드",
+  };
+  var FAQ_ERR = {
+    "not-configured": "게시판 저장소를 준비 중입니다 — 잠시 뒤 다시 시도해 주세요",
+    "slow-down": "조금만 천천히요 — 10분에 5건까지 남길 수 있어요",
+    busy: "오늘 글이 너무 많이 모였어요 — 내일 다시 남겨 주세요",
+    empty: "내용을 먼저 적어 주세요",
+    "too-long": FAQ_MAX + "자까지 적을 수 있어요",
+    "too-many-replies": "답글 한도에 도달했습니다",
+    forbidden: "권한이 없거나 비밀번호가 다릅니다",
+    "admin-not-configured": "Cloudflare 환경변수 ADMIN_KEY가 아직 설정되지 않았습니다",
+    "not-found": "이미 삭제되었거나 찾을 수 없는 항목입니다",
+    network: "연결이 원활하지 않아요 — 잠시 뒤 다시 시도해 주세요",
+  };
+
+  function faqSay(code) {
+    return FAQ_ERR[code] || FAQ_ERR.network;
+  }
+
+  function faqAgo(ts) {
+    var ms = Number(ts) || 0;
+    if (!ms) return "";
+    var s = Math.max(0, (Date.now() - ms) / 1000);
+    if (s < 60) return "방금";
+    if (s < 3600) return Math.floor(s / 60) + "분 전";
+    if (s < 86400) return Math.floor(s / 3600) + "시간 전";
+    if (s < 86400 * 7) return Math.floor(s / 86400) + "일 전";
+    var d = new Date(ms);
+    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+  }
+
+  function faqWrapSelection(value, start, end, mark) {
+    var before = value.slice(0, start);
+    var picked = value.slice(start, end);
+    var after = value.slice(end);
+    if (before.endsWith(mark) && after.startsWith(mark)) {
+      return {
+        value: before.slice(0, -mark.length) + picked + after.slice(mark.length),
+        start: start - mark.length,
+        end: end - mark.length,
+      };
+    }
+    return {
+      value: before + mark + picked + mark + after,
+      start: start + mark.length,
+      end: end + mark.length,
+    };
+  }
+
+  // XSS-safe DOM-only inline markdown (**bold**, *italic*, `code`, newlines) — never uses innerHTML
+  function appendRichText(parent, rawText) {
+    var lines = String(rawText || "").split("\n");
+    var tokenRe = /(\*\*[^*\n]+\*\*|`[^`\n]+`|\*[^*\n]+\*)/g;
+    lines.forEach(function (line, li) {
+      if (li > 0) parent.appendChild(document.createElement("br"));
+      var last = 0;
+      var m;
+      tokenRe.lastIndex = 0;
+      while ((m = tokenRe.exec(line)) !== null) {
+        if (m.index > last) {
+          parent.appendChild(document.createTextNode(line.slice(last, m.index)));
+        }
+        var tok = m[0];
+        var node;
+        if (tok.startsWith("**") && tok.endsWith("**")) {
+          node = document.createElement("strong");
+          node.textContent = tok.slice(2, -2);
+        } else if (tok.startsWith("`") && tok.endsWith("`")) {
+          node = document.createElement("code");
+          node.textContent = tok.slice(1, -1);
+        } else {
+          node = document.createElement("em");
+          node.textContent = tok.slice(1, -1);
+        }
+        parent.appendChild(node);
+        last = m.index + tok.length;
+      }
+      if (last < line.length) {
+        parent.appendChild(document.createTextNode(line.slice(last)));
+      }
+    });
+  }
+
+  function markFaqSeen(ts) {
+    try {
+      localStorage.setItem(FAQ_SEEN_KEY, String(ts || Date.now()));
+    } catch (e) {}
+    var dot = document.getElementById("faq-bell-dot");
+    if (dot) dot.hidden = true;
+  }
+
+  function initFaqBell() {
+    var bell = document.getElementById("faq-bell");
+    var dot = document.getElementById("faq-bell-dot");
+    if (!bell || !dot || document.getElementById("faq-root")) return;
+    fetch(FAQ_API + "?meta=1", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.enabled) return;
+        var seen = 0;
+        try { seen = Number(localStorage.getItem(FAQ_SEEN_KEY) || 0); } catch (e) {}
+        var latest = Number(d.latest_updated_at || 0);
+        var openN = Number(d.open_count || 0);
+        if (latest > seen) {
+          dot.hidden = false;
+          bell.title = "새 F&Q 소식이 있습니다 (열려 있는 항목 " + openN + "건)";
+        } else if (openN > 0) {
+          bell.title = "F&Q · 열려 있는 항목 " + openN + "건";
+        }
+      })
+      .catch(function () {});
+  }
+
+  function initFaqPage() {
+    var root = document.getElementById("faq-root");
+    if (!root) return;
+
+    var form = document.getElementById("faq-form");
+    var kindGroup = document.getElementById("faq-kind-group");
+    var kindHint = document.getElementById("faq-kind-hint");
+    var nameInput = document.getElementById("faq-name");
+    var screenSelect = document.getElementById("faq-screen");
+    var bodyInput = document.getElementById("faq-body");
+    var trapInput = document.getElementById("faq-trap");
+    var submitBtn = document.getElementById("faq-submit");
+    var statusEl = document.getElementById("faq-status");
+    var countEl = document.getElementById("faq-count");
+    var openCountEl = document.getElementById("faq-open-count");
+    var openListEl = document.getElementById("faq-open-list");
+    var donePanelEl = document.getElementById("faq-done-panel");
+    var doneCountEl = document.getElementById("faq-done-count");
+    var doneListEl = document.getElementById("faq-done-list");
+    var adminBarEl = document.getElementById("faq-admin-bar");
+    var adminBtnEl = document.getElementById("faq-admin-btn");
+
+    var currentKind = "issue";
+    var adminKey = "";
+    var isAdmin = false;
+    var adminConfigured = true;
+    var busy = false;
+
+    function setStatus(msg, cls) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || "";
+      statusEl.className = "faq-status" + (cls ? " " + cls : "");
+    }
+
+    function updateCounter() {
+      var val = bodyInput ? bodyInput.value : "";
+      var len = Array.from(val).length;
+      if (countEl) countEl.textContent = len + "/" + FAQ_MAX;
+      if (submitBtn) submitBtn.disabled = busy || !val.trim() || len > FAQ_MAX;
+    }
+
+    function apiCall(url, opts) {
+      var init = Object.assign({ cache: "no-store" }, opts || {});
+      init.headers = Object.assign({}, init.headers || {});
+      if (adminKey) init.headers["X-Admin-Key"] = adminKey;
+      return fetch(url, init)
+        .then(function (r) {
+          return r.json().catch(function () { return { error: "network" }; }).then(function (data) {
+            return { ok: r.ok && !data.error, status: r.status, data: data };
+          });
+        })
+        .catch(function () {
+          return { ok: false, status: 0, data: { error: "network" } };
+        });
+    }
+
+    if (kindGroup) {
+      kindGroup.querySelectorAll("[data-faq-kind]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentKind = btn.getAttribute("data-faq-kind") || "issue";
+          kindGroup.querySelectorAll("[data-faq-kind]").forEach(function (b) {
+            b.classList.toggle("on", b === btn);
+          });
+          var meta = FAQ_KINDS[currentKind] || FAQ_KINDS.issue;
+          if (kindHint) kindHint.textContent = meta.hint;
+          if (bodyInput) bodyInput.placeholder = meta.ph;
+        });
+      });
+    }
+
+    if (bodyInput) {
+      bodyInput.addEventListener("input", updateCounter);
+      bodyInput.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          if (form && !submitBtn.disabled) form.requestSubmit();
+          return;
+        }
+        if (!(e.ctrlKey || e.metaKey)) return;
+        var marks = { b: "**", i: "*", e: "`" };
+        var mark = marks[e.key.toLowerCase()];
+        if (!mark) return;
+        e.preventDefault();
+        var next = faqWrapSelection(bodyInput.value, bodyInput.selectionStart, bodyInput.selectionEnd, mark);
+        bodyInput.value = next.value;
+        updateCounter();
+        window.requestAnimationFrame(function () {
+          bodyInput.setSelectionRange(next.start, next.end);
+          bodyInput.focus();
+        });
+      });
+    }
+
+    function buildNoteCard(note) {
+      var resolved = Boolean(note.resolved_at);
+      var card = document.createElement("article");
+      card.className = "faq-card" + (resolved ? " resolved" : "");
+
+      // Meta row
+      var meta = document.createElement("div");
+      meta.className = "faq-card-meta";
+      var kInfo = FAQ_KINDS[note.kind] || FAQ_KINDS.question;
+      var kTag = document.createElement("span");
+      kTag.className = "faq-kind-tag faq-kind-" + (FAQ_KINDS[note.kind] ? note.kind : "question");
+      kTag.textContent = kInfo.label;
+      meta.appendChild(kTag);
+
+      if (note.screen && FAQ_SCREENS[note.screen]) {
+        var sTag = document.createElement("span");
+        sTag.className = "faq-screen-tag";
+        sTag.textContent = FAQ_SCREENS[note.screen];
+        meta.appendChild(sTag);
+      }
+
+      var authorEl = document.createElement("span");
+      authorEl.className = "faq-author";
+      authorEl.textContent = note.author || "익명";
+      meta.appendChild(authorEl);
+
+      if (note.is_admin) {
+        var admPill = document.createElement("span");
+        admPill.className = "faq-admin-pill";
+        admPill.textContent = "운영자";
+        meta.appendChild(admPill);
+      }
+
+      var tm = document.createElement("time");
+      if (note.created_at) {
+        var dt = new Date(Number(note.created_at));
+        tm.dateTime = dt.toISOString();
+        tm.title = dt.toLocaleString("ko-KR");
+        tm.textContent = faqAgo(note.created_at);
+      }
+      meta.appendChild(tm);
+
+      if (resolved) {
+        var rm = document.createElement("span");
+        rm.className = "faq-resolved-meta";
+        rm.textContent = "정리됨 · " + faqAgo(note.resolved_at);
+        meta.appendChild(rm);
+      }
+      card.appendChild(meta);
+
+      // Body
+      var bodyEl = document.createElement("div");
+      bodyEl.className = "faq-body";
+      appendRichText(bodyEl, note.body);
+      card.appendChild(bodyEl);
+
+      // Replies
+      var replies = Array.isArray(note.replies) ? note.replies : [];
+      if (replies.length) {
+        var ul = document.createElement("ul");
+        ul.className = "faq-replies";
+        replies.forEach(function (rep) {
+          var li = document.createElement("li");
+          li.className = "faq-reply-item";
+          var rh = document.createElement("div");
+          rh.className = "faq-reply-head";
+          var ra = document.createElement("span");
+          ra.className = "faq-author";
+          ra.textContent = rep.author || "익명";
+          rh.appendChild(ra);
+          if (rep.is_admin) {
+            var rp = document.createElement("span");
+            rp.className = "faq-admin-pill";
+            rp.textContent = "운영자";
+            rh.appendChild(rp);
+          }
+          var rt = document.createElement("time");
+          if (rep.created_at) {
+            var rdt = new Date(Number(rep.created_at));
+            rt.dateTime = rdt.toISOString();
+            rt.title = rdt.toLocaleString("ko-KR");
+            rt.textContent = faqAgo(rep.created_at);
+          }
+          rh.appendChild(rt);
+          if (isAdmin) {
+            var rdel = document.createElement("button");
+            rdel.type = "button";
+            rdel.className = "faq-link-del";
+            rdel.setAttribute("aria-label", "답글 지우기");
+            rdel.textContent = "지우기";
+            rdel.addEventListener("click", function () {
+              if (!window.confirm("이 답글을 지울까요?")) return;
+              apiCall(FAQ_API + "?id=" + encodeURIComponent(note.id) + "&reply_id=" + encodeURIComponent(rep.id), {
+                method: "DELETE",
+              }).then(function (res) {
+                if (res.ok) loadBoard();
+                else setStatus(faqSay(res.data.error), "err");
+              });
+            });
+            rh.appendChild(rdel);
+          }
+          li.appendChild(rh);
+
+          var rb = document.createElement("div");
+          rb.className = "faq-reply-body";
+          appendRichText(rb, rep.body);
+          li.appendChild(rb);
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+      }
+
+      // Action bar (reply + admin resolve/delete)
+      var actions = document.createElement("div");
+      actions.className = "faq-card-actions";
+      var repInp = document.createElement("input");
+      repInp.type = "text";
+      repInp.className = "faq-field faq-reply-input";
+      repInp.maxLength = FAQ_MAX;
+      repInp.placeholder = "답글 남기기 (Enter로 바로 등록)";
+      repInp.setAttribute("aria-label", note.id + "번 항목에 답글");
+
+      var repBtn = document.createElement("button");
+      repBtn.type = "button";
+      repBtn.className = "faq-sm-btn";
+      repBtn.textContent = "답글";
+      repBtn.disabled = true;
+
+      function sendReply() {
+        var txt = repInp.value.trim();
+        if (!txt || repBtn.disabled) return;
+        repBtn.disabled = true;
+        apiCall(FAQ_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "reply",
+            note_id: note.id,
+            name: nameInput ? nameInput.value : "",
+            body: txt,
+            website: trapInput ? trapInput.value : "",
+          }),
+        }).then(function (res) {
+          if (res.ok) {
+            repInp.value = "";
+            loadBoard();
+          } else {
+            repBtn.disabled = false;
+            setStatus(faqSay(res.data.error), "err");
+          }
+        });
+      }
+
+      repInp.addEventListener("input", function () {
+        repBtn.disabled = !repInp.value.trim();
+      });
+      repInp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.isComposing && repInp.value.trim()) {
+          e.preventDefault();
+          sendReply();
+        }
+      });
+      repBtn.addEventListener("click", sendReply);
+      actions.appendChild(repInp);
+      actions.appendChild(repBtn);
+
+      if (isAdmin) {
+        var resBtn = document.createElement("button");
+        resBtn.type = "button";
+        resBtn.className = "faq-sm-btn";
+        resBtn.textContent = resolved ? "다시 열기" : "정리됨";
+        resBtn.addEventListener("click", function () {
+          resBtn.disabled = true;
+          apiCall(FAQ_API, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: note.id, resolved: !resolved }),
+          }).then(function (res) {
+            if (res.ok) loadBoard();
+            else {
+              resBtn.disabled = false;
+              setStatus(faqSay(res.data.error), "err");
+            }
+          });
+        });
+        actions.appendChild(resBtn);
+
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "faq-sm-btn danger";
+        delBtn.setAttribute("aria-label", "항목 지우기");
+        delBtn.textContent = "지우기";
+        delBtn.addEventListener("click", function () {
+          if (!window.confirm("이 항목과 답글을 모두 지울까요?")) return;
+          delBtn.disabled = true;
+          apiCall(FAQ_API + "?id=" + encodeURIComponent(note.id), { method: "DELETE" }).then(function (res) {
+            if (res.ok) loadBoard();
+            else {
+              delBtn.disabled = false;
+              setStatus(faqSay(res.data.error), "err");
+            }
+          });
+        });
+        actions.appendChild(delBtn);
+      }
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderAdminBar() {
+      if (!adminBarEl) return;
+      if (isAdmin) {
+        adminBarEl.replaceChildren();
+        var msg = document.createElement("span");
+        msg.className = "faq-admin-msg";
+        msg.textContent = adminKey
+          ? "관리 중 — 정리됨/다시 열기·지우기 가능 (새로고침하면 종료)"
+          : "로컬 호스트 관리자 모드 — 정리됨/다시 열기·지우기 가능";
+        adminBarEl.appendChild(msg);
+      }
+    }
+
+    function renderBoard(items) {
+      var openItems = items.filter(function (n) { return !n.resolved_at; });
+      var doneItems = items.filter(function (n) { return Boolean(n.resolved_at); });
+
+      if (openCountEl) openCountEl.textContent = openItems.length + "개";
+      if (openListEl) {
+        openListEl.replaceChildren();
+        if (!openItems.length) {
+          var emp = document.createElement("div");
+          emp.className = "faq-empty";
+          emp.textContent = "아직 열려 있는 항목이 없습니다 — 쓰다가 걸린 점이나 원하는 기능을 위에 한 줄 남겨 주세요.";
+          openListEl.appendChild(emp);
+        } else {
+          openItems.forEach(function (n) { openListEl.appendChild(buildNoteCard(n)); });
+        }
+      }
+
+      if (donePanelEl && doneListEl) {
+        if (!doneItems.length) {
+          donePanelEl.hidden = true;
+        } else {
+          donePanelEl.hidden = false;
+          if (doneCountEl) doneCountEl.textContent = doneItems.length + "개 · 지우지 않고 남겨 둡니다";
+          doneListEl.replaceChildren();
+          doneItems.forEach(function (n) { doneListEl.appendChild(buildNoteCard(n)); });
+        }
+      }
+      renderAdminBar();
+    }
+
+    function loadBoard() {
+      return apiCall(FAQ_API).then(function (res) {
+        if (!res.ok || !Array.isArray(res.data.items)) {
+          if (openCountEl) openCountEl.textContent = "연결 대기";
+          if (openListEl) {
+            openListEl.replaceChildren();
+            var emp = document.createElement("div");
+            emp.className = "faq-empty";
+            emp.textContent = faqSay(res.data.error);
+            openListEl.appendChild(emp);
+          }
+          return false;
+        }
+        isAdmin = Boolean(res.data.admin);
+        adminConfigured = res.data.admin_configured !== false;
+        renderBoard(res.data.items);
+        var maxUpd = res.data.items.reduce(function (m, n) {
+          return Math.max(m, Number(n.updated_at || n.created_at || 0));
+        }, 0);
+        markFaqSeen(Math.max(Date.now(), maxUpd));
+        return true;
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var body = bodyInput ? bodyInput.value.trim() : "";
+        if (!body || busy) {
+          setStatus(faqSay("empty"), "err");
+          if (bodyInput) bodyInput.focus();
+          return;
+        }
+        busy = true;
+        updateCounter();
+        setStatus("올리는 중…", "");
+        apiCall(FAQ_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: currentKind,
+            name: nameInput ? nameInput.value : "",
+            screen: screenSelect ? screenSelect.value : "",
+            body: body,
+            website: trapInput ? trapInput.value : "",
+          }),
+        }).then(function (res) {
+          busy = false;
+          if (!res.ok) {
+            updateCounter();
+            setStatus(faqSay(res.data.error), "err");
+            return;
+          }
+          if (bodyInput) bodyInput.value = "";
+          updateCounter();
+          setStatus("등록되었습니다. 고맙습니다!", "ok");
+          loadBoard();
+        });
+      });
+    }
+
+    if (adminBtnEl && adminBarEl) {
+      adminBtnEl.addEventListener("click", function () {
+        if (!adminConfigured) {
+          adminBarEl.replaceChildren();
+          var info = document.createElement("span");
+          info.className = "faq-admin-msg";
+          info.textContent = "Cloudflare Pages 설정 → Variables and Secrets에 ADMIN_KEY를 추가하면 공개 페이지에서도 정리·삭제할 수 있습니다.";
+          adminBarEl.appendChild(info);
+          return;
+        }
+        var keyInp = document.createElement("input");
+        keyInp.type = "password";
+        keyInp.className = "faq-field";
+        keyInp.placeholder = "관리 비밀번호";
+        keyInp.autocomplete = "current-password";
+        keyInp.setAttribute("aria-label", "관리 비밀번호");
+        keyInp.style.width = "160px";
+
+        var okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.className = "faq-sm-btn";
+        okBtn.textContent = "확인";
+
+        var msg = document.createElement("span");
+        msg.className = "faq-admin-msg";
+        msg.setAttribute("role", "status");
+
+        adminBarEl.replaceChildren(keyInp, okBtn, msg);
+        keyInp.focus();
+
+        function tryAdmin() {
+          adminKey = keyInp.value;
+          loadBoard().then(function () {
+            if (!isAdmin) {
+              adminKey = "";
+              msg.textContent = "비밀번호가 다릅니다";
+            }
+          });
+        }
+        okBtn.addEventListener("click", tryAdmin);
+        keyInp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); tryAdmin(); }
+        });
+      });
+    }
+
+    updateCounter();
+    loadBoard();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMisc();
     initCmdk();
     initScreenerPage();
+    initFaqBell();
+    initFaqPage();
 
     // Public share site (todaykospi.bmlwork.kr):
     // - Traffic-driven auto-refresh ONCE on first arrival (60s edge-cached live macro + 30m-throttled sensor)

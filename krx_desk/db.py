@@ -85,6 +85,30 @@ CREATE TABLE IF NOT EXISTS run_logs (
     analyzed_count INTEGER DEFAULT 0,
     message TEXT DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS faq_notes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL DEFAULT 'question',
+    screen TEXT NOT NULL DEFAULT '',
+    author TEXT NOT NULL DEFAULT '',
+    is_admin INTEGER NOT NULL DEFAULT 0,
+    body TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    resolved_at INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS faq_replies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    note_id INTEGER NOT NULL,
+    author TEXT NOT NULL DEFAULT '',
+    is_admin INTEGER NOT NULL DEFAULT 0,
+    body TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY (note_id) REFERENCES faq_notes(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_faq_replies_note ON faq_replies (note_id, id);
 """
 
 
@@ -395,3 +419,169 @@ def get_recent_runs(limit: int = 10, db_path: Path = DB_PATH) -> list[dict[str, 
             (limit,),
         )
         return [dict(r) for r in cur.fetchall()]
+
+
+def _ensure_faq_tables(conn: sqlite3.Connection) -> None:
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS faq_notes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL DEFAULT 'question',
+            screen TEXT NOT NULL DEFAULT '',
+            author TEXT NOT NULL DEFAULT '',
+            is_admin INTEGER NOT NULL DEFAULT 0,
+            body TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            resolved_at INTEGER
+        );
+        CREATE TABLE IF NOT EXISTS faq_replies (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            note_id INTEGER NOT NULL,
+            author TEXT NOT NULL DEFAULT '',
+            is_admin INTEGER NOT NULL DEFAULT 0,
+            body TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            FOREIGN KEY (note_id) REFERENCES faq_notes(id) ON DELETE CASCADE
+        );
+        """
+    )
+
+
+def list_faq_notes(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        notes = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+                FROM faq_notes
+                ORDER BY (resolved_at IS NOT NULL) ASC, created_at DESC
+                LIMIT 200
+                """
+            ).fetchall()
+        ]
+        if not notes:
+            return []
+        note_ids = [n["id"] for n in notes]
+        placeholders = ",".join("?" for _ in note_ids)
+        reply_rows = conn.execute(
+            f"""
+            SELECT id, note_id, author, is_admin, body, created_at
+            FROM faq_replies
+            WHERE note_id IN ({placeholders})
+            ORDER BY id ASC
+            """,
+            note_ids,
+        ).fetchall()
+        by_note: dict[int, list[dict[str, Any]]] = {nid: [] for nid in note_ids}
+        for rr in reply_rows:
+            d = dict(rr)
+            nid = d.pop("note_id")
+            d["is_admin"] = bool(d["is_admin"])
+            by_note.setdefault(nid, []).append(d)
+        for n in notes:
+            n["is_admin"] = bool(n["is_admin"])
+            n["replies"] = by_note.get(n["id"], [])
+        return notes
+
+
+def create_faq_note(
+    kind: str,
+    screen: str,
+    author: str,
+    body: str,
+    is_admin: bool = False,
+    db_path: Path = DB_PATH,
+) -> dict[str, Any]:
+    now_ms = int(time.time() * 1000)
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        cur = conn.execute(
+            """
+            INSERT INTO faq_notes (kind, screen, author, is_admin, body, created_at, updated_at, resolved_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, NULL)
+            """,
+            (kind, screen, author, 1 if is_admin else 0, body, now_ms, now_ms),
+        )
+        nid = int(cur.lastrowid)
+        return {
+            "id": nid,
+            "kind": kind,
+            "screen": screen,
+            "author": author,
+            "is_admin": bool(is_admin),
+            "body": body,
+            "created_at": now_ms,
+            "updated_at": now_ms,
+            "resolved_at": None,
+            "replies": [],
+        }
+
+
+def add_faq_reply(
+    note_id: int,
+    author: str,
+    body: str,
+    is_admin: bool = False,
+    db_path: Path = DB_PATH,
+) -> dict[str, Any] | None:
+    now_ms = int(time.time() * 1000)
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        row = conn.execute("SELECT id FROM faq_notes WHERE id = ?", (note_id,)).fetchone()
+        if not row:
+            return None
+        cur = conn.execute(
+            """
+            INSERT INTO faq_replies (note_id, author, is_admin, body, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (note_id, author, 1 if is_admin else 0, body, now_ms),
+        )
+        conn.execute("UPDATE faq_notes SET updated_at = ? WHERE id = ?", (now_ms, note_id))
+        return {
+            "id": int(cur.lastrowid),
+            "created_at": now_ms,
+            "author": author,
+            "is_admin": bool(is_admin),
+            "body": body,
+        }
+
+
+def set_faq_resolved(note_id: int, resolved: bool, db_path: Path = DB_PATH) -> dict[str, Any] | None:
+    now_ms = int(time.time() * 1000)
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        row = conn.execute("SELECT id, resolved_at FROM faq_notes WHERE id = ?", (note_id,)).fetchone()
+        if not row:
+            return None
+        res_val = (row["resolved_at"] or now_ms) if resolved else None
+        conn.execute(
+            "UPDATE faq_notes SET resolved_at = ?, updated_at = ? WHERE id = ?",
+            (res_val, now_ms, note_id),
+        )
+    for n in list_faq_notes(db_path=db_path):
+        if n["id"] == note_id:
+            return n
+    return None
+
+
+def delete_faq_item(note_id: int, reply_id: int | None = None, db_path: Path = DB_PATH) -> bool:
+    now_ms = int(time.time() * 1000)
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        if reply_id and reply_id > 0:
+            cur = conn.execute(
+                "DELETE FROM faq_replies WHERE id = ? AND note_id = ?",
+                (reply_id, note_id),
+            )
+            if cur.rowcount > 0:
+                conn.execute("UPDATE faq_notes SET updated_at = ? WHERE id = ?", (now_ms, note_id))
+                return True
+            return False
+        conn.execute("DELETE FROM faq_replies WHERE note_id = ?", (note_id,))
+        cur = conn.execute("DELETE FROM faq_notes WHERE id = ?", (note_id,))
+        return cur.rowcount > 0

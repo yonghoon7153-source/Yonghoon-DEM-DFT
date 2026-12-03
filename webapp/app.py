@@ -53,6 +53,37 @@ _job_state = {"running": False, "last_started": None, "last_finished": None, "la
 _live_macro_cache: dict = {"ts": 0.0, "data": None}
 _scheduler = None
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_FAQ_HIDDEN_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
+_FAQ_KINDS = frozenset({"issue", "question", "idea"})
+_FAQ_SCREENS = frozenset({"", "home", "screener", "comic", "guide"})
+_FAQ_MAX_BODY = 600
+_FAQ_MAX_NAME = 20
+
+
+def _clean_faq_text(val, max_len: int, multiline: bool) -> str | None:
+    t = val if isinstance(val, str) else ""
+    t = t.replace("\r\n", "\n").replace("\r", "\n").replace("\t", " ")
+    t = _FAQ_HIDDEN_RE.sub("", t)
+    t = re.sub(r"\n{3,}", "\n\n", t) if multiline else t.replace("\n", " ")
+    t = t.strip()
+    return None if len(t) > max_len else t
+
+
+def _is_same_origin_req() -> bool:
+    origin = request.headers.get("Origin") or request.headers.get("Referer") or ""
+    if not origin:
+        return True
+    parsed = urlparse(origin)
+    host_parsed = urlparse(request.host_url)
+    return parsed.netloc == host_parsed.netloc
+
+
+def _is_faq_admin() -> bool:
+    provided = request.headers.get("X-Admin-Key", "").strip()
+    if ADMIN_TOKEN and provided and hmac.compare_digest(provided, ADMIN_TOKEN):
+        return True
+    remote = (request.remote_addr or "").strip()
+    return remote in ("127.0.0.1", "::1", "localhost") and not ADMIN_TOKEN
 
 
 def _run_background_refresh(fast: bool = False) -> bool:
@@ -242,6 +273,120 @@ def guide():
         runs=runs,
         job_state=_job_state,
     )
+
+
+@app.route("/faq")
+def faq():
+    snap = C.load_snapshot()
+    return render_template(
+        "faq.html",
+        active="faq",
+        title="F&Q · 의견·질문·제안",
+        S=snap,
+    )
+
+
+@app.route("/api/faq", methods=["GET", "POST", "PATCH", "DELETE"])
+def api_faq():
+    """로컬 호스트 서버용 F&Q API (Cloudflare Pages Function functions/api/faq.js와 동일 계약)."""
+    from krx_desk import db as _db  # Standard-lib sqlite3 only
+
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"enabled": False, "items": []})
+
+    if request.method == "GET":
+        items = _db.list_faq_notes(db_path=DB_PATH)
+        if request.args.get("meta") == "1":
+            open_cnt = sum(1 for n in items if not n.get("resolved_at"))
+            latest = max((int(n.get("updated_at") or n.get("created_at") or 0) for n in items), default=0)
+            resp = jsonify({
+                "enabled": True,
+                "open_count": open_cnt,
+                "total_count": len(items),
+                "latest_updated_at": latest,
+            })
+        else:
+            resp = jsonify({
+                "enabled": True,
+                "admin": _is_faq_admin(),
+                "admin_configured": True,
+                "items": items,
+            })
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    if not _is_same_origin_req():
+        return jsonify({"error": "forbidden"}), 403
+
+    if request.method == "POST":
+        if (request.content_length or 0) > 8192:
+            return jsonify({"error": "too-long"}), 413
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "bad-request"}), 400
+        # Honeypot trap
+        if isinstance(payload.get("website"), str) and payload["website"].strip():
+            return jsonify({"ok": True}), 201
+        body = _clean_faq_text(payload.get("body"), _FAQ_MAX_BODY, True)
+        author = _clean_faq_text(payload.get("name"), _FAQ_MAX_NAME, False)
+        if body is None or author is None:
+            return jsonify({"error": "too-long"}), 400
+        if not body:
+            return jsonify({"error": "empty"}), 400
+
+        admin_mode = _is_faq_admin()
+        final_author = author or ("운영자" if admin_mode else "")
+        if payload.get("action") == "reply":
+            try:
+                note_id = int(payload.get("note_id") or 0)
+            except (TypeError, ValueError):
+                return jsonify({"error": "bad-request"}), 400
+            rep = _db.add_faq_reply(note_id, final_author, body, is_admin=admin_mode, db_path=DB_PATH)
+            if not rep:
+                return jsonify({"error": "not-found"}), 404
+            resp = jsonify({"ok": True, "reply": rep})
+            resp.headers["Cache-Control"] = "no-store"
+            return resp, 201
+
+        kind = payload.get("kind") if payload.get("kind") in _FAQ_KINDS else "question"
+        screen = payload.get("screen") if payload.get("screen") in _FAQ_SCREENS else ""
+        note = _db.create_faq_note(kind, screen, final_author, body, is_admin=admin_mode, db_path=DB_PATH)
+        resp = jsonify({"ok": True, "note": note})
+        resp.headers["Cache-Control"] = "no-store"
+        return resp, 201
+
+    if not _is_faq_admin():
+        return jsonify({"error": "forbidden"}), 403
+
+    if request.method == "PATCH":
+        payload = request.get_json(silent=True) or {}
+        try:
+            note_id = int(payload.get("id") or 0)
+        except (TypeError, ValueError):
+            return jsonify({"error": "bad-request"}), 400
+        if note_id <= 0 or not isinstance(payload.get("resolved"), bool):
+            return jsonify({"error": "bad-request"}), 400
+        updated = _db.set_faq_resolved(note_id, bool(payload["resolved"]), db_path=DB_PATH)
+        if not updated:
+            return jsonify({"error": "not-found"}), 404
+        resp = jsonify({"ok": True, "note": updated})
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    if request.method == "DELETE":
+        try:
+            note_id = int(request.args.get("id") or 0)
+            reply_id = int(request.args.get("reply_id") or 0)
+        except ValueError:
+            return jsonify({"error": "bad-request"}), 400
+        if note_id <= 0:
+            return jsonify({"error": "bad-request"}), 400
+        ok = _db.delete_faq_item(note_id, reply_id=reply_id or None, db_path=DB_PATH)
+        if not ok:
+            return jsonify({"error": "not-found"}), 404
+        resp = jsonify({"ok": True})
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
 
 
 # ── JSON APIs (both live server & static freeze.py compatible) ──────────────

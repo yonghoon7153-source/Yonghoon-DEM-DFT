@@ -36,6 +36,7 @@ ROUTES = {
     "/screener": "screener.html",
     "/comic": "comic.html",
     "/guide": "guide.html",
+    "/faq": "faq.html",
 }
 
 API_EXPORTS = (

@@ -1650,6 +1650,330 @@ table.stbl tbody td {
   color: var(--ink);
 }
 
+/* ── F&Q 상단 알림 단추 + 게시판 (battery Feedback + nihonchizu comments 패턴) ── */
+.faq-bell-btn {
+  position: relative;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.faq-bell-btn:hover { text-decoration: none; }
+.faq-bell-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 660;
+}
+.faq-bell-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--up);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.faq-bell-dot[hidden] { display: none; }
+
+.faq-compose { margin-bottom: 16px; }
+.faq-form { display: grid; gap: 10px; }
+.faq-form-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.faq-segmented {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 2px;
+  gap: 2px;
+}
+.faq-segmented button {
+  border: 0;
+  background: transparent;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: var(--fs-xs);
+  font-weight: 580;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background var(--t), color var(--t), box-shadow var(--t);
+}
+.faq-segmented button:hover { color: var(--ink); }
+.faq-segmented button.on {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 680;
+  box-shadow: var(--shadow-1);
+}
+.faq-inputs-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 260px;
+  justify-content: flex-end;
+}
+.faq-field {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  padding: 7px 10px;
+  transition: border-color var(--t), box-shadow var(--t), background var(--t);
+}
+.faq-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.faq-name { flex: 1 1 130px; min-width: 120px; max-width: 210px; }
+.faq-screen { flex: 1 1 145px; min-width: 135px; max-width: 210px; }
+.faq-textarea {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  line-height: 1.55;
+  font-size: var(--fs-sm);
+}
+.faq-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.faq-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.faq-foot-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.faq-foot-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.faq-shortcut-hint {
+  font-size: var(--fs-3xs);
+  color: var(--ink-3);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.faq-status { font-size: var(--fs-2xs); color: var(--ink-2); }
+.faq-status.err { color: var(--bad); font-weight: 600; }
+.faq-status.ok { color: var(--ok); font-weight: 600; }
+.faq-count { font-size: var(--fs-3xs); color: var(--ink-3); }
+
+.faq-list { display: grid; gap: 10px; }
+.faq-empty {
+  padding: 18px 12px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+}
+.faq-card {
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  transition: border-color var(--t);
+}
+.faq-card.resolved {
+  opacity: 0.72;
+  background: var(--surface-2);
+}
+.faq-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: var(--fs-3xs);
+  color: var(--ink-3);
+}
+.faq-kind-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.faq-kind-issue { background: var(--bad-soft); color: var(--bad); }
+.faq-kind-question { background: var(--accent-soft); color: var(--accent); }
+.faq-kind-idea { background: var(--ok-soft); color: var(--ok); }
+.faq-screen-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 560;
+}
+.faq-author { font-weight: 650; color: var(--ink); font-size: var(--fs-2xs); }
+.faq-admin-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 700;
+}
+.faq-resolved-meta { margin-left: auto; font-size: 11px; color: var(--ok); font-weight: 600; }
+
+.faq-body {
+  margin: 8px 0 4px;
+  font-size: var(--fs-sm);
+  line-height: 1.58;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.faq-body code, .faq-reply-body code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+}
+
+.faq-replies {
+  margin: 10px 0 0;
+  padding: 2px 0 2px 12px;
+  list-style: none;
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.faq-reply-item { font-size: var(--fs-xs); }
+.faq-reply-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.faq-reply-body {
+  margin: 3px 0 0;
+  color: var(--ink-2);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.faq-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-2);
+}
+.faq-reply-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 6px 9px;
+  font-size: var(--fs-xs);
+}
+.faq-sm-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: var(--fs-3xs);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--t), color var(--t), background var(--t);
+}
+.faq-sm-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--ink); background: var(--surface-2); }
+.faq-sm-btn:disabled { opacity: .5; cursor: default; }
+.faq-sm-btn.danger:hover:not(:disabled) { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.faq-link-del {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.faq-link-del:hover { color: var(--bad); text-decoration: underline; }
+
+.faq-static-list { display: grid; gap: 8px; }
+.faq-qa {
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  padding: 10px 14px;
+}
+.faq-qa summary {
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 640;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.faq-qa summary::-webkit-details-marker { display: none; }
+.faq-qa summary::after { content: "▾"; color: var(--ink-3); font-size: 12px; }
+.faq-qa[open] summary::after { content: "▴"; color: var(--accent); }
+.faq-qa p {
+  margin: 8px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.65;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+.faq-admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 4px;
+}
+.faq-admin-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--fs-3xs);
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.faq-admin-btn:hover { border-color: var(--accent); color: var(--ink); }
+.faq-admin-msg { font-size: var(--fs-3xs); color: var(--ink-3); }
+
 /* ── 모바일 하단 탭바 (토스앱 스타일) ── */
 .mobile-nav { display: none; }
 
@@ -1669,6 +1993,11 @@ table.stbl tbody td {
   .search-trigger { min-width: 0; padding: 0 10px; }
   .search-trigger span, .search-trigger .kbd { display: none; }
   .tt-label, .refresh-label { display: none; }
+  .faq-bell-btn { padding: 0 9px; font-size: 12px; gap: 4px; }
+  .faq-bell-btn .ic { display: none; }
+  .faq-shortcut-hint { display: none; }
+  .faq-inputs-inline { justify-content: stretch; }
+  .faq-name, .faq-screen { max-width: none; }
 
   .page { padding: 14px 12px 92px; }
   .page-title { font-size: 1.32rem; }
