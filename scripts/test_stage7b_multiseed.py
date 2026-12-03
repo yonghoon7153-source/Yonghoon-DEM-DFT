@@ -373,6 +373,137 @@ class TestStage7BMultiseed(unittest.TestCase):
             for p, raw in orig_bytes.items():
                 self.assertEqual(p.read_text(encoding="utf-8"), raw)
 
+    def test_r3d_w01_w02_w03_extra_rows_col_order_and_top_level_propagation(self) -> None:
+        """Round 3D R2-6B03 (3D-W01/W02/W03): trailing rows, permuted columns, non-int tokens, and top-level vgcf_bond_stats null propagation."""
+        import json
+        from unittest import mock
+        import carbon_peel_stage6b_fcr_sweep_run as s6b
+
+        def _dump(rows: list[tuple[int, int, int]], *, declared: int | None = None, cols: str = "index c_bprop[1] c_bprop[2] c_bprop[3]", perm: tuple[int, int, int, int] = (0, 1, 2, 3)) -> str:
+            n_decl = len(rows) if declared is None else declared
+            hdr = (
+                f"ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n{n_decl}\n"
+                f"ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\nITEM: ENTRIES {cols}\n"
+            )
+            body_lines = []
+            for i, (bt, a1, a2) in enumerate(rows, 1):
+                vals = [str(i), str(bt), str(a1), str(a2)]
+                body_lines.append(" ".join(vals[p] for p in perm) + "\n")
+            return hdr + "".join(body_lines)
+
+        r_init = [(1, 1, 2), (1, 2, 3), (1, 3, 4), (2, 1, 10)]
+        r_post = [(1, 1, 2), (1, 2, 3), (2, 1, 10)]
+
+        with tempfile.TemporaryDirectory(prefix="s6b_r3d_") as td:
+            tp = Path(td)
+
+            # 1) 3D-W01: declared 0 entries with 3 trailing rows MUST fail parse!
+            p_extra0 = tp / "extra0.dump"
+            p_extra0.write_text(_dump(r_post, declared=0), encoding="utf-8")
+            b, ok, rsn = s6b.try_parse_bond_dump(p_extra0)
+            self.assertIsNone(b)
+            self.assertFalse(ok)
+            self.assertEqual(rsn, "extra_trailing_rows_after_entries")
+
+            # Also declared 3 with 4 rows -> MUST fail parse!
+            p_extra1 = tp / "extra1.dump"
+            p_extra1.write_text(_dump(r_init, declared=3), encoding="utf-8")
+            b2, ok2, rsn2 = s6b.try_parse_bond_dump(p_extra1)
+            self.assertIsNone(b2)
+            self.assertFalse(ok2)
+            self.assertEqual(rsn2, "extra_trailing_rows_after_entries")
+
+            # 2) 3D-W02: permuted columns mapped by header name produce IDENTICAL bond set; non-int or missing header fails!
+            p_canon = tp / "canon.dump"
+            p_perm = tp / "perm.dump"
+            p_canon.write_text(_dump(r_init), encoding="utf-8")
+            p_perm.write_text(
+                _dump(r_init, cols="c_bprop[3] c_bprop[1] index c_bprop[2]", perm=(3, 1, 0, 2)),
+                encoding="utf-8",
+            )
+            bc, okc, _ = s6b.try_parse_bond_dump(p_canon)
+            bp, okp, _ = s6b.try_parse_bond_dump(p_perm)
+            self.assertTrue(okc and okp)
+            self.assertEqual(bc, bp)
+
+            p_float = tp / "float_tok.dump"
+            p_float.write_text(_dump(r_post).replace("1 1 1 2", "1 1.5 1 2"), encoding="utf-8")
+            self.assertFalse(s6b.try_parse_bond_dump(p_float)[1])
+
+            p_badhdr = tp / "badhdr.dump"
+            p_badhdr.write_text(_dump(r_post, cols="c1 c2 c3 c4"), encoding="utf-8")
+            self.assertFalse(s6b.try_parse_bond_dump(p_badhdr)[1])
+
+            # 3) 3D-W03: Fresh run_one_case() with valid 0-bond after_unload + marker nb=3 (mismatch!)
+            #    MUST propagate None to top-level vgcf_bond_stats.nbonds_vgcf_post_comp & nbonds_broken_comp (NEVER 4!)
+            #    AND 0-byte after_unload MUST NOT crash with TypeError(int - None)!
+            spec = s6b.build_stage6b_specs()[1]
+            for mode_name, unload_dump_txt in (("mismatch_zero", _dump([])), ("zero_byte", "")):
+                out_dir = tp / f"fresh_{mode_name}"
+                out_dir.mkdir(parents=True)
+
+                def _fake_lmp(cmd, cwd, capture_output, text):
+                    td_p = Path(cwd)
+                    (td_p / "bonds_init.dump").write_text(_dump(r_init), encoding="utf-8")
+                    (td_p / "bonds_after_form.dump").write_text(_dump(r_post), encoding="utf-8")
+                    (td_p / "bonds_after_oper.dump").write_text(_dump(r_post), encoding="utf-8")
+                    (td_p / "bonds_after_unload.dump").write_text(unload_dump_txt, encoding="utf-8")
+                    (td_p / "bonds_end_peel.dump").write_text(_dump(r_post), encoding="utf-8")
+                    (td_p / "pairs_peak_comp.dump").write_text("", encoding="utf-8")
+                    (td_p / "pairs_step0.dump").write_text("", encoding="utf-8")
+                    stdout = (
+                        "STATE_BONDS_INIT nb=4\n"
+                        "STATE_BONDS_AFTER_FORM nb=3\n"
+                        "STATE_BONDS_AFTER_OPER nb=3\n"
+                        "STATE_BONDS_AFTER_UNLOAD nb=3\n"
+                        "STATE_BONDS_END_PEEL nb=3\n"
+                    )
+                    return mock.Mock(returncode=0, stdout=stdout, stderr="")
+
+                fake_s5_res = {
+                    "case_id": spec["case_id"], "sigma_max_MPa": 0.2,
+                    "G_dem_J_m2": 0.008, "G_dem_grip_J_m2": 0.008,
+                    "break_location": "intralayer_AgC", "truncated": False,
+                }
+                with mock.patch.object(s6b.subprocess, "run", side_effect=_fake_lmp), \
+                     mock.patch.object(s6b, "compute_exact_contact_metrics", return_value={}), \
+                     mock.patch.object(s6b.s5, "postprocess_stage5", return_value=dict(fake_s5_res)):
+                    res = s6b.run_one_case(spec, "lmp_fake", out_dir, smoke_mode=False)
+
+                vstats = res["vgcf_bond_stats"]
+                self.assertEqual(vstats["nbonds_vgcf_init"], 4)
+                self.assertIsNone(vstats["nbonds_vgcf_post_comp"])
+                self.assertIsNone(vstats["nbonds_broken_comp"])
+                self.assertIsNone(vstats["nbonds_broken_peel"])
+                self.assertIsNone(res["bond_stage_type_audit"]["transitions"]["after_oper_to_after_unload"]["broken_total"])
+
+                # Reusing the saved receipt keeps top-level vgcf_bond_stats coherent (still None, not 4!)
+                reused = s6b.run_one_case(spec, "lmp_fake", out_dir, smoke_mode=False)
+                self.assertIsNone(reused["vgcf_bond_stats"]["nbonds_vgcf_post_comp"])
+                self.assertIsNone(reused["vgcf_bond_stats"]["nbonds_broken_comp"])
+
+            # 4) 3D-W03 reuse provenance separation: archived top-level 108 vs live disk 0+0 -> live=0/broken=4, archived=108!
+            r_out = tp / "reuse_top"
+            cid = "S6B_REUSE_TOP"
+            bdir = r_out / "bonds_raw" / cid
+            bdir.mkdir(parents=True)
+            (bdir / "bonds_init.dump").write_text(_dump(r_init), encoding="utf-8")
+            for st in s6b.STAGE_ORDER[1:]:
+                (bdir / f"bonds_{st}.dump").write_text(_dump([]), encoding="utf-8")
+            (bdir / "engine_state_markers.txt").write_text(
+                "STATE_BONDS_INIT nb=4\n" + "".join(f"STATE_BONDS_{st.upper()} nb=0\n" for st in s6b.STAGE_ORDER[1:]),
+                encoding="utf-8",
+            )
+            prev_rcpt = {
+                "case_id": cid,
+                "vgcf_bond_stats": {"nbonds_vgcf_init": 4, "nbonds_vgcf_post_comp": 108, "nbonds_broken_comp": 40},
+                "bond_stage_type_audit": {"stages": {"after_unload": {"total": 108}}, "transitions": {}},
+            }
+            der = s6b.normalize_stage6b_reused_receipt(prev_rcpt, r_out, cid)
+            self.assertEqual(der["vgcf_bond_stats"]["nbonds_vgcf_post_comp"], 0)
+            self.assertEqual(der["vgcf_bond_stats"]["nbonds_broken_comp"], 4)
+            self.assertEqual(der["archived_vgcf_bond_stats_verbatim"]["nbonds_vgcf_post_comp"], 108)
+
 
 if __name__ == "__main__":
     unittest.main()

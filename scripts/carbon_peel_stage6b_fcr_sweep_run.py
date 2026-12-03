@@ -364,11 +364,24 @@ label pull_done
 """
 
 
-def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, bool, str]:
-    """Strictly parse a LAMMPS local bond dump (index btype batom1 batom2).
+def _parse_strict_int_token(tok: str) -> int:
+    """Parse an exact base-10 integer token (rejecting floats like '1.5' or non-numeric garbage, 3D-W02)."""
+    s = tok.strip()
+    if not s:
+        raise ValueError("empty integer token")
+    return int(s)
 
-    Distinguishes a syntactically valid 0-bond dump (all required LAMMPS headers present and
-    NUMBER OF ENTRIES == 0) from missing, 0-byte, truncated, or malformed files (R2-6B03).
+
+def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, bool, str]:
+    """Strictly parse a single-snapshot LAMMPS local bond dump (index c_bprop[1] c_bprop[2] c_bprop[3]).
+
+    R2-6B03 / 3D-W01 / 3D-W02 fail-closed contract:
+      - Distinguishes a syntactically valid 0-bond dump (all required LAMMPS headers present,
+        NUMBER OF ENTRIES == 0, and ZERO trailing data rows) from missing, 0-byte, truncated,
+        overlong (trailing rows after NUMBER OF ENTRIES), or malformed files.
+      - Maps semantic bond columns by header name (c_bprop[1..3] or btype/batom1/batom2) in any
+        order, requires exact per-row column count matching the header, and parses type/IDs/index
+        as strict integers.
     Returns (bonds_set_or_None, parse_ok, reason_str).
     """
     if not path.is_file():
@@ -389,7 +402,7 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
     if idx + 1 >= n:
         return None, False, "missing_timestep_header"
     try:
-        int(lines[idx + 1].strip())
+        _parse_strict_int_token(lines[idx + 1])
     except ValueError:
         return None, False, "invalid_timestep_value"
     idx += 2
@@ -400,7 +413,7 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
     if idx + 1 >= n:
         return None, False, "missing_number_of_entries"
     try:
-        n_entries = int(lines[idx + 1].strip())
+        n_entries = _parse_strict_int_token(lines[idx + 1])
     except ValueError:
         return None, False, "invalid_number_of_entries"
     if n_entries < 0:
@@ -423,34 +436,51 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
             return None, False, "non_numeric_box_bounds"
     idx += 4
 
-    # Require ITEM: ENTRIES with >= 4 declared columns
+    # Require ITEM: ENTRIES with named semantic bond columns (3D-W02)
     while idx < n and not lines[idx].strip().startswith("ITEM: ENTRIES"):
         idx += 1
     if idx >= n:
         return None, False, "missing_entries_header"
     hdr_cols = lines[idx].strip().split()[2:]
-    if len(hdr_cols) < 4:
-        return None, False, "insufficient_entries_columns"
+    if len(hdr_cols) < 4 or len(set(hdr_cols)) != len(hdr_cols):
+        return None, False, "invalid_entries_columns"
+    if all(c in hdr_cols for c in ("c_bprop[1]", "c_bprop[2]", "c_bprop[3]")):
+        i_bt = hdr_cols.index("c_bprop[1]")
+        i_a1 = hdr_cols.index("c_bprop[2]")
+        i_a2 = hdr_cols.index("c_bprop[3]")
+    elif all(c in hdr_cols for c in ("btype", "batom1", "batom2")):
+        i_bt = hdr_cols.index("btype")
+        i_a1 = hdr_cols.index("batom1")
+        i_a2 = hdr_cols.index("batom2")
+    else:
+        return None, False, "missing_required_bond_column_names"
+    i_idx = hdr_cols.index("index") if "index" in hdr_cols else None
     idx += 1
 
-    # Require exact n_entries parseable rows (no truncation)
+    # Require exact n_entries parseable rows (no truncation AND no extra trailing rows, 3D-W01)
     if idx + n_entries > n:
         return None, False, "truncated_entries_rows"
     bonds: set[tuple[int, int, int]] = set()
     for _ in range(n_entries):
         parts = lines[idx].split()
         idx += 1
-        if len(parts) < 4:
+        if len(parts) != len(hdr_cols):
             return None, False, "malformed_entry_row"
         try:
-            bt = int(float(parts[1]))
-            a1 = int(float(parts[2]))
-            a2 = int(float(parts[3]))
+            if i_idx is not None:
+                _parse_strict_int_token(parts[i_idx])
+            bt = _parse_strict_int_token(parts[i_bt])
+            a1 = _parse_strict_int_token(parts[i_a1])
+            a2 = _parse_strict_int_token(parts[i_a2])
         except ValueError:
-            return None, False, "non_numeric_entry_row"
+            return None, False, "non_integer_entry_row"
         if a1 > a2:
             a1, a2 = a2, a1
         bonds.add((bt, a1, a2))
+
+    # 3D-W01: Reject any non-empty trailing rows after declared NUMBER OF ENTRIES (single-snapshot contract)
+    if any(ln.strip() for ln in lines[idx:]):
+        return None, False, "extra_trailing_rows_after_entries"
     return bonds, True, ("ok_zero_bonds" if n_entries == 0 else "ok")
 
 
@@ -542,13 +572,46 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
     return {"stages": counts, "transitions": transitions}
 
 
-def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: str) -> dict[str, Any]:
-    """Return a non-mutating derived copy of a reused receipt, recomputing audit strictly from disk artifacts (R2-6B03).
+def _verified_stage_total(stage_rec: dict[str, Any] | None) -> int | None:
+    """Return verified stage bond count iff dump parsed cleanly and did NOT mismatch engine marker (3D-W03)."""
+    if not isinstance(stage_rec, dict):
+        return None
+    if stage_rec.get("dump_parse_ok") is not True:
+        return None
+    if stage_rec.get("dump_matches_lammps") is False:
+        return None
+    tot = stage_rec.get("total")
+    return int(tot) if (isinstance(tot, int) and not isinstance(tot, bool)) else None
 
-    Preserves the verbatim archived receipt untouched on disk AND records its historical audit under
-    `archived_bond_stage_type_audit_verbatim`, while deriving the live `bond_stage_type_audit`
-    (stages, counts, types, transitions, match flags, and verification_scope) coherently from
-    the same raw `bonds_raw/<cid>/bonds_*.dump` and `engine_state_markers.txt` files on disk.
+
+def derive_vgcf_bond_stats_from_audit(bond_audit: dict[str, Any]) -> dict[str, int | None]:
+    """Derive top-level vgcf_bond_stats coherently from verified bond_stage_type_audit (3D-W03).
+
+    Propagates None whenever an endpoint dump failed parsing or mismatched the independent engine
+    marker (preventing both int-None TypeError crashes and false broken counts like 148 on mismatch).
+    """
+    st_c = bond_audit.get("stages", {}) if isinstance(bond_audit, dict) else {}
+    n_init = _verified_stage_total(st_c.get("init"))
+    n_post = _verified_stage_total(st_c.get("after_unload"))
+    n_end = _verified_stage_total(st_c.get("end_peel"))
+    brk_comp = max(0, n_init - n_post) if (n_init is not None and n_post is not None) else None
+    brk_peel = max(0, n_post - n_end) if (n_post is not None and n_end is not None) else None
+    return {
+        "nbonds_vgcf_init": n_init,
+        "nbonds_vgcf_post_comp": n_post,
+        "nbonds_vgcf_end": n_end,
+        "nbonds_broken_comp": brk_comp,
+        "nbonds_broken_peel": brk_peel,
+    }
+
+
+def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: str) -> dict[str, Any]:
+    """Return a non-mutating derived copy of a reused receipt, recomputing audit & top-level bond stats from disk (R2-6B03, 3D-W03).
+
+    Preserves the verbatim archived receipt untouched on disk AND records its historical audit &
+    top-level stats under `archived_bond_stage_type_audit_verbatim` / `archived_vgcf_bond_stats_verbatim`,
+    while deriving BOTH live `bond_stage_type_audit` and live `vgcf_bond_stats` coherently from
+    the raw `bonds_raw/<cid>/bonds_*.dump` and `engine_state_markers.txt` files on disk.
     """
     derived = json.loads(json.dumps(prev))
     bdir = out_dir / "bonds_raw" / cid
@@ -557,8 +620,12 @@ def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: s
 
     if "bond_stage_type_audit" in prev:
         derived["archived_bond_stage_type_audit_verbatim"] = json.loads(json.dumps(prev["bond_stage_type_audit"]))
-    derived["bond_stage_type_audit"] = analyze_bond_stages(bdir, raw_states)
-    derived["audit_schema_version"] = "r2_6b03_v3"
+    if "vgcf_bond_stats" in prev:
+        derived["archived_vgcf_bond_stats_verbatim"] = json.loads(json.dumps(prev["vgcf_bond_stats"]))
+    live_audit = analyze_bond_stages(bdir, raw_states)
+    derived["bond_stage_type_audit"] = live_audit
+    derived["vgcf_bond_stats"] = derive_vgcf_bond_stats_from_audit(live_audit)
+    derived["audit_schema_version"] = "r2_6b03_v4"
     derived["derived_on_reuse"] = True
     return derived
 
@@ -699,13 +766,7 @@ def run_one_case(spec: dict[str, Any], lmp_bin: str, out_dir: Path, smoke_mode: 
         states = s6.parse_states(proc.stdout)
         bond_audit = analyze_bond_stages(tdir, states)
         st_c = bond_audit["stages"]
-        bond_stats = {
-            "nbonds_vgcf_init": st_c["init"]["total"],
-            "nbonds_vgcf_post_comp": st_c["after_unload"]["total"],
-            "nbonds_vgcf_end": st_c["end_peel"]["total"],
-            "nbonds_broken_comp": max(0, st_c["init"]["total"] - st_c["after_unload"]["total"]),
-            "nbonds_broken_peel": max(0, st_c["after_unload"]["total"] - st_c["end_peel"]["total"]),
-        }
+        bond_stats = derive_vgcf_bond_stats_from_audit(bond_audit)
         exact_peak = compute_exact_contact_metrics(tdir / "pairs_peak_comp.dump", bed["A_app_um2"], ptbl)
         exact_step0 = compute_exact_contact_metrics(tdir / "pairs_step0.dump", bed["A_app_um2"], ptbl)
 
