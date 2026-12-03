@@ -215,6 +215,95 @@ class TestStage7BMultiseed(unittest.TestCase):
                     self.assertIsNone(st_d["lammps_bonds_var"])
                     self.assertIsNone(st_d["dump_matches_lammps"])
 
+    def test_r2_6b03_five_dump_cases_fresh_and_reuse_coherence(self) -> None:
+        """R2-6B03 Round 3C: verify all 5 dump states (valid, missing, 0-byte/truncated, mismatch, valid 0-bond) on fresh & reuse."""
+        import json
+        import carbon_peel_stage6b_fcr_sweep_run as s6b
+
+        def _valid_dump(n_bonds: int) -> str:
+            rows = [f"{i + 1} 1 {2 * i + 1} {2 * i + 2}" for i in range(n_bonds)]
+            body = ("\n".join(rows) + "\n") if rows else ""
+            return (
+                "ITEM: TIMESTEP\n0\n"
+                f"ITEM: NUMBER OF ENTRIES\n{n_bonds}\n"
+                "ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\n"
+                "ITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+                + body
+            )
+
+        # Case 1: valid normal dumps (init=4 -> after_form=3, broken=1)
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            (tdir / "bonds_init.dump").write_text(_valid_dump(4), encoding="utf-8")
+            for st in s6b.STAGE_ORDER[1:]:
+                (tdir / f"bonds_{st}.dump").write_text(_valid_dump(3), encoding="utf-8")
+            states_ok = {"STATE_BONDS_INIT": {"nb": 4.0}, **{f"STATE_BONDS_{st.upper()}": {"nb": 3.0} for st in s6b.STAGE_ORDER[1:]}}
+            aud1 = s6b.analyze_bond_stages(tdir, states_ok)
+            self.assertEqual(aud1["stages"]["after_form"]["total"], 3)
+            self.assertIs(aud1["stages"]["after_form"]["dump_matches_lammps"], True)
+            self.assertEqual(aud1["stages"]["after_form"]["verification_scope"], "independent_engine_marker_verified")
+            self.assertEqual(aud1["transitions"]["init_to_after_form"]["broken_total"], 1)
+
+            # Case 2: missing after_form file + marker nb=0 -> None / None / None
+            (tdir / "bonds_after_form.dump").unlink()
+            states_z = dict(states_ok, STATE_BONDS_AFTER_FORM={"nb": 0.0})
+            aud2 = s6b.analyze_bond_stages(tdir, states_z)
+            self.assertIsNone(aud2["stages"]["after_form"]["total"])
+            self.assertIsNone(aud2["stages"]["after_form"]["dump_matches_lammps"])
+            self.assertIsNone(aud2["transitions"]["init_to_after_form"]["broken_total"])
+
+            # Case 3: 0-byte or truncated before header + marker nb=0 -> MUST fail parse & leave transition None!
+            for bad_content in ("", "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n3\n"):
+                (tdir / "bonds_after_form.dump").write_text(bad_content, encoding="utf-8")
+                aud3 = s6b.analyze_bond_stages(tdir, states_z)
+                self.assertIs(aud3["stages"]["after_form"]["dump_parse_ok"], False)
+                self.assertIsNone(aud3["stages"]["after_form"]["total"])
+                self.assertIsNone(aud3["stages"]["after_form"]["dump_matches_lammps"])
+                self.assertEqual(aud3["stages"]["after_form"]["verification_scope"], "unverified_invalid_dump")
+                self.assertIsNone(aud3["transitions"]["init_to_after_form"]["broken_total"])
+
+            # Case 4a: 0-byte dump + marker nb=3 -> parse fails, transition None
+            (tdir / "bonds_after_form.dump").write_text("", encoding="utf-8")
+            aud4a = s6b.analyze_bond_stages(tdir, states_ok)
+            self.assertIsNone(aud4a["stages"]["after_form"]["total"])
+            self.assertIsNone(aud4a["transitions"]["init_to_after_form"]["broken_total"])
+
+            # Case 4b: valid 0-bond dump + marker nb=3 (mismatch!) -> dump_matches=False, mismatch scope, transition None!
+            (tdir / "bonds_after_form.dump").write_text(_valid_dump(0), encoding="utf-8")
+            aud4b = s6b.analyze_bond_stages(tdir, states_ok)
+            self.assertEqual(aud4b["stages"]["after_form"]["total"], 0)
+            self.assertIs(aud4b["stages"]["after_form"]["dump_matches_lammps"], False)
+            self.assertEqual(aud4b["stages"]["after_form"]["verification_scope"], "mismatch_dump_vs_engine_marker")
+            self.assertIsNone(aud4b["transitions"]["init_to_after_form"]["broken_total"])
+
+            # Case 5: syntactically valid 0-bond dump + marker nb=0 -> 0 / True / broken=4!
+            aud5 = s6b.analyze_bond_stages(tdir, states_z)
+            self.assertIs(aud5["stages"]["after_form"]["dump_parse_ok"], True)
+            self.assertEqual(aud5["stages"]["after_form"]["total"], 0)
+            self.assertIs(aud5["stages"]["after_form"]["dump_matches_lammps"], True)
+            self.assertEqual(aud5["stages"]["after_form"]["verification_scope"], "independent_engine_marker_verified")
+            self.assertEqual(aud5["transitions"]["init_to_after_form"]["broken_total"], 4)
+
+            # Reuse coherence: legacy archived total=108 MUST NOT coexist with live 0-bond dump_matches=True!
+            out_dir = Path(td) / "reuse_case"
+            cid = "S6B_TEST"
+            bdir = out_dir / "bonds_raw" / cid
+            bdir.mkdir(parents=True)
+            (bdir / "bonds_init.dump").write_text(_valid_dump(4), encoding="utf-8")
+            for st in s6b.STAGE_ORDER[1:]:
+                (bdir / f"bonds_{st}.dump").write_text(_valid_dump(0), encoding="utf-8")
+            marker_txt = "STATE_BONDS_INIT step=0 nb=4\n" + "".join(
+                f"STATE_BONDS_{st.upper()} step=1 nb=0\n" for st in s6b.STAGE_ORDER[1:]
+            )
+            (bdir / "engine_state_markers.txt").write_text(marker_txt, encoding="utf-8")
+            legacy = {"case_id": cid, "bond_stage_type_audit": {"stages": {"after_form": {"total": 108}}, "transitions": {}}}
+            derived = s6b.normalize_stage6b_reused_receipt(legacy, out_dir, cid)
+            # Live audit is 100% coherent (total=0, match=True, broken=4); archived 108 is separated!
+            self.assertEqual(derived["bond_stage_type_audit"]["stages"]["after_form"]["total"], 0)
+            self.assertIs(derived["bond_stage_type_audit"]["stages"]["after_form"]["dump_matches_lammps"], True)
+            self.assertEqual(derived["bond_stage_type_audit"]["transitions"]["init_to_after_form"]["broken_total"], 4)
+            self.assertEqual(derived["archived_bond_stage_type_audit_verbatim"]["stages"]["after_form"]["total"], 108)
+
     def test_r2_b101_all_nonpilot_paths_and_legacy_cache_replay_tagged(self) -> None:
         """R2-B101: general CLI (0.05/0.025) & 18-pack MUST enforce exploratory tags on fresh & cached paths."""
         import json
