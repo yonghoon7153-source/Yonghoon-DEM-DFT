@@ -120,6 +120,13 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             )
             x, se_ids, volume = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
             ar_end, dmin_end = c2b._grain_minor_and_ar(x, se_ids, volume, contract["n_se_disks"], contract["d_se"])
+            cl_ar_end = float(c2b.pilot.compute_shape_metrics(x, volume, contract["d_se"])["aspect_ratio"])
+            cov_end, _ = c2b.pilot.compute_conformal_arc_deg(x, contract["am_center"], contract["r_am"], contract["grid"])
+            cutoff = contract["r_am"] + 1.5 / float(contract["grid"])
+            nt_end = sum(
+                1 for b in range(contract["n_se_disks"])
+                if np.any(np.sqrt((x[se_ids == b, 0] - contract["am_center"][0]) ** 2 + (x[se_ids == b, 1] - contract["am_center"][1]) ** 2) <= cutoff)
+            )
             trace_bytes = b"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.42\n"
             (arm_dir / "trace.csv").write_bytes(trace_bytes)
             t_sha = hashlib.sha256(trace_bytes).hexdigest()
@@ -153,12 +160,13 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 "min_blade_n_over_sy": 0.0,
                 "min_am_n_over_sy": 0.0,
                 "peak_p_blade_over_sy": 0.42,
+                "cluster_ar_final": cl_ar_end,
                 "mean_grain_ar_final": ar_end,
                 "mean_d_minor_final": round(dmin_end, 6),
                 "flat_pct_vs_init_discrete": 0.0,
-                "theta_cov_at_max_load_deg": 20.0,
-                "theta_cov_final_deg": 18.0,
-                "n_se_touch_final": 0,
+                "theta_cov_at_max_load_deg": cov_end,
+                "theta_cov_final_deg": cov_end,
+                "n_se_touch_final": int(nt_end),
                 "elapsed_s": 0.01,
                 "trace_sha256": t_sha,
             }
@@ -282,6 +290,13 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             )
             x, se_ids, volume = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
             ar_end, dmin_end = c2b._grain_minor_and_ar(x, se_ids, volume, contract["n_se_disks"], contract["d_se"])
+            cl_ar_end = float(c2b.pilot.compute_shape_metrics(x, volume, contract["d_se"])["aspect_ratio"])
+            cov_end, _ = c2b.pilot.compute_conformal_arc_deg(x, contract["am_center"], contract["r_am"], contract["grid"])
+            cutoff = contract["r_am"] + 1.5 / float(contract["grid"])
+            nt_end = sum(
+                1 for b in range(contract["n_se_disks"])
+                if np.any(np.sqrt((x[se_ids == b, 0] - contract["am_center"][0]) ** 2 + (x[se_ids == b, 1] - contract["am_center"][1]) ** 2) <= cutoff)
+            )
             trace_bytes = b"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.25\n"
             (arm_dir / "trace.csv").write_bytes(trace_bytes)
             t_sha = hashlib.sha256(trace_bytes).hexdigest()
@@ -315,9 +330,10 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 "min_blade_n_over_sy": 0.0,
                 "min_am_n_over_sy": 0.0,
                 "peak_p_blade_over_sy": 0.25,
-                "theta_cov_at_max_load_deg": 20.0,
-                "theta_cov_final_deg": 18.0,
-                "n_se_touch_final": 0,
+                "cluster_ar_final": cl_ar_end,
+                "theta_cov_at_max_load_deg": cov_end,
+                "theta_cov_final_deg": cov_end,
+                "n_se_touch_final": int(nt_end),
                 "mean_grain_ar_final": ar_end,
                 "mean_d_minor_final": round(dmin_end, 6),
                 "flat_pct_vs_init_discrete": 0.0,
@@ -389,7 +405,7 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 self.assertIs(repaired["physics_result"], False)
                 self.assertIs(repaired["stage3_go"], False)
                 self.assertAlmostEqual(repaired["arms"][first_id]["mean_grain_ar_final"], 1.0, delta=0.05)
-                self.assertEqual(repaired["arms"][first_id]["n_se_touch_final"], 0)
+                self.assertEqual(repaired["arms"][first_id]["n_se_touch_final"], 2)
 
             # --- Case 2: RUN_ALL partial + corrupt arms & corrupt summary called TWICE ---
             out_mixed = Path(td) / "run_all_mixed"
@@ -479,6 +495,123 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             self.assertAlmostEqual(r0["peak_p_blade_over_sy"], r1["peak_p_blade_over_sy"], places=12)
             self.assertAlmostEqual(r0["mean_grain_ar_final"], r1["mean_grain_ar_final"], places=12)
             self.assertAlmostEqual(r0["flat_pct_vs_init_discrete"], r1["flat_pct_vs_init_discrete"], places=12)
+
+    def test_r3c_c02_c04_type_equality_and_pre_rename_recovery(self) -> None:
+        """Round 3C counterexamples: R2-C02 rigid translation, 3B-C04 equal-sum phase split, 3C-C01a JSON types, 3C-C03a pre-rename recovery."""
+        import hashlib
+        import json
+
+        eng = cl.load_engine(REPO)
+        with tempfile.TemporaryDirectory(prefix="ct2b_r3c_") as td:
+            tp = Path(td)
+            # 1) R2-C02: rigid y+0.020 translation on legacy receipt (no final_state_sha256) preserves AR/d_minor
+            #    but shifts n_se_touch_final and theta_cov_final_deg -> MUST REJECT!
+            arm_dir = tp / "CLUST7_F_NORM_MU00_S202"
+            c_norm = c2b._expected_arm_contract(
+                contact="F", pinch_frac=0.40, shear_over_d=0.0, mu=0.0, seed=202, cells=12, x_shift_cells=0, engine=eng
+            )
+            self.assertEqual(c_norm["n_pinch"], 4616)
+            self.assertEqual(c_norm["n_shear"], 0)
+            self.assertEqual(c_norm["n_rel"], 3818)
+            self.assertEqual(c_norm["planned_steps"], 8434)
+
+            x0, se_ids, vol0 = cl.seed_cluster_disks(c_norm["se_centers0"], c_norm["r_se"], c_norm["grid"])
+            ar_end, dmin_end = c2b._grain_minor_and_ar(x0, se_ids, vol0, c_norm["n_se_disks"], c_norm["d_se"])
+            cl_ar_end = float(c2b.pilot.compute_shape_metrics(x0, vol0, c_norm["d_se"])["aspect_ratio"])
+            cov_end, _ = c2b.pilot.compute_conformal_arc_deg(x0, c_norm["am_center"], c_norm["r_am"], c_norm["grid"])
+            cutoff = c_norm["r_am"] + 1.5 / float(c_norm["grid"])
+            nt_end = sum(
+                1 for b in range(c_norm["n_se_disks"])
+                if np.any(np.sqrt((x0[se_ids == b, 0] - c_norm["am_center"][0]) ** 2 + (x0[se_ids == b, 1] - c_norm["am_center"][1]) ** 2) <= cutoff)
+            )
+            self.assertGreater(nt_end, 0)
+            self.assertGreater(cov_end, 10.0)
+
+            def _build_trace(n_p: int, n_r: int) -> bytes:
+                lines = ["step,phase"]
+                lines.append("0,INITIAL")
+                for s in range(1, n_p + 1):
+                    lines.append(f"{s},PINCH")
+                for s in range(n_p + 1, n_p + n_r + 1):
+                    lines.append(f"{s},RELEASE")
+                return ("\n".join(lines) + "\n").encode("ascii")
+
+            def _write_arm(d: Path, *, trace_bytes: bytes, se_x_arr: np.ndarray, pinch_travel: float, legacy: bool = True) -> None:
+                d.mkdir(parents=True, exist_ok=True)
+                (d / "trace.csv").write_bytes(trace_bytes)
+                t_sha = hashlib.sha256(trace_bytes).hexdigest()
+                npz_p = d / "final_state.npz"
+                np.savez_compressed(
+                    npz_p, se_x=se_x_arr, se_ids=se_ids, se_vol=vol0,
+                    se_centers0=c_norm["se_centers0"], am_x=c_norm["am_center"], am_r=np.array([c_norm["r_am"]]),
+                )
+                res = {
+                    "label": c2b.LABEL, "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                    "registration": c2b.REGISTRATION, "arm_id": "CLUST7_F_NORM_MU00_S202", "contact": "F",
+                    "seed": 202, "mu": 0.0, "cells": 12, "grid": c_norm["grid"], "dt": c_norm["dt_expected"],
+                    "pinch_frac": 0.40, "shear_over_d": 0.0,
+                    "pinch_travel_actual": pinch_travel, "shear_travel_actual": 0.0,
+                    "n_se_disks": c_norm["n_se_disks"], "n_se_points": c_norm["n_se_points"],
+                    "status": "COMPLETE", "steps_done": 8434, "dup_steps": 0, "nonfinite_count": 0,
+                    "cluster_ar_final": cl_ar_end, "mean_grain_ar_final": ar_end,
+                    "mean_d_minor_final": round(dmin_end, 6), "theta_cov_final_deg": cov_end,
+                    "n_se_touch_final": int(nt_end), "trace_sha256": t_sha,
+                }
+                rb = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+                (d / "result.json").write_bytes(rb)
+                rcpt = {"trace_sha256": t_sha, "result_sha256": hashlib.sha256(rb).hexdigest(), "rows": 8435}
+                if not legacy:
+                    rcpt["arm_id"] = "CLUST7_F_NORM_MU00_S202"
+                    rcpt["final_state_sha256"] = hashlib.sha256(npz_p.read_bytes()).hexdigest()
+                (d / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
+
+            tr_valid = _build_trace(4616, 3818)
+            _write_arm(arm_dir, trace_bytes=tr_valid, se_x_arr=x0, pinch_travel=c_norm["pinch_travel_actual"], legacy=True)
+            self.assertIsNotNone(c2b._try_load_verified_arm(arm_dir, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # Shift se_x y += 0.020 (AR & d_minor unchanged, contact 2->0 & arc 30+ -> 0) -> MUST REJECT!
+            x_shift = x0.copy()
+            x_shift[:, 1] += 0.020
+            _write_arm(arm_dir, trace_bytes=tr_valid, se_x_arr=x_shift, pinch_travel=c_norm["pinch_travel_actual"], legacy=True)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 2) 3B-C04: Equal total steps 8434 (4217 PINCH + 4217 RELEASE) -> MUST REJECT (even if pinch_travel forged)!
+            tr_split = _build_trace(4217, 4217)
+            _write_arm(arm_dir, trace_bytes=tr_split, se_x_arr=x0, pinch_travel=c_norm["pinch_travel_actual"], legacy=False)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+            # Also wrong pinch_travel with valid trace -> REJECT!
+            _write_arm(arm_dir, trace_bytes=tr_valid, se_x_arr=x0, pinch_travel=0.066752, legacy=False)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 3) 3C-C01a: Strict JSON type check rejects False->0 and 1->True in summary JSON!
+            sp = tp / "sum.json"
+            exp = {"physics_result": False, "n_se_touch_final": 1, "arms": {"A": {"n_se_touch_final": 0}}}
+            sp.write_text(json.dumps(exp), encoding="utf-8")
+            self.assertTrue(c2b._summary_matches_expected(sp, exp))
+            sp.write_text(json.dumps({"physics_result": 0, "n_se_touch_final": 1, "arms": {"A": {"n_se_touch_final": 0}}}), encoding="utf-8")
+            self.assertFalse(c2b._summary_matches_expected(sp, exp))
+            sp.write_text(json.dumps({"physics_result": False, "n_se_touch_final": True, "arms": {"A": {"n_se_touch_final": False}}}), encoding="utf-8")
+            self.assertFalse(c2b._summary_matches_expected(sp, exp))
+
+            # 4) 3C-C03a: Crash right BEFORE first rename (corrupted dst exists + valid .staging exists) -> recovers staging cleanly!
+            dst_corrupt = tp / "CLUST7_F_NORM_MU00_S202_REC"
+            dst_corrupt.mkdir()
+            (dst_corrupt / "result.json").write_text("corrupt", encoding="utf-8")
+            stg_ok = tp / ".CLUST7_F_NORM_MU00_S202_REC.staging.12345"
+            _write_arm(stg_ok, trace_bytes=tr_valid, se_x_arr=x0, pinch_travel=c_norm["pinch_travel_actual"], legacy=False)
+            # Fix arm_id inside staged arm to match dst_corrupt name
+            res_s = json.loads((stg_ok / "result.json").read_text(encoding="utf-8"))
+            res_s["arm_id"] = "CLUST7_F_NORM_MU00_S202_REC"
+            rb_s = (json.dumps(res_s, indent=2) + "\n").encode("utf-8")
+            (stg_ok / "result.json").write_bytes(rb_s)
+            rc_s = json.loads((stg_ok / "receipt.json").read_text(encoding="utf-8"))
+            rc_s["arm_id"] = "CLUST7_F_NORM_MU00_S202_REC"
+            rc_s["result_sha256"] = hashlib.sha256(rb_s).hexdigest()
+            (stg_ok / "receipt.json").write_text(json.dumps(rc_s, indent=2) + "\n", encoding="utf-8")
+
+            c2b._recover_interrupted_publish(dst_corrupt, "CLUST7_F_NORM_MU00_S202_REC", contract=c_norm)
+            self.assertFalse(stg_ok.exists())
+            self.assertIsNotNone(c2b._try_load_verified_arm(dst_corrupt, "CLUST7_F_NORM_MU00_S202_REC", contract=c_norm))
 
 
 if __name__ == "__main__":

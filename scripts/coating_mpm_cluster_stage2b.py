@@ -64,6 +64,11 @@ def _expected_arm_contract(
     u_rel = 0.35 * h_clust0
     dt_expected: float | None = None
     planned_steps: int | None = None
+    n_pinch: int | None = None
+    n_shear: int | None = None
+    n_rel: int | None = None
+    pinch_travel_actual: float | None = None
+    shear_travel_actual: float | None = None
     if engine is not None:
         mat = engine.solver.model
         dt_expected = float(engine.u6b.step_size(type("S", (), {"DIAMETER": d_se, "model": mat})(), int(cells)))
@@ -78,6 +83,8 @@ def _expected_arm_contract(
             n_shear = int(n_steps_override) if u_shear > 0.0 else 0
             n_rel = int(n_steps_override)
         planned_steps = n_pinch + n_shear + n_rel
+        pinch_travel_actual = round(n_pinch * v_p * dt_expected, 6)
+        shear_travel_actual = round(n_shear * v_p * dt_expected, 6)
     return {
         "contact": contact,
         "pinch_frac": float(pinch_frac),
@@ -96,8 +103,98 @@ def _expected_arm_contract(
         "am_center": am_center,
         "se_centers0": se_centers,
         "dt_expected": dt_expected,
+        "n_pinch": n_pinch,
+        "n_shear": n_shear,
+        "n_rel": n_rel,
         "planned_steps": planned_steps,
+        "pinch_travel_actual": pinch_travel_actual,
+        "shear_travel_actual": shear_travel_actual,
+        "has_step_override": n_steps_override is not None,
     }
+
+
+def _strict_json_equal(a: Any, b: Any) -> bool:
+    """Strict JSON value & type equality preventing Python bool==int coercion (3C-C01a)."""
+    if type(a) is bool or type(b) is bool:
+        return type(a) is type(b) and a == b
+    if isinstance(a, dict) and isinstance(b, dict):
+        if a.keys() != b.keys():
+            return False
+        return all(_strict_json_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return False
+        return all(_strict_json_equal(x, y) for x, y in zip(a, b))
+    if type(a) is not type(b):
+        return False
+    return a == b
+
+
+def _verify_trace_phase_schedule(
+    trace_path: Path,
+    *,
+    steps_done: int,
+    status: str,
+    contract: dict[str, Any] | None,
+    domain_exit: dict[str, Any] | None = None,
+) -> bool:
+    """Verify contiguous step numbering and exact per-phase PINCH/SHEAR/RELEASE step schedule (3B-C04)."""
+    try:
+        with trace_path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            if not header or "step" not in header or "phase" not in header:
+                return False
+            i_step = header.index("step")
+            i_phase = header.index("phase")
+
+            has_sched = (
+                contract is not None
+                and contract.get("n_pinch") is not None
+                and contract.get("n_shear") is not None
+                and contract.get("n_rel") is not None
+            )
+            n_pinch = int(contract["n_pinch"]) if has_sched else 0
+            n_shear = int(contract["n_shear"]) if has_sched else 0
+            n_rel = int(contract["n_rel"]) if has_sched else 0
+
+            def _expected_phase(step_idx: int) -> str | None:
+                if step_idx == 0:
+                    return "INITIAL"
+                if step_idx <= n_pinch:
+                    return "PINCH"
+                if step_idx <= n_pinch + n_shear:
+                    return "SHEAR"
+                if step_idx <= n_pinch + n_shear + n_rel:
+                    return "RELEASE"
+                return None
+
+            row_count = 0
+            for expected_step, row in enumerate(reader):
+                if len(row) <= max(i_step, i_phase):
+                    return False
+                if int(row[i_step]) != expected_step:
+                    return False
+                ph = row[i_phase]
+                if expected_step == 0:
+                    if ph != "INITIAL":
+                        return False
+                elif has_sched:
+                    if ph != _expected_phase(expected_step):
+                        return False
+                row_count += 1
+
+            if row_count != steps_done + 1:
+                return False
+            if has_sched and status != "COMPLETE":
+                exp_exit_phase = _expected_phase(steps_done + 1)
+                if exp_exit_phase is None or status != f"DOMAIN_EXIT_{exp_exit_phase}":
+                    return False
+                if isinstance(domain_exit, dict) and domain_exit.get("exit_phase") != exp_exit_phase:
+                    return False
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
 
 
 def _verify_final_state_npz(
@@ -107,7 +204,7 @@ def _verify_final_state_npz(
     contract: dict[str, Any] | None = None,
     prev_res: dict[str, Any] | None = None,
 ) -> bool:
-    """Verify final_state.npz exists, matches sha256 (if present), and satisfies shape/ID/volume/seed/endpoint contracts (R2-C02)."""
+    """Verify final_state.npz exists, matches sha256 (if present), and satisfies shape/ID/volume/seed/endpoint/contact contracts (R2-C02)."""
     try:
         if not npz_path.is_file() or npz_path.stat().st_size <= 0:
             return False
@@ -157,8 +254,9 @@ def _verify_final_state_npz(
             if prev_res is not None:
                 if int(prev_res.get("n_se_disks", -1)) != n_disks or int(prev_res.get("n_se_points", -1)) != n_pts:
                     return False
-                # Re-verify endpoint grain shape metrics against final_state.npz (blocks same-seed cross-arm NPZ swap!)
+                # Re-verify endpoint grain shape AND position-dependent contact count/conformal arc against final_state.npz (R2-C02)
                 d_se = contract["d_se"] if contract is not None else 0.06
+                grid_eff = int(contract["grid"]) if contract is not None else int(prev_res.get("grid", 200))
                 ar_npz, dmin_npz = _grain_minor_and_ar(se_x, se_ids, se_vol, n_disks, d_se)
                 if "mean_grain_ar_final" in prev_res and not math.isclose(
                     ar_npz, float(prev_res["mean_grain_ar_final"]), rel_tol=1e-6, abs_tol=1e-6
@@ -166,6 +264,27 @@ def _verify_final_state_npz(
                     return False
                 if "mean_d_minor_final" in prev_res and abs(round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])) > 2e-6:
                     return False
+                if "cluster_ar_final" in prev_res:
+                    cl_ar_npz = float(pilot.compute_shape_metrics(se_x, se_vol, d_se)["aspect_ratio"])
+                    if not math.isclose(cl_ar_npz, float(prev_res["cluster_ar_final"]), rel_tol=1e-6, abs_tol=1e-6):
+                        return False
+                if "n_se_touch_final" in prev_res:
+                    raw_nt = prev_res["n_se_touch_final"]
+                    if isinstance(raw_nt, bool) or not isinstance(raw_nt, int):
+                        return False
+                    cutoff = float(am_r[0]) + 1.5 / float(grid_eff)
+                    n_touch_npz = 0
+                    for b in range(n_disks):
+                        xb = se_x[se_ids == b]
+                        d_b = np.sqrt((xb[:, 0] - float(am_x[0])) ** 2 + (xb[:, 1] - float(am_x[1])) ** 2)
+                        if np.any(d_b <= cutoff):
+                            n_touch_npz += 1
+                    if n_touch_npz != raw_nt:
+                        return False
+                if "theta_cov_final_deg" in prev_res:
+                    cov_deg_npz, _ = pilot.compute_conformal_arc_deg(se_x, am_x, float(am_r[0]), grid_eff)
+                    if not math.isclose(cov_deg_npz, float(prev_res["theta_cov_final_deg"]), rel_tol=1e-6, abs_tol=1e-5):
+                        return False
         return True
     except (OSError, ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile):
         return False
@@ -177,7 +296,7 @@ def _try_load_verified_arm(
     *,
     contract: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Return verified cached arm result dict iff trace, result, receipt, parameter contract, and final_state.npz all pass."""
+    """Return verified cached arm result dict iff trace, result, receipt, per-phase schedule, parameter contract, and final_state.npz all pass."""
     res_path = out / "result.json"
     rcpt_path = out / "receipt.json"
     trace_path = out / "trace.csv"
@@ -209,7 +328,7 @@ def _try_load_verified_arm(
         ):
             return None
 
-        # 3B-C04: Verify requested reproduction parameters & step budget match cached arm
+        # 3B-C04: Verify requested reproduction parameters, per-phase travels, & exact trace phase schedule
         steps_done = prev_res.get("steps_done")
         if not isinstance(steps_done, int) or isinstance(steps_done, bool) or steps_done <= 0:
             return None
@@ -230,6 +349,12 @@ def _try_load_verified_arm(
                 float(prev_res.get("dt", -1.0)), contract["dt_expected"], rel_tol=1e-9, abs_tol=1e-12
             ):
                 return None
+            if contract["pinch_travel_actual"] is not None and "pinch_travel_actual" in prev_res:
+                if not math.isclose(float(prev_res["pinch_travel_actual"]), contract["pinch_travel_actual"], abs_tol=2e-6):
+                    return None
+            if contract["shear_travel_actual"] is not None and "shear_travel_actual" in prev_res:
+                if not math.isclose(float(prev_res["shear_travel_actual"]), contract["shear_travel_actual"], abs_tol=2e-6):
+                    return None
             if contract["planned_steps"] is not None:
                 if status == "COMPLETE":
                     if steps_done != contract["planned_steps"]:
@@ -242,6 +367,15 @@ def _try_load_verified_arm(
                         and de.get("exit_step") == steps_done + 1
                     ):
                         return None
+
+        if not _verify_trace_phase_schedule(
+            trace_path,
+            steps_done=steps_done,
+            status=status,
+            contract=contract,
+            domain_exit=prev_res.get("domain_exit"),
+        ):
+            return None
 
         if not _verify_final_state_npz(
             npz_path, prev_rcpt.get("final_state_sha256"), contract=contract, prev_res=prev_res
@@ -258,7 +392,7 @@ def _recover_interrupted_publish(
     *,
     contract: dict[str, Any] | None = None,
 ) -> None:
-    """Recover from a crash between the two publish renames and clean up orphan .staging/.stale dirs (3B-C03)."""
+    """Recover from a crash before OR between publish renames and clean up orphan .staging/.stale dirs (3B-C03, 3C-C03a)."""
     parent = out.parent
     if not parent.is_dir():
         return
@@ -272,10 +406,11 @@ def _recover_interrupted_publish(
         key=lambda p: p.stat().st_mtime_ns,
         reverse=True,
     )
-    if not out.exists():
+    out_valid = out.exists() and (_try_load_verified_arm(out, arm_id, contract=contract) is not None)
+    if not out_valid:
         for cand in staging_dirs + stale_dirs:
             if _try_load_verified_arm(cand, arm_id, contract=contract) is not None:
-                os.rename(cand, out)
+                _publish_staged_dir(cand, out)
                 break
     for orphan in staging_dirs + stale_dirs:
         if orphan.exists():
@@ -323,7 +458,7 @@ def _summary_matches_expected(
     *,
     volatile_keys: tuple[str, ...] = (),
 ) -> bool:
-    """Exact deep equality check of existing summary JSON against reconstructed summary, excluding explicit volatile keys (R2-C01)."""
+    """Strict type-aware deep equality check of existing summary JSON against reconstructed summary (R2-C01, 3C-C01a)."""
     if not summary_path.is_file():
         return False
     try:
@@ -332,7 +467,7 @@ def _summary_matches_expected(
             return False
         prev_cmp = {k: v for k, v in prev.items() if k not in volatile_keys}
         exp_cmp = {k: v for k, v in expected.items() if k not in volatile_keys}
-        return prev_cmp == exp_cmp
+        return _strict_json_equal(prev_cmp, exp_cmp)
     except (OSError, ValueError, TypeError):
         return False
 
