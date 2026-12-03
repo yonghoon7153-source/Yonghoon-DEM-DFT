@@ -1,0 +1,144 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / PRE_CODEX_PHASE1",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "test": "U9_3D_CONTACT_GPU",
+  "arch": "cuda",
+  "status": "U9_3D_CONTACT_PASS",
+  "node_cases": {
+    "2body_approach_mu0": {
+      "name": "2body_approach_mu0",
+      "n_act_gpu": 2,
+      "n_act_ref": 2,
+      "dp_norm": 3.3848931306033165e-08,
+      "dke": -1.469999994635581,
+      "max_diff_vs_numpy": 4.768371575369912e-08,
+      "v_gpu_active": {
+        "0": [
+          0.8,
+          0.8,
+          -0.4
+        ],
+        "3": [
+          0.8,
+          -0.2,
+          0.5
+        ]
+      }
+    },
+    "2body_separating_nonstick": {
+      "name": "2body_separating_nonstick",
+      "n_act_gpu": 2,
+      "n_act_ref": 2,
+      "dp_norm": 5.432285711994597e-08,
+      "dke": 6.690621523475215e-08,
+      "max_diff_vs_numpy": 4.768371586472142e-08,
+      "v_gpu_active": {
+        "0": [
+          -1.0,
+          0.5,
+          0.3
+        ],
+        "3": [
+          1.2,
+          -0.4,
+          0.1
+        ]
+      },
+      "max_vel_change": 0.0
+    },
+    "2body_coulomb_stick": {
+      "name": "2body_coulomb_stick",
+      "n_act_gpu": 2,
+      "n_act_ref": 2,
+      "dp_norm": 1.3328003749250112e-08,
+      "dke": -1.0624999970197677,
+      "max_diff_vs_numpy": 5.960464483090178e-09,
+      "v_gpu_active": {
+        "1": [
+          0.0,
+          0.15,
+          0.2
+        ],
+        "4": [
+          0.0,
+          0.15,
+          0.2
+        ]
+      }
+    },
+    "2body_coulomb_slip": {
+      "name": "2body_coulomb_slip",
+      "n_act_gpu": 2,
+      "n_act_ref": 2,
+      "dp_norm": 8.024520891251901e-08,
+      "dke": -1.4374999567866298,
+      "max_diff_vs_numpy": 7.152557368605983e-08,
+      "v_gpu_active": {
+        "1": [
+          0.0,
+          1.05,
+          1.4
+        ],
+        "4": [
+          0.0,
+          0.15,
+          0.2
+        ]
+      }
+    },
+    "3body_overlap_mu25": {
+      "name": "3body_overlap_mu25",
+      "n_act_gpu": 3,
+      "n_act_ref": 3,
+      "dp_norm": 9.03864751989549e-08,
+      "dke": -2.363780248279639,
+      "max_diff_vs_numpy": 8.699034866055388e-08,
+      "v_gpu_active": {
+        "0": [
+          -0.073569,
+          0.189903,
+          -0.052186
+        ],
+        "2": [
+          0.253005,
+          -0.116933,
+          0.12368
+        ],
+        "5": [
+          0.278674,
+          -0.133961,
+          0.0773
+        ]
+      }
+    }
+  },
+  "two_sphere_p2g": {
+    "n_overlap_nodes": 43,
+    "n_midplane_nodes": 25,
+    "min_grid_mass": 0.0,
+    "mass_rel_err": 1e-07,
+    "mean_normal_x": 0.908872,
+    "min_normal_x": 0.72372,
+    "midplane_min_normal_x": 1.0,
+    "max_closing_after_approach": 0.0,
+    "max_vel_err_separating": 1e-07
+  },
+  "periodic_seam_x0_p2g": {
+    "n_overlap_nodes": 43,
+    "n_midplane_nodes": 25,
+    "min_grid_mass": 0.0,
+    "mass_rel_err": 1e-07,
+    "mean_normal_x": 0.908872,
+    "min_normal_x": 0.72372,
+    "midplane_min_normal_x": 1.0,
+    "max_closing_after_approach": 0.0,
+    "max_vel_err_separating": 1e-07
+  },
+  "gpu_mem": {
+    "total_mb": 24576,
+    "used_mb": 392,
+    "free_mb": 23744
+  }
+}
