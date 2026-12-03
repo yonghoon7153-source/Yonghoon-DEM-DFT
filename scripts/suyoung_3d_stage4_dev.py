@@ -1578,6 +1578,7 @@ def run_taichi_3d_load_unload(
     p_bot_ul_end = 0.0
     detached = False
     detach_step = None
+    recontact_after_detach = False
     if not aborted_nonfinite and bool(auto_detach):
         ul_frames_cap = max(1, int(math.ceil(max_unload_steps / sub_n)))
         consec_zero = 0
@@ -1586,8 +1587,10 @@ def run_taichi_3d_load_unload(
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
             for _ in range(sub_n):
-                z_lid = min(z_lid_init + 5.0 * dx, z_lid + v_wall * dt)
-                substep_and_tally(z_lid, +v_wall, 1)
+                z_next = min(z_lid_init + 5.0 * dx, z_lid + v_wall * dt)
+                v_plate_eff = (z_next - z_lid) / dt
+                z_lid = z_next
+                substep_and_tally(z_lid, v_plate_eff, 1)
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
@@ -1610,14 +1613,22 @@ def run_taichi_3d_load_unload(
                     extra_frames_rem = max(1, int(math.ceil(detach_extra_steps / sub_n)))
                     just_detached = True
             else:
-                extra_frames_rem -= 1
+                if p_top_ul_end > float(detach_threshold_gpa):
+                    recontact_after_detach = True
+                    detached = False
+                    consec_zero = 0
+                    extra_frames_rem = 0
+                else:
+                    extra_frames_rem -= 1
             if fr == 1 or fr % int(trace_every_frames) == 0 or just_detached or (detached and extra_frames_rem <= 0) or fr == ul_frames_cap:
                 trace.append(dict(
                     phase="unload_detach" if just_detached else "unload",
                     step=steps_load_done + steps_hold_done + steps_unload_done,
+                    t_phys=round((steps_load_done + steps_hold_done + steps_unload_done) * dt, 6),
                     z_lid_um=round((z_lid - dx) * lx_um, 4),
                     porosity=round(1.0 - solid_vol_box / (box_area * max(z_lid - dx, dx)), 5),
                     p_top_gpa=round(p_top_ul_end, 5), p_bot_gpa=round(p_bot_ul_end, 5),
+                    ke_step=round(float(ke_step[None]), 8),
                 ))
             if detached and extra_frames_rem <= 0:
                 break
@@ -1627,8 +1638,10 @@ def run_taichi_3d_load_unload(
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
             for _ in range(sub_n):
-                z_lid = min(z_lid_init + 3.0 * dx, z_lid + v_wall * dt)
-                substep_and_tally(z_lid, +v_wall, 1)
+                z_next = min(z_lid_init + 3.0 * dx, z_lid + v_wall * dt)
+                v_plate_eff = (z_next - z_lid) / dt
+                z_lid = z_next
+                substep_and_tally(z_lid, v_plate_eff, 1)
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
@@ -1736,6 +1749,7 @@ def run_taichi_3d_load_unload(
         springback_pct=round(springback_pct, 3),
         auto_detach=bool(auto_detach),
         detached=detached,
+        recontact_after_detach=recontact_after_detach,
         detach_step=detach_step,
         min_p_top_unload_gpa=round(min_ptop_ul, 6),
         p_top_unload_end_gpa=round(p_top_ul_end, 6),
