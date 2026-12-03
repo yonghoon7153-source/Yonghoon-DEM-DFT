@@ -1,0 +1,64 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "arm_id": "CLUST7_S_SHEAR_MU00_S303_XSHIFT-30",
+  "x_shift_cells": -30,
+  "wide_tar_file": "coating_s303_wide_results.tar.gz",
+  "wide_tar_bytes": 811607,
+  "wide_tar_sha256": "f5352cfc7ae2b54d93029c6c46fff32f11b6c4ebd8bdce95ebb564d7803cf02e",
+  "trace_sha256": "ea3707909e0be130e1d403f087811c4cb11c67abe4ee2fc72817ddfb1b963c2f",
+  "status": "COMPLETE",
+  "steps_done": 13060,
+  "common_span_rows": 12091,
+  "common_span_steps": [
+    0,
+    12090
+  ],
+  "common_span_max_abs_diff": {
+    "time": 0.0,
+    "y_blade": 0.0,
+    "blade_x_disp_over_D": 0.0,
+    "p_blade_n_over_sy": 5.218e-13,
+    "p_blade_t_over_sy": 0.0,
+    "f_am_n_over_syD": 5.229e-13,
+    "cluster_ar": 4.241e-13,
+    "mean_grain_ar": 1.026e-13,
+    "theta_cov_deg": 3.046e-11,
+    "n_se_touch": 0.0,
+    "ke_se": 3.137e-17
+  },
+  "unobserved_tail_rows": 970,
+  "unobserved_tail_steps": [
+    12091,
+    13060
+  ],
+  "tail_max_p_blade_over_sy": 0.0,
+  "tail_max_f_am_over_syD": 0.0,
+  "final_endpoint_step_13060": {
+    "mean_grain_ar_final": 1.07535,
+    "flat_pct_vs_init_discrete": 3.298,
+    "n_se_touch_final": 0
+  },
+  "s_shear_mu00_complete_3seed_companion": {
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "mean_grain_ar_median": 1.09217,
+    "mean_grain_ar_range": [
+      1.07535,
+      1.1695
+    ],
+    "flat_vs_init_median_pct": 3.967,
+    "flat_vs_init_range_pct": [
+      3.298,
+      6.098
+    ],
+    "touch_end_by_seed": [
+      0,
+      0,
+      0
+    ]
+  }
+}

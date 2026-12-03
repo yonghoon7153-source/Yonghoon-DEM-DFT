@@ -56,3 +56,13 @@
 3. **Scope guardrail & Stage 0 / 3D boundary**:
    - Results remain strictly 2D unconfined, non-adhesive model-contrast development data (`physics_result: false`, `stage3_go: false`, `three_dimensional_go: false`).
    - Any downstream coupling to 3D `Stage 0` requires first aligning geometry, velocity, friction, pressure units, and identical observables; any 3D coating claim requires independent domain/boundary/grid/timestep convergence and post-`RELEASE` adhesion/retention verification.
+
+---
+
+## 4. Companion Addendum — Exact Integer-Cell Shift (`−30 dx`) Full `13,060`-Step Completion of `CLUST7_S_SHEAR_MU00_S303`
+
+To verify the previously unobserved `970` `RELEASE` steps (`12,091..13,060`) of `CLUST7_S_SHEAR_MU00_S303` without altering `dx = 1/200`, `dt`, or initial discrete geometry, the single arm was rerun with an exact integer-cell horizontal offset `x_shift = −30 dx (−0.15)` (`CLUST7_S_SHEAR_MU00_S303_XSHIFT-30`, code commit `b8b776246`, raw archive `coating_s303_wide_results.tar.gz`, `811,607 B`, SHA-256 `f5352cfc7ae2b54d93029c6c46fff32f11b6c4ebd8bdce95ebb564d7803cf02e`, receipt/audit in `results/s303_wide_companion/`):
+
+- **Full-trajectory common-span parity (`steps 0..12,090`, all `12,091` rows)**: `step_mismatch = 0`, `phase_mismatch = 0`, `max|Δp_blade| = 5.22×10⁻¹³`, `max|Δf_am| = 5.23×10⁻¹³`, `max|Δmean_grain_ar| = 1.03×10⁻¹³`, `max|Δn_se_touch| = 0`, `max|Δke_se| = 3.14×10⁻¹⁷`.
+- **Previously unobserved tail (`steps 12,091..13,060`, `970` rows)**: `max(p_blade) = 0.000000`, `max(f_am) = 0.000000`, `nonfinite = 0` — confirming zero peak update and zero recontact during the final `970` `RELEASE` steps.
+- **Completed `step 13,060` endpoint**: `status = COMPLETE`, `mean_grain_ar_final = 1.075350`, `flat_pct_vs_init_discrete = 3.298%`, `n_se_touch_final = 0` (yielding a complete 3-seed `S/SHEAR/μ=0.00` companion median of `AR = 1.0922 [1.0754..1.1695]`, `flat% = 3.97% [3.30..6.10]`, `touch = [0, 0, 0]`, while preserving Table 2's original `n_end = 2` record untouched).
