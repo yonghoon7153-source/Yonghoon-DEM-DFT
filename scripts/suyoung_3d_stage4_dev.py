@@ -132,9 +132,9 @@ def p2g_mass_grad_numpy(pts_box, pvol, fids, n_fields, nx, ny, nz):
         gwz = bspline_grad_w_node_1d(fx[2], inv_dx)
         f = int(fids[p])
         for i in range(3):
-            ii = int((base[0] + i) % nx)
+            ii = int((base[0] + i + nx) % nx)
             for j in range(3):
-                jj = int((base[1] + j) % ny)
+                jj = int((base[1] + j + ny) % ny)
                 for k in range(3):
                     kk = max(0, min(int(nz) - 1, int(base[2] + k)))
                     w_ijk = wx[i] * wy[j] * wz[k]
@@ -689,96 +689,118 @@ def run_taichi_u9_contact_unit(arch="cuda"):
     g5[0] = [-1.5, -0.3, 0.0]; g5[2] = [0.2, -1.0, 0.1]; g5[5] = [1.8, 1.2, -0.2]
     cases["3body_overlap_mu25"] = eval_node("3body_overlap_mu25", m5, v5, g5, 0.25)
 
-    # Part B: End-to-end 2-sphere 3D P2G mass-gradient + contact on GPU
+    # Part B & C: End-to-end 2-sphere 3D P2G mass-gradient + contact on GPU
+    # (Part B: interior contact at x=2.0 um; Part C: periodic seam x=0.0 um regression!)
     nx_b = 16
-    dx_b = 1.0 / float(nx_b)
     inv_dx_b = float(nx_b)
-    centers_b = np.array([[1.5, 2.0, 2.0], [2.5, 2.0, 2.0]], dtype=np.float64)
-    radii_b = np.array([0.5, 0.5], dtype=np.float64)
-    pts_b, pvol_b, fids_b, _ = seed_3d_spheres_points(
-        centers_b, radii_b, 4.0, 4.0, 4.0, cells_per_d=4, ppc_axis=2, colors=np.array([0, 1], dtype=np.int32)
-    )
-    n_pts_b = len(pts_b)
-    resolve_k2 = _make_node_contact_func(ti, 2, m_cut=1e-12, max_sweeps=8)
-    xb = ti.Vector.field(3, dtype=ti.f32, shape=n_pts_b)
-    vb = ti.Vector.field(3, dtype=ti.f32, shape=n_pts_b)
-    fb = ti.field(dtype=ti.i32, shape=n_pts_b)
-    gmb = ti.field(dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
-    gvb = ti.Vector.field(3, dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
-    ggb = ti.Vector.field(3, dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
-    xb.from_numpy(pts_b)
-    fb.from_numpy(fids_b)
 
-    @ti.kernel
-    def p2g_and_contact_2sph(vx0: ti.f32, vx1: ti.f32, mu_c: ti.f32):
-        for f, i, j, k in gmb:
-            gmb[f, i, j, k] = 0.0
-            gvb[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
-            ggb[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
-        for p in range(n_pts_b):
-            vp = ti.Vector([vx1, 0.0, 0.0])
-            if fb[p] == 0:
-                vp = ti.Vector([vx0, 0.0, 0.0])
-            Xp = xb[p] * inv_dx_b
-            base = ti.cast(Xp - 0.5, ti.i32)
-            fx = Xp - ti.cast(base, ti.f32)
-            w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
-            gw = [(1.5 - fx) * inv_dx_b, 2.0 * (fx - 1.0) * inv_dx_b, -(fx - 0.5) * inv_dx_b]
-            fp_id = fb[p]
-            for i, j, k in ti.static(ti.ndrange(3, 3, 3)):
-                weight = w[i][0] * w[j][1] * w[k][2]
-                gvec = ti.Vector([
-                    gw[i][0] * w[j][1] * w[k][2],
-                    w[i][0] * gw[j][1] * w[k][2],
-                    w[i][0] * w[j][1] * gw[k][2],
-                ])
-                ii = (base[0] + i) % nx_b
-                jj = (base[1] + j) % nx_b
-                kk = ti.max(0, ti.min(nx_b - 1, base[2] + k))
-                ti.atomic_add(gmb[fp_id, ii, jj, kk], weight * pvol_b)
-                ti.atomic_add(gvb[fp_id, ii, jj, kk], weight * pvol_b * vp)
-                ti.atomic_add(ggb[fp_id, ii, jj, kk], pvol_b * gvec)
-        for f, i, j, k in gmb:
-            m = gmb[f, i, j, k]
-            if m > 0.0:
-                gvb[f, i, j, k] = gvb[f, i, j, k] / m
-        for i, j, k in ti.ndrange(nx_b, nx_b, nx_b):
-            resolve_k2(gmb, gvb, ggb, i, j, k, mu_c)
+    def eval_two_sphere_gpu(c0, c1, mid_i):
+        centers_b = np.array([c0, c1], dtype=np.float64)
+        radii_b = np.array([0.5, 0.5], dtype=np.float64)
+        pts_b, pvol_b, fids_b, _ = seed_3d_spheres_points(
+            centers_b, radii_b, 4.0, 4.0, 4.0, cells_per_d=4, ppc_axis=2, colors=np.array([0, 1], dtype=np.int32)
+        )
+        n_pts_b = len(pts_b)
+        m_cut_b = float(pvol_b) * 1e-4
+        m_grid_b = float(pvol_b) * 1e-6
+        resolve_k2 = _make_node_contact_func(ti, 2, m_cut=m_cut_b, max_sweeps=8)
+        xb = ti.Vector.field(3, dtype=ti.f32, shape=n_pts_b)
+        fb = ti.field(dtype=ti.i32, shape=n_pts_b)
+        gmb = ti.field(dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
+        gvb = ti.Vector.field(3, dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
+        ggb = ti.Vector.field(3, dtype=ti.f32, shape=(2, nx_b, nx_b, nx_b))
+        xb.from_numpy(pts_b)
+        fb.from_numpy(fids_b)
 
-    # Approaching 2 spheres: v0=+1, v1=-1
-    p2g_and_contact_2sph(1.0, -1.0, 0.0)
-    gm_np = gmb.to_numpy().astype(np.float64)
-    gv_app = gvb.to_numpy().astype(np.float64)
-    gg_np = ggb.to_numpy().astype(np.float64)
-    ov_mask = (gm_np[0] > 1e-12) & (gm_np[1] > 1e-12)
-    n_ov = int(np.sum(ov_mask))
-    d_ov = gg_np[1, ov_mask] / gm_np[1, ov_mask, None] - gg_np[0, ov_mask] / gm_np[0, ov_mask, None]
-    n_ov_vecs = d_ov / np.linalg.norm(d_ov, axis=1, keepdims=True)
-    mean_nx = float(np.mean(n_ov_vecs[:, 0]))
-    min_nx = float(np.min(n_ov_vecs[:, 0])) if n_ov > 0 else -1.0
-    mid_mask = ov_mask.copy()
-    mid_mask[: nx_b // 2, :, :] = False
-    mid_mask[nx_b // 2 + 1 :, :, :] = False
-    d_mid = gg_np[1, mid_mask] / gm_np[1, mid_mask, None] - gg_np[0, mid_mask] / gm_np[0, mid_mask, None]
-    n_mid = d_mid / np.linalg.norm(d_mid, axis=1, keepdims=True)
-    mid_min_nx = float(np.min(n_mid[:, 0])) if len(n_mid) > 0 else -1.0
-    closing_after = np.einsum("ij,ij->i", gv_app[0, ov_mask] - gv_app[1, ov_mask], n_ov_vecs)
-    max_closing_after = float(np.max(closing_after)) if n_ov > 0 else 1e9
+        @ti.kernel
+        def p2g_and_contact_2sph(vx0: ti.f32, vx1: ti.f32, mu_c: ti.f32):
+            for f, i, j, k in gmb:
+                gmb[f, i, j, k] = 0.0
+                gvb[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
+                ggb[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
+            for p in range(n_pts_b):
+                vp = ti.Vector([vx1, 0.0, 0.0])
+                if fb[p] == 0:
+                    vp = ti.Vector([vx0, 0.0, 0.0])
+                Xp = xb[p] * inv_dx_b
+                base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
+                fx = Xp - ti.cast(base, ti.f32)
+                w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
+                gw = [(1.5 - fx) * inv_dx_b, 2.0 * (fx - 1.0) * inv_dx_b, -(fx - 0.5) * inv_dx_b]
+                fp_id = fb[p]
+                for i, j, k in ti.static(ti.ndrange(3, 3, 3)):
+                    weight = w[i][0] * w[j][1] * w[k][2]
+                    gvec = ti.Vector([
+                        gw[i][0] * w[j][1] * w[k][2],
+                        w[i][0] * gw[j][1] * w[k][2],
+                        w[i][0] * w[j][1] * gw[k][2],
+                    ])
+                    ii = (base[0] + i + nx_b) % nx_b
+                    jj = (base[1] + j + nx_b) % nx_b
+                    kk = ti.max(0, ti.min(nx_b - 1, base[2] + k))
+                    ti.atomic_add(gmb[fp_id, ii, jj, kk], weight * pvol_b)
+                    ti.atomic_add(gvb[fp_id, ii, jj, kk], weight * pvol_b * vp)
+                    ti.atomic_add(ggb[fp_id, ii, jj, kk], pvol_b * gvec)
+            for f, i, j, k in gmb:
+                m = gmb[f, i, j, k]
+                if m > m_grid_b:
+                    gvb[f, i, j, k] = gvb[f, i, j, k] / m
+                else:
+                    gvb[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
+            for i, j, k in ti.ndrange(nx_b, nx_b, nx_b):
+                resolve_k2(gmb, gvb, ggb, i, j, k, mu_c)
 
-    # Separating 2 spheres: v0=-1, v1=+1
-    p2g_and_contact_2sph(-1.0, 1.0, 0.25)
-    gv_sep = gvb.to_numpy().astype(np.float64)
-    sep_err_0 = float(np.max(np.abs(gv_sep[0, ov_mask] - np.array([-1.0, 0.0, 0.0])))) if n_ov > 0 else 1e9
-    sep_err_1 = float(np.max(np.abs(gv_sep[1, ov_mask] - np.array([1.0, 0.0, 0.0])))) if n_ov > 0 else 1e9
-    two_sph = dict(
-        n_overlap_nodes=n_ov,
-        n_midplane_nodes=int(len(n_mid)),
-        mean_normal_x=round(mean_nx, 6),
-        min_normal_x=round(min_nx, 6),
-        midplane_min_normal_x=round(mid_min_nx, 6),
-        max_closing_after_approach=round(max_closing_after, 6),
-        max_vel_err_separating=round(max(sep_err_0, sep_err_1), 7),
-    )
+        p2g_and_contact_2sph(1.0, -1.0, 0.0)
+        gm_np = gmb.to_numpy().astype(np.float64)
+        gv_app = gvb.to_numpy().astype(np.float64)
+        gg_np = ggb.to_numpy().astype(np.float64)
+        min_gm = float(np.min(gm_np))
+        mass_exp = float(n_pts_b) * float(pvol_b)
+        mass_rel_err = abs(float(np.sum(gm_np)) - mass_exp) / max(mass_exp, 1e-30)
+        ov_mask = (gm_np[0] > m_cut_b) & (gm_np[1] > m_cut_b)
+        n_ov = int(np.sum(ov_mask))
+        d_ov = gg_np[1, ov_mask] / gm_np[1, ov_mask, None] - gg_np[0, ov_mask] / gm_np[0, ov_mask, None]
+        n_ov_vecs = d_ov / np.linalg.norm(d_ov, axis=1, keepdims=True)
+        mean_nx = float(np.mean(n_ov_vecs[:, 0])) if n_ov > 0 else -1.0
+        min_nx = float(np.min(n_ov_vecs[:, 0])) if n_ov > 0 else -1.0
+        mid_mask = np.zeros_like(ov_mask)
+        mid_mask[int(mid_i), :, :] = ov_mask[int(mid_i), :, :]
+        d_mid = gg_np[1, mid_mask] / gm_np[1, mid_mask, None] - gg_np[0, mid_mask] / gm_np[0, mid_mask, None]
+        n_mid = d_mid / np.linalg.norm(d_mid, axis=1, keepdims=True)
+        mid_min_nx = float(np.min(n_mid[:, 0])) if len(n_mid) > 0 else -1.0
+        closing_after = np.einsum("ij,ij->i", gv_app[0, ov_mask] - gv_app[1, ov_mask], n_ov_vecs)
+        max_closing_after = float(np.max(closing_after)) if n_ov > 0 else 1e9
+
+        p2g_and_contact_2sph(-1.0, 1.0, 0.25)
+        gv_sep = gvb.to_numpy().astype(np.float64)
+        sep_err_0 = float(np.max(np.abs(gv_sep[0, ov_mask] - np.array([-1.0, 0.0, 0.0])))) if n_ov > 0 else 1e9
+        sep_err_1 = float(np.max(np.abs(gv_sep[1, ov_mask] - np.array([1.0, 0.0, 0.0])))) if n_ov > 0 else 1e9
+        info = dict(
+            n_overlap_nodes=n_ov,
+            n_midplane_nodes=int(len(n_mid)),
+            min_grid_mass=min_gm,
+            mass_rel_err=round(mass_rel_err, 7),
+            mean_normal_x=round(mean_nx, 6),
+            min_normal_x=round(min_nx, 6),
+            midplane_min_normal_x=round(mid_min_nx, 6),
+            max_closing_after_approach=round(max_closing_after, 6),
+            max_vel_err_separating=round(max(sep_err_0, sep_err_1), 7),
+        )
+        ok_sph = (
+            min_gm >= 0.0
+            and mass_rel_err < 1e-4
+            and n_ov > 0
+            and len(n_mid) > 0
+            and mean_nx > 0.85
+            and min_nx > 0.5
+            and mid_min_nx > 0.999
+            and max_closing_after <= 1e-5
+            and max(sep_err_0, sep_err_1) < 1e-5
+        )
+        return info, ok_sph
+
+    two_sph, sph_ok = eval_two_sphere_gpu([1.5, 2.0, 2.0], [2.5, 2.0, 2.0], mid_i=nx_b // 2)
+    seam_sph, seam_ok = eval_two_sphere_gpu([3.5, 2.0, 2.0], [0.5, 2.0, 2.0], mid_i=0)
 
     node_ok = all(
         c["n_act_gpu"] == c["n_act_ref"]
@@ -787,16 +809,7 @@ def run_taichi_u9_contact_unit(arch="cuda"):
         and c["max_diff_vs_numpy"] < 1e-5
         for c in cases.values()
     ) and cases["2body_separating_nonstick"]["max_vel_change"] < 1e-6
-    sph_ok = (
-        n_ov > 0
-        and len(n_mid) > 0
-        and mean_nx > 0.85
-        and min_nx > 0.5
-        and mid_min_nx > 0.999
-        and max_closing_after <= 1e-5
-        and max(sep_err_0, sep_err_1) < 1e-5
-    )
-    ok = bool(node_ok and sph_ok)
+    ok = bool(node_ok and sph_ok and seam_ok)
     return dict(
         label=PHASE1_TAG,
         physics_result=False,
@@ -807,6 +820,7 @@ def run_taichi_u9_contact_unit(arch="cuda"):
         status="U9_3D_CONTACT_PASS" if ok else "U9_3D_CONTACT_FAIL",
         node_cases=cases,
         two_sphere_p2g=two_sph,
+        periodic_seam_x0_p2g=seam_sph,
         gpu_mem=query_gpu_mem_mb(),
     )
 
@@ -895,6 +909,7 @@ def run_taichi_3d_smoke(
     box_area = 1.0 * ly_box
     lz_box = float(lz_um) / float(lx_um)
     solid_vol_box = float(n_pts) * float(pvol)
+    m_cut_grid = float(pvol) * 1e-6
 
     @ti.kernel
     def substep(z_lid: ti.f32, v_plate_z: ti.f32):
@@ -907,7 +922,7 @@ def run_taichi_3d_smoke(
         # P2G (Hencky-like J2 von Mises projection + APIC)
         for p in range(n_pts):
             Xp = x[p] * inv_dx
-            base = ti.cast(Xp - 0.5, ti.i32)
+            base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = Xp - ti.cast(base, ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
 
@@ -915,9 +930,9 @@ def run_taichi_3d_smoke(
             U, sig, V = ti.svd(Fp)
             # Clamp singular values for numerical safety + Hencky J2 plastic return
             eps = ti.Vector([
-                ti.log(ti.max(sig[0, 0], 1e-4)),
-                ti.log(ti.max(sig[1, 1], 1e-4)),
-                ti.log(ti.max(sig[2, 2], 1e-4)),
+                ti.log(ti.min(ti.max(sig[0, 0], 1e-3), 1e3)),
+                ti.log(ti.min(ti.max(sig[1, 1], 1e-3), 1e3)),
+                ti.log(ti.min(ti.max(sig[2, 2], 1e-3), 1e3)),
             ])
             tr = (eps[0] + eps[1] + eps[2]) / 3.0
             dev = eps - ti.Vector([tr, tr, tr])
@@ -952,8 +967,8 @@ def run_taichi_3d_smoke(
                 offset = ti.Vector([i, j, k])
                 dpos = (ti.cast(offset, ti.f32) - fx) * dx
                 weight = w[i][0] * w[j][1] * w[k][2]
-                ii = (base[0] + i) % nx
-                jj = (base[1] + j) % ny
+                ii = (base[0] + i + nx) % nx
+                jj = (base[1] + j + ny) % ny
                 kk = ti.max(0, ti.min(nz - 1, base[2] + k))
                 ti.atomic_add(grid_v[fp_id, ii, jj, kk], weight * (pvol * v[p] + affine @ dpos))
                 ti.atomic_add(grid_m[fp_id, ii, jj, kk], weight * pvol)
@@ -961,7 +976,7 @@ def run_taichi_3d_smoke(
         # Grid update + STRICT UNILATERAL U8 floor & top lid
         for f, i, j, k in grid_m:
             m = grid_m[f, i, j, k]
-            if m > 0.0:
+            if m > m_cut_grid:
                 gv = grid_v[f, i, j, k] / m
                 z_node = ti.cast(k, ti.f32) * dx
                 # Unilateral floor at z <= dx (never pulls down!)
@@ -973,11 +988,13 @@ def run_taichi_3d_smoke(
                     ti.atomic_add(top_imp[None], m * (gv[2] - v_plate_z))
                     gv[2] = v_plate_z
                 grid_v[f, i, j, k] = gv
+            else:
+                grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
         # G2P
         for p in range(n_pts):
             Xp = x[p] * inv_dx
-            base = ti.cast(Xp - 0.5, ti.i32)
+            base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = Xp - ti.cast(base, ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
             new_v = ti.Vector([0.0, 0.0, 0.0])
@@ -987,8 +1004,8 @@ def run_taichi_3d_smoke(
                 offset = ti.Vector([i, j, k])
                 dpos = (ti.cast(offset, ti.f32) - fx) * dx
                 weight = w[i][0] * w[j][1] * w[k][2]
-                ii = (base[0] + i) % nx
-                jj = (base[1] + j) % ny
+                ii = (base[0] + i + nx) % nx
+                jj = (base[1] + j + ny) % ny
                 kk = ti.max(0, ti.min(nz - 1, base[2] + k))
                 g_v = grid_v[fp_id, ii, jj, kk]
                 new_v += weight * g_v
@@ -1207,7 +1224,9 @@ def run_taichi_3d_load_unload(
     contact_2_step[None] = 0
     contact_3p_step[None] = 0
 
-    resolve_contact = _make_node_contact_func(ti, n_fields, m_cut=1e-12, max_sweeps=int(contact_sweeps))
+    m_cut_grid = float(pvol) * 1e-6
+    m_cut_contact = float(pvol) * 1e-4
+    resolve_contact = _make_node_contact_func(ti, n_fields, m_cut=m_cut_contact, max_sweeps=int(contact_sweeps))
 
     @ti.kernel
     def init_F():
@@ -1235,7 +1254,7 @@ def run_taichi_3d_load_unload(
 
         for p in range(n_pts):
             Xp = x[p] * inv_dx
-            base = ti.cast(Xp - 0.5, ti.i32)
+            base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = Xp - ti.cast(base, ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
             gw = [(1.5 - fx) * inv_dx, 2.0 * (fx - 1.0) * inv_dx, -(fx - 0.5) * inv_dx]
@@ -1243,9 +1262,9 @@ def run_taichi_3d_load_unload(
             Fp = (ti.Matrix.identity(ti.f32, 3) + dt * C[p]) @ F[p]
             U, sig, V = ti.svd(Fp)
             eps = ti.Vector([
-                ti.log(ti.max(sig[0, 0], 1e-4)),
-                ti.log(ti.max(sig[1, 1], 1e-4)),
-                ti.log(ti.max(sig[2, 2], 1e-4)),
+                ti.log(ti.min(ti.max(sig[0, 0], 1e-3), 1e3)),
+                ti.log(ti.min(ti.max(sig[1, 1], 1e-3), 1e3)),
+                ti.log(ti.min(ti.max(sig[2, 2], 1e-3), 1e3)),
             ])
             tr = (eps[0] + eps[1] + eps[2]) / 3.0
             dev = eps - ti.Vector([tr, tr, tr])
@@ -1278,8 +1297,8 @@ def run_taichi_3d_load_unload(
                 offset = ti.Vector([i, j, k])
                 dpos = (ti.cast(offset, ti.f32) - fx) * dx
                 weight = w[i][0] * w[j][1] * w[k][2]
-                ii = (base[0] + i) % nx
-                jj = (base[1] + j) % ny
+                ii = (base[0] + i + nx) % nx
+                jj = (base[1] + j + ny) % ny
                 kk = ti.max(0, ti.min(nz - 1, base[2] + k))
                 ti.atomic_add(grid_v[fp_id, ii, jj, kk], weight * (pvol * v[p] + affine @ dpos))
                 ti.atomic_add(grid_m[fp_id, ii, jj, kk], weight * pvol)
@@ -1291,14 +1310,29 @@ def run_taichi_3d_load_unload(
                     ])
                     ti.atomic_add(grid_grad[fp_id, ii, jj, kk], pvol * gvec)
 
-        # Grid pass 1: momentum -> velocity
+        # Grid pass 1: momentum -> velocity (with pvol-scaled noise cutoff)
         for f, i, j, k in grid_m:
             m = grid_m[f, i, j, k]
-            if m > 0.0:
+            if m > m_cut_grid:
                 grid_v[f, i, j, k] = grid_v[f, i, j, k] / m
+            else:
+                grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
-        # Grid pass 2: 3D K-field unilateral + isotropic Coulomb contact
+        # Grid pass 2a (pre-contact wall BC matching 2D dem_suyoung_sf2d_dev.py) + pass 2b (3D K-field contact)
         if ti.static(use_contact):
+            for f, i, j, k in grid_m:
+                m = grid_m[f, i, j, k]
+                if m > m_cut_grid:
+                    gv = grid_v[f, i, j, k]
+                    z_node = ti.cast(k, ti.f32) * dx
+                    if z_node <= dx and gv[2] < 0.0:
+                        ti.atomic_add(bot_imp[None], -m * gv[2])
+                        gv[2] = 0.0
+                    if z_node >= z_lid and gv[2] > v_plate_z:
+                        ti.atomic_add(top_imp[None], m * (gv[2] - v_plate_z))
+                        gv[2] = v_plate_z
+                    grid_v[f, i, j, k] = gv
+
             for i, j, k in ti.ndrange(nx, ny, nz):
                 n_act = resolve_contact(grid_m, grid_v, grid_grad, i, j, k, mu_c_val)
                 if n_act == 2:
@@ -1306,10 +1340,10 @@ def run_taichi_3d_load_unload(
                 elif n_act >= 3:
                     ti.atomic_add(contact_3p_step[None], 1)
 
-        # Grid pass 3: unilateral floor + strict unilateral U8 top platen
+        # Grid pass 3: final unilateral floor + strict unilateral U8 top platen
         for f, i, j, k in grid_m:
             m = grid_m[f, i, j, k]
-            if m > 0.0:
+            if m > m_cut_grid:
                 gv = grid_v[f, i, j, k]
                 z_node = ti.cast(k, ti.f32) * dx
                 if z_node <= dx and gv[2] < 0.0:
@@ -1322,7 +1356,7 @@ def run_taichi_3d_load_unload(
 
         for p in range(n_pts):
             Xp = x[p] * inv_dx
-            base = ti.cast(Xp - 0.5, ti.i32)
+            base = ti.cast(ti.floor(Xp - 0.5), ti.i32)
             fx = Xp - ti.cast(base, ti.f32)
             w = [0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2]
             new_v = ti.Vector([0.0, 0.0, 0.0])
@@ -1332,8 +1366,8 @@ def run_taichi_3d_load_unload(
                 offset = ti.Vector([i, j, k])
                 dpos = (ti.cast(offset, ti.f32) - fx) * dx
                 weight = w[i][0] * w[j][1] * w[k][2]
-                ii = (base[0] + i) % nx
-                jj = (base[1] + j) % ny
+                ii = (base[0] + i + nx) % nx
+                jj = (base[1] + j + ny) % ny
                 kk = ti.max(0, ti.min(nz - 1, base[2] + k))
                 g_v = grid_v[fp_id, ii, jj, kk]
                 new_v += weight * g_v
@@ -1387,6 +1421,7 @@ def run_taichi_3d_load_unload(
     c3_peak = 0
     c2_target = 0
     c3_target = 0
+    aborted_nonfinite = False
 
     for fr in range(1, max_load_frames + 1):
         frame_ptop_sum[None] = 0.0
@@ -1404,6 +1439,14 @@ def run_taichi_3d_load_unload(
         c2_peak = max(c2_peak, c2_now)
         c3_peak = max(c3_peak, c3_now)
         por_fr = 1.0 - solid_vol_box / (box_area * max(z_lid - dx, dx))
+        if int(nonfin_cnt[None]) > 0:
+            aborted_nonfinite = True
+            trace.append(dict(
+                phase="abort_nonfinite_load", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
+                porosity=round(por_fr, 5), p_top_gpa=round(p_top_fr, 5), p_bot_gpa=round(p_bot_fr, 5),
+                nonfinite_count=int(nonfin_cnt[None]),
+            ))
+            break
         if fr == 1 or fr % int(trace_every_frames) == 0:
             row = dict(
                 phase="load", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
@@ -1443,16 +1486,21 @@ def run_taichi_3d_load_unload(
     p_top_hold = 0.0
     p_bot_hold = 0.0
     steps_hold_done = 0
-    for fr in range(1, hold_frames + 1):
-        frame_ptop_sum[None] = 0.0
-        frame_pbot_sum[None] = 0.0
-        for _ in range(sub_n):
-            substep_and_tally(z_lid, 0.0, 2)
-            steps_hold_done += 1
-        p_top_hold = float(frame_ptop_sum[None]) / sub_n
-        p_bot_hold = float(frame_pbot_sum[None]) / sub_n
+    if not aborted_nonfinite:
+        for fr in range(1, hold_frames + 1):
+            frame_ptop_sum[None] = 0.0
+            frame_pbot_sum[None] = 0.0
+            for _ in range(sub_n):
+                substep_and_tally(z_lid, 0.0, 2)
+                steps_hold_done += 1
+            p_top_hold = float(frame_ptop_sum[None]) / sub_n
+            p_bot_hold = float(frame_pbot_sum[None]) / sub_n
+            if int(nonfin_cnt[None]) > 0:
+                aborted_nonfinite = True
+                break
     z_np_load = x.to_numpy()[:, 2]
-    z_bed_p995_load_um = float(np.percentile(z_np_load, 99.5) - dx) * lx_um
+    z_fin_load = z_np_load[np.isfinite(z_np_load)]
+    z_bed_p995_load_um = float(np.percentile(z_fin_load, 99.5) - dx) * lx_um if len(z_fin_load) > 0 else 0.0
 
     # Unilateral U4/U8 Unloading phase (auto-detach or fixed steps)
     steps_unload_done = 0
@@ -1460,7 +1508,7 @@ def run_taichi_3d_load_unload(
     p_bot_ul_end = 0.0
     detached = False
     detach_step = None
-    if bool(auto_detach):
+    if not aborted_nonfinite and bool(auto_detach):
         ul_frames_cap = max(1, int(math.ceil(max_unload_steps / sub_n)))
         consec_zero = 0
         extra_frames_rem = 0
@@ -1473,6 +1521,15 @@ def run_taichi_3d_load_unload(
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            if int(nonfin_cnt[None]) > 0:
+                aborted_nonfinite = True
+                trace.append(dict(
+                    phase="abort_nonfinite_unload",
+                    step=steps_load_done + steps_hold_done + steps_unload_done,
+                    z_lid_um=round((z_lid - dx) * lx_um, 4),
+                    p_top_gpa=round(p_top_ul_end, 5), nonfinite_count=int(nonfin_cnt[None]),
+                ))
+                break
             just_detached = False
             if not detached:
                 consec_zero, detached = update_detach_counter(
@@ -1494,7 +1551,7 @@ def run_taichi_3d_load_unload(
                 ))
             if detached and extra_frames_rem <= 0:
                 break
-    else:
+    elif not aborted_nonfinite:
         ul_frames = max(1, int(math.ceil(unload_steps / sub_n)))
         for fr in range(1, ul_frames + 1):
             frame_ptop_sum[None] = 0.0
@@ -1505,6 +1562,9 @@ def run_taichi_3d_load_unload(
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            if int(nonfin_cnt[None]) > 0:
+                aborted_nonfinite = True
+                break
             if fr == 1 or fr % int(trace_every_frames) == 0 or fr == ul_frames:
                 trace.append(dict(
                     phase="unload", step=steps_load_done + steps_hold_done + steps_unload_done,
@@ -1516,7 +1576,8 @@ def run_taichi_3d_load_unload(
 
     ti.sync()
     z_np_ul = x.to_numpy()[:, 2]
-    z_bed_p995_ul_um = float(np.percentile(z_np_ul, 99.5) - dx) * lx_um
+    z_fin_ul = z_np_ul[np.isfinite(z_np_ul)]
+    z_bed_p995_ul_um = float(np.percentile(z_fin_ul, 99.5) - dx) * lx_um if len(z_fin_ul) > 0 else 0.0
     por_after_unload_bed = 1.0 - solid_vol_box / (box_area * max(z_bed_p995_ul_um / lx_um, dx))
     springback_pct = ((z_bed_p995_ul_um - z_bed_p995_load_um) / max(z_bed_p995_load_um, 1e-6)) * 100.0
 
@@ -1610,6 +1671,7 @@ def run_taichi_3d_load_unload(
         p_bot_unload_end_gpa=round(p_bot_ul_end, 6),
         u4_neg_top_steps=u4_neg,
         nonfinite_count=nonfin,
+        aborted_nonfinite=aborted_nonfinite,
         verdict=verdict,
         vram_est=est,
         gpu_mem_after_alloc=mem_after_alloc,

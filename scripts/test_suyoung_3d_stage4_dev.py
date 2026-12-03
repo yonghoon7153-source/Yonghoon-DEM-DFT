@@ -266,6 +266,38 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         self.assertLess(e15["total_est_gb"], 4.0)
         self.assertLess(e30["total_est_gb"], 8.0)
 
+    def test_periodic_seam_x0_positive_weights_and_contact(self):
+        # Regression test for Xp in [0, 0.5): floor(Xp-0.5) MUST be -1 (never truncated to 0!),
+        # keeping all B-spline weights >= 0, total mass exact, and normal pointing +x across x=0 seam.
+        centers = np.array([[3.5, 2.0, 2.0], [0.5, 2.0, 2.0]], dtype=np.float64)
+        radii = np.array([0.5, 0.5], dtype=np.float64)
+        pts, pvol, fids, _ = s3d.seed_3d_spheres_points(
+            centers, radii, 4.0, 4.0, 4.0, cells_per_d=4, ppc_axis=2, colors=np.array([0, 1], dtype=np.int32)
+        )
+        # Confirm test actually exercises particles inside 0 <= Xp < 0.5!
+        self.assertGreater(int(np.sum((pts[:, 0] * 16.0) < 0.5)), 0)
+        gm, gg = s3d.p2g_mass_grad_numpy(pts, pvol, fids, n_fields=2, nx=16, ny=16, nz=16)
+        self.assertGreaterEqual(float(np.min(gm)), 0.0)
+        self.assertAlmostEqual(float(np.sum(gm)), float(len(pts)) * float(pvol), places=10)
+        m_cut = float(pvol) * 1e-4
+        ov = np.argwhere((gm[0] > m_cut) & (gm[1] > m_cut))
+        self.assertGreater(len(ov), 0)
+        seam_nx = []
+        for i, j, k in ov:
+            d01 = gg[1, i, j, k] / gm[1, i, j, k] - gg[0, i, j, k] / gm[0, i, j, k]
+            n01 = d01 / np.linalg.norm(d01)
+            if i == 0:
+                seam_nx.append(float(n01[0]))
+            v_app, _ = s3d.multifield_contact_node_3d(
+                gm[:, i, j, k], np.array([[1.0, 0.0, 0.0], [-1.0, 0.0, 0.0]]), gg[:, i, j, k], mu=0.0, m_cut=m_cut
+            )
+            self.assertLessEqual(float(np.dot(v_app[0] - v_app[1], n01)), 1e-13)
+        self.assertGreater(len(seam_nx), 0)
+        self.assertGreater(float(np.min(seam_nx)), 0.9999)
+        # Verify GPU source has zero bare ti.cast(Xp - 0.5, ti.i32) truncation bugs left!
+        src = (REPO / "scripts/suyoung_3d_stage4_dev.py").read_text(encoding="utf-8")
+        self.assertNotIn("ti.cast(Xp - 0.5", src)
+
 
 if __name__ == "__main__":
     unittest.main()
