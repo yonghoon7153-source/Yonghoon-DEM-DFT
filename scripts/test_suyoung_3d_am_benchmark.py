@@ -315,7 +315,8 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertLess(ke1, ke0)
 
         # Pairwise 3-way selection gate fails closed on EVERY Codex R1-06 negative counterexample!
-        def _make_valid_receipt(am_model="hard_rigid", platen_mach=0.01, phi=0.680, fam=0.770, areal=0.100, tau2=1.80, t_hold=0.0020, hertz_e=0.25, beta_pos=0.15, damp_load=0.0, damp_ul=0.05):
+        def _make_valid_receipt(am_model="hard_rigid", platen_mach=0.01, phi=0.680, fam=0.770, areal=0.100, tau2=1.80, t_hold=0.0020, hertz_e=0.25, beta_pos=0.15, damp_load=0.0, damp_ul=0.05, v_wall=None):
+            vw = float(platen_mach) * 6.088976125 if v_wall is None else v_wall
             return dict(
                 name=f"arm_{am_model}_{platen_mach}",
                 am_model=am_model,
@@ -337,6 +338,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 damp_unload_zeta=float(damp_ul),
                 target_gpa=0.30,
                 platen_mach=platen_mach,
+                v_wall=vw,
                 t_hold_phys=t_hold,
                 nonfinite_count=0,
                 detached=True,
@@ -445,6 +447,26 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertTrue(bm.evaluate_3way_selection_verdict(hc_ok, ho_ok, hv_th_eq)["model_selection_go"])
         hv_th_hi = _make_valid_receipt("hertz_rigid", 0.005, phi=0.682, fam=0.785, areal=0.112, tau2=1.82, t_hold=0.100510, hertz_e=0.25)
         self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_ok, hv_th_hi)["model_selection_go"])
+        # 7e) Codex R1A-R4 R1-06/07 counterexamples:
+        #     - oracle v_wall half of cand (same nominal Mach) -> REJECT!
+        #     - missing v_wall on cand/vhalf -> REJECT!
+        #     - all-arm DEV02 diagnostic load damping 0.02 -> REJECT!
+        #     - oracle solver z=4 or vox_grid z=1000 > solver z -> REJECT; valid cropped vox_z=71 -> PASS!
+        ho_half_vw = json.loads(json.dumps(ho_ok)); ho_half_vw["v_wall"] = 0.5 * hc_ok["v_wall"]
+        self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_half_vw, hv_ok)["model_selection_go"])
+        hc_novw = json.loads(json.dumps(hc_ok)); hc_novw.pop("v_wall")
+        hv_novw = json.loads(json.dumps(hv_ok)); hv_novw.pop("v_wall")
+        self.assertFalse(bm.evaluate_3way_selection_verdict(hc_novw, ho_ok, hv_novw)["model_selection_go"])
+        hc_dev = json.loads(json.dumps(hc_ok)); hc_dev["damp_load_dev_zeta"] = 0.02
+        ho_dev = json.loads(json.dumps(ho_ok)); ho_dev["damp_load_dev_zeta"] = 0.02
+        hv_dev = json.loads(json.dumps(hv_ok)); hv_dev["damp_load_dev_zeta"] = 0.02
+        self.assertFalse(bm.evaluate_3way_selection_verdict(hc_dev, ho_dev, hv_dev)["model_selection_go"])
+        ho_z4 = json.loads(json.dumps(ho_ok)); ho_z4["grid"] = [120, 120, 4]
+        self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_z4, hv_ok)["model_selection_go"])
+        ho_v1000 = json.loads(json.dumps(ho_ok)); ho_v1000["voxel_load"]["vox_grid"] = [120, 120, 1000]
+        self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_v1000, hv_ok)["model_selection_go"])
+        ho_crop = json.loads(json.dumps(ho_ok)); ho_crop["voxel_load"]["vox_grid"] = [120, 120, 71]
+        self.assertTrue(bm.evaluate_3way_selection_verdict(hc_ok, ho_crop, hv_ok)["model_selection_go"])
 
         # 8) Real CLI SELECT_3WAY end-to-end test (rc=0 on valid triplet, rc=1 on invalid triplet)
         with tempfile.TemporaryDirectory() as td:
@@ -602,6 +624,65 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                     self.assertEqual(rr_res["a_real_over_a_am"], 0.0)
                     self.assertEqual(rf_res["a_real_over_a_am"], 0.0)
 
+        # Codex R1A-R4 R1-01 P0 counterexamples: rotational isotropy under common z-axis rotation (0 vs 22.5 deg
+        # for 4-wedge 0.40000 patches at 45 deg relative angle), 6-cap axial vs oblique rotation (0.30000),
+        # AND discrimination of two patches with different known true areas (0.40000 vs 0.30000 -> SELECT_3WAY HOLD)!
+        def _rz(deg):
+            a = math.radians(deg)
+            return np.array([[math.cos(a), -math.sin(a), 0.0], [math.sin(a), math.cos(a), 0.0], [0.0, 0.0, 1.0]])
+
+        rot_oblique = 2.0 * np.ones((3, 3)) / 3.0 - np.eye(3)
+        for cells in (6, 8):
+            nx_c = int(round(lx_um * cells))
+            dx_c = 1.0 / nx_c
+            h_sub_c = dx_c * 0.5
+            center = np.full(3, 0.5)
+            g_f = (np.arange(nx_c * 2) + 0.5) * h_sub_c - 0.5
+            local = np.stack(np.meshgrid(g_f, g_f, g_f, indexing="ij"), axis=-1).reshape(-1, 3)
+            rad_l = np.linalg.norm(local, axis=1)
+            shell = local[(rad_l >= 3.0 / lx_um) & (rad_l < 3.0 / lx_um + 0.42 / lx_um)]
+            sn = shell / np.linalg.norm(shell, axis=1)[:, None]
+            se_wedges = shell[(np.abs(sn[:, 2]) < 0.8) & (np.cos(4.0 * np.arctan2(sn[:, 1], sn[:, 0])) >= 0.0)]
+            se_caps = shell[np.max(np.abs(sn), axis=1) >= 0.90]
+
+            pack_iso = bm.prepare_shifted_3way_initial_state(
+                am_model="full_mpm", lx_um=8.0, ly_um=8.0, lz_um=8.0, d_am_um=6.0, d_se_um=1.0,
+                am_wt_frac=0.99, n_am_target=1, cells_per_d_se=cells, seed=101,
+            )
+            ap_iso = bm.mic_delta_xy(pack_iso["pts_all"][:pack_iso["n_pts_am"]].astype(float) - pack_iso["am_c_box_init"][0], 1.0, 1.0)
+            am_g0 = np.zeros(len(ap_iso), dtype=np.int32)
+
+            # (a) 4-wedge common z-rotation (0 deg vs 22.5 deg): rigid vs full (45 deg offset) MUST stay << 0.03 in BOTH views!
+            wedge_vals = {}
+            for view in (0.0, 22.5):
+                r_rig = bm.compute_voxel_metrics_and_tau2(
+                    center + se_wedges @ _rz(view).T, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                    downsample=1, pvol_se_box=h_sub_c ** 3,
+                )
+                r_ful = bm.compute_voxel_metrics_and_tau2(
+                    center + se_wedges @ _rz(view + 45.0).T, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                    downsample=1, am_pts_box=center + ap_iso @ _rz(view + 45.0).T, am_gids=am_g0,
+                    pvol_se_box=h_sub_c ** 3, pvol_am_box=pack_iso["pvol_am"],
+                )
+                wedge_vals[view] = (r_rig["a_real_over_a_am"], r_ful["a_real_over_a_am"])
+                self.assertLess(abs(r_rig["a_real_over_a_am"] - r_ful["a_real_over_a_am"]), 0.015)
+            # Common rotation drift must be tiny (< 0.005)
+            self.assertLess(abs(wedge_vals[0.0][0] - wedge_vals[22.5][0]), 0.005)
+            self.assertLess(abs(wedge_vals[0.0][1] - wedge_vals[22.5][1]), 0.005)
+
+            # (b) 6-cap axial vs oblique rotation (0.30000 exact): drift < 0.005 and clearly distinct from 0.40000 wedges!
+            cap_ax = bm.compute_voxel_metrics_and_tau2(
+                center + se_caps, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                downsample=1, pvol_se_box=h_sub_c ** 3,
+            )
+            cap_ob = bm.compute_voxel_metrics_and_tau2(
+                center + se_caps @ rot_oblique.T, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                downsample=1, pvol_se_box=h_sub_c ** 3,
+            )
+            self.assertLess(abs(cap_ax["a_real_over_a_am"] - cap_ob["a_real_over_a_am"]), 0.005)
+            # Known different true areas (0.40000 wedges vs 0.30000 caps) MUST differ by > 0.07 (well above 0.03 gate)!
+            self.assertGreater(abs(wedge_vals[0.0][0] - cap_ax["a_real_over_a_am"]), 0.07)
+
     def test_r1_02_apic_momentum_grad_opposite_vel_duplicates_and_permutations(self):
         # Codex R1-02 counterexample: opposite velocities +v vs -v on identical positions/IDs MUST flip momentum!
         r_um = 0.5
@@ -756,7 +837,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 )
                 r_big = bm.analyze_saved_state_npz(sp_big, state="load", r_asr_ohm_m2=3e-6, sigma_bulk_s_m=1.0)
                 self.assertAlmostEqual(r_big["sigma_se_rel_fv"], 0.7, places=5)
-            # uint64 exceeding int64 max MUST raise ValueError cleanly before cast!
+            # uint64 exceeding int64 max MUST raise ValueError cleanly before cast (both se_gids AND optional voxel caches, R4-A04)!
             with self.assertRaises(ValueError):
                 bm.save_benchmark_state_npz(
                     Path(td) / "u64_ovf.npz", se_pts_load=pts, se_pts_ul=pts,
@@ -765,6 +846,41 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                     z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
                     lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
                 )
+            bad_vox_u64 = np.full((nx, nx, nx), 2 ** 63, dtype=np.uint64)
+            with self.assertRaises(ValueError):
+                bm.save_benchmark_state_npz(
+                    Path(td) / "vox_u64_load.npz", se_pts_load=pts, se_pts_ul=pts,
+                    se_gids=gids, se_fids=np.zeros(len(pts), dtype=np.int32),
+                    am_centers_load_box=np.zeros((0, 3)), am_centers_ul_box=np.zeros((0, 3)), am_radii_box=np.zeros(0),
+                    z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
+                    lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
+                    vox_se_gid_load=bad_vox_u64,
+                )
+            with self.assertRaises(ValueError):
+                bm.save_benchmark_state_npz(
+                    Path(td) / "vox_u64_ul.npz", se_pts_load=pts, se_pts_ul=pts,
+                    se_gids=gids, se_fids=np.zeros(len(pts), dtype=np.int32),
+                    am_centers_load_box=np.zeros((0, 3)), am_centers_ul_box=np.zeros((0, 3)), am_radii_box=np.zeros(0),
+                    z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
+                    lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
+                    vox_se_gid_ul=bad_vox_u64,
+                )
+            # Valid voxel cache with -1 void sentinel + 2**32 int64 round-trips cleanly!
+            ok_vox_big = np.full((nx, nx, nx), -1, dtype=np.int64)
+            ok_vox_big[:, :, :4] = 0
+            ok_vox_big[:, :, 4:] = 2 ** 32
+            sp_vox_ok = Path(td) / "vox_ok_big.npz"
+            bm.save_benchmark_state_npz(
+                sp_vox_ok, se_pts_load=pts, se_pts_ul=pts,
+                se_gids=gids, se_fids=np.zeros(len(pts), dtype=np.int32),
+                am_centers_load_box=np.zeros((0, 3)), am_centers_ul_box=np.zeros((0, 3)), am_radii_box=np.zeros(0),
+                z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
+                lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
+                vox_se_gid_load=ok_vox_big, vox_se_gid_ul=ok_vox_big,
+            )
+            with np.load(sp_vox_ok) as dv:
+                self.assertEqual(dv["vox_se_gid_load"].dtype, np.int64)
+                self.assertEqual(int(np.max(dv["vox_se_gid_load"])), 2 ** 32)
 
         # 3) Order-invariance on mixed boundary voxels (forward vs reversed vs random permutation!)
         pts_mix = np.vstack([pts, pts[pts[:, 2] == 3.5 * dx]])
@@ -921,7 +1037,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             cells_per_d_se=6, grid=[120, 120, 120], dx_um=round(20.0 / 120.0, 5), grid_origin_shift_dx=[0.0, 0.0, 0.0],
             mu_se_se=0.0, mu_am_se=0.0, mu_am_am=0.25, hertz_e_rest=None, beta_pos=0.15,
             damp_load_dev_zeta=0.0, damp_unload_zeta=0.05, target_gpa=0.30, platen_mach=0.01,
-            t_hold_phys=0.100000, nonfinite_count=0,
+            v_wall=0.06088976125, t_hold_phys=0.100000, nonfinite_count=0,
             detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
             ke_am_over_wext_target=0.0005, ke_se_over_wext_target=0.0004,
             verdict=dict(u4_real_load_verified=True),
@@ -984,6 +1100,15 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertTrue(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_th_eq, res_shifted=shf)["grid_shift_gate_go"])
         ref_th_hi = json.loads(json.dumps(ref)); ref_th_hi["t_hold_phys"] = 0.100510
         self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_th_hi, res_shifted=shf)["grid_shift_gate_go"])
+        # (k) Codex R1A-R4 R1-07 counterexamples: solver z=4, vox_z=1000 > solver_z, unchanged 6c solver z=120, or half v_wall -> REJECT!
+        ref_z4 = json.loads(json.dumps(ref)); ref_z4["grid"] = [160, 160, 4]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_z4, res_shifted=shf)["grid_shift_gate_go"])
+        ref_v1000 = json.loads(json.dumps(ref)); ref_v1000["voxel_load"]["vox_grid"] = [160, 160, 1000]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_v1000, res_shifted=shf)["grid_shift_gate_go"])
+        ref_zsame = json.loads(json.dumps(ref)); ref_zsame["grid"] = [160, 160, 120]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_zsame, res_shifted=shf)["grid_shift_gate_go"])
+        ref_vhalf = json.loads(json.dumps(ref)); ref_vhalf["v_wall"] = 0.5 * base["v_wall"]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_vhalf, res_shifted=shf)["grid_shift_gate_go"])
 
 
 if __name__ == "__main__":
