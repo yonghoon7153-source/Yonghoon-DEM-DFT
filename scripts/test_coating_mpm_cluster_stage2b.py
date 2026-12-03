@@ -92,9 +92,46 @@ class TestCoatingClusterStage2B(unittest.TestCase):
         )
         self.assertEqual(r4a["p1_01_domain_exit_release"]["planned_steps_breakdown"]["total"], 13060)
         self.assertEqual(r4a["p1_01_domain_exit_release"]["steps_recorded"], 12090)
-        # Verify runner resume guard checks trace.csv & trace_sha256
+        # Verify runner resume guard checks trace.csv, trace_sha256, & result_sha256
         src = (REPO / "scripts/coating_mpm_cluster_stage2b.py").read_text(encoding="utf-8")
-        self.assertIn("actual_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()", src)
+        self.assertIn("actual_res_sha = hashlib.sha256(res_bytes).hexdigest()", src)
+
+    def test_3a_c01_resume_valid_legacy_and_tampered_result(self) -> None:
+        import hashlib
+        import json
+
+        with tempfile.TemporaryDirectory(prefix="ct2b_resume_") as td:
+            arm_dir = Path(td) / "ARM_OK"
+            arm_dir.mkdir()
+            trace_bytes = b"step,phase,p_blade_n_over_sy\n0,PINCH,0.0\n"
+            (arm_dir / "trace.csv").write_bytes(trace_bytes)
+            t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            res_obj = {"arm_id": "ARM_OK", "status": "COMPLETE", "trace_sha256": t_sha, "peak_p_blade_over_sy": 0.42}
+            res_bytes = (json.dumps(res_obj) + "\n").encode("utf-8")
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            r_sha = hashlib.sha256(res_bytes).hexdigest()
+
+            # 1) Legacy receipt (NO arm_id in receipt.json) MUST return WITHOUT touching solver (engine=None!)
+            (arm_dir / "receipt.json").write_text(json.dumps({"trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
+            got = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
+            self.assertEqual(got["peak_p_blade_over_sy"], 0.42)
+
+            # 2) New receipt (WITH matching arm_id) MUST also return WITHOUT touching solver
+            (arm_dir / "receipt.json").write_text(json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
+            got2 = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
+            self.assertEqual(got2["peak_p_blade_over_sy"], 0.42)
+
+            # 3) Tampered result.json (even with intact trace.csv!) MUST reject skip and attempt solver (AttributeError on engine=None)
+            tampered = dict(res_obj, peak_p_blade_over_sy=0.99)
+            (arm_dir / "result.json").write_text(json.dumps(tampered) + "\n", encoding="utf-8")
+            with self.assertRaises(AttributeError):
+                c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
+
+            # 4) Mismatched arm_id in receipt MUST reject skip
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            (arm_dir / "receipt.json").write_text(json.dumps({"arm_id": "OTHER_ARM", "trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
+            with self.assertRaises(AttributeError):
+                c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
 
     def test_integer_cell_xshift_exact_parity(self) -> None:
         eng = cl.load_engine(REPO)

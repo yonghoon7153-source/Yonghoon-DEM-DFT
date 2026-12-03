@@ -5,7 +5,7 @@
 **Preregistration**: `docs/reviews/coating_mpm_cluster_stage2b_20261203/preregistration.md` (commit `4e6e78dfc`, handler commit `b5881b515`, original archive commit `ea804c02a`)
 **Raw Trace Archives**:
 - Stage 2B (32 new arms): `coating_stage2b_results.tar.gz` (`24,362,647 B`, SHA-256 `9108c24de41101555eec047b826a07f677f11b146c06577e10a24ceadb232de3`)
-- Stage 2 baseline (4 `s101 μ=0.5` arms, raw `final_state.npz` SHA-256 recorded in `stage2b_summary.json`): `coating_mpm_cluster_out_20261202.tar.gz` (`200800a3...1ae627e2`)
+- Stage 2 baseline (4 `s101 μ=0.5` arms, raw `final_state.npz` SHA-256 recorded in `stage2b_summary.json`): local archive `coating_mpm_cluster_out_20261202.tar.gz` (`SHA-256: 3ae444ed4f42947d0212321cbc7bfc184852a5aa2b66eb9aa3a8b673bf8b149f`; identical 16 internal files to original cluster tarball `200800a3...1ae627e2`)
 
 ---
 
@@ -50,7 +50,7 @@
    - Full-precision `S / F` median peak blade pressure ratios (rounded once at final reporting): **`5.13×`** (`5.133936`) at `μ = 0.00`, **`3.81×`** (`3.811170`) at `μ = 0.25`, and **`2.48×`** (`2.484546`) at `μ = 0.50`. At every `μ`, the lowest `S` arm exceeds the highest `F` arm by `+0.310`, `+0.319`, and `+0.255` `p_pk/σ_y` respectively.
    - Asymmetric seeds (`s202`, `s303`) exhibit much lower `F` peaks at `μ = 0.00` (`0.1127–0.1161`) than mirror-symmetric `s101` (`0.2680`); lateral symmetry-lock breaking is the hypothesized mechanism (note that seed rotation, perturbation, and pinch stroke vary together across seeds).
 2. **Condition-median friction amplification & corrected flattening upper bounds (`4A-C02`)**:
-   - Under `F` (`GapProjector`), increasing `μ: 0.00 → 0.25 → 0.50` raises the 3-seed median `p_pk` by **`+125%`** (`0.116134 → 0.161139 → 0.261273`, exact `+124.98%`) and `θ_cov@Pmax` median by **`+7.1°`** (`23.89° → 28.92° → 30.98°`).
+   - Under `F` (`GapProjector`), increasing `μ: 0.00 → 0.25 → 0.50` raises the 3-seed median `p_pk` by **`+125%`** (`0.116134 → 0.161136 → 0.261273`, exact `+124.98%`) and `θ_cov@Pmax` median by **`+7.1°`** (`23.89° → 28.92° → 30.98°`).
    - Under `F`, **all `μ`-condition medians of grain flattening stay `≤ 0.20%` (`0.01%–0.20%`), and `16/18` individual `F` arms stay `≤ 0.20%`**; the two exceptions are the symmetric `s101 μ = 0.50` arms (`F NORM 0.573%`, `F SHEAR 0.607%` — maximum individual `F` arm `0.6066%`, `mean_grain_ar ≤ 1.013`).
    - Under `S` (single-field), condition medians increase monotonically with `μ` in both modes (`NORM` `flat%`: `3.94% → 8.39% → 9.22%`, `AR`: `1.091 → 1.243 → 1.272`; `SHEAR` `flat%`: `5.03% [n=2] → 8.64% → 9.55%`, `AR`: `1.131 [n=2] → 1.251 → 1.287`). Individual-seed `S` peak pressure is not strictly monotonic (`s202`: `0.5992 → 0.5896 → 0.6120`), so monotonicity applies strictly to condition medians.
 3. **Scope guardrail & Stage 0 / 3D boundary**:

@@ -12,6 +12,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+import hashlib
 import json
 import math
 import sys
@@ -175,14 +176,18 @@ def run_cluster_arm_seeded(
     trace_path = out / "trace.csv"
     if res_path.exists() and rcpt_path.exists() and trace_path.exists() and n_steps_override is None:
         try:
-            prev_res = json.loads(res_path.read_text(encoding="utf-8"))
+            res_bytes = res_path.read_bytes()
+            prev_res = json.loads(res_bytes.decode("utf-8"))
             prev_rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
-            actual_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
+            actual_trace_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
+            actual_res_sha = hashlib.sha256(res_bytes).hexdigest()
+            rcpt_arm = prev_rcpt.get("arm_id")
             if (
                 prev_res.get("arm_id") == arm_id
-                and prev_rcpt.get("arm_id") == arm_id
-                and prev_res.get("trace_sha256") == actual_sha
-                and prev_rcpt.get("trace_sha256") == actual_sha
+                and (rcpt_arm is None or rcpt_arm == arm_id)
+                and prev_res.get("trace_sha256") == actual_trace_sha
+                and prev_rcpt.get("trace_sha256") == actual_trace_sha
+                and prev_rcpt.get("result_sha256") == actual_res_sha
                 and prev_res.get("status") in ("COMPLETE", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_PINCH")
             ):
                 print(f"[SKIP-CKPT] {arm_id}", flush=True)
@@ -426,6 +431,7 @@ def run_cluster_arm_seeded(
     driver.write_json(
         rcpt_path,
         dict(
+            arm_id=arm_id,
             label=LABEL,
             registration=REGISTRATION,
             trace_sha256=res["trace_sha256"],
