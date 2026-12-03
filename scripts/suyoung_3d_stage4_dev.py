@@ -30,7 +30,7 @@ import numpy as np
 
 LABEL = "DEVELOPMENT_DATA_ONLY"
 FIRST_RUN_TAG = "DEVELOPMENT_DATA_ONLY / GPU_FIRST_RUN"
-PHASE1_TAG = "DEVELOPMENT_DATA_ONLY / PRE_CODEX_PHASE1"
+PHASE1_TAG = "DEVELOPMENT_DATA_ONLY / PHASE1"
 
 
 # ---------------------------------------------------------------------------
@@ -60,6 +60,42 @@ def compute_quasistatic_v_wall(c_p, c_s, platen_mach=0.01, max_v_over_cs=0.04):
         v_over_cp=v_wall / float(c_p),
         v_over_cs=v_wall / float(c_s),
     )
+
+
+def compute_rayleigh_damp_coeff(zeta, c_p, h_box, dt):
+    """Dimensionless backward-Euler Rayleigh damping step coefficient c_m * dt.
+
+    Uses fundamental 1D axial mode omega_1 = pi * c_p / (2 * H) so c_m = 2 * zeta * omega_1.
+    Returns c_m_dt >= 0 (per-substep multiplier is 1 / (1 + c_m_dt)).
+    """
+    z = float(zeta)
+    if z <= 0.0:
+        return 0.0
+    omega_1 = math.pi * float(c_p) / (2.0 * max(float(h_box), 1e-6))
+    c_m = 2.0 * z * omega_1
+    return float(c_m * float(dt))
+
+
+def apply_affine_free_damping_vec(v, z_node, z_floor, z_lid, v_plate_z, c_m_dt_dev=0.0, c_m_dt_all=0.0, is_unload=0):
+    """Pure-NumPy reference for Phase 1B quasi-static grid velocity damping.
+
+    - Loading (is_unload == 0): damps only non-affine deviation v - (0, 0, v_plate_z * frac),
+      guaranteeing EXACT zero macro affine compression drag (P_drag == 0).
+    - Hold/Unload (is_unload != 0): isotropic Rayleigh damping v / (1 + c_m_dt_all) to
+      dissipate elastic rebound kinetic energy without zero-g granular gas drift.
+    """
+    v_out = np.asarray(v, dtype=np.float64).copy()
+    if int(is_unload) == 0 and float(c_m_dt_dev) > 0.0:
+        h_eff = max(float(z_lid) - float(z_floor), 1e-12)
+        frac = min(max((float(z_node) - float(z_floor)) / h_eff, 0.0), 1.0)
+        v_aff_z = float(v_plate_z) * frac
+        scale = 1.0 / (1.0 + float(c_m_dt_dev))
+        v_out[0] *= scale
+        v_out[1] *= scale
+        v_out[2] = v_aff_z + (v_out[2] - v_aff_z) * scale
+    elif int(is_unload) != 0 and float(c_m_dt_all) > 0.0:
+        v_out /= (1.0 + float(c_m_dt_all))
+    return v_out
 
 
 def update_detach_counter(p_top_frame_gpa, consec_zero, threshold_gpa=1e-4, req_frames=20):
@@ -1122,6 +1158,8 @@ def run_taichi_3d_load_unload(
     detach_threshold_gpa=1e-4,
     detach_frames=20,
     detach_extra_steps=500,
+    damp_load_dev=0.0,
+    damp_unload=0.0,
     label=None,
     seed=101,
     arch="cuda",
@@ -1182,6 +1220,11 @@ def run_taichi_3d_load_unload(
     mu_c_val = float(mu_contact)
     vw_info = compute_quasistatic_v_wall(cfl["c_p"], cfl["c_s"], platen_mach=platen_mach, max_v_over_cs=max_v_over_cs)
     v_wall = float(vw_info["v_wall"])
+    h_box_ref = max(z_lid_init - dx, dx)
+    damp_dev_c = compute_rayleigh_damp_coeff(damp_load_dev, cfl["c_p"], h_box_ref, dt)
+    damp_ul_c = compute_rayleigh_damp_coeff(damp_unload, cfl["c_p"], h_box_ref, dt)
+    use_damp_dev = damp_dev_c > 0.0
+    use_damp_ul = damp_ul_c > 0.0
 
     kw = dict(arch=ti.cuda if arch == "cuda" else ti.cpu, default_fp=ti.f32, random_seed=int(seed))
     if arch == "cuda":
@@ -1212,6 +1255,7 @@ def run_taichi_3d_load_unload(
     u4_neg_sub = ti.field(dtype=ti.i32, shape=())
     contact_2_step = ti.field(dtype=ti.i32, shape=())
     contact_3p_step = ti.field(dtype=ti.i32, shape=())
+    ke_step = ti.field(dtype=ti.f32, shape=())
 
     x.from_numpy(pts_box)
     v.fill(0.0)
@@ -1251,6 +1295,7 @@ def run_taichi_3d_load_unload(
         bot_imp[None] = 0.0
         contact_2_step[None] = 0
         contact_3p_step[None] = 0
+        ke_step[None] = 0.0
 
         for p in range(n_pts):
             Xp = x[p] * inv_dx
@@ -1310,11 +1355,26 @@ def run_taichi_3d_load_unload(
                     ])
                     ti.atomic_add(grid_grad[fp_id, ii, jj, kk], pvol * gvec)
 
-        # Grid pass 1: momentum -> velocity (with pvol-scaled noise cutoff)
+        # Grid pass 1: momentum -> velocity (with pvol-scaled noise cutoff & optional Phase 1B damping)
         for f, i, j, k in grid_m:
             m = grid_m[f, i, j, k]
             if m > m_cut_grid:
-                grid_v[f, i, j, k] = grid_v[f, i, j, k] / m
+                gv = grid_v[f, i, j, k] / m
+                if ti.static(use_damp_dev):
+                    if is_unload == 0:
+                        z_node = ti.cast(k, ti.f32) * dx
+                        h_eff = ti.max(z_lid - dx, dx)
+                        frac = ti.min(ti.max((z_node - dx) / h_eff, 0.0), 1.0)
+                        v_aff_z = v_plate_z * frac
+                        scale_d = 1.0 / (1.0 + damp_dev_c)
+                        gv[0] = gv[0] * scale_d
+                        gv[1] = gv[1] * scale_d
+                        gv[2] = v_aff_z + (gv[2] - v_aff_z) * scale_d
+                if ti.static(use_damp_ul):
+                    if is_unload != 0:
+                        scale_u = 1.0 / (1.0 + damp_ul_c)
+                        gv = gv * scale_u
+                grid_v[f, i, j, k] = gv
             else:
                 grid_v[f, i, j, k] = ti.Vector([0.0, 0.0, 0.0])
 
@@ -1374,6 +1434,7 @@ def run_taichi_3d_load_unload(
                 new_C += 4.0 * inv_dx * inv_dx * weight * g_v.outer_product(dpos)
             v[p] = new_v
             C[p] = new_C
+            ti.atomic_add(ke_step[None], 0.5 * pvol * new_v.dot(new_v))
             nx_p = x[p] + dt * new_v
             nx_p[0] = nx_p[0] - ti.floor(nx_p[0])
             nx_p[1] = nx_p[1] - ti.floor(nx_p[1] / ly_box) * ly_box
@@ -1422,6 +1483,9 @@ def run_taichi_3d_load_unload(
     c2_target = 0
     c3_target = 0
     aborted_nonfinite = False
+    w_ext_load = 0.0
+    ke_at_target = 0.0
+    ke_max_load = 0.0
 
     for fr in range(1, max_load_frames + 1):
         frame_ptop_sum[None] = 0.0
@@ -1432,6 +1496,9 @@ def run_taichi_3d_load_unload(
             steps_load_done += 1
         p_top_fr = float(frame_ptop_sum[None]) / sub_n
         p_bot_fr = float(frame_pbot_sum[None]) / sub_n
+        ke_now = float(ke_step[None])
+        ke_max_load = max(ke_max_load, ke_now)
+        w_ext_load += p_top_fr * box_area * (v_wall * dt * sub_n)
         max_ptop_frame = max(max_ptop_frame, p_top_fr)
         max_pbot_frame = max(max_pbot_frame, p_bot_fr)
         c2_now = int(contact_2_step[None])
@@ -1451,6 +1518,7 @@ def run_taichi_3d_load_unload(
             row = dict(
                 phase="load", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
                 porosity=round(por_fr, 5), p_top_gpa=round(p_top_fr, 5), p_bot_gpa=round(p_bot_fr, 5),
+                ke=round(ke_now, 8),
             )
             if use_contact:
                 row["c2_nodes"] = c2_now
@@ -1466,11 +1534,13 @@ def run_taichi_3d_load_unload(
             p_top_at_target = p_top_fr
             p_bot_at_target = p_bot_fr
             por_at_target = por_fr
+            ke_at_target = ke_now
             c2_target = c2_now
             c3_target = c3_now
             row = dict(
                 phase="load_target", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
                 porosity=round(por_fr, 5), p_top_gpa=round(p_top_fr, 5), p_bot_gpa=round(p_bot_fr, 5),
+                ke=round(ke_now, 8),
             )
             if use_contact:
                 row["c2_nodes"] = c2_now
@@ -1575,6 +1645,7 @@ def run_taichi_3d_load_unload(
         detached = bool(p_top_ul_end <= float(detach_threshold_gpa))
 
     ti.sync()
+    ke_ul_end = float(ke_step[None])
     z_np_ul = x.to_numpy()[:, 2]
     z_fin_ul = z_np_ul[np.isfinite(z_np_ul)]
     z_bed_p995_ul_um = float(np.percentile(z_fin_ul, 99.5) - dx) * lx_um if len(z_fin_ul) > 0 else 0.0
@@ -1669,6 +1740,16 @@ def run_taichi_3d_load_unload(
         min_p_top_unload_gpa=round(min_ptop_ul, 6),
         p_top_unload_end_gpa=round(p_top_ul_end, 6),
         p_bot_unload_end_gpa=round(p_bot_ul_end, 6),
+        damp_load_dev_zeta=float(damp_load_dev),
+        damp_unload_zeta=float(damp_unload),
+        damp_dev_c_step=round(damp_dev_c, 8),
+        damp_ul_c_step=round(damp_ul_c, 8),
+        w_ext_load=round(w_ext_load, 8),
+        ke_at_target=round(ke_at_target, 8),
+        ke_max_load=round(ke_max_load, 8),
+        ke_at_unload_end=round(ke_ul_end, 8),
+        ke_over_wext_at_target=round(ke_at_target / max(w_ext_load, 1e-12), 6),
+        ke_over_wext_unload_end=round(ke_ul_end / max(w_ext_load, 1e-12), 6),
         u4_neg_top_steps=u4_neg,
         nonfinite_count=nonfin,
         aborted_nonfinite=aborted_nonfinite,
@@ -1740,6 +1821,8 @@ def main(argv=None):
     lu.add_argument("--detach-threshold", type=float, default=1e-4)
     lu.add_argument("--detach-frames", type=int, default=20)
     lu.add_argument("--detach-extra-steps", type=int, default=500)
+    lu.add_argument("--damp-load-dev", type=float, default=0.0)
+    lu.add_argument("--damp-unload", type=float, default=0.0)
     lu.add_argument("--label", default=None)
     lu.add_argument("--seed", type=int, default=101)
     lu.add_argument("--arch", default="cuda", choices=("cpu", "cuda"))
@@ -1799,7 +1882,9 @@ def main(argv=None):
             color_cutoff_extra=args.color_cutoff_extra, contact_sweeps=args.contact_sweeps,
             auto_detach=args.auto_detach, max_unload_steps=args.max_unload_steps,
             detach_threshold_gpa=args.detach_threshold, detach_frames=args.detach_frames,
-            detach_extra_steps=args.detach_extra_steps, label=args.label,
+            detach_extra_steps=args.detach_extra_steps,
+            damp_load_dev=args.damp_load_dev, damp_unload=args.damp_unload,
+            label=args.label,
             seed=args.seed, arch=args.arch, gpu_mem_gb=args.gpu_mem,
         )
         txt = json.dumps(res, indent=2)

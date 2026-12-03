@@ -298,6 +298,28 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         src = (REPO / "scripts/suyoung_3d_stage4_dev.py").read_text(encoding="utf-8")
         self.assertNotIn("ti.cast(Xp - 0.5", src)
 
+    def test_phase1b_affine_free_and_unload_rayleigh_damping(self):
+        self.assertEqual(s3d.compute_rayleigh_damp_coeff(0.0, 5.0, 1.0, 1e-4), 0.0)
+        c_dt = s3d.compute_rayleigh_damp_coeff(0.05, 5.0, 1.0, 1e-4)
+        self.assertAlmostEqual(c_dt, 2.0 * 0.05 * (math.pi * 5.0 / 2.0) * 1e-4, places=15)
+        # Pure affine compression velocity profile must incur ZERO drag under affine-free loading damping!
+        z_floor, z_lid, v_plate = 0.01, 0.81, -0.05
+        for z in (0.01, 0.21, 0.41, 0.61, 0.81):
+            frac = (z - z_floor) / (z_lid - z_floor)
+            v_aff = np.array([0.0, 0.0, v_plate * frac])
+            v_out = s3d.apply_affine_free_damping_vec(v_aff, z, z_floor, z_lid, v_plate, c_m_dt_dev=0.25, is_unload=0)
+            np.testing.assert_allclose(v_out, v_aff, atol=1e-15)
+        # Non-affine perturbation is damped cleanly without shifting affine baseline
+        v_pert = np.array([0.4, -0.3, v_plate * 0.5 + 0.2])
+        v_d = s3d.apply_affine_free_damping_vec(v_pert, 0.41, z_floor, z_lid, v_plate, c_m_dt_dev=0.25, is_unload=0)
+        self.assertAlmostEqual(v_d[0], 0.4 / 1.25, places=14)
+        self.assertAlmostEqual(v_d[1], -0.3 / 1.25, places=14)
+        self.assertAlmostEqual(v_d[2], v_plate * 0.5 + 0.2 / 1.25, places=14)
+        # Unload isotropic damping scales all 3 components equally and strictly dissipates KE
+        v_ul = s3d.apply_affine_free_damping_vec(np.array([0.3, -0.4, 0.5]), 0.41, z_floor, z_lid, +0.05, c_m_dt_all=0.10, is_unload=1)
+        np.testing.assert_allclose(v_ul, np.array([0.3, -0.4, 0.5]) / 1.10, atol=1e-14)
+        self.assertLess(float(np.dot(v_ul, v_ul)), float(np.dot([0.3, -0.4, 0.5], [0.3, -0.4, 0.5])))
+
 
 if __name__ == "__main__":
     unittest.main()
