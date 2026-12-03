@@ -25,12 +25,13 @@ try {
   }
   if (-not $Message) {
     $today = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $Message = "deploy(todaykospi): update market snapshot & comic ($today)"
+    $Message = "deploy(todaykospi): update market snapshot ($today)"
   }
   git commit -m $Message
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-  git push -u origin $Branch
+  # Override WSL credential helper path so Windows GCM runs cleanly without stderr noise
+  git -c credential.helper= -c credential.helper=manager push -u origin $Branch
   exit $LASTEXITCODE
 } finally {
   Pop-Location

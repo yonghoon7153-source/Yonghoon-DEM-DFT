@@ -8,6 +8,8 @@ data/market.db-*
 data/cache/
 data/releases/
 data/run_daily.lock
+data/sensor_state.json
+data/last_auto_publish.txt
 data/comics/*/codex_review_*
 data/comics/*/ready_for_codex.json
 data/comics/*/storyboard.json

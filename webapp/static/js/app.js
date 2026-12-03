@@ -1246,9 +1246,192 @@
     }
   }
 
+  function fmtEok(v) {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    var n = Math.round(Number(v));
+    var sign = n > 0 ? "+" : (n < 0 ? "-" : "");
+    var av = Math.abs(n);
+    if (av >= 10000) {
+      var jo = Math.floor(av / 10000);
+      var rem = av % 10000;
+      return rem ? (sign + jo.toLocaleString("ko-KR") + "조 " + rem.toLocaleString("ko-KR") + "억") : (sign + jo.toLocaleString("ko-KR") + "조");
+    }
+    return sign + av.toLocaleString("ko-KR") + "억";
+  }
+
+  function applyDirectionClass(el, num) {
+    if (!el) return;
+    el.classList.remove("up", "down", "muted");
+    if (num === null || num === undefined || isNaN(num) || Number(num) === 0) el.classList.add("muted");
+    else if (Number(num) > 0) el.classList.add("up");
+    else el.classList.add("down");
+  }
+
+  function applyLiveMacroDom(macro) {
+    if (!macro || !Array.isArray(macro.indices)) return;
+    var updEl = document.getElementById("macro-updated-at");
+    if (updEl && macro.updated_at) updEl.textContent = macro.updated_at;
+
+    macro.indices.forEach(function (idx) {
+      var valStr = "—";
+      if (idx.close !== null && idx.close !== undefined) {
+        valStr = idx.unit === "pt"
+          ? Number(idx.close).toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : Number(idx.close).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      }
+      var chgStr = fmtPct(idx.change_pct, true, 2);
+
+      // 1) Top ticker strip (all 4 pages)
+      var tk = document.querySelector('[data-live-tk="' + idx.id + '"]');
+      if (tk) {
+        var tkv = tk.querySelector("[data-tk-val]");
+        var tkc = tk.querySelector("[data-tk-chg]");
+        if (tkv) tkv.textContent = valStr;
+        if (tkc) { tkc.textContent = chgStr; applyDirectionClass(tkc, idx.change_pct); }
+        tk.title = (idx.source || "") + " · " + (idx.observed_at || "") + " (" + (idx.session || "") + ")";
+      }
+
+      // 2) Home KOSPI/KOSDAQ main cards
+      var box = document.querySelector('[data-live-box="' + idx.id + '"]');
+      if (box) {
+        var cEl = box.querySelector("[data-live-close]");
+        var chEl = box.querySelector("[data-live-chg]");
+        var sEl = box.querySelector("[data-live-sess]");
+        var oEl = box.querySelector("[data-live-obs]");
+        if (cEl) cEl.textContent = valStr;
+        if (chEl) { chEl.textContent = chgStr; applyDirectionClass(chEl, idx.change_pct); }
+        if (sEl && idx.session) sEl.textContent = idx.session;
+        if (oEl && idx.observed_at) oEl.textContent = idx.observed_at;
+      }
+
+      // 3) Home global 4-col mini cards
+      var mini = document.querySelector('[data-live-mini="' + idx.id + '"]');
+      if (mini) {
+        var mcEl = mini.querySelector("[data-live-close]");
+        var mchEl = mini.querySelector("[data-live-chg]");
+        var msEl = mini.querySelector("[data-live-sess]");
+        var moEl = mini.querySelector("[data-live-obs]");
+        if (mcEl) mcEl.textContent = idx.close !== null && idx.close !== undefined ? (idx.unit === "pt" ? valStr : valStr + "원") : "—";
+        if (mchEl) { mchEl.textContent = chgStr; applyDirectionClass(mchEl, idx.change_pct); }
+        if (msEl && idx.session) msEl.textContent = idx.session;
+        if (moEl && idx.observed_at) moEl.textContent = idx.observed_at;
+      }
+    });
+
+    // 4) Home breadth + investor flows (KOSPI/KOSDAQ)
+    var br = macro.breadth || {};
+    Object.keys(br).forEach(function (sym) {
+      var b = br[sym];
+      if (!b) return;
+      var upN = (b.rise || 0) + (b.upper || 0);
+      var dnN = (b.fall || 0) + (b.lower || 0);
+      var flN = b.steady || 0;
+      var tot = (upN + dnN + flN) || 1;
+      var upPct = Math.round((upN * 10000) / tot) / 100;
+      var flPct = Math.round((flN * 10000) / tot) / 100;
+      var dnPct = Math.max(0, Math.round((100 - upPct - flPct) * 100) / 100);
+      var flatMid = Math.round((upPct + flPct / 2) * 100) / 100;
+
+      var bBox = document.querySelector('[data-live-breadth="' + sym + '"]');
+      if (bBox) {
+        var elUp = bBox.querySelector("[data-b-up]");
+        var elUpP = bBox.querySelector("[data-b-uppct]");
+        var elDn = bBox.querySelector("[data-b-dn]");
+        var elDnP = bBox.querySelector("[data-b-dnpct]");
+        var elFl = bBox.querySelector("[data-b-fl]");
+        var barUp = bBox.querySelector("[data-bar-up]");
+        var barFl = bBox.querySelector("[data-bar-fl]");
+        var barDn = bBox.querySelector("[data-bar-dn]");
+        var track = bBox.querySelector("[data-bar-track]");
+        var ptr = bBox.querySelector("[data-bar-ptr]");
+        if (elUp) elUp.textContent = fmtInt(upN);
+        if (elUpP) elUpP.textContent = "(" + Math.round(upPct) + "%)";
+        if (elDn) elDn.textContent = fmtInt(dnN);
+        if (elDnP) elDnP.textContent = "(" + Math.round(dnPct) + "%)";
+        if (elFl) elFl.textContent = "보합 " + fmtInt(flN);
+        if (barUp) barUp.style.width = upPct + "%";
+        if (barFl) barFl.style.width = flPct + "%";
+        if (barDn) barDn.style.width = dnPct + "%";
+        if (track) track.style.setProperty("--mid", flatMid + "%");
+        if (ptr) ptr.style.left = flatMid + "%";
+      }
+
+      var fBox = document.querySelector('[data-live-flow="' + sym + '"]');
+      if (fBox) {
+        var fFor = fBox.querySelector("[data-f-for]");
+        var fInst = fBox.querySelector("[data-f-inst]");
+        var fPers = fBox.querySelector("[data-f-pers]");
+        if (fFor) { fFor.textContent = fmtEok(b.foreign_eok); applyDirectionClass(fFor, b.foreign_eok); }
+        if (fInst) { fInst.textContent = fmtEok(b.institution_eok); applyDirectionClass(fInst, b.institution_eok); }
+        if (fPers) { fPers.textContent = fmtEok(b.personal_eok); applyDirectionClass(fPers, b.personal_eok); }
+      }
+    });
+  }
+
+  function runPublicRefresh(manual) {
+    var btn = document.getElementById("public-refresh-btn");
+    var lab = btn ? btn.querySelector(".refresh-label") : null;
+    if (manual && btn) {
+      btn.disabled = true;
+      if (lab) lab.textContent = "갱신 중…";
+    }
+    var ts = Date.now();
+    // 1) Fetch 60s edge-cached 1-minute live macro/breadth (always fast, zero build quota)
+    var pMacro = fetchJson("/api/live-macro?t=" + ts, { cache: "no-store" })
+      .then(function (m) { applyLiveMacroDom(m); return m; })
+      .catch(function () { return null; });
+
+    // 2) Reload latest published snapshot/stocks if user clicked refresh manually
+    var pSnap = manual
+      ? fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
+          .then(function (snap) {
+            state.snapshot = snap;
+            if (document.getElementById("screener-root")) {
+              state.allStocks = null;
+              if (state.tab === "all" || state.tab === "watchlist") {
+                return ensureAllStocks().then(function () { renderScreener(); return snap; });
+              }
+              renderScreener();
+            }
+            return snap;
+          })
+          .catch(function () { return null; })
+      : Promise.resolve(null);
+
+    // 3) Traffic-driven visitor sensor: ping /api/refresh-signal (server enforces 30-min cooldown)
+    var pSignal = fetch("/api/refresh-signal", { method: "POST" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+
+    Promise.all([pMacro, pSnap, pSignal]).then(function (res) {
+      if (!manual || !btn) return;
+      var sig = res[2];
+      if (lab) {
+        if (sig && sig.queued) lab.textContent = "전종목 갱신 요청됨";
+        else lab.textContent = "최신 시세 반영됨";
+      }
+      setTimeout(function () {
+        btn.disabled = false;
+        if (lab) lab.textContent = "시세 갱신";
+      }, 3000);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMisc();
     initCmdk();
     initScreenerPage();
+
+    // Public share site (todaykospi.bmlwork.kr):
+    // - Traffic-driven auto-refresh ONCE on first arrival (60s edge-cached live macro + 30m-throttled sensor)
+    // - Explicit manual "시세 갱신" button for on-demand refresh on any page
+    var pubBtn = document.getElementById("public-refresh-btn");
+    if (pubBtn) {
+      pubBtn.addEventListener("click", function () { runPublicRefresh(true); });
+    }
+    if (IS_STATIC) {
+      // Refresh live 1-min macro once on initial visit (lightweight, zero wasted idle polling!)
+      runPublicRefresh(false);
+    }
   });
 })();

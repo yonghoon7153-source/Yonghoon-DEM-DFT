@@ -88,7 +88,11 @@ def test_static_freeze_clean_output():
     assert "💬 오늘의 국장 · 핫이슈 · 유튜브" in comic_html
     assert "Codex 독립 교차검수" not in comic_html
     assert "data-static-build=\"1\"" in comic_html
+    assert 'id="public-refresh-btn"' in comic_html
+    assert 'id="refresh-btn"' not in comic_html
     headers_txt = (dist / "_headers").read_text(encoding="utf-8")
     assert "Strict-Transport-Security:" in headers_txt
     assert "X-Frame-Options: DENY" in headers_txt
     assert "object-src 'none'" in headers_txt
+    assert (ROOT / "functions" / "api" / "live-macro.js").exists()
+    assert (ROOT / "functions" / "api" / "refresh-signal.js").exists()

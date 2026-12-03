@@ -50,6 +50,7 @@ app.jinja_env.filters.update(C.FILTERS)
 
 _job_lock = threading.Lock()
 _job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
+_live_macro_cache: dict = {"ts": 0.0, "data": None}
 _scheduler = None
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -281,6 +282,23 @@ def api_briefing_by_date(date_str: str):
 @app.route("/api/palette.json")
 def api_palette():
     return jsonify({"items": C.palette_items(C.load_snapshot(), C.load_stocks_index())})
+
+
+@app.route("/api/live-macro")
+def api_live_macro():
+    """1분(60초 TTL) 실시간 지수·환율·수급 API (Cloudflare Pages Function과 동일 스키마)."""
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}})
+    import time as _t
+    now = _t.time()
+    if _live_macro_cache["data"] is not None and (now - _live_macro_cache["ts"]) < 60.0:
+        return jsonify(_live_macro_cache["data"])
+    from krx_desk import collector  # Lazy import
+    data = collector.fetch_macro_and_breadth()
+    data["cache_ttl_sec"] = 60
+    _live_macro_cache["ts"] = now
+    _live_macro_cache["data"] = data
+    return jsonify(data)
 
 
 @app.route("/api/stock/<code>")

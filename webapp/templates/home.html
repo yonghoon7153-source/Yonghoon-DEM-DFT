@@ -45,7 +45,7 @@
       <h2 class="panel-title">국내 시장 체온 · 수급 &amp; 글로벌 지표</h2>
       <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">네이버 금융 경유 KRX·해외 시장 지연 시세 · 각 시장별 기준 시각과 세션(마감/장중)을 분리 표시합니다.</div>
     </div>
-    <span class="mono muted" style="font-size:var(--fs-3xs);">{{ S.macro.updated_at or '' }}</span>
+    <span class="mono muted" id="macro-updated-at" style="font-size:var(--fs-3xs);">{{ S.macro.updated_at or '' }}</span>
   </div>
 
   <div class="idx-cards">
@@ -55,18 +55,18 @@
     {% set dn_n = (b.get('fall', 0) + b.get('lower', 0)) %}
     {% set fl_n = b.get('steady', 0) %}
     {% set tot_n = (up_n + dn_n + fl_n) or 1 %}
-    <div class="idx-box">
+    <div class="idx-box" data-live-box="{{ idx.id }}">
       <div class="idx-top">
-        <span class="idx-name">{{ idx.name }} <span class="idx-sess">{{ idx.session or '' }}</span></span>
-        <span class="idx-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}">
+        <span class="idx-name">{{ idx.name }} <span class="idx-sess" data-live-sess>{{ idx.session or '' }}</span></span>
+        <span class="idx-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-live-chg>
           {{ idx.change_pct | fmt_pct(true, 2) }}
         </span>
       </div>
-      <div class="idx-close">
+      <div class="idx-close" data-live-close>
         {% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) }}{% else %}—{% endif %}
       </div>
       {% if idx.observed_at %}
-      <div class="idx-obs mono muted">{{ idx.observed_at }}</div>
+      <div class="idx-obs mono muted" data-live-obs>{{ idx.observed_at }}</div>
       {% endif %}
       {% set pts = idx.sparkline | sparkline_pts(180, 36, 3) %}
       {% if pts %}
@@ -80,33 +80,33 @@
       {% set fl_pct = (fl_n * 100 / tot_n) | round(2) %}
       {% set dn_pct = (100 - up_pct - fl_pct) | round(2) %}
       {% set flat_mid = (up_pct + fl_pct / 2) | round(2) %}
-      <div class="breadth-block">
+      <div class="breadth-block" data-live-breadth="{{ idx.id }}">
         <div class="breadth-top-meta">
-          <span class="up">상승 <b>{{ up_n | fmt_int }}</b> <span class="muted">({{ up_pct | round(0) | int }}%)</span></span>
-          <span class="down">하락 <b>{{ dn_n | fmt_int }}</b> <span class="muted">({{ dn_pct | round(0) | int }}%)</span></span>
+          <span class="up">상승 <b data-b-up>{{ up_n | fmt_int }}</b> <span class="muted" data-b-uppct>({{ up_pct | round(0) | int }}%)</span></span>
+          <span class="down">하락 <b data-b-dn>{{ dn_n | fmt_int }}</b> <span class="muted" data-b-dnpct>({{ dn_pct | round(0) | int }}%)</span></span>
         </div>
         <div class="breadth-bar" title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}">
-          <span class="breadth-up" style="width:{{ up_pct }}%"></span>
-          <span class="breadth-flat" style="width:{{ fl_pct }}%"></span>
-          <span class="breadth-dn" style="width:{{ dn_pct }}%"></span>
+          <span class="breadth-up" data-bar-up style="width:{{ up_pct }}%"></span>
+          <span class="breadth-flat" data-bar-fl style="width:{{ fl_pct }}%"></span>
+          <span class="breadth-dn" data-bar-dn style="width:{{ dn_pct }}%"></span>
         </div>
-        <div class="breadth-flat-track" style="--mid:{{ flat_mid }}%">
-          <span class="breadth-pointer" style="left:{{ flat_mid }}%" aria-hidden="true"></span>
-          <span class="breadth-flat-pill" title="보합(0%): 전일 종가와 변동이 없는 종목 수">보합 {{ fl_n | fmt_int }}</span>
+        <div class="breadth-flat-track" data-bar-track style="--mid:{{ flat_mid }}%">
+          <span class="breadth-pointer" data-bar-ptr style="left:{{ flat_mid }}%" aria-hidden="true"></span>
+          <span class="breadth-flat-pill" data-b-fl title="보합(0%): 전일 종가와 변동이 없는 종목 수">보합 {{ fl_n | fmt_int }}</span>
         </div>
       </div>
-      <div class="flow-grid">
+      <div class="flow-grid" data-live-flow="{{ idx.id }}">
         <div class="flow-cell">
           <span class="flow-lbl">외국인</span>
-          <b class="flow-val {% if b.foreign_eok is not none and b.foreign_eok > 0 %}up{% elif b.foreign_eok is not none and b.foreign_eok < 0 %}down{% endif %}">{{ b.foreign_eok | fmt_eok }}</b>
+          <b class="flow-val {% if b.foreign_eok is not none and b.foreign_eok > 0 %}up{% elif b.foreign_eok is not none and b.foreign_eok < 0 %}down{% endif %}" data-f-for>{{ b.foreign_eok | fmt_eok }}</b>
         </div>
         <div class="flow-cell">
           <span class="flow-lbl">기관</span>
-          <b class="flow-val {% if b.institution_eok is not none and b.institution_eok > 0 %}up{% elif b.institution_eok is not none and b.institution_eok < 0 %}down{% endif %}">{{ b.institution_eok | fmt_eok }}</b>
+          <b class="flow-val {% if b.institution_eok is not none and b.institution_eok > 0 %}up{% elif b.institution_eok is not none and b.institution_eok < 0 %}down{% endif %}" data-f-inst>{{ b.institution_eok | fmt_eok }}</b>
         </div>
         <div class="flow-cell">
           <span class="flow-lbl">개인</span>
-          <b class="flow-val {% if b.personal_eok is not none and b.personal_eok > 0 %}up{% elif b.personal_eok is not none and b.personal_eok < 0 %}down{% endif %}">{{ b.personal_eok | fmt_eok }}</b>
+          <b class="flow-val {% if b.personal_eok is not none and b.personal_eok > 0 %}up{% elif b.personal_eok is not none and b.personal_eok < 0 %}down{% endif %}" data-f-pers>{{ b.personal_eok | fmt_eok }}</b>
         </div>
       </div>
       {% endif %}
@@ -117,14 +117,14 @@
   {# 글로벌 핵심 지표 균등 4열 그리드 (모바일 2x2 · 시장별 관측 시각·세션 표기) #}
   <div class="macro-mini-grid">
     {% for idx in S.macro.indices if idx.id not in ('KOSPI', 'KOSDAQ') %}
-    <div class="macro-mini-card">
+    <div class="macro-mini-card" data-live-mini="{{ idx.id }}">
       <div class="mm-head">
         <span class="mm-name">{{ idx.name.replace('필라델피아 반도체', '반도체 SOX') }}</span>
-        {% if idx.session %}<span class="mm-sess">{{ idx.session }}</span>{% endif %}
+        {% if idx.session %}<span class="mm-sess" data-live-sess>{{ idx.session }}</span>{% endif %}
       </div>
-      <div class="mm-val">{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}원".format(idx.close) }}{% else %}—{% endif %}</div>
-      <div class="mm-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}">{{ idx.change_pct | fmt_pct(true, 2) }}</div>
-      {% if idx.observed_at %}<div class="mm-obs mono">{{ idx.observed_at }}</div>{% endif %}
+      <div class="mm-val" data-live-close>{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}원".format(idx.close) }}{% else %}—{% endif %}</div>
+      <div class="mm-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-live-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</div>
+      {% if idx.observed_at %}<div class="mm-obs mono" data-live-obs>{{ idx.observed_at }}</div>{% endif %}
     </div>
     {% endfor %}
   </div>

@@ -29,13 +29,13 @@
 <div class="ticker-bar" aria-label="주요 시장 지수">
   <div class="ticker-inner">
     {% for idx in macro_indices %}
-    <div class="tk-pill" title="{{ idx.source or '' }} · {{ idx.observed_at or '' }} ({{ idx.session or '' }})">
+    <div class="tk-pill" data-live-tk="{{ idx.id }}" title="{{ idx.source or '' }} · {{ idx.observed_at or '' }} ({{ idx.session or '' }})">
       <span class="tk-name">{{ idx.name }}</span>
-      <span class="tk-val">{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}".format(idx.close) }}{% else %}—{% endif %}</span>
-      <span class="tk-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}">{{ idx.change_pct | fmt_pct(true, 2) }}</span>
+      <span class="tk-val" data-tk-val>{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}".format(idx.close) }}{% else %}—{% endif %}</span>
+      <span class="tk-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}" data-tk-chg>{{ idx.change_pct | fmt_pct(true, 2) }}</span>
     </div>
     {% endfor %}
-    <span class="tk-meta">기준 {{ meta.as_of_date }} · 교육·참고용(지연시세) · 분석 {{ meta.analyzed_count | fmt_int }}종목</span>
+    <span class="tk-meta" id="tk-meta">기준 {{ meta.as_of_date }} · 교육·참고용(지연시세) · 분석 {{ meta.analyzed_count | fmt_int }}종목</span>
   </div>
 </div>
 
@@ -63,7 +63,12 @@
         <kbd class="kbd">⌘K</kbd>
       </button>
 
-      {% if not is_static_build %}
+      {% if is_static_build %}
+      <button type="button" class="icon-btn" id="public-refresh-btn" title="1분 실시간 지수·수급 갱신 및 최신 데이터 확인">
+        <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>
+        <span class="refresh-label">시세 갱신</span>
+      </button>
+      {% else %}
       <button type="button" class="icon-btn" id="refresh-btn" title="전종목 최신 시세·뉴스 수동 갱신">
         <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>
         <span class="refresh-label">지금 갱신</span>
