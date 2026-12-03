@@ -109,7 +109,7 @@ mkdir -p ~/work/ibb_jobs && cd ~/work/ibb_jobs && cat > build_qe741_gpu.sbatch <
 #!/bin/bash
 #SBATCH -J qe741_build
 #SBATCH -p rtx3090
-#SBATCH --qos=rtx3090-3
+#SBATCH --qos=rtx3090-5
 #SBATCH -N 1
 #SBATCH -n 1
 #SBATCH -c 16
@@ -183,7 +183,7 @@ B=~/work/ibb_bench_2026_12; mkdir -p $B/A_G1 $B/A_G3p $B/K_G3p $B/K_G3k && cd ~/
 cd ~/work/ibb_jobs && cat > bench.sbatch <<'EOF'
 #!/bin/bash
 #SBATCH -p rtx3090
-#SBATCH --qos=rtx3090-3
+#SBATCH --qos=rtx3090-5
 #SBATCH -N 1
 #SBATCH -o %x_%j.log
 # 한 갈래 = 폴더 하나 (-J 이름) · 랭크 하나에 GPU 한 장 · NK = 풀 수 · VERIFY=1 이면 앞에 UMA · D3 · 환경 기록
@@ -223,6 +223,7 @@ J1=$(sbatch --parsable ${ACCT:+-A $ACCT} -J A_G1 -n 1 -c 20 --gres=gpu:rtx3090:1
 
 ##############################################################################
 # PHASE 7 — 3 장 · CPU 60 시험 (A_G1 이 끝나고 PWSCF v.7.4.1 · JOB DONE 이 보이면) · 관리자 답 12-02 조건 · 잡마다 --time 1 h 30 m (한도 7 일)
+#   ⏩ 12-03 부터 qos rtx3090-5 (GPU 5 · CPU 100 · qos 시간 한도 없음 · 파티션 최대 14 일 · rtx3090-3 은 계정에서 빠짐 — 옛 qos 로 내면 거부) · 아래 줄은 12-02 시험 때 기록 ·
 #   ⚠ DEM 과 나눠 쓴다 (DEM 쪽 답 12-02): 평소 DFT 2 장 + DEM 1 장 (같은 계정 qos rtx3090-3 = GPU 3 · CPU 60) ·
 #     이 Phase 는 GPU 3 장 또는 GPU 노드 CPU 60 을 혼자 쓴다 → **시작 전 DEM 에 알리고 DEM 0 장을 확인한 뒤 제출** · 창 = 아래 여섯 잡 차례 (어림 3–5 h · 최대 9 h)
 #   한 노드 3 장:  A_G3p = A_s3 (Γ) 평면파 나눔 (-nk 1) · K_G3p = k222 (k 8 · 한 장 추정 29.4 GB → 24 GB 에 안 듦) 평면파 나눔 ·
@@ -250,7 +251,7 @@ cd "$HOME/work/ibb_bench_2026_12/$SLURM_JOB_NAME" || exit 2
 T0=$(date +%s); mpirun -np "$SLURM_NTASKS" "$HOME/qe-7.4.1/bin/pw.x" -nk 1 -in scf.in > scf.out 2> scf.err; RC=$?
 echo "RC=$RC WALL_S=$(( $(date +%s) - T0 ))" > done.txt; rm -rf tmp
 EOF
-A=${ACCT:+-A $ACCT}; J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && J5=$(sbatch --parsable $A -J K_X3p -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 01:30:00 --export=ALL,NK=1 --dependency=afterany:$J4 bench.sbatch) && J6=$(sbatch --parsable $A -J K_X3k -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 01:30:00 --export=ALL,NK=3 --dependency=afterany:$J5 bench.sbatch) && J7=$( [ -x ~/qe-7.4.1/bin/pw.x ] && sbatch --parsable $A -J A_C60g -p rtx3090 --qos=rtx3090-3 --dependency=afterany:$J6 cpu60.sbatch || echo "없음 (7 월 CPU 빌드 없음)") && echo "창 사슬: A_G3p $J2 → K_G3p $J3 → K_G3k $J4 → K_X3p $J5 → K_X3k $J6 → A_C60g $J7 (검사용 · run 아님)"; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.4D %.12b %R'
+A=${ACCT:+-A $ACCT}; J2=$(sbatch --parsable $A -J A_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=1 bench.sbatch) && J3=$(sbatch --parsable $A -J K_G3p -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=1 --dependency=afterany:$J2 bench.sbatch) && J4=$(sbatch --parsable $A -J K_G3k -n 3 -c 20 --gres=gpu:rtx3090:3 -t 01:30:00 --export=ALL,NK=3 --dependency=afterany:$J3 bench.sbatch) && J5=$(sbatch --parsable $A -J K_X3p -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 01:30:00 --export=ALL,NK=1 --dependency=afterany:$J4 bench.sbatch) && J6=$(sbatch --parsable $A -J K_X3k -N 2 -n 3 --gpus-per-task=rtx3090:1 -c 20 -t 01:30:00 --export=ALL,NK=3 --dependency=afterany:$J5 bench.sbatch) && J7=$( [ -x ~/qe-7.4.1/bin/pw.x ] && sbatch --parsable $A -J A_C60g -p rtx3090 --qos=rtx3090-5 --dependency=afterany:$J6 cpu60.sbatch || echo "없음 (7 월 CPU 빌드 없음)") && echo "창 사슬: A_G3p $J2 → K_G3p $J3 → K_G3k $J4 → K_X3p $J5 → K_X3k $J6 → A_C60g $J7 (검사용 · run 아님)"; squeue -u $USER -o '%.10i %.8j %.9T %.10M %.4D %.12b %R'
 # (cpu-60 이 비었을 때만) sbatch ${ACCT:+-A $ACCT} -J A_C60c -p cpu --qos=cpu-60 cpu60.sbatch   # 검사용 · run 아님 · 1 시간 30 분 뒤 자동 종료
 
 
