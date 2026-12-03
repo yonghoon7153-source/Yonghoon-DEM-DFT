@@ -259,18 +259,39 @@ def run_cluster_arm_seeded(
         phases.append(("SHEAR", n_shear, v_shear, 0.0))
     phases.append(("RELEASE", n_rel, 0.0, v_pinch))
 
+    arm_status = "COMPLETE"
+    domain_exit_info: dict[str, Any] | None = None
+
     with (out / "trace.csv").open("w", encoding="ascii", newline="") as f:
         w = csv.writer(f)
         w.writerow(cl.CLUSTER_COLS)
         w.writerow([0, 0.0, "INITIAL", y_blade, 0.0, 0.0, 0.0, 0.0, cl_ar0, gr_ar0, cov0, nt0, 0.0])
 
+        exited = False
         for phase, n_ph, vxb, vyb in phases:
+            if exited:
+                break
             for _ in range(n_ph):
+                try:
+                    nodes, weights, gradient, offset = mat.stencil(x, grid)
+                except ValueError as exc:
+                    if "left supported grid" in str(exc):
+                        arm_status = f"DOMAIN_EXIT_{phase}"
+                        domain_exit_info = dict(
+                            exit_phase=phase,
+                            exit_step=steps_done + 1,
+                            exit_reason=str(exc),
+                            x_bounds=[round(float(x[:, 0].min()), 6), round(float(x[:, 0].max()), 6)],
+                            y_bounds=[round(float(x[:, 1].min()), 6), round(float(x[:, 1].max()), 6)],
+                        )
+                        exited = True
+                        break
+                    raise
+
                 steps_done += 1
                 y_blade += vyb * dt
                 x_blade_disp += vxb * dt
 
-                nodes, weights, gradient, offset = mat.stencil(x, grid)
                 key, slots = np.unique((fields[:, None] * nn + nodes).ravel(), return_inverse=True)
                 slots = slots.reshape(weights.shape)
                 wm = volume[:, None] * weights
@@ -342,7 +363,8 @@ def run_cluster_arm_seeded(
         arm_id=arm_id,
         contact=contact,
         seed=int(seed),
-        status="COMPLETE",
+        status=arm_status,
+        domain_exit=domain_exit_info,
         n_se_disks=len(se_centers),
         n_se_points=len(x),
         r_am_over_r_se=6.0,
@@ -416,7 +438,7 @@ def _run_one(spec: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         out=Path(spec["out_root"]) / arm_id,
     )
     print(
-        f"[DONE] {arm_id}: cov@Pmax={r['theta_cov_at_max_load_deg']:.1f} "
+        f"[DONE] {arm_id} [{r['status']}]: cov@Pmax={r['theta_cov_at_max_load_deg']:.1f} "
         f"cov_end={r['theta_cov_final_deg']:.1f} touch={r['n_se_touch_final']}/7 "
         f"p_pk={r['peak_p_blade_over_sy']:.3f} gr_AR={r['mean_grain_ar_final']:.3f} "
         f"flat={r['flat_pct_vs_init_discrete']:.2f}% nf={r['nonfinite_count']} "
@@ -472,6 +494,9 @@ def main(argv: list[str] | None = None) -> int:
                 results[arm_id] = r
         qc = {
             "n_arms": len(results),
+            "n_complete": sum(1 for r in results.values() if r.get("status") == "COMPLETE"),
+            "n_domain_exit": sum(1 for r in results.values() if str(r.get("status", "")).startswith("DOMAIN_EXIT")),
+            "domain_exit_arms": [k for k, r in results.items() if str(r.get("status", "")).startswith("DOMAIN_EXIT")],
             "total_dup_steps": sum(int(r.get("dup_steps", 0)) for r in results.values()),
             "total_nonfinite": sum(int(r.get("nonfinite_count", 0)) for r in results.values()),
             "min_blade_n_over_sy": min(float(r.get("min_blade_n_over_sy", 0.0)) for r in results.values()),
