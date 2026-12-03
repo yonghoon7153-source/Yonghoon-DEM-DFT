@@ -154,7 +154,12 @@ def _verify_trace_phase_schedule(
         with trace_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.reader(f)
             header = next(reader, None)
-            if not header or "step" not in header or "phase" not in header:
+            if not header or any((not isinstance(c, str)) or (not c.strip()) for c in header):
+                return False
+            # 3F-C01: Require globally unique CSV column names (raw and stripped) so positional & DictReader views cannot diverge!
+            if len(set(header)) != len(header) or len({c.strip() for c in header}) != len(header):
+                return False
+            if header.count("step") != 1 or header.count("phase") != 1:
                 return False
             i_step = header.index("step")
             i_phase = header.index("phase")
@@ -167,7 +172,7 @@ def _verify_trace_phase_schedule(
                 and contract.get("v_blade") is not None
                 and contract.get("dt_expected") is not None
             )
-            if has_sched and ("y_blade" not in header or "blade_x_disp_over_D" not in header):
+            if has_sched and (header.count("y_blade") != 1 or header.count("blade_x_disp_over_D") != 1):
                 return False
             i_y = header.index("y_blade") if "y_blade" in header else -1
             i_x = header.index("blade_x_disp_over_D") if "blade_x_disp_over_D" in header else -1
@@ -203,10 +208,10 @@ def _verify_trace_phase_schedule(
             n_pinch_seen = 0
             n_shear_seen = 0
             n_rel_seen = 0
-            min_cols = max(i_step, i_phase, i_y, i_x) + 1
+            expected_cols = len(header)
 
             for expected_step, row in enumerate(reader):
-                if len(row) < min_cols:
+                if len(row) != expected_cols:
                     return False
                 if int(row[i_step]) != expected_step:
                     return False

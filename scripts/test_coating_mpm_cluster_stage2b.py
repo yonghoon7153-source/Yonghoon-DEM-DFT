@@ -877,6 +877,35 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                     f"Should reject 3E-C01 counterexample {tag}",
                 )
 
+            # Codex 3F-C01: Duplicate CSV header columns (e.g. second y_blade differing at step 1691, duplicate step/phase/x/extra, or ragged row) MUST REJECT!
+            base_lines = _build_wide_trace().decode("ascii").splitlines()
+            # 1) Exact 3F-C01 counterexample: duplicate y_blade column where 2nd y_blade diverges by +0.02677 at peak step 1691
+            dup_y_lines = [base_lines[0] + ",y_blade"]
+            for idx_r, ln in enumerate(base_lines[1:]):
+                y_orig = float(ln.split(",")[2])
+                y_dup = (y_orig + 0.0267674234) if idx_r == 1691 else y_orig
+                dup_y_lines.append(f"{ln},{y_dup:.12g}")
+            d_dupy = tp / "dup_y_blade"
+            _write_wide(d_dupy, ("\n".join(dup_y_lines) + "\n").encode("ascii"))
+            self.assertIsNone(c2b._try_load_verified_arm(d_dupy, "CLUST7_S_SHEAR_MU00_S303_WIDE", contract=c_wide))
+
+            # 2) Duplicate blade_x_disp_over_D, stripped whitespace alias (" y_blade"), duplicate non-required col, and ragged row
+            for tag, hdr_sfx, row_sfx in (
+                ("dup_x_col", ",blade_x_disp_over_D", ",0"),
+                ("dup_y_space", ", y_blade", ",0"),
+                ("dup_extra_col", ",extra,extra", ",0,0"),
+                ("ragged_row", "", ",0"),
+            ):
+                bad_lines = [base_lines[0] + hdr_sfx]
+                for idx_r, ln in enumerate(base_lines[1:]):
+                    bad_lines.append(ln + (row_sfx if (tag != "ragged_row" or idx_r == 10) else ""))
+                d_b = tp / tag
+                _write_wide(d_b, ("\n".join(bad_lines) + "\n").encode("ascii"))
+                self.assertIsNone(
+                    c2b._try_load_verified_arm(d_b, "CLUST7_S_SHEAR_MU00_S303_WIDE", contract=c_wide),
+                    f"Should reject 3F-C01 case {tag}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
