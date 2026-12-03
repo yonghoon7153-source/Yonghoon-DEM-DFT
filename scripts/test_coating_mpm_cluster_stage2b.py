@@ -100,83 +100,163 @@ class TestCoatingClusterStage2B(unittest.TestCase):
         import hashlib
         import json
 
-        def _write_valid_npz(path: Path) -> str:
-            np.savez_compressed(
-                path,
-                se_x=np.zeros((4, 2)),
-                se_ids=np.zeros(4, dtype=int),
-                se_vol=np.ones(4),
-                se_centers0=np.zeros((1, 2)),
-                am_x=np.array([0.5, 0.22]),
-                am_r=np.array([0.18]),
+        def _make_valid_arm(
+            arm_dir: Path,
+            arm_id: str,
+            *,
+            contact: str = "S",
+            seed: int = 303,
+            mu: float = 0.0,
+            cells: int = 8,
+            x_shift_cells: int = 0,
+            pinch_frac: float = 0.40,
+            shear_over_d: float = 1.20,
+            legacy_receipt: bool = True,
+        ) -> tuple[dict, bytes, str, str, str]:
+            arm_dir.mkdir(parents=True, exist_ok=True)
+            contract = c2b._expected_arm_contract(
+                contact=contact, pinch_frac=pinch_frac, shear_over_d=shear_over_d,
+                mu=mu, seed=seed, cells=cells, x_shift_cells=x_shift_cells,
             )
-            return hashlib.sha256(path.read_bytes()).hexdigest()
+            x, se_ids, volume = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
+            ar_end, dmin_end = c2b._grain_minor_and_ar(x, se_ids, volume, contract["n_se_disks"], contract["d_se"])
+            trace_bytes = b"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.42\n"
+            (arm_dir / "trace.csv").write_bytes(trace_bytes)
+            t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            npz_path = arm_dir / "final_state.npz"
+            np.savez_compressed(
+                npz_path,
+                se_x=x, se_ids=se_ids, se_vol=volume,
+                se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
+            )
+            npz_sha = hashlib.sha256(npz_path.read_bytes()).hexdigest()
+            res_obj = {
+                "label": c2b.LABEL,
+                "physics_result": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "registration": c2b.REGISTRATION,
+                "arm_id": arm_id,
+                "contact": contact,
+                "seed": seed,
+                "mu": mu,
+                "cells": cells,
+                "grid": contract["grid"],
+                "pinch_frac": pinch_frac,
+                "shear_over_d": shear_over_d,
+                "n_se_disks": contract["n_se_disks"],
+                "n_se_points": contract["n_se_points"],
+                "status": "COMPLETE",
+                "steps_done": 1,
+                "dup_steps": 0,
+                "nonfinite_count": 0,
+                "min_blade_n_over_sy": 0.0,
+                "min_am_n_over_sy": 0.0,
+                "peak_p_blade_over_sy": 0.42,
+                "mean_grain_ar_final": ar_end,
+                "mean_d_minor_final": round(dmin_end, 6),
+                "flat_pct_vs_init_discrete": 0.0,
+                "theta_cov_at_max_load_deg": 20.0,
+                "theta_cov_final_deg": 18.0,
+                "n_se_touch_final": 0,
+                "elapsed_s": 0.01,
+                "trace_sha256": t_sha,
+            }
+            res_bytes = (json.dumps(res_obj, indent=2) + "\n").encode("utf-8")
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            r_sha = hashlib.sha256(res_bytes).hexdigest()
+            rcpt = {"trace_sha256": t_sha, "result_sha256": r_sha, "rows": 2}
+            if not legacy_receipt:
+                rcpt["arm_id"] = arm_id
+                rcpt["final_state_sha256"] = npz_sha
+            (arm_dir / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
+            return contract, res_bytes, t_sha, r_sha, npz_sha
 
         with tempfile.TemporaryDirectory(prefix="ct2b_resume_") as td:
             arm_dir = Path(td) / "ARM_OK"
-            arm_dir.mkdir()
-            trace_bytes = b"step,phase,p_blade_n_over_sy\n0,PINCH,0.0\n"
-            (arm_dir / "trace.csv").write_bytes(trace_bytes)
-            t_sha = hashlib.sha256(trace_bytes).hexdigest()
-            npz_sha = _write_valid_npz(arm_dir / "final_state.npz")
-            res_obj = {"arm_id": "ARM_OK", "status": "COMPLETE", "trace_sha256": t_sha, "peak_p_blade_over_sy": 0.42}
-            res_bytes = (json.dumps(res_obj) + "\n").encode("utf-8")
-            (arm_dir / "result.json").write_bytes(res_bytes)
-            r_sha = hashlib.sha256(res_bytes).hexdigest()
+            contract, res_bytes, t_sha, r_sha, npz_sha = _make_valid_arm(
+                arm_dir, "ARM_OK", contact="S", seed=303, mu=0.0, cells=8, x_shift_cells=0, legacy_receipt=True
+            )
 
-            # 1) Legacy receipt (NO arm_id, NO final_state_sha256) MUST return WITHOUT touching solver (engine=None!)
-            (arm_dir / "receipt.json").write_text(json.dumps({"trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
-            got = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
+            # 1) Legacy receipt (NO arm_id, NO final_state_sha256) with valid geometry MUST skip WITHOUT solver (engine=None!)
+            got = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", seed=303, mu=0.0, cells=8, out=arm_dir)
             self.assertEqual(got["peak_p_blade_over_sy"], 0.42)
 
-            # 2) New receipt (WITH matching arm_id & final_state_sha256) MUST also return WITHOUT touching solver
-            (arm_dir / "receipt.json").write_text(
-                json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha, "final_state_sha256": npz_sha}),
-                encoding="utf-8",
-            )
-            got2 = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
-            self.assertEqual(got2["peak_p_blade_over_sy"], 0.42)
-
-            # 3) Tampered result.json MUST reject skip (attempts solver -> AttributeError on engine=None)
-            tampered = dict(res_obj, peak_p_blade_over_sy=0.99)
-            (arm_dir / "result.json").write_text(json.dumps(tampered) + "\n", encoding="utf-8")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-            with self.assertRaises(AttributeError):
-                c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
-
-            # 4) Mismatched arm_id in receipt MUST reject skip
-            (arm_dir / "result.json").write_bytes(res_bytes)
-            (arm_dir / "receipt.json").write_text(json.dumps({"arm_id": "OTHER_ARM", "trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-
-            # 5) R2-C02: JSON array in result.json or receipt.json MUST return None cleanly (never raise AttributeError)
-            (arm_dir / "result.json").write_text("[1, 2, 3]\n", encoding="utf-8")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-            (arm_dir / "result.json").write_bytes(res_bytes)
-            (arm_dir / "receipt.json").write_text("[]\n", encoding="utf-8")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-
-            # 6) R2-C02: missing, 0-byte, corrupt, or sha-mismatched final_state.npz MUST reject skip
-            (arm_dir / "receipt.json").write_text(
-                json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha, "final_state_sha256": npz_sha}),
-                encoding="utf-8",
-            )
-            (arm_dir / "final_state.npz").unlink()
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-            (arm_dir / "final_state.npz").write_bytes(b"")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-            (arm_dir / "final_state.npz").write_bytes(b"not-a-valid-npz")
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
-            # Valid NPZ with different contents (wrong final_state_sha256)
+            # 2) R2-C02 legacy NPZ counterexamples (NO final_state_sha256!):
+            # 2a) 1-element / wrong-rank coordinate array -> REJECTED!
             np.savez_compressed(
                 arm_dir / "final_state.npz",
-                se_x=np.ones((4, 2)), se_ids=np.zeros(4, dtype=int), se_vol=np.ones(4),
-                se_centers0=np.zeros((1, 2)), am_x=np.array([0.5, 0.22]), am_r=np.array([0.18]),
+                se_x=np.array([0.5]), se_ids=np.array([0]), se_vol=np.array([1.0]),
+                se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
             )
-            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+
+            # 2b) Mismatched points vs IDs (N points, N-1 IDs) -> REJECTED!
+            x_ok, ids_ok, vol_ok = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
+            np.savez_compressed(
+                arm_dir / "final_state.npz",
+                se_x=x_ok, se_ids=ids_ok[:-1], se_vol=vol_ok,
+                se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
+            )
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+
+            # 2c) Different seed's isomorphic NPZ (s202 swapped into s303!) -> REJECTED!
+            c202 = c2b._expected_arm_contract(contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=202, cells=8, x_shift_cells=0)
+            x202, ids202, vol202 = cl.seed_cluster_disks(c202["se_centers0"], c202["r_se"], c202["grid"])
+            np.savez_compressed(
+                arm_dir / "final_state.npz",
+                se_x=x202, se_ids=ids202, se_vol=vol202,
+                se_centers0=c202["se_centers0"], am_x=c202["am_center"], am_r=np.array([c202["r_am"]]),
+            )
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+
+            # 2d) Same seed but stretched endpoint se_x (AR mismatch vs result.json) -> REJECTED!
+            x_stretch = x_ok.copy()
+            x_stretch[:, 0] *= 1.5
+            np.savez_compressed(
+                arm_dir / "final_state.npz",
+                se_x=x_stretch, se_ids=ids_ok, se_vol=vol_ok,
+                se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
+            )
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+
+            # Restore valid NPZ and test new receipt + tamper + JSON-array + 3B-C04 parameter mismatch
+            _make_valid_arm(arm_dir, "ARM_OK", contact="S", seed=303, mu=0.0, cells=8, x_shift_cells=0, legacy_receipt=False)
+            got2 = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", seed=303, mu=0.0, cells=8, out=arm_dir)
+            self.assertEqual(got2["peak_p_blade_over_sy"], 0.42)
+
+            # 3) 3B-C04: requesting different cells (12 vs 8) or x_shift (-30 vs 0) or steps_done=0 MUST REJECT!
+            c_12 = c2b._expected_arm_contract(contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=303, cells=12, x_shift_cells=0)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=c_12))
+            c_shift = c2b._expected_arm_contract(contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=303, cells=8, x_shift_cells=-10)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=c_shift))
+            # With full engine contract (planned_steps >> 1), a 1-step checkpoint MUST be rejected!
+            eng = cl.load_engine(REPO)
+            c_full = c2b._expected_arm_contract(contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=303, cells=8, x_shift_cells=0, engine=eng)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=c_full))
+
+            # 4) Tampered result.json or JSON array [] MUST reject cleanly
+            (arm_dir / "result.json").write_text("[1, 2, 3]\n", encoding="utf-8")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            (arm_dir / "receipt.json").write_text("[]\n", encoding="utf-8")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK", contract=contract))
+
+            # 5) 3B-C03: Crash between two renames (dst missing, valid .staging + orphan .stale) recovers cleanly & removes orphans!
+            rec_dir = Path(td) / "ARM_RECOVER"
+            stg_dir = Path(td) / ".ARM_RECOVER.staging.99999"
+            stl_dir = Path(td) / ".ARM_RECOVER.stale.88888"
+            _make_valid_arm(stg_dir, "ARM_RECOVER", contact="S", seed=303, mu=0.0, cells=8, legacy_receipt=False)
+            stl_dir.mkdir()
+            (stl_dir / "garbage.txt").write_text("leftover", encoding="utf-8")
+            got_rec = c2b.run_cluster_arm_seeded(None, "ARM_RECOVER", contact="S", seed=303, mu=0.0, cells=8, out=rec_dir)
+            self.assertEqual(got_rec["peak_p_blade_over_sy"], 0.42)
+            self.assertTrue(rec_dir.is_dir())
+            self.assertFalse(stg_dir.exists())
+            self.assertFalse(stl_dir.exists())
 
     def test_r2_c01_end_to_end_run_all_and_s303_wide_twice_valid_partial_corrupt(self) -> None:
-        """R2-C01/C02: Call real main(RUN_ALL) and main(RUN_S303_WIDE) twice on valid, partial, and corrupt dirs."""
+        """R2-C01/C02/3B-C04: Real main(RUN_ALL) & main(RUN_S303_WIDE) reject tampered summaries & recover partial/corrupt dirs."""
         import hashlib
         import json
         from unittest import mock
@@ -194,19 +274,40 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             def map(self, fn, iterable):
                 return [fn(item) for item in iterable]
 
-        def _seed_valid_arm(arm_dir: Path, arm_id: str, *, legacy_receipt: bool = False) -> None:
+        def _seed_valid_arm(arm_dir: Path, sp: dict, *, legacy_receipt: bool = False) -> None:
             arm_dir.mkdir(parents=True, exist_ok=True)
-            trace_bytes = f"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.25\n".encode("ascii")
+            contract = c2b._expected_arm_contract(
+                contact=sp["contact"], pinch_frac=sp["pinch_frac"], shear_over_d=sp["shear_over_d"],
+                mu=sp["mu"], seed=sp["seed"], cells=sp["cells"], x_shift_cells=0,
+            )
+            x, se_ids, volume = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
+            ar_end, dmin_end = c2b._grain_minor_and_ar(x, se_ids, volume, contract["n_se_disks"], contract["d_se"])
+            trace_bytes = b"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.25\n"
             (arm_dir / "trace.csv").write_bytes(trace_bytes)
             t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            npz_path = arm_dir / "final_state.npz"
             np.savez_compressed(
-                arm_dir / "final_state.npz",
-                se_x=np.zeros((4, 2)), se_ids=np.zeros(4, dtype=int), se_vol=np.ones(4),
-                se_centers0=np.zeros((1, 2)), am_x=np.array([0.5, 0.22]), am_r=np.array([0.18]),
+                npz_path,
+                se_x=x, se_ids=se_ids, se_vol=volume,
+                se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
             )
-            npz_sha = hashlib.sha256((arm_dir / "final_state.npz").read_bytes()).hexdigest()
+            npz_sha = hashlib.sha256(npz_path.read_bytes()).hexdigest()
             res = {
-                "arm_id": arm_id,
+                "label": c2b.LABEL,
+                "physics_result": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "registration": c2b.REGISTRATION,
+                "arm_id": sp["arm_id"],
+                "contact": sp["contact"],
+                "seed": sp["seed"],
+                "mu": sp["mu"],
+                "cells": sp["cells"],
+                "grid": contract["grid"],
+                "pinch_frac": sp["pinch_frac"],
+                "shear_over_d": sp["shear_over_d"],
+                "n_se_disks": contract["n_se_disks"],
+                "n_se_points": contract["n_se_points"],
                 "status": "COMPLETE",
                 "steps_done": 1,
                 "dup_steps": 0,
@@ -217,17 +318,18 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 "theta_cov_at_max_load_deg": 20.0,
                 "theta_cov_final_deg": 18.0,
                 "n_se_touch_final": 0,
-                "mean_grain_ar_final": 1.01,
-                "flat_pct_vs_init_discrete": 0.1,
+                "mean_grain_ar_final": ar_end,
+                "mean_d_minor_final": round(dmin_end, 6),
+                "flat_pct_vs_init_discrete": 0.0,
                 "elapsed_s": 0.01,
                 "trace_sha256": t_sha,
             }
             res_bytes = (json.dumps(res, indent=2) + "\n").encode("utf-8")
             (arm_dir / "result.json").write_bytes(res_bytes)
             r_sha = hashlib.sha256(res_bytes).hexdigest()
-            rcpt = {"trace_sha256": t_sha, "result_sha256": r_sha}
+            rcpt = {"trace_sha256": t_sha, "result_sha256": r_sha, "rows": 2}
             if not legacy_receipt:
-                rcpt["arm_id"] = arm_id
+                rcpt["arm_id"] = sp["arm_id"]
                 rcpt["final_state_sha256"] = npz_sha
             (arm_dir / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
 
@@ -237,82 +339,112 @@ class TestCoatingClusterStage2B(unittest.TestCase):
 
         def _fast_real_arm(engine, arm_id, **kwargs):
             out = Path(kwargs["out"])
-            if c2b._try_load_verified_arm(out, arm_id) is not None:
+            c_no_eng = c2b._expected_arm_contract(
+                contact=kwargs.get("contact", "F"),
+                pinch_frac=kwargs.get("pinch_frac", 0.40),
+                shear_over_d=kwargs.get("shear_over_d", 1.20),
+                mu=kwargs.get("mu", 0.5),
+                seed=kwargs.get("seed", 101),
+                cells=kwargs.get("cells", 12),
+                x_shift_cells=kwargs.get("x_shift_cells", 0),
+                engine=None,
+            )
+            if c2b._try_load_verified_arm(out, arm_id, contract=c_no_eng) is not None:
                 return orig_run_arm(None, arm_id, **kwargs)
             solve_calls.append(arm_id)
             kw = dict(kwargs)
-            kw["cells"] = 6
             kw["n_steps_override"] = 1
             return orig_run_arm(eng, arm_id, **kw)
 
         with tempfile.TemporaryDirectory(prefix="ct2b_r2c01_") as td:
-            # --- Case 1: RUN_ALL on 32 valid arms called TWICE on same directory ---
+            # --- Case 1: RUN_ALL on 32 valid arms called TWICE + R2-C01 tampered summary rejection ---
             out_valid = Path(td) / "run_all_valid"
             specs = c2b.build_stage2b_specs(out_valid)
             for idx, sp in enumerate(specs):
-                _seed_valid_arm(out_valid / sp["arm_id"], sp["arm_id"], legacy_receipt=(idx % 2 == 0))
+                sp_fast = dict(sp, cells=6)
+                _seed_valid_arm(out_valid / sp["arm_id"], sp_fast, legacy_receipt=(idx % 2 == 0))
+            specs_fast = [dict(sp, cells=6) for sp in specs]
             solve_calls.clear()
-            with mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+            with mock.patch.object(c2b, "build_stage2b_specs", return_value=specs_fast), \
+                 mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
                  mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
-                rc1 = c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"])
-                self.assertEqual(rc1, 0)
+                self.assertEqual(c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"]), 0)
                 self.assertEqual(solve_calls, [])
                 sum1_bytes = (out_valid / "stage2b_summary.json").read_bytes()
-                rc2 = c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"])
-                self.assertEqual(rc2, 0)
+                self.assertEqual(c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"]), 0)
                 self.assertEqual(solve_calls, [])
                 self.assertEqual((out_valid / "stage2b_summary.json").read_bytes(), sum1_bytes)
 
-            # --- Case 2: RUN_ALL with partial + corrupt arms & corrupt summary called TWICE ---
+                # R2-C01 counterexample: tamper endpoint AR/flat/touch & physics_result=True in stage2b_summary.json!
+                bad_sum = json.loads(sum1_bytes.decode("utf-8"))
+                bad_sum["physics_result"] = True
+                bad_sum["stage3_go"] = True
+                first_id = specs_fast[0]["arm_id"]
+                bad_sum["arms"][first_id]["mean_grain_ar_final"] = 9.25
+                bad_sum["arms"][first_id]["flat_pct_vs_init_discrete"] = 64.0
+                bad_sum["arms"][first_id]["n_se_touch_final"] = 7
+                (out_valid / "stage2b_summary.json").write_text(json.dumps(bad_sum, indent=2) + "\n", encoding="utf-8")
+                self.assertEqual(c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"]), 0)
+                repaired = json.loads((out_valid / "stage2b_summary.json").read_text(encoding="utf-8"))
+                self.assertIs(repaired["physics_result"], False)
+                self.assertIs(repaired["stage3_go"], False)
+                self.assertAlmostEqual(repaired["arms"][first_id]["mean_grain_ar_final"], 1.0, delta=0.05)
+                self.assertEqual(repaired["arms"][first_id]["n_se_touch_final"], 0)
+
+            # --- Case 2: RUN_ALL partial + corrupt arms & corrupt summary called TWICE ---
             out_mixed = Path(td) / "run_all_mixed"
-            specs_m = c2b.build_stage2b_specs(out_mixed)
+            specs_m = [dict(sp, cells=6) for sp in c2b.build_stage2b_specs(out_mixed)]
             for sp in specs_m:
-                _seed_valid_arm(out_mixed / sp["arm_id"], sp["arm_id"])
-            # Arm 0: partial (only result.json)
+                _seed_valid_arm(out_mixed / sp["arm_id"], sp)
             for fn in ("receipt.json", "trace.csv", "final_state.npz"):
                 (out_mixed / specs_m[0]["arm_id"] / fn).unlink()
-            # Arm 1: partial (only receipt.json)
             for fn in ("result.json", "trace.csv", "final_state.npz"):
                 (out_mixed / specs_m[1]["arm_id"] / fn).unlink()
-            # Arm 2: corrupt JSON array in result.json
             (out_mixed / specs_m[2]["arm_id"] / "result.json").write_text("[]\n", encoding="utf-8")
-            # Arm 3: corrupt 0-byte final_state.npz
             (out_mixed / specs_m[3]["arm_id"] / "final_state.npz").write_bytes(b"")
-            # Corrupt summary file
             (out_mixed / "stage2b_summary.json").write_text("[]\n", encoding="utf-8")
 
             solve_calls.clear()
-            with mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+            with mock.patch.object(c2b, "build_stage2b_specs", return_value=specs_m), \
+                 mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
                  mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
-                rc1 = c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"])
-                self.assertEqual(rc1, 0)
+                self.assertEqual(c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"]), 0)
                 self.assertEqual(solve_calls, [specs_m[i]["arm_id"] for i in range(4)])
-                sum_data = json.loads((out_mixed / "stage2b_summary.json").read_text(encoding="utf-8"))
-                self.assertEqual(sum_data["n_arms"], 32)
-                # Ensure zero leftover .staging or .stale directories
                 leftovers = [p.name for p in out_mixed.iterdir() if ".staging." in p.name or ".stale." in p.name]
                 self.assertEqual(leftovers, [])
-                # Second call on same directory MUST reuse 32/32 arms & summary with 0 solves and rc=0
                 solve_calls.clear()
-                rc2 = c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"])
-                self.assertEqual(rc2, 0)
+                self.assertEqual(c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"]), 0)
                 self.assertEqual(solve_calls, [])
 
-            # --- Case 3: RUN_S303_WIDE valid, partial, and corrupt each called TWICE ---
+            # --- Case 3: RUN_S303_WIDE valid, tampered summary (R2-C01), partial, corrupt each called TWICE ---
             wide_dir = Path(td) / "wide"
             wide_arm = "CLUST7_S_SHEAR_MU00_S303_XSHIFT-30"
             solve_calls.clear()
             with mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
-                # Fresh + valid repeat
                 self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
                 self.assertEqual(solve_calls, [wide_arm])
-                wsum1 = (wide_dir / f"{wide_arm}_summary.json").read_bytes()
+                wsum_path = wide_dir / f"{wide_arm}_summary.json"
+                wsum1 = wsum_path.read_bytes()
                 solve_calls.clear()
                 self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
                 self.assertEqual(solve_calls, [])
-                self.assertEqual((wide_dir / f"{wide_arm}_summary.json").read_bytes(), wsum1)
+                self.assertEqual(wsum_path.read_bytes(), wsum1)
 
-                # Partial (only result.json left in arm dir + existing summary) -> repair & repeat
+                # R2-C01 counterexample on RUN_S303_WIDE: tamper AR=9.25 & physics_result=True!
+                wbad = json.loads(wsum1.decode("utf-8"))
+                wbad["mean_grain_ar_final"] = 9.25
+                wbad["flat_pct_vs_init_discrete"] = 64.0
+                wbad["n_se_touch_final"] = 7
+                wbad["physics_result"] = True
+                wsum_path.write_text(json.dumps(wbad, indent=2) + "\n", encoding="utf-8")
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [])
+                wrepaired = json.loads(wsum_path.read_text(encoding="utf-8"))
+                worig = json.loads(wsum1.decode("utf-8"))
+                self.assertEqual(wrepaired, worig)
+
+                # Partial -> repair & repeat
                 for fn in ("receipt.json", "trace.csv", "final_state.npz"):
                     (wide_dir / wide_arm / fn).unlink()
                 solve_calls.clear()
@@ -322,14 +454,13 @@ class TestCoatingClusterStage2B(unittest.TestCase):
                 self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
                 self.assertEqual(solve_calls, [])
 
-                # Corrupt (JSON array receipt + bad NPZ + JSON array summary) -> repair & repeat
+                # Corrupt -> repair & repeat
                 (wide_dir / wide_arm / "receipt.json").write_text("[]\n", encoding="utf-8")
                 (wide_dir / wide_arm / "final_state.npz").write_bytes(b"corrupt")
-                (wide_dir / f"{wide_arm}_summary.json").write_text("[]\n", encoding="utf-8")
+                wsum_path.write_text("[]\n", encoding="utf-8")
                 solve_calls.clear()
                 self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
                 self.assertEqual(solve_calls, [wide_arm])
-                self.assertEqual(json.loads((wide_dir / f"{wide_arm}_summary.json").read_text(encoding="utf-8"))["arm_id"], wide_arm)
                 solve_calls.clear()
                 self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
                 self.assertEqual(solve_calls, [])

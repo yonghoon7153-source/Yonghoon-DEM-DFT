@@ -37,8 +37,77 @@ _VALID_ARM_STATUSES = ("COMPLETE", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_SHEAR", "
 _NPZ_REQUIRED_KEYS = ("se_x", "se_ids", "se_vol", "se_centers0", "am_x", "am_r")
 
 
-def _verify_final_state_npz(npz_path: Path, expected_sha: str | None = None) -> bool:
-    """Verify final_state.npz exists, is non-empty, matches optional sha256, and contains finite required arrays (R2-C02)."""
+def _expected_arm_contract(
+    *,
+    contact: str,
+    pinch_frac: float,
+    shear_over_d: float,
+    mu: float,
+    seed: int,
+    cells: int,
+    x_shift_cells: int,
+    engine: Any = None,
+    n_steps_override: int | None = None,
+) -> dict[str, Any]:
+    """Compute exact geometric, parameter, and step-budget invariants for checkpoint verification (R2-C02, 3B-C04)."""
+    d_se = 0.06
+    r_se = 0.5 * d_se
+    r_am = 6.0 * r_se
+    grid = round(int(cells) / d_se)
+    am_center = np.array([0.50 + float(x_shift_cells) / float(grid), 0.22], dtype=float)
+    se_centers = build_7disk_se_cluster_seeded(am_center, r_am, r_se, grid, seed=int(seed))
+    x0, _, vol0 = cl.seed_cluster_disks(se_centers, r_se, grid)
+    y_crown = am_center[1] + r_am
+    h_clust0 = float(np.max(se_centers[:, 1])) + r_se - y_crown
+    u_pinch = float(pinch_frac) * h_clust0 + 0.8 / float(grid)
+    u_shear = float(shear_over_d) * d_se
+    u_rel = 0.35 * h_clust0
+    dt_expected: float | None = None
+    planned_steps: int | None = None
+    if engine is not None:
+        mat = engine.solver.model
+        dt_expected = float(engine.u6b.step_size(type("S", (), {"DIAMETER": d_se, "model": mat})(), int(cells)))
+        c_s = math.sqrt(mat.MU / mat.RHO)
+        v_p = 0.03 * c_s
+        if n_steps_override is None:
+            n_pinch = math.ceil(u_pinch / (v_p * dt_expected))
+            n_shear = math.ceil(u_shear / (v_p * dt_expected)) if u_shear > 0.0 else 0
+            n_rel = math.ceil(u_rel / (v_p * dt_expected))
+        else:
+            n_pinch = int(n_steps_override)
+            n_shear = int(n_steps_override) if u_shear > 0.0 else 0
+            n_rel = int(n_steps_override)
+        planned_steps = n_pinch + n_shear + n_rel
+    return {
+        "contact": contact,
+        "pinch_frac": float(pinch_frac),
+        "shear_over_d": float(shear_over_d),
+        "mu": float(mu),
+        "seed": int(seed),
+        "cells": int(cells),
+        "grid": int(grid),
+        "x_shift_cells": int(x_shift_cells),
+        "d_se": d_se,
+        "r_se": r_se,
+        "r_am": r_am,
+        "n_se_disks": int(len(se_centers)),
+        "n_se_points": int(len(x0)),
+        "total_se_vol": float(np.sum(vol0)),
+        "am_center": am_center,
+        "se_centers0": se_centers,
+        "dt_expected": dt_expected,
+        "planned_steps": planned_steps,
+    }
+
+
+def _verify_final_state_npz(
+    npz_path: Path,
+    expected_sha: str | None = None,
+    *,
+    contract: dict[str, Any] | None = None,
+    prev_res: dict[str, Any] | None = None,
+) -> bool:
+    """Verify final_state.npz exists, matches sha256 (if present), and satisfies shape/ID/volume/seed/endpoint contracts (R2-C02)."""
     try:
         if not npz_path.is_file() or npz_path.stat().st_size <= 0:
             return False
@@ -52,13 +121,63 @@ def _verify_final_state_npz(npz_path: Path, expected_sha: str | None = None) -> 
                 arr = data[k]
                 if arr.size == 0 or not np.isfinite(arr).all():
                     return False
+            se_x = data["se_x"]
+            se_ids = data["se_ids"]
+            se_vol = data["se_vol"]
+            se_centers0 = data["se_centers0"]
+            am_x = data["am_x"]
+            am_r = data["am_r"]
+
+            # Strict array rank, alignment, ID range, and positive volume contracts
+            if se_x.ndim != 2 or se_x.shape[1] != 2:
+                return False
+            n_pts = int(se_x.shape[0])
+            if se_ids.ndim != 1 or se_ids.shape != (n_pts,) or not np.issubdtype(se_ids.dtype, np.integer):
+                return False
+            if se_vol.ndim != 1 or se_vol.shape != (n_pts,) or not np.all(se_vol > 0.0):
+                return False
+            if se_centers0.ndim != 2 or se_centers0.shape[1] != 2 or am_x.shape != (2,) or am_r.shape != (1,):
+                return False
+            n_disks = int(se_centers0.shape[0])
+            if set(int(v) for v in np.unique(se_ids)) != set(range(n_disks)):
+                return False
+
+            if contract is not None:
+                if n_disks != contract["n_se_disks"] or n_pts != contract["n_se_points"]:
+                    return False
+                if not np.allclose(am_x, contract["am_center"], rtol=0.0, atol=1e-12):
+                    return False
+                if not np.allclose(am_r, np.array([contract["r_am"]]), rtol=0.0, atol=1e-12):
+                    return False
+                if not np.allclose(se_centers0, contract["se_centers0"], rtol=0.0, atol=1e-12):
+                    return False
+                if not np.isclose(float(np.sum(se_vol)), contract["total_se_vol"], rtol=1e-6, atol=1e-12):
+                    return False
+
+            if prev_res is not None:
+                if int(prev_res.get("n_se_disks", -1)) != n_disks or int(prev_res.get("n_se_points", -1)) != n_pts:
+                    return False
+                # Re-verify endpoint grain shape metrics against final_state.npz (blocks same-seed cross-arm NPZ swap!)
+                d_se = contract["d_se"] if contract is not None else 0.06
+                ar_npz, dmin_npz = _grain_minor_and_ar(se_x, se_ids, se_vol, n_disks, d_se)
+                if "mean_grain_ar_final" in prev_res and not math.isclose(
+                    ar_npz, float(prev_res["mean_grain_ar_final"]), rel_tol=1e-6, abs_tol=1e-6
+                ):
+                    return False
+                if "mean_d_minor_final" in prev_res and abs(round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])) > 2e-6:
+                    return False
         return True
     except (OSError, ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile):
         return False
 
 
-def _try_load_verified_arm(out: Path, arm_id: str) -> dict[str, Any] | None:
-    """Return verified cached arm result dict iff trace, result, receipt, and final_state.npz all pass integrity checks."""
+def _try_load_verified_arm(
+    out: Path,
+    arm_id: str,
+    *,
+    contract: dict[str, Any] | None = None,
+) -> dict[str, Any] | None:
+    """Return verified cached arm result dict iff trace, result, receipt, parameter contract, and final_state.npz all pass."""
     res_path = out / "result.json"
     rcpt_path = out / "receipt.json"
     trace_path = out / "trace.csv"
@@ -74,19 +193,93 @@ def _try_load_verified_arm(out: Path, arm_id: str) -> dict[str, Any] | None:
         actual_trace_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
         actual_res_sha = hashlib.sha256(res_bytes).hexdigest()
         rcpt_arm = prev_rcpt.get("arm_id")
-        if (
+        status = prev_res.get("status")
+        if not (
             prev_res.get("arm_id") == arm_id
             and (rcpt_arm is None or rcpt_arm == arm_id)
+            and prev_res.get("label") == LABEL
+            and prev_res.get("physics_result") is False
+            and prev_res.get("stage3_go") is False
+            and prev_res.get("three_dimensional_go") is False
+            and prev_res.get("registration") == REGISTRATION
             and prev_res.get("trace_sha256") == actual_trace_sha
             and prev_rcpt.get("trace_sha256") == actual_trace_sha
             and prev_rcpt.get("result_sha256") == actual_res_sha
-            and prev_res.get("status") in _VALID_ARM_STATUSES
-            and _verify_final_state_npz(npz_path, prev_rcpt.get("final_state_sha256"))
+            and status in _VALID_ARM_STATUSES
         ):
-            return prev_res
+            return None
+
+        # 3B-C04: Verify requested reproduction parameters & step budget match cached arm
+        steps_done = prev_res.get("steps_done")
+        if not isinstance(steps_done, int) or isinstance(steps_done, bool) or steps_done <= 0:
+            return None
+        if "rows" in prev_rcpt and prev_rcpt.get("rows") != steps_done + 1:
+            return None
+        if contract is not None:
+            if (
+                prev_res.get("contact") != contract["contact"]
+                or prev_res.get("seed") != contract["seed"]
+                or prev_res.get("cells") != contract["cells"]
+                or prev_res.get("grid") != contract["grid"]
+                or not math.isclose(float(prev_res.get("mu", -1.0)), contract["mu"], abs_tol=1e-12)
+                or not math.isclose(float(prev_res.get("pinch_frac", -1.0)), contract["pinch_frac"], abs_tol=1e-12)
+                or not math.isclose(float(prev_res.get("shear_over_d", -1.0)), contract["shear_over_d"], abs_tol=1e-12)
+            ):
+                return None
+            if contract["dt_expected"] is not None and not math.isclose(
+                float(prev_res.get("dt", -1.0)), contract["dt_expected"], rel_tol=1e-9, abs_tol=1e-12
+            ):
+                return None
+            if contract["planned_steps"] is not None:
+                if status == "COMPLETE":
+                    if steps_done != contract["planned_steps"]:
+                        return None
+                else:
+                    de = prev_res.get("domain_exit")
+                    if not (
+                        0 < steps_done < contract["planned_steps"]
+                        and isinstance(de, dict)
+                        and de.get("exit_step") == steps_done + 1
+                    ):
+                        return None
+
+        if not _verify_final_state_npz(
+            npz_path, prev_rcpt.get("final_state_sha256"), contract=contract, prev_res=prev_res
+        ):
+            return None
+        return prev_res
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    return None
+
+
+def _recover_interrupted_publish(
+    out: Path,
+    arm_id: str,
+    *,
+    contract: dict[str, Any] | None = None,
+) -> None:
+    """Recover from a crash between the two publish renames and clean up orphan .staging/.stale dirs (3B-C03)."""
+    parent = out.parent
+    if not parent.is_dir():
+        return
+    staging_dirs = sorted(
+        (p for p in parent.iterdir() if p.is_dir() and p.name.startswith(f".{out.name}.staging.")),
+        key=lambda p: p.stat().st_mtime_ns,
+        reverse=True,
+    )
+    stale_dirs = sorted(
+        (p for p in parent.iterdir() if p.is_dir() and p.name.startswith(f".{out.name}.stale.")),
+        key=lambda p: p.stat().st_mtime_ns,
+        reverse=True,
+    )
+    if not out.exists():
+        for cand in staging_dirs + stale_dirs:
+            if _try_load_verified_arm(cand, arm_id, contract=contract) is not None:
+                os.rename(cand, out)
+                break
+    for orphan in staging_dirs + stale_dirs:
+        if orphan.exists():
+            shutil.rmtree(orphan, ignore_errors=True)
 
 
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
@@ -109,7 +302,7 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
 
 
 def _publish_staged_dir(stage_dir: Path, dst_dir: Path) -> None:
-    """Atomically publish a completed staging directory to dst_dir, safely replacing any partial/corrupt leftovers."""
+    """Publish a verified staging directory to dst_dir via two-rename swap with rollback and restart recovery (3B-C03)."""
     stale_dir: Path | None = None
     if dst_dir.exists():
         stale_dir = dst_dir.parent / f".{dst_dir.name}.stale.{os.getpid()}.{time.time_ns()}"
@@ -124,41 +317,22 @@ def _publish_staged_dir(stage_dir: Path, dst_dir: Path) -> None:
         shutil.rmtree(stale_dir, ignore_errors=True)
 
 
-def _summary_matches_arms(summary_path: Path, results: dict[str, dict[str, Any]], qc: dict[str, Any]) -> bool:
-    """Check whether an existing stage2b_summary.json already matches all verified arms identically."""
+def _summary_matches_expected(
+    summary_path: Path,
+    expected: dict[str, Any],
+    *,
+    volatile_keys: tuple[str, ...] = (),
+) -> bool:
+    """Exact deep equality check of existing summary JSON against reconstructed summary, excluding explicit volatile keys (R2-C01)."""
     if not summary_path.is_file():
         return False
     try:
         prev = json.loads(summary_path.read_text(encoding="utf-8"))
         if not isinstance(prev, dict):
             return False
-        prev_arms = prev.get("arms")
-        if not isinstance(prev_arms, dict) or set(prev_arms.keys()) != set(results.keys()):
-            return False
-        for k, cur in results.items():
-            pa = prev_arms.get(k)
-            if not isinstance(pa, dict):
-                return False
-            for fld in ("arm_id", "status", "steps_done", "trace_sha256", "peak_p_blade_over_sy"):
-                if pa.get(fld) != cur.get(fld):
-                    return False
-        return prev.get("qc") == qc and prev.get("n_arms") == len(results)
-    except (OSError, ValueError, TypeError):
-        return False
-
-
-def _wide_summary_matches_arm(summary_path: Path, r: dict[str, Any]) -> bool:
-    """Check whether an existing RUN_S303_WIDE summary JSON already matches the verified arm identically."""
-    if not summary_path.is_file():
-        return False
-    try:
-        prev = json.loads(summary_path.read_text(encoding="utf-8"))
-        if not isinstance(prev, dict):
-            return False
-        for fld in ("arm_id", "status", "steps_done", "trace_sha256", "peak_p_blade_over_sy", "x_shift_cells"):
-            if prev.get(fld) != r.get(fld):
-                return False
-        return True
+        prev_cmp = {k: v for k, v in prev.items() if k not in volatile_keys}
+        exp_cmp = {k: v for k, v in expected.items() if k not in volatile_keys}
+        return prev_cmp == exp_cmp
     except (OSError, ValueError, TypeError):
         return False
 
@@ -302,8 +476,20 @@ def run_cluster_arm_seeded(
     driver.require(contact in ("S", "F"), f"unknown contact {contact}")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    contract = _expected_arm_contract(
+        contact=contact,
+        pinch_frac=pinch_frac,
+        shear_over_d=shear_over_d,
+        mu=mu,
+        seed=seed,
+        cells=cells,
+        x_shift_cells=x_shift_cells,
+        engine=engine,
+        n_steps_override=n_steps_override,
+    )
+    _recover_interrupted_publish(out, arm_id, contract=contract)
     if n_steps_override is None:
-        verified = _try_load_verified_arm(out, arm_id)
+        verified = _try_load_verified_arm(out, arm_id, contract=contract)
         if verified is not None:
             print(f"[SKIP-CKPT] {arm_id}", flush=True)
             return verified
@@ -562,7 +748,7 @@ def run_cluster_arm_seeded(
                 nonfinite_count=nonfinite_count,
             ),
         )
-        if _try_load_verified_arm(stage_dir, arm_id) is None:
+        if _try_load_verified_arm(stage_dir, arm_id, contract=contract) is None:
             raise RuntimeError(f"staged output failed self-verification for {arm_id}")
         _publish_staged_dir(stage_dir, out)
         return res
@@ -665,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
             arms=results,
         )
         summary_path = args.out / "stage2b_summary.json"
-        if _summary_matches_arms(summary_path, results, qc):
+        if _summary_matches_expected(summary_path, summary, volatile_keys=("wall_s",)):
             print(f"[REUSE-SUMMARY] {summary_path.name} already verified for {len(results)}/32 arms", flush=True)
         else:
             _atomic_write_json(summary_path, summary)
@@ -689,7 +875,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         summary_r = dict(r, x_shift_cells=int(args.x_shift_cells))
         summary_path = args.out / f"{arm_id}_summary.json"
-        if _wide_summary_matches_arm(summary_path, summary_r):
+        if _summary_matches_expected(summary_path, summary_r, volatile_keys=()):
             print(f"[REUSE-SUMMARY] {summary_path.name} already verified", flush=True)
         else:
             _atomic_write_json(summary_path, summary_r)
