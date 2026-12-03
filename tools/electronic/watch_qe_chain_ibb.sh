@@ -48,13 +48,15 @@ main() {
   fi
   [ -s gpumem.csv ] && echo "GPU    지금 $(tail -1 gpumem.csv | awk -F, '{printf "%.1f", $2/1024}') GB · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24"
   grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" 0*.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
-  for f in 0*.err; do [ -s "$f" ] && grep -avqE "IEEE|ieee_|floating-point|^ *$" "$f" && echo "err    $f: $(grep -avE 'IEEE|ieee_|floating-point|^ *$' "$f" | tail -1 | cut -c1-90)"; done
+  # 정상 종료에도 stderr 에 찍히는 줄은 거른다: IEEE 예외 알림 · NVHPC 의 'FORTRAN STOP' (코드 없는 것만)
+  local BENIGN='IEEE|ieee_|floating-point|^ *FORTRAN STOP *$|^ *$'
+  for f in 0*.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cut -c1-90)"; done
+  [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv
     g=$(grep -a "highest occupied, lowest unoccupied" 0*.out 2>/dev/null | tail -1 | awk '{printf "%.4f", $NF-$(NF-1)}')
     dv=$(sed -nE 's/.*diff_percent=(-?[0-9.]+).*/\1/p' volume.txt 2>/dev/null)
-    [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
     if [ -n "$g" ] && [ -n "$dv" ]; then
       awk -v g="$g" -v r="$GAP_REF" -v gt="$GAP_TOL" -v dv="$dv" -v vt="$VOL_TOL" 'BEGIN{dg=g-r; a=(dg<0?-dg:dg); b=(dv<0?-dv:dv); printf "판정   띠틈 %.4f eV (기준 %s · 차 %+.4f) · 부피 차 %+.3f %% → %s\n", g, r, dg, dv, (a<=gt && b<=vt) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
     else echo "판정   — 띠틈 또는 부피 줄이 없다 (RC 확인)"; fi
@@ -86,6 +88,12 @@ selftest() {
   # E QE 오류 줄 · 큐에 없음 → 멈춤 (음성)
   mk E; printf ' Error in routine cdiaghg (12):\n problems computing cholesky\n' > "$T/E/01_vcrelax.out"; echo "Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG" > "$T/E/01_vcrelax.err"
   out=$(FAKE_Q="" RUN=$T/E main 1); chk E "01_vcrelax\[멈춤\]"; chk E "⚠ 경고"; nchk E "err "
+  # G 진짜 오류 줄은 err 로 보인다 · B 의 FORTRAN STOP 은 안 보인다 (음성 · 양성)
+  mk G; echo "MPI_ABORT was invoked on rank 0" > "$T/G/01_vcrelax.err"; out=$(FAKE_Q="" RUN=$T/G main 1); chk G "err    01_vcrelax.err: MPI_ABORT"
+  echo "FORTRAN STOP" > "$T/B/01_vcrelax.err"; out=$(FAKE_Q="" RUN=$T/B main 1); nchk B2 "err "; chk B2 "재현 ✅"
+  # H 이완 끝 · scf 진행 중 → 부피 줄은 보이고 판정은 아직 없다
+  mk H; echo "JOB DONE" > "$T/H/01_vcrelax.out"; echo "iteration #  3" > "$T/H/02_scf.out"; echo "volume_A3 new=123.844 ref=123.869 diff_percent=-0.020" > "$T/H/volume.txt"
+  out=$(FAKE_Q="LZO_gap RUNNING · 경과 9:00 / 한도 4:00:00 · gpu02" RUN=$T/H main 1); chk H "부피   volume_A3"; chk H "02_scf\[진행\]"; nchk H "판정"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]
