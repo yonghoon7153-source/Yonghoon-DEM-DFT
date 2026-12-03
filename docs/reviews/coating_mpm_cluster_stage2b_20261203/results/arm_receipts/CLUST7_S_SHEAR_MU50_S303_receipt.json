@@ -1,0 +1,9 @@
+{
+  "dup_steps": 0,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "nonfinite_count": 0,
+  "registration": "coating_mpm_cluster_stage2b_20261203",
+  "result_sha256": "caadbc88592134e193bc07bf3f7df009d346ac15d6fff7da5e73bfa401f9d6f9",
+  "rows": 13061,
+  "trace_sha256": "8849e321213e2bf112b52caa375588db8480149d11309c9aed2f7981065417c8"
+}
