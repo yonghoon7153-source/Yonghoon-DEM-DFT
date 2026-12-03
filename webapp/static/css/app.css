@@ -98,9 +98,10 @@ button, input, select { font-family: inherit; }
   align-items: center;
   gap: 8px;
   color: var(--ink);
-  font-weight: 720;
+  font-weight: 740;
   font-size: 1.02rem;
   letter-spacing: -.02em;
+  line-height: 1;
   white-space: nowrap;
 }
 .brand:hover { text-decoration: none; }
@@ -108,8 +109,19 @@ button, input, select { font-family: inherit; }
   width: 9px; height: 9px; border-radius: 3px;
   background: var(--accent);
   display: inline-block;
+  flex: none;
+  transform: translateY(-0.5px);
 }
-.brand-accent { color: var(--accent); font-weight: 600; }
+.brand-text {
+  display: inline-flex;
+  align-items: baseline;
+}
+.brand-sep {
+  margin: 0 3px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.brand-accent { color: var(--accent); font-weight: 660; }
 
 .topnav {
   display: flex;
