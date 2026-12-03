@@ -1,7 +1,8 @@
 # Suyoung 3D MPM Phase 1 v2 Results — Full 9/9 Production GPU Matrix (`ti.floor` Periodic Fix Verified)
 
-**Date**: 2026-12-03 · **Branch**: `agy/suyoung-1130` · **Code Pin**: `9c3378361`
+**Date**: 2026-12-03 *(Rev 2 — Codex Round 3A `3A-1V01..1V04` 공식 처분·물성·예산 정정 반영)* · **Branch**: `agy/suyoung-1130` · **Code Pin**: `9c3378361`
 **Scope Tag**: **`DEVELOPMENT_DATA_ONLY`** · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false`
+**Official Phase 1 v2 Disposition (`3A-1V01` / `3A-1V03`)**: **Loading 9/9 Confirmed (`GO`) · Preregistered Gate `G2` = `HOLD` (`4/9` detached: `4/4 K=1 PASS`, `5/5 K=8 INCOMPLETE`) · Mesh Convergence `P3` (`8c→12c`: `+4.802%p > 3%p`) = `UNCONVERGED`**.
 
 ---
 
@@ -33,16 +34,16 @@
 
 ---
 
-## 3. Key Findings & Honest Unloading Diagnostic
+## 3. Key Findings, Official Dispositions & Honest Unloading Diagnostic (`3A-1V01..1V04`)
 
-1. **Complete Resolution of v1 NaN Explosion (`9/9 nf = 0`, up to `51.59M` points and `15,884` 3D spheres)**:
-   - Replacing `ti.cast(Xp - 0.5, ti.i32)` with `ti.cast(ti.floor(Xp - 0.5), ti.i32)` + safe periodic modulo + `pvol`-scaled cutoffs reduced `nonfinite_count` from `6M–145M` in v1 to **`0` across all 9 production runs** (`5/5 K=8` multifield runs + `4/4 K=1` single-field runs, VRAM `1.85–5.57 GB`).
-2. **3D Loading Physics Confirmed (`300 MPa`, `FB = 0.4–6.2%`, `colfree = True` on all `7,220` and `15,884` spheres)**:
-   - **S-real (`22.06 GPa`, `15 µm 8c`)**: At identical `z = 8.800 µm (Φ = 0.6873)`, `P(S) = 0.275 GPa > P(F25) = 0.271 GPa > P(F00) = 0.241 GPa` (**`−12.5%` frictionless softening**, `FB = 0.1%`), reaching **`Φ_tgt(F00) = 0.7078 > Φ_tgt(S) = 0.7025 ≈ Φ_tgt(F25) = 0.7025`**.
-   - **S-soft (`2.0 GPa`, `15 µm 8c`)**: Friction `μ: 0.00 → 0.25` lowers density **`Φ_tgt: 0.7230 → 0.7123` (`−0.0107`)**.
-   - **Height scaling (`15 µm → 30 µm`, `7,220 → 15,884` spheres)**: `Φ_tgt` converges cleanly (`S: 0.7025 → 0.7009`, `F00: 0.7078 → 0.7035`, `F00 > S` preserved at `30 µm`!).
-   - **Grid refinement (`8c → 12c`, `51.59M` pts)**: `S-real` raises `Φ_tgt: 0.7025 → 0.7505` (`+0.0480`) and lowers `spr%: 5.34% → 3.88%` (`FB = 1.5%`).
-3. **Honest `K=8` Unloading Finding (`5/5 K=8 det = False` vs `4/4 K=1 det = True`)**:
-   - All `4/4` `K=1` (`S`) runs detached cleanly (`P_end = 0.00000`, `det = True`) because single-field velocity sharing numerically welds spheres into one block.
-   - All `5/5` `K=8` (`F`) runs are genuinely separate, non-cohesive spheres in **zero gravity (`g = 0`) and zero kinetic damping**: elastic rebound energy converts into bouncing granular-gas kinetic energy pushing symmetrically on both top and bottom platens (`p_top ≈ p_bot`), expanding with the `+4.0 µm` rising lid (`+46%` on `15 µm`, `+21%` on `30 µm` — half the relative `%` for double the bed height, confirming lid-tracking granular gas expansion!).
-   - **Phase 1B Remediation**: Add quasi-static local kinetic damping (`--damp-alpha`, paired `0.0` vs `0.05` comparison) + kinetic energy logging before claiming `K=8` unloaded springback.
+1. **Resolution of v1 Position Non-Finite Divergence (`9/9 nf = 0`, up to `51.59M` points and `15,884` 3D spheres)**:
+   - Jointly replacing `ti.cast(Xp - 0.5, ti.i32)` with `ti.cast(ti.floor(Xp - 0.5), ti.i32)`, safe periodic modulo, `pvol`-scaled mass cutoffs, low-mass node handling, and pre-contact wall BCs reduced reported position `nonfinite_count` from `6M–145M` in v1 to **`0` across all 9 runs** (note: `nonfinite_count` checks periodic-wrapped/clamped position components, not full velocity/stress tensors; improvement is attributed to the full v2 patch set, not `floor` alone).
+2. **3D Loading Threshold Events (`300.13–319.69 MPa`, `FB = 0.45–6.22%`, `colfree = True` on initial packing) & Honest Counterexamples (`3A-1V03`, `3A-1V04`)**:
+   - **S-real (`E = 22.06 GPa, ν = 0.36`, `15 µm 8c`)**: At identical `z = 8.8001 µm (Φ = 0.6873)`, two-platen mean pressure is `P_mean(S) = 0.275 GPa > P_mean(F25) = 0.271 GPa > P_mean(F00) = 0.241 GPa` (top-platen alone: `0.27387 / 0.26712 / 0.24085 GPa`), reaching threshold events `Φ_tgt(F00) = 0.7078 > Φ_tgt(S) = 0.7025 ≈ Φ_tgt(F25) = 0.7025` (`+0.534%p` for `F00 − S`).
+   - **S-soft (`E = 1.53 GPa, ν = 0.49` — corrected from typo `2.0 GPa`, `3A-1V04`, `15 µm 8c`)**: Friction `μ: 0.00 → 0.25` lowers `Φ_tgt: 0.7230 → 0.7123` (`−0.0107`). **Material counterexample to preregistered prediction `P1` (`3A-1V03`)**: unlike `S-real` (`+0.534%p` at 15 µm, `+0.260%p` at 30 µm), `S-soft` gave `Φ_tgt(F00) − Φ_tgt(S) = 0.7230 − 0.7264 = −0.340%p`.
+   - **Height comparison (`15 µm → 30 µm`, `7,220 → 15,884` spheres)**: `S: 0.7025 → 0.7009 (−0.157%p)`, `F00: 0.7078 → 0.7035 (−0.431%p)` at respective threshold events (not identical steady-state pressure).
+   - **Grid refinement (`8c → 12c`, `51.59M` pts — OFFICIAL DISPOSITION: `UNCONVERGED`, `3A-1V03`)**: `S-real` shifted `Φ_tgt: 0.70250 → 0.75052` (**`+4.802%p > 3%p` preregistered `P3` threshold**; `spr%: 5.34% → 3.88%`, `FB = 1.5%`).
+3. **Honest `K=8` Unloading Finding & Official `G2 = HOLD` (`3A-1V01`, `3A-1V02`)**:
+   - All `4/4` `K=1` (`S`) runs met the pressure-detachment criterion (`P_end = 0.00000`, `PHASE1_PASS`), whereas **all `5/5` undamped `K=8` (`F`) runs failed to reach the pressure-detachment criterion before the step budget ended** (`P_end = 0.869–10.676 MPa`, `PHASE1_INCOMPLETE`). Consequently, **preregistered Gate `G2` (requiring 9/9 detach) is `HOLD`**.
+   - **Step-budget disclosure (`3A-1V02`)**: `K=8 REAL` arms ran the registered `16,000` unload steps (`+4.00 µm`), whereas **`K=8 SOFT` arms ran `24,000` unload steps (`~+3.361 µm`, exceeding the preregistered `16,000`-step cap)**; their minimum `p_top` remained `1.659 / 1.483 MPa > 0.1 MPa`, so the extra budget did not alter the `det = False` verdict.
+   - **Causal attribution guardrail (`3A-1V02`)**: Undamped granular-gas rebound (vs single-field numerical welding) is a **working hypothesis** supported by height/pressure scaling, not causally proved by Phase 1 v2 alone; free springback and causal decomposition require paired damped vs undamped Phase 1B runs (executed in Wave 1).

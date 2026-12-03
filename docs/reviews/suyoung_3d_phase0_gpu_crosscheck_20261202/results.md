@@ -15,13 +15,14 @@
 
 | 사전등록 합격 기준 (§2) | 실행 항목 | 실측 결과 | 판정 |
 |---|---|---|---|
-| **기준 1 (`P0-A`)**: `mpm3d_compaction.py` `--selftest` 전수 PASS · CPU↔CUDA 정합 · `n_grid=256` 완료 영수증 | `P0-A0` (`--selftest`, `additives.py` 포함) | **`160/160 PASS`** | **PASS** |
-| | `P0-A1` (`n_grid=96, frames=60, --platen-mach 0.01`, CPU vs CUDA) | CPU `por=76.349%, wall_z=0.5754` vs CUDA `por=76.349%, wall_z=0.5754` (차이 `0.000%`) | **PASS** |
-| | `P0-A2` (`n_grid=256, E=1.53, ν=0.49, σ_y=0.30, target=0.30 GPa, --platen-mach 0.01, frames=2000`) | 프레임 `1,128` 수렴 · **`final_stress=0.2979 GPa`** (`settled/target=0.9931`) · **`porosity_settled=15.673%`** (`@target=15.611%`) · `quasistatic_ok=true` | **PASS** |
+| **기준 1 (`P0-A`)**: `mpm3d_compaction.py` `--selftest` 전수 PASS · 비하중 CPU↔CUDA 정합 · `n_grid=256` 변경 조건 수렴 영수증 | `P0-A0` (`--selftest`, `additives.py` 포함) | **`160/160 PASS`** *(자가시험 160건; CPU–CUDA 쌍 160건 아님)* | **PASS** |
+| | `P0-A1` (`n_grid=96, frames=60, --platen-mach 0.01`, CPU vs CUDA 한 쌍) | CPU `por=76.349%, wall_z=0.5754, stress=0` vs CUDA 동일 (저장 정밀도 비하중 일치; `300 MPa` 접촉 일치 미검증) | **PASS** *(비하중)* |
+| | `P0-A2_legacy` (`n_grid=256, frames=400, --allow-fast-platen`) | `RC=1`, `0.2312 GPa` 미수렴 (원 동일 입력 ~10% 재현 미성립) | **DIAG (RC=1)** |
+| | `P0-A2_qs001` (`n_grid=256, --platen-mach 0.01, frames=2000`, 속도·예산 변경) | 프레임 `1,128` 수렴 · **`final_stress=0.2979 GPa`** (`settled/target=0.9931`) · **`porosity_settled=15.673%`** (`@target=15.611%`) · `quasistatic_ok=true` | **PASS** *(변경 조건)* |
 | **기준 2 (`P0-B` U8/U4 실하중)**: `U8_3D_UNIT` PASS · `S-soft` · `S-real` 실하중 탈압 `U4` 인장 스텝 `0` · 비유한값 `0` · OOM `0` | `P0-B0` (`unittest` + `U8_3D_UNIT` CUDA) | **`7/7 PASS (0.212 s)`** + **`U8_3D_UNIT_PASS`** (`faster_downward: v=-2.0, J=0.0`; `unload_lift: v=0.0, J=0.0` vs 양방향 음성 대조 `J=-1.0`) | **PASS** |
-| | `P0-B_S` (`S-soft 1.53 GPa, ν=0.49`, `25×25×15, 8c`, `15.23M` pts) | 32,740스텝 **`p_top=0.3076 GPa` / `p_bot=0.3065 GPa`** (힘 평형 `0.37%`) · `por 58.50%→39.46%` · 4,000스텝 탈압 `307.6→55.9 MPa` (`springback +5.48%`, **`u4_neg=0`**, `nonfinite=0`, 24.4분) | **PASS** *(완전 분리 조건은 Phase 1 개선 반영)* |
-| | `P0-B_R` (`S-real DFT 22.06 GPa, ν=0.36`, `25×25×15, 8c`, `15.23M` pts) | 14,360스텝 **`p_top=0.3230 GPa` / `p_bot=0.3044 GPa`** (힘 평형 `5.77%`) · `por 58.50%→44.94%` · 4,000스텝 탈압 **`0.00000 GPa` 완전 분리** (`min_p_top=0.0`, `springback +5.74%`, `por→47.84%`, **`u4_neg=0`**, `nonfinite=0`, 25.8분) | **PASS** |
-| **기준 3 (`24 GB` VRAM & `K_safe`)**: `25×25×15 (8c/12c)` · `25×25×30 (8c)` · `K=1..12` 실측 VRAM/속도 확보 | `P0-B3`, `P0-B4`, `P0-B5 (K=1,4,8,12)` | 아래 §2 표 참조 — 전 항목 OOM `0`, **`K_safe = 8` (필요 색 7색, 실측 2.44 GB = 10.0% VRAM)** 실측 확정 | **PASS** |
+| | `P0-B_S` (`S-soft 1.53 GPa, ν=0.49`, `25×25×15, 8c`, `15.23M` pts) | 32,740스텝 **`p_top=0.3076 GPa` / `p_bot=0.3065 GPa`** (힘 평형 `0.37%`) · `por 58.50%→39.46%` · 4,000스텝 탈압 `307.6→55.929 MPa` (`z_p995` 회복 `+5.48%`, **`u4_neg=0`**, `nonfinite=0`, 24.4분) | **PASS** *(종단 접촉 잔존)* |
+| | `P0-B_R` (`S-real DFT 22.06 GPa, ν=0.36`, `25×25×15, 8c`, `15.23M` pts) | 14,360스텝 **`p_top=0.3230 GPa` / `p_bot=0.3044 GPa`** (힘 평형 `5.77%`) · `por 58.50%→44.94%` · 4,000스텝 탈압 후 **상판 반력이 출력 정밀도에서 `0.00000 GPa` (기하학적 분리 미확인; step 17,460 0 이후 step 17,760 일시 `0.00001 GPa` 관측)** (`z_p995` 회복 `+5.74%`, `por→47.84%`, **`u4_neg=0`**, `nonfinite=0`, 25.8분) | **PASS** *(3A-0B01 정정)* |
+| **기준 3 (`24 GB` VRAM & `K_safe`)**: `25×25×15 (8c/12c)` · `25×25×30 (8c)` · `K=1..12` 실측 VRAM/속도 확보 | `P0-B3`, `P0-B4`, `P0-B5 (K=1,4,8,12)` | 아래 §2 표 참조 — 해당 장치·초기 형상에서 OOM `0`, **`K_safe = 8` (필요 색 7색, 표본 2,440 MiB)** 실측 *(고밀도 변형 동색 중첩·순간 피크·대형 상자 일반 보증 아님; 0B 3-런처 18분 20초 동시 중첩은 Phase 0 1슬롯 등록과 별도 승인 이력 [미확인], 3A-0B02 기록)* | **PASS** *(계측 한정)* |
 
 ---
 
@@ -53,5 +54,5 @@
    - `V/c_P = 0.098` 고속 가압에서는 `porosity = 0.00%` (원시값 `-28.21%`) 과압착과 `wallP_end = 0.2312 GPa` 미수렴으로 `mpm3d_compaction.py` 자체 수렴 게이트가 `RC=1` 로 거부했다. 반면 동일 입력에 `--platen-mach 0.01 --frames 2000` 을 준 `P0-A2_qs001` 은 프레임 1,128에서 `wallP = 0.2979 GPa`, `porosity_settled = 15.673%` 로 깨끗이 수렴해 준정적 한계(`V/c_P ≤ 0.01`)의 필수성을 재확인했다. *(원장 `CL-94` 에 따라 외부 실험 앵커로 인용 금지)*
 3. **Phase 0B에서 새로 포착해 Phase 1에 즉시 반영하는 2건**:
    - **단일 서브스텝 격자면 통과 스파이크**: 이산 격자면 `z_node = k·dx` 를 상판이 통과하는 단일 서브스텝에서 순간 임펄스 피크(`max_p_top_sub = 32.45 / 161.14 GPa`)가 기록되는 반면, 20-서브스텝 프레임 평균 `wallP` 는 `0.002 → 0.308 / 0.323 GPa` (상·하판 힘 평형 `0.37% / 5.77%`)로 매끄럽다. Phase 1에서는 프레임 평균 `wallP` 를 공식 판독 지표로 고정하고 `max_p_top_frame_gpa` 와 `max_p_top_substep_gpa` 를 분리 기록한다.
-   - **`S-soft` 고정 4,000스텝 탈압 잔류 접촉**: `S-real` 은 4,000스텝(`+1.00 µm`) 내에 `p_top = 0.00000 GPa` 완전 분리에 도달했으나, `S-soft` 는 `+0.56 µm` 상승 끝점에서 탄성 회복이 아직 남아 `p_top = 0.0559 GPa` 였다(`u4_neg = 0`). Phase 1에서는 고정 스텝 대신 **`p_top_frame ≤ 1e-4 GPa` 20프레임 연속 달성 후 500스텝 추가 상승**하는 자동 완전 분리 조건을 적용한다.
+   - **`S-soft` 고정 4,000스텝 탈압 잔류 접촉 & `S-real` 출력 정밀도 `0` (`3A-0B01` 정정)**: `S-real`은 4,000스텝(`+1.00 µm`) 끝에서 상판 반력이 출력 정밀도 기준 `0.00000 GPa`였으나(step 17,460 0 뒤 step 17,760에 `0.00001 GPa` 일시 관측; 종단 간극·접촉 노드 수 미계측으로 기하학적 완전 분리는 미확인), `S-soft`는 `+0.56 µm` 상승 끝점에서 탄성 회복이 남아 `p_top = 55.929 MPa`였다(`u4_neg = 0`). Phase 1에서는 고정 스텝 대신 **`p_top_frame ≤ 1e-4 GPa` 20프레임 연속 달성 후 500스텝 추가 상승**하는 자동 분리 판정 조건을 적용한다.
 4. **지위 유지**: 본 보고서의 모든 수치는 `K=1` 단일장 검증 및 하드웨어 프로파일링(`DEVELOPMENT_DATA_ONLY`)이며, `stage3_go` 나 `three_dimensional_go` 선언이 아니다.
