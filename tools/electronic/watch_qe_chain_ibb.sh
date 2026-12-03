@@ -1,11 +1,13 @@
 #!/bin/bash
-# watch_qe_chain_ibb.sh — ibb 의 QE 사슬 잡 (01_* → 02_* → 03_* : vc-relax/relax · scf · nscf) 잡 맞춤 감시.
+# watch_qe_chain_ibb.sh — ibb 의 QE 잡 맞춤 감시 ('서버매니저' ⑤ 화면): 사슬 (01_* → 02_* → 03_* : vc-relax/relax · scf · nscf) 이나 단일 scf (scf.in · 벤치).
 #   watch -n 30 'bash ~/work/ibb_jobs/watch_qe_chain_ibb.sh 383558'
 #   계산 폴더 = RUN (주면 그것) · 아니면 ~/ahj/runs/*_<JOBID> · ~/work/ibb_jobs/*_<JOBID>.
-#   재현 판정 기준 (결과 전에 정한 값 · 환경변수): GAP_REF eV · GAP_TOL eV · VOL_TOL % — 기본 = LZO_gap (3.9345 · 0.005 · 0.1).
+#   재현 판정 기준 (결과 전에 정한 값 · 환경변수):
+#     띠틈 사슬  GAP_REF eV · GAP_TOL eV · VOL_TOL % (기본 = LZO_gap 3.9345 · 0.005 · 0.1)
+#     에너지     E_REF Ry · E_TOL Ry (기본 1e-7) — E_REF 를 주면 이쪽으로 판정 · WALL_REF s · MEM_REF GB 는 나란히 보이기만 (합격선 아님)
 # 보는 것: Slurm 상태 · 단계 표 · 이완 (BFGS 스텝 · 에너지 · 힘 · 압력 · 부피) · scf (반복 · 정확도) · nscf (k 점)
-#          · GPU 메모리 (지금 / 최대) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · 메모리) · 끝나면 띠틈 · 부피 차 · 판정.
-# 못 하는 것: 계산이 옳은지는 판정하지 않는다 (정해 둔 기준과 대조만) · ETA 없음 · 0N_ 이름 밖의 입력은 못 본다
+#          · GPU 메모리 (장 수 · 지금 / 최대 — 장마다) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · 메모리) · 끝나면 판정.
+# 못 하는 것: 계산이 옳은지는 판정하지 않는다 (정해 둔 기준과 대조만) · ETA 없음 · 0N_*.in · scf.in 밖의 입력은 못 본다
 #            · 큐를 떠난 잡은 sacct 한 줄만 · 경고 문자열 목록에 없는 고장은 못 잡는다 · nscf 가 k 점 줄을 안 찍으면 0 으로 보인다.
 #   bash watch_qe_chain_ibb.sh --selftest   # 가짜 출력으로 단계 · 판정 · 경고 길 확인 (음성 포함)
 set +H
@@ -22,7 +24,7 @@ main() {
   [ -d "$R" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다"; return 0; }
   case $R in "$HOME"/*) echo "폴더   ~${R#$HOME}";; *) echo "폴더   $R";; esac
   cd "$R" || return 0
-  for f in $(ls 0[0-9]_*.in 2>/dev/null); do
+  for f in $(ls 0[0-9]_*.in scf.in 2>/dev/null); do
     n=${f%.in}
     if [ ! -s "$n.out" ]; then m="대기"
     elif grep -aq "JOB DONE" "$n.out"; then m="끝"
@@ -34,6 +36,7 @@ main() {
   if [ -n "$cur" ]; then
     o=$cur.out
     calc=$(grep -aoE "calculation *= *'[a-z-]+'" "$cur.in" | grep -oE "[a-z-]+'$" | tr -d "'")
+    calc=${calc:-scf}   # 줄이 없으면 QE 기본값
     case $calc in
       vc-relax|relax)
         echo "이완   $calc · BFGS $(grep -a 'number of bfgs steps' "$o" | tail -1 | awk '{print $NF}') 스텝 · SCF $(grep -ac '^!' "$o") 번 · E $(grep -a '^!' "$o" | tail -1 | awk '{print $(NF-1)}') Ry"
@@ -46,20 +49,31 @@ main() {
       *) echo "계산   ${calc:-?} · 줄 $(wc -l < "$o")";;
     esac
   fi
-  [ -s gpumem.csv ] && echo "GPU    지금 $(tail -1 gpumem.csv | awk -F, '{printf "%.1f", $2/1024}') GB · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24"
-  grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" 0*.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
+  if [ -s gpumem.csv ]; then
+    local ng; ng=$(awk -F, '{print $1}' gpumem.csv | sort -u | wc -l)
+    echo "GPU    ${ng} 장 · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}"
+  fi
+  grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" 0*.out scf.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
   # 정상 종료에도 stderr 에 찍히는 줄은 거른다: IEEE 예외 알림 · NVHPC 의 'FORTRAN STOP' (코드 없는 것만)
   local BENIGN='IEEE|ieee_|floating-point|^ *FORTRAN STOP *$|^ *$'
-  for f in 0*.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cut -c1-90)"; done
+  for f in 0*.err scf.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cut -c1-90)"; done
   [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
-    local g dv
-    g=$(grep -a "highest occupied, lowest unoccupied" 0*.out 2>/dev/null | tail -1 | awk '{printf "%.4f", $NF-$(NF-1)}')
-    dv=$(sed -nE 's/.*diff_percent=(-?[0-9.]+).*/\1/p' volume.txt 2>/dev/null)
-    if [ -n "$g" ] && [ -n "$dv" ]; then
-      awk -v g="$g" -v r="$GAP_REF" -v gt="$GAP_TOL" -v dv="$dv" -v vt="$VOL_TOL" 'BEGIN{dg=g-r; a=(dg<0?-dg:dg); b=(dv<0?-dv:dv); printf "판정   띠틈 %.4f eV (기준 %s · 차 %+.4f) · 부피 차 %+.3f %% → %s\n", g, r, dg, dv, (a<=gt && b<=vt) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
-    else echo "판정   — 띠틈 또는 부피 줄이 없다 (RC 확인)"; fi
+    local g dv e w
+    if [ -n "${E_REF:-}" ]; then
+      e=$(grep -ah '^!' 0*.out scf.out 2>/dev/null | tail -1 | awk '{print $(NF-1)}')
+      w=$(sed -nE 's/.*WALL_S=([0-9]+).*/\1/p' done.txt)
+      if [ -n "$e" ]; then
+        awk -v e="$e" -v r="$E_REF" -v t="${E_TOL:-1e-7}" -v w="$w" -v wr="${WALL_REF:-}" 'BEGIN{d=e-r; a=(d<0?-d:d); s=(wr!="" && w>0) ? sprintf(" · 시간 %d s (기준 %d s · 빠르기 ×%.2f)", w, wr, wr/w) : ""; printf "판정   E %s Ry (기준 %s · 차 %+.1e)%s → %s\n", e, r, d, s, (a<=t) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
+      else echo "판정   — 에너지 줄이 없다 (RC 확인)"; fi
+    else
+      g=$(grep -a "highest occupied, lowest unoccupied" 0*.out 2>/dev/null | tail -1 | awk '{printf "%.4f", $NF-$(NF-1)}')
+      dv=$(sed -nE 's/.*diff_percent=(-?[0-9.]+).*/\1/p' volume.txt 2>/dev/null)
+      if [ -n "$g" ] && [ -n "$dv" ]; then
+        awk -v g="$g" -v r="$GAP_REF" -v gt="$GAP_TOL" -v dv="$dv" -v vt="$VOL_TOL" 'BEGIN{dg=g-r; a=(dg<0?-dg:dg); b=(dv<0?-dv:dv); printf "판정   띠틈 %.4f eV (기준 %s · 차 %+.4f) · 부피 차 %+.3f %% → %s\n", g, r, dg, dv, (a<=gt && b<=vt) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
+      else echo "판정   — 띠틈 또는 부피 줄이 없다 (RC 확인)"; fi
+    fi
   fi
 }
 
@@ -94,6 +108,16 @@ selftest() {
   # H 이완 끝 · scf 진행 중 → 부피 줄은 보이고 판정은 아직 없다
   mk H; echo "JOB DONE" > "$T/H/01_vcrelax.out"; echo "iteration #  3" > "$T/H/02_scf.out"; echo "volume_A3 new=123.844 ref=123.869 diff_percent=-0.020" > "$T/H/volume.txt"
   out=$(FAKE_Q="LZO_gap RUNNING · 경과 9:00 / 한도 4:00:00 · gpu02" RUN=$T/H main 1); chk H "부피   volume_A3"; chk H "02_scf\[진행\]"; nchk H "판정"
+  # I 단일 scf 벤치 · 4 장 · 에너지 기준 안 (양성)
+  mkdir -p "$T/I"; echo "  calculation = 'scf'" > "$T/I/scf.in"; printf '!    total energy              =   -2428.95718261 Ry\nJOB DONE\n' > "$T/I/scf.out"; echo "RC=0 WALL_S=900" > "$T/I/done.txt"
+  printf '0, 15000\n1, 14000\n2, 14500\n3, 13000\n0, 12000\n1, 11000\n2, 10000\n3, 9000\n' > "$T/I/gpumem.csv"
+  out=$(FAKE_Q="" E_REF=-2428.95718263 WALL_REF=1234 MEM_REF=14.4 RUN=$T/I main 1); chk I "scf\[끝\]"; chk I "재현 ✅"; chk I "빠르기 ×1.37"; chk I "4 장 · 지금 11.7 GB · 최대 14.6 GB"; chk I "기준 14.4 GB"
+  # J 에너지 1e-6 Ry 어긋남 (음성) · 에너지 모드에선 띠틈 줄을 안 찾는다
+  mkdir -p "$T/J"; cp "$T/I/scf.in" "$T/I/done.txt" "$T/J/"; printf '!    total energy              =   -2428.95718163 Ry\nJOB DONE\n' > "$T/J/scf.out"
+  out=$(FAKE_Q="" E_REF=-2428.95718263 RUN=$T/J main 1); chk J "기준 넘음"; nchk J "띠틈"
+  # K 단일 scf · calculation 줄 없음 · 진행 중 → scf 로 읽는다
+  mkdir -p "$T/K"; echo "  ecutwfc = 52" > "$T/K/scf.in"; printf ' iteration #  4\n     estimated scf accuracy    <       0.00031 Ry\n' > "$T/K/scf.out"
+  out=$(FAKE_Q="K_G4p RUNNING · 경과 3:00 / 한도 1:30:00 · gpu02" RUN=$T/K main 1); chk K "scf\[진행\]"; chk K "scf    반복 1"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]
@@ -101,6 +125,6 @@ selftest() {
 
 case ${1:-} in
   --selftest) selftest;;
-  ''|-h|--help) sed -n '2,10p' "$0";;
+  ''|-h|--help) sed -n '2,12p' "$0";;
   *) main "$1";;
 esac
