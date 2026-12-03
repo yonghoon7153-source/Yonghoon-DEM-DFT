@@ -1344,6 +1344,7 @@
         var barDn = bBox.querySelector("[data-bar-dn]");
         var track = bBox.querySelector("[data-bar-track]");
         var ptr = bBox.querySelector("[data-bar-ptr]");
+        var pill = bBox.querySelector("[data-bar-pill]");
         if (elUp) elUp.textContent = fmtInt(upN);
         if (elUpP) elUpP.textContent = "(" + Math.round(upPct) + "%)";
         if (elDn) elDn.textContent = fmtInt(dnN);
@@ -1354,6 +1355,7 @@
         if (barDn) barDn.style.width = dnPct + "%";
         if (track) track.style.setProperty("--mid", flatMid + "%");
         if (ptr) ptr.style.left = flatMid + "%";
+        if (pill) pill.setAttribute("data-tip-side", flatMid > 50 ? "left" : "right");
       }
 
       var fBox = document.querySelector('[data-live-flow="' + sym + '"]');

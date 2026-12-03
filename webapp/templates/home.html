@@ -92,7 +92,10 @@
         </div>
         <div class="breadth-flat-track" data-bar-track style="--mid:{{ flat_mid }}%">
           <span class="breadth-pointer" data-bar-ptr style="left:{{ flat_mid }}%" aria-hidden="true"></span>
-          <span class="breadth-flat-pill" data-b-fl title="보합(0%): 전일 종가와 변동이 없는 종목 수">보합 {{ fl_n | fmt_int }}</span>
+          <span class="breadth-flat-pill" data-bar-pill data-tip-side="{{ 'left' if flat_mid > 50 else 'right' }}" tabindex="0" aria-describedby="breadth-tip-{{ idx.id }}">
+            <span class="breadth-flat-val" data-b-fl>보합 {{ fl_n | fmt_int }}</span>
+            <span class="breadth-flat-tip" id="breadth-tip-{{ idx.id }}" role="tooltip"><b>보합 (0%)</b> · 전일 종가 대비 변동 없는 종목</span>
+          </span>
         </div>
       </div>
       <div class="flow-grid" data-live-flow="{{ idx.id }}">
