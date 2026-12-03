@@ -89,14 +89,75 @@ def build_stage7b_peel_deck(
     """Build Stage 7B LAMMPS deck: Stage 7 physics + STATE_GRIP audit + optional gentle unload."""
     deck = s7.build_stage7_peel_deck(spec, bed, ptbl)
 
-    # 1) Add explicit STATE_GRIP count print right after top_grip group definition
-    grip_anchor = "group top_grip intersect tmp_tg agc_grp"
-    assert deck.count(grip_anchor) == 1, "top_grip anchor not found in Stage 7 deck!"
-    deck = deck.replace(
-        grip_anchor,
-        grip_anchor + '\nvariable ngrip_top equal count(top_grip)\nprint "STATE_GRIP ngrip=${ngrip_top}"',
-        1,
-    )
+    # 1) Grip selection: legacy max-z (default for bit-exact compat) OR flyer-immune z_p95 binary search + ngrip>=300 gate
+    if spec.get("p95_grip", False):
+        old_grip = """compute zmax_agc agc_grp reduce max z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+variable z_agc_top_eq equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal "v_z_agc_top_eq - 0.25"
+variable z_int_eq equal "v_z_cnf_top_eq - 0.10"
+variable z_tb_lo equal "v_z_int_eq - 0.30"
+variable z_tb_hi equal "v_z_int_eq + 0.45"
+variable z_bb_lo equal "v_z_int_eq - 0.55"
+variable z_bb_hi equal "v_z_int_eq + 0.35"
+
+region r_top_grip block INF INF INF INF ${z_grip_cut} INF
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp"""
+        new_grip = """compute zmax_agc agc_grp reduce max z
+compute zmin_agc agc_grp reduce min z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+# Flyer-immune 95th-percentile top surface (20-step binary search, ignores detached rebound beads)
+variable n_agc_tot equal $(count(agc_grp))
+variable n_p95_tgt equal $(0.05 * v_n_agc_tot)
+variable zlo_bs equal $(c_zmin_agc)
+variable zhi_bs equal $(c_zmax_agc)
+variable ibs loop 20
+label p95_loop
+  variable zmid_bs equal $(0.5 * (v_zlo_bs + v_zhi_bs))
+  region r_bs_tmp block INF INF INF INF ${zmid_bs} INF
+  group g_bs_tmp region r_bs_tmp
+  group g_bs_agc intersect g_bs_tmp agc_grp
+  variable n_above equal $(count(g_bs_agc))
+  group g_bs_agc delete
+  group g_bs_tmp delete
+  region r_bs_tmp delete
+  if "${n_above} >= ${n_p95_tgt}" then "variable zlo_bs equal ${zmid_bs}" else "variable zhi_bs equal ${zmid_bs}"
+next ibs
+jump SELF p95_loop
+
+variable z_agc_top_eq equal ${zlo_bs}
+variable z_agc_max_raw equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal $(v_z_agc_top_eq - 0.25)
+variable z_grip_hi equal $(v_z_agc_top_eq + 0.15)
+variable z_int_eq equal "v_z_cnf_top_eq - 0.10"
+variable z_tb_lo equal "v_z_int_eq - 0.30"
+variable z_tb_hi equal "v_z_int_eq + 0.45"
+variable z_bb_lo equal "v_z_int_eq - 0.55"
+variable z_bb_hi equal "v_z_int_eq + 0.35"
+
+region r_top_grip block INF INF INF INF ${z_grip_cut} ${z_grip_hi}
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp
+variable ngrip_top equal $(count(top_grip))
+print "STATE_GRIP ngrip=${ngrip_top} z_p95=${z_agc_top_eq} z_raw_max=${z_agc_max_raw} z_cut=${z_grip_cut} z_hi=${z_grip_hi}"
+if "${ngrip_top} < 300" then "print 'ERROR_NGRIP_TOO_LOW ngrip=${ngrip_top}'" "quit 1" """
+        assert deck.count(old_grip) == 1, "Legacy grip block anchor not found for p95_grip patch!"
+        deck = deck.replace(old_grip, new_grip.rstrip(), 1)
+    else:
+        grip_anchor = "group top_grip intersect tmp_tg agc_grp"
+        assert deck.count(grip_anchor) == 1, "top_grip anchor not found in Stage 7 deck!"
+        deck = deck.replace(
+            grip_anchor,
+            grip_anchor + '\nvariable ngrip_top equal count(top_grip)\nprint "STATE_GRIP ngrip=${ngrip_top}"',
+            1,
+        )
 
     # 2) Optional gentle damped unload for 150 -> 0 MPa to prevent single-atom ballistic springback
     if spec.get("gentle_unload", False):
@@ -313,6 +374,26 @@ def build_stage7b_specs() -> list[dict[str, Any]]:
     return specs
 
 
+def build_stage7b_p95_patch_specs() -> list[dict[str, Any]]:
+    """Build targeted 3-run z_p95 grip-fix patch for the 3 high-P arms that hit ngrip=1..2 under max-z."""
+    target_ids = (
+        "S7B_plam50_B_s202",
+        "S7B_plam100_B_s202",
+        "S7B_plam150_B_s101_gentle",
+    )
+    by_id = {sp["case_id"]: sp for sp in build_stage7b_specs()}
+    patch_specs: list[dict[str, Any]] = []
+    for cid in target_ids:
+        sp = dict(by_id[cid])
+        sp["supersedes"] = cid
+        sp["case_id"] = cid + "_p95"
+        sp["p95_grip"] = True
+        sp["limits_note"] = sp["limits_note"] + " [z_p95 그립 보완 · ngrip>=300 게이트]"
+        patch_specs.append(sp)
+    assert len(patch_specs) == 3
+    return patch_specs
+
+
 def _settle_seed_if_needed(seed: int, lmp_bin: str, out_dir: Path, stage6_s101_cache: Path | None) -> tuple[int, dict[str, Any]]:
     cache_path = out_dir / f"_settled_nonwoven_cnf_s{seed}.json"
     if seed == 101 and stage6_s101_cache and stage6_s101_cache.exists() and not cache_path.exists():
@@ -496,6 +577,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=14)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--smoke-b2", action="store_true")
+    ap.add_argument("--patch-p95-3runs", action="store_true", help="Run only the 3 z_p95 grip-fix patch cases (50/100 s202 + 150 s101).")
     args = ap.parse_args()
 
     if args.dry_run:
@@ -509,21 +591,23 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
 
-    # Step 1: Settle/load gravity-settled nonwoven VGCF mats for s101, s202, s303 in parallel (~25s)
+    specs = build_stage7b_p95_patch_specs() if args.patch_p95_3runs else build_stage7b_specs()
+    needed_seeds = sorted({int(sp["seed"]) for sp in specs})
+
+    # Step 1: Settle/load gravity-settled nonwoven VGCF mats for needed seeds in parallel (~25s)
     settled_by_seed: dict[int, dict[str, Any]] = {}
-    with concurrent.futures.ProcessPoolExecutor(max_workers=min(3, args.workers)) as ex:
+    with concurrent.futures.ProcessPoolExecutor(max_workers=min(len(needed_seeds), args.workers)) as ex:
         futs = [
             ex.submit(_settle_seed_if_needed, sd, args.lmp_bin, args.out_dir, args.stage6_s101_cache)
-            for sd in (101, 202, 303)
+            for sd in needed_seeds
         ]
         for fut in concurrent.futures.as_completed(futs):
             sd, nw = fut.result()
             settled_by_seed[sd] = nw
 
-    # Step 2: Run all 16 Stage 7B peel cases across up to 14 workers (longest Arm A runs launch first)
-    specs = build_stage7b_specs()
+    # Step 2: Run selected Stage 7B peel cases across workers
     results_by_id: dict[str, dict[str, Any]] = {}
-    with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
+    with concurrent.futures.ProcessPoolExecutor(max_workers=min(len(specs), args.workers)) as ex:
         fut_map = {
             ex.submit(_worker_run_case, sp, args.lmp_bin, str(args.out_dir), settled_by_seed[sp["seed"]]): sp["case_id"]
             for sp in specs
@@ -546,7 +630,9 @@ def main() -> None:
             row["G_czm_over_G_dem"] = g_ratio
             csv_rows.append(row)
 
-    with (args.out_dir / "peel_summary.csv").open("w", newline="", encoding="utf-8") as f:
+    summary_name = "stage7b_p95_patch_summary.json" if args.patch_p95_3runs else "stage7b_summary.json"
+    csv_name = "peel_summary_p95_patch.csv" if args.patch_p95_3runs else "peel_summary.csv"
+    with (args.out_dir / csv_name).open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=s5.SUMMARY_COLS_40)
         w.writeheader()
         w.writerows(csv_rows)
@@ -559,15 +645,19 @@ def main() -> None:
         "min_n_top_grip": min(int(r.get("n_top_grip", 0)) for r in ordered),
     }
     summary = {
-        "stage": "Stage 7B Wad Core Multiseed & 35 MPa Transition Bridge (16 peel runs)",
+        "stage": (
+            "Stage 7B z_p95 Grip-Fix Patch (3 high-P runs: 50/100 s202 + 150 s101)"
+            if args.patch_p95_3runs
+            else "Stage 7B Wad Core Multiseed & 35 MPa Transition Bridge (16 peel runs)"
+        ),
         "total_wall_s": round(time.perf_counter() - t_all, 2),
         "qc_summary": qc_summary,
         "cases": ordered,
     }
-    (args.out_dir / "stage7b_summary.json").write_text(
+    (args.out_dir / summary_name).write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"[ALL STAGE 7B COMPLETE] 16/16 runs in {summary['total_wall_s']}s | QC={qc_summary}", flush=True)
+    print(f"[ALL STAGE 7B COMPLETE] {len(ordered)}/{len(ordered)} runs in {summary['total_wall_s']}s | QC={qc_summary}", flush=True)
 
 
 if __name__ == "__main__":

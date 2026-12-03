@@ -53,6 +53,28 @@ class TestStage7BMultiseed(unittest.TestCase):
             self.assertEqual(qc["non_monotonic_steps"], 1)
             self.assertEqual(qc["nonfinite_count"], 1)
 
+    def test_p95_patch_3runs_decks_and_gate(self) -> None:
+        patch_specs = s7b.build_stage7b_p95_patch_specs()
+        self.assertEqual(len(patch_specs), 3)
+        self.assertEqual(
+            [s["case_id"] for s in patch_specs],
+            ["S7B_plam50_B_s202_p95", "S7B_plam100_B_s202_p95", "S7B_plam150_B_s101_gentle_p95"],
+        )
+        nw_mock = dict(s7b.s6.build_nonwoven_initial_cnf(seed=101))
+        nw_mock["bot_grip_ids"] = list(range(1, 25))
+        nw_mock["n_cross_bonds"] = 20
+        ptbl = s7b.s2.build_pair_table_custom()
+        for sp in patch_specs:
+            self.assertTrue(sp.get("p95_grip"))
+            bed = s7b.s6.add_agc_layer_on_cnf(nw_mock, seed=sp["seed"])
+            deck = s7b.build_stage7b_peel_deck(sp, bed, ptbl)
+            self.assertIn("label p95_loop", deck)
+            self.assertIn("variable n_p95_tgt equal $(0.05 * v_n_agc_tot)", deck)
+            self.assertIn("ERROR_NGRIP_TOO_LOW", deck)
+            self.assertIn("${z_grip_cut} ${z_grip_hi}", deck)
+            if sp["P_form_MPa"] == 150.0:
+                self.assertIn("variable v_p equal 0.12", deck)
+
 
 if __name__ == "__main__":
     unittest.main()
