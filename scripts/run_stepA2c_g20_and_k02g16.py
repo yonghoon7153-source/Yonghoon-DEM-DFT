@@ -396,6 +396,9 @@ def _cached_packing_and_material_params(
     c_s = math.sqrt(float(mat.MU))
     dt = float(0.30 / (grid * c_p))
     v_wall = float(0.034 * c_s)
+    width = float(pack["width"])
+    natural_max_load_steps = int(math.ceil((0.35 * width) / (v_wall * dt)))
+    natural_unload_steps = int(math.ceil((0.15 * width) / (v_wall * dt)))
     raw_psha = pack["pack_sha256"]
     pack_sha: Any = [str(x) for x in raw_psha] if isinstance(raw_psha, (list, tuple)) else str(raw_psha)
     return {
@@ -406,9 +409,12 @@ def _cached_packing_and_material_params(
         "n_am_disks": int(pack["n_am"]),
         "r_min": float(pack["r_min"]),
         "r_mean": float(pack["r_mean"]),
+        "width": width,
         "grid": grid,
         "dt": dt,
         "v_wall": v_wall,
+        "natural_max_load_steps": natural_max_load_steps,
+        "natural_unload_steps": natural_unload_steps,
         "p_cap_over_E": float(P_CAP_OVER_E),
     }
 
@@ -465,6 +471,8 @@ def build_arm_spec_contract(
         "grid": phys["grid"],
         "dt": phys["dt"],
         "v_wall": phys["v_wall"],
+        "natural_max_load_steps": phys["natural_max_load_steps"],
+        "natural_unload_steps": phys["natural_unload_steps"],
         "p_cap_over_E": phys["p_cap_over_E"],
         "contact": str(contact),
         "mu": float(mu),
@@ -821,6 +829,8 @@ def evaluate_k02_af_diagnostic(
 
     mean_d = float(np.mean(d_vals))
     mean_abs_d = float(np.mean([abs(v) for v in d_vals]))
+    worst_abs_by_seed = [max(abs(lv), abs(uv)) for lv, uv in zip(l_vals, u_vals)]
+    mean_worst_abs_d = float(np.mean(worst_abs_by_seed))
     mean_l = float(np.mean(l_vals))
     mean_u = float(np.mean(u_vals))
     med_d = float(np.median(d_vals))
@@ -835,12 +845,13 @@ def evaluate_k02_af_diagnostic(
     else:
         detailed = "INTERMEDIATE"
 
-    # Memo v3.2 L96 summary rule enforcing full-interval containment in [-0.02, +0.02]
+    # Memo v3.2 L96 summary rule over FULL intervals [L_i, U_i]:
+    # max_{x_i in [L_i, U_i]} mean(|x_i|) = mean(max(|L_i|, |U_i|)) <= 0.01 AND every [L_i, U_i] subset [-0.02, +0.02] (R2-01)
     if mean_l >= 0.02 and all(v >= 0.01 for v in l_vals):
         summary_interval = "A_INSUFFICIENT"
     elif mean_u <= -0.02 and all(v <= -0.01 for v in u_vals):
         summary_interval = "A_OPPOSITE"
-    elif mean_abs_d <= 0.01 and all(lv >= -0.02 and uv <= 0.02 for lv, uv in zip(l_vals, u_vals)):
+    elif mean_worst_abs_d <= 0.01 and all(lv >= -0.02 and uv <= 0.02 for lv, uv in zip(l_vals, u_vals)):
         summary_interval = "A_SUFFICIENT"
     else:
         summary_interval = "INTERMEDIATE"
@@ -867,6 +878,7 @@ def evaluate_k02_af_diagnostic(
         "per_seed_interval_U": {str(s): float(uv) for s, uv in zip(seeds, u_vals)},
         "mean_delta_phi": round(mean_d, 6),
         "mean_abs_delta_phi": round(mean_abs_d, 6),
+        "mean_worst_abs_delta_phi": round(mean_worst_abs_d, 6),
         "median_delta_phi_reference_only": round(med_d, 6),
         "mean_L": round(mean_l, 6),
         "mean_U": round(mean_u, 6),
@@ -938,17 +950,24 @@ def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, flo
     q_extrap = q2 - c_est * (h2 ** p_obs)
     err_finest = q_extrap - q2
 
-    # R2-06: CB20 is [0.94, 1.00]; track BOTH lower crossing and upper (> 1.00) excursion!
-    if q2 > 1.0 or q_extrap > 1.0:
-        if min(q2, q_extrap) < 0.94:
+    # R2-06: Closed CB20 band [0.94, 1.00] with numerical tolerance 1e-9 around endpoints
+    # so exact mathematical limit q_extrap == 1.0 (e.g. 1 + 2e-16 from bisection) stays IN_CB20,
+    # while true upper exceedance (> 1.0 + 1e-9) is still flagged.
+    cb20_eps = 1e-9
+    q2_gt_1 = q2 > 1.0 + cb20_eps
+    ex_gt_1 = q_extrap > 1.0 + cb20_eps
+    q2_lt_094 = q2 < 0.94 - cb20_eps
+    ex_lt_094 = q_extrap < 0.94 - cb20_eps
+    if q2_gt_1 or ex_gt_1:
+        if q2_lt_094 or ex_lt_094:
             cb20_status = "INDETERMINATE_CROSSES_0P94_AND_EXCEEDS_1P00"
-        elif q2 <= 1.0 < q_extrap:
+        elif (not q2_gt_1) and ex_gt_1:
             cb20_status = "EXTRAP_EXCEEDS_1P00_UPPER_BOUND"
         else:
             cb20_status = "EXCEEDS_1P00_UPPER_BOUND"
-    elif min(q2, q_extrap) < 0.94 <= max(q2, q_extrap):
+    elif (q2_lt_094 and not ex_lt_094) or (ex_lt_094 and not q2_lt_094):
         cb20_status = "INDETERMINATE_CROSSES_0P94"
-    elif q2 >= 0.94 and q_extrap >= 0.94:
+    elif (not q2_lt_094) and (not ex_lt_094):
         cb20_status = "IN_CB20_0P94_1P00_BOTH"
     else:
         cb20_status = "BELOW_0P94_BOTH"
@@ -968,12 +987,14 @@ def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, flo
 # X-01 / R2-02 / R2-03 / R2-05: Per-arm verification, staging, preservation, resume
 # ---------------------------------------------------------------------------
 
-def _classify_arm_outcome(res: dict[str, Any]) -> tuple[bool, str]:
-    """Strictly separate file_complete from target_reached (X-01)."""
+def _classify_arm_outcome(res: dict[str, Any], *, max_steps_override: int | None = None) -> tuple[bool, str]:
+    """Strictly separate file_complete from target_reached and short override runs (X-01, R2-02)."""
     status = res.get("status")
     hit_cap = bool(res.get("hit_cap", False))
     phi_m = res.get("phi_m_at_target")
     phi_valid = _is_real_number(phi_m)
+    if max_steps_override is not None and status == "COMPLETE":
+        return False, "SHORT_OVERRIDE_COMPLETE"
     if status == "COMPLETE" and (not hit_cap) and phi_valid:
         return True, "TARGET_REACHED"
     if status == "COMPLETE" and hit_cap:
@@ -988,9 +1009,11 @@ def _verify_result_vs_trace_stop(
     readouts: dict[str, Any],
     *,
     do_unload: bool,
+    natural_max_load_steps: int,
+    natural_unload_steps: int = 0,
     max_steps_override: int | None,
 ) -> bool:
-    """R2-02: Verify result.json stop outcome & target Phi match exact driver-replayed trace.csv stop."""
+    """R2-02: Verify result.json stop outcome, target Phi, and natural full-stroke length match pinned driver."""
     steps_done = res.get("steps_done")
     if not _is_strict_int(steps_done) or steps_done <= 0:
         return False
@@ -1010,14 +1033,22 @@ def _verify_result_vs_trace_stop(
     phi_m_res = res.get("phi_m_at_target")
     phi_d_res = res.get("phi_d_at_target")
 
-    # When max_steps_override is used, driver skips check_3b_load_stop -> must be hit_cap=False and phi=None
+    # When max_steps_override is used, driver skips check_3b_load_stop & runs exact override steps (load-only)
     if max_steps_override is not None:
-        return (hit_cap is False) and (phi_m_res is None) and (phi_d_res is None) and (steps_done <= int(max_steps_override))
+        return (
+            (hit_cap is False)
+            and (phi_m_res is None)
+            and (phi_d_res is None)
+            and (readouts["n_unload_steps"] == 0)
+            and (readouts["n_load_steps"] == int(max_steps_override))
+        )
 
     if stop_kind == "CAP":
         if not (hit_cap is True and phi_m_res is None and phi_d_res is None):
             return False
-        if readouts["n_load_steps"] != stop_step:
+        if readouts["n_load_steps"] != stop_step or stop_step > int(natural_max_load_steps):
+            return False
+        if do_unload and readouts["n_unload_steps"] != int(natural_unload_steps):
             return False
         return True
 
@@ -1030,13 +1061,20 @@ def _verify_result_vs_trace_stop(
             return False
         if not math.isclose(float(phi_d_res), float(replay["phi_d_at_stop"]), rel_tol=1e-12, abs_tol=1e-12):
             return False
-        if readouts["n_load_steps"] != stop_step:
+        if readouts["n_load_steps"] != stop_step or stop_step > int(natural_max_load_steps):
+            return False
+        if do_unload and readouts["n_unload_steps"] != int(natural_unload_steps):
             return False
         return True
 
-    # Neither CAP nor TARGET was reached in trace.csv!
-    # Result MUST report hit_cap=False and phi_m_at_target=None, phi_d_at_target=None!
-    return (hit_cap is False) and (phi_m_res is None) and (phi_d_res is None)
+    # R2-02: Neither CAP nor TARGET reached in a production RUN -> driver ONLY finishes COMPLETE at exact natural_max_load_steps!
+    return (
+        (hit_cap is False)
+        and (phi_m_res is None)
+        and (phi_d_res is None)
+        and (readouts["n_unload_steps"] == 0)
+        and (readouts["n_load_steps"] == int(natural_max_load_steps))
+    )
 
 
 def _try_load_verified_arm(
@@ -1069,10 +1107,15 @@ def _try_load_verified_arm(
         # Check core flags, completion status, spec_sha256, limit_s, and artifact hashes
         if not (
             res.get("label") == LABEL
+            and res.get("registration") == "planA_step2_3b"
+            and res.get("schedule_kind") == "RUN"
+            and res.get("slim_3b_n64") is True
+            and res.get("full_memo32_stage3_complete") is False
             and res.get("status") == "COMPLETE"
             and res.get("physics_result") is False
             and res.get("stage3_go") is False
             and res.get("three_dimensional_go") is False
+            and res.get("sources") == contract["pinned_sources"]
             and res.get("trace_sha256") == t_sha
             and rcpt.get("trace_sha256") == t_sha
             and rcpt.get("result_sha256") == r_sha
@@ -1094,6 +1137,14 @@ def _try_load_verified_arm(
             and not isinstance(meta.get("max_steps_override"), bool)
         ):
             return None
+
+        # R2-03: If optional budget/cap keys are injected into result.json, reject any contradiction vs contract!
+        if "limit_s" in res:
+            if not (_is_real_number(res["limit_s"]) and math.isclose(float(res["limit_s"]), contract["limit_s"], rel_tol=0.0, abs_tol=1e-12)):
+                return None
+        if "p_cap_over_E" in res:
+            if not (_is_real_number(res["p_cap_over_E"]) and math.isclose(float(res["p_cap_over_E"]), contract["p_cap_over_E"], rel_tol=0.0, abs_tol=1e-12)):
+                return None
 
         # Verify ALL run & initial physics parameters in driver result.json match contract (R2-03)
         if not (
@@ -1135,11 +1186,16 @@ def _try_load_verified_arm(
             return None
 
         if not _verify_result_vs_trace_stop(
-            res, readouts, do_unload=contract["do_unload"], max_steps_override=expected_max_steps_override
+            res,
+            readouts,
+            do_unload=contract["do_unload"],
+            natural_max_load_steps=contract["natural_max_load_steps"],
+            natural_unload_steps=contract["natural_unload_steps"],
+            max_steps_override=expected_max_steps_override,
         ):
             return None
 
-        target_reached, disp = _classify_arm_outcome(res)
+        target_reached, disp = _classify_arm_outcome(res, max_steps_override=expected_max_steps_override)
         if meta.get("target_reached") is not target_reached or meta.get("outcome_disposition") != disp:
             return None
 
@@ -1172,8 +1228,77 @@ def _staging_owner_pid(path: Path) -> int | None:
     return int(m.group(1))
 
 
+def _infer_staging_status(stage_dir: Path) -> str:
+    for fn, key in (("arm_meta.json", "outcome_disposition"), ("result.json", "status")):
+        p = stage_dir / fn
+        if p.is_file():
+            try:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(d, dict) and isinstance(d.get(key), str) and d[key]:
+                    return str(d[key])
+            except (OSError, ValueError, TypeError):
+                pass
+    return "INTERRUPTED_STAGING"
+
+
+def _preserve_incomplete_staging(
+    stage_dir: Path,
+    out_root: Path,
+    name: str,
+    status: str,
+    *,
+    reason: str | None = None,
+) -> Path:
+    """Preserve non-COMPLETE / interrupted / failed-verification staging artifacts under _incomplete/ (R2-05).
+
+    Leaves raw trace.csv, result.json, receipt.json untouched; guarantees arm_meta.json records file_complete=false.
+    """
+    meta_p = stage_dir / "arm_meta.json"
+    need_meta_fix = False
+    meta_obj: dict[str, Any] = {}
+    if meta_p.is_file():
+        try:
+            loaded = json.loads(meta_p.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                meta_obj = loaded
+                if meta_obj.get("file_complete") is not False or reason is not None:
+                    need_meta_fix = True
+            else:
+                need_meta_fix = True
+        except (OSError, ValueError, TypeError):
+            need_meta_fix = True
+    else:
+        need_meta_fix = True
+
+    if need_meta_fix:
+        meta_obj.setdefault("label", LABEL)
+        meta_obj.setdefault("study_scope", STUDY_SCOPE)
+        meta_obj.setdefault("registration", REGISTRATION)
+        meta_obj.setdefault("physics_result", False)
+        meta_obj.setdefault("stage3_go", False)
+        meta_obj.setdefault("three_dimensional_go", False)
+        meta_obj.setdefault("arm_id", name)
+        meta_obj["file_complete"] = False
+        meta_obj["target_reached"] = False
+        if (not meta_obj.get("outcome_disposition")) or meta_obj.get("outcome_disposition") in (
+            "TARGET_REACHED", "HIT_PRESSURE_CAP", "COMPLETE_TARGET_UNREACHED", "SHORT_OVERRIDE_COMPLETE"
+        ):
+            meta_obj["outcome_disposition"] = str(status or "INCOMPLETE")
+        if reason is not None:
+            meta_obj["preservation_reason"] = str(reason)
+        meta_obj["preserved_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        _atomic_write_json(meta_p, meta_obj)
+
+    inc_root = Path(out_root) / "_incomplete"
+    inc_root.mkdir(parents=True, exist_ok=True)
+    safe_status = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(status or "INCOMPLETE"))
+    dst = inc_root / f"{name}.{safe_status}.{os.getpid()}.{time.time_ns()}"
+    os.rename(stage_dir, dst)
+    return dst
+
+
 def _recover_interrupted_publish(out: Path, contract: dict[str, Any]) -> None:
-    """Recover from crash BEFORE or BETWEEN publish renames while protecting live-PID staging dirs (X-01, R2-05)."""
+    """Recover from crash BEFORE or BETWEEN publish renames while preserving interrupted raw artifacts (X-01, R2-05)."""
     parent = out.parent
     if not parent.is_dir():
         return
@@ -1200,20 +1325,27 @@ def _recover_interrupted_publish(out: Path, contract: dict[str, Any]) -> None:
         for cand in staging_dirs + stale_dirs:
             if _try_load_verified_arm(cand, contract) is not None:
                 _publish_staged_dir(cand, out)
+                out_valid = True
                 break
-    for orphan in staging_dirs + stale_dirs:
-        if orphan.exists():
+
+    # R2-05: Preserve ANY readable non-empty staging dir (e.g. interrupted TIME_LIMIT / pre-archive crash) under _incomplete/!
+    for orphan in staging_dirs:
+        if not orphan.exists():
+            continue
+        if any(orphan.iterdir()):
+            st_lbl = _infer_staging_status(orphan)
+            _preserve_incomplete_staging(orphan, parent, out.name, st_lbl, reason=None)
+        else:
             shutil.rmtree(orphan, ignore_errors=True)
 
-
-def _preserve_incomplete_staging(stage_dir: Path, out_root: Path, name: str, status: str) -> Path:
-    """Preserve non-COMPLETE / TIME_LIMIT arm artifacts under _incomplete/ instead of deleting them (R2-05)."""
-    inc_root = Path(out_root) / "_incomplete"
-    inc_root.mkdir(parents=True, exist_ok=True)
-    safe_status = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(status or "INCOMPLETE"))
-    dst = inc_root / f"{name}.{safe_status}.{os.getpid()}.{time.time_ns()}"
-    os.rename(stage_dir, dst)
-    return dst
+    for orphan in stale_dirs:
+        if not orphan.exists():
+            continue
+        if out_valid or not any(orphan.iterdir()):
+            shutil.rmtree(orphan, ignore_errors=True)
+        else:
+            st_lbl = _infer_staging_status(orphan)
+            _preserve_incomplete_staging(orphan, parent, out.name, f"STALE_{st_lbl}", reason="recovered_stale_dir")
 
 
 def run_one_arm_staged(
@@ -1272,7 +1404,7 @@ def run_one_arm_staged(
                 window_time=contract["fixed_window_time"],
                 expected_dt=contract["dt"],
             )
-            target_reached, disp = _classify_arm_outcome(r)
+            target_reached, disp = _classify_arm_outcome(r, max_steps_override=max_steps_override)
             is_complete = (r.get("status") == "COMPLETE") and (readouts["nonfinite_trace_entries"] == 0)
             arm_meta = {
                 "label": LABEL,
@@ -1316,7 +1448,9 @@ def run_one_arm_staged(
                 stage_dir, contract, expected_max_steps_override=max_steps_override
             )
             if verified_staged is None:
-                preserved_incomplete = _preserve_incomplete_staging(stage_dir, out_root, name, "VERIFY_FAILED")
+                preserved_incomplete = _preserve_incomplete_staging(
+                    stage_dir, out_root, name, "VERIFY_FAILED", reason="self_verification_failed"
+                )
                 raise RuntimeError(
                     f"Staged output failed self-verification for {name} (status={r.get('status')}); "
                     f"preserved at {preserved_incomplete}"
@@ -1329,9 +1463,14 @@ def run_one_arm_staged(
                 flush=True,
             )
             return name, verified_staged
-        except Exception:
+        except Exception as exc:
             if preserved_incomplete is None and stage_dir.exists():
-                shutil.rmtree(stage_dir, ignore_errors=True)
+                if any(stage_dir.iterdir()):
+                    preserved_incomplete = _preserve_incomplete_staging(
+                        stage_dir, out_root, name, "EXCEPTION", reason=f"{type(exc).__name__}: {exc}"
+                    )
+                else:
+                    shutil.rmtree(stage_dir, ignore_errors=True)
             raise
 
 
@@ -1407,13 +1546,50 @@ def run_crosscheck_100(eng: Any, out_root: Path) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def _canonical_arm_key(kappa_target: float, contact: str, mu: float, cells: int, seed: int) -> str:
-    k_tag = "K10" if float(kappa_target) >= 0.99 else "K02"
-    if str(contact) == "S":
-        c_tag = "S"
+    """Strictly map ONLY exact registered Step A-2C/baseline parameters to canonical arm keys (R2-01)."""
+    if not (_is_real_number(kappa_target) and _is_real_number(mu)):
+        raise ValueError(f"Non-finite kappa_target={kappa_target!r} or mu={mu!r}")
+    if not (_is_strict_int(cells) and _is_strict_int(seed)):
+        raise ValueError(f"Non-integer cells={cells!r} or seed={seed!r}")
+    kf = float(kappa_target)
+    mf = float(mu)
+    c_str = str(contact)
+    ci = int(cells)
+    si = int(seed)
+    if si not in REQUIRED_SEEDS:
+        raise ValueError(f"Unregistered seed={si} (expected {REQUIRED_SEEDS})")
+    if math.isclose(kf, 0.20, rel_tol=0.0, abs_tol=1e-12):
+        k_tag = "K02"
+        if ci not in (12, 16):
+            raise ValueError(f"Unregistered K02 cells_min_d={ci}")
+        if c_str not in ("A", "F"):
+            raise ValueError(f"Unregistered K02 contact={c_str!r}")
+        if math.isclose(mf, 0.0, rel_tol=0.0, abs_tol=1e-12):
+            c_tag = f"{c_str}00"
+        elif math.isclose(mf, 0.5, rel_tol=0.0, abs_tol=1e-12):
+            c_tag = f"{c_str}05"
+        else:
+            raise ValueError(f"Unregistered K02 mu={mf} (only 0.0 or 0.5 allowed)")
+    elif math.isclose(kf, 1.00, rel_tol=0.0, abs_tol=1e-12):
+        k_tag = "K10"
+        if ci not in (12, 16, 20):
+            raise ValueError(f"Unregistered K10 cells_min_d={ci}")
+        if c_str == "S":
+            if not math.isclose(mf, 0.5, rel_tol=0.0, abs_tol=1e-12):
+                raise ValueError(f"Unregistered K10 S mu={mf} (only 0.5 allowed)")
+            c_tag = "S"
+        elif c_str == "F":
+            if math.isclose(mf, 0.0, rel_tol=0.0, abs_tol=1e-12):
+                c_tag = "F00"
+            elif math.isclose(mf, 0.5, rel_tol=0.0, abs_tol=1e-12):
+                c_tag = "F05"
+            else:
+                raise ValueError(f"Unregistered K10 F mu={mf} (only 0.0 or 0.5 allowed)")
+        else:
+            raise ValueError(f"Unregistered K10 contact={c_str!r}")
     else:
-        mu_tag = "05" if float(mu) >= 0.25 else "00"
-        c_tag = f"{contact}{mu_tag}"
-    return f"{k_tag}_{c_tag}_g{int(cells)}_s{int(seed)}"
+        raise ValueError(f"Unregistered kappa_target={kf} (only 0.20 or 1.00 allowed)")
+    return f"{k_tag}_{c_tag}_g{ci}_s{si}"
 
 
 def _verify_archived_3b_arm_bytes(
@@ -1424,8 +1600,9 @@ def _verify_archived_3b_arm_bytes(
     trace_bytes: bytes,
     source_desc: str,
     root: Path = ROOT,
+    expected_sources: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
-    """Independently verify one archived Step A-2 / rem6 / Step A-2B 3b arm from bytes (R2-01)."""
+    """Independently verify one archived Step A-2 / rem6 / Step A-2B 3b arm from bytes (R2-01, R2-02, R2-03)."""
     res = json.loads(res_bytes.decode("utf-8"))
     rcpt = json.loads(rcpt_bytes.decode("utf-8"))
     if not (isinstance(res, dict) and isinstance(rcpt, dict)):
@@ -1451,27 +1628,54 @@ def _verify_archived_3b_arm_bytes(
     if res.get("trace_sha256") != t_sha or rcpt.get("trace_sha256") != t_sha or rcpt.get("result_sha256") != r_sha:
         return None
 
+    # R2-01: Verify exact registered condition BEFORE accepting; ignore non-registered exploratory arms (never alias mu=0.25 -> 0.5!)
+    if not (
+        _is_real_number(res.get("kappa_target"))
+        and isinstance(res.get("contact"), str)
+        and _is_real_number(res.get("mu"))
+        and _is_strict_int(res.get("cells_min_d"))
+        and _is_strict_int(res.get("seed"))
+        and _is_strict_int(res.get("n_disks"))
+    ):
+        return None
     kappa = float(res["kappa_target"])
     contact = str(res["contact"])
     mu = float(res["mu"])
     cells = int(res["cells_min_d"])
     seed = int(res["seed"])
     n_disks = int(res["n_disks"])
-    do_unload = bool(res.get("do_unload", False))
-    if n_disks != 64:
+    do_unload = res.get("do_unload", False)
+    if not isinstance(do_unload, bool) or n_disks != 64:
+        return None
+    try:
+        canon_key = _canonical_arm_key(kappa, contact, mu, cells, seed)
+    except ValueError:
         return None
 
+    # R2-01: Verify pinned 7 sources match identically!
+    exp_src = expected_sources if expected_sources is not None else s2.load_engine(root).source_record()
+    if res.get("sources") != exp_src:
+        raise RuntimeError(f"Baseline arm {arm_label} failed pinned 7-source verification")
+
+    p_target = 0.25 if kappa >= 0.99 else 0.40
+    aux_p = 0.24 if kappa >= 0.99 else 0.38
     phys = expected_arm_physics_params(kappa, cells, seed, n_disks=n_disks, root=root)
     if not (
         res.get("pack_sha256") == phys["pack_sha256"]
         and _is_strict_int(res.get("grid")) and res.get("grid") == phys["grid"]
+        and _is_strict_int(res.get("n_se_disks")) and res.get("n_se_disks") == phys["n_se_disks"]
+        and _is_strict_int(res.get("n_am_disks")) and res.get("n_am_disks") == phys["n_am_disks"]
+        and _is_real_number(res.get("kappa_actual")) and math.isclose(float(res["kappa_actual"]), phys["kappa_actual"], rel_tol=1e-12, abs_tol=1e-12)
+        and _is_real_number(res.get("phi0")) and math.isclose(float(res["phi0"]), phys["phi0"], rel_tol=1e-12, abs_tol=1e-12)
+        and _is_real_number(res.get("p_target_over_E")) and math.isclose(float(res["p_target_over_E"]), p_target, abs_tol=1e-12)
         and _is_real_number(res.get("dt")) and math.isclose(float(res["dt"]), phys["dt"], rel_tol=1e-12, abs_tol=1e-15)
         and _is_real_number(res.get("v_wall")) and math.isclose(float(res["v_wall"]), phys["v_wall"], rel_tol=1e-12, abs_tol=1e-15)
     ):
         raise RuntimeError(f"Baseline arm {arm_label} failed physics param verification vs pinned generator")
+    if "p_cap_over_E" in res:
+        if not (_is_real_number(res["p_cap_over_E"]) and math.isclose(float(res["p_cap_over_E"]), P_CAP_OVER_E, rel_tol=0.0, abs_tol=1e-12)):
+            raise RuntimeError(f"Baseline arm {arm_label} p_cap_over_E contradicts contract {P_CAP_OVER_E}")
 
-    p_target = 0.25 if kappa >= 0.99 else 0.40
-    aux_p = 0.24 if kappa >= 0.99 else 0.38
     readouts = compute_trace_readouts(
         trace_bytes,
         p_target_over_E=p_target,
@@ -1488,11 +1692,17 @@ def _verify_archived_3b_arm_bytes(
         or readouts["nonfinite_trace_entries"] != 0
     ):
         raise RuntimeError(f"Baseline arm {arm_label} failed trace row/finiteness verification")
-    if not _verify_result_vs_trace_stop(res, readouts, do_unload=do_unload, max_steps_override=None):
-        raise RuntimeError(f"Baseline arm {arm_label} result.json contradicts trace.csv driver stop")
+    if not _verify_result_vs_trace_stop(
+        res,
+        readouts,
+        do_unload=do_unload,
+        natural_max_load_steps=phys["natural_max_load_steps"],
+        natural_unload_steps=phys["natural_unload_steps"],
+        max_steps_override=None,
+    ):
+        raise RuntimeError(f"Baseline arm {arm_label} result.json contradicts trace.csv driver stop or natural stroke length")
 
     target_reached, disp = _classify_arm_outcome(res)
-    canon_key = _canonical_arm_key(kappa, contact, mu, cells, seed)
     return {
         "arm_id": canon_key,
         "source_arm_label": arm_label,
@@ -1512,6 +1722,26 @@ def _verify_archived_3b_arm_bytes(
     }
 
 
+def _register_verified_arm_no_conflict(
+    store: dict[str, dict[str, Any]],
+    rec: dict[str, Any],
+    *,
+    context: str,
+) -> None:
+    """Insert verified arm by canonical key; allow exact-hash duplicates, abort on ANY conflicting duplicate (R2-01)."""
+    key = rec["arm_id"]
+    if key in store:
+        prev = store[key]
+        if prev.get("hashes") != rec.get("hashes"):
+            raise RuntimeError(
+                f"Conflicting duplicate arm for canonical key {key} in {context}: "
+                f"{prev.get('source', 'existing')} ({prev.get('hashes')}) vs "
+                f"{rec.get('source', 'incoming')} ({rec.get('hashes')})"
+            )
+        return
+    store[key] = rec
+
+
 def load_baseline_arms_from_sources(
     sources: list[Path],
     *,
@@ -1520,6 +1750,7 @@ def load_baseline_arms_from_sources(
     """Load and cryptographically verify archived Step A-2 / rem6 / Step A-2B 3b arms from dirs or .tar.gz archives (R2-01)."""
     arms: dict[str, dict[str, Any]] = {}
     source_records: list[dict[str, Any]] = []
+    expected_sources = s2.load_engine(root).source_record()
 
     for src in sources:
         src = Path(src)
@@ -1543,10 +1774,10 @@ def load_baseline_arms_from_sources(
                     tb = tf.extractfile(members[tname]).read()  # type: ignore[union-attr]
                     rec = _verify_archived_3b_arm_bytes(
                         arm_label=arm_lbl, res_bytes=rb, rcpt_bytes=rcb, trace_bytes=tb,
-                        source_desc=f"{src.name}:{prefix}", root=root,
+                        source_desc=f"{src.name}:{prefix}", root=root, expected_sources=expected_sources,
                     )
                     if rec is not None:
-                        arms[rec["arm_id"]] = rec
+                        _register_verified_arm_no_conflict(arms, rec, context="baseline_tar")
                         loaded_from_src.append(rec["arm_id"])
             source_records.append(
                 {"path_name": src.name, "kind": "tar.gz", "sha256": arc_sha, "n_arms_verified": len(loaded_from_src), "arms": sorted(loaded_from_src)}
@@ -1565,9 +1796,10 @@ def load_baseline_arms_from_sources(
                     trace_bytes=tr_p.read_bytes(),
                     source_desc=f"{src.name}/{arm_dir.name}",
                     root=root,
+                    expected_sources=expected_sources,
                 )
                 if rec is not None:
-                    arms[rec["arm_id"]] = rec
+                    _register_verified_arm_no_conflict(arms, rec, context="baseline_dir")
                     loaded_from_src.append(rec["arm_id"])
             source_records.append(
                 {"path_name": src.name, "kind": "dir", "n_arms_verified": len(loaded_from_src), "arms": sorted(loaded_from_src)}
@@ -1600,11 +1832,11 @@ def build_stepA2c_analysis(
         for k, v in baseline_arms.items():
             dr = v.get("driver_result", {})
             ck = _canonical_arm_key(dr["kappa_target"], dr["contact"], dr["mu"], dr["cells_min_d"], dr["seed"])
-            combined[ck] = v
+            _register_verified_arm_no_conflict(combined, {**v, "arm_id": ck}, context="build_analysis.baseline")
     for k, v in new_results.items():
         dr = v.get("driver_result", {})
         ck = _canonical_arm_key(dr["kappa_target"], dr["contact"], dr["mu"], dr["cells_min_d"], dr["seed"])
-        combined[ck] = v
+        _register_verified_arm_no_conflict(combined, {**v, "arm_id": ck}, context="build_analysis.new_results")
 
     # ---- K02 3-seed development load-sensitivity analysis (A-01 / R2-01) ----
     k02_analysis: dict[str, Any] = {
@@ -1934,31 +2166,62 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.analyze_only:
         t0 = time.monotonic()
-        all_c = [c for _, cs in contracts_by_stage for c in cs]
-        loaded: dict[str, dict[str, Any]] = {}
-        missing: list[str] = []
-        for c in all_c:
-            rec = _try_load_verified_arm(args.out / c["arm_id"], c)
-            if rec is not None:
-                loaded[c["arm_id"]] = rec
-            else:
-                missing.append(c["arm_id"])
-        summary = _write_or_reuse_summary(
-            args.out / "stepA2c_summary.json",
-            loaded,
-            phase=f"{args.phase}_analyze_only",
-            xc={"crosscheck_ok": None, "analyze_only": True, "missing_new_arms": missing},
-            pinned_drivers=pinned_drivers,
-            sources_record=sources_record,
-            wall_s=time.monotonic() - t0,
-            baseline_arms=baseline_arms,
-            baseline_sources=baseline_sources,
-        )
-        print(
-            f"[ANALYZE-ONLY DONE] verified_new={len(loaded)}/{len(all_c)} "
-            f"verified_baseline={len(baseline_arms)} missing_new={len(missing)}",
-            flush=True,
-        )
+        args.out.mkdir(parents=True, exist_ok=True)
+        # R2-05: Acquire the same root exclusive lock AND write to a SEPARATE offline report so
+        # production stepA2c_summary.json (with crosscheck_ok=True, diffs, wall_s) is NEVER overwritten!
+        with _ExclusiveFileLock(args.out / ".stepA2c.lock", owner_label=f"analyze_only:{args.phase}"):
+            all_c = [c for _, cs in contracts_by_stage for c in cs]
+            loaded: dict[str, dict[str, Any]] = {}
+            missing: list[str] = []
+            for c in all_c:
+                rec = _try_load_verified_arm(args.out / c["arm_id"], c)
+                if rec is not None:
+                    loaded[c["arm_id"]] = rec
+                else:
+                    missing.append(c["arm_id"])
+
+            prod_summary_path = args.out / "stepA2c_summary.json"
+            prod_link: dict[str, Any] | None = None
+            inherited_xc: dict[str, Any] = {"crosscheck_ok": None, "analyze_only": True, "missing_new_arms": missing}
+            if prod_summary_path.is_file():
+                try:
+                    raw_ps = prod_summary_path.read_bytes()
+                    ps = json.loads(raw_ps.decode("utf-8"))
+                    if isinstance(ps, dict):
+                        prod_link = {
+                            "path": prod_summary_path.name,
+                            "sha256": hashlib.sha256(raw_ps).hexdigest(),
+                            "phase": ps.get("phase"),
+                            "n_arms": ps.get("n_arms"),
+                            "crosscheck_ok": ps.get("crosscheck_ok"),
+                            "diffs": ps.get("diffs"),
+                            "wall_s": ps.get("wall_s"),
+                            "timestamp_utc": ps.get("timestamp_utc"),
+                        }
+                        if ps.get("crosscheck_ok") is True and isinstance(ps.get("diffs"), dict):
+                            inherited_xc["crosscheck_ok"] = True
+                            inherited_xc["diffs"] = ps["diffs"]
+                except (OSError, ValueError, TypeError):
+                    prod_link = {"path": prod_summary_path.name, "status": "UNREADABLE"}
+            inherited_xc["production_summary_link"] = prod_link
+
+            offline_out = args.out / "stepA2c_offline_analysis.json"
+            _write_or_reuse_summary(
+                offline_out,
+                loaded,
+                phase=f"{args.phase}_analyze_only",
+                xc=inherited_xc,
+                pinned_drivers=pinned_drivers,
+                sources_record=sources_record,
+                wall_s=time.monotonic() - t0,
+                baseline_arms=baseline_arms,
+                baseline_sources=baseline_sources,
+            )
+            print(
+                f"[ANALYZE-ONLY DONE] out={offline_out.name} verified_new={len(loaded)}/{len(all_c)} "
+                f"verified_baseline={len(baseline_arms)} missing_new={len(missing)}",
+                flush=True,
+            )
         return 0
 
     t0 = time.monotonic()

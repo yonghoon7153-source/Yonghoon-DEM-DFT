@@ -136,6 +136,7 @@ def _write_consistent_fake_arm(
         "phi_m_at_target": phi_m_tgt,
         "phi_d_at_target": phi_d_tgt,
         "u4_pass": True,  # mirrors raw load-only driver JSON
+        "sources": contract["pinned_sources"],
         "trace_sha256": t_sha,
     }
     if res_overrides:
@@ -257,6 +258,65 @@ class TestStepA2CRevisedR3(unittest.TestCase):
                 {101: 0.0, 202: 0.0, 303: 0.0},
                 delta_lo_by_seed={101: -0.03, 202: -0.03, 303: -0.03},
             )
+
+        # 3b) Codex R3 R2-01: all 3 seeds d=0 with [-0.015, +0.015] -> worst-case mean(|Delta|)=0.015 > 0.01 -> INTERMEDIATE!
+        d_wc = a2c.evaluate_k02_af_diagnostic(
+            {101: 0.0, 202: 0.0, 303: 0.0},
+            delta_lo_by_seed={101: -0.015, 202: -0.015, 303: -0.015},
+            delta_hi_by_seed={101: +0.015, 202: +0.015, 303: +0.015},
+        )
+        self.assertEqual(d_wc["mean_worst_abs_delta_phi"], 0.015)
+        self.assertEqual(d_wc["memo_v32_detailed_interval_class"], "INTERMEDIATE")
+        self.assertEqual(d_wc["memo_v32_summary_abs_class"], "INTERMEDIATE")
+        self.assertEqual(d_wc["memo_v32_summary_point_only_class"], "A_SUFFICIENT")
+        self.assertTrue(d_wc["formulas_agree"])
+
+        # 3c) Positive narrow interval [-0.008, +0.008] -> BOTH detailed and summary return A_SUFFICIENT!
+        d_ok = a2c.evaluate_k02_af_diagnostic(
+            {101: 0.0, 202: 0.0, 303: 0.0},
+            delta_lo_by_seed={101: -0.008, 202: -0.008, 303: -0.008},
+            delta_hi_by_seed={101: +0.008, 202: +0.008, 303: +0.008},
+        )
+        self.assertEqual(d_ok["memo_v32_detailed_interval_class"], "A_SUFFICIENT")
+        self.assertEqual(d_ok["memo_v32_summary_abs_class"], "A_SUFFICIENT")
+
+        # 3d) Codex R3 R2-01: canonical key rejects mu=0.25; baseline ignores mu=0.25 (order-invariant), rejects tampered sources & conflicting duplicates!
+        with self.assertRaises(ValueError):
+            a2c._canonical_arm_key(0.20, "F", 0.25, 16, 101)
+        with tempfile.TemporaryDirectory() as td_b:
+            tp_b = Path(td_b)
+            c_f05 = self._contract("K02_F05_g16_s101", 0.20, "F", 0.5, 16, 101)
+            c_f025 = self._contract("K02_F025_g16_s101", 0.20, "F", 0.25, 16, 101)
+            dir_norm = tp_b / "norm"
+            dir_mu25 = tp_b / "mu25"
+            dir_dup = tp_b / "dup_diff"
+            dir_tsrc = tp_b / "tamper_src"
+            _write_consistent_fake_arm(dir_norm / "K02_F05_g16_s101", c_f05, phi_end=0.880, write_meta=False)
+            _write_consistent_fake_arm(dir_mu25 / "K02_F025_g16_s101", c_f025, phi_end=0.935, write_meta=False)
+            _write_consistent_fake_arm(dir_dup / "K02_F05_g16_s101_rep2", c_f05, phi_end=0.920, write_meta=False)
+            bad_src = dict(self.sources_rec)
+            first_k = next(iter(bad_src))
+            bad_src[first_k] = "0" * 64
+            _write_consistent_fake_arm(dir_tsrc / "K02_F05_g16_s101", c_f05, phi_end=0.880, res_overrides={"sources": bad_src}, write_meta=False)
+
+            # mu=0.25 alone loads 0 arms; combined with norm in EITHER order loads identical K02_F05_g16_s101!
+            a_only25, _ = a2c.load_baseline_arms_from_sources([dir_mu25], root=REPO)
+            self.assertEqual(a_only25, {})
+            a_ord1, _ = a2c.load_baseline_arms_from_sources([dir_norm, dir_mu25], root=REPO)
+            a_ord2, _ = a2c.load_baseline_arms_from_sources([dir_mu25, dir_norm], root=REPO)
+            self.assertEqual(list(a_ord1.keys()), ["K02_F05_g16_s101"])
+            self.assertEqual(a_ord1["K02_F05_g16_s101"]["hashes"], a_ord2["K02_F05_g16_s101"]["hashes"])
+            # Same exact arm twice (idempotent duplicate) succeeds!
+            a_idem, _ = a2c.load_baseline_arms_from_sources([dir_norm, dir_norm], root=REPO)
+            self.assertEqual(list(a_idem.keys()), ["K02_F05_g16_s101"])
+            # Conflicting duplicate for same canonical key MUST raise RuntimeError in BOTH orders!
+            with self.assertRaises(RuntimeError):
+                a2c.load_baseline_arms_from_sources([dir_norm, dir_dup], root=REPO)
+            with self.assertRaises(RuntimeError):
+                a2c.load_baseline_arms_from_sources([dir_dup, dir_norm], root=REPO)
+            # Tampered 7-source hash inside result.json MUST raise RuntimeError!
+            with self.assertRaises(RuntimeError):
+                a2c.load_baseline_arms_from_sources([dir_tsrc], root=REPO)
 
         # 4) Codex §4 edge case: point estimates all 0, intervals [-0.03, +0.03] -> BOTH interval rules give INTERMEDIATE!
         d_wide = a2c.evaluate_k02_af_diagnostic(
@@ -383,9 +443,21 @@ class TestStepA2CRevisedR3(unittest.TestCase):
                 self.assertIn(s_str, pr20["per_seed"])
                 self.assertIsNotNone(pr20["per_seed"][s_str]["ratio_S_over_F05"])
 
-            # Offline --analyze-only produces consistent full analysis without invoking solver!
+            # Offline --analyze-only writes SEPARATE stepA2c_offline_analysis.json and NEVER overwrites production stepA2c_summary.json!
+            prod_summary_before = (out_dir / "stepA2c_summary.json").read_bytes()
             rc_an = a2c.main(["--analyze-only", "--phase", "all", "--out", str(out_dir), "--baseline", str(base_dir)])
             self.assertEqual(rc_an, 0)
+            self.assertEqual((out_dir / "stepA2c_summary.json").read_bytes(), prod_summary_before)
+            off_path = out_dir / "stepA2c_offline_analysis.json"
+            self.assertTrue(off_path.is_file())
+            off_sum = json.loads(off_path.read_text(encoding="utf-8"))
+            self.assertIs(off_sum["crosscheck_ok"], True)
+            self.assertIsNotNone(off_sum["production_summary_link"])
+            self.assertEqual(off_sum["production_summary_link"]["sha256"], hashlib.sha256(prod_summary_before).hexdigest())
+            # Offline --analyze-only MUST also respect the root exclusive lock!
+            with a2c._ExclusiveFileLock(out_dir / ".stepA2c.lock", owner_label="active_run"):
+                with self.assertRaises(RuntimeError):
+                    a2c.main(["--analyze-only", "--phase", "all", "--out", str(out_dir)])
 
     def test_r2_02_exact_driver_stop_parity_cap_precedence_and_r2_07_required_column(self) -> None:
         # 1) Codex R2-02 exact float precision case: 25 steps of 0.39 + 25 steps of 0.40 -> MUST hit target at step 50!
@@ -416,9 +488,28 @@ class TestStepA2CRevisedR3(unittest.TestCase):
             )
             self.assertIsNone(a2c._try_load_verified_arm(d_bad, c_k02))
 
-            # Genuine COMPLETE_TARGET_UNREACHED (40 steps p=0.0, phi_m_at_target=None) IS accepted with target_reached=False!
-            d_unr = Path(td) / "genuine_unreached"
-            _write_consistent_fake_arm(d_unr, c_k02, p_profile=[0.0] * 40)
+            # Codex R3 R2-02: Truncated 40-step unreached COMPLETE (40 < natural_max_load_steps=41169) MUST be REJECTED!
+            d_trunc = Path(td) / "truncated_unreached"
+            _write_consistent_fake_arm(d_trunc, c_k02, p_profile=[0.0] * 40)
+            self.assertEqual(c_k02["natural_max_load_steps"], 41169)
+            self.assertIsNone(a2c._try_load_verified_arm(d_trunc, c_k02))
+            # And run_one_arm_staged MUST NOT publish a truncated 40-step COMPLETE arm!
+            out_trunc = Path(td) / "out_trunc"
+            with mock.patch.object(
+                s2, "run_3b_arm",
+                side_effect=lambda eng, **kw: _write_consistent_fake_arm(Path(kw["out"]), c_k02, p_profile=[0.0] * 40, write_meta=False),
+            ):
+                with self.assertRaises(RuntimeError):
+                    a2c.run_one_arm_staged(c_k02, out_trunc, engine=self.eng)
+            self.assertFalse((out_trunc / c_k02["arm_id"]).exists())
+            inc_vf = list((out_trunc / "_incomplete").glob(f"{c_k02['arm_id']}.VERIFY_FAILED.*"))
+            self.assertEqual(len(inc_vf), 1)
+            vf_meta = json.loads((inc_vf[0] / "arm_meta.json").read_text(encoding="utf-8"))
+            self.assertIs(vf_meta["file_complete"], False)
+
+            # Genuine full-stroke COMPLETE_TARGET_UNREACHED (exact natural_max_load_steps=41169, p=0.0) IS accepted!
+            d_unr = Path(td) / "genuine_full_stroke_unreached"
+            _write_consistent_fake_arm(d_unr, c_k02, p_profile=[0.0] * c_k02["natural_max_load_steps"])
             v_unr = a2c._try_load_verified_arm(d_unr, c_k02)
             self.assertIsNotNone(v_unr)
             assert v_unr is not None
@@ -456,7 +547,10 @@ class TestStepA2CRevisedR3(unittest.TestCase):
             # Rejected under different limit_s contract!
             self.assertIsNone(a2c._try_load_verified_arm(d_ok, c_lim))
 
-            # Individual mismatches: grid=999, result dt=1.0, trace dt=0.0003, zeroed pack_sha256 -> ALL rejected!
+            # Individual mismatches: grid=999, result dt=1.0, trace dt=0.0003, zeroed pack_sha256,
+            # plus Codex R3 R2-03 optional contradicting limit_s/p_cap_over_E, wrong schedule_kind, tampered sources!
+            bad_src = dict(self.sources_rec)
+            bad_src[next(iter(bad_src))] = "0" * 64
             for label, kw in (
                 ("bad_grid", {"res_overrides": {"grid": 999}}),
                 ("bad_res_dt", {"res_overrides": {"dt": 1.0}}),
@@ -464,6 +558,10 @@ class TestStepA2CRevisedR3(unittest.TestCase):
                 ("bad_pack_sha_str", {"res_overrides": {"pack_sha256": "0" * 64}}),
                 ("bad_pack_sha_list", {"res_overrides": {"pack_sha256": ["0" * 64, "0" * 64, "0" * 64]}}),
                 ("bad_meta_limit", {"meta_overrides": {"limit_s": 43201.0}}),
+                ("bad_res_opt_limit", {"res_overrides": {"limit_s": 1.0}}),
+                ("bad_res_opt_pcap", {"res_overrides": {"p_cap_over_E": 0.10}}),
+                ("bad_res_schedule_kind", {"res_overrides": {"schedule_kind": "CROSSCHECK_100"}}),
+                ("bad_res_sources", {"res_overrides": {"sources": bad_src}}),
             ):
                 d_m = tp / label
                 _write_consistent_fake_arm(d_m, c_base, **kw)
@@ -580,6 +678,41 @@ class TestStepA2CRevisedR3(unittest.TestCase):
             self.assertFalse(stl5b.exists())
             self.assertIsNotNone(a2c._try_load_verified_arm(d5b, c_k02))
 
+            # 5) Codex R3 R2-05: Dead-PID TIME_LIMIT staging dir interrupted BEFORE archiving -> ALL 4 raw files PRESERVED under _incomplete/!
+            d5c = tp / "t5c" / c_k02["arm_id"]
+            d5c.parent.mkdir(parents=True)
+            stg5c = d5c.parent / f".{d5c.name}.staging.{dead_pid}.99"
+            _write_consistent_fake_arm(stg5c, c_k02, p_profile=[0.10] * 40, status="TIME_LIMIT", write_meta=True)
+            orig_hashes = {
+                fn: hashlib.sha256((stg5c / fn).read_bytes()).hexdigest()
+                for fn in ("trace.csv", "result.json", "receipt.json", "arm_meta.json")
+            }
+            a2c._recover_interrupted_publish(d5c, c_k02)
+            self.assertFalse(stg5c.exists())
+            self.assertFalse(d5c.exists())
+            rec_inc = list((d5c.parent / "_incomplete").glob(f"{c_k02['arm_id']}.TIME_LIMIT.*"))
+            self.assertEqual(len(rec_inc), 1)
+            for fn, h_exp in orig_hashes.items():
+                self.assertTrue((rec_inc[0] / fn).is_file(), f"Lost {fn} on recovery!")
+                self.assertEqual(hashlib.sha256((rec_inc[0] / fn).read_bytes()).hexdigest(), h_exp)
+
+            # 6) Codex R3 R2-05: Exception during readout parsing (dt mismatch) MUST preserve raw trace/result/receipt under _incomplete/!
+            out_dt_err = tp / "dt_err_out"
+            with mock.patch.object(
+                s2, "run_3b_arm",
+                side_effect=lambda eng, **kw: _write_consistent_fake_arm(
+                    Path(kw["out"]), c_k02, dt_override_trace=0.0003, write_meta=False
+                ),
+            ):
+                with self.assertRaises(ValueError):
+                    a2c.run_one_arm_staged(c_k02, out_dt_err, engine=self.eng)
+            inc_exc = list((out_dt_err / "_incomplete").glob(f"{c_k02['arm_id']}.EXCEPTION.*"))
+            self.assertEqual(len(inc_exc), 1)
+            for fn in ("trace.csv", "result.json", "receipt.json", "arm_meta.json"):
+                self.assertTrue((inc_exc[0] / fn).is_file(), f"Lost {fn} on dt exception!")
+            exc_meta = json.loads((inc_exc[0] / "arm_meta.json").read_text(encoding="utf-8"))
+            self.assertIs(exc_meta["file_complete"], False)
+
     def test_r2_06_richardson_strict_gt_0p5_and_cb20_upper_bound(self) -> None:
         # Exact p=1.0 standard case
         r1 = a2c.compute_richardson_3pt((12, 16, 20), (14.0 / 15.0, 0.940, 0.944))
@@ -614,6 +747,18 @@ class TestStepA2CRevisedR3(unittest.TestCase):
         self.assertAlmostEqual(r_hi["q_extrap"], 1.035, places=4)
         self.assertEqual(r_hi["cb20_0p94_1p00_band_check"], "EXTRAP_EXCEEDS_1P00_UPPER_BOUND")
 
+        # Codex R3 R2-06: Exact mathematical limit q_extrap == 1.0 on s303 grids (179, 239, 299) MUST stay IN_CB20!
+        q_exact1 = tuple(1.0 - 12791519.0 / (1048576.0 * g) for g in (179, 239, 299))
+        r_ex1 = a2c.compute_richardson_3pt((179, 239, 299), q_exact1)
+        self.assertEqual(r_ex1["status"], "OK_AUXILIARY_EXTRAPOLATION")
+        self.assertAlmostEqual(r_ex1["p_obs"], 1.0, places=6)
+        self.assertAlmostEqual(r_ex1["q_extrap"], 1.0, places=6)
+        self.assertEqual(r_ex1["cb20_0p94_1p00_band_check"], "IN_CB20_0P94_1P00_BOTH")
+        # Genuine tiny upper exceedance (1.0005) MUST still be caught as EXTRAP_EXCEEDS_1P00_UPPER_BOUND!
+        q_over1 = tuple(1.0005 - 12791519.0 / (1048576.0 * g) for g in (179, 239, 299))
+        r_ov1 = a2c.compute_richardson_3pt((179, 239, 299), q_over1)
+        self.assertEqual(r_ov1["cb20_0p94_1p00_band_check"], "EXTRAP_EXCEEDS_1P00_UPPER_BOUND")
+
     def test_live_2step_run_one_arm_staged_real_solver_and_smoke_rejection(self) -> None:
         c_live = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
         with tempfile.TemporaryDirectory() as td:
@@ -622,7 +767,7 @@ class TestStepA2CRevisedR3(unittest.TestCase):
             self.assertEqual(name, "K02_A05_g16_s202")
             self.assertTrue(v["file_complete"])
             self.assertFalse(v["target_reached"])
-            self.assertEqual(v["outcome_disposition"], "COMPLETE_TARGET_UNREACHED")
+            self.assertEqual(v["outcome_disposition"], "SHORT_OVERRIDE_COMPLETE")
             self.assertEqual(v["u4_status"], "NOT_MEASURED_LOAD_ONLY")
             self.assertEqual(v["driver_result"]["steps_done"], 2)
             self.assertEqual(v["driver_result"]["grid"], 240)

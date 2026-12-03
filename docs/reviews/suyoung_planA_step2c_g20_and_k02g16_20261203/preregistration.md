@@ -1,6 +1,6 @@
-# 사전등록 — 수영 2D Step A-2C (`DEVELOPMENT_LOAD_SENSITIVITY` · 19팔 R3 개정판)
+# 사전등록 — 수영 2D Step A-2C (`DEVELOPMENT_LOAD_SENSITIVITY` · 19팔 R4 개정판)
 
-- **작성일**: 2026-12-03 (`Codex audit_prelaunch_hit2_1203` `A-01..A-03, X-01` 및 `audit_prelaunch_hit2_r2_1203` `R2-01..R2-08` 전수 반영)
+- **작성일**: 2026-12-03 (`Codex audit_prelaunch_hit2_1203` `A-01..A-03, X-01`, `audit_prelaunch_hit2_r2_1203` `R2-01..R2-08`, 및 `audit_prelaunch_hit2_r3_1203` 잔여 5건 전수 반영)
 - **지위**: **`DEVELOPMENT_DATA_ONLY / DEVELOPMENT_LOAD_SENSITIVITY`**
   - `physics_result = false`, `slim_3b_n64 = true`, `full_memo32_stage3_complete = false`, `stage3_go = false`, `three_dimensional_go = false`
 - **선행 고정 근거**:
@@ -38,26 +38,26 @@
 
 ### 3.1 `A-01` / `R2-01` — K02 3시드 구간 및 두 판정식 자동 집계
 - 시드 `i ∈ {101, 202, 303}` **3시드가 모두 존재하고 유한할 때만** 3시드 개발 판독을 발행한다(일부 시드 누락 시 `INCOMPLETE_SEEDS`, 한쪽 구간만 전달 시 `ValueError`).
-- 정본 `memo_v3_2.md` §4 상세 구간식(`L453`)과 요약식(`L96`, `mean(|ΔΦ|) <= 0.01` 및 전 시드 구간 `[-0.02, +0.02]` 포함 조건; 점추정치 전용 표지는 별도 `memo_v32_summary_point_only_class`로 분리)을 **모두 산출·병기**하여 `stepA2c_summary.json["analysis"]["k02_analysis"]`에 기록한다.
-- 과거 `Step A-2` / `rem6` / `Step A-2B` 보관 아카이브(`.tar.gz` 또는 디렉터리)를 `--baseline`으로 연결(본실행 또는 `--analyze-only` 오프라인 진입점)하면 원 해시·격자·`dt`·패킹 해시 검증 후 `g16` 3시드(`s101` 포함)와 `g12↔g16` 2격자 구간(`L, U`)을 자동 산출한다.
+- 정본 `memo_v3_2.md` §4 상세 구간식(`L453`)과 요약식(`L96`, 구간 전체 최악 평균 절대차 `mean(max(|L_i|, |U_i|)) <= 0.01` 및 전 시드 구간 `[-0.02, +0.02]` 포함 조건; 점추정치 전용 표지는 별도 `memo_v32_summary_point_only_class`로 분리)을 **모두 산출·병기**하여 요약 분석의 `k02_analysis`에 기록한다.
+- 과거 `Step A-2` / `rem6` / `Step A-2B` 보관 아카이브(`.tar.gz` 또는 디렉터리)를 `--baseline`으로 연결(본실행 또는 `--analyze-only` 오프라인 진입점)할 때는 **정확히 등록된 `(κ, contact, μ, cells, seed)` 조건과 고정 7개 원천(`sources`)·원 해시·격자·`dt`·패킹 해시·자연 행정 완결**이 일치하는 팔만 채택하며, 동일 정규 키에 내용이 다른 중복 팔이 감지되면 즉시 처리를 중단한다.
 
 ### 3.2 `A-02` / `R2-02` / `R2-07` — 고정 드라이버 정지점 일치 및 고정 시간창(`0.010`) 분리
 - `compute_trace_readouts()`는 `suyoung_planA_step2_driver.py`와 동일한 25점 창 평균(`float(np.mean(p_arr[idx-24:idx+1]))`) 및 상한 우선 규칙(`s2.check_3b_load_stop`, `p_cap = 0.50` 우선)을 정확히 재현한다. 상한 도달 시 `native25_target.status = "HIT_PRESSURE_CAP", phi_m = null`로 기록하고, 상한 무시 문턱 교차는 별도 필드 `native25_threshold_crossing_ignoring_cap`으로 분리한다.
-- 게시 및 재개 시 `result.json`의 `hit_cap`, `phi_m_at_target`, `phi_d_at_target`, `steps_done`이 `trace.csv` 드라이버 재현 정지점과 모순되면 즉시 거부한다.
+- 게시 및 재개 시 `result.json`의 `hit_cap`, `phi_m_at_target`, `phi_d_at_target`, `steps_done`이 `trace.csv` 드라이버 재현 정지점과 모순되면 즉시 거부한다. 정식 `RUN` 팔에서 목표·상한 모두 미도달인 `COMPLETE`는 드라이버의 자연 가압 행정 한도(`natural_max_load_steps = ceil(0.35 * width / (v_wall * dt))`)까지 전장 완주한 경우에만 수용하고, 조기 절단 기록은 게시·재개·오프라인 모두 거부한다. `max_steps_override` 단기 시험은 별도 처분(`SHORT_OVERRIDE_COMPLETE`)으로 분리한다.
 - 18개 `S3B_COLUMNS`(특히 `mean_abs_theta_AM_rad`) 누락 시 `0.0`으로 대체하지 않고 즉시 오류를 발생시킨다.
 - 후방 고정 물리 시간창 **`Δt_win = 0.010`** 스텝 충격량 적분(`fixed_window_target`), 보조 공통점(**K10 `0.24` / K02 `0.38`**), 원시 가압 곡선 `P(Φ_m = 0.86, 0.90, 0.94)`를 독립 필드로 저장하며, 미도달 시 보간 없이 `NOT_BRACKETED`와 실제 최댓값만 남긴다.
 
 ### 3.3 `A-03` / `R2-01` / `R2-06` — 실제 정수 격자 9계열 Richardson 및 시드별 서열·압력비
-- `stepA2c_summary.json["analysis"]["k10_analysis"]`에 다음을 자동 출력한다:
+- 요약 분석의 `k10_analysis`에 다음을 자동 출력한다:
   1. 시드별(`101/202/303`) `g20` 접촉 서열(`F0.0 > F0.5 > S` → `ORDER_OK` / `ORDER_REVERSED` / `INCOMPLETE_OR_NOT_BRACKETED`)
   2. 시드별·격자별(`g12/g16/g20`) `Φ_m = 0.86, 0.90` 원시 압력비 `P(S)/P(F0.5)` (양수 분모 검사 포함)
   3. 시드별 `F0.0` CB20(`[0.94, 1.00]`) 판정(하한 `0.94` 및 상한 `1.00` 이탈 분리)
   4. 9개 `(S, F05, F00) × (101, 202, 303)` 계열의 실제 정수 격자 `h = 1/grid` 3점 Richardson 표(`--baseline` 연결 시 전 9계열 산출, 미연결 시 `PENDING_MISSING_GRIDS`).
-- Richardson 외삽은 **단조 동부호 + 엄격 `p > 0.5`**(정확히 `p = 0.5` 포함 `p <= 0.5`는 `N/A_ORDER_LE_0P5`)일 때만 산출하며, CB20 `[0.94, 1.00]` 경계 걸침(`INDETERMINATE_CROSSES_0P94`)과 상한 `1.00` 초과(`EXTRAP_EXCEEDS_1P00_UPPER_BOUND`)를 구분한다.
+- Richardson 외삽은 **단조 동부호 + 엄격 `p > 0.5`**(정확히 `p = 0.5` 포함 `p <= 0.5`는 `N/A_ORDER_LE_0P5`)일 때만 산출하며, 닫힌 CB20 구간 `[0.94, 1.00]` 경계는 `1e-9` 수치 오차를 허용하여 정확한 외삽 극한 `1.0`은 구간 내로, 실제 초과(`> 1.0 + 1e-9`)는 `EXTRAP_EXCEEDS_1P00_UPPER_BOUND`로 구분한다.
 
 ### 3.4 `X-01` / `R2-03` / `R2-04` / `R2-05` — 사양 결속 · 단일 작성자 · 실패 보존 · 음성 회귀
-- 팔별 **`spec_sha256`**에 7개 고정 원천 + 2개 고정 드라이버 + 러너 SHA + 사전 산출된 **`pack_sha256`, 실제 `grid`, 정확한 `dt`, `v_wall`, `p_cap`, `limit_s`**, 접촉·`μ`·목표/보조 압력·시간창·`do_unload` 전부를 결속한다.
-- 게시·재개 검증에서 `result.json`의 `pack_sha256`, `grid`, `dt`, `v_wall`, `phi0`, `kappa_actual`, `n_se_disks`, `n_am_disks`, `limit_s` 및 `trace.csv` 전 `LOAD` 행의 시간 간격(`dt`)과 드라이버 정지점 일치까지 검증한다.
+- 팔별 **`spec_sha256`**에 7개 고정 원천 + 2개 고정 드라이버 + 러너 SHA + 사전 산출된 **`pack_sha256`, 실제 `grid`, 정확한 `dt`, `v_wall`, `natural_max_load_steps`, `p_cap`, `limit_s`**, 접촉·`μ`·목표/보조 압력·시간창·`do_unload` 전부를 결속한다.
+- 게시·재개 검증의 출처 계약: `pack_sha256`, `grid`, `dt`, `v_wall`, `phi0`, `kappa_actual`, `n_se_disks`, `n_am_disks`, `schedule_kind="RUN"`, `sources`는 원 `result.json`에서 직접 대조하고, 고정 드라이버 스키마가 쓰지 않는 예산(`limit_s`)·압력 상한(`p_cap_over_E`)은 계약·호출 인자·`arm_meta.json`/`spec_sha256`에서 검증하되 원 `result.json`에 선택적으로 기록된 값이 계약과 모순되면 즉시 거부한다. `trace.csv` 전 `LOAD` 행의 시간 간격(`dt`)과 드라이버 정지점·자연 행정 길이도 함께 검증한다.
 - `run_crosscheck_100()`은 4개 관측치와 4개 차이 모두에 명시적 `math.isfinite` 검사를 선행하여 어느 열에 `NaN`/`inf`가 나와도 게시와 Stage 1 진입을 모두 차단한다.
-- **`TIME_LIMIT` 및 검증 실패 자료 보존**: 비완료 팔은 완료 캐시(`out/<arm>`)에 게시하지 않되, 원 `trace.csv`·`result.json`·`receipt.json`·`arm_meta.json`(`file_complete=false`)을 삭제하지 않고 `out/_incomplete/<arm>.<status>.<pid>.<ts>/`에 온전히 보존한다.
-- **단일 작성자 잠금 및 진행 중 임시 폴더 보호**: 출력 루트(`.stepA2c.lock`)와 팔별(`.<arm>.lock`) OS 배타적 비차단 잠금을 사용하고, 복구 루틴(`_recover_interrupted_publish`)은 `.staging.<pid>.*` 소유 PID 생존 여부를 확인해 실행 중인 다른 작성자의 임시 폴더를 절대 삭제하지 않는다.
+- **`TIME_LIMIT`, 중단 스테이징 및 검증 실패 자료 보존**: 비완료·중단·검증실패·예외 팔은 완료 캐시(`out/<arm>`)에 게시하지 않되, 읽을 수 있는 원 `trace.csv`·`result.json`·`receipt.json`을 삭제하지 않고 `out/_incomplete/<arm>.<status>.<pid>.<ts>/`에 `arm_meta.json`(`file_complete=false`)과 함께 온전히 보존한다.
+- **단일 작성자 잠금 및 오프라인 요약 분리**: 본 실행과 `--analyze-only` 모두 동일한 출력 루트(`.stepA2c.lock`) 배타 잠금을 획득하며, 팔별 실행은 `.<arm>.lock`으로 보호한다. `--analyze-only`는 본 실행의 `stepA2c_summary.json`을 절대 덮어쓰지 않고 별도 `stepA2c_offline_analysis.json`에 기록하며 기존 본 실행 요약의 해시·`crosscheck_ok`·차이 증명을 연결한다. 복구 루틴(`_recover_interrupted_publish`)은 `.staging.<pid>.*` 소유 PID 생존 여부를 확인해 실행 중인 다른 작성자의 임시 폴더를 절대 삭제하지 않는다.
