@@ -1348,6 +1348,12 @@ table.stbl tbody td {
   border-radius: var(--r-sm);
   padding: 13px 14px;
   box-shadow: var(--shadow-1);
+  scroll-margin-top: 96px;
+}
+.topic-card.is-target,
+.topic-card:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-2);
 }
 .topic-card-btn {
   display: flex;

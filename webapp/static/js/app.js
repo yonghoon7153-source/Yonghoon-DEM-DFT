@@ -1198,9 +1198,29 @@
 
     document.querySelectorAll("[data-topic-idx]").forEach(function (el) {
       el.addEventListener("click", function () {
+        document.querySelectorAll(".topic-card.is-target").forEach(function (c) { c.classList.remove("is-target"); });
         openTopicDrawer(Number(el.getAttribute("data-topic-idx")));
       });
     });
+
+    function scrollToTopicHash(smooth) {
+      var hash = window.location.hash || "";
+      if (!/^#topic-\d+$/.test(hash)) return;
+      var el = document.getElementById(hash.slice(1));
+      if (!el) return;
+      document.querySelectorAll(".topic-card.is-target").forEach(function (c) { c.classList.remove("is-target"); });
+      el.classList.add("is-target");
+      el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+    }
+    if (/^#topic-\d+$/.test(window.location.hash || "")) {
+      scrollToTopicHash(true);
+      var comicImg = document.querySelector(".comic-sheet-full img");
+      if (comicImg && !comicImg.complete) {
+        comicImg.addEventListener("load", function () { scrollToTopicHash(true); }, { once: true });
+      }
+      window.addEventListener("load", function () { scrollToTopicHash(false); }, { once: true });
+    }
+    window.addEventListener("hashchange", function () { scrollToTopicHash(true); });
 
     var lb = document.getElementById("lightbox");
     var lbImg = document.getElementById("lightbox-img");

@@ -39,7 +39,7 @@
 
 {# ── 오늘의 핫이슈 Top 5 요약 카드 (카드·드로어 동일 객체, 미검수 정직 표기) ── #}
 {% if B.hot_topics %}
-<section style="margin-bottom:22px;">
+<section id="hot-topics" style="margin-bottom:22px;scroll-margin-top:96px;">
   <div class="panel-head" style="margin-bottom:10px;">
     <div>
       <h2 class="panel-title">오늘 뉴스 · 유튜브 집중 핫이슈</h2>
@@ -48,7 +48,7 @@
   </div>
   <div class="topic-grid">
     {% for tp in B.hot_topics %}
-    <button type="button" class="topic-card topic-card-btn" data-topic-idx="{{ loop.index0 }}">
+    <button type="button" id="topic-{{ loop.index0 }}" class="topic-card topic-card-btn" data-topic-idx="{{ loop.index0 }}">
       <div class="topic-top">
         <span class="topic-badge">{{ tp.topic }}</span>
         {% if tp.credibility %}

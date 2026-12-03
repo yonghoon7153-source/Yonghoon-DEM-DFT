@@ -233,7 +233,7 @@
     <ul class="news-list">
       {% for tp in B.hot_topics[:3] %}
       <li class="news-item">
-        <a href="/comic">
+        <a href="/comic#topic-{{ loop.index0 }}">
           <span class="tag-pill tag-mkt" style="margin-right:6px;">{{ tp.topic }}</span>
           {{ tp.headline }}
         </a>
