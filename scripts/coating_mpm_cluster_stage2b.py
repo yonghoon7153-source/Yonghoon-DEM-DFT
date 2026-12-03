@@ -175,6 +175,10 @@ def _verify_trace_phase_schedule(
             n_pinch = int(contract["n_pinch"]) if has_sched else 0
             n_shear = int(contract["n_shear"]) if has_sched else 0
             n_rel = int(contract["n_rel"]) if has_sched else 0
+            y_blade0 = float(contract["y_blade0"]) if has_sched else 0.0
+            step_disp = (float(contract["v_blade"]) * float(contract["dt_expected"])) if has_sched else 0.0
+            d_se = float(contract["d_se"]) if has_sched else 1.0
+            traj_tol = 2e-6
 
             def _expected_phase(step_idx: int) -> str | None:
                 if step_idx == 0:
@@ -220,19 +224,35 @@ def _verify_trace_phase_schedule(
                     if ph != "INITIAL":
                         return False
                     y_init, x_init = yv, xv
+                    if has_sched:
+                        assert yv is not None and xv is not None
+                        if abs(yv - y_blade0) > traj_tol or abs(xv * d_se) > traj_tol:
+                            return False
                 elif has_sched:
                     exp_ph = _expected_phase(expected_step)
                     if ph != exp_ph:
                         return False
+                    assert yv is not None and xv is not None
                     if ph == "PINCH":
                         n_pinch_seen += 1
+                        y_exp = y_blade0 - n_pinch_seen * step_disp
+                        x_exp_coord = 0.0
                         y_pinch_end, x_pinch_end = yv, xv
                     elif ph == "SHEAR":
                         n_shear_seen += 1
+                        y_exp = y_blade0 - n_pinch * step_disp
+                        x_exp_coord = n_shear_seen * step_disp
                         y_shear_end, x_shear_end = yv, xv
                     elif ph == "RELEASE":
                         n_rel_seen += 1
+                        y_exp = y_blade0 - n_pinch * step_disp + n_rel_seen * step_disp
+                        x_exp_coord = n_shear * step_disp
                         y_rel_end = yv
+                    else:
+                        return False
+                    # 3B-C04 / 3E-C01: Verify BOTH blade axes (x and y in model coordinates) at EVERY recorded step!
+                    if abs(yv - y_exp) > traj_tol or abs(xv * d_se - x_exp_coord) > traj_tol:
+                        return False
                 row_count += 1
 
             if row_count != steps_done + 1:

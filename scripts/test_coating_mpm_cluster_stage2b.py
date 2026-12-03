@@ -785,6 +785,98 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             )
             self.assertIsNone(c2b._try_load_verified_arm(d_ex, "CLUST7_S_SHEAR_MU00_S303", contract=c_s303))
 
+    def test_r3e_c01_per_row_blade_xy_trajectory_rejects_single_step_and_midphase_tamper(self) -> None:
+        """Round 3E 3B-C04 (3E-C01): reject single-row x reset in RELEASE, y shift in SHEAR/RELEASE, and peak-load y tamper."""
+        import hashlib
+        import json
+
+        eng = cl.load_engine(REPO)
+        c_wide = c2b._expected_arm_contract(
+            contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=303, cells=12, x_shift_cells=-30, engine=eng
+        )
+        sd = float(c_wide["v_blade"]) * float(c_wide["dt_expected"])
+        y0 = float(c_wide["y_blade0"])
+        d_se = float(c_wide["d_se"])
+        n_p, n_sh, n_r = int(c_wide["n_pinch"]), int(c_wide["n_shear"]), int(c_wide["n_rel"])
+        tot_steps = n_p + n_sh + n_r
+        xw0, ids_w, vol_w = cl.seed_cluster_disks(c_wide["se_centers0"], c_wide["r_se"], c_wide["grid"])
+        ar_w, dmin_w = c2b._grain_minor_and_ar(xw0, ids_w, vol_w, c_wide["n_se_disks"], c_wide["d_se"])
+        cl_w = float(c2b.pilot.compute_shape_metrics(xw0, vol_w, c_wide["d_se"])["aspect_ratio"])
+        cov_w, _ = c2b.pilot.compute_conformal_arc_deg(xw0, c_wide["am_center"], c_wide["r_am"], c_wide["grid"])
+        cf = c_wide["r_am"] + 1.5 / float(c_wide["grid"])
+        nt_w = sum(
+            1 for b in range(c_wide["n_se_disks"])
+            if np.any(np.sqrt((xw0[ids_w == b, 0] - c_wide["am_center"][0]) ** 2 + (xw0[ids_w == b, 1] - c_wide["am_center"][1]) ** 2) <= cf)
+        )
+
+        def _build_wide_trace(*, reset_last_x: bool = False, shift_shear_rel_y: float = 0.0, reset_pinch_mid_y: bool = False) -> bytes:
+            lines = ["step,phase,y_blade,blade_x_disp_over_D", f"0,INITIAL,{y0:.12g},0"]
+            yc, xc = y0, 0.0
+            for k in range(1, n_p + 1):
+                yc -= sd
+                y_out = y0 if (reset_pinch_mid_y and k == min(1691, n_p)) else yc
+                lines.append(f"{k},PINCH,{y_out:.12g},0")
+            for k in range(n_p + 1, n_p + n_sh + 1):
+                xc += sd
+                lines.append(f"{k},SHEAR,{yc + shift_shear_rel_y:.12g},{xc / d_se:.12g}")
+            for k in range(n_p + n_sh + 1, tot_steps + 1):
+                yc += sd
+                x_out = 0.0 if (reset_last_x and k == tot_steps) else (xc / d_se)
+                lines.append(f"{k},RELEASE,{yc + shift_shear_rel_y:.12g},{x_out:.12g}")
+            return ("\n".join(lines) + "\n").encode("ascii")
+
+        def _write_wide(dst: Path, trace_bytes: bytes) -> None:
+            dst.mkdir(parents=True, exist_ok=True)
+            (dst / "trace.csv").write_bytes(trace_bytes)
+            t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            npz_p = dst / "final_state.npz"
+            np.savez_compressed(
+                npz_p, se_x=xw0, se_ids=ids_w, se_vol=vol_w,
+                se_centers0=c_wide["se_centers0"], am_x=c_wide["am_center"], am_r=np.array([c_wide["r_am"]]),
+            )
+            res = {
+                "label": c2b.LABEL, "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                "registration": c2b.REGISTRATION, "arm_id": "CLUST7_S_SHEAR_MU00_S303_WIDE",
+                "contact": "S", "seed": 303, "mu": 0.0, "cells": 12, "grid": c_wide["grid"], "dt": c_wide["dt_expected"],
+                "pinch_frac": 0.40, "shear_over_d": 1.20,
+                "pinch_travel_actual": c_wide["pinch_travel_actual"],
+                "shear_travel_actual": c_wide["shear_travel_actual"],
+                "n_se_disks": c_wide["n_se_disks"], "n_se_points": c_wide["n_se_points"],
+                "status": "COMPLETE", "domain_exit": None, "steps_done": tot_steps,
+                "dup_steps": 0, "nonfinite_count": 0,
+                "cluster_ar_final": cl_w, "mean_grain_ar_final": ar_w, "mean_d_minor_final": round(dmin_w, 6),
+                "theta_cov_final_deg": cov_w, "n_se_touch_final": int(nt_w), "trace_sha256": t_sha,
+            }
+            rb = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+            (dst / "result.json").write_bytes(rb)
+            rcpt = {
+                "arm_id": res["arm_id"], "trace_sha256": t_sha,
+                "result_sha256": hashlib.sha256(rb).hexdigest(),
+                "final_state_sha256": hashlib.sha256(npz_p.read_bytes()).hexdigest(),
+                "rows": tot_steps + 1,
+            }
+            (dst / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
+
+        with tempfile.TemporaryDirectory(prefix="r3e_c_") as td:
+            tp = Path(td)
+            # Positive control: exact trajectory passes!
+            d_ok = tp / "wide_ok"
+            _write_wide(d_ok, _build_wide_trace())
+            self.assertIsNotNone(c2b._try_load_verified_arm(d_ok, "CLUST7_S_SHEAR_MU00_S303_WIDE", contract=c_wide))
+
+            # Codex 3E-C01 counterexamples 1, 2, 3 -> ALL MUST REJECT!
+            for tag, kw in (
+                ("last_step_x_reset_to_0", {"reset_last_x": True}),
+                ("shear_release_y_shifted_m002", {"shift_shear_rel_y": -0.020}),
+                ("peak_load_step1691_y_reset", {"reset_pinch_mid_y": True}),
+            ):
+                d_bad = tp / tag
+                _write_wide(d_bad, _build_wide_trace(**kw))
+                self.assertIsNone(
+                    c2b._try_load_verified_arm(d_bad, "CLUST7_S_SHEAR_MU00_S303_WIDE", contract=c_wide),
+                    f"Should reject 3E-C01 counterexample {tag}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
