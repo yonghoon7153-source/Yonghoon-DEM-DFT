@@ -1,38 +1,55 @@
 #!/usr/bin/env python3
-"""Suyoung 2D Step A-2C: 19-arm Revised Development Load-Sensitivity Pack (K02 g16 x 10 + K10 g20 x 9).
+"""Suyoung 2D Step A-2C (R3): 19-arm Revised Development Load-Sensitivity Pack (K02 g16 x 10 + K10 g20 x 9).
 
 Scope: DEVELOPMENT_DATA_ONLY / DEVELOPMENT_LOAD_SENSITIVITY
   (physics_result=False, slim_3b_n64=True, full_memo32_stage3_complete=False,
    stage3_go=False, three_dimensional_go=False).
 
-Revisions locking Codex audit_prelaunch_hit2_1203 (A-01, A-02, A-03, X-01):
-  - Byte-pinned 7 sources + 2 pinned drivers verified BEFORE directory creation / execution (3B-S01).
-  - A-01: Label restricted to DEVELOPMENT_LOAD_SENSITIVITY; stores per-seed intervals [L, U] and
-    evaluates BOTH memo_v3_2 §4 detailed interval formula AND summary mean(|Delta phi|) formula.
-  - A-02: Native 25-step stopping point kept untouched; exact backward fixed physical time-window
-    (0.010) step-impulse integral stored separately with explicit NOT_BRACKETED when target not
-    reached; auxiliary common load readout points (0.24 for K10, 0.38 for K02) recorded separately.
-  - A-03: Actual integer grid h = 1/grid Richardson 3-point helper requiring strict monotonicity
-    and stable p > 0.5 (else N/A); per-seed ordering checks; CB20 boundary crossing marked INDETERMINATE.
-  - X-01: Per-arm spec_sha256 binding all sources/drivers/runner/spec params, strict separation of
-    file_complete vs target_reached, staging -> self-verify -> two-rename atomic publish + pre/mid
-    rename crash recovery, strict JSON type-aware summary verification & atomic summary write.
-  - Stage-ordered execution: short K02 g16 (10 arms) run & published first, then K10 g20 (9 arms).
+Revisions locking Codex audit_prelaunch_hit2_1203 (A-01..A-03, X-01) and
+Codex audit_prelaunch_hit2_r2_1203 (R2-01..R2-08):
+  - R2-08: Thread env vars (OMP/OPENBLAS/MKL/NUMEXPR) set BEFORE importing numpy and recorded in
+    both arm_meta.json and summary JSON; canonical entrypoint is run_hit2_stepA2c.sh.
+  - R2-01: Full 3-seed K02 diagnostic (strict 3-seed & both-sided interval checks, detailed vs summary
+    rules) + K10 per-seed ordering, positive-denominator raw pressure ratios, CB20 [0.94, 1.00] checks,
+    and 9-series actual-grid Richardson table wired directly into stepA2c_summary.json AND offline
+    --analyze-only (supporting verified archived Step A-2 / rem6 / Step A-2B baseline tarballs/dirs).
+  - R2-02 & R2-07: Exact pinned-driver 25-step mean + check_3b_load_stop cap-before-target priority;
+    strict trace-vs-result consistency verification on publish & resume; required trace columns
+    (never silently defaults missing mean_abs_theta_AM_rad to 0); explicit u4_status='NOT_MEASURED_LOAD_ONLY'.
+  - R2-03: Pre-computed seed pack_sha256, actual integer grid, exact dt, v_wall, p_cap, and limit_s
+    hashed inside spec_sha256 and verified against result.json and every LOAD trace time step.
+  - R2-04: Strict finiteness check on all 4 crosscheck_100 values and diffs (never max() over NaN)
+    blocking both publication and Stage 1 launch on any non-finite value.
+  - R2-05: Non-COMPLETE / TIME_LIMIT arms preserved intact under _incomplete/ (never deleted, never
+    published as complete cache); exclusive single-writer OS lock on output root & per-arm plus
+    live-PID check protecting in-progress staging dirs from concurrent recovery deletion.
+  - R2-06: Strict p > 0.5 requirement in compute_richardson_3pt (exact p=0.5 -> N/A) and explicit
+    CB20 [0.94, 1.00] upper-bound excursion classification.
 """
 from __future__ import annotations
+
+import os
+
+# R2-08: Set all four BLAS/OpenMP/NumExpr thread env vars BEFORE importing numpy!
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 
 import argparse
 import concurrent.futures
 import csv
 import datetime
+import functools
 import hashlib
 import io
 import json
 import math
-import os
 import platform
+import re
 import shutil
 import sys
+import tarfile
 import time
 from pathlib import Path
 from typing import Any
@@ -42,11 +59,17 @@ try:
 except ImportError:  # Windows local unit-test environment
     resource = None  # type: ignore[assignment]
 
-import numpy as np
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # type: ignore[assignment]
 
-os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-os.environ.setdefault("MKL_NUM_THREADS", "1")
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None  # type: ignore[assignment]
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -56,8 +79,37 @@ LABEL = "DEVELOPMENT_DATA_ONLY"
 STUDY_SCOPE = "DEVELOPMENT_LOAD_SENSITIVITY"
 REGISTRATION = "suyoung_planA_step2c_g20_and_k02g16_20261203"
 FIXED_WINDOW_TIME = 0.010
-LIMIT_S_K02 = 43200.0   # 12h safety cap for K02 g16 (~0.35-2.0h typical)
-LIMIT_S_K10 = 108000.0  # 30h safety cap for K10 g20 (~14.8-17.5h typical @ 9 concurrent)
+P_CAP_OVER_E = 0.50
+LIMIT_S_K02 = 43200.0   # 12h per-arm safety cap for K02 g16 (~0.35-2.02h typical)
+LIMIT_S_K10 = 108000.0  # 30h per-arm safety cap for K10 g20 (~14.8-17.5h typical @ 9 concurrent)
+
+REQUIRED_SEEDS = (101, 202, 303)
+THREAD_ENV_KEYS = (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+)
+REQUIRED_TRACE_COLUMNS = (
+    "step",
+    "time_code",
+    "phase",
+    "height",
+    "phi_m",
+    "phi_d",
+    "p_bot_over_E",
+    "p_bot_SE_over_E",
+    "p_bot_AM_over_E",
+    "am_load_share",
+    "p_top_over_E",
+    "p_top_SE_over_E",
+    "p_top_AM_over_E",
+    "o10_nonaff_over_d0",
+    "mean_abs_theta_AM_rad",
+    "kinetic_energy",
+    "momentum_y_residual",
+    "floor_max_penetration",
+)
 
 DRIVER_PINS = {
     "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
@@ -103,6 +155,12 @@ ARMS_K10_G20 = [
 
 ARMS_ALL = ARMS_K02_G16 + ARMS_K10_G20
 
+_STAGING_PID_RE = re.compile(r"\.(?:staging|stale)\.(\d+)(?:\.\d+)?$")
+
+
+# ---------------------------------------------------------------------------
+# Basic verification, strict JSON equality, atomic IO, and single-writer locks
+# ---------------------------------------------------------------------------
 
 def verify_pinned_drivers(root: Path = ROOT) -> dict[str, str]:
     """3B-S01 / X-01: Verify exact SHA-256 of both pinned drivers before any output creation or execution."""
@@ -116,6 +174,26 @@ def verify_pinned_drivers(root: Path = ROOT) -> dict[str, str]:
             raise RuntimeError(f"Pinned driver SHA-256 mismatch for {rel}: actual={actual} expected={expected}")
         verified[rel] = actual
     return verified
+
+
+def _env_snapshot() -> dict[str, Any]:
+    """Capture runtime environment including all 4 required thread variables (R2-08)."""
+    env = {
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "rss_metric_note": "Linux ru_maxrss process cumulative high-water mark in MiB (None on Windows)",
+    }
+    for k in THREAD_ENV_KEYS:
+        env[k] = os.environ.get(k)
+    return env
+
+
+def _is_real_number(val: Any) -> bool:
+    return (not isinstance(val, bool)) and isinstance(val, (int, float)) and math.isfinite(float(val))
+
+
+def _is_strict_int(val: Any) -> bool:
+    return (not isinstance(val, bool)) and isinstance(val, int)
 
 
 def _strict_json_equal(a: Any, b: Any) -> bool:
@@ -195,10 +273,160 @@ def _max_rss_mb() -> float | None:
         return None
     try:
         ru = resource.getrusage(resource.RUSAGE_SELF)
-        # On Linux ru_maxrss is in KiB
         return round(float(ru.ru_maxrss) / 1024.0, 2)
     except Exception:
         return None
+
+
+def _is_pid_alive(pid: int) -> bool:
+    """Best-effort check whether an OS process with given PID is currently alive (R2-05)."""
+    if pid <= 0:
+        return False
+    if pid == os.getpid():
+        return True
+    if os.name == "nt":
+        try:
+            import ctypes
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            h = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, int(pid))
+            if not h:
+                err = ctypes.windll.kernel32.GetLastError()
+                return err == 5  # ERROR_ACCESS_DENIED => alive
+            try:
+                code = ctypes.c_ulong(0)
+                if ctypes.windll.kernel32.GetExitCodeProcess(h, ctypes.byref(code)):
+                    return int(code.value) == STILL_ACTIVE
+                return False
+            finally:
+                ctypes.windll.kernel32.CloseHandle(h)
+        except Exception:
+            return False
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+
+
+class _ExclusiveFileLock:
+    """Non-blocking OS-enforced single-writer lockfile with PID metadata (R2-05)."""
+
+    def __init__(self, lock_path: Path, owner_label: str) -> None:
+        self.lock_path = Path(lock_path)
+        self.owner_label = owner_label
+        self._fp: Any = None
+
+    def __enter__(self) -> "_ExclusiveFileLock":
+        self.lock_path.parent.mkdir(parents=True, exist_ok=True)
+        fp = self.lock_path.open("a+b")
+        try:
+            if fcntl is not None:
+                fcntl.flock(fp.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            elif msvcrt is not None:
+                fp.seek(0)
+                if self.lock_path.stat().st_size == 0:
+                    fp.write(b" ")
+                    fp.flush()
+                fp.seek(0)
+                msvcrt.locking(fp.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                raise RuntimeError("No OS file-locking primitive available")
+        except OSError as exc:
+            fp.close()
+            raise RuntimeError(
+                f"Active writer already holds exclusive lock {self.lock_path} ({self.owner_label})"
+            ) from exc
+        fp.seek(0)
+        fp.truncate()
+        meta = json.dumps(
+            {
+                "pid": os.getpid(),
+                "owner": self.owner_label,
+                "acquired_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            }
+        ).encode("utf-8")
+        fp.write(meta + b"\n")
+        fp.flush()
+        self._fp = fp
+        return self
+
+    def __exit__(self, *exc: Any) -> bool:
+        if self._fp is not None:
+            try:
+                if fcntl is not None:
+                    fcntl.flock(self._fp.fileno(), fcntl.LOCK_UN)
+                elif msvcrt is not None:
+                    self._fp.seek(0)
+                    msvcrt.locking(self._fp.fileno(), msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+            try:
+                self._fp.close()
+            except OSError:
+                pass
+            self._fp = None
+        return False
+
+
+# ---------------------------------------------------------------------------
+# R2-03: Deterministic pre-computed physics spec (pack_sha256, grid, dt, limit_s)
+# ---------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=64)
+def _cached_packing_and_material_params(
+    kappa_target: float,
+    cells_min_d: int,
+    n_disks: int,
+    seed: int,
+    root_str: str,
+) -> dict[str, Any]:
+    eng = s2.load_engine(Path(root_str))
+    pack = s2.generate_loose_polydisperse_packing(
+        n_disks=int(n_disks), kappa_target=float(kappa_target), phi0_target=0.70, seed=int(seed)
+    )
+    d_min = 2.0 * float(pack["r_min"])
+    grid = int(round(int(cells_min_d) / d_min))
+    mat = s2.make_3b_elastic_material(eng, nu=0.49)
+    c_p = math.sqrt(float(mat.LAM) + 2.0 * float(mat.MU))
+    c_s = math.sqrt(float(mat.MU))
+    dt = float(0.30 / (grid * c_p))
+    v_wall = float(0.034 * c_s)
+    raw_psha = pack["pack_sha256"]
+    pack_sha: Any = [str(x) for x in raw_psha] if isinstance(raw_psha, (list, tuple)) else str(raw_psha)
+    return {
+        "pack_sha256": pack_sha,
+        "kappa_actual": float(pack["kappa_actual"]),
+        "phi0": float(pack["phi0"]),
+        "n_se_disks": int(pack["n_se"]),
+        "n_am_disks": int(pack["n_am"]),
+        "r_min": float(pack["r_min"]),
+        "r_mean": float(pack["r_mean"]),
+        "grid": grid,
+        "dt": dt,
+        "v_wall": v_wall,
+        "p_cap_over_E": float(P_CAP_OVER_E),
+    }
+
+
+def expected_arm_physics_params(
+    kappa_target: float,
+    cells_min_d: int,
+    seed: int,
+    *,
+    n_disks: int = 64,
+    root: Path = ROOT,
+) -> dict[str, Any]:
+    """Return exact deterministic initial packing hash, integer grid, dt, and v_wall for any 3b arm (R2-03)."""
+    return dict(
+        _cached_packing_and_material_params(
+            float(kappa_target), int(cells_min_d), int(n_disks), int(seed), str(Path(root).resolve())
+        )
+    )
 
 
 def build_arm_spec_contract(
@@ -214,18 +442,30 @@ def build_arm_spec_contract(
     n_disks: int = 64,
     do_unload: bool = False,
     window_time: float = FIXED_WINDOW_TIME,
+    limit_s: float | None = None,
     runner_sha256: str | None = None,
+    root: Path = ROOT,
 ) -> dict[str, Any]:
-    """Build deterministic execution specification & spec_sha256 binding all sources, drivers, and run params (X-01)."""
+    """Build deterministic execution contract & spec_sha256 binding pack_sha256, grid, dt, limit_s, sources & drivers (R2-03)."""
     p_target = 0.25 if float(kappa) >= 0.99 else 0.40
     aux_p = 0.24 if float(kappa) >= 0.99 else 0.38
-    limit_s = LIMIT_S_K10 if int(cells) >= 20 else LIMIT_S_K02
+    eff_limit_s = float(limit_s) if limit_s is not None else float(LIMIT_S_K10 if int(cells) >= 20 else LIMIT_S_K02)
     r_sha = runner_sha256 if runner_sha256 is not None else hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    phys = expected_arm_physics_params(kappa, cells, seed, n_disks=n_disks, root=root)
     spec_obj = {
         "registration": REGISTRATION,
         "study_scope": STUDY_SCOPE,
         "arm_id": str(name),
         "kappa_target": float(kappa),
+        "kappa_actual": phys["kappa_actual"],
+        "phi0": phys["phi0"],
+        "n_se_disks": phys["n_se_disks"],
+        "n_am_disks": phys["n_am_disks"],
+        "pack_sha256": phys["pack_sha256"],
+        "grid": phys["grid"],
+        "dt": phys["dt"],
+        "v_wall": phys["v_wall"],
+        "p_cap_over_E": phys["p_cap_over_E"],
         "contact": str(contact),
         "mu": float(mu),
         "cells_min_d": int(cells),
@@ -235,17 +475,18 @@ def build_arm_spec_contract(
         "p_target_over_E": float(p_target),
         "aux_p_over_E": float(aux_p),
         "fixed_window_time": float(window_time),
+        "limit_s": eff_limit_s,
         "pinned_sources": sources_record,
         "pinned_drivers": pinned_drivers,
         "runner_sha256": r_sha,
     }
     canonical = json.dumps(spec_obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
     spec_sha = hashlib.sha256(canonical).hexdigest()
-    return {**spec_obj, "limit_s": float(limit_s), "spec_sha256": spec_sha}
+    return {**spec_obj, "spec_sha256": spec_sha}
 
 
 # ---------------------------------------------------------------------------
-# A-02: Separate native 25-step vs exact fixed-time-window (0.010) readouts
+# A-02 / R2-02 / R2-07: Exact driver 25-step stop + fixed time-window readouts
 # ---------------------------------------------------------------------------
 
 def compute_trace_readouts(
@@ -253,23 +494,31 @@ def compute_trace_readouts(
     *,
     p_target_over_E: float,
     aux_p_over_E: float,
+    p_cap_over_E: float = P_CAP_OVER_E,
     window_time: float = FIXED_WINDOW_TIME,
     phi_levels: tuple[float, ...] = (0.86, 0.90, 0.94),
+    expected_dt: float | None = None,
 ) -> dict[str, Any]:
-    """Compute independent trace integrity, native 25-step, exact backward fixed-window (0.010),
-    auxiliary common load point, and raw-curve Phi-level pressure readouts (A-02).
+    """Compute independent trace integrity, exact pinned-driver 25-step stop replay,
+    exact backward fixed physical time-window (0.010) step-impulse integral, auxiliary
+    common load point, and raw-curve Phi-level pressure readouts (A-02, R2-02, R2-07).
 
-    Exact fixed-window formula matches Codex fixed_window.py:
-      impulse = r_[0.0, cumsum(p_bot * widths)]
-      fixed(t_i) = (impulse[i+1] - interp(t_i - window_time, boundary, impulse)) / window_time
-    If fixed window never reaches target, explicitly returns status='NOT_BRACKETED' and None phi
-    (NEVER fabricates or extrapolates!).
+    Strict invariants:
+      - All 18 S3B_COLUMNS including 'mean_abs_theta_AM_rad' are REQUIRED (never silently defaults to 0).
+      - Native 25-step mean uses the exact same per-window float(np.mean(p_bot_hist[-25:])) and
+        s2.check_3b_load_stop(m25, p_target, p_cap) cap-before-target precedence as the pinned driver.
+      - Fixed time window (0.010) never fabricates/extrapolates: returns NOT_BRACKETED & phi_m=None.
     """
-    rows = list(csv.DictReader(io.StringIO(trace_bytes.decode("ascii"), newline="")))
+    reader = csv.DictReader(io.StringIO(trace_bytes.decode("ascii"), newline=""))
+    fieldnames = reader.fieldnames or []
+    missing_cols = [c for c in REQUIRED_TRACE_COLUMNS if c not in fieldnames]
+    if missing_cols:
+        raise ValueError(f"Missing required trace.csv column(s): {missing_cols}")
+
+    rows = list(reader)
     if not rows:
         raise ValueError("Empty trace.csv")
 
-    steps_int: list[int] = []
     load_t: list[float] = []
     load_p: list[float] = []
     load_phim: list[float] = []
@@ -279,29 +528,39 @@ def compute_trace_readouts(
     load_theta: list[float] = []
     all_load_phim: list[float] = []
     all_load_p: list[float] = []
+    n_unload = 0
     nonfinite = 0
     max_pen = 0.0
     max_res = 0.0
+    seen_unload = False
 
     for idx_r, r in enumerate(rows):
         st_v = int(r["step"])
         if st_v != idx_r:
             raise ValueError(f"Non-contiguous step at row {idx_r}: got {st_v}")
-        steps_int.append(st_v)
-        # Validate finiteness across all numeric columns
-        for k, v in r.items():
+        for k in REQUIRED_TRACE_COLUMNS:
             if k in ("step", "phase"):
                 continue
-            fv = float(v)
+            fv = float(r[k])
             if not math.isfinite(fv):
                 nonfinite += 1
         ph = r["phase"]
+        if idx_r == 0:
+            if ph != "INITIAL":
+                raise ValueError(f"Row 0 must have phase INITIAL, got {ph}")
+        elif ph == "LOAD":
+            if seen_unload:
+                raise ValueError(f"LOAD row at step {idx_r} appeared after UNLOAD")
+        elif ph == "UNLOAD":
+            seen_unload = True
+            n_unload += 1
+        else:
+            raise ValueError(f"Unexpected trace phase at step {idx_r}: {ph}")
+
         pm = float(r["phi_m"])
         pb = float(r["p_bot_over_E"])
-        if "floor_max_penetration" in r:
-            max_pen = max(max_pen, float(r["floor_max_penetration"]))
-        if "momentum_y_residual" in r:
-            max_res = max(max_res, abs(float(r["momentum_y_residual"])))
+        max_pen = max(max_pen, float(r["floor_max_penetration"]))
+        max_res = max(max_res, abs(float(r["momentum_y_residual"])))
         if ph in ("INITIAL", "LOAD"):
             all_load_phim.append(pm)
             all_load_p.append(pb)
@@ -310,10 +569,9 @@ def compute_trace_readouts(
             load_p.append(pb)
             load_phim.append(pm)
             load_phid.append(float(r["phi_d"]))
-            load_am_share.append(float(r.get("am_load_share", 0.0)))
-            load_o10.append(float(r.get("o10_nonaff_over_d0", 0.0)))
-            th_val = r["mean_abs_theta_AM_rad"] if "mean_abs_theta_AM_rad" in r else r.get("mean_abs_theta_AM", 0.0)
-            load_theta.append(float(th_val))
+            load_am_share.append(float(r["am_load_share"]))
+            load_o10.append(float(r["o10_nonaff_over_d0"]))
+            load_theta.append(float(r["mean_abs_theta_AM_rad"]))
 
     # Raw-curve first-crossing pressure at Phi_m levels (never mixed with smoothed stopping values!)
     raw_p_at_phi: dict[str, float | None] = {}
@@ -333,33 +591,59 @@ def compute_trace_readouts(
     pm_arr = np.asarray(load_phim, dtype=np.float64)
     pd_arr = np.asarray(load_phid, dtype=np.float64)
 
-    # Native 25-step rolling average (matching driver stopping rule)
+    # Validate time step consistency across LOAD rows (R2-03)
+    dt_step: float | None = None
+    dt_max_abs_err: float | None = None
+    if n_load >= 1:
+        boundary = np.r_[0.0, t_arr]
+        widths = np.diff(boundary)
+        if not np.all(np.isfinite(widths)) or not np.all(widths > 0.0):
+            raise ValueError("Non-positive or non-finite time step in LOAD trace")
+        dt_step = float(widths[0])
+        if expected_dt is not None:
+            exp_t = float(expected_dt) * np.arange(1, n_load + 1, dtype=np.float64)
+            dt_err_w = float(np.max(np.abs(widths - float(expected_dt))))
+            dt_err_t = float(np.max(np.abs(t_arr - exp_t)))
+            dt_max_abs_err = max(dt_err_w, dt_err_t)
+            tol_w = max(1e-14, 1e-9 * float(expected_dt))
+            tol_t = max(1e-14, 1e-9 * float(expected_dt) * n_load)
+            if dt_err_w > tol_w or dt_err_t > tol_t:
+                raise ValueError(
+                    f"Trace dt mismatch vs expected_dt={expected_dt}: "
+                    f"dt_trace={dt_step}, max_width_err={dt_err_w}, max_time_err={dt_err_t}"
+                )
+
+    # Exact pinned-driver 25-step rolling mean & cap-before-target stop replay (R2-02)
+    # Uses sliding_window_view(p_arr, 25).mean(axis=1) (zero cumsum drift, bit-exact with np.mean(p[i-24:i+1])).
     max_native25: float | None = None
-    native25_target_idx: int | None = None
+    driver_stop_kind: str | None = None
+    driver_stop_idx: int | None = None
     native25_aux_idx: int | None = None
+    native25_unc_target_idx: int | None = None
     if n_load >= 25:
-        csum = np.r_[0.0, np.cumsum(p_arr)]
-        roll25 = (csum[25:] - csum[:-25]) / 25.0  # aligned to index 24..n_load-1
+        roll25 = np.lib.stride_tricks.sliding_window_view(p_arr, 25).mean(axis=1)
         max_native25 = float(np.max(roll25))
-        hits_t = np.nonzero(roll25 >= float(p_target_over_E))[0]
-        if len(hits_t) > 0:
-            native25_target_idx = int(hits_t[0] + 24)
-        hits_a = np.nonzero(roll25 >= float(aux_p_over_E))[0]
-        if len(hits_a) > 0:
-            native25_aux_idx = int(hits_a[0] + 24)
+        hits_aux = np.nonzero(roll25 >= float(aux_p_over_E))[0]
+        if len(hits_aux) > 0:
+            native25_aux_idx = int(hits_aux[0] + 24)
+        hits_unc = np.nonzero(roll25 >= float(p_target_over_E))[0]
+        if len(hits_unc) > 0:
+            native25_unc_target_idx = int(hits_unc[0] + 24)
+        # First index hitting either p_target or p_cap, then apply exact s2.check_3b_load_stop (CAP before TARGET)
+        hits_stop = np.nonzero((roll25 >= float(p_cap_over_E)) | (roll25 >= float(p_target_over_E)))[0]
+        if len(hits_stop) > 0:
+            i0 = int(hits_stop[0])
+            driver_stop_idx = i0 + 24
+            driver_stop_kind = s2.check_3b_load_stop(float(roll25[i0]), float(p_target_over_E), float(p_cap_over_E))
 
     # Exact backward fixed physical time-window (window_time = 0.010) step-impulse integral
     w_t = float(window_time)
     max_fixed: float | None = None
     fixed_target_idx: int | None = None
     fixed_aux_idx: int | None = None
-    dt_step: float | None = None
     if n_load >= 1:
         boundary = np.r_[0.0, t_arr]
         widths = np.diff(boundary)
-        if not np.all(widths > 0.0):
-            raise ValueError("Non-positive time step in LOAD trace")
-        dt_step = float(widths[0])
         impulse = np.r_[0.0, np.cumsum(p_arr * widths)]
         valid = t_arr >= w_t - 1e-15
         if np.any(valid):
@@ -373,19 +657,25 @@ def compute_trace_readouts(
             if len(ha) > 0:
                 fixed_aux_idx = int(valid_idx[ha[0]])
 
-    def _pack_hit(idx_hit: int | None, threshold: float, max_val: float | None) -> dict[str, Any]:
-        if idx_hit is None:
+    def _pack_hit(
+        idx_hit: int | None,
+        threshold: float,
+        max_val: float | None,
+        *,
+        status_override: str | None = None,
+    ) -> dict[str, Any]:
+        if idx_hit is None or status_override == "HIT_PRESSURE_CAP":
             return {
-                "status": "NOT_BRACKETED",
+                "status": status_override if status_override is not None else "NOT_BRACKETED",
                 "threshold_p_over_E": float(threshold),
                 "max_achieved_p_over_E": max_val,
-                "load_step": None,
-                "time_code": None,
+                "load_step": int(idx_hit + 1) if (idx_hit is not None and status_override == "HIT_PRESSURE_CAP") else None,
+                "time_code": float(t_arr[idx_hit]) if (idx_hit is not None and status_override == "HIT_PRESSURE_CAP") else None,
                 "phi_m": None,
                 "phi_d": None,
                 "am_load_share": None,
                 "o10_nonaff_over_d0": None,
-                "mean_abs_theta_AM": None,
+                "mean_abs_theta_AM_rad": None,
             }
         return {
             "status": "REACHED",
@@ -397,18 +687,40 @@ def compute_trace_readouts(
             "phi_d": float(pd_arr[idx_hit]),
             "am_load_share": float(load_am_share[idx_hit]),
             "o10_nonaff_over_d0": float(load_o10[idx_hit]),
-            "mean_abs_theta_AM": float(load_theta[idx_hit]),
+            "mean_abs_theta_AM_rad": float(load_theta[idx_hit]),
         }
+
+    # Exact driver stopping record (cap takes precedence over target!)
+    if driver_stop_kind == "TARGET":
+        native25_target_rec = _pack_hit(driver_stop_idx, p_target_over_E, max_native25)
+    elif driver_stop_kind == "CAP":
+        native25_target_rec = _pack_hit(
+            driver_stop_idx, p_target_over_E, max_native25, status_override="HIT_PRESSURE_CAP"
+        )
+    else:
+        native25_target_rec = _pack_hit(None, p_target_over_E, max_native25)
 
     return {
         "n_rows": len(rows),
         "n_load_steps": n_load,
+        "n_unload_steps": n_unload,
         "dt_trace": dt_step,
+        "dt_max_abs_err": dt_max_abs_err,
         "nonfinite_trace_entries": int(nonfinite),
         "max_floor_penetration_trace": float(max_pen),
         "max_abs_momentum_residual_trace": float(max_res),
         "window_time": w_t,
-        "native25_target": _pack_hit(native25_target_idx, p_target_over_E, max_native25),
+        "p_cap_over_E": float(p_cap_over_E),
+        "driver_stop_replay": {
+            "stop_kind": driver_stop_kind,
+            "stop_load_step": int(driver_stop_idx + 1) if driver_stop_idx is not None else None,
+            "phi_m_at_stop": float(pm_arr[driver_stop_idx]) if driver_stop_kind == "TARGET" and driver_stop_idx is not None else None,
+            "phi_d_at_stop": float(pd_arr[driver_stop_idx]) if driver_stop_kind == "TARGET" and driver_stop_idx is not None else None,
+        },
+        "native25_target": native25_target_rec,
+        "native25_threshold_crossing_ignoring_cap": _pack_hit(
+            native25_unc_target_idx, p_target_over_E, max_native25
+        ),
         "native25_aux": _pack_hit(native25_aux_idx, aux_p_over_E, max_native25),
         "fixed_window_target": _pack_hit(fixed_target_idx, p_target_over_E, max_fixed),
         "fixed_window_aux": _pack_hit(fixed_aux_idx, aux_p_over_E, max_fixed),
@@ -418,7 +730,7 @@ def compute_trace_readouts(
 
 
 # ---------------------------------------------------------------------------
-# A-01: Canonical memo_v3_2 §4 detailed interval vs summary formula diagnostic
+# A-01 / R2-01: Canonical memo_v3_2 §4 detailed interval vs summary formula diagnostic
 # ---------------------------------------------------------------------------
 
 def evaluate_k02_af_diagnostic(
@@ -426,23 +738,86 @@ def evaluate_k02_af_diagnostic(
     *,
     delta_lo_by_seed: dict[int, float] | None = None,
     delta_hi_by_seed: dict[int, float] | None = None,
+    required_seeds: tuple[int, ...] = REQUIRED_SEEDS,
+    interval_basis: str = "point_interval",
 ) -> dict[str, Any]:
-    """Evaluate K02 Delta phi = phi_m(F) - phi_m(A) under BOTH canonical memo_v3_2 §4 formulas (A-01).
+    """Evaluate K02 Delta phi = phi_m(F) - phi_m(A) under BOTH canonical memo_v3_2 §4 formulas (A-01, R2-01).
 
-    Strictly labeled DEVELOPMENT_LOAD_SENSITIVITY (never formal A/F grade on 2-grid load-only data).
-    Rejects median-only classification (which misclassifies [0, 0.021, 0.021] as A_INSUFFICIENT!).
-    Flags any discrepancy between §4 detailed interval formula (L453) and §summary mean(|Delta phi|) (L96).
+    Strict invariants:
+      - Strictly labeled DEVELOPMENT_LOAD_SENSITIVITY (formal_grade_allowed=False).
+      - Rejects one-sided interval arguments (must pass BOTH delta_lo_by_seed and delta_hi_by_seed or neither).
+      - Requires ALL required_seeds (101, 202, 303) with finite values before issuing any 3-seed class.
+      - Summary rule enforces BOTH mean(|Delta phi|) <= 0.01 AND full-interval containment in [-0.02, +0.02];
+        point-only rule is reported separately under memo_v32_summary_point_only_class.
     """
-    seeds = sorted(delta_phi_by_seed.keys())
-    if not seeds:
-        return {"diagnostic_only": True, "status": "NO_SEEDS"}
-    d_vals = [float(delta_phi_by_seed[s]) for s in seeds]
-    if delta_lo_by_seed is not None and delta_hi_by_seed is not None:
-        l_vals = [float(delta_lo_by_seed[s]) for s in seeds]
-        u_vals = [float(delta_hi_by_seed[s]) for s in seeds]
-    else:
-        l_vals = list(d_vals)
-        u_vals = list(d_vals)
+    if (delta_lo_by_seed is None) != (delta_hi_by_seed is None):
+        raise ValueError("delta_lo_by_seed and delta_hi_by_seed must either both be provided or both be None")
+
+    present_seeds = sorted(int(s) for s in delta_phi_by_seed.keys())
+    missing_seeds = [int(s) for s in required_seeds if int(s) not in delta_phi_by_seed]
+    if missing_seeds:
+        return {
+            "diagnostic_only": True,
+            "study_scope": STUDY_SCOPE,
+            "formal_grade_allowed": False,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": interval_basis,
+            "required_seeds": list(required_seeds),
+            "seeds": present_seeds,
+            "missing_seeds": missing_seeds,
+            "per_seed_delta_phi": {str(s): float(delta_phi_by_seed[s]) for s in present_seeds},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": None,
+        }
+
+    seeds = [int(s) for s in required_seeds]
+    d_vals: list[float] = []
+    l_vals: list[float] = []
+    u_vals: list[float] = []
+    for s in seeds:
+        dv = delta_phi_by_seed[s]
+        if not _is_real_number(dv):
+            return {
+                "diagnostic_only": True,
+                "study_scope": STUDY_SCOPE,
+                "formal_grade_allowed": False,
+                "status": "INCOMPLETE_NONFINITE",
+                "interval_basis": interval_basis,
+                "seeds": seeds,
+                "memo_v32_detailed_interval_class": "INCOMPLETE_NONFINITE",
+                "memo_v32_summary_abs_class": "INCOMPLETE_NONFINITE",
+                "memo_v32_summary_point_only_class": "INCOMPLETE_NONFINITE",
+                "formulas_agree": None,
+            }
+        dv_f = float(dv)
+        if delta_lo_by_seed is not None and delta_hi_by_seed is not None:
+            if s not in delta_lo_by_seed or s not in delta_hi_by_seed:
+                raise ValueError(f"Missing interval bound for seed {s}")
+            lv = delta_lo_by_seed[s]
+            uv = delta_hi_by_seed[s]
+            if not (_is_real_number(lv) and _is_real_number(uv)):
+                return {
+                    "diagnostic_only": True,
+                    "study_scope": STUDY_SCOPE,
+                    "formal_grade_allowed": False,
+                    "status": "INCOMPLETE_NONFINITE",
+                    "interval_basis": interval_basis,
+                    "seeds": seeds,
+                    "memo_v32_detailed_interval_class": "INCOMPLETE_NONFINITE",
+                    "memo_v32_summary_abs_class": "INCOMPLETE_NONFINITE",
+                    "memo_v32_summary_point_only_class": "INCOMPLETE_NONFINITE",
+                    "formulas_agree": None,
+                }
+            lv_f, uv_f = float(lv), float(uv)
+            if lv_f > uv_f + 1e-15:
+                raise ValueError(f"Inverted interval for seed {s}: L={lv_f} > U={uv_f}")
+        else:
+            lv_f = uv_f = dv_f
+        d_vals.append(dv_f)
+        l_vals.append(lv_f)
+        u_vals.append(uv_f)
 
     mean_d = float(np.mean(d_vals))
     mean_abs_d = float(np.mean([abs(v) for v in d_vals]))
@@ -460,22 +835,34 @@ def evaluate_k02_af_diagnostic(
     else:
         detailed = "INTERMEDIATE"
 
-    # Memo v3.2 L96 summary rule (uses mean(|Delta phi|) <= 0.01 for sufficient)
+    # Memo v3.2 L96 summary rule enforcing full-interval containment in [-0.02, +0.02]
     if mean_l >= 0.02 and all(v >= 0.01 for v in l_vals):
-        summary_rule = "A_INSUFFICIENT"
+        summary_interval = "A_INSUFFICIENT"
     elif mean_u <= -0.02 and all(v <= -0.01 for v in u_vals):
-        summary_rule = "A_OPPOSITE"
-    elif mean_abs_d <= 0.01 and all(abs(v) <= 0.02 for v in d_vals):
-        summary_rule = "A_SUFFICIENT"
+        summary_interval = "A_OPPOSITE"
+    elif mean_abs_d <= 0.01 and all(lv >= -0.02 and uv <= 0.02 for lv, uv in zip(l_vals, u_vals)):
+        summary_interval = "A_SUFFICIENT"
     else:
-        summary_rule = "INTERMEDIATE"
+        summary_interval = "INTERMEDIATE"
+
+    # Point-estimate-only summary rule (recorded explicitly for audit transparency)
+    if mean_l >= 0.02 and all(v >= 0.01 for v in l_vals):
+        summary_point_only = "A_INSUFFICIENT"
+    elif mean_u <= -0.02 and all(v <= -0.01 for v in u_vals):
+        summary_point_only = "A_OPPOSITE"
+    elif mean_abs_d <= 0.01 and all(abs(v) <= 0.02 for v in d_vals):
+        summary_point_only = "A_SUFFICIENT"
+    else:
+        summary_point_only = "INTERMEDIATE"
 
     return {
         "diagnostic_only": True,
         "study_scope": STUDY_SCOPE,
         "formal_grade_allowed": False,
+        "status": "OK_3SEED_DIAGNOSTIC",
+        "interval_basis": interval_basis,
         "seeds": seeds,
-        "per_seed_delta_phi": {str(s): float(delta_phi_by_seed[s]) for s in seeds},
+        "per_seed_delta_phi": {str(s): float(dv) for s, dv in zip(seeds, d_vals)},
         "per_seed_interval_L": {str(s): float(lv) for s, lv in zip(seeds, l_vals)},
         "per_seed_interval_U": {str(s): float(uv) for s, uv in zip(seeds, u_vals)},
         "mean_delta_phi": round(mean_d, 6),
@@ -484,23 +871,25 @@ def evaluate_k02_af_diagnostic(
         "mean_L": round(mean_l, 6),
         "mean_U": round(mean_u, 6),
         "memo_v32_detailed_interval_class": detailed,
-        "memo_v32_summary_abs_class": summary_rule,
-        "formulas_agree": (detailed == summary_rule),
+        "memo_v32_summary_abs_class": summary_interval,
+        "memo_v32_summary_point_only_class": summary_point_only,
+        "formulas_agree": (detailed == summary_interval),
     }
 
 
 # ---------------------------------------------------------------------------
-# A-03: Actual integer-grid 3-point Richardson helper (monotone + p > 0.5 only)
+# A-03 / R2-06: Actual integer-grid 3-point Richardson helper (strict p > 0.5 & CB20 [0.94, 1.00])
 # ---------------------------------------------------------------------------
 
 def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, float, float]) -> dict[str, Any]:
-    """Solve 3-point Richardson extrapolation on actual integer grids (h = 1/grid) (A-03).
+    """Solve 3-point Richardson extrapolation on actual integer grids (h = 1/grid) (A-03, R2-06).
 
     Returns auxiliary extrapolated limit ONLY when:
       - grids strictly increase (g0 < g1 < g2 -> h0 > h1 > h2 > 0),
       - increments dq1 = q1 - q0 and dq2 = q2 - q1 are nonzero with identical sign (monotone),
-      - observed convergence ratio r = (q0 - q1)/(q1 - q2) admits a stable order p > 0.5.
-    Otherwise returns status='N/A' with p_obs=None, q_extrap=None.
+      - observed convergence ratio r = (q0 - q1)/(q1 - q2) admits a STRICTLY stable order p > 0.5
+        (exact p = 0.5 and sub-0.5 return status='N/A_ORDER_LE_0P5', p_obs=None, q_extrap=None).
+    CB20 band check evaluates BOTH lower (0.94) and upper (1.00) bounds!
     """
     g0, g1, g2 = int(grids[0]), int(grids[1]), int(grids[2])
     q0, q1, q2 = float(q_vals[0]), float(q_vals[1]), float(q_vals[2])
@@ -530,11 +919,11 @@ def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, flo
 
     lo_p, hi_p = 0.5, 10.0
     f_lo, f_hi = _f(lo_p), _f(hi_p)
-    if f_lo > 0.0:
-        # Observed ratio is smaller than p=0.5 minimum (sub-0.5 convergence / diverging)
-        return {**base, "status": "N/A_ORDER_LE_0P5", "ratio_obs": ratio_obs, "p_obs": None, "q_extrap": None, "extrap_error_at_finest": None}
+    # R2-06: Strict p > 0.5! Reject p <= 0.5 including exact p == 0.5 (f_lo >= -1e-9).
+    if f_lo >= -1e-9:
+        return {**base, "status": "N/A_ORDER_LE_0P5", "ratio_obs": round(ratio_obs, 6), "p_obs": None, "q_extrap": None, "extrap_error_at_finest": None}
     if f_hi < 0.0:
-        return {**base, "status": "N/A_ORDER_GT_10_UNSTABLE", "ratio_obs": ratio_obs, "p_obs": None, "q_extrap": None, "extrap_error_at_finest": None}
+        return {**base, "status": "N/A_ORDER_GT_10_UNSTABLE", "ratio_obs": round(ratio_obs, 6), "p_obs": None, "q_extrap": None, "extrap_error_at_finest": None}
     for _ in range(80):
         mid = 0.5 * (lo_p + hi_p)
         if _f(mid) <= 0.0:
@@ -542,17 +931,28 @@ def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, flo
         else:
             hi_p = mid
     p_obs = 0.5 * (lo_p + hi_p)
-    # q(h) = q_inf + C * h^p -> q2 - q1 = C * (h2^p - h1^p) -> q_inf = q2 - C * h2^p
+    if p_obs <= 0.5 + 1e-6:
+        return {**base, "status": "N/A_ORDER_LE_0P5", "ratio_obs": round(ratio_obs, 6), "p_obs": None, "q_extrap": None, "extrap_error_at_finest": None}
+
     c_est = (q2 - q1) / (h2 ** p_obs - h1 ** p_obs)
     q_extrap = q2 - c_est * (h2 ** p_obs)
     err_finest = q_extrap - q2
-    cb20_status = None
-    if min(q2, q_extrap) < 0.94 <= max(q2, q_extrap):
+
+    # R2-06: CB20 is [0.94, 1.00]; track BOTH lower crossing and upper (> 1.00) excursion!
+    if q2 > 1.0 or q_extrap > 1.0:
+        if min(q2, q_extrap) < 0.94:
+            cb20_status = "INDETERMINATE_CROSSES_0P94_AND_EXCEEDS_1P00"
+        elif q2 <= 1.0 < q_extrap:
+            cb20_status = "EXTRAP_EXCEEDS_1P00_UPPER_BOUND"
+        else:
+            cb20_status = "EXCEEDS_1P00_UPPER_BOUND"
+    elif min(q2, q_extrap) < 0.94 <= max(q2, q_extrap):
         cb20_status = "INDETERMINATE_CROSSES_0P94"
     elif q2 >= 0.94 and q_extrap >= 0.94:
-        cb20_status = "ABOVE_0P94_BOTH"
+        cb20_status = "IN_CB20_0P94_1P00_BOTH"
     else:
         cb20_status = "BELOW_0P94_BOTH"
+
     return {
         **base,
         "status": "OK_AUXILIARY_EXTRAPOLATION",
@@ -560,12 +960,12 @@ def compute_richardson_3pt(grids: tuple[int, int, int], q_vals: tuple[float, flo
         "p_obs": round(p_obs, 6),
         "q_extrap": round(q_extrap, 6),
         "extrap_error_at_finest": round(err_finest, 6),
-        "cb20_0p94_band_check": cb20_status,
+        "cb20_0p94_1p00_band_check": cb20_status,
     }
 
 
 # ---------------------------------------------------------------------------
-# X-01: Per-arm verification, staging, crash recovery, and resume
+# X-01 / R2-02 / R2-03 / R2-05: Per-arm verification, staging, preservation, resume
 # ---------------------------------------------------------------------------
 
 def _classify_arm_outcome(res: dict[str, Any]) -> tuple[bool, str]:
@@ -573,7 +973,7 @@ def _classify_arm_outcome(res: dict[str, Any]) -> tuple[bool, str]:
     status = res.get("status")
     hit_cap = bool(res.get("hit_cap", False))
     phi_m = res.get("phi_m_at_target")
-    phi_valid = (phi_m is not None) and (not isinstance(phi_m, bool)) and math.isfinite(float(phi_m))
+    phi_valid = _is_real_number(phi_m)
     if status == "COMPLETE" and (not hit_cap) and phi_valid:
         return True, "TARGET_REACHED"
     if status == "COMPLETE" and hit_cap:
@@ -583,13 +983,69 @@ def _classify_arm_outcome(res: dict[str, Any]) -> tuple[bool, str]:
     return False, str(status or "INCOMPLETE")
 
 
+def _verify_result_vs_trace_stop(
+    res: dict[str, Any],
+    readouts: dict[str, Any],
+    *,
+    do_unload: bool,
+    max_steps_override: int | None,
+) -> bool:
+    """R2-02: Verify result.json stop outcome & target Phi match exact driver-replayed trace.csv stop."""
+    steps_done = res.get("steps_done")
+    if not _is_strict_int(steps_done) or steps_done <= 0:
+        return False
+    if do_unload:
+        if readouts["n_load_steps"] + readouts["n_unload_steps"] != steps_done:
+            return False
+    else:
+        if readouts["n_unload_steps"] != 0 or readouts["n_load_steps"] != steps_done:
+            return False
+
+    replay = readouts["driver_stop_replay"]
+    stop_kind = replay["stop_kind"]
+    stop_step = replay["stop_load_step"]
+    hit_cap = res.get("hit_cap")
+    if not isinstance(hit_cap, bool):
+        return False
+    phi_m_res = res.get("phi_m_at_target")
+    phi_d_res = res.get("phi_d_at_target")
+
+    # When max_steps_override is used, driver skips check_3b_load_stop -> must be hit_cap=False and phi=None
+    if max_steps_override is not None:
+        return (hit_cap is False) and (phi_m_res is None) and (phi_d_res is None) and (steps_done <= int(max_steps_override))
+
+    if stop_kind == "CAP":
+        if not (hit_cap is True and phi_m_res is None and phi_d_res is None):
+            return False
+        if readouts["n_load_steps"] != stop_step:
+            return False
+        return True
+
+    if stop_kind == "TARGET":
+        if hit_cap is not False:
+            return False
+        if not (_is_real_number(phi_m_res) and _is_real_number(phi_d_res)):
+            return False
+        if not math.isclose(float(phi_m_res), float(replay["phi_m_at_stop"]), rel_tol=1e-12, abs_tol=1e-12):
+            return False
+        if not math.isclose(float(phi_d_res), float(replay["phi_d_at_stop"]), rel_tol=1e-12, abs_tol=1e-12):
+            return False
+        if readouts["n_load_steps"] != stop_step:
+            return False
+        return True
+
+    # Neither CAP nor TARGET was reached in trace.csv!
+    # Result MUST report hit_cap=False and phi_m_at_target=None, phi_d_at_target=None!
+    return (hit_cap is False) and (phi_m_res is None) and (phi_d_res is None)
+
+
 def _try_load_verified_arm(
     arm_dir: Path,
     contract: dict[str, Any],
     *,
     expected_max_steps_override: int | None = None,
 ) -> dict[str, Any] | None:
-    """Verify arm directory against spec_sha256, file hashes, trace integrity, and driver invariants (X-01)."""
+    """Verify arm dir against spec_sha256, file hashes, packing/grid/dt/limit_s, trace & driver stop (X-01, R2-02, R2-03)."""
     res_p = arm_dir / "result.json"
     rcpt_p = arm_dir / "receipt.json"
     trace_p = arm_dir / "trace.csv"
@@ -610,7 +1066,7 @@ def _try_load_verified_arm(
         r_sha = hashlib.sha256(res_bytes).hexdigest()
         rc_sha = hashlib.sha256(rcpt_bytes).hexdigest()
 
-        # Check all core flags, completion status, spec_sha256, and artifact hashes
+        # Check core flags, completion status, spec_sha256, limit_s, and artifact hashes
         if not (
             res.get("label") == LABEL
             and res.get("status") == "COMPLETE"
@@ -632,51 +1088,70 @@ def _try_load_verified_arm(
             and meta.get("result_sha256") == r_sha
             and meta.get("receipt_sha256") == rc_sha
             and meta.get("file_complete") is True
+            and _is_real_number(meta.get("limit_s"))
+            and math.isclose(float(meta["limit_s"]), contract["limit_s"], rel_tol=0.0, abs_tol=1e-12)
             and meta.get("max_steps_override") == expected_max_steps_override
             and not isinstance(meta.get("max_steps_override"), bool)
         ):
             return None
 
-        # Verify run parameters in driver result.json match requested contract
+        # Verify ALL run & initial physics parameters in driver result.json match contract (R2-03)
         if not (
             res.get("contact") == contract["contact"]
-            and res.get("cells_min_d") == contract["cells_min_d"]
-            and res.get("seed") == contract["seed"]
-            and res.get("n_disks") == contract["n_disks"]
+            and _is_strict_int(res.get("cells_min_d")) and res.get("cells_min_d") == contract["cells_min_d"]
+            and _is_strict_int(res.get("seed")) and res.get("seed") == contract["seed"]
+            and _is_strict_int(res.get("n_disks")) and res.get("n_disks") == contract["n_disks"]
+            and _is_strict_int(res.get("grid")) and res.get("grid") == contract["grid"]
+            and _is_strict_int(res.get("n_se_disks")) and res.get("n_se_disks") == contract["n_se_disks"]
+            and _is_strict_int(res.get("n_am_disks")) and res.get("n_am_disks") == contract["n_am_disks"]
+            and res.get("pack_sha256") == contract["pack_sha256"]
             and res.get("do_unload") is contract["do_unload"]
-            and math.isclose(float(res.get("kappa_target", -1.0)), contract["kappa_target"], abs_tol=1e-12)
-            and math.isclose(float(res.get("mu", -1.0)), contract["mu"], abs_tol=1e-12)
-            and math.isclose(float(res.get("p_target_over_E", -1.0)), contract["p_target_over_E"], abs_tol=1e-12)
+            and _is_real_number(res.get("kappa_target")) and math.isclose(float(res["kappa_target"]), contract["kappa_target"], abs_tol=1e-12)
+            and _is_real_number(res.get("kappa_actual")) and math.isclose(float(res["kappa_actual"]), contract["kappa_actual"], rel_tol=1e-12, abs_tol=1e-12)
+            and _is_real_number(res.get("phi0")) and math.isclose(float(res["phi0"]), contract["phi0"], rel_tol=1e-12, abs_tol=1e-12)
+            and _is_real_number(res.get("mu")) and math.isclose(float(res["mu"]), contract["mu"], abs_tol=1e-12)
+            and _is_real_number(res.get("p_target_over_E")) and math.isclose(float(res["p_target_over_E"]), contract["p_target_over_E"], abs_tol=1e-12)
+            and _is_real_number(res.get("dt")) and math.isclose(float(res["dt"]), contract["dt"], rel_tol=1e-12, abs_tol=1e-15)
+            and _is_real_number(res.get("v_wall")) and math.isclose(float(res["v_wall"]), contract["v_wall"], rel_tol=1e-12, abs_tol=1e-15)
         ):
             return None
 
         steps_done = res.get("steps_done")
-        if isinstance(steps_done, bool) or not isinstance(steps_done, int) or steps_done <= 0:
+        if not _is_strict_int(steps_done) or steps_done <= 0:
             return None
         if rcpt.get("rows") != steps_done + 1:
             return None
 
-        # Re-verify trace contiguity, finiteness, and readouts independently
+        # Independently verify trace columns, contiguity, finiteness, dt, and exact driver stop (R2-02, R2-03, R2-07)
         readouts = compute_trace_readouts(
             trace_bytes,
             p_target_over_E=contract["p_target_over_E"],
             aux_p_over_E=contract["aux_p_over_E"],
+            p_cap_over_E=contract["p_cap_over_E"],
             window_time=contract["fixed_window_time"],
+            expected_dt=contract["dt"],
         )
         if readouts["n_rows"] != steps_done + 1 or readouts["nonfinite_trace_entries"] != 0:
+            return None
+
+        if not _verify_result_vs_trace_stop(
+            res, readouts, do_unload=contract["do_unload"], max_steps_override=expected_max_steps_override
+        ):
             return None
 
         target_reached, disp = _classify_arm_outcome(res)
         if meta.get("target_reached") is not target_reached or meta.get("outcome_disposition") != disp:
             return None
 
-        # Return unified verified record (non-mutating)
+        u4_status = "NOT_MEASURED_LOAD_ONLY" if not contract["do_unload"] else ("PASS" if res.get("u4_pass") else "FAIL")
         return {
             "arm_id": contract["arm_id"],
             "spec_sha256": contract["spec_sha256"],
             "file_complete": True,
             "target_reached": target_reached,
             "outcome_disposition": disp,
+            "u4_status": u4_status,
+            "u4_driver_raw_history": res.get("u4_pass"),
             "driver_result": res,
             "readouts": readouts,
             "hashes": {
@@ -690,8 +1165,15 @@ def _try_load_verified_arm(
         return None
 
 
+def _staging_owner_pid(path: Path) -> int | None:
+    m = _STAGING_PID_RE.search(path.name)
+    if m is None:
+        return None
+    return int(m.group(1))
+
+
 def _recover_interrupted_publish(out: Path, contract: dict[str, Any]) -> None:
-    """Recover from crash BEFORE or BETWEEN publish renames and clean up orphan .staging/.stale dirs (X-01)."""
+    """Recover from crash BEFORE or BETWEEN publish renames while protecting live-PID staging dirs (X-01, R2-05)."""
     parent = out.parent
     if not parent.is_dir():
         return
@@ -705,6 +1187,14 @@ def _recover_interrupted_publish(out: Path, contract: dict[str, Any]) -> None:
         key=lambda p: p.stat().st_mtime_ns,
         reverse=True,
     )
+    # R2-05: Refuse to touch or delete any staging/stale dir owned by another LIVE process!
+    for d in staging_dirs + stale_dirs:
+        owner_pid = _staging_owner_pid(d)
+        if owner_pid is not None and owner_pid != os.getpid() and _is_pid_alive(owner_pid):
+            raise RuntimeError(
+                f"Concurrent active writer (pid={owner_pid}) owns staging directory {d}; refusing recovery/cleanup"
+            )
+
     out_valid = out.exists() and (_try_load_verified_arm(out, contract) is not None)
     if not out_valid:
         for cand in staging_dirs + stale_dirs:
@@ -716,6 +1206,16 @@ def _recover_interrupted_publish(out: Path, contract: dict[str, Any]) -> None:
             shutil.rmtree(orphan, ignore_errors=True)
 
 
+def _preserve_incomplete_staging(stage_dir: Path, out_root: Path, name: str, status: str) -> Path:
+    """Preserve non-COMPLETE / TIME_LIMIT arm artifacts under _incomplete/ instead of deleting them (R2-05)."""
+    inc_root = Path(out_root) / "_incomplete"
+    inc_root.mkdir(parents=True, exist_ok=True)
+    safe_status = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(status or "INCOMPLETE"))
+    dst = inc_root / f"{name}.{safe_status}.{os.getpid()}.{time.time_ns()}"
+    os.rename(stage_dir, dst)
+    return dst
+
+
 def run_one_arm_staged(
     contract: dict[str, Any],
     out_root: Path,
@@ -723,96 +1223,116 @@ def run_one_arm_staged(
     engine: Any = None,
     max_steps_override: int | None = None,
 ) -> tuple[str, dict[str, Any]]:
-    """Run or safely reuse one Step A-2C arm via staging -> self-verify -> atomic publish (X-01)."""
+    """Run or safely reuse one Step A-2C arm via single-writer lock -> staging -> self-verify -> atomic publish (X-01, R2-05)."""
     name = contract["arm_id"]
-    out = Path(out_root) / name
+    out_root = Path(out_root)
+    out = out_root / name
     out.parent.mkdir(parents=True, exist_ok=True)
-    _recover_interrupted_publish(out, contract)
-    if max_steps_override is None:
-        verified = _try_load_verified_arm(out, contract)
-        if verified is not None:
-            dr = verified["driver_result"]
+
+    with _ExclusiveFileLock(out_root / f".{name}.lock", owner_label=name):
+        _recover_interrupted_publish(out, contract)
+        if max_steps_override is None:
+            verified = _try_load_verified_arm(out, contract)
+            if verified is not None:
+                dr = verified["driver_result"]
+                print(
+                    f"[SKIP-CKPT] {name}: disp={verified['outcome_disposition']} "
+                    f"phi_m={dr.get('phi_m_at_target')} phi_d={dr.get('phi_d_at_target')}",
+                    flush=True,
+                )
+                return name, verified
+
+        stage_dir = out.parent / f".{out.name}.staging.{os.getpid()}.{time.time_ns()}"
+        stage_dir.parent.mkdir(parents=True, exist_ok=True)
+        preserved_incomplete: Path | None = None
+        try:
+            eng = engine if engine is not None else s2.load_engine(ROOT)
+            r = s2.run_3b_arm(
+                eng,
+                kappa_target=contract["kappa_target"],
+                contact=contract["contact"],
+                mu=contract["mu"],
+                cells_min_d=contract["cells_min_d"],
+                n_disks=contract["n_disks"],
+                seed=contract["seed"],
+                out=stage_dir,
+                do_unload=contract["do_unload"],
+                kind="RUN",
+                limit_s=contract["limit_s"],
+                max_steps_override=max_steps_override,
+            )
+            trace_bytes = (stage_dir / "trace.csv").read_bytes()
+            res_bytes = (stage_dir / "result.json").read_bytes()
+            rcpt_bytes = (stage_dir / "receipt.json").read_bytes()
+            readouts = compute_trace_readouts(
+                trace_bytes,
+                p_target_over_E=contract["p_target_over_E"],
+                aux_p_over_E=contract["aux_p_over_E"],
+                p_cap_over_E=contract["p_cap_over_E"],
+                window_time=contract["fixed_window_time"],
+                expected_dt=contract["dt"],
+            )
+            target_reached, disp = _classify_arm_outcome(r)
+            is_complete = (r.get("status") == "COMPLETE") and (readouts["nonfinite_trace_entries"] == 0)
+            arm_meta = {
+                "label": LABEL,
+                "study_scope": STUDY_SCOPE,
+                "physics_result": False,
+                "slim_3b_n64": True,
+                "full_memo32_stage3_complete": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "registration": REGISTRATION,
+                "arm_id": name,
+                "spec_sha256": contract["spec_sha256"],
+                "limit_s": contract["limit_s"],
+                "max_steps_override": max_steps_override,
+                "file_complete": is_complete,
+                "target_reached": target_reached,
+                "outcome_disposition": disp,
+                "u4_status": "NOT_MEASURED_LOAD_ONLY" if not contract["do_unload"] else ("PASS" if r.get("u4_pass") else "FAIL"),
+                "u4_driver_raw_history": r.get("u4_pass"),
+                "h_sep_status": "NOT_MEASURED_LOAD_ONLY" if not contract["do_unload"] else "MEASURED",
+                "springback_status": "NOT_MEASURED_LOAD_ONLY" if not contract["do_unload"] else "MEASURED",
+                "trace_sha256": hashlib.sha256(trace_bytes).hexdigest(),
+                "result_sha256": hashlib.sha256(res_bytes).hexdigest(),
+                "receipt_sha256": hashlib.sha256(rcpt_bytes).hexdigest(),
+                "readouts": readouts,
+                "max_rss_mb": _max_rss_mb(),
+                "env": _env_snapshot(),
+                "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            }
+            _atomic_write_json(stage_dir / "arm_meta.json", arm_meta)
+
+            # R2-05: Preserve TIME_LIMIT / non-COMPLETE artifacts intact under _incomplete/!
+            if r.get("status") != "COMPLETE":
+                preserved_incomplete = _preserve_incomplete_staging(stage_dir, out_root, name, str(r.get("status")))
+                raise RuntimeError(
+                    f"Arm {name} ended with non-COMPLETE status={r.get('status')}; "
+                    f"raw artifacts preserved at {preserved_incomplete}"
+                )
+
+            verified_staged = _try_load_verified_arm(
+                stage_dir, contract, expected_max_steps_override=max_steps_override
+            )
+            if verified_staged is None:
+                preserved_incomplete = _preserve_incomplete_staging(stage_dir, out_root, name, "VERIFY_FAILED")
+                raise RuntimeError(
+                    f"Staged output failed self-verification for {name} (status={r.get('status')}); "
+                    f"preserved at {preserved_incomplete}"
+                )
+            _publish_staged_dir(stage_dir, out)
             print(
-                f"[SKIP-CKPT] {name}: disp={verified['outcome_disposition']} "
-                f"phi_m={dr.get('phi_m_at_target')} phi_d={dr.get('phi_d_at_target')}",
+                f"[DONE] {name}: disp={disp} steps={r['steps_done']} "
+                f"phi_m={r['phi_m_at_target']} phi_d={r['phi_d_at_target']} "
+                f"fixed010={readouts['fixed_window_target']['status']} wall={r['elapsed_s']:.1f}s",
                 flush=True,
             )
-            return name, verified
-
-    stage_dir = out.parent / f".{out.name}.staging.{os.getpid()}.{time.time_ns()}"
-    stage_dir.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        eng = engine if engine is not None else s2.load_engine(ROOT)
-        r = s2.run_3b_arm(
-            eng,
-            kappa_target=contract["kappa_target"],
-            contact=contract["contact"],
-            mu=contract["mu"],
-            cells_min_d=contract["cells_min_d"],
-            n_disks=contract["n_disks"],
-            seed=contract["seed"],
-            out=stage_dir,
-            do_unload=contract["do_unload"],
-            kind="RUN",
-            limit_s=contract["limit_s"],
-            max_steps_override=max_steps_override,
-        )
-        trace_bytes = (stage_dir / "trace.csv").read_bytes()
-        res_bytes = (stage_dir / "result.json").read_bytes()
-        rcpt_bytes = (stage_dir / "receipt.json").read_bytes()
-        readouts = compute_trace_readouts(
-            trace_bytes,
-            p_target_over_E=contract["p_target_over_E"],
-            aux_p_over_E=contract["aux_p_over_E"],
-            window_time=contract["fixed_window_time"],
-        )
-        target_reached, disp = _classify_arm_outcome(r)
-        arm_meta = {
-            "label": LABEL,
-            "study_scope": STUDY_SCOPE,
-            "physics_result": False,
-            "slim_3b_n64": True,
-            "full_memo32_stage3_complete": False,
-            "stage3_go": False,
-            "three_dimensional_go": False,
-            "registration": REGISTRATION,
-            "arm_id": name,
-            "spec_sha256": contract["spec_sha256"],
-            "max_steps_override": max_steps_override,
-            "file_complete": (r.get("status") == "COMPLETE" and readouts["nonfinite_trace_entries"] == 0),
-            "target_reached": target_reached,
-            "outcome_disposition": disp,
-            "trace_sha256": hashlib.sha256(trace_bytes).hexdigest(),
-            "result_sha256": hashlib.sha256(res_bytes).hexdigest(),
-            "receipt_sha256": hashlib.sha256(rcpt_bytes).hexdigest(),
-            "readouts": readouts,
-            "max_rss_mb": _max_rss_mb(),
-            "env": {
-                "python": platform.python_version(),
-                "numpy": np.__version__,
-                "OMP_NUM_THREADS": os.environ.get("OMP_NUM_THREADS"),
-                "OPENBLAS_NUM_THREADS": os.environ.get("OPENBLAS_NUM_THREADS"),
-                "MKL_NUM_THREADS": os.environ.get("MKL_NUM_THREADS"),
-            },
-            "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        }
-        _atomic_write_json(stage_dir / "arm_meta.json", arm_meta)
-        verified_staged = _try_load_verified_arm(
-            stage_dir, contract, expected_max_steps_override=max_steps_override
-        )
-        if verified_staged is None:
-            raise RuntimeError(f"Staged output failed self-verification for {name} (status={r.get('status')})")
-        _publish_staged_dir(stage_dir, out)
-        print(
-            f"[DONE] {name}: disp={disp} steps={r['steps_done']} "
-            f"phi_m={r['phi_m_at_target']} phi_d={r['phi_d_at_target']} "
-            f"fixed010={readouts['fixed_window_target']['status']} wall={r['elapsed_s']:.1f}s",
-            flush=True,
-        )
-        return name, verified_staged
-    except Exception:
-        shutil.rmtree(stage_dir, ignore_errors=True)
-        raise
+            return name, verified_staged
+        except Exception:
+            if preserved_incomplete is None and stage_dir.exists():
+                shutil.rmtree(stage_dir, ignore_errors=True)
+            raise
 
 
 def _worker_entry(args_tuple: tuple[dict[str, Any], str]) -> tuple[str, dict[str, Any]]:
@@ -820,8 +1340,13 @@ def _worker_entry(args_tuple: tuple[dict[str, Any], str]) -> tuple[str, dict[str
     return run_one_arm_staged(contract, Path(out_root_str))
 
 
+# ---------------------------------------------------------------------------
+# R2-04: Strict finite 100-step crosscheck gate
+# ---------------------------------------------------------------------------
+
 def run_crosscheck_100(eng: Any, out_root: Path) -> dict[str, Any]:
-    """Run mandatory 100-step cross-machine parity gate via atomic staging (repeatable cleanly twice, X-01)."""
+    """Run mandatory 100-step cross-machine parity gate via atomic staging (strictly finite checks, R2-04)."""
+    out_root = Path(out_root)
     xc_dir = out_root / "_crosscheck_K02_F00_100"
     stage_dir = out_root / f"._crosscheck_K02_F00_100.staging.{os.getpid()}.{time.time_ns()}"
     stage_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -841,25 +1366,449 @@ def run_crosscheck_100(eng: Any, out_root: Path) -> dict[str, Any]:
         )
         with (stage_dir / "trace.csv").open("r", encoding="ascii", newline="") as f:
             rows = list(csv.DictReader(f))
+        if len(rows) != 101:
+            raise RuntimeError(f"Crosscheck expected 101 rows (steps 0..100), got {len(rows)}")
+        for idx_r, row in enumerate(rows):
+            if int(row["step"]) != idx_r:
+                raise RuntimeError(f"Crosscheck non-contiguous step at row {idx_r}: got {row['step']}")
         last = rows[-1]
-        if int(last["step"]) != 100:
-            raise RuntimeError(f"Crosscheck expected step 100, got {last['step']}")
-        diffs = {
-            "d_phi_m": abs(float(last["phi_m"]) - REF_S100["phi_m"]),
-            "d_phi_d": abs(float(last["phi_d"]) - REF_S100["phi_d"]),
-            "d_p_bot_over_E": abs(float(last["p_bot_over_E"]) - REF_S100["p_bot_over_E"]),
-            "d_o10": abs(float(last["o10_nonaff_over_d0"]) - REF_S100["o10_nonaff_over_d0"]),
+        vals = {
+            "phi_m": float(last["phi_m"]),
+            "phi_d": float(last["phi_d"]),
+            "p_bot_over_E": float(last["p_bot_over_E"]),
+            "o10_nonaff_over_d0": float(last["o10_nonaff_over_d0"]),
         }
-        ok = max(diffs.values()) <= 1e-12
+        # R2-04: Explicit finiteness check on EVERY value and EVERY diff (NEVER max() over NaN!)
+        nonfinite_keys = [k for k, v in vals.items() if not math.isfinite(v)]
+        diffs = {
+            "d_phi_m": abs(vals["phi_m"] - REF_S100["phi_m"]),
+            "d_phi_d": abs(vals["phi_d"] - REF_S100["phi_d"]),
+            "d_p_bot_over_E": abs(vals["p_bot_over_E"] - REF_S100["p_bot_over_E"]),
+            "d_o10": abs(vals["o10_nonaff_over_d0"] - REF_S100["o10_nonaff_over_d0"]),
+        }
+        ok = (
+            len(nonfinite_keys) == 0
+            and all(math.isfinite(d) and (d <= 1e-12) for d in diffs.values())
+        )
         print(f"[CROSSCHECK_100] ok={ok} diffs={diffs}", flush=True)
         if not ok:
-            raise RuntimeError(f"Cross-machine 100-step parity failed: {diffs}")
+            raise RuntimeError(
+                f"Cross-machine 100-step parity failed (nonfinite={nonfinite_keys}, diffs={diffs})"
+            )
         _publish_staged_dir(stage_dir, xc_dir)
         return {"crosscheck_ok": True, "diffs": diffs}
     except Exception:
         shutil.rmtree(stage_dir, ignore_errors=True)
         raise
 
+
+# ---------------------------------------------------------------------------
+# R2-01: Verified archived baseline loader & full K02/K10 summary analysis
+# ---------------------------------------------------------------------------
+
+def _canonical_arm_key(kappa_target: float, contact: str, mu: float, cells: int, seed: int) -> str:
+    k_tag = "K10" if float(kappa_target) >= 0.99 else "K02"
+    if str(contact) == "S":
+        c_tag = "S"
+    else:
+        mu_tag = "05" if float(mu) >= 0.25 else "00"
+        c_tag = f"{contact}{mu_tag}"
+    return f"{k_tag}_{c_tag}_g{int(cells)}_s{int(seed)}"
+
+
+def _verify_archived_3b_arm_bytes(
+    *,
+    arm_label: str,
+    res_bytes: bytes,
+    rcpt_bytes: bytes,
+    trace_bytes: bytes,
+    source_desc: str,
+    root: Path = ROOT,
+) -> dict[str, Any] | None:
+    """Independently verify one archived Step A-2 / rem6 / Step A-2B 3b arm from bytes (R2-01)."""
+    res = json.loads(res_bytes.decode("utf-8"))
+    rcpt = json.loads(rcpt_bytes.decode("utf-8"))
+    if not (isinstance(res, dict) and isinstance(rcpt, dict)):
+        return None
+    if res.get("registration") != "planA_step2_3b":
+        return None
+    if res.get("schedule_kind") != "RUN" or arm_label.startswith("_"):
+        return None
+    if res.get("label") != LABEL:
+        return None
+    if ("physics_result" in res) and (res.get("physics_result") is not False):
+        return None
+    if res.get("full_memo32_stage3_complete") is not False:
+        return None
+    if res.get("stage3_go") is not False or res.get("three_dimensional_go") is not False:
+        return None
+    if res.get("status") != "COMPLETE":
+        return None
+
+    t_sha = hashlib.sha256(trace_bytes).hexdigest()
+    r_sha = hashlib.sha256(res_bytes).hexdigest()
+    rc_sha = hashlib.sha256(rcpt_bytes).hexdigest()
+    if res.get("trace_sha256") != t_sha or rcpt.get("trace_sha256") != t_sha or rcpt.get("result_sha256") != r_sha:
+        return None
+
+    kappa = float(res["kappa_target"])
+    contact = str(res["contact"])
+    mu = float(res["mu"])
+    cells = int(res["cells_min_d"])
+    seed = int(res["seed"])
+    n_disks = int(res["n_disks"])
+    do_unload = bool(res.get("do_unload", False))
+    if n_disks != 64:
+        return None
+
+    phys = expected_arm_physics_params(kappa, cells, seed, n_disks=n_disks, root=root)
+    if not (
+        res.get("pack_sha256") == phys["pack_sha256"]
+        and _is_strict_int(res.get("grid")) and res.get("grid") == phys["grid"]
+        and _is_real_number(res.get("dt")) and math.isclose(float(res["dt"]), phys["dt"], rel_tol=1e-12, abs_tol=1e-15)
+        and _is_real_number(res.get("v_wall")) and math.isclose(float(res["v_wall"]), phys["v_wall"], rel_tol=1e-12, abs_tol=1e-15)
+    ):
+        raise RuntimeError(f"Baseline arm {arm_label} failed physics param verification vs pinned generator")
+
+    p_target = 0.25 if kappa >= 0.99 else 0.40
+    aux_p = 0.24 if kappa >= 0.99 else 0.38
+    readouts = compute_trace_readouts(
+        trace_bytes,
+        p_target_over_E=p_target,
+        aux_p_over_E=aux_p,
+        p_cap_over_E=P_CAP_OVER_E,
+        window_time=FIXED_WINDOW_TIME,
+        expected_dt=phys["dt"],
+    )
+    steps_done = res.get("steps_done")
+    if (
+        not _is_strict_int(steps_done)
+        or rcpt.get("rows") != steps_done + 1
+        or readouts["n_rows"] != steps_done + 1
+        or readouts["nonfinite_trace_entries"] != 0
+    ):
+        raise RuntimeError(f"Baseline arm {arm_label} failed trace row/finiteness verification")
+    if not _verify_result_vs_trace_stop(res, readouts, do_unload=do_unload, max_steps_override=None):
+        raise RuntimeError(f"Baseline arm {arm_label} result.json contradicts trace.csv driver stop")
+
+    target_reached, disp = _classify_arm_outcome(res)
+    canon_key = _canonical_arm_key(kappa, contact, mu, cells, seed)
+    return {
+        "arm_id": canon_key,
+        "source_arm_label": arm_label,
+        "source": source_desc,
+        "file_complete": True,
+        "target_reached": target_reached,
+        "outcome_disposition": disp,
+        "u4_status": "NOT_MEASURED_LOAD_ONLY" if not do_unload else ("PASS" if res.get("u4_pass") else "FAIL"),
+        "u4_driver_raw_history": res.get("u4_pass"),
+        "driver_result": res,
+        "readouts": readouts,
+        "hashes": {
+            "trace_sha256": t_sha,
+            "result_sha256": r_sha,
+            "receipt_sha256": rc_sha,
+        },
+    }
+
+
+def load_baseline_arms_from_sources(
+    sources: list[Path],
+    *,
+    root: Path = ROOT,
+) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    """Load and cryptographically verify archived Step A-2 / rem6 / Step A-2B 3b arms from dirs or .tar.gz archives (R2-01)."""
+    arms: dict[str, dict[str, Any]] = {}
+    source_records: list[dict[str, Any]] = []
+
+    for src in sources:
+        src = Path(src)
+        if not src.exists():
+            raise FileNotFoundError(f"Baseline source not found: {src}")
+        loaded_from_src: list[str] = []
+        if src.is_file() and (src.name.endswith(".tar.gz") or src.name.endswith(".tgz")):
+            arc_sha = hashlib.sha256(src.read_bytes()).hexdigest()
+            with tarfile.open(src, "r:gz") as tf:
+                members = {m.name.lstrip("./"): m for m in tf.getmembers() if m.isfile()}
+                res_names = sorted(n for n in members if n.endswith("/result.json") or n == "result.json")
+                for rname in res_names:
+                    prefix = rname.rsplit("/", 1)[0] if "/" in rname else ""
+                    rcname = f"{prefix}/receipt.json" if prefix else "receipt.json"
+                    tname = f"{prefix}/trace.csv" if prefix else "trace.csv"
+                    if rcname not in members or tname not in members:
+                        continue
+                    arm_lbl = prefix.rsplit("/", 1)[-1] if prefix else src.stem
+                    rb = tf.extractfile(members[rname]).read()  # type: ignore[union-attr]
+                    rcb = tf.extractfile(members[rcname]).read()  # type: ignore[union-attr]
+                    tb = tf.extractfile(members[tname]).read()  # type: ignore[union-attr]
+                    rec = _verify_archived_3b_arm_bytes(
+                        arm_label=arm_lbl, res_bytes=rb, rcpt_bytes=rcb, trace_bytes=tb,
+                        source_desc=f"{src.name}:{prefix}", root=root,
+                    )
+                    if rec is not None:
+                        arms[rec["arm_id"]] = rec
+                        loaded_from_src.append(rec["arm_id"])
+            source_records.append(
+                {"path_name": src.name, "kind": "tar.gz", "sha256": arc_sha, "n_arms_verified": len(loaded_from_src), "arms": sorted(loaded_from_src)}
+            )
+        elif src.is_dir():
+            for res_p in sorted(src.rglob("result.json")):
+                arm_dir = res_p.parent
+                rc_p = arm_dir / "receipt.json"
+                tr_p = arm_dir / "trace.csv"
+                if not (rc_p.is_file() and tr_p.is_file()):
+                    continue
+                rec = _verify_archived_3b_arm_bytes(
+                    arm_label=arm_dir.name,
+                    res_bytes=res_p.read_bytes(),
+                    rcpt_bytes=rc_p.read_bytes(),
+                    trace_bytes=tr_p.read_bytes(),
+                    source_desc=f"{src.name}/{arm_dir.name}",
+                    root=root,
+                )
+                if rec is not None:
+                    arms[rec["arm_id"]] = rec
+                    loaded_from_src.append(rec["arm_id"])
+            source_records.append(
+                {"path_name": src.name, "kind": "dir", "n_arms_verified": len(loaded_from_src), "arms": sorted(loaded_from_src)}
+            )
+        else:
+            raise ValueError(f"Unsupported baseline source (expected dir or .tar.gz): {src}")
+
+    return arms, source_records
+
+
+def _extract_arm_readout_value(rec: dict[str, Any] | None, readout_key: str, field: str) -> float | None:
+    if rec is None:
+        return None
+    rd = rec.get("readouts", {})
+    sub = rd.get(readout_key)
+    if not isinstance(sub, dict) or sub.get("status") != "REACHED":
+        return None
+    val = sub.get(field)
+    return float(val) if _is_real_number(val) else None
+
+
+def build_stepA2c_analysis(
+    new_results: dict[str, dict[str, Any]],
+    baseline_arms: dict[str, dict[str, Any]] | None = None,
+    baseline_sources: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Assemble full K02 3-seed diagnostics and K10 9-series Richardson / ordering / pressure-ratio tables (R2-01)."""
+    combined: dict[str, dict[str, Any]] = {}
+    if baseline_arms:
+        for k, v in baseline_arms.items():
+            dr = v.get("driver_result", {})
+            ck = _canonical_arm_key(dr["kappa_target"], dr["contact"], dr["mu"], dr["cells_min_d"], dr["seed"])
+            combined[ck] = v
+    for k, v in new_results.items():
+        dr = v.get("driver_result", {})
+        ck = _canonical_arm_key(dr["kappa_target"], dr["contact"], dr["mu"], dr["cells_min_d"], dr["seed"])
+        combined[ck] = v
+
+    # ---- K02 3-seed development load-sensitivity analysis (A-01 / R2-01) ----
+    k02_analysis: dict[str, Any] = {
+        "study_scope": STUDY_SCOPE,
+        "formal_grade_allowed": False,
+        "unload_u4_springback_note": "NOT_MEASURED_LOAD_ONLY_FOR_NEW_19_ARMS",
+    }
+    for mu_tag, mu_val in (("mu05", 0.5), ("mu00", 0.0)):
+        per_readout_g16: dict[str, Any] = {}
+        per_readout_2grid: dict[str, Any] = {}
+        for rk in ("native25_target", "fixed_window_aux", "fixed_window_target"):
+            # Single-grid g16 3-seed delta phi
+            d_g16: dict[int, float] = {}
+            per_seed_detail: dict[str, Any] = {}
+            for s in REQUIRED_SEEDS:
+                k_a = _canonical_arm_key(0.20, "A", mu_val, 16, s)
+                k_f = _canonical_arm_key(0.20, "F", mu_val, 16, s)
+                rec_a = combined.get(k_a)
+                rec_f = combined.get(k_f)
+                phi_a = _extract_arm_readout_value(rec_a, rk, "phi_m")
+                phi_f = _extract_arm_readout_value(rec_f, rk, "phi_m")
+                st_a = rec_a["readouts"][rk]["status"] if rec_a is not None else "MISSING_ARM"
+                st_f = rec_f["readouts"][rk]["status"] if rec_f is not None else "MISSING_ARM"
+                dp = (phi_f - phi_a) if (phi_a is not None and phi_f is not None) else None
+                if dp is not None:
+                    d_g16[s] = dp
+                per_seed_detail[str(s)] = {
+                    "arm_A": k_a,
+                    "arm_F": k_f,
+                    "status_A": st_a,
+                    "status_F": st_f,
+                    "phi_m_A": phi_a,
+                    "phi_m_F": phi_f,
+                    "delta_phi_F_minus_A": round(dp, 6) if dp is not None else None,
+                }
+            diag_g16 = evaluate_k02_af_diagnostic(
+                d_g16, required_seeds=REQUIRED_SEEDS, interval_basis=f"g16_point_interval_{rk}"
+            )
+            per_readout_g16[rk] = {"per_seed": per_seed_detail, "diagnostic": diag_g16}
+
+            # Cross-grid g12..g16 interval [L, U] = [min(F) - max(A), max(F) - min(A)] across g12 & g16
+            d_2g: dict[int, float] = {}
+            l_2g: dict[int, float] = {}
+            u_2g: dict[int, float] = {}
+            for s in REQUIRED_SEEDS:
+                pa12 = _extract_arm_readout_value(combined.get(_canonical_arm_key(0.20, "A", mu_val, 12, s)), rk, "phi_m")
+                pf12 = _extract_arm_readout_value(combined.get(_canonical_arm_key(0.20, "F", mu_val, 12, s)), rk, "phi_m")
+                pa16 = _extract_arm_readout_value(combined.get(_canonical_arm_key(0.20, "A", mu_val, 16, s)), rk, "phi_m")
+                pf16 = _extract_arm_readout_value(combined.get(_canonical_arm_key(0.20, "F", mu_val, 16, s)), rk, "phi_m")
+                if None not in (pa12, pf12, pa16, pf16):
+                    assert pa12 is not None and pf12 is not None and pa16 is not None and pf16 is not None
+                    d_2g[s] = pf16 - pa16
+                    l_2g[s] = min(pf12, pf16) - max(pa12, pa16)
+                    u_2g[s] = max(pf12, pf16) - min(pa12, pa16)
+            per_readout_2grid[rk] = evaluate_k02_af_diagnostic(
+                d_2g,
+                delta_lo_by_seed=l_2g if l_2g else None,
+                delta_hi_by_seed=u_2g if u_2g else None,
+                required_seeds=REQUIRED_SEEDS,
+                interval_basis=f"g12_g16_2grid_envelope_{rk}",
+            )
+        k02_analysis[f"g16_{mu_tag}"] = per_readout_g16
+        k02_analysis[f"g12_g16_envelope_{mu_tag}"] = per_readout_2grid
+
+    # ---- K10 per-seed ordering, pressure ratios, CB20, and 9-series 3-point Richardson (A-03 / R2-01) ----
+    g20_ordering: dict[str, Any] = {}
+    for rk in ("native25_target", "fixed_window_aux", "fixed_window_target"):
+        seed_orders: dict[str, Any] = {}
+        all_ok = True
+        any_reversed = False
+        for s in REQUIRED_SEEDS:
+            r_f00 = combined.get(_canonical_arm_key(1.00, "F", 0.0, 20, s))
+            r_f05 = combined.get(_canonical_arm_key(1.00, "F", 0.5, 20, s))
+            r_s = combined.get(_canonical_arm_key(1.00, "S", 0.5, 20, s))
+            v_f00 = _extract_arm_readout_value(r_f00, rk, "phi_d")
+            v_f05 = _extract_arm_readout_value(r_f05, rk, "phi_d")
+            v_s = _extract_arm_readout_value(r_s, rk, "phi_d")
+            if None in (v_f00, v_f05, v_s):
+                st = "INCOMPLETE_OR_NOT_BRACKETED"
+                all_ok = False
+            elif v_f00 > v_f05 > v_s:  # type: ignore[operator]
+                st = "ORDER_OK"
+            else:
+                st = "ORDER_REVERSED"
+                all_ok = False
+                any_reversed = True
+            seed_orders[str(s)] = {
+                "status": st,
+                "phi_d_F00": v_f00,
+                "phi_d_F05": v_f05,
+                "phi_d_S": v_s,
+            }
+        g20_ordering[rk] = {
+            "per_seed": seed_orders,
+            "all_seeds_order_ok": all_ok,
+            "any_seed_reversed": any_reversed,
+        }
+
+    # Per-seed raw-curve pressure ratios P(S) / P(F0.5) at Phi_m = 0.86, 0.90 (positive denominator enforced!)
+    pressure_ratios: dict[str, Any] = {}
+    for cells in (12, 16, 20):
+        g_key = f"g{cells}"
+        by_phi: dict[str, Any] = {}
+        for phi_k in ("0.86", "0.90"):
+            per_s: dict[str, Any] = {}
+            all_gt1 = True
+            for s in REQUIRED_SEEDS:
+                rec_s = combined.get(_canonical_arm_key(1.00, "S", 0.5, cells, s))
+                rec_f = combined.get(_canonical_arm_key(1.00, "F", 0.5, cells, s))
+                ps = rec_s["readouts"]["raw_curve_p_over_E_at_phi"].get(phi_k) if rec_s is not None else None
+                pf = rec_f["readouts"]["raw_curve_p_over_E_at_phi"].get(phi_k) if rec_f is not None else None
+                if not (_is_real_number(ps) and _is_real_number(pf)):
+                    per_s[str(s)] = {"status": "MISSING_OR_NOT_REACHED", "p_S": ps, "p_F05": pf, "ratio_S_over_F05": None, "ratio_gt_1": None}
+                    all_gt1 = False
+                elif float(pf) <= 0.0:  # type: ignore[arg-type]
+                    per_s[str(s)] = {"status": "NONPOSITIVE_DENOMINATOR", "p_S": float(ps), "p_F05": float(pf), "ratio_S_over_F05": None, "ratio_gt_1": False}  # type: ignore[arg-type]
+                    all_gt1 = False
+                else:
+                    rat = float(ps) / float(pf)  # type: ignore[arg-type]
+                    gt1 = rat > 1.0
+                    if not gt1:
+                        all_gt1 = False
+                    per_s[str(s)] = {
+                        "status": "OK_RATIO_GT_1" if gt1 else "RATIO_LE_1_REVERSED",
+                        "p_S": float(ps),  # type: ignore[arg-type]
+                        "p_F05": float(pf),  # type: ignore[arg-type]
+                        "ratio_S_over_F05": round(rat, 6),
+                        "ratio_gt_1": gt1,
+                    }
+            by_phi[phi_k] = {"per_seed": per_s, "all_seeds_ratio_gt_1": all_gt1}
+        pressure_ratios[g_key] = by_phi
+
+    # Per-seed CB20 [0.94, 1.00] check for K10 F00 at g20
+    g20_f00_cb20: dict[str, Any] = {}
+    for s in REQUIRED_SEEDS:
+        rec = combined.get(_canonical_arm_key(1.00, "F", 0.0, 20, s))
+        v = _extract_arm_readout_value(rec, "native25_target", "phi_d")
+        if v is None:
+            cb_st = "NOT_REACHED_OR_MISSING"
+        elif v > 1.0:
+            cb_st = "EXCEEDS_1P00_UPPER_BOUND"
+        elif v >= 0.94:
+            cb_st = "IN_CB20_0P94_1P00"
+        else:
+            cb_st = "BELOW_0P94"
+        g20_f00_cb20[str(s)] = {"phi_d_native25": v, "cb20_0p94_1p00_status": cb_st}
+
+    # 9-series 3-point Richardson table: (S, F05, F00) x (101, 202, 303) on actual integer grids (g12, g16, g20)
+    richardson_9_series: dict[str, Any] = {}
+    for contact, mu_val, c_tag in (("S", 0.5, "S"), ("F", 0.5, "F05"), ("F", 0.0, "F00")):
+        for s in REQUIRED_SEEDS:
+            series_id = f"K10_{c_tag}_s{s}"
+            r12 = combined.get(_canonical_arm_key(1.00, contact, mu_val, 12, s))
+            r16 = combined.get(_canonical_arm_key(1.00, contact, mu_val, 16, s))
+            r20 = combined.get(_canonical_arm_key(1.00, contact, mu_val, 20, s))
+            if None in (r12, r16, r20):
+                missing_g = [g for g, r in ((12, r12), (16, r16), (20, r20)) if r is None]
+                richardson_9_series[series_id] = {
+                    "status": "PENDING_MISSING_GRIDS",
+                    "missing_cells_min_d": missing_g,
+                    "arm_ids": {
+                        "g12": r12["arm_id"] if r12 else None,
+                        "g16": r16["arm_id"] if r16 else None,
+                        "g20": r20["arm_id"] if r20 else None,
+                    },
+                }
+                continue
+            assert r12 is not None and r16 is not None and r20 is not None
+            grids = (
+                int(r12["driver_result"]["grid"]),
+                int(r16["driver_result"]["grid"]),
+                int(r20["driver_result"]["grid"]),
+            )
+            entry: dict[str, Any] = {
+                "status": "EVALUATED",
+                "actual_grids": list(grids),
+                "arm_ids": {"g12": r12["arm_id"], "g16": r16["arm_id"], "g20": r20["arm_id"]},
+            }
+            for rk in ("native25_target", "fixed_window_aux"):
+                q12 = _extract_arm_readout_value(r12, rk, "phi_d")
+                q16 = _extract_arm_readout_value(r16, rk, "phi_d")
+                q20 = _extract_arm_readout_value(r20, rk, "phi_d")
+                if None in (q12, q16, q20):
+                    entry[f"phi_d_{rk}"] = {"status": "N/A_NOT_BRACKETED_ALL_3_GRIDS", "q": [q12, q16, q20]}
+                else:
+                    entry[f"phi_d_{rk}"] = compute_richardson_3pt(grids, (q12, q16, q20))  # type: ignore[arg-type]
+            richardson_9_series[series_id] = entry
+
+    return {
+        "baseline_sources": baseline_sources or [],
+        "n_combined_arms_indexed": len(combined),
+        "k02_analysis": k02_analysis,
+        "k10_analysis": {
+            "g20_per_seed_ordering": g20_ordering,
+            "pressure_ratios_S_over_F05": pressure_ratios,
+            "g20_f00_cb20_per_seed": g20_f00_cb20,
+            "richardson_9_series": richardson_9_series,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Summary writer & main CLI (online execution + offline --analyze-only)
+# ---------------------------------------------------------------------------
 
 def _write_or_reuse_summary(
     summary_path: Path,
@@ -870,10 +1819,15 @@ def _write_or_reuse_summary(
     pinned_drivers: dict[str, str],
     sources_record: dict[str, Any],
     wall_s: float,
+    baseline_arms: dict[str, dict[str, Any]] | None = None,
+    baseline_sources: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     n_file_complete = sum(1 for v in results.values() if v.get("file_complete") is True)
     n_target_reached = sum(1 for v in results.values() if v.get("target_reached") is True)
     dispositions = {k: v.get("outcome_disposition") for k, v in results.items()}
+    analysis = build_stepA2c_analysis(
+        results, baseline_arms=baseline_arms, baseline_sources=baseline_sources
+    )
     summary = {
         "label": LABEL,
         "study_scope": STUDY_SCOPE,
@@ -886,6 +1840,7 @@ def _write_or_reuse_summary(
         "phase": phase,
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "wall_s": round(float(wall_s), 2),
+        "env": _env_snapshot(),
         "n_arms": len(results),
         "n_file_complete": n_file_complete,
         "n_target_reached": n_target_reached,
@@ -893,6 +1848,7 @@ def _write_or_reuse_summary(
         "pinned_drivers": pinned_drivers,
         "pinned_sources": sources_record,
         **xc,
+        "analysis": analysis,
         "arms": results,
     }
     if _summary_matches_expected(summary_path, summary):
@@ -904,12 +1860,14 @@ def _write_or_reuse_summary(
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Suyoung 2D Step A-2C (Revised): 19-arm Development Load-Sensitivity Pack (K02 g16 x 10 + K10 g20 x 9)."
+        description="Suyoung 2D Step A-2C (R3): 19-arm Development Load-Sensitivity Pack (K02 g16 x 10 + K10 g20 x 9)."
     )
     ap.add_argument("--check-only", action="store_true", help="Verify 7 pinned sources, 2 drivers & 19-arm spec (0 MPM steps).")
+    ap.add_argument("--analyze-only", action="store_true", help="Verify existing --out arms + --baseline archives and write stepA2c_summary.json without running solver.")
     ap.add_argument("--phase", choices=("all", "k02_g16", "k10_g20"), default="all", help="Run Stage 1 (k02_g16), Stage 2 (k10_g20), or both sequentially.")
     ap.add_argument("--out", type=Path, default=ROOT / "out_stepA2c")
     ap.add_argument("--workers", type=int, default=10, help="Max concurrent workers (K02 capped at 10, K10 capped at 9).")
+    ap.add_argument("--baseline", action="append", type=Path, default=[], help="Archived Step A-2 / rem6 / Step A-2B dir or .tar.gz for 3-seed K02 and 9-series K10 aggregation.")
     args = ap.parse_args(argv)
 
     # 3B-S01 / X-01: Verify pinned sources & pinned drivers BEFORE creating output dirs or running crosscheck!
@@ -932,7 +1890,8 @@ def main(argv: list[str] | None = None) -> int:
             [
                 build_arm_spec_contract(
                     name, kappa, contact, mu, cells, seed,
-                    sources_record=sources_record, pinned_drivers=pinned_drivers, runner_sha256=runner_sha,
+                    sources_record=sources_record, pinned_drivers=pinned_drivers,
+                    runner_sha256=runner_sha, root=ROOT,
                 )
                 for (name, kappa, contact, mu, cells, seed) in specs
             ],
@@ -952,12 +1911,14 @@ def main(argv: list[str] | None = None) -> int:
                     "three_dimensional_go": False,
                     "registration": REGISTRATION,
                     "phase": args.phase,
+                    "env": _env_snapshot(),
                     "pinned_sources_ok": True,
                     "n_pinned_sources": len(sources_record),
                     "pinned_drivers_ok": True,
                     "pinned_drivers": pinned_drivers,
                     "n_arms": len(all_c),
                     "arms": [c["arm_id"] for c in all_c],
+                    "actual_grid_by_arm": {c["arm_id"]: c["grid"] for c in all_c},
                     "spec_sha256_by_arm": {c["arm_id"]: c["spec_sha256"] for c in all_c},
                     "mpm_steps": 0,
                 },
@@ -966,47 +1927,85 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    baseline_arms: dict[str, dict[str, Any]] = {}
+    baseline_sources: list[dict[str, Any]] = []
+    if args.baseline:
+        baseline_arms, baseline_sources = load_baseline_arms_from_sources(args.baseline, root=ROOT)
+
+    if args.analyze_only:
+        t0 = time.monotonic()
+        all_c = [c for _, cs in contracts_by_stage for c in cs]
+        loaded: dict[str, dict[str, Any]] = {}
+        missing: list[str] = []
+        for c in all_c:
+            rec = _try_load_verified_arm(args.out / c["arm_id"], c)
+            if rec is not None:
+                loaded[c["arm_id"]] = rec
+            else:
+                missing.append(c["arm_id"])
+        summary = _write_or_reuse_summary(
+            args.out / "stepA2c_summary.json",
+            loaded,
+            phase=f"{args.phase}_analyze_only",
+            xc={"crosscheck_ok": None, "analyze_only": True, "missing_new_arms": missing},
+            pinned_drivers=pinned_drivers,
+            sources_record=sources_record,
+            wall_s=time.monotonic() - t0,
+            baseline_arms=baseline_arms,
+            baseline_sources=baseline_sources,
+        )
+        print(
+            f"[ANALYZE-ONLY DONE] verified_new={len(loaded)}/{len(all_c)} "
+            f"verified_baseline={len(baseline_arms)} missing_new={len(missing)}",
+            flush=True,
+        )
+        return 0
+
     t0 = time.monotonic()
     args.out.mkdir(parents=True, exist_ok=True)
-    print(f"[VERIFY] 7 pinned sources + 2 pinned drivers OK | phase={args.phase} | workers={args.workers}", flush=True)
-    xc = run_crosscheck_100(eng, args.out)
+    with _ExclusiveFileLock(args.out / ".stepA2c.lock", owner_label=f"main:{args.phase}"):
+        print(f"[VERIFY] 7 pinned sources + 2 pinned drivers OK | phase={args.phase} | workers={args.workers}", flush=True)
+        xc = run_crosscheck_100(eng, args.out)
 
-    results: dict[str, dict[str, Any]] = {}
-    for st_name, contracts in contracts_by_stage:
-        st_workers = min(int(args.workers), len(contracts))
-        print(f"[STAGE {st_name}] Launching {len(contracts)} arms with max_workers={st_workers}", flush=True)
-        work_items = [(c, str(args.out)) for c in contracts]
-        with concurrent.futures.ProcessPoolExecutor(max_workers=st_workers) as ex:
-            for name, rec in ex.map(_worker_entry, work_items):
-                results[name] = rec
-        # Publish verified phase summary immediately so short Stage 1 (K02 g16) is safely persisted before Stage 2!
-        _write_or_reuse_summary(
-            args.out / f"stepA2c_{st_name}_summary.json",
-            {c["arm_id"]: results[c["arm_id"]] for c in contracts},
-            phase=st_name,
+        results: dict[str, dict[str, Any]] = {}
+        for st_name, contracts in contracts_by_stage:
+            st_workers = min(int(args.workers), len(contracts))
+            print(f"[STAGE {st_name}] Launching {len(contracts)} arms with max_workers={st_workers}", flush=True)
+            work_items = [(c, str(args.out)) for c in contracts]
+            with concurrent.futures.ProcessPoolExecutor(max_workers=st_workers) as ex:
+                for name, rec in ex.map(_worker_entry, work_items):
+                    results[name] = rec
+            _write_or_reuse_summary(
+                args.out / f"stepA2c_{st_name}_summary.json",
+                {c["arm_id"]: results[c["arm_id"]] for c in contracts},
+                phase=st_name,
+                xc=xc,
+                pinned_drivers=pinned_drivers,
+                sources_record=sources_record,
+                wall_s=time.monotonic() - t0,
+                baseline_arms=baseline_arms,
+                baseline_sources=baseline_sources,
+            )
+
+        final_summary = _write_or_reuse_summary(
+            args.out / "stepA2c_summary.json",
+            results,
+            phase=args.phase,
             xc=xc,
             pinned_drivers=pinned_drivers,
             sources_record=sources_record,
             wall_s=time.monotonic() - t0,
+            baseline_arms=baseline_arms,
+            baseline_sources=baseline_sources,
         )
-
-    final_summary = _write_or_reuse_summary(
-        args.out / "stepA2c_summary.json",
-        results,
-        phase=args.phase,
-        xc=xc,
-        pinned_drivers=pinned_drivers,
-        sources_record=sources_record,
-        wall_s=time.monotonic() - t0,
-    )
-    print(
-        f"[STEP A-2C DONE] file_complete={final_summary['n_file_complete']}/{final_summary['n_arms']} "
-        f"target_reached={final_summary['n_target_reached']}/{final_summary['n_arms']} "
-        f"wall={final_summary['wall_s']}s",
-        flush=True,
-    )
-    return 0 if final_summary["n_file_complete"] == len(results) else 1
+        print(
+            f"[STEP A-2C DONE] file_complete={final_summary['n_file_complete']}/{final_summary['n_arms']} "
+            f"target_reached={final_summary['n_target_reached']}/{final_summary['n_arms']} "
+            f"wall={final_summary['wall_s']}s",
+            flush=True,
+        )
+        return 0 if final_summary["n_file_complete"] == len(results) else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

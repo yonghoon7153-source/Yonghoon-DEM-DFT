@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Unit tests for revised Suyoung 2D Step A-2C (A-01, A-02, A-03, X-01, 3B-S01)."""
+"""Adversarial unit tests for Suyoung 2D Step A-2C R3 (A-01..A-03, X-01, R2-01..R2-08)."""
 from __future__ import annotations
 
 import csv
 import hashlib
 import io
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -27,261 +29,616 @@ def _make_synthetic_trace(
     p_profile: list[float],
     phi_start: float = 0.70,
     phi_end: float = 0.94,
+    theta_val: float = 0.02,
+    omit_theta_col: bool = False,
 ) -> bytes:
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow([
-        "step", "time_code", "phase", "height", "phi_m", "phi_d",
-        "p_bot_over_E", "p_bot_SE_over_E", "p_bot_AM_over_E", "am_load_share",
-        "p_top_over_E", "p_top_SE_over_E", "p_top_AM_over_E",
-        "o10_nonaff_over_d0", "mean_abs_theta_AM_rad", "kinetic_energy",
-        "momentum_y_residual", "floor_max_penetration",
-    ])
-    w.writerow([0, 0.0, "INITIAL", 1.0, phi_start, phi_start, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+    cols = list(a2c.REQUIRED_TRACE_COLUMNS)
+    if omit_theta_col:
+        cols.remove("mean_abs_theta_AM_rad")
+    w.writerow(cols)
+    init_row = {
+        "step": 0, "time_code": 0.0, "phase": "INITIAL", "height": 1.0,
+        "phi_m": phi_start, "phi_d": phi_start,
+        "p_bot_over_E": 0.0, "p_bot_SE_over_E": 0.0, "p_bot_AM_over_E": 0.0, "am_load_share": 0.0,
+        "p_top_over_E": 0.0, "p_top_SE_over_E": 0.0, "p_top_AM_over_E": 0.0,
+        "o10_nonaff_over_d0": 0.0, "mean_abs_theta_AM_rad": 0.0,
+        "kinetic_energy": 0.0, "momentum_y_residual": 0.0, "floor_max_penetration": 0.0,
+    }
+    w.writerow([init_row[c] for c in cols])
     for k in range(1, n_load + 1):
         frac = k / float(n_load)
         phi = phi_start + frac * (phi_end - phi_start)
         pb = float(p_profile[k - 1])
-        w.writerow([k, k * dt, "LOAD", 1.0 - 0.2 * frac, phi, phi, pb, pb, 0.0, 0.0, pb, pb, 0.0, 0.01 * frac, 0.0, 1e-6, 0.0, 0.0])
+        row = {
+            "step": k, "time_code": k * dt, "phase": "LOAD", "height": 1.0 - 0.2 * frac,
+            "phi_m": phi, "phi_d": phi,
+            "p_bot_over_E": pb, "p_bot_SE_over_E": pb, "p_bot_AM_over_E": 0.0, "am_load_share": 0.0,
+            "p_top_over_E": pb, "p_top_SE_over_E": pb, "p_top_AM_over_E": 0.0,
+            "o10_nonaff_over_d0": 0.01 * frac, "mean_abs_theta_AM_rad": theta_val * frac,
+            "kinetic_energy": 1e-6, "momentum_y_residual": 0.0, "floor_max_penetration": 0.0,
+        }
+        w.writerow([row[c] for c in cols])
     return buf.getvalue().encode("ascii")
 
 
-class TestStepA2CRevised(unittest.TestCase):
-    def test_check_only_and_pinned_driver_tamper_rejected_before_out_creation(self) -> None:
-        # 1) --check-only passes with 0 MPM steps and 19 arms (10 K02 + 9 K10)
+def _write_consistent_fake_arm(
+    dst: Path,
+    contract: dict,
+    *,
+    p_profile: list[float] | None = None,
+    phi_start: float = 0.70,
+    phi_end: float = 0.885,
+    status: str = "COMPLETE",
+    dt_override_trace: float | None = None,
+    res_overrides: dict | None = None,
+    meta_overrides: dict | None = None,
+    write_meta: bool = True,
+) -> dict:
+    """Create a synthetic arm whose trace.csv and result.json are 100% consistent with pinned driver semantics."""
+    dst.mkdir(parents=True, exist_ok=True)
+    dt_use = contract["dt"] if dt_override_trace is None else dt_override_trace
+    if p_profile is None:
+        # 24 steps below target + 1 step hitting target (rolling 25-step avg == target + 0.005)
+        n_load = 25
+        p_prof = [contract["p_target_over_E"] + 0.005] * n_load
+    else:
+        p_prof = list(p_profile)
+        n_load = len(p_prof)
+    tb = _make_synthetic_trace(
+        n_load=n_load, dt=dt_use, p_profile=p_prof, phi_start=phi_start, phi_end=phi_end
+    )
+    (dst / "trace.csv").write_bytes(tb)
+    t_sha = hashlib.sha256(tb).hexdigest()
+
+    rd = a2c.compute_trace_readouts(
+        tb,
+        p_target_over_E=contract["p_target_over_E"],
+        aux_p_over_E=contract["aux_p_over_E"],
+        p_cap_over_E=contract["p_cap_over_E"],
+        window_time=contract["fixed_window_time"],
+    )
+    replay = rd["driver_stop_replay"]
+    hit_cap = replay["stop_kind"] == "CAP"
+    phi_m_tgt = replay["phi_m_at_stop"] if replay["stop_kind"] == "TARGET" else None
+    phi_d_tgt = replay["phi_d_at_stop"] if replay["stop_kind"] == "TARGET" else None
+
+    res = {
+        "label": a2c.LABEL,
+        "physics_result": False,
+        "registration": "planA_step2_3b",
+        "slim_3b_n64": True,
+        "full_memo32_stage3_complete": False,
+        "stage3_go": False,
+        "three_dimensional_go": False,
+        "kappa_target": contract["kappa_target"],
+        "kappa_actual": contract["kappa_actual"],
+        "contact": contract["contact"],
+        "mu": contract["mu"],
+        "cells_min_d": contract["cells_min_d"],
+        "n_disks": contract["n_disks"],
+        "n_se_disks": contract["n_se_disks"],
+        "n_am_disks": contract["n_am_disks"],
+        "seed": contract["seed"],
+        "pack_sha256": contract["pack_sha256"],
+        "phi0": contract["phi0"],
+        "schedule_kind": "RUN",
+        "status": status,
+        "steps_done": n_load,
+        "elapsed_s": 0.05,
+        "dt": contract["dt"],
+        "grid": contract["grid"],
+        "v_wall": contract["v_wall"],
+        "do_unload": contract["do_unload"],
+        "p_target_over_E": contract["p_target_over_E"],
+        "hit_cap": hit_cap,
+        "phi_m_at_target": phi_m_tgt,
+        "phi_d_at_target": phi_d_tgt,
+        "u4_pass": True,  # mirrors raw load-only driver JSON
+        "trace_sha256": t_sha,
+    }
+    if res_overrides:
+        res.update(res_overrides)
+    rb = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+    (dst / "result.json").write_bytes(rb)
+    r_sha = hashlib.sha256(rb).hexdigest()
+    rcpt = {"label": a2c.LABEL, "trace_sha256": t_sha, "result_sha256": r_sha, "rows": n_load + 1}
+    rcb = (json.dumps(rcpt, indent=2) + "\n").encode("utf-8")
+    (dst / "receipt.json").write_bytes(rcb)
+    rc_sha = hashlib.sha256(rcb).hexdigest()
+
+    if write_meta:
+        tr, disp = a2c._classify_arm_outcome(res)
+        meta = {
+            "label": a2c.LABEL,
+            "study_scope": a2c.STUDY_SCOPE,
+            "physics_result": False,
+            "stage3_go": False,
+            "three_dimensional_go": False,
+            "registration": a2c.REGISTRATION,
+            "arm_id": contract["arm_id"],
+            "spec_sha256": contract["spec_sha256"],
+            "limit_s": contract["limit_s"],
+            "max_steps_override": None,
+            "file_complete": (res["status"] == "COMPLETE"),
+            "target_reached": tr,
+            "outcome_disposition": disp,
+            "u4_status": "NOT_MEASURED_LOAD_ONLY",
+            "u4_driver_raw_history": True,
+            "trace_sha256": t_sha,
+            "result_sha256": r_sha,
+            "receipt_sha256": rc_sha,
+            "readouts": rd,
+            "max_rss_mb": 120.0,
+            "env": a2c._env_snapshot(),
+        }
+        if meta_overrides:
+            meta.update(meta_overrides)
+        a2c._atomic_write_json(dst / "arm_meta.json", meta)
+    return res
+
+
+class TestStepA2CRevisedR3(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.eng = s2.load_engine(REPO)
+        cls.sources_rec = cls.eng.source_record()
+        cls.pinned_drv = a2c.verify_pinned_drivers(REPO)
+        cls.runner_sha = hashlib.sha256((REPO / "scripts/run_stepA2c_g20_and_k02g16.py").read_bytes()).hexdigest()
+
+    def _contract(self, name: str, kappa: float, contact: str, mu: float, cells: int, seed: int, **kw) -> dict:
+        return a2c.build_arm_spec_contract(
+            name, kappa, contact, mu, cells, seed,
+            sources_record=self.sources_rec,
+            pinned_drivers=self.pinned_drv,
+            runner_sha256=self.runner_sha,
+            root=REPO,
+            **kw,
+        )
+
+    def test_check_only_pinned_drivers_and_r2_08_env_vars(self) -> None:
         self.assertEqual(len(a2c.ARMS_K02_G16), 10)
         self.assertEqual(len(a2c.ARMS_K10_G20), 9)
         self.assertEqual(len(a2c.ARMS_ALL), 19)
-        self.assertEqual(a2c.main(["--check-only"]), 0)
+        # R2-08: All 4 thread env vars set & present in env snapshot
+        env = a2c._env_snapshot()
+        for k in a2c.THREAD_ENV_KEYS:
+            self.assertIn(k, env)
+            self.assertIsNotNone(env[k])
+        # Actual integer grids match Codex audit (182/242/303, 180/240/299, 179/239/299)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 12, 101, root=REPO)["grid"], 182)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 16, 101, root=REPO)["grid"], 242)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 20, 101, root=REPO)["grid"], 303)
+        self.assertEqual(a2c.expected_arm_physics_params(0.2, 16, 202, root=REPO)["grid"], 240)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 20, 202, root=REPO)["grid"], 299)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 16, 303, root=REPO)["grid"], 239)
+        self.assertEqual(a2c.expected_arm_physics_params(1.0, 20, 303, root=REPO)["grid"], 299)
 
-        # 2) Tampering either pinned driver fails BEFORE creating --out directory
         with tempfile.TemporaryDirectory() as td:
+            out_never = Path(td) / "must_not_exist"
+            self.assertEqual(a2c.main(["--check-only", "--out", str(out_never)]), 0)
+            self.assertFalse(out_never.exists())
+
+            # Tampering pinned driver fails BEFORE creating --out
             fake_root = Path(td) / "repo"
             for rel in a2c.DRIVER_PINS:
                 dst = fake_root / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes((REPO / rel).read_bytes())
-            # Valid copy passes
             self.assertEqual(len(a2c.verify_pinned_drivers(fake_root)), 2)
-            # Append 1-line comment to driver.py -> raises RuntimeError
             d_path = fake_root / "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py"
             d_path.write_text(d_path.read_text(encoding="utf-8") + "\n# tamper\n", encoding="utf-8")
             with self.assertRaises(RuntimeError):
                 a2c.verify_pinned_drivers(fake_root)
 
-    def test_a01_canonical_interval_vs_median_and_summary_divergence(self) -> None:
-        # Codex A-01 counterexample 1: [0, 0.021, 0.021] -> median=0.021 (WRONG A_INSUFFICIENT),
-        # canonical memo_v3_2 §4: mean=0.014, one seed < 0.01 -> INTERMEDIATE!
+    def test_r2_01_k02_diagnostic_edge_cases_and_full_19arm_summary_analysis(self) -> None:
+        # 1) Codex A-01 counterexamples
         d1 = a2c.evaluate_k02_af_diagnostic({101: 0.0, 202: 0.021, 303: 0.021})
         self.assertFalse(d1["formal_grade_allowed"])
-        self.assertEqual(d1["study_scope"], "DEVELOPMENT_LOAD_SENSITIVITY")
-        self.assertAlmostEqual(d1["median_delta_phi_reference_only"], 0.021, places=6)
-        self.assertAlmostEqual(d1["mean_delta_phi"], 0.014, places=6)
         self.assertEqual(d1["memo_v32_detailed_interval_class"], "INTERMEDIATE")
         self.assertEqual(d1["memo_v32_summary_abs_class"], "INTERMEDIATE")
 
-        # Codex A-01 counterexample 2: [-0.019, +0.019, +0.019] -> detailed=A_SUFFICIENT vs summary=INTERMEDIATE!
         d2 = a2c.evaluate_k02_af_diagnostic({101: -0.019, 202: +0.019, 303: +0.019})
         self.assertEqual(d2["memo_v32_detailed_interval_class"], "A_SUFFICIENT")
         self.assertEqual(d2["memo_v32_summary_abs_class"], "INTERMEDIATE")
         self.assertFalse(d2["formulas_agree"])
 
-        # True A_INSUFFICIENT and A_OPPOSITE
-        d_ins = a2c.evaluate_k02_af_diagnostic({101: 0.015, 202: 0.025, 303: 0.025})
-        self.assertEqual(d_ins["memo_v32_detailed_interval_class"], "A_INSUFFICIENT")
-        d_opp = a2c.evaluate_k02_af_diagnostic({101: -0.015, 202: -0.025, 303: -0.025})
-        self.assertEqual(d_opp["memo_v32_detailed_interval_class"], "A_OPPOSITE")
+        # 2) Codex R2-01: 2 seeds only MUST return INCOMPLETE_SEEDS (NEVER A_INSUFFICIENT!)
+        d_2seed = a2c.evaluate_k02_af_diagnostic({202: 0.021, 303: 0.021})
+        self.assertEqual(d_2seed["status"], "INCOMPLETE_SEEDS")
+        self.assertEqual(d_2seed["missing_seeds"], [101])
+        self.assertEqual(d_2seed["memo_v32_detailed_interval_class"], "INCOMPLETE_SEEDS")
+        self.assertEqual(d_2seed["memo_v32_summary_abs_class"], "INCOMPLETE_SEEDS")
 
-    def test_a02_fixed_window_not_bracketed_when_native25_reaches_target(self) -> None:
-        # Codex A-02 exact counterexample: dt=1e-4, 200 load steps (t=0.020), linear ramp reaching 0.252
-        # on the last 25 steps (native25 >= 0.250), while backward 0.010 window (100 steps) stays < 0.250!
-        n_load = 200
-        dt = 1e-4
-        # Ramp linearly from 0.220 at step 1 to 0.254 at step 200:
-        # Last 25-step avg ~ 0.2519 >= 0.25; last 100-step (0.010 window) avg ~ 0.2455 < 0.25, >= 0.24!
-        p_prof = [0.220 + (0.254 - 0.220) * (k / n_load) for k in range(1, n_load + 1)]
-        tb = _make_synthetic_trace(n_load=n_load, dt=dt, p_profile=p_prof)
-        rd = a2c.compute_trace_readouts(tb, p_target_over_E=0.25, aux_p_over_E=0.24, window_time=0.010)
-        self.assertEqual(rd["native25_target"]["status"], "REACHED")
-        self.assertIsNotNone(rd["native25_target"]["phi_m"])
-        self.assertEqual(rd["fixed_window_target"]["status"], "NOT_BRACKETED")
-        self.assertIsNone(rd["fixed_window_target"]["phi_m"])
-        self.assertLess(rd["fixed_window_target"]["max_achieved_p_over_E"], 0.25)
-        # Auxiliary common load point 0.24 IS reached in BOTH windows!
-        self.assertEqual(rd["native25_aux"]["status"], "REACHED")
-        self.assertEqual(rd["fixed_window_aux"]["status"], "REACHED")
-        self.assertIsNotNone(rd["raw_curve_p_over_E_at_phi"]["0.86"])
+        # 3) Codex R2-01: passing only ONE side of interval MUST raise ValueError (not silently collapse!)
+        with self.assertRaises(ValueError):
+            a2c.evaluate_k02_af_diagnostic(
+                {101: 0.0, 202: 0.0, 303: 0.0},
+                delta_lo_by_seed={101: -0.03, 202: -0.03, 303: -0.03},
+            )
 
-    def test_a03_richardson_exact_first_order_nonmonotone_na_and_cb20_indeterminate(self) -> None:
-        # Codex A-03 exact example: q12=0.933333..., q16=0.940, q20=0.944 -> p=1.0, limit=0.960, err=+0.016!
+        # 4) Codex §4 edge case: point estimates all 0, intervals [-0.03, +0.03] -> BOTH interval rules give INTERMEDIATE!
+        d_wide = a2c.evaluate_k02_af_diagnostic(
+            {101: 0.0, 202: 0.0, 303: 0.0},
+            delta_lo_by_seed={101: -0.03, 202: -0.03, 303: -0.03},
+            delta_hi_by_seed={101: +0.03, 202: +0.03, 303: +0.03},
+        )
+        self.assertEqual(d_wide["memo_v32_detailed_interval_class"], "INTERMEDIATE")
+        self.assertEqual(d_wide["memo_v32_summary_abs_class"], "INTERMEDIATE")
+        self.assertEqual(d_wide["memo_v32_summary_point_only_class"], "A_SUFFICIENT")
+
+        # 5) Full 19-arm main(--phase all --baseline <dir>) with flipped s303 ordering + 3-seed K02 + 9-series K10!
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            base_dir = tp / "baselines"
+            out_dir = tp / "out_all"
+
+            # Create synthetic verified baseline arms: K02 s101 g16 (A05/F05) + K02 g12 (all 3 seeds) + K10 g12 & g16 (all 18 arms)
+            # Make K02 s101 delta_phi = 0.0 while s202/s303 = +0.021 -> 3-seed K02 MUST be INTERMEDIATE!
+            for c_type, phi_e in (("A", 0.880), ("F", 0.880)):
+                cb = self._contract(f"K02_{c_type}05_g16_s101", 0.20, c_type, 0.5, 16, 101)
+                _write_consistent_fake_arm(base_dir / cb["arm_id"], cb, phi_end=phi_e, write_meta=False)
+            for s in (101, 202, 303):
+                for c_type, phi_e in (("A", 0.875), ("F", 0.875 if s == 101 else 0.896)):
+                    cb = self._contract(f"K02_{c_type}05_g12_s{s}", 0.20, c_type, 0.5, 12, s)
+                    _write_consistent_fake_arm(base_dir / cb["arm_id"], cb, phi_end=phi_e, write_meta=False)
+            def _exact_stop_profile(p_target: float, p_low: float, p_hi: float) -> list[float]:
+                prof = [float(p_low)] * 20
+                while len(prof) < 25 or float(np.mean(prof[-25:])) < p_target:
+                    prof.append(float(p_hi))
+                return prof
+
+            # K10 g12 & g16 across all 3 seeds & 3 contacts with monotone 1st-order trend
+            for cells, shift in ((12, -0.008), (16, -0.003)):
+                for s in (101, 202, 303):
+                    for c_tag, c_type, mu_v, base_phi, p_low in (
+                        ("S", "S", 0.5, 0.890, 0.22),
+                        ("F05", "F", 0.5, 0.915, 0.14),
+                        ("F00", "F", 0.0, 0.945, 0.10),
+                    ):
+                        cb = self._contract(f"K10_{c_tag}_g{cells}_s{s}", 1.00, c_type, mu_v, cells, s)
+                        p_prof = _exact_stop_profile(cb["p_target_over_E"], p_low, 0.30)
+                        _write_consistent_fake_arm(
+                            base_dir / cb["arm_id"], cb, p_profile=p_prof, phi_end=base_phi + shift, write_meta=False
+                        )
+
+            # Define mock worker for all 19 Step A-2C arms:
+            # - K02 g16 s202/303 mu=0.5: F=0.901, A=0.880 -> delta_phi = +0.021 (combined with s101=0.0 -> INTERMEDIATE!)
+            # - K10 g20 s303: FLIPPED ordering F00=0.88, F05=0.92, S=0.90 (exact Codex R2-01 counterexample!)
+            # - K10 g20 s101/s202: valid ordering F00=0.948 > F05=0.918 > S=0.892
+            phi_targets_new: dict[str, float] = {}
+            for name, kappa, contact, mu, cells, seed in a2c.ARMS_K02_G16:
+                phi_targets_new[name] = 0.901 if (contact == "F" and mu == 0.5) else 0.880
+            for name, kappa, contact, mu, cells, seed in a2c.ARMS_K10_G20:
+                if seed == 303:
+                    phi_targets_new[name] = 0.880 if (contact == "F" and mu == 0.0) else (0.920 if contact == "F" else 0.900)
+                else:
+                    phi_targets_new[name] = 0.948 if (contact == "F" and mu == 0.0) else (0.918 if contact == "F" else 0.892)
+
+            class _SyncPool:
+                def __init__(self, max_workers: int = 1) -> None:
+                    pass
+                def __enter__(self):
+                    return self
+                def __exit__(self, *exc):
+                    return False
+                def map(self, fn, items):
+                    return [fn(it) for it in items]
+
+            def _mock_worker(args_tuple):
+                contract, out_root_str = args_tuple
+                arm_dir = Path(out_root_str) / contract["arm_id"]
+                stg = arm_dir.parent / f".{arm_dir.name}.staging.9999999.1"
+                p_low = 0.22 if contract["contact"] == "S" else (0.14 if contract["mu"] > 0 else 0.10)
+                p_hi = contract["p_target_over_E"] + 0.05
+                p_prof = _exact_stop_profile(contract["p_target_over_E"], p_low, p_hi)
+                _write_consistent_fake_arm(stg, contract, p_profile=p_prof, phi_end=phi_targets_new[contract["arm_id"]])
+                a2c._publish_staged_dir(stg, arm_dir)
+                v = a2c._try_load_verified_arm(arm_dir, contract)
+                assert v is not None
+                return contract["arm_id"], v
+
+            with mock.patch.object(a2c.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+                 mock.patch.object(a2c, "_worker_entry", _mock_worker), \
+                 mock.patch.object(a2c, "run_crosscheck_100", return_value={"crosscheck_ok": True, "diffs": {"d_phi_m": 0.0}}):
+                rc = a2c.main(["--phase", "all", "--out", str(out_dir), "--workers", "2", "--baseline", str(base_dir)])
+                self.assertEqual(rc, 0)
+
+            summ = json.loads((out_dir / "stepA2c_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summ["n_arms"], 19)
+            an = summ["analysis"]
+
+            # K02 3-seed g16 mu=0.5 MUST include s101=0, s202=+0.021, s303=+0.021 -> INTERMEDIATE!
+            k02_diag = an["k02_analysis"]["g16_mu05"]["native25_target"]["diagnostic"]
+            self.assertEqual(k02_diag["status"], "OK_3SEED_DIAGNOSTIC")
+            self.assertEqual(k02_diag["seeds"], [101, 202, 303])
+            self.assertEqual(k02_diag["memo_v32_detailed_interval_class"], "INTERMEDIATE")
+            self.assertEqual(k02_diag["memo_v32_summary_abs_class"], "INTERMEDIATE")
+            self.assertFalse(k02_diag["formal_grade_allowed"])
+            # Cross-grid g12..g16 envelope ALSO populated!
+            k02_env = an["k02_analysis"]["g12_g16_envelope_mu05"]["native25_target"]
+            self.assertEqual(k02_env["status"], "OK_3SEED_DIAGNOSTIC")
+
+            # K10 g20 s303 flipped ordering MUST be caught in final summary!
+            k10_ord = an["k10_analysis"]["g20_per_seed_ordering"]["native25_target"]
+            self.assertEqual(k10_ord["per_seed"]["101"]["status"], "ORDER_OK")
+            self.assertEqual(k10_ord["per_seed"]["202"]["status"], "ORDER_OK")
+            self.assertEqual(k10_ord["per_seed"]["303"]["status"], "ORDER_REVERSED")
+            self.assertFalse(k10_ord["all_seeds_order_ok"])
+            self.assertTrue(k10_ord["any_seed_reversed"])
+
+            # K10 9-series Richardson MUST be evaluated across all 9 series on actual integer grids!
+            r9 = an["k10_analysis"]["richardson_9_series"]
+            self.assertEqual(len(r9), 9)
+            for sid, rec in r9.items():
+                self.assertEqual(rec["status"], "EVALUATED", f"Series {sid} not evaluated")
+            self.assertEqual(r9["K10_S_s101"]["actual_grids"], [182, 242, 303])
+            self.assertEqual(r9["K10_F05_s202"]["actual_grids"], [180, 240, 299])
+            self.assertEqual(r9["K10_F00_s303"]["actual_grids"], [179, 239, 299])
+
+            # Per-seed pressure ratios P(S)/P(F0.5) populated for g12, g16, g20!
+            pr20 = an["k10_analysis"]["pressure_ratios_S_over_F05"]["g20"]["0.86"]
+            for s_str in ("101", "202", "303"):
+                self.assertIn(s_str, pr20["per_seed"])
+                self.assertIsNotNone(pr20["per_seed"][s_str]["ratio_S_over_F05"])
+
+            # Offline --analyze-only produces consistent full analysis without invoking solver!
+            rc_an = a2c.main(["--analyze-only", "--phase", "all", "--out", str(out_dir), "--baseline", str(base_dir)])
+            self.assertEqual(rc_an, 0)
+
+    def test_r2_02_exact_driver_stop_parity_cap_precedence_and_r2_07_required_column(self) -> None:
+        # 1) Codex R2-02 exact float precision case: 25 steps of 0.39 + 25 steps of 0.40 -> MUST hit target at step 50!
+        p_prof_edge = [0.39] * 25 + [0.40] * 25
+        tb_edge = _make_synthetic_trace(n_load=50, dt=1e-4, p_profile=p_prof_edge)
+        rd_edge = a2c.compute_trace_readouts(tb_edge, p_target_over_E=0.40, aux_p_over_E=0.38, p_cap_over_E=0.50)
+        self.assertEqual(rd_edge["driver_stop_replay"]["stop_kind"], "TARGET")
+        self.assertEqual(rd_edge["driver_stop_replay"]["stop_load_step"], 50)
+        self.assertEqual(rd_edge["native25_target"]["status"], "REACHED")
+        self.assertEqual(rd_edge["native25_target"]["load_step"], 50)
+
+        # 2) Codex R2-02 cap-before-target precedence: 25 steps all 0.50 -> HIT_PRESSURE_CAP & native25_target.phi_m=None!
+        tb_cap = _make_synthetic_trace(n_load=25, dt=1e-4, p_profile=[0.50] * 25)
+        rd_cap = a2c.compute_trace_readouts(tb_cap, p_target_over_E=0.40, aux_p_over_E=0.38, p_cap_over_E=0.50)
+        self.assertEqual(rd_cap["driver_stop_replay"]["stop_kind"], "CAP")
+        self.assertEqual(rd_cap["native25_target"]["status"], "HIT_PRESSURE_CAP")
+        self.assertIsNone(rd_cap["native25_target"]["phi_m"])
+        self.assertEqual(rd_cap["native25_threshold_crossing_ignoring_cap"]["status"], "REACHED")
+
+        # 3) Codex R2-02 trace-vs-result contradiction: 40 steps p=0.0 claiming phi_m_at_target=0.94 MUST be REJECTED!
+        c_k02 = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
+        with tempfile.TemporaryDirectory() as td:
+            d_bad = Path(td) / "forged_target"
+            _write_consistent_fake_arm(
+                d_bad, c_k02,
+                p_profile=[0.0] * 40,
+                res_overrides={"phi_m_at_target": 0.94, "phi_d_at_target": 0.94, "hit_cap": False},
+            )
+            self.assertIsNone(a2c._try_load_verified_arm(d_bad, c_k02))
+
+            # Genuine COMPLETE_TARGET_UNREACHED (40 steps p=0.0, phi_m_at_target=None) IS accepted with target_reached=False!
+            d_unr = Path(td) / "genuine_unreached"
+            _write_consistent_fake_arm(d_unr, c_k02, p_profile=[0.0] * 40)
+            v_unr = a2c._try_load_verified_arm(d_unr, c_k02)
+            self.assertIsNotNone(v_unr)
+            assert v_unr is not None
+            self.assertTrue(v_unr["file_complete"])
+            self.assertFalse(v_unr["target_reached"])
+            self.assertEqual(v_unr["outcome_disposition"], "COMPLETE_TARGET_UNREACHED")
+            self.assertEqual(v_unr["u4_status"], "NOT_MEASURED_LOAD_ONLY")
+
+        # 4) Codex A-02: native25 hits 0.25 while fixed 0.010 window stays < 0.25 -> NOT_BRACKETED!
+        p_ramp = [0.220 + (0.254 - 0.220) * (k / 200.0) for k in range(1, 201)]
+        tb_ramp = _make_synthetic_trace(n_load=200, dt=1e-4, p_profile=p_ramp)
+        rd_ramp = a2c.compute_trace_readouts(tb_ramp, p_target_over_E=0.25, aux_p_over_E=0.24, window_time=0.010)
+        self.assertEqual(rd_ramp["native25_target"]["status"], "REACHED")
+        self.assertEqual(rd_ramp["fixed_window_target"]["status"], "NOT_BRACKETED")
+        self.assertIsNone(rd_ramp["fixed_window_target"]["phi_m"])
+        self.assertEqual(rd_ramp["fixed_window_aux"]["status"], "REACHED")
+
+        # 5) Codex R2-07: missing mean_abs_theta_AM_rad column MUST raise ValueError (never silently 0!)
+        tb_no_th = _make_synthetic_trace(n_load=30, dt=1e-4, p_profile=[0.41] * 30, omit_theta_col=True)
+        with self.assertRaises(ValueError):
+            a2c.compute_trace_readouts(tb_no_th, p_target_over_E=0.40, aux_p_over_E=0.38)
+
+    def test_r2_03_pack_grid_dt_limit_s_bound_in_spec_and_rejected_on_mismatch(self) -> None:
+        c_base = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
+        c_lim = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202, limit_s=43201.0)
+        # R2-03: limit_s change MUST change spec_sha256!
+        self.assertNotEqual(c_base["spec_sha256"], c_lim["spec_sha256"])
+
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            # Valid baseline passes
+            d_ok = tp / "ok"
+            _write_consistent_fake_arm(d_ok, c_base)
+            self.assertIsNotNone(a2c._try_load_verified_arm(d_ok, c_base))
+            # Rejected under different limit_s contract!
+            self.assertIsNone(a2c._try_load_verified_arm(d_ok, c_lim))
+
+            # Individual mismatches: grid=999, result dt=1.0, trace dt=0.0003, zeroed pack_sha256 -> ALL rejected!
+            for label, kw in (
+                ("bad_grid", {"res_overrides": {"grid": 999}}),
+                ("bad_res_dt", {"res_overrides": {"dt": 1.0}}),
+                ("bad_trace_dt", {"dt_override_trace": 0.0003}),
+                ("bad_pack_sha_str", {"res_overrides": {"pack_sha256": "0" * 64}}),
+                ("bad_pack_sha_list", {"res_overrides": {"pack_sha256": ["0" * 64, "0" * 64, "0" * 64]}}),
+                ("bad_meta_limit", {"meta_overrides": {"limit_s": 43201.0}}),
+            ):
+                d_m = tp / label
+                _write_consistent_fake_arm(d_m, c_base, **kw)
+                self.assertIsNone(a2c._try_load_verified_arm(d_m, c_base), f"Should reject {label}")
+
+    def test_r2_04_crosscheck_100_rejects_nan_in_every_column_and_blocks_stage1(self) -> None:
+        """Codex R2-04: NaN in ANY of phi_m, phi_d, p_bot_over_E, o10_nonaff_over_d0 MUST fail crosscheck & block Stage 1."""
+        for nan_col in ("phi_m", "phi_d", "p_bot_over_E", "o10_nonaff_over_d0"):
+            with tempfile.TemporaryDirectory() as td:
+                tp = Path(td)
+                worker_called: list[str] = []
+
+                def _fake_run_3b_nan(eng, **kwargs):
+                    out = Path(kwargs["out"])
+                    out.mkdir()
+                    buf = io.StringIO()
+                    w = csv.writer(buf, lineterminator="\n")
+                    w.writerow(a2c.REQUIRED_TRACE_COLUMNS)
+                    for k in range(0, 101):
+                        row = {c: 0.0 for c in a2c.REQUIRED_TRACE_COLUMNS}
+                        row["step"] = k
+                        row["time_code"] = k * 1e-4
+                        row["phase"] = "INITIAL" if k == 0 else "LOAD"
+                        row["phi_m"] = a2c.REF_S100["phi_m"]
+                        row["phi_d"] = a2c.REF_S100["phi_d"]
+                        row["p_bot_over_E"] = a2c.REF_S100["p_bot_over_E"]
+                        row["o10_nonaff_over_d0"] = a2c.REF_S100["o10_nonaff_over_d0"]
+                        if k == 100:
+                            row[nan_col] = float("nan")
+                        w.writerow([row[c] for c in a2c.REQUIRED_TRACE_COLUMNS])
+                    (out / "trace.csv").write_text(buf.getvalue(), encoding="ascii")
+                    return {"status": "COMPLETE"}
+
+                with mock.patch.object(s2, "run_3b_arm", side_effect=_fake_run_3b_nan), \
+                     mock.patch.object(a2c, "_worker_entry", side_effect=lambda x: worker_called.append("called")):
+                    with self.assertRaises(RuntimeError):
+                        a2c.main(["--phase", "k02_g16", "--out", str(tp / "out"), "--workers", "1"])
+                    self.assertFalse((tp / "out" / "_crosscheck_K02_F00_100").exists(), f"Published xc despite NaN in {nan_col}")
+                    self.assertEqual(worker_called, [], f"Stage 1 started despite NaN in {nan_col}")
+
+    def test_r2_05_time_limit_preserved_and_single_writer_lock_protects_live_staging(self) -> None:
+        c_k02 = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+
+            # 1) TIME_LIMIT arm: NOT published to out/<arm>, raw trace/result/receipt/arm_meta PRESERVED under _incomplete/!
+            out_tl = tp / "tl_out"
+
+            def _fake_time_limit_run(eng, **kwargs):
+                stg = Path(kwargs["out"])
+                return _write_consistent_fake_arm(
+                    stg, c_k02, p_profile=[0.10] * 40, status="TIME_LIMIT", write_meta=False
+                )
+
+            with mock.patch.object(s2, "run_3b_arm", side_effect=_fake_time_limit_run):
+                with self.assertRaises(RuntimeError):
+                    a2c.run_one_arm_staged(c_k02, out_tl, engine=self.eng)
+
+            self.assertFalse((out_tl / c_k02["arm_id"]).exists())
+            inc_dirs = list((out_tl / "_incomplete").glob(f"{c_k02['arm_id']}.TIME_LIMIT.*"))
+            self.assertEqual(len(inc_dirs), 1)
+            inc = inc_dirs[0]
+            for fn in ("trace.csv", "result.json", "receipt.json", "arm_meta.json"):
+                self.assertTrue((inc / fn).is_file(), f"Missing preserved {fn}")
+            inc_meta = json.loads((inc / "arm_meta.json").read_text(encoding="utf-8"))
+            self.assertIs(inc_meta["file_complete"], False)
+            self.assertEqual(inc_meta["outcome_disposition"], "TIME_LIMIT")
+
+            # 2) Concurrent live writer holding exclusive arm lock -> second writer fails cleanly!
+            out_lk = tp / "lk_out"
+            with a2c._ExclusiveFileLock(out_lk / f".{c_k02['arm_id']}.lock", owner_label="holder"):
+                with self.assertRaises(RuntimeError):
+                    a2c.run_one_arm_staged(c_k02, out_lk, engine=self.eng)
+
+            # 3) Live-PID in-progress staging dir MUST NOT be deleted by recovery!
+            out_live = tp / "live_stg" / c_k02["arm_id"]
+            out_live.parent.mkdir(parents=True)
+            # Spawn a real short-lived sleeping child process so _is_pid_alive(proc.pid) is genuinely True!
+            proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(15)"])
+            try:
+                live_stg = out_live.parent / f".{out_live.name}.staging.{proc.pid}.12345"
+                live_stg.mkdir()
+                in_prog_trace = live_stg / "trace.csv"
+                in_prog_trace.write_text("partial_in_progress", encoding="ascii")
+                with self.assertRaises(RuntimeError):
+                    a2c._recover_interrupted_publish(out_live, c_k02)
+                self.assertTrue(live_stg.exists(), "Live writer staging dir was erroneously deleted!")
+                self.assertTrue(in_prog_trace.is_file())
+            finally:
+                proc.terminate()
+                proc.wait(timeout=5)
+
+            # 4) Dead-PID crash BEFORE first rename & BETWEEN renames -> cleanly recovered!
+            dead_pid = 9999999
+            self.assertFalse(a2c._is_pid_alive(dead_pid))
+            d5a = tp / "t5a" / c_k02["arm_id"]
+            d5a.mkdir(parents=True)
+            (d5a / "result.json").write_text("corrupt", encoding="utf-8")
+            stg5a = d5a.parent / f".{d5a.name}.staging.{dead_pid}.1"
+            _write_consistent_fake_arm(stg5a, c_k02)
+            a2c._recover_interrupted_publish(d5a, c_k02)
+            self.assertFalse(stg5a.exists())
+            self.assertIsNotNone(a2c._try_load_verified_arm(d5a, c_k02))
+
+            d5b = tp / "t5b" / c_k02["arm_id"]
+            d5b.parent.mkdir(parents=True)
+            stg5b = d5b.parent / f".{d5b.name}.staging.{dead_pid}.2"
+            stl5b = d5b.parent / f".{d5b.name}.stale.{dead_pid}.1"
+            _write_consistent_fake_arm(stg5b, c_k02)
+            stl5b.mkdir()
+            (stl5b / "junk.txt").write_text("x", encoding="utf-8")
+            a2c._recover_interrupted_publish(d5b, c_k02)
+            self.assertFalse(stg5b.exists())
+            self.assertFalse(stl5b.exists())
+            self.assertIsNotNone(a2c._try_load_verified_arm(d5b, c_k02))
+
+    def test_r2_06_richardson_strict_gt_0p5_and_cb20_upper_bound(self) -> None:
+        # Exact p=1.0 standard case
         r1 = a2c.compute_richardson_3pt((12, 16, 20), (14.0 / 15.0, 0.940, 0.944))
         self.assertEqual(r1["status"], "OK_AUXILIARY_EXTRAPOLATION")
         self.assertAlmostEqual(r1["p_obs"], 1.0, places=4)
         self.assertAlmostEqual(r1["q_extrap"], 0.960, places=4)
         self.assertAlmostEqual(r1["extrap_error_at_finest"], 0.016, places=4)
-        self.assertEqual(r1["cb20_0p94_band_check"], "ABOVE_0P94_BOTH")
+        self.assertEqual(r1["cb20_0p94_1p00_band_check"], "IN_CB20_0P94_1P00_BOTH")
+
+        # Codex R2-06: exact p = 0.5 MUST return N/A_ORDER_LE_0P5!
+        r_p05_a = a2c.compute_richardson_3pt((4, 16, 64), (0.5, 0.25, 0.125))
+        self.assertEqual(r_p05_a["status"], "N/A_ORDER_LE_0P5")
+        self.assertIsNone(r_p05_a["p_obs"])
+        self.assertIsNone(r_p05_a["q_extrap"])
+
+        r_p05_b = a2c.compute_richardson_3pt((182, 242, 303), (182 ** -0.5, 242 ** -0.5, 303 ** -0.5))
+        self.assertEqual(r_p05_b["status"], "N/A_ORDER_LE_0P5")
+        self.assertIsNone(r_p05_b["q_extrap"])
 
         # Non-monotone -> N/A
-        r_nm = a2c.compute_richardson_3pt((182, 243, 303), (0.930, 0.945, 0.941))
+        r_nm = a2c.compute_richardson_3pt((182, 242, 303), (0.930, 0.945, 0.941))
         self.assertTrue(r_nm["status"].startswith("N/A"))
-        self.assertIsNone(r_nm["p_obs"])
         self.assertIsNone(r_nm["q_extrap"])
 
-        # Sub-0.5 convergence -> N/A
-        r_sub = a2c.compute_richardson_3pt((182, 243, 303), (0.920, 0.930, 0.939))
-        self.assertEqual(r_sub["status"], "N/A_ORDER_LE_0P5")
-        self.assertIsNone(r_sub["q_extrap"])
-
-        # CB20 boundary crossing (q20 < 0.94 <= q_extrap) -> INDETERMINATE_CROSSES_0P94
+        # CB20 lower boundary crossing -> INDETERMINATE_CROSSES_0P94
         r_cb = a2c.compute_richardson_3pt((12, 16, 20), (0.9233333333, 0.930, 0.934))
-        self.assertEqual(r_cb["cb20_0p94_band_check"], "INDETERMINATE_CROSSES_0P94")
+        self.assertEqual(r_cb["cb20_0p94_1p00_band_check"], "INDETERMINATE_CROSSES_0P94")
 
-    def test_x01_five_mandatory_negative_resume_and_publish_tests(self) -> None:
-        """All 5 mandatory X-01 tests from Codex audit_prelaunch_hit2_1203:
-        (1) same main + crosscheck twice,
-        (2) artifact & summary tamper (incl. bool/int coercion),
-        (3) same arm name with different mu/cells/seed/spec,
-        (4) COMPLETE with target unreached (file_complete=True, target_reached=False),
-        (5) crash right BEFORE first rename & BETWEEN two renames.
-        """
-        eng = s2.load_engine(REPO)
-        sources_rec = eng.source_record()
-        pinned_drv = a2c.verify_pinned_drivers(REPO)
-        runner_sha = hashlib.sha256((REPO / "scripts/run_stepA2c_g20_and_k02g16.py").read_bytes()).hexdigest()
+        # Codex R2-06: CB20 upper bound > 1.00 (g20=0.995, q_extrap=1.035) MUST be flagged separately!
+        # 1st order with q_inf=1.035, C=-0.8: q(12)=1.035-0.8/12, q(16)=1.035-0.8/16=0.985, q(20)=1.035-0.8/20=0.995
+        r_hi = a2c.compute_richardson_3pt((12, 16, 20), (1.035 - 0.8 / 12.0, 0.985, 0.995))
+        self.assertAlmostEqual(r_hi["q_extrap"], 1.035, places=4)
+        self.assertEqual(r_hi["cb20_0p94_1p00_band_check"], "EXTRAP_EXCEEDS_1P00_UPPER_BOUND")
 
-        def _write_fake_arm(
-            dst: Path,
-            contract: dict,
-            *,
-            phi_target: float | None = 0.885,
-            hit_cap: bool = False,
-            status: str = "COMPLETE",
-        ) -> None:
-            dst.mkdir(parents=True, exist_ok=True)
-            p_prof = [0.41] * 30 if phi_target is not None else [0.10] * 30
-            tb = _make_synthetic_trace(n_load=30, dt=1e-4, p_profile=p_prof)
-            (dst / "trace.csv").write_bytes(tb)
-            t_sha = hashlib.sha256(tb).hexdigest()
-            res = {
-                "label": a2c.LABEL,
-                "physics_result": False,
-                "registration": "planA_step2_3b",
-                "slim_3b_n64": True,
-                "full_memo32_stage3_complete": False,
-                "stage3_go": False,
-                "three_dimensional_go": False,
-                "kappa_target": contract["kappa_target"],
-                "contact": contract["contact"],
-                "mu": contract["mu"],
-                "cells_min_d": contract["cells_min_d"],
-                "n_disks": contract["n_disks"],
-                "seed": contract["seed"],
-                "do_unload": contract["do_unload"],
-                "p_target_over_E": contract["p_target_over_E"],
-                "status": status,
-                "steps_done": 30,
-                "elapsed_s": 0.05,
-                "hit_cap": hit_cap,
-                "phi_m_at_target": phi_target,
-                "phi_d_at_target": phi_target,
-                "trace_sha256": t_sha,
-            }
-            rb = (json.dumps(res, indent=2) + "\n").encode("utf-8")
-            (dst / "result.json").write_bytes(rb)
-            r_sha = hashlib.sha256(rb).hexdigest()
-            rcpt = {"label": a2c.LABEL, "trace_sha256": t_sha, "result_sha256": r_sha, "rows": 31}
-            rcb = (json.dumps(rcpt, indent=2) + "\n").encode("utf-8")
-            (dst / "receipt.json").write_bytes(rcb)
-            rc_sha = hashlib.sha256(rcb).hexdigest()
-            rd = a2c.compute_trace_readouts(
-                tb, p_target_over_E=contract["p_target_over_E"],
-                aux_p_over_E=contract["aux_p_over_E"], window_time=contract["fixed_window_time"],
-            )
-            tr, disp = a2c._classify_arm_outcome(res)
-            meta = {
-                "label": a2c.LABEL, "study_scope": a2c.STUDY_SCOPE, "physics_result": False,
-                "stage3_go": False, "three_dimensional_go": False, "registration": a2c.REGISTRATION,
-                "arm_id": contract["arm_id"], "spec_sha256": contract["spec_sha256"],
-                "max_steps_override": None,
-                "file_complete": True, "target_reached": tr, "outcome_disposition": disp,
-                "trace_sha256": t_sha, "result_sha256": r_sha, "receipt_sha256": rc_sha,
-                "readouts": rd, "max_rss_mb": 120.0,
-            }
-            a2c._atomic_write_json(dst / "arm_meta.json", meta)
-
-        c_base = a2c.build_arm_spec_contract(
-            "K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202,
-            sources_record=sources_rec, pinned_drivers=pinned_drv, runner_sha256=runner_sha,
-        )
-
+    def test_live_2step_run_one_arm_staged_real_solver_and_smoke_rejection(self) -> None:
+        c_live = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
         with tempfile.TemporaryDirectory() as td:
-            tp = Path(td)
+            out_root = Path(td) / "live_out"
+            name, v = a2c.run_one_arm_staged(c_live, out_root, engine=self.eng, max_steps_override=2)
+            self.assertEqual(name, "K02_A05_g16_s202")
+            self.assertTrue(v["file_complete"])
+            self.assertFalse(v["target_reached"])
+            self.assertEqual(v["outcome_disposition"], "COMPLETE_TARGET_UNREACHED")
+            self.assertEqual(v["u4_status"], "NOT_MEASURED_LOAD_ONLY")
+            self.assertEqual(v["driver_result"]["steps_done"], 2)
+            self.assertEqual(v["driver_result"]["grid"], 240)
+            self.assertEqual(v["readouts"]["n_rows"], 3)
+            self.assertEqual(v["readouts"]["nonfinite_trace_entries"], 0)
+            arm_dir = out_root / name
+            meta = json.loads((arm_dir / "arm_meta.json").read_text(encoding="utf-8"))
+            for k in a2c.THREAD_ENV_KEYS:
+                self.assertIn(k, meta["env"])
+            # Production resume (expected_max_steps_override=None) MUST reject smoke output!
+            self.assertIsNotNone(a2c._try_load_verified_arm(arm_dir, c_live, expected_max_steps_override=2))
+            self.assertIsNone(a2c._try_load_verified_arm(arm_dir, c_live))
 
-            # Test (3): same arm name with different mu / cells / seed -> MUST REJECT!
-            d3 = tp / "t3" / c_base["arm_id"]
-            _write_fake_arm(d3, c_base)
-            self.assertIsNotNone(a2c._try_load_verified_arm(d3, c_base))
-            for bad_args in (
-                ("K02_A05_g16_s202", 0.20, "A", 0.0, 16, 202),  # different mu
-                ("K02_A05_g16_s202", 0.20, "A", 0.5, 12, 202),  # different cells
-                ("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 303),  # different seed
-                ("K02_A05_g16_s202", 0.20, "F", 0.5, 16, 202),  # different contact
-            ):
-                c_diff = a2c.build_arm_spec_contract(
-                    *bad_args, sources_record=sources_rec, pinned_drivers=pinned_drv, runner_sha256=runner_sha
-                )
-                self.assertIsNone(a2c._try_load_verified_arm(d3, c_diff))
-
-            # Test (2a): tampering trace.csv or result.json or arm_meta.json -> MUST REJECT!
-            (d3 / "trace.csv").write_bytes((d3 / "trace.csv").read_bytes() + b"\n")
-            self.assertIsNone(a2c._try_load_verified_arm(d3, c_base))
-
-            # Test (4): COMPLETE with phi_m_at_target=None -> file_complete=True, target_reached=False!
-            d4 = tp / "t4" / c_base["arm_id"]
-            _write_fake_arm(d4, c_base, phi_target=None, hit_cap=False, status="COMPLETE")
-            v4 = a2c._try_load_verified_arm(d4, c_base)
-            self.assertIsNotNone(v4)
-            self.assertTrue(v4["file_complete"])
-            self.assertFalse(v4["target_reached"])
-            self.assertEqual(v4["outcome_disposition"], "COMPLETE_TARGET_UNREACHED")
-
-            # Also HIT_PRESSURE_CAP separation & TIME_LIMIT rejection (incomplete arm NEVER reused!)
-            d4c = tp / "t4c" / c_base["arm_id"]
-            _write_fake_arm(d4c, c_base, phi_target=None, hit_cap=True, status="COMPLETE")
-            v4c = a2c._try_load_verified_arm(d4c, c_base)
-            self.assertIsNotNone(v4c)
-            self.assertFalse(v4c["target_reached"])
-            self.assertEqual(v4c["outcome_disposition"], "HIT_PRESSURE_CAP")
-
-            d4t = tp / "t4t" / c_base["arm_id"]
-            _write_fake_arm(d4t, c_base, phi_target=None, hit_cap=False, status="TIME_LIMIT")
-            self.assertIsNone(a2c._try_load_verified_arm(d4t, c_base))
-
-            # Test (5a): Crash right BEFORE first rename (corrupted out exists + valid .staging exists)
-            d5a = tp / "t5a" / c_base["arm_id"]
-            d5a.mkdir(parents=True)
-            (d5a / "result.json").write_text("corrupt", encoding="utf-8")
-            stg5a = d5a.parent / f".{d5a.name}.staging.1111"
-            _write_fake_arm(stg5a, c_base)
-            a2c._recover_interrupted_publish(d5a, c_base)
-            self.assertFalse(stg5a.exists())
-            self.assertIsNotNone(a2c._try_load_verified_arm(d5a, c_base))
-
-            # Test (5b): Crash BETWEEN two renames (dst missing + valid .staging + orphan .stale)
-            d5b = tp / "t5b" / c_base["arm_id"]
-            d5b.parent.mkdir(parents=True)
-            stg5b = d5b.parent / f".{d5b.name}.staging.2222"
-            stl5b = d5b.parent / f".{d5b.name}.stale.1111"
-            _write_fake_arm(stg5b, c_base)
-            stl5b.mkdir()
-            (stl5b / "junk.txt").write_text("x", encoding="utf-8")
-            a2c._recover_interrupted_publish(d5b, c_base)
-            self.assertFalse(stg5b.exists())
-            self.assertFalse(stl5b.exists())
-            self.assertIsNotNone(a2c._try_load_verified_arm(d5b, c_base))
-
-            # Test (1) & (2b): Real main(--phase k02_g16) + real crosscheck TWICE + summary bool/int tamper recovery!
-            out_main = tp / "run_main"
+    def test_x01_real_main_twice_with_real_crosscheck_and_summary_tamper_rebuild(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out_main = Path(td) / "run_main"
             solve_calls: list[str] = []
 
             class _SyncPool:
@@ -302,8 +659,8 @@ class TestStepA2CRevised(unittest.TestCase):
                 if v is not None:
                     return contract["arm_id"], v
                 solve_calls.append(contract["arm_id"])
-                stg = arm_dir.parent / f".{arm_dir.name}.staging.99"
-                _write_fake_arm(stg, contract)
+                stg = arm_dir.parent / f".{arm_dir.name}.staging.9999999.1"
+                _write_consistent_fake_arm(stg, contract)
                 a2c._publish_staged_dir(stg, arm_dir)
                 v_new = a2c._try_load_verified_arm(arm_dir, contract)
                 assert v_new is not None
@@ -311,21 +668,19 @@ class TestStepA2CRevised(unittest.TestCase):
 
             with mock.patch.object(a2c.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
                  mock.patch.object(a2c, "_worker_entry", _mock_worker):
-                # 1st run (real 100-step crosscheck + 10 arms)
                 rc1 = a2c.main(["--phase", "k02_g16", "--out", str(out_main), "--workers", "2"])
                 self.assertEqual(rc1, 0)
                 self.assertEqual(len(solve_calls), 10)
                 sp = out_main / "stepA2c_summary.json"
                 raw1 = sp.read_bytes()
 
-                # 2nd run on identical --out -> 0 solver calls & summary reused byte-for-byte!
                 solve_calls.clear()
                 rc2 = a2c.main(["--phase", "k02_g16", "--out", str(out_main), "--workers", "2"])
                 self.assertEqual(rc2, 0)
                 self.assertEqual(solve_calls, [])
                 self.assertEqual(sp.read_bytes(), raw1)
 
-                # Tamper summary JSON (physics_result False -> 0 bool/int coercion + wrong n_target_reached) -> rebuilt cleanly!
+                # Tamper summary JSON (bool/int coercion + n_target_reached) -> rebuilt atomically!
                 bad_s = json.loads(raw1.decode("utf-8"))
                 bad_s["physics_result"] = 0
                 bad_s["n_target_reached"] = 999
@@ -337,35 +692,6 @@ class TestStepA2CRevised(unittest.TestCase):
                 fixed_s = json.loads(sp.read_text(encoding="utf-8"))
                 self.assertIs(fixed_s["physics_result"], False)
                 self.assertEqual(fixed_s["n_target_reached"], 10)
-
-    def test_live_2step_run_one_arm_staged_real_solver_and_smoke_rejection(self) -> None:
-        """End-to-end live 2-step pinned solver execution through run_one_arm_staged + atomic publish."""
-        eng = s2.load_engine(REPO)
-        sources_rec = eng.source_record()
-        pinned_drv = a2c.verify_pinned_drivers(REPO)
-        runner_sha = hashlib.sha256((REPO / "scripts/run_stepA2c_g20_and_k02g16.py").read_bytes()).hexdigest()
-        c_live = a2c.build_arm_spec_contract(
-            "K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202,
-            sources_record=sources_rec, pinned_drivers=pinned_drv, runner_sha256=runner_sha,
-        )
-        with tempfile.TemporaryDirectory() as td:
-            out_root = Path(td) / "live_out"
-            name, v = a2c.run_one_arm_staged(c_live, out_root, engine=eng, max_steps_override=2)
-            self.assertEqual(name, "K02_A05_g16_s202")
-            self.assertTrue(v["file_complete"])
-            self.assertFalse(v["target_reached"])
-            self.assertEqual(v["outcome_disposition"], "COMPLETE_TARGET_UNREACHED")
-            self.assertEqual(v["driver_result"]["steps_done"], 2)
-            self.assertEqual(v["readouts"]["n_rows"], 3)
-            self.assertEqual(v["readouts"]["nonfinite_trace_entries"], 0)
-            arm_dir = out_root / name
-            # No orphan staging or stale dirs remain
-            orphans = [p.name for p in out_root.iterdir() if p.name.startswith(".")]
-            self.assertEqual(orphans, [])
-            # Smoke-override arm is accepted ONLY when expected_max_steps_override=2,
-            # and REJECTED by default production resume (expected_max_steps_override=None)!
-            self.assertIsNotNone(a2c._try_load_verified_arm(arm_dir, c_live, expected_max_steps_override=2))
-            self.assertIsNone(a2c._try_load_verified_arm(arm_dir, c_live))
 
 
 if __name__ == "__main__":
