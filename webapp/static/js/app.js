@@ -987,6 +987,12 @@
       state.tab = "all";
     }
     if (params.get("tab")) state.tab = params.get("tab");
+    if (params.get("confirmed") === "1") state.onlyConfirmed = true;
+    var reqSort = params.get("sort");
+    if (reqSort && /^(rank|name|fin_score|rebound_score|close|dd_1y|dd_6m|dd_3m|dd_1m|ret_1w|market_cap)$/.test(reqSort)) {
+      state.sortKey = reqSort;
+      state.sortDir = (reqSort === "rank" || reqSort === "name") ? "asc" : "desc";
+    }
 
     // Mobile filter drawer toggle
     var toggleBtn = document.getElementById("f-toggle-btn");
@@ -1028,6 +1034,7 @@
 
     var btnConf = document.getElementById("chip-confirmed");
     if (btnConf) {
+      btnConf.classList.toggle("on", state.onlyConfirmed);
       btnConf.addEventListener("click", function () {
         state.onlyConfirmed = !state.onlyConfirmed;
         btnConf.classList.toggle("on", state.onlyConfirmed);
@@ -1059,6 +1066,9 @@
     if (selFin) selFin.addEventListener("change", function () { state.minFin = Number(selFin.value); state.page = 1; renderScreener(); });
 
     document.querySelectorAll("table.stbl thead th[data-sort]").forEach(function (th) {
+      if (th.getAttribute("data-sort") === state.sortKey && state.sortKey !== "rank") {
+        th.classList.add(state.sortDir === "asc" ? "sort-asc" : "sort-desc");
+      }
       th.addEventListener("click", function () {
         var key = th.getAttribute("data-sort");
         if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";

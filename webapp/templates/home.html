@@ -10,34 +10,6 @@
   </div>
 </div>
 
-{# ── 상단 핵심 지표 4타일 (정직한 라벨 · 4/4+5/5 정확 구분) ── #}
-<section class="kpi-grid" aria-label="오늘의 핵심 요약">
-  <div class="kpi-card">
-    <div class="kpi-label">분석 완료 종목 수</div>
-    <div class="kpi-val">{{ S.meta.analyzed_count | fmt_int }}</div>
-    <div class="kpi-note">
-      KOSPI {{ S.meta.market_counts.get('KOSPI', 0) | fmt_int }} ·
-      KOSDAQ {{ S.meta.market_counts.get('KOSDAQ', 0) | fmt_int }} ·
-      ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}
-    </div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">⭐ 기술 조건 5/5 충족</div>
-    <div class="kpi-val gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</div>
-    <div class="kpi-note">5개 기술 조건 통과 (수익률 보장 아님)</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">재무 3/4+ &amp; 기술 5/5</div>
-    <div class="kpi-val ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</div>
-    <div class="kpi-note">재무 4/4 · 기술 5/5 동시 {{ S.meta.fin4_and_rebound5_exact | default(0) | fmt_int }}종목</div>
-  </div>
-  <div class="kpi-card">
-    <div class="kpi-label">🔥 단기 급등 주의</div>
-    <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
-    <div class="kpi-note">1주 +15% 이상 급등 — 추격 매수 주의</div>
-  </div>
-</section>
-
 {# ── 1) 국내 시장 체온 · 수급 + 글로벌 핵심 지표 (시리즈별 관측 시각·세션 명시) ── #}
 <section class="panel" style="margin-bottom:18px;">
   <div class="panel-head">
@@ -163,6 +135,46 @@
     {% endfor %}
   </div>
 </section>
+
+{# ── 전종목 스크리너 집계 토글 (기본 접힘 · 클릭 시 4타일 상세 및 바로가기 펼침) ── #}
+<details class="kpi-fold" aria-label="전종목 스크리너 집계 요약">
+  <summary class="kpi-fold-bar">
+    <span class="kpi-fold-title">전종목 스크리너 집계</span>
+    <span class="kpi-fold-chips">
+      <span class="kpi-chip">분석 <b>{{ S.meta.analyzed_count | fmt_int }}</b></span>
+      <span class="kpi-chip">⭐ 기술 5/5 <b class="gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</b></span>
+      <span class="kpi-chip">재무 3+·기술 5/5 <b class="ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</b></span>
+      <span class="kpi-chip">🔥 급등 주의 <b class="up">{{ S.meta.surge_warn_count | fmt_int }}</b></span>
+    </span>
+    <span class="kpi-fold-caret" aria-hidden="true"></span>
+  </summary>
+  <section class="kpi-grid kpi-fold-body" aria-label="전종목 스크리너 세부 집계">
+    <a href="/screener?tab=all" class="kpi-card kpi-link">
+      <div class="kpi-label">분석 완료 종목 수</div>
+      <div class="kpi-val">{{ S.meta.analyzed_count | fmt_int }}</div>
+      <div class="kpi-note">
+        KOSPI {{ S.meta.market_counts.get('KOSPI', 0) | fmt_int }} ·
+        KOSDAQ {{ S.meta.market_counts.get('KOSDAQ', 0) | fmt_int }} ·
+        ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}
+      </div>
+    </a>
+    <a href="/screener?tab=all&amp;confirmed=1" class="kpi-card kpi-link">
+      <div class="kpi-label">⭐ 기술 조건 5/5 충족</div>
+      <div class="kpi-val gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</div>
+      <div class="kpi-note">5개 기술 조건 통과 (수익률 보장 아님)</div>
+    </a>
+    <a href="/screener?tab=top30" class="kpi-card kpi-link">
+      <div class="kpi-label">재무 3/4+ &amp; 기술 5/5</div>
+      <div class="kpi-val ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</div>
+      <div class="kpi-note">재무 4/4 · 기술 5/5 동시 {{ S.meta.fin4_and_rebound5_exact | default(0) | fmt_int }}종목</div>
+    </a>
+    <a href="/screener?tab=all&amp;sort=ret_1w" class="kpi-card kpi-link">
+      <div class="kpi-label">🔥 단기 급등 주의</div>
+      <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
+      <div class="kpi-note">1주 +15% 이상 급등 — 추격 매수 주의</div>
+    </a>
+  </section>
+</details>
 
 {# ── 3) 재무·기술 조건 상위 TOP 10 + 4) 💬 오늘의 국장 만화·핫이슈 ── #}
 <section class="home-bottom-grid">
