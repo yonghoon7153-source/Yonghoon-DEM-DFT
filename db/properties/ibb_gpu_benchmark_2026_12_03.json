@@ -1,0 +1,66 @@
+{
+ "property": "ibb_gpu_benchmark",
+ "date": "2026-12-02 ~ 2026-12-03",
+ "question": "학교 GPU 클러스터 ibb (RTX 3090 24 GB) 에서 우리 QE 7.4.1 GPU 가 gabia · kgy 와 같은 답을 내나 — 그리고 장 수 (1 · 3 · 4) · 노드 나눔 · 병렬 방식 (평면파 나눔 / k 풀) 별로 얼마나 빠르고 장마다 메모리가 얼마인가",
+ "why": "ibb 를 큰 계산 (24 GB 넘는 잡 · 우주배터리 K1 · a5 류) 에 쓰기 전에 기계 정합과 배치 규칙을 실측으로 정한다. 사용자 12-03 '잘 db화해놔'.",
+ "setup": {
+  "machine": "ibb (학교 Slurm 클러스터 · 주소 · 계정은 저장소에 쓰지 않는다) · 파티션 rtx3090 = 노드 gpu02 · gpu03 · 노드마다 RTX 3090 24 GB (24576 MiB) × 4 · CPU 80 · RAM 515 GB · 장 사이 PCIe (NVLink 없음) · 다른 사용자와 같이 쓰는 파티션",
+  "qos": "rtx3090-5 (계정 전체 GPU 5 · CPU 100 · 2026-12-03 ~ 2027-01-02 · 잡 7 일 이내) — 12-02 시험 때는 rtx3090-3 (GPU 3 · CPU 60)",
+  "build": "QE 7.4.1 GPU · NVHPC 24.11 · CUDA · GPU_ARCH 86 · MPI = HPC-X 2.20 (ldd) · OMP_NUM_THREADS=1 · 런타임 tools/lib/qe_gpu_runtime.sh",
+  "env_record": {
+   "machine": "ibb",
+   "gpu_driver": "NVIDIA GeForce RTX 3090, 570.124.06",
+   "pw_x_sha256": "33989c41760b9a301bc06d29c1345a8d1d6de1ecd8efb89b3d662b95b99cd35e",
+   "neb_x_sha256": "1eacdeecbd2600f431399166aeb7d98195ec42dc2341bd1908b65b0a650c8fe1",
+   "uma_pip_list_sha256": "52340c7e994938f3cc61c2162869f7efc4d1595b79bc4ad82313d3ae2e9e3627",
+   "versions": {
+    "torch": "2.8.0+cu128",
+    "fairchem-core": "2.21.0",
+    "ase": "3.29.0",
+    "numpy": "2.4.6"
+   },
+   "python": "3.11.18"
+  },
+  "env_record_출처": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json 키 '⏩_개정_5_시작_조건_②_ibb_환경_기록_2026_12_02 (기계 기록 · α 결과 아님)'",
+  "system": "LPSCl 소셀 유리 모델 A_s3 (120 원자 · 원소 4) · PBE · ecutwfc 52 / ecutrho 520 Ry · gaussian 0.01 Ry · conv_thr 1e-8 · GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P) · 입력 db/raw/lpscl_glass_model_check_2026_10_19/qe_sp/ (sp/A_s3 = Γ · kpt/k222_A_s3 = k 2×2×2 · k 8 개)",
+  "reference": {
+   "Gamma_E_Ry": -2428.95245987,
+   "k222_E_Ry": -2428.95718263,
+   "출처": "gabia 출력 (Γ: kgy 와 같음) · db/raw/lpscl_glass_model_check_2026_10_19/qe_sp_gabia_k222_2026_10_23/",
+   "gabia_A6000_한장_s": {
+    "Gamma": 162,
+    "k222": 3302
+   },
+   "kgy_3090_한장_Gamma_s": 585
+  },
+  "job_script": "~/work/ibb_jobs/bench.sbatch (setup/new_server_ibb_setup.sh 의 틀 · 결과 폴더 ~/work/ibb_bench_2026_12/<잡이름>/ · done.txt RC · WALL_S · gpumem.csv 5 초 간격)"
+ },
+ "measured": {
+  "표": "db/properties/ibb_gpu_benchmark_2026_12_03.csv (Origin 용 · 열 이름 = job_id · job_name · kmesh · n_gpu · n_node · parallel_mode · npool · wall_s_job · pwscf_wall_s · gpu_mem_max_per_card_GB · total_energy_Ry · dE_vs_gabia_Ry · rc · note)",
+  "wall_s_job": "잡 스크립트가 잰 pw.x 앞뒤 시간 (MPI 기동 포함) · pwscf_wall_s = QE 가 찍은 WALL (아는 것만)",
+  "gpu_mem_max_per_card_GB": "gpumem.csv (5 초 표본) 의 모든 장 중 최댓값 — 장마다 상한을 보는 값",
+  "에너지_정합": "기록된 다섯 값 다 gabia 와 3e-8 Ry 안 (conv_thr 1e-8) · 값을 안 적은 A_G3p · K_X3p 도 사용자 화면에서 2e-8 안",
+  "UMA_한점": "natoms 128 · E −543.9497 eV · cuda · D3 (simple-dftd3) import OK",
+  "사슬_재현": "LZO_gap 383558 (Li₂ZrO₃ vc-relax → scf → fixed nscf · 1 장 · 1148 s · 최대 1.9 GB) — 띠틈 3.9345 eV (11-16 kgy 와 차 0.0000) · 부피 차 −0.000 % → 재현 (카드 hyeokju_lzo_stage2a_li2zro3_gap_card_2026_11_16.json 키 '⏩_ibb_재현_2026_12_03')"
+ },
+ "verdict": {
+  "정합": "ibb QE GPU 는 gabia · kgy 와 같은 답을 낸다 (단일점 Γ · k222 · 병렬 방식 넷 · vc-relax 사슬) — 판정 기준은 각 시험 전에 open_items 에 적었다.",
+  "배치_규칙": [
+   "잡 하나는 한 노드 안에서만 — 두 노드 평면파 나눔은 2 배 느리고 (K_X3p) · 두 노드 k 풀은 이 크기에서 끝에 GPU 메모리가 넘친다 (K_X3k)",
+   "한 장 (24 GB) 에 안 드는 잡 = 한 노드 여러 장 평면파 나눔 (-nk 1) — 장마다 메모리가 거의 1/N (3 장 14.4 → 4 장 10.7 GB) · 3 → 4 장 ×1.34 (이상치 4/3)",
+   "한 장에 드는 잡 = k 풀 (-nk = 장 수) 이 더 빠르다 — 4 풀 789 s 대 평면파 920 s · 단 계산 전체가 장마다 들어가야 한다 (4 풀 18.7 GB · 3 풀 21.8 GB)",
+   "Γ 120 원자 = 한 장 (3 장 평면파 나눔은 1.16 배뿐)",
+   "QE GPU 잡은 장마다 CPU 4–8 (OMP 1) — 장마다 20 × 4 = 노드 CPU 전부를 달라고 하면 남의 잡 때문에 못 뜬다 (12-03 실측)",
+   "4 장을 어떻게 쓸지 (잡 크기 문턱 · 다른 잡과 나눔) 는 사용자가 정한다"
+  ]
+ },
+ "⛔_이_기록이_말하지_않는_것": [
+  "다른 계의 속도 — 120 원자 · k 8 개 한 계에서만 쟀다. k 풀의 이득은 k 점 수가 풀 수로 어떻게 나뉘는지에 달려 있다",
+  "잡마다 한 번씩만 쟀다 (반복 없음) — 같은 노드의 남의 잡이 시간에 끼었을 수 있다",
+  "장마다 메모리는 5 초 표본의 최댓값이라 짧은 봉우리는 놓칠 수 있다",
+  "CPU 만으로 돌린 속도 (A_C60g) 는 재지 못했다 — QE run 은 원래 GPU 로만 한다",
+  "neb.x 는 해시만 기록했고 실행 시험은 안 했다",
+  "물리 값이 아니다 — 기계 성능 · 정합 기록이다 (에너지는 정합 확인용)"
+ ],
+ "source": "kb/open_items.md ibb 줄 (12-02 Phase 5–8 · 12-03 4 장 시험 · LZO 재현) · 잡 틀 setup/new_server_ibb_setup.sh · lmb 작업 파일 db/inputs/ibb_lmb_2026_12_03/ · 감시 tools/electronic/watch_qe_chain_ibb.sh"
+}
