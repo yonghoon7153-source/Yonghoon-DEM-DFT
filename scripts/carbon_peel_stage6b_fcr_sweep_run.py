@@ -372,16 +372,86 @@ def _parse_strict_int_token(tok: str) -> int:
     return int(s)
 
 
+def _parse_strict_nonneg_int_value(raw: Any) -> tuple[int | None, bool, str]:
+    """Validate an engine marker bond count: accept exact finite non-negative integer (e.g. 108 or 108.0),
+    reject booleans, NaN/Inf, negative values, or fractional floats like 108.49 without raising (3E-W02)."""
+    if isinstance(raw, bool) or raw is None:
+        return None, False, "invalid_engine_marker_type"
+    if isinstance(raw, int):
+        if raw < 0:
+            return None, False, "negative_engine_marker"
+        return int(raw), True, "ok"
+    if isinstance(raw, str):
+        s = raw.strip()
+        if not s:
+            return None, False, "empty_engine_marker"
+        try:
+            fv = float(s)
+        except ValueError:
+            return None, False, "non_numeric_engine_marker"
+    else:
+        try:
+            fv = float(raw)
+        except (TypeError, ValueError):
+            return None, False, "non_numeric_engine_marker"
+    if not math.isfinite(fv):
+        return None, False, "nonfinite_engine_marker"
+    if fv < 0.0:
+        return None, False, "negative_engine_marker"
+    if not fv.is_integer():
+        return None, False, "non_integer_engine_marker"
+    return int(fv), True, "ok"
+
+
+def parse_bond_engine_markers(text: str) -> dict[str, dict[str, Any]]:
+    """Parse STATE_BONDS_* lines strictly: accept exact ints (108, 108.0), flag nonfinite/fractional/conflicting markers (3E-W02)."""
+    out: dict[str, dict[str, Any]] = {}
+    valid_keys = {f"STATE_BONDS_{st.upper()}" for st in STAGE_ORDER}
+    for raw_ln in text.splitlines():
+        s = raw_ln.strip()
+        if not s.startswith("STATE_BONDS_"):
+            continue
+        parts = s.split()
+        key = parts[0]
+        if key not in valid_keys:
+            continue
+        nb_tok: str | None = None
+        for tok in parts[1:]:
+            if tok.startswith("nb="):
+                nb_tok = tok[3:]
+                break
+        if nb_tok is None:
+            val, ok, rsn = None, False, "missing_nb_token"
+        else:
+            val, ok, rsn = _parse_strict_nonneg_int_value(nb_tok)
+        if key not in out:
+            out[key] = {"nb": val if ok else None, "marker_valid": ok, "marker_reason": rsn, "raw_tokens": [nb_tok]}
+        else:
+            prev = out[key]
+            prev["raw_tokens"].append(nb_tok)
+            if not ok:
+                prev["nb"] = None
+                prev["marker_valid"] = False
+                prev["marker_reason"] = rsn
+            elif prev["marker_valid"] and prev["nb"] != val:
+                prev["nb"] = None
+                prev["marker_valid"] = False
+                prev["marker_reason"] = "conflicting_duplicate_engine_marker"
+    return out
+
+
 def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, bool, str]:
     """Strictly parse a single-snapshot LAMMPS local bond dump (index c_bprop[1] c_bprop[2] c_bprop[3]).
 
-    R2-6B03 / 3D-W01 / 3D-W02 fail-closed contract:
-      - Distinguishes a syntactically valid 0-bond dump (all required LAMMPS headers present,
-        NUMBER OF ENTRIES == 0, and ZERO trailing data rows) from missing, 0-byte, truncated,
-        overlong (trailing rows after NUMBER OF ENTRIES), or malformed files.
+    R2-6B03 / 3D-W01 / 3D-W02 / 3E-W01 fail-closed contract:
+      - Consumes strictly in order: TIMESTEP -> NUMBER OF ENTRIES -> BOX BOUNDS (3 lines) ->
+        ENTRIES -> exact declared data rows -> EOF, rejecting ANY unexpected non-blank record
+        between headers (no forward-scanning past data or corrupted frames!).
+      - Distinguishes a syntactically valid 0-bond dump from missing, 0-byte, truncated,
+        overlong, duplicate-bond, or malformed files.
       - Maps semantic bond columns by header name (c_bprop[1..3] or btype/batom1/batom2) in any
-        order, requires exact per-row column count matching the header, and parses type/IDs/index
-        as strict integers.
+        order, requires exact per-row column count matching the header, parses type/IDs/index
+        as strict integers, and rejects duplicate bond keys so len(bonds) == n_entries.
     Returns (bonds_set_or_None, parse_ok, reason_str).
     """
     if not path.is_file():
@@ -396,22 +466,29 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
     n = len(lines)
     idx = 0
 
-    # Require ITEM: TIMESTEP + integer timestep
-    while idx < n and lines[idx].strip() != "ITEM: TIMESTEP":
-        idx += 1
+    def _skip_blank() -> None:
+        nonlocal idx
+        while idx < n and not lines[idx].strip():
+            idx += 1
+
+    # 1) Strict ITEM: TIMESTEP + integer timestep (zero non-blank lines skipped before it)
+    _skip_blank()
+    if idx >= n or lines[idx].strip() != "ITEM: TIMESTEP":
+        return None, False, "unexpected_or_missing_timestep_header"
     if idx + 1 >= n:
-        return None, False, "missing_timestep_header"
+        return None, False, "missing_timestep_value"
     try:
         _parse_strict_int_token(lines[idx + 1])
     except ValueError:
         return None, False, "invalid_timestep_value"
     idx += 2
 
-    # Require ITEM: NUMBER OF ENTRIES + non-negative integer
-    while idx < n and lines[idx].strip() != "ITEM: NUMBER OF ENTRIES":
-        idx += 1
+    # 2) Strict ITEM: NUMBER OF ENTRIES + non-negative integer
+    _skip_blank()
+    if idx >= n or lines[idx].strip() != "ITEM: NUMBER OF ENTRIES":
+        return None, False, "unexpected_or_missing_number_of_entries"
     if idx + 1 >= n:
-        return None, False, "missing_number_of_entries"
+        return None, False, "missing_number_of_entries_value"
     try:
         n_entries = _parse_strict_int_token(lines[idx + 1])
     except ValueError:
@@ -420,27 +497,29 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
         return None, False, "negative_number_of_entries"
     idx += 2
 
-    # Require ITEM: BOX BOUNDS + 3 numeric lines
-    while idx < n and not lines[idx].strip().startswith("ITEM: BOX BOUNDS"):
-        idx += 1
+    # 3) Strict ITEM: BOX BOUNDS + 3 finite numeric lines
+    _skip_blank()
+    if idx >= n or not lines[idx].strip().startswith("ITEM: BOX BOUNDS"):
+        return None, False, "unexpected_or_missing_box_bounds"
     if idx + 3 >= n:
-        return None, False, "missing_or_truncated_box_bounds"
+        return None, False, "truncated_box_bounds"
     for b_off in (1, 2, 3):
         bparts = lines[idx + b_off].split()
         if len(bparts) < 2:
             return None, False, "malformed_box_bounds"
         try:
-            float(bparts[0])
-            float(bparts[1])
+            b0 = float(bparts[0])
+            b1 = float(bparts[1])
+            if not (math.isfinite(b0) and math.isfinite(b1)):
+                return None, False, "nonfinite_box_bounds"
         except ValueError:
             return None, False, "non_numeric_box_bounds"
     idx += 4
 
-    # Require ITEM: ENTRIES with named semantic bond columns (3D-W02)
-    while idx < n and not lines[idx].strip().startswith("ITEM: ENTRIES"):
-        idx += 1
-    if idx >= n:
-        return None, False, "missing_entries_header"
+    # 4) Strict ITEM: ENTRIES immediately after BOX BOUNDS (rejects any pre-header data rows, 3E-W01!)
+    _skip_blank()
+    if idx >= n or not lines[idx].strip().startswith("ITEM: ENTRIES"):
+        return None, False, "unexpected_record_before_entries"
     hdr_cols = lines[idx].strip().split()[2:]
     if len(hdr_cols) < 4 or len(set(hdr_cols)) != len(hdr_cols):
         return None, False, "invalid_entries_columns"
@@ -457,7 +536,7 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
     i_idx = hdr_cols.index("index") if "index" in hdr_cols else None
     idx += 1
 
-    # Require exact n_entries parseable rows (no truncation AND no extra trailing rows, 3D-W01)
+    # 5) Require exact n_entries parseable unique bond rows (no truncation, no duplicates, no trailing rows, 3E-W01)
     if idx + n_entries > n:
         return None, False, "truncated_entries_rows"
     bonds: set[tuple[int, int, int]] = set()
@@ -476,9 +555,12 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
             return None, False, "non_integer_entry_row"
         if a1 > a2:
             a1, a2 = a2, a1
-        bonds.add((bt, a1, a2))
+        bkey = (bt, a1, a2)
+        if bkey in bonds:
+            return None, False, "duplicate_bond_entry"
+        bonds.add(bkey)
 
-    # 3D-W01: Reject any non-empty trailing rows after declared NUMBER OF ENTRIES (single-snapshot contract)
+    # 6) Reject any non-empty trailing rows after declared NUMBER OF ENTRIES (single-snapshot contract)
     if any(ln.strip() for ln in lines[idx:]):
         return None, False, "extra_trailing_rows_after_entries"
     return bonds, True, ("ok_zero_bonds" if n_entries == 0 else "ok")
@@ -492,16 +574,15 @@ def parse_bond_dump(path: Path) -> set[tuple[int, int, int]]:
     return bonds
 
 
-def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict[str, Any]:
+def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Compute exact per-stage surviving counts & per-transition broken counts by bond type (1=intra, 2=cross).
 
-    R2-6B03 strict fail-closed contract:
-      - Distinguishes valid 0-bond dumps from missing, 0-byte, truncated, or malformed dumps.
-      - Independently requires BOTH a valid parsed bond dump AND the engine STATE_BONDS_* marker.
-      - Sets verification_scope='mismatch_dump_vs_engine_marker' when dump_matches_lammps is False
-        (never 'independent_engine_marker_verified' on mismatch!).
-      - Sets transition broken counts to None whenever either endpoint dump is missing/invalid OR
-        mismatches the independent engine marker.
+    R2-6B03 / 3E-W01 / 3E-W02 strict fail-closed contract:
+      - Distinguishes valid 0-bond dumps from missing, 0-byte, truncated, duplicate-bond, or malformed dumps.
+      - Validates independent engine STATE_BONDS_* markers strictly (exact non-negative integer; rejects
+        NaN/Inf, fractional values like 108.49, and conflicting duplicate markers without crashing).
+      - Propagates None to transitions & top-level vgcf_bond_stats on invalid dumps, marker mismatches,
+        or invalid/conflicting engine markers.
     """
     sets: dict[str, set[tuple[int, int, int]] | None] = {}
     counts: dict[str, dict[str, Any]] = {}
@@ -511,9 +592,21 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
         bset, parse_ok, parse_reason = try_parse_bond_dump(p) if dump_present else (None, False, "missing_file")
         sets[st] = bset if parse_ok else None
         st_entry = states.get(f"STATE_BONDS_{st.upper()}")
-        raw_nb = st_entry.get("nb") if isinstance(st_entry, dict) else None
-        lmp_nb = int(round(raw_nb)) if raw_nb is not None else None
-        marker_present = (lmp_nb is not None)
+        marker_present = isinstance(st_entry, dict) and (
+            ("marker_valid" in st_entry) or ("nb" in st_entry and st_entry.get("nb") is not None)
+        )
+        marker_valid: bool | None = None
+        marker_reason = "missing"
+        lmp_nb: int | None = None
+        if marker_present and isinstance(st_entry, dict):
+            if "marker_valid" in st_entry:
+                marker_valid = bool(st_entry["marker_valid"])
+                marker_reason = str(st_entry.get("marker_reason", "ok" if marker_valid else "invalid"))
+                if marker_valid:
+                    lmp_nb, marker_valid, marker_reason = _parse_strict_nonneg_int_value(st_entry.get("nb"))
+            else:
+                lmp_nb, marker_valid, marker_reason = _parse_strict_nonneg_int_value(st_entry.get("nb"))
+
         if parse_ok and bset is not None:
             t1 = sum(1 for bt, _, _ in bset if bt == 1)
             t2 = sum(1 for bt, _, _ in bset if bt == 2)
@@ -522,18 +615,21 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
         else:
             t1 = t2 = other = tot = None
 
-        if parse_ok and marker_present:
-            matches: bool | None = (tot == lmp_nb)
-            scope = "independent_engine_marker_verified" if matches else "mismatch_dump_vs_engine_marker"
-        elif not dump_present:
-            matches = None
+        if not dump_present:
+            matches: bool | None = None
             scope = "unverified_missing_dump"
         elif not parse_ok:
             matches = None
             scope = "unverified_invalid_dump"
-        else:
+        elif not marker_present:
             matches = None
             scope = "unverified_missing_engine_marker"
+        elif marker_valid is not True or lmp_nb is None:
+            matches = None
+            scope = "unverified_invalid_engine_marker"
+        else:
+            matches = (tot == lmp_nb)
+            scope = "independent_engine_marker_verified" if matches else "mismatch_dump_vs_engine_marker"
 
         counts[st] = {
             "dump_file_present": dump_present,
@@ -545,6 +641,8 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
             "other": other,
             "lammps_bonds_var": lmp_nb,
             "engine_marker_present": marker_present,
+            "engine_marker_valid": marker_valid,
+            "engine_marker_reason": marker_reason,
             "dump_matches_lammps": matches,
             "verification_scope": scope,
         }
@@ -552,8 +650,10 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
     transitions: dict[str, dict[str, int | None]] = {}
     for a, b in zip(STAGE_ORDER[:-1], STAGE_ORDER[1:]):
         sa, sb = sets[a], sets[b]
-        ma, mb = counts[a]["dump_matches_lammps"], counts[b]["dump_matches_lammps"]
-        if sa is None or sb is None or (ma is False) or (mb is False):
+        ca, cb = counts[a], counts[b]
+        bad_a = (sa is None) or (ca["dump_matches_lammps"] is False) or (ca["engine_marker_valid"] is False)
+        bad_b = (sb is None) or (cb["dump_matches_lammps"] is False) or (cb["engine_marker_valid"] is False)
+        if bad_a or bad_b:
             transitions[f"{a}_to_{b}"] = {
                 "broken_total": None,
                 "broken_type1_intra": None,
@@ -561,6 +661,7 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
                 "gained_unexpected": None,
             }
         else:
+            assert sa is not None and sb is not None
             lost = sa - sb
             gained = sb - sa
             transitions[f"{a}_to_{b}"] = {
@@ -573,12 +674,14 @@ def analyze_bond_stages(tdir: Path, states: dict[str, dict[str, float]]) -> dict
 
 
 def _verified_stage_total(stage_rec: dict[str, Any] | None) -> int | None:
-    """Return verified stage bond count iff dump parsed cleanly and did NOT mismatch engine marker (3D-W03)."""
+    """Return verified stage bond count iff dump parsed cleanly and engine marker did NOT fail or mismatch (3D-W03, 3E-W02)."""
     if not isinstance(stage_rec, dict):
         return None
     if stage_rec.get("dump_parse_ok") is not True:
         return None
     if stage_rec.get("dump_matches_lammps") is False:
+        return None
+    if stage_rec.get("engine_marker_valid") is False:
         return None
     tot = stage_rec.get("total")
     return int(tot) if (isinstance(tot, int) and not isinstance(tot, bool)) else None
@@ -616,7 +719,7 @@ def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: s
     derived = json.loads(json.dumps(prev))
     bdir = out_dir / "bonds_raw" / cid
     marker_file = bdir / "engine_state_markers.txt"
-    raw_states = s6.parse_states(marker_file.read_text(encoding="utf-8")) if marker_file.is_file() else {}
+    raw_states = parse_bond_engine_markers(marker_file.read_text(encoding="utf-8")) if marker_file.is_file() else {}
 
     if "bond_stage_type_audit" in prev:
         derived["archived_bond_stage_type_audit_verbatim"] = json.loads(json.dumps(prev["bond_stage_type_audit"]))
@@ -625,7 +728,7 @@ def normalize_stage6b_reused_receipt(prev: dict[str, Any], out_dir: Path, cid: s
     live_audit = analyze_bond_stages(bdir, raw_states)
     derived["bond_stage_type_audit"] = live_audit
     derived["vgcf_bond_stats"] = derive_vgcf_bond_stats_from_audit(live_audit)
-    derived["audit_schema_version"] = "r2_6b03_v4"
+    derived["audit_schema_version"] = "r2_6b03_v5"
     derived["derived_on_reuse"] = True
     return derived
 
@@ -764,7 +867,8 @@ def run_one_case(spec: dict[str, Any], lmp_bin: str, out_dir: Path, smoke_mode: 
             raise RuntimeError(f"{cid} failed (rc={proc.returncode}):\n{proc.stdout[-2500:]}\n{proc.stderr[-1500:]}")
 
         states = s6.parse_states(proc.stdout)
-        bond_audit = analyze_bond_stages(tdir, states)
+        bond_markers = parse_bond_engine_markers(proc.stdout)
+        bond_audit = analyze_bond_stages(tdir, bond_markers)
         st_c = bond_audit["stages"]
         bond_stats = derive_vgcf_bond_stats_from_audit(bond_audit)
         exact_peak = compute_exact_contact_metrics(tdir / "pairs_peak_comp.dump", bed["A_app_um2"], ptbl)

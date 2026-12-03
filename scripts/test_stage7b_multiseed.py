@@ -504,6 +504,94 @@ class TestStage7BMultiseed(unittest.TestCase):
             self.assertEqual(der["vgcf_bond_stats"]["nbonds_broken_comp"], 4)
             self.assertEqual(der["archived_vgcf_bond_stats_verbatim"]["nbonds_vgcf_post_comp"], 108)
 
+    def test_r3e_w01_w02_strict_single_frame_no_preheader_no_dup_and_marker_integrity(self) -> None:
+        """Round 3E R2-6B03 (3E-W01/3E-W02): reject pre-ENTRIES rows, corrupted 1st+2nd frame, duplicate bonds, fractional/NaN/Inf/conflicting markers."""
+        import carbon_peel_stage6b_fcr_sweep_run as s6b
+
+        def _valid_dump(rows: list[tuple[int, int, int]]) -> str:
+            hdr = (
+                f"ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n{len(rows)}\n"
+                "ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\n"
+                "ITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+            )
+            body = "".join(f"{i} {bt} {a1} {a2}\n" for i, (bt, a1, a2) in enumerate(rows, 1))
+            return hdr + body
+
+        r_init = [(1, 1, 2), (1, 2, 3), (2, 1, 10), (2, 2, 11)]
+        r_post = [(1, 1, 2), (1, 2, 3), (2, 1, 10)]
+        with tempfile.TemporaryDirectory(prefix="r3e_w_") as td:
+            tp = Path(td)
+
+            # 1) 3E-W01: Declared 0 entries with data rows moved BEFORE ITEM: ENTRIES -> MUST FAIL parse & return None broken!
+            pre_entries = (
+                "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n0\n"
+                "ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\n"
+                "1 1 1 2\n2 1 2 3\n3 2 1 10\n"
+                "ITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+            )
+            p_pre = tp / "pre_entries.dump"
+            p_pre.write_text(pre_entries, encoding="utf-8")
+            b, ok, rsn = s6b.try_parse_bond_dump(p_pre)
+            self.assertIsNone(b)
+            self.assertFalse(ok)
+            self.assertEqual(rsn, "unexpected_record_before_entries")
+
+            # 2) 3E-W01: Corrupted 1st frame ENTRIES + appended 2nd frame -> MUST FAIL parse (zero cross-frame splicing)!
+            spliced = (
+                "ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n3\n"
+                "ITEM: BOX BOUNDS pp pp ff\n0 2\n0 2\n0 4\n"
+                "CORRUPTED_HEADER\n1 1 1 2\n2 1 2 3\n3 2 1 10\n"
+                + _valid_dump([(1, 1, 2), (2, 5, 6), (2, 7, 8)])
+            )
+            p_spl = tp / "spliced.dump"
+            p_spl.write_text(spliced, encoding="utf-8")
+            self.assertFalse(s6b.try_parse_bond_dump(p_spl)[1])
+
+            # 3) 3E-W01: Duplicate bond key within declared n_entries -> MUST FAIL parse (len(bonds) == n_entries)!
+            p_dup = tp / "dup_bond.dump"
+            p_dup.write_text(_valid_dump([(1, 1, 2), (1, 2, 1), (2, 1, 10)]), encoding="utf-8")
+            bd, okd, rsnd = s6b.try_parse_bond_dump(p_dup)
+            self.assertIsNone(bd)
+            self.assertFalse(okd)
+            self.assertEqual(rsnd, "duplicate_bond_entry")
+
+            # 4) 3E-W02: Engine markers — exact 3 and 3.0 pass; 3.49 / nan / inf / -1 / conflicting 2 vs 3 -> unverified_invalid_engine_marker (no crash, top-level None)!
+            bdir = tp / "markers_case"
+            bdir.mkdir()
+            (bdir / "bonds_init.dump").write_text(_valid_dump(r_init), encoding="utf-8")
+            for st in s6b.STAGE_ORDER[1:]:
+                (bdir / f"bonds_{st}.dump").write_text(_valid_dump(r_post), encoding="utf-8")
+
+            ok_txt = (
+                "STATE_BONDS_INIT nb=4\n"
+                "STATE_BONDS_AFTER_FORM nb=3.0\n"
+                "STATE_BONDS_AFTER_OPER nb=3\n"
+                "STATE_BONDS_AFTER_UNLOAD nb=3.0\n"
+                "STATE_BONDS_END_PEEL nb=3\n"
+            )
+            aud_ok = s6b.analyze_bond_stages(bdir, s6b.parse_bond_engine_markers(ok_txt))
+            self.assertTrue(all(aud_ok["stages"][s]["dump_matches_lammps"] is True for s in s6b.STAGE_ORDER))
+            self.assertEqual(s6b.derive_vgcf_bond_stats_from_audit(aud_ok)["nbonds_broken_comp"], 1)
+
+            for bad_line in (
+                "STATE_BONDS_AFTER_UNLOAD nb=3.49\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=nan\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=inf\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=-1\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=2\nSTATE_BONDS_AFTER_UNLOAD nb=3\n",
+            ):
+                m_txt = (
+                    "STATE_BONDS_INIT nb=4\nSTATE_BONDS_AFTER_FORM nb=3\n"
+                    "STATE_BONDS_AFTER_OPER nb=3\n" + bad_line + "STATE_BONDS_END_PEEL nb=3\n"
+                )
+                aud_b = s6b.analyze_bond_stages(bdir, s6b.parse_bond_engine_markers(m_txt))
+                st_u = aud_b["stages"]["after_unload"]
+                self.assertEqual(st_u["verification_scope"], "unverified_invalid_engine_marker", bad_line)
+                self.assertIs(st_u["engine_marker_valid"], False)
+                self.assertIsNone(st_u["dump_matches_lammps"])
+                self.assertIsNone(aud_b["transitions"]["after_oper_to_after_unload"]["broken_total"])
+                self.assertIsNone(s6b.derive_vgcf_bond_stats_from_audit(aud_b)["nbonds_broken_comp"])
+
 
 if __name__ == "__main__":
     unittest.main()
