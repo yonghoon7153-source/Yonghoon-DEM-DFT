@@ -1,0 +1,98 @@
+#!/bin/bash
+# watch_qe_chain_ibb.sh — ibb 의 QE 사슬 잡 (01_* → 02_* → 03_* : vc-relax/relax · scf · nscf) 잡 맞춤 감시.
+#   watch -n 30 'bash ~/work/ibb_jobs/watch_qe_chain_ibb.sh 383558'
+#   계산 폴더 = RUN (주면 그것) · 아니면 ~/ahj/runs/*_<JOBID> · ~/work/ibb_jobs/*_<JOBID>.
+#   재현 판정 기준 (결과 전에 정한 값 · 환경변수): GAP_REF eV · GAP_TOL eV · VOL_TOL % — 기본 = LZO_gap (3.9345 · 0.005 · 0.1).
+# 보는 것: Slurm 상태 · 단계 표 · 이완 (BFGS 스텝 · 에너지 · 힘 · 압력 · 부피) · scf (반복 · 정확도) · nscf (k 점)
+#          · GPU 메모리 (지금 / 최대) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · 메모리) · 끝나면 띠틈 · 부피 차 · 판정.
+# 못 하는 것: 계산이 옳은지는 판정하지 않는다 (정해 둔 기준과 대조만) · ETA 없음 · 0N_ 이름 밖의 입력은 못 본다
+#            · 큐를 떠난 잡은 sacct 한 줄만 · 경고 문자열 목록에 없는 고장은 못 잡는다 · nscf 가 k 점 줄을 안 찍으면 0 으로 보인다.
+#   bash watch_qe_chain_ibb.sh --selftest   # 가짜 출력으로 단계 · 판정 · 경고 길 확인 (음성 포함)
+set +H
+
+main() {
+  local J=$1 q alive R f n m line="" cur="" o calc
+  GAP_REF=${GAP_REF:-3.9345}; GAP_TOL=${GAP_TOL:-0.005}; VOL_TOL=${VOL_TOL:-0.1}
+  echo "══ QE 사슬 · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
+  q=$(squeue -j "$J" -h -o "%j %T · 경과 %M / 한도 %l · %R" 2>/dev/null)
+  if [ -n "$q" ]; then echo "Slurm  $q"
+  else echo "Slurm  큐에 없음 · sacct: $(sacct -j "$J" -X -n -o State,Elapsed,ExitCode 2>/dev/null | head -1 | xargs)"; fi
+  case $q in *RUNNING*) alive=1;; *) alive=0;; esac
+  R=${RUN:-$(ls -d "$HOME"/ahj/runs/*_"$J" "$HOME"/work/ibb_jobs/*_"$J" 2>/dev/null | head -1)}
+  [ -d "$R" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다"; return 0; }
+  case $R in "$HOME"/*) echo "폴더   ~${R#$HOME}";; *) echo "폴더   $R";; esac
+  cd "$R" || return 0
+  for f in $(ls 0[0-9]_*.in 2>/dev/null); do
+    n=${f%.in}
+    if [ ! -s "$n.out" ]; then m="대기"
+    elif grep -aq "JOB DONE" "$n.out"; then m="끝"
+    elif [ $alive = 1 ]; then m="진행"; cur=$n
+    else m="멈춤"; cur=$n; fi
+    line="$line  $n[$m]"
+  done
+  echo "단계 $line"
+  if [ -n "$cur" ]; then
+    o=$cur.out
+    calc=$(grep -aoE "calculation *= *'[a-z-]+'" "$cur.in" | grep -oE "[a-z-]+'$" | tr -d "'")
+    case $calc in
+      vc-relax|relax)
+        echo "이완   $calc · BFGS $(grep -a 'number of bfgs steps' "$o" | tail -1 | awk '{print $NF}') 스텝 · SCF $(grep -ac '^!' "$o") 번 · E $(grep -a '^!' "$o" | tail -1 | awk '{print $(NF-1)}') Ry"
+        echo "       힘 $(grep -a 'Total force' "$o" | tail -1 | awk '{print $4}') · P $(grep -a 'P=' "$o" | tail -1 | awk '{print $NF}') kbar · V $(grep -a 'new unit-cell volume' "$o" | tail -1 | sed -E 's/.*\( *([0-9.]+) Ang.*/\1/') Å³ · 정확도 $(grep -a 'estimated scf accuracy' "$o" | tail -1 | awk '{print $(NF-1)}')"
+        grep -aq "bfgs converged" "$o" && echo "       ✅ bfgs converged — 마지막 scf 중";;
+      scf)
+        echo "scf    반복 $(grep -ac 'iteration #' "$o") · 정확도 $(grep -a 'estimated scf accuracy' "$o" | tail -1 | awk '{print $(NF-1)}') Ry";;
+      nscf)
+        echo "nscf   k 점 $(grep -ac 'Computing kpt #' "$o") / $(grep -a 'number of k points=' "$o" | head -1 | awk '{print $5}')";;
+      *) echo "계산   ${calc:-?} · 줄 $(wc -l < "$o")";;
+    esac
+  fi
+  [ -s gpumem.csv ] && echo "GPU    지금 $(tail -1 gpumem.csv | awk -F, '{printf "%.1f", $2/1024}') GB · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24"
+  grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" 0*.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
+  for f in 0*.err; do [ -s "$f" ] && grep -avqE "IEEE|ieee_|floating-point|^ *$" "$f" && echo "err    $f: $(grep -avE 'IEEE|ieee_|floating-point|^ *$' "$f" | tail -1 | cut -c1-90)"; done
+  if [ -s done.txt ]; then
+    echo "끝     $(cat done.txt)"
+    local g dv
+    g=$(grep -a "highest occupied, lowest unoccupied" 0*.out 2>/dev/null | tail -1 | awk '{printf "%.4f", $NF-$(NF-1)}')
+    dv=$(sed -nE 's/.*diff_percent=(-?[0-9.]+).*/\1/p' volume.txt 2>/dev/null)
+    [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
+    if [ -n "$g" ] && [ -n "$dv" ]; then
+      awk -v g="$g" -v r="$GAP_REF" -v gt="$GAP_TOL" -v dv="$dv" -v vt="$VOL_TOL" 'BEGIN{dg=g-r; a=(dg<0?-dg:dg); b=(dv<0?-dv:dv); printf "판정   띠틈 %.4f eV (기준 %s · 차 %+.4f) · 부피 차 %+.3f %% → %s\n", g, r, dg, dv, (a<=gt && b<=vt) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
+    else echo "판정   — 띠틈 또는 부피 줄이 없다 (RC 확인)"; fi
+  fi
+}
+
+selftest() {
+  local T ok=0 bad=0 out
+  T=$(mktemp -d)
+  squeue() { [ -n "$FAKE_Q" ] && echo "$FAKE_Q"; }
+  sacct() { echo "FAILED 00:10:00 2:0"; }
+  mk() { mkdir -p "$T/$1"; for s in 01_vcrelax:vc-relax 02_scf:scf 03_nscf_gap:nscf; do echo "  calculation = '${s#*:}'" > "$T/$1/${s%%:*}.in"; done; }
+  chk() { if echo "$out" | grep -q -- "$2"; then ok=$((ok+1)); else bad=$((bad+1)); echo "FAIL [$1] '$2' 없음"; echo "$out" | sed 's/^/    /'; fi; }
+  nchk() { if echo "$out" | grep -q -- "$2"; then bad=$((bad+1)); echo "FAIL [$1] '$2' 가 있으면 안 됨"; else ok=$((ok+1)); fi; }
+  done_case() {  # $1 폴더 · $2 VBM · $3 CBM · $4 부피 차
+    mk "$1"; for s in 01_vcrelax 02_scf; do echo "JOB DONE" > "$T/$1/$s.out"; done
+    printf "highest occupied, lowest unoccupied level (ev):     %s   %s\nJOB DONE\n" "$2" "$3" > "$T/$1/03_nscf_gap.out"
+    echo "volume_A3 new=120.1 ref=120.0 diff_percent=$4" > "$T/$1/volume.txt"; echo "RC=0 WALL_S=900" > "$T/$1/done.txt"; }
+  # A 이완 진행 중
+  mk A; printf '!    total energy              =    -500.12345678 Ry\n     number of bfgs steps   =    3\n          total   stress  (Ry/bohr**3)    (kbar)     P=       -1.23\n     new unit-cell volume =    810.0 a.u.^3 (   120.06965 Ang^3 )\n     Total force =     0.012300     Total SCF correction =     0.000010\n     estimated scf accuracy    <       0.00001234 Ry\n' > "$T/A/01_vcrelax.out"
+  printf '0, 10240\n0, 15360\n0, 12288\n' > "$T/A/gpumem.csv"
+  out=$(FAKE_Q="LZO_gap RUNNING · 경과 5:00 / 한도 4:00:00 · gpu03" RUN=$T/A main 1); chk A "01_vcrelax\[진행\]"; chk A "BFGS 3 스텝"; chk A "P -1.23 kbar"; chk A "V 120.06965"; chk A "최대 15.0 GB"; nchk A "판정"
+  # B 끝 · 기준 안 (양성)
+  done_case B 6.7420 10.6765 0.010; out=$(FAKE_Q="" RUN=$T/B main 1); chk B "03_nscf_gap\[끝\]"; chk B "재현 ✅"
+  # C 띠틈 0.01 eV 어긋남 (음성)
+  done_case C 6.7420 10.6865 0.010; out=$(FAKE_Q="" RUN=$T/C main 1); chk C "기준 넘음"
+  # D 부피 0.2 % 어긋남 (음성)
+  done_case D 6.7420 10.6765 -0.200; out=$(FAKE_Q="" RUN=$T/D main 1); chk D "기준 넘음"
+  # E QE 오류 줄 · 큐에 없음 → 멈춤 (음성)
+  mk E; printf ' Error in routine cdiaghg (12):\n problems computing cholesky\n' > "$T/E/01_vcrelax.out"; echo "Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG" > "$T/E/01_vcrelax.err"
+  out=$(FAKE_Q="" RUN=$T/E main 1); chk E "01_vcrelax\[멈춤\]"; chk E "⚠ 경고"; nchk E "err "
+  # F 폴더 없음
+  out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
+  rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]
+}
+
+case ${1:-} in
+  --selftest) selftest;;
+  ''|-h|--help) sed -n '2,10p' "$0";;
+  *) main "$1";;
+esac
