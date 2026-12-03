@@ -75,6 +75,41 @@ class TestStage7BMultiseed(unittest.TestCase):
             if sp["P_form_MPa"] == 150.0:
                 self.assertIn("variable v_p equal 0.12", deck)
 
+    def test_p95_complement_4runs_and_stage8_multiseed_18pack(self) -> None:
+        import carbon_peel_stage8_mode2_run as s8b1
+
+        comp_specs = s7b.build_stage7b_p95_complement_specs()
+        self.assertEqual(len(comp_specs), 4)
+        self.assertEqual(
+            [s["case_id"] for s in comp_specs],
+            [
+                "S7B_plam150_B_s202_gentle_p95",
+                "S7B_plam150_B_s303_gentle_p95",
+                "S7B_plam50_B_s101_p95",
+                "S7B_plam100_B_s101_p95",
+            ],
+        )
+        nw_mock = dict(s7b.s6.build_nonwoven_initial_cnf(seed=101))
+        nw_mock["bot_grip_ids"] = list(range(1, 25))
+        nw_mock["n_cross_bonds"] = 20
+        ptbl = s7b.s2.build_pair_table_custom()
+        for sp in comp_specs:
+            bed = s7b.s6.add_agc_layer_on_cnf(nw_mock, seed=sp["seed"])
+            deck = s7b.build_stage7b_peel_deck(sp, bed, ptbl)
+            self.assertIn("label p95_loop", deck)
+            self.assertIn("ERROR_NGRIP_TOO_LOW", deck)
+
+        s8_specs = s8b1.build_stage8_b1_multiseed_pack_specs()
+        self.assertEqual(len(s8_specs), 18)
+        self.assertEqual(len({s["case_id"] for s in s8_specs}), 18)
+        bed = s7b.s6.add_agc_layer_on_cnf(nw_mock, seed=101)
+        for sp in s8_specs:
+            self.assertTrue(sp.get("p95_grip"))
+            deck = s8b1.build_stage8_b1_deck(sp, bed, ptbl)
+            self.assertIn("label p95_loop", deck)
+            self.assertIn("ERROR_NGRIP_TOO_LOW", deck)
+            self.assertIn("STATE_GRIP ngrip=${ngrip_top}", deck)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -394,6 +394,33 @@ def build_stage7b_p95_patch_specs() -> list[dict[str, Any]]:
     return patch_specs
 
 
+def build_stage7b_p95_complement_specs() -> list[dict[str, Any]]:
+    """Build 4-run z_p95 complement: 150 MPa gentle s202/s303 (3/3 seeds) + 50/100 MPa s101 z_p95 crosscheck."""
+    by_id = {sp["case_id"]: sp for sp in build_stage7b_specs()}
+    comp_specs: list[dict[str, Any]] = []
+    # 1) 150 MPa gentle s202 & s303 (completes 3-seed 150 MPa gentle rebound study!)
+    base_150 = by_id["S7B_plam150_B_s101_gentle"]
+    for sd in (202, 303):
+        sp = dict(base_150)
+        sp["seed"] = sd
+        sp["case_id"] = f"S7B_plam150_B_s{sd}_gentle_p95"
+        sp["supersedes"] = f"S7B_plam150_B_s{sd}_multiseed_peer"
+        sp["p95_grip"] = True
+        sp["limits_note"] = sp["limits_note"].replace("s101", f"s{sd}") + " [z_p95 그립 보완 · ngrip>=300 게이트]"
+        comp_specs.append(sp)
+    # 2) 50 & 100 MPa s101 z_p95 crosscheck against Stage 7 legacy max-z runs
+    for p_tag, base_key in (("50", "S7B_plam50_B_s202"), ("100", "S7B_plam100_B_s202")):
+        sp = dict(by_id[base_key])
+        sp["seed"] = 101
+        sp["case_id"] = f"S7B_plam{p_tag}_B_s101_p95"
+        sp["supersedes"] = f"S7_plam{p_tag}_B_s101_p95_crosscheck"
+        sp["p95_grip"] = True
+        sp["limits_note"] = sp["limits_note"].replace("s202", "s101") + " [z_p95 vs legacy max-z 일관성 교차대조]"
+        comp_specs.append(sp)
+    assert len(comp_specs) == 4
+    return comp_specs
+
+
 def _settle_seed_if_needed(seed: int, lmp_bin: str, out_dir: Path, stage6_s101_cache: Path | None) -> tuple[int, dict[str, Any]]:
     cache_path = out_dir / f"_settled_nonwoven_cnf_s{seed}.json"
     if seed == 101 and stage6_s101_cache and stage6_s101_cache.exists() and not cache_path.exists():
@@ -578,6 +605,7 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--smoke-b2", action="store_true")
     ap.add_argument("--patch-p95-3runs", action="store_true", help="Run only the 3 z_p95 grip-fix patch cases (50/100 s202 + 150 s101).")
+    ap.add_argument("--complement-p95-4runs", action="store_true", help="Run 4 z_p95 complement cases (150 gentle s202/s303 + 50/100 s101 crosscheck).")
     args = ap.parse_args()
 
     if args.dry_run:
@@ -591,7 +619,12 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     t_all = time.perf_counter()
 
-    specs = build_stage7b_p95_patch_specs() if args.patch_p95_3runs else build_stage7b_specs()
+    if args.complement_p95_4runs:
+        specs = build_stage7b_p95_complement_specs()
+    elif args.patch_p95_3runs:
+        specs = build_stage7b_p95_patch_specs()
+    else:
+        specs = build_stage7b_specs()
     needed_seeds = sorted({int(sp["seed"]) for sp in specs})
 
     # Step 1: Settle/load gravity-settled nonwoven VGCF mats for needed seeds in parallel (~25s)
@@ -630,8 +663,18 @@ def main() -> None:
             row["G_czm_over_G_dem"] = g_ratio
             csv_rows.append(row)
 
-    summary_name = "stage7b_p95_patch_summary.json" if args.patch_p95_3runs else "stage7b_summary.json"
-    csv_name = "peel_summary_p95_patch.csv" if args.patch_p95_3runs else "peel_summary.csv"
+    if args.complement_p95_4runs:
+        summary_name = "stage7b_p95_comp4_summary.json"
+        csv_name = "peel_summary_p95_comp4.csv"
+        stage_title = "Stage 7B z_p95 4-Run Complement (150 gentle s202/s303 + 50/100 s101 crosscheck)"
+    elif args.patch_p95_3runs:
+        summary_name = "stage7b_p95_patch_summary.json"
+        csv_name = "peel_summary_p95_patch.csv"
+        stage_title = "Stage 7B z_p95 Grip-Fix Patch (3 high-P runs: 50/100 s202 + 150 s101)"
+    else:
+        summary_name = "stage7b_summary.json"
+        csv_name = "peel_summary.csv"
+        stage_title = "Stage 7B Wad Core Multiseed & 35 MPa Transition Bridge (16 peel runs)"
     with (args.out_dir / csv_name).open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=s5.SUMMARY_COLS_40)
         w.writeheader()
@@ -645,11 +688,7 @@ def main() -> None:
         "min_n_top_grip": min(int(r.get("n_top_grip", 0)) for r in ordered),
     }
     summary = {
-        "stage": (
-            "Stage 7B z_p95 Grip-Fix Patch (3 high-P runs: 50/100 s202 + 150 s101)"
-            if args.patch_p95_3runs
-            else "Stage 7B Wad Core Multiseed & 35 MPa Transition Bridge (16 peel runs)"
-        ),
+        "stage": stage_title,
         "total_wall_s": round(time.perf_counter() - t_all, 2),
         "qc_summary": qc_summary,
         "cases": ordered,

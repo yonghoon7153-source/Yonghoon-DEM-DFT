@@ -29,6 +29,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import statistics
 import subprocess
@@ -138,6 +139,62 @@ run {total_steps}"""
     else:
         raise ValueError(f"Unknown shear_mode: {mode_tag}")
 
+    if spec.get("p95_grip", False):
+        grip_block = """compute zmax_agc agc_grp reduce max z
+compute zmin_agc agc_grp reduce min z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+# Flyer-immune 95th-percentile top surface (20-step binary search, ignores detached rebound beads at 150 MPa)
+variable n_agc_tot equal $(count(agc_grp))
+variable n_p95_tgt equal $(0.05 * v_n_agc_tot)
+variable zlo_bs equal $(c_zmin_agc)
+variable zhi_bs equal $(c_zmax_agc)
+variable ibs loop 20
+label p95_loop
+  variable zmid_bs equal $(0.5 * (v_zlo_bs + v_zhi_bs))
+  region r_bs_tmp block INF INF INF INF ${zmid_bs} INF
+  group g_bs_tmp region r_bs_tmp
+  group g_bs_agc intersect g_bs_tmp agc_grp
+  variable n_above equal $(count(g_bs_agc))
+  group g_bs_agc delete
+  group g_bs_tmp delete
+  region r_bs_tmp delete
+  if "${n_above} >= ${n_p95_tgt}" then "variable zlo_bs equal ${zmid_bs}" else "variable zhi_bs equal ${zmid_bs}"
+next ibs
+jump SELF p95_loop
+
+variable z_agc_top_eq equal ${zlo_bs}
+variable z_agc_max_raw equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal $(v_z_agc_top_eq - 0.25)
+variable z_grip_hi equal $(v_z_agc_top_eq + 0.15)
+
+region r_top_grip block INF INF INF INF ${z_grip_cut} ${z_grip_hi}
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp
+variable ngrip_top equal $(count(top_grip))
+print "STATE_GRIP ngrip=${ngrip_top} z_p95=${z_agc_top_eq} z_raw_max=${z_agc_max_raw} z_cut=${z_grip_cut} z_hi=${z_grip_hi}"
+if "${ngrip_top} < 300" then "print 'ERROR_NGRIP_TOO_LOW ngrip=${ngrip_top}'" "quit 1"
+group grips union top_grip bot_grip
+group free_grp subtract all grips"""
+    else:
+        grip_block = """compute zmax_agc agc_grp reduce max z
+compute zmax_cnf cnf_grp reduce max z
+run 0
+
+variable z_agc_top_eq equal $(c_zmax_agc)
+variable z_cnf_top_eq equal $(c_zmax_cnf)
+variable z_grip_cut equal "v_z_agc_top_eq - 0.25"
+
+region r_top_grip block INF INF INF INF ${z_grip_cut} INF
+group tmp_tg region r_top_grip
+group top_grip intersect tmp_tg agc_grp
+variable ngrip_top equal $(count(top_grip))
+print "STATE_GRIP ngrip=${ngrip_top} z_p95=${z_agc_top_eq} z_raw_max=${z_agc_top_eq}"
+group grips union top_grip bot_grip
+group free_grp subtract all grips"""
+
     return f"""units micro
 dimension 3
 boundary p p f
@@ -212,19 +269,7 @@ run 30000
 unfix fdrag
 run 35000
 
-compute zmax_agc agc_grp reduce max z
-compute zmax_cnf cnf_grp reduce max z
-run 0
-
-variable z_agc_top_eq equal $(c_zmax_agc)
-variable z_cnf_top_eq equal $(c_zmax_cnf)
-variable z_grip_cut equal "v_z_agc_top_eq - 0.25"
-
-region r_top_grip block INF INF INF INF ${{z_grip_cut}} INF
-group tmp_tg region r_top_grip
-group top_grip intersect tmp_tg agc_grp
-group grips union top_grip bot_grip
-group free_grp subtract all grips
+{grip_block}
 
 variable ke_eq equal $(ke)
 variable pbot_eq equal $(v_Pbot)
@@ -506,6 +551,58 @@ def build_stage8_b1_specs(pilot_only: bool = False, v_pull: float = 0.10) -> lis
     ]
 
 
+def build_stage8_b1_multiseed_pack_specs() -> list[dict[str, Any]]:
+    """Build 18-case Stage 8 B1 pack (longest-first, all z_p95 grip):
+      - 5 cases @ v=0.025 m/s (s101): full rate-convergence matrix (mix45 + mode2_freez + mode2_constz)
+      - 5 cases @ v=0.05 m/s  (s101): primary B1 production matrix
+      - 8 cases @ v=0.05 m/s  (s202, s303): multiseed 3/3 completion for mix45 & mode2_freez (pouch1 & mold20)
+    """
+    w_base = {"W_CC_Jm2": 0.332, "W_AgC_Jm2": 0.493, "E_CB_GPa": 5.0, "E_CNF_GPa": 20.0, "p95_grip": True}
+    specs: list[dict[str, Any]] = []
+    # 1) Longest first: v=0.025 m/s 5-case rate-convergence matrix on s101
+    for sp in build_stage8_b1_specs(pilot_only=False, v_pull=0.025):
+        s_new = dict(sp)
+        s_new["p95_grip"] = True
+        s_new["case_id"] = sp["case_id"] + "_p95"
+        specs.append(s_new)
+    # 2) Primary v=0.05 m/s 5-case matrix on s101
+    for sp in build_stage8_b1_specs(pilot_only=False, v_pull=0.05):
+        s_new = dict(sp)
+        s_new["p95_grip"] = True
+        s_new["case_id"] = sp["case_id"] + "_p95"
+        specs.append(s_new)
+    # 3) Multiseed s202 & s303 @ v=0.05 m/s for mix45 & mode2_freez (mold20 before pouch1 for load balance)
+    for branch, pf, po, mdisp_45 in (("mold", 150.0, 20.0, 1.20), ("pouch", 1.0, 1.0, 0.90)):
+        b_tag = "mold20" if branch == "mold" else "pouch1"
+        for mode_tag, mdisp in (("mix45", mdisp_45), ("mode2_freez", 0.80)):
+            for sd in (202, 303):
+                specs.append({
+                    "case_id": f"S8_{mode_tag}_{b_tag}_s{sd}_v0p05_p95",
+                    "shear_mode": mode_tag,
+                    "pressure_branch": branch,
+                    "P_form_MPa": pf,
+                    "P_oper_MPa": po,
+                    "seed": sd,
+                    "velocity_mps": 0.05,
+                    "max_disp_um": mdisp,
+                    **w_base,
+                })
+    assert len(specs) == 18
+    return specs
+
+
+def _parse_state_grip(stdout: str) -> dict[str, Any]:
+    out: dict[str, Any] = {"n_top_grip": -1}
+    m = re.search(r"STATE_GRIP\s+ngrip=(\d+)(?:\s+z_p95=([0-9eE.+\-]+))?(?:\s+z_raw_max=([0-9eE.+\-]+))?", stdout)
+    if m:
+        out["n_top_grip"] = int(m.group(1))
+        if m.group(2):
+            out["z_agc_p95_eq_um"] = round(float(m.group(2)), 5)
+        if m.group(3):
+            out["z_agc_raw_max_eq_um"] = round(float(m.group(3)), 5)
+    return out
+
+
 def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: dict[str, Any]) -> dict[str, Any]:
     out_dir = Path(out_dir_str)
     cid = spec["case_id"]
@@ -530,6 +627,7 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
         if proc.returncode != 0:
             raise RuntimeError(f"{cid} failed:\n{proc.stdout[-2000:]}\n{proc.stderr[-1200:]}")
         metrics = parse_shear_trace(tdir / "shear_trace.txt", bed["A_app_um2"], spec["shear_mode"])
+        grip_info = _parse_state_grip(proc.stdout)
         shutil.copy2(tdir / "shear_trace.txt", out_dir / f"shear_trace_{cid}.txt")
         traj_src = tdir / "shear_traj.lammpstrj"
         if traj_src.exists():
@@ -546,10 +644,11 @@ def _run_one(spec: dict[str, Any], lmp_bin: str, out_dir_str: str, settled_nw: d
         "code_git_sha": _git_head_sha_short(),
         "lammps_bin_sha256_16": _file_sha256_short(lmp_bin),
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        **grip_info,
     }
     res = {**spec, **meta, **metrics, "wall_s": round(wall, 2)}
     ckpt.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
-    print(f"[DONE] {cid}: {json.dumps(metrics)} (wall={wall:.1f}s)", flush=True)
+    print(f"[DONE] {cid}: ngrip={grip_info.get('n_top_grip')} {json.dumps(metrics)} (wall={wall:.1f}s)", flush=True)
     return res
 
 
@@ -581,9 +680,11 @@ def main() -> None:
     ap.add_argument("--lmp-bin", default=os.environ.get("LAMMPS_BIN", "lmp_serial"))
     ap.add_argument("--out-dir", type=Path, default=Path("docs/reviews/dft_carbon_peel_stage8_followup_20261201/b1_pilot"))
     ap.add_argument("--stage6-cache", type=Path, default=None)
+    ap.add_argument("--stage7b-cache-dir", type=Path, default=None, help="Optional dir containing _settled_nonwoven_cnf_s{101,202,303}.json caches.")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--pilot", action="store_true", help="Run Pouch 1 MPa local pilot (mix45 + free-z + const-z, or subset via --modes).")
+    ap.add_argument("--multiseed-pack", action="store_true", help="Run 18-case B1 multiseed+rate pack (all z_p95 grip: 5@v0.025 + 5@v0.05 s101 + 8@v0.05 s202/s303).")
     ap.add_argument("--modes", nargs="+", default=None, choices=["mix45", "mode2_freez", "mode2_constz"], help="Optional subset of shear_modes to run.")
     ap.add_argument("--v-pull", type=float, default=0.10, help="Pull/shear velocity in m/s (use 0.05 for v/2 rate-sensitivity pilot).")
     args = ap.parse_args()
@@ -593,31 +694,49 @@ def main() -> None:
         return
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    nw_cache = args.out_dir / "_settled_nonwoven_cnf_s101.json"
-    if args.stage6_cache and args.stage6_cache.exists() and not nw_cache.exists():
-        shutil.copy2(args.stage6_cache, nw_cache)
-    if nw_cache.exists():
-        settled_nw = json.loads(nw_cache.read_text(encoding="utf-8"))
-        settled_nw["atoms"] = [tuple(a) for a in settled_nw["atoms"]]
-        settled_nw["bonds"] = [tuple(b) for b in settled_nw["bonds"]]
+    if args.multiseed_pack:
+        specs = build_stage8_b1_multiseed_pack_specs()
     else:
-        print("[STEP 1] Gravity-settling nonwoven VGCF mat...", flush=True)
-        settled_nw = _import_s6().gravity_settle_nonwoven_cnf(args.lmp_bin, seed=101)
-        nw_cache.write_text(json.dumps(settled_nw, indent=2) + "\n", encoding="utf-8")
-
-    specs = build_stage8_b1_specs(pilot_only=args.pilot, v_pull=args.v_pull)
+        specs = build_stage8_b1_specs(pilot_only=args.pilot, v_pull=args.v_pull)
     if args.modes:
         specs = [sp for sp in specs if sp["shear_mode"] in args.modes]
+
+    needed_seeds = sorted({int(sp["seed"]) for sp in specs})
+    settled_by_seed: dict[int, dict[str, Any]] = {}
+    for sd in needed_seeds:
+        nw_cache = args.out_dir / f"_settled_nonwoven_cnf_s{sd}.json"
+        if not nw_cache.exists():
+            if sd == 101 and args.stage6_cache and args.stage6_cache.exists():
+                shutil.copy2(args.stage6_cache, nw_cache)
+            elif args.stage7b_cache_dir and (args.stage7b_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json").exists():
+                shutil.copy2(args.stage7b_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json", nw_cache)
+        if nw_cache.exists():
+            nw = json.loads(nw_cache.read_text(encoding="utf-8"))
+            nw["atoms"] = [tuple(a) for a in nw["atoms"]]
+            nw["bonds"] = [tuple(b) for b in nw["bonds"]]
+            settled_by_seed[sd] = nw
+            print(f"[CACHE-NW s{sd}] Loaded H={nw['settled_height_um']} um", flush=True)
+        else:
+            print(f"[STEP 1] Gravity-settling nonwoven VGCF mat s{sd}...", flush=True)
+            nw = _import_s6().gravity_settle_nonwoven_cnf(args.lmp_bin, seed=sd)
+            nw_cache.write_text(json.dumps(nw, indent=2) + "\n", encoding="utf-8")
+            settled_by_seed[sd] = nw
+
     out_map: dict[str, dict[str, Any]] = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(_run_one, sp, args.lmp_bin, str(args.out_dir), settled_nw): sp["case_id"] for sp in specs}
+        futs = {ex.submit(_run_one, sp, args.lmp_bin, str(args.out_dir), settled_by_seed[int(sp["seed"])]): sp["case_id"] for sp in specs}
         for f in concurrent.futures.as_completed(futs):
             out_map[futs[f]] = f.result()
 
     ordered = [out_map[sp["case_id"]] for sp in specs]
-    v_suffix = "" if abs(args.v_pull - 0.10) < 1e-6 else f"_v{str(args.v_pull).replace('.', 'p')}"
-    summary_name = f"stage8_b1_summary{v_suffix}.json"
-    summary = {"stage": "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production", "v_pull_mps": args.v_pull, "cases": ordered}
+    if args.multiseed_pack:
+        summary_name = "stage8_b1_multiseed_pack_summary.json"
+        stage_label = "Stage 8 B1 Multiseed & Rate-Convergence Pack (18 cases, z_p95 grip)"
+    else:
+        v_suffix = "" if abs(args.v_pull - 0.10) < 1e-6 else f"_v{str(args.v_pull).replace('.', 'p')}"
+        summary_name = f"stage8_b1_summary{v_suffix}.json"
+        stage_label = "Stage 8 B1 Pilot" if args.pilot else "Stage 8 B1 Production"
+    summary = {"stage": stage_label, "v_pull_mps": "0.025/0.05" if args.multiseed_pack else args.v_pull, "n_cases": len(ordered), "cases": ordered}
     (args.out_dir / summary_name).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"[STAGE 8 B1 COMPLETE] {len(ordered)} cases -> {args.out_dir / summary_name}", flush=True)
 
