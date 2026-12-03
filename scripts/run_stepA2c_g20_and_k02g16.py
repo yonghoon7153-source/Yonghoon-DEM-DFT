@@ -46,6 +46,7 @@ import io
 import json
 import math
 import platform
+import posixpath
 import re
 import shutil
 import sys
@@ -1228,6 +1229,11 @@ def _staging_owner_pid(path: Path) -> int | None:
     return int(m.group(1))
 
 
+_TENTATIVE_COMPLETE_DISPOSITIONS = frozenset(
+    {"TARGET_REACHED", "HIT_PRESSURE_CAP", "COMPLETE_TARGET_UNREACHED", "SHORT_OVERRIDE_COMPLETE", "COMPLETE"}
+)
+
+
 def _infer_staging_status(stage_dir: Path) -> str:
     for fn, key in (("arm_meta.json", "outcome_disposition"), ("result.json", "status")):
         p = stage_dir / fn
@@ -1235,7 +1241,11 @@ def _infer_staging_status(stage_dir: Path) -> str:
             try:
                 d = json.loads(p.read_text(encoding="utf-8"))
                 if isinstance(d, dict) and isinstance(d.get(key), str) and d[key]:
-                    return str(d[key])
+                    val = str(d[key])
+                    # Never reuse a tentative COMPLETE/TARGET_REACHED disposition on an unverified staging dir!
+                    if val in _TENTATIVE_COMPLETE_DISPOSITIONS:
+                        return "INTERRUPTED_UNVERIFIED"
+                    return val
             except (OSError, ValueError, TypeError):
                 pass
     return "INTERRUPTED_STAGING"
@@ -1251,8 +1261,10 @@ def _preserve_incomplete_staging(
 ) -> Path:
     """Preserve non-COMPLETE / interrupted / failed-verification staging artifacts under _incomplete/ (R2-05).
 
-    Leaves raw trace.csv, result.json, receipt.json untouched; guarantees arm_meta.json records file_complete=false.
+    Leaves raw trace.csv, result.json, receipt.json untouched; guarantees arm_meta.json records file_complete=false
+    and never leaves a conflicting COMPLETE/TARGET_REACHED disposition alongside file_complete=false.
     """
+    eff_status = "INTERRUPTED_UNVERIFIED" if str(status or "") in _TENTATIVE_COMPLETE_DISPOSITIONS else str(status or "INCOMPLETE")
     meta_p = stage_dir / "arm_meta.json"
     need_meta_fix = False
     meta_obj: dict[str, Any] = {}
@@ -1261,7 +1273,11 @@ def _preserve_incomplete_staging(
             loaded = json.loads(meta_p.read_text(encoding="utf-8"))
             if isinstance(loaded, dict):
                 meta_obj = loaded
-                if meta_obj.get("file_complete") is not False or reason is not None:
+                if (
+                    meta_obj.get("file_complete") is not False
+                    or meta_obj.get("outcome_disposition") in _TENTATIVE_COMPLETE_DISPOSITIONS
+                    or reason is not None
+                ):
                     need_meta_fix = True
             else:
                 need_meta_fix = True
@@ -1278,12 +1294,14 @@ def _preserve_incomplete_staging(
         meta_obj.setdefault("stage3_go", False)
         meta_obj.setdefault("three_dimensional_go", False)
         meta_obj.setdefault("arm_id", name)
+        orig_disp = meta_obj.get("outcome_disposition")
+        if orig_disp in _TENTATIVE_COMPLETE_DISPOSITIONS:
+            meta_obj["tentative_outcome_disposition"] = orig_disp
+            meta_obj["outcome_disposition"] = eff_status
+        elif not orig_disp:
+            meta_obj["outcome_disposition"] = eff_status
         meta_obj["file_complete"] = False
         meta_obj["target_reached"] = False
-        if (not meta_obj.get("outcome_disposition")) or meta_obj.get("outcome_disposition") in (
-            "TARGET_REACHED", "HIT_PRESSURE_CAP", "COMPLETE_TARGET_UNREACHED", "SHORT_OVERRIDE_COMPLETE"
-        ):
-            meta_obj["outcome_disposition"] = str(status or "INCOMPLETE")
         if reason is not None:
             meta_obj["preservation_reason"] = str(reason)
         meta_obj["preserved_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -1291,7 +1309,7 @@ def _preserve_incomplete_staging(
 
     inc_root = Path(out_root) / "_incomplete"
     inc_root.mkdir(parents=True, exist_ok=True)
-    safe_status = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(status or "INCOMPLETE"))
+    safe_status = re.sub(r"[^A-Za-z0-9_.-]+", "_", eff_status)
     dst = inc_root / f"{name}.{safe_status}.{os.getpid()}.{time.time_ns()}"
     os.rename(stage_dir, dst)
     return dst
@@ -1373,6 +1391,12 @@ def run_one_arm_staged(
                     flush=True,
                 )
                 return name, verified
+        else:
+            # Never allow a short-override diagnostic call to overwrite an already-verified production arm!
+            if _try_load_verified_arm(out, contract, expected_max_steps_override=None) is not None:
+                raise RuntimeError(
+                    f"Refusing to overwrite verified production arm {out} with max_steps_override={max_steps_override}"
+                )
 
         stage_dir = out.parent / f".{out.name}.staging.{os.getpid()}.{time.time_ns()}"
         stage_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -1675,6 +1699,17 @@ def _verify_archived_3b_arm_bytes(
     if "p_cap_over_E" in res:
         if not (_is_real_number(res["p_cap_over_E"]) and math.isclose(float(res["p_cap_over_E"]), P_CAP_OVER_E, rel_tol=0.0, abs_tol=1e-12)):
             raise RuntimeError(f"Baseline arm {arm_label} p_cap_over_E contradicts contract {P_CAP_OVER_E}")
+    # R2-03: If optional limit_s is present in an archived baseline result.json, require finite positive budget
+    # (and exact contract match for registered Step A-2C arms)!
+    if "limit_s" in res:
+        if not (_is_real_number(res["limit_s"]) and float(res["limit_s"]) > 0.0):
+            raise RuntimeError(f"Baseline arm {arm_label} has invalid non-positive/non-finite limit_s={res['limit_s']!r}")
+        reg_k02 = {a[0] for a in ARMS_K02_G16}
+        reg_k10 = {a[0] for a in ARMS_K10_G20}
+        if canon_key in reg_k02 and not math.isclose(float(res["limit_s"]), LIMIT_S_K02, rel_tol=0.0, abs_tol=1e-12):
+            raise RuntimeError(f"Baseline arm {arm_label} limit_s={res['limit_s']} != registered {LIMIT_S_K02}")
+        if canon_key in reg_k10 and not math.isclose(float(res["limit_s"]), LIMIT_S_K10, rel_tol=0.0, abs_tol=1e-12):
+            raise RuntimeError(f"Baseline arm {arm_label} limit_s={res['limit_s']} != registered {LIMIT_S_K10}")
 
     readouts = compute_trace_readouts(
         trace_bytes,
@@ -1760,18 +1795,39 @@ def load_baseline_arms_from_sources(
         if src.is_file() and (src.name.endswith(".tar.gz") or src.name.endswith(".tgz")):
             arc_sha = hashlib.sha256(src.read_bytes()).hexdigest()
             with tarfile.open(src, "r:gz") as tf:
-                members = {m.name.lstrip("./"): m for m in tf.getmembers() if m.isfile()}
-                res_names = sorted(n for n in members if n.endswith("/result.json") or n == "result.json")
+                # R4-01 / R2-01: Check EVERY tar member BEFORE indexing by normalized path!
+                # Reject conflicting duplicate normalized member paths regardless of archive order;
+                # allow exact byte-identical duplicates idempotently.
+                member_bytes: dict[str, bytes] = {}
+                for m in tf.getmembers():
+                    if not m.isfile():
+                        continue
+                    norm = posixpath.normpath(m.name.replace("\\", "/").lstrip("/"))
+                    if norm in ("", ".") or norm.startswith("../"):
+                        continue
+                    ef = tf.extractfile(m)
+                    if ef is None:
+                        continue
+                    data = ef.read()
+                    if norm in member_bytes:
+                        if member_bytes[norm] != data:
+                            raise RuntimeError(
+                                f"Conflicting duplicate tar member path {norm!r} in {src.name} (R4-01/R2-01)"
+                            )
+                        continue
+                    member_bytes[norm] = data
+
+                res_names = sorted(n for n in member_bytes if n.endswith("/result.json") or n == "result.json")
                 for rname in res_names:
                     prefix = rname.rsplit("/", 1)[0] if "/" in rname else ""
                     rcname = f"{prefix}/receipt.json" if prefix else "receipt.json"
                     tname = f"{prefix}/trace.csv" if prefix else "trace.csv"
-                    if rcname not in members or tname not in members:
+                    if rcname not in member_bytes or tname not in member_bytes:
                         continue
                     arm_lbl = prefix.rsplit("/", 1)[-1] if prefix else src.stem
-                    rb = tf.extractfile(members[rname]).read()  # type: ignore[union-attr]
-                    rcb = tf.extractfile(members[rcname]).read()  # type: ignore[union-attr]
-                    tb = tf.extractfile(members[tname]).read()  # type: ignore[union-attr]
+                    rb = member_bytes[rname]
+                    rcb = member_bytes[rcname]
+                    tb = member_bytes[tname]
                     rec = _verify_archived_3b_arm_bytes(
                         arm_label=arm_lbl, res_bytes=rb, rcpt_bytes=rcb, trace_bytes=tb,
                         source_desc=f"{src.name}:{prefix}", root=root, expected_sources=expected_sources,
@@ -2198,9 +2254,27 @@ def main(argv: list[str] | None = None) -> int:
                             "wall_s": ps.get("wall_s"),
                             "timestamp_utc": ps.get("timestamp_utc"),
                         }
-                        if ps.get("crosscheck_ok") is True and isinstance(ps.get("diffs"), dict):
+                        ps_diffs = ps.get("diffs")
+                        req_diff_keys = ("d_phi_m", "d_phi_d", "d_p_bot_over_E", "d_o10")
+                        parent_xc_valid = (
+                            ps.get("label") == LABEL
+                            and ps.get("registration") == REGISTRATION
+                            and ps.get("physics_result") is False
+                            and ps.get("stage3_go") is False
+                            and ps.get("three_dimensional_go") is False
+                            and ps.get("pinned_drivers") == pinned_drivers
+                            and ps.get("pinned_sources") == sources_record
+                            and ps.get("crosscheck_ok") is True
+                            and isinstance(ps_diffs, dict)
+                            and all(
+                                k in ps_diffs and _is_real_number(ps_diffs[k]) and 0.0 <= float(ps_diffs[k]) <= 1e-12
+                                for k in req_diff_keys
+                            )
+                        )
+                        prod_link["parent_crosscheck_verified"] = parent_xc_valid
+                        if parent_xc_valid:
                             inherited_xc["crosscheck_ok"] = True
-                            inherited_xc["diffs"] = ps["diffs"]
+                            inherited_xc["diffs"] = ps_diffs
                 except (OSError, ValueError, TypeError):
                     prod_link = {"path": prod_summary_path.name, "status": "UNREADABLE"}
             inherited_xc["production_summary_link"] = prod_link

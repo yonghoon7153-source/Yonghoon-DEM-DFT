@@ -1,6 +1,6 @@
-# 사전등록 — 수영 2D Step A-2C (`DEVELOPMENT_LOAD_SENSITIVITY` · 19팔 R4 개정판)
+# 사전등록 — 수영 2D Step A-2C (`DEVELOPMENT_LOAD_SENSITIVITY` · 19팔 R5 개정판)
 
-- **작성일**: 2026-12-03 (`Codex audit_prelaunch_hit2_1203` `A-01..A-03, X-01`, `audit_prelaunch_hit2_r2_1203` `R2-01..R2-08`, 및 `audit_prelaunch_hit2_r3_1203` 잔여 5건 전수 반영)
+- **작성일**: 2026-12-03 (`Codex audit_prelaunch_hit2_1203` `A-01..A-03, X-01`, `r2` `R2-01..R2-08`, `r3`, 및 `r4` `R4-01`·보강 4건 전수 반영)
 - **지위**: **`DEVELOPMENT_DATA_ONLY / DEVELOPMENT_LOAD_SENSITIVITY`**
   - `physics_result = false`, `slim_3b_n64 = true`, `full_memo32_stage3_complete = false`, `stage3_go = false`, `three_dimensional_go = false`
 - **선행 고정 근거**:
@@ -39,7 +39,7 @@
 ### 3.1 `A-01` / `R2-01` — K02 3시드 구간 및 두 판정식 자동 집계
 - 시드 `i ∈ {101, 202, 303}` **3시드가 모두 존재하고 유한할 때만** 3시드 개발 판독을 발행한다(일부 시드 누락 시 `INCOMPLETE_SEEDS`, 한쪽 구간만 전달 시 `ValueError`).
 - 정본 `memo_v3_2.md` §4 상세 구간식(`L453`)과 요약식(`L96`, 구간 전체 최악 평균 절대차 `mean(max(|L_i|, |U_i|)) <= 0.01` 및 전 시드 구간 `[-0.02, +0.02]` 포함 조건; 점추정치 전용 표지는 별도 `memo_v32_summary_point_only_class`로 분리)을 **모두 산출·병기**하여 요약 분석의 `k02_analysis`에 기록한다.
-- 과거 `Step A-2` / `rem6` / `Step A-2B` 보관 아카이브(`.tar.gz` 또는 디렉터리)를 `--baseline`으로 연결(본실행 또는 `--analyze-only` 오프라인 진입점)할 때는 **정확히 등록된 `(κ, contact, μ, cells, seed)` 조건과 고정 7개 원천(`sources`)·원 해시·격자·`dt`·패킹 해시·자연 행정 완결**이 일치하는 팔만 채택하며, 동일 정규 키에 내용이 다른 중복 팔이 감지되면 즉시 처리를 중단한다.
+- 과거 `Step A-2` / `rem6` / `Step A-2B` 보관 아카이브(`.tar.gz` 또는 디렉터리)를 `--baseline`으로 연결(본실행 또는 `--analyze-only` 오프라인 진입점)할 때는 **정확히 등록된 `(κ, contact, μ, cells, seed)` 조건과 고정 7개 원천(`sources`)·원 해시·격자·`dt`·패킹 해시·자연 행정 완결**이 일치하는 팔만 채택하며, tar 내부의 정규화 동명 경로 또는 동일 정규 키에 내용이 다른 중복 기록이 감지되면 순서와 무관하게 즉시 처리를 중단한다(바이트 동일 중복만 멱등 수용).
 
 ### 3.2 `A-02` / `R2-02` / `R2-07` — 고정 드라이버 정지점 일치 및 고정 시간창(`0.010`) 분리
 - `compute_trace_readouts()`는 `suyoung_planA_step2_driver.py`와 동일한 25점 창 평균(`float(np.mean(p_arr[idx-24:idx+1]))`) 및 상한 우선 규칙(`s2.check_3b_load_stop`, `p_cap = 0.50` 우선)을 정확히 재현한다. 상한 도달 시 `native25_target.status = "HIT_PRESSURE_CAP", phi_m = null`로 기록하고, 상한 무시 문턱 교차는 별도 필드 `native25_threshold_crossing_ignoring_cap`으로 분리한다.

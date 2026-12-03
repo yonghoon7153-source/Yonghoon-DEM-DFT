@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -401,7 +402,7 @@ class TestStepA2CRevisedR3(unittest.TestCase):
 
             with mock.patch.object(a2c.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
                  mock.patch.object(a2c, "_worker_entry", _mock_worker), \
-                 mock.patch.object(a2c, "run_crosscheck_100", return_value={"crosscheck_ok": True, "diffs": {"d_phi_m": 0.0}}):
+                 mock.patch.object(a2c, "run_crosscheck_100", return_value={"crosscheck_ok": True, "diffs": {"d_phi_m": 0.0, "d_phi_d": 0.0, "d_p_bot_over_E": 0.0, "d_o10": 0.0}}):
                 rc = a2c.main(["--phase", "all", "--out", str(out_dir), "--workers", "2", "--baseline", str(base_dir)])
                 self.assertEqual(rc, 0)
 
@@ -837,6 +838,124 @@ class TestStepA2CRevisedR3(unittest.TestCase):
                 fixed_s = json.loads(sp.read_text(encoding="utf-8"))
                 self.assertIs(fixed_s["physics_result"], False)
                 self.assertEqual(fixed_s["n_target_reached"], 10)
+
+    def test_r4_01_duplicate_tar_members_and_r4_p2_polish(self) -> None:
+        """Codex HIT2_A2C_R4: R4-01 duplicate tar member paths (both orders fail, byte-identical passes) + 4 P2 polish checks."""
+        c_f05 = self._contract("K02_F05_g16_s101", 0.20, "F", 0.5, 16, 101)
+        c_k02 = self._contract("K02_A05_g16_s202", 0.20, "A", 0.5, 16, 202)
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            d880 = tp / "rec_880"
+            d935 = tp / "rec_935"
+            _write_consistent_fake_arm(d880, c_f05, phi_end=0.880, write_meta=False)
+            _write_consistent_fake_arm(d935, c_f05, phi_end=0.935, write_meta=False)
+
+            def _build_dup_tar(tar_path: Path, seq: list[tuple[str, Path]]) -> None:
+                with tarfile.open(tar_path, "w:gz") as tf:
+                    for prefix, src_dir in seq:
+                        for fn in ("trace.csv", "result.json", "receipt.json"):
+                            b = (src_dir / fn).read_bytes()
+                            ti = tarfile.TarInfo(name=f"{prefix}/{fn}")
+                            ti.size = len(b)
+                            tf.addfile(ti, io.BytesIO(b))
+
+            # 1) R4-01: Conflicting duplicate normalized/exact tar members -> BOTH orders MUST fail
+            #    (both direct API and public CLI --analyze-only non-zero rc with zero output published)!
+            t_ab = tp / "dup_880_935.tar.gz"
+            t_ba = tp / "dup_935_880.tar.gz"
+            t_exact = tp / "dup_exact_880_935.tar.gz"
+            t_id = tp / "dup_880_880.tar.gz"
+            _build_dup_tar(t_ab, [("K02_F05_g16_s101", d880), ("./K02_F05_g16_s101", d935)])
+            _build_dup_tar(t_ba, [("K02_F05_g16_s101", d935), ("./K02_F05_g16_s101", d880)])
+            _build_dup_tar(t_exact, [("K02_F05_g16_s101", d880), ("K02_F05_g16_s101", d935)])
+            _build_dup_tar(t_id, [("K02_F05_g16_s101", d880), ("./K02_F05_g16_s101", d880)])
+            runner_py = str(REPO / "scripts" / "run_stepA2c_g20_and_k02g16.py")
+            for idx_bad, bad_tar in enumerate((t_ab, t_ba, t_exact)):
+                with self.assertRaises(RuntimeError):
+                    a2c.load_baseline_arms_from_sources([bad_tar], root=REPO)
+                out_cli_bad = tp / f"cli_bad_{idx_bad}"
+                cp_bad = subprocess.run(
+                    [sys.executable, runner_py, "--analyze-only", "--phase", "k02_g16", "--out", str(out_cli_bad), "--baseline", str(bad_tar)],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(cp_bad.returncode, 0, f"CLI unexpectedly succeeded on conflicting tar {bad_tar.name}")
+                self.assertFalse((out_cli_bad / "stepA2c_offline_analysis.json").exists())
+            # Byte-identical duplicate normalized tar members -> idempotent PASS in API & public CLI!
+            arms_id, _ = a2c.load_baseline_arms_from_sources([t_id], root=REPO)
+            self.assertEqual(list(arms_id.keys()), ["K02_F05_g16_s101"])
+            out_cli_ok = tp / "cli_ok_dup_id"
+            cp_ok = subprocess.run(
+                [sys.executable, runner_py, "--analyze-only", "--phase", "k02_g16", "--out", str(out_cli_ok), "--baseline", str(t_id)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(cp_ok.returncode, 0, cp_ok.stderr)
+            ok_off = json.loads((out_cli_ok / "stepA2c_offline_analysis.json").read_text(encoding="utf-8"))
+            self.assertEqual(ok_off["analysis"]["baseline_sources"][0]["n_arms_verified"], 1)
+
+            # 2) R2-03 P2: Baseline arm with limit_s=-1 MUST fail in both API and public CLI!
+            d_neglim = tp / "neg_lim"
+            _write_consistent_fake_arm(d_neglim / "K02_F05_g16_s101", c_f05, res_overrides={"limit_s": -1.0}, write_meta=False)
+            with self.assertRaises(RuntimeError):
+                a2c.load_baseline_arms_from_sources([d_neglim], root=REPO)
+            out_cli_lim = tp / "cli_bad_lim"
+            cp_lim = subprocess.run(
+                [sys.executable, runner_py, "--analyze-only", "--phase", "k02_g16", "--out", str(out_cli_lim), "--baseline", str(d_neglim)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(cp_lim.returncode, 0)
+            self.assertFalse((out_cli_lim / "stepA2c_offline_analysis.json").exists())
+
+            # 3) R4 P2: Interrupted unverified staging dir with tentative TARGET_REACHED (grid=999)
+            #    MUST be preserved under INTERRUPTED_UNVERIFIED (never TARGET_REACHED) with file_complete=False!
+            d_unv = tp / "unv_rec" / c_k02["arm_id"]
+            d_unv.parent.mkdir(parents=True)
+            stg_unv = d_unv.parent / f".{d_unv.name}.staging.9999999.77"
+            _write_consistent_fake_arm(stg_unv, c_k02, res_overrides={"grid": 999}, write_meta=True)
+            a2c._recover_interrupted_publish(d_unv, c_k02)
+            self.assertFalse(d_unv.exists())
+            inc_unv = list((d_unv.parent / "_incomplete").glob(f"{c_k02['arm_id']}.INTERRUPTED_UNVERIFIED.*"))
+            self.assertEqual(len(inc_unv), 1)
+            umeta = json.loads((inc_unv[0] / "arm_meta.json").read_text(encoding="utf-8"))
+            self.assertIs(umeta["file_complete"], False)
+            self.assertIs(umeta["target_reached"], False)
+            self.assertEqual(umeta["outcome_disposition"], "INTERRUPTED_UNVERIFIED")
+            self.assertEqual(umeta["tentative_outcome_disposition"], "TARGET_REACHED")
+
+            # 4) R4 P2: Offline --analyze-only MUST NOT propagate crosscheck_ok=True from forged parent diffs!
+            out_forged = tp / "forged_xc"
+            out_forged.mkdir()
+            for bad_diffs in ({"d_phi_m": 0.5, "d_phi_d": 0.0, "d_p_bot_over_E": 0.0, "d_o10": 0.0}, {}):
+                fake_parent = {
+                    "label": a2c.LABEL,
+                    "registration": a2c.REGISTRATION,
+                    "physics_result": False,
+                    "stage3_go": False,
+                    "three_dimensional_go": False,
+                    "pinned_drivers": self.pinned_drv,
+                    "pinned_sources": self.sources_rec,
+                    "crosscheck_ok": True,
+                    "diffs": bad_diffs,
+                }
+                (out_forged / "stepA2c_summary.json").write_text(json.dumps(fake_parent) + "\n", encoding="utf-8")
+                rc_off = a2c.main(["--analyze-only", "--phase", "k02_g16", "--out", str(out_forged)])
+                self.assertEqual(rc_off, 0)
+                off_j = json.loads((out_forged / "stepA2c_offline_analysis.json").read_text(encoding="utf-8"))
+                self.assertIsNone(off_j["crosscheck_ok"])
+                self.assertIs(off_j["production_summary_link"]["parent_crosscheck_verified"], False)
+
+            # 5) R4 P2: Direct run_one_arm_staged(max_steps_override=2) MUST refuse to overwrite verified production arm!
+            out_prot = tp / "prot_prod"
+            _write_consistent_fake_arm(out_prot / c_k02["arm_id"], c_k02)
+            orig_tr_sha = hashlib.sha256((out_prot / c_k02["arm_id"] / "trace.csv").read_bytes()).hexdigest()
+            with self.assertRaises(RuntimeError):
+                a2c.run_one_arm_staged(c_k02, out_prot, engine=self.eng, max_steps_override=2)
+            self.assertEqual(
+                hashlib.sha256((out_prot / c_k02["arm_id"] / "trace.csv").read_bytes()).hexdigest(),
+                orig_tr_sha,
+            )
 
 
 if __name__ == "__main__":
