@@ -1,32 +1,33 @@
-# Codex Round 1 + Round 1A (`XCTFREE-3DMPM-R1 / R1A`) 적대적 감사 전수 보완 원장 (`R1-01` – `R1-10`)
+# Codex Round 1 + Round 1A (`XCTFREE-3DMPM-R1 / R1A / R1A-R2 / R1A-R3`) 적대적 감사 전수 보완 원장 (`R1-01` – `R1-10`)
 
-- **작성일**: 2026-12-03 (`DEVELOPMENT_DATA_ONLY`, `physics_result=false`, `stage3_go=false`, `three_dimensional_go=false`)
+- **작성일**: 2026-12-04 (`DEVELOPMENT_DATA_ONLY`, `physics_result=false`, `stage3_go=false`, `three_dimensional_go=false`)
 - **대상 리뷰**:
   - `XCTFREE-3DMPM-R1` (`HOLD` · 기준 커밋 `d14155c5f3e4c2fc58cbf6e1500e20ea5cae4ee5`)
   - `XCTFREE-3DMPM-R1A` (`PRE_GPU_HOLD` · 기준 커밋 `dac0cdd663b044b0fa7eddb2353d32095e61c4ca`)
-  - `XCTFREE-3DMPM-R1A-R2` (`PRE_GPU_HOLD` · 기준 커밋 `948f003093031bed11583f8e909740593811afcf` · 종결 `R1-02/08/09`, 잔여 7건)
+  - `XCTFREE-3DMPM-R1A-R2` (`PRE_GPU_HOLD` · 기준 커밋 `948f003093031bed11583f8e909740593811afcf` · `3/10 CLOSED_PRE_GPU`: `R1-02/08/09`)
+  - `XCTFREE-3DMPM-R1A-R3` (`PRE_GPU_HOLD` · 리뷰 커밋 `aec0428c9`, 기준 커밋 `1cb3f90bd63328478f4779d48349c4377a1b60a1` · `6/10 CLOSED_PRE_GPU`: `R1-02/04/05/08/09/10`, 잔여 4건 `R1-01/03/06/07` + 인접 P2 3건)
 - **보완 브랜치**: `agy/suyoung-1130` (원본 커밋 무훼손, 추가 커밋으로 누적 기록 · `push` 미수행)
 - **로컬 검증 현황**: `unittest 34/34 PASS` (`test_suyoung_3d_stage4_dev.py` `18/18` + `test_suyoung_3d_am_benchmark.py` `16/16`) · `HYGIENE_HITS = 0` · `CRLF = 0`
 
 ---
 
-## 0. 총괄 처분 상태표 (`R1-01` – `R1-10`, Round 1A-R3 최종 Pre-GPU 종결 반영)
+## 0. 총괄 처분 상태표 (`R1-01` – `R1-10`, Round 1A-R4 최종 Pre-GPU 종결 반영)
 
-> **원칙**: Pre-GPU 코드·단위검증·설계문서 수정으로 닫히는 항목(`FIXED_FOR_R1A_R3` / `CLOSED_PRE_GPU`)과 실제 GPU 실행(Wave 1B / Wave 2 / Wave 3) 이후에만 닫히는 항목을 엄격히 구분한다. 기존 Wave 1(`d14155c5f`, 격리 커밋 `181f9d4a3`)은 `DIAGNOSTIC_PRE_R1FIX_HOLD`로 유지하며, Rint ② GPU 점유 해제 및 Codex Round 1A-R3 `PRE_GPU_GO` 판정 전까지 GPU 투입을 보류한다.
+> **원칙**: Pre-GPU 코드·단위검증·설계문서 수정으로 닫히는 항목(`FIXED_FOR_R1A_R4` / `CLOSED_PRE_GPU`)과 실제 GPU 실행(Wave 1B / Wave 2 / Wave 3) 이후에만 닫히는 항목을 엄격히 구분한다. 기존 Wave 1(`d14155c5f`, 격리 커밋 `181f9d4a3`)은 `DIAGNOSTIC_PRE_R1FIX_HOLD`로 유지하며, Rint ② GPU 점유 해제 및 Codex Round 1A-R4 `PRE_GPU_GO` 판정 전까지 GPU 투입을 보류한다.
 
-| ID | Round 1A-R2 처분 | Round 1A-R2 잔여 결함 요약 | Round 1A-R3 코드·테스트·문서 조치 | Pre-GPU 상태 | 잔여 후속 GPU 게이트 |
+| ID | Round 1A-R3 처분 | Round 1A-R3 잔여 결함 요약 | Round 1A-R4 코드·테스트·문서 조치 | Pre-GPU 상태 | 잔여 후속 GPU 게이트 |
 |---|---|---|---|---|---|
-| **R1-01** | **OPEN · P0** (Wave 1B) | 비정렬(`0.20 dx` 이동·임의 회전·실제 `seed=101`) 무변형 구 접촉에서 강체 vs 점군 차이 `0.169–0.285` (`>0.03`) | **정합 3D 이차 B-spline(`N_2`) 서브셀 점유율 연산자**(`COMMON_CONTACT_OPERATOR_ID = "common_occ05_bspline2_subcell_dx2"`): 변형 MPM 점군은 `_deposit_bspline2_sub_occ`(`dx/2` 서브셀 `N_2` 분배), 강체 구는 `2×2×2` 체적구적+동일 3-tap `[1/8,3/4,1/8]` `N_2` 합성(`_deposit_rigid_spheres_sub_occ`), 양측 동일 `occ_tot >= 0.5` 분할. `6c/8c` 정렬·`0.20 dx` 이동·3D 회전·실제 `seed=101` 구 접촉에서 강체·점군 차이 **`<= 0.00213`** (`0.03` 대비 `14×` 여유), `0.25 µm` 간극 양측 **`0.00000`**, `0.65 dx` 간극 `< 0.007` (`test_r1_01_*` PASS) | **FIXED_FOR_R1A_R3** | `OPEN_WAVE1B_GPU`: Wave 1B 3-Way 실측 비교 |
+| **R1-01** | **OPEN · P0** (Wave 1B) | `8c`·`0.25 dx (=0.03125 µm)` 간극에서 이진 `occ_am+occ_se>=0.5` 문턱 불연속 및 강체 이중 블러로 강체 `0.75570` vs 점군 `0.54478` (`Δ=0.21092 > 0.03`) | **분산 정합 3D `N_2 + [1/4,1/2,1/4]` + 립시츠 연속 Co-Area(Cauchy-Crofton) 접촉 연산자**(`COMMON_CONTACT_OPERATOR_ID = "common_coarea_bspline2_subcell_dx2"`): 강체 구에 분산 정합 `[3/32,13/16,3/32]`(`h²/16 + 3h²/16 = h²/4 = N_2`) 적용 후 양상 공통 `[1/4,1/2,1/4]` 평활·중앙 대역 `[0.25,0.75]` Co-Area 적분 및 `[0.38,0.88]` 외측 SE 램프 적용. `8c` `seed=101` `0.25 dx` 간극 차이 **`0.00989`** (`0.21092 → 21×` 감소), `6c/8c` 정렬·`0.20 dx` 이동·`37°` 회전·부분 껍질·`seed=101` 전 62개 대조 최대 차이 **`0.01310 < 0.03`**, `0.25 µm` 간극 양측 **`0.00000`** (`N_2` 단위분할은 내부/주기 스텐실 한정 명시) | **FIXED_FOR_R1A_R4** | `OPEN_WAVE1B_GPU`: Wave 1B 3-Way 실측 비교 |
 | **R1-02** | **CLOSED_PRE_GPU** | — (Round 1A-R2 종결) | 4-슬롯+넘침 CPU 참조 보존성 유지 | **CLOSED_PRE_GPU** | `OPEN_WAVE2_CUDA`: Wave 2 CUDA 구현·CAS/할당기 실측 |
-| **R1-03** | **OPEN · P1** (Wave 1B 판독) | `--r-asr` 단독 지정 시 `rc=0`·`r_gb=0` 반환; 양수+`-1` 혼합 SE 점 ID 저장본 통과; `--downsample 0`이 `1`로 보정 | `compute_voxel_metrics_and_tau2` 및 `analyze_saved_state_npz`에서 ① `(r_asr is None) != (sigma_bulk is None)` 및 `r_gb+r_asr` 중복 지정 `ValueError` 거부; ② `downsample` 엄격 양의 정수(`>= 1`, 불리언/0/음수 거부); ③ 복셀 집계 전 `se_grain_ids_pts` 전수 음수(`<0`)·길이·정수형 검사 후 즉시 거부 (`test_r1_03_*` PASS) | **FIXED_FOR_R1A_R3** | `OPEN_WAVE1B_GPU`: Wave 1B 저장 `.npz` `r_gb=0 vs >0` 실측 |
-| **R1-04** | **OPEN · P2** (후막 표) | 표 생성기의 `114.4444`/`0.67558` 입력이 수치 검산기(`114.4445`/`0.675585`)와 정밀도 불일치 | `r1_blueprint_v2_vram_table.py`와 `r1_blueprint_v2_numbers.py`의 시나리오 입력(`114.4445, 202.6753, 165.8253, 270.2337, 221.1003, 0.675585`)을 완전 동기화하고 각 목표 행(`3/6/8 mAh/cm²`)의 실제 목표에 대해 `target_feasible_both=True` 출력·빈 디렉터리 단독 실행과 `--repo` 실행 바이트 일치 검증 | **FIXED_FOR_R1A_R3** | `OPEN_WAVE3`: 실측 `C_sp·M_AM`·GPU 할당기 프로파일링 |
-| **R1-05** | **OPEN · P1** (Stage 4) | Stage 4가 `max_unload_steps=899` 예산에서 900스텝 실행 후 `detached=True, U4=True` 승인 | 공통 서브스텝 예산 클리핑 `compute_next_unload_substep_count` 도입 및 Stage 4 제하 루프를 스텝 단위(`step_inc=n_sub_u, req_units=detach_frames*sub_n, extra_units=detach_extra_steps`)로 통일. 두 드라이버 모두 `899 → detached=False, U4=False`, `900 → detached=True, U4=True` (`test_r1_05_stage4_exact_step_budget_899_rejected_900_accepted` PASS) | **FIXED_FOR_R1A_R3** | `OPEN_WAVE1B_GPU`: Wave 1B 제하 궤적 `p_top_max_sub_gpa` 확인 |
-| **R1-06** | **OPEN · P1** (Wave 1B) | `SELECT_3WAY`가 후보=기준 `full_mpm`, 문자열 `"false"` U4, 다른 물리 격자, `cand_vhalf` 10배/누락 유지시간을 `GO` 처리 | `evaluate_3way_selection_verdict`에 ① 후보 열거값 `{"hard_rigid", "hertz_rigid"}` 및 후보≠기준 강제; ② `u4_real_load_verified is True`·`nonfinite_count == 0`(비불리언 int) 엄격 검사; ③ 전 3팔 `dx_um`·`vox_grid[:2]` 격자 정합 검사; ④ `cand_vhalf`의 `t_hold_phys` 필수 존재 및 `<= 0.5%` 정합 검사 추가 (`test_r1_06_*` PASS) | **FIXED_FOR_R1A_R3** | `OPEN_WAVE1B_GPU`: Wave 1B 짝별 `SELECT_3WAY` 실행 |
-| **R1-07** | **OPEN · P1** (Wave 1B) | 정련 팔 누락, `6→4c`, `1e-6 dx` 이동, 음수 `τ²`, 상이한 유지 물리시간을 `GO` 처리 | `evaluate_grid_and_shift_sensitivity`에 ① 정련(`6→8c`)·이동(`0→0.5 dx`) 두 비교 팔 모두 필수 결속; ② 정확한 등록 해상도(`6→8c`, 엄격 증가) 및 이동 벡터(`(0.5,0.5,0.5)`) 검사; ③ 전 3팔 마찰·목표압력·속도·`t_hold_phys`·QC 정합 검사; ④ 비양수 `τ² <= 0` 즉시 `HOLD` 추가 (`test_r1_07_*` PASS) | **FIXED_FOR_R1A_R3** | `OPEN_WAVE1B_GPU`: Wave 1B `6c vs 8c` & `0 vs 0.5 dx` 실측 |
+| **R1-03** | **OPEN · P1** (Wave 1B 판독) | CLI에서 명시 `--r-gb 0`과 `--r-asr --sigma-bulk` 동시 지정 시 `rc=0`·`0.700000` 채택; 인접 P2: `(0, 2³²)` ID가 `int32` 축소로 충돌 | `ANALYZE_STATE --r-gb`·`analyze_saved_state_npz`·`compute_voxel_metrics_and_tau2`의 기본값을 `r_gb=None`으로 분리해 **명시 `--r-gb 0`과 물리 쌍 동시 지정 시 양쪽 인자 순서 모두 `ValueError` 거부**(`--r-gb 0` 단독 `1.000000`, 물리 쌍 단독 `0.700000` 유지). 인접 P2: `_validate_nonneg_int64_grain_ids` + 전 경로 `int64` 보존(`uint64 > int64.max` 거부)으로 `(0, 2³²)` `int64`/`uint64` NPZ 왕복에서 `0.700000` 정확 보존 | **FIXED_FOR_R1A_R4** | `OPEN_WAVE1B_GPU`: Wave 1B 저장 `.npz` `r_gb=0 vs >0` 실측 |
+| **R1-04** | **CLOSED_PRE_GPU** | — (Round 1A-R3 종결) | 후막 표·수치 검산기 입력 정밀도 및 빈 디렉터리 단독 일치 유지 | **CLOSED_PRE_GPU** | `OPEN_WAVE3`: 실측 `C_sp·M_AM`·GPU 할당기 프로파일링 |
+| **R1-05** | **CLOSED_PRE_GPU** | — (Round 1A-R3 종결) | 두 드라이버 `899/900` 제하 경계·재접촉 검출 유지 | **CLOSED_PRE_GPU** | `OPEN_WAVE1B_GPU`: Wave 1B 제하 궤적 `p_top_max_sub_gpa` 확인 |
+| **R1-06** | **OPEN · P1** (Wave 1B) | 정속 Hertz `e=0.25` vs 반속 `e=0.50`, 반속 가압 감쇠 `ζ=0.02`, 최상위 `grid/dx`와 `voxel_load` 내부 모순을 `GO` 처리; 인접 P2: 유지시간 `+0.5%` 닫힌 경계 | `evaluate_3way_selection_verdict`에 ① 동종 모델 접촉 상수(`hertz_e_rest`, `beta_pos`)·전 3팔 감쇠(`damp_load_dev_zeta`, `damp_unload_zeta`)·입경(`d_am_um`, `d_se_um`)·실속도 `v_wall` 반속비 검증 추가; ② `_check_arm_grid_internal_consistency`로 팔 내부 `grid/dx_um` vs `voxel_load.vox_grid/dx_um` 모순 차단; ③ 인접 P2: `_dec_rel_le` 십진 교차곱 `<= 0.005`로 `0.100000` vs `0.100500` 정확 수용(`0.100510` 거부) | **FIXED_FOR_R1A_R4** | `OPEN_WAVE1B_GPU`: Wave 1B 짝별 `SELECT_3WAY` 실행 |
+| **R1-07** | **OPEN · P1** (Wave 1B) | 실제 `6c (120×120/0.166667)`에 표지만 `8`을 붙이거나 `voxel_load` 격자·`grid_origin_shift_dx`를 삭제해도 `GO` 처리 | `evaluate_grid_and_shift_sensitivity`에서 ① 전 3팔에 `_check_arm_grid_internal_consistency`를 적용해 실제 solver/voxel 격자·`dx_um`·`box_um`·`d_se_um`과 등록 해상도(`6c→8c` 엄격 정련) 대조; ② `_parse_explicit_receipt_shift_dx`로 영수증의 명시적 3성분 `grid_origin_shift_dx` 필수 요구(`None`/결측 거부); ③ 감쇠·접촉상수 정합 및 유지시간 십진 `<= 0.005` 적용 | **FIXED_FOR_R1A_R4** | `OPEN_WAVE1B_GPU`: Wave 1B `6c vs 8c` & `0 vs 0.5 dx` 실측 |
 | **R1-08** | **CLOSED_PRE_GPU** | — (Round 1A-R2 종결) | 계면·Vegard·파쇄 설계 규약 유지 | **CLOSED_PRE_GPU** | `OPEN_WAVE3`: 재료쌍 3단계·SC 대조 실측 |
 | **R1-09** | **CLOSED_PRE_GPU** | — (Round 1A-R2 종결) | XCT 검증 전제·미측정 외삽 표기 유지 | **CLOSED_PRE_GPU** | `OPEN_WAVE2_4`: 외부 보류 시편 검증 |
-| **R1-10** | **OPEN · P2** (선정 경계) | 이진 부동소수 오차로 `0.69000/0.68000`은 `GO`, `0.71000/0.70000`은 `FAIL` 비대칭 처분 | `evaluate_3way_selection_verdict` 및 `evaluate_grid_and_shift_sensitivity`의 모든 절대/상대 허용폭 엄격 `<` 비교를 `decimal.Decimal(str(...))` 정확 십진 연산으로 교체 → 두 사례 모두 정확히 `ΔΦ = 0.01000` 동률 거부, `0.68999/0.68000`만 통과 (`test_r1_06_*` PASS) | **FIXED_FOR_R1A_R3** | 지속 준수 |
-| **인계 위생/격리** | **CLOSED_PRE_GPU** | — (Round 1A-R2 종결) | 전달 4파일·Git 변경 전체 `HYGIENE_HITS=0`, `CRLF=0`, 빈 디렉터리 단독 실행 일치 유지 | **CLOSED_PRE_GPU** | — |
+| **R1-10** | **CLOSED_PRE_GPU** | — (Round 1A-R3 종결) | 저장 관측량 엄격 십진 `<` 문턱 유지(+ 유지시간 닫힌 `<= 0.005` 십진 교차곱 보강) | **CLOSED_PRE_GPU** | 지속 준수 |
+| **인계 위생/격리/신원** | **CLOSED_PRE_GPU** | 인접 P2: 청사진 구 핀 `948f00309`·`33/33` 잔존 | 청사진 투입 표·핀·시험 수·`R1-01` 실측 적용범위를 최신 `R1A-R4` 커밋에 전수 동기화 (`HYGIENE_HITS=0`, `CRLF=0`) | **FIXED_FOR_R1A_R4** | — |
 
 ---
 
