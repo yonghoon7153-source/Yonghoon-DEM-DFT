@@ -12,6 +12,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -29,6 +30,24 @@ import suyoung_planA_step2_driver as s2  # noqa: E402
 LABEL = "DEVELOPMENT_DATA_ONLY"
 REGISTRATION = "suyoung_planA_step2b_g16_multiseed_20261203"
 LIMIT_S = 43200.0  # 12h generous cap for g16 arms (~7.5-8.5h typical)
+DRIVER_PINS = {
+    "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
+    "scripts/suyoung_planA_step2_driver.py": "c2c33832797305891499e252922c643c16e083717adeb5906d96860e456cb9f8",
+}
+
+
+def verify_pinned_drivers(root: Path = ROOT) -> dict[str, str]:
+    """3B-S01: Verify byte-pinned SHA-256 of both registration driver.py and suyoung_planA_step2_driver.py before execution."""
+    verified: dict[str, str] = {}
+    for rel, expected in DRIVER_PINS.items():
+        p = Path(root) / rel
+        if not p.is_file():
+            raise RuntimeError(f"Pinned driver missing: {rel}")
+        actual = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual != expected:
+            raise RuntimeError(f"Pinned driver SHA-256 mismatch for {rel}: actual={actual} expected={expected}")
+        verified[rel] = actual
+    return verified
 
 REF_S100 = {
     "step": 100,
@@ -135,6 +154,7 @@ def main(argv=None) -> int:
 
     eng = s2.load_engine(ROOT)
     eng.verify()
+    pinned_drivers = verify_pinned_drivers(ROOT)
     if args.check_only:
         print(
             json.dumps(
@@ -143,6 +163,8 @@ def main(argv=None) -> int:
                     "registration": REGISTRATION,
                     "pinned_sources_ok": True,
                     "n_pinned_sources": len(eng.source_record()),
+                    "pinned_drivers_ok": True,
+                    "pinned_drivers": pinned_drivers,
                     "n_arms": len(ARMS),
                     "limit_s": LIMIT_S,
                     "arms": [a[0] for a in ARMS],

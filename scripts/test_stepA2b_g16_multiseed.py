@@ -35,6 +35,27 @@ class TestStepA2BG16Multiseed(unittest.TestCase):
         rc = a2b.main(["--check-only"])
         self.assertEqual(rc, 0)
 
+    def test_3b_s01_driver_sha_pins_detect_tampering(self) -> None:
+        """3B-S01: Tampering either driver.py or suyoung_planA_step2_driver.py MUST fail verify_pinned_drivers."""
+        import shutil
+        import tempfile
+
+        self.assertEqual(set(a2b.verify_pinned_drivers(ROOT).keys()), set(a2b.DRIVER_PINS.keys()))
+        for rel in a2b.DRIVER_PINS:
+            with tempfile.TemporaryDirectory() as td:
+                troot = Path(td)
+                for r2 in a2b.DRIVER_PINS:
+                    dst = troot / r2
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(ROOT / r2, dst)
+                # Untampered copy passes
+                a2b.verify_pinned_drivers(troot)
+                # Tampering target driver fails cleanly
+                target = troot / rel
+                target.write_bytes(target.read_bytes() + b"\n# tamper\n")
+                with self.assertRaises(RuntimeError):
+                    a2b.verify_pinned_drivers(troot)
+
 
 if __name__ == "__main__":
     unittest.main()
