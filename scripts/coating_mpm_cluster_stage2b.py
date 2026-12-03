@@ -58,11 +58,14 @@ def _expected_arm_contract(
     se_centers = build_7disk_se_cluster_seeded(am_center, r_am, r_se, grid, seed=int(seed))
     x0, _, vol0 = cl.seed_cluster_disks(se_centers, r_se, grid)
     y_crown = am_center[1] + r_am
-    h_clust0 = float(np.max(se_centers[:, 1])) + r_se - y_crown
+    y_top0 = float(np.max(se_centers[:, 1])) + r_se
+    h_clust0 = y_top0 - y_crown
+    y_blade0 = y_top0 + 0.5 / float(grid)
     u_pinch = float(pinch_frac) * h_clust0 + 0.8 / float(grid)
     u_shear = float(shear_over_d) * d_se
     u_rel = 0.35 * h_clust0
     dt_expected: float | None = None
+    v_blade: float | None = None
     planned_steps: int | None = None
     n_pinch: int | None = None
     n_shear: int | None = None
@@ -74,6 +77,7 @@ def _expected_arm_contract(
         dt_expected = float(engine.u6b.step_size(type("S", (), {"DIAMETER": d_se, "model": mat})(), int(cells)))
         c_s = math.sqrt(mat.MU / mat.RHO)
         v_p = 0.03 * c_s
+        v_blade = float(v_p)
         if n_steps_override is None:
             n_pinch = math.ceil(u_pinch / (v_p * dt_expected))
             n_shear = math.ceil(u_shear / (v_p * dt_expected)) if u_shear > 0.0 else 0
@@ -97,12 +101,14 @@ def _expected_arm_contract(
         "d_se": d_se,
         "r_se": r_se,
         "r_am": r_am,
+        "y_blade0": float(y_blade0),
         "n_se_disks": int(len(se_centers)),
         "n_se_points": int(len(x0)),
         "total_se_vol": float(np.sum(vol0)),
         "am_center": am_center,
         "se_centers0": se_centers,
         "dt_expected": dt_expected,
+        "v_blade": v_blade,
         "n_pinch": n_pinch,
         "n_shear": n_shear,
         "n_rel": n_rel,
@@ -130,6 +136,10 @@ def _strict_json_equal(a: Any, b: Any) -> bool:
     return a == b
 
 
+def _is_finite_real(val: Any) -> bool:
+    return (not isinstance(val, bool)) and isinstance(val, (int, float)) and math.isfinite(float(val))
+
+
 def _verify_trace_phase_schedule(
     trace_path: Path,
     *,
@@ -137,8 +147,9 @@ def _verify_trace_phase_schedule(
     status: str,
     contract: dict[str, Any] | None,
     domain_exit: dict[str, Any] | None = None,
+    prev_res: dict[str, Any] | None = None,
 ) -> bool:
-    """Verify contiguous step numbering and exact per-phase PINCH/SHEAR/RELEASE step schedule (3B-C04)."""
+    """Verify contiguous steps, per-phase schedule, AND actual blade pinch/shear/release travel in trace.csv (3B-C04)."""
     try:
         with trace_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.reader(f)
@@ -153,7 +164,14 @@ def _verify_trace_phase_schedule(
                 and contract.get("n_pinch") is not None
                 and contract.get("n_shear") is not None
                 and contract.get("n_rel") is not None
+                and contract.get("v_blade") is not None
+                and contract.get("dt_expected") is not None
             )
+            if has_sched and ("y_blade" not in header or "blade_x_disp_over_D" not in header):
+                return False
+            i_y = header.index("y_blade") if "y_blade" in header else -1
+            i_x = header.index("blade_x_disp_over_D") if "blade_x_disp_over_D" in header else -1
+
             n_pinch = int(contract["n_pinch"]) if has_sched else 0
             n_shear = int(contract["n_shear"]) if has_sched else 0
             n_rel = int(contract["n_rel"]) if has_sched else 0
@@ -170,28 +188,103 @@ def _verify_trace_phase_schedule(
                 return None
 
             row_count = 0
+            y_init: float | None = None
+            x_init: float | None = None
+            y_pinch_end: float | None = None
+            x_pinch_end: float | None = None
+            y_shear_end: float | None = None
+            x_shear_end: float | None = None
+            y_rel_end: float | None = None
+            max_abs_x = 0.0
+            n_pinch_seen = 0
+            n_shear_seen = 0
+            n_rel_seen = 0
+            min_cols = max(i_step, i_phase, i_y, i_x) + 1
+
             for expected_step, row in enumerate(reader):
-                if len(row) <= max(i_step, i_phase):
+                if len(row) < min_cols:
                     return False
                 if int(row[i_step]) != expected_step:
                     return False
                 ph = row[i_phase]
+                yv: float | None = None
+                xv: float | None = None
+                if i_y >= 0 and i_x >= 0:
+                    yv = float(row[i_y])
+                    xv = float(row[i_x])
+                    if not (math.isfinite(yv) and math.isfinite(xv)):
+                        return False
+                    max_abs_x = max(max_abs_x, abs(xv))
+
                 if expected_step == 0:
                     if ph != "INITIAL":
                         return False
+                    y_init, x_init = yv, xv
                 elif has_sched:
-                    if ph != _expected_phase(expected_step):
+                    exp_ph = _expected_phase(expected_step)
+                    if ph != exp_ph:
                         return False
+                    if ph == "PINCH":
+                        n_pinch_seen += 1
+                        y_pinch_end, x_pinch_end = yv, xv
+                    elif ph == "SHEAR":
+                        n_shear_seen += 1
+                        y_shear_end, x_shear_end = yv, xv
+                    elif ph == "RELEASE":
+                        n_rel_seen += 1
+                        y_rel_end = yv
                 row_count += 1
 
             if row_count != steps_done + 1:
                 return False
-            if has_sched and status != "COMPLETE":
-                exp_exit_phase = _expected_phase(steps_done + 1)
-                if exp_exit_phase is None or status != f"DOMAIN_EXIT_{exp_exit_phase}":
+            if has_sched:
+                if status != "COMPLETE":
+                    exp_exit_phase = _expected_phase(steps_done + 1)
+                    if exp_exit_phase is None or status != f"DOMAIN_EXIT_{exp_exit_phase}":
+                        return False
+                    if isinstance(domain_exit, dict) and domain_exit.get("exit_phase") != exp_exit_phase:
+                        return False
+
+                # 3B-C04: Verify raw blade displacements in trace.csv match step kinematics & result.json travels!
+                assert contract is not None and y_init is not None and x_init is not None
+                step_disp = float(contract["v_blade"]) * float(contract["dt_expected"])
+                d_se = float(contract["d_se"])
+                if not math.isclose(y_init, float(contract["y_blade0"]), abs_tol=2e-6):
                     return False
-                if isinstance(domain_exit, dict) and domain_exit.get("exit_phase") != exp_exit_phase:
+                if abs(x_init) > 1e-12:
                     return False
+
+                if n_pinch_seen > 0:
+                    assert y_pinch_end is not None
+                    pinch_disp_trace = y_init - y_pinch_end
+                    if not math.isclose(pinch_disp_trace, n_pinch_seen * step_disp, abs_tol=5e-6):
+                        return False
+                    if n_pinch_seen == n_pinch and prev_res is not None:
+                        if not _is_finite_real(prev_res.get("pinch_travel_actual")):
+                            return False
+                        if not math.isclose(pinch_disp_trace, float(prev_res["pinch_travel_actual"]), abs_tol=5e-6):
+                            return False
+
+                if n_shear == 0:
+                    if max_abs_x > 1e-12:
+                        return False
+                elif n_shear_seen > 0:
+                    assert x_shear_end is not None and x_pinch_end is not None
+                    shear_disp_trace = (x_shear_end - x_pinch_end) * d_se
+                    if not math.isclose(shear_disp_trace, n_shear_seen * step_disp, abs_tol=5e-6):
+                        return False
+                    if n_shear_seen == n_shear and prev_res is not None:
+                        if not _is_finite_real(prev_res.get("shear_travel_actual")):
+                            return False
+                        if not math.isclose(shear_disp_trace, float(prev_res["shear_travel_actual"]), abs_tol=5e-6):
+                            return False
+
+                if n_rel_seen > 0:
+                    y_pre_rel = y_shear_end if (n_shear_seen > 0 and y_shear_end is not None) else y_pinch_end
+                    assert y_pre_rel is not None and y_rel_end is not None
+                    rel_disp_trace = y_rel_end - y_pre_rel
+                    if not math.isclose(rel_disp_trace, n_rel_seen * step_disp, abs_tol=5e-6):
+                        return False
         return True
     except (OSError, ValueError, TypeError):
         return False
@@ -254,36 +347,63 @@ def _verify_final_state_npz(
             if prev_res is not None:
                 if int(prev_res.get("n_se_disks", -1)) != n_disks or int(prev_res.get("n_se_points", -1)) != n_pts:
                     return False
-                # Re-verify endpoint grain shape AND position-dependent contact count/conformal arc against final_state.npz (R2-C02)
+                # R2-C02: ALL five endpoint shape/contact fields are MANDATORY (never optional!) and verified vs se_x
                 d_se = contract["d_se"] if contract is not None else 0.06
                 grid_eff = int(contract["grid"]) if contract is not None else int(prev_res.get("grid", 200))
                 ar_npz, dmin_npz = _grain_minor_and_ar(se_x, se_ids, se_vol, n_disks, d_se)
-                if "mean_grain_ar_final" in prev_res and not math.isclose(
+                if not _is_finite_real(prev_res.get("mean_grain_ar_final")) or not math.isclose(
                     ar_npz, float(prev_res["mean_grain_ar_final"]), rel_tol=1e-6, abs_tol=1e-6
                 ):
                     return False
-                if "mean_d_minor_final" in prev_res and abs(round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])) > 2e-6:
+                if not _is_finite_real(prev_res.get("mean_d_minor_final")) or abs(
+                    round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])
+                ) > 2e-6:
                     return False
-                if "cluster_ar_final" in prev_res:
-                    cl_ar_npz = float(pilot.compute_shape_metrics(se_x, se_vol, d_se)["aspect_ratio"])
-                    if not math.isclose(cl_ar_npz, float(prev_res["cluster_ar_final"]), rel_tol=1e-6, abs_tol=1e-6):
+                cl_ar_npz = float(pilot.compute_shape_metrics(se_x, se_vol, d_se)["aspect_ratio"])
+                if not _is_finite_real(prev_res.get("cluster_ar_final")) or not math.isclose(
+                    cl_ar_npz, float(prev_res["cluster_ar_final"]), rel_tol=1e-6, abs_tol=1e-6
+                ):
+                    return False
+                raw_nt = prev_res.get("n_se_touch_final")
+                if isinstance(raw_nt, bool) or not isinstance(raw_nt, int):
+                    return False
+                cutoff = float(am_r[0]) + 1.5 / float(grid_eff)
+                n_touch_npz = 0
+                for b in range(n_disks):
+                    xb = se_x[se_ids == b]
+                    d_b = np.sqrt((xb[:, 0] - float(am_x[0])) ** 2 + (xb[:, 1] - float(am_x[1])) ** 2)
+                    if np.any(d_b <= cutoff):
+                        n_touch_npz += 1
+                if n_touch_npz != raw_nt:
+                    return False
+                cov_deg_npz, _ = pilot.compute_conformal_arc_deg(se_x, am_x, float(am_r[0]), grid_eff)
+                if not _is_finite_real(prev_res.get("theta_cov_final_deg")) or not math.isclose(
+                    cov_deg_npz, float(prev_res["theta_cov_final_deg"]), rel_tol=1e-6, abs_tol=1e-5
+                ):
+                    return False
+
+                # R2-C02: For DOMAIN_EXIT_* arms, verify se_x actually violates pinned stencil support & matches recorded bounds!
+                if str(prev_res.get("status", "")).startswith("DOMAIN_EXIT_"):
+                    base = np.floor(se_x * float(grid_eff) - 0.5).astype(int)
+                    left_grid = bool(np.any(base < 0) or np.any(base + 2 > grid_eff))
+                    if not left_grid:
                         return False
-                if "n_se_touch_final" in prev_res:
-                    raw_nt = prev_res["n_se_touch_final"]
-                    if isinstance(raw_nt, bool) or not isinstance(raw_nt, int):
+                    de = prev_res.get("domain_exit")
+                    if not isinstance(de, dict):
                         return False
-                    cutoff = float(am_r[0]) + 1.5 / float(grid_eff)
-                    n_touch_npz = 0
-                    for b in range(n_disks):
-                        xb = se_x[se_ids == b]
-                        d_b = np.sqrt((xb[:, 0] - float(am_x[0])) ** 2 + (xb[:, 1] - float(am_x[1])) ** 2)
-                        if np.any(d_b <= cutoff):
-                            n_touch_npz += 1
-                    if n_touch_npz != raw_nt:
+                    xb_rec = de.get("x_bounds")
+                    yb_rec = de.get("y_bounds")
+                    if not (
+                        isinstance(xb_rec, list) and len(xb_rec) == 2 and all(_is_finite_real(v) for v in xb_rec)
+                        and isinstance(yb_rec, list) and len(yb_rec) == 2 and all(_is_finite_real(v) for v in yb_rec)
+                    ):
                         return False
-                if "theta_cov_final_deg" in prev_res:
-                    cov_deg_npz, _ = pilot.compute_conformal_arc_deg(se_x, am_x, float(am_r[0]), grid_eff)
-                    if not math.isclose(cov_deg_npz, float(prev_res["theta_cov_final_deg"]), rel_tol=1e-6, abs_tol=1e-5):
+                    if (
+                        abs(round(float(se_x[:, 0].min()), 6) - float(xb_rec[0])) > 2e-6
+                        or abs(round(float(se_x[:, 0].max()), 6) - float(xb_rec[1])) > 2e-6
+                        or abs(round(float(se_x[:, 1].min()), 6) - float(yb_rec[0])) > 2e-6
+                        or abs(round(float(se_x[:, 1].max()), 6) - float(yb_rec[1])) > 2e-6
+                    ):
                         return False
         return True
     except (OSError, ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile):
@@ -349,11 +469,15 @@ def _try_load_verified_arm(
                 float(prev_res.get("dt", -1.0)), contract["dt_expected"], rel_tol=1e-9, abs_tol=1e-12
             ):
                 return None
-            if contract["pinch_travel_actual"] is not None and "pinch_travel_actual" in prev_res:
-                if not math.isclose(float(prev_res["pinch_travel_actual"]), contract["pinch_travel_actual"], abs_tol=2e-6):
+            if contract["pinch_travel_actual"] is not None:
+                if not _is_finite_real(prev_res.get("pinch_travel_actual")) or not math.isclose(
+                    float(prev_res["pinch_travel_actual"]), contract["pinch_travel_actual"], abs_tol=2e-6
+                ):
                     return None
-            if contract["shear_travel_actual"] is not None and "shear_travel_actual" in prev_res:
-                if not math.isclose(float(prev_res["shear_travel_actual"]), contract["shear_travel_actual"], abs_tol=2e-6):
+            if contract["shear_travel_actual"] is not None:
+                if not _is_finite_real(prev_res.get("shear_travel_actual")) or not math.isclose(
+                    float(prev_res["shear_travel_actual"]), contract["shear_travel_actual"], abs_tol=2e-6
+                ):
                     return None
             if contract["planned_steps"] is not None:
                 if status == "COMPLETE":
@@ -374,6 +498,7 @@ def _try_load_verified_arm(
             status=status,
             contract=contract,
             domain_exit=prev_res.get("domain_exit"),
+            prev_res=prev_res,
         ):
             return None
 

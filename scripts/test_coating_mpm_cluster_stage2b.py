@@ -527,13 +527,20 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             self.assertGreater(nt_end, 0)
             self.assertGreater(cov_end, 10.0)
 
-            def _build_trace(n_p: int, n_r: int) -> bytes:
-                lines = ["step,phase"]
-                lines.append("0,INITIAL")
+            def _build_trace(n_p: int, n_r: int, *, freeze_y_blade: bool = False) -> bytes:
+                step_d = float(c_norm["v_blade"]) * float(c_norm["dt_expected"])
+                y0 = float(c_norm["y_blade0"])
+                lines = ["step,phase,y_blade,blade_x_disp_over_D"]
+                lines.append(f"0,INITIAL,{y0:.12g},0")
+                y = y0
                 for s in range(1, n_p + 1):
-                    lines.append(f"{s},PINCH")
+                    if not freeze_y_blade:
+                        y -= step_d
+                    lines.append(f"{s},PINCH,{y:.12g},0")
                 for s in range(n_p + 1, n_p + n_r + 1):
-                    lines.append(f"{s},RELEASE")
+                    if not freeze_y_blade:
+                        y += step_d
+                    lines.append(f"{s},RELEASE,{y:.12g},0")
                 return ("\n".join(lines) + "\n").encode("ascii")
 
             def _write_arm(d: Path, *, trace_bytes: bytes, se_x_arr: np.ndarray, pinch_travel: float, legacy: bool = True) -> None:
@@ -612,6 +619,171 @@ class TestCoatingClusterStage2B(unittest.TestCase):
             c2b._recover_interrupted_publish(dst_corrupt, "CLUST7_F_NORM_MU00_S202_REC", contract=c_norm)
             self.assertFalse(stg_ok.exists())
             self.assertIsNotNone(c2b._try_load_verified_arm(dst_corrupt, "CLUST7_F_NORM_MU00_S202_REC", contract=c_norm))
+
+    def test_r3d_missing_fields_domain_exit_shift_and_frozen_blade_travel(self) -> None:
+        """Round 3D R2-C02 & 3B-C04 counterexamples: missing endpoint/travel fields, frozen y_blade, and DOMAIN_EXIT NPZ x-shift."""
+        import hashlib
+        import json
+
+        eng = cl.load_engine(REPO)
+        with tempfile.TemporaryDirectory(prefix="ct2b_r3d_") as td:
+            tp = Path(td)
+            c_norm = c2b._expected_arm_contract(
+                contact="F", pinch_frac=0.40, shear_over_d=0.0, mu=0.0, seed=202, cells=12, x_shift_cells=0, engine=eng
+            )
+            x0, se_ids, vol0 = cl.seed_cluster_disks(c_norm["se_centers0"], c_norm["r_se"], c_norm["grid"])
+            ar_end, dmin_end = c2b._grain_minor_and_ar(x0, se_ids, vol0, c_norm["n_se_disks"], c_norm["d_se"])
+            cl_ar_end = float(c2b.pilot.compute_shape_metrics(x0, vol0, c_norm["d_se"])["aspect_ratio"])
+            cov_end, _ = c2b.pilot.compute_conformal_arc_deg(x0, c_norm["am_center"], c_norm["r_am"], c_norm["grid"])
+            cutoff = c_norm["r_am"] + 1.5 / float(c_norm["grid"])
+            nt_end = sum(
+                1 for b in range(c_norm["n_se_disks"])
+                if np.any(np.sqrt((x0[se_ids == b, 0] - c_norm["am_center"][0]) ** 2 + (x0[se_ids == b, 1] - c_norm["am_center"][1]) ** 2) <= cutoff)
+            )
+            step_d = float(c_norm["v_blade"]) * float(c_norm["dt_expected"])
+            y0 = float(c_norm["y_blade0"])
+
+            def _make_tr(n_p: int, n_r: int, *, freeze_y: bool = False) -> bytes:
+                lines = ["step,phase,y_blade,blade_x_disp_over_D", f"0,INITIAL,{y0:.12g},0"]
+                y = y0
+                for s in range(1, n_p + 1):
+                    if not freeze_y:
+                        y -= step_d
+                    lines.append(f"{s},PINCH,{y:.12g},0")
+                for s in range(n_p + 1, n_p + n_r + 1):
+                    if not freeze_y:
+                        y += step_d
+                    lines.append(f"{s},RELEASE,{y:.12g},0")
+                return ("\n".join(lines) + "\n").encode("ascii")
+
+            def _write_custom(
+                d: Path,
+                contract: dict,
+                *,
+                arm_id: str,
+                trace_bytes: bytes,
+                se_x_arr: np.ndarray,
+                status: str = "COMPLETE",
+                steps_done: int = 8434,
+                domain_exit: dict | None = None,
+                drop_keys: tuple[str, ...] = (),
+                legacy: bool = True,
+            ) -> None:
+                d.mkdir(parents=True, exist_ok=True)
+                (d / "trace.csv").write_bytes(trace_bytes)
+                t_sha = hashlib.sha256(trace_bytes).hexdigest()
+                npz_p = d / "final_state.npz"
+                x_s, ids_s, v_s = cl.seed_cluster_disks(contract["se_centers0"], contract["r_se"], contract["grid"])
+                np.savez_compressed(
+                    npz_p, se_x=se_x_arr, se_ids=ids_s, se_vol=v_s,
+                    se_centers0=contract["se_centers0"], am_x=contract["am_center"], am_r=np.array([contract["r_am"]]),
+                )
+                ar_v, dmin_v = c2b._grain_minor_and_ar(se_x_arr, ids_s, v_s, contract["n_se_disks"], contract["d_se"])
+                cl_v = float(c2b.pilot.compute_shape_metrics(se_x_arr, v_s, contract["d_se"])["aspect_ratio"])
+                cov_v, _ = c2b.pilot.compute_conformal_arc_deg(se_x_arr, contract["am_center"], contract["r_am"], contract["grid"])
+                cf = contract["r_am"] + 1.5 / float(contract["grid"])
+                nt_v = sum(
+                    1 for b in range(contract["n_se_disks"])
+                    if np.any(np.sqrt((se_x_arr[ids_s == b, 0] - contract["am_center"][0]) ** 2 + (se_x_arr[ids_s == b, 1] - contract["am_center"][1]) ** 2) <= cf)
+                )
+                res = {
+                    "label": c2b.LABEL, "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                    "registration": c2b.REGISTRATION, "arm_id": arm_id, "contact": contract["contact"],
+                    "seed": contract["seed"], "mu": contract["mu"], "cells": contract["cells"],
+                    "grid": contract["grid"], "dt": contract["dt_expected"],
+                    "pinch_frac": contract["pinch_frac"], "shear_over_d": contract["shear_over_d"],
+                    "pinch_travel_actual": contract["pinch_travel_actual"],
+                    "shear_travel_actual": contract["shear_travel_actual"],
+                    "n_se_disks": contract["n_se_disks"], "n_se_points": contract["n_se_points"],
+                    "status": status, "domain_exit": domain_exit, "steps_done": steps_done,
+                    "dup_steps": 0, "nonfinite_count": 0,
+                    "cluster_ar_final": cl_v, "mean_grain_ar_final": ar_v,
+                    "mean_d_minor_final": round(dmin_v, 6), "theta_cov_final_deg": cov_v,
+                    "n_se_touch_final": int(nt_v), "trace_sha256": t_sha,
+                }
+                for dk in drop_keys:
+                    res.pop(dk, None)
+                rb = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+                (d / "result.json").write_bytes(rb)
+                rcpt = {"trace_sha256": t_sha, "result_sha256": hashlib.sha256(rb).hexdigest(), "rows": steps_done + 1}
+                if not legacy:
+                    rcpt["arm_id"] = arm_id
+                    rcpt["final_state_sha256"] = hashlib.sha256(npz_p.read_bytes()).hexdigest()
+                (d / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
+
+            tr_ok = _make_tr(4616, 3818, freeze_y=False)
+            d_ok = tp / "ok"
+            _write_custom(d_ok, c_norm, arm_id="CLUST7_F_NORM_MU00_S202", trace_bytes=tr_ok, se_x_arr=x0, legacy=True)
+            self.assertIsNotNone(c2b._try_load_verified_arm(d_ok, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 1) R2-C02: Deleting n_se_touch_final and/or theta_cov_final_deg (even with recomputed result_sha256) MUST REJECT!
+            for drop in (("n_se_touch_final",), ("theta_cov_final_deg",), ("n_se_touch_final", "theta_cov_final_deg")):
+                dm = tp / ("drop_" + "_".join(drop))
+                _write_custom(dm, c_norm, arm_id="CLUST7_F_NORM_MU00_S202", trace_bytes=tr_ok, se_x_arr=x0, drop_keys=drop, legacy=False)
+                self.assertIsNone(c2b._try_load_verified_arm(dm, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 2) 3B-C04: Deleting pinch_travel_actual and/or shear_travel_actual MUST REJECT!
+            for drop in (("pinch_travel_actual",), ("shear_travel_actual",), ("pinch_travel_actual", "shear_travel_actual")):
+                dm = tp / ("drop_trv_" + "_".join(drop))
+                _write_custom(dm, c_norm, arm_id="CLUST7_F_NORM_MU00_S202", trace_bytes=tr_ok, se_x_arr=x0, drop_keys=drop, legacy=False)
+                self.assertIsNone(c2b._try_load_verified_arm(dm, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 3) 3B-C04: Frozen y_blade in trace.csv (0 actual displacement vs 0.073068 in result.json) MUST REJECT!
+            tr_frozen = _make_tr(4616, 3818, freeze_y=True)
+            d_frz = tp / "frozen_blade"
+            _write_custom(d_frz, c_norm, arm_id="CLUST7_F_NORM_MU00_S202", trace_bytes=tr_frozen, se_x_arr=x0, legacy=False)
+            self.assertIsNone(c2b._try_load_verified_arm(d_frz, "CLUST7_F_NORM_MU00_S202", contract=c_norm))
+
+            # 4) R2-C02: Legacy DOMAIN_EXIT_RELEASE arm where ONLY NPZ is shifted x -= 0.150 back inside supported grid
+            #    (preserving 0 contact / 0 arc / AR!) MUST REJECT!
+            c_s303 = c2b._expected_arm_contract(
+                contact="S", pinch_frac=0.40, shear_over_d=1.20, mu=0.0, seed=303, cells=12, x_shift_cells=0, engine=eng
+            )
+            xs0, _, _ = cl.seed_cluster_disks(c_s303["se_centers0"], c_s303["r_se"], c_s303["grid"])
+            # Shift cluster right so max_x = 0.997516 (violates base+2 <= 200 stencil support!) and no contact with AM
+            x_exit = xs0.copy()
+            x_exit[:, 0] += (0.997516 - float(x_exit[:, 0].max()))
+            # Build exact prefix trace up to step 12,090 (PINCH + SHEAR + partial RELEASE)
+            sd_s = float(c_s303["v_blade"]) * float(c_s303["dt_expected"])
+            y_s0 = float(c_s303["y_blade0"])
+            d_se = float(c_s303["d_se"])
+            n_p, n_sh = int(c_s303["n_pinch"]), int(c_s303["n_shear"])
+            n_r_part = 12090 - n_p - n_sh
+            tr_lines = ["step,phase,y_blade,blade_x_disp_over_D", f"0,INITIAL,{y_s0:.12g},0"]
+            y_c, x_c = y_s0, 0.0
+            for k in range(1, n_p + 1):
+                y_c -= sd_s
+                tr_lines.append(f"{k},PINCH,{y_c:.12g},0")
+            for k in range(n_p + 1, n_p + n_sh + 1):
+                x_c += sd_s
+                tr_lines.append(f"{k},SHEAR,{y_c:.12g},{x_c / d_se:.12g}")
+            for k in range(n_p + n_sh + 1, 12091):
+                y_c += sd_s
+                tr_lines.append(f"{k},RELEASE,{y_c:.12g},{x_c / d_se:.12g}")
+            tr_s303 = ("\n".join(tr_lines) + "\n").encode("ascii")
+            de_info = {
+                "exit_phase": "RELEASE",
+                "exit_step": 12091,
+                "exit_reason": "material point left supported grid",
+                "x_bounds": [round(float(x_exit[:, 0].min()), 6), round(float(x_exit[:, 0].max()), 6)],
+                "y_bounds": [round(float(x_exit[:, 1].min()), 6), round(float(x_exit[:, 1].max()), 6)],
+            }
+            d_ex = tp / "s303_exit"
+            _write_custom(
+                d_ex, c_s303, arm_id="CLUST7_S_SHEAR_MU00_S303", trace_bytes=tr_s303,
+                se_x_arr=x_exit, status="DOMAIN_EXIT_RELEASE", steps_done=12090, domain_exit=de_info, legacy=True,
+            )
+            self.assertIsNotNone(c2b._try_load_verified_arm(d_ex, "CLUST7_S_SHEAR_MU00_S303", contract=c_s303))
+
+            # Now shift ONLY final_state.npz se_x by x -= 0.150 (max_x = 0.847516, inside grid; AR/contact=0/arc=0 unchanged!) -> MUST REJECT!
+            x_in = x_exit.copy()
+            x_in[:, 0] -= 0.150
+            _, ids_303, vol_303 = cl.seed_cluster_disks(c_s303["se_centers0"], c_s303["r_se"], c_s303["grid"])
+            np.savez_compressed(
+                d_ex / "final_state.npz", se_x=x_in, se_ids=ids_303, se_vol=vol_303,
+                se_centers0=c_s303["se_centers0"], am_x=c_s303["am_center"], am_r=np.array([c_s303["r_am"]]),
+            )
+            self.assertIsNone(c2b._try_load_verified_arm(d_ex, "CLUST7_S_SHEAR_MU00_S303", contract=c_s303))
 
 
 if __name__ == "__main__":
