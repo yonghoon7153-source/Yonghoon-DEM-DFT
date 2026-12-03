@@ -1,0 +1,260 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "diagnostic_status": "DIAGNOSTIC_PRE_R1FIX_HOLD",
+  "code_pin": "d14155c5f3e4c2fc58cbf6e1500e20ea5cae4ee5",
+  "r1_remediation_pin": "dac0cdd66",
+  "note": "Model selection & Wave 2 scaling remain HOLD per Codex XCTFREE-3DMPM-R1 until Wave 1B (dac0cdd66) GPU rerun.",
+  "tarballs": {
+    "w1_g1_results.tar.gz": {
+      "bytes": 14969,
+      "sha256": "34f7e73d61b337bddbc1523f7f37de59d35eecadfb34085b430c3290813b16e6"
+    },
+    "w1_g2_results.tar.gz": {
+      "bytes": 14319,
+      "sha256": "00753dfdb36d93919d268ee9147fe6c4999cf2466e7aefa50f1f77b358fae984"
+    },
+    "w1_g3_results.tar.gz": {
+      "bytes": 23181,
+      "sha256": "064e17119372455316b656ec6e6018f73dbab897b5e1de1e80d43f802207eefd"
+    },
+    "w1_g4_results.tar.gz": {
+      "bytes": 33970,
+      "sha256": "6224d7aad9cd00db89e2d9cf119fcbe6bb4ba7d847c830fcab53926c68c1b4ce"
+    },
+    "w1_g5_results.tar.gz": {
+      "bytes": 30493,
+      "sha256": "df9ed740c751fb27072b436b164fd26b97dbe55a07cedf60e0f15736ba6c1a33"
+    }
+  },
+  "gates": {
+    "g1_w1_u9_gpu.json": {
+      "status": "U9_3D_CONTACT_PASS"
+    },
+    "g2_w1_u9_gpu.json": {
+      "status": "U9_3D_CONTACT_PASS"
+    },
+    "g3_w1_u10_gpu.json": {
+      "status": "U10_AM_3WAY_PASS"
+    },
+    "g4_w1_u10_gpu.json": {
+      "status": "U10_AM_3WAY_PASS"
+    },
+    "g5_w1_u10_gpu.json": {
+      "status": "U10_AM_3WAY_PASS"
+    }
+  },
+  "n_arms": 15,
+  "total_nonfinite": 0,
+  "arms_summary": {
+    "AM3W_M1_MU00_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.66966,
+      "phi_after_unload_bed": 0.596,
+      "springback_pct": 12.568,
+      "detached": true,
+      "f_am_top_at_target": 0.9907,
+      "rms_vam_over_vw_load_peak": 1.7375,
+      "max_am_am_overlap_load_pct": 0.0,
+      "a_real_over_a_am_load_pre_r1fix": 0.11531,
+      "tau2_bulk_fv_load_pre_r1fix": 1.7557,
+      "nonfinite_count": 0,
+      "run_s": 249.18
+    },
+    "AM3W_M1_MU00_VHALF": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.66287,
+      "phi_after_unload_bed": 0.5777,
+      "springback_pct": 14.772,
+      "detached": true,
+      "f_am_top_at_target": 0.9866,
+      "rms_vam_over_vw_load_peak": 1.035,
+      "max_am_am_overlap_load_pct": 0.0,
+      "a_real_over_a_am_load_pre_r1fix": 0.11237,
+      "tau2_bulk_fv_load_pre_r1fix": 1.7245,
+      "nonfinite_count": 0,
+      "run_s": 517.522
+    },
+    "AM3W_M1_MU25_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.66525,
+      "phi_after_unload_bed": 0.59612,
+      "springback_pct": 11.955,
+      "detached": true,
+      "f_am_top_at_target": 0.8722,
+      "rms_vam_over_vw_load_peak": 0.9803,
+      "max_am_am_overlap_load_pct": 0.0,
+      "a_real_over_a_am_load_pre_r1fix": 0.10765,
+      "tau2_bulk_fv_load_pre_r1fix": 1.7771,
+      "nonfinite_count": 0,
+      "run_s": 245.585
+    },
+    "AM3W_M2_E25_MU00_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.70716,
+      "phi_after_unload_bed": 0.59556,
+      "springback_pct": 17.767,
+      "detached": true,
+      "f_am_top_at_target": 0.6629,
+      "rms_vam_over_vw_load_peak": 0.9069,
+      "max_am_am_overlap_load_pct": 7.9543,
+      "a_real_over_a_am_load_pre_r1fix": 0.16016,
+      "tau2_bulk_fv_load_pre_r1fix": 1.609,
+      "nonfinite_count": 0,
+      "run_s": 279.719
+    },
+    "AM3W_M2_E25_MU00_VHALF": {
+      "status": "AM_3WAY_INCOMPLETE",
+      "phi_at_target": 0.71766,
+      "phi_after_unload_bed": 0.5726,
+      "springback_pct": 24.174,
+      "detached": false,
+      "f_am_top_at_target": 0.4654,
+      "rms_vam_over_vw_load_peak": 1.2234,
+      "max_am_am_overlap_load_pct": 6.6692,
+      "a_real_over_a_am_load_pre_r1fix": 0.20639,
+      "tau2_bulk_fv_load_pre_r1fix": 1.5962,
+      "nonfinite_count": 0,
+      "run_s": 615.716
+    },
+    "AM3W_M2_E25_MU25_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.69608,
+      "phi_after_unload_bed": 0.59444,
+      "springback_pct": 16.285,
+      "detached": true,
+      "f_am_top_at_target": 0.6746,
+      "rms_vam_over_vw_load_peak": 0.8804,
+      "max_am_am_overlap_load_pct": 6.1528,
+      "a_real_over_a_am_load_pre_r1fix": 0.12669,
+      "tau2_bulk_fv_load_pre_r1fix": 1.642,
+      "nonfinite_count": 0,
+      "run_s": 269.633
+    },
+    "AM3W_M2_E50_MU00_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.71812,
+      "phi_after_unload_bed": 0.59394,
+      "springback_pct": 19.517,
+      "detached": true,
+      "f_am_top_at_target": 0.617,
+      "rms_vam_over_vw_load_peak": 1.0095,
+      "max_am_am_overlap_load_pct": 8.3953,
+      "a_real_over_a_am_load_pre_r1fix": 0.17972,
+      "tau2_bulk_fv_load_pre_r1fix": 1.605,
+      "nonfinite_count": 0,
+      "run_s": 291.452
+    },
+    "AM3W_M3_MU00_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.6781,
+      "phi_after_unload_bed": 0.61243,
+      "springback_pct": 9.483,
+      "detached": true,
+      "f_am_top_at_target": 0.7765,
+      "rms_vam_over_vw_load_peak": 0.8425,
+      "max_am_am_overlap_load_pct": 4.4843,
+      "a_real_over_a_am_load_pre_r1fix": 0.06281,
+      "tau2_bulk_fv_load_pre_r1fix": 1.9147,
+      "nonfinite_count": 0,
+      "run_s": 659.957
+    },
+    "AM3W_M3_MU00_VHALF": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.69513,
+      "phi_after_unload_bed": 0.625,
+      "springback_pct": 9.447,
+      "detached": true,
+      "f_am_top_at_target": 0.7288,
+      "rms_vam_over_vw_load_peak": 0.9327,
+      "max_am_am_overlap_load_pct": 5.511,
+      "a_real_over_a_am_load_pre_r1fix": 0.08042,
+      "tau2_bulk_fv_load_pre_r1fix": 1.8326,
+      "nonfinite_count": 0,
+      "run_s": 1363.331
+    },
+    "AM3W_M3_MU25_V1": {
+      "status": "AM_3WAY_PASS",
+      "phi_at_target": 0.66892,
+      "phi_after_unload_bed": 0.61223,
+      "springback_pct": 7.78,
+      "detached": true,
+      "f_am_top_at_target": 0.7309,
+      "rms_vam_over_vw_load_peak": 0.8967,
+      "max_am_am_overlap_load_pct": 5.3572,
+      "a_real_over_a_am_load_pre_r1fix": 0.08102,
+      "tau2_bulk_fv_load_pre_r1fix": 2.089,
+      "nonfinite_count": 0,
+      "run_s": 606.33
+    },
+    "P1B_F00_15_DEV02_UL05": {
+      "status": "PHASE1_PASS",
+      "phi_at_target": 0.7066,
+      "phi_after_unload_bed": 0.53754,
+      "springback_pct": 31.211,
+      "detached": true,
+      "f_am_top_at_target": null,
+      "rms_vam_over_vw_load_peak": null,
+      "max_am_am_overlap_load_pct": null,
+      "a_real_over_a_am_load_pre_r1fix": null,
+      "tau2_bulk_fv_load_pre_r1fix": null,
+      "nonfinite_count": 0,
+      "run_s": 1723.561
+    },
+    "P1B_F00_15_Z00_UL05": {
+      "status": "PHASE1_PASS",
+      "phi_at_target": 0.70784,
+      "phi_after_unload_bed": 0.53748,
+      "springback_pct": 31.461,
+      "detached": true,
+      "f_am_top_at_target": null,
+      "rms_vam_over_vw_load_peak": null,
+      "max_am_am_overlap_load_pct": null,
+      "a_real_over_a_am_load_pre_r1fix": null,
+      "tau2_bulk_fv_load_pre_r1fix": null,
+      "nonfinite_count": 0,
+      "run_s": 1818.208
+    },
+    "P1B_F00_15_Z00_UL10": {
+      "status": "PHASE1_PASS",
+      "phi_at_target": 0.70784,
+      "phi_after_unload_bed": 0.57087,
+      "springback_pct": 23.772,
+      "detached": true,
+      "f_am_top_at_target": null,
+      "rms_vam_over_vw_load_peak": null,
+      "max_am_am_overlap_load_pct": null,
+      "a_real_over_a_am_load_pre_r1fix": null,
+      "tau2_bulk_fv_load_pre_r1fix": null,
+      "nonfinite_count": 0,
+      "run_s": 1668.061
+    },
+    "P1B_F00_30_Z00_UL05": {
+      "status": "PHASE1_INCOMPLETE",
+      "phi_at_target": 0.70353,
+      "phi_after_unload_bed": 0.55863,
+      "springback_pct": 26.142,
+      "detached": false,
+      "f_am_top_at_target": null,
+      "rms_vam_over_vw_load_peak": null,
+      "max_am_am_overlap_load_pct": null,
+      "a_real_over_a_am_load_pre_r1fix": null,
+      "tau2_bulk_fv_load_pre_r1fix": null,
+      "nonfinite_count": 0,
+      "run_s": 6906.582
+    },
+    "P1B_F25_15_Z00_UL05": {
+      "status": "PHASE1_PASS",
+      "phi_at_target": 0.7025,
+      "phi_after_unload_bed": 0.5514,
+      "springback_pct": 26.937,
+      "detached": true,
+      "f_am_top_at_target": null,
+      "rms_vam_over_vw_load_peak": null,
+      "max_am_am_overlap_load_pct": null,
+      "a_real_over_a_am_load_pre_r1fix": null,
+      "tau2_bulk_fv_load_pre_r1fix": null,
+      "nonfinite_count": 0,
+      "run_s": 1756.086
+    }
+  }
+}
