@@ -320,6 +320,69 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         np.testing.assert_allclose(v_ul, np.array([0.3, -0.4, 0.5]) / 1.10, atol=1e-14)
         self.assertLess(float(np.dot(v_ul, v_ul)), float(np.dot([0.3, -0.4, 0.5], [0.3, -0.4, 0.5])))
 
+    def test_r1_05_substep_recontact_pulse_and_incomplete_stabilization_rejected(self):
+        # Codex R1-05 counterexample 1: 1 substep at 0.001 GPa (1 MPa) + 19 substeps at 0.0 GPa
+        # Frame average is 0.00005 GPa (< 1e-4 threshold), but substep max is 0.001 GPa (> 1e-4)!
+        st = dict(
+            consec_zero=0, detached=False, extra_rem=0,
+            recontact_after_detach=False, recontact_event_count=0,
+            max_recontact_substep_gpa=0.0, detach_step=None, stabilization_complete=False,
+        )
+        for fr in range(1, 21):
+            st = s3d.advance_unload_detach_state(
+                0.0, 0.0, st["consec_zero"], st["detached"], st["extra_rem"],
+                st["recontact_after_detach"], st["recontact_event_count"], st["max_recontact_substep_gpa"],
+                threshold_gpa=1e-4, req_frames=20, extra_frames=25, steps_unload_done=fr * 20, detach_step=st["detach_step"],
+            )
+        self.assertTrue(st["detached"])
+        self.assertEqual(st["extra_rem"], 25)
+        self.assertFalse(st["stabilization_complete"])
+
+        # Codex R1-05 counterexample 2: budget ends with 25 stabilization frames still remaining -> MUST FAIL U4!
+        v_incomp = s3d.evaluate_real_load_u4_verdict(
+            True, 0.31, 0.30, 0, 0, 0.0, require_detach=True,
+            detached=st["stabilization_complete"], stabilization_complete=st["stabilization_complete"],
+            recontact_after_detach=st["recontact_after_detach"],
+        )
+        self.assertFalse(v_incomp["u4_real_load_verified"])
+        self.assertFalse(v_incomp["stabilization_complete"])
+
+        # Now inject single-substep 1 MPa pulse (frame avg 0.00005 < 1e-4, max sub 0.001 > 1e-4)
+        st_pulse = s3d.advance_unload_detach_state(
+            0.00005, 0.001, st["consec_zero"], st["detached"], st["extra_rem"],
+            st["recontact_after_detach"], st["recontact_event_count"], st["max_recontact_substep_gpa"],
+            threshold_gpa=1e-4, req_frames=20, extra_frames=25, steps_unload_done=420, detach_step=st["detach_step"],
+        )
+        self.assertTrue(st_pulse["recontact_after_detach"])
+        self.assertEqual(st_pulse["recontact_event_count"], 1)
+        self.assertAlmostEqual(st_pulse["max_recontact_substep_gpa"], 0.001, places=9)
+        self.assertFalse(st_pulse["detached"])
+        self.assertFalse(st_pulse["stabilization_complete"])
+        v_rec = s3d.evaluate_real_load_u4_verdict(
+            True, 0.31, 0.30, 0, 0, 0.0, require_detach=True,
+            detached=st_pulse["detached"], stabilization_complete=st_pulse["stabilization_complete"],
+            recontact_after_detach=st_pulse["recontact_after_detach"],
+        )
+        self.assertFalse(v_rec["u4_real_load_verified"])
+
+        # Clean stabilization across all 25 frames passes both stabilization_complete and U4!
+        st_ok = dict(st)
+        for k in range(25):
+            st_ok = s3d.advance_unload_detach_state(
+                0.0, 0.0, st_ok["consec_zero"], st_ok["detached"], st_ok["extra_rem"],
+                st_ok["recontact_after_detach"], st_ok["recontact_event_count"], st_ok["max_recontact_substep_gpa"],
+                threshold_gpa=1e-4, req_frames=20, extra_frames=25, steps_unload_done=400 + (k + 1) * 20, detach_step=st_ok["detach_step"],
+            )
+        self.assertTrue(st_ok["detached"])
+        self.assertTrue(st_ok["stabilization_complete"])
+        self.assertEqual(st_ok["extra_rem"], 0)
+        v_ok = s3d.evaluate_real_load_u4_verdict(
+            True, 0.31, 0.30, 0, 0, 0.0, require_detach=True,
+            detached=st_ok["detached"], stabilization_complete=st_ok["stabilization_complete"],
+            recontact_after_detach=st_ok["recontact_after_detach"],
+        )
+        self.assertTrue(v_ok["u4_real_load_verified"])
+
 
 if __name__ == "__main__":
     unittest.main()

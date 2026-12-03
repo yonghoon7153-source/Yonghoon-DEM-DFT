@@ -1,5 +1,8 @@
 {
   "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
   "diagnostic_status": "DIAGNOSTIC_PRE_R1FIX_HOLD",
   "code_pin": "d14155c5f3e4c2fc58cbf6e1500e20ea5cae4ee5",
   "r1_remediation_pin": "dac0cdd66",

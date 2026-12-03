@@ -107,6 +107,74 @@ def update_detach_counter(p_top_frame_gpa, consec_zero, threshold_gpa=1e-4, req_
     return new_c, bool(new_c >= int(req_frames))
 
 
+def advance_unload_detach_state(
+    p_top_frame_gpa,
+    p_top_max_sub_gpa,
+    consec_zero,
+    detached,
+    extra_rem,
+    recontact_after_detach=False,
+    recontact_event_count=0,
+    max_recontact_substep_gpa=0.0,
+    *,
+    threshold_gpa=1e-4,
+    req_frames=20,
+    extra_frames=25,
+    steps_unload_done=0,
+    detach_step=None,
+    step_inc=1,
+    req_units=None,
+    extra_units=None,
+):
+    """Advance unload detach & post-detach stabilization state machine using substep-max pressure (R1-05).
+
+    Inspects max(p_top_frame_gpa, p_top_max_sub_gpa) so a single-substep recontact pulse above
+    threshold_gpa cannot hide inside a 20-step frame average. Stabilization completion requires
+    BOTH detached==True AND extra_rem <= 0 (rejecting budget exhaustion mid-window).
+
+    Supports both frame-count units (default step_inc=1, req_frames, extra_frames) and exact
+    substep units (step_inc=n_sub, req_units=detach_confirm_steps, extra_units=detach_extra_steps).
+    """
+    thr = float(threshold_gpa)
+    p_peak = max(float(p_top_frame_gpa), float(p_top_max_sub_gpa))
+    inc = max(1, int(step_inc))
+    req_u = int(req_frames) if req_units is None else max(1, int(req_units))
+    ext_u = int(extra_frames) if extra_units is None else max(1, int(extra_units))
+    just_detached = False
+    if not bool(detached):
+        if p_peak <= thr:
+            consec_zero = int(consec_zero) + inc
+            if consec_zero >= req_u:
+                detached = True
+                detach_step = int(steps_unload_done)
+                extra_rem = ext_u
+                just_detached = True
+        else:
+            consec_zero = 0
+    else:
+        if p_peak > thr:
+            recontact_after_detach = True
+            recontact_event_count = int(recontact_event_count) + 1
+            max_recontact_substep_gpa = max(float(max_recontact_substep_gpa), p_peak)
+            detached = False
+            consec_zero = 0
+            extra_rem = 0
+        else:
+            extra_rem = max(0, int(extra_rem) - inc)
+    stabilization_complete = bool(detached and int(extra_rem) <= 0)
+    return dict(
+        consec_zero=int(consec_zero),
+        detached=bool(detached),
+        extra_rem=int(extra_rem),
+        just_detached=bool(just_detached),
+        detach_step=detach_step,
+        recontact_after_detach=bool(recontact_after_detach),
+        recontact_event_count=int(recontact_event_count),
+        max_recontact_substep_gpa=float(max_recontact_substep_gpa),
+        stabilization_complete=stabilization_complete,
+    )
+
+
 def evaluate_real_load_u4_verdict(
     reached_target,
     max_p_top_load_gpa,
@@ -116,17 +184,25 @@ def evaluate_real_load_u4_verdict(
     min_p_top_unload_gpa,
     require_detach=False,
     detached=True,
+    stabilization_complete=True,
+    recontact_after_detach=False,
 ):
-    """Non-vacuous U4/U8 verdict: rejects zero-load runs, negative unload steps, NaN/Inf, or failed detach."""
+    """Non-vacuous U4/U8 verdict: rejects zero-load runs, negative unload steps, NaN/Inf, failed detach,
+    incomplete stabilization window, or post-detach substep recontact (R1-05).
+    """
     real_load = bool(reached_target) and float(max_p_top_load_gpa) >= float(target_gpa)
     u4_clean = int(u4_neg_top_steps) == 0 and float(min_p_top_unload_gpa) >= -1e-6
     finite_ok = int(nonfinite_count) == 0
-    detach_ok = True if not bool(require_detach) else bool(detached)
+    detach_ok = True if not bool(require_detach) else bool(
+        bool(detached) and bool(stabilization_complete) and (not bool(recontact_after_detach))
+    )
     return dict(
         real_load_reached=real_load,
         u4_unload_clean=u4_clean,
         finite_ok=finite_ok,
         detach_ok=detach_ok,
+        stabilization_complete=bool(stabilization_complete) if bool(require_detach) else True,
+        recontact_free=(not bool(recontact_after_detach)) if bool(require_detach) else True,
         u4_real_load_verified=bool(real_load and u4_clean and finite_ok and detach_ok),
     )
 
@@ -1249,6 +1325,7 @@ def run_taichi_3d_load_unload(
     nonfin_cnt = ti.field(dtype=ti.i32, shape=())
     frame_ptop_sum = ti.field(dtype=ti.f32, shape=())
     frame_pbot_sum = ti.field(dtype=ti.f32, shape=())
+    frame_ptop_max_sub = ti.field(dtype=ti.f32, shape=())
     max_ptop_sub = ti.field(dtype=ti.f32, shape=())
     max_pbot_sub = ti.field(dtype=ti.f32, shape=())
     min_ptop_ul_sub = ti.field(dtype=ti.f32, shape=())
@@ -1447,6 +1524,8 @@ def run_taichi_3d_load_unload(
         p_b = bot_imp[None] / (dt * box_area)
         frame_ptop_sum[None] += p_t
         frame_pbot_sum[None] += p_b
+        if p_t > frame_ptop_max_sub[None]:
+            frame_ptop_max_sub[None] = p_t
         if is_unload == 0:
             if p_t > max_ptop_sub[None]:
                 max_ptop_sub[None] = p_t
@@ -1462,6 +1541,7 @@ def run_taichi_3d_load_unload(
     z_lid = z_lid_init
     frame_ptop_sum[None] = 0.0
     frame_pbot_sum[None] = 0.0
+    frame_ptop_max_sub[None] = 0.0
     substep_and_tally(z_lid, 0.0, 2)
     ti.sync()
     mem_after_alloc = query_gpu_mem_mb()
@@ -1572,20 +1652,26 @@ def run_taichi_3d_load_unload(
     z_fin_load = z_np_load[np.isfinite(z_np_load)]
     z_bed_p995_load_um = float(np.percentile(z_fin_load, 99.5) - dx) * lx_um if len(z_fin_load) > 0 else 0.0
 
-    # Unilateral U4/U8 Unloading phase (auto-detach or fixed steps)
+    # Unilateral U4/U8 Unloading phase (auto-detach or fixed steps; substep-max recontact & full stabilization R1-05)
     steps_unload_done = 0
     p_top_ul_end = 0.0
     p_bot_ul_end = 0.0
+    p_top_ul_max_sub_end = 0.0
     detached = False
+    detach_stabilization_complete = False
     detach_step = None
     recontact_after_detach = False
+    recontact_event_count = 0
+    max_recontact_substep_gpa = 0.0
+    extra_frames_rem = 0
     if not aborted_nonfinite and bool(auto_detach):
         ul_frames_cap = max(1, int(math.ceil(max_unload_steps / sub_n)))
+        req_extra_frames = max(1, int(math.ceil(detach_extra_steps / sub_n)))
         consec_zero = 0
-        extra_frames_rem = 0
         for fr in range(1, ul_frames_cap + 1):
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
+            frame_ptop_max_sub[None] = 0.0
             for _ in range(sub_n):
                 z_next = min(z_lid_init + 5.0 * dx, z_lid + v_wall * dt)
                 v_plate_eff = (z_next - z_lid) / dt
@@ -1594,49 +1680,65 @@ def run_taichi_3d_load_unload(
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            p_top_ul_max_sub_end = float(frame_ptop_max_sub[None])
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
                 trace.append(dict(
                     phase="abort_nonfinite_unload",
                     step=steps_load_done + steps_hold_done + steps_unload_done,
                     z_lid_um=round((z_lid - dx) * lx_um, 4),
-                    p_top_gpa=round(p_top_ul_end, 5), nonfinite_count=int(nonfin_cnt[None]),
+                    p_top_gpa=round(p_top_ul_end, 5),
+                    p_top_max_sub_gpa=round(p_top_ul_max_sub_end, 5),
+                    nonfinite_count=int(nonfin_cnt[None]),
                 ))
                 break
-            just_detached = False
-            if not detached:
-                consec_zero, detached = update_detach_counter(
-                    p_top_ul_end, consec_zero, threshold_gpa=detach_threshold_gpa, req_frames=detach_frames
-                )
-                if detached:
-                    detach_step = steps_unload_done
-                    extra_frames_rem = max(1, int(math.ceil(detach_extra_steps / sub_n)))
-                    just_detached = True
-            else:
-                if p_top_ul_end > float(detach_threshold_gpa):
-                    recontact_after_detach = True
-                    detached = False
-                    consec_zero = 0
-                    extra_frames_rem = 0
-                else:
-                    extra_frames_rem -= 1
-            if fr == 1 or fr % int(trace_every_frames) == 0 or just_detached or (detached and extra_frames_rem <= 0) or fr == ul_frames_cap:
+            st = advance_unload_detach_state(
+                p_top_ul_end,
+                p_top_ul_max_sub_end,
+                consec_zero,
+                detached,
+                extra_frames_rem,
+                recontact_after_detach,
+                recontact_event_count,
+                max_recontact_substep_gpa,
+                threshold_gpa=detach_threshold_gpa,
+                req_frames=detach_frames,
+                extra_frames=req_extra_frames,
+                steps_unload_done=steps_unload_done,
+                detach_step=detach_step,
+            )
+            consec_zero = st["consec_zero"]
+            detached = st["detached"]
+            extra_frames_rem = st["extra_rem"]
+            just_detached = st["just_detached"]
+            detach_step = st["detach_step"]
+            recontact_after_detach = st["recontact_after_detach"]
+            recontact_event_count = st["recontact_event_count"]
+            max_recontact_substep_gpa = st["max_recontact_substep_gpa"]
+            detach_stabilization_complete = st["stabilization_complete"]
+            if fr == 1 or fr % int(trace_every_frames) == 0 or just_detached or detach_stabilization_complete or fr == ul_frames_cap:
                 trace.append(dict(
                     phase="unload_detach" if just_detached else "unload",
                     step=steps_load_done + steps_hold_done + steps_unload_done,
                     t_phys=round((steps_load_done + steps_hold_done + steps_unload_done) * dt, 6),
                     z_lid_um=round((z_lid - dx) * lx_um, 4),
                     porosity=round(1.0 - solid_vol_box / (box_area * max(z_lid - dx, dx)), 5),
-                    p_top_gpa=round(p_top_ul_end, 5), p_bot_gpa=round(p_bot_ul_end, 5),
+                    p_top_gpa=round(p_top_ul_end, 5),
+                    p_top_max_sub_gpa=round(p_top_ul_max_sub_end, 5),
+                    p_bot_gpa=round(p_bot_ul_end, 5),
                     ke_step=round(float(ke_step[None]), 8),
                 ))
-            if detached and extra_frames_rem <= 0:
+            if detach_stabilization_complete:
                 break
+        # R1-05 fail-closed: budget exhaustion before stabilization window finishes is NOT detached!
+        if not detach_stabilization_complete:
+            detached = False
     elif not aborted_nonfinite:
         ul_frames = max(1, int(math.ceil(unload_steps / sub_n)))
         for fr in range(1, ul_frames + 1):
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
+            frame_ptop_max_sub[None] = 0.0
             for _ in range(sub_n):
                 z_next = min(z_lid_init + 3.0 * dx, z_lid + v_wall * dt)
                 v_plate_eff = (z_next - z_lid) / dt
@@ -1645,6 +1747,7 @@ def run_taichi_3d_load_unload(
                 steps_unload_done += 1
             p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
             p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            p_top_ul_max_sub_end = float(frame_ptop_max_sub[None])
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
                 break
@@ -1653,9 +1756,12 @@ def run_taichi_3d_load_unload(
                     phase="unload", step=steps_load_done + steps_hold_done + steps_unload_done,
                     z_lid_um=round((z_lid - dx) * lx_um, 4),
                     porosity=round(1.0 - solid_vol_box / (box_area * max(z_lid - dx, dx)), 5),
-                    p_top_gpa=round(p_top_ul_end, 5), p_bot_gpa=round(p_bot_ul_end, 5),
+                    p_top_gpa=round(p_top_ul_end, 5),
+                    p_top_max_sub_gpa=round(p_top_ul_max_sub_end, 5),
+                    p_bot_gpa=round(p_bot_ul_end, 5),
                 ))
-        detached = bool(p_top_ul_end <= float(detach_threshold_gpa))
+        detached = bool(max(p_top_ul_end, p_top_ul_max_sub_end) <= float(detach_threshold_gpa))
+        detach_stabilization_complete = detached
 
     ti.sync()
     ke_ul_end = float(ke_step[None])
@@ -1685,6 +1791,8 @@ def run_taichi_3d_load_unload(
         min_p_top_unload_gpa=min_ptop_ul,
         require_detach=bool(auto_detach),
         detached=detached,
+        stabilization_complete=detach_stabilization_complete,
+        recontact_after_detach=recontact_after_detach,
     )
     run_label = str(label) if label else (PHASE1_TAG if (use_contact or bool(auto_detach)) else FIRST_RUN_TAG)
     is_phase1 = bool(use_contact or bool(auto_detach) or (label and "PHASE1" in str(label)))
@@ -1749,10 +1857,15 @@ def run_taichi_3d_load_unload(
         springback_pct=round(springback_pct, 3),
         auto_detach=bool(auto_detach),
         detached=detached,
+        detach_stabilization_complete=detach_stabilization_complete,
+        detach_extra_frames_remaining=int(extra_frames_rem),
         recontact_after_detach=recontact_after_detach,
+        recontact_event_count=int(recontact_event_count),
+        max_recontact_substep_gpa=round(float(max_recontact_substep_gpa), 6),
         detach_step=detach_step,
         min_p_top_unload_gpa=round(min_ptop_ul, 6),
         p_top_unload_end_gpa=round(p_top_ul_end, 6),
+        p_top_unload_end_max_sub_gpa=round(p_top_ul_max_sub_end, 6),
         p_bot_unload_end_gpa=round(p_bot_ul_end, 6),
         damp_load_dev_zeta=float(damp_load_dev),
         damp_unload_zeta=float(damp_unload),

@@ -223,11 +223,12 @@ def rigid_am_se_node_contact_numpy(
     """Exact pure-NumPy reference for A'-0 rigid-AM <-> MPM-SE nodal unilateral + Coulomb contact.
 
     Returns (v_node_new, v_am_new, w_am_new, J_vec, active_bool).
+    Boundary condition (dist <= r_am and dist > 1e-10) matches the Taichi GPU kernel identically.
     Conserves total linear & angular momentum identically; guarantees Delta KE <= 0 when beta_pos=0.
     """
     dvec = np.asarray(x_node, dtype=np.float64) - np.asarray(x_am, dtype=np.float64)
     dist = float(np.linalg.norm(dvec))
-    if dist > float(r_am) or dist < 1e-12:
+    if dist > float(r_am) or dist <= 1e-10:
         return np.asarray(v_node, dtype=np.float64).copy(), np.asarray(v_am, dtype=np.float64).copy(), np.asarray(w_am, dtype=np.float64).copy(), np.zeros(3), False
     n = dvec / dist
     # R1-06 fix: shared contact point r_c = dvec (exact x_node - x_am, NOT r_am * n)
@@ -262,6 +263,173 @@ def rigid_am_se_node_contact_numpy(
     v_am_new = np.asarray(v_am, dtype=np.float64) - j_vec * inv_ma
     w_am_new = np.asarray(w_am, dtype=np.float64) - np.cross(r_c, j_vec) * inv_Ia
     return v_node_new, v_am_new, w_am_new, j_vec, True
+
+
+def hard_am_am_pair_contact_numpy(
+    x_a, v_a, w_a, r_a, m_a, I_a,
+    x_b, v_b, w_b, r_b, m_b, I_b,
+    mu_c, dt, beta_pos=0.25,
+):
+    """Exact pure-NumPy reference for Model 1 (hard_rigid) AM-AM unilateral + Coulomb pair impulse (R1-06).
+
+    Applies equal-and-opposite impulses at the SHARED physical contact point along the center line:
+      x_c = x_a + (alpha * dist) * n_ab = x_b - ((1 - alpha) * dist) * n_ab,  alpha = r_a / (r_a + r_b).
+    Because ra_c - rb_c == x_b - x_a identically, total linear AND angular momentum are conserved
+    to machine precision even for penetrated sliding (dist < r_a + r_b).
+    Mirrors the Taichi GPU hard_rigid AM-AM loop operation-for-operation.
+    """
+    xa = np.asarray(x_a, dtype=np.float64)
+    xb = np.asarray(x_b, dtype=np.float64)
+    va = np.asarray(v_a, dtype=np.float64).copy()
+    vb = np.asarray(v_b, dtype=np.float64).copy()
+    wa = np.asarray(w_a, dtype=np.float64).copy()
+    wb = np.asarray(w_b, dtype=np.float64).copy()
+    dvec = xb - xa
+    dist = float(np.linalg.norm(dvec))
+    ra, rb = float(r_a), float(r_b)
+    rsum = ra + rb
+    if dist >= rsum or dist <= 1e-12:
+        return va, wa, vb, wb, np.zeros(3), False
+    n_ab = dvec / dist
+    pen = rsum - dist
+    inv_ma, inv_mb = 1.0 / float(m_a), 1.0 / float(m_b)
+    inv_Ia, inv_Ib = 1.0 / float(I_a), 1.0 / float(I_b)
+    w_tot = inv_ma + inv_mb
+    alpha = ra / rsum
+    la_c = alpha * dist
+    lb_c = (1.0 - alpha) * dist
+    ra_c = la_c * n_ab
+    rb_c = -lb_c * n_ab
+    va_c = va + np.cross(wa, ra_c)
+    vb_c = vb + np.cross(wb, rb_c)
+    v_rel = va_c - vb_c
+    v_n = float(np.dot(v_rel, n_ab))
+    v_bias = float(beta_pos) * pen / max(float(dt), 1e-12)
+    if v_n + v_bias <= 0.0:
+        return va, wa, vb, wb, np.zeros(3), False
+    m_eff_n = 1.0 / w_tot
+    j_n = m_eff_n * (v_n + v_bias)
+    v_t = v_rel - v_n * n_ab
+    vt_norm = float(np.linalg.norm(v_t))
+    if float(mu_c) > 0.0 and vt_norm > 1e-12:
+        m_eff_t = 1.0 / (w_tot + la_c * la_c * inv_Ia + lb_c * lb_c * inv_Ib)
+        j_t_mag = min(float(mu_c) * j_n, m_eff_t * vt_norm)
+        j_t = (j_t_mag / vt_norm) * v_t
+    else:
+        j_t = np.zeros(3, dtype=np.float64)
+    j_vec = j_n * n_ab + j_t
+    va = va - j_vec * inv_ma
+    vb = vb + j_vec * inv_mb
+    wa = wa - np.cross(ra_c, j_vec) * inv_Ia
+    wb = wb + np.cross(rb_c, j_vec) * inv_Ib
+    return va, wa, vb, wb, j_vec, True
+
+
+def hertz_am_am_pair_contact_numpy(
+    x_a, v_a, w_a, r_a, m_a, I_a,
+    x_b, v_b, w_b, r_b, m_b, I_b,
+    e_star, e_rest, mu_c, dt,
+):
+    """Exact pure-NumPy reference for Model 2 (hertz_rigid) AM-AM Hertz-Tsuji + Coulomb pair step (R1-06).
+
+    Applies symmetric equal-and-opposite contact forces at the SHARED physical contact point:
+      x_c = x_a - (alpha * dist) * n_ba = x_b + ((1 - alpha) * dist) * n_ba,  alpha = r_a / (r_a + r_b).
+    Guarantees exact linear AND angular momentum conservation for penetrated sliding (dist < r_a + r_b).
+    Mirrors the Taichi GPU hertz_rigid AM-AM loop operation-for-operation.
+    """
+    xa = np.asarray(x_a, dtype=np.float64)
+    xb = np.asarray(x_b, dtype=np.float64)
+    va = np.asarray(v_a, dtype=np.float64).copy()
+    vb = np.asarray(v_b, dtype=np.float64).copy()
+    wa = np.asarray(w_a, dtype=np.float64).copy()
+    wb = np.asarray(w_b, dtype=np.float64).copy()
+    dvec = xa - xb
+    dist = float(np.linalg.norm(dvec))
+    ra, rb = float(r_a), float(r_b)
+    rsum = ra + rb
+    if dist >= rsum or dist <= 1e-12:
+        return va, wa, vb, wb, np.zeros(3), False
+    n_ba = dvec / dist  # b -> a
+    delta = rsum - dist
+    r_star = (ra * rb) / rsum
+    ma, mb = float(m_a), float(m_b)
+    inv_ma, inv_mb = 1.0 / ma, 1.0 / mb
+    inv_Ia, inv_Ib = 1.0 / float(I_a), 1.0 / float(I_b)
+    m_star = (ma * mb) / (ma + mb)
+    alpha = ra / rsum
+    la_c = alpha * dist
+    lb_c = (1.0 - alpha) * dist
+    ra_c = -la_c * n_ba
+    rb_c = lb_c * n_ba
+    v_rel = (va + np.cross(wa, ra_c)) - (vb + np.cross(wb, rb_c))
+    v_n = float(np.dot(v_rel, n_ba))  # < 0 approaching
+    f_n = hertz_tsuji_force_numpy(delta, v_n, e_star, r_star, m_star, e_rest=e_rest)
+    f_vec = f_n * n_ba
+    f_t = np.zeros(3, dtype=np.float64)
+    if float(mu_c) > 0.0 and f_n > 0.0:
+        v_t = v_rel - v_n * n_ba
+        vt_norm = float(np.linalg.norm(v_t))
+        if vt_norm > 1e-12:
+            m_eff_t = 1.0 / (inv_ma + inv_mb + la_c * la_c * inv_Ia + lb_c * lb_c * inv_Ib)
+            f_t_mag = min(float(mu_c) * f_n, m_eff_t * vt_norm / max(float(dt), 1e-12))
+            f_t = -(f_t_mag / vt_norm) * v_t
+            f_vec = f_vec + f_t
+    j_on_a = f_vec * float(dt)
+    va = va + j_on_a * inv_ma
+    vb = vb - j_on_a * inv_mb
+    wa = wa + np.cross(ra_c, f_t * float(dt)) * inv_Ia
+    wb = wb + np.cross(rb_c, (-f_t) * float(dt)) * inv_Ib
+    return va, wa, vb, wb, f_vec, True
+
+
+def decompose_periodic_rigid_ke_numpy(pa, va, mp_a, ly_box, lx_box=1.0):
+    """Exact unwrapped periodic-seam rigid-body (trans, rot, internal) KE decomposition (R1-06).
+
+    Unwraps all points of a contiguous body into the same periodic image anchored at pa[0] via
+    minimum-image convention before computing exact center of mass, inertia tensor, angular
+    velocity, and internal kinetic energy. Guarantees ke_int == 0 to machine precision even for
+    asymmetric bodies straddling periodic x/y seams.
+    """
+    pts = np.asarray(pa, dtype=np.float64)
+    vels = np.asarray(va, dtype=np.float64)
+    n_p = len(pts)
+    if n_p == 0:
+        return dict(
+            c_box=np.zeros(3, dtype=np.float64),
+            v_cm=np.zeros(3, dtype=np.float64),
+            w_a=np.zeros(3, dtype=np.float64),
+            ke_trans=0.0,
+            ke_rot=0.0,
+            ke_int=0.0,
+        )
+    p0 = pts[0]
+    unwrapped = p0[None, :] + mic_delta_xy(pts - p0[None, :], float(lx_box), float(ly_box))
+    c_unw = np.mean(unwrapped, axis=0)
+    dr = unwrapped - c_unw[None, :]
+    c_box = c_unw.copy()
+    c_box[0] = c_box[0] % float(lx_box)
+    c_box[1] = c_box[1] % float(ly_box)
+
+    mp = float(mp_a)
+    m_tot = mp * float(n_p)
+    v_cm = np.mean(vels, axis=0)
+    dv = vels - v_cm[None, :]
+    L_rel = mp * np.sum(np.cross(dr, dv), axis=0)
+    r2_sum = float(np.sum(dr * dr))
+    I_mat = mp * (r2_sum * np.eye(3) - (dr.T @ dr))
+    if r2_sum <= 1e-24:
+        w_a = np.zeros(3, dtype=np.float64)
+    else:
+        try:
+            w_a = np.linalg.solve(I_mat + 1e-24 * np.eye(3), L_rel)
+        except np.linalg.LinAlgError:
+            w_a = np.linalg.lstsq(I_mat, L_rel, rcond=None)[0]
+    v_rig_rel = np.cross(w_a[None, :], dr)
+    dv_int = dv - v_rig_rel
+    ke_tr = 0.5 * m_tot * float(np.dot(v_cm, v_cm))
+    ke_rot = 0.5 * float(w_a @ (I_mat @ w_a))
+    ke_int = 0.5 * mp * float(np.sum(dv_int * dv_int))
+    return dict(c_box=c_box, v_cm=v_cm, w_a=w_a, ke_trans=ke_tr, ke_rot=ke_rot, ke_int=ke_int)
 
 
 def hertz_tsuji_force_numpy(delta, v_n, e_star, r_star, m_star, e_rest=0.25):
@@ -304,15 +472,92 @@ def check_6conn_percolation_z(se_mask):
     return bool(np.any(visited[:, :, -1]))
 
 
+def compute_dimensionless_rgb(r_asr_ohm_m2, sigma_bulk_s_m, dx_um):
+    """Convert physical grain-boundary area-specific resistance R_ASR [Ohm*m^2] to dimensionless grid r_gb (R1-10/R1-03).
+
+    Exact formula: r_gb = R_ASR * sigma_bulk / dx_m, where dx_m = dx_um * 1e-6.
+    Doubling resolution (halving dx_um) doubles r_gb so physical GB conductance stays grid-invariant.
+    """
+    r_asr = float(r_asr_ohm_m2)
+    sig = float(sigma_bulk_s_m)
+    dx_m = float(dx_um) * 1e-6
+    if (not math.isfinite(r_asr)) or r_asr < 0.0:
+        raise ValueError(f"r_asr_ohm_m2 must be finite and >= 0, got {r_asr_ohm_m2}")
+    if (not math.isfinite(sig)) or sig <= 0.0:
+        raise ValueError(f"sigma_bulk_s_m must be finite and > 0, got {sigma_bulk_s_m}")
+    if (not math.isfinite(dx_m)) or dx_m <= 0.0:
+        raise ValueError(f"dx_um must be finite and > 0, got {dx_um}")
+    return float(r_asr * sig / dx_m)
+
+
+def assign_voxel_se_grain_ids_invariant(ix, iy, iz, gids, shape):
+    """Deterministic, permutation-invariant voxel SE grain-ID assignment (R1-03).
+
+    Within each voxel, selects the non-negative grain ID with the highest point count;
+    ties are broken deterministically by smallest grain ID (zero dependence on point order).
+    Returns int32 array of `shape`, initialized to -1 where no non-negative SE points exist.
+    """
+    nx, ny, nz = (int(shape[0]), int(shape[1]), int(shape[2]))
+    out = np.full((nx, ny, nz), -1, dtype=np.int32)
+    if len(ix) == 0:
+        return out
+    g = np.asarray(gids, dtype=np.int64)
+    ok = g >= 0
+    if not np.any(ok):
+        return out
+    ix_ok = np.asarray(ix, dtype=np.int64)[ok]
+    iy_ok = np.asarray(iy, dtype=np.int64)[ok]
+    iz_ok = np.asarray(iz, dtype=np.int64)[ok]
+    g_ok = g[ok]
+    flat = (ix_ok * ny + iy_ok) * nz + iz_ok
+    order = np.lexsort((g_ok, flat))
+    flat_s = flat[order]
+    g_s = g_ok[order]
+    chg = np.empty(len(flat_s), dtype=bool)
+    chg[0] = True
+    chg[1:] = (flat_s[1:] != flat_s[:-1]) | (g_s[1:] != g_s[:-1])
+    starts = np.nonzero(chg)[0]
+    u_flat = flat_s[starts]
+    u_gid = g_s[starts]
+    counts = np.diff(np.append(starts, len(flat_s)))
+    best_ord = np.lexsort((u_gid, -counts, u_flat))
+    bf = u_flat[best_ord]
+    bg = u_gid[best_ord]
+    first = np.empty(len(bf), dtype=bool)
+    first[0] = True
+    first[1:] = bf[1:] != bf[:-1]
+    out.ravel()[bf[first]] = bg[first].astype(np.int32)
+    return out
+
+
 def _solve_tau2_fv_numpy(se_c, grain_ids=None, r_gb=0.0, rtol=1e-6, maxiter=5000, flux_tol=0.02):
     """Pure-NumPy matrix-free 3D FV Laplace Jacobi-CG solver with strict convergence & flux gate (R1-03).
 
-    Supports per-face grain-boundary resistance r_gb >= 0 across distinct grain_ids on identical geometry
-    (face conductance g = 1 / (1 + r_gb)). Fails closed (converged=False) if CG residual or top/bot
-    flux imbalance fails tolerance.
+    Supports per-face dimensionless grain-boundary resistance r_gb >= 0 across distinct grain_ids
+    on identical geometry (face conductance g = 1 / (1 + r_gb)).
+    Fails closed (raises ValueError) if r_gb > 0 with missing, shape-mismatched, or negative (< 0)
+    SE grain_ids on active SE voxels; fails closed (converged=False) if CG residual or flux fails.
     """
     se_b = np.asarray(se_c, dtype=bool)
     nx_c, ny_c, nz_c = se_b.shape
+    rgb_val = float(r_gb)
+    if (not math.isfinite(rgb_val)) or rgb_val < 0.0:
+        raise ValueError(f"r_gb must be finite and >= 0, got {r_gb}")
+
+    gid = None
+    if grain_ids is not None:
+        gid = np.asarray(grain_ids, dtype=np.int32)
+        if gid.shape != se_b.shape:
+            raise ValueError(f"grain_ids shape {gid.shape} != se_c shape {se_b.shape}")
+    if rgb_val > 0.0:
+        if gid is None:
+            raise ValueError("r_gb > 0 requires explicit non-negative SE grain_ids (fail-closed R1-03)")
+        if np.any(se_b) and np.any(gid[se_b] < 0):
+            n_neg = int(np.sum(gid[se_b] < 0))
+            raise ValueError(
+                f"r_gb > 0 encountered {n_neg} active SE voxels with negative/unregistered grain_id < 0 (fail-closed R1-03)"
+            )
+
     if nz_c < 3 or (not check_6conn_percolation_z(se_b)):
         return dict(sigma_rel=0.0, percolating=False, converged=True, rel_res=0.0, flux_imbalance=0.0, iters=0)
     interior = se_b.copy()
@@ -321,16 +566,14 @@ def _solve_tau2_fv_numpy(se_c, grain_ids=None, r_gb=0.0, rtol=1e-6, maxiter=5000
     if not np.any(interior):
         return dict(sigma_rel=0.0, percolating=False, converged=True, rel_res=0.0, flux_imbalance=0.0, iters=0)
 
-    rgb_val = float(r_gb)
-    g_gb = 1.0 / (1.0 + max(rgb_val, 0.0))
+    g_gb = 1.0 / (1.0 + rgb_val)
 
     def _edge_cond(mask_edge, g_a, g_b):
-        if grain_ids is None or rgb_val <= 0.0:
+        if gid is None or rgb_val <= 0.0:
             return mask_edge.astype(np.float64)
         diff = (g_a != g_b) & (g_a >= 0) & (g_b >= 0)
         return np.where(mask_edge, np.where(diff, g_gb, 1.0), 0.0)
 
-    gid = None if grain_ids is None else np.asarray(grain_ids, dtype=np.int32)
     gx_p = _edge_cond(interior & np.roll(interior, -1, axis=0), gid, None if gid is None else np.roll(gid, -1, axis=0))
     gx_m = np.roll(gx_p, +1, axis=0)
     gy_p = _edge_cond(interior & np.roll(interior, -1, axis=1), gid, None if gid is None else np.roll(gid, -1, axis=1))
@@ -413,24 +656,22 @@ def _solve_tau2_fv_numpy(se_c, grain_ids=None, r_gb=0.0, rtol=1e-6, maxiter=5000
 def extract_deformed_am_shape_stats(am_pts_box, am_gids, n_am, lx_um, ly_um):
     """Recover per-AM deformed principal semi-axes (a_max, a_mid, a_min) in um from actual point cloud.
 
-    For a uniform solid ellipsoid with semi-axes (a, b, c), covariance eigenvalues are (a^2/5, b^2/5, c^2/5),
-    so sqrt(5 * eigval) recovers exact semi-axes without assuming spheres (R1-01).
+    Unwraps periodic x/y coordinates relative to pa[0] before computing exact center of mass and
+    covariance eigenvalues (a^2/5, b^2/5, c^2/5) -> sqrt(5 * eigval) (R1-01/R1-06).
     """
     ly_box = float(ly_um) / float(lx_um)
     axes_list = []
     ar_list = []
     for a in range(int(n_am)):
-        pa = am_pts_box[am_gids == a]
+        pa = np.asarray(am_pts_box[am_gids == a], dtype=np.float64)
         if len(pa) < 4:
             axes_list.append([0.0, 0.0, 0.0])
             ar_list.append(1.0)
             continue
-        ang_x = pa[:, 0] * (2.0 * math.pi)
-        ang_y = (pa[:, 1] / ly_box) * (2.0 * math.pi)
-        cx = (math.atan2(float(np.mean(np.sin(ang_x))), float(np.mean(np.cos(ang_x)))) % (2.0 * math.pi)) / (2.0 * math.pi)
-        cy = (math.atan2(float(np.mean(np.sin(ang_y))), float(np.mean(np.cos(ang_y)))) % (2.0 * math.pi)) / (2.0 * math.pi) * ly_box
-        cz = float(np.mean(pa[:, 2]))
-        dr = mic_delta_xy(pa - np.array([cx, cy, cz]), 1.0, ly_box) * float(lx_um)
+        p0 = pa[0]
+        unw = p0[None, :] + mic_delta_xy(pa - p0[None, :], 1.0, ly_box)
+        c_unw = np.mean(unw, axis=0)
+        dr = (unw - c_unw[None, :]) * float(lx_um)
         cov = (dr.T @ dr) / float(len(pa))
         eig = np.sort(np.maximum(np.linalg.eigvalsh(cov), 0.0))[::-1]
         semi = np.sqrt(5.0 * eig)
@@ -442,6 +683,32 @@ def extract_deformed_am_shape_stats(am_pts_box, am_gids, n_am, lx_um, ly_um):
         mean_aspect_ratio=round(float(np.mean(ar_list)), 4) if ar_list else 1.0,
         per_am_semi_axes_um=axes_list,
     )
+
+
+def _count_6nbr_am_se_faces(am_mask, se_mask):
+    """Count 6-neighbor AM exterior surface faces and AM-SE contact faces (periodic x, y; bounded z)."""
+    n_am_surf = 0
+    n_am_se = 0
+    n_am_se_dir = [0, 0, 0]
+    for axis, periodic in ((0, True), (1, True), (2, False)):
+        if periodic:
+            nb_am = np.roll(am_mask, -1, axis=axis)
+            nb_se = np.roll(se_mask, -1, axis=axis)
+            cur_am = am_mask
+            cur_se = se_mask
+        else:
+            nb_am = am_mask[:, :, 1:]
+            nb_se = se_mask[:, :, 1:]
+            cur_am = am_mask[:, :, :-1]
+            cur_se = se_mask[:, :, :-1]
+        n_am_surf += int(np.sum(cur_am & (~nb_am))) + int(np.sum((~cur_am) & nb_am))
+        n_dir = int(np.sum(cur_am & nb_se)) + int(np.sum(cur_se & nb_am))
+        n_am_se += n_dir
+        n_am_se_dir[axis] = n_dir
+    return n_am_surf, n_am_se, n_am_se_dir
+
+
+COMMON_CONTACT_OPERATOR_ID = "common_occ05_voxel_and_subcell_dx2"
 
 
 def compute_voxel_metrics_and_tau2(
@@ -461,73 +728,152 @@ def compute_voxel_metrics_and_tau2(
     se_grain_ids_pts=None,
     maxiter=5000,
     return_vox=False,
+    pvol_se_box=None,
+    pvol_am_box=None,
+    ppc_axis=2,
+    occ_threshold=0.5,
+    r_asr_ohm_m2=None,
+    sigma_bulk_s_m=None,
 ):
-    """Rasterize SE + AM onto canonical step3_sigma.py sid grid (0=void, 2=AM_P, 6=SE) and compute:
-      - eps_voxel, phi_se_voxel, phi_am_voxel, 10-bin eps(z)
-      - conformal AM-SE real contact area fraction A_real / A_AM (voxel-face estimator)
-      - deformed AM semi-axes & aspect ratio when am_pts_box is provided (R1-01: NO pristine sphere redraw!)
-      - 3D through-plane SE continuum tortuosity tau2_bulk at full resolution (downsample=1 default, R1-03)
-        with explicit 6-connected percolation check + CG residual & flux-conservation fail-closed gate.
+    """Common-operator occupancy voxelization & sub-cell physical contact + 3D FV transport (R1-01/R1-03).
+
+    Uses an IDENTICAL occupancy-fraction threshold (occ >= occ_threshold = 0.5) and identical dx/2
+    sub-cell sampling for BOTH rigid spheres and deformed full_mpm point clouds so identical geometry
+    produces zero model bias (eliminating the R1-01 0.000 vs 0.04981 gap artifact). Separately reports:
+      - a_real_physical_over_a_am / a_real_physical_um2 : dx/2 sub-cell physical contact (gap <= 0.5 dx)
+      - a_real_voxel_adj_over_a_am / a_real_voxel_adj_um2 : coarse dx common-occupancy voxel adjacency
+      - a_real_over_a_am / a_real_um2 : primary common-operator physical contact metrics
+      - permutation-invariant SE voxel grain IDs + fail-closed r_gb > 0 and ds == 1 enforcement.
     """
-    dx = 1.0 / float(nx)
-    k0 = max(0, int(round(z_floor_box / dx)))
-    k1 = max(k0 + 4, int(round(z_top_box / dx)))
-    nz_bed = k1 - k0
-    vox = np.zeros((nx, ny, nz_bed), dtype=np.uint8)
+    nx_i, ny_i = int(nx), int(ny)
+    dx = 1.0 / float(nx_i)
+    dx_um = float(lx_um) / float(nx_i)
+    z_origin = float(z_floor_box)
+    nz_bed = max(4, int(round((float(z_top_box) - z_origin) / dx)))
+    ppc_a = max(1, int(ppc_axis))
+    ppc_vol = float(ppc_a ** 3)
+    vol_vox = dx ** 3
+    h_sub = dx / float(ppc_a)
+    nx_s, ny_s, nz_s = nx_i * ppc_a, ny_i * ppc_a, nz_bed * ppc_a
+
+    if r_asr_ohm_m2 is not None and sigma_bulk_s_m is not None:
+        r_gb_eff = compute_dimensionless_rgb(r_asr_ohm_m2, sigma_bulk_s_m, dx_um)
+    else:
+        r_gb_eff = float(r_gb)
+
+    ds = max(1, int(downsample))
+    if r_gb_eff > 0.0 and ds != 1:
+        raise ValueError("r_gb > 0 requires downsample=1 (full resolution) for registered grain-boundary transport (R1-03)")
+
+    vox = np.zeros((nx_i, ny_i, nz_bed), dtype=np.uint8)
     vox_se_gid = None
 
+    # 1. SE occupancy & dx/2 sub-cell mask (identical across ALL 3 models)
+    cnt_se = np.zeros((nx_i, ny_i, nz_bed), dtype=np.int32)
+    sub_se = np.zeros((nx_s, ny_s, nz_s), dtype=bool)
+    se_arr = np.asarray(se_pts_box, dtype=np.float64) if se_pts_box is not None else np.zeros((0, 3), dtype=np.float64)
+    eff_ppc_se = ppc_vol
+    if len(se_arr) > 0:
+        ix = np.floor(se_arr[:, 0] * nx_i).astype(np.int32) % nx_i
+        iy = np.floor(se_arr[:, 1] * nx_i).astype(np.int32) % ny_i
+        iz = np.floor((se_arr[:, 2] - z_origin) / dx).astype(np.int32)
+        valid = (iz >= 0) & (iz < nz_bed)
+        np.add.at(cnt_se, (ix[valid], iy[valid], iz[valid]), 1)
+        if se_grain_ids_pts is not None:
+            g_se = np.asarray(se_grain_ids_pts, dtype=np.int32)
+            vox_se_gid = assign_voxel_se_grain_ids_invariant(
+                ix[valid], iy[valid], iz[valid], g_se[valid], (nx_i, ny_i, nz_bed)
+            )
+        if pvol_se_box is not None and float(pvol_se_box) > 0.0:
+            occ_se = cnt_se.astype(np.float64) * (float(pvol_se_box) / vol_vox)
+        else:
+            nz_c = cnt_se[cnt_se > 0]
+            eff_ppc_se = ppc_vol if (len(nz_c) > 0 and float(np.percentile(nz_c, 90)) >= 4.0) else 1.0
+            occ_se = cnt_se.astype(np.float64) / eff_ppc_se
+        if eff_ppc_se == 1.0 and pvol_se_box is None:
+            # 1-point-per-voxel synthetic slab represents full voxels
+            sub_se = np.repeat(np.repeat(np.repeat(cnt_se > 0, ppc_a, axis=0), ppc_a, axis=1), ppc_a, axis=2)
+        else:
+            ix_s = np.floor(se_arr[:, 0] * nx_s).astype(np.int32) % nx_s
+            iy_s = np.floor(se_arr[:, 1] * nx_s).astype(np.int32) % ny_s
+            iz_s = np.floor((se_arr[:, 2] - z_origin) / h_sub).astype(np.int32)
+            valid_s = (iz_s >= 0) & (iz_s < nz_s)
+            sub_se[ix_s[valid_s], iy_s[valid_s], iz_s[valid_s]] = True
+    else:
+        occ_se = np.zeros((nx_i, ny_i, nz_bed), dtype=np.float64)
+
+    # 2. AM occupancy & dx/2 sub-cell mask (COMMON occupancy + sub-cell operator for rigid AND full_mpm!)
+    sub_am = np.zeros((nx_s, ny_s, nz_s), dtype=bool)
     if am_pts_box is not None and len(am_pts_box) > 0:
-        # R1-01 fix: directly voxelize deformed AM + SE point clouds by volume/count majority (ZERO sphere redraw!)
-        cnt_se = np.zeros((nx, ny, nz_bed), dtype=np.int32)
-        cnt_am = np.zeros((nx, ny, nz_bed), dtype=np.int32)
-        if len(se_pts_box) > 0:
-            ix = np.floor(se_pts_box[:, 0] * nx).astype(np.int32) % nx
-            iy = np.floor(se_pts_box[:, 1] * nx).astype(np.int32) % ny
-            iz = np.floor(se_pts_box[:, 2] * nx).astype(np.int32) - k0
-            valid = (iz >= 0) & (iz < nz_bed)
-            np.add.at(cnt_se, (ix[valid], iy[valid], iz[valid]), 1)
-            if se_grain_ids_pts is not None:
-                vox_se_gid = np.full((nx, ny, nz_bed), -1, dtype=np.int32)
-                vox_se_gid[ix[valid], iy[valid], iz[valid]] = np.asarray(se_grain_ids_pts, dtype=np.int32)[valid]
-        ix_a = np.floor(am_pts_box[:, 0] * nx).astype(np.int32) % nx
-        iy_a = np.floor(am_pts_box[:, 1] * nx).astype(np.int32) % ny
-        iz_a = np.floor(am_pts_box[:, 2] * nx).astype(np.int32) - k0
+        am_arr = np.asarray(am_pts_box, dtype=np.float64)
+        cnt_am = np.zeros((nx_i, ny_i, nz_bed), dtype=np.int32)
+        ix_a = np.floor(am_arr[:, 0] * nx_i).astype(np.int32) % nx_i
+        iy_a = np.floor(am_arr[:, 1] * nx_i).astype(np.int32) % ny_i
+        iz_a = np.floor((am_arr[:, 2] - z_origin) / dx).astype(np.int32)
         valid_a = (iz_a >= 0) & (iz_a < nz_bed)
         np.add.at(cnt_am, (ix_a[valid_a], iy_a[valid_a], iz_a[valid_a]), 1)
-        vox[cnt_se > 0] = SID_SE
-        vox[cnt_am > cnt_se] = SID_AM_P
+        if pvol_am_box is not None and float(pvol_am_box) > 0.0:
+            occ_am = cnt_am.astype(np.float64) * (float(pvol_am_box) / vol_vox)
+            eff_ppc_am = ppc_vol
+        else:
+            nz_ca = cnt_am[cnt_am > 0]
+            eff_ppc_am = ppc_vol if (len(nz_ca) > 0 and float(np.percentile(nz_ca, 90)) >= 4.0) else 1.0
+            occ_am = cnt_am.astype(np.float64) / eff_ppc_am
+        if eff_ppc_am == 1.0 and pvol_am_box is None:
+            sub_am = np.repeat(np.repeat(np.repeat(cnt_am > 0, ppc_a, axis=0), ppc_a, axis=1), ppc_a, axis=2)
+        else:
+            ix_as = np.floor(am_arr[:, 0] * nx_s).astype(np.int32) % nx_s
+            iy_as = np.floor(am_arr[:, 1] * nx_s).astype(np.int32) % ny_s
+            iz_as = np.floor((am_arr[:, 2] - z_origin) / h_sub).astype(np.int32)
+            valid_as = (iz_as >= 0) & (iz_as < nz_s)
+            sub_am[ix_as[valid_as], iy_as[valid_as], iz_as[valid_as]] = True
         am_vox_source = "deformed_mpm_points"
     else:
-        # Rigid AM models (1 & 2): SE points + analytical rigid spheres (exact rigid geometry)
-        if len(se_pts_box) > 0:
-            ix = np.floor(se_pts_box[:, 0] * nx).astype(np.int32) % nx
-            iy = np.floor(se_pts_box[:, 1] * nx).astype(np.int32) % ny
-            iz = np.floor(se_pts_box[:, 2] * nx).astype(np.int32) - k0
-            valid = (iz >= 0) & (iz < nz_bed)
-            vox[ix[valid], iy[valid], iz[valid]] = SID_SE
-            if se_grain_ids_pts is not None:
-                vox_se_gid = np.full((nx, ny, nz_bed), -1, dtype=np.int32)
-                vox_se_gid[ix[valid], iy[valid], iz[valid]] = np.asarray(se_grain_ids_pts, dtype=np.int32)[valid]
         for a in range(len(am_centers_box)):
-            cx, cy, cz = am_centers_box[a]
+            cx, cy, cz = float(am_centers_box[a][0]), float(am_centers_box[a][1]), float(am_centers_box[a][2])
             rad = float(am_radii_box[a])
-            r_cells = int(math.ceil(rad / dx)) + 1
-            ic0 = int(round(cx / dx))
-            jc0 = int(round(cy / dx))
-            kc0 = int(round(cz / dx)) - k0
-            ii = np.arange(ic0 - r_cells, ic0 + r_cells + 1)
-            jj = np.arange(jc0 - r_cells, jc0 + r_cells + 1)
-            kk = np.arange(max(0, kc0 - r_cells), min(nz_bed, kc0 + r_cells + 1))
+            r_sub = int(math.ceil(rad / h_sub)) + 1
+            ic0 = int(round(cx / h_sub))
+            jc0 = int(round(cy / h_sub))
+            kc0 = int(round((cz - z_origin) / h_sub))
+            ii = np.arange(ic0 - r_sub, ic0 + r_sub + 1)
+            jj = np.arange(jc0 - r_sub, jc0 + r_sub + 1)
+            kk = np.arange(max(0, kc0 - r_sub), min(nz_s, kc0 + r_sub + 1))
             if len(kk) == 0:
                 continue
-            gx = (ii + 0.5) * dx - cx
-            gy = (jj + 0.5) * dx - cy
-            gz = (kk + k0 + 0.5) * dx - cz
+            gx = (ii + 0.5) * h_sub - cx
+            gy = (jj + 0.5) * h_sub - cy
+            gz = z_origin + (kk + 0.5) * h_sub - cz
             dist2 = gx[:, None, None] ** 2 + gy[None, :, None] ** 2 + gz[None, None, :] ** 2
             mask = dist2 <= rad * rad
             mi, mj, mk = np.nonzero(mask)
-            vox[ii[mi] % nx, jj[mj] % ny, kk[mk]] = SID_AM_P
-        am_vox_source = "analytical_rigid_spheres"
+            sub_am[ii[mi] % nx_s, jj[mj] % ny_s, kk[mk]] = True
+        occ_am = sub_am.reshape(nx_i, ppc_a, ny_i, ppc_a, nz_bed, ppc_a).mean(axis=(1, 3, 5))
+        am_vox_source = "common_subcell_rigid_spheres"
+
+    # 3. COMMON occupancy-fraction phase assignment (identical threshold for rigid & full_mpm)
+    thr = float(occ_threshold)
+    occ_tot = occ_am + occ_se
+    is_solid = occ_tot >= thr
+    is_am = (occ_am >= thr) | (is_solid & (occ_am >= occ_se) & (occ_am > 0.0))
+    is_se = is_solid & (~is_am) & (occ_se > 0.0)
+    vox[is_se] = SID_SE
+    vox[is_am] = SID_AM_P
+    if vox_se_gid is not None:
+        vox_se_gid[vox != SID_SE] = -1
+
+    # Seal strictly interior AM voxels on sub_am so deformed MPM shear never opens fake internal holes
+    if ppc_a > 1 and np.any(is_am):
+        deep_am = (
+            is_am
+            & np.roll(is_am, -1, axis=0) & np.roll(is_am, +1, axis=0)
+            & np.roll(is_am, -1, axis=1) & np.roll(is_am, +1, axis=1)
+        )
+        deep_am[:, :, 0] = False
+        deep_am[:, :, -1] = False
+        deep_am[:, :, 1:-1] &= is_am[:, :, :-2] & is_am[:, :, 2:]
+        if np.any(deep_am):
+            sub_am |= np.repeat(np.repeat(np.repeat(deep_am, ppc_a, axis=0), ppc_a, axis=1), ppc_a, axis=2)
 
     n_tot = float(vox.size)
     phi_se_vox = float(np.sum(vox == SID_SE)) / n_tot
@@ -541,52 +887,48 @@ def compute_voxel_metrics_and_tau2(
         sl = vox[:, :, edges[b]:max(edges[b] + 1, edges[b + 1])]
         z_bins.append(round(float(np.mean(sl == SID_VOID)), 4))
 
-    # Conformal AM-SE contact area fraction via 6-neighbor voxel faces (periodic x, y)
-    n_am_surf = 0
-    n_am_se = 0
-    n_am_se_dir = [0, 0, 0]
-    for axis, periodic in ((0, True), (1, True), (2, False)):
-        if periodic:
-            nb = np.roll(vox, -1, axis=axis)
-            cur = vox
-        else:
-            nb = vox[:, :, 1:]
-            cur = vox[:, :, :-1]
-        cur_am = (cur == SID_AM_P)
-        nb_am = (nb == SID_AM_P)
-        cur_se = (cur == SID_SE)
-        nb_se = (nb == SID_SE)
-        n_am_surf += int(np.sum(cur_am & (~nb_am))) + int(np.sum((~cur_am) & nb_am))
-        n_dir = int(np.sum(cur_am & nb_se)) + int(np.sum(cur_se & nb_am))
-        n_am_se += n_dir
-        n_am_se_dir[axis] = n_dir
-    a_real_frac = float(n_am_se) / max(float(n_am_surf), 1.0)
-    dx_um = float(lx_um) / float(nx)
-    a_real_um2 = (2.0 / 3.0) * float(n_am_se) * (dx_um ** 2)
-    am_se_face_dir_um2 = [round(float(c) * (dx_um ** 2), 3) for c in n_am_se_dir]
+    # 4a. Coarse dx common-occupancy voxel-face adjacency
+    n_am_surf_vox, n_am_se_vox, n_am_se_vox_dir = _count_6nbr_am_se_faces(vox == SID_AM_P, vox == SID_SE)
+    a_real_vox_frac = float(n_am_se_vox) / max(float(n_am_surf_vox), 1.0)
+    a_real_vox_um2 = (2.0 / 3.0) * float(n_am_se_vox) * (dx_um ** 2)
+
+    # 4b. Fine dx/2 sub-cell physical contact (distinguishes true physical contact <= 0.5 dx from coarse adjacency)
+    sub_se_disjoint = sub_se & (~sub_am)
+    n_am_surf_sub, n_am_se_sub, n_am_se_sub_dir = _count_6nbr_am_se_faces(sub_am, sub_se_disjoint)
+    h_sub_um = dx_um / float(ppc_a)
+    a_real_phys_frac = float(n_am_se_sub) / max(float(n_am_surf_sub), 1.0)
+    a_real_phys_um2 = (2.0 / 3.0) * float(n_am_se_sub) * (h_sub_um ** 2)
+    am_se_face_dir_um2 = [round(float(c) * (h_sub_um ** 2), 3) for c in n_am_se_sub_dir]
+    am_se_vox_face_dir_um2 = [round(float(c) * (dx_um ** 2), 3) for c in n_am_se_vox_dir]
+
     # Minimum SE cross-section across z-slices (residual SE neck fraction, R1-01)
     se_z_slice_fracs = np.mean(vox == SID_SE, axis=(0, 1))
     min_se_z_slice_frac = float(np.min(se_z_slice_fracs)) if se_z_slice_fracs.size > 0 else 0.0
 
-    # Full-resolution (ds=1 default, R1-03) 3D FV Laplace solve with percolation & convergence gate
-    ds = max(1, int(downsample))
+    # 5. Full-resolution (ds=1 default, R1-03) 3D FV Laplace solve with percolation & convergence gate
     if ds == 1:
         se_c = (vox == SID_SE)
         gid_c = vox_se_gid
-        nx_c, ny_c, nz_c = nx, ny, nz_bed
+        nx_c, ny_c, nz_c = nx_i, ny_i, nz_bed
     else:
-        nx_c, ny_c, nz_c = nx // ds, ny // ds, nz_bed // ds
+        nx_c, ny_c, nz_c = nx_i // ds, ny_i // ds, nz_bed // ds
         if nz_c < 4:
             se_c = (vox == SID_SE)
             gid_c = vox_se_gid
-            nx_c, ny_c, nz_c = nx, ny, nz_bed
+            nx_c, ny_c, nz_c = nx_i, ny_i, nz_bed
         else:
             sub = vox[:nx_c * ds, :ny_c * ds, :nz_c * ds].reshape(nx_c, ds, ny_c, ds, nz_c, ds)
             se_c = np.mean(sub == SID_SE, axis=(1, 3, 5)) >= 0.5
             gid_c = None
     phi_se_c = float(np.mean(se_c))
 
-    fv_res = _solve_tau2_fv_numpy(se_c, grain_ids=gid_c, r_gb=float(r_gb), rtol=1e-6, maxiter=maxiter)
+    se_mask_full = (vox == SID_SE)
+    se_gids_valid = bool(
+        vox_se_gid is not None
+        and ((not np.any(se_mask_full)) or (not np.any(vox_se_gid[se_mask_full] < 0)))
+    )
+
+    fv_res = _solve_tau2_fv_numpy(se_c, grain_ids=gid_c, r_gb=r_gb_eff, rtol=1e-6, maxiter=maxiter)
     tau2_bulk = round(phi_se_c / fv_res["sigma_rel"], 4) if fv_res["percolating"] else None
 
     shape_stats = None
@@ -596,24 +938,35 @@ def compute_voxel_metrics_and_tau2(
 
     out = dict(
         sid_contract=dict(void=SID_VOID, am_s=SID_AM_S, am_p=SID_AM_P, se=SID_SE),
+        contact_operator=COMMON_CONTACT_OPERATOR_ID,
+        occ_threshold=thr,
         am_vox_source=am_vox_source,
+        se_grain_ids_valid=se_gids_valid,
         eps_voxel=round(eps_vox, 5),
         phi_se_voxel=round(phi_se_vox, 5),
         phi_am_voxel=round(phi_am_vox, 5),
         eps_z_10bins=z_bins,
-        a_real_over_a_am=round(a_real_frac, 5),
-        a_real_um2=round(a_real_um2, 3),
+        a_real_over_a_am=round(a_real_phys_frac, 5),
+        a_real_um2=round(a_real_phys_um2, 3),
+        a_real_physical_over_a_am=round(a_real_phys_frac, 5),
+        a_real_physical_um2=round(a_real_phys_um2, 3),
+        a_real_voxel_adj_over_a_am=round(a_real_vox_frac, 5),
+        a_real_voxel_adj_um2=round(a_real_vox_um2, 3),
         am_se_face_dir_um2=am_se_face_dir_um2,
+        am_se_voxel_face_dir_um2=am_se_vox_face_dir_um2,
         min_se_z_slice_frac=round(min_se_z_slice_frac, 5),
         se_percolating=fv_res["percolating"],
         fv_converged=fv_res["converged"],
         fv_rel_res=round(fv_res["rel_res"], 8),
         fv_flux_imbalance=round(fv_res["flux_imbalance"], 6),
         fv_iters=fv_res["iters"],
-        r_gb=float(r_gb),
+        r_gb=round(r_gb_eff, 6),
+        r_asr_ohm_m2=None if r_asr_ohm_m2 is None else float(r_asr_ohm_m2),
+        sigma_bulk_s_m=None if sigma_bulk_s_m is None else float(sigma_bulk_s_m),
+        dx_um=round(dx_um, 6),
         sigma_se_rel_fv=round(fv_res["sigma_rel"], 6),
         tau2_bulk_fv=tau2_bulk,
-        vox_grid=[nx, ny, nz_bed],
+        vox_grid=[nx_i, ny_i, nz_bed],
         tau_grid=[nx_c, ny_c, nz_c],
         downsample_used=ds,
     )
@@ -621,58 +974,600 @@ def compute_voxel_metrics_and_tau2(
         out["deformed_am_shape"] = shape_stats
     if return_vox:
         out["_vox"] = vox
+        out["_vox_se_gid"] = vox_se_gid
     return out
 
 
+def _extract_finite_float(d, key, tag, reasons):
+    if not isinstance(d, dict) or key not in d:
+        reasons.append(f"missing:{tag}.{key}")
+        return None
+    val = d[key]
+    if isinstance(val, bool) or val is None:
+        reasons.append(f"invalid_type:{tag}.{key}")
+        return None
+    try:
+        fv = float(val)
+    except (TypeError, ValueError):
+        reasons.append(f"non_numeric:{tag}.{key}")
+        return None
+    if not math.isfinite(fv):
+        reasons.append(f"nonfinite:{tag}.{key}")
+        return None
+    return fv
+
+
 def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
-    """Pre-registered pairwise 3-way model-selection gate (separate from per-arm U4 verdict, R1-06)."""
+    """Pre-registered fail-closed pairwise 3-way model-selection gate (R1-06 / R1-10).
+
+    Requires ALL THREE valid receipts (cand, oracle, cand_vhalf), verifies pair identity parity
+    (pack_sha256, seed, box_um, grid/dx, origin shift, friction, target_gpa, physical hold time,
+    half-speed ratio), finiteness of all observables (NO silent 0 defaults!), common contact
+    operator, ds==1, SE grain ID integrity, quasi-static KE/W_ext < 0.01, clean detach &
+    stabilization, and strict '<' inequalities matching preregistration.
+    """
     reasons = []
-    if not res_cand.get("verdict", {}).get("u4_real_load_verified", False):
-        reasons.append("candidate_u4_failed")
-    if not res_oracle.get("verdict", {}).get("u4_real_load_verified", False):
-        reasons.append("oracle_u4_failed")
-    if res_cand.get("recontact_after_detach", False):
-        reasons.append("candidate_recontact_after_detach")
-    if res_oracle.get("recontact_after_detach", False):
-        reasons.append("oracle_recontact_after_detach")
-    vc = res_cand.get("voxel_load", {})
-    vo = res_oracle.get("voxel_load", {})
-    if not (vc.get("fv_converged", False) and vo.get("fv_converged", False)):
-        reasons.append("fv_not_converged")
+    if not isinstance(res_cand, dict):
+        return dict(model_selection_go=False, fail_reasons=["missing_cand"])
+    if not isinstance(res_oracle, dict):
+        return dict(model_selection_go=False, fail_reasons=["missing_oracle"])
+    if not isinstance(res_cand_vhalf, dict):
+        reasons.append("missing_cand_vhalf")
+
+    arms = [("cand", res_cand), ("oracle", res_oracle)]
+    if isinstance(res_cand_vhalf, dict):
+        arms.append(("cand_vhalf", res_cand_vhalf))
+
+    for tag, arm in arms:
+        if not arm.get("verdict", {}).get("u4_real_load_verified", False):
+            reasons.append(f"{tag}_u4_failed")
+        if int(arm.get("nonfinite_count", 1)) != 0:
+            reasons.append(f"{tag}_nonfinite_count_nonzero")
+        if arm.get("detached") is not True:
+            reasons.append(f"{tag}_not_detached")
+        if arm.get("detach_stabilization_complete") is not True:
+            reasons.append(f"{tag}_detach_stabilization_incomplete")
+        if arm.get("recontact_after_detach") is not False:
+            reasons.append(f"{tag}_recontact_after_detach")
+        ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
+        ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
+        if ke_am is not None and ke_am >= 0.01:
+            reasons.append(f"{tag}_ke_am_over_wext={ke_am:.6f}>=0.01")
+        if ke_se is not None and ke_se >= 0.01:
+            reasons.append(f"{tag}_ke_se_over_wext={ke_se:.6f}>=0.01")
+        vl = arm.get("voxel_load")
+        if not isinstance(vl, dict):
+            reasons.append(f"missing:{tag}.voxel_load")
+        else:
+            if vl.get("fv_converged") is not True:
+                reasons.append(f"{tag}_fv_not_converged")
+            if vl.get("downsample_used") != 1:
+                reasons.append(f"{tag}_downsample_not_1")
+            if vl.get("contact_operator") != COMMON_CONTACT_OPERATOR_ID:
+                reasons.append(f"{tag}_non_common_contact_operator")
+            if vl.get("se_grain_ids_valid") is not True:
+                reasons.append(f"{tag}_se_grain_ids_invalid")
+
+    vc = res_cand.get("voxel_load", {}) if isinstance(res_cand.get("voxel_load"), dict) else {}
+    vo = res_oracle.get("voxel_load", {}) if isinstance(res_oracle.get("voxel_load"), dict) else {}
     if vo.get("am_vox_source") != "deformed_mpm_points":
         reasons.append("oracle_missing_deformed_am_voxelization_R1_01")
+    if res_oracle.get("am_model") != "full_mpm":
+        reasons.append("oracle_am_model_not_full_mpm")
 
-    d_phi = abs(float(res_cand["phi_at_target"]) - float(res_oracle["phi_at_target"]))
-    d_fam = abs(float(res_cand["f_am_top_at_target"]) - float(res_oracle["f_am_top_at_target"]))
-    d_areal = abs(float(vc.get("a_real_over_a_am", 0.0)) - float(vo.get("a_real_over_a_am", 0.0)))
-    t_c = vc.get("tau2_bulk_fv")
-    t_o = vo.get("tau2_bulk_fv")
-    rel_tau2 = abs(float(t_c) - float(t_o)) / max(float(t_o), 1e-12) if (t_c and t_o) else 999.0
+    # Pair identity checks: cand vs oracle, and cand vs cand_vhalf
+    def _check_identity(a_tag, a_rec, b_tag, b_rec, check_same_model=False):
+        for k in ("pack_sha256", "seed", "box_um", "cells_per_d_se", "grid_origin_shift_dx"):
+            va, vb = a_rec.get(k), b_rec.get(k)
+            if va is None or vb is None or va != vb:
+                reasons.append(f"pair_identity_mismatch:{a_tag}_vs_{b_tag}.{k}")
+        if check_same_model and a_rec.get("am_model") != b_rec.get("am_model"):
+            reasons.append(f"pair_identity_mismatch:{a_tag}_vs_{b_tag}.am_model")
+        for k in ("mu_se_se", "mu_am_se", "mu_am_am", "target_gpa"):
+            fa = _extract_finite_float(a_rec, k, a_tag, reasons)
+            fb = _extract_finite_float(b_rec, k, b_tag, reasons)
+            if fa is not None and fb is not None and abs(fa - fb) > 1e-9:
+                reasons.append(f"pair_identity_mismatch:{a_tag}_vs_{b_tag}.{k}")
 
-    if d_phi >= 0.01:
-        reasons.append(f"d_phi={d_phi:.4f}>=0.01")
-    if d_fam >= 0.05:
-        reasons.append(f"d_fam={d_fam:.4f}>=0.05")
-    if d_areal >= 0.03:
-        reasons.append(f"d_areal={d_areal:.4f}>=0.03")
-    if rel_tau2 >= 0.05:
-        reasons.append(f"rel_tau2={rel_tau2:.4f}>=0.05")
+    _check_identity("cand", res_cand, "oracle", res_oracle, check_same_model=False)
+    pm_c = _extract_finite_float(res_cand, "platen_mach", "cand", reasons)
+    pm_o = _extract_finite_float(res_oracle, "platen_mach", "oracle", reasons)
+    if pm_c is not None and pm_o is not None and abs(pm_c - pm_o) > 1e-9:
+        reasons.append("pair_identity_mismatch:cand_vs_oracle.platen_mach")
+    th_c = _extract_finite_float(res_cand, "t_hold_phys", "cand", reasons)
+    th_o = _extract_finite_float(res_oracle, "t_hold_phys", "oracle", reasons)
+    if th_c is not None and th_o is not None:
+        if th_o <= 0.0 or abs(th_c - th_o) / max(abs(th_o), 1e-12) > 0.005:
+            reasons.append(f"hold_time_mismatch:cand={th_c:.6f}_oracle={th_o:.6f}")
+
+    if isinstance(res_cand_vhalf, dict):
+        _check_identity("cand", res_cand, "cand_vhalf", res_cand_vhalf, check_same_model=True)
+        pm_vh = _extract_finite_float(res_cand_vhalf, "platen_mach", "cand_vhalf", reasons)
+        if pm_c is not None and pm_vh is not None:
+            ratio = pm_vh / max(pm_c, 1e-12)
+            if not (0.49 <= ratio <= 0.51):
+                reasons.append(f"vhalf_platen_mach_ratio_invalid:{ratio:.4f}")
+
+    # Quantitative observables (ALL strictly required and finite; NO default-to-0!)
+    phi_c = _extract_finite_float(res_cand, "phi_at_target", "cand", reasons)
+    phi_o = _extract_finite_float(res_oracle, "phi_at_target", "oracle", reasons)
+    fam_c = _extract_finite_float(res_cand, "f_am_top_at_target", "cand", reasons)
+    fam_o = _extract_finite_float(res_oracle, "f_am_top_at_target", "oracle", reasons)
+    ar_c = _extract_finite_float(vc, "a_real_over_a_am", "cand.voxel_load", reasons)
+    ar_o = _extract_finite_float(vo, "a_real_over_a_am", "oracle.voxel_load", reasons)
+    t_c = _extract_finite_float(vc, "tau2_bulk_fv", "cand.voxel_load", reasons)
+    t_o = _extract_finite_float(vo, "tau2_bulk_fv", "oracle.voxel_load", reasons)
+
+    d_phi = abs(phi_c - phi_o) if (phi_c is not None and phi_o is not None) else None
+    d_fam = abs(fam_c - fam_o) if (fam_c is not None and fam_o is not None) else None
+    d_areal = abs(ar_c - ar_o) if (ar_c is not None and ar_o is not None) else None
+    rel_tau2 = None
+    if t_c is not None and t_o is not None:
+        if t_c <= 0.0 or t_o <= 0.0:
+            reasons.append("tau2_nonpositive_or_nonpercolating")
+        else:
+            rel_tau2 = abs(t_c - t_o) / t_o
+
+    # Strict '<' inequalities matching preregistration (R1-10)
+    if d_phi is not None and not (d_phi < 0.01):
+        reasons.append(f"d_phi={d_phi:.5f}>=0.01")
+    if d_fam is not None and not (d_fam < 0.05):
+        reasons.append(f"d_fam={d_fam:.5f}>=0.05")
+    if d_areal is not None and not (d_areal < 0.03):
+        reasons.append(f"d_areal={d_areal:.5f}>=0.03")
+    if rel_tau2 is not None and not (rel_tau2 < 0.05):
+        reasons.append(f"rel_tau2={rel_tau2:.5f}>=0.05")
 
     vhalf_rel_phi = None
-    if res_cand_vhalf is not None:
-        vhalf_rel_phi = abs(float(res_cand["phi_at_target"]) - float(res_cand_vhalf["phi_at_target"])) / max(float(res_cand["phi_at_target"]), 1e-12)
-        if vhalf_rel_phi >= 0.01:
-            reasons.append(f"vhalf_rel_phi={vhalf_rel_phi:.4f}>=0.01")
+    if isinstance(res_cand_vhalf, dict):
+        phi_vh = _extract_finite_float(res_cand_vhalf, "phi_at_target", "cand_vhalf", reasons)
+        if phi_c is not None and phi_vh is not None:
+            if phi_c <= 0.0:
+                reasons.append("cand_phi_nonpositive")
+            else:
+                vhalf_rel_phi = abs(phi_c - phi_vh) / phi_c
+                if not (vhalf_rel_phi < 0.01):
+                    reasons.append(f"vhalf_rel_phi={vhalf_rel_phi:.5f}>=0.01")
 
     return dict(
         model_selection_go=(len(reasons) == 0),
-        d_phi_abs=round(d_phi, 5),
-        d_fam_abs=round(d_fam, 5),
-        d_areal_abs=round(d_areal, 5),
-        rel_tau2=round(rel_tau2, 5),
+        d_phi_abs=round(d_phi, 5) if d_phi is not None else None,
+        d_fam_abs=round(d_fam, 5) if d_fam is not None else None,
+        d_areal_abs=round(d_areal, 5) if d_areal is not None else None,
+        rel_tau2=round(rel_tau2, 5) if rel_tau2 is not None else None,
         vhalf_rel_phi=round(vhalf_rel_phi, 5) if vhalf_rel_phi is not None else None,
         fail_reasons=reasons,
     )
+
+
+def evaluate_grid_and_shift_sensitivity(
+    res_base,
+    res_refined=None,
+    res_shifted=None,
+    *,
+    tol_phi_grid=0.01,
+    tol_fam_grid=0.05,
+    tol_areal_grid=0.03,
+    tol_tau2_grid=0.10,
+    tol_phi_shift=0.005,
+    tol_fam_shift=0.03,
+    tol_areal_shift=0.02,
+    tol_tau2_shift=0.05,
+):
+    """Pre-registered per-observable grid-refinement (6c->8c) and 0.5 dx origin-shift gate (R1-07).
+
+    Fails closed on non-percolation, FV non-convergence, identity mismatch, or exceeded tolerance.
+    """
+    reasons = []
+    if not isinstance(res_base, dict):
+        return dict(grid_shift_gate_go=False, fail_reasons=["missing_base"])
+
+    def _compare_pair(tag, ref, alt, tol_phi, tol_fam, tol_ar, tol_tau, expect_shift=False):
+        for k in ("pack_sha256", "seed", "box_um", "am_model"):
+            if ref.get(k) is None or ref.get(k) != alt.get(k):
+                reasons.append(f"{tag}_identity_mismatch:{k}")
+        if expect_shift:
+            if ref.get("cells_per_d_se") != alt.get("cells_per_d_se"):
+                reasons.append(f"{tag}_cells_mismatch")
+            if ref.get("grid_origin_shift_dx") == alt.get("grid_origin_shift_dx"):
+                reasons.append(f"{tag}_origin_shift_not_distinct")
+        else:
+            if ref.get("cells_per_d_se") == alt.get("cells_per_d_se"):
+                reasons.append(f"{tag}_cells_not_refined")
+            if ref.get("grid_origin_shift_dx") != alt.get("grid_origin_shift_dx"):
+                reasons.append(f"{tag}_origin_shift_changed")
+        vr = ref.get("voxel_load", {})
+        va = alt.get("voxel_load", {})
+        if not (vr.get("fv_converged") is True and va.get("fv_converged") is True):
+            reasons.append(f"{tag}_fv_unconverged_HOLD")
+        if not (vr.get("se_percolating") is True and va.get("se_percolating") is True):
+            reasons.append(f"{tag}_non_percolating_HOLD")
+        phi_r = _extract_finite_float(ref, "phi_at_target", f"{tag}.ref", reasons)
+        phi_a = _extract_finite_float(alt, "phi_at_target", f"{tag}.alt", reasons)
+        fam_r = _extract_finite_float(ref, "f_am_top_at_target", f"{tag}.ref", reasons)
+        fam_a = _extract_finite_float(alt, "f_am_top_at_target", f"{tag}.alt", reasons)
+        ar_r = _extract_finite_float(vr, "a_real_over_a_am", f"{tag}.ref.voxel_load", reasons)
+        ar_a = _extract_finite_float(va, "a_real_over_a_am", f"{tag}.alt.voxel_load", reasons)
+        t_r = _extract_finite_float(vr, "tau2_bulk_fv", f"{tag}.ref.voxel_load", reasons)
+        t_a = _extract_finite_float(va, "tau2_bulk_fv", f"{tag}.alt.voxel_load", reasons)
+        out_m = {}
+        if phi_r is not None and phi_a is not None:
+            dp = abs(phi_a - phi_r)
+            out_m["d_phi_abs"] = round(dp, 5)
+            if not (dp < float(tol_phi)):
+                reasons.append(f"{tag}_d_phi={dp:.5f}>={tol_phi}")
+        if fam_r is not None and fam_a is not None:
+            df = abs(fam_a - fam_r)
+            out_m["d_fam_abs"] = round(df, 5)
+            if not (df < float(tol_fam)):
+                reasons.append(f"{tag}_d_fam={df:.5f}>={tol_fam}")
+        if ar_r is not None and ar_a is not None:
+            da = abs(ar_a - ar_r)
+            out_m["d_areal_abs"] = round(da, 5)
+            if not (da < float(tol_ar)):
+                reasons.append(f"{tag}_d_areal={da:.5f}>={tol_ar}")
+        if t_r is not None and t_a is not None and t_r > 0.0 and t_a > 0.0:
+            rt = abs(t_a - t_r) / t_r
+            out_m["rel_tau2"] = round(rt, 5)
+            if not (rt < float(tol_tau)):
+                reasons.append(f"{tag}_rel_tau2={rt:.5f}>={tol_tau}")
+        return out_m
+
+    grid_metrics = None
+    shift_metrics = None
+    if res_refined is not None:
+        grid_metrics = _compare_pair(
+            "grid_refinement", res_base, res_refined,
+            tol_phi_grid, tol_fam_grid, tol_areal_grid, tol_tau2_grid, expect_shift=False,
+        )
+    if res_shifted is not None:
+        shift_metrics = _compare_pair(
+            "origin_shift", res_base, res_shifted,
+            tol_phi_shift, tol_fam_shift, tol_areal_shift, tol_tau2_shift, expect_shift=True,
+        )
+    if res_refined is None and res_shifted is None:
+        reasons.append("no_comparison_arms_provided")
+    return dict(
+        grid_shift_gate_go=(len(reasons) == 0),
+        grid_refinement=grid_metrics,
+        origin_shift=shift_metrics,
+        fail_reasons=reasons,
+    )
+
+
+def parse_grid_origin_shift_dx(val):
+    """Parse grid_origin_shift_dx into a validated 3-tuple (sx, sy, sz) in dx units (R1-07)."""
+    if val is None:
+        return (0.0, 0.0, 0.0)
+    if isinstance(val, (int, float)) and not isinstance(val, bool):
+        vals = [float(val), float(val), float(val)]
+    else:
+        seq = list(val)
+        if len(seq) == 1:
+            s = float(seq[0])
+            vals = [s, s, s]
+        elif len(seq) == 3:
+            vals = [float(seq[0]), float(seq[1]), float(seq[2])]
+        else:
+            raise ValueError(f"grid_origin_shift_dx must have 1 or 3 values, got {val!r}")
+    for s in vals:
+        if (not math.isfinite(s)) or abs(s) > 1.0:
+            raise ValueError(f"Each grid_origin_shift_dx component must be finite and in [-1.0, 1.0], got {vals!r}")
+    return (vals[0], vals[1], vals[2])
+
+
+def prepare_shifted_3way_initial_state(
+    *,
+    am_model="hard_rigid",
+    lx_um=20.0,
+    ly_um=20.0,
+    lz_um=18.0,
+    d_am_um=6.0,
+    d_se_um=1.0,
+    am_wt_frac=0.80,
+    n_am_target=16,
+    cells_per_d_se=6,
+    seed=101,
+    grid_origin_shift_dx=0.0,
+    z_floor_base_um=0.50,
+):
+    """Pure-NumPy deterministic 3-way composite packing, seeding, unique SE grain IDs, and origin shift (R1-03/R1-07).
+
+    Applies identical physical (sx*dx, sy*dx, z_floor_box) shift to BOTH SE points AND AM centers/points,
+    with z_floor_base_um=0.50 um landing on exact integer grid planes across 4c/6c/8c/12c (2/3/4/6 dx),
+    preserving pack_sha256, phase masses, and initial platen height z_lid_init - z_floor_box identically.
+    SE unique grain IDs (0..n_se-1) are strictly separated from SE graph colors (0..k_se-1).
+    """
+    if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
+        raise ValueError(f"Unsupported am_model={am_model!r}")
+    sx, sy, sz = parse_grid_origin_shift_dx(grid_origin_shift_dx)
+
+    nx = int(round(float(lx_um) * int(cells_per_d_se)))
+    ny = int(round(float(ly_um) * int(cells_per_d_se)))
+    dx = 1.0 / float(nx)
+    dx_um = float(lx_um) / float(nx)
+    ly_box = float(ly_um) / float(lx_um)
+    box_area = 1.0 * ly_box
+
+    pack = generate_composite_3d_packing(
+        lx_um=lx_um, ly_um=ly_um, lz_um=lz_um, d_am_um=d_am_um, d_se_um=d_se_um,
+        am_wt_frac=am_wt_frac, n_am_target=n_am_target, seed=seed,
+    )
+    n_am = pack["n_am"]
+    n_se = pack["n_se"]
+    am_c_um = pack["am_centers_um"]
+    am_r_um = pack["am_radii_um"]
+    se_c_um = pack["se_centers_um"]
+    se_r_um = pack["se_radii_um"]
+
+    se_col_raw, se_colors_used, _ = s3d.color_spheres_k(
+        se_c_um, se_r_um, lx_um, ly_um, cutoff_extra=0.5, periodic_xy=True
+    )
+    k_se = max(8, int(se_colors_used))
+    if k_se > 10:
+        raise RuntimeError(f"SE graph coloring exceeded 10 fields: {se_colors_used}")
+
+    # Integer-cell physical floor base (>= 2 dx so B-spline never hits k=0 even for sz=-0.5)
+    z_floor_base_cells = max(2, int(round(float(z_floor_base_um) / dx_um)))
+    z_floor_box = (float(z_floor_base_cells) + sz) * dx
+
+    # Seed SE without extra ad-hoc pad, then apply exact common shift (sx*dx, sy*dx, +z_floor_box)
+    se_pts_raw, pvol_se, se_fids_local, m_per_se = s3d.seed_3d_spheres_points(
+        se_c_um, se_r_um, lx_um, ly_um, lz_um, cells_per_d_se,
+        ppc_axis=2, colors=se_col_raw.astype(np.int32), z_floor_pad_dx=0.0,
+    )
+    se_pts_box = se_pts_raw.astype(np.float64)
+    se_pts_box[:, 0] = (se_pts_box[:, 0] + sx * dx) % 1.0
+    se_pts_box[:, 1] = (se_pts_box[:, 1] + sy * dx) % ly_box
+    se_pts_box[:, 2] = se_pts_box[:, 2] + z_floor_box
+    se_pts_box = se_pts_box.astype(np.float32)
+    n_pts_se = len(se_pts_box)
+    # R1-03 fix: true unique per-SE-sphere grain IDs (0..n_se-1), NEVER -1 and distinct from graph colors!
+    se_gid_pts = np.repeat(np.arange(n_se, dtype=np.int32), int(m_per_se))
+
+    # Shifted AM centers/radii in box units (EXACT SAME (sx*dx, sy*dx, +z_floor_box) shift as SE!)
+    am_c_box_init = (am_c_um / float(lx_um)).astype(np.float64)
+    am_c_box_init[:, 0] = (am_c_box_init[:, 0] + sx * dx) % 1.0
+    am_c_box_init[:, 1] = (am_c_box_init[:, 1] + sy * dx) % ly_box
+    am_c_box_init[:, 2] += z_floor_box
+    am_r_box = (am_r_um / float(lx_um)).astype(np.float64)
+    am_vol_box = (4.0 / 3.0) * math.pi * (am_r_box ** 3)
+    am_m_box = RHO_AM_REL * am_vol_box
+    am_I_box = 0.4 * am_m_box * (am_r_box ** 2)
+
+    if am_model == "full_mpm":
+        am_col_raw, am_colors_used, _ = s3d.color_spheres_k(
+            am_c_um, am_r_um, lx_um, ly_um, cutoff_extra=0.5, periodic_xy=True
+        )
+        k_am = max(4, int(am_colors_used))
+        n_fields = k_am + k_se
+        am_pts_list = []
+        am_fid_list = []
+        am_gid_list = []
+        sub_step = dx / 2.0
+        for a in range(n_am):
+            cx, cy, cz = am_c_box_init[a]
+            rad = am_r_box[a]
+            n_rad = int(math.ceil(rad / sub_step))
+            offs = (np.arange(-n_rad, n_rad + 1, dtype=np.float64) + 0.5) * sub_step
+            gx, gy, gz = np.meshgrid(offs, offs, offs, indexing="ij")
+            mask = (gx * gx + gy * gy + gz * gz) <= rad * rad
+            pts_a = np.column_stack([
+                (cx + gx[mask]) % 1.0,
+                (cy + gy[mask]) % ly_box,
+                cz + gz[mask],
+            ])
+            am_pts_list.append(pts_a)
+            am_fid_list.append(np.full(len(pts_a), int(am_col_raw[a]), dtype=np.int32))
+            am_gid_list.append(np.full(len(pts_a), a, dtype=np.int32))
+        am_pts_box = np.vstack(am_pts_list).astype(np.float32)
+        n_pts_am = len(am_pts_box)
+        pvol_am = float(np.sum(am_vol_box)) / float(n_pts_am)
+        am_gid_pts = np.concatenate(am_gid_list).astype(np.int32)
+        pts_all = np.vstack([am_pts_box, se_pts_box])
+        fids_all = np.concatenate([np.concatenate(am_fid_list), (se_fids_local + k_am).astype(np.int32)])
+        phase_all = np.concatenate([np.ones(n_pts_am, dtype=np.int32), np.zeros(n_pts_se, dtype=np.int32)])
+        gid_all = np.concatenate([am_gid_pts, se_gid_pts])
+        n_pts = len(pts_all)
+    else:
+        k_am = 0
+        n_fields = k_se
+        n_pts_am = 0
+        pvol_am = 0.0
+        am_gid_pts = np.zeros(0, dtype=np.int32)
+        pts_all = se_pts_box
+        fids_all = se_fids_local.astype(np.int32)
+        phase_all = np.zeros(n_pts_se, dtype=np.int32)
+        gid_all = se_gid_pts.copy()
+        n_pts = n_pts_se
+
+    z_max_se = float(np.max(se_pts_box[:, 2]))
+    z_max_am = float(np.max(am_c_box_init[:, 2] + am_r_box))
+    z_lid_init = max(z_max_se, z_max_am) + 0.5 * dx
+    nz = max(int(round(float(lz_um) * int(cells_per_d_se))) + 12, int(math.ceil((z_lid_init + 5.0 * dx) / dx)) + 4)
+    solid_vol_box = float(np.sum(am_vol_box)) + float(n_pts_se) * float(pvol_se)
+    por0 = 1.0 - solid_vol_box / (box_area * max(z_lid_init - z_floor_box, dx))
+
+    return dict(
+        pack=pack,
+        nx=nx,
+        ny=ny,
+        nz=nz,
+        dx=dx,
+        dx_um=dx_um,
+        ly_box=ly_box,
+        box_area=box_area,
+        grid_origin_shift_dx=[sx, sy, sz],
+        z_floor_base_cells=z_floor_base_cells,
+        z_floor_box=z_floor_box,
+        z_lid_init=z_lid_init,
+        h_bed_init_um=round((z_lid_init - z_floor_box) * float(lx_um), 6),
+        solid_vol_box=solid_vol_box,
+        por0=por0,
+        n_am=n_am,
+        n_se=n_se,
+        k_am=k_am,
+        k_se=k_se,
+        n_fields=n_fields,
+        n_pts=n_pts,
+        n_pts_se=n_pts_se,
+        n_pts_am=n_pts_am,
+        m_per_se=int(m_per_se),
+        pvol_se=float(pvol_se),
+        pvol_am=float(pvol_am),
+        se_pts_box=se_pts_box,
+        se_fids_local=se_fids_local.astype(np.int32),
+        se_gid_pts=se_gid_pts,
+        am_gid_pts=am_gid_pts,
+        am_c_box_init=am_c_box_init,
+        am_r_box=am_r_box,
+        am_vol_box=am_vol_box,
+        am_m_box=am_m_box,
+        am_I_box=am_I_box,
+        pts_all=pts_all,
+        fids_all=fids_all,
+        phase_all=phase_all,
+        gid_all=gid_all,
+    )
+
+
+def save_benchmark_state_npz(
+    save_path,
+    *,
+    se_pts_load,
+    se_pts_ul,
+    se_gids,
+    se_fids,
+    am_centers_load_box,
+    am_centers_ul_box,
+    am_radii_box,
+    z_floor_box,
+    z_after_load,
+    z_bed_ul_um,
+    dx,
+    lx_um,
+    ly_um,
+    lz_um,
+    nx,
+    ny,
+    pvol_se_box,
+    pvol_am_box=0.0,
+    am_pts_load=None,
+    am_pts_ul=None,
+    am_gids=None,
+    sid_vox_load=None,
+    sid_vox_ul=None,
+    vox_se_gid_load=None,
+    vox_se_gid_ul=None,
+    grid_origin_shift_dx=(0.0, 0.0, 0.0),
+    pack_sha256="",
+    seed=101,
+    am_model="",
+):
+    """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and shift metadata (R1-01/R1-03/R1-07)."""
+    sp = Path(save_path)
+    sp.parent.mkdir(parents=True, exist_ok=True)
+    se_g = np.asarray(se_gids, dtype=np.int32)
+    if len(se_g) > 0 and np.any(se_g < 0):
+        raise ValueError("Refusing to serialize negative SE grain_ids (< 0) into benchmark state NPZ (R1-03)")
+    payload = dict(
+        se_pts_load=np.asarray(se_pts_load, dtype=np.float32),
+        se_pts_ul=np.asarray(se_pts_ul, dtype=np.float32),
+        se_gids=se_g,
+        se_fids=np.asarray(se_fids, dtype=np.int32),
+        am_centers_load_box=np.asarray(am_centers_load_box, dtype=np.float32),
+        am_centers_ul_box=np.asarray(am_centers_ul_box, dtype=np.float32),
+        am_radii_box=np.asarray(am_radii_box, dtype=np.float32),
+        z_floor_box=np.array([float(z_floor_box)], dtype=np.float64),
+        z_after_load=np.array([float(z_after_load)], dtype=np.float64),
+        z_bed_ul_um=np.array([float(z_bed_ul_um)], dtype=np.float64),
+        dx=np.array([float(dx)], dtype=np.float64),
+        lx_um=np.array([float(lx_um)], dtype=np.float64),
+        ly_um=np.array([float(ly_um)], dtype=np.float64),
+        lz_um=np.array([float(lz_um)], dtype=np.float64),
+        nx=np.array([int(nx)], dtype=np.int32),
+        ny=np.array([int(ny)], dtype=np.int32),
+        pvol_se_box=np.array([float(pvol_se_box)], dtype=np.float64),
+        pvol_am_box=np.array([float(pvol_am_box)], dtype=np.float64),
+        grid_origin_shift_dx=np.asarray(parse_grid_origin_shift_dx(grid_origin_shift_dx), dtype=np.float64),
+        seed=np.array([int(seed)], dtype=np.int32),
+        pack_sha256=np.array(str(pack_sha256)),
+        am_model=np.array(str(am_model)),
+    )
+    if am_pts_load is not None:
+        payload["am_pts_load"] = np.asarray(am_pts_load, dtype=np.float32)
+    if am_pts_ul is not None:
+        payload["am_pts_ul"] = np.asarray(am_pts_ul, dtype=np.float32)
+    if am_gids is not None:
+        payload["am_gids"] = np.asarray(am_gids, dtype=np.int32)
+    if sid_vox_load is not None:
+        payload["sid_vox_load"] = np.asarray(sid_vox_load, dtype=np.uint8)
+    if sid_vox_ul is not None:
+        payload["sid_vox_ul"] = np.asarray(sid_vox_ul, dtype=np.uint8)
+    if vox_se_gid_load is not None:
+        payload["vox_se_gid_load"] = np.asarray(vox_se_gid_load, dtype=np.int32)
+    if vox_se_gid_ul is not None:
+        payload["vox_se_gid_ul"] = np.asarray(vox_se_gid_ul, dtype=np.int32)
+    np.savez_compressed(sp, **payload)
+    return sp
+
+
+def analyze_saved_state_npz(
+    npz_path,
+    *,
+    state="load",
+    r_gb=0.0,
+    r_asr_ohm_m2=None,
+    sigma_bulk_s_m=None,
+    downsample=1,
+    maxiter=5000,
+):
+    """Reload a saved benchmark state NPZ and recompute common-operator voxel, contact, and GB transport metrics (R1-01/R1-03)."""
+    if state not in ("load", "unload"):
+        raise ValueError(f"state must be 'load' or 'unload', got {state!r}")
+    with np.load(Path(npz_path), allow_pickle=False) as d:
+        nx = int(d["nx"][0])
+        ny = int(d["ny"][0])
+        lx_um = float(d["lx_um"][0])
+        ly_um = float(d["ly_um"][0])
+        z_floor_box = float(d["z_floor_box"][0])
+        pvol_se_box = float(d["pvol_se_box"][0]) if "pvol_se_box" in d else None
+        pvol_am_box = float(d["pvol_am_box"][0]) if ("pvol_am_box" in d and float(d["pvol_am_box"][0]) > 0.0) else None
+        se_gids = d["se_gids"] if "se_gids" in d else None
+        am_r_box = d["am_radii_box"]
+        if state == "load":
+            se_pts = d["se_pts_load"]
+            am_c = d["am_centers_load_box"]
+            z_top = float(d["z_after_load"][0])
+            am_pts = d["am_pts_load"] if "am_pts_load" in d else None
+        else:
+            se_pts = d["se_pts_ul"]
+            am_c = d["am_centers_ul_box"]
+            z_top = z_floor_box + float(d["z_bed_ul_um"][0]) / lx_um
+            am_pts = d["am_pts_ul"] if "am_pts_ul" in d else None
+        am_gids = d["am_gids"] if "am_gids" in d else None
+        shift = d["grid_origin_shift_dx"].tolist() if "grid_origin_shift_dx" in d else [0.0, 0.0, 0.0]
+        pack_sha = str(d["pack_sha256"].item()) if "pack_sha256" in d else ""
+        am_model = str(d["am_model"].item()) if "am_model" in d else ""
+
+    res = compute_voxel_metrics_and_tau2(
+        se_pts, am_c, am_r_box, nx, ny, z_floor_box, z_top, lx_um, ly_um,
+        downsample=int(downsample),
+        am_pts_box=am_pts,
+        am_gids=am_gids,
+        r_gb=float(r_gb),
+        se_grain_ids_pts=se_gids,
+        maxiter=int(maxiter),
+        pvol_se_box=pvol_se_box,
+        pvol_am_box=pvol_am_box,
+        r_asr_ohm_m2=r_asr_ohm_m2,
+        sigma_bulk_s_m=sigma_bulk_s_m,
+    )
+    res["state_loaded"] = state
+    res["grid_origin_shift_dx"] = shift
+    res["pack_sha256"] = pack_sha
+    res["am_model"] = am_model
+    return res
 
 
 def compute_am_am_max_overlap_pct(am_centers_um, am_radii_um, lx_um, ly_um):
@@ -796,6 +1691,7 @@ def run_am_3way_benchmark(
     trace_every_frames=15,
     voxel_downsample=1,
     save_state_path=None,
+    grid_origin_shift_dx=0.0,
     seed=101,
     arch="cuda",
     gpu_mem_gb=18.0,
@@ -808,102 +1704,59 @@ def run_am_3way_benchmark(
         raise ValueError(f"Unsupported am_model={am_model!r}")
 
     t_start = time.monotonic()
-    nx = int(round(float(lx_um) * int(cells_per_d_se)))
-    ny = int(round(float(ly_um) * int(cells_per_d_se)))
-    dx = 1.0 / float(nx)
-    inv_dx = float(nx)
-    ly_box = float(ly_um) / float(lx_um)
-    box_area = 1.0 * ly_box
-
-    pack = generate_composite_3d_packing(
-        lx_um=lx_um, ly_um=ly_um, lz_um=lz_um, d_am_um=d_am_um, d_se_um=d_se_um,
-        am_wt_frac=am_wt_frac, n_am_target=n_am_target, seed=seed,
+    init_st = prepare_shifted_3way_initial_state(
+        am_model=am_model,
+        lx_um=lx_um,
+        ly_um=ly_um,
+        lz_um=lz_um,
+        d_am_um=d_am_um,
+        d_se_um=d_se_um,
+        am_wt_frac=am_wt_frac,
+        n_am_target=n_am_target,
+        cells_per_d_se=cells_per_d_se,
+        seed=seed,
+        grid_origin_shift_dx=grid_origin_shift_dx,
     )
-    n_am = pack["n_am"]
-    n_se = pack["n_se"]
+    pack = init_st["pack"]
+    nx = init_st["nx"]
+    ny = init_st["ny"]
+    nz = init_st["nz"]
+    dx = init_st["dx"]
+    inv_dx = float(nx)
+    ly_box = init_st["ly_box"]
+    box_area = init_st["box_area"]
+    shift_xyz = init_st["grid_origin_shift_dx"]
+    z_floor_box = init_st["z_floor_box"]
+    z_lid_init = init_st["z_lid_init"]
+    solid_vol_box = init_st["solid_vol_box"]
+    por0 = init_st["por0"]
+    n_am = init_st["n_am"]
+    n_se = init_st["n_se"]
     am_c_um = pack["am_centers_um"]
     am_r_um = pack["am_radii_um"]
-    se_c_um = pack["se_centers_um"]
-    se_r_um = pack["se_radii_um"]
+    k_am = init_st["k_am"]
+    k_se = init_st["k_se"]
+    n_fields = init_st["n_fields"]
+    n_pts = init_st["n_pts"]
+    n_pts_se = init_st["n_pts_se"]
+    n_pts_am = init_st["n_pts_am"]
+    pvol_se = init_st["pvol_se"]
+    pvol_am = init_st["pvol_am"]
+    se_fids_local = init_st["se_fids_local"]
+    se_gid_pts = init_st["se_gid_pts"]
+    am_gid_pts = init_st["am_gid_pts"]
+    am_c_box_init = init_st["am_c_box_init"]
+    am_r_box = init_st["am_r_box"]
+    am_vol_box = init_st["am_vol_box"]
+    am_m_box = init_st["am_m_box"]
+    am_I_box = init_st["am_I_box"]
+    pts_all = init_st["pts_all"]
+    fids_all = init_st["fids_all"]
+    phase_all = init_st["phase_all"]
+    gid_all = init_st["gid_all"]
 
-    # Color SE spheres cleanly (K_se = 8)
-    se_col_raw, se_colors_used, _ = s3d.color_spheres_k(
-        se_c_um, se_r_um, lx_um, ly_um, cutoff_extra=0.5, periodic_xy=True
-    )
-    k_se = max(8, int(se_colors_used))
-    if k_se > 10:
-        raise RuntimeError(f"SE graph coloring exceeded 10 fields: {se_colors_used}")
-
-    # Seed SE MPM points (with z_floor_pad_dx = 1.5 matching Phase 1 v2)
-    z_floor_pad_dx = 1.5
-    se_pts_box, pvol_se, se_fids_local, m_per_se = s3d.seed_3d_spheres_points(
-        se_c_um, se_r_um, lx_um, ly_um, lz_um, cells_per_d_se,
-        ppc_axis=2, colors=se_col_raw.astype(np.int32), z_floor_pad_dx=z_floor_pad_dx,
-    )
-    n_pts_se = len(se_pts_box)
-
-    # Shifted AM centers/radii in box units (exact same z_floor_pad_dx shift as SE!)
-    z_shift_box = z_floor_pad_dx * dx
-    am_c_box_init = (am_c_um / float(lx_um)).astype(np.float64)
-    am_c_box_init[:, 2] += z_shift_box
-    am_r_box = (am_r_um / float(lx_um)).astype(np.float64)
-    am_vol_box = (4.0 / 3.0) * math.pi * (am_r_box ** 3)
-    am_m_box = RHO_AM_REL * am_vol_box
-    am_I_box = 0.4 * am_m_box * (am_r_box ** 2)
-
-    # Model 3: also seed AM spheres as deformable MPM points in disjoint fields [0..k_am-1]
-    if am_model == "full_mpm":
-        am_col_raw, am_colors_used, _ = s3d.color_spheres_k(
-            am_c_um, am_r_um, lx_um, ly_um, cutoff_extra=0.5, periodic_xy=True
-        )
-        k_am = max(4, int(am_colors_used))
-        n_fields = k_am + k_se
-        # Seed AM with same sub-cell spacing (dx / 2 -> 8 ppc)
-        am_pts_list = []
-        am_fid_list = []
-        am_gid_list = []
-        sub_step = dx / 2.0
-        for a in range(n_am):
-            cx, cy, cz = am_c_box_init[a]
-            rad = am_r_box[a]
-            n_rad = int(math.ceil(rad / sub_step))
-            offs = (np.arange(-n_rad, n_rad + 1, dtype=np.float64) + 0.5) * sub_step
-            gx, gy, gz = np.meshgrid(offs, offs, offs, indexing="ij")
-            mask = (gx * gx + gy * gy + gz * gz) <= rad * rad
-            pts_a = np.column_stack([
-                (cx + gx[mask]) % 1.0,
-                (cy + gy[mask]) % ly_box,
-                cz + gz[mask],
-            ])
-            am_pts_list.append(pts_a)
-            am_fid_list.append(np.full(len(pts_a), int(am_col_raw[a]), dtype=np.int32))
-            am_gid_list.append(np.full(len(pts_a), a, dtype=np.int32))
-        am_pts_box = np.vstack(am_pts_list).astype(np.float32)
-        n_pts_am = len(am_pts_box)
-        pvol_am = float(np.sum(am_vol_box)) / float(n_pts_am)
-
-        pts_all = np.vstack([am_pts_box, se_pts_box.astype(np.float32)])
-        fids_all = np.concatenate([np.concatenate(am_fid_list), (se_fids_local + k_am).astype(np.int32)])
-        phase_all = np.concatenate([np.ones(n_pts_am, dtype=np.int32), np.zeros(n_pts_se, dtype=np.int32)])
-        gid_all = np.concatenate([np.concatenate(am_gid_list), np.full(n_pts_se, -1, dtype=np.int32)])
-        n_pts = len(pts_all)
-    else:
-        k_am = 0
-        n_fields = k_se
-        n_pts_am = 0
-        pvol_am = 0.0
-        pts_all = se_pts_box.astype(np.float32)
-        fids_all = se_fids_local.astype(np.int32)
-        phase_all = np.zeros(n_pts_se, dtype=np.int32)
-        gid_all = np.full(n_pts_se, -1, dtype=np.int32)
-        n_pts = n_pts_se
-
-    z_max_se = float(np.max(se_pts_box[:, 2]))
-    z_max_am = float(np.max(am_c_box_init[:, 2] + am_r_box))
-    z_lid_init = max(z_max_se, z_max_am) + 0.5 * dx
-    nz = max(int(round(float(lz_um) * int(cells_per_d_se))) + 12, int(math.ceil(z_lid_init / dx)) + 12)
-
-    # Elastic wave speeds & CFL (identical physical v_wall & physical hold/unload clock across Models 1, 2, 3!)
+    # Elastic wave speeds & CFL (identical physical v_wall & physical hold/unload/detach clock across Models 1, 2, 3!)
+    sub_n = max(1, int(substeps_per_frame))
     cfl_se = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx, rho=1.0, cfl=0.20)
     cfl_am = s3d.compute_cfl_dt_3d(e_am_gpa, nu_am, dx, rho=RHO_AM_REL, cfl=0.20)
     dt_se_ref = float(cfl_se["dt"])
@@ -915,14 +1768,17 @@ def run_am_3way_benchmark(
         cfl_se["c_p"], cfl_se["c_s"], platen_mach=platen_mach, max_v_over_cs=max_v_over_cs
     )
     v_wall = float(vw_info["v_wall"])
-    # R1-06 fix: match physical hold time and physical unload travel across rigid vs full_mpm & v_wall vs v_wall/2
+    # R1-06 fix: match exact physical hold, unload travel, detach confirm, AND detach stabilization times
     hold_time_phys_target = float(hold_steps) * dt_se_ref
     hold_steps_eff = max(1, int(round(hold_time_phys_target / dt)))
     unload_travel_box_cap = float(max_unload_steps) * dt_se_ref * float(vw_ref_info["v_wall"])
     max_unload_steps_eff = max(int(max_unload_steps), int(round(unload_travel_box_cap / max(v_wall * dt, 1e-12))))
-    detach_extra_steps_eff = max(1, int(round(float(detach_extra_steps) * dt_se_ref / dt)))
+    detach_confirm_phys_target = float(detach_frames * sub_n) * dt_se_ref
+    detach_confirm_steps_target = max(1, int(round(detach_confirm_phys_target / dt)))
+    detach_stab_phys_target = float(detach_extra_steps) * dt_se_ref
+    detach_extra_steps_target = max(1, int(round(detach_stab_phys_target / dt)))
     beta_pos_val = float(beta_pos)
-    h_box_ref = max(z_lid_init - dx, dx)
+    h_box_ref = max(z_lid_init - z_floor_box, dx)
     damp_dev_c = s3d.compute_rayleigh_damp_coeff(damp_load_dev, cfl_se["c_p"], h_box_ref, dt)
     damp_ul_c = s3d.compute_rayleigh_damp_coeff(damp_unload, cfl_se["c_p"], h_box_ref, dt)
     use_damp_dev = damp_dev_c > 0.0
@@ -979,6 +1835,7 @@ def run_am_3way_benchmark(
     frame_ptop_am_sum = ti.field(dtype=ti.f32, shape=())
     frame_pbot_se_sum = ti.field(dtype=ti.f32, shape=())
     frame_pbot_am_sum = ti.field(dtype=ti.f32, shape=())
+    frame_ptop_max_sub = ti.field(dtype=ti.f32, shape=())
     max_ptop_sub = ti.field(dtype=ti.f32, shape=())
     min_ptop_ul_sub = ti.field(dtype=ti.f32, shape=())
     u4_neg_sub = ti.field(dtype=ti.i32, shape=())
@@ -1081,9 +1938,6 @@ def run_am_3way_benchmark(
 
     init_F()
 
-    solid_vol_box = float(np.sum(am_vol_box)) + float(n_pts_se) * float(pvol_se)
-    por0 = 1.0 - solid_vol_box / (box_area * max(z_lid_init - dx, dx))
-
     @ti.kernel
     def substep_kernel(z_lid: ti.f32, v_plate_z: ti.f32, is_unload: ti.i32):
         for f, i, j, k in grid_m:
@@ -1176,8 +2030,8 @@ def run_am_3way_benchmark(
                 if ti.static(use_damp_dev):
                     if is_unload == 0:
                         z_node = ti.cast(k, ti.f32) * dx
-                        h_eff = ti.max(z_lid - dx, dx)
-                        frac = ti.min(ti.max((z_node - dx) / h_eff, 0.0), 1.0)
+                        h_eff = ti.max(z_lid - z_floor_box, dx)
+                        frac = ti.min(ti.max((z_node - z_floor_box) / h_eff, 0.0), 1.0)
                         v_aff_z = v_plate_z * frac
                         sd = 1.0 / (1.0 + damp_dev_c)
                         gv[0] *= sd
@@ -1196,7 +2050,7 @@ def run_am_3way_benchmark(
             if m > m_cut_grid:
                 gv = grid_v[f, i, j, k]
                 z_node = ti.cast(k, ti.f32) * dx
-                if z_node <= dx and gv[2] < 0.0:
+                if z_node <= z_floor_box and gv[2] < 0.0:
                     imp_b = -m * gv[2]
                     if ti.static(is_full_mpm):
                         if f < k_am:
@@ -1233,7 +2087,7 @@ def run_am_3way_benchmark(
                         ra = am_r[a]
                         dvec = mic_xy_ti(x_node - am_x[a])
                         dist2 = dvec.dot(dvec)
-                        if dist2 < ra * ra and dist2 > 1e-20:
+                        if dist2 <= ra * ra and dist2 > 1e-20:
                             dist = ti.sqrt(dist2)
                             n_vec = dvec / dist
                             # R1-06 fix: shared contact point r_c = dvec (exact x_node - x_am -> exact angular momentum)
@@ -1267,8 +2121,8 @@ def run_am_3way_benchmark(
                     am_w[a] += am_dl[a] * am_inv_I[a]
                     if ti.static(use_damp_dev):
                         if is_unload == 0:
-                            h_eff = ti.max(z_lid - dx, dx)
-                            frac = ti.min(ti.max((am_x[a][2] - dx) / h_eff, 0.0), 1.0)
+                            h_eff = ti.max(z_lid - z_floor_box, dx)
+                            frac = ti.min(ti.max((am_x[a][2] - z_floor_box) / h_eff, 0.0), 1.0)
                             v_aff_z = v_plate_z * frac
                             sd = 1.0 / (1.0 + damp_dev_c)
                             am_v[a][0] *= sd
@@ -1282,8 +2136,7 @@ def run_am_3way_benchmark(
                             am_w[a] *= su
 
                 if ti.static(is_hard_rigid):
-                    # Exact PGS unilateral velocity-impulse solver with Baumgarte position stabilization
-                    # (0% residual overlap without hidden position-teleportation forces -> exact f_AM & FB!)
+                    # Exact PGS unilateral velocity-impulse solver with SHARED physical contact point (R1-06)
                     for _sw in range(12):
                         for a in range(n_am):
                             for b in range(a + 1, n_am):
@@ -1294,8 +2147,11 @@ def run_am_3way_benchmark(
                                     n_ab = dvec / dist
                                     pen = rsum - dist
                                     w_tot = am_inv_m[a] + am_inv_m[b]
-                                    ra_c = am_r[a] * n_ab
-                                    rb_c = -am_r[b] * n_ab
+                                    alpha_c = am_r[a] / rsum
+                                    la_c = alpha_c * dist
+                                    lb_c = (1.0 - alpha_c) * dist
+                                    ra_c = la_c * n_ab
+                                    rb_c = -lb_c * n_ab
                                     va_c = am_v[a] + am_w[a].cross(ra_c)
                                     vb_c = am_v[b] + am_w[b].cross(rb_c)
                                     v_rel = va_c - vb_c
@@ -1308,7 +2164,7 @@ def run_am_3way_benchmark(
                                         vt_norm = v_t.norm()
                                         j_t = ti.Vector([0.0, 0.0, 0.0])
                                         if mu_aa_c > 0.0 and vt_norm > 1e-12:
-                                            m_eff_t = 1.0 / (w_tot + am_r[a] ** 2 * am_inv_I[a] + am_r[b] ** 2 * am_inv_I[b])
+                                            m_eff_t = 1.0 / (w_tot + la_c * la_c * am_inv_I[a] + lb_c * lb_c * am_inv_I[b])
                                             j_t_mag = ti.min(mu_aa_c * j_n, m_eff_t * vt_norm)
                                             j_t = (j_t_mag / vt_norm) * v_t
                                         j_vec = j_n * n_ab + j_t
@@ -1319,7 +2175,7 @@ def run_am_3way_benchmark(
                         # AM-Wall unilateral velocity-impulse (exact reaction force accounting)
                         for a in range(n_am):
                             ra = am_r[a]
-                            pen_bot = (dx + ra) - am_x[a][2]
+                            pen_bot = (z_floor_box + ra) - am_x[a][2]
                             if pen_bot >= 0.0:
                                 v_bias_b = 0.25 * pen_bot / dt
                                 dv_b = v_bias_b - am_v[a][2]
@@ -1342,7 +2198,7 @@ def run_am_3way_benchmark(
                         am_x[a] = nx_a
 
                 if ti.static(is_hertz_rigid):
-                    # Two-pass symmetric 140 GPa Hertz + Tsuji-Tanaka damping (exact F_ab = -F_ba)
+                    # Two-pass symmetric 140 GPa Hertz + Tsuji-Tanaka damping with SHARED physical contact point (R1-06)
                     for a in range(n_am):
                         f_tot = ti.Vector([0.0, 0.0, 0.0])
                         t_tot = ti.Vector([0.0, 0.0, 0.0])
@@ -1357,8 +2213,11 @@ def run_am_3way_benchmark(
                                     delta = rsum - dist
                                     r_star = (ra * am_r[b]) / rsum
                                     m_star = (am_m[a] * am_m[b]) / (am_m[a] + am_m[b])
-                                    ra_c = -ra * n_ba
-                                    rb_c = am_r[b] * n_ba
+                                    alpha_c = ra / rsum
+                                    la_c = alpha_c * dist
+                                    lb_c = (1.0 - alpha_c) * dist
+                                    ra_c = -la_c * n_ba
+                                    rb_c = lb_c * n_ba
                                     v_rel = (am_v[a] + am_w[a].cross(ra_c)) - (am_v[b] + am_w[b].cross(rb_c))
                                     v_n = v_rel.dot(n_ba)  # < 0 approaching
                                     f_el = (4.0 / 3.0) * e_star_aa * ti.sqrt(r_star * delta * delta * delta)
@@ -1370,14 +2229,14 @@ def run_am_3way_benchmark(
                                         v_t = v_rel - v_n * n_ba
                                         vt_norm = v_t.norm()
                                         if vt_norm > 1e-12:
-                                            m_eff_t = 1.0 / (am_inv_m[a] + am_inv_m[b] + ra * ra * am_inv_I[a] + am_r[b] ** 2 * am_inv_I[b])
+                                            m_eff_t = 1.0 / (am_inv_m[a] + am_inv_m[b] + la_c * la_c * am_inv_I[a] + lb_c * lb_c * am_inv_I[b])
                                             f_t_mag = ti.min(mu_aa_c * f_n, m_eff_t * vt_norm / dt)
                                             f_t = -(f_t_mag / vt_norm) * v_t
                                             f_vec += f_t
                                             t_tot += ra_c.cross(f_t)
                                     f_tot += f_vec
-                        # AM-Floor (z = dx)
-                        pen_bot = (dx + ra) - am_x[a][2]
+                        # AM-Floor (z = z_floor_box)
+                        pen_bot = (z_floor_box + ra) - am_x[a][2]
                         if pen_bot > 0.0:
                             v_n_b = am_v[a][2]
                             f_el_b = (4.0 / 3.0) * e_star_aw * ti.sqrt(ra * pen_bot * pen_bot * pen_bot)
@@ -1417,7 +2276,7 @@ def run_am_3way_benchmark(
             if m > m_cut_grid:
                 gv = grid_v[f, i, j, k]
                 z_node = ti.cast(k, ti.f32) * dx
-                if z_node <= dx and gv[2] < 0.0:
+                if z_node <= z_floor_box and gv[2] < 0.0:
                     imp_b = -m * gv[2]
                     if ti.static(is_full_mpm):
                         if f < k_am:
@@ -1485,6 +2344,8 @@ def run_am_3way_benchmark(
         frame_ptop_am_sum[None] += pt_am
         frame_pbot_se_sum[None] += pb_se
         frame_pbot_am_sum[None] += pb_am
+        if pt_tot > frame_ptop_max_sub[None]:
+            frame_ptop_max_sub[None] = pt_tot
         if is_unload == 0:
             if pt_tot > max_ptop_sub[None]:
                 max_ptop_sub[None] = pt_tot
@@ -1505,41 +2366,20 @@ def run_am_3way_benchmark(
             w_box = np.zeros((n_am, 3), dtype=np.float64)
             am_x_pts = x_np[:n_pts_am]
             am_v_pts = v_np[:n_pts_am]
-            gids = gid_all[:n_pts_am]
+            gids = am_gid_pts
             mp_a = RHO_AM_REL * pvol_am
             ke_tr_tot = 0.0
             ke_rot_tot = 0.0
             ke_int_tot = 0.0
             for a in range(n_am):
                 m = (gids == a)
-                pa = am_x_pts[m]
-                va = am_v_pts[m]
-                n_pa = len(pa)
-                m_a = mp_a * float(n_pa)
-                ang_x = pa[:, 0] * (2.0 * math.pi)
-                ang_y = (pa[:, 1] / ly_box) * (2.0 * math.pi)
-                cx = (math.atan2(float(np.mean(np.sin(ang_x))), float(np.mean(np.cos(ang_x)))) % (2.0 * math.pi)) / (2.0 * math.pi)
-                cy = (math.atan2(float(np.mean(np.sin(ang_y))), float(np.mean(np.cos(ang_y)))) % (2.0 * math.pi)) / (2.0 * math.pi) * ly_box
-                cz = float(np.mean(pa[:, 2]))
-                c_box[a] = [cx, cy, cz]
-                v_cm = np.mean(va, axis=0)
-                v_box[a] = v_cm
-                dr = mic_delta_xy(pa - c_box[a], 1.0, ly_box)
-                dv = va - v_cm
-                # R1-06 fix: actual deformed 3x3 inertia tensor (NOT spherical 0.4*m*R^2)
-                L_rel = mp_a * np.sum(np.cross(dr, dv), axis=0)
-                r2_sum = float(np.sum(dr * dr))
-                I_mat = mp_a * (r2_sum * np.eye(3) - (dr.T @ dr))
-                try:
-                    w_a = np.linalg.solve(I_mat + 1e-18 * np.eye(3), L_rel)
-                except np.linalg.LinAlgError:
-                    w_a = np.zeros(3)
-                w_box[a] = w_a
-                v_rig_rel = np.cross(w_a[None, :], dr)
-                dv_int = dv - v_rig_rel
-                ke_tr_tot += 0.5 * m_a * float(np.dot(v_cm, v_cm))
-                ke_rot_tot += 0.5 * float(w_a @ (I_mat @ w_a))
-                ke_int_tot += 0.5 * mp_a * float(np.sum(dv_int * dv_int))
+                dec = decompose_periodic_rigid_ke_numpy(am_x_pts[m], am_v_pts[m], mp_a, ly_box, lx_box=1.0)
+                c_box[a] = dec["c_box"]
+                v_box[a] = dec["v_cm"]
+                w_box[a] = dec["w_a"]
+                ke_tr_tot += dec["ke_trans"]
+                ke_rot_tot += dec["ke_rot"]
+                ke_int_tot += dec["ke_int"]
             return c_box, v_box, w_box, se_pts, am_x_pts, dict(
                 ke_am_trans=ke_tr_tot, ke_am_rot=ke_rot_tot, ke_am_int=ke_int_tot
             )
@@ -1567,12 +2407,12 @@ def run_am_3way_benchmark(
     frame_ptop_am_sum[None] = 0.0
     frame_pbot_se_sum[None] = 0.0
     frame_pbot_am_sum[None] = 0.0
+    frame_ptop_max_sub[None] = 0.0
     substep_kernel(z_lid, 0.0, 2)
     ti.sync()
     mem_after_alloc = s3d.query_gpu_mem_mb()
 
     t_run = time.monotonic()
-    sub_n = max(1, int(substeps_per_frame))
     max_load_frames = max(1, int(math.ceil(max_load_steps / sub_n)))
     trace = []
     reached_target = False
@@ -1597,8 +2437,9 @@ def run_am_3way_benchmark(
         frame_ptop_am_sum[None] = 0.0
         frame_pbot_se_sum[None] = 0.0
         frame_pbot_am_sum[None] = 0.0
+        frame_ptop_max_sub[None] = 0.0
         for _ in range(sub_n):
-            z_lid = max(4.0 * dx, z_lid - v_wall * dt)
+            z_lid = max(z_floor_box + 3.0 * dx, z_lid - v_wall * dt)
             substep_kernel(z_lid, -v_wall, 0)
             steps_load_done += 1
         pt_se = float(frame_ptop_se_sum[None]) / sub_n
@@ -1611,7 +2452,7 @@ def run_am_3way_benchmark(
         f_am_b = pb_am / max(pb_fr, 1e-12)
         w_ext_load += pt_fr * box_area * (v_wall * dt * sub_n)
         max_ptop_frame = max(max_ptop_frame, pt_fr)
-        por_fr = 1.0 - solid_vol_box / (box_area * max(z_lid - dx, dx))
+        por_fr = 1.0 - solid_vol_box / (box_area * max(z_lid - z_floor_box, dx))
         ke_am_now = float(ke_am_step[None])
         ke_se_now = float(ke_se_step[None])
 
@@ -1631,7 +2472,7 @@ def run_am_3way_benchmark(
             rms_vam_over_vw_load_peak = max(rms_vam_over_vw_load_peak, rv_r)
             rms_wamr_over_vw_load_peak = max(rms_wamr_over_vw_load_peak, rw_r)
             trace.append(dict(
-                phase="load", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
+                phase="load", step=steps_load_done, z_lid_um=round((z_lid - z_floor_box) * lx_um, 4),
                 porosity=round(por_fr, 5), p_top_gpa=round(pt_fr, 5), p_bot_gpa=round(pb_fr, 5),
                 f_am_top=round(f_am_t, 4), f_am_bot=round(f_am_b, 4),
                 max_vam_over_vw=round(mv_r, 4), rms_vam_over_vw=round(rv_r, 4), rms_wamr_over_vw=round(rw_r, 4),
@@ -1652,7 +2493,7 @@ def run_am_3way_benchmark(
             ke_am_target = ke_am_now
             ke_se_target = ke_se_now
             trace.append(dict(
-                phase="load_target", step=steps_load_done, z_lid_um=round((z_lid - dx) * lx_um, 4),
+                phase="load_target", step=steps_load_done, z_lid_um=round((z_lid - z_floor_box) * lx_um, 4),
                 porosity=round(por_fr, 5), p_top_gpa=round(pt_fr, 5), p_bot_gpa=round(pb_fr, 5),
                 f_am_top=round(f_am_t, 4), f_am_bot=round(f_am_b, 4),
                 ke_am=round(ke_am_now, 8), ke_se=round(ke_se_now, 8),
@@ -1661,25 +2502,26 @@ def run_am_3way_benchmark(
 
     z_after_load = z_lid
 
-    # Hold phase (R1-06 fix: matched physical hold time hold_steps_eff across rigid vs full_mpm)
-    hold_frames = max(1, int(math.ceil(hold_steps_eff / sub_n)))
+    # Hold phase (R1-06 fix: exact final partial frame -> exact hold_steps_eff matching physical hold time!)
     steps_hold_done = 0
     p_top_hold = 0.0
     p_bot_hold = 0.0
     f_am_top_hold = 0.0
     if not aborted_nonfinite:
-        for _fr in range(1, hold_frames + 1):
+        while steps_hold_done < hold_steps_eff:
+            n_sub_h = min(sub_n, hold_steps_eff - steps_hold_done)
             frame_ptop_se_sum[None] = 0.0
             frame_ptop_am_sum[None] = 0.0
             frame_pbot_se_sum[None] = 0.0
             frame_pbot_am_sum[None] = 0.0
-            for _ in range(sub_n):
+            frame_ptop_max_sub[None] = 0.0
+            for _ in range(n_sub_h):
                 substep_kernel(z_lid, 0.0, 2)
                 steps_hold_done += 1
-            pt_se = float(frame_ptop_se_sum[None]) / sub_n
-            pt_am = float(frame_ptop_am_sum[None]) / sub_n
+            pt_se = float(frame_ptop_se_sum[None]) / float(n_sub_h)
+            pt_am = float(frame_ptop_am_sum[None]) / float(n_sub_h)
             p_top_hold = pt_se + pt_am
-            p_bot_hold = (float(frame_pbot_se_sum[None]) + float(frame_pbot_am_sum[None])) / sub_n
+            p_bot_hold = (float(frame_pbot_se_sum[None]) + float(frame_pbot_am_sum[None])) / float(n_sub_h)
             f_am_top_hold = pt_am / max(p_top_hold, 1e-12)
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
@@ -1687,130 +2529,176 @@ def run_am_3way_benchmark(
 
     ti.sync()
     am_c_load_box, am_v_load, am_w_load, se_pts_load, am_pts_load, ke_dec_load = extract_am_kinematics()
-    phi_def_load = compute_deformed_solid_vol_box() / (box_area * max(z_after_load - dx, dx))
+    phi_def_load = compute_deformed_solid_vol_box() / (box_area * max(z_after_load - z_floor_box, dx))
     am_c_load_um = am_c_load_box * float(lx_um)
-    am_c_load_um[:, 2] -= z_shift_box * float(lx_um)
+    am_c_load_um[:, 0] = (am_c_load_um[:, 0] - shift_xyz[0] * init_st["dx_um"]) % float(lx_um)
+    am_c_load_um[:, 1] = (am_c_load_um[:, 1] - shift_xyz[1] * init_st["dx_um"]) % float(ly_um)
+    am_c_load_um[:, 2] -= z_floor_box * float(lx_um)
     max_ov_load, mean_ov_load, n_am_cnt_load = compute_am_am_max_overlap_pct(am_c_load_um, am_r_um, lx_um, ly_um)
     vox_load = compute_voxel_metrics_and_tau2(
-        se_pts_load, am_c_load_box, am_r_box, nx, ny, dx, z_after_load, lx_um, ly_um,
+        se_pts_load, am_c_load_box, am_r_box, nx, ny, z_floor_box, z_after_load, lx_um, ly_um,
         downsample=int(voxel_downsample), am_pts_box=am_pts_load,
-        am_gids=(gid_all[:n_pts_am] if is_full_mpm else None),
+        am_gids=(am_gid_pts if is_full_mpm else None),
+        se_grain_ids_pts=se_gid_pts,
+        pvol_se_box=pvol_se,
+        pvol_am_box=(pvol_am if is_full_mpm else None),
         return_vox=bool(save_state_path),
     )
     vox_load_arr = vox_load.pop("_vox", None)
-    z_se_p995_load_um = float(np.percentile(se_pts_load[:, 2], 99.5) - dx) * lx_um if len(se_pts_load) > 0 else 0.0
+    vox_load_gid_arr = vox_load.pop("_vox_se_gid", None)
+    z_se_p995_load_um = float(np.percentile(se_pts_load[:, 2], 99.5) - z_floor_box) * lx_um if len(se_pts_load) > 0 else 0.0
     if is_full_mpm and am_pts_load is not None and len(am_pts_load) > 0:
-        z_am_top_load_um = float(np.percentile(am_pts_load[:, 2], 99.5) - dx) * lx_um
+        z_am_top_load_um = float(np.percentile(am_pts_load[:, 2], 99.5) - z_floor_box) * lx_um
     else:
-        z_am_top_load_um = float(np.max(am_c_load_box[:, 2] + am_r_box) - dx) * lx_um
+        z_am_top_load_um = float(np.max(am_c_load_box[:, 2] + am_r_box) - z_floor_box) * lx_um
     z_bed_load_um = max(z_se_p995_load_um, z_am_top_load_um)
 
-    # Unilateral U4/U8 Auto-Detach Unloading (R1-06: matched physical travel + v_plate_eff=0 at cap + recontact gate)
+    # Unilateral U4/U8 Auto-Detach Unloading (R1-05/R1-06: substep-max recontact + exact physical confirm/stab windows!)
     steps_unload_done = 0
     p_top_ul_end = 0.0
     p_bot_ul_end = 0.0
+    p_top_ul_max_sub_end = 0.0
     detached = False
+    detach_stabilization_complete = False
     recontact_after_detach = False
+    recontact_event_count = 0
+    max_recontact_substep_gpa = 0.0
     detach_step = None
+    extra_steps_rem = 0
     z_lid_cap = z_lid_init + 5.0 * dx
     if not aborted_nonfinite:
-        ul_frames_cap = max(1, int(math.ceil(max_unload_steps_eff / sub_n)))
-        consec_zero = 0
-        extra_rem = 0
-        for fr in range(1, ul_frames_cap + 1):
+        consec_zero_steps = 0
+        fr = 0
+        while steps_unload_done < max_unload_steps_eff:
+            fr += 1
+            rem_budget = max_unload_steps_eff - steps_unload_done
+            if not detached:
+                need = max(1, detach_confirm_steps_target - consec_zero_steps)
+                n_sub_u = min(sub_n, rem_budget, need) if consec_zero_steps > 0 and need < sub_n else min(sub_n, rem_budget)
+            else:
+                n_sub_u = min(sub_n, rem_budget, max(1, extra_steps_rem))
             frame_ptop_se_sum[None] = 0.0
             frame_ptop_am_sum[None] = 0.0
             frame_pbot_se_sum[None] = 0.0
             frame_pbot_am_sum[None] = 0.0
-            for _ in range(sub_n):
+            frame_ptop_max_sub[None] = 0.0
+            for _ in range(n_sub_u):
                 z_next = min(z_lid_cap, z_lid + v_wall * dt)
                 v_plate_eff = (z_next - z_lid) / dt
                 z_lid = z_next
                 substep_kernel(z_lid, v_plate_eff, 1)
                 steps_unload_done += 1
-            p_top_ul_end = (float(frame_ptop_se_sum[None]) + float(frame_ptop_am_sum[None])) / sub_n
-            p_bot_ul_end = (float(frame_pbot_se_sum[None]) + float(frame_pbot_am_sum[None])) / sub_n
+            p_top_ul_end = (float(frame_ptop_se_sum[None]) + float(frame_ptop_am_sum[None])) / float(n_sub_u)
+            p_bot_ul_end = (float(frame_pbot_se_sum[None]) + float(frame_pbot_am_sum[None])) / float(n_sub_u)
+            p_top_ul_max_sub_end = float(frame_ptop_max_sub[None])
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
                 break
-            just_det = False
-            if not detached:
-                consec_zero, detached = s3d.update_detach_counter(
-                    p_top_ul_end, consec_zero, threshold_gpa=detach_threshold_gpa, req_frames=detach_frames
-                )
-                if detached:
-                    detach_step = steps_unload_done
-                    extra_rem = max(1, int(math.ceil(detach_extra_steps_eff / sub_n)))
-                    just_det = True
-            else:
-                if p_top_ul_end > float(detach_threshold_gpa):
-                    recontact_after_detach = True
-                    detached = False
-                    consec_zero = 0
-                    extra_rem = 0
-                else:
-                    extra_rem -= 1
-            if fr == 1 or fr % int(trace_every_frames) == 0 or just_det or (detached and extra_rem <= 0) or fr == ul_frames_cap:
+            st_u = s3d.advance_unload_detach_state(
+                p_top_ul_end,
+                p_top_ul_max_sub_end,
+                consec_zero_steps,
+                detached,
+                extra_steps_rem,
+                recontact_after_detach,
+                recontact_event_count,
+                max_recontact_substep_gpa,
+                threshold_gpa=detach_threshold_gpa,
+                steps_unload_done=steps_unload_done,
+                detach_step=detach_step,
+                step_inc=n_sub_u,
+                req_units=detach_confirm_steps_target,
+                extra_units=detach_extra_steps_target,
+            )
+            consec_zero_steps = st_u["consec_zero"]
+            detached = st_u["detached"]
+            extra_steps_rem = st_u["extra_rem"]
+            just_det = st_u["just_detached"]
+            detach_step = st_u["detach_step"]
+            recontact_after_detach = st_u["recontact_after_detach"]
+            recontact_event_count = st_u["recontact_event_count"]
+            max_recontact_substep_gpa = st_u["max_recontact_substep_gpa"]
+            detach_stabilization_complete = st_u["stabilization_complete"]
+            if fr == 1 or fr % int(trace_every_frames) == 0 or just_det or detach_stabilization_complete or steps_unload_done >= max_unload_steps_eff:
                 trace.append(dict(
                     phase="unload_detach" if just_det else "unload",
                     step=steps_load_done + steps_hold_done + steps_unload_done,
                     t_phys=round((steps_load_done + steps_hold_done + steps_unload_done) * dt, 6),
-                    z_lid_um=round((z_lid - dx) * lx_um, 4),
-                    p_top_gpa=round(p_top_ul_end, 5), p_bot_gpa=round(p_bot_ul_end, 5),
+                    z_lid_um=round((z_lid - z_floor_box) * lx_um, 4),
+                    p_top_gpa=round(p_top_ul_end, 5),
+                    p_top_max_sub_gpa=round(p_top_ul_max_sub_end, 5),
+                    p_bot_gpa=round(p_bot_ul_end, 5),
                     ke_am=round(float(ke_am_step[None]), 8), ke_se=round(float(ke_se_step[None]), 8),
                 ))
-            if detached and extra_rem <= 0:
+            if detach_stabilization_complete:
                 break
+        # R1-05 fail-closed: budget exhaustion before stabilization window finishes is NOT detached!
+        if not detach_stabilization_complete:
+            detached = False
 
     ti.sync()
     ke_am_ul_end = float(ke_am_step[None])
     ke_se_ul_end = float(ke_se_step[None])
     am_c_ul_box, am_v_ul, am_w_ul, se_pts_ul, am_pts_ul, ke_dec_ul = extract_am_kinematics()
     am_c_ul_um = am_c_ul_box * float(lx_um)
-    am_c_ul_um[:, 2] -= z_shift_box * float(lx_um)
+    am_c_ul_um[:, 0] = (am_c_ul_um[:, 0] - shift_xyz[0] * init_st["dx_um"]) % float(lx_um)
+    am_c_ul_um[:, 1] = (am_c_ul_um[:, 1] - shift_xyz[1] * init_st["dx_um"]) % float(ly_um)
+    am_c_ul_um[:, 2] -= z_floor_box * float(lx_um)
     max_ov_ul, mean_ov_ul, n_am_cnt_ul = compute_am_am_max_overlap_pct(am_c_ul_um, am_r_um, lx_um, ly_um)
-    z_se_p995_ul_um = float(np.percentile(se_pts_ul[:, 2], 99.5) - dx) * lx_um if len(se_pts_ul) > 0 else 0.0
+    z_se_p995_ul_um = float(np.percentile(se_pts_ul[:, 2], 99.5) - z_floor_box) * lx_um if len(se_pts_ul) > 0 else 0.0
     if is_full_mpm and am_pts_ul is not None and len(am_pts_ul) > 0:
-        z_am_top_ul_um = float(np.percentile(am_pts_ul[:, 2], 99.5) - dx) * lx_um
+        z_am_top_ul_um = float(np.percentile(am_pts_ul[:, 2], 99.5) - z_floor_box) * lx_um
     else:
-        z_am_top_ul_um = float(np.max(am_c_ul_box[:, 2] + am_r_box) - dx) * lx_um
+        z_am_top_ul_um = float(np.max(am_c_ul_box[:, 2] + am_r_box) - z_floor_box) * lx_um
     z_bed_ul_um = max(z_se_p995_ul_um, z_am_top_ul_um)
     por_ul_bed = 1.0 - solid_vol_box / (box_area * max(z_bed_ul_um / lx_um, dx))
     phi_def_ul = compute_deformed_solid_vol_box() / (box_area * max(z_bed_ul_um / lx_um, dx))
     spr_pct = ((z_bed_ul_um - z_bed_load_um) / max(z_bed_load_um, 1e-6)) * 100.0
     vox_ul = compute_voxel_metrics_and_tau2(
-        se_pts_ul, am_c_ul_box, am_r_box, nx, ny, dx, dx + z_bed_ul_um / lx_um, lx_um, ly_um,
+        se_pts_ul, am_c_ul_box, am_r_box, nx, ny, z_floor_box, z_floor_box + z_bed_ul_um / lx_um, lx_um, ly_um,
         downsample=int(voxel_downsample), am_pts_box=am_pts_ul,
-        am_gids=(gid_all[:n_pts_am] if is_full_mpm else None),
+        am_gids=(am_gid_pts if is_full_mpm else None),
+        se_grain_ids_pts=se_gid_pts,
+        pvol_se_box=pvol_se,
+        pvol_am_box=(pvol_am if is_full_mpm else None),
         return_vox=bool(save_state_path),
     )
     vox_ul_arr = vox_ul.pop("_vox", None)
+    vox_ul_gid_arr = vox_ul.pop("_vox_se_gid", None)
 
     if save_state_path:
-        sp = Path(save_state_path)
-        sp.parent.mkdir(parents=True, exist_ok=True)
-        npz_payload = dict(
-            se_pts_load=se_pts_load.astype(np.float32),
-            se_pts_ul=se_pts_ul.astype(np.float32),
-            am_centers_load_box=am_c_load_box.astype(np.float32),
-            am_centers_ul_box=am_c_ul_box.astype(np.float32),
-            am_radii_box=am_r_box.astype(np.float32),
-            z_after_load=np.array([z_after_load], dtype=np.float32),
-            z_bed_ul_um=np.array([z_bed_ul_um], dtype=np.float32),
-            dx=np.array([dx], dtype=np.float32),
+        save_benchmark_state_npz(
+            save_state_path,
+            se_pts_load=se_pts_load,
+            se_pts_ul=se_pts_ul,
+            se_gids=se_gid_pts,
+            se_fids=se_fids_local,
+            am_centers_load_box=am_c_load_box,
+            am_centers_ul_box=am_c_ul_box,
+            am_radii_box=am_r_box,
+            z_floor_box=z_floor_box,
+            z_after_load=z_after_load,
+            z_bed_ul_um=z_bed_ul_um,
+            dx=dx,
+            lx_um=lx_um,
+            ly_um=ly_um,
+            lz_um=lz_um,
+            nx=nx,
+            ny=ny,
+            pvol_se_box=pvol_se,
+            pvol_am_box=(pvol_am if is_full_mpm else 0.0),
+            am_pts_load=am_pts_load,
+            am_pts_ul=am_pts_ul,
+            am_gids=(am_gid_pts if is_full_mpm else None),
+            sid_vox_load=vox_load_arr,
+            sid_vox_ul=vox_ul_arr,
+            vox_se_gid_load=vox_load_gid_arr,
+            vox_se_gid_ul=vox_ul_gid_arr,
+            grid_origin_shift_dx=shift_xyz,
+            pack_sha256=pack["pack_sha256"],
+            seed=seed,
+            am_model=am_model,
         )
-        if am_pts_load is not None:
-            npz_payload["am_pts_load"] = am_pts_load.astype(np.float32)
-            npz_payload["am_pts_ul"] = am_pts_ul.astype(np.float32)
-            npz_payload["am_gids"] = gid_all[:n_pts_am].astype(np.int32)
-            npz_payload["se_gids"] = gid_all[n_pts_am:].astype(np.int32)
-        else:
-            npz_payload["se_gids"] = gid_all.astype(np.int32)
-        if vox_load_arr is not None:
-            npz_payload["sid_vox_load"] = vox_load_arr
-        if vox_ul_arr is not None:
-            npz_payload["sid_vox_ul"] = vox_ul_arr
-        np.savez_compressed(sp, **npz_payload)
 
     # AM displacement from initial packing (periodic MIC)
     disp_load_um = mic_delta_xy(am_c_load_um - am_c_um, lx_um, ly_um)
@@ -1834,6 +2722,8 @@ def run_am_3way_benchmark(
         min_p_top_unload_gpa=min_ptop_ul,
         require_detach=True,
         detached=detached,
+        stabilization_complete=detach_stabilization_complete,
+        recontact_after_detach=recontact_after_detach,
     )
 
     return dict(
@@ -1844,6 +2734,7 @@ def run_am_3way_benchmark(
         name=name,
         am_model=am_model,
         arch=arch,
+        seed=int(seed),
         box_um=[lx_um, ly_um, lz_um],
         d_am_um=d_am_um,
         d_se_um=d_se_um,
@@ -1851,8 +2742,13 @@ def run_am_3way_benchmark(
         n_am=n_am,
         n_se=n_se,
         pack_sha256=pack["pack_sha256"],
+        cells_per_d_se=int(cells_per_d_se),
         grid=[nx, ny, nz],
         dx_um=round(float(lx_um) / float(nx), 5),
+        grid_origin_shift_dx=shift_xyz,
+        z_floor_box=round(z_floor_box, 6),
+        z_floor_um=round(z_floor_box * float(lx_um), 5),
+        h_bed_init_um=init_st["h_bed_init_um"],
         n_fields=n_fields,
         k_am=k_am,
         k_se=k_se,
@@ -1864,6 +2760,7 @@ def run_am_3way_benchmark(
         sigma_y_se_gpa=sigma_y_se_gpa,
         e_am_gpa=e_am_gpa,
         nu_am=nu_am,
+        target_gpa=float(target_gpa),
         rho_am_rel=round(RHO_AM_REL, 5),
         mu_se_se=mu_se_c,
         mu_am_se=mu_as_c,
@@ -1880,8 +2777,15 @@ def run_am_3way_benchmark(
         steps_hold=steps_hold_done,
         steps_unload=steps_unload_done,
         t_load_phys=round(steps_load_done * dt, 6),
+        t_hold_phys_target=round(hold_time_phys_target, 6),
         t_hold_phys=round(steps_hold_done * dt, 6),
         t_unload_phys=round(steps_unload_done * dt, 6),
+        t_detach_confirm_phys_target=round(detach_confirm_phys_target, 6),
+        t_detach_confirm_phys_actual=round(detach_confirm_steps_target * dt, 6),
+        t_detach_stab_phys_target=round(detach_stab_phys_target, 6),
+        t_detach_stab_phys_actual=round(detach_extra_steps_target * dt, 6),
+        detach_confirm_steps_target=int(detach_confirm_steps_target),
+        detach_extra_steps_target=int(detach_extra_steps_target),
         reached_target=reached_target,
         porosity_init_lid=round(por0, 5),
         porosity_at_target=round(por_at_target, 5),
@@ -1902,9 +2806,14 @@ def run_am_3way_benchmark(
         phi_deformed_j_unload=round(phi_def_ul, 5),
         springback_pct=round(spr_pct, 3),
         detached=detached,
+        detach_stabilization_complete=detach_stabilization_complete,
+        detach_extra_steps_remaining=int(extra_steps_rem),
         recontact_after_detach=recontact_after_detach,
+        recontact_event_count=int(recontact_event_count),
+        max_recontact_substep_gpa=round(float(max_recontact_substep_gpa), 6),
         detach_step=detach_step,
         p_top_unload_end_gpa=round(p_top_ul_end, 6),
+        p_top_unload_end_max_sub_gpa=round(p_top_ul_max_sub_end, 6),
         p_bot_unload_end_gpa=round(p_bot_ul_end, 6),
         min_p_top_unload_gpa=round(min_ptop_ul, 6),
         u4_neg_top_steps=u4_neg,
@@ -1976,11 +2885,30 @@ def main(argv=None):
     run.add_argument("--max-unload-steps", type=int, default=16000)
     run.add_argument("--voxel-downsample", type=int, default=1)
     run.add_argument("--save-state", type=Path, default=None)
+    run.add_argument(
+        "--grid-origin-shift", type=float, nargs="+", default=[0.0],
+        help="Grid origin shift in dx units: 1 value (applied to x,y,z) or 3 values (sx sy sz), e.g. --grid-origin-shift 0.5",
+    )
     run.add_argument("--seed", type=int, default=101)
     run.add_argument("--arch", default="cuda", choices=("cpu", "cuda"))
     run.add_argument("--gpu-mem", type=float, default=18.0)
     run.add_argument("--label", default=None)
     run.add_argument("--out", type=Path)
+
+    sel = sub.add_parser("SELECT_3WAY", help="Evaluate fail-closed 3-way model-selection gate from 3 JSON receipts (R1-06)")
+    sel.add_argument("--cand", type=Path, required=True, help="Candidate model receipt JSON (hard_rigid or hertz_rigid)")
+    sel.add_argument("--oracle", type=Path, required=True, help="Oracle full_mpm receipt JSON")
+    sel.add_argument("--cand-vhalf", type=Path, required=True, help="Candidate half-speed receipt JSON")
+    sel.add_argument("--out", type=Path, default=None)
+
+    anz = sub.add_parser("ANALYZE_STATE", help="Reload saved state NPZ and recompute common-operator contact & GB transport (R1-01/R1-03)")
+    anz.add_argument("--state-npz", type=Path, required=True)
+    anz.add_argument("--state", default="load", choices=("load", "unload"))
+    anz.add_argument("--r-gb", type=float, default=0.0)
+    anz.add_argument("--r-asr", type=float, default=None, help="Physical GB area-specific resistance [Ohm*m^2]")
+    anz.add_argument("--sigma-bulk", type=float, default=None, help="Bulk SE ionic conductivity [S/m] for --r-asr")
+    anz.add_argument("--downsample", type=int, default=1)
+    anz.add_argument("--out", type=Path, default=None)
 
     args = p.parse_args(argv)
     if args.cmd == "U10_UNIT":
@@ -1992,6 +2920,7 @@ def main(argv=None):
         print(txt)
         return 0 if res["status"] == "U10_AM_3WAY_PASS" else 1
     if args.cmd == "RUN_3WAY":
+        shift_dx = parse_grid_origin_shift_dx(args.grid_origin_shift)
         res = run_am_3way_benchmark(
             name=args.name, am_model=args.am_model, lx_um=args.lx, ly_um=args.ly, lz_um=args.lz,
             d_am_um=args.d_am, d_se_um=args.d_se, am_wt_frac=args.am_wt, n_am_target=args.n_am,
@@ -2000,8 +2929,8 @@ def main(argv=None):
             hertz_e_rest=args.hertz_e, beta_pos=args.beta_pos, damp_load_dev=args.damp_load_dev,
             damp_unload=args.damp_unload, max_load_steps=args.max_load_steps, hold_steps=args.hold_steps,
             max_unload_steps=args.max_unload_steps, voxel_downsample=args.voxel_downsample,
-            save_state_path=args.save_state, seed=args.seed, arch=args.arch,
-            gpu_mem_gb=args.gpu_mem, label=args.label,
+            save_state_path=args.save_state, grid_origin_shift_dx=shift_dx, seed=args.seed,
+            arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
@@ -2011,6 +2940,49 @@ def main(argv=None):
         summary["n_trace_points"] = len(res["trace"])
         print(json.dumps(summary, indent=2))
         return 0 if res["verdict"]["u4_real_load_verified"] else 1
+    if args.cmd == "SELECT_3WAY":
+        cand_d = json.loads(args.cand.read_text(encoding="utf-8"))
+        orac_d = json.loads(args.oracle.read_text(encoding="utf-8"))
+        vhalf_d = json.loads(args.cand_vhalf.read_text(encoding="utf-8"))
+        v_res = evaluate_3way_selection_verdict(cand_d, orac_d, vhalf_d)
+        payload = dict(
+            label=LABEL_DEFAULT,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
+            cand_name=cand_d.get("name"),
+            oracle_name=orac_d.get("name"),
+            cand_vhalf_name=vhalf_d.get("name"),
+            selection_verdict=v_res,
+        )
+        txt = json.dumps(payload, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0 if v_res["model_selection_go"] else 1
+    if args.cmd == "ANALYZE_STATE":
+        res = analyze_saved_state_npz(
+            args.state_npz,
+            state=args.state,
+            r_gb=args.r_gb,
+            r_asr_ohm_m2=args.r_asr,
+            sigma_bulk_s_m=args.sigma_bulk,
+            downsample=args.downsample,
+        )
+        payload = dict(
+            label=LABEL_DEFAULT,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
+            analysis=res,
+        )
+        txt = json.dumps(payload, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0 if res["fv_converged"] else 1
     return 2
 
 

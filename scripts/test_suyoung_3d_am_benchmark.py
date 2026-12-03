@@ -2,9 +2,11 @@
 
 DEVELOPMENT_DATA_ONLY. Runs in < 3 seconds locally.
 """
+import json
 import math
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -312,20 +314,430 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         ke1 = 0.5 * 1.0 * float(np.dot(vn1, vn1)) + 0.5 * 50.0 * float(np.dot(va1, va1)) + 0.5 * 20.0 * float(np.dot(wa1, wa1))
         self.assertLess(ke1, ke0)
 
-        # Pairwise 3-way selection gate fails closed if oracle lacks deformed AM voxelization or gaps exceed threshold
-        base_ok = dict(
-            verdict=dict(u4_real_load_verified=True), recontact_after_detach=False,
+        # Pairwise 3-way selection gate fails closed on EVERY Codex R1-06 negative counterexample!
+        def _make_valid_receipt(am_model="hard_rigid", platen_mach=0.01, phi=0.680, fam=0.770, areal=0.100, tau2=1.80, t_hold=0.0020):
+            return dict(
+                name=f"arm_{am_model}_{platen_mach}",
+                am_model=am_model,
+                pack_sha256="a" * 64,
+                seed=101,
+                box_um=[20.0, 20.0, 18.0],
+                cells_per_d_se=6,
+                grid_origin_shift_dx=[0.0, 0.0, 0.0],
+                mu_se_se=0.0,
+                mu_am_se=0.0,
+                mu_am_am=0.25,
+                target_gpa=0.30,
+                platen_mach=platen_mach,
+                t_hold_phys=t_hold,
+                nonfinite_count=0,
+                detached=True,
+                detach_stabilization_complete=True,
+                recontact_after_detach=False,
+                ke_am_over_wext_target=0.0005,
+                ke_se_over_wext_target=0.0004,
+                phi_at_target=phi,
+                f_am_top_at_target=fam,
+                verdict=dict(u4_real_load_verified=True),
+                voxel_load=dict(
+                    fv_converged=True,
+                    se_percolating=True,
+                    downsample_used=1,
+                    contact_operator=bm.COMMON_CONTACT_OPERATOR_ID,
+                    se_grain_ids_valid=True,
+                    am_vox_source=("deformed_mpm_points" if am_model == "full_mpm" else "common_subcell_rigid_spheres"),
+                    a_real_over_a_am=areal,
+                    tau2_bulk_fv=tau2,
+                ),
+            )
+
+        oracle_ok = _make_valid_receipt("full_mpm", 0.01, phi=0.680, fam=0.770, areal=0.100, tau2=1.80, t_hold=0.002000)
+        cand_ok = _make_valid_receipt("hard_rigid", 0.01, phi=0.685, fam=0.790, areal=0.115, tau2=1.84, t_hold=0.002001)
+        vhalf_ok = _make_valid_receipt("hard_rigid", 0.005, phi=0.682, fam=0.785, areal=0.112, tau2=1.82, t_hold=0.002001)
+        self.assertTrue(bm.evaluate_3way_selection_verdict(cand_ok, oracle_ok, vhalf_ok)["model_selection_go"])
+
+        # 1) Missing cand_vhalf -> MUST reject
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_ok, oracle_ok, None)["model_selection_go"])
+        # 2) NaN observable -> MUST reject (never slip past NaN >= 0.01 == False!)
+        cand_nan = json.loads(json.dumps(cand_ok))
+        cand_nan["phi_at_target"] = float("nan")
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_nan, oracle_ok, vhalf_ok)["model_selection_go"])
+        # 3) Missing a_real_over_a_am on both -> MUST reject (never default to 0.0!)
+        cand_no_ar = json.loads(json.dumps(cand_ok)); cand_no_ar["voxel_load"].pop("a_real_over_a_am")
+        orac_no_ar = json.loads(json.dumps(oracle_ok)); orac_no_ar["voxel_load"].pop("a_real_over_a_am")
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_no_ar, orac_no_ar, vhalf_ok)["model_selection_go"])
+        # 4) Different packing hash -> MUST reject
+        cand_diff_pack = json.loads(json.dumps(cand_ok)); cand_diff_pack["pack_sha256"] = "b" * 64
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_diff_pack, oracle_ok, vhalf_ok)["model_selection_go"])
+        # 5) Exact boundary equality (d_phi == 0.01, strict '<' per preregistration R1-10) -> MUST reject
+        cand_eq = json.loads(json.dumps(cand_ok)); cand_eq["phi_at_target"] = 0.690
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_eq, oracle_ok, vhalf_ok)["model_selection_go"])
+        # 6) Hold time mismatch > 0.5% -> MUST reject
+        cand_th = json.loads(json.dumps(cand_ok)); cand_th["t_hold_phys"] = 0.002026
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_th, oracle_ok, vhalf_ok)["model_selection_go"])
+        # 7) Incomplete detach stabilization / ds=2 / invalid SE gids / oracle non-deformed -> ALL reject
+        cand_incomp = json.loads(json.dumps(cand_ok)); cand_incomp["detach_stabilization_complete"] = False
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_incomp, oracle_ok, vhalf_ok)["model_selection_go"])
+        cand_ds2 = json.loads(json.dumps(cand_ok)); cand_ds2["voxel_load"]["downsample_used"] = 2
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_ds2, oracle_ok, vhalf_ok)["model_selection_go"])
+        cand_badgid = json.loads(json.dumps(cand_ok)); cand_badgid["voxel_load"]["se_grain_ids_valid"] = False
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_badgid, oracle_ok, vhalf_ok)["model_selection_go"])
+        bad_oracle = json.loads(json.dumps(oracle_ok)); bad_oracle["voxel_load"]["am_vox_source"] = "common_subcell_rigid_spheres"
+        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_ok, bad_oracle, vhalf_ok)["model_selection_go"])
+
+        # 8) Real CLI SELECT_3WAY end-to-end test (rc=0 on valid triplet, rc=1 on invalid triplet)
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            (tp / "cand.json").write_text(json.dumps(cand_ok), encoding="utf-8")
+            (tp / "oracle.json").write_text(json.dumps(oracle_ok), encoding="utf-8")
+            (tp / "vhalf.json").write_text(json.dumps(vhalf_ok), encoding="utf-8")
+            (tp / "bad_cand.json").write_text(json.dumps(cand_diff_pack), encoding="utf-8")
+            rc_ok = bm.main(["SELECT_3WAY", "--cand", str(tp / "cand.json"), "--oracle", str(tp / "oracle.json"),
+                             "--cand-vhalf", str(tp / "vhalf.json"), "--out", str(tp / "v_ok.json")])
+            self.assertEqual(rc_ok, 0)
+            v_out = json.loads((tp / "v_ok.json").read_text(encoding="utf-8"))
+            self.assertTrue(v_out["selection_verdict"]["model_selection_go"])
+            self.assertFalse(v_out["physics_result"])
+            rc_bad = bm.main(["SELECT_3WAY", "--cand", str(tp / "bad_cand.json"), "--oracle", str(tp / "oracle.json"),
+                              "--cand-vhalf", str(tp / "vhalf.json"), "--out", str(tp / "v_bad.json")])
+            self.assertEqual(rc_bad, 1)
+
+    def test_r1_01_gap_zero_false_contact_rigid_vs_full_and_subvoxel_separation(self):
+        # Codex R1-01 exact P0 counterexample: R=3.0 um sphere + 0.25 um (1.5 dx) empty gap + SE shell in 8 um box @ 6c
+        lx_um = 8.0
+        for cells, shift_dx in ((6, 0.0), (6, 0.5), (8, 0.0)):
+            nx = int(round(lx_um * cells))
+            dx = 1.0 / nx
+            h_sub = dx * 0.5
+            g_fine = (np.arange(nx * 2) + 0.5) * h_sub
+            ax, ay, az = np.meshgrid(g_fine, g_fine, g_fine, indexing="ij")
+            cand = np.column_stack([ax.ravel(), ay.ravel(), az.ravel()])
+            center = np.array([0.5 + shift_dx * dx, 0.5 + shift_dx * dx, 0.5 + shift_dx * dx])
+            r_sph_um = 3.0
+            r_se_in_um = 3.25  # exact 0.25 um gap (= 1.5 dx at 6c, 2.0 dx at 8c)
+            d_um = (cand - center) * lx_um
+            dist_um = np.linalg.norm(d_um, axis=1)
+            am_pts = cand[dist_um <= r_sph_um]
+            se_pts = cand[dist_um >= r_se_in_um]
+            se_gids = np.zeros(len(se_pts), dtype=np.int32)
+            am_gids = np.zeros(len(am_pts), dtype=np.int32)
+
+            res_rigid = bm.compute_voxel_metrics_and_tau2(
+                se_pts, np.array([center]), np.array([r_sph_um / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um,
+                downsample=1, am_pts_box=None, se_grain_ids_pts=se_gids,
+            )
+            res_full = bm.compute_voxel_metrics_and_tau2(
+                se_pts, np.array([center]), np.array([r_sph_um / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um,
+                downsample=1, am_pts_box=am_pts, am_gids=am_gids, se_grain_ids_pts=se_gids,
+            )
+            # BOTH rigid and full MUST report exact 0.00000 contact across the 0.25 um empty gap!
+            self.assertEqual(res_rigid["a_real_over_a_am"], 0.0)
+            self.assertEqual(res_full["a_real_over_a_am"], 0.0)
+            self.assertEqual(res_rigid["a_real_voxel_adj_over_a_am"], 0.0)
+            self.assertEqual(res_full["a_real_voxel_adj_over_a_am"], 0.0)
+            # Identical geometry -> ZERO model bias in eps_voxel, contact, and tau2!
+            self.assertEqual(res_rigid["eps_voxel"], res_full["eps_voxel"])
+            self.assertEqual(res_rigid["tau2_bulk_fv"], res_full["tau2_bulk_fv"])
+
+        # Sub-voxel gap (0.65 dx at 6c = 0.1083 um): physical dx/2 contact MUST still be 0.00000!
+        nx = 48
+        dx = 1.0 / nx
+        g_fine = (np.arange(nx * 2) + 0.5) * (dx * 0.5)
+        ax, ay, az = np.meshgrid(g_fine, g_fine, g_fine, indexing="ij")
+        cand = np.column_stack([ax.ravel(), ay.ravel(), az.ravel()])
+        center = np.array([0.5, 0.5, 0.5])
+        dist_um = np.linalg.norm((cand - center) * lx_um, axis=1)
+        am_pts = cand[dist_um <= 3.0]
+        se_subgap = cand[dist_um >= 3.0 + 0.65 * (lx_um / nx)]
+        r_sub_rig = bm.compute_voxel_metrics_and_tau2(
+            se_subgap, np.array([center]), np.array([3.0 / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um, downsample=1
+        )
+        r_sub_ful = bm.compute_voxel_metrics_and_tau2(
+            se_subgap, np.array([center]), np.array([3.0 / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um, downsample=1,
+            am_pts_box=am_pts, am_gids=np.zeros(len(am_pts), dtype=np.int32),
+        )
+        self.assertEqual(r_sub_rig["a_real_physical_over_a_am"], 0.0)
+        self.assertEqual(r_sub_ful["a_real_physical_over_a_am"], 0.0)
+        self.assertEqual(r_sub_rig["a_real_over_a_am"], r_sub_ful["a_real_over_a_am"])
+
+        # True contact positive control (R=3.0 um sphere directly touching SE shell r >= 3.0 um):
+        # Rigid and full MUST agree identically (model diff == 0.0 < 0.03) and report ~1.0 contact!
+        se_touch = cand[dist_um > 3.0]
+        r_t_rig = bm.compute_voxel_metrics_and_tau2(
+            se_touch, np.array([center]), np.array([3.0 / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um, downsample=1
+        )
+        r_t_ful = bm.compute_voxel_metrics_and_tau2(
+            se_touch, np.array([center]), np.array([3.0 / lx_um]), nx, nx, 0.0, 1.0, lx_um, lx_um, downsample=1,
+            am_pts_box=am_pts, am_gids=np.zeros(len(am_pts), dtype=np.int32),
+        )
+        self.assertAlmostEqual(r_t_rig["a_real_over_a_am"], 1.0, places=5)
+        self.assertEqual(r_t_rig["a_real_over_a_am"], r_t_ful["a_real_over_a_am"])
+
+    def test_r1_02_apic_momentum_grad_opposite_vel_duplicates_and_permutations(self):
+        # Codex R1-02 counterexample: opposite velocities +v vs -v on identical positions/IDs MUST flip momentum!
+        r_um = 0.5
+        d_off = 1.01 * math.sqrt(2.0) * r_um
+        lx_um = 4.0
+        centers = np.array([
+            [2.0 + d_off, 2.0, 2.0], [2.0 - d_off, 2.0, 2.0],
+            [2.0, 2.0 + d_off, 2.0], [2.0, 2.0 - d_off, 2.0],
+            [2.0, 2.0, 2.0 + d_off], [2.0, 2.0, 2.0 - d_off],
+        ], dtype=np.float64)
+        radii = np.full(6, r_um, dtype=np.float64)
+        nx = 24  # 6c
+        pts, pvol, gids, _ = s3d.seed_3d_spheres_points(
+            centers, radii, lx_um, lx_um, lx_um, cells_per_d=6, ppc_axis=2,
+            colors=np.arange(6, dtype=np.int32), z_floor_pad_dx=0.0,
+        )
+        v_pos = np.tile(np.array([[+1.0, 0.0, 0.0]]), (len(pts), 1))
+        v_neg = -v_pos
+        ex_pos = r1v.p2g_exact_sorted_apic_numpy(pts, pvol, gids, nx, nx, nx, vels=v_pos)
+        ex_neg = r1v.p2g_exact_sorted_apic_numpy(pts, pvol, gids, nx, nx, nx, vels=v_neg)
+        sp_pos = r1v.p2g_4slot_with_spill_numpy(pts, pvol, gids, nx, nx, nx, n_slots=4, drop_overflow=False, vels=v_pos)
+        sp_neg = r1v.p2g_4slot_with_spill_numpy(pts, pvol, gids, nx, nx, nx, n_slots=4, drop_overflow=False, vels=v_neg)
+        mid = nx // 2
+        for g in range(6):
+            key = (mid, mid, mid, g)
+            self.assertGreater(ex_pos["mass_map"][key], 0.0)
+            self.assertAlmostEqual(ex_pos["momentum_map"][key][0], +ex_pos["mass_map"][key], places=14)
+            self.assertAlmostEqual(ex_neg["momentum_map"][key][0], -ex_pos["mass_map"][key], places=14)
+            np.testing.assert_allclose(sp_pos["momentum_map"][key], ex_pos["momentum_map"][key], atol=1e-14)
+            np.testing.assert_allclose(sp_neg["momentum_map"][key], ex_neg["momentum_map"][key], atol=1e-14)
+            np.testing.assert_allclose(sp_pos["grad_map"][key], ex_pos["grad_map"][key], atol=1e-12)
+
+        # Full APIC C_mats + random velocities + random input permutation + duplicate particle IDs
+        rng = np.random.default_rng(77)
+        vels = rng.normal(0.0, 1.5, size=(len(pts), 3))
+        c_mats = rng.normal(0.0, 0.3, size=(len(pts), 3, 3))
+        perm = rng.permutation(len(pts))
+        ex_ref = r1v.p2g_exact_sorted_apic_numpy(pts, pvol, gids, nx, nx, nx, vels=vels, c_mats=c_mats)
+        sp_perm = r1v.p2g_4slot_with_spill_numpy(
+            pts[perm], pvol, gids[perm], nx, nx, nx, n_slots=4, drop_overflow=False, vels=vels[perm], c_mats=c_mats[perm]
+        )
+        self.assertEqual(set(sp_perm["mass_map"].keys()), set(ex_ref["mass_map"].keys()))
+        for k in ex_ref["mass_map"]:
+            self.assertAlmostEqual(sp_perm["mass_map"][k], ex_ref["mass_map"][k], places=13)
+            np.testing.assert_allclose(sp_perm["momentum_map"][k], ex_ref["momentum_map"][k], atol=1e-13)
+            np.testing.assert_allclose(sp_perm["grad_map"][k], ex_ref["grad_map"][k], atol=1e-11)
+        lossy = r1v.p2g_4slot_with_spill_numpy(
+            pts, pvol, gids, nx, nx, nx, n_slots=4, drop_overflow=True, vels=vels, c_mats=c_mats
+        )
+        self.assertGreater(lossy["dropped_mass"], 0.0)
+        self.assertGreater(float(np.linalg.norm(lossy["dropped_momentum"])), 0.0)
+        self.assertGreater(float(np.linalg.norm(lossy["dropped_grad"])), 0.0)
+
+    def test_r1_03_production_se_gids_npz_roundtrip_order_invariance_and_asr_scaling(self):
+        # 1) Production initialization preserves unique per-SE-sphere grain IDs (0..n_se-1, ZERO -1s), distinct from graph colors!
+        for model in ("hard_rigid", "full_mpm"):
+            st = bm.prepare_shifted_3way_initial_state(
+                am_model=model, lx_um=12.0, ly_um=12.0, lz_um=10.0, d_am_um=4.0, d_se_um=1.0,
+                n_am_target=4, cells_per_d_se=4, seed=101,
+            )
+            self.assertEqual(int(np.min(st["se_gid_pts"])), 0)
+            self.assertEqual(int(np.max(st["se_gid_pts"])), st["n_se"] - 1)
+            self.assertGreater(st["n_se"], st["k_se"] * 5)
+            self.assertLess(int(np.max(st["se_fids_local"])), st["k_se"])
+
+        # 2) Production NPZ save/reload round-trip + CLI ANALYZE_STATE recovers exact 1.0 (r=0) and 0.7 (r=3)!
+        nx = 8
+        dx = 1.0 / nx
+        g = (np.arange(nx) + 0.5) * dx
+        gx, gy, gz = np.meshgrid(g, g, g, indexing="ij")
+        pts = np.column_stack([gx.ravel(), gy.ravel(), gz.ravel()])
+        gids = np.where(pts[:, 2] < 0.5, 0, 1).astype(np.int32)
+        with tempfile.TemporaryDirectory() as td:
+            sp = Path(td) / "state.npz"
+            bm.save_benchmark_state_npz(
+                sp, se_pts_load=pts, se_pts_ul=pts, se_gids=gids, se_fids=np.zeros_like(gids),
+                am_centers_load_box=np.zeros((0, 3)), am_centers_ul_box=np.zeros((0, 3)), am_radii_box=np.zeros(0),
+                z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
+                lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
+                pack_sha256="test", seed=101, am_model="hard_rigid",
+            )
+            r0 = bm.analyze_saved_state_npz(sp, state="load", r_gb=0.0)
+            r3 = bm.analyze_saved_state_npz(sp, state="load", r_gb=3.0)
+            self.assertTrue(r0["se_grain_ids_valid"] and r3["se_grain_ids_valid"])
+            self.assertAlmostEqual(r0["sigma_se_rel_fv"], 1.0, places=5)
+            self.assertAlmostEqual(r3["sigma_se_rel_fv"], 0.7, places=5)
+            # CLI ANALYZE_STATE round-trip
+            out_j = Path(td) / "anz.json"
+            rc = bm.main(["ANALYZE_STATE", "--state-npz", str(sp), "--r-gb", "3.0", "--out", str(out_j)])
+            self.assertEqual(rc, 0)
+            anz_d = json.loads(out_j.read_text(encoding="utf-8"))
+            self.assertAlmostEqual(anz_d["analysis"]["sigma_se_rel_fv"], 0.7, places=5)
+
+            # Refusing negative se_gids at serialization time!
+            with self.assertRaises(ValueError):
+                bm.save_benchmark_state_npz(
+                    Path(td) / "bad.npz", se_pts_load=pts, se_pts_ul=pts, se_gids=np.full(len(pts), -1, dtype=np.int32),
+                    se_fids=np.zeros_like(gids), am_centers_load_box=np.zeros((0, 3)), am_centers_ul_box=np.zeros((0, 3)),
+                    am_radii_box=np.zeros(0), z_floor_box=0.0, z_after_load=1.0, z_bed_ul_um=8.0, dx=dx,
+                    lx_um=8.0, ly_um=8.0, lz_um=8.0, nx=nx, ny=nx, pvol_se_box=dx ** 3,
+                )
+
+        # 3) Order-invariance on mixed boundary voxels (forward vs reversed vs random permutation!)
+        pts_mix = np.vstack([pts, pts[pts[:, 2] == 3.5 * dx]])
+        gids_mix = np.concatenate([gids, np.ones(int(np.sum(pts[:, 2] == 3.5 * dx)), dtype=np.int32)])
+        res_fwd = bm.compute_voxel_metrics_and_tau2(
+            pts_mix, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0,
+            downsample=1, r_gb=3.0, se_grain_ids_pts=gids_mix, pvol_se_box=dx ** 3, return_vox=True,
+        )
+        res_rev = bm.compute_voxel_metrics_and_tau2(
+            pts_mix[::-1], np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0,
+            downsample=1, r_gb=3.0, se_grain_ids_pts=gids_mix[::-1], pvol_se_box=dx ** 3, return_vox=True,
+        )
+        np.testing.assert_array_equal(res_fwd["_vox_se_gid"], res_rev["_vox_se_gid"])
+        self.assertEqual(res_fwd["sigma_se_rel_fv"], res_rev["sigma_se_rel_fv"])
+
+        # 4) Fail-closed rejection of r_gb > 0 with missing/negative grain IDs or downsample=2
+        hom = np.ones((4, 4, 8), dtype=bool)
+        with self.assertRaises(ValueError):
+            bm._solve_tau2_fv_numpy(hom, grain_ids=None, r_gb=3.0)
+        with self.assertRaises(ValueError):
+            bm._solve_tau2_fv_numpy(hom, grain_ids=np.full((4, 4, 8), -1, dtype=np.int32), r_gb=3.0)
+        with self.assertRaises(ValueError):
+            bm.compute_voxel_metrics_and_tau2(
+                pts, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0,
+                downsample=2, r_gb=3.0, se_grain_ids_pts=gids,
+            )
+
+        # 5) Physical ASR grid-refinement invariance (R1-10): 7->14 faces preserves exact 0.70000 when r = R_ASR * sigma / dx!
+        # Coarse: nz=8 (7 faces), dx_um=1.0, R_ASR=3e-6 Ohm*m^2, sigma_bulk=1.0 S/m -> r_gb = 3.0 -> sigma_rel = 7/10 = 0.7
+        # Fine:   nz=15 (14 faces), dx_um=0.5 -> r_gb = 6.0 -> sigma_rel = 14 / (14 + 6) = 0.7 (EXACT!)
+        r_coarse = bm.compute_dimensionless_rgb(3e-6, 1.0, dx_um=1.0)
+        r_fine = bm.compute_dimensionless_rgb(3e-6, 1.0, dx_um=0.5)
+        self.assertAlmostEqual(r_coarse, 3.0, places=9)
+        self.assertAlmostEqual(r_fine, 6.0, places=9)
+        g_fine_slab = np.zeros((4, 4, 15), dtype=np.int32); g_fine_slab[:, :, 8:] = 1
+        fv_fine_asr = bm._solve_tau2_fv_numpy(np.ones((4, 4, 15), dtype=bool), grain_ids=g_fine_slab, r_gb=r_fine)
+        self.assertAlmostEqual(fv_fine_asr["sigma_rel"], 0.7, places=5)
+
+    def test_r1_04_220um_target_attainment_and_80wt_exact_heights(self):
+        # Codex R1-04 exact counterexample: H0=220 um has physically_feasible_1li=True (req 245.67 <= 275.51),
+        # yet Q_A = 6.5129 < 8.0 mAh/cm^2 -> meets_target_at_assumed_csp=False & target_feasible_both=False!
+        b220 = r1v.compute_areal_loading_budget(h0_um=220.0, phi0=0.45, w_am=0.85, c_sp_mah_g=200.0, target_qa_mah_cm2=8.0)
+        self.assertAlmostEqual(b220["qa_mah_cm2"], 6.5129, delta=0.001)
+        self.assertTrue(b220["physically_feasible_1li"])
+        self.assertFalse(b220["meets_target_at_assumed_csp"])
+        self.assertFalse(b220["target_feasible_both"])
+        b270 = r1v.compute_areal_loading_budget(h0_um=270.2337, phi0=0.45, w_am=0.85, c_sp_mah_g=200.0, target_qa_mah_cm2=8.0)
+        self.assertTrue(b270["target_feasible_both"])
+        # Codex R1-04/table check: 80 wt% 6 and 3 mAh/cm^2 exact heights are 228.8889 and 114.4444 um!
+        b80_6 = r1v.compute_areal_loading_budget(h0_um=228.8889, phi0=0.45, w_am=0.80, c_sp_mah_g=200.0, target_qa_mah_cm2=6.0)
+        b80_3 = r1v.compute_areal_loading_budget(h0_um=114.4444, phi0=0.45, w_am=0.80, c_sp_mah_g=200.0, target_qa_mah_cm2=3.0)
+        self.assertAlmostEqual(b80_6["qa_mah_cm2"], 6.0, delta=0.001)
+        self.assertAlmostEqual(b80_3["qa_mah_cm2"], 3.0, delta=0.001)
+
+    def test_r1_06_am_am_shared_contact_angular_momentum_and_periodic_rigid_ke(self):
+        # Codex R1-06 exact AM-AM friction counterexample: two spheres r=1, center dist=1.9, mu=0.25, dt=0.01
+        xa = np.array([0.0, 0.0, 0.0]); xb = np.array([1.9, 0.0, 0.0])
+        va0 = np.array([+1.0, +0.8, 0.0]); vb0 = np.array([-0.5, -0.4, 0.0])
+        wa0 = np.array([0.0, 0.0, 0.3]); wb0 = np.array([0.0, 0.0, -0.2])
+        ma, mb = 10.0, 10.0
+        Ia, Ib = 0.4 * ma * 1.0, 0.4 * mb * 1.0
+        p0 = ma * va0 + mb * vb0
+        l0 = np.cross(xa, ma * va0) + Ia * wa0 + np.cross(xb, mb * vb0) + Ib * wb0
+        ke0 = 0.5 * (ma * np.dot(va0, va0) + mb * np.dot(vb0, vb0) + Ia * np.dot(wa0, wa0) + Ib * np.dot(wb0, wb0))
+
+        # 1) Model 1 (hard_rigid) AM-AM: exact Delta P == 0 AND Delta L == 0 (was -0.0142857!)
+        va1, wa1, vb1, wb1, jv, act1 = bm.hard_am_am_pair_contact_numpy(
+            xa, va0, wa0, 1.0, ma, Ia, xb, vb0, wb0, 1.0, mb, Ib, mu_c=0.25, dt=0.01, beta_pos=0.0
+        )
+        self.assertTrue(act1)
+        np.testing.assert_allclose(ma * va1 + mb * vb1, p0, atol=1e-13)
+        l1 = np.cross(xa, ma * va1) + Ia * wa1 + np.cross(xb, mb * vb1) + Ib * wb1
+        np.testing.assert_allclose(l1, l0, atol=1e-13)
+        ke1 = 0.5 * (ma * np.dot(va1, va1) + mb * np.dot(vb1, vb1) + Ia * np.dot(wa1, wa1) + Ib * np.dot(wb1, wb1))
+        self.assertLess(ke1, ke0)
+
+        # 2) Model 2 (hertz_rigid) AM-AM: exact Delta P == 0 AND Delta L == 0 (was -0.00130947!)
+        va2, wa2, vb2, wb2, fv, act2 = bm.hertz_am_am_pair_contact_numpy(
+            xa, va0, wa0, 1.0, ma, Ia, xb, vb0, wb0, 1.0, mb, Ib, e_star=75.0, e_rest=0.25, mu_c=0.25, dt=0.01
+        )
+        self.assertTrue(act2)
+        np.testing.assert_allclose(ma * va2 + mb * vb2, p0, atol=1e-13)
+        l2 = np.cross(xa, ma * va2) + Ia * wa2 + np.cross(xb, mb * vb2) + Ib * wb2
+        np.testing.assert_allclose(l2, l0, atol=1e-13)
+
+        # 3) Boundary parity d == R active in CPU ref (matching Taichi dist2 <= ra * ra)
+        _, _, _, _, act_b = bm.rigid_am_se_node_contact_numpy(
+            1.0, [-1.0, 0.0, 0.0], [1.0, 0.0, 0.0], 50.0, 20.0, [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.0],
+            1.0, mu_c=0.25, dt=1e-3, beta_pos=0.0,
+        )
+        self.assertTrue(act_b)
+
+        # 4) Codex R1-06 periodic-seam asymmetric 5-point pure rigid rotation -> ke_int MUST be 0 (was 1.2452%!)
+        pts_unw = np.array([
+            [0.98, 0.50, 0.50],
+            [0.99, 0.53, 0.50],
+            [1.01, 0.49, 0.52],
+            [1.03, 0.51, 0.48],
+            [1.05, 0.52, 0.51],
+        ], dtype=np.float64)
+        c_true = np.mean(pts_unw, axis=0)
+        v_cm_true = np.array([0.2, -0.1, 0.05])
+        w_true = np.array([0.3, -0.7, 2.5])
+        vels_true = v_cm_true[None, :] + np.cross(w_true[None, :], pts_unw - c_true[None, :])
+        pts_wrap = pts_unw.copy()
+        pts_wrap[:, 0] %= 1.0
+        dec = bm.decompose_periodic_rigid_ke_numpy(pts_wrap, vels_true, mp_a=0.5, ly_box=1.0, lx_box=1.0)
+        np.testing.assert_allclose(dec["v_cm"], v_cm_true, atol=1e-13)
+        np.testing.assert_allclose(dec["w_a"], w_true, atol=1e-11)
+        self.assertLess(dec["ke_int"], 1e-24)
+
+    def test_r1_07_grid_origin_shift_preserves_packing_mass_height_and_gate(self):
+        # 1) Shift parser accepts scalar, 1-list, 3-list and rejects invalid values
+        self.assertEqual(bm.parse_grid_origin_shift_dx(0.5), (0.5, 0.5, 0.5))
+        self.assertEqual(bm.parse_grid_origin_shift_dx([0.5]), (0.5, 0.5, 0.5))
+        self.assertEqual(bm.parse_grid_origin_shift_dx([0.5, 0.25, 0.0]), (0.5, 0.25, 0.0))
+        with self.assertRaises(ValueError):
+            bm.parse_grid_origin_shift_dx([0.5, 0.5])
+        with self.assertRaises(ValueError):
+            bm.parse_grid_origin_shift_dx([1.5])
+
+        # 2) Same packing, phase mass, and bed height between shift=0.0 and shift=0.5 at 6c; physical floor 0.50 um at 6c & 8c!
+        st0 = bm.prepare_shifted_3way_initial_state(
+            am_model="hard_rigid", lx_um=12.0, ly_um=12.0, lz_um=10.0, d_am_um=4.0, d_se_um=1.0,
+            n_am_target=4, cells_per_d_se=6, seed=101, grid_origin_shift_dx=0.0,
+        )
+        st5 = bm.prepare_shifted_3way_initial_state(
+            am_model="hard_rigid", lx_um=12.0, ly_um=12.0, lz_um=10.0, d_am_um=4.0, d_se_um=1.0,
+            n_am_target=4, cells_per_d_se=6, seed=101, grid_origin_shift_dx=0.5,
+        )
+        st8 = bm.prepare_shifted_3way_initial_state(
+            am_model="hard_rigid", lx_um=12.0, ly_um=12.0, lz_um=10.0, d_am_um=4.0, d_se_um=1.0,
+            n_am_target=4, cells_per_d_se=8, seed=101, grid_origin_shift_dx=0.0,
+        )
+        self.assertEqual(st0["pack"]["pack_sha256"], st5["pack"]["pack_sha256"])
+        self.assertEqual(st0["pack"]["pack_sha256"], st8["pack"]["pack_sha256"])
+        self.assertEqual(st0["n_pts_se"], st5["n_pts_se"])
+        self.assertAlmostEqual(st0["solid_vol_box"], st5["solid_vol_box"], places=12)
+        self.assertAlmostEqual(st0["por0"], st5["por0"], places=5)
+        self.assertAlmostEqual(st0["h_bed_init_um"], st5["h_bed_init_um"], places=4)
+        self.assertAlmostEqual(st5["z_floor_box"] - st0["z_floor_box"], 0.5 * st0["dx"], places=12)
+        # Physical unshifted floor is IDENTICAL (0.50000 um) across 6c and 8c!
+        self.assertAlmostEqual(st0["z_floor_box"] * 12.0, 0.50, places=6)
+        self.assertAlmostEqual(st8["z_floor_box"] * 12.0, 0.50, places=6)
+        # Actual particle shift == (+0.5*dx, +0.5*dx, +0.5*dx)
+        d_se = bm.mic_delta_xy(st5["se_pts_box"].astype(np.float64) - st0["se_pts_box"].astype(np.float64), 1.0, 1.0)
+        np.testing.assert_allclose(d_se[:, 0], 0.5 * st0["dx"], atol=1e-5)
+        np.testing.assert_allclose(d_se[:, 1], 0.5 * st0["dx"], atol=1e-5)
+        np.testing.assert_allclose(d_se[:, 2], 0.5 * st0["dx"], atol=1e-5)
+
+        # 3) Grid & shift sensitivity gate passes within tolerances and fails closed on non-percolation or excess drift
+        base = dict(
+            pack_sha256="a" * 64, seed=101, box_um=[20.0, 20.0, 18.0], am_model="hard_rigid",
+            cells_per_d_se=6, grid_origin_shift_dx=[0.0, 0.0, 0.0],
             phi_at_target=0.680, f_am_top_at_target=0.770,
-            voxel_load=dict(fv_converged=True, am_vox_source="deformed_mpm_points", a_real_over_a_am=0.100, tau2_bulk_fv=1.80),
+            voxel_load=dict(fv_converged=True, se_percolating=True, a_real_over_a_am=0.100, tau2_bulk_fv=1.80),
         )
-        cand_ok = dict(
-            verdict=dict(u4_real_load_verified=True), recontact_after_detach=False,
-            phi_at_target=0.685, f_am_top_at_target=0.790,
-            voxel_load=dict(fv_converged=True, am_vox_source="analytical_rigid_spheres", a_real_over_a_am=0.115, tau2_bulk_fv=1.84),
-        )
-        self.assertTrue(bm.evaluate_3way_selection_verdict(cand_ok, base_ok)["model_selection_go"])
-        bad_oracle = dict(base_ok, voxel_load=dict(base_ok["voxel_load"], am_vox_source="analytical_rigid_spheres"))
-        self.assertFalse(bm.evaluate_3way_selection_verdict(cand_ok, bad_oracle)["model_selection_go"])
+        ref = dict(base, cells_per_d_se=8, phi_at_target=0.684, f_am_top_at_target=0.785,
+                   voxel_load=dict(fv_converged=True, se_percolating=True, a_real_over_a_am=0.112, tau2_bulk_fv=1.88))
+        shf = dict(base, grid_origin_shift_dx=[0.5, 0.5, 0.5], phi_at_target=0.682, f_am_top_at_target=0.775,
+                   voxel_load=dict(fv_converged=True, se_percolating=True, a_real_over_a_am=0.106, tau2_bulk_fv=1.84))
+        self.assertTrue(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref, res_shifted=shf)["grid_shift_gate_go"])
+        nonperc = dict(shf, voxel_load=dict(shf["voxel_load"], se_percolating=False, tau2_bulk_fv=None))
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref, res_shifted=nonperc)["grid_shift_gate_go"])
 
 
 if __name__ == "__main__":
