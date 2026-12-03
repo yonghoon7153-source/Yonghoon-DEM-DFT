@@ -1,0 +1,859 @@
+"""collector.py — KRX 전종목(4,000+) 시세 · 5년치 일봉 · 재무 · 거시지표 무료 수집기.
+
+API 키 없이 네이버 금융 JSON/XML API 및 KRX KIND 공식 상장목록을 사용해
+KOSPI + KOSDAQ + KONEX + 국내 ETF 3,800~4,300개 종목을 로컬 SQLite에 증분 적재합니다.
+"""
+from __future__ import annotations
+
+import html
+import logging
+import math
+import re
+import threading
+import time
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timedelta, timezone
+from io import StringIO
+from typing import Any
+
+KST = timezone(timedelta(hours=9))
+
+
+def _fmt_kst_observed(raw_iso: str | None) -> tuple[str, str]:
+    """ISO 8601 타임스탬프를 KST 기준 (trade_date 'YYYY-MM-DD', observed_at 'MM-DD HH:MM KST')로 변환."""
+    if not raw_iso:
+        return "", ""
+    try:
+        dt = datetime.fromisoformat(str(raw_iso).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        dt_kst = dt.astimezone(KST)
+        return dt.strftime("%Y-%m-%d"), dt_kst.strftime("%m-%d %H:%M KST")
+    except Exception:
+        s = str(raw_iso)
+        return s[:10], s[:16]
+
+
+def parse_market_cap_krw(item: dict[str, Any]) -> int:
+    """네이버 금융 시장 API 응답에서 시가총액(원)을 필드 단위 계약에 따라 정확히 파싱.
+
+    - marketValueRaw: 항상 원(KRW) 단위 정수 문자열 (소형주라도 절대 1억을 다시 곱하지 않음)
+    - marketValue: 항상 억원 단위 문자열 (× 100,000,000)
+    """
+    raw_val = item.get("marketValueRaw")
+    if raw_val is not None and str(raw_val).strip() not in ("", "-", "null", "None"):
+        parsed = _parse_int(raw_val, default=0)
+        return max(0, min(parsed, 9_000_000_000_000_000_000))
+    eok_val = item.get("marketValue")
+    if eok_val is not None and str(eok_val).strip() not in ("", "-", "null", "None"):
+        parsed = _parse_int(eok_val, default=0) * 100_000_000
+        return max(0, min(parsed, 9_000_000_000_000_000_000))
+    return 0
+
+
+def parse_trading_value_krw(item: dict[str, Any]) -> int:
+    """네이버 금융 거래대금(원)을 필드 단위 계약에 따라 파싱."""
+    raw_val = item.get("accumulatedTradingValueRaw")
+    if raw_val is not None and str(raw_val).strip() not in ("", "-", "null", "None"):
+        parsed = _parse_int(raw_val, default=0)
+        return max(0, min(parsed, 9_000_000_000_000_000_000))
+    mil_val = item.get("accumulatedTradingValue")
+    if mil_val is not None and str(mil_val).strip() not in ("", "-", "null", "None"):
+        parsed = _parse_int(mil_val, default=0) * 1_000_000
+        return max(0, min(parsed, 9_000_000_000_000_000_000))
+    return 0
+
+import pandas as pd
+import requests
+
+from .config import DB_PATH, HTTP_HEADERS, MACRO_TARGETS, OPENDART_API_KEY
+from . import db
+
+logger = logging.getLogger(__name__)
+_thread_local = threading.local()
+
+
+def _session() -> requests.Session:
+    s = getattr(_thread_local, "session", None)
+    if s is None:
+        s = requests.Session()
+        s.headers.update(HTTP_HEADERS)
+        adapter = requests.adapters.HTTPAdapter(pool_connections=32, pool_maxsize=32)
+        s.mount("https://", adapter)
+        s.mount("http://", adapter)
+        _thread_local.session = s
+    return s
+
+
+def _parse_num(val: Any) -> float | None:
+    if val is None:
+        return None
+    if isinstance(val, (int, float)):
+        if math.isnan(val) or math.isinf(val):
+            return None
+        return float(val)
+    s = str(val).strip().replace(",", "").replace("%", "").replace("배", "").replace("원", "")
+    if not s or s in ("-", "N/A", "nan", "None", "null"):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _parse_int(val: Any, default: int = 0) -> int:
+    n = _parse_num(val)
+    return int(round(n)) if n is not None else default
+
+
+def simplify_sector(raw_industry: str, name: str = "", is_etf: bool = False) -> str:
+    """KRX 표준산업분류(KSIC) 업종명을 투자자가 한눈에 이해하는 대분류 섹터로 정리."""
+    if is_etf:
+        nm = name.upper()
+        if any(k in nm for k in ("반도체", "AI", "테크", "IT")):
+            return "ETF·반도체/AI"
+        if any(k in nm for k in ("2차전지", "배터리", "친환경")):
+            return "ETF·2차전지"
+        if any(k in nm for k in ("미국", "나스닥", "S&P", "글로벌", "일본", "중국", "인도")):
+            return "ETF·해외지수"
+        if any(k in nm for k in ("채권", "국고채", "CD", "KOFR", "머니마켓", "금리")):
+            return "ETF·채권/금리"
+        if any(k in nm for k in ("배당", "고배당", "리츠", "밸류업")):
+            return "ETF·배당/리츠"
+        if any(k in nm for k in ("조선", "방산", "전력", "원자력", "바이오", "헬스케어")):
+            return "ETF·국내테마"
+        return "ETF·지수/기타"
+
+    s = (raw_industry or "").strip()
+    if not s:
+        return "기타"
+    rules = [
+        ("반도체·전자부품", ("반도체", "전자부품", "다이오드", "인쇄회로", "디스플레이", "전자관")),
+        ("소프트웨어·AI", ("소프트웨어", "컴퓨터 프로그래밍", "자료처리", "호스팅", "정보서비스", "포털")),
+        ("바이오·헬스케어", ("의약품", "의료용", "생물학", "치과", "제약", "바이오", "건강기능")),
+        ("2차전지·화학", ("일차전지", "축전지", "화학", "합성고무", "플라스틱", "도료", "화장품", "비누")),
+        ("화장품·뷰티", ("화장품",)),  # checked carefully below
+        ("자동차·모빌리티", ("자동차", "차체", "트레일러", "모터사이클", "자전거")),
+        ("조선·방산·항공", ("선박", "보트", "항공기", "우주선", "무기", "총포", "엔진", "터빈")),
+        ("기계·전력장비", ("기계", "전동기", "발전기", "변압기", "배전", "전선", "케이블", "로봇", "특수 목적용")),
+        ("금융·증권·지주", ("금융", "은행", "증권", "보험", "신탁", "지주", "투자", "여신")),
+        ("철강·금속·소재", ("철강", "제철", "금속", "알루미늄", "동 ", "주조", "시멘트", "유리", "요업")),
+        ("건설·인프라", ("건설", "토목", "건축", "엔지니어링", "부동산")),
+        ("음식료·소비재", ("식품", "음료", "제과", "도축", "사료", "의복", "섬유", "신발", "가구", "가전")),
+        ("유통·무역", ("도매", "소매", "백화점", "전자상거래", "종합 상사", "무역")),
+        ("통신·미디어·엔터", ("통신", "방송", "영화", "비디오", "오디오", "게임", "광고", "출판", "오락", "창작")),
+        ("운송·물류·여행", ("운송", "해운", "항공 여객", "창고", "택배", "여행", "숙박", "호텔")),
+        ("에너지·유틸리티", ("전기업", "가스", "석유", "정제", "에너지", "증기", "폐기물")),
+    ]
+    # Prioritize 화장품 specifically before 2차전지·화학
+    if "화장품" in s or "향수" in s:
+        return "화장품·뷰티"
+    for label, keywords in rules:
+        if label == "화장품·뷰티":
+            continue
+        if any(k in s for k in keywords):
+            return label
+    return "기타 제조·서비스"
+
+
+def fetch_kind_sectors() -> dict[str, dict[str, str]]:
+    """KRX KIND 공식 상장법인 목록에서 종목코드별 업종·주요제품·시장구분 수집 (1회 요청)."""
+    url = "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13"
+    try:
+        r = _session().get(url, timeout=20)
+        r.raise_for_status()
+        r.encoding = "euc-kr"
+        dfs = pd.read_html(StringIO(r.text), converters={"종목코드": str})
+        if not dfs:
+            return {}
+        df = dfs[0]
+        mapping: dict[str, dict[str, str]] = {}
+        for _, row in df.iterrows():
+            raw_code = str(row.get("종목코드", "")).strip()
+            if not raw_code or raw_code == "nan":
+                continue
+            code = raw_code.zfill(6)
+            industry = str(row.get("업종", "") or "").strip()
+            if industry == "nan":
+                industry = ""
+            products = str(row.get("주요제품", "") or "").strip()
+            if products == "nan":
+                products = ""
+            mkt = str(row.get("시장구분", "") or "").strip()
+            name = str(row.get("회사명", "") or "").strip()
+            mapping[code] = {
+                "name": name,
+                "raw_industry": industry,
+                "sector": simplify_sector(industry, name=name, is_etf=False),
+                "products": products,
+                "kind_market": mkt,
+            }
+        logger.info("KRX KIND 상장법인 %d개 업종 정보 수집 완료", len(mapping))
+        return mapping
+    except Exception as exc:
+        logger.warning("KRX KIND 업종 목록 수집 실패 (무시하고 진행): %s", exc)
+        return {}
+
+
+def _fetch_naver_market_page(market: str, page: int, page_size: int = 100) -> dict[str, Any]:
+    url = f"https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize={page_size}"
+    for attempt in range(3):
+        try:
+            r = _session().get(url, timeout=15)
+            r.raise_for_status()
+            return r.json()
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(0.4 * (attempt + 1))
+    return {}
+
+
+def fetch_etf_codes() -> dict[str, dict[str, Any]]:
+    """네이버 금융 국내 ETF 전체 목록 (1회 요청, ~1,100+ 종목)."""
+    url = "https://finance.naver.com/api/sise/etfItemList.nhn"
+    try:
+        r = _session().get(url, timeout=15)
+        r.raise_for_status()
+        items = r.json().get("result", {}).get("etfItemList", [])
+        out: dict[str, dict[str, Any]] = {}
+        for it in items:
+            code = str(it.get("itemcode", "")).strip().zfill(6)
+            if not code:
+                continue
+            name = str(it.get("itemname", "")).strip()
+            out[code] = {
+                "code": code,
+                "name": name,
+                "market": "ETF",
+                "sector": simplify_sector("", name=name, is_etf=True),
+                "close": _parse_int(it.get("nowVal")),
+                "change_pct": _parse_num(it.get("changeRate")) or 0.0,
+                "market_cap": _parse_int(it.get("marketSum")) * 100_000_000,  # 억원 -> 원
+                "volume": _parse_int(it.get("quant")),
+                "trading_value": _parse_int(it.get("amonut")) * 1_000_000,  # 백만원 -> 원
+                "is_etf": True,
+            }
+        logger.info("국내 ETF %d개 목록 수집 완료", len(out))
+        return out
+    except Exception as exc:
+        logger.warning("ETF 목록 수집 실패: %s", exc)
+        return {}
+
+
+def fetch_universe() -> list[dict[str, Any]]:
+    """KOSPI + KOSDAQ + ETF (+ KONEX) 전종목 유니버스(4,000+) 수집."""
+    kind_map = fetch_kind_sectors()
+    etf_map = fetch_etf_codes()
+    symbols: dict[str, dict[str, Any]] = {}
+
+    for market in ("KOSPI", "KOSDAQ"):
+        first = _fetch_naver_market_page(market, 1, 100)
+        total = int(first.get("totalCount", 0) or 0)
+        pages = max(1, math.ceil(total / 100))
+        all_items = list(first.get("stocks", []))
+
+        if pages > 1:
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                futs = {ex.submit(_fetch_naver_market_page, market, p, 100): p for p in range(2, pages + 1)}
+                for fut in as_completed(futs):
+                    try:
+                        data = fut.result()
+                        all_items.extend(data.get("stocks", []))
+                    except Exception as exc:
+                        logger.warning("%s page %d 수집 실패: %s", market, futs[fut], exc)
+
+        for item in all_items:
+            code = str(item.get("itemCode", "")).strip()
+            if not code:
+                continue
+            name = str(item.get("stockName", "")).strip()
+            end_type = str(item.get("stockEndType", "stock")).lower()
+            is_etf = end_type in ("etf", "etn") or code in etf_map
+            mkt_label = "ETF" if is_etf else market
+            kind_info = kind_map.get(code, {})
+            sector = (
+                simplify_sector("", name=name, is_etf=True)
+                if is_etf
+                else kind_info.get("sector") or "기타"
+            )
+            close = _parse_int(item.get("closePriceRaw") or item.get("closePrice"))
+            # P0-1: Strict per-field KRW contract (never multiply marketValueRaw by 1억!)
+            mcap_krw = parse_market_cap_krw(item)
+            tval_krw = parse_trading_value_krw(item)
+
+            symbols[code] = {
+                "code": code,
+                "name": name,
+                "market": mkt_label,
+                "sector": sector,
+                "close": close,
+                "change_pct": _parse_num(item.get("fluctuationsRatio")) or 0.0,
+                "market_cap": mcap_krw,
+                "volume": _parse_int(item.get("accumulatedTradingVolumeRaw") or item.get("accumulatedTradingVolume")),
+                "trading_value": tval_krw,
+                "is_etf": is_etf,
+            }
+
+    # Ensure all ETFs from ETF list are included
+    for code, etf_row in etf_map.items():
+        if code not in symbols:
+            symbols[code] = etf_row
+        else:
+            symbols[code]["is_etf"] = True
+            symbols[code]["market"] = "ETF"
+            symbols[code]["sector"] = etf_row["sector"]
+
+    # Add KONEX companies from KRX KIND if not already listed
+    for code, info in kind_map.items():
+        if code not in symbols and "코넥스" in info.get("kind_market", ""):
+            symbols[code] = {
+                "code": code,
+                "name": info["name"],
+                "market": "KONEX",
+                "sector": info["sector"],
+                "close": 0,
+                "change_pct": 0.0,
+                "market_cap": 0,
+                "volume": 0,
+                "trading_value": 0,
+                "is_etf": False,
+            }
+
+    result = list(symbols.values())
+    logger.info("전체 유니버스 %d개 종목 확보 완료", len(result))
+    return result
+
+
+def fetch_fchart_ohlcv(code: str, count: int = 1260) -> list[tuple[str, str, int, int, int, int, int]]:
+    """네이버 fchart XML에서 종목별 일봉 OHLCV 수집 (최대 5년치 1,260 거래일)."""
+    url = f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count={count}&requestType=0"
+    for attempt in range(3):
+        try:
+            r = _session().get(url, timeout=12)
+            r.raise_for_status()
+            root = ET.fromstring(r.text)
+            rows: list[tuple[str, str, int, int, int, int, int]] = []
+            for el in root.findall(".//item"):
+                raw = el.attrib.get("data", "")
+                parts = raw.split("|")
+                if len(parts) < 6:
+                    continue
+                d = parts[0].strip()
+                if len(d) != 8 or not d.isdigit():
+                    continue
+                iso = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+                o = _parse_int(parts[1])
+                h = _parse_int(parts[2])
+                l = _parse_int(parts[3])
+                c = _parse_int(parts[4])
+                v = _parse_int(parts[5])
+                if c <= 0:
+                    continue
+                # Guard occasional 0 OHLC on halted days
+                if o <= 0:
+                    o = c
+                if h <= 0:
+                    h = max(o, c)
+                if l <= 0:
+                    l = min(o, c)
+                rows.append((code, iso, o, h, l, c, v))
+            return rows
+        except Exception:
+            if attempt == 2:
+                return []
+            time.sleep(0.3 * (attempt + 1))
+    return []
+
+
+def collect_ohlcv_incremental(
+    codes: list[str],
+    workers: int = 24,
+    full_count: int = 1260,
+    inc_count: int = 20,
+    db_path=DB_PATH,
+    progress_cb=None,
+) -> dict[str, int]:
+    """SQLite 기존 적재량을 확인해 신규 종목은 5년치, 기존 종목은 최근 20거래일 증분 수집.
+
+    P0-2: 장중(16:00 KST 이전)에 수집된 미완결 당일 봉이 종가로 굳지 않도록
+    오늘 날짜 봉은 항상 재조회해 최신 종가로 승격하며, 평일 장 종료(16:00 KST) 이후
+    오늘 날짜까지 확보된 경우에만 스킵합니다.
+    """
+    existing = db.get_ohlcv_counts(db_path)
+    now_kst = datetime.now(KST)
+    today_iso = now_kst.strftime("%Y-%m-%d")
+    after_close = now_kst.hour >= 16
+
+    tasks: list[tuple[str, int]] = []
+    skipped = 0
+    for code in codes:
+        cnt, max_d = existing.get(code, (0, ""))
+        # Only skip if we have >=200 bars AND today's bar was already fetched AFTER market close
+        if cnt >= 200 and max_d > today_iso:
+            skipped += 1
+            continue
+        if cnt >= 200 and max_d == today_iso and after_close:
+            # Refresh just 5 bars to guarantee final closing auction price
+            tasks.append((code, 5))
+            continue
+        req_count = full_count if cnt < 200 else inc_count
+        tasks.append((code, req_count))
+
+    logger.info(
+        "OHLCV 수집 시작: 대상 %d개 (5년 전체 %d / 증분 %d / 최신스킵 %d)",
+        len(tasks),
+        sum(1 for _, c in tasks if c == full_count),
+        sum(1 for _, c in tasks if c < full_count),
+        skipped,
+    )
+
+    total_rows = 0
+    done_codes = 0
+    succeeded = 0
+    failed = 0
+    buf: list[tuple[str, str, int, int, int, int, int]] = []
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(fetch_fchart_ohlcv, code, cnt): code for code, cnt in tasks}
+        for fut in as_completed(futs):
+            done_codes += 1
+            try:
+                rows = fut.result()
+                if rows:
+                    buf.extend(rows)
+                    succeeded += 1
+                else:
+                    failed += 1
+            except Exception:
+                failed += 1
+
+            if len(buf) >= 35_000:
+                total_rows += db.upsert_ohlcv_batch(buf, db_path)
+                buf.clear()
+
+            if progress_cb and done_codes % 300 == 0:
+                progress_cb(done_codes, len(tasks))
+
+    if buf:
+        total_rows += db.upsert_ohlcv_batch(buf, db_path)
+        buf.clear()
+
+    logger.info("OHLCV 수집 완료: 시도 %d / 성공 %d / 실패 %d / 저장 %d행", done_codes, succeeded, failed, total_rows)
+    return {
+        "attempted": done_codes,
+        "processed": done_codes,
+        "succeeded": succeeded,
+        "rows": total_rows,
+        "skipped": skipped,
+        "failed": failed,
+    }
+
+
+def fetch_stock_financials_naver(code: str) -> dict[str, Any] | None:
+    """네이버 금융 연간 재무제표 API에서 최근 확정 실적(매출·영업이익·순이익·ROE·부채비율·PER·PBR) 추출."""
+    url = f"https://m.stock.naver.com/api/stock/{code}/finance/annual"
+    for attempt in range(2):
+        try:
+            r = _session().get(url, timeout=10)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            fi = r.json().get("financeInfo") or {}
+            cols = fi.get("trTitleList") or []
+            row_list = fi.get("rowList") or []
+            if not cols or not row_list:
+                return None
+
+            # P1-7: Strictly prefer confirmed actual annual columns (isConsensus == 'N')
+            # and record fiscal period + actual/estimate basis explicitly instead of silently mixing.
+            actual_cols = [c for c in cols if c.get("isConsensus") == "N" and c.get("key")]
+            all_cols = [c for c in cols if c.get("key")]
+            if actual_cols:
+                use_cols = actual_cols
+                fin_basis = "확정"
+            elif all_cols:
+                use_cols = all_cols
+                fin_basis = "추정"
+            else:
+                return None
+
+            use_keys = [c["key"] for c in use_cols]
+            latest_col = use_cols[-1]
+            latest_key = latest_col["key"]
+            fin_period = str(latest_col.get("title") or latest_key).strip()
+            prev_key = use_keys[-2] if len(use_keys) >= 2 else None
+
+            by_title: dict[str, dict[str, Any]] = {}
+            for row in row_list:
+                t = str(row.get("title", "")).strip()
+                by_title[t] = row.get("columns") or {}
+
+            def get_val(title: str, key: str | None) -> float | None:
+                if not key:
+                    return None
+                cell = by_title.get(title, {}).get(key)
+                if isinstance(cell, dict):
+                    return _parse_num(cell.get("value"))
+                return _parse_num(cell)
+
+            rev_curr = get_val("매출액", latest_key)
+            rev_prev = get_val("매출액", prev_key)
+            rev_yoy = None
+            if rev_curr is not None and rev_prev is not None and rev_prev > 0:
+                rev_yoy = round(((rev_curr - rev_prev) / abs(rev_prev)) * 100.0, 2)
+
+            op_curr = get_val("영업이익", latest_key)
+            op_prev = get_val("영업이익", prev_key)
+            net_curr = get_val("당기순이익", latest_key)
+            # Read ROE/debt/PER/PBR strictly from the SAME confirmed fiscal column (no mixing across years/estimates)
+            roe = get_val("ROE", latest_key)
+            debt = get_val("부채비율", latest_key)
+            per = get_val("PER", latest_key)
+            pbr = get_val("PBR", latest_key)
+
+            return {
+                "code": code,
+                "per": per,
+                "pbr": pbr,
+                "roe": roe,
+                "debt_ratio": debt,
+                "revenue_yoy": rev_yoy,
+                "op_income": int(round(op_curr)) if op_curr is not None else None,
+                "op_income_prev": int(round(op_prev)) if op_prev is not None else None,
+                "net_income": int(round(net_curr)) if net_curr is not None else None,
+                "div_yield": get_val("시가배당률", latest_key) or get_val("배당수익률", latest_key),
+                "fin_period": fin_period,
+                "fin_basis": fin_basis,
+                "source": "naver_annual" if fin_basis == "확정" else "naver_annual_est",
+            }
+        except Exception:
+            if attempt == 1:
+                return None
+            time.sleep(0.25)
+    return None
+
+
+def collect_financials_smart(
+    target_codes: list[str],
+    max_age_days: int = 14,
+    workers: int = 16,
+    db_path=DB_PATH,
+) -> dict[str, int]:
+    """캐시 유효기간(14일)이 지난 종목만 선택적으로 재무 데이터 갱신."""
+    fresh = db.get_fresh_financial_codes(max_age_days=max_age_days, db_path=db_path)
+    todo = [c for c in target_codes if c not in fresh]
+    logger.info("재무 수집 대상: %d개 (캐시 스킵 %d개)", len(todo), len(target_codes) - len(todo))
+    if not todo:
+        return {"attempted": 0, "succeeded": 0, "failed": 0, "fetched": 0, "skipped": len(target_codes)}
+
+    results: list[dict[str, Any]] = []
+    succeeded = 0
+    failed = 0
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(fetch_stock_financials_naver, c): c for c in todo}
+        for fut in as_completed(futs):
+            try:
+                res = fut.result()
+            except Exception:
+                res = None
+            if res is not None:
+                results.append(res)
+                succeeded += 1
+            else:
+                failed += 1
+            if len(results) >= 120:
+                db.upsert_financials(results, db_path)
+                results.clear()
+
+    if results:
+        db.upsert_financials(results, db_path)
+
+    if OPENDART_API_KEY:
+        logger.info("OPENDART_API_KEY 감지됨 — 추후 공시 정밀 보강 파이프라인 활성화 상태")
+
+    return {
+        "attempted": len(todo),
+        "succeeded": succeeded,
+        "failed": failed,
+        "fetched": succeeded,
+        "skipped": len(target_codes) - len(todo),
+    }
+
+
+def fetch_macro_and_breadth() -> dict[str, Any]:
+    """국내(KOSPI·KOSDAQ 수급/등락종목수) + 글로벌(나스닥·S&P500·SOX·원달러 환율) 수집.
+
+    P0-2: 결측 시 0으로 위장하지 않고 None 유지, 시리즈별 trade_date · observed_at · session · source 기록.
+    """
+    indices: list[dict[str, Any]] = []
+    breadth: dict[str, Any] = {}
+
+    for target in MACRO_TARGETS:
+        kind = target["kind"]
+        sym = target["symbol"]
+        entry: dict[str, Any] = {
+            "id": target["id"],
+            "name": target["name"],
+            "unit": target["unit"],
+            "close": None,
+            "change": None,
+            "change_pct": None,
+            "trade_date": "",
+            "observed_at": "",
+            "session": "미집계",
+            "source": "",
+            "sparkline": [],
+        }
+        try:
+            if kind == "kr_index":
+                r = _session().get(f"https://m.stock.naver.com/api/index/{sym}/basic", timeout=10).json()
+                entry["close"] = _parse_num(r.get("closePrice"))
+                entry["change"] = _parse_num(r.get("compareToPreviousClosePrice"))
+                entry["change_pct"] = _parse_num(r.get("fluctuationsRatio"))
+                td, obs = _fmt_kst_observed(r.get("localTradedAt"))
+                entry["trade_date"] = td
+                entry["observed_at"] = obs
+                mstat = str(r.get("marketStatus", "")).upper()
+                entry["session"] = "마감" if mstat == "CLOSE" else ("장중" if mstat == "OPEN" else "확인필요")
+                entry["source"] = "네이버금융/KRX"
+                # Sparkline 30d
+                hist = fetch_fchart_ohlcv(sym, count=30)
+                entry["sparkline"] = [row[5] for row in hist]
+
+                # Investor flow & advance/decline breadth
+                integ = _session().get(f"https://m.stock.naver.com/api/index/{sym}/integration", timeout=10).json()
+                deal = integ.get("dealTrendInfo") or {}
+                ud = integ.get("upDownStockInfo") or {}
+
+                def _opt_int(val: Any) -> int | None:
+                    n = _parse_num(val)
+                    return int(round(n)) if n is not None else None
+
+                breadth[sym] = {
+                    "bizdate": deal.get("bizdate", ""),
+                    "observed_at": obs,
+                    "session": entry["session"],
+                    "source": "네이버금융/KRX",
+                    "personal_eok": _opt_int(deal.get("personalValue")),
+                    "foreign_eok": _opt_int(deal.get("foreignValue")),
+                    "institution_eok": _opt_int(deal.get("institutionalValue")),
+                    "upper": _parse_int(ud.get("upperCount")),
+                    "rise": _parse_int(ud.get("riseCount")),
+                    "steady": _parse_int(ud.get("steadyCount")),
+                    "fall": _parse_int(ud.get("fallCount")),
+                    "lower": _parse_int(ud.get("lowerCount")),
+                }
+            elif kind == "world_index":
+                r = _session().get(f"https://api.stock.naver.com/index/{sym}/basic", timeout=10).json()
+                entry["close"] = _parse_num(r.get("closePrice"))
+                entry["change"] = _parse_num(r.get("compareToPreviousClosePrice"))
+                entry["change_pct"] = _parse_num(r.get("fluctuationsRatio"))
+                td, obs = _fmt_kst_observed(r.get("localTradedAt"))
+                entry["trade_date"] = td
+                entry["observed_at"] = obs
+                mstat = str(r.get("marketStatus", "")).upper()
+                entry["session"] = "마감" if mstat == "CLOSE" else ("장중" if mstat == "OPEN" else "전일마감")
+                entry["source"] = "네이버금융/해외지수"
+                # Fallback to recent 2-day daily candle change if US pre-open transition reports 0.00%
+                if entry["change_pct"] in (None, 0.0):
+                    try:
+                        c_resp = _session().get(
+                            f"https://api.stock.naver.com/chart/foreign/index/{sym}?periodType=dayCandle",
+                            timeout=8,
+                        ).json()
+                        pis = c_resp.get("priceInfos") or []
+                        if len(pis) >= 2:
+                            c1 = _parse_num(pis[-1].get("closePrice"))
+                            c0 = _parse_num(pis[-2].get("closePrice"))
+                            if c1 and c0 and c0 > 0:
+                                entry["close"] = round(c1, 2)
+                                entry["change"] = round(c1 - c0, 2)
+                                entry["change_pct"] = round(((c1 - c0) / c0) * 100.0, 2)
+                                d_last = str(pis[-1].get("localDate", ""))
+                                if len(d_last) == 8:
+                                    entry["trade_date"] = f"{d_last[:4]}-{d_last[4:6]}-{d_last[6:8]}"
+                    except Exception:
+                        pass
+            elif kind == "fx":
+                r = _session().get(f"https://api.stock.naver.com/marketindex/exchange/{sym}", timeout=10).json()
+                info = r.get("exchangeInfo") or {}
+                entry["close"] = _parse_num(info.get("closePrice"))
+                entry["change"] = _parse_num(info.get("fluctuations"))
+                entry["change_pct"] = _parse_num(info.get("fluctuationsRatio"))
+                td, obs = _fmt_kst_observed(info.get("localTradedAt"))
+                entry["trade_date"] = td
+                entry["observed_at"] = obs
+                mstat = str(info.get("marketStatus", "")).upper()
+                entry["session"] = "마감" if mstat == "CLOSE" else "실시간/지연"
+                entry["source"] = "네이버금융/외환"
+        except Exception as exc:
+            logger.warning("거시지표 %s 수집 실패: %s", target["id"], exc)
+        indices.append(entry)
+
+    return {
+        "updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "indices": indices,
+        "breadth": breadth,
+    }
+
+
+def _with_ma(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    closes = [b["c"] for b in bars]
+    for i, b in enumerate(bars):
+        seg5 = closes[max(0, i - 4): i + 1]
+        seg20 = closes[max(0, i - 19): i + 1]
+        b["m5"] = round(sum(seg5) / len(seg5), 1)
+        b["m20"] = round(sum(seg20) / len(seg20), 1)
+    return bars
+
+
+def _aggregate_minute_bars(bars: list[dict[str, Any]], bucket_mins: int) -> list[dict[str, Any]]:
+    """5분봉 원본을 15분봉 / 60분봉 OHLCV로 정확히 집계."""
+    grouped: list[dict[str, Any]] = []
+    cur_key = None
+    cur: dict[str, Any] | None = None
+    for b in bars:
+        raw = b["_raw_dt"]  # YYYYMMDDHHMM
+        day = raw[:8]
+        hh = int(raw[8:10])
+        mm = int(raw[10:12])
+        total_m = hh * 60 + mm
+        b_start = (total_m // bucket_mins) * bucket_mins
+        bh, bm = divmod(b_start, 60)
+        key = f"{day}{bh:02d}{bm:02d}"
+        if key != cur_key:
+            if cur is not None:
+                grouped.append(cur)
+            cur_key = key
+            cur = {
+                "d": f"{day[4:6]}-{day[6:8]} {bh:02d}:{bm:02d}",
+                "o": b["o"],
+                "h": b["h"],
+                "l": b["l"],
+                "c": b["c"],
+                "v": b["v"],
+            }
+        else:
+            assert cur is not None
+            cur["h"] = max(cur["h"], b["h"])
+            cur["l"] = min(cur["l"], b["l"])
+            cur["c"] = b["c"]
+            cur["v"] += b["v"]
+    if cur is not None:
+        grouped.append(cur)
+    return grouped
+
+
+def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
+    """네이버 금융에서 최신 분봉(1m · 5m · 15m · 60m) · 일봉(day) · 주봉(week) 실시간 조회."""
+    from datetime import timedelta
+
+    tf = timeframe.lower().strip()
+    now = datetime.now()
+    end_dt = now.strftime("%Y%m%d%H%M")
+
+    if tf in ("1m", "5m", "15m", "60m"):
+        is_1m = tf == "1m"
+        endpoint = "minute" if is_1m else "minute5"
+        lookback_days = 4 if is_1m else (7 if tf == "5m" else (14 if tf == "15m" else 30))
+        start_dt = (now - timedelta(days=lookback_days)).strftime("%Y%m%d0900")
+        url = (
+            f"https://api.stock.naver.com/chart/domestic/item/{code}/{endpoint}"
+            f"?startDateTime={start_dt}&endDateTime={end_dt}"
+        )
+        r = _session().get(url, timeout=10)
+        if r.status_code != 200:
+            return []
+        raw_list = r.json()
+        if not isinstance(raw_list, list) or not raw_list:
+            return []
+
+        parsed: list[dict[str, Any]] = []
+        for it in raw_list:
+            dt = str(it.get("localDateTime", ""))
+            if len(dt) < 12:
+                continue
+            c = _parse_int(it.get("currentPrice"))
+            if c <= 0:
+                continue
+            o = _parse_int(it.get("openPrice")) or c
+            h = _parse_int(it.get("highPrice")) or max(o, c)
+            l = _parse_int(it.get("lowPrice")) or min(o, c)
+            v = _parse_int(it.get("accumulatedTradingVolume"))
+            parsed.append({
+                "_raw_dt": dt[:12],
+                "d": f"{dt[4:6]}-{dt[6:8]} {dt[8:10]}:{dt[10:12]}",
+                "o": o,
+                "h": h,
+                "l": l,
+                "c": c,
+                "v": v,
+            })
+
+        if tf == "15m":
+            bars = _aggregate_minute_bars(parsed, 15)
+        elif tf == "60m":
+            bars = _aggregate_minute_bars(parsed, 60)
+        else:
+            bars = [{k: v for k, v in p.items() if k != "_raw_dt"} for p in parsed]
+
+        bars = bars[-90:]
+        return _with_ma(bars)
+
+    if tf == "week":
+        url = f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=week&count=80&requestType=0"
+        r = _session().get(url, timeout=10)
+        if r.status_code != 200:
+            return []
+        root = ET.fromstring(r.text)
+        bars = []
+        for el in root.findall(".//item"):
+            parts = el.attrib.get("data", "").split("|")
+            if len(parts) < 6:
+                continue
+            d = parts[0].strip()
+            c = _parse_int(parts[4])
+            if len(d) != 8 or c <= 0:
+                continue
+            o = _parse_int(parts[1]) or c
+            h = _parse_int(parts[2]) or max(o, c)
+            l = _parse_int(parts[3]) or min(o, c)
+            v = _parse_int(parts[5])
+            bars.append({"d": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "o": o, "h": h, "l": l, "c": c, "v": v})
+        return _with_ma(bars[-65:])
+
+    # Default: day
+    hist = fetch_fchart_ohlcv(code, count=90)
+    bars = [{"d": row[1], "o": row[2], "h": row[3], "l": row[4], "c": row[5], "v": row[6]} for row in hist[-75:]]
+    return _with_ma(bars)
+
+
+def fetch_stock_recent_news(code: str, limit: int = 5) -> list[dict[str, str]]:
+    """종목 상세 드로어에서 실시간으로 해당 종목 최신 뉴스 5건을 조회 (로컬 호스트 서버 전용)."""
+    url = f"https://m.stock.naver.com/api/news/stock/{code}?pageSize={limit}&page=1"
+    try:
+        r = _session().get(url, timeout=8)
+        if r.status_code != 200:
+            return []
+        data = r.json()
+        items: list[dict[str, str]] = []
+        for group in data:
+            for it in group.get("items", []):
+                oid = it.get("officeId", "")
+                aid = it.get("articleId", "")
+                link = f"https://n.news.naver.com/mnews/article/{oid}/{aid}" if oid and aid else ""
+                dt_raw = str(it.get("datetime", ""))
+                dt_fmt = f"{dt_raw[:4]}-{dt_raw[4:6]}-{dt_raw[6:8]} {dt_raw[8:10]}:{dt_raw[10:12]}" if len(dt_raw) >= 12 else dt_raw
+                items.append({
+                    "title": html.unescape(re.sub(r"<[^>]+>", "", str(it.get("title", "")))).strip(),
+                    "press": str(it.get("officeName", "")),
+                    "published": dt_fmt,
+                    "url": link,
+                })
+                if len(items) >= limit:
+                    return items
+        return items
+    except Exception:
+        return []

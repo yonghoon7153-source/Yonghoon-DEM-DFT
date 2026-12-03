@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">오늘의 국장 모닝 브리핑</h1>
+    <p class="page-sub">시장 체온·수급 → 업종 강약 → 재무·기술 상위 종목 → 오늘의 국장 만화까지 한 흐름으로 읽습니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
+  </div>
+  <div class="mono muted" style="font-size:var(--fs-2xs);">
+    거래일 기준 {{ S.meta.as_of_date }} · 갱신 {{ S.meta.generated_at }}
+  </div>
+</div>
+
+{# ── 상단 핵심 지표 4타일 (정직한 라벨 · 4/4+5/5 정확 구분) ── #}
+<section class="kpi-grid" aria-label="오늘의 핵심 요약">
+  <div class="kpi-card">
+    <div class="kpi-label">분석 완료 종목 수</div>
+    <div class="kpi-val">{{ S.meta.analyzed_count | fmt_int }}</div>
+    <div class="kpi-note">
+      KOSPI {{ S.meta.market_counts.get('KOSPI', 0) | fmt_int }} ·
+      KOSDAQ {{ S.meta.market_counts.get('KOSDAQ', 0) | fmt_int }} ·
+      ETF {{ S.meta.market_counts.get('ETF', 0) | fmt_int }}
+    </div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">⭐ 기술 조건 5/5 충족</div>
+    <div class="kpi-val gold-ink">{{ S.meta.confirmed_5_5_count | fmt_int }}</div>
+    <div class="kpi-note">5개 기술 조건 통과 (수익률 보장 아님)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">재무 3/4+ &amp; 기술 5/5</div>
+    <div class="kpi-val ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</div>
+    <div class="kpi-note">재무 4/4 · 기술 5/5 동시 {{ S.meta.fin4_and_rebound5_exact | default(0) | fmt_int }}종목</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">🔥 단기 급등 주의</div>
+    <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
+    <div class="kpi-note">1주 +15% 이상 급등 — 추격 매수 주의</div>
+  </div>
+</section>
+
+{# ── 1) 국내 시장 체온 · 수급 + 글로벌 핵심 지표 (시리즈별 관측 시각·세션 명시) ── #}
+<section class="panel" style="margin-bottom:18px;">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title">국내 시장 체온 · 수급 &amp; 글로벌 지표</h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">네이버 금융 경유 KRX·해외 시장 지연 시세 · 각 시장별 기준 시각과 세션(마감/장중)을 분리 표시합니다.</div>
+    </div>
+    <span class="mono muted" style="font-size:var(--fs-3xs);">{{ S.macro.updated_at or '' }}</span>
+  </div>
+
+  <div class="idx-cards">
+    {% for idx in S.macro.indices if idx.id in ('KOSPI', 'KOSDAQ') %}
+    {% set b = S.macro.breadth.get(idx.id, {}) %}
+    {% set up_n = (b.get('rise', 0) + b.get('upper', 0)) %}
+    {% set dn_n = (b.get('fall', 0) + b.get('lower', 0)) %}
+    {% set fl_n = b.get('steady', 0) %}
+    {% set tot_n = (up_n + dn_n + fl_n) or 1 %}
+    <div class="idx-box">
+      <div class="idx-top">
+        <span class="idx-name">{{ idx.name }} <span class="idx-sess">{{ idx.session or '' }}</span></span>
+        <span class="idx-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}">
+          {{ idx.change_pct | fmt_pct(true, 2) }}
+        </span>
+      </div>
+      <div class="idx-close">
+        {% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) }}{% else %}—{% endif %}
+      </div>
+      {% if idx.observed_at %}
+      <div class="idx-obs mono muted">{{ idx.observed_at }}</div>
+      {% endif %}
+      {% set pts = idx.sparkline | sparkline_pts(180, 36, 3) %}
+      {% if pts %}
+      <svg class="spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none" aria-hidden="true">
+        <polyline fill="none" stroke="{% if idx.change_pct is not none and idx.change_pct >= 0 %}var(--up){% else %}var(--down){% endif %}" stroke-width="1.8" points="{{ pts }}"/>
+      </svg>
+      {% endif %}
+
+      {% if b %}
+      {% set up_pct = (up_n * 100 / tot_n) | round(2) %}
+      {% set fl_pct = (fl_n * 100 / tot_n) | round(2) %}
+      {% set dn_pct = (100 - up_pct - fl_pct) | round(2) %}
+      {% set flat_mid = (up_pct + fl_pct / 2) | round(2) %}
+      <div class="breadth-block">
+        <div class="breadth-top-meta">
+          <span class="up">상승 <b>{{ up_n | fmt_int }}</b> <span class="muted">({{ up_pct | round(0) | int }}%)</span></span>
+          <span class="down">하락 <b>{{ dn_n | fmt_int }}</b> <span class="muted">({{ dn_pct | round(0) | int }}%)</span></span>
+        </div>
+        <div class="breadth-bar" title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}">
+          <span class="breadth-up" style="width:{{ up_pct }}%"></span>
+          <span class="breadth-flat" style="width:{{ fl_pct }}%"></span>
+          <span class="breadth-dn" style="width:{{ dn_pct }}%"></span>
+        </div>
+        <div class="breadth-flat-track" style="--mid:{{ flat_mid }}%">
+          <span class="breadth-pointer" style="left:{{ flat_mid }}%" aria-hidden="true"></span>
+          <span class="breadth-flat-pill" title="보합(0%): 전일 종가와 변동이 없는 종목 수">보합 {{ fl_n | fmt_int }}</span>
+        </div>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-cell">
+          <span class="flow-lbl">외국인</span>
+          <b class="flow-val {% if b.foreign_eok is not none and b.foreign_eok > 0 %}up{% elif b.foreign_eok is not none and b.foreign_eok < 0 %}down{% endif %}">{{ b.foreign_eok | fmt_eok }}</b>
+        </div>
+        <div class="flow-cell">
+          <span class="flow-lbl">기관</span>
+          <b class="flow-val {% if b.institution_eok is not none and b.institution_eok > 0 %}up{% elif b.institution_eok is not none and b.institution_eok < 0 %}down{% endif %}">{{ b.institution_eok | fmt_eok }}</b>
+        </div>
+        <div class="flow-cell">
+          <span class="flow-lbl">개인</span>
+          <b class="flow-val {% if b.personal_eok is not none and b.personal_eok > 0 %}up{% elif b.personal_eok is not none and b.personal_eok < 0 %}down{% endif %}">{{ b.personal_eok | fmt_eok }}</b>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {# 글로벌 핵심 지표 균등 4열 그리드 (모바일 2x2 · 시장별 관측 시각·세션 표기) #}
+  <div class="macro-mini-grid">
+    {% for idx in S.macro.indices if idx.id not in ('KOSPI', 'KOSDAQ') %}
+    <div class="macro-mini-card">
+      <div class="mm-head">
+        <span class="mm-name">{{ idx.name.replace('필라델피아 반도체', '반도체 SOX') }}</span>
+        {% if idx.session %}<span class="mm-sess">{{ idx.session }}</span>{% endif %}
+      </div>
+      <div class="mm-val">{% if idx.close is not none %}{{ "{:,.2f}".format(idx.close) if idx.unit == 'pt' else "{:,.1f}원".format(idx.close) }}{% else %}—{% endif %}</div>
+      <div class="mm-chg {% if idx.change_pct is not none and idx.change_pct > 0 %}up{% elif idx.change_pct is not none and idx.change_pct < 0 %}down{% else %}muted{% endif %}">{{ idx.change_pct | fmt_pct(true, 2) }}</div>
+      {% if idx.observed_at %}<div class="mm-obs mono">{{ idx.observed_at }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── 2) 업종/섹터 히트맵 (시장 → 업종 자연 동선 · 9단계 수치 범례 포함) ── #}
+<section class="panel" style="margin-bottom:18px;">
+  <div class="panel-head">
+    <div>
+      <h2 class="panel-title">업종별 1주 흐름 히트맵</h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">업종 동일가중 1주 평균 수익률 · 업종을 누르면 해당 업종 전체 종목을 바로 필터링합니다.</div>
+    </div>
+    <a href="/screener?tab=all" class="panel-more">전체 종목 탐색 →</a>
+  </div>
+  <div class="hm-legend" aria-label="업종 히트맵 9단계 색상 범례">
+    <span class="hm-leg-chip hm-n4">≤-16%</span>
+    <span class="hm-leg-chip hm-n3">-10.5%</span>
+    <span class="hm-leg-chip hm-n2">-5.5%</span>
+    <span class="hm-leg-chip hm-n1">-1.2%</span>
+    <span class="hm-leg-chip hm-0">보합</span>
+    <span class="hm-leg-chip hm-p1">+1.2%</span>
+    <span class="hm-leg-chip hm-p2">+5.5%</span>
+    <span class="hm-leg-chip hm-p3">+10.5%</span>
+    <span class="hm-leg-chip hm-p4">≥+16%</span>
+  </div>
+  <div class="hm-grid">
+    {% for sec in S.sectors[:16] %}
+    <a href="/screener?sector={{ sec.sector | urlencode }}" class="hm-cell {{ sec.avg_1w | heat_cls }}">
+      <div class="hm-name">{{ sec.sector }}</div>
+      <div class="hm-val">{{ sec.avg_1w | fmt_pct(true, 1) }}</div>
+      <div class="hm-sub">{{ sec.count }}종목 · 5/5 {{ sec.confirmed_count }}개</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{# ── 3) 재무·기술 조건 상위 TOP 10 + 4) 💬 오늘의 국장 만화·핫이슈 ── #}
+<section class="home-bottom-grid">
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">오늘의 재무·기술 상위 TOP 10</h2>
+        <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">종목을 클릭하면 차트·재무 4/4·기술 5/5·유동성 위험 체크가 열립니다.</div>
+      </div>
+      <a href="/screener" class="panel-more">TOP 30 · 100 전체 →</a>
+    </div>
+
+    <div class="table-wrap" style="border:0;box-shadow:none;">
+      <table class="stbl">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>종목</th>
+            <th>재무</th>
+            <th>기술</th>
+            <th>종가</th>
+            <th>1Y</th>
+            <th>1M</th>
+            <th>1주</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for x in S.tabs.top30[:10] %}
+          <tr data-stock-open="{{ x.code }}">
+            <td class="td-rank">{{ x.rank }}</td>
+            <td class="td-stock">
+              <div class="st-main">
+                <span class="st-name">{{ x.name }}</span>
+                {% if x.is_confirmed %}<span title="기술 조건 5/5 충족">⭐</span>{% endif %}
+                {% if x.is_surge %}<span title="단기 급등 주의">🔥</span>{% endif %}
+              </div>
+              <div class="st-sub">{{ x.code }} · {{ x.market }} · {{ x.sector }}</div>
+            </td>
+            <td class="num"><span class="score-pill {% if x.fin_score >= 3 %}sc-high{% elif x.fin_score >= 2 %}sc-mid{% else %}sc-low{% endif %}">{{ x.fin_score }}/4</span></td>
+            <td class="num"><span class="score-pill {% if x.rebound_score == 5 %}sc-gold{% elif x.rebound_score >= 4 %}sc-high{% else %}sc-mid{% endif %}">{{ x.rebound_score }}/5</span></td>
+            <td class="num" style="font-weight:650;">{{ x.close | fmt_int }}</td>
+            <td class="num {% if x.dd_1y <= -40 %}dd-deep{% else %}dd-mid{% endif %}">{{ x.dd_1y | fmt_pct }}</td>
+            <td class="num {% if x.dd_1m >= -1 %}dd-zero{% else %}dd-mid{% endif %}">{{ x.dd_1m | fmt_pct }}</td>
+            <td class="num {% if x.ret_1w > 0 %}up{% elif x.ret_1w < 0 %}down{% else %}muted{% endif %}" style="font-weight:620;">{{ x.ret_1w | fmt_pct(true) }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8" class="muted" style="text-align:center;padding:28px;">아직 분석된 종목 데이터가 없습니다.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">💬 오늘의 국장 · 핫이슈 · 유튜브</h2>
+      <a href="/comic" class="panel-more">전체 {{ (B.comic.panel_count or 6) if B.comic else 6 }}컷 보기 →</a>
+    </div>
+
+    {% if B.comic and B.comic.sheet_image %}
+    <a href="/comic" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:12px;background:#ffffff;">
+      <img src="{{ B.comic.sheet_image }}" alt="{{ B.comic.title }}" style="width:100%;max-height:380px;object-fit:contain;display:block;">
+    </a>
+    <div style="font-weight:660;font-size:var(--fs-md);margin-bottom:6px;">{{ B.comic.title }}</div>
+    {% endif %}
+
+    {% if B.hot_topics %}
+    <ul class="news-list">
+      {% for tp in B.hot_topics[:3] %}
+      <li class="news-item">
+        <a href="/comic">
+          <span class="tag-pill tag-mkt" style="margin-right:6px;">{{ tp.topic }}</span>
+          {{ tp.headline }}
+        </a>
+        <div class="news-meta">
+          <span>뉴스 {{ tp.news_count }}건 · 유튜브 {{ tp.video_count }}편</span>
+          <span>{{ ('신빙성 ' ~ tp.credibility) if tp.credibility else '미검수' }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted" style="font-size:var(--fs-xs);">오늘 뉴스·유튜브 브리핑을 아직 수집하지 않았습니다.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

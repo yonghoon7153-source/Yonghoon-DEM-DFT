@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="screener-root">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">국장 반등 신호 스크리너</h1>
+      <p class="page-sub">기준일 {{ S.meta.as_of_date }} · 전종목 {{ S.meta.analyzed_count | fmt_int }}개의 고점 대비 낙폭, 재무 4/4, 기술 조건 5/5를 정리합니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
+    </div>
+    <div id="sc-result-count" class="mono muted" style="font-size:var(--fs-xs);"></div>
+  </div>
+
+  {# ── 빠른 필터 칩 (간결화) ── #}
+  <div class="legend-bar" aria-label="신호 범례 및 빠른 필터">
+    <button type="button" class="lbadge" id="chip-confirmed">⭐ 기술 조건 5/5만</button>
+    <button type="button" class="lbadge" id="chip-hide-surge">🔥 급등 주의 제외</button>
+    <span class="lbadge" style="cursor:default;">📉 약세</span>
+    <span class="lbadge lbadge-in" style="cursor:default;">IN 진입</span>
+    <span class="lbadge lbadge-out" style="cursor:default;">OUT 이탈</span>
+  </div>
+
+  {# ── 메인 탭 ── #}
+  <div class="tab-strip" role="tablist" aria-label="스크리너 탭">
+    <button type="button" class="tab-btn active" data-tab="top30">TOP 30 <span class="tab-cnt">{{ S.tabs.top30 | length }}</span></button>
+    <button type="button" class="tab-btn" data-tab="weekly">⭐ 최근 1주 변동 <span class="tab-cnt">{{ S.tabs.weekly_changes | length }}</span></button>
+    <button type="button" class="tab-btn" data-tab="top100">기술 상위 TOP 100 <span class="tab-cnt">{{ S.tabs.top100 | length }}</span></button>
+    <button type="button" class="tab-btn" data-tab="watch_cand">관찰 후보 <span class="tab-cnt">{{ S.tabs.watch_candidates | length }}</span></button>
+    <button type="button" class="tab-btn" data-tab="etf">ETF 반등 <span class="tab-cnt">{{ S.tabs.etf_rebound | length }}</span></button>
+    <button type="button" class="tab-btn" data-tab="all">전체 종목 <span class="tab-cnt">{{ S.meta.analyzed_count | fmt_int }}</span></button>
+    <button type="button" class="tab-btn" data-tab="watchlist">★ 관심종목</button>
+  </div>
+
+  {# ── 검색 + 모바일 필터 토글 + 표/카드 전환 (UI 3: 모바일 1줄 컴팩트) ── #}
+  <div class="filter-bar" id="filter-bar">
+    <div class="search-row">
+      <input type="search" id="f-search" placeholder="종목명 · 코드 · 업종 검색" aria-label="종목 검색">
+      <button type="button" class="filter-toggle-btn" id="f-toggle-btn" aria-expanded="false" aria-controls="f-selects">
+        필터<span id="f-active-cnt" class="f-cnt-badge" hidden></span>
+      </button>
+      <div class="view-switch" role="group" aria-label="보기 전환">
+        <button type="button" data-view="table" class="active">표</button>
+        <button type="button" data-view="card">카드</button>
+      </div>
+    </div>
+    <div class="filter-selects" id="f-selects">
+      <select id="f-market" aria-label="시장 선택">
+        <option value="ALL">전체 시장</option>
+        <option value="KOSPI">KOSPI</option>
+        <option value="KOSDAQ">KOSDAQ</option>
+        <option value="ETF">ETF</option>
+        <option value="KONEX">KONEX</option>
+      </select>
+      <select id="f-sector" aria-label="업종 선택">
+        <option value="ALL">전체 업종</option>
+        {% for sec in sectors %}
+        <option value="{{ sec }}">{{ sec }}</option>
+        {% endfor %}
+      </select>
+      <select id="f-fin" aria-label="최소 재무 점수">
+        <option value="0">재무 전체</option>
+        <option value="4">재무 4/4</option>
+        <option value="3">재무 3/4+</option>
+        <option value="2">재무 2/4+</option>
+      </select>
+      <select id="f-rebound" aria-label="최소 기술 점수">
+        <option value="0">기술 전체</option>
+        <option value="5">기술 5/5</option>
+        <option value="4">기술 4/5+</option>
+        <option value="3">기술 3/5+</option>
+      </select>
+    </div>
+  </div>
+
+  {# ── 상단 동기화 1줄 sticky 페이지 바 ── #}
+  <div class="pager-top" id="sc-pager-top"></div>
+
+  {# ── 페이지 전환 시 스크롤·포커스 복귀 앵커 ── #}
+  <div id="sc-results-anchor" tabindex="-1" class="results-anchor"></div>
+
+  {# ── 주간 비교 대기 안내 배너 (weekly 탭에서 자동 표시) ── #}
+  <div id="sc-weekly-note" class="weekly-note-box" hidden></div>
+
+  {# ── 데스크톱/가로 스크롤 테이블 ── #}
+  <div class="table-wrap" id="sc-table-wrap">
+    <table class="stbl">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">종목</th>
+          <th data-sort="fin_score">재무</th>
+          <th data-sort="rebound_score">기술</th>
+          <th data-sort="close">종가</th>
+          <th data-sort="dd_5y">5Y</th>
+          <th data-sort="dd_1y">1Y</th>
+          <th data-sort="dd_6m">6M</th>
+          <th data-sort="dd_3m">3M</th>
+          <th data-sort="dd_1m">1M</th>
+          <th data-sort="ret_1w">1주</th>
+          <th data-sort="delta_badge">변동</th>
+        </tr>
+      </thead>
+      <tbody id="sc-tbody">
+        <tr><td colspan="12" class="muted" style="text-align:center;padding:32px;">종목 데이터를 불러오는 중…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  {# ── 모바일 최적화 카드 리스트 ── #}
+  <div class="card-list" id="sc-cards"></div>
+
+  <div class="pager" id="sc-pager"></div>
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+/* tokens.css — lottery-site(Yonghoon-DEM-DFT) 색감 · 타이포 토큰 + 한국 증시 의미색 + OKLab 히트맵.
+ *
+ * 설계 원칙:
+ * 1. 외부 폰트 CDN 없이 저장소 내부 Pretendard(한글 11,172자 포함) · JetBrains Mono 를 직접 서빙한다.
+ * 2. AI 템플릿 같은 보라 그라데이션 · 유리 카드 · 과한 애니메이션을 쓰지 않는다.
+ * 3. 라이트(따뜻한 종이 회백 #f3f2ee)와 다크(차분한 슬레이트 #0f1114) 두 벌을 모두 AA+ 대비로 맞춘다.
+ * 4. 한국 증시 관례: 상승 = 절제된 빨강(--up), 하락 = 절제된 파랑(--down).
+ */
+@font-face {
+  font-family: "Pretendard";
+  src: url("../fonts/Pretendard.subset.woff2") format("woff2-variations"),
+       url("../fonts/Pretendard.subset.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── 라이트 테마 (lottery-site 기반) ── */
+:root {
+  --bg:         #f3f2ee;
+  --surface:    #ffffff;
+  --surface-2:  #f9f8f4;
+  --surface-3:  #edece7;
+  --line:       #dfddd5;
+  --line-2:     #eceae4;
+
+  --ink:        #14161a;
+  --ink-2:      #33383f;
+  --ink-3:      #545b66;
+
+  --accent:      #175d8d;
+  --accent-2:    #0f4569;
+  --accent-soft: #e5eff7;
+  --on-accent:   #ffffff;
+
+  /* 한국 증시 의미색 (상승=빨강, 하락=파랑) */
+  --up:         #c8372d;
+  --up-soft:    #fbeae7;
+  --down:       #175d8d;
+  --down-soft:  #e5eff7;
+
+  --ok:         #1c7a4d;
+  --ok-soft:    #e4f2eb;
+  --bad:        #ab392f;
+  --bad-soft:   #fbeae7;
+  --warn:       #8c5d0e;
+  --warn-soft:  #f7efdb;
+  --gold:       #b0631a;
+  --gold-soft:  #f8ecdf;
+
+  /* 9단계 OKLab 발산형 히트맵 (전 단계 WCAG AA 4.5:1+ 대비 보장) */
+  --hm-0:  #edece7;
+  --hm-n1: #c5d3dd; --hm-n2: #9db7cc; --hm-n3: #2c628a; --hm-n4: #144970;
+  --hm-p1: #e7cac2; --hm-p2: #dba59a; --hm-p3: #a44034; --hm-p4: #88231b;
+
+  --shadow-1: 0 1px 2px rgba(20, 22, 26, .05), 0 1px 3px rgba(20, 22, 26, .04);
+  --shadow-2: 0 6px 20px rgba(20, 22, 26, .10), 0 18px 44px rgba(20, 22, 26, .08);
+
+  --sans: "Pretendard", "Pretendard Variable", system-ui, -apple-system,
+          "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR",
+          "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-3xl: 1.625rem;   /* 26px */
+  --fs-2xl: 1.3125rem;  /* 21px */
+  --fs-xl:  1.125rem;   /* 18px */
+  --fs-lg:  1rem;       /* 16px */
+  --fs-md:  .9375rem;   /* 15px */
+  --fs-sm:  .875rem;    /* 14px */
+  --fs-xs:  .8125rem;   /* 13px */
+  --fs-2xs: .75rem;     /* 12px */
+  --fs-3xs: .71875rem;  /* 11.5px */
+
+  --lh-prose: 1.72;
+  --lh-ui:    1.48;
+  --lh-tight: 1.26;
+
+  --r-sm: 7px;
+  --r:    11px;
+  --r-lg: 15px;
+  --t:    160ms cubic-bezier(.3, .7, .4, 1);
+
+  color-scheme: light;
+}
+
+/* ── 다크 테마 (lottery-site 정본 + 첨부 스크린샷 저눈부심 톤) ── */
+:root[data-theme="dark"] {
+  --bg:         #0f1114;
+  --surface:    #16191e;
+  --surface-2:  #1c2027;
+  --surface-3:  #242931;
+  --line:       #2c323b;
+  --line-2:     #232830;
+
+  --ink:        #e7e8ea;
+  --ink-2:      #c5cbd4;
+  --ink-3:      #9ba2ad;
+
+  --accent:      #6cb2e2;
+  --accent-2:    #9bcef0;
+  --accent-soft: #142b3c;
+  --on-accent:   #0f1114;
+
+  --up:         #ef8a80;
+  --up-soft:    #2e1a18;
+  --down:       #6cb2e2;
+  --down-soft:  #142b3c;
+
+  --ok:         #56c08a;
+  --ok-soft:    #11291f;
+  --bad:        #ef8a80;
+  --bad-soft:   #2e1a18;
+  --warn:       #dcaa61;
+  --warn-soft:  #2b2214;
+  --gold:       #e0a35e;
+  --gold-soft:  #2d2114;
+
+  --hm-0:  #242931;
+  --hm-n1: #2f4354; --hm-n2: #3b5b75; --hm-n3: #6fa7cf; --hm-n4: #8cc4eb;
+  --hm-p1: #4e3b3e; --hm-p2: #7a4c4b; --hm-p3: #d98278; --hm-p4: #f0958b;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .34), 0 1px 3px rgba(0, 0, 0, .28);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, .52), 0 20px 48px rgba(0, 0, 0, .42);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1114; --surface: #16191e; --surface-2: #1c2027; --surface-3: #242931;
+    --line: #2c323b; --line-2: #232830;
+    --ink: #e7e8ea; --ink-2: #c5cbd4; --ink-3: #9ba2ad;
+    --accent: #6cb2e2; --accent-2: #9bcef0; --accent-soft: #142b3c; --on-accent: #0f1114;
+    --up: #ef8a80; --up-soft: #2e1a18; --down: #6cb2e2; --down-soft: #142b3c;
+    --ok: #56c08a; --ok-soft: #11291f; --bad: #ef8a80; --bad-soft: #2e1a18;
+    --warn: #dcaa61; --warn-soft: #2b2214; --gold: #e0a35e; --gold-soft: #2d2114;
+    --hm-0: #242931;
+    --hm-n1: #2f4354; --hm-n2: #3b5b75; --hm-n3: #6fa7cf; --hm-n4: #8cc4eb;
+    --hm-p1: #4e3b3e; --hm-p2: #7a4c4b; --hm-p3: #d98278; --hm-p4: #f0958b;
+    --shadow-1: 0 1px 2px rgba(0,0,0,.34), 0 1px 3px rgba(0,0,0,.28);
+    --shadow-2: 0 8px 24px rgba(0,0,0,.52), 0 20px 48px rgba(0,0,0,.42);
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,94 @@
+"""test_webapp.py — Flask 호스트 서버 라우트, CSP 보안 헤더(인라인 스크립트 금지), 정적 freeze 검증."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "webapp"))
+
+import app as web_app  # noqa: E402
+
+
+def test_all_pages_return_200_and_strict_csp():
+    client = web_app.app.test_client()
+    for route in ("/", "/screener", "/comic", "/guide"):
+        resp = client.get(route)
+        assert resp.status_code == 200, f"{route} failed with {resp.status_code}"
+        csp = resp.headers.get("Content-Security-Policy", "")
+        assert "script-src 'self'" in csp
+        html = resp.get_data(as_text=True)
+        # No inline <script> blocks allowed under strict CSP
+        assert not re.search(r"<script(?![^>]*\bsrc=)[^>]*>", html), f"Inline script found on {route}"
+        # Mandatory disclaimer present on every page
+        assert "투자 권유가 아닙니다." in html
+
+
+def test_json_apis_and_404():
+    client = web_app.app.test_client()
+    for api in ("/api/snapshot.json", "/api/stocks.json", "/api/briefing.json", "/api/palette.json", "/api/status"):
+        r = client.get(api)
+        assert r.status_code == 200
+        assert r.is_json
+
+    r404 = client.get("/no-such-page-xyz")
+    assert r404.status_code == 404
+
+    # Invalid chart timeframe rejected cleanly with 400
+    r_bad_tf = client.get("/api/stock/005930/chart?tf=invalid")
+    assert r_bad_tf.status_code == 400
+
+
+def test_security_headers_and_refresh_auth():
+    """P0-8 & P1-9: 보안 헤더 강화 및 외부 Origin/비로컬 /api/refresh 차단 검증."""
+    client = web_app.app.test_client()
+    r = client.get("/")
+    csp = r.headers.get("Content-Security-Policy", "")
+    assert "object-src 'none'" in csp
+    assert "frame-ancestors 'none'" in csp
+    assert r.headers.get("X-Frame-Options") == "DENY"
+    assert r.headers.get("Permissions-Policy")
+
+    # Cross-origin POST to /api/refresh must be rejected with 403
+    r_csrf = client.post(
+        "/api/refresh",
+        json={"fast": True},
+        headers={"Origin": "https://evil.example.com"},
+    )
+    assert r_csrf.status_code == 403
+
+    # Non-loopback client must be rejected with 403
+    r_lan = client.post(
+        "/api/refresh",
+        json={"fast": True},
+        environ_base={"REMOTE_ADDR": "192.168.0.99"},
+    )
+    assert r_lan.status_code == 403
+
+    # Internal comic files (storyboard/codex_review) must never be served via /comics/
+    assert client.get("/comics/2026-12-03/storyboard.json").status_code == 404
+    assert client.get("/comics/2026-12-03/codex_review_2026-12-03.json").status_code == 404
+
+
+def test_static_freeze_clean_output():
+    """P0-7: 정적 빌드 시 내부 메타 미포함, 전종목 샤드 및 날짜 아카이브 생성 검증."""
+    import freeze as F
+
+    dist = F.build_dist()
+    assert (dist / "index.html").exists()
+    assert (dist / "_headers").exists()
+    assert (dist / "robots.txt").exists()
+    assert (dist / "api" / "details" / "00.json").exists()
+    assert not list(dist.rglob("codex_review*"))
+    assert not list(dist.rglob("storyboard.json"))
+    assert not list(dist.rglob("ready_for_codex.json"))
+    comic_html = (dist / "comic.html").read_text(encoding="utf-8")
+    assert "💬 오늘의 국장 · 핫이슈 · 유튜브" in comic_html
+    assert "Codex 독립 교차검수" not in comic_html
+    assert "data-static-build=\"1\"" in comic_html
+    headers_txt = (dist / "_headers").read_text(encoding="utf-8")
+    assert "Strict-Transport-Security:" in headers_txt
+    assert "X-Frame-Options: DENY" in headers_txt
+    assert "object-src 'none'" in headers_txt

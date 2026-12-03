@@ -1,0 +1,337 @@
+"""news_youtube.py — API 키 없이 국내 증시 핫뉴스 + 경제 유튜브 공식 RSS 수집 및 핵심 이슈 요약."""
+from __future__ import annotations
+
+import calendar
+import email.utils
+import html
+import logging
+import re
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from typing import Any
+from urllib.parse import urlparse
+
+import feedparser
+import requests
+
+from .config import HTTP_HEADERS, YOUTUBE_CHANNELS
+
+KST = timezone(timedelta(hours=9))
+logger = logging.getLogger(__name__)
+
+# Noise filter so shopping promos / non-market clips don't pollute the briefing
+NOISE_KEYWORDS = (
+    "mall", "쇼핑", "특가", "닭도리탕", "맛집", "레시피", "쿠폰", "할인", "공동구매",
+    "구독자 이벤트", "경품", "로또", "운세", "날씨", "연예",
+)
+
+# Domain topic buckets for clustering & beginner-friendly theme tagging
+# Specific macro/global/sector rules run BEFORE broad tech/index terms so US market,
+# Bitcoin, FX, Power ETF, and Inverse ETF articles don't collapse into 반도체·AI.
+TOPIC_RULES: list[tuple[str, tuple[str, ...]]] = [
+    ("미국증시·글로벌", ("뉴욕증시", "나스닥", "S&P", "다우", "월가", "워런 버핏", "버핏", "트럼프", "관세")),
+    ("환율·금리·거시", ("환율", "원/달러", "비트코인", "금리", "연준", "Fed", "파월", "한은", "인플레", "CPI", "국채", "달러")),
+    ("조선·방산·전력", ("조선", "방산", "전력", "변압기", "해저케이블", "대한전선", "원전", "원자력", "효성중공업", "HD현대일렉트릭", "두산에너빌리티")),
+    ("2차전지·자동차", ("2차전지", "배터리", "전기차", "테슬라", "현대차", "기아", "에코프로", "LG에너지", "LG화학")),
+    ("바이오·헬스케어", ("바이오", "제약", "신약", "임상", "알테오젠", "셀트리온", "FDA", "기술수출")),
+    ("화장품·소비·실적", ("화장품", "뷰티", "실적", "어닝", "배당", "밸류업", "자사주", "상법")),
+    ("반도체·AI", ("반도체", "삼성전자", "삼전닉스", "하이닉스", "엔비디아", "AI", "HBM", "TSMC", "파운드리", "필라델피아")),
+    ("코스피·코스닥 지수", ("곱버스", "인버스", "코스피", "코스닥", "증시", "장중", "외국인", "기관", "수급", "신고가", "강세장")),
+]
+
+
+def _clean_text(text: str) -> str:
+    s = html.unescape(text or "")
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _is_noise(title: str) -> bool:
+    low = title.lower()
+    return any(k in low for k in NOISE_KEYWORDS)
+
+
+def _detect_topic(text: str) -> str:
+    low = text.lower()
+    for topic, kws in TOPIC_RULES:
+        if any(kw.lower() in low for kw in kws):
+            return topic
+    return "기타 증시"
+
+
+def _fmt_dt_naver(raw: str) -> str:
+    if len(raw) >= 12 and raw[:12].isdigit():
+        return f"{raw[:4]}-{raw[4:6]}-{raw[6:8]} {raw[8:10]}:{raw[10:12]}"
+    return raw
+
+
+def _fmt_parsed_time(entry: Any) -> str:
+    """RSS/Atom 발행 시각을 정확히 KST(UTC+9)로 변환 (UTC를 로컬시로 오표기하는 버그 수정)."""
+    raw = str(entry.get("published", "") or entry.get("updated", "")).strip()
+    if raw:
+        try:
+            dt = email.utils.parsedate_to_datetime(raw)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            return dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            try:
+                dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                pass
+    tp = entry.get("published_parsed") or entry.get("updated_parsed")
+    if tp:
+        try:
+            ts = calendar.timegm(tp)
+            return datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(KST).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            pass
+    return raw[:16]
+
+
+def fetch_naver_main_news(session: requests.Session, limit: int = 20) -> list[dict[str, Any]]:
+    url = f"https://m.stock.naver.com/api/news/list?category=mainnews&pageSize={limit}&page=1"
+    out: list[dict[str, Any]] = []
+    try:
+        r = session.get(url, timeout=10)
+        r.raise_for_status()
+        for it in r.json():
+            title = _clean_text(it.get("tit", ""))
+            if not title or _is_noise(title):
+                continue
+            oid = str(it.get("oid", ""))
+            aid = str(it.get("aid", ""))
+            link = f"https://n.news.naver.com/mnews/article/{oid}/{aid}" if oid and aid else ""
+            summary = _clean_text(it.get("subcontent", ""))
+            out.append({
+                "title": title,
+                "summary": summary[:160],
+                "source": str(it.get("ohnm", "네이버금융")),
+                "published": _fmt_dt_naver(str(it.get("dt", ""))),
+                "url": link,
+                "topic": _detect_topic(title + " " + summary),
+                "origin": "naver_main",
+            })
+    except Exception as exc:
+        logger.warning("네이버 주요 뉴스 수집 실패: %s", exc)
+    return out
+
+
+def fetch_rss_news(session: requests.Session) -> list[dict[str, Any]]:
+    feeds = [
+        ("매일경제 증권", "https://www.mk.co.kr/rss/50200011/"),
+        ("연합뉴스 경제", "https://www.yna.co.kr/rss/economy.xml"),
+        (
+            "구글뉴스 국내증시",
+            "https://news.google.com/rss/search?q=%EC%BD%94%EC%8A%A4%ED%94%BC+OR+%EC%BD%94%EC%8A%A4%EB%8B%A5+OR+%ED%8A%B9%EC%A7%95%EC%A3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
+        ),
+        (
+            "구글뉴스 반도체·환율",
+            "https://news.google.com/rss/search?q=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90+OR+%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4+OR+%EB%82%98%EC%8A%A4%EB%8B%A5+OR+%ED%99%98%EC%9C%A8+when:1d&hl=ko&gl=KR&ceid=KR:ko",
+        ),
+    ]
+    out: list[dict[str, Any]] = []
+    for label, url in feeds:
+        try:
+            r = session.get(url, timeout=10)
+            if r.status_code != 200:
+                continue
+            fp = feedparser.parse(r.content)
+            for entry in fp.entries[:18]:
+                title = _clean_text(entry.get("title", ""))
+                if not title or _is_noise(title):
+                    continue
+                summary = _clean_text(entry.get("summary", ""))
+                # Strip duplicate trailing publisher from Google News titles
+                source = label
+                if " - " in title and "구글뉴스" in label:
+                    parts = title.rsplit(" - ", 1)
+                    if len(parts[1]) <= 20:
+                        title, source = parts[0].strip(), parts[1].strip()
+                out.append({
+                    "title": title,
+                    "summary": summary[:160] if summary != title else "",
+                    "source": source,
+                    "published": _fmt_parsed_time(entry),
+                    "url": str(entry.get("link", "")),
+                    "topic": _detect_topic(title + " " + summary),
+                    "origin": label,
+                })
+        except Exception as exc:
+            logger.warning("RSS %s 수집 실패: %s", label, exc)
+    return out
+
+
+def fetch_youtube_finance(session: requests.Session, per_channel: int = 6) -> list[dict[str, Any]]:
+    """경제·주식 유튜브 공식 Atom 피드 수집 (API 키 불필요)."""
+    videos: list[dict[str, Any]] = []
+    for ch in YOUTUBE_CHANNELS:
+        cid = ch["channel_id"]
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+        try:
+            r = session.get(url, timeout=10)
+            if r.status_code != 200:
+                continue
+            fp = feedparser.parse(r.content)
+            kept = 0
+            for entry in fp.entries:
+                title = _clean_text(entry.get("title", ""))
+                if not title or _is_noise(title):
+                    continue
+                vid = str(entry.get("yt_videoid", ""))
+                link = str(entry.get("link", "")) or (f"https://www.youtube.com/watch?v={vid}" if vid else "")
+                thumb = f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if vid else ""
+                topic = _detect_topic(title)
+                # Prefer finance/market-relevant videos on general channels like MTN
+                videos.append({
+                    "title": title,
+                    "channel": ch["name"],
+                    "tag": ch["tag"],
+                    "video_id": vid,
+                    "published": _fmt_parsed_time(entry),
+                    "url": link,
+                    "thumbnail": thumb,
+                    "topic": topic,
+                })
+                kept += 1
+                if kept >= per_channel:
+                    break
+        except Exception as exc:
+            logger.warning("유튜브 %s RSS 수집 실패: %s", ch["name"], exc)
+
+    # Sort newest first
+    videos.sort(key=lambda v: v.get("published", ""), reverse=True)
+    return videos
+
+
+def _dedupe_news(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    seen_keys: set[str] = set()
+    deduped: list[dict[str, Any]] = []
+    for it in items:
+        norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", it["title"])[:26].lower()
+        if not norm or norm in seen_keys:
+            continue
+        seen_keys.add(norm)
+        deduped.append(it)
+    return deduped
+
+
+def _dedupe_videos(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """같은 채널·같은 제목의 유튜브 쇼츠+본편 중복 제거 (본편 watch URL 우선 유지)."""
+    seen: dict[str, int] = {}
+    out: list[dict[str, Any]] = []
+    for it in items:
+        norm = re.sub(r"[^가-힣a-zA-Z0-9]", "", it.get("title", ""))[:28].lower()
+        key = f"{it.get('channel','')}:{norm}"
+        if not norm:
+            continue
+        if key in seen:
+            idx = seen[key]
+            # Prefer full watch video over /shorts/ duplicate
+            if "/shorts/" in out[idx].get("url", "") and "/shorts/" not in it.get("url", ""):
+                out[idx] = it
+            continue
+        seen[key] = len(out)
+        out.append(it)
+    return out
+
+
+def _format_market_line(snapshot: dict[str, Any] | None) -> str:
+    if not snapshot:
+        return ""
+    idxs = {i["id"]: i for i in snapshot.get("macro", {}).get("indices", [])}
+    kp = idxs.get("KOSPI")
+    kd = idxs.get("KOSDAQ")
+    fx = idxs.get("USDKRW")
+    parts = []
+    if kp and kp.get("close") is not None:
+        pct = f" ({kp['change_pct']:+.2f}%)" if kp.get("change_pct") is not None else ""
+        parts.append(f"코스피 {kp['close']:,.2f}{pct}")
+    if kd and kd.get("close") is not None:
+        pct = f" ({kd['change_pct']:+.2f}%)" if kd.get("change_pct") is not None else ""
+        parts.append(f"코스닥 {kd['close']:,.2f}{pct}")
+    if fx and fx.get("close") is not None:
+        parts.append(f"원/달러 {fx['close']:,.1f}원")
+    meta = snapshot.get("meta", {})
+    if meta.get("confirmed_5_5_count"):
+        parts.append(f"기술 조건 5/5 충족 {meta['confirmed_5_5_count']}종목")
+    return " · ".join(parts)
+
+
+def collect_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str, Any]:
+    """뉴스 + 유튜브 핫이슈를 수집하고 주제별로 묶어 초보자용 모닝 브리핑 구조 생성."""
+    session = requests.Session()
+    session.headers.update(HTTP_HEADERS)
+
+    naver_news = fetch_naver_main_news(session, limit=20)
+    rss_news = fetch_rss_news(session)
+    all_news = _dedupe_news(naver_news + rss_news)
+    # Sort by published desc, keeping Naver main news prioritized
+    all_news.sort(key=lambda x: (1 if x["origin"] == "naver_main" else 0, x.get("published", "")), reverse=True)
+    kept_news = all_news[:30]
+
+    raw_videos = fetch_youtube_finance(session, per_channel=6)
+    kept_videos = _dedupe_videos(raw_videos)[:20]
+
+    # Count hot topics STRICTLY from the exact included news & video lists (prevents ghost citations!)
+    topic_counter: Counter[str] = Counter()
+    for n in kept_news:
+        if n["topic"] != "기타 증시":
+            topic_counter[n["topic"]] += 2
+    for v in kept_videos:
+        if v["topic"] != "기타 증시":
+            topic_counter[v["topic"]] += 2
+
+    hot_topics: list[dict[str, Any]] = []
+    for topic, score in topic_counter.most_common(5):
+        rel_news = [n for n in kept_news if n["topic"] == topic]
+        rel_vids = [v for v in kept_videos if v["topic"] == topic]
+        headline = rel_news[0]["title"] if rel_news else (rel_vids[0]["title"] if rel_vids else topic)
+        bullets = [n["title"] for n in rel_news[:2]] + [f"[유튜브 · {v['channel']}] {v['title']}" for v in rel_vids[:1]]
+        hot_topics.append({
+            "topic": topic,
+            "heat": score,
+            "headline": headline,
+            "bullets": bullets,
+            "news_count": len(rel_news),
+            "video_count": len(rel_vids),
+        })
+
+    market_line = _format_market_line(snapshot)
+    market_flow: dict[str, Any] = {}
+    if snapshot:
+        market_flow = {
+            "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
+            "as_of_date": snapshot.get("meta", {}).get("as_of_date", ""),
+            "updated_at": snapshot.get("macro", {}).get("updated_at", ""),
+            "indices": [
+                {
+                    "id": i["id"],
+                    "name": i["name"],
+                    "close": i.get("close"),
+                    "change_pct": i.get("change_pct"),
+                    "trade_date": i.get("trade_date", ""),
+                    "observed_at": i.get("observed_at", ""),
+                    "session": i.get("session", ""),
+                }
+                for i in snapshot.get("macro", {}).get("indices", [])
+            ],
+            "breadth_and_investor_flow_eok": snapshot.get("macro", {}).get("breadth", {}),
+        }
+
+    # Align briefing date to market close date (as_of_date) when available
+    snap_date = (snapshot or {}).get("meta", {}).get("as_of_date")
+    b_date = snap_date if (snap_date and snap_date != "-") else datetime.now(KST).strftime("%Y-%m-%d")
+    return {
+        "date": b_date,
+        "generated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "market_line": market_line,
+        "market_flow": market_flow,
+        "hot_topics": hot_topics,
+        "news": kept_news,
+        "youtube": kept_videos,
+    }

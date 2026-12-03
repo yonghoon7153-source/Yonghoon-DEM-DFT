@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="comic-root" data-briefing-url="{{ briefing_api_url or '/api/briefing.json' }}">
+<div class="page-head">
+  <div>
+    <h1 class="page-title">💬 오늘의 국장 · 핫이슈 · 유튜브</h1>
+    <p class="page-sub">기준일 {{ B.date }} · 오늘 증시 주요 뉴스와 경제 유튜브 이슈를 교차 검수하고 6컷 시황 만화로 1분 만에 읽습니다.</p>
+  </div>
+  {% if B.archive and B.archive | length > 1 %}
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+    <span class="muted" style="font-size:var(--fs-2xs);">아카이브:</span>
+    {% for ar in B.archive[:7] %}
+    <a href="{{ '/comic/' ~ ar.date ~ '/' if is_static_build else '/comic?date=' ~ ar.date }}" class="lbadge{% if comic and comic.date == ar.date %} on{% endif %}" style="text-decoration:none;">{{ ar.date }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{# ── 1장짜리 2x3 통짜 멀티컷 시황 만화 ── #}
+{% if comic and comic.sheet_image %}
+<section class="comic-sheet">
+  <div class="comic-sheet-head">
+    <div>
+      <h2 class="comic-sheet-title">{{ comic.title }}</h2>
+      {% if comic.subtitle %}<div class="muted" style="font-size:var(--fs-xs);margin-top:4px;">{{ comic.subtitle }}</div>{% endif %}
+    </div>
+    <span class="tag-pill tag-mkt mono">{{ comic.panel_count or 6 }}컷 만화 · {{ comic.date }}</span>
+  </div>
+  <div class="comic-sheet-full">
+    <img src="{{ comic.sheet_image }}" alt="{{ comic.title }}" class="zoomable-comic">
+  </div>
+</section>
+{% else %}
+<section class="panel" style="margin-bottom:22px;text-align:center;padding:32px 20px;">
+  <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:6px;">오늘의 09:00 바나나 6컷 만화 생성 대기 중</div>
+  <p class="muted" style="margin:0;font-size:var(--fs-xs);">매일 오전 9시 예약 자동화가 오늘 뉴스·유튜브를 읽고 내부 스크립트 검수 후 통짜 6컷 만화 이미지를 생성합니다.</p>
+</section>
+{% endif %}
+
+{# ── 오늘의 핫이슈 Top 5 요약 카드 (카드·드로어 동일 객체, 미검수 정직 표기) ── #}
+{% if B.hot_topics %}
+<section style="margin-bottom:22px;">
+  <div class="panel-head" style="margin-bottom:10px;">
+    <div>
+      <h2 class="panel-title">오늘 뉴스 · 유튜브 집중 핫이슈</h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">기준일 {{ B.date }} · 카드를 클릭하면 원문 대조 요약본과 신빙성 검수 상세가 열립니다.</div>
+    </div>
+  </div>
+  <div class="topic-grid">
+    {% for tp in B.hot_topics %}
+    <button type="button" class="topic-card topic-card-btn" data-topic-idx="{{ loop.index0 }}">
+      <div class="topic-top">
+        <span class="topic-badge">{{ tp.topic }}</span>
+        {% if tp.credibility %}
+        <span class="cred-pill cred-{{ 'high' if tp.credibility == '높음' else ('warn' if tp.credibility == '주의' else 'mid') }}">신빙성 {{ tp.credibility }}</span>
+        {% else %}
+        <span class="cred-pill cred-unreviewed">미검수</span>
+        {% endif %}
+      </div>
+      <div class="topic-hl">{{ tp.headline }}</div>
+      <div class="topic-foot">
+        <span class="topic-meta">뉴스 {{ tp.news_count }}건 · 유튜브 {{ tp.video_count }}편</span>
+        <span class="topic-cta">전체 요약 →</span>
+      </div>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ── 원문 뉴스 + 경제 유튜브 2단 피드 ── #}
+<section class="media-cols">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">주요 경제 · 증시 뉴스</h2>
+      <span class="mono muted" style="font-size:var(--fs-3xs);">{{ B.news | length }}건</span>
+    </div>
+    <ul class="news-list">
+      {% for n in B.news[:20] %}
+      <li class="news-item">
+        <a href="{{ n.url }}" target="_blank" rel="noopener noreferrer">{{ n.title }}</a>
+        <div class="news-meta">
+          <span class="tag-pill tag-mkt">{{ n.topic }}</span>
+          <span>{{ n.source }}</span>
+          <span>{{ n.published }}</span>
+        </div>
+      </li>
+      {% else %}
+      <li class="muted" style="padding:16px 0;">수집된 뉴스가 없습니다.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">경제 · 주식 유튜브 최신 브리핑</h2>
+      <span class="mono muted" style="font-size:var(--fs-3xs);">{{ B.youtube | length }}편</span>
+    </div>
+    <div>
+      {% for v in B.youtube[:14] %}
+      <div class="yt-item">
+        {% if v.thumbnail %}
+        <a href="{{ v.url }}" target="_blank" rel="noopener noreferrer" class="yt-thumb-link">
+          <img class="yt-thumb" src="{{ v.thumbnail }}" alt="{{ v.channel }} 썸네일" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="yt-info">
+          <a href="{{ v.url }}" target="_blank" rel="noopener noreferrer" class="yt-title">{{ v.title }}</a>
+          <div class="news-meta" style="margin-top:4px;">
+            <span style="font-weight:600;color:var(--ink-2);">{{ v.channel }}</span>
+            <span>{{ v.topic }}</span>
+            <span>{{ v.published }}</span>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <p class="muted">수집된 유튜브 영상이 없습니다.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+"""test_analyzer.py — 낙폭 계산, 재무 4/4, 반등 5/5, 급등 주의(🔥) 단위 테스트."""
+from __future__ import annotations
+
+import numpy as np
+
+from krx_desk.analyzer import analyze_ohlcv_series, score_financials
+
+
+def _synthetic_rebound_series():
+    """60거래일 하락 후 최근 15거래일 저점 높이기 + 거래량 동반 반등 시계열."""
+    n = 130
+    dates = [f"2026-{(i // 22) + 1:02d}-{(i % 22) + 1:02d}" for i in range(n)]
+    # Start high at 50,000 -> drop to 20,000 -> bounce cleanly to 24,500
+    closes = np.concatenate([
+        np.linspace(50000, 35000, 50),
+        np.linspace(35000, 20000, 60),
+        np.linspace(20200, 24200, 20),
+    ])
+    # Slightly higher lows in last 10 days vs prior 20
+    opens = closes * 0.995
+    highs = closes * 1.015
+    lows = closes * 0.985
+    volumes = np.concatenate([
+        np.full(110, 100_000.0),
+        np.full(15, 120_000.0),
+        np.full(5, 220_000.0),
+    ])
+    return dates, opens, highs, lows, closes, volumes
+
+
+def test_rebound_5_of_5_and_drawdowns():
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    res = analyze_ohlcv_series(dates, o, h, l, c, v)
+    assert res is not None
+    # Monotonic drawdown ordering: 5Y <= 1Y <= 6M <= 3M <= 1M <= 0
+    assert res["dd_5y"] <= res["dd_1y"] <= res["dd_6m"] <= res["dd_3m"] <= res["dd_1m"] <= 0.0
+    assert res["dd_1y"] < -40.0
+    assert res["dd_1m"] >= -2.0
+    assert res["rebound_score"] >= 4
+    assert len(res["rebound_checks"]) == 5
+    assert len(res["chart"]) == 60
+
+
+def test_surge_warning_flag():
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    # Jump +30% in last 5 days
+    c[-5:] = c[-6] * np.array([1.05, 1.12, 1.18, 1.24, 1.30])
+    h[-5:] = c[-5:] * 1.02
+    l[-5:] = c[-5:] * 0.98
+    o[-5:] = c[-5:] * 0.99
+    res = analyze_ohlcv_series(dates, o, h, l, c, v)
+    assert res is not None
+    assert res["ret_1w"] >= 25.0
+    assert res["is_surge"] is True
+
+
+def test_financial_scoring_4_of_4():
+    fin = {
+        "op_income": 1200,
+        "op_income_prev": 900,
+        "net_income": 950,
+        "revenue_yoy": 18.5,
+        "roe": 14.2,
+        "debt_ratio": 65.0,
+        "per": 12.4,
+        "pbr": 1.6,
+    }
+    score, checks = score_financials(fin, is_etf=False)
+    assert score == 4
+    assert len(checks) == 4
+    assert all(c["passed"] is True for c in checks)
+
+
+def test_financial_scoring_etf_and_missing():
+    score_etf, checks_etf = score_financials(None, is_etf=True)
+    assert score_etf == 0
+    assert checks_etf[0]["key"] == "etf"
+
+    score_none, checks_none = score_financials(None, is_etf=False)
+    assert score_none == 0
+    assert len(checks_none) == 4
+    assert all(c["passed"] is None for c in checks_none)
+
+
+def test_market_cap_parser_100eok_boundary():
+    """P0-1: marketValueRaw < 100억 원 소형주에 절대 1억을 다시 곱하지 않아야 한다."""
+    from krx_desk.collector import parse_market_cap_krw
+
+    # Vitzrosys real case: 93억 1,705만원 (must stay ~9.3B, NOT 931 quadrillion!)
+    vitz = {"marketValueRaw": "9317055840", "marketValue": "93"}
+    assert parse_market_cap_krw(vitz) == 9_317_055_840
+
+    # Just above 100억 boundary
+    above = {"marketValueRaw": "10500000000", "marketValue": "105"}
+    assert parse_market_cap_krw(above) == 10_500_000_000
+
+    # Fallback when only marketValue (억원) is present
+    eok_only = {"marketValue": "124"}
+    assert parse_market_cap_krw(eok_only) == 12_400_000_000
+
+
+def test_volume_ratio_compares_before_rounding():
+    """P1-7: 거래량 비율 1.046배는 반올림하면 1.05지만 원값 < 1.05이므로 불합격이어야 한다."""
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    # Set 20d avg = 100,000 and last 5d avg = 104,600 (ratio = 1.046 -> rounds to 1.05)
+    v[-20:] = 98_466.6667
+    v[-5:] = 104_600.0
+    res = analyze_ohlcv_series(dates, o, h, l, c, v)
+    assert res is not None
+    vol_chk = [chk for chk in res["rebound_checks"] if chk["key"] == "vol"][0]
+    assert res["vol_ratio"] == 1.05
+    assert vol_chk["passed"] is False
+
+
+def test_op_profit_decline_flagged_explicitly():
+    """P1-7: 매출 증가·영업이익 감소 괴리(데브시스터즈 사례)는 체크 상세에 경고 문구가 남아야 한다."""
+    fin = {
+        "op_income": 64,
+        "op_income_prev": 272,
+        "net_income": 50,
+        "revenue_yoy": 25.15,
+        "roe": 10.0,
+        "debt_ratio": 40.0,
+        "per": 15.0,
+        "pbr": 1.8,
+    }
+    score, checks = score_financials(fin, is_etf=False)
+    growth_chk = [c for c in checks if c["key"] == "growth"][0]
+    assert score == 4
+    assert "영업이익 감소" in growth_chk["detail"]
+
+
+def test_honest_weekly_rankings_day1_vs_day6(tmp_path):
+    """P0-4: 첫 기준일에는 비교 대기(None), 과거 동일 탭 확정 이력이 있을 때만 IN/OUT 계산."""
+    from krx_desk import db
+
+    db_file = tmp_path / "test.db"
+    db.init_db(db_file)
+    # Day 1 -> no prior history
+    prev_d, prev_map, back = db.get_previous_rankings("2026-12-03", "top30", db_path=db_file)
+    assert prev_d is None and prev_map == {} and back == 0
+
+    # Save day 1 and check day 2
+    db.save_rankings(
+        "2026-12-03",
+        "top30",
+        [{"code": "005930", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 200000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}],
+        db_path=db_file,
+    )
+    prev_d2, prev_map2, back2 = db.get_previous_rankings("2026-12-04", "top30", db_path=db_file)
+    assert prev_d2 == "2026-12-03"
+    assert back2 == 1
+    assert prev_map2["005930"]["name"] == "삼성전자"

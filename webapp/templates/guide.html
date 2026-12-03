@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">초보자 가이드 · 분석 기준</h1>
+    <p class="page-sub">국장 데이터를 처음 보실 때도 숫자 하나하나의 의미와 한계를 투명하게 확인하고, 추격 매수 없이 스스로 검증할 수 있도록 기준을 공개합니다.</p>
+  </div>
+</div>
+
+<section class="guide-grid">
+  {% for g in glossary %}
+  <article class="guide-card">
+    <span class="tag-pill tag-mkt">{{ g.badge }}</span>
+    <h2 style="font-size:var(--fs-lg);margin-top:8px;">{{ g.term }}</h2>
+    <p>{{ g.desc }}</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="panel" style="margin-bottom:18px;">
+  <div class="panel-head">
+    <h2 class="panel-title">데이터 출처 · 한계 · 이용 안내</h2>
+  </div>
+  <div style="font-size:var(--fs-sm);color:var(--ink-2);line-height:var(--lh-prose);max-width:82ch;word-break:keep-all;">
+    <p style="margin-top:0;">
+      <b>1) 스크리닝 조건의 한계:</b> ‘기술 조건 5/5 충족’과 ‘재무 4/4’는 과거 일봉·연간 재무제표 기반의 규칙 충족 개수일 뿐,
+      향후 수익률이나 바닥 반등을 보장하지 않습니다. 거래정지·관리종목·유상증자·권리락·분기 적자전환 등 개별 기업 공시는 반드시 DART·증권사 원문에서 확인하세요.
+    </p>
+    <p>
+      <b>2) 시세·재무 기준 시각:</b> 국내 지수·일봉·수급은 네이버 금융 경유 KRX 지연 데이터를 기준으로 하며,
+      정기 모닝 브리핑은 매일 <code>{{ schedule_text }}</code>에 직전 완료 거래일 기준으로 갱신됩니다.
+    </p>
+    <p style="margin-bottom:0;">
+      <b>3) 교육·참고 목적:</b> 본 사이트(<code>todaykospi.bmlwork.kr</code>)의 모든 지표·요약·시황 만화는 개인 학습과 정보 정리용이며 투자 권유나 매매 자문이 아닙니다.
+    </p>
+  </div>
+</section>
+
+{% if runs %}
+<section class="panel">
+  <div class="panel-head">
+    <h2 class="panel-title">최근 실행 이력 (로컬 호스트)</h2>
+    <span class="mono muted" style="font-size:var(--fs-3xs);">최근 {{ runs | length }}회</span>
+  </div>
+  <div class="table-wrap" style="border:0;box-shadow:none;">
+    <table class="stbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>시작 시각</th>
+          <th>상태</th>
+          <th>DB 종목</th>
+          <th>분석 완료</th>
+          <th style="text-align:left;">요약</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in runs %}
+        <tr style="cursor:default;">
+          <td class="td-rank">{{ r.id }}</td>
+          <td class="mono" style="text-align:left;">{{ r.started_at }}</td>
+          <td class="num"><span class="score-pill {% if r.status == 'ok' %}sc-high{% else %}sc-low{% endif %}">{{ r.status }}</span></td>
+          <td class="num">{{ r.symbols_count | fmt_int }}</td>
+          <td class="num">{{ r.analyzed_count | fmt_int }}</td>
+          <td style="text-align:left;white-space:normal;min-width:260px;font-size:var(--fs-xs);color:var(--ink-2);">{{ r.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

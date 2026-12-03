@@ -1,0 +1,398 @@
+"""app.py — 국장 반등 데스크 호스트 서버 (Flask + 매일 09:00 KST APScheduler + 정적 빌드 호환).
+
+실행:
+  python webapp/app.py                        # 기본 localhost 전용 http://127.0.0.1:5380
+  HOST=0.0.0.0 PORT=5380 python webapp/app.py # LAN 테스트가 필요할 때만 명시 바인딩
+"""
+from __future__ import annotations
+
+import hmac
+import logging
+import re
+import sys
+import threading
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from krx_desk.config import (  # noqa: E402
+    ADMIN_TOKEN,
+    COMICS_DIR,
+    DB_PATH,
+    ENABLE_SCHEDULER,
+    HOST,
+    PORT,
+    SCHEDULE_HOUR,
+    SCHEDULE_MINUTE,
+    TIMEZONE,
+)
+import content as C  # noqa: E402
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("krx_desk.webapp")
+
+app = Flask(__name__)
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
+app.jinja_env.trim_blocks = True
+app.jinja_env.lstrip_blocks = True
+app.jinja_env.filters.update(C.FILTERS)
+
+_job_lock = threading.Lock()
+_job_state = {"running": False, "last_started": None, "last_finished": None, "last_error": None}
+_scheduler = None
+_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _run_background_refresh(fast: bool = False) -> bool:
+    if not _job_lock.acquire(blocking=False):
+        return False
+    _job_state["running"] = True
+    _job_state["last_started"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    _job_state["last_error"] = None
+
+    def _worker():
+        try:
+            from krx_desk import run_daily  # Lazy import so static freeze needs Flask only
+            run_daily.run_pipeline(fast=fast)
+            _job_state["last_finished"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        except Exception as exc:
+            logger.exception("백그라운드 갱신 오류: %s", exc)
+            _job_state["last_error"] = str(exc)
+        finally:
+            _job_state["running"] = False
+            _job_lock.release()
+
+    t = threading.Thread(target=_worker, name="krx-daily-refresh", daemon=True)
+    t.start()
+    return True
+
+
+def _start_scheduler() -> None:
+    global _scheduler
+    if not ENABLE_SCHEDULER or _scheduler is not None:
+        return
+    try:
+        from apscheduler.schedulers.background import BackgroundScheduler
+        from apscheduler.triggers.cron import CronTrigger
+
+        sched = BackgroundScheduler(timezone=TIMEZONE)
+        sched.add_job(
+            lambda: _run_background_refresh(fast=False),
+            trigger=CronTrigger(hour=SCHEDULE_HOUR, minute=SCHEDULE_MINUTE, timezone=TIMEZONE),
+            id="daily_krx_0900",
+            replace_existing=True,
+            max_instances=1,
+            coalesce=True,
+        )
+        sched.start()
+        _scheduler = sched
+        logger.info("예약 스케줄러 활성화: 매일 %02d:%02d (%s)", SCHEDULE_HOUR, SCHEDULE_MINUTE, TIMEZONE)
+    except Exception as exc:
+        logger.warning("APScheduler 시작 실패: %s", exc)
+
+
+@app.after_request
+def _sec_headers(resp):
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("Referrer-Policy", "same-origin")
+    resp.headers.setdefault("X-Frame-Options", "DENY")
+    resp.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()")
+    resp.headers.setdefault(
+        "Content-Security-Policy",
+        "default-src 'self'; img-src 'self' data: https://i.ytimg.com; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self'; "
+        "connect-src 'self'; object-src 'none'; form-action 'self'; "
+        "base-uri 'none'; frame-ancestors 'none'",
+    )
+    return resp
+
+
+def _asset_version() -> str:
+    try:
+        paths = []
+        for sub in ("css", "js"):
+            d = Path(app.static_folder) / sub
+            if d.is_dir():
+                paths.extend(d.glob("*"))
+        return str(int(max(p.stat().st_mtime for p in paths)))
+    except Exception:
+        return "1"
+
+
+def _sanitize_public_briefing(b: dict) -> dict:
+    """정적 공개 배포 시 내부 검수 메타(codex_review, 로컬 경로 등)를 제거."""
+    if not app.config.get("STATIC_FREEZE"):
+        return b
+    out = dict(b)
+    out.pop("codex_review", None)
+    if isinstance(out.get("comic"), dict):
+        c = dict(out["comic"])
+        c.pop("generator", None)
+        out["comic"] = c
+    return out
+
+
+def _is_authorized_refresh() -> bool:
+    """P0-8: /api/refresh 접근 통제 (로컬 루프백 + Same-Origin, 또는 ADMIN_TOKEN 일치)."""
+    provided = request.headers.get("X-Admin-Token", "").strip()
+    if ADMIN_TOKEN and provided and hmac.compare_digest(provided, ADMIN_TOKEN):
+        return True
+    remote = (request.remote_addr or "").strip()
+    if remote not in ("127.0.0.1", "::1", "localhost"):
+        return False
+    # Same-origin CSRF check for browser POSTs
+    origin = request.headers.get("Origin") or request.headers.get("Referer") or ""
+    if origin:
+        parsed = urlparse(origin)
+        host_parsed = urlparse(request.host_url)
+        if parsed.netloc != host_parsed.netloc:
+            return False
+    return True
+
+
+@app.context_processor
+def _inject():
+    snap = C.load_snapshot()
+    next_run = None
+    if _scheduler is not None:
+        job = _scheduler.get_job("daily_krx_0900")
+        if job and job.next_run_time:
+            next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
+    return {
+        "asset_version": _asset_version(),
+        "nav": C.NAV_ITEMS,
+        "macro_indices": snap.get("macro", {}).get("indices", []),
+        "meta": snap.get("meta", {}),
+        "schedule_text": C.schedule_summary(),
+        "next_run": next_run,
+        "is_static_build": bool(app.config.get("STATIC_FREEZE", False)),
+    }
+
+
+@app.route("/")
+def home():
+    snap = C.load_snapshot()
+    briefing = _sanitize_public_briefing(C.load_briefing())
+    return render_template("home.html", active="home", title="모닝 브리핑", S=snap, B=briefing)
+
+
+@app.route("/screener")
+def screener():
+    snap = C.load_snapshot()
+    sectors = [s["sector"] for s in snap.get("sectors", [])]
+    return render_template("screener.html", active="screener", title="반등 신호 스크리너", S=snap, sectors=sectors)
+
+
+def _render_comic_for_date(req_date: str | None):
+    snap = C.load_snapshot()
+    if req_date and not _DATE_RE.match(req_date):
+        abort(400)
+    briefing = _sanitize_public_briefing(C.load_briefing(target_date=req_date))
+    selected_comic = briefing.get("comic")
+    active_date = briefing.get("date")
+    api_url = (
+        f"/api/briefing/{active_date}.json"
+        if (active_date and _DATE_RE.match(str(active_date)))
+        else "/api/briefing.json"
+    )
+    return render_template(
+        "comic.html",
+        active="comic",
+        title="오늘의 국장 · 핫이슈 · 유튜브",
+        S=snap,
+        B=briefing,
+        comic=selected_comic,
+        briefing_api_url=api_url,
+    )
+
+
+@app.route("/comic")
+def comic():
+    req_date = request.args.get("date", "").strip() or None
+    return _render_comic_for_date(req_date)
+
+
+@app.route("/comic/<date_str>/")
+def comic_by_date(date_str: str):
+    return _render_comic_for_date(date_str.strip())
+
+
+@app.route("/guide")
+def guide():
+    snap = C.load_snapshot()
+    runs = [] if app.config.get("STATIC_FREEZE") else C.recent_run_logs()
+    return render_template(
+        "guide.html",
+        active="guide",
+        title="초보자 가이드 · 분석 기준",
+        S=snap,
+        glossary=C.BEGINNER_GLOSSARY,
+        runs=runs,
+        job_state=_job_state,
+    )
+
+
+# ── JSON APIs (both live server & static freeze.py compatible) ──────────────
+@app.route("/api/snapshot.json")
+def api_snapshot():
+    return jsonify(C.load_snapshot())
+
+
+@app.route("/api/stocks.json")
+def api_stocks():
+    return jsonify(C.load_stocks_index())
+
+
+@app.route("/api/featured_details.json")
+def api_featured_details():
+    return jsonify(C.load_featured_details())
+
+
+@app.route("/api/details/<bucket>.json")
+def api_detail_shard(bucket: str):
+    if not re.match(r"^\d{2}$", bucket):
+        abort(404)
+    return jsonify(C.load_detail_shard(bucket))
+
+
+@app.route("/api/briefing.json")
+def api_briefing():
+    return jsonify(_sanitize_public_briefing(C.load_briefing()))
+
+
+@app.route("/api/briefing/<date_str>.json")
+def api_briefing_by_date(date_str: str):
+    if not _DATE_RE.match(date_str):
+        abort(404)
+    return jsonify(_sanitize_public_briefing(C.load_briefing(target_date=date_str)))
+
+
+@app.route("/api/palette.json")
+def api_palette():
+    return jsonify({"items": C.palette_items(C.load_snapshot(), C.load_stocks_index())})
+
+
+@app.route("/api/stock/<code>")
+def api_stock_detail(code: str):
+    """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트 반환."""
+    code = code.strip()
+    if not code or len(code) > 12:
+        abort(400)
+    featured = C.load_featured_details()
+    if code in featured:
+        return jsonify(featured[code])
+    # Fast sharded lookup before SQLite
+    acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
+    shard = C.load_detail_shard(f"{acc:02d}")
+    if code in shard:
+        return jsonify(shard[code])
+    if DB_PATH.exists():
+        from krx_desk import analyzer  # Lazy import
+        detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
+        if detail:
+            return jsonify(detail)
+    abort(404)
+
+
+@app.route("/api/stock/<code>/chart")
+def api_stock_chart(code: str):
+    """최신 분봉(1m · 5m · 15m · 60m) · 일봉(day) · 주봉(week) 실시간 차트 API."""
+    tf = request.args.get("tf", "day").strip().lower()
+    if tf not in ("1m", "5m", "15m", "60m", "day", "week"):
+        abort(400)
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"code": code, "timeframe": tf, "bars": []})
+    try:
+        from krx_desk import collector  # Lazy import
+        bars = collector.fetch_stock_chart(code.strip(), timeframe=tf)
+    except Exception as exc:
+        logger.warning("차트 조회 실패 (%s %s): %s", code, tf, exc)
+        bars = []
+    return jsonify({
+        "code": code.strip(),
+        "timeframe": tf,
+        "bars": bars,
+        "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    })
+
+
+@app.route("/api/stock/<code>/news")
+def api_stock_news(code: str):
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"items": []})
+    from krx_desk import collector  # Lazy import
+    return jsonify({"items": collector.fetch_stock_recent_news(code.strip(), limit=5)})
+
+
+@app.route("/api/status")
+def api_status():
+    if app.config.get("STATIC_FREEZE"):
+        abort(404)
+    snap = C.load_snapshot()
+    return jsonify({
+        "job": _job_state,
+        "meta": snap.get("meta", {}),
+        "schedule": C.schedule_summary(),
+        "runs": C.recent_run_logs()[:5],
+    })
+
+
+@app.route("/api/refresh", methods=["POST"])
+def api_refresh():
+    """로컬 호스트 서버 전용 수동 갱신 (루프백 + Same-Origin 또는 ADMIN_TOKEN 필수)."""
+    if app.config.get("STATIC_FREEZE"):
+        return jsonify({"error": "정적 배포 환경에서는 서버 갱신을 지원하지 않습니다."}), 405
+    if not _is_authorized_refresh():
+        return jsonify({"error": "로컬 관리자 권한이 필요합니다."}), 403
+    fast = bool((request.get_json(silent=True) or {}).get("fast", False))
+    started = _run_background_refresh(fast=fast)
+    if not started:
+        return jsonify({"status": "already_running", "job": _job_state}), 202
+    return jsonify({"status": "started", "fast": fast, "job": _job_state}), 202
+
+
+@app.route("/comics/<path:filename>")
+def serve_comic_asset(filename: str):
+    # Only allow public comic sheet images
+    if not re.match(r"^\d{4}-\d{2}-\d{2}/sheet\.(jpg|jpeg|png|webp)$", filename):
+        abort(404)
+    return send_from_directory(COMICS_DIR, filename)
+
+
+@app.route("/favicon.svg")
+def favicon():
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+        '<rect width="32" height="32" rx="7" fill="#175d8d"/>'
+        '<path d="M6 21l6-6 4.5 3.5L26 10" fill="none" stroke="#fff" stroke-width="2.6" '
+        'stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="26" cy="10" r="2.2" fill="#ef8a80"/>'
+        "</svg>"
+    )
+    return app.response_class(svg, mimetype="image/svg+xml")
+
+
+@app.errorhandler(404)
+def not_found(_e):
+    return render_template("404.html", active=None, title="페이지를 찾을 수 없습니다"), 404
+
+
+def main() -> None:
+    _start_scheduler()
+    logger.info("국장 반등 데스크 서버 시작 → http://%s:%d", HOST, PORT)
+    app.run(host=HOST, port=PORT, debug=False, threaded=True)
+
+
+if __name__ == "__main__":
+    main()

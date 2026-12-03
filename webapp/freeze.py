@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""freeze.py — Cloudflare Pages(todaykospi.bmlwork.kr)용 정적 사이트 생성기.
+
+특징:
+1. Flask + 표준 라이브러리만으로 클린 CI 환경에서 빌드 가능 (NumPy/Pandas 미설치 OK).
+2. 스테이징 디렉터리(.dist_staging)에 전체 빌드·검증 완료 후 dist/로 원자적 교체 (실패 시 기존본 보존).
+3. 전종목(4,392개) 64개 샤드 상세 JSON(/api/details/00..63.json) 및 날짜별 아카이브(/comic/YYYY-MM-DD/) 포함.
+4. 내부 검수 메타(codex_review, storyboard, ready_for_codex, 로컬 경로) 완전 차단 + 엄격 보안 헤더(_headers).
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import app as A  # noqa: E402
+import content as C  # noqa: E402
+from krx_desk.config import COMICS_DIR, LATEST_DIR  # noqa: E402
+
+DIST = HERE / "dist"
+STAGING = HERE / ".dist_staging"
+STATIC = HERE / "static"
+
+ROUTES = {
+    "/": "index.html",
+    "/screener": "screener.html",
+    "/comic": "comic.html",
+    "/guide": "guide.html",
+}
+
+API_EXPORTS = (
+    "snapshot.json",
+    "stocks.json",
+    "featured_details.json",
+    "briefing.json",
+    "palette.json",
+)
+
+
+def headers_file(csp: str) -> str:
+    public_csp = csp + "; upgrade-insecure-requests" if "upgrade-insecure-requests" not in csp else csp
+    return (
+        "# Cloudflare Pages hardened security & cache headers (todaykospi.bmlwork.kr)\n"
+        "/*\n"
+        "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: same-origin\n"
+        "  X-Frame-Options: DENY\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n"
+        "  Cross-Origin-Opener-Policy: same-origin\n"
+        "  Cross-Origin-Resource-Policy: same-origin\n"
+        f"  Content-Security-Policy: {public_csp}\n"
+        "/static/*\n"
+        "  Cache-Control: public, max-age=86400\n"
+        "/static/fonts/*\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n"
+        "/api/*\n"
+        "  Cache-Control: public, max-age=300\n"
+        "/comics/*\n"
+        "  Cache-Control: public, max-age=3600\n"
+    )
+
+
+def robots_file() -> str:
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+    )
+
+
+def build_dist() -> Path:
+    A.app.config["STATIC_FREEZE"] = True
+    try:
+        client = A.app.test_client()
+        if STAGING.exists():
+            shutil.rmtree(STAGING)
+        STAGING.mkdir(parents=True)
+
+        csp = None
+        for route, filename in ROUTES.items():
+            resp = client.get(route)
+            if resp.status_code != 200:
+                raise SystemExit(f"{route} -> HTTP {resp.status_code}")
+            csp = csp or resp.headers["Content-Security-Policy"]
+            (STAGING / filename).write_bytes(resp.data)
+
+        r404 = client.get("/__not_found__")
+        if r404.status_code != 404:
+            raise SystemExit(f"404 page returned {r404.status_code}")
+        (STAGING / "404.html").write_bytes(r404.data)
+
+        # Core API JSON exports
+        api_dir = STAGING / "api"
+        api_dir.mkdir()
+        for name in API_EXPORTS:
+            r = client.get(f"/api/{name}")
+            if r.status_code != 200:
+                raise SystemExit(f"/api/{name} -> HTTP {r.status_code}")
+            (api_dir / name).write_bytes(r.data)
+
+        # P0-7: Export ALL 64 stock detail shards for 100% (4,392/4,392) static stock drawer coverage
+        src_details = LATEST_DIR / "details"
+        if src_details.is_dir():
+            dst_details = api_dir / "details"
+            dst_details.mkdir()
+            for shard_file in sorted(src_details.glob("*.json")):
+                if re.match(r"^\d{2}\.json$", shard_file.name):
+                    shutil.copy2(shard_file, dst_details / shard_file.name)
+
+        # P0-6 & P0-7: Export date-bundled archive HTML (/comic/YYYY-MM-DD/index.html) & JSON (/api/briefing/YYYY-MM-DD.json)
+        briefing_meta = C.load_briefing()
+        archive = briefing_meta.get("archive") or []
+        briefing_dir = api_dir / "briefing"
+        briefing_dir.mkdir(exist_ok=True)
+        for ar in archive:
+            dt = str(ar.get("date", "")).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", dt):
+                continue
+            r_html = client.get(f"/comic/{dt}/")
+            if r_html.status_code == 200:
+                day_page_dir = STAGING / "comic" / dt
+                day_page_dir.mkdir(parents=True, exist_ok=True)
+                (day_page_dir / "index.html").write_bytes(r_html.data)
+            r_json = client.get(f"/api/briefing/{dt}.json")
+            if r_json.status_code == 200:
+                (briefing_dir / f"{dt}.json").write_bytes(r_json.data)
+
+        (STAGING / "favicon.svg").write_bytes(client.get("/favicon.svg").data)
+        shutil.copytree(STATIC, STAGING / "static")
+
+        # P1-9: Whitelist ONLY public rendered comic sheet images (NEVER copy storyboard/codex_review/ready_for_codex/svg!)
+        if COMICS_DIR.exists():
+            dst_comics = STAGING / "comics"
+            dst_comics.mkdir(exist_ok=True)
+            for item in COMICS_DIR.iterdir():
+                if not item.is_dir() or not re.match(r"^\d{4}-\d{2}-\d{2}$", item.name):
+                    continue
+                for ext in ("sheet.jpg", "sheet.jpeg", "sheet.png", "sheet.webp"):
+                    src_img = item / ext
+                    if src_img.exists():
+                        (dst_comics / item.name).mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src_img, dst_comics / item.name / ext)
+
+        (STAGING / "_headers").write_text(headers_file(csp or "default-src 'self'"), encoding="utf-8")
+        (STAGING / "robots.txt").write_text(robots_file(), encoding="utf-8")
+
+        # Security & integrity guards BEFORE swapping into dist/
+        for html_file in STAGING.rglob("*.html"):
+            txt = html_file.read_text(encoding="utf-8")
+            if re.search(r"<script(?![^>]*\bsrc=)[^>]*>", txt):
+                raise SystemExit(f"{html_file} 안에 인라인 <script>가 발견되었습니다 (CSP 위반)")
+            if "C:\\Users\\" in txt or "Codex 독립 교차검수" in txt:
+                raise SystemExit(f"{html_file} 안에 내부 메타/로컬 경로가 포함되었습니다")
+
+        for leaked in ("storyboard.json", "ready_for_codex.json"):
+            if list(STAGING.rglob(leaked)):
+                raise SystemExit(f"내부 파일 {leaked}이(가) 공개 산출물에 포함되었습니다")
+
+        # Atomic directory swap: preserve old dist/ until staging passes 100%
+        backup = HERE / ".dist_old"
+        if backup.exists():
+            shutil.rmtree(backup)
+        if DIST.exists():
+            DIST.rename(backup)
+        STAGING.rename(DIST)
+        if backup.exists():
+            shutil.rmtree(backup, ignore_errors=True)
+
+        files = [p for p in DIST.rglob("*") if p.is_file()]
+        total_mb = sum(p.stat().st_size for p in files) / (1024 * 1024)
+        print(f"dist/ 빌드 완료 — 파일 {len(files)}개, 총 {total_mb:.2f} MB")
+        return DIST
+    finally:
+        A.app.config["STATIC_FREEZE"] = False
+        if STAGING.exists():
+            shutil.rmtree(STAGING, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    build_dist()
