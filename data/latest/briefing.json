@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "generated_at": "2026-12-04 00:44",
-  "market_line": "코스피 5,518.27 (+3.17%) · 코스닥 756.13 (+3.27%) · 원/달러 1,320.3원 · 기술 조건 5/5 충족 402종목",
+  "market_line": "코스피 5,518.27 (+3.17%) · 코스닥 756.13 (+3.27%) · 원/달러 1,321.2원 · 기술 조건 5/5 충족 402종목",
   "hot_topics": [
     {
       "topic": "반도체·AI",
@@ -609,7 +609,7 @@
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-03",
-    "updated_at": "2026-12-04 02:55 KST",
+    "updated_at": "2026-12-04 03:23 KST",
     "indices": [
       {
         "id": "KOSPI",
@@ -632,37 +632,37 @@
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1320.3,
-        "change_pct": -0.54,
+        "close": 1321.2,
+        "change_pct": -0.47,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 02:51 KST",
+        "observed_at": "12-04 03:19 KST",
         "session": "실시간/지연"
       },
       {
         "id": "IXIC",
         "name": "나스닥",
-        "close": 24845.46,
-        "change_pct": 0.63,
+        "close": 24746.54,
+        "change_pct": 0.23,
         "trade_date": "2026-12-03",
-        "observed_at": "12-04 02:55 KST",
+        "observed_at": "12-04 03:23 KST",
         "session": "장중"
       },
       {
         "id": "INX",
         "name": "S&P 500",
-        "close": 7416.16,
-        "change_pct": 0.2,
+        "close": 7396.96,
+        "change_pct": -0.06,
         "trade_date": "2026-12-03",
-        "observed_at": "12-04 02:55 KST",
+        "observed_at": "12-04 03:23 KST",
         "session": "장중"
       },
       {
         "id": "SOX",
         "name": "필라델피아 반도체",
-        "close": 10039.2,
-        "change_pct": 4.28,
+        "close": 9937.59,
+        "change_pct": 3.23,
         "trade_date": "2026-12-03",
-        "observed_at": "12-04 02:55 KST",
+        "observed_at": "12-04 03:23 KST",
         "session": "장중"
       }
     ],
