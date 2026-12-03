@@ -1,0 +1,135 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "tar_file": "stepA2b_g16_results.tar.gz",
+  "tar_bytes": 29902251,
+  "tar_sha256": "5fcc43e2dd01b80d93452b2990a4ecaa7b71615f656343a16eb566ecc2162db4",
+  "n_new_arms": 13,
+  "sha_match": "13/13",
+  "total_new_data_rows": 311892,
+  "total_dup_steps": 0,
+  "total_nonfinite": 0,
+  "max_floor_penetration": 0.0,
+  "max_abs_momentum_residual": 9.354631869476493e-17,
+  "crosscheck_100": {
+    "crosscheck_ok": true,
+    "diffs": {
+      "d_phi_m": 0.0,
+      "d_phi_d": 2.220446049250313e-16,
+      "d_p_bot_over_E": 0.0,
+      "d_o10": 9.540979117872439e-18
+    }
+  },
+  "k10_g16_ratios_P_S_over_P_F05_at_086": [
+    1.628248,
+    1.258315,
+    1.449507
+  ],
+  "k10_g16_ratios_P_S_over_P_F05_at_090": [
+    1.297603,
+    1.224574,
+    1.232626
+  ],
+  "k10_g16_dphi_m_F05_minus_S": [
+    0.01431,
+    0.010881,
+    0.014708
+  ],
+  "k02_g12_dphi_m_F_minus_A_mu05": [
+    0.013218,
+    0.001144,
+    -0.001036
+  ],
+  "k02_g12_dphi_m_F_minus_A_mu00": [
+    0.008054,
+    -0.007936,
+    0.000981
+  ],
+  "k10_f00_g12_to_g16_dphi_d": [
+    0.004439,
+    0.009466,
+    0.00534
+  ],
+  "per_arm_csv_audit": {
+    "K10_F05_g16_s303": {
+      "sha256": "6ea1c41c92dcc85b2ba93ac983ed965b0bd166eaa33ef3ee18939a1fe8f4b58f",
+      "data_rows": 29767,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_S_g12_s303": {
+      "sha256": "1096bb96eb2a56bd93e9b951a472132a8b6cfcf25b9e719c360139b089032c93",
+      "data_rows": 20405,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K02_F00_g12_s303": {
+      "sha256": "e2d9b2e400e71c72fc7e3e68a33b5cb72f351cafd866ad4ab9b3ee0fe2f7a28d",
+      "data_rows": 18329,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_F00_g12_s303": {
+      "sha256": "c95cdb1540f06096c5fb4366ae4462c123d77ddfa798d5f7f6e33aafc29ec005",
+      "data_rows": 23844,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K02_F05_g12_s303": {
+      "sha256": "9c311257e119cde60290629fba318ab553cd669444798eacbcb18a7c36f2cf30",
+      "data_rows": 14227,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_F05_g12_s303": {
+      "sha256": "b66a936fd14f1a059527180a8d7e398984fbb46718076bccfe000f6feb50ced6",
+      "data_rows": 21756,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_S_g16_s303": {
+      "sha256": "e639822b6116ef960011d05a466878952587c366570efd87558497666e831a83",
+      "data_rows": 28376,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_F00_g16_s303": {
+      "sha256": "dcd69a7f531cb75a7e60cce703c655e3c50147b00be7a2db73404ff39ecbba06",
+      "data_rows": 32328,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_S_g16_s202": {
+      "sha256": "a96b5e24765e1685ea089b3167ee8111fe233766258f7a501c3638555969f5ec",
+      "data_rows": 28738,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_F00_g16_s202": {
+      "sha256": "3d7c6f070b987f7969be7c7bac971273e0858ed49f72ee6251126d09fec94895",
+      "data_rows": 31782,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K02_A05_g12_s303": {
+      "sha256": "451b4550b4ab6874e8b22ec08b6a85733737750588d565884ea37ca6d6363409",
+      "data_rows": 14318,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K02_A00_g12_s303": {
+      "sha256": "389fff1f45f88e26a9ebe05cdc0507dd003be01ab76fca30c52beca44a3faf78",
+      "data_rows": 18252,
+      "dup_steps": 0,
+      "nonfinite": 0
+    },
+    "K10_F05_g16_s202": {
+      "sha256": "695bfd4ddbd85c77d2414e9c2719e563dd163d74c442b1f7653746c78aa1a77d",
+      "data_rows": 29770,
+      "dup_steps": 0,
+      "nonfinite": 0
+    }
+  }
+}

@@ -47,11 +47,11 @@
 
 ## 3. 정직한 진단 기록 및 Phase 1 반영 항목 (결함 은폐 0건)
 
-1. **Phase 0 1차 런(`382488`)에서 포착·수정 완료한 2건**:
-   - `run_phase0_gpu.slurm` 의 `set -o pipefail` 누락 및 `additives.py` 미포함, `mpm3d_compaction.py` 준정적 가드(`V/c_P = 0.098 > 0.01`) 미지정 → Phase 0B에서 `additives.py` 포함, `set -uo pipefail`, `--platen-mach 0.01` 지정으로 `P0-A0..A2` 전수 해소.
+1. **Phase 0 1차 런(`382488`)에서 포착·정리한 2건 (`3A-0B02` 표 정합)**:
+   - `run_phase0_gpu.slurm` 의 `set -o pipefail` 누락 및 `additives.py` 미포함, `mpm3d_compaction.py` 준정적 가드(`V/c_P = 0.098 > 0.01`) 미지정 → Phase 0B에서 `additives.py` 포함 및 `set -uo pipefail`로 `P0-A0/A1` 통과를 확보했고, `P0-A2`는 원 고속·400프레임 조건(`P0-A2_legacy`)에서는 여전히 `RC=1` 미수렴으로 분리 기록하고 속도·예산을 함께 변경한 `P0-A2_qs001` (`--platen-mach 0.01 --frames 2000`)에서 `RC=0` 수렴을 확보했다.
    - `P0-B1/B2` 500스텝 스모크가 상판 이동량 `2.8–9.4 nm`로 입자 미접촉(`max_p_top = 0.0`) → Phase 0B `RUN_LOAD_UNLOAD`에서 `z_lid`를 베드 상단(`+0.5 dx`)에서 시작해 `300 MPa` 실하중 도달 후 탈압을 수행해 비공허 U4/U8 검증 완료.
 2. **레거시 고속 대조(`P0-A2_legacy`, `--allow-fast-platen --frames 400`) 결과**:
-   - `V/c_P = 0.098` 고속 가압에서는 `porosity = 0.00%` (원시값 `-28.21%`) 과압착과 `wallP_end = 0.2312 GPa` 미수렴으로 `mpm3d_compaction.py` 자체 수렴 게이트가 `RC=1` 로 거부했다. 반면 동일 입력에 `--platen-mach 0.01 --frames 2000` 을 준 `P0-A2_qs001` 은 프레임 1,128에서 `wallP = 0.2979 GPa`, `porosity_settled = 15.673%` 로 깨끗이 수렴해 준정적 한계(`V/c_P ≤ 0.01`)의 필수성을 재확인했다. *(원장 `CL-94` 에 따라 외부 실험 앵커로 인용 금지)*
+   - `V/c_P = 0.098` 고속·400프레임 가압에서는 `porosity = 0.00%` (원시값 `-28.21%`) 과압착과 `wallP_end = 0.2312 GPa` 미수렴으로 `mpm3d_compaction.py` 자체 수렴 게이트가 `RC=1` 로 거부했다. 반면 동일 입력에 `--platen-mach 0.01 --frames 2000` 으로 속도와 프레임 예산을 **함께** 변경한 `P0-A2_qs001` 은 프레임 1,128에서 `wallP = 0.2979 GPa`, `porosity_settled = 15.673%` 로 수렴했다(속도와 예산을 동시 변경했으므로 속도 변경 단독의 필수성은 `[미확인]`). *(원장 `CL-94` 에 따라 외부 실험 앵커로 인용 금지)*
 3. **Phase 0B에서 새로 포착해 Phase 1에 즉시 반영하는 2건**:
    - **단일 서브스텝 격자면 통과 스파이크**: 이산 격자면 `z_node = k·dx` 를 상판이 통과하는 단일 서브스텝에서 순간 임펄스 피크(`max_p_top_sub = 32.45 / 161.14 GPa`)가 기록되는 반면, 20-서브스텝 프레임 평균 `wallP` 는 `0.002 → 0.308 / 0.323 GPa` (상·하판 힘 평형 `0.37% / 5.77%`)로 매끄럽다. Phase 1에서는 프레임 평균 `wallP` 를 공식 판독 지표로 고정하고 `max_p_top_frame_gpa` 와 `max_p_top_substep_gpa` 를 분리 기록한다.
    - **`S-soft` 고정 4,000스텝 탈압 잔류 접촉 & `S-real` 출력 정밀도 `0` (`3A-0B01` 정정)**: `S-real`은 4,000스텝(`+1.00 µm`) 끝에서 상판 반력이 출력 정밀도 기준 `0.00000 GPa`였으나(step 17,460 0 뒤 step 17,760에 `0.00001 GPa` 일시 관측; 종단 간극·접촉 노드 수 미계측으로 기하학적 완전 분리는 미확인), `S-soft`는 `+0.56 µm` 상승 끝점에서 탄성 회복이 남아 `p_top = 55.929 MPa`였다(`u4_neg = 0`). Phase 1에서는 고정 스텝 대신 **`p_top_frame ≤ 1e-4 GPa` 20프레임 연속 달성 후 500스텝 추가 상승**하는 자동 분리 판정 조건을 적용한다.

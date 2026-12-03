@@ -18,9 +18,9 @@
 
 ---
 
-## 2. Full 9/9 Production 3D MPM Results (`9/9 nf = 0`, `9/9 P = 300 MPa`, `9/9 U4 Clean`)
+## 2. Full 9/9 Production 3D MPM Results (`9/9 nf = 0`, `9/9 ≥ 300 MPa First Threshold Events (300.13–319.69 MPa)`, `9/9 U4 Clean`)
 
-| Case ID | Spheres | MPM Points | `K` | `nf` | `P_top` (GPa) | `FB%` | `Φ_tgt` (`300 MPa`) | `Φ_end` | `spr%` | `P_end` (GPa) | `det` | VRAM | Wall |
+| Case ID | Spheres | MPM Points | `K` | `nf` | `P_top` (GPa) | `FB%` | `Φ_tgt` (`≥ 300 MPa`) | `Φ_end` | `spr%` | `P_end` (GPa) | `det` | VRAM | Wall |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|
 | `P1V2_S_REAL_15_8C_K1` | `7,220` | `15.23M` | `1` (`colfree`) | `0` | `0.311` | `3.8%` | **`0.7025`** | `0.6644` | `5.34%` | `0.00000` | `True` | `1.85 GB` | `711s` |
 | `P1V2_F00_REAL_15_8C_K8` | `7,220` | `15.23M` | `8` (`colfree`) | `0` | `0.300` | `0.5%` | **`0.7078`** | `0.4825` | `46.43%` | `0.00136` | `False` | `2.88 GB` | `1980s` |
