@@ -51,7 +51,8 @@ main() {
   fi
   if [ -s gpumem.csv ]; then
     local ng; ng=$(awk -F, '{print $1}' gpumem.csv | sort -u | wc -l)
-    echo "GPU    ${ng} 장 · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}"
+    local now=""; [ -s done.txt ] || now=" · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB"   # 끝난 잡엔 '지금' 이 없다
+    echo "GPU    ${ng} 장${now} · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}"
   fi
   grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" 0*.out scf.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
   # 정상 종료에도 stderr 에 찍히는 줄은 거른다: IEEE 예외 알림 · NVHPC 의 'FORTRAN STOP' (코드 없는 것만)
@@ -111,13 +112,13 @@ selftest() {
   # I 단일 scf 벤치 · 4 장 · 에너지 기준 안 (양성)
   mkdir -p "$T/I"; echo "  calculation = 'scf'" > "$T/I/scf.in"; printf '!    total energy              =   -2428.95718261 Ry\nJOB DONE\n' > "$T/I/scf.out"; echo "RC=0 WALL_S=900" > "$T/I/done.txt"
   printf '0, 15000\n1, 14000\n2, 14500\n3, 13000\n0, 12000\n1, 11000\n2, 10000\n3, 9000\n' > "$T/I/gpumem.csv"
-  out=$(FAKE_Q="" E_REF=-2428.95718263 WALL_REF=1234 MEM_REF=14.4 RUN=$T/I main 1); chk I "scf\[끝\]"; chk I "재현 ✅"; chk I "빠르기 ×1.37"; chk I "4 장 · 지금 11.7 GB · 최대 14.6 GB"; chk I "기준 14.4 GB"
+  out=$(FAKE_Q="" E_REF=-2428.95718263 WALL_REF=1234 MEM_REF=14.4 RUN=$T/I main 1); chk I "scf\[끝\]"; chk I "재현 ✅"; chk I "빠르기 ×1.37"; chk I "4 장 · 최대 14.6 GB"; nchk I "지금"; chk I "기준 14.4 GB"
   # J 에너지 1e-6 Ry 어긋남 (음성) · 에너지 모드에선 띠틈 줄을 안 찾는다
   mkdir -p "$T/J"; cp "$T/I/scf.in" "$T/I/done.txt" "$T/J/"; printf '!    total energy              =   -2428.95718163 Ry\nJOB DONE\n' > "$T/J/scf.out"
   out=$(FAKE_Q="" E_REF=-2428.95718263 RUN=$T/J main 1); chk J "기준 넘음"; nchk J "띠틈"
   # K 단일 scf · calculation 줄 없음 · 진행 중 → scf 로 읽는다
-  mkdir -p "$T/K"; echo "  ecutwfc = 52" > "$T/K/scf.in"; printf ' iteration #  4\n     estimated scf accuracy    <       0.00031 Ry\n' > "$T/K/scf.out"
-  out=$(FAKE_Q="K_G4p RUNNING · 경과 3:00 / 한도 1:30:00 · gpu02" RUN=$T/K main 1); chk K "scf\[진행\]"; chk K "scf    반복 1"
+  mkdir -p "$T/K"; echo "  ecutwfc = 52" > "$T/K/scf.in"; printf ' iteration #  4\n     estimated scf accuracy    <       0.00031 Ry\n' > "$T/K/scf.out"; printf '0, 8000\n1, 9000\n2, 8500\n3, 7000\n' > "$T/K/gpumem.csv"
+  out=$(FAKE_Q="K_G4p RUNNING · 경과 3:00 / 한도 1:30:00 · gpu02" RUN=$T/K main 1); chk K "scf\[진행\]"; chk K "scf    반복 1"; chk K "4 장 · 지금 8.8 GB · 최대 8.8 GB"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

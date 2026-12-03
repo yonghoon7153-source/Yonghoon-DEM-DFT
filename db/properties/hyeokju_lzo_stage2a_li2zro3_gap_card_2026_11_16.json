@@ -163,5 +163,14 @@
   "만든_명령": "python3 tools/figures/fig_sei_dos_pdos.py --raw db/raw/hyeokju_lzo_s2a_2026_11_16/kgy_results_1117/main/Li2ZrO3_mp-aaaaagdw db/raw/hyeokju_lzo_s2a_2026_11_16/kgy_results_zro2_1117/ecut90/ZrO2_mp-aaaaaefy --run_log db/raw/hyeokju_lzo_s2a_2026_11_16/kgy_results_1117/run.log db/raw/hyeokju_lzo_s2a_2026_11_16/kgy_results_zro2_1117/run.log --out docs/figures/hyeokju_lzo/fig_s2a_lzo_zro2_dos_pdos.png --csv hyeokju_lzo_s2a_lzo_zro2_dos_pdos_origin.csv --title 'Li₂ZrO₃ coating and ZrO₂ product — DOS / PDOS' --note 'Cutoffs: Li2ZrO3 60/480 Ry; ZrO2 90/720 Ry (cutoff probe exceeded 0.02 eV).'",
   "도구": "fig_sei_dos_pdos.py --run_log 가 폴더마다 하나를 받는다 (pair_run_logs · 수가 안 맞으면 거부) · --note 는 부제목 둘째 줄 (한 줄에 몰면 그림 폭을 넘어 잘렸다) · selftest 17 통과",
   "by": "claude · 2026-11-17"
+ },
+ "⏩_ibb_재현_2026_12_03 (기계 확인 · 값 대체 아님)": {
+  "무엇": "11-16 과 같은 입력 (kgy_results_1117/main/Li2ZrO3_mp-aaaaagdw 01 → 02 → 03 · pseudo_dir 만 바꿈) 을 학교 GPU 클러스터 ibb 에서 다시 돌림 — 바깥 컴퓨터 쪽 요청 · '서버매니저' 첫 사례 · 사용자 승인 12-03",
+  "잡": "383558 · RTX 3090 1 장 · CPU 8 · QE 7.4.1 GPU · 사슬 19 분 (WALL_S 1148) · GPU 메모리 최대 1.9 GB",
+  "검사": "제출 전 문턱 셋 통과 (작업 파일 sha256 = 검수본 e5357ad6… · ibb pseudo md5 셋 = db/raw/hyeokju_lzo_s2a_2026_11_16/pseudo_check.txt · 큐 중복 없음)",
+  "판정_기준_결과_전": "|ΔV| ≤ 0.1 % (기준 = 11-16 이완 셀 · 02_scf.in) 이고 |ΔE_g| ≤ 0.005 eV (기준 3.9345) 면 재현 — kb/open_items.md ibb 줄 (12-03 제출 전 커밋)",
+  "결과": "띠틈 3.9345 eV (VBM 6.7420 · CBM 10.6765 · fixed-occ nscf) · 차 0.0000 eV · 이완 부피 123.869 Å³ · 차 −0.000 % → 재현 ✅",
+  "뜻": "ibb 의 vc-relax → scf → fixed nscf 사슬이 kgy 와 같은 답을 낸다 (기계 확인). 보고 값은 그대로 11-16 E_g_PBE_eV 다 — 이 키는 값을 바꾸지 않는다.",
+  "원자료": "ibb ~/ahj/runs/LZO_gap_383558/ (result.txt · volume.txt · pseudo_md5.txt) · 작업 파일 db/inputs/ibb_lmb_2026_12_03/LZO_gap.sbatch"
  }
 }
