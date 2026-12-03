@@ -736,7 +736,7 @@ def _count_6nbr_am_se_faces(am_mask, se_mask):
     return n_am_surf, n_am_se, n_am_se_dir
 
 
-COMMON_CONTACT_OPERATOR_ID = "common_iso_coarea_bspline2_subcell_dx2"
+COMMON_CONTACT_OPERATOR_ID = "common_iso_sym_coarea_bspline2_subcell_dx2"
 
 
 def _deposit_bspline2_sub_occ(pts_box, pvol_box, nx_s, ny_s, nz_s, h_sub, z_origin):
@@ -832,14 +832,15 @@ def _deposit_rigid_spheres_sub_occ(am_centers_box, am_radii_box, nx_s, ny_s, nz_
     return _smooth_3tap_sub_occ(occ_raw, 3.0 / 32.0)
 
 
-def _compute_coarea_contact_metrics(occ_am_sub, occ_se_sub, h_sub_um, *, band_eps=0.25, se_ramp_lo=0.47, se_ramp_hi=0.90):
-    """Isotropic 3D Q1 trilinear Euclidean Co-Area AM surface & AM-SE contact integral (R1-01).
+def _compute_coarea_contact_metrics(occ_am_sub, occ_se_sub, h_sub_um, *, band_eps=0.25, se_ramp_lo=0.35, se_ramp_hi=0.65):
+    """Isotropic zero-perimeter-bias 3D Q1 trilinear Euclidean Co-Area contact integral (R1-01).
 
     Evaluates the Euclidean gradient norm ||grad f_a||_2 = sqrt(gx^2 + gy^2 + gz^2) at the exact
     1-point Gauss center (i+1/2, j+1/2, k+1/2) of every h_sub^3 dual cell (periodic x, y; interior z)
-    using separable 2x2x2 trilinear Q1 edge differences, collocated with the exact 8-corner mean of
-    AM/SE sub-cell occupancies. Eliminates BOTH binary sub-voxel threshold cliffs (0.25 dx gap) AND
-    grid-axis L1 anisotropy (|n_x|+|n_y|+|n_z| orientation bias under rigid 3D / z-axis rotations).
+    directly on variance-matched N_2 sub-cell occupancy fields (NO extra tangential 3-tap blur),
+    weighted by a symmetric ramp centered at w_se = 0.50 ([0.35, 0.65], se_ramp_lo + se_ramp_hi == 1.0).
+    Eliminates (1) sub-voxel binary cliffs (0.25 dx gap), (2) grid-axis L1 anisotropy (common rotation),
+    AND (3) first-order patch-perimeter erosion across fragmented contact patches (24/48/96 caps).
     """
     if occ_am_sub.shape[2] < 2:
         return 0.0, 0.0, [0.0, 0.0, 0.0]
@@ -987,18 +988,15 @@ def compute_voxel_metrics_and_tau2(
             else:
                 occ_se = cnt_se.astype(np.float64)
             occ_se_sub = np.repeat(np.repeat(np.repeat(occ_se, ppc_a, axis=0), ppc_a, axis=1), ppc_a, axis=2)
-            occ_se_sub_smooth = occ_se_sub
         else:
             pv_se = float(pvol_se_box) if (pvol_se_box is not None and float(pvol_se_box) > 0.0) else (h_sub ** 3)
             occ_se_sub = _deposit_bspline2_sub_occ(se_arr, pv_se, nx_s, ny_s, nz_s, h_sub, z_origin)
             occ_se = occ_se_sub.reshape(nx_i, ppc_a, ny_i, ppc_a, nz_bed, ppc_a).mean(axis=(1, 3, 5))
-            occ_se_sub_smooth = _smooth_3tap_sub_occ(occ_se_sub, 0.25)
     else:
         occ_se = np.zeros((nx_i, ny_i, nz_bed), dtype=np.float64)
         occ_se_sub = np.zeros((nx_s, ny_s, nz_s), dtype=np.float64)
-        occ_se_sub_smooth = occ_se_sub
 
-    # 2. AM occupancy (variance-matched dx/2 B-spline N_2 + [1/4,1/2,1/4] for BOTH rigid AND full_mpm! R1-01)
+    # 2. AM occupancy (variance-matched dx/2 B-spline N_2 directly, NO extra tangential blur, R1-01)
     if am_pts_box is not None and len(am_pts_box) > 0:
         am_arr = np.asarray(am_pts_box, dtype=np.float64)
         cnt_am = np.zeros((nx_i, ny_i, nz_bed), dtype=np.int32)
@@ -1019,17 +1017,14 @@ def compute_voxel_metrics_and_tau2(
             else:
                 occ_am = cnt_am.astype(np.float64)
             occ_am_sub = np.repeat(np.repeat(np.repeat(occ_am, ppc_a, axis=0), ppc_a, axis=1), ppc_a, axis=2)
-            occ_am_sub_smooth = occ_am_sub
         else:
             pv_am = float(pvol_am_box) if (pvol_am_box is not None and float(pvol_am_box) > 0.0) else (h_sub ** 3)
             occ_am_sub = _deposit_bspline2_sub_occ(am_arr, pv_am, nx_s, ny_s, nz_s, h_sub, z_origin)
             occ_am = occ_am_sub.reshape(nx_i, ppc_a, ny_i, ppc_a, nz_bed, ppc_a).mean(axis=(1, 3, 5))
-            occ_am_sub_smooth = _smooth_3tap_sub_occ(occ_am_sub, 0.25)
         am_vox_source = "deformed_mpm_points"
     else:
         occ_am_sub = _deposit_rigid_spheres_sub_occ(am_centers_box, am_radii_box, nx_s, ny_s, nz_s, h_sub, z_origin)
         occ_am = occ_am_sub.reshape(nx_i, ppc_a, ny_i, ppc_a, nz_bed, ppc_a).mean(axis=(1, 3, 5))
-        occ_am_sub_smooth = _smooth_3tap_sub_occ(occ_am_sub, 0.25) if len(am_centers_box) > 0 else occ_am_sub
         am_vox_source = "common_subcell_rigid_spheres"
 
     # 3. COMMON coarse dx occupancy-fraction phase assignment (used for porosity & 3D FV transport)
@@ -1060,10 +1055,10 @@ def compute_voxel_metrics_and_tau2(
     a_real_vox_frac = float(n_am_se_vox) / max(float(n_am_surf_vox), 1.0)
     a_real_vox_um2 = (2.0 / 3.0) * float(n_am_se_vox) * (dx_um ** 2)
 
-    # 4b. Fine dx/2 Lipschitz-continuous Cauchy-Crofton Co-Area physical contact (R1-01)
+    # 4b. Fine dx/2 isotropic zero-perimeter-bias Q1 Euclidean Co-Area physical contact (R1-01)
     h_sub_um = dx_um / float(ppc_a)
     a_real_phys_frac, a_real_phys_um2, am_se_face_dir_um2 = _compute_coarea_contact_metrics(
-        occ_am_sub_smooth, occ_se_sub_smooth, h_sub_um
+        occ_am_sub, occ_se_sub, h_sub_um
     )
     am_se_vox_face_dir_um2 = [round(float(c) * (dx_um ** 2), 3) for c in n_am_se_vox_dir]
 
@@ -1194,6 +1189,70 @@ def _dec_rel_le(a, ref, tol):
     return (da > 0) and (dr > 0) and (abs(da - dr) <= dt * dr)
 
 
+def _dec_rel_max_le(a, b, tol):
+    """Exact Decimal closed relative check |a - b| <= tol * max(a, b) for positive a, b (v_wall <= 0.0001, R5-B01)."""
+    da, db, dt = _dec_num(a), _dec_num(b), _dec_num(tol)
+    return (da > 0) and (db > 0) and (abs(da - db) <= dt * max(da, db))
+
+
+def _extract_load_target_height_um(tag, arm, lx_um, reasons):
+    """Extract load-target platen height above floor (um) and rounding half-width from trace or explicit fields (R1-07/R5-A02)."""
+    h_um = None
+    half_tol_um = 0.0
+    if "trace" in arm and arm.get("trace") is not None:
+        tr = arm.get("trace")
+        if not isinstance(tr, list):
+            reasons.append(f"invalid:{tag}.trace")
+            return None, 0.0
+        lt_rows = [row for row in tr if isinstance(row, dict) and row.get("phase") == "load_target"]
+        if len(lt_rows) != 1:
+            reasons.append(f"invalid:{tag}.trace.load_target_count={len(lt_rows)}")
+            return None, 0.0
+        zl = _extract_finite_float(lt_rows[0], "z_lid_um", f"{tag}.trace.load_target", reasons)
+        if zl is None:
+            return None, 0.0
+        if zl <= 0.0:
+            reasons.append(f"nonpositive:{tag}.trace.load_target.z_lid_um")
+            return None, 0.0
+        h_um = zl
+        half_tol_um = 5e-5  # producer round((z_lid - z_floor_box) * lx_um, 4)
+
+    if (
+        "z_after_load_box" in arm and "z_floor_box" in arm
+        and arm.get("z_after_load_box") is not None and arm.get("z_floor_box") is not None
+    ):
+        za = _extract_finite_float(arm, "z_after_load_box", tag, reasons)
+        zf = _extract_finite_float(arm, "z_floor_box", tag, reasons)
+        if za is None or zf is None:
+            return None, 0.0
+        h_box_um = (za - zf) * float(lx_um)
+        if h_box_um <= 0.0:
+            reasons.append(f"nonpositive:{tag}.z_after_load_minus_floor")
+            return None, 0.0
+        if h_um is not None and abs(h_um - h_box_um) > 1e-4:
+            reasons.append(f"load_target_height_mismatch:{tag}:trace={h_um:.5f}_vs_box={h_box_um:.5f}")
+            return None, 0.0
+        h_um = h_box_um
+        half_tol_um = max(1e-6 * float(lx_um), 5e-6)
+    elif "z_lid_load_target_um" in arm and arm.get("z_lid_load_target_um") is not None:
+        zl_top = _extract_finite_float(arm, "z_lid_load_target_um", tag, reasons)
+        if zl_top is None:
+            return None, 0.0
+        if zl_top <= 0.0:
+            reasons.append(f"nonpositive:{tag}.z_lid_load_target_um")
+            return None, 0.0
+        if h_um is not None and abs(h_um - zl_top) > 1e-4:
+            reasons.append(f"load_target_height_mismatch:{tag}:trace={h_um:.5f}_vs_top={zl_top:.5f}")
+            return None, 0.0
+        h_um = zl_top
+        half_tol_um = 1e-6
+
+    if h_um is None:
+        reasons.append(f"missing:{tag}.load_target_platen_height")
+        return None, 0.0
+    return h_um, half_tol_um
+
+
 def _parse_explicit_receipt_shift_dx(arm, tag, reasons):
     """Require an explicit 3-component finite numeric grid_origin_shift_dx in a saved receipt (never default None to 0, R1-07)."""
     if not isinstance(arm, dict) or "grid_origin_shift_dx" not in arm or arm.get("grid_origin_shift_dx") is None:
@@ -1242,6 +1301,9 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
     nx_exp = int(round(lx * float(c_i) / d_se))
     ny_exp = int(round(ly * float(c_i) / d_se))
     nz_box_exp = int(round(lz * float(c_i) / d_se))
+    if nx_exp < 4 or ny_exp < 4 or nz_box_exp < 4:
+        reasons.append(f"invalid_box_grid_resolution:{tag}:exp=({nx_exp},{ny_exp},{nz_box_exp})<4")
+        return None
     dx_exp = lx / float(nx_exp)
 
     # Minimum physical solver z-height must cover box_um[2] (and init bed + padding when recorded in receipt, R1-07)
@@ -1267,7 +1329,7 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
         if dx_top <= 0.0 or abs(dx_top - dx_exp) > 1e-5:
             reasons.append(f"solver_dx_mismatch:{tag}:{dx_top}!={dx_exp:.6f}")
 
-    # Nested voxel_load vox_grid & dx_um (cropped bed height must stay strictly inside [4, nz_solver], R1-07)
+    # Nested voxel_load vox_grid, tau_grid (== vox_grid at ds=1), & load-target platen height reconstruction (R1-07 / R5-A02)
     vg = vl.get("vox_grid") if isinstance(vl, dict) else None
     nz_vox = None
     if not (isinstance(vg, (list, tuple)) and len(vg) == 3 and all(_is_strict_nonneg_int(x) and int(x) > 0 for x in vg)):
@@ -1278,6 +1340,26 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
             reasons.append(f"vox_grid_mismatch:{tag}:{list(vg)}!=exp({nx_exp},{ny_exp},>=4)")
         elif nz_solver is not None and nz_vox > nz_solver:
             reasons.append(f"vox_grid_z_exceeds_solver:{tag}:vox_z={nz_vox}>solver_z={nz_solver}")
+
+    tg = vl.get("tau_grid") if isinstance(vl, dict) else None
+    if not (isinstance(tg, (list, tuple)) and len(tg) == 3 and all(_is_strict_nonneg_int(x) and int(x) > 0 for x in tg)):
+        reasons.append(f"invalid:{tag}.voxel_load.tau_grid")
+    elif (
+        isinstance(vg, (list, tuple)) and len(vg) == 3
+        and all(_is_strict_nonneg_int(x) and int(x) > 0 for x in vg)
+        and _is_strict_nonneg_int(vl.get("downsample_used"), expected=1)
+        and [int(tg[0]), int(tg[1]), int(tg[2])] != [int(vg[0]), int(vg[1]), int(vg[2])]
+    ):
+        reasons.append(f"tau_vs_vox_grid_mismatch:{tag}:tau={list(tg)}!=vox={list(vg)}")
+
+    h_load_um, h_tol_um = _extract_load_target_height_um(tag, arm, lx, reasons)
+    if h_load_um is not None and nz_vox is not None:
+        nz_bed_lo = max(4, int(round(max(0.0, h_load_um - h_tol_um) / dx_exp)))
+        nz_bed_hi = max(4, int(round((h_load_um + h_tol_um) / dx_exp)))
+        if not (nz_bed_lo <= nz_vox <= nz_bed_hi):
+            reasons.append(
+                f"vox_grid_z_platen_mismatch:{tag}:vox_z={nz_vox}_not_in_[{nz_bed_lo},{nz_bed_hi}]_for_z_lid={h_load_um:.4f}"
+            )
     dx_vl = _extract_finite_float(vl, "dx_um", f"{tag}.voxel_load", reasons)
     if dx_vl is not None:
         if dx_vl <= 0.0 or abs(dx_vl - dx_exp) > 2e-6:
@@ -1470,7 +1552,7 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
     if vw_o is not None and vw_o <= 0.0:
         reasons.append("nonpositive:oracle.v_wall")
         vw_o = None
-    if vw_c is not None and vw_o is not None and abs(vw_c - vw_o) > 1e-4 * max(vw_c, vw_o):
+    if vw_c is not None and vw_o is not None and not _dec_rel_max_le(vw_c, vw_o, "0.0001"):
         reasons.append(f"pair_identity_mismatch:cand_vs_oracle.v_wall:{vw_c:.8g}_vs_{vw_o:.8g}")
 
     th_c = _extract_finite_float(res_cand, "t_hold_phys", "cand", reasons)
@@ -1635,7 +1717,7 @@ def evaluate_grid_and_shift_sensitivity(
         if vw_a is not None and vw_a <= 0.0:
             reasons.append(f"nonpositive:{tag}.alt.v_wall")
             vw_a = None
-        if vw_r is not None and vw_a is not None and abs(vw_a - vw_r) > 1e-4 * max(vw_r, vw_a):
+        if vw_r is not None and vw_a is not None and not _dec_rel_max_le(vw_r, vw_a, "0.0001"):
             reasons.append(f"{tag}_v_wall_mismatch:{vw_r:.8g}_vs_{vw_a:.8g}")
         th_r = _extract_finite_float(ref, "t_hold_phys", f"{tag}.ref", reasons)
         th_a = _extract_finite_float(alt, "t_hold_phys", f"{tag}.alt", reasons)
@@ -3260,6 +3342,8 @@ def run_am_3way_benchmark(
         grid_origin_shift_dx=shift_xyz,
         z_floor_box=round(z_floor_box, 6),
         z_floor_um=round(z_floor_box * float(lx_um), 5),
+        z_after_load_box=round(z_after_load, 6),
+        z_lid_load_target_um=round((z_after_load - z_floor_box) * float(lx_um), 6),
         h_bed_init_um=init_st["h_bed_init_um"],
         n_fields=n_fields,
         k_am=k_am,

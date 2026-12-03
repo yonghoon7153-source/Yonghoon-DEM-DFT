@@ -348,6 +348,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 ke_se_over_wext_target=0.0004,
                 phi_at_target=phi,
                 f_am_top_at_target=fam,
+                trace=[dict(phase="load_target", step=1000, z_lid_um=15.0000)],
                 verdict=dict(u4_real_load_verified=True),
                 voxel_load=dict(
                     fv_converged=True,
@@ -355,6 +356,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                     downsample_used=1,
                     dx_um=round(1.0 / 6.0, 6),
                     vox_grid=[120, 120, 90],
+                    tau_grid=[120, 120, 90],
                     contact_operator=bm.COMMON_CONTACT_OPERATOR_ID,
                     se_grain_ids_valid=True,
                     am_vox_source=("deformed_mpm_points" if am_model == "full_mpm" else "common_subcell_rigid_spheres"),
@@ -465,8 +467,17 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_z4, hv_ok)["model_selection_go"])
         ho_v1000 = json.loads(json.dumps(ho_ok)); ho_v1000["voxel_load"]["vox_grid"] = [120, 120, 1000]
         self.assertFalse(bm.evaluate_3way_selection_verdict(hc_ok, ho_v1000, hv_ok)["model_selection_go"])
-        ho_crop = json.loads(json.dumps(ho_ok)); ho_crop["voxel_load"]["vox_grid"] = [120, 120, 71]
+        ho_crop = json.loads(json.dumps(ho_ok))
+        ho_crop["trace"] = [dict(phase="load_target", step=1000, z_lid_um=round(71.0 / 6.0, 4))]
+        ho_crop["voxel_load"]["vox_grid"] = [120, 120, 71]
+        ho_crop["voxel_load"]["tau_grid"] = [120, 120, 71]
         self.assertTrue(bm.evaluate_3way_selection_verdict(hc_ok, ho_crop, hv_ok)["model_selection_go"])
+        # 7f) Codex R1A-R5 R5-B01: exact Decimal closed <= 0.0001 relative v_wall ties BOTH PASS (0.060/0.059994 & 0.061/0.0609939)!
+        for va, vb, exp_go in ((0.060, 0.059994, True), (0.061, 0.0609939, True), (0.061, 0.0609938, False)):
+            c_t = json.loads(json.dumps(hc_ok)); c_t["v_wall"] = va
+            o_t = json.loads(json.dumps(ho_ok)); o_t["v_wall"] = vb
+            v_t = json.loads(json.dumps(hv_ok)); v_t["v_wall"] = 0.5 * va
+            self.assertEqual(bm.evaluate_3way_selection_verdict(c_t, o_t, v_t)["model_selection_go"], exp_go)
 
         # 8) Real CLI SELECT_3WAY end-to-end test (rc=0 on valid triplet, rc=1 on invalid triplet)
         with tempfile.TemporaryDirectory() as td:
@@ -682,6 +693,41 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             self.assertLess(abs(cap_ax["a_real_over_a_am"] - cap_ob["a_real_over_a_am"]), 0.005)
             # Known different true areas (0.40000 wedges vs 0.30000 caps) MUST differ by > 0.07 (well above 0.03 gate)!
             self.assertGreater(abs(wedge_vals[0.0][0] - cap_ax["a_real_over_a_am"]), 0.07)
+
+            # (c) Codex R1A-R5 R5-A01 P0 counterexample: fragmented non-overlapping spherical caps (24/48/96 caps)
+            #     with equal (0.30 vs 0.30) and unequal (0.30 vs 0.35, true delta=0.05) true areas at 6c & 8c!
+            def _cap_dirs(k_caps):
+                jj = np.arange(k_caps) + 0.5
+                zz = 1.0 - 2.0 * jj / k_caps
+                rr_c = np.sqrt(1.0 - zz * zz)
+                aa = jj * math.pi * (3.0 - math.sqrt(5.0))
+                return np.stack((rr_c * np.cos(aa), rr_c * np.sin(aa), zz), axis=-1)
+
+            frag = {}
+            for k_c, f_true in ((24, 0.30), (48, 0.30), (96, 0.30), (48, 0.35), (96, 0.35)):
+                dirs_c = _cap_dirs(k_c)
+                cos_a = 1.0 - 2.0 * f_true / k_c
+                m_c = np.zeros(len(shell), dtype=bool)
+                for u_c in dirs_c:
+                    m_c |= (sn @ u_c >= cos_a)
+                se_f = center + shell + (~m_c)[:, None] * sn * (0.52 / lx_um)
+                se_f[:, :2] %= 1.0
+                r_fr = bm.compute_voxel_metrics_and_tau2(
+                    se_f, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                    downsample=1, pvol_se_box=h_sub_c ** 3,
+                )
+                r_ff = bm.compute_voxel_metrics_and_tau2(
+                    se_f, [center], [3.0 / lx_um], nx_c, nx_c, 0.0, 1.0, lx_um, lx_um,
+                    downsample=1, am_pts_box=center + ap_iso, am_gids=am_g0,
+                    pvol_se_box=h_sub_c ** 3, pvol_am_box=pack_iso["pvol_am"],
+                )
+                frag[(k_c, f_true)] = (r_fr["a_real_over_a_am"], r_ff["a_real_over_a_am"])
+            # 48 caps (0.30) rigid vs 96 caps (0.35) full -> true diff 0.05 MUST stay well above 0.03 (>= 0.042)!
+            self.assertGreaterEqual(abs(frag[(48, 0.30)][0] - frag[(96, 0.35)][1]), 0.042)
+            # 24 caps (0.30) rigid vs 96 caps (0.30) full -> true diff 0.00 MUST stay well below 0.03 (< 0.012)!
+            self.assertLess(abs(frag[(24, 0.30)][0] - frag[(96, 0.30)][1]), 0.012)
+            # 48 caps (0.30) rigid vs 48 caps (0.35) full -> true diff 0.05 MUST stay well above 0.03 (>= 0.042)!
+            self.assertGreaterEqual(abs(frag[(48, 0.30)][0] - frag[(48, 0.35)][1]), 0.042)
 
     def test_r1_02_apic_momentum_grad_opposite_vel_duplicates_and_permutations(self):
         # Codex R1-02 counterexample: opposite velocities +v vs -v on identical positions/IDs MUST flip momentum!
@@ -1041,10 +1087,11 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
             ke_am_over_wext_target=0.0005, ke_se_over_wext_target=0.0004,
             verdict=dict(u4_real_load_verified=True),
+            trace=[dict(phase="load_target", step=1000, z_lid_um=15.0000)],
             phi_at_target=0.680, f_am_top_at_target=0.770,
             voxel_load=dict(
                 fv_converged=True, se_percolating=True, downsample_used=1,
-                dx_um=round(1.0 / 6.0, 6), vox_grid=[120, 120, 90],
+                dx_um=round(1.0 / 6.0, 6), vox_grid=[120, 120, 90], tau_grid=[120, 120, 90],
                 contact_operator=bm.COMMON_CONTACT_OPERATOR_ID, se_grain_ids_valid=True,
                 a_real_over_a_am=0.100, tau2_bulk_fv=1.80,
             ),
@@ -1055,7 +1102,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         ref["dx_um"] = 0.125
         ref["phi_at_target"] = 0.684
         ref["f_am_top_at_target"] = 0.785
-        ref["voxel_load"].update(dx_um=0.125, vox_grid=[160, 160, 120], a_real_over_a_am=0.112, tau2_bulk_fv=1.88)
+        ref["voxel_load"].update(dx_um=0.125, vox_grid=[160, 160, 120], tau_grid=[160, 160, 120], a_real_over_a_am=0.112, tau2_bulk_fv=1.88)
         shf = json.loads(json.dumps(base))
         shf["grid_origin_shift_dx"] = [0.5, 0.5, 0.5]
         shf["phi_at_target"] = 0.682
@@ -1109,6 +1156,31 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_zsame, res_shifted=shf)["grid_shift_gate_go"])
         ref_vhalf = json.loads(json.dumps(ref)); ref_vhalf["v_wall"] = 0.5 * base["v_wall"]
         self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_vhalf, res_shifted=shf)["grid_shift_gate_go"])
+        # (l) Codex R1A-R5 R5-A02/R5-B02 counterexamples:
+        #     - cropped vox_grid/tau_grid z=48 contradicting z_lid_um=15.0 (expected 120) -> REJECT!
+        #     - vox_grid z=48 disagreeing with tau_grid z=120 at ds=1 -> REJECT!
+        #     - missing trace/platen height or missing tau_grid -> REJECT!
+        #     - consistent lower bed z_lid_um=11.8750 -> vox_grid=tau_grid=[160,160,95] -> PASS!
+        #     - tiny box_um[0]=0.001 (nx_exp=0) -> clean HOLD without ZeroDivisionError!
+        ref_crop48 = json.loads(json.dumps(ref))
+        ref_crop48["voxel_load"]["vox_grid"] = [160, 160, 48]
+        ref_crop48["voxel_load"]["tau_grid"] = [160, 160, 48]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_crop48, res_shifted=shf)["grid_shift_gate_go"])
+        ref_v48_t120 = json.loads(json.dumps(ref))
+        ref_v48_t120["voxel_load"]["vox_grid"] = [160, 160, 48]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_v48_t120, res_shifted=shf)["grid_shift_gate_go"])
+        ref_notr = json.loads(json.dumps(ref)); ref_notr.pop("trace")
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_notr, res_shifted=shf)["grid_shift_gate_go"])
+        ref_notg = json.loads(json.dumps(ref)); ref_notg["voxel_load"].pop("tau_grid")
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_notg, res_shifted=shf)["grid_shift_gate_go"])
+        ref_lower_ok = json.loads(json.dumps(ref))
+        ref_lower_ok["trace"] = [dict(phase="load_target", step=1000, z_lid_um=11.8750)]
+        ref_lower_ok["voxel_load"]["vox_grid"] = [160, 160, 95]
+        ref_lower_ok["voxel_load"]["tau_grid"] = [160, 160, 95]
+        self.assertTrue(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_lower_ok, res_shifted=shf)["grid_shift_gate_go"])
+        ref_tiny_box = json.loads(json.dumps(ref)); ref_tiny_box["box_um"] = [0.001, 20.0, 18.0]
+        res_tiny = bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_tiny_box, res_shifted=shf)
+        self.assertFalse(res_tiny["grid_shift_gate_go"])
 
 
 if __name__ == "__main__":
