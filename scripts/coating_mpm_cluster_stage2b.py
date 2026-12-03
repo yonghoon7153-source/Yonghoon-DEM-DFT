@@ -15,8 +15,11 @@ import datetime
 import hashlib
 import json
 import math
+import os
+import shutil
 import sys
 import time
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +33,134 @@ from coating_mpm_cluster_pilot import driver  # noqa: E402
 
 LABEL = "DEVELOPMENT_DATA_ONLY"
 REGISTRATION = "coating_mpm_cluster_stage2b_20261203"
+_VALID_ARM_STATUSES = ("COMPLETE", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_PINCH")
+_NPZ_REQUIRED_KEYS = ("se_x", "se_ids", "se_vol", "se_centers0", "am_x", "am_r")
+
+
+def _verify_final_state_npz(npz_path: Path, expected_sha: str | None = None) -> bool:
+    """Verify final_state.npz exists, is non-empty, matches optional sha256, and contains finite required arrays (R2-C02)."""
+    try:
+        if not npz_path.is_file() or npz_path.stat().st_size <= 0:
+            return False
+        raw = npz_path.read_bytes()
+        if expected_sha is not None and hashlib.sha256(raw).hexdigest() != expected_sha:
+            return False
+        with np.load(npz_path) as data:
+            for k in _NPZ_REQUIRED_KEYS:
+                if k not in data.files:
+                    return False
+                arr = data[k]
+                if arr.size == 0 or not np.isfinite(arr).all():
+                    return False
+        return True
+    except (OSError, ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile):
+        return False
+
+
+def _try_load_verified_arm(out: Path, arm_id: str) -> dict[str, Any] | None:
+    """Return verified cached arm result dict iff trace, result, receipt, and final_state.npz all pass integrity checks."""
+    res_path = out / "result.json"
+    rcpt_path = out / "receipt.json"
+    trace_path = out / "trace.csv"
+    npz_path = out / "final_state.npz"
+    if not (res_path.is_file() and rcpt_path.is_file() and trace_path.is_file() and npz_path.is_file()):
+        return None
+    try:
+        res_bytes = res_path.read_bytes()
+        prev_res = json.loads(res_bytes.decode("utf-8"))
+        prev_rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
+        if not isinstance(prev_res, dict) or not isinstance(prev_rcpt, dict):
+            return None
+        actual_trace_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
+        actual_res_sha = hashlib.sha256(res_bytes).hexdigest()
+        rcpt_arm = prev_rcpt.get("arm_id")
+        if (
+            prev_res.get("arm_id") == arm_id
+            and (rcpt_arm is None or rcpt_arm == arm_id)
+            and prev_res.get("trace_sha256") == actual_trace_sha
+            and prev_rcpt.get("trace_sha256") == actual_trace_sha
+            and prev_rcpt.get("result_sha256") == actual_res_sha
+            and prev_res.get("status") in _VALID_ARM_STATUSES
+            and _verify_final_state_npz(npz_path, prev_rcpt.get("final_state_sha256"))
+        ):
+            return prev_res
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return None
+
+
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    """Write JSON to a sibling temporary file, fsync, and atomically replace target path (R2-C01)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.parent / f".{path.name}.tmp.{os.getpid()}.{time.time_ns()}"
+    data = (json.dumps(payload, indent=2) + "\n").encode("utf-8")
+    try:
+        with tmp_path.open("wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
+    except Exception:
+        try:
+            tmp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+
+
+def _publish_staged_dir(stage_dir: Path, dst_dir: Path) -> None:
+    """Atomically publish a completed staging directory to dst_dir, safely replacing any partial/corrupt leftovers."""
+    stale_dir: Path | None = None
+    if dst_dir.exists():
+        stale_dir = dst_dir.parent / f".{dst_dir.name}.stale.{os.getpid()}.{time.time_ns()}"
+        os.rename(dst_dir, stale_dir)
+    try:
+        os.rename(stage_dir, dst_dir)
+    except Exception:
+        if stale_dir is not None and stale_dir.exists() and not dst_dir.exists():
+            os.rename(stale_dir, dst_dir)
+        raise
+    if stale_dir is not None and stale_dir.exists():
+        shutil.rmtree(stale_dir, ignore_errors=True)
+
+
+def _summary_matches_arms(summary_path: Path, results: dict[str, dict[str, Any]], qc: dict[str, Any]) -> bool:
+    """Check whether an existing stage2b_summary.json already matches all verified arms identically."""
+    if not summary_path.is_file():
+        return False
+    try:
+        prev = json.loads(summary_path.read_text(encoding="utf-8"))
+        if not isinstance(prev, dict):
+            return False
+        prev_arms = prev.get("arms")
+        if not isinstance(prev_arms, dict) or set(prev_arms.keys()) != set(results.keys()):
+            return False
+        for k, cur in results.items():
+            pa = prev_arms.get(k)
+            if not isinstance(pa, dict):
+                return False
+            for fld in ("arm_id", "status", "steps_done", "trace_sha256", "peak_p_blade_over_sy"):
+                if pa.get(fld) != cur.get(fld):
+                    return False
+        return prev.get("qc") == qc and prev.get("n_arms") == len(results)
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def _wide_summary_matches_arm(summary_path: Path, r: dict[str, Any]) -> bool:
+    """Check whether an existing RUN_S303_WIDE summary JSON already matches the verified arm identically."""
+    if not summary_path.is_file():
+        return False
+    try:
+        prev = json.loads(summary_path.read_text(encoding="utf-8"))
+        if not isinstance(prev, dict):
+            return False
+        for fld in ("arm_id", "status", "steps_done", "trace_sha256", "peak_p_blade_over_sy", "x_shift_cells"):
+            if prev.get(fld) != r.get(fld):
+                return False
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
 
 
 def build_7disk_se_cluster_seeded(
@@ -170,278 +301,274 @@ def run_cluster_arm_seeded(
 ) -> dict[str, Any]:
     driver.require(contact in ("S", "F"), f"unknown contact {contact}")
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
-    res_path = out / "result.json"
-    rcpt_path = out / "receipt.json"
-    trace_path = out / "trace.csv"
-    if res_path.exists() and rcpt_path.exists() and trace_path.exists() and n_steps_override is None:
-        try:
-            res_bytes = res_path.read_bytes()
-            prev_res = json.loads(res_bytes.decode("utf-8"))
-            prev_rcpt = json.loads(rcpt_path.read_text(encoding="utf-8"))
-            actual_trace_sha = hashlib.sha256(trace_path.read_bytes()).hexdigest()
-            actual_res_sha = hashlib.sha256(res_bytes).hexdigest()
-            rcpt_arm = prev_rcpt.get("arm_id")
-            if (
-                prev_res.get("arm_id") == arm_id
-                and (rcpt_arm is None or rcpt_arm == arm_id)
-                and prev_res.get("trace_sha256") == actual_trace_sha
-                and prev_rcpt.get("trace_sha256") == actual_trace_sha
-                and prev_rcpt.get("result_sha256") == actual_res_sha
-                and prev_res.get("status") in ("COMPLETE", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_PINCH")
-            ):
-                print(f"[SKIP-CKPT] {arm_id}", flush=True)
-                return prev_res
-        except (OSError, ValueError, KeyError):
-            pass
-
-    t0 = time.monotonic()
-    mat = engine.solver.model  # byte-pinned 3a J2 plastic SE (E=1, nu=0.45, sigma_y=0.04)
-    d_se = 0.06
-    r_se = 0.5 * d_se
-    r_am = 6.0 * r_se  # 0.18 (6:1 curved AM)
-    grid = round(cells / d_se)  # 200 at 12 cells/D_SE
-    dt = engine.u6b.step_size(type("S", (), {"DIAMETER": d_se, "model": mat})(), cells)
-    c_s = math.sqrt(mat.MU / mat.RHO)
-    sigma_y = 0.04 * mat.E
-
-    am_center = np.array([0.50 + float(x_shift_cells) / float(grid), 0.22], dtype=float)
-    am = pilot.RigidDisk(
-        x=am_center.copy(), v=np.zeros(2, dtype=float), theta=0.0, omega=0.0,
-        radius=r_am, mass=math.inf, inertia=math.inf,
-    )
-    se_centers = build_7disk_se_cluster_seeded(am_center, r_am, r_se, grid, seed=seed)
-    single_field = contact == "S"
-    floor = engine.fresh(driver.FLOOR_PATH, f"cl2b_floor_{arm_id}_{id(out)}")
-    x, se_ids, volume = cl.seed_cluster_disks(se_centers, r_se, grid)
-    v = np.zeros_like(x)
-    affine = np.zeros((len(x), 2, 2), dtype=float)
-    elastic = np.broadcast_to(np.eye(2), affine.shape).copy()
-    fields = np.zeros_like(se_ids) if single_field else se_ids.copy()
-    boundary = cl.build_cluster_boundary(floor, x, se_ids, se_centers, r_se, single_field)
-    projector = None
-    if not single_field:
-        kernel = engine.fresh(driver.KERNEL_PATH, f"cl2b_kern_{arm_id}_{id(out)}")
-        projector = engine.gap.GapProjector(kernel)
-
-    y_crown = am_center[1] + r_am  # 0.40
-    y_top0 = float(np.max(se_centers[:, 1])) + r_se
-    h_clust0 = y_top0 - y_crown
-    y_blade0 = y_top0 + 0.5 / float(grid)
-
-    v_pinch = 0.03 * c_s
-    v_shear = 0.03 * c_s
-    u_pinch = float(pinch_frac) * h_clust0 + 0.8 / float(grid)
-    u_shear = float(shear_over_d) * d_se
-    u_rel = 0.35 * h_clust0
-
+    out.parent.mkdir(parents=True, exist_ok=True)
     if n_steps_override is None:
-        n_pinch = math.ceil(u_pinch / (v_pinch * dt))
-        n_shear = math.ceil(u_shear / (v_shear * dt)) if u_shear > 0.0 else 0
-        n_rel = math.ceil(u_rel / (v_pinch * dt))
-    else:
-        n_pinch = int(n_steps_override)
-        n_shear = int(n_steps_override) if u_shear > 0.0 else 0
-        n_rel = int(n_steps_override)
+        verified = _try_load_verified_arm(out, arm_id)
+        if verified is not None:
+            print(f"[SKIP-CKPT] {arm_id}", flush=True)
+            return verified
 
-    def diag_metrics() -> tuple[float, float, float, int]:
-        sh_all = pilot.compute_shape_metrics(x, volume, d_se)
-        g_ars = []
-        n_touch = 0
-        cutoff = r_am + 1.5 / float(grid)
-        for b in range(len(se_centers)):
-            m = se_ids == b
-            xb = x[m]
-            g_ars.append(pilot.compute_shape_metrics(xb, volume[m], d_se)["aspect_ratio"])
-            d_b = np.sqrt((xb[:, 0] - am.x[0]) ** 2 + (xb[:, 1] - am.x[1]) ** 2)
-            if np.any(d_b <= cutoff):
-                n_touch += 1
-        cov_deg, _ = pilot.compute_conformal_arc_deg(x, am.x, am.radius, grid)
-        return float(sh_all["aspect_ratio"]), float(np.mean(g_ars)), float(cov_deg), int(n_touch)
+    stage_dir = out.parent / f".{out.name}.staging.{os.getpid()}.{time.time_ns()}"
+    stage_dir.mkdir(parents=True, exist_ok=False)
+    try:
+        t0 = time.monotonic()
+        mat = engine.solver.model  # byte-pinned 3a J2 plastic SE (E=1, nu=0.45, sigma_y=0.04)
+        d_se = 0.06
+        r_se = 0.5 * d_se
+        r_am = 6.0 * r_se  # 0.18 (6:1 curved AM)
+        grid = round(cells / d_se)  # 200 at 12 cells/D_SE
+        dt = engine.u6b.step_size(type("S", (), {"DIAMETER": d_se, "model": mat})(), cells)
+        c_s = math.sqrt(mat.MU / mat.RHO)
+        sigma_y = 0.04 * mat.E
 
-    cl_ar0, gr_ar0, cov0, nt0 = diag_metrics()
-    _, d_minor0 = _grain_minor_and_ar(x, se_ids, volume, len(se_centers), d_se)
-    y_blade = y_blade0
-    x_blade_disp = 0.0
-    peak_p_blade = 0.0
-    max_load_step = 0
-    theta_at_max_load = cov0
-    min_blade_n = math.inf
-    min_am_n = math.inf
-    peak_cov = cov0
-    max_arc_step = 0
-    steps_done = 0
-    nonfinite_count = 0
-    nn = (grid + 1) ** 2
+        am_center = np.array([0.50 + float(x_shift_cells) / float(grid), 0.22], dtype=float)
+        am = pilot.RigidDisk(
+            x=am_center.copy(), v=np.zeros(2, dtype=float), theta=0.0, omega=0.0,
+            radius=r_am, mass=math.inf, inertia=math.inf,
+        )
+        se_centers = build_7disk_se_cluster_seeded(am_center, r_am, r_se, grid, seed=seed)
+        single_field = contact == "S"
+        floor = engine.fresh(driver.FLOOR_PATH, f"cl2b_floor_{arm_id}_{id(out)}")
+        x, se_ids, volume = cl.seed_cluster_disks(se_centers, r_se, grid)
+        v = np.zeros_like(x)
+        affine = np.zeros((len(x), 2, 2), dtype=float)
+        elastic = np.broadcast_to(np.eye(2), affine.shape).copy()
+        fields = np.zeros_like(se_ids) if single_field else se_ids.copy()
+        boundary = cl.build_cluster_boundary(floor, x, se_ids, se_centers, r_se, single_field)
+        projector = None
+        if not single_field:
+            kernel = engine.fresh(driver.KERNEL_PATH, f"cl2b_kern_{arm_id}_{id(out)}")
+            projector = engine.gap.GapProjector(kernel)
 
-    phases = [("PINCH", n_pinch, 0.0, -v_pinch)]
-    if n_shear > 0:
-        phases.append(("SHEAR", n_shear, v_shear, 0.0))
-    phases.append(("RELEASE", n_rel, 0.0, v_pinch))
+        y_crown = am_center[1] + r_am  # 0.40
+        y_top0 = float(np.max(se_centers[:, 1])) + r_se
+        h_clust0 = y_top0 - y_crown
+        y_blade0 = y_top0 + 0.5 / float(grid)
 
-    arm_status = "COMPLETE"
-    domain_exit_info: dict[str, Any] | None = None
+        v_pinch = 0.03 * c_s
+        v_shear = 0.03 * c_s
+        u_pinch = float(pinch_frac) * h_clust0 + 0.8 / float(grid)
+        u_shear = float(shear_over_d) * d_se
+        u_rel = 0.35 * h_clust0
 
-    with (out / "trace.csv").open("w", encoding="ascii", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(cl.CLUSTER_COLS)
-        w.writerow([0, 0.0, "INITIAL", y_blade, 0.0, 0.0, 0.0, 0.0, cl_ar0, gr_ar0, cov0, nt0, 0.0])
+        if n_steps_override is None:
+            n_pinch = math.ceil(u_pinch / (v_pinch * dt))
+            n_shear = math.ceil(u_shear / (v_shear * dt)) if u_shear > 0.0 else 0
+            n_rel = math.ceil(u_rel / (v_pinch * dt))
+        else:
+            n_pinch = int(n_steps_override)
+            n_shear = int(n_steps_override) if u_shear > 0.0 else 0
+            n_rel = int(n_steps_override)
 
-        exited = False
-        for phase, n_ph, vxb, vyb in phases:
-            if exited:
-                break
-            for _ in range(n_ph):
-                try:
-                    nodes, weights, gradient, offset = mat.stencil(x, grid)
-                except ValueError as exc:
-                    if "left supported grid" in str(exc):
-                        arm_status = f"DOMAIN_EXIT_{phase}"
-                        domain_exit_info = dict(
-                            exit_phase=phase,
-                            exit_step=steps_done + 1,
-                            exit_reason=str(exc),
-                            x_bounds=[round(float(x[:, 0].min()), 6), round(float(x[:, 0].max()), 6)],
-                            y_bounds=[round(float(x[:, 1].min()), 6), round(float(x[:, 1].max()), 6)],
-                        )
-                        exited = True
-                        break
-                    raise
+        def diag_metrics() -> tuple[float, float, float, int]:
+            sh_all = pilot.compute_shape_metrics(x, volume, d_se)
+            g_ars = []
+            n_touch = 0
+            cutoff = r_am + 1.5 / float(grid)
+            for b in range(len(se_centers)):
+                m = se_ids == b
+                xb = x[m]
+                g_ars.append(pilot.compute_shape_metrics(xb, volume[m], d_se)["aspect_ratio"])
+                d_b = np.sqrt((xb[:, 0] - am.x[0]) ** 2 + (xb[:, 1] - am.x[1]) ** 2)
+                if np.any(d_b <= cutoff):
+                    n_touch += 1
+            cov_deg, _ = pilot.compute_conformal_arc_deg(x, am.x, am.radius, grid)
+            return float(sh_all["aspect_ratio"]), float(np.mean(g_ars)), float(cov_deg), int(n_touch)
 
-                steps_done += 1
-                y_blade += vyb * dt
-                x_blade_disp += vxb * dt
+        cl_ar0, gr_ar0, cov0, nt0 = diag_metrics()
+        _, d_minor0 = _grain_minor_and_ar(x, se_ids, volume, len(se_centers), d_se)
+        y_blade = y_blade0
+        x_blade_disp = 0.0
+        peak_p_blade = 0.0
+        max_load_step = 0
+        theta_at_max_load = cov0
+        min_blade_n = math.inf
+        min_am_n = math.inf
+        peak_cov = cov0
+        max_arc_step = 0
+        steps_done = 0
+        nonfinite_count = 0
+        nn = (grid + 1) ** 2
 
-                key, slots = np.unique((fields[:, None] * nn + nodes).ravel(), return_inverse=True)
-                slots = slots.reshape(weights.shape)
-                wm = volume[:, None] * weights
-                transfer = volume[:, None, None] * (affine - dt * 4.0 * grid * grid * mat.stress(elastic))
-                momentum = wm[:, :, None] * v[:, None, :] + weights[:, :, None] * np.einsum("pij,pqj->pqi", transfer, offset)
-                flat = slots.ravel()
+        phases = [("PINCH", n_pinch, 0.0, -v_pinch)]
+        if n_shear > 0:
+            phases.append(("SHEAR", n_shear, v_shear, 0.0))
+        phases.append(("RELEASE", n_rel, 0.0, v_pinch))
 
-                mass = np.bincount(flat, weights=wm.ravel(), minlength=len(key))
-                mom = np.column_stack([np.bincount(flat, weights=momentum[:, :, d].ravel(), minlength=len(key)) for d in range(2)])
-                grad = np.column_stack([np.bincount(flat, weights=(-volume[:, None] * gradient[:, :, d]).ravel(), minlength=len(key)) for d in range(2)])
-                gv = np.divide(mom, mass[:, None], out=np.zeros_like(mom), where=mass[:, None] > 0.0)
-                node = key % nn
-                xy = np.column_stack(np.divmod(node, grid + 1)) / float(grid)
+        arm_status = "COMPLETE"
+        domain_exit_info: dict[str, Any] | None = None
 
-                wall = boundary.bind(x, weights, offset, slots, grid, 0.05, dt)
+        stage_trace = stage_dir / "trace.csv"
+        with stage_trace.open("w", encoding="ascii", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(cl.CLUSTER_COLS)
+            w.writerow([0, 0.0, "INITIAL", y_blade, 0.0, 0.0, 0.0, 0.0, cl_ar0, gr_ar0, cov0, nt0, 0.0])
 
-                if projector is not None:
-                    cnt = np.bincount(se_ids, minlength=len(se_centers))
-                    cur_c = np.column_stack([np.bincount(se_ids, weights=x[:, d], minlength=len(se_centers)) / cnt for d in range(2)])
-                    projector.project(boundary, dt, key // nn, node, mass, grad, gv, cur_c, mu)
+            exited = False
+            for phase, n_ph, vxb, vyb in phases:
+                if exited:
+                    break
+                for _ in range(n_ph):
+                    try:
+                        nodes, weights, gradient, offset = mat.stencil(x, grid)
+                    except ValueError as exc:
+                        if "left supported grid" in str(exc):
+                            arm_status = f"DOMAIN_EXIT_{phase}"
+                            domain_exit_info = dict(
+                                exit_phase=phase,
+                                exit_step=steps_done + 1,
+                                exit_reason=str(exc),
+                                x_bounds=[round(float(x[:, 0].min()), 6), round(float(x[:, 0].max()), 6)],
+                                y_bounds=[round(float(x[:, 1].min()), 6), round(float(x[:, 1].max()), 6)],
+                            )
+                            exited = True
+                            break
+                        raise
 
-                st1 = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=6)
-                j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt, grid, mu=mu)
-                st2 = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=6)
+                    steps_done += 1
+                    y_blade += vyb * dt
+                    x_blade_disp += vxb * dt
 
-                vel_s = gv[slots]
-                v = np.einsum("pq,pqi->pi", weights, vel_s)
-                affine = 4.0 * grid * grid * np.einsum("pq,pqi,pqj->pij", weights, vel_s, offset)
-                x = x + dt * v
-                elastic = mat.plastic_project((np.eye(2) + dt * affine) @ elastic)
-                wall.transport(gv)
+                    key, slots = np.unique((fields[:, None] * nn + nodes).ravel(), return_inverse=True)
+                    slots = slots.reshape(weights.shape)
+                    wm = volume[:, None] * weights
+                    transfer = volume[:, None, None] * (affine - dt * 4.0 * grid * grid * mat.stress(elastic))
+                    momentum = wm[:, :, None] * v[:, None, :] + weights[:, :, None] * np.einsum("pij,pqj->pqi", transfer, offset)
+                    flat = slots.ravel()
 
-                if not np.isfinite(x).all():
-                    raise ArithmeticError(f"nonfinite SE state in {arm_id} step {steps_done}")
+                    mass = np.bincount(flat, weights=wm.ravel(), minlength=len(key))
+                    mom = np.column_stack([np.bincount(flat, weights=momentum[:, :, d].ravel(), minlength=len(key)) for d in range(2)])
+                    grad = np.column_stack([np.bincount(flat, weights=(-volume[:, None] * gradient[:, :, d]).ravel(), minlength=len(key)) for d in range(2)])
+                    gv = np.divide(mom, mass[:, None], out=np.zeros_like(mom), where=mass[:, None] > 0.0)
+                    node = key % nn
+                    xy = np.column_stack(np.divmod(node, grid + 1)) / float(grid)
 
-                p_bn = (j_bn / dt) / (sigma_y * d_se * 3.0)
-                p_bt = (j_bt / dt) / (sigma_y * d_se * 3.0)
-                f_amn = ((st1["jn_sum"] + st2["jn_sum"]) / dt) / (sigma_y * d_se * 3.0)
-                min_blade_n = min(min_blade_n, p_bn)
-                min_am_n = min(min_am_n, f_amn)
+                    wall = boundary.bind(x, weights, offset, slots, grid, 0.05, dt)
 
-                cl_ar, gr_ar, cov_d, nt = diag_metrics()
-                if p_bn > peak_p_blade:
-                    peak_p_blade = p_bn
-                    max_load_step = steps_done
-                    theta_at_max_load = cov_d
-                if cov_d > peak_cov:
-                    peak_cov = cov_d
-                    max_arc_step = steps_done
-                ke_se = 0.5 * float(volume @ np.einsum("pi,pi->p", v, v))
-                row_vals = [y_blade, x_blade_disp / d_se, p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_d, ke_se]
-                if not all(math.isfinite(val) for val in row_vals):
-                    nonfinite_count += 1
-                w.writerow([steps_done, steps_done * dt, phase, y_blade, x_blade_disp / d_se,
-                            p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_d, nt, ke_se])
+                    if projector is not None:
+                        cnt = np.bincount(se_ids, minlength=len(se_centers))
+                        cur_c = np.column_stack([np.bincount(se_ids, weights=x[:, d], minlength=len(se_centers)) / cnt for d in range(2)])
+                        projector.project(boundary, dt, key // nn, node, mass, grad, gv, cur_c, mu)
 
-    trace_raw = (out / "trace.csv").read_bytes()
-    cl_ar_end, gr_ar_end, cov_end, nt_end = diag_metrics()
-    _, d_minor_end = _grain_minor_and_ar(x, se_ids, volume, len(se_centers), d_se)
-    flat_vs_init_pct = 100.0 * (1.0 - d_minor_end / max(d_minor0, 1e-12))
-    flat_vs_nom_pct = 100.0 * (1.0 - d_minor_end / d_se)
+                    st1 = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=6)
+                    j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt, grid, mu=mu)
+                    st2 = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=6)
 
-    res = dict(
-        label=LABEL,
-        physics_result=False,
-        stage3_go=False,
-        three_dimensional_go=False,
-        registration=REGISTRATION,
-        arm_id=arm_id,
-        contact=contact,
-        seed=int(seed),
-        status=arm_status,
-        domain_exit=domain_exit_info,
-        n_se_disks=len(se_centers),
-        n_se_points=len(x),
-        r_am_over_r_se=6.0,
-        pinch_frac=float(pinch_frac),
-        pinch_travel_actual=round(n_pinch * v_pinch * dt, 6),
-        shear_over_d=float(shear_over_d),
-        shear_travel_actual=round(n_shear * v_shear * dt, 6),
-        mu=float(mu),
-        cells=int(cells),
-        grid=grid,
-        dt=dt,
-        steps_done=steps_done,
-        dup_steps=0,
-        nonfinite_count=nonfinite_count,
-        force_norm_denom="sigma_y * 3 * D_SE",
-        elapsed_s=round(time.monotonic() - t0, 3),
-        cluster_ar_initial=cl_ar0,
-        cluster_ar_final=cl_ar_end,
-        mean_grain_ar_initial=gr_ar0,
-        mean_grain_ar_final=gr_ar_end,
-        mean_d_minor_initial=round(d_minor0, 6),
-        mean_d_minor_final=round(d_minor_end, 6),
-        flat_pct_vs_init_discrete=round(flat_vs_init_pct, 3),
-        flat_pct_vs_nominal_d_se=round(flat_vs_nom_pct, 3),
-        max_load_step=max_load_step,
-        max_arc_step=max_arc_step,
-        theta_cov_at_max_load_deg=theta_at_max_load,
-        theta_cov_whole_trace_max_deg=peak_cov,
-        theta_cov_peak_deg=peak_cov,
-        theta_cov_final_deg=cov_end,
-        n_se_touch_final=nt_end,
-        peak_p_blade_over_sy=peak_p_blade,
-        min_blade_n_over_sy=0.0 if math.isinf(min_blade_n) else min_blade_n,
-        min_am_n_over_sy=0.0 if math.isinf(min_am_n) else min_am_n,
-        sources=engine.source_record(),
-        trace_sha256=driver.sha(trace_raw),
-        timestamp_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-    )
-    np.savez_compressed(
-        out / "final_state.npz",
-        se_x=x, se_ids=se_ids, se_vol=volume, se_centers0=se_centers, am_x=am.x, am_r=np.array([am.radius]),
-    )
-    driver.write_json(res_path, res)
-    driver.write_json(
-        rcpt_path,
-        dict(
-            arm_id=arm_id,
+                    vel_s = gv[slots]
+                    v = np.einsum("pq,pqi->pi", weights, vel_s)
+                    affine = 4.0 * grid * grid * np.einsum("pq,pqi,pqj->pij", weights, vel_s, offset)
+                    x = x + dt * v
+                    elastic = mat.plastic_project((np.eye(2) + dt * affine) @ elastic)
+                    wall.transport(gv)
+
+                    if not np.isfinite(x).all():
+                        raise ArithmeticError(f"nonfinite SE state in {arm_id} step {steps_done}")
+
+                    p_bn = (j_bn / dt) / (sigma_y * d_se * 3.0)
+                    p_bt = (j_bt / dt) / (sigma_y * d_se * 3.0)
+                    f_amn = ((st1["jn_sum"] + st2["jn_sum"]) / dt) / (sigma_y * d_se * 3.0)
+                    min_blade_n = min(min_blade_n, p_bn)
+                    min_am_n = min(min_am_n, f_amn)
+
+                    cl_ar, gr_ar, cov_d, nt = diag_metrics()
+                    if p_bn > peak_p_blade:
+                        peak_p_blade = p_bn
+                        max_load_step = steps_done
+                        theta_at_max_load = cov_d
+                    if cov_d > peak_cov:
+                        peak_cov = cov_d
+                        max_arc_step = steps_done
+                    ke_se = 0.5 * float(volume @ np.einsum("pi,pi->p", v, v))
+                    row_vals = [y_blade, x_blade_disp / d_se, p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_d, ke_se]
+                    if not all(math.isfinite(val) for val in row_vals):
+                        nonfinite_count += 1
+                    w.writerow([steps_done, steps_done * dt, phase, y_blade, x_blade_disp / d_se,
+                                p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_d, nt, ke_se])
+
+        trace_raw = stage_trace.read_bytes()
+        cl_ar_end, gr_ar_end, cov_end, nt_end = diag_metrics()
+        _, d_minor_end = _grain_minor_and_ar(x, se_ids, volume, len(se_centers), d_se)
+        flat_vs_init_pct = 100.0 * (1.0 - d_minor_end / max(d_minor0, 1e-12))
+        flat_vs_nom_pct = 100.0 * (1.0 - d_minor_end / d_se)
+
+        res = dict(
             label=LABEL,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
             registration=REGISTRATION,
-            trace_sha256=res["trace_sha256"],
-            result_sha256=driver.sha(res_path.read_bytes()),
-            rows=steps_done + 1,
+            arm_id=arm_id,
+            contact=contact,
+            seed=int(seed),
+            status=arm_status,
+            domain_exit=domain_exit_info,
+            n_se_disks=len(se_centers),
+            n_se_points=len(x),
+            r_am_over_r_se=6.0,
+            pinch_frac=float(pinch_frac),
+            pinch_travel_actual=round(n_pinch * v_pinch * dt, 6),
+            shear_over_d=float(shear_over_d),
+            shear_travel_actual=round(n_shear * v_shear * dt, 6),
+            mu=float(mu),
+            cells=int(cells),
+            grid=grid,
+            dt=dt,
+            steps_done=steps_done,
             dup_steps=0,
             nonfinite_count=nonfinite_count,
-        ),
-    )
-    return res
+            force_norm_denom="sigma_y * 3 * D_SE",
+            elapsed_s=round(time.monotonic() - t0, 3),
+            cluster_ar_initial=cl_ar0,
+            cluster_ar_final=cl_ar_end,
+            mean_grain_ar_initial=gr_ar0,
+            mean_grain_ar_final=gr_ar_end,
+            mean_d_minor_initial=round(d_minor0, 6),
+            mean_d_minor_final=round(d_minor_end, 6),
+            flat_pct_vs_init_discrete=round(flat_vs_init_pct, 3),
+            flat_pct_vs_nominal_d_se=round(flat_vs_nom_pct, 3),
+            max_load_step=max_load_step,
+            max_arc_step=max_arc_step,
+            theta_cov_at_max_load_deg=theta_at_max_load,
+            theta_cov_whole_trace_max_deg=peak_cov,
+            theta_cov_peak_deg=peak_cov,
+            theta_cov_final_deg=cov_end,
+            n_se_touch_final=nt_end,
+            peak_p_blade_over_sy=peak_p_blade,
+            min_blade_n_over_sy=0.0 if math.isinf(min_blade_n) else min_blade_n,
+            min_am_n_over_sy=0.0 if math.isinf(min_am_n) else min_am_n,
+            sources=engine.source_record(),
+            trace_sha256=driver.sha(trace_raw),
+            timestamp_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        )
+        stage_npz = stage_dir / "final_state.npz"
+        stage_res = stage_dir / "result.json"
+        stage_rcpt = stage_dir / "receipt.json"
+        np.savez_compressed(
+            stage_npz,
+            se_x=x, se_ids=se_ids, se_vol=volume, se_centers0=se_centers, am_x=am.x, am_r=np.array([am.radius]),
+        )
+        driver.write_json(stage_res, res)
+        driver.write_json(
+            stage_rcpt,
+            dict(
+                arm_id=arm_id,
+                label=LABEL,
+                registration=REGISTRATION,
+                trace_sha256=res["trace_sha256"],
+                result_sha256=driver.sha(stage_res.read_bytes()),
+                final_state_sha256=driver.sha(stage_npz.read_bytes()),
+                rows=steps_done + 1,
+                dup_steps=0,
+                nonfinite_count=nonfinite_count,
+            ),
+        )
+        if _try_load_verified_arm(stage_dir, arm_id) is None:
+            raise RuntimeError(f"staged output failed self-verification for {arm_id}")
+        _publish_staged_dir(stage_dir, out)
+        return res
+    except Exception:
+        shutil.rmtree(stage_dir, ignore_errors=True)
+        raise
 
 
 def _run_one(spec: dict[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -537,7 +664,11 @@ def main(argv: list[str] | None = None) -> int:
             qc=qc,
             arms=results,
         )
-        driver.write_json(args.out / "stage2b_summary.json", summary)
+        summary_path = args.out / "stage2b_summary.json"
+        if _summary_matches_arms(summary_path, results, qc):
+            print(f"[REUSE-SUMMARY] {summary_path.name} already verified for {len(results)}/32 arms", flush=True)
+        else:
+            _atomic_write_json(summary_path, summary)
         print(f"[ALL STAGE 2B COMPLETE] {len(results)}/32 arms in {summary['wall_s']}s | QC={qc}", flush=True)
         return 0
 
@@ -556,8 +687,12 @@ def main(argv: list[str] | None = None) -> int:
             out=args.out / arm_id,
             x_shift_cells=int(args.x_shift_cells),
         )
-        r["x_shift_cells"] = int(args.x_shift_cells)
-        driver.write_json(args.out / f"{arm_id}_summary.json", r)
+        summary_r = dict(r, x_shift_cells=int(args.x_shift_cells))
+        summary_path = args.out / f"{arm_id}_summary.json"
+        if _wide_summary_matches_arm(summary_path, summary_r):
+            print(f"[REUSE-SUMMARY] {summary_path.name} already verified", flush=True)
+        else:
+            _atomic_write_json(summary_path, summary_r)
         print(f"[S303 WIDE DONE] {arm_id}: status={r['status']} steps={r['steps_done']} p_pk={r['peak_p_blade_over_sy']:.6f}", flush=True)
         return 0
     return 2

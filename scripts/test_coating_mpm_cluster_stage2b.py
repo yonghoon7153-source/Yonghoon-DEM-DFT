@@ -100,38 +100,239 @@ class TestCoatingClusterStage2B(unittest.TestCase):
         import hashlib
         import json
 
+        def _write_valid_npz(path: Path) -> str:
+            np.savez_compressed(
+                path,
+                se_x=np.zeros((4, 2)),
+                se_ids=np.zeros(4, dtype=int),
+                se_vol=np.ones(4),
+                se_centers0=np.zeros((1, 2)),
+                am_x=np.array([0.5, 0.22]),
+                am_r=np.array([0.18]),
+            )
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
         with tempfile.TemporaryDirectory(prefix="ct2b_resume_") as td:
             arm_dir = Path(td) / "ARM_OK"
             arm_dir.mkdir()
             trace_bytes = b"step,phase,p_blade_n_over_sy\n0,PINCH,0.0\n"
             (arm_dir / "trace.csv").write_bytes(trace_bytes)
             t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            npz_sha = _write_valid_npz(arm_dir / "final_state.npz")
             res_obj = {"arm_id": "ARM_OK", "status": "COMPLETE", "trace_sha256": t_sha, "peak_p_blade_over_sy": 0.42}
             res_bytes = (json.dumps(res_obj) + "\n").encode("utf-8")
             (arm_dir / "result.json").write_bytes(res_bytes)
             r_sha = hashlib.sha256(res_bytes).hexdigest()
 
-            # 1) Legacy receipt (NO arm_id in receipt.json) MUST return WITHOUT touching solver (engine=None!)
+            # 1) Legacy receipt (NO arm_id, NO final_state_sha256) MUST return WITHOUT touching solver (engine=None!)
             (arm_dir / "receipt.json").write_text(json.dumps({"trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
             got = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
             self.assertEqual(got["peak_p_blade_over_sy"], 0.42)
 
-            # 2) New receipt (WITH matching arm_id) MUST also return WITHOUT touching solver
-            (arm_dir / "receipt.json").write_text(json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
+            # 2) New receipt (WITH matching arm_id & final_state_sha256) MUST also return WITHOUT touching solver
+            (arm_dir / "receipt.json").write_text(
+                json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha, "final_state_sha256": npz_sha}),
+                encoding="utf-8",
+            )
             got2 = c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
             self.assertEqual(got2["peak_p_blade_over_sy"], 0.42)
 
-            # 3) Tampered result.json (even with intact trace.csv!) MUST reject skip and attempt solver (AttributeError on engine=None)
+            # 3) Tampered result.json MUST reject skip (attempts solver -> AttributeError on engine=None)
             tampered = dict(res_obj, peak_p_blade_over_sy=0.99)
             (arm_dir / "result.json").write_text(json.dumps(tampered) + "\n", encoding="utf-8")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
             with self.assertRaises(AttributeError):
                 c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
 
             # 4) Mismatched arm_id in receipt MUST reject skip
             (arm_dir / "result.json").write_bytes(res_bytes)
             (arm_dir / "receipt.json").write_text(json.dumps({"arm_id": "OTHER_ARM", "trace_sha256": t_sha, "result_sha256": r_sha}), encoding="utf-8")
-            with self.assertRaises(AttributeError):
-                c2b.run_cluster_arm_seeded(None, "ARM_OK", contact="S", out=arm_dir)
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+
+            # 5) R2-C02: JSON array in result.json or receipt.json MUST return None cleanly (never raise AttributeError)
+            (arm_dir / "result.json").write_text("[1, 2, 3]\n", encoding="utf-8")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            (arm_dir / "receipt.json").write_text("[]\n", encoding="utf-8")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+
+            # 6) R2-C02: missing, 0-byte, corrupt, or sha-mismatched final_state.npz MUST reject skip
+            (arm_dir / "receipt.json").write_text(
+                json.dumps({"arm_id": "ARM_OK", "trace_sha256": t_sha, "result_sha256": r_sha, "final_state_sha256": npz_sha}),
+                encoding="utf-8",
+            )
+            (arm_dir / "final_state.npz").unlink()
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+            (arm_dir / "final_state.npz").write_bytes(b"")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+            (arm_dir / "final_state.npz").write_bytes(b"not-a-valid-npz")
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+            # Valid NPZ with different contents (wrong final_state_sha256)
+            np.savez_compressed(
+                arm_dir / "final_state.npz",
+                se_x=np.ones((4, 2)), se_ids=np.zeros(4, dtype=int), se_vol=np.ones(4),
+                se_centers0=np.zeros((1, 2)), am_x=np.array([0.5, 0.22]), am_r=np.array([0.18]),
+            )
+            self.assertIsNone(c2b._try_load_verified_arm(arm_dir, "ARM_OK"))
+
+    def test_r2_c01_end_to_end_run_all_and_s303_wide_twice_valid_partial_corrupt(self) -> None:
+        """R2-C01/C02: Call real main(RUN_ALL) and main(RUN_S303_WIDE) twice on valid, partial, and corrupt dirs."""
+        import hashlib
+        import json
+        from unittest import mock
+
+        class _SyncPool:
+            def __init__(self, max_workers: int = 1) -> None:
+                self.max_workers = max_workers
+
+            def __enter__(self) -> "_SyncPool":
+                return self
+
+            def __exit__(self, *exc) -> bool:
+                return False
+
+            def map(self, fn, iterable):
+                return [fn(item) for item in iterable]
+
+        def _seed_valid_arm(arm_dir: Path, arm_id: str, *, legacy_receipt: bool = False) -> None:
+            arm_dir.mkdir(parents=True, exist_ok=True)
+            trace_bytes = f"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.25\n".encode("ascii")
+            (arm_dir / "trace.csv").write_bytes(trace_bytes)
+            t_sha = hashlib.sha256(trace_bytes).hexdigest()
+            np.savez_compressed(
+                arm_dir / "final_state.npz",
+                se_x=np.zeros((4, 2)), se_ids=np.zeros(4, dtype=int), se_vol=np.ones(4),
+                se_centers0=np.zeros((1, 2)), am_x=np.array([0.5, 0.22]), am_r=np.array([0.18]),
+            )
+            npz_sha = hashlib.sha256((arm_dir / "final_state.npz").read_bytes()).hexdigest()
+            res = {
+                "arm_id": arm_id,
+                "status": "COMPLETE",
+                "steps_done": 1,
+                "dup_steps": 0,
+                "nonfinite_count": 0,
+                "min_blade_n_over_sy": 0.0,
+                "min_am_n_over_sy": 0.0,
+                "peak_p_blade_over_sy": 0.25,
+                "theta_cov_at_max_load_deg": 20.0,
+                "theta_cov_final_deg": 18.0,
+                "n_se_touch_final": 0,
+                "mean_grain_ar_final": 1.01,
+                "flat_pct_vs_init_discrete": 0.1,
+                "elapsed_s": 0.01,
+                "trace_sha256": t_sha,
+            }
+            res_bytes = (json.dumps(res, indent=2) + "\n").encode("utf-8")
+            (arm_dir / "result.json").write_bytes(res_bytes)
+            r_sha = hashlib.sha256(res_bytes).hexdigest()
+            rcpt = {"trace_sha256": t_sha, "result_sha256": r_sha}
+            if not legacy_receipt:
+                rcpt["arm_id"] = arm_id
+                rcpt["final_state_sha256"] = npz_sha
+            (arm_dir / "receipt.json").write_text(json.dumps(rcpt, indent=2) + "\n", encoding="utf-8")
+
+        eng = cl.load_engine(REPO)
+        orig_run_arm = c2b.run_cluster_arm_seeded
+        solve_calls: list[str] = []
+
+        def _fast_real_arm(engine, arm_id, **kwargs):
+            out = Path(kwargs["out"])
+            if c2b._try_load_verified_arm(out, arm_id) is not None:
+                return orig_run_arm(None, arm_id, **kwargs)
+            solve_calls.append(arm_id)
+            kw = dict(kwargs)
+            kw["cells"] = 6
+            kw["n_steps_override"] = 1
+            return orig_run_arm(eng, arm_id, **kw)
+
+        with tempfile.TemporaryDirectory(prefix="ct2b_r2c01_") as td:
+            # --- Case 1: RUN_ALL on 32 valid arms called TWICE on same directory ---
+            out_valid = Path(td) / "run_all_valid"
+            specs = c2b.build_stage2b_specs(out_valid)
+            for idx, sp in enumerate(specs):
+                _seed_valid_arm(out_valid / sp["arm_id"], sp["arm_id"], legacy_receipt=(idx % 2 == 0))
+            solve_calls.clear()
+            with mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+                 mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
+                rc1 = c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"])
+                self.assertEqual(rc1, 0)
+                self.assertEqual(solve_calls, [])
+                sum1_bytes = (out_valid / "stage2b_summary.json").read_bytes()
+                rc2 = c2b.main(["RUN_ALL", "--out", str(out_valid), "--workers", "1"])
+                self.assertEqual(rc2, 0)
+                self.assertEqual(solve_calls, [])
+                self.assertEqual((out_valid / "stage2b_summary.json").read_bytes(), sum1_bytes)
+
+            # --- Case 2: RUN_ALL with partial + corrupt arms & corrupt summary called TWICE ---
+            out_mixed = Path(td) / "run_all_mixed"
+            specs_m = c2b.build_stage2b_specs(out_mixed)
+            for sp in specs_m:
+                _seed_valid_arm(out_mixed / sp["arm_id"], sp["arm_id"])
+            # Arm 0: partial (only result.json)
+            for fn in ("receipt.json", "trace.csv", "final_state.npz"):
+                (out_mixed / specs_m[0]["arm_id"] / fn).unlink()
+            # Arm 1: partial (only receipt.json)
+            for fn in ("result.json", "trace.csv", "final_state.npz"):
+                (out_mixed / specs_m[1]["arm_id"] / fn).unlink()
+            # Arm 2: corrupt JSON array in result.json
+            (out_mixed / specs_m[2]["arm_id"] / "result.json").write_text("[]\n", encoding="utf-8")
+            # Arm 3: corrupt 0-byte final_state.npz
+            (out_mixed / specs_m[3]["arm_id"] / "final_state.npz").write_bytes(b"")
+            # Corrupt summary file
+            (out_mixed / "stage2b_summary.json").write_text("[]\n", encoding="utf-8")
+
+            solve_calls.clear()
+            with mock.patch.object(c2b.concurrent.futures, "ProcessPoolExecutor", _SyncPool), \
+                 mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
+                rc1 = c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"])
+                self.assertEqual(rc1, 0)
+                self.assertEqual(solve_calls, [specs_m[i]["arm_id"] for i in range(4)])
+                sum_data = json.loads((out_mixed / "stage2b_summary.json").read_text(encoding="utf-8"))
+                self.assertEqual(sum_data["n_arms"], 32)
+                # Ensure zero leftover .staging or .stale directories
+                leftovers = [p.name for p in out_mixed.iterdir() if ".staging." in p.name or ".stale." in p.name]
+                self.assertEqual(leftovers, [])
+                # Second call on same directory MUST reuse 32/32 arms & summary with 0 solves and rc=0
+                solve_calls.clear()
+                rc2 = c2b.main(["RUN_ALL", "--out", str(out_mixed), "--workers", "1"])
+                self.assertEqual(rc2, 0)
+                self.assertEqual(solve_calls, [])
+
+            # --- Case 3: RUN_S303_WIDE valid, partial, and corrupt each called TWICE ---
+            wide_dir = Path(td) / "wide"
+            wide_arm = "CLUST7_S_SHEAR_MU00_S303_XSHIFT-30"
+            solve_calls.clear()
+            with mock.patch.object(c2b, "run_cluster_arm_seeded", side_effect=_fast_real_arm):
+                # Fresh + valid repeat
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [wide_arm])
+                wsum1 = (wide_dir / f"{wide_arm}_summary.json").read_bytes()
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [])
+                self.assertEqual((wide_dir / f"{wide_arm}_summary.json").read_bytes(), wsum1)
+
+                # Partial (only result.json left in arm dir + existing summary) -> repair & repeat
+                for fn in ("receipt.json", "trace.csv", "final_state.npz"):
+                    (wide_dir / wide_arm / fn).unlink()
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [wide_arm])
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [])
+
+                # Corrupt (JSON array receipt + bad NPZ + JSON array summary) -> repair & repeat
+                (wide_dir / wide_arm / "receipt.json").write_text("[]\n", encoding="utf-8")
+                (wide_dir / wide_arm / "final_state.npz").write_bytes(b"corrupt")
+                (wide_dir / f"{wide_arm}_summary.json").write_text("[]\n", encoding="utf-8")
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [wide_arm])
+                self.assertEqual(json.loads((wide_dir / f"{wide_arm}_summary.json").read_text(encoding="utf-8"))["arm_id"], wide_arm)
+                solve_calls.clear()
+                self.assertEqual(c2b.main(["RUN_S303_WIDE", "--out", str(wide_dir), "--x-shift-cells", "-30"]), 0)
+                self.assertEqual(solve_calls, [])
 
     def test_integer_cell_xshift_exact_parity(self) -> None:
         eng = cl.load_engine(REPO)
