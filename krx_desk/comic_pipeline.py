@@ -67,12 +67,30 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
     topic_name = main_topic["topic"]
     main_hl = main_topic["headline"]
 
+    # Public-figure cameo visual cues when a well-known figure is central to today's #1 topic
+    cameo_catalog = (
+        (("젠슨 황", "젠슨황", "엔비디아", "nvidia", "jensen"), "stylized friendly webtoon cameo reminiscent of Jensen Huang (black leather jacket, glasses, silver-gray hair, keynote stage with GPU chip)"),
+        (("파월", "연준", "fomc", "powell", "금리"), "stylized friendly webtoon cameo reminiscent of Fed Chair Jerome Powell (silver hair, glasses, navy suit & blue tie at a press podium with microphones)"),
+        (("머스크", "테슬라", "musk", "tesla"), "stylized friendly webtoon cameo reminiscent of Elon Musk (dark blazer or tee on a futuristic EV/rocket stage)"),
+        (("버핏", "버크셔", "buffett"), "stylized friendly webtoon cameo reminiscent of Warren Buffett (warm smiling elderly investor with round glasses holding a classic soda can)"),
+        (("트럼프", "관세", "trump"), "stylized friendly webtoon cameo reminiscent of Donald Trump (distinctive swept blonde hair, navy suit, red tie at a podium)"),
+        (("이재용", "삼성전자"), "stylized friendly webtoon cameo reminiscent of a refined Korean tech chairman in a crisp dark suit presenting a semiconductor wafer"),
+    )
+    topic_blob = f"{topic_name} {main_hl}".lower()
+    cameo_hint = ""
+    for keys, cue in cameo_catalog:
+        if any(k in topic_blob for k in keys):
+            cameo_hint = f" Editorial cameo allowed: include a tasteful, humorous {cue} (on TV/stage/phone or beside the characters, respectful editorial caricature)."
+            break
+
     # Art direction for Gemini token image-generator (real Korean 6-cut webtoon)
     webtoon_style = (
         "Authentic Korean daily-life & finance 6-cut webtoon / instatoon illustration. Crisp hand-drawn black ink "
         "lineart, expressive comic faces and acting, soft warm matte gouache colors (#f6f4ee cream, #175d8d steel blue, "
         "#c8372d coral red, #dcaa61 ochre). Consistent characters: Minsu (left, glasses, beige knit) and Seonbae (right, "
-        "navy blazer). Single continuous storyline across all 6 panels. Strict left-to-right speech bubbles."
+        "navy blazer). When a well-known public/market figure is central to the headline, depict a tasteful, immediately "
+        "recognizable stylized webtoon cameo evoking their signature look (without defamation). Single continuous storyline "
+        "across all 6 panels. Strict left-to-right speech bubbles." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')
@@ -147,7 +165,7 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
                 "tag": "적용 · 오늘 스크리너 체크",
                 "narration": f"재무 4/4 + 반등 5/5 상위: {top_pick_names}",
                 "title": "숫자로 확인된 후보부터",
-                "kpis": [top_pick_names, f"5/5 확정 {confirmed_cnt}개", f"🔥 급등주의 {surge_cnt}개"],
+                "kpis": [top_pick_names, f"5/5 충족 {confirmed_cnt}개", f"🔥 급등주의 {surge_cnt}개"],
                 "bubbles": [
                     {"who": "민수", "side": "left", "text": f"오늘 스크리너엔 반등 5/5가 {confirmed_cnt}개, 🔥 급등 주의가 {surge_cnt}개 떴네요!"},
                     {"who": "선배", "side": "right", "text": f"급등(🔥)은 거르고, {top_pick_names}처럼 재무와 반등 근거가 같이 확인된 종목부터 차트랑 뉴스를 비교해 봐."},
