@@ -175,6 +175,32 @@ def advance_unload_detach_state(
     )
 
 
+def compute_next_unload_substep_count(
+    *,
+    detached,
+    consec_zero_steps,
+    extra_steps_rem,
+    rem_budget,
+    sub_n,
+    req_confirm_steps,
+):
+    """Return exact next unload frame substep count strictly bounded by rem_budget (R1-05).
+
+    Ensures the final frame never exceeds max_unload_steps (e.g. budget=899 runs at most 899
+    substeps, NEVER 900!), and lands cleanly on confirm/stabilization boundaries.
+    """
+    rb = int(rem_budget)
+    sn = max(1, int(sub_n))
+    if rb <= 0:
+        return 0
+    if not bool(detached):
+        need = max(1, int(req_confirm_steps) - int(consec_zero_steps))
+        if int(consec_zero_steps) > 0 and need < sn:
+            return min(sn, rb, need)
+        return min(sn, rb)
+    return min(sn, rb, max(1, int(extra_steps_rem)))
+
+
 def evaluate_real_load_u4_verdict(
     reached_target,
     max_p_top_load_gpa,
@@ -1652,7 +1678,7 @@ def run_taichi_3d_load_unload(
     z_fin_load = z_np_load[np.isfinite(z_np_load)]
     z_bed_p995_load_um = float(np.percentile(z_fin_load, 99.5) - dx) * lx_um if len(z_fin_load) > 0 else 0.0
 
-    # Unilateral U4/U8 Unloading phase (auto-detach or fixed steps; substep-max recontact & full stabilization R1-05)
+    # Unilateral U4/U8 Unloading phase (auto-detach or fixed steps; exact step-budget clipping & substep-max recontact R1-05)
     steps_unload_done = 0
     p_top_ul_end = 0.0
     p_bot_ul_end = 0.0
@@ -1663,23 +1689,35 @@ def run_taichi_3d_load_unload(
     recontact_after_detach = False
     recontact_event_count = 0
     max_recontact_substep_gpa = 0.0
-    extra_frames_rem = 0
+    extra_steps_rem = 0
     if not aborted_nonfinite and bool(auto_detach):
-        ul_frames_cap = max(1, int(math.ceil(max_unload_steps / sub_n)))
-        req_extra_frames = max(1, int(math.ceil(detach_extra_steps / sub_n)))
-        consec_zero = 0
-        for fr in range(1, ul_frames_cap + 1):
+        max_ul_budget = max(0, int(max_unload_steps))
+        req_confirm_steps = max(1, int(detach_frames) * int(sub_n))
+        req_extra_steps = max(1, int(detach_extra_steps))
+        consec_zero_steps = 0
+        fr = 0
+        while steps_unload_done < max_ul_budget:
+            fr += 1
+            rem_budget = max_ul_budget - steps_unload_done
+            n_sub_u = compute_next_unload_substep_count(
+                detached=detached,
+                consec_zero_steps=consec_zero_steps,
+                extra_steps_rem=extra_steps_rem,
+                rem_budget=rem_budget,
+                sub_n=sub_n,
+                req_confirm_steps=req_confirm_steps,
+            )
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
             frame_ptop_max_sub[None] = 0.0
-            for _ in range(sub_n):
+            for _ in range(n_sub_u):
                 z_next = min(z_lid_init + 5.0 * dx, z_lid + v_wall * dt)
                 v_plate_eff = (z_next - z_lid) / dt
                 z_lid = z_next
                 substep_and_tally(z_lid, v_plate_eff, 1)
                 steps_unload_done += 1
-            p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
-            p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            p_top_ul_end = float(frame_ptop_sum[None]) / float(n_sub_u)
+            p_bot_ul_end = float(frame_pbot_sum[None]) / float(n_sub_u)
             p_top_ul_max_sub_end = float(frame_ptop_max_sub[None])
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
@@ -1695,28 +1733,29 @@ def run_taichi_3d_load_unload(
             st = advance_unload_detach_state(
                 p_top_ul_end,
                 p_top_ul_max_sub_end,
-                consec_zero,
+                consec_zero_steps,
                 detached,
-                extra_frames_rem,
+                extra_steps_rem,
                 recontact_after_detach,
                 recontact_event_count,
                 max_recontact_substep_gpa,
                 threshold_gpa=detach_threshold_gpa,
-                req_frames=detach_frames,
-                extra_frames=req_extra_frames,
                 steps_unload_done=steps_unload_done,
                 detach_step=detach_step,
+                step_inc=n_sub_u,
+                req_units=req_confirm_steps,
+                extra_units=req_extra_steps,
             )
-            consec_zero = st["consec_zero"]
+            consec_zero_steps = st["consec_zero"]
             detached = st["detached"]
-            extra_frames_rem = st["extra_rem"]
+            extra_steps_rem = st["extra_rem"]
             just_detached = st["just_detached"]
             detach_step = st["detach_step"]
             recontact_after_detach = st["recontact_after_detach"]
             recontact_event_count = st["recontact_event_count"]
             max_recontact_substep_gpa = st["max_recontact_substep_gpa"]
             detach_stabilization_complete = st["stabilization_complete"]
-            if fr == 1 or fr % int(trace_every_frames) == 0 or just_detached or detach_stabilization_complete or fr == ul_frames_cap:
+            if fr == 1 or fr % int(trace_every_frames) == 0 or just_detached or detach_stabilization_complete or steps_unload_done >= max_ul_budget:
                 trace.append(dict(
                     phase="unload_detach" if just_detached else "unload",
                     step=steps_load_done + steps_hold_done + steps_unload_done,
@@ -1734,24 +1773,27 @@ def run_taichi_3d_load_unload(
         if not detach_stabilization_complete:
             detached = False
     elif not aborted_nonfinite:
-        ul_frames = max(1, int(math.ceil(unload_steps / sub_n)))
-        for fr in range(1, ul_frames + 1):
+        ul_budget_fixed = max(0, int(unload_steps))
+        fr = 0
+        while steps_unload_done < ul_budget_fixed:
+            fr += 1
+            n_sub_u = min(sub_n, ul_budget_fixed - steps_unload_done)
             frame_ptop_sum[None] = 0.0
             frame_pbot_sum[None] = 0.0
             frame_ptop_max_sub[None] = 0.0
-            for _ in range(sub_n):
+            for _ in range(n_sub_u):
                 z_next = min(z_lid_init + 3.0 * dx, z_lid + v_wall * dt)
                 v_plate_eff = (z_next - z_lid) / dt
                 z_lid = z_next
                 substep_and_tally(z_lid, v_plate_eff, 1)
                 steps_unload_done += 1
-            p_top_ul_end = float(frame_ptop_sum[None]) / sub_n
-            p_bot_ul_end = float(frame_pbot_sum[None]) / sub_n
+            p_top_ul_end = float(frame_ptop_sum[None]) / float(n_sub_u)
+            p_bot_ul_end = float(frame_pbot_sum[None]) / float(n_sub_u)
             p_top_ul_max_sub_end = float(frame_ptop_max_sub[None])
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
                 break
-            if fr == 1 or fr % int(trace_every_frames) == 0 or fr == ul_frames:
+            if fr == 1 or fr % int(trace_every_frames) == 0 or steps_unload_done >= ul_budget_fixed:
                 trace.append(dict(
                     phase="unload", step=steps_load_done + steps_hold_done + steps_unload_done,
                     z_lid_um=round((z_lid - dx) * lx_um, 4),
@@ -1762,6 +1804,7 @@ def run_taichi_3d_load_unload(
                 ))
         detached = bool(max(p_top_ul_end, p_top_ul_max_sub_end) <= float(detach_threshold_gpa))
         detach_stabilization_complete = detached
+    extra_frames_rem = int(math.ceil(extra_steps_rem / float(sub_n))) if extra_steps_rem > 0 else 0
 
     ti.sync()
     ke_ul_end = float(ke_step[None])
@@ -1858,6 +1901,7 @@ def run_taichi_3d_load_unload(
         auto_detach=bool(auto_detach),
         detached=detached,
         detach_stabilization_complete=detach_stabilization_complete,
+        detach_extra_steps_remaining=int(extra_steps_rem),
         detach_extra_frames_remaining=int(extra_frames_rem),
         recontact_after_detach=recontact_after_detach,
         recontact_event_count=int(recontact_event_count),

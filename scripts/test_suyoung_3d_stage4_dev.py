@@ -383,6 +383,67 @@ class TestSuyoung3DStage4Phase0(unittest.TestCase):
         )
         self.assertTrue(v_ok["u4_real_load_verified"])
 
+    def test_r1_05_stage4_exact_step_budget_899_rejected_900_accepted(self):
+        """Codex R1A-R2 R1-05: 400 confirm + 500 stab steps with sub_n=20 MUST reject budget=899 and accept budget=900."""
+        def _replay_stage4_unload(max_unload_steps, sub_n=20, detach_frames=20, detach_extra_steps=500):
+            req_confirm = detach_frames * sub_n
+            req_extra = detach_extra_steps
+            steps_done = 0
+            consec_zero = 0
+            detached = False
+            extra_rem = 0
+            rec = False
+            rec_cnt = 0
+            max_rec = 0.0
+            det_step = None
+            stab_done = False
+            while steps_done < max_unload_steps:
+                n_sub_u = s3d.compute_next_unload_substep_count(
+                    detached=detached,
+                    consec_zero_steps=consec_zero,
+                    extra_steps_rem=extra_rem,
+                    rem_budget=max_unload_steps - steps_done,
+                    sub_n=sub_n,
+                    req_confirm_steps=req_confirm,
+                )
+                steps_done += n_sub_u
+                st = s3d.advance_unload_detach_state(
+                    0.0, 0.0, consec_zero, detached, extra_rem, rec, rec_cnt, max_rec,
+                    threshold_gpa=1e-4, steps_unload_done=steps_done, detach_step=det_step,
+                    step_inc=n_sub_u, req_units=req_confirm, extra_units=req_extra,
+                )
+                consec_zero = st["consec_zero"]
+                detached = st["detached"]
+                extra_rem = st["extra_rem"]
+                det_step = st["detach_step"]
+                rec = st["recontact_after_detach"]
+                rec_cnt = st["recontact_event_count"]
+                max_rec = st["max_recontact_substep_gpa"]
+                stab_done = st["stabilization_complete"]
+                if stab_done:
+                    break
+            if not stab_done:
+                detached = False
+            v = s3d.evaluate_real_load_u4_verdict(
+                True, 0.31, 0.30, 0, 0, 0.0, require_detach=True,
+                detached=detached, stabilization_complete=stab_done, recontact_after_detach=rec,
+            )
+            return steps_done, detached, stab_done, extra_rem, v["u4_real_load_verified"]
+
+        s899, det899, stab899, rem899, u4_899 = _replay_stage4_unload(899)
+        self.assertEqual(s899, 899)
+        self.assertFalse(det899)
+        self.assertFalse(stab899)
+        self.assertEqual(rem899, 1)
+        self.assertFalse(u4_899)
+
+        s900, det900, stab900, rem900, u4_900 = _replay_stage4_unload(900)
+        self.assertEqual(s900, 900)
+        self.assertTrue(det900)
+        self.assertTrue(stab900)
+        self.assertEqual(rem900, 0)
+        self.assertTrue(u4_900)
+
 
 if __name__ == "__main__":
     unittest.main()
