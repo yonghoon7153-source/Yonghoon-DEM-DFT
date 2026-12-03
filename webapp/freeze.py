@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -166,13 +167,23 @@ def build_dist() -> Path:
             if list(STAGING.rglob(leaked)):
                 raise SystemExit(f"내부 파일 {leaked}이(가) 공개 산출물에 포함되었습니다")
 
-        # Atomic directory swap: preserve old dist/ until staging passes 100%
+        # Atomic directory swap with Windows Defender / indexer retry guard
+        def _rename_retry(src: Path, dst: Path) -> None:
+            for i in range(6):
+                try:
+                    src.rename(dst)
+                    return
+                except PermissionError:
+                    if i == 5:
+                        raise
+                    time.sleep(0.25 * (i + 1))
+
         backup = HERE / ".dist_old"
         if backup.exists():
             shutil.rmtree(backup)
         if DIST.exists():
-            DIST.rename(backup)
-        STAGING.rename(DIST)
+            _rename_retry(DIST, backup)
+        _rename_retry(STAGING, DIST)
         if backup.exists():
             shutil.rmtree(backup, ignore_errors=True)
 
