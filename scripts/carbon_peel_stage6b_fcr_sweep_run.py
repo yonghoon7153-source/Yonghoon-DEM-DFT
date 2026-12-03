@@ -23,10 +23,12 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -364,17 +366,25 @@ label pull_done
 """
 
 
+_STRICT_INT_RE = re.compile(r"^[+-]?[0-9]+$")
+_LAMMPS_BOX_BC_CODES = frozenset({"pp", "ff", "fs", "fm", "sf", "ss", "sm", "mf", "ms", "mm"})
+
+
 def _parse_strict_int_token(tok: str) -> int:
-    """Parse an exact base-10 integer token (rejecting floats like '1.5' or non-numeric garbage, 3D-W02)."""
+    """Parse an exact ASCII base-10 integer token (rejecting floats, underscores, or non-numeric garbage, 3D-W02/3F-W01)."""
     s = tok.strip()
-    if not s:
-        raise ValueError("empty integer token")
+    if not s or not _STRICT_INT_RE.fullmatch(s):
+        raise ValueError(f"invalid strict integer token: {tok!r}")
     return int(s)
 
 
 def _parse_strict_nonneg_int_value(raw: Any) -> tuple[int | None, bool, str]:
-    """Validate an engine marker bond count: accept exact finite non-negative integer (e.g. 108 or 108.0),
-    reject booleans, NaN/Inf, negative values, or fractional floats like 108.49 without raising (3E-W02)."""
+    """Validate an engine marker bond count with exact Decimal arithmetic before any float conversion (3E-W02).
+
+    Accepts exact finite non-negative integer strings/ints/floats (e.g. '108', '108.0', 108, 108.0);
+    rejects booleans, NaN/Inf, negative/signed values (including '-0', '-1e-400'), and any non-zero
+    fractional part (including '108.000000000000001' or '1e-400') without raising.
+    """
     if isinstance(raw, bool) or raw is None:
         return None, False, "invalid_engine_marker_type"
     if isinstance(raw, int):
@@ -385,28 +395,76 @@ def _parse_strict_nonneg_int_value(raw: Any) -> tuple[int | None, bool, str]:
         s = raw.strip()
         if not s:
             return None, False, "empty_engine_marker"
-        try:
-            fv = float(s)
-        except ValueError:
+        if "_" in s:
             return None, False, "non_numeric_engine_marker"
-    else:
         try:
-            fv = float(raw)
-        except (TypeError, ValueError):
+            d = Decimal(s)
+        except InvalidOperation:
             return None, False, "non_numeric_engine_marker"
-    if not math.isfinite(fv):
-        return None, False, "nonfinite_engine_marker"
-    if fv < 0.0:
-        return None, False, "negative_engine_marker"
-    if not fv.is_integer():
-        return None, False, "non_integer_engine_marker"
-    return int(fv), True, "ok"
+        if not d.is_finite():
+            return None, False, "nonfinite_engine_marker"
+        if d.is_signed():
+            return None, False, "negative_engine_marker"
+        tup = d.as_tuple()
+        digits = tup.digits
+        exp = tup.exponent
+        assert isinstance(exp, int)
+        if exp < 0:
+            frac_len = -exp
+            if frac_len >= len(digits):
+                if any(dg != 0 for dg in digits):
+                    return None, False, "non_integer_engine_marker"
+                return 0, True, "ok"
+            if any(dg != 0 for dg in digits[-frac_len:]):
+                return None, False, "non_integer_engine_marker"
+            int_digits = digits[:-frac_len]
+            i = 0
+            while i < len(int_digits) - 1 and int_digits[i] == 0:
+                i += 1
+            sig = int_digits[i:]
+            if len(sig) > 18:
+                return None, False, "out_of_range_engine_marker"
+            return int("".join(str(dg) for dg in sig)), True, "ok"
+        if all(dg == 0 for dg in digits):
+            return 0, True, "ok"
+        i = 0
+        while i < len(digits) - 1 and digits[i] == 0:
+            i += 1
+        sig = digits[i:]
+        if len(sig) + exp > 18:
+            return None, False, "out_of_range_engine_marker"
+        return int("".join(str(dg) for dg in sig)) * (10 ** exp), True, "ok"
+    if isinstance(raw, float):
+        if not math.isfinite(raw):
+            return None, False, "nonfinite_engine_marker"
+        if raw < 0.0 or math.copysign(1.0, raw) < 0.0:
+            return None, False, "negative_engine_marker"
+        if not raw.is_integer():
+            return None, False, "non_integer_engine_marker"
+        return int(raw), True, "ok"
+    return None, False, "non_numeric_engine_marker"
 
 
 def parse_bond_engine_markers(text: str) -> dict[str, dict[str, Any]]:
-    """Parse STATE_BONDS_* lines strictly: accept exact ints (108, 108.0), flag nonfinite/fractional/conflicting markers (3E-W02)."""
+    """Parse STATE_BONDS_* lines strictly: validate EVERY nb= token on every line with exact Decimal rules (3E-W02)."""
     out: dict[str, dict[str, Any]] = {}
     valid_keys = {f"STATE_BONDS_{st.upper()}" for st in STAGE_ORDER}
+
+    def _record(key: str, nb_tok: str | None, val: int | None, ok: bool, rsn: str) -> None:
+        if key not in out:
+            out[key] = {"nb": val if ok else None, "marker_valid": ok, "marker_reason": rsn, "raw_tokens": [nb_tok]}
+            return
+        prev = out[key]
+        prev["raw_tokens"].append(nb_tok)
+        if not ok:
+            prev["nb"] = None
+            prev["marker_valid"] = False
+            prev["marker_reason"] = rsn
+        elif prev["marker_valid"] and prev["nb"] != val:
+            prev["nb"] = None
+            prev["marker_valid"] = False
+            prev["marker_reason"] = "conflicting_duplicate_engine_marker"
+
     for raw_ln in text.splitlines():
         s = raw_ln.strip()
         if not s.startswith("STATE_BONDS_"):
@@ -415,38 +473,24 @@ def parse_bond_engine_markers(text: str) -> dict[str, dict[str, Any]]:
         key = parts[0]
         if key not in valid_keys:
             continue
-        nb_tok: str | None = None
-        for tok in parts[1:]:
-            if tok.startswith("nb="):
-                nb_tok = tok[3:]
-                break
-        if nb_tok is None:
-            val, ok, rsn = None, False, "missing_nb_token"
+        nb_toks = [tok[3:] for tok in parts[1:] if tok.startswith("nb=")]
+        if not nb_toks:
+            _record(key, None, None, False, "missing_nb_token")
         else:
-            val, ok, rsn = _parse_strict_nonneg_int_value(nb_tok)
-        if key not in out:
-            out[key] = {"nb": val if ok else None, "marker_valid": ok, "marker_reason": rsn, "raw_tokens": [nb_tok]}
-        else:
-            prev = out[key]
-            prev["raw_tokens"].append(nb_tok)
-            if not ok:
-                prev["nb"] = None
-                prev["marker_valid"] = False
-                prev["marker_reason"] = rsn
-            elif prev["marker_valid"] and prev["nb"] != val:
-                prev["nb"] = None
-                prev["marker_valid"] = False
-                prev["marker_reason"] = "conflicting_duplicate_engine_marker"
+            for nb_tok in nb_toks:
+                val, ok, rsn = _parse_strict_nonneg_int_value(nb_tok)
+                _record(key, nb_tok, val, ok, rsn)
     return out
 
 
 def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, bool, str]:
     """Strictly parse a single-snapshot LAMMPS local bond dump (index c_bprop[1] c_bprop[2] c_bprop[3]).
 
-    R2-6B03 / 3D-W01 / 3D-W02 / 3E-W01 fail-closed contract:
-      - Consumes strictly in order: TIMESTEP -> NUMBER OF ENTRIES -> BOX BOUNDS (3 lines) ->
-        ENTRIES -> exact declared data rows -> EOF, rejecting ANY unexpected non-blank record
-        between headers (no forward-scanning past data or corrupted frames!).
+    R2-6B03 / 3D-W01 / 3D-W02 / 3E-W01 / 3F-W01 fail-closed contract:
+      - Consumes strictly in order with exact header token matching:
+        ITEM: TIMESTEP -> ITEM: NUMBER OF ENTRIES -> ITEM: BOX BOUNDS (exact box-type header & exact
+        per-line column width with finite lo <= hi bounds) -> ITEM: ENTRIES (exact 'ENTRIES' token) ->
+        exact declared unique data rows -> EOF.
       - Distinguishes a syntactically valid 0-bond dump from missing, 0-byte, truncated,
         overlong, duplicate-bond, or malformed files.
       - Maps semantic bond columns by header name (c_bprop[1..3] or btype/batom1/batom2) in any
@@ -471,56 +515,78 @@ def try_parse_bond_dump(path: Path) -> tuple[set[tuple[int, int, int]] | None, b
         while idx < n and not lines[idx].strip():
             idx += 1
 
-    # 1) Strict ITEM: TIMESTEP + integer timestep (zero non-blank lines skipped before it)
+    # 1) Strict ITEM: TIMESTEP + single exact integer timestep
     _skip_blank()
-    if idx >= n or lines[idx].strip() != "ITEM: TIMESTEP":
+    if idx >= n or lines[idx].split() != ["ITEM:", "TIMESTEP"]:
         return None, False, "unexpected_or_missing_timestep_header"
     if idx + 1 >= n:
         return None, False, "missing_timestep_value"
+    ts_parts = lines[idx + 1].split()
+    if len(ts_parts) != 1:
+        return None, False, "invalid_timestep_value"
     try:
-        _parse_strict_int_token(lines[idx + 1])
+        _parse_strict_int_token(ts_parts[0])
     except ValueError:
         return None, False, "invalid_timestep_value"
     idx += 2
 
-    # 2) Strict ITEM: NUMBER OF ENTRIES + non-negative integer
+    # 2) Strict ITEM: NUMBER OF ENTRIES + single non-negative integer
     _skip_blank()
-    if idx >= n or lines[idx].strip() != "ITEM: NUMBER OF ENTRIES":
+    if idx >= n or lines[idx].split() != ["ITEM:", "NUMBER", "OF", "ENTRIES"]:
         return None, False, "unexpected_or_missing_number_of_entries"
     if idx + 1 >= n:
         return None, False, "missing_number_of_entries_value"
+    ne_parts = lines[idx + 1].split()
+    if len(ne_parts) != 1:
+        return None, False, "invalid_number_of_entries"
     try:
-        n_entries = _parse_strict_int_token(lines[idx + 1])
+        n_entries = _parse_strict_int_token(ne_parts[0])
     except ValueError:
         return None, False, "invalid_number_of_entries"
     if n_entries < 0:
         return None, False, "negative_number_of_entries"
     idx += 2
 
-    # 3) Strict ITEM: BOX BOUNDS + 3 finite numeric lines
+    # 3) Strict ITEM: BOX BOUNDS (exact header tokens + exact box-type column width & finite lo<=hi bounds, 3F-W01)
     _skip_blank()
-    if idx >= n or not lines[idx].strip().startswith("ITEM: BOX BOUNDS"):
+    if idx >= n:
         return None, False, "unexpected_or_missing_box_bounds"
+    box_toks = lines[idx].split()
+    if len(box_toks) < 3 or box_toks[:3] != ["ITEM:", "BOX", "BOUNDS"]:
+        return None, False, "unexpected_or_missing_box_bounds"
+    box_rest = box_toks[3:]
+    if len(box_rest) == 3 and all(c in _LAMMPS_BOX_BC_CODES for c in box_rest):
+        expected_box_cols = 2
+    elif len(box_rest) == 6 and box_rest[:3] == ["xy", "xz", "yz"] and all(c in _LAMMPS_BOX_BC_CODES for c in box_rest[3:]):
+        expected_box_cols = 3
+    else:
+        return None, False, "invalid_box_bounds_header"
     if idx + 3 >= n:
         return None, False, "truncated_box_bounds"
     for b_off in (1, 2, 3):
         bparts = lines[idx + b_off].split()
-        if len(bparts) < 2:
+        if len(bparts) != expected_box_cols:
             return None, False, "malformed_box_bounds"
+        if any("_" in tok for tok in bparts):
+            return None, False, "non_numeric_box_bounds"
         try:
-            b0 = float(bparts[0])
-            b1 = float(bparts[1])
-            if not (math.isfinite(b0) and math.isfinite(b1)):
-                return None, False, "nonfinite_box_bounds"
+            bvals = [float(tok) for tok in bparts]
         except ValueError:
             return None, False, "non_numeric_box_bounds"
+        if not all(math.isfinite(v) for v in bvals):
+            return None, False, "nonfinite_box_bounds"
+        if bvals[0] > bvals[1]:
+            return None, False, "inverted_box_bounds"
     idx += 4
 
-    # 4) Strict ITEM: ENTRIES immediately after BOX BOUNDS (rejects any pre-header data rows, 3E-W01!)
+    # 4) Strict ITEM: ENTRIES immediately after BOX BOUNDS (exact 'ENTRIES' token; rejects ENTRIES_WRONG & pre-header rows, 3E-W01/3F-W01!)
     _skip_blank()
-    if idx >= n or not lines[idx].strip().startswith("ITEM: ENTRIES"):
+    if idx >= n:
         return None, False, "unexpected_record_before_entries"
-    hdr_cols = lines[idx].strip().split()[2:]
+    ent_toks = lines[idx].split()
+    if len(ent_toks) < 2 or ent_toks[0] != "ITEM:" or ent_toks[1] != "ENTRIES":
+        return None, False, "unexpected_record_before_entries"
+    hdr_cols = ent_toks[2:]
     if len(hdr_cols) < 4 or len(set(hdr_cols)) != len(hdr_cols):
         return None, False, "invalid_entries_columns"
     if all(c in hdr_cols for c in ("c_bprop[1]", "c_bprop[2]", "c_bprop[3]")):

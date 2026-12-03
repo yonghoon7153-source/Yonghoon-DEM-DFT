@@ -592,6 +592,146 @@ class TestStage7BMultiseed(unittest.TestCase):
                 self.assertIsNone(aud_b["transitions"]["after_oper_to_after_unload"]["broken_total"])
                 self.assertIsNone(s6b.derive_vgcf_bond_stats_from_audit(aud_b)["nbonds_broken_comp"])
 
+    def test_r3f_w01_header_box_strict_and_3e_w02_decimal_sameline_markers(self) -> None:
+        """Round 3F R2-6B03 (3F-W01) & 3E-W02: exact header tokens, exact box-bounds width/finiteness, exact Decimal markers & same-line nb conflict across BOTH fresh & reuse."""
+        import json
+        from unittest import mock
+        import carbon_peel_stage6b_fcr_sweep_run as s6b
+
+        def _valid_dump(rows: list[tuple[int, int, int]], *, box_hdr: str = "ITEM: BOX BOUNDS pp pp ff", box_lines: str = "0 2\n0 2\n0 4\n") -> str:
+            hdr = (
+                f"ITEM: TIMESTEP\n0\nITEM: NUMBER OF ENTRIES\n{len(rows)}\n"
+                f"{box_hdr}\n{box_lines}"
+                "ITEM: ENTRIES index c_bprop[1] c_bprop[2] c_bprop[3]\n"
+            )
+            body = "".join(f"{i} {bt} {a1} {a2}\n" for i, (bt, a1, a2) in enumerate(rows, 1))
+            return hdr + body
+
+        r_init = [(1, 1, 2), (1, 2, 3), (2, 1, 10), (2, 2, 11)]
+        r_post = [(1, 1, 2), (1, 2, 3), (2, 1, 10)]
+        spec = s6b.build_stage6b_specs()[1]
+        fake_s5_res = {
+            "case_id": spec["case_id"], "sigma_max_MPa": 0.2,
+            "G_dem_J_m2": 0.008, "G_dem_grip_J_m2": 0.008,
+            "break_location": "intralayer_AgC", "truncated": False,
+        }
+
+        with tempfile.TemporaryDirectory(prefix="r3f_w_") as td:
+            tp = Path(td)
+
+            # 1) Positive triclinic box bounds (3 finite cols with lo <= hi) accepted; invalid box headers/widths/nonfinite/inverted rejected!
+            p_tri = tp / "tri_ok.dump"
+            p_tri.write_text(_valid_dump(r_post, box_hdr="ITEM: BOX BOUNDS xy xz yz pp pp ff", box_lines="0 2 0.1\n0 2 0.0\n0 4 -0.1\n"), encoding="utf-8")
+            self.assertTrue(s6b.try_parse_bond_dump(p_tri)[1])
+
+            for bad_name, bad_txt in (
+                ("box_hdr_wrong", _valid_dump([], box_hdr="ITEM: BOX BOUNDS_WRONG pp pp ff")),
+                ("box_hdr_extra", _valid_dump([], box_hdr="ITEM: BOX BOUNDS pp pp ff extra")),
+                ("box_tri_nan", _valid_dump([], box_hdr="ITEM: BOX BOUNDS xy xz yz pp pp ff", box_lines="0 2 nan\n0 2 0\n0 4 0\n")),
+                ("box_inverted", _valid_dump([], box_lines="0 2\n5 2\n0 4\n")),
+                ("ts_extra_tok", _valid_dump([]).replace("ITEM: TIMESTEP\n0\n", "ITEM: TIMESTEP\n0 1 1 1 2\n", 1)),
+                ("ne_extra_tok", _valid_dump([]).replace("ITEM: NUMBER OF ENTRIES\n0\n", "ITEM: NUMBER OF ENTRIES\n0 1 1 1 2\n", 1)),
+            ):
+                p_bad = tp / f"{bad_name}.dump"
+                p_bad.write_text(bad_txt, encoding="utf-8")
+                self.assertFalse(s6b.try_parse_bond_dump(p_bad)[1], f"Unexpectedly accepted {bad_name}")
+
+            # 2) 3F-W01 fresh + reuse parity: valid 0-bond -> broken_comp=4; ENTRIES_WRONG & extra-box-tokens -> None in BOTH fresh & reuse!
+            valid_zero_txt = _valid_dump([])
+            entries_wrong_txt = valid_zero_txt.replace("ITEM: ENTRIES ", "ITEM: ENTRIES_WRONG ", 1)
+            box_appended_txt = valid_zero_txt.replace("0 4\nITEM: ENTRIES", "0 4 1 1 1 2\nITEM: ENTRIES", 1)
+
+            for case_lbl, unload_txt, exp_valid, exp_broken in (
+                ("valid_zero", valid_zero_txt, True, 4),
+                ("entries_wrong", entries_wrong_txt, False, None),
+                ("box_appended", box_appended_txt, False, None),
+            ):
+                out_dir = tp / f"case_{case_lbl}"
+                out_dir.mkdir(parents=True)
+
+                def _fake_lmp(cmd, cwd, capture_output, text, _u=unload_txt):
+                    td_p = Path(cwd)
+                    (td_p / "bonds_init.dump").write_text(_valid_dump(r_init), encoding="utf-8")
+                    (td_p / "bonds_after_form.dump").write_text(_valid_dump(r_post), encoding="utf-8")
+                    (td_p / "bonds_after_oper.dump").write_text(_valid_dump(r_post), encoding="utf-8")
+                    (td_p / "bonds_after_unload.dump").write_text(_u, encoding="utf-8")
+                    (td_p / "bonds_end_peel.dump").write_text(_valid_dump(r_post), encoding="utf-8")
+                    (td_p / "pairs_peak_comp.dump").write_text("", encoding="utf-8")
+                    (td_p / "pairs_step0.dump").write_text("", encoding="utf-8")
+                    stdout = (
+                        "STATE_BONDS_INIT nb=4\n"
+                        "STATE_BONDS_AFTER_FORM nb=3\n"
+                        "STATE_BONDS_AFTER_OPER nb=3\n"
+                        "STATE_BONDS_AFTER_UNLOAD nb=0\n"
+                        "STATE_BONDS_END_PEEL nb=3\n"
+                    )
+                    return mock.Mock(returncode=0, stdout=stdout, stderr="")
+
+                with mock.patch.object(s6b.subprocess, "run", side_effect=_fake_lmp), \
+                     mock.patch.object(s6b, "compute_exact_contact_metrics", return_value={}), \
+                     mock.patch.object(s6b.s5, "postprocess_stage5", return_value=dict(fake_s5_res)):
+                    fresh_res = s6b.run_one_case(spec, "lmp_fake", out_dir, smoke_mode=False)
+                reused_res = s6b.run_one_case(spec, "lmp_fake", out_dir, smoke_mode=False)
+
+                for path_lbl, res in (("fresh", fresh_res), ("reuse", reused_res)):
+                    st_u = res["bond_stage_type_audit"]["stages"]["after_unload"]
+                    self.assertIs(st_u["dump_parse_ok"], exp_valid, f"{case_lbl}/{path_lbl}")
+                    self.assertEqual(res["vgcf_bond_stats"]["nbonds_broken_comp"], exp_broken, f"{case_lbl}/{path_lbl}")
+                    if not exp_valid:
+                        self.assertIsNone(res["vgcf_bond_stats"]["nbonds_vgcf_post_comp"])
+                        self.assertIsNone(res["vgcf_bond_stats"]["nbonds_broken_peel"])
+                        self.assertIsNone(res["bond_stage_type_audit"]["transitions"]["after_oper_to_after_unload"]["broken_total"])
+                        self.assertIsNone(res["bond_stage_type_audit"]["transitions"]["after_unload_to_end_peel"]["broken_total"])
+
+            # 3) 3E-W02: Exact Decimal precision (108.000000000000001, -1e-400, 1e-400, -0.0) & same-line nb=3 nb=2 / nb=2 nb=3!
+            self.assertEqual(s6b._parse_strict_nonneg_int_value("108"), (108, True, "ok"))
+            self.assertEqual(s6b._parse_strict_nonneg_int_value("108.0"), (108, True, "ok"))
+            self.assertEqual(s6b._parse_strict_nonneg_int_value("0.000"), (0, True, "ok"))
+            for raw_bad, exp_rsn in (
+                ("108.000000000000001", "non_integer_engine_marker"),
+                ("3.00000000000000001", "non_integer_engine_marker"),
+                ("1e-400", "non_integer_engine_marker"),
+                ("-1e-400", "negative_engine_marker"),
+                ("-0.0", "negative_engine_marker"),
+                ("-0", "negative_engine_marker"),
+            ):
+                val, ok, rsn = s6b._parse_strict_nonneg_int_value(raw_bad)
+                self.assertIsNone(val, raw_bad)
+                self.assertFalse(ok, raw_bad)
+                self.assertEqual(rsn, exp_rsn, raw_bad)
+
+            bdir = tp / "markers_3f"
+            bdir.mkdir()
+            (bdir / "bonds_init.dump").write_text(_valid_dump(r_init), encoding="utf-8")
+            for st in s6b.STAGE_ORDER[1:]:
+                (bdir / f"bonds_{st}.dump").write_text(_valid_dump(r_post), encoding="utf-8")
+
+            for bad_unload_line in (
+                "STATE_BONDS_AFTER_UNLOAD nb=3.0000000000000001\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=3 nb=2\n",
+                "STATE_BONDS_AFTER_UNLOAD nb=2 nb=3\n",
+            ):
+                m_txt = (
+                    "STATE_BONDS_INIT nb=4\nSTATE_BONDS_AFTER_FORM nb=3\n"
+                    "STATE_BONDS_AFTER_OPER nb=3\n" + bad_unload_line + "STATE_BONDS_END_PEEL nb=3\n"
+                )
+                aud = s6b.analyze_bond_stages(bdir, s6b.parse_bond_engine_markers(m_txt))
+                st_u = aud["stages"]["after_unload"]
+                self.assertEqual(st_u["verification_scope"], "unverified_invalid_engine_marker", bad_unload_line)
+                self.assertIs(st_u["engine_marker_valid"], False)
+                self.assertIsNone(aud["transitions"]["after_oper_to_after_unload"]["broken_total"])
+                self.assertIsNone(s6b.derive_vgcf_bond_stats_from_audit(aud)["nbonds_broken_comp"])
+
+            # Zero-bond dump with nb=-1e-400 MUST ALSO yield None (not broken=4!)
+            (bdir / "bonds_after_unload.dump").write_text(_valid_dump([]), encoding="utf-8")
+            m_negz = (
+                "STATE_BONDS_INIT nb=4\nSTATE_BONDS_AFTER_FORM nb=3\n"
+                "STATE_BONDS_AFTER_OPER nb=3\nSTATE_BONDS_AFTER_UNLOAD nb=-1e-400\nSTATE_BONDS_END_PEEL nb=3\n"
+            )
+            aud_nz = s6b.analyze_bond_stages(bdir, s6b.parse_bond_engine_markers(m_negz))
+            self.assertEqual(aud_nz["stages"]["after_unload"]["verification_scope"], "unverified_invalid_engine_marker")
+            self.assertIsNone(s6b.derive_vgcf_bond_stats_from_audit(aud_nz)["nbonds_broken_comp"])
+
 
 if __name__ == "__main__":
     unittest.main()
