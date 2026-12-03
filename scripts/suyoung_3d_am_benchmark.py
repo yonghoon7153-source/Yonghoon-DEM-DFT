@@ -269,6 +269,82 @@ def hertz_tsuji_force_numpy(delta, v_n, e_star, r_star, m_star, e_rest=0.25):
     return max(0.0, float(f_tot))
 
 
+def _solve_tau2_fv_numpy(se_c, rtol=1e-6, maxiter=3000):
+    """Pure-NumPy vectorized matrix-free 3D FV Laplace Jacobi-CG solver (zero scipy dependency)."""
+    nx_c, ny_c, nz_c = se_c.shape
+    if nz_c < 3 or (not np.any(se_c[:, :, 0])) or (not np.any(se_c[:, :, -1])):
+        return 0.0, False
+    interior = se_c.copy()
+    interior[:, :, 0] = False
+    interior[:, :, -1] = False
+    if not np.any(interior):
+        return 0.0, False
+
+    # Build active neighbor masks (periodic x, y; Dirichlet z=0 -> 0, z=nz_c-1 -> 1)
+    mx_p = interior & np.roll(interior, -1, axis=0)
+    mx_m = interior & np.roll(interior, +1, axis=0)
+    my_p = interior & np.roll(interior, -1, axis=1)
+    my_m = interior & np.roll(interior, +1, axis=1)
+    mz_p = np.zeros_like(interior)
+    mz_m = np.zeros_like(interior)
+    mz_p[:, :, :-1] = interior[:, :, :-1] & interior[:, :, 1:]
+    mz_m[:, :, 1:] = interior[:, :, 1:] & interior[:, :, :-1]
+
+    m_bot = np.zeros_like(interior)
+    m_bot[:, :, 1] = interior[:, :, 1] & se_c[:, :, 0]
+    m_top = np.zeros_like(interior)
+    m_top[:, :, -2] = interior[:, :, -2] & se_c[:, :, -1]
+
+    diag = (
+        mx_p.astype(np.float64) + mx_m + my_p + my_m + mz_p + mz_m + m_bot + m_top
+    )
+    valid = diag > 0.0
+    if not np.any(valid):
+        return 0.0, False
+    inv_diag = np.where(valid, 1.0 / np.where(valid, diag, 1.0), 0.0)
+    b = m_top.astype(np.float64)
+
+    def matvec(u):
+        out = diag * u
+        out -= np.where(mx_p, np.roll(u, -1, axis=0), 0.0)
+        out -= np.where(mx_m, np.roll(u, +1, axis=0), 0.0)
+        out -= np.where(my_p, np.roll(u, -1, axis=1), 0.0)
+        out -= np.where(my_m, np.roll(u, +1, axis=1), 0.0)
+        out[:, :, :-1] -= np.where(mz_p[:, :, :-1], u[:, :, 1:], 0.0)
+        out[:, :, 1:] -= np.where(mz_m[:, :, 1:], u[:, :, :-1], 0.0)
+        return np.where(valid, out, 0.0)
+
+    x_sol = np.zeros_like(b)
+    r = b.copy()
+    bnorm = float(np.sqrt(np.sum(b * b)))
+    if bnorm <= 1e-30:
+        return 0.0, False
+    z_vec = inv_diag * r
+    p_vec = z_vec.copy()
+    rz_old = float(np.sum(r * z_vec))
+    tol_abs = float(rtol) * bnorm
+    for _ in range(int(maxiter)):
+        Ap = matvec(p_vec)
+        pAp = float(np.sum(p_vec * Ap))
+        if pAp <= 1e-30:
+            break
+        alpha = rz_old / pAp
+        x_sol += alpha * p_vec
+        r -= alpha * Ap
+        if float(np.sqrt(np.sum(r * r))) <= tol_abs:
+            break
+        z_vec = inv_diag * r
+        rz_new = float(np.sum(r * z_vec))
+        p_vec = z_vec + (rz_new / max(rz_old, 1e-30)) * p_vec
+        rz_old = rz_new
+
+    flux_top = float(np.sum(np.where(m_top[:, :, -2], 1.0 - x_sol[:, :, -2], 0.0)))
+    flux_bot = float(np.sum(np.where(m_bot[:, :, 1], x_sol[:, :, 1], 0.0)))
+    flux = 0.5 * (flux_top + flux_bot)
+    sigma_rel = flux * float(nz_c - 1) / float(nx_c * ny_c)
+    return sigma_rel, bool(sigma_rel > 1e-8)
+
+
 def compute_voxel_metrics_and_tau2(
     se_pts_box, am_centers_box, am_radii_box, nx, ny, z_floor_box, z_top_box, lx_um, ly_um, downsample=2
 ):
@@ -277,8 +353,12 @@ def compute_voxel_metrics_and_tau2(
       - conformal AM-SE real contact area fraction A_real / A_AM (voxel-face estimator)
       - 3D through-plane SE continuum tortuosity tau2_bulk = phi_SE * sigma_0 / sigma_eff (FV Jacobi-CG)
     """
-    from scipy.sparse import coo_matrix, csr_matrix
-    from scipy.sparse.linalg import cg
+    try:
+        from scipy.sparse import coo_matrix, csr_matrix
+        from scipy.sparse.linalg import cg
+        _has_scipy = True
+    except ImportError:
+        _has_scipy = False
 
     dx = 1.0 / float(nx)
     k0 = max(0, int(round(z_floor_box / dx)))
@@ -362,10 +442,27 @@ def compute_voxel_metrics_and_tau2(
     se_c = se_frac_c >= 0.5
     phi_se_c = float(np.mean(se_c))
 
-    # Build sparse FV Laplace matrix for active SE voxels (z=0 held at phi=0, z=nz_c-1 held at phi=1)
+    # Build sparse FV Laplace matrix (SciPy if available, else matrix-free pure-NumPy CG)
     tau2_bulk = None
     sigma_rel = 0.0
     percolating = False
+    if not _has_scipy:
+        sigma_rel, percolating = _solve_tau2_fv_numpy(se_c, rtol=1e-6, maxiter=3000)
+        if percolating:
+            tau2_bulk = round(phi_se_c / sigma_rel, 4)
+        return dict(
+            eps_voxel=round(eps_vox, 5),
+            phi_se_voxel=round(phi_se_vox, 5),
+            phi_am_voxel=round(phi_am_vox, 5),
+            eps_z_10bins=z_bins,
+            a_real_over_a_am=round(a_real_frac, 5),
+            a_real_um2=round(a_real_um2, 3),
+            se_percolating=percolating,
+            sigma_se_rel_fv=round(sigma_rel, 6),
+            tau2_bulk_fv=tau2_bulk,
+            vox_grid=[nx, ny, nz_bed],
+            tau_grid=[nx_c, ny_c, nz_c],
+        )
     active_ids = np.full((nx_c, ny_c, nz_c), -1, dtype=np.int32)
     interior_mask = se_c.copy()
     interior_mask[:, :, 0] = False

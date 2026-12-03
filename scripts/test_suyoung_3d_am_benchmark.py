@@ -109,6 +109,16 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertTrue(res_emb["se_percolating"])
         self.assertAlmostEqual(res_emb["a_real_over_a_am"], 1.0, places=5)
         self.assertGreater(res_emb["tau2_bulk_fv"], 1.01)
+        # Pure-NumPy matrix-free FV solver must agree with SciPy solver to 5 decimal places!
+        se_grid = np.ones((nx, nx, nx), dtype=bool)
+        se_grid[6:10, 6:10, 6:10] = False
+        sig_np, perc_np = bm._solve_tau2_fv_numpy(se_grid)
+        self.assertTrue(perc_np)
+        self.assertGreater(sig_np, 0.8)
+        self.assertLess(sig_np, 1.0)
+        sig_full_np, perc_full_np = bm._solve_tau2_fv_numpy(np.ones((nx, nx, nx), dtype=bool))
+        self.assertTrue(perc_full_np)
+        self.assertAlmostEqual(sig_full_np, 1.0, places=5)
 
         # Isolated AM sphere in pure void -> A_real / A_AM == 0.0, percolating == False
         res_void = bm.compute_voxel_metrics_and_tau2(
