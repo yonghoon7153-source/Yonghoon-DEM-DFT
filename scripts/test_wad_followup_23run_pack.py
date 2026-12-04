@@ -356,7 +356,7 @@ def _build_mock_lammps_runner(call_counter: list[str], sleep_s: float = 0.0, set
     return _fake_run
 
 
-def _write_fake_nw_caches(nw_dir: Path, lmp_bin_sha: str = "SKIPPED_MOCK_QUALIFY") -> None:
+def _write_fake_nw_caches(nw_dir: Path, lmp_bin_sha: str = pack.MOCK_SKIP_QUALIFY_SHA256) -> None:
     """Create manifest-bound settled nonwoven caches (canonical s101 + seed-unique s202/s303 + manifest)."""
     nw_dir.mkdir(parents=True, exist_ok=True)
     real_s101 = pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL
@@ -1425,6 +1425,156 @@ os._exit(67)
             sub = json.loads((out_dir / "wad_followup_subset_track_7c_bridge_summary.json").read_text(encoding="utf-8"))
             self.assertEqual(sub["n_verified_arms"], 11)
             self.assertIsNone(sub["evaluation"]["track_7c_bridge"]["per_seed"]["s101"]["bracket_nominal_MPa"])
+
+    def test_23_r3_01_density_perturbation_and_sub_bed_precision_duplicate_rejected(self) -> None:
+        """R3-01: copying s101 as s202 with atom-1 density 1.6 -> 1.6000001 (or sub-1e-8 coord tweak) MUST be rejected fresh, resume & offline."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r301_") as td:
+            tp = Path(td)
+            s101_bytes = (pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_bytes()
+            s101_obj = json.loads(s101_bytes.decode("utf-8"))
+            s202_init = pack.s6.build_nonwoven_initial_cnf(seed=202)
+
+            # Exact Codex R3-01 counterexample: s101 coords/bonds/grips + s202 angles_deg + atom 1 rho 1.6 -> 1.6000001
+            rho_forged = json.loads(s101_bytes.decode("utf-8"))
+            rho_forged["angles_deg"] = list(s202_init["angles_deg"])
+            rho_forged["atoms"][0][6] = 1.6000001
+            # Pure engine-input geometry SHA MUST stay identical to canonical s101!
+            self.assertEqual(pack.compute_settled_nw_geometry_sha256(rho_forged), pack.CANONICAL_NW_S101_GEOM_SHA256)
+
+            # Also test sub-bed.data coordinate noise (+4e-9 < half of 1e-8) -> STILL identical geometry SHA!
+            coord_forged = json.loads(s101_bytes.decode("utf-8"))
+            coord_forged["angles_deg"] = list(s202_init["angles_deg"])
+            coord_forged["atoms"][0][2] = float(coord_forged["atoms"][0][2]) + 4.0e-9
+            self.assertEqual(pack.compute_settled_nw_geometry_sha256(coord_forged), pack.CANONICAL_NW_S101_GEOM_SHA256)
+
+            # 1) Fresh intake rejection
+            nw_bad = tp / "nw_bad"
+            _write_fake_nw_caches(nw_bad, lmp_bin_sha=MOCK_SHA_A)
+            p_s202 = nw_bad / "_settled_nonwoven_cnf_s202.json"
+            p_s202.write_text(json.dumps(rho_forged) + "\n", encoding="utf-8")
+            m_bad = json.loads((nw_bad / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            m_bad["seeds"]["s202"]["settled_file_sha256"] = pack._sha256_file(p_s202)
+            m_bad["seeds"]["s202"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(rho_forged)
+            (nw_bad / pack.NW_MANIFEST_NAME).write_text(json.dumps(m_bad, indent=2) + "\n", encoding="utf-8")
+
+            with self.assertRaises(RuntimeError):
+                pack._load_and_validate_nw_json(p_s202, 202)
+            with self.assertRaises(RuntimeError):
+                pack.prepare_settled_nonwoven_caches([101, 202, 303], "lmp_serial", MOCK_SHA_A, tp / "out_fresh", nw_bad, 1, None)
+
+            # 2) Valid 7C publish first, then swap s202 nw_cache to rho_forged -> offline analyze-only & resume MUST exclude s202 & null 3-seed bracket!
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+            out_dir = tp / "out_7c"
+            calls: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_ok), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            # Positive control: valid 3-seed bracket present
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir)]), 0)
+            off_ok = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off_ok["n_verified_arms"], 12)
+            self.assertIsNotNone(off_ok["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+            # Tamper published out_dir/nw_cache s202 with rho_forged and matching file/geom hashes in manifest & s202 receipts
+            out_s202 = out_dir / "nw_cache" / "_settled_nonwoven_cnf_s202.json"
+            out_s202.write_text(json.dumps(rho_forged) + "\n", encoding="utf-8")
+            new_fsha = pack._sha256_file(out_s202)
+            new_gsha = pack.compute_settled_nw_geometry_sha256(rho_forged)
+            mp = out_dir / "nw_cache" / pack.NW_MANIFEST_NAME
+            mo = json.loads(mp.read_text(encoding="utf-8"))
+            mo["seeds"]["s202"]["settled_file_sha256"] = new_fsha
+            mo["seeds"]["s202"]["settled_geom_sha256"] = new_gsha
+            mp.write_text(json.dumps(mo, indent=2) + "\n", encoding="utf-8")
+            for pf in (20, 25, 30, 35):
+                rp = out_dir / "arms" / f"S7C_plam{pf}_B_s202_p95" / "receipt.json"
+                ro = json.loads(rp.read_text(encoding="utf-8"))
+                ro["nw_settled_sha256"] = new_fsha
+                ro["nw_settled_geom_sha256"] = new_gsha
+                rp.write_text(json.dumps(ro, indent=2) + "\n", encoding="utf-8")
+
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir)]), 0)
+            off_bad = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            # Manifest cross-seed geometry collision (s101 == s202) invalidates the tainted cache fail-closed (0/12 verified)!
+            self.assertEqual(off_bad["n_verified_arms"], 0)
+            self.assertIsNone(off_bad["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(off_bad["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+    def test_24_r3_02_missing_nw_engine_sha_and_forged_s101_origin_rejected(self) -> None:
+        """R3-02: deleting s202 manifest lammps_bin_sha256 (offline) OR giving s202 s101-only origin with null engine (intake/offline) MUST reject s202 & null 3-seed bracket."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r302_") as td:
+            tp = Path(td)
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+            out_dir = tp / "out_7c"
+            calls: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_ok), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            n_initial_calls = len(calls)
+            # Same-engine resume positive control: 0 mock calls!
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_ok), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            self.assertEqual(len(calls), n_initial_calls)
+
+            # Case 1 (exact Codex R3-02 offline counterexample): delete ONLY s202.lammps_bin_sha256 in nw_cache_manifest.json
+            mp = out_dir / "nw_cache" / pack.NW_MANIFEST_NAME
+            orig_manifest_txt = mp.read_text(encoding="utf-8")
+            mo = json.loads(orig_manifest_txt)
+            del mo["seeds"]["s202"]["lammps_bin_sha256"]
+            mp.write_text(json.dumps(mo, indent=2) + "\n", encoding="utf-8")
+
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir)]), 0)
+            off1 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off1["n_verified_arms"], 8)
+            self.assertIsNone(off1["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(off1["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+            # Direct verify_arm_bundle check with nw_lammps_bin_sha256=None MUST also fail-closed!
+            specs_by_id = {sp["case_id"]: sp for sp in pack.build_followup_23run_specs()}
+            sp_202 = specs_by_id["S7C_plam25_B_s202_p95"]
+            sp_sha = pack.compute_arm_spec_sha256(sp_202, pack.collect_code_hashes())
+            arm_dir = out_dir / "arms" / "S7C_plam25_B_s202_p95"
+            rec_202 = json.loads((arm_dir / "receipt.json").read_text(encoding="utf-8"))
+            ok_d, rsn_d, _, _ = pack.verify_arm_bundle(
+                arm_dir,
+                sp_202,
+                sp_sha,
+                expected_nw_sha256=rec_202["nw_settled_sha256"],
+                expected_nw_geom_sha256=rec_202["nw_settled_geom_sha256"],
+                nw_lammps_bin_sha256=None,
+            )
+            self.assertFalse(ok_d)
+            self.assertIn("missing_or_invalid_nw_cache_lammps_bin_sha256", rsn_d)
+
+            # Case 2 (exact Codex R3-02 intake counterexample): s202 given s101-only origin + null engine SHA -> MUST be refused (zero backfill)!
+            nw_forged_orig = tp / "nw_forged_orig"
+            _write_fake_nw_caches(nw_forged_orig, lmp_bin_sha=MOCK_SHA_A)
+            mp_ext = nw_forged_orig / pack.NW_MANIFEST_NAME
+            m_ext = json.loads(mp_ext.read_text(encoding="utf-8"))
+            m_ext["seeds"]["s202"]["origin"] = "CANONICAL_AUDITED_STAGE6_S101"
+            m_ext["seeds"]["s202"]["lammps_bin_sha256"] = None
+            mp_ext.write_text(json.dumps(m_ext, indent=2) + "\n", encoding="utf-8")
+
+            with self.assertRaises(RuntimeError):
+                pack.prepare_settled_nonwoven_caches([101, 202, 303], "lmp_serial", MOCK_SHA_A, tp / "out_forged", nw_forged_orig, 1, None)
+            _, _, _, ok_orig, rsn_orig = pack.validate_nw_cache_entry(nw_forged_orig, 202, expected_lammps_bin_sha256=None)
+            self.assertFalse(ok_orig)
+            self.assertIn("invalid_origin_for_seed", rsn_orig)
+
+            # Restore valid manifest -> positive control 12/12 + 3-seed bracket restored!
+            mp.write_text(orig_manifest_txt, encoding="utf-8")
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir)]), 0)
+            off_restored = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off_restored["n_verified_arms"], 12)
+            self.assertIsNotNone(off_restored["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
 
 
 if __name__ == "__main__":

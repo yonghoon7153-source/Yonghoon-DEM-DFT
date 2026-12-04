@@ -71,7 +71,8 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v3"
+PACK_VERSION = "wad_followup_23run_v4"
+MOCK_SKIP_QUALIFY_SHA256 = "0" * 64
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
 EXPECTED_ATOM_COUNTS_6C = {"n_total": 3063, "n_cnf": 120, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
@@ -109,8 +110,13 @@ CONDITIONS_6C = ("pouch_1x", "mold_1x", "mold_2x", "mold_4x")
 
 EXPECTED_RADII_STANDARD = {1: 0.125, 2: 0.070, 3: 0.030}
 CANONICAL_NW_S101_SHA256 = "0a1bb939dc0a3850cad38ff9fd4428ba2b6acbd9eb7a1ab8e4514ceb70253693"
-CANONICAL_NW_S101_GEOM_SHA256 = "e05975b33758bd89fe36d0e48a6f55e1dd7463504c917ad8a9277d22c6613704"
+CANONICAL_NW_S101_GEOM_SHA256 = "4ddb19e4d4b40e381d3e46f48b9589ab1f7d37d89745f153a44f09d8590a88da"
 DEFAULT_NW_S101_REL = Path("docs/reviews/dft_carbon_peel_stage6_bonus_20261201/_settled_nonwoven_cnf_s101.json")
+
+
+def _is_valid_full_sha256(val: Any) -> bool:
+    """Return True iff val is a strict lowercase 64-character hexadecimal SHA-256 digest (R3-02)."""
+    return isinstance(val, str) and bool(_HEX64_RE.match(val))
 
 LOCK_FILENAME = ".wad_followup_pack.lock"
 CANONICAL_SUMMARY_NAME = "wad_followup_summary.json"
@@ -1565,10 +1571,10 @@ def verify_arm_bundle(
     if not _float_close(receipt.get("velocity_mps"), float(spec["velocity_mps"]), 1e-9):
         reasons.append("velocity_mps_mismatch")
 
-    # W23-06: bind engine binary SHA-256 on resume & reject empty/missing binary identity
+    # W23-06 & R3-02: bind full 64-hex engine binary SHA-256 on resume & reject empty/invalid binary identity
     rec_lmp_sha = receipt.get("lammps_bin_sha256")
-    if not isinstance(rec_lmp_sha, str) or not rec_lmp_sha.strip():
-        reasons.append("missing_lammps_bin_sha256")
+    if not _is_valid_full_sha256(rec_lmp_sha):
+        reasons.append("missing_or_invalid_lammps_bin_sha256")
     elif expected_lammps_bin_sha256 is not None and rec_lmp_sha != expected_lammps_bin_sha256:
         reasons.append("lammps_bin_sha256_mismatch")
         diag["prior_lammps_bin_sha256"] = rec_lmp_sha
@@ -1615,13 +1621,11 @@ def verify_arm_bundle(
                 reasons.append("non_s101_nw_settled_geom_sha256_collides_with_s101")
             if not isinstance(receipt.get("nw_settled_geom_sha256"), str) or not _HEX64_RE.match(str(receipt.get("nw_settled_geom_sha256"))):
                 reasons.append("missing_or_invalid_nw_settled_geom_sha256")
-        if (
-            int(spec["seed"]) != 101
-            and nw_lammps_bin_sha256
-            and isinstance(rec_lmp_sha, str)
-            and rec_lmp_sha != nw_lammps_bin_sha256
-        ):
-            reasons.append("nw_cache_vs_arm_lammps_bin_mismatch")
+        if int(spec["seed"]) != 101:
+            if not _is_valid_full_sha256(nw_lammps_bin_sha256):
+                reasons.append("missing_or_invalid_nw_cache_lammps_bin_sha256")
+            elif _is_valid_full_sha256(rec_lmp_sha) and rec_lmp_sha != nw_lammps_bin_sha256:
+                reasons.append("nw_cache_vs_arm_lammps_bin_mismatch")
 
     for sk, sv in SCOPE_LABELS.items():
         if receipt.get(sk) != sv:
@@ -3101,6 +3105,7 @@ def _execute_one_arm(
             spec_sha256,
             expected_nw_sha256=nw_settled_sha256,
             expected_lammps_bin_sha256=lmp_qual.get("lammps_bin_sha256"),
+            nw_lammps_bin_sha256=(lmp_qual.get("lammps_bin_sha256") if track_id in (TRACK_7C, TRACK_8B1) else None),
             expected_nw_geom_sha256=nw_settled_geom_sha256,
         )
         if not ok_v or verified_rec is None:
@@ -3138,22 +3143,24 @@ def compute_init_cnf_sha256(seed: int) -> str:
 
 
 def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
-    """Canonical serialization-independent fingerprint of settled nonwoven geometry (coords/IDs/bonds/grips, R2-D)."""
+    """Canonical engine-input geometry fingerprint of settled nonwoven CNF (IDs/types/mols/bed.data coords/bonds/grips, R2-D/R3-01).
+
+    Excludes species material properties (diam, rho), which are validated separately against registered
+    initial CNF values, and formats coordinates at exact LAMMPS bed.data precision (:.8f) so any two
+    CNF caches producing identical engine geometry map to the exact same fingerprint.
+    """
     payload = {
-        "Lx": round(float(nw["Lx"]), 8),
-        "Ly": round(float(nw["Ly"]), 8),
-        "A_app_um2": round(float(nw["A_app_um2"]), 8),
+        "Lx": f"{float(nw['Lx']):.8f}",
+        "Ly": f"{float(nw['Ly']):.8f}",
         "atoms": sorted(
             [
                 [
                     int(a[0]),
                     int(a[1]),
-                    round(float(a[2]), 8),
-                    round(float(a[3]), 8),
-                    round(float(a[4]), 8),
-                    round(float(a[5]), 8),
-                    round(float(a[6]), 8),
                     int(a[7]),
+                    f"{float(a[2]):.8f}",
+                    f"{float(a[3]):.8f}",
+                    f"{float(a[4]):.8f}",
                 ]
                 for a in nw["atoms"]
             ],
@@ -3168,7 +3175,7 @@ def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
 
 
 def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], str, str]:
-    """Validate settled nonwoven JSON bytes, schema, canonical s101 file+geometry SHA, and per-seed invariants (W23-05/R2-D)."""
+    """Validate settled nonwoven JSON bytes, schema, material properties, canonical s101 file+geometry SHA, and per-seed invariants (W23-05/R2-D/R3-01)."""
     raw_bytes = path.read_bytes()
     sha = _sha256_bytes(raw_bytes)
     if seed == 101 and sha != CANONICAL_NW_S101_SHA256:
@@ -3181,6 +3188,12 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
     if not isinstance(nw, dict) or "atoms" not in nw or "bonds" not in nw or "bot_grip_ids" not in nw:
         raise RuntimeError(f"Invalid settled nonwoven JSON schema: {path}")
     nw0 = s6.build_nonwoven_initial_cnf(seed=int(seed))
+    for dim_key in ("Lx", "Ly", "A_app_um2"):
+        dv = nw.get(dim_key)
+        if not isinstance(dv, (int, float)) or isinstance(dv, bool) or not math.isfinite(float(dv)):
+            raise RuntimeError(f"s{seed} settled nonwoven cache invalid {dim_key}")
+        if abs(float(dv) - float(nw0[dim_key])) > 1e-12:
+            raise RuntimeError(f"s{seed} settled nonwoven cache {dim_key} mismatch vs seed {seed} initial CNF")
     if nw.get("angles_deg") != nw0["angles_deg"]:
         raise RuntimeError(f"s{seed} settled nonwoven cache angles_deg does not match seed {seed} initial geometry")
     if not isinstance(nw["atoms"], list) or len(nw["atoms"]) != len(nw0["atoms"]):
@@ -3192,6 +3205,15 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
             raise RuntimeError(f"s{seed} settled nonwoven cache atom id/type/mol mismatch vs seed {seed} initial CNF")
         if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)) for v in a_got[2:7]):
             raise RuntimeError(f"s{seed} settled nonwoven cache has nonfinite atom coordinate/property")
+        # R3-01: validate species material properties (diam, rho) independently against registered nw0 values!
+        if abs(float(a_got[5]) - float(a_exp[5])) > 1e-12 or f"{float(a_got[5]):.8f}" != f"{float(a_exp[5]):.8f}":
+            raise RuntimeError(f"s{seed} settled nonwoven cache atom diameter mismatch vs registered CNF species")
+        if abs(float(a_got[6]) - float(a_exp[6])) > 1e-12 or f"{float(a_got[6]):.6f}" != f"{float(a_exp[6]):.6f}":
+            raise RuntimeError(f"s{seed} settled nonwoven cache atom density mismatch vs registered CNF species")
+    z_max_exp = max(float(a[4]) + 0.5 * float(a[5]) for a in atoms_t)
+    z_max_got = nw.get("z_cnf_max_init")
+    if not isinstance(z_max_got, (int, float)) or isinstance(z_max_got, bool) or not math.isfinite(float(z_max_got)) or abs(float(z_max_got) - z_max_exp) > 1e-8:
+        raise RuntimeError(f"s{seed} settled nonwoven cache z_cnf_max_init inconsistent with atom coordinates")
     if bonds_t[: len(nw0["bonds"])] != list(nw0["bonds"]):
         raise RuntimeError(f"s{seed} settled nonwoven cache intra-fiber bonds mismatch vs seed {seed} initial CNF")
     bg = nw.get("bot_grip_ids")
@@ -3281,15 +3303,20 @@ def validate_nw_cache_entry(
         return None, None, None, False, f"nw_manifest_geom_sha_mismatch:s{seed}"
     if seed != 101 and ent.get("settled_geom_sha256") == CANONICAL_NW_S101_GEOM_SHA256:
         return None, None, None, False, f"nw_manifest_geom_collides_with_s101:s{seed}"
-    if ent.get("origin") not in (
-        "CANONICAL_AUDITED_STAGE6_S101",
-        "SETTLED_LIVE_WITH_QUALIFIED_LMP",
-        "IMPORTED_MANIFEST_VERIFIED_CACHE",
-    ):
-        return None, None, None, False, f"nw_manifest_unknown_origin:s{seed}"
-    if seed != 101 and expected_lammps_bin_sha256 is not None:
+    # R3-02: restrict manifest origin per seed AND require a valid full 64-hex settling engine SHA for s202/s303 unconditionally!
+    if int(seed) == 101:
+        if ent.get("origin") != "CANONICAL_AUDITED_STAGE6_S101":
+            return None, None, None, False, f"nw_manifest_invalid_origin_for_s101:s{seed}"
+    else:
+        if ent.get("origin") not in (
+            "SETTLED_LIVE_WITH_QUALIFIED_LMP",
+            "IMPORTED_MANIFEST_VERIFIED_CACHE",
+        ):
+            return None, None, None, False, f"nw_manifest_invalid_origin_for_seed:s{seed}"
         ent_lmp = ent.get("lammps_bin_sha256")
-        if ent.get("origin") in ("SETTLED_LIVE_WITH_QUALIFIED_LMP", "IMPORTED_MANIFEST_VERIFIED_CACHE") and ent_lmp != expected_lammps_bin_sha256:
+        if not _is_valid_full_sha256(ent_lmp):
+            return None, None, None, False, f"nw_manifest_missing_or_invalid_lammps_bin_sha256:s{seed}"
+        if expected_lammps_bin_sha256 is not None and ent_lmp != expected_lammps_bin_sha256:
             return None, None, None, False, f"nw_manifest_lammps_bin_mismatch:s{seed}"
     return file_sha, geom_sha, ent, True, "ok"
 
@@ -3578,12 +3605,17 @@ def prepare_settled_nonwoven_caches(
                     print(f"[NW-CACHE s101] Loaded canonical H={nw.get('settled_height_um')} um sha={sha[:16]} geom={g_sha[:12]}", flush=True)
                     break
         elif nw_cache_dir is not None and (nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json").is_file():
-            # External s202/s303 cache MUST carry a valid nw_cache_manifest.json proving (init_cnf, settled_geom, file_sha)!
+            # External s202/s303 cache MUST carry a valid nw_cache_manifest.json proving (init_cnf, settled_geom, file_sha, 64-hex engine SHA)!
             ext_sha, ext_geom, ext_ent, ok_ext, rsn_ext = validate_nw_cache_entry(
                 nw_cache_dir, sd, expected_lammps_bin_sha256=lmp_bin_sha256
             )
             if not ok_ext or ext_sha is None or ext_geom is None or ext_ent is None:
                 raise RuntimeError(f"Unverified external nw_cache for s{sd} ({rsn_ext}); refusing unmanifested/mismatched seed cache.")
+            ext_lmp = ext_ent.get("lammps_bin_sha256")
+            if not _is_valid_full_sha256(ext_lmp):
+                raise RuntimeError(f"External nw_cache for s{sd} missing valid 64-hex lammps_bin_sha256 (R3-02)")
+            if lmp_bin_sha256 is not None and ext_lmp != lmp_bin_sha256:
+                raise RuntimeError(f"External nw_cache for s{sd} lammps_bin_sha256 mismatch (R3-02)")
             cand = nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json"
             nw, sha, g_sha = _load_and_validate_nw_json(cand, sd)
             _assert_unique_geom(sd, g_sha)
@@ -3596,7 +3628,7 @@ def prepare_settled_nonwoven_caches(
                 "init_cnf_sha256": compute_init_cnf_sha256(sd),
                 "settled_file_sha256": sha,
                 "settled_geom_sha256": g_sha,
-                "lammps_bin_sha256": ext_ent.get("lammps_bin_sha256") or lmp_bin_sha256,
+                "lammps_bin_sha256": ext_lmp,
                 "recorded_utc": _utc_now(),
             }
             _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
@@ -3629,6 +3661,8 @@ def prepare_settled_nonwoven_caches(
                     timed_out_seeds.append(sd)
                     print(f"[NW-SETTLE TIME-LIMIT] s{sd}", flush=True)
                 else:
+                    if not _is_valid_full_sha256(lmp_bin_sha256):
+                        raise RuntimeError(f"Cannot record live-settled s{sd} without valid 64-hex lammps_bin_sha256 (R3-02)")
                     _assert_unique_geom(sd, g_sha)
                     manifest["seeds"][f"s{sd}"] = {
                         "seed": sd,
@@ -3921,11 +3955,14 @@ def run_all_mode(args: argparse.Namespace) -> int:
         with OutDirLock(out_dir, "RUN_ALL"):
             # 1) Optional LAMMPS qualification (default ON in production; --skip-lmp-qualify only for mocked tests)
             if args.skip_lmp_qualify:
+                mock_sha = str(args.mock_lmp_sha256 or MOCK_SKIP_QUALIFY_SHA256)
+                if not _is_valid_full_sha256(mock_sha):
+                    raise RuntimeError(f"--mock-lmp-sha256 must be a valid 64-hex SHA-256 digest, got {mock_sha!r}")
                 lmp_qual: dict[str, Any] = {
                     "qualified": False,
                     "skipped_by_flag": True,
                     "lammps_bin": args.lmp_bin,
-                    "lammps_bin_sha256": str(args.mock_lmp_sha256 or "SKIPPED_MOCK_QUALIFY"),
+                    "lammps_bin_sha256": mock_sha,
                     "lammps_version": "SKIPPED",
                 }
             else:
