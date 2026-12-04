@@ -1,11 +1,13 @@
 {
   "date": "2026-12-04",
   "generated_at": "2026-12-04 13:10",
-  "title": "[반도체·AI] 젠슨 황 청문회에도 삼전·닉스는 달렸다",
-  "subtitle": "오늘의 단일 주제 · 반도체·AI · 코스피 5,353.06 (-2.99%) · 코스닥 725.03 (-4.11%) · 원/달러 1,316.4원 · 기술 조건 5/5 충족 283종목",
-  "topic": "반도체·AI",
+  "title": "오전엔 5,600 환호, 오후엔 5,353 급반락!",
+  "subtitle": "12월 4일 장중 브리핑(13:09 KST) · 6컷 시황 만화",
+  "topic": "코스피·코스닥 지수",
   "panel_count": 6,
-  "sheet_image": null,
-  "generator": "awaiting_internal_review_and_banana",
-  "panels": []
+  "sheet_image": "/comics/2026-12-04/sheet.jpg",
+  "generator": "nano_banana_6cut",
+  "panels": [],
+  "updated_at": "2026-12-04 13:37",
+  "revision": 1
 }
