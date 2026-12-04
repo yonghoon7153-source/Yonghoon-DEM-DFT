@@ -1576,6 +1576,109 @@ os._exit(67)
             self.assertEqual(off_restored["n_verified_arms"], 12)
             self.assertIsNotNone(off_restored["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
 
+    def test_25_r4_01_failed_resume_retires_stale_complete_and_publishes_consistent_aborted(self) -> None:
+        """R4-01: when resume aborts (e.g. deleted s202.lammps_bin_sha256), stale COMPLETE 23/23 MUST be retired and replaced with FAILED_ABORTED 18/23 + null bracket, then recover cleanly to 23/23."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r401_") as td:
+            tp = Path(td)
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+            out_dir = tp / "out_full"
+            calls: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_ok), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            self.assertEqual(json.loads((out_dir / pack.CANONICAL_SUMMARY_NAME).read_text(encoding="utf-8"))["status"], "COMPLETE")
+
+            # Exact Codex R4-01 counterexample: delete ONLY s202.lammps_bin_sha256 in out_dir/nw_cache/nw_cache_manifest.json and pass out_dir/nw_cache as --nw-cache-dir on resume!
+            mp = out_dir / "nw_cache" / pack.NW_MANIFEST_NAME
+            mo = json.loads(mp.read_text(encoding="utf-8"))
+            del mo["seeds"]["s202"]["lammps_bin_sha256"]
+            mp.write_text(json.dumps(mo, indent=2) + "\n", encoding="utf-8")
+
+            n_before = len(calls)
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                rc_fail = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(out_dir / "nw_cache"), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc_fail, 1)
+            self.assertEqual(len(calls), n_before)
+
+            # Top-level summary, receipt, and report MUST NOT contain stale COMPLETE 23/23!
+            s_ab = json.loads((out_dir / pack.CANONICAL_SUMMARY_NAME).read_text(encoding="utf-8"))
+            r_ab = json.loads((out_dir / pack.CANONICAL_RECEIPT_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(s_ab["status"], "FAILED_ABORTED")
+            self.assertEqual(r_ab["status"], "FAILED_ABORTED")
+            self.assertEqual(s_ab["n_verified_arms"], 18)
+            self.assertEqual(r_ab["n_verified_arms"], 18)
+            self.assertEqual(r_ab["summary_sha256"], pack._sha256_file(out_dir / pack.CANONICAL_SUMMARY_NAME))
+            self.assertEqual(r_ab["report_sha256"], pack._sha256_file(out_dir / pack.CANONICAL_REPORT_NAME))
+            self.assertIsNone(s_ab["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(s_ab["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+            self.assertTrue((out_dir / "_superseded_published").is_dir())
+
+            # Restore valid nw_cache_dir and resume -> recovers cleanly to COMPLETE 23/23 (running only the 5 missing s202 arms)!
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                rc_rec = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_ok), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc_rec, 0)
+            self.assertEqual(len(calls), n_before + 5)
+            s_ok = json.loads((out_dir / pack.CANONICAL_SUMMARY_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(s_ok["status"], "COMPLETE")
+            self.assertEqual(s_ok["n_verified_arms"], 23)
+            self.assertIsNotNone(s_ok["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+    def test_26_r4_02_periodic_shifted_and_translated_cnf_duplicate_rejected(self) -> None:
+        """R4-02: shifting s101 CNF by +Lx (periodic image) OR rigid lateral periodic translation MUST yield identical geom SHA and be rejected as s202."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r402_") as td:
+            tp = Path(td)
+            s101_raw = (pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_text(encoding="utf-8")
+            s202_init = pack.s6.build_nonwoven_initial_cnf(seed=202)
+
+            # 1) Exact Codex R4-02 counterexample: x <- x + Lx
+            shift_lx = json.loads(s101_raw)
+            shift_lx["angles_deg"] = list(s202_init["angles_deg"])
+            for a in shift_lx["atoms"]:
+                a[2] = float(a[2]) + float(shift_lx["Lx"])
+            self.assertEqual(pack.compute_settled_nw_geometry_sha256(shift_lx), pack.CANONICAL_NW_S101_GEOM_SHA256)
+
+            # 2) Rigid lateral periodic translation inside [0, Lx) x [0, Ly) -> STILL identical geom SHA!
+            rigid_tr = json.loads(s101_raw)
+            rigid_tr["angles_deg"] = list(s202_init["angles_deg"])
+            for a in rigid_tr["atoms"]:
+                a[2] = (float(a[2]) + 0.37) % float(rigid_tr["Lx"])
+                a[3] = (float(a[3]) + 0.81) % float(rigid_tr["Ly"])
+            self.assertEqual(pack.compute_settled_nw_geometry_sha256(rigid_tr), pack.CANONICAL_NW_S101_GEOM_SHA256)
+
+            for tag, obj in (("shift_lx", shift_lx), ("rigid_tr", rigid_tr)):
+                nw_bad = tp / f"nw_{tag}"
+                _write_fake_nw_caches(nw_bad, lmp_bin_sha=MOCK_SHA_A)
+                p_s202 = nw_bad / "_settled_nonwoven_cnf_s202.json"
+                p_s202.write_text(json.dumps(obj) + "\n", encoding="utf-8")
+                m_bad = json.loads((nw_bad / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+                m_bad["seeds"]["s202"]["settled_file_sha256"] = pack._sha256_file(p_s202)
+                m_bad["seeds"]["s202"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(obj)
+                (nw_bad / pack.NW_MANIFEST_NAME).write_text(json.dumps(m_bad, indent=2) + "\n", encoding="utf-8")
+
+                with self.assertRaises(RuntimeError):
+                    pack._load_and_validate_nw_json(p_s202, 202)
+                _, _, _, ok_v, _ = pack.validate_nw_cache_entry(nw_bad, 202, expected_lammps_bin_sha256=MOCK_SHA_A)
+                self.assertFalse(ok_v)
+                with self.assertRaises(RuntimeError):
+                    pack.prepare_settled_nonwoven_caches([101, 202, 303], "lmp_serial", MOCK_SHA_A, tp / f"out_{tag}", nw_bad, 1, None)
+
+    def test_27_r4_03_trailing_newline_in_hex_sha_rejected(self) -> None:
+        """R4-03: 64-hex or 16-hex SHA followed by a trailing LF (65/17 chars) MUST be rejected everywhere."""
+        self.assertTrue(pack._is_valid_full_sha256(MOCK_SHA_A))
+        self.assertFalse(pack._is_valid_full_sha256(MOCK_SHA_A + "\n"))
+        self.assertFalse(pack._is_valid_full_sha256("\n" + MOCK_SHA_A))
+        self.assertTrue(pack._is_valid_legacy_sha16(MOCK_SHA_A[:16]))
+        self.assertFalse(pack._is_valid_legacy_sha16(MOCK_SHA_A[:16] + "\n"))
+        with tempfile.TemporaryDirectory(prefix="wad23_r403_") as td:
+            nw_dir = Path(td) / "nw"
+            _write_fake_nw_caches(nw_dir, lmp_bin_sha=MOCK_SHA_A + "\n")
+            _, _, _, ok_v, rsn_v = pack.validate_nw_cache_entry(nw_dir, 202, expected_lammps_bin_sha256=None)
+            self.assertFalse(ok_v)
+            self.assertIn("missing_or_invalid_lammps_bin_sha256", rsn_v)
+
 
 if __name__ == "__main__":
     unittest.main()

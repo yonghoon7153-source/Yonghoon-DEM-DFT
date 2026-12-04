@@ -71,7 +71,7 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v4"
+PACK_VERSION = "wad_followup_23run_v5"
 MOCK_SKIP_QUALIFY_SHA256 = "0" * 64
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
@@ -83,8 +83,8 @@ PEEL_EARLY_STOP_MIN_DISP_UM = 0.25
 SHEAR_DT_US = 5.0e-6
 SHEAR_PRINT_EVERY = 200
 SHEAR_CHUNK_STEPS = 20000
-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
-_HEX16_RE = re.compile(r"^[0-9a-f]{16}$")
+_HEX64_RE = re.compile(r"\A[0-9a-f]{64}\Z")
+_HEX16_RE = re.compile(r"\A[0-9a-f]{16}\Z")
 SCOPE_LABELS: dict[str, Any] = {
     "label": "DEVELOPMENT_DATA_ONLY",
     "physics_result": False,
@@ -110,13 +110,18 @@ CONDITIONS_6C = ("pouch_1x", "mold_1x", "mold_2x", "mold_4x")
 
 EXPECTED_RADII_STANDARD = {1: 0.125, 2: 0.070, 3: 0.030}
 CANONICAL_NW_S101_SHA256 = "0a1bb939dc0a3850cad38ff9fd4428ba2b6acbd9eb7a1ab8e4514ceb70253693"
-CANONICAL_NW_S101_GEOM_SHA256 = "4ddb19e4d4b40e381d3e46f48b9589ab1f7d37d89745f153a44f09d8590a88da"
+CANONICAL_NW_S101_GEOM_SHA256 = "3e2b49ddbca679af646666a84923954fe72d1afe5bdd2ea90b518b423f754bd2"
 DEFAULT_NW_S101_REL = Path("docs/reviews/dft_carbon_peel_stage6_bonus_20261201/_settled_nonwoven_cnf_s101.json")
 
 
 def _is_valid_full_sha256(val: Any) -> bool:
-    """Return True iff val is a strict lowercase 64-character hexadecimal SHA-256 digest (R3-02)."""
-    return isinstance(val, str) and bool(_HEX64_RE.match(val))
+    """Return True iff val is an exact 64-character lowercase hexadecimal SHA-256 digest with zero trailing newline (R3-02/R4-03)."""
+    return isinstance(val, str) and len(val) == 64 and bool(_HEX64_RE.fullmatch(val))
+
+
+def _is_valid_legacy_sha16(val: Any) -> bool:
+    """Return True iff val is an exact 16-character lowercase hexadecimal prefix with zero trailing newline (R4-03)."""
+    return isinstance(val, str) and len(val) == 16 and bool(_HEX16_RE.fullmatch(val))
 
 LOCK_FILENAME = ".wad_followup_pack.lock"
 CANONICAL_SUMMARY_NAME = "wad_followup_summary.json"
@@ -1619,7 +1624,7 @@ def verify_arm_bundle(
                 reasons.append("non_s101_nw_settled_sha256_collides_with_s101")
             if receipt.get("nw_settled_geom_sha256") == CANONICAL_NW_S101_GEOM_SHA256:
                 reasons.append("non_s101_nw_settled_geom_sha256_collides_with_s101")
-            if not isinstance(receipt.get("nw_settled_geom_sha256"), str) or not _HEX64_RE.match(str(receipt.get("nw_settled_geom_sha256"))):
+            if not _is_valid_full_sha256(receipt.get("nw_settled_geom_sha256")):
                 reasons.append("missing_or_invalid_nw_settled_geom_sha256")
         if int(spec["seed"]) != 101:
             if not _is_valid_full_sha256(nw_lammps_bin_sha256):
@@ -1676,7 +1681,7 @@ def verify_arm_bundle(
         if fp is None or not fp.is_file():
             reasons.append(f"artifact_file_missing:{rel}")
             continue
-        if not isinstance(exp_h, str) or len(exp_h) != 64:
+        if not _is_valid_full_sha256(exp_h):
             reasons.append(f"invalid_artifact_sha256:{rel}")
             continue
         if _sha256_file(fp) != exp_h:
@@ -2528,11 +2533,11 @@ def validate_prior_b1_rate_peer(
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) <= 0.0:
             reasons.append(f"nonpositive_or_nonfinite_{fk}:{v}")
 
-    # R2-E: strict 64-hex or explicit legacy 16-hex engine digest + full-length match vs current arm + valid UTC timestamp!
+    # R2-E & R4-03: strict exact-length 64-hex or legacy 16-hex engine digest (no trailing LF!) + full-length match vs current arm + valid UTC timestamp!
     raw_sha64 = rec.get("lammps_bin_sha256")
     raw_sha16 = rec.get("lammps_bin_sha256_16")
-    sha64_ok = isinstance(raw_sha64, str) and bool(_HEX64_RE.match(raw_sha64))
-    sha16_ok = isinstance(raw_sha16, str) and bool(_HEX16_RE.match(raw_sha16))
+    sha64_ok = _is_valid_full_sha256(raw_sha64)
+    sha16_ok = _is_valid_legacy_sha16(raw_sha16)
     if raw_sha64 is not None and not sha64_ok:
         reasons.append("invalid_prior_lammps_bin_sha256_format")
     if raw_sha16 is not None and not sha16_ok:
@@ -2542,7 +2547,7 @@ def validate_prior_b1_rate_peer(
     elif sha64_ok and sha16_ok and not str(raw_sha64).startswith(str(raw_sha16)):
         reasons.append("inconsistent_prior_sha64_vs_sha16")
     elif current_lammps_bin_sha256 is not None:
-        if not isinstance(current_lammps_bin_sha256, str) or not _HEX64_RE.match(current_lammps_bin_sha256):
+        if not _is_valid_full_sha256(current_lammps_bin_sha256):
             reasons.append("invalid_current_arm_lammps_bin_sha256")
         elif sha64_ok:
             if current_lammps_bin_sha256 != str(raw_sha64):
@@ -3142,30 +3147,46 @@ def compute_init_cnf_sha256(seed: int) -> str:
     return _sha256_bytes(_canonical_json_bytes(payload))
 
 
-def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
-    """Canonical engine-input geometry fingerprint of settled nonwoven CNF (IDs/types/mols/bed.data coords/bonds/grips, R2-D/R3-01).
+def _dec_mod_nonneg(val: Decimal, box_len: Decimal) -> Decimal:
+    """Exact non-negative Decimal periodic modulo in [0, box_len) for x/y canonicalization (R4-02)."""
+    return ((val % box_len) + box_len) % box_len
 
-    Excludes species material properties (diam, rho), which are validated separately against registered
-    initial CNF values, and formats coordinates at exact LAMMPS bed.data precision (:.8f) so any two
-    CNF caches producing identical engine geometry map to the exact same fingerprint.
+
+def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
+    """Canonical periodic engine-input geometry fingerprint of settled nonwoven CNF (R2-D/R3-01/R4-02).
+
+    Excludes species material properties (diam, rho), formats coordinates at exact LAMMPS bed.data
+    precision (:.8f), wraps x/y into the primary periodic cell [0, Lx) x [0, Ly) in exact Decimal,
+    and anchors lateral (x, y) relative to the smallest-ID atom so any periodic image shift
+    (x + k*Lx, y + m*Ly) or uniform lateral periodic translation maps to the exact same fingerprint.
     """
-    payload = {
-        "Lx": f"{float(nw['Lx']):.8f}",
-        "Ly": f"{float(nw['Ly']):.8f}",
-        "atoms": sorted(
+    lx_d = Decimal(f"{float(nw['Lx']):.8f}")
+    ly_d = Decimal(f"{float(nw['Ly']):.8f}")
+    atoms_sorted = sorted(nw["atoms"], key=lambda a: int(a[0]))
+    if atoms_sorted:
+        x0 = _dec_mod_nonneg(Decimal(f"{float(atoms_sorted[0][2]):.8f}"), lx_d)
+        y0 = _dec_mod_nonneg(Decimal(f"{float(atoms_sorted[0][3]):.8f}"), ly_d)
+    else:
+        x0 = Decimal("0")
+        y0 = Decimal("0")
+    norm_atoms = []
+    for a in atoms_sorted:
+        xw = _dec_mod_nonneg(Decimal(f"{float(a[2]):.8f}") - x0, lx_d)
+        yw = _dec_mod_nonneg(Decimal(f"{float(a[3]):.8f}") - y0, ly_d)
+        norm_atoms.append(
             [
-                [
-                    int(a[0]),
-                    int(a[1]),
-                    int(a[7]),
-                    f"{float(a[2]):.8f}",
-                    f"{float(a[3]):.8f}",
-                    f"{float(a[4]):.8f}",
-                ]
-                for a in nw["atoms"]
-            ],
-            key=lambda x: x[0],
-        ),
+                int(a[0]),
+                int(a[1]),
+                int(a[7]),
+                f"{xw:.8f}",
+                f"{yw:.8f}",
+                f"{float(a[4]):.8f}",
+            ]
+        )
+    payload = {
+        "Lx": f"{lx_d:.8f}",
+        "Ly": f"{ly_d:.8f}",
+        "atoms": norm_atoms,
         "bonds": sorted(
             [[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw["bonds"]]
         ),
@@ -3175,7 +3196,7 @@ def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
 
 
 def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], str, str]:
-    """Validate settled nonwoven JSON bytes, schema, material properties, canonical s101 file+geometry SHA, and per-seed invariants (W23-05/R2-D/R3-01)."""
+    """Validate settled nonwoven JSON bytes, schema, primary periodic bounds, material properties, and canonical file+geometry SHA (W23-05/R2-D/R3-01/R4-02)."""
     raw_bytes = path.read_bytes()
     sha = _sha256_bytes(raw_bytes)
     if seed == 101 and sha != CANONICAL_NW_S101_SHA256:
@@ -3194,6 +3215,8 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
             raise RuntimeError(f"s{seed} settled nonwoven cache invalid {dim_key}")
         if abs(float(dv) - float(nw0[dim_key])) > 1e-12:
             raise RuntimeError(f"s{seed} settled nonwoven cache {dim_key} mismatch vs seed {seed} initial CNF")
+    lx_box = float(nw0["Lx"])
+    ly_box = float(nw0["Ly"])
     if nw.get("angles_deg") != nw0["angles_deg"]:
         raise RuntimeError(f"s{seed} settled nonwoven cache angles_deg does not match seed {seed} initial geometry")
     if not isinstance(nw["atoms"], list) or len(nw["atoms"]) != len(nw0["atoms"]):
@@ -3205,6 +3228,11 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
             raise RuntimeError(f"s{seed} settled nonwoven cache atom id/type/mol mismatch vs seed {seed} initial CNF")
         if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)) for v in a_got[2:7]):
             raise RuntimeError(f"s{seed} settled nonwoven cache has nonfinite atom coordinate/property")
+        # R4-02: enforce primary periodic box contract matching the live settler [0, Lx) x [0, Ly)
+        if not (0.0 <= float(a_got[2]) < lx_box) or not (0.0 <= float(a_got[3]) < ly_box):
+            raise RuntimeError(
+                f"s{seed} settled nonwoven cache atom {a_got[0]} x/y outside primary periodic cell [0,{lx_box})x[0,{ly_box}) (R4-02)"
+            )
         # R3-01: validate species material properties (diam, rho) independently against registered nw0 values!
         if abs(float(a_got[5]) - float(a_exp[5])) > 1e-12 or f"{float(a_got[5]):.8f}" != f"{float(a_exp[5]):.8f}":
             raise RuntimeError(f"s{seed} settled nonwoven cache atom diameter mismatch vs registered CNF species")
@@ -3432,6 +3460,10 @@ run 0
                 continue
             aid, atype, amol = int(parts[0]), int(parts[1]), int(parts[2])
             x, y, z = float(parts[3]) % Lx, float(parts[4]) % Ly, float(parts[5])
+            if x >= Lx or x < 0.0:
+                x = 0.0
+            if y >= Ly or y < 0.0:
+                y = 0.0
             settled[aid] = (atype, amol, x, y, z)
 
     if len(settled) != init_bed["n_cnf"]:
@@ -3809,6 +3841,7 @@ def render_markdown_report(summary: dict[str, Any]) -> str:
         f"- **Pack Version**: `{summary['pack_version']}` · **Mode**: `{summary['mode']}` · **Label**: `{summary['label']}`",
         f"- **Scope Flags**: `physics_result={summary['physics_result']}`, `stage3_go={summary['stage3_go']}`, `three_dimensional_go={summary['three_dimensional_go']}`",
         f"- **Verified Arms**: `{summary['n_verified_arms']}/{summary['n_scheduled_arms']}` · **Timestamp (UTC)**: `{summary['timestamp_utc']}`",
+        *( [f"- **Abort Error**: `{summary['abort_error']}`"] if summary.get("abort_error") else [] ),
         "",
         "## 1. TRACK_7C_BRIDGE (`{20, 25, 30, 35} MPa x 3 seeds`, unified `z_p95`)",
         f"- Verified: `{t7['n_verified_arms']}/12` · Strict `5 MPa` bracket qualified seeds: `{t7['n_seeds_strict_5mpa_bracket_qualified']}/3`",
@@ -3930,6 +3963,113 @@ def _scan_existing_arms(
     return verified_by_id, unverified_diags
 
 
+def _retire_stale_published_outputs(
+    out_dir: Path,
+    is_canonical: bool,
+    selected_tracks: tuple[str, ...],
+    reason: str,
+) -> list[str]:
+    """Move any prior top-level published summary/receipt/report out of canonical paths before mutating or aborting (R4-01)."""
+    targets: list[Path] = [
+        out_dir / CANONICAL_SUMMARY_NAME,
+        out_dir / CANONICAL_RECEIPT_NAME,
+        out_dir / CANONICAL_REPORT_NAME,
+        out_dir / OFFLINE_ANALYSIS_NAME,
+    ]
+    if not is_canonical:
+        tag = "_".join(t.lower() for t in selected_tracks)
+        targets += [
+            out_dir / f"wad_followup_subset_{tag}_summary.json",
+            out_dir / f"wad_followup_subset_{tag}_receipt.json",
+            out_dir / f"wad_followup_subset_{tag}_report.md",
+        ]
+    moved: list[str] = []
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    sup_dir = out_dir / "_superseded_published"
+    for fp in targets:
+        if fp.is_file():
+            sup_dir.mkdir(parents=True, exist_ok=True)
+            dst = sup_dir / f"{ts}_{reason}_{fp.name}"
+            if dst.exists():
+                dst = sup_dir / f"{ts}_{reason}_{uuid.uuid4().hex[:6]}_{fp.name}"
+            _move_path_safe(fp, dst)
+            moved.append(fp.name)
+    return moved
+
+
+def _publish_run_outputs(
+    out_dir: Path,
+    is_canonical: bool,
+    selected_tracks: tuple[str, ...],
+    specs: list[dict[str, Any]],
+    code_hashes: dict[str, str],
+    lmp_qual: dict[str, Any] | None,
+    args: argparse.Namespace,
+    t0: float,
+    final_verified: dict[str, dict[str, Any]],
+    final_unverified: dict[str, dict[str, Any]],
+    status: str,
+    time_limited_ids: list[str],
+    error_map: dict[str, str],
+    abort_error: str | None = None,
+) -> Path:
+    """Atomically publish summary, markdown report, and top-level receipt matching current disk state (R4-01)."""
+    evaluation = build_pack_evaluation(specs, final_verified, final_unverified, prior_cases_by_id=None)
+    summary: dict[str, Any] = {
+        "pack_version": PACK_VERSION,
+        "mode": "RUN_ALL",
+        "canonical_full_pack": is_canonical,
+        "selected_tracks": list(selected_tracks),
+        "status": status,
+        **SCOPE_LABELS,
+        "code_git_sha": _git_head_sha_or_bundle_tag(),
+        "code_manifest_sha256": _sha256_bytes(_canonical_json_bytes(code_hashes)),
+        "lammps_qualification": lmp_qual,
+        "limit_s": args.limit_s,
+        "workers": args.workers,
+        "total_wall_s": round(time.perf_counter() - t0, 2),
+        "timestamp_utc": _utc_now(),
+        "n_scheduled_arms": len(specs),
+        "n_verified_arms": len(final_verified),
+        "missing_or_unverified_arms": [sp["case_id"] for sp in specs if sp["case_id"] not in final_verified],
+        "time_limited_arms": sorted(time_limited_ids),
+        "error_arms": error_map,
+        "abort_error": abort_error,
+        "evaluation": evaluation,
+        "verified_arm_receipts": [final_verified[sp["case_id"]] for sp in specs if sp["case_id"] in final_verified],
+    }
+
+    if is_canonical:
+        sum_path = out_dir / CANONICAL_SUMMARY_NAME
+        rec_path = out_dir / CANONICAL_RECEIPT_NAME
+        rep_path = out_dir / CANONICAL_REPORT_NAME
+    else:
+        tag = "_".join(t.lower() for t in selected_tracks)
+        sum_path = out_dir / f"wad_followup_subset_{tag}_summary.json"
+        rec_path = out_dir / f"wad_followup_subset_{tag}_receipt.json"
+        rep_path = out_dir / f"wad_followup_subset_{tag}_report.md"
+
+    _atomic_write_json(sum_path, summary)
+    _atomic_write_text(rep_path, render_markdown_report(summary))
+    receipt_top = {
+        "pack_version": PACK_VERSION,
+        "status": status,
+        "canonical_full_pack": is_canonical,
+        **SCOPE_LABELS,
+        "summary_file": sum_path.name,
+        "summary_sha256": _sha256_file(sum_path),
+        "report_file": rep_path.name,
+        "report_sha256": _sha256_file(rep_path),
+        "n_scheduled_arms": len(specs),
+        "n_verified_arms": len(final_verified),
+        "abort_error": abort_error,
+        "verified_arm_spec_sha256": {cid: final_verified[cid]["spec_sha256"] for cid in sorted(final_verified.keys())},
+        "timestamp_utc": summary["timestamp_utc"],
+    }
+    _atomic_write_json(rec_path, receipt_top)
+    return sum_path
+
+
 def run_all_mode(args: argparse.Namespace) -> int:
     if not args.confirm_design_go:
         print(
@@ -3953,102 +4093,141 @@ def run_all_mode(args: argparse.Namespace) -> int:
 
     try:
         with OutDirLock(out_dir, "RUN_ALL"):
-            # 1) Optional LAMMPS qualification (default ON in production; --skip-lmp-qualify only for mocked tests)
-            if args.skip_lmp_qualify:
-                mock_sha = str(args.mock_lmp_sha256 or MOCK_SKIP_QUALIFY_SHA256)
-                if not _is_valid_full_sha256(mock_sha):
-                    raise RuntimeError(f"--mock-lmp-sha256 must be a valid 64-hex SHA-256 digest, got {mock_sha!r}")
-                lmp_qual: dict[str, Any] = {
-                    "qualified": False,
-                    "skipped_by_flag": True,
-                    "lammps_bin": args.lmp_bin,
-                    "lammps_bin_sha256": mock_sha,
-                    "lammps_version": "SKIPPED",
-                }
-            else:
-                lmp_qual = qualify_lammps_binary(args.lmp_bin)
-                print(
-                    f"[LMP-QUAL PASS] {lmp_qual['lammps_version']} sha={lmp_qual['lammps_bin_sha256'][:16]}",
-                    flush=True,
-                )
-            active_lmp_sha: str = str(lmp_qual["lammps_bin_sha256"])
-
-            # 2) Verify & reuse existing arms ONLY if spec, nw_cache manifest, AND active lammps_bin_sha256 match!
-            verified_by_id, _ = _scan_existing_arms(
-                out_dir,
-                specs,
-                spec_sha_by_id,
-                quarantine_bad=True,
-                expected_lammps_bin_sha256=active_lmp_sha,
-            )
-            for cid in sorted(verified_by_id.keys()):
-                print(f"[REUSE-VERIFIED] {cid}", flush=True)
-
-            pending = [sp for sp in specs if sp["case_id"] not in verified_by_id]
-
-            # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08, R2-D)
-            needed_nw_seeds = sorted({int(sp["seed"]) for sp in pending if sp["track_id"] in (TRACK_7C, TRACK_8B1)})
-            settled_by_seed: dict[int, dict[str, Any]] = {}
-            nw_sha_by_seed: dict[int, str] = {}
-            nw_geom_by_seed: dict[int, str] = {}
-            timed_out_nw_seeds: list[int] = []
-            if needed_nw_seeds:
-                settled_by_seed, nw_sha_by_seed, nw_geom_by_seed, timed_out_nw_seeds = prepare_settled_nonwoven_caches(
-                    needed_nw_seeds,
-                    args.lmp_bin,
-                    active_lmp_sha,
-                    out_dir,
-                    args.nw_cache_dir,
-                    args.workers,
-                    deadline,
-                )
-
-            # 4) Execute pending arms in parallel (longest-first ordering preserved by pending list!)
+            lmp_qual: dict[str, Any] | None = None
+            active_lmp_sha: str | None = None
             time_limited_ids: list[str] = []
             error_map: dict[str, str] = {}
-            runnable_pending: list[dict[str, Any]] = []
-            for sp in pending:
-                if sp["track_id"] in (TRACK_7C, TRACK_8B1) and int(sp["seed"]) in timed_out_nw_seeds:
-                    time_limited_ids.append(sp["case_id"])
+            try:
+                # 1) Optional LAMMPS qualification (default ON in production; --skip-lmp-qualify only for mocked tests)
+                if args.skip_lmp_qualify:
+                    mock_sha = str(args.mock_lmp_sha256 or MOCK_SKIP_QUALIFY_SHA256)
+                    if not _is_valid_full_sha256(mock_sha):
+                        raise RuntimeError(f"--mock-lmp-sha256 must be a valid 64-hex SHA-256 digest, got {mock_sha!r}")
+                    lmp_qual = {
+                        "qualified": False,
+                        "skipped_by_flag": True,
+                        "lammps_bin": args.lmp_bin,
+                        "lammps_bin_sha256": mock_sha,
+                        "lammps_version": "SKIPPED",
+                    }
                 else:
-                    runnable_pending.append(sp)
+                    lmp_qual = qualify_lammps_binary(args.lmp_bin)
+                    print(
+                        f"[LMP-QUAL PASS] {lmp_qual['lammps_version']} sha={lmp_qual['lammps_bin_sha256'][:16]}",
+                        flush=True,
+                    )
+                active_lmp_sha = str(lmp_qual["lammps_bin_sha256"])
 
-            if runnable_pending:
-                max_w = max(1, min(int(args.workers), len(runnable_pending)))
-                with concurrent.futures.ThreadPoolExecutor(max_workers=max_w) as ex:
-                    fut_map = {}
-                    for sp in runnable_pending:
-                        cid = sp["case_id"]
-                        sd = int(sp["seed"])
-                        nw_obj = settled_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
-                        nw_sha = nw_sha_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
-                        nw_geom = nw_geom_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
-                        fut = ex.submit(
-                            _execute_one_arm,
-                            sp,
-                            spec_sha_by_id[cid],
-                            code_hashes,
-                            args.lmp_bin,
-                            lmp_qual,
-                            out_dir,
-                            nw_obj,
-                            nw_sha,
-                            nw_geom,
-                            deadline,
-                        )
-                        fut_map[fut] = cid
-                    for fut in concurrent.futures.as_completed(fut_map):
-                        cid = fut_map[fut]
-                        st_code, rec, msg = fut.result()
-                        if st_code == "DONE" and rec is not None:
-                            verified_by_id[cid] = rec
-                            print(f"[DONE-VERIFIED] {cid}", flush=True)
-                        elif st_code == "TIME_LIMIT":
-                            time_limited_ids.append(cid)
-                            print(f"[TIME-LIMIT] {cid}: {msg}", flush=True)
-                        else:
-                            error_map[cid] = msg
-                            print(f"[ERROR] {cid}: {msg}", file=sys.stderr, flush=True)
+                # 2) Verify & reuse existing arms ONLY if spec, nw_cache manifest, AND active lammps_bin_sha256 match!
+                verified_by_id, unverified_pre = _scan_existing_arms(
+                    out_dir,
+                    specs,
+                    spec_sha_by_id,
+                    quarantine_bad=True,
+                    expected_lammps_bin_sha256=active_lmp_sha,
+                )
+                for cid in sorted(verified_by_id.keys()):
+                    print(f"[REUSE-VERIFIED] {cid}", flush=True)
+
+                pending = [sp for sp in specs if sp["case_id"] not in verified_by_id]
+
+                # R4-01: retire any stale prior COMPLETE summary/receipt/report BEFORE preparing caches or executing pending arms!
+                if pending or unverified_pre:
+                    _retire_stale_published_outputs(out_dir, is_canonical, selected_tracks, "resume_dirty")
+
+                # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08, R2-D)
+                needed_nw_seeds = sorted({int(sp["seed"]) for sp in pending if sp["track_id"] in (TRACK_7C, TRACK_8B1)})
+                settled_by_seed: dict[int, dict[str, Any]] = {}
+                nw_sha_by_seed: dict[int, str] = {}
+                nw_geom_by_seed: dict[int, str] = {}
+                timed_out_nw_seeds: list[int] = []
+                if needed_nw_seeds:
+                    settled_by_seed, nw_sha_by_seed, nw_geom_by_seed, timed_out_nw_seeds = prepare_settled_nonwoven_caches(
+                        needed_nw_seeds,
+                        args.lmp_bin,
+                        active_lmp_sha,
+                        out_dir,
+                        args.nw_cache_dir,
+                        args.workers,
+                        deadline,
+                    )
+
+                # 4) Execute pending arms in parallel (longest-first ordering preserved by pending list!)
+                runnable_pending: list[dict[str, Any]] = []
+                for sp in pending:
+                    if sp["track_id"] in (TRACK_7C, TRACK_8B1) and int(sp["seed"]) in timed_out_nw_seeds:
+                        time_limited_ids.append(sp["case_id"])
+                    else:
+                        runnable_pending.append(sp)
+
+                if runnable_pending:
+                    max_w = max(1, min(int(args.workers), len(runnable_pending)))
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=max_w) as ex:
+                        fut_map = {}
+                        for sp in runnable_pending:
+                            cid = sp["case_id"]
+                            sd = int(sp["seed"])
+                            nw_obj = settled_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
+                            nw_sha = nw_sha_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
+                            nw_geom = nw_geom_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
+                            fut = ex.submit(
+                                _execute_one_arm,
+                                sp,
+                                spec_sha_by_id[cid],
+                                code_hashes,
+                                args.lmp_bin,
+                                lmp_qual,
+                                out_dir,
+                                nw_obj,
+                                nw_sha,
+                                nw_geom,
+                                deadline,
+                            )
+                            fut_map[fut] = cid
+                        for fut in concurrent.futures.as_completed(fut_map):
+                            cid = fut_map[fut]
+                            st_code, rec, msg = fut.result()
+                            if st_code == "DONE" and rec is not None:
+                                verified_by_id[cid] = rec
+                                print(f"[DONE-VERIFIED] {cid}", flush=True)
+                            elif st_code == "TIME_LIMIT":
+                                time_limited_ids.append(cid)
+                                print(f"[TIME-LIMIT] {cid}: {msg}", flush=True)
+                            else:
+                                error_map[cid] = msg
+                                print(f"[ERROR] {cid}: {msg}", file=sys.stderr, flush=True)
+            except Exception as exc:
+                # R4-01 fail-closed abort: retire any stale COMPLETE files and publish current disk truth as FAILED_ABORTED!
+                _retire_stale_published_outputs(out_dir, is_canonical, selected_tracks, "aborted_resume")
+                cur_verified, cur_unverified = _scan_existing_arms(
+                    out_dir,
+                    specs,
+                    spec_sha_by_id,
+                    quarantine_bad=False,
+                    expected_lammps_bin_sha256=active_lmp_sha,
+                )
+                sum_path = _publish_run_outputs(
+                    out_dir,
+                    is_canonical,
+                    selected_tracks,
+                    specs,
+                    code_hashes,
+                    lmp_qual,
+                    args,
+                    t0,
+                    cur_verified,
+                    cur_unverified,
+                    "FAILED_ABORTED",
+                    time_limited_ids,
+                    error_map,
+                    abort_error=str(exc),
+                )
+                print(
+                    f"[RUN_ALL FAILED_ABORTED] verified={len(cur_verified)}/{len(specs)} err={exc} -> {sum_path}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                return 1
 
             # 5) Re-scan ALL arms on disk from scratch before publishing canonical summary!
             final_verified, final_unverified = _scan_existing_arms(
@@ -4058,7 +4237,6 @@ def run_all_mode(args: argparse.Namespace) -> int:
                 quarantine_bad=False,
                 expected_lammps_bin_sha256=active_lmp_sha,
             )
-            evaluation = build_pack_evaluation(specs, final_verified, final_unverified, prior_cases_by_id=None)
 
             if len(final_verified) == len(specs) and not error_map and not time_limited_ids:
                 status = "COMPLETE"
@@ -4070,58 +4248,24 @@ def run_all_mode(args: argparse.Namespace) -> int:
                 status = "FAILED_INCOMPLETE"
                 rc_exit = 1
 
-            summary: dict[str, Any] = {
-                "pack_version": PACK_VERSION,
-                "mode": "RUN_ALL",
-                "canonical_full_pack": is_canonical,
-                "selected_tracks": list(selected_tracks),
-                "status": status,
-                **SCOPE_LABELS,
-                "code_git_sha": _git_head_sha_or_bundle_tag(),
-                "code_manifest_sha256": _sha256_bytes(_canonical_json_bytes(code_hashes)),
-                "lammps_qualification": lmp_qual,
-                "limit_s": args.limit_s,
-                "workers": args.workers,
-                "total_wall_s": round(time.perf_counter() - t0, 2),
-                "timestamp_utc": _utc_now(),
-                "n_scheduled_arms": len(specs),
-                "n_verified_arms": len(final_verified),
-                "missing_or_unverified_arms": [sp["case_id"] for sp in specs if sp["case_id"] not in final_verified],
-                "time_limited_arms": sorted(time_limited_ids),
-                "error_arms": error_map,
-                "evaluation": evaluation,
-                "verified_arm_receipts": [final_verified[sp["case_id"]] for sp in specs if sp["case_id"] in final_verified],
-            }
-
-            if is_canonical:
-                sum_path = out_dir / CANONICAL_SUMMARY_NAME
-                rec_path = out_dir / CANONICAL_RECEIPT_NAME
-                rep_path = out_dir / CANONICAL_REPORT_NAME
-            else:
-                tag = "_".join(t.lower() for t in selected_tracks)
-                sum_path = out_dir / f"wad_followup_subset_{tag}_summary.json"
-                rec_path = out_dir / f"wad_followup_subset_{tag}_receipt.json"
-                rep_path = out_dir / f"wad_followup_subset_{tag}_report.md"
-
-            _atomic_write_json(sum_path, summary)
-            _atomic_write_text(rep_path, render_markdown_report(summary))
-            receipt_top = {
-                "pack_version": PACK_VERSION,
-                "status": status,
-                "canonical_full_pack": is_canonical,
-                **SCOPE_LABELS,
-                "summary_file": sum_path.name,
-                "summary_sha256": _sha256_file(sum_path),
-                "report_file": rep_path.name,
-                "report_sha256": _sha256_file(rep_path),
-                "n_scheduled_arms": len(specs),
-                "n_verified_arms": len(final_verified),
-                "verified_arm_spec_sha256": {cid: final_verified[cid]["spec_sha256"] for cid in sorted(final_verified.keys())},
-                "timestamp_utc": summary["timestamp_utc"],
-            }
-            _atomic_write_json(rec_path, receipt_top)
+            sum_path = _publish_run_outputs(
+                out_dir,
+                is_canonical,
+                selected_tracks,
+                specs,
+                code_hashes,
+                lmp_qual,
+                args,
+                t0,
+                final_verified,
+                final_unverified,
+                status,
+                time_limited_ids,
+                error_map,
+                abort_error=None,
+            )
             print(
-                f"[RUN_ALL {status}] verified={len(final_verified)}/{len(specs)} wall={summary['total_wall_s']}s -> {sum_path}",
+                f"[RUN_ALL {status}] verified={len(final_verified)}/{len(specs)} wall={round(time.perf_counter() - t0, 2)}s -> {sum_path}",
                 flush=True,
             )
             return rc_exit
@@ -4140,6 +4284,13 @@ def analyze_only_mode(args: argparse.Namespace) -> int:
     spec_sha_by_id = {sp["case_id"]: compute_arm_spec_sha256(sp, code_hashes) for sp in specs}
 
     out_dir: Path = args.out_dir
+    if args.expected_lammps_bin_sha256 is not None and not _is_valid_full_sha256(args.expected_lammps_bin_sha256):
+        print(
+            f"[INVALID-ARG] --expected-lammps-bin-sha256 must be an exact 64-hex SHA-256 digest, got {args.expected_lammps_bin_sha256!r}",
+            file=sys.stderr,
+            flush=True,
+        )
+        return 1
     try:
         with OutDirLock(out_dir, "ANALYZE_ONLY"):
             # Load optional prior archives FIRST so any conflict fails closed with ZERO output written!
