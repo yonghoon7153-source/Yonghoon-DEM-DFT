@@ -185,7 +185,7 @@
     "5m": "5분봉 (실시간/지연)",
     "15m": "15분봉 (실시간/지연)",
     "60m": "60분봉 (실시간/지연)",
-    day: "일봉 (최근 60거래일)",
+    day: "일봉",
     week: "주봉 (장기 추세)",
   };
 
@@ -196,6 +196,7 @@
   }
 
   function trapDrawerFocus(e) {
+    if (document.getElementById("tv-modal")) return;
     if (!drawerEl || !drawerEl.classList.contains("open") || e.key !== "Tab") return;
     var nodes = getFocusable(drawerEl);
     if (!nodes.length) return;
@@ -467,7 +468,7 @@
         if (hasRiskWarn) {
           html += '<div style="margin-top:4px;">' + riskNotes.map(escapeHtml).join("<br>") + "</div>";
         } else {
-          html += '<div style="margin-top:3px;">기술 ' + (d.rebound_score || 0) + '/5 충족은 수익률 보장이 아닙니다. 거래정지·관리·유상증자·권리락은 하단 DART 공시에서 직접 확인하세요.</div>';
+          html += '<div style="margin-top:3px;">기술 ' + Number(d.rebound_score || 0) + '/5 충족은 수익률 보장이 아닙니다. 거래정지·관리·유상증자·권리락은 하단 DART 공시에서 직접 확인하세요.</div>';
         }
         html += "</div>";
 
@@ -475,7 +476,7 @@
           html += '<div class="chart-box">';
           html += '<div class="chart-legend">';
           if (IS_STATIC) {
-            html += '<span class="tag-pill tag-mkt" id="drawer-chart-period">일봉 (최근 ' + d.chart.length + "거래일 · 공개판 일봉 전용)</span>";
+            html += '<span class="tag-pill tag-mkt" id="drawer-chart-period">일봉 · ' + d.chart.length + "봉 · 공개판 일봉 전용</span>";
           } else {
             html += '<div class="tf-strip" id="drawer-tf-strip" role="group" aria-label="차트 봉 단위">' +
               '<button type="button" class="tf-btn" data-tf="1m">1분</button>' +
@@ -486,10 +487,10 @@
               '<button type="button" class="tf-btn" data-tf="week">주봉</button>' +
               "</div>";
           }
-          html += '<span><span style="color:var(--accent);">— 5</span> · <span style="color:var(--gold);">— 20</span> · <span style="color:#9b59b6;">— 60</span></span>';
+          html += '<span class="muted" style="font-size:var(--fs-3xs);">60봉 동기화 지표</span>';
           html += "</div>";
           if (!IS_STATIC) {
-            html += '<div class="mono muted" id="drawer-chart-period" style="font-size:11px;margin-bottom:4px;">일봉 (최근 ' + d.chart.length + "거래일)</div>";
+            html += '<div class="mono muted" id="drawer-chart-period" style="font-size:11px;margin-bottom:4px;">일봉 · ' + d.chart.length + "봉</div>";
           }
           html += '<div id="drawer-chart-svg"></div>';
           html += "</div>";
@@ -1288,6 +1289,7 @@
         if (box.hidden) openCmdk();
         else closeCmdk();
       } else if (e.key === "Escape") {
+        if (document.getElementById("tv-modal")) return;
         closeCmdk();
         closeStockDrawer();
         var lb = document.getElementById("lightbox");

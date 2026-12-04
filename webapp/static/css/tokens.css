@@ -61,6 +61,7 @@
   --warn-soft:  #f7efdb;
   --gold:       #b0631a;
   --gold-soft:  #f8ecdf;
+  --chart-purple: #7b3fa0;
 
   /* 9단계 OKLab 발산형 히트맵 (전 단계 WCAG AA 4.5:1+ 대비 보장) */
   --hm-0:  #edece7;
@@ -128,6 +129,7 @@
   --warn-soft:  #2b2214;
   --gold:       #e0a35e;
   --gold-soft:  #2d2114;
+  --chart-purple: #c084fc;
 
   --hm-0:  #242931;
   --hm-n1: #2f4354; --hm-n2: #3b5b75; --hm-n3: #6fa7cf; --hm-n4: #8cc4eb;
@@ -147,7 +149,7 @@
     --accent: #6cb2e2; --accent-2: #9bcef0; --accent-soft: #142b3c; --on-accent: #0f1114;
     --up: #ef8a80; --up-soft: #2e1a18; --down: #6cb2e2; --down-soft: #142b3c;
     --ok: #56c08a; --ok-soft: #11291f; --bad: #ef8a80; --bad-soft: #2e1a18;
-    --warn: #dcaa61; --warn-soft: #2b2214; --gold: #e0a35e; --gold-soft: #2d2114;
+    --warn: #dcaa61; --warn-soft: #2b2214; --gold: #e0a35e; --gold-soft: #2d2114; --chart-purple: #c084fc;
     --hm-0: #242931;
     --hm-n1: #2f4354; --hm-n2: #3b5b75; --hm-n3: #6fa7cf; --hm-n4: #8cc4eb;
     --hm-p1: #4e3b3e; --hm-p2: #7a4c4b; --hm-p3: #d98278; --hm-p4: #f0958b;

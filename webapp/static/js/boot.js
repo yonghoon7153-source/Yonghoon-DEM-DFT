@@ -24,10 +24,15 @@
 
   function syncThemeBtn() {
     var dark = eff() === "dark";
+    var btn = document.getElementById("themebtn");
     var use = document.getElementById("tt-use");
     var lab = document.querySelector(".tt-label");
     if (use) use.setAttribute("href", dark ? "#i-sun" : "#i-moon");
     if (lab) lab.textContent = dark ? "라이트" : "다크";
+    if (btn) {
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      btn.setAttribute("title", dark ? "라이트 모드로 전환" : "다크 모드로 전환");
+    }
   }
 
   function syncFontBtn() {
@@ -46,6 +51,14 @@
   document.addEventListener("DOMContentLoaded", function () {
     syncThemeBtn();
     syncFontBtn();
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq && typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", function () {
+          if (!document.documentElement.getAttribute("data-theme")) syncThemeBtn();
+        });
+      }
+    }
     var btn = document.getElementById("themebtn");
     if (btn) {
       btn.addEventListener("click", function () {
@@ -67,6 +80,9 @@
           try { localStorage.setItem("krx_font_scale", "normal"); } catch (e) {}
         }
         syncFontBtn();
+        try {
+          window.dispatchEvent(new CustomEvent("krx:fontchange", { detail: { large: nextLarge } }));
+        } catch (e) {}
       });
     }
   });

@@ -266,7 +266,7 @@ def analyze_ohlcv_series(
     for i in range(start_idx, n):
         m5 = float(np.mean(closes[max(0, i - 4): i + 1]))
         m20 = float(np.mean(closes[max(0, i - 19): i + 1]))
-        chart_series.append({
+        pt = {
             "d": dates[i],
             "o": int(opens[i]),
             "h": int(highs[i]),
@@ -275,7 +275,10 @@ def analyze_ohlcv_series(
             "v": int(volumes[i]),
             "m5": round(m5, 1),
             "m20": round(m20, 1),
-        })
+        }
+        if i >= 59:
+            pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), 1)
+        chart_series.append(pt)
 
     return {
         "as_of": dates[-1],

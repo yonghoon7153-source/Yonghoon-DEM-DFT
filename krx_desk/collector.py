@@ -715,6 +715,9 @@ def _with_ma(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
         seg20 = closes[max(0, i - 19): i + 1]
         b["m5"] = round(sum(seg5) / len(seg5), 1)
         b["m20"] = round(sum(seg20) / len(seg20), 1)
+        if i >= 59:
+            seg60 = closes[i - 59: i + 1]
+            b["m60"] = round(sum(seg60) / len(seg60), 1)
     return bars
 
 

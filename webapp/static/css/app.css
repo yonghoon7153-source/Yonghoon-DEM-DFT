@@ -2436,10 +2436,26 @@ table.stbl tbody td {
 }
 .tv-expand-btn:hover { border-color: var(--accent); color: var(--accent); }
 .tv-readout-box {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
   display: grid;
   gap: 2px;
 }
+.tv-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.tv-leg-m5 { color: var(--accent); }
+.tv-leg-m20 { color: var(--gold); }
+.tv-leg-m60 { color: var(--chart-purple); }
+.tv-leg-bb { color: var(--accent); }
+.tv-leg-rsi { color: var(--chart-purple); }
+.tv-leg-macd { color: var(--accent); }
+.tv-leg-sep { color: var(--line); }
 .tv-ro-main { margin-bottom: 0; }
 .tv-ro-ind {
   font-size: 11px;
@@ -2447,7 +2463,14 @@ table.stbl tbody td {
   line-height: 1.35;
   word-break: keep-all;
 }
-.tv-svg { touch-action: pan-y; user-select: none; }
+.tv-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: pan-y;
+  user-select: none;
+}
+.tv-svg .c-overlay { cursor: crosshair; }
 
 /* 전체화면 확대 모달 */
 .tv-modal {
@@ -2485,19 +2508,23 @@ table.stbl tbody td {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line-2);
 }
+.tv-modal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; }
+.tv-modal-sub { font-size: var(--fs-2xs); }
 
-:root[data-font="large"] .tv-chip { height: 34px; padding: 0 12px; font-size: 13.5px; }
-:root[data-font="large"] .tv-rng { height: 32px; padding: 0 10px; font-size: 13px; }
-:root[data-font="large"] .tv-expand-btn { height: 32px; padding: 0 11px; font-size: 13px; }
+:root[data-font="large"] .chart-readout { font-size: 14px; line-height: 1.45; }
+:root[data-font="large"] .tv-legend-inline { font-size: 13px; }
+:root[data-font="large"] .tv-chip { height: 36px; padding: 0 12px; font-size: 13.5px; }
+:root[data-font="large"] .tv-rng { height: 34px; padding: 0 10px; font-size: 13px; }
+:root[data-font="large"] .tv-expand-btn { height: 34px; padding: 0 11px; font-size: 13px; }
 :root[data-font="large"] .tv-ro-ind { font-size: 13px; }
 
 @media (max-width: 768px) {
-  .tv-chip { height: 32px; padding: 0 11px; font-size: 12px; }
-  .tv-rng { height: 30px; padding: 0 9px; font-size: 12px; }
-  .tv-expand-btn { height: 30px; padding: 0 10px; font-size: 12px; }
+  .tv-chip { height: 36px; padding: 0 11px; font-size: 12.5px; }
+  .tv-rng { height: 34px; padding: 0 10px; font-size: 12px; }
+  .tv-expand-btn { height: 34px; padding: 0 10px; font-size: 12.5px; }
   .tv-modal { padding: 8px; }
   .tv-modal-box { padding: 12px 12px 14px; border-radius: var(--r); }
-  :root[data-font="large"] .tv-chip { height: 36px; padding: 0 12px; font-size: 14px; }
-  :root[data-font="large"] .tv-rng { height: 34px; padding: 0 10px; font-size: 13.5px; }
-  :root[data-font="large"] .tv-expand-btn { height: 34px; padding: 0 11px; font-size: 13.5px; }
+  :root[data-font="large"] .tv-chip { height: 38px; padding: 0 12px; font-size: 14px; }
+  :root[data-font="large"] .tv-rng { height: 36px; padding: 0 11px; font-size: 13.5px; }
+  :root[data-font="large"] .tv-expand-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
 }
