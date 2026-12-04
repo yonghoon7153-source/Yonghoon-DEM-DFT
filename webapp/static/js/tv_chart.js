@@ -677,6 +677,118 @@
     };
   }
 
+  // 보조지표 초보자용 쉬운 설명 사전 (호버 툴팁 + 토글 가이드 + 현재 종목 실시간 해석)
+  var INDICATOR_GUIDE = {
+    ma: {
+      name: "이평선 (MA 5·20·60)",
+      tip: "최근 5·20·60봉 평균 가격선 — 주가가 선 위에 있으면 상승 흐름",
+      desc: "최근 일정 기간의 평균 주가를 이은 추세선입니다. 파란선(5봉)이 노란선(20봉) 위로 올라오면 단기 상승 전환(골든크로스), 아래로 내려가면 조정 신호로 봅니다.",
+    },
+    bb: {
+      name: "볼린저 밴드 (BB 20, 2σ)",
+      tip: "주가가 주로 움직이는 정상 가격 통로 — 하단 근접 과매도 · 상단 돌파 과열",
+      desc: "20봉 평균을 중심으로 주가 변동폭(±2표준편차)을 그린 가격 통로입니다. 하단선 부근은 단기 과매도(반등 주시), 상단선 돌파는 단기 과열을 뜻합니다. 통로가 좁아지면 큰 변동이 임박한 경우가 많습니다.",
+    },
+    sr: {
+      name: "지지·저항 (고점·중심·저점)",
+      tip: "구간 내 주가가 막혔던 고점(저항)과 받쳐줬던 저점(지지) 가격대",
+      desc: "보고 있는 구간에서 가장 높았던 가격(저항선)과 가장 낮았던 가격(지지선), 그리고 중간값입니다. 지지선 부근에서 거래량이 붙으며 반등하거나 저항선을 돌파할 때 주목합니다.",
+    },
+    vol: {
+      name: "거래량 + 20봉 평균선",
+      tip: "거래된 주식 수 — 주가 상승과 함께 노란 평균선 1.8배 이상 터지면 강한 매수세",
+      desc: "봉마다 거래된 주식 수와 20봉 평균선(노란선)입니다. 주가가 오를 때 거래량이 평균의 1.8배 이상 진하게 터지면 신뢰도 높은 매수세로 해석합니다.",
+    },
+    rsi: {
+      name: "RSI (14, 상대강도지수)",
+      tip: "매수·매도 힘의 균형(0~100) — 30 이하 과매도 · 70 이상 과매수",
+      desc: "최근 14봉 동안 상승 압력과 하락 압력의 비율을 0~100으로 나타냅니다. 보통 30 이하는 과매도(단기 반등 후보), 70 이상은 과매수(단기 과열 주의) 구간으로 봅니다.",
+    },
+    macd: {
+      name: "MACD (12·26·9 + 히스토그램)",
+      tip: "단기·장기 추세 힘 차이 — 파란선이 노란선 위로 돌파하고 막대가 빨간색(+)이면 상승 탄력",
+      desc: "12봉과 26봉 이동평균의 차이(파란선)와 시그널선(노란선), 그리고 둘의 간격(막대 H)을 보여줍니다. 파란선이 노란선을 위로 뚫거나 막대가 파란색(-)에서 빨간색(+)으로 바뀌면 상승 탄력이 붙는 신호입니다.",
+    },
+    stoch: {
+      name: "스토캐스틱 (14·3·3)",
+      tip: "최근 14봉 고점~저점 중 현재 주가 위치(0~100) — 20 이하 바닥권 · 80 이상 고점권",
+      desc: "최근 14봉의 최고가~최저가 사이에서 현재 주가가 어느 높이에 있는지 %로 보여줍니다. 20 이하에서 파란선(%K)이 빨간 점선(%D)을 위로 뚫으면 단기 반등 신호, 80 이상은 단기 과열 구간으로 봅니다.",
+    },
+  };
+
+  function describeIndicatorNow(key, series, ind, opts) {
+    if (!series || !series.length) return "";
+    var i = series.length - 1;
+    var b = series[i];
+    if (key === "ma") {
+      var m5 = ind.ma5[i], m20 = ind.ma20[i];
+      if (m20 !== null && m20 > 0) {
+        var diffPct = ((b.c - m20) / m20) * 100;
+        var sign = diffPct > 0 ? "+" : "";
+        var pos = b.c >= m20 ? "MA20 위(단기 우세)" : "MA20 아래(조정 구간)";
+        var cross = (m5 !== null && m5 >= m20) ? "정배열(MA5 ≥ MA20)" : (m5 !== null ? "역배열(MA5 < MA20)" : "");
+        return "현재 종가 " + pos + " (" + sign + diffPct.toFixed(1) + "%)" + (cross ? " · " + cross : "");
+      }
+      return "20봉 이상 데이터가 쌓이면 추세 배열이 표시됩니다";
+    }
+    if (key === "bb") {
+      var up = ind.bb.upper[i], lo = ind.bb.lower[i];
+      if (up !== null && lo !== null && up > lo) {
+        var pctB = Math.round(((b.c - lo) / (up - lo)) * 100);
+        var state = pctB >= 85 ? "상단선 근접(단기 과열 주의)" : (pctB <= 15 ? "하단선 근접(단기 과매도 구간)" : "통로 중앙 부근(안정)");
+        return "현재 밴드 내 위치 " + pctB + "% → " + state;
+      }
+      return "구간 변동폭이 없거나 20봉 미만입니다";
+    }
+    if (key === "sr") {
+      var visStart = opts.range === "20" ? Math.max(0, series.length - 20) : (opts.range === "40" ? Math.max(0, series.length - 40) : 0);
+      var hi = -Infinity, lo2 = Infinity;
+      for (var k = visStart; k < series.length; k++) {
+        if (series[k].h > hi) hi = series[k].h;
+        if (series[k].l < lo2) lo2 = series[k].l;
+      }
+      if (isFinite(hi) && isFinite(lo2)) {
+        if (Math.abs(hi - lo2) < 1e-6) return "구간 전 봉 동일 가격 (보합 " + fmtInt(hi) + "원)";
+        return "구간 고점 " + fmtInt(hi) + "원 · 저점 " + fmtInt(lo2) + "원";
+      }
+      return "";
+    }
+    if (key === "vol") {
+      var avgV = ind.volMa20[i];
+      if (avgV && avgV > 0) {
+        var ratio = b.v / avgV;
+        var vState = ratio >= 1.8 ? "평균 대비 거래 급증!" : (ratio <= 0.5 ? "거래 한산" : "보통 수준");
+        return "최근 거래량 " + fmtVol(b.v) + " (20봉 평균의 " + ratio.toFixed(1) + "배 · " + vState + ")";
+      }
+      return "최근 거래량 " + fmtVol(b.v);
+    }
+    if (key === "rsi") {
+      var r = ind.rsi[i];
+      if (r !== null && isFinite(r)) {
+        var rState = r >= 70 ? "70 이상 과매수(과열 주의)" : (r <= 30 ? "30 이하 과매도(반등 주시)" : "중립 구간");
+        return "현재 RSI " + fmtDec(r, 1) + " → " + rState;
+      }
+      return "14봉 이상 데이터 필요";
+    }
+    if (key === "macd") {
+      var m = ind.macd.macd[i], sg = ind.macd.signal[i], h = ind.macd.hist[i];
+      if (m !== null && sg !== null && h !== null) {
+        var mState = h > 0 ? "히스토그램 양수(상승 탄력)" : (h < 0 ? "히스토그램 음수(하락 압력)" : "중립(0)");
+        return "현재 MACD " + fmtMacd(m) + " / 시그널 " + fmtMacd(sg) + " → " + mState;
+      }
+      return "26봉 이상 데이터 필요";
+    }
+    if (key === "stoch") {
+      var sk = ind.stoch.k[i], sd = ind.stoch.d[i];
+      if (sk !== null && isFinite(sk)) {
+        var sState = sk >= 80 ? "80 이상 단기 고점권" : (sk <= 20 ? "20 이하 단기 바닥권" : "중립 구간");
+        return "현재 %K " + fmtDec(sk, 1) + (sd !== null ? " / %D " + fmtDec(sd, 1) : "") + " → " + sState;
+      }
+      return "14봉 이상 데이터 필요";
+    }
+    return "";
+  }
+
   // ── 메인 트레이딩뷰 멀티패널 차트 마운트 (종목 드로어 & 크게보기 모달) ──
   function mount(hostEl, rawSeries, cfg) {
     if (!hostEl) return;
@@ -724,13 +836,58 @@
     ];
 
     var dragMode = isTouchPrimary() ? "pan" : "zoom";
+    var guideOpen = false;
+
+    function renderGuideHtml() {
+      var rows = chipDefs.map(function (c) {
+        var g = INDICATOR_GUIDE[c.key];
+        var on = Boolean(opts[c.key]);
+        var live = describeIndicatorNow(c.key, series, ind, opts);
+        return (
+          '<button type="button" class="tv-guide-item' + (on ? " is-on" : "") + '" data-tv-guide-toggle="' + c.key + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+            '<div class="tv-guide-top">' +
+              '<span class="tv-guide-name">' + esc(g.name) + '</span>' +
+              '<span class="tv-guide-state">' + (on ? "켜짐" : "꺼짐") + '</span>' +
+            '</div>' +
+            '<p class="tv-guide-desc">' + esc(g.desc) + '</p>' +
+            (live ? '<div class="tv-guide-live mono">' + esc(live) + '</div>' : '') +
+          '</button>'
+        );
+      }).join("");
+      return (
+        '<div class="tv-guide-head">' +
+          '<div><b>보조지표 쉬운 설명</b> <span class="muted">· 항목을 누르면 차트에 바로 켜고 끌 수 있어요</span></div>' +
+          '<button type="button" class="tv-guide-close" data-tv-guide aria-label="지표 설명 닫기">닫기 ✕</button>' +
+        '</div>' +
+        '<div class="tv-guide-grid">' + rows + '</div>' +
+        '<div class="tv-guide-foot muted">※ 보조지표는 과거 주가·거래량 기반 참고 신호이며 단독 매매 근거가 될 수 없습니다.</div>'
+      );
+    }
+
+    function updateGuidePanel() {
+      var panel = hostEl.querySelector("[data-tv-guide-panel]");
+      var btn = hostEl.querySelector("[data-tv-guide]");
+      if (btn) {
+        btn.classList.toggle("active", guideOpen);
+        btn.setAttribute("aria-expanded", guideOpen ? "true" : "false");
+        btn.textContent = guideOpen ? "지표 뜻 ▴" : "? 지표 뜻";
+      }
+      if (!panel) return;
+      panel.hidden = !guideOpen;
+      if (guideOpen) {
+        panel.innerHTML = renderGuideHtml();
+      }
+    }
 
     function buildShell() {
       var h = '<div class="tv-toolbar">';
       h += '<div class="tv-chips" role="group" aria-label="차트 보조지표 선택">';
       chipDefs.forEach(function (c) {
-        h += '<button type="button" class="tv-chip' + (opts[c.key] ? " active" : "") + '" data-tv-ind="' + c.key + '" aria-pressed="' + (opts[c.key] ? "true" : "false") + '">' + c.label + "</button>";
+        var g = INDICATOR_GUIDE[c.key];
+        var tip = g ? g.tip : c.label;
+        h += '<button type="button" class="tv-chip' + (opts[c.key] ? " active" : "") + '" data-tv-ind="' + c.key + '" aria-pressed="' + (opts[c.key] ? "true" : "false") + '" title="' + esc(tip) + '">' + c.label + "</button>";
       });
+      h += '<button type="button" class="tv-help-btn' + (guideOpen ? " active" : "") + '" data-tv-guide aria-expanded="' + (guideOpen ? "true" : "false") + '" title="각 보조지표의 쉬운 뜻과 현재 종목 해석 보기">' + (guideOpen ? "지표 뜻 ▴" : "? 지표 뜻") + "</button>";
       h += "</div>";
       h += '<div class="tv-tools-right">';
       h += '<button type="button" class="tv-drag-btn' + (dragMode === "zoom" ? " active" : "") + '" data-tv-dragmode aria-pressed="' + (dragMode === "zoom" ? "true" : "false") + '" title="마우스 드래그 모드 전환 (블록확대 / 차트이동)">' + (dragMode === "zoom" ? "🔍 블록확대" : "✋ 이동") + "</button>";
@@ -745,6 +902,7 @@
       }
       h += "</div>";
       h += "</div>";
+      h += '<div class="tv-guide-panel" data-tv-guide-panel' + (guideOpen ? "" : " hidden") + ">" + (guideOpen ? renderGuideHtml() : "") + "</div>";
       h += '<div class="tv-legend-inline" data-tv-legend></div>';
       h += '<div class="tv-readout-box">';
       h += '<div class="chart-readout tv-ro-main" data-tv-ro-main></div>';
@@ -1160,6 +1318,29 @@
     };
 
     hostEl.onclick = function (ev) {
+      var guideBtn = ev.target.closest("[data-tv-guide]");
+      if (guideBtn) {
+        guideOpen = !guideOpen;
+        updateGuidePanel();
+        return;
+      }
+      var guideToggle = ev.target.closest("[data-tv-guide-toggle]");
+      if (guideToggle) {
+        var gkey = guideToggle.getAttribute("data-tv-guide-toggle");
+        if (gkey && opts.hasOwnProperty(gkey)) {
+          opts[gkey] = !opts[gkey];
+          var chipMatch = hostEl.querySelector('[data-tv-ind="' + gkey + '"]');
+          if (chipMatch) {
+            chipMatch.classList.toggle("active", opts[gkey]);
+            chipMatch.setAttribute("aria-pressed", opts[gkey] ? "true" : "false");
+          }
+          savePrefs(opts);
+          drawLwc();
+          updateGuidePanel();
+          if (onOptsChange) onOptsChange(Object.assign({}, opts));
+        }
+        return;
+      }
       var indBtn = ev.target.closest("[data-tv-ind]");
       if (indBtn) {
         var key = indBtn.getAttribute("data-tv-ind");
@@ -1168,6 +1349,7 @@
         indBtn.setAttribute("aria-pressed", opts[key] ? "true" : "false");
         savePrefs(opts);
         drawLwc();
+        if (guideOpen) updateGuidePanel();
         if (onOptsChange) onOptsChange(Object.assign({}, opts));
         return;
       }
@@ -1205,6 +1387,7 @@
         });
         savePrefs(opts);
         drawLwc();
+        if (guideOpen) updateGuidePanel();
         if (onOptsChange) onOptsChange(Object.assign({}, opts));
         return;
       }

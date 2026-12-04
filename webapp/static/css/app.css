@@ -2392,6 +2392,131 @@ table.stbl tbody td {
   color: var(--accent);
   font-weight: 700;
 }
+.tv-help-btn {
+  flex: none;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px dashed var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t), color var(--t), border-color var(--t);
+}
+.tv-help-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tv-help-btn.active {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.tv-guide-panel {
+  margin: 6px 0 8px;
+  padding: 10px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.tv-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.tv-guide-close {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 6px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.tv-guide-close:hover { border-color: var(--accent); color: var(--accent); }
+.tv-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+.tv-modal .tv-guide-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tv-guide-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--line);
+  background: var(--surface-2);
+  color: inherit;
+  cursor: pointer;
+  transition: border-color var(--t), background var(--t);
+}
+.tv-guide-item:hover { border-color: var(--accent); }
+.tv-guide-item.is-on {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+}
+.tv-guide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.tv-guide-name {
+  font-size: 12px;
+  font-weight: 720;
+  color: var(--ink);
+}
+.tv-guide-state {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.tv-guide-item.is-on .tv-guide-state {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.tv-guide-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.tv-guide-live {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--accent);
+  line-height: 1.38;
+  word-break: keep-all;
+}
+.tv-guide-foot {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
 .tv-tools-right {
   display: flex;
   flex-wrap: wrap;
@@ -2636,6 +2761,14 @@ table.stbl tbody td {
 :root[data-font="large"] .chart-readout { font-size: 14px; line-height: 1.45; }
 :root[data-font="large"] .tv-legend-inline { font-size: 13px; }
 :root[data-font="large"] .tv-chip { height: 36px; padding: 0 12px; font-size: 13.5px; }
+:root[data-font="large"] .tv-help-btn { height: 36px; padding: 0 11px; font-size: 13px; }
+:root[data-font="large"] .tv-guide-head { font-size: 14px; }
+:root[data-font="large"] .tv-guide-close { height: 32px; padding: 0 10px; font-size: 13px; }
+:root[data-font="large"] .tv-guide-name { font-size: 14.5px; }
+:root[data-font="large"] .tv-guide-state { font-size: 12.5px; padding: 2px 8px; }
+:root[data-font="large"] .tv-guide-desc { font-size: 13.5px; line-height: 1.56; }
+:root[data-font="large"] .tv-guide-live { font-size: 13px; }
+:root[data-font="large"] .tv-guide-foot { font-size: 12.5px; }
 :root[data-font="large"] .tv-rng { height: 34px; padding: 0 10px; font-size: 13px; }
 :root[data-font="large"] .tv-drag-btn { height: 34px; padding: 0 10px; font-size: 13px; }
 :root[data-font="large"] .tv-expand-btn { height: 34px; padding: 0 11px; font-size: 13px; }
@@ -2644,6 +2777,8 @@ table.stbl tbody td {
 
 @media (max-width: 768px) {
   .tv-chip { height: 36px; padding: 0 11px; font-size: 12.5px; }
+  .tv-help-btn { height: 36px; padding: 0 10px; font-size: 12px; }
+  .tv-modal .tv-guide-grid { grid-template-columns: 1fr; }
   .tv-rng { height: 34px; padding: 0 10px; font-size: 12px; }
   .tv-drag-btn { height: 34px; padding: 0 10px; font-size: 12px; }
   .tv-expand-btn { height: 34px; padding: 0 10px; font-size: 12.5px; }
@@ -2651,6 +2786,7 @@ table.stbl tbody td {
   .tv-modal-box { padding: 12px 12px 14px; border-radius: var(--r); }
   :root[data-font="large"] .dr-ref-label { display: none; }
   :root[data-font="large"] .tv-chip { height: 38px; padding: 0 12px; font-size: 14px; }
+  :root[data-font="large"] .tv-help-btn { height: 38px; padding: 0 11px; font-size: 13.5px; }
   :root[data-font="large"] .tv-rng { height: 36px; padding: 0 11px; font-size: 13.5px; }
   :root[data-font="large"] .tv-drag-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
   :root[data-font="large"] .tv-expand-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
