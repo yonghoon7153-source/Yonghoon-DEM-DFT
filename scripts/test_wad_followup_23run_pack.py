@@ -1679,6 +1679,215 @@ os._exit(67)
             self.assertFalse(ok_v)
             self.assertIn("missing_or_invalid_lammps_bin_sha256", rsn_v)
 
+    def test_28_r4_01_subset_coexistence_and_mid_quarantine_kill_tar_verified(self) -> None:
+        """R4-01 (R5 closure): (a) stale subset 7C COMPLETE 12/12 MUST be retired on canonical abort (0 stale COMPLETE in tar); (b) hard kill right after 1st quarantine move MUST leave top-level IN_PROGRESS_INCOMPLETE 18/23 + null bracket (never stale COMPLETE 23/23) in tar."""
+        import tarfile
+
+        with tempfile.TemporaryDirectory(prefix="wad23_r401_r5_") as td:
+            tp = Path(td)
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+
+            # Part (a): Complete 23/23 -> publish 7C subset 12/12 in SAME out_dir -> delete s202 engine SHA -> canonical resume aborts -> inspect real tar!
+            out_a = tp / "out_sub"
+            calls_a: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_a)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_a), "--nw-cache-dir", str(nw_ok), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_a), "--nw-cache-dir", str(nw_ok), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            self.assertTrue((out_a / "wad_followup_subset_track_7c_bridge_summary.json").is_file())
+
+            mp_a = out_a / "nw_cache" / pack.NW_MANIFEST_NAME
+            mo_a = json.loads(mp_a.read_text(encoding="utf-8"))
+            del mo_a["seeds"]["s202"]["lammps_bin_sha256"]
+            mp_a.write_text(json.dumps(mo_a, indent=2) + "\n", encoding="utf-8")
+
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_a)):
+                rc_ab = pack.main(["--mode", "run-all", "--out-dir", str(out_a), "--nw-cache-dir", str(out_a / "nw_cache"), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc_ab, 1)
+
+            tar_a = tp / "ret_a.tar.gz"
+            with tarfile.open(tar_a, "w:gz") as tf:
+                tf.add(out_a, arcname=out_a.name)
+            ext_a = tp / "ext_a"
+            with tarfile.open(tar_a, "r:gz") as tf:
+                tf.extractall(ext_a)
+            root_a = ext_a / out_a.name
+            # ZERO top-level subset files may survive alongside canonical FAILED_ABORTED!
+            self.assertEqual(list(root_a.glob("wad_followup_subset_*")), [])
+            sum_a = json.loads((root_a / pack.CANONICAL_SUMMARY_NAME).read_text(encoding="utf-8"))
+            rec_a = json.loads((root_a / pack.CANONICAL_RECEIPT_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(sum_a["status"], "FAILED_ABORTED")
+            self.assertEqual(rec_a["status"], "FAILED_ABORTED")
+            self.assertEqual(sum_a["n_verified_arms"], 18)
+            self.assertIsNone(sum_a["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(sum_a["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+            self.assertEqual(rec_a["summary_sha256"], pack._sha256_file(root_a / pack.CANONICAL_SUMMARY_NAME))
+            self.assertEqual(rec_a["report_sha256"], pack._sha256_file(root_a / pack.CANONICAL_REPORT_NAME))
+
+            # Part (b): Complete 23/23 -> delete s202 engine SHA -> simulate hard kill (SystemExit(67)) right AFTER 1st quarantine move!
+            out_b = tp / "out_kill"
+            calls_b: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_b)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_b), "--nw-cache-dir", str(nw_ok), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            mp_b = out_b / "nw_cache" / pack.NW_MANIFEST_NAME
+            mo_b = json.loads(mp_b.read_text(encoding="utf-8"))
+            del mo_b["seeds"]["s202"]["lammps_bin_sha256"]
+            mp_b.write_text(json.dumps(mo_b, indent=2) + "\n", encoding="utf-8")
+
+            orig_q = pack._quarantine_dir
+            q_moves = {"n": 0}
+
+            def _kill_after_first_quarantine(src_dir: Path, out_dir: Path, tag: str, reason: str) -> Path:
+                dst = orig_q(src_dir, out_dir, tag, reason)
+                q_moves["n"] += 1
+                raise SystemExit(67)
+
+            with mock.patch.object(pack, "_quarantine_dir", side_effect=_kill_after_first_quarantine):
+                with self.assertRaises(SystemExit) as cm_exit:
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_b), "--nw-cache-dir", str(out_b / "nw_cache"), "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(cm_exit.exception.code, 67)
+            self.assertEqual(q_moves["n"], 1)
+
+            tar_b = tp / "ret_b.tar.gz"
+            with tarfile.open(tar_b, "w:gz") as tf:
+                tf.add(out_b, arcname=out_b.name)
+            ext_b = tp / "ext_b"
+            with tarfile.open(tar_b, "r:gz") as tf:
+                tf.extractall(ext_b)
+            root_b = ext_b / out_b.name
+            # Exactly 22 active arm dirs remain on disk, ZERO stale COMPLETE at top level, top-level says IN_PROGRESS_INCOMPLETE 18/23 + null!
+            self.assertEqual(len(list((root_b / "arms").glob("*/receipt.json"))), 22)
+            self.assertEqual(list(root_b.glob("wad_followup_subset_*")), [])
+            sum_b = json.loads((root_b / pack.CANONICAL_SUMMARY_NAME).read_text(encoding="utf-8"))
+            rec_b = json.loads((root_b / pack.CANONICAL_RECEIPT_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(sum_b["status"], "IN_PROGRESS_INCOMPLETE")
+            self.assertEqual(rec_b["status"], "IN_PROGRESS_INCOMPLETE")
+            self.assertEqual(sum_b["n_verified_arms"], 18)
+            self.assertEqual(rec_b["n_verified_arms"], 18)
+            self.assertIsNone(sum_b["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(sum_b["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+            self.assertEqual(rec_b["summary_sha256"], pack._sha256_file(root_b / pack.CANONICAL_SUMMARY_NAME))
+            self.assertEqual(rec_b["report_sha256"], pack._sha256_file(root_b / pack.CANONICAL_REPORT_NAME))
+            # Offline analyze-only on extracted tar agrees 18/23 + null!
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(root_b)]), 0)
+            off_b = json.loads((root_b / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off_b["n_verified_arms"], 18)
+            self.assertIsNone(off_b["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+    def test_29_r4_02_half_ulp_rigid_translation_and_boundary_free_periodic_dup_rejected(self) -> None:
+        """R4-02 (R5 closure): half-ULP rigid shifts (0.370000004/5/6, 0.81), arbitrary shifts, and boundary-engineered sibling copies MUST be rejected in fresh intake, resume, and offline; 3 distinct seeds pass."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r402_r5_") as td:
+            tp = Path(td)
+            s101_raw = (pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_text(encoding="utf-8")
+            s202_init = pack.s6.build_nonwoven_initial_cnf(seed=202)
+            s303_init = pack.s6.build_nonwoven_initial_cnf(seed=303)
+
+            # 1) Exact Codex R5 counterexample + neighbors + arbitrary non-dyadic translation MUST ALL match canonical s101 geom SHA & max_periodic_rel_coord_diff_um < 1e-12!
+            s101_obj = json.loads(s101_raw)
+            for dx, dy in (
+                (0.370000004, 0.81),
+                (0.370000005, 0.81),
+                (0.370000006, 0.81),
+                (1.234567891, 0.987654321),
+            ):
+                shifted = json.loads(s101_raw)
+                shifted["angles_deg"] = list(s202_init["angles_deg"])
+                for a in shifted["atoms"]:
+                    a[2] = (float(a[2]) + dx) % float(shifted["Lx"])
+                    a[3] = (float(a[3]) + dy) % float(shifted["Ly"])
+                self.assertEqual(pack.compute_settled_nw_geometry_sha256(shifted), pack.CANONICAL_NW_S101_GEOM_SHA256)
+                self.assertLess(pack.max_periodic_rel_coord_diff_um(shifted, s101_obj), 1e-12)
+
+            # 2) Full end-to-end fresh intake, resume, and offline check on exact Codex R5 (0.370000005, 0.81) shift!
+            half_ulp = json.loads(s101_raw)
+            half_ulp["angles_deg"] = list(s202_init["angles_deg"])
+            for a in half_ulp["atoms"]:
+                a[2] = (float(a[2]) + 0.370000005) % float(half_ulp["Lx"])
+                a[3] = (float(a[3]) + 0.81) % float(half_ulp["Ly"])
+
+            nw_half = tp / "nw_half"
+            _write_fake_nw_caches(nw_half, lmp_bin_sha=MOCK_SHA_A)
+            p_s202 = nw_half / "_settled_nonwoven_cnf_s202.json"
+            p_s202.write_text(json.dumps(half_ulp) + "\n", encoding="utf-8")
+            m_half = json.loads((nw_half / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            m_half["seeds"]["s202"]["settled_file_sha256"] = pack._sha256_file(p_s202)
+            m_half["seeds"]["s202"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(half_ulp)
+            (nw_half / pack.NW_MANIFEST_NAME).write_text(json.dumps(m_half, indent=2) + "\n", encoding="utf-8")
+
+            calls_new: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_new)):
+                rc_new = pack.main(["--mode", "run-all", "--out-dir", str(tp / "out_new"), "--nw-cache-dir", str(nw_half), "--tracks", pack.TRACK_7C, "--workers", "2", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc_new, 1)
+            self.assertEqual(len(calls_new), 0)
+
+            # Build valid 7C 12/12 with 3 distinct seeds first, then tamper published s202 with half_ulp -> offline & resume MUST reject s202 & null 3-seed envelope!
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+            out_ok = tp / "out_ok"
+            calls_ok: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_ok)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_ok), "--nw-cache-dir", str(nw_ok), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_ok), "--tracks", pack.TRACK_7C]), 0)
+            off_good = json.loads((out_ok / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off_good["n_verified_arms"], 12)
+            self.assertIsNotNone(off_good["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+            # Swap s202 in published out_ok/nw_cache to half_ulp and update s202 arm receipts to match -> offline MUST null s202 & 3-seed bracket!
+            out_s202 = out_ok / "nw_cache" / "_settled_nonwoven_cnf_s202.json"
+            out_s202.write_text(json.dumps(half_ulp) + "\n", encoding="utf-8")
+            fsha_h = pack._sha256_file(out_s202)
+            gsha_h = pack.compute_settled_nw_geometry_sha256(half_ulp)
+            mo_ok = json.loads((out_ok / "nw_cache" / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            mo_ok["seeds"]["s202"]["settled_file_sha256"] = fsha_h
+            mo_ok["seeds"]["s202"]["settled_geom_sha256"] = gsha_h
+            (out_ok / "nw_cache" / pack.NW_MANIFEST_NAME).write_text(json.dumps(mo_ok, indent=2) + "\n", encoding="utf-8")
+            for pf in (20, 25, 30, 35):
+                rp = out_ok / "arms" / f"S7C_plam{pf}_B_s202_p95" / "receipt.json"
+                ro = json.loads(rp.read_text(encoding="utf-8"))
+                ro["nw_settled_sha256"] = fsha_h
+                ro["nw_settled_geom_sha256"] = gsha_h
+                rp.write_text(json.dumps(ro, indent=2) + "\n", encoding="utf-8")
+
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_ok), "--tracks", pack.TRACK_7C]), 0)
+            off_tainted = json.loads((out_ok / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off_tainted["n_verified_arms"], 0)
+            self.assertIsNone(off_tainted["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(off_tainted["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+            # 3) Adversarial sibling s202->s303 copy sitting ON a 0.5e-6 rounding boundary + tiny 2e-7 um jitter (breaks ANY quantized hash!) -> Layer 2 boundary-free continuous check STILL rejects!
+            nw_sib = tp / "nw_sib"
+            _write_fake_nw_caches(nw_sib, lmp_bin_sha=MOCK_SHA_A)
+            s202_sib = json.loads((nw_sib / "_settled_nonwoven_cnf_s202.json").read_text(encoding="utf-8"))
+            s303_adv = json.loads(json.dumps(s202_sib))
+            s303_adv["angles_deg"] = list(s303_init["angles_deg"])
+            for a in s303_adv["atoms"]:
+                a[2] = (float(a[2]) + 0.370000005) % float(s303_adv["Lx"])
+                a[3] = (float(a[3]) + 0.81) % float(s303_adv["Ly"])
+            # Nudge atom 2 by +6e-7 um so even 1e-6 quantized hash differs, while physical geometry is identical within 0.6 pm (< 1e-4 um)!
+            s303_adv["atoms"][1][2] = (float(s303_adv["atoms"][1][2]) + 6.0e-7) % float(s303_adv["Lx"])
+            self.assertNotEqual(pack.compute_settled_nw_geometry_sha256(s202_sib), pack.compute_settled_nw_geometry_sha256(s303_adv))
+            p_s303 = nw_sib / "_settled_nonwoven_cnf_s303.json"
+            p_s303.write_text(json.dumps(s303_adv) + "\n", encoding="utf-8")
+            m_sib = json.loads((nw_sib / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            m_sib["seeds"]["s303"]["settled_file_sha256"] = pack._sha256_file(p_s303)
+            m_sib["seeds"]["s303"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(s303_adv)
+            (nw_sib / pack.NW_MANIFEST_NAME).write_text(json.dumps(m_sib, indent=2) + "\n", encoding="utf-8")
+            _, _, _, ok_sib, rsn_sib = pack.validate_nw_cache_entry(nw_sib, 303, expected_lammps_bin_sha256=MOCK_SHA_A)
+            self.assertFalse(ok_sib)
+            self.assertIn("periodic_geom_collision", rsn_sib)
+
 
 if __name__ == "__main__":
     unittest.main()

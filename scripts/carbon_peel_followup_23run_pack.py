@@ -33,7 +33,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
 import hashlib
 import json
 import math
@@ -71,7 +71,7 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v5"
+PACK_VERSION = "wad_followup_23run_v6"
 MOCK_SKIP_QUALIFY_SHA256 = "0" * 64
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
@@ -110,8 +110,11 @@ CONDITIONS_6C = ("pouch_1x", "mold_1x", "mold_2x", "mold_4x")
 
 EXPECTED_RADII_STANDARD = {1: 0.125, 2: 0.070, 3: 0.030}
 CANONICAL_NW_S101_SHA256 = "0a1bb939dc0a3850cad38ff9fd4428ba2b6acbd9eb7a1ab8e4514ceb70253693"
-CANONICAL_NW_S101_GEOM_SHA256 = "3e2b49ddbca679af646666a84923954fe72d1afe5bdd2ea90b518b423f754bd2"
+CANONICAL_NW_S101_GEOM_SHA256 = "f95c472f2ede36697298ca930fcbf545cd39a6fd7de64938d54802cd5ddc403d"
+NW_GEOM_QUANT_UM = Decimal("0.000001")
+NW_PERIODIC_DUP_TOL_UM = 1.0e-4
 DEFAULT_NW_S101_REL = Path("docs/reviews/dft_carbon_peel_stage6_bonus_20261201/_settled_nonwoven_cnf_s101.json")
+_CANONICAL_S101_NW_CACHE: dict[str, Any] | None = None
 
 
 def _is_valid_full_sha256(val: Any) -> bool:
@@ -2800,7 +2803,7 @@ def _quarantine_dir(src_dir: Path, out_dir: Path, tag: str, reason: str) -> Path
     q_root = out_dir / "_preserved_incomplete"
     q_root.mkdir(parents=True, exist_ok=True)
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    safe_r = re.sub(r"[^A-Za-z0-9_.-]+", "_", reason)[:48]
+    safe_r = re.sub(r"[^A-Za-z0-9_.-]+", "_", reason)[:24]
     dst = q_root / f"{tag}_{ts}_{uuid.uuid4().hex[:6]}_{safe_r}"
     _move_path_safe(src_dir, dst)
     return dst
@@ -3152,40 +3155,125 @@ def _dec_mod_nonneg(val: Decimal, box_len: Decimal) -> Decimal:
     return ((val % box_len) + box_len) % box_len
 
 
+def _min_image_diff(a: float, b: float, box_len: float) -> float:
+    """Minimum-image unsigned periodic distance on [0, box_len) (R4-02)."""
+    d = (a - b) % box_len
+    if d > 0.5 * box_len:
+        d -= box_len
+    return abs(d)
+
+
+def max_periodic_rel_coord_diff_um(nw_a: dict[str, Any], nw_b: dict[str, Any]) -> float:
+    """Boundary-free continuous periodic equivalence distance between two settled nonwoven CNFs (R4-02).
+
+    Returns math.inf if box dimensions, atom IDs/types/mols, bonds, or bot_grip_ids differ.
+    Otherwise anchors lateral (x, y) to the smallest-ID atom in each structure and returns the
+    maximum over all atoms of (min_image_dx, min_image_dy, |dz|) in um.
+    """
+    try:
+        lx_a, ly_a = float(nw_a["Lx"]), float(nw_a["Ly"])
+        lx_b, ly_b = float(nw_b["Lx"]), float(nw_b["Ly"])
+    except Exception:
+        return math.inf
+    if not (math.isfinite(lx_a) and math.isfinite(ly_a) and math.isfinite(lx_b) and math.isfinite(ly_b)):
+        return math.inf
+    if lx_a <= 0.0 or ly_a <= 0.0 or abs(lx_a - lx_b) > 1e-12 or abs(ly_a - ly_b) > 1e-12:
+        return math.inf
+
+    atoms_a = sorted(nw_a.get("atoms", []), key=lambda a: int(a[0]))
+    atoms_b = sorted(nw_b.get("atoms", []), key=lambda a: int(a[0]))
+    if len(atoms_a) != len(atoms_b) or not atoms_a:
+        return math.inf
+    if sorted(int(i) for i in nw_a.get("bot_grip_ids", [])) != sorted(int(i) for i in nw_b.get("bot_grip_ids", [])):
+        return math.inf
+    bonds_a = sorted([[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw_a.get("bonds", [])])
+    bonds_b = sorted([[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw_b.get("bonds", [])])
+    if bonds_a != bonds_b:
+        return math.inf
+
+    x0_a = float(atoms_a[0][2]) % lx_a
+    y0_a = float(atoms_a[0][3]) % ly_a
+    x0_b = float(atoms_b[0][2]) % lx_b
+    y0_b = float(atoms_b[0][3]) % ly_b
+    max_err = 0.0
+    for aa, ab in zip(atoms_a, atoms_b):
+        if int(aa[0]) != int(ab[0]) or int(aa[1]) != int(ab[1]) or int(aa[7]) != int(ab[7]):
+            return math.inf
+        dxa = (float(aa[2]) - x0_a) % lx_a
+        dya = (float(aa[3]) - y0_a) % ly_a
+        dxb = (float(ab[2]) - x0_b) % lx_b
+        dyb = (float(ab[3]) - y0_b) % ly_b
+        err = max(
+            _min_image_diff(dxa, dxb, lx_a),
+            _min_image_diff(dya, dyb, ly_a),
+            abs(float(aa[4]) - float(ab[4])),
+        )
+        if err > max_err:
+            max_err = err
+    return max_err
+
+
+def _get_canonical_s101_nw() -> dict[str, Any] | None:
+    """Load and SHA-verify the canonical s101 settled nonwoven CNF once for boundary-free periodic comparison (R4-02)."""
+    global _CANONICAL_S101_NW_CACHE
+    if _CANONICAL_S101_NW_CACHE is not None:
+        return _CANONICAL_S101_NW_CACHE
+    p = REPO_ROOT / DEFAULT_NW_S101_REL
+    if not p.is_file():
+        return None
+    raw = p.read_bytes()
+    if _sha256_bytes(raw) != CANONICAL_NW_S101_SHA256:
+        raise RuntimeError("Canonical s101 settled nonwoven reference file SHA-256 mismatch")
+    _CANONICAL_S101_NW_CACHE = json.loads(raw.decode("utf-8"))
+    return _CANONICAL_S101_NW_CACHE
+
+
 def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
     """Canonical periodic engine-input geometry fingerprint of settled nonwoven CNF (R2-D/R3-01/R4-02).
 
-    Excludes species material properties (diam, rho), formats coordinates at exact LAMMPS bed.data
-    precision (:.8f), wraps x/y into the primary periodic cell [0, Lx) x [0, Ly) in exact Decimal,
-    and anchors lateral (x, y) relative to the smallest-ID atom so any periodic image shift
-    (x + k*Lx, y + m*Ly) or uniform lateral periodic translation maps to the exact same fingerprint.
+    Excludes species material properties (diam, rho), anchors lateral (x, y) relative to the
+    smallest-ID atom and folds into [0, Lx) x [0, Ly) in full-precision Decimal BEFORE rounding,
+    then quantizes relative (dx, dy, z) to 1e-6 um (ROUND_HALF_EVEN, wrapping >= L_q to 0) so
+    any periodic image shift or arbitrary rigid lateral translation (including half-ULP shifts at
+    the 1e-8 um bed.data digit) maps to the exact same fingerprint.
     """
-    lx_d = Decimal(f"{float(nw['Lx']):.8f}")
-    ly_d = Decimal(f"{float(nw['Ly']):.8f}")
+    lx_d = Decimal(str(float(nw["Lx"])))
+    ly_d = Decimal(str(float(nw["Ly"])))
+    lx_q = lx_d.quantize(NW_GEOM_QUANT_UM, rounding=ROUND_HALF_EVEN)
+    ly_q = ly_d.quantize(NW_GEOM_QUANT_UM, rounding=ROUND_HALF_EVEN)
+    zero_q = Decimal("0.000000")
     atoms_sorted = sorted(nw["atoms"], key=lambda a: int(a[0]))
     if atoms_sorted:
-        x0 = _dec_mod_nonneg(Decimal(f"{float(atoms_sorted[0][2]):.8f}"), lx_d)
-        y0 = _dec_mod_nonneg(Decimal(f"{float(atoms_sorted[0][3]):.8f}"), ly_d)
+        x0 = _dec_mod_nonneg(Decimal(str(float(atoms_sorted[0][2]))), lx_d)
+        y0 = _dec_mod_nonneg(Decimal(str(float(atoms_sorted[0][3]))), ly_d)
     else:
         x0 = Decimal("0")
         y0 = Decimal("0")
     norm_atoms = []
     for a in atoms_sorted:
-        xw = _dec_mod_nonneg(Decimal(f"{float(a[2]):.8f}") - x0, lx_d)
-        yw = _dec_mod_nonneg(Decimal(f"{float(a[3]):.8f}") - y0, ly_d)
+        xw_raw = _dec_mod_nonneg(Decimal(str(float(a[2]))) - x0, lx_d)
+        yw_raw = _dec_mod_nonneg(Decimal(str(float(a[3]))) - y0, ly_d)
+        z_raw = Decimal(str(float(a[4])))
+        xw_q = xw_raw.quantize(NW_GEOM_QUANT_UM, rounding=ROUND_HALF_EVEN)
+        if xw_q >= lx_q:
+            xw_q = zero_q
+        yw_q = yw_raw.quantize(NW_GEOM_QUANT_UM, rounding=ROUND_HALF_EVEN)
+        if yw_q >= ly_q:
+            yw_q = zero_q
+        z_q = z_raw.quantize(NW_GEOM_QUANT_UM, rounding=ROUND_HALF_EVEN)
         norm_atoms.append(
             [
                 int(a[0]),
                 int(a[1]),
                 int(a[7]),
-                f"{xw:.8f}",
-                f"{yw:.8f}",
-                f"{float(a[4]):.8f}",
+                f"{xw_q:.6f}",
+                f"{yw_q:.6f}",
+                f"{z_q:.6f}",
             ]
         )
     payload = {
-        "Lx": f"{lx_d:.8f}",
-        "Ly": f"{ly_d:.8f}",
+        "Lx": f"{lx_q:.6f}",
+        "Ly": f"{ly_q:.6f}",
         "atoms": norm_atoms,
         "bonds": sorted(
             [[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw["bonds"]]
@@ -3257,6 +3345,14 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
         )
     if seed != 101 and geom_sha == CANONICAL_NW_S101_GEOM_SHA256:
         raise RuntimeError(f"s{seed} settled nonwoven geometry collides with canonical s101 geometry ({geom_sha[:16]})")
+    if seed != 101:
+        s101_ref = _get_canonical_s101_nw()
+        if s101_ref is not None:
+            diff_s101 = max_periodic_rel_coord_diff_um(nw, s101_ref)
+            if diff_s101 < NW_PERIODIC_DUP_TOL_UM:
+                raise RuntimeError(
+                    f"s{seed} settled nonwoven geometry periodically matches canonical s101 within {diff_s101:.3e} um (R4-02)"
+                )
     return nw, sha, geom_sha
 
 
@@ -3270,7 +3366,7 @@ def validate_nw_cache_entry(
     if not fp.is_file():
         return None, None, None, False, f"missing_nw_cache_file:s{seed}"
     try:
-        _, file_sha, geom_sha = _load_and_validate_nw_json(fp, seed)
+        nw_cur, file_sha, geom_sha = _load_and_validate_nw_json(fp, seed)
     except Exception as exc:
         return None, None, None, False, f"invalid_nw_cache_json:s{seed}:{exc}"
 
@@ -3315,6 +3411,9 @@ def validate_nw_cache_entry(
                 other_g = compute_settled_nw_geometry_sha256(other_nw)
                 if other_g == geom_sha:
                     return None, None, None, False, f"nw_cache_disk_geom_collision:s{seed}_vs_s{other_sd}"
+                diff_sib = max_periodic_rel_coord_diff_um(nw_cur, other_nw)
+                if diff_sib < NW_PERIODIC_DUP_TOL_UM:
+                    return None, None, None, False, f"nw_cache_disk_periodic_geom_collision:s{seed}_vs_s{other_sd}:{diff_sib:.3e}"
         except Exception:
             pass
 
@@ -3584,10 +3683,17 @@ def prepare_settled_nonwoven_caches(
 
     default_s101 = REPO_ROOT / DEFAULT_NW_S101_REL
 
-    def _assert_unique_geom(sd_cur: int, g_sha: str) -> None:
+    def _assert_unique_geom(sd_cur: int, nw_cur: dict[str, Any], g_sha: str) -> None:
         for other_sd, other_g in geom_sha_map.items():
             if other_sd != sd_cur and other_g == g_sha:
                 raise RuntimeError(f"Cross-seed settled nonwoven geometry collision: s{sd_cur} == s{other_sd} ({g_sha[:16]})")
+        for other_sd, other_nw in settled_map.items():
+            if other_sd != sd_cur:
+                diff_p = max_periodic_rel_coord_diff_um(nw_cur, other_nw)
+                if diff_p < NW_PERIODIC_DUP_TOL_UM:
+                    raise RuntimeError(
+                        f"Cross-seed periodic settled nonwoven geometry collision: s{sd_cur} ~= s{other_sd} (max_diff={diff_p:.3e} um)"
+                    )
         for sk, sv in manifest.get("seeds", {}).items():
             if sk != f"s{sd_cur}" and isinstance(sv, dict) and sv.get("settled_geom_sha256") == g_sha:
                 raise RuntimeError(f"Cross-seed manifest settled geometry collision: s{sd_cur} == {sk} ({g_sha[:16]})")
@@ -3600,7 +3706,7 @@ def prepare_settled_nonwoven_caches(
         )
         if ok_ex and existing_sha is not None and existing_geom is not None:
             nw, sha, g_sha = _load_and_validate_nw_json(dst, sd)
-            _assert_unique_geom(sd, g_sha)
+            _assert_unique_geom(sd, nw, g_sha)
             settled_map[sd] = nw
             sha_map[sd] = sha
             geom_sha_map[sd] = g_sha
@@ -3616,7 +3722,7 @@ def prepare_settled_nonwoven_caches(
             for cand in ([nw_cache_dir / "_settled_nonwoven_cnf_s101.json"] if nw_cache_dir else []) + [default_s101]:
                 if cand.is_file():
                     nw, sha, g_sha = _load_and_validate_nw_json(cand, 101)
-                    _assert_unique_geom(101, g_sha)
+                    _assert_unique_geom(101, nw, g_sha)
                     tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
                     shutil.copy2(cand, tmp)
                     _replace_path_safe(tmp, dst)
@@ -3650,7 +3756,7 @@ def prepare_settled_nonwoven_caches(
                 raise RuntimeError(f"External nw_cache for s{sd} lammps_bin_sha256 mismatch (R3-02)")
             cand = nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json"
             nw, sha, g_sha = _load_and_validate_nw_json(cand, sd)
-            _assert_unique_geom(sd, g_sha)
+            _assert_unique_geom(sd, nw, g_sha)
             tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
             shutil.copy2(cand, tmp)
             _replace_path_safe(tmp, dst)
@@ -3695,7 +3801,7 @@ def prepare_settled_nonwoven_caches(
                 else:
                     if not _is_valid_full_sha256(lmp_bin_sha256):
                         raise RuntimeError(f"Cannot record live-settled s{sd} without valid 64-hex lammps_bin_sha256 (R3-02)")
-                    _assert_unique_geom(sd, g_sha)
+                    _assert_unique_geom(sd, nw, g_sha)
                     manifest["seeds"][f"s{sd}"] = {
                         "seed": sd,
                         "origin": "SETTLED_LIVE_WITH_QUALIFIED_LMP",
@@ -3965,36 +4071,66 @@ def _scan_existing_arms(
 
 def _retire_stale_published_outputs(
     out_dir: Path,
-    is_canonical: bool,
-    selected_tracks: tuple[str, ...],
     reason: str,
+    exclude_names: set[str] | None = None,
 ) -> list[str]:
-    """Move any prior top-level published summary/receipt/report out of canonical paths before mutating or aborting (R4-01)."""
+    """Move ALL prior top-level published outputs (canonical, offline, and ALL track-subset files) out of top-level before mutating, aborting, or publishing a new generation (R4-01)."""
+    excluded = exclude_names or set()
     targets: list[Path] = [
         out_dir / CANONICAL_SUMMARY_NAME,
         out_dir / CANONICAL_RECEIPT_NAME,
         out_dir / CANONICAL_REPORT_NAME,
         out_dir / OFFLINE_ANALYSIS_NAME,
     ]
-    if not is_canonical:
-        tag = "_".join(t.lower() for t in selected_tracks)
-        targets += [
-            out_dir / f"wad_followup_subset_{tag}_summary.json",
-            out_dir / f"wad_followup_subset_{tag}_receipt.json",
-            out_dir / f"wad_followup_subset_{tag}_report.md",
-        ]
+    if out_dir.is_dir():
+        for fp in sorted(out_dir.glob("wad_followup_subset_*"), key=lambda x: x.name):
+            if fp.is_file():
+                targets.append(fp)
     moved: list[str] = []
+    seen: set[str] = set()
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     sup_dir = out_dir / "_superseded_published"
+    safe_r = re.sub(r"[^A-Za-z0-9_.-]+", "_", reason)[:24]
     for fp in targets:
+        if fp.name in seen or fp.name in excluded:
+            continue
+        seen.add(fp.name)
         if fp.is_file():
             sup_dir.mkdir(parents=True, exist_ok=True)
-            dst = sup_dir / f"{ts}_{reason}_{fp.name}"
+            dst = sup_dir / f"{ts}_{safe_r}_{fp.name}"
             if dst.exists():
-                dst = sup_dir / f"{ts}_{reason}_{uuid.uuid4().hex[:6]}_{fp.name}"
+                dst = sup_dir / f"{ts}_{safe_r}_{uuid.uuid4().hex[:6]}_{fp.name}"
             _move_path_safe(fp, dst)
             moved.append(fp.name)
     return moved
+
+
+def _execute_quarantine_and_staging_cleanup(
+    out_dir: Path,
+    unverified_pre: dict[str, dict[str, Any]],
+) -> None:
+    """Move stale .staging dirs and unverified/prior-engine arm dirs AFTER top-level published outputs are already invalidated (R4-01)."""
+    staging_root = out_dir / ".staging"
+    if staging_root.is_dir():
+        for child in sorted(staging_root.iterdir(), key=lambda x: x.name):
+            if child.is_dir():
+                _quarantine_dir(child, out_dir, child.name, "stale_staging")
+    arms_root = out_dir / "arms"
+    for cid in sorted(unverified_pre.keys()):
+        arm_dir = arms_root / cid
+        if not arm_dir.is_dir():
+            continue
+        diag = unverified_pre[cid]
+        reasons = diag.get("reasons", [])
+        if "lammps_bin_sha256_mismatch" in reasons:
+            _preserve_prior_engine_dir(
+                arm_dir,
+                out_dir,
+                str(diag.get("prior_lammps_bin_sha256") or "prior"),
+                cid,
+            )
+        else:
+            _quarantine_dir(arm_dir, out_dir, cid, f"corrupt_on_resume_{reasons[0] if reasons else 'bad'}")
 
 
 def _publish_run_outputs(
@@ -4118,22 +4254,46 @@ def run_all_mode(args: argparse.Namespace) -> int:
                     )
                 active_lmp_sha = str(lmp_qual["lammps_bin_sha256"])
 
-                # 2) Verify & reuse existing arms ONLY if spec, nw_cache manifest, AND active lammps_bin_sha256 match!
+                # 2a) Read-only scan FIRST (zero disk mutations before stale COMPLETE outputs are retired — R4-01!)
                 verified_by_id, unverified_pre = _scan_existing_arms(
                     out_dir,
                     specs,
                     spec_sha_by_id,
-                    quarantine_bad=True,
+                    quarantine_bad=False,
                     expected_lammps_bin_sha256=active_lmp_sha,
                 )
                 for cid in sorted(verified_by_id.keys()):
                     print(f"[REUSE-VERIFIED] {cid}", flush=True)
 
+                staging_root = out_dir / ".staging"
+                has_stale_staging = staging_root.is_dir() and any(c.is_dir() for c in staging_root.iterdir())
                 pending = [sp for sp in specs if sp["case_id"] not in verified_by_id]
 
-                # R4-01: retire any stale prior COMPLETE summary/receipt/report BEFORE preparing caches or executing pending arms!
-                if pending or unverified_pre:
-                    _retire_stale_published_outputs(out_dir, is_canonical, selected_tracks, "resume_dirty")
+                # 2b) BEFORE moving/quarantining ANY arm or staging dir, retire ALL prior top-level published outputs
+                # (canonical + offline + ALL subset files) and atomically publish IN_PROGRESS_INCOMPLETE so even a
+                # mid-quarantine kill can NEVER leave a stale COMPLETE 23/23 or subset COMPLETE 12/12 in a return tar!
+                if pending or unverified_pre or has_stale_staging:
+                    _retire_stale_published_outputs(out_dir, "pre_mutation_invalidate")
+                    _publish_run_outputs(
+                        out_dir,
+                        is_canonical,
+                        selected_tracks,
+                        specs,
+                        code_hashes,
+                        lmp_qual,
+                        args,
+                        t0,
+                        verified_by_id,
+                        unverified_pre,
+                        "IN_PROGRESS_INCOMPLETE",
+                        time_limited_ids,
+                        error_map,
+                        abort_error=None,
+                    )
+
+                # 2c) Execute quarantine / prior-engine preservation moves AFTER stale generations are retired!
+                if unverified_pre or has_stale_staging:
+                    _execute_quarantine_and_staging_cleanup(out_dir, unverified_pre)
 
                 # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08, R2-D)
                 needed_nw_seeds = sorted({int(sp["seed"]) for sp in pending if sp["track_id"] in (TRACK_7C, TRACK_8B1)})
@@ -4197,8 +4357,8 @@ def run_all_mode(args: argparse.Namespace) -> int:
                                 error_map[cid] = msg
                                 print(f"[ERROR] {cid}: {msg}", file=sys.stderr, flush=True)
             except Exception as exc:
-                # R4-01 fail-closed abort: retire any stale COMPLETE files and publish current disk truth as FAILED_ABORTED!
-                _retire_stale_published_outputs(out_dir, is_canonical, selected_tracks, "aborted_resume")
+                # R4-01 fail-closed abort: retire ALL stale canonical/subset/offline files and publish current disk truth as FAILED_ABORTED!
+                _retire_stale_published_outputs(out_dir, "aborted_resume")
                 cur_verified, cur_unverified = _scan_existing_arms(
                     out_dir,
                     specs,
@@ -4247,6 +4407,18 @@ def run_all_mode(args: argparse.Namespace) -> int:
             else:
                 status = "FAILED_INCOMPLETE"
                 rc_exit = 1
+
+            # Retire any foreign top-level published outputs (e.g., stale partial-track subset files when publishing canonical) so no two generations ever coexist at top level (R4-01)!
+            if is_canonical:
+                keep_names = {CANONICAL_SUMMARY_NAME, CANONICAL_RECEIPT_NAME, CANONICAL_REPORT_NAME}
+            else:
+                tag_keep = "_".join(t.lower() for t in selected_tracks)
+                keep_names = {
+                    f"wad_followup_subset_{tag_keep}_summary.json",
+                    f"wad_followup_subset_{tag_keep}_receipt.json",
+                    f"wad_followup_subset_{tag_keep}_report.md",
+                }
+            _retire_stale_published_outputs(out_dir, "pre_publish_cleanup", exclude_names=keep_names)
 
             sum_path = _publish_run_outputs(
                 out_dir,
