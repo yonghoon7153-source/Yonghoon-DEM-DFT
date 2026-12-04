@@ -33,7 +33,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
 import math
@@ -71,16 +71,19 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v2"
+PACK_VERSION = "wad_followup_23run_v3"
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
 EXPECTED_ATOM_COUNTS_6C = {"n_total": 3063, "n_cnf": 120, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
 PEEL_DT_US = 5.0e-6
 PEEL_PRINT_EVERY = 200
 PEEL_CHUNK_STEPS = 20000
+PEEL_EARLY_STOP_MIN_DISP_UM = 0.25
 SHEAR_DT_US = 5.0e-6
 SHEAR_PRINT_EVERY = 200
 SHEAR_CHUNK_STEPS = 20000
+_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+_HEX16_RE = re.compile(r"^[0-9a-f]{16}$")
 SCOPE_LABELS: dict[str, Any] = {
     "label": "DEVELOPMENT_DATA_ONLY",
     "physics_result": False,
@@ -106,6 +109,7 @@ CONDITIONS_6C = ("pouch_1x", "mold_1x", "mold_2x", "mold_4x")
 
 EXPECTED_RADII_STANDARD = {1: 0.125, 2: 0.070, 3: 0.030}
 CANONICAL_NW_S101_SHA256 = "0a1bb939dc0a3850cad38ff9fd4428ba2b6acbd9eb7a1ab8e4514ceb70253693"
+CANONICAL_NW_S101_GEOM_SHA256 = "e05975b33758bd89fe36d0e48a6f55e1dd7463504c917ad8a9277d22c6613704"
 DEFAULT_NW_S101_REL = Path("docs/reviews/dft_carbon_peel_stage6_bonus_20261201/_settled_nonwoven_cnf_s101.json")
 
 LOCK_FILENAME = ".wad_followup_pack.lock"
@@ -187,6 +191,32 @@ def _canonical_json_bytes(obj: Any) -> bytes:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
 
 
+def _replace_path_safe(src: Path, dst: Path) -> None:
+    """Atomic replace with bounded retry for transient Windows PermissionError (WinError 5)."""
+    attempts = 10 if os.name == "nt" else 1
+    for i in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if i + 1 >= attempts:
+                raise
+            time.sleep(0.05)
+
+
+def _move_path_safe(src: Path, dst: Path) -> None:
+    """Move file/directory with bounded retry for transient Windows PermissionError (WinError 5)."""
+    attempts = 10 if os.name == "nt" else 1
+    for i in range(attempts):
+        try:
+            shutil.move(str(src), str(dst))
+            return
+        except PermissionError:
+            if i + 1 >= attempts:
+                raise
+            time.sleep(0.05)
+
+
 def _atomic_write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.parent / f".{path.name}.tmp.{os.getpid()}.{uuid.uuid4().hex[:8]}"
@@ -195,7 +225,7 @@ def _atomic_write_text(path: Path, text: str) -> None:
             f.write(text)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        _replace_path_safe(tmp, path)
     finally:
         if tmp.exists():
             try:
@@ -814,15 +844,44 @@ def parse_atoms_key_endpoints_strict(
     return {"step0": step0, "step1": step1, "a0": a0, "a1": a1}, True, "ok"
 
 
+def get_peel_stop_params(spec: dict[str, Any], A_app_um2: float = 4.0) -> dict[str, Any]:
+    """Return exact registered Mode-B peel velocity, cap, and LAMMPS early-stop parameters (R2-F)."""
+    v_pull = float(spec["velocity_mps"])
+    max_disp = float(spec["max_disp_um"])
+    max_chunks = int(math.ceil(max_disp / (v_pull * PEEL_CHUNK_STEPS * PEEL_DT_US)))
+    cap_steps = max_chunks * PEEL_CHUNK_STEPS
+    if spec["track_id"] == TRACK_7C:
+        p_form = float(spec["P_form_MPa"])
+        f_stop_nN = float(spec.get("f_stop_nN", 10.0 if p_form >= 50.0 else 5.0))
+        peak_thr_nN = float(spec.get("peak_thr_nN", 120.0 if p_form >= 50.0 else 40.0))
+    else:
+        area_scale = float(A_app_um2) / 4.0
+        branch = str(spec["pressure_branch"])
+        f_stop_nN = (10.0 if branch == "mold" else 5.0) * area_scale
+        peak_thr_nN = (150.0 if branch == "mold" else 50.0) * area_scale
+    return {
+        "velocity_mps": v_pull,
+        "max_disp_um": max_disp,
+        "f_stop_nN": f_stop_nN,
+        "peak_thr_nN": peak_thr_nN,
+        "cap_steps": cap_steps,
+    }
+
+
 def parse_pull_trace_strict(
     trace_path: Path,
+    peel_stop_params: dict[str, Any] | None = None,
     max_cap_steps: int | None = None,
-) -> tuple[list[dict[str, float]] | None, dict[str, int] | None, bool, str]:
-    """Strictly parse pull_trace.txt (W23-02): reject conflicting/non-chunk duplicates & verify step cadence."""
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None, bool, str]:
+    """Strictly parse pull_trace.txt (W23-02, R2-A, R2-F):
+    - Exact Decimal equality on chunk-boundary duplicates (ZERO epsilon slack; rejects both orders on any conflict).
+    - Step cadence (0, 200, ...), kinematic time_us & disp_grip_um verification on every row.
+    - Exact LAMMPS chunk-boundary early-stop state machine OR max_disp cap completion check.
+    """
     if not trace_path.is_file():
         return None, None, False, "missing_pull_trace"
-    rows: list[dict[str, float]] = []
-    seen_by_step: dict[int, dict[str, float]] = {}
+    rows: list[dict[str, Any]] = []
+    seen_dec_by_step: dict[int, dict[str, Decimal]] = {}
     step_counts: dict[int, int] = {}
     prev_st: int | None = None
     header: list[str] | None = None
@@ -830,6 +889,8 @@ def parse_pull_trace_strict(
     raw_data_rows = 0
     raw_exact_dups = 0
     raw_conflicting_dups = 0
+    v_pull_exp = float(peel_stop_params["velocity_mps"]) if peel_stop_params is not None else None
+    cap_steps = int(peel_stop_params["cap_steps"]) if peel_stop_params is not None else max_cap_steps
 
     for line_no, raw_ln in enumerate(trace_path.read_text(encoding="utf-8").splitlines(), start=1):
         s = raw_ln.strip()
@@ -849,19 +910,27 @@ def parse_pull_trace_strict(
             return None, None, False, f"malformed_row_cols:line_{line_no}"
         try:
             st = _parse_strict_int_tok(parts[0])
-            rec: dict[str, float] = {"step": float(st)}
+            rec: dict[str, Any] = {"step": float(st)}
+            rec_dec: dict[str, Decimal] = {}
             for col, tok in zip(header[1:], parts[1:]):
-                fv = float(tok)
+                dv = Decimal(tok)
+                if not dv.is_finite():
+                    return None, None, False, f"nonfinite_value:{col}:line_{line_no}"
+                fv = float(dv)
                 if not math.isfinite(fv):
                     return None, None, False, f"nonfinite_value:{col}:line_{line_no}"
                 rec[col] = fv
-        except ValueError:
+                rec_dec[col] = dv
+                if col == "F_top_nN":
+                    rec["F_top_nN_dec"] = dv
+                    rec["F_top_nN_raw_str"] = tok
+        except (ValueError, InvalidOperation):
             return None, None, False, f"non_numeric_row:line_{line_no}"
         if prev_st is not None and st < prev_st:
             return None, None, False, f"step_regression:line_{line_no}"
-        if st in seen_by_step:
-            prev_rec = seen_by_step[st]
-            # W23-02: duplicate rows permitted ONLY once at chunk boundaries AND ONLY when EVERY physical column agrees!
+        if st in seen_dec_by_step:
+            prev_dec = seen_dec_by_step[st]
+            # W23-02 & R2-A: duplicate rows permitted ONLY once at chunk boundaries AND ONLY with exact Decimal equality!
             if st % PEEL_CHUNK_STEPS != 0:
                 raw_conflicting_dups += 1
                 return None, None, False, f"non_chunk_boundary_duplicate_step:{st}:line_{line_no}"
@@ -869,14 +938,13 @@ def parse_pull_trace_strict(
                 raw_conflicting_dups += 1
                 return None, None, False, f"excessive_duplicate_step:{st}:line_{line_no}"
             for col in header[1:]:
-                v0, v1 = prev_rec[col], rec[col]
-                if abs(v0 - v1) > 1e-12 * max(1.0, abs(v0), abs(v1)):
+                if prev_dec[col] != rec_dec[col]:
                     raw_conflicting_dups += 1
                     return None, None, False, f"conflicting_duplicate_step:{st}:{col}:line_{line_no}"
             step_counts[st] = step_counts.get(st, 1) + 1
             raw_exact_dups += 1
             continue
-        seen_by_step[st] = rec
+        seen_dec_by_step[st] = rec_dec
         step_counts[st] = 1
         prev_st = st
         rows.append(rec)
@@ -885,22 +953,63 @@ def parse_pull_trace_strict(
         return None, None, False, "too_few_pull_trace_rows"
     if int(rows[0]["step"]) != 0:
         return None, None, False, f"pull_trace_first_step_nonzero:{int(rows[0]['step'])}"
+
+    chunk_rows: dict[int, tuple[float, float]] = {}
     for k, r in enumerate(rows):
-        if int(r["step"]) != k * PEEL_PRINT_EVERY:
-            return None, None, False, f"pull_trace_step_cadence_mismatch:idx_{k}_step_{int(r['step'])}"
+        st = int(r["step"])
+        if st != k * PEEL_PRINT_EVERY:
+            return None, None, False, f"pull_trace_step_cadence_mismatch:idx_{k}_step_{st}"
+        if abs(float(r["time_us"]) - st * PEEL_DT_US) > 1e-4:
+            return None, None, False, f"pull_trace_time_mismatch:step_{st}"
+        if v_pull_exp is not None:
+            exp_dg = v_pull_exp * st * PEEL_DT_US
+            if abs(float(r["disp_grip_um"]) - exp_dg) > 2e-4:
+                return None, None, False, f"pull_trace_disp_grip_kinematic_mismatch:step_{st}"
+        if st > 0 and st % PEEL_CHUNK_STEPS == 0:
+            chunk_rows[st] = (float(r["disp_grip_um"]), float(r["F_top_nN"]))
+
     last_step = int(rows[-1]["step"])
     if last_step <= 0 or last_step % PEEL_CHUNK_STEPS != 0:
         return None, None, False, f"pull_trace_end_step_not_chunk_boundary:{last_step}"
-    if max_cap_steps is not None and last_step > max_cap_steps:
-        return None, None, False, f"pull_trace_end_step_exceeds_cap:{last_step}>{max_cap_steps}"
+    if cap_steps is not None and last_step > cap_steps:
+        return None, None, False, f"pull_trace_end_step_exceeds_cap:{last_step}>{cap_steps}"
 
-    trace_stats = {
+    completion_mode = "UNCHECKED_LEGACY_CALL"
+    if peel_stop_params is not None:
+        f_stop = float(peel_stop_params["f_stop_nN"])
+        peak_thr = float(peel_stop_params["peak_thr_nN"])
+        assert cap_steps is not None
+        peak_seen = 0
+        zero_streak = 0
+        triggered_step: int | None = None
+        for cst in range(PEEL_CHUNK_STEPS, last_step + 1, PEEL_CHUNK_STEPS):
+            dg_c, ft_c = chunk_rows[cst]
+            if ft_c > peak_thr:
+                peak_seen = 1
+            if peak_seen == 1 and dg_c >= PEEL_EARLY_STOP_MIN_DISP_UM and abs(ft_c) < f_stop:
+                zero_streak += 1
+            else:
+                zero_streak = 0
+            if zero_streak >= 2:
+                triggered_step = cst
+                break
+        if last_step == cap_steps:
+            if triggered_step is not None and triggered_step < cap_steps:
+                return None, None, False, f"peel_continued_past_early_stop:{triggered_step}<{cap_steps}"
+            completion_mode = "EARLY_STOP_PREDICATE_MET" if triggered_step == cap_steps else "REACHED_MAX_DISP_CAP"
+        else:
+            if triggered_step != last_step:
+                return None, None, False, f"peel_premature_stop_without_predicate:last={last_step}_trig={triggered_step}"
+            completion_mode = "EARLY_STOP_PREDICATE_MET"
+
+    trace_stats: dict[str, Any] = {
         "raw_trace_rows": raw_data_rows,
         "raw_trace_exact_dup_steps": raw_exact_dups,
         "raw_trace_conflicting_dup_steps": raw_conflicting_dups,
         "dedup_trace_rows": len(rows),
         "first_step": int(rows[0]["step"]),
         "last_step": last_step,
+        "peel_completion_mode": completion_mode,
     }
     return rows, trace_stats, True, "ok"
 
@@ -914,9 +1023,10 @@ def recompute_peel_metrics_from_raw(
     A_app_um2: float,
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
     expected_atom_counts: dict[str, int],
+    peel_stop_params: dict[str, Any] | None = None,
     max_cap_steps: int | None = None,
 ) -> tuple[dict[str, Any] | None, bool, str]:
-    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files (W23-01/02/03)."""
+    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files (W23-01/02/03, R2-A/B/F)."""
     _ensure_standard_radii()
     curve_qc = s7b.audit_peel_curve_csv(peel_curve_path)
     if not curve_qc.get("exists"):
@@ -926,7 +1036,11 @@ def recompute_peel_metrics_from_raw(
     if curve_qc["dup_steps"] != 0 or curve_qc["non_monotonic_steps"] != 0 or curve_qc["nonfinite_count"] != 0:
         return None, False, f"peel_curve_qc_fail:{curve_qc}"
 
-    trace, trace_stats, ok_tr, rsn_tr = parse_pull_trace_strict(pull_trace_path, max_cap_steps=max_cap_steps)
+    trace, trace_stats, ok_tr, rsn_tr = parse_pull_trace_strict(
+        pull_trace_path,
+        peel_stop_params=peel_stop_params,
+        max_cap_steps=max_cap_steps,
+    )
     if not ok_tr or trace is None or trace_stats is None:
         return None, False, rsn_tr
     if len(trace) != curve_qc["n_rows"]:
@@ -953,14 +1067,17 @@ def recompute_peel_metrics_from_raw(
         if abs(float(r_csv["disp_band_um"]) - db_tr) > 2e-6:
             return None, False, "csv_trace_disp_band_mismatch"
 
+    forces_top_dec = [r["F_top_nN_dec"] for r in trace]
     forces_top = [float(r["F_top_nN"]) for r in trace]
     sigmas = [ft / (A_app_um2 * 1000.0) for ft in forces_top]
     sigmas_bot = [float(r["F_bot_nN"]) / (A_app_um2 * 1000.0) for r in trace]
     dbands = [0.0 if abs(float(r["disp_band_um"])) < 1e-12 else float(r["disp_band_um"]) for r in trace]
     dgrips = [0.0 if abs(float(r["disp_grip_um"])) < 1e-12 else float(r["disp_grip_um"]) for r in trace]
 
-    idx_max = max(range(len(forces_top)), key=lambda k: forces_top[k])
-    F_top_max_nN_exact = forces_top[idx_max]
+    idx_max = max(range(len(forces_top_dec)), key=lambda k: forces_top_dec[k])
+    F_top_max_nN_dec = forces_top_dec[idx_max]
+    F_top_max_nN_raw_str = str(F_top_max_nN_dec)
+    F_top_max_nN_exact = float(F_top_max_nN_dec)
     sigma_max = F_top_max_nN_exact / (A_app_um2 * 1000.0)
     lo_p, hi_p = max(0, idx_max - 2), min(len(sigmas), idx_max + 3)
     ft_pk = sum(sigmas[lo_p:hi_p]) / (hi_p - lo_p)
@@ -1050,8 +1167,11 @@ def recompute_peel_metrics_from_raw(
             "csv_dup_steps": curve_qc["dup_steps"],
             "curve_qc": curve_qc,
             "A_app_um2_exact": float(A_app_um2),
+            "F_top_max_nN_raw_str": F_top_max_nN_raw_str,
             "F_top_max_nN_exact": float(F_top_max_nN_exact),
             "sigma_max_MPa_exact": float(sigma_max),
+            "peel_completion_mode": trace_stats["peel_completion_mode"],
+            "peel_last_step": trace_stats["last_step"],
             "sigma_max_MPa": round(sigma_max, 5),
             "end_sigma_MPa": round(end_sigma, 5),
             "closing_stress_pct": closing_stress_pct,
@@ -1133,6 +1253,8 @@ def verify_8b1_shear_trace_strict(
             return None, False, f"shear_time_mismatch:step_{st}"
         if abs(ux - vx_expected * st * SHEAR_DT_US) > 2e-4:
             return None, False, f"shear_ux_kinematic_mismatch:step_{st}"
+        if mode_tag == "mix45" and abs(uz - vx_expected * st * SHEAR_DT_US) > 2e-4:
+            return None, False, f"shear_mix45_uz_kinematic_mismatch:step_{st}"
         row_t = (st, t_us, ux, uz, fx_t, fz_t)
         if first_row is None:
             first_row = row_t
@@ -1400,6 +1522,7 @@ def verify_arm_bundle(
     nw_cache_error: str | None = None,
     expected_lammps_bin_sha256: str | None = None,
     nw_lammps_bin_sha256: str | None = None,
+    expected_nw_geom_sha256: str | None = None,
 ) -> tuple[bool, list[str], dict[str, Any] | None, dict[str, Any]]:
     """Fail-closed full verification of one archived arm directory against raw files on disk."""
     _ensure_standard_radii()
@@ -1470,7 +1593,7 @@ def verify_arm_bundle(
         if not _float_close(receipt.get("max_disp_um"), float(spec["max_disp_um"]), 1e-9):
             reasons.append("max_disp_um_mismatch")
 
-    # W23-05: mandatory settled nonwoven cache binding for TRACK_7C & TRACK_8B1 (never skipped if missing!)
+    # W23-05 & R2-D: mandatory settled nonwoven cache file + canonical geometry binding for TRACK_7C & TRACK_8B1
     if track_id in (TRACK_7C, TRACK_8B1):
         if nw_cache_error is not None:
             reasons.append(f"nw_cache_invalid:{nw_cache_error}")
@@ -1478,10 +1601,20 @@ def verify_arm_bundle(
             reasons.append(f"missing_nw_cache:s{int(spec['seed'])}")
         elif receipt.get("nw_settled_sha256") != expected_nw_sha256:
             reasons.append("nw_settled_sha256_mismatch")
-        if int(spec["seed"]) == 101 and receipt.get("nw_settled_sha256") != CANONICAL_NW_S101_SHA256:
-            reasons.append("s101_nw_settled_sha256_not_canonical")
-        if int(spec["seed"]) != 101 and receipt.get("nw_settled_sha256") == CANONICAL_NW_S101_SHA256:
-            reasons.append("non_s101_nw_settled_sha256_collides_with_s101")
+        if expected_nw_geom_sha256 is not None and receipt.get("nw_settled_geom_sha256") != expected_nw_geom_sha256:
+            reasons.append("nw_settled_geom_sha256_mismatch")
+        if int(spec["seed"]) == 101:
+            if receipt.get("nw_settled_sha256") != CANONICAL_NW_S101_SHA256:
+                reasons.append("s101_nw_settled_sha256_not_canonical")
+            if receipt.get("nw_settled_geom_sha256") != CANONICAL_NW_S101_GEOM_SHA256:
+                reasons.append("s101_nw_settled_geom_sha256_not_canonical")
+        else:
+            if receipt.get("nw_settled_sha256") == CANONICAL_NW_S101_SHA256:
+                reasons.append("non_s101_nw_settled_sha256_collides_with_s101")
+            if receipt.get("nw_settled_geom_sha256") == CANONICAL_NW_S101_GEOM_SHA256:
+                reasons.append("non_s101_nw_settled_geom_sha256_collides_with_s101")
+            if not isinstance(receipt.get("nw_settled_geom_sha256"), str) or not _HEX64_RE.match(str(receipt.get("nw_settled_geom_sha256"))):
+                reasons.append("missing_or_invalid_nw_settled_geom_sha256")
         if (
             int(spec["seed"]) != 101
             and nw_lammps_bin_sha256
@@ -1604,8 +1737,7 @@ def verify_arm_bundle(
                     if not _float_close(receipt.get(gk), grip_info.get(gk), 1e-5):
                         reasons.append(f"grip_field_mismatch:{gk}")
 
-        max_chunks = int(math.ceil(float(spec["max_disp_um"]) / (float(spec["velocity_mps"]) * PEEL_CHUNK_STEPS * PEEL_DT_US)))
-        max_cap_steps = max_chunks * PEEL_CHUNK_STEPS
+        peel_params = get_peel_stop_params(spec, A_app_um2=A_app_um2)
         recomp, ok_r, rsn_r = recompute_peel_metrics_from_raw(
             arm_dir / f"pull_trace_{cid}.txt",
             arm_dir / f"peel_curve_{cid}.csv",
@@ -1615,7 +1747,7 @@ def verify_arm_bundle(
             A_app_um2,
             ptbl,
             expected_atom_counts=spec["expected_atom_counts"],
-            max_cap_steps=max_cap_steps,
+            peel_stop_params=peel_params,
         )
         if not ok_r or recomp is None:
             reasons.append(f"raw_peel_recomp_fail:{rsn_r}")
@@ -1632,6 +1764,8 @@ def verify_arm_bundle(
                 "endpoint_atoms_step0",
                 "endpoint_atoms_step1",
                 "endpoint_atoms_count",
+                "peel_completion_mode",
+                "peel_last_step",
             ):
                 if receipt.get(ik) != recomp[ik]:
                     reasons.append(f"{ik}_mismatch")
@@ -1639,10 +1773,14 @@ def verify_arm_bundle(
                 reasons.append("truncated_flag_mismatch")
             if receipt.get("break_location") != recomp["break_location"]:
                 reasons.append("break_location_mismatch")
+            # R2-B: ZERO-tolerance exact parity on raw scoring inputs (blocks 1-ULP receipt tampering!)
+            if receipt.get("F_top_max_nN_raw_str") != recomp["F_top_max_nN_raw_str"]:
+                reasons.append("raw_peel_exact_field_mismatch:F_top_max_nN_raw_str")
+            for ek in ("A_app_um2_exact", "F_top_max_nN_exact", "sigma_max_MPa_exact"):
+                rv_e = receipt.get(ek)
+                if isinstance(rv_e, bool) or not isinstance(rv_e, (int, float)) or float(rv_e) != float(recomp[ek]):
+                    reasons.append(f"raw_peel_exact_field_mismatch:{ek}")
             for fk, tol in (
-                ("A_app_um2_exact", 1e-12),
-                ("F_top_max_nN_exact", max(1e-9, 1e-12 * abs(recomp["F_top_max_nN_exact"]))),
-                ("sigma_max_MPa_exact", max(1e-12, 1e-12 * abs(recomp["sigma_max_MPa_exact"]))),
                 ("sigma_max_MPa", 2e-5),
                 ("end_sigma_MPa", 2e-5),
                 ("closing_stress_pct", 2e-4),
@@ -1799,7 +1937,17 @@ def verify_arm_bundle(
                         reasons.append(f"shear_metric_mismatch:{mk}")
 
     ok_all = len(reasons) == 0
-    return ok_all, reasons, (receipt if ok_all else None), diag
+    if ok_all:
+        verified_out = dict(receipt)
+        # R2-B: always forward live-recomputed raw force/area directly into evaluators (never trust receipt float alone)
+        if track_id in (TRACK_7C, TRACK_6C) and "recomputed_peel" in diag:
+            rp = diag["recomputed_peel"]
+            verified_out["F_top_max_nN_raw_str"] = rp["F_top_max_nN_raw_str"]
+            verified_out["F_top_max_nN_exact"] = rp["F_top_max_nN_exact"]
+            verified_out["A_app_um2_exact"] = rp["A_app_um2_exact"]
+            verified_out["sigma_max_MPa_exact"] = rp["sigma_max_MPa_exact"]
+        return True, reasons, verified_out, diag
+    return False, reasons, None, diag
 
 
 # ---------------------------------------------------------------------------
@@ -2077,16 +2225,16 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
 
 
 def _score_strict_gt_2x_raw(
-    f_mold_nN: float,
-    a_mold_um2: float,
-    f_pouch_nN: float,
-    a_pouch_um2: float,
+    f_mold_nN: Decimal | str | float,
+    a_mold_um2: Decimal | str | float,
+    f_pouch_nN: Decimal | str | float,
+    a_pouch_um2: Decimal | str | float,
 ) -> tuple[bool, float]:
-    """Score strict F_mold/A_mold > 2 * F_pouch/A_pouch in exact Decimal arithmetic BEFORE display rounding (W23-03)."""
-    d_fm = Decimal(str(f_mold_nN))
-    d_am = Decimal(str(a_mold_um2))
-    d_fp = Decimal(str(f_pouch_nN))
-    d_ap = Decimal(str(a_pouch_um2))
+    """Score strict F_mold/A_mold > 2 * F_pouch/A_pouch in exact Decimal arithmetic BEFORE display rounding (W23-03/R2-B)."""
+    d_fm = f_mold_nN if isinstance(f_mold_nN, Decimal) else Decimal(str(f_mold_nN))
+    d_am = a_mold_um2 if isinstance(a_mold_um2, Decimal) else Decimal(str(a_mold_um2))
+    d_fp = f_pouch_nN if isinstance(f_pouch_nN, Decimal) else Decimal(str(f_pouch_nN))
+    d_ap = a_pouch_um2 if isinstance(a_pouch_um2, Decimal) else Decimal(str(a_pouch_um2))
     if d_am == d_ap:
         gt_2x = bool(d_fm > Decimal(2) * d_fp)
         ratio_exact = float(d_fm / d_fp)
@@ -2094,6 +2242,29 @@ def _score_strict_gt_2x_raw(
         gt_2x = bool(d_fm * d_ap > Decimal(2) * d_fp * d_am)
         ratio_exact = float((d_fm / d_am) / (d_fp / d_ap))
     return gt_2x, ratio_exact
+
+
+def _extract_raw_force_decimal(rec: dict[str, Any], a_raw: float) -> tuple[Decimal | None, float | None]:
+    raw_str = rec.get("F_top_max_nN_raw_str")
+    if isinstance(raw_str, str) and raw_str.strip():
+        try:
+            d = Decimal(raw_str.strip())
+            if d.is_finite():
+                return d, float(d)
+        except InvalidOperation:
+            pass
+    if "F_top_max_nN_exact" in rec and rec["F_top_max_nN_exact"] is not None:
+        fv = float(rec["F_top_max_nN_exact"])
+        if math.isfinite(fv):
+            return Decimal(str(fv)), fv
+    if "sigma_max_MPa_exact" in rec and rec["sigma_max_MPa_exact"] is not None:
+        fv = float(rec["sigma_max_MPa_exact"]) * a_raw * 1000.0
+        if math.isfinite(fv):
+            return Decimal(str(fv)), fv
+    fv = float(rec.get("sigma_max_MPa", 0.0)) * a_raw * 1000.0
+    if math.isfinite(fv):
+        return Decimal(str(fv)), fv
+    return None, None
 
 
 def evaluate_track_6c(
@@ -2112,22 +2283,20 @@ def evaluate_track_6c(
     for sd in SEEDS_6C:
         pouch_cid = cond_to_cid["pouch_1x"](sd)
         pouch_rec = verified_by_id.get(pouch_cid)
+        pouch_f_dec: Decimal | None = None
         pouch_f_raw: float | None = None
         pouch_a_raw: float | None = None
         pouch_bin_sha: str | None = None
         if pouch_rec is not None:
             pouch_a_raw = float(pouch_rec.get("A_app_um2_exact", 4.0))
-            if "F_top_max_nN_exact" in pouch_rec and pouch_rec["F_top_max_nN_exact"] is not None:
-                pouch_f_raw = float(pouch_rec["F_top_max_nN_exact"])
-            elif "sigma_max_MPa_exact" in pouch_rec and pouch_rec["sigma_max_MPa_exact"] is not None:
-                pouch_f_raw = float(pouch_rec["sigma_max_MPa_exact"]) * pouch_a_raw * 1000.0
-            else:
-                pouch_f_raw = float(pouch_rec.get("sigma_max_MPa", 0.0)) * pouch_a_raw * 1000.0
+            pouch_f_dec, pouch_f_raw = _extract_raw_force_decimal(pouch_rec, pouch_a_raw)
             pouch_bin_sha = str(pouch_rec.get("lammps_bin_sha256") or "")
 
         pouch_valid_denom = bool(
             pouch_rec is not None
             and pouch_rec.get("truncated") is False
+            and pouch_f_dec is not None
+            and pouch_f_dec > Decimal(0)
             and pouch_f_raw is not None
             and math.isfinite(pouch_f_raw)
             and pouch_f_raw > 0.0
@@ -2166,12 +2335,7 @@ def evaluate_track_6c(
             same_engine = bool(pouch_valid_denom and rec_bin_sha and rec_bin_sha == pouch_bin_sha)
 
             a_raw = float(rec.get("A_app_um2_exact", 4.0))
-            if "F_top_max_nN_exact" in rec and rec["F_top_max_nN_exact"] is not None:
-                f_raw = float(rec["F_top_max_nN_exact"])
-            elif "sigma_max_MPa_exact" in rec and rec["sigma_max_MPa_exact"] is not None:
-                f_raw = float(rec["sigma_max_MPa_exact"]) * a_raw * 1000.0
-            else:
-                f_raw = float(rec["sigma_max_MPa"]) * a_raw * 1000.0
+            f_dec, f_raw = _extract_raw_force_decimal(rec, a_raw)
             sig = float(rec["sigma_max_MPa"])
             trunc = bool(rec["truncated"])
 
@@ -2179,8 +2343,17 @@ def evaluate_track_6c(
             ratio_obs: float | None = None
             ratio_untrunc: float | None = None
             strict_gt_2x: bool | None = None
-            if same_engine and pouch_f_raw is not None and pouch_a_raw is not None and math.isfinite(f_raw) and f_raw > 0.0 and a_raw > 0.0:
-                gt_2x_raw, ratio_exact = _score_strict_gt_2x_raw(f_raw, a_raw, pouch_f_raw, pouch_a_raw)
+            if (
+                same_engine
+                and pouch_f_dec is not None
+                and pouch_a_raw is not None
+                and f_dec is not None
+                and f_dec > Decimal(0)
+                and f_raw is not None
+                and math.isfinite(f_raw)
+                and a_raw > 0.0
+            ):
+                gt_2x_raw, ratio_exact = _score_strict_gt_2x_raw(f_dec, a_raw, pouch_f_dec, pouch_a_raw)
                 ratio_obs = round(ratio_exact, 6)
                 if not trunc:
                     ratio_untrunc = ratio_obs
@@ -2266,8 +2439,28 @@ def evaluate_track_6c(
     }
 
 
-def validate_prior_b1_rate_peer(rec: dict[str, Any], expected_seed: int) -> tuple[bool, list[str]]:
-    """Strictly validate a prior v=0.05 Stage 8 B1 record before computing rate deltas (W23-07)."""
+def _parse_strict_utc_timestamp(ts: Any) -> bool:
+    """Return True iff ts is a valid ISO-8601 UTC timestamp with explicit timezone offset (R2-E)."""
+    if not isinstance(ts, str) or not ts.strip():
+        return False
+    s = ts.strip()
+    if "T" not in s:
+        return False
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    try:
+        dt = datetime.datetime.fromisoformat(s)
+    except ValueError:
+        return False
+    return dt.tzinfo is not None and dt.utcoffset() == datetime.timedelta(0)
+
+
+def validate_prior_b1_rate_peer(
+    rec: dict[str, Any],
+    expected_seed: int,
+    current_lammps_bin_sha256: str | None = None,
+) -> tuple[bool, list[str]]:
+    """Strictly validate a prior v=0.05 Stage 8 B1 record + full-length engine provenance before computing rate deltas (W23-07/R2-E)."""
     reasons: list[str] = []
     exp_cid = f"S8_mode2_freez_mold20_s{expected_seed}_v0p05_p95"
     if rec.get("case_id") != exp_cid:
@@ -2331,12 +2524,31 @@ def validate_prior_b1_rate_peer(rec: dict[str, Any], expected_seed: int) -> tupl
         if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) <= 0.0:
             reasons.append(f"nonpositive_or_nonfinite_{fk}:{v}")
 
-    bin_id = rec.get("lammps_bin_sha256") or rec.get("lammps_bin_sha256_16")
-    ts = rec.get("timestamp_utc")
-    if not isinstance(bin_id, str) or len(bin_id.strip()) < 16:
-        reasons.append("missing_provenance_lammps_bin_sha256")
-    if not isinstance(ts, str) or not ts.strip():
-        reasons.append("missing_provenance_timestamp_utc")
+    # R2-E: strict 64-hex or explicit legacy 16-hex engine digest + full-length match vs current arm + valid UTC timestamp!
+    raw_sha64 = rec.get("lammps_bin_sha256")
+    raw_sha16 = rec.get("lammps_bin_sha256_16")
+    sha64_ok = isinstance(raw_sha64, str) and bool(_HEX64_RE.match(raw_sha64))
+    sha16_ok = isinstance(raw_sha16, str) and bool(_HEX16_RE.match(raw_sha16))
+    if raw_sha64 is not None and not sha64_ok:
+        reasons.append("invalid_prior_lammps_bin_sha256_format")
+    if raw_sha16 is not None and not sha16_ok:
+        reasons.append("invalid_prior_lammps_bin_sha256_16_format")
+    if not sha64_ok and not sha16_ok:
+        reasons.append("missing_or_invalid_provenance_lammps_bin_sha")
+    elif sha64_ok and sha16_ok and not str(raw_sha64).startswith(str(raw_sha16)):
+        reasons.append("inconsistent_prior_sha64_vs_sha16")
+    elif current_lammps_bin_sha256 is not None:
+        if not isinstance(current_lammps_bin_sha256, str) or not _HEX64_RE.match(current_lammps_bin_sha256):
+            reasons.append("invalid_current_arm_lammps_bin_sha256")
+        elif sha64_ok:
+            if current_lammps_bin_sha256 != str(raw_sha64):
+                reasons.append("engine_sha64_mismatch_prior_vs_current")
+        else:
+            if current_lammps_bin_sha256[:16] != str(raw_sha16):
+                reasons.append("engine_sha16_prefix_mismatch_prior_vs_current")
+
+    if not _parse_strict_utc_timestamp(rec.get("timestamp_utc")):
+        reasons.append("invalid_or_missing_provenance_timestamp_utc")
     return len(reasons) == 0, reasons
 
 
@@ -2390,32 +2602,37 @@ def evaluate_track_8b1_ext(
             r_fast = prior_b1_by_id.get(c_fast)
             if r_slow is None or r_fast is None:
                 continue
-            peer_ok, peer_reasons = validate_prior_b1_rate_peer(r_fast, expected_seed=sd)
+            slow_bin = str(r_slow.get("lammps_bin_sha256") or "")
+            peer_ok, peer_reasons = validate_prior_b1_rate_peer(
+                r_fast,
+                expected_seed=sd,
+                current_lammps_bin_sha256=slow_bin,
+            )
             if not peer_ok:
                 rate_pairs[f"s{sd}"] = {
                     "fast_case_id": c_fast,
                     "slow_case_id": c_slow,
                     "peer_valid": False,
+                    "engine_matched": False,
                     "peer_invalid_reasons": peer_reasons,
                     "delta_tau_max_pct": None,
                     "delta_G_II_excess_pct": None,
-                    "r2_b102_note": "Prior v=0.05 peer failed identity/provenance validation; rate deltas suppressed (null).",
+                    "r2_b102_note": "Prior v=0.05 peer failed identity/provenance/engine-match validation; rate deltas suppressed (null).",
                 }
                 continue
             t_f = float(r_fast["tau_max_MPa"])
             t_s = float(r_slow["tau_max_MPa"])
             g_f = float(r_fast["G_II_excess_protocol_J_m2"])
             g_s = float(r_slow["G_II_excess_protocol_J_m2"])
-            slow_bin = str(r_slow.get("lammps_bin_sha256") or "")
             fast_bin = str(r_fast.get("lammps_bin_sha256") or r_fast.get("lammps_bin_sha256_16") or "")
-            engine_prefix_matched = bool(slow_bin and fast_bin and slow_bin.startswith(fast_bin[:16]))
             rate_pairs[f"s{sd}"] = {
                 "fast_case_id": c_fast,
                 "slow_case_id": c_slow,
                 "peer_valid": True,
+                "engine_matched": True,
                 "peer_invalid_reasons": [],
                 "prior_lammps_bin_id": fast_bin,
-                "engine_prefix_matched": engine_prefix_matched,
+                "engine_prefix_matched": True,
                 "tau_max_v0p05_MPa": t_f,
                 "tau_max_v0p025_MPa": t_s,
                 "delta_tau_max_pct": round(100.0 * (t_s - t_f) / t_f, 4),
@@ -2423,7 +2640,7 @@ def evaluate_track_8b1_ext(
                 "G_II_excess_v0p025_J_m2": g_s,
                 "delta_G_II_excess_pct": round(100.0 * (g_s - g_f) / g_f, 4),
                 "max_abs_sigzz_over_taumax_v0p025": r_slow.get("max_abs_sigzz_over_taumax"),
-                "r2_b102_note": "Reports both delta_tau_max and delta_G_II_excess; does not claim quasi-static limit or reopen preregistered B1.",
+                "r2_b102_note": "Reports both delta_tau_max and delta_G_II_excess on verified matched engine; does not claim quasi-static limit or reopen preregistered B1.",
             }
 
     track_8b1_bins = sorted({str(verified_by_id[cid].get("lammps_bin_sha256") or "") for cid in target_ids if cid in verified_by_id})
@@ -2576,7 +2793,7 @@ def _quarantine_dir(src_dir: Path, out_dir: Path, tag: str, reason: str) -> Path
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     safe_r = re.sub(r"[^A-Za-z0-9_.-]+", "_", reason)[:48]
     dst = q_root / f"{tag}_{ts}_{uuid.uuid4().hex[:6]}_{safe_r}"
-    shutil.move(str(src_dir), str(dst))
+    _move_path_safe(src_dir, dst)
     return dst
 
 
@@ -2587,7 +2804,7 @@ def _preserve_prior_engine_dir(src_dir: Path, out_dir: Path, old_sha: str, tag: 
     p_root.mkdir(parents=True, exist_ok=True)
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     dst = p_root / f"{tag}_{ts}_{uuid.uuid4().hex[:6]}"
-    shutil.move(str(src_dir), str(dst))
+    _move_path_safe(src_dir, dst)
     return dst
 
 
@@ -2600,6 +2817,7 @@ def _execute_one_arm(
     out_dir: Path,
     settled_nw: dict[str, Any] | None,
     nw_settled_sha256: str | None,
+    nw_settled_geom_sha256: str | None,
     deadline_monotonic: float | None,
 ) -> tuple[str, dict[str, Any] | None, str]:
     """Execute one arm in private workdir, stage into .staging/, verify fail-closed, publish atomically."""
@@ -2682,6 +2900,7 @@ def _execute_one_arm(
                 "bed_data_sha256": bed_sha,
                 "deck_sha256": deck_sha,
                 "nw_settled_sha256": nw_settled_sha256,
+                "nw_settled_geom_sha256": nw_settled_geom_sha256,
                 "lammps_bin_sha256": lmp_qual.get("lammps_bin_sha256"),
                 "lammps_version": lmp_qual.get("lammps_version"),
                 "grip_method": spec["grip_method"],
@@ -2754,7 +2973,7 @@ def _execute_one_arm(
                     }
 
                 res = s5.postprocess_stage5(spec, bed, ptbl, states, tdir, stage_dir, wall_s, bond_stats=bond_stats)
-                max_chunks = int(math.ceil(float(spec["max_disp_um"]) / (float(spec["velocity_mps"]) * PEEL_CHUNK_STEPS * PEEL_DT_US)))
+                peel_params = get_peel_stop_params(spec, A_app_um2=bed["A_app_um2"])
                 recomp, ok_rc, rsn_rc = recompute_peel_metrics_from_raw(
                     stage_dir / f"pull_trace_{cid}.txt",
                     stage_dir / f"peel_curve_{cid}.csv",
@@ -2764,7 +2983,7 @@ def _execute_one_arm(
                     bed["A_app_um2"],
                     ptbl,
                     expected_atom_counts=spec["expected_atom_counts"],
-                    max_cap_steps=max_chunks * PEEL_CHUNK_STEPS,
+                    peel_stop_params=peel_params,
                 )
                 if not ok_rc or recomp is None:
                     raise RuntimeError(f"{cid}: self-recomp failed ({rsn_rc})")
@@ -2794,8 +3013,11 @@ def _execute_one_arm(
                     res["bond_stage_type_audit"] = bond_audit
 
                 res["A_app_um2_exact"] = recomp["A_app_um2_exact"]
+                res["F_top_max_nN_raw_str"] = recomp["F_top_max_nN_raw_str"]
                 res["F_top_max_nN_exact"] = recomp["F_top_max_nN_exact"]
                 res["sigma_max_MPa_exact"] = recomp["sigma_max_MPa_exact"]
+                res["peel_completion_mode"] = recomp["peel_completion_mode"]
+                res["peel_last_step"] = recomp["peel_last_step"]
                 res["raw_trace_rows"] = recomp["raw_trace_rows"]
                 res["raw_trace_exact_dup_steps"] = recomp["raw_trace_exact_dup_steps"]
                 res["raw_trace_conflicting_dup_steps"] = recomp["raw_trace_conflicting_dup_steps"]
@@ -2879,6 +3101,7 @@ def _execute_one_arm(
             spec_sha256,
             expected_nw_sha256=nw_settled_sha256,
             expected_lammps_bin_sha256=lmp_qual.get("lammps_bin_sha256"),
+            expected_nw_geom_sha256=nw_settled_geom_sha256,
         )
         if not ok_v or verified_rec is None:
             _quarantine_dir(stage_dir, out_dir, cid, f"self_verify_fail_{v_reasons[0] if v_reasons else 'unknown'}")
@@ -2889,7 +3112,7 @@ def _execute_one_arm(
         final_dir = arms_root / cid
         if final_dir.exists():
             _quarantine_dir(final_dir, out_dir, cid, "replaced_prior_unverified")
-        os.replace(stage_dir, final_dir)
+        _replace_path_safe(stage_dir, final_dir)
         return "DONE", verified_rec, "ok"
 
     except Exception as exc:
@@ -2914,8 +3137,38 @@ def compute_init_cnf_sha256(seed: int) -> str:
     return _sha256_bytes(_canonical_json_bytes(payload))
 
 
-def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], str]:
-    """Validate settled nonwoven JSON bytes, schema, canonical s101 SHA, and per-seed angles_deg binding (W23-05)."""
+def compute_settled_nw_geometry_sha256(nw: dict[str, Any]) -> str:
+    """Canonical serialization-independent fingerprint of settled nonwoven geometry (coords/IDs/bonds/grips, R2-D)."""
+    payload = {
+        "Lx": round(float(nw["Lx"]), 8),
+        "Ly": round(float(nw["Ly"]), 8),
+        "A_app_um2": round(float(nw["A_app_um2"]), 8),
+        "atoms": sorted(
+            [
+                [
+                    int(a[0]),
+                    int(a[1]),
+                    round(float(a[2]), 8),
+                    round(float(a[3]), 8),
+                    round(float(a[4]), 8),
+                    round(float(a[5]), 8),
+                    round(float(a[6]), 8),
+                    int(a[7]),
+                ]
+                for a in nw["atoms"]
+            ],
+            key=lambda x: x[0],
+        ),
+        "bonds": sorted(
+            [[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw["bonds"]]
+        ),
+        "bot_grip_ids": sorted(int(i) for i in nw["bot_grip_ids"]),
+    }
+    return _sha256_bytes(_canonical_json_bytes(payload))
+
+
+def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], str, str]:
+    """Validate settled nonwoven JSON bytes, schema, canonical s101 file+geometry SHA, and per-seed invariants (W23-05/R2-D)."""
     raw_bytes = path.read_bytes()
     sha = _sha256_bytes(raw_bytes)
     if seed == 101 and sha != CANONICAL_NW_S101_SHA256:
@@ -2947,63 +3200,98 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
         raise RuntimeError(f"s{seed} settled nonwoven cache invalid bot_grip_ids")
     nw["atoms"] = atoms_t
     nw["bonds"] = bonds_t
-    return nw, sha
+    geom_sha = compute_settled_nw_geometry_sha256(nw)
+    if seed == 101 and geom_sha != CANONICAL_NW_S101_GEOM_SHA256:
+        raise RuntimeError(
+            f"s101 settled nonwoven geometry SHA-256 mismatch: got {geom_sha}, expected {CANONICAL_NW_S101_GEOM_SHA256}"
+        )
+    if seed != 101 and geom_sha == CANONICAL_NW_S101_GEOM_SHA256:
+        raise RuntimeError(f"s{seed} settled nonwoven geometry collides with canonical s101 geometry ({geom_sha[:16]})")
+    return nw, sha, geom_sha
 
 
 def validate_nw_cache_entry(
     nw_root: Path,
     seed: int,
     expected_lammps_bin_sha256: str | None = None,
-) -> tuple[str | None, dict[str, Any] | None, bool, str]:
-    """Fail-closed validation of out_dir/nw_cache/_settled_nonwoven_cnf_s{seed}.json + nw_cache_manifest.json (W23-05)."""
+) -> tuple[str | None, str | None, dict[str, Any] | None, bool, str]:
+    """Fail-closed validation of out_dir/nw_cache/_settled_nonwoven_cnf_s{seed}.json + nw_cache_manifest.json (W23-05/R2-D)."""
     fp = nw_root / f"_settled_nonwoven_cnf_s{seed}.json"
     if not fp.is_file():
-        return None, None, False, f"missing_nw_cache_file:s{seed}"
+        return None, None, None, False, f"missing_nw_cache_file:s{seed}"
     try:
-        _, file_sha = _load_and_validate_nw_json(fp, seed)
+        _, file_sha, geom_sha = _load_and_validate_nw_json(fp, seed)
     except Exception as exc:
-        return None, None, False, f"invalid_nw_cache_json:s{seed}:{exc}"
+        return None, None, None, False, f"invalid_nw_cache_json:s{seed}:{exc}"
 
     mp = nw_root / NW_MANIFEST_NAME
     if not mp.is_file():
-        return None, None, False, f"missing_nw_cache_manifest:s{seed}"
+        return None, None, None, False, f"missing_nw_cache_manifest:s{seed}"
     try:
         manifest = json.loads(mp.read_text(encoding="utf-8"))
     except Exception as exc:
-        return None, None, False, f"corrupt_nw_cache_manifest:{exc}"
+        return None, None, None, False, f"corrupt_nw_cache_manifest:{exc}"
     entries = manifest.get("seeds") if isinstance(manifest, dict) else None
     if not isinstance(entries, dict):
-        return None, None, False, "invalid_nw_cache_manifest_schema"
+        return None, None, None, False, "invalid_nw_cache_manifest_schema"
 
-    # Cross-seed duplicate settled_file_sha256 check
-    seen_shas: dict[str, str] = {}
+    # Cross-seed duplicate settled_file_sha256 AND settled_geom_sha256 check across manifest AND sibling files on disk!
+    seen_file_shas: dict[str, str] = {}
+    seen_geom_shas: dict[str, str] = {}
     for sk, sv in entries.items():
-        if isinstance(sv, dict) and isinstance(sv.get("settled_file_sha256"), str):
-            sh = sv["settled_file_sha256"]
-            if sh in seen_shas and seen_shas[sh] != sk:
-                return None, None, False, f"nw_cache_cross_seed_sha_collision:{seen_shas[sh]}_{sk}"
-            seen_shas[sh] = sk
+        if not isinstance(sv, dict):
+            continue
+        fsh = sv.get("settled_file_sha256")
+        if isinstance(fsh, str):
+            if fsh in seen_file_shas and seen_file_shas[fsh] != sk:
+                return None, None, None, False, f"nw_cache_cross_seed_file_sha_collision:{seen_file_shas[fsh]}_{sk}"
+            seen_file_shas[fsh] = sk
+        gsh = sv.get("settled_geom_sha256")
+        if isinstance(gsh, str):
+            if gsh in seen_geom_shas and seen_geom_shas[gsh] != sk:
+                return None, None, None, False, f"nw_cache_cross_seed_geom_sha_collision:{seen_geom_shas[gsh]}_{sk}"
+            seen_geom_shas[gsh] = sk
+
+    for other_fp in sorted(nw_root.glob("_settled_nonwoven_cnf_s*.json")):
+        if other_fp == fp:
+            continue
+        m_sd = re.fullmatch(r"_settled_nonwoven_cnf_s(\d+)\.json", other_fp.name)
+        if not m_sd:
+            continue
+        other_sd = int(m_sd.group(1))
+        try:
+            other_nw = json.loads(other_fp.read_text(encoding="utf-8"))
+            if isinstance(other_nw, dict) and "atoms" in other_nw and "bonds" in other_nw and "bot_grip_ids" in other_nw:
+                other_g = compute_settled_nw_geometry_sha256(other_nw)
+                if other_g == geom_sha:
+                    return None, None, None, False, f"nw_cache_disk_geom_collision:s{seed}_vs_s{other_sd}"
+        except Exception:
+            pass
 
     ent = entries.get(f"s{seed}")
     if not isinstance(ent, dict):
-        return None, None, False, f"missing_nw_manifest_entry:s{seed}"
+        return None, None, None, False, f"missing_nw_manifest_entry:s{seed}"
     if ent.get("seed") != int(seed):
-        return None, None, False, f"nw_manifest_seed_mismatch:s{seed}"
+        return None, None, None, False, f"nw_manifest_seed_mismatch:s{seed}"
     if ent.get("init_cnf_sha256") != compute_init_cnf_sha256(seed):
-        return None, None, False, f"nw_manifest_init_cnf_sha_mismatch:s{seed}"
+        return None, None, None, False, f"nw_manifest_init_cnf_sha_mismatch:s{seed}"
     if ent.get("settled_file_sha256") != file_sha:
-        return None, None, False, f"nw_manifest_file_sha_mismatch:s{seed}"
+        return None, None, None, False, f"nw_manifest_file_sha_mismatch:s{seed}"
+    if ent.get("settled_geom_sha256") != geom_sha:
+        return None, None, None, False, f"nw_manifest_geom_sha_mismatch:s{seed}"
+    if seed != 101 and ent.get("settled_geom_sha256") == CANONICAL_NW_S101_GEOM_SHA256:
+        return None, None, None, False, f"nw_manifest_geom_collides_with_s101:s{seed}"
     if ent.get("origin") not in (
         "CANONICAL_AUDITED_STAGE6_S101",
         "SETTLED_LIVE_WITH_QUALIFIED_LMP",
         "IMPORTED_MANIFEST_VERIFIED_CACHE",
     ):
-        return None, None, False, f"nw_manifest_unknown_origin:s{seed}"
+        return None, None, None, False, f"nw_manifest_unknown_origin:s{seed}"
     if seed != 101 and expected_lammps_bin_sha256 is not None:
         ent_lmp = ent.get("lammps_bin_sha256")
         if ent.get("origin") in ("SETTLED_LIVE_WITH_QUALIFIED_LMP", "IMPORTED_MANIFEST_VERIFIED_CACHE") and ent_lmp != expected_lammps_bin_sha256:
-            return None, None, False, f"nw_manifest_lammps_bin_mismatch:s{seed}"
-    return file_sha, ent, True, "ok"
+            return None, None, None, False, f"nw_manifest_lammps_bin_mismatch:s{seed}"
+    return file_sha, geom_sha, ent, True, "ok"
 
 
 def settle_nonwoven_cnf_with_deadline(
@@ -3224,120 +3512,140 @@ def prepare_settled_nonwoven_caches(
     nw_cache_dir: Path | None,
     workers: int,
     deadline_monotonic: float | None,
-) -> tuple[dict[int, dict[str, Any]], dict[int, str], list[int]]:
-    """Load/validate manifest-bound nonwoven mats or settle live under global deadline (W23-05/06/08)."""
+) -> tuple[dict[int, dict[str, Any]], dict[int, str], dict[int, str], list[int]]:
+    """Load/validate manifest-bound nonwoven mats (file+geometry SHA) or settle live under global deadline (W23-05/06/08, R2-D)."""
     cache_root = out_dir / "nw_cache"
     cache_root.mkdir(parents=True, exist_ok=True)
     manifest = _read_or_init_nw_manifest(cache_root)
     settled_map: dict[int, dict[str, Any]] = {}
     sha_map: dict[int, str] = {}
+    geom_sha_map: dict[int, str] = {}
     timed_out_seeds: list[int] = []
     to_settle: list[int] = []
 
     default_s101 = REPO_ROOT / DEFAULT_NW_S101_REL
 
+    def _assert_unique_geom(sd_cur: int, g_sha: str) -> None:
+        for other_sd, other_g in geom_sha_map.items():
+            if other_sd != sd_cur and other_g == g_sha:
+                raise RuntimeError(f"Cross-seed settled nonwoven geometry collision: s{sd_cur} == s{other_sd} ({g_sha[:16]})")
+        for sk, sv in manifest.get("seeds", {}).items():
+            if sk != f"s{sd_cur}" and isinstance(sv, dict) and sv.get("settled_geom_sha256") == g_sha:
+                raise RuntimeError(f"Cross-seed manifest settled geometry collision: s{sd_cur} == {sk} ({g_sha[:16]})")
+
     for sd in sorted(set(needed_seeds)):
         dst = cache_root / f"_settled_nonwoven_cnf_s{sd}.json"
-        # 1) Reuse already-validated local cache in out_dir/nw_cache if manifest & engine match
-        existing_sha, _, ok_ex, rsn_ex = validate_nw_cache_entry(
+        # 1) Reuse already-validated local cache in out_dir/nw_cache if manifest, geometry & engine match
+        existing_sha, existing_geom, _, ok_ex, rsn_ex = validate_nw_cache_entry(
             cache_root, sd, expected_lammps_bin_sha256=lmp_bin_sha256
         )
-        if ok_ex and existing_sha is not None:
-            nw, sha = _load_and_validate_nw_json(dst, sd)
+        if ok_ex and existing_sha is not None and existing_geom is not None:
+            nw, sha, g_sha = _load_and_validate_nw_json(dst, sd)
+            _assert_unique_geom(sd, g_sha)
             settled_map[sd] = nw
             sha_map[sd] = sha
-            print(f"[NW-CACHE s{sd}] Reused verified H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+            geom_sha_map[sd] = g_sha
+            print(f"[NW-CACHE s{sd}] Reused verified H={nw.get('settled_height_um')} um sha={sha[:16]} geom={g_sha[:12]}", flush=True)
             continue
         if dst.is_file() and "lammps_bin_mismatch" in rsn_ex:
             old_ent = manifest.get("seeds", {}).get(f"s{sd}", {})
             _preserve_prior_engine_dir(dst, out_dir, str(old_ent.get("lammps_bin_sha256") or "prior"), f"nw_s{sd}.json")
 
-        # 2) Import canonical s101 OR strictly manifest-verified external cache (W23-05)
+        # 2) Import canonical s101 OR strictly manifest-verified external cache (W23-05/R2-D)
         imported = False
         if sd == 101:
-            for cand in ([nw_cache_dir / f"_settled_nonwoven_cnf_s101.json"] if nw_cache_dir else []) + [default_s101]:
+            for cand in ([nw_cache_dir / "_settled_nonwoven_cnf_s101.json"] if nw_cache_dir else []) + [default_s101]:
                 if cand.is_file():
-                    nw, sha = _load_and_validate_nw_json(cand, 101)
+                    nw, sha, g_sha = _load_and_validate_nw_json(cand, 101)
+                    _assert_unique_geom(101, g_sha)
                     tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
                     shutil.copy2(cand, tmp)
-                    os.replace(tmp, dst)
+                    _replace_path_safe(tmp, dst)
                     manifest["seeds"]["s101"] = {
                         "seed": 101,
                         "origin": "CANONICAL_AUDITED_STAGE6_S101",
                         "init_cnf_sha256": compute_init_cnf_sha256(101),
                         "settled_file_sha256": sha,
+                        "settled_geom_sha256": g_sha,
                         "lammps_bin_sha256": lmp_bin_sha256,
                         "recorded_utc": _utc_now(),
                     }
                     _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
                     settled_map[101] = nw
                     sha_map[101] = sha
+                    geom_sha_map[101] = g_sha
                     imported = True
-                    print(f"[NW-CACHE s101] Loaded canonical H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+                    print(f"[NW-CACHE s101] Loaded canonical H={nw.get('settled_height_um')} um sha={sha[:16]} geom={g_sha[:12]}", flush=True)
                     break
         elif nw_cache_dir is not None and (nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json").is_file():
-            # External s202/s303 cache MUST carry a valid nw_cache_manifest.json proving seed provenance!
-            ext_sha, ext_ent, ok_ext, rsn_ext = validate_nw_cache_entry(
+            # External s202/s303 cache MUST carry a valid nw_cache_manifest.json proving (init_cnf, settled_geom, file_sha)!
+            ext_sha, ext_geom, ext_ent, ok_ext, rsn_ext = validate_nw_cache_entry(
                 nw_cache_dir, sd, expected_lammps_bin_sha256=lmp_bin_sha256
             )
-            if not ok_ext or ext_sha is None or ext_ent is None:
+            if not ok_ext or ext_sha is None or ext_geom is None or ext_ent is None:
                 raise RuntimeError(f"Unverified external nw_cache for s{sd} ({rsn_ext}); refusing unmanifested/mismatched seed cache.")
             cand = nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json"
-            nw, sha = _load_and_validate_nw_json(cand, sd)
+            nw, sha, g_sha = _load_and_validate_nw_json(cand, sd)
+            _assert_unique_geom(sd, g_sha)
             tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
             shutil.copy2(cand, tmp)
-            os.replace(tmp, dst)
+            _replace_path_safe(tmp, dst)
             manifest["seeds"][f"s{sd}"] = {
                 "seed": sd,
                 "origin": "IMPORTED_MANIFEST_VERIFIED_CACHE",
                 "init_cnf_sha256": compute_init_cnf_sha256(sd),
                 "settled_file_sha256": sha,
+                "settled_geom_sha256": g_sha,
                 "lammps_bin_sha256": ext_ent.get("lammps_bin_sha256") or lmp_bin_sha256,
                 "recorded_utc": _utc_now(),
             }
             _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
             settled_map[sd] = nw
             sha_map[sd] = sha
+            geom_sha_map[sd] = g_sha
             imported = True
-            print(f"[NW-CACHE s{sd}] Imported manifest-verified H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+            print(f"[NW-CACHE s{sd}] Imported manifest-verified H={nw.get('settled_height_um')} um sha={sha[:16]} geom={g_sha[:12]}", flush=True)
 
         if not imported:
             to_settle.append(sd)
 
     if to_settle:
-        def _settle_one(sd: int) -> tuple[int, dict[str, Any] | None, str | None, bool]:
+        def _settle_one(sd: int) -> tuple[int, dict[str, Any] | None, str | None, str | None, bool]:
             print(f"[NW-SETTLE s{sd}] Running deadline-aware gravity_settle_nonwoven_cnf...", flush=True)
             try:
                 nw = settle_nonwoven_cnf_with_deadline(lmp_bin, sd, deadline_monotonic)
             except PackTimeLimitExceeded:
-                return sd, None, None, True
+                return sd, None, None, None, True
             dst = cache_root / f"_settled_nonwoven_cnf_s{sd}.json"
             _atomic_write_json(dst, nw)
-            nw_loaded, sha = _load_and_validate_nw_json(dst, sd)
-            return sd, nw_loaded, sha, False
+            nw_loaded, sha, g_sha = _load_and_validate_nw_json(dst, sd)
+            return sd, nw_loaded, sha, g_sha, False
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(to_settle), max(1, workers))) as ex:
             futs = [ex.submit(_settle_one, sd) for sd in to_settle]
             for fut in concurrent.futures.as_completed(futs):
-                sd, nw, sha, timed_out = fut.result()
-                if timed_out or nw is None or sha is None:
+                sd, nw, sha, g_sha, timed_out = fut.result()
+                if timed_out or nw is None or sha is None or g_sha is None:
                     timed_out_seeds.append(sd)
                     print(f"[NW-SETTLE TIME-LIMIT] s{sd}", flush=True)
                 else:
+                    _assert_unique_geom(sd, g_sha)
                     manifest["seeds"][f"s{sd}"] = {
                         "seed": sd,
                         "origin": "SETTLED_LIVE_WITH_QUALIFIED_LMP",
                         "init_cnf_sha256": compute_init_cnf_sha256(sd),
                         "settled_file_sha256": sha,
+                        "settled_geom_sha256": g_sha,
                         "lammps_bin_sha256": lmp_bin_sha256,
                         "recorded_utc": _utc_now(),
                     }
                     _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
                     settled_map[sd] = nw
                     sha_map[sd] = sha
-                    print(f"[NW-SETTLE s{sd}] Done H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+                    geom_sha_map[sd] = g_sha
+                    print(f"[NW-SETTLE s{sd}] Done H={nw.get('settled_height_um')} um sha={sha[:16]} geom={g_sha[:12]}", flush=True)
 
-    return settled_map, sha_map, sorted(timed_out_seeds)
+    return settled_map, sha_map, geom_sha_map, sorted(timed_out_seeds)
 
 
 # ---------------------------------------------------------------------------
@@ -3542,13 +3850,13 @@ def _scan_existing_arms(
     verified_by_id: dict[str, dict[str, Any]] = {}
     unverified_diags: dict[str, dict[str, Any]] = {}
     nw_root = out_dir / "nw_cache"
-    nw_status_by_seed: dict[int, tuple[str | None, str | None, str | None]] = {}
+    nw_status_by_seed: dict[int, tuple[str | None, str | None, str | None, str | None]] = {}
     for sd in (101, 202, 303):
-        f_sha, ent_nw, ok_nw, rsn_nw = validate_nw_cache_entry(
+        f_sha, g_sha, ent_nw, ok_nw, rsn_nw = validate_nw_cache_entry(
             nw_root, sd, expected_lammps_bin_sha256=expected_lammps_bin_sha256
         )
         nw_lmp = str(ent_nw.get("lammps_bin_sha256") or "") if (ok_nw and isinstance(ent_nw, dict)) else None
-        nw_status_by_seed[sd] = (f_sha, None, nw_lmp) if ok_nw else (None, rsn_nw, None)
+        nw_status_by_seed[sd] = (f_sha, g_sha, None, nw_lmp) if ok_nw else (None, None, rsn_nw, None)
 
     arms_root = out_dir / "arms"
     for sp in specs:
@@ -3557,9 +3865,9 @@ def _scan_existing_arms(
         if not arm_dir.is_dir():
             continue
         if sp["track_id"] in (TRACK_7C, TRACK_8B1):
-            exp_nw, nw_err, nw_lmp_sha = nw_status_by_seed[int(sp["seed"])]
+            exp_nw, exp_nw_geom, nw_err, nw_lmp_sha = nw_status_by_seed[int(sp["seed"])]
         else:
-            exp_nw, nw_err, nw_lmp_sha = None, None, None
+            exp_nw, exp_nw_geom, nw_err, nw_lmp_sha = None, None, None, None
         ok, reasons, rec, diag = verify_arm_bundle(
             arm_dir,
             sp,
@@ -3568,6 +3876,7 @@ def _scan_existing_arms(
             nw_cache_error=nw_err,
             expected_lammps_bin_sha256=expected_lammps_bin_sha256,
             nw_lammps_bin_sha256=nw_lmp_sha,
+            expected_nw_geom_sha256=exp_nw_geom,
         )
         if ok and rec is not None:
             verified_by_id[cid] = rec
@@ -3640,13 +3949,14 @@ def run_all_mode(args: argparse.Namespace) -> int:
 
             pending = [sp for sp in specs if sp["case_id"] not in verified_by_id]
 
-            # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08)
+            # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08, R2-D)
             needed_nw_seeds = sorted({int(sp["seed"]) for sp in pending if sp["track_id"] in (TRACK_7C, TRACK_8B1)})
             settled_by_seed: dict[int, dict[str, Any]] = {}
             nw_sha_by_seed: dict[int, str] = {}
+            nw_geom_by_seed: dict[int, str] = {}
             timed_out_nw_seeds: list[int] = []
             if needed_nw_seeds:
-                settled_by_seed, nw_sha_by_seed, timed_out_nw_seeds = prepare_settled_nonwoven_caches(
+                settled_by_seed, nw_sha_by_seed, nw_geom_by_seed, timed_out_nw_seeds = prepare_settled_nonwoven_caches(
                     needed_nw_seeds,
                     args.lmp_bin,
                     active_lmp_sha,
@@ -3675,6 +3985,7 @@ def run_all_mode(args: argparse.Namespace) -> int:
                         sd = int(sp["seed"])
                         nw_obj = settled_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
                         nw_sha = nw_sha_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
+                        nw_geom = nw_geom_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
                         fut = ex.submit(
                             _execute_one_arm,
                             sp,
@@ -3685,6 +3996,7 @@ def run_all_mode(args: argparse.Namespace) -> int:
                             out_dir,
                             nw_obj,
                             nw_sha,
+                            nw_geom,
                             deadline,
                         )
                         fut_map[fut] = cid

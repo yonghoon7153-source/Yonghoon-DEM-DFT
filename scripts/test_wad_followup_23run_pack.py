@@ -112,27 +112,32 @@ def _make_atoms_key_dump_text(
 def _make_pull_trace_text(
     peak_sigma_MPa: float,
     end_sigma_MPa: float,
-    n_chunks: int = 2,
-    end_disp: float = 0.60,
+    n_chunks: int = 26,
+    v_pull: float = 0.10,
     include_exact_chunk_dup: bool = False,
+    stay_above_stop: bool = False,
 ) -> tuple[str, int]:
-    """Create a production-cadence Mode-B pull_trace.txt (step=0,200,...,n_chunks*20000)."""
+    """Create a production-cadence & kinematically exact Mode-B pull_trace.txt (step=0,200,...,n_chunks*20000)."""
     last_step = n_chunks * pack.PEEL_CHUNK_STEPS
     n_steps = last_step // pack.PEEL_PRINT_EVERY
     lines = ["step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke"]
-    peak_i = n_steps // 3
+    peak_step = min(max(pack.PEEL_CHUNK_STEPS, (n_chunks // 3) * pack.PEEL_CHUNK_STEPS), last_step)
+    drop_step = (n_chunks - 1) * pack.PEEL_CHUNK_STEPS if (not stay_above_stop and n_chunks >= 26) else (last_step + 1)
+    mid_floor_sig = max(0.025, end_sigma_MPa)
     for i in range(n_steps + 1):
         st = i * pack.PEEL_PRINT_EVERY
         t_us = st * pack.PEEL_DT_US
-        dg = end_disp * (i / n_steps)
+        dg = v_pull * t_us
         db = 0.8 * dg
         if i == 0:
             sig = 0.0
-        elif i <= peak_i:
-            sig = peak_sigma_MPa * (i / peak_i)
+        elif st <= peak_step:
+            sig = peak_sigma_MPa * (st / peak_step)
+        elif st < drop_step:
+            frac = (st - peak_step) / max(1, drop_step - peak_step)
+            sig = peak_sigma_MPa * (1.0 - frac) + mid_floor_sig * frac
         else:
-            frac = (i - peak_i) / max(1, n_steps - peak_i)
-            sig = peak_sigma_MPa * (1.0 - frac) + end_sigma_MPa * frac
+            sig = end_sigma_MPa
         f_top = sig * 4000.0
         f_bot = f_top * 0.995
         row_ln = f"{st} {t_us:.8f} {db:.7f} {dg:.7f} {f_top:.6f} {f_bot:.6f} 0.001000"
@@ -289,7 +294,7 @@ def _build_mock_lammps_runner(call_counter: list[str], sleep_s: float = 0.0, set
             (cwd / "bonds_init.dump").write_text(_make_bond_dump_text(full_bonds), encoding="utf-8", newline="\n")
             for st_name in ("after_form", "after_oper", "after_unload", "end_peel"):
                 (cwd / f"bonds_{st_name}.dump").write_text(_make_bond_dump_text(b_after), encoding="utf-8", newline="\n")
-            tr_txt, last_st = _make_pull_trace_text(sig_pk, end_sig, n_chunks=2, include_exact_chunk_dup=True)
+            tr_txt, last_st = _make_pull_trace_text(sig_pk, end_sig, n_chunks=26, include_exact_chunk_dup=True)
             (cwd / "pull_trace.txt").write_text(tr_txt, encoding="utf-8", newline="\n")
             (cwd / "pairs_peak_comp.dump").write_text(_make_pairs_dump_text(0, 40, 0.185), encoding="utf-8", newline="\n")
             p0 = _make_pairs_dump_text(0, 30, 0.192)
@@ -297,7 +302,7 @@ def _build_mock_lammps_runner(call_counter: list[str], sleep_s: float = 0.0, set
             (cwd / "pairs_step0.dump").write_text(p0, encoding="utf-8", newline="\n")
             (cwd / "pairs.dump").write_text(p0 + p1, encoding="utf-8", newline="\n")
             (cwd / "atoms_key.dump").write_text(
-                _make_atoms_key_dump_text(0.60, last_st, pack.EXPECTED_ATOM_COUNTS_6C, f_up, f_cnf),
+                _make_atoms_key_dump_text(0.26, last_st, pack.EXPECTED_ATOM_COUNTS_6C, f_up, f_cnf),
                 encoding="utf-8",
                 newline="\n",
             )
@@ -324,14 +329,14 @@ def _build_mock_lammps_runner(call_counter: list[str], sleep_s: float = 0.0, set
                 break
         f_up = 0.88 if p_tgt <= 20.0 else (0.85 if p_tgt <= 25.0 else (0.72 if p_tgt <= 30.0 else 0.68))
         sig_pk = 0.61 if p_tgt <= 25.0 else 0.58
-        tr_txt, last_st = _make_pull_trace_text(sig_pk, 0.0005, n_chunks=2, include_exact_chunk_dup=True)
+        tr_txt, last_st = _make_pull_trace_text(sig_pk, 0.0005, n_chunks=26, include_exact_chunk_dup=True)
         (cwd / "pull_trace.txt").write_text(tr_txt, encoding="utf-8", newline="\n")
         (cwd / "pairs_peak_comp.dump").write_text(_make_pairs_dump_text(0, 35, 0.188), encoding="utf-8", newline="\n")
         p0 = _make_pairs_dump_text(0, 28, 0.192)
         p1 = _make_pairs_dump_text(last_st, 20, 0.193)
         (cwd / "pairs.dump").write_text(p0 + p1, encoding="utf-8", newline="\n")
         (cwd / "atoms_key.dump").write_text(
-            _make_atoms_key_dump_text(0.60, last_st, pack.EXPECTED_ATOM_COUNTS_7C, f_up, 1.0),
+            _make_atoms_key_dump_text(0.26, last_st, pack.EXPECTED_ATOM_COUNTS_7C, f_up, 1.0),
             encoding="utf-8",
             newline="\n",
         )
@@ -365,6 +370,7 @@ def _write_fake_nw_caches(nw_dir: Path, lmp_bin_sha: str = "SKIPPED_MOCK_QUALIFY
                 "origin": "CANONICAL_AUDITED_STAGE6_S101",
                 "init_cnf_sha256": pack.compute_init_cnf_sha256(101),
                 "settled_file_sha256": pack.CANONICAL_NW_S101_SHA256,
+                "settled_geom_sha256": pack.CANONICAL_NW_S101_GEOM_SHA256,
                 "lammps_bin_sha256": lmp_bin_sha,
             }
         },
@@ -381,6 +387,7 @@ def _write_fake_nw_caches(nw_dir: Path, lmp_bin_sha: str = "SKIPPED_MOCK_QUALIFY
             "origin": "IMPORTED_MANIFEST_VERIFIED_CACHE",
             "init_cnf_sha256": pack.compute_init_cnf_sha256(sd),
             "settled_file_sha256": pack._sha256_file(p),
+            "settled_geom_sha256": pack.compute_settled_nw_geometry_sha256(nw0),
             "lammps_bin_sha256": lmp_bin_sha,
         }
     (nw_dir / pack.NW_MANIFEST_NAME).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -690,11 +697,11 @@ os._exit(67)
             tp = Path(td)
             out_dir = tp / "out"
             nw_dir = tp / "nw"
-            _write_fake_nw_caches(nw_dir)
+            _write_fake_nw_caches(nw_dir, lmp_bin_sha=MOCK_SHA_A)
 
             calls: list[str] = []
             with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
-                rc = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_dir), "--tracks", pack.TRACK_8B1, "--workers", "2", "--skip-lmp-qualify", "--confirm-design-go"])
+                rc = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_dir), "--tracks", pack.TRACK_8B1, "--workers", "2", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
             self.assertEqual(rc, 0)
 
             rec_202 = _make_valid_prior_b1_peer(202, tau=0.94153, g_ii=0.106601)
@@ -1123,6 +1130,301 @@ os._exit(67)
         self.assertIsNone(ev["per_seed"]["s101"]["bracket_nominal_MPa"])
         self.assertEqual(ev["per_seed"]["s202"]["status"], "ALL_LOW_IN_TESTED_RANGE")
         self.assertIsNone(ev["per_seed"]["s202"]["bracket_nominal_MPa"])
+
+    # -----------------------------------------------------------------------
+    # Explicit Regression Tests Reproducing Codex R2 Findings R2-A .. R2-F
+    # -----------------------------------------------------------------------
+    def test_17_r2_a_chunk_dup_sub_epsilon_conflict_rejected_both_orders(self) -> None:
+        """R2-A: sub-1e-12 chunk duplicate conflict (2240.000000000 vs 2240.000000001 nN) MUST be rejected in BOTH orders."""
+        specs_by_id = {sp["case_id"]: sp for sp in pack.build_followup_23run_specs()}
+        sp_6c = specs_by_id["S6C_fcr2x_all_mold20_s202"]
+        peel_params = pack.get_peel_stop_params(sp_6c, A_app_um2=4.0)
+        with tempfile.TemporaryDirectory(prefix="wad23_r2a_") as td:
+            tp = Path(td)
+            base_txt, _ = _make_pull_trace_text(0.56, 0.0005, n_chunks=26, include_exact_chunk_dup=True)
+            lines = base_txt.splitlines()
+            dup_idxs = [i for i, ln in enumerate(lines) if ln.startswith("20000 ")]
+            self.assertEqual(len(dup_idxs), 2)
+            parts = lines[dup_idxs[0]].split()
+            p_a = list(parts)
+            p_b = list(parts)
+            p_a[4] = "2240.000000000"
+            p_b[4] = "2240.000000001"
+            row_a, row_b = " ".join(p_a), " ".join(p_b)
+            for first_r, second_r in ((row_a, row_b), (row_b, row_a)):
+                mod = list(lines)
+                mod[dup_idxs[0]] = first_r
+                mod[dup_idxs[1]] = second_r
+                fp = tp / "sub_eps.txt"
+                fp.write_text("\n".join(mod) + "\n", encoding="utf-8")
+                _, _, ok, rsn = pack.parse_pull_trace_strict(fp, peel_stop_params=peel_params)
+                self.assertFalse(ok)
+                self.assertIn("conflicting_duplicate_step:20000:F_top_nN", rsn)
+            # Identical Decimal value with equivalent trailing zeros (2240.0 vs 2240.000000000) IS accepted cleanly
+            p_eq = list(parts)
+            p_eq[4] = "2240.0"
+            mod_eq = list(lines)
+            mod_eq[dup_idxs[0]] = row_a
+            mod_eq[dup_idxs[1]] = " ".join(p_eq)
+            fp_eq = tp / "exact_eq.txt"
+            fp_eq.write_text("\n".join(mod_eq) + "\n", encoding="utf-8")
+            _, stats_eq, ok_eq, rsn_eq = pack.parse_pull_trace_strict(fp_eq, peel_stop_params=peel_params)
+            self.assertTrue(ok_eq, rsn_eq)
+            assert stats_eq is not None
+            self.assertEqual(stats_eq["raw_trace_exact_dup_steps"], 1)
+
+    def test_18_r2_b_receipt_1ulp_peak_tamper_rejected_and_raw_scoring_invariant(self) -> None:
+        """R2-B: 1-ULP receipt peak tamper (2240.0 -> 2240.0000000000005 nN) MUST be rejected; exact 2.0 tie stays False."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r2b_") as td:
+            out_dir = Path(td) / "out"
+            base_runner = _build_mock_lammps_runner([])
+
+            def _tie_runner(lmp_bin: str, deck_filename: str, cwd: Path, deadline_monotonic: float | None):
+                rc, out, err, wall, to = base_runner(lmp_bin, deck_filename, cwd, deadline_monotonic)
+                if deck_filename == "in.peel" and "2.400000e+03" in (cwd / deck_filename).read_text(encoding="utf-8"):
+                    # Exact 2.000000x tie: pouch=0.28 MPa (1120 nN), mold_2x=0.56 MPa (2240.0 nN)
+                    tr_txt, _ = _make_pull_trace_text(0.56, 0.0008, n_chunks=26, include_exact_chunk_dup=True)
+                    (cwd / "pull_trace.txt").write_text(tr_txt, encoding="utf-8", newline="\n")
+                return rc, out, err, wall, to
+
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_tie_runner):
+                rc = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--tracks", pack.TRACK_6C, "--workers", "2", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc, 0)
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--tracks", pack.TRACK_6C]), 0)
+            an0 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(an0["n_verified_arms"], 8)
+            self.assertIs(an0["evaluation"]["track_6c_multiseed"]["per_seed"]["s202"]["conditions"]["mold_2x"]["strict_gt_2p0x_met"], False)
+
+            # Tamper ONLY receipt["F_top_max_nN_exact"] by 1 ULP: 2240.0 -> 2240.0000000000005 (pull_trace unchanged!)
+            cid = "S6C_fcr2x_all_mold20_s202"
+            arm_dir = out_dir / "arms" / cid
+            rec = json.loads((arm_dir / "receipt.json").read_text(encoding="utf-8"))
+            self.assertEqual(rec["F_top_max_nN_exact"], 2240.0)
+            rec["F_top_max_nN_exact"] = 2240.0000000000005
+            _refresh_arm_artifact_hashes(arm_dir, rec)
+
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--tracks", pack.TRACK_6C]), 0)
+            an1 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(an1["n_verified_arms"], 7)
+            self.assertIn(cid, an1["unverified_diagnostics"])
+            self.assertIn("raw_peel_exact_field_mismatch:F_top_max_nN_exact", an1["unverified_diagnostics"][cid]["reasons"])
+
+    def test_19_r2_c_mix45_interior_uz_tamper_rejected_while_mode2_freez_allowed(self) -> None:
+        """R2-C: +0.100 um interior uz tamper on mix45 MUST be rejected (endpoints unchanged); mode2_freez free z stays valid."""
+        specs_by_id = {sp["case_id"]: sp for sp in pack.build_followup_23run_specs()}
+        sp_m45 = specs_by_id["S8_mix45_mold20_s101_v0p05_p95_ext"]
+        sp_fz = specs_by_id["S8_mode2_freez_mold20_s202_v0p025_p95"]
+        with tempfile.TemporaryDirectory(prefix="wad23_r2c_") as td:
+            tp = Path(td)
+            txt = _make_shear_trace_text("mix45", 0.05, 1.60)
+            lines = txt.splitlines()
+            idx_200200 = next(i for i, ln in enumerate(lines) if ln.startswith("200200 "))
+            parts = lines[idx_200200].split()
+            parts[3] = f"{float(parts[3]) + 0.100:.6f}"  # exact Codex R2-C counterexample (+0.100 um)
+            lines[idx_200200] = " ".join(parts)
+            p_bad = tp / "mix45_bad_uz.txt"
+            p_bad.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            last = lines[-1].split()
+            good_done = {"ux": float(last[2]), "uz": float(last[3]), "Fx": float(last[4]), "Fz": float(last[5])}
+            _, ok_b, rsn_b = pack.verify_8b1_shear_trace_strict(p_bad, sp_m45, good_done)
+            self.assertFalse(ok_b)
+            self.assertIn("shear_mix45_uz_kinematic_mismatch:step_200200", rsn_b)
+
+            # mode2_freez has physically free z-dilation -> arbitrary finite uz MUST still pass!
+            fz_txt = _make_shear_trace_text("mode2_freez", 0.025, 0.80)
+            fz_lines = fz_txt.splitlines()
+            idx_f = next(i for i, ln in enumerate(fz_lines) if ln.startswith("200200 "))
+            fparts = fz_lines[idx_f].split()
+            fparts[3] = f"{float(fparts[3]) + 0.100:.6f}"
+            fz_lines[idx_f] = " ".join(fparts)
+            p_fz = tp / "freez_dilate.txt"
+            p_fz.write_text("\n".join(fz_lines) + "\n", encoding="utf-8")
+            flast = fz_lines[-1].split()
+            fz_done = {"ux": float(flast[2]), "uz": float(flast[3]), "Fx": float(flast[4]), "Fz": float(flast[5])}
+            _, ok_fz, rsn_fz = pack.verify_8b1_shear_trace_strict(p_fz, sp_fz, fz_done)
+            self.assertTrue(ok_fz, rsn_fz)
+
+    def test_20_r2_d_reformatted_s101_json_as_s202_and_cross_seed_geom_copy_rejected(self) -> None:
+        """R2-D: re-serialized canonical s101 JSON (different file SHA, same geometry) as s202 MUST be rejected on intake & offline."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r2d_") as td:
+            tp = Path(td)
+            # 1) Exact Codex R2-D counterexample: compact re-serialized s101 JSON offered as s202 with matching manifest!
+            s101_obj = json.loads((pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_text(encoding="utf-8"))
+            reformatted_bytes = json.dumps(s101_obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            reformatted_file_sha = pack._sha256_bytes(reformatted_bytes)
+            self.assertNotEqual(reformatted_file_sha, pack.CANONICAL_NW_S101_SHA256)
+
+            forged_nw = tp / "forged_nw"
+            forged_nw.mkdir()
+            (forged_nw / "_settled_nonwoven_cnf_s101.json").write_bytes((pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_bytes())
+            (forged_nw / "_settled_nonwoven_cnf_s202.json").write_bytes(reformatted_bytes)
+            forged_manifest = {
+                "pack_version": pack.PACK_VERSION,
+                "seeds": {
+                    "s101": {
+                        "seed": 101,
+                        "origin": "CANONICAL_AUDITED_STAGE6_S101",
+                        "init_cnf_sha256": pack.compute_init_cnf_sha256(101),
+                        "settled_file_sha256": pack.CANONICAL_NW_S101_SHA256,
+                        "settled_geom_sha256": pack.CANONICAL_NW_S101_GEOM_SHA256,
+                        "lammps_bin_sha256": MOCK_SHA_A,
+                    },
+                    "s202": {
+                        "seed": 202,
+                        "origin": "IMPORTED_MANIFEST_VERIFIED_CACHE",
+                        "init_cnf_sha256": pack.compute_init_cnf_sha256(202),
+                        "settled_file_sha256": reformatted_file_sha,
+                        "settled_geom_sha256": pack.CANONICAL_NW_S101_GEOM_SHA256,
+                        "lammps_bin_sha256": MOCK_SHA_A,
+                    },
+                },
+            }
+            (forged_nw / pack.NW_MANIFEST_NAME).write_text(json.dumps(forged_manifest, indent=2) + "\n", encoding="utf-8")
+
+            with self.assertRaises(RuntimeError):
+                pack._load_and_validate_nw_json(forged_nw / "_settled_nonwoven_cnf_s202.json", 202)
+            with self.assertRaises(RuntimeError):
+                pack.prepare_settled_nonwoven_caches([101, 202], "lmp_serial", MOCK_SHA_A, tp / "out_intake", forged_nw, 1, None)
+            _, _, _, ok_v, rsn_v = pack.validate_nw_cache_entry(forged_nw, 202, expected_lammps_bin_sha256=MOCK_SHA_A)
+            self.assertFalse(ok_v)
+            self.assertIn("collides with canonical s101 geometry", rsn_v)
+
+            # 2) Cross-seed re-serialized geometry copy (s202 geometry copied as s303) MUST also be rejected!
+            cross_nw = tp / "cross_nw"
+            _write_fake_nw_caches(cross_nw, lmp_bin_sha=MOCK_SHA_A)
+            s202_obj = json.loads((cross_nw / "_settled_nonwoven_cnf_s202.json").read_text(encoding="utf-8"))
+            s303_dup_bytes = json.dumps(s202_obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            (cross_nw / "_settled_nonwoven_cnf_s303.json").write_bytes(s303_dup_bytes)
+            cm = json.loads((cross_nw / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            cm["seeds"]["s303"]["settled_file_sha256"] = pack._sha256_bytes(s303_dup_bytes)
+            cm["seeds"]["s303"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(s202_obj)
+            (cross_nw / pack.NW_MANIFEST_NAME).write_text(json.dumps(cm, indent=2) + "\n", encoding="utf-8")
+            _, _, _, ok_c, rsn_c = pack.validate_nw_cache_entry(cross_nw, 303, expected_lammps_bin_sha256=MOCK_SHA_A)
+            self.assertFalse(ok_c)
+            self.assertIn("collision", rsn_c)
+
+    def test_21_r2_e_prior_8b1_engine_mismatch_bad_hex_bad_timestamp_rejected(self) -> None:
+        """R2-E: prior 8B1 engine mismatch (A vs B), non-hex digest, and unparseable timestamp MUST yield peer_valid=False & null deltas."""
+        with tempfile.TemporaryDirectory(prefix="wad23_r2e_") as td:
+            tp = Path(td)
+            out_dir = tp / "out"
+            nw_dir = tp / "nw"
+            _write_fake_nw_caches(nw_dir, lmp_bin_sha=MOCK_SHA_A)
+            calls: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls)):
+                self.assertEqual(
+                    pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_dir), "--tracks", pack.TRACK_8B1, "--workers", "2", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"]),
+                    0,
+                )
+
+            # Case 1: Valid format engine B != current engine A -> MUST be rejected (peer_valid=False, deltas=None)!
+            p_diff = tp / "_done_diff.json"
+            p_diff.write_text(json.dumps(_make_valid_prior_b1_peer(303, bin_sha=MOCK_SHA_B)) + "\n", encoding="utf-8")
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--prior-archive", str(p_diff)]), 0)
+            rp1 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))["evaluation"]["track_8b1_ext_exploratory"]["optional_same_seed_rate_pairs_from_prior_archive"]["s303"]
+            self.assertIs(rp1["peer_valid"], False)
+            self.assertIs(rp1["engine_matched"], False)
+            self.assertIsNone(rp1["delta_tau_max_pct"])
+            self.assertIsNone(rp1["delta_G_II_excess_pct"])
+
+            # Case 2: Non-hex digest "not-a-sha-digest" & unparseable timestamp "unknown" -> MUST be rejected!
+            bad_prov = _make_valid_prior_b1_peer(303, bin_sha=MOCK_SHA_A)
+            bad_prov["lammps_bin_sha256_16"] = "not-a-sha-digest"
+            bad_prov["timestamp_utc"] = "unknown"
+            p_bad = tp / "_done_badprov.json"
+            p_bad.write_text(json.dumps(bad_prov) + "\n", encoding="utf-8")
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--prior-archive", str(p_bad)]), 0)
+            rp2 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))["evaluation"]["track_8b1_ext_exploratory"]["optional_same_seed_rate_pairs_from_prior_archive"]["s303"]
+            self.assertIs(rp2["peer_valid"], False)
+            self.assertIsNone(rp2["delta_tau_max_pct"])
+            self.assertIsNone(rp2["delta_G_II_excess_pct"])
+
+            # Case 3: Full 64-hex mismatch where first 16 chars match but tail differs -> MUST be rejected!
+            tail_diff_sha = MOCK_SHA_A[:16] + ("f" * 48)
+            bad_full = _make_valid_prior_b1_peer(303, bin_sha=MOCK_SHA_A)
+            bad_full["lammps_bin_sha256"] = tail_diff_sha
+            p_td = tp / "_done_taildiff.json"
+            p_td.write_text(json.dumps(bad_full) + "\n", encoding="utf-8")
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--prior-archive", str(p_td)]), 0)
+            rp3 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))["evaluation"]["track_8b1_ext_exploratory"]["optional_same_seed_rate_pairs_from_prior_archive"]["s303"]
+            self.assertIs(rp3["peer_valid"], False)
+            self.assertIsNone(rp3["delta_tau_max_pct"])
+
+            # Case 4: Matching 64-hex & valid UTC timestamp -> peer_valid=True & non-null deltas!
+            good_full = _make_valid_prior_b1_peer(303, bin_sha=MOCK_SHA_A)
+            good_full["lammps_bin_sha256"] = MOCK_SHA_A
+            p_ok = tp / "_done_ok.json"
+            p_ok.write_text(json.dumps(good_full) + "\n", encoding="utf-8")
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_dir), "--prior-archive", str(p_ok)]), 0)
+            rp4 = json.loads((out_dir / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))["evaluation"]["track_8b1_ext_exploratory"]["optional_same_seed_rate_pairs_from_prior_archive"]["s303"]
+            self.assertIs(rp4["peer_valid"], True)
+            self.assertIs(rp4["engine_matched"], True)
+            self.assertIsNotNone(rp4["delta_tau_max_pct"])
+            self.assertIsNotNone(rp4["delta_G_II_excess_pct"])
+
+    def test_22_r2_f_peel_premature_stop_0p020um_rejected_and_valid_early_or_cap_pass(self) -> None:
+        """R2-F: 7C/6C premature stop at 40,000 steps (0.020 um < 0.25 um) MUST fail fresh & offline; valid early-stop & cap pass."""
+        specs_by_id = {sp["case_id"]: sp for sp in pack.build_followup_23run_specs()}
+        sp_7c = specs_by_id["S7C_plam30_B_s101_p95"]
+        sp_6c = specs_by_id["S6C_fcr2x_all_mold20_s202"]
+        with tempfile.TemporaryDirectory(prefix="wad23_r2f_") as td:
+            tp = Path(td)
+            # 1) Exact Codex R2-F counterexample: 40,000 steps (0.020 um at v=0.10 m/s) -> REJECTED!
+            tr_short, _ = _make_pull_trace_text(0.58, 0.0005, n_chunks=2, v_pull=0.10)
+            p_short = tp / "short_7c.txt"
+            p_short.write_text(tr_short, encoding="utf-8")
+            _, _, ok_s7, rsn_s7 = pack.parse_pull_trace_strict(p_short, peel_stop_params=pack.get_peel_stop_params(sp_7c))
+            self.assertFalse(ok_s7)
+            self.assertIn("peel_premature_stop_without_predicate", rsn_s7)
+            _, _, ok_s6, rsn_s6 = pack.parse_pull_trace_strict(p_short, peel_stop_params=pack.get_peel_stop_params(sp_6c))
+            self.assertFalse(ok_s6)
+            self.assertIn("peel_premature_stop_without_predicate", rsn_s6)
+
+            # 2) Valid early-stop at 520,000 steps (0.260 um, 2 low-force chunks >= 0.25 um after peak) -> PASS!
+            tr_ok, _ = _make_pull_trace_text(0.58, 0.0005, n_chunks=26, v_pull=0.10, include_exact_chunk_dup=True)
+            p_ok = tp / "ok_early.txt"
+            p_ok.write_text(tr_ok, encoding="utf-8")
+            _, st_ok, ok_e, rsn_e = pack.parse_pull_trace_strict(p_ok, peel_stop_params=pack.get_peel_stop_params(sp_7c))
+            self.assertTrue(ok_e, rsn_e)
+            assert st_ok is not None
+            self.assertEqual(st_ok["peel_completion_mode"], "EARLY_STOP_PREDICATE_MET")
+
+            # 3) Valid full cap completion at 2,800,000 steps (1.40 um, force never triggers early-stop) -> PASS!
+            tr_cap, _ = _make_pull_trace_text(0.58, 0.05, n_chunks=140, v_pull=0.10, stay_above_stop=True)
+            p_cap = tp / "ok_cap.txt"
+            p_cap.write_text(tr_cap, encoding="utf-8")
+            _, st_cap, ok_c, rsn_c = pack.parse_pull_trace_strict(p_cap, peel_stop_params=pack.get_peel_stop_params(sp_7c))
+            self.assertTrue(ok_c, rsn_c)
+            assert st_cap is not None
+            self.assertEqual(st_cap["peel_completion_mode"], "REACHED_MAX_DISP_CAP")
+
+            # 4) End-to-end fresh RUN_ALL rejection when mock engine stops 7C 30 MPa s101 prematurely at 40,000 steps!
+            out_dir = tp / "out_7c"
+            nw_dir = tp / "nw_7c"
+            _write_fake_nw_caches(nw_dir, lmp_bin_sha=MOCK_SHA_A)
+            base_runner = _build_mock_lammps_runner([])
+
+            def _premature_7c_runner(lmp_bin: str, deck_filename: str, cwd: Path, deadline_monotonic: float | None):
+                rc, out, err, wall, to = base_runner(lmp_bin, deck_filename, cwd, deadline_monotonic)
+                if "S7C_plam30_B_s101_p95" in cwd.name:
+                    tr_p, last_p = _make_pull_trace_text(0.58, 0.0005, n_chunks=2, v_pull=0.10)
+                    (cwd / "pull_trace.txt").write_text(tr_p, encoding="utf-8", newline="\n")
+                    p0 = _make_pairs_dump_text(0, 28, 0.192)
+                    p1 = _make_pairs_dump_text(last_p, 20, 0.193)
+                    (cwd / "pairs.dump").write_text(p0 + p1, encoding="utf-8", newline="\n")
+                    (cwd / "atoms_key.dump").write_text(
+                        _make_atoms_key_dump_text(0.02, last_p, pack.EXPECTED_ATOM_COUNTS_7C, 0.72, 1.0),
+                        encoding="utf-8",
+                        newline="\n",
+                    )
+                return rc, out, err, wall, to
+
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_premature_7c_runner):
+                rc_f = pack.main(["--mode", "run-all", "--out-dir", str(out_dir), "--nw-cache-dir", str(nw_dir), "--tracks", pack.TRACK_7C, "--workers", "4", "--skip-lmp-qualify", "--mock-lmp-sha256", MOCK_SHA_A, "--confirm-design-go"])
+            self.assertEqual(rc_f, 1)  # FAILED_INCOMPLETE because S7C_plam30_B_s101_p95 refused publication!
+            sub = json.loads((out_dir / "wad_followup_subset_track_7c_bridge_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(sub["n_verified_arms"], 11)
+            self.assertIsNone(sub["evaluation"]["track_7c_bridge"]["per_seed"]["s101"]["bracket_nominal_MPa"])
 
 
 if __name__ == "__main__":
