@@ -89,11 +89,16 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
         "Authentic, genuinely funny Korean slice-of-life financial 6-cut webtoon / instatoon following "
         "data/comics/COMIC_QUALITY_RULES.md. THIS IS A REAL COMIC, NOT AN INFOGRAPHIC OR NEWS REPORT! "
         "Do NOT stuff 6-10 market stats, flow tables, or textbook lectures into panels (detailed stats live in the cards below). "
-        "Build ONE relatable human comedy story sparked by today's market mood using emotion, hubris, foreshadowing, "
+        "Build ONE relatable human comedy story sparked by today's most interesting market mood OR hot news topic "
+        "(do NOT limit episodes to KOSPI/KOSDAQ index moves — freely pick any hot news/theme like AI security, "
+        "semiconductors, FX/travel, FOMC, earnings, or retail trends that yields the funniest everyday episode!) "
+        "using emotion, hubris, foreshadowing, "
         "comic timing, visual gags (vibrating phone, soul leaving body, lunch receipt, kimbap, raincloud), and a laugh-out-loud "
         "punchline. Use only 1-2 accurate trigger numbers total (with index name, observation time, and '전일 대비' when showing %). "
-        "Make EVERY episode visually fresh and varied (different locations, color moods, camera angles, header styling — "
-        "NEVER clone yesterday's poses or office window template; NO '1컷/2컷' caption boxes). "
+        "Make EVERY episode visually fresh and varied (different locations, color moods, camera angles, header styling, "
+        "AND fresh relatable Korean everyday characters fitting that day's story — characters do NOT need to be fixed to the "
+        "same two people every day! Keep the clean, expressive Korean webtoon/instatoon lineart style; NEVER clone yesterday's "
+        "poses or layout; NO '1컷/2컷' caption boxes). Keep time-of-day actions 100% realistic for Korean daily life! "
         "Include exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.' and accurate speech bubble tails." + cameo_hint
     )
 
