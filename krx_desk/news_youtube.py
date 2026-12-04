@@ -11,8 +11,15 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import urlparse
 
-import feedparser
-import requests
+try:
+    import feedparser  # type: ignore
+except ImportError:  # pragma: no cover - clean Cloudflare Pages CI (Flask + stdlib only)
+    feedparser = None  # type: ignore
+
+try:
+    import requests  # type: ignore
+except ImportError:  # pragma: no cover - clean Cloudflare Pages CI (Flask + stdlib only)
+    requests = None  # type: ignore
 
 from .config import HTTP_HEADERS, YOUTUBE_CHANNELS
 
@@ -187,7 +194,7 @@ def sync_hot_topic_sources(briefing: dict[str, Any]) -> dict[str, Any]:
     return briefing
 
 
-def fetch_naver_main_news(session: requests.Session, limit: int = 20) -> list[dict[str, Any]]:
+def fetch_naver_main_news(session: Any, limit: int = 20) -> list[dict[str, Any]]:
     url = f"https://m.stock.naver.com/api/news/list?category=mainnews&pageSize={limit}&page=1"
     out: list[dict[str, Any]] = []
     try:
@@ -215,7 +222,9 @@ def fetch_naver_main_news(session: requests.Session, limit: int = 20) -> list[di
     return out
 
 
-def fetch_rss_news(session: requests.Session) -> list[dict[str, Any]]:
+def fetch_rss_news(session: Any) -> list[dict[str, Any]]:
+    if feedparser is None:
+        raise RuntimeError("feedparser 패키지가 설치되어 있지 않습니다.")
     feeds = [
         ("매일경제 증권", "https://www.mk.co.kr/rss/50200011/"),
         ("연합뉴스 경제", "https://www.yna.co.kr/rss/economy.xml"),
@@ -260,8 +269,10 @@ def fetch_rss_news(session: requests.Session) -> list[dict[str, Any]]:
     return out
 
 
-def fetch_youtube_finance(session: requests.Session, per_channel: int = 6) -> list[dict[str, Any]]:
+def fetch_youtube_finance(session: Any, per_channel: int = 6) -> list[dict[str, Any]]:
     """경제·주식 유튜브 공식 Atom 피드 수집 (API 키 불필요)."""
+    if feedparser is None:
+        raise RuntimeError("feedparser 패키지가 설치되어 있지 않습니다.")
     videos: list[dict[str, Any]] = []
     for ch in YOUTUBE_CHANNELS:
         cid = ch["channel_id"]

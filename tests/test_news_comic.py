@@ -68,6 +68,31 @@ def test_validate_briefing_timestamps_and_sync_sources():
     assert tp["video_count"] == 1
 
 
+def test_clean_ci_stdlib_only_imports_without_feedparser_or_requests():
+    """Cloudflare Pages 클린 CI(Flask + 표준 라이브러리) 환경에서 news_youtube·content·freeze가 정상 임포트되어야 한다."""
+    import subprocess
+    import sys
+
+    code = (
+        "import importlib.abc, sys\n"
+        "BLOCKED = {'feedparser', 'requests', 'numpy', 'pandas', 'bs4', 'lxml', 'PIL', 'apscheduler'}\n"
+        "class Blocker(importlib.abc.MetaPathFinder):\n"
+        "    def find_spec(self, fullname, path, target=None):\n"
+        "        if fullname.split('.')[0] in BLOCKED:\n"
+        "            raise ModuleNotFoundError(f'blocked in clean CI: {fullname}')\n"
+        "        return None\n"
+        "sys.meta_path.insert(0, Blocker())\n"
+        "from krx_desk import news_youtube\n"
+        "from webapp import content, freeze\n"
+        "assert callable(news_youtube.validate_briefing_timestamps)\n"
+        "assert callable(news_youtube.sync_hot_topic_sources)\n"
+        "assert callable(content.load_briefing)\n"
+        "assert callable(freeze.build_dist)\n"
+    )
+    res = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+
+
 def test_dedupe_videos_prefers_full_watch_over_shorts():
     vids = [
         {"channel": "한국경제TV", "title": "코스피 5500선 탈환! 전력설비 급등", "url": "https://www.youtube.com/shorts/aaa"},
