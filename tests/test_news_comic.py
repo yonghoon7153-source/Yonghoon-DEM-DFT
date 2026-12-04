@@ -33,6 +33,10 @@ def test_rss_utc_timestamp_converted_to_kst():
     # Future-timestamp guard: KST value wrongly tagged GMT (+9h ahead of ref_now) recovers to KST
     entry_future_bad = {"published": "Fri, 04 Dec 2026 11:14:33 GMT"}
     assert news_youtube._fmt_parsed_time(entry_future_bad, now_kst=ref) == "2026-12-04 11:14"
+    # Explicit +09:00 slightly ahead of ref_now (e.g. 13:25 vs 13:10) MUST preserve 13:25 (never corrupt to 04:25!)
+    ref_1310 = datetime(2026, 12, 4, 13, 10, tzinfo=timezone(timedelta(hours=9)))
+    entry_explicit_future = {"published": "Fri, 04 Dec 2026 13:25:00 +09:00"}
+    assert news_youtube._fmt_parsed_time(entry_explicit_future, now_kst=ref_1310) == "2026-12-04 13:25"
 
 
 def test_validate_briefing_timestamps_and_sync_sources():

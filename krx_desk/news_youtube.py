@@ -96,6 +96,7 @@ def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
     raw = str(entry.get("published", "") or entry.get("updated", "")).strip()
     ref_now = now_kst if now_kst is not None else datetime.now(KST)
     dt_kst: datetime | None = None
+    explicit_non_utc_tz = False
 
     if raw:
         # Normalize RFC-2822 colon timezone offsets like 'Fri, 04 Dec 2026 11:14:33 +09:00' -> '+0900'
@@ -104,12 +105,18 @@ def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
             dt = email.utils.parsedate_to_datetime(rfc_norm)
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
+            else:
+                off = dt.utcoffset()
+                explicit_non_utc_tz = off is not None and off != timedelta(0)
             dt_kst = dt.astimezone(KST)
         except Exception:
             try:
                 dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
                 if dt.tzinfo is None:
                     dt = dt.replace(tzinfo=timezone.utc)
+                else:
+                    off = dt.utcoffset()
+                    explicit_non_utc_tz = off is not None and off != timedelta(0)
                 dt_kst = dt.astimezone(KST)
             except Exception:
                 dt_kst = None
@@ -126,15 +133,18 @@ def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
     if dt_kst is None:
         return raw[:16]
 
-    # Sanity guard: never allow an RSS timestamp strictly in the future relative to ref_now (+10m skew)
+    # Sanity guard: ONLY apply -9h recovery when tz was missing/UTC/GMT (e.g. KST mislabeled as GMT).
+    # If publisher explicitly specified a non-UTC offset (like +09:00) and the clock is ahead of ref_now
+    # (e.g. 13:25 vs 13:10), preserve the publisher's timestamp instead of corrupting it to 04:25 so
+    # downstream validators (validate_briefing_timestamps / freeze.py) can flag it honestly!
     if dt_kst > ref_now + timedelta(minutes=10):
-        shifted = dt_kst - timedelta(hours=9)
-        if ref_now - timedelta(days=7) <= shifted <= ref_now + timedelta(minutes=10):
-            logger.warning("RSS 미래 시각 감지(%s > %s) → -9h KST 정규화(%s)", dt_kst.isoformat(), ref_now.isoformat(), shifted.isoformat())
-            dt_kst = shifted
+        if not explicit_non_utc_tz:
+            shifted = dt_kst - timedelta(hours=9)
+            if ref_now - timedelta(days=7) <= shifted <= ref_now + timedelta(minutes=10):
+                logger.warning("RSS 미래 시각 감지(%s > %s, UTC/무표기) → -9h KST 정규화(%s)", dt_kst.isoformat(), ref_now.isoformat(), shifted.isoformat())
+                dt_kst = shifted
         else:
-            logger.warning("RSS 비정상 미래 시각 감지(%s > %s) → 수집 시각 상한으로 보정", dt_kst.isoformat(), ref_now.isoformat())
-            dt_kst = ref_now
+            logger.warning("RSS 명시적 오프셋 미래 시각 감지(%s > %s) → 원문 시각 보존(검증 대기)", dt_kst.isoformat(), ref_now.isoformat())
 
     return dt_kst.strftime("%Y-%m-%d %H:%M")
 

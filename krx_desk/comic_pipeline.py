@@ -84,17 +84,17 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
             break
 
     # Art direction for Gemini token image-generator (real Korean 6-cut webtoon)
-    # Follows accumulated lessons in data/comics/COMIC_QUALITY_RULES.md & golden ref data/comics/2026-12-03/sheet.jpg
+    # Follows data/comics/COMIC_QUALITY_RULES.md — STORY, EMOTION & HUMOR FIRST (never an info-stuffed infographic!)
     webtoon_style = (
-        "Authentic Korean daily-life & finance 6-cut webtoon / instatoon illustration matching the golden style reference "
-        "data/comics/2026-12-03/sheet.jpg and rules in data/comics/COMIC_QUALITY_RULES.md. Clean crisp white background, "
-        "yellow-highlighter title banner, NO clunky '1컷/2컷' caption boxes inside panels. Dynamic camera pacing: "
-        "Cut 1 Minsu solo close-up, Cut 2 Seonbae solo close-up, Cut 3 two-shot buildup, Cut 4 dramatic radial speedlines "
-        "shock close-up with big clear phone screen, Cut 5 two-shot with signed number table (NEVER same-direction +/- bars), "
-        "Cut 6 comedic twist punchline (NEVER textbook lecture). Consistent characters: Minsu (left, round glasses, beige knit) "
-        "and Seonbae (right, navy cardigan, white mug). Always label index names, exact observation time, '전일 대비' for daily "
-        "change %, and exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.'. Single continuous storyline "
-        "across all 6 panels. Strict left-to-right speech bubbles with accurate tails." + cameo_hint
+        "Authentic, genuinely funny Korean slice-of-life financial 6-cut webtoon / instatoon following "
+        "data/comics/COMIC_QUALITY_RULES.md. THIS IS A REAL COMIC, NOT AN INFOGRAPHIC OR NEWS REPORT! "
+        "Do NOT stuff 6-10 market stats, flow tables, or textbook lectures into panels (detailed stats live in the cards below). "
+        "Build ONE relatable human comedy story sparked by today's market mood using emotion, hubris, foreshadowing, "
+        "comic timing, visual gags (vibrating phone, soul leaving body, lunch receipt, kimbap, raincloud), and a laugh-out-loud "
+        "punchline. Use only 1-2 accurate trigger numbers total (with index name, observation time, and '전일 대비' when showing %). "
+        "Make EVERY episode visually fresh and varied (different locations, color moods, camera angles, header styling — "
+        "NEVER clone yesterday's poses or office window template; NO '1컷/2컷' caption boxes). "
+        "Include exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.' and accurate speech bubble tails." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')
