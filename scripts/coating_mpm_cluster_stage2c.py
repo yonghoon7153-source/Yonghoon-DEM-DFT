@@ -4,29 +4,29 @@
 Scope: DEVELOPMENT_DATA_ONLY (study_scope=DEVELOPMENT_GRID_DT_DEPTH_CONVERGENCE,
 physics_result=False, stage3_go=False, three_dimensional_go=False).
 
-Design locks addressing Codex pre-launch audit (B-01, B-02, X-01):
+Design locks (B-01 CLOSED; R2 closures for S2C-01..S2C-07):
   - B-01: Continuous 7-SE cluster centers and curved AM coordinates are fixed at GRID_REF=200
     with exact integer-cell horizontal shift x_shift_phys=-0.15 (-30/-45/-60 cells at grid=200/300/400).
     Blade initial/terminal coordinates and phase durations are fixed in physical units with exact
-    phase-aligned sub-steps dt_P = T_P / ceil(T_P / dt_nominal) <= dt_nominal (zero ceiling overshoot
-    and zero tiny remainder-step noise). Both fixed physical observation width (w_phys=1.5/200) and
-    grid-scaled observation width (w_grid=1.5/grid) are recorded at every step and phase snapshot.
-  - B-02: Self-contained 36-arm balanced matrix covering:
-      * 2-seed design-layout grid ladders (s202 asymmetric + s101 symmetric, including smallest S/F
-        margin at mu=0.5) across cells={12, 18, 24} x mu={0.0, 0.5} x {S, F} (24 arms),
-      * s202 timestep separation dt_scale=0.5 at BOTH 12c and 24c x mu={0.0, 0.5} x {S, F} (8 arms),
-      * s202 physical pinch-depth sensitivity pinch_frac={0.25, 0.55} at 12c mu=0.5 x {S, F} (4 arms,
-        paired with 0.40) using a common release clearance height y_rel_target = y_top0 + 0.15*H and
-        a common contact-free observation phase HOLD_FREE of duration (0.10*H)/v_blade.
-    Instantaneous J/dt peak is supplemented with exact physical-interval impulse (pinch_impulse_total,
-    pinch_impulse_common_25), pinch work (pinch_work_norm), fixed-window moving mean peak
-    (max_p_blade_window_mean_over_sy), and end-of-PINCH tail mean pressure. Pre-declared convergence
-    criteria evaluate S peak, F peak, AND S/F ratio independently (<=5% and monotone 12->18->24 shrinkage).
-  - X-01: Immutable spec_sha256 binding all 7 pinned sources, driver/observer code hashes, continuous
-    geometry hash, physical path, schedule, and per-arm budget. Atomic staging->verify->publish with
-    crash recovery, unverified-staging quarantine (never losing bytes or mislabeling), run lock,
-    separate offline analysis output, short-override protection of canonical arms, and conflict-checked
-    archive reader.
+    phase-aligned sub-steps dt_P = T_P / ceil(T_P / dt_nominal) <= dt_nominal. Both fixed physical
+    observation width (w_phys=1.5/200) and grid-scaled observation width (w_grid=1.5/grid) are
+    recorded at every step and phase snapshot.
+  - B-02 (S2C-01, S2C-02, S2C-05, S2C-06): Self-contained 36-arm matrix (s202/s101 12/18/24c,
+    s202 12c & 24c dt/2, s202 12c pinch_frac=0.25/0.40/0.55 with common release clearance
+    y_rel_target=y_top0+0.15*H and common contact-free HOLD_FREE phase).
+    * S2C-01: Strict phase-completion gating: uncompleted PINCH/common-25%/RELEASE/HOLD_FREE metrics
+      are null in completed-phase columns while observed-prefix values live in separate *_observed
+      columns; free-residual statistics require BOTH endpoint_complete and hold_free_contact_free.
+    * S2C-02: Exact O(N) continuous supremum of the fixed physical-time window mean over [0, T-W],
+      evaluating BOTH right-aligned (b=cum_t[k]) and left-aligned (a=cum_t[i]) vertices + endpoints.
+    * S2C-05: Closed 5% boundary rule explicitly uses rel <= 0.05 + BOUNDARY_EPS (1e-12).
+    * S2C-06: Optional Stage 2B cross-check labels whole-trace vs PINCH peaks and peak phases cleanly.
+  - X-01 (S2C-03, S2C-04, S2C-07): Immutable spec_sha256, complete verification of EVERY contract-,
+    trace-, and NPZ-derived field in result.json (including y_rel_target, max_load_pinch_frac, and
+    mean_d_minor-backed end_of_pinch/end_of_release flattening), cross-platform OS kernel advisory
+    file lock (fcntl.flock / msvcrt.locking) held across full read->publish in BOTH RUN_ALL and
+    ANALYZE_ONLY with automatic kernel release on owner crash, unverified staging quarantine,
+    short-override canonical arm protection, and 9.0h per-arm limit_s inside 10h Slurm window.
 """
 from __future__ import annotations
 
@@ -66,6 +66,16 @@ try:
 except ImportError:  # Windows
     resource = None  # type: ignore[assignment]
 
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None  # type: ignore[assignment]
+
+try:
+    import msvcrt
+except ImportError:  # POSIX
+    msvcrt = None  # type: ignore[assignment]
+
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
@@ -91,9 +101,10 @@ REL_CLEARANCE_FRAC = 0.15  # y_rel_target = y_top0 + 0.15 * h_clust0
 HOLD_FREE_DIST_FRAC = 0.10  # T_hold_free = (0.10 * h_clust0) / v_blade
 WINDOW_DIST_FRAC = 0.02  # W_win = (0.02 * h_clust0) / v_blade
 COMMON_PINCH_FRAC = 0.25  # common indentation interval [0, 0.25*H + 0.8*H_REF]
-DEFAULT_ARM_LIMIT_S = 36000.0  # 10.0 hours per-arm safety timeout
+DEFAULT_ARM_LIMIT_S = 32400.0  # 9.0 hours per-arm safety timeout inside 10.0h Slurm window (1.0h margin)
 
 CONVERGENCE_REL_TOL = 0.05
+BOUNDARY_EPS = 1e-12  # S2C-05: closed-boundary numerical slack for binary-float rounding at exact 5.0%
 DENOM_FLOOR = 1e-6
 PREC_FLOOR = 1e-9
 
@@ -126,6 +137,7 @@ STAGE2C_COLS = (
     "f_am_n_over_syD",
     "cluster_ar",
     "mean_grain_ar",
+    "mean_d_minor",
     "theta_cov_phys_deg",
     "n_se_touch_phys",
     "theta_cov_grid_deg",
@@ -265,19 +277,24 @@ def _exact_pinch_window_stats(
     pinch_ps: list[float] | np.ndarray,
     w_win: float,
 ) -> dict[str, Any]:
-    """Exact O(N) piecewise-constant fixed physical-time window mean over PINCH steps.
+    """Exact O(N) continuous supremum of fixed physical-time window mean over piecewise-constant PINCH trace (S2C-02).
 
-    Integrates p(t) dt over [t_k - w_win, t_k] with exact partial boundary step weighting.
+    Since p(t) is piecewise-constant on [cum_t[i], cum_t[i+1]], I(a) = integral_{a}^{a+W} p(tau) dtau
+    is continuous and piecewise-linear on [0, T - W] with slope changes only when `a` hits cum_t[i]
+    (left-aligned) or `a + W` hits cum_t[k] (right-aligned). Evaluating both families plus {0, T-W}
+    recovers the exact global continuous maximum over all real a in [0, T - W].
     """
     dts = np.asarray(pinch_dts, dtype=float)
     ps = np.asarray(pinch_ps, dtype=float)
     n = len(dts)
-    if n == 0 or w_win <= 0.0:
+    w = float(w_win)
+    if n == 0 or w <= 0.0:
         return {
-            "window_duration": float(w_win),
+            "window_duration": w,
             "window_full_coverage": False,
             "max_p_blade_window_mean_over_sy": None,
-            "max_window_end_step_in_pinch": None,
+            "max_window_start_time": None,
+            "max_window_end_time": None,
             "p_blade_pinch_tail_mean_over_sy": None,
         }
     cum_t = np.zeros(n + 1, dtype=float)
@@ -285,39 +302,75 @@ def _exact_pinch_window_stats(
     np.cumsum(dts, out=cum_t[1:])
     np.cumsum(ps * dts, out=cum_imp[1:])
     total_t = float(cum_t[-1])
-    if total_t < float(w_win) - 1e-12:
+    tol = 1e-12 * max(1.0, total_t, w)
+    if total_t < w - tol:
         return {
-            "window_duration": float(w_win),
+            "window_duration": w,
             "window_full_coverage": False,
             "max_p_blade_window_mean_over_sy": None,
-            "max_window_end_step_in_pinch": None,
+            "max_window_start_time": None,
+            "max_window_end_time": None,
             "p_blade_pinch_tail_mean_over_sy": None,
         }
 
-    left = 0
-    max_mean = -1.0
-    max_step = 0
+    def _eval_cum_imp(t_q: float, idx_hint: int) -> tuple[float, int]:
+        if t_q <= 0.0:
+            return 0.0, 0
+        if t_q >= total_t:
+            return float(cum_imp[n]), n - 1
+        idx = idx_hint
+        while idx + 1 < n and float(cum_t[idx + 1]) <= t_q:
+            idx += 1
+        return float(cum_imp[idx]) + float(ps[idx]) * (t_q - float(cum_t[idx])), idx
+
+    best_mean = -1.0
+    best_a = 0.0
+    best_b = min(total_t, w)
     tail_mean = 0.0
+
+    # Pass 1: Right-aligned vertices b = cum_t[k] (including endpoint b = total_t for tail_mean)
+    left_ptr = 0
     for k in range(1, n + 1):
-        tk = float(cum_t[k])
-        if tk < float(w_win) - 1e-12:
+        b = float(cum_t[k])
+        if b < w - tol:
             continue
-        t_lo = max(0.0, tk - float(w_win))
-        while left + 1 < k and float(cum_t[left + 1]) <= t_lo:
-            left += 1
-        # Integral over [t_lo, tk]: partial step `left` + full steps [left+1 .. k-1]
-        imp = (float(cum_imp[k]) - float(cum_imp[left + 1])) + float(ps[left]) * (float(cum_t[left + 1]) - t_lo)
-        mean_val = imp / float(w_win)
-        if mean_val > max_mean:
-            max_mean = mean_val
-            max_step = k
+        a = max(0.0, b - w)
+        f_a, left_ptr = _eval_cum_imp(a, left_ptr)
+        f_b = float(cum_imp[k])
+        span = b - a
+        denom = w if abs(span - w) <= tol else span
+        mean_val = (f_b - f_a) / denom
+        if mean_val > best_mean:
+            best_mean = mean_val
+            best_a = a
+            best_b = b
         if k == n:
             tail_mean = mean_val
+
+    # Pass 2: Left-aligned vertices a = cum_t[i] (including a = 0)
+    right_ptr = 0
+    t_max_a = max(0.0, total_t - w)
+    for i in range(n):
+        a = float(cum_t[i])
+        if a > t_max_a + tol:
+            break
+        b = min(total_t, a + w)
+        f_a = float(cum_imp[i])
+        f_b, right_ptr = _eval_cum_imp(b, right_ptr)
+        span = b - a
+        denom = w if abs(span - w) <= tol else span
+        mean_val = (f_b - f_a) / denom
+        if mean_val > best_mean:
+            best_mean = mean_val
+            best_a = a
+            best_b = b
+
     return {
-        "window_duration": float(w_win),
+        "window_duration": w,
         "window_full_coverage": True,
-        "max_p_blade_window_mean_over_sy": float(max_mean),
-        "max_window_end_step_in_pinch": int(max_step),
+        "max_p_blade_window_mean_over_sy": float(best_mean),
+        "max_window_start_time": float(best_a),
+        "max_window_end_time": float(best_b),
         "p_blade_pinch_tail_mean_over_sy": float(tail_mean),
     }
 
@@ -396,7 +449,8 @@ def _expected_arm_contract(
     am_center = np.array([0.50 + float(x_shift_cells) / float(grid), 0.22], dtype=float)
     se_centers = c2b.build_7disk_se_cluster_seeded(am_center, R_AM, R_SE, geom_grid_ref, seed=int(seed))
     se_centers_sha = hashlib.sha256(np.ascontiguousarray(se_centers, dtype=np.float64).tobytes()).hexdigest()
-    x0, _, vol0 = cl.seed_cluster_disks(se_centers, R_SE, grid)
+    x0, ids0, vol0 = cl.seed_cluster_disks(se_centers, R_SE, grid)
+    _, d_minor0 = c2b._grain_minor_and_ar(x0, ids0, vol0, len(se_centers), D_SE)
 
     y_crown = float(am_center[1]) + R_AM
     y_top0 = float(np.max(se_centers[:, 1])) + R_SE
@@ -544,6 +598,7 @@ def _expected_arm_contract(
         "cells": int(cells),
         "grid": int(grid),
         "grid_ref": int(geom_grid_ref),
+        "h_path_ref": float(h_path_ref),
         "x_shift_phys": float(x_shift_cells) / float(grid),
         "x_shift_cells": int(x_shift_cells),
         "dt_scale": float(dt_scale),
@@ -565,6 +620,7 @@ def _expected_arm_contract(
         "n_se_disks": int(len(se_centers)),
         "n_se_points": int(len(x0)),
         "total_se_vol": float(np.sum(vol0)),
+        "d_minor0": float(d_minor0),
         "am_center": am_center,
         "se_centers0": se_centers,
         "se_centers0_sha256": se_centers_sha,
@@ -592,6 +648,7 @@ def _expected_arm_contract(
         "rel_travel_actual": rel_travel_actual,
         "has_step_override": n_steps_override is not None,
         "n_steps_override": int(n_steps_override) if n_steps_override is not None else None,
+        "pinned_sources": sources_record,
         "code_hashes": code_hashes,
         "spec_sha256": spec_sha256,
     }
@@ -615,7 +672,6 @@ def build_stage2c_specs(out_root: Path, *, limit_s: float = DEFAULT_ARM_LIMIT_S)
         pf_tag = f"{int(round(pinch_frac * 100)):02d}"
         dt_tag = "DT10" if math.isclose(dt_scale, 1.0, abs_tol=1e-12) else "DT05"
         arm_id = f"C2C_{contact}_S{seed}_C{cells:02d}_MU{mu_tag}_{dt_tag}_PF{pf_tag}"
-        # Approximate work score for LPT scheduling: cells^3 * (1/dt_scale) * (1 + pinch_frac)
         work_score = (float(cells) ** 3) * (1.0 / float(dt_scale)) * (1.0 + float(pinch_frac))
         raw_specs.append(
             {
@@ -636,27 +692,23 @@ def build_stage2c_specs(out_root: Path, *, limit_s: float = DEFAULT_ARM_LIMIT_S)
             }
         )
 
-    # Block A1 & A2: 2-seed design-layout 3-point grid ladder (s202 asymmetric + s101 symmetric) = 24 arms
     for block, seed in (("A1_GRID_S202", 202), ("A2_GRID_S101", 101)):
         for cells in (12, 18, 24):
             for mu in (0.0, 0.5):
                 for contact in ("F", "S"):
                     _add(block=block, seed=seed, cells=cells, dt_scale=1.0, pinch_frac=0.40, mu=mu, contact=contact)
 
-    # Block B1 & B2: s202 timestep separation (dt/2) at BOTH 12c and 24c = 8 arms
     for block, cells in (("B1_DT_12C_S202", 12), ("B2_DT_24C_S202", 24)):
         for mu in (0.0, 0.5):
             for contact in ("F", "S"):
                 _add(block=block, seed=202, cells=cells, dt_scale=0.5, pinch_frac=0.40, mu=mu, contact=contact)
 
-    # Block C: s202 physical pinch-depth sensitivity (0.25 & 0.55; paired with A1 0.40) = 4 arms
     for pf in (0.25, 0.55):
         for contact in ("F", "S"):
             _add(block="C_DEPTH_12C_S202", seed=202, cells=12, dt_scale=1.0, pinch_frac=pf, mu=0.5, contact=contact)
 
     assert len(raw_specs) == 36
     assert len({s["arm_id"] for s in raw_specs}) == 36
-    # Longest Processing Time (LPT) first for optimal parallel load balance on 20 CPUs
     raw_specs.sort(key=lambda s: (-s["_work_score"], s["arm_id"]))
     for s in raw_specs:
         s.pop("_work_score", None)
@@ -665,33 +717,79 @@ def build_stage2c_specs(out_root: Path, *, limit_s: float = DEFAULT_ARM_LIMIT_S)
 
 @contextlib.contextmanager
 def _exclusive_run_lock(run_dir: Path, *, purpose: str) -> Iterator[Path]:
-    """Acquire an exclusive sibling lockfile via O_CREAT|O_EXCL to block concurrent writes."""
+    """Cross-platform OS kernel advisory exclusive file lock (S2C-04).
+
+    Uses fcntl.flock(LOCK_EX|LOCK_NB) on POSIX and msvcrt.locking(LK_NBLCK, 1) on Windows.
+    Held across the full read->verify->publish lifecycle in BOTH RUN_ALL and ANALYZE_ONLY.
+    Never unlinks the lockfile (preventing inode races), and is released immediately by the
+    OS kernel if the owning process terminates abnormally (e.g., SIGKILL / os._exit).
+    """
     run_dir.mkdir(parents=True, exist_ok=True)
     lock_path = run_dir / ".stage2c_run.lock"
-    payload = json.dumps(
-        {
-            "pid": os.getpid(),
-            "host": socket.gethostname(),
-            "purpose": purpose,
-            "acquired_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        },
-        indent=2,
-    ) + "\n"
+    fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR, 0o644)
+    locked = False
     try:
-        fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError as exc:
-        raise RuntimeError(f"active Stage 2C run lock present at {lock_path}") from exc
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(payload)
-            f.flush()
-            os.fsync(f.fileno())
+        try:
+            if fcntl is not None:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            elif msvcrt is not None:
+                os.lseek(fd, 0, os.SEEK_SET)
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            else:
+                raise RuntimeError("no OS file-locking backend available")
+            locked = True
+        except OSError as exc:
+            raise RuntimeError(f"active Stage 2C lock held at {lock_path}") from exc
+
+        held_payload = (
+            json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "host": socket.gethostname(),
+                    "purpose": purpose,
+                    "state": "HELD",
+                    "acquired_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                },
+                indent=2,
+            )
+            + "\n"
+        ).encode("utf-8")
+        os.lseek(fd, 0, os.SEEK_SET)
+        os.write(fd, held_payload)
+        os.ftruncate(fd, len(held_payload))
+        os.fsync(fd)
         yield lock_path
     finally:
-        try:
-            lock_path.unlink(missing_ok=True)
-        except OSError:
-            pass
+        if locked:
+            try:
+                rel_payload = (
+                    json.dumps(
+                        {
+                            "pid": os.getpid(),
+                            "host": socket.gethostname(),
+                            "purpose": purpose,
+                            "state": "RELEASED",
+                            "released_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                        },
+                        indent=2,
+                    )
+                    + "\n"
+                ).encode("utf-8")
+                os.lseek(fd, 0, os.SEEK_SET)
+                os.write(fd, rel_payload)
+                os.ftruncate(fd, len(rel_payload))
+                os.fsync(fd)
+            except OSError:
+                pass
+            try:
+                if fcntl is not None:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                elif msvcrt is not None:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+            except OSError:
+                pass
+        os.close(fd)
 
 
 def _quarantine_dir(src_dir: Path, parent_root: Path, arm_id: str, reason: str) -> Path:
@@ -763,19 +861,23 @@ def _verify_trace_and_metrics(
     contract: dict[str, Any],
     domain_exit: dict[str, Any] | None,
     prev_res: dict[str, Any],
-) -> bool:
-    """Strict trace.csv verifier: unique headers, row width, exact per-step dt/time/phase/blade (x,y),
-    finiteness, unilateral bounds, AND exact recomputation of PINCH peaks/impulse/work/windows/hold_free."""
+) -> tuple[bool, float | None]:
+    """Strict trace.csv verifier (S2C-01, S2C-02, S2C-03).
+
+    Verifies exact header, row width, contiguous step/time/dt/phase/blade-(x,y), non-negative
+    unilateral forces, mean_d_minor, AND recomputes EVERY published scalar & phase snapshot in result.json.
+    Returns (ok, final_trace_mean_d_minor).
+    """
     try:
         with trace_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.reader(f)
             header = next(reader, None)
             if not header or any((not isinstance(c, str)) or (not c.strip()) for c in header):
-                return False
+                return False, None
             if len(set(header)) != len(header) or len({c.strip() for c in header}) != len(header):
-                return False
+                return False, None
             if tuple(header) != STAGE2C_COLS:
-                return False
+                return False, None
             expected_cols = len(STAGE2C_COLS)
 
             has_sched = (
@@ -796,7 +898,11 @@ def _verify_trace_and_metrics(
             dt_hold = float(contract["dt_hold"]) if has_sched else 0.0
             v_blade = float(contract["v_blade"]) if has_sched else 0.0
             y_blade0 = float(contract["y_blade0"])
+            h_path_ref = float(contract["h_path_ref"])
+            h_clust0 = float(contract["h_clust0"])
             d_se = float(contract["d_se"])
+            d_minor0 = float(contract["d_minor0"])
+            n_disks_c = int(contract["n_se_disks"])
             traj_tol = 2e-6
 
             def _expected_phase(step_idx: int) -> str | None:
@@ -819,29 +925,34 @@ def _verify_trace_and_metrics(
             pinch_dts: list[float] = []
             pinch_ps: list[float] = []
             peak_p_all = 0.0
-            peak_p_pinch = 0.0
+            peak_p_pinch_obs = 0.0
             max_load_step = 0
+            max_load_time = 0.0
             max_load_phase = "INITIAL"
+            max_load_y_blade: float | None = None
             theta_phys_at_max = 0.0
             theta_grid_at_max = 0.0
             peak_cov_phys = 0.0
             peak_cov_grid = 0.0
+            max_arc_phys_step = 0
+            max_arc_grid_step = 0
             min_blade_n = math.inf
             min_am_n = math.inf
             hold_free_max_p = 0.0
             hold_free_seen = 0
-            p_end_pinch = 0.0
-            max_load_time = 0.0
-            max_arc_phys_step = 0
-            max_arc_grid_step = 0
+            p_last_pinch_obs = 0.0
+            cl_ar_init = 0.0
+            gr_ar_init = 0.0
+            last_d_minor: float | None = None
+            last_t = 0.0
             pinch_end_row: dict[str, Any] | None = None
             rel_end_row: dict[str, Any] | None = None
 
             for expected_step, row in enumerate(reader):
                 if len(row) != expected_cols:
-                    return False
+                    return False, None
                 if row[0] != str(expected_step):
-                    return False
+                    return False, None
                 t_val = float(row[1])
                 dt_val = float(row[2])
                 ph = row[3]
@@ -852,37 +963,43 @@ def _verify_trace_and_metrics(
                 f_amn = float(row[8])
                 cl_ar = float(row[9])
                 gr_ar = float(row[10])
-                cov_phys = float(row[11])
-                nt_phys = int(row[12])
-                cov_grid = float(row[13])
-                nt_grid = int(row[14])
-                ke_se = float(row[15])
+                dmin_val = float(row[11])
+                cov_phys = float(row[12])
+                nt_phys = int(row[13])
+                cov_grid = float(row[14])
+                nt_grid = int(row[15])
+                ke_se = float(row[16])
 
                 if not all(
                     math.isfinite(val)
-                    for val in (t_val, dt_val, yv, xv_over_d, p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_phys, cov_grid, ke_se)
+                    for val in (t_val, dt_val, yv, xv_over_d, p_bn, p_bt, f_amn, cl_ar, gr_ar, dmin_val, cov_phys, cov_grid, ke_se)
                 ):
-                    return False
-                n_disks_c = int(contract["n_se_disks"])
-                if not (0 <= nt_phys <= n_disks_c and 0 <= nt_grid <= n_disks_c):
-                    return False
+                    return False, None
+                if dmin_val <= 0.0 or not (0 <= nt_phys <= n_disks_c and 0 <= nt_grid <= n_disks_c):
+                    return False, None
+                last_d_minor = dmin_val
+                last_t = t_val
 
                 if expected_step == 0:
                     if ph != "INITIAL" or abs(t_val) > 1e-12 or abs(dt_val) > 1e-12:
-                        return False
+                        return False, None
                     if abs(yv - y_blade0) > traj_tol or abs(xv_over_d * d_se) > traj_tol:
-                        return False
+                        return False, None
+                    if abs(dmin_val - d_minor0) > 2e-6:
+                        return False, None
+                    cl_ar_init = cl_ar
+                    gr_ar_init = gr_ar
                     theta_phys_at_max = cov_phys
                     theta_grid_at_max = cov_grid
                     peak_cov_phys = cov_phys
                     peak_cov_grid = cov_grid
                 else:
                     if dt_val <= 0.0:
-                        return False
+                        return False, None
                     if has_sched:
                         exp_ph = _expected_phase(expected_step)
                         if ph != exp_ph:
-                            return False
+                            return False, None
                         if ph == "PINCH":
                             dt_e = dt_pinch
                             y_exp -= v_blade * dt_e
@@ -895,12 +1012,12 @@ def _verify_trace_and_metrics(
                         elif ph == "HOLD_FREE":
                             dt_e = dt_hold
                         else:
-                            return False
+                            return False, None
                         t_exp += dt_e
                         if abs(dt_val - dt_e) > 1e-10 or abs(t_val - t_exp) > 1e-6:
-                            return False
+                            return False, None
                         if abs(yv - y_exp) > traj_tol or abs(xv_over_d * d_se - x_exp) > traj_tol:
-                            return False
+                            return False, None
 
                     min_blade_n = min(min_blade_n, p_bn)
                     min_am_n = min(min_am_n, f_amn)
@@ -909,14 +1026,15 @@ def _verify_trace_and_metrics(
                         max_load_step = expected_step
                         max_load_time = t_val
                         max_load_phase = ph
+                        max_load_y_blade = yv
                         theta_phys_at_max = cov_phys
                         theta_grid_at_max = cov_grid
                     if ph == "PINCH":
                         pinch_dts.append(dt_val)
                         pinch_ps.append(p_bn)
-                        p_end_pinch = p_bn
-                        if p_bn > peak_p_pinch:
-                            peak_p_pinch = p_bn
+                        p_last_pinch_obs = p_bn
+                        if p_bn > peak_p_pinch_obs:
+                            peak_p_pinch_obs = p_bn
                         if has_sched and expected_step == n_pinch:
                             pinch_end_row = {
                                 "step": expected_step,
@@ -928,6 +1046,8 @@ def _verify_trace_and_metrics(
                                 "theta_cov_grid_deg": cov_grid,
                                 "n_se_touch_grid": nt_grid,
                                 "mean_grain_ar": gr_ar,
+                                "mean_d_minor": round(dmin_val, 6),
+                                "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_val / max(d_minor0, 1e-12)), 3),
                             }
                     elif ph == "RELEASE":
                         if has_sched and expected_step == n_pinch + n_shear + n_rel:
@@ -940,6 +1060,8 @@ def _verify_trace_and_metrics(
                                 "theta_cov_grid_deg": cov_grid,
                                 "n_se_touch_grid": nt_grid,
                                 "mean_grain_ar": gr_ar,
+                                "mean_d_minor": round(dmin_val, 6),
+                                "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_val / max(d_minor0, 1e-12)), 3),
                             }
                     elif ph == "HOLD_FREE":
                         hold_free_seen += 1
@@ -954,115 +1076,193 @@ def _verify_trace_and_metrics(
                 row_count += 1
 
             if row_count != steps_done + 1:
-                return False
+                return False, None
             if min_blade_n < 0.0 or min_am_n < 0.0:
-                return False
+                return False, None
+
+            pinch_complete = bool(has_sched and steps_done >= n_pinch)
+            release_complete = bool(has_sched and steps_done >= n_pinch + n_shear + n_rel)
 
             if has_sched:
                 if status.startswith("DOMAIN_EXIT_"):
                     exp_exit_phase = _expected_phase(steps_done + 1)
                     if exp_exit_phase is None or status != f"DOMAIN_EXIT_{exp_exit_phase}":
-                        return False
+                        return False, None
                     if not isinstance(domain_exit, dict) or domain_exit.get("exit_phase") != exp_exit_phase:
-                        return False
+                        return False, None
 
-            # Recompute and verify exact scalar observables vs result.json
+            # Verify initial & end times, min forces, and peaks
+            if not _is_finite_real(prev_res.get("sim_time_end")) or not math.isclose(
+                last_t, float(prev_res["sim_time_end"]), rel_tol=1e-6, abs_tol=1e-6
+            ):
+                return False, None
+            if not _is_finite_real(prev_res.get("cluster_ar_initial")) or not math.isclose(
+                cl_ar_init, float(prev_res["cluster_ar_initial"]), rel_tol=1e-6, abs_tol=1e-6
+            ):
+                return False, None
+            if not _is_finite_real(prev_res.get("mean_grain_ar_initial")) or not math.isclose(
+                gr_ar_init, float(prev_res["mean_grain_ar_initial"]), rel_tol=1e-6, abs_tol=1e-6
+            ):
+                return False, None
             if not _is_finite_real(prev_res.get("min_blade_n_over_sy")) or not math.isclose(
                 0.0 if math.isinf(min_blade_n) else min_blade_n,
                 float(prev_res["min_blade_n_over_sy"]),
                 rel_tol=1e-7,
                 abs_tol=1e-7,
             ):
-                return False
+                return False, None
             if not _is_finite_real(prev_res.get("min_am_n_over_sy")) or not math.isclose(
                 0.0 if math.isinf(min_am_n) else min_am_n,
                 float(prev_res["min_am_n_over_sy"]),
                 rel_tol=1e-7,
                 abs_tol=1e-7,
             ):
-                return False
+                return False, None
             if not _is_finite_real(prev_res.get("peak_p_blade_over_sy")) or not math.isclose(
                 peak_p_all, float(prev_res["peak_p_blade_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
             ):
-                return False
-            if not _is_finite_real(prev_res.get("peak_p_blade_pinch_over_sy")) or not math.isclose(
-                peak_p_pinch, float(prev_res["peak_p_blade_pinch_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
+                return False, None
+            if not _is_finite_real(prev_res.get("peak_p_blade_pinch_observed_over_sy")) or not math.isclose(
+                peak_p_pinch_obs, float(prev_res["peak_p_blade_pinch_observed_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
             ):
-                return False
-            if prev_res.get("max_load_step") != max_load_step or prev_res.get("max_load_phase") != max_load_phase:
-                return False
+                return False, None
+            if pinch_complete:
+                if not _is_finite_real(prev_res.get("peak_p_blade_pinch_over_sy")) or not math.isclose(
+                    peak_p_pinch_obs, float(prev_res["peak_p_blade_pinch_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
+                ):
+                    return False, None
+            elif prev_res.get("peak_p_blade_pinch_over_sy") is not None:
+                return False, None
+
+            if not _is_strict_int(prev_res.get("max_load_step")) or prev_res["max_load_step"] != max_load_step:
+                return False, None
+            if prev_res.get("max_load_phase") != max_load_phase:
+                return False, None
             if not _is_finite_real(prev_res.get("max_load_time")) or not math.isclose(
                 max_load_time, float(prev_res["max_load_time"]), rel_tol=1e-6, abs_tol=1e-6
             ):
-                return False
-            if prev_res.get("max_arc_phys_step") != max_arc_phys_step or prev_res.get("max_arc_grid_step") != max_arc_grid_step:
-                return False
-            if prev_res.get("hold_free_steps_done") != hold_free_seen:
-                return False
-            if pinch_end_row is not None:
-                snap = prev_res.get("end_of_pinch_snapshot")
-                if not isinstance(snap, dict):
+                return False, None
+
+            # S2C-03: Recompute and verify max_load_pinch_frac from raw trace y_blade!
+            if max_load_phase == "PINCH" and max_load_y_blade is not None:
+                exp_mlpf = round(((y_blade0 - max_load_y_blade) - 0.8 * h_path_ref) / h_clust0, 6)
+                if not _is_finite_real(prev_res.get("max_load_pinch_frac")) or abs(
+                    exp_mlpf - float(prev_res["max_load_pinch_frac"])
+                ) > 2e-5:
+                    return False, None
+            elif prev_res.get("max_load_pinch_frac") is not None:
+                return False, None
+
+            if not _is_strict_int(prev_res.get("max_arc_phys_step")) or prev_res["max_arc_phys_step"] != max_arc_phys_step:
+                return False, None
+            if not _is_strict_int(prev_res.get("max_arc_grid_step")) or prev_res["max_arc_grid_step"] != max_arc_grid_step:
+                return False, None
+            if not _is_strict_int(prev_res.get("hold_free_steps_done")) or prev_res["hold_free_steps_done"] != hold_free_seen:
+                return False, None
+
+            # S2C-03: Verify ALL fields of end_of_pinch_snapshot & end_of_release_snapshot (including flat_pct!)
+            def _check_snap(expected_row: dict[str, Any] | None, rec_snap: Any) -> bool:
+                if expected_row is None:
+                    return rec_snap is None
+                if not isinstance(rec_snap, dict) or set(rec_snap.keys()) != set(expected_row.keys()):
                     return False
-                for sk, sv in pinch_end_row.items():
+                for sk, sv in expected_row.items():
                     if isinstance(sv, int):
-                        if not _is_strict_int(snap.get(sk)) or snap.get(sk) != sv:
+                        if not _is_strict_int(rec_snap.get(sk)) or rec_snap[sk] != sv:
                             return False
-                    elif not _is_finite_real(snap.get(sk)) or not math.isclose(float(snap[sk]), float(sv), rel_tol=1e-6, abs_tol=1e-5):
-                        return False
-            elif prev_res.get("end_of_pinch_snapshot") is not None:
-                return False
-            if rel_end_row is not None:
-                snap = prev_res.get("end_of_release_snapshot")
-                if not isinstance(snap, dict):
-                    return False
-                for sk, sv in rel_end_row.items():
-                    if isinstance(sv, int):
-                        if not _is_strict_int(snap.get(sk)) or snap.get(sk) != sv:
+                    else:
+                        tol_abs = 2e-3 if sk == "flat_pct_vs_init_discrete" else 1e-5
+                        if not _is_finite_real(rec_snap.get(sk)) or abs(float(rec_snap[sk]) - float(sv)) > max(
+                            tol_abs, 1e-6 * abs(float(sv))
+                        ):
                             return False
-                    elif not _is_finite_real(snap.get(sk)) or not math.isclose(float(snap[sk]), float(sv), rel_tol=1e-6, abs_tol=1e-5):
-                        return False
-            elif prev_res.get("end_of_release_snapshot") is not None:
-                return False
+                return True
+
+            if not _check_snap(pinch_end_row, prev_res.get("end_of_pinch_snapshot")):
+                return False, None
+            if not _check_snap(rel_end_row, prev_res.get("end_of_release_snapshot")):
+                return False, None
+
             if not _is_finite_real(prev_res.get("theta_cov_phys_at_max_load_deg")) or not math.isclose(
                 theta_phys_at_max, float(prev_res["theta_cov_phys_at_max_load_deg"]), rel_tol=1e-6, abs_tol=1e-5
             ):
-                return False
+                return False, None
             if not _is_finite_real(prev_res.get("theta_cov_grid_at_max_load_deg")) or not math.isclose(
                 theta_grid_at_max, float(prev_res["theta_cov_grid_at_max_load_deg"]), rel_tol=1e-6, abs_tol=1e-5
             ):
-                return False
+                return False, None
             if not _is_finite_real(prev_res.get("theta_cov_phys_whole_trace_max_deg")) or not math.isclose(
                 peak_cov_phys, float(prev_res["theta_cov_phys_whole_trace_max_deg"]), rel_tol=1e-6, abs_tol=1e-5
             ):
-                return False
+                return False, None
             if not _is_finite_real(prev_res.get("theta_cov_grid_whole_trace_max_deg")) or not math.isclose(
                 peak_cov_grid, float(prev_res["theta_cov_grid_whole_trace_max_deg"]), rel_tol=1e-6, abs_tol=1e-5
             ):
-                return False
+                return False, None
 
-            pinch_imp_total = float(np.sum(np.asarray(pinch_ps, dtype=float) * np.asarray(pinch_dts, dtype=float))) if pinch_dts else 0.0
-            if not _is_finite_real(prev_res.get("pinch_impulse_total")) or not math.isclose(
-                pinch_imp_total, float(prev_res["pinch_impulse_total"]), rel_tol=1e-7, abs_tol=1e-7
+            # S2C-01: Verify BOTH observed-prefix and completed-phase gated PINCH impulse/work/end-pressure/window fields!
+            pinch_imp_obs = (
+                float(np.sum(np.asarray(pinch_ps, dtype=float) * np.asarray(pinch_dts, dtype=float))) if pinch_dts else 0.0
+            )
+            if not _is_finite_real(prev_res.get("pinch_impulse_observed")) or not math.isclose(
+                pinch_imp_obs, float(prev_res["pinch_impulse_observed"]), rel_tol=1e-7, abs_tol=1e-7
             ):
-                return False
-            if has_sched:
-                pinch_work = pinch_imp_total * v_blade / d_se
-                if not _is_finite_real(prev_res.get("pinch_work_norm")) or not math.isclose(
-                    pinch_work, float(prev_res["pinch_work_norm"]), rel_tol=1e-7, abs_tol=1e-7
+                return False, None
+            if pinch_complete:
+                if not _is_finite_real(prev_res.get("pinch_impulse_total")) or not math.isclose(
+                    pinch_imp_obs, float(prev_res["pinch_impulse_total"]), rel_tol=1e-7, abs_tol=1e-7
                 ):
-                    return False
-                imp_c25, cov_c25 = _compute_pinch_impulse_common_interval(
+                    return False, None
+            elif prev_res.get("pinch_impulse_total") is not None:
+                return False, None
+
+            if not _is_finite_real(prev_res.get("p_blade_last_pinch_observed_over_sy")) or not math.isclose(
+                p_last_pinch_obs, float(prev_res["p_blade_last_pinch_observed_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
+            ):
+                return False, None
+            if pinch_complete:
+                if not _is_finite_real(prev_res.get("p_blade_at_pinch_end_over_sy")) or not math.isclose(
+                    p_last_pinch_obs, float(prev_res["p_blade_at_pinch_end_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
+                ):
+                    return False, None
+            elif prev_res.get("p_blade_at_pinch_end_over_sy") is not None:
+                return False, None
+
+            if has_sched:
+                pinch_work_obs = pinch_imp_obs * v_blade / d_se
+                if not _is_finite_real(prev_res.get("pinch_work_observed_norm")) or not math.isclose(
+                    pinch_work_obs, float(prev_res["pinch_work_observed_norm"]), rel_tol=1e-7, abs_tol=1e-7
+                ):
+                    return False, None
+                if pinch_complete:
+                    if not _is_finite_real(prev_res.get("pinch_work_norm")) or not math.isclose(
+                        pinch_work_obs, float(prev_res["pinch_work_norm"]), rel_tol=1e-7, abs_tol=1e-7
+                    ):
+                        return False, None
+                elif prev_res.get("pinch_work_norm") is not None:
+                    return False, None
+
+                imp_c25_obs, cov_c25 = _compute_pinch_impulse_common_interval(
                     pinch_dts, pinch_ps, float(contract["t_common_25"])
                 )
                 if prev_res.get("pinch_impulse_common_25_covered") is not cov_c25:
-                    return False
-                if not _is_finite_real(prev_res.get("pinch_impulse_common_25")) or not math.isclose(
-                    imp_c25, float(prev_res["pinch_impulse_common_25"]), rel_tol=1e-7, abs_tol=1e-7
+                    return False, None
+                if not _is_finite_real(prev_res.get("pinch_impulse_common_25_observed")) or not math.isclose(
+                    imp_c25_obs, float(prev_res["pinch_impulse_common_25_observed"]), rel_tol=1e-7, abs_tol=1e-7
                 ):
-                    return False
+                    return False, None
+                if cov_c25:
+                    if not _is_finite_real(prev_res.get("pinch_impulse_common_25")) or not math.isclose(
+                        imp_c25_obs, float(prev_res["pinch_impulse_common_25"]), rel_tol=1e-7, abs_tol=1e-7
+                    ):
+                        return False, None
+                elif prev_res.get("pinch_impulse_common_25") is not None:
+                    return False, None
+
+                # S2C-02: Exact continuous fixed-window maximum mean verification
                 w_stats = _exact_pinch_window_stats(pinch_dts, pinch_ps, float(contract["w_win"]))
                 if prev_res.get("window_full_coverage") is not w_stats["window_full_coverage"]:
-                    return False
+                    return False, None
                 if w_stats["window_full_coverage"]:
                     if not _is_finite_real(prev_res.get("max_p_blade_window_mean_over_sy")) or not math.isclose(
                         float(w_stats["max_p_blade_window_mean_over_sy"]),
@@ -1070,42 +1270,61 @@ def _verify_trace_and_metrics(
                         rel_tol=1e-7,
                         abs_tol=1e-7,
                     ):
-                        return False
-                    if not _is_finite_real(prev_res.get("p_blade_pinch_tail_mean_over_sy")) or not math.isclose(
-                        float(w_stats["p_blade_pinch_tail_mean_over_sy"]),
-                        float(prev_res["p_blade_pinch_tail_mean_over_sy"]),
-                        rel_tol=1e-7,
-                        abs_tol=1e-7,
+                        return False, None
+                    if not _is_finite_real(prev_res.get("max_window_start_time")) or not math.isclose(
+                        float(w_stats["max_window_start_time"]),
+                        float(prev_res["max_window_start_time"]),
+                        rel_tol=1e-6,
+                        abs_tol=1e-6,
                     ):
-                        return False
+                        return False, None
+                    if not _is_finite_real(prev_res.get("max_window_end_time")) or not math.isclose(
+                        float(w_stats["max_window_end_time"]),
+                        float(prev_res["max_window_end_time"]),
+                        rel_tol=1e-6,
+                        abs_tol=1e-6,
+                    ):
+                        return False, None
+                    if pinch_complete:
+                        if not _is_finite_real(prev_res.get("p_blade_pinch_tail_mean_over_sy")) or not math.isclose(
+                            float(w_stats["p_blade_pinch_tail_mean_over_sy"]),
+                            float(prev_res["p_blade_pinch_tail_mean_over_sy"]),
+                            rel_tol=1e-7,
+                            abs_tol=1e-7,
+                        ):
+                            return False, None
+                    elif prev_res.get("p_blade_pinch_tail_mean_over_sy") is not None:
+                        return False, None
                 else:
-                    if prev_res.get("max_p_blade_window_mean_over_sy") is not None:
-                        return False
-                    if prev_res.get("p_blade_pinch_tail_mean_over_sy") is not None:
-                        return False
+                    for wk in (
+                        "max_p_blade_window_mean_over_sy",
+                        "max_window_start_time",
+                        "max_window_end_time",
+                        "p_blade_pinch_tail_mean_over_sy",
+                    ):
+                        if prev_res.get(wk) is not None:
+                            return False, None
 
             if hold_free_seen > 0:
                 if not _is_finite_real(prev_res.get("hold_free_max_p_blade_over_sy")) or not math.isclose(
                     hold_free_max_p, float(prev_res["hold_free_max_p_blade_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
                 ):
-                    return False
+                    return False, None
                 if prev_res.get("hold_free_contact_free") is not (hold_free_max_p == 0.0):
-                    return False
+                    return False, None
             else:
                 if not _is_finite_real(prev_res.get("hold_free_max_p_blade_over_sy")) or float(
                     prev_res["hold_free_max_p_blade_over_sy"]
                 ) != 0.0:
-                    return False
+                    return False, None
                 if prev_res.get("hold_free_contact_free") is not False:
-                    return False
-            if len(pinch_ps) > 0:
-                if not _is_finite_real(prev_res.get("p_blade_at_pinch_end_over_sy")) or not math.isclose(
-                    p_end_pinch, float(prev_res["p_blade_at_pinch_end_over_sy"]), rel_tol=1e-7, abs_tol=1e-7
-                ):
-                    return False
-        return True
+                    return False, None
+
+            if prev_res.get("release_complete") is not release_complete:
+                return False, None
+        return True, last_d_minor
     except (OSError, ValueError, TypeError, KeyError):
-        return False
+        return False, None
 
 
 def _verify_final_state_npz_stage2c(
@@ -1114,6 +1333,7 @@ def _verify_final_state_npz_stage2c(
     *,
     contract: dict[str, Any],
     prev_res: dict[str, Any],
+    trace_final_d_minor: float | None = None,
 ) -> bool:
     """Verify final_state.npz SHA-256, array contracts, and ALL dual-width endpoint observables."""
     try:
@@ -1160,13 +1380,14 @@ def _verify_final_state_npz_stage2c(
             if not np.isclose(float(np.sum(se_vol)), contract["total_se_vol"], rtol=1e-6, atol=1e-12):
                 return False
 
-            if prev_res.get("n_se_disks") != n_disks or prev_res.get("n_se_points") != n_pts:
+            if not _is_strict_int(prev_res.get("n_se_disks")) or prev_res["n_se_disks"] != n_disks:
+                return False
+            if not _is_strict_int(prev_res.get("n_se_points")) or prev_res["n_se_points"] != n_pts:
                 return False
 
             d_se = float(contract["d_se"])
             grid_eff = int(contract["grid"])
-            x_init0, ids_init0, vol_init0 = cl.seed_cluster_disks(se_centers0, float(contract["r_se"]), grid_eff)
-            _, dmin_init0 = c2b._grain_minor_and_ar(x_init0, ids_init0, vol_init0, n_disks, d_se)
+            dmin_init0 = float(contract["d_minor0"])
             ar_npz, dmin_npz = c2b._grain_minor_and_ar(se_x, se_ids, se_vol, n_disks, d_se)
             if not _is_finite_real(prev_res.get("mean_d_minor_initial")) or abs(
                 round(dmin_init0, 6) - float(prev_res["mean_d_minor_initial"])
@@ -1180,6 +1401,9 @@ def _verify_final_state_npz_stage2c(
                 round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])
             ) > 2e-6:
                 return False
+            if trace_final_d_minor is not None and not str(prev_res.get("status", "")).startswith("DOMAIN_EXIT_"):
+                if abs(trace_final_d_minor - dmin_npz) > 2e-6:
+                    return False
             flat_init_exp = round(100.0 * (1.0 - dmin_npz / max(dmin_init0, 1e-12)), 3)
             flat_nom_exp = round(100.0 * (1.0 - dmin_npz / d_se), 3)
             if not _is_finite_real(prev_res.get("flat_pct_vs_init_discrete")) or abs(
@@ -1196,7 +1420,6 @@ def _verify_final_state_npz_stage2c(
             ):
                 return False
 
-            # Dual observation widths: BOTH fixed physical width (1.5/200) and grid width (1.5/grid)
             cov_phys_npz, _ = _compute_conformal_arc_deg_width(se_x, am_x, float(am_r[0]), float(contract["obs_width_phys"]))
             cov_grid_npz, _ = _compute_conformal_arc_deg_width(se_x, am_x, float(am_r[0]), float(contract["obs_width_grid"]))
             nt_phys_npz = _count_se_touch_width(se_x, se_ids, n_disks, am_x, float(am_r[0]), float(contract["obs_width_phys"]))
@@ -1252,7 +1475,7 @@ def _try_load_verified_arm(
     contract: dict[str, Any],
     allow_time_limit: bool = False,
 ) -> dict[str, Any] | None:
-    """Return verified arm result dict iff spec_sha256, all 4 artifacts, trace schedule/metrics, and NPZ pass."""
+    """Return verified arm result dict iff spec_sha256, EVERY contract field, all 4 artifacts, trace, and NPZ pass."""
     res_path = out / "result.json"
     rcpt_path = out / "receipt.json"
     trace_path = out / "trace.csv"
@@ -1304,7 +1527,7 @@ def _try_load_verified_arm(
         if not _is_strict_int(prev_res.get("nonfinite_count")) or prev_res["nonfinite_count"] != 0:
             return None
 
-        # Parameter & physical endpoint contract checks
+        # S2C-03: Verify ALL contract-derived geometry, path, schedule, and provenance fields!
         if (
             prev_res.get("contact") != contract["contact"]
             or not _is_strict_int(prev_res.get("seed")) or prev_res["seed"] != contract["seed"]
@@ -1316,6 +1539,11 @@ def _try_load_verified_arm(
             or prev_res.get("has_step_override") is not contract["has_step_override"]
             or prev_res.get("n_steps_override") != contract["n_steps_override"]
             or prev_res.get("se_centers0_sha256") != contract["se_centers0_sha256"]
+            or prev_res.get("force_norm_denom") != "sigma_y * 3 * D_SE"
+            or not _is_finite_real(prev_res.get("r_am_over_r_se"))
+            or not math.isclose(float(prev_res["r_am_over_r_se"]), 6.0, abs_tol=1e-12)
+            or not _is_finite_real(prev_res.get("x_shift_phys"))
+            or not math.isclose(float(prev_res["x_shift_phys"]), contract["x_shift_phys"], abs_tol=1e-12)
             or not _is_finite_real(prev_res.get("mu"))
             or not math.isclose(float(prev_res["mu"]), contract["mu"], abs_tol=1e-12)
             or not _is_finite_real(prev_res.get("pinch_frac"))
@@ -1326,16 +1554,69 @@ def _try_load_verified_arm(
             or not math.isclose(float(prev_res["dt_scale"]), contract["dt_scale"], abs_tol=1e-12)
             or not _is_finite_real(prev_res.get("limit_s"))
             or not math.isclose(float(prev_res["limit_s"]), contract["limit_s"], abs_tol=1e-9)
+            or not _is_finite_real(prev_res.get("y_blade0"))
+            or abs(float(prev_res["y_blade0"]) - round(float(contract["y_blade0"]), 7)) > 2e-6
+            or not _is_finite_real(prev_res.get("y_pinch_end"))
+            or abs(float(prev_res["y_pinch_end"]) - round(float(contract["y_pinch_end"]), 7)) > 2e-6
+            or not _is_finite_real(prev_res.get("y_rel_target"))
+            or abs(float(prev_res["y_rel_target"]) - round(float(contract["y_rel_target"]), 7)) > 2e-6
+            or not _is_finite_real(prev_res.get("min_am_surface_gap"))
+            or abs(float(prev_res["min_am_surface_gap"]) - round(float(contract["min_am_surface_gap"]), 7)) > 2e-6
+            or not _is_finite_real(prev_res.get("obs_width_phys"))
+            or abs(float(prev_res["obs_width_phys"]) - round(float(contract["obs_width_phys"]), 7)) > 2e-6
+            or not _is_finite_real(prev_res.get("obs_width_grid"))
+            or abs(float(prev_res["obs_width_grid"]) - round(float(contract["obs_width_grid"]), 7)) > 2e-6
         ):
             return None
 
+        if contract["code_hashes"] is not None and not _strict_json_equal(prev_res.get("code_hashes"), contract["code_hashes"]):
+            return None
+        if contract["pinned_sources"] is not None and not _strict_json_equal(prev_res.get("sources"), contract["pinned_sources"]):
+            return None
+
         if contract["planned_steps"] is not None:
+            for int_key, c_key in (
+                ("n_pinch_planned", "n_pinch"),
+                ("n_shear_planned", "n_shear"),
+                ("n_rel_planned", "n_rel"),
+                ("n_hold_planned", "n_hold"),
+                ("planned_steps", "planned_steps"),
+            ):
+                if not _is_strict_int(prev_res.get(int_key)) or prev_res[int_key] != int(contract[c_key]):
+                    return None
+            for flt_key, c_key, atol in (
+                ("dt_cfl", "dt_cfl", 1e-12),
+                ("dt_nominal", "dt_nominal", 1e-12),
+                ("dt_pinch", "dt_pinch", 1e-12),
+                ("dt_shear", "dt_shear", 1e-12),
+                ("dt_rel", "dt_rel", 1e-12),
+                ("dt_hold", "dt_hold", 1e-12),
+                ("window_duration", "w_win", 1e-9),
+            ):
+                if not _is_finite_real(prev_res.get(flt_key)) or not math.isclose(
+                    float(prev_res[flt_key]), float(contract[c_key]), rel_tol=1e-9, abs_tol=atol
+                ):
+                    return None
+            for r_key, c_key in (
+                ("pinch_travel_actual", "pinch_travel_actual"),
+                ("shear_travel_actual", "shear_travel_actual"),
+                ("rel_travel_actual", "rel_travel_actual"),
+                ("t_hold_free_planned", "t_hold_free"),
+            ):
+                if not _is_finite_real(prev_res.get(r_key)) or abs(
+                    float(prev_res[r_key]) - round(float(contract[c_key]), 6)
+                ) > 2e-5:
+                    return None
+
             if status == "COMPLETE":
                 if steps_done != contract["planned_steps"]:
                     return None
-                if prev_res.get("endpoint_complete") is not True or prev_res.get("pinch_complete") is not True:
-                    return None
-                if prev_res.get("time_limit_hit") is not False:
+                if (
+                    prev_res.get("endpoint_complete") is not True
+                    or prev_res.get("pinch_complete") is not True
+                    or prev_res.get("release_complete") is not True
+                    or prev_res.get("time_limit_hit") is not False
+                ):
                     return None
             elif status == "TIME_LIMIT":
                 if not (0 <= steps_done < contract["planned_steps"]):
@@ -1359,14 +1640,15 @@ def _try_load_verified_arm(
                 if prev_res.get("pinch_complete") is not expected_pc:
                     return None
 
-        if not _verify_trace_and_metrics(
+        trace_ok, trace_last_dmin = _verify_trace_and_metrics(
             trace_path,
             steps_done=steps_done,
             status=status,
             contract=contract,
             domain_exit=prev_res.get("domain_exit"),
             prev_res=prev_res,
-        ):
+        )
+        if not trace_ok:
             return None
 
         if not _verify_final_state_npz_stage2c(
@@ -1374,6 +1656,7 @@ def _try_load_verified_arm(
             str(prev_rcpt["final_state_sha256"]),
             contract=contract,
             prev_res=prev_res,
+            trace_final_d_minor=trace_last_dmin,
         ):
             return None
 
@@ -1427,7 +1710,6 @@ def _recover_interrupted_publish(
     for orphan in staging_dirs + stale_dirs:
         if orphan.exists():
             if _try_load_verified_arm(orphan, arm_id, contract=contract) is not None:
-                # Duplicate valid orphan when dst is already valid -> clean remove
                 shutil.rmtree(orphan, ignore_errors=True)
             else:
                 _quarantine_dir(orphan, parent, arm_id, "INTERRUPTED_UNVERIFIED")
@@ -1491,7 +1773,6 @@ def run_cluster_arm_stage2c(
         t0 = time.monotonic()
         mat = engine.solver.model
         grid = int(contract["grid"])
-        c_s = math.sqrt(mat.MU / mat.RHO)
         sigma_y = 0.04 * mat.E
         v_blade = float(contract["v_blade"])
         am_center = contract["am_center"].copy()
@@ -1523,17 +1804,29 @@ def run_cluster_arm_stage2c(
         obs_w_grid = float(contract["obs_width_grid"])
         n_disks = len(se_centers)
 
-        def diag_metrics() -> tuple[float, float, float, int, float, int]:
+        def diag_metrics() -> tuple[float, float, float, float, int, float, int]:
             sh_all = pilot.compute_shape_metrics(x, volume, D_SE)
-            g_ars = [pilot.compute_shape_metrics(x[se_ids == b], volume[se_ids == b], D_SE)["aspect_ratio"] for b in range(n_disks)]
+            g_ars: list[float] = []
+            g_dmins: list[float] = []
+            for b in range(n_disks):
+                sh_b = pilot.compute_shape_metrics(x[se_ids == b], volume[se_ids == b], D_SE)
+                g_ars.append(float(sh_b["aspect_ratio"]))
+                g_dmins.append(float(sh_b["d_minor"]))
             cov_phys, _ = _compute_conformal_arc_deg_width(x, am.x, am.radius, obs_w_phys)
             nt_phys = _count_se_touch_width(x, se_ids, n_disks, am.x, am.radius, obs_w_phys)
             cov_grid, _ = _compute_conformal_arc_deg_width(x, am.x, am.radius, obs_w_grid)
             nt_grid = _count_se_touch_width(x, se_ids, n_disks, am.x, am.radius, obs_w_grid)
-            return float(sh_all["aspect_ratio"]), float(np.mean(g_ars)), float(cov_phys), int(nt_phys), float(cov_grid), int(nt_grid)
+            return (
+                float(sh_all["aspect_ratio"]),
+                float(np.mean(g_ars)),
+                float(np.mean(g_dmins)),
+                float(cov_phys),
+                int(nt_phys),
+                float(cov_grid),
+                int(nt_grid),
+            )
 
-        cl_ar0, gr_ar0, cov_phys0, nt_phys0, cov_grid0, nt_grid0 = diag_metrics()
-        _, d_minor0 = c2b._grain_minor_and_ar(x, se_ids, volume, n_disks, D_SE)
+        cl_ar0, gr_ar0, d_minor0, cov_phys0, nt_phys0, cov_grid0, nt_grid0 = diag_metrics()
 
         y_blade = float(contract["y_blade0"])
         x_blade_disp = 0.0
@@ -1543,7 +1836,7 @@ def run_cluster_arm_stage2c(
         nn = (grid + 1) ** 2
 
         peak_p_blade = 0.0
-        peak_p_blade_pinch = 0.0
+        peak_p_blade_pinch_obs = 0.0
         max_load_step = 0
         max_load_time = 0.0
         max_load_phase = "INITIAL"
@@ -1559,7 +1852,7 @@ def run_cluster_arm_stage2c(
 
         pinch_dts: list[float] = []
         pinch_ps: list[float] = []
-        p_blade_at_pinch_end = 0.0
+        p_last_pinch_obs = 0.0
         end_pinch_snap: dict[str, Any] | None = None
         end_release_snap: dict[str, Any] | None = None
         hold_free_max_p = 0.0
@@ -1596,6 +1889,7 @@ def run_cluster_arm_stage2c(
                     0.0,
                     cl_ar0,
                     gr_ar0,
+                    d_minor0,
                     cov_phys0,
                     nt_phys0,
                     cov_grid0,
@@ -1686,7 +1980,7 @@ def run_cluster_arm_stage2c(
                     min_blade_n = min(min_blade_n, p_bn)
                     min_am_n = min(min_am_n, f_amn)
 
-                    cl_ar, gr_ar, cov_p, nt_p, cov_g, nt_g = diag_metrics()
+                    cl_ar, gr_ar, dmin_now, cov_p, nt_p, cov_g, nt_g = diag_metrics()
                     if p_bn > peak_p_blade:
                         peak_p_blade = p_bn
                         max_load_step = steps_done
@@ -1696,18 +1990,16 @@ def run_cluster_arm_stage2c(
                         theta_grid_at_max = cov_g
                         if phase == "PINCH":
                             u_now = float(contract["y_blade0"]) - y_blade
-                            max_load_pinch_frac = (u_now - 0.8 * (H_REF if schedule_mode == "stage2c_exact" else 1.0 / grid)) / float(
-                                contract["h_clust0"]
-                            )
+                            max_load_pinch_frac = (u_now - 0.8 * float(contract["h_path_ref"])) / float(contract["h_clust0"])
                         else:
                             max_load_pinch_frac = None
 
                     if phase == "PINCH":
                         pinch_dts.append(dt_ph)
                         pinch_ps.append(p_bn)
-                        p_blade_at_pinch_end = p_bn
-                        if p_bn > peak_p_blade_pinch:
-                            peak_p_blade_pinch = p_bn
+                        p_last_pinch_obs = p_bn
+                        if p_bn > peak_p_blade_pinch_obs:
+                            peak_p_blade_pinch_obs = p_bn
                     elif phase == "HOLD_FREE":
                         hold_free_steps_done += 1
                         hold_free_max_p = max(hold_free_max_p, p_bn)
@@ -1720,7 +2012,21 @@ def run_cluster_arm_stage2c(
                         max_arc_grid_step = steps_done
 
                     ke_se = 0.5 * float(volume @ np.einsum("pi,pi->p", v, v))
-                    row_vals = [sim_time, dt_ph, y_blade, x_blade_disp / D_SE, p_bn, p_bt, f_amn, cl_ar, gr_ar, cov_p, cov_g, ke_se]
+                    row_vals = [
+                        sim_time,
+                        dt_ph,
+                        y_blade,
+                        x_blade_disp / D_SE,
+                        p_bn,
+                        p_bt,
+                        f_amn,
+                        cl_ar,
+                        gr_ar,
+                        dmin_now,
+                        cov_p,
+                        cov_g,
+                        ke_se,
+                    ]
                     if not all(math.isfinite(val) for val in row_vals):
                         nonfinite_count += 1
                     w.writerow(
@@ -1736,6 +2042,7 @@ def run_cluster_arm_stage2c(
                             f_amn,
                             cl_ar,
                             gr_ar,
+                            dmin_now,
                             cov_p,
                             nt_p,
                             cov_g,
@@ -1745,7 +2052,6 @@ def run_cluster_arm_stage2c(
                     )
 
                     if ph_step == n_ph and phase == "PINCH":
-                        gr_ar_ep, dmin_ep = c2b._grain_minor_and_ar(x, se_ids, volume, n_disks, D_SE)
                         end_pinch_snap = {
                             "step": steps_done,
                             "time": sim_time,
@@ -1755,11 +2061,11 @@ def run_cluster_arm_stage2c(
                             "n_se_touch_phys": nt_p,
                             "theta_cov_grid_deg": cov_g,
                             "n_se_touch_grid": nt_g,
-                            "mean_grain_ar": gr_ar_ep,
-                            "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_ep / max(d_minor0, 1e-12)), 3),
+                            "mean_grain_ar": gr_ar,
+                            "mean_d_minor": round(dmin_now, 6),
+                            "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_now / max(d_minor0, 1e-12)), 3),
                         }
                     elif ph_step == n_ph and phase == "RELEASE":
-                        gr_ar_er, dmin_er = c2b._grain_minor_and_ar(x, se_ids, volume, n_disks, D_SE)
                         end_release_snap = {
                             "step": steps_done,
                             "time": sim_time,
@@ -1768,25 +2074,28 @@ def run_cluster_arm_stage2c(
                             "n_se_touch_phys": nt_p,
                             "theta_cov_grid_deg": cov_g,
                             "n_se_touch_grid": nt_g,
-                            "mean_grain_ar": gr_ar_er,
-                            "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_er / max(d_minor0, 1e-12)), 3),
+                            "mean_grain_ar": gr_ar,
+                            "mean_d_minor": round(dmin_now, 6),
+                            "flat_pct_vs_init_discrete": round(100.0 * (1.0 - dmin_now / max(d_minor0, 1e-12)), 3),
                         }
 
         trace_raw = stage_trace.read_bytes()
-        cl_ar_end, gr_ar_end, cov_phys_end, nt_phys_end, cov_grid_end, nt_grid_end = diag_metrics()
-        _, d_minor_end = c2b._grain_minor_and_ar(x, se_ids, volume, n_disks, D_SE)
+        cl_ar_end, gr_ar_end, d_minor_end, cov_phys_end, nt_phys_end, cov_grid_end, nt_grid_end = diag_metrics()
         flat_vs_init_pct = 100.0 * (1.0 - d_minor_end / max(d_minor0, 1e-12))
         flat_vs_nom_pct = 100.0 * (1.0 - d_minor_end / D_SE)
 
-        pinch_impulse_total = float(np.sum(np.asarray(pinch_ps, dtype=float) * np.asarray(pinch_dts, dtype=float))) if pinch_dts else 0.0
-        pinch_work_norm = pinch_impulse_total * v_blade / D_SE
-        imp_c25, imp_c25_covered = _compute_pinch_impulse_common_interval(
+        endpoint_complete = arm_status == "COMPLETE"
+        pinch_complete = steps_done >= int(contract["n_pinch"])
+        release_complete = steps_done >= int(contract["n_pinch"]) + int(contract["n_shear"]) + int(contract["n_rel"])
+
+        pinch_imp_obs = (
+            float(np.sum(np.asarray(pinch_ps, dtype=float) * np.asarray(pinch_dts, dtype=float))) if pinch_dts else 0.0
+        )
+        pinch_work_obs = pinch_imp_obs * v_blade / D_SE
+        imp_c25_obs, imp_c25_covered = _compute_pinch_impulse_common_interval(
             pinch_dts, pinch_ps, float(contract["t_common_25"])
         )
         w_stats = _exact_pinch_window_stats(pinch_dts, pinch_ps, float(contract["w_win"]))
-
-        endpoint_complete = arm_status == "COMPLETE"
-        pinch_complete = steps_done >= int(contract["n_pinch"])
 
         res: dict[str, Any] = {
             "label": LABEL,
@@ -1803,6 +2112,7 @@ def run_cluster_arm_stage2c(
             "status": arm_status,
             "endpoint_complete": bool(endpoint_complete),
             "pinch_complete": bool(pinch_complete),
+            "release_complete": bool(release_complete),
             "time_limit_hit": bool(time_limit_hit),
             "domain_exit": domain_exit_info,
             "has_step_override": bool(contract["has_step_override"]),
@@ -1848,22 +2158,31 @@ def run_cluster_arm_stage2c(
             "nonfinite_count": nonfinite_count,
             "force_norm_denom": "sigma_y * 3 * D_SE",
             "elapsed_s": round(time.monotonic() - t0, 3),
-            # Peak & integral load observables
+            # Peak & integral load observables (completed-phase gated vs observed-prefix separated per S2C-01)
             "peak_p_blade_over_sy": peak_p_blade,
-            "peak_p_blade_pinch_over_sy": peak_p_blade_pinch,
+            "peak_p_blade_pinch_observed_over_sy": peak_p_blade_pinch_obs,
+            "peak_p_blade_pinch_over_sy": peak_p_blade_pinch_obs if pinch_complete else None,
             "max_load_step": max_load_step,
             "max_load_time": max_load_time,
             "max_load_phase": max_load_phase,
             "max_load_pinch_frac": None if max_load_pinch_frac is None else round(float(max_load_pinch_frac), 6),
-            "p_blade_at_pinch_end_over_sy": p_blade_at_pinch_end,
+            "p_blade_last_pinch_observed_over_sy": p_last_pinch_obs,
+            "p_blade_at_pinch_end_over_sy": p_last_pinch_obs if pinch_complete else None,
             "window_duration": w_stats["window_duration"],
             "window_full_coverage": w_stats["window_full_coverage"],
             "max_p_blade_window_mean_over_sy": w_stats["max_p_blade_window_mean_over_sy"],
-            "p_blade_pinch_tail_mean_over_sy": w_stats["p_blade_pinch_tail_mean_over_sy"],
-            "pinch_impulse_total": pinch_impulse_total,
-            "pinch_impulse_common_25": imp_c25,
+            "max_window_start_time": w_stats["max_window_start_time"],
+            "max_window_end_time": w_stats["max_window_end_time"],
+            "p_blade_pinch_tail_mean_over_sy": (
+                w_stats["p_blade_pinch_tail_mean_over_sy"] if (pinch_complete and w_stats["window_full_coverage"]) else None
+            ),
+            "pinch_impulse_observed": pinch_imp_obs,
+            "pinch_impulse_total": pinch_imp_obs if pinch_complete else None,
+            "pinch_impulse_common_25_observed": imp_c25_obs,
+            "pinch_impulse_common_25": imp_c25_obs if imp_c25_covered else None,
             "pinch_impulse_common_25_covered": imp_c25_covered,
-            "pinch_work_norm": pinch_work_norm,
+            "pinch_work_observed_norm": pinch_work_obs,
+            "pinch_work_norm": pinch_work_obs if pinch_complete else None,
             "min_blade_n_over_sy": 0.0 if math.isinf(min_blade_n) else min_blade_n,
             "min_am_n_over_sy": 0.0 if math.isinf(min_am_n) else min_am_n,
             # Separate contact-arc & shape snapshots (never conflated)
@@ -1878,7 +2197,7 @@ def run_cluster_arm_stage2c(
             "hold_free_steps_done": hold_free_steps_done,
             "hold_free_max_p_blade_over_sy": hold_free_max_p,
             "hold_free_contact_free": bool(hold_free_steps_done > 0 and hold_free_max_p == 0.0),
-            # Final (end of HOLD_FREE or exit) residual state
+            # Final (end of HOLD_FREE or exit) state
             "cluster_ar_initial": cl_ar0,
             "cluster_ar_final": cl_ar_end,
             "mean_grain_ar_initial": gr_ar0,
@@ -1922,6 +2241,7 @@ def run_cluster_arm_stage2c(
                 "status": arm_status,
                 "endpoint_complete": bool(endpoint_complete),
                 "pinch_complete": bool(pinch_complete),
+                "release_complete": bool(release_complete),
                 "trace_sha256": res["trace_sha256"],
                 "result_sha256": driver.sha(stage_res.read_bytes()),
                 "final_state_sha256": driver.sha(stage_npz.read_bytes()),
@@ -1937,7 +2257,6 @@ def run_cluster_arm_stage2c(
             raise RuntimeError(f"staged output failed self-verification for {arm_id}")
 
         if arm_status == "TIME_LIMIT":
-            # Never publish TIME_LIMIT as a reusable completed arm; preserve raw artifacts safely!
             q_path = _quarantine_dir(stage_dir, out.parent, arm_id, "TIME_LIMIT")
             res["quarantined_path"] = str(q_path)
             return res
@@ -1953,10 +2272,10 @@ def run_cluster_arm_stage2c(
 
 
 # ---------------------------------------------------------------------------
-# Pre-Declared Stage 2C Convergence & Sensitivity Evaluator (B-02 / Q-B3)
+# Pre-Declared Stage 2C Convergence & Sensitivity Evaluator (B-02 / Q-B3 / S2C-01,05)
 # ---------------------------------------------------------------------------
 
-def _eval_triplet_scalar(x12: float, x18: float, x24: float) -> dict[str, Any]:
+def _eval_triplet_scalar(x12: Any, x18: Any, x24: Any) -> dict[str, Any]:
     if not all(_is_finite_real(v) and float(v) > DENOM_FLOOR for v in (x12, x18, x24)):
         return {
             "x12": x12,
@@ -1973,7 +2292,7 @@ def _eval_triplet_scalar(x12: float, x18: float, x24: float) -> dict[str, Any]:
     rel_18_24 = d18_24 / abs(v24)
     if max(d12_18, d18_24) <= PREC_FLOOR:
         st = "CHANGE_UNRESOLVED"
-    elif rel_18_24 <= CONVERGENCE_REL_TOL and d18_24 < d12_18:
+    elif rel_18_24 <= CONVERGENCE_REL_TOL + BOUNDARY_EPS and d18_24 < d12_18:
         st = "STABLE_MONOTONE_LE_5PCT"
     else:
         st = "DRIFT_OR_NONMONOTONE"
@@ -1988,7 +2307,7 @@ def _eval_triplet_scalar(x12: float, x18: float, x24: float) -> dict[str, Any]:
     }
 
 
-def _eval_pair_dt_scalar(x_dt1: float, x_dt05: float) -> dict[str, Any]:
+def _eval_pair_dt_scalar(x_dt1: Any, x_dt05: Any) -> dict[str, Any]:
     if not all(_is_finite_real(v) and float(v) > DENOM_FLOOR for v in (x_dt1, x_dt05)):
         return {"x_dt1": x_dt1, "x_dt05": x_dt05, "rel_diff": None, "status": "INVALID_OR_BELOW_FLOOR"}
     v1, v2 = float(x_dt1), float(x_dt05)
@@ -1997,7 +2316,7 @@ def _eval_pair_dt_scalar(x_dt1: float, x_dt05: float) -> dict[str, Any]:
         "x_dt1": v1,
         "x_dt05": v2,
         "rel_diff": rel,
-        "status": "DT_STABLE_LE_5PCT" if rel <= CONVERGENCE_REL_TOL else "DT_SENSITIVE_GT_5PCT",
+        "status": "DT_STABLE_LE_5PCT" if rel <= CONVERGENCE_REL_TOL + BOUNDARY_EPS else "DT_SENSITIVE_GT_5PCT",
     }
 
 
@@ -2072,25 +2391,34 @@ def evaluate_stage2c_results(arms: dict[str, dict[str, Any]]) -> dict[str, Any]:
             m_imp = _eval_triplet_metric(a12s, a18s, a24s, a12f, a18f, a24f, "pinch_impulse_total")
             m_win = _eval_triplet_metric(a12s, a18s, a24s, a12f, a18f, a24f, "max_p_blade_window_mean_over_sy")
 
-            # Dual-width contact arc & endpoint residual diagnostics (excluding non-complete endpoints!)
             ep_table: dict[str, Any] = {}
             for cells in (12, 18, 24):
                 for c in ("S", "F"):
                     a = found[(cells, c)]
                     assert a is not None
+                    pc_ok = a.get("pinch_complete") is True
+                    rel_ok = a.get("release_complete") is True
                     ep_ok = a.get("endpoint_complete") is True
+                    hf_free = a.get("hold_free_contact_free") is True
+                    free_res_ok = bool(ep_ok and hf_free)
                     ep_table[f"{c}_{cells}c"] = {
                         "status": a.get("status"),
+                        "pinch_complete": pc_ok,
+                        "release_complete": rel_ok,
                         "endpoint_complete": ep_ok,
-                        "theta_cov_phys_at_max_load_deg": a.get("theta_cov_phys_at_max_load_deg"),
-                        "theta_cov_grid_at_max_load_deg": a.get("theta_cov_grid_at_max_load_deg"),
+                        "hold_free_contact_free": hf_free if ep_ok else None,
+                        "free_residual_eligible": free_res_ok,
+                        "theta_cov_phys_at_max_load_deg": a.get("theta_cov_phys_at_max_load_deg") if pc_ok else None,
+                        "theta_cov_grid_at_max_load_deg": a.get("theta_cov_grid_at_max_load_deg") if pc_ok else None,
                         "mean_grain_ar_final": a.get("mean_grain_ar_final") if ep_ok else None,
                         "flat_pct_vs_init_discrete": a.get("flat_pct_vs_init_discrete") if ep_ok else None,
                         "theta_cov_phys_final_deg": a.get("theta_cov_phys_final_deg") if ep_ok else None,
                         "theta_cov_grid_final_deg": a.get("theta_cov_grid_final_deg") if ep_ok else None,
                         "n_se_touch_phys_final": a.get("n_se_touch_phys_final") if ep_ok else None,
                         "n_se_touch_grid_final": a.get("n_se_touch_grid_final") if ep_ok else None,
-                        "hold_free_contact_free": a.get("hold_free_contact_free") if ep_ok else None,
+                        "free_residual_mean_grain_ar": a.get("mean_grain_ar_final") if free_res_ok else None,
+                        "free_residual_flat_pct_vs_init_discrete": a.get("flat_pct_vs_init_discrete") if free_res_ok else None,
+                        "free_residual_theta_cov_phys_deg": a.get("theta_cov_phys_final_deg") if free_res_ok else None,
                     }
             grid_triplets[key] = {
                 "seed": seed,
@@ -2135,7 +2463,7 @@ def evaluate_stage2c_results(arms: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 metric_evals[mkey] = {"ordering_S_gt_F": ord_ok, "S": ev_s, "F": ev_f, "S_over_F": ev_r, "verdict": verd}
             dt_pairs[key] = metric_evals
 
-    # 3. Physical pinch-depth sensitivity (s202, 12c, mu=0.5, pinch_frac in {0.25, 0.40, 0.55})
+    # 3. Physical pinch-depth sensitivity (s202, 12c, mu=0.5, pinch_frac in {0.25, 0.40, 0.55}) — S2C-01 gated!
     depth_table: dict[str, Any] = {}
     for pf in (0.25, 0.40, 0.55):
         pf_key = f"pf{int(round(pf * 100)):02d}"
@@ -2145,28 +2473,50 @@ def evaluate_stage2c_results(arms: dict[str, dict[str, Any]]) -> dict[str, Any]:
             if a is None:
                 row_d[c] = None
                 continue
+            pc_ok = a.get("pinch_complete") is True
+            c25_ok = a.get("pinch_impulse_common_25_covered") is True
+            rel_ok = a.get("release_complete") is True
             ep_ok = a.get("endpoint_complete") is True
+            hf_free = a.get("hold_free_contact_free") is True
+            free_res_ok = bool(ep_ok and hf_free)
             row_d[c] = {
                 "arm_id": a.get("arm_id"),
                 "status": a.get("status"),
+                "pinch_complete": pc_ok,
+                "pinch_impulse_common_25_covered": c25_ok,
+                "release_complete": rel_ok,
                 "endpoint_complete": ep_ok,
+                "hold_free_contact_free": hf_free if ep_ok else None,
+                "free_residual_eligible": free_res_ok,
                 "y_pinch_end": a.get("y_pinch_end"),
                 "y_rel_target": a.get("y_rel_target"),
-                "peak_p_blade_pinch_over_sy": a.get("peak_p_blade_pinch_over_sy"),
-                "max_load_pinch_frac": a.get("max_load_pinch_frac"),
-                "p_blade_at_pinch_end_over_sy": a.get("p_blade_at_pinch_end_over_sy"),
-                "p_blade_pinch_tail_mean_over_sy": a.get("p_blade_pinch_tail_mean_over_sy"),
-                "pinch_impulse_total": a.get("pinch_impulse_total"),
-                "pinch_impulse_common_25": a.get("pinch_impulse_common_25"),
-                "pinch_work_norm": a.get("pinch_work_norm"),
-                "theta_cov_phys_at_max_load_deg": a.get("theta_cov_phys_at_max_load_deg"),
+                # Completed-phase primary columns (strictly null when phase/interval incomplete!)
+                "peak_p_blade_pinch_over_sy": a.get("peak_p_blade_pinch_over_sy") if pc_ok else None,
+                "max_load_pinch_frac": a.get("max_load_pinch_frac") if pc_ok else None,
+                "p_blade_at_pinch_end_over_sy": a.get("p_blade_at_pinch_end_over_sy") if pc_ok else None,
+                "p_blade_pinch_tail_mean_over_sy": a.get("p_blade_pinch_tail_mean_over_sy") if pc_ok else None,
+                "pinch_impulse_total": a.get("pinch_impulse_total") if pc_ok else None,
+                "pinch_impulse_common_25": a.get("pinch_impulse_common_25") if c25_ok else None,
+                "pinch_work_norm": a.get("pinch_work_norm") if pc_ok else None,
+                # Observed-prefix preservation columns (always clearly separated from completed-phase values)
+                "peak_p_blade_pinch_observed_over_sy": a.get("peak_p_blade_pinch_observed_over_sy"),
+                "p_blade_last_pinch_observed_over_sy": a.get("p_blade_last_pinch_observed_over_sy"),
+                "pinch_impulse_observed": a.get("pinch_impulse_observed"),
+                "pinch_impulse_common_25_observed": a.get("pinch_impulse_common_25_observed"),
+                "pinch_work_observed_norm": a.get("pinch_work_observed_norm"),
+                # Separated contact-arc & release/residual columns
+                "theta_cov_phys_at_max_load_deg": a.get("theta_cov_phys_at_max_load_deg") if pc_ok else None,
                 "theta_cov_phys_whole_trace_max_deg": a.get("theta_cov_phys_whole_trace_max_deg"),
-                "end_of_release_snapshot": a.get("end_of_release_snapshot"),
+                "end_of_pinch_snapshot": a.get("end_of_pinch_snapshot") if pc_ok else None,
+                "end_of_release_snapshot": a.get("end_of_release_snapshot") if rel_ok else None,
                 "theta_cov_phys_final_deg": a.get("theta_cov_phys_final_deg") if ep_ok else None,
                 "mean_grain_ar_final": a.get("mean_grain_ar_final") if ep_ok else None,
                 "flat_pct_vs_init_discrete": a.get("flat_pct_vs_init_discrete") if ep_ok else None,
                 "hold_free_max_p_blade_over_sy": a.get("hold_free_max_p_blade_over_sy") if ep_ok else None,
-                "hold_free_contact_free": a.get("hold_free_contact_free") if ep_ok else None,
+                # Contact-free residual columns (strictly gated on BOTH endpoint_complete and hold_free_contact_free!)
+                "free_residual_theta_cov_phys_deg": a.get("theta_cov_phys_final_deg") if free_res_ok else None,
+                "free_residual_mean_grain_ar": a.get("mean_grain_ar_final") if free_res_ok else None,
+                "free_residual_flat_pct_vs_init_discrete": a.get("flat_pct_vs_init_discrete") if free_res_ok else None,
             }
         depth_table[pf_key] = row_d
 
@@ -2174,10 +2524,13 @@ def evaluate_stage2c_results(arms: dict[str, dict[str, Any]]) -> dict[str, Any]:
         "scope_limitations": {
             "seed_generalization": "2-seed design-layout contrast (s101 symmetric vs s202 asymmetric); s303 and random packings are NOT tested in Stage 2C.",
             "s101_dt_half_status": "NOT_MEASURED",
+            "free_residual_eligibility": "Free-residual shape/coverage statistics are populated ONLY when endpoint_complete=True AND hold_free_contact_free=True.",
             "convergence_claim_scope": "Passing triplets justify 'PEAK_AND_ORDERING_STABLE_ON_OBSERVED_GRIDS' only, not general mesh convergence or 3D industrial validity.",
         },
         "thresholds": {
             "rel_tol": CONVERGENCE_REL_TOL,
+            "boundary_eps": BOUNDARY_EPS,
+            "closed_boundary_rule": "rel <= rel_tol + boundary_eps",
             "denom_floor": DENOM_FLOOR,
             "prec_floor": PREC_FLOOR,
         },
@@ -2188,7 +2541,7 @@ def evaluate_stage2c_results(arms: dict[str, dict[str, Any]]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Conflict-Checked Archive Reader for Optional Stage 2B 12c Cross-Check (R4-01)
+# Conflict-Checked Archive Reader for Optional Stage 2B 12c Cross-Check (R4-01, S2C-06)
 # ---------------------------------------------------------------------------
 
 def _normalize_archive_member_path(name: str) -> str:
@@ -2204,13 +2557,35 @@ def _normalize_archive_member_path(name: str) -> str:
     return norm
 
 
-def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dict[str, dict[str, Any]]:
-    """Load Stage 2B archived arm records from one or more tar(.gz)/directories with strict conflict rejection.
+def _extract_stage2b_trace_peaks(trace_bytes: bytes) -> tuple[float, float, str]:
+    """Compute (whole_trace_peak, pinch_peak, max_load_phase) directly from archived Stage 2B trace.csv."""
+    text = trace_bytes.decode("utf-8")
+    reader = csv.reader(text.splitlines())
+    header = next(reader, None)
+    if not header or "phase" not in header or "p_blade_n_over_sy" not in header:
+        raise ValueError("missing required columns in archived Stage 2B trace.csv")
+    i_ph = header.index("phase")
+    i_p = header.index("p_blade_n_over_sy")
+    peak_all = 0.0
+    peak_pinch = 0.0
+    peak_phase = "INITIAL"
+    for row in reader:
+        if len(row) != len(header):
+            raise ValueError("malformed row width in archived Stage 2B trace.csv")
+        ph = row[i_ph]
+        pv = float(row[i_p])
+        if not math.isfinite(pv):
+            raise ValueError("nonfinite pressure in archived Stage 2B trace.csv")
+        if pv > peak_all:
+            peak_all = pv
+            peak_phase = ph
+        if ph == "PINCH" and pv > peak_pinch:
+            peak_pinch = pv
+    return peak_all, peak_pinch, peak_phase
 
-    R4-01 invariant: duplicate normalized member paths with identical bytes are accepted idempotently;
-    duplicate normalized member paths OR duplicate canonical arm_ids (within or across archives)
-    with differing bytes raise ValueError.
-    """
+
+def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dict[str, dict[str, Any]]:
+    """Load Stage 2B archived arm records from one or more tar(.gz)/directories with strict conflict rejection."""
     paths = [archive_paths] if isinstance(archive_paths, Path) else list(archive_paths)
     records: dict[str, dict[str, Any]] = {}
     record_raw_bytes: dict[str, bytes] = {}
@@ -2278,10 +2653,16 @@ def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dic
                 raise ValueError(f"invalid peak_p_blade_over_sy in archived Stage 2B record {archive_path}:{parent}")
             if hashlib.sha256(res_raw).hexdigest() != rcpt_obj.get("result_sha256"):
                 raise ValueError(f"result_sha256 mismatch in archived Stage 2B record {archive_path}:{parent}")
+            pinch_peak: float | None = None
+            peak_phase: str | None = None
+            phase_basis = "whole_trace_result_json_only"
             if "trace.csv" in bundle:
                 t_sha = hashlib.sha256(bundle["trace.csv"]).hexdigest()
                 if t_sha != res_obj.get("trace_sha256") or t_sha != rcpt_obj.get("trace_sha256"):
                     raise ValueError(f"trace_sha256 mismatch in archived Stage 2B record {archive_path}:{parent}")
+                _, pinch_peak, peak_phase = _extract_stage2b_trace_peaks(bundle["trace.csv"])
+                phase_basis = "verified_from_stage2b_trace_csv"
+
             arm_id = res_obj.get("arm_id")
             if not isinstance(arm_id, str) or not arm_id:
                 raise ValueError(f"missing arm_id in archived Stage 2B record {archive_path}:{parent}")
@@ -2289,7 +2670,11 @@ def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dic
                 if record_raw_bytes[arm_id] != res_raw:
                     raise ValueError(f"conflicting duplicate Stage 2B arm_id across paths/archives: {arm_id}")
                 continue
-            records[arm_id] = res_obj
+            enriched = dict(res_obj)
+            enriched["_stage2b_peak_pinch_over_sy"] = pinch_peak
+            enriched["_stage2b_peak_phase"] = peak_phase
+            enriched["_stage2b_peak_phase_basis"] = phase_basis
+            records[arm_id] = enriched
             record_raw_bytes[arm_id] = res_raw
     return records
 
@@ -2311,11 +2696,12 @@ def _run_one(spec: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         limit_s=spec["limit_s"],
         out=Path(spec["out_root"]) / arm_id,
     )
+    pk_str = f"{r['peak_p_blade_pinch_over_sy']:.4f}" if r["peak_p_blade_pinch_over_sy"] is not None else "None"
+    imp_str = f"{r['pinch_impulse_total']:.4f}" if r["pinch_impulse_total"] is not None else "None"
     print(
-        f"[DONE] {arm_id} [{r['status']}]: p_pk={r['peak_p_blade_pinch_over_sy']:.4f} "
-        f"I_pinch={r['pinch_impulse_total']:.4f} covP@Pmax={r['theta_cov_phys_at_max_load_deg']:.1f} "
-        f"gr_AR={r['mean_grain_ar_final']:.3f} flat={r['flat_pct_vs_init_discrete']:.2f}% "
-        f"hold_free={r['hold_free_contact_free']} wall={r['elapsed_s']:.1f}s",
+        f"[DONE] {arm_id} [{r['status']}]: p_pk={pk_str} I_pinch={imp_str} "
+        f"covP@Pmax={r['theta_cov_phys_at_max_load_deg']:.1f} gr_AR={r['mean_grain_ar_final']:.3f} "
+        f"flat={r['flat_pct_vs_init_discrete']:.2f}% hold_free={r['hold_free_contact_free']} wall={r['elapsed_s']:.1f}s",
         flush=True,
     )
     return arm_id, r
@@ -2390,10 +2776,13 @@ def main(argv: list[str] | None = None) -> int:
                 "grid": c["grid"],
                 "x_shift_cells": c["x_shift_cells"],
                 "n_se_points": c["n_se_points"],
+                "n_pinch": c["n_pinch"],
+                "n_shear": c["n_shear"],
+                "n_rel": c["n_rel"],
+                "n_hold": c["n_hold"],
                 "planned_steps": c["planned_steps"],
                 "spec_sha256": c["spec_sha256"],
             }
-        # B-01 invariant: identical continuous geometry hash across ALL grids/dt_scale/pinch_frac per seed!
         geom_invariance_ok = all(len(hset) == 1 for hset in seed_geom_hashes.values())
         driver.require(geom_invariance_ok, f"geometry invariance failed across grids: {seed_geom_hashes}")
         env = _runtime_env_info()
@@ -2476,97 +2865,115 @@ def main(argv: list[str] | None = None) -> int:
         if not in_dir.is_dir():
             print(f"ERROR: directory not found: {in_dir}", file=sys.stderr)
             return 1
-        if (in_dir / ".stage2c_run.lock").exists():
-            print(f"ERROR: active run lock present in {in_dir}; refusing offline analysis", file=sys.stderr)
-            return 1
         out_path = Path(args.analysis_out) if args.analysis_out is not None else (in_dir / "stage2c_offline_analysis.json")
-        # Never allow ANALYZE_ONLY to overwrite production stage2c_summary.json
         if out_path.resolve() == (in_dir / "stage2c_summary.json").resolve():
             print("ERROR: --analysis-out cannot target stage2c_summary.json", file=sys.stderr)
             return 1
 
-        specs = build_stage2c_specs(in_dir, limit_s=float(args.limit_s))
-        verified_arms: dict[str, dict[str, Any]] = {}
-        missing_or_invalid: list[str] = []
-        for sp in specs:
-            c = _expected_arm_contract(
-                contact=sp["contact"],
-                pinch_frac=sp["pinch_frac"],
-                shear_over_d=sp["shear_over_d"],
-                mu=sp["mu"],
-                seed=sp["seed"],
-                cells=sp["cells"],
-                dt_scale=sp["dt_scale"],
-                x_shift_phys=sp["x_shift_phys"],
-                limit_s=sp["limit_s"],
-                engine=eng,
-            )
-            r = _try_load_verified_arm(in_dir / sp["arm_id"], sp["arm_id"], contract=c, allow_time_limit=True)
-            if r is not None:
-                verified_arms[sp["arm_id"]] = r
-            else:
-                missing_or_invalid.append(sp["arm_id"])
+        # S2C-04: Hold the SAME OS kernel exclusive lock from before reading through atomic publication!
+        try:
+            with _exclusive_run_lock(in_dir, purpose="ANALYZE_ONLY"):
+                specs = build_stage2c_specs(in_dir, limit_s=float(args.limit_s))
+                verified_arms: dict[str, dict[str, Any]] = {}
+                missing_or_invalid: list[str] = []
+                for sp in specs:
+                    c = _expected_arm_contract(
+                        contact=sp["contact"],
+                        pinch_frac=sp["pinch_frac"],
+                        shear_over_d=sp["shear_over_d"],
+                        mu=sp["mu"],
+                        seed=sp["seed"],
+                        cells=sp["cells"],
+                        dt_scale=sp["dt_scale"],
+                        x_shift_phys=sp["x_shift_phys"],
+                        limit_s=sp["limit_s"],
+                        engine=eng,
+                    )
+                    r = _try_load_verified_arm(in_dir / sp["arm_id"], sp["arm_id"], contract=c, allow_time_limit=True)
+                    if r is not None:
+                        verified_arms[sp["arm_id"]] = r
+                    else:
+                        missing_or_invalid.append(sp["arm_id"])
 
-        stage2b_crosscheck: dict[str, Any] | None = None
-        if args.stage2b_archive:
-            try:
-                s2b_recs = load_stage2b_archive_records_strict([Path(p) for p in args.stage2b_archive])
-            except Exception as exc:
-                print(f"ERROR: Stage 2B archive verification failed: {exc}", file=sys.stderr)
-                return 1
-            pairs: dict[str, Any] = {}
-            for seed in (101, 202):
-                for mu in (0.0, 0.5):
-                    mu_tag = f"{int(round(mu * 100)):02d}"
-                    for contact in ("S", "F"):
-                        id_2c = f"C2C_{contact}_S{seed}_C12_MU{mu_tag}_DT10_PF40"
-                        id_2b = f"CLUST7_{contact}_SHEAR_MU{mu_tag}_S{seed}"
-                        if seed == 101 and math.isclose(mu, 0.5, abs_tol=1e-12):
-                            id_2b_alt = f"CLUST7_{contact}_SHEAR_MU05"
-                        else:
-                            id_2b_alt = id_2b
-                        r2c = verified_arms.get(id_2c)
-                        r2b = s2b_recs.get(id_2b) or s2b_recs.get(id_2b_alt)
-                        if r2c is not None and r2b is not None:
-                            p2c = float(r2c["peak_p_blade_pinch_over_sy"])
-                            p2b = float(r2b["peak_p_blade_over_sy"])
-                            pairs[id_2c] = {
-                                "stage2b_arm_id": r2b.get("arm_id"),
-                                "stage2c_peak": p2c,
-                                "stage2b_peak": p2b,
-                                "abs_diff_peak": abs(p2c - p2b),
-                                "rel_diff_peak": abs(p2c - p2b) / max(abs(p2b), DENOM_FLOOR),
-                            }
-            stage2b_crosscheck = {
-                "archive_paths": [str(p) for p in args.stage2b_archive],
-                "n_stage2b_records_loaded": len(s2b_recs),
-                "n_12c_pairs_compared": len(pairs),
-                "pairs": pairs,
-            }
+                stage2b_crosscheck: dict[str, Any] | None = None
+                if args.stage2b_archive:
+                    try:
+                        s2b_recs = load_stage2b_archive_records_strict([Path(p) for p in args.stage2b_archive])
+                    except Exception as exc:
+                        print(f"ERROR: Stage 2B archive verification failed: {exc}", file=sys.stderr)
+                        return 1
+                    pairs: dict[str, Any] = {}
+                    for seed in (101, 202):
+                        for mu in (0.0, 0.5):
+                            mu_tag = f"{int(round(mu * 100)):02d}"
+                            for contact in ("S", "F"):
+                                id_2c = f"C2C_{contact}_S{seed}_C12_MU{mu_tag}_DT10_PF40"
+                                id_2b = f"CLUST7_{contact}_SHEAR_MU{mu_tag}_S{seed}"
+                                id_2b_alt = (
+                                    f"CLUST7_{contact}_SHEAR_MU05"
+                                    if (seed == 101 and math.isclose(mu, 0.5, abs_tol=1e-12))
+                                    else id_2b
+                                )
+                                r2c = verified_arms.get(id_2c)
+                                r2b = s2b_recs.get(id_2b) or s2b_recs.get(id_2b_alt)
+                                if r2c is not None and r2b is not None:
+                                    p2c_whole = float(r2c["peak_p_blade_over_sy"])
+                                    p2c_pinch = r2c.get("peak_p_blade_pinch_over_sy")
+                                    p2b_whole = float(r2b["peak_p_blade_over_sy"])
+                                    p2b_pinch = r2b.get("_stage2b_peak_pinch_over_sy")
+                                    p2b_phase = r2b.get("_stage2b_peak_phase")
+                                    p2b_basis = str(r2b.get("_stage2b_peak_phase_basis", "whole_trace_result_json_only"))
+                                    abs_diff_pinch = (
+                                        abs(float(p2c_pinch) - float(p2b_pinch))
+                                        if (_is_finite_real(p2c_pinch) and _is_finite_real(p2b_pinch))
+                                        else None
+                                    )
+                                    pairs[id_2c] = {
+                                        "stage2b_arm_id": r2b.get("arm_id"),
+                                        "stage2c_max_load_phase": r2c.get("max_load_phase"),
+                                        "stage2b_peak_phase": p2b_phase,
+                                        "stage2b_peak_phase_basis": p2b_basis,
+                                        "stage2c_peak_whole_trace_over_sy": p2c_whole,
+                                        "stage2b_peak_whole_trace_over_sy": p2b_whole,
+                                        "abs_diff_whole_trace_peak": abs(p2c_whole - p2b_whole),
+                                        "rel_diff_whole_trace_peak": abs(p2c_whole - p2b_whole) / max(abs(p2b_whole), DENOM_FLOOR),
+                                        "stage2c_peak_pinch_over_sy": p2c_pinch,
+                                        "stage2b_peak_pinch_over_sy": p2b_pinch,
+                                        "abs_diff_pinch_peak": abs_diff_pinch,
+                                    }
+                    stage2b_crosscheck = {
+                        "archive_paths": [str(p) for p in args.stage2b_archive],
+                        "n_stage2b_records_loaded": len(s2b_recs),
+                        "n_12c_pairs_compared": len(pairs),
+                        "pairs": pairs,
+                    }
 
-        payload = {
-            "label": LABEL,
-            "study_scope": STUDY_SCOPE,
-            "physics_result": False,
-            "stage3_go": False,
-            "three_dimensional_go": False,
-            "registration": REGISTRATION,
-            "analysis_mode": "OFFLINE_READ_ONLY",
-            "source_dir": str(in_dir),
-            "limit_s": float(args.limit_s),
-            "qc": _build_qc(verified_arms, len(specs)),
-            "missing_or_invalid_arms": sorted(missing_or_invalid),
-            "evaluation": evaluate_stage2c_results(verified_arms),
-            "stage2b_12c_crosscheck": stage2b_crosscheck,
-            "analyzed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        }
-        c2b._atomic_write_json(out_path, payload)
-        print(
-            f"[ANALYZE_ONLY OK] verified={len(verified_arms)}/{len(specs)} "
-            f"missing_or_invalid={len(missing_or_invalid)} -> {out_path}",
-            flush=True,
-        )
-        return 0
+                payload = {
+                    "label": LABEL,
+                    "study_scope": STUDY_SCOPE,
+                    "physics_result": False,
+                    "stage3_go": False,
+                    "three_dimensional_go": False,
+                    "registration": REGISTRATION,
+                    "analysis_mode": "OFFLINE_READ_ONLY",
+                    "source_dir": str(in_dir),
+                    "limit_s": float(args.limit_s),
+                    "qc": _build_qc(verified_arms, len(specs)),
+                    "missing_or_invalid_arms": sorted(missing_or_invalid),
+                    "evaluation": evaluate_stage2c_results(verified_arms),
+                    "stage2b_12c_crosscheck": stage2b_crosscheck,
+                    "analyzed_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                }
+                c2b._atomic_write_json(out_path, payload)
+                print(
+                    f"[ANALYZE_ONLY OK] verified={len(verified_arms)}/{len(specs)} "
+                    f"missing_or_invalid={len(missing_or_invalid)} -> {out_path}",
+                    flush=True,
+                )
+                return 0
+        except RuntimeError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 1
 
     return 2
 
