@@ -71,7 +71,7 @@ def headers_file(csp: str) -> str:
         "/api/*\n"
         "  Cache-Control: public, max-age=300\n"
         "/comics/*\n"
-        "  Cache-Control: public, max-age=3600\n"
+        "  Cache-Control: public, max-age=300, must-revalidate\n"
     )
 
 

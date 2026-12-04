@@ -27,7 +27,7 @@
     <span class="tag-pill tag-mkt mono">{{ comic.panel_count or 6 }}컷 만화 · {{ comic.date }}</span>
   </div>
   <figure class="comic-sheet-full">
-    <img src="{{ comic.sheet_image }}" alt="{{ comic.title }}" width="848" height="1264" class="zoomable-comic">
+    <img src="{{ comic.sheet_image }}{% if comic.sheet_v %}?v={{ comic.sheet_v }}{% endif %}" alt="{{ comic.title }}" width="848" height="1264" class="zoomable-comic">
     <figcaption class="comic-disclaimer">※ 공부용 시황 만화 · 투자 권유가 아닙니다. 모든 투자 판단과 책임은 본인에게 있습니다.</figcaption>
   </figure>
 </section>

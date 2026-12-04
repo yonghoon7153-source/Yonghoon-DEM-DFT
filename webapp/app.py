@@ -171,7 +171,7 @@ def _sanitize_public_briefing(b: dict | None) -> dict | None:
     if isinstance(raw_comic, dict):
         safe_comic = {
             k: raw_comic[k]
-            for k in ("date", "title", "subtitle", "topic", "panel_count", "sheet_image")
+            for k in ("date", "title", "subtitle", "topic", "panel_count", "sheet_image", "sheet_v")
             if k in raw_comic
         }
     safe_archive = []

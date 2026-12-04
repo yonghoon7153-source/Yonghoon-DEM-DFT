@@ -245,7 +245,7 @@
 
     {% if B.comic and B.comic.sheet_image %}
     <a href="/comic" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:8px;background:#ffffff;">
-      <img src="{{ B.comic.sheet_image }}" alt="{{ B.comic.title }}" style="width:100%;max-height:380px;object-fit:contain;display:block;">
+      <img src="{{ B.comic.sheet_image }}{% if B.comic.sheet_v %}?v={{ B.comic.sheet_v }}{% endif %}" alt="{{ B.comic.title }}" style="width:100%;max-height:380px;object-fit:contain;display:block;">
     </a>
     <div class="muted" style="font-size:12.5px;margin-bottom:8px;">※ 공부용 시황 만화 · 투자 권유가 아닙니다</div>
     <div style="font-weight:660;font-size:var(--fs-md);margin-bottom:6px;">{{ B.comic.title }}</div>

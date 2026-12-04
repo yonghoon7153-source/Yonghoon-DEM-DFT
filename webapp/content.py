@@ -248,6 +248,15 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
                 if valid:
                     codex_review = cand
     briefing["codex_review"] = codex_review
+    # Attach 10-char content hash for browser/CDN cache-busting on comic image revisions (never leaks internal revision!)
+    comic_obj = briefing.get("comic")
+    if isinstance(comic_obj, dict) and comic_obj.get("sheet_image") and active_date and active_date != "-":
+        sheet_disk = COMICS_DIR / active_date / Path(str(comic_obj["sheet_image"])).name
+        if sheet_disk.exists():
+            try:
+                comic_obj["sheet_v"] = _file_hashes(sheet_disk)[0][:10]
+            except Exception:
+                pass
     news_youtube.sync_hot_topic_sources(briefing)
     return briefing
 
