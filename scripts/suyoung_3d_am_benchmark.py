@@ -1556,8 +1556,69 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
     )
 
 
+def _sha256_file_hex(path):
+    """Return canonical lowercase 64-hex SHA-256 digest of a closed file on disk (W1C-R2-A)."""
+    h = hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _check_arm_scope_labels(tag, arm, reasons):
+    """Reject explicit scope-label contradictions on input arm receipts (W1C-R2-E)."""
+    if "label" in arm and arm.get("label") != LABEL_DEFAULT:
+        reasons.append(f"{tag}_scope_label_violation:label={arm.get('label')!r}")
+    for fk in ("physics_result", "stage3_go", "three_dimensional_go"):
+        if fk in arm and arm.get(fk) is not False:
+            reasons.append(f"{tag}_scope_label_violation:{fk}={arm.get(fk)!r}")
+
+
+def _is_scientific_hold_reason(reason):
+    """Return True iff reason is a legitimate scientific threshold/convergence HOLD on valid registered inputs (W1C-R2-B).
+
+    Anything unrecognized or indicative of missing/malformed/unregistered/tampered data defaults fail-closed to TECH_ERROR.
+    """
+    if not isinstance(reason, str) or not reason:
+        return False
+    if "_negative" in reason:
+        return False
+    if re.search(r"_ke_(am|se)_over_wext=[0-9.]+_out_of_\[0,0\.01\)$", reason):
+        return True
+    if re.match(r"^(grid_refinement_|origin_shift_)?(d_phi|d_fam|rel_tau2)=.+>=", reason):
+        return True
+    if re.search(r"_(p_top_target_overshoot_or_dev|p_bot_target_dev|p_top_at_target_below_nominal):", reason):
+        return True
+    if re.match(r"^achieved_pressure_(top|bot|mean)_mismatch:", reason):
+        return True
+    if re.search(r"_(fv_not_converged|non_percolating|recontact_after_detach)$", reason):
+        return True
+    if reason == "tau2_nonpositive_or_nonpercolating" or re.search(r"_tau2_nonpositive(_HOLD)?$", reason):
+        return True
+    return False
+
+
+def _classify_wave1c_fail_reasons(reasons):
+    """Partition evaluator fail_reasons into technical_error_reasons vs scientific_hold_reasons (W1C-R2-B)."""
+    tech = []
+    sci = []
+    for r in reasons:
+        if _is_scientific_hold_reason(r):
+            sci.append(r)
+        else:
+            tech.append(r)
+    if not reasons:
+        cls = "GO"
+    elif tech:
+        cls = "TECH_ERROR"
+    else:
+        cls = "SCIENTIFIC_HOLD"
+    return cls, tech, sci
+
+
 def _check_arm_common_qc(tag, arm, reasons):
-    """Fail-closed per-arm QC & strict boolean/int typing shared by SELECT_3WAY and grid/shift gates (R1-06/R1-07)."""
+    """Fail-closed per-arm QC & strict boolean/int typing shared by SELECT_3WAY and grid/shift gates (R1-06/R1-07/W1C-R2-B/E)."""
+    _check_arm_scope_labels(tag, arm, reasons)
     v_dict = arm.get("verdict")
     if not isinstance(v_dict, dict) or v_dict.get("u4_real_load_verified") is not True:
         reasons.append(f"{tag}_u4_failed")
@@ -1571,10 +1632,18 @@ def _check_arm_common_qc(tag, arm, reasons):
         reasons.append(f"{tag}_recontact_after_detach")
     ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
     ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
-    if ke_am is not None and not (Decimal("0") <= _dec_num(ke_am) < Decimal("0.01")):
-        reasons.append(f"{tag}_ke_am_over_wext={ke_am:.6f}_out_of_[0,0.01)")
-    if ke_se is not None and not (Decimal("0") <= _dec_num(ke_se) < Decimal("0.01")):
-        reasons.append(f"{tag}_ke_se_over_wext={ke_se:.6f}_out_of_[0,0.01)")
+    if ke_am is not None:
+        d_kam = _dec_num(ke_am)
+        if d_kam < Decimal("0"):
+            reasons.append(f"{tag}_ke_am_over_wext_negative={ke_am:.6f}_out_of_[0,0.01)")
+        elif d_kam >= Decimal("0.01"):
+            reasons.append(f"{tag}_ke_am_over_wext={ke_am:.6f}_out_of_[0,0.01)")
+    if ke_se is not None:
+        d_kse = _dec_num(ke_se)
+        if d_kse < Decimal("0"):
+            reasons.append(f"{tag}_ke_se_over_wext_negative={ke_se:.6f}_out_of_[0,0.01)")
+        elif d_kse >= Decimal("0.01"):
+            reasons.append(f"{tag}_ke_se_over_wext={ke_se:.6f}_out_of_[0,0.01)")
     vl = arm.get("voxel_load")
     if not isinstance(vl, dict):
         reasons.append(f"missing:{tag}.voxel_load")
@@ -1977,6 +2046,26 @@ def _check_wave1c_registered_role(tag, arm, vl, expected_arm_name, reasons, *, r
         if got_v is not None and abs(got_v - exp_v) > 1e-9:
             reasons.append(f"{tag}_{k}_not_registered:{got_v}!={exp_v}")
 
+    # W1C-R2-C: verify absolute physical wall speed v_wall against compute_3way_physical_clock_schedule for this registered role!
+    clk_exp = compute_3way_physical_clock_schedule(
+        am_model=WAVE1C_COMMON_SPEC["am_model"],
+        lx_um=WAVE1C_COMMON_SPEC["box_um"][0],
+        d_se_um=WAVE1C_COMMON_SPEC["d_se_um"],
+        cells_per_d_se=spec["cells_per_d_se"],
+        e_se_gpa=WAVE1C_COMMON_SPEC["e_se_gpa"],
+        nu_se=WAVE1C_COMMON_SPEC["nu_se"],
+        e_am_gpa=WAVE1C_COMMON_SPEC["e_am_gpa"],
+        nu_am=WAVE1C_COMMON_SPEC["nu_am"],
+        platen_mach=spec["platen_mach"],
+    )
+    vw_exp = float(clk_exp["v_wall"])
+    vw_got = _extract_finite_float(arm, "v_wall", f"{tag}_role", reasons)
+    if vw_got is not None:
+        if vw_got <= 0.0:
+            reasons.append(f"nonpositive:{tag}_role.v_wall")
+        elif not _dec_rel_max_le(vw_got, vw_exp, "0.0001"):
+            reasons.append(f"{tag}_v_wall_not_registered:got={vw_got:.10g}_expected={vw_exp:.10g}")
+
 
 def _check_arm_target_pressure_band(tag, arm, reasons, *, max_rel_dev=WAVE1C_TARGET_PRESSURE_REL_TOL):
     """Fail-closed achieved target-pressure band & trace-row consistency check (W1C-R1-04).
@@ -2016,9 +2105,9 @@ def _check_arm_target_pressure_band(tag, arm, reasons, *, max_rel_dev=WAVE1C_TAR
         row = lt_rows[-1]
         tr_pt = _extract_finite_float(row, "p_top_gpa", f"{tag}.trace.load_target", reasons)
         tr_pb = _extract_finite_float(row, "p_bot_gpa", f"{tag}.trace.load_target", reasons)
-        if tr_pt is not None and abs(tr_pt - pt) > 2e-5:
+        if tr_pt is not None and _dec_abs_diff(tr_pt, pt) > Decimal("0.00002"):
             reasons.append(f"{tag}_p_top_trace_vs_receipt_mismatch:{tr_pt:.5f}_vs_{pt:.5f}")
-        if tr_pb is not None and abs(tr_pb - pb) > 2e-5:
+        if tr_pb is not None and _dec_abs_diff(tr_pb, pb) > Decimal("0.00002"):
             reasons.append(f"{tag}_p_bot_trace_vs_receipt_mismatch:{tr_pb:.5f}_vs_{pb:.5f}")
 
     return dict(
@@ -2059,10 +2148,11 @@ def _check_pair_achieved_pressure_parity(a_tag, pa, b_tag, pb, reasons, *, max_r
 
 
 def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
-    """Fail-closed technical & identity verifier for one Wave 1C arm (JSON + NPZ cross-binding; W1C-R1-01/02/03)."""
+    """Fail-closed technical & identity verifier for one Wave 1C arm (JSON + NPZ SHA-256/metadata/height cross-binding & role required observables; W1C-R1-01..03, W1C-R2-A/B/C/D/E)."""
     reasons = []
     if arm_name not in WAVE1C_REGISTERED_ARMS:
         return dict(verified=False, arm_name=arm_name, fail_reasons=[f"unregistered_arm_name:{arm_name!r}"])
+    spec = WAVE1C_REGISTERED_ARMS[arm_name]
     jp = Path(json_path)
     np_p = Path(npz_path)
     if not jp.is_file() or jp.stat().st_size == 0:
@@ -2079,6 +2169,7 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
     if not isinstance(arm, dict):
         return dict(verified=False, arm_name=arm_name, fail_reasons=["json_root_not_dict"])
 
+    _check_arm_scope_labels("arm", arm, reasons)
     if arm.get("status") != "AM_3WAY_PASS":
         reasons.append(f"arm_status_not_pass:{arm.get('status')!r}")
     v_dict = arm.get("verdict")
@@ -2092,6 +2183,8 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
         reasons.append("not_detached")
     if arm.get("detach_stabilization_complete") is not True:
         reasons.append("detach_stabilization_incomplete")
+    if not isinstance(arm.get("recontact_after_detach"), bool):
+        reasons.append("invalid:arm.recontact_after_detach")
 
     vl = arm.get("voxel_load")
     if not isinstance(vl, dict):
@@ -2102,19 +2195,73 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
             reasons.append("downsample_not_1")
         if vl.get("contact_operator") != COMMON_CONTACT_OPERATOR_ID:
             reasons.append("non_common_contact_operator")
+        if "contact_area_role" in vl and vl.get("contact_area_role") != "diagnostic_only":
+            reasons.append(f"arm_invalid_contact_area_role:{vl.get('contact_area_role')!r}")
+        if not isinstance(vl.get("fv_converged"), bool):
+            reasons.append("invalid:arm.voxel_load.fv_converged")
+        if not isinstance(vl.get("se_percolating"), bool):
+            reasons.append("invalid:arm.voxel_load.se_percolating")
+        if vl.get("se_grain_ids_valid") is not True:
+            reasons.append("arm_se_grain_ids_invalid")
+        ar_val = _extract_finite_float(vl, "a_real_over_a_am", "arm.voxel_load", reasons)
+        if ar_val is not None and not (0.0 <= ar_val <= 1.0):
+            reasons.append(f"out_of_range:arm.voxel_load.a_real_over_a_am={ar_val}")
+        if vl.get("se_percolating") is True:
+            _extract_finite_float(vl, "tau2_bulk_fv", "arm.voxel_load", reasons)
 
     _check_wave1c_registered_role("arm", arm, vl, arm_name, reasons, require_exact_name=True)
     _check_arm_grid_internal_consistency("arm", arm, vl, reasons)
     _parse_explicit_receipt_shift_dx(arm, "arm", reasons)
     sha_bytes = _validate_pack_sha256_strict(arm.get("pack_sha256"), "arm", reasons)
-    for fk in ("phi_at_target", "f_am_top_at_target", "p_top_at_target_gpa", "p_bot_at_target_gpa", "ke_am_over_wext_target", "ke_se_over_wext_target", "t_hold_phys", "v_wall"):
-        _extract_finite_float(arm, fk, "arm", reasons)
 
-    # NPZ readability, required keys, finiteness & strict cross-binding to JSON
+    # W1C-R2-B: validate ALL required observables (including springback_pct & trace load_target row) BEFORE skip!
+    for fk in (
+        "phi_at_target", "f_am_top_at_target", "p_top_at_target_gpa", "p_bot_at_target_gpa",
+        "ke_am_over_wext_target", "ke_se_over_wext_target", "springback_pct",
+        "t_hold_phys", "v_wall", "z_floor_box", "z_after_load_box", "z_lid_load_target_um",
+    ):
+        _extract_finite_float(arm, fk, "arm", reasons)
+    if not _is_strict_nonneg_int(arm.get("load_target_nz_expected")) or int(arm.get("load_target_nz_expected", 0)) <= 0:
+        reasons.append("invalid:arm.load_target_nz_expected")
+    for ke_k in ("ke_am_over_wext_target", "ke_se_over_wext_target"):
+        ke_v = arm.get(ke_k)
+        if isinstance(ke_v, (int, float)) and not isinstance(ke_v, bool) and math.isfinite(float(ke_v)) and float(ke_v) < 0.0:
+            reasons.append(f"arm_{ke_k}_negative:{ke_v}")
+    # Trace load_target row presence & exact Decimal <= 2e-5 parity with receipt (W1C-R2-B/D)
+    tr = arm.get("trace")
+    lt_rows = [row for row in tr if isinstance(row, dict) and row.get("phase") == "load_target"] if isinstance(tr, list) else []
+    if not lt_rows:
+        reasons.append("arm_missing_trace_load_target_row_for_pressure")
+    else:
+        row_lt = lt_rows[-1]
+        tr_pt = _extract_finite_float(row_lt, "p_top_gpa", "arm.trace.load_target", reasons)
+        tr_pb = _extract_finite_float(row_lt, "p_bot_gpa", "arm.trace.load_target", reasons)
+        pt_rec = arm.get("p_top_at_target_gpa")
+        pb_rec = arm.get("p_bot_at_target_gpa")
+        if tr_pt is not None and isinstance(pt_rec, (int, float)) and not isinstance(pt_rec, bool) and math.isfinite(float(pt_rec)):
+            if _dec_abs_diff(tr_pt, float(pt_rec)) > Decimal("0.00002"):
+                reasons.append(f"arm_p_top_trace_vs_receipt_mismatch:{tr_pt:.5f}_vs_{float(pt_rec):.5f}")
+        if tr_pb is not None and isinstance(pb_rec, (int, float)) and not isinstance(pb_rec, bool) and math.isfinite(float(pb_rec)):
+            if _dec_abs_diff(tr_pb, float(pb_rec)) > Decimal("0.00002"):
+                reasons.append(f"arm_p_bot_trace_vs_receipt_mismatch:{tr_pb:.5f}_vs_{float(pb_rec):.5f}")
+
+    # W1C-R2-A: cryptographic SHA-256 binding between arm receipt JSON and saved state NPZ on disk!
+    rec_npz_sha = arm.get("state_npz_sha256")
+    actual_npz_sha = _sha256_file_hex(np_p)
+    if not isinstance(rec_npz_sha, str) or not rec_npz_sha:
+        reasons.append("missing:arm.state_npz_sha256")
+    elif not (len(rec_npz_sha) == 64 and _HEX64_LOWER_RE.fullmatch(rec_npz_sha)):
+        reasons.append("invalid_state_npz_sha256_format:arm")
+    elif rec_npz_sha != actual_npz_sha:
+        reasons.append(f"npz_sha256_mismatch:receipt={rec_npz_sha[:16]}_disk={actual_npz_sha[:16]}")
+
+    # NPZ readability, required keys, finiteness & strict metadata/height cross-binding to JSON (W1C-R2-A)
     req_npz_keys = (
         "se_pts_load", "se_pts_ul", "se_gids", "am_pts_load", "am_pts_ul",
         "sid_vox_load", "vox_se_gid_load", "pack_sha256", "seed", "am_model",
         "grid_origin_shift_dx", "nx", "ny",
+        "arm_name", "mu_am_se", "platen_mach", "cells_per_d_se",
+        "z_after_load", "z_floor_box", "z_bed_ul_um", "dx", "lx_um", "ly_um", "lz_um",
     )
     try:
         with np.load(np_p, allow_pickle=False) as zf:
@@ -2122,6 +2269,29 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
             if missing_k:
                 reasons.append(f"npz_missing_keys:{','.join(missing_k)}")
             else:
+                npz_arm_name = str(np.asarray(zf["arm_name"]).reshape(-1)[0])
+                if npz_arm_name != arm_name:
+                    reasons.append(f"npz_vs_role_arm_name_mismatch:{npz_arm_name!r}!={arm_name!r}")
+                npz_mu = float(np.asarray(zf["mu_am_se"]).reshape(-1)[0])
+                if not math.isfinite(npz_mu) or abs(npz_mu - float(spec["mu_am_se"])) > 1e-9:
+                    reasons.append(f"npz_vs_role_mu_am_se_mismatch:{npz_mu!r}!={spec['mu_am_se']}")
+                npz_mach = float(np.asarray(zf["platen_mach"]).reshape(-1)[0])
+                if not math.isfinite(npz_mach) or abs(npz_mach - float(spec["platen_mach"])) > 1e-9:
+                    reasons.append(f"npz_vs_role_platen_mach_mismatch:{npz_mach!r}!={spec['platen_mach']}")
+                npz_cells = int(np.asarray(zf["cells_per_d_se"]).reshape(-1)[0])
+                if npz_cells != int(spec["cells_per_d_se"]):
+                    reasons.append(f"npz_vs_role_cells_mismatch:{npz_cells}!={spec['cells_per_d_se']}")
+                npz_zal = float(np.asarray(zf["z_after_load"]).reshape(-1)[0])
+                j_zal = arm.get("z_after_load_box")
+                if not math.isfinite(npz_zal) or (isinstance(j_zal, (int, float)) and not isinstance(j_zal, bool) and abs(npz_zal - float(j_zal)) > 2e-6):
+                    reasons.append(f"npz_vs_json_z_after_load_mismatch:{npz_zal:.8f}_vs_{j_zal!r}")
+                npz_zf = float(np.asarray(zf["z_floor_box"]).reshape(-1)[0])
+                j_zf = arm.get("z_floor_box")
+                if not math.isfinite(npz_zf) or (isinstance(j_zf, (int, float)) and not isinstance(j_zf, bool) and abs(npz_zf - float(j_zf)) > 2e-6):
+                    reasons.append(f"npz_vs_json_z_floor_box_mismatch:{npz_zf:.8f}_vs_{j_zf!r}")
+                npz_box = [float(np.asarray(zf[bk]).reshape(-1)[0]) for bk in ("lx_um", "ly_um", "lz_um")]
+                if any((not math.isfinite(v)) or abs(v - exp_v) > 1e-6 for v, exp_v in zip(npz_box, WAVE1C_COMMON_SPEC["box_um"])):
+                    reasons.append(f"npz_vs_role_box_um_mismatch:{npz_box!r}")
                 npz_sha = str(np.asarray(zf["pack_sha256"]).reshape(-1)[0])
                 if sha_bytes is not None and npz_sha != arm.get("pack_sha256"):
                     reasons.append("npz_vs_json_pack_sha256_mismatch")
@@ -2164,12 +2334,13 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
         verified=(len(reasons) == 0),
         arm_name=arm_name,
         pack_sha256=arm.get("pack_sha256"),
+        state_npz_sha256=actual_npz_sha,
         fail_reasons=reasons,
     )
 
 
 def verify_wave1c_eval_output(kind, json_path, rc_observed):
-    """Distinguish valid scientific GO/HOLD JSON from missing/corrupt/crashed evaluator output (W1C-R1-01)."""
+    """Distinguish valid scientific GO/HOLD JSON from technical/schema/missing-field errors or crashed evaluators (W1C-R1-01/W1C-R2-B)."""
     jp = Path(json_path)
     if rc_observed not in (0, 1):
         return dict(ok=False, classification="TECH_ERROR", reason=f"unexpected_rc:{rc_observed}")
@@ -2199,6 +2370,45 @@ def verify_wave1c_eval_output(kind, json_path, rc_observed):
         return dict(ok=False, classification="TECH_ERROR", reason=f"verdict_true_but_rc_{rc_observed}")
     if (not passed) and rc_observed != 1:
         return dict(ok=False, classification="TECH_ERROR", reason=f"verdict_false_but_rc_{rc_observed}")
+
+    if kind in ("qs", "grid_shift", "seeds"):
+        oc = inner.get("outcome_class")
+        tech_r = inner.get("technical_error_reasons")
+        sci_r = inner.get("scientific_hold_reasons")
+        if oc not in ("GO", "SCIENTIFIC_HOLD", "TECH_ERROR") or not isinstance(tech_r, list) or not isinstance(sci_r, list):
+            return dict(ok=False, classification="TECH_ERROR", reason=f"missing_structured_outcome_class:{outer_k}")
+        if oc == "TECH_ERROR" or len(tech_r) > 0:
+            return dict(
+                ok=False,
+                classification="TECH_ERROR",
+                reason=f"evaluator_technical_error:{tech_r[0] if tech_r else 'unspecified'}",
+                verdict_key=f"{outer_k}.{bool_k}",
+                verdict_value=passed,
+                rc_observed=rc_observed,
+                technical_error_reasons=tech_r,
+                scientific_hold_reasons=sci_r,
+            )
+        if passed:
+            if oc != "GO" or len(sci_r) > 0:
+                return dict(ok=False, classification="TECH_ERROR", reason="inconsistent_go_outcome_class")
+            return dict(
+                ok=True,
+                classification="GO",
+                verdict_key=f"{outer_k}.{bool_k}",
+                verdict_value=True,
+                rc_observed=rc_observed,
+            )
+        if oc != "SCIENTIFIC_HOLD" or len(sci_r) == 0:
+            return dict(ok=False, classification="TECH_ERROR", reason="inconsistent_scientific_hold_outcome_class")
+        return dict(
+            ok=True,
+            classification="SCIENTIFIC_HOLD",
+            verdict_key=f"{outer_k}.{bool_k}",
+            verdict_value=False,
+            rc_observed=rc_observed,
+            scientific_hold_reasons=sci_r,
+        )
+
     return dict(
         ok=True,
         classification=("GO" if passed else "SCIENTIFIC_HOLD"),
@@ -2237,7 +2447,15 @@ def evaluate_grid_and_shift_sensitivity(
     """
     reasons = []
     if not isinstance(res_base, dict):
-        return dict(grid_shift_gate_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_base"])
+        return dict(
+            grid_shift_gate_go=False,
+            outcome_class="TECH_ERROR",
+            technical_error_reasons=["missing_base"],
+            scientific_hold_reasons=[],
+            contact_area_gated=False,
+            contact_area_role="diagnostic_only",
+            fail_reasons=["missing_base"],
+        )
     if not isinstance(res_refined, dict):
         reasons.append("missing_refined_arm_R1_07")
     if not isinstance(res_shifted, dict):
@@ -2404,8 +2622,12 @@ def evaluate_grid_and_shift_sensitivity(
             "origin_shift", res_base, vb, res_shifted,
             tol_phi_shift, tol_fam_shift, tol_tau2_shift, expect_shift=True,
         )
+    oc_gs, tech_gs, sci_gs = _classify_wave1c_fail_reasons(reasons)
     return dict(
         grid_shift_gate_go=(len(reasons) == 0),
+        outcome_class=oc_gs,
+        technical_error_reasons=tech_gs,
+        scientific_hold_reasons=sci_gs,
         gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
         diagnostic_only_observables=["a_real_over_a_am"],
         contact_area_gated=False,
@@ -2440,9 +2662,25 @@ def evaluate_m3_quasistatic_gate(
     """
     reasons = []
     if not isinstance(res_v, dict):
-        return dict(m3_quasistatic_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_arm_v"])
+        return dict(
+            m3_quasistatic_go=False,
+            outcome_class="TECH_ERROR",
+            technical_error_reasons=["missing_arm_v"],
+            scientific_hold_reasons=[],
+            contact_area_gated=False,
+            contact_area_role="diagnostic_only",
+            fail_reasons=["missing_arm_v"],
+        )
     if not isinstance(res_vhalf, dict):
-        return dict(m3_quasistatic_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_arm_vhalf"])
+        return dict(
+            m3_quasistatic_go=False,
+            outcome_class="TECH_ERROR",
+            technical_error_reasons=["missing_arm_vhalf"],
+            scientific_hold_reasons=[],
+            contact_area_gated=False,
+            contact_area_role="diagnostic_only",
+            fail_reasons=["missing_arm_vhalf"],
+        )
 
     for tag, rec in (("arm_v", res_v), ("arm_vhalf", res_vhalf)):
         if rec.get("am_model") != "full_mpm":
@@ -2588,8 +2826,12 @@ def evaluate_m3_quasistatic_gate(
             if not _dec_rel_lt(t_v, t_vh, tol_tau2):
                 reasons.append(f"rel_tau2={rel_tau2:.5f}>={tol_tau2}")
 
+    oc_qs, tech_qs, sci_qs = _classify_wave1c_fail_reasons(reasons)
     return dict(
         m3_quasistatic_go=(len(reasons) == 0),
+        outcome_class=oc_qs,
+        technical_error_reasons=tech_qs,
+        scientific_hold_reasons=sci_qs,
         qs_pair_role=resolved_role,
         is_auxiliary_pair=is_aux_role,
         gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
@@ -2617,15 +2859,19 @@ def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303
     reasons = []
     exp_seeds = tuple(int(s) for s in expected_seeds)
     if not isinstance(arm_receipts, (list, tuple)) or len(arm_receipts) != len(exp_seeds):
+        r_len = [f"expected_{len(exp_seeds)}_arms_got_{0 if not isinstance(arm_receipts, (list, tuple)) else len(arm_receipts)}"]
         return dict(
             m3_multiseed_valid=False,
+            outcome_class="TECH_ERROR",
+            technical_error_reasons=r_len,
+            scientific_hold_reasons=[],
             contact_area_gated=False,
             contact_area_role="diagnostic_only",
             n_expected_seeds=len(exp_seeds),
             n_valid_arms=0,
             per_seed=[],
             summary=None,
-            fail_reasons=[f"expected_{len(exp_seeds)}_arms_got_{0 if not isinstance(arm_receipts, (list, tuple)) else len(arm_receipts)}"],
+            fail_reasons=r_len,
         )
 
     seen_seeds = set()
@@ -2762,8 +3008,12 @@ def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303
             a_real_over_a_am_diagnostic_only=_stats([r["a_real_over_a_am_diagnostic_only"] for r in per_seed_rows]),
         )
 
+    oc_ms, tech_ms, sci_ms = _classify_wave1c_fail_reasons(reasons)
     return dict(
         m3_multiseed_valid=valid,
+        outcome_class=oc_ms,
+        technical_error_reasons=tech_ms,
+        scientific_hold_reasons=sci_ms,
         gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
         diagnostic_only_observables=["a_real_over_a_am"],
         contact_area_gated=False,
@@ -3004,8 +3254,12 @@ def save_benchmark_state_npz(
     pack_sha256="",
     seed=101,
     am_model="",
+    arm_name="",
+    mu_am_se=None,
+    platen_mach=None,
+    cells_per_d_se=None,
 ):
-    """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and shift metadata (R1-01/R1-03/R1-07)."""
+    """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and full role binding metadata (R1-01/R1-03/R1-07/W1C-R2-A)."""
     sp = Path(save_path)
     sp.parent.mkdir(parents=True, exist_ok=True)
     se_g64 = _validate_nonneg_int64_grain_ids(se_gids, context="save_benchmark_state_npz.se_gids")
@@ -3033,7 +3287,14 @@ def save_benchmark_state_npz(
         seed=np.array([int(seed)], dtype=np.int32),
         pack_sha256=np.array(str(pack_sha256)),
         am_model=np.array(str(am_model)),
+        arm_name=np.array(str(arm_name)),
     )
+    if mu_am_se is not None:
+        payload["mu_am_se"] = np.array([float(mu_am_se)], dtype=np.float64)
+    if platen_mach is not None:
+        payload["platen_mach"] = np.array([float(platen_mach)], dtype=np.float64)
+    if cells_per_d_se is not None:
+        payload["cells_per_d_se"] = np.array([int(cells_per_d_se)], dtype=np.int32)
     if am_pts_load is not None:
         payload["am_pts_load"] = np.asarray(am_pts_load, dtype=np.float32)
     if am_pts_ul is not None:
@@ -4320,8 +4581,9 @@ def run_am_3way_benchmark(
     vox_ul_arr = vox_ul.pop("_vox", None)
     vox_ul_gid_arr = vox_ul.pop("_vox_se_gid", None)
 
+    state_npz_sha256 = None
     if save_state_path:
-        save_benchmark_state_npz(
+        saved_npz_p = save_benchmark_state_npz(
             save_state_path,
             se_pts_load=se_pts_load,
             se_pts_ul=se_pts_ul,
@@ -4352,7 +4614,12 @@ def run_am_3way_benchmark(
             pack_sha256=pack["pack_sha256"],
             seed=seed,
             am_model=am_model,
+            arm_name=name,
+            mu_am_se=mu_as_c,
+            platen_mach=float(platen_mach),
+            cells_per_d_se=int(cells_per_d_se),
         )
+        state_npz_sha256 = _sha256_file_hex(saved_npz_p)
 
     # AM displacement from initial packing (periodic MIC)
     disp_load_um = mic_delta_xy(am_c_load_um - am_c_um, lx_um, ly_um)
@@ -4484,6 +4751,7 @@ def run_am_3way_benchmark(
         ke_decomp_load={k: round(v, 8) for k, v in ke_dec_load.items()},
         ke_decomp_unload={k: round(v, 8) for k, v in ke_dec_ul.items()},
         save_state_path=str(save_state_path) if save_state_path else None,
+        state_npz_sha256=state_npz_sha256,
         max_vam_over_vw_load=round(max_vam_over_vw_load, 4),
         rms_vam_over_vw_load_peak=round(rms_vam_over_vw_load_peak, 4),
         rms_wamr_over_vw_load_peak=round(rms_wamr_over_vw_load_peak, 4),

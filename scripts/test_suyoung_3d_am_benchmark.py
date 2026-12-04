@@ -1651,20 +1651,196 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 pack_sha256=np.array(a_v["pack_sha256"]),
                 seed=np.array(101, dtype=np.int64),
                 am_model=np.array("full_mpm"),
+                arm_name=np.array("w1c_m3_mu25_v005_s101"),
+                mu_am_se=np.array([0.25], dtype=np.float64),
+                platen_mach=np.array([0.005], dtype=np.float64),
+                cells_per_d_se=np.array([6], dtype=np.int32),
+                z_after_load=np.array([0.625], dtype=np.float64),
+                z_floor_box=np.array([0.025], dtype=np.float64),
+                z_bed_ul_um=np.array([13.32], dtype=np.float64),
+                dx=np.array([1.0 / 120.0], dtype=np.float64),
+                lx_um=np.array([20.0], dtype=np.float64),
+                ly_um=np.array([20.0], dtype=np.float64),
+                lz_um=np.array([18.0], dtype=np.float64),
                 grid_origin_shift_dx=np.array([0.0, 0.0, 0.0], dtype=np.float64),
                 nx=np.array(120, dtype=np.int64),
                 ny=np.array(120, dtype=np.int64),
             )
-            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s101", "--json", str(tp / "v.json"), "--npz", str(good_npz)]), 0)
+            a_v_bound = dict(a_v, state_npz_sha256=bm._sha256_file_hex(good_npz))
+            (tp / "v_bound.json").write_text(json.dumps(a_v_bound), encoding="utf-8")
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s101", "--json", str(tp / "v_bound.json"), "--npz", str(good_npz)]), 0)
             # Wrong arm-name role -> REJECT
-            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s202", "--json", str(tp / "v.json"), "--npz", str(good_npz)]), 1)
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s202", "--json", str(tp / "v_bound.json"), "--npz", str(good_npz)]), 1)
 
-            # W1C-R1-01: VERIFY_WAVE1C_EVAL distinguishes GO (rc=0), SCIENTIFIC_HOLD (rc=1 + valid JSON), and TECH_ERROR (missing/rc=23)
+            # W1C-R1-01/R2-B: VERIFY_WAVE1C_EVAL distinguishes GO (rc=0), SCIENTIFIC_HOLD (rc=1 + valid structured JSON), and TECH_ERROR (missing/unstructured/tech_reasons/rc=23)
             self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs.json"), "--rc", "0"]), 0)
-            (tp / "qs_hold.json").write_text(json.dumps({"quasistatic_verdict": {"m3_quasistatic_go": False}}), encoding="utf-8")
+            (tp / "qs_hold.json").write_text(json.dumps({"quasistatic_verdict": {"m3_quasistatic_go": False, "outcome_class": "SCIENTIFIC_HOLD", "technical_error_reasons": [], "scientific_hold_reasons": ["arm_v_ke_am_over_wext=0.035000_out_of_[0,0.01)"]}}), encoding="utf-8")
             self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs_hold.json"), "--rc", "1"]), 0)
             self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "missing.json"), "--rc", "1"]), 1)
             self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs_hold.json"), "--rc", "23"]), 1)
+
+    def test_w1c_r2_a_to_e_closures_npz_binding_tech_vs_sci_vwall_trace_boundary_scope(self):
+        """Codex Wave 1C R2 closures: R2-A (NPZ SHA+meta+height swap), R2-B (missing springback TECH_ERROR vs SCI_HOLD), R2-C (doubled v_wall), R2-D (Decimal <=2e-5), R2-E (scope label contradiction)."""
+        clk005 = bm.compute_3way_physical_clock_schedule(
+            am_model="full_mpm", lx_um=20.0, d_se_um=1.0, cells_per_d_se=6,
+            e_se_gpa=22.06, nu_se=0.36, e_am_gpa=140.0, nu_am=0.25, platen_mach=0.005,
+        )
+        clk0025 = bm.compute_3way_physical_clock_schedule(
+            am_model="full_mpm", lx_um=20.0, d_se_um=1.0, cells_per_d_se=6,
+            e_se_gpa=22.06, nu_se=0.36, e_am_gpa=140.0, nu_am=0.25, platen_mach=0.0025,
+        )
+        vw005 = float(clk005["v_wall"])
+        vw0025 = float(clk0025["v_wall"])
+
+        def _mk(name, seed=101, psha="1a" * 32, mu=0.25, mach=0.005, vw=None, cells=6, sh=(0.0, 0.0, 0.0), p_top=0.30000, p_bot=0.30000, tr_pt=None, tr_pb=None, zal=0.564187):
+            nx = 20 * cells
+            nz_s = 121 if cells == 6 else 158
+            nz_v = int(round((zal - 0.025) * 20.0 * cells))
+            z_lid_um = round((zal - 0.025) * 20.0, 6)
+            return dict(
+                label=bm.LABEL_DEFAULT, physics_result=False, stage3_go=False, three_dimensional_go=False,
+                name=name, status="AM_3WAY_PASS", reached_target=True,
+                pack_sha256=psha, seed=seed, box_um=[20.0, 20.0, 18.0], d_am_um=6.0, d_se_um=1.0,
+                am_model="full_mpm", cells_per_d_se=cells, grid=[nx, nx, nz_s], dx_um=round(20.0 / nx, 5),
+                grid_origin_shift_dx=list(sh), mu_se_se=0.0, mu_am_se=mu, mu_am_am=0.25,
+                k_am=4, k_se=8, n_fields=12,
+                e_se_gpa=22.06, nu_se=0.36, sigma_y_se_gpa=0.30, e_am_gpa=140.0, nu_am=0.25,
+                damp_load_dev_zeta=0.0, damp_unload_zeta=0.05, target_gpa=0.30,
+                platen_mach=mach, v_wall=(vw005 if vw is None else vw), t_hold_phys=0.109487, nonfinite_count=0,
+                detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
+                ke_am_over_wext_target=0.005, ke_se_over_wext_target=0.003,
+                springback_pct=11.05, verdict=dict(u4_real_load_verified=True),
+                p_top_at_target_gpa=p_top, p_bot_at_target_gpa=p_bot,
+                trace=[dict(phase="load_target", step=50000, z_lid_um=z_lid_um,
+                            p_top_gpa=(p_top if tr_pt is None else tr_pt),
+                            p_bot_gpa=(p_bot if tr_pb is None else tr_pb))],
+                z_floor_box=0.025, z_floor_um=0.50000, z_after_load_box=zal,
+                z_lid_load_target_um=z_lid_um, load_target_nz_expected=nz_v,
+                phi_at_target=0.688, f_am_top_at_target=0.752,
+                voxel_load=dict(
+                    fv_converged=True, se_percolating=True, downsample_used=1,
+                    am_vox_source="deformed_mpm_points", dx_um=round(20.0 / nx, 6),
+                    vox_grid=[nx, nx, nz_v], tau_grid=[nx, nx, nz_v],
+                    contact_operator=bm.COMMON_CONTACT_OPERATOR_ID, contact_area_role="diagnostic_only",
+                    se_grain_ids_valid=True, a_real_over_a_am=0.0005, tau2_bulk_fv=43.28,
+                ),
+            )
+
+        with tempfile.TemporaryDirectory(prefix="w1c_r2_") as td:
+            tp = Path(td)
+
+            # R2-A: Same seed, same pack_sha256, same 120x120x65 voxel shape, DIFFERENT mu (0.25 vs 0.0) & z_after_load (0.564187 vs 0.562936)!
+            a25 = _mk("w1c_m3_mu25_v005_s101", mu=0.25, zal=0.564187)
+            nz_65 = a25["load_target_nz_expected"]
+            p_n25 = tp / "mu25.npz"
+            p_n00 = tp / "mu00.npz"
+            for npz_p, nm_k, mu_k, zal_k in (
+                (p_n25, "w1c_m3_mu25_v005_s101", 0.25, 0.5641865181),
+                (p_n00, "w1c_m3_mu00_v005_s101", 0.0, 0.5629360381),
+            ):
+                bm.save_benchmark_state_npz(
+                    npz_p,
+                    se_pts_load=np.ones((4, 3), dtype=np.float32) * 0.5,
+                    se_pts_ul=np.ones((4, 3), dtype=np.float32) * 0.5,
+                    se_gids=np.arange(4, dtype=np.int32),
+                    se_fids=np.zeros(4, dtype=np.int32),
+                    am_centers_load_box=np.ones((1, 3), dtype=np.float32) * 0.5,
+                    am_centers_ul_box=np.ones((1, 3), dtype=np.float32) * 0.5,
+                    am_radii_box=np.array([0.15], dtype=np.float32),
+                    z_floor_box=0.025, z_after_load=zal_k, z_bed_ul_um=12.0,
+                    dx=1.0 / 120.0, lx_um=20.0, ly_um=20.0, lz_um=18.0, nx=120, ny=120,
+                    pvol_se_box=1e-6, pvol_am_box=1e-6,
+                    am_pts_load=np.ones((4, 3), dtype=np.float32) * 0.5,
+                    am_pts_ul=np.ones((4, 3), dtype=np.float32) * 0.5,
+                    sid_vox_load=np.zeros((120, 120, nz_65), dtype=np.uint8),
+                    vox_se_gid_load=np.full((120, 120, nz_65), -1, dtype=np.int32),
+                    grid_origin_shift_dx=(0.0, 0.0, 0.0),
+                    pack_sha256=a25["pack_sha256"], seed=101, am_model="full_mpm",
+                    arm_name=nm_k, mu_am_se=mu_k, platen_mach=0.005, cells_per_d_se=6,
+                )
+            a25["state_npz_sha256"] = bm._sha256_file_hex(p_n25)
+            p_j25 = tp / "mu25.json"
+            p_j25.write_text(json.dumps(a25), encoding="utf-8")
+            # Positive control: matching mu=0.25 NPZ -> PASS
+            v_ok = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", p_j25, p_n25)
+            self.assertTrue(v_ok["verified"], v_ok)
+            # Negative control: swap mu=0.0 NPZ onto mu=0.25 JSON -> REJECT on SHA + arm_name + mu + z_after_load!
+            v_sw = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", p_j25, p_n00)
+            self.assertFalse(v_sw["verified"])
+            joined = " ".join(v_sw["fail_reasons"])
+            self.assertIn("npz_sha256_mismatch", joined)
+            self.assertIn("npz_vs_role_mu_am_se_mismatch", joined)
+            self.assertIn("npz_vs_json_z_after_load_mismatch", joined)
+
+            # R2-B: Delete springback_pct from s303 -> VERIFY_WAVE1C_ARM rejects AND EVAL_M3_SEEDS classifies TECH_ERROR (NOT SCIENTIFIC_HOLD)!
+            s101 = _mk("w1c_m3_mu25_v005_s101", seed=101, psha="1a" * 32)
+            s202 = _mk("w1c_m3_mu25_v005_s202", seed=202, psha="2b" * 32)
+            s303 = _mk("w1c_m3_mu25_v005_s303", seed=303, psha="3c" * 32)
+            s303_no_sb = json.loads(json.dumps(s303))
+            del s303_no_sb["springback_pct"]
+            p_j_nosb = tp / "s303_nosb.json"
+            p_j_nosb.write_text(json.dumps(s303_no_sb), encoding="utf-8")
+            self.assertFalse(bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s303", p_j_nosb, p_n25)["verified"])
+            ms_nosb = bm.evaluate_m3_multiseed_summary([s101, s202, s303_no_sb], require_exact_arm_names=True)
+            self.assertFalse(ms_nosb["m3_multiseed_valid"])
+            self.assertEqual(ms_nosb["outcome_class"], "TECH_ERROR")
+            self.assertIn("missing:seed_arm_2.springback_pct", ms_nosb["technical_error_reasons"])
+            p_ms_err = tp / "ms_err.json"
+            p_ms_err.write_text(json.dumps({"multiseed_summary": ms_nosb}), encoding="utf-8")
+            ev_err = bm.verify_wave1c_eval_output("seeds", p_ms_err, 1)
+            self.assertFalse(ev_err["ok"])
+            self.assertEqual(ev_err["classification"], "TECH_ERROR")
+            # Positive control: valid scientific HOLD (high positive KE=0.035 >= 0.01) stays SCIENTIFIC_HOLD & ok=True!
+            a_v_hi = _mk("w1c_m3_mu25_v005_s101", mach=0.005, vw=vw005)
+            a_v_hi["ke_am_over_wext_target"] = 0.035
+            a_vh_ok = _mk("w1c_m3_mu25_v0025_s101", mach=0.0025, vw=vw0025)
+            qs_sci = bm.evaluate_m3_quasistatic_gate(a_v_hi, a_vh_ok, require_exact_arm_names=True)
+            self.assertFalse(qs_sci["m3_quasistatic_go"])
+            self.assertEqual(qs_sci["outcome_class"], "SCIENTIFIC_HOLD")
+            self.assertEqual(qs_sci["technical_error_reasons"], [])
+            p_qs_sci = tp / "qs_sci.json"
+            p_qs_sci.write_text(json.dumps({"quasistatic_verdict": qs_sci}), encoding="utf-8")
+            ev_sci = bm.verify_wave1c_eval_output("qs", p_qs_sci, 1)
+            self.assertTrue(ev_sci["ok"])
+            self.assertEqual(ev_sci["classification"], "SCIENTIFIC_HOLD")
+
+            # R2-C: Keep platen_mach & ratio=0.5, DOUBLE v_wall on ALL compared arms -> QS, GRID_SHIFT, SEEDS ALL REJECT as TECH_ERROR!
+            a_v_2x = _mk("w1c_m3_mu25_v005_s101", mach=0.005, vw=2.0 * vw005)
+            a_vh_2x = _mk("w1c_m3_mu25_v0025_s101", mach=0.0025, vw=2.0 * vw0025)
+            a_8c_2x = _mk("w1c_m3_mu25_v005_8c", cells=8, mach=0.005, vw=2.0 * vw005)
+            a_sh_2x = _mk("w1c_m3_mu25_v005_6c_sh05", sh=(0.5, 0.5, 0.5), mach=0.005, vw=2.0 * vw005)
+            s202_2x = _mk("w1c_m3_mu25_v005_s202", seed=202, psha="2b" * 32, mach=0.005, vw=2.0 * vw005)
+            s303_2x = _mk("w1c_m3_mu25_v005_s303", seed=303, psha="3c" * 32, mach=0.005, vw=2.0 * vw005)
+            r_qs_2x = bm.evaluate_m3_quasistatic_gate(a_v_2x, a_vh_2x, require_exact_arm_names=True)
+            r_gs_2x = bm.evaluate_grid_and_shift_sensitivity(a_v_2x, res_refined=a_8c_2x, res_shifted=a_sh_2x, wave1c_m3_strict=True, require_exact_arm_names=True)
+            r_ms_2x = bm.evaluate_m3_multiseed_summary([a_v_2x, s202_2x, s303_2x], require_exact_arm_names=True)
+            self.assertFalse(r_qs_2x["m3_quasistatic_go"]); self.assertEqual(r_qs_2x["outcome_class"], "TECH_ERROR")
+            self.assertFalse(r_gs_2x["grid_shift_gate_go"]); self.assertEqual(r_gs_2x["outcome_class"], "TECH_ERROR")
+            self.assertFalse(r_ms_2x["m3_multiseed_valid"]); self.assertEqual(r_ms_2x["outcome_class"], "TECH_ERROR")
+            self.assertTrue(any("v_wall_not_registered" in x for x in r_qs_2x["technical_error_reasons"]))
+
+            # R2-D: Closed Decimal boundary <= 2e-5 GPa on trace vs receipt (inside, exact 0.30000/0.30002 & 0.31000/0.31002, just outside 0.300021)
+            for pt_r, pt_t, exp_ok in (
+                (0.30000, 0.300019, True),
+                (0.30000, 0.300020, True),
+                (0.31000, 0.310020, True),
+                (0.30000, 0.300021, False),
+                (0.30000, 0.310000, False),
+            ):
+                a_bd = _mk("w1c_m3_mu25_v005_s101", p_top=pt_r, p_bot=pt_r, tr_pt=pt_t, tr_pb=pt_t)
+                a_vh_bd = _mk("w1c_m3_mu25_v0025_s101", mach=0.0025, vw=vw0025, p_top=pt_r, p_bot=pt_r, tr_pt=pt_r, tr_pb=pt_r)
+                qv_bd = bm.evaluate_m3_quasistatic_gate(a_bd, a_vh_bd, require_exact_arm_names=True)
+                self.assertEqual(qv_bd["m3_quasistatic_go"], exp_ok, (pt_r, pt_t, qv_bd))
+
+            # R2-E: Explicit scope-label contradiction (physics_result=True, stage3_go=True) rejected in ALL 3 evaluators as TECH_ERROR!
+            a_scope_bad = _mk("w1c_m3_mu25_v005_s101")
+            a_scope_bad["physics_result"] = True
+            a_scope_bad["stage3_go"] = True
+            a_8c_ok = _mk("w1c_m3_mu25_v005_8c", cells=8)
+            a_sh_ok = _mk("w1c_m3_mu25_v005_6c_sh05", sh=(0.5, 0.5, 0.5))
+            self.assertEqual(bm.evaluate_m3_quasistatic_gate(a_scope_bad, a_vh_ok, require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+            self.assertEqual(bm.evaluate_grid_and_shift_sensitivity(a_scope_bad, res_refined=a_8c_ok, res_shifted=a_sh_ok, wave1c_m3_strict=True, require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+            self.assertEqual(bm.evaluate_m3_multiseed_summary([a_scope_bad, s202, s303], require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
 
     def test_w1c_r1_06_exact_max_bspline_weight_beats_smaller_id_within_1e12(self):
         """W1C-R1-06: exact sorted fsum picks strictly larger B-spline weight (grain 19 > grain 3) even when rel diff < 1e-12."""
