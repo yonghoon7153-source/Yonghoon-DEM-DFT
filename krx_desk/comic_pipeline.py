@@ -102,7 +102,10 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
         "panel at most). While keeping this consistent calm brand tone, make EVERY episode's story, cast, location, camera "
         "angles, and topic completely fresh (do NOT clone yesterday's poses/layout; characters may change freely every day; "
         "NO '1컷/2컷' caption boxes). Keep time-of-day actions 100% realistic for Korean daily life! "
-        "Include exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.' and accurate speech bubble tails." + cameo_hint
+        "PRODUCTION WORKFLOW: Draw clean EMPTY BLANK WHITE speech bubbles (crisp black outline + accurate speaker tails + "
+        "generous white interior space, NO Korean text inside speech bubbles or bottom footer) so scripts/letter_comic.py "
+        "typesets all Korean dialogue and the exact out-of-frame footer ('YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.') "
+        "in unified NanumSquareRoundEB/B TTF with zero broken Hangul." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')

@@ -97,6 +97,44 @@ def test_clean_ci_stdlib_only_imports_without_feedparser_or_requests():
     assert res.returncode == 0, res.stderr
 
 
+def test_letter_comic_blank_and_flood_wipe(tmp_path):
+    """scripts/letter_comic.py가 말풍선 내부만 안전하게 비우고 둥근 TTF 한글 식자 + 푸터를 정상 렌더링해야 한다."""
+    import importlib.util
+    from PIL import Image, ImageDraw
+
+    mod_path = Path(__file__).resolve().parent.parent / "scripts" / "letter_comic.py"
+    spec_loader = importlib.util.spec_from_file_location("letter_comic", mod_path)
+    lc = importlib.util.module_from_spec(spec_loader)
+    assert spec_loader and spec_loader.loader
+    spec_loader.loader.exec_module(lc)
+
+    # Create synthetic comic panel with black-outlined white speech bubble containing dark draft pixels + bottom frame
+    src_img = tmp_path / "blank_panel.png"
+    out_img = tmp_path / "lettered.jpg"
+    im = Image.new("RGB", (400, 320), (240, 232, 218))
+    d = ImageDraw.Draw(im)
+    d.rectangle([20, 20, 380, 280], outline=(0, 0, 0), width=3)
+    d.ellipse([50, 40, 350, 150], fill=(255, 255, 255), outline=(0, 0, 0), width=3)
+    # Draft smudge inside bubble that flood+hole-fill must cleanly wipe
+    d.rectangle([160, 80, 240, 105], fill=(30, 30, 30))
+    im.save(src_img)
+
+    info = lc.letter_comic(
+        src_img,
+        {
+            "bubbles": [{"seed": [90, 90], "text": "오전 코스피\n5,600 뚫었대요!", "font_size": 20}],
+            "footer": "2026-12-04 13:09 장중 기준 · 투자 권유가 아닙니다.",
+            "footer_size": 12,
+        },
+        out_img,
+    )
+    assert out_img.exists() and out_img.stat().st_size > 2000
+    assert info["bubbles_lettered"] == 1
+    # Verify outer panel black border remained untouched
+    res_im = Image.open(out_img).convert("RGB")
+    assert sum(res_im.getpixel((200, 280))) < 120
+
+
 def test_dedupe_videos_prefers_full_watch_over_shorts():
     vids = [
         {"channel": "한국경제TV", "title": "코스피 5500선 탈환! 전력설비 급등", "url": "https://www.youtube.com/shorts/aaa"},

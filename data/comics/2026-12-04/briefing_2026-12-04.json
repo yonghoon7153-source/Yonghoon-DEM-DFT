@@ -770,9 +770,9 @@
     "topic": "코스피·코스닥 지수",
     "panel_count": 6,
     "sheet_image": "/comics/2026-12-04/sheet.jpg",
-    "generator": "nano_banana_6cut_rev5_unified_tone",
+    "generator": "nano_banana_6cut_rev6_ttf_lettered",
     "panels": [],
-    "updated_at": "2026-12-04 15:02",
-    "revision": 5
+    "updated_at": "2026-12-04 15:12",
+    "revision": 6
   }
 }
