@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""letter_comic.py — 국장 반등 데스크 6컷 시황 웹툰 전용 TTF/WOFF2 식자(후처리) 도구.
+"""letter_comic.py — 국장 반등 데스크 6컷 시황 웹툰 전용 TTF/WOFF 식자(후처리) 도구.
 
 [핵심 워크플로우]
-1. 원화 생성 시 말풍선 안을 공백(빈 흰 말풍선)으로 두거나, 초안 텍스트가 들어간 원화를 입력합니다.
+1. 원화 생성 시 말풍선 안과 핵심 스마트폰·팝업 화면 영역을 깨끗한 공백(단색/여백)으로 비워 둡니다.
 2. 각 말풍선 내부의 흰 영역을 외곽선(검정 테두리) 안쪽까지만 flood-fill + 내부 문자 홀 채우기로
-   깨끗하게 정리한 뒤, 따뜻한 손그림 선화와 어울리는 둥근 웹툰 전용 서체
-   (학교안심 둥근미소 B · HakgyoansimDunggeunmisoB, SIL OFL 1.1)로 중앙 정렬 식자합니다.
-3. 스마트폰 화면·버튼·알림 팝업과 프레임 밖 하단 고지문('투자 권유가 아닙니다.')은
-   가독성이 또렷한 UI 산세리프(NanumSquareRoundEB / B, SIL OFL 1.1)로 구분 조판해
-   복잡한 받침('뚫', '읊' 등)과 작은 글자의 자모 깨짐을 원천 차단합니다.
+   깨끗하게 정리한 뒤, 굵고 생기 있는 한국 웹툰 전용 서체
+   (메이플스토리 Bold · MaplestoryOTFBold.woff, 넥슨 무료 상업 서체)로 중앙 정렬 식자합니다.
+3. 스마트폰 화면·결제 버튼·알림 팝업과 프레임 밖 하단 고지문('투자 권유가 아닙니다.')도
+   기울기·배경 그라데이션에 맞춰 또렷한 UI 산세리프(NanumSquareRoundEB / B, SIL OFL 1.1)로
+   100% 벡터 조판해 복잡한 받침('뚫', '읊' 등)과 화면 글자 깨짐을 원천 차단합니다.
 """
 from __future__ import annotations
 
@@ -24,16 +24,18 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
 
 COMIC_BOLD_CANDIDATES = [
+    FONT_DIR / "MaplestoryOTFBold.woff",
+    FONT_DIR / "MaplestoryOTFBold.ttf",
     FONT_DIR / "HakgyoansimDunggeunmisoB.woff2",
-    FONT_DIR / "HakgyoansimDunggeunmisoTTF-B.ttf",
     FONT_DIR / "NanumSquareRoundEB.ttf",
     FONT_DIR / "NanumSquareRoundB.ttf",
     Path(r"C:\Windows\Fonts\HanSantteutDotum-Bold.ttf"),
     Path(r"C:\Windows\Fonts\malgunbd.ttf"),
 ]
 COMIC_REG_CANDIDATES = [
+    FONT_DIR / "MaplestoryOTFLight.woff",
+    FONT_DIR / "MaplestoryOTFLight.ttf",
     FONT_DIR / "HakgyoansimDunggeunmisoR.woff2",
-    FONT_DIR / "HakgyoansimDunggeunmisoTTF-R.ttf",
     FONT_DIR / "NanumSquareRoundB.ttf",
     Path(r"C:\Windows\Fonts\HanSantteutDotum-Regular.ttf"),
     Path(r"C:\Windows\Fonts\malgun.ttf"),
@@ -303,11 +305,29 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=float(b.get("angle", 0.0)), spacing=spacing)
         applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)]})
 
-    # Optional crisp prop labels (phones, buttons, popups)
+    # Optional crisp prop labels (phones, buttons, popups — supports flat fill or vertical screen gradient)
     for lb in spec.get("labels", []):
         if "polygon" in lb:
-            bg = tuple(lb["bg_rgba"]) if "bg_rgba" in lb else img.getpixel(tuple(lb["bg_sample"]))
-            draw.polygon([tuple(pt) for pt in lb["polygon"]], fill=bg)
+            pts = [tuple(pt) for pt in lb["polygon"]]
+            if "gradient" in lb:
+                c0, c1 = lb["gradient"]
+                ys = [p[1] for p in pts]
+                xs = [p[0] for p in pts]
+                gy0, gy1 = int(min(ys)), int(max(ys))
+                gx0, gx1 = int(min(xs)), int(max(xs))
+                mask_poly = Image.new("L", (w, h), 0)
+                ImageDraw.Draw(mask_poly).polygon(pts, fill=255)
+                grad_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+                gd = ImageDraw.Draw(grad_layer)
+                span = max(1, gy1 - gy0)
+                for y in range(gy0, gy1 + 1):
+                    t = (y - gy0) / span
+                    col = tuple(int(round(c0[i] * (1.0 - t) + c1[i] * t)) for i in range(4))
+                    gd.line([(gx0, y), (gx1, y)], fill=col)
+                img.paste(grad_layer, (0, 0), mask_poly)
+            else:
+                bg = tuple(lb["bg_rgba"]) if "bg_rgba" in lb else img.getpixel(tuple(lb["bg_sample"]))
+                draw.polygon(pts, fill=bg)
         elif "rect" in lb:
             bg = tuple(lb["bg_rgba"]) if "bg_rgba" in lb else img.getpixel(tuple(lb["bg_sample"]))
             draw.rectangle(lb["rect"], fill=bg)
@@ -322,6 +342,8 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 tuple(item["center"]),
                 angle_deg=float(item.get("angle", 0.0)),
                 spacing=int(item.get("spacing", 4)),
+                stroke_width=int(item.get("stroke_width", 0)),
+                stroke_fill=tuple(item["stroke_fill"]) if "stroke_fill" in item else None,
             )
 
     # Mandatory vector footer outside bottom border (zero broken jamo!)
