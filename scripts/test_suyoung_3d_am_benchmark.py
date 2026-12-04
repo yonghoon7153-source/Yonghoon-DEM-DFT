@@ -111,6 +111,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         )
         self.assertTrue(res_emb["se_percolating"])
         self.assertAlmostEqual(res_emb["a_real_over_a_am"], 1.0, places=5)
+        self.assertEqual(res_emb["contact_area_role"], "diagnostic_only")
         self.assertGreater(res_emb["tau2_bulk_fv"], 1.01)
         # Pure-NumPy matrix-free FV solver must agree with analytic slab and fail closed if non-converged
         se_grid = np.ones((nx, nx, nx), dtype=bool)
@@ -479,6 +480,23 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             v_t = json.loads(json.dumps(hv_ok)); v_t["v_wall"] = 0.5 * va
             self.assertEqual(bm.evaluate_3way_selection_verdict(c_t, o_t, v_t)["model_selection_go"], exp_go)
 
+        # 7g) Codex R1A-R6 R6-A01: a_real_over_a_am is explicitly diagnostic_only (NOT a selection gate!),
+        #     while structural finiteness / [0,1] bounds / contact_area_role='diagnostic_only' remain fail-closed!
+        c_big_ar = json.loads(json.dumps(cand_ok)); c_big_ar["voxel_load"]["a_real_over_a_am"] = 0.450
+        v_big_ar = bm.evaluate_3way_selection_verdict(c_big_ar, oracle_ok, vhalf_ok)
+        self.assertTrue(v_big_ar["model_selection_go"])
+        self.assertFalse(v_big_ar["contact_area_gated"])
+        self.assertEqual(v_big_ar["contact_area_role"], "diagnostic_only")
+        self.assertEqual(v_big_ar["diagnostic_only_observables"], ["a_real_over_a_am"])
+        self.assertAlmostEqual(v_big_ar["d_areal_abs_diagnostic"], 0.350, places=5)
+        self.assertNotIn("d_areal_abs", v_big_ar)
+        c_bad_role = json.loads(json.dumps(cand_ok)); c_bad_role["voxel_load"]["contact_area_role"] = "selection_gate"
+        self.assertFalse(bm.evaluate_3way_selection_verdict(c_bad_role, oracle_ok, vhalf_ok)["model_selection_go"])
+        c_oor_ar = json.loads(json.dumps(cand_ok)); c_oor_ar["voxel_load"]["a_real_over_a_am"] = 1.05
+        self.assertFalse(bm.evaluate_3way_selection_verdict(c_oor_ar, oracle_ok, vhalf_ok)["model_selection_go"])
+        c_neg_ar = json.loads(json.dumps(cand_ok)); c_neg_ar["voxel_load"]["a_real_over_a_am"] = -0.01
+        self.assertFalse(bm.evaluate_3way_selection_verdict(c_neg_ar, oracle_ok, vhalf_ok)["model_selection_go"])
+
         # 8) Real CLI SELECT_3WAY end-to-end test (rc=0 on valid triplet, rc=1 on invalid triplet)
         with tempfile.TemporaryDirectory() as td:
             tp = Path(td)
@@ -491,6 +509,8 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             self.assertEqual(rc_ok, 0)
             v_out = json.loads((tp / "v_ok.json").read_text(encoding="utf-8"))
             self.assertTrue(v_out["selection_verdict"]["model_selection_go"])
+            self.assertFalse(v_out["selection_verdict"]["contact_area_gated"])
+            self.assertEqual(v_out["selection_verdict"]["contact_area_role"], "diagnostic_only")
             self.assertFalse(v_out["physics_result"])
             rc_bad = bm.main(["SELECT_3WAY", "--cand", str(tp / "bad_cand.json"), "--oracle", str(tp / "oracle.json"),
                               "--cand-vhalf", str(tp / "vhalf.json"), "--out", str(tp / "v_bad.json")])
@@ -1181,6 +1201,107 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         ref_tiny_box = json.loads(json.dumps(ref)); ref_tiny_box["box_um"] = [0.001, 20.0, 18.0]
         res_tiny = bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_tiny_box, res_shifted=shf)
         self.assertFalse(res_tiny["grid_shift_gate_go"])
+
+        # (m) Codex R1A-R6 R6-A02: exact Decimal intersection of ALL height witnesses (trace 4dp, box pair 6dp,
+        #     z_lid_load_target_um 6dp) + producer load_target_nz_expected + real 97-layer insulating FV control!
+        def _stamp_8c_height(arm_rec, h_um):
+            fl = 0.025
+            top = fl + h_um / 20.0
+            th = (top - fl) * 20.0
+            arm_rec["z_floor_box"] = round(fl, 6)
+            arm_rec["z_floor_um"] = round(fl * 20.0, 5)
+            arm_rec["z_after_load_box"] = round(top, 6)
+            arm_rec["z_lid_load_target_um"] = round(th, 6)
+            arm_rec["trace"] = [dict(phase="load_target", step=1000, z_lid_um=round(th, 4))]
+            nz_true = max(4, int(round((top - fl) / (1.0 / 160.0))))
+            arm_rec["voxel_load"]["vox_grid"] = [160, 160, nz_true]
+            arm_rec["voxel_load"]["tau_grid"] = [160, 160, nz_true]
+            return nz_true
+
+        # Real 4x4x97 periodic FV with last layer insulating: 97 -> HOLD (non-percolating), 96 -> HOLD (height forces 97)!
+        mask97 = np.ones((4, 4, 97), dtype=bool)
+        mask97[:, :, 96] = False
+        fv97 = bm._solve_tau2_fv_numpy(mask97)
+        fv96 = bm._solve_tau2_fv_numpy(mask97[:, :, :96])
+        self.assertFalse(fv97["percolating"])
+        self.assertTrue(fv96["percolating"] and fv96["converged"])
+        base_fv = json.loads(json.dumps(base))
+        shf_fv = json.loads(json.dumps(shf))
+        t96 = round(1.0 / fv96["sigma_rel"], 4)
+        base_fv["voxel_load"]["tau2_bulk_fv"] = t96
+        shf_fv["voxel_load"]["tau2_bulk_fv"] = t96
+        ref_fv97 = json.loads(json.dumps(ref))
+        self.assertEqual(_stamp_8c_height(ref_fv97, 12.062501), 97)
+        ref_fv97["voxel_load"]["se_percolating"] = False
+        ref_fv97["voxel_load"]["tau2_bulk_fv"] = None
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base_fv, res_refined=ref_fv97, res_shifted=shf_fv)["grid_shift_gate_go"])
+        ref_fv96 = json.loads(json.dumps(ref))
+        _stamp_8c_height(ref_fv96, 12.062501)
+        ref_fv96["voxel_load"]["vox_grid"] = [160, 160, 96]
+        ref_fv96["voxel_load"]["tau_grid"] = [160, 160, 96]
+        ref_fv96["voxel_load"]["se_percolating"] = True
+        ref_fv96["voxel_load"]["tau2_bulk_fv"] = t96
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base_fv, res_refined=ref_fv96, res_shifted=shf_fv)["grid_shift_gate_go"])
+
+        # All 4 precise boundary heights around 96.5 dx: true layer GO, adjacent layer HOLD!
+        for h_b in (12.06248, 12.062499, 12.062501, 12.06252):
+            r_ok = json.loads(json.dumps(ref))
+            nz_b = _stamp_8c_height(r_ok, h_b)
+            self.assertTrue(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_ok, res_shifted=shf)["grid_shift_gate_go"])
+            r_opp = json.loads(json.dumps(r_ok))
+            nz_opp = 97 if nz_b == 96 else 96
+            r_opp["voxel_load"]["vox_grid"] = [160, 160, nz_opp]
+            r_opp["voxel_load"]["tau_grid"] = [160, 160, nz_opp]
+            self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_opp, res_shifted=shf)["grid_shift_gate_go"])
+
+        # Trace-only 12.0625 (+/- 5e-5 um) legitimately spans {96, 97} and rejects {95, 98}!
+        for nz_t, exp_t in ((95, False), (96, True), (97, True), (98, False)):
+            r_tr = json.loads(json.dumps(ref))
+            r_tr["trace"] = [dict(phase="load_target", step=1000, z_lid_um=12.0625)]
+            r_tr["voxel_load"]["vox_grid"] = [160, 160, nz_t]
+            r_tr["voxel_load"]["tau_grid"] = [160, 160, nz_t]
+            self.assertEqual(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_tr, res_shifted=shf)["grid_shift_gate_go"], exp_t)
+
+        # Contradictory stdout-shape (no trace, box=6 um, top=12 um, vox_z=48) & dangling z_after_load_box -> HOLD!
+        r_std_bad = json.loads(json.dumps(ref))
+        r_std_bad.pop("trace")
+        r_std_bad["z_floor_box"] = 0.025
+        r_std_bad["z_after_load_box"] = round(0.025 + 6.0 / 20.0, 6)
+        r_std_bad["z_lid_load_target_um"] = 12.0
+        r_std_bad["voxel_load"]["vox_grid"] = [160, 160, 48]
+        r_std_bad["voxel_load"]["tau_grid"] = [160, 160, 48]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_std_bad, res_shifted=shf)["grid_shift_gate_go"])
+        r_dangle = json.loads(json.dumps(ref))
+        r_dangle["z_after_load_box"] = 0.775  # missing z_floor_box -> HOLD!
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_dangle, res_shifted=shf)["grid_shift_gate_go"])
+
+        # Producer integer load_target_nz_expected pins exact boundary tie and rejects forged values!
+        r_pin = json.loads(json.dumps(ref))
+        r_pin["trace"] = [dict(phase="load_target", step=1000, z_lid_um=12.0625)]
+        r_pin["z_lid_load_target_um"] = 12.062500
+        r_pin["load_target_nz_expected"] = 97
+        r_pin["voxel_load"]["vox_grid"] = [160, 160, 97]
+        r_pin["voxel_load"]["tau_grid"] = [160, 160, 97]
+        self.assertTrue(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_pin, res_shifted=shf)["grid_shift_gate_go"])
+        r_pin_bad = json.loads(json.dumps(r_pin))
+        r_pin_bad["voxel_load"]["vox_grid"] = [160, 160, 96]
+        r_pin_bad["voxel_load"]["tau_grid"] = [160, 160, 96]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_pin_bad, res_shifted=shf)["grid_shift_gate_go"])
+        r_pin_forged = json.loads(json.dumps(r_pin))
+        r_pin_forged["load_target_nz_expected"] = 48
+        r_pin_forged["voxel_load"]["vox_grid"] = [160, 160, 48]
+        r_pin_forged["voxel_load"]["tau_grid"] = [160, 160, 48]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_pin_forged, res_shifted=shf)["grid_shift_gate_go"])
+
+        # (n) Codex R1A-R6 R6-A01: grid_shift_gate also keeps a_real_over_a_am diagnostic_only!
+        ref_big_ar = json.loads(json.dumps(ref))
+        ref_big_ar["voxel_load"]["a_real_over_a_am"] = 0.550
+        res_gs_ar = bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_big_ar, res_shifted=shf)
+        self.assertTrue(res_gs_ar["grid_shift_gate_go"])
+        self.assertFalse(res_gs_ar["contact_area_gated"])
+        self.assertEqual(res_gs_ar["contact_area_role"], "diagnostic_only")
+        self.assertAlmostEqual(res_gs_ar["grid_refinement"]["d_areal_abs_diagnostic"], 0.450, places=5)
+        self.assertNotIn("d_areal_abs", res_gs_ar["grid_refinement"])
 
 
 if __name__ == "__main__":

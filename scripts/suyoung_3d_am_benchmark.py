@@ -18,11 +18,12 @@ Records full apples-to-apples observables:
   - AM load share (f_AM_top, f_AM_bot)
   - AM positions (x_am_init, x_am_target, x_am_unload), velocities (max|v_AM|/v_wall,
     RMS(v_AM)/v_wall, RMS(w_AM*R)/v_wall), KE_AM/W_ext, KE_SE/W_ext, max_am_am_overlap_pct
-  - Voxelized 3D conformal AM-SE real contact area fraction (A_real/A_AM), eps_voxel, eps(z),
-    and 3D through-plane SE continuum tortuosity tau2_bulk via finite-volume Jacobi-CG.
+  - Voxelized 3D AM-SE contact area fraction (diagnostic-only A_real/A_AM, excluded from
+    SELECT_3WAY and grid/shift GO/HOLD gating), eps_voxel, eps(z), and 3D through-plane SE
+    continuum tortuosity tau2_bulk via finite-volume Jacobi-CG.
 """
 import argparse
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_EVEN
 import hashlib
 import json
 import math
@@ -913,13 +914,14 @@ def compute_voxel_metrics_and_tau2(
     r_asr_ohm_m2=None,
     sigma_bulk_s_m=None,
 ):
-    """Common-operator variance-matched B-spline N_2 + Co-Area contact & 3D FV transport (R1-01/R1-03).
+    """Common-operator variance-matched B-spline N_2 + symmetric Q1 Co-Area diagnostic contact & 3D FV transport (R1-01/R1-03).
 
-    Uses variance-matched 3D quadratic B-spline N_2 + [1/4,1/2,1/4] sub-cell occupancy fields and a
-    Lipschitz-continuous Cauchy-Crofton Co-Area contact integral for BOTH rigid spheres and deformed
-    full_mpm point clouds, eliminating binary sub-voxel threshold cliffs across gaps [0, 2 dx], grid
-    phases, translations, rotations, and partial shells. Enforces strict R1-03 parameter & int64
-    grain-ID validation before aggregation.
+    Uses variance-matched 3D quadratic B-spline N_2 sub-cell occupancy fields (no extra tangential blur)
+    and a symmetric [0.35, 0.65] 2x2x2 Q1 Euclidean Co-Area integral for BOTH rigid spheres and deformed
+    full_mpm point clouds. Because finite-width occupancy at 6c/8c (h_sub = 0.0625-0.0833 um) cannot
+    separate zero-gap contact from continuously opening / curved < h_sub exterior gaps (Codex R6-A01),
+    a_real_over_a_am is explicitly emitted with contact_area_role='diagnostic_only' and excluded from
+    SELECT_3WAY and grid/shift GO/HOLD gating. Enforces strict R1-03 parameter & int64 grain-ID checks.
     """
     nx_i, ny_i = int(nx), int(ny)
     dx = 1.0 / float(nx_i)
@@ -1100,6 +1102,7 @@ def compute_voxel_metrics_and_tau2(
     out = dict(
         sid_contract=dict(void=SID_VOID, am_s=SID_AM_S, am_p=SID_AM_P, se=SID_SE),
         contact_operator=COMMON_CONTACT_OPERATOR_ID,
+        contact_area_role="diagnostic_only",
         occ_threshold=thr,
         am_vox_source=am_vox_source,
         se_grain_ids_valid=se_gids_valid,
@@ -1144,7 +1147,7 @@ def _extract_finite_float(d, key, tag, reasons):
         reasons.append(f"missing:{tag}.{key}")
         return None
     val = d[key]
-    if isinstance(val, bool) or val is None:
+    if isinstance(val, (bool, str)) or val is None:
         reasons.append(f"invalid_type:{tag}.{key}")
         return None
     try:
@@ -1195,62 +1198,100 @@ def _dec_rel_max_le(a, b, tol):
     return (da > 0) and (db > 0) and (abs(da - db) <= dt * max(da, db))
 
 
-def _extract_load_target_height_um(tag, arm, lx_um, reasons):
-    """Extract load-target platen height above floor (um) and rounding half-width from trace or explicit fields (R1-07/R5-A02)."""
-    h_um = None
-    half_tol_um = 0.0
+def _extract_load_target_height_interval_um(tag, arm, lx_um, reasons):
+    """Intersect exact Decimal rounding intervals across ALL provided load-target height witnesses (R1-07/R6-A02).
+
+    Evaluates every provided witness independently (no elif skipping):
+      1. trace[phase=='load_target'].z_lid_um (4 dp producer rounding -> +/- 5e-5 um)
+      2. (z_after_load_box - z_floor_box) * lx_um (6 dp each -> +/- 1e-6 * lx_um)
+      3. z_lid_load_target_um (6 dp producer rounding -> +/- 5e-7 um)
+    Fails closed on missing witnesses, malformed/nonpositive values, dangling z_after_load_box without
+    z_floor_box, z_floor_um vs z_floor_box mismatch, or an empty intersection across witnesses.
+    """
+    lx_dec = _dec_num(lx_um)
+    intervals = []
+    bad = False
+
     if "trace" in arm and arm.get("trace") is not None:
         tr = arm.get("trace")
         if not isinstance(tr, list):
             reasons.append(f"invalid:{tag}.trace")
-            return None, 0.0
-        lt_rows = [row for row in tr if isinstance(row, dict) and row.get("phase") == "load_target"]
-        if len(lt_rows) != 1:
-            reasons.append(f"invalid:{tag}.trace.load_target_count={len(lt_rows)}")
-            return None, 0.0
-        zl = _extract_finite_float(lt_rows[0], "z_lid_um", f"{tag}.trace.load_target", reasons)
-        if zl is None:
-            return None, 0.0
-        if zl <= 0.0:
-            reasons.append(f"nonpositive:{tag}.trace.load_target.z_lid_um")
-            return None, 0.0
-        h_um = zl
-        half_tol_um = 5e-5  # producer round((z_lid - z_floor_box) * lx_um, 4)
+            bad = True
+        else:
+            lt_rows = [row for row in tr if isinstance(row, dict) and row.get("phase") == "load_target"]
+            if len(lt_rows) != 1:
+                reasons.append(f"invalid:{tag}.trace.load_target_count={len(lt_rows)}")
+                bad = True
+            else:
+                zl = _extract_finite_float(lt_rows[0], "z_lid_um", f"{tag}.trace.load_target", reasons)
+                if zl is None:
+                    bad = True
+                elif zl <= 0.0:
+                    reasons.append(f"nonpositive:{tag}.trace.load_target.z_lid_um")
+                    bad = True
+                else:
+                    d_tr = _dec_num(zl)
+                    tol_tr = Decimal("0.00005")  # producer round((z_lid - z_floor_box) * lx_um, 4)
+                    intervals.append(("trace", max(Decimal("0"), d_tr - tol_tr), d_tr + tol_tr))
 
-    if (
-        "z_after_load_box" in arm and "z_floor_box" in arm
-        and arm.get("z_after_load_box") is not None and arm.get("z_floor_box") is not None
-    ):
-        za = _extract_finite_float(arm, "z_after_load_box", tag, reasons)
-        zf = _extract_finite_float(arm, "z_floor_box", tag, reasons)
-        if za is None or zf is None:
-            return None, 0.0
-        h_box_um = (za - zf) * float(lx_um)
-        if h_box_um <= 0.0:
-            reasons.append(f"nonpositive:{tag}.z_after_load_minus_floor")
-            return None, 0.0
-        if h_um is not None and abs(h_um - h_box_um) > 1e-4:
-            reasons.append(f"load_target_height_mismatch:{tag}:trace={h_um:.5f}_vs_box={h_box_um:.5f}")
-            return None, 0.0
-        h_um = h_box_um
-        half_tol_um = max(1e-6 * float(lx_um), 5e-6)
-    elif "z_lid_load_target_um" in arm and arm.get("z_lid_load_target_um") is not None:
+    has_za = "z_after_load_box" in arm
+    has_zf = "z_floor_box" in arm
+    zf_val = None
+    if has_zf:
+        zf_val = _extract_finite_float(arm, "z_floor_box", tag, reasons)
+        if zf_val is None:
+            bad = True
+        elif "z_floor_um" in arm and arm.get("z_floor_um") is not None:
+            zf_um_val = _extract_finite_float(arm, "z_floor_um", tag, reasons)
+            if zf_um_val is None:
+                bad = True
+            else:
+                if abs(_dec_num(zf_um_val) - _dec_num(zf_val) * lx_dec) > (Decimal("0.000005") + Decimal("0.0000005") * lx_dec):
+                    reasons.append(f"z_floor_mismatch:{tag}:z_floor_um={zf_um_val}_vs_box={zf_val}")
+                    bad = True
+    if has_za:
+        if not has_zf:
+            reasons.append(f"missing:{tag}.z_floor_box_for_z_after_load_box")
+            bad = True
+        else:
+            za_val = _extract_finite_float(arm, "z_after_load_box", tag, reasons)
+            if za_val is None:
+                bad = True
+            elif zf_val is not None:
+                dz_box = _dec_num(za_val) - _dec_num(zf_val)
+                if dz_box <= 0:
+                    reasons.append(f"nonpositive:{tag}.z_after_load_minus_floor")
+                    bad = True
+                else:
+                    h_box = dz_box * lx_dec
+                    tol_box = Decimal("0.000001") * lx_dec  # producer round(z_after_load, 6) & round(z_floor_box, 6)
+                    intervals.append(("box", max(Decimal("0"), h_box - tol_box), h_box + tol_box))
+
+    if "z_lid_load_target_um" in arm:
         zl_top = _extract_finite_float(arm, "z_lid_load_target_um", tag, reasons)
         if zl_top is None:
-            return None, 0.0
-        if zl_top <= 0.0:
+            bad = True
+        elif zl_top <= 0.0:
             reasons.append(f"nonpositive:{tag}.z_lid_load_target_um")
-            return None, 0.0
-        if h_um is not None and abs(h_um - zl_top) > 1e-4:
-            reasons.append(f"load_target_height_mismatch:{tag}:trace={h_um:.5f}_vs_top={zl_top:.5f}")
-            return None, 0.0
-        h_um = zl_top
-        half_tol_um = 1e-6
+            bad = True
+        else:
+            d_top = _dec_num(zl_top)
+            tol_top = Decimal("0.0000005")  # producer round((z_after_load - z_floor_box) * lx_um, 6)
+            intervals.append(("top", max(Decimal("0"), d_top - tol_top), d_top + tol_top))
 
-    if h_um is None:
+    if bad:
+        return None, None
+    if not intervals:
         reasons.append(f"missing:{tag}.load_target_platen_height")
-        return None, 0.0
-    return h_um, half_tol_um
+        return None, None
+
+    h_lo = max(lo for _, lo, _ in intervals)
+    h_hi = min(hi for _, _, hi in intervals)
+    if h_lo > h_hi:
+        src_desc = ",".join(f"{name}=[{float(lo):.6f},{float(hi):.6f}]" for name, lo, hi in intervals)
+        reasons.append(f"load_target_height_conflict:{tag}:{src_desc}")
+        return None, None
+    return h_lo, h_hi
 
 
 def _parse_explicit_receipt_shift_dx(arm, tag, reasons):
@@ -1352,14 +1393,31 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
     ):
         reasons.append(f"tau_vs_vox_grid_mismatch:{tag}:tau={list(tg)}!=vox={list(vg)}")
 
-    h_load_um, h_tol_um = _extract_load_target_height_um(tag, arm, lx, reasons)
-    if h_load_um is not None and nz_vox is not None:
-        nz_bed_lo = max(4, int(round(max(0.0, h_load_um - h_tol_um) / dx_exp)))
-        nz_bed_hi = max(4, int(round((h_load_um + h_tol_um) / dx_exp)))
-        if not (nz_bed_lo <= nz_vox <= nz_bed_hi):
+    h_lo_um, h_hi_um = _extract_load_target_height_interval_um(tag, arm, lx, reasons)
+    nz_bed_lo = None
+    nz_bed_hi = None
+    if h_lo_um is not None and h_hi_um is not None:
+        lx_dec = _dec_num(lx)
+        q_lo = h_lo_um * Decimal(nx_exp) / lx_dec - Decimal("1e-12")
+        q_hi = h_hi_um * Decimal(nx_exp) / lx_dec + Decimal("1e-12")
+        nz_bed_lo = max(4, int(max(Decimal("0"), q_lo).to_integral_value(rounding=ROUND_HALF_EVEN)))
+        nz_bed_hi = max(4, int(max(Decimal("0"), q_hi).to_integral_value(rounding=ROUND_HALF_EVEN)))
+        if nz_vox is not None and not (nz_bed_lo <= nz_vox <= nz_bed_hi):
             reasons.append(
-                f"vox_grid_z_platen_mismatch:{tag}:vox_z={nz_vox}_not_in_[{nz_bed_lo},{nz_bed_hi}]_for_z_lid={h_load_um:.4f}"
+                f"vox_grid_z_platen_mismatch:{tag}:vox_z={nz_vox}_not_in_[{nz_bed_lo},{nz_bed_hi}]_for_h=[{float(h_lo_um):.6f},{float(h_hi_um):.6f}]"
             )
+    if "load_target_nz_expected" in arm:
+        nz_exp_raw = arm.get("load_target_nz_expected")
+        if not (_is_strict_nonneg_int(nz_exp_raw) and int(nz_exp_raw) >= 4):
+            reasons.append(f"invalid:{tag}.load_target_nz_expected")
+        else:
+            nz_exp_rec = int(nz_exp_raw)
+            if nz_bed_lo is not None and nz_bed_hi is not None and not (nz_bed_lo <= nz_exp_rec <= nz_bed_hi):
+                reasons.append(
+                    f"load_target_nz_expected_height_conflict:{tag}:expected={nz_exp_rec}_not_in_[{nz_bed_lo},{nz_bed_hi}]"
+                )
+            if nz_vox is not None and nz_vox != nz_exp_rec:
+                reasons.append(f"vox_grid_z_expected_mismatch:{tag}:vox_z={nz_vox}!=expected={nz_exp_rec}")
     dx_vl = _extract_finite_float(vl, "dx_um", f"{tag}.voxel_load", reasons)
     if dx_vl is not None:
         if dx_vl <= 0.0 or abs(dx_vl - dx_exp) > 2e-6:
@@ -1403,6 +1461,8 @@ def _check_arm_common_qc(tag, arm, reasons):
             reasons.append(f"{tag}_downsample_not_1")
         if vl.get("contact_operator") != COMMON_CONTACT_OPERATOR_ID:
             reasons.append(f"{tag}_non_common_contact_operator")
+        if "contact_area_role" in vl and vl.get("contact_area_role") != "diagnostic_only":
+            reasons.append(f"{tag}_invalid_contact_area_role:{vl.get('contact_area_role')!r}")
         if vl.get("se_grain_ids_valid") is not True:
             reasons.append(f"{tag}_se_grain_ids_invalid")
     return vl if isinstance(vl, dict) else {}
@@ -1453,21 +1513,23 @@ def _check_same_model_contact_params(a_tag, a_rec, b_tag, b_rec, reasons):
 
 
 def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
-    """Pre-registered fail-closed pairwise 3-way model-selection gate (R1-06 / R1-10).
+    """Pre-registered fail-closed pairwise 3-way model-selection gate (R1-01/R1-06/R1-10).
 
     Requires ALL THREE valid receipts (cand in {hard_rigid, hertz_rigid}, oracle == full_mpm,
     cand_vhalf matching cand at half platen_mach), verifies internal solver-vs-voxel grid consistency
-    per arm, pair identity parity (pack_sha256, seed, box_um, d_se_um, d_am_um, cells_per_d_se,
-    explicit grid_origin_shift_dx, friction, damping, model contact params, target_gpa, closed
-    <= 0.5% Decimal physical hold time across ALL 3 arms), strict boolean/int QC fields, finiteness
-    of all observables, common contact operator, ds==1, SE grain ID integrity, quasi-static
-    KE/W_ext < 0.01, clean detach & stabilization, and exact Decimal strict '<' inequalities (R1-10).
+    and exact height-witness rounding-interval intersection per arm, pair identity parity, strict
+    boolean/int QC fields, finiteness of all observables, common contact operator, ds==1, SE grain ID
+    integrity, quasi-static KE/W_ext < 0.01, clean detach & stabilization, and exact Decimal strict
+    '<' inequalities on the gated observables: phi_at_target (<0.01), f_am_top_at_target (<0.05),
+    tau2_bulk_fv (<5%), and vhalf_rel_phi (<1%). Per Codex R6-A01, a_real_over_a_am is explicitly
+    restricted to diagnostic_only (contact_area_gated=False, reported as d_areal_abs_diagnostic)
+    because 6c/8c occupancy cannot separate zero-gap contact from curved/sloped < h_sub exterior gaps.
     """
     reasons = []
     if not isinstance(res_cand, dict):
-        return dict(model_selection_go=False, fail_reasons=["missing_cand"])
+        return dict(model_selection_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_cand"])
     if not isinstance(res_oracle, dict):
-        return dict(model_selection_go=False, fail_reasons=["missing_oracle"])
+        return dict(model_selection_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_oracle"])
     if not isinstance(res_cand_vhalf, dict):
         reasons.append("missing_cand_vhalf")
 
@@ -1584,13 +1646,20 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
             if not _dec_rel_le(th_vh, th_c, "0.005"):
                 reasons.append(f"hold_time_mismatch:cand_vhalf={th_vh:.6f}_cand={th_c:.6f}")
 
-    # Quantitative observables (ALL strictly required and finite; exact Decimal '<' comparisons R1-10!)
+    # Quantitative observables (ALL strictly required and finite; exact Decimal '<' on gated metrics;
+    # a_real_over_a_am is checked for structural finiteness/[0,1] bounds and reported diagnostic-only, R6-A01!)
     phi_c = _extract_finite_float(res_cand, "phi_at_target", "cand", reasons)
     phi_o = _extract_finite_float(res_oracle, "phi_at_target", "oracle", reasons)
     fam_c = _extract_finite_float(res_cand, "f_am_top_at_target", "cand", reasons)
     fam_o = _extract_finite_float(res_oracle, "f_am_top_at_target", "oracle", reasons)
     ar_c = _extract_finite_float(vc, "a_real_over_a_am", "cand.voxel_load", reasons)
     ar_o = _extract_finite_float(vo, "a_real_over_a_am", "oracle.voxel_load", reasons)
+    if ar_c is not None and not (0.0 <= ar_c <= 1.0):
+        reasons.append(f"out_of_range:cand.voxel_load.a_real_over_a_am={ar_c}")
+        ar_c = None
+    if ar_o is not None and not (0.0 <= ar_o <= 1.0):
+        reasons.append(f"out_of_range:oracle.voxel_load.a_real_over_a_am={ar_o}")
+        ar_o = None
     t_c = _extract_finite_float(vc, "tau2_bulk_fv", "cand.voxel_load", reasons)
     t_o = _extract_finite_float(vo, "tau2_bulk_fv", "oracle.voxel_load", reasons)
 
@@ -1606,13 +1675,11 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
             if not _dec_rel_lt(t_c, t_o, "0.05"):
                 reasons.append(f"rel_tau2={rel_tau2:.5f}>=0.05")
 
-    # Exact Decimal strict '<' inequalities so 0.69000 vs 0.68000 and 0.71000 vs 0.70000 BOTH fail identically (R1-10)!
+    # Exact Decimal strict '<' inequalities on gated observables (a_real_over_a_am is diagnostic-only, R6-A01!)
     if phi_c is not None and phi_o is not None and not _dec_abs_lt(phi_c, phi_o, "0.01"):
         reasons.append(f"d_phi={d_phi:.5f}>=0.01")
     if fam_c is not None and fam_o is not None and not _dec_abs_lt(fam_c, fam_o, "0.05"):
         reasons.append(f"d_fam={d_fam:.5f}>=0.05")
-    if ar_c is not None and ar_o is not None and not _dec_abs_lt(ar_c, ar_o, "0.03"):
-        reasons.append(f"d_areal={d_areal:.5f}>=0.03")
 
     vhalf_rel_phi = None
     if isinstance(res_cand_vhalf, dict):
@@ -1627,9 +1694,13 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
 
     return dict(
         model_selection_go=(len(reasons) == 0),
+        selection_gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv", "vhalf_rel_phi"],
+        diagnostic_only_observables=["a_real_over_a_am"],
+        contact_area_gated=False,
+        contact_area_role="diagnostic_only",
         d_phi_abs=round(d_phi, 5) if d_phi is not None else None,
         d_fam_abs=round(d_fam, 5) if d_fam is not None else None,
-        d_areal_abs=round(d_areal, 5) if d_areal is not None else None,
+        d_areal_abs_diagnostic=round(d_areal, 5) if d_areal is not None else None,
         rel_tau2=round(rel_tau2, 5) if rel_tau2 is not None else None,
         vhalf_rel_phi=round(vhalf_rel_phi, 5) if vhalf_rel_phi is not None else None,
         fail_reasons=reasons,
@@ -1647,23 +1718,23 @@ def evaluate_grid_and_shift_sensitivity(
     expected_shift_dx=(0.5, 0.5, 0.5),
     tol_phi_grid=0.01,
     tol_fam_grid=0.05,
-    tol_areal_grid=0.03,
     tol_tau2_grid=0.10,
     tol_phi_shift=0.005,
     tol_fam_shift=0.03,
-    tol_areal_shift=0.02,
     tol_tau2_shift=0.05,
 ):
-    """Pre-registered per-observable grid-refinement (6c->8c) and 0.5 dx origin-shift gate (R1-07 / R1-10).
+    """Pre-registered per-observable grid-refinement (6c->8c) and 0.5 dx origin-shift gate (R1-01/R1-07/R1-10).
 
-    Requires BOTH refined (6->8c) AND shifted (0->0.5 dx) arms, verifies actual solver/voxel grid
-    & dx_um match registered resolutions on ALL 3 arms, explicit 3-component grid_origin_shift_dx,
-    full physics/friction/damping/contact-param/target_gpa/platen_mach/closed <= 0.5% Decimal
-    physical hold time/QC parity, positive finite tau2, and exact Decimal strict '<' tolerances.
+    Requires BOTH refined (6->8c) AND shifted (0->0.5 dx) arms, verifies actual solver/voxel/tau grids,
+    exact platen height-witness rounding-interval intersection, explicit 3-component grid_origin_shift_dx,
+    full physics/friction/damping/contact-param/target_gpa/platen_mach/v_wall/hold-time/QC parity,
+    positive finite tau2, and exact Decimal strict '<' tolerances on gated observables (phi_at_target,
+    f_am_top_at_target, tau2_bulk_fv). Per Codex R6-A01, a_real_over_a_am is diagnostic-only
+    (contact_area_gated=False, reported as d_areal_abs_diagnostic).
     """
     reasons = []
     if not isinstance(res_base, dict):
-        return dict(grid_shift_gate_go=False, fail_reasons=["missing_base"])
+        return dict(grid_shift_gate_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_base"])
     if not isinstance(res_refined, dict):
         reasons.append("missing_refined_arm_R1_07")
     if not isinstance(res_shifted, dict):
@@ -1681,7 +1752,7 @@ def evaluate_grid_and_shift_sensitivity(
     if not _is_strict_nonneg_int(c_base, expected=expected_base_cells):
         reasons.append(f"base_cells_not_registered:{c_base!r}!={expected_base_cells}")
 
-    def _compare_pair(tag, ref, vref, alt, tol_phi, tol_fam, tol_ar, tol_tau, expect_shift=False):
+    def _compare_pair(tag, ref, vref, alt, tol_phi, tol_fam, tol_tau, expect_shift=False):
         valt = _check_arm_common_qc(tag, alt, reasons)
         galt_meta = _check_arm_grid_internal_consistency(tag, alt, valt, reasons)
         for k in ("pack_sha256", "seed", "box_um", "am_model"):
@@ -1758,6 +1829,12 @@ def evaluate_grid_and_shift_sensitivity(
         fam_a = _extract_finite_float(alt, "f_am_top_at_target", f"{tag}.alt", reasons)
         ar_r = _extract_finite_float(vref, "a_real_over_a_am", f"{tag}.ref.voxel_load", reasons)
         ar_a = _extract_finite_float(valt, "a_real_over_a_am", f"{tag}.alt.voxel_load", reasons)
+        if ar_r is not None and not (0.0 <= ar_r <= 1.0):
+            reasons.append(f"out_of_range:{tag}.ref.voxel_load.a_real_over_a_am={ar_r}")
+            ar_r = None
+        if ar_a is not None and not (0.0 <= ar_a <= 1.0):
+            reasons.append(f"out_of_range:{tag}.alt.voxel_load.a_real_over_a_am={ar_a}")
+            ar_a = None
         t_r = _extract_finite_float(vref, "tau2_bulk_fv", f"{tag}.ref.voxel_load", reasons)
         t_a = _extract_finite_float(valt, "tau2_bulk_fv", f"{tag}.alt.voxel_load", reasons)
         out_m = {}
@@ -1773,9 +1850,7 @@ def evaluate_grid_and_shift_sensitivity(
                 reasons.append(f"{tag}_d_fam={df:.5f}>={tol_fam}")
         if ar_r is not None and ar_a is not None:
             da = float(_dec_abs_diff(ar_a, ar_r))
-            out_m["d_areal_abs"] = round(da, 5)
-            if not _dec_abs_lt(ar_a, ar_r, tol_ar):
-                reasons.append(f"{tag}_d_areal={da:.5f}>={tol_ar}")
+            out_m["d_areal_abs_diagnostic"] = round(da, 5)
         if t_r is not None and t_a is not None:
             if t_r <= 0.0 or t_a <= 0.0:
                 reasons.append(f"{tag}_tau2_nonpositive_HOLD")
@@ -1791,15 +1866,19 @@ def evaluate_grid_and_shift_sensitivity(
     if isinstance(res_refined, dict):
         grid_metrics = _compare_pair(
             "grid_refinement", res_base, vb, res_refined,
-            tol_phi_grid, tol_fam_grid, tol_areal_grid, tol_tau2_grid, expect_shift=False,
+            tol_phi_grid, tol_fam_grid, tol_tau2_grid, expect_shift=False,
         )
     if isinstance(res_shifted, dict):
         shift_metrics = _compare_pair(
             "origin_shift", res_base, vb, res_shifted,
-            tol_phi_shift, tol_fam_shift, tol_areal_shift, tol_tau2_shift, expect_shift=True,
+            tol_phi_shift, tol_fam_shift, tol_tau2_shift, expect_shift=True,
         )
     return dict(
         grid_shift_gate_go=(len(reasons) == 0),
+        gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
+        diagnostic_only_observables=["a_real_over_a_am"],
+        contact_area_gated=False,
+        contact_area_role="diagnostic_only",
         grid_refinement=grid_metrics,
         origin_shift=shift_metrics,
         fail_reasons=reasons,
@@ -3344,6 +3423,7 @@ def run_am_3way_benchmark(
         z_floor_um=round(z_floor_box * float(lx_um), 5),
         z_after_load_box=round(z_after_load, 6),
         z_lid_load_target_um=round((z_after_load - z_floor_box) * float(lx_um), 6),
+        load_target_nz_expected=int(vox_load["vox_grid"][2]),
         h_bed_init_um=init_st["h_bed_init_um"],
         n_fields=n_fields,
         k_am=k_am,
