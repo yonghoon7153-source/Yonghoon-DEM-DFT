@@ -4,6 +4,8 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+import re
+import shutil
 import sqlite3
 import time
 import uuid
@@ -12,7 +14,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterable
 
-from .config import DATA_DIR, DB_PATH
+from .config import DATA_DIR, DB_PATH, LATEST_DIR
 
 SCHEMA_SQL = """
 PRAGMA journal_mode = WAL;
@@ -95,6 +97,16 @@ CREATE TABLE IF NOT EXISTS ranking_versions (
 
 CREATE INDEX IF NOT EXISTS idx_ranking_versions_date_tab ON ranking_versions (as_of_date, tab, run_id);
 
+CREATE TABLE IF NOT EXISTS ranking_version_tabs (
+    run_id INTEGER NOT NULL,
+    as_of_date TEXT NOT NULL,
+    tab TEXT NOT NULL,
+    row_count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (run_id, tab)
+);
+
+CREATE INDEX IF NOT EXISTS idx_ranking_version_tabs_date ON ranking_version_tabs (as_of_date, tab, run_id);
+
 CREATE TABLE IF NOT EXISTS active_releases (
     as_of_date TEXT PRIMARY KEY,
     run_id INTEGER NOT NULL,
@@ -121,7 +133,8 @@ CREATE TABLE IF NOT EXISTS faq_notes (
     body TEXT NOT NULL,
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL,
-    resolved_at INTEGER
+    resolved_at INTEGER,
+    request_key TEXT
 );
 
 CREATE TABLE IF NOT EXISTS faq_replies (
@@ -131,6 +144,7 @@ CREATE TABLE IF NOT EXISTS faq_replies (
     is_admin INTEGER NOT NULL DEFAULT 0,
     body TEXT NOT NULL,
     created_at INTEGER NOT NULL,
+    request_key TEXT,
     FOREIGN KEY (note_id) REFERENCES faq_notes(id) ON DELETE CASCADE
 );
 
@@ -159,6 +173,7 @@ def init_db(db_path: Path = DB_PATH) -> None:
             conn.execute("ALTER TABLE daily_rankings ADD COLUMN market TEXT DEFAULT ''")
         if "sector" not in rank_cols:
             conn.execute("ALTER TABLE daily_rankings ADD COLUMN sector TEXT DEFAULT ''")
+        _ensure_faq_tables(conn)
         conn.commit()
 
 
@@ -367,7 +382,15 @@ def save_rankings_bundle(
                 )
         if run_id is not None and int(run_id) > 0:
             conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+            conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = ?", (int(run_id),))
             for tab, items in tab_items.items():
+                conn.execute(
+                    """
+                    INSERT INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (int(run_id), as_of_date, tab, len(items)),
+                )
                 v_payload = [
                     (
                         int(run_id),
@@ -412,12 +435,21 @@ def stage_release_rankings(
     tab_items: dict[str, list[dict[str, Any]]],
     db_path: Path = DB_PATH,
 ) -> None:
-    """P0-3 Phase 1: 라이브 daily_rankings를 건드리지 않고 run_id별 ranking_versions에 단일 트랜잭션으로 준비합니다."""
+    """P0-3 Phase 1: 라이브 daily_rankings를 건드리지 않고 run_id별 ranking_versions 및
+    ranking_version_tabs(빈 탭 0건 포함!)에 단일 트랜잭션으로 준비합니다."""
     if int(run_id) <= 0:
         raise ValueError(f"유효하지 않은 run_id: {run_id}")
     with get_conn(db_path) as conn:
         conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+        conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = ?", (int(run_id),))
         for tab, items in tab_items.items():
+            conn.execute(
+                """
+                INSERT INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
+                VALUES (?, ?, ?, ?)
+                """,
+                (int(run_id), as_of_date, tab, len(items)),
+            )
             v_payload = [
                 (
                     int(run_id),
@@ -446,10 +478,11 @@ def stage_release_rankings(
 
 
 def delete_staged_release_rankings(run_id: int, db_path: Path = DB_PATH) -> None:
-    """미승격(롤백된) run_id의 스테이징 랭킹을 정리합니다."""
+    """미승격(롤백된) run_id의 스테이징 랭킹과 탭 메타를 함께 정리합니다."""
     try:
         with get_conn(db_path) as conn:
             conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+            conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = ?", (int(run_id),))
     except Exception:
         pass
 
@@ -461,9 +494,14 @@ def commit_release_rankings(
     promoted_at: str = "",
     db_path: Path = DB_PATH,
 ) -> None:
-    """P0-3 Phase 3: 외부 활성 포인터 교체 직후, 스테이징된 ranking_versions(run_id)를
-    단일 SQLite 트랜잭션으로 daily_rankings 및 active_releases에 확정 반영합니다."""
+    """P0-3 Phase 3: 외부 활성 포인터 교체 직후, 스테이징된 ranking_version_tabs + ranking_versions(run_id)를
+    단일 SQLite 트랜잭션으로 daily_rankings 및 active_releases에 확정 반영합니다.
+    row_count == 0인 빈 탭도 기존 daily_rankings 행을 확실히 삭제해 빈 확정 명단으로 유지합니다."""
     with get_conn(db_path) as conn:
+        tab_meta_rows = conn.execute(
+            "SELECT tab, row_count FROM ranking_version_tabs WHERE run_id = ?",
+            (int(run_id),),
+        ).fetchall()
         rows = conn.execute(
             """
             SELECT as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector
@@ -473,8 +511,29 @@ def commit_release_rankings(
             """,
             (int(run_id),),
         ).fetchall()
-        tabs_seen = sorted({str(r["tab"]) for r in rows})
-        for tab in tabs_seen:
+        tabs_to_replace = sorted(
+            {str(r["tab"]) for r in tab_meta_rows} | {str(r["tab"]) for r in rows}
+        )
+        # Ensure ranking_version_tabs always records every committed tab even on legacy callers
+        if not tab_meta_rows:
+            counts_by_tab: dict[str, int] = {}
+            for r in rows:
+                t = str(r["tab"])
+                counts_by_tab[t] = counts_by_tab.get(t, 0) + 1
+            for t in ("top30", "top100"):
+                if t not in counts_by_tab:
+                    counts_by_tab[t] = 0
+                if t not in tabs_to_replace:
+                    tabs_to_replace.append(t)
+            for t, cnt in counts_by_tab.items():
+                conn.execute(
+                    """
+                    INSERT OR REPLACE INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (int(run_id), as_of_date, t, cnt),
+                )
+        for tab in tabs_to_replace:
             conn.execute(
                 "DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?",
                 (as_of_date, tab),
@@ -541,9 +600,40 @@ def _read_external_release_pointer(db_path: Path, data_dir: Path | None = None) 
     }
 
 
+def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path | None = None) -> Path:
+    """단일 활성 포인터(data/current_release.json)를 최우선으로 따라 불변 릴리스 디렉터리를 반환합니다.
+    웹·정적 빌드·만화/브리핑 소비자 모두 이 함수를 통해 동일 판본을 읽습니다."""
+    lat = latest_dir if latest_dir is not None else (data_dir / "latest")
+    for ptr_path in (data_dir / "current_release.json", lat / "current.json"):
+        if not ptr_path.exists():
+            continue
+        try:
+            ptr = json.loads(ptr_path.read_text(encoding="utf-8"))
+        except Exception:
+            ptr = None
+        if isinstance(ptr, dict) and ptr.get("release_dir"):
+            rel_name = str(ptr["release_dir"]).strip()
+            if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+                cand = data_dir / "releases" / rel_name
+                if cand.is_dir() and (cand / "snapshot.json").exists():
+                    return cand
+    return lat
+
+
+def _rename_retry_local(src: Path, dst: Path) -> None:
+    for i in range(6):
+        try:
+            src.rename(dst)
+            return
+        except PermissionError:
+            if i == 5:
+                raise
+            time.sleep(0.2 * (i + 1))
+
+
 def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = None) -> int | None:
     """재시작·장애 복구 시 외부 활성 포인터(current_release.json)의 run_id를 기준으로
-    SQLite active_releases 및 daily_rankings를 단일 트랜잭션으로 수렴시킵니다."""
+    SQLite active_releases 및 daily_rankings를 단일 트랜잭션으로 수렴시킵니다 (0건 빈 탭 포함)."""
     ptr = _read_external_release_pointer(db_path, data_dir=data_dir)
     if not ptr:
         return None
@@ -552,8 +642,13 @@ def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = No
     try:
         with get_conn(db_path) as conn:
             has_staged = conn.execute(
-                "SELECT 1 FROM ranking_versions WHERE run_id = ? LIMIT 1",
-                (rid,),
+                """
+                SELECT 1 FROM ranking_version_tabs WHERE run_id = ?
+                UNION ALL
+                SELECT 1 FROM ranking_versions WHERE run_id = ?
+                LIMIT 1
+                """,
+                (rid, rid),
             ).fetchone()
             if not has_staged:
                 return None
@@ -575,38 +670,183 @@ def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = No
         return None
 
 
+def reconcile_latest_mirror(
+    data_dir: Path = DATA_DIR,
+    latest_dir: Path | None = None,
+    lock_path: Path | None = None,
+    hold_lock: bool = True,
+) -> bool:
+    """P0-3: 프로세스 강제 종료 후 재시작 시 활성 포인터(current_release.json)의 불변 릴리스와
+    data/latest/ 미러를 대조하고, 누락·불일치(두 rename 사이 종료 또는 포인터 직전 종료)를
+    발행 락 아래에서 자동 복구합니다."""
+    lat = latest_dir if latest_dir is not None else (data_dir / "latest")
+    ptr_path = data_dir / "current_release.json"
+    if not ptr_path.exists():
+        return False
+    try:
+        ptr = json.loads(ptr_path.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    if not isinstance(ptr, dict):
+        return False
+    rel_name = str(ptr.get("release_dir") or "").strip()
+    if not rel_name or not re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+        return False
+    active_dir = data_dir / "releases" / rel_name
+    if not active_dir.is_dir() or not (active_dir / "snapshot.json").exists():
+        return False
+    want_run_id = ptr.get("run_id")
+
+    lk = None
+    if hold_lock:
+        lp = lock_path if lock_path is not None else (data_dir / "run_daily.lock")
+        lk = acquire_batch_lock(lock_path=lp)
+        if lk is None:
+            return False
+
+    try:
+        # Re-read pointer after acquiring lock to ensure freshness
+        try:
+            ptr = json.loads(ptr_path.read_text(encoding="utf-8"))
+            rel_name = str(ptr.get("release_dir") or "").strip()
+            active_dir = data_dir / "releases" / rel_name
+            want_run_id = ptr.get("run_id")
+        except Exception:
+            return False
+        if not active_dir.is_dir() or not (active_dir / "snapshot.json").exists():
+            return False
+
+        needs_repair = False
+        if not lat.is_dir() or not (lat / "snapshot.json").exists() or not (lat / "release.json").exists():
+            needs_repair = True
+        else:
+            cur_rel_name = ""
+            cur_run_id = None
+            if (lat / "current.json").exists():
+                try:
+                    cobj = json.loads((lat / "current.json").read_text(encoding="utf-8"))
+                    cur_rel_name = str(cobj.get("release_dir") or "").strip()
+                    cur_run_id = cobj.get("run_id")
+                except Exception:
+                    needs_repair = True
+            else:
+                needs_repair = True
+            if not needs_repair:
+                try:
+                    robj = json.loads((lat / "release.json").read_text(encoding="utf-8"))
+                    if want_run_id is not None and robj.get("run_id") != want_run_id:
+                        needs_repair = True
+                except Exception:
+                    needs_repair = True
+            if cur_rel_name != rel_name or (want_run_id is not None and cur_run_id != want_run_id):
+                needs_repair = True
+
+        if not needs_repair:
+            return False
+
+        parent = lat.parent
+        pid = os.getpid()
+        repair_stage = parent / f".{lat.name}_repair_{pid}"
+        repair_old = parent / f".{lat.name}_repair_old_{pid}"
+        if repair_stage.exists():
+            shutil.rmtree(repair_stage, ignore_errors=True)
+        if repair_old.exists():
+            shutil.rmtree(repair_old, ignore_errors=True)
+
+        try:
+            shutil.copytree(active_dir, repair_stage)
+            (repair_stage / "current.json").write_text(
+                json.dumps(ptr, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            had_lat = lat.exists()
+            if had_lat:
+                _rename_retry_local(lat, repair_old)
+            try:
+                _rename_retry_local(repair_stage, lat)
+            except Exception:
+                if had_lat and repair_old.exists() and not lat.exists():
+                    _rename_retry_local(repair_old, lat)
+                raise
+            # Clean orphaned staging/backup directories left by prior crashed swaps
+            for orphan in parent.glob(f".{lat.name}_*"):
+                if orphan.is_dir():
+                    shutil.rmtree(orphan, ignore_errors=True)
+            return True
+        finally:
+            if repair_stage.exists():
+                shutil.rmtree(repair_stage, ignore_errors=True)
+            if repair_old.exists() and lat.exists():
+                shutil.rmtree(repair_old, ignore_errors=True)
+    finally:
+        if lk is not None:
+            release_batch_lock(lk)
+
+
+def reconcile_runtime_state(
+    db_path: Path = DB_PATH,
+    data_dir: Path | None = None,
+    latest_dir: Path | None = None,
+    hold_lock: bool = True,
+) -> dict[str, Any]:
+    """기동·배치 시작 시 활성 포인터(current_release.json)를 기준으로 DB 이력과 latest/ 미러를 함께 수렴."""
+    ddir = data_dir if data_dir is not None else db_path.parent
+    lat = latest_dir if latest_dir is not None else (ddir / "latest")
+    rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
+    repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=hold_lock)
+    return {"reconciled_run_id": rid, "mirror_repaired": repaired}
+
+
 def get_active_rankings(
     as_of_date: str,
     tab: str,
     db_path: Path = DB_PATH,
     data_dir: Path | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """특정 기준일·탭의 활성 판본 랭킹을 조회합니다 (current_release.json과 동일한 run_id 보장)."""
+    """특정 기준일·탭의 활성 판본 랭킹을 조회합니다 (current_release.json과 동일한 run_id 보장,
+    확정된 0건 빈 명단일 때 과거 daily_rankings로 되돌아가지 않음)."""
     reconcile_active_release(db_path=db_path, data_dir=data_dir)
     with get_conn(db_path) as conn:
         act = conn.execute(
             "SELECT run_id FROM active_releases WHERE as_of_date = ?",
             (as_of_date,),
         ).fetchone()
-        rows = []
         if act:
+            act_run_id = int(act["run_id"])
+            tab_committed = conn.execute(
+                "SELECT row_count FROM ranking_version_tabs WHERE run_id = ? AND tab = ?",
+                (act_run_id, tab),
+            ).fetchone()
             rows = conn.execute(
                 """
                 SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
                 FROM ranking_versions WHERE run_id = ? AND tab = ?
                 ORDER BY rank_pos
                 """,
-                (int(act["run_id"]), tab),
+                (act_run_id, tab),
             ).fetchall()
-        if not rows:
-            rows = conn.execute(
-                """
-                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
-                FROM daily_rankings WHERE tab = ? AND as_of_date = ?
-                ORDER BY rank_pos
-                """,
-                (tab, as_of_date),
-            ).fetchall()
+            # If this active release explicitly committed this tab (even with 0 rows!), NEVER fall back to legacy rows!
+            if tab_committed is not None or rows:
+                return {
+                    row["code"]: {
+                        "rank": int(row["rank_pos"]),
+                        "fin_score": int(row["fin_score"]),
+                        "rebound_score": int(row["rebound_score"]),
+                        "close": int(row["close"]),
+                        "name": str(row["name"] or ""),
+                        "market": str(row["market"] or ""),
+                        "sector": str(row["sector"] or ""),
+                    }
+                    for row in rows
+                }
+        rows = conn.execute(
+            """
+            SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+            FROM daily_rankings WHERE tab = ? AND as_of_date = ?
+            ORDER BY rank_pos
+            """,
+            (tab, as_of_date),
+        ).fetchall()
         return {
             row["code"]: {
                 "rank": int(row["rank_pos"]),
@@ -634,7 +874,8 @@ def get_previous_rankings(
     결측일이 껴 있을 때 한 달 전 명단을 '5거래일 전'으로 오표시하지 않도록:
     1) daily_ohlcv의 실제 시장 거래일 달력이 있으면 정확한 거래일 간격을 계산하고,
     2) 달력 기준 최대 `max_calendar_days`(기본 16일, 연휴 감안)를 초과한 오래된 스냅샷은 절대 채택하지 않습니다.
-    3) 외부 활성 포인터(current_release.json)와 active_releases/ranking_versions를 대조해 웹과 동일한 확정 판본만 읽습니다.
+    3) 외부 활성 포인터(current_release.json)와 active_releases/ranking_version_tabs/ranking_versions를 대조해
+       웹과 동일한 확정 판본(0건 빈 명단 포함)만 읽습니다.
     """
     try:
         ref_dt = date.fromisoformat(as_of_date)
@@ -663,13 +904,18 @@ def get_previous_rankings(
                 UNION
                 SELECT ar.as_of_date AS d
                 FROM active_releases ar
+                JOIN ranking_version_tabs rvt ON rvt.run_id = ar.run_id AND rvt.tab = ?
+                WHERE ar.as_of_date < ?
+                UNION
+                SELECT ar.as_of_date AS d
+                FROM active_releases ar
                 JOIN ranking_versions rv ON rv.run_id = ar.run_id AND rv.tab = ?
                 WHERE ar.as_of_date < ?
             )
             ORDER BY d DESC
             LIMIT 25
             """,
-            (tab, as_of_date, tab, as_of_date),
+            (tab, as_of_date, tab, as_of_date, tab, as_of_date),
         )
         ranking_dates = [row["d"] for row in cur.fetchall()]
         if not ranking_dates:
@@ -712,25 +958,43 @@ def get_previous_rankings(
             "SELECT run_id FROM active_releases WHERE as_of_date = ?",
             (target_date,),
         ).fetchone()
-        rows = []
         if act:
+            act_run_id = int(act["run_id"])
+            tab_committed = conn.execute(
+                "SELECT row_count FROM ranking_version_tabs WHERE run_id = ? AND tab = ?",
+                (act_run_id, tab),
+            ).fetchone()
             rows = conn.execute(
                 """
                 SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
                 FROM ranking_versions WHERE run_id = ? AND tab = ?
                 ORDER BY rank_pos
                 """,
-                (int(act["run_id"]), tab),
+                (act_run_id, tab),
             ).fetchall()
-        if not rows:
-            rows = conn.execute(
-                """
-                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
-                FROM daily_rankings WHERE tab = ? AND as_of_date = ?
-                ORDER BY rank_pos
-                """,
-                (tab, target_date),
-            ).fetchall()
+            if tab_committed is not None or rows:
+                out = {
+                    row["code"]: {
+                        "rank": int(row["rank_pos"]),
+                        "fin_score": int(row["fin_score"]),
+                        "rebound_score": int(row["rebound_score"]),
+                        "close": int(row["close"]),
+                        "name": str(row["name"] or ""),
+                        "market": str(row["market"] or ""),
+                        "sector": str(row["sector"] or ""),
+                    }
+                    for row in rows
+                }
+                return target_date, out, actual_days_back
+
+        rows = conn.execute(
+            """
+            SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+            FROM daily_rankings WHERE tab = ? AND as_of_date = ?
+            ORDER BY rank_pos
+            """,
+            (tab, target_date),
+        ).fetchall()
         out = {
             row["code"]: {
                 "rank": int(row["rank_pos"]),
@@ -915,7 +1179,8 @@ def _ensure_faq_tables(conn: sqlite3.Connection) -> None:
             body TEXT NOT NULL,
             created_at INTEGER NOT NULL,
             updated_at INTEGER NOT NULL,
-            resolved_at INTEGER
+            resolved_at INTEGER,
+            request_key TEXT
         );
         CREATE TABLE IF NOT EXISTS faq_replies (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -924,49 +1189,199 @@ def _ensure_faq_tables(conn: sqlite3.Connection) -> None:
             is_admin INTEGER NOT NULL DEFAULT 0,
             body TEXT NOT NULL,
             created_at INTEGER NOT NULL,
+            request_key TEXT,
             FOREIGN KEY (note_id) REFERENCES faq_notes(id) ON DELETE CASCADE
         );
         """
     )
+    note_cols = {r[1] for r in conn.execute("PRAGMA table_info(faq_notes)").fetchall()}
+    if "request_key" not in note_cols:
+        conn.execute("ALTER TABLE faq_notes ADD COLUMN request_key TEXT")
+    rep_cols = {r[1] for r in conn.execute("PRAGMA table_info(faq_replies)").fetchall()}
+    if "request_key" not in rep_cols:
+        conn.execute("ALTER TABLE faq_replies ADD COLUMN request_key TEXT")
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS idx_faq_notes_req_key ON faq_notes (request_key) WHERE request_key IS NOT NULL"
+    )
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS idx_faq_replies_req_key ON faq_replies (request_key) WHERE request_key IS NOT NULL"
+    )
+
+
+def _hydrate_faq_notes(conn: sqlite3.Connection, raw_rows: list[sqlite3.Row]) -> list[dict[str, Any]]:
+    notes = [dict(r) for r in raw_rows]
+    if not notes:
+        return []
+    note_ids = [int(n["id"]) for n in notes]
+    placeholders = ",".join("?" for _ in note_ids)
+    reply_rows = conn.execute(
+        f"""
+        SELECT id, note_id, author, is_admin, body, created_at
+        FROM faq_replies
+        WHERE note_id IN ({placeholders})
+        ORDER BY id ASC
+        """,
+        note_ids,
+    ).fetchall()
+    by_note: dict[int, list[dict[str, Any]]] = {nid: [] for nid in note_ids}
+    for rr in reply_rows:
+        d = dict(rr)
+        nid = int(d.pop("note_id"))
+        d["is_admin"] = bool(d["is_admin"])
+        by_note.setdefault(nid, []).append(d)
+    for n in notes:
+        n["is_admin"] = bool(n["is_admin"])
+        n["replies"] = by_note.get(int(n["id"]), [])
+    return notes
+
+
+def get_faq_note(note_id: int, db_path: Path = DB_PATH) -> dict[str, Any] | None:
+    """단건 F&Q 항목을 SQL WHERE id=?로 직접 조회합니다 (201번째 이상 항목도 누락 없음)."""
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        row = conn.execute(
+            """
+            SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+            FROM faq_notes WHERE id = ?
+            """,
+            (int(note_id),),
+        ).fetchone()
+        if not row:
+            return None
+        return _hydrate_faq_notes(conn, [row])[0]
+
+
+def get_faq_meta(db_path: Path = DB_PATH) -> dict[str, Any]:
+    """전체 건수·미해결·해결·최종 갱신 시각을 SQL 집계로 정확히 조회합니다."""
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        row = conn.execute(
+            """
+            SELECT
+                COUNT(*) AS total_count,
+                COALESCE(SUM(CASE WHEN resolved_at IS NULL THEN 1 ELSE 0 END), 0) AS open_count,
+                COALESCE(SUM(CASE WHEN resolved_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS resolved_count,
+                COALESCE(MAX(updated_at), 0) AS latest_updated_at
+            FROM faq_notes
+            """
+        ).fetchone()
+        return {
+            "total_count": int(row["total_count"] or 0),
+            "open_count": int(row["open_count"] or 0),
+            "resolved_count": int(row["resolved_count"] or 0),
+            "counts_exact": True,
+            "latest_updated_at": int(row["latest_updated_at"] or 0),
+        }
+
+
+def query_faq_page(
+    status: str = "all",
+    limit: int = 50,
+    cursor: int = 0,
+    db_path: Path = DB_PATH,
+) -> dict[str, Any]:
+    """상태별 SQL 페이지네이션 + 정확한 전체 COUNT (201건 이상에서도 최신 해결 글·단건 누락 없음)."""
+    lim = max(1, min(100, int(limit)))
+    cur = max(0, int(cursor))
+    st = status if status in ("open", "resolved") else "all"
+
+    with get_conn(db_path) as conn:
+        _ensure_faq_tables(conn)
+        cnt_row = conn.execute(
+            """
+            SELECT
+                COUNT(*) AS total_count,
+                COALESCE(SUM(CASE WHEN resolved_at IS NULL THEN 1 ELSE 0 END), 0) AS open_count,
+                COALESCE(SUM(CASE WHEN resolved_at IS NOT NULL THEN 1 ELSE 0 END), 0) AS resolved_count
+            FROM faq_notes
+            """
+        ).fetchone()
+        total_count = int(cnt_row["total_count"] or 0)
+        open_count = int(cnt_row["open_count"] or 0)
+        resolved_count = int(cnt_row["resolved_count"] or 0)
+
+        if st in ("open", "resolved"):
+            cond = "resolved_at IS NULL" if st == "open" else "resolved_at IS NOT NULL"
+            pool_total = open_count if st == "open" else resolved_count
+            rows = conn.execute(
+                f"""
+                SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+                FROM faq_notes
+                WHERE {cond}
+                ORDER BY created_at DESC, id DESC
+                LIMIT ? OFFSET ?
+                """,
+                (lim, cur),
+            ).fetchall()
+            items = _hydrate_faq_notes(conn, rows)
+            next_cur = str(cur + lim) if (cur + lim) < pool_total else None
+            return {
+                "status": st,
+                "total_count": total_count,
+                "displayed_count": len(items),
+                "open_count": open_count,
+                "resolved_count": resolved_count,
+                "counts_exact": True,
+                "has_more": next_cur is not None,
+                "next_cursor": next_cur,
+                "items": items,
+            }
+
+        open_rows = conn.execute(
+            """
+            SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+            FROM faq_notes
+            WHERE resolved_at IS NULL
+            ORDER BY created_at DESC, id DESC
+            LIMIT ? OFFSET 0
+            """,
+            (lim,),
+        ).fetchall()
+        done_rows = conn.execute(
+            """
+            SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+            FROM faq_notes
+            WHERE resolved_at IS NOT NULL
+            ORDER BY created_at DESC, id DESC
+            LIMIT ? OFFSET 0
+            """,
+            (lim,),
+        ).fetchall()
+        open_items = _hydrate_faq_notes(conn, open_rows)
+        done_items = _hydrate_faq_notes(conn, done_rows)
+        open_next = str(lim) if open_count > lim else None
+        done_next = str(lim) if resolved_count > lim else None
+        combined = open_items + done_items
+        return {
+            "status": "all",
+            "total_count": total_count,
+            "displayed_count": len(combined),
+            "open_count": open_count,
+            "resolved_count": resolved_count,
+            "counts_exact": True,
+            "has_more": bool(open_next or done_next),
+            "open_has_more": open_next is not None,
+            "open_next_cursor": open_next,
+            "resolved_has_more": done_next is not None,
+            "resolved_next_cursor": done_next,
+            "next_cursor": open_next or done_next,
+            "open_items": open_items,
+            "resolved_items": done_items,
+            "items": combined,
+        }
 
 
 def list_faq_notes(db_path: Path = DB_PATH) -> list[dict[str, Any]]:
     with get_conn(db_path) as conn:
         _ensure_faq_tables(conn)
-        notes = [
-            dict(r)
-            for r in conn.execute(
-                """
-                SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
-                FROM faq_notes
-                ORDER BY (resolved_at IS NOT NULL) ASC, created_at DESC
-                LIMIT 200
-                """
-            ).fetchall()
-        ]
-        if not notes:
-            return []
-        note_ids = [n["id"] for n in notes]
-        placeholders = ",".join("?" for _ in note_ids)
-        reply_rows = conn.execute(
-            f"""
-            SELECT id, note_id, author, is_admin, body, created_at
-            FROM faq_replies
-            WHERE note_id IN ({placeholders})
-            ORDER BY id ASC
-            """,
-            note_ids,
+        rows = conn.execute(
+            """
+            SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+            FROM faq_notes
+            ORDER BY (resolved_at IS NOT NULL) ASC, created_at DESC, id DESC
+            """
         ).fetchall()
-        by_note: dict[int, list[dict[str, Any]]] = {nid: [] for nid in note_ids}
-        for rr in reply_rows:
-            d = dict(rr)
-            nid = d.pop("note_id")
-            d["is_admin"] = bool(d["is_admin"])
-            by_note.setdefault(nid, []).append(d)
-        for n in notes:
-            n["is_admin"] = bool(n["is_admin"])
-            n["replies"] = by_note.get(n["id"], [])
-        return notes
+        return _hydrate_faq_notes(conn, rows)
 
 
 def create_faq_note(
@@ -976,19 +1391,47 @@ def create_faq_note(
     body: str,
     is_admin: bool = False,
     db_path: Path = DB_PATH,
-) -> dict[str, Any]:
+    request_key: str | None = None,
+    return_duplicate: bool = False,
+) -> Any:
     now_ms = int(time.time() * 1000)
+    rk = (request_key or "").strip() or None
     with get_conn(db_path) as conn:
         _ensure_faq_tables(conn)
-        cur = conn.execute(
-            """
-            INSERT INTO faq_notes (kind, screen, author, is_admin, body, created_at, updated_at, resolved_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, NULL)
-            """,
-            (kind, screen, author, 1 if is_admin else 0, body, now_ms, now_ms),
-        )
-        nid = int(cur.lastrowid)
-        return {
+        if rk:
+            existing = conn.execute(
+                """
+                SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+                FROM faq_notes WHERE request_key = ?
+                """,
+                (rk,),
+            ).fetchone()
+            if existing:
+                note_obj = _hydrate_faq_notes(conn, [existing])[0]
+                return (note_obj, True) if return_duplicate else note_obj
+        try:
+            cur = conn.execute(
+                """
+                INSERT INTO faq_notes (kind, screen, author, is_admin, body, created_at, updated_at, resolved_at, request_key)
+                VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)
+                """,
+                (kind, screen, author, 1 if is_admin else 0, body, now_ms, now_ms, rk),
+            )
+            nid = int(cur.lastrowid)
+        except sqlite3.IntegrityError:
+            if rk:
+                existing = conn.execute(
+                    """
+                    SELECT id, kind, screen, author, is_admin, body, created_at, updated_at, resolved_at
+                    FROM faq_notes WHERE request_key = ?
+                    """,
+                    (rk,),
+                ).fetchone()
+                if existing:
+                    note_obj = _hydrate_faq_notes(conn, [existing])[0]
+                    return (note_obj, True) if return_duplicate else note_obj
+            raise
+        note_obj = {
             "id": nid,
             "kind": kind,
             "screen": screen,
@@ -1000,6 +1443,7 @@ def create_faq_note(
             "resolved_at": None,
             "replies": [],
         }
+        return (note_obj, False) if return_duplicate else note_obj
 
 
 def add_faq_reply(
@@ -1008,28 +1452,54 @@ def add_faq_reply(
     body: str,
     is_admin: bool = False,
     db_path: Path = DB_PATH,
-) -> dict[str, Any] | None:
+    request_key: str | None = None,
+    return_duplicate: bool = False,
+) -> Any:
     now_ms = int(time.time() * 1000)
+    rk = (request_key or "").strip() or None
     with get_conn(db_path) as conn:
         _ensure_faq_tables(conn)
         row = conn.execute("SELECT id FROM faq_notes WHERE id = ?", (note_id,)).fetchone()
         if not row:
-            return None
-        cur = conn.execute(
-            """
-            INSERT INTO faq_replies (note_id, author, is_admin, body, created_at)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (note_id, author, 1 if is_admin else 0, body, now_ms),
-        )
+            return (None, False) if return_duplicate else None
+        if rk:
+            existing = conn.execute(
+                "SELECT id, author, is_admin, body, created_at FROM faq_replies WHERE request_key = ?",
+                (rk,),
+            ).fetchone()
+            if existing:
+                d = dict(existing)
+                d["is_admin"] = bool(d["is_admin"])
+                return (d, True) if return_duplicate else d
+        try:
+            cur = conn.execute(
+                """
+                INSERT INTO faq_replies (note_id, author, is_admin, body, created_at, request_key)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (note_id, author, 1 if is_admin else 0, body, now_ms, rk),
+            )
+            rid = int(cur.lastrowid)
+        except sqlite3.IntegrityError:
+            if rk:
+                existing = conn.execute(
+                    "SELECT id, author, is_admin, body, created_at FROM faq_replies WHERE request_key = ?",
+                    (rk,),
+                ).fetchone()
+                if existing:
+                    d = dict(existing)
+                    d["is_admin"] = bool(d["is_admin"])
+                    return (d, True) if return_duplicate else d
+            raise
         conn.execute("UPDATE faq_notes SET updated_at = ? WHERE id = ?", (now_ms, note_id))
-        return {
-            "id": int(cur.lastrowid),
+        rep_obj = {
+            "id": rid,
             "created_at": now_ms,
             "author": author,
             "is_admin": bool(is_admin),
             "body": body,
         }
+        return (rep_obj, False) if return_duplicate else rep_obj
 
 
 def set_faq_resolved(note_id: int, resolved: bool, db_path: Path = DB_PATH) -> dict[str, Any] | None:
@@ -1044,10 +1514,7 @@ def set_faq_resolved(note_id: int, resolved: bool, db_path: Path = DB_PATH) -> d
             "UPDATE faq_notes SET resolved_at = ?, updated_at = ? WHERE id = ?",
             (res_val, now_ms, note_id),
         )
-    for n in list_faq_notes(db_path=db_path):
-        if n["id"] == note_id:
-            return n
-    return None
+    return get_faq_note(note_id, db_path=db_path)
 
 
 def delete_faq_item(note_id: int, reply_id: int | None = None, db_path: Path = DB_PATH) -> bool:

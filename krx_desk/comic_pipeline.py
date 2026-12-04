@@ -16,8 +16,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .config import COMICS_DIR, GEMINI_API_KEY, GEMINI_IMAGE_MODEL, LATEST_DIR
-from . import svg_comic
+from .config import COMICS_DIR, DATA_DIR, GEMINI_API_KEY, GEMINI_IMAGE_MODEL, LATEST_DIR
+from . import db, svg_comic
 
 logger = logging.getLogger(__name__)
 
@@ -288,16 +288,43 @@ def register_comic_images(
     manifest["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    briefing_path = LATEST_DIR / "briefing.json"
-    if briefing_path.exists():
-        try:
-            briefing = json.loads(briefing_path.read_text(encoding="utf-8"))
-            if briefing.get("date") == date_str:
-                briefing["comic"] = manifest
-                briefing_path.write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding="utf-8")
-        except Exception:
-            pass
+    # Follow active release pointer first (consistent with web & DB), then sync latest/ mirror if same release
+    active_dir = db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
+    candidate_paths: list[Path] = [active_dir / "briefing.json"]
+    if LATEST_DIR.resolve() != active_dir.resolve():
+        lat_cur = LATEST_DIR / "current.json"
+        same_rel = False
+        if lat_cur.exists():
+            try:
+                same_rel = str(json.loads(lat_cur.read_text(encoding="utf-8")).get("release_dir") or "") == active_dir.name
+            except Exception:
+                same_rel = False
+        if same_rel:
+            candidate_paths.append(LATEST_DIR / "briefing.json")
+
+    for briefing_path in candidate_paths:
+        if briefing_path.exists():
+            try:
+                briefing = json.loads(briefing_path.read_text(encoding="utf-8"))
+                if briefing.get("date") == date_str:
+                    briefing["comic"] = manifest
+                    briefing_path.write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding="utf-8")
+            except Exception:
+                pass
     return manifest
+
+
+def load_active_briefing(data_dir: Path = DATA_DIR, latest_dir: Path | None = None) -> dict[str, Any] | None:
+    """만화 생성·보조 배치가 웹·DB와 동일한 활성 포인터(current_release.json)의 브리핑을 읽도록 보장합니다."""
+    active_dir = db.resolve_active_release_dir(data_dir, latest_dir or LATEST_DIR)
+    bp = active_dir / "briefing.json"
+    if not bp.exists():
+        return None
+    try:
+        obj = json.loads(bp.read_text(encoding="utf-8"))
+        return obj if isinstance(obj, dict) else None
+    except Exception:
+        return None
 
 
 def try_generate_with_gemini_api(date_str: str) -> dict[str, Any] | None:

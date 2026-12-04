@@ -2,13 +2,12 @@
  * Cloudflare Pages Function: /api/faq
  *
  * Interactive F&Q board on 100% free Cloudflare KV (env.FAQ_KV || env.REFRESH_KV):
- * - ZERO shared hot-key writes on POST:
- *   - Independent per-note keys (`faq:v1:note:<revTs>_<rand>`)
- *   - Independent per-reply keys (`faq:v1:reply:<noteId>:<ts>_<rand>`)
- *   - Independent per-event rate-limit keys (`faq:v1:ev:<date>:<personHash>:<ts>_<rand>`, TTL 25h)
- *   - Optional idempotent `request_id` receipt key (`faq:v1:req:<personHash>:<reqId>`, TTL 1h)
- *   -> Even simultaneous replies from the SAME IP to the SAME note NEVER collide on Cloudflare KV's
- *      1 write/sec per-key limit!
+ * - ZERO shared hot-key writes on POST & SINGLE-KEY request idempotency:
+ *   - Independent per-note keys (`faq:v1:note:<id>`) — deterministic `q_<sha>` when `request_id` is supplied
+ *   - Independent per-reply keys (`faq:v1:reply:<noteId>:<rid>`) — deterministic `req_<sha>` when `request_id` is supplied
+ *   - Independent per-event rate-limit keys (`faq:v1:ev:<date>:<personHash>:<id>`, TTL 25h)
+ *   - NO separate receipt write after body persistence -> overlapping retries and partial failures
+ *     NEVER create duplicate notes or replies!
  * - Tombstone-first deletions (`faq:v1:del:note:<id>`, `faq:v1:del:reply:<nid>:<rid>`) take precedence
  *   over BOTH new-format keys AND legacy `faq:v1:board` so resolved+deleted legacy notes NEVER resurrect.
  * - Status-separated bounded pagination (`status=all|open|resolved`, `limit`, `cursor`, `id=<single>`)
@@ -23,7 +22,6 @@ const DEL_NOTE_PREFIX = "faq:v1:del:note:";
 const DEL_REPLY_PREFIX = "faq:v1:del:reply:";
 const RESOLVED_PREFIX = "faq:v1:resolved:";
 const EVENT_PREFIX = "faq:v1:ev:";
-const REQ_PREFIX = "faq:v1:req:";
 const LEGACY_BOARD_KEY = "faq:v1:board";
 
 const DEFAULT_PAGE_LIMIT = 50;
@@ -98,6 +96,23 @@ function cleanText(val, maxLen, multiline) {
   t = multiline ? t.replace(/\n{3,}/g, "\n\n") : t.replace(/\n/g, " ");
   t = t.trim();
   return [...t].length > maxLen ? null : t;
+}
+
+async function sha256Hex(text, bytes = 16) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest).slice(0, bytes)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+async function stableRequestTag(hash, action, targetId, reqId) {
+  return sha256Hex(`${hash}|${action}|${targetId}|${reqId}`, 8);
+}
+
+function parseRevTsFromId(id) {
+  const m = /^r(\d{13})_/.exec(String(id || ""));
+  if (!m) return 0;
+  return Math.max(0, MAX_TS - Number(m[1]));
 }
 
 async function personHash(request, env) {
@@ -297,13 +312,16 @@ async function buildCatalog(kv) {
     } else if (resolvedMarkerIds.has(sid)) {
       knownResolved = true;
     }
+    const metaCreated = Number((ne.metadata && ne.metadata.created_at) || 0);
     const metaUpd = Number((ne.metadata && (ne.metadata.updated_at || ne.metadata.created_at)) || 0);
+    const sortTs = metaCreated || parseRevTsFromId(sid) || MAX_TS;
     catalog.push({
       id: sid,
       key: ne.name,
       source: "kv",
       knownResolved,
       metaUpdatedAt: metaUpd,
+      sortTs,
     });
   }
 
@@ -316,15 +334,20 @@ async function buildCatalog(kv) {
       const sid = String(ln.id);
       if (deletedNoteIds.has(sid) || seenIds.has(sid)) continue;
       seenIds.add(sid);
+      const cTs = Number(ln.created_at) || 0;
       catalog.push({
         id: sid,
         source: "legacy",
         doc: ln,
         knownResolved: Boolean(ln.resolved_at),
-        metaUpdatedAt: Math.max(Number(ln.updated_at) || 0, Number(ln.created_at) || 0),
+        metaUpdatedAt: Math.max(Number(ln.updated_at) || 0, cTs),
+        sortTs: cTs,
       });
     }
   }
+
+  // Keep catalog strictly newest-first across reverse-ts keys, deterministic q_ keys, and legacy items
+  catalog.sort((a, b) => (b.sortTs - a.sortTs) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
   return {
     catalog,
@@ -688,10 +711,9 @@ async function getSingleNote(kv, nid) {
  * (`faq:v1:ev:<today>:<hash>:<nowMs>_<rand>`) with TTL 25h.
  * NEVER writes to any shared counter key -> ZERO 1-write/sec Cloudflare KV contention!
  */
-async function checkAndRecordEvent(kv, request, env, reqId) {
+async function checkAndRecordEvent(kv, hash, stableTag) {
   const now = Date.now();
   const cutoff = now - 10 * 60 * 1000;
-  const hash = await personHash(request, env);
   const today = kstDateKey(0);
   const yesterday = kstDateKey(-1);
 
@@ -715,23 +737,35 @@ async function checkAndRecordEvent(kv, request, env, reqId) {
   const dayKeys = (results[1] && results[1].keys) || [];
   const userYestKeys = (results[2] && results[2].keys) || [];
 
-  let recentCount = 0;
-  for (const k of [...userTodayKeys, ...userYestKeys]) {
-    const tail = k.name.split(":").pop() || "";
-    const ts = Number(tail.split("_")[0] || 0);
-    if (ts > cutoff) recentCount += 1;
-  }
-  if (recentCount >= PER_PERSON_10_MIN) {
-    return { ok: false, error: "slow-down", status: 429, hash };
-  }
-  if (dayKeys.length >= PER_DAY) {
-    return { ok: false, error: "busy", status: 429, hash };
-  }
+  const evKey = stableTag
+    ? `${userTodayPrefix}req_${stableTag}`
+    : `${userTodayPrefix}${String(now).padStart(13, "0")}_${randHex(6)}`;
 
-  const suffix = reqId ? `req_${reqId}` : randHex(6);
-  const evKey = `${userTodayPrefix}${String(now).padStart(13, "0")}_${suffix}`;
-  await kv.put(evKey, "1", { expirationTtl: 90000, metadata: { ts: now } });
-  return { ok: true, hash };
+  let recentCount = 0;
+  let alreadyRecorded = false;
+  for (const k of [...userTodayKeys, ...userYestKeys]) {
+    if (stableTag && k.name === evKey) {
+      alreadyRecorded = true;
+      continue;
+    }
+    const metaTs = Number((k.metadata && k.metadata.ts) || 0);
+    const tail = k.name.split(":").pop() || "";
+    const keyTs = Number(tail.split("_")[0] || 0);
+    const ts = metaTs || keyTs;
+    if (ts > cutoff || (ts === 0 && tail.startsWith("req_"))) {
+      recentCount += 1;
+    }
+  }
+  if (!alreadyRecorded) {
+    if (recentCount >= PER_PERSON_10_MIN) {
+      return { ok: false, error: "slow-down", status: 429 };
+    }
+    if (dayKeys.length >= PER_DAY) {
+      return { ok: false, error: "busy", status: 429 };
+    }
+    await kv.put(evKey, "1", { expirationTtl: 90000, metadata: { ts: now } });
+  }
+  return { ok: true };
 }
 
 async function removeFromLegacyBoard(kv, nid, replyId = null) {
@@ -835,32 +869,31 @@ export async function onRequestPost({ request, env }) {
 
   const rawReqId = String(payload.request_id || request.headers.get("x-request-id") || "").trim();
   const reqId = validRequestId(rawReqId) ? rawReqId : "";
+  const isReplyAction = payload.action === "reply";
+  let targetKey = "";
+  let entityField = isReplyAction ? "reply" : "note";
 
   try {
     const hash = await personHash(request, env);
-    const receiptKey = reqId ? `${REQ_PREFIX}${hash}:${reqId}` : "";
-    if (receiptKey) {
-      const existingReceipt = await kv.get(receiptKey, { type: "json" });
-      if (existingReceipt && typeof existingReceipt === "object") {
-        return jsonResp({ ok: true, idempotent: true, ...existingReceipt }, 200);
-      }
-    }
-
-    const rl = await checkAndRecordEvent(kv, request, env, reqId);
-    if (!rl.ok) {
-      return jsonResp(
-        { error: rl.error, retryable: true },
-        rl.status,
-        { "Retry-After": "10" }
-      );
-    }
-
     const now = Date.now();
     const adminMode = isAdmin(request, env);
 
-    if (payload.action === "reply") {
+    if (isReplyAction) {
       const nid = String(payload.note_id || "").trim();
       if (!validId(nid)) return jsonResp({ error: "bad-request" }, 400);
+
+      const stableTag = reqId ? await stableRequestTag(hash, "reply", nid, reqId) : "";
+      const rid = stableTag ? `req_${stableTag}` : makeReplyId(now);
+      targetKey = replyKey(nid, rid);
+
+      // Single-key idempotency check BEFORE any write (eliminates separate receipt key completely!)
+      if (stableTag) {
+        const existingReply = await kv.get(targetKey, { type: "json" });
+        if (existingReply && typeof existingReply === "object") {
+          return jsonResp({ ok: true, idempotent: true, reply: existingReply }, 200);
+        }
+      }
+
       const found = await noteExists(kv, nid);
       if (!found.found) return jsonResp({ error: "not-found" }, 404);
 
@@ -870,8 +903,12 @@ export async function onRequestPost({ request, env }) {
         return jsonResp({ error: "too-many-replies" }, 400);
       }
 
-      // Independent per-reply KV key -> simultaneous replies to the SAME note NEVER collide!
-      const rid = makeReplyId(now);
+      const rl = await checkAndRecordEvent(kv, hash, stableTag);
+      if (!rl.ok) {
+        return jsonResp({ error: rl.error, retryable: true }, rl.status, { "Retry-After": "10" });
+      }
+
+      // Single authoritative entity write (NO subsequent receipt write that can partially fail!)
       const reply = {
         id: rid,
         note_id: nid,
@@ -880,18 +917,32 @@ export async function onRequestPost({ request, env }) {
         is_admin: adminMode,
         body,
       };
-      await kv.put(replyKey(nid, rid), JSON.stringify(reply), {
+      await kv.put(targetKey, JSON.stringify(reply), {
         metadata: { id: rid, note_id: nid, created_at: now },
       });
-      if (receiptKey) {
-        await kv.put(receiptKey, JSON.stringify({ reply }), { expirationTtl: 3600 });
-      }
       return jsonResp({ ok: true, reply }, 201);
     }
 
     const kind = VALID_KINDS.has(payload.kind) ? payload.kind : "question";
     const screen = typeof payload.screen === "string" && VALID_SCREENS.has(payload.screen) ? payload.screen : "";
-    const nid = makeNoteId(now);
+    const stableTag = reqId ? await stableRequestTag(hash, "note", "", reqId) : "";
+    const nid = stableTag ? `q_${stableTag}` : makeNoteId(now);
+    targetKey = noteKey(nid);
+
+    // Single-key idempotency check BEFORE any write!
+    if (stableTag) {
+      const existingNote = await kv.get(targetKey, { type: "json" });
+      if (existingNote && typeof existingNote === "object") {
+        return jsonResp({ ok: true, idempotent: true, note: existingNote }, 200);
+      }
+    }
+
+    const rl = await checkAndRecordEvent(kv, hash, stableTag);
+    if (!rl.ok) {
+      return jsonResp({ error: rl.error, retryable: true }, rl.status, { "Retry-After": "10" });
+    }
+
+    // Single authoritative entity write (NO subsequent receipt write!)
     const note = {
       id: nid,
       kind,
@@ -904,15 +955,21 @@ export async function onRequestPost({ request, env }) {
       resolved_at: null,
       replies: [],
     };
-    await kv.put(noteKey(nid), JSON.stringify(note), {
+    await kv.put(targetKey, JSON.stringify(note), {
       metadata: { id: nid, resolved: false, created_at: now, updated_at: now },
     });
-    if (receiptKey) {
-      await kv.put(receiptKey, JSON.stringify({ note }), { expirationTtl: 3600 });
-    }
     return jsonResp({ ok: true, note }, 201);
   } catch (err) {
     if (isRetryableKvError(err)) {
+      // Overlapping retry with the exact same request_id may collide on targetKey/evKey after the winner wrote targetKey!
+      if (reqId && targetKey) {
+        try {
+          const already = await kv.get(targetKey, { type: "json" });
+          if (already && typeof already === "object") {
+            return jsonResp({ ok: true, idempotent: true, [entityField]: already }, 200);
+          }
+        } catch {}
+      }
       return jsonResp({ error: "retry-later", retryable: true }, 429, { "Retry-After": "2" });
     }
     return jsonResp({ error: "server" }, 500);

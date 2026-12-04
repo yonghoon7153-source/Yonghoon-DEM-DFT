@@ -73,15 +73,7 @@ def _file_hashes(path: Path) -> tuple[str, str]:
 def active_release_dir() -> Path:
     """P0-3: 교체 대상 폴더 바깥(DATA_DIR/current_release.json)의 단일 포인터를 최우선 읽어
     latest 교체 중에도 동시 GET이 빈 응답 없이 직전 불변 세대를 그대로 반환하도록 보장합니다."""
-    for ptr_path in (DATA_DIR / "current_release.json", LATEST_DIR / "current.json"):
-        ptr = _load_json(ptr_path, None)
-        if isinstance(ptr, dict) and ptr.get("release_dir"):
-            rel_name = str(ptr["release_dir"]).strip()
-            if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
-                cand = DATA_DIR / "releases" / rel_name
-                if cand.is_dir() and (cand / "snapshot.json").exists():
-                    return cand
-    return LATEST_DIR
+    return db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
 
 
 def load_release_meta() -> dict[str, Any]:
@@ -201,9 +193,10 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
             ready = _load_json(ready_path, None)
             if isinstance(cand, dict) and isinstance(ready, dict):
                 valid = True
-                # 1) Verify ready_for_codex.json handshake: date, revision, AND both SHA-256 hashes!
+                # 1) Verify ready_for_codex.json AND codex_review handshake: date, revision, AND both SHA-256 hashes!
                 ready_date = str(ready.get("date") or "").strip()
-                if ready_date != active_date:
+                cand_date = str(cand.get("date") or "").strip()
+                if ready_date != active_date or cand_date != active_date:
                     valid = False
                 r_rev = ready.get("revision")
                 c_rev = cand.get("reviewed_revision") if cand.get("reviewed_revision") is not None else cand.get("revision")

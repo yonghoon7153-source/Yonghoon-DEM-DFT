@@ -148,6 +148,77 @@ async function testConcurrentRepliesUnderPerKeyWriteLimit() {
   assert.equal(data.items[0].replies.length, 2);
   const bodies = data.items[0].replies.map((x) => x.body).sort();
   assert.deepEqual(bodies, ["두 번째 동시 답글", "첫 번째 동시 답글"]);
+
+  // Overlapping simultaneous retries with the EXACT SAME request_id -> STRICTLY ONE reply stored, ZERO receipt keys!
+  for (const enforceLimit of [true, false]) {
+    const kvDup = new StrictMockKV({ enforcePerKeyRateLimit: enforceLimit, maxOpsPerInvocation: 1000 });
+    const envDup = { FAQ_KV: kvDup, ADMIN_KEY };
+    const rN = await faq.onRequestPost({
+      request: makeReq("POST", "/api/faq", { body: { kind: "question", body: "중첩 재시도 원글", request_id: "note_overlap_01" } }),
+      env: envDup,
+    });
+    assert.equal(rN.status, 201);
+    const { note: overlapNote } = await rN.json();
+
+    // Overlapping same request_id note retry must stay 1 note total
+    const [rn1, rn2] = await Promise.all([
+      faq.onRequestPost({
+        request: makeReq("POST", "/api/faq", { body: { kind: "question", body: "중첩 원글2", request_id: "note_overlap_02" } }),
+        env: envDup,
+      }),
+      faq.onRequestPost({
+        request: makeReq("POST", "/api/faq", { body: { kind: "question", body: "중첩 원글2", request_id: "note_overlap_02" } }),
+        env: envDup,
+      }),
+    ]);
+    assert.ok([200, 201, 429].includes(rn1.status));
+    assert.ok([200, 201, 429].includes(rn2.status));
+    const rn3 = await faq.onRequestPost({
+      request: makeReq("POST", "/api/faq", { body: { kind: "question", body: "중첩 원글2", request_id: "note_overlap_02" } }),
+      env: envDup,
+    });
+    assert.equal(rn3.status, 200);
+    assert.equal((await rn3.json()).idempotent, true);
+
+    // Overlapping same request_id replies -> STRICTLY ONE reply stored!
+    const [rr1, rr2] = await Promise.all([
+      faq.onRequestPost({
+        request: makeReq("POST", "/api/faq", {
+          body: { action: "reply", note_id: overlapNote.id, body: "중첩 답글", request_id: "rep_overlap_99" },
+        }),
+        env: envDup,
+      }),
+      faq.onRequestPost({
+        request: makeReq("POST", "/api/faq", {
+          body: { action: "reply", note_id: overlapNote.id, body: "중첩 답글", request_id: "rep_overlap_99" },
+        }),
+        env: envDup,
+      }),
+    ]);
+    assert.ok([200, 201, 429].includes(rr1.status));
+    assert.ok([200, 201, 429].includes(rr2.status));
+    // Follow-up retry must return 200 idempotent and NEVER create a 2nd reply
+    const rr3 = await faq.onRequestPost({
+      request: makeReq("POST", "/api/faq", {
+        body: { action: "reply", note_id: overlapNote.id, body: "중첩 답글", request_id: "rep_overlap_99" },
+      }),
+      env: envDup,
+    });
+    assert.equal(rr3.status, 200);
+    assert.equal((await rr3.json()).idempotent, true);
+
+    // Confirm ZERO separate receipt keys exist in KV and strictly 1 reply & 2 notes exist
+    for (const k of kvDup.store.keys()) {
+      assert.ok(!k.startsWith("faq:v1:req:"), `Unexpected separate receipt key: ${k}`);
+    }
+    const gDup = await faq.onRequestGet({ request: makeReq("GET", `/api/faq?id=${encodeURIComponent(overlapNote.id)}`), env: envDup });
+    assert.equal(gDup.status, 200);
+    const gNote = (await gDup.json()).note;
+    assert.equal(gNote.replies.length, 1, `enforceLimit=${enforceLimit}: expected 1 reply, got ${gNote.replies.length}`);
+
+    const gAll = await faq.onRequestGet({ request: makeReq("GET", "/api/faq"), env: envDup });
+    assert.equal((await gAll.json()).total_count, 2);
+  }
 }
 
 async function testLegacyReplyResolveDeleteNoResurrection() {

@@ -515,7 +515,7 @@ def run_full_analysis(
     by_code_all = {x["code"]: x for x in analyzed_all}
 
     weekly_changes: list[dict[str, Any]] = []
-    if prev_top30:
+    if prev_date is not None:
         curr_codes = {x["code"] for x in top30}
         for item in top30:
             prev_info = prev_top30.get(item["code"])
@@ -575,7 +575,7 @@ def run_full_analysis(
     # Populate delta_badge on top100 & watch_candidates strictly from same-tab history
     prev_date100, prev_top100, _ = db.get_previous_rankings(as_of_date, "top100", target_trading_days=5, db_path=db_path)
     for item in top100:
-        if prev_top100:
+        if prev_date100 is not None:
             pinfo = prev_top100.get(item["code"])
             if pinfo is None:
                 item["delta_badge"] = "IN"

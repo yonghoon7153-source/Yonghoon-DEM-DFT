@@ -299,11 +299,12 @@ def run_pipeline(
 ) -> dict:
     t0 = time.time()
     db.init_db(db_path)
-    db.reconcile_active_release(db_path=db_path, data_dir=DATA_DIR)
     lock_path = db.acquire_batch_lock()
     if lock_path is None:
         logger.warning("다른 배치 작업이 이미 실행 중입니다 (data/run_daily.lock 활성). 중복 실행 중단.")
         return {"status": "locked", "message": "이미 실행 중인 배치가 있습니다."}
+    # Reconcile DB rankings AND latest/ mirror safely while holding the batch lock
+    db.reconcile_runtime_state(db_path=db_path, data_dir=DATA_DIR, latest_dir=LATEST_DIR, hold_lock=False)
 
     run_id = db.log_run_start(db_path)
     stage_dir = DATA_DIR / "releases" / f"run_{run_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
@@ -371,7 +372,8 @@ def run_pipeline(
 
         # 5. Morning News + YouTube Hot Briefing (preserve audited briefing ONLY if ALL hot topics are audited)
         logger.info("[5/5] 오늘 핫뉴스 · 경제 유튜브 수집 및 브리핑 정합성 검증 중...")
-        briefing_path = LATEST_DIR / "briefing.json"
+        active_rel = db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
+        briefing_path = active_rel / "briefing.json"
         prev_briefing = None
         if briefing_path.exists():
             try:
@@ -435,11 +437,14 @@ def run_pipeline(
             db_path=db_path,
         )
 
-        # Prune old release staging dirs (keep latest 5)
+        # Prune old release staging dirs (keep latest 5, NEVER delete active release_dir!)
         rel_root = DATA_DIR / "releases"
+        active_rel_name = db.resolve_active_release_dir(DATA_DIR, LATEST_DIR).name
         if rel_root.is_dir():
             old_dirs = sorted([p for p in rel_root.iterdir() if p.is_dir()], key=lambda p: p.stat().st_mtime, reverse=True)
             for old in old_dirs[5:]:
+                if old.name == active_rel_name or old.name == stage_dir.name:
+                    continue
                 shutil.rmtree(old, ignore_errors=True)
 
         if freeze:

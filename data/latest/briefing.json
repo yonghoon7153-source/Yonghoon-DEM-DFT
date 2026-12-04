@@ -1,37 +1,37 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04 10:21 KST",
-  "market_line": "코스피 5,660.10 (+2.57%) · 코스닥 753.64 (-0.33%) · 원/달러 1,315.9원 · 기술 조건 5/5 충족 253종목",
+  "generated_at": "2026-12-04 10:57 KST",
+  "market_line": "코스피 5,671.82 (+2.78%) · 코스닥 757.15 (+0.13%) · 원/달러 1,317.0원 · 기술 조건 5/5 충족 253종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-04",
-    "updated_at": "2026-12-04 10:21 KST",
+    "updated_at": "2026-12-04 10:57 KST",
     "indices": [
       {
         "id": "KOSPI",
         "name": "코스피",
-        "close": 5660.1,
-        "change_pct": 2.57,
+        "close": 5671.82,
+        "change_pct": 2.78,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 10:20 KST",
+        "observed_at": "12-04 10:57 KST",
         "session": "장중"
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
-        "close": 753.64,
-        "change_pct": -0.33,
+        "close": 757.15,
+        "change_pct": 0.13,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 10:20 KST",
+        "observed_at": "12-04 10:57 KST",
         "session": "장중"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1315.9,
-        "change_pct": -0.39,
+        "close": 1317.0,
+        "change_pct": -0.3,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 10:20 KST",
+        "observed_at": "12-04 10:56 KST",
         "session": "실시간/지연"
       },
       {
@@ -65,30 +65,30 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261204",
-        "observed_at": "12-04 10:20 KST",
+        "observed_at": "12-04 10:57 KST",
         "session": "장중",
         "source": "네이버금융/KRX",
-        "personal_eok": -5433,
-        "foreign_eok": 6594,
-        "institution_eok": -2462,
+        "personal_eok": -7431,
+        "foreign_eok": 6790,
+        "institution_eok": -1377,
         "upper": 0,
-        "rise": 332,
-        "steady": 55,
-        "fall": 516,
+        "rise": 395,
+        "steady": 45,
+        "fall": 464,
         "lower": 0
       },
       "KOSDAQ": {
         "bizdate": "20261204",
-        "observed_at": "12-04 10:20 KST",
+        "observed_at": "12-04 10:57 KST",
         "session": "장중",
         "source": "네이버금융/KRX",
-        "personal_eok": 2648,
-        "foreign_eok": -1103,
-        "institution_eok": -1452,
+        "personal_eok": 2647,
+        "foreign_eok": -1039,
+        "institution_eok": -1504,
         "upper": 6,
-        "rise": 748,
-        "steady": 92,
-        "fall": 909,
+        "rise": 780,
+        "steady": 100,
+        "fall": 870,
         "lower": 0
       }
     }
@@ -96,27 +96,27 @@
   "hot_topics": [
     {
       "topic": "반도체·AI",
-      "heat": 42,
-      "headline": "외국인 ‘사자’에 상승폭 키우는 코스피…SK하닉, 시총 1000조 회복 [마켓시그널]",
+      "heat": 36,
+      "headline": "\"반도체 던지고 인버스 샀는데\"…개미 '역베팅' 비명, 외국인은 웃었다",
       "bullets": [
-        "외국인 ‘사자’에 상승폭 키우는 코스피…SK하닉, 시총 1000조 회복 [마켓시그널]",
-        "하이닉스 140만원 찍고, 삼성전자 21만원 ‘조준’…반도체 투자심리 훈풍",
-        "[유튜브 · 한국경제TV] 보안 예산이 늘어날수록 AI 투자 여력은 줄어드나?ㅣ김승혁ㅣ윤진"
+        "\"반도체 던지고 인버스 샀는데\"…개미 '역베팅' 비명, 외국인은 웃었다",
+        "무려 7일째 달리는 코스피, 장중 5600선 회복…‘140만닉스’도 돌아왔다 [투자360]",
+        "[유튜브 · MTN 머니투데이방송] [퀵브리핑] 젠슨 황, 미 상원서 엔비디아 칩 중국 밀반입 첫 공개 인정"
       ],
-      "news_count": 17,
-      "video_count": 4
+      "news_count": 16,
+      "video_count": 2
     },
     {
       "topic": "코스피·코스닥 지수",
-      "heat": 16,
-      "headline": "다섯 번 꺼낸 ‘증안펀드’ 카드…효과는 불투명",
+      "heat": 22,
+      "headline": "美 양자컴株 폭등에 난리인데… 삼성·LG 다시 보는 이유 [B급기자의 B급리포트]",
       "bullets": [
-        "다섯 번 꺼낸 ‘증안펀드’ 카드…효과는 불투명",
-        "“설마 코스피 더 오르겠어?”…하락에 베팅한 개미들, 곱버스 폭락에 ‘눈물’",
-        "[유튜브 · MTN 머니투데이방송] [제시카의 레드 시그널] 양자·보안주 上 속출! '한컴'의 지금 매력도는? / 머니투데이방송 (증시, 증권)"
+        "美 양자컴株 폭등에 난리인데… 삼성·LG 다시 보는 이유 [B급기자의 B급리포트]",
+        "일주일 새 17% 급등하자 \"본전 찾나\" 개미들 화색…추락하던 코스피의 대반전",
+        "[유튜브 · MTN 머니투데이방송] [전략의 해석 찬찬찬] 바닥 다지는 엔터주, 2027년 전성기 올까? / 머니투데이방송 (증시, 증권)"
       ],
-      "news_count": 4,
-      "video_count": 4
+      "news_count": 5,
+      "video_count": 6
     },
     {
       "topic": "2차전지·자동차",
@@ -124,21 +124,10 @@
       "headline": "현대차증권 “대한제강, 내년 철근 수요 6년 만에 반등 기대”…목표가는 하향",
       "bullets": [
         "현대차증권 “대한제강, 내년 철근 수요 6년 만에 반등 기대”…목표가는 하향",
-        "“현대차그룹 로봇 사업 직접 반영될 종목”…삼성증권, 현대모비스 목표가 50만원 유지",
-        "[유튜브 · 한국경제TV] 테슬라와 논의 중인 인텔 기술력 불신을 걷어낼까ㅣ김승혁ㅣ윤진"
+        "[유튜브 · 삼프로TV] 현대차...전고점 다시 볼 수 있어요?ㅣ이재규 SK증권 차장 [더블 체크]"
       ],
-      "news_count": 2,
-      "video_count": 2
-    },
-    {
-      "topic": "조선·방산·전력",
-      "heat": 8,
-      "headline": "[적중! 대박 예감] 엑스게이트, 추가 상승 여력 70%! 양자 보안·원전·AI 핵심 전략주 총정리! | 머니투데이방송(증시, 증권)",
-      "bullets": [
-        "[유튜브 · MTN 머니투데이방송] [적중! 대박 예감] 엑스게이트, 추가 상승 여력 70%! 양자 보안·원전·AI 핵심 전략주 총정리! | 머니투데이방송(증시, 증권)"
-      ],
-      "news_count": 0,
-      "video_count": 4
+      "news_count": 1,
+      "video_count": 3
     },
     {
       "topic": "환율·금리·거시",
@@ -151,9 +140,74 @@
       ],
       "news_count": 2,
       "video_count": 1
+    },
+    {
+      "topic": "미국증시·글로벌",
+      "heat": 4,
+      "headline": "美 메모리주 급등에 '140만닉스' 찍었다…삼성전자도 4%대↑[핫종목]",
+      "bullets": [
+        "美 메모리주 급등에 '140만닉스' 찍었다…삼성전자도 4%대↑[핫종목]",
+        "[유튜브 · SBS Biz] 월가 \"연말까지 증시 전망 비교적 낙관적\" vs \"증시 끌어올릴 촉매제 소진\" [1204 모닝벨 🔔]"
+      ],
+      "news_count": 1,
+      "video_count": 1
     }
   ],
   "news": [
+    {
+      "title": "美 양자컴株 폭등에 난리인데… 삼성·LG 다시 보는 이유 [B급기자의 B급리포트]",
+      "summary": "최근 국내 증시에서 IT서비스 대형주 두 곳이 나란히 급등했다. LG CNS와 삼성SDS다. 최근 5거래일 상승률만 30%를 웃돈다. 시장에서는 양자컴퓨터 개발에 따른 보안 우려감이 반영된 결과로 본다. 과연 두 회",
+      "source": "한국경제TV",
+      "published": "2026-12-04 10:41",
+      "url": "https://n.news.naver.com/mnews/article/215/0001274997",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "공실 '제로' SSG닷컴 본사 매각 본격화…KB운용, 2년 만에 엑시트 [fn마켓워치]",
+      "summary": "KB자산운용이 SSG닷컴 본사인 'KB영등포타워'의 매각자문사를 선정하고 본격적인 투자금 회수에 나섰다. 지난 2024년 831억원에 인수한 지 약 2년 만이다. SSG닷컴과 자회사 W컨셉코리아가 건물 전체를 임차해",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-04 10:34",
+      "url": "https://n.news.naver.com/mnews/article/014/0005614357",
+      "topic": "기타 증시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "일주일 새 17% 급등하자 \"본전 찾나\" 개미들 화색…추락하던 코스피의 대반전",
+      "summary": "코스피가 4일 7거래일 연속 상승하며 5600선을 탈환했다. 7거래일 연속 상승은 연초 이후 최장기간 랠리다. 한국거래소에 따르면 이날 오전 10시 3분 기준 코스피는 전 거래일 대비 131.02포인트(2.37%)",
+      "source": "한국경제TV",
+      "published": "2026-12-04 10:30",
+      "url": "https://n.news.naver.com/mnews/article/215/0001274995",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "\"반도체 던지고 인버스 샀는데\"…개미 '역베팅' 비명, 외국인은 웃었다",
+      "summary": "코스피가 일주일 사이 17% 넘게 가파르게 반등하면서 국내 증시 하락에 돈을 걸었던 개인투자자들의 수익률에 비상이 걸렸다. 지수 하락을 예상하고 인버스 상장지수펀드(ETF)에 4000억원 가까운 뭉칫돈을 쏟아부었으나",
+      "source": "뉴시스",
+      "published": "2026-12-04 10:27",
+      "url": "https://n.news.naver.com/mnews/article/003/0014363469",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "\"63억 벌었다\" 실전 전략 '이것' 노렸다…폭락장서 '호재' 사연은",
+      "summary": "올해 주식 투자로 약 63억원의 수익을 올렸다고 밝힌 홍인기 작가가 단기 매매의 성패는 장 초반 추격 매수가 아닌 기관·프로그램 수급 확인과 거래대금이 집중되는 주도주 선별에 달려 있다고 강조했다. 3일 방송가에 따",
+      "source": "이코노미스트",
+      "published": "2026-12-04 10:21",
+      "url": "https://n.news.naver.com/mnews/article/243/0000106701",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "무려 7일째 달리는 코스피, 장중 5600선 회복…‘140만닉스’도 돌아왔다 [투자360]",
+      "summary": "4일 코스피가 7거래일 연속 상승하며 장중 5600선을 회복했다. 간밤 미국 증시에서 메모리 반도체주가 강세를 보인 가운데 외국인의 순매수세가 이어지며 지수를 끌어올리고 있다. 한국거래소에 따르면 이날 오전 9시 4",
+      "source": "헤럴드경제",
+      "published": "2026-12-04 10:16",
+      "url": "https://n.news.naver.com/mnews/article/016/0002732523",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
     {
       "title": "외국인 ‘사자’에 상승폭 키우는 코스피…SK하닉, 시총 1000조 회복 [마켓시그널]",
       "summary": "미국발 메모리 반도체 훈풍에 외국인 매수세까지 몰리면서 코스피가 한 달 만에 장중 5600선을 회복했다. 삼성전자와 SK하이닉스가 나란히 급등하며 지수 상승을 견인하는 가운데 코스닥은 외국인과 기관의 동반 매도에 약",
@@ -182,6 +236,15 @@
       "origin": "naver_main"
     },
     {
+      "title": "탄력 받은 코스피 '140만 닉스' 터치, SK하이닉스 시총 1000조 탈환 시도",
+      "summary": "코스피가 5600선을 탈환했다. 7거래일 연속 상승하면서 연초 이후 최장 기간 랠리를 지속하고 있다. 4일 코스피 시장에서 삼성전자와 SK하이닉스가 상승세를 주도하고 있다. 오전장에서 삼성전자와 SK하이닉스는 4~5",
+      "source": "이코노미스트",
+      "published": "2026-12-04 10:04",
+      "url": "https://n.news.naver.com/mnews/article/243/0000106700",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
       "title": "'젠슨 황 악재' 이제 끝?…증권가가 눈여겨보는 종목들 [분석+]",
       "summary": "코스피가 7거래일 연속 오름세를 이어가고 있는 가운데 연말·연초 국내 증시가 상승하겠지만 승부처는 지수보다 종목이라는 분석이 나왔다. NH투자증권은 미 엔비디아를 둘러싼 불확실성을 주가가 먼저 반영한 만큼 연말 랠리",
       "source": "한국경제",
@@ -191,7 +254,7 @@
       "origin": "naver_main"
     },
     {
-      "title": "“AI 인프라에서 ‘돈 버는 곳’으로”···2027년 주도주 대해부 [빈난새의 빈틈없이 마켓]",
+      "title": "“AI 인프라에서 ‘돈 버는 곳’으로”…2027년 주도주 대해부 [빈난새의 빈틈없이 마켓]",
       "summary": "글로벌 증시의 핵심 화두였던 인공지능(AI) 투자가 ‘인프라 구축’ 단계에서 ‘AI를 활용해 실제 돈을 버는 기업’을 찾는 국면으로 빠르게 이동하고 있다. 월스트리트와 여의도 증권가가 공통으로 제시하는 2027년 투",
       "source": "한국경제",
       "published": "2026-12-04 10:01",
@@ -272,67 +335,13 @@
       "origin": "naver_main"
     },
     {
-      "title": "코스피 5600선 돌파…'140만닉스' 눈앞, 코스닥은 하락",
-      "summary": "美 메모리주 강세 이어져…코스닥은 레인보우로보틱스 7%대 급락 코스피가 장 초반 5600선을 넘어섰다. 외국인이 순매수에 나서고 반도체 대형주가 강세를 보이면서 전날의 상승 흐름을 이어갔다. 반면 코스닥은 로봇·이차",
-      "source": "더팩트",
-      "published": "2026-12-04 09:22",
-      "url": "https://n.news.naver.com/mnews/article/629/0000558348",
-      "topic": "반도체·AI",
-      "origin": "naver_main"
-    },
-    {
-      "title": "\"떨어지면 산다\" 저가매수 심리 역대급…강세장 꼭지 신호?",
-      "summary": "주가가 떨어지면 곧 오를 테니 사야 한다는 ‘저가매수’ 심리가 역대 최고 수준에 근접했다. 이는 오히려 강세장이 끝나가고 있다는 경고 신호일 수 있다는 분석이 나왔다. 미국 뉴욕증권거래소(NYSE)에서 한 트레이더가",
-      "source": "이데일리",
-      "published": "2026-12-04 09:22",
-      "url": "https://n.news.naver.com/mnews/article/018/0006420122",
-      "topic": "코스피·코스닥 지수",
-      "origin": "naver_main"
-    },
-    {
-      "title": "HD현대중공업, 상선 수주 목표 초과…목표가 54만원",
-      "summary": "대신증권은 4일 HD현대중공업이 상선과 엔진기계 부문의 신규 수주 목표를 이미 넘어선 가운데 액화석유가스(LPG) 운반선과 함정 사업을 중심으로 성장세를 이어갈 것으로 전망했다. 투자의견 '매수'와 목표주가 54만원",
-      "source": "파이낸셜뉴스",
-      "published": "2026-12-04 09:14",
-      "url": "https://n.news.naver.com/mnews/article/014/0005614264",
+      "title": "KT&G, 스웨덴산 니코틴 파우치 ‘LOOP’ 출시…인천공항 면세점서 판매",
+      "summary": "KT&G(사장 방경만)가 NGP(Next Generation Products, 차세대 담배) 부문에서 글로벌 경쟁력을 높이기 위해 궐련형 전자담배 시장에 이어 니코틴 파우치 시장에..",
+      "source": "매일경제 증권",
+      "published": "2026-12-04 19:53",
+      "url": "https://www.mk.co.kr/news/stock/12226027",
       "topic": "기타 증시",
-      "origin": "naver_main"
-    },
-    {
-      "title": "피크아웃 우려 완화에 …삼성전자 2%↑ SK하닉 3%↑[핫스탁]",
-      "summary": "삼성전자와 SK하이닉스가 메모리 업황 피크아웃 우려 완화에 4일 장 초반 동반 강세를 나타내고 있다. 한국거래소에 따르면 삼성전자는 이날 오전 9시3분 현재 전 거래일보다 2.24% 상승한 20만5500원에 거래되고",
-      "source": "뉴시스",
-      "published": "2026-12-04 09:09",
-      "url": "https://n.news.naver.com/mnews/article/003/0014363155",
-      "topic": "반도체·AI",
-      "origin": "naver_main"
-    },
-    {
-      "title": "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
-      "summary": "한화자산운용·JP모간 단독 인터뷰 타깃데이트펀드 내 비중 10%로 절충 AI 투자 전망 밝아…이익 전환이 관건 연금, 종목 쏠림·채권 만기 점검해야 “지난해 코스피는 지금과 매우 달랐습니다. 당시 국내사인 저희(한화",
-      "source": "매일경제",
-      "published": "2026-12-04 09:05",
-      "url": "https://n.news.naver.com/mnews/article/009/0005773248",
-      "topic": "반도체·AI",
-      "origin": "naver_main"
-    },
-    {
-      "title": "[속보]미국발 훈풍에 코스피, 1%대 강세…삼전닉스 동반 상승",
-      "summary": "코스피가 미국발 반도체 훈풍에 힘입어 상승 출발했다. 4일 서울 중구 하나은행 딜링룸 현황판에 코스피와 코스닥 지수가 표시되고 있다. (사진=연합뉴스) 4일 엠피닥터에 따르면 코스피는 전 거래일 대비 101.24포인",
-      "source": "이데일리",
-      "published": "2026-12-04 09:02",
-      "url": "https://n.news.naver.com/mnews/article/018/0006420100",
-      "topic": "반도체·AI",
-      "origin": "naver_main"
-    },
-    {
-      "title": "시총 4배 커진 유가증권시장, 초읽기 들어간 증안펀드…증시 변동성 막을 수 있나",
-      "summary": "증권시장안정펀드(증안펀드)가 18년 만에 실제 가동을 눈앞에 두면서 연일 내리막길을 걷던 한국 증시에 제동 장치가 될 수 있을지 관심이 쏠리고 있다. 증안펀드란 주식시장이 급락하거나 극심한 변동성을 보일 때 주식을",
-      "source": "이코노미스트",
-      "published": "2026-12-04 09:01",
-      "url": "https://n.news.naver.com/mnews/article/243/0000106695",
-      "topic": "코스피·코스닥 지수",
-      "origin": "naver_main"
+      "origin": "매일경제 증권"
     },
     {
       "title": "[MK시그널] 라이프스탠스 헬스 그룹 매도신호 포착, 수익률 93.1% 달성",
@@ -371,6 +380,15 @@
       "origin": "매일경제 증권"
     },
     {
+      "title": "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
+      "summary": "한화자산운용·JP모간 단독 인터뷰 타깃데이트펀드 내 비중 10%로 절충 AI 투자 전망 밝아…이익 전환이 관건 연금, 종목 쏠림·채권 만기 점검해야“지난해 코스피는 지금과 매우 달..",
+      "source": "매일경제 증권",
+      "published": "2026-12-04 18:04",
+      "url": "https://www.mk.co.kr/news/stock/12225898",
+      "topic": "반도체·AI",
+      "origin": "매일경제 증권"
+    },
+    {
       "title": "보로노이, EGFR 항암제 ‘VRN11’ 국내 1b/2상 승인",
       "summary": "보로노이가 차세대 상피세포성장인자수용체(EGFR) 표적항암제 ‘VRN11’의 국내 1b/2상 임상시험계획(IND)을 식품의약품안전처로부터 승인받았다. 보로노이는 지난 3일 공시를 ..",
       "source": "매일경제 증권",
@@ -405,27 +423,69 @@
       "url": "https://www.mk.co.kr/news/stock/12225882",
       "topic": "2차전지·자동차",
       "origin": "매일경제 증권"
-    },
-    {
-      "title": "“현대차그룹 로봇 사업 직접 반영될 종목”…삼성증권, 현대모비스 목표가 50만원 유지",
-      "summary": "삼성증권은 4일 현대모비스에 대해 투자의견 ‘매수(BUY)’와 목표주가 50만 원을 유지했다. 현대차그룹 내 로봇 사업의 성과와 기대감이 가장 직접적으로 반영될 종목이라는 평가다...",
-      "source": "매일경제 증권",
-      "published": "2026-12-04 16:17",
-      "url": "https://www.mk.co.kr/news/stock/12225836",
-      "topic": "2차전지·자동차",
-      "origin": "매일경제 증권"
-    },
-    {
-      "title": "[단독] “1년만에 136억, 100% 먹었습니다”…신한증권 ‘행운의 투자’ 뭐길래",
-      "summary": "GPU임대 네오클라우드 美람다 지난해 3월 시리즈D 투자 ‘대박’ AI보안·무인시스템 투자처 발굴신한투자증권이 미국 인공지능(AI) 인프라 기업 투자로 1년 만에 투자금의 두 배가..",
-      "source": "매일경제 증권",
-      "published": "2026-12-04 14:56",
-      "url": "https://www.mk.co.kr/news/stock/12225744",
-      "topic": "반도체·AI",
-      "origin": "매일경제 증권"
     }
   ],
   "youtube": [
+    {
+      "title": "[퀵브리핑] 에스엠, 100억원 들여 스테이씨 소속사 인수하는 이유",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "0Y4_CfTAioc",
+      "published": "2026-12-04 10:49",
+      "url": "https://www.youtube.com/shorts/0Y4_CfTAioc",
+      "thumbnail": "https://i.ytimg.com/vi/0Y4_CfTAioc/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "[전략의 해석 찬찬찬] 바닥 다지는 엔터주, 2027년 전성기 올까? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "mv6wht-3uMQ",
+      "published": "2026-12-04 10:39",
+      "url": "https://www.youtube.com/watch?v=mv6wht-3uMQ",
+      "thumbnail": "https://i.ytimg.com/vi/mv6wht-3uMQ/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "월가 \"연말까지 증시 전망 비교적 낙관적\" vs \"증시 끌어올릴 촉매제 소진\" [1204 모닝벨 🔔]",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "2eMPZC2mgCE",
+      "published": "2026-12-04 10:36",
+      "url": "https://www.youtube.com/watch?v=2eMPZC2mgCE",
+      "thumbnail": "https://i.ytimg.com/vi/2eMPZC2mgCE/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "\"7거래일 연속 상승\" 지금 투자 전략은? | 염승환 LS증권 이사 [더블 업]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "cLCgtApYbHs",
+      "published": "2026-12-04 10:31",
+      "url": "https://www.youtube.com/watch?v=cLCgtApYbHs",
+      "thumbnail": "https://i.ytimg.com/vi/cLCgtApYbHs/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "[잠금해제 언폴드] 다음주 이벤트 앞두고, 차익실현 vs 매수 전략? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "OUARj8g6pH0",
+      "published": "2026-12-04 10:28",
+      "url": "https://www.youtube.com/watch?v=OUARj8g6pH0",
+      "thumbnail": "https://i.ytimg.com/vi/OUARj8g6pH0/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[증시타임] 젠슨 황 공개 청문회, 국가안보 관련 쟁점 부각",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "i3UuJCa653w",
+      "published": "2026-12-04 10:21",
+      "url": "https://www.youtube.com/watch?v=i3UuJCa653w",
+      "thumbnail": "https://i.ytimg.com/vi/i3UuJCa653w/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
     {
       "title": "2026년 12월 4일 (금) 머니쇼 다시보기",
       "channel": "SBS Biz",
@@ -435,6 +495,26 @@
       "url": "https://www.youtube.com/watch?v=1RIn_8ItBUQ",
       "thumbnail": "https://i.ytimg.com/vi/1RIn_8ItBUQ/hqdefault.jpg",
       "topic": "기타 증시"
+    },
+    {
+      "title": "[퀵브리핑] 젠슨 황, 미 상원서 엔비디아 칩 중국 밀반입 첫 공개 인정",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "CoKRF7tzT6Y",
+      "published": "2026-12-04 10:16",
+      "url": "https://www.youtube.com/shorts/CoKRF7tzT6Y",
+      "thumbnail": "https://i.ytimg.com/vi/CoKRF7tzT6Y/hqdefault.jpg",
+      "topic": "반도체·AI"
+    },
+    {
+      "title": "현대차...전고점 다시 볼 수 있어요?ㅣ이재규 SK증권 차장 [더블 체크]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "04IFOTjymD8",
+      "published": "2026-12-04 10:13",
+      "url": "https://www.youtube.com/watch?v=04IFOTjymD8",
+      "thumbnail": "https://i.ytimg.com/vi/04IFOTjymD8/hqdefault.jpg",
+      "topic": "2차전지·자동차"
     },
     {
       "title": "[여의도튜브] 경계 순찰 '로봇개' 투입 추진 / 머니투데이방송",
@@ -477,16 +557,6 @@
       "topic": "코스피·코스닥 지수"
     },
     {
-      "title": "[적중! 대박 예감] 엑스게이트, 추가 상승 여력 70%! 양자 보안·원전·AI 핵심 전략주 총정리! | 머니투데이방송(증시, 증권)",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "lBumHnH0le4",
-      "published": "2026-12-04 09:15",
-      "url": "https://www.youtube.com/watch?v=lBumHnH0le4",
-      "thumbnail": "https://i.ytimg.com/vi/lBumHnH0le4/hqdefault.jpg",
-      "topic": "조선·방산·전력"
-    },
-    {
       "title": "불확실성 걷힌 증시, 다음은 연준에 달렸다…연말 랠리 이어질까? | 박병창 MP파트너스 대표 [마켓 인사이드]",
       "channel": "삼프로TV",
       "tag": "심층분석",
@@ -495,26 +565,6 @@
       "url": "https://www.youtube.com/watch?v=v_eX_yG1hu8",
       "thumbnail": "https://i.ytimg.com/vi/v_eX_yG1hu8/hqdefault.jpg",
       "topic": "환율·금리·거시"
-    },
-    {
-      "title": "[좋은정보의 개장 전 기선제압] 11/6 엑스게이트 상승률 100%! \"일부 익절, 다음 목표 3만원\" / 머니투데이방송 (증시, 증권)",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "VOHIkyFmfF0",
-      "published": "2026-12-04 09:05",
-      "url": "https://www.youtube.com/watch?v=VOHIkyFmfF0",
-      "thumbnail": "https://i.ytimg.com/vi/VOHIkyFmfF0/hqdefault.jpg",
-      "topic": "코스피·코스닥 지수"
-    },
-    {
-      "title": "[여의도 투자본부 2부] 6천선 향해가는 코스피 업종 순환매 적극 활용! AI 반도체와 전력 인프라 대장주를 주목하라! | 머니투데이방송(증시, 증권)",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "5Kz2jRawh4Y",
-      "published": "2026-12-04 09:00",
-      "url": "https://www.youtube.com/watch?v=5Kz2jRawh4Y",
-      "thumbnail": "https://i.ytimg.com/vi/5Kz2jRawh4Y/hqdefault.jpg",
-      "topic": "조선·방산·전력"
     },
     {
       "title": "12월 04일 이슈인사이드🌙 #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
@@ -547,16 +597,6 @@
       "topic": "2차전지·자동차"
     },
     {
-      "title": "[여의도 투자본부 1부] 외국인 수급 폭발하는 전력설비·양자암호·로봇 핵심 추천주 총정리! MLCC 공급난 지속, 장기 공급계약 확대 | 머니투데이방송(증시, 증권)",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "DOSLUDKJzo0",
-      "published": "2026-12-04 08:45",
-      "url": "https://www.youtube.com/watch?v=DOSLUDKJzo0",
-      "thumbnail": "https://i.ytimg.com/vi/DOSLUDKJzo0/hqdefault.jpg",
-      "topic": "조선·방산·전력"
-    },
-    {
       "title": "[어제장 오늘장] 외국인·기관 쌍끌이 매수…코스피 '6일의 질주'",
       "channel": "SBS Biz",
       "tag": "경제뉴스",
@@ -577,16 +617,6 @@
       "topic": "조선·방산·전력"
     },
     {
-      "title": "[굿모닝 마켓] 美상원 공개 청문회 젠슨 황 출석…엔비디아 약세",
-      "channel": "SBS Biz",
-      "tag": "경제뉴스",
-      "video_id": "n7RrVCo75U8",
-      "published": "2026-12-04 08:39",
-      "url": "https://www.youtube.com/watch?v=n7RrVCo75U8",
-      "thumbnail": "https://i.ytimg.com/vi/n7RrVCo75U8/hqdefault.jpg",
-      "topic": "반도체·AI"
-    },
-    {
       "title": "현대차, 30년 만에 국내 신공장…\"전기차 세액공제 혜택 소비자에게\" | 크루즈에서도 K뷰티 판다 | 이주호 삼프로TV 기자 [뉴스3]",
       "channel": "삼프로TV",
       "tag": "심층분석",
@@ -595,43 +625,13 @@
       "url": "https://www.youtube.com/watch?v=27vglFfDTJM",
       "thumbnail": "https://i.ytimg.com/vi/27vglFfDTJM/hqdefault.jpg",
       "topic": "2차전지·자동차"
-    },
-    {
-      "title": "2026년 12월 4일 (금) 모닝벨 다시보기",
-      "channel": "SBS Biz",
-      "tag": "경제뉴스",
-      "video_id": "mXpvqpoVuaY",
-      "published": "2026-12-04 08:21",
-      "url": "https://www.youtube.com/watch?v=mXpvqpoVuaY",
-      "thumbnail": "https://i.ytimg.com/vi/mXpvqpoVuaY/hqdefault.jpg",
-      "topic": "기타 증시"
-    },
-    {
-      "title": "AI·양자컴 '이중 보안위협' 쇼크…가상자산 관련주 '불똥' #보안주강세 #반도체전망 #마이크론",
-      "channel": "한국경제TV",
-      "tag": "시황·속보",
-      "video_id": "6aUfEV-D7yM",
-      "published": "2026-12-04 08:01",
-      "url": "https://www.youtube.com/watch?v=6aUfEV-D7yM",
-      "thumbnail": "https://i.ytimg.com/vi/6aUfEV-D7yM/hqdefault.jpg",
-      "topic": "반도체·AI"
-    },
-    {
-      "title": "코스피, 7거래일 연속 상승…美 고용지표·FOMC 추가 긴축 경로에 주목 #메모리관련주 #삼전닉스주가전망 #반도체주",
-      "channel": "한국경제TV",
-      "tag": "시황·속보",
-      "video_id": "JkzXDfk0MaA",
-      "published": "2026-12-04 08:00",
-      "url": "https://www.youtube.com/watch?v=JkzXDfk0MaA",
-      "thumbnail": "https://i.ytimg.com/vi/JkzXDfk0MaA/hqdefault.jpg",
-      "topic": "반도체·AI"
     }
   ],
   "comic": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04 10:21",
-    "title": "[반도체·AI] 외국인 ‘사자’에 상승폭 키우는 코스피…SK하닉, 시총 100…",
-    "subtitle": "오늘의 단일 주제 · 반도체·AI · 코스피 5,660.10 (+2.57%) · 코스닥 753.64 (-0.33%) · 원/달러 1,315.9원 · 기술 조건 5/5 충족 253종목",
+    "generated_at": "2026-12-04 10:57",
+    "title": "[반도체·AI] \"반도체 던지고 인버스 샀는데\"…개미 '역베팅' 비명, 외국인…",
+    "subtitle": "오늘의 단일 주제 · 반도체·AI · 코스피 5,671.82 (+2.78%) · 코스닥 757.15 (+0.13%) · 원/달러 1,317.0원 · 기술 조건 5/5 충족 253종목",
     "topic": "반도체·AI",
     "panel_count": 6,
     "sheet_image": null,

@@ -25,7 +25,16 @@ try {
   }
   if (-not $Message) {
     $today = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $Message = "deploy(todaykospi): update market snapshot ($today)"
+    $runTag = ""
+    foreach ($rp in @((Join-Path $Root "data\current_release.json"), (Join-Path $Root "data\latest\release.json"))) {
+      if (Test-Path $rp) {
+        try {
+          $rid = [int](Get-Content $rp -Raw -Encoding UTF8 | ConvertFrom-Json).run_id
+          if ($rid -gt 0) { $runTag = " [run_id=$rid]"; break }
+        } catch {}
+      }
+    }
+    $Message = "deploy(todaykospi): update market snapshot ($today)$runTag"
   }
   git commit -m $Message
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

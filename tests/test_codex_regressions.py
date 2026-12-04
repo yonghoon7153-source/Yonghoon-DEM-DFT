@@ -296,13 +296,26 @@ def test_p0_6_review_requires_matching_hashes_and_rejects_hashless_or_mismatched
     b2 = C.load_briefing("2026-12-03")
     assert b2 is not None and b2["codex_review"] is None
 
-    # 3) Matching nested source_md5 + revision 4 + valid ready_for_codex SHA-256 -> ACCEPTED
+    # 3) Matching nested source_md5 + revision 4 + valid ready_for_codex SHA-256 + matching date -> ACCEPTED
     (d / "codex_review_2026-12-03.json").write_text(
-        json.dumps({"reviewed_revision": 4, "verdict": "PASS", "source_md5": {"comic": s_md5, "briefing": b_md5}}),
+        json.dumps({"date": "2026-12-03", "reviewed_revision": 4, "verdict": "PASS", "source_md5": {"comic": s_md5, "briefing": b_md5}}),
         encoding="utf-8",
     )
     b3 = C.load_briefing("2026-12-03")
     assert b3 is not None and b3["codex_review"] is not None and b3["codex_review"]["verdict"] == "PASS"
+
+    # 3b) P2: Mismatched codex_review.date even when hashes + revision + ready_for_codex ALL match -> MUST be rejected!
+    (d / "codex_review_2026-12-03.json").write_text(
+        json.dumps({"date": "2026-12-02", "reviewed_revision": 4, "verdict": "PASS", "source_md5": {"comic": s_md5, "briefing": b_md5}}),
+        encoding="utf-8",
+    )
+    b3_bad_date = C.load_briefing("2026-12-03")
+    assert b3_bad_date is not None and b3_bad_date["codex_review"] is None
+    # Restore valid date before testing stale/missing ready_for_codex
+    (d / "codex_review_2026-12-03.json").write_text(
+        json.dumps({"date": "2026-12-03", "reviewed_revision": 4, "verdict": "PASS", "source_md5": {"comic": s_md5, "briefing": b_md5}}),
+        encoding="utf-8",
+    )
 
     # 4) Stale ready_for_codex SHA-256 even when codex_review matches disk -> MUST be rejected
     (d / "ready_for_codex.json").write_text(
@@ -601,3 +614,326 @@ def test_p2_breadth_bar_title_synced_on_live_update():
     assert 'barWrap.removeAttribute("title")' in js_src
     assert 'barWrap.title = "상승 " + fmtInt(upN)' in js_src
     assert "{% if raw_tot <= 0 %} hidden{% else %} title=" in html_src
+
+
+def test_p0_empty_rankings_committed_as_authoritative_zero_rows(tmp_path, monkeypatch):
+    """P0: 신규 릴리스의 TOP30(또는 양 탭 모두)이 0건일 때 웹·DB·활성 조회·5거래일 이력 모두 과거 종목 없이 빈 목록을 반환."""
+    tdb = tmp_path / "empty_rank.db"
+    db.init_db(tdb)
+    latest = tmp_path / "latest"
+
+    old_top = [{"code": "005930", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
+    new_100 = [{"code": "000660", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 200000, "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체"}]
+
+    # Populate 6 consecutive trading dates in daily_ohlcv so 5-trading-day history resolves 2026-11-27 for 2026-12-04
+    cal_dates = ("2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04")
+    with db.get_conn(tdb) as conn:
+        for d in cal_dates:
+            conn.execute("INSERT INTO daily_ohlcv VALUES ('005930', ?, 1, 1, 1, 1, 1)", (d,))
+
+    def _stage(name: str, code: str, tabs: dict, as_of: str = "2026-11-27"):
+        st = tmp_path / "releases" / name
+        st.mkdir(parents=True, exist_ok=True)
+        (st / "details").mkdir(exist_ok=True)
+        bkt = analyzer.detail_bucket(code)
+        for i in range(64):
+            bkey = f"{i:02d}"
+            (st / "details" / f"{bkey}.json").write_text(
+                json.dumps({code: {"code": code}} if bkey == bkt else {}),
+                encoding="utf-8",
+            )
+        snap = {"meta": {"analyzed_count": 1, "as_of_date": as_of}, "tabs": tabs}
+        (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "briefing.json").write_text(json.dumps({"date": as_of, "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        return st, snap
+
+    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "LATEST_DIR", latest)
+
+    # 1) Baseline run 1 on 2026-11-27 with 005930 in both tabs
+    st1, snap1 = _stage("r1", "005930", {"top30": old_top, "top100": old_top})
+    run_daily._promote_release(st1, latest, run_id=1, as_of_date="2026-11-27", snapshot=snap1, db_path=tdb)
+    assert list(db.get_active_rankings("2026-11-27", "top30", db_path=tdb, data_dir=tmp_path).keys()) == ["005930"]
+
+    # 2) Normal publish run 2 on 2026-11-27 with EMPTY top30=[] and top100=[000660]
+    st2, snap2 = _stage("r2_empty30", "000660", {"top30": [], "top100": new_100})
+    run_daily._promote_release(st2, latest, run_id=2, as_of_date="2026-11-27", snapshot=snap2, db_path=tdb)
+    assert C.load_snapshot()["tabs"]["top30"] == []
+    assert db.get_active_rankings("2026-11-27", "top30", db_path=tdb, data_dir=tmp_path) == {}
+    assert list(db.get_active_rankings("2026-11-27", "top100", db_path=tdb, data_dir=tmp_path).keys()) == ["000660"]
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM daily_rankings WHERE as_of_date='2026-11-27' AND tab='top30'").fetchone()[0] == 0
+        assert [r["code"] for r in conn.execute("SELECT code FROM daily_rankings WHERE as_of_date='2026-11-27' AND tab='top100'").fetchall()] == ["000660"]
+
+    # 5-trading-day history lookup from 2026-12-04 MUST return exact date '2026-11-27' with EMPTY dict {} (NOT stale 005930!)
+    prev_d, prev_map, back = db.get_previous_rankings("2026-12-04", "top30", target_trading_days=5, db_path=tdb, data_dir=tmp_path)
+    assert prev_d == "2026-11-27" and prev_map == {} and back == 5
+
+    # 3) Normal publish run 3 with BOTH tabs empty [] + simulated crash before commit -> reconcile MUST clear both tabs!
+    st3, snap3 = _stage("r3_both_empty", "000660", {"top30": [], "top100": []})
+    orig_commit = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash")))
+    with pytest.raises(RuntimeError):
+        run_daily._promote_release(st3, latest, run_id=3, as_of_date="2026-11-27", snapshot=snap3, db_path=tdb)
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+
+    db.reconcile_runtime_state(db_path=tdb, data_dir=tmp_path, latest_dir=latest, hold_lock=True)
+    assert db.get_active_rankings("2026-11-27", "top30", db_path=tdb, data_dir=tmp_path) == {}
+    assert db.get_active_rankings("2026-11-27", "top100", db_path=tdb, data_dir=tmp_path) == {}
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM daily_rankings WHERE as_of_date='2026-11-27'").fetchone()[0] == 0
+
+
+def test_p0_mirror_recovery_between_renames_and_before_pointer_flip(tmp_path, monkeypatch):
+    """P0: 두 rename 사이 종료(latest 부재) 및 포인터 직전 종료(latest=신세대, 포인터=구세대) 후 재시작 시 미러·만화 입력 모두 활성 판본으로 복구."""
+    from krx_desk import comic_pipeline as CP
+
+    tdb = tmp_path / "mirror.db"
+    db.init_db(tdb)
+    latest = tmp_path / "latest"
+
+    def _stage(name: str, run_id: int, market_line: str):
+        st = tmp_path / "releases" / name
+        st.mkdir(parents=True, exist_ok=True)
+        (st / "details").mkdir(exist_ok=True)
+        code = "005930"
+        bkt = analyzer.detail_bucket(code)
+        for i in range(64):
+            (st / "details" / f"{i:02d}.json").write_text(
+                json.dumps({code: {"code": code}} if f"{i:02d}" == bkt else {}),
+                encoding="utf-8",
+            )
+        top = [{"code": code, "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
+        snap = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
+        (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "briefing.json").write_text(
+            json.dumps({"date": "2026-12-04", "market_line": market_line, "hot_topics": [], "news": [], "youtube": []}),
+            encoding="utf-8",
+        )
+        return st, snap
+
+    # Promote run 23 baseline
+    st23, snap23 = _stage("run_23", 23, "RUN_23_BRIEFING")
+    run_daily._promote_release(st23, latest, run_id=23, as_of_date="2026-12-04", snapshot=snap23, db_path=tdb)
+
+    # Crash Case A: killed between 1st & 2nd rename -> latest/ is completely gone, only backup dir exists
+    shutil.move(str(latest), str(tmp_path / ".latest_backup_24"))
+    assert not latest.exists()
+    # Even BEFORE mirror repair, comic_pipeline follows active pointer -> RUN_23_BRIEFING!
+    assert CP.load_active_briefing(data_dir=tmp_path, latest_dir=latest)["market_line"] == "RUN_23_BRIEFING"
+    # Restart reconcile repairs latest/ AND cleans orphan backup dir
+    res_a = db.reconcile_runtime_state(db_path=tdb, data_dir=tmp_path, latest_dir=latest, hold_lock=True)
+    assert res_a["mirror_repaired"] is True
+    assert (latest / "release.json").exists()
+    assert json.loads((latest / "release.json").read_text(encoding="utf-8"))["run_id"] == 23
+    assert json.loads((latest / "briefing.json").read_text(encoding="utf-8"))["market_line"] == "RUN_23_BRIEFING"
+
+    # Crash Case B: killed AFTER mirror swap to run 24, BEFORE current_release.json flipped (pointer still 23, latest=24)
+    st24, _ = _stage("run_24", 24, "RUN_24_UNCOMMITTED")
+    (st24 / "release.json").write_text(json.dumps({"run_id": 24, "as_of_date": "2026-12-04"}), encoding="utf-8")
+    (st24 / "current.json").write_text(json.dumps({"run_id": 24, "release_dir": "run_24"}), encoding="utf-8")
+    shutil.rmtree(latest)
+    shutil.copytree(st24, latest)
+    assert json.loads((latest / "release.json").read_text(encoding="utf-8"))["run_id"] == 24
+    # Active briefing reader STILL sees RUN_23_BRIEFING, and restart reconcile rolls latest/ back to run 23!
+    assert CP.load_active_briefing(data_dir=tmp_path, latest_dir=latest)["market_line"] == "RUN_23_BRIEFING"
+    res_b = db.reconcile_runtime_state(db_path=tdb, data_dir=tmp_path, latest_dir=latest, hold_lock=True)
+    assert res_b["mirror_repaired"] is True
+    assert json.loads((latest / "release.json").read_text(encoding="utf-8"))["run_id"] == 23
+    assert json.loads((latest / "briefing.json").read_text(encoding="utf-8"))["market_line"] == "RUN_23_BRIEFING"
+
+
+def test_p1_watcher_reservation_lock_unrelated_head_and_31min_delay(tmp_path):
+    """P1: 워처 상태 저장 실패 시 push 0회, 무관한 HEAD 오인 차단, 31분 지연 시 동일 요청 재발행 0회."""
+    if os.name != "nt":
+        pytest.skip("Windows PowerShell watcher test")
+
+    repo = tmp_path / "repo_edge"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "data" / "latest").mkdir(parents=True)
+    shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
+
+    def _git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+    _git("init", "-b", "todaykospi")
+    _git("config", "user.email", "test@local")
+    _git("config", "user.name", "Test")
+    (repo / "seed.txt").write_text("base\n", encoding="utf-8")
+    _git("add", "-A")
+    _git("commit", "-m", "base")
+    c_base = _git("rev-parse", "HEAD")
+
+    push_log = repo / "push_count.txt"
+    (repo / "scripts" / "run_daily.ps1").write_text("param([switch]$Fast)\nexit 0\n", encoding="utf-8")
+    (repo / "scripts" / "publish_todaykospi.ps1").write_text(
+        "param([string]$Message='')\n$root = Split-Path -Parent $PSScriptRoot\nAdd-Content (Join-Path $root 'push_count.txt') 'push'\nexit 0\n",
+        encoding="utf-8",
+    )
+    (repo / "data" / "current_release.json").write_text(json.dumps({"run_id": 23}), encoding="utf-8")
+
+    mock_state = {"signal": {"enabled": True, "requested_at": 1796400200}, "release": {"run_id": 22}}
+
+    class _Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+
+        def do_GET(self):
+            payload = mock_state["signal"] if self.path.startswith("/api/refresh-signal") else mock_state["release"]
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.TCPServer(("127.0.0.1", 0), _Handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    mutex_name = f"Local\\KRXWatcherEdge_{uuid.uuid4().hex}"
+
+    def _run_once():
+        return subprocess.run(
+            [
+                "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", str(repo / "scripts" / "watch_refresh_sensor.ps1"),
+                "-SignalUrl", f"http://127.0.0.1:{port}/api/refresh-signal",
+                "-ReleaseUrl", f"http://127.0.0.1:{port}/api/release.json",
+                "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
+                "-MaxMismatchChecks", "3", "-MutexName", mutex_name, "-AllowOffHours", "-Once",
+            ],
+            capture_output=True, text=True, timeout=20, check=False,
+        )
+
+    state_file = repo / "data" / "sensor_state.json"
+    try:
+        # Case 1: Lock sensor_state.json as a directory so atomic Move-Item fails -> MUST abort BEFORE publisher (0 pushes)!
+        state_file.mkdir(parents=True)
+        r_lock = _run_once()
+        assert r_lock.returncode != 0
+        assert not push_log.exists(), "Publisher was called despite state reservation save failure!"
+        state_file.rmdir()
+
+        # Case 2: Crash during 'pushing' BEFORE deploy commit + unrelated commit advances HEAD -> MUST NOT attribute unrelated commit!
+        (repo / "unrelated.txt").write_text("docs only\n", encoding="utf-8")
+        _git("add", "unrelated.txt")
+        _git("commit", "-m", "unrelated docs change")
+        c_unrelated = _git("rev-parse", "HEAD")
+        now_ep = int(time.time())
+        state_file.write_text(
+            json.dumps({
+                "last_handled_req": 0,
+                "last_pushed_req": 1796400200,
+                "last_pushed_run_id": 23,
+                "last_pushed_commit": "",
+                "last_publish_epoch": now_ep - 60,
+                "pending_req": 1796400200,
+                "pending_run_id": 23,
+                "pending_base_commit": c_base,
+                "pending_commit": "",
+                "pending_status": "pushing",
+                "pending_started_epoch": now_ep - 60,
+                "pending_mismatch_checks": 0,
+                "budget_month": time.strftime("%Y-%m"),
+                "month_publishes": 1,
+                "budget_day": time.strftime("%Y-%m-%d"),
+                "day_publishes": 1,
+            }),
+            encoding="utf-8",
+        )
+        mock_state["release"] = {"run_id": 24, "commit": c_unrelated}
+        r_unrel = _run_once()
+        assert r_unrel.returncode == 0
+        st_unrel = json.loads(state_file.read_text(encoding="utf-8-sig"))
+        assert st_unrel["last_handled_req"] == 0, "Unrelated HEAD commit was falsely treated as completed!"
+        assert st_unrel["pending_commit"] == ""
+        assert not push_log.exists()
+
+        # Case 3: 31-minute delayed rollout for the SAME request -> MUST NOT trigger a 2nd push; only checks remote release!
+        mock_state["release"] = {"run_id": 22}
+        state_file.write_text(
+            json.dumps({
+                "last_handled_req": 0,
+                "last_pushed_req": 1796400200,
+                "last_pushed_run_id": 23,
+                "last_pushed_commit": c_base,
+                "last_publish_epoch": now_ep - 31 * 60,
+                "pending_req": 1796400200,
+                "pending_run_id": 23,
+                "pending_base_commit": c_base,
+                "pending_commit": c_base,
+                "pending_status": "verifying",
+                "pending_started_epoch": now_ep - 31 * 60,
+                "pending_mismatch_checks": 0,
+                "budget_month": time.strftime("%Y-%m"),
+                "month_publishes": 1,
+                "budget_day": time.strftime("%Y-%m-%d"),
+                "day_publishes": 1,
+            }),
+            encoding="utf-8",
+        )
+        # First poll hits 31m timeout -> clears pending loop guard, falls through to signal check -> 0 pushes!
+        assert _run_once().returncode == 0
+        # Second poll while remote is STILL 22 -> STILL 0 pushes!
+        assert _run_once().returncode == 0
+        assert not push_log.exists(), "Duplicate push triggered for same request after 31m delay!"
+        # Third poll when remote finally reaches 23 -> marks last_handled_req=1796400200 with 0 pushes!
+        mock_state["release"] = {"run_id": 23}
+        assert _run_once().returncode == 0
+        st_done = json.loads(state_file.read_text(encoding="utf-8-sig"))
+        assert st_done["last_handled_req"] == 1796400200
+        assert not push_log.exists()
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_p1_local_flask_faq_idempotency_and_201_sql_lookup(tmp_path, monkeypatch):
+    """P1: 로컬 Flask FAQ 동일 request_id 재시도 중복 0건 + 201건(미해결 200 + 최신 해결 1) 단건 200·총수 201 확인."""
+    tdb = tmp_path / "faq_local.db"
+    db.init_db(tdb)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb)
+
+    client = web_app.app.test_client()
+    hdrs = {"Origin": "http://localhost"}
+
+    # 1) Same request_id sequential retry on note -> 201 then 200 idempotent, ONLY 1 row stored!
+    r1 = client.post("/api/faq", json={"kind": "question", "body": "로컬 멱등 원글", "request_id": "local_note_req_1"}, headers=hdrs)
+    r2 = client.post("/api/faq", json={"kind": "question", "body": "로컬 멱등 원글", "request_id": "local_note_req_1"}, headers=hdrs)
+    assert r1.status_code == 201 and r2.status_code == 200
+    assert r2.get_json()["idempotent"] is True
+    nid = r1.get_json()["note"]["id"]
+    assert r2.get_json()["note"]["id"] == nid
+
+    # Same request_id sequential retry on reply -> 201 then 200 idempotent, ONLY 1 reply stored!
+    rr1 = client.post("/api/faq", json={"action": "reply", "note_id": nid, "body": "로컬 멱등 답글", "request_id": "local_rep_req_1"}, headers=hdrs)
+    rr2 = client.post("/api/faq", json={"action": "reply", "note_id": nid, "body": "로컬 멱등 답글", "request_id": "local_rep_req_1"}, headers=hdrs)
+    assert rr1.status_code == 201 and rr2.status_code == 200
+    assert rr2.get_json()["idempotent"] is True
+    assert len(client.get(f"/api/faq?id={nid}").get_json()["note"]["replies"]) == 1
+
+    # 2) Seed 199 more open notes (=200 open) + 1 newest resolved note (=201 total)
+    for i in range(199):
+        db.create_faq_note("question", "home", "u", f"open {i}", db_path=tdb)
+    n201 = db.create_faq_note("idea", "home", "u", "201번째 최신 해결 글", db_path=tdb)
+    n201_id = n201["id"]
+    r_patch = client.patch("/api/faq", json={"id": n201_id, "resolved": True}, headers=hdrs)
+    assert r_patch.status_code == 200
+
+    # List, meta, AND single-item lookup for #201 MUST all succeed with total_count=201!
+    g_list = client.get("/api/faq").get_json()
+    assert g_list["total_count"] == 201
+    assert g_list["open_count"] == 200
+    assert g_list["resolved_count"] == 1
+    assert any(x["id"] == n201_id for x in g_list["items"])
+
+    g_meta = client.get("/api/faq?meta=1").get_json()
+    assert g_meta["total_count"] == 201 and g_meta["open_count"] == 200 and g_meta["resolved_count"] == 1
+
+    g_single = client.get(f"/api/faq?id={n201_id}")
+    assert g_single.status_code == 200
+    assert g_single.get_json()["note"]["id"] == n201_id

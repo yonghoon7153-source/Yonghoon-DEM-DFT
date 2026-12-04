@@ -317,10 +317,15 @@ def api_faq():
         return jsonify({"enabled": False, "items": []})
 
     if request.method == "GET":
-        items = _db.list_faq_notes(db_path=DB_PATH)
         single_id = (request.args.get("id") or "").strip()
         if single_id:
-            hit = next((n for n in items if str(n.get("id")) == single_id), None)
+            try:
+                nid_int = int(single_id)
+            except ValueError:
+                return jsonify({"error": "bad-request"}), 400
+            if nid_int <= 0:
+                return jsonify({"error": "bad-request"}), 400
+            hit = _db.get_faq_note(nid_int, db_path=DB_PATH)
             if not hit:
                 return jsonify({"error": "not-found"}), 404
             resp = jsonify({
@@ -331,18 +336,9 @@ def api_faq():
             })
             resp.headers["Cache-Control"] = "no-store"
             return resp
-        open_all = [n for n in items if not n.get("resolved_at")]
-        done_all = [n for n in items if n.get("resolved_at")]
         if request.args.get("meta") == "1":
-            latest = max((int(n.get("updated_at") or n.get("created_at") or 0) for n in items), default=0)
-            resp = jsonify({
-                "enabled": True,
-                "open_count": len(open_all),
-                "resolved_count": len(done_all),
-                "total_count": len(items),
-                "counts_exact": True,
-                "latest_updated_at": latest,
-            })
+            meta = _db.get_faq_meta(db_path=DB_PATH)
+            resp = jsonify({"enabled": True, **meta})
         else:
             status_param = (request.args.get("status") or "all").strip().lower()
             try:
@@ -353,50 +349,13 @@ def api_faq():
                 cursor = max(0, int(request.args.get("cursor") or 0))
             except ValueError:
                 cursor = 0
-            if status_param in ("open", "resolved"):
-                pool = open_all if status_param == "open" else done_all
-                page = pool[cursor : cursor + limit]
-                next_cur = str(cursor + limit) if (cursor + limit) < len(pool) else None
-                resp = jsonify({
-                    "enabled": True,
-                    "admin": _is_faq_admin(),
-                    "admin_configured": True,
-                    "status": status_param,
-                    "total_count": len(items),
-                    "displayed_count": len(page),
-                    "open_count": len(open_all),
-                    "resolved_count": len(done_all),
-                    "counts_exact": True,
-                    "has_more": next_cur is not None,
-                    "next_cursor": next_cur,
-                    "items": page,
-                })
-            else:
-                open_page = open_all[:limit]
-                done_page = done_all[:limit]
-                open_next = str(limit) if len(open_all) > limit else None
-                done_next = str(limit) if len(done_all) > limit else None
-                combined = open_page + done_page
-                resp = jsonify({
-                    "enabled": True,
-                    "admin": _is_faq_admin(),
-                    "admin_configured": True,
-                    "status": "all",
-                    "total_count": len(items),
-                    "displayed_count": len(combined),
-                    "open_count": len(open_all),
-                    "resolved_count": len(done_all),
-                    "counts_exact": True,
-                    "has_more": bool(open_next or done_next),
-                    "open_has_more": open_next is not None,
-                    "open_next_cursor": open_next,
-                    "resolved_has_more": done_next is not None,
-                    "resolved_next_cursor": done_next,
-                    "next_cursor": open_next or done_next,
-                    "open_items": open_page,
-                    "resolved_items": done_page,
-                    "items": combined,
-                })
+            page = _db.query_faq_page(status=status_param, limit=limit, cursor=cursor, db_path=DB_PATH)
+            resp = jsonify({
+                "enabled": True,
+                "admin": _is_faq_admin(),
+                "admin_configured": True,
+                **page,
+            })
         resp.headers["Cache-Control"] = "no-store"
         return resp
 
@@ -419,6 +378,10 @@ def api_faq():
         if not body:
             return jsonify({"error": "empty"}), 400
 
+        raw_req_id = str(payload.get("request_id") or request.headers.get("X-Request-Id") or "").strip()
+        req_id = raw_req_id if re.match(r"^[0-9a-zA-Z_-]{6,64}$", raw_req_id) else ""
+        caller_id = (request.remote_addr or "local").strip()
+
         admin_mode = _is_faq_admin()
         final_author = author or ("운영자" if admin_mode else "")
         if payload.get("action") == "reply":
@@ -426,19 +389,44 @@ def api_faq():
                 note_id = int(payload.get("note_id") or 0)
             except (TypeError, ValueError):
                 return jsonify({"error": "bad-request"}), 400
-            rep = _db.add_faq_reply(note_id, final_author, body, is_admin=admin_mode, db_path=DB_PATH)
+            rep_req_key = f"{caller_id}:reply:{note_id}:{req_id}" if req_id else None
+            rep, is_dup = _db.add_faq_reply(
+                note_id,
+                final_author,
+                body,
+                is_admin=admin_mode,
+                db_path=DB_PATH,
+                request_key=rep_req_key,
+                return_duplicate=True,
+            )
             if not rep:
                 return jsonify({"error": "not-found"}), 404
-            resp = jsonify({"ok": True, "reply": rep})
+            out_body = {"ok": True, "reply": rep}
+            if is_dup:
+                out_body["idempotent"] = True
+            resp = jsonify(out_body)
             resp.headers["Cache-Control"] = "no-store"
-            return resp, 201
+            return resp, (200 if is_dup else 201)
 
         kind = payload.get("kind") if payload.get("kind") in _FAQ_KINDS else "question"
         screen = payload.get("screen") if payload.get("screen") in _FAQ_SCREENS else ""
-        note = _db.create_faq_note(kind, screen, final_author, body, is_admin=admin_mode, db_path=DB_PATH)
-        resp = jsonify({"ok": True, "note": note})
+        note_req_key = f"{caller_id}:note:{req_id}" if req_id else None
+        note, is_dup = _db.create_faq_note(
+            kind,
+            screen,
+            final_author,
+            body,
+            is_admin=admin_mode,
+            db_path=DB_PATH,
+            request_key=note_req_key,
+            return_duplicate=True,
+        )
+        out_body = {"ok": True, "note": note}
+        if is_dup:
+            out_body["idempotent"] = True
+        resp = jsonify(out_body)
         resp.headers["Cache-Control"] = "no-store"
-        return resp, 201
+        return resp, (200 if is_dup else 201)
 
     if not _is_faq_admin():
         return jsonify({"error": "forbidden"}), 403
@@ -647,11 +635,11 @@ def not_found(_e):
 def main() -> None:
     try:
         from krx_desk import db as _db
-        from krx_desk.config import DATA_DIR as _DATA_DIR
+        from krx_desk.config import DATA_DIR as _DATA_DIR, LATEST_DIR as _LATEST_DIR
         _db.init_db(DB_PATH)
-        _db.reconcile_active_release(db_path=DB_PATH, data_dir=_DATA_DIR)
+        _db.reconcile_runtime_state(db_path=DB_PATH, data_dir=_DATA_DIR, latest_dir=_LATEST_DIR, hold_lock=True)
     except Exception as exc:
-        logger.warning("시작 시 릴리즈 정합성 보정 건너뜀: %s", exc)
+        logger.warning("시작 시 릴리즈·미러 정합성 보정 건너뜀: %s", exc)
     _start_scheduler()
     logger.info("국장 반등 데스크 서버 시작 → http://%s:%d", HOST, PORT)
     app.run(host=HOST, port=PORT, debug=False, threaded=True)
