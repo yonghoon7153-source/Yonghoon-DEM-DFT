@@ -554,6 +554,116 @@ def assign_voxel_se_grain_ids_invariant(ix, iy, iz, gids, shape):
     return out
 
 
+def _fill_missing_se_voxel_grain_ids_bspline_invariant(
+    vox,
+    vox_se_gid,
+    se_arr,
+    g_se,
+    nx_i,
+    ny_i,
+    nz_bed,
+    dx,
+    ppc_a,
+    z_origin,
+):
+    """Deterministic, permutation-invariant B-spline N_2 grain-ID fill for SE surface overhang voxels (W1C-01).
+
+    Resolves coarse SE voxels where B-spline N_2 sub-cell splatting produces occ_se >= occ_threshold
+    while zero SE material-point centers fall strictly inside the coarse floor bin (leaving vox_se_gid == -1).
+    Leaves all voxels that already have cnt_se > 0 untouched. Uses exact separable 3D quadratic B-spline N_2
+    sub-cell weights matching _deposit_bspline2_sub_occ, summed per grain via math.fsum(sorted(...)) for
+    bitwise permutation invariance, with deterministic tie-breaking by smallest grain ID.
+    """
+    miss_x, miss_y, miss_z = np.nonzero((vox == SID_SE) & (vox_se_gid < 0))
+    if len(miss_x) == 0 or len(se_arr) == 0:
+        return 0
+    h_sub = float(dx) / float(ppc_a)
+    nx_s = int(nx_i) * int(ppc_a)
+    ny_s = int(ny_i) * int(ppc_a)
+    nz_s = int(nz_bed) * int(ppc_a)
+    lx_box = float(nx_i) * float(dx)
+    ly_box = float(ny_i) * float(dx)
+    sx_p = se_arr[:, 0]
+    sy_p = se_arr[:, 1]
+    sz_p = se_arr[:, 2]
+    rad_cut = 2.5 * float(dx)
+    filled = 0
+
+    for vx_i, vy_i, vz_i in zip(miss_x.tolist(), miss_y.tolist(), miss_z.tolist()):
+        cx = (float(vx_i) + 0.5) * float(dx)
+        cy = (float(vy_i) + 0.5) * float(dx)
+        cz = float(z_origin) + (float(vz_i) + 0.5) * float(dx)
+        ddx = ((sx_p - cx + 0.5 * lx_box) % lx_box) - 0.5 * lx_box
+        ddy = ((sy_p - cy + 0.5 * ly_box) % ly_box) - 0.5 * ly_box
+        ddz = sz_p - cz
+        near_idx = np.nonzero((np.abs(ddx) <= rad_cut) & (np.abs(ddy) <= rad_cut) & (np.abs(ddz) <= rad_cut))[0]
+
+        tx = set(range(vx_i * int(ppc_a), (vx_i + 1) * int(ppc_a)))
+        ty = set(range(vy_i * int(ppc_a), (vy_i + 1) * int(ppc_a)))
+        tz = set(range(vz_i * int(ppc_a), (vz_i + 1) * int(ppc_a)))
+
+        weights_by_gid = {}
+        for idx in near_idx.tolist():
+            gid_k = int(g_se[idx])
+            if gid_k < 0:
+                continue
+            ux = float(sx_p[idx]) / h_sub - 0.5
+            uy = float(sy_p[idx]) / h_sub - 0.5
+            uz = (float(sz_p[idx]) - float(z_origin)) / h_sub - 0.5
+            bx = int(math.floor(ux - 0.5))
+            by = int(math.floor(uy - 0.5))
+            bz = int(math.floor(uz - 0.5))
+            fx = ux - float(bx)
+            fy = uy - float(by)
+            fz = uz - float(bz)
+            wx = (0.5 * (1.5 - fx) ** 2, 0.75 - (fx - 1.0) ** 2, 0.5 * (fx - 0.5) ** 2)
+            wy = (0.5 * (1.5 - fy) ** 2, 0.75 - (fy - 1.0) ** 2, 0.5 * (fy - 0.5) ** 2)
+            wz = (0.5 * (1.5 - fz) ** 2, 0.75 - (fz - 1.0) ** 2, 0.5 * (fz - 0.5) ** 2)
+            sx_w = 0.0
+            for di in range(3):
+                if ((bx + di) % nx_s) in tx:
+                    sx_w += wx[di]
+            if sx_w <= 0.0:
+                continue
+            sy_w = 0.0
+            for dj in range(3):
+                if ((by + dj) % ny_s) in ty:
+                    sy_w += wy[dj]
+            if sy_w <= 0.0:
+                continue
+            sz_w = 0.0
+            for dk in range(3):
+                kk = bz + dk
+                if 0 <= kk < nz_s and kk in tz:
+                    sz_w += wz[dk]
+            if sz_w <= 0.0:
+                continue
+            w_val = sx_w * sy_w * sz_w
+            if w_val > 0.0:
+                weights_by_gid.setdefault(gid_k, []).append(w_val)
+
+        if weights_by_gid:
+            totals = [(gid_k, math.fsum(sorted(w_list))) for gid_k, w_list in weights_by_gid.items()]
+            max_w = max(w for _, w in totals)
+            tol_w = 1e-12 * max(max_w, 1e-30)
+            best_gid = min(gid_k for gid_k, w in totals if (max_w - w) <= tol_w)
+            vox_se_gid[vx_i, vy_i, vz_i] = np.int64(best_gid)
+            filled += 1
+        else:
+            # Nearest valid SE point fallback (periodic x/y MIC, bounded z), tie-broken by smallest gid
+            cand = near_idx if len(near_idx) > 0 else np.arange(len(se_arr), dtype=np.int64)
+            ok_g = g_se[cand] >= 0
+            if np.any(ok_g):
+                c_ok = cand[ok_g]
+                d2 = ddx[c_ok] ** 2 + ddy[c_ok] ** 2 + ddz[c_ok] ** 2
+                min_d2 = float(np.min(d2))
+                tol_d2 = 1e-12 * max(min_d2, 1e-30)
+                best_gid = int(np.min(g_se[c_ok][d2 <= min_d2 + tol_d2]))
+                vox_se_gid[vx_i, vy_i, vz_i] = np.int64(best_gid)
+                filled += 1
+    return filled
+
+
 def _solve_tau2_fv_numpy(se_c, grain_ids=None, r_gb=0.0, rtol=1e-6, maxiter=5000, flux_tol=0.02):
     """Pure-NumPy matrix-free 3D FV Laplace Jacobi-CG solver with strict convergence & flux gate (R1-03).
 
@@ -1037,8 +1147,13 @@ def compute_voxel_metrics_and_tau2(
     is_se = is_solid & (~is_am) & (occ_se > 0.0)
     vox[is_se] = SID_SE
     vox[is_am] = SID_AM_P
+    n_se_vox_gid_bspline_filled = 0
     if vox_se_gid is not None:
         vox_se_gid[vox != SID_SE] = -1
+        if len(se_arr) > 0 and g_se is not None:
+            n_se_vox_gid_bspline_filled = _fill_missing_se_voxel_grain_ids_bspline_invariant(
+                vox, vox_se_gid, se_arr, g_se, nx_i, ny_i, nz_bed, dx, ppc_a, z_origin
+            )
 
     n_tot = float(vox.size)
     phi_se_vox = float(np.sum(vox == SID_SE)) / n_tot
@@ -1106,6 +1221,7 @@ def compute_voxel_metrics_and_tau2(
         occ_threshold=thr,
         am_vox_source=am_vox_source,
         se_grain_ids_valid=se_gids_valid,
+        n_se_vox_gid_bspline_filled=int(n_se_vox_gid_bspline_filled),
         eps_voxel=round(eps_vox, 5),
         phi_se_voxel=round(phi_se_vox, 5),
         phi_am_voxel=round(phi_am_vox, 5),
@@ -1887,6 +2003,304 @@ def evaluate_grid_and_shift_sensitivity(
     )
 
 
+def evaluate_m3_quasistatic_gate(
+    res_v,
+    res_vhalf,
+    *,
+    tol_phi="0.01",
+    tol_fam="0.05",
+    tol_tau2="0.05",
+):
+    """Fail-closed Wave 1C full_mpm quasi-static speed-halving gate (Mach v vs v/2).
+
+    Enforces full R1A-R8 per-arm QC (KE_AM/W_ext < 0.01, KE_SE/W_ext < 0.01, se_grain_ids_valid=True,
+    percolating & converged FV, ds==1, clean detach & stabilization, damp_load_dev_zeta==0, exact height-witness
+    interval & grid consistency), exact identity parity (pack_sha256, seed, mu, box, cells, origin shift,
+    target_gpa, moduli, hold time <= 0.5%), speed-halving parity on both platen_mach and v_wall ([0.49, 0.51]),
+    and exact Decimal strict '<' tolerances on gated observables (phi_at_target < tol_phi,
+    f_am_top_at_target < tol_fam, |tau2_v - tau2_vhalf| / tau2_vhalf < tol_tau2).
+    Keeps a_real_over_a_am strictly diagnostic_only (contact_area_gated=False).
+    """
+    reasons = []
+    if not isinstance(res_v, dict):
+        return dict(m3_quasistatic_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_arm_v"])
+    if not isinstance(res_vhalf, dict):
+        return dict(m3_quasistatic_go=False, contact_area_gated=False, contact_area_role="diagnostic_only", fail_reasons=["missing_arm_vhalf"])
+
+    for tag, rec in (("arm_v", res_v), ("arm_vhalf", res_vhalf)):
+        if rec.get("am_model") != "full_mpm":
+            reasons.append(f"{tag}_am_model_not_full_mpm:{rec.get('am_model')!r}")
+
+    vv = _check_arm_common_qc("arm_v", res_v, reasons)
+    vvh = _check_arm_common_qc("arm_vhalf", res_vhalf, reasons)
+    _check_arm_grid_internal_consistency("arm_v", res_v, vv, reasons)
+    _check_arm_grid_internal_consistency("arm_vhalf", res_vhalf, vvh, reasons)
+    sh_v = _parse_explicit_receipt_shift_dx(res_v, "arm_v", reasons)
+    sh_vh = _parse_explicit_receipt_shift_dx(res_vhalf, "arm_vhalf", reasons)
+
+    if vv.get("am_vox_source") != "deformed_mpm_points":
+        reasons.append("arm_v_missing_deformed_am_voxelization")
+    if vvh.get("am_vox_source") != "deformed_mpm_points":
+        reasons.append("arm_vhalf_missing_deformed_am_voxelization")
+
+    if not isinstance(res_v.get("pack_sha256"), str) or not str(res_v.get("pack_sha256")).strip():
+        reasons.append("missing:arm_v.pack_sha256")
+    if not isinstance(res_vhalf.get("pack_sha256"), str) or not str(res_vhalf.get("pack_sha256")).strip():
+        reasons.append("missing:arm_vhalf.pack_sha256")
+    if res_v.get("pack_sha256") != res_vhalf.get("pack_sha256"):
+        reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.pack_sha256")
+    if not _is_strict_nonneg_int(res_v.get("seed")) or not _is_strict_nonneg_int(res_vhalf.get("seed")) or int(res_v["seed"]) != int(res_vhalf["seed"]):
+        reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.seed")
+    for k in ("box_um", "cells_per_d_se"):
+        if res_v.get(k) is None or res_v.get(k) != res_vhalf.get(k):
+            reasons.append(f"pair_identity_mismatch:arm_v_vs_arm_vhalf.{k}")
+    if sh_v is not None and sh_vh is not None and any(abs(sh_v[i] - sh_vh[i]) > 1e-6 for i in range(3)):
+        reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.grid_origin_shift_dx")
+    _check_physical_grid_match("arm_v", vv, "arm_vhalf", vvh, reasons)
+
+    for k in ("d_am_um", "d_se_um", "mu_se_se", "mu_am_se", "mu_am_am", "target_gpa", "damp_load_dev_zeta", "damp_unload_zeta"):
+        fv = _extract_finite_float(res_v, k, "arm_v", reasons)
+        fvh = _extract_finite_float(res_vhalf, k, "arm_vhalf", reasons)
+        if fv is not None and fvh is not None and abs(fv - fvh) > 1e-9:
+            reasons.append(f"pair_identity_mismatch:arm_v_vs_arm_vhalf.{k}")
+    for mk in ("e_se_gpa", "nu_se", "sigma_y_se_gpa", "e_am_gpa", "nu_am"):
+        if mk in res_v or mk in res_vhalf:
+            mv = _extract_finite_float(res_v, mk, "arm_v", reasons)
+            mvh = _extract_finite_float(res_vhalf, mk, "arm_vhalf", reasons)
+            if mv is not None and mvh is not None and abs(mv - mvh) > 1e-9:
+                reasons.append(f"pair_identity_mismatch:arm_v_vs_arm_vhalf.{mk}")
+    for dtag, drec in (("arm_v", res_v), ("arm_vhalf", res_vhalf)):
+        dz = _extract_finite_float(drec, "damp_load_dev_zeta", dtag, reasons)
+        if dz is not None and abs(dz) > 1e-12:
+            reasons.append(f"diagnostic_load_damping_not_production:{dtag}.damp_load_dev_zeta={dz}")
+
+    pm_v = _extract_finite_float(res_v, "platen_mach", "arm_v", reasons)
+    pm_vh = _extract_finite_float(res_vhalf, "platen_mach", "arm_vhalf", reasons)
+    if pm_v is not None and pm_v <= 0.0:
+        reasons.append("nonpositive:arm_v.platen_mach")
+        pm_v = None
+    if pm_vh is not None and pm_vh <= 0.0:
+        reasons.append("nonpositive:arm_vhalf.platen_mach")
+        pm_vh = None
+    if pm_v is not None and pm_vh is not None:
+        dv, dvh = _dec_num(pm_v), _dec_num(pm_vh)
+        if not (Decimal("0.49") * dv <= dvh <= Decimal("0.51") * dv):
+            reasons.append(f"vhalf_platen_mach_ratio_invalid:{float(dvh / dv):.4f}")
+
+    vw_v = _extract_finite_float(res_v, "v_wall", "arm_v", reasons)
+    vw_vh = _extract_finite_float(res_vhalf, "v_wall", "arm_vhalf", reasons)
+    if vw_v is not None and vw_v <= 0.0:
+        reasons.append("nonpositive:arm_v.v_wall")
+        vw_v = None
+    if vw_vh is not None and vw_vh <= 0.0:
+        reasons.append("nonpositive:arm_vhalf.v_wall")
+        vw_vh = None
+    if vw_v is not None and vw_vh is not None:
+        dv, dvh = _dec_num(vw_v), _dec_num(vw_vh)
+        if not (Decimal("0.49") * dv <= dvh <= Decimal("0.51") * dv):
+            reasons.append(f"vhalf_v_wall_ratio_invalid:{float(dvh / dv):.4f}")
+
+    th_v = _extract_finite_float(res_v, "t_hold_phys", "arm_v", reasons)
+    th_vh = _extract_finite_float(res_vhalf, "t_hold_phys", "arm_vhalf", reasons)
+    if th_v is not None and th_vh is not None and not _dec_rel_le(th_vh, th_v, "0.005"):
+        reasons.append(f"hold_time_mismatch:arm_v={th_v:.6f}_arm_vhalf={th_vh:.6f}")
+
+    phi_v = _extract_finite_float(res_v, "phi_at_target", "arm_v", reasons)
+    phi_vh = _extract_finite_float(res_vhalf, "phi_at_target", "arm_vhalf", reasons)
+    fam_v = _extract_finite_float(res_v, "f_am_top_at_target", "arm_v", reasons)
+    fam_vh = _extract_finite_float(res_vhalf, "f_am_top_at_target", "arm_vhalf", reasons)
+    t_v = _extract_finite_float(vv, "tau2_bulk_fv", "arm_v.voxel_load", reasons)
+    t_vh = _extract_finite_float(vvh, "tau2_bulk_fv", "arm_vhalf.voxel_load", reasons)
+    ar_v = vv.get("a_real_over_a_am") if isinstance(vv.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vv.get("a_real_over_a_am"), bool) and math.isfinite(float(vv.get("a_real_over_a_am"))) and (0.0 <= float(vv.get("a_real_over_a_am")) <= 1.0) else None
+    ar_vh = vvh.get("a_real_over_a_am") if isinstance(vvh.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vvh.get("a_real_over_a_am"), bool) and math.isfinite(float(vvh.get("a_real_over_a_am"))) and (0.0 <= float(vvh.get("a_real_over_a_am")) <= 1.0) else None
+
+    d_phi = float(_dec_abs_diff(phi_v, phi_vh)) if (phi_v is not None and phi_vh is not None) else None
+    d_fam = float(_dec_abs_diff(fam_v, fam_vh)) if (fam_v is not None and fam_vh is not None) else None
+    d_areal = float(_dec_abs_diff(ar_v, ar_vh)) if (ar_v is not None and ar_vh is not None) else None
+    rel_tau2 = None
+    if phi_v is not None and phi_vh is not None and not _dec_abs_lt(phi_v, phi_vh, tol_phi):
+        reasons.append(f"d_phi={d_phi:.5f}>={tol_phi}")
+    if fam_v is not None and fam_vh is not None and not _dec_abs_lt(fam_v, fam_vh, tol_fam):
+        reasons.append(f"d_fam={d_fam:.5f}>={tol_fam}")
+    if t_v is not None and t_vh is not None:
+        if t_v <= 0.0 or t_vh <= 0.0:
+            reasons.append("tau2_nonpositive_or_nonpercolating")
+        else:
+            rel_tau2 = float(_dec_abs_diff(t_v, t_vh) / _dec_num(t_vh))
+            if not _dec_rel_lt(t_v, t_vh, tol_tau2):
+                reasons.append(f"rel_tau2={rel_tau2:.5f}>={tol_tau2}")
+
+    return dict(
+        m3_quasistatic_go=(len(reasons) == 0),
+        gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
+        diagnostic_only_observables=["a_real_over_a_am"],
+        contact_area_gated=False,
+        contact_area_role="diagnostic_only",
+        d_phi_abs=round(d_phi, 5) if d_phi is not None else None,
+        d_fam_abs=round(d_fam, 5) if d_fam is not None else None,
+        rel_tau2=round(rel_tau2, 5) if rel_tau2 is not None else None,
+        d_areal_abs_diagnostic=round(d_areal, 5) if d_areal is not None else None,
+        fail_reasons=reasons,
+    )
+
+
+def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303)):
+    """Fail-closed Wave 1C full_mpm 3-seed dispersion evaluator (distinct seeds & distinct pack_sha256).
+
+    Rejects duplicate seeds, duplicate/empty pack_sha256, non-full_mpm arms, any QC failure, or mismatched
+    physics/grid/speed/hold-time across seeds. When invalid, returns m3_multiseed_valid=False and
+    summary=None so invalid/duplicated seeds never emit deceptive aggregate statistics.
+    """
+    reasons = []
+    exp_seeds = tuple(int(s) for s in expected_seeds)
+    if not isinstance(arm_receipts, (list, tuple)) or len(arm_receipts) != len(exp_seeds):
+        return dict(
+            m3_multiseed_valid=False,
+            contact_area_gated=False,
+            contact_area_role="diagnostic_only",
+            n_expected_seeds=len(exp_seeds),
+            n_valid_arms=0,
+            per_seed=[],
+            summary=None,
+            fail_reasons=[f"expected_{len(exp_seeds)}_arms_got_{0 if not isinstance(arm_receipts, (list, tuple)) else len(arm_receipts)}"],
+        )
+
+    seen_seeds = set()
+    seen_packs = set()
+    per_seed_rows = []
+    ref_arm = None
+    ref_vl = None
+    ref_sh = None
+
+    for idx, arm in enumerate(arm_receipts):
+        tag = f"seed_arm_{idx}"
+        if not isinstance(arm, dict):
+            reasons.append(f"{tag}_not_dict")
+            continue
+        if arm.get("am_model") != "full_mpm":
+            reasons.append(f"{tag}_am_model_not_full_mpm:{arm.get('am_model')!r}")
+        vl = _check_arm_common_qc(tag, arm, reasons)
+        _check_arm_grid_internal_consistency(tag, arm, vl, reasons)
+        sh = _parse_explicit_receipt_shift_dx(arm, tag, reasons)
+        if vl.get("am_vox_source") != "deformed_mpm_points":
+            reasons.append(f"{tag}_missing_deformed_am_voxelization")
+        dz = _extract_finite_float(arm, "damp_load_dev_zeta", tag, reasons)
+        if dz is not None and abs(dz) > 1e-12:
+            reasons.append(f"diagnostic_load_damping_not_production:{tag}.damp_load_dev_zeta={dz}")
+
+        sd_raw = arm.get("seed")
+        sd_val = None
+        if not _is_strict_nonneg_int(sd_raw):
+            reasons.append(f"invalid:{tag}.seed")
+        else:
+            sd_val = int(sd_raw)
+            if sd_val in seen_seeds:
+                reasons.append(f"duplicate_seed:{sd_val}")
+            seen_seeds.add(sd_val)
+
+        psha = arm.get("pack_sha256")
+        if not isinstance(psha, str) or not psha.strip():
+            reasons.append(f"missing:{tag}.pack_sha256")
+        else:
+            if psha in seen_packs:
+                reasons.append(f"duplicate_pack_sha256:{psha[:16]}")
+            seen_packs.add(psha)
+
+        if ref_arm is None:
+            ref_arm, ref_vl, ref_sh = arm, vl, sh
+        else:
+            for k in ("box_um", "cells_per_d_se"):
+                if ref_arm.get(k) is None or ref_arm.get(k) != arm.get(k):
+                    reasons.append(f"multiseed_identity_mismatch:{tag}.{k}")
+            if ref_sh is not None and sh is not None and any(abs(ref_sh[i] - sh[i]) > 1e-6 for i in range(3)):
+                reasons.append(f"multiseed_identity_mismatch:{tag}.grid_origin_shift_dx")
+            _check_physical_grid_match("seed_arm_0", ref_vl, tag, vl, reasons)
+            for k in ("d_am_um", "d_se_um", "mu_se_se", "mu_am_se", "mu_am_am", "target_gpa", "platen_mach", "damp_load_dev_zeta", "damp_unload_zeta"):
+                fr = _extract_finite_float(ref_arm, k, "seed_arm_0", reasons)
+                fa = _extract_finite_float(arm, k, tag, reasons)
+                if fr is not None and fa is not None and abs(fr - fa) > 1e-9:
+                    reasons.append(f"multiseed_physics_mismatch:{tag}.{k}")
+            for mk in ("e_se_gpa", "nu_se", "sigma_y_se_gpa", "e_am_gpa", "nu_am"):
+                if mk in ref_arm or mk in arm:
+                    mr = _extract_finite_float(ref_arm, mk, "seed_arm_0", reasons)
+                    ma = _extract_finite_float(arm, mk, tag, reasons)
+                    if mr is not None and ma is not None and abs(mr - ma) > 1e-9:
+                        reasons.append(f"multiseed_physics_mismatch:{tag}.{mk}")
+            vw_r = _extract_finite_float(ref_arm, "v_wall", "seed_arm_0", reasons)
+            vw_a = _extract_finite_float(arm, "v_wall", tag, reasons)
+            if vw_r is not None and vw_a is not None and not _dec_rel_max_le(vw_r, vw_a, "0.0001"):
+                reasons.append(f"multiseed_v_wall_mismatch:{tag}")
+            th_r = _extract_finite_float(ref_arm, "t_hold_phys", "seed_arm_0", reasons)
+            th_a = _extract_finite_float(arm, "t_hold_phys", tag, reasons)
+            if th_r is not None and th_a is not None and not _dec_rel_le(th_a, th_r, "0.005"):
+                reasons.append(f"multiseed_hold_time_mismatch:{tag}")
+
+        phi = _extract_finite_float(arm, "phi_at_target", tag, reasons)
+        fam = _extract_finite_float(arm, "f_am_top_at_target", tag, reasons)
+        tau2 = _extract_finite_float(vl, "tau2_bulk_fv", f"{tag}.voxel_load", reasons)
+        sb = _extract_finite_float(arm, "springback_pct", tag, reasons)
+        ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
+        ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
+        ar = vl.get("a_real_over_a_am") if isinstance(vl.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vl.get("a_real_over_a_am"), bool) and math.isfinite(float(vl.get("a_real_over_a_am"))) else None
+        if tau2 is not None and tau2 <= 0.0:
+            reasons.append(f"{tag}_tau2_nonpositive")
+        per_seed_rows.append(dict(
+            name=arm.get("name"),
+            seed=sd_val,
+            pack_sha256=psha,
+            phi_at_target=phi,
+            f_am_top_at_target=fam,
+            tau2_bulk_fv=tau2,
+            springback_pct=sb,
+            ke_am_over_wext_target=ke_am,
+            ke_se_over_wext_target=ke_se,
+            a_real_over_a_am_diagnostic_only=ar,
+        ))
+
+    if seen_seeds != set(exp_seeds):
+        reasons.append(f"seed_set_mismatch:got={sorted(seen_seeds)}_expected={sorted(exp_seeds)}")
+
+    valid = len(reasons) == 0
+    summary = None
+    if valid:
+        def _stats(vals):
+            arr = np.asarray(vals, dtype=np.float64)
+            mu = float(np.mean(arr))
+            sd_s = float(np.std(arr, ddof=1)) if len(arr) >= 2 else 0.0
+            cv = (sd_s / abs(mu) * 100.0) if abs(mu) > 1e-12 else None
+            return dict(
+                mean=round(mu, 6),
+                std_sample=round(sd_s, 6),
+                min=round(float(np.min(arr)), 6),
+                max=round(float(np.max(arr)), 6),
+                cv_pct=round(cv, 3) if cv is not None else None,
+            )
+
+        per_seed_rows.sort(key=lambda r: int(r["seed"]))
+        summary = dict(
+            phi_at_target=_stats([r["phi_at_target"] for r in per_seed_rows]),
+            f_am_top_at_target=_stats([r["f_am_top_at_target"] for r in per_seed_rows]),
+            tau2_bulk_fv=_stats([r["tau2_bulk_fv"] for r in per_seed_rows]),
+            springback_pct=_stats([r["springback_pct"] for r in per_seed_rows]),
+            ke_am_over_wext_target=_stats([r["ke_am_over_wext_target"] for r in per_seed_rows]),
+            ke_se_over_wext_target=_stats([r["ke_se_over_wext_target"] for r in per_seed_rows]),
+            a_real_over_a_am_diagnostic_only=_stats([r["a_real_over_a_am_diagnostic_only"] for r in per_seed_rows]),
+        )
+
+    return dict(
+        m3_multiseed_valid=valid,
+        gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
+        diagnostic_only_observables=["a_real_over_a_am"],
+        contact_area_gated=False,
+        contact_area_role="diagnostic_only",
+        n_expected_seeds=len(exp_seeds),
+        n_valid_arms=len(per_seed_rows) if valid else 0,
+        per_seed=per_seed_rows,
+        summary=summary,
+        fail_reasons=reasons,
+    )
+
+
 def parse_grid_origin_shift_dx(val):
     """Parse grid_origin_shift_dx into a validated 3-tuple (sx, sy, sz) in dx units (R1-07)."""
     if val is None:
@@ -2326,6 +2740,82 @@ def run_taichi_u10_unit(arch="cuda"):
 # 3. Main 3-Way Moving-AM 3D MPM Solver
 # ---------------------------------------------------------------------------
 
+def compute_3way_physical_clock_schedule(
+    *,
+    am_model,
+    lx_um,
+    d_se_um,
+    cells_per_d_se,
+    e_se_gpa,
+    nu_se,
+    e_am_gpa,
+    nu_am,
+    platen_mach,
+    max_v_over_cs=0.04,
+    hold_steps=400,
+    max_unload_steps=16000,
+    detach_frames=20,
+    detach_extra_steps=500,
+    substeps_per_frame=20,
+    clock_ref_cells_per_d_se=6,
+):
+    """Pure-NumPy resolution- & model-independent physical clock schedule for hold/unload/detach (R1-06/W1C-02).
+
+    Uses actual grid dx for CFL stability (dt) while pinning physical hold, unload-travel, detach-confirm,
+    and detach-stabilization durations to the fixed clock_ref_cells_per_d_se=6 SE reference clock (dt_clock_ref).
+    Guarantees 6c, 8c, and 12c share identical physical hold/unload/detach durations (eliminating the 0.75x
+    8c hold-time shrinkage observed in Wave 1B while keeping 6c bit-identical to dt_se_ref).
+    """
+    if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
+        raise ValueError(f"Unsupported am_model={am_model!r}")
+    sub_n = max(1, int(substeps_per_frame))
+    nx = max(4, int(round(float(lx_um) * float(cells_per_d_se) / float(d_se_um))))
+    dx = 1.0 / float(nx)
+    nx_clock_ref = max(4, int(round(float(lx_um) * float(clock_ref_cells_per_d_se) / float(d_se_um))))
+    dx_clock_ref = 1.0 / float(nx_clock_ref)
+
+    cfl_se = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx, rho=1.0, cfl=0.20)
+    cfl_am = s3d.compute_cfl_dt_3d(e_am_gpa, nu_am, dx, rho=RHO_AM_REL, cfl=0.20)
+    cfl_clock_ref = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx_clock_ref, rho=1.0, cfl=0.20)
+    dt_se_ref = float(cfl_se["dt"])
+    dt_clock_ref = float(cfl_clock_ref["dt"])
+    dt = float(min(cfl_se["dt"], cfl_am["dt"]) if am_model == "full_mpm" else dt_se_ref)
+
+    vw_ref_info = s3d.compute_quasistatic_v_wall(
+        cfl_se["c_p"], cfl_se["c_s"], platen_mach=0.01, max_v_over_cs=max_v_over_cs
+    )
+    vw_info = s3d.compute_quasistatic_v_wall(
+        cfl_se["c_p"], cfl_se["c_s"], platen_mach=platen_mach, max_v_over_cs=max_v_over_cs
+    )
+    v_wall = float(vw_info["v_wall"])
+    hold_time_phys_target = float(hold_steps) * dt_clock_ref
+    hold_steps_eff = max(1, int(round(hold_time_phys_target / dt)))
+    unload_travel_box_cap = float(max_unload_steps) * dt_clock_ref * float(vw_ref_info["v_wall"])
+    max_unload_steps_eff = max(int(max_unload_steps), int(round(unload_travel_box_cap / max(v_wall * dt, 1e-12))))
+    detach_confirm_phys_target = float(detach_frames * sub_n) * dt_clock_ref
+    detach_confirm_steps_target = max(1, int(round(detach_confirm_phys_target / dt)))
+    detach_stab_phys_target = float(detach_extra_steps) * dt_clock_ref
+    detach_extra_steps_target = max(1, int(round(detach_stab_phys_target / dt)))
+    return dict(
+        cfl_se=cfl_se,
+        cfl_am=cfl_am,
+        dt_se_ref=dt_se_ref,
+        dt_clock_ref=dt_clock_ref,
+        dt=dt,
+        vw_ref_info=vw_ref_info,
+        vw_info=vw_info,
+        v_wall=v_wall,
+        hold_time_phys_target=hold_time_phys_target,
+        hold_steps_eff=hold_steps_eff,
+        unload_travel_box_cap=unload_travel_box_cap,
+        max_unload_steps_eff=max_unload_steps_eff,
+        detach_confirm_phys_target=detach_confirm_phys_target,
+        detach_confirm_steps_target=detach_confirm_steps_target,
+        detach_stab_phys_target=detach_stab_phys_target,
+        detach_extra_steps_target=detach_extra_steps_target,
+    )
+
+
 def run_am_3way_benchmark(
     name,
     am_model="hard_rigid",
@@ -2427,28 +2917,42 @@ def run_am_3way_benchmark(
     phase_all = init_st["phase_all"]
     gid_all = init_st["gid_all"]
 
-    # Elastic wave speeds & CFL (identical physical v_wall & physical hold/unload/detach clock across Models 1, 2, 3!)
+    # Elastic wave speeds & CFL (identical physical v_wall & resolution-/model-independent physical hold/unload/detach clock, R1-06/W1C-02!)
     sub_n = max(1, int(substeps_per_frame))
-    cfl_se = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx, rho=1.0, cfl=0.20)
-    cfl_am = s3d.compute_cfl_dt_3d(e_am_gpa, nu_am, dx, rho=RHO_AM_REL, cfl=0.20)
-    dt_se_ref = float(cfl_se["dt"])
-    dt = float(min(cfl_se["dt"], cfl_am["dt"]) if am_model == "full_mpm" else dt_se_ref)
-    vw_ref_info = s3d.compute_quasistatic_v_wall(
-        cfl_se["c_p"], cfl_se["c_s"], platen_mach=0.01, max_v_over_cs=max_v_over_cs
+    clk = compute_3way_physical_clock_schedule(
+        am_model=am_model,
+        lx_um=lx_um,
+        d_se_um=d_se_um,
+        cells_per_d_se=cells_per_d_se,
+        e_se_gpa=e_se_gpa,
+        nu_se=nu_se,
+        e_am_gpa=e_am_gpa,
+        nu_am=nu_am,
+        platen_mach=platen_mach,
+        max_v_over_cs=max_v_over_cs,
+        hold_steps=hold_steps,
+        max_unload_steps=max_unload_steps,
+        detach_frames=detach_frames,
+        detach_extra_steps=detach_extra_steps,
+        substeps_per_frame=sub_n,
+        clock_ref_cells_per_d_se=6,
     )
-    vw_info = s3d.compute_quasistatic_v_wall(
-        cfl_se["c_p"], cfl_se["c_s"], platen_mach=platen_mach, max_v_over_cs=max_v_over_cs
-    )
-    v_wall = float(vw_info["v_wall"])
-    # R1-06 fix: match exact physical hold, unload travel, detach confirm, AND detach stabilization times
-    hold_time_phys_target = float(hold_steps) * dt_se_ref
-    hold_steps_eff = max(1, int(round(hold_time_phys_target / dt)))
-    unload_travel_box_cap = float(max_unload_steps) * dt_se_ref * float(vw_ref_info["v_wall"])
-    max_unload_steps_eff = max(int(max_unload_steps), int(round(unload_travel_box_cap / max(v_wall * dt, 1e-12))))
-    detach_confirm_phys_target = float(detach_frames * sub_n) * dt_se_ref
-    detach_confirm_steps_target = max(1, int(round(detach_confirm_phys_target / dt)))
-    detach_stab_phys_target = float(detach_extra_steps) * dt_se_ref
-    detach_extra_steps_target = max(1, int(round(detach_stab_phys_target / dt)))
+    cfl_se = clk["cfl_se"]
+    cfl_am = clk["cfl_am"]
+    dt_se_ref = clk["dt_se_ref"]
+    dt_clock_ref = clk["dt_clock_ref"]
+    dt = clk["dt"]
+    vw_ref_info = clk["vw_ref_info"]
+    vw_info = clk["vw_info"]
+    v_wall = clk["v_wall"]
+    hold_time_phys_target = clk["hold_time_phys_target"]
+    hold_steps_eff = clk["hold_steps_eff"]
+    unload_travel_box_cap = clk["unload_travel_box_cap"]
+    max_unload_steps_eff = clk["max_unload_steps_eff"]
+    detach_confirm_phys_target = clk["detach_confirm_phys_target"]
+    detach_confirm_steps_target = clk["detach_confirm_steps_target"]
+    detach_stab_phys_target = clk["detach_stab_phys_target"]
+    detach_extra_steps_target = clk["detach_extra_steps_target"]
     beta_pos_val = float(beta_pos)
     h_box_ref = max(z_lid_init - z_floor_box, dx)
     damp_dev_c = s3d.compute_rayleigh_damp_coeff(damp_load_dev, cfl_se["c_p"], h_box_ref, dt)
@@ -3450,6 +3954,7 @@ def run_am_3way_benchmark(
         platen_mach=float(platen_mach),
         dt=dt,
         dt_se_ref=dt_se_ref,
+        dt_clock_ref=dt_clock_ref,
         v_wall=v_wall,
         steps_load=steps_load_done,
         steps_hold=steps_hold_done,
@@ -3588,6 +4093,21 @@ def main(argv=None):
     anz.add_argument("--downsample", type=int, default=1)
     anz.add_argument("--out", type=Path, default=None)
 
+    eqs = sub.add_parser("EVAL_M3_QS", help="Evaluate fail-closed Wave 1C full_mpm quasi-static speed-halving gate (Mach v vs v/2)")
+    eqs.add_argument("--arm-v", type=Path, required=True, help="full_mpm arm receipt JSON at speed v")
+    eqs.add_argument("--arm-vhalf", type=Path, required=True, help="full_mpm arm receipt JSON at speed v/2")
+    eqs.add_argument("--out", type=Path, default=None)
+
+    ems = sub.add_parser("EVAL_M3_SEEDS", help="Evaluate fail-closed Wave 1C full_mpm 3-seed dispersion summary (101/202/303)")
+    ems.add_argument("--arms", type=Path, nargs="+", required=True, help="Three full_mpm arm receipt JSONs (distinct seeds 101, 202, 303)")
+    ems.add_argument("--out", type=Path, default=None)
+
+    egs = sub.add_parser("EVAL_GRID_SHIFT", help="Evaluate fail-closed grid-refinement (6c->8c) and 0.5 dx origin-shift gate")
+    egs.add_argument("--base", type=Path, required=True, help="6c shift=0.0 baseline receipt JSON")
+    egs.add_argument("--refined", type=Path, required=True, help="8c shift=0.0 refined receipt JSON")
+    egs.add_argument("--shifted", type=Path, required=True, help="6c shift=0.5 shifted receipt JSON")
+    egs.add_argument("--out", type=Path, default=None)
+
     args = p.parse_args(argv)
     if args.cmd == "U10_UNIT":
         res = run_taichi_u10_unit(arch=args.arch)
@@ -3661,6 +4181,62 @@ def main(argv=None):
             args.out.write_text(txt + "\n", encoding="utf-8")
         print(txt)
         return 0 if res["fv_converged"] else 1
+    if args.cmd == "EVAL_M3_QS":
+        av = json.loads(args.arm_v.read_text(encoding="utf-8"))
+        avh = json.loads(args.arm_vhalf.read_text(encoding="utf-8"))
+        q_res = evaluate_m3_quasistatic_gate(av, avh)
+        payload = dict(
+            label=LABEL_DEFAULT,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
+            arm_v_name=av.get("name"),
+            arm_vhalf_name=avh.get("name"),
+            quasistatic_verdict=q_res,
+        )
+        txt = json.dumps(payload, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0 if q_res["m3_quasistatic_go"] else 1
+    if args.cmd == "EVAL_M3_SEEDS":
+        arms_d = [json.loads(p.read_text(encoding="utf-8")) for p in args.arms]
+        s_res = evaluate_m3_multiseed_summary(arms_d)
+        payload = dict(
+            label=LABEL_DEFAULT,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
+            multiseed_summary=s_res,
+        )
+        txt = json.dumps(payload, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0 if s_res["m3_multiseed_valid"] else 1
+    if args.cmd == "EVAL_GRID_SHIFT":
+        b_d = json.loads(args.base.read_text(encoding="utf-8"))
+        r_d = json.loads(args.refined.read_text(encoding="utf-8"))
+        s_d = json.loads(args.shifted.read_text(encoding="utf-8"))
+        gs_res = evaluate_grid_and_shift_sensitivity(b_d, res_refined=r_d, res_shifted=s_d)
+        payload = dict(
+            label=LABEL_DEFAULT,
+            physics_result=False,
+            stage3_go=False,
+            three_dimensional_go=False,
+            base_name=b_d.get("name"),
+            refined_name=r_d.get("name"),
+            shifted_name=s_d.get("name"),
+            grid_shift_verdict=gs_res,
+        )
+        txt = json.dumps(payload, indent=2)
+        if args.out:
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(txt + "\n", encoding="utf-8")
+        print(txt)
+        return 0 if gs_res["grid_shift_gate_go"] else 1
     return 2
 
 

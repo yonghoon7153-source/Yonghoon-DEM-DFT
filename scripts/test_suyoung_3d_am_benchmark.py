@@ -1351,6 +1351,217 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             r_sh["voxel_load"]["tau_grid"] = [160, 160, 96]
             self.assertEqual(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_sh, res_shifted=shf)["grid_shift_gate_go"], exp_shared)
 
+    def test_w1c_01_bspline_overhang_se_voxel_gid_fill_and_r1_03_preserved(self):
+        """W1C-01: coarse SE voxels filled by B-spline N_2 spill with 0 points inside floor bin get exact permutation-invariant grain IDs."""
+        # Construct an 8x8x8 box where coarse voxel (4, 4, 4) has ZERO point centers inside [0.50, 0.625)^3
+        # yet receives occ_se >= 0.5 via B-spline N_2 spill from dense grain-145 points just outside x=0.50 and x=0.625,
+        # plus weaker spill from grain-200 on one side (grain-145 must win deterministically regardless of point order).
+        nx = 8
+        dx = 1.0 / nx
+        h_sub = dx / 2.0
+        pts_list = []
+        gids_list = []
+        # Full percolating z-column at (1, 1, 0..7) so FV solver also runs cleanly
+        for iz in range(nx):
+            for ox in (0.25, 0.75):
+                for oy in (0.25, 0.75):
+                    for oz in (0.25, 0.75):
+                        pts_list.append([(1 + ox) * dx, (1 + oy) * dx, (iz + oz) * dx])
+                        gids_list.append(7)
+        # Surround coarse voxel (4, 4, 4) on x=4-eps and x=5+eps faces (strictly OUTSIDE [4*dx, 5*dx)!) with grain 145
+        for oy in (0.25, 0.75):
+            for oz in (0.25, 0.75):
+                # Just left of x=4*dx and just right of x=5*dx -> spills heavy N_2 weight into (4,4,4) subcells!
+                for _rep in range(3):
+                    pts_list.append([4.0 * dx - 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids_list.append(145)
+                    pts_list.append([5.0 * dx + 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids_list.append(145)
+        # Add 1 weaker neighbor point of grain 200 on y-face
+        pts_list.append([4.5 * dx, 4.0 * dx - 0.1 * h_sub, 4.5 * dx])
+        gids_list.append(200)
+
+        se_pts = np.asarray(pts_list, dtype=np.float64)
+        se_gids = np.asarray(gids_list, dtype=np.int64)
+        pvol_se = h_sub ** 3
+
+        # Verify raw floor binning indeed leaves voxel (4, 4, 4) empty (-1)!
+        ix = np.floor(se_pts[:, 0] * nx).astype(np.int32) % nx
+        iy = np.floor(se_pts[:, 1] * nx).astype(np.int32) % nx
+        iz = np.floor(se_pts[:, 2] / dx).astype(np.int32)
+        raw_gid = bm.assign_voxel_se_grain_ids_invariant(ix, iy, iz, se_gids, (nx, nx, nx))
+        self.assertEqual(int(raw_gid[4, 4, 4]), -1)
+
+        # W1C-01: compute_voxel_metrics_and_tau2 resolves (4,4,4) to grain 145, se_grain_ids_valid=True, r_gb>0 succeeds!
+        res1 = bm.compute_voxel_metrics_and_tau2(
+            se_pts, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0,
+            downsample=1, r_gb=2.0, se_grain_ids_pts=se_gids, pvol_se_box=pvol_se, return_vox=True,
+        )
+        self.assertTrue(res1["se_grain_ids_valid"])
+        self.assertGreaterEqual(res1["n_se_vox_gid_bspline_filled"], 1)
+        self.assertEqual(int(res1["_vox"][4, 4, 4]), bm.SID_SE)
+        self.assertEqual(int(res1["_vox_se_gid"][4, 4, 4]), 145)
+        self.assertTrue(res1["fv_converged"])
+
+        # Bitwise permutation invariance across reversed & randomly permuted point orders
+        rng = np.random.default_rng(20261204)
+        for perm in (np.arange(len(se_pts) - 1, -1, -1), rng.permutation(len(se_pts)), rng.permutation(len(se_pts))):
+            res_p = bm.compute_voxel_metrics_and_tau2(
+                se_pts[perm], np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0,
+                downsample=1, r_gb=2.0, se_grain_ids_pts=se_gids[perm], pvol_se_box=pvol_se, return_vox=True,
+            )
+            self.assertTrue(np.array_equal(res1["_vox_se_gid"], res_p["_vox_se_gid"]))
+            self.assertEqual(res1["n_se_vox_gid_bspline_filled"], res_p["n_se_vox_gid_bspline_filled"])
+
+        # Symmetric tie-break: equal weights from grain 90 and grain 30 -> smallest grain ID (30) MUST win regardless of order!
+        pts_tie = []
+        gids_tie = []
+        for oy in (0.25, 0.75):
+            for oz in (0.25, 0.75):
+                for _rep in range(3):
+                    pts_tie.append([4.0 * dx - 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids_tie.append(90)
+                    pts_tie.append([5.0 * dx + 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids_tie.append(30)
+        se_t = np.asarray(pts_tie, dtype=np.float64)
+        gid_t = np.asarray(gids_tie, dtype=np.int64)
+        rt1 = bm.compute_voxel_metrics_and_tau2(se_t, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, se_grain_ids_pts=gid_t, pvol_se_box=pvol_se, return_vox=True)
+        rt2 = bm.compute_voxel_metrics_and_tau2(se_t[::-1], np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, se_grain_ids_pts=gid_t[::-1], pvol_se_box=pvol_se, return_vox=True)
+        self.assertEqual(int(rt1["_vox_se_gid"][4, 4, 4]), 30)
+        self.assertTrue(np.array_equal(rt1["_vox_se_gid"], rt2["_vox_se_gid"]))
+
+        # Fail-closed R1-03 preserved: missing se_grain_ids_pts or negative point grain IDs STILL raise ValueError!
+        with self.assertRaises(ValueError):
+            bm.compute_voxel_metrics_and_tau2(se_pts, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, r_gb=1.0, se_grain_ids_pts=None, pvol_se_box=pvol_se)
+        bad_g = se_gids.copy(); bad_g[0] = -1
+        with self.assertRaises(ValueError):
+            bm.compute_voxel_metrics_and_tau2(se_pts, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, r_gb=1.0, se_grain_ids_pts=bad_g, pvol_se_box=pvol_se)
+
+    def test_w1c_02_resolution_independent_physical_clock_schedule(self):
+        """W1C-02: 6c, 8c, and 12c MUST share identical physical hold/unload/detach durations across all 3 AM models."""
+        ref_6c = bm.compute_3way_physical_clock_schedule(
+            am_model="hard_rigid", lx_um=20.0, d_se_um=1.0, cells_per_d_se=6,
+            e_se_gpa=22.06, nu_se=0.36, e_am_gpa=140.0, nu_am=0.25, platen_mach=0.005,
+        )
+        # 6c reference clock MUST stay bit-identical to dt_se_ref
+        self.assertEqual(ref_6c["dt_clock_ref"], ref_6c["dt_se_ref"])
+
+        for mod in ("hard_rigid", "hertz_rigid", "full_mpm"):
+            for cells in (6, 8, 12):
+                clk = bm.compute_3way_physical_clock_schedule(
+                    am_model=mod, lx_um=20.0, d_se_um=1.0, cells_per_d_se=cells,
+                    e_se_gpa=22.06, nu_se=0.36, e_am_gpa=140.0, nu_am=0.25, platen_mach=0.005,
+                )
+                # Actual CFL dt MUST shrink inversely with cells_per_d_se (stability preserved!)
+                self.assertAlmostEqual(clk["dt_se_ref"] / ref_6c["dt_se_ref"], 6.0 / float(cells), places=12)
+                # Physical targets MUST be bit-identical across 6c, 8c, 12c and across all 3 models!
+                self.assertEqual(clk["dt_clock_ref"], ref_6c["dt_clock_ref"])
+                self.assertEqual(clk["hold_time_phys_target"], ref_6c["hold_time_phys_target"])
+                self.assertEqual(clk["unload_travel_box_cap"], ref_6c["unload_travel_box_cap"])
+                self.assertEqual(clk["detach_confirm_phys_target"], ref_6c["detach_confirm_phys_target"])
+                self.assertEqual(clk["detach_stab_phys_target"], ref_6c["detach_stab_phys_target"])
+                # Actual rounded integer-step hold time MUST satisfy the R1-06/R1-07 <= 0.5% gate against 6c!
+                t_hold_actual = clk["hold_steps_eff"] * clk["dt"]
+                self.assertTrue(bm._dec_rel_le(round(t_hold_actual, 6), round(ref_6c["hold_time_phys_target"], 6), "0.005"))
+
+    def test_w1c_m3_quasistatic_gate_multiseed_summary_and_clis(self):
+        """Wave 1C evaluators (EVAL_M3_QS, EVAL_M3_SEEDS, EVAL_GRID_SHIFT): exact Decimal gates, duplicate rejection, diagnostic_only contact."""
+        def _mk_m3(seed=101, pack_sha="a" * 64, mach=0.005, v_wall=0.03044488, phi=0.688, fam=0.752, tau2=43.28, cells=6, shift=(0.0, 0.0, 0.0)):
+            nx = int(round(20.0 * cells))
+            nz_s = 121 if cells == 6 else 158
+            nz_v = int(round(12.0 * cells))
+            return dict(
+                name=f"w1c_m3_s{seed}_c{cells}_m{mach}",
+                pack_sha256=pack_sha, seed=seed, box_um=[20.0, 20.0, 18.0], d_am_um=6.0, d_se_um=1.0,
+                am_model="full_mpm", cells_per_d_se=cells, grid=[nx, nx, nz_s], dx_um=round(20.0 / nx, 5),
+                grid_origin_shift_dx=list(shift), mu_se_se=0.0, mu_am_se=0.25, mu_am_am=0.25,
+                e_se_gpa=22.06, nu_se=0.36, sigma_y_se_gpa=0.30, e_am_gpa=140.0, nu_am=0.25,
+                damp_load_dev_zeta=0.0, damp_unload_zeta=0.05, target_gpa=0.30,
+                platen_mach=mach, v_wall=v_wall, t_hold_phys=0.109487, nonfinite_count=0,
+                detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
+                ke_am_over_wext_target=0.0052, ke_se_over_wext_target=0.0031,
+                springback_pct=11.05, verdict=dict(u4_real_load_verified=True),
+                trace=[dict(phase="load_target", step=58000, z_lid_um=12.0000)],
+                z_floor_box=0.025, z_floor_um=0.50000, z_after_load_box=0.625,
+                z_lid_load_target_um=12.000000, load_target_nz_expected=nz_v,
+                phi_at_target=phi, f_am_top_at_target=fam,
+                voxel_load=dict(
+                    fv_converged=True, se_percolating=True, downsample_used=1,
+                    am_vox_source="deformed_mpm_points", dx_um=round(20.0 / nx, 6),
+                    vox_grid=[nx, nx, nz_v], tau_grid=[nx, nx, nz_v],
+                    contact_operator=bm.COMMON_CONTACT_OPERATOR_ID, contact_area_role="diagnostic_only",
+                    se_grain_ids_valid=True, n_se_vox_gid_bspline_filled=1,
+                    a_real_over_a_am=0.00042, tau2_bulk_fv=tau2,
+                ),
+            )
+
+        # 1) EVAL_M3_QS positive control + boundary/negative controls
+        a_v = _mk_m3(mach=0.005, v_wall=0.03044488, phi=0.6880, fam=0.7520, tau2=44.50)
+        a_vh = _mk_m3(mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7400, tau2=43.00)
+        qv_ok = bm.evaluate_m3_quasistatic_gate(a_v, a_vh)
+        self.assertTrue(qv_ok["m3_quasistatic_go"], qv_ok)
+        self.assertFalse(qv_ok["contact_area_gated"])
+        self.assertEqual(qv_ok["contact_area_role"], "diagnostic_only")
+
+        # Exact Decimal strict '<' boundary: d_phi == 0.01000 -> HOLD; 0.00999 -> GO!
+        a_eq_phi = json.loads(json.dumps(a_v)); a_eq_phi["phi_at_target"] = 0.6950
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_eq_phi, a_vh)["m3_quasistatic_go"])
+        # Exact Decimal strict '<' boundary on rel_tau2 == 0.05 -> HOLD!
+        a_eq_t = json.loads(json.dumps(a_v)); a_eq_t["voxel_load"]["tau2_bulk_fv"] = 45.15  # (45.15-43.00)/43.00 == 0.05 exactly
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_eq_t, a_vh)["m3_quasistatic_go"])
+        # KE_AM >= 0.01 -> HOLD!
+        a_ke = json.loads(json.dumps(a_v)); a_ke["ke_am_over_wext_target"] = 0.010000
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_ke, a_vh)["m3_quasistatic_go"])
+        # Wrong speed ratio (same speed instead of half) -> HOLD!
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_v, a_v)["m3_quasistatic_go"])
+        # Non-full_mpm arm -> HOLD!
+        a_m1 = json.loads(json.dumps(a_v)); a_m1["am_model"] = "hard_rigid"
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_m1, a_vh)["m3_quasistatic_go"])
+        # Large a_real_over_a_am delta stays diagnostic_only (still GO!)
+        a_ar = json.loads(json.dumps(a_v)); a_ar["voxel_load"]["a_real_over_a_am"] = 0.90
+        qv_ar = bm.evaluate_m3_quasistatic_gate(a_ar, a_vh)
+        self.assertTrue(qv_ar["m3_quasistatic_go"])
+        self.assertAlmostEqual(qv_ar["d_areal_abs_diagnostic"], 0.89958, places=5)
+
+        # 2) EVAL_M3_SEEDS positive control + duplicate seed / duplicate pack_sha256 / param mismatch rejection
+        s101 = _mk_m3(seed=101, pack_sha="1" * 64, phi=0.688, fam=0.752, tau2=43.28)
+        s202 = _mk_m3(seed=202, pack_sha="2" * 64, phi=0.691, fam=0.745, tau2=46.10)
+        s303 = _mk_m3(seed=303, pack_sha="3" * 64, phi=0.685, fam=0.760, tau2=41.90)
+        ms_ok = bm.evaluate_m3_multiseed_summary([s303, s101, s202])
+        self.assertTrue(ms_ok["m3_multiseed_valid"], ms_ok)
+        self.assertEqual([r["seed"] for r in ms_ok["per_seed"]], [101, 202, 303])
+        self.assertAlmostEqual(ms_ok["summary"]["phi_at_target"]["mean"], 0.688, places=5)
+        self.assertFalse(ms_ok["contact_area_gated"])
+
+        # Duplicate seed -> INVALID & summary=None
+        ms_dups = bm.evaluate_m3_multiseed_summary([s101, s101, s303])
+        self.assertFalse(ms_dups["m3_multiseed_valid"])
+        self.assertIsNone(ms_dups["summary"])
+        # Duplicate pack_sha256 with different seed number -> INVALID & summary=None
+        s202_dup_pack = json.loads(json.dumps(s202)); s202_dup_pack["pack_sha256"] = "1" * 64
+        ms_dupp = bm.evaluate_m3_multiseed_summary([s101, s202_dup_pack, s303])
+        self.assertFalse(ms_dupp["m3_multiseed_valid"])
+        self.assertIsNone(ms_dupp["summary"])
+        # Mismatched platen_mach across seeds -> INVALID & summary=None
+        s303_fast = json.loads(json.dumps(s303)); s303_fast["platen_mach"] = 0.010
+        ms_mism = bm.evaluate_m3_multiseed_summary([s101, s202, s303_fast])
+        self.assertFalse(ms_mism["m3_multiseed_valid"])
+        self.assertIsNone(ms_mism["summary"])
+
+        # 3) CLI round-trip for EVAL_M3_QS, EVAL_M3_SEEDS, and EVAL_GRID_SHIFT
+        a_8c = _mk_m3(cells=8, phi=0.690, fam=0.758, tau2=44.80)
+        a_sh = _mk_m3(cells=6, shift=(0.5, 0.5, 0.5), phi=0.689, fam=0.755, tau2=43.80)
+        with tempfile.TemporaryDirectory(prefix="w1c_cli_") as td:
+            tp = Path(td)
+            for fn, obj in (("v.json", a_v), ("vh.json", a_vh), ("s1.json", s101), ("s2.json", s202), ("s3.json", s303), ("r8.json", a_8c), ("sh.json", a_sh)):
+                (tp / fn).write_text(json.dumps(obj), encoding="utf-8")
+            self.assertEqual(bm.main(["EVAL_M3_QS", "--arm-v", str(tp / "v.json"), "--arm-vhalf", str(tp / "vh.json"), "--out", str(tp / "qs.json")]), 0)
+            self.assertEqual(bm.main(["EVAL_M3_SEEDS", "--arms", str(tp / "s1.json"), str(tp / "s2.json"), str(tp / "s3.json"), "--out", str(tp / "ms.json")]), 0)
+            self.assertEqual(bm.main(["EVAL_GRID_SHIFT", "--base", str(tp / "v.json"), "--refined", str(tp / "r8.json"), "--shifted", str(tp / "sh.json"), "--out", str(tp / "gs.json")]), 0)
+            self.assertTrue(json.loads((tp / "qs.json").read_text(encoding="utf-8"))["quasistatic_verdict"]["m3_quasistatic_go"])
+            self.assertTrue(json.loads((tp / "ms.json").read_text(encoding="utf-8"))["multiseed_summary"]["m3_multiseed_valid"])
+            self.assertTrue(json.loads((tp / "gs.json").read_text(encoding="utf-8"))["grid_shift_verdict"]["grid_shift_gate_go"])
+
 
 if __name__ == "__main__":
     unittest.main()
