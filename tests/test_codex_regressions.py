@@ -448,16 +448,17 @@ def test_p1_watcher_recovery_missing_run_id_and_commit_ancestry_superseded(tmp_p
 
     push_log = repo / "push_count.txt"
     (repo / "scripts" / "run_daily.ps1").write_text("param([switch]$Fast)\nexit 0\n", encoding="utf-8")
-    # Mock publish script commits a new file and records pre-push state snapshot to prove pre-push atomic save!
+    # Mock publish script commits a new file using passed -Message provenance tag and records pre-push state snapshot!
     (repo / "scripts" / "publish_todaykospi.ps1").write_text(
         f"""
+param([string]$Message = 'mock deploy')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Copy-Item (Join-Path $root 'data\\sensor_state.json') (Join-Path $root 'state_during_publish.json') -Force
 Add-Content (Join-Path $root 'push_count.txt') 'push'
 Set-Content (Join-Path $root 'deploy_marker.txt') ([guid]::NewGuid().ToString())
 git -C $root add deploy_marker.txt | Out-Null
-git -C $root commit -m 'mock deploy' | Out-Null
+git -C $root commit -m $Message | Out-Null
 exit 0
 """,
         encoding="utf-8",
@@ -1128,3 +1129,106 @@ def test_p0_comic_registration_preserves_published_release_checksums_and_display
     assert b_latest is not None and b_latest["comic"]["sheet_image"] == "/comics/2026-12-04/sheet.jpg"
     b_dated = C.load_briefing("2026-12-04")
     assert b_dated is not None and b_dated["comic"]["sheet_image"] == "/comics/2026-12-04/sheet.jpg"
+
+
+def test_p1_watcher_noop_publisher_after_external_commit_marks_external_run_observed(tmp_path):
+    """P1: 계속 실행 중인 워처에서 타 요청(777)+문서 커밋 선반영 후 publisher가 변경 없이 exit 0 종료해도
+    문서 커밋을 자기 배포로 오인·완료하지 않고 external_run_observed와 기존 last_handled_req를 유지."""
+    if os.name != "nt":
+        pytest.skip("Windows PowerShell watcher test")
+
+    repo = tmp_path / "repo_noop"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "data" / "latest").mkdir(parents=True)
+    shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
+
+    def _git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+    _git("init", "-b", "todaykospi")
+    _git("config", "user.email", "test@local")
+    _git("config", "user.name", "Test")
+    (repo / "seed.txt").write_text("base\n", encoding="utf-8")
+    _git("add", "-A")
+    _git("commit", "-m", "base")
+
+    (repo / "data" / "current_release.json").write_text(json.dumps({"run_id": 28}), encoding="utf-8")
+    (repo / "scripts" / "run_daily.ps1").write_text("param([switch]$Fast)\nexit 0\n", encoding="utf-8")
+    # Simulate race during publish_todaykospi: another request (req=777) commits run 28 + docs commit lands,
+    # then request 200's publisher sees clean tree ("변경 사항이 없습니다") and exits 0 with 0 commits of its own!
+    (repo / "scripts" / "publish_todaykospi.ps1").write_text(
+        """
+param([string]$Message = '')
+$root = Split-Path -Parent $PSScriptRoot
+Set-Content (Join-Path $root 'data\\latest\\release.json') '{"run_id": 28}' -Encoding UTF8
+git -C $root add data/latest/release.json | Out-Null
+git -C $root commit -m 'deploy(todaykospi): visitor refresh [run_id=28 req=777]' | Out-Null
+Set-Content (Join-Path $root 'docs_note.txt') 'external docs update' -Encoding UTF8
+git -C $root add docs_note.txt | Out-Null
+git -C $root commit -m 'docs: update maintenance note' | Out-Null
+Write-Host '변경 사항이 없습니다 (이미 최신 상태).'
+exit 0
+""",
+        encoding="utf-8",
+    )
+
+    state_file = repo / "data" / "sensor_state.json"
+    state_file.write_text(
+        json.dumps({
+            "last_handled_req": 100,
+            "last_pushed_req": 100,
+            "last_pushed_run_id": 27,
+            "last_pushed_commit": "",
+            "last_publish_epoch": 0,
+            "budget_month": time.strftime("%Y-%m"),
+            "month_publishes": 0,
+            "budget_day": time.strftime("%Y-%m-%d"),
+            "day_publishes": 0,
+        }),
+        encoding="utf-8",
+    )
+
+    mock_state = {
+        "signal": {"enabled": True, "requested_at": 200},
+        "release": {"run_id": 28},
+    }
+
+    class _Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+
+        def do_GET(self):
+            payload = mock_state["signal"] if self.path.startswith("/api/refresh-signal") else mock_state["release"]
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.TCPServer(("127.0.0.1", 0), _Handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    mutex_name = f"Local\\KRXWatcherNoop_{uuid.uuid4().hex}"
+
+    try:
+        r = subprocess.run(
+            [
+                "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", str(repo / "scripts" / "watch_refresh_sensor.ps1"),
+                "-SignalUrl", f"http://127.0.0.1:{port}/api/refresh-signal",
+                "-ReleaseUrl", f"http://127.0.0.1:{port}/api/release.json",
+                "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
+                "-MutexName", mutex_name, "-AllowOffHours", "-Once",
+            ],
+            capture_output=True, text=True, timeout=20, check=False,
+        )
+        assert r.returncode == 0
+        st = json.loads(state_file.read_text(encoding="utf-8-sig"))
+        assert st["last_handled_req"] == 100, f"Must NOT advance last_handled_req to 200! Got {st['last_handled_req']}"
+        assert st["last_resolution"] == "external_run_observed", f"Got {st['last_resolution']}"
+        assert st["last_pushed_commit"] == "", f"Must NOT attribute docs commit SHA: {st['last_pushed_commit']}"
+        assert st["pending_commit"] == ""
+    finally:
+        srv.shutdown()
+        srv.server_close()

@@ -480,42 +480,56 @@ try {
                   $pubMsg = "deploy(todaykospi): visitor refresh [run_id=$expectedRunId req=$reqTs]"
                   & (Join-Path $PSScriptRoot "publish_todaykospi.ps1") -Message $pubMsg
                   $rcPub = $LASTEXITCODE
+                  # Strictly require BOTH (run_id, req) commit provenance — NEVER adopt an unrelated HEAD commit!
                   $provenCommit = Find-ProvenDeployCommit -BaseSha $baseCommit -ExpectedRunId $expectedRunId -PendingReq $reqTs
                   $headAfter = Get-GitHeadSha
-                  if ([string]::IsNullOrWhiteSpace($provenCommit) -and $rcPub -eq 0 -and -not [string]::IsNullOrWhiteSpace($headAfter) -and $headAfter -ne $baseCommit) {
-                    # Publisher exited 0 and advanced HEAD in the same process
-                    $provenCommit = $headAfter
-                  }
 
                   if ($rcPub -eq 0) {
-                    $st.pending_commit = $provenCommit
-                    $st.last_pushed_commit = $provenCommit
-                    $st.pending_status = "verifying"
-                    Save-SensorState $st
-
-                    $confirmRes = Wait-PublicReleaseConfirm -ExpectedRunId $expectedRunId -PendingCommit $provenCommit
-                    if ($confirmRes.state -eq "confirmed") {
-                      $st.last_handled_req = [math]::Max([int]$st.last_handled_req, $reqTs)
-                      $st.last_resolution = "confirmed"
-                      $st.superseded_by_run_id = 0
-                      $st.consecutive_failures = 0
-                      Clear-PendingState $st
-                      Save-SensorState $st
-                      Write-Host "$(Get-Date -Format 'HH:mm:ss') [완료] 공개 반영 확인 완료 (run_id=$expectedRunId · 월 누적 $($st.month_publishes)/$MaxMonthlyPublishes)"
-                    } elseif ($confirmRes.state -eq "superseded") {
-                      $st.last_handled_req = [math]::Max([int]$st.last_handled_req, $reqTs)
-                      $st.last_resolution = "superseded"
-                      $st.superseded_by_run_id = [int]$confirmRes.pub_run_id
-                      $st.consecutive_failures = 0
-                      Clear-PendingState $st
-                      Save-SensorState $st
-                      Write-Host "$(Get-Date -Format 'HH:mm:ss') [대체 완료/superseded] 공개 run_id=$($confirmRes.pub_run_id)가 커밋 포함 확인"
-                    } else {
-                      if ($confirmRes.state -eq "advanced_unverified") {
-                        $st.pending_mismatch_checks = [int]$st.pending_mismatch_checks + 1
+                    if ([string]::IsNullOrWhiteSpace($provenCommit)) {
+                      # Publisher exited 0 without producing a commit for (run_id, req) (e.g. no-op after another request published)
+                      $probe = Resolve-PublicReleaseStatus -ExpectedRunId $expectedRunId -PendingCommit ""
+                      $st.pending_commit = ""
+                      $st.last_pushed_commit = ""
+                      if ($probe.pub_run_id -ge $expectedRunId) {
+                        $st.last_resolution = "external_run_observed"
+                        $st.superseded_by_run_id = [int]$probe.pub_run_id
+                      } else {
+                        $st.last_resolution = "uncommitted_push_interrupted"
+                        $st.superseded_by_run_id = 0
                       }
+                      Clear-PendingState $st
                       Save-SensorState $st
-                      Write-Host "$(Get-Date -Format 'HH:mm:ss') [pending] push 완료(예산 차감 $($st.month_publishes)/$MaxMonthlyPublishes) — 공개 run_id=$expectedRunId 미확인, 다음 주기에 재확인(이중 빌드 없음)"
+                      Write-Host "$(Get-Date -Format 'HH:mm:ss') [외부 판본/무커밋] publisher 종료(0)지만 (run_id=$expectedRunId, req=$reqTs) 커밋 없음 — last_resolution=$($st.last_resolution), last_handled_req 유지($($st.last_handled_req))"
+                    } else {
+                      $st.pending_commit = $provenCommit
+                      $st.last_pushed_commit = $provenCommit
+                      $st.pending_status = "verifying"
+                      Save-SensorState $st
+
+                      $confirmRes = Wait-PublicReleaseConfirm -ExpectedRunId $expectedRunId -PendingCommit $provenCommit
+                      if ($confirmRes.state -eq "confirmed") {
+                        $st.last_handled_req = [math]::Max([int]$st.last_handled_req, $reqTs)
+                        $st.last_resolution = "confirmed"
+                        $st.superseded_by_run_id = 0
+                        $st.consecutive_failures = 0
+                        Clear-PendingState $st
+                        Save-SensorState $st
+                        Write-Host "$(Get-Date -Format 'HH:mm:ss') [완료] 공개 반영 확인 완료 (run_id=$expectedRunId · 월 누적 $($st.month_publishes)/$MaxMonthlyPublishes)"
+                      } elseif ($confirmRes.state -eq "superseded") {
+                        $st.last_handled_req = [math]::Max([int]$st.last_handled_req, $reqTs)
+                        $st.last_resolution = "superseded"
+                        $st.superseded_by_run_id = [int]$confirmRes.pub_run_id
+                        $st.consecutive_failures = 0
+                        Clear-PendingState $st
+                        Save-SensorState $st
+                        Write-Host "$(Get-Date -Format 'HH:mm:ss') [대체 완료/superseded] 공개 run_id=$($confirmRes.pub_run_id)가 커밋 포함 확인"
+                      } else {
+                        if ($confirmRes.state -eq "advanced_unverified") {
+                          $st.pending_mismatch_checks = [int]$st.pending_mismatch_checks + 1
+                        }
+                        Save-SensorState $st
+                        Write-Host "$(Get-Date -Format 'HH:mm:ss') [pending] push 완료(예산 차감 $($st.month_publishes)/$MaxMonthlyPublishes) — 공개 run_id=$expectedRunId 미확인, 다음 주기에 재확인(이중 빌드 없음)"
+                      }
                     }
                   } else {
                     # Publish failed: if NO proven commit was created (HEAD unchanged or non-git mock), refund reservation cleanly
