@@ -107,6 +107,7 @@ OFFLINE_ANALYSIS_NAME = "wad_followup_offline_analysis.json"
 SOURCE_SCRIPTS_FOR_HASH = (
     "carbon_peel_stage1_run.py",
     "carbon_peel_stage2_run.py",
+    "carbon_peel_stage4_box4x4_run.py",
     "carbon_peel_stage5_p1_closure_run.py",
     "carbon_peel_stage6_bonus_run.py",
     "carbon_peel_stage6b_fcr_sweep_run.py",
