@@ -238,8 +238,8 @@ def _inject():
     og_v = _og_image_version()
     req_path = request.path or "/"
     og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
-    # 카카오톡 2줄 미리보기(~34자) 안에서 잘림 없이 핵심이 다 보이도록 간결하게 작성
-    default_desc = "전종목 반등 신호·업종 히트맵·6컷 웹툰을 매일 아침 한눈에"
+    # 카카오톡 PC/모바일 미리보기 폭에 맞춰 제목 1줄 · 소개글 2줄 어절 단위로 딱 떨어지게 작성
+    default_desc = "매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에"
     return {
         "asset_version": _asset_version(),
         "nav": C.NAV_ITEMS,
@@ -262,8 +262,8 @@ def home():
         "home.html",
         active="home",
         title="모닝 브리핑",
-        og_title="국장 반등 데스크 — 오늘의 국장 브리핑",
-        og_description="전종목 반등 신호·업종 히트맵·6컷 웹툰을 매일 아침 한눈에",
+        og_title="국장 반등 데스크 — 모닝 브리핑",
+        og_description="매일 아침 9시, 반등 신호·업종 히트맵, 6컷 웹툰 한눈에",
         S=snap,
         B=briefing,
     )
@@ -277,8 +277,8 @@ def screener():
         "screener.html",
         active="screener",
         title="반등 신호 스크리너",
-        og_title="국장 반등 데스크 — 전종목 반등 스크리너",
-        og_description="코스피·코스닥·ETF 반등 신호와 재무·기술 조건을 한눈에 검색",
+        og_title="국장 반등 데스크 — 반등 스크리너",
+        og_description="코스피·코스닥·ETF 전종목 반등 신호, 재무·기술 한눈에",
         S=snap,
         sectors=sectors,
     )
@@ -299,9 +299,8 @@ def _render_comic_for_date(req_date: str | None):
         if (active_date and _DATE_RE.match(str(active_date)))
         else "/api/briefing.json"
     )
-    comic_title = (selected_comic or {}).get("title") or "오늘의 6컷 시황 웹툰"
-    comic_og_title = f"{comic_title} — 국장 반등 데스크"
-    comic_og_desc = "오늘 증시 핫이슈 5건 팩트체크와 6컷 시황 웹툰을 1분 만에"
+    comic_og_title = "국장 반등 데스크 — 6컷 시황 웹툰"
+    comic_og_desc = "오늘 증시 주요 뉴스·유튜브 팩트체크, 6컷 웹툰 1분 요약"
     return render_template(
         "comic.html",
         active="comic",
