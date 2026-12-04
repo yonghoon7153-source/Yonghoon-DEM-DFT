@@ -95,10 +95,13 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
         "using emotion, hubris, foreshadowing, "
         "comic timing, visual gags (vibrating phone, soul leaving body, lunch receipt, kimbap, raincloud), and a laugh-out-loud "
         "punchline. Use only 1-2 accurate trigger numbers total (with index name, observation time, and '전일 대비' when showing %). "
-        "Make EVERY episode visually fresh and varied (different locations, color moods, camera angles, header styling, "
-        "AND fresh relatable Korean everyday characters fitting that day's story — characters do NOT need to be fixed to the "
-        "same two people every day! Keep the clean, expressive Korean webtoon/instatoon lineart style; NEVER clone yesterday's "
-        "poses or layout; NO '1컷/2컷' caption boxes). Keep time-of-day actions 100% realistic for Korean daily life! "
+        "Keep ONE cohesive, signature brand color & illustration tone across all 6 panels matching the warm, calm, matte "
+        "editorial Korean webtoon palette of 2026-12-03 (soft cream/beige sunlit backgrounds, muted slate/navy/olive accents, "
+        "crisp clean black ink lineart, flat matte gouache coloring — NEVER jump randomly between neon pink, dark storm "
+        "clouds, and harsh orange anime speedlines across panels; reserve ONE restrained burst accent for the single shock "
+        "panel at most). While keeping this consistent calm brand tone, make EVERY episode's story, cast, location, camera "
+        "angles, and topic completely fresh (do NOT clone yesterday's poses/layout; characters may change freely every day; "
+        "NO '1컷/2컷' caption boxes). Keep time-of-day actions 100% realistic for Korean daily life! "
         "Include exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.' and accurate speech bubble tails." + cameo_hint
     )
 
