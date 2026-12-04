@@ -166,6 +166,8 @@ def test_open_graph_kakaotalk_preview_meta_and_png():
         assert 'property="og:image:width" content="1200"' in html
         assert 'property="og:image:height" content="630"' in html
         assert 'name="twitter:card" content="summary_large_image"' in html
+        m_desc = re.search(r'property="og:description"\s+content="([^"]+)"', html)
+        assert m_desc and len(m_desc.group(1)) <= 36, f"og:description too long for KakaoTalk on {route}: {m_desc and m_desc.group(1)}"
 
     hdr_txt = F.headers_file("default-src 'self'")
     assert "/static/og-card.png" in hdr_txt

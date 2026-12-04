@@ -235,17 +235,11 @@ def _inject():
         if job and job.next_run_time:
             next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
     meta = snap.get("meta", {})
-    analyzed = int(meta.get("analyzed_count") or 0)
-    as_of = str(meta.get("as_of_date") or "")
     og_v = _og_image_version()
     req_path = request.path or "/"
     og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
-    default_desc = (
-        f"{as_of} 기준 · 코스피·코스닥·ETF {analyzed:,}종목 반등 신호, 주간 업종 히트맵, "
-        "AI 핫이슈 팩트체크와 6컷 시황 웹툰을 한눈에 보는 모닝 대시보드."
-        if analyzed
-        else "코스피·코스닥·ETF 전종목 반등 신호, 업종 히트맵, AI 핫이슈 팩트체크와 6컷 시황 웹툰 모닝 대시보드."
-    )
+    # 카카오톡 2줄 미리보기(~34자) 안에서 잘림 없이 핵심이 다 보이도록 간결하게 작성
+    default_desc = "전종목 반등 신호·업종 히트맵·6컷 웹툰을 매일 아침 한눈에"
     return {
         "asset_version": _asset_version(),
         "nav": C.NAV_ITEMS,
@@ -264,14 +258,30 @@ def _inject():
 def home():
     snap = C.load_snapshot()
     briefing = _sanitize_public_briefing(C.load_briefing())
-    return render_template("home.html", active="home", title="모닝 브리핑", S=snap, B=briefing)
+    return render_template(
+        "home.html",
+        active="home",
+        title="모닝 브리핑",
+        og_title="국장 반등 데스크 — 오늘의 국장 브리핑",
+        og_description="전종목 반등 신호·업종 히트맵·6컷 웹툰을 매일 아침 한눈에",
+        S=snap,
+        B=briefing,
+    )
 
 
 @app.route("/screener")
 def screener():
     snap = C.load_snapshot()
     sectors = [s["sector"] for s in snap.get("sectors", [])]
-    return render_template("screener.html", active="screener", title="반등 신호 스크리너", S=snap, sectors=sectors)
+    return render_template(
+        "screener.html",
+        active="screener",
+        title="반등 신호 스크리너",
+        og_title="국장 반등 데스크 — 전종목 반등 스크리너",
+        og_description="코스피·코스닥·ETF 반등 신호와 재무·기술 조건을 한눈에 검색",
+        S=snap,
+        sectors=sectors,
+    )
 
 
 def _render_comic_for_date(req_date: str | None):
@@ -290,8 +300,8 @@ def _render_comic_for_date(req_date: str | None):
         else "/api/briefing.json"
     )
     comic_title = (selected_comic or {}).get("title") or "오늘의 6컷 시황 웹툰"
-    comic_og_title = f"{comic_title} — 국장 반등 데스크 ({active_date})" if active_date else f"{comic_title} — 국장 반등 데스크"
-    comic_og_desc = f"{active_date} 시황 6컷 웹툰과 AI 뉴스·유튜브 핫이슈 5건 팩트체크 요약 · 코스피·코스닥 전종목 반등 신호 대시보드."
+    comic_og_title = f"{comic_title} — 국장 반등 데스크"
+    comic_og_desc = "오늘 증시 핫이슈 5건 팩트체크와 6컷 시황 웹툰을 1분 만에"
     return render_template(
         "comic.html",
         active="comic",
