@@ -172,3 +172,34 @@ def test_open_graph_kakaotalk_preview_meta_and_png():
     hdr_txt = F.headers_file("default-src 'self'")
     assert "/static/og-card.png" in hdr_txt
     assert "Cross-Origin-Resource-Policy: cross-origin" in hdr_txt
+
+
+def test_large_font_mode_toggle_present_and_csp_clean():
+    client = web_app.app.test_client()
+    for route in ("/", "/screener", "/comic", "/guide", "/faq"):
+        resp = client.get(route)
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert 'id="fontbtn"' in html
+        assert 'aria-pressed="false"' in html
+        assert "큰글자" in html
+
+    tokens_css = (Path(web_app.app.static_folder) / "css" / "tokens.css").read_text(encoding="utf-8")
+    boot_js = (Path(web_app.app.static_folder) / "js" / "boot.js").read_text(encoding="utf-8")
+    assert ':root[data-font="large"]' in tokens_css
+    assert "krx_font_scale" in boot_js
+    assert 'setAttribute("data-font", "large")' in boot_js
+
+
+def test_tradingview_style_chart_assets_wired():
+    client = web_app.app.test_client()
+    resp = client.get("/screener")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "js/tv_chart.js" in html
+
+    tv_js = (Path(web_app.app.static_folder) / "js" / "tv_chart.js").read_text(encoding="utf-8")
+    app_js = (Path(web_app.app.static_folder) / "js" / "app.js").read_text(encoding="utf-8")
+    for token in ("calcBB", "calcRSI", "calcMACD", "calcStoch", "openExpandModal", "KrxTvChart"):
+        assert token in tv_js
+    assert "https://kr.tradingview.com/chart/?symbol=KRX:" in app_js

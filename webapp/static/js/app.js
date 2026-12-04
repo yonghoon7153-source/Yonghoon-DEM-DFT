@@ -486,13 +486,12 @@
               '<button type="button" class="tf-btn" data-tf="week">주봉</button>' +
               "</div>";
           }
-          html += '<span>일봉 RSI(14) <b class="mono">' + (d.rsi14 !== undefined && d.rsi14 !== null ? d.rsi14 : "—") + '</b> · <span style="color:var(--accent);">-- 5</span> · <span style="color:var(--gold);">— 20</span></span>';
+          html += '<span><span style="color:var(--accent);">— 5</span> · <span style="color:var(--gold);">— 20</span> · <span style="color:#9b59b6;">— 60</span></span>';
           html += "</div>";
           if (!IS_STATIC) {
-            html += '<div class="mono muted" id="drawer-chart-period" style="font-size:11px;margin-bottom:3px;">일봉 (최근 ' + d.chart.length + "거래일)</div>";
+            html += '<div class="mono muted" id="drawer-chart-period" style="font-size:11px;margin-bottom:4px;">일봉 (최근 ' + d.chart.length + "거래일)</div>";
           }
-          html += '<div class="chart-readout" id="drawer-chart-readout"></div>';
-          html += '<div id="drawer-chart-svg">' + renderCandleSvg(d.chart, "day") + "</div>";
+          html += '<div id="drawer-chart-svg"></div>';
           html += "</div>";
         }
 
@@ -530,8 +529,9 @@
           html += '<div class="check-sec"><h3><span>종목 최신 뉴스</span></h3><div id="drawer-news" class="muted" style="font-size:var(--fs-xs);">조회 중…</div></div>';
         }
 
-        // P0-9: Replace /order deeplink with stock info (/overview) link
+        // P0-9: Replace /order deeplink with stock info (/overview) link + TradingView direct chart link
         html += '<div class="ext-links">';
+        html += '<a href="https://kr.tradingview.com/chart/?symbol=KRX:' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">트레이딩뷰 차트 ↗</a>';
         html += '<a href="https://tossinvest.com/stocks/A' + encodeURIComponent(d.code) + '/overview" target="_blank" rel="noopener noreferrer">토스증권 종목정보 ↗</a>';
         html += '<a href="https://finance.naver.com/item/main.naver?code=' + encodeURIComponent(d.code) + '" target="_blank" rel="noopener noreferrer">네이버증권 ↗</a>';
         html += '<a href="https://dart.fss.or.kr/dsab007/main.do?option=corp" target="_blank" rel="noopener noreferrer">DART 공시 ↗</a>';
@@ -541,12 +541,33 @@
 
         body.innerHTML = html;
 
-        // Bind interactive candle hover/touch/keyboard & race-safe timeframe switcher
+        // Bind interactive TradingView-style multi-pane indicator chart & race-safe timeframe switcher
         var svgHost = document.getElementById("drawer-chart-svg");
         var tfStrip = document.getElementById("drawer-tf-strip");
         var chartCache = { day: d.chart || [] };
+        var stockTitle = (d.name || "") + " (" + d.code + ")";
+
+        function mountDrawerChart(bars, tfKey) {
+          if (!svgHost) return;
+          var pTag = document.getElementById("drawer-chart-period");
+          if (pTag && bars && bars.length) {
+            var staticSuffix = IS_STATIC ? " · 공개판 일봉 전용" : "";
+            pTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + bars.length + "봉" + staticSuffix;
+          }
+          if (window.KrxTvChart && typeof window.KrxTvChart.mount === "function") {
+            window.KrxTvChart.mount(svgHost, bars, {
+              tfLabel: TF_LABELS[tfKey] || tfKey,
+              stockTitle: stockTitle,
+              onExpand: window.KrxTvChart.openExpandModal,
+            });
+          } else {
+            svgHost.innerHTML = '<div class="chart-readout" id="drawer-chart-readout"></div>' + renderCandleSvg(bars, tfKey);
+            bindChartInteraction(svgHost, bars, tfKey);
+          }
+        }
+
         if (svgHost && d.chart && d.chart.length) {
-          bindChartInteraction(svgHost, d.chart, "day");
+          mountDrawerChart(d.chart, "day");
         }
         if (tfStrip && svgHost && !IS_STATIC) {
           tfStrip.addEventListener("click", function (ev) {
@@ -564,19 +585,16 @@
             tfStrip.querySelectorAll(".tf-btn").forEach(function (b) {
               b.classList.toggle("active", b === btn);
             });
-            var ro = document.getElementById("drawer-chart-readout");
             var pTag = document.getElementById("drawer-chart-period");
             if (pTag) pTag.textContent = (TF_LABELS[tf] || tf) + " · 불러오는 중…";
 
             if (chartCache[tf] && chartCache[tf].length) {
-              svgHost.innerHTML = renderCandleSvg(chartCache[tf], tf);
-              bindChartInteraction(svgHost, chartCache[tf], tf);
+              mountDrawerChart(chartCache[tf], tf);
               return;
             }
 
             // Clear stale previous timeframe immediately so old bars NEVER remain under new button
             svgHost.innerHTML = '<div class="chart-state">' + escapeHtml(TF_LABELS[tf] || tf) + " 데이터를 불러오는 중…</div>";
-            if (ro) ro.textContent = (TF_LABELS[tf] || tf) + " 조회 중…";
 
             var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
             chartAbort = ctrl;
@@ -590,18 +608,15 @@
                 chartCache[tf] = bars;
                 if (!bars.length) {
                   svgHost.innerHTML = '<div class="chart-state">선택한 주기(' + escapeHtml(TF_LABELS[tf] || tf) + ") 데이터가 없습니다.</div>";
-                  if (ro) ro.textContent = "선택한 주기 데이터 없음";
                   if (pTag) pTag.textContent = (TF_LABELS[tf] || tf) + " · 데이터 없음";
                   return;
                 }
-                svgHost.innerHTML = renderCandleSvg(bars, tf);
-                bindChartInteraction(svgHost, bars, tf);
+                mountDrawerChart(bars, tf);
               })
               .catch(function (err) {
                 if (err && err.name === "AbortError") return;
                 if (reqId !== chartReqSeq || activeDrawerCode !== d.code || activeDrawerTf !== tf) return;
                 svgHost.innerHTML = '<div class="chart-state">선택한 주기(' + escapeHtml(TF_LABELS[tf] || tf) + ") 조회에 실패했습니다.</div>";
-                if (ro) ro.textContent = "차트 조회 실패";
                 if (pTag) pTag.textContent = (TF_LABELS[tf] || tf) + " · 조회 실패";
               });
           });

@@ -98,6 +98,11 @@
         <span class="faq-bell-dot" id="faq-bell-dot" hidden aria-label="새 F&Q 소식"></span>
       </a>
 
+      <button type="button" class="icon-btn font-btn" id="fontbtn" aria-pressed="false" title="큰글자 모드로 보기" aria-label="큰글자 모드 전환">
+        <span class="font-glyph" aria-hidden="true">가+</span>
+        <span class="ft-label">큰글자</span>
+      </button>
+
       <button type="button" class="icon-btn" id="themebtn" aria-label="라이트/다크 전환">
         <svg class="ic" aria-hidden="true"><use href="#i-moon" id="tt-use"></use></svg>
         <span class="tt-label">다크</span>
@@ -180,6 +185,7 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<script src="{{ url_for('static', filename='js/tv_chart.js') }}?v={{ asset_version }}" defer></script>
 <script src="{{ url_for('static', filename='js/app.js') }}?v={{ asset_version }}" defer></script>
 </body>
 </html>

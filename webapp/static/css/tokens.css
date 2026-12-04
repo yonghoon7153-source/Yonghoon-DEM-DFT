@@ -156,3 +156,20 @@
     color-scheme: dark;
   }
 }
+
+/* ── 큰글자 모드 (시니어·모바일 가독성 강화, 버튼 1회 토글 · FOUC 없음) ── */
+:root[data-font="large"] {
+  --fs-3xl: 1.9375rem;   /* 31px */
+  --fs-2xl: 1.625rem;    /* 26px */
+  --fs-xl:  1.375rem;    /* 22px */
+  --fs-lg:  1.25rem;     /* 20px */
+  --fs-md:  1.15625rem;  /* 18.5px */
+  --fs-sm:  1.09375rem;  /* 17.5px */
+  --fs-xs:  1rem;        /* 16px */
+  --fs-2xs: .9375rem;    /* 15px */
+  --fs-3xs: .875rem;     /* 14px */
+
+  --lh-prose: 1.82;
+  --lh-ui:    1.56;
+  --lh-tight: 1.32;
+}

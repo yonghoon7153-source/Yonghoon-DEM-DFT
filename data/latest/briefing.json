@@ -1,11 +1,11 @@
 {
   "date": "2026-12-04",
   "generated_at": "2026-12-04 13:10 KST",
-  "market_line": "코스피 5,241.55 (-5.01%) · 코스닥 711.39 (-5.92%) · 원/달러 1,324.1원 · 기술 조건 5/5 충족 283종목",
+  "market_line": "코스피 5,241.55 (-5.01%) · 코스닥 711.39 (-5.92%) · 원/달러 1,324.4원 · 기술 조건 5/5 충족 215종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-04",
-    "updated_at": "2026-12-04 16:12 KST",
+    "updated_at": "2026-12-04 16:30 KST",
     "indices": [
       {
         "id": "KOSPI",
@@ -13,7 +13,7 @@
         "close": 5241.55,
         "change_pct": -5.01,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 16:11 KST",
+        "observed_at": "12-04 16:15 KST",
         "session": "마감"
       },
       {
@@ -22,16 +22,16 @@
         "close": 711.39,
         "change_pct": -5.92,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 16:11 KST",
+        "observed_at": "12-04 16:15 KST",
         "session": "마감"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1324.1,
-        "change_pct": 0.23,
+        "close": 1324.4,
+        "change_pct": 0.26,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 16:10 KST",
+        "observed_at": "12-04 16:28 KST",
         "session": "실시간/지연"
       },
       {
@@ -65,12 +65,12 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261204",
-        "observed_at": "12-04 16:11 KST",
+        "observed_at": "12-04 16:15 KST",
         "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": -4302,
-        "foreign_eok": -9663,
-        "institution_eok": 4578,
+        "personal_eok": -4180,
+        "foreign_eok": -9784,
+        "institution_eok": 4577,
         "upper": 1,
         "rise": 127,
         "steady": 24,
@@ -79,12 +79,12 @@
       },
       "KOSDAQ": {
         "bizdate": "20261204",
-        "observed_at": "12-04 16:11 KST",
+        "observed_at": "12-04 16:15 KST",
         "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": 3071,
-        "foreign_eok": 1358,
-        "institution_eok": -4348,
+        "personal_eok": 3141,
+        "foreign_eok": 1280,
+        "institution_eok": -4339,
         "upper": 8,
         "rise": 288,
         "steady": 58,
