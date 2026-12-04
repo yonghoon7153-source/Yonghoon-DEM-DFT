@@ -45,6 +45,7 @@ if (-not $createdNew) {
 }
 
 $exitCode = 0
+$fatalStop = $false
 
 function Get-GitHeadSha {
   try {
@@ -94,23 +95,28 @@ function Get-SensorState {
     day_publishes = 0
     consecutive_failures = 0
   }
-  if (Test-Path $StatePath) {
+  if (Test-Path $StatePath -PathType Leaf) {
     try {
-      $s = Get-Content $StatePath -Raw -Encoding UTF8 | ConvertFrom-Json
-      if ($null -eq $s.budget_month -or $s.budget_month -ne $curMonth) {
-        $s | Add-Member -NotePropertyName budget_month -NotePropertyValue $curMonth -Force
-        $s | Add-Member -NotePropertyName month_publishes -NotePropertyValue 0 -Force
-      }
-      if ($null -eq $s.budget_day -or $s.budget_day -ne $curDay) {
-        $s | Add-Member -NotePropertyName budget_day -NotePropertyValue $curDay -Force
-        $s | Add-Member -NotePropertyName day_publishes -NotePropertyValue 0 -Force
-      }
-      foreach ($prop in $def.PSObject.Properties) {
-        if ($null -eq $s.PSObject.Properties[$prop.Name]) {
-          $s | Add-Member -NotePropertyName $prop.Name -NotePropertyValue $prop.Value -Force
+      $raw = Get-Content $StatePath -Raw -Encoding UTF8 -ErrorAction Stop
+      if (-not [string]::IsNullOrWhiteSpace($raw)) {
+        $s = $raw | ConvertFrom-Json -ErrorAction Stop
+        if ($null -ne $s) {
+          if ($null -eq $s.budget_month -or $s.budget_month -ne $curMonth) {
+            $s | Add-Member -NotePropertyName budget_month -NotePropertyValue $curMonth -Force
+            $s | Add-Member -NotePropertyName month_publishes -NotePropertyValue 0 -Force
+          }
+          if ($null -eq $s.budget_day -or $s.budget_day -ne $curDay) {
+            $s | Add-Member -NotePropertyName budget_day -NotePropertyValue $curDay -Force
+            $s | Add-Member -NotePropertyName day_publishes -NotePropertyValue 0 -Force
+          }
+          foreach ($prop in $def.PSObject.Properties) {
+            if ($null -eq $s.PSObject.Properties[$prop.Name]) {
+              $s | Add-Member -NotePropertyName $prop.Name -NotePropertyValue $prop.Value -Force
+            }
+          }
+          return $s
         }
       }
-      return $s
     } catch {}
   }
   return $def
@@ -121,14 +127,17 @@ function Save-SensorState($obj) {
   if (!(Test-Path $dir)) {
     New-Item -ItemType Directory -Force -Path $dir -ErrorAction Stop | Out-Null
   }
+  if (Test-Path $StatePath -PathType Container) {
+    throw "Sensor state path is a directory, cannot replace: $StatePath"
+  }
   $tmp = "$StatePath.$PID.tmp"
   try {
     $json = $obj | ConvertTo-Json -Depth 4
     Set-Content -Path $tmp -Value $json -Encoding UTF8 -ErrorAction Stop
     Move-Item -Path $tmp -Destination $StatePath -Force -ErrorAction Stop
     # Read-back verification to prove reservation actually landed on disk
-    $check = Get-Content -Path $StatePath -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json
-    if ([int]$check.pending_req -ne [int]$obj.pending_req -or [int]$check.day_publishes -ne [int]$obj.day_publishes) {
+    $check = Get-Content -Path $StatePath -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+    if ($null -eq $check -or [int]$check.pending_req -ne [int]$obj.pending_req -or [int]$check.day_publishes -ne [int]$obj.day_publishes) {
       throw "Sensor state read-back mismatch after atomic replace"
     }
   } catch {
@@ -171,22 +180,29 @@ function Find-ProvenDeployCommit([string]$BaseSha, [int]$ExpectedRunId, [int]$Pe
       $c = ([string]$rawC).Trim().ToLower()
       if (-not ($c -match '^[0-9a-f]{7,40}$')) { continue }
 
-      # 1) Explicit provenance tag in commit message: both run_id AND req match!
+      # 1) When PendingReq > 0, STRICTLY require BOTH run_id AND req provenance match!
+      #    Never accept a commit from another request (e.g. req=777) or a maintenance-only commit inheriting release.json.
       $msg = (@(& git -C $Root log -1 --format=%B $c 2>$null) -join "`n")
-      if ($PendingReq -gt 0 -and ($msg -match "run_id=${ExpectedRunId}\b") -and ($msg -match "req=${PendingReq}\b")) {
-        return $c
+      if ($PendingReq -gt 0) {
+        if (($msg -match "run_id=${ExpectedRunId}\b") -and ($msg -match "req=${PendingReq}\b")) {
+          return $c
+        }
+        continue
       }
 
-      # 2) Committed release manifest inside commit tree proves exact run_id!
+      # 2) Only when PendingReq == 0: require the commit itself to have MODIFIED a release manifest matching run_id!
+      $changedFiles = @(& git -C $Root diff-tree --no-commit-id --name-only -r $c 2>$null | ForEach-Object { ([string]$_).Trim() })
       foreach ($treePath in @("data/latest/release.json", "webapp/dist/api/release.json")) {
-        $rawRel = (@(& git -C $Root show "${c}:${treePath}" 2>$null) -join "`n")
-        if (-not [string]::IsNullOrWhiteSpace($rawRel)) {
-          try {
-            $relObj = $rawRel | ConvertFrom-Json
-            if ([int]$relObj.run_id -eq $ExpectedRunId) {
-              return $c
-            }
-          } catch {}
+        if ($changedFiles -contains $treePath) {
+          $rawRel = (@(& git -C $Root show "${c}:${treePath}" 2>$null) -join "`n")
+          if (-not [string]::IsNullOrWhiteSpace($rawRel)) {
+            try {
+              $relObj = $rawRel | ConvertFrom-Json
+              if ([int]$relObj.run_id -eq $ExpectedRunId) {
+                return $c
+              }
+            } catch {}
+          }
         }
       }
     }
@@ -286,7 +302,7 @@ try {
       # 1) Pending deploy recovery / verification: re-check public release.json WITHOUT triggering a duplicate build!
       $hasPending = ([int]$st.pending_run_id -gt 0 -and [int]$st.pending_req -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$st.pending_status))
       if ($hasPending) {
-        # Crash recovery during 'pushing': ONLY bind a commit proven by run_id/req provenance (NEVER adopt unrelated HEAD!)
+        # Crash recovery during 'pushing': ONLY bind a commit proven by BOTH run_id AND req provenance!
         if ($st.pending_status -eq "pushing" -and [string]::IsNullOrWhiteSpace([string]$st.pending_commit)) {
           $provenSha = Find-ProvenDeployCommit -BaseSha ([string]$st.pending_base_commit) -ExpectedRunId ([int]$st.pending_run_id) -PendingReq ([int]$st.pending_req)
           if (-not [string]::IsNullOrWhiteSpace($provenSha)) {
@@ -297,6 +313,29 @@ try {
           }
         }
 
+        # If STILL 'pushing' with NO proven commit (crash before commit creation), NEVER falsely confirm/supersede!
+        if ($st.pending_status -eq "pushing" -and [string]::IsNullOrWhiteSpace([string]$st.pending_commit)) {
+          $probe = Resolve-PublicReleaseStatus -ExpectedRunId ([int]$st.pending_run_id) -PendingCommit ""
+          if ($probe.pub_run_id -ge [int]$st.pending_run_id) {
+            $st.last_resolution = "external_run_observed"
+            $st.superseded_by_run_id = [int]$probe.pub_run_id
+          } else {
+            $st.last_resolution = "uncommitted_push_interrupted"
+          }
+          $st.pending_mismatch_checks = [int]$st.pending_mismatch_checks + 1
+          $elapsedPendingMin = if ([int]$st.pending_started_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.pending_started_epoch) / 60) } else { 0 }
+          if ([int]$st.pending_mismatch_checks -ge $MaxMismatchChecks -or $elapsedPendingMin -ge $PendingTimeoutMinutes) {
+            Clear-PendingState $st
+            Save-SensorState $st
+            Write-Host "$(Get-Date -Format 'HH:mm:ss') [경고/미증명 중단] 요청=$($st.last_pushed_req) 커밋 증거 없음(외부 run=$($probe.pub_run_id)) — 거짓 완료 없이 대기 해제"
+          } else {
+            Save-SensorState $st
+            Write-Host "$(Get-Date -Format 'HH:mm:ss') [경고/커밋 미증명] 요청=$($st.pending_req) run=$($st.pending_run_id) 배포 커밋 미확인 — 거짓 완료 보류 ($($st.pending_mismatch_checks)/$MaxMismatchChecks)"
+            if ($Once) { break }
+            Start-Sleep -Seconds $sleepSec
+            continue
+          }
+        } else {
         $res = Resolve-PublicReleaseStatus -ExpectedRunId ([int]$st.pending_run_id) -PendingCommit ([string]$st.pending_commit)
         if ($res.state -eq "confirmed") {
           $st.last_handled_req = [math]::Max([int]$st.last_handled_req, [int]$st.pending_req)
@@ -347,6 +386,7 @@ try {
             continue
           }
         }
+        }
       }
 
       if (-not (Test-KrxMarketWindow)) {
@@ -364,16 +404,20 @@ try {
         if ($reqTs -gt [int]$st.last_handled_req) {
           # Guard against 31+ minute delayed rollout: NEVER re-push a request that was ALREADY pushed!
           if ($reqTs -le [int]$st.last_pushed_req -and [int]$st.last_pushed_run_id -gt 0) {
-            $delayedRes = Resolve-PublicReleaseStatus -ExpectedRunId ([int]$st.last_pushed_run_id) -PendingCommit ([string]$st.last_pushed_commit)
-            if ($delayedRes.state -eq "confirmed" -or $delayedRes.state -eq "superseded") {
-              $st.last_handled_req = [math]::Max([int]$st.last_handled_req, [int]$st.last_pushed_req)
-              $st.last_resolution = $delayedRes.state
-              $st.superseded_by_run_id = if ($delayedRes.state -eq "superseded") { [int]$delayedRes.pub_run_id } else { 0 }
-              $st.consecutive_failures = 0
-              Save-SensorState $st
-              Write-Host "$(Get-Date -Format 'HH:mm:ss') [지연 반영 확인] 기발행 요청($reqTs · run_id=$($st.last_pushed_run_id)) 공개 반영 완료($($delayedRes.state))"
+            if ([string]::IsNullOrWhiteSpace([string]$st.last_pushed_commit) -and ($st.last_resolution -eq "external_run_observed" -or $st.last_resolution -eq "uncommitted_push_interrupted")) {
+              Write-Host "$(Get-Date -Format 'HH:mm:ss') [보류/커밋 미증명] 요청($reqTs) 배포 커밋 증거 없음 — 거짓 완료 및 중복 push 차단"
             } else {
-              Write-Host "$(Get-Date -Format 'HH:mm:ss') [지연 대기] 요청($reqTs)은 이미 run_id=$($st.last_pushed_run_id)로 발행됨 — 중복 push 없이 공개 반영만 재확인"
+              $delayedRes = Resolve-PublicReleaseStatus -ExpectedRunId ([int]$st.last_pushed_run_id) -PendingCommit ([string]$st.last_pushed_commit)
+              if (($delayedRes.state -eq "confirmed" -or $delayedRes.state -eq "superseded") -and -not [string]::IsNullOrWhiteSpace([string]$st.last_pushed_commit)) {
+                $st.last_handled_req = [math]::Max([int]$st.last_handled_req, [int]$st.last_pushed_req)
+                $st.last_resolution = $delayedRes.state
+                $st.superseded_by_run_id = if ($delayedRes.state -eq "superseded") { [int]$delayedRes.pub_run_id } else { 0 }
+                $st.consecutive_failures = 0
+                Save-SensorState $st
+                Write-Host "$(Get-Date -Format 'HH:mm:ss') [지연 반영 확인] 기발행 요청($reqTs · run_id=$($st.last_pushed_run_id)) 공개 반영 완료($($delayedRes.state))"
+              } else {
+                Write-Host "$(Get-Date -Format 'HH:mm:ss') [지연 대기] 요청($reqTs)은 이미 run_id=$($st.last_pushed_run_id)로 발행됨 — 중복 push 없이 공개 반영만 재확인"
+              }
             }
           } elseif ([int]$st.month_publishes -ge $MaxMonthlyPublishes) {
             Write-Host "$(Get-Date -Format 'HH:mm:ss') [예산 초과] 월간 자동 배포 상한($MaxMonthlyPublishes회) 도달 — 09:00 정기 발행 예산 보존"
@@ -427,8 +471,9 @@ try {
                   Save-SensorState $st
                   $reservedOk = $true
                 } catch {
-                  Write-Host "$(Get-Date -Format 'HH:mm:ss') [치명/중단] 예약 상태 파일 원자 저장 실패 — push 호출 전면 중단: $($_.Exception.Message)"
+                  Write-Host "$(Get-Date -Format 'HH:mm:ss') [치명/중단] 예약 상태 파일 원자 저장 실패 — push 호출 및 상시 루프 전면 중단: $($_.Exception.Message)"
                   $exitCode = 1
+                  $fatalStop = $true
                 }
 
                 if ($reservedOk) {
@@ -503,7 +548,7 @@ try {
       if ($Once) { $exitCode = 1 }
     }
 
-    if ($Once) { break }
+    if ($fatalStop -or $Once) { break }
     Start-Sleep -Seconds $sleepSec
   }
 } finally {

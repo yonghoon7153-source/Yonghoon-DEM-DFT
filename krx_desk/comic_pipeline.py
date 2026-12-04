@@ -288,27 +288,19 @@ def register_comic_images(
     manifest["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Follow active release pointer first (consistent with web & DB), then sync latest/ mirror if same release
-    active_dir = db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
-    candidate_paths: list[Path] = [active_dir / "briefing.json"]
-    if LATEST_DIR.resolve() != active_dir.resolve():
-        lat_cur = LATEST_DIR / "current.json"
-        same_rel = False
-        if lat_cur.exists():
+    # Preserve immutability of already-published releases!
+    # NEVER mutate data/releases/<run>/briefing.json or data/latest/briefing.json in-place
+    # (which would break release.json SHA-256 checksums). webapp/content.py binds comic manifests
+    # dynamically from COMICS_DIR/<date>/manifest.json on render. Only seed the date archive
+    # copy inside COMICS_DIR/<date>/briefing_<date>.json if absent.
+    day_brief_path = day_dir / f"briefing_{date_str}.json"
+    if not day_brief_path.exists():
+        active_brief = load_active_briefing(DATA_DIR, LATEST_DIR)
+        if active_brief and active_brief.get("date") == date_str:
+            day_copy = dict(active_brief)
+            day_copy["comic"] = manifest
             try:
-                same_rel = str(json.loads(lat_cur.read_text(encoding="utf-8")).get("release_dir") or "") == active_dir.name
-            except Exception:
-                same_rel = False
-        if same_rel:
-            candidate_paths.append(LATEST_DIR / "briefing.json")
-
-    for briefing_path in candidate_paths:
-        if briefing_path.exists():
-            try:
-                briefing = json.loads(briefing_path.read_text(encoding="utf-8"))
-                if briefing.get("date") == date_str:
-                    briefing["comic"] = manifest
-                    briefing_path.write_text(json.dumps(briefing, ensure_ascii=False, indent=2), encoding="utf-8")
+                day_brief_path.write_text(json.dumps(day_copy, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             except Exception:
                 pass
     return manifest

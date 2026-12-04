@@ -937,3 +937,194 @@ def test_p1_local_flask_faq_idempotency_and_201_sql_lookup(tmp_path, monkeypatch
     g_single = client.get(f"/api/faq?id={n201_id}")
     assert g_single.status_code == 200
     assert g_single.get_json()["note"]["id"] == n201_id
+
+
+def test_p1_watcher_continuous_reservation_exit_and_same_run_other_request_rejection(tmp_path):
+    """P1: 상시 모드(-Once 없음) 예약 실패 시 2차 배치 0회·push 0회·자연 exit 1 + 타 요청(777)+maintenance 커밋 오인 차단."""
+    if os.name != "nt":
+        pytest.skip("Windows PowerShell watcher test")
+
+    repo = tmp_path / "repo_cont"
+    (repo / "scripts").mkdir(parents=True)
+    (repo / "data" / "latest").mkdir(parents=True)
+    shutil.copy2(ROOT / "scripts" / "watch_refresh_sensor.ps1", repo / "scripts" / "watch_refresh_sensor.ps1")
+
+    def _git(*args):
+        return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+
+    _git("init", "-b", "todaykospi")
+    _git("config", "user.email", "test@local")
+    _git("config", "user.name", "Test")
+    (repo / "seed.txt").write_text("base\n", encoding="utf-8")
+    _git("add", "-A")
+    _git("commit", "-m", "base")
+    c_base = _git("rev-parse", "HEAD")
+
+    batch_log = repo / "batch_count.txt"
+    push_log = repo / "push_count.txt"
+    (repo / "scripts" / "run_daily.ps1").write_text(
+        "param([switch]$Fast)\n$root = Split-Path -Parent $PSScriptRoot\nAdd-Content (Join-Path $root 'batch_count.txt') 'batch'\nexit 0\n",
+        encoding="utf-8",
+    )
+    (repo / "scripts" / "publish_todaykospi.ps1").write_text(
+        "param([string]$Message='')\n$root = Split-Path -Parent $PSScriptRoot\nAdd-Content (Join-Path $root 'push_count.txt') 'push'\nexit 0\n",
+        encoding="utf-8",
+    )
+    (repo / "data" / "current_release.json").write_text(json.dumps({"run_id": 23}), encoding="utf-8")
+
+    mock_state = {"signal": {"enabled": True, "requested_at": 1796400200}, "release": {"run_id": 22}}
+
+    class _Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            pass
+
+        def do_GET(self):
+            payload = mock_state["signal"] if self.path.startswith("/api/refresh-signal") else mock_state["release"]
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    srv = socketserver.TCPServer(("127.0.0.1", 0), _Handler)
+    port = srv.server_address[1]
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    mutex_name = f"Local\\KRXWatcherCont_{uuid.uuid4().hex}"
+
+    state_file = repo / "data" / "sensor_state.json"
+    try:
+        # 1) Continuous mode (NO -Once!) with unwritable sensor_state.json -> MUST exit 1 naturally, 1st batch only, 0 pushes!
+        state_file.mkdir(parents=True)
+        r_cont = subprocess.run(
+            [
+                "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                "-File", str(repo / "scripts" / "watch_refresh_sensor.ps1"),
+                "-SignalUrl", f"http://127.0.0.1:{port}/api/refresh-signal",
+                "-ReleaseUrl", f"http://127.0.0.1:{port}/api/release.json",
+                "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
+                "-MutexName", mutex_name, "-AllowOffHours",
+            ],
+            capture_output=True, text=True, timeout=15, check=False,
+        )
+        assert r_cont.returncode == 1, f"Expected natural exit 1 in continuous mode, got {r_cont.returncode}"
+        assert len(batch_log.read_text(encoding="utf-8").splitlines()) == 1, "Continuous mode must NOT enter a 2nd batch!"
+        assert not push_log.exists(), "Publisher must NOT be called when reservation save fails!"
+        state_file.rmdir()
+
+        # 2) Another request (req=777) commits same run_id=23, followed by maintenance.txt-only commit -> req=200 MUST NOT be marked superseded/confirmed!
+        (repo / "data" / "latest" / "release.json").write_text(json.dumps({"run_id": 23}), encoding="utf-8")
+        _git("add", "data/latest/release.json")
+        _git("commit", "-m", "deploy(todaykospi): visitor refresh [run_id=23 req=777]")
+        (repo / "maintenance.txt").write_text("ops note\n", encoding="utf-8")
+        _git("add", "maintenance.txt")
+        _git("commit", "-m", "chore: update maintenance.txt")
+        c_maint = _git("rev-parse", "HEAD")
+
+        now_ep = int(time.time())
+        state_file.write_text(
+            json.dumps({
+                "last_handled_req": 0,
+                "last_pushed_req": 200,
+                "last_pushed_run_id": 23,
+                "last_pushed_commit": "",
+                "last_publish_epoch": now_ep - 60,
+                "pending_req": 200,
+                "pending_run_id": 23,
+                "pending_base_commit": c_base,
+                "pending_commit": "",
+                "pending_status": "pushing",
+                "pending_started_epoch": now_ep - 60,
+                "pending_mismatch_checks": 0,
+                "budget_month": time.strftime("%Y-%m"),
+                "month_publishes": 1,
+                "budget_day": time.strftime("%Y-%m-%d"),
+                "day_publishes": 1,
+            }),
+            encoding="utf-8",
+        )
+        mock_state["signal"] = {"enabled": True, "requested_at": 200}
+        mock_state["release"] = {"run_id": 24, "base_commit": c_maint, "commit": c_maint}
+
+        for _ in range(4):
+            r_chk = subprocess.run(
+                [
+                    "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+                    "-File", str(repo / "scripts" / "watch_refresh_sensor.ps1"),
+                    "-SignalUrl", f"http://127.0.0.1:{port}/api/refresh-signal",
+                    "-ReleaseUrl", f"http://127.0.0.1:{port}/api/release.json",
+                    "-PollSeconds", "1", "-ConfirmAttempts", "1", "-ConfirmIntervalSeconds", "0",
+                    "-MaxMismatchChecks", "3", "-MutexName", mutex_name, "-AllowOffHours", "-Once",
+                ],
+                capture_output=True, text=True, timeout=15, check=False,
+            )
+            assert r_chk.returncode == 0
+        st_final = json.loads(state_file.read_text(encoding="utf-8-sig"))
+        assert st_final["last_handled_req"] == 0, "Request 200 was falsely completed via req=777/maintenance commit!"
+        assert st_final["pending_commit"] == ""
+        assert st_final["last_resolution"] == "external_run_observed"
+        assert not push_log.exists()
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+def test_p0_comic_registration_preserves_published_release_checksums_and_displays_comic(tmp_path, monkeypatch):
+    """P0: 만화 등록(register_comic_images)이 이미 발행된 릴리스와 미러의 4대 JSON 해시를 절대 변경하지 않으면서 화면에 정상 결합."""
+    from krx_desk import comic_pipeline as CP
+
+    tdb = tmp_path / "comic_imm.db"
+    db.init_db(tdb)
+    latest = tmp_path / "latest"
+    comics_dir = tmp_path / "comics"
+    comics_dir.mkdir(parents=True)
+
+    code = "005930"
+    bkt = analyzer.detail_bucket(code)
+    st = tmp_path / "releases" / "run_26"
+    st.mkdir(parents=True)
+    (st / "details").mkdir()
+    for i in range(64):
+        (st / "details" / f"{i:02d}.json").write_text(
+            json.dumps({code: {"code": code}} if f"{i:02d}" == bkt else {}),
+            encoding="utf-8",
+        )
+    top = [{"code": code, "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
+    snap = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
+    (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+    (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
+    (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+    (st / "briefing.json").write_text(
+        json.dumps({"date": "2026-12-04", "market_line": "코스피 5,650", "hot_topics": [], "news": [], "youtube": [], "comic": None}),
+        encoding="utf-8",
+    )
+
+    manifest_rel = run_daily._promote_release(st, latest, run_id=26, as_of_date="2026-12-04", snapshot=snap, db_path=tdb)
+    before_hashes = {
+        fname: run_daily._sha256_file(st / fname)
+        for fname in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
+    }
+    assert before_hashes == manifest_rel["checksums"]
+
+    # Register a new comic sheet image via comic_pipeline.register_comic_images
+    monkeypatch.setattr(CP, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(CP, "LATEST_DIR", latest)
+    monkeypatch.setattr(CP, "COMICS_DIR", comics_dir)
+    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "LATEST_DIR", latest)
+    monkeypatch.setattr(C, "COMICS_DIR", comics_dir)
+
+    src_sheet = tmp_path / "new_sheet.jpg"
+    src_sheet.write_bytes(b"\xff\xd8\xff\xe0MOCK_JPEG_BYTES_20261204")
+    CP.register_comic_images("2026-12-04", [], sheet_image=src_sheet, generator="nano_banana_6cut")
+
+    # ALL 4 core JSON checksums in BOTH immutable release AND latest mirror MUST remain 100% unchanged!
+    for base_d in (st, latest):
+        for fname, exp_sha in before_hashes.items():
+            assert run_daily._sha256_file(base_d / fname) == exp_sha, f"{base_d / fname} hash mutated!"
+
+    # And webapp/content.py dynamically binds the newly registered comic on BOTH default & date-specific loads!
+    b_latest = C.load_briefing()
+    assert b_latest is not None and b_latest["comic"]["sheet_image"] == "/comics/2026-12-04/sheet.jpg"
+    b_dated = C.load_briefing("2026-12-04")
+    assert b_dated is not None and b_dated["comic"]["sheet_image"] == "/comics/2026-12-04/sheet.jpg"
