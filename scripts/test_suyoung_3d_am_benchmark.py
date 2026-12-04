@@ -496,6 +496,14 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertFalse(bm.evaluate_3way_selection_verdict(c_oor_ar, oracle_ok, vhalf_ok)["model_selection_go"])
         c_neg_ar = json.loads(json.dumps(cand_ok)); c_neg_ar["voxel_load"]["a_real_over_a_am"] = -0.01
         self.assertFalse(bm.evaluate_3way_selection_verdict(c_neg_ar, oracle_ok, vhalf_ok)["model_selection_go"])
+        # 7h) Codex R1A-R7 R7-B01: cand_vhalf MUST enforce identical a_real_over_a_am structural QC (missing/1.001/"0.5"/NaN/bool)!
+        for bad_val in ("__DELETE__", 1.001, -0.001, "0.5", float("nan"), True):
+            vh_bad = json.loads(json.dumps(vhalf_ok))
+            if bad_val == "__DELETE__":
+                vh_bad["voxel_load"].pop("a_real_over_a_am")
+            else:
+                vh_bad["voxel_load"]["a_real_over_a_am"] = bad_val
+            self.assertFalse(bm.evaluate_3way_selection_verdict(cand_ok, oracle_ok, vh_bad)["model_selection_go"])
 
         # 8) Real CLI SELECT_3WAY end-to-end test (rc=0 on valid triplet, rc=1 on invalid triplet)
         with tempfile.TemporaryDirectory() as td:
@@ -1302,6 +1310,46 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertEqual(res_gs_ar["contact_area_role"], "diagnostic_only")
         self.assertAlmostEqual(res_gs_ar["grid_refinement"]["d_areal_abs_diagnostic"], 0.450, places=5)
         self.assertNotIn("d_areal_abs", res_gs_ar["grid_refinement"])
+
+        # (o) Codex R1A-R7 R7-A01: exact even half-cell endpoint [95.5, 95.50032] -> ONLY 96 (reject 95!),
+        #     [96.49968, 96.5] -> ONLY 96 (reject 97!), plus joint physical floor intersection (z_floor_box & z_floor_um)!
+        mask96 = np.ones((4, 4, 96), dtype=bool)
+        mask96[:, :, 95] = False
+        fv96_full = bm._solve_tau2_fv_numpy(mask96)
+        fv95_pref = bm._solve_tau2_fv_numpy(mask96[:, :, :95])
+        self.assertFalse(fv96_full["percolating"])
+        self.assertTrue(fv95_pref["percolating"] and fv95_pref["converged"])
+        t95 = round(1.0 / fv95_pref["sigma_rel"], 4)
+        base_fv96 = json.loads(json.dumps(base)); base_fv96["voxel_load"]["tau2_bulk_fv"] = t95
+        shf_fv96 = json.loads(json.dumps(shf)); shf_fv96["voxel_load"]["tau2_bulk_fv"] = t95
+        ref_ev95 = json.loads(json.dumps(ref))
+        _stamp_8c_height(ref_ev95, 11.93752)
+        ref_ev95.pop("z_lid_load_target_um")
+        ref_ev95["voxel_load"]["vox_grid"] = [160, 160, 95]
+        ref_ev95["voxel_load"]["tau_grid"] = [160, 160, 95]
+        ref_ev95["voxel_load"]["se_percolating"] = True
+        ref_ev95["voxel_load"]["tau2_bulk_fv"] = t95
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base_fv96, res_refined=ref_ev95, res_shifted=shf_fv96)["grid_shift_gate_go"])
+        ref_ev97 = json.loads(json.dumps(ref))
+        _stamp_8c_height(ref_ev97, 12.06248)
+        ref_ev97.pop("z_lid_load_target_um")
+        ref_ev97["voxel_load"]["vox_grid"] = [160, 160, 97]
+        ref_ev97["voxel_load"]["tau_grid"] = [160, 160, 97]
+        self.assertFalse(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=ref_ev97, res_shifted=shf)["grid_shift_gate_go"])
+
+        # Shared floor intersection: z_floor_box=0.025 & z_floor_um=0.50000 -> floor in [0.499995, 0.500005];
+        # top=0.621875 agrees with 11.937500 (GO), while top=0.621876 gives geom [11.937505, 11.937535] disjoint from 11.937500 (HOLD)!
+        for top_b, exp_shared in ((0.621875, True), (0.621876, False)):
+            r_sh = json.loads(json.dumps(ref))
+            r_sh["z_floor_box"] = 0.025
+            r_sh["z_floor_um"] = 0.50000
+            r_sh["z_after_load_box"] = top_b
+            r_sh["z_lid_load_target_um"] = 11.937500
+            r_sh["trace"] = [dict(phase="load_target", step=1000, z_lid_um=11.9375)]
+            r_sh["load_target_nz_expected"] = 96
+            r_sh["voxel_load"]["vox_grid"] = [160, 160, 96]
+            r_sh["voxel_load"]["tau_grid"] = [160, 160, 96]
+            self.assertEqual(bm.evaluate_grid_and_shift_sensitivity(base, res_refined=r_sh, res_shifted=shf)["grid_shift_gate_go"], exp_shared)
 
 
 if __name__ == "__main__":

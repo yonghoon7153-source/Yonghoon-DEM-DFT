@@ -1237,18 +1237,29 @@ def _extract_load_target_height_interval_um(tag, arm, lx_um, reasons):
     has_za = "z_after_load_box" in arm
     has_zf = "z_floor_box" in arm
     zf_val = None
+    floor_lo = None
+    floor_hi = None
+    norm_half = Decimal("0.0000005") * lx_dec  # producer round(..., 6) in box units
     if has_zf:
         zf_val = _extract_finite_float(arm, "z_floor_box", tag, reasons)
         if zf_val is None:
             bad = True
-        elif "z_floor_um" in arm and arm.get("z_floor_um") is not None:
-            zf_um_val = _extract_finite_float(arm, "z_floor_um", tag, reasons)
-            if zf_um_val is None:
-                bad = True
-            else:
-                if abs(_dec_num(zf_um_val) - _dec_num(zf_val) * lx_dec) > (Decimal("0.000005") + Decimal("0.0000005") * lx_dec):
-                    reasons.append(f"z_floor_mismatch:{tag}:z_floor_um={zf_um_val}_vs_box={zf_val}")
+        else:
+            zf_um_from_box = _dec_num(zf_val) * lx_dec
+            floor_lo = zf_um_from_box - norm_half
+            floor_hi = zf_um_from_box + norm_half
+            if "z_floor_um" in arm:
+                zf_um_val = _extract_finite_float(arm, "z_floor_um", tag, reasons)
+                if zf_um_val is None:
                     bad = True
+                else:
+                    unit_half = Decimal("0.000005")  # producer round(..., 5) in um
+                    zf_um_dec = _dec_num(zf_um_val)
+                    floor_lo = max(floor_lo, zf_um_dec - unit_half)
+                    floor_hi = min(floor_hi, zf_um_dec + unit_half)
+                    if floor_lo > floor_hi:
+                        reasons.append(f"z_floor_mismatch:{tag}:z_floor_um={zf_um_val}_vs_box={zf_val}")
+                        bad = True
     if has_za:
         if not has_zf:
             reasons.append(f"missing:{tag}.z_floor_box_for_z_after_load_box")
@@ -1257,15 +1268,15 @@ def _extract_load_target_height_interval_um(tag, arm, lx_um, reasons):
             za_val = _extract_finite_float(arm, "z_after_load_box", tag, reasons)
             if za_val is None:
                 bad = True
-            elif zf_val is not None:
-                dz_box = _dec_num(za_val) - _dec_num(zf_val)
-                if dz_box <= 0:
+            elif zf_val is not None and floor_lo is not None and floor_hi is not None and floor_lo <= floor_hi:
+                za_um = _dec_num(za_val) * lx_dec
+                top_lo = za_um - norm_half
+                top_hi = za_um + norm_half
+                if _dec_num(za_val) - _dec_num(zf_val) <= 0 or top_hi <= floor_lo:
                     reasons.append(f"nonpositive:{tag}.z_after_load_minus_floor")
                     bad = True
                 else:
-                    h_box = dz_box * lx_dec
-                    tol_box = Decimal("0.000001") * lx_dec  # producer round(z_after_load, 6) & round(z_floor_box, 6)
-                    intervals.append(("box", max(Decimal("0"), h_box - tol_box), h_box + tol_box))
+                    intervals.append(("box", max(Decimal("0"), top_lo - floor_hi), top_hi - floor_lo))
 
     if "z_lid_load_target_um" in arm:
         zl_top = _extract_finite_float(arm, "z_lid_load_target_um", tag, reasons)
@@ -1398,8 +1409,8 @@ def _check_arm_grid_internal_consistency(tag, arm, vl, reasons):
     nz_bed_hi = None
     if h_lo_um is not None and h_hi_um is not None:
         lx_dec = _dec_num(lx)
-        q_lo = h_lo_um * Decimal(nx_exp) / lx_dec - Decimal("1e-12")
-        q_hi = h_hi_um * Decimal(nx_exp) / lx_dec + Decimal("1e-12")
+        q_lo = h_lo_um * Decimal(nx_exp) / lx_dec
+        q_hi = h_hi_um * Decimal(nx_exp) / lx_dec
         nz_bed_lo = max(4, int(max(Decimal("0"), q_lo).to_integral_value(rounding=ROUND_HALF_EVEN)))
         nz_bed_hi = max(4, int(max(Decimal("0"), q_hi).to_integral_value(rounding=ROUND_HALF_EVEN)))
         if nz_vox is not None and not (nz_bed_lo <= nz_vox <= nz_bed_hi):
@@ -1465,6 +1476,9 @@ def _check_arm_common_qc(tag, arm, reasons):
             reasons.append(f"{tag}_invalid_contact_area_role:{vl.get('contact_area_role')!r}")
         if vl.get("se_grain_ids_valid") is not True:
             reasons.append(f"{tag}_se_grain_ids_invalid")
+        ar_val = _extract_finite_float(vl, "a_real_over_a_am", f"{tag}.voxel_load", reasons)
+        if ar_val is not None and not (0.0 <= ar_val <= 1.0):
+            reasons.append(f"out_of_range:{tag}.voxel_load.a_real_over_a_am={ar_val}")
     return vl if isinstance(vl, dict) else {}
 
 
@@ -1647,19 +1661,13 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
                 reasons.append(f"hold_time_mismatch:cand_vhalf={th_vh:.6f}_cand={th_c:.6f}")
 
     # Quantitative observables (ALL strictly required and finite; exact Decimal '<' on gated metrics;
-    # a_real_over_a_am is checked for structural finiteness/[0,1] bounds and reported diagnostic-only, R6-A01!)
+    # a_real_over_a_am structural finiteness/[0,1] bounds are enforced for ALL 3 arms in _check_arm_common_qc, R7-B01!)
     phi_c = _extract_finite_float(res_cand, "phi_at_target", "cand", reasons)
     phi_o = _extract_finite_float(res_oracle, "phi_at_target", "oracle", reasons)
     fam_c = _extract_finite_float(res_cand, "f_am_top_at_target", "cand", reasons)
     fam_o = _extract_finite_float(res_oracle, "f_am_top_at_target", "oracle", reasons)
-    ar_c = _extract_finite_float(vc, "a_real_over_a_am", "cand.voxel_load", reasons)
-    ar_o = _extract_finite_float(vo, "a_real_over_a_am", "oracle.voxel_load", reasons)
-    if ar_c is not None and not (0.0 <= ar_c <= 1.0):
-        reasons.append(f"out_of_range:cand.voxel_load.a_real_over_a_am={ar_c}")
-        ar_c = None
-    if ar_o is not None and not (0.0 <= ar_o <= 1.0):
-        reasons.append(f"out_of_range:oracle.voxel_load.a_real_over_a_am={ar_o}")
-        ar_o = None
+    ar_c = vc.get("a_real_over_a_am") if isinstance(vc.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vc.get("a_real_over_a_am"), bool) and math.isfinite(float(vc.get("a_real_over_a_am"))) and (0.0 <= float(vc.get("a_real_over_a_am")) <= 1.0) else None
+    ar_o = vo.get("a_real_over_a_am") if isinstance(vo.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vo.get("a_real_over_a_am"), bool) and math.isfinite(float(vo.get("a_real_over_a_am"))) and (0.0 <= float(vo.get("a_real_over_a_am")) <= 1.0) else None
     t_c = _extract_finite_float(vc, "tau2_bulk_fv", "cand.voxel_load", reasons)
     t_o = _extract_finite_float(vo, "tau2_bulk_fv", "oracle.voxel_load", reasons)
 
@@ -1827,14 +1835,8 @@ def evaluate_grid_and_shift_sensitivity(
         phi_a = _extract_finite_float(alt, "phi_at_target", f"{tag}.alt", reasons)
         fam_r = _extract_finite_float(ref, "f_am_top_at_target", f"{tag}.ref", reasons)
         fam_a = _extract_finite_float(alt, "f_am_top_at_target", f"{tag}.alt", reasons)
-        ar_r = _extract_finite_float(vref, "a_real_over_a_am", f"{tag}.ref.voxel_load", reasons)
-        ar_a = _extract_finite_float(valt, "a_real_over_a_am", f"{tag}.alt.voxel_load", reasons)
-        if ar_r is not None and not (0.0 <= ar_r <= 1.0):
-            reasons.append(f"out_of_range:{tag}.ref.voxel_load.a_real_over_a_am={ar_r}")
-            ar_r = None
-        if ar_a is not None and not (0.0 <= ar_a <= 1.0):
-            reasons.append(f"out_of_range:{tag}.alt.voxel_load.a_real_over_a_am={ar_a}")
-            ar_a = None
+        ar_r = vref.get("a_real_over_a_am") if isinstance(vref.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vref.get("a_real_over_a_am"), bool) and math.isfinite(float(vref.get("a_real_over_a_am"))) and (0.0 <= float(vref.get("a_real_over_a_am")) <= 1.0) else None
+        ar_a = valt.get("a_real_over_a_am") if isinstance(valt.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(valt.get("a_real_over_a_am"), bool) and math.isfinite(float(valt.get("a_real_over_a_am"))) and (0.0 <= float(valt.get("a_real_over_a_am")) <= 1.0) else None
         t_r = _extract_finite_float(vref, "tau2_bulk_fv", f"{tag}.ref.voxel_load", reasons)
         t_a = _extract_finite_float(valt, "tau2_bulk_fv", f"{tag}.alt.voxel_load", reasons)
         out_m = {}
