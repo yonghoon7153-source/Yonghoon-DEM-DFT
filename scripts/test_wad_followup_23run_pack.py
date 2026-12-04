@@ -377,7 +377,7 @@ def _write_fake_nw_caches(nw_dir: Path, lmp_bin_sha: str = pack.MOCK_SKIP_QUALIF
     }
     for sd in (202, 303):
         nw0 = dict(pack.s6.build_nonwoven_initial_cnf(seed=sd))
-        nw0["bot_grip_ids"] = list(range(1, 25))
+        nw0["bot_grip_ids"] = pack.compute_canonical_bot_grip_ids(nw0["atoms"])
         nw0["n_cross_bonds"] = 20
         nw0["settled_height_um"] = 1.63
         p = nw_dir / f"_settled_nonwoven_cnf_s{sd}.json"
@@ -1887,6 +1887,164 @@ os._exit(67)
             _, _, _, ok_sib, rsn_sib = pack.validate_nw_cache_entry(nw_sib, 303, expected_lammps_bin_sha256=MOCK_SHA_A)
             self.assertFalse(ok_sib)
             self.assertIn("periodic_geom_collision", rsn_sib)
+
+    def test_30_r6_01_bot_grip_recompute_and_coord_only_dup_rejection(self) -> None:
+        """Codex R6-01: canonical lowest-24 bot_grip_ids verification + coordinate-only periodic equivalence."""
+        with tempfile.TemporaryDirectory() as td:
+            tp = Path(td)
+            real_s101 = json.loads((pack.REPO_ROOT / pack.DEFAULT_NW_S101_REL).read_text(encoding="utf-8"))
+            s202_init = pack.s6.build_nonwoven_initial_cnf(seed=202)
+
+            # Confirm canonical s101 matches producer lowest-24 (z, id) rule (atom 36 in, atom 24 out)
+            exp_s101_bg = pack.compute_canonical_bot_grip_ids(real_s101["atoms"])
+            self.assertEqual(real_s101["bot_grip_ids"], exp_s101_bg)
+            self.assertIn(36, exp_s101_bg)
+            self.assertNotIn(24, exp_s101_bg)
+
+            # Case 1 (exact Codex R6-01): copy s101 atoms & bonds to s202, swap bot_grip_ids 36 -> 24
+            dup_grip = json.loads(json.dumps(real_s101))
+            dup_grip["angles_deg"] = list(s202_init["angles_deg"])
+            dup_grip["bot_grip_ids"] = sorted([24 if i == 36 else i for i in real_s101["bot_grip_ids"]])
+            # Layer 2 coordinate-only periodic distance MUST be 0.0 um even though bot_grip_ids differ!
+            self.assertEqual(pack.max_periodic_rel_coord_diff_um(dup_grip, real_s101), 0.0)
+
+            nw_bad1 = tp / "nw_r601_grip"
+            _write_fake_nw_caches(nw_bad1, lmp_bin_sha=MOCK_SHA_A)
+            p_s202_1 = nw_bad1 / "_settled_nonwoven_cnf_s202.json"
+            p_s202_1.write_text(json.dumps(dup_grip) + "\n", encoding="utf-8")
+            m1 = json.loads((nw_bad1 / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            m1["seeds"]["s202"]["settled_file_sha256"] = pack._sha256_file(p_s202_1)
+            m1["seeds"]["s202"]["settled_geom_sha256"] = pack.compute_settled_nw_geometry_sha256(dup_grip)
+            (nw_bad1 / pack.NW_MANIFEST_NAME).write_text(json.dumps(m1, indent=2) + "\n", encoding="utf-8")
+
+            # Direct validator rejects with bot_grip_ids mismatch
+            with self.assertRaises(RuntimeError) as ctx1:
+                pack._load_and_validate_nw_json(p_s202_1, 202)
+            self.assertIn("bot_grip_ids mismatch", str(ctx1.exception))
+
+            # New run-all MUST fail rc=1 with 0 mock invocations
+            out_new1 = tp / "out_new1"
+            calls_new1: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_new1)):
+                rc_new1 = pack.main(
+                    [
+                        "--mode", "run-all",
+                        "--out-dir", str(out_new1),
+                        "--nw-cache-dir", str(nw_bad1),
+                        "--tracks", pack.TRACK_7C,
+                        "--workers", "2",
+                        "--skip-lmp-qualify",
+                        "--mock-lmp-sha256", MOCK_SHA_A,
+                        "--confirm-design-go",
+                    ]
+                )
+            self.assertEqual(rc_new1, 1)
+            self.assertEqual(len(calls_new1), 0)
+
+            # Build legitimate 12/12 7C run, then inject R6-01 grip-swapped s202 into published cache -> offline & resume MUST reject!
+            nw_ok = tp / "nw_ok"
+            _write_fake_nw_caches(nw_ok, lmp_bin_sha=MOCK_SHA_A)
+            out_ok = tp / "out_ok"
+            calls_ok: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_ok)):
+                self.assertEqual(
+                    pack.main(
+                        [
+                            "--mode", "run-all",
+                            "--out-dir", str(out_ok),
+                            "--nw-cache-dir", str(nw_ok),
+                            "--tracks", pack.TRACK_7C,
+                            "--workers", "4",
+                            "--skip-lmp-qualify",
+                            "--mock-lmp-sha256", MOCK_SHA_A,
+                            "--confirm-design-go",
+                        ]
+                    ),
+                    0,
+                )
+            self.assertEqual(len(calls_ok), 12)
+            # Same-engine resume positive control: 0 invocations, 12/12
+            calls_res_ok: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_res_ok)):
+                self.assertEqual(
+                    pack.main(
+                        [
+                            "--mode", "run-all",
+                            "--out-dir", str(out_ok),
+                            "--nw-cache-dir", str(nw_ok),
+                            "--tracks", pack.TRACK_7C,
+                            "--workers", "4",
+                            "--skip-lmp-qualify",
+                            "--mock-lmp-sha256", MOCK_SHA_A,
+                            "--confirm-design-go",
+                        ]
+                    ),
+                    0,
+                )
+            self.assertEqual(len(calls_res_ok), 0)
+
+            # Tamper out_ok s202 cache + arm receipts with R6-01 dup_grip -> offline & resume MUST exclude s202 & null 3-seed envelope!
+            out_s202 = out_ok / "nw_cache" / "_settled_nonwoven_cnf_s202.json"
+            out_s202.write_text(json.dumps(dup_grip) + "\n", encoding="utf-8")
+            fsha1 = pack._sha256_file(out_s202)
+            gsha1 = pack.compute_settled_nw_geometry_sha256(dup_grip)
+            mo = json.loads((out_ok / "nw_cache" / pack.NW_MANIFEST_NAME).read_text(encoding="utf-8"))
+            mo["seeds"]["s202"]["settled_file_sha256"] = fsha1
+            mo["seeds"]["s202"]["settled_geom_sha256"] = gsha1
+            (out_ok / "nw_cache" / pack.NW_MANIFEST_NAME).write_text(json.dumps(mo, indent=2) + "\n", encoding="utf-8")
+            for pf in (20, 25, 30, 35):
+                rp = out_ok / "arms" / f"S7C_plam{pf}_B_s202_p95" / "receipt.json"
+                ro = json.loads(rp.read_text(encoding="utf-8"))
+                ro["nw_settled_sha256"] = fsha1
+                ro["nw_settled_geom_sha256"] = gsha1
+                rp.write_text(json.dumps(ro, indent=2) + "\n", encoding="utf-8")
+
+            self.assertEqual(pack.main(["--mode", "analyze-only", "--out-dir", str(out_ok), "--tracks", pack.TRACK_7C]), 0)
+            off1 = json.loads((out_ok / pack.OFFLINE_ANALYSIS_NAME).read_text(encoding="utf-8"))
+            self.assertEqual(off1["n_verified_arms"], 4)
+            self.assertIsNone(off1["evaluation"]["track_7c_bridge"]["per_seed"]["s202"]["bracket_nominal_MPa"])
+            self.assertIsNone(off1["evaluation"]["track_7c_bridge"]["three_seed_bracket_envelope_nominal_MPa"])
+
+            calls_res_bad: list[str] = []
+            with mock.patch.object(pack, "_run_lammps_with_deadline", side_effect=_build_mock_lammps_runner(calls_res_bad)):
+                rc_res_bad = pack.main(
+                    [
+                        "--mode", "run-all",
+                        "--out-dir", str(out_ok),
+                        "--nw-cache-dir", str(nw_bad1),
+                        "--tracks", pack.TRACK_7C,
+                        "--workers", "2",
+                        "--skip-lmp-qualify",
+                        "--mock-lmp-sha256", MOCK_SHA_A,
+                        "--confirm-design-go",
+                    ]
+                )
+            self.assertEqual(rc_res_bad, 1)
+            self.assertEqual(len(calls_res_bad), 0)
+
+            # Case 2 (defense-in-depth): identical s101 coords + canonical bot_grip_ids, but 1 cross-bond deleted -> Layer 2 coord-only check STILL rejects!
+            dup_bond = json.loads(json.dumps(real_s101))
+            dup_bond["angles_deg"] = list(s202_init["angles_deg"])
+            dup_bond["bonds"] = dup_bond["bonds"][:-1]
+            self.assertNotEqual(pack.compute_settled_nw_geometry_sha256(dup_bond), pack.CANONICAL_NW_S101_GEOM_SHA256)
+            self.assertEqual(pack.max_periodic_rel_coord_diff_um(dup_bond, real_s101), 0.0)
+            p_bond = tp / "_settled_nonwoven_cnf_s202_bond.json"
+            p_bond.write_text(json.dumps(dup_bond) + "\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError) as ctx2:
+                pack._load_and_validate_nw_json(p_bond, 202)
+            self.assertIn("periodically matches canonical s101", str(ctx2.exception))
+
+            # Case 3: legitimate distinct s202 coords with 1 bot_grip_ids swapped out of lowest 24 -> rejected!
+            s202_legit = json.loads((nw_ok / "_settled_nonwoven_cnf_s202.json").read_text(encoding="utf-8"))
+            bad_bg = list(s202_legit["bot_grip_ids"])
+            replacement_id = next(i for i in range(1, 117) if i not in bad_bg)
+            bad_bg[-1] = replacement_id
+            s202_legit["bot_grip_ids"] = sorted(bad_bg)
+            p_legit_bad = tp / "_settled_nonwoven_cnf_s202_badbg.json"
+            p_legit_bad.write_text(json.dumps(s202_legit) + "\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError) as ctx3:
+                pack._load_and_validate_nw_json(p_legit_bad, 202)
+            self.assertIn("bot_grip_ids mismatch", str(ctx3.exception))
 
 
 if __name__ == "__main__":

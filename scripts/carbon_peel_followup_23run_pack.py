@@ -71,7 +71,7 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v6"
+PACK_VERSION = "wad_followup_23run_v7"
 MOCK_SKIP_QUALIFY_SHA256 = "0" * 64
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
@@ -3163,12 +3163,24 @@ def _min_image_diff(a: float, b: float, box_len: float) -> float:
     return abs(d)
 
 
-def max_periodic_rel_coord_diff_um(nw_a: dict[str, Any], nw_b: dict[str, Any]) -> float:
-    """Boundary-free continuous periodic equivalence distance between two settled nonwoven CNFs (R4-02).
+def compute_canonical_bot_grip_ids(atoms: list[Any] | tuple[Any, ...]) -> list[int]:
+    """Derive canonical bottom-grip atom IDs matching the settler producer rule (R6-01).
 
-    Returns math.inf if box dimensions, atom IDs/types/mols, bonds, or bot_grip_ids differ.
-    Otherwise anchors lateral (x, y) to the smallest-ID atom in each structure and returns the
-    maximum over all atoms of (min_image_dx, min_image_dy, |dz|) in um.
+    Selects the 24 lowest-z CNF atoms using explicit ascending (z, atom_id) tie-breaking
+    (matching Timsort stability on ID-ordered atoms) and returns their sorted integer IDs.
+    """
+    atoms_by_id = sorted(atoms, key=lambda a: int(a[0]))
+    sorted_by_z = sorted(atoms_by_id, key=lambda a: (float(a[4]), int(a[0])))
+    return sorted(int(a[0]) for a in sorted_by_z[:24])
+
+
+def max_periodic_rel_coord_diff_um(nw_a: dict[str, Any], nw_b: dict[str, Any]) -> float:
+    """Boundary-free continuous periodic coordinate equivalence distance between two settled CNFs (R4-02/R6-01).
+
+    Returns math.inf only if box dimensions or atom count/IDs/types/mols differ. Intentionally
+    decoupled from bot_grip_ids and cross-bonds so identical CNF coordinates cannot evade duplicate
+    detection by mutating grip metadata or bond lists. Anchors lateral (x, y) to the smallest-ID
+    atom in each structure and returns max over all atoms of (min_image_dx, min_image_dy, |dz|) in um.
     """
     try:
         lx_a, ly_a = float(nw_a["Lx"]), float(nw_a["Ly"])
@@ -3183,12 +3195,6 @@ def max_periodic_rel_coord_diff_um(nw_a: dict[str, Any], nw_b: dict[str, Any]) -
     atoms_a = sorted(nw_a.get("atoms", []), key=lambda a: int(a[0]))
     atoms_b = sorted(nw_b.get("atoms", []), key=lambda a: int(a[0]))
     if len(atoms_a) != len(atoms_b) or not atoms_a:
-        return math.inf
-    if sorted(int(i) for i in nw_a.get("bot_grip_ids", [])) != sorted(int(i) for i in nw_b.get("bot_grip_ids", [])):
-        return math.inf
-    bonds_a = sorted([[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw_a.get("bonds", [])])
-    bonds_b = sorted([[int(b[0]), min(int(b[1]), int(b[2])), max(int(b[1]), int(b[2]))] for b in nw_b.get("bonds", [])])
-    if bonds_a != bonds_b:
         return math.inf
 
     x0_a = float(atoms_a[0][2]) % lx_a
@@ -3333,9 +3339,21 @@ def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], s
     if bonds_t[: len(nw0["bonds"])] != list(nw0["bonds"]):
         raise RuntimeError(f"s{seed} settled nonwoven cache intra-fiber bonds mismatch vs seed {seed} initial CNF")
     bg = nw.get("bot_grip_ids")
-    valid_ids = {a[0] for a in atoms_t}
-    if not isinstance(bg, list) or len(bg) != 24 or len(set(bg)) != 24 or not set(bg).issubset(valid_ids):
+    valid_ids = {int(a[0]) for a in atoms_t}
+    if (
+        not isinstance(bg, list)
+        or len(bg) != 24
+        or not all(isinstance(i, int) and not isinstance(i, bool) for i in bg)
+        or len(set(bg)) != 24
+        or not set(bg).issubset(valid_ids)
+    ):
         raise RuntimeError(f"s{seed} settled nonwoven cache invalid bot_grip_ids")
+    expected_bg = compute_canonical_bot_grip_ids(atoms_t)
+    if bg != expected_bg:
+        raise RuntimeError(
+            f"s{seed} settled nonwoven cache bot_grip_ids mismatch vs canonical lowest-24 atoms (R6-01): "
+            f"got {bg}, expected {expected_bg}"
+        )
     nw["atoms"] = atoms_t
     nw["bonds"] = bonds_t
     geom_sha = compute_settled_nw_geometry_sha256(nw)
@@ -3623,8 +3641,8 @@ run 0
             used_beads_per_molpair.setdefault(key, []).append((xa, ya, za))
             n_cross += 1
 
-    sorted_by_z = sorted(atoms, key=lambda a: a[4])
-    bot_grip_ids = sorted([a[0] for a in sorted_by_z[:24]])
+    sorted_by_z = sorted(atoms, key=lambda a: (float(a[4]), int(a[0])))
+    bot_grip_ids = compute_canonical_bot_grip_ids(atoms)
     z_cnf_max = max(a[4] for a in atoms) + r_cnf
     z_cnf_top20_std = statistics.pstdev([a[4] for a in sorted_by_z[-20:]])
     return {
@@ -3840,7 +3858,7 @@ def run_check_only(qualify_lmp: bool, lmp_bin: str) -> dict[str, Any]:
     s1_beds: dict[int, dict[str, Any]] = {}
     for sd in (101, 202, 303):
         nw0 = dict(s6.build_nonwoven_initial_cnf(seed=sd))
-        nw0["bot_grip_ids"] = list(range(1, 25))
+        nw0["bot_grip_ids"] = compute_canonical_bot_grip_ids(nw0["atoms"])
         nw0["n_cross_bonds"] = 20
         nw_mocks[sd] = nw0
         s1_beds[sd] = s1.build_stage1_bed(seed=sd, include_agc=True)
