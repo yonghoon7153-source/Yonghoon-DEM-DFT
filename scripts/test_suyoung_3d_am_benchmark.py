@@ -1500,7 +1500,8 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 platen_mach=mach, v_wall=v_wall, t_hold_phys=0.109487, nonfinite_count=0,
                 detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
                 ke_am_over_wext_target=0.0052, ke_se_over_wext_target=0.0031,
-                springback_pct=11.05, verdict=dict(u4_real_load_verified=True),
+                z_bed_load_um=12.0000, z_bed_unload_um=13.3200,
+                springback_pct=11.0, verdict=dict(u4_real_load_verified=True),
                 p_top_at_target_gpa=p_top, p_bot_at_target_gpa=p_bot,
                 trace=[dict(phase="load_target", step=58000, z_lid_um=12.0000, p_top_gpa=p_top, p_bot_gpa=p_bot)],
                 z_floor_box=0.025, z_floor_um=0.50000, z_after_load_box=0.625,
@@ -1657,6 +1658,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 cells_per_d_se=np.array([6], dtype=np.int32),
                 z_after_load=np.array([0.625], dtype=np.float64),
                 z_floor_box=np.array([0.025], dtype=np.float64),
+                z_bed_load_um=np.array([12.0], dtype=np.float64),
                 z_bed_ul_um=np.array([13.32], dtype=np.float64),
                 dx=np.array([1.0 / 120.0], dtype=np.float64),
                 lx_um=np.array([20.0], dtype=np.float64),
@@ -1709,7 +1711,8 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 platen_mach=mach, v_wall=(vw005 if vw is None else vw), t_hold_phys=0.109487, nonfinite_count=0,
                 detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
                 ke_am_over_wext_target=0.005, ke_se_over_wext_target=0.003,
-                springback_pct=11.05, verdict=dict(u4_real_load_verified=True),
+                z_bed_load_um=12.0000, z_bed_unload_um=13.3200,
+                springback_pct=11.0, verdict=dict(u4_real_load_verified=True),
                 p_top_at_target_gpa=p_top, p_bot_at_target_gpa=p_bot,
                 trace=[dict(phase="load_target", step=50000, z_lid_um=z_lid_um,
                             p_top_gpa=(p_top if tr_pt is None else tr_pt),
@@ -1747,7 +1750,7 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                     am_centers_load_box=np.ones((1, 3), dtype=np.float32) * 0.5,
                     am_centers_ul_box=np.ones((1, 3), dtype=np.float32) * 0.5,
                     am_radii_box=np.array([0.15], dtype=np.float32),
-                    z_floor_box=0.025, z_after_load=zal_k, z_bed_ul_um=12.0,
+                    z_floor_box=0.025, z_after_load=zal_k, z_bed_ul_um=13.32, z_bed_load_um=12.0,
                     dx=1.0 / 120.0, lx_um=20.0, ly_um=20.0, lz_um=18.0, nx=120, ny=120,
                     pvol_se_box=1e-6, pvol_am_box=1e-6,
                     am_pts_load=np.ones((4, 3), dtype=np.float32) * 0.5,
@@ -1866,6 +1869,186 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertEqual(int(r_fwd["_vox"][4, 4, 4]), bm.SID_SE)
         self.assertEqual(int(r_fwd["_vox_se_gid"][4, 4, 4]), 19)
         self.assertEqual(int(r_rev["_vox_se_gid"][4, 4, 4]), 19)
+
+    def test_w1c_r3_01_02_03_closures_tau2_percolation_springback_label(self):
+        """W1C-R3-01/02/03 closures: percolating tau2>0 vs converged non-percolating tau2=None, springback height recomputation, canonical label."""
+        vw005 = 0.005 * 6.088976125
+        vw0025 = 0.0025 * 6.088976125
+
+        def _mk(name, seed=101, psha="1a" * 32, mu=0.25, mach=0.005, vw=None, cells=6, sh=(0.0, 0.0, 0.0), z_load=12.0000, z_ul=13.3200, sb=11.0, perc=True, fvc=True, tau2=43.0):
+            nx = 20 * cells
+            nz_v = 12 * cells
+            vw_use = (mach * 6.088976125) if vw is None else vw
+            return dict(
+                label=bm.LABEL_DEFAULT, physics_result=False, stage3_go=False, three_dimensional_go=False,
+                name=name, status="AM_3WAY_PASS", reached_target=True,
+                pack_sha256=psha, seed=seed, box_um=[20.0, 20.0, 18.0], d_am_um=6.0, d_se_um=1.0,
+                am_model="full_mpm", cells_per_d_se=cells, grid=[nx, nx, 121 if cells == 6 else 158],
+                dx_um=round(20.0 / nx, 5), grid_origin_shift_dx=list(sh),
+                mu_se_se=0.0, mu_am_se=mu, mu_am_am=0.25, k_am=4, k_se=8, n_fields=12,
+                e_se_gpa=22.06, nu_se=0.36, sigma_y_se_gpa=0.30, e_am_gpa=140.0, nu_am=0.25,
+                damp_load_dev_zeta=0.0, damp_unload_zeta=0.05, target_gpa=0.30,
+                platen_mach=mach, v_wall=vw_use, t_hold_phys=0.109487, nonfinite_count=0,
+                detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
+                ke_am_over_wext_target=0.004, ke_se_over_wext_target=0.003,
+                z_bed_load_um=z_load, z_bed_unload_um=z_ul, springback_pct=sb,
+                verdict=dict(u4_real_load_verified=True),
+                p_top_at_target_gpa=0.305, p_bot_at_target_gpa=0.304,
+                trace=[dict(phase="load_target", step=50000, z_lid_um=12.0000, p_top_gpa=0.305, p_bot_gpa=0.304)],
+                z_floor_box=0.025, z_floor_um=0.50000, z_after_load_box=0.625,
+                z_lid_load_target_um=12.000000, load_target_nz_expected=nz_v,
+                phi_at_target=0.688, f_am_top_at_target=0.752,
+                voxel_load=dict(
+                    fv_converged=fvc, se_percolating=perc, downsample_used=1,
+                    am_vox_source="deformed_mpm_points", dx_um=round(20.0 / nx, 6),
+                    vox_grid=[nx, nx, nz_v], tau_grid=[nx, nx, nz_v],
+                    contact_operator=bm.COMMON_CONTACT_OPERATOR_ID, contact_area_role="diagnostic_only",
+                    se_grain_ids_valid=True, a_real_over_a_am=0.0005, tau2_bulk_fv=tau2,
+                ),
+            )
+
+        def _write_arm(tp, tag, rec, z_load_npz=None, z_ul_npz=None):
+            nx = int(rec["grid"][0])
+            nz_v = int(rec["load_target_nz_expected"])
+            np_p = tp / f"{tag}.npz"
+            js_p = tp / f"{tag}.json"
+            bm.save_benchmark_state_npz(
+                np_p,
+                se_pts_load=np.ones((4, 3), dtype=np.float32) * 0.5,
+                se_pts_ul=np.ones((4, 3), dtype=np.float32) * 0.5,
+                se_gids=np.arange(4, dtype=np.int32),
+                se_fids=np.zeros(4, dtype=np.int32),
+                am_centers_load_box=np.ones((1, 3), dtype=np.float32) * 0.5,
+                am_centers_ul_box=np.ones((1, 3), dtype=np.float32) * 0.5,
+                am_radii_box=np.array([0.15], dtype=np.float32),
+                z_floor_box=0.025, z_after_load=0.625,
+                z_bed_load_um=(rec["z_bed_load_um"] if z_load_npz is None else z_load_npz),
+                z_bed_ul_um=(rec["z_bed_unload_um"] if z_ul_npz is None else z_ul_npz),
+                dx=1.0 / nx, lx_um=20.0, ly_um=20.0, lz_um=18.0, nx=nx, ny=nx,
+                pvol_se_box=1e-6, pvol_am_box=1e-6,
+                am_pts_load=np.ones((4, 3), dtype=np.float32) * 0.5,
+                am_pts_ul=np.ones((4, 3), dtype=np.float32) * 0.5,
+                sid_vox_load=np.zeros((nx, nx, nz_v), dtype=np.uint8),
+                vox_se_gid_load=np.full((nx, nx, nz_v), -1, dtype=np.int32),
+                grid_origin_shift_dx=tuple(rec["grid_origin_shift_dx"]),
+                pack_sha256=rec["pack_sha256"], seed=rec["seed"], am_model="full_mpm",
+                arm_name=rec["name"], mu_am_se=rec["mu_am_se"],
+                platen_mach=rec["platen_mach"], cells_per_d_se=rec["cells_per_d_se"],
+            )
+            rec["state_npz_sha256"] = bm._sha256_file_hex(np_p)
+            js_p.write_text(json.dumps(rec), encoding="utf-8")
+            return js_p, np_p
+
+        with tempfile.TemporaryDirectory(prefix="w1c_r3_") as td:
+            tp = Path(td)
+
+            # R3-01a: Percolating arm with tau2=-1.0 or 0.0 -> arm FAIL + ALL 3 evaluators TECH_ERROR!
+            for bad_tau in (-1.0, 0.0, None):
+                a_bad = _mk("w1c_m3_mu25_v005_s101", perc=True, fvc=True, tau2=bad_tau)
+                js_b, np_b = _write_arm(tp, f"neg_tau_{bad_tau}", a_bad)
+                v_bad = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_b, np_b)
+                self.assertFalse(v_bad["verified"], (bad_tau, v_bad))
+                a_vh = _mk("w1c_m3_mu25_v0025_s101", mach=0.0025, vw=vw0025)
+                a_8c = _mk("w1c_m3_mu25_v005_8c", cells=8)
+                a_sh = _mk("w1c_m3_mu25_v005_6c_sh05", sh=(0.5, 0.5, 0.5))
+                s202 = _mk("w1c_m3_mu25_v005_s202", seed=202, psha="2b" * 32)
+                s303 = _mk("w1c_m3_mu25_v005_s303", seed=303, psha="3c" * 32)
+                r_qs = bm.evaluate_m3_quasistatic_gate(a_bad, a_vh, require_exact_arm_names=True)
+                r_gs = bm.evaluate_grid_and_shift_sensitivity(a_bad, res_refined=a_8c, res_shifted=a_sh, wave1c_m3_strict=True, require_exact_arm_names=True)
+                r_ms = bm.evaluate_m3_multiseed_summary([a_bad, s202, s303], require_exact_arm_names=True)
+                self.assertEqual(r_qs["outcome_class"], "TECH_ERROR", (bad_tau, r_qs))
+                self.assertEqual(r_gs["outcome_class"], "TECH_ERROR", (bad_tau, r_gs))
+                self.assertEqual(r_ms["outcome_class"], "TECH_ERROR", (bad_tau, r_ms))
+                self.assertIsNone(r_ms["summary"])
+                ev_p = tp / f"ev_qs_{bad_tau}.json"
+                ev_p.write_text(json.dumps({"quasistatic_verdict": r_qs}), encoding="utf-8")
+                ev = bm.verify_wave1c_eval_output("qs", ev_p, 1)
+                self.assertFalse(ev["ok"])
+                self.assertEqual(ev["classification"], "TECH_ERROR")
+
+            # R3-01b: Real CPU converged non-percolating state (se_percolating=False, fv_converged=True, tau2_bulk_fv=None)
+            # -> arm VERIFIED + ALL 3 evaluators SCIENTIFIC_HOLD (tech=[]) + verify_wave1c_eval_output ok=True!
+            se_split = np.zeros((4, 4, 6), dtype=bool)
+            se_split[:, :, 0:2] = True
+            se_split[:, :, 4:6] = True
+            fv_np = bm._solve_tau2_fv_numpy(se_split, r_gb=0.0)
+            self.assertFalse(fv_np["percolating"])
+            self.assertTrue(fv_np["converged"])
+            a_np = _mk("w1c_m3_mu25_v005_s101", perc=fv_np["percolating"], fvc=fv_np["converged"], tau2=None)
+            js_np, np_np = _write_arm(tp, "nonperc_ok", a_np)
+            v_np = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_np, np_np)
+            self.assertTrue(v_np["verified"], v_np)
+            a_vh = _mk("w1c_m3_mu25_v0025_s101", mach=0.0025, vw=vw0025)
+            a_8c = _mk("w1c_m3_mu25_v005_8c", cells=8)
+            a_sh = _mk("w1c_m3_mu25_v005_6c_sh05", sh=(0.5, 0.5, 0.5))
+            s202 = _mk("w1c_m3_mu25_v005_s202", seed=202, psha="2b" * 32)
+            s303 = _mk("w1c_m3_mu25_v005_s303", seed=303, psha="3c" * 32)
+            for kind, out_k, res in (
+                ("qs", "quasistatic_verdict", bm.evaluate_m3_quasistatic_gate(a_np, a_vh, require_exact_arm_names=True)),
+                ("grid_shift", "grid_shift_verdict", bm.evaluate_grid_and_shift_sensitivity(a_np, res_refined=a_8c, res_shifted=a_sh, wave1c_m3_strict=True, require_exact_arm_names=True)),
+                ("seeds", "multiseed_summary", bm.evaluate_m3_multiseed_summary([a_np, s202, s303], require_exact_arm_names=True)),
+            ):
+                self.assertEqual(res["outcome_class"], "SCIENTIFIC_HOLD", (kind, res))
+                self.assertEqual(res["technical_error_reasons"], [], (kind, res))
+                self.assertTrue(any("non_percolating" in r for r in res["scientific_hold_reasons"]), (kind, res))
+                if kind == "seeds":
+                    self.assertIsNone(res["summary"])
+                ev_p = tp / f"ev_np_{kind}.json"
+                ev_p.write_text(json.dumps({out_k: res}), encoding="utf-8")
+                ev = bm.verify_wave1c_eval_output(kind, ev_p, 1)
+                self.assertTrue(ev["ok"], (kind, ev))
+                self.assertEqual(ev["classification"], "SCIENTIFIC_HOLD", (kind, ev))
+
+            # R3-01c: Non-percolating arm with non-null tau2 -> TECH_ERROR!
+            a_np_bad = _mk("w1c_m3_mu25_v005_s101", perc=False, fvc=True, tau2=43.0)
+            js_npb, np_npb = _write_arm(tp, "nonperc_bad_tau", a_np_bad)
+            self.assertFalse(bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_npb, np_npb)["verified"])
+            self.assertEqual(bm.evaluate_m3_multiseed_summary([a_np_bad, s202, s303], require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+
+            # R3-02a: Exact Codex R3 tamper (springback_pct 11.0 -> 21.0 with saved heights & NPZ unchanged) -> TECH_ERROR everywhere!
+            s101_ok = _mk("w1c_m3_mu25_v005_s101", seed=101, psha="1a" * 32, z_load=12.0000, z_ul=13.3200, sb=11.0)
+            js_sb, np_sb = _write_arm(tp, "sb_ok", s101_ok)
+            self.assertTrue(bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_sb, np_sb)["verified"])
+            s101_tamper = json.loads(json.dumps(s101_ok))
+            s101_tamper["springback_pct"] = 21.0
+            js_sb_t = tp / "sb_tamper.json"
+            js_sb_t.write_text(json.dumps(s101_tamper), encoding="utf-8")
+            v_sbt = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_sb_t, np_sb)
+            self.assertFalse(v_sbt["verified"], v_sbt)
+            self.assertTrue(any("springback_vs_heights_mismatch" in r for r in v_sbt["fail_reasons"]), v_sbt)
+            self.assertTrue(any("npz_vs_json_springback_pct_mismatch" in r for r in v_sbt["fail_reasons"]), v_sbt)
+            ms_sbt = bm.evaluate_m3_multiseed_summary([s101_tamper, s202, s303], require_exact_arm_names=True)
+            self.assertFalse(ms_sbt["m3_multiseed_valid"])
+            self.assertEqual(ms_sbt["outcome_class"], "TECH_ERROR")
+            self.assertIsNone(ms_sbt["summary"])
+            self.assertEqual(bm.evaluate_m3_quasistatic_gate(s101_tamper, a_vh, require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+            self.assertEqual(bm.evaluate_grid_and_shift_sensitivity(s101_tamper, res_refined=a_8c, res_shifted=a_sh, wave1c_m3_strict=True, require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+
+            # R3-02b: Joint JSON tamper (mutate BOTH z_bed_load_um AND springback_pct while keeping NPZ untouched) -> caught by NPZ height binding!
+            s101_joint = json.loads(json.dumps(s101_ok))
+            s101_joint["z_bed_load_um"] = 11.0083
+            s101_joint["springback_pct"] = 21.000
+            js_sb_j = tp / "sb_joint.json"
+            js_sb_j.write_text(json.dumps(s101_joint), encoding="utf-8")
+            v_sbj = bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_sb_j, np_sb)
+            self.assertFalse(v_sbj["verified"], v_sbj)
+            self.assertTrue(any("npz_vs_json_z_bed_load_um_mismatch" in r for r in v_sbj["fail_reasons"]), v_sbj)
+
+            # R3-02c: Exact producer 4dp/3dp rounding boundary passes, +0.01% tamper fails!
+            zl_raw, zu_raw = 11.281249, 12.528349
+            sb_raw = round(((zu_raw - zl_raw) / zl_raw) * 100.0, 3)
+            s_bnd = _mk("w1c_m3_mu25_v005_s101", z_load=round(zl_raw, 4), z_ul=round(zu_raw, 4), sb=sb_raw)
+            js_bnd, np_bnd = _write_arm(tp, "sb_bnd", s_bnd, z_load_npz=zl_raw, z_ul_npz=zu_raw)
+            self.assertTrue(bm.verify_wave1c_arm_bundle("w1c_m3_mu25_v005_s101", js_bnd, np_bnd)["verified"])
+            s_bnd_bad = json.loads(json.dumps(s_bnd))
+            s_bnd_bad["springback_pct"] = round(sb_raw + 0.01, 3)
+            self.assertEqual(bm.evaluate_m3_multiseed_summary([s_bnd_bad, s202, s303], require_exact_arm_names=True)["outcome_class"], "TECH_ERROR")
+
+            # R3-03: Canonical scope label matches preregistration.md verbatim!
+            self.assertEqual(bm.LABEL_DEFAULT, "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY")
+            prereg_p = Path(__file__).resolve().parent.parent / "docs" / "reviews" / "suyoung_3d_wave1c_m3_qual_20261204" / "preregistration.md"
+            if prereg_p.is_file():
+                self.assertIn(f'"{bm.LABEL_DEFAULT}"', prereg_p.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

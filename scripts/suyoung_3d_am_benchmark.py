@@ -1593,9 +1593,69 @@ def _is_scientific_hold_reason(reason):
         return True
     if re.search(r"_(fv_not_converged|non_percolating|recontact_after_detach)$", reason):
         return True
-    if reason == "tau2_nonpositive_or_nonpercolating" or re.search(r"_tau2_nonpositive(_HOLD)?$", reason):
-        return True
     return False
+
+
+def _extract_tau2_for_percolation(vl, tag, reasons):
+    """Validate tau2_bulk_fv strictly according to se_percolating (W1C-R3-01).
+
+    - se_percolating is True  -> tau2_bulk_fv must be a finite strictly positive float (> 0); <= 0 / missing / invalid -> TECH_ERROR.
+    - se_percolating is False -> tau2_bulk_fv must be None (valid converged non-percolating state -> SCIENTIFIC_HOLD, never TECH_ERROR).
+    - se_percolating non-bool -> TECH_ERROR already emitted by common QC / arm verifier.
+    """
+    if not isinstance(vl, dict):
+        return None
+    perc = vl.get("se_percolating")
+    if perc is True:
+        val = _extract_finite_float(vl, "tau2_bulk_fv", f"{tag}.voxel_load", reasons)
+        if val is not None and val <= 0.0:
+            reasons.append(f"nonpositive:{tag}.voxel_load.tau2_bulk_fv={val}")
+            return None
+        return val
+    if perc is False:
+        if "tau2_bulk_fv" not in vl:
+            reasons.append(f"missing:{tag}.voxel_load.tau2_bulk_fv")
+            return None
+        if vl.get("tau2_bulk_fv") is not None:
+            reasons.append(f"invalid_nonpercolating_tau2_not_null:{tag}.voxel_load.tau2_bulk_fv={vl.get('tau2_bulk_fv')!r}")
+        return None
+    return None
+
+
+def _check_springback_consistency(tag, arm, reasons):
+    """Recompute springback_pct from saved bed heights within exact producer rounding interval (W1C-R3-02).
+
+    Producer writes z_bed_load_um & z_bed_unload_um rounded to 4 decimals (+/-5e-5 um) and
+    springback_pct = round(100 * (z_ul - z_load) / max(z_load, 1e-6), 3) (+/-5e-4 %).
+    """
+    z_load = _extract_finite_float(arm, "z_bed_load_um", tag, reasons)
+    z_ul = _extract_finite_float(arm, "z_bed_unload_um", tag, reasons)
+    sb = _extract_finite_float(arm, "springback_pct", tag, reasons)
+    if z_load is not None and z_load <= 0.0:
+        reasons.append(f"nonpositive:{tag}.z_bed_load_um={z_load}")
+        z_load = None
+    if z_ul is not None and z_ul <= 0.0:
+        reasons.append(f"nonpositive:{tag}.z_bed_unload_um={z_ul}")
+        z_ul = None
+    if z_load is not None and z_ul is not None and sb is not None:
+        dl = _dec_num(z_load)
+        du = _dec_num(z_ul)
+        ds = _dec_num(sb)
+        eps_z = Decimal("0.00005")
+        eps_s = Decimal("0.00051")
+        corners = [
+            ((du_c - dl_c) / dl_c) * Decimal("100")
+            for du_c in (du - eps_z, du + eps_z)
+            for dl_c in (max(dl - eps_z, Decimal("1e-6")), max(dl + eps_z, Decimal("1e-6")))
+        ]
+        spr_lo = min(corners) - eps_s
+        spr_hi = max(corners) + eps_s
+        if not (spr_lo <= ds <= spr_hi):
+            spr_nom = float(((du - dl) / dl) * Decimal("100"))
+            reasons.append(
+                f"{tag}_springback_vs_heights_mismatch:receipt={sb:.3f}_recomp={spr_nom:.3f}_zload={z_load:.4f}_zul={z_ul:.4f}"
+            )
+    return sb
 
 
 def _classify_wave1c_fail_reasons(reasons):
@@ -1628,7 +1688,10 @@ def _check_arm_common_qc(tag, arm, reasons):
         reasons.append(f"{tag}_not_detached")
     if arm.get("detach_stabilization_complete") is not True:
         reasons.append(f"{tag}_detach_stabilization_incomplete")
-    if arm.get("recontact_after_detach") is not False:
+    rcd = arm.get("recontact_after_detach")
+    if not isinstance(rcd, bool):
+        reasons.append(f"invalid:{tag}.recontact_after_detach")
+    elif rcd is True:
         reasons.append(f"{tag}_recontact_after_detach")
     ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
     ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
@@ -1648,9 +1711,15 @@ def _check_arm_common_qc(tag, arm, reasons):
     if not isinstance(vl, dict):
         reasons.append(f"missing:{tag}.voxel_load")
     else:
-        if vl.get("fv_converged") is not True:
+        fvc = vl.get("fv_converged")
+        if not isinstance(fvc, bool):
+            reasons.append(f"invalid:{tag}.voxel_load.fv_converged")
+        elif fvc is False:
             reasons.append(f"{tag}_fv_not_converged")
-        if vl.get("se_percolating") is not True:
+        sep = vl.get("se_percolating")
+        if not isinstance(sep, bool):
+            reasons.append(f"invalid:{tag}.voxel_load.se_percolating")
+        elif sep is False:
             reasons.append(f"{tag}_non_percolating")
         if not _is_strict_nonneg_int(vl.get("downsample_used"), expected=1):
             reasons.append(f"{tag}_downsample_not_1")
@@ -2206,21 +2275,21 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
         ar_val = _extract_finite_float(vl, "a_real_over_a_am", "arm.voxel_load", reasons)
         if ar_val is not None and not (0.0 <= ar_val <= 1.0):
             reasons.append(f"out_of_range:arm.voxel_load.a_real_over_a_am={ar_val}")
-        if vl.get("se_percolating") is True:
-            _extract_finite_float(vl, "tau2_bulk_fv", "arm.voxel_load", reasons)
+        _extract_tau2_for_percolation(vl, "arm", reasons)
 
     _check_wave1c_registered_role("arm", arm, vl, arm_name, reasons, require_exact_name=True)
     _check_arm_grid_internal_consistency("arm", arm, vl, reasons)
     _parse_explicit_receipt_shift_dx(arm, "arm", reasons)
     sha_bytes = _validate_pack_sha256_strict(arm.get("pack_sha256"), "arm", reasons)
 
-    # W1C-R2-B: validate ALL required observables (including springback_pct & trace load_target row) BEFORE skip!
+    # W1C-R2-B / W1C-R3-02: validate ALL required observables, exact springback vs heights, & trace load_target row BEFORE skip!
     for fk in (
         "phi_at_target", "f_am_top_at_target", "p_top_at_target_gpa", "p_bot_at_target_gpa",
-        "ke_am_over_wext_target", "ke_se_over_wext_target", "springback_pct",
+        "ke_am_over_wext_target", "ke_se_over_wext_target",
         "t_hold_phys", "v_wall", "z_floor_box", "z_after_load_box", "z_lid_load_target_um",
     ):
         _extract_finite_float(arm, fk, "arm", reasons)
+    _check_springback_consistency("arm", arm, reasons)
     if not _is_strict_nonneg_int(arm.get("load_target_nz_expected")) or int(arm.get("load_target_nz_expected", 0)) <= 0:
         reasons.append("invalid:arm.load_target_nz_expected")
     for ke_k in ("ke_am_over_wext_target", "ke_se_over_wext_target"):
@@ -2255,13 +2324,13 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
     elif rec_npz_sha != actual_npz_sha:
         reasons.append(f"npz_sha256_mismatch:receipt={rec_npz_sha[:16]}_disk={actual_npz_sha[:16]}")
 
-    # NPZ readability, required keys, finiteness & strict metadata/height cross-binding to JSON (W1C-R2-A)
+    # NPZ readability, required keys, finiteness & strict metadata/height cross-binding to JSON (W1C-R2-A / W1C-R3-02)
     req_npz_keys = (
         "se_pts_load", "se_pts_ul", "se_gids", "am_pts_load", "am_pts_ul",
         "sid_vox_load", "vox_se_gid_load", "pack_sha256", "seed", "am_model",
         "grid_origin_shift_dx", "nx", "ny",
         "arm_name", "mu_am_se", "platen_mach", "cells_per_d_se",
-        "z_after_load", "z_floor_box", "z_bed_ul_um", "dx", "lx_um", "ly_um", "lz_um",
+        "z_after_load", "z_floor_box", "z_bed_load_um", "z_bed_ul_um", "dx", "lx_um", "ly_um", "lz_um",
     )
     try:
         with np.load(np_p, allow_pickle=False) as zf:
@@ -2289,6 +2358,29 @@ def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
                 j_zf = arm.get("z_floor_box")
                 if not math.isfinite(npz_zf) or (isinstance(j_zf, (int, float)) and not isinstance(j_zf, bool) and abs(npz_zf - float(j_zf)) > 2e-6):
                     reasons.append(f"npz_vs_json_z_floor_box_mismatch:{npz_zf:.8f}_vs_{j_zf!r}")
+                npz_zbl = float(np.asarray(zf["z_bed_load_um"]).reshape(-1)[0])
+                j_zbl = arm.get("z_bed_load_um")
+                if not math.isfinite(npz_zbl) or npz_zbl <= 0.0:
+                    reasons.append("npz_invalid_z_bed_load_um")
+                elif isinstance(j_zbl, (int, float)) and not isinstance(j_zbl, bool) and math.isfinite(float(j_zbl)):
+                    if _dec_abs_diff(npz_zbl, float(j_zbl)) > Decimal("0.000051"):
+                        reasons.append(f"npz_vs_json_z_bed_load_um_mismatch:{npz_zbl:.6f}_vs_{float(j_zbl):.6f}")
+                npz_zbu = float(np.asarray(zf["z_bed_ul_um"]).reshape(-1)[0])
+                j_zbu = arm.get("z_bed_unload_um")
+                if not math.isfinite(npz_zbu) or npz_zbu <= 0.0:
+                    reasons.append("npz_invalid_z_bed_ul_um")
+                elif isinstance(j_zbu, (int, float)) and not isinstance(j_zbu, bool) and math.isfinite(float(j_zbu)):
+                    if _dec_abs_diff(npz_zbu, float(j_zbu)) > Decimal("0.000051"):
+                        reasons.append(f"npz_vs_json_z_bed_unload_um_mismatch:{npz_zbu:.6f}_vs_{float(j_zbu):.6f}")
+                j_sb = arm.get("springback_pct")
+                if (
+                    math.isfinite(npz_zbl) and npz_zbl > 0.0
+                    and math.isfinite(npz_zbu) and npz_zbu > 0.0
+                    and isinstance(j_sb, (int, float)) and not isinstance(j_sb, bool) and math.isfinite(float(j_sb))
+                ):
+                    recomp_npz_sb = ((npz_zbu - npz_zbl) / max(npz_zbl, 1e-6)) * 100.0
+                    if _dec_abs_diff(recomp_npz_sb, float(j_sb)) > Decimal("0.00051"):
+                        reasons.append(f"npz_vs_json_springback_pct_mismatch:npz={recomp_npz_sb:.4f}_vs_json={float(j_sb):.3f}")
                 npz_box = [float(np.asarray(zf[bk]).reshape(-1)[0]) for bk in ("lx_um", "ly_um", "lz_um")]
                 if any((not math.isfinite(v)) or abs(v - exp_v) > 1e-6 for v, exp_v in zip(npz_box, WAVE1C_COMMON_SPEC["box_um"])):
                     reasons.append(f"npz_vs_role_box_um_mismatch:{npz_box!r}")
@@ -2485,6 +2577,8 @@ def evaluate_grid_and_shift_sensitivity(
     if wave1c_m3_strict:
         _check_wave1c_registered_role("base", res_base, vb, "w1c_m3_mu25_v005_s101", reasons, require_exact_name=require_exact_arm_names)
         base_p_meta = _check_arm_target_pressure_band("base", res_base, reasons)
+    if wave1c_m3_strict or any(k in res_base for k in ("springback_pct", "z_bed_load_um", "z_bed_unload_um")):
+        _check_springback_consistency("base", res_base, reasons)
 
     def _compare_pair(tag, ref, vref, alt, tol_phi, tol_fam, tol_tau, expect_shift=False):
         valt = _check_arm_common_qc(tag, alt, reasons)
@@ -2508,6 +2602,8 @@ def evaluate_grid_and_shift_sensitivity(
             _check_wave1c_registered_role(tag, alt, valt, exp_role, reasons, require_exact_name=require_exact_arm_names)
             alt_p_meta = _check_arm_target_pressure_band(tag, alt, reasons)
             alt_p_parity = _check_pair_achieved_pressure_parity("base", base_p_meta, tag, alt_p_meta, reasons)
+        if wave1c_m3_strict or any(k in alt for k in ("springback_pct", "z_bed_load_um", "z_bed_unload_um")):
+            _check_springback_consistency(tag, alt, reasons)
         for k in ("pack_sha256", "seed", "box_um", "am_model"):
             if ref.get(k) is None or ref.get(k) != alt.get(k):
                 reasons.append(f"{tag}_identity_mismatch:{k}")
@@ -2582,8 +2678,8 @@ def evaluate_grid_and_shift_sensitivity(
         fam_a = _extract_finite_float(alt, "f_am_top_at_target", f"{tag}.alt", reasons)
         ar_r = vref.get("a_real_over_a_am") if isinstance(vref.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vref.get("a_real_over_a_am"), bool) and math.isfinite(float(vref.get("a_real_over_a_am"))) and (0.0 <= float(vref.get("a_real_over_a_am")) <= 1.0) else None
         ar_a = valt.get("a_real_over_a_am") if isinstance(valt.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(valt.get("a_real_over_a_am"), bool) and math.isfinite(float(valt.get("a_real_over_a_am"))) and (0.0 <= float(valt.get("a_real_over_a_am")) <= 1.0) else None
-        t_r = _extract_finite_float(vref, "tau2_bulk_fv", f"{tag}.ref.voxel_load", reasons)
-        t_a = _extract_finite_float(valt, "tau2_bulk_fv", f"{tag}.alt.voxel_load", reasons)
+        t_r = _extract_tau2_for_percolation(vref, f"{tag}.ref", reasons)
+        t_a = _extract_tau2_for_percolation(valt, f"{tag}.alt", reasons)
         out_m = {}
         if phi_r is not None and phi_a is not None:
             dp = float(_dec_abs_diff(phi_a, phi_r))
@@ -2602,7 +2698,7 @@ def evaluate_grid_and_shift_sensitivity(
             out_m.update(alt_p_parity)
         if t_r is not None and t_a is not None:
             if t_r <= 0.0 or t_a <= 0.0:
-                reasons.append(f"{tag}_tau2_nonpositive_HOLD")
+                reasons.append(f"nonpositive:{tag}.tau2_bulk_fv")
             else:
                 rt = float(_dec_abs_diff(t_a, t_r) / _dec_num(t_r))
                 out_m["rel_tau2"] = round(rt, 5)
@@ -2801,12 +2897,14 @@ def evaluate_m3_quasistatic_gate(
     if th_v is not None and th_vh is not None and not _dec_rel_le(th_vh, th_v, "0.005"):
         reasons.append(f"hold_time_mismatch:arm_v={th_v:.6f}_arm_vhalf={th_vh:.6f}")
 
+    _check_springback_consistency("arm_v", res_v, reasons)
+    _check_springback_consistency("arm_vhalf", res_vhalf, reasons)
     phi_v = _extract_finite_float(res_v, "phi_at_target", "arm_v", reasons)
     phi_vh = _extract_finite_float(res_vhalf, "phi_at_target", "arm_vhalf", reasons)
     fam_v = _extract_finite_float(res_v, "f_am_top_at_target", "arm_v", reasons)
     fam_vh = _extract_finite_float(res_vhalf, "f_am_top_at_target", "arm_vhalf", reasons)
-    t_v = _extract_finite_float(vv, "tau2_bulk_fv", "arm_v.voxel_load", reasons)
-    t_vh = _extract_finite_float(vvh, "tau2_bulk_fv", "arm_vhalf.voxel_load", reasons)
+    t_v = _extract_tau2_for_percolation(vv, "arm_v", reasons)
+    t_vh = _extract_tau2_for_percolation(vvh, "arm_vhalf", reasons)
     ar_v = vv.get("a_real_over_a_am") if isinstance(vv.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vv.get("a_real_over_a_am"), bool) and math.isfinite(float(vv.get("a_real_over_a_am"))) and (0.0 <= float(vv.get("a_real_over_a_am")) <= 1.0) else None
     ar_vh = vvh.get("a_real_over_a_am") if isinstance(vvh.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vvh.get("a_real_over_a_am"), bool) and math.isfinite(float(vvh.get("a_real_over_a_am"))) and (0.0 <= float(vvh.get("a_real_over_a_am")) <= 1.0) else None
 
@@ -2820,7 +2918,7 @@ def evaluate_m3_quasistatic_gate(
         reasons.append(f"d_fam={d_fam:.5f}>={tol_fam}")
     if t_v is not None and t_vh is not None:
         if t_v <= 0.0 or t_vh <= 0.0:
-            reasons.append("tau2_nonpositive_or_nonpercolating")
+            reasons.append("nonpositive:qs.tau2_bulk_fv")
         else:
             rel_tau2 = float(_dec_abs_diff(t_v, t_vh) / _dec_num(t_vh))
             if not _dec_rel_lt(t_v, t_vh, tol_tau2):
@@ -2958,13 +3056,11 @@ def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303
 
         phi = _extract_finite_float(arm, "phi_at_target", tag, reasons)
         fam = _extract_finite_float(arm, "f_am_top_at_target", tag, reasons)
-        tau2 = _extract_finite_float(vl, "tau2_bulk_fv", f"{tag}.voxel_load", reasons)
-        sb = _extract_finite_float(arm, "springback_pct", tag, reasons)
+        tau2 = _extract_tau2_for_percolation(vl, tag, reasons)
+        sb = _check_springback_consistency(tag, arm, reasons)
         ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
         ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
         ar = vl.get("a_real_over_a_am") if isinstance(vl.get("a_real_over_a_am"), (int, float, np.number)) and not isinstance(vl.get("a_real_over_a_am"), bool) and math.isfinite(float(vl.get("a_real_over_a_am"))) else None
-        if tau2 is not None and tau2 <= 0.0:
-            reasons.append(f"{tag}_tau2_nonpositive")
         per_seed_rows.append(dict(
             name=arm.get("name"),
             seed=sd_val,
@@ -3235,6 +3331,7 @@ def save_benchmark_state_npz(
     z_floor_box,
     z_after_load,
     z_bed_ul_um,
+    z_bed_load_um=None,
     dx,
     lx_um,
     ly_um,
@@ -3289,6 +3386,8 @@ def save_benchmark_state_npz(
         am_model=np.array(str(am_model)),
         arm_name=np.array(str(arm_name)),
     )
+    if z_bed_load_um is not None:
+        payload["z_bed_load_um"] = np.array([float(z_bed_load_um)], dtype=np.float64)
     if mu_am_se is not None:
         payload["mu_am_se"] = np.array([float(mu_am_se)], dtype=np.float64)
     if platen_mach is not None:
@@ -4595,6 +4694,7 @@ def run_am_3way_benchmark(
             z_floor_box=z_floor_box,
             z_after_load=z_after_load,
             z_bed_ul_um=z_bed_ul_um,
+            z_bed_load_um=z_bed_load_um,
             dx=dx,
             lx_um=lx_um,
             ly_um=ly_um,
