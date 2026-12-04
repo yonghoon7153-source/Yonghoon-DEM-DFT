@@ -318,22 +318,85 @@ def api_faq():
 
     if request.method == "GET":
         items = _db.list_faq_notes(db_path=DB_PATH)
-        if request.args.get("meta") == "1":
-            open_cnt = sum(1 for n in items if not n.get("resolved_at"))
-            latest = max((int(n.get("updated_at") or n.get("created_at") or 0) for n in items), default=0)
-            resp = jsonify({
-                "enabled": True,
-                "open_count": open_cnt,
-                "total_count": len(items),
-                "latest_updated_at": latest,
-            })
-        else:
+        single_id = (request.args.get("id") or "").strip()
+        if single_id:
+            hit = next((n for n in items if str(n.get("id")) == single_id), None)
+            if not hit:
+                return jsonify({"error": "not-found"}), 404
             resp = jsonify({
                 "enabled": True,
                 "admin": _is_faq_admin(),
                 "admin_configured": True,
-                "items": items,
+                "note": hit,
             })
+            resp.headers["Cache-Control"] = "no-store"
+            return resp
+        open_all = [n for n in items if not n.get("resolved_at")]
+        done_all = [n for n in items if n.get("resolved_at")]
+        if request.args.get("meta") == "1":
+            latest = max((int(n.get("updated_at") or n.get("created_at") or 0) for n in items), default=0)
+            resp = jsonify({
+                "enabled": True,
+                "open_count": len(open_all),
+                "resolved_count": len(done_all),
+                "total_count": len(items),
+                "counts_exact": True,
+                "latest_updated_at": latest,
+            })
+        else:
+            status_param = (request.args.get("status") or "all").strip().lower()
+            try:
+                limit = max(1, min(100, int(request.args.get("limit") or 50)))
+            except ValueError:
+                limit = 50
+            try:
+                cursor = max(0, int(request.args.get("cursor") or 0))
+            except ValueError:
+                cursor = 0
+            if status_param in ("open", "resolved"):
+                pool = open_all if status_param == "open" else done_all
+                page = pool[cursor : cursor + limit]
+                next_cur = str(cursor + limit) if (cursor + limit) < len(pool) else None
+                resp = jsonify({
+                    "enabled": True,
+                    "admin": _is_faq_admin(),
+                    "admin_configured": True,
+                    "status": status_param,
+                    "total_count": len(items),
+                    "displayed_count": len(page),
+                    "open_count": len(open_all),
+                    "resolved_count": len(done_all),
+                    "counts_exact": True,
+                    "has_more": next_cur is not None,
+                    "next_cursor": next_cur,
+                    "items": page,
+                })
+            else:
+                open_page = open_all[:limit]
+                done_page = done_all[:limit]
+                open_next = str(limit) if len(open_all) > limit else None
+                done_next = str(limit) if len(done_all) > limit else None
+                combined = open_page + done_page
+                resp = jsonify({
+                    "enabled": True,
+                    "admin": _is_faq_admin(),
+                    "admin_configured": True,
+                    "status": "all",
+                    "total_count": len(items),
+                    "displayed_count": len(combined),
+                    "open_count": len(open_all),
+                    "resolved_count": len(done_all),
+                    "counts_exact": True,
+                    "has_more": bool(open_next or done_next),
+                    "open_has_more": open_next is not None,
+                    "open_next_cursor": open_next,
+                    "resolved_has_more": done_next is not None,
+                    "resolved_next_cursor": done_next,
+                    "next_cursor": open_next or done_next,
+                    "open_items": open_page,
+                    "resolved_items": done_page,
+                    "items": combined,
+                })
         resp.headers["Cache-Control"] = "no-store"
         return resp
 
@@ -582,6 +645,13 @@ def not_found(_e):
 
 
 def main() -> None:
+    try:
+        from krx_desk import db as _db
+        from krx_desk.config import DATA_DIR as _DATA_DIR
+        _db.init_db(DB_PATH)
+        _db.reconcile_active_release(db_path=DB_PATH, data_dir=_DATA_DIR)
+    except Exception as exc:
+        logger.warning("시작 시 릴리즈 정합성 보정 건너뜀: %s", exc)
     _start_scheduler()
     logger.info("국장 반등 데스크 서버 시작 → http://%s:%d", HOST, PORT)
     app.run(host=HOST, port=PORT, debug=False, threaded=True)

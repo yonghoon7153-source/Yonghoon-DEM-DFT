@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -81,6 +82,22 @@ def robots_file() -> str:
     )
 
 
+def _git_head_sha() -> str:
+    try:
+        out = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        sha = (out.stdout or "").strip()
+        return sha if re.match(r"^[0-9a-fA-F]{7,40}$", sha) else ""
+    except Exception:
+        return ""
+
+
 def build_dist() -> Path:
     A.app.config["STATIC_FREEZE"] = True
     try:
@@ -109,7 +126,17 @@ def build_dist() -> Path:
             r = client.get(f"/api/{name}")
             if r.status_code != 200:
                 raise SystemExit(f"/api/{name} -> HTTP {r.status_code}")
-            (api_dir / name).write_bytes(r.data)
+            if name == "release.json":
+                rel_obj = json.loads(r.data.decode("utf-8"))
+                base_sha = _git_head_sha()
+                if base_sha:
+                    rel_obj["base_commit"] = base_sha
+                (api_dir / name).write_text(
+                    json.dumps(rel_obj, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+            else:
+                (api_dir / name).write_bytes(r.data)
 
         # P0-7: Export & STRICTLY validate ALL 64 stock detail shards (00..63), exact code-set, AND exact bucket placement!
         rel_dir = C.active_release_dir()

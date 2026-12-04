@@ -168,9 +168,20 @@ def _promote_release(
             shutil.copytree(latest_dir, guard_dir)
             prev_rel_name = guard_name
         if prev_rel_name:
+            guard_meta = {"release_dir": prev_rel_name}
+            guard_rel_json = parent / "releases" / prev_rel_name / "release.json"
+            if guard_rel_json.exists():
+                try:
+                    gr = json.loads(guard_rel_json.read_text(encoding="utf-8"))
+                    if isinstance(gr, dict):
+                        for k in ("run_id", "as_of_date", "promoted_at", "analyzed_count"):
+                            if gr.get(k) is not None:
+                                guard_meta[k] = gr[k]
+                except Exception:
+                    pass
             tmp_guard_ptr = parent / f".current_release_init_{run_id}.tmp"
             tmp_guard_ptr.write_text(
-                json.dumps({"release_dir": prev_rel_name}, ensure_ascii=False, indent=2) + "\n",
+                json.dumps(guard_meta, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
             tmp_guard_ptr.replace(ext_pointer_path)
@@ -190,34 +201,82 @@ def _promote_release(
         "promoted_at": manifest["promoted_at"],
         "analyzed_count": analyzed_cnt,
     }
+    (stage_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # Phase 1 (DB Staging — ZERO live mutation): stage BOTH top30 & top100 for run_id in ONE single SQLite transaction!
+    has_tabs = bool(snapshot and snapshot.get("tabs"))
+    if has_tabs:
+        tabs_bundle = {
+            "top30": list(snapshot["tabs"].get("top30", [])),
+            "top100": list(snapshot["tabs"].get("top100", [])),
+        }
+        db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
+
+    tmp_ptr = parent / f".current_release_{run_id}.tmp"
+    rollback_tmp = parent / f".{latest_dir.name}_rollback_{run_id}"
+    pointer_flipped = False
+
+    def _rollback_latest_dir() -> None:
+        if had_prev and backup_dir.exists():
+            if latest_dir.exists():
+                if rollback_tmp.exists():
+                    shutil.rmtree(rollback_tmp, ignore_errors=True)
+                _rename_retry(latest_dir, rollback_tmp)
+            _rename_retry(backup_dir, latest_dir)
+            if rollback_tmp.exists():
+                shutil.rmtree(rollback_tmp, ignore_errors=True)
+        elif not had_prev and latest_dir.exists():
+            shutil.rmtree(latest_dir, ignore_errors=True)
+
+    had_prev = latest_dir.exists()
     try:
         shutil.copytree(stage_dir, mirror_dir)
-        (mirror_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        had_prev = latest_dir.exists()
         if had_prev:
             _rename_retry(latest_dir, backup_dir)
         try:
             _rename_retry(mirror_dir, latest_dir)
         except Exception:
-            # Rollback immediately — DB rankings & external pointer were NOT touched yet!
             if had_prev and backup_dir.exists() and not latest_dir.exists():
                 _rename_retry(backup_dir, latest_dir)
+            if has_tabs:
+                db.delete_staged_release_rankings(run_id, db_path=db_path)
             raise
 
-        # ONLY AFTER latest_dir swap succeeds: commit DB rankings AND flip external pointer atomically!
-        if snapshot and snapshot.get("tabs"):
-            db.save_rankings(as_of_date, "top30", snapshot["tabs"].get("top30", []), db_path=db_path)
-            db.save_rankings(as_of_date, "top100", snapshot["tabs"].get("top100", []), db_path=db_path)
+        # Phase 2 (SINGLE ATOMIC COMMIT POINT): flip external active pointer first!
+        # If this replace fails, rollback BOTH latest_dir AND staged ranking_versions — live daily_rankings is untouched!
+        try:
+            tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            tmp_ptr.replace(ext_pointer_path)
+            pointer_flipped = True
+        except Exception:
+            _rollback_latest_dir()
+            if has_tabs:
+                db.delete_staged_release_rankings(run_id, db_path=db_path)
+            raise
 
-        tmp_ptr = parent / f".current_release_{run_id}.tmp"
-        tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        tmp_ptr.replace(ext_pointer_path)
+        # Phase 3 (Materialize committed run_id rankings into daily_rankings & active_releases in ONE transaction).
+        # Even if a crash happened between Phase 2 and Phase 3, db.reconcile_active_release() converges
+        # active_releases & daily_rankings automatically from current_release.json + ranking_versions(run_id).
+        if has_tabs:
+            db.commit_release_rankings(
+                run_id,
+                as_of_date,
+                release_dir=stage_dir.name,
+                promoted_at=manifest["promoted_at"],
+                db_path=db_path,
+            )
     finally:
+        if tmp_ptr.exists():
+            try:
+                tmp_ptr.unlink()
+            except OSError:
+                pass
         if mirror_dir.exists():
             shutil.rmtree(mirror_dir, ignore_errors=True)
-        if backup_dir.exists() and latest_dir.exists():
+        if rollback_tmp.exists():
+            shutil.rmtree(rollback_tmp, ignore_errors=True)
+        if pointer_flipped and backup_dir.exists() and latest_dir.exists():
             shutil.rmtree(backup_dir, ignore_errors=True)
 
     return manifest
@@ -240,6 +299,7 @@ def run_pipeline(
 ) -> dict:
     t0 = time.time()
     db.init_db(db_path)
+    db.reconcile_active_release(db_path=db_path, data_dir=DATA_DIR)
     lock_path = db.acquire_batch_lock()
     if lock_path is None:
         logger.warning("다른 배치 작업이 이미 실행 중입니다 (data/run_daily.lock 활성). 중복 실행 중단.")

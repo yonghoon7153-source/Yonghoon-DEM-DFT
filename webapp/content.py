@@ -187,7 +187,8 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
         active_date and briefing.get("date") and active_date == briefing.get("date")
     )
 
-    # Attach Codex cross-review JSON ONLY when active_date, revision, AND BOTH input hashes explicitly exist and match!
+    # Attach Codex cross-review JSON ONLY when ready_for_codex.json AND codex_review BOTH exist,
+    # match active_date + revision, AND BOTH verify matching SHA-256/MD5 hashes against disk files!
     codex_review = None
     if active_date and active_date != "-":
         day_dir = COMICS_DIR / active_date
@@ -195,20 +196,42 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
         ready_path = day_dir / "ready_for_codex.json"
         sheet_p = day_dir / "sheet.jpg"
         brief_p = day_dir / f"briefing_{active_date}.json"
-        if cr_path.exists() and sheet_p.exists() and brief_p.exists():
+        if cr_path.exists() and ready_path.exists() and sheet_p.exists() and brief_p.exists():
             cand = _load_json(cr_path, None)
-            if isinstance(cand, dict):
+            ready = _load_json(ready_path, None)
+            if isinstance(cand, dict) and isinstance(ready, dict):
                 valid = True
-                if ready_path.exists():
-                    ready = _load_json(ready_path, {})
-                    r_rev = ready.get("revision")
-                    c_rev = cand.get("reviewed_revision") if cand.get("reviewed_revision") is not None else cand.get("revision")
+                # 1) Verify ready_for_codex.json handshake: date, revision, AND both SHA-256 hashes!
+                ready_date = str(ready.get("date") or "").strip()
+                if ready_date != active_date:
+                    valid = False
+                r_rev = ready.get("revision")
+                c_rev = cand.get("reviewed_revision") if cand.get("reviewed_revision") is not None else cand.get("revision")
+                try:
                     if r_rev is None or c_rev is None or int(r_rev) != int(c_rev):
                         valid = False
+                except (TypeError, ValueError):
+                    valid = False
 
                 if valid:
                     s_sha, s_md5 = _file_hashes(sheet_p)
                     b_sha, b_md5 = _file_hashes(brief_p)
+
+                    # Require ready_for_codex.json to prove BOTH current SHA-256 hashes (broken/stale handshake -> unreviewed!)
+                    ready_s_sha = str(ready.get("comic_sha256") or "").strip().lower()
+                    ready_b_sha = str(ready.get("briefing_sha256") or "").strip().lower()
+                    ready_s_md5 = str(ready.get("comic_md5") or "").strip().lower()
+                    ready_b_md5 = str(ready.get("briefing_md5") or "").strip().lower()
+                    if not ready_s_sha or not ready_b_sha:
+                        valid = False
+                    elif ready_s_sha != s_sha or ready_b_sha != b_sha:
+                        valid = False
+                    if ready_s_md5 and ready_s_md5 != s_md5:
+                        valid = False
+                    if ready_b_md5 and ready_b_md5 != b_md5:
+                        valid = False
+
+                    # 2) Verify codex_review's own hashes against current disk files
                     nested_sha = cand.get("source_sha256") if isinstance(cand.get("source_sha256"), dict) else {}
                     nested_md5 = cand.get("source_md5") if isinstance(cand.get("source_md5"), dict) else {}
 
@@ -217,7 +240,6 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
                     rec_s_md5 = cand.get("comic_md5") or nested_md5.get("comic")
                     rec_b_md5 = cand.get("briefing_md5") or nested_md5.get("briefing")
 
-                    # Require explicit proof hashes for BOTH comic and briefing (hashless PASS is rejected!)
                     has_comic_hash = bool(rec_s_sha or rec_s_md5)
                     has_brief_hash = bool(rec_b_sha or rec_b_md5)
                     if not (has_comic_hash and has_brief_hash):

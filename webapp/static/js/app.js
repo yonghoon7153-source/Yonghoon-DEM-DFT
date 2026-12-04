@@ -1507,7 +1507,10 @@
           if (elUpP) elUpP.textContent = "(미집계)";
           if (elDn) elDn.textContent = "—";
           if (elDnP) elDnP.textContent = "(미집계)";
-          if (barWrap) barWrap.hidden = true;
+          if (barWrap) {
+            barWrap.hidden = true;
+            barWrap.removeAttribute("title");
+          }
           if (track) track.hidden = true;
           if (barEmpty) barEmpty.hidden = false;
         } else {
@@ -1515,7 +1518,10 @@
           var flPct = Math.round((flN * 10000) / rawTot) / 100;
           var dnPct = Math.max(0, Math.round((100 - upPct - flPct) * 100) / 100);
           var flatMid = Math.round((upPct + flPct / 2) * 100) / 100;
-          if (barWrap) barWrap.hidden = false;
+          if (barWrap) {
+            barWrap.hidden = false;
+            barWrap.title = "상승 " + fmtInt(upN) + " / 보합(변동없음 0%) " + fmtInt(flN) + " / 하락 " + fmtInt(dnN);
+          }
           if (track) track.hidden = false;
           if (barEmpty) barEmpty.hidden = true;
           if (elUp) elUp.textContent = fmtInt(upN);
@@ -1631,6 +1637,7 @@
     forbidden: "권한이 없거나 비밀번호가 다릅니다",
     "admin-not-configured": "Cloudflare 환경변수 ADMIN_KEY가 아직 설정되지 않았습니다",
     "not-found": "이미 삭제되었거나 찾을 수 없는 항목입니다",
+    "retry-later": "잠시 요청이 몰렸어요 — 2초 뒤 다시 눌러 주세요",
     network: "연결이 원활하지 않아요 — 잠시 뒤 다시 시도해 주세요",
   };
 
@@ -1759,6 +1766,20 @@
     var isAdmin = false;
     var adminConfigured = true;
     var busy = false;
+    var boardState = {
+      openItems: [],
+      doneItems: [],
+      openCount: null,
+      doneCount: null,
+      totalCount: 0,
+      openNextCursor: null,
+      doneNextCursor: null,
+    };
+    var pendingNoteReqId = "";
+
+    function makeClientReqId() {
+      return "req_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+    }
 
     function setStatus(msg, cls) {
       if (!statusEl) return;
@@ -1953,9 +1974,11 @@
       repBtn.textContent = "답글";
       repBtn.disabled = true;
 
+      var pendingReplyReqId = "";
       function sendReply() {
         var txt = repInp.value.trim();
         if (!txt || repBtn.disabled) return;
+        if (!pendingReplyReqId) pendingReplyReqId = makeClientReqId();
         repBtn.disabled = true;
         apiCall(FAQ_API, {
           method: "POST",
@@ -1966,9 +1989,11 @@
             name: nameInput ? nameInput.value : "",
             body: txt,
             website: trapInput ? trapInput.value : "",
+            request_id: pendingReplyReqId,
           }),
         }).then(function (res) {
           if (res.ok) {
+            pendingReplyReqId = "";
             repInp.value = "";
             loadBoard();
           } else {
@@ -1979,6 +2004,7 @@
       }
 
       repInp.addEventListener("input", function () {
+        pendingReplyReqId = "";
         repBtn.disabled = !repInp.value.trim();
       });
       repInp.addEventListener("keydown", function (e) {
@@ -2048,11 +2074,65 @@
       }
     }
 
-    function renderBoard(items) {
-      var openItems = items.filter(function (n) { return !n.resolved_at; });
-      var doneItems = items.filter(function (n) { return Boolean(n.resolved_at); });
+    function mergeUniqueNotes(existing, incoming) {
+      var seen = new Set(existing.map(function (x) { return String(x.id); }));
+      var out = existing.slice();
+      incoming.forEach(function (n) {
+        if (!seen.has(String(n.id))) {
+          seen.add(String(n.id));
+          out.push(n);
+        }
+      });
+      return out;
+    }
 
-      if (openCountEl) openCountEl.textContent = openItems.length + "개";
+    function appendMoreBtn(container, statusType, cursorVal) {
+      if (!cursorVal) return;
+      var wrap = document.createElement("div");
+      wrap.style.marginTop = "10px";
+      wrap.style.textAlign = "center";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "faq-sm-btn";
+      btn.textContent = "더 보기";
+      btn.addEventListener("click", function () {
+        btn.disabled = true;
+        btn.textContent = "불러오는 중…";
+        apiCall(FAQ_API + "?status=" + encodeURIComponent(statusType) + "&limit=50&cursor=" + encodeURIComponent(cursorVal)).then(function (res) {
+          if (!res.ok || !Array.isArray(res.data.items)) {
+            btn.disabled = false;
+            btn.textContent = "더 보기";
+            setStatus(faqSay(res.data.error), "err");
+            return;
+          }
+          if (statusType === "open") {
+            boardState.openItems = mergeUniqueNotes(boardState.openItems, res.data.items);
+            boardState.openNextCursor = res.data.next_cursor || null;
+          } else {
+            boardState.doneItems = mergeUniqueNotes(boardState.doneItems, res.data.items);
+            boardState.doneNextCursor = res.data.next_cursor || null;
+          }
+          if (typeof res.data.total_count === "number") boardState.totalCount = res.data.total_count;
+          if (typeof res.data.open_count === "number") boardState.openCount = res.data.open_count;
+          if (typeof res.data.resolved_count === "number") boardState.doneCount = res.data.resolved_count;
+          renderBoard();
+        });
+      });
+      wrap.appendChild(btn);
+      container.appendChild(wrap);
+    }
+
+    function renderBoard() {
+      var openItems = boardState.openItems;
+      var doneItems = boardState.doneItems;
+
+      if (openCountEl) {
+        if (typeof boardState.openCount === "number" && boardState.openCount > openItems.length) {
+          openCountEl.textContent = boardState.openCount + "개 중 " + openItems.length + "개 표시";
+        } else {
+          openCountEl.textContent = openItems.length + "개";
+        }
+      }
       if (openListEl) {
         openListEl.replaceChildren();
         if (!openItems.length) {
@@ -2062,17 +2142,25 @@
           openListEl.appendChild(emp);
         } else {
           openItems.forEach(function (n) { openListEl.appendChild(buildNoteCard(n)); });
+          appendMoreBtn(openListEl, "open", boardState.openNextCursor);
         }
       }
 
       if (donePanelEl && doneListEl) {
-        if (!doneItems.length) {
+        if (!doneItems.length && !boardState.doneNextCursor) {
           donePanelEl.hidden = true;
         } else {
           donePanelEl.hidden = false;
-          if (doneCountEl) doneCountEl.textContent = doneItems.length + "개 · 지우지 않고 남겨 둡니다";
+          if (doneCountEl) {
+            if (typeof boardState.doneCount === "number" && boardState.doneCount > doneItems.length) {
+              doneCountEl.textContent = boardState.doneCount + "개 중 " + doneItems.length + "개 표시 · 지우지 않고 남겨 둡니다";
+            } else {
+              doneCountEl.textContent = doneItems.length + "개 · 지우지 않고 남겨 둡니다";
+            }
+          }
           doneListEl.replaceChildren();
           doneItems.forEach(function (n) { doneListEl.appendChild(buildNoteCard(n)); });
+          appendMoreBtn(doneListEl, "resolved", boardState.doneNextCursor);
         }
       }
       renderAdminBar();
@@ -2093,13 +2181,28 @@
         }
         isAdmin = Boolean(res.data.admin);
         adminConfigured = res.data.admin_configured !== false;
-        renderBoard(res.data.items);
+        boardState.openItems = Array.isArray(res.data.open_items)
+          ? res.data.open_items
+          : res.data.items.filter(function (n) { return !n.resolved_at; });
+        boardState.doneItems = Array.isArray(res.data.resolved_items)
+          ? res.data.resolved_items
+          : res.data.items.filter(function (n) { return Boolean(n.resolved_at); });
+        boardState.totalCount = typeof res.data.total_count === "number" ? res.data.total_count : res.data.items.length;
+        boardState.openCount = typeof res.data.open_count === "number" ? res.data.open_count : boardState.openItems.length;
+        boardState.doneCount = typeof res.data.resolved_count === "number" ? res.data.resolved_count : boardState.doneItems.length;
+        boardState.openNextCursor = res.data.open_next_cursor || null;
+        boardState.doneNextCursor = res.data.resolved_next_cursor || null;
+        renderBoard();
         var maxUpd = res.data.items.reduce(function (m, n) {
           return Math.max(m, Number(n.updated_at || n.created_at || 0));
         }, 0);
         markFaqSeen(Math.max(Date.now(), maxUpd));
         return true;
       });
+    }
+
+    if (bodyInput) {
+      bodyInput.addEventListener("input", function () { pendingNoteReqId = ""; });
     }
 
     if (form) {
@@ -2111,6 +2214,7 @@
           if (bodyInput) bodyInput.focus();
           return;
         }
+        if (!pendingNoteReqId) pendingNoteReqId = makeClientReqId();
         busy = true;
         updateCounter();
         setStatus("올리는 중…", "");
@@ -2123,6 +2227,7 @@
             screen: screenSelect ? screenSelect.value : "",
             body: body,
             website: trapInput ? trapInput.value : "",
+            request_id: pendingNoteReqId,
           }),
         }).then(function (res) {
           busy = false;
@@ -2131,6 +2236,7 @@
             setStatus(faqSay(res.data.error), "err");
             return;
           }
+          pendingNoteReqId = "";
           if (bodyInput) bodyInput.value = "";
           updateCounter();
           setStatus("등록되었습니다. 고맙습니다!", "ok");

@@ -2,20 +2,34 @@
  * Cloudflare Pages Function: /api/faq
  *
  * Interactive F&Q board on 100% free Cloudflare KV (env.FAQ_KV || env.REFRESH_KV):
- * - Independent per-note keys (`faq:v1:note:<revTs>_<rand>`) AND independent per-reply keys
- *   (`faq:v1:reply:<noteId>:<ts>_<rand>`) so simultaneous new posts AND simultaneous replies to the
- *   SAME note write completely distinct keys and NEVER overwrite each other!
- * - Full cursor pagination (`listAllKeys`) + reverse-timestamp ordering guarantees newest notes
- *   are ALWAYS returned even past 200+ items.
- * - Legacy single-key `faq:v1:board` items are merged (never hidden when new-format notes appear).
- * - Full common security headers on ALL responses + strict full-origin CSRF check + honeypot +
- *   salted SHA-256 IP rate limit (5/10min, 100/day) + constant-time `ADMIN_KEY` guard for resolve/delete.
+ * - ZERO shared hot-key writes on POST:
+ *   - Independent per-note keys (`faq:v1:note:<revTs>_<rand>`)
+ *   - Independent per-reply keys (`faq:v1:reply:<noteId>:<ts>_<rand>`)
+ *   - Independent per-event rate-limit keys (`faq:v1:ev:<date>:<personHash>:<ts>_<rand>`, TTL 25h)
+ *   - Optional idempotent `request_id` receipt key (`faq:v1:req:<personHash>:<reqId>`, TTL 1h)
+ *   -> Even simultaneous replies from the SAME IP to the SAME note NEVER collide on Cloudflare KV's
+ *      1 write/sec per-key limit!
+ * - Tombstone-first deletions (`faq:v1:del:note:<id>`, `faq:v1:del:reply:<nid>:<rid>`) take precedence
+ *   over BOTH new-format keys AND legacy `faq:v1:board` so resolved+deleted legacy notes NEVER resurrect.
+ * - Status-separated bounded pagination (`status=all|open|resolved`, `limit`, `cursor`, `id=<single>`)
+ *   + KV metadata & `faq:v1:resolved:<id>` markers keep EVERY request well under Cloudflare Workers'
+ *   1,000 KV operations/invocation limit even at 1,000+ notes, while separating `total_count` from
+ *   `displayed_count` and ensuring the newest resolved note is never crowded out by 200+ open notes.
  */
 
 const NOTE_PREFIX = "faq:v1:note:";
 const REPLY_PREFIX = "faq:v1:reply:";
+const DEL_NOTE_PREFIX = "faq:v1:del:note:";
+const DEL_REPLY_PREFIX = "faq:v1:del:reply:";
+const RESOLVED_PREFIX = "faq:v1:resolved:";
+const EVENT_PREFIX = "faq:v1:ev:";
+const REQ_PREFIX = "faq:v1:req:";
 const LEGACY_BOARD_KEY = "faq:v1:board";
-const MAX_RETURN_NOTES = 200;
+
+const DEFAULT_PAGE_LIMIT = 50;
+const MAX_PAGE_LIMIT = 100;
+const MAX_SCAN_GETS = 250;
+const MAX_REPLY_GETS = 300;
 const MAX_REPLIES_PER_NOTE = 50;
 const MAX_BODY = 600;
 const MAX_NAME = 20;
@@ -95,8 +109,8 @@ async function personHash(request, env) {
     .join("");
 }
 
-function todayKeyKst() {
-  const kst = new Date(Date.now() + 9 * 3600 * 1000);
+function kstDateKey(offsetDays = 0) {
+  const kst = new Date(Date.now() + 9 * 3600 * 1000 + offsetDays * 86400 * 1000);
   return kst.toISOString().slice(0, 10);
 }
 
@@ -121,6 +135,10 @@ function validId(id) {
   return typeof id === "string" && /^[0-9a-zA-Z_-]{1,48}$/.test(id);
 }
 
+function validRequestId(id) {
+  return typeof id === "string" && /^[0-9a-zA-Z_-]{6,64}$/.test(id);
+}
+
 function noteKey(id) {
   return `${NOTE_PREFIX}${id}`;
 }
@@ -129,173 +147,660 @@ function replyKey(noteId, replyId) {
   return `${REPLY_PREFIX}${noteId}:${replyId}`;
 }
 
-async function listAllKeys(kv, prefix) {
+function delNoteKey(id) {
+  return `${DEL_NOTE_PREFIX}${id}`;
+}
+
+function delReplyKey(noteId, replyId) {
+  return `${DEL_REPLY_PREFIX}${noteId}:${replyId}`;
+}
+
+function resolvedMarkerKey(id) {
+  return `${RESOLVED_PREFIX}${id}`;
+}
+
+function isRetryableKvError(err) {
+  const status = Number((err && (err.status || err.statusCode)) || 0);
+  if (status === 429 || status === 503 || status === 409) return true;
+  const msg = String((err && err.message) || err || "").toLowerCase();
+  return (
+    msg.includes("429") ||
+    msg.includes("rate") ||
+    msg.includes("limit") ||
+    msg.includes("too many") ||
+    msg.includes("throttle") ||
+    msg.includes("conflict")
+  );
+}
+
+async function listAllEntries(kv, prefix, maxPages = 20) {
   const all = [];
   let cursor = undefined;
-  for (let guard = 0; guard < 30; guard++) {
+  for (let guard = 0; guard < maxPages; guard++) {
     const opts = cursor ? { prefix, limit: 1000, cursor } : { prefix, limit: 1000 };
     const page = await kv.list(opts);
     const keys = (page && Array.isArray(page.keys)) ? page.keys : [];
-    for (const k of keys) all.push(k.name);
+    for (const k of keys) {
+      all.push({ name: k.name, metadata: k.metadata || null });
+    }
     if (!page || page.list_complete !== false || !page.cursor) break;
     cursor = page.cursor;
   }
   return all;
 }
 
-function sortItems(items) {
-  return [...items].sort((a, b) => {
-    const aRes = a.resolved_at ? 1 : 0;
-    const bRes = b.resolved_at ? 1 : 0;
-    if (aRes !== bRes) return aRes - bRes;
-    return (Number(b.created_at) || 0) - (Number(a.created_at) || 0);
-  });
+async function listAllKeys(kv, prefix, maxPages = 20) {
+  const entries = await listAllEntries(kv, prefix, maxPages);
+  return entries.map((e) => e.name);
 }
 
-async function listAllNotes(kv) {
-  // 1. Follow full KV cursor pagination across notes, replies, AND legacy monolithic board!
-  const [noteKeyNames, replyKeyNames, legacy] = await Promise.all([
-    listAllKeys(kv, NOTE_PREFIX),
-    listAllKeys(kv, REPLY_PREFIX),
-    kv.get(LEGACY_BOARD_KEY, { type: "json" }),
-  ]);
+function normalizeNote(raw, sid, extraReplies, deletedReplyPairs) {
+  const baseReplies = Array.isArray(raw.replies) ? raw.replies : [];
+  const mergedMap = new Map();
 
-  const [noteDocs, replyDocs] = await Promise.all([
-    Promise.all(noteKeyNames.map((k) => kv.get(k, { type: "json" }))),
-    Promise.all(replyKeyNames.map((k) => kv.get(k, { type: "json" }))),
-  ]);
-
-  // Index notes by string ID (new-format notes take precedence over legacy IDs)
-  const byId = new Map();
-  for (const n of noteDocs) {
-    if (n && typeof n === "object" && n.id) {
-      const sid = String(n.id);
-      byId.set(sid, { ...n, id: sid, replies: Array.isArray(n.replies) ? [...n.replies] : [] });
-    }
+  for (const r of baseReplies) {
+    if (!r || typeof r !== "object") continue;
+    const rid = String(r.id || "");
+    if (!rid || deletedReplyPairs.has(`${sid}:${rid}`)) continue;
+    mergedMap.set(rid, {
+      id: rid,
+      created_at: r.created_at,
+      author: r.author || "",
+      is_admin: Boolean(r.is_admin),
+      body: r.body || "",
+    });
   }
-
-  // Merge legacy board notes so old notes NEVER disappear when new-format notes are created!
-  if (legacy && Array.isArray(legacy.items)) {
-    for (const ln of legacy.items) {
-      if (ln && typeof ln === "object" && ln.id !== undefined && ln.id !== null) {
-        const sid = String(ln.id);
-        if (!byId.has(sid)) {
-          byId.set(sid, {
-            ...ln,
-            id: sid,
-            _legacy: true,
-            replies: Array.isArray(ln.replies) ? [...ln.replies] : [],
-          });
-        }
-      }
-    }
-  }
-
-  // Merge independent reply keys onto their parent note (deduplicated by reply id)
-  for (const rep of replyDocs) {
-    if (!rep || typeof rep !== "object" || !rep.note_id || !rep.id) continue;
-    const parent = byId.get(String(rep.note_id));
-    if (!parent) continue;
-    const rid = String(rep.id);
-    if (!parent.replies.some((r) => String(r.id) === rid)) {
-      parent.replies.push({
+  for (const r of extraReplies || []) {
+    if (!r || typeof r !== "object" || !r.id) continue;
+    const rid = String(r.id);
+    if (deletedReplyPairs.has(`${sid}:${rid}`)) continue;
+    if (!mergedMap.has(rid)) {
+      mergedMap.set(rid, {
         id: rid,
-        created_at: rep.created_at,
-        author: rep.author || "",
-        is_admin: Boolean(rep.is_admin),
-        body: rep.body || "",
+        created_at: r.created_at,
+        author: r.author || "",
+        is_admin: Boolean(r.is_admin),
+        body: r.body || "",
       });
     }
   }
 
-  // Sort replies chronologically and compute effective updated_at (including reply timestamps)
-  const merged = [];
-  for (const n of byId.values()) {
-    n.replies.sort((a, b) => (Number(a.created_at) || 0) - (Number(b.created_at) || 0));
-    let latestUpd = Math.max(Number(n.updated_at) || 0, Number(n.created_at) || 0);
-    for (const r of n.replies) {
-      const rt = Number(r.created_at) || 0;
-      if (rt > latestUpd) latestUpd = rt;
-    }
-    n.updated_at = latestUpd;
-    const cleanNote = { ...n };
-    delete cleanNote._legacy;
-    merged.push(cleanNote);
+  const replies = [...mergedMap.values()].sort(
+    (a, b) => (Number(a.created_at) || 0) - (Number(b.created_at) || 0)
+  );
+  let latestUpd = Math.max(Number(raw.updated_at) || 0, Number(raw.created_at) || 0);
+  for (const r of replies) {
+    const rt = Number(r.created_at) || 0;
+    if (rt > latestUpd) latestUpd = rt;
   }
 
-  // Return newest-first (open first, then resolved), capped cleanly at MAX_RETURN_NOTES
-  return sortItems(merged).slice(0, MAX_RETURN_NOTES);
+  const clean = {
+    ...raw,
+    id: sid,
+    replies,
+    updated_at: latestUpd,
+  };
+  delete clean._legacy;
+  return clean;
+}
+
+/**
+ * Lightweight index discovery (~6-7 KV ops even with 1,001+ notes!).
+ * Does NOT fetch individual note or reply bodies.
+ */
+async function buildCatalog(kv) {
+  const [noteEntries, replyEntries, delNoteEntries, delReplyEntries, resolvedEntries, legacy] =
+    await Promise.all([
+      listAllEntries(kv, NOTE_PREFIX),
+      listAllEntries(kv, REPLY_PREFIX),
+      listAllEntries(kv, DEL_NOTE_PREFIX),
+      listAllEntries(kv, DEL_REPLY_PREFIX),
+      listAllEntries(kv, RESOLVED_PREFIX),
+      kv.get(LEGACY_BOARD_KEY, { type: "json" }),
+    ]);
+
+  const deletedNoteIds = new Set(delNoteEntries.map((e) => e.name.slice(DEL_NOTE_PREFIX.length)));
+  const deletedReplyPairs = new Set(delReplyEntries.map((e) => e.name.slice(DEL_REPLY_PREFIX.length)));
+  const resolvedMarkerIds = new Set(resolvedEntries.map((e) => e.name.slice(RESOLVED_PREFIX.length)));
+
+  // Group live independent reply keys by parent note id
+  const replyKeysByNote = new Map();
+  let latestReplyMetaTs = 0;
+  for (const re of replyEntries) {
+    const tail = re.name.slice(REPLY_PREFIX.length);
+    const sep = tail.indexOf(":");
+    if (sep <= 0) continue;
+    const nid = tail.slice(0, sep);
+    const rid = tail.slice(sep + 1);
+    if (deletedNoteIds.has(nid) || deletedReplyPairs.has(`${nid}:${rid}`)) continue;
+    let arr = replyKeysByNote.get(nid);
+    if (!arr) {
+      arr = [];
+      replyKeysByNote.set(nid, arr);
+    }
+    arr.push(re.name);
+    const ts = Number((re.metadata && re.metadata.created_at) || 0);
+    if (ts > latestReplyMetaTs) latestReplyMetaTs = ts;
+  }
+
+  // Build ordered catalog (newest-first via reverse-timestamp note keys, plus live legacy notes)
+  const seenIds = new Set();
+  const catalog = [];
+
+  for (const ne of noteEntries) {
+    const sid = ne.name.slice(NOTE_PREFIX.length);
+    if (!sid || deletedNoteIds.has(sid) || seenIds.has(sid)) continue;
+    seenIds.add(sid);
+    let knownResolved = null;
+    if (ne.metadata && typeof ne.metadata.resolved === "boolean") {
+      knownResolved = ne.metadata.resolved;
+    } else if (resolvedMarkerIds.has(sid)) {
+      knownResolved = true;
+    }
+    const metaUpd = Number((ne.metadata && (ne.metadata.updated_at || ne.metadata.created_at)) || 0);
+    catalog.push({
+      id: sid,
+      key: ne.name,
+      source: "kv",
+      knownResolved,
+      metaUpdatedAt: metaUpd,
+    });
+  }
+
+  if (legacy && Array.isArray(legacy.items)) {
+    const legacySorted = [...legacy.items].sort(
+      (a, b) => (Number(b && b.created_at) || 0) - (Number(a && a.created_at) || 0)
+    );
+    for (const ln of legacySorted) {
+      if (!ln || typeof ln !== "object" || ln.id === undefined || ln.id === null) continue;
+      const sid = String(ln.id);
+      if (deletedNoteIds.has(sid) || seenIds.has(sid)) continue;
+      seenIds.add(sid);
+      catalog.push({
+        id: sid,
+        source: "legacy",
+        doc: ln,
+        knownResolved: Boolean(ln.resolved_at),
+        metaUpdatedAt: Math.max(Number(ln.updated_at) || 0, Number(ln.created_at) || 0),
+      });
+    }
+  }
+
+  return {
+    catalog,
+    replyKeysByNote,
+    deletedNoteIds,
+    deletedReplyPairs,
+    resolvedMarkerIds,
+    latestReplyMetaTs,
+  };
+}
+
+async function hydrateRepliesForNotes(kv, notes, replyKeysByNote, deletedReplyPairs) {
+  const keysToFetch = [];
+  const keyToNoteIdx = new Map();
+  let budget = MAX_REPLY_GETS;
+
+  for (let i = 0; i < notes.length; i++) {
+    const rkeys = replyKeysByNote.get(notes[i].id) || [];
+    for (const rk of rkeys) {
+      if (budget <= 0) break;
+      budget -= 1;
+      keysToFetch.push(rk);
+      keyToNoteIdx.set(rk, i);
+    }
+  }
+
+  const fetched = keysToFetch.length
+    ? await Promise.all(keysToFetch.map((k) => kv.get(k, { type: "json" })))
+    : [];
+
+  const extraByIdx = new Map();
+  for (let j = 0; j < keysToFetch.length; j++) {
+    const doc = fetched[j];
+    if (!doc || typeof doc !== "object") continue;
+    const idx = keyToNoteIdx.get(keysToFetch[j]);
+    let arr = extraByIdx.get(idx);
+    if (!arr) {
+      arr = [];
+      extraByIdx.set(idx, arr);
+    }
+    arr.push(doc);
+  }
+
+  return notes.map((n, idx) => normalizeNote(n, n.id, extraByIdx.get(idx) || [], deletedReplyPairs));
+}
+
+async function fetchEntryDoc(kv, entry, cache) {
+  if (entry.source === "legacy") return entry.doc;
+  if (cache.has(entry.id)) return cache.get(entry.id);
+  const doc = await kv.get(entry.key, { type: "json" });
+  cache.set(entry.id, doc);
+  return doc;
+}
+
+/**
+ * Bounded paginated note fetcher:
+ * - Supports status = "open" | "resolved" | "all"
+ * - Strictly bounds KV gets per invocation (<= MAX_SCAN_GETS + MAX_REPLY_GETS) so 1,001+ notes NEVER hit KV's 1,000-op cap!
+ * - Separates total_count (actual non-deleted count across storage) from displayed_count!
+ * - In status="all" mode, reserves separate slots for open AND resolved so 200 open notes NEVER crowd out the newest resolved note!
+ */
+async function queryBoard(kv, { status = "all", limit = DEFAULT_PAGE_LIMIT, cursor = 0 }) {
+  const cat = await buildCatalog(kv);
+  const { catalog, replyKeysByNote, deletedReplyPairs } = cat;
+  const totalCount = catalog.length;
+  const docCache = new Map();
+  let readsUsed = 0;
+
+  // Determine exact status counts if all entries already have knownResolved (metadata / markers / legacy)
+  let knownOpen = 0;
+  let knownResolved = 0;
+  let unknownEntries = [];
+  for (const e of catalog) {
+    if (e.knownResolved === true) knownResolved += 1;
+    else if (e.knownResolved === false) knownOpen += 1;
+    else unknownEntries.push(e);
+  }
+
+  const readBounded = async (entry) => {
+    if (entry.source === "legacy") return entry.doc;
+    if (docCache.has(entry.id)) return docCache.get(entry.id);
+    if (readsUsed >= MAX_SCAN_GETS) return undefined;
+    readsUsed += 1;
+    const doc = await fetchEntryDoc(kv, entry, docCache);
+    if (doc && typeof doc === "object") {
+      entry.knownResolved = Boolean(doc.resolved_at);
+    }
+    return doc;
+  };
+
+  if (status === "open" || status === "resolved") {
+    const wantRes = status === "resolved";
+    const collected = [];
+    let scanIdx = Math.max(0, Math.min(cursor, totalCount));
+
+    while (scanIdx < totalCount && collected.length < limit) {
+      const e = catalog[scanIdx];
+      if (e.knownResolved !== null && e.knownResolved !== wantRes) {
+        scanIdx += 1;
+        continue;
+      }
+      const doc = await readBounded(e);
+      if (doc === undefined) break; // KV read budget reached -> caller continues with next_cursor!
+      scanIdx += 1;
+      if (!doc || typeof doc !== "object") continue;
+      const isRes = Boolean(doc.resolved_at);
+      if (isRes === wantRes) {
+        collected.push({ ...doc, id: e.id });
+      }
+    }
+
+    // Check if any more matching items could still exist after scanIdx
+    let hasMore = false;
+    for (let i = scanIdx; i < totalCount; i++) {
+      const e = catalog[i];
+      if (e.knownResolved === null || e.knownResolved === wantRes) {
+        hasMore = true;
+        break;
+      }
+    }
+
+    const hydrated = await hydrateRepliesForNotes(kv, collected, replyKeysByNote, deletedReplyPairs);
+    hydrated.sort((a, b) => (Number(b.created_at) || 0) - (Number(a.created_at) || 0));
+
+    // Recompute counts with any newly discovered docs
+    let exactOpen = 0;
+    let exactRes = 0;
+    let remainingUnknown = 0;
+    for (const e of catalog) {
+      if (e.knownResolved === true) exactRes += 1;
+      else if (e.knownResolved === false) exactOpen += 1;
+      else remainingUnknown += 1;
+    }
+
+    return {
+      status,
+      total_count: totalCount,
+      displayed_count: hydrated.length,
+      open_count: remainingUnknown === 0 ? exactOpen : null,
+      resolved_count: remainingUnknown === 0 ? exactRes : null,
+      counts_exact: remainingUnknown === 0,
+      has_more: hasMore,
+      next_cursor: hasMore ? String(scanIdx) : null,
+      items: hydrated,
+    };
+  }
+
+  // status === "all": reserve SEPARATE page budgets for open (up to limit) AND resolved (up to limit)!
+  const openRaw = [];
+  const resRaw = [];
+  const openSeen = new Set();
+  const resSeen = new Set();
+
+  // Pass 1: Immediately fetch up to `limit` newest KNOWN-resolved entries (e.g. marked via metadata or faq:v1:resolved:)
+  let resScanEnd = 0;
+  for (let i = 0; i < totalCount && resRaw.length < limit; i++) {
+    const e = catalog[i];
+    resScanEnd = i + 1;
+    if (e.knownResolved === true) {
+      const doc = await readBounded(e);
+      if (doc === undefined) break;
+      if (doc && typeof doc === "object" && doc.resolved_at) {
+        resRaw.push({ ...doc, id: e.id });
+        resSeen.add(e.id);
+      }
+    }
+  }
+
+  // Pass 2: Scan from newest to fill up to `limit` open entries AND also discover any unindexed resolved entries
+  // (e.g. raw KV-seeded notes without metadata/resolved marker!)
+  let openScanEnd = 0;
+  for (let i = 0; i < totalCount && openRaw.length < limit; i++) {
+    const e = catalog[i];
+    openScanEnd = i + 1;
+    if (e.knownResolved === true) continue;
+    const doc = await readBounded(e);
+    if (doc === undefined) break;
+    if (!doc || typeof doc !== "object") continue;
+    if (doc.resolved_at) {
+      if (!resSeen.has(e.id) && resRaw.length < limit) {
+        resRaw.push({ ...doc, id: e.id });
+        resSeen.add(e.id);
+      }
+    } else if (!openSeen.has(e.id)) {
+      openRaw.push({ ...doc, id: e.id });
+      openSeen.add(e.id);
+    }
+  }
+
+  // Pass 3: If we still have budget and haven't found resolved items among unindexed raw notes yet,
+  // continue bounded scan up to MAX_SCAN_GETS so a resolved note at position <= 250 is discovered cleanly!
+  let tailScanEnd = openScanEnd;
+  if (resRaw.length === 0 && unknownEntries.length > 0 && readsUsed < MAX_SCAN_GETS) {
+    for (let i = openScanEnd; i < totalCount && resRaw.length < limit && readsUsed < MAX_SCAN_GETS; i++) {
+      const e = catalog[i];
+      tailScanEnd = i + 1;
+      if (e.knownResolved !== null) continue;
+      const doc = await readBounded(e);
+      if (doc === undefined) break;
+      if (doc && typeof doc === "object" && doc.resolved_at && !resSeen.has(e.id)) {
+        resRaw.push({ ...doc, id: e.id });
+        resSeen.add(e.id);
+      }
+    }
+  }
+
+  // Exact next unread index for open & resolved pagination (never skips or loops!)
+  let openNextIdx = -1;
+  let resNextIdx = -1;
+  for (let i = 0; i < totalCount; i++) {
+    const e = catalog[i];
+    if (openNextIdx === -1 && !openSeen.has(e.id)) {
+      if (e.knownResolved === false || (e.knownResolved === null && !docCache.has(e.id))) {
+        openNextIdx = i;
+      }
+    }
+    if (resNextIdx === -1 && !resSeen.has(e.id)) {
+      if (e.knownResolved === true || (e.knownResolved === null && !docCache.has(e.id))) {
+        resNextIdx = i;
+      }
+    }
+    if (openNextIdx !== -1 && resNextIdx !== -1) break;
+  }
+  const openHasMore = openNextIdx !== -1;
+  const resHasMore = resNextIdx !== -1;
+
+  // Hydrate replies ONLY for displayed page items
+  const combinedRaw = [...openRaw, ...resRaw];
+  const combinedHydrated = await hydrateRepliesForNotes(
+    kv,
+    combinedRaw,
+    replyKeysByNote,
+    deletedReplyPairs
+  );
+
+  const openItems = combinedHydrated
+    .filter((n) => !n.resolved_at)
+    .sort((a, b) => (Number(b.created_at) || 0) - (Number(a.created_at) || 0));
+  const resolvedItems = combinedHydrated
+    .filter((n) => Boolean(n.resolved_at))
+    .sort((a, b) => (Number(b.created_at) || 0) - (Number(a.created_at) || 0));
+  const items = [...openItems, ...resolvedItems];
+
+  let exactOpen = 0;
+  let exactRes = 0;
+  let remainingUnknown = 0;
+  for (const e of catalog) {
+    if (e.knownResolved === true) exactRes += 1;
+    else if (e.knownResolved === false) exactOpen += 1;
+    else remainingUnknown += 1;
+  }
+
+  const openNextCursor = openHasMore ? String(openNextIdx) : null;
+  const resolvedNextCursor = resHasMore ? String(resNextIdx) : null;
+
+  return {
+    status: "all",
+    total_count: totalCount,
+    displayed_count: items.length,
+    open_count: remainingUnknown === 0 ? exactOpen : openItems.length,
+    resolved_count: remainingUnknown === 0 ? exactRes : resolvedItems.length,
+    counts_exact: remainingUnknown === 0,
+    has_more: openHasMore || resHasMore,
+    open_has_more: openHasMore,
+    open_next_cursor: openNextCursor,
+    resolved_has_more: resHasMore,
+    resolved_next_cursor: resolvedNextCursor,
+    next_cursor: openNextCursor || resolvedNextCursor || null,
+    open_items: openItems,
+    resolved_items: resolvedItems,
+    items,
+  };
+}
+
+async function queryMeta(kv) {
+  const cat = await buildCatalog(kv);
+  const { catalog, latestReplyMetaTs } = cat;
+  let openCount = 0;
+  let resolvedCount = 0;
+  let latest = latestReplyMetaTs;
+  const unknowns = [];
+
+  for (const e of catalog) {
+    if (e.metaUpdatedAt > latest) latest = e.metaUpdatedAt;
+    if (e.knownResolved === true) resolvedCount += 1;
+    else if (e.knownResolved === false) openCount += 1;
+    else unknowns.push(e);
+  }
+
+  let countsExact = unknowns.length === 0;
+  if (unknowns.length > 0 && unknowns.length <= MAX_SCAN_GETS) {
+    const docs = await Promise.all(unknowns.map((e) => kv.get(e.key, { type: "json" })));
+    for (const d of docs) {
+      if (!d || typeof d !== "object") continue;
+      if (d.resolved_at) resolvedCount += 1;
+      else openCount += 1;
+      const u = Math.max(Number(d.updated_at) || 0, Number(d.created_at) || 0);
+      if (u > latest) latest = u;
+    }
+    countsExact = true;
+  } else if (unknowns.length > MAX_SCAN_GETS) {
+    // Bounded probe of newest notes for latest_updated_at without exceeding KV limits
+    const probe = unknowns.slice(0, 20);
+    const docs = await Promise.all(probe.map((e) => kv.get(e.key, { type: "json" })));
+    for (const d of docs) {
+      if (!d || typeof d !== "object") continue;
+      const u = Math.max(Number(d.updated_at) || 0, Number(d.created_at) || 0);
+      if (u > latest) latest = u;
+    }
+  }
+
+  return {
+    enabled: true,
+    open_count: countsExact ? openCount : null,
+    resolved_count: countsExact ? resolvedCount : null,
+    total_count: catalog.length,
+    counts_exact: countsExact,
+    latest_updated_at: latest,
+  };
 }
 
 async function noteExists(kv, nid) {
+  // Tombstone ALWAYS takes highest precedence over both new keys and legacy board!
+  const tombstone = await kv.get(delNoteKey(nid));
+  if (tombstone !== null && tombstone !== undefined) {
+    return { found: false, deleted: true, note: null, legacy: false };
+  }
   const direct = await kv.get(noteKey(nid), { type: "json" });
-  if (direct && typeof direct === "object") return { found: true, note: direct, legacy: false };
+  if (direct && typeof direct === "object") {
+    return { found: true, deleted: false, note: direct, legacy: false };
+  }
   const legacy = await kv.get(LEGACY_BOARD_KEY, { type: "json" });
   if (legacy && Array.isArray(legacy.items)) {
     const hit = legacy.items.find((x) => String(x.id) === nid);
-    if (hit) return { found: true, note: hit, legacy: true, legacyBoard: legacy };
+    if (hit) return { found: true, deleted: false, note: hit, legacy: true, legacyBoard: legacy };
   }
-  return { found: false, note: null, legacy: false };
+  return { found: false, deleted: false, note: null, legacy: false };
 }
 
-async function checkAndBumpRateLimit(kv, request, env) {
+async function getSingleNote(kv, nid) {
+  const found = await noteExists(kv, nid);
+  if (!found.found) return null;
+  const [replyKeys, delReplyEntries] = await Promise.all([
+    listAllKeys(kv, `${REPLY_PREFIX}${nid}:`),
+    listAllEntries(kv, `${DEL_REPLY_PREFIX}${nid}:`),
+  ]);
+  const delPairs = new Set(delReplyEntries.map((e) => e.name.slice(DEL_REPLY_PREFIX.length)));
+  const liveReplyKeys = replyKeys.filter((rk) => {
+    const rid = rk.slice(`${REPLY_PREFIX}${nid}:`.length);
+    return !delPairs.has(`${nid}:${rid}`);
+  });
+  const extraReplies = liveReplyKeys.length
+    ? (await Promise.all(liveReplyKeys.map((k) => kv.get(k, { type: "json" })))).filter(Boolean)
+    : [];
+  return normalizeNote(found.note, nid, extraReplies, delPairs);
+}
+
+/**
+ * Contention-free rate limit:
+ * Reads per-user & per-day event keys via kv.list(), then writes ONE unique immutable event key
+ * (`faq:v1:ev:<today>:<hash>:<nowMs>_<rand>`) with TTL 25h.
+ * NEVER writes to any shared counter key -> ZERO 1-write/sec Cloudflare KV contention!
+ */
+async function checkAndRecordEvent(kv, request, env, reqId) {
   const now = Date.now();
   const cutoff = now - 10 * 60 * 1000;
   const hash = await personHash(request, env);
-  const rlKey = `faq:v1:rl:${hash}`;
-  const dayKey = `faq:v1:day:${todayKeyKst()}`;
+  const today = kstDateKey(0);
+  const yesterday = kstDateKey(-1);
 
-  const [rlRaw, dayRaw] = await Promise.all([
-    kv.get(rlKey, { type: "json" }),
-    kv.get(dayKey),
-  ]);
+  const userTodayPrefix = `${EVENT_PREFIX}${today}:${hash}:`;
+  const dayPrefix = `${EVENT_PREFIX}${today}:`;
 
-  const recent = Array.isArray(rlRaw && rlRaw.ts) ? rlRaw.ts.filter((t) => Number(t) > cutoff) : [];
-  if (recent.length >= PER_PERSON_10_MIN) {
-    return { ok: false, error: "slow-down", status: 429 };
+  // Also check yesterday's user prefix near KST midnight (first 11 minutes of the day)
+  const kstNow = new Date(now + 9 * 3600 * 1000);
+  const nearMidnight = kstNow.getUTCHours() === 0 && kstNow.getUTCMinutes() < 11;
+
+  const listPromises = [
+    kv.list({ prefix: userTodayPrefix, limit: 100 }),
+    kv.list({ prefix: dayPrefix, limit: PER_DAY + 1 }),
+  ];
+  if (nearMidnight) {
+    listPromises.push(kv.list({ prefix: `${EVENT_PREFIX}${yesterday}:${hash}:`, limit: 100 }));
   }
 
-  const dayCount = Number(dayRaw) || 0;
-  if (dayCount >= PER_DAY) {
-    return { ok: false, error: "busy", status: 429 };
+  const results = await Promise.all(listPromises);
+  const userTodayKeys = (results[0] && results[0].keys) || [];
+  const dayKeys = (results[1] && results[1].keys) || [];
+  const userYestKeys = (results[2] && results[2].keys) || [];
+
+  let recentCount = 0;
+  for (const k of [...userTodayKeys, ...userYestKeys]) {
+    const tail = k.name.split(":").pop() || "";
+    const ts = Number(tail.split("_")[0] || 0);
+    if (ts > cutoff) recentCount += 1;
+  }
+  if (recentCount >= PER_PERSON_10_MIN) {
+    return { ok: false, error: "slow-down", status: 429, hash };
+  }
+  if (dayKeys.length >= PER_DAY) {
+    return { ok: false, error: "busy", status: 429, hash };
   }
 
-  recent.push(now);
-  await Promise.all([
-    kv.put(rlKey, JSON.stringify({ ts: recent }), { expirationTtl: 600 }),
-    kv.put(dayKey, String(dayCount + 1), { expirationTtl: 90000 }),
-  ]);
-  return { ok: true };
+  const suffix = reqId ? `req_${reqId}` : randHex(6);
+  const evKey = `${userTodayPrefix}${String(now).padStart(13, "0")}_${suffix}`;
+  await kv.put(evKey, "1", { expirationTtl: 90000, metadata: { ts: now } });
+  return { ok: true, hash };
+}
+
+async function removeFromLegacyBoard(kv, nid, replyId = null) {
+  const legacy = await kv.get(LEGACY_BOARD_KEY, { type: "json" });
+  if (!legacy || !Array.isArray(legacy.items)) return;
+  let changed = false;
+  if (replyId) {
+    for (const item of legacy.items) {
+      if (String(item.id) === nid && Array.isArray(item.replies)) {
+        const before = item.replies.length;
+        item.replies = item.replies.filter((r) => String(r.id) !== replyId);
+        if (item.replies.length !== before) changed = true;
+      }
+    }
+  } else {
+    const before = legacy.items.length;
+    legacy.items = legacy.items.filter((x) => String(x.id) !== nid);
+    if (legacy.items.length !== before) changed = true;
+  }
+  if (changed) {
+    await kv.put(LEGACY_BOARD_KEY, JSON.stringify(legacy));
+  }
 }
 
 export async function onRequestGet({ request, env }) {
   const kv = getKv(env);
   if (!kv) return jsonResp({ enabled: false, error: "not-configured", items: [] }, 503);
   try {
-    const items = await listAllNotes(kv);
     const url = new URL(request.url);
-    if (url.searchParams.get("meta") === "1") {
-      let latest = 0;
-      let openCount = 0;
-      for (const n of items) {
-        if (!n.resolved_at) openCount += 1;
-        const u = Number(n.updated_at || n.created_at || 0);
-        if (u > latest) latest = u;
-      }
+
+    // Single-note lookup (respects tombstones -> 404 after delete!)
+    const singleId = String(url.searchParams.get("id") || "").trim();
+    if (singleId) {
+      if (!validId(singleId)) return jsonResp({ error: "bad-request" }, 400);
+      const note = await getSingleNote(kv, singleId);
+      if (!note) return jsonResp({ error: "not-found" }, 404);
       return jsonResp({
         enabled: true,
-        open_count: openCount,
-        total_count: items.length,
-        latest_updated_at: latest,
+        admin: isAdmin(request, env),
+        admin_configured: Boolean(env && env.ADMIN_KEY),
+        note,
       });
     }
+
+    if (url.searchParams.get("meta") === "1") {
+      const meta = await queryMeta(kv);
+      return jsonResp(meta);
+    }
+
+    const statusParam = String(url.searchParams.get("status") || "all").trim().toLowerCase();
+    const status = (statusParam === "open" || statusParam === "resolved") ? statusParam : "all";
+    const rawLimit = Number(url.searchParams.get("limit") || DEFAULT_PAGE_LIMIT);
+    const limit = Number.isFinite(rawLimit)
+      ? Math.max(1, Math.min(MAX_PAGE_LIMIT, Math.floor(rawLimit)))
+      : DEFAULT_PAGE_LIMIT;
+    const rawCursor = parseInt(String(url.searchParams.get("cursor") || "0"), 10);
+    const cursor = Number.isFinite(rawCursor) && rawCursor > 0 ? rawCursor : 0;
+
+    const board = await queryBoard(kv, { status, limit, cursor });
     return jsonResp({
       enabled: true,
       admin: isAdmin(request, env),
       admin_configured: Boolean(env && env.ADMIN_KEY),
-      items,
+      ...board,
     });
-  } catch {
+  } catch (err) {
+    if (isRetryableKvError(err)) {
+      return jsonResp({ enabled: false, error: "retry-later", retryable: true }, 429, { "Retry-After": "2" });
+    }
     return jsonResp({ enabled: false, error: "server" }, 500);
   }
 }
@@ -328,9 +833,27 @@ export async function onRequestPost({ request, env }) {
   if (body === null || author === null) return jsonResp({ error: "too-long" }, 400);
   if (!body) return jsonResp({ error: "empty" }, 400);
 
+  const rawReqId = String(payload.request_id || request.headers.get("x-request-id") || "").trim();
+  const reqId = validRequestId(rawReqId) ? rawReqId : "";
+
   try {
-    const rl = await checkAndBumpRateLimit(kv, request, env);
-    if (!rl.ok) return jsonResp({ error: rl.error }, rl.status);
+    const hash = await personHash(request, env);
+    const receiptKey = reqId ? `${REQ_PREFIX}${hash}:${reqId}` : "";
+    if (receiptKey) {
+      const existingReceipt = await kv.get(receiptKey, { type: "json" });
+      if (existingReceipt && typeof existingReceipt === "object") {
+        return jsonResp({ ok: true, idempotent: true, ...existingReceipt }, 200);
+      }
+    }
+
+    const rl = await checkAndRecordEvent(kv, request, env, reqId);
+    if (!rl.ok) {
+      return jsonResp(
+        { error: rl.error, retryable: true },
+        rl.status,
+        { "Retry-After": "10" }
+      );
+    }
 
     const now = Date.now();
     const adminMode = isAdmin(request, env);
@@ -347,7 +870,7 @@ export async function onRequestPost({ request, env }) {
         return jsonResp({ error: "too-many-replies" }, 400);
       }
 
-      // Independent per-reply KV key -> simultaneous replies to the SAME note NEVER clobber each other!
+      // Independent per-reply KV key -> simultaneous replies to the SAME note NEVER collide!
       const rid = makeReplyId(now);
       const reply = {
         id: rid,
@@ -357,7 +880,12 @@ export async function onRequestPost({ request, env }) {
         is_admin: adminMode,
         body,
       };
-      await kv.put(replyKey(nid, rid), JSON.stringify(reply));
+      await kv.put(replyKey(nid, rid), JSON.stringify(reply), {
+        metadata: { id: rid, note_id: nid, created_at: now },
+      });
+      if (receiptKey) {
+        await kv.put(receiptKey, JSON.stringify({ reply }), { expirationTtl: 3600 });
+      }
       return jsonResp({ ok: true, reply }, 201);
     }
 
@@ -376,9 +904,17 @@ export async function onRequestPost({ request, env }) {
       resolved_at: null,
       replies: [],
     };
-    await kv.put(noteKey(nid), JSON.stringify(note));
+    await kv.put(noteKey(nid), JSON.stringify(note), {
+      metadata: { id: nid, resolved: false, created_at: now, updated_at: now },
+    });
+    if (receiptKey) {
+      await kv.put(receiptKey, JSON.stringify({ note }), { expirationTtl: 3600 });
+    }
     return jsonResp({ ok: true, note }, 201);
-  } catch {
+  } catch (err) {
+    if (isRetryableKvError(err)) {
+      return jsonResp({ error: "retry-later", retryable: true }, 429, { "Retry-After": "2" });
+    }
     return jsonResp({ error: "server" }, 500);
   }
 }
@@ -408,10 +944,32 @@ export async function onRequestPatch({ request, env }) {
     const target = { ...found.note, id: nid };
     target.resolved_at = payload.resolved ? (target.resolved_at || now) : null;
     target.updated_at = now;
-    // Migrate legacy note to independent note key seamlessly if patched
-    await kv.put(noteKey(nid), JSON.stringify(target));
+    const isRes = Boolean(target.resolved_at);
+
+    // Migrate legacy note to independent note key AND sync resolved status marker!
+    const ops = [
+      kv.put(noteKey(nid), JSON.stringify(target), {
+        metadata: {
+          id: nid,
+          resolved: isRes,
+          created_at: Number(target.created_at) || now,
+          updated_at: now,
+        },
+      }),
+      isRes
+        ? kv.put(resolvedMarkerKey(nid), "1", { metadata: { id: nid, updated_at: now } })
+        : kv.delete(resolvedMarkerKey(nid)),
+    ];
+    await Promise.all(ops);
+
+    if (found.legacy) {
+      await removeFromLegacyBoard(kv, nid);
+    }
     return jsonResp({ ok: true, note: target });
-  } catch {
+  } catch (err) {
+    if (isRetryableKvError(err)) {
+      return jsonResp({ error: "retry-later", retryable: true }, 429, { "Retry-After": "2" });
+    }
     return jsonResp({ error: "server" }, 500);
   }
 }
@@ -431,35 +989,50 @@ export async function onRequestDelete({ request, env }) {
   try {
     const found = await noteExists(kv, nid);
     if (!found.found) return jsonResp({ error: "not-found" }, 404);
+    const now = Date.now();
 
     if (replyId) {
       if (!validId(replyId)) return jsonResp({ error: "bad-request" }, 400);
-      await kv.delete(replyKey(nid, replyId));
-      // Also clean any legacy inline reply with matching id
+      // Write reply tombstone FIRST so it can never reappear from either new key or legacy inline array
+      await Promise.all([
+        kv.put(delReplyKey(nid, replyId), JSON.stringify({ deleted_at: now })),
+        kv.delete(replyKey(nid, replyId)),
+      ]);
       if (Array.isArray(found.note.replies) && found.note.replies.some((r) => String(r.id) === replyId)) {
         const updated = {
           ...found.note,
           id: nid,
           replies: found.note.replies.filter((r) => String(r.id) !== replyId),
-          updated_at: Date.now(),
+          updated_at: now,
         };
-        await kv.put(noteKey(nid), JSON.stringify(updated));
+        await kv.put(noteKey(nid), JSON.stringify(updated), {
+          metadata: {
+            id: nid,
+            resolved: Boolean(updated.resolved_at),
+            created_at: Number(updated.created_at) || now,
+            updated_at: now,
+          },
+        });
       }
+      await removeFromLegacyBoard(kv, nid, replyId);
       return jsonResp({ ok: true });
     }
 
-    // Delete note + all its independent reply keys + clean legacy board entry if present
+    // Write note tombstone FIRST (highest precedence across BOTH new keys & legacy board!)
     const repKeys = await listAllKeys(kv, `${REPLY_PREFIX}${nid}:`);
     await Promise.all([
+      kv.put(delNoteKey(nid), JSON.stringify({ deleted_at: now })),
       kv.delete(noteKey(nid)),
+      kv.delete(resolvedMarkerKey(nid)),
       ...repKeys.map((rk) => kv.delete(rk)),
     ]);
-    if (found.legacy && found.legacyBoard && Array.isArray(found.legacyBoard.items)) {
-      found.legacyBoard.items = found.legacyBoard.items.filter((x) => String(x.id) !== nid);
-      await kv.put(LEGACY_BOARD_KEY, JSON.stringify(found.legacyBoard));
-    }
+    // Unconditionally clean legacy board entry even if note was previously migrated by PATCH!
+    await removeFromLegacyBoard(kv, nid);
     return jsonResp({ ok: true });
-  } catch {
+  } catch (err) {
+    if (isRetryableKvError(err)) {
+      return jsonResp({ error: "retry-later", retryable: true }, 429, { "Retry-After": "2" });
+    }
     return jsonResp({ error: "server" }, 500);
   }
 }

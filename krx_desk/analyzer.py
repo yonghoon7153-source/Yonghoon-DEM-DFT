@@ -587,10 +587,9 @@ def run_full_analysis(
     for item in watch_candidates:
         item["delta_badge"] = "—"
 
-    # Persist today's rankings ONLY when explicitly requested (run_daily defers until post-validation promotion)
+    # Persist today's rankings atomically ONLY when explicitly requested (run_daily defers until post-validation promotion)
     if write_outputs and commit_rankings:
-        db.save_rankings(as_of_date, "top30", top30, db_path=db_path)
-        db.save_rankings(as_of_date, "top100", top100, db_path=db_path)
+        db.save_rankings_bundle(as_of_date, {"top30": top30, "top100": top100}, db_path=db_path)
 
     # ── Sector Heatmap (corporate sectors with >= 5 stocks) ──
     sec_buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)

@@ -65,7 +65,7 @@
           <span class="up">상승 <b data-b-up>{% if raw_tot > 0 %}{{ up_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-uppct>{% if raw_tot > 0 %}({{ up_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
           <span class="down">하락 <b data-b-dn>{% if raw_tot > 0 %}{{ dn_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-dnpct>{% if raw_tot > 0 %}({{ dn_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
         </div>
-        <div class="breadth-bar" data-bar-wrap{% if raw_tot <= 0 %} hidden{% endif %} title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}">
+        <div class="breadth-bar" data-bar-wrap{% if raw_tot <= 0 %} hidden{% else %} title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}"{% endif %}>
           <span class="breadth-up" data-bar-up style="width:{{ up_pct }}%"></span>
           <span class="breadth-flat" data-bar-fl style="width:{{ fl_pct }}%"></span>
           <span class="breadth-dn" data-bar-dn style="width:{{ dn_pct }}%"></span>

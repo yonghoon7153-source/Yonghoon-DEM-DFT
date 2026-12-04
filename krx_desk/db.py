@@ -78,6 +78,30 @@ CREATE TABLE IF NOT EXISTS daily_rankings (
     PRIMARY KEY (as_of_date, tab, code)
 );
 
+CREATE TABLE IF NOT EXISTS ranking_versions (
+    run_id INTEGER NOT NULL,
+    as_of_date TEXT NOT NULL,        -- YYYY-MM-DD
+    tab TEXT NOT NULL,               -- top30, top100
+    code TEXT NOT NULL,
+    rank_pos INTEGER NOT NULL,
+    fin_score INTEGER NOT NULL,
+    rebound_score INTEGER NOT NULL,
+    close INTEGER NOT NULL,
+    name TEXT DEFAULT '',
+    market TEXT DEFAULT '',
+    sector TEXT DEFAULT '',
+    PRIMARY KEY (run_id, tab, code)
+);
+
+CREATE INDEX IF NOT EXISTS idx_ranking_versions_date_tab ON ranking_versions (as_of_date, tab, run_id);
+
+CREATE TABLE IF NOT EXISTS active_releases (
+    as_of_date TEXT PRIMARY KEY,
+    run_id INTEGER NOT NULL,
+    release_dir TEXT NOT NULL DEFAULT '',
+    promoted_at TEXT NOT NULL DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS run_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     started_at TEXT NOT NULL,
@@ -280,8 +304,8 @@ def get_fresh_financial_codes(max_age_days: int = 14, db_path: Path = DB_PATH) -
         return {row["code"] for row in cur.fetchall()}
 
 
-def save_rankings(as_of_date: str, tab: str, items: list[dict[str, Any]], db_path: Path = DB_PATH) -> None:
-    payload = [
+def _ranking_rows_payload(as_of_date: str, tab: str, items: list[dict[str, Any]]) -> list[tuple[Any, ...]]:
+    return [
         (
             as_of_date,
             item["code"],
@@ -296,6 +320,10 @@ def save_rankings(as_of_date: str, tab: str, items: list[dict[str, Any]], db_pat
         )
         for item in items
     ]
+
+
+def save_rankings(as_of_date: str, tab: str, items: list[dict[str, Any]], db_path: Path = DB_PATH) -> None:
+    payload = _ranking_rows_payload(as_of_date, tab, items)
     with get_conn(db_path) as conn:
         conn.execute(
             "DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?",
@@ -312,23 +340,308 @@ def save_rankings(as_of_date: str, tab: str, items: list[dict[str, Any]], db_pat
             )
 
 
+def save_rankings_bundle(
+    as_of_date: str,
+    tab_items: dict[str, list[dict[str, Any]]],
+    run_id: int | None = None,
+    release_dir: str = "",
+    promoted_at: str = "",
+    db_path: Path = DB_PATH,
+) -> None:
+    """P0-3: top30·top100 등 여러 탭 랭킹을 단일 SQLite 트랜잭션으로 원자 저장합니다."""
+    with get_conn(db_path) as conn:
+        for tab, items in tab_items.items():
+            payload = _ranking_rows_payload(as_of_date, tab, items)
+            conn.execute(
+                "DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?",
+                (as_of_date, tab),
+            )
+            if payload:
+                conn.executemany(
+                    """
+                    INSERT INTO daily_rankings
+                    (as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    payload,
+                )
+        if run_id is not None and int(run_id) > 0:
+            conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+            for tab, items in tab_items.items():
+                v_payload = [
+                    (
+                        int(run_id),
+                        as_of_date,
+                        tab,
+                        item["code"],
+                        int(item["rank"]),
+                        int(item["fin_score"]),
+                        int(item["rebound_score"]),
+                        int(item["close"]),
+                        str(item.get("name", "")),
+                        str(item.get("market", "")),
+                        str(item.get("sector", "")),
+                    )
+                    for item in items
+                ]
+                if v_payload:
+                    conn.executemany(
+                        """
+                        INSERT INTO ranking_versions
+                        (run_id, as_of_date, tab, code, rank_pos, fin_score, rebound_score, close, name, market, sector)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        v_payload,
+                    )
+            conn.execute(
+                """
+                INSERT INTO active_releases (as_of_date, run_id, release_dir, promoted_at)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(as_of_date) DO UPDATE SET
+                    run_id = excluded.run_id,
+                    release_dir = excluded.release_dir,
+                    promoted_at = excluded.promoted_at
+                """,
+                (as_of_date, int(run_id), release_dir, promoted_at),
+            )
+
+
+def stage_release_rankings(
+    run_id: int,
+    as_of_date: str,
+    tab_items: dict[str, list[dict[str, Any]]],
+    db_path: Path = DB_PATH,
+) -> None:
+    """P0-3 Phase 1: 라이브 daily_rankings를 건드리지 않고 run_id별 ranking_versions에 단일 트랜잭션으로 준비합니다."""
+    if int(run_id) <= 0:
+        raise ValueError(f"유효하지 않은 run_id: {run_id}")
+    with get_conn(db_path) as conn:
+        conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+        for tab, items in tab_items.items():
+            v_payload = [
+                (
+                    int(run_id),
+                    as_of_date,
+                    tab,
+                    item["code"],
+                    int(item["rank"]),
+                    int(item["fin_score"]),
+                    int(item["rebound_score"]),
+                    int(item["close"]),
+                    str(item.get("name", "")),
+                    str(item.get("market", "")),
+                    str(item.get("sector", "")),
+                )
+                for item in items
+            ]
+            if v_payload:
+                conn.executemany(
+                    """
+                    INSERT INTO ranking_versions
+                    (run_id, as_of_date, tab, code, rank_pos, fin_score, rebound_score, close, name, market, sector)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    v_payload,
+                )
+
+
+def delete_staged_release_rankings(run_id: int, db_path: Path = DB_PATH) -> None:
+    """미승격(롤백된) run_id의 스테이징 랭킹을 정리합니다."""
+    try:
+        with get_conn(db_path) as conn:
+            conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
+    except Exception:
+        pass
+
+
+def commit_release_rankings(
+    run_id: int,
+    as_of_date: str,
+    release_dir: str = "",
+    promoted_at: str = "",
+    db_path: Path = DB_PATH,
+) -> None:
+    """P0-3 Phase 3: 외부 활성 포인터 교체 직후, 스테이징된 ranking_versions(run_id)를
+    단일 SQLite 트랜잭션으로 daily_rankings 및 active_releases에 확정 반영합니다."""
+    with get_conn(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector
+            FROM ranking_versions
+            WHERE run_id = ?
+            ORDER BY tab, rank_pos
+            """,
+            (int(run_id),),
+        ).fetchall()
+        tabs_seen = sorted({str(r["tab"]) for r in rows})
+        for tab in tabs_seen:
+            conn.execute(
+                "DELETE FROM daily_rankings WHERE as_of_date = ? AND tab = ?",
+                (as_of_date, tab),
+            )
+        if rows:
+            conn.executemany(
+                """
+                INSERT INTO daily_rankings
+                (as_of_date, code, rank_pos, tab, fin_score, rebound_score, close, name, market, sector)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                [
+                    (
+                        as_of_date,
+                        r["code"],
+                        int(r["rank_pos"]),
+                        r["tab"],
+                        int(r["fin_score"]),
+                        int(r["rebound_score"]),
+                        int(r["close"]),
+                        str(r["name"] or ""),
+                        str(r["market"] or ""),
+                        str(r["sector"] or ""),
+                    )
+                    for r in rows
+                ],
+            )
+        conn.execute(
+            """
+            INSERT INTO active_releases (as_of_date, run_id, release_dir, promoted_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(as_of_date) DO UPDATE SET
+                run_id = excluded.run_id,
+                release_dir = excluded.release_dir,
+                promoted_at = excluded.promoted_at
+            """,
+            (as_of_date, int(run_id), release_dir, promoted_at),
+        )
+
+
+def _read_external_release_pointer(db_path: Path, data_dir: Path | None = None) -> dict[str, Any] | None:
+    base_dir = data_dir if data_dir is not None else db_path.parent
+    ptr_path = base_dir / "current_release.json"
+    if not ptr_path.exists():
+        return None
+    try:
+        data = json.loads(ptr_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(data, dict):
+        return None
+    try:
+        rid = int(data.get("run_id") or 0)
+    except (TypeError, ValueError):
+        rid = 0
+    as_of = str(data.get("as_of_date") or "").strip()
+    if rid <= 0 or not as_of:
+        return None
+    return {
+        "run_id": rid,
+        "as_of_date": as_of,
+        "release_dir": str(data.get("release_dir") or "").strip(),
+        "promoted_at": str(data.get("promoted_at") or "").strip(),
+    }
+
+
+def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = None) -> int | None:
+    """재시작·장애 복구 시 외부 활성 포인터(current_release.json)의 run_id를 기준으로
+    SQLite active_releases 및 daily_rankings를 단일 트랜잭션으로 수렴시킵니다."""
+    ptr = _read_external_release_pointer(db_path, data_dir=data_dir)
+    if not ptr:
+        return None
+    rid = ptr["run_id"]
+    as_of = ptr["as_of_date"]
+    try:
+        with get_conn(db_path) as conn:
+            has_staged = conn.execute(
+                "SELECT 1 FROM ranking_versions WHERE run_id = ? LIMIT 1",
+                (rid,),
+            ).fetchone()
+            if not has_staged:
+                return None
+            cur_act = conn.execute(
+                "SELECT run_id FROM active_releases WHERE as_of_date = ?",
+                (as_of,),
+            ).fetchone()
+            if cur_act and int(cur_act["run_id"]) == rid:
+                return rid
+        commit_release_rankings(
+            rid,
+            as_of,
+            release_dir=ptr["release_dir"],
+            promoted_at=ptr["promoted_at"],
+            db_path=db_path,
+        )
+        return rid
+    except Exception:
+        return None
+
+
+def get_active_rankings(
+    as_of_date: str,
+    tab: str,
+    db_path: Path = DB_PATH,
+    data_dir: Path | None = None,
+) -> dict[str, dict[str, Any]]:
+    """특정 기준일·탭의 활성 판본 랭킹을 조회합니다 (current_release.json과 동일한 run_id 보장)."""
+    reconcile_active_release(db_path=db_path, data_dir=data_dir)
+    with get_conn(db_path) as conn:
+        act = conn.execute(
+            "SELECT run_id FROM active_releases WHERE as_of_date = ?",
+            (as_of_date,),
+        ).fetchone()
+        rows = []
+        if act:
+            rows = conn.execute(
+                """
+                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+                FROM ranking_versions WHERE run_id = ? AND tab = ?
+                ORDER BY rank_pos
+                """,
+                (int(act["run_id"]), tab),
+            ).fetchall()
+        if not rows:
+            rows = conn.execute(
+                """
+                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+                FROM daily_rankings WHERE tab = ? AND as_of_date = ?
+                ORDER BY rank_pos
+                """,
+                (tab, as_of_date),
+            ).fetchall()
+        return {
+            row["code"]: {
+                "rank": int(row["rank_pos"]),
+                "fin_score": int(row["fin_score"]),
+                "rebound_score": int(row["rebound_score"]),
+                "close": int(row["close"]),
+                "name": str(row["name"] or ""),
+                "market": str(row["market"] or ""),
+                "sector": str(row["sector"] or ""),
+            }
+            for row in rows
+        }
+
+
 def get_previous_rankings(
     as_of_date: str,
     tab: str,
     target_trading_days: int = 5,
     max_calendar_days: int = 16,
     db_path: Path = DB_PATH,
+    data_dir: Path | None = None,
 ) -> tuple[str | None, dict[str, dict[str, Any]], int]:
     """P0-4: 같은 탭에서 `as_of_date` 기준 정확히 `target_trading_days`(기본 5거래일) 전 확정 스냅샷 조회.
 
     결측일이 껴 있을 때 한 달 전 명단을 '5거래일 전'으로 오표시하지 않도록:
     1) daily_ohlcv의 실제 시장 거래일 달력이 있으면 정확한 거래일 간격을 계산하고,
     2) 달력 기준 최대 `max_calendar_days`(기본 16일, 연휴 감안)를 초과한 오래된 스냅샷은 절대 채택하지 않습니다.
+    3) 외부 활성 포인터(current_release.json)와 active_releases/ranking_versions를 대조해 웹과 동일한 확정 판본만 읽습니다.
     """
     try:
         ref_dt = date.fromisoformat(as_of_date)
     except ValueError:
         return None, {}, 0
+
+    reconcile_active_release(db_path=db_path, data_dir=data_dir)
 
     with get_conn(db_path) as conn:
         # Actual KRX market trading dates from daily_ohlcv up to as_of_date
@@ -345,14 +658,20 @@ def get_previous_rankings(
 
         cur = conn.execute(
             """
-            SELECT DISTINCT as_of_date FROM daily_rankings
-            WHERE tab = ? AND as_of_date < ?
-            ORDER BY as_of_date DESC
+            SELECT DISTINCT d FROM (
+                SELECT as_of_date AS d FROM daily_rankings WHERE tab = ? AND as_of_date < ?
+                UNION
+                SELECT ar.as_of_date AS d
+                FROM active_releases ar
+                JOIN ranking_versions rv ON rv.run_id = ar.run_id AND rv.tab = ?
+                WHERE ar.as_of_date < ?
+            )
+            ORDER BY d DESC
             LIMIT 25
             """,
-            (tab, as_of_date),
+            (tab, as_of_date, tab, as_of_date),
         )
-        ranking_dates = [row["as_of_date"] for row in cur.fetchall()]
+        ranking_dates = [row["d"] for row in cur.fetchall()]
         if not ranking_dates:
             return None, {}, 0
 
@@ -389,13 +708,29 @@ def get_previous_rankings(
         if not target_date:
             return None, {}, 0
 
-        cur2 = conn.execute(
-            """
-            SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
-            FROM daily_rankings WHERE tab = ? AND as_of_date = ?
-            """,
-            (tab, target_date),
-        )
+        act = conn.execute(
+            "SELECT run_id FROM active_releases WHERE as_of_date = ?",
+            (target_date,),
+        ).fetchone()
+        rows = []
+        if act:
+            rows = conn.execute(
+                """
+                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+                FROM ranking_versions WHERE run_id = ? AND tab = ?
+                ORDER BY rank_pos
+                """,
+                (int(act["run_id"]), tab),
+            ).fetchall()
+        if not rows:
+            rows = conn.execute(
+                """
+                SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
+                FROM daily_rankings WHERE tab = ? AND as_of_date = ?
+                ORDER BY rank_pos
+                """,
+                (tab, target_date),
+            ).fetchall()
         out = {
             row["code"]: {
                 "rank": int(row["rank_pos"]),
@@ -406,7 +741,7 @@ def get_previous_rankings(
                 "market": str(row["market"] or ""),
                 "sector": str(row["sector"] or ""),
             }
-            for row in cur2.fetchall()
+            for row in rows
         }
         return target_date, out, actual_days_back
 
