@@ -7,6 +7,7 @@ data/market.db
 data/market.db-*
 data/cache/
 data/releases/
+data/current_release.json
 data/run_daily.lock
 data/sensor_state.json
 data/last_auto_publish.txt

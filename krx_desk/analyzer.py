@@ -82,7 +82,12 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     period = str(fin.get("fin_period") or "").strip()
     raw_basis = str(fin.get("fin_basis") or "").strip()
     basis = raw_basis if period else "기간 미확인"
-    period_tag = f" ({period} {basis})" if period else " (기간 미확인)"
+    stale_fin = False
+    if len(period) >= 4 and period[:4].isdigit():
+        if int(period[:4]) <= datetime.now().year - 3:
+            stale_fin = True
+    stale_note = " · 과거 결산기 주의" if stale_fin else ""
+    period_tag = f" ({period} {basis}{stale_note})" if period else " (기간 미확인)"
 
     # 1. 흑자 경영 (영업이익 > 0 AND 순이익 > 0)
     c1 = (op is not None and op > 0) and (net is not None and net > 0)

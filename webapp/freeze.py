@@ -111,7 +111,7 @@ def build_dist() -> Path:
                 raise SystemExit(f"/api/{name} -> HTTP {r.status_code}")
             (api_dir / name).write_bytes(r.data)
 
-        # P0-7: Export & STRICTLY validate ALL 64 stock detail shards (00..63) against stocks_index.json!
+        # P0-7: Export & STRICTLY validate ALL 64 stock detail shards (00..63), exact code-set, AND exact bucket placement!
         rel_dir = C.active_release_dir()
         src_details = rel_dir / "details"
         if not src_details.is_dir():
@@ -121,8 +121,14 @@ def build_dist() -> Path:
         stocks_payload = json.loads((api_dir / "stocks.json").read_text(encoding="utf-8"))
         expected_codes = {str(it.get("code", "")) for it in stocks_payload.get("items", []) if it.get("code")}
         shard_codes: set[str] = set()
+
+        def _detail_bucket(code_str: str) -> str:
+            acc = sum((idx + 1) * ord(ch) for idx, ch in enumerate(code_str)) % 64
+            return f"{acc:02d}"
+
         for b_idx in range(64):
-            bname = f"{b_idx:02d}.json"
+            bkey = f"{b_idx:02d}"
+            bname = f"{bkey}.json"
             shard_file = src_details / bname
             if not shard_file.exists():
                 raise SystemExit(f"정적 빌드 실패: 필수 상세 샤드 누락 details/{bname}")
@@ -130,6 +136,12 @@ def build_dist() -> Path:
             sdata = json.loads(shard_file.read_text(encoding="utf-8"))
             if not isinstance(sdata, dict):
                 raise SystemExit(f"정적 빌드 실패: 상세 샤드 형식 오류 details/{bname}")
+            for code_k, detail_v in sdata.items():
+                exp_bkt = _detail_bucket(str(code_k))
+                if exp_bkt != bkey:
+                    raise SystemExit(f"정적 빌드 실패: 샤드 버킷 위치 불일치 code={code_k} actual={bkey} expected={exp_bkt}")
+                if isinstance(detail_v, dict) and detail_v.get("code") and str(detail_v["code"]) != str(code_k):
+                    raise SystemExit(f"정적 빌드 실패: 샤드 내부 코드 불일치 key={code_k} body={detail_v.get('code')}")
             dup = shard_codes.intersection(sdata.keys())
             if dup:
                 raise SystemExit(f"정적 빌드 실패: 상세 샤드 코드 중복 {sorted(dup)[:5]}")
@@ -188,12 +200,17 @@ def build_dist() -> Path:
             if list(STAGING.rglob(leaked)):
                 raise SystemExit(f"내부 파일 {leaked}이(가) 공개 산출물에 포함되었습니다")
 
-        # Public briefing JSON leak guard (never expose generator/revision/codex_review/local path)
-        for bjson in STAGING.rglob("briefing*.json"):
+        # Public briefing JSON leak guard — inspect BOTH api/briefing.json AND ALL api/briefing/*.json!
+        briefing_jsons = [api_dir / "briefing.json"]
+        if (api_dir / "briefing").is_dir():
+            briefing_jsons.extend(sorted((api_dir / "briefing").glob("*.json")))
+        for bjson in briefing_jsons:
+            if not bjson.exists():
+                continue
             btxt = bjson.read_text(encoding="utf-8")
-            for forbidden in ('"codex_review"', '"generator"', '"revision"', "nano_banana", "C:\\Users\\"):
+            for forbidden in ('"codex_review"', '"generator"', '"revision"', '"local_dir"', "nano_banana", "C:\\Users\\"):
                 if forbidden in btxt:
-                    raise SystemExit(f"공개 브리핑 JSON({bjson.name})에 내부 메타({forbidden})가 포함되었습니다")
+                    raise SystemExit(f"공개 브리핑 JSON({bjson.relative_to(STAGING)})에 내부 메타({forbidden})가 포함되었습니다")
 
         # Atomic directory swap with Windows Defender retry guard AND guaranteed rollback on failure
         def _rename_retry(src: Path, dst: Path) -> None:

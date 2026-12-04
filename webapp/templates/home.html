@@ -23,10 +23,11 @@
   <div class="idx-cards">
     {% for idx in S.macro.indices if idx.id in ('KOSPI', 'KOSDAQ') %}
     {% set b = S.macro.breadth.get(idx.id, {}) %}
-    {% set up_n = (b.get('rise') or 0) + (b.get('upper') or 0) %}
-    {% set dn_n = (b.get('fall') or 0) + (b.get('lower') or 0) %}
-    {% set fl_n = (b.get('steady') or 0) %}
-    {% set raw_tot = up_n + dn_n + fl_n %}
+    {% set b_all_present = b and (b.get('upper') is not none and b.get('rise') is not none and b.get('steady') is not none and b.get('fall') is not none and b.get('lower') is not none) %}
+    {% set up_n = ((b.get('rise') or 0) + (b.get('upper') or 0)) if b_all_present else 0 %}
+    {% set dn_n = ((b.get('fall') or 0) + (b.get('lower') or 0)) if b_all_present else 0 %}
+    {% set fl_n = (b.get('steady') or 0) if b_all_present else 0 %}
+    {% set raw_tot = (up_n + dn_n + fl_n) if b_all_present else 0 %}
     <div class="idx-box" data-live-box="{{ idx.id }}">
       <div class="idx-top">
         <span class="idx-name">{{ idx.name }} <span class="idx-sess" data-live-sess>{{ idx.session or '' }}</span></span>

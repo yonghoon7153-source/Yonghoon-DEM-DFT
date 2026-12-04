@@ -49,44 +49,77 @@ def _promote_release(
     snapshot: dict | None = None,
     db_path: Path = DB_PATH,
 ) -> dict:
-    """P0-3: 검증 완료된 불변 스테이징 릴리스(4대 JSON + 64개 샤드 전체 + 코드 일치 검증)를 원자 승격.
+    """P0-3: 검증 완료된 불변 스테이징 릴리스(4대 JSON 파싱/스키마 + 64개 샤드 버킷 위치 전수 검증)를 원자 승격.
 
-    - 파일별 덮어쓰기를 금지하고, 완성된 스테이징 본을 전수 검증(SHA-256 + 64샤드 코드셋 일치)한 뒤
-      1) DB 랭킹 확정 커밋,
-      2) 미러 디렉터리(.latest_staging) 전체 검증 후 롤백 보장 디렉터리 스왑 + 단일 current.json 포인터 기록.
-    - 어느 단계에서 실패하더라도 기존 latest_dir 완성본이 100% 그대로 유지됩니다.
+    - 4대 JSON(snapshot/stocks_index/featured_details/briefing) 모두 파싱·스키마 검증을 통과해야 승격합니다.
+    - 모든 종목이 정확한 `detail_bucket(code)` 샤드에 배치되었는지 전수 검사합니다.
+    - 활성 포인터(`current_release.json`)를 교체 대상 폴더(`latest_dir`) 바깥(`latest_dir.parent`)에 두어,
+      `latest_dir` 교체 중 동시 GET 요청도 빈 응답 없이 항상 직전 불변 세대를 읽습니다.
+    - DB 랭킹 커밋과 외부 포인터 활성화는 `latest_dir` 스왑이 100% 성공한 뒤에만 수행되므로,
+      중간 실패·롤백 시 파일과 DB 랭킹 모두 직전 세대와 완벽히 일치합니다.
     """
     required = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
     checksums: dict[str, str] = {}
+    parsed: dict[str, dict] = {}
     for fname in required:
         p = stage_dir / fname
         if not p.exists() or p.stat().st_size < 10:
             raise RuntimeError(f"릴리스 검증 실패: 누락 또는 빈 파일 {fname}")
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise RuntimeError(f"릴리스 검증 실패: JSON 문법 오류 {fname}: {exc}") from exc
+        if not isinstance(obj, dict):
+            raise RuntimeError(f"릴리스 검증 실패: JSON 루트 객체 아님 {fname}")
+        parsed[fname] = obj
         checksums[fname] = _sha256_file(p)
 
-    snap_check = json.loads((stage_dir / "snapshot.json").read_text(encoding="utf-8"))
-    analyzed_cnt = int(snap_check.get("meta", {}).get("analyzed_count", 0))
+    # Strict schema checks for snapshot & briefing
+    snap_check = parsed["snapshot.json"]
+    analyzed_cnt = int((snap_check.get("meta") or {}).get("analyzed_count", 0))
     if analyzed_cnt <= 0:
         raise RuntimeError("릴리스 검증 실패: analyzed_count == 0")
 
-    stocks_check = json.loads((stage_dir / "stocks_index.json").read_text(encoding="utf-8"))
-    index_codes = {str(it.get("code", "")) for it in stocks_check.get("items", []) if it.get("code")}
+    brief_check = parsed["briefing.json"]
+    if not str(brief_check.get("date") or "").strip():
+        raise RuntimeError("릴리스 검증 실패: briefing.json date 필드 누락")
+    for list_key in ("hot_topics", "news", "youtube"):
+        if list_key in brief_check and not isinstance(brief_check[list_key], list):
+            raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
+
+    stocks_check = parsed["stocks_index.json"]
+    items_list = stocks_check.get("items")
+    if not isinstance(items_list, list):
+        raise RuntimeError("릴리스 검증 실패: stocks_index.json items 누락")
+    index_codes = {str(it.get("code", "")) for it in items_list if isinstance(it, dict) and it.get("code")}
     if len(index_codes) != analyzed_cnt:
         raise RuntimeError(f"릴리스 검증 실패: stocks_index({len(index_codes)}) != analyzed_count({analyzed_cnt})")
 
-    # Verify ALL 64 deterministic detail shards (00..63) and exact code-set equality
+    # Verify ALL 64 deterministic detail shards (00..63), code-set equality, AND exact bucket placement!
     stage_details = stage_dir / "details"
     shard_codes: set[str] = set()
     shard_checksums: dict[str, str] = {}
     for b_idx in range(64):
-        bname = f"{b_idx:02d}.json"
+        bkey = f"{b_idx:02d}"
+        bname = f"{bkey}.json"
         sp = stage_details / bname
         if not sp.exists():
             raise RuntimeError(f"릴리스 검증 실패: 상세 샤드 누락 details/{bname}")
         shard_checksums[bname] = _sha256_file(sp)
-        sdata = json.loads(sp.read_text(encoding="utf-8"))
+        try:
+            sdata = json.loads(sp.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise RuntimeError(f"릴리스 검증 실패: 상세 샤드 JSON 오류 details/{bname}: {exc}") from exc
         if not isinstance(sdata, dict):
             raise RuntimeError(f"릴리스 검증 실패: 상세 샤드 형식 오류 details/{bname}")
+        for code, detail_obj in sdata.items():
+            expected_bkt = analyzer.detail_bucket(str(code))
+            if expected_bkt != bkey:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: 샤드 버킷 불일치 code={code} actual={bkey} expected={expected_bkt}"
+                )
+            if isinstance(detail_obj, dict) and detail_obj.get("code") and str(detail_obj["code"]) != str(code):
+                raise RuntimeError(f"릴리스 검증 실패: 샤드 내부 코드 불일치 key={code} body={detail_obj.get('code')}")
         dup = shard_codes.intersection(sdata.keys())
         if dup:
             raise RuntimeError(f"릴리스 검증 실패: 샤드 코드 중복 {sorted(dup)[:5]}")
@@ -109,14 +142,40 @@ def _promote_release(
     }
     (stage_dir / "release.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Commit daily rankings ONLY AFTER staging & 64-shard integrity validation succeeds
-    if snapshot and snapshot.get("tabs"):
-        db.save_rankings(as_of_date, "top30", snapshot["tabs"].get("top30", []), db_path=db_path)
-        db.save_rankings(as_of_date, "top100", snapshot["tabs"].get("top100", []), db_path=db_path)
-
-    # Build a complete mirror directory next to latest_dir, then atomically swap with rollback guard
+    # External active pointer lives OUTSIDE latest_dir so concurrent GETs never see latest_dir missing during rename!
     parent = latest_dir.parent
     parent.mkdir(parents=True, exist_ok=True)
+    ext_pointer_path = parent / "current_release.json"
+
+    # If external pointer does not yet point to an immutable release dir while latest_dir exists,
+    # snapshot latest_dir into releases/_prev_live_guard and point external pointer there BEFORE renaming latest_dir.
+    if latest_dir.exists() and not ext_pointer_path.exists():
+        prev_rel_name = None
+        if (latest_dir / "current.json").exists():
+            try:
+                cur_prev = json.loads((latest_dir / "current.json").read_text(encoding="utf-8"))
+                cand_name = str(cur_prev.get("release_dir") or "").strip()
+                if cand_name and (parent / "releases" / cand_name / "snapshot.json").exists():
+                    prev_rel_name = cand_name
+            except Exception:
+                prev_rel_name = None
+        if not prev_rel_name and (latest_dir / "snapshot.json").exists():
+            guard_name = f"prev_guard_{run_id}"
+            guard_dir = parent / "releases" / guard_name
+            if guard_dir.exists():
+                shutil.rmtree(guard_dir, ignore_errors=True)
+            guard_dir.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(latest_dir, guard_dir)
+            prev_rel_name = guard_name
+        if prev_rel_name:
+            tmp_guard_ptr = parent / f".current_release_init_{run_id}.tmp"
+            tmp_guard_ptr.write_text(
+                json.dumps({"release_dir": prev_rel_name}, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            tmp_guard_ptr.replace(ext_pointer_path)
+
+    # Build a complete mirror directory next to latest_dir, then atomically swap with rollback guard
     mirror_dir = parent / f".{latest_dir.name}_staging_{run_id}"
     backup_dir = parent / f".{latest_dir.name}_backup_{run_id}"
     if mirror_dir.exists():
@@ -124,16 +183,16 @@ def _promote_release(
     if backup_dir.exists():
         shutil.rmtree(backup_dir)
 
+    pointer = {
+        "run_id": run_id,
+        "release_dir": stage_dir.name,
+        "as_of_date": as_of_date,
+        "promoted_at": manifest["promoted_at"],
+        "analyzed_count": analyzed_cnt,
+    }
+
     try:
         shutil.copytree(stage_dir, mirror_dir)
-        # Write immutable release pointer inside the staged mirror so local readers pin one generation
-        pointer = {
-            "run_id": run_id,
-            "release_dir": stage_dir.name,
-            "as_of_date": as_of_date,
-            "promoted_at": manifest["promoted_at"],
-            "analyzed_count": analyzed_cnt,
-        }
         (mirror_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         had_prev = latest_dir.exists()
@@ -142,10 +201,19 @@ def _promote_release(
         try:
             _rename_retry(mirror_dir, latest_dir)
         except Exception:
-            # Rollback: restore previous complete latest_dir immediately so readers never see a missing/mixed dir
+            # Rollback immediately — DB rankings & external pointer were NOT touched yet!
             if had_prev and backup_dir.exists() and not latest_dir.exists():
                 _rename_retry(backup_dir, latest_dir)
             raise
+
+        # ONLY AFTER latest_dir swap succeeds: commit DB rankings AND flip external pointer atomically!
+        if snapshot and snapshot.get("tabs"):
+            db.save_rankings(as_of_date, "top30", snapshot["tabs"].get("top30", []), db_path=db_path)
+            db.save_rankings(as_of_date, "top100", snapshot["tabs"].get("top100", []), db_path=db_path)
+
+        tmp_ptr = parent / f".current_release_{run_id}.tmp"
+        tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_ptr.replace(ext_pointer_path)
     finally:
         if mirror_dir.exists():
             shutil.rmtree(mirror_dir, ignore_errors=True)

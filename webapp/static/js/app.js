@@ -299,7 +299,8 @@
     var xhair = svg.querySelector("#chart-xhair");
 
     if (periodTag) {
-      periodTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + series.length + "봉";
+      var staticSuffix = IS_STATIC ? " · 공개판 일봉 전용" : "";
+      periodTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + series.length + "봉" + staticSuffix;
     }
 
     function show(idx) {
@@ -376,10 +377,16 @@
     body.innerHTML = '<div class="muted" style="padding:36px 0;text-align:center;">시세 · 재무 · 기술 조건 · 유동성 위험을 조회하고 있습니다…</div>';
     var closeBtn = document.getElementById("drawer-close");
     if (closeBtn) {
-      closeBtn.focus();
-      window.requestAnimationFrame(function () {
-        if (drawerEl.classList.contains("open")) closeBtn.focus();
-      });
+      // Flush layout so visibility:visible is active synchronously before focus()
+      void drawerEl.offsetWidth;
+      var focusClose = function () {
+        if (drawerEl.classList.contains("open") && (!document.activeElement || !drawerEl.contains(document.activeElement))) {
+          try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+        }
+      };
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+      window.requestAnimationFrame(focusClose);
+      setTimeout(focusClose, 60);
     }
 
     // P0-7: Full 4,392-stock detail lookup (live API -> featured -> 64 sharded detail JSON -> stocks index)
@@ -1264,35 +1271,60 @@
     });
 
     // P1: Keep breadth flat tooltip strictly inside viewport [8px .. innerWidth-8px] at any ratio (0%..100%)
-    function positionBreadthTip(pill) {
+    var tipAdjusting = false;
+    window.__krxPositionBreadthTip = function positionBreadthTip(pill) {
       var tip = pill ? pill.querySelector(".breadth-flat-tip") : null;
-      if (!pill || !tip) return;
-      pill.style.setProperty("--tip-shift", "0px");
-      var track = pill.closest("[data-bar-track]");
-      var midRaw = track ? parseFloat(track.style.getPropertyValue("--mid")) : 50;
-      var preferred = (!isNaN(midRaw) && midRaw > 50) ? "left" : "right";
-      pill.setAttribute("data-tip-side", preferred);
-      var vw = window.innerWidth || document.documentElement.clientWidth || 390;
-      var pad = 8;
-      var r = tip.getBoundingClientRect();
-      if (r.left < pad || r.right > vw - pad) {
-        var alt = preferred === "left" ? "right" : "left";
-        pill.setAttribute("data-tip-side", alt);
-        r = tip.getBoundingClientRect();
+      if (!pill || !tip || tipAdjusting) return;
+      tipAdjusting = true;
+      try {
+        var wasHidden = window.getComputedStyle(tip).display === "none";
+        if (wasHidden) tip.style.display = "block";
+        pill.style.setProperty("--tip-shift", "0px");
+        var track = pill.closest("[data-bar-track]");
+        var midRaw = track ? parseFloat(track.style.getPropertyValue("--mid")) : 50;
+        var preferred = (!isNaN(midRaw) && midRaw > 50) ? "left" : "right";
+        pill.setAttribute("data-tip-side", preferred);
+        var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+        var pad = 8;
+        var r = tip.getBoundingClientRect();
         if (r.left < pad || r.right > vw - pad) {
-          pill.setAttribute("data-tip-side", "below");
+          var alt = preferred === "left" ? "right" : "left";
+          pill.setAttribute("data-tip-side", alt);
           r = tip.getBoundingClientRect();
-          var shift = 0;
-          if (r.left < pad) shift = pad - r.left;
-          else if (r.right > vw - pad) shift = (vw - pad) - r.right;
-          pill.style.setProperty("--tip-shift", Math.round(shift) + "px");
+          if (r.left < pad || r.right > vw - pad) {
+            pill.setAttribute("data-tip-side", "below");
+            r = tip.getBoundingClientRect();
+            var shift = 0;
+            if (r.left < pad) shift = pad - r.left;
+            else if (r.right > vw - pad) shift = (vw - pad) - r.right;
+            pill.style.setProperty("--tip-shift", Math.round(shift) + "px");
+          }
         }
+        if (wasHidden) tip.style.display = "";
+      } finally {
+        tipAdjusting = false;
       }
-    }
+    };
     document.querySelectorAll("[data-bar-pill]").forEach(function (pill) {
-      pill.addEventListener("mouseenter", function () { positionBreadthTip(pill); });
-      pill.addEventListener("focusin", function () { positionBreadthTip(pill); });
-      pill.addEventListener("click", function () { positionBreadthTip(pill); });
+      pill.addEventListener("mouseenter", function () { window.__krxPositionBreadthTip(pill); });
+      pill.addEventListener("focusin", function () { window.__krxPositionBreadthTip(pill); });
+      pill.addEventListener("click", function () { window.__krxPositionBreadthTip(pill); });
+      var track = pill.closest("[data-bar-track]");
+      if (track && typeof MutationObserver !== "undefined") {
+        var mo = new MutationObserver(function () {
+          if (document.activeElement === pill || pill.matches(":hover")) {
+            window.__krxPositionBreadthTip(pill);
+          }
+        });
+        mo.observe(track, { attributes: true, attributeFilter: ["style"] });
+      }
+    });
+    window.addEventListener("resize", function () {
+      document.querySelectorAll("[data-bar-pill]").forEach(function (pill) {
+        if (document.activeElement === pill || pill.matches(":hover")) {
+          window.__krxPositionBreadthTip(pill);
+        }
+      });
     });
 
     document.querySelectorAll("[data-topic-idx]").forEach(function (el) {
@@ -1441,15 +1473,19 @@
       }
     });
 
-    // 4) Home breadth + investor flows (KOSPI/KOSDAQ) — P0-2: never draw 100% down when breadth is empty!
+    // 4) Home breadth + investor flows (KOSPI/KOSDAQ) — P0-2: require ALL 5 counts valid & total > 0!
+    function isFiniteCount(v) {
+      return v !== null && v !== undefined && v !== "" && typeof Number(v) === "number" && isFinite(Number(v)) && Number(v) >= 0;
+    }
     var br = macro.breadth || {};
     Object.keys(br).forEach(function (sym) {
       var b = br[sym];
       if (!b) return;
-      var upN = (Number(b.rise) || 0) + (Number(b.upper) || 0);
-      var dnN = (Number(b.fall) || 0) + (Number(b.lower) || 0);
-      var flN = Number(b.steady) || 0;
-      var rawTot = upN + dnN + flN;
+      var allPresent = isFiniteCount(b.upper) && isFiniteCount(b.rise) && isFiniteCount(b.steady) && isFiniteCount(b.fall) && isFiniteCount(b.lower);
+      var upN = allPresent ? (Number(b.rise) + Number(b.upper)) : 0;
+      var dnN = allPresent ? (Number(b.fall) + Number(b.lower)) : 0;
+      var flN = allPresent ? Number(b.steady) : 0;
+      var rawTot = allPresent ? (upN + dnN + flN) : 0;
 
       var bBox = document.querySelector('[data-live-breadth="' + sym + '"]');
       if (bBox) {
@@ -1466,7 +1502,7 @@
         var track = bBox.querySelector("[data-bar-track]");
         var ptr = bBox.querySelector("[data-bar-ptr]");
         var pill = bBox.querySelector("[data-bar-pill]");
-        if (rawTot <= 0) {
+        if (!allPresent || rawTot <= 0) {
           if (elUp) elUp.textContent = "—";
           if (elUpP) elUpP.textContent = "(미집계)";
           if (elDn) elDn.textContent = "—";
@@ -1492,7 +1528,12 @@
           if (barDn) barDn.style.width = dnPct + "%";
           if (track) track.style.setProperty("--mid", flatMid + "%");
           if (ptr) ptr.style.left = flatMid + "%";
-          if (pill) pill.setAttribute("data-tip-side", flatMid > 50 ? "left" : "right");
+          if (pill) {
+            pill.setAttribute("data-tip-side", flatMid > 50 ? "left" : "right");
+            if (typeof window.__krxPositionBreadthTip === "function" && (document.activeElement === pill || pill.matches(":hover"))) {
+              window.__krxPositionBreadthTip(pill);
+            }
+          }
         }
       }
 

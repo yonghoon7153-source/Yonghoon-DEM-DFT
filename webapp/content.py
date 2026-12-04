@@ -71,14 +71,16 @@ def _file_hashes(path: Path) -> tuple[str, str]:
 
 
 def active_release_dir() -> Path:
-    """P0-3: current.json 포인터가 유효한 불변 릴리스 디렉터리를 가리키면 해당 세대를 고정 사용."""
-    ptr = _load_json(LATEST_DIR / "current.json", None)
-    if isinstance(ptr, dict) and ptr.get("release_dir"):
-        rel_name = str(ptr["release_dir"]).strip()
-        if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
-            cand = DATA_DIR / "releases" / rel_name
-            if cand.is_dir() and (cand / "snapshot.json").exists():
-                return cand
+    """P0-3: 교체 대상 폴더 바깥(DATA_DIR/current_release.json)의 단일 포인터를 최우선 읽어
+    latest 교체 중에도 동시 GET이 빈 응답 없이 직전 불변 세대를 그대로 반환하도록 보장합니다."""
+    for ptr_path in (DATA_DIR / "current_release.json", LATEST_DIR / "current.json"):
+        ptr = _load_json(ptr_path, None)
+        if isinstance(ptr, dict) and ptr.get("release_dir"):
+            rel_name = str(ptr["release_dir"]).strip()
+            if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+                cand = DATA_DIR / "releases" / rel_name
+                if cand.is_dir() and (cand / "snapshot.json").exists():
+                    return cand
     return LATEST_DIR
 
 
@@ -151,7 +153,7 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
         if not day_brief.exists() or target_date not in by_date:
             return None
         briefing = _load_json(day_brief, None)
-        if briefing is None:
+        if not isinstance(briefing, dict) or str(briefing.get("date") or "").strip() != target_date:
             return None
     else:
         rel_dir = active_release_dir()
@@ -185,39 +187,48 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
         active_date and briefing.get("date") and active_date == briefing.get("date")
     )
 
-    # Attach Codex cross-review JSON ONLY when active_date, revision, AND input file hashes match!
+    # Attach Codex cross-review JSON ONLY when active_date, revision, AND BOTH input hashes explicitly exist and match!
     codex_review = None
     if active_date and active_date != "-":
         day_dir = COMICS_DIR / active_date
         cr_path = day_dir / f"codex_review_{active_date}.json"
         ready_path = day_dir / "ready_for_codex.json"
-        if cr_path.exists():
+        sheet_p = day_dir / "sheet.jpg"
+        brief_p = day_dir / f"briefing_{active_date}.json"
+        if cr_path.exists() and sheet_p.exists() and brief_p.exists():
             cand = _load_json(cr_path, None)
             if isinstance(cand, dict):
                 valid = True
                 if ready_path.exists():
                     ready = _load_json(ready_path, {})
                     r_rev = ready.get("revision")
-                    c_rev = cand.get("reviewed_revision") or cand.get("revision")
-                    if r_rev is not None and c_rev is not None and int(r_rev) != int(c_rev):
+                    c_rev = cand.get("reviewed_revision") if cand.get("reviewed_revision") is not None else cand.get("revision")
+                    if r_rev is None or c_rev is None or int(r_rev) != int(c_rev):
                         valid = False
-                # Verify input hashes if recorded on review JSON
-                sheet_p = day_dir / "sheet.jpg"
-                brief_p = day_dir / f"briefing_{active_date}.json"
-                if valid and sheet_p.exists() and brief_p.exists():
+
+                if valid:
                     s_sha, s_md5 = _file_hashes(sheet_p)
                     b_sha, b_md5 = _file_hashes(brief_p)
-                    rec_s_sha = cand.get("comic_sha256")
-                    rec_s_md5 = cand.get("comic_md5")
-                    rec_b_sha = cand.get("briefing_sha256")
-                    rec_b_md5 = cand.get("briefing_md5")
-                    if rec_s_sha and rec_s_sha != s_sha:
+                    nested_sha = cand.get("source_sha256") if isinstance(cand.get("source_sha256"), dict) else {}
+                    nested_md5 = cand.get("source_md5") if isinstance(cand.get("source_md5"), dict) else {}
+
+                    rec_s_sha = cand.get("comic_sha256") or nested_sha.get("comic")
+                    rec_b_sha = cand.get("briefing_sha256") or nested_sha.get("briefing")
+                    rec_s_md5 = cand.get("comic_md5") or nested_md5.get("comic")
+                    rec_b_md5 = cand.get("briefing_md5") or nested_md5.get("briefing")
+
+                    # Require explicit proof hashes for BOTH comic and briefing (hashless PASS is rejected!)
+                    has_comic_hash = bool(rec_s_sha or rec_s_md5)
+                    has_brief_hash = bool(rec_b_sha or rec_b_md5)
+                    if not (has_comic_hash and has_brief_hash):
                         valid = False
-                    if rec_s_md5 and rec_s_md5 != s_md5:
+                    if rec_s_sha and str(rec_s_sha).lower() != s_sha:
                         valid = False
-                    if rec_b_sha and rec_b_sha != b_sha:
+                    if rec_b_sha and str(rec_b_sha).lower() != b_sha:
                         valid = False
-                    if rec_b_md5 and rec_b_md5 != b_md5:
+                    if rec_s_md5 and str(rec_s_md5).lower() != s_md5:
+                        valid = False
+                    if rec_b_md5 and str(rec_b_md5).lower() != b_md5:
                         valid = False
                 if valid:
                     codex_review = cand

@@ -359,20 +359,21 @@ def get_previous_rankings(
         target_date: str | None = None
         actual_days_back = 0
 
-        if len(market_dates) > target_trading_days and market_dates[0] == as_of_date:
-            # Exact KRX 5-trading-day anchor date from real market calendar
-            exact_anchor = market_dates[target_trading_days]
-            if exact_anchor in ranking_dates:
-                try:
-                    cal_gap = (ref_dt - date.fromisoformat(exact_anchor)).days
-                except ValueError:
-                    cal_gap = 999
-                if cal_gap <= max_calendar_days:
-                    target_date = exact_anchor
-                    actual_days_back = target_trading_days
+        if market_dates:
+            # Real KRX trading calendar exists in daily_ohlcv -> STRICTLY prove exact target_trading_days elapsed!
+            if len(market_dates) > target_trading_days and market_dates[0] == as_of_date:
+                exact_anchor = market_dates[target_trading_days]
+                if exact_anchor in ranking_dates:
+                    try:
+                        cal_gap = (ref_dt - date.fromisoformat(exact_anchor)).days
+                    except ValueError:
+                        cal_gap = 999
+                    if cal_gap <= max_calendar_days:
+                        target_date = exact_anchor
+                        actual_days_back = target_trading_days
         else:
-            # Fallback when daily_ohlcv calendar is empty (e.g., isolated unit tests):
-            # Require at least `target_trading_days` snapshots within `max_calendar_days`
+            # Isolated DB without daily_ohlcv table populated (unit tests):
+            # Require at least `target_trading_days` snapshots strictly within `max_calendar_days`
             recent_valid = []
             for d_str in ranking_dates:
                 try:

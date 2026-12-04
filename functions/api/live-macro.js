@@ -186,13 +186,15 @@ async function fetchOneTarget(target) {
               entry.close = Math.round(c1 * 100) / 100;
               entry.change = Math.round((c1 - c0) * 100) / 100;
               entry.change_pct = Math.round(((c1 - c0) / c0) * 10000) / 100;
-              const dLast = String(pis[pis.length - 1].localDate || "");
-              if (dLast.length === 8) {
+              const dLast = String(pis[pis.length - 1].localDate || "").trim();
+              if (/^\d{8}$/.test(dLast)) {
                 const tdC = `${dLast.slice(0, 4)}-${dLast.slice(4, 6)}-${dLast.slice(6, 8)}`;
                 entry.trade_date = tdC;
                 entry.observed_at = `${tdC.slice(5)} 마감`;
               } else {
-                entry.observed_at = "전일 마감";
+                // Never mix old intraday trade_date onto a fallback daily candle!
+                entry.trade_date = "";
+                entry.observed_at = "전일 마감(날짜 미확인)";
               }
               entry.session = "전일마감";
               entry.source = "네이버금융/해외지수(일봉)";

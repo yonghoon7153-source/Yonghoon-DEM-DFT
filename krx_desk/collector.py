@@ -672,13 +672,15 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                                 entry["close"] = round(c1, 2)
                                 entry["change"] = round(c1 - c0, 2)
                                 entry["change_pct"] = round(((c1 - c0) / c0) * 100.0, 2)
-                                d_last = str(pis[-1].get("localDate", ""))
-                                if len(d_last) == 8:
+                                d_last = str(pis[-1].get("localDate", "")).strip()
+                                if len(d_last) == 8 and d_last.isdigit():
                                     td_c = f"{d_last[:4]}-{d_last[4:6]}-{d_last[6:8]}"
                                     entry["trade_date"] = td_c
                                     entry["observed_at"] = f"{td_c[5:]} 마감"
                                 else:
-                                    entry["observed_at"] = "전일 마감"
+                                    # Never mix old intraday trade_date onto a fallback daily candle!
+                                    entry["trade_date"] = ""
+                                    entry["observed_at"] = "전일 마감(날짜 미확인)"
                                 entry["session"] = "전일마감"
                                 entry["source"] = "네이버금융/해외지수(일봉)"
                     except Exception:

@@ -1,6 +1,7 @@
 /* app.css — 토스증권 WTS 레이아웃 + 모바일 네이티브 호환 + lottery-site 정밀 타이포/표 */
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
@@ -468,6 +469,7 @@ button, input, select { font-family: inherit; }
   border-bottom-color: transparent;
 }
 .breadth-flat-tip {
+  display: none;
   position: absolute;
   top: 50%;
   z-index: 30;
@@ -482,9 +484,6 @@ button, input, select { font-family: inherit; }
   line-height: 1.35;
   white-space: nowrap;
   pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 130ms ease, transform 130ms ease, visibility 130ms ease;
 }
 .breadth-flat-tip b {
   color: var(--ink);
@@ -502,7 +501,7 @@ button, input, select { font-family: inherit; }
 }
 .breadth-flat-pill[data-tip-side="left"] .breadth-flat-tip {
   right: calc(100% + 16px);
-  transform: translateY(-50%) translateX(5px);
+  transform: translateY(-50%);
 }
 .breadth-flat-pill[data-tip-side="left"] .breadth-flat-tip::after {
   right: -5px;
@@ -510,7 +509,7 @@ button, input, select { font-family: inherit; }
 }
 .breadth-flat-pill[data-tip-side="right"] .breadth-flat-tip {
   left: calc(100% + 16px);
-  transform: translateY(-50%) translateX(-5px);
+  transform: translateY(-50%);
 }
 .breadth-flat-pill[data-tip-side="right"] .breadth-flat-tip::after {
   left: -5px;
@@ -520,7 +519,7 @@ button, input, select { font-family: inherit; }
   left: 50%;
   right: auto;
   top: calc(100% + 9px);
-  transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(-3px);
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
 }
 .breadth-flat-pill[data-tip-side="below"] .breadth-flat-tip::after {
   top: -5px;
@@ -531,14 +530,7 @@ button, input, select { font-family: inherit; }
 .breadth-flat-pill:hover .breadth-flat-tip,
 .breadth-flat-pill:focus .breadth-flat-tip,
 .breadth-flat-pill:focus-visible .breadth-flat-tip {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(-50%) translateX(0);
-}
-.breadth-flat-pill[data-tip-side="below"]:hover .breadth-flat-tip,
-.breadth-flat-pill[data-tip-side="below"]:focus .breadth-flat-tip,
-.breadth-flat-pill[data-tip-side="below"]:focus-visible .breadth-flat-tip {
-  transform: translateX(calc(-50% + var(--tip-shift, 0px))) translateY(0);
+  display: block;
 }
 @media (max-width: 560px) {
   .breadth-flat-tip {
@@ -1165,9 +1157,14 @@ table.stbl tbody td {
   transform: translateX(100%);
   visibility: hidden;
   pointer-events: none;
-  transition: transform 200ms cubic-bezier(.25, .8, .25, 1), visibility 200ms;
+  transition: transform 200ms cubic-bezier(.25, .8, .25, 1), visibility 0s linear 200ms;
 }
-.drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
+.drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 200ms cubic-bezier(.25, .8, .25, 1), visibility 0s linear 0s;
+}
 .drawer-handle { display: none; }
 .drawer-head {
   padding: 16px 20px;
