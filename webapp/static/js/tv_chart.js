@@ -715,9 +715,9 @@
         }, paneIdx);
         var rData = buildLineData(ind.rsi);
         if (rData.length) rsiSeries.setData(rData);
-        rsiSeries.createPriceLine({ price: 70, color: rgba(theme.up, 0.7), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "70" });
+        rsiSeries.createPriceLine({ price: 70, color: rgba(theme.up, 0.7), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "" });
         rsiSeries.createPriceLine({ price: 50, color: theme.line, lineWidth: 1, lineStyle: LWC.LineStyle.Dotted, axisLabelVisible: false, title: "" });
-        rsiSeries.createPriceLine({ price: 30, color: rgba(theme.down, 0.7), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "30" });
+        rsiSeries.createPriceLine({ price: 30, color: rgba(theme.down, 0.7), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "" });
       }
 
       if (opts.macd) {
@@ -782,8 +782,8 @@
             priceFormat: { type: "custom", minMove: 0.1, formatter: function (v) { return fmtDec(v, 1); } },
           }, paneIdx).setData(dData);
         }
-        kSeries.createPriceLine({ price: 80, color: rgba(theme.up, 0.65), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "80" });
-        kSeries.createPriceLine({ price: 20, color: rgba(theme.down, 0.65), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "20" });
+        kSeries.createPriceLine({ price: 80, color: rgba(theme.up, 0.65), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "" });
+        kSeries.createPriceLine({ price: 20, color: rgba(theme.down, 0.65), lineWidth: 1, lineStyle: LWC.LineStyle.Dashed, axisLabelVisible: true, title: "" });
       }
 
       // Pane height ratios (Candlesticks dominate cleanly!)
