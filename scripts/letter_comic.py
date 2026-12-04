@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""letter_comic.py — 국장 반등 데스크 6컷 시황 웹툰 전용 TTF 식자(후처리) 도구.
+"""letter_comic.py — 국장 반등 데스크 6컷 시황 웹툰 전용 TTF/WOFF2 식자(후처리) 도구.
 
 [핵심 워크플로우]
 1. 원화 생성 시 말풍선 안을 공백(빈 흰 말풍선)으로 두거나, 초안 텍스트가 들어간 원화를 입력합니다.
 2. 각 말풍선 내부의 흰 영역을 외곽선(검정 테두리) 안쪽까지만 flood-fill + 내부 문자 홀 채우기로
-   깨끗하게 정리한 뒤, 통일된 둥근 웹툰 한글 TTF(NanumSquareRoundEB / NanumSquareRoundB)로
-   중앙 정렬 식자합니다.
-3. 소품(폰/버튼/팝업) 및 프레임 밖 하단 고지문('투자 권유가 아닙니다.')도 100% 벡터 TTF로 조판해
+   깨끗하게 정리한 뒤, 따뜻한 손그림 선화와 어울리는 둥근 웹툰 전용 서체
+   (학교안심 둥근미소 B · HakgyoansimDunggeunmisoB, SIL OFL 1.1)로 중앙 정렬 식자합니다.
+3. 스마트폰 화면·버튼·알림 팝업과 프레임 밖 하단 고지문('투자 권유가 아닙니다.')은
+   가독성이 또렷한 UI 산세리프(NanumSquareRoundEB / B, SIL OFL 1.1)로 구분 조판해
    복잡한 받침('뚫', '읊' 등)과 작은 글자의 자모 깨짐을 원천 차단합니다.
 """
 from __future__ import annotations
@@ -22,6 +23,21 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
 
+COMIC_BOLD_CANDIDATES = [
+    FONT_DIR / "HakgyoansimDunggeunmisoB.woff2",
+    FONT_DIR / "HakgyoansimDunggeunmisoTTF-B.ttf",
+    FONT_DIR / "NanumSquareRoundEB.ttf",
+    FONT_DIR / "NanumSquareRoundB.ttf",
+    Path(r"C:\Windows\Fonts\HanSantteutDotum-Bold.ttf"),
+    Path(r"C:\Windows\Fonts\malgunbd.ttf"),
+]
+COMIC_REG_CANDIDATES = [
+    FONT_DIR / "HakgyoansimDunggeunmisoR.woff2",
+    FONT_DIR / "HakgyoansimDunggeunmisoTTF-R.ttf",
+    FONT_DIR / "NanumSquareRoundB.ttf",
+    Path(r"C:\Windows\Fonts\HanSantteutDotum-Regular.ttf"),
+    Path(r"C:\Windows\Fonts\malgun.ttf"),
+]
 BOLD_FONT_CANDIDATES = [
     FONT_DIR / "NanumSquareRoundEB.ttf",
     FONT_DIR / "NanumSquareRoundB.ttf",
@@ -35,12 +51,23 @@ REG_FONT_CANDIDATES = [
 ]
 
 
-def resolve_font(weight: str = "bold") -> Path:
-    cands = BOLD_FONT_CANDIDATES if weight == "bold" else REG_FONT_CANDIDATES
+def resolve_font(weight: str = "comic") -> Path:
+    table = {
+        "comic": COMIC_BOLD_CANDIDATES,
+        "comic_bold": COMIC_BOLD_CANDIDATES,
+        "comic_regular": COMIC_REG_CANDIDATES,
+        "bold": BOLD_FONT_CANDIDATES,
+        "regular": REG_FONT_CANDIDATES,
+    }
+    cands = table.get(weight, COMIC_BOLD_CANDIDATES)
     for p in cands:
         if p.exists():
-            return p
-    raise FileNotFoundError(f"사용 가능한 한글 TTF 폰트를 찾을 수 없습니다: {cands}")
+            try:
+                ImageFont.truetype(str(p), 20)
+                return p
+            except OSError:
+                continue
+    raise FileNotFoundError(f"사용 가능한 한글 폰트를 찾을 수 없습니다 ({weight}): {cands}")
 
 
 def _flood_bubble_interior(
@@ -226,9 +253,10 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
     draw = ImageDraw.Draw(img)
     w, h = img.size
 
+    comic_font = resolve_font("comic")
     bold_font = resolve_font("bold")
     reg_font = resolve_font("regular")
-    default_ink = tuple(spec.get("ink_rgba", [22, 23, 27, 255]))
+    default_ink = tuple(spec.get("ink_rgba", [28, 25, 23, 255]))
 
     applied_bubbles = []
     for idx, b in enumerate(spec.get("bubbles", []), start=1):
@@ -238,7 +266,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         ink = tuple(b.get("ink_rgba", default_ink))
         spacing = int(b.get("spacing", 6))
         preferred_size = int(b.get("font_size", 21))
-        font_p = resolve_font(b.get("weight", "bold"))
+        font_p = resolve_font(b.get("weight", "comic"))
 
         if wipe_mode == "flood":
             seed = tuple(b["seed"])
@@ -320,6 +348,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
     return {
         "input": str(input_path),
         "output": str(output_path),
+        "comic_font": comic_font.name,
         "bold_font": bold_font.name,
         "reg_font": reg_font.name,
         "bubbles_lettered": len(applied_bubbles),

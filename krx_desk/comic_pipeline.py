@@ -105,7 +105,7 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
         "PRODUCTION WORKFLOW: Draw clean EMPTY BLANK WHITE speech bubbles (crisp black outline + accurate speaker tails + "
         "generous white interior space, NO Korean text inside speech bubbles or bottom footer) so scripts/letter_comic.py "
         "typesets all Korean dialogue and the exact out-of-frame footer ('YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.') "
-        "in unified NanumSquareRoundEB/B TTF with zero broken Hangul." + cameo_hint
+        "in unified comic lettering (HakgyoansimDunggeunmisoB for speech bubbles, NanumSquareRoundEB/B for phone UI & footer, SIL OFL) with zero broken Hangul." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')
