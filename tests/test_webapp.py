@@ -204,7 +204,7 @@ def test_tradingview_style_chart_assets_wired():
     tv_js = (Path(web_app.app.static_folder) / "js" / "tv_chart.js").read_text(encoding="utf-8")
     app_js = (Path(web_app.app.static_folder) / "js" / "app.js").read_text(encoding="utf-8")
     tokens_css = (Path(web_app.app.static_folder) / "css" / "tokens.css").read_text(encoding="utf-8")
-    for token in ("calcBB", "calcRSI", "calcMACD", "calcStoch", "openExpandModal", "mountIndexMini", "LightweightCharts", "KrxTvChart"):
+    for token in ("calcBB", "calcRSI", "calcMACD", "calcStoch", "openExpandModal", "mountIndexMini", "attachBoxZoom", "tv-zoom-box", "data-tv-dragmode", "LightweightCharts", "KrxTvChart"):
         assert token in tv_js
     assert "https://kr.tradingview.com/chart/?symbol=KRX:" in app_js
     # Open-zero Pretendard tabular numerals (no dotted-zero JetBrains Mono confusing 0 with 8)

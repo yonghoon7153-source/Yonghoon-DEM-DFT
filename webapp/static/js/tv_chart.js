@@ -405,6 +405,278 @@
     return c;
   }
 
+  function isTouchPrimary() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // 마우스/터치 드래그 블록 구간 확대(Box-Zoom) + 기간 수익률 뱃지 + 더블클릭/원래대로 리셋
+  function attachBoxZoom(canvasEl, chart, series, cfg) {
+    cfg = cfg || {};
+    var boxEl = document.createElement("div");
+    boxEl.className = "tv-zoom-box";
+    boxEl.hidden = true;
+    var badgeEl = document.createElement("div");
+    badgeEl.className = "tv-zoom-badge mono";
+    badgeEl.hidden = true;
+    var resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "tv-zoom-reset";
+    resetBtn.textContent = "↺ 전체";
+    resetBtn.title = "전체 구간으로 되돌리기 (더블클릭)";
+    resetBtn.setAttribute("aria-label", "차트 확대 초기화");
+    resetBtn.hidden = true;
+
+    canvasEl.appendChild(boxEl);
+    canvasEl.appendChild(badgeEl);
+    canvasEl.appendChild(resetBtn);
+
+    var isBoxMode = typeof cfg.isBoxMode === "function" ? cfg.isBoxMode : function () { return true; };
+    var allowTouchBox = !!cfg.allowTouchBox;
+    var dragging = false;
+    var activePointerId = null;
+    var startX = 0;
+    var curX = 0;
+    var bounds = null;
+
+    function getPlotBounds() {
+      var rect = canvasEl.getBoundingClientRect();
+      var rightW = 56;
+      var timeH = 26;
+      try {
+        var ps = chart.priceScale("right");
+        if (ps && typeof ps.width === "function") {
+          var pw = ps.width();
+          if (pw > 8 && pw < rect.width * 0.5) rightW = pw;
+        }
+      } catch (e) {}
+      try {
+        var ts = chart.timeScale();
+        if (ts && typeof ts.height === "function") {
+          var th = ts.height();
+          if (th > 8 && th < rect.height * 0.5) timeH = th;
+        }
+      } catch (e) {}
+      return {
+        rect: rect,
+        plotW: Math.max(40, rect.width - rightW),
+        plotH: Math.max(40, rect.height - timeH),
+      };
+    }
+
+    function xToLogical(x, plotW) {
+      var ts = chart.timeScale();
+      var val = null;
+      try { val = ts.coordinateToLogical(x); } catch (e) {}
+      if (val !== null && val !== undefined && isFinite(val)) return val;
+      var vr = null;
+      try { vr = ts.getVisibleLogicalRange(); } catch (e) {}
+      if (vr && isFinite(vr.from) && isFinite(vr.to) && plotW > 0) {
+        return vr.from + (Math.max(0, Math.min(plotW, x)) / plotW) * (vr.to - vr.from);
+      }
+      return (Math.max(0, Math.min(plotW, x)) / Math.max(1, plotW)) * Math.max(1, series.length - 1);
+    }
+
+    function syncResetVisibility() {
+      var vr = null;
+      try { vr = chart.timeScale().getVisibleLogicalRange(); } catch (e) {}
+      if (!vr || !isFinite(vr.from) || !isFinite(vr.to)) {
+        resetBtn.hidden = true;
+        return;
+      }
+      var span = vr.to - vr.from;
+      resetBtn.hidden = !(span < series.length - 1.5);
+    }
+
+    function resetZoom() {
+      try { chart.timeScale().fitContent(); } catch (e) {}
+      resetBtn.hidden = true;
+      if (typeof cfg.onReset === "function") cfg.onReset();
+    }
+
+    function hideSelection() {
+      dragging = false;
+      activePointerId = null;
+      bounds = null;
+      boxEl.hidden = true;
+      badgeEl.hidden = true;
+      canvasEl.classList.remove("is-dragging-zoom");
+    }
+
+    function updateVisual() {
+      if (!dragging || !bounds) return;
+      var x1 = Math.max(0, Math.min(startX, curX));
+      var x2 = Math.min(bounds.plotW, Math.max(startX, curX));
+      var w = x2 - x1;
+      if (w < 6) {
+        boxEl.hidden = true;
+        badgeEl.hidden = true;
+        return;
+      }
+      boxEl.hidden = false;
+      boxEl.style.left = x1 + "px";
+      boxEl.style.top = "0px";
+      boxEl.style.width = w + "px";
+      boxEl.style.height = bounds.plotH + "px";
+
+      var l1 = xToLogical(x1, bounds.plotW);
+      var l2 = xToLogical(x2, bounds.plotW);
+      var lo = Math.max(0, Math.min(series.length - 1, Math.round(Math.min(l1, l2))));
+      var hi = Math.max(0, Math.min(series.length - 1, Math.round(Math.max(l1, l2))));
+      var cnt = hi - lo + 1;
+      var d1 = series[lo] ? (series[lo].d.length >= 10 ? series[lo].d.slice(5) : series[lo].d) : "";
+      var d2 = series[hi] ? (series[hi].d.length >= 10 ? series[hi].d.slice(5) : series[hi].d) : "";
+      var p0 = series[lo] ? series[lo].c : 0;
+      var p1 = series[hi] ? series[hi].c : 0;
+      var pctText = "";
+      badgeEl.classList.remove("is-up", "is-down");
+      if (p0 > 0 && isFinite(p0) && isFinite(p1)) {
+        var pct = ((p1 - p0) / p0) * 100;
+        pctText = " (" + (pct > 0 ? "+" : "") + pct.toFixed(2) + "%)";
+        if (pct > 0.005) badgeEl.classList.add("is-up");
+        else if (pct < -0.005) badgeEl.classList.add("is-down");
+      }
+      badgeEl.textContent = d1 + " ~ " + d2 + " · " + cnt + "봉" + pctText;
+      badgeEl.hidden = false;
+      var bw = badgeEl.offsetWidth || 160;
+      var bx = Math.max(4, Math.min(bounds.plotW - bw - 4, (x1 + x2) / 2 - bw / 2));
+      badgeEl.style.left = bx + "px";
+      badgeEl.style.top = "6px";
+    }
+
+    function commitZoom() {
+      if (!dragging || !bounds) return;
+      var x1 = Math.max(0, Math.min(startX, curX));
+      var x2 = Math.min(bounds.plotW, Math.max(startX, curX));
+      var b = bounds;
+      hideSelection();
+      if (x2 - x1 < 10) return;
+      var l1 = xToLogical(x1, b.plotW);
+      var l2 = xToLogical(x2, b.plotW);
+      var lo = Math.max(0, Math.min(series.length - 1, Math.floor(Math.min(l1, l2))));
+      var hi = Math.max(0, Math.min(series.length - 1, Math.ceil(Math.max(l1, l2))));
+      if (hi - lo < 2) {
+        var mid = Math.round((lo + hi) / 2);
+        lo = Math.max(0, mid - 1);
+        hi = Math.min(series.length - 1, lo + 2);
+        lo = Math.max(0, hi - 2);
+      }
+      try {
+        chart.timeScale().setVisibleLogicalRange({ from: lo - 0.5, to: hi + 0.5 });
+      } catch (e) {}
+      resetBtn.hidden = false;
+      if (typeof cfg.onZoom === "function") cfg.onZoom(lo, hi);
+    }
+
+    function onMouseDownCapture(ev) {
+      if (ev.button !== 0) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".tv-zoom-reset")) return;
+      if (isBoxMode() || ev.shiftKey) {
+        var b = getPlotBounds();
+        var x = ev.clientX - b.rect.left;
+        var y = ev.clientY - b.rect.top;
+        if (x >= 0 && x <= b.plotW && y >= 0 && y <= b.plotH) {
+          ev.stopPropagation();
+        }
+      }
+    }
+
+    function onPointerDown(ev) {
+      if (ev.button !== undefined && ev.button !== 0) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".tv-zoom-reset")) return;
+      var isTouch = ev.pointerType === "touch";
+      var boxWanted = isBoxMode() || (!isTouch && ev.shiftKey);
+      if (!boxWanted) return;
+      if (isTouch && !allowTouchBox) return;
+
+      var b = getPlotBounds();
+      var x = ev.clientX - b.rect.left;
+      var y = ev.clientY - b.rect.top;
+      if (x < 0 || x > b.plotW || y < 0 || y > b.plotH) return;
+
+      dragging = true;
+      activePointerId = ev.pointerId;
+      bounds = b;
+      startX = x;
+      curX = x;
+      canvasEl.classList.add("is-dragging-zoom");
+      ev.preventDefault();
+    }
+
+    function onPointerMove(ev) {
+      if (!dragging || !bounds) return;
+      if (activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) return;
+      curX = Math.max(0, Math.min(bounds.plotW, ev.clientX - bounds.rect.left));
+      updateVisual();
+    }
+
+    function onPointerUp(ev) {
+      if (!dragging) return;
+      if (activePointerId !== null && ev.pointerId !== undefined && ev.pointerId !== activePointerId) return;
+      if (bounds) curX = Math.max(0, Math.min(bounds.plotW, ev.clientX - bounds.rect.left));
+      commitZoom();
+    }
+
+    function onPointerCancel() {
+      if (dragging) hideSelection();
+    }
+
+    function onKeyDown(ev) {
+      if (dragging && ev.key === "Escape") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        hideSelection();
+      }
+    }
+
+    function onDblClick(ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".tv-zoom-reset")) return;
+      var b = getPlotBounds();
+      var x = ev.clientX - b.rect.left;
+      var y = ev.clientY - b.rect.top;
+      if (x < 0 || x > b.plotW || y < 0 || y > b.plotH) return;
+      resetZoom();
+    }
+
+    function onResetClick(ev) {
+      ev.stopPropagation();
+      resetZoom();
+    }
+
+    var onRangeChange = function () { syncResetVisibility(); };
+    try { chart.timeScale().subscribeVisibleLogicalRangeChange(onRangeChange); } catch (e) {}
+
+    canvasEl.addEventListener("mousedown", onMouseDownCapture, true);
+    canvasEl.addEventListener("pointerdown", onPointerDown, true);
+    canvasEl.addEventListener("dblclick", onDblClick);
+    resetBtn.addEventListener("click", onResetClick);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerCancel);
+    window.addEventListener("keydown", onKeyDown, true);
+
+    syncResetVisibility();
+
+    return function cleanup() {
+      hideSelection();
+      try { chart.timeScale().unsubscribeVisibleLogicalRangeChange(onRangeChange); } catch (e) {}
+      canvasEl.removeEventListener("mousedown", onMouseDownCapture, true);
+      canvasEl.removeEventListener("pointerdown", onPointerDown, true);
+      canvasEl.removeEventListener("dblclick", onDblClick);
+      resetBtn.removeEventListener("click", onResetClick);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerCancel);
+      window.removeEventListener("keydown", onKeyDown, true);
+      if (boxEl.parentNode) boxEl.parentNode.removeChild(boxEl);
+      if (badgeEl.parentNode) badgeEl.parentNode.removeChild(badgeEl);
+      if (resetBtn.parentNode) resetBtn.parentNode.removeChild(resetBtn);
+    };
+  }
+
   // ── 메인 트레이딩뷰 멀티패널 차트 마운트 (종목 드로어 & 크게보기 모달) ──
   function mount(hostEl, rawSeries, cfg) {
     if (!hostEl) return;
@@ -450,6 +722,8 @@
       { key: "all", label: "전체" },
     ];
 
+    var dragMode = isTouchPrimary() ? "pan" : "zoom";
+
     function buildShell() {
       var h = '<div class="tv-toolbar">';
       h += '<div class="tv-chips" role="group" aria-label="차트 보조지표 선택">';
@@ -458,6 +732,7 @@
       });
       h += "</div>";
       h += '<div class="tv-tools-right">';
+      h += '<button type="button" class="tv-drag-btn' + (dragMode === "zoom" ? " active" : "") + '" data-tv-dragmode aria-pressed="' + (dragMode === "zoom" ? "true" : "false") + '" title="마우스 드래그 모드 전환 (블록확대 / 차트이동)">' + (dragMode === "zoom" ? "🔍 블록확대" : "✋ 이동") + "</button>";
       h += '<div class="tv-range-grp" role="group" aria-label="표시 봉 수">';
       rangeDefs.forEach(function (r) {
         var on = opts.range === r.key;
@@ -474,8 +749,8 @@
       h += '<div class="chart-readout tv-ro-main" data-tv-ro-main></div>';
       h += '<div class="tv-ro-ind mono" data-tv-ro-ind></div>';
       h += "</div>";
-      h += '<div class="tv-lwc-wrap" data-tv-canvas></div>';
-      h += '<div class="tv-hint-bar muted"><span>TradingView 차트 엔진 · 휠/핀치 확대 · 드래그 이동</span><span data-tv-pane-tags></span></div>';
+      h += '<div class="tv-lwc-wrap' + (dragMode === "zoom" ? " is-box-zoom" : "") + '" data-tv-canvas></div>';
+      h += '<div class="tv-hint-bar muted"><span>마우스 드래그로 블록 확대 · 더블클릭 초기화 · 휠 줌</span><span data-tv-pane-tags></span></div>';
       hostEl.innerHTML = h;
     }
 
@@ -508,8 +783,13 @@
 
     var activeChart = null;
     var activeRO = null;
+    var activeZoomCleanup = null;
 
     function destroyChart() {
+      if (activeZoomCleanup) {
+        try { activeZoomCleanup(); } catch (e) {}
+        activeZoomCleanup = null;
+      }
       if (activeRO) {
         try { activeRO.disconnect(); } catch (e) {}
         activeRO = null;
@@ -594,8 +874,8 @@
         },
         handleScroll: {
           mouseWheel: true,
-          pressedMouseMove: true,
-          horzTouchDrag: true,
+          pressedMouseMove: dragMode === "pan",
+          horzTouchDrag: dragMode === "pan",
           vertTouchDrag: false,
         },
         handleScale: {
@@ -835,6 +1115,29 @@
         });
         activeRO.observe(canvasEl);
       }
+
+      // 드래그 블록 구간 확대 연결
+      canvasEl.classList.toggle("is-box-zoom", dragMode === "zoom");
+      activeZoomCleanup = attachBoxZoom(canvasEl, chart, series, {
+        isBoxMode: function () { return dragMode === "zoom"; },
+        allowTouchBox: true,
+        onZoom: function () {
+          hostEl.querySelectorAll("[data-tv-rng]").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+        },
+        onReset: function () {
+          opts.range = "all";
+          hostEl.querySelectorAll("[data-tv-rng]").forEach(function (b) {
+            var on = b.getAttribute("data-tv-rng") === "all";
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          savePrefs(opts);
+          if (onOptsChange) onOptsChange(Object.assign({}, opts));
+        },
+      });
     }
 
     buildShell();
@@ -865,6 +1168,29 @@
         savePrefs(opts);
         drawLwc();
         if (onOptsChange) onOptsChange(Object.assign({}, opts));
+        return;
+      }
+      var modeBtn = ev.target.closest("[data-tv-dragmode]");
+      if (modeBtn) {
+        dragMode = dragMode === "zoom" ? "pan" : "zoom";
+        var isZoom = dragMode === "zoom";
+        modeBtn.classList.toggle("active", isZoom);
+        modeBtn.setAttribute("aria-pressed", isZoom ? "true" : "false");
+        modeBtn.textContent = isZoom ? "🔍 블록확대" : "✋ 이동";
+        var cEl = hostEl.querySelector("[data-tv-canvas]");
+        if (cEl) cEl.classList.toggle("is-box-zoom", isZoom);
+        if (activeChart) {
+          try {
+            activeChart.applyOptions({
+              handleScroll: {
+                mouseWheel: true,
+                pressedMouseMove: !isZoom,
+                horzTouchDrag: !isZoom,
+                vertTouchDrag: false,
+              },
+            });
+          } catch (e) {}
+        }
         return;
       }
       var rngBtn = ev.target.closest("[data-tv-rng]");
@@ -914,8 +1240,10 @@
 
     var chart = null;
     var ro = null;
+    var zoomCleanup = null;
 
     function destroy() {
+      if (zoomCleanup) { try { zoomCleanup(); } catch (e) {} zoomCleanup = null; }
       if (ro) { try { ro.disconnect(); } catch (e) {} ro = null; }
       if (chart) { try { chart.remove(); } catch (e) {} chart = null; }
     }
@@ -962,7 +1290,7 @@
           fixLeftEdge: true,
           fixRightEdge: true,
         },
-        handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+        handleScroll: { mouseWheel: false, pressedMouseMove: false, horzTouchDrag: true, vertTouchDrag: false },
         handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: false },
       });
 
@@ -1020,6 +1348,12 @@
         });
         ro.observe(canvasEl);
       }
+
+      canvasEl.classList.add("is-box-zoom");
+      zoomCleanup = attachBoxZoom(canvasEl, chart, series, {
+        isBoxMode: function () { return true; },
+        allowTouchBox: false,
+      });
     }
 
     draw();
