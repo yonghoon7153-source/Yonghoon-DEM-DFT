@@ -3,8 +3,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .env
-data/market.db
-data/market.db-*
+data/*.db
+data/*.db-*
 data/cache/
 data/releases/
 data/current_release.json
