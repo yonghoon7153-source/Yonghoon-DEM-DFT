@@ -691,6 +691,7 @@
     var stockTitle = cfg.stockTitle || "";
     var onExpand = cfg.onExpand || null;
     var onOptsChange = cfg.onOptsChange || null;
+    var onRefresh = cfg.onRefresh || null;
 
     var norm = normalizeSeries(rawSeries);
     var series = norm.series;
@@ -1209,11 +1210,21 @@
       }
       var expBtn = ev.target.closest("[data-tv-expand]");
       if (expBtn && onExpand) {
-        onExpand(rawSeries, Object.assign({}, opts), tfLabel, stockTitle, function (syncedOpts) {
+        onExpand(rawSeries, Object.assign({}, opts), tfLabel, stockTitle, function (syncedOpts, freshSeries) {
           opts = Object.assign({}, syncedOpts);
+          if (freshSeries && freshSeries.length >= 3) {
+            rawSeries = freshSeries;
+            norm = normalizeSeries(rawSeries);
+            series = norm.series;
+            isIntraday = norm.isIntraday;
+            ind = computeAllIndicators(series);
+            hasMa60 = countValid(ind.ma60) > 1;
+            timeToIdx = {};
+            for (var ti2 = 0; ti2 < series.length; ti2++) timeToIdx[timeKey(series[ti2].tvTime)] = ti2;
+          }
           buildShell();
           drawLwc();
-        }, expBtn);
+        }, expBtn, onRefresh);
       }
     };
   }
@@ -1373,8 +1384,8 @@
     };
   }
 
-  // ── 크게 보기 모달 (Escape 격리 · 포커스 트랩 · 옵션 역동기화) ──
-  function openExpandModal(rawSeries, opts, tfLabel, stockTitle, onSyncBack, triggerEl) {
+  // ── 크게 보기 모달 (Escape 격리 · 포커스 트랩 · 옵션 역동기화 · 실시간 갱신) ──
+  function openExpandModal(rawSeries, opts, tfLabel, stockTitle, onSyncBack, triggerEl, onRefresh) {
     if (typeof _activeModalCleanup === "function") {
       _activeModalCleanup();
       _activeModalCleanup = null;
@@ -1386,18 +1397,28 @@
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.setAttribute("aria-label", (stockTitle || "종목") + " 기술적 차트 크게 보기");
+    var refreshBtnHtml = typeof onRefresh === "function"
+      ? '<button type="button" class="icon-btn drawer-refresh-btn" data-tv-refresh title="최신 시세·차트 갱신" aria-label="차트 갱신">' +
+          '<svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>' +
+          '<span class="dr-ref-label">갱신</span>' +
+        '</button>'
+      : "";
     modal.innerHTML =
       '<div class="tv-modal-veil" data-tv-close></div>' +
       '<div class="tv-modal-box">' +
         '<div class="tv-modal-head">' +
           '<div class="tv-modal-title"><strong>' + esc(stockTitle || "기술적 분석 차트") + '</strong> <span class="muted mono tv-modal-sub">' + esc(tfLabel) + ' · TradingView 멀티패널</span></div>' +
-          '<button type="button" class="icon-btn" data-tv-close aria-label="닫기">✕ 닫기</button>' +
+          '<div class="tv-modal-actions">' +
+            refreshBtnHtml +
+            '<button type="button" class="icon-btn" data-tv-close aria-label="닫기">✕ 닫기</button>' +
+          '</div>' +
         '</div>' +
         '<div class="tv-modal-body" id="tv-modal-mount"></div>' +
       '</div>';
     document.body.appendChild(modal);
 
     var latestOpts = Object.assign({}, opts);
+    var latestSeries = rawSeries;
     var mountEl = document.getElementById("tv-modal-mount");
 
     function getFocusables() {
@@ -1411,7 +1432,7 @@
       modal.remove();
       document.removeEventListener("keydown", onKeydown, true);
       _activeModalCleanup = null;
-      if (typeof onSyncBack === "function") onSyncBack(latestOpts);
+      if (typeof onSyncBack === "function") onSyncBack(latestOpts, latestSeries);
       if (prevFocus && typeof prevFocus.focus === "function" && document.body.contains(prevFocus)) {
         try { prevFocus.focus(); } catch (e) {}
       }
@@ -1449,7 +1470,37 @@
 
     document.addEventListener("keydown", onKeydown, true);
     modal.addEventListener("click", function (e) {
-      if (e.target.closest("[data-tv-close]")) close();
+      if (e.target.closest("[data-tv-close]")) {
+        close();
+        return;
+      }
+      var mRef = e.target.closest("[data-tv-refresh]");
+      if (mRef && typeof onRefresh === "function") {
+        var mLbl = mRef.querySelector(".dr-ref-label");
+        mRef.disabled = true;
+        mRef.classList.add("is-spinning");
+        if (mLbl) mLbl.textContent = "갱신 중";
+        Promise.resolve(onRefresh(function (freshBars) {
+          if (!document.body.contains(modal) || !freshBars || freshBars.length < 3) return;
+          latestSeries = freshBars;
+          mount(mountEl, latestSeries, {
+            opts: latestOpts,
+            tfLabel: tfLabel,
+            isWide: true,
+            onOptsChange: function (next) { latestOpts = next; },
+          });
+        })).finally(function () {
+          if (!document.body.contains(modal)) return;
+          mRef.classList.remove("is-spinning");
+          if (mLbl) mLbl.textContent = "✓ 갱신";
+          setTimeout(function () {
+            if (!document.body.contains(modal)) return;
+            mRef.disabled = false;
+            var l2 = mRef.querySelector(".dr-ref-label");
+            if (l2) l2.textContent = "갱신";
+          }, 1800);
+        });
+      }
     });
 
     mount(mountEl, rawSeries, {

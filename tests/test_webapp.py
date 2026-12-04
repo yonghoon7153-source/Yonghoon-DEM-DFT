@@ -198,6 +198,7 @@ def test_tradingview_style_chart_assets_wired():
     html = resp.get_data(as_text=True)
     assert "js/lightweight-charts.standalone.production.js" in html
     assert "js/tv_chart.js" in html
+    assert 'id="drawer-refresh"' in html
 
     lwc_js = Path(web_app.app.static_folder) / "js" / "lightweight-charts.standalone.production.js"
     assert lwc_js.is_file() and lwc_js.stat().st_size > 50_000

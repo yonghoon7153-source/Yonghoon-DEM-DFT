@@ -372,7 +372,16 @@
     var titleEl = document.getElementById("drawer-title");
     var subEl = document.getElementById("drawer-sub");
     var watchBtn = document.getElementById("drawer-watch");
+    var refBtn = document.getElementById("drawer-refresh");
     if (watchBtn) watchBtn.style.display = "";
+    if (refBtn) {
+      refBtn.style.display = "";
+      refBtn.disabled = false;
+      refBtn.classList.remove("is-spinning");
+      refBtn.onclick = null;
+      var rl0 = refBtn.querySelector(".dr-ref-label");
+      if (rl0) rl0.textContent = "갱신";
+    }
     titleEl.textContent = "종목 불러오는 중…";
     subEl.textContent = code;
     body.innerHTML = '<div class="muted" style="padding:36px 0;text-align:center;">시세 · 재무 · 기술 조건 · 유동성 위험을 조회하고 있습니다…</div>';
@@ -547,24 +556,138 @@
         var tfStrip = document.getElementById("drawer-tf-strip");
         var chartCache = { day: d.chart || [] };
         var stockTitle = (d.name || "") + " (" + d.code + ")";
+        var refResetTimer = null;
 
-        function mountDrawerChart(bars, tfKey) {
+        function fmtNowHms() {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          var ss = String(now.getSeconds()).padStart(2, "0");
+          return hh + ":" + mm + ":" + ss;
+        }
+
+        function refreshDrawerLive(onBarsUpdated) {
+          var btn = document.getElementById("drawer-refresh");
+          var lbl = btn ? btn.querySelector(".dr-ref-label") : null;
+          if (refResetTimer) { clearTimeout(refResetTimer); refResetTimer = null; }
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.add("is-spinning");
+            if (lbl) lbl.textContent = "갱신 중";
+          }
+
+          var tf = activeDrawerTf || "day";
+          var ts = Date.now();
+          chartReqSeq += 1;
+          var reqId = chartReqSeq;
+          if (chartAbort) { try { chartAbort.abort(); } catch (e) {} chartAbort = null; }
+          var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          chartAbort = ctrl;
+
+          function finishBtn(ok) {
+            if (!btn || activeDrawerCode !== d.code) return;
+            btn.classList.remove("is-spinning");
+            if (lbl) lbl.textContent = ok ? "✓ 갱신" : "실패";
+            refResetTimer = setTimeout(function () {
+              if (!btn) return;
+              btn.disabled = false;
+              var l2 = btn.querySelector(".dr-ref-label");
+              if (l2) l2.textContent = "갱신";
+            }, 1800);
+          }
+
+          if (!IS_STATIC) {
+            delete chartCache[tf];
+            var pChart = fetchJson(
+              "/api/stock/" + encodeURIComponent(d.code) + "/chart?tf=" + encodeURIComponent(tf) + "&t=" + ts,
+              Object.assign({ cache: "no-store" }, ctrl ? { signal: ctrl.signal } : {})
+            ).then(function (cr) {
+              if (reqId !== chartReqSeq || activeDrawerCode !== d.code) return null;
+              var bars = cr && cr.bars ? cr.bars : [];
+              if (bars.length) {
+                chartCache[tf] = bars;
+                mountDrawerChart(bars, tf, "갱신 " + fmtNowHms());
+                if (typeof onBarsUpdated === "function") onBarsUpdated(bars);
+                return bars;
+              }
+              return null;
+            }).catch(function () { return null; });
+
+            var pNews = fetchJson("/api/stock/" + encodeURIComponent(d.code) + "/news?t=" + ts, { cache: "no-store" })
+              .then(function (nr) {
+                if (activeDrawerCode !== d.code) return;
+                var box = document.getElementById("drawer-news");
+                if (!box) return;
+                var items = (nr && nr.items) || [];
+                if (!items.length) return;
+                box.innerHTML = '<ul class="news-list">' + items.map(function (n) {
+                  return '<li class="news-item"><a href="' + escapeHtml(safeHttpUrl(n.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.title) + '</a><div class="news-meta"><span>' + escapeHtml(n.press) + "</span><span>" + escapeHtml(n.published) + "</span></div></li>";
+                }).join("") + "</ul>";
+              })
+              .catch(function () {});
+
+            var pMacro = fetchJson("/api/live-macro?t=" + ts, { cache: "no-store" })
+              .then(function (m) {
+                if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
+                  applyLiveMacroDom(m);
+                }
+              })
+              .catch(function () {});
+
+            return Promise.all([pChart, pNews, pMacro]).then(function (res) {
+              var ok = Boolean(res[0] && res[0].length);
+              finishBtn(ok);
+              return res[0];
+            });
+          } else {
+            state.featuredDetails = null;
+            var bkt = detailBucket(d.code);
+            delete state.detailShards[bkt];
+            if (typeof runPublicRefresh === "function") runPublicRefresh(false);
+            var pFresh = fetchJson("/api/details/" + bkt + ".json?t=" + ts, { cache: "no-store" })
+              .then(function (map) {
+                state.detailShards[bkt] = map || {};
+                var fresh = map && map[d.code];
+                if (fresh && fresh.chart && fresh.chart.length && activeDrawerCode === d.code) {
+                  chartCache.day = fresh.chart;
+                  mountDrawerChart(fresh.chart, "day", "확인 " + fmtNowHms());
+                  if (typeof onBarsUpdated === "function") onBarsUpdated(fresh.chart);
+                  return fresh.chart;
+                }
+                return null;
+              })
+              .catch(function () { return null; });
+            return pFresh.then(function (bars) {
+              finishBtn(Boolean(bars && bars.length));
+              return bars;
+            });
+          }
+        }
+
+        function mountDrawerChart(bars, tfKey, timeNote) {
           if (!svgHost) return;
           var pTag = document.getElementById("drawer-chart-period");
           if (pTag && bars && bars.length) {
             var staticSuffix = IS_STATIC ? " · 공개판 일봉 전용" : "";
-            pTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + bars.length + "봉" + staticSuffix;
+            var noteSuffix = timeNote ? (" · " + timeNote) : "";
+            pTag.textContent = (TF_LABELS[tfKey] || tfKey) + " · " + bars.length + "봉" + staticSuffix + noteSuffix;
           }
           if (window.KrxTvChart && typeof window.KrxTvChart.mount === "function") {
             window.KrxTvChart.mount(svgHost, bars, {
               tfLabel: TF_LABELS[tfKey] || tfKey,
               stockTitle: stockTitle,
               onExpand: window.KrxTvChart.openExpandModal,
+              onRefresh: refreshDrawerLive,
             });
           } else {
             svgHost.innerHTML = '<div class="chart-readout" id="drawer-chart-readout"></div>' + renderCandleSvg(bars, tfKey);
             bindChartInteraction(svgHost, bars, tfKey);
           }
+        }
+
+        var drawerRefBtn = document.getElementById("drawer-refresh");
+        if (drawerRefBtn) {
+          drawerRefBtn.onclick = function () { refreshDrawerLive(); };
         }
 
         if (svgHost && d.chart && d.chart.length) {
@@ -662,6 +785,13 @@
     document.body.style.overflow = "";
     var watchBtn = document.getElementById("drawer-watch");
     if (watchBtn) watchBtn.style.display = "";
+    var refBtn = document.getElementById("drawer-refresh");
+    if (refBtn) {
+      refBtn.style.display = "";
+      refBtn.disabled = false;
+      refBtn.classList.remove("is-spinning");
+      refBtn.onclick = null;
+    }
     if (lastDrawerTrigger && typeof lastDrawerTrigger.focus === "function") {
       try { lastDrawerTrigger.focus(); } catch (e) {}
     }
@@ -695,7 +825,8 @@
     var body = document.getElementById("drawer-body");
     var watchBtn = document.getElementById("drawer-watch");
     if (watchBtn) watchBtn.style.display = "none";
-
+    var refBtn = document.getElementById("drawer-refresh");
+    if (refBtn) refBtn.style.display = "none";
     titleEl.textContent = "이슈 요약 불러오는 중…";
     subEl.textContent = "";
     body.innerHTML = '<div class="muted" style="padding:32px 0;text-align:center;">원문 기사 · 유튜브 요약과 신빙성 검수 결과를 불러오고 있습니다…</div>';

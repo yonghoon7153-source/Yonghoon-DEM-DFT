@@ -2629,6 +2629,9 @@ table.stbl tbody td {
 }
 .tv-modal-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0; }
 .tv-modal-sub { font-size: var(--fs-2xs); }
+.tv-modal-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+@keyframes krxSpin { to { transform: rotate(360deg); } }
+.drawer-refresh-btn.is-spinning svg { animation: krxSpin 0.8s linear infinite; }
 
 :root[data-font="large"] .chart-readout { font-size: 14px; line-height: 1.45; }
 :root[data-font="large"] .tv-legend-inline { font-size: 13px; }
@@ -2646,8 +2649,12 @@ table.stbl tbody td {
   .tv-expand-btn { height: 34px; padding: 0 10px; font-size: 12.5px; }
   .tv-modal { padding: 8px; }
   .tv-modal-box { padding: 12px 12px 14px; border-radius: var(--r); }
+  :root[data-font="large"] .dr-ref-label { display: none; }
   :root[data-font="large"] .tv-chip { height: 38px; padding: 0 12px; font-size: 14px; }
   :root[data-font="large"] .tv-rng { height: 36px; padding: 0 11px; font-size: 13.5px; }
   :root[data-font="large"] .tv-drag-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
   :root[data-font="large"] .tv-expand-btn { height: 36px; padding: 0 11px; font-size: 13.5px; }
+}
+@media (max-width: 420px) {
+  .dr-ref-label { display: none; }
 }
