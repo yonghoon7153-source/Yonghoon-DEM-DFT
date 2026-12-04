@@ -645,6 +645,34 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                     "fall": _opt_int(ud.get("fallCount")),
                     "lower": _opt_int(ud.get("lowerCount")),
                 }
+                # 60거래일 국내 지수(KOSPI/KOSDAQ) 일봉 추이 수집 → 홈 트레이딩뷰 차트용
+                try:
+                    hist_rows = _session().get(
+                        f"https://m.stock.naver.com/api/index/{sym}/price?pageSize=60&page=1",
+                        timeout=8,
+                    ).json()
+                    if isinstance(hist_rows, list) and hist_rows:
+                        idx_bars = []
+                        for hr in reversed(hist_rows):
+                            dt_s = str(hr.get("localTradedAt") or "").strip()[:10]
+                            c_v = _parse_num(hr.get("closePrice"))
+                            if not dt_s or c_v is None:
+                                continue
+                            o_v = _parse_num(hr.get("openPrice")) or c_v
+                            h_v = _parse_num(hr.get("highPrice")) or max(o_v, c_v)
+                            l_v = _parse_num(hr.get("lowPrice")) or min(o_v, c_v)
+                            idx_bars.append({
+                                "d": dt_s,
+                                "o": round(o_v, 2),
+                                "h": round(h_v, 2),
+                                "l": round(l_v, 2),
+                                "c": round(c_v, 2),
+                            })
+                        if idx_bars:
+                            entry["chart"] = idx_bars
+                            entry["sparkline"] = [b["c"] for b in idx_bars[-30:]]
+                except Exception:
+                    pass
             elif kind == "world_index":
                 r = _session().get(f"https://api.stock.naver.com/index/{sym}/basic", timeout=10).json()
                 entry["close"] = _parse_num(r.get("closePrice"))

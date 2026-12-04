@@ -55,7 +55,10 @@
       var mq = window.matchMedia("(prefers-color-scheme: dark)");
       if (mq && typeof mq.addEventListener === "function") {
         mq.addEventListener("change", function () {
-          if (!document.documentElement.getAttribute("data-theme")) syncThemeBtn();
+          if (!document.documentElement.getAttribute("data-theme")) {
+            syncThemeBtn();
+            try { window.dispatchEvent(new CustomEvent("krx:themechange", { detail: { theme: eff() } })); } catch (e) {}
+          }
         });
       }
     }
@@ -66,6 +69,7 @@
         document.documentElement.setAttribute("data-theme", next);
         try { localStorage.setItem("krx_theme", next); } catch (e) {}
         syncThemeBtn();
+        try { window.dispatchEvent(new CustomEvent("krx:themechange", { detail: { theme: next } })); } catch (e) {}
       });
     }
     var fbtn = document.getElementById("fontbtn");

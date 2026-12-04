@@ -196,10 +196,16 @@ def test_tradingview_style_chart_assets_wired():
     resp = client.get("/screener")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
+    assert "js/lightweight-charts.standalone.production.js" in html
     assert "js/tv_chart.js" in html
 
+    lwc_js = Path(web_app.app.static_folder) / "js" / "lightweight-charts.standalone.production.js"
+    assert lwc_js.is_file() and lwc_js.stat().st_size > 50_000
     tv_js = (Path(web_app.app.static_folder) / "js" / "tv_chart.js").read_text(encoding="utf-8")
     app_js = (Path(web_app.app.static_folder) / "js" / "app.js").read_text(encoding="utf-8")
-    for token in ("calcBB", "calcRSI", "calcMACD", "calcStoch", "openExpandModal", "KrxTvChart"):
+    tokens_css = (Path(web_app.app.static_folder) / "css" / "tokens.css").read_text(encoding="utf-8")
+    for token in ("calcBB", "calcRSI", "calcMACD", "calcStoch", "openExpandModal", "mountIndexMini", "LightweightCharts", "KrxTvChart"):
         assert token in tv_js
     assert "https://kr.tradingview.com/chart/?symbol=KRX:" in app_js
+    # Open-zero Pretendard tabular numerals (no dotted-zero JetBrains Mono confusing 0 with 8)
+    assert '--mono: "Pretendard"' in tokens_css

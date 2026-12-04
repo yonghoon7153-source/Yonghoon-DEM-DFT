@@ -74,7 +74,11 @@
   --sans: "Pretendard", "Pretendard Variable", system-ui, -apple-system,
           "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR",
           "Malgun Gothic", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 숫자 전용: 점 찍힌 0(JetBrains Mono)이 8과 혼동되는 문제를 해소하기 위해
+   * 열린 0 + 고정폭 숫자(tnum)를 제공하는 Pretendard 탭슐러 뉴머럴 사용 */
+  --mono: "Pretendard", "Pretendard Variable", system-ui, -apple-system,
+          "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR",
+          "Malgun Gothic", sans-serif;
 
   --fs-3xl: 1.625rem;   /* 26px */
   --fs-2xl: 1.3125rem;  /* 21px */

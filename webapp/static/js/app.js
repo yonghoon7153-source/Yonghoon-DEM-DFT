@@ -2338,8 +2338,26 @@
     loadBoard();
   }
 
+  function initHomeIndexCharts() {
+    var wraps = document.querySelectorAll("[data-idx-chart]");
+    if (!wraps.length || !window.KrxTvChart || typeof window.KrxTvChart.mountIndexMini !== "function") return;
+    ensureSnapshot().then(function (snap) {
+      var list = (snap && snap.macro && snap.macro.indices) || [];
+      var byId = {};
+      list.forEach(function (it) { byId[it.id] = it; });
+      wraps.forEach(function (w) {
+        var id = w.getAttribute("data-idx-chart");
+        var entry = byId[id];
+        if (entry && entry.chart && entry.chart.length) {
+          window.KrxTvChart.mountIndexMini(w, entry.chart);
+        }
+      });
+    }).catch(function () {});
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMisc();
+    initHomeIndexCharts();
     initCmdk();
     initScreenerPage();
     initFaqBell();

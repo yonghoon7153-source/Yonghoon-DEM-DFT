@@ -1,12 +1,12 @@
 {
-  "run_id": 40,
-  "release_dir": "run_40_20261204_162917",
+  "run_id": 41,
+  "release_dir": "run_41_20261204_205502",
   "as_of_date": "2026-12-04",
-  "promoted_at": "2026-12-04 16:30:15",
+  "promoted_at": "2026-12-04 20:55:03",
   "analyzed_count": 4393,
   "shard_count": 64,
   "checksums": {
-    "snapshot.json": "a4b3695c29b1c0f1dcce8e7cac41a2e495492fafe766a97291777448b278f72b",
+    "snapshot.json": "297f95c479e38bcaa3d8adf276d098c7159eceb54258ac15f6f18bd443811c79",
     "stocks_index.json": "c2e5be8952881b9dccc117466aba291429beb54a48ad1052d40f9036cc9b9186",
     "featured_details.json": "f13538f4d5d023673f096ef199ceafd51de5ae01f19847a0ce01936d70b49493",
     "briefing.json": "ee03bfefbf542821fa979a279e5d254f4c92ebc32f77f6d38d738f9091914355"

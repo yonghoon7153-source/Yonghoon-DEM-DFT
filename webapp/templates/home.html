@@ -41,11 +41,21 @@
       {% if idx.observed_at %}
       <div class="idx-obs mono muted" data-live-obs>{{ idx.observed_at }}</div>
       {% endif %}
+      {% if idx.chart %}
+      <div class="idx-tv-wrap" data-idx-chart="{{ idx.id }}">
+        <div class="idx-tv-head">
+          <span class="muted">최근 {{ idx.chart | length }}거래일 추이 (MA20)</span>
+          <span class="mono idx-tv-ro" data-idx-ro></span>
+        </div>
+        <div class="idx-tv-canvas" data-idx-canvas></div>
+      </div>
+      {% else %}
       {% set pts = idx.sparkline | sparkline_pts(180, 36, 3) %}
       {% if pts %}
       <svg class="spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none" aria-hidden="true">
         <polyline fill="none" stroke="{% if idx.change_pct is not none and idx.change_pct >= 0 %}var(--up){% else %}var(--down){% endif %}" stroke-width="1.8" points="{{ pts }}"/>
       </svg>
+      {% endif %}
       {% endif %}
 
       {% if b %}

@@ -35,8 +35,8 @@ button, input, select { font-family: inherit; }
 
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ic { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "zero" 0; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "zero" 0; text-align: right; }
 .up { color: var(--up); }
 .down { color: var(--down); }
 .muted { color: var(--ink-3); }
@@ -2471,6 +2471,47 @@ table.stbl tbody td {
   user-select: none;
 }
 .tv-svg .c-overlay { cursor: crosshair; }
+.tv-lwc-wrap {
+  width: 100%;
+  position: relative;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+}
+.tv-hint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 5px;
+  font-size: 10.5px;
+}
+:root[data-font="large"] .tv-hint-bar { font-size: 12.5px; }
+
+/* 홈 KOSPI / KOSDAQ 60거래일 트레이딩뷰 추이 차트 */
+.idx-tv-wrap {
+  margin: 8px 0 6px;
+}
+.idx-tv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.idx-tv-ro {
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.idx-tv-canvas {
+  width: 100%;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+}
+:root[data-font="large"] .idx-tv-head { font-size: 13px; }
 
 /* 전체화면 확대 모달 */
 .tv-modal {
