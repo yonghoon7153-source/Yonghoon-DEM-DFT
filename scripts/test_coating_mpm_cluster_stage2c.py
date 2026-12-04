@@ -88,6 +88,31 @@ def _make_synthetic_verified_arm(
     min_blade_n = math.inf
     min_am_n = math.inf
 
+    x_save = x.copy()
+    de_info = None
+    if status.startswith("DOMAIN_EXIT_"):
+        x_save[0, 0] = 1.01
+        ar_end, dmin_end = c2b._grain_minor_and_ar(x_save, se_ids, volume, n_disks, d_se)
+        cl_ar_end = float(c2c.pilot.compute_shape_metrics(x_save, volume, d_se)["aspect_ratio"])
+        cov_p_end, _ = c2c._compute_conformal_arc_deg_width(x_save, am_center, contract["r_am"], contract["obs_width_phys"])
+        nt_p_end = c2c._count_se_touch_width(x_save, se_ids, n_disks, am_center, contract["r_am"], contract["obs_width_phys"])
+        cov_g_end, _ = c2c._compute_conformal_arc_deg_width(x_save, am_center, contract["r_am"], contract["obs_width_grid"])
+        nt_g_end = c2c._count_se_touch_width(x_save, se_ids, n_disks, am_center, contract["r_am"], contract["obs_width_grid"])
+        flat_init = round(100.0 * (1.0 - dmin_end / max(dmin0, 1e-12)), 3)
+        flat_nom = round(100.0 * (1.0 - dmin_end / d_se), 3)
+    else:
+        ar_end, dmin_end, cl_ar_end = ar0, dmin0, cl_ar0
+        cov_p_end, nt_p_end, cov_g_end, nt_g_end = cov_p0, nt_p0, cov_g0, nt_g0
+        flat_init = 0.0
+        flat_nom = round(100.0 * (1.0 - dmin0 / d_se), 3)
+
+    peak_cov_phys = cov_p0
+    peak_cov_grid = cov_g0
+    max_arc_phys_step = 0
+    max_arc_grid_step = 0
+    theta_phys_at_max = cov_p0
+    theta_grid_at_max = cov_g0
+
     trace_path = arm_dir / "trace.csv"
     with trace_path.open("w", encoding="ascii", newline="") as f:
         w = csv.writer(f)
@@ -109,11 +134,21 @@ def _make_synthetic_verified_arm(
                     p_bn = 0.0
                 min_blade_n = min(min_blade_n, p_bn)
                 min_am_n = min(min_am_n, p_bn)
+                is_final_exit_row = status.startswith("DOMAIN_EXIT_") and (step == total_steps)
+                r_cl = cl_ar_end if is_final_exit_row else cl_ar0
+                r_ar = ar_end if is_final_exit_row else ar0
+                r_dm = dmin_end if is_final_exit_row else dmin0
+                r_cp = cov_p_end if is_final_exit_row else cov_p0
+                r_np = nt_p_end if is_final_exit_row else nt_p0
+                r_cg = cov_g_end if is_final_exit_row else cov_g0
+                r_ng = nt_g_end if is_final_exit_row else nt_g0
                 if p_bn > peak_p:
                     peak_p = p_bn
                     max_load_step = step
                     max_load_time = sim_t
                     max_load_phase = ph
+                    theta_phys_at_max = r_cp
+                    theta_grid_at_max = r_cg
                     if ph == "PINCH":
                         max_load_pinch_frac = round(
                             ((float(contract["y_blade0"]) - y_b) - 0.8 * float(contract["h_path_ref"])) / float(contract["h_clust0"]),
@@ -121,6 +156,12 @@ def _make_synthetic_verified_arm(
                         )
                     else:
                         max_load_pinch_frac = None
+                if r_cp > peak_cov_phys:
+                    peak_cov_phys = r_cp
+                    max_arc_phys_step = step
+                if r_cg > peak_cov_grid:
+                    peak_cov_grid = r_cg
+                    max_arc_grid_step = step
                 if ph == "PINCH":
                     pinch_dts.append(dt_ph)
                     pinch_ps.append(p_bn)
@@ -133,32 +174,32 @@ def _make_synthetic_verified_arm(
                             "time": sim_t,
                             "y_blade": y_b,
                             "p_blade_n_over_sy": p_bn,
-                            "theta_cov_phys_deg": cov_p0,
-                            "n_se_touch_phys": nt_p0,
-                            "theta_cov_grid_deg": cov_g0,
-                            "n_se_touch_grid": nt_g0,
-                            "mean_grain_ar": ar0,
-                            "mean_d_minor": round(dmin0, 6),
-                            "flat_pct_vs_init_discrete": 0.0,
+                            "theta_cov_phys_deg": r_cp,
+                            "n_se_touch_phys": r_np,
+                            "theta_cov_grid_deg": r_cg,
+                            "n_se_touch_grid": r_ng,
+                            "mean_grain_ar": r_ar,
+                            "mean_d_minor": round(r_dm, 6),
+                            "flat_pct_vs_init_discrete": round(100.0 * (1.0 - r_dm / max(dmin0, 1e-12)), 3),
                         }
                 elif ph == "RELEASE" and ph_i == n_ph:
                     end_release_snap = {
                         "step": step,
                         "time": sim_t,
                         "y_blade": y_b,
-                        "theta_cov_phys_deg": cov_p0,
-                        "n_se_touch_phys": nt_p0,
-                        "theta_cov_grid_deg": cov_g0,
-                        "n_se_touch_grid": nt_g0,
-                        "mean_grain_ar": ar0,
-                        "mean_d_minor": round(dmin0, 6),
-                        "flat_pct_vs_init_discrete": 0.0,
+                        "theta_cov_phys_deg": r_cp,
+                        "n_se_touch_phys": r_np,
+                        "theta_cov_grid_deg": r_cg,
+                        "n_se_touch_grid": r_ng,
+                        "mean_grain_ar": r_ar,
+                        "mean_d_minor": round(r_dm, 6),
+                        "flat_pct_vs_init_discrete": round(100.0 * (1.0 - r_dm / max(dmin0, 1e-12)), 3),
                     }
                 elif ph == "HOLD_FREE":
                     hold_steps += 1
                     hold_max_p = max(hold_max_p, p_bn)
                 w.writerow(
-                    [step, sim_t, dt_ph, ph, y_b, x_disp / d_se, p_bn, 0.0, p_bn, cl_ar0, ar0, dmin0, cov_p0, nt_p0, cov_g0, nt_g0, 0.0]
+                    [step, sim_t, dt_ph, ph, y_b, x_disp / d_se, p_bn, 0.0, p_bn, r_cl, r_ar, r_dm, r_cp, r_np, r_cg, r_ng, 0.0]
                 )
 
     trace_raw = trace_path.read_bytes()
@@ -169,12 +210,8 @@ def _make_synthetic_verified_arm(
     pinch_work_obs = pinch_imp_obs * v_blade / d_se
     imp_c25_obs, cov_c25 = c2c._compute_pinch_impulse_common_interval(pinch_dts, pinch_ps, float(contract["t_common_25"]))
     w_stats = c2c._exact_pinch_window_stats(pinch_dts, pinch_ps, float(contract["w_win"]))
-    flat_nom = round(100.0 * (1.0 - dmin0 / d_se), 3)
 
-    x_save = x.copy()
-    de_info = None
     if status.startswith("DOMAIN_EXIT_"):
-        x_save[0, 0] = 1.01
         de_info = {
             "exit_phase": status.replace("DOMAIN_EXIT_", ""),
             "exit_step": step + 1,
@@ -182,18 +219,6 @@ def _make_synthetic_verified_arm(
             "x_bounds": [round(float(x_save[:, 0].min()), 6), round(float(x_save[:, 0].max()), 6)],
             "y_bounds": [round(float(x_save[:, 1].min()), 6), round(float(x_save[:, 1].max()), 6)],
         }
-        ar_end, dmin_end = c2b._grain_minor_and_ar(x_save, se_ids, volume, n_disks, d_se)
-        cl_ar_end = float(c2c.pilot.compute_shape_metrics(x_save, volume, d_se)["aspect_ratio"])
-        cov_p_end, _ = c2c._compute_conformal_arc_deg_width(x_save, am_center, contract["r_am"], contract["obs_width_phys"])
-        nt_p_end = c2c._count_se_touch_width(x_save, se_ids, n_disks, am_center, contract["r_am"], contract["obs_width_phys"])
-        cov_g_end, _ = c2c._compute_conformal_arc_deg_width(x_save, am_center, contract["r_am"], contract["obs_width_grid"])
-        nt_g_end = c2c._count_se_touch_width(x_save, se_ids, n_disks, am_center, contract["r_am"], contract["obs_width_grid"])
-        flat_init = round(100.0 * (1.0 - dmin_end / max(dmin0, 1e-12)), 3)
-        flat_nom = round(100.0 * (1.0 - dmin_end / d_se), 3)
-    else:
-        ar_end, dmin_end, cl_ar_end = ar0, dmin0, cl_ar0
-        cov_p_end, nt_p_end, cov_g_end, nt_g_end = cov_p0, nt_p0, cov_g0, nt_g0
-        flat_init = 0.0
 
     npz_path = arm_dir / "final_state.npz"
     np.savez_compressed(
@@ -292,12 +317,12 @@ def _make_synthetic_verified_arm(
         "pinch_work_norm": pinch_work_obs if pinch_complete else None,
         "min_blade_n_over_sy": 0.0 if math.isinf(min_blade_n) else min_blade_n,
         "min_am_n_over_sy": 0.0 if math.isinf(min_am_n) else min_am_n,
-        "theta_cov_phys_at_max_load_deg": cov_p0,
-        "theta_cov_grid_at_max_load_deg": cov_g0,
-        "theta_cov_phys_whole_trace_max_deg": cov_p0,
-        "theta_cov_grid_whole_trace_max_deg": cov_g0,
-        "max_arc_phys_step": 0,
-        "max_arc_grid_step": 0,
+        "theta_cov_phys_at_max_load_deg": theta_phys_at_max,
+        "theta_cov_grid_at_max_load_deg": theta_grid_at_max,
+        "theta_cov_phys_whole_trace_max_deg": peak_cov_phys,
+        "theta_cov_grid_whole_trace_max_deg": peak_cov_grid,
+        "max_arc_phys_step": max_arc_phys_step,
+        "max_arc_grid_step": max_arc_grid_step,
         "end_of_pinch_snapshot": end_pinch_snap,
         "end_of_release_snapshot": end_release_snap,
         "hold_free_steps_done": hold_steps,
@@ -1163,6 +1188,142 @@ class TestCoatingClusterStage2C(unittest.TestCase):
                 ab = json.loads(out_bad.read_text(encoding="utf-8"))
                 self.assertEqual(ab["qc"]["n_arms_verified"], 0, f"failed to reject {tag} via ANALYZE_ONLY")
                 self.assertIsNone(ab["evaluation"]["pinch_depth_sensitivity_s202_12c_mu05"]["pf40"]["F"])
+
+    def test_10_codex_r2_exact_replays_r2_01_and_r2_02(self) -> None:
+        """Exact public-CLI & resume replays of Codex R2 findings R2-01 (S2C-03) and R2-02 (S2C-06)."""
+        with tempfile.TemporaryDirectory(prefix="ct2c_r2_") as td:
+            root = Path(td)
+            arm_id = "C2C_F_S202_C12_MU50_DT10_PF40"
+            orig_exp = c2c._expected_arm_contract
+
+            def _compact_contract(**kw):
+                kw2 = dict(kw, n_steps_override=2)
+                c_tmp = orig_exp(**kw2)
+                return dict(c_tmp, has_step_override=False, n_steps_override=None)
+
+            c_cmp = _compact_contract(
+                contact="F", pinch_frac=0.40, shear_over_d=1.20, mu=0.5, seed=202, cells=12, dt_scale=1.0, engine=self.eng
+            )
+
+            # --- R2-01 (P1 · S2C-03): Rigid +0.020 vertical shift in final_state.npz (preserves AR & d_minor,
+            #     drops theta_cov & n_se_touch to 0) with updated result.json & receipt.json MUST be REJECTED! ---
+            d_ok = root / "r201_run"
+            _make_synthetic_verified_arm(d_ok / arm_id, arm_id, c_cmp, status="COMPLETE", p_pinch_val=0.42)
+            # Positive control: intact COMPLETE arm passes resume & ANALYZE_ONLY with >0 free_residual theta_cov
+            self.assertIsNotNone(c2c._try_load_verified_arm(d_ok / arm_id, arm_id, contract=c_cmp))
+            out_ok = root / "r201_ok.json"
+            with mock.patch.object(c2c, "_expected_arm_contract", side_effect=_compact_contract):
+                self.assertEqual(c2c.main(["ANALYZE_ONLY", "--dir", str(d_ok), "--analysis-out", str(out_ok)]), 0)
+            a_ok = json.loads(out_ok.read_text(encoding="utf-8"))
+            self.assertEqual(a_ok["qc"]["n_arms_verified"], 1)
+            self.assertGreater(
+                a_ok["evaluation"]["pinch_depth_sensitivity_s202_12c_mu05"]["pf40"]["F"]["free_residual_theta_cov_phys_deg"],
+                20.0,
+            )
+
+            # Apply exact R2-01 rigid vertical shift (+0.020) in NPZ + recompute result.json & receipt.json (trace untouched!)
+            with np.load(d_ok / arm_id / "final_state.npz") as d_npz:
+                se_x_shift = d_npz["se_x"].copy()
+                se_x_shift[:, 1] += 0.020
+                se_ids_s = d_npz["se_ids"].copy()
+                se_vol_s = d_npz["se_vol"].copy()
+                se_c0_s = d_npz["se_centers0"].copy()
+                am_x_s = d_npz["am_x"].copy()
+                am_r_s = d_npz["am_r"].copy()
+            np.savez_compressed(
+                d_ok / arm_id / "final_state.npz",
+                se_x=se_x_shift, se_ids=se_ids_s, se_vol=se_vol_s, se_centers0=se_c0_s, am_x=am_x_s, am_r=am_r_s,
+            )
+            cov_p_s, _ = c2c._compute_conformal_arc_deg_width(se_x_shift, am_x_s, float(am_r_s[0]), c_cmp["obs_width_phys"])
+            cov_g_s, _ = c2c._compute_conformal_arc_deg_width(se_x_shift, am_x_s, float(am_r_s[0]), c_cmp["obs_width_grid"])
+            nt_p_s = c2c._count_se_touch_width(se_x_shift, se_ids_s, len(se_c0_s), am_x_s, float(am_r_s[0]), c_cmp["obs_width_phys"])
+            nt_g_s = c2c._count_se_touch_width(se_x_shift, se_ids_s, len(se_c0_s), am_x_s, float(am_r_s[0]), c_cmp["obs_width_grid"])
+            self.assertEqual(cov_p_s, 0.0)
+            self.assertEqual(nt_p_s, 0)
+            ro = json.loads((d_ok / arm_id / "result.json").read_text(encoding="utf-8"))
+            ro["theta_cov_phys_final_deg"] = cov_p_s
+            ro["theta_cov_grid_final_deg"] = cov_g_s
+            ro["n_se_touch_phys_final"] = nt_p_s
+            ro["n_se_touch_grid_final"] = nt_g_s
+            rb = (json.dumps(ro, indent=2) + "\n").encode("utf-8")
+            (d_ok / arm_id / "result.json").write_bytes(rb)
+            rc = json.loads((d_ok / arm_id / "receipt.json").read_text(encoding="utf-8"))
+            rc["result_sha256"] = hashlib.sha256(rb).hexdigest()
+            rc["final_state_sha256"] = hashlib.sha256((d_ok / arm_id / "final_state.npz").read_bytes()).hexdigest()
+            (d_ok / arm_id / "receipt.json").write_text(json.dumps(rc, indent=2) + "\n", encoding="utf-8")
+
+            # Both resume loader AND public ANALYZE_ONLY MUST reject the contradictory arm!
+            self.assertIsNone(c2c._try_load_verified_arm(d_ok / arm_id, arm_id, contract=c_cmp))
+            out_bad = root / "r201_bad.json"
+            with mock.patch.object(c2c, "_expected_arm_contract", side_effect=_compact_contract):
+                self.assertEqual(c2c.main(["ANALYZE_ONLY", "--dir", str(d_ok), "--analysis-out", str(out_bad)]), 0)
+            a_bad = json.loads(out_bad.read_text(encoding="utf-8"))
+            self.assertEqual(a_bad["qc"]["n_arms_verified"], 0)
+            self.assertIsNone(a_bad["evaluation"]["pinch_depth_sensitivity_s202_12c_mu05"]["pf40"]["F"])
+
+            # --- R2-02 (P2 · S2C-06): Order-independent receipts+trace archive merge AND whole-trace peak mismatch check ---
+            d_2c = root / "r202_2c"
+            _make_synthetic_verified_arm(d_2c / arm_id, arm_id, c_cmp, status="COMPLETE", p_pinch_val=0.42)
+
+            def _write_tar(path: Path, entries: list[tuple[str, bytes]]) -> None:
+                with tarfile.open(path, "w:gz") as tf:
+                    for name, data in entries:
+                        ti = tarfile.TarInfo(name=name)
+                        ti.size = len(data)
+                        tf.addfile(ti, io.BytesIO(data))
+
+            s2b_id = "CLUST7_F_SHEAR_MU50_S202"
+            tb_ok = b"step,phase,p_blade_n_over_sy\n0,INITIAL,0.0\n1,PINCH,0.233467787249\n2,SHEAR,0.35\n"
+            t_sha = hashlib.sha256(tb_ok).hexdigest()
+            ro_ok = {
+                "label": c2c.LABEL,
+                "physics_result": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "arm_id": s2b_id,
+                "peak_p_blade_over_sy": 0.35,
+                "trace_sha256": t_sha,
+            }
+            rb_ok = (json.dumps(ro_ok, indent=2) + "\n").encode("utf-8")
+            rcb_ok = (json.dumps({"arm_id": s2b_id, "trace_sha256": t_sha, "result_sha256": hashlib.sha256(rb_ok).hexdigest()}, indent=2) + "\n").encode("utf-8")
+
+            tar_rcpt = root / "s2b_rcpt_only.tar.gz"
+            tar_full = root / "s2b_with_trace.tar.gz"
+            _write_tar(tar_rcpt, [(f"{s2b_id}_result.json", rb_ok), (f"{s2b_id}_receipt.json", rcb_ok)])
+            _write_tar(tar_full, [(f"{s2b_id}/result.json", rb_ok), (f"{s2b_id}/receipt.json", rcb_ok), (f"{s2b_id}/trace.csv", tb_ok)])
+
+            # Order 1: receipts first, trace tar second; Order 2: trace tar first, receipts second -> MUST BE IDENTICAL!
+            out_o1 = root / "r202_o1.json"
+            out_o2 = root / "r202_o2.json"
+            with mock.patch.object(c2c, "_expected_arm_contract", side_effect=_compact_contract):
+                self.assertEqual(
+                    c2c.main(["ANALYZE_ONLY", "--dir", str(d_2c), "--analysis-out", str(out_o1), "--stage2b-archive", str(tar_rcpt), "--stage2b-archive", str(tar_full)]),
+                    0,
+                )
+                self.assertEqual(
+                    c2c.main(["ANALYZE_ONLY", "--dir", str(d_2c), "--analysis-out", str(out_o2), "--stage2b-archive", str(tar_full), "--stage2b-archive", str(tar_rcpt)]),
+                    0,
+                )
+            p1 = json.loads(out_o1.read_text(encoding="utf-8"))["stage2b_12c_crosscheck"]["pairs"][arm_id]
+            p2 = json.loads(out_o2.read_text(encoding="utf-8"))["stage2b_12c_crosscheck"]["pairs"][arm_id]
+            self.assertEqual(p1, p2)
+            self.assertEqual(p1["stage2b_peak_phase_basis"], "verified_from_stage2b_trace_csv")
+            self.assertAlmostEqual(p1["stage2b_peak_pinch_over_sy"], 0.233467787249, places=12)
+            self.assertAlmostEqual(p1["abs_diff_pinch_peak"], abs(0.42 - 0.233467787249), places=12)
+
+            # Mismatched whole-trace peak (trace max=0.35 vs result.json=0.80) MUST fail with rc=1 & NO output!
+            ro_mm = dict(ro_ok, peak_p_blade_over_sy=0.80)
+            rb_mm = (json.dumps(ro_mm, indent=2) + "\n").encode("utf-8")
+            rcb_mm = (json.dumps({"arm_id": s2b_id, "trace_sha256": t_sha, "result_sha256": hashlib.sha256(rb_mm).hexdigest()}, indent=2) + "\n").encode("utf-8")
+            tar_mm = root / "s2b_peak_mismatch.tar.gz"
+            _write_tar(tar_mm, [(f"{s2b_id}/result.json", rb_mm), (f"{s2b_id}/receipt.json", rcb_mm), (f"{s2b_id}/trace.csv", tb_ok)])
+            out_mm = root / "r202_mm.json"
+            with mock.patch.object(c2c, "_expected_arm_contract", side_effect=_compact_contract):
+                self.assertEqual(
+                    c2c.main(["ANALYZE_ONLY", "--dir", str(d_2c), "--analysis-out", str(out_mm), "--stage2b-archive", str(tar_mm)]),
+                    1,
+                )
+            self.assertFalse(out_mm.exists())
 
 
 if __name__ == "__main__":

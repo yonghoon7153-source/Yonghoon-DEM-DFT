@@ -861,12 +861,12 @@ def _verify_trace_and_metrics(
     contract: dict[str, Any],
     domain_exit: dict[str, Any] | None,
     prev_res: dict[str, Any],
-) -> tuple[bool, float | None]:
-    """Strict trace.csv verifier (S2C-01, S2C-02, S2C-03).
+) -> tuple[bool, dict[str, Any] | None]:
+    """Strict trace.csv verifier (S2C-01, S2C-02, S2C-03 / R2-01).
 
     Verifies exact header, row width, contiguous step/time/dt/phase/blade-(x,y), non-negative
     unilateral forces, mean_d_minor, AND recomputes EVERY published scalar & phase snapshot in result.json.
-    Returns (ok, final_trace_mean_d_minor).
+    Returns (ok, final_row_shape_and_contact_snapshot) for direct parity checking against final_state.npz.
     """
     try:
         with trace_path.open("r", encoding="utf-8", newline="") as f:
@@ -943,7 +943,7 @@ def _verify_trace_and_metrics(
             p_last_pinch_obs = 0.0
             cl_ar_init = 0.0
             gr_ar_init = 0.0
-            last_d_minor: float | None = None
+            last_row_snap: dict[str, Any] | None = None
             last_t = 0.0
             pinch_end_row: dict[str, Any] | None = None
             rel_end_row: dict[str, Any] | None = None
@@ -977,7 +977,15 @@ def _verify_trace_and_metrics(
                     return False, None
                 if dmin_val <= 0.0 or not (0 <= nt_phys <= n_disks_c and 0 <= nt_grid <= n_disks_c):
                     return False, None
-                last_d_minor = dmin_val
+                last_row_snap = {
+                    "cluster_ar": cl_ar,
+                    "mean_grain_ar": gr_ar,
+                    "mean_d_minor": dmin_val,
+                    "theta_cov_phys_deg": cov_phys,
+                    "n_se_touch_phys": nt_phys,
+                    "theta_cov_grid_deg": cov_grid,
+                    "n_se_touch_grid": nt_grid,
+                }
                 last_t = t_val
 
                 if expected_step == 0:
@@ -1322,7 +1330,7 @@ def _verify_trace_and_metrics(
 
             if prev_res.get("release_complete") is not release_complete:
                 return False, None
-        return True, last_d_minor
+        return True, last_row_snap
     except (OSError, ValueError, TypeError, KeyError):
         return False, None
 
@@ -1333,7 +1341,7 @@ def _verify_final_state_npz_stage2c(
     *,
     contract: dict[str, Any],
     prev_res: dict[str, Any],
-    trace_final_d_minor: float | None = None,
+    trace_final_snap: dict[str, Any] | None = None,
 ) -> bool:
     """Verify final_state.npz SHA-256, array contracts, and ALL dual-width endpoint observables."""
     try:
@@ -1401,9 +1409,6 @@ def _verify_final_state_npz_stage2c(
                 round(dmin_npz, 6) - float(prev_res["mean_d_minor_final"])
             ) > 2e-6:
                 return False
-            if trace_final_d_minor is not None and not str(prev_res.get("status", "")).startswith("DOMAIN_EXIT_"):
-                if abs(trace_final_d_minor - dmin_npz) > 2e-6:
-                    return False
             flat_init_exp = round(100.0 * (1.0 - dmin_npz / max(dmin_init0, 1e-12)), 3)
             flat_nom_exp = round(100.0 * (1.0 - dmin_npz / d_se), 3)
             if not _is_finite_real(prev_res.get("flat_pct_vs_init_discrete")) or abs(
@@ -1437,6 +1442,24 @@ def _verify_final_state_npz_stage2c(
                 return False
             if not _is_strict_int(prev_res.get("n_se_touch_grid_final")) or prev_res["n_se_touch_grid_final"] != nt_grid_npz:
                 return False
+
+            # R2-01 (S2C-03): Direct same-instant parity between final trace.csv row and final_state.npz
+            # for ALL shape & dual-width contact observables (exact int for touch counts, strict tol for floats)!
+            if trace_final_snap is not None:
+                if not math.isclose(float(trace_final_snap["cluster_ar"]), cl_ar_npz, rel_tol=1e-6, abs_tol=1e-6):
+                    return False
+                if not math.isclose(float(trace_final_snap["mean_grain_ar"]), ar_npz, rel_tol=1e-6, abs_tol=1e-6):
+                    return False
+                if abs(float(trace_final_snap["mean_d_minor"]) - dmin_npz) > 2e-6:
+                    return False
+                if not math.isclose(float(trace_final_snap["theta_cov_phys_deg"]), cov_phys_npz, rel_tol=1e-6, abs_tol=1e-5):
+                    return False
+                if int(trace_final_snap["n_se_touch_phys"]) != nt_phys_npz:
+                    return False
+                if not math.isclose(float(trace_final_snap["theta_cov_grid_deg"]), cov_grid_npz, rel_tol=1e-6, abs_tol=1e-5):
+                    return False
+                if int(trace_final_snap["n_se_touch_grid"]) != nt_grid_npz:
+                    return False
 
             if str(prev_res.get("status", "")).startswith("DOMAIN_EXIT_"):
                 base = np.floor(se_x * float(grid_eff) - 0.5).astype(int)
@@ -1640,7 +1663,7 @@ def _try_load_verified_arm(
                 if prev_res.get("pinch_complete") is not expected_pc:
                     return None
 
-        trace_ok, trace_last_dmin = _verify_trace_and_metrics(
+        trace_ok, trace_final_snap = _verify_trace_and_metrics(
             trace_path,
             steps_done=steps_done,
             status=status,
@@ -1656,7 +1679,7 @@ def _try_load_verified_arm(
             str(prev_rcpt["final_state_sha256"]),
             contract=contract,
             prev_res=prev_res,
-            trace_final_d_minor=trace_last_dmin,
+            trace_final_snap=trace_final_snap,
         ):
             return None
 
@@ -2585,10 +2608,16 @@ def _extract_stage2b_trace_peaks(trace_bytes: bytes) -> tuple[float, float, str]
 
 
 def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dict[str, dict[str, Any]]:
-    """Load Stage 2B archived arm records from one or more tar(.gz)/directories with strict conflict rejection."""
+    """Load Stage 2B archived arm records from one or more tar(.gz)/directories with strict conflict rejection.
+
+    R2-02 (S2C-06): When identical result.json records appear across multiple archives (e.g., receipts-only dir
+    + raw trace tarball), trace-verified fields are merged order-independently, trace whole-trace peaks are
+    verified against result.json, and conflicting trace/result bytes fail closed with ValueError.
+    """
     paths = [archive_paths] if isinstance(archive_paths, Path) else list(archive_paths)
     records: dict[str, dict[str, Any]] = {}
     record_raw_bytes: dict[str, bytes] = {}
+    record_trace_bytes: dict[str, bytes] = {}
 
     for archive_path in paths:
         member_bytes: dict[str, bytes] = {}
@@ -2656,11 +2685,18 @@ def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dic
             pinch_peak: float | None = None
             peak_phase: str | None = None
             phase_basis = "whole_trace_result_json_only"
-            if "trace.csv" in bundle:
-                t_sha = hashlib.sha256(bundle["trace.csv"]).hexdigest()
+            has_trace = "trace.csv" in bundle
+            if has_trace:
+                t_raw = bundle["trace.csv"]
+                t_sha = hashlib.sha256(t_raw).hexdigest()
                 if t_sha != res_obj.get("trace_sha256") or t_sha != rcpt_obj.get("trace_sha256"):
                     raise ValueError(f"trace_sha256 mismatch in archived Stage 2B record {archive_path}:{parent}")
-                _, pinch_peak, peak_phase = _extract_stage2b_trace_peaks(bundle["trace.csv"])
+                trace_peak_all, pinch_peak, peak_phase = _extract_stage2b_trace_peaks(t_raw)
+                if not math.isclose(trace_peak_all, float(res_obj["peak_p_blade_over_sy"]), rel_tol=1e-6, abs_tol=1e-6):
+                    raise ValueError(
+                        f"Stage 2B trace whole-trace peak ({trace_peak_all}) mismatches result.json "
+                        f"({res_obj['peak_p_blade_over_sy']}) in {archive_path}:{parent}"
+                    )
                 phase_basis = "verified_from_stage2b_trace_csv"
 
             arm_id = res_obj.get("arm_id")
@@ -2669,6 +2705,17 @@ def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dic
             if arm_id in records:
                 if record_raw_bytes[arm_id] != res_raw:
                     raise ValueError(f"conflicting duplicate Stage 2B arm_id across paths/archives: {arm_id}")
+                if has_trace:
+                    t_raw = bundle["trace.csv"]
+                    if arm_id in record_trace_bytes:
+                        if record_trace_bytes[arm_id] != t_raw:
+                            raise ValueError(f"conflicting duplicate Stage 2B trace.csv for arm_id: {arm_id}")
+                    else:
+                        # Order-independent upgrade from receipts-only record to trace-verified record!
+                        records[arm_id]["_stage2b_peak_pinch_over_sy"] = pinch_peak
+                        records[arm_id]["_stage2b_peak_phase"] = peak_phase
+                        records[arm_id]["_stage2b_peak_phase_basis"] = phase_basis
+                        record_trace_bytes[arm_id] = t_raw
                 continue
             enriched = dict(res_obj)
             enriched["_stage2b_peak_pinch_over_sy"] = pinch_peak
@@ -2676,6 +2723,8 @@ def load_stage2b_archive_records_strict(archive_paths: Path | list[Path]) -> dic
             enriched["_stage2b_peak_phase_basis"] = phase_basis
             records[arm_id] = enriched
             record_raw_bytes[arm_id] = res_raw
+            if has_trace:
+                record_trace_bytes[arm_id] = bundle["trace.csv"]
     return records
 
 
