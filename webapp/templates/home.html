@@ -23,10 +23,10 @@
   <div class="idx-cards">
     {% for idx in S.macro.indices if idx.id in ('KOSPI', 'KOSDAQ') %}
     {% set b = S.macro.breadth.get(idx.id, {}) %}
-    {% set up_n = (b.get('rise', 0) + b.get('upper', 0)) %}
-    {% set dn_n = (b.get('fall', 0) + b.get('lower', 0)) %}
-    {% set fl_n = b.get('steady', 0) %}
-    {% set tot_n = (up_n + dn_n + fl_n) or 1 %}
+    {% set up_n = (b.get('rise') or 0) + (b.get('upper') or 0) %}
+    {% set dn_n = (b.get('fall') or 0) + (b.get('lower') or 0) %}
+    {% set fl_n = (b.get('steady') or 0) %}
+    {% set raw_tot = up_n + dn_n + fl_n %}
     <div class="idx-box" data-live-box="{{ idx.id }}">
       <div class="idx-top">
         <span class="idx-name">{{ idx.name }} <span class="idx-sess" data-live-sess>{{ idx.session or '' }}</span></span>
@@ -48,27 +48,35 @@
       {% endif %}
 
       {% if b %}
-      {% set up_pct = (up_n * 100 / tot_n) | round(2) %}
-      {% set fl_pct = (fl_n * 100 / tot_n) | round(2) %}
-      {% set dn_pct = (100 - up_pct - fl_pct) | round(2) %}
+      {% if raw_tot > 0 %}
+      {% set up_pct = (up_n * 100 / raw_tot) | round(2) %}
+      {% set fl_pct = (fl_n * 100 / raw_tot) | round(2) %}
+      {% set dn_pct = [0, (100 - up_pct - fl_pct) | round(2)] | max %}
       {% set flat_mid = (up_pct + fl_pct / 2) | round(2) %}
+      {% else %}
+      {% set up_pct = 0 %}
+      {% set fl_pct = 0 %}
+      {% set dn_pct = 0 %}
+      {% set flat_mid = 50 %}
+      {% endif %}
       <div class="breadth-block" data-live-breadth="{{ idx.id }}">
         <div class="breadth-top-meta">
-          <span class="up">상승 <b data-b-up>{{ up_n | fmt_int }}</b> <span class="muted" data-b-uppct>({{ up_pct | round(0) | int }}%)</span></span>
-          <span class="down">하락 <b data-b-dn>{{ dn_n | fmt_int }}</b> <span class="muted" data-b-dnpct>({{ dn_pct | round(0) | int }}%)</span></span>
+          <span class="up">상승 <b data-b-up>{% if raw_tot > 0 %}{{ up_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-uppct>{% if raw_tot > 0 %}({{ up_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
+          <span class="down">하락 <b data-b-dn>{% if raw_tot > 0 %}{{ dn_n | fmt_int }}{% else %}—{% endif %}</b> <span class="muted" data-b-dnpct>{% if raw_tot > 0 %}({{ dn_pct | round(0) | int }}%){% else %}(미집계){% endif %}</span></span>
         </div>
-        <div class="breadth-bar" title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}">
+        <div class="breadth-bar" data-bar-wrap{% if raw_tot <= 0 %} hidden{% endif %} title="상승 {{ up_n | fmt_int }} / 보합(변동없음 0%) {{ fl_n | fmt_int }} / 하락 {{ dn_n | fmt_int }}">
           <span class="breadth-up" data-bar-up style="width:{{ up_pct }}%"></span>
           <span class="breadth-flat" data-bar-fl style="width:{{ fl_pct }}%"></span>
           <span class="breadth-dn" data-bar-dn style="width:{{ dn_pct }}%"></span>
         </div>
-        <div class="breadth-flat-track" data-bar-track style="--mid:{{ flat_mid }}%">
+        <div class="breadth-flat-track" data-bar-track{% if raw_tot <= 0 %} hidden{% endif %} style="--mid:{{ flat_mid }}%">
           <span class="breadth-pointer" data-bar-ptr style="left:{{ flat_mid }}%" aria-hidden="true"></span>
           <span class="breadth-flat-pill" data-bar-pill data-tip-side="{{ 'left' if flat_mid > 50 else 'right' }}" tabindex="0" aria-describedby="breadth-tip-{{ idx.id }}">
             <span class="breadth-flat-val" data-b-fl>보합 {{ fl_n | fmt_int }}</span>
             <span class="breadth-flat-tip" id="breadth-tip-{{ idx.id }}" role="tooltip"><b>보합 (0%)</b> · 전일 종가 대비 변동 없는 종목</span>
           </span>
         </div>
+        <div class="muted" data-bar-empty style="font-size:11px;margin-top:4px;"{% if raw_tot > 0 %} hidden{% endif %}>등락 종목 수 미집계</div>
       </div>
       <div class="flow-grid" data-live-flow="{{ idx.id }}">
         <div class="flow-cell">
@@ -207,7 +215,7 @@
             <td class="td-rank">{{ x.rank }}</td>
             <td class="td-stock">
               <div class="st-main">
-                <span class="st-name">{{ x.name }}</span>
+                <button type="button" class="st-open-btn st-name" data-stock-btn="{{ x.code }}">{{ x.name }}</button>
                 {% if x.is_confirmed %}<span title="기술 조건 5/5 충족">⭐</span>{% endif %}
                 {% if x.is_surge %}<span title="단기 급등 주의">🔥</span>{% endif %}
               </div>
@@ -235,9 +243,10 @@
     </div>
 
     {% if B.comic and B.comic.sheet_image %}
-    <a href="/comic" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:12px;background:#ffffff;">
+    <a href="/comic" style="display:block;border-radius:var(--r-sm);overflow:hidden;border:1.5px solid var(--line);margin-bottom:8px;background:#ffffff;">
       <img src="{{ B.comic.sheet_image }}" alt="{{ B.comic.title }}" style="width:100%;max-height:380px;object-fit:contain;display:block;">
     </a>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px;">※ 공부용 시황 만화 · 투자 권유가 아닙니다</div>
     <div style="font-weight:660;font-size:var(--fs-md);margin-bottom:6px;">{{ B.comic.title }}</div>
     {% endif %}
 

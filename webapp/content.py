@@ -1,12 +1,14 @@
 """content.py — 웹앱 뷰 모델 · 스냅샷 로더 · 서버 계산 SVG 스파크라인 · 초보자 용어집."""
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from krx_desk import comic_pipeline, db
-from krx_desk.config import COMICS_DIR, DB_PATH, LATEST_DIR, SCHEDULE_HOUR, SCHEDULE_MINUTE
+from krx_desk.config import COMICS_DIR, DATA_DIR, DB_PATH, LATEST_DIR, SCHEDULE_HOUR, SCHEDULE_MINUTE
 
 NAV_ITEMS = [
     ("home", "/", "모닝 브리핑", "i-home"),
@@ -58,9 +60,48 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def _file_hashes(path: Path) -> tuple[str, str]:
+    h_sha = hashlib.sha256()
+    h_md5 = hashlib.md5()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h_sha.update(chunk)
+            h_md5.update(chunk)
+    return h_sha.hexdigest(), h_md5.hexdigest()
+
+
+def active_release_dir() -> Path:
+    """P0-3: current.json 포인터가 유효한 불변 릴리스 디렉터리를 가리키면 해당 세대를 고정 사용."""
+    ptr = _load_json(LATEST_DIR / "current.json", None)
+    if isinstance(ptr, dict) and ptr.get("release_dir"):
+        rel_name = str(ptr["release_dir"]).strip()
+        if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+            cand = DATA_DIR / "releases" / rel_name
+            if cand.is_dir() and (cand / "snapshot.json").exists():
+                return cand
+    return LATEST_DIR
+
+
+def load_release_meta() -> dict[str, Any]:
+    rel_dir = active_release_dir()
+    rel = _load_json(rel_dir / "release.json", None)
+    if not isinstance(rel, dict):
+        rel = _load_json(LATEST_DIR / "release.json", {})
+    if not isinstance(rel, dict):
+        rel = {}
+    return {
+        "run_id": rel.get("run_id"),
+        "as_of_date": rel.get("as_of_date", ""),
+        "promoted_at": rel.get("promoted_at", ""),
+        "analyzed_count": rel.get("analyzed_count", 0),
+        "shard_count": rel.get("shard_count", 64),
+    }
+
+
 def load_snapshot() -> dict[str, Any]:
+    rel_dir = active_release_dir()
     return _load_json(
-        LATEST_DIR / "snapshot.json",
+        rel_dir / "snapshot.json",
         {
             "meta": {
                 "generated_at": "아직 수집 전",
@@ -88,15 +129,18 @@ def load_snapshot() -> dict[str, Any]:
 
 
 def load_stocks_index() -> dict[str, Any]:
-    return _load_json(LATEST_DIR / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
+    return _load_json(active_release_dir() / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
 
 
 def load_featured_details() -> dict[str, Any]:
-    return _load_json(LATEST_DIR / "featured_details.json", {})
+    return _load_json(active_release_dir() / "featured_details.json", {})
 
 
-def load_briefing(target_date: str | None = None) -> dict[str, Any]:
-    """P0-6: 날짜별 만화·브리핑·Codex 교차검수를 단일 날짜 묶음으로 정합 조회."""
+def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
+    """P0-6: 날짜별 만화·브리핑·교차검수를 단일 날짜 묶음으로 정합 조회.
+
+    target_date가 명시되었는데 해당 날짜의 완성된 브리핑/만화 묶음이 없으면 None을 반환해 404 처리합니다.
+    """
     raw_archive = comic_pipeline.list_comic_archive()
     archive = [a for a in raw_archive if a.get("sheet_image")]
     by_date = {a.get("date"): a for a in archive}
@@ -104,12 +148,15 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any]:
     briefing: dict[str, Any] | None = None
     if target_date:
         day_brief = COMICS_DIR / target_date / f"briefing_{target_date}.json"
-        if day_brief.exists():
-            briefing = _load_json(day_brief, None)
-
-    if briefing is None:
+        if not day_brief.exists() or target_date not in by_date:
+            return None
+        briefing = _load_json(day_brief, None)
+        if briefing is None:
+            return None
+    else:
+        rel_dir = active_release_dir()
         briefing = _load_json(
-            LATEST_DIR / "briefing.json",
+            rel_dir / "briefing.json",
             {
                 "date": "-",
                 "generated_at": "-",
@@ -125,7 +172,7 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any]:
     selected_date = target_date or briefing.get("date")
     if selected_date in by_date:
         briefing["comic"] = by_date[selected_date]
-    elif archive and not (briefing.get("comic") or {}).get("sheet_image"):
+    elif not target_date and archive and not (briefing.get("comic") or {}).get("sheet_image"):
         fallback_date = archive[0].get("date")
         fb_brief = COMICS_DIR / str(fallback_date) / f"briefing_{fallback_date}.json"
         if fb_brief.exists():
@@ -138,12 +185,42 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any]:
         active_date and briefing.get("date") and active_date == briefing.get("date")
     )
 
-    # Attach Codex cross-review JSON ONLY for the matching active_date
+    # Attach Codex cross-review JSON ONLY when active_date, revision, AND input file hashes match!
     codex_review = None
     if active_date and active_date != "-":
-        cr_path = COMICS_DIR / active_date / f"codex_review_{active_date}.json"
+        day_dir = COMICS_DIR / active_date
+        cr_path = day_dir / f"codex_review_{active_date}.json"
+        ready_path = day_dir / "ready_for_codex.json"
         if cr_path.exists():
-            codex_review = _load_json(cr_path, None)
+            cand = _load_json(cr_path, None)
+            if isinstance(cand, dict):
+                valid = True
+                if ready_path.exists():
+                    ready = _load_json(ready_path, {})
+                    r_rev = ready.get("revision")
+                    c_rev = cand.get("reviewed_revision") or cand.get("revision")
+                    if r_rev is not None and c_rev is not None and int(r_rev) != int(c_rev):
+                        valid = False
+                # Verify input hashes if recorded on review JSON
+                sheet_p = day_dir / "sheet.jpg"
+                brief_p = day_dir / f"briefing_{active_date}.json"
+                if valid and sheet_p.exists() and brief_p.exists():
+                    s_sha, s_md5 = _file_hashes(sheet_p)
+                    b_sha, b_md5 = _file_hashes(brief_p)
+                    rec_s_sha = cand.get("comic_sha256")
+                    rec_s_md5 = cand.get("comic_md5")
+                    rec_b_sha = cand.get("briefing_sha256")
+                    rec_b_md5 = cand.get("briefing_md5")
+                    if rec_s_sha and rec_s_sha != s_sha:
+                        valid = False
+                    if rec_s_md5 and rec_s_md5 != s_md5:
+                        valid = False
+                    if rec_b_sha and rec_b_sha != b_sha:
+                        valid = False
+                    if rec_b_md5 and rec_b_md5 != b_md5:
+                        valid = False
+                if valid:
+                    codex_review = cand
     briefing["codex_review"] = codex_review
     return briefing
 
@@ -151,7 +228,7 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any]:
 def load_detail_shard(bucket: str) -> dict[str, Any]:
     if not bucket or len(bucket) != 2 or not bucket.isdigit():
         return {}
-    return _load_json(LATEST_DIR / "details" / f"{bucket}.json", {})
+    return _load_json(active_release_dir() / "details" / f"{bucket}.json", {})
 
 
 def sparkline_svg_points(values: list[float], width: int = 120, height: int = 34, pad: int = 3) -> str:
@@ -264,10 +341,19 @@ def schedule_summary() -> str:
     return f"매일 {SCHEDULE_HOUR:02d}:{SCHEDULE_MINUTE:02d} KST (Asia/Seoul)"
 
 
+def safe_url(val: Any) -> str:
+    """서버 렌더 외부 링크의 허용 스킴(http/https)만 통과."""
+    s = str(val or "").strip()
+    if re.match(r"^https?://", s, re.IGNORECASE):
+        return s
+    return "#"
+
+
 FILTERS = {
     "fmt_int": fmt_int,
     "fmt_pct": fmt_pct,
     "fmt_eok": fmt_eok,
     "sparkline_pts": sparkline_svg_points,
     "heat_cls": sector_heat_level,
+    "safe_url": safe_url,
 }

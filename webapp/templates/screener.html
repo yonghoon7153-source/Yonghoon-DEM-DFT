@@ -9,25 +9,32 @@
     <div id="sc-result-count" class="mono muted" style="font-size:var(--fs-xs);"></div>
   </div>
 
-  {# ── 빠른 필터 칩 (간결화) ── #}
+  {# ── 빠른 필터 칩 + IN/OUT 한 줄 정리 ── #}
   <div class="legend-bar" aria-label="신호 범례 및 빠른 필터">
-    <button type="button" class="lbadge" id="chip-confirmed">⭐ 기술 조건 5/5만</button>
-    <button type="button" class="lbadge" id="chip-hide-surge">🔥 급등 주의 제외</button>
-    <span class="lbadge" style="cursor:default;">📉 약세</span>
-    <span class="lbadge lbadge-in" style="cursor:default;">IN 진입</span>
-    <span class="lbadge lbadge-out" style="cursor:default;">OUT 이탈</span>
+    <button type="button" class="lbadge" id="chip-confirmed">⭐ 5/5만</button>
+    <button type="button" class="lbadge" id="chip-hide-surge">🔥 급등 제외</button>
+    <span class="lbadge lbadge-info" style="cursor:default;">📉 약세</span>
+    <span class="lbadge-inout-pair" aria-label="주간 편입·이탈 범례">
+      <span class="lbadge lbadge-in" style="cursor:default;">IN 진입</span>
+      <span class="lbadge lbadge-out" style="cursor:default;">OUT 이탈</span>
+    </span>
   </div>
 
-  {# ── 메인 탭 ── #}
-  <div class="tab-strip" role="tablist" aria-label="스크리너 탭">
-    <button type="button" class="tab-btn active" data-tab="top30">TOP 30 <span class="tab-cnt">{{ S.tabs.top30 | length }}</span></button>
-    <button type="button" class="tab-btn" data-tab="weekly">⭐ 최근 1주 변동 <span class="tab-cnt">{{ S.tabs.weekly_changes | length }}</span></button>
-    <button type="button" class="tab-btn" data-tab="top100">기술 상위 TOP 100 <span class="tab-cnt">{{ S.tabs.top100 | length }}</span></button>
-    <button type="button" class="tab-btn" data-tab="watch_cand">관찰 후보 <span class="tab-cnt">{{ S.tabs.watch_candidates | length }}</span></button>
-    <button type="button" class="tab-btn" data-tab="etf">ETF 반등 <span class="tab-cnt">{{ S.tabs.etf_rebound | length }}</span></button>
-    <button type="button" class="tab-btn" data-tab="all">전체 종목 <span class="tab-cnt">{{ S.meta.analyzed_count | fmt_int }}</span></button>
-    <button type="button" class="tab-btn" data-tab="watchlist">★ 관심종목</button>
+  {# ── 메인 탭 (모바일 가로 스크롤 힌트 · 좌/우 페이드 + 넘김 버튼 포함) ── #}
+  <div class="tab-strip-wrap" id="sc-tab-wrap">
+    <button type="button" class="tab-scroll-btn left" id="sc-tab-prev" aria-label="이전 탭 보기" hidden>‹</button>
+    <div class="tab-strip" id="sc-tab-strip" role="tablist" aria-label="스크리너 탭">
+      <button type="button" class="tab-btn active" data-tab="top30">TOP 30 <span class="tab-cnt">{{ S.tabs.top30 | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="weekly">⭐ 1주 변동 <span class="tab-cnt">{{ S.tabs.weekly_changes | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="top100">TOP 100 <span class="tab-cnt">{{ S.tabs.top100 | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="watch_cand">관찰 후보 <span class="tab-cnt">{{ S.tabs.watch_candidates | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="etf">ETF 반등 <span class="tab-cnt">{{ S.tabs.etf_rebound | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="all">전체 <span class="tab-cnt">{{ S.meta.analyzed_count | fmt_int }}</span></button>
+      <button type="button" class="tab-btn" data-tab="watchlist">★ 관심</button>
+    </div>
+    <button type="button" class="tab-scroll-btn right" id="sc-tab-next" aria-label="오른쪽 탭 더 보기" hidden>›</button>
   </div>
+  <div class="tab-scroll-hint" id="sc-tab-hint" hidden>← 좌우로 밀면 관찰 후보 · ETF · 전체 · 관심 탭이 더 있어요 →</div>
 
   {# ── 검색 + 모바일 필터 토글 + 표/카드 전환 (UI 3: 모바일 1줄 컴팩트) ── #}
   <div class="filter-bar" id="filter-bar">

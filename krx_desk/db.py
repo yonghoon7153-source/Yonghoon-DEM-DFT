@@ -1,12 +1,14 @@
 """db.py — 3,000+ 종목 시세(5년치 일봉), 재무, 스냅샷 이력을 관리하는 로컬 SQLite 저장소."""
 from __future__ import annotations
 
+import ctypes
 import json
 import os
 import sqlite3
 import time
+import uuid
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -121,7 +123,11 @@ def init_db(db_path: Path = DB_PATH) -> None:
         if "fin_period" not in fin_cols:
             conn.execute("ALTER TABLE financials ADD COLUMN fin_period TEXT DEFAULT ''")
         if "fin_basis" not in fin_cols:
-            conn.execute("ALTER TABLE financials ADD COLUMN fin_basis TEXT DEFAULT '확정'")
+            conn.execute("ALTER TABLE financials ADD COLUMN fin_basis TEXT DEFAULT '기간 미확인'")
+        # P1-7: Never claim '확정' on legacy rows whose fin_period is blank
+        conn.execute(
+            "UPDATE financials SET fin_basis = '기간 미확인' WHERE TRIM(COALESCE(fin_period, '')) = '' AND fin_basis = '확정'"
+        )
         rank_cols = {r[1] for r in conn.execute("PRAGMA table_info(daily_rankings)").fetchall()}
         if "name" not in rank_cols:
             conn.execute("ALTER TABLE daily_rankings ADD COLUMN name TEXT DEFAULT ''")
@@ -261,11 +267,13 @@ def get_ohlcv_counts(db_path: Path = DB_PATH) -> dict[str, tuple[int, str]]:
 
 
 def get_fresh_financial_codes(max_age_days: int = 14, db_path: Path = DB_PATH) -> set[str]:
+    """결산기(fin_period)가 정상 기록된 최신 재무 캐시 종목만 스킵 대상으로 반환."""
     with get_conn(db_path) as conn:
         cur = conn.execute(
             """
             SELECT code FROM financials
             WHERE julianday('now') - julianday(updated_at) <= ?
+              AND TRIM(COALESCE(fin_period, '')) != ''
             """,
             (max_age_days,),
         )
@@ -308,29 +316,78 @@ def get_previous_rankings(
     as_of_date: str,
     tab: str,
     target_trading_days: int = 5,
+    max_calendar_days: int = 16,
     db_path: Path = DB_PATH,
 ) -> tuple[str | None, dict[str, dict[str, Any]], int]:
-    """P0-4: 같은 탭에서 `as_of_date` 이전 확정 스냅샷 조회 (기본 5거래일 전, 없으면 None).
+    """P0-4: 같은 탭에서 `as_of_date` 기준 정확히 `target_trading_days`(기본 5거래일) 전 확정 스냅샷 조회.
 
-    Returns:
-      (prev_date, {code: {rank, name, market, sector, fin_score, rebound_score, close}}, trading_days_back)
+    결측일이 껴 있을 때 한 달 전 명단을 '5거래일 전'으로 오표시하지 않도록:
+    1) daily_ohlcv의 실제 시장 거래일 달력이 있으면 정확한 거래일 간격을 계산하고,
+    2) 달력 기준 최대 `max_calendar_days`(기본 16일, 연휴 감안)를 초과한 오래된 스냅샷은 절대 채택하지 않습니다.
     """
+    try:
+        ref_dt = date.fromisoformat(as_of_date)
+    except ValueError:
+        return None, {}, 0
+
     with get_conn(db_path) as conn:
+        # Actual KRX market trading dates from daily_ohlcv up to as_of_date
+        cal_rows = conn.execute(
+            """
+            SELECT DISTINCT trade_date FROM daily_ohlcv
+            WHERE trade_date <= ?
+            ORDER BY trade_date DESC
+            LIMIT 40
+            """,
+            (as_of_date,),
+        ).fetchall()
+        market_dates = [r["trade_date"] for r in cal_rows]
+
         cur = conn.execute(
             """
             SELECT DISTINCT as_of_date FROM daily_rankings
             WHERE tab = ? AND as_of_date < ?
             ORDER BY as_of_date DESC
-            LIMIT 20
+            LIMIT 25
             """,
             (tab, as_of_date),
         )
-        dates = [row["as_of_date"] for row in cur.fetchall()]
-        if not dates:
+        ranking_dates = [row["as_of_date"] for row in cur.fetchall()]
+        if not ranking_dates:
             return None, {}, 0
-        # Select exactly the 5th prior trading-day snapshot if available; otherwise the earliest prior snapshot
-        idx = min(len(dates) - 1, max(0, target_trading_days - 1))
-        target_date = dates[idx]
+
+        target_date: str | None = None
+        actual_days_back = 0
+
+        if len(market_dates) > target_trading_days and market_dates[0] == as_of_date:
+            # Exact KRX 5-trading-day anchor date from real market calendar
+            exact_anchor = market_dates[target_trading_days]
+            if exact_anchor in ranking_dates:
+                try:
+                    cal_gap = (ref_dt - date.fromisoformat(exact_anchor)).days
+                except ValueError:
+                    cal_gap = 999
+                if cal_gap <= max_calendar_days:
+                    target_date = exact_anchor
+                    actual_days_back = target_trading_days
+        else:
+            # Fallback when daily_ohlcv calendar is empty (e.g., isolated unit tests):
+            # Require at least `target_trading_days` snapshots within `max_calendar_days`
+            recent_valid = []
+            for d_str in ranking_dates:
+                try:
+                    gap = (ref_dt - date.fromisoformat(d_str)).days
+                except ValueError:
+                    continue
+                if 1 <= gap <= max_calendar_days:
+                    recent_valid.append(d_str)
+            if len(recent_valid) >= target_trading_days:
+                target_date = recent_valid[target_trading_days - 1]
+                actual_days_back = target_trading_days
+
+        if not target_date:
+            return None, {}, 0
+
         cur2 = conn.execute(
             """
             SELECT code, rank_pos, fin_score, rebound_score, close, name, market, sector
@@ -350,36 +407,124 @@ def get_previous_rankings(
             }
             for row in cur2.fetchall()
         }
-        return target_date, out, idx + 1
+        return target_date, out, actual_days_back
 
 
-def acquire_batch_lock(lock_path: Path | None = None, ttl_sec: int = 1800) -> Path | None:
-    """P0-8: 프로세스 간 중복 배치 실행을 방지하는 파일 기반 리스 락."""
+class BatchLock:
+    """P0-8: PID 생존 검사 + 소유자 토큰 기반 교차 프로세스 배치 락 (os.PathLike 호환)."""
+
+    def __init__(self, path: Path, token: str):
+        self.path = path
+        self.token = token
+
+    def __fspath__(self) -> str:
+        return str(self.path)
+
+    def exists(self) -> bool:
+        return self.path.exists()
+
+    def heartbeat(self) -> None:
+        if not self.path.exists():
+            return
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+            if data.get("token") == self.token:
+                os.utime(self.path, None)
+        except Exception:
+            pass
+
+
+def _is_pid_alive(pid: int) -> bool:
+    if not isinstance(pid, int) or pid <= 0:
+        return False
+    if os.name == "nt":
+        try:
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            kernel32 = ctypes.windll.kernel32
+            handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_ulong()
+                if kernel32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return code.value == STILL_ACTIVE
+                return False
+            finally:
+                kernel32.CloseHandle(handle)
+        except Exception:
+            return False
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+
+
+def acquire_batch_lock(lock_path: Path | None = None, ttl_sec: int = 1800) -> BatchLock | None:
+    """P0-8: 프로세스 간 중복 배치 실행을 방지하는 PID+토큰 소유권 락.
+
+    살아 있는 PID가 보유 중인 락은 TTL이 지나도 절대 강탈하지 않으며,
+    소유자 토큰이 일치할 때만 release_batch_lock()에서 해제합니다.
+    """
     lp = lock_path or (DATA_DIR / "run_daily.lock")
     lp.parent.mkdir(parents=True, exist_ok=True)
     if lp.exists():
         try:
             age = time.time() - lp.stat().st_mtime
-            if age < ttl_sec:
+            holder_pid = None
+            try:
+                meta = json.loads(lp.read_text(encoding="utf-8"))
+                holder_pid = int(meta.get("pid") or 0)
+            except Exception:
+                holder_pid = None
+            # Alive holder process NEVER loses its lock even past ttl_sec
+            if holder_pid and _is_pid_alive(holder_pid):
                 return None
+            if age < ttl_sec and holder_pid is None:
+                return None
+            # Stale lock whose owner PID is dead -> safe to reclaim
             lp.unlink(missing_ok=True)
         except OSError:
             return None
+    token = uuid.uuid4().hex
     try:
         fd = os.open(str(lp), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(json.dumps({"pid": os.getpid(), "acquired_at": datetime.now().isoformat(timespec="seconds")}))
-        return lp
+            f.write(
+                json.dumps(
+                    {
+                        "pid": os.getpid(),
+                        "token": token,
+                        "acquired_at": datetime.now().isoformat(timespec="seconds"),
+                    }
+                )
+            )
+        return BatchLock(lp, token)
     except FileExistsError:
         return None
 
 
-def release_batch_lock(lock_path: Path | None) -> None:
-    if lock_path and lock_path.exists():
-        try:
-            lock_path.unlink(missing_ok=True)
-        except OSError:
-            pass
+def release_batch_lock(lock_obj: BatchLock | Path | None) -> None:
+    if lock_obj is None:
+        return
+    lp = lock_obj.path if isinstance(lock_obj, BatchLock) else Path(lock_obj)
+    expected_token = lock_obj.token if isinstance(lock_obj, BatchLock) else None
+    if not lp.exists():
+        return
+    try:
+        if expected_token is not None:
+            meta = json.loads(lp.read_text(encoding="utf-8"))
+            if meta.get("token") != expected_token:
+                # Another process owns the lock now — NEVER delete it!
+                return
+        lp.unlink(missing_ok=True)
+    except Exception:
+        pass
 
 
 def log_run_start(db_path: Path = DB_PATH) -> int:

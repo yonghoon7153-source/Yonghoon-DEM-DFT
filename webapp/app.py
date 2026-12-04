@@ -162,35 +162,54 @@ def _asset_version() -> str:
         return "1"
 
 
-def _sanitize_public_briefing(b: dict) -> dict:
-    """정적 공개 배포 시 내부 검수 메타(codex_review, 로컬 경로 등)를 제거."""
-    if not app.config.get("STATIC_FREEZE"):
+def _sanitize_public_briefing(b: dict | None) -> dict | None:
+    """정적 공개 배포 시 허용목록(allowlist) 필드만 노출해 내부 검수/생성기/리비전 메타를 완전 차단."""
+    if b is None or not app.config.get("STATIC_FREEZE"):
         return b
-    out = dict(b)
-    out.pop("codex_review", None)
-    if isinstance(out.get("comic"), dict):
-        c = dict(out["comic"])
-        c.pop("generator", None)
-        out["comic"] = c
-    return out
+    raw_comic = b.get("comic")
+    safe_comic = None
+    if isinstance(raw_comic, dict):
+        safe_comic = {
+            k: raw_comic[k]
+            for k in ("date", "title", "subtitle", "topic", "panel_count", "sheet_image")
+            if k in raw_comic
+        }
+    safe_archive = []
+    for ar in b.get("archive") or []:
+        if isinstance(ar, dict) and ar.get("date") and ar.get("sheet_image"):
+            safe_archive.append({
+                "date": ar.get("date"),
+                "title": ar.get("title", ""),
+                "sheet_image": ar.get("sheet_image"),
+            })
+    return {
+        "date": b.get("date", "-"),
+        "generated_at": b.get("generated_at", ""),
+        "market_line": b.get("market_line", ""),
+        "market_flow": b.get("market_flow"),
+        "hot_topics": b.get("hot_topics") or [],
+        "news": b.get("news") or [],
+        "youtube": b.get("youtube") or [],
+        "comic": safe_comic,
+        "archive": safe_archive,
+        "date_consistent": bool(b.get("date_consistent", False)),
+    }
 
 
 def _is_authorized_refresh() -> bool:
-    """P0-8: /api/refresh 접근 통제 (로컬 루프백 + Same-Origin, 또는 ADMIN_TOKEN 일치)."""
+    """P0-8: /api/refresh 접근 통제 (ADMIN_TOKEN 일치, 또는 로컬 루프백 + 전체 Origin(scheme+netloc) 일치)."""
     provided = request.headers.get("X-Admin-Token", "").strip()
     if ADMIN_TOKEN and provided and hmac.compare_digest(provided, ADMIN_TOKEN):
         return True
     remote = (request.remote_addr or "").strip()
     if remote not in ("127.0.0.1", "::1", "localhost"):
         return False
-    # Same-origin CSRF check for browser POSTs
-    origin = request.headers.get("Origin") or request.headers.get("Referer") or ""
-    if origin:
-        parsed = urlparse(origin)
-        host_parsed = urlparse(request.host_url)
-        if parsed.netloc != host_parsed.netloc:
-            return False
-    return True
+    origin = (request.headers.get("Origin") or request.headers.get("Referer") or "").strip()
+    if not origin:
+        return False
+    parsed = urlparse(origin)
+    host_parsed = urlparse(request.host_url)
+    return (parsed.scheme, parsed.netloc) == (host_parsed.scheme, host_parsed.netloc)
 
 
 @app.context_processor
@@ -230,7 +249,10 @@ def _render_comic_for_date(req_date: str | None):
     snap = C.load_snapshot()
     if req_date and not _DATE_RE.match(req_date):
         abort(400)
-    briefing = _sanitize_public_briefing(C.load_briefing(target_date=req_date))
+    raw_briefing = C.load_briefing(target_date=req_date)
+    if raw_briefing is None:
+        abort(404)
+    briefing = _sanitize_public_briefing(raw_briefing)
     selected_comic = briefing.get("comic")
     active_date = briefing.get("date")
     api_url = (
@@ -421,7 +443,15 @@ def api_briefing():
 def api_briefing_by_date(date_str: str):
     if not _DATE_RE.match(date_str):
         abort(404)
-    return jsonify(_sanitize_public_briefing(C.load_briefing(target_date=date_str)))
+    raw = C.load_briefing(target_date=date_str)
+    if raw is None:
+        abort(404)
+    return jsonify(_sanitize_public_briefing(raw))
+
+
+@app.route("/api/release.json")
+def api_release():
+    return jsonify(C.load_release_meta())
 
 
 @app.route("/api/palette.json")

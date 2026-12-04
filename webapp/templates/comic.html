@@ -26,14 +26,15 @@
     </div>
     <span class="tag-pill tag-mkt mono">{{ comic.panel_count or 6 }}컷 만화 · {{ comic.date }}</span>
   </div>
-  <div class="comic-sheet-full">
-    <img src="{{ comic.sheet_image }}" alt="{{ comic.title }}" class="zoomable-comic">
-  </div>
+  <figure class="comic-sheet-full">
+    <img src="{{ comic.sheet_image }}" alt="{{ comic.title }}" width="848" height="1264" class="zoomable-comic">
+    <figcaption class="comic-disclaimer">※ 공부용 시황 만화 · 투자 권유가 아닙니다. 모든 투자 판단과 책임은 본인에게 있습니다.</figcaption>
+  </figure>
 </section>
 {% else %}
 <section class="panel" style="margin-bottom:22px;text-align:center;padding:32px 20px;">
-  <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:6px;">오늘의 09:00 바나나 6컷 만화 생성 대기 중</div>
-  <p class="muted" style="margin:0;font-size:var(--fs-xs);">매일 오전 9시 예약 자동화가 오늘 뉴스·유튜브를 읽고 내부 스크립트 검수 후 통짜 6컷 만화 이미지를 생성합니다.</p>
+  <div style="font-weight:700;font-size:var(--fs-md);margin-bottom:6px;">오늘의 09:00 6컷 시황 만화 준비 중</div>
+  <p class="muted" style="margin:0;font-size:var(--fs-xs);">매일 오전 9시 오늘의 주요 뉴스와 경제 유튜브 시황을 정리해 6컷 만화로 발행합니다.</p>
 </section>
 {% endif %}
 
@@ -78,7 +79,7 @@
     <ul class="news-list">
       {% for n in B.news[:20] %}
       <li class="news-item">
-        <a href="{{ n.url }}" target="_blank" rel="noopener noreferrer">{{ n.title }}</a>
+        <a href="{{ n.url | safe_url }}" target="_blank" rel="noopener noreferrer">{{ n.title }}</a>
         <div class="news-meta">
           <span class="tag-pill tag-mkt">{{ n.topic }}</span>
           <span>{{ n.source }}</span>
@@ -100,12 +101,12 @@
       {% for v in B.youtube[:14] %}
       <div class="yt-item">
         {% if v.thumbnail %}
-        <a href="{{ v.url }}" target="_blank" rel="noopener noreferrer" class="yt-thumb-link">
-          <img class="yt-thumb" src="{{ v.thumbnail }}" alt="{{ v.channel }} 썸네일" loading="lazy">
+        <a href="{{ v.url | safe_url }}" target="_blank" rel="noopener noreferrer" class="yt-thumb-link">
+          <img class="yt-thumb" src="{{ v.thumbnail | safe_url }}" alt="{{ v.channel }} 썸네일" loading="lazy">
         </a>
         {% endif %}
         <div class="yt-info">
-          <a href="{{ v.url }}" target="_blank" rel="noopener noreferrer" class="yt-title">{{ v.title }}</a>
+          <a href="{{ v.url | safe_url }}" target="_blank" rel="noopener noreferrer" class="yt-title">{{ v.title }}</a>
           <div class="news-meta" style="margin-top:4px;">
             <span style="font-weight:600;color:var(--ink-2);">{{ v.channel }}</span>
             <span>{{ v.topic }}</span>

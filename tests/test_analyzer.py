@@ -140,7 +140,7 @@ def test_honest_weekly_rankings_day1_vs_day6(tmp_path):
     prev_d, prev_map, back = db.get_previous_rankings("2026-12-03", "top30", db_path=db_file)
     assert prev_d is None and prev_map == {} and back == 0
 
-    # Save day 1 and check day 2
+    # Save only 1 prior day -> still < 5 trading days, must remain honest waiting (None)
     db.save_rankings(
         "2026-12-03",
         "top30",
@@ -148,6 +148,17 @@ def test_honest_weekly_rankings_day1_vs_day6(tmp_path):
         db_path=db_file,
     )
     prev_d2, prev_map2, back2 = db.get_previous_rankings("2026-12-04", "top30", db_path=db_file)
-    assert prev_d2 == "2026-12-03"
-    assert back2 == 1
-    assert prev_map2["005930"]["name"] == "삼성전자"
+    assert prev_d2 is None and prev_map2 == {} and back2 == 0
+
+    # Save 5 consecutive prior trading days -> Day 6 compares against exact 5 trading days ago
+    for d in ("2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02"):
+        db.save_rankings(
+            d,
+            "top30",
+            [{"code": "005930", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 200000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}],
+            db_path=db_file,
+        )
+    prev_d6, prev_map6, back6 = db.get_previous_rankings("2026-12-04", "top30", db_path=db_file)
+    assert prev_d6 == "2026-11-27"
+    assert back6 == 5
+    assert prev_map6["005930"]["name"] == "삼성전자"

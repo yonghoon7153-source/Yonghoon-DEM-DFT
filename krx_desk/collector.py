@@ -639,11 +639,11 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                     "personal_eok": _opt_int(deal.get("personalValue")),
                     "foreign_eok": _opt_int(deal.get("foreignValue")),
                     "institution_eok": _opt_int(deal.get("institutionalValue")),
-                    "upper": _parse_int(ud.get("upperCount")),
-                    "rise": _parse_int(ud.get("riseCount")),
-                    "steady": _parse_int(ud.get("steadyCount")),
-                    "fall": _parse_int(ud.get("fallCount")),
-                    "lower": _parse_int(ud.get("lowerCount")),
+                    "upper": _opt_int(ud.get("upperCount")),
+                    "rise": _opt_int(ud.get("riseCount")),
+                    "steady": _opt_int(ud.get("steadyCount")),
+                    "fall": _opt_int(ud.get("fallCount")),
+                    "lower": _opt_int(ud.get("lowerCount")),
                 }
             elif kind == "world_index":
                 r = _session().get(f"https://api.stock.naver.com/index/{sym}/basic", timeout=10).json()
@@ -656,8 +656,9 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                 mstat = str(r.get("marketStatus", "")).upper()
                 entry["session"] = "마감" if mstat == "CLOSE" else ("장중" if mstat == "OPEN" else "전일마감")
                 entry["source"] = "네이버금융/해외지수"
-                # Fallback to recent 2-day daily candle change if US pre-open transition reports 0.00%
-                if entry["change_pct"] in (None, 0.0):
+                # P0-2: Preserve genuine 0.0% flat returns! Only fall back to daily candle when change_pct is None,
+                # and atomically replace price + trade_date + observed_at + session + source together.
+                if entry["change_pct"] is None:
                     try:
                         c_resp = _session().get(
                             f"https://api.stock.naver.com/chart/foreign/index/{sym}?periodType=dayCandle",
@@ -667,13 +668,19 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
                         if len(pis) >= 2:
                             c1 = _parse_num(pis[-1].get("closePrice"))
                             c0 = _parse_num(pis[-2].get("closePrice"))
-                            if c1 and c0 and c0 > 0:
+                            if c1 is not None and c0 is not None and c0 > 0:
                                 entry["close"] = round(c1, 2)
                                 entry["change"] = round(c1 - c0, 2)
                                 entry["change_pct"] = round(((c1 - c0) / c0) * 100.0, 2)
                                 d_last = str(pis[-1].get("localDate", ""))
                                 if len(d_last) == 8:
-                                    entry["trade_date"] = f"{d_last[:4]}-{d_last[4:6]}-{d_last[6:8]}"
+                                    td_c = f"{d_last[:4]}-{d_last[4:6]}-{d_last[6:8]}"
+                                    entry["trade_date"] = td_c
+                                    entry["observed_at"] = f"{td_c[5:]} 마감"
+                                else:
+                                    entry["observed_at"] = "전일 마감"
+                                entry["session"] = "전일마감"
+                                entry["source"] = "네이버금융/해외지수(일봉)"
                     except Exception:
                         pass
             elif kind == "fx":

@@ -607,7 +607,7 @@
     "revision": 3
   },
   "market_flow": {
-    "source": "네이버 금융 / KRX 공식 지수 통합 API (m.stock.naver.com/api/index/*/integration)",
+    "source": "네이버 금융 경유 KRX·해외 시장 지연 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-03",
     "updated_at": "2026-12-04 00:36",
     "indices": [
@@ -615,37 +615,55 @@
         "id": "KOSPI",
         "name": "코스피",
         "close": 5518.27,
-        "change_pct": 3.17
+        "change_pct": 3.17,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-04 09:14 KST",
+        "session": "장중"
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
         "close": 756.13,
-        "change_pct": 3.27
+        "change_pct": 3.27,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-04 09:14 KST",
+        "session": "장중"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
         "close": 1321.5,
-        "change_pct": -0.45
+        "change_pct": -0.45,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-04 09:12 KST",
+        "session": "실시간/지연"
       },
       {
         "id": "IXIC",
         "name": "나스닥",
         "close": 24676.47,
-        "change_pct": -0.05
+        "change_pct": -0.05,
+        "trade_date": "2026-12-03",
+        "observed_at": "12-04 07:15 KST",
+        "session": "마감"
       },
       {
         "id": "INX",
         "name": "S&P 500",
         "close": 7377.96,
-        "change_pct": -0.31
+        "change_pct": -0.31,
+        "trade_date": "2026-12-03",
+        "observed_at": "12-04 06:39 KST",
+        "session": "마감"
       },
       {
         "id": "SOX",
         "name": "필라델피아 반도체",
         "close": 9869.28,
-        "change_pct": 2.52
+        "change_pct": 2.52,
+        "trade_date": "2026-12-03",
+        "observed_at": "12-04 07:15 KST",
+        "session": "마감"
       }
     ],
     "breadth_and_investor_flow_eok": {

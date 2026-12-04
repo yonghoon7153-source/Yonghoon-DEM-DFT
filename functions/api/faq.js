@@ -1,22 +1,15 @@
 /**
  * Cloudflare Pages Function: /api/faq
  *
- * Interactive F&Q board inspired by nihonchizu (functions/api/comments.ts)
- * and battery webapp (ADR 0033 Feedback board):
- * - No login required for reading, posting notes (issue/question/idea), or replying.
- * - Backed by Cloudflare KV (env.FAQ_KV || env.REFRESH_KV — works immediately with existing REFRESH_KV).
- * - Security: Same-Origin CSRF check, invisible honeypot trap (`website`), control/BiDi char strip,
- *   salted SHA-256 IP rate limiting (5 writes / 10 min per person, 100 writes / day global),
- *   and constant-time `ADMIN_KEY` guard for resolve/reopen/delete.
- *
- * Endpoints:
- *   GET    /api/faq[?meta=1]                 -> board list or lightweight bell-dot metadata
- *   POST   /api/faq                          -> create note OR add reply ({ action: "reply", note_id, ... })
- *   PATCH  /api/faq                          -> toggle resolved state ({ id, resolved }) [ADMIN_KEY]
- *   DELETE /api/faq?id=<id>[&reply_id=<rid>] -> delete note or single reply [ADMIN_KEY]
+ * Interactive F&Q board (nihonchizu comments.ts security + battery Feedback.tsx UX):
+ * - Per-note KV keys (`faq:v1:note:<id>`) so simultaneous new posts write independent keys and NEVER overwrite each other!
+ * - Uses existing `env.FAQ_KV || env.REFRESH_KV` (zero extra Cloudflare setup required).
+ * - Full common security headers on ALL responses + strict full-origin CSRF check + honeypot trap +
+ *   salted SHA-256 IP rate limit (5/10min, 100/day) + constant-time `ADMIN_KEY` guard for resolve/delete.
  */
 
-const BOARD_KEY = "faq:v1:board";
+const NOTE_PREFIX = "faq:v1:note:";
+const LEGACY_BOARD_KEY = "faq:v1:board";
 const MAX_NOTES = 200;
 const MAX_REPLIES_PER_NOTE = 50;
 const MAX_BODY = 600;
@@ -26,16 +19,27 @@ const PER_DAY = 100;
 const VALID_KINDS = new Set(["issue", "question", "idea"]);
 const VALID_SCREENS = new Set(["", "home", "screener", "comic", "guide"]);
 
-// Strip ASCII control chars, zero-width spaces, and Unicode BiDi override marks
 const HIDDEN_RE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/g;
 
-function jsonResp(data, status = 200) {
+const SEC_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "same-origin",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+};
+
+function jsonResp(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
+      ...SEC_HEADERS,
+      ...extraHeaders,
     },
   });
 }
@@ -44,19 +48,17 @@ function getKv(env) {
   return (env && (env.FAQ_KV || env.REFRESH_KV)) || null;
 }
 
-function isSameOrigin(request) {
-  const url = new URL(request.url);
-  const origin = request.headers.get("Origin");
-  if (origin && origin !== url.origin) return false;
-  const referer = request.headers.get("Referer");
-  if (!origin && referer) {
-    try {
-      if (new URL(referer).origin !== url.origin) return false;
-    } catch {
-      return false;
-    }
+function isStrictSameOrigin(request) {
+  try {
+    const reqUrl = new URL(request.url);
+    const origin = (request.headers.get("Origin") || "").trim();
+    if (origin) return new URL(origin).origin === reqUrl.origin;
+    const referer = (request.headers.get("Referer") || "").trim();
+    if (referer) return new URL(referer).origin === reqUrl.origin;
+    return false;
+  } catch {
+    return false;
   }
-  return true;
 }
 
 function isAdmin(request, env) {
@@ -92,15 +94,19 @@ function todayKeyKst() {
   return kst.toISOString().slice(0, 10);
 }
 
-async function readBoard(kv) {
-  const raw = await kv.get(BOARD_KEY, { type: "json" });
-  if (!raw || !Array.isArray(raw.items)) {
-    return { next_id: 1, items: [] };
-  }
-  return {
-    next_id: Number(raw.next_id) || (raw.items.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1),
-    items: raw.items,
-  };
+function makeNoteId(nowMs) {
+  const randBytes = new Uint8Array(3);
+  crypto.getRandomValues(randBytes);
+  const randHex = [...randBytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return `${String(nowMs).padStart(13, "0")}_${randHex}`;
+}
+
+function validNoteId(id) {
+  return typeof id === "string" && /^[0-9a-zA-Z_-]{1,40}$/.test(id);
+}
+
+function noteKey(id) {
+  return `${NOTE_PREFIX}${id}`;
 }
 
 function sortItems(items) {
@@ -110,6 +116,22 @@ function sortItems(items) {
     if (aRes !== bRes) return aRes - bRes;
     return (Number(b.created_at) || 0) - (Number(a.created_at) || 0);
   });
+}
+
+async function listAllNotes(kv) {
+  const listed = await kv.list({ prefix: NOTE_PREFIX, limit: MAX_NOTES });
+  const keys = (listed && Array.isArray(listed.keys)) ? listed.keys : [];
+  const fetched = await Promise.all(keys.map((k) => kv.get(k.name, { type: "json" })));
+  const items = fetched.filter((x) => x && typeof x === "object" && x.id);
+
+  // Backwards-compatible read of any legacy monolithic board entries
+  if (items.length === 0) {
+    const legacy = await kv.get(LEGACY_BOARD_KEY, { type: "json" });
+    if (legacy && Array.isArray(legacy.items) && legacy.items.length > 0) {
+      return sortItems(legacy.items.map((x) => ({ ...x, id: String(x.id) })));
+    }
+  }
+  return sortItems(items);
 }
 
 async function checkAndBumpRateLimit(kv, request, env) {
@@ -146,9 +168,8 @@ export async function onRequestGet({ request, env }) {
   const kv = getKv(env);
   if (!kv) return jsonResp({ enabled: false, error: "not-configured", items: [] }, 503);
   try {
-    const board = await readBoard(kv);
+    const items = await listAllNotes(kv);
     const url = new URL(request.url);
-    const items = sortItems(board.items);
     if (url.searchParams.get("meta") === "1") {
       let latest = 0;
       let openCount = 0;
@@ -170,13 +191,13 @@ export async function onRequestGet({ request, env }) {
       admin_configured: Boolean(env && env.ADMIN_KEY),
       items,
     });
-  } catch (err) {
+  } catch {
     return jsonResp({ enabled: false, error: "server" }, 500);
   }
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!isSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
+  if (!isStrictSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
   const kv = getKv(env);
   if (!kv) return jsonResp({ error: "not-configured" }, 503);
 
@@ -193,7 +214,7 @@ export async function onRequestPost({ request, env }) {
     return jsonResp({ error: "bad-request" }, 400);
   }
 
-  // Honeypot trap: silently accept bot posts without storing anything
+  // Invisible honeypot trap
   if (typeof payload.website === "string" && payload.website.trim()) {
     return jsonResp({ ok: true }, 201);
   }
@@ -207,13 +228,13 @@ export async function onRequestPost({ request, env }) {
     const rl = await checkAndBumpRateLimit(kv, request, env);
     if (!rl.ok) return jsonResp({ error: rl.error }, rl.status);
 
-    const board = await readBoard(kv);
     const now = Date.now();
     const adminMode = isAdmin(request, env);
 
     if (payload.action === "reply") {
-      const noteId = Number(payload.note_id);
-      const target = board.items.find((x) => Number(x.id) === noteId);
+      const nid = String(payload.note_id || "").trim();
+      if (!validNoteId(nid)) return jsonResp({ error: "bad-request" }, 400);
+      const target = await kv.get(noteKey(nid), { type: "json" });
       if (!target) return jsonResp({ error: "not-found" }, 404);
       if (!Array.isArray(target.replies)) target.replies = [];
       if (target.replies.length >= MAX_REPLIES_PER_NOTE) {
@@ -229,14 +250,15 @@ export async function onRequestPost({ request, env }) {
       };
       target.replies.push(reply);
       target.updated_at = now;
-      await kv.put(BOARD_KEY, JSON.stringify(board));
+      await kv.put(noteKey(nid), JSON.stringify(target));
       return jsonResp({ ok: true, note: target, reply }, 201);
     }
 
     const kind = VALID_KINDS.has(payload.kind) ? payload.kind : "question";
     const screen = typeof payload.screen === "string" && VALID_SCREENS.has(payload.screen) ? payload.screen : "";
+    const nid = makeNoteId(now);
     const note = {
-      id: board.next_id++,
+      id: nid,
       kind,
       screen,
       author: author || (adminMode ? "운영자" : ""),
@@ -247,19 +269,16 @@ export async function onRequestPost({ request, env }) {
       resolved_at: null,
       replies: [],
     };
-    board.items.unshift(note);
-    if (board.items.length > MAX_NOTES) {
-      board.items = sortItems(board.items).slice(0, MAX_NOTES);
-    }
-    await kv.put(BOARD_KEY, JSON.stringify(board));
+    // Write to an independent per-note KV key -> concurrent posts NEVER clobber each other!
+    await kv.put(noteKey(nid), JSON.stringify(note));
     return jsonResp({ ok: true, note }, 201);
-  } catch (err) {
+  } catch {
     return jsonResp({ error: "server" }, 500);
   }
 }
 
 export async function onRequestPatch({ request, env }) {
-  if (!isSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
+  if (!isStrictSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
   const kv = getKv(env);
   if (!kv) return jsonResp({ error: "not-configured" }, 503);
   if (!(env && env.ADMIN_KEY)) return jsonResp({ error: "admin-not-configured" }, 403);
@@ -271,19 +290,18 @@ export async function onRequestPatch({ request, env }) {
   } catch {
     return jsonResp({ error: "bad-request" }, 400);
   }
-  const id = Number(payload && payload.id);
-  if (!Number.isInteger(id) || id <= 0) return jsonResp({ error: "bad-request" }, 400);
+  const nid = String((payload && payload.id) || "").trim();
+  if (!validNoteId(nid) || typeof payload.resolved !== "boolean") {
+    return jsonResp({ error: "bad-request" }, 400);
+  }
 
   try {
-    const board = await readBoard(kv);
-    const target = board.items.find((x) => Number(x.id) === id);
+    const target = await kv.get(noteKey(nid), { type: "json" });
     if (!target) return jsonResp({ error: "not-found" }, 404);
     const now = Date.now();
-    if (typeof payload.resolved === "boolean") {
-      target.resolved_at = payload.resolved ? (target.resolved_at || now) : null;
-      target.updated_at = now;
-    }
-    await kv.put(BOARD_KEY, JSON.stringify(board));
+    target.resolved_at = payload.resolved ? (target.resolved_at || now) : null;
+    target.updated_at = now;
+    await kv.put(noteKey(nid), JSON.stringify(target));
     return jsonResp({ ok: true, note: target });
   } catch {
     return jsonResp({ error: "server" }, 500);
@@ -291,33 +309,33 @@ export async function onRequestPatch({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
-  if (!isSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
+  if (!isStrictSameOrigin(request)) return jsonResp({ error: "forbidden" }, 403);
   const kv = getKv(env);
   if (!kv) return jsonResp({ error: "not-configured" }, 503);
   if (!(env && env.ADMIN_KEY)) return jsonResp({ error: "admin-not-configured" }, 403);
   if (!isAdmin(request, env)) return jsonResp({ error: "forbidden" }, 403);
 
   const url = new URL(request.url);
-  const id = Number(url.searchParams.get("id"));
+  const nid = String(url.searchParams.get("id") || "").trim();
   const replyId = url.searchParams.get("reply_id") ? Number(url.searchParams.get("reply_id")) : 0;
-  if (!Number.isInteger(id) || id <= 0) return jsonResp({ error: "bad-request" }, 400);
+  if (!validNoteId(nid)) return jsonResp({ error: "bad-request" }, 400);
 
   try {
-    const board = await readBoard(kv);
+    const target = await kv.get(noteKey(nid), { type: "json" });
+    if (!target) return jsonResp({ error: "not-found" }, 404);
     if (replyId > 0) {
-      const target = board.items.find((x) => Number(x.id) === id);
-      if (!target) return jsonResp({ error: "not-found" }, 404);
       target.replies = (target.replies || []).filter((r) => Number(r.id) !== replyId);
       target.updated_at = Date.now();
-      await kv.put(BOARD_KEY, JSON.stringify(board));
+      await kv.put(noteKey(nid), JSON.stringify(target));
       return jsonResp({ ok: true });
     }
-    const beforeLen = board.items.length;
-    board.items = board.items.filter((x) => Number(x.id) !== id);
-    if (board.items.length === beforeLen) return jsonResp({ error: "not-found" }, 404);
-    await kv.put(BOARD_KEY, JSON.stringify(board));
+    await kv.delete(noteKey(nid));
     return jsonResp({ ok: true });
   } catch {
     return jsonResp({ error: "server" }, 500);
   }
+}
+
+export async function onRequest() {
+  return jsonResp({ error: "Method Not Allowed" }, 405, { Allow: "GET, POST, PATCH, DELETE" });
 }

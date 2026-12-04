@@ -79,7 +79,10 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     debt = fin.get("debt_ratio")
     per = fin.get("per")
     pbr = fin.get("pbr")
-    period_tag = f" ({fin.get('fin_period')} {fin.get('fin_basis', '확정')})" if fin.get("fin_period") else ""
+    period = str(fin.get("fin_period") or "").strip()
+    raw_basis = str(fin.get("fin_basis") or "").strip()
+    basis = raw_basis if period else "기간 미확인"
+    period_tag = f" ({period} {basis})" if period else " (기간 미확인)"
 
     # 1. 흑자 경영 (영업이익 > 0 AND 순이익 > 0)
     c1 = (op is not None and op > 0) and (net is not None and net > 0)
@@ -273,8 +276,10 @@ def analyze_ohlcv_series(
         "as_of": dates[-1],
         "first_date": dates[0],
         "bars_count": n,
-        "has_5y": n >= 1000,
-        "has_1y": n >= 200,
+        "has_5y": n >= 1250,
+        "has_1y": n >= 250,
+        "has_6m": n >= 125,
+        "has_3m": n >= 63,
         "close": int(close_now),
         "change_1d": chg_1d,
         "ret_1w": ret_1w,
@@ -316,6 +321,7 @@ def run_full_analysis(
     db_path: Path = DB_PATH,
     write_outputs: bool = True,
     output_dir: Path | None = None,
+    commit_rankings: bool = True,
 ) -> dict[str, Any]:
     """SQLite 전체 종목을 일괄 분석해 스냅샷 JSON과 랭킹 히스토리 생성.
 
@@ -360,11 +366,19 @@ def run_full_analysis(
         fin = fin_rows.get(code)
         fin_score, fin_checks = score_financials(fin, is_etf=is_etf)
         fin_status = "na_etf" if is_etf else ("collected" if fin else "uncollected")
+        fin_period = str(fin.get("fin_period") or "").strip() if fin else ""
+        fin_basis = (str(fin.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if fin else ""
         op_declined = bool(
             fin
             and fin.get("op_income") is not None
             and fin.get("op_income_prev") is not None
             and fin["op_income"] < fin["op_income_prev"]
+        )
+        rev_up_op_down = bool(
+            op_declined
+            and fin
+            and fin.get("revenue_yoy") is not None
+            and fin["revenue_yoy"] > 0
         )
 
         item = {
@@ -387,11 +401,14 @@ def run_full_analysis(
             "first_date": tech["first_date"],
             "has_5y": tech["has_5y"],
             "has_1y": tech["has_1y"],
+            "has_6m": tech["has_6m"],
+            "has_3m": tech["has_3m"],
             "fin_score": fin_score,
             "fin_status": fin_status,
-            "fin_period": fin.get("fin_period", "") if fin else "",
-            "fin_basis": fin.get("fin_basis", "") if fin else "",
+            "fin_period": fin_period,
+            "fin_basis": fin_basis,
             "op_profit_declined": op_declined,
+            "rev_up_op_down": rev_up_op_down,
             "fin_checks": fin_checks,
             "fin_metrics": {
                 "per": fin.get("per") if fin else None,
@@ -403,8 +420,8 @@ def run_full_analysis(
                 "op_income_prev": fin.get("op_income_prev") if fin else None,
                 "net_income": fin.get("net_income") if fin else None,
                 "div_yield": fin.get("div_yield") if fin else None,
-                "fin_period": fin.get("fin_period", "") if fin else "",
-                "fin_basis": fin.get("fin_basis", "") if fin else "",
+                "fin_period": fin_period,
+                "fin_basis": fin_basis,
             },
             "rebound_score": tech["rebound_score"],
             "rebound_checks": tech["rebound_checks"],
@@ -565,8 +582,8 @@ def run_full_analysis(
     for item in watch_candidates:
         item["delta_badge"] = "—"
 
-    # Persist today's rankings ONLY on final commit (not during pre_snap!)
-    if write_outputs:
+    # Persist today's rankings ONLY when explicitly requested (run_daily defers until post-validation promotion)
+    if write_outputs and commit_rankings:
         db.save_rankings(as_of_date, "top30", top30, db_path=db_path)
         db.save_rankings(as_of_date, "top100", top100, db_path=db_path)
 
@@ -701,8 +718,8 @@ def run_full_analysis(
         _write_json(target_dir / "snapshot.json", snapshot)
         _write_json(target_dir / "stocks_index.json", {"as_of_date": as_of_date, "count": len(all_compact), "items": all_compact})
         _write_json(target_dir / "featured_details.json", featured_details)
-        # P0-7: Sharded static detail buckets (64 deterministic buckets) for 100% of analyzed stocks!
-        shards: dict[str, dict[str, Any]] = defaultdict(dict)
+        # P0-7: Sharded static detail buckets (always all 64 deterministic buckets 00..63)
+        shards: dict[str, dict[str, Any]] = {f"{i:02d}": {} for i in range(64)}
         for code, detail in by_code_all.items():
             shards[detail_bucket(code)][code] = detail
         shards_dir = target_dir / "details"
@@ -710,8 +727,8 @@ def run_full_analysis(
         if tmp_shards.exists():
             shutil.rmtree(tmp_shards)
         tmp_shards.mkdir(parents=True, exist_ok=True)
-        for bkey, bmap in shards.items():
-            _write_json(tmp_shards / f"{bkey}.json", bmap)
+        for bkey in sorted(shards.keys()):
+            _write_json(tmp_shards / f"{bkey}.json", shards[bkey])
         if shards_dir.exists():
             shutil.rmtree(shards_dir)
         tmp_shards.rename(shards_dir)
@@ -757,11 +774,19 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
     fin_dict = dict(fin) if fin else None
     fin_score, fin_checks = score_financials(fin_dict, is_etf=is_etf)
     fin_status = "na_etf" if is_etf else ("collected" if fin_dict else "uncollected")
+    fin_period = str(fin_dict.get("fin_period") or "").strip() if fin_dict else ""
+    fin_basis = (str(fin_dict.get("fin_basis") or "확정").strip() if fin_period else "기간 미확인") if fin_dict else ""
     op_declined = bool(
         fin_dict
         and fin_dict.get("op_income") is not None
         and fin_dict.get("op_income_prev") is not None
         and fin_dict["op_income"] < fin_dict["op_income_prev"]
+    )
+    rev_up_op_down = bool(
+        op_declined
+        and fin_dict
+        and fin_dict.get("revenue_yoy") is not None
+        and fin_dict["revenue_yoy"] > 0
     )
     return {
         "code": sym["code"],
@@ -782,11 +807,14 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
         "first_date": tech["first_date"],
         "has_5y": tech["has_5y"],
         "has_1y": tech["has_1y"],
+        "has_6m": tech["has_6m"],
+        "has_3m": tech["has_3m"],
         "fin_score": fin_score,
         "fin_status": fin_status,
-        "fin_period": fin_dict.get("fin_period", "") if fin_dict else "",
-        "fin_basis": fin_dict.get("fin_basis", "") if fin_dict else "",
+        "fin_period": fin_period,
+        "fin_basis": fin_basis,
         "op_profit_declined": op_declined,
+        "rev_up_op_down": rev_up_op_down,
         "fin_checks": fin_checks,
         "fin_metrics": {
             "per": fin_dict.get("per") if fin_dict else None,
@@ -798,8 +826,8 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
             "op_income_prev": fin_dict.get("op_income_prev") if fin_dict else None,
             "net_income": fin_dict.get("net_income") if fin_dict else None,
             "div_yield": fin_dict.get("div_yield") if fin_dict else None,
-            "fin_period": fin_dict.get("fin_period", "") if fin_dict else "",
-            "fin_basis": fin_dict.get("fin_basis", "") if fin_dict else "",
+            "fin_period": fin_period,
+            "fin_basis": fin_basis,
         },
         "rebound_score": tech["rebound_score"],
         "rebound_checks": tech["rebound_checks"],

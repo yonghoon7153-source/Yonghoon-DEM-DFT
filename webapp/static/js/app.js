@@ -350,9 +350,12 @@
     }).join("") + "</ul>";
   }
 
-  function openStockDrawer(code) {
+  function openStockDrawer(code, triggerEl) {
     if (!drawerEl || !veilEl) return;
-    lastDrawerTrigger = document.activeElement;
+    var candidateTrigger = triggerEl || (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
+    if (candidateTrigger && typeof candidateTrigger.focus === "function") {
+      lastDrawerTrigger = candidateTrigger;
+    }
     drawerReqSeq += 1;
     var thisDrawerReq = drawerReqSeq;
     chartReqSeq += 1;
@@ -372,7 +375,12 @@
     subEl.textContent = code;
     body.innerHTML = '<div class="muted" style="padding:36px 0;text-align:center;">시세 · 재무 · 기술 조건 · 유동성 위험을 조회하고 있습니다…</div>';
     var closeBtn = document.getElementById("drawer-close");
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) {
+      closeBtn.focus();
+      window.requestAnimationFrame(function () {
+        if (drawerEl.classList.contains("open")) closeBtn.focus();
+      });
+    }
 
     // P0-7: Full 4,392-stock detail lookup (live API -> featured -> 64 sharded detail JSON -> stocks index)
     var detailPromise = IS_STATIC
@@ -434,7 +442,15 @@
         // P2 보강 ①·②: 유동성·거래 위험 & 전제 체크 패널 (가격 바로 아래)
         var riskNotes = [];
         if (d.is_surge) riskNotes.push("🔥 단기 급등(1주 " + fmtPct(d.ret_1w, true, 1) + "): 추격 매수 위험 높음");
-        if (d.op_profit_declined) riskNotes.push("⚠ 매출은 늘었으나 연간 영업이익 감소: 이익의 질·분기 실적 확인 필요");
+        var revYoyVal = d.fin_metrics && d.fin_metrics.revenue_yoy !== null && d.fin_metrics.revenue_yoy !== undefined
+          ? Number(d.fin_metrics.revenue_yoy)
+          : null;
+        var isRevUpOpDown = d.rev_up_op_down === true || (d.op_profit_declined && revYoyVal !== null && revYoyVal > 0);
+        if (isRevUpOpDown) {
+          riskNotes.push("⚠ 매출은 늘었으나 연간 영업이익 감소: 이익의 질·분기 실적 확인 필요");
+        } else if (d.op_profit_declined) {
+          riskNotes.push("⚠ 연간 영업이익 전년 대비 감소: 실적 추이·분기 공시 확인 필요");
+        }
         if (d.is_low_liquidity) riskNotes.push("⚠ 저유동성/저가 주의: 최근 20일 중앙 거래대금 " + fmtInt(Math.round((d.median_tval20 || 0) / 1e8)) + "억 · 거래량 0일 " + (d.zero_vol_days_20d || 0) + "일");
         if (d.fin_status === "uncollected") riskNotes.push("ℹ 재무 데이터 미수집 종목 (0점 불합격이 아님)");
         var hasRiskWarn = riskNotes.length > 0;
@@ -452,7 +468,7 @@
           html += '<div class="chart-box">';
           html += '<div class="chart-legend">';
           if (IS_STATIC) {
-            html += '<span class="tag-pill tag-mkt" id="drawer-chart-period">일봉 (최근 ' + d.chart.length + "거래일)</span>";
+            html += '<span class="tag-pill tag-mkt" id="drawer-chart-period">일봉 (최근 ' + d.chart.length + "거래일 · 공개판 일봉 전용)</span>";
           } else {
             html += '<div class="tf-strip" id="drawer-tf-strip" role="group" aria-label="차트 봉 단위">' +
               '<button type="button" class="tf-btn" data-tf="1m">1분</button>' +
@@ -473,15 +489,18 @@
           html += "</div>";
         }
 
-        // Actual observation window labels (honest when <5Y or <1Y listed)
-        var lbl5y = d.has_5y === false && d.bars_count ? ("상장 " + d.bars_count + "봉") : "5Y 고점";
-        var lbl1y = d.has_1y === false && d.bars_count ? ("상장 " + d.bars_count + "봉") : "1Y 고점";
+        // Actual observation window labels (honest when <5Y / <1Y / <6M / <3M listed)
+        var nBars = Number(d.bars_count || 0);
+        var lbl5y = (d.has_5y === false || (nBars > 0 && nBars < 1250)) && nBars ? ("상장 " + nBars + "봉") : "5Y 고점";
+        var lbl1y = (d.has_1y === false || (nBars > 0 && nBars < 250)) && nBars ? ("상장 " + nBars + "봉") : "1Y 고점";
+        var lbl6m = (d.has_6m === false || (nBars > 0 && nBars < 125)) && nBars ? ("상장 " + nBars + "봉") : "6M 고점";
+        var lbl3m = (d.has_3m === false || (nBars > 0 && nBars < 63)) && nBars ? ("상장 " + nBars + "봉") : "3M 고점";
         html += '<div class="drawer-dd-grid">';
         [
           [lbl5y, d.dd_5y],
           [lbl1y, d.dd_1y],
-          ["6M 고점", d.dd_6m],
-          ["3M 고점", d.dd_3m],
+          [lbl6m, d.dd_6m],
+          [lbl3m, d.dd_3m],
           ["1M 고점", d.dd_1m],
         ].forEach(function (pair) {
           html += '<div class="dd-tile"><span>' + escapeHtml(pair[0]) + '</span><b class="' + ddClass(pair[1]) + '">' + fmtPct(pair[1], false, 0) + "</b></div>";
@@ -492,7 +511,10 @@
           html += '<div class="check-sec"><h3><span>기술 조건 근거 (일봉 기준)</span>' + rebBadgeHtml(d) + "</h3>" + renderChecklist(d.rebound_checks) + "</div>";
         }
         if (d.fin_checks) {
-          var finSub = d.fin_period ? ' <span class="mono muted" style="font-size:11px;font-weight:500;">(' + escapeHtml(d.fin_period + " " + (d.fin_basis || "")) + ")</span>" : "";
+          var finPeriodLabel = d.fin_period
+            ? (d.fin_period + " " + (d.fin_basis || ""))
+            : (d.fin_status === "collected" ? "기간 미확인" : "");
+          var finSub = finPeriodLabel ? ' <span class="mono muted" style="font-size:11px;font-weight:500;">(' + escapeHtml(finPeriodLabel.trim()) + ")</span>" : "";
           html += '<div class="check-sec"><h3><span>재무 건전성 근거' + finSub + "</span>" + finBadgeHtml(d) + "</h3>" + renderChecklist(d.fin_checks) + "</div>";
         }
 
@@ -843,7 +865,7 @@
               '<td class="td-stock">' +
                 '<div class="st-main">' +
                   '<button type="button" class="star-btn' + wCls + '" data-watch="' + escapeHtml(x.code) + '" aria-label="관심종목">' + wChar + "</button>" +
-                  '<span class="st-name">' + escapeHtml(x.name) + "</span> " + badgesHtml(x) +
+                  '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) +
                 "</div>" +
                 '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + "</div>" +
               "</td>" +
@@ -874,7 +896,7 @@
                   '<div class="st-main">' +
                     '<button type="button" class="star-btn' + wCls + '" data-watch="' + escapeHtml(x.code) + '" aria-label="관심종목">' + wChar + "</button>" +
                     '<span class="mono muted" style="font-size:12px;">#' + (x.rank || (start + i + 1)) + "</span>" +
-                    '<span class="st-name">' + escapeHtml(x.name) + "</span> " + badgesHtml(x) +
+                    '<button type="button" class="st-open-btn st-name" data-stock-btn="' + escapeHtml(x.code) + '">' + escapeHtml(x.name) + "</button> " + badgesHtml(x) +
                   "</div>" +
                   '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + "</div>" +
                 "</div>" +
@@ -1032,6 +1054,32 @@
       });
     });
 
+    // Mobile tab strip scroll affordance (left/right chevron + fade + helper hint)
+    var tabWrap = document.getElementById("sc-tab-wrap");
+    var tabStrip = document.getElementById("sc-tab-strip");
+    var tabPrev = document.getElementById("sc-tab-prev");
+    var tabNext = document.getElementById("sc-tab-next");
+    var tabHint = document.getElementById("sc-tab-hint");
+    function syncTabScrollCue() {
+      if (!tabWrap || !tabStrip) return;
+      var maxScroll = tabStrip.scrollWidth - tabStrip.clientWidth;
+      var scrollable = maxScroll > 6;
+      var hasLeft = scrollable && tabStrip.scrollLeft > 4;
+      var hasRight = scrollable && tabStrip.scrollLeft < maxScroll - 4;
+      tabWrap.classList.toggle("has-left", hasLeft);
+      tabWrap.classList.toggle("has-right", hasRight);
+      if (tabPrev) tabPrev.hidden = !hasLeft;
+      if (tabNext) tabNext.hidden = !hasRight;
+      if (tabHint) tabHint.hidden = !scrollable;
+    }
+    if (tabStrip) {
+      tabStrip.addEventListener("scroll", syncTabScrollCue, { passive: true });
+      window.addEventListener("resize", syncTabScrollCue);
+      if (tabPrev) tabPrev.addEventListener("click", function () { tabStrip.scrollBy({ left: -180, behavior: "smooth" }); });
+      if (tabNext) tabNext.addEventListener("click", function () { tabStrip.scrollBy({ left: 180, behavior: "smooth" }); });
+      window.requestAnimationFrame(syncTabScrollCue);
+    }
+
     var btnConf = document.getElementById("chip-confirmed");
     if (btnConf) {
       btnConf.classList.toggle("on", state.onlyConfirmed);
@@ -1092,8 +1140,16 @@
         renderScreener();
         return;
       }
+      var sbtn = e.target.closest("[data-stock-btn]");
+      if (sbtn) {
+        openStockDrawer(sbtn.getAttribute("data-stock-btn"), sbtn);
+        return;
+      }
       var row = e.target.closest("[data-code]");
-      if (row) openStockDrawer(row.getAttribute("data-code"));
+      if (row) {
+        var trig = row.querySelector("[data-stock-btn]") || row;
+        openStockDrawer(row.getAttribute("data-code"), trig);
+      }
     });
 
     ensureSnapshot().then(function () {
@@ -1201,9 +1257,42 @@
     if (closeBtn) closeBtn.addEventListener("click", closeStockDrawer);
 
     document.querySelectorAll("[data-stock-open]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        openStockDrawer(el.getAttribute("data-stock-open"));
+      el.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-stock-btn]") || el.querySelector("[data-stock-btn]") || el;
+        openStockDrawer(el.getAttribute("data-stock-open"), btn);
       });
+    });
+
+    // P1: Keep breadth flat tooltip strictly inside viewport [8px .. innerWidth-8px] at any ratio (0%..100%)
+    function positionBreadthTip(pill) {
+      var tip = pill ? pill.querySelector(".breadth-flat-tip") : null;
+      if (!pill || !tip) return;
+      pill.style.setProperty("--tip-shift", "0px");
+      var track = pill.closest("[data-bar-track]");
+      var midRaw = track ? parseFloat(track.style.getPropertyValue("--mid")) : 50;
+      var preferred = (!isNaN(midRaw) && midRaw > 50) ? "left" : "right";
+      pill.setAttribute("data-tip-side", preferred);
+      var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+      var pad = 8;
+      var r = tip.getBoundingClientRect();
+      if (r.left < pad || r.right > vw - pad) {
+        var alt = preferred === "left" ? "right" : "left";
+        pill.setAttribute("data-tip-side", alt);
+        r = tip.getBoundingClientRect();
+        if (r.left < pad || r.right > vw - pad) {
+          pill.setAttribute("data-tip-side", "below");
+          r = tip.getBoundingClientRect();
+          var shift = 0;
+          if (r.left < pad) shift = pad - r.left;
+          else if (r.right > vw - pad) shift = (vw - pad) - r.right;
+          pill.style.setProperty("--tip-shift", Math.round(shift) + "px");
+        }
+      }
+    }
+    document.querySelectorAll("[data-bar-pill]").forEach(function (pill) {
+      pill.addEventListener("mouseenter", function () { positionBreadthTip(pill); });
+      pill.addEventListener("focusin", function () { positionBreadthTip(pill); });
+      pill.addEventListener("click", function () { positionBreadthTip(pill); });
     });
 
     document.querySelectorAll("[data-topic-idx]").forEach(function (el) {
@@ -1220,15 +1309,19 @@
       if (!el) return;
       document.querySelectorAll(".topic-card.is-target").forEach(function (c) { c.classList.remove("is-target"); });
       el.classList.add("is-target");
-      el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+      var rect = el.getBoundingClientRect();
+      var targetY = Math.max(0, window.scrollY + rect.top - (window.innerHeight - rect.height) / 2);
+      window.scrollTo({ top: targetY, behavior: smooth ? "smooth" : "auto" });
     }
     if (/^#topic-\d+$/.test(window.location.hash || "")) {
-      scrollToTopicHash(true);
+      scrollToTopicHash(false);
       var comicImg = document.querySelector(".comic-sheet-full img");
       if (comicImg && !comicImg.complete) {
         comicImg.addEventListener("load", function () { scrollToTopicHash(true); }, { once: true });
       }
-      window.addEventListener("load", function () { scrollToTopicHash(false); }, { once: true });
+      window.addEventListener("load", function () {
+        window.requestAnimationFrame(function () { scrollToTopicHash(false); });
+      }, { once: true });
     }
     window.addEventListener("hashchange", function () { scrollToTopicHash(true); });
 
@@ -1348,19 +1441,15 @@
       }
     });
 
-    // 4) Home breadth + investor flows (KOSPI/KOSDAQ)
+    // 4) Home breadth + investor flows (KOSPI/KOSDAQ) — P0-2: never draw 100% down when breadth is empty!
     var br = macro.breadth || {};
     Object.keys(br).forEach(function (sym) {
       var b = br[sym];
       if (!b) return;
-      var upN = (b.rise || 0) + (b.upper || 0);
-      var dnN = (b.fall || 0) + (b.lower || 0);
-      var flN = b.steady || 0;
-      var tot = (upN + dnN + flN) || 1;
-      var upPct = Math.round((upN * 10000) / tot) / 100;
-      var flPct = Math.round((flN * 10000) / tot) / 100;
-      var dnPct = Math.max(0, Math.round((100 - upPct - flPct) * 100) / 100);
-      var flatMid = Math.round((upPct + flPct / 2) * 100) / 100;
+      var upN = (Number(b.rise) || 0) + (Number(b.upper) || 0);
+      var dnN = (Number(b.fall) || 0) + (Number(b.lower) || 0);
+      var flN = Number(b.steady) || 0;
+      var rawTot = upN + dnN + flN;
 
       var bBox = document.querySelector('[data-live-breadth="' + sym + '"]');
       if (bBox) {
@@ -1369,23 +1458,42 @@
         var elDn = bBox.querySelector("[data-b-dn]");
         var elDnP = bBox.querySelector("[data-b-dnpct]");
         var elFl = bBox.querySelector("[data-b-fl]");
+        var barWrap = bBox.querySelector("[data-bar-wrap]");
+        var barEmpty = bBox.querySelector("[data-bar-empty]");
         var barUp = bBox.querySelector("[data-bar-up]");
         var barFl = bBox.querySelector("[data-bar-fl]");
         var barDn = bBox.querySelector("[data-bar-dn]");
         var track = bBox.querySelector("[data-bar-track]");
         var ptr = bBox.querySelector("[data-bar-ptr]");
         var pill = bBox.querySelector("[data-bar-pill]");
-        if (elUp) elUp.textContent = fmtInt(upN);
-        if (elUpP) elUpP.textContent = "(" + Math.round(upPct) + "%)";
-        if (elDn) elDn.textContent = fmtInt(dnN);
-        if (elDnP) elDnP.textContent = "(" + Math.round(dnPct) + "%)";
-        if (elFl) elFl.textContent = "보합 " + fmtInt(flN);
-        if (barUp) barUp.style.width = upPct + "%";
-        if (barFl) barFl.style.width = flPct + "%";
-        if (barDn) barDn.style.width = dnPct + "%";
-        if (track) track.style.setProperty("--mid", flatMid + "%");
-        if (ptr) ptr.style.left = flatMid + "%";
-        if (pill) pill.setAttribute("data-tip-side", flatMid > 50 ? "left" : "right");
+        if (rawTot <= 0) {
+          if (elUp) elUp.textContent = "—";
+          if (elUpP) elUpP.textContent = "(미집계)";
+          if (elDn) elDn.textContent = "—";
+          if (elDnP) elDnP.textContent = "(미집계)";
+          if (barWrap) barWrap.hidden = true;
+          if (track) track.hidden = true;
+          if (barEmpty) barEmpty.hidden = false;
+        } else {
+          var upPct = Math.round((upN * 10000) / rawTot) / 100;
+          var flPct = Math.round((flN * 10000) / rawTot) / 100;
+          var dnPct = Math.max(0, Math.round((100 - upPct - flPct) * 100) / 100);
+          var flatMid = Math.round((upPct + flPct / 2) * 100) / 100;
+          if (barWrap) barWrap.hidden = false;
+          if (track) track.hidden = false;
+          if (barEmpty) barEmpty.hidden = true;
+          if (elUp) elUp.textContent = fmtInt(upN);
+          if (elUpP) elUpP.textContent = "(" + Math.round(upPct) + "%)";
+          if (elDn) elDn.textContent = fmtInt(dnN);
+          if (elDnP) elDnP.textContent = "(" + Math.round(dnPct) + "%)";
+          if (elFl) elFl.textContent = "보합 " + fmtInt(flN);
+          if (barUp) barUp.style.width = upPct + "%";
+          if (barFl) barFl.style.width = flPct + "%";
+          if (barDn) barDn.style.width = dnPct + "%";
+          if (track) track.style.setProperty("--mid", flatMid + "%");
+          if (ptr) ptr.style.left = flatMid + "%";
+          if (pill) pill.setAttribute("data-tip-side", flatMid > 50 ? "left" : "right");
+        }
       }
 
       var fBox = document.querySelector('[data-live-flow="' + sym + '"]');
@@ -1408,9 +1516,15 @@
       if (lab) lab.textContent = "갱신 중…";
     }
     var ts = Date.now();
-    // 1) Fetch 60s edge-cached 1-minute live macro/breadth (always fast, zero build quota)
+    // 1) Fetch 60s edge-cached 1-minute live macro/breadth (never overwrite UI on 503/0-valid outage!)
     var pMacro = fetchJson("/api/live-macro?t=" + ts, { cache: "no-store" })
-      .then(function (m) { applyLiveMacroDom(m); return m; })
+      .then(function (m) {
+        if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
+          applyLiveMacroDom(m);
+          return m;
+        }
+        return null;
+      })
       .catch(function () { return null; });
 
     // 2) Reload latest published snapshot/stocks if user clicked refresh manually
@@ -1437,10 +1551,12 @@
 
     Promise.all([pMacro, pSnap, pSignal]).then(function (res) {
       if (!manual || !btn) return;
+      var mac = res[0];
       var sig = res[2];
       if (lab) {
-        if (sig && sig.queued) lab.textContent = "전종목 갱신 요청됨";
-        else lab.textContent = "최신 시세 반영됨";
+        if (!mac) lab.textContent = "시세 일시 지연 · 직전 기준 유지";
+        else if (sig && sig.queued) lab.textContent = "지수 반영 · 원장 갱신 접수";
+        else lab.textContent = "최신 지수 반영됨";
       }
       setTimeout(function () {
         btn.disabled = false;

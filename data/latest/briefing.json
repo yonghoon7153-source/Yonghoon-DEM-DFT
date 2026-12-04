@@ -1,37 +1,37 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04 09:07 KST",
-  "market_line": "코스피 5,588.59 (+1.27%) · 코스닥 752.63 (-0.46%) · 원/달러 1,317.1원 · 기술 조건 5/5 충족 269종목",
+  "generated_at": "2026-12-04 09:18 KST",
+  "market_line": "코스피 5,601.07 (+1.50%) · 코스닥 748.71 (-0.98%) · 원/달러 1,316.7원 · 기술 조건 5/5 충족 253종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-04",
-    "updated_at": "2026-12-04 09:07 KST",
+    "updated_at": "2026-12-04 09:18 KST",
     "indices": [
       {
         "id": "KOSPI",
         "name": "코스피",
-        "close": 5588.59,
-        "change_pct": 1.27,
+        "close": 5601.07,
+        "change_pct": 1.5,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 09:06 KST",
+        "observed_at": "12-04 09:17 KST",
         "session": "장중"
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
-        "close": 752.63,
-        "change_pct": -0.46,
+        "close": 748.71,
+        "change_pct": -0.98,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 09:06 KST",
+        "observed_at": "12-04 09:17 KST",
         "session": "장중"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1317.1,
-        "change_pct": -0.3,
+        "close": 1316.7,
+        "change_pct": -0.33,
         "trade_date": "2026-12-04",
-        "observed_at": "12-04 09:05 KST",
+        "observed_at": "12-04 09:16 KST",
         "session": "실시간/지연"
       },
       {
@@ -65,70 +65,80 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261204",
-        "observed_at": "12-04 09:06 KST",
+        "observed_at": "12-04 09:17 KST",
         "session": "장중",
         "source": "네이버금융/KRX",
-        "personal_eok": 714,
-        "foreign_eok": 1166,
-        "institution_eok": -1893,
+        "personal_eok": 691,
+        "foreign_eok": 2096,
+        "institution_eok": -2965,
         "upper": 0,
-        "rise": 421,
-        "steady": 80,
-        "fall": 360,
+        "rise": 354,
+        "steady": 74,
+        "fall": 455,
         "lower": 0
       },
       "KOSDAQ": {
         "bizdate": "20261204",
-        "observed_at": "12-04 09:06 KST",
+        "observed_at": "12-04 09:17 KST",
         "session": "장중",
         "source": "네이버금융/KRX",
-        "personal_eok": 534,
-        "foreign_eok": -321,
-        "institution_eok": -204,
-        "upper": 7,
-        "rise": 761,
-        "steady": 158,
-        "fall": 760,
+        "personal_eok": 899,
+        "foreign_eok": -540,
+        "institution_eok": -412,
+        "upper": 6,
+        "rise": 648,
+        "steady": 132,
+        "fall": 944,
         "lower": 0
       }
     }
   },
   "hot_topics": [
     {
-      "topic": "미국증시·글로벌",
-      "heat": 24,
-      "headline": "AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무버의 국장 힌트]",
-      "bullets": [
-        "AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무버의 국장 힌트]",
-        "워런 버핏이 바다 건너 한국 자본시장에 남긴 것[오비추어리]",
-        "[유튜브 · 한국경제TV] 아아! 트럼프, 코인이 무너진다! flash crash | 비트코인 폭락發 제2 금융위기 가능성은? | 한상춘 한국경제신문사 논설위원"
-      ],
-      "news_count": 11,
-      "video_count": 1
-    },
-    {
       "topic": "반도체·AI",
       "heat": 18,
-      "headline": "\"하이닉스는 14억 손실\"...폭락장에도 '63억 번' 주식 고수 비결",
+      "headline": "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
       "bullets": [
-        "\"하이닉스는 14억 손실\"...폭락장에도 '63억 번' 주식 고수 비결",
-        "“아직도 싸다”…코스피 추가 상승 가를 변수는 따로 있다",
+        "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
+        "젠슨 황 청문회 5대 쟁점…기밀 취급인가 받고도 불륜 미신고(종합)",
         "[유튜브 · 한국경제TV] 보안 예산이 늘어날수록 AI 투자 여력은 줄어드나?ㅣ김승혁ㅣ윤진"
+      ],
+      "news_count": 5,
+      "video_count": 4
+    },
+    {
+      "topic": "코스피·코스닥 지수",
+      "heat": 18,
+      "headline": "시총 4배 커진 유가증권시장, 초읽기 들어간 증안펀드…증시 변동성 막을 수 있나",
+      "bullets": [
+        "시총 4배 커진 유가증권시장, 초읽기 들어간 증안펀드…증시 변동성 막을 수 있나",
+        "'증시 바닥인 줄 알았는데'…\"아직 총알 아껴라\"",
+        "[유튜브 · MTN 머니투데이방송] [좋은정보의 개장 전 기선제압] 티엘비, 초고속 연산 지원 CXL 성장성 / 머니투데이방송 (증시, 증권)"
       ],
       "news_count": 4,
       "video_count": 5
     },
     {
-      "topic": "환율·금리·거시",
-      "heat": 14,
-      "headline": "저축은행 인수 5년…FI와의 분쟁, 유진 인수 이후에도 재무 변수",
+      "topic": "미국증시·글로벌",
+      "heat": 16,
+      "headline": "AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무버의 국장 힌트]",
       "bullets": [
-        "저축은행 인수 5년…FI와의 분쟁, 유진 인수 이후에도 재무 변수",
-        "19년 만에 최저 엔·원 환율…iM證 “800원 위협, 원·달러는 내년 1200원대”",
-        "[유튜브 · MTN 머니투데이방송] [여의도튜브] \"1달러에 300만 리알\" 美, 이란 돈줄 완전 차단 / 머니투데이방송"
+        "AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무버의 국장 힌트]",
+        "워런 버핏이 바다 건너 한국 자본시장에 남긴 것[오비추어리]"
+      ],
+      "news_count": 8,
+      "video_count": 0
+    },
+    {
+      "topic": "환율·금리·거시",
+      "heat": 12,
+      "headline": "“비트코인, 금처럼 묻어둘 순 없다”…양자·AI 공포에 연저점 [오늘 나온 보고서]",
+      "bullets": [
+        "“비트코인, 금처럼 묻어둘 순 없다”…양자·AI 공포에 연저점 [오늘 나온 보고서]",
+        "AI주에 치이더니 암호 위협까지…비트코인 11% 급락, 한때 7000만원선 '아슬아슬'"
       ],
       "news_count": 6,
-      "video_count": 1
+      "video_count": 0
     },
     {
       "topic": "2차전지·자동차",
@@ -141,20 +151,54 @@
       ],
       "news_count": 4,
       "video_count": 2
-    },
-    {
-      "topic": "코스피·코스닥 지수",
-      "heat": 8,
-      "headline": "'증시 바닥인 줄 알았는데'…\"아직 총알 아껴라\"",
-      "bullets": [
-        "'증시 바닥인 줄 알았는데'…\"아직 총알 아껴라\"",
-        "[유튜브 · SBS Biz] [어제장 오늘장] 외국인·기관 쌍끌이 매수…코스피 '6일의 질주'"
-      ],
-      "news_count": 1,
-      "video_count": 3
     }
   ],
   "news": [
+    {
+      "title": "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
+      "summary": "한화자산운용·JP모간 단독 인터뷰 타깃데이트펀드 내 비중 10%로 절충 AI 투자 전망 밝아…이익 전환이 관건 연금, 종목 쏠림·채권 만기 점검해야 “지난해 코스피는 지금과 매우 달랐습니다. 당시 국내사인 저희(한화",
+      "source": "매일경제",
+      "published": "2026-12-04 09:05",
+      "url": "https://n.news.naver.com/mnews/article/009/0005773248",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "시총 4배 커진 유가증권시장, 초읽기 들어간 증안펀드…증시 변동성 막을 수 있나",
+      "summary": "증권시장안정펀드(증안펀드)가 18년 만에 실제 가동을 눈앞에 두면서 연일 내리막길을 걷던 한국 증시에 제동 장치가 될 수 있을지 관심이 쏠리고 있다. 증안펀드란 주식시장이 급락하거나 극심한 변동성을 보일 때 주식을",
+      "source": "이코노미스트",
+      "published": "2026-12-04 09:01",
+      "url": "https://n.news.naver.com/mnews/article/243/0000106695",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "“비트코인, 금처럼 묻어둘 순 없다”…양자·AI 공포에 연저점 [오늘 나온 보고서]",
+      "summary": "5만1000달러 밑돌며 연저점 당장 해킹될 가능성은 낮아 업계 조직 대응 가시화돼야 백악관·NSA 공동 성명 여파 “양자내성암호로 교체 권고” 비트코인이 양자컴퓨터와 인공지능(AI) 보안 우려 속에 5만1000달러를",
+      "source": "매일경제",
+      "published": "2026-12-04 09:00",
+      "url": "https://n.news.naver.com/mnews/article/009/0005773245",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "젠슨 황 청문회 5대 쟁점…기밀 취급인가 받고도 불륜 미신고(종합)",
+      "summary": "젠슨 황 엔비디아 최고경영자(CEO)가 미 정부로부터 기밀 취급 인가를 받고도 중국 정보기관과의 연계 의혹이 제기된 앨리스 황과의 불륜 관계를 당국에 신고하지 않은 것으로 드러났다. 앨리스 황이 싱가포르 당국에 구금",
+      "source": "아시아경제",
+      "published": "2026-12-04 08:58",
+      "url": "https://n.news.naver.com/mnews/article/277/0005851892",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "AI주에 치이더니 암호 위협까지…비트코인 11% 급락, 한때 7000만원선 '아슬아슬'",
+      "summary": "비트코인이 인공지능(AI)발 악재에 또다시 급락했다. AI 기술 발전이 기존 암호 체계의 보안을 위협할 수 있다는 우려가 불거지면서다. 미국 정부가 양자내성암호 기술로의 신속한 전환을 촉구하면서 가상자산 시장 전반에",
+      "source": "뉴시스",
+      "published": "2026-12-04 08:55",
+      "url": "https://n.news.naver.com/mnews/article/003/0014363131",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
     {
       "title": "AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무버의 국장 힌트]",
       "summary": "뉴욕증시 3대 지수 어제에 이어 혼조세로 마감했습니다. 다우지수 0.2% 하락한 가운데 S&P 500과 나스닥은 각각 0.06%, 0.34% 올랐습니다. 필라델피아반도체지수는 3.9% 상승 마감하며 1만포인트 선을",
@@ -174,7 +218,7 @@
       "origin": "naver_main"
     },
     {
-      "title": "저축은행 인수 5년…FI와의 분쟁, 유진 인수 이후에도 재무 변수",
+      "title": "저축은행 인수 5년, 실적회복에도 1700억 풋옵션에 발목",
       "summary": "다올투자증권이 유진투자증권에 경영권을 매각하기로 하면서 5년 전 인수한 다올저축은행의 향방에도 관심이 쏠린다. 다올투자증권은 수익원 다변화를 위해 저축은행을 인수했으나 이후 고금리와 부동산 경기 침체로 수익성에 부침",
       "source": "이코노미스트",
       "published": "2026-12-04 08:31",
@@ -291,75 +335,12 @@
       "origin": "naver_main"
     },
     {
-      "title": "구조조정 전문가가 전망하는 회생·워크아웃 시장[K-INVESTORS]",
-      "summary": "회생·워크아웃 과정에서 채권단·구주주·투자자 모두 원하는 바가 뚜렷해요. 하지만 모두가 원하는 대로 할 수 없기 때문에 이들이 각자 원하는 바의 최소치를 정하고 이 수치에서 정하는 게 최선이라고 설득하는 '차선 중",
-      "source": "아시아경제",
-      "published": "2026-12-04 07:42",
-      "url": "https://n.news.naver.com/mnews/article/277/0005851842",
-      "topic": "기타 증시",
-      "origin": "naver_main"
-    },
-    {
-      "title": "美 반도체지수 3.9%↑…코스피, 7거래일 연속 상승 기대감[오늘의 증시]",
-      "summary": "미국 뉴욕증시에서 메모리 반도체 관련주가 강세를 나타내며 4일 코스피도 상승세를 이어갈 전망이다. 반도체 피크아웃(고점) 우려가 완화된 가운데 글로벌 증시를 짓눌렀던 시스템 매도 압력도 약화되는 모습이다. 간밤 뉴욕",
-      "source": "뉴시스",
-      "published": "2026-12-04 07:41",
-      "url": "https://n.news.naver.com/mnews/article/003/0014363046",
-      "topic": "미국증시·글로벌",
-      "origin": "naver_main"
-    },
-    {
-      "title": "\"위험자산 '1타' 자리 AI에 뺏긴 비트코인…반감기 4년 주기도 끝났다\"[2027 코인 전망④]",
-      "summary": "미국 중간선거에서 민주당이 압승하고 국내에서도 디지털자산기본법 초안이 마련되면서 디지털자산 시장이 새로운 전환점을 맞고 있다. 전문가 4인의 시각을 통해 국내외 정책·규제 환경의 변화와 2027년 시장을 주도할 가상",
-      "source": "뉴시스",
-      "published": "2026-12-04 07:30",
-      "url": "https://n.news.naver.com/mnews/article/003/0014363041",
-      "topic": "환율·금리·거시",
-      "origin": "naver_main"
-    },
-    {
-      "title": "\"마이크론 사라\" 골드만 전망...메모리주 일제히 '들썩'",
-      "summary": "골드만삭스가 마이크론에 대해 '매수'로 투자의견을 상향하자 3일(현지시간) 뉴욕증시에서 메모리 반도체주가 일제히 급반등했다. 엔비디아는 젠슨 황 최고경영자(CEO) 의회 청문회 여파에 약세를 보였다. 그럼에도 필라델",
-      "source": "한국경제TV",
-      "published": "2026-12-04 07:28",
-      "url": "https://n.news.naver.com/mnews/article/215/0001274974",
-      "topic": "미국증시·글로벌",
-      "origin": "naver_main"
-    },
-    {
-      "title": "젠슨 황 스캔들, 국가안보 넘어 부패 의혹으로…트럼프 \"문제 없으면 조사 끝내야\"",
-      "summary": "젠슨 황 엔비디아 최고경영자(CEO)의 불륜 및 국가안보 위협 의혹에서 촉발된 논란이 도널드 트럼프 미국 행정부의 부패 의혹으로 번지고 있다. 미 연방 상원 공개 청문회에서 민주당 의원들이 트럼프 대통령과 하워드 러",
-      "source": "아시아경제",
-      "published": "2026-12-04 07:27",
-      "url": "https://n.news.naver.com/mnews/article/277/0005851835",
-      "topic": "미국증시·글로벌",
-      "origin": "naver_main"
-    },
-    {
-      "title": "[단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비상장 주식 편입도 고려”",
-      "summary": "한화자산운용·JP모간 단독 인터뷰 타깃데이트펀드 내 비중 10%로 절충 AI 투자 전망 밝아…이익 전환이 관건 연금, 종목 쏠림·채권 만기 점검해야“지난해 코스피는 지금과 매우 달..",
-      "source": "매일경제 증권",
-      "published": "2026-12-04 18:04",
-      "url": "https://www.mk.co.kr/news/stock/12225898",
-      "topic": "반도체·AI",
-      "origin": "매일경제 증권"
-    },
-    {
       "title": "보로노이, EGFR 항암제 ‘VRN11’ 국내 1b/2상 승인",
       "summary": "보로노이가 차세대 상피세포성장인자수용체(EGFR) 표적항암제 ‘VRN11’의 국내 1b/2상 임상시험계획(IND)을 식품의약품안전처로부터 승인받았다. 보로노이는 지난 3일 공시를 ..",
       "source": "매일경제 증권",
       "published": "2026-12-04 18:02",
       "url": "https://www.mk.co.kr/news/stock/12225897",
       "topic": "바이오·헬스케어",
-      "origin": "매일경제 증권"
-    },
-    {
-      "title": "“비트코인, 금처럼 묻어둘 순 없다”…양자·AI 공포에 연저점 [오늘 나온 보고서]",
-      "summary": "5만1000달러 밑돌며 연저점 당장 해킹될 가능성은 낮아 업계 조직 대응 가시화돼야 백악관·NSA 공동 성명 여파 “양자내성암호로 교체 권고”비트코인이 양자컴퓨터와 인공지능(AI..",
-      "source": "매일경제 증권",
-      "published": "2026-12-04 17:59",
-      "url": "https://www.mk.co.kr/news/stock/12225895",
-      "topic": "환율·금리·거시",
       "origin": "매일경제 증권"
     },
     {
@@ -424,9 +405,57 @@
       "url": "https://www.mk.co.kr/news/stock/12225343",
       "topic": "미국증시·글로벌",
       "origin": "매일경제 증권"
+    },
+    {
+      "title": "[개장시황] 코스피, 101.24포인트(+1.83%) 오른 5619.51 출발",
+      "summary": "[개장시황] 코스피, 101.24포인트(+1.83%) 오른 5619.51 출발 라이센스뉴스",
+      "source": "라이센스뉴스",
+      "published": "2026-12-04 09:10",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9qM0tPZVZMSTk5QmJydzNoSE9kSTFXQUQ2YTVFbFYtZHNjenJ3U2pHbVdaZHJvaTRxek1JbFhWa0ZMT1FxTjR2aGRXTnVXYjV1YTdmVXVibFp6c29HeFowbFduUVlRUjJ3ZFdN?oc=5",
+      "topic": "코스피·코스닥 지수",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "[속보] 코스피, 1.83% 오른 5,619.51 출발",
+      "summary": "[속보] 코스피, 1.83% 오른 5,619.51 출발 연합뉴스TV",
+      "source": "연합뉴스TV",
+      "published": "2026-12-04 09:10",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51OUdUZVVSTzd1OGluRlpmVHUzdjVKRkdlVUN2YkJQQldSbUR3dllIc3hoME5NVXE3YnVRYkt0ei1MbTVpRmkwbFlOT012UHBxWDFsZm1XajdrZkNiSUtWTndOOG16Z1U?oc=5",
+      "topic": "코스피·코스닥 지수",
+      "origin": "구글뉴스 국내증시"
     }
   ],
   "youtube": [
+    {
+      "title": "[좋은정보의 개장 전 기선제압] 티엘비, 초고속 연산 지원 CXL 성장성 / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "VOHIkyFmfF0",
+      "published": "2026-12-04 09:05",
+      "url": "https://www.youtube.com/watch?v=VOHIkyFmfF0",
+      "thumbnail": "https://i.ytimg.com/vi/VOHIkyFmfF0/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[여의도 투자본부 2부] 6천선 향해가는 코스피 업종 순환매 적극 활용! AI 반도체와 전력 인프라 대장주를 주목하라! | 머니투데이방송(증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "5Kz2jRawh4Y",
+      "published": "2026-12-04 09:00",
+      "url": "https://www.youtube.com/watch?v=5Kz2jRawh4Y",
+      "thumbnail": "https://i.ytimg.com/vi/5Kz2jRawh4Y/hqdefault.jpg",
+      "topic": "조선·방산·전력"
+    },
+    {
+      "title": "12월 04일 글로벌 주요 이슈✨ #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "QVW20HhoAXQ",
+      "published": "2026-12-04 08:54",
+      "url": "https://www.youtube.com/shorts/QVW20HhoAXQ",
+      "thumbnail": "https://i.ytimg.com/vi/QVW20HhoAXQ/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
     {
       "title": "12월 04일 이슈인사이드🌙 #당잠사 #굿모닝한경글로벌마켓 #글로벌주요이슈",
       "channel": "한국경제TV",
@@ -476,16 +505,6 @@
       "url": "https://www.youtube.com/watch?v=5RYxGKqM3W8",
       "thumbnail": "https://i.ytimg.com/vi/5RYxGKqM3W8/hqdefault.jpg",
       "topic": "코스피·코스닥 지수"
-    },
-    {
-      "title": "아아! 트럼프, 코인이 무너진다! flash crash | 비트코인 폭락發 제2 금융위기 가능성은? | 한상춘 한국경제신문사 논설위원",
-      "channel": "한국경제TV",
-      "tag": "시황·속보",
-      "video_id": "PFM9xNXExXM",
-      "published": "2026-12-04 08:39",
-      "url": "https://www.youtube.com/watch?v=PFM9xNXExXM",
-      "thumbnail": "https://i.ytimg.com/vi/PFM9xNXExXM/hqdefault.jpg",
-      "topic": "미국증시·글로벌"
     },
     {
       "title": "[기업이슈] 방산주, 연말 수주확대 기대감에 강세",
@@ -548,14 +567,14 @@
       "topic": "기타 증시"
     },
     {
-      "title": "[투자뉴스7 Q&A] AI 인프라 투자 상승 기대, 전력기기 선제 대응 적중? / 머니투데이방송 (증시, 증권)",
+      "title": "[투자뉴스7 Q&A] 반등장, 불안 말고 즐기자?! '진짜 바닥' 찍은 기판주 \"지금 더 담아야할 TOP3\" / 머니투데이방송 (증시, 증권)",
       "channel": "MTN 머니투데이방송",
       "tag": "증시뉴스",
       "video_id": "S_uTrVv2RlE",
       "published": "2026-12-04 08:20",
       "url": "https://www.youtube.com/watch?v=S_uTrVv2RlE",
       "thumbnail": "https://i.ytimg.com/vi/S_uTrVv2RlE/hqdefault.jpg",
-      "topic": "조선·방산·전력"
+      "topic": "코스피·코스닥 지수"
     },
     {
       "title": "[외신 헤드라인] '머스크 제국' 합병…손해는 스페이스X 주주 몫? #shorts",
@@ -598,16 +617,6 @@
       "topic": "반도체·AI"
     },
     {
-      "title": "[여의도튜브] \"1달러에 300만 리알\" 美, 이란 돈줄 완전 차단 / 머니투데이방송",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "nqCJ7j0bIK4",
-      "published": "2026-12-04 08:00",
-      "url": "https://www.youtube.com/watch?v=nqCJ7j0bIK4",
-      "thumbnail": "https://i.ytimg.com/vi/nqCJ7j0bIK4/hqdefault.jpg",
-      "topic": "환율·금리·거시"
-    },
-    {
       "title": "\"지금은 비워야 할 자리가 아니다\"…연말 증시 어디로? | 여도은, 이선엽 AFW파트너스 대표 [글로벌 인터뷰]",
       "channel": "삼프로TV",
       "tag": "심층분석",
@@ -616,24 +625,14 @@
       "url": "https://www.youtube.com/watch?v=_VFJH1ZI5fg",
       "thumbnail": "https://i.ytimg.com/vi/_VFJH1ZI5fg/hqdefault.jpg",
       "topic": "코스피·코스닥 지수"
-    },
-    {
-      "title": "[투자뉴스7 브리핑] 삼전닉스, 주요 매물대 돌파? 미국도 EU도 양자암호 급물살! 양자주 '진짜 옥석' 가려보자 / 머니투데이방송 (증시, 증권)",
-      "channel": "MTN 머니투데이방송",
-      "tag": "증시뉴스",
-      "video_id": "84PyTFoYyK4",
-      "published": "2026-12-04 07:44",
-      "url": "https://www.youtube.com/watch?v=84PyTFoYyK4",
-      "thumbnail": "https://i.ytimg.com/vi/84PyTFoYyK4/hqdefault.jpg",
-      "topic": "반도체·AI"
     }
   ],
   "comic": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04 09:07",
-    "title": "[미국증시·글로벌] AI가 양자 시대 앞당기면, 비트코인은 정말 붕괴할까 [마켓무…",
-    "subtitle": "오늘의 단일 주제 · 미국증시·글로벌 · 코스피 5,588.59 (+1.27%) · 코스닥 752.63 (-0.46%) · 원/달러 1,317.1원 · 기술 조건 5/5 충족 269종목",
-    "topic": "미국증시·글로벌",
+    "generated_at": "2026-12-04 09:18",
+    "title": "[반도체·AI] [단독] JP모간 ‘박스피’ 시절 韓주식 비중 확대 주장…“비…",
+    "subtitle": "오늘의 단일 주제 · 반도체·AI · 코스피 5,601.07 (+1.50%) · 코스닥 748.71 (-0.98%) · 원/달러 1,316.7원 · 기술 조건 5/5 충족 253종목",
+    "topic": "반도체·AI",
     "panel_count": 6,
     "sheet_image": null,
     "generator": "awaiting_internal_review_and_banana",

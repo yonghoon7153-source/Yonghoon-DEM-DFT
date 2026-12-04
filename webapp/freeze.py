@@ -45,6 +45,7 @@ API_EXPORTS = (
     "featured_details.json",
     "briefing.json",
     "palette.json",
+    "release.json",
 )
 
 
@@ -110,14 +111,33 @@ def build_dist() -> Path:
                 raise SystemExit(f"/api/{name} -> HTTP {r.status_code}")
             (api_dir / name).write_bytes(r.data)
 
-        # P0-7: Export ALL 64 stock detail shards for 100% (4,392/4,392) static stock drawer coverage
-        src_details = LATEST_DIR / "details"
-        if src_details.is_dir():
-            dst_details = api_dir / "details"
-            dst_details.mkdir()
-            for shard_file in sorted(src_details.glob("*.json")):
-                if re.match(r"^\d{2}\.json$", shard_file.name):
-                    shutil.copy2(shard_file, dst_details / shard_file.name)
+        # P0-7: Export & STRICTLY validate ALL 64 stock detail shards (00..63) against stocks_index.json!
+        rel_dir = C.active_release_dir()
+        src_details = rel_dir / "details"
+        if not src_details.is_dir():
+            raise SystemExit(f"정적 빌드 실패: 상세 샤드 디렉터리 없음 ({src_details})")
+        dst_details = api_dir / "details"
+        dst_details.mkdir()
+        stocks_payload = json.loads((api_dir / "stocks.json").read_text(encoding="utf-8"))
+        expected_codes = {str(it.get("code", "")) for it in stocks_payload.get("items", []) if it.get("code")}
+        shard_codes: set[str] = set()
+        for b_idx in range(64):
+            bname = f"{b_idx:02d}.json"
+            shard_file = src_details / bname
+            if not shard_file.exists():
+                raise SystemExit(f"정적 빌드 실패: 필수 상세 샤드 누락 details/{bname}")
+            shutil.copy2(shard_file, dst_details / bname)
+            sdata = json.loads(shard_file.read_text(encoding="utf-8"))
+            if not isinstance(sdata, dict):
+                raise SystemExit(f"정적 빌드 실패: 상세 샤드 형식 오류 details/{bname}")
+            dup = shard_codes.intersection(sdata.keys())
+            if dup:
+                raise SystemExit(f"정적 빌드 실패: 상세 샤드 코드 중복 {sorted(dup)[:5]}")
+            shard_codes.update(sdata.keys())
+        if shard_codes != expected_codes:
+            missing = sorted(expected_codes - shard_codes)[:5]
+            extra = sorted(shard_codes - expected_codes)[:5]
+            raise SystemExit(f"정적 빌드 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
         # P0-6 & P0-7: Export date-bundled archive HTML (/comic/YYYY-MM-DD/index.html) & JSON (/api/briefing/YYYY-MM-DD.json)
         briefing_meta = C.load_briefing()
@@ -168,7 +188,14 @@ def build_dist() -> Path:
             if list(STAGING.rglob(leaked)):
                 raise SystemExit(f"내부 파일 {leaked}이(가) 공개 산출물에 포함되었습니다")
 
-        # Atomic directory swap with Windows Defender / indexer retry guard
+        # Public briefing JSON leak guard (never expose generator/revision/codex_review/local path)
+        for bjson in STAGING.rglob("briefing*.json"):
+            btxt = bjson.read_text(encoding="utf-8")
+            for forbidden in ('"codex_review"', '"generator"', '"revision"', "nano_banana", "C:\\Users\\"):
+                if forbidden in btxt:
+                    raise SystemExit(f"공개 브리핑 JSON({bjson.name})에 내부 메타({forbidden})가 포함되었습니다")
+
+        # Atomic directory swap with Windows Defender retry guard AND guaranteed rollback on failure
         def _rename_retry(src: Path, dst: Path) -> None:
             for i in range(6):
                 try:
@@ -182,9 +209,19 @@ def build_dist() -> Path:
         backup = HERE / ".dist_old"
         if backup.exists():
             shutil.rmtree(backup)
-        if DIST.exists():
+        had_dist = DIST.exists()
+        if had_dist:
             _rename_retry(DIST, backup)
-        _rename_retry(STAGING, DIST)
+        try:
+            _rename_retry(STAGING, DIST)
+        except Exception:
+            # Rollback immediately so DIST never disappears if 2nd rename fails!
+            if had_dist and backup.exists() and not DIST.exists():
+                try:
+                    _rename_retry(backup, DIST)
+                except Exception:
+                    pass
+            raise
         if backup.exists():
             shutil.rmtree(backup, ignore_errors=True)
 
