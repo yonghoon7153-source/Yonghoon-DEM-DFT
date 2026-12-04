@@ -33,6 +33,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+from decimal import Decimal
 import hashlib
 import json
 import math
@@ -70,7 +71,16 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v1"
+PACK_VERSION = "wad_followup_23run_v2"
+NW_MANIFEST_NAME = "nw_cache_manifest.json"
+EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
+EXPECTED_ATOM_COUNTS_6C = {"n_total": 3063, "n_cnf": 120, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
+PEEL_DT_US = 5.0e-6
+PEEL_PRINT_EVERY = 200
+PEEL_CHUNK_STEPS = 20000
+SHEAR_DT_US = 5.0e-6
+SHEAR_PRINT_EVERY = 200
+SHEAR_CHUNK_STEPS = 20000
 SCOPE_LABELS: dict[str, Any] = {
     "label": "DEVELOPMENT_DATA_ONLY",
     "physics_result": False,
@@ -320,6 +330,7 @@ def build_followup_23run_specs() -> list[dict[str, Any]]:
         "study_status": "EXPLORATORY_POST_STRUCTURAL_HOLD",
         "prereg_b1_disposition": "STRUCTURAL_HOLD_FINAL",
         "separate_from_7c_6c": True,
+        "expected_atom_counts": dict(EXPECTED_ATOM_COUNTS_7C),
     }
     for sd in (202, 303):
         specs.append(
@@ -369,6 +380,7 @@ def build_followup_23run_specs() -> list[dict[str, Any]]:
         "min_ngrip": 100,
         "study_status": "DEVELOPMENT_DATA_ONLY",
         "expected_init_bonds": {"total": 148, "type1_intra": 120, "type2_cross": 28},
+        "expected_atom_counts": dict(EXPECTED_ATOM_COUNTS_6C),
     }
 
     def _note_6c(tag: str, sd: int) -> str:
@@ -425,6 +437,7 @@ def build_followup_23run_specs() -> list[dict[str, Any]]:
         "E_CB_GPa": 5.0,
         "E_CNF_GPa": 20.0,
         "study_status": "DEVELOPMENT_DATA_ONLY",
+        "expected_atom_counts": dict(EXPECTED_ATOM_COUNTS_7C),
     }
     p_defs_7c = (
         (35.0, 85.0, "matched_z_p95_anchor_35MPa"),
@@ -641,15 +654,183 @@ def extract_last_dump_frame(src_path: Path, dst_path: Path) -> int:
     return len(starts)
 
 
-def parse_pull_trace_strict(trace_path: Path) -> tuple[list[dict[str, float]] | None, bool, str]:
-    """Strictly parse pull_trace.txt: reject malformed/nonfinite/regressing rows, deduplicate exact chunk boundaries."""
+def _parse_strict_int_tok(tok: str) -> int:
+    s = tok.strip()
+    if not s or not re.fullmatch(r"[+-]?[0-9]+", s):
+        raise ValueError(f"invalid strict int token: {tok!r}")
+    return int(s)
+
+
+def parse_atoms_key_endpoints_strict(
+    path: Path,
+    expected_atom_counts: dict[str, int],
+) -> tuple[dict[str, Any] | None, bool, str]:
+    """Strictly parse a 2-frame LAMMPS custom atom dump (W23-01).
+
+    Enforces:
+      - Exactly 2 frames (start & end), strict headers, exact NUMBER OF ATOMS row count, no trailing data.
+      - Strict integer atom IDs & types, finite x/y/z coordinates, ZERO duplicate IDs within either frame.
+      - Identical ID sets & identical per-atom types between frame 0 and frame 1.
+      - Exact bed population match: n_total, n_cnf (type 1), n_cb (type 2), n_ag (type 3), n_agc (types 2,3).
+    """
+    if not path.is_file():
+        return None, False, "missing_atoms_key_endpoints"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    n = len(lines)
+    idx = 0
+    frames: list[tuple[int, dict[int, tuple[int, float]]]] = []
+
+    def _skip_blank() -> None:
+        nonlocal idx
+        while idx < n and not lines[idx].strip():
+            idx += 1
+
+    while True:
+        _skip_blank()
+        if idx >= n:
+            break
+        if lines[idx].split() != ["ITEM:", "TIMESTEP"]:
+            return None, False, "atoms_unexpected_timestep_header"
+        if idx + 1 >= n:
+            return None, False, "atoms_missing_timestep_val"
+        ts_toks = lines[idx + 1].split()
+        if len(ts_toks) != 1:
+            return None, False, "atoms_invalid_timestep_val"
+        try:
+            step = _parse_strict_int_tok(ts_toks[0])
+        except ValueError:
+            return None, False, "atoms_invalid_timestep_val"
+        idx += 2
+
+        _skip_blank()
+        if idx >= n or lines[idx].split() != ["ITEM:", "NUMBER", "OF", "ATOMS"]:
+            return None, False, "atoms_missing_num_atoms_header"
+        if idx + 1 >= n:
+            return None, False, "atoms_missing_num_atoms_val"
+        na_toks = lines[idx + 1].split()
+        if len(na_toks) != 1:
+            return None, False, "atoms_invalid_num_atoms_val"
+        try:
+            n_atoms = _parse_strict_int_tok(na_toks[0])
+        except ValueError:
+            return None, False, "atoms_invalid_num_atoms_val"
+        if n_atoms <= 0:
+            return None, False, "atoms_nonpositive_num_atoms"
+        idx += 2
+
+        _skip_blank()
+        if idx >= n:
+            return None, False, "atoms_missing_box_bounds"
+        bb_toks = lines[idx].split()
+        if len(bb_toks) < 6 or bb_toks[:3] != ["ITEM:", "BOX", "BOUNDS"]:
+            return None, False, "atoms_missing_box_bounds"
+        bb_rest = bb_toks[3:]
+        if len(bb_rest) == 6 and bb_rest[:3] == ["xy", "xz", "yz"]:
+            bb_cols = 3
+            bc_toks = bb_rest[3:]
+        elif len(bb_rest) == 3:
+            bb_cols = 2
+            bc_toks = bb_rest
+        else:
+            return None, False, "atoms_invalid_box_bounds_header"
+        if not all(bc in s6b._LAMMPS_BOX_BC_CODES for bc in bc_toks):
+            return None, False, "atoms_invalid_box_bc_codes"
+        if idx + 3 >= n:
+            return None, False, "atoms_truncated_box_bounds"
+        for b_off in (1, 2, 3):
+            b_parts = lines[idx + b_off].split()
+            if len(b_parts) != bb_cols:
+                return None, False, "atoms_malformed_box_bounds_row"
+            try:
+                b_vals = [float(x) for x in b_parts]
+            except ValueError:
+                return None, False, "atoms_non_numeric_box_bounds"
+            if not all(math.isfinite(v) for v in b_vals) or b_vals[0] >= b_vals[1]:
+                return None, False, "atoms_invalid_box_bounds_range"
+        idx += 4
+
+        _skip_blank()
+        if idx >= n:
+            return None, False, "atoms_missing_atoms_header"
+        hdr_toks = lines[idx].split()
+        if len(hdr_toks) < 7 or hdr_toks[0] != "ITEM:" or hdr_toks[1] != "ATOMS":
+            return None, False, "atoms_invalid_atoms_header"
+        cols = hdr_toks[2:]
+        if len(set(cols)) != len(cols) or not all(c in cols for c in ("id", "type", "x", "y", "z")):
+            return None, False, "atoms_missing_required_columns"
+        i_id = cols.index("id")
+        i_tp = cols.index("type")
+        i_x, i_y, i_z = cols.index("x"), cols.index("y"), cols.index("z")
+        idx += 1
+
+        if idx + n_atoms > n:
+            return None, False, "atoms_truncated_rows"
+        frame_map: dict[int, tuple[int, float]] = {}
+        for _ in range(n_atoms):
+            parts = lines[idx].split()
+            idx += 1
+            if len(parts) != len(cols):
+                return None, False, "atoms_malformed_row_cols"
+            try:
+                aid = _parse_strict_int_tok(parts[i_id])
+                tp = _parse_strict_int_tok(parts[i_tp])
+                xv, yv, zv = float(parts[i_x]), float(parts[i_y]), float(parts[i_z])
+            except ValueError:
+                return None, False, "atoms_non_numeric_row"
+            if not (math.isfinite(xv) and math.isfinite(yv) and math.isfinite(zv)):
+                return None, False, "atoms_nonfinite_coord"
+            if aid in frame_map:
+                return None, False, f"atoms_duplicate_id:{aid}"
+            frame_map[aid] = (tp, zv)
+        frames.append((step, frame_map))
+
+    if len(frames) != 2:
+        return None, False, f"atoms_expected_2_frames_got_{len(frames)}"
+    step0, a0 = frames[0]
+    step1, a1 = frames[1]
+    if set(a0.keys()) != set(a1.keys()):
+        return None, False, f"atoms_endpoint_id_set_mismatch:n0={len(a0)}_n1={len(a1)}"
+    for aid, (tp0, _) in a0.items():
+        if a1[aid][0] != tp0:
+            return None, False, f"atoms_type_changed_between_endpoints:{aid}"
+
+    n_tot = len(a0)
+    n_cnf = sum(1 for tp, _ in a0.values() if tp == 1)
+    n_cb = sum(1 for tp, _ in a0.values() if tp == 2)
+    n_ag = sum(1 for tp, _ in a0.values() if tp == 3)
+    n_agc = n_cb + n_ag
+    if (
+        n_tot != int(expected_atom_counts["n_total"])
+        or n_cnf != int(expected_atom_counts["n_cnf"])
+        or n_cb != int(expected_atom_counts["n_cb"])
+        or n_ag != int(expected_atom_counts["n_ag"])
+        or n_agc != int(expected_atom_counts["n_agc"])
+    ):
+        return (
+            None,
+            False,
+            f"atoms_bed_population_mismatch:got=(tot={n_tot},cnf={n_cnf},cb={n_cb},ag={n_ag})_exp={expected_atom_counts}",
+        )
+    return {"step0": step0, "step1": step1, "a0": a0, "a1": a1}, True, "ok"
+
+
+def parse_pull_trace_strict(
+    trace_path: Path,
+    max_cap_steps: int | None = None,
+) -> tuple[list[dict[str, float]] | None, dict[str, int] | None, bool, str]:
+    """Strictly parse pull_trace.txt (W23-02): reject conflicting/non-chunk duplicates & verify step cadence."""
     if not trace_path.is_file():
-        return None, False, "missing_pull_trace"
+        return None, None, False, "missing_pull_trace"
     rows: list[dict[str, float]] = []
     seen_by_step: dict[int, dict[str, float]] = {}
+    step_counts: dict[int, int] = {}
     prev_st: int | None = None
     header: list[str] | None = None
     required_cols = ("step", "time_us", "disp_band_um", "disp_grip_um", "F_top_nN", "F_bot_nN", "ke")
+    raw_data_rows = 0
+    raw_exact_dups = 0
+    raw_conflicting_dups = 0
+
     for line_no, raw_ln in enumerate(trace_path.read_text(encoding="utf-8").splitlines(), start=1):
         s = raw_ln.strip()
         if not s or s.startswith("#"):
@@ -657,36 +838,71 @@ def parse_pull_trace_strict(trace_path: Path) -> tuple[list[dict[str, float]] | 
         parts = s.split()
         if header is None:
             header = parts
+            if not header or header[0] != "step" or len(set(header)) != len(header):
+                return None, None, False, "invalid_pull_trace_header"
             for rc in required_cols:
                 if rc not in header:
-                    return None, False, f"missing_header_col:{rc}"
+                    return None, None, False, f"missing_header_col:{rc}"
             continue
+        raw_data_rows += 1
         if len(parts) != len(header):
-            return None, False, f"malformed_row_cols:line_{line_no}"
+            return None, None, False, f"malformed_row_cols:line_{line_no}"
         try:
-            st_f = float(parts[0])
-            if not math.isfinite(st_f) or not st_f.is_integer():
-                return None, False, f"non_integer_step:line_{line_no}"
-            st = int(st_f)
+            st = _parse_strict_int_tok(parts[0])
             rec: dict[str, float] = {"step": float(st)}
             for col, tok in zip(header[1:], parts[1:]):
                 fv = float(tok)
                 if not math.isfinite(fv):
-                    return None, False, f"nonfinite_value:{col}:line_{line_no}"
+                    return None, None, False, f"nonfinite_value:{col}:line_{line_no}"
                 rec[col] = fv
         except ValueError:
-            return None, False, f"non_numeric_row:line_{line_no}"
+            return None, None, False, f"non_numeric_row:line_{line_no}"
         if prev_st is not None and st < prev_st:
-            return None, False, f"step_regression:line_{line_no}"
+            return None, None, False, f"step_regression:line_{line_no}"
         if st in seen_by_step:
-            # Chunk-boundary duplicate step is permitted iff values are finite (matches s5.parse_trace_dedup first-seen)
+            prev_rec = seen_by_step[st]
+            # W23-02: duplicate rows permitted ONLY once at chunk boundaries AND ONLY when EVERY physical column agrees!
+            if st % PEEL_CHUNK_STEPS != 0:
+                raw_conflicting_dups += 1
+                return None, None, False, f"non_chunk_boundary_duplicate_step:{st}:line_{line_no}"
+            if step_counts.get(st, 0) >= 2:
+                raw_conflicting_dups += 1
+                return None, None, False, f"excessive_duplicate_step:{st}:line_{line_no}"
+            for col in header[1:]:
+                v0, v1 = prev_rec[col], rec[col]
+                if abs(v0 - v1) > 1e-12 * max(1.0, abs(v0), abs(v1)):
+                    raw_conflicting_dups += 1
+                    return None, None, False, f"conflicting_duplicate_step:{st}:{col}:line_{line_no}"
+            step_counts[st] = step_counts.get(st, 1) + 1
+            raw_exact_dups += 1
             continue
         seen_by_step[st] = rec
+        step_counts[st] = 1
         prev_st = st
         rows.append(rec)
+
     if len(rows) < 5:
-        return None, False, "too_few_pull_trace_rows"
-    return rows, True, "ok"
+        return None, None, False, "too_few_pull_trace_rows"
+    if int(rows[0]["step"]) != 0:
+        return None, None, False, f"pull_trace_first_step_nonzero:{int(rows[0]['step'])}"
+    for k, r in enumerate(rows):
+        if int(r["step"]) != k * PEEL_PRINT_EVERY:
+            return None, None, False, f"pull_trace_step_cadence_mismatch:idx_{k}_step_{int(r['step'])}"
+    last_step = int(rows[-1]["step"])
+    if last_step <= 0 or last_step % PEEL_CHUNK_STEPS != 0:
+        return None, None, False, f"pull_trace_end_step_not_chunk_boundary:{last_step}"
+    if max_cap_steps is not None and last_step > max_cap_steps:
+        return None, None, False, f"pull_trace_end_step_exceeds_cap:{last_step}>{max_cap_steps}"
+
+    trace_stats = {
+        "raw_trace_rows": raw_data_rows,
+        "raw_trace_exact_dup_steps": raw_exact_dups,
+        "raw_trace_conflicting_dup_steps": raw_conflicting_dups,
+        "dedup_trace_rows": len(rows),
+        "first_step": int(rows[0]["step"]),
+        "last_step": last_step,
+    }
+    return rows, trace_stats, True, "ok"
 
 
 def recompute_peel_metrics_from_raw(
@@ -697,8 +913,10 @@ def recompute_peel_metrics_from_raw(
     pairs_end_path: Path,
     A_app_um2: float,
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    expected_atom_counts: dict[str, int],
+    max_cap_steps: int | None = None,
 ) -> tuple[dict[str, Any] | None, bool, str]:
-    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files."""
+    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files (W23-01/02/03)."""
     _ensure_standard_radii()
     curve_qc = s7b.audit_peel_curve_csv(peel_curve_path)
     if not curve_qc.get("exists"):
@@ -708,13 +926,13 @@ def recompute_peel_metrics_from_raw(
     if curve_qc["dup_steps"] != 0 or curve_qc["non_monotonic_steps"] != 0 or curve_qc["nonfinite_count"] != 0:
         return None, False, f"peel_curve_qc_fail:{curve_qc}"
 
-    trace, ok_tr, rsn_tr = parse_pull_trace_strict(pull_trace_path)
-    if not ok_tr or trace is None:
+    trace, trace_stats, ok_tr, rsn_tr = parse_pull_trace_strict(pull_trace_path, max_cap_steps=max_cap_steps)
+    if not ok_tr or trace is None or trace_stats is None:
         return None, False, rsn_tr
     if len(trace) != curve_qc["n_rows"]:
         return None, False, f"row_count_mismatch_trace_vs_csv:{len(trace)}!={curve_qc['n_rows']}"
 
-    # Verify CSV step / sigma_MPa / disp_grip_um / disp_band_um match pull_trace row-by-row!
+    # Verify CSV step / sigma_MPa / Fn_N / disp_grip_um / disp_band_um match pull_trace row-by-row!
     with peel_curve_path.open("r", encoding="utf-8", newline="") as f:
         rdr = list(csv.DictReader(f))
     if len(rdr) != len(trace):
@@ -735,13 +953,15 @@ def recompute_peel_metrics_from_raw(
         if abs(float(r_csv["disp_band_um"]) - db_tr) > 2e-6:
             return None, False, "csv_trace_disp_band_mismatch"
 
-    sigmas = [float(r["F_top_nN"]) / (A_app_um2 * 1000.0) for r in trace]
+    forces_top = [float(r["F_top_nN"]) for r in trace]
+    sigmas = [ft / (A_app_um2 * 1000.0) for ft in forces_top]
     sigmas_bot = [float(r["F_bot_nN"]) / (A_app_um2 * 1000.0) for r in trace]
     dbands = [0.0 if abs(float(r["disp_band_um"])) < 1e-12 else float(r["disp_band_um"]) for r in trace]
     dgrips = [0.0 if abs(float(r["disp_grip_um"])) < 1e-12 else float(r["disp_grip_um"]) for r in trace]
 
-    idx_max = max(range(len(sigmas)), key=lambda k: sigmas[k])
-    sigma_max = sigmas[idx_max]
+    idx_max = max(range(len(forces_top)), key=lambda k: forces_top[k])
+    F_top_max_nN_exact = forces_top[idx_max]
+    sigma_max = F_top_max_nN_exact / (A_app_um2 * 1000.0)
     lo_p, hi_p = max(0, idx_max - 2), min(len(sigmas), idx_max + 3)
     ft_pk = sum(sigmas[lo_p:hi_p]) / (hi_p - lo_p)
     fb_pk = sum(sigmas_bot[lo_p:hi_p]) / (hi_p - lo_p)
@@ -763,27 +983,37 @@ def recompute_peel_metrics_from_raw(
     truncated = bool(sigma_max <= 0.0 or abs(end_sigma) >= 0.01 * sigma_max)
     closing_stress_pct = round(100.0 * abs(end_sigma) / sigma_max, 5) if sigma_max > 0.0 else None
 
-    # Recompute break_location, frac_agc_moved_up, frac_cnf_stayed_bot, and interfacial_contact_loss_frac
-    if not atoms_endpoints_path.is_file():
-        return None, False, "missing_atoms_key_endpoints"
+    # W23-01: strict 2-frame endpoint atoms & step alignment with pull_trace and pairs dumps
+    ep_atoms, ok_ep, rsn_ep = parse_atoms_key_endpoints_strict(atoms_endpoints_path, expected_atom_counts)
+    if not ok_ep or ep_atoms is None:
+        return None, False, f"atoms_endpoints_invalid:{rsn_ep}"
+    if ep_atoms["step0"] != trace_stats["first_step"]:
+        return None, False, f"atoms_step0_mismatch:{ep_atoms['step0']}!={trace_stats['first_step']}"
+    if ep_atoms["step1"] != trace_stats["last_step"]:
+        return None, False, f"atoms_step1_mismatch:{ep_atoms['step1']}!={trace_stats['last_step']}"
+
     if not pairs_step0_path.is_file() or not pairs_end_path.is_file():
         return None, False, "missing_pairs_step0_or_end"
     try:
-        a0, a1 = s1.parse_last_and_first_atoms(atoms_endpoints_path)
         snaps0, _ = s2.parse_pairs_dump_custom(pairs_step0_path, A_app_um2, ptbl)
         snaps1, _ = s2.parse_pairs_dump_custom(pairs_end_path, A_app_um2, ptbl)
     except Exception as exc:
         return None, False, f"endpoint_dump_parse_error:{exc}"
-    if not a0 or not a1 or not snaps0 or not snaps1:
-        return None, False, "empty_endpoint_dumps"
-    st0 = snaps0[sorted(snaps0.keys())[0]]
-    st1 = snaps1[sorted(snaps1.keys())[-1]]
+    if len(snaps0) != 1 or len(snaps1) != 1:
+        return None, False, f"pairs_endpoint_expected_single_frame:n0={len(snaps0)}_n1={len(snaps1)}"
+    p0_step = next(iter(snaps0.keys()))
+    p1_step = next(iter(snaps1.keys()))
+    if p0_step != trace_stats["first_step"]:
+        return None, False, f"pairs_step0_timestep_mismatch:{p0_step}!={trace_stats['first_step']}"
+    if p1_step != trace_stats["last_step"]:
+        return None, False, f"pairs_end_timestep_mismatch:{p1_step}!={trace_stats['last_step']}"
+    st0 = snaps0[p0_step]
+    st1 = snaps1[p1_step]
 
+    a0, a1 = ep_atoms["a0"], ep_atoms["a1"]
     thresh = 0.5 * max(end_dg, 0.05)
     n_agc_tot = n_agc_up = n_cnf_tot = n_cnf_dn = 0
     for aid, (tp, z0) in a0.items():
-        if aid not in a1:
-            continue
         dz = a1[aid][1] - z0
         if tp in (2, 3):
             n_agc_tot += 1
@@ -793,13 +1023,10 @@ def recompute_peel_metrics_from_raw(
             n_cnf_tot += 1
             if dz <= thresh:
                 n_cnf_dn += 1
-    if n_agc_tot == 0 or n_cnf_tot == 0:
-        return None, False, "missing_agc_or_cnf_atoms_in_endpoints"
     frac_agc_up = n_agc_up / n_agc_tot
     frac_cnf_dn = n_cnf_dn / n_cnf_tot
     n_inter_start = int(st0["n_inter"])
     n_inter_end = int(st1["n_inter"])
-    # Cross-check CSV first/last contact count rows directly against archived step0/end pair dumps
     if int(round(float(rdr[0]["n_contacts_interlayer"]))) != n_inter_start:
         return None, False, "csv_first_n_inter_mismatch_pairs_step0"
     if int(round(float(rdr[-1]["n_contacts_interlayer"]))) != n_inter_end:
@@ -817,7 +1044,14 @@ def recompute_peel_metrics_from_raw(
     return (
         {
             "trace_rows_dedup": len(trace),
+            "raw_trace_rows": trace_stats["raw_trace_rows"],
+            "raw_trace_exact_dup_steps": trace_stats["raw_trace_exact_dup_steps"],
+            "raw_trace_conflicting_dup_steps": trace_stats["raw_trace_conflicting_dup_steps"],
+            "csv_dup_steps": curve_qc["dup_steps"],
             "curve_qc": curve_qc,
+            "A_app_um2_exact": float(A_app_um2),
+            "F_top_max_nN_exact": float(F_top_max_nN_exact),
+            "sigma_max_MPa_exact": float(sigma_max),
             "sigma_max_MPa": round(sigma_max, 5),
             "end_sigma_MPa": round(end_sigma, 5),
             "closing_stress_pct": closing_stress_pct,
@@ -834,6 +1068,152 @@ def recompute_peel_metrics_from_raw(
             "n_contacts_interlayer_end": n_inter_end,
             "interfacial_contact_loss_frac": round(inter_lost_frac, 6),
             "break_location": break_loc,
+            "endpoint_atoms_step0": ep_atoms["step0"],
+            "endpoint_atoms_step1": ep_atoms["step1"],
+            "endpoint_atoms_count": len(a0),
+        },
+        True,
+        "ok",
+    )
+
+
+def verify_8b1_shear_trace_strict(
+    trace_path: Path,
+    spec: dict[str, Any],
+    st_done: dict[str, float] | None,
+) -> tuple[dict[str, Any] | None, bool, str]:
+    """Strictly verify Stage 8 B1 shear_trace step cadence, registered stroke/early-stop, and all 4 STATE_DONE values (W23-04)."""
+    if not trace_path.is_file():
+        return None, False, "missing_shear_trace"
+    mode_tag = str(spec["shear_mode"])
+    v_pull = float(spec["velocity_mps"])
+    max_disp = float(spec["max_disp_um"])
+    branch = str(spec["pressure_branch"])
+
+    raw_lines = trace_path.read_text(encoding="utf-8").splitlines()
+    if len(raw_lines) < 6:
+        return None, False, "shear_trace_too_short"
+    hdr_str = raw_lines[0].strip()
+    if hdr_str.startswith("#"):
+        hdr_str = hdr_str.lstrip("#").strip()
+    expected_hdr = ["step", "time_us", "ux_um", "uz_um", "Fx_top_nN", "Fz_top_nN", "Fx_bot_nN", "Fz_bot_nN", "ke"]
+    if hdr_str.split() != expected_hdr:
+        return None, False, "shear_invalid_header"
+    if mode_tag == "mix45":
+        vx_expected = v_pull * math.sqrt(0.5)
+    elif mode_tag == "mode2_freez":
+        vx_expected = v_pull
+    else:
+        return None, False, f"b1_unsupported_mode:{mode_tag}"
+
+    first_row: tuple[int, float, float, float, float, float] | None = None
+    last_row: tuple[int, float, float, float, float, float] | None = None
+    chunk_rows: dict[int, tuple[float, float, float, float]] = {}
+    n_data = 0
+    for line_no, ln in enumerate(raw_lines[1:], start=2):
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        p = s.split()
+        if len(p) != 9:
+            return None, False, f"shear_malformed_cols:line_{line_no}"
+        try:
+            st = _parse_strict_int_tok(p[0])
+            t_us, ux, uz = float(p[1]), float(p[2]), float(p[3])
+            fx_t, fz_t = float(p[4]), float(p[5])
+            fx_b, fz_b, ke = float(p[6]), float(p[7]), float(p[8])
+        except ValueError:
+            return None, False, f"shear_non_numeric:line_{line_no}"
+        if not all(math.isfinite(v) for v in (t_us, ux, uz, fx_t, fz_t, fx_b, fz_b, ke)):
+            return None, False, f"shear_nonfinite:line_{line_no}"
+        expected_st = n_data * SHEAR_PRINT_EVERY
+        if st != expected_st:
+            return None, False, f"shear_step_cadence_mismatch:row_{n_data}_got_{st}_exp_{expected_st}"
+        if abs(t_us - st * SHEAR_DT_US) > 1e-4:
+            return None, False, f"shear_time_mismatch:step_{st}"
+        if abs(ux - vx_expected * st * SHEAR_DT_US) > 2e-4:
+            return None, False, f"shear_ux_kinematic_mismatch:step_{st}"
+        row_t = (st, t_us, ux, uz, fx_t, fz_t)
+        if first_row is None:
+            first_row = row_t
+        last_row = row_t
+        if st > 0 and st % SHEAR_CHUNK_STEPS == 0:
+            chunk_rows[st] = (ux, uz, fx_t, fz_t)
+        n_data += 1
+
+    if first_row is None or last_row is None or n_data < 5:
+        return None, False, "shear_too_few_rows"
+
+    last_st, _, last_ux, last_uz, last_fx, last_fz = last_row
+
+    if mode_tag == "mode2_freez":
+        expected_total_steps = int(math.ceil(max_disp / (v_pull * SHEAR_DT_US)))
+        if last_st != expected_total_steps:
+            return None, False, f"b1_incomplete_stroke_steps:got_{last_st}_exp_{expected_total_steps}"
+        if abs(last_ux - max_disp) > 1e-4:
+            return None, False, f"b1_incomplete_stroke_ux:got_{last_ux:.6f}_exp_{max_disp:.6f}"
+        completion_mode = "FULL_STROKE_COMPLETE"
+    elif mode_tag == "mix45":
+        vx = vx_expected
+        max_chunks = int(math.ceil(max_disp / (v_pull * SHEAR_CHUNK_STEPS * SHEAR_DT_US)))
+        cap_steps = max_chunks * SHEAR_CHUNK_STEPS
+        if last_st <= 0 or last_st % SHEAR_CHUNK_STEPS != 0 or last_st > cap_steps:
+            return None, False, f"b1_mix45_invalid_end_step:{last_st}_cap_{cap_steps}"
+        exp_ux_end = vx * last_st * SHEAR_DT_US
+        if abs(last_ux - exp_ux_end) > 2e-4:
+            return None, False, f"b1_mix45_ux_kinematic_mismatch:got_{last_ux:.6f}_exp_{exp_ux_end:.6f}"
+        if abs(last_uz - exp_ux_end) > 2e-3:
+            return None, False, f"b1_mix45_uz_kinematic_mismatch:got_{last_uz:.6f}_exp_{exp_ux_end:.6f}"
+        # Simulate exact LAMMPS mix45 early-stop state machine across all chunk boundaries
+        f_stop = 10.0 if branch == "mold" else 5.0
+        peak_thr = 150.0 if branch == "mold" else 40.0
+        peak_seen = 0
+        zero_streak = 0
+        triggered_step: int | None = None
+        for cst in range(SHEAR_CHUNK_STEPS, last_st + 1, SHEAR_CHUNK_STEPS):
+            ux_c, uz_c, fx_c, fz_c = chunk_rows[cst]
+            ftot = math.hypot(fx_c, fz_c)
+            utot = math.hypot(ux_c, uz_c)
+            if ftot > peak_thr:
+                peak_seen = 1
+            if peak_seen == 1 and utot >= 0.25 and ftot < f_stop:
+                zero_streak += 1
+            else:
+                zero_streak = 0
+            if zero_streak >= 2:
+                triggered_step = cst
+                break
+        if last_st == cap_steps:
+            if triggered_step is not None and triggered_step < cap_steps:
+                return None, False, f"b1_mix45_continued_past_early_stop:{triggered_step}<{cap_steps}"
+            completion_mode = "REACHED_MAX_DISP_CAP"
+        else:
+            if triggered_step != last_st:
+                return None, False, f"b1_mix45_premature_stop_without_predicate:last={last_st}_trig={triggered_step}"
+            completion_mode = "EARLY_STOP_PREDICATE_MET"
+    else:
+        return None, False, f"b1_unsupported_mode:{mode_tag}"
+
+    # W23-04: ALL 4 STATE_DONE markers (ux, uz, Fx, Fz) MUST match the exact final trace row!
+    if st_done is not None:
+        if abs(last_ux - st_done["ux"]) > 2e-4:
+            return None, False, f"b1_state_done_ux_mismatch:trace={last_ux}_done={st_done['ux']}"
+        if abs(last_uz - st_done["uz"]) > 2e-4:
+            return None, False, f"b1_state_done_uz_mismatch:trace={last_uz}_done={st_done['uz']}"
+        if abs(last_fx - st_done["Fx"]) > max(1e-2, 1e-4 * abs(last_fx)):
+            return None, False, f"b1_state_done_Fx_mismatch:trace={last_fx}_done={st_done['Fx']}"
+        if abs(last_fz - st_done["Fz"]) > max(1e-2, 1e-4 * abs(last_fz)):
+            return None, False, f"b1_state_done_Fz_mismatch:trace={last_fz}_done={st_done['Fz']}"
+
+    return (
+        {
+            "completion_mode": completion_mode,
+            "last_step": last_st,
+            "n_rows": n_data,
+            "last_ux_um": last_ux,
+            "last_uz_um": last_uz,
+            "last_Fx_top_nN": last_fx,
+            "last_Fz_top_nN": last_fz,
         },
         True,
         "ok",
@@ -841,10 +1221,34 @@ def recompute_peel_metrics_from_raw(
 
 
 # ---------------------------------------------------------------------------
-# LAMMPS Binary Qualification (0 production steps)
+# LAMMPS Binary Qualification (0 production steps, W23-09)
 # ---------------------------------------------------------------------------
+def _parse_qual_bonds_marker_strict(stdout_text: str) -> tuple[int | None, bool, str]:
+    """Strictly parse STATE_QUAL_BONDS nb=<exact_nonneg_int> (W23-09; rejects nb=10 vs 1, duplicates, garbage)."""
+    found: int | None = None
+    for raw_ln in stdout_text.splitlines():
+        s = raw_ln.strip()
+        if not s:
+            continue
+        parts = s.split()
+        if parts[0] != "STATE_QUAL_BONDS":
+            continue
+        nb_toks = [tok[3:] for tok in parts[1:] if tok.startswith("nb=")]
+        if len(nb_toks) != 1:
+            return None, False, "invalid_qual_marker_token_count"
+        val, ok, rsn = s6b._parse_strict_nonneg_int_value(nb_toks[0])
+        if not ok or val is None:
+            return None, False, f"invalid_qual_marker_val:{rsn}"
+        if found is not None and found != val:
+            return None, False, "conflicting_qual_marker"
+        found = val
+    if found is None:
+        return None, False, "missing_STATE_QUAL_BONDS"
+    return found, True, "ok"
+
+
 def qualify_lammps_binary(lmp_bin: str) -> dict[str, Any]:
-    """Qualify lmp_serial binary on the target host with a 0-step 2-atom feature check."""
+    """Qualify lmp_serial binary with a 0-step 5-atom check (non-degenerate 3-atom rigid/nve + bpm/rotational, W23-09)."""
     resolved = shutil.which(lmp_bin) or lmp_bin
     bin_path = Path(resolved)
     if not bin_path.is_file():
@@ -856,9 +1260,9 @@ def qualify_lammps_binary(lmp_bin: str) -> dict[str, Any]:
     first_lines = [ln.strip() for ln in help_text.splitlines() if ln.strip()]
     version_line = next((ln for ln in first_lines if "LAMMPS" in ln), first_lines[0] if first_lines else "UNKNOWN")
 
-    data_txt = """LAMMPS qualification 2-atom bpm/sphere data
+    data_txt = """LAMMPS qualification 5-atom bpm/sphere + 3-atom non-degenerate rigid data
 
-2 atoms
+5 atoms
 1 bonds
 1 atom types
 1 bond types
@@ -871,6 +1275,9 @@ Atoms # bpm/sphere
 
 1 1 1 0.25 1.60 0.50 0.50 0.50
 2 1 1 0.25 1.60 0.75 0.50 0.50
+3 2 1 0.25 1.60 0.50 0.50 1.50
+4 2 1 0.25 1.60 0.80 0.50 1.50
+5 2 1 0.25 1.60 0.65 0.76 1.50
 
 Bonds
 
@@ -896,12 +1303,14 @@ bond_coeff 1 1.9635e7 2.6432e6 2.0650e4 2.6845e4 1.23e5 6.0e4 3.8e3 3.8e3 180.0 
 neighbor 0.15 bin
 neigh_modify delay 0 every 1 check yes
 
-group g_top id 2
 group g_bot id 1
+group g_free id 2
+group g_top id 3 4 5
 
 fix wbot all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane 0.0 NULL contacts
-fix f_rig g_top rigid/nve single force 1 off off on torque 1 off off off
 fix f_bot g_bot move linear 0.0 0.0 0.0
+fix f_free g_free nve/bpm/sphere
+fix f_rig g_top rigid/nve single force 1 off off on torque 1 off off off
 
 compute bprop all property/local btype batom1 batom2
 dump db_q all local 1 bonds_qual.dump index c_bprop[1] c_bprop[2] c_bprop[3]
@@ -930,21 +1339,27 @@ print "STATE_QUAL_BONDS nb=${nb_q}"
         bonds, ok, rsn = s6b.try_parse_bond_dump(tdir / "bonds_qual.dump")
         if not ok or bonds is None or len(bonds) != 1:
             raise RuntimeError(f"LAMMPS qualification bond dump failed: ok={ok} rsn={rsn} bonds={bonds}")
-        if "STATE_QUAL_BONDS nb=1" not in proc.stdout:
-            raise RuntimeError(f"LAMMPS qualification marker missing in stdout:\n{proc.stdout[-800:]}")
+        nb_marker, ok_m, rsn_m = _parse_qual_bonds_marker_strict(proc.stdout)
+        if not ok_m or nb_marker != len(bonds):
+            raise RuntimeError(
+                f"LAMMPS qualification STATE_QUAL_BONDS mismatch: ok={ok_m} rsn={rsn_m} marker={nb_marker} dump={len(bonds)}"
+            )
 
     return {
         "qualified": True,
         "lammps_bin": str(bin_path),
         "lammps_bin_sha256": bin_sha,
         "lammps_version": version_line,
+        "non_degenerate_rigid_atoms": 3,
+        "qual_bond_count": len(bonds),
         "styles_verified": [
             "units_micro",
             "atom_style_bpm_sphere",
             "pair_style_granular_jkr_mindlin",
             "bond_style_bpm_rotational_break_yes",
             "fix_wall_gran_hertz_material",
-            "fix_rigid_nve_freez",
+            "fix_nve_bpm_sphere",
+            "fix_rigid_nve_freez_3atom_nondegenerate",
             "compute_property_local_bprop",
         ],
         "production_steps_run": 0,
@@ -982,6 +1397,9 @@ def verify_arm_bundle(
     spec: dict[str, Any],
     expected_spec_sha256: str,
     expected_nw_sha256: str | None = None,
+    nw_cache_error: str | None = None,
+    expected_lammps_bin_sha256: str | None = None,
+    nw_lammps_bin_sha256: str | None = None,
 ) -> tuple[bool, list[str], dict[str, Any] | None, dict[str, Any]]:
     """Fail-closed full verification of one archived arm directory against raw files on disk."""
     _ensure_standard_radii()
@@ -1000,7 +1418,7 @@ def verify_arm_bundle(
     if not isinstance(receipt, dict):
         return False, ["receipt_not_dict"], None, diag
 
-    # 1) Core identity, immutable spec_sha256, and spec-echoed metadata parity (prevents metadata-only receipt tamper!)
+    # 1) Core identity, immutable spec_sha256, engine SHA, nw_cache binding, and spec-echoed metadata parity
     if receipt.get("pack_version") != PACK_VERSION:
         reasons.append("pack_version_mismatch")
     if receipt.get("case_id") != cid:
@@ -1023,6 +1441,15 @@ def verify_arm_bundle(
         reasons.append("P_oper_MPa_mismatch")
     if not _float_close(receipt.get("velocity_mps"), float(spec["velocity_mps"]), 1e-9):
         reasons.append("velocity_mps_mismatch")
+
+    # W23-06: bind engine binary SHA-256 on resume & reject empty/missing binary identity
+    rec_lmp_sha = receipt.get("lammps_bin_sha256")
+    if not isinstance(rec_lmp_sha, str) or not rec_lmp_sha.strip():
+        reasons.append("missing_lammps_bin_sha256")
+    elif expected_lammps_bin_sha256 is not None and rec_lmp_sha != expected_lammps_bin_sha256:
+        reasons.append("lammps_bin_sha256_mismatch")
+        diag["prior_lammps_bin_sha256"] = rec_lmp_sha
+
     if track_id in (TRACK_7C, TRACK_6C):
         if not _float_close(receipt.get("P_fab_target_MPa"), float(spec["P_form_MPa"]), 1e-9):
             reasons.append("P_fab_target_MPa_mismatch")
@@ -1042,9 +1469,27 @@ def verify_arm_bundle(
             reasons.append("shear_mode_mismatch")
         if not _float_close(receipt.get("max_disp_um"), float(spec["max_disp_um"]), 1e-9):
             reasons.append("max_disp_um_mismatch")
-    if expected_nw_sha256 is not None and track_id in (TRACK_7C, TRACK_8B1):
-        if receipt.get("nw_settled_sha256") != expected_nw_sha256:
+
+    # W23-05: mandatory settled nonwoven cache binding for TRACK_7C & TRACK_8B1 (never skipped if missing!)
+    if track_id in (TRACK_7C, TRACK_8B1):
+        if nw_cache_error is not None:
+            reasons.append(f"nw_cache_invalid:{nw_cache_error}")
+        elif expected_nw_sha256 is None:
+            reasons.append(f"missing_nw_cache:s{int(spec['seed'])}")
+        elif receipt.get("nw_settled_sha256") != expected_nw_sha256:
             reasons.append("nw_settled_sha256_mismatch")
+        if int(spec["seed"]) == 101 and receipt.get("nw_settled_sha256") != CANONICAL_NW_S101_SHA256:
+            reasons.append("s101_nw_settled_sha256_not_canonical")
+        if int(spec["seed"]) != 101 and receipt.get("nw_settled_sha256") == CANONICAL_NW_S101_SHA256:
+            reasons.append("non_s101_nw_settled_sha256_collides_with_s101")
+        if (
+            int(spec["seed"]) != 101
+            and nw_lammps_bin_sha256
+            and isinstance(rec_lmp_sha, str)
+            and rec_lmp_sha != nw_lammps_bin_sha256
+        ):
+            reasons.append("nw_cache_vs_arm_lammps_bin_mismatch")
+
     for sk, sv in SCOPE_LABELS.items():
         if receipt.get(sk) != sv:
             reasons.append(f"scope_label_mismatch:{sk}")
@@ -1113,7 +1558,6 @@ def verify_arm_bundle(
     A_app_um2 = 4.0
 
     if track_id in (TRACK_7C, TRACK_6C):
-        # Markers: STATE_FORM, STATE_ZERO, STATE_GRIP (+ STATE_OPER for 6C)
         st_form, ok_f, rsn_f = parse_state_kv_strict(marker_text, "STATE_FORM", ("Ptop", "Pbot"))
         if not ok_f or st_form is None:
             reasons.append(f"state_form_invalid:{rsn_f}")
@@ -1160,7 +1604,8 @@ def verify_arm_bundle(
                     if not _float_close(receipt.get(gk), grip_info.get(gk), 1e-5):
                         reasons.append(f"grip_field_mismatch:{gk}")
 
-        # Raw peel curve + pull_trace + endpoints recomputation
+        max_chunks = int(math.ceil(float(spec["max_disp_um"]) / (float(spec["velocity_mps"]) * PEEL_CHUNK_STEPS * PEEL_DT_US)))
+        max_cap_steps = max_chunks * PEEL_CHUNK_STEPS
         recomp, ok_r, rsn_r = recompute_peel_metrics_from_raw(
             arm_dir / f"pull_trace_{cid}.txt",
             arm_dir / f"peel_curve_{cid}.csv",
@@ -1169,22 +1614,35 @@ def verify_arm_bundle(
             arm_dir / f"contacts_raw/pairs_end_{cid}.dump",
             A_app_um2,
             ptbl,
+            expected_atom_counts=spec["expected_atom_counts"],
+            max_cap_steps=max_cap_steps,
         )
         if not ok_r or recomp is None:
             reasons.append(f"raw_peel_recomp_fail:{rsn_r}")
         else:
             diag["recomputed_peel"] = recomp
-            if receipt.get("trace_rows_dedup") != recomp["trace_rows_dedup"]:
-                reasons.append("trace_rows_dedup_mismatch")
+            for ik in (
+                "trace_rows_dedup",
+                "raw_trace_rows",
+                "raw_trace_exact_dup_steps",
+                "raw_trace_conflicting_dup_steps",
+                "csv_dup_steps",
+                "n_contacts_interlayer_start",
+                "n_contacts_interlayer_end",
+                "endpoint_atoms_step0",
+                "endpoint_atoms_step1",
+                "endpoint_atoms_count",
+            ):
+                if receipt.get(ik) != recomp[ik]:
+                    reasons.append(f"{ik}_mismatch")
             if receipt.get("truncated") is not recomp["truncated"]:
                 reasons.append("truncated_flag_mismatch")
             if receipt.get("break_location") != recomp["break_location"]:
                 reasons.append("break_location_mismatch")
-            if receipt.get("n_contacts_interlayer_start") != recomp["n_contacts_interlayer_start"]:
-                reasons.append("n_contacts_interlayer_start_mismatch")
-            if receipt.get("n_contacts_interlayer_end") != recomp["n_contacts_interlayer_end"]:
-                reasons.append("n_contacts_interlayer_end_mismatch")
             for fk, tol in (
+                ("A_app_um2_exact", 1e-12),
+                ("F_top_max_nN_exact", max(1e-9, 1e-12 * abs(recomp["F_top_max_nN_exact"]))),
+                ("sigma_max_MPa_exact", max(1e-12, 1e-12 * abs(recomp["sigma_max_MPa_exact"]))),
                 ("sigma_max_MPa", 2e-5),
                 ("end_sigma_MPa", 2e-5),
                 ("closing_stress_pct", 2e-4),
@@ -1286,6 +1744,16 @@ def verify_arm_bundle(
         if ok_bz and st_b1_zero is not None:
             if not _float_close(receipt.get("Pbot_after_unload_MPa"), round(st_b1_zero["Pbot"], 6), 1e-4):
                 reasons.append("b1_Pbot_after_unload_MPa_mismatch")
+        if ok_bd and st_b1_done is not None:
+            for dk, rv_k in (
+                ("ux", "state_done_ux_um"),
+                ("uz", "state_done_uz_um"),
+                ("Fx", "state_done_Fx_nN"),
+                ("Fz", "state_done_Fz_nN"),
+            ):
+                if not _float_close(receipt.get(rv_k), st_b1_done[dk], max(1e-4, 1e-5 * abs(st_b1_done[dk]))):
+                    reasons.append(f"b1_{rv_k}_mismatch")
+
         grip_info, ok_g, rsn_g = parse_state_grip_strict(marker_text, require_p95=True)
         if not ok_g or grip_info is None:
             reasons.append(f"state_grip_invalid:{rsn_g}")
@@ -1301,6 +1769,15 @@ def verify_arm_bundle(
 
         trace_p = arm_dir / f"shear_trace_{cid}.txt"
         if trace_p.is_file():
+            # W23-04: strict cadence, registered stroke/early-stop, and all 4 STATE_DONE values
+            s_chk, ok_sc, rsn_sc = verify_8b1_shear_trace_strict(trace_p, spec, st_b1_done if ok_bd else None)
+            if not ok_sc or s_chk is None:
+                reasons.append(f"b1_stroke_or_endpoint_fail:{rsn_sc}")
+            else:
+                if receipt.get("b1_completion_mode") != s_chk["completion_mode"]:
+                    reasons.append("b1_completion_mode_mismatch")
+                if receipt.get("b1_last_step") != s_chk["last_step"]:
+                    reasons.append("b1_last_step_mismatch")
             try:
                 live_m = s8.parse_shear_trace(trace_p, A_app_um2, spec["shear_mode"])
             except Exception as exc:
@@ -1313,11 +1790,6 @@ def verify_arm_bundle(
                     reasons.append("shear_has_nonfinite")
                 if live_m.get("has_malformed") is not False:
                     reasons.append("shear_has_malformed")
-                if ok_bd and st_b1_done is not None:
-                    if not _float_close(live_m.get("ux_end_um"), st_b1_done["ux"], 2e-3):
-                        reasons.append("b1_state_done_ux_mismatch_trace")
-                    if not _float_close(live_m.get("uz_end_um"), st_b1_done["uz"], 2e-3):
-                        reasons.append("b1_state_done_uz_mismatch_trace")
                 for mk, mv in live_m.items():
                     rv = receipt.get(mk)
                     if isinstance(mv, float):
@@ -1447,6 +1919,23 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
             }
             continue
 
+        # W23-06: verify homogeneous engine binary across all 4 arms of this seed ladder
+        ladder_bins = sorted({str(verified_by_id[a["case_id"]].get("lammps_bin_sha256") or "") for a in ladder})
+        if len(ladder_bins) != 1 or not ladder_bins[0]:
+            per_seed[f"s{sd}"] = {
+                "seed": sd,
+                "status": "MIXED_LAMMPS_BINARY_IN_LADDER",
+                "distinct_lammps_bin_sha256": ladder_bins,
+                "strict_5mpa_bracket_achieved": False,
+                "bracket_nominal_MPa": None,
+                "bracket_actual_MPa": None,
+                "bracket_width_nominal_MPa": None,
+                "bracket_half_width_nominal_MPa": None,
+                "half_width_semantics": "BRACKETING_INTERVAL_HALF_WIDTH_ONLY_NOT_CI_OR_ESTIMATION_ERROR",
+                "arms": ladder,
+            }
+            continue
+
         # Check strictly increasing actual reached pressures
         p_acts = [a["P_fab_actual_MPa"] for a in ladder]
         if not all(p_acts[i] < p_acts[i + 1] for i in range(len(p_acts) - 1)):
@@ -1485,11 +1974,11 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
                 b_nom = b_act = b_w = b_hw = None
                 strict_5 = False
             elif all(r == 0 for r in ranks):
-                status = "NO_TRANSITION_ABOVE_35MPa"
+                status = "ALL_HIGH_IN_TESTED_RANGE"
                 b_nom = b_act = b_w = b_hw = None
                 strict_5 = False
             elif all(r == 2 for r in ranks):
-                status = "TRANSITION_BELOW_20MPa"
+                status = "ALL_LOW_IN_TESTED_RANGE"
                 b_nom = b_act = b_w = b_hw = None
                 strict_5 = False
             else:
@@ -1522,6 +2011,7 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
         per_seed[f"s{sd}"] = {
             "seed": sd,
             "status": status,
+            "lammps_bin_sha256": ladder_bins[0],
             "strict_5mpa_bracket_achieved": strict_5,
             "bracket_nominal_MPa": b_nom,
             "bracket_actual_MPa": b_act,
@@ -1557,9 +2047,11 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
             "strict_c01_classes": [a["strict_c01_class"] for a in p_arms],
         }
 
+    track_7c_bins = sorted({str(r.get("lammps_bin_sha256") or "") for k, r in verified_by_id.items() if k.startswith("S7C_")})
+    track_7c_engine_homogeneous = len(track_7c_bins) <= 1 and (not track_7c_bins or bool(track_7c_bins[0]))
     envelope = (
         [min(b[0] for b in valid_brackets), max(b[1] for b in valid_brackets)]
-        if len(valid_brackets) == len(SEEDS_7C)
+        if (len(valid_brackets) == len(SEEDS_7C) and track_7c_engine_homogeneous)
         else None
     )
     return {
@@ -1569,12 +2061,14 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
         "grey_zone_f_up_bounds": [GREY_ZONE_LO, GREY_ZONE_HI],
         "n_expected_arms": 12,
         "n_verified_arms": sum(1 for k in verified_by_id if k.startswith("S7C_")),
+        "distinct_lammps_bin_sha256": track_7c_bins,
+        "engine_binary_homogeneous": track_7c_engine_homogeneous,
         "n_seeds_strict_5mpa_bracket_qualified": n_strict_5mpa,
         "three_seed_bracket_envelope_nominal_MPa": envelope,
         "envelope_note": (
-            "Union [min(P_lo), max(P_hi)] across all 3 independently bracketed seeds; never a CI or pooled error."
+            "Union [min(P_lo), max(P_hi)] across all 3 independently bracketed seeds on one homogeneous engine binary; never a CI or pooled error."
             if envelope is not None
-            else "Null because at least one seed lacks a clean bounded bracket inside [20, 35] MPa."
+            else "Null because at least one seed lacks a clean bounded bracket inside [20, 35] MPa or mixed engine binaries were detected."
         ),
         "cross_track_pairing_with_6c_forbidden": True,
         "per_seed": per_seed,
@@ -1582,11 +2076,31 @@ def evaluate_track_7c(verified_by_id: dict[str, dict[str, Any]]) -> dict[str, An
     }
 
 
+def _score_strict_gt_2x_raw(
+    f_mold_nN: float,
+    a_mold_um2: float,
+    f_pouch_nN: float,
+    a_pouch_um2: float,
+) -> tuple[bool, float]:
+    """Score strict F_mold/A_mold > 2 * F_pouch/A_pouch in exact Decimal arithmetic BEFORE display rounding (W23-03)."""
+    d_fm = Decimal(str(f_mold_nN))
+    d_am = Decimal(str(a_mold_um2))
+    d_fp = Decimal(str(f_pouch_nN))
+    d_ap = Decimal(str(a_pouch_um2))
+    if d_am == d_ap:
+        gt_2x = bool(d_fm > Decimal(2) * d_fp)
+        ratio_exact = float(d_fm / d_fp)
+    else:
+        gt_2x = bool(d_fm * d_ap > Decimal(2) * d_fp * d_am)
+        ratio_exact = float((d_fm / d_am) / (d_fp / d_ap))
+    return gt_2x, ratio_exact
+
+
 def evaluate_track_6c(
     verified_by_id: dict[str, dict[str, Any]],
     unverified_diags: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
-    """Evaluate Track 6C s202/s303 (4 named conditions each), same-seed pouch denominator & 5-stage bond audit."""
+    """Evaluate Track 6C s202/s303 (4 named conditions each), raw-precision >2x scoring, engine homogeneity & 5-stage bond audit."""
     per_seed: dict[str, Any] = {}
     cond_to_cid = {
         "pouch_1x": lambda sd: f"S6C_fcr1x_pouch1_s{sd}",
@@ -1598,15 +2112,33 @@ def evaluate_track_6c(
     for sd in SEEDS_6C:
         pouch_cid = cond_to_cid["pouch_1x"](sd)
         pouch_rec = verified_by_id.get(pouch_cid)
+        pouch_f_raw: float | None = None
+        pouch_a_raw: float | None = None
+        pouch_bin_sha: str | None = None
+        if pouch_rec is not None:
+            pouch_a_raw = float(pouch_rec.get("A_app_um2_exact", 4.0))
+            if "F_top_max_nN_exact" in pouch_rec and pouch_rec["F_top_max_nN_exact"] is not None:
+                pouch_f_raw = float(pouch_rec["F_top_max_nN_exact"])
+            elif "sigma_max_MPa_exact" in pouch_rec and pouch_rec["sigma_max_MPa_exact"] is not None:
+                pouch_f_raw = float(pouch_rec["sigma_max_MPa_exact"]) * pouch_a_raw * 1000.0
+            else:
+                pouch_f_raw = float(pouch_rec.get("sigma_max_MPa", 0.0)) * pouch_a_raw * 1000.0
+            pouch_bin_sha = str(pouch_rec.get("lammps_bin_sha256") or "")
+
         pouch_valid_denom = bool(
             pouch_rec is not None
             and pouch_rec.get("truncated") is False
-            and float(pouch_rec.get("sigma_max_MPa", 0.0)) > 0.0
+            and pouch_f_raw is not None
+            and math.isfinite(pouch_f_raw)
+            and pouch_f_raw > 0.0
+            and pouch_a_raw is not None
+            and pouch_a_raw > 0.0
+            and bool(pouch_bin_sha)
         )
-        pouch_sig = float(pouch_rec["sigma_max_MPa"]) if pouch_valid_denom and pouch_rec is not None else None
 
         cond_out: dict[str, Any] = {}
         broken_seq: list[int | None] = []
+        seed_bins: set[str] = set()
         for cond in CONDITIONS_6C:
             cid = cond_to_cid[cond](sd)
             rec = verified_by_id.get(cid)
@@ -1619,7 +2151,8 @@ def evaluate_track_6c(
                     "live_bond_stage_type_audit": u_diag.get("live_bond_stage_type_audit"),
                     "live_vgcf_bond_stats": u_diag.get("live_vgcf_bond_stats"),
                     "sigma_max_MPa": None,
-                    "sigma_ratio_vs_same_seed_pouch": None,
+                    "sigma_ratio_vs_same_seed_pouch_observed": None,
+                    "sigma_ratio_vs_same_seed_pouch_untruncated": None,
                     "strict_gt_2p0x_met": None,
                     "G_dem_J_m2_untruncated": None,
                 }
@@ -1627,15 +2160,33 @@ def evaluate_track_6c(
                     broken_seq.append(None)
                 continue
 
+            rec_bin_sha = str(rec.get("lammps_bin_sha256") or "")
+            if rec_bin_sha:
+                seed_bins.add(rec_bin_sha)
+            same_engine = bool(pouch_valid_denom and rec_bin_sha and rec_bin_sha == pouch_bin_sha)
+
+            a_raw = float(rec.get("A_app_um2_exact", 4.0))
+            if "F_top_max_nN_exact" in rec and rec["F_top_max_nN_exact"] is not None:
+                f_raw = float(rec["F_top_max_nN_exact"])
+            elif "sigma_max_MPa_exact" in rec and rec["sigma_max_MPa_exact"] is not None:
+                f_raw = float(rec["sigma_max_MPa_exact"]) * a_raw * 1000.0
+            else:
+                f_raw = float(rec["sigma_max_MPa"]) * a_raw * 1000.0
             sig = float(rec["sigma_max_MPa"])
             trunc = bool(rec["truncated"])
-            ratio_obs = round(sig / pouch_sig, 6) if (pouch_sig is not None and pouch_sig > 0.0) else None
-            ratio_untrunc = ratio_obs if (ratio_obs is not None and not trunc) else None
-            strict_gt_2x = (
-                bool(ratio_untrunc > 2.0 + BOUNDARY_EPS)
-                if (cond != "pouch_1x" and ratio_untrunc is not None)
-                else None
-            )
+
+            ratio_exact: float | None = None
+            ratio_obs: float | None = None
+            ratio_untrunc: float | None = None
+            strict_gt_2x: bool | None = None
+            if same_engine and pouch_f_raw is not None and pouch_a_raw is not None and math.isfinite(f_raw) and f_raw > 0.0 and a_raw > 0.0:
+                gt_2x_raw, ratio_exact = _score_strict_gt_2x_raw(f_raw, a_raw, pouch_f_raw, pouch_a_raw)
+                ratio_obs = round(ratio_exact, 6)
+                if not trunc:
+                    ratio_untrunc = ratio_obs
+                    if cond != "pouch_1x":
+                        strict_gt_2x = gt_2x_raw
+
             bs = rec["vgcf_bond_stats"]
             tr = rec["bond_stage_type_audit"]["transitions"]
             if cond in ("mold_1x", "mold_2x", "mold_4x"):
@@ -1644,19 +2195,25 @@ def evaluate_track_6c(
             cond_out[cond] = {
                 "case_id": cid,
                 "verified": True,
+                "lammps_bin_sha256": rec_bin_sha,
                 "denominator_case_id": pouch_cid,
                 "denominator_valid_untruncated": pouch_valid_denom,
+                "same_seed_engine_consistent": same_engine,
                 "P_form_achieved_MPa": rec["P_form_achieved_MPa"],
                 "P_oper_achieved_MPa": rec["P_oper_achieved_MPa"],
                 "Pbot_after_unload_MPa": rec["Pbot_after_unload_MPa"],
                 "n_top_grip": rec["n_top_grip"],
+                "F_top_max_nN_exact": f_raw,
+                "A_app_um2_exact": a_raw,
                 "sigma_max_MPa": sig,
                 "end_sigma_MPa": rec["end_sigma_MPa"],
                 "closing_stress_pct": rec["closing_stress_pct"],
                 "truncated": trunc,
+                "sigma_ratio_vs_same_seed_pouch_exact": ratio_exact,
                 "sigma_ratio_vs_same_seed_pouch_observed": ratio_obs,
                 "sigma_ratio_vs_same_seed_pouch_untruncated": ratio_untrunc,
                 "strict_gt_2p0x_met": strict_gt_2x,
+                "strict_gt_2p0x_scoring_basis": "exact_Decimal_raw_peak_force_F_mold_gt_2_F_pouch_before_display_rounding",
                 "G_dem_J_m2_untruncated": None if trunc else rec["G_dem_J_m2"],
                 "G_dem_J_m2_observed": rec["G_dem_J_m2"],
                 "G_dem_grip_J_m2_untruncated": None if trunc else rec["G_dem_grip_J_m2"],
@@ -1677,19 +2234,23 @@ def evaluate_track_6c(
                 "all_5_engine_markers_verified": True,
             }
 
+        seed_engine_homogeneous = len(seed_bins) <= 1
         mono_dec = (
             bool(broken_seq[0] >= broken_seq[1] >= broken_seq[2])
-            if len(broken_seq) == 3 and all(x is not None for x in broken_seq)
+            if len(broken_seq) == 3 and all(x is not None for x in broken_seq) and seed_engine_homogeneous
             else None
         )
         per_seed[f"s{sd}"] = {
             "seed": sd,
             "same_seed_pouch_denominator_case_id": pouch_cid,
             "same_seed_pouch_valid": pouch_valid_denom,
+            "distinct_lammps_bin_sha256": sorted(seed_bins),
+            "engine_binary_homogeneous": seed_engine_homogeneous,
             "bond_breakage_monotone_nonincreasing_1x_2x_4x": mono_dec,
             "conditions": cond_out,
         }
 
+    track_6c_bins = sorted({str(r.get("lammps_bin_sha256") or "") for k, r in verified_by_id.items() if k.startswith("S6C_")})
     return {
         "track_id": TRACK_6C,
         "study_status": "DEVELOPMENT_DATA_ONLY",
@@ -1697,10 +2258,86 @@ def evaluate_track_6c(
         "omitted_s101_diagnostics_explicit": ["mold_8x", "t2only_4x"],
         "n_expected_arms": 8,
         "n_verified_arms": sum(1 for k in verified_by_id if k.startswith("S6C_")),
+        "distinct_lammps_bin_sha256": track_6c_bins,
+        "engine_binary_homogeneous": len(track_6c_bins) <= 1 and (not track_6c_bins or bool(track_6c_bins[0])),
         "cross_track_pairing_with_7c_forbidden": True,
         "historical_s101_record": HISTORICAL_S6B_S101_RECORD,
         "per_seed": per_seed,
     }
+
+
+def validate_prior_b1_rate_peer(rec: dict[str, Any], expected_seed: int) -> tuple[bool, list[str]]:
+    """Strictly validate a prior v=0.05 Stage 8 B1 record before computing rate deltas (W23-07)."""
+    reasons: list[str] = []
+    exp_cid = f"S8_mode2_freez_mold20_s{expected_seed}_v0p05_p95"
+    if rec.get("case_id") != exp_cid:
+        reasons.append("case_id_mismatch")
+    if isinstance(rec.get("seed"), bool) or rec.get("seed") != expected_seed:
+        reasons.append(f"seed_mismatch:got={rec.get('seed')}_exp={expected_seed}")
+    if rec.get("shear_mode") != "mode2_freez":
+        reasons.append(f"shear_mode_mismatch:{rec.get('shear_mode')}")
+    if not _float_close(rec.get("velocity_mps"), 0.05, 1e-9):
+        reasons.append(f"velocity_mps_mismatch:{rec.get('velocity_mps')}")
+    if rec.get("pressure_branch") != "mold":
+        reasons.append(f"pressure_branch_mismatch:{rec.get('pressure_branch')}")
+    if not _float_close(rec.get("P_form_MPa"), 150.0, 1e-6):
+        reasons.append(f"P_form_MPa_mismatch:{rec.get('P_form_MPa')}")
+    if not _float_close(rec.get("P_oper_MPa"), 20.0, 1e-6):
+        reasons.append(f"P_oper_MPa_mismatch:{rec.get('P_oper_MPa')}")
+    if not _float_close(rec.get("max_disp_um"), 0.80, 1e-6):
+        reasons.append(f"max_disp_um_mismatch:{rec.get('max_disp_um')}")
+    if not _float_close(rec.get("ux_end_um"), 0.80, 1e-4):
+        reasons.append(f"ux_end_um_mismatch:{rec.get('ux_end_um')}")
+    if isinstance(rec.get("n_rows"), bool) or rec.get("n_rows") != 16001:
+        reasons.append(f"n_rows_mismatch:{rec.get('n_rows')}")
+    if isinstance(rec.get("n_atoms"), bool) or rec.get("n_atoms") != 3059:
+        reasons.append(f"n_atoms_mismatch:{rec.get('n_atoms')}")
+    if not _float_close(rec.get("A_app_um2"), 4.0, 1e-6):
+        reasons.append(f"A_app_um2_mismatch:{rec.get('A_app_um2')}")
+    if not _float_close(rec.get("W_CC_Jm2"), 0.332, 1e-6):
+        reasons.append(f"W_CC_Jm2_mismatch:{rec.get('W_CC_Jm2')}")
+    if not _float_close(rec.get("W_AgC_Jm2"), 0.493, 1e-6):
+        reasons.append(f"W_AgC_Jm2_mismatch:{rec.get('W_AgC_Jm2')}")
+    if not _float_close(rec.get("E_CB_GPa"), 5.0, 1e-6):
+        reasons.append(f"E_CB_GPa_mismatch:{rec.get('E_CB_GPa')}")
+    if not _float_close(rec.get("E_CNF_GPa"), 20.0, 1e-6):
+        reasons.append(f"E_CNF_GPa_mismatch:{rec.get('E_CNF_GPa')}")
+    if rec.get("unload_protocol") != "Mode_B_unload_to_0MPa_before_shear":
+        reasons.append(f"unload_protocol_mismatch:{rec.get('unload_protocol')}")
+    if rec.get("p95_grip") is not True:
+        reasons.append("p95_grip_not_true")
+    ng = rec.get("n_top_grip")
+    if isinstance(ng, bool) or not isinstance(ng, int) or ng < 300:
+        reasons.append(f"n_top_grip_invalid:{ng}")
+    if rec.get("truncated") is not False:
+        reasons.append(f"truncated_not_false:{rec.get('truncated')}")
+    if rec.get("tail_flat_ok") is not True:
+        reasons.append(f"tail_flat_ok_not_true:{rec.get('tail_flat_ok')}")
+    if rec.get("gate_status") not in ("PASS", "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD"):
+        reasons.append(f"gate_status_invalid:{rec.get('gate_status')}")
+    if rec.get("study_status") != "EXPLORATORY_POST_STRUCTURAL_HOLD":
+        reasons.append(f"study_status_invalid:{rec.get('study_status')}")
+    if rec.get("prereg_b1_disposition") != "STRUCTURAL_HOLD_FINAL":
+        reasons.append(f"prereg_b1_disposition_invalid:{rec.get('prereg_b1_disposition')}")
+    if rec.get("dup_steps") != 0:
+        reasons.append(f"dup_steps_nonzero:{rec.get('dup_steps')}")
+    if rec.get("has_nonfinite") is not False:
+        reasons.append(f"has_nonfinite_not_false:{rec.get('has_nonfinite')}")
+    if rec.get("has_malformed") is not False:
+        reasons.append(f"has_malformed_not_false:{rec.get('has_malformed')}")
+
+    for fk in ("tau_max_MPa", "G_II_excess_protocol_J_m2"):
+        v = rec.get(fk)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) or float(v) <= 0.0:
+            reasons.append(f"nonpositive_or_nonfinite_{fk}:{v}")
+
+    bin_id = rec.get("lammps_bin_sha256") or rec.get("lammps_bin_sha256_16")
+    ts = rec.get("timestamp_utc")
+    if not isinstance(bin_id, str) or len(bin_id.strip()) < 16:
+        reasons.append("missing_provenance_lammps_bin_sha256")
+    if not isinstance(ts, str) or not ts.strip():
+        reasons.append("missing_provenance_timestamp_utc")
+    return len(reasons) == 0, reasons
 
 
 def evaluate_track_8b1_ext(
@@ -1722,12 +2359,15 @@ def evaluate_track_8b1_ext(
         arms_out[cid] = {
             "case_id": cid,
             "verified": True,
+            "lammps_bin_sha256": rec.get("lammps_bin_sha256"),
             "study_status": rec["study_status"],
             "prereg_b1_disposition": rec["prereg_b1_disposition"],
             "shear_mode": rec["shear_mode"],
             "seed": rec["seed"],
             "velocity_mps": rec["velocity_mps"],
             "max_disp_um": rec["max_disp_um"],
+            "b1_completion_mode": rec.get("b1_completion_mode"),
+            "b1_last_step": rec.get("b1_last_step"),
             "n_top_grip": rec["n_top_grip"],
             "truncated": rec["truncated"],
             "gate_status": rec["gate_status"],
@@ -1740,7 +2380,7 @@ def evaluate_track_8b1_ext(
             "tail_flat_ok": rec.get("tail_flat_ok"),
         }
 
-    # Optional same-seed rate comparison against validated prior v=0.05 records (if supplied via --prior-archive)
+    # Optional same-seed rate comparison against strictly validated prior v=0.05 records (W23-07)
     rate_pairs: dict[str, Any] = {}
     if prior_b1_by_id:
         for sd in (202, 303):
@@ -1748,24 +2388,45 @@ def evaluate_track_8b1_ext(
             c_fast = f"S8_mode2_freez_mold20_s{sd}_v0p05_p95"
             r_slow = verified_by_id.get(c_slow)
             r_fast = prior_b1_by_id.get(c_fast)
-            if r_slow is not None and r_fast is not None:
-                t_f = float(r_fast["tau_max_MPa"])
-                t_s = float(r_slow["tau_max_MPa"])
-                g_f = float(r_fast["G_II_excess_protocol_J_m2"])
-                g_s = float(r_slow["G_II_excess_protocol_J_m2"])
+            if r_slow is None or r_fast is None:
+                continue
+            peer_ok, peer_reasons = validate_prior_b1_rate_peer(r_fast, expected_seed=sd)
+            if not peer_ok:
                 rate_pairs[f"s{sd}"] = {
                     "fast_case_id": c_fast,
                     "slow_case_id": c_slow,
-                    "tau_max_v0p05_MPa": t_f,
-                    "tau_max_v0p025_MPa": t_s,
-                    "delta_tau_max_pct": round(100.0 * (t_s - t_f) / t_f, 4) if t_f > 0 else None,
-                    "G_II_excess_v0p05_J_m2": g_f,
-                    "G_II_excess_v0p025_J_m2": g_s,
-                    "delta_G_II_excess_pct": round(100.0 * (g_s - g_f) / g_f, 4) if g_f > 0 else None,
-                    "max_abs_sigzz_over_taumax_v0p025": r_slow.get("max_abs_sigzz_over_taumax"),
-                    "r2_b102_note": "Reports both delta_tau_max and delta_G_II_excess; does not claim quasi-static limit or reopen preregistered B1.",
+                    "peer_valid": False,
+                    "peer_invalid_reasons": peer_reasons,
+                    "delta_tau_max_pct": None,
+                    "delta_G_II_excess_pct": None,
+                    "r2_b102_note": "Prior v=0.05 peer failed identity/provenance validation; rate deltas suppressed (null).",
                 }
+                continue
+            t_f = float(r_fast["tau_max_MPa"])
+            t_s = float(r_slow["tau_max_MPa"])
+            g_f = float(r_fast["G_II_excess_protocol_J_m2"])
+            g_s = float(r_slow["G_II_excess_protocol_J_m2"])
+            slow_bin = str(r_slow.get("lammps_bin_sha256") or "")
+            fast_bin = str(r_fast.get("lammps_bin_sha256") or r_fast.get("lammps_bin_sha256_16") or "")
+            engine_prefix_matched = bool(slow_bin and fast_bin and slow_bin.startswith(fast_bin[:16]))
+            rate_pairs[f"s{sd}"] = {
+                "fast_case_id": c_fast,
+                "slow_case_id": c_slow,
+                "peer_valid": True,
+                "peer_invalid_reasons": [],
+                "prior_lammps_bin_id": fast_bin,
+                "engine_prefix_matched": engine_prefix_matched,
+                "tau_max_v0p05_MPa": t_f,
+                "tau_max_v0p025_MPa": t_s,
+                "delta_tau_max_pct": round(100.0 * (t_s - t_f) / t_f, 4),
+                "G_II_excess_v0p05_J_m2": g_f,
+                "G_II_excess_v0p025_J_m2": g_s,
+                "delta_G_II_excess_pct": round(100.0 * (g_s - g_f) / g_f, 4),
+                "max_abs_sigzz_over_taumax_v0p025": r_slow.get("max_abs_sigzz_over_taumax"),
+                "r2_b102_note": "Reports both delta_tau_max and delta_G_II_excess; does not claim quasi-static limit or reopen preregistered B1.",
+            }
 
+    track_8b1_bins = sorted({str(verified_by_id[cid].get("lammps_bin_sha256") or "") for cid in target_ids if cid in verified_by_id})
     return {
         "track_id": TRACK_8B1,
         "study_status": "EXPLORATORY_POST_STRUCTURAL_HOLD",
@@ -1773,6 +2434,8 @@ def evaluate_track_8b1_ext(
         "separate_from_7c_6c": True,
         "n_expected_arms": 3,
         "n_verified_arms": sum(1 for cid in target_ids if cid in verified_by_id),
+        "distinct_lammps_bin_sha256": track_8b1_bins,
+        "engine_binary_homogeneous": len(track_8b1_bins) <= 1 and (not track_8b1_bins or bool(track_8b1_bins[0])),
         "arms": arms_out,
         "optional_same_seed_rate_pairs_from_prior_archive": rate_pairs,
     }
@@ -1891,13 +2554,13 @@ def _run_lammps_with_deadline(
         text=True,
     )
     try:
-        timeout_s = None if deadline_monotonic is None else max(1.0, deadline_monotonic - time.monotonic())
+        timeout_s = None if deadline_monotonic is None else max(0.01, deadline_monotonic - time.monotonic())
         out, err = proc.communicate(timeout=timeout_s)
         return int(proc.returncode), out, err, time.perf_counter() - t0, False
     except subprocess.TimeoutExpired:
         try:
             proc.terminate()
-            out, err = proc.communicate(timeout=10.0)
+            out, err = proc.communicate(timeout=5.0)
         except subprocess.TimeoutExpired:
             proc.kill()
             out, err = proc.communicate()
@@ -1913,6 +2576,17 @@ def _quarantine_dir(src_dir: Path, out_dir: Path, tag: str, reason: str) -> Path
     ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     safe_r = re.sub(r"[^A-Za-z0-9_.-]+", "_", reason)[:48]
     dst = q_root / f"{tag}_{ts}_{uuid.uuid4().hex[:6]}_{safe_r}"
+    shutil.move(str(src_dir), str(dst))
+    return dst
+
+
+def _preserve_prior_engine_dir(src_dir: Path, out_dir: Path, old_sha: str, tag: str) -> Path:
+    """Preserve arms/caches produced by a prior LAMMPS binary without mixing them into the new-engine set (W23-06)."""
+    safe_sha = re.sub(r"[^A-Za-z0-9_.-]+", "_", old_sha or "unknown")[:16]
+    p_root = out_dir / "_preserved_prior_engine" / safe_sha
+    p_root.mkdir(parents=True, exist_ok=True)
+    ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    dst = p_root / f"{tag}_{ts}_{uuid.uuid4().hex[:6]}"
     shutil.move(str(src_dir), str(dst))
     return dst
 
@@ -2080,6 +2754,7 @@ def _execute_one_arm(
                     }
 
                 res = s5.postprocess_stage5(spec, bed, ptbl, states, tdir, stage_dir, wall_s, bond_stats=bond_stats)
+                max_chunks = int(math.ceil(float(spec["max_disp_um"]) / (float(spec["velocity_mps"]) * PEEL_CHUNK_STEPS * PEEL_DT_US)))
                 recomp, ok_rc, rsn_rc = recompute_peel_metrics_from_raw(
                     stage_dir / f"pull_trace_{cid}.txt",
                     stage_dir / f"peel_curve_{cid}.csv",
@@ -2088,6 +2763,8 @@ def _execute_one_arm(
                     cdir / f"pairs_end_{cid}.dump",
                     bed["A_app_um2"],
                     ptbl,
+                    expected_atom_counts=spec["expected_atom_counts"],
+                    max_cap_steps=max_chunks * PEEL_CHUNK_STEPS,
                 )
                 if not ok_rc or recomp is None:
                     raise RuntimeError(f"{cid}: self-recomp failed ({rsn_rc})")
@@ -2116,6 +2793,13 @@ def _execute_one_arm(
                     res["vgcf_bond_stats"] = bond_stats
                     res["bond_stage_type_audit"] = bond_audit
 
+                res["A_app_um2_exact"] = recomp["A_app_um2_exact"]
+                res["F_top_max_nN_exact"] = recomp["F_top_max_nN_exact"]
+                res["sigma_max_MPa_exact"] = recomp["sigma_max_MPa_exact"]
+                res["raw_trace_rows"] = recomp["raw_trace_rows"]
+                res["raw_trace_exact_dup_steps"] = recomp["raw_trace_exact_dup_steps"]
+                res["raw_trace_conflicting_dup_steps"] = recomp["raw_trace_conflicting_dup_steps"]
+                res["csv_dup_steps"] = recomp["csv_dup_steps"]
                 res["dup_steps"] = recomp["curve_qc"]["dup_steps"]
                 res["nonfinite_count"] = recomp["curve_qc"]["nonfinite_count"]
                 res["curve_qc"] = recomp["curve_qc"]
@@ -2123,6 +2807,9 @@ def _execute_one_arm(
                 res["frac_agc_moved_up_exact"] = recomp["frac_agc_moved_up_exact"]
                 res["frac_cnf_stayed_bot_exact"] = recomp["frac_cnf_stayed_bot_exact"]
                 res["interfacial_contact_loss_frac"] = recomp["interfacial_contact_loss_frac"]
+                res["endpoint_atoms_step0"] = recomp["endpoint_atoms_step0"]
+                res["endpoint_atoms_step1"] = recomp["endpoint_atoms_step1"]
+                res["endpoint_atoms_count"] = recomp["endpoint_atoms_count"]
                 res["exact_dR_peak_comp"] = exact_peak
                 res["exact_dR_step0"] = exact_step0
                 res["contact_area_ratio_start"] = exact_step0["A_real_over_A_app_exact_dR"]
@@ -2152,6 +2839,9 @@ def _execute_one_arm(
                     t_out = stage_dir / "trajectories"
                     t_out.mkdir(parents=True, exist_ok=True)
                     shutil.copy2(tdir / "shear_traj.lammpstrj", t_out / f"shear_traj_{cid}.lammpstrj")
+                s_chk, ok_sc, rsn_sc = verify_8b1_shear_trace_strict(stage_dir / f"shear_trace_{cid}.txt", spec, st_bd)
+                if not ok_sc or s_chk is None:
+                    raise RuntimeError(f"{cid}: strict 8B1 trace verification failed ({rsn_sc})")
                 metrics = s8.parse_shear_trace(stage_dir / f"shear_trace_{cid}.txt", bed["A_app_um2"], spec["shear_mode"])
                 res = {
                     **spec,
@@ -2163,6 +2853,10 @@ def _execute_one_arm(
                     "Pbot_after_unload_MPa": round(st_bz["Pbot"], 6),
                     "state_done_ux_um": round(st_bd["ux"], 6),
                     "state_done_uz_um": round(st_bd["uz"], 6),
+                    "state_done_Fx_nN": round(st_bd["Fx"], 6),
+                    "state_done_Fz_nN": round(st_bd["Fz"], 6),
+                    "b1_completion_mode": s_chk["completion_mode"],
+                    "b1_last_step": s_chk["last_step"],
                     "A_app_um2": round(float(bed["A_app_um2"]), 6),
                     "n_atoms": len(bed["atoms"]),
                     "n_bonds": len(bed["bonds"]),
@@ -2180,7 +2874,11 @@ def _execute_one_arm(
 
         # Self-verify staged arm BEFORE publishing into out_dir/arms/<cid>
         ok_v, v_reasons, verified_rec, _ = verify_arm_bundle(
-            stage_dir, spec, spec_sha256, expected_nw_sha256=nw_settled_sha256
+            stage_dir,
+            spec,
+            spec_sha256,
+            expected_nw_sha256=nw_settled_sha256,
+            expected_lammps_bin_sha256=lmp_qual.get("lammps_bin_sha256"),
         )
         if not ok_v or verified_rec is None:
             _quarantine_dir(stage_dir, out_dir, cid, f"self_verify_fail_{v_reasons[0] if v_reasons else 'unknown'}")
@@ -2201,79 +2899,445 @@ def _execute_one_arm(
 
 
 # ---------------------------------------------------------------------------
-# Settled Nonwoven VGCF Cache Management (s101 verified canonical + s202/s303)
+# Settled Nonwoven VGCF Cache Management (s101 verified canonical + s202/s303 manifest & deadline, W23-05/06/08)
 # ---------------------------------------------------------------------------
+def compute_init_cnf_sha256(seed: int) -> str:
+    """Deterministic pre-settle nonwoven CNF geometry fingerprint for one seed (W23-05)."""
+    nw0 = s6.build_nonwoven_initial_cnf(seed=int(seed))
+    payload = {
+        "seed": int(seed),
+        "A_app_um2": nw0["A_app_um2"],
+        "angles_deg": nw0["angles_deg"],
+        "atoms": nw0["atoms"],
+        "bonds": nw0["bonds"],
+    }
+    return _sha256_bytes(_canonical_json_bytes(payload))
+
+
 def _load_and_validate_nw_json(path: Path, seed: int) -> tuple[dict[str, Any], str]:
+    """Validate settled nonwoven JSON bytes, schema, canonical s101 SHA, and per-seed angles_deg binding (W23-05)."""
     raw_bytes = path.read_bytes()
     sha = _sha256_bytes(raw_bytes)
     if seed == 101 and sha != CANONICAL_NW_S101_SHA256:
         raise RuntimeError(
             f"s101 settled nonwoven cache SHA-256 mismatch: got {sha}, expected {CANONICAL_NW_S101_SHA256}"
         )
+    if seed != 101 and sha == CANONICAL_NW_S101_SHA256:
+        raise RuntimeError(f"s{seed} settled nonwoven cache collides with canonical s101 bytes ({sha[:16]})")
     nw = json.loads(raw_bytes.decode("utf-8"))
     if not isinstance(nw, dict) or "atoms" not in nw or "bonds" not in nw or "bot_grip_ids" not in nw:
         raise RuntimeError(f"Invalid settled nonwoven JSON schema: {path}")
-    nw["atoms"] = [tuple(a) for a in nw["atoms"]]
-    nw["bonds"] = [tuple(b) for b in nw["bonds"]]
+    nw0 = s6.build_nonwoven_initial_cnf(seed=int(seed))
+    if nw.get("angles_deg") != nw0["angles_deg"]:
+        raise RuntimeError(f"s{seed} settled nonwoven cache angles_deg does not match seed {seed} initial geometry")
+    if not isinstance(nw["atoms"], list) or len(nw["atoms"]) != len(nw0["atoms"]):
+        raise RuntimeError(f"s{seed} settled nonwoven cache atom count mismatch")
+    atoms_t = [tuple(a) for a in nw["atoms"]]
+    bonds_t = [tuple(b) for b in nw["bonds"]]
+    for a_got, a_exp in zip(atoms_t, nw0["atoms"]):
+        if len(a_got) != 8 or a_got[0] != a_exp[0] or a_got[1] != a_exp[1] or a_got[7] != a_exp[7]:
+            raise RuntimeError(f"s{seed} settled nonwoven cache atom id/type/mol mismatch vs seed {seed} initial CNF")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)) for v in a_got[2:7]):
+            raise RuntimeError(f"s{seed} settled nonwoven cache has nonfinite atom coordinate/property")
+    if bonds_t[: len(nw0["bonds"])] != list(nw0["bonds"]):
+        raise RuntimeError(f"s{seed} settled nonwoven cache intra-fiber bonds mismatch vs seed {seed} initial CNF")
+    bg = nw.get("bot_grip_ids")
+    valid_ids = {a[0] for a in atoms_t}
+    if not isinstance(bg, list) or len(bg) != 24 or len(set(bg)) != 24 or not set(bg).issubset(valid_ids):
+        raise RuntimeError(f"s{seed} settled nonwoven cache invalid bot_grip_ids")
+    nw["atoms"] = atoms_t
+    nw["bonds"] = bonds_t
     return nw, sha
+
+
+def validate_nw_cache_entry(
+    nw_root: Path,
+    seed: int,
+    expected_lammps_bin_sha256: str | None = None,
+) -> tuple[str | None, dict[str, Any] | None, bool, str]:
+    """Fail-closed validation of out_dir/nw_cache/_settled_nonwoven_cnf_s{seed}.json + nw_cache_manifest.json (W23-05)."""
+    fp = nw_root / f"_settled_nonwoven_cnf_s{seed}.json"
+    if not fp.is_file():
+        return None, None, False, f"missing_nw_cache_file:s{seed}"
+    try:
+        _, file_sha = _load_and_validate_nw_json(fp, seed)
+    except Exception as exc:
+        return None, None, False, f"invalid_nw_cache_json:s{seed}:{exc}"
+
+    mp = nw_root / NW_MANIFEST_NAME
+    if not mp.is_file():
+        return None, None, False, f"missing_nw_cache_manifest:s{seed}"
+    try:
+        manifest = json.loads(mp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return None, None, False, f"corrupt_nw_cache_manifest:{exc}"
+    entries = manifest.get("seeds") if isinstance(manifest, dict) else None
+    if not isinstance(entries, dict):
+        return None, None, False, "invalid_nw_cache_manifest_schema"
+
+    # Cross-seed duplicate settled_file_sha256 check
+    seen_shas: dict[str, str] = {}
+    for sk, sv in entries.items():
+        if isinstance(sv, dict) and isinstance(sv.get("settled_file_sha256"), str):
+            sh = sv["settled_file_sha256"]
+            if sh in seen_shas and seen_shas[sh] != sk:
+                return None, None, False, f"nw_cache_cross_seed_sha_collision:{seen_shas[sh]}_{sk}"
+            seen_shas[sh] = sk
+
+    ent = entries.get(f"s{seed}")
+    if not isinstance(ent, dict):
+        return None, None, False, f"missing_nw_manifest_entry:s{seed}"
+    if ent.get("seed") != int(seed):
+        return None, None, False, f"nw_manifest_seed_mismatch:s{seed}"
+    if ent.get("init_cnf_sha256") != compute_init_cnf_sha256(seed):
+        return None, None, False, f"nw_manifest_init_cnf_sha_mismatch:s{seed}"
+    if ent.get("settled_file_sha256") != file_sha:
+        return None, None, False, f"nw_manifest_file_sha_mismatch:s{seed}"
+    if ent.get("origin") not in (
+        "CANONICAL_AUDITED_STAGE6_S101",
+        "SETTLED_LIVE_WITH_QUALIFIED_LMP",
+        "IMPORTED_MANIFEST_VERIFIED_CACHE",
+    ):
+        return None, None, False, f"nw_manifest_unknown_origin:s{seed}"
+    if seed != 101 and expected_lammps_bin_sha256 is not None:
+        ent_lmp = ent.get("lammps_bin_sha256")
+        if ent.get("origin") in ("SETTLED_LIVE_WITH_QUALIFIED_LMP", "IMPORTED_MANIFEST_VERIFIED_CACHE") and ent_lmp != expected_lammps_bin_sha256:
+            return None, None, False, f"nw_manifest_lammps_bin_mismatch:s{seed}"
+    return file_sha, ent, True, "ok"
+
+
+def settle_nonwoven_cnf_with_deadline(
+    lmp_bin: str,
+    seed: int,
+    deadline_monotonic: float | None,
+) -> dict[str, Any]:
+    """Deadline-aware wrapper matching s6.gravity_settle_nonwoven_cnf physics 1:1 while honoring --limit-s (W23-08)."""
+    if deadline_monotonic is not None and time.monotonic() >= deadline_monotonic:
+        raise PackTimeLimitExceeded(f"settle_s{seed}_deadline_before_start")
+
+    init_bed = s6.build_nonwoven_initial_cnf(seed=int(seed))
+    Lx, Ly, A_app = init_bed["Lx"], init_bed["Ly"], init_bed["A_app_um2"]
+    ptbl = s2.build_pair_table_custom(E_cnf_gpa=20.0)
+    pair_lines = ["pair_style granular"]
+    for (i, j), (E_in, eta, nu, gamma, _) in sorted(ptbl.items()):
+        pair_lines.append(
+            f"pair_coeff {i} {j} jkr {E_in:.6e} {eta:.6e} {nu:.4f} {gamma:.4f} "
+            f"tangential mindlin NULL 1.0 0.30 damping viscoelastic"
+        )
+    pair_lines += [
+        "bond_style bpm/rotational overlay/pair yes smooth no break no",
+        "bond_coeff 1 1.9635e7 1.8880e6 1.4750e4 1.9175e4 0 0 0 0 180.0 55.0 0.40 0.45",
+        "bond_coeff 2 2.0000e6 1.0000e6 5.0000e3 5.0000e3 0 0 0 0 60.0 40.0 0.20 0.25",
+    ]
+    with tempfile.TemporaryDirectory(prefix=f"wad23_settle_s{seed}_") as td:
+        tdir = Path(td)
+        s1.write_lammps_data(init_bed, tdir / "init_cnf.data")
+        deck = f"""units micro
+dimension 3
+boundary p p f
+atom_style bpm/sphere
+atom_modify map yes
+newton on off
+comm_modify vel yes cutoff 0.55
+special_bonds lj/coul 1.0 1.0 1.0
+
+read_data init_cnf.data extra/bond/per/atom 8 extra/special/per/atom 16
+set group all quat 1 0 0 0
+
+{chr(10).join(pair_lines)}
+
+neighbor 0.15 bin
+neigh_modify delay 0 every 1 check yes
+
+variable z_base equal {init_bed['z_top_start']:.8f}
+variable s0 equal 0
+variable v_p equal 0.0
+variable ztop equal "v_z_base + v_v_p * (step - v_s0) * dt"
+
+fix wbot all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane 0.0 NULL contacts
+fix wtop all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane NULL v_ztop contacts
+fix grav all gravity 3.0e-3 vector 0.0 0.0 -1.0
+fix fdrag all viscous 0.25
+fix int all nve/bpm/sphere
+
+compute ftop all reduce sum f_wtop[4]
+variable Ptop equal "-c_ftop / ({A_app:.4f} * 1000.0)"
+
+timestep 5.0e-6
+thermo 10000
+thermo_style custom step v_ztop v_Ptop ke
+
+run 50000
+
+variable P_tgt equal 1.0
+variable i loop 300
+label seat_loop
+  run 500 pre yes post no
+  variable zcur equal $(v_ztop)
+  variable pcur equal $(v_Ptop)
+  variable scur equal $(step)
+  if "${{pcur}} < 0.02" then &
+    "variable vp_new equal -0.60" &
+  else &
+    "variable vp_new equal 0.15*(v_pcur-v_P_tgt)/1.0"
+  if "${{vp_new}} > 0.25" then "variable vp_new equal 0.25"
+  if "${{vp_new}} < -0.60" then "variable vp_new equal -0.60"
+  variable z_base equal ${{zcur}}
+  variable s0 equal ${{scur}}
+  variable v_p equal ${{vp_new}}
+next i
+jump SELF seat_loop
+
+thermo_style custom step ke
+variable Ptop delete
+unfix wtop
+uncompute ftop
+run 20000
+unfix grav
+run 15000
+
+dump dfin all custom 1 settled.dump id type mol x y z
+run 0
+"""
+        (tdir / "in.settle").write_text(deck, encoding="utf-8", newline="\n")
+        rc, stdout_txt, stderr_txt, _, timed_out = _run_lammps_with_deadline(
+            lmp_bin, "in.settle", tdir, deadline_monotonic
+        )
+        if timed_out:
+            raise PackTimeLimitExceeded(f"settle_s{seed}_lammps_time_limit")
+        if rc != 0:
+            raise RuntimeError(f"Nonwoven gravity settle s{seed} failed (rc={rc}):\n{stdout_txt[-1500:]}\n{stderr_txt[-800:]}")
+
+        lines = (tdir / "settled.dump").read_text(encoding="utf-8").splitlines()
+        idx = next(i for i, ln in enumerate(lines) if ln.startswith("ITEM: ATOMS"))
+        settled: dict[int, tuple[int, int, float, float, float]] = {}
+        for ln in lines[idx + 1 :]:
+            parts = ln.split()
+            if len(parts) < 6:
+                continue
+            aid, atype, amol = int(parts[0]), int(parts[1]), int(parts[2])
+            x, y, z = float(parts[3]) % Lx, float(parts[4]) % Ly, float(parts[5])
+            settled[aid] = (atype, amol, x, y, z)
+
+    if len(settled) != init_bed["n_cnf"]:
+        raise RuntimeError(f"Settled atom count mismatch s{seed}: {len(settled)} vs {init_bed['n_cnf']}")
+    d_cnf, r_cnf, rho_cnf = 0.25, 0.125, s1.RHO_BY_TYPE[1]
+    z_min_raw = min(v[4] for v in settled.values())
+    z_shift = r_cnf - z_min_raw
+    atoms: list[tuple[int, int, float, float, float, float, float, int]] = []
+    for aid in sorted(settled):
+        atype, amol, x, y, z = settled[aid]
+        atoms.append((aid, atype, x, y, z + z_shift, d_cnf, rho_cnf, amol))
+
+    bonds: list[tuple[int, int, int]] = list(init_bed["bonds"])
+    pair_candidates: list[tuple[float, int, int, int, int]] = []
+    for i in range(len(atoms)):
+        id_a, _, xa, ya, za, _, _, ma = atoms[i]
+        for j in range(i + 1, len(atoms)):
+            id_b, _, xb, yb, zb, _, _, mb = atoms[j]
+            if ma == mb:
+                continue
+            ddx = xa - xb
+            if ddx > 0.5 * Lx:
+                ddx -= Lx
+            elif ddx < -0.5 * Lx:
+                ddx += Lx
+            ddy = ya - yb
+            if ddy > 0.5 * Ly:
+                ddy -= Ly
+            elif ddy < -0.5 * Ly:
+                ddy += Ly
+            d = math.sqrt(ddx * ddx + ddy * ddy + (za - zb) ** 2)
+            if d <= 0.310:
+                pair_candidates.append((d, id_a, id_b, ma, mb))
+    pair_candidates.sort()
+    used_beads_per_molpair: dict[tuple[int, int], list[tuple[float, float, float]]] = {}
+    n_cross = 0
+    for _, id_a, id_b, ma, mb in pair_candidates:
+        key = (min(ma, mb), max(ma, mb))
+        xa, ya, za = atoms[id_a - 1][2:5]
+        prev = used_beads_per_molpair.get(key, [])
+        too_close = False
+        for px, py, pz in prev:
+            ddx = xa - px
+            if ddx > 0.5 * Lx:
+                ddx -= Lx
+            elif ddx < -0.5 * Lx:
+                ddx += Lx
+            ddy = ya - py
+            if ddy > 0.5 * Ly:
+                ddy -= Ly
+            elif ddy < -0.5 * Ly:
+                ddy += Ly
+            if math.sqrt(ddx * ddx + ddy * ddy + (za - pz) ** 2) < 0.55:
+                too_close = True
+                break
+        if not too_close:
+            bonds.append((2, id_a, id_b))
+            used_beads_per_molpair.setdefault(key, []).append((xa, ya, za))
+            n_cross += 1
+
+    sorted_by_z = sorted(atoms, key=lambda a: a[4])
+    bot_grip_ids = sorted([a[0] for a in sorted_by_z[:24]])
+    z_cnf_max = max(a[4] for a in atoms) + r_cnf
+    z_cnf_top20_std = statistics.pstdev([a[4] for a in sorted_by_z[-20:]])
+    return {
+        "Lx": Lx,
+        "Ly": Ly,
+        "A_app_um2": A_app,
+        "z_cnf_max_init": z_cnf_max,
+        "z_top_start": z_cnf_max + 0.05,
+        "z_box_hi": z_cnf_max + 1.20,
+        "n_cnf": len(atoms),
+        "n_cross_bonds": n_cross,
+        "n_cb": 0,
+        "n_ag": 0,
+        "n_total": len(atoms),
+        "n_bonds": len(bonds),
+        "bot_grip_ids": bot_grip_ids,
+        "settled_height_um": round(z_cnf_max, 5),
+        "phi_cnf_settled": round(len(atoms) * (4.0 / 3.0) * math.pi * (r_cnf ** 3) / (A_app * z_cnf_max), 5),
+        "top_roughness_std_um": round(z_cnf_top20_std, 5),
+        "angles_deg": init_bed["angles_deg"],
+        "atoms": atoms,
+        "bonds": bonds,
+    }
+
+
+def _read_or_init_nw_manifest(cache_root: Path) -> dict[str, Any]:
+    mp = cache_root / NW_MANIFEST_NAME
+    if mp.is_file():
+        try:
+            obj = json.loads(mp.read_text(encoding="utf-8"))
+            if isinstance(obj, dict) and isinstance(obj.get("seeds"), dict):
+                return obj
+        except Exception:
+            pass
+    return {"pack_version": PACK_VERSION, "seeds": {}}
 
 
 def prepare_settled_nonwoven_caches(
     needed_seeds: list[int],
     lmp_bin: str,
+    lmp_bin_sha256: str | None,
     out_dir: Path,
     nw_cache_dir: Path | None,
     workers: int,
-) -> tuple[dict[int, dict[str, Any]], dict[int, str]]:
-    """Load or settle gravity-settled nonwoven VGCF mats atomically with SHA-256 tracking."""
+    deadline_monotonic: float | None,
+) -> tuple[dict[int, dict[str, Any]], dict[int, str], list[int]]:
+    """Load/validate manifest-bound nonwoven mats or settle live under global deadline (W23-05/06/08)."""
     cache_root = out_dir / "nw_cache"
     cache_root.mkdir(parents=True, exist_ok=True)
+    manifest = _read_or_init_nw_manifest(cache_root)
     settled_map: dict[int, dict[str, Any]] = {}
     sha_map: dict[int, str] = {}
+    timed_out_seeds: list[int] = []
     to_settle: list[int] = []
 
     default_s101 = REPO_ROOT / DEFAULT_NW_S101_REL
 
     for sd in sorted(set(needed_seeds)):
         dst = cache_root / f"_settled_nonwoven_cnf_s{sd}.json"
-        if not dst.is_file():
-            candidates: list[Path] = []
-            if nw_cache_dir is not None:
-                candidates.append(nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json")
-            if sd == 101:
-                candidates.append(default_s101)
-            for cand in candidates:
-                if cand.is_file():
-                    tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
-                    shutil.copy2(cand, tmp)
-                    os.replace(tmp, dst)
-                    break
-        if dst.is_file():
+        # 1) Reuse already-validated local cache in out_dir/nw_cache if manifest & engine match
+        existing_sha, _, ok_ex, rsn_ex = validate_nw_cache_entry(
+            cache_root, sd, expected_lammps_bin_sha256=lmp_bin_sha256
+        )
+        if ok_ex and existing_sha is not None:
             nw, sha = _load_and_validate_nw_json(dst, sd)
             settled_map[sd] = nw
             sha_map[sd] = sha
-            print(f"[NW-CACHE s{sd}] Loaded H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
-        else:
+            print(f"[NW-CACHE s{sd}] Reused verified H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+            continue
+        if dst.is_file() and "lammps_bin_mismatch" in rsn_ex:
+            old_ent = manifest.get("seeds", {}).get(f"s{sd}", {})
+            _preserve_prior_engine_dir(dst, out_dir, str(old_ent.get("lammps_bin_sha256") or "prior"), f"nw_s{sd}.json")
+
+        # 2) Import canonical s101 OR strictly manifest-verified external cache (W23-05)
+        imported = False
+        if sd == 101:
+            for cand in ([nw_cache_dir / f"_settled_nonwoven_cnf_s101.json"] if nw_cache_dir else []) + [default_s101]:
+                if cand.is_file():
+                    nw, sha = _load_and_validate_nw_json(cand, 101)
+                    tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
+                    shutil.copy2(cand, tmp)
+                    os.replace(tmp, dst)
+                    manifest["seeds"]["s101"] = {
+                        "seed": 101,
+                        "origin": "CANONICAL_AUDITED_STAGE6_S101",
+                        "init_cnf_sha256": compute_init_cnf_sha256(101),
+                        "settled_file_sha256": sha,
+                        "lammps_bin_sha256": lmp_bin_sha256,
+                        "recorded_utc": _utc_now(),
+                    }
+                    _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
+                    settled_map[101] = nw
+                    sha_map[101] = sha
+                    imported = True
+                    print(f"[NW-CACHE s101] Loaded canonical H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+                    break
+        elif nw_cache_dir is not None and (nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json").is_file():
+            # External s202/s303 cache MUST carry a valid nw_cache_manifest.json proving seed provenance!
+            ext_sha, ext_ent, ok_ext, rsn_ext = validate_nw_cache_entry(
+                nw_cache_dir, sd, expected_lammps_bin_sha256=lmp_bin_sha256
+            )
+            if not ok_ext or ext_sha is None or ext_ent is None:
+                raise RuntimeError(f"Unverified external nw_cache for s{sd} ({rsn_ext}); refusing unmanifested/mismatched seed cache.")
+            cand = nw_cache_dir / f"_settled_nonwoven_cnf_s{sd}.json"
+            nw, sha = _load_and_validate_nw_json(cand, sd)
+            tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}"
+            shutil.copy2(cand, tmp)
+            os.replace(tmp, dst)
+            manifest["seeds"][f"s{sd}"] = {
+                "seed": sd,
+                "origin": "IMPORTED_MANIFEST_VERIFIED_CACHE",
+                "init_cnf_sha256": compute_init_cnf_sha256(sd),
+                "settled_file_sha256": sha,
+                "lammps_bin_sha256": ext_ent.get("lammps_bin_sha256") or lmp_bin_sha256,
+                "recorded_utc": _utc_now(),
+            }
+            _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
+            settled_map[sd] = nw
+            sha_map[sd] = sha
+            imported = True
+            print(f"[NW-CACHE s{sd}] Imported manifest-verified H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+
+        if not imported:
             to_settle.append(sd)
 
     if to_settle:
-        def _settle_one(sd: int) -> tuple[int, dict[str, Any], str]:
-            print(f"[NW-SETTLE s{sd}] Running gravity_settle_nonwoven_cnf...", flush=True)
-            nw = s6.gravity_settle_nonwoven_cnf(lmp_bin, seed=sd)
+        def _settle_one(sd: int) -> tuple[int, dict[str, Any] | None, str | None, bool]:
+            print(f"[NW-SETTLE s{sd}] Running deadline-aware gravity_settle_nonwoven_cnf...", flush=True)
+            try:
+                nw = settle_nonwoven_cnf_with_deadline(lmp_bin, sd, deadline_monotonic)
+            except PackTimeLimitExceeded:
+                return sd, None, None, True
             dst = cache_root / f"_settled_nonwoven_cnf_s{sd}.json"
             _atomic_write_json(dst, nw)
             nw_loaded, sha = _load_and_validate_nw_json(dst, sd)
-            return sd, nw_loaded, sha
+            return sd, nw_loaded, sha, False
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(len(to_settle), max(1, workers))) as ex:
             futs = [ex.submit(_settle_one, sd) for sd in to_settle]
             for fut in concurrent.futures.as_completed(futs):
-                sd, nw, sha = fut.result()
-                settled_map[sd] = nw
-                sha_map[sd] = sha
-                print(f"[NW-SETTLE s{sd}] Done H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
+                sd, nw, sha, timed_out = fut.result()
+                if timed_out or nw is None or sha is None:
+                    timed_out_seeds.append(sd)
+                    print(f"[NW-SETTLE TIME-LIMIT] s{sd}", flush=True)
+                else:
+                    manifest["seeds"][f"s{sd}"] = {
+                        "seed": sd,
+                        "origin": "SETTLED_LIVE_WITH_QUALIFIED_LMP",
+                        "init_cnf_sha256": compute_init_cnf_sha256(sd),
+                        "settled_file_sha256": sha,
+                        "lammps_bin_sha256": lmp_bin_sha256,
+                        "recorded_utc": _utc_now(),
+                    }
+                    _atomic_write_json(cache_root / NW_MANIFEST_NAME, manifest)
+                    settled_map[sd] = nw
+                    sha_map[sd] = sha
+                    print(f"[NW-SETTLE s{sd}] Done H={nw.get('settled_height_um')} um sha={sha[:16]}", flush=True)
 
-    return settled_map, sha_map
+    return settled_map, sha_map, sorted(timed_out_seeds)
 
 
 # ---------------------------------------------------------------------------
@@ -2465,8 +3529,9 @@ def _scan_existing_arms(
     specs: list[dict[str, Any]],
     spec_sha_by_id: dict[str, str],
     quarantine_bad: bool,
+    expected_lammps_bin_sha256: str | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
-    """Inspect out_dir/arms/* and verify every arm fail-closed."""
+    """Inspect out_dir/arms/* and verify every arm fail-closed (W23-05 mandatory nw_cache + W23-06 engine SHA)."""
     if quarantine_bad:
         staging_root = out_dir / ".staging"
         if staging_root.is_dir():
@@ -2476,28 +3541,49 @@ def _scan_existing_arms(
 
     verified_by_id: dict[str, dict[str, Any]] = {}
     unverified_diags: dict[str, dict[str, Any]] = {}
-    nw_cache_shas: dict[int, str] = {}
     nw_root = out_dir / "nw_cache"
-    if nw_root.is_dir():
-        for sd in (101, 202, 303):
-            np_f = nw_root / f"_settled_nonwoven_cnf_s{sd}.json"
-            if np_f.is_file():
-                nw_cache_shas[sd] = _sha256_file(np_f)
+    nw_status_by_seed: dict[int, tuple[str | None, str | None, str | None]] = {}
+    for sd in (101, 202, 303):
+        f_sha, ent_nw, ok_nw, rsn_nw = validate_nw_cache_entry(
+            nw_root, sd, expected_lammps_bin_sha256=expected_lammps_bin_sha256
+        )
+        nw_lmp = str(ent_nw.get("lammps_bin_sha256") or "") if (ok_nw and isinstance(ent_nw, dict)) else None
+        nw_status_by_seed[sd] = (f_sha, None, nw_lmp) if ok_nw else (None, rsn_nw, None)
+
     arms_root = out_dir / "arms"
     for sp in specs:
         cid = sp["case_id"]
         arm_dir = arms_root / cid
         if not arm_dir.is_dir():
             continue
-        exp_nw = nw_cache_shas.get(int(sp["seed"])) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
-        ok, reasons, rec, diag = verify_arm_bundle(arm_dir, sp, spec_sha_by_id[cid], expected_nw_sha256=exp_nw)
+        if sp["track_id"] in (TRACK_7C, TRACK_8B1):
+            exp_nw, nw_err, nw_lmp_sha = nw_status_by_seed[int(sp["seed"])]
+        else:
+            exp_nw, nw_err, nw_lmp_sha = None, None, None
+        ok, reasons, rec, diag = verify_arm_bundle(
+            arm_dir,
+            sp,
+            spec_sha_by_id[cid],
+            expected_nw_sha256=exp_nw,
+            nw_cache_error=nw_err,
+            expected_lammps_bin_sha256=expected_lammps_bin_sha256,
+            nw_lammps_bin_sha256=nw_lmp_sha,
+        )
         if ok and rec is not None:
             verified_by_id[cid] = rec
         else:
             diag["reasons"] = reasons
             unverified_diags[cid] = diag
             if quarantine_bad:
-                _quarantine_dir(arm_dir, out_dir, cid, f"corrupt_on_resume_{reasons[0] if reasons else 'bad'}")
+                if "lammps_bin_sha256_mismatch" in reasons:
+                    _preserve_prior_engine_dir(
+                        arm_dir,
+                        out_dir,
+                        str(diag.get("prior_lammps_bin_sha256") or "prior"),
+                        cid,
+                    )
+                else:
+                    _quarantine_dir(arm_dir, out_dir, cid, f"corrupt_on_resume_{reasons[0] if reasons else 'bad'}")
     return verified_by_id, unverified_diags
 
 
@@ -2530,7 +3616,7 @@ def run_all_mode(args: argparse.Namespace) -> int:
                     "qualified": False,
                     "skipped_by_flag": True,
                     "lammps_bin": args.lmp_bin,
-                    "lammps_bin_sha256": None,
+                    "lammps_bin_sha256": str(args.mock_lmp_sha256 or "SKIPPED_MOCK_QUALIFY"),
                     "lammps_version": "SKIPPED",
                 }
             else:
@@ -2539,31 +3625,52 @@ def run_all_mode(args: argparse.Namespace) -> int:
                     f"[LMP-QUAL PASS] {lmp_qual['lammps_version']} sha={lmp_qual['lammps_bin_sha256'][:16]}",
                     flush=True,
                 )
+            active_lmp_sha: str = str(lmp_qual["lammps_bin_sha256"])
 
-            # 2) Verify & reuse existing arms; quarantine stale staging or corrupt/mismatched arms
-            verified_by_id, _ = _scan_existing_arms(out_dir, specs, spec_sha_by_id, quarantine_bad=True)
+            # 2) Verify & reuse existing arms ONLY if spec, nw_cache manifest, AND active lammps_bin_sha256 match!
+            verified_by_id, _ = _scan_existing_arms(
+                out_dir,
+                specs,
+                spec_sha_by_id,
+                quarantine_bad=True,
+                expected_lammps_bin_sha256=active_lmp_sha,
+            )
             for cid in sorted(verified_by_id.keys()):
                 print(f"[REUSE-VERIFIED] {cid}", flush=True)
 
             pending = [sp for sp in specs if sp["case_id"] not in verified_by_id]
 
-            # 3) Prepare settled nonwoven VGCF caches for any pending 7C / 8B1_EXT arms
+            # 3) Prepare settled nonwoven VGCF caches under the same global deadline (W23-05/06/08)
             needed_nw_seeds = sorted({int(sp["seed"]) for sp in pending if sp["track_id"] in (TRACK_7C, TRACK_8B1)})
             settled_by_seed: dict[int, dict[str, Any]] = {}
             nw_sha_by_seed: dict[int, str] = {}
+            timed_out_nw_seeds: list[int] = []
             if needed_nw_seeds:
-                settled_by_seed, nw_sha_by_seed = prepare_settled_nonwoven_caches(
-                    needed_nw_seeds, args.lmp_bin, out_dir, args.nw_cache_dir, args.workers
+                settled_by_seed, nw_sha_by_seed, timed_out_nw_seeds = prepare_settled_nonwoven_caches(
+                    needed_nw_seeds,
+                    args.lmp_bin,
+                    active_lmp_sha,
+                    out_dir,
+                    args.nw_cache_dir,
+                    args.workers,
+                    deadline,
                 )
 
             # 4) Execute pending arms in parallel (longest-first ordering preserved by pending list!)
             time_limited_ids: list[str] = []
             error_map: dict[str, str] = {}
-            if pending:
-                max_w = max(1, min(int(args.workers), len(pending)))
+            runnable_pending: list[dict[str, Any]] = []
+            for sp in pending:
+                if sp["track_id"] in (TRACK_7C, TRACK_8B1) and int(sp["seed"]) in timed_out_nw_seeds:
+                    time_limited_ids.append(sp["case_id"])
+                else:
+                    runnable_pending.append(sp)
+
+            if runnable_pending:
+                max_w = max(1, min(int(args.workers), len(runnable_pending)))
                 with concurrent.futures.ThreadPoolExecutor(max_workers=max_w) as ex:
                     fut_map = {}
-                    for sp in pending:
+                    for sp in runnable_pending:
                         cid = sp["case_id"]
                         sd = int(sp["seed"])
                         nw_obj = settled_by_seed.get(sd) if sp["track_id"] in (TRACK_7C, TRACK_8B1) else None
@@ -2595,7 +3702,13 @@ def run_all_mode(args: argparse.Namespace) -> int:
                             print(f"[ERROR] {cid}: {msg}", file=sys.stderr, flush=True)
 
             # 5) Re-scan ALL arms on disk from scratch before publishing canonical summary!
-            final_verified, final_unverified = _scan_existing_arms(out_dir, specs, spec_sha_by_id, quarantine_bad=False)
+            final_verified, final_unverified = _scan_existing_arms(
+                out_dir,
+                specs,
+                spec_sha_by_id,
+                quarantine_bad=False,
+                expected_lammps_bin_sha256=active_lmp_sha,
+            )
             evaluation = build_pack_evaluation(specs, final_verified, final_unverified, prior_cases_by_id=None)
 
             if len(final_verified) == len(specs) and not error_map and not time_limited_ids:
@@ -2688,9 +3801,14 @@ def analyze_only_mode(args: argparse.Namespace) -> int:
                 prior_cases = prior_info["cases_by_id"]
 
             verified_by_id, unverified_diags = _scan_existing_arms(
-                out_dir, specs, spec_sha_by_id, quarantine_bad=False
+                out_dir,
+                specs,
+                spec_sha_by_id,
+                quarantine_bad=False,
+                expected_lammps_bin_sha256=args.expected_lammps_bin_sha256,
             )
             evaluation = build_pack_evaluation(specs, verified_by_id, unverified_diags, prior_cases_by_id=prior_cases)
+            distinct_bins = sorted({str(r.get("lammps_bin_sha256") or "") for r in verified_by_id.values()})
 
             payload = {
                 "pack_version": PACK_VERSION,
@@ -2702,6 +3820,8 @@ def analyze_only_mode(args: argparse.Namespace) -> int:
                 "timestamp_utc": _utc_now(),
                 "n_scheduled_arms": len(specs),
                 "n_verified_arms": len(verified_by_id),
+                "distinct_lammps_bin_sha256": distinct_bins,
+                "all_verified_engine_binary_homogeneous": len(distinct_bins) <= 1,
                 "verified_case_ids": sorted(verified_by_id.keys()),
                 "unverified_diagnostics": unverified_diags,
                 "prior_archive_summary": (
@@ -2735,6 +3855,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tracks", nargs="+", choices=list(ALL_TRACKS), default=None, help="Optional track subset (non-canonical).")
     ap.add_argument("--qualify-lmp", action="store_true", help="In check-only mode, run 0-step LAMMPS binary qualification.")
     ap.add_argument("--skip-lmp-qualify", action="store_true", help="Skip LAMMPS qualification in run-all (mocked unit tests only).")
+    ap.add_argument("--mock-lmp-sha256", default=None, help="Optional mock engine SHA-256 used only with --skip-lmp-qualify in tests.")
+    ap.add_argument("--expected-lammps-bin-sha256", default=None, help="Optional engine SHA-256 filter for analyze-only.")
     ap.add_argument("--confirm-design-go", action="store_true", help="Required guard for run-all after Codex DESIGN_GO.")
     ap.add_argument("--prior-archive", action="append", default=None, help="Optional prior archive/dir/json for analyze-only.")
     args = ap.parse_args(argv)

@@ -21,7 +21,7 @@
 | **`TRACK_8B1_EXT`** *(별도 탐색)* | **3** | 중력 부직포 VGCF (`3,059`구, `E_CNF=20 GPa`) · Mode II `free-z` 및 45° `mix45` | 통일 **`z_p95`** (`ngrip ≥ 300`) | **`EXPLORATORY_POST_STRUCTURAL_HOLD`** (`prereg_b1_disposition = STRUCTURAL_HOLD_FINAL`) | ① `mix45 mold20 s101 v=0.05`의 `max_disp=1.60 µm` 절단 해소, ② `mold20 mode2_freez v=0.025`의 `s202/s303` 3시드 속도 민감도 탐색 (정식 B1 재개방 아님) |
 
 > **왜 `Track 7C`를 `25·30 MPa` 6런만이 아니라 `{20, 25, 30, 35} MPa` 12런으로 등록하는가 (`C-01` 핵심 보완)**:
-> 선행 Stage 7/7B의 `20 MPa` 및 `35 MPa`는 구형 `max-z` 그립을 사용했고 `20 MPa s101`은 `max_disp=0.80 µm`에서 꼬리가 절단(`truncated=True`)되었으며 `20 MPa s202`는 `f_up = 0.80224`로 `0.80` 경계에 걸쳤다. `25·30 MPa`만 `z_p95`로 추가하면 `20↔25` 및 `30↔35` 경계에서 **그립 방법·절단 규칙이 불일치**해 `C-01` 규약상 폭 `5 MPa` 구간을 주장할 수 없다. `20·35 MPa × 3시드` `z_p95` 기준점 6런을 함께 실행하면 ① 전 4점(`20, 25, 30, 35 MPa`) × 3시드가 **100% 동일 `z_p95` 그립·동일 `max_disp=1.40 µm`·동일 코드/바이너리**로 자급 완결되고, ② `20 MPa s101` 절단이 해소되며, ③ `20 CPU` 동시 스케줄에서 최장 팔(`Track 8B1_EXT`, 약 `6.3 h`) 내부 유휴 코어를 사용하므로 **전체 벽시계 시간 증가가 `0`시간**이다.
+> 선행 Stage 7/7B의 `20 MPa` 및 `35 MPa`는 구형 `max-z` 그립을 사용했고 `20 MPa s101`은 `max_disp=0.80 µm`에서 꼬리가 절단(`truncated=True`)되었으며 `20 MPa s202`는 `f_up = 0.80224`로 `0.80` 경계에 걸쳤다. `25·30 MPa`만 `z_p95`로 추가하면 `20↔25` 및 `30↔35` 경계에서 **그립 방법·절단 규칙이 불일치**해 `C-01` 규약상 폭 `5 MPa` 구간을 주장할 수 없다. `20·35 MPa × 3시드` `z_p95` 기준점 6런을 함께 실행하면 ① 전 4점(`20, 25, 30, 35 MPa`) × 3시드가 **100% 동일 `z_p95` 그립·동일 `max_disp=1.40 µm`·동일 코드/바이너리**로 자급 완결되고, ② `20 MPa s101` 절단이 해소되며, ③ `20 CPU` 동시 스케줄에서 최장 팔(`Track 8B1_EXT`) 내부 유휴 코어를 사용하는 구성이므로 추가 벽시계 시간은 **`0`시간 `[스케줄 추정치 · 현장 실측 전 미확인]`** 으로 예상된다.
 
 ---
 
@@ -58,7 +58,8 @@
    각 시드 `s ∈ {101, 202, 303}`의 4점 `[20, 25, 30, 35] MPa`에 대해:
    - 4점 중 1점이라도 `arm_valid_for_bracket == False`이거나 실측 도달압이 단조 증가하지 않으면 → **`INCOMPLETE_OR_INVALID_LADDER`** (구간 `null`).
    - `OTHER_OR_VGCF_FAILURE`가 존재하거나, 압력이 증가하는데 계층(`HIGH_FUP_CLEAN → GREY_ZONE_* → INTRALAYER_AGC_CLEAN`)이 역전되면 → **`NON_MONOTONE_OR_UNCLASSIFIABLE`** (구간 `null`).
-   - 4점 전부 `HIGH_FUP_CLEAN`이면 **`NO_TRANSITION_ABOVE_35MPa`**, 전부 `INTRALAYER_AGC_CLEAN`이면 **`TRANSITION_BELOW_20MPa`** (구간 `null`).
+   - 4점 전부 `HIGH_FUP_CLEAN`이면 **`ALL_HIGH_IN_TESTED_RANGE`**, 전부 `INTRALAYER_AGC_CLEAN`이면 **`ALL_LOW_IN_TESTED_RANGE`** (시험 구간 `[20, 35] MPa` 밖의 거동은 미관측, 구간 `null`).
+   - 동일 시드 4점이 서로 다른 `lammps_bin_sha256`에서 산출된 경우 **`MIXED_LAMMPS_BINARY_IN_LADDER`** (구간 `null`).
    - 그 외 경우, 가장 높은 `HIGH_FUP_CLEAN` 압력을 `P_lo`, 가장 낮은 `INTRALAYER_AGC_CLEAN` 압력을 `P_hi`라 할 때:
      - `P_lo` 또는 `P_hi`가 부재(양 끝점이 회색구간)이면 → **`UNBRACKETED_GREY_ZONE_ENDPOINT`** (구간 `null`).
      - **`P_hi - P_lo == 5.0 MPa`** (인접 두 관측점에서 깨끗하게 갈림) → **`STRICT_5MPa_BRACKET_QUALIFIED`**:
@@ -89,7 +90,7 @@
 - **재개 및 오프라인 판독 결측 거부 규약**:
   - 5개 시점 중 단 1개라도 `bonds_<stage>.dump`가 누락·0바이트·절단·중복·오형식이거나, `STATE_BONDS_<STAGE>` 원 표식이 누락·비정수·상충·덤프와 불일치하면 `s6b.analyze_bond_stages`는 `dump_matches_lammps = None/False`, 해당 전이 및 `vgcf_bond_stats`는 **`None`(결측)** 으로 남긴다(절대 `len(bset)`이나 캐시 숫자로 대체하지 않는다).
   - `RUN_ALL` 재개 경로에서는 5시점 표식 또는 덤프가 빠진 영수증을 **즉시 비검증으로 거부**(`_preserved_incomplete/` 격리 후 재실행)하며, `ANALYZE_ONLY` 경로에서는 해당 팔의 결합 감사·통계를 **`None`/비검증**으로 표시하고 검증 집계에서 제외한다.
-- **마감응력 및 절단 처분**: 모든 `6C` 팔에 `end_sigma_MPa`, `closing_stress_pct = 100 * |end_sigma_MPa| / sigma_max_MPa`, `truncated = (|end_sigma_MPa| >= 0.01 * sigma_max_MPa)`를 보존한다. 동일 시드 파우치 분모가 절단되거나 비검증이면 해당 시드 강도비는 `null`로 두고, `mold` 팔이 절단(`truncated=True`, 예: `1× mold`에서 `f_stop=10 nN` 조기 정지 시)되면 `G_dem_J_m2_untruncated = null`과 `G_dem_J_m2_observed`를 분리 표기하며, `2×/4×`의 엄격 `> 2.0×` 강도 문턱 판정에는 양쪽 비절단(`truncated == False`)을 요구한다.
+- **마감응력·절단 및 원정밀도 강도비 처분 (`W23-03`)**: 모든 `6C` 팔에 원정밀도 피크 힘 `F_top_max_nN_exact`, `end_sigma_MPa`, `closing_stress_pct = 100 * |end_sigma_MPa| / sigma_max_MPa`, `truncated = (|end_sigma_MPa| >= 0.01 * sigma_max_MPa)`를 보존한다. 동일 시드 파우치 분모가 절단되거나 비검증·엔진 불일치이면 해당 시드 강도비는 `null`로 두고, `mold` 팔이 절단(`truncated=True`)되면 `G_dem_J_m2_untruncated = null`과 `G_dem_J_m2_observed`를 분리 표기한다. `2×/4×`의 엄격 `> 2.0×` 강도 문턱은 표시 반올림 전 원정밀도 피크 힘(`Decimal(F_mold) > 2 * Decimal(F_pouch)`, 동일 면적 기준)으로 먼저 채점하고, 양쪽 비절단(`truncated == False`) 및 동일 엔진 바이너리를 요구한다.
 
 ---
 
@@ -100,17 +101,17 @@
   1. `S8_mix45_mold20_s101_v0p05_p95_ext`: `mix45`, Mold `150→20→0 MPa`, `s101`, `v=0.05 m/s`, **`max_disp_um = 1.60`** (기존 `1.20 µm`에서 유일하게 `truncated=True`, `end_T_eff=0.02096 MPa`로 `FAIL`한 팔의 완전 분리 확인).
   2. `S8_mode2_freez_mold20_s202_v0p025_p95`: `mode2_freez`, Mold `150→20→0 MPa`, `s202`, `v=0.025 m/s`, `max_disp_um = 0.80` (기존 `s101 v=0.025`와 함께 `mold20 mode2_freez` 3시드 속도 민감도 확인).
   3. `S8_mode2_freez_mold20_s303_v0p025_p95`: `mode2_freez`, Mold `150→20→0 MPa`, `s303`, `v=0.025 m/s`, `max_disp_um = 0.80`.
-- **검증 및 해석 경계 (`R2-B102`)**: `s8.parse_shear_trace`의 엄격 9열 검사(`dup_steps == 0`, `nonfinite_rows == 0`, `malformed_rows == 0`)와 `STATE_GRIP` (`ngrip ≥ 300`)·`STATE_DONE` 원표식 일치를 강제한다. 속도 비교 시 `Δτ_max`와 함께 `ΔG_II,excess` 및 `max|σ_zz|/τ_max`를 병기하며, 준정적 극한 도달이나 단독 기전 귀속을 주장하지 않는다.
+- **검증 및 해석 경계 (`R2-B102` · `W23-04` · `W23-07`)**: `s8.parse_shear_trace`의 엄격 9열 검사(`dup_steps == 0`, `has_nonfinite == False`, `has_malformed == False`)와 더불어, `mode2_freez`는 등록 행정 전체(`6,400,000`걸음 · `0.80 µm` · `32,001`행) 도달을, `mix45`는 등록 조기 정지 조건 충족 또는 상한(`1.60 µm` · `6,400,000`걸음) 완주를 강제한다. `STATE_GRIP` (`ngrip ≥ 300`) 및 `STATE_DONE`의 4개 표식(`ux`, `uz`, `Fx`, `Fz`) 모두를 마지막 원시 행과 직접 대조한다. 오프라인 과거 `v=0.05` 속도 비교 시에는 시드·방식·속도·하중 경로·그립·유한성·출처가 모두 검증된 과거 팔만 허용하며, 모순·미확인 시 속도 변화율은 `null`로 둔다. 속도 비교 시 `Δτ_max`와 함께 `ΔG_II,excess` 및 `max|σ_zz|/τ_max`를 병기하며, 준정적 극한 도달이나 단독 기전 귀속을 주장하지 않는다.
 
 ---
 
 ## 4. 재개·게시·잠금·자원 예산 규약 (`X-01` 및 `ibb` 20 CPU 실행 계획)
 
 1. **OS 커널 배타 잠금**: `RUN_ALL`과 `ANALYZE_ONLY` 모두 출력 폴더의 `.wad_followup_pack.lock`에 OS 커널 배타 잠금(`fcntl.flock` / `msvcrt.locking`, 잠금 파일 삭제 금지)을 전체 읽기→검증→게시 구간 동안 보유한다. 활성 잠금 보유 중 동시 실행은 즉시 `rc=1`로 차단하고, 소유자 비정상 종료(`os._exit`) 후에는 OS 자동 해제로 즉시 복구된다.
-2. **불변 `spec_sha256` 및 원시 파일↔영수증 전수 대조**: 모든 팔 영수증은 스크립트 SHA-256·사양·초기 기하 다이제스트를 결속한 `spec_sha256`과 모든 아카이빙 원시 파일의 SHA-256을 기록한다. 재개와 `ANALYZE_ONLY` 양쪽에서 `pull_trace`/`peel_curve`/`shear_trace`, `engine_state_markers.txt`, `contacts_raw`, `atoms_key_endpoints`, `pairs_end`, 그리고 `6C`의 5시점 `bonds_*.dump`로부터 모든 핵심 수치를 직접 재계산해 영수증과 대조한다. 불일치·변조·결측 팔은 절대 게시하지 않는다.
+2. **불변 `spec_sha256`·정착 매니페스트·바이너리 신원 및 원시 파일↔영수증 전수 대조 (`W23-01/02/05/06`)**: 모든 팔 영수증은 스크립트 SHA-256·사양·초기 기하 다이제스트를 결속한 `spec_sha256`, 활성 자격 `lammps_bin_sha256`, 정착 캐시 `nw_settled_sha256` (`nw_cache_manifest.json`으로 시드별 정착 전 기하 지문·`angles_deg`·정착 출력 해시 결속), 그리고 모든 아카이빙 원시 파일의 SHA-256을 기록한다. 재개와 `ANALYZE_ONLY` 양쪽에서 `pull_trace`(청크 경계 외 중복 및 상충 힘 표본 전면 거부, 원시 중복 수와 정제 CSV 중복 수 분리 기록), `peel_curve`/`shear_trace`, `engine_state_markers.txt`, `atoms_key_endpoints`(양 프레임 ID 유일성·동일 집합·동일 타입·생성 bed 총원 `3,059`/`3,063` 및 덤프 시각 일치), `pairs_step0`/`pairs_end`/`pairs_peak_comp`, 그리고 `6C`의 5시점 `bonds_*.dump`로부터 모든 핵심 수치를 직접 재계산해 영수증과 대조한다. 재개 시 이전 엔진 바이너리 팔은 `_preserved_prior_engine/`에 보존하되 새 엔진 검증 세트와 섞지 않는다.
 3. **고유 스테이징→검증→원자 게시 및 오프라인 격리**: 각 팔은 `.staging/<case_id>.<pid>.<uuid>/`에서 자체 검증 통과 후에만 `arms/<case_id>/`로 원자 이동한다. `ANALYZE_ONLY`는 본 실행 요약(`wad_followup_summary.json`)을 덮어쓰지 않고 `wad_followup_offline_analysis.json`에만 기록하며, 선택적 과거 아카이브(`--prior-archive`) 로더는 입력 순서 무관·동일 바이트 멱등·상충 바이트 즉시 `rc=1` 거부(산출물 `0`건)로 동작한다.
-4. **대상 머신 `lmp_serial` 자격 확인 (`--qualify-lmp`)**: 실행 전 `0` 본스텝 사전 점검에서 `lmp_serial` 바이너리 SHA-256·버전 및 필수 스타일(`units micro`, `atom_style bpm/sphere`, `pair_style granular jkr`, `bond_style bpm/rotational`, `fix wall/gran`, `fix rigid/nve`, `compute property/local btype batom1 batom2`) 가용성을 현장 확인한다.
-5. **실측 기반 `ibb` 20 CPU 예산 (`--partition=cpu --qos=cpu-60`, `--time=10:00:00`, `--limit-s 30600`)**:
-   - 최장 팔 우선 스케줄링: `Track 8B1_EXT` 3런(선행 `ibb` 실측 `18,211–22,666 s` ≈ `5.1–6.3 h`; `mix45_ext 1.60` 추정 `~6.0–6.7 h`) → `Track 6C` 몰드 6런(`~1.7–2.3 h`) → `Track 7C` 12런(`~1.3–1.8 h`, 선행 `50 MPa` `6,518 s`) → `Track 6C` 파우치 2런(`~0.8 h`).
-   - `20` 워커 동시 실행 시 예상 벽시계 시간 **`6.3–6.8 h`** (`--limit-s = 30600 s = 8.5 h`, Slurm `10.0 h` 마감 전 `1.5 h` 아카이브 여유 확보). 시간 초과(`rc=2`) 시에도 이미 완료·검증된 팔을 보존해 부분 회수한다.
+4. **대상 머신 `lmp_serial` 자격 확인 (`--qualify-lmp`, `W23-09`)**: 실행 전 `0` 본스텝 사전 점검(5원자·비퇴화 3원자 강체 삼각형 + 1개 파단형 BPM 결합)에서 `lmp_serial` 바이너리 SHA-256·버전, 필수 스타일(`units micro`, `atom_style bpm/sphere`, `pair_style granular jkr`, `bond_style bpm/rotational`, `fix wall/gran`, `fix rigid/nve`, `compute property/local btype batom1 batom2`), 그리고 `STATE_QUAL_BONDS` 표식의 엄격 정수값(`1`)과 덤프 일치를 현장 확인한다.
+5. **`ibb` 20 CPU 자원 예산 (`--partition=cpu --qos=cpu-60`, `--time=10:00:00`, `--limit-s 30600`, `W23-08`)**:
+   - 최장 팔 우선 스케줄링 (`[스케줄 추정치 · 현장 실측 전 미확인]`): `Track 8B1_EXT` 3런(선행 `ibb` 유사 조건 `18,211–22,666 s`, `mix45_ext 1.60` 추정 `~6.0–6.7 h`) → `Track 6C` 몰드 6런(추정 `~1.7–2.3 h`) → `Track 7C` 12런(추정 `~1.3–1.8 h`) → `Track 6C` 파우치 2런(추정 `~0.8 h`).
+   - `20` 워커 동시 실행 시 예상 벽시계 시간은 **`6.3–6.8 h` `[스케줄 추정치 · 현장 실측 전 미확인]`** 이며, 정착 단계와 본 팔 실행 모두에 동일한 전역 마감시각(`--limit-s = 30600 s = 8.5 h`, Slurm `10.0 h` 마감 전 `1.5 h` 아카이브 여유)을 전달한다. 시간 초과(`rc=2`) 시에도 이미 완료·검증된 팔을 보존해 부분 회수한다.
    - 실행 스크립트는 `--confirm-design-go` 가드를 요구하며, Codex 사전 심사 **`DESIGN_GO`** 전에는 현장 제출을 금지한다.
