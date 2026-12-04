@@ -102,19 +102,20 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
         "panel at most). While keeping this consistent calm brand tone, make EVERY episode's story, cast, location, camera "
         "angles, and topic completely fresh (do NOT clone yesterday's poses/layout; characters may change freely every day; "
         "NO '1컷/2컷' caption boxes). Keep time-of-day actions 100% realistic for Korean daily life! "
-        "PRODUCTION WORKFLOW (ZERO GARBLED HANGUL ON BUBBLES & SCREENS): "
+        "PRODUCTION WORKFLOW (ZERO GARBLED HANGUL + NATURAL AESTHETIC FINISH): "
         "1) SPEECH BUBBLES: Draw clean EMPTY BLANK WHITE speech bubbles (crisp black outline + accurate speaker tails + "
-        "generous white interior space, NO Korean text inside speech bubbles or out-of-frame bottom footer). "
-        "2) ON-SCREEN & PROP TEXT (SMARTPHONES, BUTTONS, POPUPS, MONITORS, SIGNS): For key phone screens, checkout buttons, "
-        "and notification popups that display important Korean text or market numbers, leave the interior text area cleanly "
-        "BLANK solid/soft-gradient UI panels (with clean icons/frames only, NO tiny garbled text) so scripts/letter_comic.py "
-        "typesets all screen text with exact tilt angle and razor-sharp vector fonts; for background monitors or tiny props, "
-        "draw ONLY clean minimal chart lines/shapes/icons (NEVER unreadable gibberish Korean); for large top titles or "
-        "hand-drawn SFX drawn directly in the artwork, render extra-large, high-contrast, flat-plane crisp bold Korean glyphs "
-        "with short words (<=6 chars) and zero perspective distortion. "
-        "3) POST-PROCESSING LETTERING: scripts/letter_comic.py typesets all speech bubbles in MaplestoryOTFBold (메이플스토리 Bold), "
-        "all phone/button/popup screen text in crisp NanumSquareRoundEB/B matched to each screen's tilt and background tone, "
-        "and the exact out-of-frame footer ('YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.') with zero broken Hangul." + cameo_hint
+        "generous white interior space, NO Korean text inside speech bubbles or out-of-frame bottom footer) so "
+        "scripts/letter_comic.py typesets all dialogue in unified MaplestoryOTFBold (메이플스토리 Bold) and the exact "
+        "out-of-frame footer ('YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.') with zero broken Hangul. "
+        "2) ON-SCREEN & PROP TEXT (SMARTPHONES, BUTTONS, POPUPS, TITLES, SFX): Render key smartphone screen numbers/text, "
+        "buttons, top banner title, and hand-drawn SFX DIRECTLY and NATURALLY into the illustration with crisp, bold, "
+        "high-contrast, ultra-legible Korean Hangul that matches the gouache art texture (give phone screens generous size, "
+        "keep text short at 1-3 lines of 2-3 words max, avoid complex stacked consonants on tiny props, NO harsh perspective "
+        "skew, NO cluttered tiny subtext). For background monitors or tiny distant phones, draw ONLY minimal chart lines, "
+        "bars, and simple icons (NEVER unreadable gibberish Korean). "
+        "3) SURGICAL TOUCH-UP ONLY: Preserve organically well-rendered screen text untouched for maximum visual harmony — "
+        "never slap visible rectangular sticker patches over textured screens; only apply seamless feathered touch-ups "
+        "via scripts/letter_comic.py if an actual Hangul typo or broken glyph appears on a prop." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')

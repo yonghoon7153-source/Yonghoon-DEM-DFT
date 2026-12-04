@@ -18,7 +18,7 @@ from collections import deque
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
@@ -305,32 +305,42 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=float(b.get("angle", 0.0)), spacing=spacing)
         applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)]})
 
-    # Optional crisp prop labels (phones, buttons, popups — supports flat fill or vertical screen gradient)
+    # Optional crisp prop labels (phones, buttons, popups — supports feathered seamless blending & gradient)
     for lb in spec.get("labels", []):
+        feather_px = float(lb.get("feather_px", 0.0))
         if "polygon" in lb:
             pts = [tuple(pt) for pt in lb["polygon"]]
+            mask_poly = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(mask_poly).polygon(pts, fill=255)
+            if feather_px > 0:
+                mask_poly = mask_poly.filter(ImageFilter.GaussianBlur(radius=feather_px))
+            patch_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            pd = ImageDraw.Draw(patch_layer)
             if "gradient" in lb:
                 c0, c1 = lb["gradient"]
                 ys = [p[1] for p in pts]
                 xs = [p[0] for p in pts]
-                gy0, gy1 = int(min(ys)), int(max(ys))
-                gx0, gx1 = int(min(xs)), int(max(xs))
-                mask_poly = Image.new("L", (w, h), 0)
-                ImageDraw.Draw(mask_poly).polygon(pts, fill=255)
-                grad_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-                gd = ImageDraw.Draw(grad_layer)
+                gy0, gy1 = max(0, int(min(ys)) - 4), min(h - 1, int(max(ys)) + 4)
+                gx0, gx1 = max(0, int(min(xs)) - 4), min(w - 1, int(max(xs)) + 4)
                 span = max(1, gy1 - gy0)
                 for y in range(gy0, gy1 + 1):
                     t = (y - gy0) / span
                     col = tuple(int(round(c0[i] * (1.0 - t) + c1[i] * t)) for i in range(4))
-                    gd.line([(gx0, y), (gx1, y)], fill=col)
-                img.paste(grad_layer, (0, 0), mask_poly)
+                    pd.line([(gx0, y), (gx1, y)], fill=col)
             else:
                 bg = tuple(lb["bg_rgba"]) if "bg_rgba" in lb else img.getpixel(tuple(lb["bg_sample"]))
-                draw.polygon(pts, fill=bg)
+                pd.rectangle([0, 0, w, h], fill=bg)
+            img.paste(patch_layer, (0, 0), mask_poly)
         elif "rect" in lb:
             bg = tuple(lb["bg_rgba"]) if "bg_rgba" in lb else img.getpixel(tuple(lb["bg_sample"]))
-            draw.rectangle(lb["rect"], fill=bg)
+            if feather_px > 0:
+                mask_rect = Image.new("L", (w, h), 0)
+                ImageDraw.Draw(mask_rect).rectangle(lb["rect"], fill=255)
+                mask_rect = mask_rect.filter(ImageFilter.GaussianBlur(radius=feather_px))
+                patch_layer = Image.new("RGBA", (w, h), bg)
+                img.paste(patch_layer, (0, 0), mask_rect)
+            else:
+                draw.rectangle(lb["rect"], fill=bg)
         for item in lb.get("texts", []):
             fp = resolve_font(item.get("weight", "bold"))
             fobj = ImageFont.truetype(str(fp), int(item["size"]))
