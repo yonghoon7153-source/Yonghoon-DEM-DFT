@@ -28,6 +28,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -645,20 +646,18 @@ def _fill_missing_se_voxel_grain_ids_bspline_invariant(
         if weights_by_gid:
             totals = [(gid_k, math.fsum(sorted(w_list))) for gid_k, w_list in weights_by_gid.items()]
             max_w = max(w for _, w in totals)
-            tol_w = 1e-12 * max(max_w, 1e-30)
-            best_gid = min(gid_k for gid_k, w in totals if (max_w - w) <= tol_w)
+            best_gid = min(gid_k for gid_k, w in totals if w == max_w)
             vox_se_gid[vx_i, vy_i, vz_i] = np.int64(best_gid)
             filled += 1
         else:
-            # Nearest valid SE point fallback (periodic x/y MIC, bounded z), tie-broken by smallest gid
+            # Nearest valid SE point fallback (periodic x/y MIC, bounded z), exact tie-break by smallest gid
             cand = near_idx if len(near_idx) > 0 else np.arange(len(se_arr), dtype=np.int64)
             ok_g = g_se[cand] >= 0
             if np.any(ok_g):
                 c_ok = cand[ok_g]
                 d2 = ddx[c_ok] ** 2 + ddy[c_ok] ** 2 + ddz[c_ok] ** 2
                 min_d2 = float(np.min(d2))
-                tol_d2 = 1e-12 * max(min_d2, 1e-30)
-                best_gid = int(np.min(g_se[c_ok][d2 <= min_d2 + tol_d2]))
+                best_gid = int(np.min(g_se[c_ok][d2 == min_d2]))
                 vox_se_gid[vx_i, vy_i, vz_i] = np.int64(best_gid)
                 filled += 1
     return filled
@@ -1572,10 +1571,10 @@ def _check_arm_common_qc(tag, arm, reasons):
         reasons.append(f"{tag}_recontact_after_detach")
     ke_am = _extract_finite_float(arm, "ke_am_over_wext_target", tag, reasons)
     ke_se = _extract_finite_float(arm, "ke_se_over_wext_target", tag, reasons)
-    if ke_am is not None and not (_dec_num(ke_am) < Decimal("0.01")):
-        reasons.append(f"{tag}_ke_am_over_wext={ke_am:.6f}>=0.01")
-    if ke_se is not None and not (_dec_num(ke_se) < Decimal("0.01")):
-        reasons.append(f"{tag}_ke_se_over_wext={ke_se:.6f}>=0.01")
+    if ke_am is not None and not (Decimal("0") <= _dec_num(ke_am) < Decimal("0.01")):
+        reasons.append(f"{tag}_ke_am_over_wext={ke_am:.6f}_out_of_[0,0.01)")
+    if ke_se is not None and not (Decimal("0") <= _dec_num(ke_se) < Decimal("0.01")):
+        reasons.append(f"{tag}_ke_se_over_wext={ke_se:.6f}_out_of_[0,0.01)")
     vl = arm.get("voxel_load")
     if not isinstance(vl, dict):
         reasons.append(f"missing:{tag}.voxel_load")
@@ -1831,6 +1830,384 @@ def evaluate_3way_selection_verdict(res_cand, res_oracle, res_cand_vhalf=None):
     )
 
 
+_HEX64_LOWER_RE = re.compile(r"\A[0-9a-f]{64}\Z")
+_HEX64_ANYCASE_RE = re.compile(r"\A[0-9a-fA-F]{64}\Z")
+
+WAVE1C_COMMON_SPEC = dict(
+    am_model="full_mpm",
+    am_vox_source="deformed_mpm_points",
+    box_um=(20.0, 20.0, 18.0),
+    d_am_um=6.0,
+    d_se_um=1.0,
+    target_gpa=0.30,
+    mu_se_se=0.0,
+    mu_am_am=0.25,
+    e_se_gpa=22.06,
+    nu_se=0.36,
+    sigma_y_se_gpa=0.30,
+    e_am_gpa=140.0,
+    nu_am=0.25,
+    damp_load_dev_zeta=0.0,
+    damp_unload_zeta=0.05,
+    k_am=4,
+    k_se=8,
+    n_fields=12,
+)
+
+# Registered §3 Wave 1C 9-arm table (Model 3 full_mpm qualification pack)
+WAVE1C_REGISTERED_ARMS = {
+    "w1c_m3_mu25_v010_s101": dict(mu_am_se=0.25, platen_mach=0.01, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu25_v005_s101": dict(mu_am_se=0.25, platen_mach=0.005, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu25_v0025_s101": dict(mu_am_se=0.25, platen_mach=0.0025, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu00_v005_s101": dict(mu_am_se=0.0, platen_mach=0.005, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu00_v0025_s101": dict(mu_am_se=0.0, platen_mach=0.0025, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu25_v005_6c_sh05": dict(mu_am_se=0.25, platen_mach=0.005, cells_per_d_se=6, shift_dx=(0.5, 0.5, 0.5), seed=101),
+    "w1c_m3_mu25_v005_8c": dict(mu_am_se=0.25, platen_mach=0.005, cells_per_d_se=8, shift_dx=(0.0, 0.0, 0.0), seed=101),
+    "w1c_m3_mu25_v005_s202": dict(mu_am_se=0.25, platen_mach=0.005, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=202),
+    "w1c_m3_mu25_v005_s303": dict(mu_am_se=0.25, platen_mach=0.005, cells_per_d_se=6, shift_dx=(0.0, 0.0, 0.0), seed=303),
+}
+
+# Registered Wave 1C EVAL_M3_QS pairs: role -> (arm_v_name, arm_vhalf_name, is_auxiliary)
+WAVE1C_QS_REGISTERED_PAIRS = {
+    "primary_mu25": ("w1c_m3_mu25_v005_s101", "w1c_m3_mu25_v0025_s101", False),
+    "primary_mu00": ("w1c_m3_mu00_v005_s101", "w1c_m3_mu00_v0025_s101", False),
+    "aux_mu25_v010_v005": ("w1c_m3_mu25_v010_s101", "w1c_m3_mu25_v005_s101", True),
+}
+
+WAVE1C_TARGET_PRESSURE_REL_TOL = "0.15"
+WAVE1C_PAIR_PRESSURE_REL_TOL = "0.10"
+
+
+def _validate_pack_sha256_strict(val, tag, reasons):
+    """Validate canonical lowercase 64-hex SHA-256 and return 32-byte digest (W1C-R1-03).
+
+    Rejects uppercase hex, trailing newlines, non-hex, and wrong lengths. For uppercase 64-hex,
+    still returns the decoded 32-byte digest alongside recording the format failure so duplicate
+    detection also fires simultaneously.
+    """
+    if not isinstance(val, str) or not val:
+        reasons.append(f"missing:{tag}.pack_sha256")
+        return None
+    if len(val) == 64 and _HEX64_LOWER_RE.fullmatch(val):
+        return bytes.fromhex(val)
+    if len(val) == 64 and _HEX64_ANYCASE_RE.fullmatch(val):
+        reasons.append(f"noncanonical_uppercase_pack_sha256:{tag}")
+        return bytes.fromhex(val.lower())
+    reasons.append(f"invalid_pack_sha256_format:{tag}")
+    return None
+
+
+def _check_field_counts_registered(tag, arm, reasons, *, require_wave1c=True):
+    """Validate multi-field counts (k_am=4, k_se=8, n_fields=12 for Wave 1C full_mpm; W1C-R1-02)."""
+    kam = arm.get("k_am")
+    kse = arm.get("k_se")
+    nf = arm.get("n_fields")
+    if require_wave1c:
+        if not _is_strict_nonneg_int(kam, expected=WAVE1C_COMMON_SPEC["k_am"]):
+            reasons.append(f"{tag}_k_am_not_registered:{kam!r}!=4")
+        if not _is_strict_nonneg_int(kse, expected=WAVE1C_COMMON_SPEC["k_se"]):
+            reasons.append(f"{tag}_k_se_not_registered:{kse!r}!=8")
+        if not _is_strict_nonneg_int(nf, expected=WAVE1C_COMMON_SPEC["n_fields"]):
+            reasons.append(f"{tag}_n_fields_not_registered:{nf!r}!=12")
+    else:
+        for fk, fv in (("k_am", kam), ("k_se", kse), ("n_fields", nf)):
+            if fk in arm and (not _is_strict_nonneg_int(fv) or int(fv) <= 0):
+                reasons.append(f"invalid:{tag}.{fk}")
+        if all(fk in arm for fk in ("k_am", "k_se", "n_fields")):
+            if _is_strict_nonneg_int(kam) and _is_strict_nonneg_int(kse) and _is_strict_nonneg_int(nf):
+                if int(kam) + int(kse) != int(nf):
+                    reasons.append(f"{tag}_field_sum_mismatch:{kam}+{kse}!={nf}")
+
+
+def _check_wave1c_registered_role(tag, arm, vl, expected_arm_name, reasons, *, require_exact_name=False):
+    """Bind a Wave 1C receipt strictly to its registered §3 arm role (W1C-R1-02)."""
+    spec = WAVE1C_REGISTERED_ARMS.get(expected_arm_name)
+    if spec is None:
+        reasons.append(f"{tag}_unknown_wave1c_role:{expected_arm_name!r}")
+        return
+    name_got = arm.get("name")
+    if not isinstance(name_got, str) or not name_got.strip():
+        reasons.append(f"missing:{tag}.name")
+    elif require_exact_name and name_got != expected_arm_name:
+        reasons.append(f"{tag}_name_mismatch:got={name_got!r}_expected={expected_arm_name!r}")
+    elif name_got in WAVE1C_REGISTERED_ARMS and name_got != expected_arm_name:
+        reasons.append(f"{tag}_registered_name_role_mismatch:got={name_got!r}_expected={expected_arm_name!r}")
+
+    if arm.get("am_model") != WAVE1C_COMMON_SPEC["am_model"]:
+        reasons.append(f"{tag}_am_model_not_registered:{arm.get('am_model')!r}!=full_mpm")
+    if vl.get("am_vox_source") != WAVE1C_COMMON_SPEC["am_vox_source"]:
+        reasons.append(f"{tag}_am_vox_source_not_registered:{vl.get('am_vox_source')!r}!=deformed_mpm_points")
+
+    _check_field_counts_registered(tag, arm, reasons, require_wave1c=True)
+
+    if not _is_strict_nonneg_int(arm.get("seed"), expected=spec["seed"]):
+        reasons.append(f"{tag}_seed_not_registered:{arm.get('seed')!r}!={spec['seed']}")
+    if not _is_strict_nonneg_int(arm.get("cells_per_d_se"), expected=spec["cells_per_d_se"]):
+        reasons.append(f"{tag}_cells_not_registered:{arm.get('cells_per_d_se')!r}!={spec['cells_per_d_se']}")
+
+    sh = _parse_explicit_receipt_shift_dx(arm, f"{tag}_role", [])
+    if sh is not None and any(abs(sh[i] - spec["shift_dx"][i]) > 1e-6 for i in range(3)):
+        reasons.append(f"{tag}_shift_not_registered:{sh}!={spec['shift_dx']}")
+
+    box = arm.get("box_um")
+    if not (
+        isinstance(box, (list, tuple))
+        and len(box) == 3
+        and all(isinstance(v, (int, float)) and not isinstance(v, bool) and abs(float(v) - exp_v) <= 1e-6 for v, exp_v in zip(box, WAVE1C_COMMON_SPEC["box_um"]))
+    ):
+        reasons.append(f"{tag}_box_um_not_registered:{box!r}")
+
+    for k, exp_v in (
+        ("mu_am_se", spec["mu_am_se"]),
+        ("platen_mach", spec["platen_mach"]),
+        ("d_am_um", WAVE1C_COMMON_SPEC["d_am_um"]),
+        ("d_se_um", WAVE1C_COMMON_SPEC["d_se_um"]),
+        ("target_gpa", WAVE1C_COMMON_SPEC["target_gpa"]),
+        ("mu_se_se", WAVE1C_COMMON_SPEC["mu_se_se"]),
+        ("mu_am_am", WAVE1C_COMMON_SPEC["mu_am_am"]),
+        ("e_se_gpa", WAVE1C_COMMON_SPEC["e_se_gpa"]),
+        ("nu_se", WAVE1C_COMMON_SPEC["nu_se"]),
+        ("sigma_y_se_gpa", WAVE1C_COMMON_SPEC["sigma_y_se_gpa"]),
+        ("e_am_gpa", WAVE1C_COMMON_SPEC["e_am_gpa"]),
+        ("nu_am", WAVE1C_COMMON_SPEC["nu_am"]),
+        ("damp_load_dev_zeta", WAVE1C_COMMON_SPEC["damp_load_dev_zeta"]),
+        ("damp_unload_zeta", WAVE1C_COMMON_SPEC["damp_unload_zeta"]),
+    ):
+        got_v = _extract_finite_float(arm, k, f"{tag}_role", reasons)
+        if got_v is not None and abs(got_v - exp_v) > 1e-9:
+            reasons.append(f"{tag}_{k}_not_registered:{got_v}!={exp_v}")
+
+
+def _check_arm_target_pressure_band(tag, arm, reasons, *, max_rel_dev=WAVE1C_TARGET_PRESSURE_REL_TOL):
+    """Fail-closed achieved target-pressure band & trace-row consistency check (W1C-R1-04).
+
+    Verifies that top & bottom plate achieved pressures at the load_target instant are finite,
+    consistent with the recorded trace phase=='load_target' row, satisfy p_top >= target_gpa,
+    and lie within strict Decimal relative band < max_rel_dev of nominal target_gpa.
+    """
+    tgt = _extract_finite_float(arm, "target_gpa", tag, reasons)
+    pt = _extract_finite_float(arm, "p_top_at_target_gpa", tag, reasons)
+    pb = _extract_finite_float(arm, "p_bot_at_target_gpa", tag, reasons)
+    if tgt is None or tgt <= 0.0:
+        if tgt is not None:
+            reasons.append(f"nonpositive:{tag}.target_gpa")
+        return None
+    if pt is None or pb is None:
+        return None
+    d_tgt = _dec_num(tgt)
+    d_pt = _dec_num(pt)
+    d_pb = _dec_num(pb)
+    if d_pt < d_tgt:
+        reasons.append(f"{tag}_p_top_at_target_below_nominal:{pt:.5f}<{tgt:.5f}")
+    if pb <= 0.0:
+        reasons.append(f"nonpositive:{tag}.p_bot_at_target_gpa")
+    if not _dec_rel_lt(pt, tgt, max_rel_dev):
+        rel_pt = float(abs(d_pt - d_tgt) / d_tgt)
+        reasons.append(f"{tag}_p_top_target_overshoot_or_dev:{pt:.5f}_vs_{tgt:.5f}_rel={rel_pt:.5f}>={max_rel_dev}")
+    if not _dec_rel_lt(pb, tgt, max_rel_dev):
+        rel_pb = float(abs(d_pb - d_tgt) / d_tgt)
+        reasons.append(f"{tag}_p_bot_target_dev:{pb:.5f}_vs_{tgt:.5f}_rel={rel_pb:.5f}>={max_rel_dev}")
+
+    tr = arm.get("trace")
+    lt_rows = [row for row in tr if isinstance(row, dict) and row.get("phase") == "load_target"] if isinstance(tr, list) else []
+    if not lt_rows:
+        reasons.append(f"{tag}_missing_trace_load_target_row_for_pressure")
+    else:
+        row = lt_rows[-1]
+        tr_pt = _extract_finite_float(row, "p_top_gpa", f"{tag}.trace.load_target", reasons)
+        tr_pb = _extract_finite_float(row, "p_bot_gpa", f"{tag}.trace.load_target", reasons)
+        if tr_pt is not None and abs(tr_pt - pt) > 2e-5:
+            reasons.append(f"{tag}_p_top_trace_vs_receipt_mismatch:{tr_pt:.5f}_vs_{pt:.5f}")
+        if tr_pb is not None and abs(tr_pb - pb) > 2e-5:
+            reasons.append(f"{tag}_p_bot_trace_vs_receipt_mismatch:{tr_pb:.5f}_vs_{pb:.5f}")
+
+    return dict(
+        target_gpa=tgt,
+        p_top_gpa=pt,
+        p_bot_gpa=pb,
+        p_mean_gpa=0.5 * (pt + pb),
+    )
+
+
+def _check_pair_achieved_pressure_parity(a_tag, pa, b_tag, pb, reasons, *, max_rel_diff=WAVE1C_PAIR_PRESSURE_REL_TOL):
+    """Fail-closed inter-arm achieved target-pressure parity check (W1C-R1-04)."""
+    if pa is None or pb is None:
+        return None
+    tgt = pa["target_gpa"]
+    d_tgt = _dec_num(tgt)
+    d_tol = Decimal(str(max_rel_diff))
+    d_pt_rel = abs(_dec_num(pa["p_top_gpa"]) - _dec_num(pb["p_top_gpa"])) / d_tgt
+    d_pb_rel = abs(_dec_num(pa["p_bot_gpa"]) - _dec_num(pb["p_bot_gpa"])) / d_tgt
+    d_pm_rel = abs(_dec_num(pa["p_mean_gpa"]) - _dec_num(pb["p_mean_gpa"])) / d_tgt
+    if not (d_pt_rel < d_tol):
+        reasons.append(
+            f"achieved_pressure_top_mismatch:{a_tag}={pa['p_top_gpa']:.5f}_vs_{b_tag}={pb['p_top_gpa']:.5f}_rel={float(d_pt_rel):.5f}>={max_rel_diff}"
+        )
+    if not (d_pb_rel < d_tol):
+        reasons.append(
+            f"achieved_pressure_bot_mismatch:{a_tag}={pa['p_bot_gpa']:.5f}_vs_{b_tag}={pb['p_bot_gpa']:.5f}_rel={float(d_pb_rel):.5f}>={max_rel_diff}"
+        )
+    if not (d_pm_rel < d_tol):
+        reasons.append(
+            f"achieved_pressure_mean_mismatch:{a_tag}={pa['p_mean_gpa']:.5f}_vs_{b_tag}={pb['p_mean_gpa']:.5f}_rel={float(d_pm_rel):.5f}>={max_rel_diff}"
+        )
+    return dict(
+        d_p_top_rel_target=round(float(d_pt_rel), 5),
+        d_p_bot_rel_target=round(float(d_pb_rel), 5),
+        d_p_mean_rel_target=round(float(d_pm_rel), 5),
+    )
+
+
+def verify_wave1c_arm_bundle(arm_name, json_path, npz_path):
+    """Fail-closed technical & identity verifier for one Wave 1C arm (JSON + NPZ cross-binding; W1C-R1-01/02/03)."""
+    reasons = []
+    if arm_name not in WAVE1C_REGISTERED_ARMS:
+        return dict(verified=False, arm_name=arm_name, fail_reasons=[f"unregistered_arm_name:{arm_name!r}"])
+    jp = Path(json_path)
+    np_p = Path(npz_path)
+    if not jp.is_file() or jp.stat().st_size == 0:
+        reasons.append("missing_or_empty_json")
+    if not np_p.is_file() or np_p.stat().st_size == 0:
+        reasons.append("missing_or_empty_npz")
+    if reasons:
+        return dict(verified=False, arm_name=arm_name, fail_reasons=reasons)
+
+    try:
+        arm = json.loads(jp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return dict(verified=False, arm_name=arm_name, fail_reasons=[f"corrupt_json:{exc}"])
+    if not isinstance(arm, dict):
+        return dict(verified=False, arm_name=arm_name, fail_reasons=["json_root_not_dict"])
+
+    if arm.get("status") != "AM_3WAY_PASS":
+        reasons.append(f"arm_status_not_pass:{arm.get('status')!r}")
+    v_dict = arm.get("verdict")
+    if not isinstance(v_dict, dict) or v_dict.get("u4_real_load_verified") is not True:
+        reasons.append("u4_real_load_verified_not_true")
+    if not _is_strict_nonneg_int(arm.get("nonfinite_count"), expected=0):
+        reasons.append("nonfinite_count_nonzero")
+    if arm.get("reached_target") is not True:
+        reasons.append("reached_target_not_true")
+    if arm.get("detached") is not True:
+        reasons.append("not_detached")
+    if arm.get("detach_stabilization_complete") is not True:
+        reasons.append("detach_stabilization_incomplete")
+
+    vl = arm.get("voxel_load")
+    if not isinstance(vl, dict):
+        reasons.append("missing:voxel_load")
+        vl = {}
+    else:
+        if not _is_strict_nonneg_int(vl.get("downsample_used"), expected=1):
+            reasons.append("downsample_not_1")
+        if vl.get("contact_operator") != COMMON_CONTACT_OPERATOR_ID:
+            reasons.append("non_common_contact_operator")
+
+    _check_wave1c_registered_role("arm", arm, vl, arm_name, reasons, require_exact_name=True)
+    _check_arm_grid_internal_consistency("arm", arm, vl, reasons)
+    _parse_explicit_receipt_shift_dx(arm, "arm", reasons)
+    sha_bytes = _validate_pack_sha256_strict(arm.get("pack_sha256"), "arm", reasons)
+    for fk in ("phi_at_target", "f_am_top_at_target", "p_top_at_target_gpa", "p_bot_at_target_gpa", "ke_am_over_wext_target", "ke_se_over_wext_target", "t_hold_phys", "v_wall"):
+        _extract_finite_float(arm, fk, "arm", reasons)
+
+    # NPZ readability, required keys, finiteness & strict cross-binding to JSON
+    req_npz_keys = (
+        "se_pts_load", "se_pts_ul", "se_gids", "am_pts_load", "am_pts_ul",
+        "sid_vox_load", "vox_se_gid_load", "pack_sha256", "seed", "am_model",
+        "grid_origin_shift_dx", "nx", "ny",
+    )
+    try:
+        with np.load(np_p, allow_pickle=False) as zf:
+            missing_k = [k for k in req_npz_keys if k not in zf.files]
+            if missing_k:
+                reasons.append(f"npz_missing_keys:{','.join(missing_k)}")
+            else:
+                npz_sha = str(np.asarray(zf["pack_sha256"]).reshape(-1)[0])
+                if sha_bytes is not None and npz_sha != arm.get("pack_sha256"):
+                    reasons.append("npz_vs_json_pack_sha256_mismatch")
+                npz_seed = int(np.asarray(zf["seed"]).reshape(-1)[0])
+                if _is_strict_nonneg_int(arm.get("seed")) and npz_seed != int(arm["seed"]):
+                    reasons.append(f"npz_vs_json_seed_mismatch:{npz_seed}!={arm['seed']}")
+                npz_mod = str(np.asarray(zf["am_model"]).reshape(-1)[0])
+                if npz_mod != arm.get("am_model"):
+                    reasons.append(f"npz_vs_json_am_model_mismatch:{npz_mod!r}!={arm.get('am_model')!r}")
+                npz_nx = int(np.asarray(zf["nx"]).reshape(-1)[0])
+                npz_ny = int(np.asarray(zf["ny"]).reshape(-1)[0])
+                g_rec = arm.get("grid")
+                if isinstance(g_rec, (list, tuple)) and len(g_rec) == 3:
+                    if [npz_nx, npz_ny] != [int(g_rec[0]), int(g_rec[1])]:
+                        reasons.append(f"npz_vs_json_grid_xy_mismatch:{[npz_nx, npz_ny]}!={list(g_rec[:2])}")
+                npz_sh = np.asarray(zf["grid_origin_shift_dx"], dtype=np.float64).reshape(-1)
+                j_sh = arm.get("grid_origin_shift_dx")
+                if len(npz_sh) != 3 or not np.all(np.isfinite(npz_sh)):
+                    reasons.append("npz_invalid_grid_origin_shift_dx")
+                elif isinstance(j_sh, (list, tuple)) and len(j_sh) == 3:
+                    if not np.allclose(npz_sh, np.asarray(j_sh, dtype=np.float64), atol=1e-6):
+                        reasons.append("npz_vs_json_grid_origin_shift_mismatch")
+                vg = vl.get("vox_grid")
+                sv_shape = list(zf["sid_vox_load"].shape)
+                gid_shape = list(zf["vox_se_gid_load"].shape)
+                if sv_shape != gid_shape:
+                    reasons.append(f"npz_sid_vs_gid_shape_mismatch:{sv_shape}!={gid_shape}")
+                if isinstance(vg, (list, tuple)) and len(vg) == 3 and sv_shape != [int(x) for x in vg]:
+                    reasons.append(f"npz_vs_json_vox_grid_mismatch:{sv_shape}!={list(vg)}")
+                se_l = np.asarray(zf["se_pts_load"])
+                am_l = np.asarray(zf["am_pts_load"])
+                if se_l.ndim != 2 or se_l.shape[1] != 3 or se_l.shape[0] <= 0 or not np.all(np.isfinite(se_l)):
+                    reasons.append("npz_invalid_se_pts_load")
+                if am_l.ndim != 2 or am_l.shape[1] != 3 or am_l.shape[0] <= 0 or not np.all(np.isfinite(am_l)):
+                    reasons.append("npz_invalid_am_pts_load")
+    except Exception as exc:
+        reasons.append(f"corrupt_npz:{exc}")
+
+    return dict(
+        verified=(len(reasons) == 0),
+        arm_name=arm_name,
+        pack_sha256=arm.get("pack_sha256"),
+        fail_reasons=reasons,
+    )
+
+
+def verify_wave1c_eval_output(kind, json_path, rc_observed):
+    """Distinguish valid scientific GO/HOLD JSON from missing/corrupt/crashed evaluator output (W1C-R1-01)."""
+    jp = Path(json_path)
+    if rc_observed not in (0, 1):
+        return dict(ok=False, classification="TECH_ERROR", reason=f"unexpected_rc:{rc_observed}")
+    if not jp.is_file() or jp.stat().st_size == 0:
+        return dict(ok=False, classification="TECH_ERROR", reason="missing_or_empty_eval_json")
+    try:
+        obj = json.loads(jp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return dict(ok=False, classification="TECH_ERROR", reason=f"corrupt_eval_json:{exc}")
+    if not isinstance(obj, dict):
+        return dict(ok=False, classification="TECH_ERROR", reason="eval_json_not_dict")
+
+    key_map = {
+        "qs": ("quasistatic_verdict", "m3_quasistatic_go"),
+        "grid_shift": ("grid_shift_verdict", "grid_shift_gate_go"),
+        "seeds": ("multiseed_summary", "m3_multiseed_valid"),
+        "analyze": ("analysis", "fv_converged"),
+    }
+    if kind not in key_map:
+        return dict(ok=False, classification="TECH_ERROR", reason=f"unknown_eval_kind:{kind!r}")
+    outer_k, bool_k = key_map[kind]
+    inner = obj.get(outer_k)
+    if not isinstance(inner, dict) or not isinstance(inner.get(bool_k), bool):
+        return dict(ok=False, classification="TECH_ERROR", reason=f"missing_bool_verdict:{outer_k}.{bool_k}")
+    passed = inner[bool_k]
+    if passed and rc_observed != 0:
+        return dict(ok=False, classification="TECH_ERROR", reason=f"verdict_true_but_rc_{rc_observed}")
+    if (not passed) and rc_observed != 1:
+        return dict(ok=False, classification="TECH_ERROR", reason=f"verdict_false_but_rc_{rc_observed}")
+    return dict(
+        ok=True,
+        classification=("GO" if passed else "SCIENTIFIC_HOLD"),
+        verdict_key=f"{outer_k}.{bool_k}",
+        verdict_value=passed,
+        rc_observed=rc_observed,
+    )
+
+
 def evaluate_grid_and_shift_sensitivity(
     res_base,
     res_refined=None,
@@ -1846,6 +2223,8 @@ def evaluate_grid_and_shift_sensitivity(
     tol_phi_shift=0.005,
     tol_fam_shift=0.03,
     tol_tau2_shift=0.05,
+    wave1c_m3_strict=False,
+    require_exact_arm_names=False,
 ):
     """Pre-registered per-observable grid-refinement (6c->8c) and 0.5 dx origin-shift gate (R1-01/R1-07/R1-10).
 
@@ -1876,9 +2255,41 @@ def evaluate_grid_and_shift_sensitivity(
     if not _is_strict_nonneg_int(c_base, expected=expected_base_cells):
         reasons.append(f"base_cells_not_registered:{c_base!r}!={expected_base_cells}")
 
+    base_sha_b = _validate_pack_sha256_strict(res_base.get("pack_sha256"), "base", reasons)
+    _check_field_counts_registered("base", res_base, reasons, require_wave1c=wave1c_m3_strict)
+    if res_base.get("am_model") == "full_mpm":
+        if vb.get("am_vox_source") != "deformed_mpm_points":
+            reasons.append("base_missing_deformed_am_voxelization")
+    elif "am_vox_source" in vb and vb.get("am_vox_source") != "common_subcell_rigid_spheres":
+        reasons.append(f"base_unexpected_am_vox_source:{vb.get('am_vox_source')!r}")
+
+    base_p_meta = None
+    if wave1c_m3_strict:
+        _check_wave1c_registered_role("base", res_base, vb, "w1c_m3_mu25_v005_s101", reasons, require_exact_name=require_exact_arm_names)
+        base_p_meta = _check_arm_target_pressure_band("base", res_base, reasons)
+
     def _compare_pair(tag, ref, vref, alt, tol_phi, tol_fam, tol_tau, expect_shift=False):
         valt = _check_arm_common_qc(tag, alt, reasons)
         galt_meta = _check_arm_grid_internal_consistency(tag, alt, valt, reasons)
+        alt_sha_b = _validate_pack_sha256_strict(alt.get("pack_sha256"), tag, reasons)
+        if base_sha_b is not None and alt_sha_b is not None and alt_sha_b != base_sha_b:
+            reasons.append(f"{tag}_identity_mismatch:pack_sha256_digest")
+        _check_field_counts_registered(tag, alt, reasons, require_wave1c=wave1c_m3_strict)
+        for fk in ("k_am", "k_se", "n_fields"):
+            if fk in ref or fk in alt:
+                if ref.get(fk) != alt.get(fk):
+                    reasons.append(f"{tag}_field_config_mismatch:{fk}:{ref.get(fk)!r}_vs_{alt.get(fk)!r}")
+        if alt.get("am_model") == "full_mpm":
+            if valt.get("am_vox_source") != "deformed_mpm_points":
+                reasons.append(f"{tag}_missing_deformed_am_voxelization")
+        elif "am_vox_source" in valt and valt.get("am_vox_source") != "common_subcell_rigid_spheres":
+            reasons.append(f"{tag}_unexpected_am_vox_source:{valt.get('am_vox_source')!r}")
+        alt_p_parity = None
+        if wave1c_m3_strict:
+            exp_role = "w1c_m3_mu25_v005_6c_sh05" if expect_shift else "w1c_m3_mu25_v005_8c"
+            _check_wave1c_registered_role(tag, alt, valt, exp_role, reasons, require_exact_name=require_exact_arm_names)
+            alt_p_meta = _check_arm_target_pressure_band(tag, alt, reasons)
+            alt_p_parity = _check_pair_achieved_pressure_parity("base", base_p_meta, tag, alt_p_meta, reasons)
         for k in ("pack_sha256", "seed", "box_um", "am_model"):
             if ref.get(k) is None or ref.get(k) != alt.get(k):
                 reasons.append(f"{tag}_identity_mismatch:{k}")
@@ -1969,6 +2380,8 @@ def evaluate_grid_and_shift_sensitivity(
         if ar_r is not None and ar_a is not None:
             da = float(_dec_abs_diff(ar_a, ar_r))
             out_m["d_areal_abs_diagnostic"] = round(da, 5)
+        if alt_p_parity is not None:
+            out_m.update(alt_p_parity)
         if t_r is not None and t_a is not None:
             if t_r <= 0.0 or t_a <= 0.0:
                 reasons.append(f"{tag}_tau2_nonpositive_HOLD")
@@ -2010,14 +2423,18 @@ def evaluate_m3_quasistatic_gate(
     tol_phi="0.01",
     tol_fam="0.05",
     tol_tau2="0.05",
+    pair_role="auto",
+    require_exact_arm_names=False,
 ):
-    """Fail-closed Wave 1C full_mpm quasi-static speed-halving gate (Mach v vs v/2).
+    """Fail-closed Wave 1C full_mpm quasi-static speed-halving gate (Mach v vs v/2; W1C-R1-02/03/04/05).
 
-    Enforces full R1A-R8 per-arm QC (KE_AM/W_ext < 0.01, KE_SE/W_ext < 0.01, se_grain_ids_valid=True,
-    percolating & converged FV, ds==1, clean detach & stabilization, damp_load_dev_zeta==0, exact height-witness
-    interval & grid consistency), exact identity parity (pack_sha256, seed, mu, box, cells, origin shift,
-    target_gpa, moduli, hold time <= 0.5%), speed-halving parity on both platen_mach and v_wall ([0.49, 0.51]),
-    and exact Decimal strict '<' tolerances on gated observables (phi_at_target < tol_phi,
+    Enforces §3 registered Wave 1C role binding (primary mu=0.25/0.0 v005->v0025 or auxiliary diagnostic
+    mu=0.25 v010->v005, full_mpm, deformed_mpm_points, k_am=4/k_se=8/n_fields=12), full R1A-R8 per-arm QC
+    (0 <= KE_AM/W_ext < 0.01, 0 <= KE_SE/W_ext < 0.01, se_grain_ids_valid=True, percolating & converged FV,
+    ds==1, clean detach & stabilization, damp_load_dev_zeta==0, exact height-witness interval & grid consistency),
+    canonical lowercase 64-hex pack_sha256 parity, achieved target-pressure band (<15% of target_gpa) &
+    inter-arm achieved pressure parity (<10% of target_gpa), speed-halving parity on both platen_mach and v_wall
+    ([0.49, 0.51]), and exact Decimal strict '<' tolerances on gated observables (phi_at_target < tol_phi,
     f_am_top_at_target < tol_fam, |tau2_v - tau2_vhalf| / tau2_vhalf < tol_tau2).
     Keeps a_real_over_a_am strictly diagnostic_only (contact_area_gated=False).
     """
@@ -2043,12 +2460,48 @@ def evaluate_m3_quasistatic_gate(
     if vvh.get("am_vox_source") != "deformed_mpm_points":
         reasons.append("arm_vhalf_missing_deformed_am_voxelization")
 
-    if not isinstance(res_v.get("pack_sha256"), str) or not str(res_v.get("pack_sha256")).strip():
-        reasons.append("missing:arm_v.pack_sha256")
-    if not isinstance(res_vhalf.get("pack_sha256"), str) or not str(res_vhalf.get("pack_sha256")).strip():
-        reasons.append("missing:arm_vhalf.pack_sha256")
-    if res_v.get("pack_sha256") != res_vhalf.get("pack_sha256"):
+    # W1C-R1-02: resolve & strictly bind §3 registered Wave 1C QS pair role (primary vs auxiliary)
+    resolved_role = None
+    is_aux_role = False
+    if pair_role == "auto":
+        mu_v_r = _extract_finite_float(res_v, "mu_am_se", "arm_v_role_detect", [])
+        pm_v_r = _extract_finite_float(res_v, "platen_mach", "arm_v_role_detect", [])
+        pm_vh_r = _extract_finite_float(res_vhalf, "platen_mach", "arm_vhalf_role_detect", [])
+        if mu_v_r is not None and pm_v_r is not None and pm_vh_r is not None:
+            for r_key, (n_v, n_vh, is_aux) in WAVE1C_QS_REGISTERED_PAIRS.items():
+                sp_v = WAVE1C_REGISTERED_ARMS[n_v]
+                sp_vh = WAVE1C_REGISTERED_ARMS[n_vh]
+                if (
+                    abs(mu_v_r - sp_v["mu_am_se"]) <= 1e-9
+                    and abs(pm_v_r - sp_v["platen_mach"]) <= 1e-9
+                    and abs(pm_vh_r - sp_vh["platen_mach"]) <= 1e-9
+                ):
+                    resolved_role = r_key
+                    is_aux_role = is_aux
+                    break
+        if resolved_role is None:
+            reasons.append(f"unregistered_wave1c_qs_pair:mu={res_v.get('mu_am_se')!r}_mach=({res_v.get('platen_mach')!r},{res_vhalf.get('platen_mach')!r})")
+            _check_field_counts_registered("arm_v", res_v, reasons, require_wave1c=True)
+            _check_field_counts_registered("arm_vhalf", res_vhalf, reasons, require_wave1c=True)
+    elif pair_role in WAVE1C_QS_REGISTERED_PAIRS:
+        resolved_role = pair_role
+        is_aux_role = WAVE1C_QS_REGISTERED_PAIRS[pair_role][2]
+    else:
+        reasons.append(f"unknown_qs_pair_role:{pair_role!r}")
+
+    if resolved_role is not None:
+        exp_v_name, exp_vh_name, is_aux_role = WAVE1C_QS_REGISTERED_PAIRS[resolved_role]
+        _check_wave1c_registered_role("arm_v", res_v, vv, exp_v_name, reasons, require_exact_name=require_exact_arm_names)
+        _check_wave1c_registered_role("arm_vhalf", res_vhalf, vvh, exp_vh_name, reasons, require_exact_name=require_exact_arm_names)
+
+    # W1C-R1-03: strict canonical lowercase 64-hex pack_sha256 & digest equality
+    sha_v_b = _validate_pack_sha256_strict(res_v.get("pack_sha256"), "arm_v", reasons)
+    sha_vh_b = _validate_pack_sha256_strict(res_vhalf.get("pack_sha256"), "arm_vhalf", reasons)
+    if sha_v_b is not None and sha_vh_b is not None and sha_v_b != sha_vh_b:
         reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.pack_sha256")
+    if res_v.get("pack_sha256") != res_vhalf.get("pack_sha256"):
+        if "pair_identity_mismatch:arm_v_vs_arm_vhalf.pack_sha256" not in reasons:
+            reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.pack_sha256")
     if not _is_strict_nonneg_int(res_v.get("seed")) or not _is_strict_nonneg_int(res_vhalf.get("seed")) or int(res_v["seed"]) != int(res_vhalf["seed"]):
         reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.seed")
     for k in ("box_um", "cells_per_d_se"):
@@ -2057,6 +2510,11 @@ def evaluate_m3_quasistatic_gate(
     if sh_v is not None and sh_vh is not None and any(abs(sh_v[i] - sh_vh[i]) > 1e-6 for i in range(3)):
         reasons.append("pair_identity_mismatch:arm_v_vs_arm_vhalf.grid_origin_shift_dx")
     _check_physical_grid_match("arm_v", vv, "arm_vhalf", vvh, reasons)
+
+    # W1C-R1-04: achieved target-pressure band & inter-arm parity
+    p_v_meta = _check_arm_target_pressure_band("arm_v", res_v, reasons)
+    p_vh_meta = _check_arm_target_pressure_band("arm_vhalf", res_vhalf, reasons)
+    p_parity = _check_pair_achieved_pressure_parity("arm_v", p_v_meta, "arm_vhalf", p_vh_meta, reasons)
 
     for k in ("d_am_um", "d_se_um", "mu_se_se", "mu_am_se", "mu_am_am", "target_gpa", "damp_load_dev_zeta", "damp_unload_zeta"):
         fv = _extract_finite_float(res_v, k, "arm_v", reasons)
@@ -2132,6 +2590,8 @@ def evaluate_m3_quasistatic_gate(
 
     return dict(
         m3_quasistatic_go=(len(reasons) == 0),
+        qs_pair_role=resolved_role,
+        is_auxiliary_pair=is_aux_role,
         gate_observables=["phi_at_target", "f_am_top_at_target", "tau2_bulk_fv"],
         diagnostic_only_observables=["a_real_over_a_am"],
         contact_area_gated=False,
@@ -2140,16 +2600,19 @@ def evaluate_m3_quasistatic_gate(
         d_fam_abs=round(d_fam, 5) if d_fam is not None else None,
         rel_tau2=round(rel_tau2, 5) if rel_tau2 is not None else None,
         d_areal_abs_diagnostic=round(d_areal, 5) if d_areal is not None else None,
+        achieved_pressure_parity=p_parity,
         fail_reasons=reasons,
     )
 
 
-def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303)):
-    """Fail-closed Wave 1C full_mpm 3-seed dispersion evaluator (distinct seeds & distinct pack_sha256).
+def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303), require_exact_arm_names=False):
+    """Fail-closed Wave 1C full_mpm 3-seed dispersion evaluator (W1C-R1-02/03/04/05).
 
-    Rejects duplicate seeds, duplicate/empty pack_sha256, non-full_mpm arms, any QC failure, or mismatched
-    physics/grid/speed/hold-time across seeds. When invalid, returns m3_multiseed_valid=False and
-    summary=None so invalid/duplicated seeds never emit deceptive aggregate statistics.
+    Binds all 3 arms to §3 registered Wave 1C roles (w1c_m3_mu25_v005_s{101,202,303}: full_mpm,
+    deformed_mpm_points, mu=0.25, Mach=0.005, 6c, shift=0, k_am=4/k_se=8/n_fields=12), validates
+    canonical lowercase 64-hex pack_sha256 with digest-byte uniqueness, enforces achieved target
+    pressure band (<15%) and pairwise pressure parity (<10%), and returns m3_multiseed_valid=False
+    and summary=None on any violation.
     """
     reasons = []
     exp_seeds = tuple(int(s) for s in expected_seeds)
@@ -2166,8 +2629,9 @@ def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303
         )
 
     seen_seeds = set()
-    seen_packs = set()
+    seen_pack_digests = set()
     per_seed_rows = []
+    per_seed_p_meta = []
     ref_arm = None
     ref_vl = None
     ref_sh = None
@@ -2192,19 +2656,30 @@ def evaluate_m3_multiseed_summary(arm_receipts, *, expected_seeds=(101, 202, 303
         sd_val = None
         if not _is_strict_nonneg_int(sd_raw):
             reasons.append(f"invalid:{tag}.seed")
+            _check_field_counts_registered(tag, arm, reasons, require_wave1c=True)
         else:
             sd_val = int(sd_raw)
             if sd_val in seen_seeds:
                 reasons.append(f"duplicate_seed:{sd_val}")
             seen_seeds.add(sd_val)
+            exp_role = f"w1c_m3_mu25_v005_s{sd_val}"
+            if exp_role in WAVE1C_REGISTERED_ARMS:
+                _check_wave1c_registered_role(tag, arm, vl, exp_role, reasons, require_exact_name=require_exact_arm_names)
+            else:
+                reasons.append(f"unregistered_seed_role:{sd_val}")
+                _check_field_counts_registered(tag, arm, reasons, require_wave1c=True)
 
         psha = arm.get("pack_sha256")
-        if not isinstance(psha, str) or not psha.strip():
-            reasons.append(f"missing:{tag}.pack_sha256")
-        else:
-            if psha in seen_packs:
-                reasons.append(f"duplicate_pack_sha256:{psha[:16]}")
-            seen_packs.add(psha)
+        p_digest = _validate_pack_sha256_strict(psha, tag, reasons)
+        if p_digest is not None:
+            if p_digest in seen_pack_digests:
+                reasons.append(f"duplicate_pack_sha256_digest:{p_digest.hex()[:16]}")
+            seen_pack_digests.add(p_digest)
+
+        p_meta = _check_arm_target_pressure_band(tag, arm, reasons)
+        for prev_tag, prev_p in per_seed_p_meta:
+            _check_pair_achieved_pressure_parity(prev_tag, prev_p, tag, p_meta, reasons)
+        per_seed_p_meta.append((tag, p_meta))
 
         if ref_arm is None:
             ref_arm, ref_vl, ref_sh = arm, vl, sh
@@ -4096,17 +4571,31 @@ def main(argv=None):
     eqs = sub.add_parser("EVAL_M3_QS", help="Evaluate fail-closed Wave 1C full_mpm quasi-static speed-halving gate (Mach v vs v/2)")
     eqs.add_argument("--arm-v", type=Path, required=True, help="full_mpm arm receipt JSON at speed v")
     eqs.add_argument("--arm-vhalf", type=Path, required=True, help="full_mpm arm receipt JSON at speed v/2")
+    eqs.add_argument("--pair-role", default="auto", choices=("auto", "primary_mu25", "primary_mu00", "aux_mu25_v010_v005"))
+    eqs.add_argument("--strict-arm-names", action="store_true", help="Require exact registered §3 arm names in receipts")
     eqs.add_argument("--out", type=Path, default=None)
 
     ems = sub.add_parser("EVAL_M3_SEEDS", help="Evaluate fail-closed Wave 1C full_mpm 3-seed dispersion summary (101/202/303)")
     ems.add_argument("--arms", type=Path, nargs="+", required=True, help="Three full_mpm arm receipt JSONs (distinct seeds 101, 202, 303)")
+    ems.add_argument("--strict-arm-names", action="store_true", help="Require exact registered §3 arm names in receipts")
     ems.add_argument("--out", type=Path, default=None)
 
-    egs = sub.add_parser("EVAL_GRID_SHIFT", help="Evaluate fail-closed grid-refinement (6c->8c) and 0.5 dx origin-shift gate")
+    egs = sub.add_parser("EVAL_GRID_SHIFT", help="Evaluate fail-closed Wave 1C full_mpm grid-refinement (6c->8c) and 0.5 dx origin-shift gate")
     egs.add_argument("--base", type=Path, required=True, help="6c shift=0.0 baseline receipt JSON")
     egs.add_argument("--refined", type=Path, required=True, help="8c shift=0.0 refined receipt JSON")
     egs.add_argument("--shifted", type=Path, required=True, help="6c shift=0.5 shifted receipt JSON")
+    egs.add_argument("--strict-arm-names", action="store_true", help="Require exact registered §3 arm names in receipts")
     egs.add_argument("--out", type=Path, default=None)
+
+    varm = sub.add_parser("VERIFY_WAVE1C_ARM", help="Verify one Wave 1C arm JSON + NPZ readability, registered role & cross-binding")
+    varm.add_argument("--arm-name", required=True, choices=tuple(WAVE1C_REGISTERED_ARMS.keys()))
+    varm.add_argument("--json", type=Path, required=True)
+    varm.add_argument("--npz", type=Path, required=True)
+
+    vev = sub.add_parser("VERIFY_WAVE1C_EVAL", help="Classify Wave 1C evaluator output into GO, SCIENTIFIC_HOLD, or TECH_ERROR")
+    vev.add_argument("--kind", required=True, choices=("qs", "grid_shift", "seeds", "analyze"))
+    vev.add_argument("--json", type=Path, required=True)
+    vev.add_argument("--rc", type=int, required=True)
 
     args = p.parse_args(argv)
     if args.cmd == "U10_UNIT":
@@ -4184,7 +4673,7 @@ def main(argv=None):
     if args.cmd == "EVAL_M3_QS":
         av = json.loads(args.arm_v.read_text(encoding="utf-8"))
         avh = json.loads(args.arm_vhalf.read_text(encoding="utf-8"))
-        q_res = evaluate_m3_quasistatic_gate(av, avh)
+        q_res = evaluate_m3_quasistatic_gate(av, avh, pair_role=args.pair_role, require_exact_arm_names=args.strict_arm_names)
         payload = dict(
             label=LABEL_DEFAULT,
             physics_result=False,
@@ -4202,7 +4691,7 @@ def main(argv=None):
         return 0 if q_res["m3_quasistatic_go"] else 1
     if args.cmd == "EVAL_M3_SEEDS":
         arms_d = [json.loads(p.read_text(encoding="utf-8")) for p in args.arms]
-        s_res = evaluate_m3_multiseed_summary(arms_d)
+        s_res = evaluate_m3_multiseed_summary(arms_d, require_exact_arm_names=args.strict_arm_names)
         payload = dict(
             label=LABEL_DEFAULT,
             physics_result=False,
@@ -4220,7 +4709,11 @@ def main(argv=None):
         b_d = json.loads(args.base.read_text(encoding="utf-8"))
         r_d = json.loads(args.refined.read_text(encoding="utf-8"))
         s_d = json.loads(args.shifted.read_text(encoding="utf-8"))
-        gs_res = evaluate_grid_and_shift_sensitivity(b_d, res_refined=r_d, res_shifted=s_d)
+        gs_res = evaluate_grid_and_shift_sensitivity(
+            b_d, res_refined=r_d, res_shifted=s_d,
+            wave1c_m3_strict=True,
+            require_exact_arm_names=args.strict_arm_names,
+        )
         payload = dict(
             label=LABEL_DEFAULT,
             physics_result=False,
@@ -4237,6 +4730,14 @@ def main(argv=None):
             args.out.write_text(txt + "\n", encoding="utf-8")
         print(txt)
         return 0 if gs_res["grid_shift_gate_go"] else 1
+    if args.cmd == "VERIFY_WAVE1C_ARM":
+        vres = verify_wave1c_arm_bundle(args.arm_name, args.json, args.npz)
+        print(json.dumps(vres, indent=2))
+        return 0 if vres["verified"] else 1
+    if args.cmd == "VERIFY_WAVE1C_EVAL":
+        evr = verify_wave1c_eval_output(args.kind, args.json, args.rc)
+        print(json.dumps(evr, indent=2))
+        return 0 if evr["ok"] else 1
     return 2
 
 

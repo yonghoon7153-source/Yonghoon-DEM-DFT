@@ -1413,15 +1413,15 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
             self.assertTrue(np.array_equal(res1["_vox_se_gid"], res_p["_vox_se_gid"]))
             self.assertEqual(res1["n_se_vox_gid_bspline_filled"], res_p["n_se_vox_gid_bspline_filled"])
 
-        # Symmetric tie-break: equal weights from grain 90 and grain 30 -> smallest grain ID (30) MUST win regardless of order!
+        # Symmetric tie-break (dyadic 1/16 h_sub -> exact IEEE-754 tie): equal weights from grain 90 and grain 30 -> smallest grain ID (30) MUST win regardless of order!
         pts_tie = []
         gids_tie = []
         for oy in (0.25, 0.75):
             for oz in (0.25, 0.75):
                 for _rep in range(3):
-                    pts_tie.append([4.0 * dx - 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    pts_tie.append([4.0 * dx - 0.0625 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
                     gids_tie.append(90)
-                    pts_tie.append([5.0 * dx + 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    pts_tie.append([5.0 * dx + 0.0625 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
                     gids_tie.append(30)
         se_t = np.asarray(pts_tie, dtype=np.float64)
         gid_t = np.asarray(gids_tie, dtype=np.int64)
@@ -1465,23 +1465,44 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 self.assertTrue(bm._dec_rel_le(round(t_hold_actual, 6), round(ref_6c["hold_time_phys_target"], 6), "0.005"))
 
     def test_w1c_m3_quasistatic_gate_multiseed_summary_and_clis(self):
-        """Wave 1C evaluators (EVAL_M3_QS, EVAL_M3_SEEDS, EVAL_GRID_SHIFT): exact Decimal gates, duplicate rejection, diagnostic_only contact."""
-        def _mk_m3(seed=101, pack_sha="a" * 64, mach=0.005, v_wall=0.03044488, phi=0.688, fam=0.752, tau2=43.28, cells=6, shift=(0.0, 0.0, 0.0)):
+        """Wave 1C evaluators (EVAL_M3_QS, EVAL_M3_SEEDS, EVAL_GRID_SHIFT, VERIFY_WAVE1C_*): W1C-R1-01..06 gates."""
+        def _mk_m3(
+            name="w1c_m3_mu25_v005_s101",
+            seed=101,
+            pack_sha="a" * 64,
+            mu_am_se=0.25,
+            mach=0.005,
+            v_wall=0.03044488,
+            phi=0.688,
+            fam=0.752,
+            tau2=43.28,
+            cells=6,
+            shift=(0.0, 0.0, 0.0),
+            p_top=0.31000,
+            p_bot=0.30500,
+            k_am=4,
+            k_se=8,
+            n_fields=12,
+        ):
             nx = int(round(20.0 * cells))
             nz_s = 121 if cells == 6 else 158
             nz_v = int(round(12.0 * cells))
             return dict(
-                name=f"w1c_m3_s{seed}_c{cells}_m{mach}",
+                name=name,
+                status="AM_3WAY_PASS",
+                reached_target=True,
                 pack_sha256=pack_sha, seed=seed, box_um=[20.0, 20.0, 18.0], d_am_um=6.0, d_se_um=1.0,
                 am_model="full_mpm", cells_per_d_se=cells, grid=[nx, nx, nz_s], dx_um=round(20.0 / nx, 5),
-                grid_origin_shift_dx=list(shift), mu_se_se=0.0, mu_am_se=0.25, mu_am_am=0.25,
+                grid_origin_shift_dx=list(shift), mu_se_se=0.0, mu_am_se=mu_am_se, mu_am_am=0.25,
+                k_am=k_am, k_se=k_se, n_fields=n_fields,
                 e_se_gpa=22.06, nu_se=0.36, sigma_y_se_gpa=0.30, e_am_gpa=140.0, nu_am=0.25,
                 damp_load_dev_zeta=0.0, damp_unload_zeta=0.05, target_gpa=0.30,
                 platen_mach=mach, v_wall=v_wall, t_hold_phys=0.109487, nonfinite_count=0,
                 detached=True, detach_stabilization_complete=True, recontact_after_detach=False,
                 ke_am_over_wext_target=0.0052, ke_se_over_wext_target=0.0031,
                 springback_pct=11.05, verdict=dict(u4_real_load_verified=True),
-                trace=[dict(phase="load_target", step=58000, z_lid_um=12.0000)],
+                p_top_at_target_gpa=p_top, p_bot_at_target_gpa=p_bot,
+                trace=[dict(phase="load_target", step=58000, z_lid_um=12.0000, p_top_gpa=p_top, p_bot_gpa=p_bot)],
                 z_floor_box=0.025, z_floor_um=0.50000, z_after_load_box=0.625,
                 z_lid_load_target_um=12.000000, load_target_nz_expected=nz_v,
                 phi_at_target=phi, f_am_top_at_target=fam,
@@ -1495,26 +1516,58 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
                 ),
             )
 
-        # 1) EVAL_M3_QS positive control + boundary/negative controls
-        a_v = _mk_m3(mach=0.005, v_wall=0.03044488, phi=0.6880, fam=0.7520, tau2=44.50)
-        a_vh = _mk_m3(mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7400, tau2=43.00)
-        qv_ok = bm.evaluate_m3_quasistatic_gate(a_v, a_vh)
+        # 1) EVAL_M3_QS positive controls (primary mu25, primary mu00, aux v010->v005) + negative controls
+        a_v = _mk_m3(name="w1c_m3_mu25_v005_s101", mach=0.005, v_wall=0.03044488, phi=0.6880, fam=0.7520, tau2=44.50)
+        a_vh = _mk_m3(name="w1c_m3_mu25_v0025_s101", mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7400, tau2=43.00)
+        qv_ok = bm.evaluate_m3_quasistatic_gate(a_v, a_vh, require_exact_arm_names=True)
         self.assertTrue(qv_ok["m3_quasistatic_go"], qv_ok)
+        self.assertEqual(qv_ok["qs_pair_role"], "primary_mu25")
+        self.assertFalse(qv_ok["is_auxiliary_pair"])
         self.assertFalse(qv_ok["contact_area_gated"])
         self.assertEqual(qv_ok["contact_area_role"], "diagnostic_only")
 
-        # Exact Decimal strict '<' boundary: d_phi == 0.01000 -> HOLD; 0.00999 -> GO!
+        # Auxiliary v010->v005 role allowed explicitly & tagged is_auxiliary_pair=True
+        a_v10 = _mk_m3(name="w1c_m3_mu25_v010_s101", mach=0.010, v_wall=0.06088976, phi=0.6890, fam=0.7550, tau2=45.00)
+        qv_aux = bm.evaluate_m3_quasistatic_gate(a_v10, a_v, pair_role="aux_mu25_v010_v005", require_exact_arm_names=True)
+        self.assertTrue(qv_aux["m3_quasistatic_go"], qv_aux)
+        self.assertEqual(qv_aux["qs_pair_role"], "aux_mu25_v010_v005")
+        self.assertTrue(qv_aux["is_auxiliary_pair"])
+
+        # Primary mu=0.0 pair allowed
+        a_m0_v = _mk_m3(name="w1c_m3_mu00_v005_s101", mu_am_se=0.0, mach=0.005, v_wall=0.03044488, phi=0.6880, fam=0.7620, tau2=58.00)
+        a_m0_vh = _mk_m3(name="w1c_m3_mu00_v0025_s101", mu_am_se=0.0, mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7550, tau2=56.50)
+        qv_m0 = bm.evaluate_m3_quasistatic_gate(a_m0_v, a_m0_vh, require_exact_arm_names=True)
+        self.assertTrue(qv_m0["m3_quasistatic_go"], qv_m0)
+        self.assertEqual(qv_m0["qs_pair_role"], "primary_mu00")
+
+        # Exact Decimal strict '<' boundaries
         a_eq_phi = json.loads(json.dumps(a_v)); a_eq_phi["phi_at_target"] = 0.6950
         self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_eq_phi, a_vh)["m3_quasistatic_go"])
-        # Exact Decimal strict '<' boundary on rel_tau2 == 0.05 -> HOLD!
-        a_eq_t = json.loads(json.dumps(a_v)); a_eq_t["voxel_load"]["tau2_bulk_fv"] = 45.15  # (45.15-43.00)/43.00 == 0.05 exactly
+        a_eq_t = json.loads(json.dumps(a_v)); a_eq_t["voxel_load"]["tau2_bulk_fv"] = 45.15  # (45.15-43.00)/43.00 == 0.05
         self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_eq_t, a_vh)["m3_quasistatic_go"])
-        # KE_AM >= 0.01 -> HOLD!
-        a_ke = json.loads(json.dumps(a_v)); a_ke["ke_am_over_wext_target"] = 0.010000
-        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_ke, a_vh)["m3_quasistatic_go"])
-        # Wrong speed ratio (same speed instead of half) -> HOLD!
+
+        # W1C-R1-05: negative, zero, and 0.01 KE/W_ext boundaries on BOTH AM and SE!
+        for ke_key in ("ke_am_over_wext_target", "ke_se_over_wext_target"):
+            a_neg = json.loads(json.dumps(a_v)); a_neg[ke_key] = -0.1
+            self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_neg, a_vh)["m3_quasistatic_go"])
+            a_zero = json.loads(json.dumps(a_v)); a_zero[ke_key] = 0.0
+            self.assertTrue(bm.evaluate_m3_quasistatic_gate(a_zero, a_vh)["m3_quasistatic_go"])
+            a_lim = json.loads(json.dumps(a_v)); a_lim[ke_key] = 0.01
+            self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_lim, a_vh)["m3_quasistatic_go"])
+
+        # W1C-R1-04: 0.30 vs 0.60 GPa achieved pressure mismatch -> REJECT! (and 0.30 vs 0.335 GPa pair diff >10% -> REJECT!)
+        a_p60 = _mk_m3(name="w1c_m3_mu25_v0025_s101", mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7400, tau2=43.00, p_top=0.60, p_bot=0.60)
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_v, a_p60)["m3_quasistatic_go"])
+        a_p30 = _mk_m3(name="w1c_m3_mu25_v005_s101", mach=0.005, v_wall=0.03044488, phi=0.6880, fam=0.7520, tau2=44.50, p_top=0.300, p_bot=0.300)
+        a_p335 = _mk_m3(name="w1c_m3_mu25_v0025_s101", mach=0.0025, v_wall=0.01522244, phi=0.6850, fam=0.7400, tau2=43.00, p_top=0.335, p_bot=0.335)
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_p30, a_p335)["m3_quasistatic_go"])
+
+        # W1C-R1-02: field counts changed (k_se 8->1, n_fields 12->5) -> REJECT!
+        a_bad_f = json.loads(json.dumps(a_v)); a_bad_f["k_se"] = 1; a_bad_f["n_fields"] = 5
+        self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_bad_f, a_vh)["m3_quasistatic_go"])
+
+        # Wrong speed ratio / non-full_mpm -> REJECT!
         self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_v, a_v)["m3_quasistatic_go"])
-        # Non-full_mpm arm -> HOLD!
         a_m1 = json.loads(json.dumps(a_v)); a_m1["am_model"] = "hard_rigid"
         self.assertFalse(bm.evaluate_m3_quasistatic_gate(a_m1, a_vh)["m3_quasistatic_go"])
         # Large a_real_over_a_am delta stays diagnostic_only (still GO!)
@@ -1523,44 +1576,120 @@ class TestSuyoung3DAMBenchmark(unittest.TestCase):
         self.assertTrue(qv_ar["m3_quasistatic_go"])
         self.assertAlmostEqual(qv_ar["d_areal_abs_diagnostic"], 0.89958, places=5)
 
-        # 2) EVAL_M3_SEEDS positive control + duplicate seed / duplicate pack_sha256 / param mismatch rejection
-        s101 = _mk_m3(seed=101, pack_sha="1" * 64, phi=0.688, fam=0.752, tau2=43.28)
-        s202 = _mk_m3(seed=202, pack_sha="2" * 64, phi=0.691, fam=0.745, tau2=46.10)
-        s303 = _mk_m3(seed=303, pack_sha="3" * 64, phi=0.685, fam=0.760, tau2=41.90)
-        ms_ok = bm.evaluate_m3_multiseed_summary([s303, s101, s202])
+        # 2) EVAL_M3_SEEDS positive control + W1C-R1-02/03/04/05 counterexamples
+        s101 = _mk_m3(name="w1c_m3_mu25_v005_s101", seed=101, pack_sha="1a" * 32, phi=0.688, fam=0.752, tau2=43.28)
+        s202 = _mk_m3(name="w1c_m3_mu25_v005_s202", seed=202, pack_sha="2b" * 32, phi=0.691, fam=0.745, tau2=46.10)
+        s303 = _mk_m3(name="w1c_m3_mu25_v005_s303", seed=303, pack_sha="3c" * 32, phi=0.685, fam=0.760, tau2=41.90)
+        ms_ok = bm.evaluate_m3_multiseed_summary([s303, s101, s202], require_exact_arm_names=True)
         self.assertTrue(ms_ok["m3_multiseed_valid"], ms_ok)
         self.assertEqual([r["seed"] for r in ms_ok["per_seed"]], [101, 202, 303])
         self.assertAlmostEqual(ms_ok["summary"]["phi_at_target"]["mean"], 0.688, places=5)
         self.assertFalse(ms_ok["contact_area_gated"])
 
-        # Duplicate seed -> INVALID & summary=None
-        ms_dups = bm.evaluate_m3_multiseed_summary([s101, s101, s303])
-        self.assertFalse(ms_dups["m3_multiseed_valid"])
-        self.assertIsNone(ms_dups["summary"])
-        # Duplicate pack_sha256 with different seed number -> INVALID & summary=None
-        s202_dup_pack = json.loads(json.dumps(s202)); s202_dup_pack["pack_sha256"] = "1" * 64
-        ms_dupp = bm.evaluate_m3_multiseed_summary([s101, s202_dup_pack, s303])
-        self.assertFalse(ms_dupp["m3_multiseed_valid"])
-        self.assertIsNone(ms_dupp["summary"])
-        # Mismatched platen_mach across seeds -> INVALID & summary=None
-        s303_fast = json.loads(json.dumps(s303)); s303_fast["platen_mach"] = 0.010
-        ms_mism = bm.evaluate_m3_multiseed_summary([s101, s202, s303_fast])
-        self.assertFalse(ms_mism["m3_multiseed_valid"])
-        self.assertIsNone(ms_mism["summary"])
+        # Duplicate seed / exact duplicate pack_sha256 -> INVALID & summary=None
+        self.assertIsNone(bm.evaluate_m3_multiseed_summary([s101, s101, s303])["summary"])
+        s202_dup = json.loads(json.dumps(s202)); s202_dup["pack_sha256"] = s101["pack_sha256"]
+        self.assertIsNone(bm.evaluate_m3_multiseed_summary([s101, s202_dup, s303])["summary"])
+        # W1C-R1-03: UPPERCASE duplicate of s202's pack_sha256 placed in s303 -> INVALID & summary=None!
+        s303_upper = json.loads(json.dumps(s303)); s303_upper["pack_sha256"] = s202["pack_sha256"].upper()
+        ms_up = bm.evaluate_m3_multiseed_summary([s101, s202, s303_upper])
+        self.assertFalse(ms_up["m3_multiseed_valid"])
+        self.assertIsNone(ms_up["summary"])
+        # W1C-R1-02: ALL 3 seeds at Mach 0.010 instead of registered 0.005 -> INVALID & summary=None!
+        s101_m10 = _mk_m3(name="w1c_m3_mu25_v005_s101", seed=101, pack_sha="1a" * 32, mach=0.010, v_wall=0.06088976)
+        s202_m10 = _mk_m3(name="w1c_m3_mu25_v005_s202", seed=202, pack_sha="2b" * 32, mach=0.010, v_wall=0.06088976)
+        s303_m10 = _mk_m3(name="w1c_m3_mu25_v005_s303", seed=303, pack_sha="3c" * 32, mach=0.010, v_wall=0.06088976)
+        ms_m10 = bm.evaluate_m3_multiseed_summary([s101_m10, s202_m10, s303_m10])
+        self.assertFalse(ms_m10["m3_multiseed_valid"])
+        self.assertIsNone(ms_m10["summary"])
+        # W1C-R1-02: field config altered on one seed -> INVALID & summary=None!
+        s303_f = json.loads(json.dumps(s303)); s303_f["k_se"] = 1; s303_f["n_fields"] = 5
+        self.assertIsNone(bm.evaluate_m3_multiseed_summary([s101, s202, s303_f])["summary"])
 
-        # 3) CLI round-trip for EVAL_M3_QS, EVAL_M3_SEEDS, and EVAL_GRID_SHIFT
-        a_8c = _mk_m3(cells=8, phi=0.690, fam=0.758, tau2=44.80)
-        a_sh = _mk_m3(cells=6, shift=(0.5, 0.5, 0.5), phi=0.689, fam=0.755, tau2=43.80)
+        # 3) Public CLIs (EVAL_M3_QS, EVAL_M3_SEEDS, EVAL_GRID_SHIFT) + W1C-R1-02 GRID counterexamples + W1C-R1-01 VERIFY_WAVE1C_*!
+        a_8c = _mk_m3(name="w1c_m3_mu25_v005_8c", cells=8, phi=0.690, fam=0.758, tau2=44.80)
+        a_sh = _mk_m3(name="w1c_m3_mu25_v005_6c_sh05", cells=6, shift=(0.5, 0.5, 0.5), phi=0.689, fam=0.755, tau2=43.80)
         with tempfile.TemporaryDirectory(prefix="w1c_cli_") as td:
             tp = Path(td)
             for fn, obj in (("v.json", a_v), ("vh.json", a_vh), ("s1.json", s101), ("s2.json", s202), ("s3.json", s303), ("r8.json", a_8c), ("sh.json", a_sh)):
                 (tp / fn).write_text(json.dumps(obj), encoding="utf-8")
-            self.assertEqual(bm.main(["EVAL_M3_QS", "--arm-v", str(tp / "v.json"), "--arm-vhalf", str(tp / "vh.json"), "--out", str(tp / "qs.json")]), 0)
-            self.assertEqual(bm.main(["EVAL_M3_SEEDS", "--arms", str(tp / "s1.json"), str(tp / "s2.json"), str(tp / "s3.json"), "--out", str(tp / "ms.json")]), 0)
-            self.assertEqual(bm.main(["EVAL_GRID_SHIFT", "--base", str(tp / "v.json"), "--refined", str(tp / "r8.json"), "--shifted", str(tp / "sh.json"), "--out", str(tp / "gs.json")]), 0)
+            self.assertEqual(bm.main(["EVAL_M3_QS", "--arm-v", str(tp / "v.json"), "--arm-vhalf", str(tp / "vh.json"), "--pair-role", "primary_mu25", "--strict-arm-names", "--out", str(tp / "qs.json")]), 0)
+            self.assertEqual(bm.main(["EVAL_M3_SEEDS", "--arms", str(tp / "s1.json"), str(tp / "s2.json"), str(tp / "s3.json"), "--strict-arm-names", "--out", str(tp / "ms.json")]), 0)
+            self.assertEqual(bm.main(["EVAL_GRID_SHIFT", "--base", str(tp / "v.json"), "--refined", str(tp / "r8.json"), "--shifted", str(tp / "sh.json"), "--strict-arm-names", "--out", str(tp / "gs.json")]), 0)
             self.assertTrue(json.loads((tp / "qs.json").read_text(encoding="utf-8"))["quasistatic_verdict"]["m3_quasistatic_go"])
             self.assertTrue(json.loads((tp / "ms.json").read_text(encoding="utf-8"))["multiseed_summary"]["m3_multiseed_valid"])
             self.assertTrue(json.loads((tp / "gs.json").read_text(encoding="utf-8"))["grid_shift_verdict"]["grid_shift_gate_go"])
+
+            # W1C-R1-02: EVAL_GRID_SHIFT rejects 3 hard_rigid arms AND rejects refined arm with rigid voxel source AND rejects k_se=1/n_fields=5!
+            for tag_bad, mod_fn in (
+                ("rigid_all", lambda b, r, s: [x.update(am_model="hard_rigid") or x["voxel_load"].update(am_vox_source="common_subcell_rigid_spheres") for x in (b, r, s)]),
+                ("rigid_vox_refined", lambda b, r, s: r["voxel_load"].update(am_vox_source="common_subcell_rigid_spheres")),
+                ("bad_fields_refined", lambda b, r, s: r.update(k_se=1, n_fields=5)),
+            ):
+                b_c, r_c, s_c = json.loads(json.dumps(a_v)), json.loads(json.dumps(a_8c)), json.loads(json.dumps(a_sh))
+                mod_fn(b_c, r_c, s_c)
+                (tp / f"b_{tag_bad}.json").write_text(json.dumps(b_c), encoding="utf-8")
+                (tp / f"r_{tag_bad}.json").write_text(json.dumps(r_c), encoding="utf-8")
+                (tp / f"s_{tag_bad}.json").write_text(json.dumps(s_c), encoding="utf-8")
+                rc_bad = bm.main(["EVAL_GRID_SHIFT", "--base", str(tp / f"b_{tag_bad}.json"), "--refined", str(tp / f"r_{tag_bad}.json"), "--shifted", str(tp / f"s_{tag_bad}.json")])
+                self.assertEqual(rc_bad, 1, f"EVAL_GRID_SHIFT must reject {tag_bad}")
+
+            # W1C-R1-01: VERIFY_WAVE1C_ARM rejects 0-byte pairs & mismatched NPZ, accepts valid bound JSON+NPZ!
+            (tp / "zero.json").write_bytes(b"")
+            (tp / "zero.npz").write_bytes(b"")
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s101", "--json", str(tp / "zero.json"), "--npz", str(tp / "zero.npz")]), 1)
+            good_npz = tp / "v.npz"
+            np.savez(
+                good_npz,
+                se_pts_load=np.ones((4, 3), dtype=np.float64) * 0.5,
+                se_pts_ul=np.ones((4, 3), dtype=np.float64) * 0.5,
+                se_gids=np.arange(4, dtype=np.int64),
+                am_pts_load=np.ones((4, 3), dtype=np.float64) * 0.5,
+                am_pts_ul=np.ones((4, 3), dtype=np.float64) * 0.5,
+                sid_vox_load=np.zeros((120, 120, 72), dtype=np.uint8),
+                vox_se_gid_load=np.full((120, 120, 72), -1, dtype=np.int64),
+                pack_sha256=np.array(a_v["pack_sha256"]),
+                seed=np.array(101, dtype=np.int64),
+                am_model=np.array("full_mpm"),
+                grid_origin_shift_dx=np.array([0.0, 0.0, 0.0], dtype=np.float64),
+                nx=np.array(120, dtype=np.int64),
+                ny=np.array(120, dtype=np.int64),
+            )
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s101", "--json", str(tp / "v.json"), "--npz", str(good_npz)]), 0)
+            # Wrong arm-name role -> REJECT
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_ARM", "--arm-name", "w1c_m3_mu25_v005_s202", "--json", str(tp / "v.json"), "--npz", str(good_npz)]), 1)
+
+            # W1C-R1-01: VERIFY_WAVE1C_EVAL distinguishes GO (rc=0), SCIENTIFIC_HOLD (rc=1 + valid JSON), and TECH_ERROR (missing/rc=23)
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs.json"), "--rc", "0"]), 0)
+            (tp / "qs_hold.json").write_text(json.dumps({"quasistatic_verdict": {"m3_quasistatic_go": False}}), encoding="utf-8")
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs_hold.json"), "--rc", "1"]), 0)
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "missing.json"), "--rc", "1"]), 1)
+            self.assertEqual(bm.main(["VERIFY_WAVE1C_EVAL", "--kind", "qs", "--json", str(tp / "qs_hold.json"), "--rc", "23"]), 1)
+
+    def test_w1c_r1_06_exact_max_bspline_weight_beats_smaller_id_within_1e12(self):
+        """W1C-R1-06: exact sorted fsum picks strictly larger B-spline weight (grain 19 > grain 3) even when rel diff < 1e-12."""
+        nx = 8
+        dx = 1.0 / nx
+        h_sub = dx / 2.0
+        # Place grain 3 on left face of voxel (4,4,4) at x = 4*dx - 0.05*h_sub,
+        # and grain 19 on right face at x = 5*dx + (0.05 - 1e-13)*h_sub (slightly closer -> strictly higher N2 weight!)
+        pts = []
+        gids = []
+        for oy in (0.25, 0.75):
+            for oz in (0.25, 0.75):
+                for _ in range(3):
+                    pts.append([4.0 * dx - 0.05 * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids.append(3)
+                    pts.append([5.0 * dx + (0.05 - 1e-13) * h_sub, (4 + oy) * dx, (4 + oz) * dx])
+                    gids.append(19)
+        se_arr = np.asarray(pts, dtype=np.float64)
+        g_arr = np.asarray(gids, dtype=np.int64)
+        pvol = h_sub ** 3
+        r_fwd = bm.compute_voxel_metrics_and_tau2(se_arr, np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, se_grain_ids_pts=g_arr, pvol_se_box=pvol, return_vox=True)
+        r_rev = bm.compute_voxel_metrics_and_tau2(se_arr[::-1], np.zeros((0, 3)), np.zeros(0), nx, nx, 0.0, 1.0, 8.0, 8.0, se_grain_ids_pts=g_arr[::-1], pvol_se_box=pvol, return_vox=True)
+        self.assertEqual(int(r_fwd["_vox"][4, 4, 4]), bm.SID_SE)
+        self.assertEqual(int(r_fwd["_vox_se_gid"][4, 4, 4]), 19)
+        self.assertEqual(int(r_rev["_vox_se_gid"][4, 4, 4]), 19)
 
 
 if __name__ == "__main__":
