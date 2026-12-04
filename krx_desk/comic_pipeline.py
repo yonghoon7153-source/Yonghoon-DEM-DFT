@@ -84,13 +84,17 @@ def build_storyboard(briefing: dict[str, Any], snapshot: dict[str, Any] | None =
             break
 
     # Art direction for Gemini token image-generator (real Korean 6-cut webtoon)
+    # Follows accumulated lessons in data/comics/COMIC_QUALITY_RULES.md & golden ref data/comics/2026-12-03/sheet.jpg
     webtoon_style = (
-        "Authentic Korean daily-life & finance 6-cut webtoon / instatoon illustration. Crisp hand-drawn black ink "
-        "lineart, expressive comic faces and acting, soft warm matte gouache colors (#f6f4ee cream, #175d8d steel blue, "
-        "#c8372d coral red, #dcaa61 ochre). Consistent characters: Minsu (left, glasses, beige knit) and Seonbae (right, "
-        "navy blazer). When a well-known public/market figure is central to the headline, depict a tasteful, immediately "
-        "recognizable stylized webtoon cameo evoking their signature look (without defamation). Single continuous storyline "
-        "across all 6 panels. Strict left-to-right speech bubbles." + cameo_hint
+        "Authentic Korean daily-life & finance 6-cut webtoon / instatoon illustration matching the golden style reference "
+        "data/comics/2026-12-03/sheet.jpg and rules in data/comics/COMIC_QUALITY_RULES.md. Clean crisp white background, "
+        "yellow-highlighter title banner, NO clunky '1컷/2컷' caption boxes inside panels. Dynamic camera pacing: "
+        "Cut 1 Minsu solo close-up, Cut 2 Seonbae solo close-up, Cut 3 two-shot buildup, Cut 4 dramatic radial speedlines "
+        "shock close-up with big clear phone screen, Cut 5 two-shot with signed number table (NEVER same-direction +/- bars), "
+        "Cut 6 comedic twist punchline (NEVER textbook lecture). Consistent characters: Minsu (left, round glasses, beige knit) "
+        "and Seonbae (right, navy cardigan, white mug). Always label index names, exact observation time, '전일 대비' for daily "
+        "change %, and exact out-of-frame footer 'YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.'. Single continuous storyline "
+        "across all 6 panels. Strict left-to-right speech bubbles with accurate tails." + cameo_hint
     )
 
     # Generic single-topic 6-cut metadata storyboard (never hardcode past-day claims like '6거래일' or '3,000억')

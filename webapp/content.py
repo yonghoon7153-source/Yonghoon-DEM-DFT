@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from krx_desk import comic_pipeline, db
+from krx_desk import comic_pipeline, db, news_youtube
 from krx_desk.config import COMICS_DIR, DATA_DIR, DB_PATH, LATEST_DIR, SCHEDULE_HOUR, SCHEDULE_MINUTE
 
 NAV_ITEMS = [
@@ -248,6 +248,7 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
                 if valid:
                     codex_review = cand
     briefing["codex_review"] = codex_review
+    news_youtube.sync_hot_topic_sources(briefing)
     return briefing
 
 

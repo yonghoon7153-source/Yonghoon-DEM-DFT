@@ -29,8 +29,9 @@ NOISE_KEYWORDS = (
 # Specific macro/global/sector rules run BEFORE broad tech/index terms so US market,
 # Bitcoin, FX, Power ETF, and Inverse ETF articles don't collapse into 반도체·AI.
 TOPIC_RULES: list[tuple[str, tuple[str, ...]]] = [
-    ("미국증시·글로벌", ("뉴욕증시", "나스닥", "S&P", "다우", "월가", "워런 버핏", "버핏", "트럼프", "관세")),
-    ("환율·금리·거시", ("환율", "원/달러", "비트코인", "금리", "연준", "Fed", "파월", "한은", "인플레", "CPI", "국채", "달러")),
+    ("AI 보안·양자컴·비트코인", ("양자컴", "양자암호", "양자내성", "보안주", "사이버 보안", "암호체계", "비트코인", "가상자산", "크립토", "라닉스", "엑스게이트")),
+    ("미국증시·글로벌", ("뉴욕증시", "나스닥", "S&P", "다우", "월가", "워런 버핏", "버핏", "트럼프", "관세", "앤트로픽")),
+    ("환율·금리·거시", ("환율", "원/달러", "금리", "연준", "FOMC", "Fed", "파월", "한은", "인플레", "CPI", "국채", "달러", "증안펀드", "증권사")),
     ("조선·방산·전력", ("조선", "방산", "전력", "변압기", "해저케이블", "대한전선", "원전", "원자력", "효성중공업", "HD현대일렉트릭", "두산에너빌리티")),
     ("2차전지·자동차", ("2차전지", "배터리", "전기차", "테슬라", "현대차", "기아", "에코프로", "LG에너지", "LG화학")),
     ("바이오·헬스케어", ("바이오", "제약", "신약", "임상", "알테오젠", "셀트리온", "FDA", "기술수출")),
@@ -66,31 +67,124 @@ def _fmt_dt_naver(raw: str) -> str:
     return raw
 
 
-def _fmt_parsed_time(entry: Any) -> str:
-    """RSS/Atom 발행 시각을 정확히 KST(UTC+9)로 변환 (UTC를 로컬시로 오표기하는 버그 수정)."""
+def _parse_kst_minute(ts_str: str) -> datetime | None:
+    s = str(ts_str or "").replace(" KST", "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})", s)
+    if not m:
+        return None
+    try:
+        return datetime.strptime(f"{m.group(1)} {m.group(2)}", "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+    except ValueError:
+        return None
+
+
+def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
+    """RSS/Atom 발행 시각을 정확히 KST(UTC+9)로 변환.
+
+    - 매일경제 등 국내 RSS의 비표준 RFC-2822 콜론 오프셋(`+09:00`)을 `+0900`으로 정규화해
+      이중 +9시간 가산 버그를 원천 차단합니다.
+    - 파싱 결과가 현재 시각(now_kst)보다 10분 이상 미래인 경우(발행사 UTC 오표기 등)를
+      감지해 -9h 보정이 합리적인지 검증하고 경고 로그를 남깁니다.
+    """
     raw = str(entry.get("published", "") or entry.get("updated", "")).strip()
+    ref_now = now_kst if now_kst is not None else datetime.now(KST)
+    dt_kst: datetime | None = None
+
     if raw:
+        # Normalize RFC-2822 colon timezone offsets like 'Fri, 04 Dec 2026 11:14:33 +09:00' -> '+0900'
+        rfc_norm = re.sub(r"([+-]\d{2}):(\d{2})\s*$", r"\1\2", raw)
         try:
-            dt = email.utils.parsedate_to_datetime(raw)
+            dt = email.utils.parsedate_to_datetime(rfc_norm)
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
-            return dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+            dt_kst = dt.astimezone(KST)
         except Exception:
             try:
                 dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
                 if dt.tzinfo is None:
                     dt = dt.replace(tzinfo=timezone.utc)
-                return dt.astimezone(KST).strftime("%Y-%m-%d %H:%M")
+                dt_kst = dt.astimezone(KST)
             except Exception:
-                pass
-    tp = entry.get("published_parsed") or entry.get("updated_parsed")
-    if tp:
-        try:
-            ts = calendar.timegm(tp)
-            return datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(KST).strftime("%Y-%m-%d %H:%M")
-        except Exception:
-            pass
-    return raw[:16]
+                dt_kst = None
+
+    if dt_kst is None:
+        tp = entry.get("published_parsed") or entry.get("updated_parsed")
+        if tp:
+            try:
+                ts = calendar.timegm(tp)
+                dt_kst = datetime.fromtimestamp(ts, tz=timezone.utc).astimezone(KST)
+            except Exception:
+                dt_kst = None
+
+    if dt_kst is None:
+        return raw[:16]
+
+    # Sanity guard: never allow an RSS timestamp strictly in the future relative to ref_now (+10m skew)
+    if dt_kst > ref_now + timedelta(minutes=10):
+        shifted = dt_kst - timedelta(hours=9)
+        if ref_now - timedelta(days=7) <= shifted <= ref_now + timedelta(minutes=10):
+            logger.warning("RSS 미래 시각 감지(%s > %s) → -9h KST 정규화(%s)", dt_kst.isoformat(), ref_now.isoformat(), shifted.isoformat())
+            dt_kst = shifted
+        else:
+            logger.warning("RSS 비정상 미래 시각 감지(%s > %s) → 수집 시각 상한으로 보정", dt_kst.isoformat(), ref_now.isoformat())
+            dt_kst = ref_now
+
+    return dt_kst.strftime("%Y-%m-%d %H:%M")
+
+
+def validate_briefing_timestamps(briefing: dict[str, Any], *, tolerance_minutes: int = 10) -> list[dict[str, Any]]:
+    """브리핑 생성 시각(generated_at)보다 미래로 표기된 뉴스/유튜브 항목을 찾아 반환합니다."""
+    gen_dt = _parse_kst_minute(str(briefing.get("generated_at") or ""))
+    if gen_dt is None:
+        return []
+    cutoff = gen_dt + timedelta(minutes=tolerance_minutes)
+    anomalies: list[dict[str, Any]] = []
+    for kind, key in (("news", "news"), ("youtube", "youtube")):
+        for idx, item in enumerate(briefing.get(key) or [], start=1):
+            pub_raw = str(item.get("published") or "")
+            pub_dt = _parse_kst_minute(pub_raw)
+            if pub_dt is not None and pub_dt > cutoff:
+                anomalies.append({
+                    "kind": kind,
+                    "index": idx,
+                    "published": pub_raw,
+                    "generated_at": str(briefing.get("generated_at") or ""),
+                    "title": str(item.get("title") or "")[:60],
+                    "url": str(item.get("url") or ""),
+                })
+    return anomalies
+
+
+def sync_hot_topic_sources(briefing: dict[str, Any]) -> dict[str, Any]:
+    """각 핫이슈 카드의 news_urls/video_ids와 예고 건수(news_count/video_count)를 수록 원문과 1:1 동기화합니다."""
+    if not isinstance(briefing, dict):
+        return briefing
+    news_urls_set = {str(n.get("url") or "").strip() for n in (briefing.get("news") or []) if n.get("url")}
+    vid_ids_set = {str(v.get("video_id") or "").strip() for v in (briefing.get("youtube") or []) if v.get("video_id")}
+    for tp in briefing.get("hot_topics") or []:
+        if not isinstance(tp, dict):
+            continue
+        if isinstance(tp.get("news_urls"), list):
+            clean_urls: list[str] = []
+            seen_u: set[str] = set()
+            for u in tp["news_urls"]:
+                us = str(u or "").strip()
+                if us and us in news_urls_set and us not in seen_u:
+                    seen_u.add(us)
+                    clean_urls.append(us)
+            tp["news_urls"] = clean_urls
+            tp["news_count"] = len(clean_urls)
+        if isinstance(tp.get("video_ids"), list):
+            clean_vids: list[str] = []
+            seen_v: set[str] = set()
+            for vid in tp["video_ids"]:
+                vs = str(vid or "").strip()
+                if vs and vs in vid_ids_set and vs not in seen_v:
+                    seen_v.add(vs)
+                    clean_vids.append(vs)
+            tp["video_ids"] = clean_vids
+            tp["video_count"] = len(clean_vids)
+    return briefing
 
 
 def fetch_naver_main_news(session: requests.Session, limit: int = 20) -> list[dict[str, Any]]:
@@ -297,8 +391,10 @@ def collect_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str
             "heat": score,
             "headline": headline,
             "bullets": bullets,
-            "news_count": len(rel_news),
-            "video_count": len(rel_vids),
+            "news_urls": [n["url"] for n in rel_news if n.get("url")],
+            "video_ids": [v["video_id"] for v in rel_vids if v.get("video_id")],
+            "news_count": len([n for n in rel_news if n.get("url")]),
+            "video_count": len([v for v in rel_vids if v.get("video_id")]),
         })
 
     market_line = _format_market_line(snapshot)

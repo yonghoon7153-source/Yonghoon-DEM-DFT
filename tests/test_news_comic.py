@@ -1,6 +1,7 @@
 """test_news_comic.py — 뉴스 노이즈 필터, 스토리보드 멀티컷 생성, 만화 등록 테스트."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from krx_desk import comic_pipeline, news_youtube
@@ -16,15 +17,55 @@ def test_topic_detection():
     assert news_youtube._detect_topic("원/달러 환율 1,320원대 하락 마감") == "환율·금리·거시"
     assert news_youtube._detect_topic("美 뉴욕증시, 기술주 약세에 하락 출발") == "미국증시·글로벌"
     assert news_youtube._detect_topic("일주일 만에 30% 급등한 전력 ETF") == "조선·방산·전력"
-    assert news_youtube._detect_topic("AI발 암호 공포에 비트코인 11% 폭락") == "환율·금리·거시"
+    assert news_youtube._detect_topic("AI발 암호 공포에 비트코인 11% 폭락") == "AI 보안·양자컴·비트코인"
 
 
 def test_rss_utc_timestamp_converted_to_kst():
-    """P0-6: RSS UTC(+00:00) 시각이 한국시간(KST, +9h)으로 정확히 변환되어야 한다."""
+    """P0-6: RSS UTC(+00:00) 및 매일경제 콜론 오프셋(+09:00) 시각이 한국시간(KST)으로 정확히 변환되어야 한다."""
+    ref = datetime(2026, 12, 4, 14, 0, tzinfo=timezone(timedelta(hours=9)))
     entry = {"published": "Thu, 03 Dec 2026 09:00:00 GMT"}
-    assert news_youtube._fmt_parsed_time(entry) == "2026-12-03 18:00"
+    assert news_youtube._fmt_parsed_time(entry, now_kst=ref) == "2026-12-03 18:00"
     entry_iso = {"updated": "2026-12-03T06:05:00+00:00"}
-    assert news_youtube._fmt_parsed_time(entry_iso) == "2026-12-03 15:05"
+    assert news_youtube._fmt_parsed_time(entry_iso, now_kst=ref) == "2026-12-03 15:05"
+    # Maeil Business RSS non-standard RFC-2822 '+09:00' with colon must NOT double-add +9h
+    entry_mk = {"published": "Fri, 04 Dec 2026 11:14:33 +09:00"}
+    assert news_youtube._fmt_parsed_time(entry_mk, now_kst=ref) == "2026-12-04 11:14"
+    # Future-timestamp guard: KST value wrongly tagged GMT (+9h ahead of ref_now) recovers to KST
+    entry_future_bad = {"published": "Fri, 04 Dec 2026 11:14:33 GMT"}
+    assert news_youtube._fmt_parsed_time(entry_future_bad, now_kst=ref) == "2026-12-04 11:14"
+
+
+def test_validate_briefing_timestamps_and_sync_sources():
+    briefing = {
+        "date": "2026-12-04",
+        "generated_at": "2026-12-04 13:10 KST",
+        "news": [
+            {"title": "정상 기사", "url": "https://example.com/1", "published": "2026-12-04 11:14", "topic": "반도체·AI"},
+            {"title": "미래 오기 기사", "url": "https://example.com/2", "published": "2026-12-04 20:14", "topic": "기타 증시"},
+        ],
+        "youtube": [
+            {"title": "정상 영상", "video_id": "vid1", "published": "2026-12-04 12:30", "topic": "반도체·AI"},
+        ],
+        "hot_topics": [
+            {
+                "topic": "커스텀 주제",
+                "news_urls": ["https://example.com/1", "https://example.com/missing", "https://example.com/1"],
+                "video_ids": ["vid1", "missing_vid"],
+                "news_count": 99,
+                "video_count": 99,
+            }
+        ],
+    }
+    anomalies = news_youtube.validate_briefing_timestamps(briefing)
+    assert len(anomalies) == 1
+    assert anomalies[0]["url"] == "https://example.com/2"
+
+    news_youtube.sync_hot_topic_sources(briefing)
+    tp = briefing["hot_topics"][0]
+    assert tp["news_urls"] == ["https://example.com/1"]
+    assert tp["news_count"] == 1
+    assert tp["video_ids"] == ["vid1"]
+    assert tp["video_count"] == 1
 
 
 def test_dedupe_videos_prefers_full_watch_over_shorts():

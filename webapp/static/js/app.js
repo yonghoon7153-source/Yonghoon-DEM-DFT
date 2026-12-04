@@ -697,7 +697,36 @@
       var credLabel = hasCred ? ("신빙성 " + tp.credibility) : "미검수";
       var credCls = !hasCred ? "cred-unreviewed" : (tp.credibility === "높음" ? "cred-high" : (tp.credibility === "주의" ? "cred-warn" : "cred-mid"));
       titleEl.innerHTML = escapeHtml(tp.topic) + ' <span class="cred-pill ' + credCls + '" style="margin-left:6px;vertical-align:middle;">' + escapeHtml(credLabel) + "</span>";
-      subEl.textContent = "기준일 " + (b.date || "-") + " · 수록 뉴스 " + (tp.news_count || 0) + "건 · 경제 유튜브 " + (tp.video_count || 0) + "편";
+      var newsByUrl = {};
+      (b.news || []).forEach(function (n) {
+        if (n && n.url) newsByUrl[String(n.url).trim()] = n;
+      });
+      var ytById = {};
+      (b.youtube || []).forEach(function (v) {
+        if (v && v.video_id) ytById[String(v.video_id).trim()] = v;
+      });
+
+      var relNews = [];
+      if (Array.isArray(tp.news_urls)) {
+        tp.news_urls.forEach(function (u) {
+          var hit = newsByUrl[String(u || "").trim()];
+          if (hit) relNews.push(hit);
+        });
+      } else {
+        relNews = (b.news || []).filter(function (n) { return n.topic === tp.topic; }).slice(0, 10);
+      }
+
+      var relYt = [];
+      if (Array.isArray(tp.video_ids)) {
+        tp.video_ids.forEach(function (vid) {
+          var hit = ytById[String(vid || "").trim()];
+          if (hit) relYt.push(hit);
+        });
+      } else {
+        relYt = (b.youtube || []).filter(function (v) { return v.topic === tp.topic; }).slice(0, 6);
+      }
+
+      subEl.textContent = "기준일 " + (b.date || "-") + " · 연결 원문 뉴스 " + relNews.length + "건 · 경제 유튜브 " + relYt.length + "편";
 
       var html = "";
       if (hasCred && tp.credibility_note) {
@@ -734,9 +763,6 @@
       if (tp.beginner_tip) {
         html += '<div style="padding:10px 12px;margin-bottom:16px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line);font-size:var(--fs-xs);color:var(--ink-2);line-height:1.55;word-break:keep-all;">💡 <b>초보자 체크포인트:</b> ' + escapeHtml(tp.beginner_tip) + "</div>";
       }
-
-      var relNews = (b.news || []).filter(function (n) { return n.topic === tp.topic; }).slice(0, 10);
-      var relYt = (b.youtube || []).filter(function (v) { return v.topic === tp.topic; }).slice(0, 6);
 
       if (relNews.length) {
         html += '<div class="check-sec"><h3><span>수록 원문 뉴스</span><span class="mono muted" style="font-size:11.5px;">' + relNews.length + "건</span></h3><ul class=\"news-list\">";
