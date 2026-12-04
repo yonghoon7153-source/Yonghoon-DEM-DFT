@@ -7,6 +7,22 @@
 <meta name="referrer" content="same-origin">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>{% if title %}{{ title }} — {% endif %}국장 반등 데스크</title>
+<meta name="description" content="{{ og_description or og_default_description }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="국장 반등 데스크">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ og_title or ((title ~ ' — 국장 반등 데스크') if title else '국장 반등 데스크') }}">
+<meta property="og:description" content="{{ og_description or og_default_description }}">
+<meta property="og:url" content="{{ og_url }}">
+<meta property="og:image" content="{{ og_image_url }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="국장 반등 데스크 — 코스피·코스닥 지수, 업종 히트맵, AI 핫이슈 및 6컷 시황 웹툰 모닝 브리핑">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title or ((title ~ ' — 국장 반등 데스크') if title else '국장 반등 데스크') }}">
+<meta name="twitter:description" content="{{ og_description or og_default_description }}">
+<meta name="twitter:image" content="{{ og_image_url }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}?v={{ asset_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ asset_version }}">
 <script src="{{ url_for('static', filename='js/boot.js') }}?v={{ asset_version }}"></script>

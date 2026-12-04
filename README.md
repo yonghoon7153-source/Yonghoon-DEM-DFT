@@ -68,6 +68,13 @@ python webapp/freeze.py
 
 ---
 
+## 매일 09:00 자동 발행 운영 가이드
+
+- 전체 자동 발행 표준 절차(수집 → 빈 말풍선 2단계 웹툰 제작 · 메이플스토리 Bold 식자 → 교차검수 → 불변 릴리스 배포): [`DAILY_AUTOMATION_SOP.md`](DAILY_AUTOMATION_SOP.md)
+- 6컷 웹툰·AI 카드 누적 품질 기준서: [`data/comics/COMIC_QUALITY_RULES.md`](data/comics/COMIC_QUALITY_RULES.md)
+
+---
+
 ## 테스트
 
 ```powershell

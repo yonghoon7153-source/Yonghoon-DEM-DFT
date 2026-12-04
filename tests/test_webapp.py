@@ -143,3 +143,30 @@ def test_faq_api_lifecycle_and_security(tmp_path, monkeypatch):
     assert client.delete(f"/api/faq?id={note_id}&reply_id={reply_id}").status_code == 200
     assert client.delete(f"/api/faq?id={note_id}").status_code == 200
     assert client.get("/api/faq").get_json()["items"] == []
+
+
+def test_open_graph_kakaotalk_preview_meta_and_png():
+    import struct
+    from pathlib import Path
+    import freeze as F
+
+    og_png = Path(web_app.app.static_folder) / "og-card.png"
+    assert og_png.is_file(), "webapp/static/og-card.png must exist for KakaoTalk/SNS previews"
+    hdr = og_png.read_bytes()[:24]
+    assert hdr[:8] == b"\x89PNG\r\n\x1a\n"
+    w, h = struct.unpack(">II", hdr[16:24])
+    assert (w, h) == (1200, 630), f"OG card must be 1200x630, got {w}x{h}"
+
+    client = web_app.app.test_client()
+    for route in ("/", "/comic", "/screener"):
+        resp = client.get(route)
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert 'property="og:image" content="https://todaykospi.bmlwork.kr/static/og-card.png?v=' in html
+        assert 'property="og:image:width" content="1200"' in html
+        assert 'property="og:image:height" content="630"' in html
+        assert 'name="twitter:card" content="summary_large_image"' in html
+
+    hdr_txt = F.headers_file("default-src 'self'")
+    assert "/static/og-card.png" in hdr_txt
+    assert "Cross-Origin-Resource-Policy: cross-origin" in hdr_txt

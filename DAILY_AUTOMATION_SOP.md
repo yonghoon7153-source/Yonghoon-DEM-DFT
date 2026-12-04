@@ -1,0 +1,60 @@
+# 국장 반등 데스크 — 매일 09:00 KST 자동 발행 표준 절차 (SOP)
+
+매일 평일 오전 **09:00 KST** 자동화 실행 시 본 문서와 [COMIC_QUALITY_RULES.md](data/comics/COMIC_QUALITY_RULES.md)를 최우선 기준으로 따릅니다.
+
+---
+
+## 1. 전종목 분석 & 뉴스·유튜브 브리핑 수집
+1. 배치 실행:
+   ```powershell
+   .\scripts\run_daily.ps1 -Fast
+   ```
+   - `krx_desk/news_youtube.py`의 `+09:00` 콜론 오프셋 정규화 및 미래 시각 방어 가드가 자동 적용됩니다.
+   - `webapp/freeze.py`의 `validate_briefing_timestamps`가 브리핑 생성 시각 이후의 미래 기사가 1건이라도 있으면 발행을 차단합니다.
+2. **AI 핫이슈 카드 5건 정합성 기준**:
+   - 각 카드에 실제 인용한 `news_urls`·`video_ids` 배열을 1:1로 명시해 드로어 링크 개수·순서를 100% 일치시킵니다.
+   - 단일 보도·방송 의견은 `확정`으로 단정하지 않으며, 하락폭은 `14% 넘게 하락`(화살표 오독 금지), 원문 표현(`60% 넘게`) 및 관측 시각(지수 vs 환율)을 정확히 구분합니다.
+
+---
+
+## 2. 6컷 시황 웹툰 2단계 프로 제작 워크플로우
+> 제작 전 반드시 [COMIC_QUALITY_RULES.md](data/comics/COMIC_QUALITY_RULES.md) 전체를 먼저 확인합니다.
+
+1. **대본 구성 (재미·공감·일상 고증 우선)**:
+   - 숫자 과밀(인포그래픽화) 금지 — 상세 수치는 하단 AI 카드 5건에 맡기고, 만화는 사건의 방아쇠 숫자 **1~2개**(지수명 + 관측 시각 + `전일 대비`)만 사용합니다.
+   - **브랜드 톤 고정**: `2026-12-03`의 따뜻하고 차분한 매트 크림(`#f6f4ee`)·베이지·네이비 팔레트와 깔끔한 검정 잉크 선화를 6컷 전체에 통일합니다.
+   - **내용·캐릭터·소재 매일 변주**: 전일 포즈·레이아웃 복제 금지. 캐릭터는 매일 바꿔도 되며, 지수 등락 외에 그날 가장 뜨거운 핫뉴스·테마로도 자유롭게 에피소드를 구성합니다. 평일 시간대에 맞는 현실적인 한국 직장인 일상 고증을 지킵니다.
+2. **원화 생성 (`image-generator`)**:
+   - **말풍선**: 내부를 **깨끗한 빈 흰색(공백)**으로 비우고(검정 테두리·정확한 화자 꼬리·넉넉한 여백만 그림), 프레임 밖 하단 고지문 영역도 비워 둡니다.
+   - **화면·소품 글자**: 스마트폰 화면·상단 타이틀·큰 효과음은 원화 프롬프트 단계에서부터 화면을 크게 잡고 **짧고 굵은 고대비 정자체(1~3줄, 줄당 2~3단어)**로 자연스럽게 생성합니다. 배경의 작은 모니터·소형 폰에는 한글 대신 미니멀한 차트 선·아이콘만 그립니다.
+3. **후처리 식자 (`scripts/letter_comic.py`)**:
+   - **모든 말풍선(`weight="comic"`)**: 프로젝트 내장 **메이플스토리 Bold** (`assets/fonts/MaplestoryOTFBold.woff`, 넥슨 무료 상업 서체) + 따뜻한 차콜 잉크(`#1C1917`)로 일괄 식자합니다.
+   - **화면·소품 핀셋 원칙 (미감 최우선!)**: 원화 확대 검수 결과 **이미 자연스럽고 정확하게 나온 화면 글자는 절대 사각 패치로 덧칠하지 않고 원화 그대로 보존**합니다. 실제로 자모 깨짐·오타가 난 소품만 `feather_px` 소프트 블렌딩으로 경계 티 없이 핀셋 보정합니다.
+   - **프레임 밖 하단 고지문**: `NanumSquareRoundB.ttf`로 정확한 문구 `YYYY-MM-DD HH:MM 장중 기준 · 투자 권유가 아닙니다.`(또는 `장 마감 기준`)를 벡터 조판합니다.
+4. **확대 검수 & 등록**:
+   - 전체 시트 + 말풍선·소품·푸터 확대 검수 완료 후 등록:
+     ```powershell
+     .\.venv\Scripts\python.exe scripts\register_comic.py --date YYYY-MM-DD --sheet <final.jpg> --generator nano_banana_6cut_v1
+     ```
+
+---
+
+## 3. Google Drive 동기화 & Codex 교차검수
+1. Drive 동기화 (`2026-MM-DD_6cut_comic.jpg`, `briefing_YYYY-MM-DD.json`, `ready_for_codex.json`):
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\sync_drive.py --date YYYY-MM-DD
+   ```
+2. **Codex 검수 요청 시 필수 포함 관점**:
+   - 팩트·한글·꼬리 체크뿐 아니라 반드시 **인간 독자 관점 평가(재미/웃음·공감 포인트, 정보 과밀 감점, 직장인 일상 고증, 전일 대비 신선함, 화면 글자·후처리 자연스러움)**를 함께 요청합니다.
+
+---
+
+## 4. 불변 릴리스 승격 & `todaykospi.bmlwork.kr` 공개 배포
+1. **불변성 원칙**: 이미 발행된 `data/releases/run_*`는 절대 수정하지 않고 `run_daily._promote_release(...)`로 새 `run_id`를 원자적 승격합니다.
+2. **정적 빌드·OG 카드 갱신·테스트·배포**:
+   ```powershell
+   .\scripts\publish_todaykospi.ps1
+   ```
+   - `scripts/build_og_card.py`로 카카오톡·SNS 공유용 `1200×630` 뉴스 대시보드형 OG 카드(`webapp/static/og-card.png`, 최신 지수·히트맵·당일 6컷 웹툰 반영)를 자동 갱신한 뒤, `webapp/freeze.py`(클린 CI 호환, 내부 메타 0건 검증, `?v=<sha[:10]>` 캐시 버스팅) + `pytest tests -q` 통과 후 `origin/todaykospi`로 push합니다. (`main` 브랜치 절대 머지 금지)
+3. **배포 후 4자 검증 (~65초 뒤)**:
+   - `https://todaykospi.bmlwork.kr/api/release.json`의 최신 `run_id`, `/`, `/comic/`, `/comic/YYYY-MM-DD/`의 `?v=<sha[:10]>`, 그리고 **로컬 · 로컬호스트(`127.0.0.1:5380`) · Google Drive · 라이브** 4곳의 만화 JPG SHA-256 100% 일치 및 내부 메타 노출 0건을 확인합니다.

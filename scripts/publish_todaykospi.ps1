@@ -8,6 +8,13 @@ $Py = Join-Path $Root ".venv\Scripts\python.exe"
 
 Push-Location $Root
 try {
+  # 0. Refresh 1200x630 KakaoTalk/SNS news-dashboard OG preview PNG from latest snapshot & comic
+  $ogScript = Join-Path $Root "scripts\build_og_card.py"
+  if (Test-Path $ogScript) {
+    & $Py $ogScript
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  }
+
   # 1. Verify static freeze passes all security & zero-leak guards first
   & $Py webapp\freeze.py
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

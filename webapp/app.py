@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import hmac
 import logging
 import re
@@ -212,6 +213,19 @@ def _is_authorized_refresh() -> bool:
     return (parsed.scheme, parsed.netloc) == (host_parsed.scheme, host_parsed.netloc)
 
 
+PUBLIC_BASE_URL = "https://todaykospi.bmlwork.kr"
+
+
+def _og_image_version() -> str:
+    try:
+        og_path = Path(app.static_folder) / "og-card.png"
+        if og_path.is_file():
+            return hashlib.sha256(og_path.read_bytes()).hexdigest()[:10]
+    except Exception:
+        pass
+    return _asset_version()
+
+
 @app.context_processor
 def _inject():
     snap = C.load_snapshot()
@@ -220,14 +234,29 @@ def _inject():
         job = _scheduler.get_job("daily_krx_0900")
         if job and job.next_run_time:
             next_run = job.next_run_time.strftime("%Y-%m-%d %H:%M KST")
+    meta = snap.get("meta", {})
+    analyzed = int(meta.get("analyzed_count") or 0)
+    as_of = str(meta.get("as_of_date") or "")
+    og_v = _og_image_version()
+    req_path = request.path or "/"
+    og_url = f"{PUBLIC_BASE_URL}{req_path if req_path.startswith('/') else '/' + req_path}"
+    default_desc = (
+        f"{as_of} 기준 · 코스피·코스닥·ETF {analyzed:,}종목 반등 신호, 주간 업종 히트맵, "
+        "AI 핫이슈 팩트체크와 6컷 시황 웹툰을 한눈에 보는 모닝 대시보드."
+        if analyzed
+        else "코스피·코스닥·ETF 전종목 반등 신호, 업종 히트맵, AI 핫이슈 팩트체크와 6컷 시황 웹툰 모닝 대시보드."
+    )
     return {
         "asset_version": _asset_version(),
         "nav": C.NAV_ITEMS,
         "macro_indices": snap.get("macro", {}).get("indices", []),
-        "meta": snap.get("meta", {}),
+        "meta": meta,
         "schedule_text": C.schedule_summary(),
         "next_run": next_run,
         "is_static_build": bool(app.config.get("STATIC_FREEZE", False)),
+        "og_url": og_url,
+        "og_image_url": f"{PUBLIC_BASE_URL}/static/og-card.png?v={og_v}",
+        "og_default_description": default_desc,
     }
 
 
@@ -260,10 +289,15 @@ def _render_comic_for_date(req_date: str | None):
         if (active_date and _DATE_RE.match(str(active_date)))
         else "/api/briefing.json"
     )
+    comic_title = (selected_comic or {}).get("title") or "오늘의 6컷 시황 웹툰"
+    comic_og_title = f"{comic_title} — 국장 반등 데스크 ({active_date})" if active_date else f"{comic_title} — 국장 반등 데스크"
+    comic_og_desc = f"{active_date} 시황 6컷 웹툰과 AI 뉴스·유튜브 핫이슈 5건 팩트체크 요약 · 코스피·코스닥 전종목 반등 신호 대시보드."
     return render_template(
         "comic.html",
         active="comic",
         title="오늘의 국장 · 핫이슈 · 유튜브",
+        og_title=comic_og_title,
+        og_description=comic_og_desc,
         S=snap,
         B=briefing,
         comic=selected_comic,
