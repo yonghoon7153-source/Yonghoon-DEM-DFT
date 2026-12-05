@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import math
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
@@ -249,6 +250,188 @@ def _find_bottom_frame_y(rgb_img: Image.Image) -> int:
     return bottom_y
 
 
+def _solve_perspective_coeffs(
+    src_quad: list[tuple[float, float]],
+    dst_quad: list[tuple[float, float]],
+) -> tuple[float, ...]:
+    """Solve 8-coefficient projective transform mapping dst(x,y) -> src(u,v) for PIL.Image.Transform.PERSPECTIVE."""
+    matrix = []
+    rhs = []
+    for (u, v), (x, y) in zip(src_quad, dst_quad):
+        matrix.append([x, y, 1.0, 0.0, 0.0, 0.0, -u * x, -u * y])
+        rhs.append(u)
+        matrix.append([0.0, 0.0, 0.0, x, y, 1.0, -v * x, -v * y])
+        rhs.append(v)
+    n = 8
+    a = [row[:] + [rhs[i]] for i, row in enumerate(matrix)]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(a[r][col]))
+        a[col], a[piv] = a[piv], a[col]
+        denom = a[col][col] or 1e-12
+        for j in range(col, n + 1):
+            a[col][j] /= denom
+        for r in range(n):
+            if r != col:
+                fac = a[r][col]
+                for j in range(col, n + 1):
+                    a[r][j] -= fac * a[col][j]
+    return tuple(a[i][n] for i in range(n))
+
+
+def _render_vector_screen_canvas(scr: dict[str, Any], logical_w: int, logical_h: int, default_ink: tuple[int, int, int, int]) -> Image.Image:
+    """웹툰 화풍(매트 잉크 선 + 부드러운 스틸블루/크림 팔레트) 2x 슈퍼샘플링 벡터 주식 화면·차트 렌더러."""
+    S = 2
+    cw, ch = max(40, int(round(logical_w))) * S, max(40, int(round(logical_h))) * S
+    bg = tuple(scr.get("bg_rgba", [253, 253, 251, 255]))
+    canvas = Image.new("RGBA", (cw, ch), bg)
+    d = ImageDraw.Draw(canvas)
+
+    pad_x = int(scr.get("pad_x", max(8, logical_w * 0.07))) * S
+    pad_y = int(scr.get("pad_y", max(8, logical_h * 0.07))) * S
+    gap = int(scr.get("gap", 8)) * S
+
+    # Measure all stacked items first so vertical layout is centered cleanly
+    items: list[tuple[str, Any, int]] = []
+    if scr.get("badge"):
+        b = scr["badge"]
+        fp = resolve_font(b.get("weight", "bold"))
+        f = ImageFont.truetype(str(fp), int(round(float(b.get("size", 15)) * S)))
+        bb = d.textbbox((0, 0), str(b["text"]), font=f)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        py = int(round(float(b.get("py", 5)) * S))
+        px = int(round(float(b.get("px", 14)) * S))
+        items.append(("badge", (b, f, tw, th, bb, px, py), th + py * 2))
+
+    for field, def_sz, def_w in (("title", 18, "bold"), ("value", 32, "bold"), ("subtitle", 12, "regular")):
+        if scr.get(field):
+            it = scr[field]
+            fp = resolve_font(it.get("weight", def_w))
+            req_sz = int(round(float(it.get("size", def_sz)) * S))
+            f, _ = _fit_font_size(str(it["text"]), fp, cw - pad_x * 2, ch, req_sz, min_size=10 * S, spacing=4 * S)
+            bb = d.multiline_textbbox((0, 0), str(it["text"]), font=f, align="center", spacing=4 * S)
+            tw, th = bb[2] - bb[0], bb[3] - bb[1]
+            items.append(("text", (it, f, tw, th, bb), th))
+
+    chart_cfg = scr.get("chart")
+    chart_h = 0
+    if chart_cfg:
+        chart_h = int(round(float(chart_cfg.get("height", logical_h * 0.34)) * S))
+        items.append(("chart", chart_cfg, chart_h))
+
+    total_h = sum(h_i for _, _, h_i in items) + gap * max(0, len(items) - 1)
+    y = max(pad_y, int((ch - total_h) / 2.0))
+
+    for kind, payload, h_i in items:
+        if kind == "badge":
+            b, f, tw, th, bb, px, py = payload
+            bw = tw + px * 2
+            bx0 = int((cw - bw) / 2.0)
+            by0 = y
+            rad = int(round(float(b.get("radius", 6)) * S))
+            d.rounded_rectangle(
+                [bx0, by0, bx0 + bw, by0 + h_i],
+                radius=rad,
+                fill=tuple(b.get("bg", [39, 60, 88, 255])),
+            )
+            tx = bx0 + px - bb[0]
+            ty = by0 + py - bb[1]
+            d.text((tx, ty), str(b["text"]), font=f, fill=tuple(b.get("fill", [255, 255, 255, 255])))
+        elif kind == "text":
+            it, f, tw, th, bb = payload
+            tx = (cw - tw) / 2.0 - bb[0]
+            ty = y - bb[1]
+            d.multiline_text(
+                (tx, ty),
+                str(it["text"]),
+                font=f,
+                fill=tuple(it.get("fill", default_ink)),
+                align="center",
+                spacing=4 * S,
+            )
+        elif kind == "chart":
+            cx0 = pad_x + 4 * S
+            cx1 = cw - pad_x - 4 * S
+            cy0 = y + 4 * S
+            cy1 = y + h_i - 4 * S
+            axis_col = tuple(payload.get("axis_rgba", [120, 128, 138, 255]))
+            grid_col = tuple(payload.get("grid_rgba", [225, 230, 236, 255]))
+            ctype = payload.get("type", "line")
+
+            # Subtle horizontal guides + crisp matte ink L-axis matching webtoon style
+            for frac in (0.25, 0.5, 0.75):
+                gy = int(cy0 + (cy1 - cy0) * frac)
+                d.line([(cx0, gy), (cx1, gy)], fill=grid_col, width=max(1, S // 2))
+            if payload.get("axes", True):
+                d.line([(cx0, cy0), (cx0, cy1), (cx1, cy1)], fill=axis_col, width=int(1.6 * S))
+
+            if ctype == "candles":
+                bars = payload.get("bars") or []
+                if bars:
+                    lo = min(b[2] for b in bars)
+                    hi = max(b[1] for b in bars)
+                    span = max(1e-6, hi - lo)
+                    up_c = tuple(payload.get("up_rgba", [204, 78, 56, 255]))
+                    dn_c = tuple(payload.get("down_rgba", [50, 98, 152, 255]))
+                    ink_c = (28, 25, 23, 215)
+                    inner_w = (cx1 - cx0) - 10 * S
+                    step = inner_w / max(1, len(bars))
+                    bw = max(4 * S, int(step * 0.54))
+                    def _py(val: float) -> float:
+                        return cy1 - 6 * S - ((val - lo) / span) * max(1.0, (cy1 - cy0 - 12 * S))
+                    for bi, (bo, bh, bl, bc) in enumerate(bars):
+                        mx = cx0 + 5 * S + bi * step + step * 0.5
+                        col = up_c if bc >= bo else dn_c
+                        d.line([(mx, _py(bh)), (mx, _py(bl))], fill=ink_c, width=max(2, int(1.3 * S)))
+                        y_top = min(_py(bo), _py(bc))
+                        y_bot = max(_py(bo), _py(bc))
+                        if y_bot - y_top < 2 * S:
+                            y_bot = y_top + 2 * S
+                        d.rectangle(
+                            [mx - bw / 2, y_top, mx + bw / 2, y_bot],
+                            fill=col,
+                            outline=ink_c,
+                            width=max(1, int(1.1 * S)),
+                        )
+            else:
+                pts_norm = payload.get("points") or [0.82, 0.78, 0.52, 0.60, 0.66, 0.44, 0.48, 0.34, 0.14]
+                line_c = tuple(payload.get("color", [46, 94, 148, 255]))
+                fill_c = tuple(payload.get("area_rgba", [line_c[0], line_c[1], line_c[2], 36]))
+                lw = int(round(float(payload.get("line_width", 3.2)) * S))
+                coords: list[tuple[float, float]] = []
+                inner_w = (cx1 - cx0) - 14 * S
+                inner_h = (cy1 - cy0) - 12 * S
+                for pi, v in enumerate(pts_norm):
+                    px_i = cx0 + 7 * S + (pi / max(1, len(pts_norm) - 1)) * inner_w
+                    py_i = cy1 - 6 * S - float(v) * inner_h
+                    coords.append((px_i, py_i))
+                if len(coords) >= 2:
+                    if payload.get("area", True):
+                        # Blend soft tint cleanly against screen bg (PIL Draw.polygon overwrites alpha on RGBA!)
+                        alpha_f = float(payload.get("area_alpha", 0.14))
+                        tint_c = (
+                            int(round(bg[0] * (1.0 - alpha_f) + line_c[0] * alpha_f)),
+                            int(round(bg[1] * (1.0 - alpha_f) + line_c[1] * alpha_f)),
+                            int(round(bg[2] * (1.0 - alpha_f) + line_c[2] * alpha_f)),
+                            255,
+                        )
+                        poly_area = coords + [(coords[-1][0], cy1 - 2 * S), (coords[0][0], cy1 - 2 * S)]
+                        d.polygon(poly_area, fill=tint_c)
+                    d.line(coords, fill=line_c, width=lw, joint="curve")
+                    if payload.get("arrow", True):
+                        x1, y1 = coords[-2]
+                        x2, y2 = coords[-1]
+                        ang = math.atan2(y2 - y1, x2 - x1)
+                        alen = 10.5 * S
+                        awid = 0.48
+                        tip = (x2 + math.cos(ang) * 3 * S, y2 + math.sin(ang) * 3 * S)
+                        p1 = (tip[0] - alen * math.cos(ang - awid), tip[1] - alen * math.sin(ang - awid))
+                        p2 = (tip[0] - alen * math.cos(ang + awid), tip[1] - alen * math.sin(ang + awid))
+                        d.polygon([tip, p1, p2], fill=line_c)
+        y += h_i + gap
+
+    return canvas.resize((max(40, int(round(logical_w))), max(40, int(round(logical_h)))), Image.LANCZOS)
+
+
 def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> dict[str, Any]:
     raw_rgb = Image.open(input_path).convert("RGB")
     img = raw_rgb.convert("RGBA")
@@ -356,6 +539,71 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 stroke_fill=tuple(item["stroke_fill"]) if "stroke_fill" in item else None,
             )
 
+    # Vector Stock-UI & Chart Screens (blank screens in raw art -> 100% crisp webtoon-style vector text & charts!)
+    applied_screens = 0
+    for scr in spec.get("screens", []):
+        bg = tuple(scr.get("bg_rgba", [253, 253, 251, 255]))
+        if "quad" in scr:
+            # 4 corners: [top-left, top-right, bottom-right, bottom-left]
+            dst_quad = [(float(p[0]), float(p[1])) for p in scr["quad"]]
+            top_w = math.hypot(dst_quad[1][0] - dst_quad[0][0], dst_quad[1][1] - dst_quad[0][1])
+            bot_w = math.hypot(dst_quad[2][0] - dst_quad[3][0], dst_quad[2][1] - dst_quad[3][1])
+            lft_h = math.hypot(dst_quad[3][0] - dst_quad[0][0], dst_quad[3][1] - dst_quad[0][1])
+            rgt_h = math.hypot(dst_quad[2][0] - dst_quad[1][0], dst_quad[2][1] - dst_quad[1][1])
+            lw = max(40, int(round((top_w + bot_w) / 2.0)))
+            lh = max(40, int(round((lft_h + rgt_h) / 2.0)))
+            ui_img = _render_vector_screen_canvas(scr, lw, lh, default_ink)
+            # Pad 4px with screen bg so BICUBIC perspective sampling NEVER pulls dark edge pixels!
+            pad_b = 4
+            ui_padded = Image.new("RGBA", (lw + pad_b * 2, lh + pad_b * 2), bg)
+            ui_padded.paste(ui_img, (pad_b, pad_b))
+            src_quad = [
+                (float(pad_b), float(pad_b)),
+                (float(lw + pad_b), float(pad_b)),
+                (float(lw + pad_b), float(lh + pad_b)),
+                (float(pad_b), float(lh + pad_b)),
+            ]
+            coeffs = _solve_perspective_coeffs(src_quad, dst_quad)
+            warped = ui_padded.transform((w, h), Image.Transform.PERSPECTIVE, coeffs, resample=Image.BICUBIC)
+            mask = Image.new("L", (w, h), 0)
+            ImageDraw.Draw(mask).polygon(dst_quad, fill=255)
+            feather_px = float(scr.get("feather_px", 0.6))
+            if feather_px > 0:
+                mask = mask.filter(ImageFilter.GaussianBlur(radius=feather_px))
+            img.paste(warped, (0, 0), mask)
+            applied_screens += 1
+        elif "rect" in scr:
+            rx0, ry0, rx1, ry1 = [int(round(v)) for v in scr["rect"]]
+            lw, lh = max(40, rx1 - rx0), max(40, ry1 - ry0)
+            ui_img = _render_vector_screen_canvas(scr, lw, lh, default_ink)
+            rad = int(scr.get("corner_radius", 0))
+            mask = Image.new("L", (lw, lh), 0)
+            if rad > 0:
+                ImageDraw.Draw(mask).rounded_rectangle([0, 0, lw - 1, lh - 1], radius=rad, fill=255)
+            else:
+                ImageDraw.Draw(mask).rectangle([0, 0, lw - 1, lh - 1], fill=255)
+            img.paste(ui_img, (rx0, ry0), mask)
+            applied_screens += 1
+        elif "seed" in scr:
+            mask_pts, bbox = _flood_bubble_interior(
+                raw_rgb,
+                tuple(scr["seed"]),
+                white_thresh=int(scr.get("white_thresh", 220)),
+                max_radius=int(scr.get("max_radius", 260)),
+            )
+            bx0, by0, bx1, by1 = bbox
+            lw, lh = max(40, bx1 - bx0), max(40, by1 - by0)
+            ui_img = _render_vector_screen_canvas(scr, lw, lh, default_ink)
+            # Clip cleanly strictly inside the flood-filled interior mask (never overwrites ink border!)
+            full_ui = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            full_ui.paste(ui_img, (bx0, by0))
+            mask = Image.new("L", (w, h), 0)
+            mpx = mask.load()
+            for mx, my in mask_pts:
+                mpx[mx, my] = 255
+            img.paste(full_ui, (0, 0), mask)
+            applied_screens += 1
+
     # Mandatory vector footer outside bottom border (zero broken jamo!)
     footer_text = spec.get("footer")
     if footer_text:
@@ -384,6 +632,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         "bold_font": bold_font.name,
         "reg_font": reg_font.name,
         "bubbles_lettered": len(applied_bubbles),
+        "screens_rendered": applied_screens,
         "bubbles": applied_bubbles,
     }
 
