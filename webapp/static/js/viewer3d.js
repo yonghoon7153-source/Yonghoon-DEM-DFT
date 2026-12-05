@@ -3668,10 +3668,10 @@ function applyViewMode(state, mode) {
           title: (thermal ? '|k∇T|' : ionic ? '|J_ion|' : '|J_e|') + ' / ⟨J_z⟩ current-focusing (p99.8-normalized)',
           ticks: _focusTicks(fsc),
           sub: (fsc.j_1C_mA_cm2
-                ? '@1C 운전: ⟨J⟩ ' + fmtP(fsc.j_1C_mA_cm2) + ' · 피크(p99.8) '
+                ? '@1C: ⟨J⟩ = ' + fmtP(fsc.j_1C_mA_cm2) + ' mA/cm² · top(p99.8) = '
                   + fmtP(fsc.j_1C_mA_cm2 * fsc.focus_top) + ' mA/cm² · '
                 : '')
-             + 'top ' + fmtP(fsc.j_top_A_cm2_per_V) + ' A/cm² @ΔV=1V(선형프로브)' }
+             + 'top(p99.8) = ' + fmtP(fsc.j_top_A_cm2_per_V) + ' A/cm² @ΔV=1V' }
       : { map: 'jet', gamma: 1.6,
           title: (thermal ? '|k∇T|' : ionic ? '|J_ion|' : '|J_e|') + ' relative current density (p99.8-normalized)',
           left: '0', right: 'high' };
@@ -10404,21 +10404,21 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
       let subT;
       if (jointOn && fscT) {
         subT = is1C
-          ? 'joint reference = @1C-peak max (핫스팟 천장 = case ' + (mB2 >= mA2 ? 'B' : 'A') + ') · 천장(p99.8) '
-            + Number(fscT.j_1C_mA_cm2 * fscT.focus_top).toPrecision(3) + ' mA/cm² @1C · ⟨J⟩ '
-            + Number(fscT.j_1C_mA_cm2).toPrecision(3) + ' mA/cm² (운전 전류밀도)'
-          : 'joint reference = ' + (refSel === 'max' ? 'σ-max case (@1V 수송)'
-                                    : isP ? 'p99.8-max (case ' + (mB2 >= mA2 ? 'B' : 'A') + ') · 클리핑 없음'   // sref = 두 패널 최대
-                                    : 'case ' + refSel + ' (반대쪽 상단 클립 가능)')
+          ? 'joint reference = @1C-peak max (case ' + (mB2 >= mA2 ? 'B' : 'A') + ', no clipping) · top(p99.8) = '
+            + Number(fscT.j_1C_mA_cm2 * fscT.focus_top).toPrecision(3) + ' mA/cm² @1C · ⟨J⟩ = '
+            + Number(fscT.j_1C_mA_cm2).toPrecision(3) + ' mA/cm²'
+          : 'joint reference = ' + (refSel === 'max' ? 'σ-max case (@1V transport)'
+                                    : isP ? 'p99.8-max (case ' + (mB2 >= mA2 ? 'B' : 'A') + ') · no clipping'   // sref = 두 패널 최대
+                                    : 'case ' + refSel + ' (other panel may clip at top)')
              + ' · top(p99.8) = ' + Number(fscT.j_top_A_cm2_per_V).toPrecision(3)
              + ' A/cm² @ΔV=1V' + (fscT.j_1C_mA_cm2 ? ' · @1C top ' + Number(fscT.j_1C_mA_cm2 * fscT.focus_top).toPrecision(3) + ' mA/cm²' : '');
       } else if (fA3 && fB3) {
         subT = 'per-case self-normalized: A top ×' + Number(fA3.focus_top).toPrecision(3) + ' / B top ×'
-             + Number(fB3.focus_top).toPrecision(3) + ' J_app — 수치 눈금은 σ공동 스케일에서 유효';
+             + Number(fB3.focus_top).toPrecision(3) + ' J_app (numeric ticks apply under joint scale)';
       }
       cbarSpec = { map: 'jet', gamma: 1.6,
                    title: (ionic ? '|J_ion|' : '|J_e|') + (fscT ? ' / ⟨J_z⟩ current-focusing' : ' relative current density')
-                          + ' (p99.8-normalized' + (jointOn ? ', σ-joint scale' : '') + ')',
+                          + ' (p99.8-normalized' + (jointOn ? (is1C ? ', @1C-joint scale' : isP ? ', joint scale' : ', σ-joint scale') : '') + ')',
                    left: '0', right: fscT ? '×' + Number(fscT.focus_top).toPrecision(3) + ' J_app' : 'high',
                    ...(jointOn && fscT ? { ticks: _focusTicks(fscT) } : {}),
                    ...(subT ? { sub: subT } : {}) };

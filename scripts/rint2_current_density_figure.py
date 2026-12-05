@@ -1058,7 +1058,8 @@ def payload_json(reading, base=None, label=None, max_points=FIELD_MAX_POINTS, qu
     sgk = 'sigma_e_eff_S_cm' if ch == 'electronic' else 'sigma_ion_eff_S_cm'
     if s3d.get(sgk) is not None and np.float64(float(s3d[sgk])).tobytes() != np.float64(reading['sigma_eff']).tobytes():
         raise FigureRefused('BASE_SIGMA_MISMATCH', f'base payload 의 {sgk} ≠ 읽은 해 (다른 런 · 다른 칸)')
-    s3d.setdefault(sgk, reading['sigma_eff'])
+    if s3d.get(sgk) is None:
+        s3d[sgk] = reading['sigma_eff']
     s3d.setdefault('vox_um', reading['vox'])
     data[fkey] = field_points(reading, max_points=max_points)
     s3d[skey] = field_scale(reading, max_points=max_points)
