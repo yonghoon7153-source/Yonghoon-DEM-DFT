@@ -9517,6 +9517,17 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
         <label id="cmp-glow-wrap" style="font-size:11.5px;color:#e5e7eb;display:flex;align-items:center;gap:3px"
           title="x-ray 깊이누적 발광 (primer 논문 Fig4f 문법) — 겹칠수록 색이 짙어져 케이스 차이가 증폭됨. 필드 모드에선 고스트 없이 순수 볼륨 렌더">
           ✨<input type="checkbox" id="cmp-glow" checked>glow</label>
+        <span id="cmp-wscale-wrap" style="font-size:11.5px;color:#e5e7eb;display:inline-flex;align-items:center;gap:5px">
+          <select id="cmp-wscale-mode" title="배선 공동 스케일 모드 — 기본(p5–95, γ1.6) vs 대비 강조(p15–85, 선형 γ1.0). 두 패널이 항상 동일 눈금을 공유하며 컬러바 PNG에도 그대로 반영됨"
+            style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">
+            <option value="default">기본 (p5–95 · γ1.6)</option>
+            <option value="contrast">대비 강조 (p15–85 · γ1.0)</option>
+            <option value="custom">사용자 지정</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 하한 백분위 (%)">하한<input type="number" id="cmp-wlo" min="0" max="45" step="1" value="5" style="width:40px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
+          <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 백분위 (%)">상한<input type="number" id="cmp-whi" min="55" max="100" step="1" value="95" style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
+          <label style="display:flex;align-items:center;gap:2px" title="컬러맵 감마 (1.0=선형, 1.6=기존)">γ<input type="number" id="cmp-wgam" min="0.5" max="2.5" step="0.1" value="1.6" style="width:44px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+        </span>
         <span id="cmp-fldops-wrap" style="display:none;font-size:11.5px;color:#e5e7eb;align-items:center;gap:8px">
           <label style="display:flex;align-items:center;gap:3px"
             title="공동스케일: 두 필드를 같은 눈금으로 정렬 → 절대 세기 차이가 색으로 (끄면 자기 정규화=패턴만).  프레임: p99.8-max=두 패널 실측 p99.8 의 max(★기본, 클리핑 없음) / σ-max=σ_eff 비례 근사(⚠ 이온에서 깨진다 — σ 큰 쪽이 p99.8 큰 쪽이 아니다) / @1C-peak=운전 핫스팟">
@@ -9906,7 +9917,7 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
   const jstops = [0, 0.25, 0.5, 0.75, 1].map(v => '#' + jetColor(v).toString(16).padStart(6, '0'));
   const barHtml = (lab) => `<div style="margin:2px 0;height:8px;border-radius:3px;background:linear-gradient(90deg,${jstops.join(',')})"></div>
     <div style="display:flex;justify-content:space-between;font-size:10px"><span>${lab[0]}</span><span>${lab[1]}</span><span>${lab[2]}</span></div>`;
-  function buildWiring(S, payload, wire, lo, hi, patchF, glowOn) {
+  function buildWiring(S, payload, wire, lo, hi, patchF, glowOn, gamma) {
     // 최신 econn 문법: AM은 본색 유지, 카본 접촉부만 표면 패치로 (감마-jet, 공동 스케일).
     const parts = payload.particles || [];
     const grp = new THREE.Group();
@@ -9934,7 +9945,8 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     parts.forEach((p, i) => {
       const hh = wire.hits && wire.hits[i]; if (!hh) return;
       const t = Math.max(0, Math.min(1, (wire.counts[i] - lo) / Math.max(hi - lo, 1e-9)));
-      c2.setHex(jetColor(Math.pow(t, 1.6)));
+      const gm = (typeof gamma === 'number' && isFinite(gamma) && gamma > 0) ? gamma : 1.6;
+      c2.setHex(jetColor(Math.pow(t, gm)));
       // 1) 단위 방향 클러스터링 (greedy, 평균 방향과 28° 이내면 병합)
       const cls = [];
       for (const q of hh) {
@@ -10268,6 +10280,8 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     if (pWrap) pWrap.style.display = (mode === 'wiring') ? 'flex' : 'none';
     const gWrap = $('cmp-glow-wrap');
     if (gWrap) gWrap.style.display = (mode === 'wiring') ? 'flex' : 'none';   // 필드에선 AM 체크가 대체
+    const wWrap = $('cmp-wscale-wrap');
+    if (wWrap) wWrap.style.display = (mode === 'wiring') ? 'inline-flex' : 'none';
     const fWrap = $('cmp-fldops-wrap');
     if (fWrap) fWrap.style.display = (mode === 'je_field' || mode === 'ji_field') ? 'inline-flex' : 'none';
     const bbOn = $('cmp-bb-on') ? $('cmp-bb-on').checked : true;
@@ -10280,12 +10294,15 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     if (overlay._cmpSt4Timer) { clearInterval(overlay._cmpSt4Timer); overlay._cmpSt4Timer = null; }
     if (mode === 'st4_v2') { buildSt4Compare(overlay, $, SA, SB, A, B, pidA, pidB, nameA, nameB); return; }   // 3D 애니메이션 유지
     if (mode === 'wiring') {
+      const wLoPct = Math.max(0, Math.min(49, $('cmp-wlo') ? (+$('cmp-wlo').value || 0) : 5));
+      const wHiPct = Math.max(wLoPct + 1, Math.min(100, $('cmp-whi') ? (+$('cmp-whi').value || 95) : 95));
+      const wGam = ($('cmp-wgam') && +$('cmp-wgam').value > 0) ? +$('cmp-wgam').value : 1.6;
       const joint = [...wireA.counts, ...wireB.counts].sort((a, b) => a - b);
-      const lo = joint.length ? joint[Math.floor(0.05 * (joint.length - 1))] : 0;
-      const hi = joint.length ? Math.max(joint[Math.floor(0.95 * (joint.length - 1))], lo + 1) : 1;
-      buildWiring(SA, A, wireA, lo, hi, patchF, glowOn);
-      buildWiring(SB, B, wireB, lo, hi, patchF, glowOn);
-      const leg = (w) => `중앙값 <b>${Math.round(w.median)}</b> (임의단위) · 공동 스케일 ${Math.round(lo)}–${Math.round(hi)} · <b>패턴 비교용</b> (도메인=클러스터 융합 캡, periodic 이미지 포함)`
+      const lo = joint.length ? joint[Math.floor((wLoPct / 100) * (joint.length - 1))] : 0;
+      const hi = joint.length ? Math.max(joint[Math.floor((wHiPct / 100) * (joint.length - 1))], lo + 1) : 1;
+      buildWiring(SA, A, wireA, lo, hi, patchF, glowOn, wGam);
+      buildWiring(SB, B, wireB, lo, hi, patchF, glowOn, wGam);
+      const leg = (w) => `중앙값 <b>${Math.round(w.median)}</b> (임의단위) · 공동 스케일 p${wLoPct}–p${wHiPct} (${Math.round(lo)}–${Math.round(hi)}, γ=${wGam}) · <b>패턴 비교용</b> (도메인=클러스터 융합 캡, periodic 이미지 포함)`
         + `<div style="margin-top:2px;color:#f59e0b;font-size:10px">⚠ <b>접점 수가 아니다</b> — r+0.3&nbsp;µm 안의 탄소 <b>점</b> 개수 × 부표본 가중.  두 패널 차이에는 “탄소가 더 많다”와 “다르게 표본됐다”가 섞인다 (SDCP 는 DBE 에만 있다).  <b>숫자 인용 금지</b> — 정량은 <code>cbd_contacts_per_am.py</code>.</div>`
         + barHtml([`약함 ${Math.round(lo)}`, 'AM 근접 탄소 점밀도 (임의단위)', `강함 ${Math.round(hi)}`]);
       $('cmp-leg-a').innerHTML = leg(wireA);
@@ -10315,7 +10332,7 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
       //    캡션**이 들고 간다 (저자 결정 2026-08-31).  그림 안에 같은 문장을 또 두면
       //    캡션과 어긋날 때 어느 쪽이 정본인지 갈리지 않는다.  `exportColorbarPNG` 는
       //    `sp.sub ?` 로 가드돼 있어 없어도 안전하다.
-      cbarSpec = { map: 'jet', gamma: 1.6,
+      cbarSpec = { map: 'jet', gamma: wGam,
                    title: `Conductive-additive density near AM (normalized to ${_refNm} median)`,
                    left: (lo / _ref).toFixed(2), right: (hi / _ref).toFixed(2) };
     } else if (mode === 'wiring_delta') {
@@ -10489,6 +10506,27 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
   if ($('cmp-glow')) $('cmp-glow').onchange = rebuild;
   if ($('cmp-joint')) $('cmp-joint').onchange = rebuild;
   if ($('cmp-joint-ref')) $('cmp-joint-ref').onchange = rebuild;
+  if ($('cmp-wscale-mode')) {
+    $('cmp-wscale-mode').onchange = () => {
+      const v = $('cmp-wscale-mode').value;
+      if (v === 'default') {
+        if ($('cmp-wlo')) $('cmp-wlo').value = '5';
+        if ($('cmp-whi')) $('cmp-whi').value = '95';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.6';
+      } else if (v === 'contrast') {
+        if ($('cmp-wlo')) $('cmp-wlo').value = '15';
+        if ($('cmp-whi')) $('cmp-whi').value = '85';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+      }
+      rebuild();
+    };
+  }
+  for (const wid of ['cmp-wlo', 'cmp-whi', 'cmp-wgam']) {
+    if ($(wid)) $(wid).onchange = () => {
+      if ($('cmp-wscale-mode')) $('cmp-wscale-mode').value = 'custom';
+      rebuild();
+    };
+  }
   if ($('cmp-cube')) $('cmp-cube').onchange = rebuild;
   if ($('cmp-ghost')) $('cmp-ghost').onchange = rebuild;
   rebuild();
