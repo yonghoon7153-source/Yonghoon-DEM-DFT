@@ -1,6 +1,6 @@
 # 접촉역학과 소성
 
-전극 미세구조 · 공정 · 장 `dem-contact` · 논문 85편 · 읽기 카드 83편
+전극 미세구조 · 공정 · 장 `dem-contact` · 논문 83편 · 읽기 카드 83편
 
 > 탄소성 접촉 모형, 점착, 분말 치밀화 이론.
 
@@ -72,7 +72,7 @@ Gonzalez · Cuitiño 2012의 비국소 항, Brodu et al. 2015의 다접촉 DEM, 
 4. Harthong et al. 2009 (`harthong2009_high_density_compaction_dem_voronoi_contact_law`) — 독립 접촉이 깨지는 고밀도에서 고전 DEM이 무엇을 놓치는지 입자별 FE 계산과 견주어 보여 준다.
 5. So et al. 2021 (`so2021_dem_mold_pressure_assb_coldpress`) — 실제 E_SE와 경도 기반 항복으로 고체전지 전극 압밀을 재현해, 검토 측이 우리 연화의 물리적 대안으로 꼽는 DEM이다.
 
-## 이 장의 논문 (85편)
+## 이 장의 논문 (83편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -154,9 +154,7 @@ Gonzalez · Cuitiño 2012의 비국소 항, Brodu et al. 2015의 다접촉 DEM, 
 | `zunker2024_bulk_elastic_partII` | Zunker · Kamrin 2024 | A mechanically-derived contact model for adhesive elastic-perfectly plastic particles, Part II: Contact under high compaction—modeling a bulk elastic response | 공극이 사라진 입자의 급격한 강성 상승을 자유표면 비율 문턱과 벌크탄성률 하나로 유도한 힘으로 재현한다. |
 | `zunker2024_mdr_contact_model_partI` | Zunker · Kamrin 2024 | A mechanically-derived contact model for adhesive elastic-perfectly plastic particles, Part I: Utilizing the method of dimensionality reduction | 차원축소법 위에서 소성을 1D 압자 형상의 연속 변화로 다루면 물성 다섯 개로 대변형 점착 탄소성 접촉을 예측한다. |
 | `lee2025_heckel_argyrodite_powder_densification_nanoindentation` | Lee et al. 2025 | Characterization of densification behavior and mechanical properties of solid electrolyte powders for all solid-state batteries | 펀치 탄성을 뺀 다이 압축 Heckel 곡선의 단계 II 기울기 K가 나노압입 H/E와 같은 소성 순위를 준다. |
-| `wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity` | Wang et al. 2025 | Statistical Analysis of Intertube Tunneling Contacts in the Macroscopic Electrical Conductivity of Carbon Nanotube Fibers | (카드 없음) |
 | `zunker2025_dem_large_deformation_compaction` | Zunker et al. 2025 | Experimentally validated DEM for large deformation powder compaction: Mechanically-derived contact model and screening of non-physical contacts | MDR 접촉모델을 다체로 확장한 LAMMPS DEM이 MPFEM과 정제 실험의 축응력, 반경응력, 잔류 반경응력을 재현했다. |
-| `li2026_insitu_em_mwcnt_contact_transport` | Li et al. 2026 | Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy | (카드 없음) |
 | `thompson2026_high_pressure_densification_lps_lpscl_xrd_tomography` | Thompson et al. 2026 | High Pressure Densification Investigation of Li₃PS₄ and Li₆PS₅Cl Solid Electrolytes using Combine X‐Ray Diffraction, X‐Ray Absorption Tomography and Ionic Measurement | LPSCl은 GPa 압력에서 두 단계로 치밀해지고, 감압 때 격자는 돌아오지만 선폭과 전도도 변화는 남는다. |
 | `tovar2026_cold_spray_cathode_composite_dem_plastic_elastic_bond` | Gallegos Tovar et al. 2026 | Cold spray deposition of cathode composites modeled via a DEM plastic–elastic bond framework | 결합구 DEM에서 NMC622 복합 입자가 붙느냐는 기판의 소성 흡수, 주로 항복응력이 정하고 실험과는 서열로만 맞는다. |
 | `var2026_sulfide_se_mechanical_properties_local_indentation_pellet` | Var et al. 2026 | The mechanical properties of solid sulfur electrolytes: a local approach for a multiscale design | 오일 보호 고속 나노압입으로 잰 Li₆PS₅Cl 입자 값을 넣으면 완전 소성 압밀식이 실제 압력을 약 3배 낮게 준다. |

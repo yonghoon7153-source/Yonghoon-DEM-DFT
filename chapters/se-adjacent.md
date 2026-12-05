@@ -1,78 +1,78 @@
 # 인접 분야와 기초 이론
 
-전해질 · 계면 · 장 `se-adjacent` · 논문 41편 · 읽기 카드 41편
+전해질 · 계면 · 장 `se-adjacent` · 논문 42편 · 읽기 카드 42편
 
 > 표면 · 점착 이론, 전도성 고분자 바인더, 수계 전지 등 축 밖에서 참고하는 문헌.
 
-## 장 서문 — 인접 분야의 값은 정의와 조건을 붙여야 옮길 수 있다
+## 장 서문 — 기하평균 규칙과 일식용 저장 생략은 조건부로만 성립한다
 
-*읽기 카드 41편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 42편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-05*
 
-표면에너지 원전은 기하평균 점착 규칙이 분산 성분끼리만 성립한다고 밝혔지만, 황화물 고체전해질의 성분값은 어느 원전에도 없다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`)]
+표면·점착 이론 쪽에서는 표면 장력의 기하평균 규칙이 분산 성분에만 성립하고, 극성 몫은 받개와 주개의 교차항으로 따로 다뤄야 한다는 데까지 원전이 와 있다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`)]
 
-술폰산 고분자 바인더와 수계 전지 논문의 성능과 계산 값은 액체 전해질과 빠진 계산 조건에 묶여 있어, 황화물 고체전지에는 방법 선례로만 옮길 수 있다. [근거: Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`); Li et al. 2026 (`li2026_li_kinetic_promoter_aqueous_mn_sulfur`); Noh et al. 2026 (`noh2026_pedotpss_peg_swcnt_binder_ultrahigh_loading_lfp`); Zhu et al. 2026 (`zhu2026_zhs_precoverage_quasi_anode_free_zn`)]
+궤도 데이터센터 문헌은 일조가 긴 궤도를 골라 일식용 저장을 줄이려 한다. 배터리 없이 운용해도 된다고 입증한 자료는 아직 없다. [근거: Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`); Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`); Agüera y Arcas et al. 1946 (`arcas2025_suncatcher`); ASCEND 타당성 조사 (유럽 우주 데이터센터) — ASCEND … (`ascend_horizon`)]
 
-궤도 데이터센터 구상은 대부분 일식 전력과 배터리 셀 온도를 비워 두었고, 일식 저장량을 계산한 것은 Turyshev 2026의 두 분석이다. [근거: ASCEND 타당성 조사 (유럽 우주 데이터센터) — ASCEND … (`ascend_horizon`); Agüera y Arcas et al. 1946 (`arcas2025_suncatcher`); Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`); Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`)]
+전도성 바인더와 전해질 문헌은 대부분 액체계나 수계 결과다. 그래서 황화물 고체전지로는 값이 아니라 방법만 옮길 수 있다. [근거: Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`); Noh et al. 2026 (`noh2026_pedotpss_peg_swcnt_binder_ultrahigh_loading_lfp`); Yu et al. 2026 (`yu2026_pvdf_mos2_anion_solvent_confinement`); Li et al. 2026 (`li2026_li_kinetic_promoter_aqueous_mn_sulfur`)]
 
-### 점착일을 무엇으로 재나
+### 표면 에너지의 성분 분해
 
-점착일을 표면에너지의 기하평균으로 어림하는 규칙은 분산 성분끼리만 성립한다. Fowkes 1964는 γ^d의 기하평균으로 물–Hg 계면 장력을 예측해 실측과 맞췄고, 극성 상호작용은 초과 항으로 따로 남겼다. van Oss et al. 1988은 극성 몫을 Lewis 산·염기 성분의 교차항으로 다뤄, 계면 장력이 음수가 될 수도 있다고 적었다. 그래서 우리 이종기술 논지의 W_ij ≈ 2√(γ_i·γ_j)는 극성 상호작용이 있으면 분산 성분의 기하평균에 극성 항을 더해 다시 써야 한다. 우리 논지의 ΔW = W_AA + W_SS − 2W_AS도 van Oss 꼴에서는 산·염기 항 때문에 음수가 될 수 있다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`)]
+표면 장력을 기하평균으로 엮는 규칙은 원전에서 분산 성분에만 성립한다. Fowkes 1964는 Hg의 γ^d를 200 ± 7, 물의 γ^d를 21.8 ± 0.7로 정했다. 두 값으로 예측한 물–Hg 계면 장력 424.8 ± 4.4는 실측 426–7과 맞았다. 산화물과 물 사이에서는 극성 초과 항이 분산 항보다 훨씬 커서 기하평균만으로 설명되지 않았다. Van Oss et al. 1988은 극성 몫을 받개 γ⁺와 주개 γ⁻의 교차항으로 다뤘고, 이 꼴에서는 계면 장력이 음수가 될 수 있다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`)]
 
-황화물 고체전해질의 γ^d는 어느 원전에도 없어, 우리 논지에서는 SE 쪽 측정이 먼저다. LPSCl은 물과 극성 양성자 용매와 반응하므로, 우리는 세 액체 접촉각 대신 IGC, AFM 콜로이드 탐침, Lifshitz–DFT 경로로 γ^LW, γ⁺, γ⁻를 구해야 한다. Mohammadi-Jam · Waters 2014가 정리한 IGC는 탐침 증기의 머무름으로 분말의 분산 성분과 산염기 성분을 잰다. 다만 원문 본문은 석영의 γ^D가 덮임률에 따라 31 mJ m⁻²부터 약 60 mJ m⁻²까지 걸친다고 적어, 덮임률 없는 숫자는 다른 값과 비교할 수 없다. 산·염기 성분도 van Oss et al. 1988에서는 물 기준값에, IGC에서는 탐침 기준값에 묶인 상대 척도다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`)]
+분말의 성분 값은 측정 경로와 기준에 묶여 있다. van Oss 틀의 γ⁺와 γ⁻는 물의 두 값을 모두 25.5 mJ/m²로 놓은 상대 척도다. Mohammadi-Jam and Waters 2014의 역기체크로마토그래피(IGC)는 5 % 덮임 석영에서 Schultz법 52.76, Dorris–Gray법 52.61 mJ/m²의 γ_S^D를 주었다. 같은 석영이라도 γ^D는 덮임률에 강하게 의존해서, 덮임률 없는 단일 값은 다른 값과 비교할 수 없다. 우리는 LPSCl이 물과 극성 양성자 용매와 반응하므로 세 액체 접촉각 대신 IGC, AFM 콜로이드 탐침, Lifshitz–DFT 경로로 성분을 구해야 한다. [근거: Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`)]
 
-### 계산 점착값의 기준
+### 점착 기준값의 조건
 
-계산 점착값은 분산을 넣는 방식에 따라 크게 움직인다. Maurer et al. 2015에서 Ag 위 그래핀의 흡착에너지는 PBE+vdW^surf에 다체 MBD를 얹자 37.5 % 줄었지만, 같은 계에는 비교할 실험값이 없다. 우리 환산으로는 같은 셀에서 vdW^surf와 MBD만 바꿔도 0.16 J/m²가 움직여, 우리 W는 분산 모델 조건부로 적어야 한다. 우리 흑연 층간 계산의 유일한 실험 앵커는 Wang et al. 2015의 자기수축 측정이다. 우리는 AB registry의 W_sep를 이론 σ₀를 더한 합성값 0.39에, registry 면적 평균을 직접 측정한 비정합 값 0.37 J/m²에 대기로 했다. [근거: Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`); Wang et al. 2015 (`wang2015_graphite_cleavage_energy`)]
+흑연 층간 점착에는 직접 측정한 실험 기준이 하나 있다. Wang et al. 2015는 비정합 쌍결정의 벽개에너지를 0.37 ± 0.01 J/m²로 쟀다. 이 값은 22–198 °C와 16–54° 범위에서 거의 변하지 않았다. 이상 AB 값 0.39 ± 0.02 J/m²는 측정값에 이론 σ₀를 더한 합성값이다. 우리는 AB registry의 W_sep를 0.39에, registry 면적 평균 W_inc를 순수 측정값 0.37에 대기로 했다. [근거: Wang et al. 2015 (`wang2015_graphite_cleavage_energy`)]
 
-청정 표면 DFT 값은 계산 규약을 붙여야 쓸 수 있다. 검토 측은 Giovannetti et al. 2008이 금속 위 그래핀의 약결합을 LSDA 하나로 논하며 범함수 민감도를 다루지 않은 것을 가장 큰 약점으로 본다. Kim et al. 2012의 LiNiO₂ 표면 에너지는 모든 면에서 LiCoO₂보다 낮았지만, 검토 측은 48 원자 슬랩이 크기에 수렴하지 않아 값보다 순위와 방향만 믿을 만하다고 본다. Kim et al. 2012의 값을 우리 이종기술 논지에 대면 Ni 끝 조성의 가장 낮은 청정 γ를 LPSCl 면당 γ로 나눠도 비가 0.31 문턱 위에 있어, 청정 표면 DFT로는 SE–SE 응집 가설이 서지 않는다. 우리 W_ad 슬랩 계산은 원자 수가 아니라 두께로 수렴시키고, 극성면 쌍극자 처리와 화학퍼텐셜을 함께 명시해야 한다. [근거: Giovannetti et al. 2008 (`giovannetti2008_doping_graphene_metal_contacts`); Kim et al. 2012 (`kim2012_lno_lco_surface_energy_morphology_dft`)]
+Ag 위 그래핀의 결합 세기는 분산을 어떻게 다루느냐에 따라 크게 갈린다. Giovannetti et al. 2008은 vdW 보정 없는 LSDA로 Ag(111) 위 그래핀의 결합에너지를 0.043 eV/C로 얻었다. Maurer et al. 2015는 pairwise vdW^surf 위에 MBD를 얹어 결합을 72에서 45 meV/C로 줄였다. 그래핀/Ag(111)에는 실험값이 없어 어느 계산이 맞는지 가릴 기준이 없다. 우리 환산으로는 같은 셀에서 vdW^surf와 MBD만 바꿔도 0.16 J/m²가 움직이므로, 우리 W는 분산 모델 조건부로 적어야 한다. [근거: Giovannetti et al. 2008 (`giovannetti2008_doping_graphene_metal_contacts`); Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`)]
 
-### 술폰산 바인더의 몫
+### 술폰산 고분자 바인더
 
-술폰산기를 단 고분자는 상대이온을 골격에 묶거나 바인더에 Li⁺ 경로와 접착을 함께 주는 데 쓰였다. Patil et al. 1987은 술폰산염을 골격에 공유결합해 상대이온이 내부에서 전하를 보상하는 자기도핑 개념을 처음 제시했다. 자기도핑만의 전도도는 10⁻² S/cm였고 높은 값은 외부 도판트를 넣어야 나와, 같은 논문은 우리 SDCP 계산의 σ_e = 250 S/cm를 지지하지 않는다. Han et al. 2025는 AMPS의 SO₃H에 Li⁺ 전도와 양극 수소결합을 맡긴 트리블록 바인더로 62.4 mg cm⁻² 양극을 균열 없이 작동시켰다. Jung et al. 2026은 CNT에 붙인 PAMPS의 술폰산이 분해돼 나온 HSO₃⁻가 애노드로 건너가 SEI까지 바꾼다고 적었다. [근거: Patil et al. 1987 (`patil1987_self_doped_conducting_polymers`); Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`)]
+술폰산 고분자의 전자전도도는 원전에서 근거가 얇다. Patil et al. 1987은 술폰산염을 골격에 묶은 자기도핑 폴리티오펜을 처음 제시했다. 외부 도판트 없는 as-cast 필름은 10⁻² S/cm였고, 외부 도판트를 넣어야 10 S/cm 수준에 이르렀다. 원문 스스로 이 전도도 측정을 preliminary라고 불렀다. 우리 계산은 SDCP 상에 σ_e = 250 S/cm를 쓰는데, 이 논문은 그 값을 지지하지 않는다. [근거: Patil et al. 1987 (`patil1987_self_doped_conducting_polymers`)]
 
-Jung et al. 2026과 Noh et al. 2026의 셀 성능은 액체 전해질에서 나온 값이라 황화물 고체전지의 값으로 옮길 수 없다. 고로딩이라는 말도 같지 않아, 검토 측은 Noh et al. 2026의 ultra-high-loading이 면적 로딩이 아니라 활물질 분율을 뜻한다고 본다. 막 이온전도도는 Han et al. 2025와 Jung et al. 2026 모두 전해질을 주입한 막에서 잰 값이고, 검토 측은 Han et al. 2025의 값을 바인더 고유 값으로 보지 않는다. Han et al. 2025와 Noh et al. 2026의 DFT 결합에너지도 검토 측은 기준 상태가 정해지지 않은 값으로 본다. 그래서 우리 SDCP는 술폰산이 불소계 대조군보다 깊다는 부호 방향만 공유하고, Noh et al. 2026은 doped 구성의 방법 선례로만 인용한다. [근거: Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`); Noh et al. 2026 (`noh2026_pedotpss_peg_swcnt_binder_ultrahigh_loading_lfp`)]
+술폰산기가 양극 표면에 강하게 붙는다는 근래의 DFT 값은 기준 상태가 흔들린다. Han et al. 2025는 AMPS 조각이 PVDF보다 NCM811 (001)에 강하게 붙는다고 적었지만, 검토 측은 AN 비중으로 가중하면 결론이 뒤집힐 수 있다고 본다. Noh et al. 2026은 PSS 배향이 LFP (010)에 −3.62 eV로 붙는다고 적었지만, 검토 측은 스핀과 hole 위치가 없어 어느 상태의 값인지 정해지지 않았다고 본다. Jung et al. 2026과 Noh et al. 2026은 액체 전해질 셀 결과여서 황화물 고체전지 값으로 옮길 수 없다. 우리는 Han et al. 2025와 불소계 대조군보다 술폰산이 깊다는 부호 방향만 공유한다. [근거: Han et al. 2025 (`han2025_icep_binder_ultrahigh_loading_ncm811`); Noh et al. 2026 (`noh2026_pedotpss_peg_swcnt_binder_ultrahigh_loading_lfp`); Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`)]
 
-### 계산 근거와 빌린 숫자
+### 궤도 연산의 저장 부하
 
-수계 전지 논문의 계산 서술자는 대부분 절대값으로 인용할 수 없다. Wu et al. 2026의 Zn 전해질 연구는 Zn²⁺에 배위된 물의 O–H 약화를 근거로 염을 묽게 했지만, 검토 측은 계산이 단일 배열의 ΔE이고 1 M 용매 모델이라 희석 효과를 직접 다루지 못한다고 본다. Li et al. 2026은 Li⁺가 S–S를 약화시켜 수계 Mn–S 전지의 반응을 촉진한다고 해석했지만, 검토 측은 장벽을 낮춘다는 주장을 받칠 장벽 계산이 없다고 본다. Zhu et al. 2026은 DFT와 MD의 코드와 범함수를 적지 않아, ΔG 절대값은 인용할 수 없고 순서만 쓸 수 있다. 검토 측은 Gan et al. 2026의 ORR 리뷰가 최적 ΔG*OOH에 4.22와 3.52 eV 두 규약을 섞어 썼다고 보며, 둘의 차 0.70 eV는 O₂/H₂O₂ 평형전위와 같다. [근거: Gan et al. 2026 (`gan2026_defective_carbon_orr_selectivity_review`); Li et al. 2026 (`li2026_li_kinetic_promoter_aqueous_mn_sulfur`); Wu et al. 2026 (`wu2026_dilute_electrolyte_zn_calendar_aging`); Zhu et al. 2026 (`zhu2026_zhs_precoverage_quasi_anode_free_zn`)]
+궤도 데이터센터 문헌은 일조가 긴 궤도를 골라 일식용 저장을 줄인다는 데서 대체로 일치한다. Feilden 2024는 새벽·황혼 태양동기궤도의 태양전지 이용률을 > 95 %로 잡고 큰 배터리 없이 연산을 이어갈 수 있다고 보았다. Bargatin et al. 2025는 고도 약 1,600 km 궤도로 지구 그림자를 피한다고 전제했다. 검토 측은 설계 의도와 탑재 사양을, 연속 일조와 무정전 전력 공급을 구분한다. Agüera y Arcas et al. 1946과 ASCEND 타당성 조사의 공개자료에도 일식 동안의 전력 공급 방식이나 배터리 정격이 나오지 않는다. [근거: Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Agüera y Arcas et al. 1946 (`arcas2025_suncatcher`); ASCEND 타당성 조사 (유럽 우주 데이터센터) — ASCEND … (`ascend_horizon`)]
 
-숫자가 우리 값과 비슷해도 같은 양이 아니면 대조할 수 없다. Yu et al. 2026의 Ea 0.23 eV는 EIS 아레니우스 값이고 우리 0.224 eV는 MLIP-MD 결정 호핑 값이라, 숫자가 비슷한 것이 가장 큰 인용 사고 위험이다. Wu et al. 2026의 TMD 리뷰가 인용한 Zn²⁺ 확산장벽도 같은 값이지만, 캐리어와 호스트, 방법이 모두 달라 우리 값과 가까운 것은 우연이다. Jung et al. 2026의 PAMPS 필름 0.605 mS/cm와 우리 역산값 0.62 mS/cm의 일치도 검증으로 쓰지 않는다. Liu et al. 2013의 메탄 흡착 자유에너지도 kJ/mol 단위의 다른 계 값이라, 우리 Li 이동 장벽과 같은 표에 놓지 않는다. [근거: Liu et al. 2013 (`liu2013_cage_methane_adsorption_hydrate_nucleation`); Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`); Wu et al. 2026 (`wu2026_tmd_intercalation_engineering_review`); Yu et al. 2026 (`yu2026_pvdf_mos2_anion_solvent_confinement`)]
+일식이 있는 궤도의 배터리 질량은 설계값으로만 계산되어 있다. Turyshev 2026의 정비 논문은 총부하를 일식 내내 유지하려면 배터리가 전력 분배망에 0.729 MWh를 전달해야 한다고 계산했다. 이때 고장 대비 중복 장치를 뺀 배터리 시스템 질량은 4.9–9.7 t/MW다. 같은 저자의 경제성 논문은 고일조 예에서 식 저장분을 두지 않았지만, 검토 측은 최장 식에서 전부하를 유지하면 0.742 MWh가 필요하다고 검산했다. 검토 측은 정비 논문의 시스템 specific energy 가정에 출처가 제시되지 않았다고 지적한다. [근거: Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`)]
 
-### 궤도와 저온의 전지 조건
+### 우주 전지의 온도 실적
 
-궤도 데이터센터 구상은 대부분 일식 동안의 전력을 정하지 않아 배터리 사양이 비어 있다. Bargatin et al. 2025는 고도 약 1,600 km의 새벽–황혼 태양동기궤도에서 지구 그림자를 피한다고 전제해 일식용 저장을 생략했다. Feilden 2024는 큰 배터리 없이 연속 운전한다는 설계 의도를 밝혔지만, 검토 측은 백서에 궤도 고도와 일식 길이가 없다고 짚는다. 일식을 넣어 계산한 Turyshev 2026의 정비 분석은 35 분 일식 동안 총부하를 유지하는 배터리 시스템 질량을 중복 장치를 빼고 4.9–9.7 t/MW로 잡았다. 구상들이 제시한 온도는 연산기나 방열판의 값이어서, 우리 고체전지 계산의 셀 경계조건은 궤도 구상 문헌에서 가져올 수 없다. [근거: ASCEND 타당성 조사 (유럽 우주 데이터센터) — ASCEND … (`ascend_horizon`); Agüera y Arcas et al. 1946 (`arcas2025_suncatcher`); Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`); Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`)]
+궤도와 행성 표면에서 쓰인 리튬이온 전지는 능동 온도 관리 아래에서 실적을 냈다. Bowens et al. 2017에 따르면 국제우주정거장의 첫 두 채널이 정거장 부하로 낸 평균 용량은 110.2 Ah와 112.0 Ah로 시동 예측을 조금 웃돌았다. Dalton 2021은 셀 히터와 암모니아 냉각 루프로 온도를 조절했다고 적었고, 검토 측이 대표 그래프에서 읽은 셀 온도는 약 17.1–22.5 °C다. 검토 측은 이 값을 장기 운용 범위나 외부 환경 온도로 읽을 수 없다고 본다. West et al. 2021의 화성 헬리콥터도 비행 전에 배터리를 약 20 °C로 예열했다. [근거: Bowens, Dalton, North & Balcer 2017 (`bowens2017_iss_liion_startup_cycling`); Penni J. Dalton 2021 (`dalton2021_iss_liion`); West et al. 2021 (`perseverance_ingenuity_battery`)]
 
-우주용 전지의 저온 성능은 작동한 온도와 노출 뒤 손상이 없던 온도를 갈라 읽어야 한다. Atkinson 2026이 전한 NASA 전고체 코인셀은 −80 °C에서도 다소 낮은 성능으로 작동했지만, 더 넓은 범위의 결과는 구동 성능이 아니라 노출 뒤 상태다. Dalton 2021이 적은 ISS 배터리의 온도 범위도 발사부터 활성화까지의 비작동 요구이지 저온 충방전 결과가 아니다. West et al. 2021의 헬리콥터는 실제 비행 전에 배터리를 약 20 °C로 예열했고, 검토 측은 화성 비행 성공이 외기 온도에서의 방전 성능까지 보여 주지 않는다고 본다. Rustomji et al. 2017의 액화가스 전지도 −60 °C에서 C/10으로 충방전할 때만 용량을 냈고, 율속을 높이자 용량이 거의 사라졌다. [근거: Rustomji et al. 2017 (`rustomji2017_liquefied_gas_electrolytes`); Penni J. Dalton 2021 (`dalton2021_iss_liion`); West et al. 2021 (`perseverance_ingenuity_battery`); Joe Atkinson 2026 (`nasa_spears_2026`)]
+더 낮은 온도를 다룬 결과들은 무엇을 쟀는지가 서로 다르다. Atkinson 2026의 기사에서 전고체 코인셀은 −80 °C에서 다소 낮은 성능으로 작동했고, −170~+100 °C는 노출 뒤 손상이 없었다고 보고한 범위다. Rustomji et al. 2017의 액화가스 전지는 −60 °C에서 저율로 충방전해 상온 방전용량의 60.6%를 냈다. Lu et al. 2024의 극저온 전도도는 두 평판 사이에서 잰 총 이온전도도이고, 장기 무감쇠는 더 높은 온도의 파우치 결과다. 검토 측은 SPEARS 기사가 충전과 방전을 구분하지 않아 −80 °C 충전 가능 여부를 결론지을 수 없다고 본다. [근거: Joe Atkinson 2026 (`nasa_spears_2026`); Rustomji et al. 2017 (`rustomji2017_liquefied_gas_electrolytes`); Lu et al. 2024 (`lu2024_ligand_channel_ultrafast_li_conduction`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 물의 분산 성분 γ^d, 탄화수소 계면 장력 | 21.8 ± 0.7 mJ/m² | Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`) |
-| 흑연 비정합 벽개에너지, 대기 중 측정 | 0.37 ± 0.01 J/m² | Wang et al. 2015 (`wang2015_graphite_cleavage_energy`) |
+| Hg의 분산 성분 γ^d | 200 ± 7 | Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`) |
+| 석영 γ_S^D, 5 % 덮임 IGC | 52.76 (Schultz) / 52.61 (Dorris–Gray) mJ/m² | Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`) |
+| 흑연 비정합 벽개에너지, 대기 중 | 0.37 ± 0.01 J/m² | Wang et al. 2015 (`wang2015_graphite_cleavage_energy`) |
 | 그래핀/Ag(111) 결합, PBE+MBD | 45 meV per C atom at 3.23 Å | Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`) |
-| 자기도핑 폴리티오펜 필름 전도도 | 10⁻² S/cm | Patil et al. 1987 (`patil1987_self_doped_conducting_polymers`) |
-| PAMPS 자립필름 이온전도도, 전해질 주입 후 | 6.05 × 10⁻⁴ S/cm | Jung et al. 2026 (`jung2026_pamps_cnt_crosstalk_high_loading_lmb`) |
-| 희석 Zn 전해질의 24 h 보관 손실 | 1.5 % | Wu et al. 2026 (`wu2026_dilute_electrolyte_zn_calendar_aging`) |
-| 35 분 일식 전부하 배터리 시스템 질량 | 4.9–9.7 t/MW | Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`) |
-| 전고체 코인셀 작동 최저 온도 | −80 °C | Joe Atkinson 2026 (`nasa_spears_2026`) |
+| 자기도핑 폴리티오펜 as-cast 전도도 | 10⁻² S/cm | Patil et al. 1987 (`patil1987_self_doped_conducting_polymers`) |
+| 전부하 일식용 배터리 시스템 질량 | 4.9–9.7 t/MW | Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`) |
+| ISS 리튬이온 채널별 초기 평균 용량 | 110.2 / 112.0 Ah | Bowens, Dalton, North & Balcer 2017 (`bowens2017_iss_liion_startup_cycling`) |
+| 전고체 코인셀 작동 보고 최저 온도 | −80 °C | Joe Atkinson 2026 (`nasa_spears_2026`) |
 
 ### 아직 열린 문제
 
-- 황화물 고체전해질의 γ^d, γ⁺, γ⁻는 아직 잰 값이 없다. 우리는 IGC로 잴 때 n-알칸부터 재고, 극성 탐침의 반응성과 글로브박스 칼럼 충전, 미분말 압력 강하, 사전 가열의 영향을 먼저 시험해야 한다고 본다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`)]
-- Hamaker 상수와 분산 표면에너지를 잇는 비례 계수가 두 원전에서 다르다. Fowkes 1964는 6πr₁₁²를 1.44 × 10⁻¹⁴로, van Oss et al. 1988은 A_ii/γ_i^LW를 (1.88 ± 0.19) × 10⁻¹⁴ cm²로 적어, Fowkes 식으로 낸 우리 γ_NMC^d 환산을 어느 계수에 맞출지 정해지지 않았다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`)]
-- 궤도 데이터센터의 일식 중 부하와 배터리 셀 온도는 아직 정해지지 않았다. Turyshev 2026의 정비 분석은 일식 중 연산 부하를 낮췄을 때의 배터리 질량을 계산하지 않았고, 검토 측은 시스템 specific energy 75–150 Wh/kg의 출처가 제시되지 않았다고 지적한다. [근거: Feilden 2024 (`feilden2024_starcloud_train_ai_in_space`); Bargatin et al. 2025 (`bargatin2025_tether_2512_09044`); Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`); Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`)]
-- 전고체 셀이 극저온 노출 뒤 성능을 얼마나 회복하는지는 정량으로 확인되지 않았다. Atkinson 2026은 극온 체류시간과 반복 횟수, 손상 판정법을 제시하지 않았고, Van Velson et al. 2024의 열스위치 재시험도 336 h 무가열 생존을 입증하지 않았다. [근거: Van Velson et al. 2024 (`ttu_ices_lunar_night`); Joe Atkinson 2026 (`nasa_spears_2026`)]
+- 황화물 전해질의 표면 에너지 성분은 어느 카드에도 측정값이 없다. Fowkes 1964, Van Oss et al. 1988, Mohammadi-Jam and Waters 2014 모두 배터리 소재나 공기 민감 황화물의 값을 싣지 않았다. Kim et al. 2012의 LiNiO₂ 표면 에너지는 크기에 대해 수렴하지 않은 슬랩 값이어서, 검토 측은 값보다 순위와 방향만 믿을 만하다고 본다. [근거: Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`); Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`); Mohammadi-Jam · Waters 2014 (`mohammadijam2014_inverse_gas_chromatography_review`); Kim et al. 2012 (`kim2012_lno_lco_surface_energy_morphology_dft`)]
+- Ag와 탄소 계면의 결합 세기를 채점할 실험 기준이 비어 있다. 그래핀/Ag(111)에는 실험값이 없고, LSDA 값과 MBD 값은 분산 처리가 달라 나란히 놓을 수 없다. Wang et al. 2015에는 D3 계열 행이 없어 PBE+D3(BJ)를 채점하는 데 쓸 수 없다. [근거: Giovannetti et al. 2008 (`giovannetti2008_doping_graphene_metal_contacts`); Maurer et al. 2015 (`maurer2015_mbd_adsorbates_metal_surfaces`); Wang et al. 2015 (`wang2015_graphite_cleavage_energy`)]
+- 궤도 연산에서 배터리가 일식 동안 감당할 부하는 아직 정해지지 않았다. Turyshev 2026의 정비 논문은 일식 중 연산 부하를 낮췄을 때의 배터리 질량을 계산하지 않았다. van Berkel 2026을 바탕으로 우리는 독립 추론에서 미룰 수 있는 요청의 양과 동기식 학습에서 기다리는 위성의 전력부터 알아야 한다. Chen et al. 2026과 Thummala and Falco 2025가 다룬 온도와 열 여유는 연산 칩의 값이라 배터리 셀 온도가 아니다. [근거: Turyshev 2026 (`turyshev2026b_orbital_ai_dc_eclipse_battery`); Kees van Berkel 2026 (`vanberkel2026_interconnect_bottlenecks`); Chen et al. 2026 (`chen2026_hot_ai_cold_space_thermal_scheduling`); Rajiv Thummala & Gregory Falco 2025 (`thummala2025_when_compute_2512_17054`)]
+- 극저온에 오래 머문 뒤의 회복은 어느 카드에서도 입증되지 않았다. Atkinson 2026의 기사에는 달의 밤 내내 셀을 극저온에 둔 시험 기록이 없다. Van Velson et al. 2024의 재시험에서 히터 차단 구간은 눈금 판독으로 약 33 h여서, 검토 측은 336 h 무가열 생존을 입증하지 않는다고 본다. JEIO TECH 챔버 사양도 5 °C 미만의 연속 운전 허용 시간을 명시하지 않아 장기 저온 방치의 근거가 되지 못한다. [근거: Joe Atkinson 2026 (`nasa_spears_2026`); Van Velson et al. 2024 (`ttu_ices_lunar_night`); JEIO TECH TC3-ME-065 온도 챔버 공식 사양 — JEIO … (`jeio_tc3_me_065`)]
 
 ### 먼저 읽을 논문
 
-1. Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`) — 분산 성분 기하평균 규칙의 원전이라, 우리 점착 논지의 식이 어디까지 맞는지 먼저 가늠할 수 있다.
-2. Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`) — 극성 몫을 산·염기 교차항으로 다루는 틀과 접촉각 측정의 기준 가정을 함께 보여 준다.
-3. Wang et al. 2015 (`wang2015_graphite_cleavage_energy`) — 우리 흑연 층간 계산을 대어 볼 유일한 실험 앵커다.
-4. Patil et al. 1987 (`patil1987_self_doped_conducting_polymers`) — 자기도핑 개념의 원전이지만, 보고된 전도도가 우리 SDCP 계산의 σ_e를 지지하지 않는다는 점을 확인할 수 있다.
-5. Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`) — 식 동안 유지할 부하에서 배터리가 전달할 에너지와 셀 질량을 구하는 절차를 보여 준다.
+1. Fowkes 1964 (`fowkes1964_attractive_forces_interfaces_dispersion`) — 기하평균 규칙이 총 γ가 아니라 분산 성분에 대한 것임을 원전에서 확인할 수 있다.
+2. Van Oss et al. 1988 (`vanoss1988_lifshitz_vdw_acid_base_interfacial`) — 극성 몫을 교차항으로 다루는 틀과 음의 계면 장력 가능성을 함께 정리한다.
+3. Wang et al. 2015 (`wang2015_graphite_cleavage_energy`) — 흑연 점착 계산을 대조할 유일한 직접 측정 기준과 그 합성값의 구분을 보여 준다.
+4. Slava G. Turyshev 2026 (`turyshev2026a_space_ai_dc_physics`) — 연산 부하에서 일식 에너지와 저장 질량을 구하는 절차를 가장 체계적으로 적었다.
+5. Penni J. Dalton 2021 (`dalton2021_iss_liion`) — 우주정거장 배터리의 셀 격리, 열 차단, 온도 제어 방식이 비교 기준 사례가 된다.
 
-## 이 장의 논문 (41편)
+## 이 장의 논문 (42편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -97,6 +97,7 @@ Jung et al. 2026과 Noh et al. 2026의 셀 성능은 액체 전해질에서 나�
 | `spencer2022_review_tco_band_structure_oxides` | Spencer et al. 2022 | A review of band structure and material properties of transparent conducting and semiconducting oxides: Ga2O3, Al2O3, In2O3, ZnO, SnO2, CdO, NiO, CuO, and Sc2O3 | 아홉 가지 산화물의 물성을 문헌에서 모아 보니 bandgap과 절연파괴장은 측정 정의, 시료, 도핑에 따라 크게 갈렸다. |
 | `whitten2023_ups_practical_best_practices` | Whitten 2023 | Ultraviolet photoelectron spectroscopy: Practical aspects and best practices | UPS 스펙트럼은 쉽게 얻지만, 의미 있게 얻으려면 표면 청정과 대전 제거, 시료 바이어스가 핵심이다. |
 | `feilden2024_starcloud_train_ai_in_space` | Feilden 2024 | Why we should train AI in space | 햇빛이 거의 끊기지 않는 궤도에서 큰 배터리 없이 학습 전력을 대고, 연산에서 생긴 열은 방열판으로 내보낸다는 구상이다. |
+| `lu2024_ligand_channel_ultrafast_li_conduction` | Lu et al. 2024 | Ligand-channel-enabled ultrafast Li-ion conduction | 1.3 M LiFSI/FAN은 −70 °C에서 11.9 mS cm⁻¹를 보였고, 흑연‖NMC811 파우치는 −65 °C에서 0.62 Ah를 냈다. |
 | `mulks2024_hard_soft_electrons_holes` | Mulks 2024 | Hard and soft electrons and holes | 같은 기하에서 전자 하나와 둘을 넣고 뺀 밀도의 2차 차분으로 분자의 hard 자리와 soft 자리를 부호 하나로 가린다. 다만 정량 예측자는 아니다. |
 | `ttu_ices_lunar_night` | Van Velson et al. 2024 | Thermal Switch Development for Small Rover Lunar Night Survival | 벨로즈 간격을 넓힌 열진공 재시험에서 냉각판이 −150 °C 아래로 식어도 프레임과 벨로즈는 약 −15 °C에 머물렀다. |
 | `bargatin2025_tether_2512_09044` | Bargatin et al. 2025 | Tether-Based Architecture for Solar-Powered Orbital AI Data Centers | 지구 그림자를 피하는 궤도를 택해 일식용 저장을 생략하고, 각 노드에서 만든 태양광 전력을 그 자리에서 추론에 쓴다는 구상이다. |

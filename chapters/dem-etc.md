@@ -1,6 +1,6 @@
 # 그 밖의 문헌
 
-전극 미세구조 · 공정 · 장 `dem-etc` · 논문 12편 · 읽기 카드 10편
+전극 미세구조 · 공정 · 장 `dem-etc` · 논문 10편 · 읽기 카드 10편
 
 > 위 묶음에 들지 않은 DEM 축 문헌. 저장소 인덱스에서도 '기타'로 남아 있다.
 
@@ -72,7 +72,7 @@ LFP 평탄부가 서서히 오르는 모양에는 입도분포가 새겨져 있�
 4. Balasubramanian et al. 2026 (`balasubramanian2026_rfb_electrolyte_kmc_lbm_preprint`) — 미심사 프리프린트이지만 kMC, RBF, LBM 일방 결합이 우리 DEM의 단계 결합과 구조가 같아 결합 가정이 깨지는 곳을 표시하는 방법을 참고할 수 있다.
 5. Choi et al. 2024 (`choi2024_black_zirconia_cathode_coating_charge_diffusion`) — 같은 공정으로 입힌 백색 코팅을 대조군으로 둔 설계가 가스 억제와 분극 감소를 따로 평가하는 틀을 보여 준다.
 
-## 이 장의 논문 (12편)
+## 이 장의 논문 (10편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -86,5 +86,3 @@ LFP 평탄부가 서서히 오르는 모양에는 입도분포가 새겨져 있�
 | `eizenhammer2026_lfp_psd_halfcell_many_particle_fullcell` | Eizenhammer et al. 2026 | Determining the Particle Size Distribution of an LiFePO₄ Electrode for Full-Cell Many-Particle Modeling | 입자 크기마다 다른 스피노달 간극 덕분에 C/50 반쪽셀 곡선에서 LFP 입도분포를 읽고, 그 분포로 풀셀 전압을 재현했다. |
 | `lee2026_eecfp_dnn_electrolyte_ce_lmb` | Lee et al. 2026 | Interpretable enhanced-ECFP-guided deep learning for rational electrolyte design and Coulombic efficiency prediction in lithium metal batteries | 농도 가중 분자지문으로 학습한 DNN을 SHAP으로 해석해 얻은 규칙대로 조합한 전해질이 Li–Cu CE 99.72 %를 냈다. |
 | `park2026_ceramic_pp_separator` | Park et al. 2026 | Ultra-thin ceramic-coated dry-biaxially stretched polypropylene separator achieving balanced ionic transport and short-circuit resistance in lithium metal batteries | 건식 이축연신 PP 분리막에 스퍼터 Al₂O₃ 초박막을 입히면 기공구조는 그대로 두고 이온전도와 단락 저항이 함께 오른다. |
-| `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` | Tarasevich · Eserkepov 2026 | Electrical conductivity of a random nanowire network: Comparison of two-dimensional and quasi-three-dimensional models | (카드 없음) |
-| `xu2026_dem_cnt_polymer_composite_conductivity` | Xu et al. 2026 | The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite | (카드 없음) |
