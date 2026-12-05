@@ -9528,6 +9528,13 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
           <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 백분위 (%)">상한<input type="number" id="cmp-whi" min="55" max="100" step="1" value="95" style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
           <label style="display:flex;align-items:center;gap:2px" title="컬러맵 감마 (1.0=선형, 1.6=기존)">γ<input type="number" id="cmp-wgam" min="0.5" max="2.5" step="0.1" value="1.6" style="width:44px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
         </span>
+        <span id="cmp-add-wrap" style="display:none;font-size:11.5px;color:#e5e7eb;align-items:center;gap:4px">
+          <select id="cmp-add-lock" title="첨가제(VGCF·PTFE·SDCP 등) 표시 모드 — 함량비 락은 두 패널의 표시 샘플링률을 실제 additive_counts 비율(예: VGCF 1:1, PTFE 2:1)에 맞춰 통일. 전부 표시는 payload 원본 가닥/점 그대로 표시"
+            style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">
+            <option value="lock">함량비 락 (공통 샘플링률 ★)</option>
+            <option value="all">전부 표시 (원본)</option>
+          </select>
+        </span>
         <span id="cmp-fldops-wrap" style="display:none;font-size:11.5px;color:#e5e7eb;align-items:center;gap:8px">
           <label style="display:flex;align-items:center;gap:3px"
             title="공동스케일: 두 필드를 같은 눈금으로 정렬 → 절대 세기 차이가 색으로 (끄면 자기 정규화=패턴만).  프레임: p99.8-max=두 패널 실측 p99.8 의 max(★기본, 클리핑 없음) / σ-max=σ_eff 비례 근사(⚠ 이온에서 깨진다 — σ 큰 쪽이 p99.8 큰 쪽이 아니다) / @1C-peak=운전 핫스팟">
@@ -10171,6 +10178,45 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     S.scene.add(grp); S.grp = grp;
     return { n: fldp.length, bbTxt };
   }
+  function matchAdditivePayloads(pA, pB, locked) {
+    if (!locked) return [pA, pB];
+    const PH = { 2: 'VGCF', 3: 'SuperP', 4: 'PTFE', 5: 'SDCP', 6: 'SWCNT' };
+    const acA = (pA && pA.mpm_metrics && pA.mpm_metrics.additive_counts) || {};
+    const acB = (pB && pB.mpm_metrics && pB.mpm_metrics.additive_counts) || {};
+    const takeUniform = (arr, k) => {
+      if (k >= arr.length) return arr;
+      if (k <= 0) return [];
+      const out = new Array(k);
+      for (let i = 0; i < k; i++) out[i] = arr[Math.floor((i + 0.5) * arr.length / k)];
+      return out;
+    };
+    const matchByPhase = (arrA, arrB, phFn) => {
+      const gA = new Map(), gB = new Map(), phases = new Set();
+      for (const x of (arrA || [])) { const ph = phFn(x); phases.add(ph); if (!gA.has(ph)) gA.set(ph, []); gA.get(ph).push(x); }
+      for (const x of (arrB || [])) { const ph = phFn(x); phases.add(ph); if (!gB.has(ph)) gB.set(ph, []); gB.get(ph).push(x); }
+      const outA = [], outB = [];
+      for (const ph of phases) {
+        const lA = gA.get(ph) || [], lB = gB.get(ph) || [];
+        const nm = PH[ph];
+        const tA = Number(nm ? acA[nm] : 0) || 0, tB = Number(nm ? acB[nm] : 0) || 0;
+        if (lA.length > 0 && lB.length > 0 && tA > 0 && tB > 0) {
+          const rCommon = Math.min(lA.length / tA, lB.length / tB);
+          const kA = Math.max(1, Math.min(lA.length, Math.round(rCommon * tA)));
+          const kB = Math.max(1, Math.min(lB.length, Math.round(rCommon * tB)));
+          outA.push(...takeUniform(lA, kA));
+          outB.push(...takeUniform(lB, kB));
+        } else {
+          outA.push(...lA);
+          outB.push(...lB);
+        }
+      }
+      return [outA, outB];
+    };
+    const [fibA, fibB] = matchByPhase(pA.additive_fibres, pB.additive_fibres, f => f.phase);
+    const [ptsA, ptsB] = matchByPhase(pA.additive_points, pB.additive_points, q => q[3]);
+    return [{ ...pA, additive_fibres: fibA, additive_points: ptsA },
+            { ...pB, additive_fibres: fibB, additive_points: ptsB }];
+  }
   function buildAdditives(S, payload, only) {
     // 개별(메인) 뷰어의 buildCarbonOverlay를 "그대로" 재사용 — fibre 폴리라인, periodic-wrap
     // chord 스킵, 두께→밝기, binder 톤 등 검증된 렌더 전부 (중복 구현 금지, user 지시).
@@ -10282,6 +10328,9 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     if (gWrap) gWrap.style.display = (mode === 'wiring') ? 'flex' : 'none';   // 필드에선 AM 체크가 대체
     const wWrap = $('cmp-wscale-wrap');
     if (wWrap) wWrap.style.display = (mode === 'wiring') ? 'inline-flex' : 'none';
+    const addWrap = $('cmp-add-wrap');
+    const isAddMode = (mode === 'additives' || mode.startsWith('add_'));
+    if (addWrap) addWrap.style.display = isAddMode ? 'inline-flex' : 'none';
     const fWrap = $('cmp-fldops-wrap');
     if (fWrap) fWrap.style.display = (mode === 'je_field' || mode === 'ji_field') ? 'inline-flex' : 'none';
     const bbOn = $('cmp-bb-on') ? $('cmp-bb-on').checked : true;
@@ -10482,9 +10531,12 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     } else {                                                 // additives family
       const only = mode === 'add_vgcf' ? 2 : mode === 'add_superp' ? 3 : mode === 'add_ptfe' ? 4
                  : mode === 'add_sdcp' ? 5 : mode === 'add_swcnt' ? 6 : 0;
-      const rA3 = buildAdditives(SA, A, only), rB3 = buildAdditives(SB, B, only);
+      const addLocked = !$('cmp-add-lock') || $('cmp-add-lock').value !== 'all';
+      const [mA, mB] = matchAdditivePayloads(A, B, addLocked);
+      const rA3 = buildAdditives(SA, mA, only), rB3 = buildAdditives(SB, mB, only);
       const swatch = { 0: '전체', 2: 'VGCF', 3: 'SuperP', 4: 'PTFE', 5: 'SDCP', 6: 'SWCNT' };
-      const cap = (r3, mm2) => `${swatch[only]} — fibre ${r3.nFib.toLocaleString()}가닥 · ${r3.nPts.toLocaleString()} seg/점 (개별 뷰어 렌더러 재사용) · `
+      const tagLock = addLocked ? ' [함량비 락]' : ' [전부 표시]';
+      const cap = (r3, mm2) => `${swatch[only]}${tagLock} — fibre ${r3.nFib.toLocaleString()}가닥 · ${r3.nPts.toLocaleString()} seg/점 (개별 뷰어 렌더러 재사용) · `
         + Object.entries(mm2.additive_counts || {}).map(([k, v]) => `${k} ${Number(v).toLocaleString()}`).join(' · ');
       $('cmp-leg-a').innerHTML = cap(rA3, mmA);
       $('cmp-leg-b').innerHTML = cap(rB3, mmB);
@@ -10506,6 +10558,7 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
   if ($('cmp-glow')) $('cmp-glow').onchange = rebuild;
   if ($('cmp-joint')) $('cmp-joint').onchange = rebuild;
   if ($('cmp-joint-ref')) $('cmp-joint-ref').onchange = rebuild;
+  if ($('cmp-add-lock')) $('cmp-add-lock').onchange = rebuild;
   if ($('cmp-wscale-mode')) {
     $('cmp-wscale-mode').onchange = () => {
       const v = $('cmp-wscale-mode').value;
