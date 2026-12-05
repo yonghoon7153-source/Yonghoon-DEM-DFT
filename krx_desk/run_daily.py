@@ -382,12 +382,13 @@ def run_pipeline(
                 prev_briefing = None
 
         as_of_date = snapshot.get("meta", {}).get("as_of_date", "")
+        today_kst = datetime.now().strftime("%Y-%m-%d")
         prev_topics = (prev_briefing or {}).get("hot_topics") or []
         prev_audited = bool(
             prev_briefing
             and len(prev_topics) > 0
             and all(bool(t.get("credibility")) for t in prev_topics)
-            and prev_briefing.get("date") == as_of_date
+            and prev_briefing.get("date") == today_kst
         )
 
         if prev_audited and prev_briefing is not None:

@@ -440,9 +440,8 @@ def collect_morning_briefing(snapshot: dict[str, Any] | None = None) -> dict[str
             "breadth_and_investor_flow_eok": snapshot.get("macro", {}).get("breadth", {}),
         }
 
-    # Align briefing date to market close date (as_of_date) when available
-    snap_date = (snapshot or {}).get("meta", {}).get("as_of_date")
-    b_date = snap_date if (snap_date and snap_date != "-") else datetime.now(KST).strftime("%Y-%m-%d")
+    # Use today's KST calendar date for the morning briefing (market_flow.as_of_date preserves KRX last trading day)
+    b_date = datetime.now(KST).strftime("%Y-%m-%d")
     return {
         "date": b_date,
         "generated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
