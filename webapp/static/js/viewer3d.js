@@ -9163,6 +9163,38 @@ function _focusTicks(f) {
   t.push({ p: 1, label: '×' + Number(top.toPrecision(3)) + ' J_app' });
   return t;
 }
+/* ★ 2026-12-05 — 공동 스케일 상한 배율 (fCeil ≠ 1) 적용 시 컬러바 눈금 · 부제 · 제목 동기화 (영문 전용).
+   fCeil === 1 에서는 호출하지 않아 기존 p99.8 동작과 비트 단위로 동일. */
+function _scaleFieldCbar(sp, fscT, fCeil, is1C) {
+  if (!sp || !fscT || !(fCeil > 0) || !isFinite(fCeil)) return sp;
+  const scaledFocus = Number(fscT.focus_top) * fCeil;
+  if (!(scaledFocus > 0) || !isFinite(scaledFocus)) return sp;
+  const cStr = String(Number(fCeil.toPrecision(3)));
+  const out = Object.assign({}, sp);
+  out.right = '\u00d7' + Number(scaledFocus.toPrecision(3)) + ' J_app';
+  const tks = _focusTicks({ focus_top: scaledFocus });
+  if (tks) out.ticks = tks;
+  if (typeof out.title === 'string') {
+    out.title = out.title.replace('p99.8-normalized', 'p99.8\u00d7' + cStr + ' ceiling');
+  }
+  if (typeof out.sub === 'string') {
+    let prefix = out.sub.split(' \u00b7 top(p99.8) = ')[0];
+    if (fCeil < 1) {
+      prefix = prefix.replace('no clipping', 'clipped at \u00d7' + cStr + ' p99.8');
+    }
+    if (is1C && fscT.j_1C_mA_cm2) {
+      out.sub = prefix
+        + ' \u00b7 top(\u00d7' + cStr + ' p99.8) = ' + Number(fscT.j_1C_mA_cm2 * scaledFocus).toPrecision(3)
+        + ' mA/cm\u00b2 @1C \u00b7 \u27e8J\u27e9 = ' + Number(fscT.j_1C_mA_cm2).toPrecision(3) + ' mA/cm\u00b2';
+    } else if (isFinite(Number(fscT.j_top_A_cm2_per_V))) {
+      out.sub = prefix
+        + ' \u00b7 top(\u00d7' + cStr + ' p99.8) = ' + Number(Number(fscT.j_top_A_cm2_per_V) * fCeil).toPrecision(3)
+        + ' A/cm\u00b2 @\u0394V=1V'
+        + (fscT.j_1C_mA_cm2 ? ' \u00b7 @1C top ' + Number(fscT.j_1C_mA_cm2 * scaledFocus).toPrecision(3) + ' mA/cm\u00b2' : '');
+    }
+  }
+  return out;
+}
 /* ★ 2026-11-30 (`SELF-206` · 1저자 11-30 Q5 (가)) — 필드 점 값의 **색 분모**.
    SELF-45 뒤 payload 는 점 값을 장 전수 p99.8 로 이미 나눠 싣는다 (`percentile_basis = 'full_field'` ·
    scripts/mpm_webapp_payload.py 전자 L2608–2612 · 이온 L3066–3068 · 열류 · Joule 같은 규약) → 분모 = 1
@@ -9542,6 +9574,11 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
           <select id="cmp-joint-ref" title="공동 스케일 기준(프레임·컬러 상단 앵커) — σ-max=@1V 수송(σ_eff, 클리핑없음) / @1C-peak=운전 핫스팟(focus×j_1C, 273 천장·SBE) / A·B=그 케이스 기준(반대쪽 넘치면 포화-클립)"
             style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 2px">
             <option value="p998">기준 p99.8-max (실측 천장 ★)</option><option value="max">기준 σ-max (@1V 수송 · 근사)</option><option value="1C">기준 @1C-peak (핫스팟)</option><option value="A">기준 A</option><option value="B">기준 B</option></select>
+          <select id="cmp-fceil-preset" title="공동 스케일 상한 배율 — ×1 = p99.8 기본, ×2~×3 = 두 패널에 동일한 더 높은 상한을 적용해 상위 포화(빨강 쏠림)를 풀고 백본 대비를 선명하게 표현"
+            style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 2px">
+            <option value="1">상한 ×1 (p99.8 기본)</option><option value="2">상한 ×2 (대비 ★)</option><option value="2.4">상한 ×2.4</option><option value="3">상한 ×3</option><option value="custom">상한 직접</option></select>
+          <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 배율 직접 입력 (0.5–10×)">×<input type="number" id="cmp-fceil" min="0.5" max="10" step="0.2" value="1"
+            style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
           <label style="display:flex;align-items:center;gap:3px"
             title="백본을 점 대신 복셀 큐브로 — 인접 복셀이 붙어 연속 통로로 보임 (COMSOL 볼륨 문법)">
             <input type="checkbox" id="cmp-cube" checked>이어짐</label>
@@ -10443,20 +10480,27 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
       // 앵커: max(1C면 @1C-peak-max=핫스팟천장 / σ면 σ-max)=클리핑없음 · A·B=그 케이스(반대쪽 넘치면 클립)
       const sref = (!is1C && refSel === 'A' && mA2) ? mA2 : (!is1C && refSel === 'B' && mB2) ? mB2 : smx;
       const kA2 = jointOn && mA2 ? mA2 / sref : 1, kB2 = jointOn && mB2 ? mB2 / sref : 1;
+      const fCeilRaw = ($('cmp-fceil') && +$('cmp-fceil').value > 0) ? +$('cmp-fceil').value : 1;
+      const fCeil = jointOn ? Math.max(0.5, Math.min(10, fCeilRaw)) : 1;
+      const fCeilDim = jointOn ? '1' : '0.6';
+      if ($('cmp-fceil-preset')) $('cmp-fceil-preset').style.opacity = fCeilDim;
+      if ($('cmp-fceil')) $('cmp-fceil').style.opacity = fCeilDim;
+      const kA2s = kA2 / fCeil, kB2s = kB2 / fCeil;
       const ghostOn = $('cmp-ghost') ? $('cmp-ghost').checked : true;
-      const rA2 = buildField(SA, A, ionic, bbOn, bbPct, glowOn, kA2, cubeOn, ghostOn),
-            rB2 = buildField(SB, B, ionic, bbOn, bbPct, glowOn, kB2, cubeOn, ghostOn);
+      const rA2 = buildField(SA, A, ionic, bbOn, bbPct, glowOn, kA2s, cubeOn, ghostOn),
+            rB2 = buildField(SB, B, ionic, bbOn, bbPct, glowOn, kB2s, cubeOn, ghostOn);
       const cap = (r, s3x, k2) => {
         const fscX = ionic ? s3x.field_scale_ion : s3x.field_scale_e;   // 정량 스케일 (신 payload)
+        const ceilTag = Math.abs(fCeil - 1) > 1e-6 ? ' · 상한 ×' + Number(fCeil.toPrecision(3)) : '';
         return (r.n ? `${r.n.toLocaleString()}점` : 'FIELD 없음 (payload 재생성 필요)') + r.bbTxt
           + ' · ' + (ionic ? 'σ_ion ' + fmtQ(s3x.sigma_ion_eff_S_cm) : 'σ_e ' + fmtQ(s3x.sigma_e_eff_S_cm)) + ' S/cm'
           + (fscX ? ` · p99.8 = ×${Number(fscX.focus_top).toPrecision(2)} ⟨J_z⟩ (${Number(fscX.j_top_A_cm2_per_V).toPrecision(2)} A/cm²@1V)` : '')
-          + (jointOn ? ` · ${is1C ? '@1C-공동' : 'σ-공동'} ×${k2.toFixed(2)}${k2 > 1.001 ? ' ⚠상단 클립' : ''} (기준 ${refSel === 'p998' ? 'p99.8-max(실측)' : refSel === 'max' ? 'σ-max(@1V·근사)' : refSel === '1C' ? '@1C-peak(핫스팟)' : refSel} · ${is1C ? '운전 국소전류 비례 ★핫스팟' : isP ? '전수 p99.8 절대값 ★클리핑 없음' : '@1V σ 비례 근사 ★색비교'})`
+          + (jointOn ? ` · ${is1C ? '@1C-공동' : 'σ-공동'} ×${k2.toFixed(2)}${k2 > 1.001 ? ' ⚠상단 클립' : ''} (기준 ${refSel === 'p998' ? 'p99.8-max(실측)' : refSel === 'max' ? 'σ-max(@1V·근사)' : refSel === '1C' ? '@1C-peak(핫스팟)' : refSel}${ceilTag} · ${is1C ? '운전 국소전류 비례 ★핫스팟' : isP ? '전수 p99.8 절대값 ★클리핑 없음' : '@1V σ 비례 근사 ★색비교'})`
                      : ' · 자기 p99.8 정규화 — 패턴 비교용(절대는 σ)')
           + _fieldSourceNote(fscX);                         // PV3R-P2-02 — 새 출처 · 셀 |J| 범위 · 면 아닌 접합 몫 (옛 payload = '')
       };
-      $('cmp-leg-a').innerHTML = cap(rA2, sA, kA2);
-      $('cmp-leg-b').innerHTML = cap(rB2, sB, kB2);
+      $('cmp-leg-a').innerHTML = cap(rA2, sA, kA2s);
+      $('cmp-leg-b').innerHTML = cap(rB2, sB, kB2s);
       const fA3 = ionic ? sA.field_scale_ion : sA.field_scale_e;
       const fB3 = ionic ? sB.field_scale_ion : sB.field_scale_e;
       // 공동 스케일의 기준은 k=1.00인 케이스 (약한 쪽은 ×k로 눌림) — 컬러바 수치는
@@ -10488,6 +10532,9 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
                    left: '0', right: fscT ? '×' + Number(fscT.focus_top).toPrecision(3) + ' J_app' : 'high',
                    ...(jointOn && fscT ? { ticks: _focusTicks(fscT) } : {}),
                    ...(subT ? { sub: subT } : {}) };
+      if (jointOn && fscT && Math.abs(fCeil - 1) > 1e-6) {
+        cbarSpec = _scaleFieldCbar(cbarSpec, fscT, fCeil, is1C);
+      }
     } else if (mode === 'je') {
       buildJe(SA, A, 'je'); buildJe(SB, B, 'je');
       const jeMm = jeDefMismatch(sA, sB);                    // A/B 정의가 다르면 다른 양 (RINT-03)
@@ -10558,6 +10605,33 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
   if ($('cmp-glow')) $('cmp-glow').onchange = rebuild;
   if ($('cmp-joint')) $('cmp-joint').onchange = rebuild;
   if ($('cmp-joint-ref')) $('cmp-joint-ref').onchange = rebuild;
+  if ($('cmp-fceil-preset')) {
+    $('cmp-fceil-preset').onchange = () => {
+      const v = $('cmp-fceil-preset').value;
+      if (v !== 'custom') {
+        if ($('cmp-fceil')) $('cmp-fceil').value = v;
+        if (Math.abs(Number(v) - 1) > 1e-6 && $('cmp-joint') && !$('cmp-joint').checked) {
+          $('cmp-joint').checked = true;
+        }
+      }
+      rebuild();
+    };
+  }
+  if ($('cmp-fceil')) {
+    $('cmp-fceil').onchange = () => {
+      const raw = Number($('cmp-fceil').value);
+      const val = (isFinite(raw) && raw > 0) ? Math.max(0.5, Math.min(10, raw)) : 1;
+      $('cmp-fceil').value = String(Number(val.toPrecision(3)));
+      if ($('cmp-fceil-preset')) {
+        const match = ['1', '2', '2.4', '3'].find(k => Math.abs(Number(k) - val) < 1e-6);
+        $('cmp-fceil-preset').value = match || 'custom';
+      }
+      if (Math.abs(val - 1) > 1e-6 && $('cmp-joint') && !$('cmp-joint').checked) {
+        $('cmp-joint').checked = true;
+      }
+      rebuild();
+    };
+  }
   if ($('cmp-add-lock')) $('cmp-add-lock').onchange = rebuild;
   if ($('cmp-wscale-mode')) {
     $('cmp-wscale-mode').onchange = () => {
