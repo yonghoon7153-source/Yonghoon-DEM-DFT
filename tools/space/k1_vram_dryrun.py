@@ -3,14 +3,15 @@
 K1 동역학 그대로 (등방 MTK NPT · dt 2 fs · tdamp 100 · pdamp 1,000 스텝 · 사슬 3 · 0 GPa · 333.15 K) 10 스텝 돌리고 GPU 메모리 최대를 적는다.
 
   python3 k1_vram_dryrun.py run --n 2 --mode default --steps 10 --out <폴더>    # → <폴더>/vram_416_default.json · rc 0 끝 · 3 OOM · 1 오류
-  python3 k1_vram_dryrun.py judge --dir <폴더> [--gpumem gpumem.csv]           # 판정 줄 (결과 전에 정한 규칙)
+  python3 k1_vram_dryrun.py judge --dir <폴더> [--gpumem gpumem.csv] [--machine kgy]   # 판정 줄 (결과 전에 정한 규칙 · 기계 이름 기본 ibb)
   python3 k1_vram_dryrun.py --selftest                                         # CPU 조화 계산기 · 음성 (OOM · 오류 · 원자 수 · 판정)
 
 판정 (결과 전 · 2026-12-06 · 개정 5 의 문장 그대로 + 여유 표지):
-  416 이 OOM 이면 ⛔ K1 을 ibb 에서 못 돌린다 (주 창이 416 이다) — 멈추고 사용자에게.
+  416 이 OOM 이면 ⛔ K1 을 그 기계 (--machine · 개정 5 ibb · 개정 6 kgy) 에서 못 돌린다 (주 창이 416 이다) — 멈추고 사용자에게.
   1,404 가 OOM 이면 G7 (3×3×3 크기 검사) 은 gabia (A6000 48 GB) — 개정 5 가 미리 선언했다 (드라이런 전 사용자가 바꿀 수 있다).
   끝까지 돈 크기는 'fits'. 카드 메모리 최대 (nvidia-smi 표본 · 없으면 torch 예약) 가 24,576 MiB 의 90 % (22,118 MiB) 를
   넘으면 ⚠ 여유 10 % 미만 (기준 넘음 ≠ 실패 · 긴 런의 조각화 · 셀 변화가 더 먹을 수 있다).
+  공유 GPU (kgy) 의 nvidia-smi 표본은 다른 사람 몫 (화면 앱) 을 포함한다 — 개정 6: 그대로 판정 (돌릴 때의 실제 여유) · 잡이 시작 때 표를 남긴다.
   모드는 default · turbo 둘 다 잰다 — K1 의 추론 모드는 G-mode 판독이 정한다 (아직 안 정했다).
 
 왜 새 파일인가: 드라이버 (tools/modelc_v3/disorder_ensemble_diffusion.py) 와 tools/space/k1_alpha.py 는 지문이 봉인돼 있다
@@ -132,8 +133,9 @@ def gpumem_max(path):
         return None
 
 
-def judge(recs, card_max=None):
-    """판정 줄 (결과 전 규칙). recs = vram_*.json 기록들. card_max = 잡 전체의 카드 메모리 최대 (MiB · 없으면 None)."""
+def judge(recs, card_max=None, machine="ibb"):
+    """판정 줄 (결과 전 규칙). recs = vram_*.json 기록들. card_max = 잡 전체의 카드 메모리 최대 (MiB · 없으면 None).
+    machine = 판정 줄에 적는 기계 이름 (개정 5 ibb · 개정 6 kgy) — 규칙은 같다."""
     lines, by = [], {}
     for r in recs:
         by.setdefault(r["natoms"], []).append(r)
@@ -148,7 +150,7 @@ def judge(recs, card_max=None):
             parts.append(f"{r['mode']} {r['status']}" + (f" (torch 예약 {m} MiB)" if m is not None else ""))
         st = {r["status"] for r in rs}
         if "oom" in st and nat == 416:
-            verdict = "⛔ 416 에서 OOM — K1 주 창을 ibb 에서 못 돌린다 · 멈추고 사용자에게"
+            verdict = f"⛔ 416 에서 OOM — K1 주 창을 {machine} 에서 못 돌린다 · 멈추고 사용자에게"
         elif "oom" in st and nat == 1404:
             verdict = "1,404 OOM → G7 (3×3×3 크기 검사) 은 gabia (개정 5 미리 선언 · 판정문에 기계 · 판을 적는다)"
         elif st == {"ok"}:
@@ -234,7 +236,10 @@ def selftest():
     chk(any("G7 (3×3×3 크기 검사) 은 gabia" in x for x in j), "[음성] 1,404 OOM → G7 은 gabia (미리 선언)")
     chk(any("⚠ 여유 10 % 미만" in x for x in j), "[음성] 카드 최대 24,000 MiB → 여유 경고")
     j = judge([R(416, "default", "oom"), R(1404, "default", "oom")])
-    chk(any("⛔ 416 에서 OOM" in x for x in j), "[음성] 416 OOM → 멈춤")
+    chk(any("⛔ 416 에서 OOM" in x and "ibb 에서" in x for x in j), "[음성] 416 OOM → 멈춤 (기계 이름 기본 ibb)")
+    j = judge([R(416, "default", "oom"), R(1404, "default", "ok", 9000)], machine="kgy")
+    chk(any("⛔ 416 에서 OOM" in x and "kgy 에서 못 돌린다" in x for x in j) and not any("ibb" in x for x in j),
+        "[음성] 개정 6: --machine kgy 면 416 OOM 줄이 kgy 를 말한다 (ibb 가 안 남는다)")
     j = judge([R(416, "default", "error"), R(1404, "default", "ok", 9000)])
     chk(any("416 원자" in x and "오류 (OOM 아님)" in x for x in j), "[음성] 오류는 fits 로 읽지 않는다")
     j = judge([R(416, "default", "ok", 3000)])
@@ -259,12 +264,13 @@ def main(argv=None):
     j = sub.add_parser("judge")
     j.add_argument("--dir", required=True)
     j.add_argument("--gpumem", default=None)
+    j.add_argument("--machine", default="ibb")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         rc, _ = run(a.n, a.mode, a.steps, a.out, device=a.device)
         return rc
     gm = gpumem_max(Path(a.dir) / a.gpumem) if a.gpumem else None
-    for ln in judge(load_recs(a.dir), gm):
+    for ln in judge(load_recs(a.dir), gm, a.machine):
         print(ln)
     return 0
 

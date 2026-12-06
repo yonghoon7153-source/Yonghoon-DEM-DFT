@@ -16817,6 +16817,74 @@
         "근거_발화": "사용자 2026-12-06 AskUserQuestion — '③ 사면체 자리 카드 게이트 결과: comp1 600 K 세 런은 다 통과, modelc 옛 궤적 아홉 런은 전부 G1b 에서 멈췄어요 … comp1–modelc 비교는 모든 온도에서 못 함 이에요. 어떻게 할까요?' → '카드대로 닫기 (Recommended)'",
         "decision_digest": "sha256:32d7a2d884eae0a6d6921e65680055655c9b0153f1ce4cb8e451f529a386605c"
       }
+    },
+    {
+      "id": "D-2026-12-06-space-k1-lpscl-alpha-t-amend6-kgy",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "space_battery.k1.thermal_expansion",
+      "slot": "space_k1_lpscl_alpha_t_amend_kgy",
+      "applies_to": {
+        "systems": [
+          "comp1 (Li6PS5Cl · comp1_V0_k444 · 2×2×2 416 원자)"
+        ],
+        "tasks": [
+          "thermal_expansion",
+          "npt_md"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 omat · 등방 MTK NPT (Nosé–Hoover 사슬)",
+          "Langevin NVT 압력 길 (대조)",
+          "QE PBE USPP 응력 대조 (52 원자 스냅숏)",
+          "UMA 조화 포논 QHA 비 (ase.phonons)"
+        ],
+        "use_cases": [
+          "internal",
+          "space_battery_track"
+        ]
+      },
+      "title": "K1 α(T) 카드 개정 6 (결과 전) — 기계 ibb → kgy (개정 5 의 기계 칸을 덮는다) · 시작 조건 ① 해당 없음 (kgy = 기준 기계) · ② 환경 기록 · ③ G0 · VRAM 드라이런 kgy · 담금질도 새 루트에서",
+      "statement": "카드 키 '⏩_개정_6_기계_kgy_2026_12_06 (결과 전 · 계산 0 건)' 이 내용이다 — 보고량 · 게이트 · 판정 규칙 그대로 · α 에 들어가는 런은 kgy 한 기계 · 한 판 · 시작 전 환경 기록 · G0 다시 · 416 · 1,404 원자 VRAM 드라이런 (416 OOM → kgy 불가 · 1,404 OOM → G7 은 gabia · 카드 > 90 % ⚠ — 공유 GPU 표본 그대로) · G1 · G-mode · 담금질 · 파일럿은 kgy 새 루트 · ibb 잡 395909 취소.",
+      "rationale": "ibb 8 장이 다른 사용자 잡으로 차 1 시간짜리 점검이 12-08 까지 밀렸다 · kgy 가 비었다 (③ 마감 · DEM-MPM 끝) · 사용자가 기계 배정을 맡겼고 이 옮기기에 '그게 나을듯' 했다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "card": "db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json",
+      "amends": [
+        "D-2026-12-01-space-k1-lpscl-alpha-t",
+        "D-2026-12-02-space-k1-lpscl-alpha-t-amend5-ibb"
+      ],
+      "track": {
+        "name": "우주배터리",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-06",
+          "session": "대피 세션 claude/evac-2026-12-02"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-06",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자 · 기계 배정 위임)",
+          "note": "비준 (결과 전 · 계산 0 건) — 사용자 2026-12-06 '그게 나을듯' — 권고 'K1 을 kgy 로 옮기는 개정 6 (기계만 바꿈) · ibb 가 꽉 차 1 시간짜리 점검을 이틀 기다리게 된다 · 옮기면 ibb 대기 잡은 취소하고 kgy 에서 G0 · VRAM 블록을 새로' 에 대한 답 · 기계 배정 위임 12-06 ('관련해서 마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼')"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-06T15:11:25Z",
+        "commit": "721d9a6539c88efa2ed22abba23bf780ab599b27",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-06 '그게 나을듯' — 권고 'K1 을 kgy 로 옮기는 개정 6 (기계만 바꿈) · ibb 가 꽉 차 1 시간짜리 점검을 이틀 기다리게 된다 · 옮기면 ibb 대기 잡은 취소하고 kgy 에서 G0 · VRAM 블록을 새로' 에 대한 답 · 기계 배정 위임 12-06 ('관련해서 마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼')",
+        "decision_digest": "sha256:71ded33b5579d4bebf0f5307e0a9fd0f93e2a9425b89460e1d52d59b6c09c2c3"
+      }
     }
   ]
 }
