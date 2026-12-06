@@ -224,3 +224,31 @@ run_summary) 을 판독 함수 · CLI 가 그대로 읽는다.
 
 관련: `kb/reviews/claude_EY_reconcile_space_k1_alpha_T_card_2026_12_01.md` · `kb/reviews/claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md` ·
 허브 `kb/projects/space_battery_track_2026_11_29.md` §8.
+
+## ibb 시작 조건 ③ — G0 · VRAM 드라이런 블록 (12-06 · 개정 5)
+
+- 기계 배정 = 사용자 위임 12-06 (*'마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼'*) — ibb 는 K1 · kgy 는 ③.
+- 잡 `tools/space/k1_g0_vram_ibb.sbatch` (sha256 `289c2838…` · rtx3090 1 장 · CPU 4 · 1 시간) = G0 selftest 둘 (k1_alpha 221 · 드라이버 48 · 다 통과해야 다음) → VRAM 드라이런 `tools/space/k1_vram_dryrun.py` (416 · 1,404 원자 × default · turbo · 10 스텝 · 봉인 함수를 그대로 부른다 · selftest 15/15 · 변이 4 빨강) → `judge` (결과 전 규칙: 416 OOM = ⛔ ibb 불가 · 1,404 OOM = G7 은 gabia (개정 5 미리 선언) · 카드 최대 > 90 % = ⚠).
+- 코드 = ibb `~/work/k1_wt` (tools · db · runs/static_ab 만 꺼낸 worktree — k1_alpha selftest 가 `runs/static_ab/a/scf.in` (G8 DFT 틀) 을 읽는다 · tools · db 만이면 FileNotFoundError 로 멈춘다 · 12-06 확인) · 커밋 고정 — 첫 잡 (`--k1_first_job`) 도 이 커밋으로.
+- 감시 `tools/space/watch_k1_g0_vram_ibb.sh <JOBID>` (selftest 21/21 · 변이 3 빨강).
+- 이 세션 시험: 제출 블록 가짜 HOME (sbatch · squeue 대역) 양성 1 · 음성 2 (worktree 있음 · 같은 이름 잡) · 잡 파일을 CPU 로 끝까지 (G0 실제 통과 · UMA 없음 → VRAM 네 칸 오류 → 판정 '판정 안 함') · 감시가 그 폴더를 읽음.
+- ⏭ 다음: 판정 회수 → 개정 5 '남은_시작_조건' 갱신 → 새 캠페인 루트 `plan seal` → 첫 잡 (`--k1_first_job`) · c1–c3 담금질 구조 반입 방법은 그때 정한다 (개정 5 '입력으로 다시 쓴다' · 큐의 담금질 잡을 건너뛰는 길이 아직 없다).
+
+```bash
+set +H
+R=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/k1_wt; B=claude/evac-2026-12-02; J=$HOME/work/ibb_jobs; SB=tools/space/k1_g0_vram_ibb.sbatch
+( echo "== ① K1 worktree $W (tools · db · runs/static_ab 만 · 커밋 고정 — 첫 잡도 이 커밋으로)" \
+ && git -C $R fetch -q origin $B \
+ && { [ ! -e $W ] || { echo "⛔ $W 가 이미 있다 — 지우지 않고 멈춘다"; false; }; } \
+ && git -C $R worktree add -q --no-checkout --detach $W FETCH_HEAD && git -C $W checkout -q HEAD -- tools db runs/static_ab \
+ && git -C $W log --oneline -1 && echo "  꺼낸 파일 $(cd $W && find tools db runs -type f | wc -l) 개" \
+ && echo "== ② 잡 파일 지문 = 검수본" \
+ && [ "$(sha256sum $W/$SB | cut -c1-64)" = 289c28382a1c50c3474a20fd1b7023ec21e3fcd422c7cfc219119f5413d911d4 ] && echo "  ✓ 289c2838…" \
+ && echo "== ③ 같은 이름 잡이 큐에 없음" \
+ && { [ -z "$(squeue -h -u $USER -n k1_g0_vram -o %i 2>/dev/null)" ] || { echo "⛔ k1_g0_vram 이 이미 큐에 있다"; false; }; } && echo "  ✓" \
+ && echo "== ④ 제출 (rtx3090 1 장 · CPU 4 · 1 시간 상한 · α 안 냄)" \
+ && mkdir -p $J && cd $J && JID=$(sbatch --parsable ${ACCT:+-A $ACCT} $W/$SB) && echo "  제출 JOBID=$JID" \
+ && echo "  감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/space/watch_k1_g0_vram_ibb.sh $JID'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
