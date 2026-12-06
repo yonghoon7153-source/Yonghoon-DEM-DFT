@@ -19,7 +19,10 @@ K1 동역학 그대로 (등방 MTK NPT · dt 2 fs · tdamp 100 · pdamp 1,000 �
   상수 (DT_FS · TDAMP_STEPS · PDAMP_STEPS · TCHAIN · PCHAIN) 를 그대로 불러 쓴다 — 복사하지 않는다.
 못 하는 것: 긴 런의 메모리 (조각화 · 부피가 줄어 이웃 수가 느는 것) 는 10 스텝으로 못 본다. K1 결과 (α) 가 아니다 — 기계 크기 검사다.
   turbo 의 첫 호출 컴파일이 걸음 시간에 섞인다 (걸음 시간은 참고만). torch 숫자는 할당기 값이라 CUDA 문맥 (수백 MiB) 이 빠진다 —
-  카드 값은 잡의 nvidia-smi 표본 (gpumem.csv) 으로 본다.
+  카드 값은 잡의 nvidia-smi 표본 (gpumem.csv) 으로 본다. 그게 비면 (2026-12-07 kgy: `nvidia-smi -l` 출력이 버퍼에 남은 채 잡 끝에 끊겨
+  0 바이트 — 잡 파일은 그 뒤 한 번씩 부르는 고리로 고침) 런마다 끝에 찍은 nvidia-smi 값 (smi_used_total_MiB_end) → 그것도 없으면
+  torch 예약 (CUDA 문맥 · 다른 사람 몫이 빠져 과소) 순서로 보고 어느 것을 썼는지 줄에 적는다. 셋 다 없어도 '표본 없음' 줄을 낸다 —
+  예전 판은 gpumem.csv 가 없으면 이 검사를 조용히 건너뛰었다 (규칙의 '없으면 torch 예약' 을 안 했다).
 """
 import argparse
 import csv
@@ -158,10 +161,20 @@ def judge(recs, card_max=None, machine="ibb"):
         else:
             verdict = "⚠ 오류 (OOM 아님) — 로그를 본다 · 판정 안 함"
         lines.append(f"판정   {nat} 원자 · {' · '.join(parts)} → {verdict}")
-    if card_max is not None:
-        frac = card_max / CARD_MIB
-        tail = " · ⚠ 여유 10 % 미만 (기준 넘음 ≠ 실패)" if frac > WARN_FRAC else ""
-        lines.append(f"판정   잡 전체 카드 메모리 최대 {card_max} MiB / {CARD_MIB} ({100 * frac:.0f} %){tail}")
+    src = "잡의 nvidia-smi 표본 (gpumem.csv)"
+    if card_max is None:                                                   # 표본이 비면 조용히 건너뛰지 않는다 (12-07)
+        ends = [m[0] for r in recs for m in (r.get("smi_used_total_MiB_end") or []) if isinstance(m, (list, tuple)) and m]
+        tor = [r["torch_max_reserved_MiB"] for r in recs if r.get("torch_max_reserved_MiB") is not None]
+        if ends:
+            card_max, src = max(ends), "gpumem.csv 없음 → 런마다 끝에 찍은 nvidia-smi 값"
+        elif tor:
+            card_max, src = max(tor), "카드 표본 없음 → torch 예약 (CUDA 문맥 · 다른 사람 몫 빠짐 — 과소)"
+    if card_max is None:
+        lines.append("판정   카드 메모리 — 표본 없음 (nvidia-smi · torch 둘 다) · 여유 판정 못 함")
+        return lines
+    frac = card_max / CARD_MIB
+    tail = " · ⚠ 여유 10 % 미만 (기준 넘음 ≠ 실패)" if frac > WARN_FRAC else ""
+    lines.append(f"판정   잡 전체 카드 메모리 최대 {card_max} MiB / {CARD_MIB} ({100 * frac:.0f} %) · {src}{tail}")
     return lines
 
 
@@ -244,6 +257,20 @@ def selftest():
     chk(any("416 원자" in x and "오류 (OOM 아님)" in x for x in j), "[음성] 오류는 fits 로 읽지 않는다")
     j = judge([R(416, "default", "ok", 3000)])
     chk(any("1404 원자 — 기록 없음" in x for x in j), "[음성] 1,404 기록이 없으면 '기록 없음'")
+    # 12-07 kgy 실측 꼴: gpumem.csv 0 바이트 · 런마다 끝 nvidia-smi 값만 — 조용히 건너뛰면 안 된다
+    RS = lambda nat, mode, m, e: {**R(nat, mode, "ok", m), "smi_used_total_MiB_end": [[e, 24576]]}  # noqa: E731
+    kg = [RS(416, "default", 2864, 7066), RS(416, "turbo", 5758, 9958), RS(1404, "default", 10640, 14836), RS(1404, "turbo", 19826, 23984)]
+    j = judge(kg, None, machine="kgy")
+    chk(any("23984 MiB" in x and "끝에 찍은 nvidia-smi" in x and "⚠ 여유 10 % 미만" in x for x in j),
+        "[음성] gpumem.csv 가 없으면 런마다 끝 nvidia-smi 값으로 (kgy 12-07 꼴 → 23,984 MiB · ⚠)")
+    chk(sum("fits" in x for x in j) == 2, "같은 기록의 OOM 판정 줄 (416 · 1,404 fits) 은 그대로")
+    j = judge([R(416, "default", "ok", 23000)], None)
+    chk(any("torch 예약" in x and "과소" in x and "⚠ 여유" in x for x in j), "[음성] 끝 값도 없으면 torch 예약 (과소 표지) 으로")
+    j = judge([R(416, "default", "error")], None)
+    chk(any("표본 없음" in x for x in j), "[음성] 아무 값도 없으면 '표본 없음' 줄 (건너뛰지 않는다)")
+    j = judge(kg, 9000)
+    chk(any("9000 MiB" in x and "gpumem.csv)" in x for x in j) and not any("⚠ 여유" in x for x in j),
+        "gpumem.csv 표본이 있으면 그것이 먼저 (끝 값으로 덮지 않는다)")
     print(f"selftest {ok}/{ok + bad}")
     return 0 if bad == 0 else 1
 

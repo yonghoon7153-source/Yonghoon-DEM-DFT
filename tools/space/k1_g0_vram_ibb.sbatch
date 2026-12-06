@@ -21,7 +21,7 @@ export K1_MACHINE=${K1_MACHINE:-ibb}
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4} PYTHONWARNINGS=ignore
 echo "[$(date '+%F %T')] $K1_MACHINE · $(hostname) · $(nvidia-smi --query-gpu=name,driver_version,memory.used --format=csv,noheader 2>/dev/null | head -1) (시작 때 카드 사용)" | tee head.txt
 nvidia-smi > gpu_at_start.txt 2>&1
-nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l 2 > gpumem.csv 2>/dev/null & SMI=$!
+( while :; do nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null; sleep 2; done ) & SMI=$!   # 한 번씩 불러 바로 쓴다 (12-07: '-l 2' 는 버퍼에 남은 채 끊겨 0 바이트)
 trap 'kill $SMI 2>/dev/null' EXIT
 { echo "commit $(git -C "$W" rev-parse HEAD 2>/dev/null || echo 없음)"
   ( cd "$W" && sha256sum tools/space/k1_alpha.py tools/modelc_v3/disorder_ensemble_diffusion.py tools/space/k1_vram_dryrun.py db/structures/comp1_V0_k444.xyz )
