@@ -1,0 +1,1611 @@
+{
+ "slug": "nam2026_particle_packing_theory_assb_composite_electrode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+  "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Workflow for diagnosing and designing high-loading composite electrodes. a, Bar chart comparing the gravimetric and volumetric energy density of composite electrodes with increasing AM fraction. b, Schematic illustrations of the bimodal composite electrodes with AM:SE weight ratios of 84:16 and 92:8. Grey and yellow spheres represent AM and SE, respectively, and blue lines indicate ionic transport pathways. c, Cross-sectional SEM image of a composite electrode containing 92 wt% AM, showing AM, SE and void regions. d, Digital-twin reconstruction obtained by AI-based segmentation of the SEM",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    44.0,
+    565.0,
+    424.0
+   ],
+   "w": 2205,
+   "h": 1584,
+   "dpi": 300,
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.655,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인",
+   "parts": [
+    {
+     "page": 3,
+     "bbox": [
+      36.0,
+      44.0,
+      565.0,
+      424.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: 도구 크롭이 그림 일부만 담았다 (Nature 쪽 배치 — 캡션이 그림 아래 두 단) — 캡션 위 그림 전체 (본문 폭) 로 다시 자름."
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Battery performance and digital-twin analysis of composite electrodes with various AM fractions. a, Rate capabilities of LiIn || NCM955 cells with composite electrodes containing 76, 84 and 92 wt% AM. b,c, Voltage profiles of the three electrodes at 0.1 C (b) and 3 C (c). d–f, Cross-sectional SEM images and corresponding digital-twin reconstructions for AM:SE weight ratios of 76:24 (d), 84:16 (e) and 92:8 (f). The AM and SE particle sizes are 4.3 and 1.0 μm,",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    44.0,
+    565.0,
+    478.0
+   ],
+   "w": 2205,
+   "h": 1809,
+   "dpi": 300,
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.686,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인",
+   "parts": [
+    {
+     "page": 4,
+     "bbox": [
+      36.0,
+      44.0,
+      565.0,
+      478.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: 도구 크롭이 그림 일부만 담았다 (Nature 쪽 배치 — 캡션이 그림 아래 두 단) — 캡션 위 그림 전체 (본문 폭) 로 다시 자름."
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Electrochemical modelling-based limiting factor analysis of composite electrodes with high AM fractions. a, Segmented electrode morphologies distinguishing the actual SE phase with voids and the ideal SE phase without voids; inset shows the digital-twin reconstruction overlaid on the corresponding SEM image. b, Calculated tortuosity of actual and ideal electrodes with AM fractions of 76, 84 and 92 wt%. Data are presented as mean ± s.d. (n = 10 for the 76 and 84 wt% AM electrodes and n = 14 for the 92 wt% AM electrode, independently sampled electrode regions; Supplementary Table 8). c,",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    44.0,
+    565.0,
+    582.0
+   ],
+   "w": 2205,
+   "h": 2242,
+   "dpi": 300,
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.639,
+   "parts": [
+    {
+     "page": 5,
+     "bbox": [
+      36.0,
+      44.0,
+      565.0,
+      582.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-06 메인 세션: 추출기가 이 그림을 못 잡았다 (missing_labels · '영역 없음') → 캡션 위 그림 전체 (본문 폭) 를 손으로 잘랐다. API 실행은 이 크롭을 보지 못했다 (카드 = 쪽 그림으로 읽음)."
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Packing theory-guided microstructural optimization of composite electrodes through DEM-informed reverse design. a,b, Schematic illustration of bimodal (a) and trimodal (b) systems before and after pressing. c–f, Screening results of packing density (c), tortuosity (d), packing density as a function of the relative fractions of the two AM populations (e) and tortuosity versus relative size",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    44.0,
+    565.0,
+    565.0
+   ],
+   "w": 2205,
+   "h": 2172,
+   "dpi": 300,
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.75,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인",
+   "parts": [
+    {
+     "page": 7,
+     "bbox": [
+      36.0,
+      44.0,
+      565.0,
+      565.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: 도구 크롭이 그림 일부만 담았다 (Nature 쪽 배치 — 캡션이 그림 아래 두 단) — 캡션 위 그림 전체 (본문 폭) 로 다시 자름."
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 | Electrochemical performance validation of the designed trimodal composite electrodes guided by packing theory. a, Calculated ionic tortuosity of actual and ideal electrodes is shown on the left y axis, and measured electrode densities for the bimodal and trimodal electrodes are shown on the right y axis. Data are presented as mean ± s.d. (n = 14 for the AM-4 electrode and n = 10 for the AM-9 and AM-4 electrodes; Supplementary Table 8). b, Rate capability of the bimodal and trimodal electrodes at 60 °C. c, Corresponding voltage profiles of the bimodal and trimodal systems at 0.1 C and ",
+   "rotated_deg": 0,
+   "bbox": [
+    36.0,
+    44.0,
+    565.0,
+    454.0
+   ],
+   "w": 2205,
+   "h": 1709,
+   "dpi": 300,
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.832,
+   "parts": [
+    {
+     "page": 8,
+     "bbox": [
+      36.0,
+      44.0,
+      565.0,
+      454.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-06 메인 세션: 추출기가 이 그림을 못 잡았다 (missing_labels · '영역 없음') → 캡션 위 그림 전체 (본문 폭) 를 손으로 잘랐다. API 실행은 이 크롭을 보지 못했다 (카드 = 쪽 그림으로 읽음)."
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 23,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure 1. Schematic comparison of conventional electrode microstructure segmentation workflows and our proposed approach. Unlike conventional segmentation methods, YOLO-generated bounding boxes provide spatial prompts for SAM, enabling automated particle segmentation with reduced manual annotation. YOLO identifies particle locations, whereas SAM delineates their boundaries from the generated prompts.",
+   "rotated_deg": 0,
+   "bbox": [
+    90.7,
+    79.0,
+    504.0,
+    367.4
+   ],
+   "w": 1724,
+   "h": 1202,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.641,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 24,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure 2. Three representative training cases used for YOLOv11 object detection, each comprising four manually annotated cross-sectional SEM images of composite cathodes. Blue bounding boxes denote cathode active material (CAM) particles, whereas cyan bounding boxes denote void regions.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    212.0
+   ],
+   "w": 1704,
+   "h": 555,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.259,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 25,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure 3. Representative 3D microstructure models of the composite cathodes with (a) 76 wt%, (b) 84 wt%, and (c) 92 wt% AM. Virtual Cross-sectional images extracted from the corresponding 3D microstructure models of the (d) 76 wt%, (e) 84 wt%, and (f) 92 wt% AM electrodes. Corresponding cross-sectional SEM images of the (g) 76 wt%, (h) 84 wt%, and (i) 92 wt% AM electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    535.4,
+    296.0
+   ],
+   "w": 1956,
+   "h": 905,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.324,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 25,
+   "file": "fig_S4.png",
+   "caption": "Supplementary Figure 4. Comparison of tortuosity values obtained from 2D SEM-image- based analysis and 3D microstructure model-based analysis for the 76, 84, and 92 wt% AM electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    161.9,
+    439.3,
+    437.0,
+    644.5
+   ],
+   "w": 1147,
+   "h": 856,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.823,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 26,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure 5. Representative three-dimensional microstructure models of composite cathodes containing (a) 76 wt%, (b) 84 wt%, and (c) 92 wt% AM, overlaid with the calculated SE potential distribution. For the three-dimensional (3D) transport calculation, a fixed potential difference was applied between the opposing faces of the reconstructed volume along the transport direction, and the steady-state potential field within the SE phase was solved throughout the volume. The 3D microstructure models are the same as those used for the three- dimensional analysis in Supplementary Figure 3. The corresponding effective ionic conductivities are shown in Supplementary Figure 6.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    107.8,
+    532.4,
+    250.7
+   ],
+   "w": 1944,
+   "h": 597,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.571,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 26,
+   "file": "fig_S6.png",
+   "caption": "Supplementary Figure 6. Comparison of experimentally measured effective ionic conductivity and values calculated from the representative 3D microstructure models for composite cathodes containing 76, 84, and 92 wt% AM. The calculated values were obtained using the same 3D microstructure models used in Supplementary Figure 3.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    430.3,
+    431.2,
+    636.3
+   ],
+   "w": 1114,
+   "h": 859,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.811
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 27,
+   "file": "fig_S7.png",
+   "caption": "Supplementary Figure 7. Morphological and structural characterization of LiNi0.9Co0.05Mn0.05O2 (AM-4). (a,b) SEM images, (c) particle size analysis result, (d) XRD pattern. The measured average particle size (D50) was 4.3 µm, and the XRD pattern was consistent with that of pristine LiNi0.9Co0.05Mn0.05O2.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    401.8
+   ],
+   "w": 1704,
+   "h": 1346,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.68
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 28,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Figure 8. Morphological and structural characterization of Li6PS5Cl solid electrolyte (SE-1). (a) SEM images, (b) particle size analysis result, and (c) XRD pattern. (d) Nyquist plot obtained from AC impedance measurement. The measured average particle size (D50) was 1.0 µm, and the XRD pattern was consistent with that of pristine Li6PS5Cl with argyrodite structure. The measured ionic conductivity was 2.0 and 5.4 mS cm–1 at 30 and 60 oC, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    419.7
+   ],
+   "w": 1704,
+   "h": 1420,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.784
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 29,
+   "file": "fig_S9.png",
+   "caption": "Supplementary Figure 9. Second-cycle voltage profiles of composite cathodes with AM fractions (76 wt%, 84 wt%, and 92 wt%) at different C-rates of (a) 0.5C, (b) 1C, and (c) 5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.7,
+    79.0,
+    504.6,
+    425.5
+   ],
+   "w": 1705,
+   "h": 1445,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 30,
+   "file": "fig_S10.png",
+   "caption": "Supplementary Figure 10. Battery performance under constant-current (CC) charging without a constant-voltage step (AM particle size = 4.3 μm, AM-4; SE particle size = 1.0 μm, SE-1). (a) Rate capability of composite electrodes with AM fractions of 76 and 84 wt%. Voltage profiles of the composite electrodes with the (b) AM 76% and (c) AM 84%.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    424.8
+   ],
+   "w": 1704,
+   "h": 1441,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.878
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 31,
+   "file": "fig_S11.png",
+   "caption": "Supplementary Figure 11. Cross-sectional SEM images of the fabricated composite cathodes with AM fractions of (a) 76 wt%, (b) 84 wt%, and (c) 92 wt%.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    418.2
+   ],
+   "w": 1704,
+   "h": 1414,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.24
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 32,
+   "file": "fig_S12.png",
+   "caption": "Supplementary Figure 12. Validation of AI-assisted segmentation against manual segmentation. Representative cross-sectional SEM images, manual segmentation results, and AI-assisted segmentation results for composite cathodes with different compositions: (a–c) 76 wt% AM with 1 μm SE, (d–f) 84 wt% AM with 1 μm SE, and (g–i) 92 wt% AM with 1 μm SE. For each electrode, the left, middle, and right panels show the original SEM image, manual segmentation result, and AI-assisted segmentation result, respectively. The AM, SE, and void phases are shown in gray, yellow, and red, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    401.5
+   ],
+   "w": 1704,
+   "h": 1344,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.338
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 33,
+   "file": "fig_S13.png",
+   "caption": "Supplementary Figure 13. Void intercept length of composite cathodes with AM fractions of 76 wt%, 84 wt%, and 92 wt%.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.1,
+    431.2,
+    312.2
+   ],
+   "w": 1114,
+   "h": 972,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.842
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 33,
+   "file": "fig_S14.png",
+   "caption": "Supplementary Figure 14. (a) Voltage curves of composite electrodes with AM fractions of 76, 84, and 92 wt% under a constant current of 200 µA, (b) corresponding the ionic conductivities.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    387.4,
+    501.7,
+    557.2
+   ],
+   "w": 1704,
+   "h": 708,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.857
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 34,
+   "file": "fig_S15.png",
+   "caption": "Supplementary Figure 15. Simulated and experiment voltage profiles with AM fractions of (a) 76 wt%, (b) 84 wt%, and (c) 92 wt% at different C-rates of 0.1C, 0.5C, 1C, 3C, and 5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    417.0
+   ],
+   "w": 1704,
+   "h": 1409,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 35,
+   "file": "fig_S16.png",
+   "caption": "Supplementary Figure 16. DC polarization curve of the Li6PS5Cl|Super C65 composite (15:1 wt% ratio).",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    319.0
+   ],
+   "w": 1114,
+   "h": 1001,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 35,
+   "file": "fig_S17.png",
+   "caption": "Supplementary Figure 17. Cathode AM open circuit potential used in the electrochemical simulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    400.0,
+    431.2,
+    627.7
+   ],
+   "w": 1114,
+   "h": 950,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.943
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 36,
+   "file": "fig_S18.png",
+   "caption": "Supplementary Figure 18. Simulated voltage profiles of composite cathodes with (a) 76 wt% AM, (b) 84 wt% AM, and (c) 92 wt% AM under large range of electronic conductivities assigned to the Li6PS5Cl|Super C65 mixed-conducting cathode domain.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    427.8
+   ],
+   "w": 1704,
+   "h": 1454,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.918
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 37,
+   "file": "fig_S19.png",
+   "caption": "Supplementary Figure 19. Sensitivity of the simulated overpotential decomposition of the 76 wt% AM composite cathode to the electronic conductivity of the mixed-conducting cathode domain at 3C. (a) 1 mS cm–1, (b) 2.67 mS cm–1 (measured value), (c) 5 mS cm–1, (d) 10 mS cm–1, and (e) 50 mS cm–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    334.0
+   ],
+   "w": 1944,
+   "h": 1063,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.727
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 38,
+   "file": "fig_S20.png",
+   "caption": "Supplementary Figure 20. Sensitivity of the simulated overpotential decomposition of the 84 wt% AM composite cathode to the electronic conductivity of the mixed-conducting cathode domain at 3C. (a) 1 mS cm–1, (b) 2.67 mS cm–1 (measured value), (c) 5 mS cm–1, (d) 10 mS cm–1, and (e) 50 mS cm–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    331.5
+   ],
+   "w": 1944,
+   "h": 1053,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.72
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 39,
+   "file": "fig_S21.png",
+   "caption": "Supplementary Figure 21. Sensitivity of the simulated overpotential decomposition of the 92 wt% AM composite cathode to the electronic conductivity of the mixed-conducting cathode domain at 3C. (a) 1 mS cm–1, (b) 2.67 mS cm–1 (measured value), (c) 5 mS cm–1, (d) 10 mS cm–1, and (e) 50 mS cm–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.1,
+    532.4,
+    331.2
+   ],
+   "w": 1944,
+   "h": 1052,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.722
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 40,
+   "file": "fig_S22.png",
+   "caption": "Supplementary Figure 22. Sensitivity of the simulated overpotential decomposition of the 76 wt% AM composite cathode to the cathode exchange current density at 3C. (a) 1 A m–2, (b) 1.5 A m–2, (c) 2 A m–2 (Baseline), (d) 2.5 A m–2, and (e) 3 A m–2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    333.3
+   ],
+   "w": 1944,
+   "h": 1060,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.765
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 41,
+   "file": "fig_S23.png",
+   "caption": "Supplementary Figure 23. Sensitivity of the simulated overpotential decomposition of the 84 wt% AM composite cathode to the cathode exchange current density at 3C. (a) 1 A m–2, (b) 1.5 A m–2, (c) 2 A m–2 (Baseline), (d) 2.5 A m–2, and (e) 3 A m–2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    332.8
+   ],
+   "w": 1944,
+   "h": 1058,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.759
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 42,
+   "file": "fig_S24.png",
+   "caption": "Supplementary Figure 24. Sensitivity of the simulated overpotential decomposition of the 92 wt% AM composite cathode to the cathode exchange current density at 3C. (a) 1 A m–2, (b) 1.5 A m–2, (c) 2 A m–2 (Baseline), (d) 2.5 A m–2, and (e) 3 A m–2.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    333.8
+   ],
+   "w": 1944,
+   "h": 1062,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.718
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 43,
+   "file": "fig_S25.png",
+   "caption": "Supplementary Figure 25. Sensitivity of the simulated overpotential decomposition of the 76 wt% AM composite cathode to the cathode AM diffusivity at 3C. (a) 2.5 × 10–15 m2 s–1, (b) 3 × 10–15 m2 s–1, (c) 3.5 × 10–15 m2 s–1 (Baseline), (d) 4 × 10–15 m2 s–1, and (e) 4.5 × 10–15 m2 s–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    332.1
+   ],
+   "w": 1944,
+   "h": 1055,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.73
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 44,
+   "file": "fig_S26.png",
+   "caption": "Supplementary Figure 26. Sensitivity of the simulated overpotential decomposition of the 84 wt% AM composite cathode to the cathode AM diffusivity at 3C. (a) 2.5 × 10–15 m2 s–1, (b) 3 × 10–15 m2 s–1, (c) 3.5 × 10–15 m2 s–1 (Baseline), (d) 4 × 10–15 m2 s–1, and (e) 4.5 × 10–15 m2 s–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    335.6
+   ],
+   "w": 1944,
+   "h": 1070,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.708
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 45,
+   "file": "fig_S27.png",
+   "caption": "Supplementary Figure 27. Sensitivity of the simulated overpotential decomposition of the 92 wt% AM composite cathode to the cathode AM diffusivity at 3C. (a) 2.5 × 10–15 m2 s–1, (b) 3 × 10–15 m2 s–1, (c) 3.5 × 10–15 m2 s–1 (Baseline), (d) 4 × 10–15 m2 s–1, and (e) 4.5 × 10–15 m2 s–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    333.4
+   ],
+   "w": 1944,
+   "h": 1061,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.707
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 46,
+   "file": "fig_S28.png",
+   "caption": "Supplementary Figure 28. Simulated voltage profiles of actual and ideal electrodes with AM 76 wt% at different C-rates of 0.1 C, 0.5 C, 1 C, 3 C, and 5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.1,
+    431.2,
+    306.4
+   ],
+   "w": 1114,
+   "h": 948,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.856
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 47,
+   "file": "fig_S29.png",
+   "caption": "Supplementary Figure 29. Simulated through-thickness Li concentration profiles of actual and ideal electrodes with varying AM fractions of (a) 76 wt%, (b) 84 wt%, and (c-d) 92 wt% measured at the end of constant-current charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    409.7
+   ],
+   "w": 1704,
+   "h": 1379,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.889
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 48,
+   "file": "fig_S30.png",
+   "caption": "Supplementary Figure 30. Overpotential decomposition of the electrode with 76 wt% AM for (a) the actual and (b) ideal electrodes at 3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.1,
+    502.1,
+    255.2
+   ],
+   "w": 1704,
+   "h": 735,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.7
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 48,
+   "file": "fig_S31.png",
+   "caption": "Supplementary Figure 31. Overpotential decomposition of the electrode with 84 wt% AM for (a) the actual and (b) ideal electrodes at 3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    347.2,
+    501.8,
+    526.0
+   ],
+   "w": 1704,
+   "h": 746,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.728
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 49,
+   "file": "fig_S32.png",
+   "caption": "Supplementary Figure 32. Representative discrete element method (DEM)–based simulated packing results of (a) AM-4 & SE-1 and (b) AM-9 & AM-4 & SE-1 electrodes, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.1,
+    304.5
+   ],
+   "w": 1704,
+   "h": 940,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.456
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 50,
+   "file": "fig_S33.png",
+   "caption": "Supplementary Figure 33. Repeatability of selected representative DEM simulation results. Mean packing density and tortuosity obtained from ten independent simulations for one-size AM-SE reference combinations, favorable combinations identified from the design-space screening, and the experimentally implemented electrode combination. Horizontal and vertical error bars represent standard deviation in packing density and tortuosity, respectively. The DEM simulations were performed repeatedly over a large electrode area of 40,000 μm2 to ensure statistical reliability. The reproducibility was confirmed through a repeatability analysis of selected particle combinations. Across the sampled areas, the packing efficiency of the trimodal architecture was consistently enhanced, which improved the microstructural connectivity compared with that of the bimodal systems, thus confirming the robustness",
+   "rotated_deg": 0,
+   "bbox": [
+    86.7,
+    79.0,
+    508.6,
+    265.3
+   ],
+   "w": 1759,
+   "h": 777,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 51,
+   "file": "fig_S34.png",
+   "caption": "Supplementary Figure 34. Packing density and tortuosity obtained from DEM simulation results of (a) AM-90 wt% system and (c) AM-94 wt% system for one-size AM-SE reference combinations and favorable combinations identified from the design-space screening. Representative discrete element method (DEM)–based simulated packing results of (b) AM-90 wt% and (d) AM-94 wt% systems of AM-4 & AM-9 & SE-1 electrodes, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    351.6
+   ],
+   "w": 1944,
+   "h": 1137,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.724
+  },
+  {
+   "key": "fS35",
+   "kind": "figure",
+   "label": "S35",
+   "page": 52,
+   "file": "fig_S35.png",
+   "caption": "Supplementary Figure 35. Morphological and structural characterization of LiNi0.9Co0.05Mn0.05O2 (AM-9). (a,b) SEM images, (c) particle size analysis result, (d) XRD pattern. The measured average particle size (D50) was 9.3 µm, and the XRD pattern was consistent with that of pristine LiNi0.9Co0.05Mn0.05O2.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.1,
+    421.9
+   ],
+   "w": 1704,
+   "h": 1429,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.663
+  },
+  {
+   "key": "fS36",
+   "kind": "figure",
+   "label": "S36",
+   "page": 53,
+   "file": "fig_S36.png",
+   "caption": "Supplementary Figure 36. (a) Cross-sectional SEM image and (b) the corresponding digital twin image of the fabricated 92 wt% AM composite electrode utilizing trimodal system (AM- 9 & AM-4 & SE-1).",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    276.1
+   ],
+   "w": 1704,
+   "h": 822,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.344
+  },
+  {
+   "key": "fS37",
+   "kind": "figure",
+   "label": "S37",
+   "page": 53,
+   "file": "fig_S37.png",
+   "caption": "Supplementary Figure 37. X-ray microscopy (XRM) images of representative (a) trimodal (AM-9 & AM-4) and (b) bimodal (AM-4) electrodes. Three-dimensional reconstructed images (left) and segmented pore distributions (right). 52",
+   "rotated_deg": 0,
+   "bbox": [
+    101.8,
+    374.3,
+    493.5,
+    670.1
+   ],
+   "w": 1633,
+   "h": 1234,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.691
+  },
+  {
+   "key": "fS38",
+   "kind": "figure",
+   "label": "S38",
+   "page": 54,
+   "file": "fig_S38.png",
+   "caption": "Supplementary Figure 38. Electrochemical performance of trimodal composite electrodes with different large-/small-particle ratios. (a) Rate capability for 80:20, 70:30, 60:40, and 50:50 ratios by weight. Charge–discharge profiles at (b) 0.1 C, (c) 1.0 C, and (d) 1.5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.0,
+    501.7,
+    421.9
+   ],
+   "w": 1704,
+   "h": 1430,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.876
+  },
+  {
+   "key": "fS39",
+   "kind": "figure",
+   "label": "S39",
+   "page": 55,
+   "file": "fig_S39.png",
+   "caption": "Supplementary Figure 39. (a) Rate capability of the 92 wt% AM bimodal (AM-9 & SE-1) composite electrode. (b–f) Corresponding voltage profiles of 92 wt% AM composite electrodes employing bimodal (AM-4 & SE-1), bimodal (AM-9 & SE-1), and trimodal (AM-9 & AM-4 & SE-1) particle size distributions, measured at (b) 0.1C, (c) 0.3 C, (d) 0.5 C, (e) 1 C, and (f) 1.5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    559.8
+   ],
+   "w": 1704,
+   "h": 2004,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS40",
+   "kind": "figure",
+   "label": "S40",
+   "page": 56,
+   "file": "fig_S40.png",
+   "caption": "Supplementary Figure 40. Rate capability of 92 wt% AM composite cathodes utilizing bimodal systems (AM-4 & SE-1) and trimodal system (AM-9 & AM-4 & SE-1) at 30 oC. The mass loading of the electrodes was 37.7 mg cm–2.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    304.6
+   ],
+   "w": 1114,
+   "h": 941,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.862
+  },
+  {
+   "key": "fS41",
+   "kind": "figure",
+   "label": "S41",
+   "page": 56,
+   "file": "fig_S41.png",
+   "caption": "Supplementary Figure 41. Voltage profiles of 92 wt% CAM composite cathodes utilizing (a) bimodal systems (AM-4 & SE-1) and (b) trimodal system (AM-9 & AM-4 & SE-1) at different C-rates of 0.1C, 0.3C, 0.5C, 1C, and 1.5C at 30℃. The mass loading of the electrodes was 37.7 mg cm–2.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    402.9,
+    502.0,
+    578.7
+   ],
+   "w": 1704,
+   "h": 734,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.871
+  },
+  {
+   "key": "fS42",
+   "kind": "figure",
+   "label": "S42",
+   "page": 57,
+   "file": "fig_S42.png",
+   "caption": "Supplementary Figure 42. Nyquist plots of the bimodal and trimodal composite cathodes measured (a) in the pristine state and (b) after 30 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.9,
+    79.1,
+    501.7,
+    276.8
+   ],
+   "w": 1704,
+   "h": 825,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "fS43",
+   "kind": "figure",
+   "label": "S43",
+   "page": 58,
+   "file": "fig_S43.png",
+   "caption": "Supplementary Figure 43. (a) Segmented phase fractions of AM, SE, and voids for the 92 wt% AM composite cathodes utilizing bimodal system (AM-4 & SE-1) and trimodal system (AM- 9 & AM-4 & SE-1). Data are presented as mean ± s.d. (n = 14 for the AM-4 electrode and n = 10 for the AM-9 & AM-4 electrode, independently sampled electrode regions; see Supplementary Table 8). Relative frequency distributions of (b) AM coverage, (c) SE intercept length, and (d) void intercept length for the two electrodes",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    411.2
+   ],
+   "w": 1704,
+   "h": 1385,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.861
+  },
+  {
+   "key": "fS44",
+   "kind": "figure",
+   "label": "S44",
+   "page": 59,
+   "file": "fig_S44.png",
+   "caption": "Supplementary Figure 44. Simulated Li concentration within the AM at the end of constant- current charge at 1.5C for the 92 wt% AM composite cathodes utilizing bimodal system (AM- 4 & SE-1) and trimodal system (AM-9 & AM-4 & SE-1).",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    304.2
+   ],
+   "w": 1114,
+   "h": 939,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.487
+  },
+  {
+   "key": "fS45",
+   "kind": "figure",
+   "label": "S45",
+   "page": 59,
+   "file": "fig_S45.png",
+   "caption": "Supplementary Figure 45. Simulated through-thickness Li concentration profiles of 92 wt% AM composite cathodes utilizing (a) bimodal system (AM-4 & SE-1) and (b) trimodal system (AM-9 & AM-4 & SE-1) measured at the end of constant-current charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    426.6,
+    502.0,
+    604.1
+   ],
+   "w": 1704,
+   "h": 741,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "fS46",
+   "kind": "figure",
+   "label": "S46",
+   "page": 60,
+   "file": "fig_S46.png",
+   "caption": "Supplementary Figure 46. Simulated and experimental voltage profiles of 92 wt% AM composite cathodes utilizing (a) bimodal system (AM-4 & SE-1) and (b) trimodal system (AM- 9 & AM-4 & SE-1) at different C-rates of 0.1C, 0.3C, 0.5C, 1C, and 1.5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.1,
+    502.0,
+    253.0
+   ],
+   "w": 1704,
+   "h": 726,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.882
+  },
+  {
+   "key": "fS47",
+   "kind": "figure",
+   "label": "S47",
+   "page": 60,
+   "file": "fig_S47.png",
+   "caption": "Supplementary Figure 47. Overpotential decomposition of 92 wt% AM composite cathodes utilizing (a) bimodal (AM-4 & SE-1) and (b) trimodal electrode (AM-9 & AM-4 & SE-1) at 1.5C.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    349.2,
+    502.0,
+    518.8
+   ],
+   "w": 1704,
+   "h": 707,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.692
+  },
+  {
+   "key": "fS48",
+   "kind": "figure",
+   "label": "S48",
+   "page": 61,
+   "file": "fig_S48.png",
+   "caption": "Supplementary Figure 48. Voltage profiles of the trimodal system (AM-9 & AM-4 & SE-1) with Li-In anode at 60 °C. 1st cycle at 0.1C and subsequent cycles (2nd, 10th, 50th, and 100th) at 0.3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    299.8
+   ],
+   "w": 1114,
+   "h": 921,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.868
+  },
+  {
+   "key": "fS49",
+   "kind": "figure",
+   "label": "S49",
+   "page": 61,
+   "file": "fig_S49.png",
+   "caption": "Supplementary Figure 49. Voltage profiles of the trimodal system (AM-9 & AM-4 & SE-1) with LTO anode. 1st cycle at 0.1C and subsequent cycles (2nd, 100th, 500th and 1000th) at 3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    418.6,
+    431.2,
+    640.7
+   ],
+   "w": 1114,
+   "h": 926,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.866
+  },
+  {
+   "key": "fS50",
+   "kind": "figure",
+   "label": "S50",
+   "page": 62,
+   "file": "fig_S50.png",
+   "caption": "Supplementary Figure 50. Reproducibility of the electrochemical performance of the trimodal composite cathode (AM-9 & AM-4 & SE-1): (a) rate capability under the same conditions as Figure 5b and (b) cycling performance under the same conditions as Figure 5e.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    251.6
+   ],
+   "w": 1704,
+   "h": 720,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.881
+  },
+  {
+   "key": "fS51",
+   "kind": "figure",
+   "label": "S51",
+   "page": 62,
+   "file": "fig_S51.png",
+   "caption": "Supplementary Figure 51. Cycling performance of the trimodal system (AM-9 & AM-4 & SE-1) with LTO anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    376.2,
+    431.2,
+    577.8
+   ],
+   "w": 1114,
+   "h": 841,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.873
+  },
+  {
+   "key": "fS52",
+   "kind": "figure",
+   "label": "S52",
+   "page": 63,
+   "file": "fig_S52.png",
+   "caption": "Supplementary Figure 52. Voltage profiles of the trimodal system (AM-9 & AM-4 & SE-1) with LTO anode. 1st cycle at 0.1C and subsequent cycles (2nd, 50th, and 100th) at 1C.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    296.6
+   ],
+   "w": 1114,
+   "h": 908,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS53",
+   "kind": "figure",
+   "label": "S53",
+   "page": 64,
+   "file": "fig_S53.png",
+   "caption": "Supplementary Figure 53. XPS analysis of 92 wt% AM composite cathodes based on the trimodal particle system (AM-9, AM-4, and SE-1). S 2p (a,d,g), P 2p (b,e,h), and Ni 2p (c,f,i) XPS spectra obtained from (a–c) the pristine cathode, (d–f) the cathode after 30 cycles, and (g– i) the cathode after 300 cycles. Open circles represent the experimental data, solid lines represent the fitted spectra, and the shaded peaks indicate the deconvoluted chemical components assigned in each panel.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    79.0,
+    532.4,
+    481.4
+   ],
+   "w": 1944,
+   "h": 1678,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.801
+  },
+  {
+   "key": "fS54",
+   "kind": "figure",
+   "label": "S54",
+   "page": 65,
+   "file": "fig_S54.png",
+   "caption": "Supplementary Figure 54. Voltage profiles of the trimodal system (AM-9 & AM-4 & SE-1) with Li anode under external pressure of 7 MPa. 1st cycle at 0.1C and subsequent cycles (2nd, 10th and 50th) at 0.3C.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    79.0,
+    431.2,
+    300.3
+   ],
+   "w": 1114,
+   "h": 923,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.865
+  },
+  {
+   "key": "fS55",
+   "kind": "figure",
+   "label": "S55",
+   "page": 65,
+   "file": "fig_S55.png",
+   "caption": "Supplementary Figure 55. Cycling performance of the trimodal system with LTO anode in a pouch cell configuration.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    402.7,
+    431.2,
+    602.2
+   ],
+   "w": 1114,
+   "h": 832,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "fS56",
+   "kind": "figure",
+   "label": "S56",
+   "page": 66,
+   "file": "fig_S56.png",
+   "caption": "Supplementary Figure 56. Ragone plots of composite cathodes with different active-material fractions. (a) Specific energy versus specific power and (b) volumetric energy density versus volumetric power density for 76 wt% (AM-4), 84 wt% (AM-4), and 92 wt% (AM-9 & AM-4) composite cathodes at 0.1C, 0.5C, 1C, 3C, and 5C. To note, the volumetric energy densities were calculated using the measured electrode densities of 2.77, 3.05, and 3.49 g cm–3 for the 76, 84, and 92 wt% electrodes, respectively. For the energy-density calculations, 0.62 V was added to the average discharge voltage measured in the Li–In-based cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    93.2,
+    79.0,
+    502.0,
+    252.0
+   ],
+   "w": 1704,
+   "h": 722,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Supplementary Table 1. Comparison of cathode performances using Li6PS5Cl electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    523.0,
+    724.1
+   ],
+   "w": 1901,
+   "h": 2683,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.753
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 4,
+   "file": "tab_S2.png",
+   "caption": "Supplementary Table 2. Comparison of reported high-loading composite cathode performance at room temperatures. Cathode Areal capacity (mAh cm–2) Current Specific capacity (mAh g–1) External pressure Temp. AM ratio loading (mg cm–2) density (mA cm–2) SI Ref (℃) (MPa) 70 47.3 5.0 1.25 151.1 26 1 [S1] 80 - 4.31 0.42 185.6 25 50 [S2] 80 39.8 4.20 0.50 174.8 25 70 [S3] 70 41.17 4.87 1.21 169.0 RT - [S4] 75 51.75 6.7 0.40 171.6 RT - [S5] 70 32.71 5.0 1.0 174.7 RT 200 [S6] 75 35.9 5.1 0.5 189.4 RT 300 [S7] 70 21.0 3.64 0.37 173.2 25 10 [S8] 92 37.7 6.75 0.73 194.5 30 30 This work 92 37.7 5.38 3.64 155.1 30 30",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.3,
+    383.9
+   ],
+   "w": 1935,
+   "h": 1265,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.694
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 4,
+   "file": "tab_S3.png",
+   "caption": "Supplementary Table 3. Comparison of reported high-loading composite cathode performance at elevated temperatures. Cathode Areal capacity (mAh cm–2) Current Specific capacity (mAh g–1) External pressure Temp. AM ratio loading (mg cm–2) density (mA cm–2) SI Ref (℃) (MPa) 75 38.0 5.00 1.14 175.4 50 - [S9] 75 32.62 4.6 0.88 188.0 60 2 [S10] 80 40.0 7.10 2.88 211.0 60 4 [S11] 80 36.6 6.20 2.66 209.3 60 4 [S12] 85 30.6 4.55 1.04 175.0 60 15 [S13] 90 40 6 1.30 167.7 60 60 [S14] 70 70.9 6.2 3.0 125.0 55 70 [S15] 77 50 7.83 1.56 152.0 55 3 [S16] 92 52.7 9.82 3.06 202.4 60 60 This work 92 37.7 6.49 10.93 187.2 60 60 92 37.7 7.06 2.2 203.8 60 7",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    393.0,
+    531.3,
+    717.5
+   ],
+   "w": 1935,
+   "h": 1353,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.651
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 5,
+   "file": "tab_S4.png",
+   "caption": "Supplementary Table 4. Theoretical gravimetric and volumetric energy densities of composite cathodes with different active material fractions.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.2,
+    411.5
+   ],
+   "w": 1935,
+   "h": 1380,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.846
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 6,
+   "file": "tab_S5.png",
+   "caption": "Supplementary Table 5. Comparison of resolution, representativity, and throughput among imaging techniques and the proposed cross-sectional SEM approach for microstructural analysis of ASSB composite electrodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.3,
+    677.7
+   ],
+   "w": 1935,
+   "h": 2489,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.517
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 7,
+   "file": "tab_S6.png",
+   "caption": "Supplementary Table 6. Density-based conversion of AI-derived phase fractions to nominal weight fractions.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.3,
+    314.9
+   ],
+   "w": 1935,
+   "h": 978,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.668
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 7,
+   "file": "tab_S7.png",
+   "caption": "Supplementary Table 7. Quantitative validation metrics of AI-assisted segmentation.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    327.6,
+    525.4,
+    483.5
+   ],
+   "w": 1911,
+   "h": 651,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.562
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 8,
+   "file": "tab_S8.png",
+   "caption": "Supplementary Table 8. Statistical summary of phase fractions and tortuosity obtained from cross-sectional SEM images.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.2,
+    410.3
+   ],
+   "w": 1935,
+   "h": 1375,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.621
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 8,
+   "file": "tab_S9.png",
+   "caption": "Supplementary Table 9. Statistical summary of coverage and intercept length obtained from cross-sectional SEM images. Total number of intercepts Type Number of SEM regions Total Number of Cathode AM particles SE Void",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    444.6,
+    531.2,
+    668.2
+   ],
+   "w": 1935,
+   "h": 933,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.672
+  },
+  {
+   "key": "tS10",
+   "kind": "table",
+   "label": "S10",
+   "page": 9,
+   "file": "tab_S10.png",
+   "caption": "Supplementary Table 10. Electrochemical modeling parameters with measured, fitted, calculated/fixed, assumed values.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.2,
+    460.1
+   ],
+   "w": 1935,
+   "h": 1582,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.548
+  },
+  {
+   "key": "tS11",
+   "kind": "table",
+   "label": "S11",
+   "page": 10,
+   "file": "tab_S11.png",
+   "caption": "Supplementary Table 11. Comparison of DEM–based simulated packing results. of AM-9 & AM-4 & SE-1 system changing SE density. The AM-9 and AM-4 particles were mixed at a weight ratio of 70:30. Total AM SE volume fraction Total AM SE weight fraction SE density volume fraction weight fraction Packing density (g cm−3) (%) (vol%) (vol%) (wt%) (wt%) 3 87.79 12.21 92 8 88.83",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.4,
+    497.2
+   ],
+   "w": 1936,
+   "h": 1737,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.854
+  },
+  {
+   "key": "tS12",
+   "kind": "table",
+   "label": "S12",
+   "page": 11,
+   "file": "tab_S12.png",
+   "caption": "Supplementary Table 12. Electrode-level energy and power density of composite electrodes derived from Supplementary Figure 56. Specific Volumetric Average Specific power density Volumetric power density AM fraction Rate energy density (Wh kg–1) energy density (Wh L–1) voltage (C) (W kg–1) (W L–1) (wt %) (V)",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    528.7,
+    624.6
+   ],
+   "w": 1925,
+   "h": 2268,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.612
+  },
+  {
+   "key": "tS13",
+   "kind": "table",
+   "label": "S13",
+   "page": 12,
+   "file": "tab_S13.png",
+   "caption": "Supplementary Table 13. Summary of cell configurations and electrochemical testing conditions.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    80.6,
+    531.3,
+    701.3
+   ],
+   "w": 1935,
+   "h": 2588,
+   "dpi": 300,
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "blank": 0.883
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f3",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p5 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p5",
+    "p6"
+   ]
+  },
+  {
+   "key": "f5",
+   "why": "끝 번호 — 본문이 Fig. 5 까지 가리키는데 추출 최대는 4 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p8 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p6",
+    "p8"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-12-06 메인 세션: 본문 그림 다섯 장 — fig_1 · fig_2 · fig_4 = 일부만 잘린 도구 크롭을 그림 전체로 다시 자름 · fig_3 · fig_5 = 손 크롭 (추출기가 못 잡음) · SI 그림 · 표 72 장 중 나머지는 도구 그대로"
+}
