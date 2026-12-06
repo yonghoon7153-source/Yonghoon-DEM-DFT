@@ -2400,7 +2400,9 @@
    "pattern": "+5.6 %",
    "claim": "CL-24",
    "why": "같은 런의 이온 이득.  vox 를 조이면 +7.42 → −0.92 % 로 **부호가 뒤집힌다**",
-   "allowed_in": []
+   "allowed_in": [
+    "docs/reviews/dft_carbon_peel_stage8_followup_20261201/stage8_followup_preregistration.md"
+   ]
   },
   {
    "pattern": "+42.15",
@@ -2459,7 +2461,9 @@
    "pattern": "+5.6%",
    "claim": "CL-24",
    "why": "같은 철회 이온 이득의 표기 변형 (부호가 뒤집힌다)",
-   "allowed_in": []
+   "allowed_in": [
+    "docs/reviews/dft_carbon_peel_stage8_followup_20261201/stage8_followup_preregistration.md"
+   ]
   },
   {
    "pattern": "+52.0%",
@@ -2475,7 +2479,8 @@
     "docs/data/prereg_v2/raw_sigma.json",
     "docs/data/rint2_s0_sbe_20261108/files/sdcp/ca1_s0_sbe_20261106_memfix/s0_stage1_kit_SBE_vgcf100.json",
     "docs/data/rint2_s0_sbe_20261113/files/ca1_s0_sbe_20261113T014726Z_q2q11/s0_stage1_kit_SBE_vgcf100.json",
-    "docs/data/rint2_s0_sbe_20261116/files/ca1_s0_sbe_20261116T004809Z_q14final/s0_stage1_kit_SBE_vgcf100.json"
+    "docs/data/rint2_s0_sbe_20261116/files/ca1_s0_sbe_20261116T004809Z_q14final/s0_stage1_kit_SBE_vgcf100.json",
+    "docs/reviews/suyoung_3d_wave1_p1b_am3way_20261203/results_diag_d14155c5f/run_receipts/g3_am3w_m1_mu00_vhalf.json"
    ]
   },
   {
