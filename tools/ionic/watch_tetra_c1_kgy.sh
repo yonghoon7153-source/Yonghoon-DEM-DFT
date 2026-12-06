@@ -14,16 +14,21 @@
 set -u
 NAT_DEFAULT=52
 
+parse_table() {  # nvidia-smi 표의 Processes 칸 → "pid, MiB" (kgy 는 프로세스 조회가 막혀 있다: 'Process-level GPU information is restricted' · rc 1)
+  awk '/Processes:/{p=1} p && $1=="|" && $2 ~ /^[0-9]+$/ && $5 ~ /^[0-9]+$/ {m=$(NF-1); sub(/MiB$/,"",m); if (m ~ /^[0-9]+$/) print $5", "m}'
+}
+
 gpu_lines() {   # 우리 PID 들의 GPU 메모리 (MiB) 합 · 다른 프로세스 수 · 카드 사용/전체
   local pids="$1" smi="${FAKE_SMI:-}"
   if [ -z "$smi" ]; then command -v nvidia-smi >/dev/null || { echo "GPU    nvidia-smi 없음"; return; }; fi
   local apps card
   if [ -n "$smi" ]; then apps=$(sed -n '1,/^--$/p' "$smi" | grep -v '^--$'); card=$(sed -n '/^--$/,$p' "$smi" | grep -v '^--$')
-  else apps=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null)
+       [ -n "${FAKE_RESTRICTED:-}" ] && apps=$(parse_table < "$FAKE_RESTRICTED")
+  else apps=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null) || apps=$(nvidia-smi 2>/dev/null | parse_table)
        card=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null | head -1); fi
   local ours=0 n=0 other=0 pid mem
   while IFS=', ' read -r pid mem; do
-    [ -n "$pid" ] || continue
+    case "$pid$mem" in ''|*[!0-9]*) continue;; esac
     if printf ' %s ' $pids | grep -q " $pid "; then ours=$((ours + mem)); n=$((n + 1)); else other=$((other + 1)); fi
   done <<< "$apps"
   local mx=0 f="$ST/gpu_max_mib"; [ -f "$f" ] && mx=$(cat "$f"); [ "$ours" -gt "$mx" ] && { mx=$ours; echo "$mx" > "$f"; }
@@ -173,6 +178,21 @@ selftest() {
   o=$(FAKE_ALIVE="" FAKE_TMUX="" FAKE_SMI="$T/smi" HOME="$T" show "$T/R")
   chk "[음성] 프레임" "s2 ✗ traj 프레임 1999 ≠ 2000"; chk "[음성] run_meta 사본" "s3 ✗ T 폴더 run_meta.json 사본 없음"
   chk "[음성] prod" "s4 ✗ prod_ps 100 ≠ 200"; chk "[음성] 판정" "판정   ✗ 끝 3/3 중 기록 갖춤 0"; nchk "[음성] 완주 아님" "완주 3/3"
+  # ⑦ 프로세스 조회가 막힌 기계 (kgy 12-06 실측 표) — 표에서 읽는다 · 숫자 아닌 칸은 건너뛴다
+  mkrun 2 812 0 600.0 86.2
+  cat > "$T/table" <<'TBL'
+|   0  NVIDIA GeForce RTX 3090        Off |   00000000:01:00.0 Off |                  N/A |
+| 50%   39C    P0            115W /  350W |    3861MiB /  24576MiB |     29%      Default |
+| Processes:                                                                              |
+|=========================================================================================|
+|    0   N/A  N/A      1547      G   /usr/lib/xorg/Xorg                            130MiB |
+|    0   N/A  N/A      2943      C   /home/kgy/miniconda3/bin/python                    306MiB |
+|    0   N/A  N/A      99992      C   /home/kgy/apps/miniforge3/envs/uma/bin/python     1843MiB |
+|    0   N/A  N/A   3110071      G   ...sp/apc-twin-grape/grape_twin.x86_64       2755MiB |
+|    0   N/A  N/A      4444      C   /some/other/app                                   N/A |
+TBL
+  o=$(FAKE_ALIVE="2" FAKE_TMUX="2" FAKE_SMI="$T/smi" FAKE_RESTRICTED="$T/table" HOME="$T" show "$T/R")
+  chk "막힌 조회 → 표" "GPU    우리 1 개 · 지금 1.8 GB"; chk "막힌 조회 → 다른 프로세스 (N/A 줄 빼고)" "다른 프로세스 3"
   # ⑥ 아직 폴더 없음
   rm -rf "$T/R"; mkdir -p "$T/R"; o=$(FAKE_ALIVE="" FAKE_TMUX="" FAKE_SMI="$T/smi" HOME="$T" show "$T/R"); chk "폴더 없음" "아직 없음 — 러너가 시작하면"
   rm -rf "$T"; echo "selftest ${ok}/$((ok + bad))"; [ "$bad" = 0 ]
