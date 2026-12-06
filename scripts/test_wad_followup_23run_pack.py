@@ -19,8 +19,16 @@ from unittest import mock
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
-import carbon_peel_followup_23run_pack as pack
-import carbon_peel_stage6b_fcr_sweep_run as s6b
+# 이 리포에는 carbon_peel_stage6_bonus_run · carbon_peel_stage7_physics_run 원본이 없다.
+# 원본이 import 경로에 없을 때만 시험 전용 대역을 넣는다 (원본이 있는 번들 · 서버에서는 아무것도 안 한다).
+import wad_followup_test_standins as _wad_standins  # noqa: E402
+
+_wad_standins.install_if_missing()
+
+import carbon_peel_followup_23run_pack as pack  # noqa: E402
+import carbon_peel_stage6b_fcr_sweep_run as s6b  # noqa: E402
+
+_wad_standins.patch_pack_code_hashes(pack)
 
 
 MOCK_SHA_A = "a" * 64
@@ -649,6 +657,8 @@ class TestWadFollowup23RunPack(unittest.TestCase):
 import os, sys, time
 from pathlib import Path
 sys.path.insert(0, {str(SCRIPT_DIR)!r})
+import wad_followup_test_standins as _w
+_w.install_if_missing()
 import carbon_peel_followup_23run_pack as pack
 lk = pack.OutDirLock(Path({str(out_dir)!r}), "HOLDER")
 lk.__enter__()
@@ -826,7 +836,11 @@ os._exit(67)
             self.assertEqual(an["evaluation"]["track_7c_bridge"]["per_seed"]["s101"]["status"], "INCOMPLETE_OR_INVALID_LADDER")
 
     def test_10_w23_02_conflicting_duplicate_step_rejected_both_orders(self) -> None:
-        """W23-02: conflicting duplicate step rows MUST be rejected in BOTH orders; exact chunk dup allowed & counted."""
+        """W23-02: conflicting duplicate step rows MUST be rejected in BOTH orders; exact chunk dup allowed & counted.
+
+        W23-02b (12-07) 뒤에도 뜻이 그대로다: 아래 가짜 충돌 (2440 vs 12000 nN) 은 곡선 최대의 약 3.9 배라
+        새 허용폭 (곡선 최대의 1e-2) 밖이다.  허용폭 안의 끝자리 차이는 test_17 · test_wad_w2302b_refinalize 가 본다.
+        """
         with tempfile.TemporaryDirectory(prefix="wad23_w02_") as td:
             tp = Path(td)
             base_txt, _ = _make_pull_trace_text(0.61, 0.0005, n_chunks=2, include_exact_chunk_dup=True)
@@ -1135,7 +1149,16 @@ os._exit(67)
     # Explicit Regression Tests Reproducing Codex R2 Findings R2-A .. R2-F
     # -----------------------------------------------------------------------
     def test_17_r2_a_chunk_dup_sub_epsilon_conflict_rejected_both_orders(self) -> None:
-        """R2-A: sub-1e-12 chunk duplicate conflict (2240.000000000 vs 2240.000000001 nN) MUST be rejected in BOTH orders."""
+        """R2-A as amended by W23-02b (12-07, post-hoc rule change registered before values were opened).
+
+        옛 R2-A: 청크 경계 중복은 Decimal 완전 같음만 (2240.000000000 vs 2240.000000001 nN 도 거부).
+        실제 LAMMPS 는 조각 시작 때 힘을 다시 계산해 끝자리가 달라 ibb job 395821 의 7C · 6C 20 팔이 전부
+        이 규칙에 걸렸다 (등록 문서 docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md).
+          (1) W23-02b (기본): 같은 1e-9 nN 차 (곡선 최대의 4.5e-13) = 허용폭 안 -> 받아들임 · 첫 줄 유지 · 기록
+          (2) 옛 규칙 W23-02 (재현 전용 dup_rule="W23-02"): 여전히 두 순서 모두 거부 (R2-A 원 반례 보존)
+          (3) 가짜 '충돌' 을 새 허용폭 밖 (곡선 최대의 1.01e-2) 으로 옮기면 W23-02b 도 두 순서 모두 거부
+          (4) 끝자리 0 만 다른 같은 값 (2240.0 vs 2240.000000000) = 완전 같음으로 셈
+        """
         specs_by_id = {sp["case_id"]: sp for sp in pack.build_followup_23run_specs()}
         sp_6c = specs_by_id["S6C_fcr2x_all_mold20_s202"]
         peel_params = pack.get_peel_stop_params(sp_6c, A_app_um2=4.0)
@@ -1151,16 +1174,41 @@ os._exit(67)
             p_a[4] = "2240.000000000"
             p_b[4] = "2240.000000001"
             row_a, row_b = " ".join(p_a), " ".join(p_b)
-            for first_r, second_r in ((row_a, row_b), (row_b, row_a)):
+
+            def _write(first_r: str, second_r: str) -> Path:
                 mod = list(lines)
                 mod[dup_idxs[0]] = first_r
                 mod[dup_idxs[1]] = second_r
                 fp = tp / "sub_eps.txt"
                 fp.write_text("\n".join(mod) + "\n", encoding="utf-8")
-                _, _, ok, rsn = pack.parse_pull_trace_strict(fp, peel_stop_params=peel_params)
-                self.assertFalse(ok)
-                self.assertIn("conflicting_duplicate_step:20000:F_top_nN", rsn)
-            # Identical Decimal value with equivalent trailing zeros (2240.0 vs 2240.000000000) IS accepted cleanly
+                return fp
+
+            for first_r, second_r in ((row_a, row_b), (row_b, row_a)):
+                fp = _write(first_r, second_r)
+                # (1) W23-02b default: accepted, first line kept, counted as tolerant duplicate
+                rows_ok, st_ok, ok, rsn = pack.parse_pull_trace_strict(fp, peel_stop_params=peel_params)
+                self.assertTrue(ok, rsn)
+                assert rows_ok is not None and st_ok is not None
+                self.assertEqual(st_ok["raw_trace_tolerant_dup_steps"], 1)
+                self.assertEqual(st_ok["raw_trace_exact_dup_steps"], 0)
+                kept = next(r for r in rows_ok if int(r["step"]) == 20000)["F_top_nN_raw_str"]
+                self.assertEqual(kept, first_r.split()[4])
+                # (2) legacy W23-02 keeps the original R2-A rejection in BOTH orders
+                _, _, ok_l, rsn_l = pack.parse_pull_trace_strict(fp, peel_stop_params=peel_params, dup_rule="W23-02")
+                self.assertFalse(ok_l)
+                self.assertIn("conflicting_duplicate_step:20000:F_top_nN", rsn_l)
+
+            # (3) conflict moved OUTSIDE the W23-02b tolerance (1.01e-2 x curve max 2240 nN) -> rejected both orders
+            p_c = list(parts)
+            p_c[4] = f"{float(parts[4]) + 0.0101 * 2240.0:.9f}"
+            row_c = " ".join(p_c)
+            for first_r, second_r in ((lines[dup_idxs[0]], row_c), (row_c, lines[dup_idxs[0]])):
+                fp = _write(first_r, second_r)
+                _, _, ok_c, rsn_c = pack.parse_pull_trace_strict(fp, peel_stop_params=peel_params)
+                self.assertFalse(ok_c)
+                self.assertIn("conflicting_duplicate_step:20000:F_top_nN", rsn_c)
+
+            # (4) Identical Decimal value with equivalent trailing zeros (2240.0 vs 2240.000000000) IS an exact duplicate
             p_eq = list(parts)
             p_eq[4] = "2240.0"
             mod_eq = list(lines)

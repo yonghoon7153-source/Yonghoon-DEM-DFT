@@ -1,0 +1,521 @@
+[TEST-STANDIN] carbon_peel_stage6_bonus_run missing -> using wad_followup_test_standins.py (test only)
+[TEST-STANDIN] carbon_peel_stage7_physics_run missing -> using wad_followup_test_standins.py (test only)
+..[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=8/8 wall=3.56s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+[ANALYZE_ONLY DONE] verified=5/8 unverified=3 -> <임시>/wad_followup_offline_analysis.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[RUN_ALL COMPLETE] verified=8/8 wall=2.06s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+.[BLOCKED] --mode run-all requires --confirm-design-go after Codex DESIGN_GO approval.
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=23/23 wall=11.59s -> <임시>/wad_followup_summary.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s202
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s202_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s202_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s202_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s202_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[REUSE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[RUN_ALL COMPLETE] verified=23/23 wall=3.83s -> <임시>/wad_followup_summary.json
+[ANALYZE_ONLY DONE] verified=18/23 unverified=5 -> <임시>/wad_followup_offline_analysis.json
+.[TEST-STANDIN] carbon_peel_stage6_bonus_run missing -> using wad_followup_test_standins.py (test only)
+[TEST-STANDIN] carbon_peel_stage7_physics_run missing -> using wad_followup_test_standins.py (test only)
+[LOCK-CONTENTION] Active lock held on <임시>/.wad_followup_pack.lock (mode=ANALYZE_ONLY)
+[LOCK-CONTENTION] Active lock held on <임시>/.wad_followup_pack.lock (mode=RUN_ALL)
+[ANALYZE_ONLY DONE] verified=0/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+.[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[TIME-LIMIT] S6C_fcr2x_all_mold20_s202: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr1x_mold20_s202: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr4x_all_mold20_s303: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr2x_all_mold20_s303: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr1x_mold20_s303: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr1x_pouch1_s202: deadline_reached_before_start
+[TIME-LIMIT] S6C_fcr1x_pouch1_s303: deadline_reached_before_start
+[RUN_ALL PARTIAL_TIME_LIMIT] verified=1/8 wall=0.61s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[RUN_ALL COMPLETE] verified=3/3 wall=2.52s -> <임시>/wad_followup_subset_track_8b1_ext_summary.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[PRIOR-ARCHIVE-CONFLICT] Conflicting prior record content for case_id=S8_mode2_freez_mold20_s202_v0p05_p95 in prior_b.tar.gz:out_stage8_b1/stage8_b1_multiseed_pack_summary.json::stage8_b1_multiseed_pack_summary.json
+[PRIOR-ARCHIVE-CONFLICT] Conflicting prior record content for case_id=S8_mode2_freez_mold20_s202_v0p05_p95 in prior_b.tar.gz:out_stage8_b1/stage8_b1_multiseed_pack_summary.json::stage8_b1_multiseed_pack_summary.json
+..[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.84s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=11/12 unverified=1 -> <임시>/wad_followup_offline_analysis.json
+....[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.44s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=8/12 unverified=4 -> <임시>/wad_followup_offline_analysis.json
+.[LMP-QUAL PASS] B sha=bbbbbbbbbbbbbbbb
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=8/8 wall=3.37s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+[LMP-QUAL PASS] A sha=aaaaaaaaaaaaaaaa
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=8/8 wall=4.25s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+[LMP-QUAL PASS] B sha=bbbbbbbbbbbbbbbb
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.85s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=8/12 unverified=4 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[RUN_ALL COMPLETE] verified=3/3 wall=2.63s -> <임시>/wad_followup_subset_track_8b1_ext_summary.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-SETTLE s202] Running deadline-aware gravity_settle_nonwoven_cnf...
+[NW-SETTLE s303] Running deadline-aware gravity_settle_nonwoven_cnf...
+[NW-SETTLE TIME-LIMIT] s303
+[NW-SETTLE TIME-LIMIT] s202
+[TIME-LIMIT] S8_mix45_mold20_s101_v0p05_p95_ext: deadline_reached_before_start
+[RUN_ALL PARTIAL_TIME_LIMIT] verified=0/3 wall=0.08s -> <임시>/wad_followup_subset_track_8b1_ext_summary.json
+..[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=8/8 wall=3.42s -> <임시>/wad_followup_subset_track_6c_multiseed_summary.json
+[ANALYZE_ONLY DONE] verified=8/8 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=7/8 unverified=1 -> <임시>/wad_followup_offline_analysis.json
+..[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[RUN_ALL COMPLETE] verified=3/3 wall=2.59s -> <임시>/wad_followup_subset_track_8b1_ext_summary.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=3/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (peel_premature_stop_without_predicate:last=40000_trig=None)
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[RUN_ALL FAILED_INCOMPLETE] verified=11/12 wall=5.88s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.68s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=12/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=0/23 unverified=12 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.78s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s202_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s202_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s202_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s202_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=2.12s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=8/23 unverified=4 -> <임시>/wad_followup_offline_analysis.json
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[ANALYZE_ONLY DONE] verified=12/23 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=23/23 wall=13.17s -> <임시>/wad_followup_summary.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s202
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[REUSE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[RUN_ALL FAILED_ABORTED] verified=18/23 err=Unverified external nw_cache for s202 (nw_manifest_missing_or_invalid_lammps_bin_sha256:s202); refusing unmanifested/mismatched seed cache. -> <임시>/wad_followup_summary.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s202
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[REUSE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[RUN_ALL COMPLETE] verified=23/23 wall=5.36s -> <임시>/wad_followup_summary.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+..[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=23/23 wall=11.33s -> <임시>/wad_followup_summary.json
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s202_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s202_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s202_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s202_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=2.14s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s202
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[REUSE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[RUN_ALL FAILED_ABORTED] verified=18/23 err=Unverified external nw_cache for s202 (nw_manifest_missing_or_invalid_lammps_bin_sha256:s202); refusing unmanifested/mismatched seed cache. -> <임시>/wad_followup_summary.json
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=23/23 wall=12.06s -> <임시>/wad_followup_summary.json
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s202
+[REUSE-VERIFIED] S6C_fcr1x_mold20_s303
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s202
+[REUSE-VERIFIED] S6C_fcr1x_pouch1_s303
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REUSE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[REUSE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REUSE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[ANALYZE_ONLY DONE] verified=18/23 unverified=4 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[RUN_ALL FAILED_ABORTED] verified=0/12 err=Unverified external nw_cache for s202 (invalid_nw_cache_json:s202:s202 settled nonwoven geometry collides with canonical s101 geometry (f95c472f2ede3669)); refusing unmanifested/mismatched seed cache. -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.61s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=12/12 unverified=0 -> <임시>/wad_followup_offline_analysis.json
+[ANALYZE_ONLY DONE] verified=0/12 unverified=12 -> <임시>/wad_followup_offline_analysis.json
+.[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[RUN_ALL FAILED_ABORTED] verified=0/12 err=Unverified external nw_cache for s202 (invalid_nw_cache_json:s202:s202 settled nonwoven cache bot_grip_ids mismatch vs canonical lowest-24 atoms (R6-01): got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 36]); refusing unmanifested/mismatched seed cache. -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=5.05s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[REUSE-VERIFIED] S7C_plam20_B_s101_p95
+[REUSE-VERIFIED] S7C_plam20_B_s202_p95
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s101_p95
+[REUSE-VERIFIED] S7C_plam25_B_s202_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s101_p95
+[REUSE-VERIFIED] S7C_plam30_B_s202_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s101_p95
+[REUSE-VERIFIED] S7C_plam35_B_s202_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[RUN_ALL COMPLETE] verified=12/12 wall=1.65s -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+[ANALYZE_ONLY DONE] verified=4/12 unverified=8 -> <임시>/wad_followup_offline_analysis.json
+[REUSE-VERIFIED] S7C_plam20_B_s303_p95
+[REUSE-VERIFIED] S7C_plam25_B_s303_p95
+[REUSE-VERIFIED] S7C_plam30_B_s303_p95
+[REUSE-VERIFIED] S7C_plam35_B_s303_p95
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[RUN_ALL FAILED_ABORTED] verified=4/12 err=Unverified external nw_cache for s202 (invalid_nw_cache_json:s202:s202 settled nonwoven cache bot_grip_ids mismatch vs canonical lowest-24 atoms (R6-01): got [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 36]); refusing unmanifested/mismatched seed cache. -> <임시>/wad_followup_subset_track_7c_bridge_summary.json
+.
+----------------------------------------------------------------------
+Ran 30 tests in 216.066s
+
+OK
+
+real	3m36.401s
+user	3m26.226s
+sys	0m10.589s

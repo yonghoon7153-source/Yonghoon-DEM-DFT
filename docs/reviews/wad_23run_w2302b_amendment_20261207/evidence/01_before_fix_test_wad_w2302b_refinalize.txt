@@ -1,0 +1,180 @@
+[TEST-STANDIN] carbon_peel_stage6_bonus_run missing -> using wad_followup_test_standins.py (test only)
+[TEST-STANDIN] carbon_peel_stage7_physics_run missing -> using wad_followup_test_standins.py (test only)
+test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control (scripts.test_wad_w2302b_refinalize.TestRefinalizePreserved.test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control) ... [NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[ERROR] S6C_fcr4x_all_mold20_s202: S6C_fcr4x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s202: S6C_fcr2x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[ERROR] S6C_fcr1x_mold20_s202: S6C_fcr1x_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr4x_all_mold20_s303: S6C_fcr4x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s303: S6C_fcr2x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s101_p95: S7C_plam35_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s303: S6C_fcr1x_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s202_p95: S7C_plam35_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s303_p95: S7C_plam35_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s202_p95: S7C_plam30_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s303_p95: S7C_plam30_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s101_p95: S7C_plam25_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s303_p95: S7C_plam25_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s101_p95: S7C_plam20_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s202_p95: S7C_plam20_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s303_p95: S7C_plam20_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s202: S6C_fcr1x_pouch1_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s303: S6C_fcr1x_pouch1_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[RUN_ALL FAILED_INCOMPLETE] verified=3/23 wall=6.73s -> <임시>/wad_followup_summary.json
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[ERROR] S6C_fcr4x_all_mold20_s202: S6C_fcr4x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s202: S6C_fcr2x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[ERROR] S6C_fcr1x_mold20_s202: S6C_fcr1x_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s101_p95: S7C_plam35_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr4x_all_mold20_s303: S6C_fcr4x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s303: S6C_fcr2x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s303: S6C_fcr1x_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s202_p95: S7C_plam35_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s303_p95: S7C_plam35_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s202_p95: S7C_plam30_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s101_p95: S7C_plam25_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s303_p95: S7C_plam30_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s303_p95: S7C_plam25_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s202_p95: S7C_plam20_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s101_p95: S7C_plam20_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s303_p95: S7C_plam20_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s202: S6C_fcr1x_pouch1_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s303: S6C_fcr1x_pouch1_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[RUN_ALL FAILED_INCOMPLETE] verified=3/23 wall=6.77s -> <임시>/wad_followup_summary.json
+FAIL
+test_e_refinalize_guards_fail_closed_without_touching_source (scripts.test_wad_w2302b_refinalize.TestRefinalizePreserved.test_e_refinalize_guards_fail_closed_without_touching_source) ... [NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[ERROR] S6C_fcr4x_all_mold20_s202: S6C_fcr4x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s202: S6C_fcr2x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[ERROR] S6C_fcr1x_mold20_s202: S6C_fcr1x_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr4x_all_mold20_s303: S6C_fcr4x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s101_p95: S7C_plam35_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s303: S6C_fcr2x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s303: S6C_fcr1x_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s202_p95: S7C_plam35_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s303_p95: S7C_plam35_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s202_p95: S7C_plam30_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s303_p95: S7C_plam30_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s303_p95: S7C_plam25_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s101_p95: S7C_plam25_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s101_p95: S7C_plam20_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s303_p95: S7C_plam20_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s202_p95: S7C_plam20_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s202: S6C_fcr1x_pouch1_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s303: S6C_fcr1x_pouch1_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[RUN_ALL FAILED_INCOMPLETE] verified=3/23 wall=6.37s -> <임시>/wad_followup_summary.json
+usage: python3 -m unittest [-h] [--mode {check-only,run-all,analyze-only}]
+                           [--out-dir OUT_DIR] [--lmp-bin LMP_BIN]
+                           [--nw-cache-dir NW_CACHE_DIR] [--workers WORKERS]
+                           [--limit-s LIMIT_S]
+                           [--tracks {TRACK_7C_BRIDGE,TRACK_6C_MULTISEED,TRACK_8B1_EXT} [{TRACK_7C_BRIDGE,TRACK_6C_MULTISEED,TRACK_8B1_EXT} ...]]
+                           [--qualify-lmp] [--skip-lmp-qualify]
+                           [--mock-lmp-sha256 MOCK_LMP_SHA256]
+                           [--expected-lammps-bin-sha256 EXPECTED_LAMMPS_BIN_SHA256]
+                           [--confirm-design-go]
+                           [--prior-archive PRIOR_ARCHIVE]
+python3 -m unittest: error: argument --mode: invalid choice: 'refinalize-preserved' (choose from 'check-only', 'run-all', 'analyze-only')
+ERROR
+test_a_real_shape_boundary_dup_old_rejects_new_accepts_first_kept (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_a_real_shape_boundary_dup_old_rejects_new_accepts_first_kept) ... FAIL
+test_b_self_recomp_path_with_run_written_csv (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_b_self_recomp_path_with_run_written_csv) ... FAIL
+test_c_counterexamples_tolerance_edges_three_lines_nonboundary_order_zero_max (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_c_counterexamples_tolerance_edges_three_lines_nonboundary_order_zero_max) ... FAIL
+
+======================================================================
+ERROR: test_e_refinalize_guards_fail_closed_without_touching_source (scripts.test_wad_w2302b_refinalize.TestRefinalizePreserved.test_e_refinalize_guards_fail_closed_without_touching_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/argparse.py", line 1919, in parse_known_args
+    namespace, args = self._parse_known_args(args, namespace)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/argparse.py", line 2140, in _parse_known_args
+    start_index = consume_optional(start_index)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/argparse.py", line 2080, in consume_optional
+    take_action(action, args, option_string)
+  File "/usr/lib/python3.11/argparse.py", line 1979, in take_action
+    argument_values = self._get_values(action, argument_strings)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/argparse.py", line 2519, in _get_values
+    self._check_value(action, value)
+  File "/usr/lib/python3.11/argparse.py", line 2575, in _check_value
+    raise ArgumentError(action, msg % args)
+argparse.ArgumentError: argument --mode: invalid choice: 'refinalize-preserved' (choose from 'check-only', 'run-all', 'analyze-only')
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 549, in test_e_refinalize_guards_fail_closed_without_touching_source
+    self.assertEqual(_ref(orig), 1)  # same folder
+                     ^^^^^^^^^^
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 544, in _ref
+    return pack.main(
+           ^^^^^^^^^^
+  File "<리포>/scripts/carbon_peel_followup_23run_pack.py", line 4552, in main
+    args = ap.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/argparse.py", line 1886, in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/argparse.py", line 1921, in parse_known_args
+    self.error(str(err))
+  File "/usr/lib/python3.11/argparse.py", line 2652, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "/usr/lib/python3.11/argparse.py", line 2639, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+FAIL: test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control (scripts.test_wad_w2302b_refinalize.TestRefinalizePreserved.test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 451, in test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control
+    self.assertEqual(rc_c, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_a_real_shape_boundary_dup_old_rejects_new_accepts_first_kept (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_a_real_shape_boundary_dup_old_rejects_new_accepts_first_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 205, in test_a_real_shape_boundary_dup_old_rejects_new_accepts_first_kept
+    self.assertTrue(ok, rsn)
+AssertionError: False is not true : conflicting_duplicate_step:20000:disp_band_um:line_104
+
+======================================================================
+FAIL: test_b_self_recomp_path_with_run_written_csv (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_b_self_recomp_path_with_run_written_csv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 287, in test_b_self_recomp_path_with_run_written_csv
+    self.assertTrue(ok, rsn)
+AssertionError: False is not true : conflicting_duplicate_step:20000:disp_band_um:line_104
+
+======================================================================
+FAIL: test_c_counterexamples_tolerance_edges_three_lines_nonboundary_order_zero_max (scripts.test_wad_w2302b_refinalize.TestW2302bRule.test_c_counterexamples_tolerance_edges_three_lines_nonboundary_order_zero_max)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 338, in test_c_counterexamples_tolerance_edges_three_lines_nonboundary_order_zero_max
+    self.assertIn("W23-02b_kinematic_rel_diff=", rsn)
+AssertionError: 'W23-02b_kinematic_rel_diff=' not found in 'conflicting_duplicate_step:20000:disp_grip_um:line_103'
+
+----------------------------------------------------------------------
+Ran 5 tests in 22.707s
+
+FAILED (failures=4, errors=1)
