@@ -5,7 +5,7 @@
      첨부로 본 그림 10 장: fig_1 · fig_2 · fig_3 · fig_4 · fig_5 · fig_6 · fig_7 · fig_8 · fig_9 · fig_10.
        정량 그림 (Fig. 3 · 4 · 6 · 7 · 8 · 9 · 10) 은 패널마다 가장 가까운 두 축 눈금 사이를 화소로 보간해 판독했다 (scratchpad 계산 · 저장 안 함).
      안 본 그림: tab_2.png (표이므로 값은 PDF 글 층 p.19 와 쪽 그림으로 읽었다).
-       SI (Supplementary Information — SI 그림 1–3 · Section A.3 · 3D 다물리 절 "Microstructure, interfacial resistance, and rate capability of 3D electrodes") 는 받지 못했다.
+       SI (Supplementary Information — SI 그림 1–3 · Section A.3 · 3D 다물리 절 "Microstructure, interfacial resistance, and rate capability of 3D electrodes") 는 받지 못했다. ⚠ 12-06 밤 1저자 확인: ChemRxiv v1 페이지에 부속 (Supplementary) 파일이 없다 — 본문 PDF 26 쪽에도 SI 쪽이 없다 (크롭 = 4–21 쪽 본문 그림뿐) ⇒ SI 는 아직 공개되지 않았다. 이 카드의 [미확인 · SI] 표지는 그대로 두고, v2 또는 정식 출판 때 다시 확인한다.
        그 값은 모두 [미확인] 이다.
      쪽 표기: 이 digest 의 p.N 은 PDF 쪽이다. PDF p.1 = ChemRxiv 표지 (인쇄 번호 없음) · PDF p.2 = 원고 첫 쪽 (인쇄 번호 없음) · PDF p.3–26 = 인쇄 쪽 2–25 (인쇄 = PDF − 1).
        크롭 목록의 'p4' · 'p13' 같은 표기도 PDF 쪽이다.
