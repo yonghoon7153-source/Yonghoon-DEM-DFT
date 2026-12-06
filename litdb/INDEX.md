@@ -389,7 +389,7 @@ Status 범례: ✅ digest 완료 · ⬜ PDF만(미digest) · 📄 Excel만
 | 8.0 | Quantum-mechanical exploration of LPSCl polymorphs (pseudo-cubic vs mo | 10.1039/D2CP02814D | Li6PS5 | DFT (QHA) 기계 같은 Li₆PS₅Cl도 결정 모양이 두 종류(다형) — monoclinic vs pseudo-cubic. 계산 결과 monoclinic이 | 📄 |
 | 9.0 | Mechanical and Electronic Properties of Bulk and Surface Li₆PS₅Cl Argy | 10.1021/acs.chemmater.4c02577 | Li6PS5 | DFT 기계·구조 Li가 어느 자리에 있느냐 (24g vs 48h 자리) 에 따라 B₀가 13.7 → 29.6 GPa로 ~50%나 출렁임.  안정한 구 | 📄 |
 | 10.0 | Sulfide Solid Electrolyte with Favorable Mechanical Property for All-S | 10.1038/srep02261 | sulfid | 실험 기계 황화물 전해질(Li₂S–P₂S₅ 유리)의 영률이 약 20 GPa 산화물과 고분자의 중간. 상온에서 누르기만 해도 잘 뭉쳐짐 (cold-pr | 📄 |
-| 11.0 | Effects of Grain Boundaries and Surfaces on Electronic and Mechanical  | 10.1002/aenm.202304230 | sulfid | DFT 기계 입계와 표면이 전해질의 기·전자 물성에 미치는 영향을 계산. Li₆PS₅Cl은 비교한 전해질 중 입계가 가장 잘 깨짐(파괴인성 최소) = | 📄 |
+| 11.0 | Effects of Grain Boundaries and Surfaces on Electronic and Mechanical  | 10.1002/aenm.202304230 | sulfid | DFT 기계 입계와 표면이 전해질의 기·전자 물성에 미치는 영향을 계산. Li₆PS₅Cl은 비교한 전해질 중 입계가 가장 잘 깨짐(파괴인성 최소) = | ✅ |
 | 12.0 | When Electrolytes Are Semiconductors: A Feature, Not a Bug for Solid-S | 10.3390/batteries12020060 | sulfid | DFT (GGA-PBE / HSE06) + 실험(SKPM, PEIS, CV) 전자 세 황화물 SE 모두 wide-band-gap 반도체(direct: LPSCl 2.45/3.30 eV, LPSBr 2.32/3.34 eV; | 📄 |
 ---
 
