@@ -1,0 +1,1043 @@
+{
+ "slug": "wang2026_sodium_gradient_electrode_dem_biobjective_optimization",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+  "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 5,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Construction and validation of the HEM. (a) Classification of SIB electrode models from macroscopic to microscopic scales. (b) Components of the heterogeneous model. (c) Establishment workflow of the HEM. (d) Particle packing process based on",
+   "rotated_deg": 0,
+   "bbox": [
+    73.5,
+    334.4,
+    487.2,
+    716.4
+   ],
+   "w": 1724,
+   "h": 1592,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.69,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 12,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Distributions of cNa+ in electrode pores and SON for electrodes. Spatial distributions of (a, b) cNa+ and (c, d) SON along the thickness direction for T40-D6-PL and T70-D6-PL; black arrows indicate the migration direction of Na+, pointing from the SEP to the CC. (e, f) Quantitative profiles of cNa+ and SON. (g, h) Bubble plot of particle-level SON distribution. (i, j) Evolution of SON and (k, l) SON gradient within a single particle for T40-D6-PL, T40-D3-PL, T70-D6-PL, and T70-D3-PL at DOD = 50% and 100%. The contour plots are constructed at DOD = 75%, and the local sodiation gradient is defined as ΔSON = SONmax − SONmin, which reflects the degree of sodiation heterogeneity inside particles. Each bubble represents one active particle; the bubble colour encodes internal ΔSON. Fig. 2 presents the spatial distributions of cNa+ in electrode pores and SON of active particles. In all e",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    38.4,
+    547.7,
+    582.0
+   ],
+   "w": 2085,
+   "h": 2266,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.781,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 13,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Spatiotemporal evolution of the electrochemical reaction process in electrodes. Volume fraction of Jct at the SEP and CC for (a) T70-D10-PL, (b) T70-D3-PL, and (c) T70-D1.5-PL. The SEP is defined as 0–20 μm from the separator, and the CC is defined as 0–20 μm from the current collector. At the first discharge plateau, the reaction front of the 1.5 μm small particle",
+   "rotated_deg": 0,
+   "bbox": [
+    73.5,
+    512.0,
+    487.2,
+    678.2
+   ],
+   "w": 1724,
+   "h": 693,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.813,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 15,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Analysis of electrode heat generation at 3 C. Spatial distributions of (a, b) Qact and (e, f) Qohm for T40-D6-PL and T70-D6-PL. Quantitative profiles of (c, d) Qact and (g, h) Qohm along the thickness direction for T40-D6-PL and T70-D6-PL. (i, j) Average Qohm and Qact for different electrodes. Quantitative profiles of average (k, l) Qohm and (m, n) Qact at different DODs. Electrode thickness and porosity primarily determine Qohm by regulating EPD limitations (Fig. 4e, f, Fig. S12e–h). Across all configurations, low-porosity electrodes consistently exhibit higher average Qohm than their high-porosity counterparts. Increasing porosity from 0.46 to 0.56 reduces the average Qohm from 0.063 to 0.044 W cm−3, a reduction of 30.2%. Raising the electrode thickness from 40 to 70 μm drives the average Qohm up from 0.019 to 0.057 W cm−3, an increase of 66.7%. At this point, Qohm rapidly surp",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    38.4,
+    547.7,
+    496.5
+   ],
+   "w": 2085,
+   "h": 1909,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.791,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 17,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Simulation and experimental validation of gradient electrodes. (a–f) SEM images of T70-D1.5-PH, T60-D1.5-GradP, and T52-D1.5-PL. Simulation and experimental discharge curves at (g) 3 C and (h) 5 C. (i) Comparison of specific capacity for the three electrodes. (j) Discharge curves at −20 °C at 0.3 C. (k) Scatter plot of specific capacity retention and Coulombic efficiency over 200 cycles. Fig. 5 presents the simulation and experimental validation of the gradient electrodes. Fig. 5(a–f) and Fig. S13 show SEM images of the gradient electrode and control samples, illustrating morphological details including thickness and particle size. These two independent technical replicates, obtained from different regions of the same sample, serve to demonstrate the consistency of the morphological observations across repeated measurements. The gradient electrode (T60-D1.5-GradP, total thickness",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    38.4,
+    547.7,
+    462.3
+   ],
+   "w": 2085,
+   "h": 1767,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.691,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 18,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Electrochemical and heat generation analysis of T90-D3-PL, T90-D6-PL, the porosity-gradient control (T90-D3-GradP), and the dual-gradient electrode (T90- GradD-GradP) at 3 C discharge (90 μm, 20 mg cm−2). (a) Spatial SON distribution. Through-thickness profiles of (b) average SON and (d) liquid-phase cNa+. (c) Qohm evolution across DOD. (e) Specific capacities at 3 C. To evaluate gradient architectures under stringent mass-transport constraints, a 90 μm thick cathode (20 mg cm−2) is analyzed at 3 C discharge across four matched configurations (Fig. 6, Table S7): uniform large-particle (6 μm, porosity 0.46; T90-D6- PL), uniform small-particle (3 μm, porosity 0.46; T90-D3-PL), a uniformly small- particle porosity-gradient control (3 μm, SEP-side porosity 0.56 / CC-side porosity 0.46; T90-D3-GradP), and a dual-gradient electrode (6 μm, porosity 0.56 at the SEP side / 3 μm, porosity ",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    318.8,
+    487.2,
+    589.8
+   ],
+   "w": 1680,
+   "h": 1130,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.695
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 20,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Bi-objective design results of gradient electrodes based on machine learning. (a) Workflow of bi-objective optimization design. (b) Schematic diagram of the gradient electrode. (c) Normalized spatial distribution of structural parameters and target values across 110 independent samples (n = 110). The box plot shows the median (center line), the 25th and 75th percentiles (box boundaries), and whiskers extending to the minimum and maximum values; individual data points are overlaid as circles. (d) Pearson correlation coefficients between structural parameters and target values. (e) Pareto front for the bi-objective optimization. (f) Sensitivity of the optimization parameters; (g) Comparison between predicted values and simulated values; (h, i) Accuracy evaluation of the structure performance model. Fig. 7 presents the bi-objective design results of the gradient electrodes based on ",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    38.4,
+    547.7,
+    451.5
+   ],
+   "w": 2085,
+   "h": 1722,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.735
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 16,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. (a) The uniform electrode and (b) the gradient electrode compaction process",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.4,
+    385.1,
+    371.7
+   ],
+   "w": 1255,
+   "h": 1273,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.611
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 16,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 Discharge curve comparison between experiment and simulation for (f) T52-D1.5-PH",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    414.0,
+    281.4,
+    586.6
+   ],
+   "w": 823,
+   "h": 720,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.824,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 17,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Comparison of results obtained using the 3D heterogeneous model and the P2D model. (a) Potential, (b) SON, (c) SON on electrode thickness.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.6,
+    396.5,
+    353.4
+   ],
+   "w": 1302,
+   "h": 1179,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.828
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 17,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Comparison of experimental measurements and finite element model predictions for NaxNi1/3Mn2/3O2 cathode at 0.1 C. Experimental data (open symbols) were obtained from GITT measurements at 25 °C (C/100 current pulse, 1 h duration, followed by 5 h relaxation), adapted from Daubner S. et al. [1].",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    424.6,
+    339.8,
+    623.3
+   ],
+   "w": 1066,
+   "h": 829,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.94,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 18,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. The spatial distribution of internal SON and cNa+ at three particle sizes (6 μm, 3 μm, 1.2 μm) under 0.1 C magnification, with DOD = 25% (a–d) and 75% (e–h).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.6,
+    492.9,
+    558.9
+   ],
+   "w": 1704,
+   "h": 2044,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.412
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 19,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. shows the internal SON and cNa distribution at 1 C rate for three particle sizes (6 μm, 3 μm, 1.2 μm) under DOD = 25% (a–d) and 75% (e–h). At 1 C, kinetic control begins to differentiate: for large particle electrodes, while EPD limitation is not yet apparent, SPD limitation is initially observed, leading to concentration gradients within particles.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.5,
+    492.9,
+    540.8
+   ],
+   "w": 1704,
+   "h": 1961,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.4
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 20,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. The spatial distribution of equilibrium potential Eeq, activation potential η, solid-phase potential φs, and liquid-phase potential φl across two voltage plateau regions for three particle sizes.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.8,
+    496.5,
+    480.9
+   ],
+   "w": 1719,
+   "h": 1722,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.46
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 21,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. The spatial distribution of SON and cNa+ for electrodes D3 (a–d) and D1.2 (e– h) with different structural parameters at 3 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.8,
+    514.5,
+    414.4
+   ],
+   "w": 1794,
+   "h": 1428,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.553
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 21,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. The internal SON distribution at three particle sizes (6 μm (a), 3 μm (b), 1.2",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    486.4,
+    339.8,
+    733.6
+   ],
+   "w": 1066,
+   "h": 1031,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.426
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 22,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10. Local charge transfer current density at (a) TOP and (d) BOT of T70-D6-L, along with the average volume proportion of SON.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    115.5,
+    280.2,
+    339.4
+   ],
+   "w": 818,
+   "h": 934,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.828,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 22,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. Local charge transfer current density at (a) TOP and (d) BOT of T70-D6-L,",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    402.7,
+    393.6,
+    754.0
+   ],
+   "w": 1291,
+   "h": 1464,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.819
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 23,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12. The spatial distribution of ohmic heat of T40-D1.5-L (a) T70-D1.5-L (b) T40-D3-L (c) T70-D3-L (d). The spatial distribution of electrode activation heat of T40-D1.5-L (e) T70-D1.5-L (f) T40-D3-L (g) T70-D3-L (h).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    113.7,
+    424.8,
+    402.9
+   ],
+   "w": 1420,
+   "h": 1206,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.465
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 23,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13. SEM images of T70-D1.5-PH, T60-D1.5-GradP, and T52-D1.5-PL.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    493.2,
+    511.2,
+    726.4
+   ],
+   "w": 1781,
+   "h": 973,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.136
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 24,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14. Simulation results for the T52-D1.5-PL, T70-D1.5-PH, and T60-D1.5-GradP electrodes",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.4,
+    359.6,
+    262.5
+   ],
+   "w": 1149,
+   "h": 814,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.666
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 24,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15. SON simulation results for the T52-D1.5-PL, T70-D1.5-PH, and T60-D1.5-GradP electrodes",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    337.6,
+    261.6,
+    482.2
+   ],
+   "w": 741,
+   "h": 604,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.536,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 24,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16. Galvanostatic discharge curves at 25 and –20 °C, the curves show capacity fade with cooling, with the gradient electrode retaining the highest reversible capacity at –20 °C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    550.5,
+    514.3,
+    683.8
+   ],
+   "w": 1793,
+   "h": 557,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 25,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17. Cross-sectional SEM micrograph of the gradient electrode after 200 cycles (3 C charge / discharge, 25 °C). The image shows the intact interlayer boundary between the separator side and current collector side layers, with no observable delamination, interlayer gap or transverse crack.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.8,
+    514.3,
+    245.0
+   ],
+   "w": 1793,
+   "h": 739,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.271
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 25,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18. Precision boxplots of six machine learning models, including Gaussian Process Regression (GPR), Radial Basis Function neural network (RBF), Support Vector Machine (SVM), Random Forest (RF), Gradient Boosting Decision Tree (GBDT), and Ensemble Learning (EL).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    346.3,
+    325.6,
+    530.8
+   ],
+   "w": 1007,
+   "h": 769,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.795
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 26,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19. Bi-objective optimization results of gradient electrodes. (a) Central cross-sectional distributions of SON, cNa+ and ohmic heat for point 5 on the Pareto front; (b) along-thickness profiles of average cNa+ and (c) average ohmic heat for point 5 and point 1 on the Pareto front at different DODs.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.1,
+    513.6,
+    262.5
+   ],
+   "w": 1790,
+   "h": 811,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.483
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 26,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20. Central cross-sectional distribution of SON and cNa+. Computational results of the electrode heterogeneous electrochemical model determined by points 2, 3, and 4 on the Pareto frontier. The results are based on DOD=100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    376.0,
+    419.1,
+    640.2
+   ],
+   "w": 1397,
+   "h": 1102,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.418
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 27,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21. Central cross-sectional distribution of ohmic heat. Computational results of the electrode heterogeneous electrochemical model determined by points 2, 3, and 4 on the Pareto frontier. The results are based on DOD=100%.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.5,
+    419.1,
+    324.1
+   ],
+   "w": 1397,
+   "h": 1066,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.462
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 27,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22. Chemo-mechanical model geometry and von Mises stress field. (a) Schematic of the DEM-reconstructed bilayer electrode model, distinguishing the active-material (AM) particles, the conductive-binder domain (CBD), and the electrolyte-filled pore network. (b) Von Mises stress distribution over the active particles and the conductive-binder domain at full depth of discharge (unit: GPa).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    410.5,
+    492.9,
+    605.8
+   ],
+   "w": 1704,
+   "h": 815,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.651
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 28,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23. Interfacial damage index and damage suppression across the six electrode configurations. (a, c) Average damage-index fraction of the cohesive interfaces at full depth of discharge, all at the same areal loading. (a) Comparison at matched porosity but different particle sizes: large-particle monolayer T60-D2-PL, the gradient bilayer, and small-particle monolayer T60-D1.5-PL. (c) Comparison at matched particle size but different porosities: low-porosity T52-D1.5-PH, the gradient bilayer, and high-porosity T70-D1.5-PH. (d, e) Damage suppression rate of each monolayer electrode relative to the gradient bilayer, defined as (monolayer damage index – gradient damage index) / monolayer damage index. (d) Suppression relative to the large-particle monolayer T60-D2-PL; (e) suppression relative to the small-particle monolayer T60-D1.5-PL / porosity-matched monolayer. (f, j) Spatial distrib",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    67.3,
+    492.9,
+    496.5
+   ],
+   "w": 1704,
+   "h": 1789,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.722
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 29,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24. Normal stress (a–c) and shear stress (d–f) distributions of the electrodes at full discharge (unit: GPa). From left to right: large-particle monolayer electrode (T60-D2-PL), gradient bilayer electrode (Gradient D2/D1.5), and small-particle monolayer electrode (T60-D1.5-PL).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    94.7,
+    453.1,
+    410.3
+   ],
+   "w": 1539,
+   "h": 1316,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.773
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 30,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25. Normal stress (a–c) and shear stress (d–f) distributions of the electrodes at full discharge (unit: GPa). From left to right: large-particle monolayer electrode (T52-D1.5-PL), gradient bilayer electrode(Gradient PL/PH), and small-particle monolayer electrode (T70-D1.5-PH).",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    72.0,
+    453.1,
+    382.7
+   ],
+   "w": 1539,
+   "h": 1295,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.726
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 9,
+   "file": "tab_1.png",
+   "caption": "Table 1. Input parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    73.5,
+    238.3,
+    476.5,
+    675.8
+   ],
+   "w": 1680,
+   "h": 1824,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.931
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 22,
+   "file": "tab_2.png",
+   "caption": "Table 2. Comparison of modeling frameworks, governing mechanisms, and structural design principles between representative LIB gradient studies, prior SIB models, and this work.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    296.7,
+    513.3,
+    764.1
+   ],
+   "w": 1785,
+   "h": 1948,
+   "dpi": 300,
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.905
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 31,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Nomenclature Variables Descriptions Ac Cross-sectional area of electrode, m2 αa Anode charge transfer coefficient αc Cathode charge transfer coefficient C-rate Discharge rate of electrode, h-1 cNa+ Sodium ion concentration in the electrolyte, mol m-3 cNa+,0 Initial sodium ion concentration in the electrolyte, mol m-3 cs Solid sodium concentration in the particles, mol m-3 cs,surf Solid sodium concentration on the particle surface, mol m-3 cs,max Maximum solid sodium concentration in the particles, mol m-3 Dl Liquid phase diffusion coefficient, m2 s-1 Dl,eff Effective diffusion coefficient, m2 s-1 Ds,AM Solid phase AM diffusion coefficient, m2 s-1 Eeq Equilibrium potential, V ηct Overpotential, V φs Solid phase potential, V φl Liquid phase potential, V f± Activity coefficient F Faraday constant, C mol-1 il electrolyte ionic flux, mol m-2 s-1 Jct Charge exchange current density, ",
+   "rotated_deg": 0,
+   "bbox": [
+    79.4,
+    72.3,
+    516.1,
+    767.0
+   ],
+   "w": 1499,
+   "h": 3005,
+   "dpi": 247,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.888,
+   "parts": [
+    {
+     "page": 31,
+     "bbox": [
+      79.4,
+      72.3,
+      516.1,
+      767.0
+     ]
+    },
+    {
+     "page": 32,
+     "bbox": [
+      79.4,
+      69.0,
+      516.1,
+      248.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: 표가 다음 쪽으로 이어지는데 도구 크롭이 첫 쪽만 담았다 — 이어지는 쪽을 붙여 다시 자름 (parts · 회색 점선 = 쪽 이음 · 긴 변 3000 px 상한이라 dpi 를 낮춤)."
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 32,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Specific capacity obtained from experiments and simulations Experiments(mAh g-1) Simulations(mAh g-1) C-rate(h-1) T27-D3-PL T52-D3-PL T70-D3-PH T27-D3-PL T52-D3-PL T70-D3-PH 0.2 120.4 121.9 118.3 116.7 116.4 115.6 0.5 120.3 119.6 116 116.5 116.3 114.3 1 119.5 118.4 110.6 116.3 116.1 113.1 3 117.4 108.7 99.7 112.5 111 100.1 5 114.4 64.9 69.7 108.6 66.2 71.7",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    270.0,
+    555.0,
+    471.3
+   ],
+   "w": 1983,
+   "h": 840,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 32,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Error percentages of specific capacity obtained from experiments and simulations Experiments(mAh g-1) C-rate(/h) T27-D3-PL T52-D3-PL T70-D3-PH 0.2 3.17% 4.73% 2.34% 0.5 3.26% 2.84% 1.49% 1 2.75% 1.98% 2.21% 3 4.36% 2.07% 0.40% 5 5.34% 1.96% 2.79%",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    490.4,
+    516.0,
+    715.3
+   ],
+   "w": 1821,
+   "h": 938,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.956
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 32,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Parameter Sources",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    735.0,
+    516.0,
+    757.7
+   ],
+   "w": 1857,
+   "h": 780,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.833,
+   "auto_fallback": "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)",
+   "parts": [
+    {
+     "page": 32,
+     "bbox": [
+      79.3,
+      735.0,
+      516.0,
+      757.7
+     ]
+    },
+    {
+     "page": 33,
+     "bbox": [
+      73.7,
+      69.0,
+      519.3,
+      231.5
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: SI 표 캡션은 표 위인데 도구 크롭이 이웃 표와 섞였다 — 캡션 경계로 다시 자름. 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 33,
+   "file": "tab_S5.png",
+   "caption": "Table S5. Input parameters for NaxNi1/3Mn2/3O2 [1-3] Parameter Value Parameter Value cs,max / mol m-3 41319 t+ 0.45 cNa,0 / mol m-3 4050 SONmin 0.1 σs,AM / S m-1 1.0×10-3 SONmax 0.67 σs,CBD / S m-1 50 k / m2.5 mol-0.5 s-1 2.51×10-11 σl / S m-1 0.8 Tinit / K 298 Dl / m2 s-1 1.5×10-9 R / J mol-1 K-1 8.314 Ds,AM / m2 s-1 8×10-18 F / C mol-1 96485 α 0.5",
+   "rotated_deg": 0,
+   "bbox": [
+    73.7,
+    254.0,
+    519.3,
+    456.0
+   ],
+   "w": 1857,
+   "h": 842,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.909,
+   "parts": [
+    {
+     "page": 33,
+     "bbox": [
+      73.7,
+      254.0,
+      519.3,
+      456.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: SI 표 캡션은 표 위인데 도구 크롭이 이웃 표와 섞였다 — 캡션 경계로 다시 자름. 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 33,
+   "file": "tab_S6.png",
+   "caption": "Table S6. Dimensionless Analysis Parameter C-rate (h-1) ηct (V) k (m s-1) Da 0.1 0.005 6.6e-12 0.066 0.5 0.015 9.6e-12 0.096 1 0.04 2.6e-11 0.26 3 0.09 1.4e-10 1.4 5 0.25 9.1e-8 910",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    478.0,
+    521.2,
+    621.0
+   ],
+   "w": 1842,
+   "h": 597,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.907,
+   "parts": [
+    {
+     "page": 33,
+     "bbox": [
+      79.3,
+      478.0,
+      521.2,
+      621.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: SI 표 캡션은 표 위인데 도구 크롭이 이웃 표와 섞였다 — 캡션 경계로 다시 자름. 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 33,
+   "file": "tab_S7.png",
+   "caption": "Table S7. The performance metrics of the four decoupled configurations Top Layer Bottom Layer (L2 3 C Discharge End-Discharge",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    641.0,
+    521.2,
+    763.7
+   ],
+   "w": 1842,
+   "h": 1045,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.87,
+   "parts": [
+    {
+     "page": 33,
+     "bbox": [
+      79.3,
+      641.0,
+      521.2,
+      763.7
+     ]
+    },
+    {
+     "page": 34,
+     "bbox": [
+      79.3,
+      70.0,
+      521.2,
+      196.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: SI 표 캡션은 표 위인데 도구 크롭이 이웃 표와 섞였다 — 캡션 경계로 다시 자름. 여러 쪽이면 parts 를 위에서 아래로 이어 붙임 (회색 점선 = 쪽 이음)."
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 34,
+   "file": "tab_S8.png",
+   "caption": "Table S8. Parameter values and response values of sample points SEP-side layer thick (μm) SEP-side layer particle diameter (μm) SEP-sid e layer porosity CC-side layer particle diameter (μm) CC-side layer porosity",
+   "rotated_deg": 0,
+   "bbox": [
+    79.4,
+    222.4,
+    516.0,
+    766.5
+   ],
+   "w": 450,
+   "h": 2991,
+   "dpi": 74,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.812,
+   "parts": [
+    {
+     "page": 34,
+     "bbox": [
+      79.4,
+      222.4,
+      516.0,
+      766.5
+     ]
+    },
+    {
+     "page": 35,
+     "bbox": [
+      79.4,
+      70.0,
+      516.0,
+      766.5
+     ]
+    },
+    {
+     "page": 36,
+     "bbox": [
+      79.4,
+      70.0,
+      516.0,
+      766.5
+     ]
+    },
+    {
+     "page": 37,
+     "bbox": [
+      79.4,
+      70.0,
+      516.0,
+      766.5
+     ]
+    },
+    {
+     "page": 38,
+     "bbox": [
+      79.4,
+      70.0,
+      516.0,
+      318.0
+     ]
+    }
+   ],
+   "recrop": "2026-12-06 메인 세션: 표가 다음 쪽으로 이어지는데 도구 크롭이 첫 쪽만 담았다 — 이어지는 쪽을 붙여 다시 자름 (parts · 회색 점선 = 쪽 이음 · 긴 변 3000 px 상한이라 dpi 를 낮춤)."
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 38,
+   "file": "tab_S9.png",
+   "caption": "Table S9. Predicted values of the Pareto frontier Point number Specific capacity (mAh g-1) Heat rate (W cm-3) FEM NSGA-II FEM NSGA-II 1 101.9671 100.3528 0.0157 0.0169 2 105.1906 104.2500 0.0185 0.0243 3 107.7281 108.6986 0.0272 0.0321 4 110.1640 109.6117 0.0314 0.0390 5 110.9725 112.3017 0.0414 0.0483",
+   "rotated_deg": 0,
+   "bbox": [
+    79.3,
+    342.7,
+    516.0,
+    545.1
+   ],
+   "w": 1820,
+   "h": 845,
+   "dpi": 300,
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "blank": 0.943
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 5,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-12-06 메인 세션: 다시 자름 = SI 표 S4–S7 (캡션 경계 · 이웃 표와 섞였던 것) · S1 · S8 (다음 쪽 이어 붙임) · 그 밖 크롭은 도구 그대로"
+}
