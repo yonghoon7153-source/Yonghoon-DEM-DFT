@@ -2,7 +2,7 @@
 
 > **이 파일은 `tools/litdb/build_index.py` 가 생성한다 — 손으로 고치지 말 것.**
 > 논평·우선순위가 붙는 SE 축 인덱스는 `INDEX.md` (사람이 큐레이션).
-> digest 438편 · 생성 2026-12-01
+> digest 443편 · 생성 2026-12-06
 
 왜 따로 두나 — `INDEX.md` 는 argyrodite 전해질 축이라 접촉역학·MPM·건식전극
 digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱스에도 없었다**
@@ -73,7 +73,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `stomakhin2013_mpm_snow_elastoplastic` | 눈(snow) 시뮬레이션을 위한 Material Point Method — Stomakhin (ACM TOG 2013, SIGGRAPH) | MPM | 2026-06-26 | 🖼 12 |
 | `sulsky1994_mpm_particle_method_history_dependent_materials` | MPM 의 원전 — 이력 의존 (소성) 재료의 상태 (소성 변형률 · 경화 변수) 를 물질점에 싣고 운동량은 매 걸음 다시 까는 격자에서 푸는 PIC/FLIP 확장: 혼합 약형 (3.2) · 물질점 = Dirac 점 질량 (3.4) · 사상 행렬 S_Pi = N_i(X_P) (3.7) · 일관 → 행 합 대각 질량 · F | particle (material point) method formulation + 2D numerical  | 2026-11-12 | 🖼 68 |
 
-## 접촉역학 · 소성 (DEM 이론) (105편)
+## 접촉역학 · 소성 (DEM 이론) (106편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -144,6 +144,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `molerus1975_theory_of_yield_cohesive_powders` | Theory of Yield of Cohesive Powders — 응집 분말의 항복 이론: 무작위 단분산 구 충전의 외부응력 ↔ 평균 접촉력 (식 4 · 부록 A — Arzt 1982 식 (20) 의 원전) · 소성 평탄화 (p_f ≈ 3σ_f) 로 "얼린" 반데르발스 응집력 H = κN · 유효 항복궤적 tan φ_e | theory (analytic powder micromechanics: mean-field contact-f | 2026-10-03 | 🖼 12 |
 | `morenoatanasio2007_contact_stiffness_surface_energy_fluidization_cohesive_dem` | 점착 분말 CFD-DEM 에서 접촉 강성 선택이 점착 거동을 바꾸는가 — 선형 스프링 κ 50 ↔ 50,000 N/m × 표면 에너지 γ 0.37 ↔ 3.7 mJ/m² (d 98 µm · 45,000 입자 · 의사 3D 한 입자 두께): γ 0.37 은 κ 와 무관하게 0.2 s 안에 유동화 (그래도 정상 상태 배위수 0 | CFD-DEM (CCDM = combined continuum and discrete model, Xu &  | 2026-11-12 | 🖼 63 |
 | `morrissey2013_eepa_elastoplastic_adhesion_dem_iron_ore_fines_thesis` | EEPA (Edinburgh Elasto-Plastic Adhesion) 접촉 모델의 학위논문 원전 — 하중 · 제하 강성비 (k₂ : k₁) 로 남기는 소성 겹침 δp 이력 + 소성 접촉 반지름 a 에 비례해 자라는 끌어당김 f_min = (3/2)πΔγa + 별도 지수 X 의 끌어당김 가지 · 선형 (n = 1) ·  | PhD thesis (DEM contact-law development — EEPA linear/non-li | 2026-11-12 | 🖼 267 |
+| `nam2026_particle_packing_theory_assb_composite_electrode` | Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory — Nam, Shim et al. (Nature Energy 2026) | exp + 연속체 (2D DEM-PBD 충전 + 기하 채움 · Porespy FD tortuosity · C | 2026-12-06 | 🖼 74 |
 | `oguchi1986_contact_electrification_inorganic_binary_compounds` | 금속 황화물 13종에도 실측 대전열이 있다 — 표면 산화 철분말과 섞은 뒤 분리해 잰 전하는 양이온 전기음성도가 클수록 음으로 이동하지만, BaS는 양, FeS는 거의 0, CuS는 음이다. 황화물 회귀선은 중간 입도 10종의 비교척도이지 LPSCl의 전하나 믹서 접촉력은 아니다 — Oguchi · Journal of t | 실험 — 이원 무기화합물 시약 분말–기준 분말 접촉 대전, Faraday cage blow-off, 조성·입 | 2026-11-29 | 🖼 12 |
 | `oh2026_bimodal_composite_cathode` | Oh 2026 (ACS Energy Letters 11, 2103-2114) — Bimodal 복합양극: 큰 다결정 + 작은 단결정 CAM → packing·porosity·tortuosity 최적화 ★★★ 우리 정확한 소재계 + 정확한 조건 + 우리 a9_50 P:S sweep의 HEADLINE 실험 검증 | experiment | 2026-07-28 | 🖼 35 |
 | `onoda1990_random_loose_packing_uniform_spheres_dilatancy_onset` | 균일 구의 무작위 느슨 충전 (RLP) 은 유효 중력이 0 으로 갈 때 충전율 0.555 ± 0.005 까지 내려간다 — 유리 구 250 ± 20 µm 를 밀도를 맞춘 액체 (di-iodomethane + toluene) 속에 가라앉혀 유효 중력 Δg 를 바꾸고 0 으로 외삽 · 같은 충전율에서 전단 팽창 (dilatan | experiment (uniform glass spheres 250 µm — packing fraction  | 2026-11-12 | 🖼 31 |
@@ -183,7 +184,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `zunker2024_mdr_contact_model_partI` | 층(2.75) 발견 — 점착 탄소성 입자의 역학적으로 유도된 접촉모델, Part I: 차원축소법(MDR) — Zunker & Kamrin (J. Mech. Phys. Solids 2024) | contact-mechanics theory (MDR) + FEM(Abaqus) 검증 | 2026-08-25 | — |
 | `zunker2025_dem_large_deformation_compaction` | 실험검증된 대변형 압밀 DEM — Zunker, Dunatunga, Thakur, Tang, Kamrin · Powder Technology 459 (2025) 120972 (Experimentally validated DEM for large deformation powder compaction: Mechanically | DEM (LAMMPS, MDR 접촉모델 다체 확장) + MPFEM(Abaqus) 검증 + 제약 tableti | 2026-11-12 | 🖼 195 |
 
-## 복합양극 미세구조 · percolation (66편)
+## 복합양극 미세구조 · percolation (69편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -194,12 +195,14 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `bielefeld2019_microstructural_modeling_composite_cathode` | 복합 양극의 3D 미세구조 모델링 — percolation 이론으로 이온·전자 전도 클러스터 분석 — Bielefeld (J. Phys. Chem. C 2019) | continuum (geometric microstructure + percolation) | 2026-06-26 | 🖼 11 |
 | `bielefeld2020_effective_ionic_conductivity_binder` | Bielefeld 2020 (ACS Appl. Mater. Interfaces 12, 12821−12833) — 유효 이온전도도 + 바인더 영향 모델링 (Janek 그룹, GeoDict — ★ Bielefeld 2019의 σ-추가 후속편) | FEM·digital-twin | 2026-07-28 | 🖼 7 |
 | `bielefeld2022_li_kinetics_morphology_voids_fem_composite_cathode` | NCM811 / Li₆PS₅Cl 복합 양극 충전의 3D FEM 전기화학 (COMSOL 5.4 · GeoDict 구 입자 재구성 · 맞춘 값 0) — SOC 의존 D̃_Li · j₀ (같은 재료 GITT · EIS 입력) 가 곡선 모양을 정하고 · 입도 분포의 드문 큰 입자가 CAM 표면적 −35 % · 1-입자 반구 공극 | FEM 3D electrochemical charge simulation (COMSOL 5.4 · Butle | 2026-11-22 | 🖼 71 |
+| `chang2026_li_percolation_interfacial_resistance_cathode_diagnostic` | Unraveling li-ion percolation and interfacial resistance in sulfide-based all-solid-state batteries: A quantitative diagnostic tool for cathode composite analysis — Chang et al. (C | exp | 2026-12-06 | 🖼 31 |
 | `chen2011_percolation_micromodel_composite_electrode` | 다분산 입경 복합전극의 유효물성 예측 — 해석적 percolation 미시모델 (CN·percolation·TPB·σ_inter/intra·hydraulic pore 닫힌식) — Chen (J. Power Sources 2011) | continuum (analytic percolation micro-model — closed-form, N | 2026-06-26 | 🖼 7 |
 | `choi2018_fibsem_3d_composite_cathode_microstructure_tpb_pore_decomposition` | 습식 시트 황화물 복합 양극 (LiNbO₃ 코팅 NCM622 67.6 : LPN821 = (Li₂S)₈(P₂S₅)₂(Ni₃S₂)₁ 29.0 : Super C65 1.4 : 바인더 2.0 wt% · 231 MPa 적층) 의 FIB-SEM 3D 재구성 정량 — 1 회 사이클 뒤 분해 시료 5263 µm³ (100 장 × 10 | experiment (습식 시트 ASSB 코인 셀 + FIB-SEM 3D 재구성 · 4 상 회색조 분할 ·  | 2026-11-12 | 🖼 32 |
 | `chouchane2019_innov_voxelization_multiphase_meshing` | INNOV — 단층 분할 영상 또는 CGMD 구 (중심 · 반지름 → 이진 영상 묶음) 를 모든 상 한꺼번에 사면체 메시로 바꿔 COMSOL 5.4 로 넘기는 MATLAB 복셀화 메싱 — NMC 전극 예 (AM + CBD + 기공 · 201 × 200 × 179 화소 · precision [4 4 3]) 1 737 665 | tool — voxelization-based multiphase tetrahedral meshing alg | 2026-11-13 | 🖼 29 |
 | `chouchane2021_innov_webapp_stochastic_generation_meshing` | INNOV 웹 앱 — 3D 전지 부품 미세구조 (microstructure) 를 가져오거나 (영상 묶음 · MATLAB 행렬 · AM / CBD 구 좌표 → 슬라이싱) 확률적으로 만들어 (구 AM · 경계 규칙 d > r × α · AM–AM 겹침 목표 · PSD · 주기 경계 · 화소 단위로 자라는 CBD (w) · A | tool / Concept article — web-app GUI (INNOV, computed on the | 2026-11-16 | 🖼 35 |
 | `cooper2017_simulated_impedance_diffusion_porous_media` | 다공 미세구조 확산 임피던스의 주파수 영역 유한차분 직접 모사 — 개방계 저주파 절편 = τ/ε · 같은 τ·ε 라도 스펙트럼은 다르다 · 다공도 구배의 순수 확산 이중 피크 (DRT 오독 경고) · TauFactor 확산 임피던스 모드의 원전 — Cooper (Electrochim. Acta 2017) | computational (frequency-domain finite-difference diffusion  | 2026-10-03 | 🖼 6 |
 | `cronk2026_lis_positive_electrode_geometry_fem` | 확률적 voxel 기하 생성(MATLAB) + TauFactor τ + FEM 팽창응력으로 설계한 Li–S 전환형 양극 (LPSCl 촉매전해질) — 11 mAh cm⁻² · 10 MPa anode-free 파우치 — Cronk (Nat. Commun. 2026) | FEM (COMSOL 6.1, 선형탄성+등방 eigenstrain) + 확률적 voxel 기하생성(MATLA | 2026-09-03 | 🖼 50 |
+| `dahari2026_calendering_microstructure_rate_data_fused_imaging` | Can Electrode Microstructure Explain Rate Performance? Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling — Dahari, Courtier et al. (Chem | exp + 영상 기반 수송 계산 (TauFactor 2) + 연속체 (DFN/P2D · PyBaMM + Py | 2026-12-06 | 🖼 12 |
 | `danner2016_thick_electrode_3d_microstructure_resolved_simulation` | 후막 NMC/흑연 셀에서 이온 길과 전자 길의 병목은 다른 곳에 생긴다 — 방전 때 NMC 집전체 쪽 전해액이 고갈되고, 큰 도전층 결손은 집전체에 가까울수록 전압을 떨어뜨리며, 급속 충전 때 흑연의 석출 가능 영역은 음의 과전압만으로 정해지지 않는다 — Danner · Journal of Power Sources · 2 | 실험 대조 + Newman 1+1D 체적평균 모델 + BEST 3D 미세구조 해상 등온 유한체적 전기화학 ( | 2026-11-29 | 🖼 11 |
 | `doerrer2021_single_crystal_nmc_lpscl_cathode_high_energy_density` | 단결정 NMC83 (LiNbO₃ 코팅 · D50 3.4 µm) + 자체 밀링 Li₆PS₅Cl (1–5 µm) + Super C65 = 70 : 27.5 : 2.5 wt% 복합 양극을 500 MPa · 상온에서 분리막 분말과 한 번에 눌러 상대밀도 ≈ 0.90 (porosity ≈ 10 %) · 입자 파쇄 없음 — 같은 공 | exp (cold-pressed composite cathode 500 MPa RT · SEM cross-s | 2026-11-10 | 🖼 29 |
 | `duquesnoy2020_calendering_ml_mesostructure_generator` | 캘린더링(압연)을 "porosity 를 입력으로 받는" 확률적 전극 생성기 + TauFactor + SISSO 로 — 실험 54셀 → 8,800 in-silico 전극 → 해석식 — Duquesnoy (J. Power Sources 2020) | hybrid (exp 54-electrode 다항회귀 → MATLAB voxel 확률생성기 → TauFact | 2026-09-03 | 🖼 12 |
@@ -248,6 +251,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `taufactor_tortuosity_factor_tomography_tool` | TauFactor — voxel 미세구조에서 정상상태 확산(Laplace)을 풀어 tortuosity FACTOR τ 를 직접 계산하는 오픈소스 MATLAB 툴 — Cooper (SoftwareX 2016) | tool (voxel Laplace-solve, post-processing) | 2026-06-26 | 🖼 8 |
 | `thorat2009_quantifying_tortuosity_porous_liion` | 다공 LIB 재료의 tortuosity 정량 — 분리막 (AC 임피던스 ↔ 분극-중단 일치 · Li 전극 계면저항 분리) + LiFePO₄ 활물질 막 τ = 1.8 ε^−0.53 (일반화 Bruggeman τ = γε^(1−α), α 1.53 · γ 1.8) — Thorat (J. Power Sources 2009) | exp (liquid-LIB tortuosity 측정 — polarization-interrupt (rest | 2026-10-03 | 🖼 12 |
 | `tjaden2018_tortuosity_review_calculation_approaches` | Tortuosity in electrochemical devices: a review of calculation approaches — τ·κ(=τ²)·N_M·Bruggeman 정의와 기하/flux/실험/상관식 계산법 분류 (우리 τ 명명 정본) — Tjaden (Int. Mater. Rev. 2018) | review (tortuosity 정의·계산법 — geometric vs flux-based · porosi | 2026-10-02 | 🖼 15 |
+| `vajja2027_image_based_tortuosity_bayesian_regression` | Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression — Vajja et al. (J. Energy Storage 2027, 187, 126092) | 영상 기반 대리 모형 (ML · Bayesian 선형 회귀) + 복셀 정상 확산 (TauFactor) · 실 | 2026-12-06 | 🖼 18 |
 | `vijay2025_hybrid_cgmd_dl_slurry_microstructure` | CGMD 슬러리 궤적의 앞 절반을 보고 평형 미세구조를 예측하는 딥러닝 surrogate(Slurry-NN)를 ARTISTIC CGMD/DEM 제조 사슬에 끼워 넣다 — NMC-111 / LFP / ASSB(NMC-622+argyrodite) 3계 — Vijay / Galvez-Aranda / Zanotto / Le-Di | CGMD(LAMMPS, LJ + granular-Hertz) + DEM 압연 + 지도학습 DL 시간-surr | 2026-09-11 | 🖼 12 |
 | `wang2027_ncm811_effective_bulk_modulus_mapper_dfs_gnn` | NCM811 양극 유효 체적탄성률 K — BIB-SEM 재구성 · 복셀 FE 라벨 1000 개 + Mapper-DFS 그래프 GIN 대리모델: 3D CNN 대비 시간 −81.92 % · 그러나 CBD-기공 분율 φ 이차식 (R² 0.905) 이 GNN (0.880) 보다 낫다 · 입자 E 140 GPa = de Vasco | FEM + ML surrogate (Abaqus voxel FE homogenization C3D8R 80³ | 2026-10-27 | 🖼 31 |
 | `yoo2026_porosity_gradient_dry_electrode` | Yoo 2026 (Energy Storage Materials 90, 105331) — Porosity-구배 건식 흑연 전극 + 변형성 Primer Layer | MPM | 2026-07-28 | 🖼 7 |
@@ -394,7 +398,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem` | 다결정 NMC811 2차입자 파괴강도 σ_F = P_f/D² — 평판 압축 207 ± 49 MPa · 원뿔-구형 팁 67 ± 21 MPa (pristine) → 3 사이클 뒤 36 ± 15 · 4.3 V 에서 11 ± 4 MPa, 큰 입자일수록 약함, 파괴 양식은 입계(intergranular) Mode I crackin | exp (in situ SEM micro-indentation of isolated secondary par | 2026-09-26 | 🖼 16 |
 | `yun2023_deciphering_degradation_halide_vs_sulfide` | 필독 / 우리-랩 / ★최애 — Deciphering the critical degradation factors of solid composite electrodes with halide electrolytes: Interfacial reaction versus ionic transport — Yun, Shin, Hoan | exp (impedance decoupling, SSRM/FS local mapping) + FEM (vol | 2026-06-26 | 🖼 5 |
 
-## Digital twin · ML 최적화 (4편)
+## Digital twin · ML 최적화 (5편)
 
 | slug | 논문 | 유형 | digest | 그림 |
 |---|---|---|---|---|
@@ -402,6 +406,7 @@ digest 가 들어갈 자리가 없다. 그래서 한때 64편이 **어느 인덱
 | `lee2023_sicspe_digitaltwin_assb` | Lee 2023 (Battery Energy 2, 20220061) — 디지털트윈 기반 SIC-SPE vs LPSCl 복합양극 구조·전기화학 분석 ★ DTBL 디지털트윈 계보의 가장 이른 논문(2023) + LPSCl 전극 구조지표 | DEM | 2026-07-28 | — |
 | `park2020_digitaltwin_assb_foundational` | Park 2020 (Adv. Energy Mater. 10, 2001563) — Digital-Twin-Driven All-Solid-State Battery: 물리·전기화학 거동 규명 ★ DTBL 디지털트윈 계보의 시조(FOUNDATIONAL ROOT, 2020) | FEM·digital-twin | 2026-07-28 | 🖼 26 |
 | `suharno2026_planetary_ballmill_dem_fea_nd2o3_nmc811_hybrid_supercapacitor` | Morphological optimization and discrete element method simulation of kinetic energy during Li₁.₁Ni₀.₈Mn₀.₁Co₀.₁O₂ particle bonding with Nd₂O₃ additives: toward hybrid supercapacito | mixed — DEM (Altair EDEM 2022.3 · 분쇄 매체 (알루미나 공) 만 · 분체 없음 · | 2026-11-26 | 🖼 88 |
+| `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes — Wang et al. (Journal of Energy Chemistry 2026 · Journal Pre-p | exp + 연속체 (DEM 중력 침강 · 압축 → 3D 입자 분해 FEM 전기화학 (COMSOL) · GPR | 2026-12-06 | 🖼 43 |
 
 ## 기타 (81편)
 
