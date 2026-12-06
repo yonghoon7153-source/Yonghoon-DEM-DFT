@@ -40,6 +40,14 @@
    "venue": "A. Dahari, N. E. Courtier, T. Lombardo, B. Winiarski, S. Daubner, E. Yerumoh, D. A. Howey, A. A. Franco, S. J. Cooper · 2026-11-30 판 원고 (게재처 [미확인])",
    "purpose": "캘린더링 → 미세구조 → 율 특성을 데이터 융합 3D 영상과 전기화학 모델로 잇는 방법을 우리 압축 침대 (DEM · MPM) · tortuosity (기하 · 수송 구분) · COMSOL 입력과 대조하려고 읽는다 — 영상 방법 (장비 · 해상도 · 융합 · 분할) · 미세구조 지표 정의와 값 (기공 · tortuosity · 비표면 · 탄소 결합제 상) · 모델 (차원 · 입력 · 보정) · 결론 (미세구조가 율 특성을 어디까지 설명하는가) · 공개 데이터 · 코드.",
    "dir": "litdb/inbox/dem_api_20261206"
+  },
+  {
+   "key": "10",
+   "slug": "xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes",
+   "title": "Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes",
+   "venue": "W. Xie, Z. Deng, Z. Liu, T. Famprikis, K. T. Butler, P. Canepa · Adv. Energy Mater. 2024 · 2304230 · DOI 10.1002/aenm.202304230 · 공개 저장소 github caneparesearch/project_grainboundary",
+   "purpose": "(1저자 12-06 밤 · W_ad 요청문_03 참고 — 요청문이 원자 입계 비교 기준으로 Fig. 5 를 지목) ① 다룬 고체전해질 조성 (Li₆PS₅Cl 인지) · 입계 종류 (Σ · 회전축 · 입계면) · 셀 · 범함수 (vdW 보정 여부) ② 입계 · 표면의 기계 물성 (탄성 계수 · 분리 일 W_sep · 입계 에너지 γ_GB · 강도) 값과 쪽 · 그림 번호 — 우리 요청문_03 트랙 B 입력 범위 (화학량론 벽개 0.37–0.47 J/m² · kim2024 γ_GB 6 종 · song2025 펠릿 G_c 6.15 J/m²) 와 대조 ③ 입계 · 표면의 전자 물성 (띠 간격 · 결함 준위) ④ Fig. 5 를 그대로 옮기고 단위 · 기준 면적을 밝힌다 ⑤ 공개 저장소에 무엇이 있다고 적었는지 (구조 · 스크립트) — 실행기는 PDF 만 보내므로 저장소 내용은 카드에서 '미확인' 으로 둔다 ⑥ 우리 DEM 결합 법칙 (K_n · T_n,max · G_Ic) 로 옮길 때의 한계 (원자 입계 → µm 입자 접촉)",
+   "dir": "litdb/inbox/dem_api_20261206"
   }
  ]
 }
