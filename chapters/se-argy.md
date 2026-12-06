@@ -1,78 +1,78 @@
 # 아지로다이트 조성 설계
 
-전해질 · 계면 · 장 `se-argy` · 논문 27편 · 읽기 카드 27편
+전해질 · 계면 · 장 `se-argy` · 논문 28편 · 읽기 카드 28편
 
 > 할로젠 조성, 이종 원소 치환, 자리 무질서가 전도도와 안정성을 어떻게 바꾸는가.
 
-## 장 서문 — 음이온 무질서가 전도를 열고, 이종 원소 치환은 안정성을 올린다
+## 장 서문 — 음이온 자리 무질서가 전도도를 열고 공도핑은 계면을 산다
 
-*읽기 카드 27편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 28편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06*
 
-S²⁻와 할라이드가 음이온 자리를 섞어 앉는 무질서가 케이지 사이 Li 점프의 조건이라는 데는 구조 실험과 계산이 모인다. [근거: Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`)]
+할로젠 조성, 이종 원소 치환, 자리 무질서가 아지로다이트의 Li 전도도와 계면·대기 안정성을 어떻게 바꾸는지가 여기 묶인 논문들의 공통 질문이다. [근거: Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`)]
 
-할로젠을 늘리고 Li를 빼는 조성은 전도도를 거듭 올렸지만, 공공, 무질서, Li 자리 가운데 무엇이 레버인지는 가려지지 않았다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`)]
+Cl을 늘리거나 할로젠을 4a/4d에 섞으면 전도도가 오른다는 방향은 계산과 실험이 함께 받친다. 그 기원이 무질서인지 Li 공공인지는 아직 갈리지 않았다. [근거: de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`)]
 
-이종 원소 치환은 Li 금속 계면과 대기 안정을 개선했으나, 원소별 몫을 대조군으로 가른 연구는 일부이고 치환 자리는 추론에 기댄 경우가 많다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`); Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`)]
+양이온과 음이온을 함께 넣는 공도핑은 Li 금속 계면과 대기 안정성을 높였다. F나 O가 들어간 조합은 대개 전도도를 내주었다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Jang et al. 2023 (`jang2023_zno_cosubstitution_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Park et al. 2026 (`park2026_oxygen_induced_li_intercage_conduction`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`)]
 
-### 무질서와 할로젠 과잉
+### 무질서가 전도도를 여나
 
-음이온 자리 무질서는 Li가 케이지 사이로 건너가는 조건으로 나온다. Deiseroth et al. 2008은 Cl과 Br에서 S²⁻와 할라이드가 자리를 섞어 앉고 I에서는 질서를 이룬다고 보였다. de Klerk et al. 2016의 AIMD에서 율속인 케이지 간 점프는 Cl을 모두 4a에 두면 사라졌다. Kraft et al. 2017은 무질서가 Cl 62 %에서 I 0 %로 사라진다고 측정했다. 같은 논문은 I 계의 낮은 전도도를 격자 무름이 아니라 무질서 소멸과 prefactor 붕괴로 설명했다. [근거: Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`)]
+Deiseroth et al. 2008은 Li₆PS₅X가 Li를 48h와 24g에 무질서하게 부분점유하는 F-43m 구조임을 확립했고, 이 결과가 논의의 출발점이다. 같은 논문은 Cl과 Br에서 S²⁻와 할라이드가 자유 음이온 자리를 섞어 앉고, I에서는 질서를 이룬다고 보였다. de Klerk et al. 2016은 AIMD로 거시 전도의 율속이 케이지 간 점프라고 계산했다. 같은 계산에서 할로젠이 4a와 4c에 섞여 앉아야 그 점프가 켜졌고, Li₆PS₅I에서는 케이지 간 점프가 나오지 않았다. Kraft et al. 2017은 중성자로 Li₆PS₅Cl의 음이온 자리 무질서를 62 %로 정했고, 이 무질서는 I에서 사라졌다. 원문은 I 계의 낮은 전도도를 무질서 소멸과 prefactor 붕괴로 설명했다. [근거: Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`)]
 
-할로젠을 늘리고 Li를 빼는 조성은 실험에서 전도도를 거듭 올렸다. Adeli et al. 2019는 x=0.5의 냉간압착 펠릿에서 9.4 mS/cm를, Feng et al. 2020은 x = 0.7의 소결 펠릿에서 17.3 mS cm⁻¹를 보고했다. Adeli et al. 2019의 결과는 할로젠을 늘려도 σ가 크게 바뀌지 않는다는 de Klerk et al. 2016의 MD 예측과 엇갈린다. 레버로 Adeli et al. 2019는 정전 약화, Li 공공, 자리 무질서를, Feng et al. 2020은 AIMD로 4d 혼합과 Li 결핍을, Wang et al. 2020은 1S3Br 배치와 24g Li를 지목했다. 검토 측은 Wang et al. 2020의 계열에서 공공, 4d-Br, 24g 분율이 함께 움직여 기원을 가르지 못했다고 본다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`)]
+무질서가 얼마일 때 전도도가 최대인지는 계산마다 다르다. de Klerk et al. 2016은 Li₆PS₅Cl에서 4c-Cl 75 %를 최적으로 계산했다. 검토 측은 이 결론이 단위셀과 분포당 단일 배열에 묶인다고 보며, 2024년 MTP-MLIP 연구는 25 %를 보고했다고 적었다. Jang et al. 2025는 Li₆AsS₅Br에서 반전 50 %에 전도도가 최대이고, 이 점이 배열 엔트로피 최대와 겹친다고 적었다. 검토 측은 ΔS_conf가 반전율의 결정론적 함수라 인과를 말하지 못한다고 본다. Kraft et al. 2017은 무른 격자가 E_A와 prefactor를 함께 낮춘다는 다른 축을 보탰고, 그래서 상온 최대가 중간 강성의 Li₆PS₅Cl₀.₅Br₀.₅에서 나왔다고 적었다. [근거: de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`); Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`)]
 
-### 고용한계와 공정
+### Cl 과잉은 어디까지
 
-할로젠 과잉의 단상 상한은 합성 공정에 따라 달라진다. Adeli et al. 2019에서는 x=0.5를 넘으면 LiCl이 석출됐다. 검토 측은 x=0.5 상한을 고상 공정의 결과로 보고 열역학 상수로 읽지 않는다. Feng et al. 2020은 조성에 따라 소결 온도를 460 °C까지 내리면서 x = 0.7까지 단상을 얻었다. 다상 재구성을 다룬 Xu et al. 2026에서는 Cl 과잉 전구체를 480 °C로 구우면 단상이 아니라 argyrodite 기지, P₂S₆⁴⁻ 2차상, LiCl의 다상이 됐다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Xu et al. 2026 (`xu2026_offstoich_composite_lpsc_highvoltage`)]
+Li₆₋ₓPS₅₋ₓCl₁₊ₓ 계열에서 Cl을 늘리면 전도도가 오른다는 결과는 실험마다 같지만, 그 이유로 지목하는 레버는 서로 다르다. Adeli et al. 2019는 x=0.5에서 9.4±0.1 mS/cm를 얻었다. 원문은 그 기작으로 정전 약화, Li 공공, 자리 무질서를 들었고, 할로겐을 늘려도 σ가 크게 바뀌지 않는다는 de Klerk MD의 결론을 실험으로 판정했다. Feng et al. 2020은 x = 0.7에서 17.3 mS cm⁻¹를 얻었다. 원문은 AIMD 세 모형으로 혼합이 Ea를 정하고 결핍이 σ의 크기를 정한다고 제시했다. Wang et al. 2020은 Br 계열에서 1S3Br 배치와 24g Li를 기원으로 들었다. 검토 측은 그 배치별 점프율이 de Klerk 2016의 Li₆PS₅Cl 값을 빌린 것이라 상관에 그친다고 본다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`); de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`)]
 
-조성 비교에는 열처리 차이가 자주 섞여 있다. Liu et al. 2022의 Li₅.₅PS₄.₅Cl₁.₅는 450 °C 어닐에서 전도도가 가장 높았지만 550 °C에서는 Li₆PS₅Cl과 같았다. 검토 측은 Feng et al. 2020의 계열도 x와 함께 소결 온도가 바뀌어 단일 변수 계열이 아니라고 본다. 다상 재구성을 다룬 Xu et al. 2026에서는 최적 시료의 명목 조성이 상용 Cl-rich 제품과 같은 Li₅.₅PS₄.₅Cl₁.₅이고 열처리도 달라, 검토 측은 다상 고유의 몫이 분리되지 않았다고 본다. 우리 modelc(Li₅.₄PS₄.₄Cl₁.₆)는 Adeli et al. 2019 공정에서 LiCl이 석출되는 x=0.6에 해당하므로, 우리는 단상 가정에 LiCl과 P₂S₆⁴⁻를 2차상 후보로 붙인다. [근거: Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Xu et al. 2026 (`xu2026_offstoich_composite_lpsc_highvoltage`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`)]
+고용한계는 물질 상수가 아니라 공정을 따라 움직인다. Adeli et al. 2019의 550 °C 공정에서는 x=0.6에서 LiCl이 석출됐다. Feng et al. 2020은 소결 온도를 460 °C까지 낮추며 x = 0.7까지 단상을 얻었다. Liu et al. 2022는 Li₅.₅PS₄.₅Cl₁.₅의 순상 창이 450 °C로 좁고, 550 °C에서는 Cl-rich의 전도도 우위가 사라졌다고 적었다. Xu et al. 2026(다상)은 같은 명목 조성을 480 °C로 구우면 argyrodite 기지에 P₂S₆⁴⁻ 2차상과 LiCl이 더해진다고 보고했고, 이에 따라 우리 modelc의 단일상 가정은 공정 의존적이다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`); Xu et al. 2026 (`xu2026_offstoich_composite_lpsc_highvoltage`)]
 
-### 치환의 전도도 득실
+### 공도핑의 맞바꿈
 
-단일 도판트 대조군을 둔 세 편은 양이온이나 Se가 전도도를 올리고 F나 O가 깎는다는 같은 그림을 보였다. GaF₃ 공도핑 연구에서 σ는 모체가 5.6, Ga 단독이 6.4, F 단독이 2.3 mS cm⁻¹였다. Li 2024에서도 In 단독은 모체보다 높고 F 단독은 낮았다. Shi et al. 2026은 O만 넣으면 전도도가 낮아지고 Se를 함께 넣으면 무도핑 수준으로 돌아온다고 보고했다. Li₂SO₄로 O를 넣은 Park et al. 2026에서도 σ는 조금 줄었다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`); Park et al. 2026 (`park2026_oxygen_induced_li_intercage_conduction`)]
+공도핑은 계면과 대기 안정성을 얻는 대신 전도도를 내주는 경우가 많고, 그 비용은 주로 F나 O에서 온다. 단일 도판트 대조군을 둔 두 연구가 F의 몫을 보였다. GaF₃ 공도핑 논문(연도 미기재)에서는 Ga-only가 6.4, F-only가 2.3 mS cm⁻¹였다. Li 2024에서는 In 단독이 7, F 단독이 4.3 mS cm⁻¹였다. O를 넣은 Jang et al. 2023, Yang et al. 2025, Park et al. 2026은 모두 σ가 줄었고, Shi et al. 2026은 Se를 함께 넣어 O 단독 치환의 전도도 손실을 메웠다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Jang et al. 2023 (`jang2023_zno_cosubstitution_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Park et al. 2026 (`park2026_oxygen_induced_li_intercage_conduction`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`)]
 
-대조군 없이 두 원소를 한 염으로 넣은 연구에서는 전도도의 방향부터 갈린다. CuBr₂를 넣은 Li et al. 2025는 5.3에서 10.3 mS/cm로 올랐다. La₂O₃를 넣은 Yang et al. 2025는 9.58에서 6.23 mS/cm로 내려갔다. 검토 측은 Taklu et al. 2021, Jang et al. 2023, Li et al. 2025에서 두 원소의 효과가 분리되지 않았다고 본다. 치환 자리도 직접 증거가 약해, Jang et al. 2023의 Zn@Li와 Nd–O 공도핑을 다룬 Xu et al. 2026의 Nd@P는 Rietveld 정련 없이 세운 배정이다. [근거: Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Taklu et al. 2021 (`taklu2021_cucl_dualdoping_air_stability_argyrodite`); Jang et al. 2023 (`jang2023_zno_cosubstitution_argyrodite`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`)]
+얻는 쪽에서는 전자전도도가 낮은 조성일수록 CCD가 높다는 역상관이 여러 계에서 반복됐다. GaF₃, CuCl, CuBr₂ 도핑 연구가 모두 이 관계를 적었다. CCD는 GaF₃ 공도핑에서 1.8 mA/cm², Xu et al. 2026(Nd–O)에서 6.62 mA/cm²에 이르렀다. 다만 CCD를 무엇이 정하는지는 갈린다. Liu et al. 2022는 전도도가 CCD를 주로 정한다고 적었고, Yang et al. 2025는 CCD가 이온전도도와 상관없어 보인다고 적었다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Taklu et al. 2021 (`taklu2021_cucl_dualdoping_air_stability_argyrodite`); Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`)]
 
-### 계면과 대기 안정
+### 도펀트는 어디 앉나
 
-Li 금속 쪽에서는 전자전도도가 낮은 조성일수록 임계전류밀도(CCD)가 높다는 관찰이 반복됐다. GaF₃ 공도핑 연구, Li 2024, Li et al. 2025가 모두 같은 역상관을 보고했다. Yang et al. 2025에서는 전자전도도가 오히려 올랐는데도 CCD가 0.9에서 3.1 mA/cm²로 커졌다. 같은 논문은 CCD가 이온전도도와 상관없어 보인다고 적었지만, Liu et al. 2022는 전도도가 CCD를 주로 정한다고 해석했다. CCD와 대칭셀 수명은 셀 형상과 압력에 의존해 논문끼리 절대 비교할 수 없다는 단서도 붙는다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`); Liu et al. 2024 (`liu2024_pband_center_sbo_dual_interface`)]
+3가와 4가 금속이 P 자리(4b)에 들어간다는 배정이 많지만, 직접 증거의 세기는 논문마다 크게 다르다. GaF₃ 공도핑 논문의 자리 배정은 같은 그룹의 InF₃ 선행 논문을 그대로 인용한 것이다. Xu et al. 2026(Nd–O)은 전도도와 CCD를 함께 올렸지만, Nd@P는 Rietveld나 EXAFS 없이 inferred라고 적었다. 검토 측은 Yang et al. 2025의 Rietveld가 La와 O를 명목 점유로 고정한 템플릿이라고 본다. 반면 Wu et al. 2026은 XANES와 EXAFS로 Ta⁵⁺의 TaS₄ 사면체를 보였고, Liu et al. 2024는 NPD로 Sb@4b와 O@16e를 정련했다. Jang et al. 2023은 Zn을 이온반경 근거로 Li 자리에 놓았다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Wu et al. 2026 (`wu2026_ta_argyrodite_selfpassivating`); Liu et al. 2024 (`liu2024_pband_center_sbo_dual_interface`); Jang et al. 2023 (`jang2023_zno_cosubstitution_argyrodite`)]
 
-대기 안정 쪽에서는 두 갈래의 논리가 H₂S 발생 감소를 설명한다. Li et al. 2025와 Ma et al. 2024는 soft acid인 Cu, Sn, Sb가 S와 강하게 결합해 가수분해를 막는다는 HSAB 논리를 들었다. Jang et al. 2023과 Yang et al. 2025는 O가 만든 P–O 결합이 P–S보다 강해 사면체를 지킨다고 보았다. Nd–O 공도핑을 다룬 Xu et al. 2026은 30 % RH 60 min에서 H₂S를 1.55에서 0.67 cm³/g로 줄였다. 검토 측은 Shi et al. 2026에서 O가 든 사면체의 다음 가수분해 단계도 계산상 자발적이라, H₂S 감소를 열역학적 차단으로 읽지 않는다. [근거: Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Ma et al. 2024 (`ma2024_sb_doping_lpsc_conductivity`); Jang et al. 2023 (`jang2023_zno_cosubstitution_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`)]
+우리 스크리닝 규칙은 3가 도펀트를 모두 Li_24g에 두므로, Ga, In, Nd를 4b에 놓는 원문들과 갈린다. 그래서 우리는 두 자리의 형성에너지를 직접 비교해야 한다. Muy et al. 2025의 결함 계산은 Li 자리에서 Mg²⁺와 Zn²⁺가 Li를 쉽게 대체한다고 보았다. O의 자리는 Park et al. 2026과 Shi et al. 2026이 16e를 지목한다. 다만 Shi et al. 2026은 Li₂O 원료에서는 4d, P₂O₅ 원료에서는 16e로 O가 간다고 보고했고, 검토 측은 두 연구의 정련 모형이 다른 자리 조합을 시험하지 않았다고 본다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Muy et al. 2025 (`muy2025_li7ps6_dopant_engineering_conductivity`); Park et al. 2026 (`park2026_oxygen_induced_li_intercage_conduction`); Shi et al. 2026 (`shi2026_o16e_se4d_dual_anion_site_preferential_argyrodite`)]
 
-### 계산과 실험의 거리
+### 계산과 측정의 어긋남
 
-계산 전도도는 경향은 맞아도 절대값을 실험과 나란히 놓기 어렵다. Muy et al. 2025는 높은 Cl과 낮은 Mg/Si 쪽 경향을 실험이 재현했다고 적었지만, 검토 측은 계산 σ와 Ea의 절대값 인용을 금한다. Jang et al. 2025의 계산 σ는 실험과 겹치는 두 조성에서 3.3배와 6.3배 컸다. Rao et al. 2025의 Li₅.₅PS₄.₅Cl₁.₅ 계산값 18.86 mS/cm도 일부 실험값보다 높아, 검토 측은 고온 외삽 과대를 의심한다. Jiang et al. 2022의 호스트 σ가 Adeli et al. 2019의 실험값과 맞은 것도, 검토 측은 낮은 Ea와 Haven 비 1 가정이 상쇄한 결과로 본다. [근거: Muy et al. 2025 (`muy2025_li7ps6_dopant_engineering_conductivity`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`); Rao et al. 2025 (`rao2025_iodide_argyrodite`); Jiang et al. 2022 (`jiang2022_se_doped_lpscl_high_throughput_dft`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`)]
+계산 전도도는 대개 실험보다 크게 나오고, 실험과 맞아 보이는 경우에도 근거가 약하다. Jang et al. 2025의 계산 σ는 실험과 겹치는 두 조성에서 3.3배와 6.3배 컸다. Lee et al. 2024가 내세운 혼합 할로겐 값은 MTP가 실험과 맞은 0.001–14.8 mS/cm 구간 밖이다. Jiang et al. 2022의 호스트 σ가 실험값과 가까운 것을 검토 측은 낮은 Ea와 Haven 비 1 가정이 상쇄한 결과로 본다. Rao et al. 2025도 고온 AIMD 외삽이어서, 검토 측은 Ea와 비율 경향만 믿으라고 본다. [근거: Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`); Lee et al. 2024 (`lee2024_multicomponent_argyrodite_mixed_oxidation_mtp`); Jiang et al. 2022 (`jiang2022_se_doped_lpscl_high_throughput_dft`); Rao et al. 2025 (`rao2025_iodide_argyrodite`)]
 
-검토 측이 계산 절대값을 믿지 않는 이유는 배열 수, 셀 설정, 검증 범위에 모인다. Jiang et al. 2022, Rao et al. 2025, Jang et al. 2025는 조성이나 반전 준위마다 배열 하나만 썼다. Wu et al. 2026의 DFT 셀은 Ta 치환으로 부피가 +22.8 % 커져 실험의 +1.03 %와 어긋났다. Liu et al. 2024의 DFT 모델도 실험보다 2.5배 과도핑된 단일 배열이었다. Lee et al. 2024의 대표 전도도는 MTP가 실험으로 확인된 구간 밖에 놓인다. [근거: Jiang et al. 2022 (`jiang2022_se_doped_lpscl_high_throughput_dft`); Rao et al. 2025 (`rao2025_iodide_argyrodite`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`); Wu et al. 2026 (`wu2026_ta_argyrodite_selfpassivating`); Liu et al. 2024 (`liu2024_pband_center_sbo_dual_interface`); Lee et al. 2024 (`lee2024_multicomponent_argyrodite_mixed_oxidation_mtp`)]
+실험값끼리도 측정 조건이 달라 그대로 나란히 놓기 어렵다. 전도도는 대부분 bulk와 입계를 가르지 않은 total 값이며, Adeli et al. 2019는 cold-press 펠릿을, Feng et al. 2020은 소결 펠릿을 쟀다. Cho et al. 2025의 A1은 측정 중 압력을 빼면 7.45 mS/cm, 유지하면 13.02 mS/cm로 갈렸다. 구조 정량도 방법마다 달라, Feng et al. 2020의 x = 0 시료에서 4d-Cl은 ³⁵Cl, ³¹P, X-선이 서로 다른 값을 냈고 중성자 문헌값은 ≈ 62 %다. Liu et al. 2022의 무질서 값은 오차 없는 lab XRD 정련값이라, 검토 측은 약한 근거로 본다. [근거: Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`); Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Cho et al. 2025 (`cho2025_multicompositional_argyrodite_experimental_active_learning`); Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| Li₅.₅PS₄.₅Cl₁.₅ 냉간압착 σ | 9.4±0.1 mS/cm | Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`) |
-| Cl 과잉 x = 0.7 소결 σ, 25 °C | 17.3 mS cm⁻¹ | Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`) |
+| Li₅.₅PS₄.₅Cl₁.₅ cold-press σ, 298 K | 9.4±0.1 mS/cm | Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`) |
+| Li₆₋ₓPS₅₋ₓCl₁₊ₓ x = 0.7 σ, 25 °C | 17.3 mS cm⁻¹ | Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`) |
 | Li₆PS₅Cl 음이온 자리 무질서(중성자) | 62 % | Kraft et al. 2017 (`kraft2017_lattice_polarizability_argyrodite_Li6PS5X`) |
-| Li₆PS₅Cl 4c-Cl 75 %/50 % 점프율비 | 1.99× | de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`) |
-| Ta 치환 Cl/Br 혼합 σ (30 °C) | 12 mS/cm | Wu et al. 2026 (`wu2026_ta_argyrodite_selfpassivating`) |
-| Nd–O 공도핑 CCD (Li 대칭셀) | 6.62 mA/cm² | Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`) |
-| CuCl 도핑 전자전도도 (DC 분극) | 1.49×10⁻⁹ S/cm | Taklu et al. 2021 (`taklu2021_cucl_dualdoping_air_stability_argyrodite`) |
-| MTP가 실험과 맞은 σ 구간 | 0.001–14.8 mS/cm | Lee et al. 2024 (`lee2024_multicomponent_argyrodite_mixed_oxidation_mtp`) |
+| 4c-Cl 75 %/50 % 제한 점프율 비, 450 K | 1.99× | de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`) |
+| F 단독 대조군 σ (Li₅.₇PS₄.₇Cl 계) | 4.3 mS cm⁻¹ | Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`) |
+| Nd–O 공도핑 CCD, x=0.025 | 6.62 mA/cm² | Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`) |
+| A1 σ, 측정 중 압력 유지 | 13.02 mS/cm | Cho et al. 2025 (`cho2025_multicompositional_argyrodite_experimental_active_learning`) |
+| MTP가 실험과 맞은 전도도 구간 | 0.001–14.8 mS/cm | Lee et al. 2024 (`lee2024_multicomponent_argyrodite_mixed_oxidation_mtp`) |
 
 ### 아직 열린 문제
 
-- 무질서의 최적 수준은 정해지지 않았다. de Klerk et al. 2016은 Li₆PS₅Cl 4c-Cl 75 %를, Jang et al. 2025는 Li₆AsS₅Br 반전 50 %를 최적으로 냈고, 검토 측이 든 2024년 MTP-MLIP 연구는 25 %를 보고했다. 실측 무질서도 Feng et al. 2020의 x = 0 시료에서 측정법마다 갈린다. [근거: de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`)]
-- GaF₃ 공도핑 연구, Li 2024, Nd–O 공도핑을 다룬 Xu et al. 2026은 Ga, In, Nd를 P 자리에 두어, 3가 도판트를 모두 Li_24g에 두는 우리 스크리닝 규칙과 갈린다. Ga 배정은 같은 그룹 선행 논문의 인용이고 Nd 배정은 정련 없는 추론이라, 우리는 두 자리의 형성에너지를 직접 비교해야 한다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`)]
-- Cl 과잉의 단상 상한이 열역학 한계인지 공정의 산물인지는 가려지지 않았다. Adeli et al. 2019는 x=0.5, Feng et al. 2020은 x = 0.7까지 단상을 얻었고, 다상 재구성을 다룬 Xu et al. 2026은 480 °C에서 다상을 얻었다. x=0.6인 우리 modelc의 단상 가정은 공정에 달려 있다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Xu et al. 2026 (`xu2026_offstoich_composite_lpsc_highvoltage`)]
-- CCD를 정하는 인자는 논문끼리 엇갈린다. GaF₃ 공도핑 연구와 Li et al. 2025는 낮은 전자전도도를 들지만, Yang et al. 2025는 전자전도도가 올라도 CCD가 커졌고 Liu et al. 2022는 전도도를 주인자로 본다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li et al. 2025 (`li2025_cubr2_dualdoping_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Liu et al. 2022 (`liu2022_cl_crystallization_interface_argyrodite`)]
+- Li₆PS₅Cl에서 4c 할로젠 점유의 최적점은 정해지지 않았다. de Klerk et al. 2016의 75 %는 지표와 단일 배열에 묶여 있고, 2024년 MTP-MLIP 연구는 25 %를 보고했다. Jang et al. 2025는 As/Br 계에서 50 %를 냈지만 반전 준위마다 배열이 하나뿐이다. [근거: de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`); Jang et al. 2025 (`jang2025_thioarsenate_argyrodite_mlip_mechanism`)]
+- Cl·Br 과잉이 전도도를 올리는 레버가 Li 공공인지 4d 배치인지는 갈리지 않았다. x 하나만 바꾼 계열에서는 공공, 4d 할로젠, 24g 분율이 함께 움직였고, 우리 데이터로도 아직 가르지 못한다. [근거: Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`); Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`); Wang et al. 2020 (`wang2020_br_rich_argyrodite_fast_ion_conduction_origin`)]
+- 3가 도펀트가 4b에 앉는지 Li_24g에 앉는지는 직접 측정이 거의 없다. 원문들의 배정은 우리 스크리닝 규칙과 충돌한다. [근거: Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`); Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`)]
+- 공도핑이 CCD를 올리는 계면 기구는 가설에 머문다. Yang et al. 2025의 LaCl₃ 층은 측정 없는 도식이다. Xu et al. 2026(Nd–O)의 Li–Nd 합금은 원문도 plausible이라고만 적었다. 검토 측은 Wu et al. 2026의 금속 Ta⁰가 전자 절연이라는 설계 원칙과 충돌한다고 본다. [근거: Yang et al. 2025 (`yang2025_lao_dualdoping_argyrodite_lacl3`); Xu et al. 2026 (`xu2026_ndo_codoping_argyrodite`); Wu et al. 2026 (`wu2026_ta_argyrodite_selfpassivating`)]
 
 ### 먼저 읽을 논문
 
-1. Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`) — Li₆PS₅X를 처음 확립한 논문으로, Li의 48h와 24g 부분점유와 Cl, Br의 S²⁻/할라이드 자리 섞임이라는 구조의 기준을 준다.
-2. de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`) — 케이지 간 점프가 율속이고 할로젠이 두 자리에 섞여 앉아야 그 점프가 켜진다는 틀을 세웠다.
-3. Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`) — Cl 과잉의 실험 기준점으로, 중성자로 정한 자리 점유와 x=0.5 상한을 함께 준다.
-4. Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`) — x = 0.7까지 넓힌 전도도와 함께, 무질서 정량이 측정법마다 갈린다는 문제를 보여 준다.
-5. Dual-Functional Ga/F Co-Doped … (`liyaru_gaf3_codoping_argyrodite`) — 단일 도판트 대조군과 DC 분극으로 Ga는 전도도를 올리고 F는 전도도를 깎되 전자를 막는다는 역할 분담을 보여 준다.
+1. Deiseroth et al. 2008 (`deiseroth2008_li6ps5x_argyrodite_high_li_mobility`) — Li₆PS₅X의 구조, Li 자리, S/X 자리 섞임을 처음 정의해 이후 모든 논의의 기준이 된다.
+2. de Klerk et al. 2016 (`deklerk2016_diffusion_site_disorder_argyrodite`) — 케이지 간 점프와 4a/4c 무질서라는 틀을 세웠고, 뒤 논문들이 이 계산값을 인용하거나 반박한다.
+3. Adeli et al. 2019 (`adeli2019_halide_substitution_boosting_argyrodite`) — Cl 과잉 계열의 전도도, 중성자 점유율, 고용한계를 실험으로 정리한 기준점이다.
+4. Feng et al. 2020 (`feng2020_li_deficient_argyrodite_cl_disorder`) — 고용한계를 넘긴 조성과 측정법마다 갈리는 4d-Cl 정량을 함께 보여 준다.
+5. Li 2024 (`li2024_inf3_argyrodite_ultrathin_film`) — 단일 도펀트 대조군으로 공도핑에서 양이온과 F의 몫을 가른 드문 사례다.
 
-## 이 장의 논문 (27편)
+## 이 장의 논문 (28편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -92,6 +92,7 @@ Li 금속 쪽에서는 전자전도도가 낮은 조성일수록 임계전류밀
 | `li2024_inf3_argyrodite_ultrathin_film` | Li 2024 | A Versatile InF₃ Substituted Argyrodite Sulfide Electrolyte Toward Ultrathin Films for All-Solid-State Lithium Batteries | InF₃ 공도핑은 σ를 크게 잃지 않고 Li 금속·대기·유기용매 내성을 높였지만, In과 F가 맡는 역할은 축마다 다르다. |
 | `liu2024_pband_center_sbo_dual_interface` | Liu et al. 2024 | Regulating p‐Band Center of Sulfur in Li‐Argyrodite to Stabilize Dual Solid–Solid Interface for Robust All‐Solid‐State Lithium–Sulfur Battery | Li₆PS₅Cl에 Sb와 O를 함께 넣어 SbS₄ 사면체를 만들면 S-p 밴드중심이 내려가 Li 금속 쪽과 S₈ 쪽 계면이 동시에 안정해진다고 원문은 주장한다. |
 | `ma2024_sb_doping_lpsc_conductivity` | Ma et al. 2024 | High performance P-based argyrodite sulfide electrolytes enabled by Sb-based argyrodite doping for all-solid-state lithium metal batteries | LPSC에 LSSSI를 녹여 Sn·Sb·I를 치환하면 전도도가 오르고 Li 금속 계면과 공기 안정성이 함께 좋아진다. |
+| `cho2025_multicompositional_argyrodite_experimental_active_learning` | Cho et al. 2025 | Discovering Multi‐Compositional Li‐Argyrodite Solid‐State Electrolytes via Experimental Active Learning | 대리모델 없이 PSO가 고르고 합성과 EIS로 확인하는 고리를 다섯 번 돌려 P-free Ge-Si-Sb argyrodite A1을 찾았다. |
 | `jang2025_thioarsenate_argyrodite_mlip_mechanism` | Jang et al. 2025 | Mechanistic insights into superionic thioarsenate argyrodite solid electrolytes via machine learning interatomic potentials | Li₆AsS₅Br의 4a/4d 자리반전은 Li 전도도를 크게 올리지만 Ehull도 올려, 원문은 중간 반전의 설계창을 제안한다. |
 | `li2025_cubr2_dualdoping_argyrodite` | Li et al. 2025 | Engineering high-performance argyrodite sulfide electrolytes via metal halide doping for all-solid-state lithium metal batteries | Cu가 P 자리를, Br이 4a/4d 자리를 채우면 σ가 10.3 mS/cm로 오르고 Li 계면과 대기 안정성도 좋아진다 |
 | `muy2025_li7ps6_dopant_engineering_conductivity` | Muy et al. 2025 | Optimizing Ionic Conductivity of Lithium in Li₇PS₆ Argyrodite via Dopant Engineering | 결함열역학으로 도펀트를 고르고 DeePMD 지도와 합성으로 Cl은 높게, Mg/Si는 낮게라는 처방을 냈다. |

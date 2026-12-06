@@ -1,78 +1,78 @@
 # 스크리닝 · 기술자 · 머신러닝
 
-전해질 · 계면 · 장 `se-ml` · 논문 20편 · 읽기 카드 20편
+전해질 · 계면 · 장 `se-ml` · 논문 19편 · 읽기 카드 19편
 
 > 고속 계산 스크리닝, 기술자 설계, 능동학습과 대리모형.
 
-## 장 서문 — 싼 대리값은 순위를 맞히지만 값과 외삽은 아직 못 믿는다
+## 장 서문 — 싼 대리값은 순위를 맞히지만 값은 맞히지 못한다
 
-*읽기 카드 20편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-11-10 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 19편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
-고속 스크리닝, 기술자 설계, 능동학습 논문들은 비싼 계산이나 실험을 싼 대리값으로 얼마나 대신할 수 있는지를 묻는다. [근거: Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`)]
+싼 기술자, 대리모형, 능동학습으로 비싼 계산이나 실험 앞에서 후보를 얼마나 믿을 만하게 거를 수 있는지가 공통 질문이다. [근거: Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
 
-대리값은 후보를 거르고 순위를 매기는 데까지는 해낸다. 절대값을 맞히는 일과 처음 보는 원소나 화학족에서 맞히는 일은 아직 보증하지 못한다. [근거: Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`)]
+여러 논문이 같은 결과에 닿는다. 대리모형은 값보다 순위를 맞히고, 깔때기를 실제로 좁히는 것은 안정성과 전기화학 게이트다. [근거: Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`)]
 
-능동학습의 이득은 무작위 대조군 없이 보고되어 아직 그 크기를 말할 수 없다. [근거: Ma et al. 2025 (`ma2025_active_learning_electrolyte_solvent_screening_anodefree`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`); Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`)]
+새 화학계에 일반화되는지, 능동학습이 무작위보다 나은지, 고온 외삽 전도도가 맞는지는 아직 검증되지 않았다. 대부분 랜덤 분할이나 대조 없는 설계 위에 서 있기 때문이다. [근거: Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`); Tu et al. 2027 (`tu2026_diffusion_descriptor_ml_li_sse_interface`); Ma et al. 2025 (`ma2025_active_learning_electrolyte_solvent_screening_anodefree`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`)]
 
-### 어느 단이 거르나
+### 무엇이 후보를 거르나
 
-여러 깔때기에서 후보를 가장 많이 줄인 것은 전도도 예측이 아니라 안정성과 전기화학 게이트였다. Sendek et al. 2017은 Li 함유 12,831종에 네 게이트를 걸어 317종을 남겼고, 분류기를 거쳐 21종이 남았다. 같은 분류기만 쓰면 1,408종이 남았다. Sjølin et al. 2023의 antiperovskite 깔때기에서는 hull 단이 가장 강했고, 1317 조성에서 남은 14종은 모두 이미 알려진 물질이었다. Jung et al. 2026에서는 DFT 전기화학 창 단계의 탈락률이 97.6 %였다. [근거: Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`)]
+깔때기에서 후보를 가장 많이 줄이는 것은 전도도 모델이 아니라 안정성과 전기화학 게이트다. Sendek et al. 2017에서는 네 전제조건 게이트를 통과한 것이 317종이었다. 분류기만 쓰면 1,408종이 남았다. Sjølin et al. 2023에서는 hull 단이 가장 강한 필터였다. Jung et al. 2026에서는 DFT 전기화학 창 단계의 탈락률이 97.6 %였다. [근거: Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`)]
 
-게이트를 통과한 뒤의 개선 폭과 대조 기준은 얇다. Jung et al. 2026에서 21종과 LGPS의 V_red는 모두 1.717 V였고, 검토 측은 개선이 산화쪽 +60 mV뿐이라고 본다. Honrao et al. 2021은 자체 DFT 없이 softBV 장벽과 grand-potential 창으로 코팅 후보 26종을 골랐고, 계면 반응에너지는 계산하지 않았다. Park et al. 2026의 Ni 불화물 다섯 종도 이온 수송 단이 없는 깔때기에서 나왔다. 검토 측은 Jain et al. 2026 리뷰가 옮긴 13건 캠페인 중 입력과 통과 수를 밝힌 것이 2건뿐이라고 본다. [근거: Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`); Honrao et al. 2021 (`honrao2021_interpretable_ml_sse_anode_coatings`); Park et al. 2026 (`park2026_mattergen_fluoride_ion_electrolyte`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
+걸러낸 끝에 새 물질이 남는지는 깔때기마다 다르다. Sjølin et al. 2023의 최종 후보는 모두 이미 알려진 물질이었다. Kahle et al. 2020은 신규 fast-ion conductor 다섯 종을 찾았지만, 부분점유 구조를 입구에서 빼서 무질서 argyrodite와 큐빅 LLZO는 들어오지 못했다. Park et al. 2026의 깔때기에는 이온 수송 단이 없고, Honrao et al. 2021의 장벽은 경험적 softBV 값이다. 검토 측은 Jain et al. 2026 리뷰가 옮긴 열세 건의 캠페인 가운데 한 게이트라도 입력과 통과 수를 밝힌 것이 두 건뿐이라고 본다. [근거: Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Park et al. 2026 (`park2026_mattergen_fluoride_ion_electrolyte`); Honrao et al. 2021 (`honrao2021_interpretable_ml_sse_anode_coatings`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
 
 ### 대리값은 순위까지
 
-싼 대리 계산은 비싼 계산의 값을 재현하지 못하고 순위만 맞혔다. Kahle et al. 2020 원문은 pinball이 FPMD 확산계수를 정량 재현하지 못한다고 스스로 적었다. 대신 pinball 최상위 분위 후보의 71%가 FPMD 기준을 넘었고, 최하위 분위는 21%였다. Sjølin et al. 2023의 S-NEB는 CI-NEB 대비 MAE 73 meV였고, 원문은 장벽 추정보다 순위 매기기에 더 맞는다고 적었다. 검토 측은 기준 CI-NEB가 내부 이미지 1개뿐이고 w_S를 같은 표본에서 적합했으므로 73 meV를 적합잔차로 본다. [근거: Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`)]
+싼 대리모형이 값보다 순위를 맞힌다는 결과는 여러 방법에서 되풀이된다. Kahle et al. 2020의 pinball은 FPMD 확산계수를 정량 재현하지 못했다. 그래도 최상위 분위 후보의 71%가 FPMD에서 D(1000 K)>1e-7 cm²/s였다. Sjølin et al. 2023의 S-NEB는 CI-NEB 대비 MAE 73 meV를 냈고, 원문도 스케일 인자를 넣은 뒤로는 순위 매기기에 더 맞는다고 적었다. 검토 측은 이 값을 같은 표본에서 적합한 잔차로 본다. 또 CI-NEB 첫째인 Li₃SI가 S-NEB에서는 여섯째로 밀린다고 본다. [근거: Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`)]
 
-경험적 장벽이나 문헌 라벨 위의 회귀 성능도 같은 단서를 단다. Zhao et al. 2021 원문은 시험 R² 0.820을 보고했지만, 검토 측은 정의대로 계산하면 0.7661이라고 본다. Honrao et al. 2021 원문은 softBV 장벽으로 이온전도도를 바로 추정하지 말라고 적었다. Fujimura et al. 2013의 SVR은 log σ 예측오차가 0.373이고, 검토 측은 예측 지도를 등급으로만 읽어야 한다고 본다. 우리 BVSE 실측에서는 comp1 E_3D 0.2734가 modelc 0.4785보다 낮아 MD 순위와 정반대였고, 그래서 우리는 Zhao 모델을 도펀트 랭킹의 채점 함수로 쓰지 않는다. [근거: Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`); Honrao et al. 2021 (`honrao2021_interpretable_ml_sse_anode_coatings`); Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`)]
+구조 기술자도 조성 층위의 경향은 잡지만 세밀한 순위에서는 틀린다. Jun · Lee 2022는 케이지 반지름 STD가 작을수록 전도도가 높다고 보고했다. 검토 측도 순위상관 −0.72로 상관은 실재한다고 본다. 그러나 할로겐 과잉 아홉 조성군 중 네 곳에서는 STD가 가장 작은 배열이 가장 빠르지 않았다. 검토 측은 Fujimura et al. 2013의 SVR 지도를 log σ 오차 0.373 때문에 대여섯 등급으로만 읽어야 한다고 보고, Zhao et al. 2021에서 Li 기술자가 낮게 나온 것도 BVSE 라벨의 성질로 본다. [근거: Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`); Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`); Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`)]
 
-### 무엇이 확산을 정하나
+### 검증 분할과 외삽
 
-확산을 설명하는 구조 기술자는 여럿 나왔지만 가리키는 물리가 서로 다르다. Fujimura et al. 2013은 92조성에서 D₁₆₀₀이 격자 부피와 거의 무관하고 팔면체 Li 점유율 p_Oct가 1차 인자라고 적었다. Honrao et al. 2021의 GB 회귀에서는 부격자 충전율 SPF가 PFI 0.31로 1위였다. Kim et al. 2025는 황화물 네 조성에서 준안정 edge-sharing 상의 600 K 확산계수가 corner-sharing 상보다 at least 2 orders of magnitude 높다고 적었다. 검토 측은 그 차이가 두 조성에서만 깨끗하고, σ는 한 번도 계산되지 않았다고 본다. [근거: Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`); Honrao et al. 2021 (`honrao2021_interpretable_ml_sse_anode_coatings`); Kim et al. 2025 (`kim2025_csp_metastable_edge_sharing_sse`)]
+이 장에 나온 높은 R²는 상당수가 랜덤 분할에서 얻은 값이라, 새 화학계에서의 성능을 말해 주지 않는다. Tu et al. 2027은 γf를 R² 0.99로 예측했다. 검토 측은 이 값이 랜덤 분할, 잡음 없는 라벨, 입력 속 동결값이라는 조건 위에 있다고 본다. Zhao et al. 2021의 시험 R² 0.820은 검토 측이 정의대로 다시 계산하면 0.7661이고, 검토 측은 LOOCV Q² 0.65877을 가장 방어 가능한 수치로 본다. Jain et al. 2026은 LOGO-CV를 권하지만, 검토 측은 group-out 검증을 실제로 수행한 SSE 사례를 찾지 못했다. [근거: Tu et al. 2027 (`tu2026_diffusion_descriptor_ml_li_sse_interface`); Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
 
-아지로다이트에서는 두 기술자가 다른 라벨 위에서 경쟁한다. Zhao et al. 2021은 BVSE 라벨에서 음이온 평균 반경 r_anion을 VIP 1위로 꼽았고, Li 함량 기술자는 컷 아래였다. 검토 측은 BVSE가 Li–Li 상관을 보지 못하므로 이 결과가 라벨의 성질이라고 본다. Jun · Lee 2022는 AIMD 45개 배열에서 케이지 반지름 STD가 작을수록 전도도가 높다고 보고했다. 검토 측은 이 기술자가 조성 층위에서는 유효하지만, 할로겐 과잉 9개 조성군 중 4개에서 최소 STD 배열이 최속이 아니었다고 본다. [근거: Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`); Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`)]
+외삽에서는 값의 공백보다 처음 보는 원소가 더 어렵다. Kauwe 2021에서 logistic 분류의 PR-AUC는 가장 흔한 원소를 뺀 조건에서 0.79에서 0.54로 떨어졌고, 이 값은 그림 판독값이다. 같은 학위논문은 같거나 비슷한 데이터가 train과 test에 함께 들어가지 않게 하라고 규정했다. Fujimura et al. 2013의 라벨 95점은 가중 없이 모은 문헌값이어서, 검토 측은 측정되지 않은 계열에 일반화되는지 검증되지 않았다고 본다. Sendek et al. 2017은 실측 σ가 한 자릿수 이상 흔들린다는 이유로 회귀 대신 분류를 택했다. Kauwe 2021에서도 분류가 회귀보다 위양성이 적었다. [근거: Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`); Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`); Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`)]
 
-### 고온 외삽과 실측
+### 능동학습의 이득
 
-고온 계산을 실온으로 외삽한 값은 여러 논문에서 근거가 약하다. Fujimura et al. 2013 원문은 523 K 아래에서 실험 활성화에너지가 커지는 굴절을 팔면체 Li 질서화로 해석하고, 이를 ML 도입의 근거로 삼았다. Jung et al. 2026의 Li₉P₃OS₁₁은 외삽 σ가 17.28 mS/cm였다. 검토 측은 이 물질의 확산계수가 1300 K에서 네 종 중 최하위라서 1위가 외삽에서만 생긴다고 본다. Jain et al. 2026 리뷰도 확산 기구가 바뀌거나 상전이가 있으면 Arrhenius 외삽을 믿기 어렵다고 경고했다. [근거: Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
+능동학습이 무작위 탐색보다 낫다는 대조는 이 장의 어느 논문에도 깔끔하게 없다. Ma et al. 2025는 일곱 라운드에 걸쳐 72개 화합물을 시험했지만 랜덤 대조 arm이 없다. 검토 측이 다시 계산하면 out-of-batch RMSE가 여섯 배치 모두 라벨 표준편차보다 컸다. Hu et al. 2026은 TabPFN이 GP 대비 평균 52% 추가 평가를 줄였다고 적었다. 그러나 이 평균은 TabPFN이 이긴 네 데이터셋만의 값이고, 랜덤 팔도 없다. [근거: Ma et al. 2025 (`ma2025_active_learning_electrolyte_solvent_screening_anodefree`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`)]
 
-비교 기준이 되는 실측값도 하나로 정해지지 않는다. Cho et al. 2025의 A1은 관행 프로토콜에서 7.45 mS/cm, 가압 프로토콜에서 13.02 mS/cm였다. 검토 측은 계산과 실험이 잘 맞는 그림이 가압 값을 골라야 성립한다고 본다. Jun · Lee 2022에 대해 검토 측은 Li₆PS₅I의 PBE AIMD 값 0.84 mS/cm가 실험 대비 200–400× 과대라고 적었다. Kahle et al. 2020에서는 Li₆PS₅I의 1000 K와 750 K D_Li가 사실상 같았고, 검토 측은 이를 cage 안 rattling을 D로 읽은 것으로 본다. [근거: Cho et al. 2025 (`cho2025_multicompositional_argyrodite_experimental_active_learning`); Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`)]
+이득의 크기는 저정확도 층이 얼마나 독립적이고 정확한지에 달려 있다. Aqib et al. 2026의 저정확도 층은 같은 라벨 일부로 학습한 GPR이다. 검토 측은 그래서 계통오차가 비싼 층과 어긋날 위험이 원리적으로 없고, 고정확도 43.6%는 코드에 박힌 스케줄의 결과라고 본다. Basu 2026에서는 대리모델이 전향 캠페인의 81%를 대신했지만, 8% 예산에서는 발동하지 않아 Random보다 나빴다. Hu et al. 2026은 우위의 원인을 정확도가 아니라 불확실도 보정에서 찾는다. LTC 농도특징에서 TabPFN과 RF의 R²는 둘 다 0.18이었고, NLL은 TabPFN이 3.22로 RF보다 낮았다. [근거: Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`); Basu 2026 (`basu2026_multifidelity_bandit_dopant_screening_funnel`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`)]
 
-### 분할과 대조군
+### 고온 외삽과 확산
 
-보고된 ML 성능의 다수는 랜덤 분할이나 같은 데이터 안의 검증에서 나왔다. Kauwe 2021 학위논문은 같거나 비슷한 데이터가 train과 test에 함께 있지 않게 하라고 규정했다. 학습에 없던 원소로 넘어가자 그림에서 읽은 logistic 평균 PR-AUC가 0.79에서 0.54로 떨어졌다. 검토 측은 Tu et al. 2027의 R² 0.99가 랜덤 90/10 분할과 입력 속 동결값 위의 값이라고 본다. Jain et al. 2026 리뷰는 LOGO-CV를 권하지만, 검토 측은 group-out 검증을 실제로 수행한 SSE 사례가 없다고 확인했고, 우리 쌍 LOOCV 0.0892에서 LODO −0.1805로 떨어진 결과가 그 자리에 들어간다. [근거: Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`); Tu et al. 2027 (`tu2026_diffusion_descriptor_ml_li_sse_interface`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
+고온 MD 결과를 실온으로 외삽하는 관행은 여러 카드에서 의심받는다. Fujimura et al. 2013 원문은 x=0.75 조성에서 523 K 아래로 내려가면 실험 활성화에너지가 커진다고 적었다. 원문은 이를 ML을 도입한 근거로 삼았다. Jung et al. 2026이 보고한 Li₉P₃OS₁₁의 17.28 mS/cm는 Arrhenius 외삽값이다. 검토 측은 확산계수 선들이 중간 온도에서 교차하므로 이 물질의 1위가 외삽에서만 생긴다고 본다. Sendek et al. 2017의 Li₅B₇S₁₃ 실온 σ도 900 K 한 점에서 외삽한 추정이다. [근거: Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`); Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`); Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`)]
 
-능동학습 논문들은 무작위 탐색보다 나은지를 재지 않았다. Ma et al. 2025와 Hu et al. 2026에는 랜덤 팔이 없다. 검토 측은 Ma et al. 2025의 out-of-batch RMSE가 여섯 배치 모두 라벨 표준편차보다 컸다고 본다. 검토 측은 Aqib et al. 2026의 고정확도 평가 절감 대부분이 코드에 박힌 확률 스케줄에서 왔다고 본다. Cho et al. 2025는 검토 측이 1라운드를 무작위 기준으로 삼아 재계산하자 적중률 증가가 15×였고, 공정을 맞추면 4.5×로 줄었다. [근거: Ma et al. 2025 (`ma2025_active_learning_electrolyte_solvent_screening_anodefree`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`); Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`); Cho et al. 2025 (`cho2025_multicompositional_argyrodite_experimental_active_learning`)]
+확산계수를 그대로 전도도로 읽는 것도 조심해야 한다. Kim et al. 2025는 σ를 계산하지 않았고, 검토 측은 단일 궤적에서 남는 주장이 corner와 edge의 이분법뿐이라고 본다. 검토 측은 Kahle et al. 2020의 질서형 Li₆PS₅I가 두 온도에서 D_Li가 사실상 같다는 점을 들어, cage 안 rattling을 D로 읽은 것으로 본다. Jain et al. 2026 원문도 확산 기구가 바뀌거나 상전이가 있으면 Arrhenius 외삽을 믿기 어렵다고 경고했다. [근거: Kim et al. 2025 (`kim2025_csp_metastable_edge_sharing_sse`); Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Jain et al. 2026 (`jain2026_ml_pipelines_solid_state_electrolyte_design`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| Sendek 깔때기 입력 Li 화합물 수 | 12,831종 | Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`) |
-| pinball 최상위 분위 FPMD 성공률 | 71% | Kahle et al. 2020 (`kahle2020_ht_aimd_screening`) |
+| MP Li 함유 스크리닝 대상 수 | 12,831종 | Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`) |
+| pinball 최상위 분위의 FPMD 성공률 | 71% | Kahle et al. 2020 (`kahle2020_ht_aimd_screening`) |
 | antiperovskite S-NEB 대 CI-NEB MAE | 73 meV | Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`) |
-| 아지로다이트 PLS 시험 R² 재계산 | 0.7661 | Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`) |
-| LGPS 이원도핑 DFT ECW 탈락률 | 97.6 % | Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`) |
-| A1 상온 σ, 관행 프로토콜 | 7.45 mS/cm | Cho et al. 2025 (`cho2025_multicompositional_argyrodite_experimental_active_learning`) |
-| Li/SSE 계면 γf GBRT, 랜덤 분할 | R² 0.99 | Tu et al. 2027 (`tu2026_diffusion_descriptor_ml_li_sse_interface`) |
 | γ-LISICON SVR log σ 예측오차 | 0.373 | Fujimura et al. 2013 (`fujimura2013_ml_conductivity_origin`) |
+| argyrodite PLS 시험 R² 재계산 | 0.7661 | Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`) |
+| Li/SSE 계면 γf 예측(랜덤 분할) | R² 0.99 | Tu et al. 2027 (`tu2026_diffusion_descriptor_ml_li_sse_interface`) |
+| LGPS 이원도핑 DFT ECW 탈락률 | 97.6 % | Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`) |
+| TabPFN 추가 평가 절감(GP 대비) | 평균 52% | Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`) |
 
 ### 아직 열린 문제
 
-- 능동학습과 다중정확도 탐색이 무작위 탐색보다 얼마나 적은 평가로 최적에 닿는지는 어느 논문도 대조군으로 재지 않았다. [근거: Ma et al. 2025 (`ma2025_active_learning_electrolyte_solvent_screening_anodefree`); Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`); Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`)]
-- 아지로다이트 전도도를 가르는 기술자가 BVSE 라벨의 음이온 반경인지 AIMD의 케이지 크기 균일도인지 정해지지 않았다. edge-sharing이 유리하다는 황화물 결과도 corner-sharing이 좋다는 산화물 연구와 충돌한 채 남아 있다. [근거: Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`); Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`); Kim et al. 2025 (`kim2025_csp_metastable_edge_sharing_sse`)]
-- 싼 층에서 버린 후보 가운데 진짜 최적이 있었는지는 감사되지 않았다. MatterSim parity는 문턱 통과자만 그렸고, 다중정확도 저정확도 층과 3단 재채점 깔때기도 거짓 음성을 따로 재지 않았다. [근거: Park et al. 2026 (`park2026_mattergen_fluoride_ion_electrolyte`); Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`); Basu 2026 (`basu2026_multifidelity_bandit_dopant_screening_funnel`)]
-- 부분점유 무질서 구조는 MD 깔때기 입구에서 빠졌고, 치환 조성이 단상으로 존재하는지 판정하는 게이트도 없어 무질서 고용체 후보는 아직 체계적으로 걸러지지 않는다. [근거: Kahle et al. 2020 (`kahle2020_ht_aimd_screening`); Liu 2026 (`liu2026_ab_site_substitution_high_entropy_perovskite_al`)]
+- 싼 수송 기술자들은 같은 조성 쌍에서도 서로 다른 방향을 가리킨다. 우리 BVSE 실측에서는 comp1의 E_3D 0.2734가 modelc의 0.4785보다 낮아 MD 순위와 정반대였다. comp1에서 modelc로 갈 때 케이지 STD는 줄어 우리 F*와 같은 편에 서고 BVSE 채널 %와는 반대 방향을 가리킨다. 어느 기술자를 믿을지는 아직 정해지지 않았다. [근거: Zhao et al. 2021 (`zhao2021_hecs_descriptors_argyrodite_activation_energy`); Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`)]
+- 싼 층을 게이트로 쓸 때 생기는 위음성은 어느 논문도 감사하지 않았다. 검토 측은 Park et al. 2026의 MatterSim parity가 문턱을 통과한 구조만 그렸다고 지적하고, Basu 2026은 수렴 실패가 만드는 거짓 음성을 감사하지 않았다고 지적한다. 우리 1단계 깔때기도 UMA 문턱을 통과한 상위 후보만 DFT로 보므로 같은 약점을 진다. [근거: Park et al. 2026 (`park2026_mattergen_fluoride_ion_electrolyte`); Basu 2026 (`basu2026_multifidelity_bandit_dopant_screening_funnel`); Aqib et al. 2026 (`aqib2026_multifidelity_active_learning_alloy_design`)]
+- Kim et al. 2025의 edge-sharing 우위는 corner-sharing이 좋다는 Jun 2022 산화물 연구와 충돌한 채 남아 있다. 이 우위는 황화물 네 조성에 한정되며, 2자릿수 차이가 깨끗한 것은 그중 두 조성이다. [근거: Kim et al. 2025 (`kim2025_csp_metastable_edge_sharing_sse`)]
+- 환원 한계 1.717 V가 도펀트 고유의 값인지는 정해지지 않았다. Jung et al. 2026에서는 21종과 pristine LGPS의 V_red가 모두 1.717 V였고, 우리 아지로다이트 계산에서도 같은 값이 나와 Li–P–S 분해 화학의 공통 계단으로 보인다. Honrao et al. 2021의 정의로 재면 우리 cathodic limit이 이 값에 해당한다는 것은 아직 잠정 증거다. [근거: Jung et al. 2026 (`jung2026_scalable_ai_dual_doped_lgps`); Honrao et al. 2021 (`honrao2021_interpretable_ml_sse_anode_coatings`)]
 
 ### 먼저 읽을 논문
 
-1. Kahle et al. 2020 (`kahle2020_ht_aimd_screening`) — 대리 MD가 값은 틀리고 순위만 맞혔다는 이 장의 중심 결론을 깔때기 전체와 오차 규율로 보여 준다.
-2. Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`) — 물리 전제조건 게이트가 ML 분류기보다 후보를 더 많이 거른 깔때기의 원형이다.
-3. Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`) — 분할과 누출 규범, 처음 보는 원소 앞에서 ML이 약해진다는 결과가 뒤 논문들의 성능 수치를 읽는 잣대가 된다.
-4. Jun · Lee 2022 (`jun2022_argyrodite_ion_cage_size_descriptor`) — 아지로다이트 기술자를 AIMD로 세우고 검토 측이 조성 층위와 배열 층위의 한계를 가른 사례다.
-5. Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`) — 능동학습 대리모형의 불확실도 보정 주장과 랜덤 팔이 빠진 비교 설계의 구멍을 함께 보여 준다.
+1. Sendek et al. 2017 (`sendek2017_ml_screening_12k_conductors`) — 전제조건 게이트와 소표본 분류기를 잇는 깔때기의 원형이고, 무엇이 실제로 후보를 거르는지를 개수로 보여 준다.
+2. Kahle et al. 2020 (`kahle2020_ht_aimd_screening`) — 대리모형이 값은 틀리고 순위만 맞힌 사례이며, 부분점유 구조를 빼서 생긴 공백도 함께 드러낸다.
+3. Steven K. Kauwe 박사학위논문 2021 (`kauwe2021_ml_materials_properties_dissertation_sparks`) — 분할과 누출 규범, 처음 보는 원소 앞에서 성능이 떨어지는 외삽 실험을 담아 다른 논문의 R²를 읽는 기준이 된다.
+4. Sjølin et al. 2023 (`sjolin2023_accelerated_workflow_antiperovskite_sse`) — 싼 장벽 대리값에 오차예산을 붙이려 한 시도와 그 한계를 한 편에서 볼 수 있다.
+5. Hu, Dong, Feng, Hu & Hu 2026 (`hu2026_foundation_model_surrogates_active_learning`) — 능동학습에서 대리모형의 불확실도 보정이 평가 수를 좌우한다는 주장과 그 비교 설계의 구멍을 함께 보여 준다.
 
-## 이 장의 논문 (20편)
+## 이 장의 논문 (19편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -84,7 +84,6 @@
 | `zhao2021_hecs_descriptors_argyrodite_activation_energy` | Zhao et al. 2021 | Machine learning prediction of activation energy in cubic Li-argyrodites with hierarchically encoding crystal structure-based (HECS) descriptors | BVSE 라벨 50개를 HECS 기술자 32개로 PLS 회귀하면 음이온 평균 반경이 Ea를 가장 잘 설명한다. |
 | `jun2022_argyrodite_ion_cage_size_descriptor` | Jun · Lee 2022 | Designing a descriptor for the computational screening of argyrodite-based solid-state superionic conductors: uniformity of ion-cage size | free anion 주위 Li 케이지 반지름의 표준편차가 작을수록 아지로다이트의 Li⁺ 전도도가 높다. |
 | `sjolin2023_accelerated_workflow_antiperovskite_sse` | Sjølin et al. 2023 | Accelerated Workflow for Antiperovskite‐based Solid State Electrolytes | 대리 NEB는 CI-NEB의 상위 후보 집합을 싸게 재현했다. 다만 1317 조성 스크리닝이 남긴 14종은 모두 이미 알려진 물질이었다. |
-| `cho2025_multicompositional_argyrodite_experimental_active_learning` | Cho et al. 2025 | Discovering Multi‐Compositional Li‐Argyrodite Solid‐State Electrolytes via Experimental Active Learning | 대리모델 없이 실측 σ로 PSO를 다섯 라운드 돌려 P-free Ge-Si-Sb argyrodite A1을 찾았고, Ge는 음극쪽 안정성을 높였다. |
 | `kim2025_csp_metastable_edge_sharing_sse` | Kim et al. 2025 | Machine Learning-Assisted Crystal Structure Prediction of Solid-State Electrolytes Reveals Superior Ionic Conductivity in Metastable Edge-Sharing Phases | MTP 기반 CSP로 찾은 황화물 네 조성에서 준안정 edge-sharing 상이 가장 안정한 corner-sharing 상보다 600 K Li 확산계수가 크다. |
 | `ma2025_active_learning_electrolyte_solvent_screening_anodefree` | Ma et al. 2025 | Active learning accelerates electrolyte solvent screening for anode-free lithium metal batteries | 가우스 과정 네 개를 합친 대리모델과 기대 개선 획득으로 일곱 라운드를 돌려 F5DEE와 비슷한 용량의 에테르 용매를 찾았다. |
 | `aqib2026_multifidelity_active_learning_alloy_design` | Aqib et al. 2026 | A multi-fidelity active learning framework for accelerated alloy design | 세 방법이 모두 같은 Invar 조성에 닿지만, MFAL의 고정확도 절감은 코드에 박힌 확률 스케줄에서 나온다고 검토 측은 본다. |
