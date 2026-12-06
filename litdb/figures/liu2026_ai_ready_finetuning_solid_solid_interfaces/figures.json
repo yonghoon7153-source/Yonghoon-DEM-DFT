@@ -4,7 +4,8 @@
  "maxpx": 3000,
  "generated": "2026-09-09",
  "sources": [
-  "a9f742ec-94._An_AIready_finetuning_framework_for_accurate_MLIPs_in_solidsolid_battery_interfaces.pdf"
+  "a9f742ec-94._An_AIready_finetuning_framework_for_accurate_MLIPs_in_solidsolid_battery_interfaces.pdf",
+  "8ce81d44-SI.pdf"
  ],
  "figures": [
   {
@@ -86,6 +87,212 @@
    "dpi": 300,
    "src": "a9f742ec-94._An_AIready_finetuning_framework_for_accurate_MLIPs_in_solidsolid_battery_interfaces.pdf",
    "blank": 0.76
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Training loss curves and force parity plots for six FIRE-generated fine-tuned MACE models, showing rapid convergence, low final losses, and excellent agreement with DFT reference forces for both training and validation datasets.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.0,
+    70.0,
+    534.0,
+    334.0
+   ],
+   "w": 1900,
+   "h": 1101,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.847,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭 [64.9, 32.0, 612.0, 341.3] 은 쪽 오른쪽 · 위 빈 곳이 절반 넘음 (그림 조각 영상의 배치 상자가 쪽 밖까지 놓여 있어서) → 보이는 그림 범위 (비백색 상자 83–528.5 × 74.5–328 pt) 로 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 12,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Atomic force microscopy (AFM) images of (A) T Na3SbS4 (B) LLZTO, and (C) LPSCl. The surface morphology and nanoscale mechanical properties are visualized, with the corresponding color bars indicating the measured modulus (GPa) distribution for each solid electrolyte. The AFM scan area for each panel is 5 µm × 5 µm.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    387.4,
+    559.9,
+    521.1
+   ],
+   "w": 2058,
+   "h": 558,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.382,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 13,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: X-ray diffraction (XRD) patterns of (A) T Na3SbS4, (B) LLZTO, and (C) LPSCl (Cu Kα radiation, λ = 1.5406 Å). The green vertical ticks at the bottom of each panel mark the Bragg peak positions of the standard crystalline phase (PDF/JCPDS reference) for phase identification; tick length is schematic and does not represent relative intensity.",
+   "rotated_deg": 0,
+   "bbox": [
+    169.5,
+    143.5,
+    442.5,
+    580.7
+   ],
+   "w": 1138,
+   "h": 1822,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.904,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 5,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Overview of datasets used for fine-tuning.",
+   "rotated_deg": 0,
+   "bbox": [
+    90.0,
+    428.0,
+    520.0,
+    600.0
+   ],
+   "w": 1792,
+   "h": 717,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.922,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기가 p.5 의 표를 못 잡음 ('영역 없음') → 캡션 · 표 · 각주 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 6,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Summarization of recent MLIPs employed in battery materials research",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    68.0,
+    542.0,
+    268.0
+   ],
+   "w": 1968,
+   "h": 834,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.927,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 표 크롭이 쪽 대부분 (본문 문단까지) 을 담음 → 캡션 · 표 · 각주로 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 16,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Stress test of the foundation model and the four fine-tuned Na/Na3SbS4 models (16 pair-scan cells, 50 hole-hunt starts).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    240.0,
+    542.0,
+    372.0
+   ],
+   "w": 1968,
+   "h": 550,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.919,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 표 크롭이 쪽 대부분 (본문 문단까지) 을 담음 → 캡션 · 표 · 각주로 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 17,
+   "file": "tab_S4.png",
+   "caption": "Table S4: Deep-compression wall height E(dprobe) −Emin (eV) from DFT, the foundation model and the fine-tuned model for seven pairs; dprobe = 0.9 Å except for Li–Li (1.2 Å). Percentages are deviations from DFT.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    68.0,
+    542.0,
+    258.0
+   ],
+   "w": 1968,
+   "h": 792,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.919,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 표 크롭이 쪽 대부분 (본문 문단까지) 을 담음 → 캡션 · 표 · 각주로 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 19,
+   "file": "tab_S5.png",
+   "caption": "Table S5: Model identity and training protocol. All runs start from mace-mpa-0-medium.model except from-scratch training. wE, wF and wσ are the en- ergy, force and stress loss weights of stage one; stage two uses 100, 10 and the same stress weight.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    440.0,
+    710.0,
+    662.0
+   ],
+   "w": 2668,
+   "h": 926,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.914,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 표 크롭이 쪽 대부분 (본문 문단까지) 을 담음 → 캡션 · 표 · 각주로 손 크롭 · 가중 (wE:wF:wσ) · 배치 열 (S5) / 마지막 열 (S6) 이 쪽 밖으로 넘쳐 PDF 화면에 안 보임 → 메모리 사본의 페이지 상자를 넓혀 그림 (파일 무변경)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 20,
+   "file": "tab_S6.png",
+   "caption": "Table S6: What each Na/Na3SbS4 model was tested on. Pair scan: cells passed of 16. Hole hunt: collapses of 50 random starts. Interface: 2712-atom Na|Na3SbS4|Na production runs.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    398.0,
+    670.0,
+    528.0
+   ],
+   "w": 2501,
+   "h": 542,
+   "dpi": 300,
+   "src": "8ce81d44-SI.pdf",
+   "blank": 0.904,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 표 크롭이 쪽 대부분 (본문 문단까지) 을 담음 → 캡션 · 표 · 각주로 손 크롭 · 가중 (wE:wF:wσ) · 배치 열 (S5) / 마지막 열 (S6) 이 쪽 밖으로 넘쳐 PDF 화면에 안 보임 → 메모리 사본의 페이지 상자를 넓혀 그림 (파일 무변경)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 전수 확인 · 값을 읽은 그림 (S1 · S2) 은 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
   }
- ]
+ ],
+ "note": "2026-12-06 Claude 조수 (SI 보강): 개정판 SI (제목 'FIRE: Fine-Tuning and Stress-Testing …' · v1 의 SI 아님) 24 쪽 — 그림 S2 · S3 은 추출기 그대로 (sandbox 실행) · 그림 S1 · 표 S1–S6 은 손 크롭 (manual_crop 사유) · 본문 그림 f1–f4 는 그대로 · 추출기의 'Fig. S4 · S5' 경고 = 'Section S.4 · S.5' 오인 (SI 그림은 S1–S3 뿐)"
 }
