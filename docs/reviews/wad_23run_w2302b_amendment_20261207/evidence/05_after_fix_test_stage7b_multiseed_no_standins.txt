@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stage7b_multiseed.py", line 13, in <module>
+    import carbon_peel_stage7b_multiseed_run as s7b
+  File "<리포>/scripts/carbon_peel_stage7b_multiseed_run.py", line 39, in <module>
+    import carbon_peel_stage6_bonus_run as s6
+ModuleNotFoundError: No module named 'carbon_peel_stage6_bonus_run'
+rc=1

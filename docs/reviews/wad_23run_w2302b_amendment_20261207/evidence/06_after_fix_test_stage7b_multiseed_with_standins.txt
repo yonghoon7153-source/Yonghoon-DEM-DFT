@@ -1,0 +1,59 @@
+[TEST-STANDIN] carbon_peel_stage6_bonus_run missing -> using wad_followup_test_standins.py (test only)
+[TEST-STANDIN] carbon_peel_stage7_physics_run missing -> using wad_followup_test_standins.py (test only)
+test_audit_peel_curve_csv_detects_dup_and_nan (test_stage7b_multiseed.TestStage7BMultiseed.test_audit_peel_curve_csv_detects_dup_and_nan) ... ok
+test_dry_run_all_16_decks (test_stage7b_multiseed.TestStage7BMultiseed.test_dry_run_all_16_decks) ... ERROR
+test_p95_complement_4runs_and_stage8_multiseed_18pack (test_stage7b_multiseed.TestStage7BMultiseed.test_p95_complement_4runs_and_stage8_multiseed_18pack) ... ok
+test_p95_patch_3runs_decks_and_gate (test_stage7b_multiseed.TestStage7BMultiseed.test_p95_patch_3runs_decks_and_gate) ... ok
+test_r2_6b03_five_dump_cases_fresh_and_reuse_coherence (test_stage7b_multiseed.TestStage7BMultiseed.test_r2_6b03_five_dump_cases_fresh_and_reuse_coherence)
+R2-6B03 Round 3C: verify all 5 dump states (valid, missing, 0-byte/truncated, mismatch, valid 0-bond) on fresh & reuse. ... ok
+test_r2_6b03_missing_engine_state_markers_never_verify_true (test_stage7b_multiseed.TestStage7BMultiseed.test_r2_6b03_missing_engine_state_markers_never_verify_true)
+R2-6B03: analyze_bond_stages MUST return None/False when engine STATE_BONDS_* markers are absent. ... [SKIP-CKPT] S6B_fcr1x_pouch1_s101
+ok
+test_r2_7b02_legacy_ngrip_guard_and_receipt_rejection (test_stage7b_multiseed.TestStage7BMultiseed.test_r2_7b02_legacy_ngrip_guard_and_receipt_rejection)
+R2-7B02: legacy branch MUST enforce ngrip >= 100 in deck and reject ngrip < 100 receipts. ... ok
+test_r2_b101_all_nonpilot_paths_and_legacy_cache_replay_tagged (test_stage7b_multiseed.TestStage7BMultiseed.test_r2_b101_all_nonpilot_paths_and_legacy_cache_replay_tagged)
+R2-B101: general CLI (0.05/0.025) & 18-pack MUST enforce exploratory tags on fresh & cached paths. ... [CACHE-NW s101] Loaded H=1.0 um
+[CACHE-NW s202] Loaded H=1.0 um
+[CACHE-NW s303] Loaded H=1.0 um
+[STAGE 8 B1 COMPLETE] 18 cases -> <임시>/stage8_b1_multiseed_pack_summary.json
+[CACHE-NW s101] Loaded H=1.0 um
+[STAGE 8 B1 COMPLETE] 5 cases -> <임시>/stage8_b1_summary_v0p05.json
+[CACHE-NW s101] Loaded H=1.0 um
+[STAGE 8 B1 COMPLETE] 5 cases -> <임시>/stage8_b1_summary_v0p025.json
+ok
+test_r3d_w01_w02_w03_extra_rows_col_order_and_top_level_propagation (test_stage7b_multiseed.TestStage7BMultiseed.test_r3d_w01_w02_w03_extra_rows_col_order_and_top_level_propagation)
+Round 3D R2-6B03 (3D-W01/W02/W03): trailing rows, permuted columns, non-int tokens, and top-level vgcf_bond_stats null propagation. ... [DONE] S6B_fcr1x_mold20_s101: sig=0.2000 MPa, G_DEM=8.00, G_grip=8.00, loc=intralayer_AgC, trunc=False, brk(form/oper/unld/peel)=(1/0/None/None), t1/t2_end=(2/1), wall=0.0s
+[SKIP-CKPT] S6B_fcr1x_mold20_s101
+[DONE] S6B_fcr1x_mold20_s101: sig=0.2000 MPa, G_DEM=8.00, G_grip=8.00, loc=intralayer_AgC, trunc=False, brk(form/oper/unld/peel)=(1/0/None/None), t1/t2_end=(2/1), wall=0.0s
+[SKIP-CKPT] S6B_fcr1x_mold20_s101
+ok
+test_r3e_w01_w02_strict_single_frame_no_preheader_no_dup_and_marker_integrity (test_stage7b_multiseed.TestStage7BMultiseed.test_r3e_w01_w02_strict_single_frame_no_preheader_no_dup_and_marker_integrity)
+Round 3E R2-6B03 (3E-W01/3E-W02): reject pre-ENTRIES rows, corrupted 1st+2nd frame, duplicate bonds, fractional/NaN/Inf/conflicting markers. ... ok
+test_r3f_w01_header_box_strict_and_3e_w02_decimal_sameline_markers (test_stage7b_multiseed.TestStage7BMultiseed.test_r3f_w01_header_box_strict_and_3e_w02_decimal_sameline_markers)
+Round 3F R2-6B03 (3F-W01) & 3E-W02: exact header tokens, exact box-bounds width/finiteness, exact Decimal markers & same-line nb conflict across BOTH fresh & reuse. ... [DONE] S6B_fcr1x_mold20_s101: sig=0.2000 MPa, G_DEM=8.00, G_grip=8.00, loc=intralayer_AgC, trunc=False, brk(form/oper/unld/peel)=(1/0/3/0), t1/t2_end=(2/1), wall=0.0s
+[SKIP-CKPT] S6B_fcr1x_mold20_s101
+[DONE] S6B_fcr1x_mold20_s101: sig=0.2000 MPa, G_DEM=8.00, G_grip=8.00, loc=intralayer_AgC, trunc=False, brk(form/oper/unld/peel)=(1/0/None/None), t1/t2_end=(2/1), wall=0.0s
+[SKIP-CKPT] S6B_fcr1x_mold20_s101
+[DONE] S6B_fcr1x_mold20_s101: sig=0.2000 MPa, G_DEM=8.00, G_grip=8.00, loc=intralayer_AgC, trunc=False, brk(form/oper/unld/peel)=(1/0/None/None), t1/t2_end=(2/1), wall=0.0s
+[SKIP-CKPT] S6B_fcr1x_mold20_s101
+ok
+test_spec_matrix_and_ordering (test_stage7b_multiseed.TestStage7BMultiseed.test_spec_matrix_and_ordering) ... ok
+
+======================================================================
+ERROR: test_dry_run_all_16_decks (test_stage7b_multiseed.TestStage7BMultiseed.test_dry_run_all_16_decks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stage7b_multiseed.py", line 35, in test_dry_run_all_16_decks
+    res = s7b.dry_run_self_test()
+          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<리포>/scripts/carbon_peel_stage7b_multiseed_run.py", line 588, in dry_run_self_test
+    cb_bed = s7.build_cb_cluster_bed_on_cnf(nw_mock, seed=seed)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'carbon_peel_stage7_physics_run' has no attribute 'build_cb_cluster_bed_on_cnf'
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.237s
+
+FAILED (errors=1)
+RESULT run=12 failures=0 errors=1 skipped=0
+rc=1

@@ -1,0 +1,81 @@
+{
+  "suite": "Stage 8 Known-Answer Suite (T0-T9)",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "T0",
+      "status": "PASS",
+      "a0_nm": 16.2248,
+      "a_fixed_nm": 16.2248,
+      "rel_err": 0.0
+    },
+    {
+      "id": "T1",
+      "status": "PASS",
+      "c_fl": 0.44126,
+      "c_fg": 0.63669,
+      "ratio": 0.69306
+    },
+    {
+      "id": "T2",
+      "status": "PASS",
+      "eps": 0.0625,
+      "D_eff_over_D0": 0.0625,
+      "tau2": 1.0
+    },
+    {
+      "id": "T3",
+      "status": "PASS",
+      "D_eff_x": 0.0
+    },
+    {
+      "id": "T4",
+      "status": "PASS",
+      "D_true_nm": 500.0,
+      "inscribed_max_diameter_nm": 466.48
+    },
+    {
+      "id": "T5",
+      "status": "PASS",
+      "sig_exact": 0.00491587,
+      "sig_num": 0.00491587,
+      "rel_err": 1.7644102546105954e-16
+    },
+    {
+      "id": "T6",
+      "status": "PASS",
+      "f_voxel_with_1x1x2_island": 0.0625,
+      "f_voxel_periodic_wrap": 0.054688,
+      "net_rel_err_with_floating_pair": 0.0,
+      "net_rel_err_with_duplicate_pair": 0.0
+    },
+    {
+      "id": "T7",
+      "status": "PASS",
+      "tiny_peak_ratio": 4.0,
+      "tiny_peak_gate": "GATE_FAIL_DILATANCY_OR_TAIL_THRESHOLD",
+      "zero_peak_gate": "INDETERMINATE_NONPOSITIVE_PEAK"
+    },
+    {
+      "id": "T8",
+      "status": "PASS",
+      "peel_valid": false,
+      "invalid_reason": "INVALID_GRIP_FLYER_ARTIFACT",
+      "keys_match_saved_json": true
+    },
+    {
+      "id": "T9",
+      "status": "PASS",
+      "clean_gate": "PASS",
+      "single_nan_sig_gate": "INVALID_NONFINITE",
+      "mix45_inf_gate": "INVALID_NONFINITE",
+      "short_row_gate": "INVALID_MALFORMED_ROW",
+      "short_row_lines": [
+        2
+      ],
+      "v005_pilot_finite_and_wellformed": true
+    }
+  ]
+}
+rc=0
