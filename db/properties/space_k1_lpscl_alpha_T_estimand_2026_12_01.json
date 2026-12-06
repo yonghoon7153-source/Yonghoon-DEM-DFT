@@ -433,5 +433,30 @@
     "도구 (결과 전 · 12-06)": "tools/space/k1_g0_vram_ibb.sbatch — Slurm 없이 bash 로 (K1_JOBDIR · K1_MACHINE) · env_record.json · gpu_at_start.txt · tools/space/k1_vram_dryrun.py judge --machine (판정 줄의 기계 이름 · selftest 16) · tools/space/watch_k1_g0_vram_ibb.sh 의 tmux 꼴 (K1_TMUX · selftest 34) — 판정 규칙 · K1 봉인 도구 (k1_alpha · 드라이버) 는 안 바뀌었다",
     "못_하는_것": "kgy 는 공유 GPU 다 — 다른 사용자 잡 · 화면 앱이 늘면 속도와 여유가 바뀐다 (판정은 그대로 · 기록만) · 프로세스별 조회가 막혀 우리 몫을 nvidia-smi 표에서 따로 뺄 수 없다 (torch 예약 값은 따로 남는다) · ibb · kgy 수치가 같다는 보증은 A_s3 한 입력뿐이다 — 그래서 α 런은 kgy 한 기계",
     "status": "active — 사용자 2026-12-06 '그게 나을듯' — 권고 'K1 을 kgy 로 옮기는 개정 6 (기계만 바꿈) · ibb 가 꽉 차 1 시간짜리 점검을 이틀 기다리게 된다 · 옮기면 ibb 대기 잡은 취소하고 kgy 에서 G0 · VRAM 블록을 새로' 에 대한 답 · 기계 배정 위임 12-06 ('관련해서 마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼') · 결과 전 · 계산 0 건 · 결정 D-2026-12-06-space-k1-lpscl-alpha-t-amend6-kgy"
+  },
+  "⏩_개정_6_시작_조건_②③_kgy_2026_12_07 (기계 검증 · α 결과 아님)": {
+    "잡": "kgy tmux k1_g0 · 2026-12-07 00:33:15 KST 시작 · WALL 156 s · RC 0 · worktree ~/work/k1_wt = 2b87799e (커밋 고정 — 첫 잡도 이 커밋) · 시작 때 카드 3,845 MiB (다른 사람 화면 앱)",
+    "G0 (시작 조건 ③)": "통과 — k1_alpha 'selftest: 221/221' · 드라이버 'selftest 48/48 통과' · 지문 k1_alpha 699ae43f… · 드라이버 88d31fe2… · 드라이런 c9f2f9d6… (그 판) · V0 9754324c…",
+    "환경 (시작 조건 ②)": {
+      "env_record.json_sha256": "b160fbc98aa270347011a889baac55f217ab09e27e88bdb4f2044606ff3e017d",
+      "값": "machine kgy · GPU 드라이버 560.35.03 (RTX 3090) · uma pip 목록 sha256 8231c776fe57f74fbadfeba587789e9a3093314c84abf75bb1337c75e451cecd · torch 2.8.0+cu128 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6 · python 3.11.15 · pw.x (~/apps/qe-7.4.1-gpu) sha256 256293a317eea9cbcfa25cfe48e6b788b17651637d97e99daead8eada01d5d10",
+      "쓰는_곳": "첫 잡 런 장부 첫 줄에 이 값을 싣는다 (봉인 · 첫 잡에서 이 값과 다르면 멈춘다)"
+    },
+    "VRAM (10 스텝 · 333.15 K · 등방 MTK NPT · torch 예약 / 런 끝 nvidia-smi 카드 전체 / s·step⁻¹)": {
+      "416_default": "ok · 2,864 / 7,066 MiB · 0.226",
+      "416_turbo": "ok · 5,758 / 9,958 MiB · 6.74 (첫 호출 컴파일 섞임)",
+      "1404_default": "ok · 10,640 / 14,836 MiB · 0.588",
+      "1404_turbo": "ok · 19,826 / 23,984 MiB · 3.566 (첫 호출 컴파일 섞임)"
+    },
+    "판정 (결과 전 규칙 · 개정 6)": [
+      "416 원자 fits → K1 주 창은 kgy",
+      "1,404 원자 fits → G7 (3×3×3) 도 kgy (gabia 대안은 안 쓴다)",
+      "카드 메모리 최대 23,984 / 24,576 MiB (98 %) → ⚠ 여유 10 % 미만 (기준 넘음 ≠ 실패) — 1,404 turbo 칸 · 다른 사람 몫 3,845 MiB 포함"
+    ],
+    "도구_결함 (12-07)": "잡의 gpumem.csv 가 0 바이트였다 ('nvidia-smi -l 2' 출력이 버퍼에 남은 채 잡 끝에 끊김) · 판정기는 그때 카드 검사를 조용히 건너뛰었다 (규칙 '없으면 torch 예약' 을 안 했다) → 46058ee4e 고침 (잡: 한 번씩 부르는 고리 · 판정기: 런 끝 nvidia-smi 값 → torch 예약 (과소 표지) → '표본 없음' · selftest 21 · 변이 2 빨강). 위 카드 줄은 고친 판정기로 이 런의 기록 값 (사용자 붙여넣기 · vram_*.json 의 smi_used_total_MiB_end) 을 다시 판정한 것 · OOM 판정 두 줄은 고치기 전과 같다",
+    "뜻 (판정 아님)": "416 은 두 모드 다 여유가 크다 (최대 9,958 MiB · 41 %) · 1,404 default 는 60 % · 1,404 turbo 는 다른 사람 몫이 늘면 OOM 날 수 있다 — G-mode 판독이 turbo 를 고르면 C3 · G7 (1,404 원자) 를 띄우기 전에 카드 사용을 다시 보고 사용자가 정한다",
+    "속도 (참고 · 10 스텝)": "416 default ≈ 32 ps/h (카드 §4c 어림 35) · 1,404 default ≈ 12 ps/h · turbo 걸음 시간은 컴파일이 섞여 비교하지 않는다",
+    "남은_시작_조건": "없음 — 다음 = kgy 새 캠페인 루트 plan seal → 첫 잡 (--k1_first_job · 직렬 하나)",
+    "status": "기록 — 개정 6 시작 조건 ② · ③ 의 판정 (기계 검증 · K1 보고량 값이 아니다)"
   }
 }
