@@ -28,6 +28,10 @@ evidenceScope: multi-source-primary
 이 문서의 블록에서 바뀐 것 둘 (12-06):
 - 브랜치 `B` = 이 대피 세션 브랜치 `claude/evac-2026-12-02` (대피 규칙 — 원격 블록의 fetch 도 세션 브랜치).
 - ② 의 드라이버 지문 = 새 값 `88d31fe2…` — 12-01 뒤 K1 커밋이 K1 경로만 덧붙였다 (옛 Langevin NVT 경로 그대로 · 드라이버 selftest 48/48 · 대조 근거는 카드 개정 3 `드라이버_지문`). 나머지 여덟 지문은 12-06 대조에서 그대로 맞다.
+- ⚠ 12-06 첫 실행이 ① 에서 멈췄다: kgy 의 git 이 새 worktree 안에서 `sparse-checkout init` 을 못 한다 (`…/.git/worktrees/wt_tetra_occ/info/sparse-checkout.lock: No such file or directory`).
+  그 판의 git 은 init 이 실패하기 전에 공용 설정 (`/home/kgy/Yonghoon-DEM-DFT/.git/config`) 에 `core.sparseCheckout = true` 를 쓸 수 있다 →
+  고친 블록 (채팅 12-06) 은 ⓐ 그 줄이 있고 어느 worktree 에도 sparse 파일이 없을 때만 되돌리고 ⓑ 반쯤 만든 worktree 를 지운 뒤
+  ⓒ sparse 없이 `git -C $W checkout -q HEAD -- tools db` 로 두 폴더만 꺼낸다 (②–⑤ 는 아래 블록 그대로). 아래 (a) 블록의 ① 세 줄은 이 꼴로 읽는다.
 
 ## 1. 도구 판 (결과 전 커밋 `c03ef69e1`)
 
