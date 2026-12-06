@@ -1,0 +1,16 @@
+=========================================================================
+AGY INDEPENDENT RECHECK SUITE — SUY2D-R1-1206 (0 MPM steps)
+=========================================================================
+[1] check_k02_r1_rules.py rc=0, byte-exact=True
+    script_sha256=85a31406fe9a6e05b7cee593ca62c361318c2dd53831d67d7aca9d85881ae85f
+    output_sha256=15d114948d6b14d8182e75000b7727fc4c5d47dda529dc586a0bca01a268c010
+[2] 81-state exhaustive classify_r1 audit: non_clean=80/81, leaks_to_verdict=0
+[3] P3-01 nuance (A16 censored + F16 marginal u=0.9817): verdict=미정, one_sided=L_s >= 0.018452
+[4] Pinned driver line checks (L1259 c_p, L1261 dt=0.30/(grid*c_p), L1389 U4, L1426 max): OK
+    P2-01 CE-NaN-end: tops=[0.2,0.1,0.05,nan] -> u4_neg=0, h_sep=0.629030, e=0.067908, tech_r1=[]
+    P2-01 CE-NaN-mid: tops=[0.2,nan,0.05,0.0] -> u4_neg=0, h_sep=0.629030, e=0.067908, tech_r1=[]
+[5] Wave 1C preregistration (L44,76,80,87) & 3D benchmark (L1974-1993,4670,4832) line checks: OK
+[6] s101 g12 A 0.95*e_max = 0.170004 (r1 L163 0.170004); P3-02 stale L233=True vs L236 confirmed=True
+[7] Band arithmetic: m(0.72, 4/3)=4.3451; documented limitation (opp-sign p=0.72, c=+-1.2): Delta=0.03752, L(16)=0.32602 > band_r1=0.26509 (known limit in r1 §3/§7)
+
+ALL INDEPENDENT SUY2D-R1 CHECKS COMPLETED (0 MPM steps).
