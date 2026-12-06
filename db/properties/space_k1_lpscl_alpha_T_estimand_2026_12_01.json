@@ -458,5 +458,14 @@
     "속도 (참고 · 10 스텝)": "416 default ≈ 32 ps/h (카드 §4c 어림 35) · 1,404 default ≈ 12 ps/h · turbo 걸음 시간은 컴파일이 섞여 비교하지 않는다",
     "남은_시작_조건": "없음 — 다음 = kgy 새 캠페인 루트 plan seal → 첫 잡 (--k1_first_job · 직렬 하나)",
     "status": "기록 — 개정 6 시작 조건 ② · ③ 의 판정 (기계 검증 · K1 보고량 값이 아니다)"
+  },
+  "⏩_개정_6_봉인_첫_잡_kgy_2026_12_07 (기록 · α 결과 아님)": {
+    "루트": "kgy ~/work/runs/k1_alpha_kgy_2026_12_07 (새 캠페인 루트 · 개정 6)",
+    "코드": "worktree ~/work/k1_wt = 2b87799e (바꾸지 않는다) · k1_alpha 699ae43f… · 드라이버 88d31fe2… · V0 9754324c…",
+    "지문_미리_보기": "통과 — UMA 체크포인트 07068e9c76702ca1… (파일 하나 · 원장 uma_checkpoint_provenance_2026_09_13 기준과 같다) · torch 2.8.0+cu128 · fairchem 2.21.0 · RTX 3090 · 도구 커밋 깨끗",
+    "봉인": "plan seal · plan check — 봉인 해시 9e32fdda404b64e5… · 카드 해시 맞음 · 결정 0 건 · ① 34 · ② 14 런",
+    "첫_잡": "2026-12-07 02:49 KST tmux k1_q · --k1 queue --k1_first_job · 첫 잡 지문 기준 (k1_env_reference.json · 2026-12-06T17:49:35Z) · 시작 때 카드 3,787 MiB (다른 사람 화면 앱) · G1 EOS 끝 (30 초 안 · 0.01 GPU-h) · G9 포논 진행 — 첫 MD (G-mode NVT 253.15 K) 앞 'G1 통과 결정' 에서 스스로 멈출 차례",
+    "다음": "G1 판정 = k1_alpha.py g1 --root <루트> --points <루트>/g1/eos_points.json --apply (카드 §4 G1 · 결과 전 규칙 · 떨어지면 MD 를 던지지 않는다) → 큐 다시 (--k1_first_job 없이)",
+    "status": "기록 — 개정 6 의 봉인 · 첫 잡 시작 (기계 기록 · K1 보고량 값이 아니다)"
   }
 }
