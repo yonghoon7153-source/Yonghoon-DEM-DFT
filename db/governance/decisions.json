@@ -16673,6 +16673,72 @@
         "근거_발화": "사용자 2026-12-02 '권고대로 하고' (권고: K1 을 ibb 로 옮기되 처음엔 카드대로 직렬 하나 · 보정 뒤 나누기 결정 / ③ 사면체 자리 MD 기계 = ibb / 11-09 기록의 ibb 주소 가림)",
         "decision_digest": "sha256:336bbe69c44dc5645015c0355525a7f1a9fccb22aabe48da753008c963a08ea4"
       }
+    },
+    {
+      "id": "D-2026-12-06-li-tetra-site-occupancy-amend3-kgy",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "lpscl.li_site_occupancy.tetrahedral",
+      "slot": "li_tetra_site_occupancy_amend_kgy",
+      "applies_to": {
+        "systems": [
+          "comp1",
+          "modelc"
+        ],
+        "tasks": [
+          "li_tetrahedral_site_occupancy"
+        ],
+        "methods": [
+          "uma-s-1p1-omat"
+        ],
+        "use_cases": [
+          "internal",
+          "mechanism_reading"
+        ]
+      },
+      "title": "③ Li 24g/48h 사면체 자리 카드 개정 3 (결과 전) — 기계 ibb → kgy (개정 2 의 기계 칸을 덮는다)",
+      "statement": "카드 키 '⏩_개정_3_기계_kgy_2026_12_06 (결과 전 · 판독 0 건)' 이 내용이다 — 보고량 · 게이트 · 판정 그대로 · 기계만 kgy (tmux 러너 · 처음 계획) · modelc 기존 궤적은 gabia → kgy · comp1 새 런은 kgy · 블록 0 (a) ② 의 드라이버 지문은 새 값 (K1 경로만 덧붙음 · 옛 경로 그대로).",
+      "rationale": "kgy 가 비었다 (DEM-MPM 끝) · ibb 8 장이 다른 사용자 잡으로 다 차 있다 · 사용자가 기계 배정을 맡겼다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "card": "db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json",
+      "amends": [
+        "D-2026-12-01-li-tetra-site-occupancy",
+        "D-2026-12-01-li-tetra-site-occupancy-amend1",
+        "D-2026-12-02-li-tetra-site-occupancy-amend2-ibb"
+      ],
+      "track": {
+        "name": "우리 DFT 기준선",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-06",
+          "session": "대피 세션 claude/evac-2026-12-02"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-06",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자 · 위임)",
+          "note": "결과 전 · 계산 0 건 — 사용자 2026-12-06 'dem-mpm 관련해서 일은 다 끝났어' · '관련해서 마음대로 하고 예를들어 ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼' (기계 배정 위임)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-06T09:20:36Z",
+        "commit": "8bafcf442973730b70fcd272ca0c86969bc3b0ff",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-06 'dem-mpm 관련해서 일은 다 끝났어' · '관련해서 마음대로 하고 예를들어 ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼' (기계 배정 위임)",
+        "decision_digest": "sha256:64a4f2ce973df9661002ee66d03ba6ab30f98f865f5165dbddadc232de32075c"
+      }
     }
   ]
 }

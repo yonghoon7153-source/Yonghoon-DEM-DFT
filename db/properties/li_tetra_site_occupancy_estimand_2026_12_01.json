@@ -115,5 +115,20 @@
   "바뀌지_않는_것": "보고량 · 게이트 G0–G6 · 판정 규칙 · 비용 어림 (단계 1 ≈ 30 · 단계 2 ≈ 60 GPU-h · kgy 3090 기준 — ibb 값은 보정 뒤)",
   "실행_꼴": "tmux 러너가 아니라 Slurm 잡 (sbatch · GPU 1 장) — 러너 감싸기는 블록 0 전에 · 띄우기 전 nvidia-smi 확인 줄은 Slurm 배정 GPU 라 '다른 사용자 점유' 대신 잡 안 nvidia-smi 기록으로 바꾼다",
   "status": "active — 사용자 2026-12-02 '권고대로 하고' (권고: K1 을 ibb 로 옮기되 처음엔 카드대로 직렬 하나 · 보정 뒤 나누기 결정 / ③ 사면체 자리 MD 기계 = ibb / 11-09 기록의 ibb 주소 가림) · 결정 D-2026-12-02-li-tetra-site-occupancy-amend2-ibb"
+ },
+ "⏩_개정_3_기계_kgy_2026_12_06 (결과 전 · 판독 0 건)": {
+  "근거": "사용자 2026-12-06 'dem-mpm 관련해서 일은 다 끝났어' · '관련해서 마음대로 하고 예를들어 ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼' (기계 배정 위임) · ibb RTX 3090 8 장이 12-06 18:17 에 전부 다른 사용자 잡으로 차 있었다 (사용자 화면 · gpu02 · gpu03 GRES_USED 4/4) · kgy 는 비었다 · 원래 블록 0 이 kgy 용으로 준비돼 있었다 (kb/projects/li_tetra_site_kgy_block0_2026_12_01.md)",
+  "기계": "ibb → kgy (개정 2 의 기계 칸만 덮는다 · tmux 러너 · RTX 3090 24 GB 한 장 — 처음 계획 그대로)",
+  "옮길_것": "modelc 기존 궤적 9 런 (27 파일) 은 gabia → kgy (블록 0 (b) · kgy 에서 scp · 비밀번호 없이 된다 10-30 실측) · comp1 새 런은 kgy 에서",
+  "드라이버_지문": {
+   "옛": "c3e2d358ee53cefab7c0c4a05ff6eea7ec322d2a75993643c302ada725f155a9",
+   "새": "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7",
+   "까닭": "블록 0 문서 (12-01 · 도구 커밋 c03ef69e1) 뒤 K1 도구 커밋 넷 (bf6e4f7c3 · 5980e94b1 · c283913e4 · 688b7cb8e) 이 드라이버에 K1 경로만 덧붙였다",
+   "옛_경로가_그대로인_근거 (12-06 이 세션 · diff 대조)": "바뀐 곳 = 머리 설명 (K1 절) · import (Stationary · itertools · os · platform) · selftest 끝에 _k1_selftest 호출 · K1 함수 묶음 · main 의 '--k1' 갈림 (그 인자가 있을 때만) · --ensemble 인자 (기본 langevin_nvt · 옛 경로는 NPT 를 거부) — Langevin NVT 루프 · MSD · 저장은 안 바뀜 · 드라이버 selftest 48/48 (옛 15 그대로 + K1 33)",
+   "쓰는_법": "블록 0 (a) ② 의 드라이버 지문 줄을 새 값으로 바꾼다 · 나머지 여덟 지문은 그대로 맞다 (12-06 대조)"
+  },
+  "바뀌지_않는_것": "보고량 · 게이트 G0–G6 · 판정 규칙 · 비용 어림 (단계 1 ≈ 30 · 단계 2 ≈ 60 GPU-h · kgy 3090 기준) · 분석 env 고정 (Python 3.12 · site-analysis 1.11.0)",
+  "실행_꼴": "kgy tmux 러너 (개정 2 의 'Slurm 잡으로 감싸기' 는 필요 없어진다) · 블록 0 = 점검만 (계산 0) → 블록 1 = comp1 런",
+  "status": "active — 사용자 2026-12-06 'dem-mpm 관련해서 일은 다 끝났어' · '관련해서 마음대로 하고 예를들어 ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼' (기계 배정 위임) · 결정 D-2026-12-06-li-tetra-site-occupancy-amend3-kgy"
  }
 }

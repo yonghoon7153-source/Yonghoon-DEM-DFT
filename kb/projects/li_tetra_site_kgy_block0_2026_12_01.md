@@ -1,7 +1,7 @@
 ---
 title: ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 tags: [ionic, md, site-analysis, argyrodite, kgy, block0, tetra-site, provenance]
 status: 블록 0 준비 (결과 전 · 계산 0 건) — 개정 1 비준 대기 · kgy 는 지금 다른 작업 중이라 comp1 런 (블록 1) 은 그 뒤
 confidence: medium
@@ -21,6 +21,14 @@ evidenceScope: multi-source-primary
 `kb/reviews/claude_EW_reconcile_li_tetra_site_occupancy_card_tool_2026_12_01.md`.
 이 블록은 **값을 내지 않는다** (p_k · q · G6 β 0 건) — 환경 · 지문 · 옛 궤적 전송과 기록 대조만 한다.
 
+## 0. ⏩ 12-06 개정 3 — 다시 kgy (이 블록을 그대로 쓴다)
+
+카드 키 `⏩_개정_3_기계_kgy_2026_12_06` · 결정 `D-2026-12-06-li-tetra-site-occupancy-amend3-kgy` (사용자 12-06 기계 배정 위임 · active).
+개정 2 (12-02 · 기계 ibb · Slurm 감싸기) 의 기계 칸을 덮는다 — DEM-MPM 이 끝나 kgy 가 비었고, ibb 8 장은 12-06 18:17 에 다른 사용자 잡으로 다 차 있었다.
+이 문서의 블록에서 바뀐 것 둘 (12-06):
+- 브랜치 `B` = 이 대피 세션 브랜치 `claude/evac-2026-12-02` (대피 규칙 — 원격 블록의 fetch 도 세션 브랜치).
+- ② 의 드라이버 지문 = 새 값 `88d31fe2…` — 12-01 뒤 K1 커밋이 K1 경로만 덧붙였다 (옛 Langevin NVT 경로 그대로 · 드라이버 selftest 48/48 · 대조 근거는 카드 개정 3 `드라이버_지문`). 나머지 여덟 지문은 12-06 대조에서 그대로 맞다.
+
 ## 1. 도구 판 (결과 전 커밋 `c03ef69e1`)
 
 | 파일 | sha256 | 무엇 |
@@ -31,7 +39,7 @@ evidenceScope: multi-source-primary
 | `tools/ionic/msd_diffusive_check.py` | `a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce` | G6 (`framework_split`) |
 | `tools/modelc_v3/aimd_mlip.py` | `087880265631c2674411353a0859841252680662cfe3b12fec7f66359275b404` | G6 종별 MSD |
 | `tools/comp1_v3/b2o3_all_bond_lengths.py` | `5b0d3b8e149c54c378e844a4d88669d133cfe56f8d884ca29eac1b950138bbc1` | G6 결합 S · 자유 S 가르기 |
-| `tools/modelc_v3/disorder_ensemble_diffusion.py` | `c3e2d358ee53cefab7c0c4a05ff6eea7ec322d2a75993643c302ada725f155a9` | MD 드라이버 (블록 1 comp1 런) |
+| `tools/modelc_v3/disorder_ensemble_diffusion.py` | ~~`c3e2d358…`~~ → **`88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7`** (12-06 개정 3 · K1 경로만 덧붙음) | MD 드라이버 (블록 1 comp1 런) |
 | `db/structures/comp1_V0_k444.xyz` · `db/structures/modelc_V0_k663.xyz` | `9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332` · `dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6` | V0 |
 
 시험 (이 세션 · 합성 자료만 · 실제 궤적 0): selftest **333** (음성 192) · 변이 **전수 250/250 빨강 (도구 231 · 러너 19 · 첫 판의 생존 1 = settings 가 계를 고정한 변이 → 새 시험으로 잡음)**.
@@ -43,7 +51,7 @@ evidenceScope: multi-source-primary
   도구 지문 · 분석 env (없을 때만 만든다) · selftest · uma env 확인 · (b) gabia 의 옛 modelc 궤적 9 개 받기 · sha256 대조 · 카드 설정 대조 (`settings` — 기록만 · 계산 없음).
 - 안 한다: GPU (`nvidia-smi` 는 읽기만) · MD · `occupancy` · `g6` · `readout`.
 - 인증을 묻는 줄 없음 (`git fetch` · ssh/scp `BatchMode` — kgy → gabia 는 비밀번호 없이 된다 · 10-30 실측).
-- ⚠ 블록은 이 커밋이 `origin claude/friendly-meitner-lldvar` 에 올라간 뒤에만 돈다 (② 지문이 다르면 멈춘다).
+- ⚠ 블록은 이 커밋이 `origin claude/evac-2026-12-02` 에 올라간 뒤에만 돈다 (② 지문이 다르면 멈춘다 · 12-06 개정 3 — 처음엔 friendly).
 
 ## 3. 붙여넣기 블록 (kgy)
 
@@ -51,7 +59,7 @@ evidenceScope: multi-source-primary
 
 ```bash
 # 검사용 (계산 없음 · run 아님 · GPU 안 씀) — CPU 파이썬 selftest ≈ 2 분 · 분석 env 가 없으면 conda/pip 로 한 번 만든다
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/lldvar; W=$HOME/wt_tetra_occ
+B=claude/evac-2026-12-02; MAIN=$HOME/lldvar; W=$HOME/wt_tetra_occ
 CONDA=/home/kgy/apps/miniforge3/bin/conda; SA=/home/kgy/apps/miniforge3/envs/sa312/bin/python; UMA=/home/kgy/apps/miniforge3/envs/uma/bin/python
 ( echo "검사용 (계산 없음 · run 아님 · GPU 안 씀)" \
  && echo "== ⓪ kgy 지금 (기록만)" && nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader | sed 's/^/  GPU /' \
@@ -68,7 +76,7 @@ CONDA=/home/kgy/apps/miniforge3/bin/conda; SA=/home/kgy/apps/miniforge3/envs/sa3
       "a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce  tools/ionic/msd_diffusive_check.py" \
       "087880265631c2674411353a0859841252680662cfe3b12fec7f66359275b404  tools/modelc_v3/aimd_mlip.py" \
       "5b0d3b8e149c54c378e844a4d88669d133cfe56f8d884ca29eac1b950138bbc1  tools/comp1_v3/b2o3_all_bond_lengths.py" \
-      "c3e2d358ee53cefab7c0c4a05ff6eea7ec322d2a75993643c302ada725f155a9  tools/modelc_v3/disorder_ensemble_diffusion.py" \
+      "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7  tools/modelc_v3/disorder_ensemble_diffusion.py" \
       "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332  db/structures/comp1_V0_k444.xyz" \
       "dc0f8c0c12df6ef6a034e78a9b489b09fd8d472b01f1d9b02e8c860f6410a1e6  db/structures/modelc_V0_k663.xyz" | sha256sum -c - ) \
  && echo "== ③ 분석 env (Python 3.12 · site-analysis 1.11.0 — 없으면 만든다 · 있으면 건드리지 않는다)" \
