@@ -1,0 +1,81 @@
+==========================================================================
+AGY INDEPENDENT RECHECK SUITE — REQ03B-R1-1207 (0 simulation steps)
+==========================================================================
+
+[SECTION 0] INPUT FILE DIGESTS
+  docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md                        sha256=a8567475bdf373b2 bytes=67519
+  docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/check_req03b_r1.py         sha256=e8b7601e8427b43d bytes=26080
+  docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/check_req03b_r1_output.txt sha256=ed9fc922e2ad5ae8 bytes=13171
+  docs/reviews/agy_req03_trackB_evidence_20261206/canepa_li6ps5cl_snapshot.json  sha256=05fa2aef99bd59df bytes=36207
+  docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_summary.json     sha256=95c149bbc8e7e62f bytes=2027
+  docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/canepa_bicrystal_vacuum_check.json sha256=26f7ef9dbdc95e88 bytes=15029
+  docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/lammps_098ffdefa525_bpm_excerpt.json sha256=609f72231d97960a bytes=22072
+
+[SECTION 1] REQ03B-R1-P1-01 — LAMMPS 098ffdefa525 AUTO-HERTZ DETONATION IN G-O
+  Source proof (lammps/lammps @ 098ffdefa525):
+    1) src/BPM/bond_bpm.cpp:134-173  -> overlay/pair no + break yes auto-spawns BPM_UPDATE_SPECIAL_BONDS
+    2) src/BPM/bond_bpm.cpp:229-276,333 -> NO keyword disables it when break yes + overlay/pair no
+    3) src/BPM/bond_bpm.cpp:442-451  -> process_broken(i,j) calls fix_update_special_bonds->add_broken_bond(i,j)
+    4) src/BPM/fix_update_special_bonds.cpp:166-218 -> pre_force clears 1-2 special bits BEFORE pair->compute()
+    5) src/GRANULAR/pair_granular.cpp:214-217 -> factor_lj becomes special_lj[0]=1.0 -> Hertz activates immediately
+  Immediate Hertz repulsion on step_break+1 for broken G-O overlapped pair:
+    a=0.1000 um (a/R=0.200) W=0.11: d_rem= 18.55 nm | F_H=  21.27 uN (  5.1x f_rc), U_H=   157.9 fJ (   45.7x W*Ab)
+    a=0.1000 um (a/R=0.200) W=0.43: d_rem= 16.93 nm | F_H=  18.56 uN (  2.2x f_rc), U_H=   125.7 fJ (    9.3x W*Ab)
+    a=0.2500 um (a/R=0.500) W=0.11: d_rem=131.36 nm | F_H= 400.89 uN ( 24.3x f_rc), U_H= 21064.5 fJ (  975.3x W*Ab)
+    a=0.2500 um (a/R=0.500) W=0.43: d_rem=128.80 nm | F_H= 389.25 uN ( 11.9x f_rc), U_H= 20054.9 fJ (  237.5x W*Ab)
+    a=0.2764 um (a/R=0.553) W=0.11: d_rem=163.94 nm | F_H= 558.92 uN ( 29.1x f_rc), U_H= 36650.9 fJ ( 1388.2x W*Ab)
+    a=0.2764 um (a/R=0.553) W=0.43: d_rem=161.25 nm | F_H= 545.24 uN ( 14.4x f_rc), U_H= 35167.5 fJ (  340.8x W*Ab)
+    a=0.3000 um (a/R=0.600) W=0.11: d_rem=197.14 nm | F_H= 737.03 uN ( 33.9x f_rc), U_H= 58117.7 fJ ( 1868.6x W*Ab)
+    a=0.3000 um (a/R=0.600) W=0.43: d_rem=194.34 nm | F_H= 721.39 uN ( 16.8x f_rc), U_H= 56076.3 fJ (  461.2x W*Ab)
+    a=0.4000 um (a/R=0.800) W=0.11: d_rem=396.69 nm | F_H=2103.87 uN ( 62.9x f_rc), U_H=333835.0 fJ ( 6037.7x W*Ab)
+    a=0.4000 um (a/R=0.800) W=0.43: d_rem=393.46 nm | F_H=2078.21 uN ( 31.4x f_rc), U_H=327075.7 fJ ( 1513.2x W*Ab)
+
+[SECTION 2] Q1 & Q2 — CUBIC PLANE SEPARATION & Td DOUBLE-CANCELLATION
+  Q2 Td checks: C2[100] in Td=True, C2[110] in Td=False | Mirror(100) in Td=False, Mirror(110) in Td=True
+  -> Exact double-error cancellation in r0: (plane swap {100}<->{110}) x (op swap C2<->Mirror)
+  Q1 maxi=5 ( 40 fams): S3 ps4_only miss=1/11 [('230_0.05', (5, 1, 0), (3, 1, 0))] | ALL24 ps4_only miss=4/24 | ALL24 th+ps4 miss=0/24 | min S3 margin=2.34 (130_0.07: (2, 1, 0) vs (3, 1, 0))
+  Q1 maxi=8 (118 fams): S3 ps4_only miss=3/11 [('02-1_0.22', (1, 1, 0), (8, 7, 1)), ('230_0.05', (5, 1, 0), (7, 2, 0)), ('320_0.06', (5, 1, 0), (8, 1, 0))] | ALL24 ps4_only miss=6/24 | ALL24 th+ps4 miss=0/24 | min S3 margin=1.03 (130_0.07: (2, 1, 0) vs (8, 4, 1))
+    130_0.07: meas(dz=2.259, A/P=114.1) vs true (2, 1, 0)(dz=2.27, A/P=115.4, max_err=1.2%) vs rival (8, 4, 1)(dz=0.56, A/P=464.5, max_err=307.3%)
+    230_0.05: meas(dz=0.985, A/P=262.6) vs true (5, 1, 0)(dz=1.00, A/P=263.2, max_err=1.1%) vs rival (6, 1, 0)(dz=0.84, A/P=313.9, max_err=19.5%)
+    320_0.06: meas(dz=0.974, A/P=267.3) vs true (5, 1, 0)(dz=1.00, A/P=263.2, max_err=2.3%) vs rival (7, 1, 1)(dz=1.42, A/P=184.3, max_err=46.1%)
+
+[SECTION 3] Q4-Q6 — 54-RUN ARITHMETIC, K_n=E/d k_s AMBIGUITY, LATERAL BC
+  Q5 run count: base=36 (3x12) + sensitivity=18 (8x2+2) = 54 runs
+  P2-02 Voigt E_aff (lam=1.20, Z=6/8/10) [flat_punch + Mindlin       ]: [9.31, 12.42, 15.52] GPa
+  P2-02 Voigt E_aff (lam=1.20, Z=6/8/10) [BPM E/d + ks=0.783*kr_BPM  ]: [8.47, 11.3, 14.12] GPa
+  P2-02 Voigt E_aff (lam=1.20, Z=6/8/10) [BPM E/d + ks=Mindlin(fixed)]: [8.79, 11.71, 14.64] GPa
+  P2-02 Voigt E_aff (lam=1.20, Z=6/8/10) [BPM E/d + ks=G*Ab/d (beam) ]: [6.63, 8.83, 11.04] GPa
+  Q4/Q6 K_BPM/K_punch at a/R=0.80 (a=0.40 um): 1.8290 (stiffer than flat_punch)
+  P2-03 Fixed L_x,L_y uniaxial-strain M/E: nu_eff=0.25 -> 1.200x, nu=0.356 -> 1.649x
+
+[SECTION 4] Q7 & LAMMPS SOURCE AUDIT (u_s, fabs(Fr), ebond, B3/T5 PRECISION)
+  Q7 CONFIRMED: bond_bpm_rotational.cpp:334,564 -> Fs = Ks * |r| * gamma (u_s = |r| alpha is EXACT)
+  P2-01 COMPRESSION BREAKING: cpp:482 (default frame average) uses fabs(Fr)/Fcr vs rst:99 signed Fr/Fcr
+    Transverse Poisson check in A3 (W=1.02 vs 0.11): nu*sqrt(1.02/0.11) = 1.0841 (> 1.0!)
+  P2-04 EBOND: cpp:487,918,1243 returns unsmoothed quadratic ebond (1.5x true W*Ab when smooth yes)
+  B3 exact residuals: B3_4 |dB_g|=7.82e-12, |dfr_g|=9.77e-15, B3_3 |dfs_g|=5.71e-13 (< 1e-11), |dW_g|=2.84e-11
+  T5 (exact u_sc/u_c): n=665 B_loc=0.998707 fr_loc=0.499956 fs_loc=0.498751 | global |fr_g-0.5|=1.94e-03 | break n=666
+  T5 (literal 1.276 ): n=665 B_loc=0.998551 fr_loc=0.499956 fs_loc=0.498596 | global |fr_g-0.5|=1.94e-03 | break n=666
+  T5 step-1 |r_i x r_c| = 4.287e-06 um^2 (>> EPSILON=1e-10 by 4.3e+04x)
+
+[SECTION 5] Q8-Q9 — VELOCITY-VERLET dt, T8 store_data() GUARD, A2 & JENSEN
+  P3-03 T8 guard: bond_bpm.cpp:536-546 calls store_data() on first run -> run 0 required before displace_atoms
+  VV T8 dimer /200: w*dt=0.0314 rad, period_err=-0.0041%, max_dE/E=2.468e-04
+  VV Agg Z=8  /100: w*dt=0.1257 rad, period_err=-0.0659%, max_dE/E=3.963e-03
+  VV Agg Z=10 /100: w*dt=0.1405 rad, period_err=-0.0824%, max_dE/E=4.959e-03
+  VV Agg Z=10 /200: w*dt=0.0702 rad, period_err=-0.0206%, max_dE/E=1.235e-03
+  VV Agg Z=10 /400: w*dt=0.0351 rad, period_err=-0.0051%, max_dE/E=3.085e-04
+
+[SECTION 6] Q10 — XIE CARD CROSS-CHECKS & 24-CELL PERIODIC BICRYSTAL PROOF
+  Q10-3 PROOF (all 24 Li6PS5Cl JSONs @ 1497dd208fdd): GB max_z_gap = [0.394, 1.635] A (0 A vacuum!), V/atom = [18.97, 20.83] A^3/at -> periodic bicrystal with 2 GBs/cell (1/2S)
+  Q10-3 SLAB  (all 24 Li6PS5Cl JSONs): Slab max_z_gap = [17.51, 25.47] A (>= 15 A vacuum -> 2 free surfaces/cell)
+  Q10-4 Table S4 Li2S    : K_gb(E/2)=0.0897, K_gb(E)=0.1268 (tab 0.127), K_bulk=0.2364 (tab 0.236)
+  Q10-4 Table S4 Na2S    : K_gb(E/2)=0.0647, K_gb(E)=0.0915 (tab 0.09), K_bulk=0.1554 (tab 0.155)
+  Q10-4 Table S4 Li6PS5Cl: K_gb(E/2)=0.0375, K_gb(E)=0.0531 (tab 0.038), K_bulk=0.1049 (tab 0.105)
+
+[SECTION 7] Q11 — QUANTIFIER, NUMBER & FIG(a)/T2 COVERAGE AUDIT
+  Q11 quantifiers verified: S3=11/11, stoich=3/3 Sigma1 (high-angle 0/3), high-angle=4/11 non-stoich, 0<theta<15 deg = 0/24
+  P3-02 Fig.(a) curves [0.11, 0.31, 0.317, 0.44, 0.5, 0.56] vs T1/T2 [0.11, 0.28, 0.43, 0.56, 1.02] -> not in T1/T2: [0.31, 0.317, 0.44, 0.5]
+  Q11 stale-phrase check outside '옛' lines: 0/6 hits (PASS)
+
+ALL REQ03B-R1-1207 INDEPENDENT VERIFICATION CHECKS COMPLETED (0 simulation steps).

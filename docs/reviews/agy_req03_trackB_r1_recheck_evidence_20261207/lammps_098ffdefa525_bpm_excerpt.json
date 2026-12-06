@@ -1,0 +1,484 @@
+{
+  "source_repo": "https://github.com/lammps/lammps",
+  "source_commit_sha": "098ffdefa525",
+  "release_tag_cited_in_draft": "stable_30Sep2026_update1",
+  "files": [
+    {
+      "path": "src/BPM/bond_bpm.cpp",
+      "sha256": "5e974f1c5aa6c17a9e73ea5afe2b47960e708ac86534593c4b2114edf4286b3a",
+      "n_lines": 639,
+      "snippets": [
+        {
+          "lines": "L60-L64",
+          "note": "Default flags: overlay_flag=0, break_flag=1, ignore_special_flag=0",
+          "code": [
+            "60:   overlay_flag = 0;",
+            "61:   property_atom_flag = 0;",
+            "62:   break_flag = 1;",
+            "63:   ignore_special_flag = 0;",
+            "64:   nvalues = 0;"
+          ]
+        },
+        {
+          "lines": "L134-L174",
+          "note": "BondBPM::init_style() unconditionally spawns BPM_UPDATE_SPECIAL_BONDS when overlay/pair no and break yes",
+          "code": [
+            "134:   if (!ignore_special_flag && break_flag) {",
+            "135:     if (overlay_flag) {",
+            "136:       if (id_fix_update_special_bonds) {",
+            "137:         modify->delete_fix(id_fix_update_special_bonds);",
+            "138:         delete[] id_fix_update_special_bonds;",
+            "139:         id_fix_update_special_bonds = nullptr;",
+            "140:       }",
+            "141:     } else {",
+            "142:       // Require atoms know about all of their bonds and if they break",
+            "143:       if (force->newton_bond)",
+            "144:         error->all(FLERR,",
+            "145:                    \"With overlay/pair no and break yes, BPM bond styles require Newton bond off\");",
+            "146: ",
+            "147:       // special lj must be 0 1 1 to exclude pair forces between bonded particles",
+            "148:       if (force->special_lj[1] != 0.0 || force->special_lj[2] != 1.0 || force->special_lj[3] != 1.0)",
+            "149:         error->all(FLERR,",
+            "150:                    \"With overlay/pair no, BPM bond styles require special LJ weights = 0,1,1\");",
+            "151:       // special coulomb must be 1 1 1 to ensure all pairs are included in the",
+            "152:       //    neighbor list and 1-3 and 1-4 special bond lists are skipped",
+            "153:       if (force->special_coul[1] != 1.0 || force->special_coul[2] != 1.0 ||",
+            "154:            force->special_coul[3] != 1.0)",
+            "155:         error->all(FLERR,",
+            "156:                    \"With overlay/pair no and break yes, BPM bond styles requires special Coulomb \"",
+            "157:                    \"weights = 1,1,1\");",
+            "158: ",
+            "159:       if (id_fix_dummy_special) {",
+            "160:         // check if an update fix already exists, if so use it",
+            "161:         auto fixes = modify->get_fix_by_style(\"UPDATE_SPECIAL_BONDS\");",
+            "162:         if (!fixes.empty() ) {",
+            "163:           fix_update_special_bonds = dynamic_cast<FixUpdateSpecialBonds *>(fixes[0]);",
+            "164:         } else {",
+            "165:           id_fix_update_special_bonds = utils::strdup(\"BPM_UPDATE_SPECIAL_BONDS\");",
+            "166:           auto *newfix = modify->replace_fix(",
+            "167:             id_fix_dummy_special,",
+            "168:             fmt::format(\"{} all UPDATE_SPECIAL_BONDS\", id_fix_update_special_bonds), 1);",
+            "169:           fix_update_special_bonds = dynamic_cast<FixUpdateSpecialBonds *>(newfix);",
+            "170:         }",
+            "171:         delete[] id_fix_dummy_special;",
+            "172:         id_fix_dummy_special = nullptr;",
+            "173:       }",
+            "174:     }"
+          ]
+        },
+        {
+          "lines": "L229-L276",
+          "note": "BondBPM::settings() supported keywords: only store/local, overlay/pair, break (no flag to suppress UPDATE_SPECIAL_BONDS)",
+          "code": [
+            "229:   while (iarg < narg) {",
+            "230:     if (strcmp(arg[iarg], \"store/local\") == 0) {",
+            "231:       nvalues = 0;",
+            "232:       id_fix_store_local = utils::strdup(arg[iarg + 1]);",
+            "233:       store_local_freq = utils::inumeric(FLERR, arg[iarg + 2], false, lmp);",
+            "234:       pack_choice = new FnPtrPack[narg - iarg - 1];",
+            "235:       iarg += 3;",
+            "236:       while (iarg < narg) {",
+            "237:         if (strcmp(arg[iarg], \"id1\") == 0) {",
+            "238:           pack_choice[nvalues++] = &BondBPM::pack_id1;",
+            "239:         } else if (strcmp(arg[iarg], \"id2\") == 0) {",
+            "240:           pack_choice[nvalues++] = &BondBPM::pack_id2;",
+            "241:         } else if (strcmp(arg[iarg], \"time\") == 0) {",
+            "242:           pack_choice[nvalues++] = &BondBPM::pack_time;",
+            "243:         } else if (strcmp(arg[iarg], \"x\") == 0) {",
+            "244:           pack_choice[nvalues++] = &BondBPM::pack_x;",
+            "245:         } else if (strcmp(arg[iarg], \"y\") == 0) {",
+            "246:           pack_choice[nvalues++] = &BondBPM::pack_y;",
+            "247:         } else if (strcmp(arg[iarg], \"z\") == 0) {",
+            "248:           pack_choice[nvalues++] = &BondBPM::pack_z;",
+            "249:         } else if (strcmp(arg[iarg], \"x/ref\") == 0) {",
+            "250:           pack_choice[nvalues++] = &BondBPM::pack_x_ref;",
+            "251:           property_atom_flag = 1;",
+            "252:         } else if (strcmp(arg[iarg], \"y/ref\") == 0) {",
+            "253:           pack_choice[nvalues++] = &BondBPM::pack_y_ref;",
+            "254:           property_atom_flag = 1;",
+            "255:         } else if (strcmp(arg[iarg], \"z/ref\") == 0) {",
+            "256:           pack_choice[nvalues++] = &BondBPM::pack_z_ref;",
+            "257:           property_atom_flag = 1;",
+            "258:         } else {",
+            "259:           break;",
+            "260:         }",
+            "261:         iarg++;",
+            "262:       }",
+            "263:     } else if (strcmp(arg[iarg], \"overlay/pair\") == 0) {",
+            "264:       if (iarg + 1 > narg)",
+            "265:         error->all(FLERR, \"Illegal bond bpm command, missing option for overlay/pair\");",
+            "266:       overlay_flag = utils::logical(FLERR, arg[iarg + 1], false, lmp);",
+            "267:       iarg += 2;",
+            "268:     } else if (strcmp(arg[iarg], \"break\") == 0) {",
+            "269:       if (iarg + 1 > narg) error->all(FLERR, \"Illegal bond bpm command, missing option for break\");",
+            "270:       break_flag = utils::logical(FLERR, arg[iarg + 1], false, lmp);",
+            "271:       iarg += 2;",
+            "272:     } else {",
+            "273:       leftover_iarg.push_back(iarg);",
+            "274:       iarg++;",
+            "275:     }",
+            "276:   }"
+          ]
+        },
+        {
+          "lines": "L332-L335",
+          "note": "ignore_special_flag=1 ONLY when break_flag==0 && overlay_flag==0",
+          "code": [
+            "332:   // If bonds don't break and there's no overlay, can ignore special requirements",
+            "333:   if (break_flag == 0 && overlay_flag == 0)",
+            "334:     ignore_special_flag = 1;",
+            "335: }"
+          ]
+        },
+        {
+          "lines": "L442-L452",
+          "note": "BondBPM::process_broken() notifies fix_update_special_bonds->add_broken_bond(i, j)",
+          "code": [
+            "442:   if (fix_update_special_bonds) {",
+            "443:     // If this processor owns two copies of the bond (i.e. if the domain is periodic and 1 proc thick),",
+            "444:     //   skip instance where larger tag (j) owned",
+            "445:     int check = 1;",
+            "446:     if (i >= nlocal) {",
+            "447:       int imap = atom->map(atom->tag[i]);",
+            "448:       if (imap < nlocal) check = 0;",
+            "449:     }",
+            "450:     if (check) fix_update_special_bonds->add_broken_bond(i, j);",
+            "451:   }",
+            "452: "
+          ]
+        },
+        {
+          "lines": "L536-L547",
+          "note": "BondBPM::pre_compute() runs store_data() on first run setup (T8 run 0 requirement)",
+          "code": [
+            "536: void BondBPM::pre_compute()",
+            "537: {",
+            "538:   if (!fix_bond_history->stored_flag) {",
+            "539:     fix_bond_history->stored_flag = true;",
+            "540: ",
+            "541:     // Calculate substyle-specific bond history data  and save to atom arrays",
+            "542:     store_data();",
+            "543: ",
+            "544:     // Rebuild bondstore array",
+            "545:     fix_bond_history->post_neighbor();",
+            "546:   }",
+            "547: "
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/BPM/fix_update_special_bonds.cpp",
+      "sha256": "7648951052ef38c991fad2b67def62b516dc742bad766f915e4cd3bc387ca480",
+      "n_lines": 323,
+      "snippets": [
+        {
+          "lines": "L47-L53",
+          "note": "setmask: PRE_EXCHANGE | PRE_FORCE",
+          "code": [
+            "47: int FixUpdateSpecialBonds::setmask()",
+            "48: {",
+            "49:   int mask = 0;",
+            "50:   mask |= PRE_EXCHANGE;",
+            "51:   mask |= PRE_FORCE;",
+            "52:   return mask;",
+            "53: }"
+          ]
+        },
+        {
+          "lines": "L166-L218",
+          "note": "FixUpdateSpecialBonds::pre_force() clears 1-2 special-bond bits in active neighbor lists on next step before pair->compute()",
+          "code": [
+            "166: void FixUpdateSpecialBonds::pre_force(int /*vflag*/)",
+            "167: {",
+            "168:   // nothing to do if neighbor lists have not been initialized yet",
+            "169:   if (neighbor->ago < 0) return;",
+            "170: ",
+            "171:   int i1, i2, j, jj, jnum;",
+            "172:   int *jlist, *numneigh, **firstneigh;",
+            "173:   tagint tag1, tag2;",
+            "174:   NeighList *list;",
+            "175: ",
+            "176:   int nlocal = atom->nlocal;",
+            "177:   tagint *tag = atom->tag;",
+            "178: ",
+            "179:   // In theory could communicate a list of broken bonds to neighboring processors here",
+            "180:   // to remove restriction on Newton bond off",
+            "181: ",
+            "182:   for (int ilist = 0; ilist < neighbor->nlist; ilist++) {",
+            "183:     list = neighbor->lists[ilist];",
+            "184: ",
+            "185:     // Skip copied lists, will update original",
+            "186:     if (list->copy) continue;",
+            "187: ",
+            "188:     numneigh = list->numneigh;",
+            "189:     firstneigh = list->firstneigh;",
+            "190: ",
+            "191:     for (auto const &it : new_broken_pairs) {",
+            "192:       tag1 = it.first;",
+            "193:       tag2 = it.second;",
+            "194:       i1 = atom->map(tag1);",
+            "195:       i2 = atom->map(tag2);",
+            "196: ",
+            "197:       // Loop through atoms of owned atoms i j",
+            "198:       if (i1 < nlocal) {",
+            "199:         jlist = firstneigh[i1];",
+            "200:         jnum = numneigh[i1];",
+            "201:         for (jj = 0; jj < jnum; jj++) {",
+            "202:           j = jlist[jj];",
+            "203:           j &= SPECIALMASK;    // Clear special bond bits",
+            "204:           if (tag[j] == tag2) jlist[jj] = j;",
+            "205:         }",
+            "206:       }",
+            "207: ",
+            "208:       if (i2 < nlocal) {",
+            "209:         jlist = firstneigh[i2];",
+            "210:         jnum = numneigh[i2];",
+            "211:         for (jj = 0; jj < jnum; jj++) {",
+            "212:           j = jlist[jj];",
+            "213:           j &= SPECIALMASK;    // Clear special bond bits",
+            "214:           if (tag[j] == tag1) jlist[jj] = j;",
+            "215:         }",
+            "216:       }",
+            "217:     }",
+            "218:   }"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "sha256": "1a57f8a8747963bfc3cec039d064adf0987e8c6efc14e910ffe0774e054de0c4",
+      "n_lines": 1244,
+      "snippets": [
+        {
+          "lines": "L113-L127",
+          "note": "Defaults: smooth_flag=1, frame_style=AVERAGE, damping_style=DERIVATIVE",
+          "code": [
+            "113:   partial_flag = 1;",
+            "114:   smooth_flag = 1;",
+            "115:   normalize_flag = 0;",
+            "116:   writedata = 0;",
+            "117: ",
+            "118:   frame_style = AVERAGE;",
+            "119:   damping_style = DERIVATIVE;",
+            "120: ",
+            "121:   update_flag = 1;",
+            "122:   nhistory = 7;",
+            "123:   id_fix_bond_history = utils::strdup(\"HISTORY_BPM_ROTATIONAL\");",
+            "124: ",
+            "125:   single_extra = 7;",
+            "126:   svector = new double[7];",
+            "127: }"
+          ]
+        },
+        {
+          "lines": "L310-L336",
+          "note": "average_frame_forces: Fr=Kr*(|rc|-|ri|), Fs=Ks*|rc|*gamma (exact u_s = |r| alpha)",
+          "code": [
+            "310:   double Fr_c[3];",
+            "311:   double Fr_elastic_mag = Kr_type * (rc_norm - ri_norm);",
+            "312:   double Fr_mag = Fr_elastic_mag;",
+            "313: ",
+            "314:   // Shear force in C frame",
+            "315:   double ri_dot_rc = MathExtra::dot3(ri, rc);",
+            "316:   double c = ri_dot_rc / (ri_norm * rc_norm);",
+            "317:   double gamma = acos_limit(c);",
+            "318: ",
+            "319:   double rixrc[3], s_hat[3], t_hat[3];",
+            "320:   MathExtra::cross3(ri, rc, rixrc);",
+            "321:   double rixrc_mag = MathExtra::len3(rixrc);",
+            "322: ",
+            "323:   double Fst_c[3] = {0.0, 0.0, 0.0};",
+            "324:   double Tst_c[3] = {0.0, 0.0, 0.0};",
+            "325: ",
+            "326:   double rc_hat[3];",
+            "327:   MathExtra::normalize3(rc, rc_hat);",
+            "328:   double Fs_elastic_mag = 0.0;",
+            "329:   double Fs_mag = 0.0;",
+            "330:   if (rixrc_mag > EPSILON) {",
+            "331:     MathExtra::normalize3(rixrc, t_hat);",
+            "332:     MathExtra::cross3(t_hat, rc_hat, s_hat);",
+            "333:     MathExtra::norm3(s_hat);",
+            "334:     Fs_elastic_mag = Ks_type * rc_norm * gamma;",
+            "335:     Fs_mag = Fs_elastic_mag;",
+            "336:   }"
+          ]
+        },
+        {
+          "lines": "L481-L493",
+          "note": "average_frame_forces: breaking uses fabs(Fr_elastic_mag)/Fcr (breaks in compression!) and ebond is unsmoothed",
+          "code": [
+            "481:   // Breaking criterion (use undamped magnitudes)",
+            "482:   double breaking = fabs(Fr_elastic_mag) / Fcr[type] + Fs_elastic_mag / Fcs[type] +",
+            "483:                     Tb_elastic_mag / Tcb[type] + Tt_elastic_mag / Tct[type];",
+            "484:   if (breaking < 0.0) breaking = 0.0;",
+            "485: ",
+            "486:   // Approximate bond energy:",
+            "487:   ebond = 0.5 * (Kr_type * (rc_norm - ri_norm) * (rc_norm - ri_norm) +",
+            "488: \t      Ks_type * rc_norm * rc_norm * gamma * gamma +",
+            "489:         Kt[type] * psi * psi +",
+            "490:         Kb[type] * theta * theta);",
+            "491: ",
+            "492:   return breaking;",
+            "493: }"
+          ]
+        },
+        {
+          "lines": "L553-L565",
+          "note": "particle_frame_forces: Fr=Kr*(|r|-|r0|), Fs=Ks*|r|*gamma",
+          "code": [
+            "553:   Fr = Kr_type * (r_mag - r0_mag);",
+            "554: ",
+            "555:   // Calculate forces due to tangential displacements (no rotation)",
+            "556:   r0_dot_rb = MathExtra::dot3(r0, rb);",
+            "557:   c = r0_dot_rb * r_mag_inv * r0_mag_inv;",
+            "558:   double gamma = acos_limit(c);",
+            "559: ",
+            "560:   MathExtra::cross3(rb, r0, rb_x_r0);",
+            "561:   MathExtra::cross3(rb, rb_x_r0, s);",
+            "562:   MathExtra::norm3(s);",
+            "563: ",
+            "564:   Fs_mag = Ks_type * r_mag * gamma;",
+            "565: "
+          ]
+        },
+        {
+          "lines": "L726-L736",
+          "note": "particle_frame_forces: signed Fr/Fcr (includes damping) and unsmoothed ebond",
+          "code": [
+            "726:   // Includes damping contribution (unlike in average_frame_forces) for backwards compatibility",
+            "727:   breaking = Fr / Fcr[type] + Fs_mag / Fcs[type] + Tb_mag / Tcb[type] + Tt_mag / Tct[type];",
+            "728:   if (breaking < 0.0) breaking = 0.0;",
+            "729: ",
+            "730:   // Approximate bond energy:",
+            "731:   ebond = 0.5 * (Kr_type * (r_mag - r0_mag) * (r_mag - r0_mag) +",
+            "732:                  Ks_type * r_mag * r_mag * gamma * gamma +",
+            "733:                  Kt[type] * psi * psi +",
+            "734:                  Kb[type] * theta * theta);",
+            "735: ",
+            "736:   return breaking;"
+          ]
+        },
+        {
+          "lines": "L880-L894",
+          "note": "compute(): strict breaking >= 1.0 triggers process_broken(); smooth = 1 - B^4 applied to force only",
+          "code": [
+            "880:     if ((breaking >= 1.0) && break_flag) {",
+            "881:       bondlist[n][2] = 0;",
+            "882:       process_broken(i1, i2);",
+            "883:       continue;",
+            "884:     }",
+            "885: ",
+            "886:     if (smooth_flag) {",
+            "887:       smooth = breaking * breaking;",
+            "888:       smooth = 1.0 - smooth * smooth;",
+            "889:     } else {",
+            "890:       smooth = 1.0;",
+            "891:     }",
+            "892: ",
+            "893:     MathExtra::scale3(smooth, force1on2);",
+            "894: "
+          ]
+        },
+        {
+          "lines": "L917-L920",
+          "note": "compute(): ev_tally_xyz tallies unsmoothed ebond",
+          "code": [
+            "917:     if (evflag)",
+            "918:       ev_tally_xyz(i1, i2, nlocal, newton_bond, ebond, -force1on2[0], -force1on2[1],",
+            "919:                    -force1on2[2], rf[0], rf[1], rf[2]);",
+            "920:   }"
+          ]
+        },
+        {
+          "lines": "L1218-L1244",
+          "note": "single(): returns unsmoothed ebond (doc claims 0.0) and populates svector[0..6]",
+          "code": [
+            "1218:   double smooth = 1.0;",
+            "1219:   if (smooth_flag) {",
+            "1220:     smooth = breaking * breaking;",
+            "1221:     smooth = 1.0 - smooth * smooth;",
+            "1222:     fforce *= smooth;",
+            "1223:   }",
+            "1224: ",
+            "1225:   MathExtra::scale3(smooth, force1on2);",
+            "1226:   svector[0] = ri_norm;",
+            "1227:   if (flipped) {",
+            "1228:     svector[1] = -ri[0];",
+            "1229:     svector[2] = -ri[1];",
+            "1230:     svector[3] = -ri[2];",
+            "1231:     svector[4] = -force1on2[0];",
+            "1232:     svector[5] = -force1on2[1];",
+            "1233:     svector[6] = -force1on2[2];",
+            "1234:   } else {",
+            "1235:     svector[1] = ri[0];",
+            "1236:     svector[2] = ri[1];",
+            "1237:     svector[3] = ri[2];",
+            "1238:     svector[4] = force1on2[0];",
+            "1239:     svector[5] = force1on2[1];",
+            "1240:     svector[6] = force1on2[2];",
+            "1241:   }",
+            "1242: ",
+            "1243:   return ebond;",
+            "1244: }"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "src/GRANULAR/pair_granular.cpp",
+      "sha256": "43ad033a2f386ac8abdd0caf1a358de41ba46ee6876f2c93380455cc5add764c",
+      "n_lines": 978,
+      "snippets": [
+        {
+          "lines": "L214-L218",
+          "note": "pair_granular respects special_lj[sbmask(j)]; clearing 1-2 bits restores factor_lj=1.0 immediately",
+          "code": [
+            "214:       factor_lj = special_lj[sbmask(j)];",
+            "215:       j &= NEIGHMASK;",
+            "216: ",
+            "217:       if (factor_lj == 0) continue;",
+            "218: "
+          ]
+        }
+      ]
+    },
+    {
+      "path": "doc/src/bond_bpm_rotational.rst",
+      "sha256": "3e0f31705397a7d85c47eaa54645697de6b33ee3d39cbb50019c5005920b444e",
+      "n_lines": 356,
+      "snippets": [
+        {
+          "lines": "L97-L101",
+          "note": "Doc writes signed f_r/f_{r,c} (mismatches average_frame_forces fabs(Fr) at cpp:482)",
+          "code": [
+            "97: .. math::",
+            "98: ",
+            "99:    B = \\mathrm{max}\\left\\{0, \\frac{f_r}{f_{r,c}} + \\frac{|f_s|}{f_{s,c}} +",
+            "100:        \\frac{|\\tau_t|}{\\tau_{t,c}} + \\frac{|\\tau_b|}{\\tau_{b,c}} \\right\\}",
+            "101: "
+          ]
+        },
+        {
+          "lines": "L279-L282",
+          "note": "Doc claims single() returns 0.0 (mismatches single() returning ebond at cpp:1243)",
+          "code": [
+            "279: The ``single()`` function of this bond style returns 0.0 for the energy",
+            "280: of a bonded interaction, since energy is not conserved in these",
+            "281: dissipative potentials.  It also returns only the normal component of",
+            "282: the bonded interaction force.  However, the single() function also"
+          ]
+        },
+        {
+          "lines": "L330-L331",
+          "note": "Documented defaults: overlay/pair=no, smooth=yes, break=yes, frame=average, damping=derivative",
+          "code": [
+            "330: The option defaults are *overlay/pair* = *no*, *smooth* = *yes*, *normalize* = *no*, *break* = *yes*, *frame* = *average*, and *damping* = *derivative*",
+            "331: "
+          ]
+        }
+      ]
+    }
+  ]
+}
