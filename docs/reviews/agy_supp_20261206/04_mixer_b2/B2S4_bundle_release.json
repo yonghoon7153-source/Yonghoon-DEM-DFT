@@ -1,0 +1,43 @@
+{
+  "B2_ref_source_sha256": "708b3a688d5a75d8cb65bd987342e7d35c06bc817d853d5386a6e5dae4f7a9bc",
+  "NP": 20,
+  "account_cap": 60,
+  "arms": {
+    "B2S4C": 1.0,
+    "B2S4U": 0.1
+  },
+  "dump_every": 32976,
+  "eval_rev2_frames_1based": [
+    134,
+    233
+  ],
+  "expected_frames": 234,
+  "files": {
+    "assets/B2S4C/Back.stl": "2e7b962d14ced968d8178456feaf2f6a4856edd4b151070c23a8ac1588a461e5",
+    "assets/B2S4C/Drum.stl": "fe821a8ab6db0d94151e9d84bf19cc1fad77abb417cd640bf4577c2f87279730",
+    "assets/B2S4C/Front.stl": "443f9c3c859b2562dc041cde2af712fdfc4ab0225032ebb9420267c781843c81",
+    "assets/B2S4C/deck_meta.json": "7bdd5ceafc91f268d0e814de6683124bc62d889f0ba775a4187fdb9bc08e9a02",
+    "assets/B2S4C/in.mixer": "13c4764614f10a8c405e3ff2ce57b39b381937ea02d2707f55890e083f856a3a",
+    "assets/B2S4U/Back.stl": "2e7b962d14ced968d8178456feaf2f6a4856edd4b151070c23a8ac1588a461e5",
+    "assets/B2S4U/Drum.stl": "fe821a8ab6db0d94151e9d84bf19cc1fad77abb417cd640bf4577c2f87279730",
+    "assets/B2S4U/Front.stl": "443f9c3c859b2562dc041cde2af712fdfc4ab0225032ebb9420267c781843c81",
+    "assets/B2S4U/deck_meta.json": "5473c03bfbfe6ec286d2244105ee23a76f3231e6edd85edad7a8b76a62f68b53",
+    "assets/B2S4U/in.mixer": "286d58e7618e9fb1d23313eda63c7d105ec8224a8ce734f03d82f1b4d2d63014",
+    "control/runtime_reference.json": "c30eeb8b6b52a7276e292421f37ce213a950f273f67ea14e2fba802e8efd82da",
+    "fr_pair.py": "f74713a302702ed9b7f28a3e881a191dc54f8f8baf8cc9d3f5427fd91db9ed6b",
+    "lib/job_start.py.txt": "5e140635336be247ee3a776be58b2b3eb8679562c02bfc9cb593e27c24276b91",
+    "lib/mixer_b1_pair_ibb.py": "02b61efb9fdd6c6296cd6669e3885e665befad3e9bad47b8a54e0aa42eb72458",
+    "lib/mixer_e0_pilot_ibb.py": "dc31f871701cab595905d99fad1cd9377f02e24989b48c1175732e92ec82107e",
+    "lib/mixer_rotation_n0_ibb.py": "db75434568338845bcdfd357d9608d0788ded31b4c90fae36cf68f5668b4cfff",
+    "worker.sh": "5b6cee567104a2fb948ab680af663b93f756825bec6111df8134c592dff4dac8"
+  },
+  "fr": 0.0827,
+  "hours": 48,
+  "max_pair_cpus": 40,
+  "pin": "489e0f0e62c3b70df66b335038cb26726f3a2e24",
+  "prereg": "docs/reviews/mixer_b2_multiseed_20261202/preregistration.md",
+  "rpm": 76.67653377936789,
+  "seed": 104395301,
+  "t0_ordinal": 34,
+  "wave": 3
+}

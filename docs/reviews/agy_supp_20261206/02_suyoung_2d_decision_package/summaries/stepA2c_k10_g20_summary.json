@@ -1,0 +1,2377 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+  "physics_result": false,
+  "slim_3b_n64": true,
+  "full_memo32_stage3_complete": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "registration": "suyoung_planA_step2c_g20_and_k02g16_20261203",
+  "phase": "k10_g20",
+  "timestamp_utc": "2026-12-04T12:31:22+00:00",
+  "wall_s": 72317.76,
+  "env": {
+    "python": "3.14.4",
+    "numpy": "2.5.5",
+    "rss_metric_note": "Linux ru_maxrss process cumulative high-water mark in MiB (None on Windows)",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "n_arms": 9,
+  "n_file_complete": 9,
+  "n_target_reached": 9,
+  "dispositions": {
+    "K10_F00_g20_s101": "TARGET_REACHED",
+    "K10_F05_g20_s101": "TARGET_REACHED",
+    "K10_S_g20_s101": "TARGET_REACHED",
+    "K10_F00_g20_s202": "TARGET_REACHED",
+    "K10_F05_g20_s202": "TARGET_REACHED",
+    "K10_S_g20_s202": "TARGET_REACHED",
+    "K10_F00_g20_s303": "TARGET_REACHED",
+    "K10_F05_g20_s303": "TARGET_REACHED",
+    "K10_S_g20_s303": "TARGET_REACHED"
+  },
+  "pinned_drivers": {
+    "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
+    "scripts/suyoung_planA_step2_driver.py": "c2c33832797305891499e252922c643c16e083717adeb5906d96860e456cb9f8"
+  },
+  "pinned_sources": {
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08"
+  },
+  "crosscheck_ok": true,
+  "diffs": {
+    "d_phi_m": 0.0,
+    "d_phi_d": 2.220446049250313e-16,
+    "d_p_bot_over_E": 0.0,
+    "d_o10": 9.540979117872439e-18
+  },
+  "analysis": {
+    "baseline_sources": [],
+    "n_combined_arms_indexed": 9,
+    "k02_analysis": {
+      "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+      "formal_grade_allowed": false,
+      "unload_u4_springback_note": "NOT_MEASURED_LOAD_ONLY_FOR_NEW_19_ARMS",
+      "g16_mu05": {
+        "native25_target": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A05_g16_s101",
+              "arm_F": "K02_F05_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A05_g16_s202",
+              "arm_F": "K02_F05_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A05_g16_s303",
+              "arm_F": "K02_F05_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_native25_target",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        },
+        "fixed_window_aux": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A05_g16_s101",
+              "arm_F": "K02_F05_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A05_g16_s202",
+              "arm_F": "K02_F05_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A05_g16_s303",
+              "arm_F": "K02_F05_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_fixed_window_aux",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        },
+        "fixed_window_target": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A05_g16_s101",
+              "arm_F": "K02_F05_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A05_g16_s202",
+              "arm_F": "K02_F05_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A05_g16_s303",
+              "arm_F": "K02_F05_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_fixed_window_target",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        }
+      },
+      "g12_g16_envelope_mu05": {
+        "native25_target": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_native25_target",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        },
+        "fixed_window_aux": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_fixed_window_aux",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        },
+        "fixed_window_target": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_fixed_window_target",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        }
+      },
+      "g16_mu00": {
+        "native25_target": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A00_g16_s101",
+              "arm_F": "K02_F00_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A00_g16_s202",
+              "arm_F": "K02_F00_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A00_g16_s303",
+              "arm_F": "K02_F00_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_native25_target",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        },
+        "fixed_window_aux": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A00_g16_s101",
+              "arm_F": "K02_F00_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A00_g16_s202",
+              "arm_F": "K02_F00_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A00_g16_s303",
+              "arm_F": "K02_F00_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_fixed_window_aux",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        },
+        "fixed_window_target": {
+          "per_seed": {
+            "101": {
+              "arm_A": "K02_A00_g16_s101",
+              "arm_F": "K02_F00_g16_s101",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "202": {
+              "arm_A": "K02_A00_g16_s202",
+              "arm_F": "K02_F00_g16_s202",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            },
+            "303": {
+              "arm_A": "K02_A00_g16_s303",
+              "arm_F": "K02_F00_g16_s303",
+              "status_A": "MISSING_ARM",
+              "status_F": "MISSING_ARM",
+              "phi_m_A": null,
+              "phi_m_F": null,
+              "delta_phi_F_minus_A": null
+            }
+          },
+          "diagnostic": {
+            "diagnostic_only": true,
+            "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+            "formal_grade_allowed": false,
+            "status": "INCOMPLETE_SEEDS",
+            "interval_basis": "g16_point_interval_fixed_window_target",
+            "required_seeds": [
+              101,
+              202,
+              303
+            ],
+            "seeds": [],
+            "missing_seeds": [
+              101,
+              202,
+              303
+            ],
+            "per_seed_delta_phi": {},
+            "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+            "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+            "formulas_agree": null
+          }
+        }
+      },
+      "g12_g16_envelope_mu00": {
+        "native25_target": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_native25_target",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        },
+        "fixed_window_aux": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_fixed_window_aux",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        },
+        "fixed_window_target": {
+          "diagnostic_only": true,
+          "study_scope": "DEVELOPMENT_LOAD_SENSITIVITY",
+          "formal_grade_allowed": false,
+          "status": "INCOMPLETE_SEEDS",
+          "interval_basis": "g12_g16_2grid_envelope_fixed_window_target",
+          "required_seeds": [
+            101,
+            202,
+            303
+          ],
+          "seeds": [],
+          "missing_seeds": [
+            101,
+            202,
+            303
+          ],
+          "per_seed_delta_phi": {},
+          "memo_v32_detailed_interval_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_abs_class": "INCOMPLETE_SEEDS",
+          "memo_v32_summary_point_only_class": "INCOMPLETE_SEEDS",
+          "formulas_agree": null
+        }
+      }
+    },
+    "k10_analysis": {
+      "g20_per_seed_ordering": {
+        "native25_target": {
+          "per_seed": {
+            "101": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9473572958032092,
+              "phi_d_F05": 0.9293713300386796,
+              "phi_d_S": 0.9186536544379589
+            },
+            "202": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9535118895967007,
+              "phi_d_F05": 0.9367158114173234,
+              "phi_d_S": 0.925510734506265
+            },
+            "303": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9541174409789882,
+              "phi_d_F05": 0.9290715890691461,
+              "phi_d_S": 0.9160180519730784
+            }
+          },
+          "all_seeds_order_ok": true,
+          "any_seed_reversed": false
+        },
+        "fixed_window_aux": {
+          "per_seed": {
+            "101": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9442569021145074,
+              "phi_d_F05": 0.9275926384601764,
+              "phi_d_S": 0.916676368148432
+            },
+            "202": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9528277335869734,
+              "phi_d_F05": 0.9355279995602568,
+              "phi_d_S": 0.92318195775977
+            },
+            "303": {
+              "status": "ORDER_OK",
+              "phi_d_F00": 0.9531751116005529,
+              "phi_d_F05": 0.9259532935821553,
+              "phi_d_S": 0.9139751898023473
+            }
+          },
+          "all_seeds_order_ok": true,
+          "any_seed_reversed": false
+        },
+        "fixed_window_target": {
+          "per_seed": {
+            "101": {
+              "status": "INCOMPLETE_OR_NOT_BRACKETED",
+              "phi_d_F00": null,
+              "phi_d_F05": null,
+              "phi_d_S": null
+            },
+            "202": {
+              "status": "INCOMPLETE_OR_NOT_BRACKETED",
+              "phi_d_F00": null,
+              "phi_d_F05": null,
+              "phi_d_S": null
+            },
+            "303": {
+              "status": "INCOMPLETE_OR_NOT_BRACKETED",
+              "phi_d_F00": null,
+              "phi_d_F05": null,
+              "phi_d_S": null
+            }
+          },
+          "all_seeds_order_ok": false,
+          "any_seed_reversed": false
+        }
+      },
+      "pressure_ratios_S_over_F05": {
+        "g12": {
+          "0.86": {
+            "per_seed": {
+              "101": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "202": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "303": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              }
+            },
+            "all_seeds_ratio_gt_1": false
+          },
+          "0.90": {
+            "per_seed": {
+              "101": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "202": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "303": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              }
+            },
+            "all_seeds_ratio_gt_1": false
+          }
+        },
+        "g16": {
+          "0.86": {
+            "per_seed": {
+              "101": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "202": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "303": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              }
+            },
+            "all_seeds_ratio_gt_1": false
+          },
+          "0.90": {
+            "per_seed": {
+              "101": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "202": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              },
+              "303": {
+                "status": "MISSING_OR_NOT_REACHED",
+                "p_S": null,
+                "p_F05": null,
+                "ratio_S_over_F05": null,
+                "ratio_gt_1": null
+              }
+            },
+            "all_seeds_ratio_gt_1": false
+          }
+        },
+        "g20": {
+          "0.86": {
+            "per_seed": {
+              "101": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.10671267933314824,
+                "p_F05": 0.06571968168083517,
+                "ratio_S_over_F05": 1.623755,
+                "ratio_gt_1": true
+              },
+              "202": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.09630385524073298,
+                "p_F05": 0.07268753689231486,
+                "ratio_S_over_F05": 1.324902,
+                "ratio_gt_1": true
+              },
+              "303": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.11840525527025875,
+                "p_F05": 0.08396957098055755,
+                "ratio_S_over_F05": 1.410097,
+                "ratio_gt_1": true
+              }
+            },
+            "all_seeds_ratio_gt_1": true
+          },
+          "0.90": {
+            "per_seed": {
+              "101": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.16870788624524108,
+                "p_F05": 0.13217856936763722,
+                "ratio_S_over_F05": 1.276363,
+                "ratio_gt_1": true
+              },
+              "202": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.15072058528567678,
+                "p_F05": 0.10443143091365396,
+                "ratio_S_over_F05": 1.443249,
+                "ratio_gt_1": true
+              },
+              "303": {
+                "status": "OK_RATIO_GT_1",
+                "p_S": 0.17668017123048146,
+                "p_F05": 0.1442581084317774,
+                "ratio_S_over_F05": 1.22475,
+                "ratio_gt_1": true
+              }
+            },
+            "all_seeds_ratio_gt_1": true
+          }
+        }
+      },
+      "g20_f00_cb20_per_seed": {
+        "101": {
+          "phi_d_native25": 0.9473572958032092,
+          "cb20_0p94_1p00_status": "IN_CB20_0P94_1P00"
+        },
+        "202": {
+          "phi_d_native25": 0.9535118895967007,
+          "cb20_0p94_1p00_status": "IN_CB20_0P94_1P00"
+        },
+        "303": {
+          "phi_d_native25": 0.9541174409789882,
+          "cb20_0p94_1p00_status": "IN_CB20_0P94_1P00"
+        }
+      },
+      "richardson_9_series": {
+        "K10_S_s101": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_S_g20_s101"
+          }
+        },
+        "K10_S_s202": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_S_g20_s202"
+          }
+        },
+        "K10_S_s303": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_S_g20_s303"
+          }
+        },
+        "K10_F05_s101": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F05_g20_s101"
+          }
+        },
+        "K10_F05_s202": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F05_g20_s202"
+          }
+        },
+        "K10_F05_s303": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F05_g20_s303"
+          }
+        },
+        "K10_F00_s101": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F00_g20_s101"
+          }
+        },
+        "K10_F00_s202": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F00_g20_s202"
+          }
+        },
+        "K10_F00_s303": {
+          "status": "PENDING_MISSING_GRIDS",
+          "missing_cells_min_d": [
+            12,
+            16
+          ],
+          "arm_ids": {
+            "g12": null,
+            "g16": null,
+            "g20": "K10_F00_g20_s303"
+          }
+        }
+      }
+    }
+  },
+  "arms": {
+    "K10_F00_g20_s101": {
+      "arm_id": "K10_F00_g20_s101",
+      "spec_sha256": "b27c3557c82fbf22e3d450c9941d58c8f0bae7b56a2056c749349d7831848b0e",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00023933249606191797,
+        "e_springback": null,
+        "elapsed_s": 66483.589105875,
+        "full_memo32_stage3_complete": false,
+        "grid": 303,
+        "h_sep": null,
+        "h_u": 0.5086285733716285,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.04791473644106195,
+          "0.90": 0.09707808958803799,
+          "0.94": 0.1704662718055197
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 8.686767566390158e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.0,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 126076,
+        "o10_at_086": 0.4594259900730577,
+        "o10_at_target": 0.5395699120054075,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "b1975a6c478f7a7ac4ff6cffd7e307fea89b2ada0a62c997ed786e946bd50237",
+          "814055464a1bedc68338faa2733c534605b53507e7bbc0706fd9253e1d8520ef",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.9473572958032092,
+        "phi_m_at_target": 0.9633748980161645,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 101,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 40598,
+        "three_dimensional_go": false,
+        "trace_sha256": "14052208b875bddfeb0a0ebcdaf7de0db42aa284dbcf836d76eeb5392c03a3cc",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 40599,
+        "n_load_steps": 40598,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00023933249606191797,
+        "dt_max_abs_err": 1.309065703058998e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 8.686767566390158e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 40598,
+          "phi_m_at_stop": 0.9633748980161645,
+          "phi_d_at_stop": 0.9473572958032092
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001067878673866,
+          "load_step": 40598,
+          "time_code": 9.716420675121746,
+          "phi_m": 0.9633748980161645,
+          "phi_d": 0.9473572958032092,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.5395699120054075,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001067878673866,
+          "load_step": 40598,
+          "time_code": 9.716420675121746,
+          "phi_m": 0.9633748980161645,
+          "phi_d": 0.9473572958032092,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.5395699120054075,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25001067878673866,
+          "load_step": 40084,
+          "time_code": 9.59340377214592,
+          "phi_m": 0.9588075273836462,
+          "phi_d": 0.9442122932440891,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.5399715470111446,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.24962706109660227,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.24962706109660227,
+          "load_step": 40091,
+          "time_code": 9.595079099618353,
+          "phi_m": 0.9588694380283772,
+          "phi_d": 0.9442569021145074,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.5399720796656333,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.04791473644106195,
+          "0.90": 0.09707808958803799,
+          "0.94": 0.1704662718055197
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "14052208b875bddfeb0a0ebcdaf7de0db42aa284dbcf836d76eeb5392c03a3cc",
+        "result_sha256": "7ba500da73d9844ef5edbef7ac3fbe91dfb09972816a12920d5258b423637b87",
+        "receipt_sha256": "d66a60e8aaabfec70040b44febffe1a6e341fbd072df74ed9933189a82ef1d8f"
+      },
+      "max_rss_mb": 288.6
+    },
+    "K10_F05_g20_s101": {
+      "arm_id": "K10_F05_g20_s101",
+      "spec_sha256": "7e4819854045a190e7cecbdf358b86455afc4241727f40a13a153e58d212472f",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00023933249606191797,
+        "e_springback": null,
+        "elapsed_s": 63194.905413436994,
+        "full_memo32_stage3_complete": false,
+        "grid": 303,
+        "h_sep": null,
+        "h_u": 0.5193572143639477,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.06571968168083517,
+          "0.90": 0.13217856936763722,
+          "0.94": 0.23658495879486682
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 8.811810805228575e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 126076,
+        "o10_at_086": 0.34763852838260895,
+        "o10_at_target": 0.3651747501858916,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "b1975a6c478f7a7ac4ff6cffd7e307fea89b2ada0a62c997ed786e946bd50237",
+          "814055464a1bedc68338faa2733c534605b53507e7bbc0706fd9253e1d8520ef",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.9293713300386796,
+        "phi_m_at_target": 0.9434739451922289,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 101,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 38322,
+        "three_dimensional_go": false,
+        "trace_sha256": "548f37a423ed6adf589bd623593a326e5418a768165ce8e23efe23c5ed5c764c",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 38323,
+        "n_load_steps": 38322,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00023933249606191797,
+        "dt_max_abs_err": 1.309065703058998e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 8.811810805228575e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 38322,
+          "phi_m_at_stop": 0.9434739451922289,
+          "phi_d_at_stop": 0.9293713300386796
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25002702639436114,
+          "load_step": 38322,
+          "time_code": 9.17169991408482,
+          "phi_m": 0.9434739451922289,
+          "phi_d": 0.9293713300386796,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3651747501858916,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25002702639436114,
+          "load_step": 38322,
+          "time_code": 9.17169991408482,
+          "phi_m": 0.9434739451922289,
+          "phi_d": 0.9293713300386796,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3651747501858916,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25002702639436114,
+          "load_step": 38037,
+          "time_code": 9.103490152707174,
+          "phi_m": 0.9410397292325126,
+          "phi_d": 0.9275355252145575,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3646976187847715,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2496608321996996,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.2496608321996996,
+          "load_step": 38046,
+          "time_code": 9.10564414517173,
+          "phi_m": 0.9411164071286796,
+          "phi_d": 0.9275926384601764,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.36470958802759745,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.06571968168083517,
+          "0.90": 0.13217856936763722,
+          "0.94": 0.23658495879486682
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "548f37a423ed6adf589bd623593a326e5418a768165ce8e23efe23c5ed5c764c",
+        "result_sha256": "c72e334646bc486cdc3ab03e3bda3d2a94c0ac01df9874d2696aa01533dcfb7d",
+        "receipt_sha256": "8e81bfe3e12c322e08a203a4d44b0c49b6f225403f1ceffb458ec1a1ae32382c"
+      },
+      "max_rss_mb": 272.65
+    },
+    "K10_S_g20_s101": {
+      "arm_id": "K10_S_g20_s101",
+      "spec_sha256": "fdc7d969617e2965b91c0dcc8bee1d481b308d9a93defa9b1e5a06809b12265d",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "S",
+        "do_unload": false,
+        "dt": 0.00023933249606191797,
+        "e_springback": null,
+        "elapsed_s": 64594.616995029006,
+        "full_memo32_stage3_complete": false,
+        "grid": 303,
+        "h_sep": null,
+        "h_u": 0.525296620185706,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.10671267933314824,
+          "0.90": 0.16870788624524108,
+          "0.94": null
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 9.063908986155136e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 126076,
+        "o10_at_086": 0.2713927533377852,
+        "o10_at_target": 0.3539527416972689,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "b1975a6c478f7a7ac4ff6cffd7e307fea89b2ada0a62c997ed786e946bd50237",
+          "814055464a1bedc68338faa2733c534605b53507e7bbc0706fd9253e1d8520ef",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.9186536544379589,
+        "phi_m_at_target": 0.9328063063241718,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 101,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 37062,
+        "three_dimensional_go": false,
+        "trace_sha256": "0ce353e8cc3a570697d8172171963036947e32501c1effe984c266c025abd4be",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 37063,
+        "n_load_steps": 37062,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00023933249606191797,
+        "dt_max_abs_err": 1.309065703058998e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 9.063908986155136e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 37062,
+          "phi_m_at_stop": 0.9328063063241718,
+          "phi_d_at_stop": 0.9186536544379589
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2500300153467471,
+          "load_step": 37062,
+          "time_code": 8.870140969046805,
+          "phi_m": 0.9328063063241718,
+          "phi_d": 0.9186536544379589,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3539527416972689,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2500300153467471,
+          "load_step": 37062,
+          "time_code": 8.870140969046805,
+          "phi_m": 0.9328063063241718,
+          "phi_d": 0.9186536544379589,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3539527416972689,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.2500300153467471,
+          "load_step": 36752,
+          "time_code": 8.79594789526761,
+          "phi_m": 0.9302186025286819,
+          "phi_d": 0.9166282791043194,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3504982286716183,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.24964981326153213,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.24964981326153213,
+          "load_step": 36759,
+          "time_code": 8.797623222740043,
+          "phi_m": 0.9302768761035571,
+          "phi_d": 0.916676368148432,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3505769306156613,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.10671267933314824,
+          "0.90": 0.16870788624524108,
+          "0.94": null
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "0ce353e8cc3a570697d8172171963036947e32501c1effe984c266c025abd4be",
+        "result_sha256": "e6e24ff73414d94700556fb96b06200be357fc7edf3d6a7ca0c889458f88dad5",
+        "receipt_sha256": "2bf737c5178977c0f90fb39bd59a74e25088d921137cc13962182f336230fd6b"
+      },
+      "max_rss_mb": 283.19
+    },
+    "K10_F00_g20_s202": {
+      "arm_id": "K10_F00_g20_s202",
+      "spec_sha256": "587cceee67d03beb16455f11a13c78af2e4b2f1f7f1b9f179cf3414736f7eaaf",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 65312.20561549302,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5055620717355127,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.03554523665174987,
+          "0.90": 0.07600778987031469,
+          "0.94": 0.15735988341750853
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 9.596713885801772e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.0,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122716,
+        "o10_at_086": 0.40273468961682174,
+        "o10_at_target": 0.47961001042223145,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "c7868410fd3ddaa5e00c46db188e0f2e11c3119b4c3da7136576b81750164bc5",
+          "100fecd9089babfacb149d02e355614280fcbe5a28ce3e669b3e7ac274db9fc8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.9535118895967007,
+        "phi_m_at_target": 0.9692182768337609,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 202,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 40704,
+        "three_dimensional_go": false,
+        "trace_sha256": "543754340042edde225546380c7db9202119df0150f259194c8f972f41f3a648",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 40705,
+        "n_load_steps": 40704,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 9.596713885801772e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 40704,
+          "phi_m_at_stop": 0.9692182768337609,
+          "phi_d_at_stop": 0.9535118895967007
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25007181280644775,
+          "load_step": 40704,
+          "time_code": 9.872114868462896,
+          "phi_m": 0.9692182768337609,
+          "phi_d": 0.9535118895967007,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.47961001042223145,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25007181280644775,
+          "load_step": 40704,
+          "time_code": 9.872114868462896,
+          "phi_m": 0.9692182768337609,
+          "phi_d": 0.9535118895967007,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.47961001042223145,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25007181280644775,
+          "load_step": 40599,
+          "time_code": 9.846648770261524,
+          "phi_m": 0.9682576611974154,
+          "phi_d": 0.9527672294941655,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.47950071827002977,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2492714047946487,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.2492714047946487,
+          "load_step": 40608,
+          "time_code": 9.848831578678785,
+          "phi_m": 0.9683399250614753,
+          "phi_d": 0.9528277335869734,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.47951519495548767,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.03554523665174987,
+          "0.90": 0.07600778987031469,
+          "0.94": 0.15735988341750853
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "543754340042edde225546380c7db9202119df0150f259194c8f972f41f3a648",
+        "result_sha256": "8fc40fd2d207164d50cd6ab85f795d6072819f797432f293fafe0a2f0339eb3c",
+        "receipt_sha256": "720262e7eabdcb12fbb1e5f9bd90269de4762a61923e3b0422b697601baec5cb"
+      },
+      "max_rss_mb": 307.68
+    },
+    "K10_F05_g20_s202": {
+      "arm_id": "K10_F05_g20_s202",
+      "spec_sha256": "3faa17f2e4b9621b9809326e580604740d906b4bbf87d847dbe9e5095ea5dcbb",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 62459.795960599,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5150728302647628,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.07268753689231486,
+          "0.90": 0.10443143091365396,
+          "0.94": 0.2116113906693149
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 1.0218706060838366e-16,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122716,
+        "o10_at_086": 0.3422412398817358,
+        "o10_at_target": 0.43744213973197993,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "c7868410fd3ddaa5e00c46db188e0f2e11c3119b4c3da7136576b81750164bc5",
+          "100fecd9089babfacb149d02e355614280fcbe5a28ce3e669b3e7ac274db9fc8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.9367158114173234,
+        "phi_m_at_target": 0.9513217766662729,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 202,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 38713,
+        "three_dimensional_go": false,
+        "trace_sha256": "ca077d971d92e6435251be83678c753ed7d14229c95c47ea15c618c955442790",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 38714,
+        "n_load_steps": 38713,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 1.0218706060838366e-16,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 38713,
+          "phi_m_at_stop": 0.9513217766662729,
+          "phi_d_at_stop": 0.9367158114173234
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25003812188861935,
+          "load_step": 38713,
+          "time_code": 9.389229139711185,
+          "phi_m": 0.9513217766662729,
+          "phi_d": 0.9367158114173234,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.43744213973197993,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25003812188861935,
+          "load_step": 38713,
+          "time_code": 9.389229139711185,
+          "phi_m": 0.9513217766662729,
+          "phi_d": 0.9367158114173234,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.43744213973197993,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25003812188861935,
+          "load_step": 38523,
+          "time_code": 9.343147628680132,
+          "phi_m": 0.9496484077441284,
+          "phi_d": 0.9354730555693126,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.43438268667666,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.24962212020204766,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.24962212020204766,
+          "load_step": 38531,
+          "time_code": 9.345087902828809,
+          "phi_m": 0.9497187466579227,
+          "phi_d": 0.9355279995602568,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.4345205655248794,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.07268753689231486,
+          "0.90": 0.10443143091365396,
+          "0.94": 0.2116113906693149
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "ca077d971d92e6435251be83678c753ed7d14229c95c47ea15c618c955442790",
+        "result_sha256": "7307b4710b4322382db61f802152fa99ca884a3eb964aaa4c4164f1cee5da9d0",
+        "receipt_sha256": "15f61c16564ea6a849430a4134d17d43bc0c1edd02c42f53ecef5104fd942308"
+      },
+      "max_rss_mb": 274.99
+    },
+    "K10_S_g20_s202": {
+      "arm_id": "K10_S_g20_s202",
+      "spec_sha256": "85765f735e8c4524f31606c3e70b70c1276a4839e537e1600941b34b3a4b74d7",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "S",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 63728.58469795299,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5210678086445764,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.09630385524073298,
+          "0.90": 0.15072058528567678,
+          "0.94": 0.2488595101600408
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 1.1439031721903557e-16,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122716,
+        "o10_at_086": 0.30064310422967927,
+        "o10_at_target": 0.38987049013048336,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "c7868410fd3ddaa5e00c46db188e0f2e11c3119b4c3da7136576b81750164bc5",
+          "100fecd9089babfacb149d02e355614280fcbe5a28ce3e669b3e7ac274db9fc8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.6999999999999998,
+        "phi_d_at_target": 0.925510734506265,
+        "phi_m_at_target": 0.9403766493934994,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 202,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 37458,
+        "three_dimensional_go": false,
+        "trace_sha256": "daa916eb7e0a47f7612b72552e09e0f597fbe69a92bad5d9bb3ec50620c11e82",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 37459,
+        "n_load_steps": 37458,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 1.1439031721903557e-16,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 37458,
+          "phi_m_at_stop": 0.9403766493934994,
+          "phi_d_at_stop": 0.925510734506265
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001002169957626,
+          "load_step": 37458,
+          "time_code": 9.084848632637655,
+          "phi_m": 0.9403766493934994,
+          "phi_d": 0.925510734506265,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.38987049013048336,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001002169957626,
+          "load_step": 37458,
+          "time_code": 9.084848632637655,
+          "phi_m": 0.9403766493934994,
+          "phi_d": 0.925510734506265,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.38987049013048336,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25001002169957626,
+          "load_step": 37107,
+          "time_code": 8.999719104364502,
+          "phi_m": 0.9373604268396335,
+          "phi_d": 0.9231262454275445,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3884416496061049,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2497086040766705,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.2497086040766705,
+          "load_step": 37115,
+          "time_code": 9.001659378513176,
+          "phi_m": 0.9374289571631085,
+          "phi_d": 0.92318195775977,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.388481427848823,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.09630385524073298,
+          "0.90": 0.15072058528567678,
+          "0.94": 0.2488595101600408
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "daa916eb7e0a47f7612b72552e09e0f597fbe69a92bad5d9bb3ec50620c11e82",
+        "result_sha256": "80465c76785d3859bb76754e3b2d3d8a4e70598df9285baa878148395217b176",
+        "receipt_sha256": "bd3067d406308a0d34f859c5e30a7bdb3b8d1f2ddc11d01edb5b7992ceef6a28"
+      },
+      "max_rss_mb": 272.94
+    },
+    "K10_F00_g20_s303": {
+      "arm_id": "K10_F00_g20_s303",
+      "spec_sha256": "f75be110542d2c9553c4a9fee6282f8ea2dda89fd6837438d383054739133908",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 65928.525938839,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5054235423546247,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.040442333099069944,
+          "0.90": 0.07153550315432834,
+          "0.94": 0.13897926053933887
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 1.0447643184613442e-16,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.0,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122644,
+        "o10_at_086": 0.5000753228311102,
+        "o10_at_target": 0.527461981688875,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "f78e09a8d36822fac5e00be209ef05c76740f4f30aca0bd546c9de7c3f221fa7",
+          "d8c770e9e176d9b41040592d2722bb70a2c9806629f7b3b18910f098587c5bb8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.7,
+        "phi_d_at_target": 0.9541174409789882,
+        "phi_m_at_target": 0.9694839257333149,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 303,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 40733,
+        "three_dimensional_go": false,
+        "trace_sha256": "449a33853ca95895f2286b188b85b58bfca02c3c71626b2095a07e71c9a37773",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 40734,
+        "n_load_steps": 40733,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 1.0447643184613442e-16,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 40733,
+          "phi_m_at_stop": 0.9694839257333149,
+          "phi_d_at_stop": 0.9541174409789882
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.250056980276963,
+          "load_step": 40733,
+          "time_code": 9.879148362251845,
+          "phi_m": 0.9694839257333149,
+          "phi_d": 0.9541174409789882,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.527461981688875,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.250056980276963,
+          "load_step": 40733,
+          "time_code": 9.879148362251845,
+          "phi_m": 0.9694839257333149,
+          "phi_d": 0.9541174409789882,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.527461981688875,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.250056980276963,
+          "load_step": 40599,
+          "time_code": 9.846648770261524,
+          "phi_m": 0.9682576611974156,
+          "phi_d": 0.953110420992662,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.5272909869506677,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.24935089401659227,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.24935089401659227,
+          "load_step": 40608,
+          "time_code": 9.848831578678785,
+          "phi_m": 0.9683399250614754,
+          "phi_d": 0.9531751116005529,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.527301093995005,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.040442333099069944,
+          "0.90": 0.07153550315432834,
+          "0.94": 0.13897926053933887
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "449a33853ca95895f2286b188b85b58bfca02c3c71626b2095a07e71c9a37773",
+        "result_sha256": "3990edfb9707ee0428fc352791f86bd33e7d884c32a063ccae84905815dfaf10",
+        "receipt_sha256": "bfa40b1d5b8e9d4a6229c0ba0159748f98f7121f5efbf3573572378b45c86bfe"
+      },
+      "max_rss_mb": 263.89
+    },
+    "K10_F05_g20_s303": {
+      "arm_id": "K10_F05_g20_s303",
+      "spec_sha256": "a6e76b0762e7de1fbc3a666b1eb27242dffaf5f7f431c85af0ec56db445fc879",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "F",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 61279.64400496401,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5192621498178278,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.08396957098055755,
+          "0.90": 0.1442581084317774,
+          "0.94": 0.24106249238921018
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 6.229419107287026e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122644,
+        "o10_at_086": 0.39197004329112234,
+        "o10_at_target": 0.3921233780911463,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "f78e09a8d36822fac5e00be209ef05c76740f4f30aca0bd546c9de7c3f221fa7",
+          "d8c770e9e176d9b41040592d2722bb70a2c9806629f7b3b18910f098587c5bb8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.7,
+        "phi_d_at_target": 0.9290715890691461,
+        "phi_m_at_target": 0.9436466728258667,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 303,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 37836,
+        "three_dimensional_go": false,
+        "trace_sha256": "bea8acbf8fde9504aa84154f986e7859f3fea548232047af49ddd6e3fe61a795",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 37837,
+        "n_load_steps": 37836,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 6.229419107287026e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 37836,
+          "phi_m_at_stop": 0.9436466728258667,
+          "phi_d_at_stop": 0.9290715890691461
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25002762315272997,
+          "load_step": 37836,
+          "time_code": 9.176526586162591,
+          "phi_m": 0.9436466728258667,
+          "phi_d": 0.9290715890691461,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3921233780911463,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25002762315272997,
+          "load_step": 37836,
+          "time_code": 9.176526586162591,
+          "phi_m": 0.9436466728258667,
+          "phi_d": 0.9290715890691461,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3921233780911463,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25002762315272997,
+          "load_step": 37382,
+          "time_code": 9.066416028225234,
+          "phi_m": 0.9397219188506312,
+          "phi_d": 0.9258916595292971,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.39221236442774676,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.2498029998447282,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.2498029998447282,
+          "load_step": 37391,
+          "time_code": 9.068598836642495,
+          "phi_m": 0.9397994051370259,
+          "phi_d": 0.9259532935821553,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3922072249569664,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.08396957098055755,
+          "0.90": 0.1442581084317774,
+          "0.94": 0.24106249238921018
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "bea8acbf8fde9504aa84154f986e7859f3fea548232047af49ddd6e3fe61a795",
+        "result_sha256": "ccd7da56a3781cc5dc9c31c6a23da7342ba90faa564f6f0f46aab9b89c44ddfc",
+        "receipt_sha256": "bad50e9ad2f651eaa62573fe2b60012f9f14d6cfa71d52b9a02d7efee29984e2"
+      },
+      "max_rss_mb": 271.1
+    },
+    "K10_S_g20_s303": {
+      "arm_id": "K10_S_g20_s303",
+      "spec_sha256": "d277f8d6d5d06022e4cb318df10fe40209ad297e234e6b8667e11142d9c7f4e7",
+      "file_complete": true,
+      "target_reached": true,
+      "outcome_disposition": "TARGET_REACHED",
+      "u4_status": "NOT_MEASURED_LOAD_ONLY",
+      "u4_driver_raw_history": true,
+      "driver_result": {
+        "am_load_share_at_target": 0.0,
+        "cells_min_d": 20,
+        "contact": "S",
+        "do_unload": false,
+        "dt": 0.00024253426858448544,
+        "e_springback": null,
+        "elapsed_s": 63590.55368879701,
+        "full_memo32_stage3_complete": false,
+        "grid": 299,
+        "h_sep": null,
+        "h_u": 0.5267092982593651,
+        "hit_cap": false,
+        "kappa_actual": 1.0,
+        "kappa_target": 1.0,
+        "label": "DEVELOPMENT_DATA_ONLY",
+        "load_p_over_E_at_phi": {
+          "0.86": 0.11840525527025875,
+          "0.90": 0.17668017123048146,
+          "0.94": null
+        },
+        "mean_abs_theta_AM_at_target": 0.0,
+        "monitors": {
+          "max_abs_momentum_residual": 8.460207428823315e-17,
+          "max_floor_penetration": 0.0
+        },
+        "mu": 0.5,
+        "n_am_disks": 0,
+        "n_disks": 64,
+        "n_se_disks": 64,
+        "n_se_points": 122644,
+        "o10_at_086": 0.2611930901618007,
+        "o10_at_target": 0.3574331285834145,
+        "p_target_over_E": 0.25,
+        "pack_sha256": [
+          "f78e09a8d36822fac5e00be209ef05c76740f4f30aca0bd546c9de7c3f221fa7",
+          "d8c770e9e176d9b41040592d2722bb70a2c9806629f7b3b18910f098587c5bb8",
+          "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560"
+        ],
+        "phi0": 0.7,
+        "phi_d_at_target": 0.9160180519730784,
+        "phi_m_at_target": 0.9303044423542935,
+        "physics_result": false,
+        "registration": "planA_step2_3b",
+        "schedule_kind": "RUN",
+        "seed": 303,
+        "slim_3b_n64": true,
+        "sources": {
+          "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+          "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+          "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+          "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+          "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+          "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+          "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+        },
+        "stage3_go": false,
+        "status": "COMPLETE",
+        "steps_done": 36277,
+        "three_dimensional_go": false,
+        "trace_sha256": "edceb36fa8bafaed71df1a3feb0a91e9d133b6af3bb66f22e7cd643290d2d0d8",
+        "u4_neg_top_steps": 0,
+        "u4_pass": true,
+        "v_wall": 0.019695671176358738
+      },
+      "readouts": {
+        "n_rows": 36278,
+        "n_load_steps": 36277,
+        "n_unload_steps": 0,
+        "dt_trace": 0.00024253426858448544,
+        "dt_max_abs_err": 1.2577558352461216e-15,
+        "nonfinite_trace_entries": 0,
+        "max_floor_penetration_trace": 0.0,
+        "max_abs_momentum_residual_trace": 8.460207428823315e-17,
+        "window_time": 0.01,
+        "p_cap_over_E": 0.5,
+        "driver_stop_replay": {
+          "stop_kind": "TARGET",
+          "stop_load_step": 36277,
+          "phi_m_at_stop": 0.9303044423542935,
+          "phi_d_at_stop": 0.9160180519730784
+        },
+        "native25_target": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001407105170326,
+          "load_step": 36277,
+          "time_code": 8.798415661439378,
+          "phi_m": 0.9303044423542935,
+          "phi_d": 0.9160180519730784,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3574331285834145,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_threshold_crossing_ignoring_cap": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.25001407105170326,
+          "load_step": 36277,
+          "time_code": 8.798415661439378,
+          "phi_m": 0.9303044423542935,
+          "phi_d": 0.9160180519730784,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3574331285834145,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "native25_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.25001407105170326,
+          "load_step": 35959,
+          "time_code": 8.721289764029512,
+          "phi_m": 0.9276291305329961,
+          "phi_d": 0.913923567565044,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.3555861624196497,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "fixed_window_target": {
+          "status": "NOT_BRACKETED",
+          "threshold_p_over_E": 0.25,
+          "max_achieved_p_over_E": 0.24981837395049444,
+          "load_step": null,
+          "time_code": null,
+          "phi_m": null,
+          "phi_d": null,
+          "am_load_share": null,
+          "o10_nonaff_over_d0": null,
+          "mean_abs_theta_AM_rad": null
+        },
+        "fixed_window_aux": {
+          "status": "REACHED",
+          "threshold_p_over_E": 0.24,
+          "max_achieved_p_over_E": 0.24981837395049444,
+          "load_step": 35967,
+          "time_code": 8.723230038178189,
+          "phi_m": 0.9276962452834344,
+          "phi_d": 0.9139751898023473,
+          "am_load_share": 0.0,
+          "o10_nonaff_over_d0": 0.355630344107259,
+          "mean_abs_theta_AM_rad": 0.0
+        },
+        "raw_curve_p_over_E_at_phi": {
+          "0.86": 0.11840525527025875,
+          "0.90": 0.17668017123048146,
+          "0.94": null
+        },
+        "o10_note": "disk_center_nonaffine_rms_over_d0_only_no_neighbor_swap_trajectory"
+      },
+      "hashes": {
+        "trace_sha256": "edceb36fa8bafaed71df1a3feb0a91e9d133b6af3bb66f22e7cd643290d2d0d8",
+        "result_sha256": "84ed7a15648659a103b2689204a50ef079ebbc2ae5b88b19582aef45e673f12f",
+        "receipt_sha256": "81efbcae23763b9c8e0b21c5810fdd082876f95be635e35cd6a410b8244e301e"
+      },
+      "max_rss_mb": 272.37
+    }
+  }
+}

@@ -1,0 +1,1030 @@
+{
+  "audit_scope": "All pre-manifest files in claude_supp_20261206.zip, including recursive inspection of nested AgC_VGCF_Stage5_Mold_req01_package.zip (HTML base64 image payloads stripped before text regex; PDF scanned in latin1 stream).",
+  "public_regex_patterns": {
+    "windows_user_path": "[A-Za-z]:\\\\(?:Users|Windows|Program Files)\\\\[^\\s\\\"'`]+",
+    "wsl_windows_path": "/mnt/[a-z]/Users/[^\\s\\\"'`]+",
+    "unix_home_or_lustre_path": "/(?:home|Users|lustre/home|scratch)/[A-Za-z0-9._-]+",
+    "ssh_user_at_ipv4": "\\b[A-Za-z0-9._-]+@(?:\\d{1,3}\\.){3}\\d{1,3}\\b",
+    "ipv4_address": "\\b(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\b",
+    "ssh_or_service_port": "(?:\\bssh\\b[^\\n]*-p\\s*\\d{2,5}|\\bport\\s*[:=]\\s*\\d{2,5})",
+    "compute_node_or_desktop_host": "\\b(?:DESKTOP-[A-Z0-9]+|cnode\\d+|node\\d+|gpu\\d+|cpu\\d+|compute\\d+|slurm\\d+)\\b",
+    "email_address": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    "forbidden_verdict_file": "\\bverdict_results\\.json\\b",
+    "backticked_commit_sha_in_md": "`[0-9a-f]{7,40}`"
+  },
+  "private_denylist_categories_checked": [
+    "private_accounts_and_hosts (local login usernames and personal workstation aliases — literals omitted from shipped report to prevent self-triggering downstream scanners)",
+    "private_institutions_en (English company/university/institute names)",
+    "private_institutions_and_persons_kr (Korean company/university/institute names, personal full names, and honorific titles)"
+  ],
+  "summary": {
+    "top_level_files_scanned": 136,
+    "real_hygiene_hits": 0,
+    "documented_false_positives": 1,
+    "pass": true
+  },
+  "results": [
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_raw_stdout_sanitized.txt",
+      "scan_mode": "utf8_text",
+      "size_bytes": 3881,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_recalc_script.py",
+      "scan_mode": "utf8_text",
+      "size_bytes": 7498,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_summary.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4526,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/_crosscheck_K02_F00_100/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 227,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/_crosscheck_K02_F00_100/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2367,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4063,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2428,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4079,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2457,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4079,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2439,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4117,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2441,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4124,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2429,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4073,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2457,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4071,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2457,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4078,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2442,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4119,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2442,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4117,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2427,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4049,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2453,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4055,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2458,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4045,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2440,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4048,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2458,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4053,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2455,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4050,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2441,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4030,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2441,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4045,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2457,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/arm_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4034,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/receipt.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 229,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/result.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2426,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_k02_g16_summary.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 96170,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_k10_g20_summary.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 87708,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_summary.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 155927,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/suyoung_2d_decision_memo.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 3827,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/AgC_VGCF_Stage5_Mold_req01_package.zip",
+      "scan_mode": "recursive_zip",
+      "members_scanned": 6,
+      "real_hit_count": 0,
+      "nested": [
+        {
+          "member": "AgC_VGCF_Stage5_Mold_s101_full_curves.csv",
+          "scan_mode": "utf8_text",
+          "size_bytes": 2342087,
+          "real_hits": {},
+          "real_hit_count": 0,
+          "documented_false_positives": []
+        },
+        {
+          "member": "AgC_VGCF_Stage5_Mold_summary_metrics.csv",
+          "scan_mode": "utf8_text",
+          "size_bytes": 3451,
+          "real_hits": {},
+          "real_hit_count": 0,
+          "documented_false_positives": []
+        },
+        {
+          "member": "Fig1_AgC_VGCF_binder_effect_Stage5_Mold.pdf",
+          "scan_mode": "pdf_latin1_stream",
+          "size_bytes": 626010,
+          "real_hits": {},
+          "real_hit_count": 0,
+          "documented_false_positives": [
+            "ipv4_address matched PDF /Creator browser UA version string (HeadlessChrome/Edg major-157 dotted-quad, not an IP address)"
+          ]
+        },
+        {
+          "member": "Fig1_AgC_VGCF_binder_effect_Stage5_Mold.png",
+          "scan_mode": "binary_image_skipped_text_regex",
+          "size_bytes": 759080,
+          "hits": {},
+          "hit_count": 0
+        },
+        {
+          "member": "Fig1_AgC_VGCF_binder_effect_Stage5_Mold.svg",
+          "scan_mode": "utf8_text",
+          "size_bytes": 653117,
+          "real_hits": {},
+          "real_hit_count": 0,
+          "documented_false_positives": []
+        },
+        {
+          "member": "README_AgC_VGCF_req01_summary.md",
+          "scan_mode": "utf8_text",
+          "size_bytes": 2872,
+          "real_hits": {},
+          "real_hit_count": 0,
+          "documented_false_positives": []
+        }
+      ]
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/frames_index.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 8391,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/frames_index.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2743,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame00_ts0_u0p00_ref.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124718,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame05_ts100000_u0p05.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124723,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame10_ts200000_u0p10.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124723,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame20_ts400000_u0p20.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124723,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame00_ts0_u0p00_ref.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124718,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame05_ts100000_u0p05.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124723,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame10_ts200000_u0p10.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124725,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame20_ts400000_u0p20.lammpstrj",
+      "scan_mode": "utf8_text",
+      "size_bytes": 124723,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/build_req01_deliverables_sanitized.py",
+      "scan_mode": "utf8_text",
+      "size_bytes": 40138,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/check_slices_req01_sanitized.py",
+      "scan_mode": "utf8_text",
+      "size_bytes": 3530,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/ovito_3d_meta.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 1033,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/panel_b_measurement_method.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 4413,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/render_ovito_agc_vgcf_sanitized.py",
+      "scan_mode": "utf8_text",
+      "size_bytes": 22674,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/wad_dem_report_stage1_to_8.html",
+      "scan_mode": "html_non_base64_utf8",
+      "size_bytes": 8834213,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/wad_ibb_395821_status.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 889,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/wad_stage8_b1_2p85gb_inventory.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 21501,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "03_wad/wad_stage8_b1_2p85gb_inventory.sha256",
+      "scan_mode": "utf8_text",
+      "size_bytes": 13615,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/authorization.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 177,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/collection_gnwjnrf1.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 825,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/job_end.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 112,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/pair_intent.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 88,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/policy.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 86,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/preflight.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 206,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/qualification.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 97,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/release.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2226,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/scope.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 137,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submission.claim.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 92,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submission.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 53,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submit_response.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 54,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/authorization.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 177,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/collection_zf1oqi6k.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 824,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/job_end.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 112,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/pair_intent.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 88,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/policy.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 86,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/preflight.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 206,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/qualification.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 97,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/release.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2226,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/scope.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 137,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submission.claim.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 92,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submission.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 53,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submit_response.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 54,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/authorization.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 177,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/collection_wyiax47k.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 822,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/job_end.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 110,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/pair_intent.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 88,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/policy.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 86,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/preflight.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 206,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/qualification.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 97,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/release.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2226,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/scope.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 137,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submission.claim.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 92,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submission.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 53,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submit_response.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 54,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/authorization.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 177,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/collection_57dsc2ir.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 814,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/pair_intent.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 88,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/policy.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 86,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/preflight.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 206,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/qualification.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 97,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/release.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2226,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/scope.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 137,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submission.claim.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 92,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submission.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 53,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submit_response.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 54,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/B2S4_bundle_release.json",
+      "scan_mode": "utf8_text",
+      "size_bytes": 2227,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "04_mixer_b2/mixer_b2_status_and_evidence.md",
+      "scan_mode": "utf8_text",
+      "size_bytes": 3363,
+      "real_hits": {},
+      "real_hit_count": 0
+    },
+    {
+      "file": "05_coating_stage3_status.txt",
+      "scan_mode": "utf8_text",
+      "size_bytes": 190,
+      "real_hits": {},
+      "real_hit_count": 0
+    }
+  ]
+}

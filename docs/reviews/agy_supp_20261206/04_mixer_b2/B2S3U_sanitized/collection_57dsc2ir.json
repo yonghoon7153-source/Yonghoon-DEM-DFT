@@ -1,0 +1,35 @@
+{
+  "case": "MIXER_B2_B2S3U",
+  "role": "B2S3U",
+  "ratio": 0.1,
+  "fr": 0.0827,
+  "seed": 86028121,
+  "release_pin": "489e0f0e62c3b70df66b335038cb26726f3a2e24",
+  "job_id": "384761",
+  "job_end_id": null,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "scheduler": {
+    "job_id": "384761",
+    "state": "TIMEOUT",
+    "exit_code": "0:0",
+    "raw": [
+      "384761",
+      "TIMEOUT",
+      "0:0",
+      "2-00:00:09",
+      "2026-12-03T20:15:55",
+      "2026-12-05T20:16:04"
+    ]
+  },
+  "runner_rc": null,
+  "frame_count": 214,
+  "exact_frame_names": false,
+  "post_runtime_matches": true,
+  "w9": "RECOVERY_ONLY",
+  "post_runtime_error": null,
+  "post_start_unix": 1796526567.3425548,
+  "post_finished_unix": 1796526577.3315012,
+  "job_end_unix": null,
+  "disposition": "TECH_MISSING_TIMEOUT",
+  "return_ready": false
+}

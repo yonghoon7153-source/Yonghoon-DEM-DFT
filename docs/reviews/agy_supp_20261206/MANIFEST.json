@@ -1,0 +1,857 @@
+{
+  "package": "claude_supp_20261206.zip",
+  "created_kst": "2026-12-06T22:50:00+09:00",
+  "sender": "agy",
+  "recipient": "Claude",
+  "scope": "Supplemental existing data only (NO new simulations, NO new calculations, Rint2 closed/excluded, NO paste prompts inside ZIP).",
+  "items_status": {
+    "1_sdcp_cacov01": "INCLUDED (script, sanitized raw stdout, 4-run provenance summary)",
+    "2_suyoung_2d": "INCLUDED (3 batch summary JSONs, 20 arm metadata/receipt/result JSONs, AGY options & recommendations; no separate figures)",
+    "3_wad_1_ibb_395821": "STATUS_ONLY (RUNNING @ 18:32 KST, unretrieved @ 22:45 KST)",
+    "3_wad_2_stage1_to_8_html": "INCLUDED (exact 566035e8..., 8,834,213 B)",
+    "3_wad_3_req01_package_zip": "INCLUDED (exact aa983b3b..., 2,222,427 B)",
+    "3_wad_4_2p85gb_inventory": "INCLUDED_LIST_AND_SHA256_ONLY (97 files, 2,993,635,339 B; raw 2.85 GB omitted)",
+    "3_wad_5_req01_panel_b_frames": "INCLUDED (s101 none & 1x exact frames at 0.05/0.10/0.20 um + 0.00 um dz reference)",
+    "3_wad_6_req01_panel_b_method": "INCLUDED (sanitized scripts, definitions, exact raw values + full-RVE comparison)",
+    "4_mixer_b2s3_b2s4": "INCLUDED (B2S3 sanitized collection JSONs showing B2S3U TIMEOUT 214/234 & B2S3C COMPLETED RECOVERY_ONLY; B2S4 RUNNING @ 18:32 KST unretrieved; B2S2 COMPLETE ref)",
+    "5_coating_stage3_patch": "NONE (없음 — zero edits after Claude STAGE3_DESIGN_GO on agy 78f682317)",
+    "6_hygiene_audit": "INCLUDED (regex list + honest recursive audit)"
+  },
+  "hygiene_audit_summary": {
+    "real_hygiene_hits": 0,
+    "documented_false_positives": 1,
+    "false_positive_detail": "req01/Fig1_AgC_VGCF_binder_effect_Stage5_Mold.pdf /Creator browser UA version (HeadlessChrome/Edg 157 dotted-quad, not an IP address)",
+    "audit_file": "06_hygiene_audit.json"
+  },
+  "file_count": 138,
+  "files": [
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_raw_stdout_sanitized.txt",
+      "size_bytes": 3881,
+      "sha256": "0c1c8c5f696a60f0f3d583d29a6c813add4fbb6e5baad1e68e9885d8ef19f583",
+      "description": "CACOV-01 4개 침대(Oct/Rint2 SBE·DBE) 재계산 원출력 (11.56% / 12.80% 및 13.1/13.5/13.6% 재현 줄)"
+    },
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_recalc_script.py",
+      "size_bytes": 7498,
+      "sha256": "757bf30d0fb4627261d292400fb060cd9866601394233ffd876dec3bf36a522d",
+      "description": "CACOV-01 2026-12-05 CA coverage 재계산 Python 스크립트 (호스트·홈 경로만 치환, 계산 로직 원본)"
+    },
+    {
+      "file": "01_cacov01_sdcp_ca_coverage/cacov01_summary.md",
+      "size_bytes": 4526,
+      "sha256": "c005ff98170e0a770f0ca4257d154d4cce2213f5a3de0bf1f5582b5434058c1d",
+      "description": "CACOV-01 런·프레임·상 코드(1:SE 2:VGCF 3:SP=0 4:PTFE제외 5:SDCP)·분모(3,463,946 AM_S 면) 정리"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/_crosscheck_K02_F00_100/receipt.json",
+      "size_bytes": 227,
+      "sha256": "abb852d7772da1e2d6cf985909b2e277b1dedb241d5d3079f978fbabc6bdbfc6",
+      "description": "수영 2D Step A-2C 팔 _crosscheck_K02_F00_100 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/_crosscheck_K02_F00_100/result.json",
+      "size_bytes": 2367,
+      "sha256": "c7c08c41bfb889810cf8fe67cdb52f39c1049d9f2cd3d18394f0fb666338560c",
+      "description": "수영 2D Step A-2C 팔 _crosscheck_K02_F00_100 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/arm_meta.json",
+      "size_bytes": 4063,
+      "sha256": "911e768d26c5796c386497893bf551e1b0587866804fa35aa7b20f76f8f9e8ae",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s101 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/receipt.json",
+      "size_bytes": 229,
+      "sha256": "ecb79ff17017da367095750224c60207402751fe7595b7d0335a7f20b65fdd46",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s101 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s101/result.json",
+      "size_bytes": 2428,
+      "sha256": "8d5dadeabef3768994d0d15c2163733eb0deeeb230a70eb6a8ad4825539ed041",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s101 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/arm_meta.json",
+      "size_bytes": 4079,
+      "sha256": "daf48f24a718322055fe458c33af8b6e3f2395e49e018351c6430481a3bbbba1",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "baadfaf4cf822b7eb8b21a96667893f0360ad58aa9e361216a2e3e54de8fc444",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s202/result.json",
+      "size_bytes": 2457,
+      "sha256": "89833b4cbe295bcbd63f6bcdf907f6f3b9889d190d823ee8dca447aed64de6f0",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/arm_meta.json",
+      "size_bytes": 4079,
+      "sha256": "7c199f2af49df0f1aecc43709570b627e4d568ef276d21939b9ee744fb634f55",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "948a334a26cdd9d7622e1efeddbd33a213ce1a57ad03c81097a5bf5619b3f06c",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A00_g16_s303/result.json",
+      "size_bytes": 2439,
+      "sha256": "cdecd78b459bc360df4af60091fc8637220a12d686c098e506ac5574e8c25f12",
+      "description": "수영 2D Step A-2C 팔 K02_A00_g16_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/arm_meta.json",
+      "size_bytes": 4117,
+      "sha256": "98df37f20c18e133594cd575aff8c18994b1f059abe6cb385024b7248e9f41fb",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "c8e8e41ba25d55ddaa8e706e24c8fe562ab2319b8ac0100c44eee42bf018dce6",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s202/result.json",
+      "size_bytes": 2441,
+      "sha256": "326dfde9203e00d59b664f55f9fd99486e3e7b1729051829bcae92697662b33f",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/arm_meta.json",
+      "size_bytes": 4124,
+      "sha256": "bd05dc80e69e109947b11f28c5f9edfedc524ae2e238d2a944f91564186bd800",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "e0c72e9e22c44003c6b37aa738c49f0ea218fb47de4b30cdf37cc70470df9cbf",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_A05_g16_s303/result.json",
+      "size_bytes": 2429,
+      "sha256": "960cd786a09efe39b4af0fca233d1c2d74aba5098cf99f4af7eec078c9e4256f",
+      "description": "수영 2D Step A-2C 팔 K02_A05_g16_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/arm_meta.json",
+      "size_bytes": 4073,
+      "sha256": "4d2425a36dde5eff3bac00e951c1bc140c4237e1b138382833aac62bf9cf778c",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s101 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/receipt.json",
+      "size_bytes": 229,
+      "sha256": "5efd2fd8185149c6686e206b49973dd18f0b0db6f33150315b90cc3e21caccdc",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s101 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s101/result.json",
+      "size_bytes": 2457,
+      "sha256": "70664f77d62fa067c8f7119bd2114a3fabc4f70ac28e5603b5b9ec17e85f513b",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s101 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/arm_meta.json",
+      "size_bytes": 4071,
+      "sha256": "8ca07071386544fbd128a9b08b8ad8d7ba2c55c12d21229e7ef23f8d485132fb",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "8f9a5adc518026eb8ea30a3389e5b7504d46a596d49416a608c0aa322975c02a",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s202/result.json",
+      "size_bytes": 2457,
+      "sha256": "6c5a6ce3032d25ce85575ccebf6cd453a6483740311201252227b7168f856e58",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/arm_meta.json",
+      "size_bytes": 4078,
+      "sha256": "6d6b4daf1ce780338dcd958f8146a2e30a103fd982abac35adb019097fdec56b",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "da7b6035811106a52ba6ddbfc5db08b0e53a13d99dcde31cec232269ef5d4191",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F00_g16_s303/result.json",
+      "size_bytes": 2442,
+      "sha256": "0b0b610431a62e9e063418f7dd1bb159cb479986bafea57073bfbe055d803d10",
+      "description": "수영 2D Step A-2C 팔 K02_F00_g16_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/arm_meta.json",
+      "size_bytes": 4119,
+      "sha256": "4fe1ef2accf4159ea418d726983bcf88c228775367132777a7fd9c3fe1892f24",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "ad5e4f93eaecd2d68844a120dfa812df85952f0c3f9eea4c07c4ead8c1e350ac",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s202/result.json",
+      "size_bytes": 2442,
+      "sha256": "664ae7323fb5c1eac8e85c73349d764754f7cf2d93ea2e85dc186960231a31e3",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/arm_meta.json",
+      "size_bytes": 4117,
+      "sha256": "995c431f752b95fe1ba1a1dc45706177a154c745e2960e40d8fb3e0a416b671a",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "30ea61dcb34432d8b717f0cf4da77260b4d32cb429a4667aee55779dd8a1cb48",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K02_F05_g16_s303/result.json",
+      "size_bytes": 2427,
+      "sha256": "d821caac17dffdadc517f694f75a2b417268a17738342f963a90d1c9f7cda531",
+      "description": "수영 2D Step A-2C 팔 K02_F05_g16_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/arm_meta.json",
+      "size_bytes": 4049,
+      "sha256": "4cb155cf2594b6550d4a61e8ecae5a65bb6ede148a32d57738b3c3d1567b4961",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s101 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/receipt.json",
+      "size_bytes": 229,
+      "sha256": "d66a60e8aaabfec70040b44febffe1a6e341fbd072df74ed9933189a82ef1d8f",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s101 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s101/result.json",
+      "size_bytes": 2453,
+      "sha256": "7ba500da73d9844ef5edbef7ac3fbe91dfb09972816a12920d5258b423637b87",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s101 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/arm_meta.json",
+      "size_bytes": 4055,
+      "sha256": "3a4313a5b546748f7cd114eb6e3163b0c925ba3aa9c450b2ae6b17092dd78878",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "720262e7eabdcb12fbb1e5f9bd90269de4762a61923e3b0422b697601baec5cb",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s202/result.json",
+      "size_bytes": 2458,
+      "sha256": "8fc40fd2d207164d50cd6ab85f795d6072819f797432f293fafe0a2f0339eb3c",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/arm_meta.json",
+      "size_bytes": 4045,
+      "sha256": "339df5c6050a3ae9afab7f4cfe0d76d97c6ae71465ce3e365111a2714e43d05c",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "bfa40b1d5b8e9d4a6229c0ba0159748f98f7121f5efbf3573572378b45c86bfe",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F00_g20_s303/result.json",
+      "size_bytes": 2440,
+      "sha256": "3990edfb9707ee0428fc352791f86bd33e7d884c32a063ccae84905815dfaf10",
+      "description": "수영 2D Step A-2C 팔 K10_F00_g20_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/arm_meta.json",
+      "size_bytes": 4048,
+      "sha256": "0c0ae88a545d2e5831594809acf7003d2fd6f33683901ce49604966d499b90e1",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s101 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/receipt.json",
+      "size_bytes": 229,
+      "sha256": "8e81bfe3e12c322e08a203a4d44b0c49b6f225403f1ceffb458ec1a1ae32382c",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s101 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s101/result.json",
+      "size_bytes": 2458,
+      "sha256": "c72e334646bc486cdc3ab03e3bda3d2a94c0ac01df9874d2696aa01533dcfb7d",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s101 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/arm_meta.json",
+      "size_bytes": 4053,
+      "sha256": "e43969c190c8b766e7e509a6fc0276dc7cdf732dd3acec51cb5f487dd473fd65",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "15f61c16564ea6a849430a4134d17d43bc0c1edd02c42f53ecef5104fd942308",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s202/result.json",
+      "size_bytes": 2455,
+      "sha256": "7307b4710b4322382db61f802152fa99ca884a3eb964aaa4c4164f1cee5da9d0",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/arm_meta.json",
+      "size_bytes": 4050,
+      "sha256": "3db0e160bc8335c3ca8bc68318363bbc79a9884570fd21fa4f015b268bd3fbce",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "bad50e9ad2f651eaa62573fe2b60012f9f14d6cfa71d52b9a02d7efee29984e2",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_F05_g20_s303/result.json",
+      "size_bytes": 2441,
+      "sha256": "ccd7da56a3781cc5dc9c31c6a23da7342ba90faa564f6f0f46aab9b89c44ddfc",
+      "description": "수영 2D Step A-2C 팔 K10_F05_g20_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/arm_meta.json",
+      "size_bytes": 4030,
+      "sha256": "c47699acc9671c914d41f38993da1a02b8b9a9b75f6058006b427f978ca58779",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s101 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/receipt.json",
+      "size_bytes": 229,
+      "sha256": "2bf737c5178977c0f90fb39bd59a74e25088d921137cc13962182f336230fd6b",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s101 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s101/result.json",
+      "size_bytes": 2441,
+      "sha256": "e6e24ff73414d94700556fb96b06200be357fc7edf3d6a7ca0c889458f88dad5",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s101 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/arm_meta.json",
+      "size_bytes": 4045,
+      "sha256": "56b1624d7a028d77c30b29344310ca3d02a61335c5b6df9512883b3b6e7a4b42",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s202 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/receipt.json",
+      "size_bytes": 229,
+      "sha256": "bd3067d406308a0d34f859c5e30a7bdb3b8d1f2ddc11d01edb5b7992ceef6a28",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s202 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s202/result.json",
+      "size_bytes": 2457,
+      "sha256": "80465c76785d3859bb76754e3b2d3d8a4e70598df9285baa878148395217b176",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s202 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/arm_meta.json",
+      "size_bytes": 4034,
+      "sha256": "c766ea47ce2c4ab5afc65093326ed045f2b1fd114247dff7e8abdfab036541b6",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s303 실행 메타/영수증/결과 (arm_meta.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/receipt.json",
+      "size_bytes": 229,
+      "sha256": "81efbcae23763b9c8e0b21c5810fdd082876f95be635e35cd6a410b8244e301e",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s303 실행 메타/영수증/결과 (receipt.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/arm_receipts/K10_S_g20_s303/result.json",
+      "size_bytes": 2426,
+      "sha256": "84ed7a15648659a103b2689204a50ef079ebbc2ae5b88b19582aef45e673f12f",
+      "description": "수영 2D Step A-2C 팔 K10_S_g20_s303 실행 메타/영수증/결과 (result.json)"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_k02_g16_summary.json",
+      "size_bytes": 96170,
+      "sha256": "936d87392044d114501c4b0ebe3ff9bc4b74a012238d4c7c67ed497e3ad40e8a",
+      "description": "수영 2D K02 g16 10팔 배치 요약 JSON"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_k10_g20_summary.json",
+      "size_bytes": 87708,
+      "sha256": "2000caeb467426e2e2d4325affad005975c53008aba23a7cd6e83f0f459948cc",
+      "description": "수영 2D K10 g20 9팔 배치 요약 JSON"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/summaries/stepA2c_summary.json",
+      "size_bytes": 155927,
+      "sha256": "e792fdf40d35d66aced84fe35448dbfa6706e9d5149842a3c296ccc2508be020",
+      "description": "수영 2D Step A-2C 19팔 통합 실행 요약 JSON"
+    },
+    {
+      "file": "02_suyoung_2d_decision_package/suyoung_2d_decision_memo.md",
+      "size_bytes": 3827,
+      "sha256": "650464310752252fbaf6d46ec877e91f40e0f3816265124392e7e5ebafc132df",
+      "description": "수영 2D(K10 g24 · K02 unload) 판단 자료 목록 및 AGY 선택지·권고"
+    },
+    {
+      "file": "03_wad/AgC_VGCF_Stage5_Mold_req01_package.zip",
+      "size_bytes": 2222427,
+      "sha256": "aa983b3b50ac4b8785b5fe05006c8b8bbf2f8fbf4243bae51d5b683521c8dd94",
+      "description": "요청문_01 Ag-C/VGCF Stage 5 Mold 납품 초안 패키지 원본 (2.22 MB, sha256 aa983b3b...)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/frames_index.json",
+      "size_bytes": 8391,
+      "sha256": "c7c0a01ad104285aa65d79636e6bb47e7a98df571e7656cca2e1a81c0962b0ce",
+      "description": "요청문_01 패널 b 재작도용 s101 무바인더·1x 3D 덤프 프레임 색인(프레임 번호·실제 변위·SHA-256)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/frames_index.md",
+      "size_bytes": 2743,
+      "sha256": "00dd44749ba2f2b351c64c596c17636f77a242b65fa9f5d1778eebd216fce0c9",
+      "description": "요청문_01 패널 b 재작도용 3D 덤프 프레임 요약표 (0.00 ref + 0.05/0.10/0.20 um)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame00_ts0_u0p00_ref.lammpstrj",
+      "size_bytes": 124718,
+      "sha256": "26e607892ff40f8cf71718af863cec87e9107e39bdd526fd1e1ed662433925f8",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_1x_frame00_ts0_u0p00_ref.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame05_ts100000_u0p05.lammpstrj",
+      "size_bytes": 124723,
+      "sha256": "ece188de368641dc6c8b310c94c345cf160c39594bbb183975e23ba4eae4f931",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_1x_frame05_ts100000_u0p05.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame10_ts200000_u0p10.lammpstrj",
+      "size_bytes": 124723,
+      "sha256": "f542a3b17f3c898148b85631a287fce0112735bc184c741bf58b2b76ccaf622c",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_1x_frame10_ts200000_u0p10.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_1x_frame20_ts400000_u0p20.lammpstrj",
+      "size_bytes": 124723,
+      "sha256": "1d5cc7d21fb732b5963659ccdc78b60d05ef2db5d2132b30e1686f86afb0680d",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_1x_frame20_ts400000_u0p20.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame00_ts0_u0p00_ref.lammpstrj",
+      "size_bytes": 124718,
+      "sha256": "1a356f278bb9dfc7b4e68c82640fcbddfa9529360cc11c9494faacb34fb0ad13",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_none_frame00_ts0_u0p00_ref.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame05_ts100000_u0p05.lammpstrj",
+      "size_bytes": 124723,
+      "sha256": "85a34688eb9f128f72f6498450049619cdd1927d609461b6e41f8f9bf4069549",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_none_frame05_ts100000_u0p05.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame10_ts200000_u0p10.lammpstrj",
+      "size_bytes": 124725,
+      "sha256": "33204997fe1c34f973e4412c7e722aa31d7008d373410a4b65b1aa11acaa56c9",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_none_frame10_ts200000_u0p10.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_frames/s101_none_frame20_ts400000_u0p20.lammpstrj",
+      "size_bytes": 124723,
+      "sha256": "9d360734f64cdc8f5b4bb842cba5693d97517e1e55ad7ee90c71f54665b43d96",
+      "description": "요청문_01 패널 b 재작도용 단일 프레임 3D LAMMPS 덤프 (s101_none_frame20_ts400000_u0p20.lammpstrj)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/build_req01_deliverables_sanitized.py",
+      "size_bytes": 40138,
+      "sha256": "1bd76b11ade78a3c7743a0aaeea870907ce296c2efc4370b4abc5ba8dc53f3db",
+      "description": "요청문_01 초안 SVG·CSV 생성 스크립트 (로컬 경로 상수만 치환)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/check_slices_req01_sanitized.py",
+      "size_bytes": 3530,
+      "sha256": "7b768f5b0b0ed13db8228a9a8e0834b76fca70c799c8b37d9e2991297d89aba0",
+      "description": "요청문_01 단면 슬랩 진단 스크립트 (로컬 경로 상수만 치환)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/ovito_3d_meta.json",
+      "size_bytes": 1033,
+      "sha256": "4cd333f35219cd246fb9204f020d45f1ca8b506b6ec36bd8d1385b037bf1feb7",
+      "description": "초안 패널 b 렌더 원값 메타 JSON (zlo_p95, zhi_p05, 카메라 투영 행렬)"
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/panel_b_measurement_method.md",
+      "size_bytes": 4413,
+      "sha256": "a611bf6d590be1d5737044a94ad760246ecaf6e8d98179c6af8f1fd313b777e2",
+      "description": "초안 패널 b 균열폭(~124/~211 nm)·잔류 Ag-C(~130/~45 nm) 측정 정의·원값·전체 RVE 대조표"
+    },
+    {
+      "file": "03_wad/req01_panel_b_method/render_ovito_agc_vgcf_sanitized.py",
+      "size_bytes": 22674,
+      "sha256": "34bbac05f40a6eac57df87ed96adba9d0ec62817bea1197b51f6a233ed1a0c41",
+      "description": "요청문_01 패널 b 3D 레이트레이서 및 zlo_p95/zhi_p05 산출 스크립트 (로컬 경로 상수만 치환)"
+    },
+    {
+      "file": "03_wad/wad_dem_report_stage1_to_8.html",
+      "size_bytes": 8834213,
+      "sha256": "566035e84a97a6f90fe5acde220387b10e6ea91413f2d3a92d2a5893fa964f6d",
+      "description": "W_ad Stage 1-8 통합 HTML 보고서 원본 (8.83 MB, sha256 566035e8...)"
+    },
+    {
+      "file": "03_wad/wad_ibb_395821_status.md",
+      "size_bytes": 889,
+      "sha256": "194803aa0f4c7c58645e52dcec55d1bcc683b2981c24793b31987201c9c71998",
+      "description": "W_ad 23-Run R7 Slurm 395821 상태 요약 (18:32 KST RUNNING, 22:45 KST 미회수)"
+    },
+    {
+      "file": "03_wad/wad_stage8_b1_2p85gb_inventory.json",
+      "size_bytes": 21501,
+      "sha256": "b647ec8029d336d2c15debbcbbdae5ef82c34f22558579409fa3eac7d340d806",
+      "description": "W_ad 2.85 GB 회수 원자료(97파일, 2,993,635,339 B) 파일 목록·크기·SHA-256 JSON"
+    },
+    {
+      "file": "03_wad/wad_stage8_b1_2p85gb_inventory.sha256",
+      "size_bytes": 13615,
+      "sha256": "9c125d214045129f180c5cb5b2f0de76c3050d338ea86d19a87b5e7643b67ca0",
+      "description": "W_ad 2.85 GB 회수 원자료 97파일 SHA-256 체크섬 목록"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/authorization.json",
+      "size_bytes": 177,
+      "sha256": "acbb02618a2bd846c6eb91adab97c0e27486664344b30a7f0e600271b8487ae0",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (authorization.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/collection_gnwjnrf1.json",
+      "size_bytes": 825,
+      "sha256": "df32903fd52f2fa68dbe298d2bc3ec47820ab0c3cdbcc8a480e6d763d789a362",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (collection_gnwjnrf1.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/job_end.json",
+      "size_bytes": 112,
+      "sha256": "0824727ddf02147a113ce61d60335e6d1df9e4c7d794f5865a2723eada91f0b3",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (job_end.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/pair_intent.json",
+      "size_bytes": 88,
+      "sha256": "be03ece24216bd430b738970e0353fe91a2a0fdbc7181d6ac0ca2ee609e44a99",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (pair_intent.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/policy.json",
+      "size_bytes": 86,
+      "sha256": "8afa7edd8afb31484fb18e2cd23250eecbe95df685b4892f5846eb925b864313",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (policy.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/preflight.json",
+      "size_bytes": 206,
+      "sha256": "d3cd0a5ab00573bf45a3b30dbc22fb14eefecd6c2bcec4fd8547e105c2217da2",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (preflight.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/qualification.json",
+      "size_bytes": 97,
+      "sha256": "7e430039f6966dc064d671249322e023cc7063a9dc142c7ec9a993ffbede0b61",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (qualification.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/release.json",
+      "size_bytes": 2226,
+      "sha256": "55801aa7d6979413ffbefbc919f4477d70793a7fce078644dae5d2f340606a08",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (release.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/scope.json",
+      "size_bytes": 137,
+      "sha256": "79ec77277b646549dc477c1c2ee9b826b5f3e2312cc0bd6e0129926ff27159fd",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (scope.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submission.claim.json",
+      "size_bytes": 92,
+      "sha256": "2f74e039fc8cb5f33bc4c151d35c2a06159be81cabe106662a6c5714b5dae87b",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (submission.claim.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submission.json",
+      "size_bytes": 53,
+      "sha256": "e3d071bd14d56d409aac358e2dd7126af5b8eab7f5e7e04602b3d8633df22cc2",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (submission.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2C_sanitized/submit_response.json",
+      "size_bytes": 54,
+      "sha256": "75c2313c4e36f9581fa203f73b00ee635053f8cdc1982ce8d294ea91d23f70a2",
+      "description": "믹서 B2S2C 위생 정제 회수/제어 JSON (submit_response.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/authorization.json",
+      "size_bytes": 177,
+      "sha256": "acbb02618a2bd846c6eb91adab97c0e27486664344b30a7f0e600271b8487ae0",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (authorization.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/collection_zf1oqi6k.json",
+      "size_bytes": 824,
+      "sha256": "42b07163417ec1359792b9c86b6da4be6834496ee63d973421ed39566faf8c9e",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (collection_zf1oqi6k.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/job_end.json",
+      "size_bytes": 112,
+      "sha256": "3927257b4d5917320ed85f0c7eaafd4d23f71eb888505bf6c35c4c2e5fd6010f",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (job_end.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/pair_intent.json",
+      "size_bytes": 88,
+      "sha256": "be03ece24216bd430b738970e0353fe91a2a0fdbc7181d6ac0ca2ee609e44a99",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (pair_intent.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/policy.json",
+      "size_bytes": 86,
+      "sha256": "3d37820504491e1c822a8c3e00e510370ae0a5958f58dc82bd885d560a8cb7bd",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (policy.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/preflight.json",
+      "size_bytes": 206,
+      "sha256": "1084bc74781b53a5e56b678ca25458a082a960360c9696de12a89c8d65f32e05",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (preflight.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/qualification.json",
+      "size_bytes": 97,
+      "sha256": "7e430039f6966dc064d671249322e023cc7063a9dc142c7ec9a993ffbede0b61",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (qualification.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/release.json",
+      "size_bytes": 2226,
+      "sha256": "55801aa7d6979413ffbefbc919f4477d70793a7fce078644dae5d2f340606a08",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (release.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/scope.json",
+      "size_bytes": 137,
+      "sha256": "61dcbda551ae9523247bb0c3f4c5eee13b553c3d01a2f6c966128c01111f0fb1",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (scope.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submission.claim.json",
+      "size_bytes": 92,
+      "sha256": "846ace6a2cc18975b01cbd8b9dbb6c39eec206329791645c5cff3fadfc99cbae",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (submission.claim.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submission.json",
+      "size_bytes": 53,
+      "sha256": "5a5ca8fd7d05f8dc78c3ad903e2b821ccf8d7b5c20a4b47ac92df7fc4c9a43f1",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (submission.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S2U_sanitized/submit_response.json",
+      "size_bytes": 54,
+      "sha256": "b551eb0227b8ffa0e126c2af168fc1bc82a2645ebcd75897d81c224acd0ed4fb",
+      "description": "믹서 B2S2U 위생 정제 회수/제어 JSON (submit_response.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/authorization.json",
+      "size_bytes": 177,
+      "sha256": "b541efab044fcda7f6cc22ac6a7ac67e85d5b236e25cd49dbf8b9275a51acfa4",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (authorization.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/collection_wyiax47k.json",
+      "size_bytes": 822,
+      "sha256": "c670fd7767cf44446587a4b2898db29b7453d7245df7beaae05366628657ba95",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (collection_wyiax47k.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/job_end.json",
+      "size_bytes": 110,
+      "sha256": "bcdc1130e48ff6186ae19ad029e15458b8c237cc702b0b6f5b861dd48a9dbc07",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (job_end.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/pair_intent.json",
+      "size_bytes": 88,
+      "sha256": "a818d4bec3e115229a8f52aa27fa25ad3826fc25eafe2d9968323fa753dd9850",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (pair_intent.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/policy.json",
+      "size_bytes": 86,
+      "sha256": "4658f14e491cdedb029f0ea2c79cac35e81a622e782fcf3a021c510712ad7a0b",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (policy.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/preflight.json",
+      "size_bytes": 206,
+      "sha256": "fff9d9d927d70cf020b1e59ea41e99d623a67bbb61fca06f647bb21b4116f61a",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (preflight.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/qualification.json",
+      "size_bytes": 97,
+      "sha256": "7e430039f6966dc064d671249322e023cc7063a9dc142c7ec9a993ffbede0b61",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (qualification.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/release.json",
+      "size_bytes": 2226,
+      "sha256": "b0c48246c392f57de162a59004f4ee202dc2b1bf460bb85e8a64b3b553f197df",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (release.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/scope.json",
+      "size_bytes": 137,
+      "sha256": "7827db799257e2a652009acac587ee91826ad13117f8bc9eb365048c84eca6b3",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (scope.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submission.claim.json",
+      "size_bytes": 92,
+      "sha256": "870dc61d5530bb003d56da5e4e717eb2de1192d7c9cf057874264fc6fa78685a",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (submission.claim.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submission.json",
+      "size_bytes": 53,
+      "sha256": "186543afab8e9543ac8ec1a12f43fde6a8c2a89290c675d96b09c9a98b979c32",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (submission.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3C_sanitized/submit_response.json",
+      "size_bytes": 54,
+      "sha256": "d0ff10cd88445466f856cce8160a27703b64eac941d70164dca3c16b5c779f6b",
+      "description": "믹서 B2S3C 위생 정제 회수/제어 JSON (submit_response.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/authorization.json",
+      "size_bytes": 177,
+      "sha256": "b541efab044fcda7f6cc22ac6a7ac67e85d5b236e25cd49dbf8b9275a51acfa4",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (authorization.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/collection_57dsc2ir.json",
+      "size_bytes": 814,
+      "sha256": "ab5914375f61cc38216eafdffa1f24f3f84716ef62803cd4f8efd01d683450d2",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (collection_57dsc2ir.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/pair_intent.json",
+      "size_bytes": 88,
+      "sha256": "a818d4bec3e115229a8f52aa27fa25ad3826fc25eafe2d9968323fa753dd9850",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (pair_intent.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/policy.json",
+      "size_bytes": 86,
+      "sha256": "bffa486e2df3525d03bad844851ac93bea98b5669a2a9af404333a414cb61566",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (policy.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/preflight.json",
+      "size_bytes": 206,
+      "sha256": "ec9747393a210790c435d68b452baa626a887b3b02c8e3c3b85fcc4762095d99",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (preflight.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/qualification.json",
+      "size_bytes": 97,
+      "sha256": "7e430039f6966dc064d671249322e023cc7063a9dc142c7ec9a993ffbede0b61",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (qualification.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/release.json",
+      "size_bytes": 2226,
+      "sha256": "b0c48246c392f57de162a59004f4ee202dc2b1bf460bb85e8a64b3b553f197df",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (release.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/scope.json",
+      "size_bytes": 137,
+      "sha256": "00f7b0a9885b187ed6d1701cb9d286e2b6eafae48479b4000e6e69e2b90769fc",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (scope.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submission.claim.json",
+      "size_bytes": 92,
+      "sha256": "9fa1131a9a6fe3e2abe05180fd7347d14112f157b99d89742afcb171558352e0",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (submission.claim.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submission.json",
+      "size_bytes": 53,
+      "sha256": "76ed16cebc2bda3ee8155e7bd293ea81ee9135f42f17c09546890c424bff4668",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (submission.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S3U_sanitized/submit_response.json",
+      "size_bytes": 54,
+      "sha256": "ab6709e30cedfa530c8372aac96be12d3c1c6f02ee1e935fe1be569ee1df2487",
+      "description": "믹서 B2S3U 위생 정제 회수/제어 JSON (submit_response.json)"
+    },
+    {
+      "file": "04_mixer_b2/B2S4_bundle_release.json",
+      "size_bytes": 2227,
+      "sha256": "b93d0bb3767bb8362d978c6d1878266646f66fce5ad982d8bf5accb7a45c1c87",
+      "description": "믹서 B2S4 (Wave 3, seed 104395301) 번들 release.json"
+    },
+    {
+      "file": "04_mixer_b2/mixer_b2_status_and_evidence.md",
+      "size_bytes": 3363,
+      "sha256": "f344de2f7fb38f804d56e0ac12e90ad1633b7c24aaef2fc76f2a478985f226f9",
+      "description": "믹서 B2S3(B2S3U TIMEOUT 214/234, B2S3C COMPLETED RECOVERY_ONLY)·B2S4(RUNNING) 상태 및 정제 사유"
+    },
+    {
+      "file": "05_coating_stage3_status.txt",
+      "size_bytes": 190,
+      "sha256": "8f87215d28105de208d30deb0da2577a92d3d462374f718a39b8852697f86a5f",
+      "description": "코팅 Stage 3 설계 리뷰 이후 코드 변경 여부 (없음)"
+    },
+    {
+      "file": "06_hygiene_audit.json",
+      "size_bytes": 30090,
+      "sha256": "f34d3258a5dffefcb833bdc58bc909bf065b47db6668d5fbfe95c5e77a71db04",
+      "description": "위생 검사 정규식 목록 및 전 파일·내부 ZIP 재귀 검사 결과 JSON"
+    },
+    {
+      "file": "06_hygiene_audit.md",
+      "size_bytes": 2540,
+      "sha256": "eb72129101a633f2505e04afdbf855b10aabf29bf473e56ae6e6813eb39240d7",
+      "description": "위생 검사 패턴 목록 및 결과 요약 문서"
+    }
+  ]
+}

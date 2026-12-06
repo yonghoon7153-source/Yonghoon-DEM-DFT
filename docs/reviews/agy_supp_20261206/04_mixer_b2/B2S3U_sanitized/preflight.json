@@ -1,0 +1,8 @@
+{
+  "disk_budget_verified": true,
+  "inode_budget_verified": true,
+  "free_bytes": 116521934012416,
+  "free_inodes": 551178826,
+  "minimum_ost_free_bytes": 12650448920576,
+  "user_quota_limit": "UNKNOWN"
+}

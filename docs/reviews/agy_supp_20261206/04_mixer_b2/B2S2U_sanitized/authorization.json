@@ -1,0 +1,9 @@
+{
+  "token": "GO_MIXER_B2_S2_15485863_ONCE",
+  "levels": {
+    "B2S2C": 1.0,
+    "B2S2U": 0.1
+  },
+  "seed": 15485863,
+  "release": "489e0f0e62c3b70df66b335038cb26726f3a2e24"
+}
