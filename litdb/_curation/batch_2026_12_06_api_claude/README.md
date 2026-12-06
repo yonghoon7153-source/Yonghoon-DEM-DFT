@@ -179,6 +179,7 @@ zip -r ~/claude_dem_api_20261206.zip "${F[@]}"
 
 - 1저자: 카드 안 원문 인쇄 교신 저자 이메일 10 곳 — 지금은 정본 선례대로 둠 · 지우길 원하면 한 커밋.
 - 1저자: 12-01 묶음 카드 네 장 (xu2026 · wang2025 · li2026 · tarasevich2026) 작성 줄에 모델 식별자가 그대로 있다 (이번 범위 밖 · 같은 가림을 할지).
+- ✅ 1저자 12-06 밤 Q1 = 저자 이메일 그대로 (앞선 묶음과 같은 처리 · 10 번 Xie 2 곳 포함) · Q2 = 12-01 카드 네 장 모델 이름 가림 (작성 줄만 · 12-01 README 에 한 줄).
 - 실행기: `ENGINE=anthropic` 일 때 `MAXOUT` 기본 128000 (시험 먼저) — 12-01 항목 그대로.
 - 추출 도구: Nature 쪽 배치 (캡션이 그림 아래 두 단) 에서 그림 일부만 자르는 것 (nam fig_1 · 2 · 4) · 캡션 위 표가 이웃 표와 섞이는 것 (wang SI S4–S7 · 12-01 xu2026 SI 와 같은 계열 · 캡션 위치만 반대) · 여러 쪽 표 (S1 · S8) 첫 쪽만 — 반례 = 이 묶음 (시험 먼저).
 - 카드 §16 역링크 후보 (vajja → TauFactor · Usseglio-Viretta · Nguyen · chang → Minnmann 2021 · Shi 2020 · Ogihara · Siroma · nam → schwietert2020 · Walther 2020 · Shi 2020 · dahari → SliceGAN · Tjaden 2016 · Landesfeind 2019 · wang → Chayambuka 2022) — 정본에 있는 카드면 한 줄씩 (메인 세션 · 다음 묶음).

@@ -10,7 +10,7 @@
 > slug `li2026_insitu_em_mwcnt_contact_transport` · DOI `10.1063/5.0313118` · type `exp (in situ SEM 나노조작 + 2 단자 DC I–U + TEM 관찰 · 모형 · 계산 0)` · PDF `litdb/inbox/rint_junction_20261201/3. Electrical transport across contacting multiwalled carbon nanotubes revealed by in situ electron microscopy.pdf` (8 쪽 = AIP 표지 1 + 본문 025311-1 – 025311-7) · SI 없음 · digested `2026-12-01` · status ✅
 > elements: C
 > methods: — (해당 없음 — 목록 기법 0 · 실험 = in situ SEM 나노조작 · EBID 고정 · 2 단자 DC I–U · TEM 구조 관찰 · 원자 단위 계산 0)
-> 작성: Claude API (모델 claude-opus-5-5 · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
+> 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
 
 > **저자**: Dawei Li (1) · Koji Takahashi (1, 2) · Qin-Yi Li\* (1, 2) — 1 = Department of Aeronautics and Astronautics, Kyushu University, 744 Motooka, Fukuoka 819-0395, Japan · 2 = International Institute for Carbon-Neutral Energy Research (WPI-I2CNER), Kyushu University, 744 Motooka, Fukuoka 819-0395, Japan. 교신 = Qin-Yi Li (qinyi.li@aero.kyushu-u.ac.jp) (p.1).
 > 접수 2025-12-21 · 채택 2026-01-08 · 온라인 2026-02-05 (p.1) · CC BY 4.0 (p.1) · 자료 = '교신 저자에게 합당한 요청 시' (p.6) · 자금: JST FOREST Program (JPMJFR212M) · JSPS KAKENHI (JP23K26053 · JP24H00293 · JP24K22932) (p.6) · 이해충돌 없음 (p.6).
