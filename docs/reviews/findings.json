@@ -18990,11 +18990,17 @@
    "id": "CACOV-01",
    "severity": "P1",
    "title": "원고 표 S3 'CA coverage of AM' (13.1 · 13.5 %) = MPM 에서 SE 가 아닌 점 전부 (탄소 + 절연 PTFE) 가 AM 면을 덮는 몫 — 줄 이름 (전도성 첨가제) 과 계산한 양이 다르다",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 실무 창 (12-06 SDCP 코드 · 입력 대조 · docs/reviews/agy_master_handoff_20261206/docs/sdcp_code_bug_and_ion_sensitivity_note_20261206.md) → 서브 세션 코드 확인 (scripts/mpm3d_compaction.py:3770–3772 · add_occ = _occ_of(~_is_se))",
    "opened_in": "docs/reviews/agy_master_handoff_20261206/README.md",
-   "note": "10-19 체크리스트 (docs/reviews/ms_change_checklist_sdcp_v2_20261019.md:156 · :398) 가 'PTFE 포함' 을 적었으나 원고 줄 이름 고침으로 잇지 않음 · SBE PTFE 1 wt% ↔ DBE 0.5 wt% 라 탄소만 센 값의 DBE − SBE 차 (+0.4 %p) 가 달라질 수 있다 (크기 미측정) · agy 메모의 상 번호 (VGCF 3 · SDCP 5) 는 코드 주석 (1 SE · 2 VGCF · 3 SuperP · 4 PTFE) 과 다름 (PTFE = 4 는 같음) · 코드 고침 = 차세대 (핀 · 봉인 영향 확인 뒤 · agy 권고) · 닫는 조건 = 원고 줄 이름 (첨가제 = 탄소 + PTFE) 또는 탄소만 다시 센 값 (1저자 · SDCP 원고 1저자) · 12-06 밤 1저자: SI 는 이미 PTFE 뺀 값 (11.6 · 12.8 %) · Methods 'excluding PTFE' · 12-05 재계산 원출력 리포에 없음 → agy 실무 보충 요청 1 번 · 받으면 같은 런 · 센 상 · 분모 확인 뒤 claimed_fixed"
+   "note": "10-19 체크리스트 (docs/reviews/ms_change_checklist_sdcp_v2_20261019.md:156 · :398) 가 'PTFE 포함' 을 적었으나 원고 줄 이름 고침으로 잇지 않음 · SBE PTFE 1 wt% ↔ DBE 0.5 wt% 라 탄소만 센 값의 DBE − SBE 차 (+0.4 %p) 가 달라질 수 있다 (크기 미측정) · agy 메모의 상 번호 (VGCF 3 · SDCP 5) 는 코드 주석 (1 SE · 2 VGCF · 3 SuperP · 4 PTFE) 과 다름 (PTFE = 4 는 같음) · 코드 고침 = 차세대 (핀 · 봉인 영향 확인 뒤 · agy 권고) · 닫는 조건 = 원고 줄 이름 (첨가제 = 탄소 + PTFE) 또는 탄소만 다시 센 값 (1저자 · SDCP 원고 1저자) · 12-06 밤 1저자: SI 는 이미 PTFE 뺀 값 (11.6 · 12.8 %) · Methods 'excluding PTFE' · 12-05 재계산 원출력 리포에 없음 → agy 실무 보충 요청 1 번 · 받으면 같은 런 · 센 상 · 분모 확인 뒤 claimed_fixed · 12-06 밤 agy 보충 재계산 (12-05 읽기 전용 CPU) = 같은 런 (저장 All_add 재현 · 두께 72.534 µm · 격자 263×263×385) · SI 11.6 · 12.8 % = PTFE 뺀 CA (SBE VGCF · DBE VGCF + SDCP) · 옛 표 13.1 · 13.5 % = 탄소 + PTFE · agy 메모의 VGCF = 3 은 오타 (실제 2) → 닫는 조건 '탄소만 다시 센 값' 충족 (원고 반영 = SDCP 원고 1저자 · SI 이미 반영) · 코드 줄 이름 고침 (scripts/mpm3d_compaction.py add_occ) 은 차세대 그대로",
+   "claimed_fixed_sha": "ec648af05",
+   "evidence_tests": [
+    "docs/reviews/agy_supp_20261206/01_cacov01_sdcp_ca_coverage/cacov01_raw_stdout_sanitized.txt (네 침대 · All_add 13.10 · 13.55 · 13.11 · 13.56 = 저장값 13.1 · 13.5 · 13.1 · 13.6 재현 · CA_only 11.56 · 12.79 · 11.56 · 12.80)",
+    "docs/reviews/agy_supp_20261206/01_cacov01_sdcp_ca_coverage/cacov01_summary.md (상 번호 1 SE · 2 VGCF · 3 Super P · 4 PTFE · 5 SDCP · 분모 AM_S 노출 면 3,463,946)",
+    "docs/reviews/agy_supp_20261206/README.md §1"
+   ]
   },
   {
    "id": "SELF-216",
@@ -19039,6 +19045,21 @@
     "docs/session_20260923_progress.md (12-06 '다 권고대로' 줄 끝 정정)",
     "docs/reviews/agy_master_handoff_20261206/README.md (열린 항목 Rint 줄)",
     "CLAUDE.md (12-06 저녁 줄 정정)"
+   ]
+  },
+  {
+   "id": "SELF-219",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "1저자 (12-06 밤 *\"보니까 Wad 관련해서는 포메이션으로 안 보여줘\"* · *\"아니 이미 예전부터 Wad는 용훈 포메이션에 있었었어\"* · *\"Wad 관련한 그 요청문 3도 Wad 안 소속이야\"*)",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "12-06 밤 용훈 포메이션에서 W_ad 트랙을 빠뜨리고 요청문_03 을 W_ad 밖 별도 트랙처럼 다룸 — W_ad 는 예전부터 포메이션 트랙이고 요청문_01 · 03 은 W_ad 소속",
+   "note": "원인 = CLAUDE.md 용훈 포메이션 ① 의 트랙 순서 줄에 W_ad 가 이름으로 없었고, 인계서 트랙 표 (요청문_03 = 따로 '신규 후속' 행) 를 그대로 옮김.  고침 = CLAUDE.md ① 나머지 트랙 목록 맨 앞에 W_ad (요청문_01 · 03 소속) 를 적음 · 그 자리에서 포메이션을 W_ad 절 포함으로 다시 드림.",
+   "claimed_fixed_sha": "ec648af05",
+   "evidence_tests": [
+    "CLAUDE.md (용훈 포메이션 ① 나머지 트랙 목록 · W_ad)",
+    "docs/session_20260923_progress.md (12-06 밤 보충 반입 줄)"
    ]
   }
  ]
