@@ -19259,6 +19259,127 @@
    "external_id": "COAT3A0-P3-04",
    "title": "§6 비용 어림 — 단계별 ceil(T/dt) 걸음 합 · Stage 2B 32 팔 걸음당 중앙값 43.21 ms 로 정정",
    "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P101",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P1-01",
+   "title": "Xie 2024 Li₆PS₅Cl 밀러 지수는 입방 F−43m 지수가 아니다 (비입방 정렬 단위세포) — 초안 §2-0 의 입방 면 9/9 · Σ · θ 4/9 오기 · 화학량론 셋 (W_ad 0.11 · 0.28 · 0.56) 은 모두 Σ1 (≈0°) 경계 (입방 {110} · {110} · {100}) · 실제 고각 입계 (Σ5 · Σ13) 는 비화학량론 130 · 230 · 320 계열뿐 · 고칠 곳 = §2-0 표 · Fig. (a)(b1–b2) · CSV sigma_csl / misorientation_deg / gb_plane_hkl · I5 Xie ↔ Pustorino 재비교",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P102",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P1-02",
+   "title": "§5 두 입자 결합 시험 사전등록 판정선의 수학적 모순 둘 — T8 자유 진동 주기 식이 m 과 m_red 를 섞어 +41.4 % 어긋남 · T3 (a = 0.5 µm) 와 T7 (a ≥ R 거부) 을 동시에 만족할 수 없음",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P103",
+   "severity": "P1",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P1-03",
+   "title": "§3-2 G-E 대조군 = overlay/pair yes + Hertz + BPM 조합이 접촉 강성을 2 배로 이중 계상하고, 제하 때 반발력이 18–36 × f_rc 로 결합을 깬다 — 설계 변경 또는 대조군에서 빼고 진단 표지",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P2-01",
+   "title": "Xie 2024 ISIF = 3 (입계) ↔ ISIF = 2 (슬랩) 면내 수축 불일치 · 표에 없는 최저 W_ad 행",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P2-02",
+   "title": "(Q4 · Q5 · Q12) G-O 큰 겹침 (a/R ≈ 0.49–0.60) · K_n^punch ↔ BPM E/d 차이 · 깨진 쌍의 유령 관통 편향",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P203",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P2-03",
+   "title": "저각 입계 θ → 0 극한 (2γ) 의 한계와 Σ1 대조 혼동 위험",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P204",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P2-04",
+   "title": "(Q11) T5 혼합 모드의 전역 ↔ 국소 좌표 투영 오차 (B3_4 B = 1.00149 > 1 의 원인) · r₀ 미명시",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P205",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P2-05",
+   "title": "(Q10 · §3-6) 집합체 dt = T_b/50 이 다접촉 강성화를 반영하지 않음 · Xie Table S4 범함수 혼용",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P3-01",
+   "title": "A2+ 원뿔 입체각 (13.4 %) ↔ {111} 비율 (33.3 %) 비대칭",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P302",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P3-02",
+   "title": "C-mean (E[W]) 과 A1 사이 Jensen 간극 (+4.91 %)",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "RQ3B-P303",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Antigravity 반박 REQ03B-1206 (리뷰 핀 25cbb358313f · 12-06 반입 94a52b376) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
+   "external_id": "REQ03B-P3-03",
+   "title": "공개 저장소 caneparesearch/project_grainboundary 데이터 파싱 주의 (단위 오기 · 빠진 CIF)",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
   }
  ]
 }
