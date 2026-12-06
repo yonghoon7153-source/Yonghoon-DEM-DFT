@@ -89,7 +89,10 @@ show() {
           rate=" · 속도 ${rate} ps/h · 남은 ≈ ${eta}"
         else rate=" · 속도 재는 중 (감시 $(( (now - e0) / 60 )) 분째)"; fi
         mdl+=("MD s$s  ${ph} · t $(printf '%.1f' "$t") / ${TEND} ps · T 최근 $(awk -v n="$4" 'BEGIN{printf "%.1f", n*0.002}') ps 평균 ${tm} K${rate}")
-        awk -v m="$tm" -v T="$TK" 'BEGIN{d=m-T; exit !(d>30 || d<-30)}' && warn+=("s$s 최근 평균 T ${tm} K — 목표 ${TK} ± 30 K 밖 (기준 넘음 ≠ 실패)")
+        # T 검사는 평균 창 (최근 2,000 스텝 = 4 ps) 이 다 생산 구간에 들어온 뒤에만 — 평형 첫 ps 는 운동 → 위치 에너지 나눔으로
+        #   T 가 한 번 떨어졌다 올라오는 게 정상이다 (12-06 첫 화면: 평형 1.8 ps 평균 557–564 K 를 잘못 경고했다).
+        awk -v t="$t" -v e="$EQ" -v m="$tm" -v T="$TK" 'BEGIN{d=m-T; exit !(t>=e+4 && (d>30 || d<-30))}' \
+          && warn+=("s$s 최근 평균 T ${tm} K — 목표 ${TK} ± 30 K 밖 (기준 넘음 ≠ 실패)")
         case "$3" in *nan*|*NaN*|*inf*) warn+=("s$s md.log 마지막 T = $3");; esac
       else mdl+=("MD s$s  시작함 (run_meta) · md.log 아직 없음 — UMA 올리는 중"); fi
       [ "$st" = "멈춤" ] && warn+=("s$s 멈춤 — 프로세스가 없는데 msd.json 이 없다 (로그 끝을 본다 · 다시 띄우면 그 온도는 처음부터)")
@@ -156,6 +159,10 @@ selftest() {
   chk "단계" "s2 \[진행\] · s3 \[진행\] · s4 \[대기\]"; chk "생산 프레임" "생산 812/2000 프레임 (40.6 %)"; chk "평형" "평형 3.1/5 ps"
   chk "속도 대기" "속도 재는 중"; chk "GPU 우리" "GPU    우리 2 개 · 지금 2.8 GB"; chk "다른 프로세스" "다른 프로세스 1"; chk "경로 ~" "폴더   ~/R/comp1"
   nchk "끝 안 됨" "판정"; nchk "D 값 안 찍음" "1e-6"
+  # ①b [음성] 평형 중 낮은 T 는 경고하지 않는다 (평형 1.8 ps 평균 557 K · 12-06 실측 꼴)
+  mkrun 4 0 0 500.0 1.8; for i in $(seq 1 60); do echo "1.8 -1 -2 1 540.0"; done >> "$T/R/comp1/s4/d0.00_cfg0/T600/md.log"
+  o=$(FAKE_ALIVE="2 3 4" FAKE_TMUX="2 3 4" FAKE_SMI="$T/smi" HOME="$T" show "$T/R"); nchk "[음성] 평형 중 T 경고 없음" "s4 최근 평균 T"
+  rm -rf "$T/R/comp1/s4"
   # ② 속도: 상태 파일을 6 분 전으로 돌려 놓으면 ps/h 가 나온다
   echo "$(( $(date +%s) - 360 )) 80.2" > "$T/R/.watch/rate_s2_T600"
   o=$(FAKE_ALIVE="2 3" FAKE_TMUX="2 3" FAKE_SMI="$T/smi" HOME="$T" show "$T/R"); chk "속도" "속도 60.00 ps/h · 남은 ≈ 2.0 h"
