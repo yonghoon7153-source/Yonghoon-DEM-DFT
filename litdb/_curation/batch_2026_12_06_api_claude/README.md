@@ -22,14 +22,30 @@
 
 ## 1저자 PC (WSL) 에서 돌리기
 
+⚠ 블록을 셋으로 나눈다 — 한 번에 붙여 넣으면 `read -rs` 가 **다음 줄을 키로 읽는다** (12-06 1저자 첫 시도 · 안내 잘못).
+
+① 준비 · DRY (키 없음 · 돈 안 듦):
+
 ```bash
-cd ~/litdb-api && git pull --ff-only
+cd ~/litdb-api
+b=$(git rev-parse --abbrev-ref HEAD); u=$(git rev-parse --abbrev-ref @{u} 2>/dev/null); echo "가지=$b · 따라가는 곳=$u"
+[ "$u" = "origin/claude/friendly-meitner-lldvar" ] && git merge --ff-only "$u" || echo "■ 정본 가지가 아님 — 멈춤"
 mkdir -p litdb/inbox/dem_api_20261206
-# 이 폴더에 PDF — 이름 앞머리 그대로: '2. <원제>.pdf' · '2. Sup) <원제>.pdf' · '3. …' · '3. Sup) …' · '6. …' · '6. Sup) …' · '9. …'
+cp "<PDF 폴더>"/[2369].\ * litdb/inbox/dem_api_20261206/   # 이름 앞머리 그대로: '2. <원제>.pdf' · '2. Sup) <원제>.pdf' …
 export PROFILE=litdb ENGINE=anthropic LIST_JSON=litdb/_curation/api_litdb_list_20261206.json MAXOUT=128000
-DRY=1 bash tools/litdb/run_space_codex.sh 2 3 6 9       # 돈 안 듦 · 6 번 '보류' 는 정상
-read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY # 키 붙여 넣고 Enter (화면에 안 보임)
-COUNT=1 bash tools/litdb/run_space_codex.sh 2 3 9       # 입력 토큰 · 어림 $ (생성 없음)
+DRY=1 bash tools/litdb/run_space_codex.sh 2 3 6 9       # 6 번 '보류' 는 정상
+```
+
+② 키 — **이 한 줄만 따로** 붙여 넣고, 키를 붙여 넣고 Enter (화면에 안 보임):
+
+```bash
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
+```
+
+③ 돌리기:
+
+```bash
+COUNT=1 bash tools/litdb/run_space_codex.sh 2 3 9       # (선택) 입력 토큰 · 어림 $ (생성 없음)
 bash tools/litdb/run_space_codex.sh 2 3 9               # 한 편 수 분 ~ 수십 분 · 한 시간 안에 이어 돌리면 지시문 캐시 읽기
 NOMARKCHECK=1 bash tools/litdb/run_space_codex.sh 6     # 6 번 ('proprietary' = 본문 낱말 · 확인함)
 unset ANTHROPIC_API_KEY
