@@ -1,0 +1,70 @@
+=== 1. PINNED HASHES & A-2C RECEIPTS ===
+  pinned_drivers docs/reviews/suyoung_next_registrations_20261125/driver/driver.py: ok=True (d45c53f5d8dd)
+  pinned_drivers scripts/suyoung_planA_step2_driver.py: ok=True (c2c338327973)
+  pinned_sources scripts/dem_suyoung_sf2d_dev.py: ok=True (6e8073230f14)
+  pinned_sources scripts/suyoung_u6_first_dev.py: ok=True (5db0f1bda90c)
+  pinned_sources scripts/suyoung_multicontact_dev.py: ok=True (acf5c0610326)
+  pinned_sources scripts/suyoung_u6b_dev.py: ok=True (50f1a3aec71b)
+  pinned_sources docs/reviews/suyoung_floor_contact_20261123/material_floor.py: ok=True (4b64bcfe6d09)
+  pinned_sources docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py: ok=True (95036c52c76f)
+  pinned_sources docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py: ok=True (8b25718d07a8)
+  stepA2c_summary.json link sha match: True (e792fdf40d35)
+  19/19 arm_receipts SHA verified, hit_cap_true=0, crosscheck_ok=True, diffs={'d_phi_m': 0.0, 'd_phi_d': 2.220446049250313e-16, 'd_p_bot_over_E': 0.0, 'd_o10': 9.540979117872439e-18}
+
+=== 2. K10 PRESSURE RATIOS, 12 ln P SERIES & 9 Phi_d SERIES ===
+  R phi=0.86 g12: [1.567243, 1.274162, 1.446044] geom_mean=1.424014
+  R phi=0.86 g16: [1.628248, 1.258315, 1.449507] geom_mean=1.437397
+  R phi=0.86 g20: [1.623755, 1.324902, 1.410097] geom_mean=1.447608
+  R phi=0.90 g12: [1.327374, 1.179142, 1.287818] geom_mean=1.263198
+  R phi=0.90 g16: [1.297603, 1.224574, 1.232626] geom_mean=1.251179
+  R phi=0.90 g20: [1.276363, 1.443249, 1.22475] geom_mean=1.311558
+  18/18 R > 1: True range=[1.179142, 1.628248]
+  Nominal one-term projection multiplier (p=1..p->0): [0.666667, 0.817059]
+  lnP monotonic=12/12, |step|=[0.03692, 0.36009]
+  lnP A-closed if mono (3): ['S_0.90_s202(1.4085)', 'F05_0.86_s202(1.3917)', 'F05_0.90_s202(2.0366)']
+  lnP |d1|>0.173 unconditional (1): ['F05_0.90_s202(|d1|=0.17681)']
+  lnP |d16_20|>0.173 if mono (3): ['S_0.90_s202(|d16_20|=0.19578)', 'F05_0.86_s202(|d16_20|=0.20497)', 'F05_0.90_s202(|d16_20|=0.36009)']
+  lnP projected |d2|>0.173 extra (2): ['S_0.86_s202(|d2|_proj=[0.2557,0.2788])', 'S_0.90_s101(|d2|_proj=[0.1776,0.1936])']
+  K10_F00_s101: q=(0.936321,0.940760,0.947357) d1=+0.004439 d16_20=+0.006597 status=N/A_ORDER_LE_0P5 p=None
+  K10_F00_s202: q=(0.934182,0.943648,0.953512) d1=+0.009466 d16_20=+0.009864 status=N/A_ORDER_LE_0P5 p=None
+  K10_F00_s303: q=(0.945931,0.951270,0.954117) d1=+0.005340 d16_20=+0.002847 status=OK_AUXILIARY_EXTRAPOLATION p=1.445448
+  K10_F05_s101: q=(0.914989,0.922431,0.929371) d1=+0.007443 d16_20=+0.006940 status=N/A_ORDER_LE_0P5 p=None
+  K10_F05_s202: q=(0.911444,0.923115,0.936716) d1=+0.011671 d16_20=+0.013601 status=N/A_ORDER_LE_0P5 p=None
+  K10_F05_s303: q=(0.916398,0.923970,0.929072) d1=+0.007572 d16_20=+0.005102 status=OK_AUXILIARY_EXTRAPOLATION p=0.542868
+  K10_S_s101  : q=(0.896340,0.908040,0.918654) d1=+0.011700 d16_20=+0.010614 status=N/A_ORDER_LE_0P5 p=None
+  K10_S_s202  : q=(0.896069,0.911177,0.925511) d1=+0.015107 d16_20=+0.014334 status=N/A_ORDER_LE_0P5 p=None
+  K10_S_s303  : q=(0.897916,0.909359,0.916018) d1=+0.011444 d16_20=+0.006659 status=OK_AUXILIARY_EXTRAPOLATION p=1.109605
+  Phi_d monotonic=9/9, A-closed if mono (2): ['K10_F00_s101(1.4860)', 'K10_F05_s202(1.1654)']
+  F00 s101 A-win=[0.94298,0.94564] g20=0.94736 big_inc_thr=0.008403 d2_proj=[0.01099,0.01199]
+  F00 s202 big_inc_thr=0.005136 A_hi_thr=0.000548 inc_proj=[0.00658,0.00806]
+  F00 s303 (p_obs=1.4454): mult=0.6086 x24=0.95585 A_int=[0.95385,0.97159] big_inc_thr=0.012153
+  Gap s101: F05-S=[0.0186, 0.0144, 0.0107] same-p=[0.0077,0.0083] cross-p=[0.0067,0.0093] | F00-F05 same-p=[0.0177,0.0178] cross-p=[0.0167,0.0187]
+  Gap s202: F05-S=[0.0154, 0.0119, 0.0112] same-p=[0.0106,0.0107] cross-p=[0.0086,0.0128] | F00-F05 same-p=[0.0137,0.0143] cross-p=[0.0123,0.0158]
+  Gap s303: F05-S=[0.0185, 0.0146, 0.0131] same-p=[0.0118,0.0120] cross-p=[0.0110,0.0128] | F00-F05 same-p=[0.0232,0.0235] cross-p=[0.0228,0.0240]
+
+=== 3. EXACT INTEGER GRIDS (Q5), TIMING & RAM ===
+  K10 s101: grids={8: 121, 12: 182, 16: 242, 20: 303, 24: 363, 36: 545} |dh2-dh1|/dh1=1.1111% p(d2/d1=1.1)=0.7516 rem_err/d2=2.8070 (g24/g20)^3=1.7195
+  K10 s202: grids={8: 120, 12: 180, 16: 240, 20: 299, 24: 359, 36: 539} |dh2-dh1|/dh1=0.5571% p(d2/d1=1.1)=0.7029 rem_err/d2=3.0567 (g24/g20)^3=1.7309
+  K10 s303: grids={8: 119, 12: 179, 16: 239, 20: 299, 24: 358, 36: 538} |dh2-dh1|/dh1=0.8333% p(d2/d1=1.1)=0.6959 rem_err/d2=3.0796 (g24/g20)^3=1.7165
+  K10 g16->g20 excess over cube (9 arms): [+3.74%, +18.22%]
+  K10 g20 h=[17.0221,18.4677], g24 cube=[29.22,31.97] h, +18%=37.72 h, RAM*1.44=[380.0,443.1] MiB
+
+=== 4. K02 UNLOAD STROKE, STEPS, e_max, & COUNTEREXAMPLES ===
+  K02 s101 g12: W=0.7000 grid=182 n_unload=13380
+  K02 s101 g16: W=0.7000 grid=242 n_unload=17791
+  K02 s202 g12: W=0.7000 grid=180 n_unload=13233
+  K02 s202 g16: W=0.7000 grid=240 n_unload=17644
+  K02 s303 g12: W=0.7000 grid=179 n_unload=13160
+  K02 s303 g16: W=0.7000 grid=239 n_unload=17571
+  s101 g12 UL: e(A)=0.176214 stroke=98.4702%; e(F)=0.135051 stroke=74.2918%; ratio=1.304800
+  [SUY2D-P1-01 CE-1a] eA12=0.176214, eF12=eF16=0.135051, A censored g16 (e_max=0.178259):
+    draft(drop Delta_A): L_lo=0.277585 > band=0.080000 => FALSE A>F
+    true eA16>0.197300 (e.g. 0.250): L_true=0.615809 <= band_true=1.089277 => WITHIN_BAND
+  [SUY2D-P1-01 CE-1b] eA12=0.100, eF12=eF16=0.135, A censored g16 (e_max=0.178259):
+    draft(drop Delta_A): L_lo=0.277963 > band=0.080000 => FALSE A>F
+    observable lower bound alone: Delta_A>=0.578068 => band>=1.774203 >> L_lo
+  [SUY2D-P2-01 Q7] Remaining-error multiplier 1/((n2/n1)^p - 1):
+    16->24: p=1.00 -> 2.0000x, p=0.72 -> 2.9497x, p=0.50 -> 4.4495x
+    12->16: p=1.00 -> 3.0000x, p=0.72 -> 4.3451x, p=0.50 -> 6.4641x
+    CE-2a (true L=0, p=1 +/-1.2/n): Delta=0.02500, draft band=0.11500, L(g16)=0.15000 > band => FALSE A>F
+    CE-2b (true L=0, single-arm p=0.72 +1.2*n^-0.72): Delta=0.03752, draft band=0.15255, L(g16)=0.16301 > band => FALSE A>F

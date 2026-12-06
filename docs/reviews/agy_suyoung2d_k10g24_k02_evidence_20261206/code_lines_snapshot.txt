@@ -1,0 +1,172 @@
+=== scripts/suyoung_planA_step2_driver.py ===
+--- L1240-L1243 ---
+1240:     kind="RUN",
+1241:     limit_s=7200.0,
+1242: ):
+1243:     """Run one Stage 3b loose polydisperse compaction arm (kappa=1.0 or 0.20)."""
+--- L1294-L1298 ---
+1294:     # Safety max load steps (to reach Phi_m ~ 0.99 or p_target)
+1295:     max_load_steps = math.ceil((0.35 * width) / (v_wall * dt)) if max_steps_override is None else int(max_steps_override)
+1296:     n_unload = math.ceil((0.15 * width) / (v_wall * dt)) if do_unload and max_steps_override is None else 0
+1297: 
+1298:     all_c0 = np.vstack((se_c0, am_c0)) if len(am_c0) else se_c0.copy()
+--- L1354-L1392 ---
+1354:             if max_steps_override is None and len(p_bot_hist) >= 25:
+1355:                 # SU13-04: check safety pressure cap BEFORE target arrival so p >= p_cap sets hit_cap=True
+1356:                 stop_kind = check_3b_load_stop(p_bot_smooth, p_target, p_cap)
+1357:                 if stop_kind == "CAP":
+1358:                     hit_cap = True
+1359:                     k_u, h_u, p_u = k, height, p_bot_smooth
+1360:                     break
+1361:                 if stop_kind == "TARGET":
+1362:                     phi_m_at_target = st["phi_m"]
+1363:                     phi_d_at_target = st["phi_d"]
+1364:                     am_share_at_target = am_share
+1365:                     o10_at_target = o10
+1366:                     theta_am_at_target = mean_th
+1367:                     k_u, h_u, p_u = k, height, p_bot_smooth
+1368:                     break
+1369: 
+1370:         # Optional Phase 2: UNLOAD (+v_wall for 0.06 W)
+1371:         if status == "COMPLETE" and do_unload and n_unload > 0 and h_u is not None:
+1372:             for m in range(1, n_unload + 1):
+1373:                 if time.monotonic() - start >= limit_s:
+1374:                     status = "TIME_LIMIT"
+1375:                     break
+1376:                 k = k_u + m
+1377:                 height = h_u + dt * m * v_wall
+1378:                 st = state.step(height, -v_wall)
+1379:                 steps_done = k
+1380:                 max_res = max(max_res, abs(st["momentum_y_residual"]))
+1381: 
+1382:                 p_bot_se = (st["j_bot_se"] / dt) / width
+1383:                 p_bot_am = (st["j_bot_am"] / dt) / width
+1384:                 p_bot = p_bot_se + p_bot_am
+1385:                 p_top_se = (st["j_top_se"] / dt) / width
+1386:                 p_top_am = (st["j_top_am"] / dt) / width
+1387:                 p_top = p_top_se + p_top_am
+1388:                 am_share = (p_bot_am / p_bot) if p_bot > 1e-6 else 0.0
+1389:                 if p_top < -1e-4:
+1390:                     u4_neg_steps += 1
+1391: 
+1392:                 cur_se_c = state.se_disk_centers()
+--- L1419-L1433 ---
+1419:     # Springback e = h_sep / h_u - 1 if unloaded (p_top_over_E <= 1e-3 sustained)
+1420:     e_springback = h_sep = None
+1421:     if unload_rows and h_u is not None:
+1422:         tops = [float(r["p_top_over_E"]) for r in unload_rows]
+1423:         cur = -math.inf
+1424:         smax = [0.0] * len(tops)
+1425:         for i in range(len(tops) - 1, -1, -1):
+1426:             cur = max(cur, tops[i])
+1427:             smax[i] = cur
+1428:         for i in range(len(tops)):
+1429:             if smax[i] <= 1e-3:
+1430:                 h_sep = float(unload_rows[i]["height"])
+1431:                 e_springback = h_sep / h_u - 1.0
+1432:                 break
+1433: 
+--- L1532-L1540 ---
+1532:     if args.command == "RUN_3B":
+1533:         res = run_3b_arm(
+1534:             engine, kappa_target=args.kappa, contact=args.contact, mu=args.mu,
+1535:             cells_min_d=args.cells, n_disks=args.n_disks, seed=args.seed,
+1536:             out=args.out, do_unload=args.unload,
+1537:         )
+1538:         print(f"3B_DONE k={args.kappa} c={args.contact} mu={args.mu} g={args.cells} s={args.seed} phi_m={res['phi_m_at_target']} phi_d={res['phi_d_at_target']} f_am={res['am_load_share_at_target']} e={res['e_springback']} wall={res['elapsed_s']:.1f}s")
+1539:         return 0 if res["status"] == "COMPLETE" else 3
+1540:     return 2
+=== scripts/suyoung_planA_step1_driver.py ===
+--- L1423-L1430 ---
+1423:         decision = "PARTIAL_REPORT_ONLY"
+1424:     elif "24" in ratios and drift_16_24.get("S") is not None and drift_16_24.get("F2") is not None:
+1425:         band = max(0.08, 3.0 * max(drift_16_24["S"], drift_16_24["F2"]) + 0.04)
+1426:         sf24 = ratios["24"]["S_over_F2"]
+1427:         if sf24 is None or abs(math.log(sf24)) > band:
+1428:             decision = "SLIM_A1A_SF_SEPARATED"
+1429:         else:
+1430:             c_sep = False
+=== scripts/run_stepA2c_g20_and_k02g16.py ===
+--- L83-L86 ---
+  83: P_CAP_OVER_E = 0.50
+  84: LIMIT_S_K02 = 43200.0   # 12h per-arm safety cap for K02 g16 (~0.35-2.02h typical)
+  85: LIMIT_S_K10 = 108000.0  # 30h per-arm safety cap for K10 g20 (~14.8-17.5h typical @ 9 concurrent)
+  86: 
+--- L457-L461 ---
+ 457:     p_target = 0.25 if float(kappa) >= 0.99 else 0.40
+ 458:     aux_p = 0.24 if float(kappa) >= 0.99 else 0.38
+ 459:     eff_limit_s = float(limit_s) if limit_s is not None else float(LIMIT_S_K10 if int(cells) >= 20 else LIMIT_S_K02)
+ 460:     r_sha = runner_sha256 if runner_sha256 is not None else hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+ 461:     phys = expected_arm_physics_params(kappa, cells, seed, n_disks=n_disks, root=root)
+=== scripts/suyoung_3d_am_benchmark.py ===
+--- L1974-L1994 ---
+1974: WAVE1C_COMMON_SPEC = dict(
+1975:     am_model="full_mpm",
+1976:     am_vox_source="deformed_mpm_points",
+1977:     box_um=(20.0, 20.0, 18.0),
+1978:     d_am_um=6.0,
+1979:     d_se_um=1.0,
+1980:     target_gpa=0.30,
+1981:     mu_se_se=0.0,
+1982:     mu_am_am=0.25,
+1983:     e_se_gpa=22.06,
+1984:     nu_se=0.36,
+1985:     sigma_y_se_gpa=0.30,
+1986:     e_am_gpa=140.0,
+1987:     nu_am=0.25,
+1988:     damp_load_dev_zeta=0.0,
+1989:     damp_unload_zeta=0.05,
+1990:     k_am=4,
+1991:     k_se=8,
+1992:     n_fields=12,
+1993: )
+1994: 
+--- L2038-L2050 ---
+2038: def _check_field_counts_registered(tag, arm, reasons, *, require_wave1c=True):
+2039:     """Validate multi-field counts (k_am=4, k_se=8, n_fields=12 for Wave 1C full_mpm; W1C-R1-02)."""
+2040:     kam = arm.get("k_am")
+2041:     kse = arm.get("k_se")
+2042:     nf = arm.get("n_fields")
+2043:     if require_wave1c:
+2044:         if not _is_strict_nonneg_int(kam, expected=WAVE1C_COMMON_SPEC["k_am"]):
+2045:             reasons.append(f"{tag}_k_am_not_registered:{kam!r}!=4")
+2046:         if not _is_strict_nonneg_int(kse, expected=WAVE1C_COMMON_SPEC["k_se"]):
+2047:             reasons.append(f"{tag}_k_se_not_registered:{kse!r}!=8")
+2048:         if not _is_strict_nonneg_int(nf, expected=WAVE1C_COMMON_SPEC["n_fields"]):
+2049:             reasons.append(f"{tag}_n_fields_not_registered:{nf!r}!=12")
+2050:     else:
+--- L4567-L4579 ---
+4567:     # Unilateral U4/U8 Auto-Detach Unloading (R1-05/R1-06: substep-max recontact + exact physical confirm/stab windows!)
+4568:     steps_unload_done = 0
+4569:     p_top_ul_end = 0.0
+4570:     p_bot_ul_end = 0.0
+4571:     p_top_ul_max_sub_end = 0.0
+4572:     detached = False
+4573:     detach_stabilization_complete = False
+4574:     recontact_after_detach = False
+4575:     recontact_event_count = 0
+4576:     max_recontact_substep_gpa = 0.0
+4577:     detach_step = None
+4578:     extra_steps_rem = 0
+4579:     z_lid_cap = z_lid_init + 5.0 * dx
+--- L4667-L4672 ---
+4667:     z_bed_ul_um = max(z_se_p995_ul_um, z_am_top_ul_um)
+4668:     por_ul_bed = 1.0 - solid_vol_box / (box_area * max(z_bed_ul_um / lx_um, dx))
+4669:     phi_def_ul = compute_deformed_solid_vol_box() / (box_area * max(z_bed_ul_um / lx_um, dx))
+4670:     spr_pct = ((z_bed_ul_um - z_bed_load_um) / max(z_bed_load_um, 1e-6)) * 100.0
+4671:     vox_ul = compute_voxel_metrics_and_tau2(
+4672:         se_pts_ul, am_c_ul_box, am_r_box, nx, ny, z_floor_box, z_floor_box + z_bed_ul_um / lx_um, lx_um, ly_um,
+--- L4737-L4749 ---
+4737:     verdict = s3d.evaluate_real_load_u4_verdict(
+4738:         reached_target=reached_target,
+4739:         max_p_top_load_gpa=max_ptop_frame,
+4740:         target_gpa=target_gpa,
+4741:         u4_neg_top_steps=u4_neg,
+4742:         nonfinite_count=nonfin,
+4743:         min_p_top_unload_gpa=min_ptop_ul,
+4744:         require_detach=True,
+4745:         detached=detached,
+4746:         stabilization_complete=detach_stabilization_complete,
+4747:         recontact_after_detach=recontact_after_detach,
+4748:     )
+4749: 
