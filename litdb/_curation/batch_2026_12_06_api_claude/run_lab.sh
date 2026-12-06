@@ -4,7 +4,8 @@
 # 돌리는 곳: lab ~/wt_litdb_gaps (대피 브랜치 worktree) · 키 = 셸의 ANTHROPIC_API_KEY (파일 · 명령 줄에 안 쓴다).
 #   cd ~/wt_litdb_gaps && bash litdb/_curation/batch_2026_12_06_api_claude/run_lab.sh 2>&1 | tee ~/litdb_1206.log
 # TEST=1 = 키 없이 DRY (보내지 않음 · ZIP 은 만들되 이름에 _test) — 이 세션에서 돌려 본 꼴.
-# 못 하는 것: 끊긴 편을 이어 쓰지 않는다 (끝 줄이 알려 주면 CONT=1 로 그 편만 다시) · 비용 상한은 실행기 CAP_USD 그대로.
+# 못 하는 것: 출력 상한이 아닌 실패 (거절 · 형식 검사 · 키 · 네트워크) 는 잇지 않고 멈춘다 · 비용 상한은 실행기 CAP_USD 그대로.
+# RUNNER= 는 시험용 (가짜 실행기로 이어 쓰기 길을 본다).
 # 줄이는 까닭: 실행기는 본문 + SI 누적 16 MB · 100 쪽까지만 쪽 그림을 보낸다 — 넘으면 그 PDF 는 글 층만 간다 (7 번 본문 20.9 MB · 7 쪽).
 #   줄인 사본 = PyMuPDF rewrite_images (220 dpi 넘는 그림만 200 dpi · JPEG 80) · 글 층 · 쪽 수가 같을 때만 쓴다 · 원본은 orig/.
 set -u
@@ -60,9 +61,27 @@ A=$(PYFITZ="$PY" bash tools/litdb/run_space_codex.sh --selftest 2>&1 | tail -1);
 E=$("$PY" -I tools/litdb/anthropic_digest.py --selftest 2>&1 | tail -1); echo "   엔진 $E"
 for x in "$A" "$E"; do n=$(echo "$x" | grep -oE '[0-9]+/[0-9]+' | head -1); [ -n "$n" ] && [ "${n%/*}" = "${n#*/}" ] || { echo "⛔ selftest 가 다 통과하지 않았다"; exit 1; }; done
 
-echo "== ④ digest $KEYS (Opus 5.5 · 출력 상한 128000 · 한 편이 실패하면 거기서 멈춘다 · 편당 약 15–20 분)"
+echo "== ④ digest $KEYS (Opus 5.5 · 출력 상한 128000 · 편마다 · 상한에 닿으면 그 편만 이어 쓰기 최대 2 번 · 실패하면 거기서 멈춘다 · 편당 약 15–25 분)"
 export PROFILE=litdb ENGINE=anthropic LIST_JSON="$L" MAXOUT=128000 PYFITZ="$PY"
-if [ -n "${TEST:-}" ]; then DRY=1 bash tools/litdb/run_space_codex.sh $KEYS; else bash tools/litdb/run_space_codex.sh $KEYS; fi
+RUNNER="${RUNNER:-tools/litdb/run_space_codex.sh}"
+# 12-06 첫 실행: 1 번이 출력 상한 (128,000 · 생각 78,233) 에 닿아 rc 5 → 실행기가 묶음 전체를 멈췄다. 이어 쓰기 (CONT=1) 는 한 편씩만 되고
+#   이은 글이 또 끊기면 한 번 더 이을 수 있다 (anthropic_digest.py 머리) → 편마다 돌리고 마지막 기록의 stop_reason 이 max_tokens 일 때만 잇는다.
+slug_of() { "$PY" -I -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); print(next(i["slug"] for i in d["items"] if i["key"]==sys.argv[2]))' "$L" "$1"; }
+last_stop() { awk -F'\t' -v s="$1" '$2==s {r=$13} END{print r}' _api_runs/anthropic_ledger.tsv 2>/dev/null; }
+if [ -n "${TEST:-}" ]; then DRY=1 bash "$RUNNER" $KEYS
+else
+  for k in $KEYS; do
+    s=$(slug_of "$k"); n=0
+    if [ -f "litdb/papers/$s.md" ]; then echo "   ✓ $k digest 있음 — 건너뜀 ($s)"; continue; fi
+    if [ -f "_api_runs/anthropic_$s.partial.md" ] && [ "$(last_stop "$s")" = max_tokens ]; then
+      n=1; echo "   ↻ $k 앞 실행이 출력 상한에서 끊겼다 — 이어 쓰기 1/2 (CONT=1 · 입력 다시 + 남은 출력만)"; CONT=1 bash "$RUNNER" "$k"
+    else bash "$RUNNER" "$k"; fi
+    while [ ! -f "litdb/papers/$s.md" ] && [ "$(last_stop "$s")" = max_tokens ] && [ -f "_api_runs/anthropic_$s.partial.md" ] && [ "$n" -lt 2 ]; do
+      n=$((n + 1)); echo "   ↻ $k 출력 상한 — 이어 쓰기 $n/2 (CONT=1 · 입력 다시 + 남은 출력만)"; CONT=1 bash "$RUNNER" "$k"
+    done
+    [ -f "litdb/papers/$s.md" ] || { echo "■ $k digest 없음 — 멈춘다 (마지막 stop_reason '$(last_stop "$s")' · 로그 _api_runs/anthropic_$s.log)"; break; }
+  done
+fi
 
 echo "== ⑤ 결과"
 mkdir -p _api_runs; mv -f "$ROOT/_api_runs_pdfs_1206.txt" _api_runs/batch_20261206_pdfs.txt
@@ -82,6 +101,6 @@ for a in sys.argv[2:]:
         [z.write(os.path.join(r,f)) for f in fs]
 z.close()' "$Z" "${F[@]}"; fi
 echo "   ZIP $(du -h "$Z" | cut -f1) — $(command -v wslpath >/dev/null && wslpath -w "$Z" || echo "$Z") (PDF 없음 · 이걸 올려 준다)"
-[ -n "$miss" ] && echo "   ⚠ 빠진 편:$miss — 끝 줄의 rc 를 본다 (출력 상한이면 'CONT=1 PROFILE=litdb ENGINE=anthropic LIST_JSON=$L MAXOUT=128000 bash tools/litdb/run_space_codex.sh <키>' 로 그 편만 이어 쓰고 이 스크립트를 다시)"
+[ -n "$miss" ] && echo "   ⚠ 빠진 편:$miss — 위 ■ 줄의 이유를 본다 · 이 스크립트를 다시 돌리면 digest 가 있는 편은 건너뛰고 끊긴 편은 이어 쓴다"
 tail -6 _api_runs/anthropic_ledger.tsv 2>/dev/null | cut -c1-160
 true
