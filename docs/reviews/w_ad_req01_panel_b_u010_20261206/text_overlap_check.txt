@@ -1,0 +1,2 @@
+pkg/Fig1_AgC_VGCF_binder_effect_Stage5_Mold.svg {"n_text":55,"overlaps":[],"frame_edge_crossings":[],"panel_b_font_px":["20px","13.5px","11.8px","11px","10.4px","9.8px","11.6px","11.1px"]}
+fig_u010/Fig1_AgC_VGCF_binder_effect_Stage5_Mold.svg {"n_text":56,"overlaps":[],"frame_edge_crossings":[],"panel_b_font_px":["20px","13.5px","13px","12.5px"]}

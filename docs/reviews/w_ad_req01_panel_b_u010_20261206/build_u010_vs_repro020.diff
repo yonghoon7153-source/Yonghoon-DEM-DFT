@@ -1,0 +1,312 @@
+--- scripts/build_svg_repro020.py	2026-12-06 14:22:19.700773451 +0000
++++ scripts/build_svg_u010.py	2026-12-06 14:34:58.724278593 +0000
+@@ -16,6 +16,20 @@
+ SCRATCH_DIR = None  # set in __main__ (render dir holding ovito_3d_{none,1x}.png + ovito_3d_meta.json)
+ OUT_SVG = None      # set in __main__
+ 
++# [req01 u0.10] panel b state = u_grip 0.10 um (frame 10, ts 200000); split dz threshold 0.5 u_grip
++U_PANEL = 0.10
++TARGET_TS = 200000
++THR = 0.050
++FRAME_TAG = "frame10_ts200000_u0p10"
++# leader-dot x (um) on the y = 0.75 face: none 0.33 -> 0.45 (at 0.10 um the local front-face opening
++# at x 0.40-0.50 contains the mid-crack height 1.6385 um; at x 0.30-0.40 it sits at 1.734-1.749 um);
++# 1x unchanged 0.52 (x 0.45-0.55 opening contains 1.6113 um).  out/crack_geometry.json
++CRX = {"none": 0.45, "1x": 0.52}
++
++import sys as _sys
++_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
++from textw import tw  # noqa: E402  Liberation Sans (Arial-metric) widths for no-overlap layout
++
+ 
+ def load_from_package() -> tuple[dict, dict]:
+     """[req01 repro patch] rebuild build_csvs() outputs (s101_curves, medians) from the package CSVs."""
+@@ -229,13 +243,13 @@
+ 
+ 
+ def build_svg(s101_curves: dict, medians: dict) -> pathlib.Path:
+-    W, H = 1360, 620
+-    # Load real Stage 5 s101 coordinates at EXACT same grip displacement u_grip = 0.200 um (ts = 400000)
+-    target_ts = 400000
++    W, H = 1360, 644  # [req01 u0.10] +24 px for the panel-b definition line in the footer
++    # Load real Stage 5 s101 coordinates at EXACT same grip displacement u_grip = U_PANEL (ts = TARGET_TS)
++    target_ts = TARGET_TS
+     y_lo, y_hi = 0.75, 1.25
+ 
+     slices = {}
+-    for btag, fn in [("none", "s101_none_frame20_ts400000_u0p20.lammpstrj"), ("1x", "s101_1x_frame20_ts400000_u0p20.lammpstrj")]:
++    for btag, fn in [("none", f"s101_none_{FRAME_TAG}.lammpstrj"), ("1x", f"s101_1x_{FRAME_TAG}.lammpstrj")]:
+         # [req01 repro patch] ts 0 / ts 400000 from agy single-frame files
+         a0 = load_dump_frame(FRAME_DIR / f"s101_{btag}_frame00_ts0_u0p00_ref.lammpstrj", 0)
+         a20 = load_dump_frame(FRAME_DIR / fn, target_ts)
+@@ -266,8 +280,8 @@
+         m_agc_slice = (a20[:, 1] > 1) & (a20[:, 4] >= y_lo) & (a20[:, 4] <= y_hi)
+         agc_sub = a20[m_agc_slice]
+         agc_dz = dz[m_agc_slice]
+-        lo = agc_dz <= 0.10
+-        hi = agc_dz > 0.10
++        lo = agc_dz <= THR
++        hi = agc_dz > THR
+         zlo_p95 = float(np.percentile(agc_sub[lo, 5], 95))
+         zhi_p05 = float(np.percentile(agc_sub[hi, 5], 5))
+         # Exact stress at ts = 400000 from CSV
+@@ -380,7 +394,10 @@
+     a('<g id="panel_a_axes">')
+     a('  <text x="24" y="72" class="plabel">a</text>')
+     a('  <text x="44" y="72" class="psub">Normal pull-off response (seed s101 curves; n = 3 medians separated)</text>')
+-    a(f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" fill="#FFFFFF" stroke="{COL_AX}" stroke-width="1.4"/>')
++    # [req01 u0.10] lab standard: no top / right frame lines -> fill-only rect + left & bottom axes
++    a(f'  <rect x="{px0}" y="{py0}" width="{pw}" height="{ph}" fill="#FFFFFF"/>')
++    a(f'  <line x1="{px0}" y1="{py0}" x2="{px0}" y2="{py0+ph}" stroke="{COL_AX}" stroke-width="1.4" stroke-linecap="square"/>')
++    a(f'  <line x1="{px0}" y1="{py0+ph}" x2="{px0+pw}" y2="{py0+ph}" stroke="{COL_AX}" stroke-width="1.4" stroke-linecap="square"/>')
+ 
+     # Grid lines & ticks
+     for xv in [0.0, 0.2, 0.4, 0.6, 0.8]:
+@@ -396,11 +413,12 @@
+         a(f'  <line x1="{px0}" y1="{yy:.2f}" x2="{px0+6}" y2="{yy:.2f}" stroke="{COL_AX}" stroke-width="1.2"/>')
+         a(f'  <text x="{px0-10}" y="{yy+4.5:.2f}" text-anchor="end" class="tick">{yv:.1f}</text>')
+ 
+-    # Cross-section vertical marker at u_grip = 0.20 um
+-    x20 = mx(0.20)
++    # Cross-section vertical marker at u_grip = U_PANEL; label at the top of the line
++    # ([req01 u0.10] the old label y = 352-371 would sit on both curves at u ~ 0.02-0.18 um)
++    x20 = mx(U_PANEL)
+     a(f'  <line x1="{x20:.2f}" y1="{py0}" x2="{x20:.2f}" y2="{py0+ph}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3"/>')
+-    a(f'  <rect x="{x20-52:.2f}" y="352" width="104" height="19" rx="3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>')
+-    a(f'  <text x="{x20:.2f}" y="365.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Panel b: 0.20 µm</text>')
++    a(f'  <rect x="{x20-52:.2f}" y="93" width="104" height="19" rx="3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>')
++    a(f'  <text x="{x20:.2f}" y="106.5" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">Panel b: {U_PANEL:.2f} µm</text>')
+ 
+     # Axis titles
+     a(f'  <text x="{px0+pw/2:.1f}" y="{py0+ph+42:.1f}" text-anchor="middle" class="axlbl">Grip displacement, u<tspan dy="3" font-size="10.5">grip</tspan><tspan dy="-3"> (µm)</tspan></text>')
+@@ -443,7 +461,7 @@
+     a(f'  <text x="{mx(u0_pk)+14:.1f}" y="{my(s0_pk)-6:.1f}" class="annot" fill="{COL_NONE}">No binder  ·  s101 peak = 0.606 MPa</text>')
+     a(f'  <text x="{mx(u0_pk)+14:.1f}" y="{my(s0_pk)+9:.1f}" font-size="11" fill="{COL_NONE}">3-seed median = 0.577 MPa (G<tspan dy="2" font-size="8.8">grip</tspan><tspan dy="-2"> 90.6 mJ m⁻²)</tspan></text>')
+ 
+-    # Small dots at u=0.20 um showing cross-section state
++    # Small dots at u = U_PANEL showing cross-section state
+     for btag, col in [("none", COL_NONE), ("1x", COL_1X)]:
+         a(f'  <circle cx="{x20:.2f}" cy="{my(slices[btag]["sig20"]):.2f}" r="3.6" fill="{col}" stroke="#FFFFFF" stroke-width="1.0"/>')
+ 
+@@ -473,12 +491,15 @@
+         return iy0 + (1.0 - (s - iymin) / (iymax - iymin)) * ih
+ 
+     a('<g id="panel_a_inset">')
+-    a(f'  <rect x="{ix0}" y="{iy0}" width="{iw}" height="{ih}" fill="#FFFFFF" stroke="#475569" stroke-width="1.1"/>')
++    # [req01 u0.10] lab standard: no top / right frame lines on the inset either
++    a(f'  <rect x="{ix0}" y="{iy0}" width="{iw}" height="{ih}" fill="#FFFFFF"/>')
++    a(f'  <line x1="{ix0}" y1="{iy0}" x2="{ix0}" y2="{iy0+ih}" stroke="#475569" stroke-width="1.1" stroke-linecap="square"/>')
++    a(f'  <line x1="{ix0}" y1="{iy0+ih}" x2="{ix0+iw}" y2="{iy0+ih}" stroke="#475569" stroke-width="1.1" stroke-linecap="square"/>')
+     a(f'  <text x="{ix0+iw-8:.1f}" y="{iy0+16:.1f}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">Initial pull-off (0–0.10 µm)</text>')
+     for xv in [0.00, 0.05, 0.10]:
+         xx = imx(xv)
+         if 0 < xv < 0.10:
+-            a(f'  <line x1="{xx:.2f}" y1="{iy0}" x2="{xx:.2f}" y2="{iy0+ih}" stroke="#F1F5F9" stroke-width="0.9"/>')
++            a(f'  <line x1="{xx:.2f}" y1="{iy0+24}" x2="{xx:.2f}" y2="{iy0+ih}" stroke="#F1F5F9" stroke-width="0.9"/>')
+         a(f'  <line x1="{xx:.2f}" y1="{iy0+ih}" x2="{xx:.2f}" y2="{iy0+ih-4}" stroke="#475569" stroke-width="1.0"/>')
+         a(f'  <text x="{xx:.2f}" y="{iy0+ih+14}" text-anchor="middle" class="itick">{xv:.2f}</text>')
+     for yv in [0.0, 0.4, 0.8]:
+@@ -503,30 +524,36 @@
+     a('</g>')
+ 
+     # =========================================================================
+-    # PANEL B: Side-by-side Ray-Traced OVITO-Style 3D Cutaways at u_grip = 0.20 um
++    # PANEL B: side-by-side ray-traced 3D cutaways at u_grip = U_PANEL  [req01 u0.10 re-draw]
+     # =========================================================================
+     a('<g id="panel_b_header">')
+     a('  <text x="684" y="72" class="plabel">b</text>')
+-    a('  <text x="704" y="72" class="psub">3D cutaway (s101, u<tspan dy="2.5" font-size="10">grip</tspan><tspan dy="-2.5"> = 0.20 µm): Ag–C slab (y ∈ [0.75, 1.25] µm) on full VGCF mat</tspan></text>')
++    a(f'  <text x="704" y="72" class="psub">3D cutaway (s101, u<tspan dy="2.5" font-size="10">grip</tspan><tspan dy="-2.5"> = {U_PANEL:.2f} µm): Ag–C slab (y ∈ [0.75, 1.25] µm) on full VGCF mat</tspan></text>')
+     a('</g>')
+ 
+     ovito_meta = json.loads((SCRATCH_DIR / "ovito_3d_meta.json").read_text(encoding="utf-8"))
+     box_w, box_h = 308.0, 362.0
+     by0 = 106.0
+     z_intf = 1.500
++    FS_HEAD, FS_LBL, FS_CAP, FS_SMALL = 13.5, 13.0, 13.0, 12.5  # was 11.8 / 11.0-10.4 / 11.6 / 9.8 px
+ 
+     configs = [
+-        ("none", 706.0, "clipX1", "No binder  (σ = 0.140 MPa)", COL_NONE, "Diffuse crack (~124 nm)", "~130 nm Ag–C retained"),
+-        ("1x",   1030.0, "clipX2", "1× binder  (σ = 0.077 MPa)", COL_1X, "Sharper crack (~211 nm)", "~45 nm Ag–C retained"),
++        ("none", 706.0, "clipX1", "No binder", COL_NONE, "Diffuse crack"),
++        ("1x",   1030.0, "clipX2", "1× binder", COL_1X, "Sharper crack"),
+     ]
+ 
+-    for btag, bx0, clip_id, sub_title, col, crack_lbl, resid_lbl in configs:
++    for btag, bx0, clip_id, cond_lbl, col, crack_word in configs:
+         sl = slices[btag]
+         m3 = ovito_meta[btag]
++        # the render and this build must carry the same split statistics
++        assert abs(float(m3["zlo_p95"]) - sl["zlo_p95"]) < 1e-12 and abs(float(m3["zhi_p05"]) - sl["zhi_p05"]) < 1e-12
++        # labels are computed from the measured numbers (no hand-typed values)
++        sub_title = f"{cond_lbl}  (σ = {sl['sig20']:.3f} MPa)"
++        crack_lbl = f"{crack_word} (~{sl['gap_nm']:.0f} nm)"
++        resid_lbl = f"~{round((sl['zlo_p95'] - z_intf) * 1e3):.0f} nm Ag–C retained"
+         img_png = SCRATCH_DIR / f"ovito_3d_{btag}.png"
+         b64_png = base64.b64encode(img_png.read_bytes()).decode("ascii")
+ 
+-        # Exact sub-pixel 3D -> SVG coordinate mapping matching render_ovito_agc_vgcf.py
+         right_v = np.array(m3["right"], dtype=float)
+         up_v = np.array(m3["up"], dtype=float)
+         px_per_um = float(m3["px_per_um"])
+@@ -547,90 +574,105 @@
+         zlo, zhi = float(m3["zlo_p95"]), float(m3["zhi_p05"])
+ 
+         a(f'<g id="panel_b_{btag}">')
+-        # Sub-header bar (minimal, crisp scientific styling)
+-        a(f'  <rect x="{bx0}" y="{by0-20}" width="{box_w}" height="20" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
+-        a(f'  <circle cx="{bx0+12}" cy="{by0-10}" r="3.8" fill="{col}"/>')
+-        a(f'  <text x="{bx0+22}" y="{by0-6}" font-size="11.8" font-weight="700" fill="{col}">{sub_title}</text>')
++        # condition bar (13.5 px)
++        a(f'  <rect x="{bx0}" y="{by0-22}" width="{box_w}" height="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
++        a(f'  <circle cx="{bx0+12}" cy="{by0-11}" r="4.2" fill="{col}"/>')
++        a(f'  <text x="{bx0+23}" y="{by0-6.3}" font-size="{FS_HEAD}" font-weight="700" fill="{col}">{sub_title}</text>')
+ 
+-        # Clean crisp frame + embedded 2x anti-aliased OVITO-style ray-traced 3D AO render
+         a(f'  <rect x="{bx0}" y="{by0}" width="{box_w}" height="{box_h}" fill="#FFFFFF" stroke="{COL_AX}" stroke-width="1.25"/>')
+         a(f'  <g clip-path="url(#{clip_id})">')
+         a(f'    <image x="{bx0}" y="{by0}" width="{box_w}" height="{box_h}" href="data:image/png;base64,{b64_png}" preserveAspectRatio="none"/>')
+-
+-        # Subtle, restrained vector reference line for z = 1.50 um VGCF crown interface (no heavy tint!)
++        # z = 1.50 um VGCF crown reference line (front edge y = 0.75, then back to y = 1.25)
+         if_l = p2(0.0, y_lo, z_intf)
+         if_r = p2(2.0, y_lo, z_intf)
+         if_rb = p2(2.0, y_hi, z_intf)
+         a(f'    <line x1="{if_l[0]:.1f}" y1="{if_l[1]:.1f}" x2="{if_r[0]:.1f}" y2="{if_r[1]:.1f}" stroke="{COL_INTF}" stroke-width="1.6" stroke-dasharray="5,3" stroke-opacity="0.92"/>')
+         a(f'    <line x1="{if_r[0]:.1f}" y1="{if_r[1]:.1f}" x2="{if_rb[0]:.1f}" y2="{if_rb[1]:.1f}" stroke="{COL_INTF}" stroke-width="1.2" stroke-dasharray="3,2" stroke-opacity="0.75"/>')
+-
+-        # Clean tick marks & double-headed crimson dimension arrow right beside the open fracture mouth (no box!)
++        # crack-gap marker: bracket from p95(z_lo) to p05(z_hi) at the right front edge.  The gap is
++        # only ~4 px (none) / ~11 px (1x) at 0.10 um, too short for the old double-headed arrow.
+         ar_top = p2(2.0, y_lo, zhi)
+         ar_bot = p2(2.0, y_lo, zlo)
+         ar_x = min(bx0 + box_w - 13.0, max(ar_top[0], ar_bot[0]) + 11.0)
+-        a(f'    <line x1="{ar_top[0]+2:.1f}" y1="{ar_top[1]:.1f}" x2="{ar_x+4:.1f}" y2="{ar_top[1]:.1f}" stroke="{COL_CRACK}" stroke-width="0.9" stroke-opacity="0.75"/>')
+-        a(f'    <line x1="{ar_bot[0]+2:.1f}" y1="{ar_bot[1]:.1f}" x2="{ar_x+4:.1f}" y2="{ar_bot[1]:.1f}" stroke="{COL_CRACK}" stroke-width="0.9" stroke-opacity="0.75"/>')
+-        a(f'    <line x1="{ar_x:.1f}" y1="{ar_top[1]+1:.1f}" x2="{ar_x:.1f}" y2="{ar_bot[1]-1:.1f}" stroke="{COL_CRACK}" stroke-width="1.5" marker-start="url(#arrRed)" marker-end="url(#arrRed)"/>')
++        br_pts = f"{ar_top[0]+2:.1f},{ar_top[1]:.1f} {ar_x:.1f},{ar_top[1]:.1f} {ar_x:.1f},{ar_bot[1]:.1f} {ar_bot[0]+2:.1f},{ar_bot[1]:.1f}"
++        # white band = the gap itself (scale-true height), then a white halo: the bracket sits on
++        # dark CB spheres of the slab's side face
++        a(f'    <rect x="{ar_top[0]+2:.1f}" y="{ar_top[1]:.1f}" width="{ar_x-(ar_top[0]+2):.1f}" height="{ar_bot[1]-ar_top[1]:.1f}" fill="#FFFFFF" fill-opacity="0.9"/>')
++        a(f'    <polyline points="{br_pts}" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-opacity="0.95" stroke-linejoin="miter"/>')
++        a(f'    <polyline points="{br_pts}" fill="none" stroke="{COL_CRACK}" stroke-width="1.8" stroke-linejoin="miter"/>')
+         a('  </g>')
+ 
+-        # Clean understated Nature-style typography callouts in pure white top margin (ZERO pill clutter!)
+-        cr_x = 0.33 if btag == "none" else 0.52
+-        cr_tgt = p2(cr_x, y_lo, 0.5 * (zlo + zhi))
+-        a(f'  <text x="{bx0+10}" y="{by0+20}" font-size="11.0" font-weight="700" fill="{COL_CRACK}">{crack_lbl}</text>')
+-        a(f'  <line x1="{bx0+72}" y1="{by0+25}" x2="{cr_tgt[0]:.1f}" y2="{cr_tgt[1]:.1f}" stroke="{COL_CRACK}" stroke-width="1.0" stroke-dasharray="2.5,2"/>')
+-        a(f'  <circle cx="{cr_tgt[0]:.1f}" cy="{cr_tgt[1]:.1f}" r="2.3" fill="{COL_CRACK}"/>')
+-
+-        a(f'  <text x="{bx0+box_w-10}" y="{by0+20}" text-anchor="end" font-size="10.4" font-weight="700" fill="{COL_INTF}">Interface z = 1.50 µm</text>')
+-        a(f'  <polyline points="{bx0+box_w-26:.1f},{by0+25} {bx0+box_w-26:.1f},{if_rb[1]:.1f} {if_rb[0]:.1f},{if_rb[1]:.1f}" fill="none" stroke="{COL_INTF}" stroke-width="0.95" stroke-dasharray="2.5,2"/>')
++        # two-line callouts (13 px): crack label left (line 1), interface label right (line 2)
++        cr_tgt = p2(CRX[btag], y_lo, 0.5 * (zlo + zhi))
++        ly1, ly2 = by0 + 20.0, by0 + 38.0
++        a(f'  <text x="{bx0+10}" y="{ly1}" font-size="{FS_LBL}" font-weight="700" fill="{COL_CRACK}">{crack_lbl}</text>')
++        a(f'  <line x1="{bx0+70}" y1="{ly1+5}" x2="{cr_tgt[0]:.1f}" y2="{cr_tgt[1]:.1f}" stroke="{COL_CRACK}" stroke-width="1.0" stroke-dasharray="2.5,2"/>')
++        a(f'  <circle cx="{cr_tgt[0]:.1f}" cy="{cr_tgt[1]:.1f}" r="2.5" fill="{COL_CRACK}"/>')
++        a(f'  <text x="{bx0+box_w-10}" y="{ly2}" text-anchor="end" font-size="{FS_LBL}" font-weight="700" fill="{COL_INTF}">Interface z = 1.50 µm</text>')
++        a(f'  <polyline points="{bx0+box_w-26:.1f},{ly2+5} {bx0+box_w-26:.1f},{if_rb[1]:.1f} {if_rb[0]:.1f},{if_rb[1]:.1f}" fill="none" stroke="{COL_INTF}" stroke-width="0.95" stroke-dasharray="2.5,2"/>')
+         a(f'  <circle cx="{if_rb[0]:.1f}" cy="{if_rb[1]:.1f}" r="2.1" fill="{COL_INTF}"/>')
+ 
+-        # Crisp minimal 3D orientation triad (bottom-left of b1) & 0.5 um scale bar (bottom-right of both)
++        # orientation triad (left box only) and 0.5 um scale bar (both), 12.5 px labels
+         if btag == "none":
+-            ox, oy = bx0 + 18.0, by0 + box_h - 14.0
++            ox, oy = bx0 + 20.0, by0 + box_h - 16.0
+             p0_0 = p2(0.0, 0.0, 0.0)
+             for dx3, dy3, dz3, lbl in [(0.26, 0, 0, "x"), (0, 0.36, 0, "y"), (0, 0, 0.28, "z")]:
+                 p1_0 = p2(dx3, dy3, dz3)
+                 ex = ox + (p1_0[0] - p0_0[0]) * 0.85
+                 ey = oy + (p1_0[1] - p0_0[1]) * 0.85
+                 a(f'  <line x1="{ox:.1f}" y1="{oy:.1f}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#1E293B" stroke-width="1.25"/>')
+-                dx_lbl = 6.0 if lbl == "x" else (6.5 if lbl == "y" else 0.0)
+-                dy_lbl = 3.5 if lbl == "x" else (-2.0 if lbl == "y" else -4.5)
+-                a(f'  <text x="{ex + dx_lbl:.1f}" y="{ey + dy_lbl:.1f}" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">{lbl}</text>')
+-
+-        # 0.5 um scale bar aligned cleanly at bottom-right
++                dx_lbl = 7.0 if lbl == "x" else (7.5 if lbl == "y" else 0.0)
++                dy_lbl = 4.5 if lbl == "x" else (-2.5 if lbl == "y" else -5.0)
++                a(f'  <text x="{ex + dx_lbl:.1f}" y="{ey + dy_lbl:.1f}" font-size="{FS_SMALL}" font-weight="700" fill="#1E293B" text-anchor="middle">{lbl}</text>')
+         sb_len = abs(p2(0.5, 0.0, 0.0)[0] - p2(0.0, 0.0, 0.0)[0])
+         sb_x1 = bx0 + box_w - 11.0
+         sb_x0 = sb_x1 - sb_len
+         sb_y = by0 + box_h - 11.0
+         a(f'  <line x1="{sb_x0:.1f}" y1="{sb_y:.1f}" x2="{sb_x1:.1f}" y2="{sb_y:.1f}" stroke="#0F172A" stroke-width="2.2"/>')
+-        a(f'  <text x="{0.5*(sb_x0+sb_x1):.1f}" y="{sb_y-4.5:.1f}" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F172A">0.5 µm</text>')
++        a(f'  <text x="{0.5*(sb_x0+sb_x1):.1f}" y="{sb_y-5.0:.1f}" text-anchor="middle" font-size="{FS_SMALL}" font-weight="700" fill="#0F172A">0.5 µm</text>')
+ 
+-        # Clean bottom caption strip under each 3D frame
+-        a(f'  <text x="{bx0+box_w/2:.1f}" y="{by0+box_h+17}" text-anchor="middle" font-size="11.6" font-weight="600" fill="#0F172A">2.0 × 2.0 µm RVE  ·  <tspan fill="#475569" font-weight="500">{resid_lbl}</tspan></text>')
++        # caption under each frame (13 px)
++        a(f'  <text x="{bx0+box_w/2:.1f}" y="{by0+box_h+18}" text-anchor="middle" font-size="{FS_CAP}" font-weight="600" fill="#0F172A">2.0 × 2.0 µm RVE  ·  <tspan fill="#475569" font-weight="500">{resid_lbl}</tspan></text>')
+         a('</g>')
+ 
+-    # Clean scientific legend below Panel B (matches exact 3ds Max studio satin palette!)
++    # legend below panel b (outside the renders), 12.5 px, centred in the 632 px strip
+     ly = 512
++    lx0, lw = 706.0, 632.0
++    items = [  # (icon width, text, text colour)
++        (24.4, "VGCF nanofiber (250 nm)", "#1E293B"),
++        (11.0, "CB (140 nm)", "#1E293B"),
++        (8.0, "Ag (60 nm)", "#1E293B"),
++        (24.0, "z = 1.50 µm", COL_INTF),
++        (11.0, "Cohesive crack", COL_CRACK),
++    ]
++    g_icon, g_item = 6.0, 14.0
++    total = sum(w + g_icon + tw(t, FS_SMALL, 600) for w, t, _ in items) + g_item * (len(items) - 1)
++    assert total <= lw - 16.0, total
++    x = lx0 + 0.5 * (lw - total)
+     a('<g id="panel_b_legend">')
+-    a(f'  <rect x="706" y="{ly-14}" width="632" height="28" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
+-    a(f'  <rect x="716" y="{ly-4.5}" width="22" height="9" rx="1.5" fill="#B8C2CE" stroke="#64748B" stroke-width="0.7"/>')
+-    a(f'  <ellipse cx="738" cy="{ly}" rx="2.4" ry="4.5" fill="#7D8896" stroke="#475569" stroke-width="0.6"/>')
+-    a(f'  <text x="747" y="{ly+4}" font-size="11.1" font-weight="600" fill="#1E293B">VGCF nanofiber (250 nm)</text>')
+-    a(f'  <circle cx="896" cy="{ly}" r="5.0" fill="#47505C" stroke="#1E293B" stroke-width="0.6"/>')
+-    a(f'  <text x="906" y="{ly+4}" font-size="11.1" font-weight="600" fill="#1E293B">CB (140 nm)</text>')
+-    a(f'  <circle cx="988" cy="{ly}" r="3.6" fill="#E6A92E" stroke="#92400E" stroke-width="0.5"/>')
+-    a(f'  <text x="997" y="{ly+4}" font-size="11.1" font-weight="600" fill="#1E293B">Ag (60 nm)</text>')
+-    a(f'  <line x1="1068" y1="{ly}" x2="1092" y2="{ly}" stroke="{COL_INTF}" stroke-width="1.8" stroke-dasharray="5,2"/>')
+-    a(f'  <text x="1098" y="{ly+4}" font-size="11.1" font-weight="600" fill="{COL_INTF}">z = 1.50 µm</text>')
+-    a(f'  <line x1="1182" y1="{ly}" x2="1200" y2="{ly}" stroke="{COL_CRACK}" stroke-width="1.6" marker-start="url(#arrRed)" marker-end="url(#arrRed)"/>')
+-    a(f'  <text x="1207" y="{ly+4}" font-size="11.1" font-weight="600" fill="{COL_CRACK}">Cohesive crack</text>')
++    a(f'  <rect x="{lx0}" y="{ly-14}" width="{lw}" height="28" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
++    for k, (wi, t, tc) in enumerate(items):
++        if k == 0:
++            a(f'  <rect x="{x:.1f}" y="{ly-4.5}" width="22" height="9" rx="1.5" fill="#B8C2CE" stroke="#64748B" stroke-width="0.7"/>')
++            a(f'  <ellipse cx="{x+22:.1f}" cy="{ly}" rx="2.4" ry="4.5" fill="#7D8896" stroke="#475569" stroke-width="0.6"/>')
++        elif k == 1:
++            a(f'  <circle cx="{x+5.5:.1f}" cy="{ly}" r="5.5" fill="#47505C" stroke="#1E293B" stroke-width="0.6"/>')
++        elif k == 2:
++            a(f'  <circle cx="{x+4.0:.1f}" cy="{ly}" r="4.0" fill="#E6A92E" stroke="#92400E" stroke-width="0.5"/>')
++        elif k == 3:
++            a(f'  <line x1="{x:.1f}" y1="{ly}" x2="{x+24:.1f}" y2="{ly}" stroke="{COL_INTF}" stroke-width="1.8" stroke-dasharray="5,2"/>')
++        else:  # bracket glyph, same as in the frames
++            a(f'  <polyline points="{x:.1f},{ly-4.5} {x+7:.1f},{ly-4.5} {x+7:.1f},{ly+4.5} {x:.1f},{ly+4.5}" fill="none" stroke="{COL_CRACK}" stroke-width="1.8" stroke-linejoin="miter"/>')
++        tx = x + wi + g_icon
++        a(f'  <text x="{tx:.1f}" y="{ly+4.5}" font-size="{FS_SMALL}" font-weight="600" fill="{tc}">{t}</text>')
++        x = tx + tw(t, FS_SMALL, 600) + g_item
+     a('</g>')
+ 
+-    # Footer metadata strip (DFT W_ad one-liner + apparent bilayer / non-identifiable interface scope)
++    # Footer metadata strip (DFT W_ad one-liner + scope) + [req01 u0.10] panel-b definition line
+     a('<g id="footer">')
+-    a('  <rect x="24" y="544" width="1312" height="62" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
++    a('  <rect x="24" y="544" width="1312" height="86" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>')
+     a('  <text x="38" y="564" font-size="11.2" fill="#334155"><tspan font-weight="700" fill="#0F172A">DFT adhesion input (ideal contact):</tspan>  W<tspan dy="2.2" font-size="8.8">C/C</tspan><tspan dy="-2.2"> = 0.332 J m⁻²,  W</tspan><tspan dy="2.2" font-size="8.8">Ag/C</tspan><tspan dy="-2.2"> = 0.493 J m⁻²  |  </tspan><tspan font-weight="700" fill="#0F172A">Nominal area:</tspan> A<tspan dy="2.2" font-size="8.8">app</tspan><tspan dy="-2.2"> = 2 × 2 = 4.0 µm²  |  </tspan><tspan font-weight="700" fill="#0F172A">3-seed medians (n = 3):</tspan> σ<tspan dy="2.2" font-size="8.8">max</tspan><tspan dy="-2.2"> = 0.577 → 0.821 MPa (+42%), G</tspan><tspan dy="2.2" font-size="8.8">grip</tspan><tspan dy="-2.2"> = 90.57 → 63.22 mJ m⁻² (−30%).</tspan></text>')
+     a('  <text x="38" y="588" font-size="11.0" fill="#334155"><tspan font-weight="700" fill="#0F172A">Scope &amp; fracture locus:</tspan> Apparent bilayer response vs. grip displacement. All 6 Mold runs fail cohesively inside Ag–C above the interlocked VGCF crown (z = 1.50 µm); intrinsic interface K<tspan dy="2.2" font-size="8.6">n</tspan><tspan dy="-2.2">, T</tspan><tspan dy="2.2" font-size="8.6">n,max</tspan><tspan dy="-2.2">, G</tspan><tspan dy="2.2" font-size="8.6">Ic</tspan><tspan dy="-2.2"> are not identifiable (N/A).</tspan></text>')
++    a('  <text x="38" y="612" font-size="11.2" fill="#334155"><tspan font-weight="700" fill="#0F172A">Panel b metrics:</tspan> crack gap = 5th percentile of lifted − 95th percentile of retained Ag–C particle centres in the y = 0.75–1.25 µm slab; retained = 95th percentile of retained centres − 1.50 µm; split at dz = 0.5 u<tspan dy="2.2" font-size="8.8">grip</tspan></text>')
+     a('</g>')
+ 
+     a('</svg>')
+@@ -666,7 +708,7 @@
+ 
+ 
+ if __name__ == "__main__":
+-    # [req01 repro patch] usage: build_svg_repro020.py <render_dir> <out_svg>
++    # [req01 u0.10] usage: build_svg_u010.py <render_dir (u0.10 renders)> <out_svg>
+     import sys
+     SCRATCH_DIR = pathlib.Path(sys.argv[1])
+     OUT_SVG = pathlib.Path(sys.argv[2])

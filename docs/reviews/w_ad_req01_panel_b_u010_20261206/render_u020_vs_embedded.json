@@ -1,0 +1,56 @@
+{
+  "none": {
+    "embedded_sha256": "e22a4ad32c4377f7b4fd1dc15ba0da8575972255f4a7ed81fb9050b33a7a8b2d",
+    "rerender_sha256": "4cd5cf828f88bdfcf83dc1117773b075ba88ef3a1d0e16253d7c95c26b8968eb",
+    "file_bytes_identical": false,
+    "shape_embedded": [
+      724,
+      616,
+      3
+    ],
+    "shape_rerender": [
+      724,
+      616,
+      3
+    ],
+    "pixels_identical": false,
+    "n_pixels_differ": 3,
+    "frac_pixels_differ": 6.7266987156489916e-06,
+    "max_abs_channel_diff": 1,
+    "n_pixels_diff_gt_2": 0,
+    "n_pixels_diff_gt_10": 0,
+    "diff_bbox_xy": [
+      234,
+      389,
+      440,
+      612
+    ]
+  },
+  "1x": {
+    "embedded_sha256": "0daefe5b3392becb6e8b1b020e7a314ff6ab4172dd973e0c7911cd64f955fe6e",
+    "rerender_sha256": "960b2270d4a6510b02dd231937bce70b66473c174b3f1c64d5e34eb3c9093f58",
+    "file_bytes_identical": false,
+    "shape_embedded": [
+      724,
+      616,
+      3
+    ],
+    "shape_rerender": [
+      724,
+      616,
+      3
+    ],
+    "pixels_identical": false,
+    "n_pixels_differ": 1,
+    "frac_pixels_differ": 2.2422329052163307e-06,
+    "max_abs_channel_diff": 1,
+    "n_pixels_diff_gt_2": 0,
+    "n_pixels_diff_gt_10": 0,
+    "diff_bbox_xy": [
+      531,
+      407,
+      531,
+      407
+    ]
+  }
+}

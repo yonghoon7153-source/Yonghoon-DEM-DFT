@@ -1,0 +1,78 @@
+--- <로컬 경로>	2026-12-06 13:58:41.040495750 +0000
++++ scripts/build_svg_repro020.py	2026-12-06 14:22:19.700773451 +0000
+@@ -10,11 +10,31 @@
+ import statistics
+ import numpy as np
+ 
+-RES_DIR = pathlib.Path("<WAD_STAGE5_RESULTS_DIR>")
+-DUMP_DIR = pathlib.Path("<WAD_REAL_DUMPS_DIR>")
+-SCRATCH_DIR = pathlib.Path("<WORK_SCRATCH_DIR>")
+-OUT_DIR = pathlib.Path("<REQ01_OUT_DIR>")
+-OUT_DIR.mkdir(parents=True, exist_ok=True)
++# [req01 repro patch] inputs = package CSVs + agy frame files + re-rendered PNG/meta; no import-time mkdir
++PKG_DIR = pathlib.Path("<로컬 경로>")
++FRAME_DIR = pathlib.Path("<로컬 경로>")
++SCRATCH_DIR = None  # set in __main__ (render dir holding ovito_3d_{none,1x}.png + ovito_3d_meta.json)
++OUT_SVG = None      # set in __main__
++
++
++def load_from_package() -> tuple[dict, dict]:
++    """[req01 repro patch] rebuild build_csvs() outputs (s101_curves, medians) from the package CSVs."""
++    rows = list(csv.DictReader((PKG_DIR / "AgC_VGCF_Stage5_Mold_s101_full_curves.csv").open("r", encoding="utf-8")))
++    srows = list(csv.DictReader((PKG_DIR / "AgC_VGCF_Stage5_Mold_summary_metrics.csv").open("r", encoding="utf-8")))
++    s101_curves, medians = {}, {}
++    for btag in ("none", "1x"):
++        r = [x for x in rows if x["binder_condition"] == btag]
++        arr = {
++            "step": np.array([int(x["step"]) for x in r], dtype=int),
++            "disp_grip_um": np.array([float(x["grip_displacement_um"]) for x in r], dtype=float),
++            "sigma_MPa": np.array([float(x["nominal_normal_stress_MPa"]) for x in r], dtype=float),
++        }
++        rec = [x for x in srows if x["binder_condition"] == btag and x["seed"] == "s101"][0]
++        rec = {"u_grip_at_peak_um": float(rec["u_grip_at_peak_um"]), "T_n_max_apparent_MPa": float(rec["T_n_max_apparent_MPa"])}
++        med = [x for x in srows if x["binder_condition"] == btag and x["seed"] == "median_3seed"][0]
++        medians[btag] = {"T_n_max_apparent_MPa": float(med["T_n_max_apparent_MPa"])}
++        s101_curves[btag] = (arr, None, rec)
++    return s101_curves, medians
+ 
+ 
+ def load_csv_arrays(cid: str) -> dict[str, np.ndarray]:
+@@ -215,9 +235,10 @@
+     y_lo, y_hi = 0.75, 1.25
+ 
+     slices = {}
+-    for btag, fn in [("none", "mold_none_s101_ext1p2.lammpstrj"), ("1x", "mold_bind1x_s101.lammpstrj")]:
+-        a0 = load_dump_frame(DUMP_DIR / fn, 0)
+-        a20 = load_dump_frame(DUMP_DIR / fn, target_ts)
++    for btag, fn in [("none", "s101_none_frame20_ts400000_u0p20.lammpstrj"), ("1x", "s101_1x_frame20_ts400000_u0p20.lammpstrj")]:
++        # [req01 repro patch] ts 0 / ts 400000 from agy single-frame files
++        a0 = load_dump_frame(FRAME_DIR / f"s101_{btag}_frame00_ts0_u0p00_ref.lammpstrj", 0)
++        a20 = load_dump_frame(FRAME_DIR / fn, target_ts)
+         dz = a20[:, 5] - a0[:, 5]
+ 
+         # Extract the 15 real VGCF nanofiber centerlines (mol 1..15, 8 beads each, IDs 1..120)
+@@ -613,7 +634,7 @@
+     a('</g>')
+ 
+     a('</svg>')
+-    svg_path = OUT_DIR / "Fig1_AgC_VGCF_binder_effect_Stage5_Mold.svg"
++    svg_path = OUT_SVG  # [req01 repro patch]
+     svg_path.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
+     return svg_path
+ 
+@@ -645,10 +666,10 @@
+ 
+ 
+ if __name__ == "__main__":
+-    s101, meds, csvs = build_csvs()
++    # [req01 repro patch] usage: build_svg_repro020.py <render_dir> <out_svg>
++    import sys
++    SCRATCH_DIR = pathlib.Path(sys.argv[1])
++    OUT_SVG = pathlib.Path(sys.argv[2])
++    s101, meds = load_from_package()
+     svg = build_svg(s101, meds)
+-    readme = write_readme(s101, meds)
+     print("CREATED:", svg, svg.stat().st_size, "B")
+-    print("CREATED:", csvs["summary_csv"], csvs["summary_csv"].stat().st_size, "B")
+-    print("CREATED:", csvs["curve_csv"], csvs["curve_csv"].stat().st_size, "B")
+-    print("CREATED:", readme, readme.stat().st_size, "B")

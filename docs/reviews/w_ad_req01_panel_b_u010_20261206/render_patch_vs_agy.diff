@@ -1,0 +1,74 @@
+--- <로컬 경로>	2026-12-06 13:58:41.040577743 +0000
++++ scripts/render_ovito_frames.py	2026-12-06 14:19:46.354375309 +0000
+@@ -11,9 +11,8 @@
+ import zlib
+ import numpy as np
+ 
+-DUMP_DIR = pathlib.Path("<WAD_REAL_DUMPS_DIR>")
+-OUT_DIR = pathlib.Path("<WORK_SCRATCH_DIR>")
+-OUT_DIR.mkdir(parents=True, exist_ok=True)
++# [req01 u0.10 patch] input = agy frame files (frame00 + target frame); no import-time mkdir.
++FRAME_DIR = pathlib.Path("<로컬 경로>")
+ 
+ 
+ def write_png(path: pathlib.Path, rgb_u8: np.ndarray) -> None:
+@@ -62,9 +61,11 @@
+     raise ValueError(f"Timestep {target_ts} not found in {path}")
+ 
+ 
+-def extract_scene(dump_path: pathlib.Path, target_ts: int = 400000, y_lo: float = 0.75, y_hi: float = 1.25):
+-    a0 = load_dump_frame(dump_path, 0)
+-    a20 = load_dump_frame(dump_path, target_ts)
++def extract_scene(ref_path: pathlib.Path, tgt_path: pathlib.Path, target_ts: int = 400000,
++                  thr: float = 0.10, y_lo: float = 0.75, y_hi: float = 1.25):
++    # [req01 u0.10 patch] ts 0 and target frame come from two single-frame files; split threshold thr
++    a0 = load_dump_frame(ref_path, 0)
++    a20 = load_dump_frame(tgt_path, target_ts)
+     dz = a20[:, 5] - a0[:, 5]
+ 
+     # 15 real VGCF fibers (mol 1..15, 8 beads each, IDs 1..120)
+@@ -83,8 +84,8 @@
+     m_agc = (a20[:, 1] > 1) & (a20[:, 4] >= y_lo) & (a20[:, 4] <= y_hi)
+     sub = a20[m_agc]
+     sub_dz = dz[m_agc]
+-    lo = sub_dz <= 0.10
+-    hi = sub_dz > 0.10
++    lo = sub_dz <= thr
++    hi = sub_dz > thr
+     zlo_p95 = float(np.percentile(sub[lo, 5], 95))
+     zhi_p05 = float(np.percentile(sub[hi, 5], 5))
+ 
+@@ -253,10 +254,11 @@
+     return np.stack([x, y, z], axis=1).astype(np.float32)
+ 
+ 
+-def render_panel(dump_name: str, out_png: pathlib.Path, W: int = 616, H: int = 724,
+-                 n_ao: int = 20, yaw_deg: float = 25.0, pitch_deg: float = 8.5):
++def render_panel(ref_name: str, tgt_name: str, target_ts: int, thr: float, out_png: pathlib.Path,
++                 W: int = 616, H: int = 724, n_ao: int = 20, yaw_deg: float = 25.0, pitch_deg: float = 8.5):
+     t0 = time.time()
+-    cyls, sph_c, sph_r, sph_t, zlo_p95, zhi_p05 = extract_scene(DUMP_DIR / dump_name)
++    cyls, sph_c, sph_r, sph_t, zlo_p95, zhi_p05 = extract_scene(FRAME_DIR / ref_name, FRAME_DIR / tgt_name,
++                                                                target_ts=target_ts, thr=thr)
+     right, up, fwd = build_camera(yaw_deg=yaw_deg, pitch_deg=pitch_deg)
+ 
+     # Compute exact bounding projection of [0,2]x[0,2]x[0,2.50] to match Panel b layout cleanly
+@@ -528,7 +530,15 @@
+ 
+ 
+ if __name__ == "__main__":
++    # [req01 u0.10 patch] usage: render_ovito_frames.py <u_tag 020|010> <out_dir>
+     import json
+-    m_none = render_panel("mold_none_s101_ext1p2.lammpstrj", OUT_DIR / "ovito_3d_none.png", W=1232, H=1448, n_ao=8)
+-    m_1x = render_panel("mold_bind1x_s101.lammpstrj", OUT_DIR / "ovito_3d_1x.png", W=1232, H=1448, n_ao=8)
+-    (OUT_DIR / "ovito_3d_meta.json").write_text(json.dumps({"none": m_none, "1x": m_1x}, indent=2) + "\n", encoding="utf-8")
++    import sys
++    u_tag, out_dir = sys.argv[1], pathlib.Path(sys.argv[2])
++    out_dir.mkdir(parents=True, exist_ok=True)
++    cfg = {"020": (400000, 0.10, "frame20_ts400000_u0p20"), "010": (200000, 0.050, "frame10_ts200000_u0p10")}[u_tag]
++    ts, thr, tag = cfg
++    m_none = render_panel("s101_none_frame00_ts0_u0p00_ref.lammpstrj", f"s101_none_{tag}.lammpstrj", ts, thr,
++                          out_dir / "ovito_3d_none.png", W=1232, H=1448, n_ao=8)
++    m_1x = render_panel("s101_1x_frame00_ts0_u0p00_ref.lammpstrj", f"s101_1x_{tag}.lammpstrj", ts, thr,
++                        out_dir / "ovito_3d_1x.png", W=1232, H=1448, n_ao=8)
++    (out_dir / "ovito_3d_meta.json").write_text(json.dumps({"none": m_none, "1x": m_1x}, indent=2) + "\n", encoding="utf-8")

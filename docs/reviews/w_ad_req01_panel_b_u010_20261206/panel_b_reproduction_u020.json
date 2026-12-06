@@ -1,0 +1,189 @@
+{
+  "threshold_literal_equals_half_u": {
+    "0.05": true,
+    "0.1": true,
+    "0.2": true
+  },
+  "checks": [
+    {
+      "cond": "none",
+      "scope": "slab_y0.75-1.25",
+      "checks": {
+        "n_lo": {
+          "ref": 338,
+          "got": 338,
+          "match": true
+        },
+        "n_hi": {
+          "ref": 394,
+          "got": 394,
+          "match": true
+        },
+        "zlo_p95": {
+          "ref": 1.628591,
+          "got_raw": 1.628591,
+          "match": true
+        },
+        "zhi_p05": {
+          "ref": 1.752278,
+          "got_raw": 1.752278,
+          "match": true
+        },
+        "gap_nm": {
+          "ref": 123.687,
+          "got_raw": 123.6870000000001,
+          "got_3dp": 123.687,
+          "match": true
+        },
+        "retained_nm": {
+          "ref": 128.591,
+          "got_raw": 128.5909999999999,
+          "got_3dp": 128.591,
+          "match": true
+        },
+        "retained_plus_r_nm": {
+          "ref": 190.392,
+          "got_raw": 190.3920000000001,
+          "got_3dp": 190.392,
+          "match": true
+        }
+      },
+      "all_match": true
+    },
+    {
+      "cond": "none",
+      "scope": "full_allAgC",
+      "checks": {
+        "n_lo": {
+          "ref": 1327,
+          "got": 1327,
+          "match": true
+        },
+        "n_hi": {
+          "ref": 1616,
+          "got": 1616,
+          "match": true
+        },
+        "zlo_p95": {
+          "ref": 1.64259,
+          "got_raw": 1.6425900000000002,
+          "match": true
+        },
+        "zhi_p05": {
+          "ref": 1.70715,
+          "got_raw": 1.70715,
+          "match": true
+        },
+        "gap_nm": {
+          "ref": 64.56,
+          "got_raw": 64.55999999999973,
+          "got_3dp": 64.56,
+          "match": true
+        },
+        "retained_nm": {
+          "ref": 142.59,
+          "got_raw": 142.5900000000002,
+          "got_3dp": 142.59,
+          "match": true
+        },
+        "retained_plus_r_nm": {
+          "ref": 197.666,
+          "got_raw": 197.6660000000001,
+          "got_3dp": 197.666,
+          "match": true
+        }
+      },
+      "all_match": true
+    },
+    {
+      "cond": "1x",
+      "scope": "slab_y0.75-1.25",
+      "checks": {
+        "n_lo": {
+          "ref": 322,
+          "got": 322,
+          "match": true
+        },
+        "n_hi": {
+          "ref": 407,
+          "got": 407,
+          "match": true
+        },
+        "zlo_p95": {
+          "ref": 1.544726,
+          "got_raw": 1.544726,
+          "match": true
+        },
+        "zhi_p05": {
+          "ref": 1.75558,
+          "got_raw": 1.7555800000000001,
+          "match": true
+        },
+        "gap_nm": {
+          "ref": 210.854,
+          "got_raw": 210.8540000000001,
+          "got_3dp": 210.854,
+          "match": true
+        },
+        "retained_nm": {
+          "ref": 44.726,
+          "got_raw": 44.72600000000004,
+          "got_3dp": 44.726,
+          "match": true
+        },
+        "retained_plus_r_nm": {
+          "ref": 106.372,
+          "got_raw": 106.3725000000002,
+          "got_3dp": 106.373,
+          "match": true
+        }
+      },
+      "all_match": true
+    },
+    {
+      "cond": "1x",
+      "scope": "full_allAgC",
+      "checks": {
+        "n_lo": {
+          "ref": 1238,
+          "got": 1238,
+          "match": true
+        },
+        "n_hi": {
+          "ref": 1705,
+          "got": 1705,
+          "match": true
+        },
+        "zlo_p95": {
+          "ref": 1.541547,
+          "got_raw": 1.541547,
+          "match": true
+        },
+        "zhi_p05": {
+          "ref": 1.726028,
+          "got_raw": 1.7260280000000001,
+          "match": true
+        },
+        "gap_nm": {
+          "ref": 184.481,
+          "got_raw": 184.4810000000001,
+          "got_3dp": 184.481,
+          "match": true
+        },
+        "retained_nm": {
+          "ref": 41.547,
+          "got_raw": 41.547,
+          "got_3dp": 41.547,
+          "match": true
+        },
+        "retained_plus_r_nm": {
+          "ref": 96.5,
+          "got_raw": 96.50049999999987,
+          "got_3dp": 96.5,
+          "match": true
+        }
+      },
+      "all_match": true
+    }
+  ]
+}
