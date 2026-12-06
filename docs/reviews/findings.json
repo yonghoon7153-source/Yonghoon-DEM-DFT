@@ -19698,6 +19698,22 @@
     "docs/reviews/coating_stage3a0_r1_evidence_20261206/check_ledger_r1.py (1D 사슬: r0 G-L 식 FAIL · r1 Π ∈ [−0.79, 3e-25] × max W_b 통과)",
     "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-3 Π (생성 에너지) · §4-4 G-L (가) · E-10"
    ]
+  },
+  {
+   "id": "W23D-01",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "ibb 잡 395821 실패 (12-07 · 1저자 서버 출력 전달) · Claude 서브 세션 진단",
+   "opened_in": "docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md",
+   "title": "W_ad 23 런 팩 v7 의 청크 경계 중복 규칙 W23-02 (전 물리열 Decimal 완전 일치 — 사전등록 §4 의 2 번 항목 괄호를 그대로 옮김) 가 실제 LAMMPS 경계 중복 (조각 경계 step 을 두 번 찍고 두 번째 줄 끝자리만 다름 · 시간 · 변위 상대 ≤ 7.1e-13 · 힘 등 열 / 곡선 최대 ≤ 1.8e-3) 을 상충으로 거부 — 395821 의 7C 12 + 6C 8 = 20 팔 전부 self-recomp 실패로 게시 거부 (통과 3/23)",
+   "note": "원인 = 검증기 규칙 (확인) · LAMMPS 쪽 (fix print setup 재출력 · 재계산) = [추정].  그 전 시험 · agy §5 PC 확인 · Claude 12-06 DESIGN_GO 리뷰 (wad_r7_REVIEW.md) 모두 완전히 같은 가짜 중복만 써서 못 잡음.  고침 = W23-02b (1저자 12-07 Q1 (가) · 사후 규칙 바꿈 · 값 열기 전 등록): 경계에서 정확히 두 줄 · (a) 시간 · 변위 세 열 상대 1e-12 (b) 그 밖 수치 열 1e-2 × 곡선 |최대| (c) 첫 줄 유지 + 기록 · 옛 규칙은 재현 전용 + 재실행 없이 보존 원자료 재확정 --mode refinalize-preserved (팩 v8 · LAMMPS 0).  이미 본 값 = 등록 §5 (6C 성형 뒤 결합 수 '이미 열람').  남은 것 = agy 반박 W23B-1207 · 서버 시험 35 (원본 s6 · s7 · [TEST-STANDIN] 0) · 재확정 · 반입 · 판정 열람.  (a) 여유 1.4 배 = 넘는 런은 거부 (멈춤 쪽).",
+   "claimed_fixed_sha": "4a265216e9e6ce5e68955c60858a7670d86827c6",
+   "evidence_tests": [
+    "scripts/test_wad_w2302b_refinalize.py (새 5: test_a 실제 꼴 경계 중복 · test_b 자기 재계산 경로 · test_c 반례 허용폭 칼날 · test_d 395821 재현 → 재확정 끝-끝 · test_e 가드) — 고치기 전 0/5 → 뒤 5/5 (대역)",
+    "scripts/test_wad_followup_23run_pack.py (test_17 고침 · test_10 주석) — 고치기 전 29/30 → 뒤 30/30 (대역) · 두 파일 합 Ran 35 OK (evidence/03) · 12-07 메인 트리 재실행: 첫 전체 34/35 (test_06 시간 제한 0.40 초 · n_verified_arms 0) → test_06 혼자 11/11 → 두 번째 전체 35/35 OK",
+    "docs/reviews/wad_23run_w2302b_amendment_20261207/evidence/ (00–06 = 고치기 전 · 뒤 시험 출력)"
+   ]
   }
  ]
 }
