@@ -120,3 +120,22 @@
 | `text_overlap_check.txt` | 글자 겹침 검사 (납품판 · 새 판) |
 | `*_patch_*.diff` · `build_u010_vs_repro020.diff` | agy 스크립트 대비 바꾼 곳 |
 | `diag/` | 진단 이미지 (확대 · PDF 렌더 등) |
+
+## 10. 2차 · 3차 고침 (12-06 밤 · 1저자 "궘고대로" · "다 권고대로")
+
+그림 숫자 · 패널 b 값은 그대로다 (2차 · 3차 모두 PNG · SVG 바이트 같음 · PDF 는 생성 시각 칸만 다름).  바뀐 것은 해석 문장 · 정의 칸뿐이다.
+
+- **2차 (기전 단정 빼기 · 겉보기 K_n 정의)**: 패키지 README 의 한 줄 해석을 관찰만으로 (1× 가 최대 응력은 높고 그립 기준 분리 일은 낮다 · Mold 6 런 모두 Ag–C 층 안에서 파괴 = `intralayer_AgC`) · 그림 꼬리 상자의 'interlocked' 한 낱말 뺌 · README 20 줄과 요약 CSV 끝 두 칸에 겉보기 K_n 정의.  `K_n_grip` = σ_app ↔ u_grip 최소제곱 기울기 (u_grip 0 부터 σ_app ≥ 0.5 σ_max 첫 점까지 · 최소 6 점) — s101 두 값 다시 계산 = 표와 6 자리 같음.
+- **3차 (Q4 · Q5)**: Q4 = `K_n_band` 정의 = Stage 5 실행 스크립트 (`scripts/carbon_peel_stage5_p1_closure_run.py` 245–263 줄) 의 식 (정점 전 0.10–0.50 σ_max · u_band > 0 최소제곱 기울기) · s101 다시 계산 = 표와 같음 (0.094882 · 0.458546) · s202 · s303 은 곡선이 묶음에 없어 다시 확인 안 함 [미확인].  Q5 = 요약 CSV `intrinsic_interface_status` 8 칸의 표지에서 순서 주장 'precedes … debonding' 을 빼고 `not_identifiable_intralayer_AgC_failure` 로 (관찰만).  원래 CSV 줄은 표지 바꾼 바이트열이 새 줄 앞부분과 같다 (9/9 · CRLF 유지 · ASCII 만).
+- 3차 묶음 sha256 (6 파일 · 리포 밖 · 1저자에게 보낸 ZIP v3 = `7e9823b7e0ee75cb57c9786cc6455083404327be81889520170527f4747f4389` · 2차 ZIP v2 를 대체):
+
+| 파일 | sha256 |
+|---|---|
+| AgC_VGCF_Stage5_Mold_s101_full_curves.csv | `afc8b2bbb3c7c3e8267a24758112bc014ea1caa9ad75046c8a2cff04bb9dd8e7` (원본과 같음) |
+| AgC_VGCF_Stage5_Mold_summary_metrics.csv | `65414e968ce8770348088f64bca4698b735761cd6fca493fcec1a404d0896467` |
+| Fig1_AgC_VGCF_binder_effect_Stage5_Mold.pdf | `963c65ef9f23571321082690882edebbb6bf71bc900bfaf086d4b1e2c188f5cf` (생성 시각이 들어가 돌릴 때마다 바뀐다) |
+| Fig1_AgC_VGCF_binder_effect_Stage5_Mold.png | `3b4efe4fe3fcbbcea240d0641f4a3754ca53d5ddb2228be0b4db3a66c07b2f19` |
+| Fig1_AgC_VGCF_binder_effect_Stage5_Mold.svg | `2ed70d1f6c7454006aebae09851f2b1eca0e3157ba5d6e9d5c57203cc54643eb` |
+| README_AgC_VGCF_req01_summary.md | `3b9c43db69355426bbb520d2e3d7706294d64cc037812e1f7f716353324ca632` |
+
+- ⚠ agy 의 묶음 생성 스크립트 (`docs/reviews/agy_supp_20261206/03_wad/req01_panel_b_method/build_req01_deliverables_sanitized.py` 138 · 169 줄) 에는 옛 표지가 그대로 있다 — 그 스크립트를 다시 돌리면 'precedes' 표지가 다시 나온다.  agy 파일이라 고치지 않았다 (다음 agy 실무 때 같은 고침을 쪽지로).
