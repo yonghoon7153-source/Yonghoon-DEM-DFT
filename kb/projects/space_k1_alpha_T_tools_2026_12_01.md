@@ -1,7 +1,7 @@
 ---
 title: 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-06
 tags: [우주배터리, space-battery, K1, thermal-expansion, npt, mtk, uma, results-before, tools]
 status: 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 일곱 + Q23 · Q14 규칙 · 두 번 다 떨어지면 캠페인 멈춤) · 개정 4 (FD 반영 — 과도 판정 W 30 ps · 기준 구간 10 ps 고정 블록 · Student-t · 파일럿 20 + 120 ps · 봉인 전 합성 문 · G-mode 293.15 K NVT · 남은 15 결정) 반영 · 실제 MD 0 건 · 0 단계 전 · 미정 0
 confidence: medium
@@ -227,6 +227,7 @@ run_summary) 을 판독 함수 · CLI 가 그대로 읽는다.
 
 ## ibb 시작 조건 ③ — G0 · VRAM 드라이런 블록 (12-06 · 개정 5)
 
+- ⏹ **12-06 개정 6 으로 이 절은 쓰지 않는다** — ibb 잡 395909 는 자리 대기 (예상 시작 12-08) 라 취소 · 기계 = kgy · 아래 'kgy 시작 조건 ③' 절.
 - 기계 배정 = 사용자 위임 12-06 (*'마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼'*) — ibb 는 K1 · kgy 는 ③.
 - 잡 `tools/space/k1_g0_vram_ibb.sbatch` (sha256 `289c2838…` · rtx3090 1 장 · CPU 4 · 1 시간) = G0 selftest 둘 (k1_alpha 221 · 드라이버 48 · 다 통과해야 다음) → VRAM 드라이런 `tools/space/k1_vram_dryrun.py` (416 · 1,404 원자 × default · turbo · 10 스텝 · 봉인 함수를 그대로 부른다 · selftest 15/15 · 변이 4 빨강) → `judge` (결과 전 규칙: 416 OOM = ⛔ ibb 불가 · 1,404 OOM = G7 은 gabia (개정 5 미리 선언) · 카드 최대 > 90 % = ⚠).
 - 코드 = ibb `~/work/k1_wt` (tools · db · runs/static_ab 만 꺼낸 worktree — k1_alpha selftest 가 `runs/static_ab/a/scf.in` (G8 DFT 틀) 을 읽는다 · tools · db 만이면 FileNotFoundError 로 멈춘다 · 12-06 확인) · 커밋 고정 — 첫 잡 (`--k1_first_job`) 도 이 커밋으로.
@@ -252,3 +253,46 @@ R=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/k1_wt; B=claude/evac-2026-12-02; J=$
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
 
+## kgy 시작 조건 ③ — G0 · VRAM 드라이런 블록 (12-06 · 개정 6)
+
+- 개정 6 (`D-2026-12-06-space-k1-lpscl-alpha-t-amend6-kgy` · 카드 키 `⏩_개정_6_기계_kgy_2026_12_06`) — 사용자 12-06 *'그게 나을듯'* (기계 배정 위임) · ibb 8 장이 다른 사용자 잡으로 차 1 시간짜리 점검이 12-08 까지 밀렸고 kgy 는 ③ 마감으로 비었다. 보고량 · 게이트 · 판정 규칙 · 상한 그대로 · α 런은 kgy 한 기계 · 한 판.
+- 잡 = 같은 파일 `tools/space/k1_g0_vram_ibb.sbatch` 를 Slurm 없이 bash 로 (sha256 `559ed810…` · `K1_JOBDIR` · `K1_MACHINE=kgy` · `env_record.json` (시작 조건 ② · ibb Phase 6 과 같은 꼴) · `gpu_at_start.txt`) · 판정 `k1_vram_dryrun.py judge --machine kgy` (selftest 16 · 변이 1 빨강) · 감시 tmux 꼴 `K1_TMUX` (selftest 34 · 변이 2 빨강). K1 봉인 도구 (k1_alpha `699ae43f…` · 드라이버 `88d31fe2…`) 는 안 바뀌었다 — 개정 6 이 붙은 카드로 k1_alpha selftest 221/221.
+- 판정 (결과 전 · 개정 5 규칙 그대로 · 기계 이름만): 416 OOM → ⛔ K1 을 kgy 에서 못 돌린다 · 1,404 OOM → G7 은 gabia · 카드 최대 > 90 % → ⚠ — kgy 카드 표본은 다른 사람 화면 앱 몫 (≈ 3.8 GB) 을 포함한다 (그대로 판정 · 돌릴 때의 실제 여유).
+- 시작 조건 ① (보정) 은 해당 없음 — kgy 가 A_s3 기준값을 낸 기계다. 담금질 c1–c3 도 새 루트의 큐가 만든다 (개정 5 의 'kgy 에서 끝난 0 단계 기록' 은 저장소에서 찾지 못했다 — 카드 개정 6 '⚠_개정_5_문구_대조').
+- 이 세션 시험 (가짜 HOME · nvidia-smi 대역 · 짧은 소켓 tmux · 로컬 저장소 = origin): 양성 1 — 띄움 → G0 실제 통과 (221 · 48) → fairchem 없음 → VRAM 넷 오류 → '판정 안 함' · env_record machine kgy · 끝나면 창 닫힘 · 음성 3 — GPU 9,500 MiB (①) · worktree 있음 (②) · 잡 파일 지문 다름 (③) 에서 각각 멈춤.
+- ⏭ 판정 회수 → 카드 개정 6 시작 조건 갱신 (env_record → 첫 잡 런 장부 첫 줄) → kgy 새 캠페인 루트 `plan seal` → 첫 잡 (`--k1_first_job` · 직렬 하나).
+
+```bash
+set +H
+B=claude/evac-2026-12-02; MAIN=$HOME/lldvar; W=$HOME/work/k1_wt; D=$HOME/work/runs/k1_g0_vram_kgy; SB=tools/space/k1_g0_vram_ibb.sbatch; WT=tools/space/watch_k1_g0_vram_ibb.sh; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python
+( echo "== ① kgy 지금 — GPU 메모리 (다른 사람 화면 앱 옆 · 8,000 MiB 넘으면 큰 잡이 있는 것이라 멈춘다) · tmux · 폴더" \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=${GQ%%,*} && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { ! tmux has-session -t k1_g0 2>/dev/null || { echo "⛔ tmux k1_g0 이 이미 있다"; false; }; } \
+ && { [ ! -e $D ] || { echo "⛔ $D 가 이미 있다 — 새 시험이 아니다"; false; }; } && echo "  ✓" \
+ && echo "== ② K1 worktree $W (tools · db · runs/static_ab 만 · sparse 안 씀 · 커밋 고정 — 첫 잡도 이 커밋)" \
+ && { [ "$(git -C $MAIN config --get core.sparseCheckout)" != true ] || { echo "⛔ 공용 git 설정에 core.sparseCheckout=true 가 남아 있다"; false; }; } \
+ && { [ ! -e $W ] || { echo "⛔ $W 가 이미 있다 — 지우지 않고 멈춘다"; false; }; } \
+ && git -C $MAIN fetch -q origin $B && git -C $MAIN worktree add -q --no-checkout --detach $W FETCH_HEAD \
+ && git -C $W checkout -q HEAD -- tools db runs/static_ab && git -C $W log --oneline -1 \
+ && echo "  꺼낸 파일 $(cd $W && find tools db runs -type f | wc -l) 개" \
+ && echo "== ③ 잡 · 감시 · 드라이런 · K1 도구 · 드라이버 지문 = 검수본" \
+ && ( cd $W && printf '%s\n' "559ed810fb9733f11fb1c5ae1c5046eb6f83f54bee37cd1590f847c4560d5f9a  $SB" \
+      "9f37d0b47e4ad7eb28e4c07be7e9291640a971f6da2d40197898aa21da7a6fce  $WT" \
+      "c9f2f9d681309aff473b609b5358749b42fa292fa0a2052af48321b3542942e2  tools/space/k1_vram_dryrun.py" \
+      "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7  tools/modelc_v3/disorder_ensemble_diffusion.py" | sha256sum -c --quiet - ) \
+ && echo "  ✓ 다섯" \
+ && echo "== ④ 띄우기 — tmux k1_g0 (GPU 1 장 · CPU 4 · G0 둘 → VRAM 넷 → 판정 · α 안 냄 · 끝나면 창이 닫힌다)" \
+ && mkdir -p $HOME/work/runs && tmux new -d -s k1_g0 "K1_WT=$W K1_JOBDIR=$D K1_MACHINE=kgy PY=$PY bash $W/$SB > $D.log 2>&1" \
+ && echo "  20 초 뒤 첫 화면" && sleep 20 && K1_TMUX=k1_g0 K1_JOBDIR=$D bash $W/$WT kgy \
+ && echo "✅ 띄움 — 감시: watch -n 30 'K1_TMUX=k1_g0 K1_JOBDIR=\$HOME/work/runs/k1_g0_vram_kgy bash \$HOME/work/k1_wt/$WT kgy'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
+ibb 쪽 (사용자 · 대기 중인 잡 취소 · 계산 0):
+
+```bash
+set +H
+scancel 395909; sleep 2; sacct -j 395909 -X -n -o JobID,State | head -1; squeue -h -u $USER -o '%i %j %T' | grep -w 395909 && echo "⛔ 395909 가 아직 큐에 있다" || echo "✅ 395909 큐에 없음"
+```
