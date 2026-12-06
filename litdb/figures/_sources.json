@@ -4694,10 +4694,11 @@
   ]
  },
  "tron2023_lpscl_ccd_ambient_pressure": {
-  "figures": 19,
+  "figures": 26,
   "generated": "2026-10-14",
   "pdfs": [
-   "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf"
+   "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf",
+   "5b0c8980-jesad01e3supp1.pdf"
   ]
  },
  "tron2023_rational_cathode_composite_optimization_lpscl": {
