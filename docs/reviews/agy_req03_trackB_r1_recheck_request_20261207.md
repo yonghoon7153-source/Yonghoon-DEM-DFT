@@ -5,6 +5,7 @@
 - **리뷰 핀**: 가지 `claude/sdcp-dem-manuscript-si-pqwtv8` 의 이 요청서가 든 커밋 (Claude 가 첫 프롬프트에 커밋 번호를 채운다).  r0 = 커밋 `25cbb358313f` 의 초안 (앞 회차 리뷰 핀).
 - **리뷰어**: agy 반박 창 (1저자 12-06 저녁 편성 *"여기서 work 진행하고 agy한테는 반박을 받을거야"*).
 - **처분 · 결정**: 1저자 12-07 새벽 *"ㄱㄱ"* (권고대로) — 초안 r1 = P1 셋 + P2 다섯 + P3 셋 + Xie 정본 카드 대조 다섯 (문서만 · 실행 0) → **이 좁은 재확인** → 1저자 비준 (봉인 · 구현 · 실행은 그 뒤 · 요청자 답 Q-a … Q-d 는 여전히 대기).  진행 기록 `docs/session_20260923_progress.md` 1683 행.
+- **그 뒤 (리뷰 핀 커밋에 같이 듦)**: 1저자 12-07 *"다 권고대로"* = r1 보고 Q1–Q6 (초안 머리의 "1저자 12-07 다 권고대로" 줄 · 본문 바뀜 없음) · 원장 `RQ3B-P101`–`P303` = claimed_fixed (`ec255cb35` · 이 재확인 전) — 이 요청서의 다른 줄에 "open" · "1저자 확인 대상" 이 남아 있으면 이 줄이 앞선다.
 - **대상 (결과 0 건 · 실행 0)**:
   1. 초안 r1 `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md` — 바뀐 곳 = 문서 안 `[정정 12-07 · RQ3B-Pxxx]` · `[정정 12-07 · 카드 대조 n]` 표지 · 목록 = 문서 머리 · 틀린 옛 문장 = '옛:' 줄 · 새 §8 = 알려진 한계 (P2 · P3).
   2. r1 확인 스크립트 `docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/check_req03b_r1.py` · 출력 `docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/check_req03b_r1_output.txt` · 설명 `docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/README.md` (rc 0 · [OK] 95 · [FAIL] 0).

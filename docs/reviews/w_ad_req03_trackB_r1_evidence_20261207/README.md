@@ -3,7 +3,7 @@
 - 대상 = 초안 r1 `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md` (r0 = 커밋 `25cbb358313f` 의 판).  agy 반박 `REQ03B-1206` (판정문 `docs/reviews/agy_review_req03_trackB_20261206.md`) 의 P1 셋 · P2 다섯 · P3 셋과 Xie 2024 정본 카드 대조 다섯을 고친 r1 이 숫자 · 표 · 글자에서 맞는지 본다.
 - 명령 = `python3 -I -B docs/reviews/w_ad_req03_trackB_r1_evidence_20261207/check_req03b_r1.py` · **rc 0** · 0.2 s 안 (CPU · 클라우드 컨테이너 · Python 3.11.18) · 시뮬레이션 0 걸음 · 표준 라이브러리만 · 파일 쓰기 · 하위 프로세스 · 네트워크 없음.  두 번 돌려 출력 바이트 같음.
 - 출력 = `check_req03b_r1_output.txt` (149 줄 · [OK] 95 · [FAIL] 0 · 끝 줄 `ALL CHECKS PASS`).
-- sha256: 스크립트 `e8b7601e8427b43d57c1e5bd38236b47fb1c0b60fa0f769e13f085d23c883221` · 출력 `dd07f41e123de95556b491fdf53e13778c5e71f0339022c53c0af0e5561a162d` · 그때의 r1 초안 = 출력 §0 줄 (초안을 고치면 다시 돌린다).
+- sha256: 스크립트 `e8b7601e8427b43d57c1e5bd38236b47fb1c0b60fa0f769e13f085d23c883221` · 출력 `ed9fc922e2ad5ae85a76a56bb8ca90f05332b6ce3aa9fc08ab1fe301f4804f1a` · 그때의 r1 초안 = 출력 §0 줄 (초안을 고치면 다시 돌린다).  **12-07 다시 돌림** = 초안 머리에 1저자 12-07 *"다 권고대로"* 한 줄을 넣은 뒤 (리뷰 핀 커밋) — 출력 차이 = §0 의 초안 sha256 · 바이트 한 줄뿐 (r1 커밋 `ec255cb35` 때 출력 sha256 = `dd07f41e123de95556b491fdf53e13778c5e71f0339022c53c0af0e5561a162d`) · 두 번 돌려 바이트 같음.
 - 읽는 원자료 (읽기만) = agy 스냅숏 `docs/reviews/agy_req03_trackB_evidence_20261206/canepa_li6ps5cl_snapshot.json` (공개 저장소 caneparesearch/project_grainboundary 판 1497dd208fdd 에서 agy 가 뽑음 · 고치지 않음) · B3 실측 `docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_summary.json` · r1 초안.  agy 증거 폴더는 고치지 않았다.
 
 ## 결과 요약 (출력 절 번호 그대로)
@@ -23,7 +23,7 @@
 
 ## agy 검증 스크립트를 r1 위에서
 
-`python3 -I -B docs/reviews/agy_req03_trackB_evidence_20261206/verify_req03_trackB.py` = rc 0 · 앞 회차 출력과의 차 = 'Draft lines 311 → 367' 한 줄뿐 (줄끝 공백 · CR 을 뺀 비교).  그 스크립트는 초안을 r0 문구 검색에만 쓰고 r1 의 '옛:' 줄이 그 문구를 남기므로, 고친 내용은 이 폴더의 §4 · §10 과 diff 로 본다.
+`python3 -I -B docs/reviews/agy_req03_trackB_evidence_20261206/verify_req03_trackB.py` = rc 0 · 앞 회차 출력과의 차 = 'Draft lines 311 → 367' 한 줄뿐 (줄끝 공백 · CR 을 뺀 비교 · 12-07 머리 한 줄 뒤 = 368).  그 스크립트는 초안을 r0 문구 검색에만 쓰고 r1 의 '옛:' 줄이 그 문구를 남기므로, 고친 내용은 이 폴더의 §4 · §10 과 diff 로 본다.
 
 ## 한정
 

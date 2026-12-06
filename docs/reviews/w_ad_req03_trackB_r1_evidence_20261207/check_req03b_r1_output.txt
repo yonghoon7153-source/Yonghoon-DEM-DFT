@@ -5,7 +5,7 @@ REQ03B r1 확인 스크립트 (트랙 B 사전등록 초안 r1 · 시뮬레이�
 §0 입력
   docs/reviews/agy_req03_trackB_evidence_20261206/canepa_li6ps5cl_snapshot.json  sha256 05fa2aef99bd59dfe3b94b73079e4ea09f75e86976c169807b64437086cb57aa  bytes 36207
   docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_summary.json  sha256 95c149bbc8e7e62f52be9c655b8f26dd3576f01c8669a9a8419ae16ac353d1c8  bytes 2027
-  docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md  sha256 e51efe21e0d20a50b0385f38ed68b08d046a19d3072775fb4a8fc7bbcc25e20e  bytes 66876
+  docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md  sha256 a8567475bdf373b21a3fccdd81026dabcae183513a70eaa6d1781249bd59f3ab  bytes 67519
   스냅숏 원천 = https://github.com/caneparesearch/project_grainboundary 판 1497dd208fdd · 입계 JSON 24 · 입계 CIF 23 · 빠진 CIF ['20-1_0.13.cif']
 
 §1 입방 대칭 산술 (회전 24 · Td 회전 부분군 12)
