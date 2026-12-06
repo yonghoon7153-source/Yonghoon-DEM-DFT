@@ -1,0 +1,64 @@
+{
+  "updated_kst": "2026-12-06T19:20:00+09:00",
+  "prereg_rule": "Do NOT prematurely read/judge B2S2 until B2S4 finishes (docs/reviews/mixer_b2_multiseed_20261202/preregistration.md)",
+  "retrieved_arms_20261206": {
+    "B2S2U": {
+      "job_id": 381062,
+      "seed": 15485863,
+      "state": "COMPLETED",
+      "frames": "234/234",
+      "w9": "LIVE_TERMINAL_MATCH",
+      "disposition": "COMPLETE",
+      "b2_report_sha256": "ead6ef3fead4ff7f9ef7170b6891b658eade60c774e3c46f6ec01a3101163dc1",
+      "b2_full_result_sha256": "84c391199804241658d659dc52530e6ba32e2cd4165a999ec2206ed5d24b27bf"
+    },
+    "B2S2C": {
+      "job_id": 381063,
+      "seed": 15485863,
+      "state": "COMPLETED",
+      "frames": "234/234",
+      "w9": "LIVE_TERMINAL_MATCH",
+      "disposition": "COMPLETE",
+      "b2_report_sha256": "327ba6f5c2b7e1f664034e99d209292410d169e3c968a2ce5d8aff00cc8fa990",
+      "b2_full_result_sha256": "6460e73c11e337e77de04c4b94158fc8f1b9e86e728062e7b16561b60aa96001"
+    },
+    "B2S3U": {
+      "job_id": 384761,
+      "seed": 86028121,
+      "state": "TIMEOUT",
+      "frames": "214/234",
+      "node": "<노드>",
+      "disposition": "TECH_MISSING_TIMEOUT",
+      "b2_report_sha256": "b45dc48a514816abd6370e74bc77da45172d0c1b6e6541ca04db18d1377a7eb0",
+      "b2_full_result_sha256": "09fe5ea513621d80aa5b88ba3b1f4d9ba4d11b4cbd989d1392527d182c86f0bf"
+    },
+    "B2S3C": {
+      "job_id": 384762,
+      "seed": 86028121,
+      "state": "COMPLETED",
+      "frames": "234/234",
+      "w9": "RECOVERY_ONLY",
+      "disposition": "TECH_MISSING",
+      "b2_report_sha256": "eae5ddb1b2c7e4e604345f3cbe75d073aa9773d42891f4cdcdd6f5db5510d7a1",
+      "b2_full_result_sha256": "87190ed2fb71c749be98bf2d81ef0ffcf7f2e80d8b6a9b368ca834f61251dc78"
+    }
+  },
+  "live_jobs_ibb_20261206": {
+    "B2S4U": {
+      "job_id": 393709,
+      "seed": 104395301,
+      "cpus": 20,
+      "qos": "cpu-60",
+      "node": "<노드>",
+      "state": "RUNNING"
+    },
+    "B2S4C": {
+      "job_id": 393710,
+      "seed": 104395301,
+      "cpus": 20,
+      "qos": "cpu-60",
+      "node": "<노드>",
+      "state": "RUNNING"
+    }
+  }
+}

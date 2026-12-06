@@ -1,0 +1,551 @@
+{
+  "source_dir": "<Windows 사용자 폴더>\\agy\\wave1b_f832b80c3_results\\extracted\\out_wave1b_f832b80c3",
+  "files": {
+    "anz_w1b_m1_hard_mu00_v010_rasr3e6.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "analysis": {
+        "sid_contract": {
+          "void": 0,
+          "am_s": 1,
+          "am_p": 2,
+          "se": 6
+        },
+        "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+        "contact_area_role": "diagnostic_only",
+        "occ_threshold": 0.5,
+        "am_vox_source": "common_subcell_rigid_spheres",
+        "se_grain_ids_valid": true,
+        "eps_voxel": 0.35152,
+        "phi_se_voxel": 0.24388,
+        "phi_am_voxel": 0.4046,
+        "eps_z_10bins": [
+          0.457,
+          0.3401,
+          0.2668,
+          0.2761,
+          0.3261,
+          0.3343,
+          0.2897,
+          0.288,
+          0.3744,
+          0.5582
+        ],
+        "a_real_over_a_am": 0.0001,
+        "a_real_um2": 0.185,
+        "a_real_physical_over_a_am": 0.0001,
+        "a_real_physical_um2": 0.185,
+        "a_real_voxel_adj_over_a_am": 0.00633,
+        "a_real_voxel_adj_um2": 11.241,
+        "am_se_face_dir_um2": [
+          0.099,
+          0.051,
+          0.088
+        ],
+        "am_se_voxel_face_dir_um2": [
+          6.417,
+          5.944,
+          4.5
+        ],
+        "min_se_z_slice_frac": 0.16347,
+        "se_percolating": false,
+        "fv_converged": true,
+        "fv_rel_res": 0.0,
+        "fv_flux_imbalance": 0.0,
+        "fv_iters": 0,
+        "r_gb": 18.0,
+        "r_asr_ohm_m2": 3e-06,
+        "sigma_bulk_s_m": 1.0,
+        "dx_um": 0.166667,
+        "sigma_se_rel_fv": 0.0,
+        "tau2_bulk_fv": null,
+        "vox_grid": [
+          120,
+          120,
+          67
+        ],
+        "tau_grid": [
+          120,
+          120,
+          67
+        ],
+        "downsample_used": 1,
+        "state_loaded": "load",
+        "grid_origin_shift_dx": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+        "am_model": "hard_rigid"
+      }
+    },
+    "anz_w1b_m1_hard_mu00_v010_rgb0.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "analysis": {
+        "sid_contract": {
+          "void": 0,
+          "am_s": 1,
+          "am_p": 2,
+          "se": 6
+        },
+        "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+        "contact_area_role": "diagnostic_only",
+        "occ_threshold": 0.5,
+        "am_vox_source": "common_subcell_rigid_spheres",
+        "se_grain_ids_valid": true,
+        "eps_voxel": 0.35152,
+        "phi_se_voxel": 0.24388,
+        "phi_am_voxel": 0.4046,
+        "eps_z_10bins": [
+          0.457,
+          0.3401,
+          0.2668,
+          0.2761,
+          0.3261,
+          0.3343,
+          0.2897,
+          0.288,
+          0.3744,
+          0.5582
+        ],
+        "a_real_over_a_am": 0.0001,
+        "a_real_um2": 0.185,
+        "a_real_physical_over_a_am": 0.0001,
+        "a_real_physical_um2": 0.185,
+        "a_real_voxel_adj_over_a_am": 0.00633,
+        "a_real_voxel_adj_um2": 11.241,
+        "am_se_face_dir_um2": [
+          0.099,
+          0.051,
+          0.088
+        ],
+        "am_se_voxel_face_dir_um2": [
+          6.417,
+          5.944,
+          4.5
+        ],
+        "min_se_z_slice_frac": 0.16347,
+        "se_percolating": false,
+        "fv_converged": true,
+        "fv_rel_res": 0.0,
+        "fv_flux_imbalance": 0.0,
+        "fv_iters": 0,
+        "r_gb": 0.0,
+        "r_asr_ohm_m2": null,
+        "sigma_bulk_s_m": null,
+        "dx_um": 0.166667,
+        "sigma_se_rel_fv": 0.0,
+        "tau2_bulk_fv": null,
+        "vox_grid": [
+          120,
+          120,
+          67
+        ],
+        "tau_grid": [
+          120,
+          120,
+          67
+        ],
+        "downsample_used": 1,
+        "state_loaded": "load",
+        "grid_origin_shift_dx": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+        "am_model": "hard_rigid"
+      }
+    },
+    "anz_w1b_m3_full_mu00_v010_rgb0.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "analysis": {
+        "sid_contract": {
+          "void": 0,
+          "am_s": 1,
+          "am_p": 2,
+          "se": 6
+        },
+        "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+        "contact_area_role": "diagnostic_only",
+        "occ_threshold": 0.5,
+        "am_vox_source": "deformed_mpm_points",
+        "se_grain_ids_valid": true,
+        "eps_voxel": 0.32824,
+        "phi_se_voxel": 0.25558,
+        "phi_am_voxel": 0.41619,
+        "eps_z_10bins": [
+          0.3868,
+          0.2904,
+          0.2561,
+          0.2757,
+          0.3276,
+          0.3339,
+          0.2853,
+          0.279,
+          0.3437,
+          0.4979
+        ],
+        "a_real_over_a_am": 0.00019,
+        "a_real_um2": 0.356,
+        "a_real_physical_over_a_am": 0.00019,
+        "a_real_physical_um2": 0.356,
+        "a_real_voxel_adj_over_a_am": 0.00569,
+        "a_real_voxel_adj_um2": 10.167,
+        "am_se_face_dir_um2": [
+          0.157,
+          0.147,
+          0.253
+        ],
+        "am_se_voxel_face_dir_um2": [
+          3.194,
+          2.694,
+          9.361
+        ],
+        "min_se_z_slice_frac": 0.17139,
+        "se_percolating": true,
+        "fv_converged": true,
+        "fv_rel_res": 9.6e-07,
+        "fv_flux_imbalance": 0.00011,
+        "fv_iters": 1551,
+        "r_gb": 0.0,
+        "r_asr_ohm_m2": null,
+        "sigma_bulk_s_m": null,
+        "dx_um": 0.166667,
+        "sigma_se_rel_fv": 0.00413,
+        "tau2_bulk_fv": 61.8779,
+        "vox_grid": [
+          120,
+          120,
+          65
+        ],
+        "tau_grid": [
+          120,
+          120,
+          65
+        ],
+        "downsample_used": 1,
+        "deformed_am_shape": {
+          "mean_semi_axes_um": [
+            3.0028,
+            2.9993,
+            2.9894
+          ],
+          "min_aspect_ratio": 0.9889,
+          "mean_aspect_ratio": 0.9955,
+          "per_am_semi_axes_um": [
+            [
+              3.0056,
+              2.9993,
+              2.9831
+            ],
+            [
+              3.0016,
+              3.0001,
+              2.9919
+            ],
+            [
+              3.0033,
+              3.0005,
+              2.9872
+            ],
+            [
+              3.007,
+              3.0029,
+              2.9762
+            ],
+            [
+              2.9998,
+              2.9989,
+              2.997
+            ],
+            [
+              3.0001,
+              2.9988,
+              2.9968
+            ],
+            [
+              3.0037,
+              2.997,
+              2.9898
+            ],
+            [
+              3.0027,
+              2.9964,
+              2.99
+            ],
+            [
+              3.0011,
+              2.9983,
+              2.9934
+            ],
+            [
+              3.0057,
+              2.9973,
+              2.9832
+            ],
+            [
+              2.9991,
+              2.9983,
+              2.9969
+            ],
+            [
+              3.0042,
+              3.0015,
+              2.9845
+            ],
+            [
+              3.0003,
+              2.9993,
+              2.9969
+            ],
+            [
+              3.0016,
+              3.0003,
+              2.9915
+            ],
+            [
+              3.0,
+              2.9995,
+              2.9969
+            ],
+            [
+              3.0088,
+              2.9998,
+              2.9753
+            ]
+          ]
+        },
+        "state_loaded": "load",
+        "grid_origin_shift_dx": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+        "am_model": "full_mpm"
+      }
+    },
+    "grid_shift_m1_hard_mu00.json": {
+      "grid_shift_gate_go": false,
+      "gate_observables": [
+        "phi_at_target",
+        "f_am_top_at_target",
+        "tau2_bulk_fv"
+      ],
+      "diagnostic_only_observables": [
+        "a_real_over_a_am"
+      ],
+      "contact_area_gated": false,
+      "contact_area_role": "diagnostic_only",
+      "grid_refinement": {
+        "d_phi_abs": 0.00164,
+        "d_fam_abs": 0.0688,
+        "d_areal_abs_diagnostic": 3e-05
+      },
+      "origin_shift": {
+        "d_phi_abs": 0.00279,
+        "d_fam_abs": 0.0145,
+        "d_areal_abs_diagnostic": 1e-05
+      },
+      "fail_reasons": [
+        "base_ke_am_over_wext=0.268745>=0.01",
+        "base_ke_se_over_wext=0.018612>=0.01",
+        "base_non_percolating",
+        "grid_refinement_ke_am_over_wext=0.322133>=0.01",
+        "grid_refinement_ke_se_over_wext=0.020138>=0.01",
+        "grid_refinement_non_percolating",
+        "grid_refinement_hold_time_mismatch:ref=0.109487_alt=0.082116",
+        "invalid_type:grid_refinement.ref.voxel_load.tau2_bulk_fv",
+        "invalid_type:grid_refinement.alt.voxel_load.tau2_bulk_fv",
+        "grid_refinement_d_fam=0.06880>=0.05",
+        "origin_shift_ke_am_over_wext=0.276188>=0.01",
+        "origin_shift_ke_se_over_wext=0.017920>=0.01",
+        "origin_shift_non_percolating",
+        "invalid_type:origin_shift.ref.voxel_load.tau2_bulk_fv",
+        "invalid_type:origin_shift.alt.voxel_load.tau2_bulk_fv"
+      ]
+    },
+    "select_m1_hard_mu00.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "cand_name": "w1b_m1_hard_mu00_v010",
+      "oracle_name": "w1b_m3_full_mu00_v010",
+      "cand_vhalf_name": "w1b_m1_hard_mu00_v005",
+      "selection_verdict": {
+        "model_selection_go": false,
+        "selection_gate_observables": [
+          "phi_at_target",
+          "f_am_top_at_target",
+          "tau2_bulk_fv",
+          "vhalf_rel_phi"
+        ],
+        "diagnostic_only_observables": [
+          "a_real_over_a_am"
+        ],
+        "contact_area_gated": false,
+        "contact_area_role": "diagnostic_only",
+        "d_phi_abs": 0.02405,
+        "d_fam_abs": 0.1442,
+        "d_areal_abs_diagnostic": 9e-05,
+        "rel_tau2": null,
+        "vhalf_rel_phi": 0.0045,
+        "fail_reasons": [
+          "cand_ke_am_over_wext=0.268745>=0.01",
+          "cand_ke_se_over_wext=0.018612>=0.01",
+          "cand_non_percolating",
+          "oracle_ke_am_over_wext=0.050728>=0.01",
+          "cand_vhalf_ke_am_over_wext=0.194340>=0.01",
+          "cand_vhalf_ke_se_over_wext=0.016069>=0.01",
+          "cand_vhalf_non_percolating",
+          "invalid_type:cand.voxel_load.tau2_bulk_fv",
+          "d_phi=0.02405>=0.01",
+          "d_fam=0.14420>=0.05"
+        ]
+      }
+    },
+    "select_m1_hard_mu25.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "cand_name": "w1b_m1_hard_mu25_v010",
+      "oracle_name": "w1b_m3_full_mu25_v010",
+      "cand_vhalf_name": "w1b_m1_hard_mu25_v005",
+      "selection_verdict": {
+        "model_selection_go": false,
+        "selection_gate_observables": [
+          "phi_at_target",
+          "f_am_top_at_target",
+          "tau2_bulk_fv",
+          "vhalf_rel_phi"
+        ],
+        "diagnostic_only_observables": [
+          "a_real_over_a_am"
+        ],
+        "contact_area_gated": false,
+        "contact_area_role": "diagnostic_only",
+        "d_phi_abs": 0.02047,
+        "d_fam_abs": 0.2402,
+        "d_areal_abs_diagnostic": 0.00037,
+        "rel_tau2": null,
+        "vhalf_rel_phi": 0.00573,
+        "fail_reasons": [
+          "cand_ke_am_over_wext=0.267487>=0.01",
+          "cand_ke_se_over_wext=0.016275>=0.01",
+          "cand_non_percolating",
+          "oracle_ke_am_over_wext=0.033829>=0.01",
+          "oracle_se_grain_ids_invalid",
+          "cand_vhalf_ke_am_over_wext=0.189362>=0.01",
+          "cand_vhalf_ke_se_over_wext=0.014974>=0.01",
+          "cand_vhalf_non_percolating",
+          "invalid_type:cand.voxel_load.tau2_bulk_fv",
+          "d_phi=0.02047>=0.01",
+          "d_fam=0.24020>=0.05"
+        ]
+      }
+    },
+    "select_m2_hertz_mu00.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "cand_name": "w1b_m2_hertz_mu00_v010",
+      "oracle_name": "w1b_m3_full_mu00_v010",
+      "cand_vhalf_name": "w1b_m2_hertz_mu00_v005",
+      "selection_verdict": {
+        "model_selection_go": false,
+        "selection_gate_observables": [
+          "phi_at_target",
+          "f_am_top_at_target",
+          "tau2_bulk_fv",
+          "vhalf_rel_phi"
+        ],
+        "diagnostic_only_observables": [
+          "a_real_over_a_am"
+        ],
+        "contact_area_gated": false,
+        "contact_area_role": "diagnostic_only",
+        "d_phi_abs": 0.02964,
+        "d_fam_abs": 0.1202,
+        "d_areal_abs_diagnostic": 8e-05,
+        "rel_tau2": 0.17386,
+        "vhalf_rel_phi": 0.00551,
+        "fail_reasons": [
+          "cand_ke_am_over_wext=0.121498>=0.01",
+          "cand_ke_se_over_wext=0.017141>=0.01",
+          "oracle_ke_am_over_wext=0.050728>=0.01",
+          "cand_vhalf_u4_failed",
+          "cand_vhalf_recontact_after_detach",
+          "cand_vhalf_ke_am_over_wext=0.050352>=0.01",
+          "cand_vhalf_ke_se_over_wext=0.011226>=0.01",
+          "rel_tau2=0.17386>=0.05",
+          "d_phi=0.02964>=0.01",
+          "d_fam=0.12020>=0.05"
+        ]
+      }
+    },
+    "select_m2_hertz_mu25.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "physics_result": false,
+      "stage3_go": false,
+      "three_dimensional_go": false,
+      "cand_name": "w1b_m2_hertz_mu25_v010",
+      "oracle_name": "w1b_m3_full_mu25_v010",
+      "cand_vhalf_name": "w1b_m2_hertz_mu25_v005",
+      "selection_verdict": {
+        "model_selection_go": false,
+        "selection_gate_observables": [
+          "phi_at_target",
+          "f_am_top_at_target",
+          "tau2_bulk_fv",
+          "vhalf_rel_phi"
+        ],
+        "diagnostic_only_observables": [
+          "a_real_over_a_am"
+        ],
+        "contact_area_gated": false,
+        "contact_area_role": "diagnostic_only",
+        "d_phi_abs": 0.01981,
+        "d_fam_abs": 0.0735,
+        "d_areal_abs_diagnostic": 0.00024,
+        "rel_tau2": 1.32147,
+        "vhalf_rel_phi": 0.01549,
+        "fail_reasons": [
+          "cand_ke_am_over_wext=0.111492>=0.01",
+          "cand_ke_se_over_wext=0.014434>=0.01",
+          "oracle_ke_am_over_wext=0.033829>=0.01",
+          "oracle_se_grain_ids_invalid",
+          "cand_vhalf_ke_am_over_wext=0.044107>=0.01",
+          "rel_tau2=1.32147>=0.05",
+          "d_phi=0.01981>=0.01",
+          "d_fam=0.07350>=0.05",
+          "vhalf_rel_phi=0.01549>=0.01"
+        ]
+      }
+    },
+    "u10_unit_cuda.json": {
+      "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+      "status": "U10_AM_3WAY_PASS",
+      "p_err": 0.0,
+      "l_err": 0.0,
+      "ke0": 2.5,
+      "ke1": 0.17643454440599768,
+      "separating_zero": true,
+      "hertz_app": 10.090273,
+      "hertz_fast_sep": 0.0,
+      "gpu_ok": true
+    }
+  }
+}

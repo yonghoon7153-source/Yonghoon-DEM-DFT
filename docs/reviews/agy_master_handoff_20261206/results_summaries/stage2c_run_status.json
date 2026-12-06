@@ -1,0 +1,10 @@
+{
+  "run_all_rc": 0,
+  "analyze_only_rc": 0,
+  "workers": 20,
+  "limit_s": 32400.0,
+  "started_utc": "2026-12-04T04:29:20Z",
+  "tests_done_utc": "2026-12-04T04:29:47Z",
+  "run_all_done_utc": "2026-12-04T06:35:47Z",
+  "analyze_done_utc": "2026-12-04T06:36:04Z"
+}

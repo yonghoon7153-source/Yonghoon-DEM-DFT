@@ -18985,6 +18985,36 @@
    "opened_in": "docs/collab/claude_to_agy/20261202-0205_intake-wad-stage8-fix.md",
    "title": "12-02 00:40 Wad 리뷰 · 패킷 두 곳 — ① 면적 정정 (P1-S8-0) 의 영향을 'G_DEM · σ_max 영향 없음 · 면적 열만' 으로 적고, 그 면적에 기댄 파생 결론 (Stage 1 · 3 '실접촉 면적 지배 법칙' 0.99–1.13×) 을 놓침 (고친 면적으로 8.7–10.1×) ② Sangrós 2020 을 'Holm · Kirchhoff 아님' 으로 적어 'Holm 이고 Kirchhoff 는 아님' 으로 읽힘 → agy 등록 v2 L39 가 'Holm 수축 접촉 저항' 으로 옮김",
    "note": "카드 = A* 경로 + 원기둥 벌크 R = ρl/A (둘 다 아님) · 00:40 쪽지 해당 줄에 정정 표지 (같은 커밋) · 교훈 = 정의 결함을 정정할 때 그 양을 쓴 결론 문장까지 grep 으로 찾는다 · 부정 낱말 둘은 '둘 다 아님' 으로 쓴다 · 닫는 조건 = agy N-P1-1 · N-P2-2 처분 반입"
+  },
+  {
+   "id": "CACOV-01",
+   "severity": "P1",
+   "title": "원고 표 S3 'CA coverage of AM' (13.1 · 13.5 %) = MPM 에서 SE 가 아닌 점 전부 (탄소 + 절연 PTFE) 가 AM 면을 덮는 몫 — 줄 이름 (전도성 첨가제) 과 계산한 양이 다르다",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 실무 창 (12-06 SDCP 코드 · 입력 대조 · docs/reviews/agy_master_handoff_20261206/docs/sdcp_code_bug_and_ion_sensitivity_note_20261206.md) → 서브 세션 코드 확인 (scripts/mpm3d_compaction.py:3770–3772 · add_occ = _occ_of(~_is_se))",
+   "opened_in": "docs/reviews/agy_master_handoff_20261206/README.md",
+   "note": "10-19 체크리스트 (docs/reviews/ms_change_checklist_sdcp_v2_20261019.md:156 · :398) 가 'PTFE 포함' 을 적었으나 원고 줄 이름 고침으로 잇지 않음 · SBE PTFE 1 wt% ↔ DBE 0.5 wt% 라 탄소만 센 값의 DBE − SBE 차 (+0.4 %p) 가 달라질 수 있다 (크기 미측정) · agy 메모의 상 번호 (VGCF 3 · SDCP 5) 는 코드 주석 (1 SE · 2 VGCF · 3 SuperP · 4 PTFE) 과 다름 (PTFE = 4 는 같음) · 코드 고침 = 차세대 (핀 · 봉인 영향 확인 뒤 · agy 권고) · 닫는 조건 = 원고 줄 이름 (첨가제 = 탄소 + PTFE) 또는 탄소만 다시 센 값 (1저자 · SDCP 원고 1저자)"
+  },
+  {
+   "id": "SELF-216",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "1저자 12-06 PC 첫 시도 화면 (litdb Claude API 묶음)",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "12-06 litdb Claude API PC 명령에서 키 읽기 줄 (read -rs) 을 다음 명령들과 한 블록에 둠 (read 가 다음 줄을 키로 읽는다) · 복사 명령에 '<PDF 폴더>' 자리표시를 그대로 둠 (1저자가 그대로 붙여 넣음)",
+   "note": "고침 = 정본 README 블록 셋으로 나눔 (정본 가지 035dbea28) · 다음 안내부터 실제 경로 · 키가 셸 기록에 남았는지 = 1저자 확인 (history | grep -c sk-ant = 0 · 아니면 Console 에서 그 키 끄기) · 교훈 = 대화형 입력 줄은 늘 혼자 · 자리표시 대신 실제 값이나 찾는 명령 · 닫는 조건 = 1저자 확인"
+  },
+  {
+   "id": "SELF-217",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "서브 세션 (12-06 저녁 · agy 총괄 인계 반입 중)",
+   "opened_in": "docs/reviews/agy_master_handoff_20261206/README.md",
+   "title": "12-06 SDCP 이온 1/3 근거 답에서 '새 (최종) DBE 침대는 r 을 바꿔 본 런이 없다' 고 함 — agy 가 12-05 에 새 침대 I1 (r = 0) · I3 (r = 1) 를 돌려 둠 (리포 반입 전이라 못 봄)",
+   "note": "12-06 저녁 SDCP 원고 1저자 질문 ①–④ 답에서 바로잡음 · 교훈 = '없다' 는 '리포 기록에 없다' 로 범위를 적는다 (CLAUDE.md 규율 ⑥ 과 같은 꼴) · 닫는 조건 = 정정 전달 (1저자 확인)"
   }
  ]
 }
