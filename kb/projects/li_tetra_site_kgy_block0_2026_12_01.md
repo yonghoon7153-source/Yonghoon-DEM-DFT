@@ -3,7 +3,7 @@ title: ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없�
 date: 2026-12-01
 updated: 2026-12-06
 tags: [ionic, md, site-analysis, argyrodite, kgy, block0, tetra-site, provenance]
-status: 블록 0 준비 (결과 전 · 계산 0 건) — 개정 1 비준 대기 · kgy 는 지금 다른 작업 중이라 comp1 런 (블록 1) 은 그 뒤
+status: ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · modelc 옛 궤적 아홉이 G1b · G1 에서 멈춤) · 마감 기록 db/properties/li_tetra_site_occupancy_closed_2026_12_06.json
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -212,3 +212,10 @@ W=$HOME/wt_tetra_occ; MAIN=$HOME/lldvar; B=claude/evac-2026-12-02; O=$HOME/work/
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
 
+## 9. ⏹ 마감 (12-06 · 사용자 '카드대로 닫기')
+
+- **게이트 큐** (kgy tmux `tetra_gate` · `tools/ionic/tetra_site_gate_queue_kgy.sh` 404b21efc · 23:13:26 KST 끝 · 기록 12/12) — comp1 600 K 시드 2 3 4 = G0–G6 (G1b 포함) 통과 · 설정 대조 3/3 · modelc 옛 아홉 = occupancy 멈춤 (G1b 여덟 · 1000 K 시드 2 는 G1 + G6 못 지남). G1b 최대 거리 600 K 1.60–1.71 · 800 K 1.72–1.94 · 1000 K 1.90–2.11 Å (게이트 기록 · 이 도구는 진동 꼬리와 회전 · 홉을 못 가른다).
+- **사용자 결정 (12-06 · AskUserQuestion)** — '카드대로 닫기 (Recommended)': 단계 2 (comp1 800 · 1000 K) 안 돌림 · 새 G1b 정의 카드 안 만듦 · kgy 는 다른 일로.
+- **판독 (한 번 · 23:53 KST)** — 런 12 (비교에 듦 3) · 600 · 800 · 1000 K 모두 '⛔ 못 함 (G5 — 통과 시드 < 2)' · 값 없음 · 판독 기록 `~/work/runs/tetra_site_2026_12_01/readout_2026_12_06.json` (sha256 앞16 `8b02960852bfc9ce`).
+- **기록** — 마감 `db/properties/li_tetra_site_occupancy_closed_2026_12_06.json` (허용 · 금지 서술 · 재개 조건 없음 · 교훈) · 결정 `D-2026-12-06-li-tetra-site-occupancy-closed` (active) · 카드 키 `⏹_마감_2026_12_06`. kgy 자료는 지우지 않는다.
+- **교훈** — '최대 ≤ 문턱' 게이트는 표본 수에 민감하다: 결과 전 합성 시험은 1000 K 꼴 하나였는데 600 K (2,000 프레임) 에서도 넘었다. 다음 카드는 결과 전에 모든 온도 · 실제 프레임 수로 넘을 확률을 재거나 문턱을 표본 수와 묶는다.

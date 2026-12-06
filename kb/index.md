@@ -1,12 +1,13 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-02 · managed-files: 689
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-06 · managed-files: 689
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 480건)
+- 2026-12-06 · `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…
 - 2026-12-02 · `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용) · ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682……
 - 2026-12-02 · `kb/projects/handoff_2026_12_02_evacuation.md` — 대피 인계 — 2026-12-02 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · W_ad U 단계 gabia 진행 · litdb 빠진 그림 진단 끝) · 진행
 - 2026-12-02 · `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기) · 도구 덧붙임 5 판 (결과 전 · W 0 건) · 지금 = kgy 블…
@@ -26,7 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_FA_prompt_space_k1_alpha_T_card_r2_2026_12_01.md` — FA 프롬프트 — 우주 K1 LPSCl 열팽창 α(T) 카드 2 차 반박 (EY 반영 개정 1 + 사용자 결정 ①–⑧) — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — …
 - 2026-12-01 · `kb/reviews/agy_FA_reply_space_k1_alpha_T_card_r2_2026_12_01.md` — FA 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 2 차 반박 · GO (조건부 · P1 셋 + P2 다섯) · 받음 2026-12-01 (사용자가 채팅에 붙인 글 · 인계 ZIP …
 - 2026-12-01 · `kb/reviews/agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 프롬프트 — W_ad Ag–C|Li 계면 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 (S0b · B8a 덧붙이기 · 옛 S0 기록 허용 목록) 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO …
-- 2026-12-01 · `kb/reviews/agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 회신 (agy · ⚑보조) — W_ad Ag–C|Li 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 반박 · GO (조건부 · P1 둘 + P2 둘) · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -610,7 +610,7 @@
 - `kb/projects/li2s_glass_external_first_author_report_2026_09_26.md` — li2s 소셀 유리 MD — 회신 CC 이행 보고 (외부 1저자에게) · B 실측 3 건 · 카드 개정 초안 확인 요청 · 400 K prod 800 ps 채택 제안  (2026-09-26 · 초안 — 사용자(실행자 · 카드 저자) 검토 뒤 외부 1저자에게 발송…)
 - `kb/projects/li2s_glass_external_first_author_report_send_2026_09_26.md` — li2s_glass_external_first_author_report_send_2026_09_26
 - `kb/projects/li_neb_anode_free.md` — Li Adatom Diffusion on Anode-Free SSB Interphases  (2026-06-01 · setup)
-- `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-01 · 블록 0 준비 (결과 전 · 계산 0 건) — 개정 1 비준 대기 ·…)
+- `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보  (2026-12-06 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…)
 - `kb/projects/merge_request_2026_09_28.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-09-28 → claude/friendly-meitner-lldvar  (2026-09-29 · 최종 — 09-29 01:4x KST 실측 (fast-forward …)
 - `kb/projects/merge_request_2026_10_05.md` — 머지 요청 (최종) — 대피 브랜치 claude/evac-2026-10-02 → claude/friendly-meitner-lldvar (2026-10-05)  (2026-10-05 · 최종 — 10-05 밤 실측 (no-ff · 가상 병합 텍스트 충돌 …)
 - `kb/projects/merge_request_2026_10_26.md` — 머지 요청 — 대피 브랜치 claude/evac-2026-10-22 → claude/friendly-meitner-lldvar (2026-10-26 · fast-forward · 충돌 0)  (2026-10-26 · 최종 — 10-26 실측 (friendly 끝 = 대피 인계 카드 a…)
@@ -752,4 +752,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 769개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 774개 (정본 목록: litdb/INDEX.md)

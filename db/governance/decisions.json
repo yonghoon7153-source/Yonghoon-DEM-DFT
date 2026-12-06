@@ -16739,6 +16739,84 @@
         "근거_발화": "사용자 2026-12-06 'dem-mpm 관련해서 일은 다 끝났어' · '관련해서 마음대로 하고 예를들어 ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼' (기계 배정 위임)",
         "decision_digest": "sha256:64a4f2ce973df9661002ee66d03ba6ab30f98f865f5165dbddadc232de32075c"
       }
+    },
+    {
+      "id": "D-2026-12-06-li-tetra-site-occupancy-closed",
+      "schema_version": 2,
+      "kind": "closure",
+      "scope": "lpscl.li_site_occupancy.tetrahedral",
+      "slot": "li_tetra_site_occupancy_closure",
+      "applies_to": {
+        "systems": [
+          "comp1",
+          "modelc"
+        ],
+        "tasks": [
+          "li_tetrahedral_site_occupancy"
+        ],
+        "methods": [
+          "uma-s-1p1-omat"
+        ],
+        "use_cases": [
+          "internal",
+          "mechanism_reading"
+        ]
+      },
+      "title": "③ Li 사면체 자리 체류 (comp1 대 modelc · UMA MD) — 모든 온도 '못 함' (G5) 으로 닫는다: modelc 옛 궤적 아홉이 G1b · G1 에서 멈춤 · comp1 600 K 셋은 통과 · 단계 2 안 함 · 재개 조건 없음",
+      "statement": "마감 기록 db/properties/li_tetra_site_occupancy_closed_2026_12_06.json — kgy 판독 (2026-12-06 23:53 KST · 한 번 · 도구 49321ebc) 이 결과 전 규칙 (개정 1 Q1 G1b · 카드 §6 · G5 · 사용자 12-01 'G1b 카드 값 그대로 · 멈춘 온도는 못 함') 대로 600 · 800 · 1000 K 모두 '못 함 (G5 — 통과 시드 < 2)' 을 냈다: modelc 통과 시드 0 (G1b 여덟 · 1000 K 시드 2 는 G1 · G6) · comp1 600 K 시드 2 3 4 통과 · 판독 기록 sha256 앞16 8b02960852bfc9ce. 값 (p_k · q · Δ) 은 없다. 허용 문장은 '비교가 정의되지 않았다 (세 온도)' + 'comp1 600 K 는 게이트를 지났다 (값 비보고)' 를 같이 · G1b 최대 거리는 게이트 기록으로만 (진동 꼬리 · 회전 · 홉을 못 가른다는 꼬리표와). 재개 조건 없음 — G1b 정의를 바꾸는 질문은 새 카드.",
+      "rationale": "'못 함' 판정은 결과 전 규칙이 냈다 (재해석 안 함). 카드 §9 는 모든 온도 '못 함' 경우를 따로 적지 않아 닫기 (단계 2 · 새 카드 안 함) 는 결과를 본 뒤 사용자가 정했다 — modelc 800 · 1000 K 도 멈춰 comp1 단계 2 를 채워도 비교가 정의되지 않는다.",
+      "decision_state": "active",
+      "record_kind": "closure",
+      "results_seen": true,
+      "card": "db/properties/li_tetra_site_occupancy_closed_2026_12_06.json",
+      "record": "db/properties/li_tetra_site_occupancy_closed_2026_12_06.json",
+      "depends_on": [
+        "D-2026-12-01-li-tetra-site-occupancy",
+        "D-2026-12-01-li-tetra-site-occupancy-amend1",
+        "D-2026-12-02-li-tetra-site-occupancy-amend2-ibb",
+        "D-2026-12-06-li-tetra-site-occupancy-amend3-kgy"
+      ],
+      "evidence": [
+        "db/properties/li_tetra_site_occupancy_closed_2026_12_06.json",
+        "kb/projects/li_tetra_site_kgy_block0_2026_12_01.md §8 (블록 0 · 블록 1 · 게이트 큐 · 판독)",
+        "kgy ~/work/runs/tetra_site_2026_12_01/readout_2026_12_06.json sha256 앞16 8b02960852bfc9ce · 게이트 큐 기록 12/12 (12-06 23:13:26 KST)"
+      ],
+      "reopen_criteria": [
+        "⛔ 재개 조건 없음 — G1b 정의 바꾸기 (시간 평균 · 넘은 비율 · 지속 시간 · 홉 판별) · modelc 새 궤적 · 다른 셀 · comp1 단계 2 는 재개 사유가 아니다 · 새 보고량 카드 (결과를 본 뒤 쓴 카드라고 적고 · 반박 두 곳 Codex · agy) + 사용자 결정 — 이 마감의 '못 함' 은 바뀌지 않는다"
+      ],
+      "enforcement": "마감 기록의 허용 · 금지 서술 밖으로 쓰지 않는다 · p_k · q · Δ 어떤 값도 없음 · 카드 5b 금지 서술 그대로",
+      "track": {
+        "name": "우리 DFT 기준선",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-06",
+          "session": "대피 세션 claude/evac-2026-12-02"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-06",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-06 AskUserQuestion — '③ 사면체 자리 카드 게이트 결과: comp1 600 K 세 런은 다 통과, modelc 옛 궤적 아홉 런은 전부 G1b 에서 멈췄어요 … comp1–modelc 비교는 모든 온도에서 못 함 이에요. 어떻게 할까요?' → '카드대로 닫기 (Recommended)' · 결과 뒤 결정 · 판독 (한 번) 은 그 뒤 23:53 KST"
+        }
+      ],
+      "_note": "active — 트랙 마감 (모든 온도 못 함 · G5) · 사용자 결정 2026-12-06",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-06T14:43:26Z",
+        "commit": "1cbd178689d1d69a3323a9bce0c1983fdf46336d",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-06 AskUserQuestion — '③ 사면체 자리 카드 게이트 결과: comp1 600 K 세 런은 다 통과, modelc 옛 궤적 아홉 런은 전부 G1b 에서 멈췄어요 … comp1–modelc 비교는 모든 온도에서 못 함 이에요. 어떻게 할까요?' → '카드대로 닫기 (Recommended)'",
+        "decision_digest": "sha256:32d7a2d884eae0a6d6921e65680055655c9b0153f1ce4cb8e451f529a386605c"
+      }
     }
   ]
 }
