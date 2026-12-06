@@ -9,6 +9,9 @@
     Q1 G1b (골격 음이온) · Q2 modelc 2×2×1 분석 타일링 (site-analysis 비공개 PolyhedralSite._unwrap 갈아 끼우기를 뺐다) ·
     Q3 G2 겹침 0 · Q4 q(r) 'Δt = 100 fs' · 48h–24g 거리 · r 0.7 표지 · 1 · 3 프레임 감도 · Q5 설정 대조 (새 런 / 옛 런) ·
     Q6 판독 규칙 (readout) · Q7 온도별 생산 길이 · Q8 교란 문장 · 머리 판정 고정.
+  개정 2 (12-02 · ibb) · 개정 3 (12-06 · kgy) 은 기계만 바꾼다 — 카드 '바뀌지_않는_것' 에 보고량 · 게이트 G0–G6 ·
+    판정 규칙 · 분석 env 가 그대로라 이 도구가 옮길 것이 없다 (2026-12-06 대조 · MACHINE_AMENDS). 개정 2 가 붙을 때
+    이 대조를 안 해서 selftest 의 '개정은 1 하나' 문턱이 kgy 블록 0 (a) 에서 멈췄다 — 문턱은 그대로 두고 대조한 개정만 더했다.
   배경 litdb/papers/morgan2021_anion_disorder_superionic_mechanism_li6ps5x.md §5-B (형 표) · §6-2
 이 도구는 결과가 하나도 없을 때 커밋됐다 (카드 G0). 결과를 본 뒤 고치면 그 판독은 버리고 고친 도구로
 처음부터 다시 낸다 (카드 §6 · CLAUDE.md '판독 도구를 고치면 과거 마감부터 재현') — readout 이 런 기록의 도구 sha256 이
@@ -171,6 +174,14 @@ CARD_REL = "db/properties/li_tetra_site_occupancy_estimand_2026_12_01.json"
 DECISION_ID = "D-2026-12-01-li-tetra-site-occupancy"
 AMEND_ID = "D-2026-12-01-li-tetra-site-occupancy-amend1"
 AMEND_KEY = "⏩_개정_1_EW_반영_2026_12_01 (결과 전 · 판독 0 건)"
+# 기계만 바꾼 개정 (도구가 옮길 것 없음 · 2026-12-06 대조). 개정 4 가 생기면 이 도구를 그것과 먼저 대조하고 여기에 더한다 —
+# 그때까지 selftest 가 멈춘다 (카드 키 · 결정 원장 둘 다 본다).
+MACHINE_AMENDS = (
+    ("D-2026-12-02-li-tetra-site-occupancy-amend2-ibb", "⏩_개정_2_기계_ibb_2026_12_02 (결과 전 · 판독 0 건)"),
+    ("D-2026-12-06-li-tetra-site-occupancy-amend3-kgy", "⏩_개정_3_기계_kgy_2026_12_06 (결과 전 · 판독 0 건)"),
+)
+CARD_AMEND_KEYS = (AMEND_KEY,) + tuple(k for _, k in MACHINE_AMENDS)
+AMEND_IDS = (AMEND_ID,) + tuple(i for i, _ in MACHINE_AMENDS)
 RUNNER_REL = "tools/modelc_v3/run_highT_reseed.sh"
 SITE_ANALYSIS_PIN = "1.11.0"
 PYTHON_PIN = (3, 12)              # 카드 1b · G0 · §8: 분석 전용 env = Python 3.12 (≥ 가 아니다)
@@ -1201,6 +1212,23 @@ def tool_record():
             "git_last_commit_for_tool": _git("log", "-1", "--format=%H", "--", str(me)) or None,
             "git_dirty": None if dirty is None else bool(dirty),
             "reader": {"path": str(dep), "sha256": _sha256(dep), "function": "aimd_jump_stats.read_traj"}}
+
+
+def card_amend_keys(card):
+    """카드의 '⏩_개정' 키 (순서대로)."""
+    return tuple(k for k in card if k.startswith("⏩_개정"))
+
+
+def ledger_amends(items):
+    """결정 원장에서 원 결정을 고치는 (amends 에 원 결정 id 가 든) 결정 id (원장 순서대로)."""
+    out = []
+    for d in items:
+        if not isinstance(d, dict):
+            continue
+        a = d.get("amends")
+        if DECISION_ID in ([a] if isinstance(a, str) else (a or [])):
+            out.append(d.get("id"))
+    return tuple(out)
 
 
 def decision_states(path=None):
@@ -2273,12 +2301,22 @@ def _selftest(quiet=False):
         miss = [s for s in need + need1 if s not in txt]
         chk(not miss and "active" in card.get("status", ""), f"카드 원문 (개정 1 포함) 에 같은 값 · 결정 active (빠짐 {miss})")
         chk(CAVEAT in txt, "교란 문장 (개정 1 Q8) = 카드 원문 그대로")
-        chk([k for k in card if k.startswith("⏩_개정")] == [AMEND_KEY],
-            "카드 개정은 1 하나 — 이 도구가 그 개정을 옮긴다 (개정 2 가 생기면 이 도구를 그것과 먼저 대조한다)")
+        chk(card_amend_keys(card) == CARD_AMEND_KEYS,
+            "카드 개정 = 1 · 2 · 3 — 1 은 이 도구가 옮기고 2 · 3 은 기계만 (12-06 대조) · 개정 4 가 생기면 이 도구를 "
+            "그것과 먼저 대조한다")
+        chk(card_amend_keys({**card, "⏩_개정_4_시험": {}}) != CARD_AMEND_KEYS
+            and card_amend_keys({k: v for k, v in card.items() if k != MACHINE_AMENDS[-1][1]}) != CARD_AMEND_KEYS,
+            "[음성] 카드에 대조 안 한 개정이 붙거나 대조한 개정이 빠지면 잡는다")
         dec = REPO / "db/governance/decisions.json"
         if dec.exists():
-            dtxt = dec.read_text(encoding="utf-8")
-            chk(AMEND_ID in dtxt and f"{DECISION_ID}-amend2" not in dtxt, "결정 원장에 개정 1 이 있고 개정 2 는 없다")
+            items = json.loads(dec.read_text(encoding="utf-8"))
+            items = items.get("decisions", items) if isinstance(items, dict) else items
+            chk(ledger_amends(items) == AMEND_IDS, "결정 원장에서 원 결정을 고친 결정 = 개정 1 · 2 · 3 (그 밖에 없다)")
+            chk(ledger_amends(items + [{"id": "D-시험-amend4", "amends": [DECISION_ID]}]) != AMEND_IDS
+                and ledger_amends([d for d in items if d.get("id") != MACHINE_AMENDS[0][0]]) != AMEND_IDS,
+                "[음성] 원장에 새 개정이 붙거나 대조한 개정이 빠지면 잡는다")
+            sta = {d.get("id"): d.get("decision_state") for d in items if isinstance(d, dict)}
+            chk(all(sta.get(i) == "active" for i, _ in MACHINE_AMENDS), "기계 개정 2 · 3 은 active (사용자 결정)")
             stt = decision_states(dec)
             chk(stt[DECISION_ID] == "active" and stt[AMEND_ID] in ("proposed", "active"),
                 f"원 결정 active · 개정 1 {stt[AMEND_ID]} (기록용 상태 읽기)")

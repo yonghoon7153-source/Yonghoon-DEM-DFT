@@ -33,11 +33,19 @@ evidenceScope: multi-source-primary
   고친 블록 (채팅 12-06) 은 ⓐ 그 줄이 있고 어느 worktree 에도 sparse 파일이 없을 때만 되돌리고 ⓑ 반쯤 만든 worktree 를 지운 뒤
   ⓒ sparse 없이 `git -C $W checkout -q HEAD -- tools db` 로 두 폴더만 꺼낸다 (②–⑤ 는 아래 블록 그대로). 아래 (a) 블록의 ① 세 줄은 이 꼴로 읽는다.
 
+- ⚠ 12-06 둘째 실행 (고친 블록) 은 ①–③ 을 넘고 ④ selftest 에서 멈췄다: `카드 개정은 1 하나 — … 개정 2 가 생기면 이 도구를 그것과 먼저 대조한다`.
+  도구가 '카드 개정은 1 하나' 를 문턱으로 박아 뒀는데 개정 2 (12-02 · ibb) 가 붙을 때 대조를 안 했다 (그 뒤 selftest 를 카드가 있는 곳에서 안 돌렸다).
+  12-06 대조: 개정 2 · 3 은 기계만 바꾼다 (카드 '바뀌지_않는_것' = 보고량 · 게이트 G0–G6 · 판정 규칙 · 분석 env) → 도구가 옮길 것 없음.
+  고침 = 문턱은 두고 대조한 개정만 더함 (`MACHINE_AMENDS` · 카드 키 · 결정 원장 `amends` 둘 다 · 음성 2 · 개정 2 · 3 active 확인) —
+  도구 지문 `69fa3485…` → **`49321ebc…`** · selftest **333 → 336** (Python 3.12.3 · site-analysis 1.11.0 · numpy 2.5.5 · 이 세션) ·
+  변이 3 빨강 (키 읽기 무력화 · 원장 읽기 무력화 · 개정 3 을 대조 목록에서 뺌). 판독 0 건 · 결과 전이라 버릴 판독이 없다.
+  다시 실행 블록 (a') 는 채팅 12-06 (아까 만든 `~/wt_tetra_occ` 를 HEAD 0c4b4bb5 일 때만 지우고 새로 꺼낸다 · ③ env 는 이미 있음).
+
 ## 1. 도구 판 (결과 전 커밋 `c03ef69e1`)
 
 | 파일 | sha256 | 무엇 |
 |---|---|---|
-| `tools/ionic/tetra_site_occupancy.py` | `69fa3485057c86dfee382e19310e541134bc3617fbdb12a0e7343d49bd4dfe22` | 카드 + 개정 1 (frame · occupancy · settings · g6 · readout) |
+| `tools/ionic/tetra_site_occupancy.py` | `49321ebc2a139a3e2d6a5addc9b62fd0b36e9882489d1b69f5327eb660f2edd6` | 카드 + 개정 1 (frame · occupancy · settings · g6 · readout) |
 | `tools/modelc_v3/run_highT_reseed.sh` | `2e11e3c717a377907310d79b96c9e4e1b224e54ded8104d2b9f5641b75a00259` | comp1 가드 (600 K = 200 ps · 800 / 1000 K = 100 ps · 한 호출에 안 섞음) · 호출마다 `T<K>/run_meta.json` 사본 |
 | `tools/ionic/aimd_jump_stats.py` | `46eff8d348cb564188bfa1563e2a5e8c81b9afcfe35c6e17e97c69bc4381b360` | 궤적 리더 (`read_traj`) |
 | `tools/ionic/msd_diffusive_check.py` | `a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce` | G6 (`framework_split`) |
@@ -74,7 +82,7 @@ CONDA=/home/kgy/apps/miniforge3/bin/conda; SA=/home/kgy/apps/miniforge3/envs/sa3
  && git -C $W sparse-checkout init --cone && git -C $W sparse-checkout set tools db && git -C $W read-tree -mu HEAD \
  && git -C $W log --oneline -1 \
  && echo "== ② 도구 지문 (도구 · 러너 · 리더 · G6 도구 셋 · 드라이버 · V0 둘)" \
- && ( cd $W && printf '%s\n' "69fa3485057c86dfee382e19310e541134bc3617fbdb12a0e7343d49bd4dfe22  tools/ionic/tetra_site_occupancy.py" \
+ && ( cd $W && printf '%s\n' "49321ebc2a139a3e2d6a5addc9b62fd0b36e9882489d1b69f5327eb660f2edd6  tools/ionic/tetra_site_occupancy.py" \
       "2e11e3c717a377907310d79b96c9e4e1b224e54ded8104d2b9f5641b75a00259  tools/modelc_v3/run_highT_reseed.sh" \
       "46eff8d348cb564188bfa1563e2a5e8c81b9afcfe35c6e17e97c69bc4381b360  tools/ionic/aimd_jump_stats.py" \
       "a6bbbc4dbc3dcc26bb71048b52cf5d0d41cb0e98621d37bdd4b3e4ce1d4768ce  tools/ionic/msd_diffusive_check.py" \
@@ -88,7 +96,7 @@ CONDA=/home/kgy/apps/miniforge3/bin/conda; SA=/home/kgy/apps/miniforge3/envs/sa3
       && $SA -m pip install -q "site-analysis==1.11.0" "numpy==2.5.5" "scipy==1.18.1" "pymatgen-core==2026.10.31"; }; } \
  && $SA -c "import sys, importlib.metadata as m; print('  python', sys.version.split()[0], *[f'· {k} {m.version(k)}' for k in ('site-analysis', 'numpy', 'scipy', 'pymatgen-core')])" \
  && echo "== ④ selftest (분석 env · CPU · ≈ 2 분 · 합성 자료만)" && ST=$($SA $W/tools/ionic/tetra_site_occupancy.py --selftest | tail -1) \
- && echo "  $ST" && [ "$ST" = "selftest PASS (333)" ] \
+ && echo "  $ST" && [ "$ST" = "selftest PASS (336)" ] \
  && echo "== ⑤ uma env (g6 · 블록 1 러너가 쓸 파이썬)" \
  && $UMA -c "import sys, ase, numpy, importlib.util as u; sys.path.insert(0, '$W/tools/ionic'); import tetra_site_occupancy as T, msd_diffusive_check as M; print('  uma python', sys.version.split()[0], '· ase', ase.__version__, '· numpy', numpy.__version__, '· fairchem', bool(u.find_spec('fairchem')), '· g6 경로', T.SCHEMA_G6, callable(M.framework_split))" \
  && [ "$(PATH=/home/kgy/apps/miniforge3/envs/uma/bin:$PATH command -v python3)" = /home/kgy/apps/miniforge3/envs/uma/bin/python3 ] \
@@ -125,7 +133,7 @@ L=$(for s in 2 3 4; do for T in 600 800 1000; do for f in traj.xyz aimd_results.
 
 - ② FAILED → 이 커밋이 아직 origin 에 없다 (push 뒤 `git -C ~/lldvar worktree remove --force ~/wt_tetra_occ` 하고 다시).
 - ③ 이 pip 에서 멈추면 그 판이 kgy 에서 안 깔린다 → 출력을 붙여 준다 (판을 조용히 바꾸지 않는다 · 카드 G0 고정은 Python 3.12 · site-analysis 1.11.0).
-- ④ 기대 `selftest PASS (333)` — 다르면 그 줄 (`selftest FAIL: …`) 을 붙여 준다.
+- ④ 기대 `selftest PASS (336)` — 다르면 그 줄 (`selftest FAIL: …`) 을 붙여 준다.
 - ⑥ 에 `run_meta.json` 이 나오면 옛 런 조건 (개정 1 Q5 '러너가 쓰는 자리 `s*/run_meta.json` 없음') 이 깨진 것이다 → 멈추고 알린다.
 - ⑩ 기대: 9 줄 모두 `일치 … 출처 provenance_verified (pre-run_meta) · T 600.0 / 800.0 / 1000.0 · 시드 2 / 3 / 4 ·
   프레임 2000 / 1000 / 1000` + `설정 대조 9/9 일치 — modelc · 러너 … @ 5fcea55e6fea (읽음) · 값은 안 냈다`.
