@@ -1,0 +1,373 @@
+{
+ "slug": "sagagi2026_na_ssb_defect_interface_engineering_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Multiscale framework linking atomic structure and defects, microstructure, interfaces, and cell performance in solid-state sodium batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.9,
+    383.8,
+    445.4,
+    614.4
+   ],
+   "w": 1232,
+   "h": 961,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.353,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Schematic representations of crystal frameworks and Na⁺ transport pathways in major solid-electrolyte families.",
+   "rotated_deg": 0,
+   "bbox": [
+    126.6,
+    415.5,
+    468.6,
+    715.9
+   ],
+   "w": 1426,
+   "h": 1252,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.635,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Schematic Na⁺ migration mechanisms through vacancies, interstitial sites, interstitialcy pathways, and grain boundaries.",
+   "rotated_deg": 0,
+   "bbox": [
+    140.9,
+    399.8,
+    453.6,
+    719.3
+   ],
+   "w": 1304,
+   "h": 1332,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.738,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 11,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Coupled effects of defects, grain boundaries, porosity, and microstructure on transport and failure.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.2,
+    69.3,
+    514.1,
+    309.0
+   ],
+   "w": 1792,
+   "h": 1000,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.534,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 13,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Electrode–solid electrolyte interfaces, interphases, Na⁺ transport, and contact evolution.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    69.3,
+    514.4,
+    273.3
+   ],
+   "w": 1795,
+   "h": 851,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.545,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 13,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Coupled chemical, electrochemical, mechanical and electronic pathways leading to cell failure. 8. Interface and Defect Engineering Strategies 8.1 Bulk doping and defect engineering Bulk doping alters vacancy and compensating-defect populations. In NASICON-type electrolytes, framework substitution changes lattice dimensions, sodium occupancy and pathway connectivity [14], [16]; in sulfides and other conductors, compositional disorder modifies local coordination and migration energetics. [73], [74], [75], [76], [77], [78], [79], [80] The main strategies and their trade-offs are summarized in Table 5 and Fig. 7. [92], [93] Doping effects are often non-monotonic: dopants may create useful vacancies at low levels but trap them, increase disorder or form secondary phases at higher levels. Conductivity maxima reflect carrier concentration, mobility and defect interaction and should be",
+   "rotated_deg": 0,
+   "bbox": [
+    144.6,
+    293.2,
+    450.8,
+    509.9
+   ],
+   "w": 1277,
+   "h": 904,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.508,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 15,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Interface- and defect-engineering strategies and the physical variables they target. 9. Computation and Advanced Characterization 9.1 Density functional theory for defects and interfaces Density functional theory (DFT) can compare the energies of sodium vacancies, interstitials, substitutions and antisite defects under varying chemical potentials to identify likely defect IJMRS www.ijmrs.com 339",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    291.4,
+    532.1,
+    660.2
+   ],
+   "w": 1943,
+   "h": 1537,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.725
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 17,
+   "file": "fig_8.png",
+   "caption": "Figure 8. Multiscale computation and characterization workflow from atomistic prediction to electrochemical validation.",
+   "rotated_deg": 0,
+   "bbox": [
+    68.2,
+    69.3,
+    529.9,
+    311.2
+   ],
+   "w": 1925,
+   "h": 1009,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.566
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 19,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Proposed standardized descriptor framework for fair comparison across solid-state sodium-battery studies. 10.5 How the framework should be used in future literature reviews Literature reviews should preserve the conditions behind each quantitative result, such as temperature and density for conductivity, pressure and conditioning for interfaces, and loading and current density for cycling, and normalize only when this does not hide important differences.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    69.3,
+    532.4,
+    339.8
+   ],
+   "w": 1944,
+   "h": 1128,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.801
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 22,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Future research roadmap from fundamental understanding to realistic full-cell validation and scalable manufacturing. 12. Conclusions Solid-state sodium batteries offer safer, resource-abundant energy storage, but performance is governed by the coupled behavior of crystal structure, point defects, grain boundaries, solid– solid interfaces, mechanical stress and cell architecture rather than bulk Na⁺ conductivity alone. Defect engineering can increase mobile-carrier concentration or lower migration barriers, but excessive disorder, defect association, secondary phases and electronic leakage may offset these gains, while pores, cracks and grain boundaries interrupt transport and concentrate current. At interfaces, chemical reactions, space-charge effects, imperfect contact, interphase growth and mechanical mismatch interact to increase resistance or trigger sodium penetration. A ",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    69.3,
+    532.3,
+    336.3
+   ],
+   "w": 1944,
+   "h": 1114,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.817
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Key descriptors used in solid-state sodium batteries Descriptor What it measures Primary method Main limitation Ionic conductivity, σ Macroscopic Na⁺ transport Impedance spectroscopy / DC Temperature, density and microstructure dependent",
+   "rotated_deg": 0,
+   "bbox": [
+    67.8,
+    654.2,
+    527.6,
+    770.0
+   ],
+   "w": 1917,
+   "h": 484,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.91
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 7,
+   "file": "tab_2.png",
+   "caption": "Table 2. Solid-electrolyte family comparison framework",
+   "rotated_deg": 0,
+   "bbox": [
+    71.3,
+    67.5,
+    524.0,
+    417.0
+   ],
+   "w": 1887,
+   "h": 1457,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 9,
+   "file": "tab_3.png",
+   "caption": "Table 3. Defect and microstructure analysis framework",
+   "rotated_deg": 0,
+   "bbox": [
+    66.5,
+    67.5,
+    528.8,
+    418.0
+   ],
+   "w": 1927,
+   "h": 1461,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 11,
+   "file": "tab_4.png",
+   "caption": "Table 4. Interface failure and diagnostic framework",
+   "rotated_deg": 0,
+   "bbox": [
+    66.6,
+    348.4,
+    528.7,
+    681.6
+   ],
+   "w": 1927,
+   "h": 1389,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.93
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 14,
+   "file": "tab_5.png",
+   "caption": "Table 5. Engineering strategies and principal trade-offs",
+   "rotated_deg": 0,
+   "bbox": [
+    75.1,
+    639.7,
+    520.3,
+    752.2
+   ],
+   "w": 1856,
+   "h": 470,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 17,
+   "file": "tab_6.png",
+   "caption": "Table 6. Computation and characterization toolkit",
+   "rotated_deg": 0,
+   "bbox": [
+    72.1,
+    351.4,
+    523.2,
+    749.6
+   ],
+   "w": 1881,
+   "h": 1661,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 19,
+   "file": "tab_7.png",
+   "caption": "Table 7. Minimum reporting checklist for quantitative comparison of solid-state sodium-battery studies.",
+   "rotated_deg": 0,
+   "bbox": [
+    63.1,
+    475.3,
+    532.3,
+    730.3
+   ],
+   "w": 1956,
+   "h": 1063,
+   "dpi": 300,
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "blank": 0.917
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 6,
+   "caption_below": false
+  }
+ ]
+}

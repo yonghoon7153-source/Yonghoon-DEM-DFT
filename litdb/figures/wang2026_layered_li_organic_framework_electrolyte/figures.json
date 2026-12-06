@@ -1,0 +1,1143 @@
+{
+ "slug": "wang2026_layered_li_organic_framework_electrolyte",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+  "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Design concept and structural characterization of ADN-­LiDFOB. (A) Practical challenges facing solid-­state batteries, including insufficient electrode-­electrolyte contact, high-­pressure requirements, electrochemical instability, and limited scalability. Circular insets in each category illustrate the potential of Li-­MOF systems as an alternative electrolyte platform. (B) Conceptual and experimental representation of the chemical design space for lithium-­based solid frameworks through concentration-­driven crystalliza- tion. (C) Crystalline layered structure of ADN-­LiDFOB, comprising alternating LiDFOB and ADN layers stacked along the b axis. (D) Octahedral coordination environment of lithium within the LiDFOB layer. (E) Synchrotron XRD pattern of crystalline ADN-­LiDFOB with the refined lattice parameters (λ = 0.496 Å).",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    34.4,
+    359.5,
+    472.3
+   ],
+   "w": 1369,
+   "h": 1825,
+   "dpi": 300,
+   "src": "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.665,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Thermally induced rotational disorder of DFOB anions activating lithium-­ion transport in ADN-­ LiDFOB. (A) Local structural motif of ADN–LiDFOB (single LiDFOB layer), highlighting the triangular facet defined by two O atoms and one F atom each from two DFOB anions, along the minimum-­energy pathway for lithium-­ion migration. (B) Representative rotational mode of a DFOB unit in partially disordered configurations of the LiDFOB layer. (C) Lithium probability density isosurface from AIMD simulations of the disordered model at 800 K (P = Pmax/1024), showing percolating lithium-­ion diffusion pathways. (D) Lithium probability density isosurface from AIMD simulations of d-­ADN-­LiDFOB at 500 K, revealing a well-­percolated two-­dimensional lithium-­ion transport network. (E) NEB energy profile for lithium-­ion migration along the pathway in (D), yielding an activation barrier of 0.28",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    34.4,
+    383.0,
+    461.2
+   ],
+   "w": 1467,
+   "h": 1779,
+   "dpi": 300,
+   "src": "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.778,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Melt-­infiltration and electrochemical properties of d-­ADN-­LiDFOB. (A) Schematic illustration of a battery using d-­ADN-­LiDFOB before and after melt-­infiltration treatment. (B) Digital photographs of the d-­ADN-­LiDFOB membrane. (C and D) Cross-­sectional SEM images of LiCoO2 cathodes (C) before and (D) after melt-­infiltration treatment with d-­ADN-­LiDFOB. (E) Electrochemical impedance spectroscopy spectra and distribution of relaxation times profiles of Li||LiCoO2 cells with d-­ADN-­LiDFOB before and after melt-­infiltration treatment. (F) LSV curves comparing d-­ADN-­LiDFOB, the saturated liquid electrolyte, and the 1 M liquid electrolyte. The ionic conductivities of 1 M LiDFOB in ADN and the saturated liquid electrolyte are shown in fig. S28. (G) Cyclic voltammetry measurements of d-­ADN-­LiDFOB. (H) Lithium plating and stripping in Li||Li cells comparing d-­ADN-­LiDFOB ",
+   "rotated_deg": 0,
+   "bbox": [
+    76.0,
+    260.9,
+    518.0,
+    651.5
+   ],
+   "w": 1843,
+   "h": 1629,
+   "dpi": 300,
+   "src": "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.594,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Electrochemical performance of Li||LiCoO2 cells. (A) Charge and discharge profiles at 0.2C with d-­ADN-­LiDFOB at different upper cutoff voltages. (B) Long-­term cycling performance at 2C from 3.0 to 4.6 V for Li||LiCoO2 cells with d-­ADN-­LiDFOB and the saturated liquid electrolyte. (C) Charge and discharge profiles at 2C with d-­ADN-­ LiDFOB from 3.0 to 4.6 V. (D) Cycling performance and CE at 2C from 3.0 to 4.9 V with d-­ADN-­LiDFOB and the saturated liquid electrolyte. (E) Charge and discharge profiles at 2C with d-­ADN-­LiDFOB from 3.0 to 4.9 V. (F) Rate capability from 0.5 to 10C from 3.0 to 4.9 V. (G) Corresponding charge and discharge profiles at rates ranging from 0.5 to 10C from 3.0 to 4.9 V. (H) Cycling performance of the pouch cell with d-­ADN-­LiDFOB at 0.5C from 3.0 to 4.9 V. (I) Cycling performance of LiCoO2-­based batteries with representative inorganic SSEs. Benc",
+   "rotated_deg": 0,
+   "bbox": [
+    86.0,
+    224.3,
+    508.0,
+    630.3
+   ],
+   "w": 1759,
+   "h": 1693,
+   "dpi": 300,
+   "src": "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.775
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 17,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1. Schematic showing the synthesis, thermal disordering and fabrication process of the d-ADN-LiDFOB. ADN-LiDFOB crystals were initially obtained upon cooling a LiDFOB in ADN solution, subsequently filtered, washed, and vacuum-dried. The crystal powder was ground and thermally treated to obtain d-ADN-LiDFOB. A 5 predried glass fiber or cellulose membrane was immersed in the melt for impregnation. Excess melt was scraped off, and the membrane was shaped before complete solidification and cooled to room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    282.6
+   ],
+   "w": 2551,
+   "h": 1070,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 18,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2. Synchrotron-based powder X-ray diffraction patterns of pristine ADN-LiDFOB and its precursors (λ = 0.496 Å). The distinct diffraction features and Bragg positions indicate the formation of a new crystalline phase, 5 clearly different from the lithium difluoro(oxalato)borate and adiponitrile precursors.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    377.3
+   ],
+   "w": 2551,
+   "h": 1465,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.977,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 19,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3. Optical microscopy image showing the scale of representative ADN-LiDFOB single crystals for SC-XRD analysis. The crystals were placed under a polarized light microscope (LWT690LPT). 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    320.8
+   ],
+   "w": 2551,
+   "h": 1229,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.468
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 20,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4. Comparative lattice structures and differential charge density maps of ADN-LiDFOB, Li(FSA)(SN)2 (24), (ADN)2LiPF6 (15) and Li(GLN)2BF4 (14). (A) The ADN-LiDFOB system demonstrates direct bonding 5 between lithium ions and anions. (B-D) In contrast, the coordination environments of reference crystalline solvate electrolytes feature lithium ions that are exclusively coordinated by neutral organic molecules. The unique connectivity in ADN-LiDFOB, characterized by direct interactions between lithium ions and the anionic framework, closely resembles the structural features of inorganic solid-state electrolytes. This configuration forms a robust network that fundamentally differs from the solvent-sheathed lithium-ion environments typical 10 of conventional solvates.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    440.0
+   ],
+   "w": 2551,
+   "h": 1726,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 21,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5. Raman spectra of the saturated liquid electrolyte, ADN, LiDFOB, ADN-LiDFOB, and d-ADN-LiDFOB (from top to bottom). In the saturated liquid electrolyte, the spectrum is dominated by the peak of free ADN at 2249 cm−1 (C≡N triple-bond stretching vibrations), with only a minor contribution from ADN coordinated to 5 lithium ions at 2270–2275 cm−1 (87, 88). In contrast, both ADN-LiDFOB and d-ADN-LiDFOB exhibit a single, sharp peak exclusively at 2274 cm−1. This confirms the absence of residual free ADN and indicates the uniform coordination of adiponitrile molecules with lithium ions. Furthermore, coordination is also evidenced for the DFOB anion: its characteristic C=O asymmetric stretching vibration blue-shifts from 1766 to 1770 cm−1, while the symmetric stretching vibration red-shifts from 1804 to 1797 cm−1 (89). These shifts collectively demonstrate 10 that the DFOB anion actively",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    278.2
+   ],
+   "w": 2551,
+   "h": 1052,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.976,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 22,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6. Reduced pair distribution function (G(r)) of ADN-LiDFOB measured at room temperature and compared with the simulated profile. The first peak at ~1.25 Å corresponds to the C≡N bond (1.2 Å), while the peak at ~1.5 Å is attributed to nearest-neighbor intramolecular bonds including B-O (1.51 Å) and C-C (1.53 Å). The 5 peak at ~2.3 Å is assigned to O···O correlations (2.28 Å) associated with second-neighbor interactions. These peaks and patterns are consistent with the simulated PDF obtained from the CIF generated from XRD data. The simulations were obtained using ADDIE (Compute and Data Environment for Science at Oak Ridge National Laboratory). 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    282.5
+   ],
+   "w": 2551,
+   "h": 1070,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.983,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 23,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7. Nyquist plot and corresponding fit for ADN-LiDFOB at 25 °C. EIS was performed using a triaxial press cell with a SUS|ADN-LiDFOB|SUS configuration, yielding an ionic conductivity of 2.38 × 10−7 S cm−1. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    302.0
+   ],
+   "w": 2551,
+   "h": 1151,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.978
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 24,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8. Intrinsic limitation of bulk lithium-ion transport in ADN-LiDFOB revealed by first-principles calculations. (A) AIMD simulation analysis at 500 K visualized as a three-dimensional isosurface (yellow) of the lithium probability density, rendered at P = Pmax/1024, where Pmax is the maximum probability density, indicating that 5 lithium ions remain strongly localized near their crystallographic sites, exhibiting no appreciable long-range hopping. The right panel shows the LiDFOB layer only for clarity. (B) Top view of the LiDFOB layer along the b-axis, highlighting two representative lithium-ion hopping pathways in the bulk lattice (orange and red). NEB calculations were performed for both pathways. (C) NEB migration energy profiles along the reaction coordinate for the two pathways shown in (B), exhibiting consistently large activation barriers (~3 eV) and confirming 10 intrinsica",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    396.8
+   ],
+   "w": 2551,
+   "h": 1546,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 25,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. Structural evolution along the minimum-energy pathway for lithium-ion migration and the O-O-F gate. (A) Representative snapshots extracted from the minimum-energy pathway are shown for the initial state (IS, image 0), a pre-transition state (pre-TS, image 3), the transition state (TS, image 4), a post- 5 transition state (post-TS, image 5), a late intermediate (image 8), and the final state (FS, image 11). The migrating lithium ion is highlighted, and the bottleneck is indicated by the shaded triangular facet formed by two oxygen atoms and one fluorine atom (O-O-F gate). (B) Migration barrier profile obtained from the NEB calculation. The shaded region highlights images 3–5, spanning the pre-TS, TS, and post-TS configurations. The right panels show magnified top and side views of the local bottleneck within this 10 region, illustrating that lithium-ion migration proceeds through",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    537.1
+   ],
+   "w": 2551,
+   "h": 2130,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.925
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 26,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10. Disordering of LiDFOB and the associated relative formation energies. (A) Schematic illustration of a representative LiDFOB disordering. (B) Representative top views of the LiDFOB layer in ADN-LiDFOB along the b axis, showing the ordered reference structure, a collectively tilted configuration, and a series of 5 partially rotated configurations generated by rotating a subset of LiDFOB units. The rotated fraction is defined as frot = Nreoriented/4 per LiDFOB layer. (C) Relative formation energies from first-principles calculations, referenced to the fully ordered configuration (0 eV per formula unit). Each marker corresponds to one configuration shown in (B). Partially rotated structures are low in energy, with typical energy penalties of ~5 meV per atom. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    525.4
+   ],
+   "w": 2551,
+   "h": 2081,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 27,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. NEB energy profiles and structural views illustrating the evolution of the local O-O-F gate during lithium migration. The pristine structure exhibits a highly constricted O-O-F bottleneck that defines the migration pathway, resulting in a large activation barrier. Structural views highlight the local gate geometry 5 along the hopping path. Quantitatively, the O-O-F facet area increases from 3.72 Å2 in the pristine structure to 4.398 Å2 in Mode I, accompanied by elongation of the Li-F distance from 1.303 Å to 1.49 Å, indicating weakening of the Li-F interaction and an expanded migration bottleneck.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    254.7
+   ],
+   "w": 2551,
+   "h": 954,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.91
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 28,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12. Lithium-ion diffusion coupled with DFOB− anion motion. Sequential trajectory snapshots at uniform intervals (Δt ≈ 0.2 ps) show lithium-ion migration concomitantly occurs with DFOB− anion reorientation, indicating that anion dynamics actively contribute to transport. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    516.3
+   ],
+   "w": 2551,
+   "h": 2044,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 30,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14. Synchrotron in situ heating XRD patterns (λ = 0.496 Å) of pristine ADN-LiDFOB collected from 30 °C to 85 °C at 5 °C intervals using a minimized heating rate of 2 K min−1. At each temperature, the sample was held for 1 min ensuring temperature equilibration before a 30 sec exposure. At 85 °C, acquisitions began 1 and 2.5 5 min after reaching the target temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    483.4
+   ],
+   "w": 2551,
+   "h": 1907,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.957
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 31,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15. Indexed reflections of ADN-LiDFOB and their temperature-dependent intensity evolution obtained from in situ heating X-ray diffraction. (A) X-ray diffraction pattern of ADN-LiDFOB at room temperature with indexed reflections, namely (020), (120), (12-1), (13-1) and (101). Black tick marks indicate the calculated Bragg 5 peak positions. (B) Time-resolved heat maps of selected reflections, together with the temperature profile indicating the data acquisition sequence during in situ heating. Among the major reflections, the (020) peak remains largely unchanged, whereas the (120), (13-1), and (101) reflections show progressive intensity decreases, and the (12-1) reflection shows an increase upon heating. These reflection-dependent intensity changes become evident systematically near 60 °C and 80 °C. The color bar indicates diffraction intensity from low to high. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    477.8
+   ],
+   "w": 2551,
+   "h": 1883,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.797
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 32,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16. Crystallographic plane views of ADN-LiDFOB structure showing the (A) (120), (B) (12-1), (C) (13-1) and (D) (101) planes. The planes are highlighted according to their d-spacing, providing a qualitative visualization 5 of which motif ordering each reflection is sensitive to.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    503.0
+   ],
+   "w": 2551,
+   "h": 1988,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.865
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 33,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17. Structural subunits of ADN-LiDFOB and calculated contributions to selected XRD reflections. (A) Structural subunits of crystalline ADN-LiDFOB, separated into the ADN layer and the LiDFOB layer. (B) Structure factor (F) and calculated contributions of the ADN layer, the LiDFOB layer, and their interference term 5 to the XRD peak intensity of selected reflections: (120), (12-1), (13-1), and (101). Overall, the highlighted box illustrates the tendency of the XRD intensity changes induced by LiDFOB disordering through its effect on the structure-factor contributions. To predict changes in diffraction intensity, we used its proportionality to the squared magnitude of the structure factor, which comprises self-terms and a cross term (75). Because ADN- LiDFOB can be divided into two structural subunits (the ADN and LiDFOB layers) sharing the same multiplicity, 10 the total structure f",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    453.3
+   ],
+   "w": 2551,
+   "h": 1781,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 34,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18. Structural illustrations and corresponding experimental and simulated XRD patterns of ADN-LiDFOB with increasing degrees of disorder. (A-C) Structural models of ADN-LiDFOB showing a progression from an ordered structure to partially and highly disordered configurations. In these models, disorder of DFOB was 5 introduced by rotating the anions about the Li-B axis. Thus, all DFOB anions remain in the ordered orientation in the ordered model, only a subset is rotated in the partially disordered model, and most are rotated in the highly disordered model. The shaded regions highlight the LiDFOB layers where disorder is introduced; the arrow denotes increasing disorder from left to right. The degree of disorder is quantified by the number of rotated LiDFOB anions within the LiDFOB layer of each model (nrot/N = 0/4, 2/4, and 3/4 for ordered, partially 10 disordered, and highly disorde",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    409.3
+   ],
+   "w": 2551,
+   "h": 1598,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.829
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 35,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19. Temperature-dependent ex situ XRD patterns of d-ADN-LiDFOB before and after isothermal holding at 40, 60, and 80 °C for 48 h. All patterns were collected at room temperature. The highlighted reflections indicate that the disordered structure of d-ADN-LiDFOB remains preserved under all conditions. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    327.5
+   ],
+   "w": 2551,
+   "h": 1257,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.962
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 36,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20. Time-dependent ex situ XRD patterns of d-ADN-LiDFOB before and after isothermal holding at 80 °C for 10 min, 2 h, 12 h, and 48 h. All patterns were collected at room temperature. The highlighted reflections indicate that the disordered structure of d-ADN-LiDFOB remains preserved over all holding times. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    327.5
+   ],
+   "w": 2551,
+   "h": 1257,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.96
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 37,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21. Comparison of Raman spectra for ADN-LiDFOB and d-ADN-LiDFOB. (A) Following the activation of ADN-LiDFOB, the characteristic B-F vibrational modes associated with lithium-coordinated B-F, specifically the F-B-F torsion at 358 cm−1, the F-B-F out-of-phase bend at 382 cm−1, the B-F scissoring at 632 cm−1, and the 5 B-F stretching vibration at 861 cm−1, display the most significant attenuation in relative intensity across the Raman spectrum (88, 89, 91). In an ideal periodic lattice, equivalent oscillators scatter radiation in phase, leading to coherent superposition and intense Raman signals (92, 93). Although the peak positions remained largely unchanged, the reduced intensities of the B-F vibrations indicate that rotational disordering perturbs the periodic LiDFOB arrangement by disrupting long-range order, thereby reducing coherent scattering from these 10 vibrational modes. (B",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    287.2
+   ],
+   "w": 2551,
+   "h": 1089,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 39,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23. LiDFOB rotational-disorder-induced weakening of the Li-F contact and the resulting change in the lithium coordination environment. (A) Ordered model where F is coordinated to lithium (dLi-F = 2.05 Å; CNeff = 5). (B) Disordered model showing an elongated Li-F contact (dLi-F = 2.52 Å), where F is weakly bound and 5 lies at the boundary of the Li coordination shell, giving a reduced effective coordination (CNeff = 4). (C) Rotationally disordered model with a further elongated Li-F distance (dLi-F = 3.63 Å), where F is outside the Li coordination shell (CNeff = 4). Insets show the local lithium coordination environment. Here, CNeff denotes an effective coordination number evaluated from Li-X distances (X = O, N, F). 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    544.9
+   ],
+   "w": 2551,
+   "h": 2163,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.94
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 40,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24. Nyquist plots and corresponding fits for d-ADN-LiDFOB at 25 °C in stacked-cell (powder type) and coin- cell (membrane type) configurations. (A) Pellet in a stacked cell (800 μm; 0.7854 cm2; applied pressure: 1.249 MPa). (B) Membrane in a coin cell (513 μm; 2.0106 cm2; applied pressure: 0.8 MPa). 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    299.8
+   ],
+   "w": 2551,
+   "h": 1142,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 41,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25. Arrhenius plot of d-ADN-LiDFOB. The ionic conductivity is plotted as a function of inverse absolute temperature, yielding an activation energy of 0.339 eV from a linear fit, 𝑙𝑛𝜎= −𝐸𝑎 1 𝑇+ 𝑙𝑛𝜎0. 𝑘𝐵 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    313.5
+   ],
+   "w": 2551,
+   "h": 1199,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.983
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 42,
+   "file": "fig_S26.png",
+   "caption": "Fig. S26. Differential scanning calorimetry (DSC), Thermogravimetric (TG) and Differential thermal analysis (DTA) analysis of d-ADN-LiDFOB. DSC analysis of d-ADN-LiDFOB shows distinct melt-crystallization peak and the absence of 2 °C peak associated with ADN (15) confirms the complete removal of residual ADN. The 5 TG curve indicates that d-ADN-LiDFOB exhibits negligible thermal weight loss before 160 °C. The DTA curve shows a distinct endothermic peak at approximately 85 °C, which is ascribed to melting point of d-ADN- LiDFOB. Another distinct endothermic peak occurs around 290 °C, mainly due to the evaporation of ADN decomposed from d-ADN-LiDFOB. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    261.8
+   ],
+   "w": 2551,
+   "h": 983,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.945
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 43,
+   "file": "fig_S27.png",
+   "caption": "Fig. S27. Powder X-ray diffraction patterns of d-ADN-LiDFOB before and after repeated melt/recrystallization cycles. The crystal structure of d-ADN-LiDFOB demonstrates exceptional stability, remaining intact not only during the initial disordering process but also through subsequent repeated cycles of melting and recrystallization. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    261.8
+   ],
+   "w": 2551,
+   "h": 983,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.966
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 44,
+   "file": "fig_S28.png",
+   "caption": "Fig. S28. Nyquist plots of liquid electrolytes obtained by EIS. (A) 1 M LiDFOB in ADN at 25 °C. (B) Saturated liquid electrolyte at 25 °C. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    303.3
+   ],
+   "w": 2551,
+   "h": 1156,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.965
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 45,
+   "file": "fig_S29.png",
+   "caption": "Fig. S29. Potentiostatic floating test of a Li||SUS cell with (A) d-ADN-LiDFOB and (B) the saturated liquid electrolyte. To further assess the electrochemical stability at high voltages, we subjected the electrolytes to 4.9 5 V, 5.0 V and 5.1 V (vs. Li/Li⁺) for 48 hours each to measure the leakage current. For d-ADN-LiDFOB, the current at all applied voltages gradually decreased and stabilized, with steady-state current densities all below 0.5 μA cm−2. In contrast, the saturated liquid electrolyte showed substantially higher leakage currents under the same testing protocol. This behavior demonstrates that d-ADN-LiDFOB possesses outstanding electrochemical oxidation stability. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    242.0
+   ],
+   "w": 2551,
+   "h": 901,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.962
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 46,
+   "file": "fig_S30.png",
+   "caption": "Fig. S30. Electrochemical floating test on Li||LiCoO2 cells with d-ADN-LiDFOB and the saturated liquid electrolyte. To evaluate the oxidation stability of d‑ADN‑LiDFOB, a Li||LiCoO2 cell was assembled and first charged to 4.3 V at 0.1C, and then subjected to sequential potentiostatic holds from 4.4 to 5.0 V. The results show that 5 d‑ADN‑LiDFOB maintains negligible leakage currents (< 5 μA cm−2) up to 4.9 V, while the saturated liquid electrolyte showed increasing current densities approximately 50–70 μA cm−2 at 4.9 and 5.0 V, respectively. This indicates excellent oxidation stability of d-ADN-LiDFOB even in the presence of high‑valence transition metal ions such as Co4+. Moreover, no obvious side reaction current with the Al current collector was observed. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    270.8
+   ],
+   "w": 2551,
+   "h": 1021,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.961
+  },
+  {
+   "key": "fS31",
+   "kind": "figure",
+   "label": "S31",
+   "page": 47,
+   "file": "fig_S31.png",
+   "caption": "Fig. S31. Cyclic voltammetry profiles of the saturated liquid electrolyte. The overlapped cycles and erratic current at low potentials indicate that the saturated electrolyte undergoes significant side reactions with the lithium metal. These side reactions likely originate from the polymerization of nitrile groups induced by lithium metal at low 5 potentials (80).",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    242.6
+   ],
+   "w": 2551,
+   "h": 903,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.97
+  },
+  {
+   "key": "fS32",
+   "kind": "figure",
+   "label": "S32",
+   "page": 48,
+   "file": "fig_S32.png",
+   "caption": "Fig. S32. Lithium stripping/plating Coulombic efficiency (CE) of Li||Cu cells using d-ADN-LiDFOB and the saturated liquid electrolyte. An average CE as high as 99.31% is achieved with d-ADN-LiDFOB, compared with 90.52% for the saturated liquid electrolyte. The superior CE is directly correlated with suppressed interfacial 5 side reactions, which is critical for enabling durable cycling in all-solid-state batteries.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    246.1
+   ],
+   "w": 2551,
+   "h": 918,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.981
+  },
+  {
+   "key": "fS33",
+   "kind": "figure",
+   "label": "S33",
+   "page": 49,
+   "file": "fig_S33.png",
+   "caption": "Fig. S33. Lithium plating/stripping performance in Li||Li symmetric cells with the saturated liquid electrolyte and d-ADN-LiDFOB after melt-infiltration treatment at 0.8 mA cm−2. The Li||Li cell with the saturated liquid electrolyte failed to effectively suppress lithium dendrite growth, with a short circuit occurring after 180 hours. 5 In contrast, the Li||Li cell assembled with d-ADN-LiDFOB underwent the melt-infiltration treatment extending the cycling time to as high as 1500 hours. This highlights its excellent performance in inhibiting lithium dendrites even at high current densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    229.2
+   ],
+   "w": 2551,
+   "h": 848,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "fS34",
+   "kind": "figure",
+   "label": "S34",
+   "page": 50,
+   "file": "fig_S34.png",
+   "caption": "Fig. S34. Lithium plating/stripping performance in Li||Li symmetric cells with the saturated liquid electrolyte and d-ADN-LiDFOB after melt-infiltration treatment at 1mA cm−2. The Li||Li cell with the saturated liquid electrolyte failed to effectively suppress lithium dendrite growth, with a short circuit occurring after 50 hours. 5 In contrast, the Li||Li cell assembled with d-ADN-LiDFOB underwent the melt-infiltration treatment extending the cycling time to as high as 1000 hours. This highlights its excellent performance in inhibiting lithium dendrites even at high current densities.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    279.6
+   ],
+   "w": 2551,
+   "h": 1058,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "fS35",
+   "kind": "figure",
+   "label": "S35",
+   "page": 51,
+   "file": "fig_S35.png",
+   "caption": "Fig. S35. X-ray photoelectron spectroscopy (XPS) analysis of cycled lithium metal surfaces. (A-C) XPS spectra of the lithium metal electrode after cycling Li||Li symmetric cell with the saturated liquid electrolyte for 50 hours (0.2 mA cm−2, 0.2 mAh cm−2). The B1s and N1s spectra show a passivation layer predominantly composed of 5 C=N−R on its lithium metal surface. This component exhibits low ionic conductivity and fails to provide effective protection for the lithium metal(96), thus being unable to prevent the reductive decomposition of DFOB− from the electrolyte on the lithium metal surface. Consequently, a large number of B-F signals, indicative of decomposition products, were detected(97). (D-F) XPS spectra of the lithium metal electrode after cycling Li||Li symmetric cell with d-ADN-LiDFOB for 50 hours (0.2 mA cm−2, 0.2 mAh cm−2). In contrast, the F1s and 10 N1s spectra indicate t",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    344.2
+   ],
+   "w": 2551,
+   "h": 1327,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.848
+  },
+  {
+   "key": "fS36",
+   "kind": "figure",
+   "label": "S36",
+   "page": 52,
+   "file": "fig_S36.png",
+   "caption": "Fig. S36. Electrochemical impedance spectroscopy (EIS) of Li||Li symmetric cells with d-ADN-LiDFOB (A) and the saturated liquid electrolyte (B) at 0.1 mA cm−2, 0.1 mAh cm−2. The charge transfer impedance (Rct) of the symmetric cell with d-ADN-LiDFOB remained close to its initial value (116 Ω), reaching 103 Ω. This suggests 5 that d-ADN-LiDFOB promotes the formation of a stable layer on the lithium metal surface. In contrast, the Rct of the symmetric cell with the saturated liquid electrolyte continuously increased from an initial 103 Ω to 277 Ω. This indicates that no effective passivation layer formed on the lithium metal surface, failing to hinder ongoing side reactions(81, 98). 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    266.4
+   ],
+   "w": 2551,
+   "h": 1003,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.931
+  },
+  {
+   "key": "fS37",
+   "kind": "figure",
+   "label": "S37",
+   "page": 53,
+   "file": "fig_S37.png",
+   "caption": "Fig. S37. Cross-sectional scanning electron microscopy (SEM) image and corresponding energy-dispersive X-ray spectroscopy (EDS) elemental maps of the cycled Li metal anode (Li||Li cell) with the saturated liquid electrolyte. (A) Cross-sectional SEM image of the lithium metal after cycling (0.2 mA cm−2, 0.2 mAh cm−2 for 5 100 hours). (B-E) Corresponding EDS elemental mapping of B, N, F, and O. The EDS elemental mappings show a rough and non-uniform passivation layer (~10 μm thickness) rich in O and F elements on the lithium metal surface. This layer failed to prevent further parasitic reactions on the lithium-metal anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    294.3
+   ],
+   "w": 2551,
+   "h": 1119,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.545
+  },
+  {
+   "key": "fS38",
+   "kind": "figure",
+   "label": "S38",
+   "page": 54,
+   "file": "fig_S38.png",
+   "caption": "Fig. S38. Cross-sectional scanning electron microscopy (SEM) image and corresponding energy-dispersive X-ray spectroscopy (EDS) elemental maps of the cycled Li metal anode (Li||Li cells) with d-ADN-LiDFOB. (A) Cross-sectional SEM image of the lithium metal after cycling (0.2 mA cm−2, 0.2 mAh cm−2 for 500 hours). (B- 5 E) Corresponding EDS elemental mappings of B, N, F, and O. The EDS elemental mappings show a passivation layer (~2 μm thickness) on top of the lithium-metal anode. A passivation layer rich in N, F and O elements and with uniform thickness formed on the top of the lithium metal. This passivation layer effectively prevented further oxidation of the lithium metal and decomposition of the electrolyte. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    295.0
+   ],
+   "w": 2551,
+   "h": 1122,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.543
+  },
+  {
+   "key": "fS39",
+   "kind": "figure",
+   "label": "S39",
+   "page": 55,
+   "file": "fig_S39.png",
+   "caption": "Fig. S39. Electrochemical performance of Li||LiCoO2 cells within 3.0–4.5 V. (A) Charge-discharge curves at 1st, 100th, 500th, 2000th, 4500th and 7000th cycle of Li||LiCoO2 battery with d-ADN-LiDFOB. (B) Cycling stability of Li||LiCoO2 cells with d-ADN-LiDFOB and the saturated liquid electrolyte. The Li||LiCoO2 cell with the 5 saturated liquid electrolyte cycled for only 570 cycles at 2C with a capacity retention of 80.6%. In contrast, the solid-state Li||LiCoO2 battery assembled with d-ADN-LiDFOB cycled for 7210 cycles at 2C, maintaining a capacity retention of 80.0% with an average Coulombic efficiency of 99.99%.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    202.8
+   ],
+   "w": 2551,
+   "h": 738,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.882
+  },
+  {
+   "key": "fS40",
+   "kind": "figure",
+   "label": "S40",
+   "page": 56,
+   "file": "fig_S40.png",
+   "caption": "Fig. S40. Electrochemical performance of Li||LiCoO2 cells within 3.0–4.7 V. (A) Charge-discharge curves at 1st, 100th, 500th, 1000th, 2500th and 4000th cycle of Li||LiCoO2 battery with d-ADN-LiDFOB. (B) Cycling stability of Li||LiCoO2 cells with d-ADN-LiDFOB and the saturated liquid electrolyte. The Li||LiCoO2 cell with the 5 saturated liquid electrolyte retained for only 320 cycles at 2C with a capacity retention of 80.1%. In contrast, the solid-state Li||LiCoO2 cell assembled with d-ADN-LiDFOB cycled for 3900 cycles at 2C, maintaining a capacity retention of 80.0% with an average Coulombic efficiency of 99.97%.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    204.3
+   ],
+   "w": 2551,
+   "h": 744,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.884
+  },
+  {
+   "key": "fS41",
+   "kind": "figure",
+   "label": "S41",
+   "page": 57,
+   "file": "fig_S41.png",
+   "caption": "Fig. S41. Electrochemical performance of Li||LiCoO2 cells within 3.0–4.8 V. (A) Charge-discharge curves at 1st, 50th, 200th, 500th, 1000th and 2000th cycle of Li||LiCoO2 battery with d-ADN-LiDFOB. (B) Cycling stability of Li||LiCoO2 cells with d-ADN-LiDFOB and the saturated liquid electrolyte. The Li||LiCoO2 cell with the saturated 5 liquid electrolyte retained for only 170 cycles at 2C with a capacity retention of 80.1%. In contrast, the solid- state Li||LiCoO2 cell assembled with d-ADN-LiDFOB cycled for 1680 cycles at 2C, maintaining a capacity retention of 80.3% with an average Coulombic efficiency of 99.95%.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    204.3
+   ],
+   "w": 2551,
+   "h": 744,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.881
+  },
+  {
+   "key": "fS42",
+   "kind": "figure",
+   "label": "S42",
+   "page": 58,
+   "file": "fig_S42.png",
+   "caption": "Fig. S42. HRTEM images of LiCoO2 particles after cycling with the saturated liquid electrolyte and d-ADN- LiDFOB. (A) LiCoO2 cycled with the saturated liquid electrolyte (50 cycles at 1C within 3.0–4.9 V). A thick and uneven CEI layer formed on the LiCoO2 surface, with the thickest regions reaching up to 8 nm. This suggests 5 parasitic reactions at the interface and high ion transport impedance. (B) LiCoO2 cycled with d-ADN-LiDFOB under identical conditions. The formation of an ultrathin (2-3 nm), uniform, and dense CEI on LiCoO2 cycled with d-ADN-LiDFOB provides crucial dual advantages: it robustly passivates the interface against deleterious reactions while maintaining low ionic transport resistance, thus directly enabling the observed high-rate cycling performance. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    276.8
+   ],
+   "w": 2551,
+   "h": 1046,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.462
+  },
+  {
+   "key": "fS43",
+   "kind": "figure",
+   "label": "S43",
+   "page": 59,
+   "file": "fig_S43.png",
+   "caption": "Fig. S43. HAADF-STEM image of LiCoO2 particles after cycling with d-ADN-LiDFOB and the corresponding strain map. (A) HAADF-STEM image. (B) Strain map obtained by geometric phase analysis (GPA). LiCoO2 particles were cycled for 50 cycles at 1 C within 3.0–4.9 V. The bulk structural integrity of LiCoO2 particles is 5 well preserved during cycling with d-ADN-LiDFOB, as HAADF-STEM image shows no discernible dislocations or severe lattice distortions, and geometric phase analysis (GPA) confirms uniformly low internal strain (99). These findings indicate that d-ADN-LiDFOB can effectively maintain the structural integrity of LiCoO2 during high-voltage cycling. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    261.3
+   ],
+   "w": 2551,
+   "h": 981,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.49
+  },
+  {
+   "key": "fS44",
+   "kind": "figure",
+   "label": "S44",
+   "page": 60,
+   "file": "fig_S44.png",
+   "caption": "Fig. S44. HAADF-STEM image of LiCoO2 particles after cycling with the saturated liquid electrolyte and the corresponding strain map. (A) HAADF-STEM image. (B) Strain map obtained by geometric phase analysis (GPA). LiCoO2 particles were cycled for 50 cycles at 1 C within 3.0–4.9 V. The bulk of the LiCoO2 particles 5 exhibited atomic distortions, dislocations, and a rock-salt phase induced by oxygen release. Furthermore, GPA reveals highly localized and unevenly distributed strain within the particles (99). These observations collectively demonstrate the inability of the saturated liquid electrolyte to prevent the progressive structural collapse of LiCoO2 under high-voltage cycling. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    262.0
+   ],
+   "w": 2551,
+   "h": 984,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.488
+  },
+  {
+   "key": "fS45",
+   "kind": "figure",
+   "label": "S45",
+   "page": 61,
+   "file": "fig_S45.png",
+   "caption": "Fig. S45. XPS analysis of LiCoO2 electrode after cycling within 3.0–4.9 V. (A-C) The cycled LiCoO2 with the saturated liquid electrolyte (50 cycles at 1 C within 3.0–4.9 V). As depicted by the F1s and B1s spectra, the cycled LiCoO2 surface is dominated by B-F and Li-B-O(38, 100, 101) species originating from the decomposition products(97). 5 (D-F) The cycled LiCoO2 electrode with d-ADN-LiDFOB (50 cycles at 1 C within 3.0–4.9 V). An inorganic LiF and Co−N≡C rich CEI layer formed on the LiCoO2 surface. As a main component of CEI, LiF can effectively mitigate the catalytic oxidation reaction that occurs on the surface of LiCoO2 under high voltage(101). This Co−N≡C coordination structure suppresses oxygen evolution at high voltages by reducing the activity of surface Co4+, thereby enhancing the high-voltage cycling stability of LiCoO2(39, 100). 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    313.8
+   ],
+   "w": 2551,
+   "h": 1200,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS46",
+   "kind": "figure",
+   "label": "S46",
+   "page": 62,
+   "file": "fig_S46.png",
+   "caption": "Fig. S46. 3D variation of the TOF-SIMS intensity related to the corresponding charged fragments of the LiCoO2 electrode after cycling with d-ADN-LiDFOB. (A-H) The TOF-SIMS 3D reconstruction reveals that the CEI components on the LiCoO2 surface are primarily composed of LiF2-, BF2-, and BO2- species. Additionally, 5 CoCN− fragments were detected, indicating the presence of Co-N coordination bonds on the cycled LiCoO2 particle surface.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    310.8
+   ],
+   "w": 2551,
+   "h": 1188,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.742
+  },
+  {
+   "key": "fS47",
+   "kind": "figure",
+   "label": "S47",
+   "page": 63,
+   "file": "fig_S47.png",
+   "caption": "Fig. S47. Normalized Co K-edge XANES spectra of an uncycled LiCoO2 cathode and 4.9 V charged LiCoO2 cathode after cycling with the saturated liquid electrolyte or d-ADN-LiDFOB. While both the saturated liquid electrolyte and d-ADN-LiDFOB facilitate the formation of a protective Co−N≡C (identified by XPS and TOF- 5 SIMS analysis) coordination—as evidenced by the characteristic Co K-edge shift (38, 102)—the motif formed with d-ADN-LiDFOB is markedly more effective. Consistent with previous reports (39, 100) , this characteristic shift of the absorption edge originates from lone-pair donation from the N2p orbitals of nitrile groups, which reduces the effective valence state of surface Co4+. This indicates that d-ADN-LiDFOB promotes more effective Co-N coordination on the LiCoO2 surface during cycling. Consequently, a more robust interface is established, 10 which effectively passivates surf",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    208.1,
+    612.1,
+    279.6
+   ],
+   "w": 2551,
+   "h": 300,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.961
+  },
+  {
+   "key": "fS48",
+   "kind": "figure",
+   "label": "S48",
+   "page": 64,
+   "file": "fig_S48.png",
+   "caption": "Fig. S48. Fourier-transformed Co K-edge EXAFS spectra (radial structure functions) obtained from uncycled LiCoO2 cathode and 4.9 V charged LiCoO2 cathode after cycling with the saturated liquid electrolyte or d-ADN-LiDFOB. While delithiation typically reduces the Co coordination number owing to increased local 5 structural disorder (84), an anomalous increase is observed when LiCoO2 is charged to 4.9 V. The anomalous increase of the ~1.4 Å peak, which corresponds to Co-O/Co-N coordination(85, 86), suggests the emergence of a locally ordered coordination motif on the LiCoO2 surface, a conclusion supported by the accompanying formation of Co−N≡C species. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    104.1,
+    612.1,
+    270.2
+   ],
+   "w": 2551,
+   "h": 693,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.967
+  },
+  {
+   "key": "fS49",
+   "kind": "figure",
+   "label": "S49",
+   "page": 65,
+   "file": "fig_S49.png",
+   "caption": "Fig. S49. Electrochemical performance of Li||LiFePO4 battery with d-ADN-LiDFOB within 2.8-4.0 V. (A) Charge- discharge curves at 1st, 20th, 50th, 200th, 500th and 800th cycle of Li||LiFePO4 battery. (B) Cycling stability of Li||LiFePO4 battery with d-ADN-LiDFOB. The Li||LiFePO4 battery assembled with d-ADN-LiDFOB cycled for 5 800 cycles at 2C with an average Coulombic efficiency of 99.97%. Notably, a capacity loss of 3.8 mAh g−1 was observed from the 5th to the 800th cycle, with capacity retention of 93.3% over 800 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    207.3
+   ],
+   "w": 2551,
+   "h": 756,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.92
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 66,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Preliminary screening of ADN-based salt–solvent systems for Li-MOF electrolytes",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    60.4,
+    545.0,
+    304.5
+   ],
+   "w": 1992,
+   "h": 1018,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.926
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 67,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Crystallographic data and refined atomic coordinates of ADN-LiDFOB Formula Li2B2F4O8N4C16H16 Symmetry, space group Monoclinic, P21/m Unit-cell parameters a = 6.209(10) Å, b = 15.710(2) Å, c = 6.269(9) Å, α = 90°, β = 113.331(3)°, γ = 90° Volume 561.503 Å3 Atom x/a y/b z/c Occ. Uiso (Å2) F1 0.4657(4) 0.250000 0.7568(4) 1.0 0.028428 F2 0.1281(4) 0.250000 0.4279(5) 1.0 0.031090 O3 0.4585(4) 0.32570(10) 0.4281(4) 1.0 0.019992 O4 0.6627(4) 0.34080(10) 0.2013(4) 1.0 0.035212 N5 0.9696(5) 0.3469(2) 0.9119(5) 1.0 0.030795 C6 0.5714(4) 0.2989(2) 0.3033(4) 1.0 0.015786 C7 1.1120(5) 0.4743(2) 0.5266(5) 1.0 0.019436 H8 1.221500 0.507800 0.486200 1.0 0.023000 H9 1.074800 0.423400 0.431000 1.0 0.023000 C10 1.0825(5) 0.3914(2) 0.8533(5) 1.0 0.023696 C11 1.2289(5) 0.4485(2) 0.7826(5) 1.0 0.024669 H12 1.376600 0.420400 0.809600 1.0 0.030000 H13 1.263000 0.499300 0.878200 1.0 0.030000 B14 0.3693",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    60.4,
+    501.9,
+    383.2
+   ],
+   "w": 1813,
+   "h": 1346,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.847
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 68,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Comparison of the cycling performance of LCO-based batteries with representative inorganic solid-state electrolytes (SSEs). Capacity retention (%)/ Cutoff voltage (V vs. Li/Li+) External pressure Temp. Anode Electrolyte Cathode Ref. cycle number (°C) (MPa) (N) Phosphoric acid-treated Li-In Li6PS5Cl 4.3 85%/332 RT 20 (42) LCO Li-In Li6PS5Cl H2-treated LCO 4.3 85%/165 RT 20 (43) Li-In Li10GeP2S12 LCO 4.2 85%/10 / 70 (44)",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    60.4,
+    545.0,
+    566.5
+   ],
+   "w": 1992,
+   "h": 2110,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.939
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS13",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p29 거의 백지(0.986)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p29"
+   ]
+  },
+  {
+   "key": "fS22",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p38 그래픽 없음(img0/draw3)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p38"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,806 @@
+{
+ "slug": "li2026_sulfide_composite_membrane_interlayer",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+  "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Selection of sulfide electrolytes and preparation of HICCM. (a) Schematic diagram of the crystal structure of argyrodite LPSCB. (b) Ionic conductivity of Li5.4 PS4.4 Cl1.6-x Brx with different bromine contents. (c) Cross-sectional morphology and EDS elemental map of HICCM. (d,e) Optical photograph of coin-sized HICCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.9,
+    35.6,
+    491.9,
+    297.3
+   ],
+   "w": 1551,
+   "h": 1091,
+   "dpi": 300,
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.463,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Structural analysis and electrochemical analysis of HICCM. (a) Optical photographs and (b) thickness matrix of HICCM with a size of 40 × 60 mm2 . (c) Atomic force microscopy image of the HICCM. (d) XRD patterns of HICCM, LPSCB, and PTFE. (e) FTIR and (f)7 Li solid-state NMR of HICCM and LPSCB. (g) Arrhenius plots as a function of temperature for HICCM and LPSCB. (h) Stable current response of HICCM at different voltages. (i) CV profile of Li//HICCM//LPSCB + VGCF semi-blocking cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    34.9,
+    568.2,
+    468.3
+   ],
+   "w": 2170,
+   "h": 1807,
+   "dpi": 300,
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.716,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Modification of the anode interface and evaluation of electrochemical stability. (a) Schematic illustration of the in situ formation of a LiF-rich SEI layer on the surface of Li metal. (b) The CCD measurement of HICCM with TFPC-treated Li anode. (c) The XRD patterns of pristine Li metal and TFPC-treated Li metal. XPS spectra of (d) Li 1s and (e) F 1s for TFPC-treated Li metal. (f) The HRTEM of TFPC-treated Li metal. (g) TOF-SIMS 3D spatial distribution of characteristic fragments. (h) Tafel plots of Li//HICCM//Li and Li-LiF//HICCM//LiF-Li symmetric cells. (i) The time-voltage profile in the symmetric cell of Li-LiF//HICCM//LiF-Li under a current density of 0.5 mA cm− 2 and 0.5 mAh cm− 2 at RT.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.5,
+    568.3,
+    546.3
+   ],
+   "w": 2170,
+   "h": 2130,
+   "dpi": 300,
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.787,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Electrochemical characterizations and cycle performance of ASSBs. (a) Schematic diagram of a mold battery based on the HICCM and TFPC-treated Li metal. (b) Voltage curves of internal resistance test of NCM83//HICCM//LiF-Li configuration. (c) Internal resistance and (d) shelf-life of batteries assembled using HICCM and TFPC-treated Li metal. (e) Impedance changes at different resting times by DRT analysis. (f) Galvanostatic charge-discharge profiles of the NCM83//HICCM//LiF-Li cell at various rates and (g) cycling performance of the NCM83//HICCM//LiF-Li cell at 0.2 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    34.9,
+    568.1,
+    416.3
+   ],
+   "w": 2169,
+   "h": 1590,
+   "dpi": 300,
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.821,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 High-Energy-Density ASSBs. (a) Cycling performance of the NCM83//HICCM//LiF-Li cell at 0.5 C and RT. (b) Galvanostatic charge/discharge profiles and (c) cycling performance of the FeS2 //HICCM//LiF-Li cell at 0.2 C. (d) Comparison of areal capacities and energy density with published works on solid-state electrolyte membranes.",
+   "rotated_deg": 0,
+   "bbox": [
+    60.8,
+    34.9,
+    551.4,
+    283.0
+   ],
+   "w": 2045,
+   "h": 1035,
+   "dpi": 300,
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.903,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 6,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Nyquist plots of LPSCB.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    69.0,
+    414.7,
+    271.3
+   ],
+   "w": 1380,
+   "h": 844,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.955,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 7,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. XRD patterns and the corresponding Rietveld refinement results of LPSCB.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    514.5,
+    250.0
+   ],
+   "w": 1392,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.942,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 8,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XPS spectra of a) Li 1s, b) P 2p, c) S 2p, d) Cl 2p and e) Br 3d for the LPSCB.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.6,
+    312.4
+   ],
+   "w": 1795,
+   "h": 1150,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 9,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Mechanical and electrochemical properties of composite membranes with different PTFE contents.",
+   "rotated_deg": 0,
+   "bbox": [
+    188.9,
+    36.5,
+    511.5,
+    221.7
+   ],
+   "w": 1345,
+   "h": 772,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.921,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 10,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. SEM image of LPSCB-PTFE blend before cold pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    203.1,
+    36.5,
+    511.5,
+    221.7
+   ],
+   "w": 1286,
+   "h": 772,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.551
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 11,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. SEM image of HICCM after cold pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    203.1,
+    68.6,
+    392.2,
+    221.7
+   ],
+   "w": 789,
+   "h": 639,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.135
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 12,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. The flexibility of large-area HICCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    68.5,
+    511.5,
+    227.6
+   ],
+   "w": 1783,
+   "h": 664,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.171
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 13,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Magnified images of the FTIR spectra for HICCM and LPSCB.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.4,
+    36.5,
+    511.5,
+    250.0
+   ],
+   "w": 1381,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Nyquist plots of HICCM. The impedance values for conductivity calculation are obtained by the tested impedance values subtracting the resistance contribution (1.86 Ω) from testing wires, electrical contact, etc.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    514.3,
+    250.0
+   ],
+   "w": 1391,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Current-time curve of HICCM sandwiched between two pieces of stainless steel.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.6,
+    36.5,
+    514.4,
+    249.8
+   ],
+   "w": 1392,
+   "h": 889,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.958
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Structural formula of 3,3,3-Trifluoropropylene Carbonate. The design rationale for selecting TFPC rather than traditional fluorination additives such as FEC centers on its unique thermodynamic and structural advantages. First, the strongly electron-withdrawing trifluoromethyl (-CF3) group significantly lowers the lowest unoccupied molecular orbital energy level of TFPC [1]. This ensures that TFPC is rapidly reduced to LiF upon contact with lithium metal. Second, the high fluorine density in each molecule enables the rapid and localized release of F− ions, promoting the uniform nucleation of a dense and robust LiF passivation layer [2]. Crucially, as a wide-bandgap insulator, this dense LiF layer effectively isolates the HICCM from highly reactive lithium. This suppresses the defluorination and carbonization of PTFE as well as the decomposition of sulfides, thereby ensuring lo",
+   "rotated_deg": 0,
+   "bbox": [
+    132.6,
+    36.5,
+    514.5,
+    165.4
+   ],
+   "w": 1592,
+   "h": 538,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 17,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. FTIR spectra for TFPC and TFPC-treated lithium metal. TFPC undergoes the following two parallel reaction pathways on the surface of metallic lithium. One is the reductive defluorination of the -CF3 group, resulting in the formation of inorganic LiF. Another route involves the ring-opening reduction of the carbonate backbone, potentially leading to the formation of organic or inorganic carbonate compounds such as alkyl lithium carbonate (ROCO2Li) and lithium carbonate (Li2CO3).",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    514.5,
+    250.0
+   ],
+   "w": 1392,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.953
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 18,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. XPS spectra of C 1s and O 1s for the TFPC-treated lithium. XPS spectra of C 1s and O 1s for the TFPC. Furthermore, in the C 1s XPS spectrum of the lithium foil surface after TFPC treatment, the attenuation of the CF3 bond peak suggests that TFPC underwent defluorination to form LiF, while the broadening of the C=O double bond peak indicates that part of the carbonate esters was converted into linear carbonates. The O 1s peak shifts toward lower binding energy and exhibits a broader peak shape, suggesting the possible presence of multiple oxygen environments, which further confirms the ring- opening of the carbonates and their conversion to lithium carbonates/organic lithium carbonates.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.5,
+    414.4
+   ],
+   "w": 1795,
+   "h": 1575,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 19,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. The critical current density measurement of HICCM with pristine Li anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    517.5,
+    250.0
+   ],
+   "w": 1405,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.937
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 20,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. XPS spectra of Li 1s and F 1s for pristine Li metal.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    68.5,
+    506.6,
+    250.0
+   ],
+   "w": 1762,
+   "h": 757,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 21,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. The time-voltage profile in the symmetric cells based on HICCM under a current density of 0.2 mA cm−2 and 0.2 mAh cm−2 at RT.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.2,
+    248.1
+   ],
+   "w": 1794,
+   "h": 882,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.826
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 22,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. XPS spectra of P 2p, S 2p, Cl 2p, Br 3d, C 1s and F 1s for cycled HICCM.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.5,
+    316.9
+   ],
+   "w": 1795,
+   "h": 1169,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.887
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 23,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. The time-voltage profile in the symmetric cells based on HICCM under a current density of 1 mA cm−2 and 1 mAh cm−2 at RT.",
+   "rotated_deg": 0,
+   "bbox": [
+    116.4,
+    36.5,
+    514.2,
+    221.8
+   ],
+   "w": 1658,
+   "h": 773,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.847
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 24,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. SEM images of NCM83 with low magnifications.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    36.5,
+    513.7,
+    287.4
+   ],
+   "w": 1792,
+   "h": 1046,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.372
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 25,
+   "file": "fig_S20.png",
+   "caption": "Figure S20. Current curves of internal resistance test of NCM83//HICCM//LiF-Li cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.5,
+    246.4
+   ],
+   "w": 1795,
+   "h": 875,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.955
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 26,
+   "file": "fig_S21.png",
+   "caption": "Figure S21. Nyquist plots of NCM83//HICCM//LiF-Li cell at different resting times.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.4,
+    36.5,
+    511.5,
+    250.0
+   ],
+   "w": 1381,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.931
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 27,
+   "file": "fig_S22.png",
+   "caption": "Figure S22. Equivalent circuits used to analyze EIS results.",
+   "rotated_deg": 0,
+   "bbox": [
+    137.8,
+    68.6,
+    457.3,
+    137.0
+   ],
+   "w": 1332,
+   "h": 286,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.902,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 28,
+   "file": "fig_S23.png",
+   "caption": "Figure S23. Rate performance of batteries assembled using HICCM and TFPC-treated Li metal.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.4,
+    36.5,
+    514.6,
+    250.0
+   ],
+   "w": 1394,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 29,
+   "file": "fig_S24.png",
+   "caption": "Figure S24. The dQ/dV curves of NCM83//HICCM//LiF-Li cell at various rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    511.5,
+    250.0
+   ],
+   "w": 1380,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.936
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 30,
+   "file": "fig_S25.png",
+   "caption": "Figure S25. Galvanostatic charge-discharge profiles of NCM83//HICCM//LiF-Li cell at 0.2 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    514.5,
+    250.0
+   ],
+   "w": 1392,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 31,
+   "file": "fig_S26.png",
+   "caption": "Figure S26. EIS evolution at the 50th and 200th cycles of NCM83//HICCM//LiF-Li cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.5,
+    36.5,
+    514.5,
+    250.0
+   ],
+   "w": 1392,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.953
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 32,
+   "file": "fig_S27.png",
+   "caption": "Figure S27. Galvanostatic charge/discharge curves of the NCM83//HICCM//Li cell at 0.2 C with different cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.6,
+    36.5,
+    514.3,
+    250.0
+   ],
+   "w": 1391,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.948
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 33,
+   "file": "fig_S28.png",
+   "caption": "Figure S28. Galvanostatic charge-discharge profiles of NCM83//HICCM//LiF-Li cell at 0.5 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    180.4,
+    36.5,
+    514.5,
+    250.0
+   ],
+   "w": 1393,
+   "h": 890,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.939
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 34,
+   "file": "fig_S29.png",
+   "caption": "Figure S29. Cycle performance and Galvanostatic charge-discharge profiles of the NCM83//HICCM//LiF-Li battery with a load capacity of 17.8 mg cm−2 at a current density of 0.3 C and RT.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.5,
+    248.0
+   ],
+   "w": 1795,
+   "h": 882,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.906
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 35,
+   "file": "fig_S30.png",
+   "caption": "Figure S30. SEM images of the surface morphology of FeS2 particles. The corresponding EDS element mappings of Fe and S elements.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.8,
+    36.5,
+    514.5,
+    180.8
+   ],
+   "w": 1795,
+   "h": 602,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.368
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 36,
+   "file": "tab_S1.png",
+   "caption": "Table S1. The details of all-solid-state battery configured as FeS2//HICCM//LiF-Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    70.0,
+    499.5,
+    243.2
+   ],
+   "w": 1729,
+   "h": 723,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.945
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 37,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Energy density calculation of all-solid-state battery configured as FeS2//HICCM//LiF-Li.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    70.0,
+    513.4,
+    377.4
+   ],
+   "w": 1787,
+   "h": 1282,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.963
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 38,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Comparison of areal capacity and gravimetric energy density for ASSB employing HICCM in this work with previously reported results. Areal capacity (mAh cm−2) Energy density (Wh kg−1) Temperature Cell structure (℃) Ref.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.9,
+    70.0,
+    513.2,
+    730.0
+   ],
+   "w": 1786,
+   "h": 2751,
+   "dpi": 300,
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "blank": 0.964
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -2746,6 +2746,14 @@
    "116. InterfacialChemistry_Sulfide_Halide_SE_AllSolidState_Sodium_REVIEW.pdf"
   ]
  },
+ "li2026_sulfide_composite_membrane_interlayer": {
+  "figures": 38,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "5. Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf",
+   "5. Sup) Ultra‐High Ionic Conductivity Sulfide‐Based Composite Membranes Paired With Stable Interfacial Layer Enables High‐Energy‐Density All‐Solid‐State Batteries.pdf"
+  ]
+ },
  "liang2025_quasilayered_argyrodite_li_migration": {
   "figures": 4,
   "generated": "2026-08-05",
@@ -4022,6 +4030,13 @@
    "fa9d76bf-15._A_convected_particle_domain_interpolation_technique_to_extend_applicability_of_the_material_point_method_for_problems_involving_massive_deformations.pdf"
   ]
  },
+ "sagagi2026_na_ssb_defect_interface_engineering_review": {
+  "figures": 17,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "4. Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries.pdf"
+  ]
+ },
  "sakka2022_operando_xct_pressure_porosity_tortuosity_anisotropy_ncm111_lgps": {
   "figures": 58,
   "generated": "2026-11-12",
@@ -4954,6 +4969,13 @@
    "ad74839f-90._Sup_A_pretrained_deep_potential_model_for_sulfide_solid_electrolytes_with_broad_coverage_and_high_accuracy.pdf"
   ]
  },
+ "wang2026_boundary_interphases_ssb_review": {
+  "figures": 15,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf"
+  ]
+ },
  "wang2026_domain_oriented_universal_machine_learning_potential": {
   "figures": 17,
   "generated": "2026-09-22",
@@ -4970,12 +4992,27 @@
    "a1c02008-58._Sup_Failure_mechanisms_of_dryprocessed_thick_cathodes_in_sulfide_solidstate_batteries_a_mechanistic_investigation.pdf"
   ]
  },
+ "wang2026_garnet_ssb_failure_characterization_review": {
+  "figures": 10,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf"
+  ]
+ },
  "wang2026_interface_stability_kinetics_sulfide_assb": {
   "figures": 36,
   "generated": "2026-08-28",
   "pdfs": [
    "81. Wang2026_Interface_Stability_Kinetics_Sulfide_Electrolytes_ASSB.pdf",
    "81. Sup) Wang2026_Interface_Stability_Kinetics_Sulfide_Electrolytes_ASSB.pdf"
+  ]
+ },
+ "wang2026_layered_li_organic_framework_electrolyte": {
+  "figures": 54,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf"
   ]
  },
  "wang2026_lirich_mn_cathode_solid_state_review": {

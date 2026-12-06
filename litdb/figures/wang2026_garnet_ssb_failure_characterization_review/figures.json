@@ -1,0 +1,225 @@
+{
+ "slug": "wang2026_garnet_ssb_failure_characterization_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 | A multiscale failure mechanism in garnet‐type SSEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.6,
+    28.5,
+    508.7,
+    608.6
+   ],
+   "w": 1760,
+   "h": 2418,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.465,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 | An overview of advanced characterization techniques in promoting mechanism understanding for garnet‐type LSSBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.5,
+    28.5,
+    516.8,
+    467.2
+   ],
+   "w": 1828,
+   "h": 1829,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.284,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 | Surface and interfacial characterization of LLZO under environmental exposure and contact with metallic Li. (A, B) Surface evolution of LLZO under H2O/CO2 exposure measured by APXPS and APXAS. (C, D) AEY and TEY spectra under different gas pressures. Reproduced with permission from Ref. [59]. Copyright 2024, Springer Nature. (E) Temperature‐dependent surface contaminant concentration within ~ 15 nm depth. Reproduced with permission from Ref. [60]. Copyright 2024, American Chemical Society. (F) In situ NAP‐XPS spectra under O2 atmosphere; Li2CO3, LiOH, and LLZO identified from O 1s and Li 1s signals. Reproduced with permission from Ref. [61]. Copyright 2024, American Chemical Society. (G, H) Interfacial structure, work of adhesion (Wad) of the Li/Li2CO3 and Li/LiCF3SO3 interfaces. Reproduced with permission from Ref. [62]. Copyright 2024, Springer Nature. (I, J) Contact angle m",
+   "rotated_deg": 0,
+   "bbox": [
+    39.4,
+    192.8,
+    545.3,
+    638.5
+   ],
+   "w": 2109,
+   "h": 1858,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.73
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 | Structural, electronic, and chemical characterization of LLZO interfaces with Li metal and cathode materials. (A) High‐angle annular dark‐field scanning transmission electron microscope (HAADF‐STEM) image of the c‐LLZO/Li interface. (B) Spatially resolved EELS O K‐edge spectra across the interface. (C) Comparison of O K‐edge spectra for c‐LLZO, t‐LLZO, and the interfacial layer. Reproduced with permission from Ref. [66]. Copyright 2016, American Chemical Society. (D) Schematic illustration of energy‐level alignment at the Li/LLZO interface, showing electrostatic potential, CBM, VBM, and Fermi level. (E, F) DFT‐calculated electrostatic potential profiles across the Li/LLZO interface. Reproduced with permission from Ref. [67]. Copyright 2025, American Chemical Society. (G) HRTEM image and corresponding FFTs of the LLZO/NCM interface region. (H) TEM image and schematic of NCM lay",
+   "rotated_deg": 0,
+   "bbox": [
+    70.1,
+    28.5,
+    525.2,
+    598.5
+   ],
+   "w": 1897,
+   "h": 2376,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.497
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 | Electrochemical stability, grain‐boundary Li distribution, and electronic structure of doped LLZO. (A) First‐principles calculated voltage profile of LLZO upon lithiation and delithiation. (B) High‐resolution Zr 3d core XPS spectra of fresh and discharged LLZO. Reproduced with permission from Ref. [90]. Copyright 2016, Wiley‐VCH. (C) HAADF‐STEM image of the GB region. (D) The corresponding accumulated intensity profile. (E) Distance‐dependent normalized Li‐K intensity across GB region. (F) Enlarged ABF‐STEM images of selected GB regions. Reproduced with permission from Ref. [91]. Copyright 2023, Springer Nature. (G) Relative energy alignment at the Li/Nb‐doped LLZO interface (x = 0.75, y = x) from DFT and GW calculations. (H) Localized electronic states in Ta‐doped LLZO (x = 0.25, y = x) with electrons occupying Ta d orbitals. (I) Charge difference distribution after electron ",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    28.5,
+    517.0,
+    549.4
+   ],
+   "w": 1828,
+   "h": 2172,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.584
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 11,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 | Multiscale characterization of defects and failure features in LLZO, from pores and planar defects to microcracks and grain‐boundary degradation. (A) 3D X‐ray tomography reconstructions of pristine LLZO with different reconstruction subvolumes (50, 300, and 500 μm3). (B) Pore size distribution evolution between pristine and failed electrolytes (1150°C). Reproduced with permission from Ref. [100]. Copyright 2018, American Chemical Society. Atomic‐scale planar defects in ceramic grains. (C) Low‐magnification STEM image of planar defect networks. (D) Atomic‐scale HAADF image of APBs. (E) Atomic model of slip planes. Reproduced with permission from Ref. [101]. Copyright 2022, American Chemical Society. Microcracks in polished LLZTO revealed by cryo‐TEM. (F) Overview image. (G) High‐resolution image of the surface region (orange box). (H) High‐resolution image of the crack (yellow ",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    28.5,
+    517.0,
+    472.5
+   ],
+   "w": 1828,
+   "h": 1851,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.401
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 13,
+   "file": "fig_7.png",
+   "caption": "FIGURE 7 | Operando and multimodal characterization of lithium intrusion, crack formation, and electrochemical failure in LLZO. (A) Schematic of the experimental set‐up for operando NDP. (B) Time‐resolved lithium concentration profiles for Li/LLZO/Cu cells. (C) Evolution of the Li content of dendrites in the bulk region of SEs. Reproduced with permission from Ref. [47]. Copyright 2019, Springer Nature. Force‐controlled SEM analysis of lithium intrusions and contact damage in LLZO. (D) Lithium plating microprobe experiment. (E) Top view. (F) FIB cross‐section revealing narrow cracks. (G) Statistical analysis of lithium intrusion initiation in LLZO under different contact forces. Reproduced with permission from Ref. [103]. Copyright 2022, Springer Nature. (H) Voltage profile showing increasing overpotential and electrochemical shorting at ~ 169 h (0.2 mA cm−2). (I) Magnified view of the sh",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    28.5,
+    517.0,
+    372.9
+   ],
+   "w": 1828,
+   "h": 1436,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.661
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 15,
+   "file": "fig_8.png",
+   "caption": "FIGURE 8 | Interfacial engineering of Li2CO3 layers to regulate Li‐ion transport and Li/LLZTO interfacial behavior. (A) Schematic illustration of a lithiophobic Li2CO3 layer and a lithiophilic Li‐In‐F interlayer. (B) DFT‐calculated interfacial formation energies of In/Li2CO3, In/LLZTO, and LiInF4/ LLZTO interfaces. Reproduced with permission from Ref. [128]. Copyright 2023, American Chemical Society. (C) Schematic comparison of Li‐ion transport across a continuous Li2CO3 layer and a disrupted Li2CO3 network wetted with liquid metal. (D) TEM, STEM, and corresponding EDS elemental mapping of Li2CO3. Reproduced with permission from Ref. [129]. Copyright 2020, Springer Nature. (E) Optical images and AFM scans of the LLZTO‐S and Li2CO3‐S pellet surfaces. (F) XCT image slices from Li/LLZTO‐S and Li/Li2CO3‐S interface. Reproduced with permission from Ref. [130]. Copyright 2024, Wiley‐VCH. (G) S",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    28.5,
+    517.0,
+    405.5
+   ],
+   "w": 1828,
+   "h": 1572,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.575
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 16,
+   "file": "fig_9.png",
+   "caption": "FIGURE 9 | Materials and interface engineering strategies for regulating the structure, transport properties, and interfacial stability of LLZO. (A) Three‐dimensional compositional mapping of ZrO2‐LLZTO and baseline LLZTO particles with XRF tomographic maps of La, Ta, and Zr. (B) SEM images of fractured cross‐sections of the ZrO2‐LLZTO compact showing transgranular (left) and intergranular (right) dendrite propagation. Reproduced with permission from Ref. [117]. Copyright 2025, Springer Nature. (C) Compaction profiles of c‐LLZTO and a‐LLZTO. (D) SEM images of c‐LLZTO (left) and a‐LLZTO (right). Reproduced with permission from Ref. [134]. Copyright 2025, Springer Nature. (E) Normalized current response of Ta‐LLZO and the prepared MIEC garnet at a constant voltage of 2 V. (F) Comparison of Li‐ion and electronic conductivities. (G) Cross‐sectional and magnified SEM images. Reproduced with p",
+   "rotated_deg": 0,
+   "bbox": [
+    78.4,
+    28.5,
+    517.0,
+    467.2
+   ],
+   "w": 1828,
+   "h": 1829,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.556
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 17,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 | Comparison of the key advanced characterization techniques. Advanced characterization techniques Spatial resolution",
+   "rotated_deg": 0,
+   "bbox": [
+    40.4,
+    346.1,
+    550.0,
+    730.6
+   ],
+   "w": 2124,
+   "h": 1603,
+   "dpi": 300,
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "blank": 0.931
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet‐Type Solid‐State Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

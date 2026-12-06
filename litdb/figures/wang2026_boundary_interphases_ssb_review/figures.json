@@ -1,0 +1,327 @@
+{
+ "slug": "wang2026_boundary_interphases_ssb_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Schematic illustration of boundary interphases (BIs) in solid-state batteries (SSBs) and their cross-coupled role. Six representative BIs are illustrated, including grain-boundary interphases (GBIs) in cathode, solid electrolyte, and anode materials, as well as particle-boundary interphases (PBIs) at cathode–solid electrolyte interfaces, between solid electrolyte particles, and at anode–solid electrolyte interfaces. Naturally formed detrimental BIs can be deliberately engineered into functional BIs, which ultimately govern the performance, reliability, and manufacturability of SSBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    119.9,
+    35.6,
+    492.0,
+    362.3
+   ],
+   "w": 1551,
+   "h": 1362,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.592,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 6,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Mechanism of the formation of BIs. (a) Schematic diagram of GBIs formation. (b) A structural representation of the Σ5(120) GB. Repro- duced with permission [ 73 ]. Copyright 2026, Springer Nature. (c, d) Schematics and in situ heating TEM results of a single Li6.72 La3.00 Y0.22 Zr1.28 Ta0.50 O12 (LLYZTO)–1.0 wt.% yttria-stabilized zirconia (YSZ) grain (c) and multiple grains before and after annealing (d). Reproduced with permission [ 74 ]. Copyright 2026, Springer Nature. (e) Schematic diagram of PBIs formation. (f) HAADF image with elemental mappings and (g) EDS line scan analysis of composite S/LPSCl/C cathode prepared with an ultrahigh mixing speed of 2000 rpm for 5 h. Reproduced with permission [ 29 ]. Copyright 2025, The American Association for the Advancement of Science.",
+   "rotated_deg": 0,
+   "bbox": [
+    89.9,
+    34.9,
+    522.1,
+    491.3
+   ],
+   "w": 1802,
+   "h": 1902,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.547,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 The structure and chemical heterogeneity of BIs. (a,b) Predicted structures of a Σ9 grain boundary in Fe-Si silicon steel (a non- battery model system) obtained using the γ-surface/DFT and simulated-annealing/MD approaches, respectively. Reproduced under the CC BY licence [ 81 ]. Copyright 2023, Springer Nature. (c) HAADF-STEM image of GBs and undercoordinated surface atoms (orange dots) in high-H2 -flow-rate Au nanoassemblies (H-Au NAs), a non-battery electrocatalyst. Enlarged regions showing the GB surface terminations and structure of a ∑9/(221) and ∑27/(552) GB. Reproduced under the CC BY licence [ 52 ]. Copyright 2024, Springer Nature. (d) HAADF-STEM image (left), an enlarged view of the region marked as iv (top right), and EELS mapping of the same region (bottom right). Reproduced with permission [ 29 ]. Copyright 2025, The American Association for the Advancement of Scien",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.5,
+    568.2,
+    542.3
+   ],
+   "w": 2170,
+   "h": 2113,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.411
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 11,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Multidimensional quantitative characterization of BIs. (a) KPFM characterization of the contact potential difference and local electric field at GBs in Ta-doped LLZO [ 73 ]. (b) Ionic conductivity, migration activation energy, electrical grain-boundary width, and space-charge potential in the grain interior and at GBs [ 73 ]. (c) A comparison of electron energy loss spectra of the Li K edge acquired from the grain matrices (bulk; light brown) and GBs (dark brown). The highest peak intensities are marked with inverted triangles. To quantify the relative lithium content at these locations, the intensities from 55 to 67 eV were integrated to calculate the area under the peaks. The areal ratios between the bulk and GBs are provided to highlight differences in lithium-ion distribution. Reproduced with permission [ 73 ]. Copyright 2026, Springer Nature. (d) Differences in ionic transp",
+   "rotated_deg": 0,
+   "bbox": [
+    87.6,
+    35.2,
+    524.1,
+    619.2
+   ],
+   "w": 1820,
+   "h": 2434,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.677,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 14,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Transport behavior of BIs. (a) Two scenarios of the space-charge layer forms at the BIs, Φ represents the Galvani Potential. Reproduced with permission [ 23 ]. Copyright 2024, Wiley-VCH GmbH. (b) Conductivity as a function of temperature for CaF2 -BaF2 superlattices (dotted lines) as well as bulk CaF2 and BaF2 (solid lines). (Inset) Space charge layers for distances (D) between interfaces on the order of the Debye length (Ld) and for distances much larger than the Debye length. Reproduced with permission [ 87 ]. Copyright 2015, American Chemical Society. (c) Lithium conductivity as a function of LiI or Li2 ZnI4 fraction in ordered mesoporous alumina (Al2 O3 ) composite for different pore sizes. The conductivity of the LiI-Al2 O3 homogeneous mixture is also shown for comparison. Reproduced with permission [ 93 ]. Copyright 1973, The Electrochemical Society. (d) Schematic diagram ",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.8,
+    568.2,
+    441.3
+   ],
+   "w": 2170,
+   "h": 1691,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.732
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 16,
+   "file": "fig_6.png",
+   "caption": "FIGURE 6 Mechanical properties of BIs. (a) Relative strain maps ( εxx and εyy ) from the 4D-STEM data, showing a similar inhomogeneous strain distribution. Reproduced under the CC BY licence [ 52 ]. Copyright 2024, Springer Nature. (b) Calculated elastic constants as a function of position normal to the boundary planes. Reproduced with permission [ 54 ]. Copyright 2018, American Chemical Society. (c) Histogram of the loading force at the initial crack for uncoated LLZO and Ag+ -LLZO surfaces acquired via in situ scanning electron microscopy (SEM) nanoindentation experiments using a cube- corner tip [ 34 ]. (d) Schematic showing the surface toughening mechanism due to the Ag+ -doped surface and GBs. Reproduced with permission [ 34 ]. Copyright 2026, Springer Nature. (e) Schematics of Na accumulation and void mitigation during stripping of a Li-Na electrode [ 119 ]. (f) Li-SSE interfacial ",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.3,
+    568.4,
+    294.3
+   ],
+   "w": 2171,
+   "h": 1080,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.626
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 18,
+   "file": "fig_7.png",
+   "caption": "FIGURE 7 BIs-mediated performance degradation and failure mechanisms. (a) Schematic illustration of the LLZTO GB side reaction. Reproduced with permission [ 97 ]. Copyright 2024, Wiley-VCH GmbH. (b) Schematic illustration of composite cathode microstructure. Reproduced with permission [ 23 ]. Copyright 2024, Wiley-VCH GmbH. (c) Schematic of a Li-filled crack showing Li deposition at the external Li surface and crack tip, together with the contributions of Li deposition to dendrite creep and lengthening. (d) Calculated J-integral at the crack tip as functions of dendrite length and plating current density under stack pressures of 0, 1, and 7 MPa. Reproduced with permission [ 129 ]. Copyright 2023, Springer Nature. (e) Volume view of 3D 7 Li MRI images of LLZO solid electrolyte pellets and dendrites formed within. From top to bottom are the pristine, cycled without shorting, and shorted LL",
+   "rotated_deg": 0,
+   "bbox": [
+    90.9,
+    35.0,
+    520.9,
+    650.3
+   ],
+   "w": 1793,
+   "h": 2565,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.493
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 22,
+   "file": "fig_8.png",
+   "caption": "FIGURE 8 Advanced characterization toolbox for BIs in battery materials. (a) Imaging methods resolve interphase morphology, internal structure, and dynamic evolution [ 31, 61, 145, 146, 153 ]. Reproduced under the CC BY licence [ 31, 61 ]. Copyright 2023 and 2020, Springer Nature. Reproduced with permission [ 145 ]. Copyright 2012, Springer Nature. Reproduced with permission [ 146 ]. Copyright 2020, Elsevier. (b) Diffraction methods map crystallographic relationships, strain and phase transformations across BIs. Reproduced with permission [ 63 ]. Copyright 2026, Wiley-VCH GmbH. Reproduced with permission [ 148 ]. Copyright 2020, The American Association for the Advancement of Science. (c) Spectroscopic and electrochemical methods probe interphase chemistry, ion dynamics, and local transport. The central schematic links BI structure, chemistry and strain/orientation to performance. Reprod",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    35.7,
+    553.6,
+    637.2
+   ],
+   "w": 2109,
+   "h": 2508,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.689
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 25,
+   "file": "fig_9.png",
+   "caption": "FIGURE 9 Representative strategies for engineering BIs in cathode materials. (a) Schematic of reducing internal grain boundaries through single- crystallization and grain-boundary fusion. (b) Cross-sectional STEM images of polycrystalline PC-85 and quasi-single-crystalline SC-83 cathode particles before and after cycling in Li6 PS5 Cl-based all-solid-state cells with Li4 Ti5 O12 anodes [ 155 ]. (c) Capacity retention and Coulombic efficiency of the LiNbO3 -coated SC-83 cathode in the same solid-electrolyte system at C/5 and 45◦C [ 155 ]. Reproduced under CC BY license [ 155 ]. Copyright 2022, Wiley- VCH GmbH. (d) Cross-sectional SEM images and elemental maps of polycrystalline and single-crystalline NCM811 composite cathodes infiltrated with Li6 PS5 Cl [ 156 ]. (e–g) Rate performance, discharge-voltage profiles, and GITT-derived polarization, respectively, for the infiltrated NCM811 cath",
+   "rotated_deg": 0,
+   "bbox": [
+    47.2,
+    35.6,
+    568.2,
+    488.3
+   ],
+   "w": 2172,
+   "h": 1887,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.556
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 27,
+   "file": "fig_10.png",
+   "caption": "FIGURE 10 Representative strategies for engineering BIs in metal anodes. (a) Melt-annealing process, thermal analysis, and temperature protocol used to prepare preferentially oriented LiMg. (b) X-ray diffraction patterns of polycrystalline and (110)-oriented LiMg. (c) Electron backscatter diffraction orientation maps showing the change in crystallographic orientation after processing [ 162 ]. Panels a-c show preparation and structural characterization; the associated electrochemical tests in Ref. [ 162 ] used Li3 InCl6 solid electrolyte. Reproduced with permission [ 162 ]. Copyright 2024, Wiley-VCH GmbH. (d) Schematic comparison of Li|LLZTO, LiMg|LLZTO, and grain-refined LiMgLa|LLZTO contacts during Li stripping [ 165 ]. Reproduced with permission [ 165 ]. Copyright 2026, Springer Nature. (e) Schematic illustrations of artificial BIs with high ionic conductivity, low electronic conductiv",
+   "rotated_deg": 0,
+   "bbox": [
+    59.9,
+    35.1,
+    552.1,
+    648.3
+   ],
+   "w": 2052,
+   "h": 2556,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.583
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 29,
+   "file": "fig_11.png",
+   "caption": "FIGURE 11 Representative strategies for engineering BIs in solid electrolytes. (a) Composition and defect regulation to increase ion transportation at GBIs. (b) Atomic-resolution HAADF-STEM image of an LLTO grain boundary and Li-K-edge EELS spectra acquired from the grain-boundary core and bulk region. Reproduced under the CC BY licence [ 28 ]. Copyright 2023, Springer Nature. (c) SEM images of the cross-section of the LLZTO pellet (left) and LLZTO/Li3 BO3 pellet (right), where Li3 BO3 forms a borate-rich intergranular phase that improves grain contact during sintering. Reproduced with permission [ 175 ]. Copyright 2019, Royal Society of Chemistry. (d) Schematic of the synthesis route and the proposed formation mechanism of the ZrO2 -LLZTO SSE and the load vs. displacement plots of ZrO2 -LLZTO and baseline LLZTO. Reproduced with permission [ 35 ]. Copyright 2025, Springer Nature. (e) Sch",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    34.9,
+    568.2,
+    592.3
+   ],
+   "w": 2170,
+   "h": 2323,
+   "dpi": 300,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.593
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "TABLE 1 Classification and representative characteristics of BIs across major solid-electrolyte and electrode classes.",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    606.3,
+    793.4
+   ],
+   "w": 2286,
+   "h": 2998,
+   "dpi": 274,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 13,
+   "file": "tab_2.png",
+   "caption": "TABLE 2 Representative quantitative descriptors reported for boundary interphases in solid electrolytes.",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    606.3,
+    793.4
+   ],
+   "w": 2286,
+   "h": 2998,
+   "dpi": 274,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.954
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 23,
+   "file": "tab_3.png",
+   "caption": "TABLE 3 Representative technique-descriptor links for BIs in solid-state battery materials and cells.",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    606.3,
+    793.4
+   ],
+   "w": 2286,
+   "h": 2998,
+   "dpi": 274,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 31,
+   "file": "tab_4.png",
+   "caption": "TABLE 4 Test conditions and reporting bases for selected electrochemical results used to assess BI engineering.",
+   "rotated_deg": 90,
+   "bbox": [
+    6.0,
+    6.0,
+    606.3,
+    793.4
+   ],
+   "w": 2286,
+   "h": 2998,
+   "dpi": 274,
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "blank": 0.901
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "8. Boundary Interphases in Solid‐State Batteries From Structural Defects to Design Elements.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}
