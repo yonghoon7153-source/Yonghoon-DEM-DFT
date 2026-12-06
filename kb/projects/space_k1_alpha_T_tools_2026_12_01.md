@@ -296,3 +296,40 @@ ibb 쪽 (사용자 · 대기 중인 잡 취소 · 계산 0):
 set +H
 scancel 395909; sleep 2; sacct -j 395909 -X -n -o JobID,State | head -1; squeue -h -u $USER -o '%i %j %T' | grep -w 395909 && echo "⛔ 395909 가 아직 큐에 있다" || echo "✅ 395909 큐에 없음"
 ```
+
+## kgy 봉인 · 첫 잡 블록 (12-07 · 개정 6 · 시작 조건 ②③ 끝 뒤)
+
+- 시작 조건 ②③ 은 카드 키 `⏩_개정_6_시작_조건_②③_kgy_2026_12_07` (G0 221 · 48 · env_record `b160fbc9…` · VRAM 416 · 1,404 fits · 카드 최대 98 % ⚠).
+- 코드는 시작 조건 ③ 을 지난 worktree `~/work/k1_wt` 그대로 (`2b87799e` · 바꾸지 않는다 — 봉인의 카드 해시가 이 판의 카드를 묶는다). 감시만 `~/work/runs/watch_k1_queue.sh` 로 따로 받는다 (`tools/space/watch_k1_queue.sh` `44f53041…` · selftest 29 · 변이 3 빨강 · 부피 · 압력 · 에너지 값은 안 낸다).
+- 순서: ① GPU · tmux · 새 루트 → ② worktree 판 · 지문 셋 → ③ 감시 받기 → ④ 지문 미리 보기 (UMA 체크포인트가 하나로 찾아지고 원장 기준 `07068e9c…` 와 같아야 · torch · fairchem · 도구 커밋 — 큐가 시작 때 하는 검사를 봉인 전에 먼저) → ⑤ `plan seal` · `plan check` → ⑥ 첫 잡 `--k1 queue --k1_first_job` (tmux `k1_q` · 로그 `<루트>/logs/queue_first.log`).
+- 첫 잡이 하는 일: G1 EOS → G9 포논 → 첫 MD (G-mode NVT 253.15 K) 앞에서 'G1 통과 결정이 없다' 로 스스로 멈춘다 (resolve_run · MD 는 G1 결정 뒤). 그다음 = `k1_alpha.py g1 --root <루트> --points <루트>/g1/eos_points.json --apply` (결과 전 규칙) → 큐 다시 (`--k1_first_job` 없이).
+- 이 세션 시험 (가짜 HOME · 2b87799e worktree · nvidia-smi 대역 · 짧은 소켓 tmux): 양성 — 봉인 실제 (해시 · 카드 해시 맞음) · 큐는 UMA 가 없어 '환경 지문 문제' 로 스스로 거부 → 감시 끝 줄에 그 이유 (④ 를 넣기 전 판) · 음성 — `~/work/runs` 없음 (③ 에서 멈춤 → 블록에 mkdir 를 넣음) · 루트 있음 (①) · 지문 문제 (④ — 봉인 · tmux 전).
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; MAIN=$HOME/lldvar; B=claude/evac-2026-12-02; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; WS=$HOME/work/runs/watch_k1_queue.sh
+( echo "== ① kgy 지금 — GPU 메모리 (8,000 MiB 넘으면 큰 잡이 있는 것이라 멈춘다) · tmux k1_q 없음 · 새 루트" \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=${GQ%%,*} && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 이미 있다"; false; }; } \
+ && { [ ! -e $R ] || { echo "⛔ $R 가 이미 있다 — 새 루트가 아니다"; false; }; } && echo "  ✓" \
+ && echo "== ② 코드 = 시작 조건 ③ 을 지난 worktree 그대로 (2b87799e · 바꾸지 않는다) · 봉인 도구 · 드라이버 · V0 지문" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7  tools/modelc_v3/disorder_ensemble_diffusion.py" \
+      "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332  db/structures/comp1_V0_k444.xyz" | sha256sum -c --quiet - ) && echo "  ✓ 2b87799e · 지문 셋" \
+ && echo "== ③ 감시 스크립트 받기 (worktree 는 그대로 두고 ~/work/runs 에)" \
+ && mkdir -p $HOME/work/runs && git -C $MAIN fetch -q origin $B && git -C $MAIN show FETCH_HEAD:tools/space/watch_k1_queue.sh > $WS \
+ && [ "$(sha256sum $WS | cut -c1-64)" = 44f53041d270df85ae8723f95c705ef27b9306659c7bba9912be7d2d5dc811cd ] \
+ && WT=$(bash $WS --selftest | tail -1) && echo "  44f53041… · $WT" && [ "$WT" = "selftest 29/29" ] \
+ && echo "== ④ 지문 미리 보기 (검사용 · run 아님 · 몇 초) — UMA 체크포인트 = 원장 기준 (07068e9c…) · torch · fairchem · 도구 커밋" \
+ && ( cd $W && HF_HUB_OFFLINE=1 $PY -c "import sys; sys.path.insert(0, 'tools/space'); import k1_alpha as k; fp = k.collect_fingerprint('uma', driver_path='$W/tools/modelc_v3/disorder_ensemble_diffusion.py'); q = k.fingerprint_problems(fp, 'uma'); print('  체크포인트', (fp.get('uma_checkpoint_sha256') or '없음')[:16], '· 파일', len(fp.get('uma_checkpoints') or []), '· torch', fp.get('torch'), '· fairchem', fp.get('fairchem_core'), '· GPU', fp.get('gpu_name')); print('  ⛔ ' + ' · '.join(q) if q else '  ✓ 지문 문제 없음'); sys.exit(1 if q else 0)" ) \
+ && echo "== ⑤ 봉인 — 새 루트 (CPU 몇 초 · 검사 · run 아님)" \
+ && mkdir -p $R/logs && ( cd $W && $PY tools/space/k1_alpha.py plan seal --root $R && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && echo "== ⑥ 첫 잡 — tmux k1_q (GPU 1 장 · 직렬 하나 · 첫 잡 지문 기준을 만든다 · G1 EOS → G9 포논 → 첫 MD 앞 'G1 결정' 에서 스스로 멈춘다)" \
+ && tmux new -d -s k1_q "cd $W && HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 $PY tools/modelc_v3/disorder_ensemble_diffusion.py --k1 queue --k1_root $R --k1_first_job > $R/logs/queue_first.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && K1_TMUX=k1_q bash $WS $R \
+ && echo "✅ 띄움 — 감시: watch -n 30 'K1_TMUX=k1_q bash \$HOME/work/runs/watch_k1_queue.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
