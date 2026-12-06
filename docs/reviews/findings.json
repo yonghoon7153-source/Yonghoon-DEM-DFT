@@ -19065,200 +19065,290 @@
   {
    "id": "SUY2D-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P1-01",
    "title": "K02 탈압 판정선 (결정안 §3) — 한 팔이 0.15 W 행정 안에서 못 떨어지면 (오른쪽 절단) 그 Δ 를 버리고 남은 쪽 Δ 만으로 band 를 세워 거짓 'A > F 갈림' 을 낼 수 있다 (agy 반례 s101 · e_A(g16) 미관측) · 고칠 꼴 = 어느 팔이든 g12 · g16 미분리면 그 시드 = 미정 (CENSORED_STROKE) · HOLD 범위 = K02 탈압 실행 · 판정 등록",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §3 팔 상태 '미분리' (CENSORED_STROKE) · 시드 판정 · 잠금 둘 · §0 ② · 선택지 나 · 근거 4 · 권고 · §5 · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §3 팔 상태 '미분리' (CENSORED_STROKE) · 시드 판정 · 잠금 둘 · §0 ② · 선택지 나 · 근거 4 · 권고 · §5"
+   ]
   },
   {
    "id": "SUY2D-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P2-01",
    "title": "(Q7) A-1 밴드식 3·max(Δ_A, Δ_F) + 0.04 를 16→24 에서 12→16 으로 그대로 옮김 — 12→16 은 잔여 오차 배수가 1.5 배 커서 (p = 1 에서 3.00 배 · p = 0.72 에서 4.35 배) 방어력이 줄어든다",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §3 밴드식 max(0.08, 4.5·max Δ + 0.04, 3·(ΔA+ΔF) + 0.04) · 밴드식 산술 · §7 (한 팔 p < 0.6975 = 알려진 한계) · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §3 밴드식 max(0.08, 4.5·max Δ + 0.04, 3·(ΔA+ΔF) + 0.04) · 밴드식 산술 · §7 (한 팔 p < 0.6975 = 알려진 한계)"
+   ]
   },
   {
    "id": "SUY2D-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P2-02",
    "title": "(Q0) 3D Wave 1C 탈압 여부 서술 어긋남 — Wave 1C 는 탈압 · U4 · springback_pct 를 잰다 (9 팔) · 단 SE 강성 k_se = 8 고정이라 A ↔ F 비교는 없다 · 요청서 '재지 않으면 아무 데서도 안 잰다' 와 agy 12-05 메모 '3D Wave 1C 에서 평가' 둘 다 범위가 어긋난다",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §1 '3D 와의 연결' · §3 근거 3 · §6 Q0 정정 (Wave 1C = 탈압 · U4 · springback 9 팔 · k_se 8 · A ↔ F 없음) · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §1 '3D 와의 연결' · §3 근거 3 · §6 Q0 정정 (Wave 1C = 탈압 · U4 · springback 9 팔 · k_se 8 · A ↔ F 없음)"
+   ]
   },
   {
    "id": "SUY2D-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P2-03",
    "title": "핀 드라이버 (scripts/suyoung_planA_step2_driver.py) 는 hit_cap = True 여도 탈압을 건너뛰지 않고 끝까지 돌린다 — 새 러너 · 판독이 hit_cap 팔을 따로 걸러야 한다",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §3 팔 상태 'TECH' (hit_cap · 목표 미도달 · 탈압 중 시간 한도) · 실행 꼴 러너 칸 · §4 (드라이버 바이트 무변경) · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §3 팔 상태 'TECH' (hit_cap · 목표 미도달 · 탈압 중 시간 한도) · 실행 꼴 러너 칸 · §4 (드라이버 바이트 무변경)"
+   ]
   },
   {
    "id": "SUY2D-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P2-04",
    "title": "핀 드라이버 smax 접미 최댓값으로 분리를 읽는 꼴 — 행정 끝 1 걸음에서 분리 판독이 흔들릴 수 있다 (경계 표지 필요)",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §3 '경계' NEAR_CAP_MARGINAL (u > 0.95) · 시드 판정 · §1 행정 사용 줄 · §7 — agy 권고 (표지만) 보다 세게 판정 미정 (1저자 12-07 Q1) · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §3 '경계' NEAR_CAP_MARGINAL (u > 0.95) · 시드 판정 · §1 행정 사용 줄 · §7 — agy 권고 (표지만) 보다 세게 판정 미정 (1저자 12-07 Q1)"
+   ]
   },
   {
    "id": "SUY2D-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P3-01",
    "title": "(Q5) 실제 정수 격자 s202 · s303 의 d2/d1 = 1.1 끝점에서 잔여 오차 배수 3.06–3.08 (외삽 3 과 차이 · 한계로 기록)",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §2 실행 꼴 (보류 기록 · 끝점 배수 2.807 · 3.057 · 3.080) · §7 · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §2 실행 꼴 (보류 기록 · 끝점 배수 2.807 · 3.057 · 3.080) · §7"
+   ]
   },
   {
    "id": "SUY2D-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 SUY2D-K10K02-1206 (리뷰 핀 1255e9743 · 12-06 반입 37bdaf422) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k10g24_k02_20261206.md",
    "external_id": "SUY2D-P3-02",
    "title": "(Q10) 결정안 §2 경미 서술 누락 · 조건 정밀화 3 건",
-   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 결정안 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 70 줄 차이 0 (docs/reviews/agy_suyoung2d_k10g24_k02_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 결정안 r1 (c22c576cd) = §2 ⓑ · P-K10-1 · P-K10-6 · agy 좁은 재확인 SUY2D-R1-1206 전 (요청서 docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "c22c576cd",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02_r1_evidence_20261206/check_k02_r1_rules.py ([OK] 50 · [FAIL] 0 · rc 0 · 메인 12-07 재실행 = 출력 바이트 같음 · 0 MPM 걸음)",
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md §2 ⓑ · P-K10-1 · P-K10-6"
+   ]
   },
   {
    "id": "C3A0-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P1-01",
    "title": "E0 · G-E0 · E_kin 에서 APIC affine 운동에너지를 빼고 affine_0 를 정하지 않음 — 수치 소산이 0 이어도 affine_0 = 0 이면 첫 걸음에 −5.11 % (12c) … 로 거짓 3A0_HOLD 가 수학적으로 강제된다 · 정합 초기화 (affine_0 = (v_b/R_SE) I) 에서도 되돌이 넘침 ≥ E_aff/E_tr0 · 고칠 꼴 = E_kin 에 (h²/4)·‖C_p‖² 포함 + affine_0 명시",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §4-1 E0 C₀ = (v_b/R_SE) I · §4-3 E_kin = affine 포함 · §4-4 G-E0 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-1 E0 C₀ = (v_b/R_SE) I · §4-3 E_kin = affine 포함 · §4-4 G-E0"
+   ]
   },
   {
    "id": "C3A0-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P1-02",
    "title": "초안 §4-1 의 impact_pilot.seed_single_se_disk 가 1-ULP 반올림 (18·(0.5/300) > 0.03 · 36·(0.5/600) > 0.03) 으로 18c · 36c 에서 꼭짓점 점을 떨어뜨려 18c → 24c → 36c 원판 지름 · 초기 간극이 비단조로 진동한다 (실효 압축 깊이 −5.56 % → 0 % → −2.78 %) · 고칠 꼴 = 새 모듈에서 반 셀 엇갈림 2×2 시딩",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §1 #7 · §4-1 반 셀 2×2 정수 시딩 · 중심 마디 맞춤 · D2 · B · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §1 #7 · §4-1 반 셀 2×2 정수 시딩 · 중심 마디 맞춤 · D2 · B"
+   ]
   },
   {
    "id": "C3A0-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P1-03",
    "title": "G-C 의 이산 L_c = R_AM · θ_react 양자화 + 1e-6 |x| 둔감 바닥 — 오차 0 인 연속체 상수 L_c* 도 18c · 24c · 36c 에서 55.6 % (노드 h) ~ 66.6 % (입자 h/2) 확률로 거짓 3A0_HOLD",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §4-3 L_c^jn (판정) · L_c^θ (기록) · §4-4 G-C · §3 C3-13 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-3 L_c^jn (판정) · L_c^θ (기록) · §4-4 G-C · §3 C3-13"
+   ]
   },
   {
    "id": "C3A0-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P2-01",
    "title": "(Q3 · Q4) G-L 접촉 경계 G2P 전달 소산 미분리 — 접촉 1 걸음 D_G2P 15.6–49.7 % 라 E0 (자유 원판) 가 접촉 팔을 대표하지 못함 · J_b = (j_bt, −j_bn) 부호 미명시",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §1 메모 J_b = (j_bt, −j_bn) · §4-2 E0 비대표 · §4-3 걸음 장부 (D_P2G · D_G2P · W_proj) · §4-4 G-L · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §1 메모 J_b = (j_bt, −j_bn) · §4-2 E0 비대표 · §4-3 걸음 장부 (D_P2G · D_G2P · W_proj) · §4-4 G-L"
+   ]
   },
   {
    "id": "C3A0-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P2-02",
    "title": "(Q1 · Q7) G-S 의 θ_react(ε) ↔ θ_react(2ε) 가 24c · 36c 에서 3h ≤ ε 로 자명 포화 · st1/st2 · 빈 칸 · 부호 있는 δ_eq/h 미명시 · 권고 = ε/2 · ε · 2ε 세 폭",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §2 C3-05 · C3-10 · §4-3 세 폭 ε/2 · ε · 2ε · st1 ∪ st2 · §4-4 G-S · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §2 C3-05 · C3-10 · §4-3 세 폭 ε/2 · ε · 2ε · st1 ∪ st2 · §4-4 G-S"
+   ]
   },
   {
    "id": "C3A0-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P2-03",
    "title": "G-θ 의 |Δθ_gap(ε)| ≤ 1° 가 정상 분리 뒤 천천히 되튀는 원판 (W_ad = 0 · v_reb ≈ 0.11 v_b) 에서 거짓 3A0_HOLD — W_ad = 0 음성 대조의 주 관문은 θ_react(ε) = 0 으로",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §2 C3-10 · §4-4 G-θ (반력 노드 0 개 = 주 관문 · 각 차 = 보조 표지) · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §2 C3-10 · §4-4 G-θ (반력 노드 0 개 = 주 관문 · 각 차 = 보조 표지)"
+   ]
   },
   {
    "id": "C3A0-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P2-04",
    "title": "(Q10) pinch_frac = 0.40 (순 압축 39.50 % D_SE) 하나만 — 보조 0.25 팔 권고",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §0 · §4-1 · §4-2 A25 팔 (런 37 → 40) · §4-6 · §6 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §0 · §4-1 · §4-2 A25 팔 (런 37 → 40) · §4-6 · §6"
+   ]
   },
   {
    "id": "C3A0-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P3-01",
    "title": "L_c = R_AM · θ_react 의 각 단위 (라디안) 미표기 — 도를 넣으면 57.3 배 오차",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §3 C3-12 · §4-3 라디안 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §3 C3-12 · §4-3 라디안"
+   ]
   },
   {
    "id": "C3A0-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P3-02",
    "title": "(Q2) 2D 평면변형 Hertz 지하 항복 반폭 수치 정정 — p_0,y = 1.923 σ_y · a_max = 3.154e-3 (12c 0.63 h … 36c 1.89 h < 2 h)",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §2 C3-02 (p_0,y = 1.923 σ_y · a_max = 3.154e-3) · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §2 C3-02 (p_0,y = 1.923 σ_y · a_max = 3.154e-3)"
+   ]
   },
   {
    "id": "C3A0-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P3-03",
    "title": "§1 #5 σ_y 표기 — 코드 mat.YIELD = 0.04·√(2/3) (2D 편차 노름 한계) 를 같이 적어야 'σ_y = 0.04 E' 와 맞물린다",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §1 #5 · §4-1 E0 (mat.YIELD = 0.04·√(2/3)) · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §1 #5 · §4-1 E0 (mat.YIELD = 0.04·√(2/3))"
+   ]
   },
   {
    "id": "C3A0-P304",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 반박 COAT3A0-1206 (리뷰 핀 1255e9743 · 12-06 반입 559f5b620) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P3-04",
    "title": "§6 비용 어림 — 단계별 ceil(T/dt) 걸음 합 · Stage 2B 32 팔 걸음당 중앙값 43.21 ms 로 정정",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §4-1 · §5 · §6 (단계별 ceil 걸음 · 걸음당 중앙값 43.21 ms) · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/ (check_seed_r1 · check_gc_r1 · check_ledger_r1 · steps_time_r1 = rc 0 넷 · 메인 12-07 재실행 = 출력 바이트 같음 · MPM 시간 적분 0 걸음)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-1 · §5 · §6 (단계별 ceil 걸음 · 걸음당 중앙값 43.21 ms)"
+   ]
   },
   {
    "id": "RQ3B-P101",
@@ -19380,6 +19470,36 @@
    "external_id": "REQ03B-P3-03",
    "title": "공개 저장소 caneparesearch/project_grainboundary 데이터 파싱 주의 (단위 오기 · 빠진 CIF)",
    "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전"
+  },
+  {
+   "id": "SELF-220",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r1 작성 중 · 12-06 밤 · agy COAT3A0-1206 처분)",
+   "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
+   "title": "코팅 3A-0 사전등록 r0 의 G-E0 식 (max_t |E − E(0)| ≤ 0.5 % E(0)) 이 코드의 심플렉틱 오일러 적분 에너지 흔들림 (≈ ±ω₁dt/2) 때문에 수치 소산이 0 인 경우에도 떨어진다 — affine 몫을 넣어도 7/7 FAIL (agy 수정안만으로 안 닫힘)",
+   "note": "우리 r0 판정식의 결함 (agy 판정문에 없음) · 고침 = r1 §4-3 R_t · §4-4 G-E0 (다) 창 드리프트 + (라) Bessel 주기 · E-8 · 1저자 12-07 Q4 *\"ㄱㄱ\"* = SELF 로 올림 · agy 좁은 재확인 COAT3A0-R1-1206 전",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/check_ledger_r1.py (심플렉틱 대리: r0 식 7/7 FAIL · r1 창 드리프트 ≤ 8.4e-4 % · T̂₁/T₁ − 1 ≤ 1.5e-4)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-3 R_t · §4-4 G-E0 (다) 창 드리프트 + (라) Bessel 주기 · E-8"
+   ]
+  },
+  {
+   "id": "SELF-221",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r1 작성 중 · 12-06 밤 · agy COAT3A0-1206 처분)",
+   "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
+   "title": "코팅 3A-0 사전등록 r0 의 G-L 식이 투영이 막는 노드에 걸음마다 쌓이는 ½(dt f)²/m 몫 (R_t) 때문에 소산 0 인 경우에도 떨어진다 — D_xfer 만 따로 빼는 agy 권고로는 안 닫힘 (1D 사슬에서 최대 W_b 의 12.5 · 16.6 배)",
+   "note": "우리 r0 판정식의 결함 (agy 판정문에 없음) · 고침 = r1 §4-3 Π (생성 에너지) · §4-4 G-L (가) · E-10 · 1저자 12-07 Q4 *\"ㄱㄱ\"* = SELF 로 올림 · agy 좁은 재확인 COAT3A0-R1-1206 전",
+   "claimed_fixed_sha": "39f347b61",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r1_evidence_20261206/check_ledger_r1.py (1D 사슬: r0 G-L 식 FAIL · r1 Π ∈ [−0.79, 3e-25] × max W_b 통과)",
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md §4-3 Π (생성 에너지) · §4-4 G-L (가) · E-10"
+   ]
   }
  ]
 }
