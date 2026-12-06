@@ -1,0 +1,75 @@
+=== [0] MATERIAL, CFL, SPEED, AND GEOMETRY CONSTANTS ===
+E=1.0, NU=0.45, RHO=1.0, MU=0.34482759, LAM=3.10344828
+mat.YIELD=0.03265986 (= 0.04*sqrt(2/3)=0.03265986), sigma_y=0.0400
+c_p=1.947589, c_s=0.587220, v_b=0.03*c_s=0.0176166
+  12c: grid=200, h=0.005000, dt_CFL=8.98546807e-04
+  18c: grid=300, h=0.003333, dt_CFL=5.99031204e-04
+  24c: grid=400, h=0.002500, dt_CFL=4.49273403e-04
+  36c: grid=600, h=0.001667, dt_CFL=2.99515602e-04
+  48c: grid=800, h=0.001250, dt_CFL=2.24636702e-04
+U_ref = (sigma_y^2/E)*pi*R_SE^2 = 4.523893e-06
+
+=== [1] P1-01: E0 ANALYTICAL BESSEL BREATHING & 1-TRANSFER APIC AFFINE KE ===
+alpha=2*MU/(LAM+2*MU)=0.181818, x1=2.325478, T1=2*pi/w1=0.041619
+Mode-1 KE fraction=96.3185%, 25-mode sum=99.999427%
+max_t E_el(t)/K_tot(0) on [0,6.7096] = 0.999268 at t=2.923700
+Free boundary r=R_SE: max||dev||=0.003964 vs yield_lim=0.047357 (8.37%, D_pl=0 safe)
+  12c (n= 441): E_aff/E_tr0=2.8496% | CaseA(C0=0) 1-xfer dE_tr=-5.1114% dK_tot=-2.6342% | CaseB(C0=ex) 1-xfer dK_tot=+8.42e-14% turn-pt overshoot>=+2.8475%
+  18c (n=1005): E_aff/E_tr0=1.2503% | CaseA(C0=0) 1-xfer dE_tr=-2.3314% dK_tot=-1.1880% | CaseB(C0=ex) 1-xfer dK_tot=+0.00e+00% turn-pt overshoot>=+1.2494%
+  24c (n=1793): E_aff/E_tr0=0.7009% | CaseA(C0=0) 1-xfer dE_tr=-1.3316% dK_tot=-0.6751% | CaseB(C0=ex) 1-xfer dK_tot=+9.67e-14% turn-pt overshoot>=+0.7003%
+  36c (n=4049): E_aff/E_tr0=0.3104% | CaseA(C0=0) 1-xfer dE_tr=-0.6001% dK_tot=-0.3028% | CaseB(C0=ex) 1-xfer dK_tot=-6.05e-14% turn-pt overshoot>=+0.3101%
+
+=== [2] P1-02: seed_single_se_disk 1-ULP IEEE-754 CARDINAL POINT DROP vs HALF-CELL FIX ===
+  [Current impact_pilot.seed_single_se_disk]
+    12c (g=200): cardinal_kept=True  n= 441 2*max|dy|=0.060000 (+0.00%) min_gap=0.003000 (min_dp-g0)/h=-0.250
+    18c (g=300): cardinal_kept=False n=1005 2*max|dy|=0.056667 (-5.56%) min_gap=0.004667 (min_dp-g0)/h=+0.250
+    24c (g=400): cardinal_kept=True  n=1793 2*max|dy|=0.060000 (+0.00%) min_gap=0.003000 (min_dp-g0)/h=-0.250
+    36c (g=600): cardinal_kept=False n=4049 2*max|dy|=0.058333 (-2.78%) min_gap=0.003833 (min_dp-g0)/h=+0.250
+    48c (g=800): cardinal_kept=True  n=7213 2*max|dy|=0.060000 (+0.00%) min_gap=0.003000 (min_dp-g0)/h=-0.250
+  [Recommended half-cell-offset seeding]
+    12c (g=200): n= 448 2*max|dy|=0.057500 (-4.17%) min_gap=0.004254 (min_dp-g0)/h=+0.001
+    18c (g=300): n=1020 2*max|dy|=0.058333 (-2.78%) min_gap=0.003835 (min_dp-g0)/h=+0.001
+    24c (g=400): n=1804 2*max|dy|=0.058750 (-2.08%) min_gap=0.003626 (min_dp-g0)/h=+0.000
+    36c (g=600): n=4060 2*max|dy|=0.059167 (-1.39%) min_gap=0.003417 (min_dp-g0)/h=+0.000
+    48c (g=800): n=7232 2*max|dy|=0.059375 (-1.04%) min_gap=0.003313 (min_dp-g0)/h=+0.000
+
+=== [3] P1-03: G-C L_c QUANTIZATION COUNTEREXAMPLE (EXACT L_c* = CONST) ===
+  node_h_quant: G-C PASS 444/1000 (44.4%), FALSE FAIL 556/1000
+    CE: L_c*=0.05002 -> x18=0.04667, x24=0.05000, x36=0.05000 | rel=0.00%, d1=+0.00333, d2=+0.00000, R=inf
+  particle_h2_quant: G-C PASS 334/1000 (33.4%), FALSE FAIL 666/1000
+    CE: L_c*=0.03500 -> x18=0.03333, x24=0.03500, x36=0.03500 | rel=0.00%, d1=+0.00167, d2=+0.00000, R=inf
+
+=== [4] P2-01: 1-STEP BLADE CONTACT W_proj SIGN & CONTACT G2P DISSIPATION ===
+  12c: W_b_ex=4.5366e-09, W_proj_ex=-2.2683e-09 (<=0:True), W_proj_wrong_sign=+6.8049e-09 (>0!), D_g2p_APIC/K_post=19.76%, (K_post-K_tr1)/K_post=71.67%
+  24c: W_b_ex=2.4714e-10, W_proj_ex=-1.2357e-10 (<=0:True), W_proj_wrong_sign=+3.7071e-10 (>0!), D_g2p_APIC/K_post=49.69%, (K_post-K_tr1)/K_post=87.08%
+  36c: W_b_ex=1.4032e-09, W_proj_ex=-7.0162e-10 (<=0:True), W_proj_wrong_sign=+2.1048e-09 (>0!), D_g2p_APIC/K_post=15.56%, (K_post-K_tr1)/K_post=72.40%
+
+=== [5] P2-02 (3h vs eps) & P2-03 (G-theta SLOW REBOUND) ===
+  12c: 1.5h=0.00750, 3h=0.01500, eps=0.00750, 3h<=eps: False
+  18c: 1.5h=0.00500, 3h=0.01000, eps=0.00750, 3h<=eps: False
+  24c: 1.5h=0.00375, 3h=0.00750, eps=0.00750, 3h<=eps: True
+  36c: 1.5h=0.00250, 3h=0.00500, eps=0.00750, 3h<=eps: True
+  G-theta slow rebound (v_reb=0.002, gap_0=0.0045): t_hold=0.0, gap=0.0045, theta_gap=7.47 deg
+  G-theta slow rebound (v_reb=0.002, gap_0=0.0045): t_hold=1.0, gap=0.0065, theta_gap=4.37 deg
+  G-theta slow rebound (v_reb=0.002, gap_0=0.0045): t_hold=2.0, gap=0.0085, theta_gap=0.00 deg
+
+=== [6] P3-02 (HERTZ EXACT SUBSURFACE YIELD), P3-04 (STEPS & 2B MEDIAN), & STAGE 2C JSON ===
+Hertz: R*=0.025714, E*=1.253918
+  draft (p0=sy):     a=0.001641, a/R*=0.0638, a/h=[0.328, 0.492, 0.656, 0.984, 1.312]
+  2D code J2 (1.923sy): a=0.003154, a/R*=0.1227, a/h=[0.631, 0.946, 1.262, 1.893, 2.523]
+  3D pl-str  (1.914sy): a=0.003141, a/R*=0.1221, a/h=[0.628, 0.942, 1.256, 1.884, 2.512]
+Single-disk H=0.0630, u_pinch=0.02920, net_disk_comp=39.50% D_SE
+Phase sums (ceil per phase vs ceil total):
+  A (36c dt)    : sum_per_phase= 22404 [5535, 3339, 6852, 6678] vs ceil_total= 22402
+  At (24c dt)   : sum_per_phase= 14936 [3690, 2226, 4568, 4452] vs ceil_total= 14935
+  At (24c dt/2) : sum_per_phase= 29870 [7379, 4452, 9135, 8904] vs ceil_total= 29869
+  At (24c dt/4) : sum_per_phase= 59739 [14758, 8904, 18270, 17807] vs ceil_total= 59738
+  D1 (24c dt)   : sum_per_phase= 21808 [3690, 9098, 4568, 4452] vs ceil_total= 21806
+  D2 (24c dt)   : sum_per_phase= 14936 [3690, 2226, 4568, 4452] vs ceil_total= 14935
+  B (12c, 24c): 1113, 2226
+  D2 static friction threshold tan(5 deg) = 0.087489
+Stage 2B (n=32): min=34.8310, median=43.2116, max=45.4364 ms/step, max_ms/pt=0.014719
+Stage 2C C3-01: domain_exit=18 (F=16/18, S=2/18)
+Stage 2C C3-13 #1 (s202 mu0.5 F win):  0.175815 -> 0.237056 -> 0.232132 (STABLE_MONOTONE_LE_5PCT)
+Stage 2C C3-13 #2 (s101 mu0.5 F peak): 0.356499 -> 0.395057 -> 0.379437 (STABLE_MONOTONE_LE_5PCT)
+G-C R_grid(0.5)=0.843039, R_grid(3.0)=1.947368; R_dt(0.5)=1.414214, R_dt(3.0)=8.0

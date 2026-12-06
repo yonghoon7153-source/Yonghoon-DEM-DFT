@@ -1,0 +1,321 @@
+# Verified Code Line Snapshot at Review Pin 1255e9743 (read-only excerpts)
+
+=== scripts/coating_mpm_impact_pilot.py ===
+-- L73..L81 --
+  73:     h_cell = 1.0 / float(grid)
+  74:     cutoff = am.radius + 1.5 * h_cell
+  75:     dx = xy[active, 0] - float(am.x[0])
+  76:     dy = xy[active, 1] - float(am.x[1])
+  77:     d2 = dx * dx + dy * dy
+  78:     hits = np.flatnonzero(d2 <= cutoff * cutoff)
+  79:     if len(hits) == 0:
+  80:         return dict(jn_sum=0.0, jt_abs_sum=0.0, coulomb_excess=0.0, active_nodes=0, min_node_jn=0.0)
+  81: 
+-- L105..L111 --
+ 105:         cand_ny[p] = ny
+ 106:         cand_dist[p] = dist_eff
+ 107:         cand_allow[p] = max(dist - am.radius, 0.0) / dt
+ 108:         cand_inv_n[p] = inv_mk + inv_mr
+ 109:         cand_inv_t[p] = inv_mk + inv_mr + (dist_eff * dist_eff) * inv_ir
+ 110: 
+ 111:     jn_acc = np.zeros(n_cand, dtype=float)
+-- L130..L140 --
+ 130:                 jn_acc[p] += djn
+ 131:             else:
+ 132:                 v_close = -v_n - cand_allow[p]
+ 133:                 jn_new = max(0.0, jn_acc[p] + v_close / cand_inv_n[p])
+ 134:                 djn = jn_new - jn_acc[p]
+ 135:                 jn_acc[p] = jn_new
+ 136: 
+ 137:             if djn != 0.0:
+ 138:                 gv[k, 0] += (djn / mk) * nx
+ 139:                 gv[k, 1] += (djn / mk) * ny
+ 140:                 if inv_mr > 0.0:
+-- L181..L213 --
+ 181: def project_top_blade_unilateral(xy, mass, gv, y_blade, vx_blade, vy_blade, dt, grid, mu=0.5):
+ 182:     """Strictly unilateral Coulomb horizontal blade at y = y_blade pushing downward (-y).
+ 183: 
+ 184:     Normal pointing into SE is (0, -1). Blade never pulls SE upward (jn >= 0 always).
+ 185:     Returns (jn_sum, jt_sum) where jn_sum >= 0 is downward normal impulse on SE.
+ 186:     """
+ 187:     h_cell = 1.0 / float(grid)
+ 188:     pad = 1.0 * h_cell
+ 189:     hits = np.flatnonzero((mass > 0.0) & (xy[:, 1] >= y_blade - pad))
+ 190:     if len(hits) == 0:
+ 191:         return 0.0, 0.0
+ 192:     jn_sum = 0.0
+ 193:     jt_sum = 0.0
+ 194:     for k in hits:
+ 195:         mk = float(mass[k])
+ 196:         gap = max(y_blade - float(xy[k, 1]), 0.0)
+ 197:         allow = gap / dt
+ 198:         # Approach velocity into blade: (gv_y - vy_blade) - allow > 0
+ 199:         v_close = (float(gv[k, 1]) - vy_blade) - allow
+ 200:         if v_close <= 0.0:
+ 201:             continue
+ 202:         jn = mk * v_close
+ 203:         gv[k, 1] -= v_close
+ 204:         jn_sum += jn
+ 205:         if mu > 0.0:
+ 206:             v_slip = float(gv[k, 0]) - vx_blade
+ 207:             jt_stick = -mk * v_slip
+ 208:             lim = mu * jn
+ 209:             jt = max(-lim, min(lim, jt_stick))
+ 210:             gv[k, 0] += jt / mk
+ 211:             jt_sum += jt
+ 212:     return jn_sum, jt_sum
+ 213: 
+-- L219..L232 --
+ 219: def seed_single_se_disk(center, radius, grid):
+ 220:     """Seed MPM material points at 0.5/grid spacing with exact disk area."""
+ 221:     spacing = 0.5 / float(grid)
+ 222:     k = math.ceil(float(radius) / spacing)
+ 223:     local = np.arange(-k, k + 1) * spacing
+ 224:     pts = np.array([
+ 225:         (center[0] + dx, center[1] + dy)
+ 226:         for dx in local
+ 227:         for dy in local
+ 228:         if dx * dx + dy * dy <= radius * radius
+ 229:     ], dtype=float)
+ 230:     vols = np.full(len(pts), math.pi * float(radius) ** 2 / len(pts), dtype=float)
+ 231:     return pts, vols
+ 232: 
+-- L316..L324 --
+ 316:     def total_angular_momentum(self):
+ 317:         # Exact APIC total angular momentum: orbital (x x v) + quadratic B-spline affine spin D_p (C_10 - C_01)
+ 318:         d_p = 1.0 / (4.0 * float(self.grid) * float(self.grid))
+ 319:         l_se = float(np.sum(self.volume * (
+ 320:             self.x[:, 0] * self.v[:, 1] - self.x[:, 1] * self.v[:, 0]
+ 321:             + d_p * (self.affine[:, 1, 0] - self.affine[:, 0, 1])
+ 322:         )))
+ 323:         l_am = 0.0
+ 324:         if not math.isinf(self.am.mass):
+-- L690..L696 --
+ 690:                 st = stepper.step(blade=(y_blade, vxb, vyb))
+ 691:                 p_bn = (st["blade_jn"] / dt) / (sigma_y * d_se)
+ 692:                 p_bt = (st["blade_jt"] / dt) / (sigma_y * d_se)
+ 693:                 f_amn = (st["am_jn"] / dt) / (sigma_y * d_se)
+ 694:                 min_blade_n = min(min_blade_n, p_bn)
+ 695:                 min_am_n = min(min_am_n, f_amn)
+ 696: 
+
+=== scripts/coating_mpm_cluster_stage2c.py ===
+-- L238..L255 --
+ 238: def _compute_conformal_arc_deg_width(
+ 239:     x: np.ndarray,
+ 240:     am_center: np.ndarray,
+ 241:     am_radius: float,
+ 242:     obs_width: float,
+ 243: ) -> tuple[float, int]:
+ 244:     """Angular span (deg) of SE material points within am_radius + obs_width of curved AM."""
+ 245:     dx = x[:, 0] - float(am_center[0])
+ 246:     dy = x[:, 1] - float(am_center[1])
+ 247:     dist = np.sqrt(dx * dx + dy * dy)
+ 248:     near = dist <= (float(am_radius) + float(obs_width))
+ 249:     n_near = int(np.count_nonzero(near))
+ 250:     if n_near < 2:
+ 251:         return 0.0, n_near
+ 252:     ang = np.arctan2(dx[near], dy[near])
+ 253:     span_deg = float(np.degrees(np.max(ang) - np.min(ang)))
+ 254:     return span_deg, n_near
+ 255: 
+-- L470..L474 --
+ 470: 
+ 471:     min_am_surface_gap = float(np.min(np.linalg.norm(se_centers - am_center[None, :], axis=1)) - (R_AM + R_SE))
+ 472:     obs_width_grid = 1.5 / float(grid)
+ 473: 
+ 474:     dt_cfl: float | None = None
+-- L499..L521 --
+ 499:         mat = engine.solver.model
+ 500:         dt_cfl = float(engine.u6b.step_size(type("S", (), {"DIAMETER": D_SE, "model": mat})(), int(cells)))
+ 501:         dt_nominal = float(dt_scale) * dt_cfl
+ 502:         c_s = math.sqrt(mat.MU / mat.RHO)
+ 503:         v_blade = float(0.03 * c_s)
+ 504:         t_pinch = u_pinch / v_blade
+ 505:         t_shear = (u_shear / v_blade) if u_shear > 0.0 else 0.0
+ 506:         t_rel = u_rel / v_blade
+ 507:         t_hold_free = ((HOLD_FREE_DIST_FRAC * h_clust0) / v_blade) if schedule_mode == "stage2c_exact" else 0.0
+ 508:         w_win = (WINDOW_DIST_FRAC * h_clust0) / v_blade
+ 509:         t_common_25 = u_common_25 / v_blade
+ 510: 
+ 511:         if n_steps_override is None:
+ 512:             n_pinch = int(math.ceil(t_pinch / dt_nominal))
+ 513:             n_shear = int(math.ceil(t_shear / dt_nominal)) if t_shear > 0.0 else 0
+ 514:             n_rel = int(math.ceil(t_rel / dt_nominal))
+ 515:             n_hold = int(math.ceil(t_hold_free / dt_nominal)) if t_hold_free > 0.0 else 0
+ 516:             if schedule_mode == "stage2c_exact":
+ 517:                 dt_pinch = t_pinch / float(n_pinch)
+ 518:                 dt_shear = (t_shear / float(n_shear)) if n_shear > 0 else 0.0
+ 519:                 dt_rel = t_rel / float(n_rel)
+ 520:                 dt_hold = (t_hold_free / float(n_hold)) if n_hold > 0 else 0.0
+ 521:             else:
+-- L1797..L1802 --
+1797:         mat = engine.solver.model
+1798:         grid = int(contract["grid"])
+1799:         sigma_y = 0.04 * mat.E
+1800:         v_blade = float(contract["v_blade"])
+1801:         am_center = contract["am_center"].copy()
+1802:         se_centers = contract["se_centers0"].copy()
+-- L1816..L1821 --
+1816:         v = np.zeros_like(x)
+1817:         affine = np.zeros((len(x), 2, 2), dtype=float)
+1818:         elastic = np.broadcast_to(np.eye(2), affine.shape).copy()
+1819:         fields = np.zeros_like(se_ids) if single_field else se_ids.copy()
+1820:         boundary = cl.build_cluster_boundary(floor, x, se_ids, se_centers, R_SE, single_field)
+1821:         projector = None
+-- L1933..L1947 --
+1933:                     try:
+1934:                         nodes, weights, gradient, offset = mat.stencil(x, grid)
+1935:                     except ValueError as exc:
+1936:                         if "left supported grid" in str(exc):
+1937:                             arm_status = f"DOMAIN_EXIT_{phase}"
+1938:                             domain_exit_info = {
+1939:                                 "exit_phase": phase,
+1940:                                 "exit_step": steps_done + 1,
+1941:                                 "exit_reason": str(exc),
+1942:                                 "x_bounds": [round(float(x[:, 0].min()), 6), round(float(x[:, 0].max()), 6)],
+1943:                                 "y_bounds": [round(float(x[:, 1].min()), 6), round(float(x[:, 1].max()), 6)],
+1944:                             }
+1945:                             stopped_early = True
+1946:                             break
+1947:                         raise
+-- L1954..L2005 --
+1954:                     key, slots = np.unique((fields[:, None] * nn + nodes).ravel(), return_inverse=True)
+1955:                     slots = slots.reshape(weights.shape)
+1956:                     wm = volume[:, None] * weights
+1957:                     transfer = volume[:, None, None] * (affine - dt_ph * 4.0 * grid * grid * mat.stress(elastic))
+1958:                     momentum = wm[:, :, None] * v[:, None, :] + weights[:, :, None] * np.einsum(
+1959:                         "pij,pqj->pqi", transfer, offset
+1960:                     )
+1961:                     flat = slots.ravel()
+1962: 
+1963:                     mass = np.bincount(flat, weights=wm.ravel(), minlength=len(key))
+1964:                     mom = np.column_stack(
+1965:                         [np.bincount(flat, weights=momentum[:, :, d].ravel(), minlength=len(key)) for d in range(2)]
+1966:                     )
+1967:                     grad = np.column_stack(
+1968:                         [
+1969:                             np.bincount(flat, weights=(-volume[:, None] * gradient[:, :, d]).ravel(), minlength=len(key))
+1970:                             for d in range(2)
+1971:                         ]
+1972:                     )
+1973:                     gv = np.divide(mom, mass[:, None], out=np.zeros_like(mom), where=mass[:, None] > 0.0)
+1974:                     node = key % nn
+1975:                     xy = np.column_stack(np.divmod(node, grid + 1)) / float(grid)
+1976: 
+1977:                     wall = boundary.bind(x, weights, offset, slots, grid, 0.05, dt_ph)
+1978: 
+1979:                     if projector is not None:
+1980:                         cnt = np.bincount(se_ids, minlength=n_disks)
+1981:                         cur_c = np.column_stack(
+1982:                             [np.bincount(se_ids, weights=x[:, d], minlength=n_disks) / cnt for d in range(2)]
+1983:                         )
+1984:                         projector.project(boundary, dt_ph, key // nn, node, mass, grad, gv, cur_c, mu)
+1985: 
+1986:                     st1 = pilot.project_disk_se_contact(xy, mass, gv, am, dt_ph, grid, mu=mu, bilateral=False, n_sweeps=6)
+1987:                     j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt_ph, grid, mu=mu)
+1988:                     st2 = pilot.project_disk_se_contact(xy, mass, gv, am, dt_ph, grid, mu=mu, bilateral=False, n_sweeps=6)
+1989: 
+1990:                     vel_s = gv[slots]
+1991:                     v = np.einsum("pq,pqi->pi", weights, vel_s)
+1992:                     affine = 4.0 * grid * grid * np.einsum("pq,pqi,pqj->pij", weights, vel_s, offset)
+1993:                     x = x + dt_ph * v
+1994:                     elastic = mat.plastic_project((np.eye(2) + dt_ph * affine) @ elastic)
+1995:                     wall.transport(gv)
+1996: 
+1997:                     if not np.isfinite(x).all():
+1998:                         raise ArithmeticError(f"nonfinite SE state in {arm_id} step {steps_done}")
+1999: 
+2000:                     p_bn = (j_bn / dt_ph) / (sigma_y * D_SE * 3.0)
+2001:                     p_bt = (j_bt / dt_ph) / (sigma_y * D_SE * 3.0)
+2002:                     f_amn = ((st1["jn_sum"] + st2["jn_sum"]) / dt_ph) / (sigma_y * D_SE * 3.0)
+2003:                     min_blade_n = min(min_blade_n, p_bn)
+2004:                     min_am_n = min(min_am_n, f_amn)
+2005: 
+
+=== scripts/coating_mpm_cluster_pilot.py ===
+-- L45..L51 --
+  45: def build_7disk_se_cluster(am_center, r_am, r_se, grid):
+  46:     """Deterministic non-overlapping 7-disk SE agglomerate nestled on curved AM crown."""
+  47:     gap_surf = 0.6 / float(grid)
+  48:     gap_dd = 0.0025  # small positive separation so initial Z0 == 0 strictly
+  49:     pitch = 2.0 * r_se + gap_dd
+  50:     r_orb = r_am + r_se + gap_surf
+  51:     # Row 0 (bottom 2 disks nestled symmetrically around AM crown at +-dtheta)
+-- L83..L90 --
+  83: def seed_cluster_disks(centers, r_se, grid):
+  84:     xs, ids, vols = [], [], []
+  85:     for idx, c in enumerate(centers):
+  86:         pts, v = pilot.seed_single_se_disk(c, r_se, grid)
+  87:         xs.append(pts)
+  88:         ids.append(np.full(len(pts), idx, dtype=int))
+  89:         vols.append(v)
+  90:     return np.vstack(xs), np.concatenate(ids), np.concatenate(vols)
+
+=== scripts/dem_suyoung_sf2d_dev.py ===
+-- L45..L51 --
+  45: def stencil(x, grid):
+  46:     base = np.floor(x * grid - .5).astype(int)
+  47:     if np.any(base < 0) or np.any(base + 2 > grid):
+  48:         raise ValueError('material point left supported grid')
+  49:     f = x * grid - base
+  50:     weights = np.stack((.5*(1.5-f)**2, .75-(f-1)**2, .5*(f-.5)**2),axis=1)
+  51:     derivatives = np.stack((f-1.5, -2*(f-1), f-.5),axis=1)*grid
+-- L63..L82 --
+  63: def stress(F):
+  64:     U,s,Vh=np.linalg.svd(F)
+  65:     J=np.prod(s,axis=1)
+  66:     if np.any(np.linalg.det(F)<=0) or not np.isfinite(F).all():
+  67:         raise ValueError('inverted/nonfinite deformation')
+  68:     R=U@Vh
+  69:     return 2*MU*((F-R)@np.swapaxes(F,1,2)) + np.eye(2)[None,:,:]*(LAM*J*(J-1))[:,None,None]
+  70: 
+  71: 
+  72: def plastic_project(F):
+  73:     if not np.isfinite(F).all() or np.any(np.linalg.det(F)<=0):
+  74:         raise ValueError('inverted/nonfinite trial deformation')
+  75:     U,s,Vh=np.linalg.svd(F)
+  76:     if np.any(s<=1e-8) or np.any(s>=1e4): raise ValueError('singular/extreme deformation')
+  77:     strain=np.log(s); mean=strain.mean(axis=1,keepdims=True); dev=strain-mean
+  78:     norm=np.linalg.norm(dev,axis=1,keepdims=True)
+  79:     scale=np.minimum(1.0,(YIELD/(2*MU))/np.maximum(norm,1e-30))
+  80:     vals=np.exp(mean+dev*scale)
+  81:     return (U*vals[:,None,:])@Vh
+  82: 
+
+=== scripts/suyoung_u6_first_dev.py ===
+-- L18..L29 --
+  18: def load_material():
+  19:     # Isolate the 3a parameters from callers using the four-disk defaults.
+  20:     path = Path(__file__).with_name("dem_suyoung_sf2d_dev.py")
+  21:     spec = importlib.util.spec_from_file_location("suyoung_development_material", path)
+  22:     module = importlib.util.module_from_spec(spec)
+  23:     spec.loader.exec_module(module)
+  24:     module.E, module.NU, module.RHO = 1., .45, 1.
+  25:     module.MU = module.E / (2 * (1 + module.NU))
+  26:     module.LAM = module.E * module.NU / ((1 + module.NU) * (1 - 2 * module.NU))
+  27:     module.YIELD = .04 * math.sqrt(2 / 3)
+  28:     return module
+  29: 
+
+=== scripts/suyoung_u6b_dev.py ===
+-- L63..L66 --
+  63: def step_size(solver, cells):
+  64:     return .35 / (round(cells / solver.DIAMETER) *
+  65:                   math.sqrt(solver.model.LAM + 2 * solver.model.MU))
+  66: 
+
+=== docs/reviews/suyoung_floor_contact_20261123/material_floor.py ===
+-- L156..L161 --
+ 156:     def transport(self, gv):
+ 157:         material_velocity = np.einsum("sq,sqi->si", self.coefficients, gv[self.slots])
+ 158:         self.boundary.positions += self.dt*material_velocity
+ 159:         if not np.isfinite(self.boundary.positions).all():
+ 160:             raise ArithmeticError("nonfinite material boundary")
+ 161: 
+
+=== docs/reviews/suyoung_next_registrations_20261125/driver/driver.py ===
+-- L84..L86 --
+  84: THREAD_VARIABLES = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS",
+  85:                     "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+  86: 
