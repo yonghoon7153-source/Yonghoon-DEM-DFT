@@ -8,3 +8,4 @@ key	slug	input_tokens	cached_tokens	output_tokens	reasoning_tokens	rc	response_i
 1	vajja2027_image_based_tortuosity_bayesian_regression	80918	16877	114729	69038	0	msg_011ChkRru9Bqmw4U9bR3frUN	16877	0	2.5541	[가림]	end_turn	2026-12-06T21:11:50
 3	nam2026_particle_packing_theory_assb_composite_electrode	275565	16877	42828	24494	0	msg_011ChkURsbpX8n5Xce6p8hUV	16877	0	1.8947	[가림]	end_turn	2026-12-06T21:35:32
 9	dahari2026_calendering_microstructure_rate_data_fused_imaging	168334	16877	23752	11910	0	msg_011ChkUtr1aThf5ZLUjyt8WB	16877	0	1.0842	[가림]	end_turn	2026-12-06T21:39:01
+10	xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes	150633	0	123015	69468	0	msg_011ChkbDmr2VxwTario2Lwa7	0	16877	3.1303	[가림]	end_turn	2026-12-06T23:15:29
