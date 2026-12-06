@@ -1,0 +1,53 @@
+# litdb 묶음 2026-12-06 — DEM 관련 네 편 (2 · 3 · 6 · 9) · Claude API · litdb 프로필
+
+- **요청**: 1저자 12-06 — Claude API 크레딧으로 논문 에이전트 (이 세션 토큰은 쓰지 않는다) · 크롭 다듬기 · 정본 반영 = 메인 세션.
+  2 · 3 = 1저자 강조 (카드가 나오면 같이 읽는다 — 우리 DEM 에 가져다 쓸 곳) · 6 · 9 = 평소 카드. 1저자가 이어 주는 편은 같은 목록에 붙인다.
+- **목록**: `litdb/_curation/api_litdb_list_20261206.json` (dir = `litdb/inbox/dem_api_20261206`). slug · 서지 = 원문 첫 쪽에서 확인 · 못 본 것은 `[미확인]`.
+  중복 확인 (12-06) = 정본 `litdb/papers/*.md` · `INDEX*.md` · `_curation/` 에서 DOI · 제목 낱말 0 건.
+- **키**: Claude API 키는 클라우드 비밀 (Network secrets) 에 넣을 수 없다 (`api.anthropic.com` 요청에는 넣어 주지 않는다 · 환경 설정 문서) →
+  12-01 묶음 (`../batch_2026_12_01_api_claude/README.md`) 처럼 **1저자 PC (WSL) 셸에서 `read -rs`** 로 넣는다.
+  키 갱신 = Console 에서 새 키를 만들어 그 자리에 붙여 넣고, 옛 키는 Console 에서 끈다. 키를 파일 · 명령 줄 인자 · 채팅에 쓰지 않는다.
+
+## 클라우드 DRY 시험 (12-06 · 돈 안 듦 · 보내지 않음)
+
+| key | slug | 결과 | 요청 크기 (상한 32 MB) |
+|---|---|---|---|
+| 2 | `wang2026_sodium_gradient_electrode_dem_biobjective_optimization` | 지시문 · 요청 사본 만들어짐 · 크롭 43 장 중 첨부 9 | 20.3 MB |
+| 3 | `nam2026_particle_packing_theory_assb_composite_electrode` | 같음 · 크롭 72 장 중 첨부 8 | 29.0 MB |
+| 6 | `chang2026_li_percolation_interfacial_resistance_cathode_diagnostic` | **보류 (rc 10)** — 글 층 'proprietary' 두 곳 (p2 · p6) | — |
+| 9 | `dahari2026_calendering_microstructure_rate_data_fused_imaging` | 지시문 · 요청 사본 만들어짐 · 크롭 11 장 중 첨부 10 | 18.2 MB |
+
+- 6 번 보류 = 오탐. 두 곳 모두 본문 문장의 낱말이다 ("rather than proprietary compositional details" · "restricted disclosure of proprietary CAM surface information") — 배포 제한 표지 아님 (메인 세션 확인) → 6 번만 `NOMARKCHECK=1`.
+- 3 번 부속: `Sup2)` = 그림 원자료 xlsx 4 개 (zip) · `Sup3)` = 공개 코드 저장소 주소 (txt). 실행기는 PDF 만 보낸다 — 두 부속은 같은 폴더에 둬도 되고, 같이 읽을 때 메인 세션이 따로 본다.
+
+## 1저자 PC (WSL) 에서 돌리기
+
+```bash
+cd ~/litdb-api && git pull --ff-only
+mkdir -p litdb/inbox/dem_api_20261206
+# 이 폴더에 PDF — 이름 앞머리 그대로: '2. <원제>.pdf' · '2. Sup) <원제>.pdf' · '3. …' · '3. Sup) …' · '6. …' · '6. Sup) …' · '9. …'
+export PROFILE=litdb ENGINE=anthropic LIST_JSON=litdb/_curation/api_litdb_list_20261206.json MAXOUT=128000
+DRY=1 bash tools/litdb/run_space_codex.sh 2 3 6 9       # 돈 안 듦 · 6 번 '보류' 는 정상
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY # 키 붙여 넣고 Enter (화면에 안 보임)
+COUNT=1 bash tools/litdb/run_space_codex.sh 2 3 9       # 입력 토큰 · 어림 $ (생성 없음)
+bash tools/litdb/run_space_codex.sh 2 3 9               # 한 편 수 분 ~ 수십 분 · 한 시간 안에 이어 돌리면 지시문 캐시 읽기
+NOMARKCHECK=1 bash tools/litdb/run_space_codex.sh 6     # 6 번 ('proprietary' = 본문 낱말 · 확인함)
+unset ANTHROPIC_API_KEY
+```
+
+- `MAXOUT=128000` 을 꼭 붙인다 (실행기 기본값이 아직 100000 — 12-01 1 편이 여기서 끊겼다).
+- 출력 상한에서 끊긴 편 (rc 5 · `stop_reason max_tokens`) 만 `CONT=1 bash tools/litdb/run_space_codex.sh <key>` — 처음부터 다시 돌리지 않는다 (두 번 청구).
+- 그 밖의 종료 코드 · 변수 = 12-01 README 의 표와 같다.
+
+## 결과 보내기 (ZIP · 이 묶음 네 편만)
+
+```bash
+cd ~/litdb-api && shopt -s nullglob
+S=$(python3 -c 'import json; print(" ".join(i["slug"] for i in json.load(open("litdb/_curation/api_litdb_list_20261206.json", encoding="utf-8"))["items"]))')
+F=(); for s in $S; do [ -f "litdb/papers/$s.md" ] && F+=("litdb/papers/$s.md"); [ -d "litdb/figures/$s" ] && F+=("litdb/figures/$s"); F+=(_api_runs/anthropic_"$s".*); done
+F+=(_api_runs/anthropic_ledger.tsv litdb/_curation/api_litdb_list_20261206.json)
+grep -rl 'sk-ant' "${F[@]}" 2>/dev/null && echo '■ 키 흔적 — 보내지 않는다'    # 아무것도 안 나와야 한다
+zip -r ~/claude_dem_api_20261206.zip "${F[@]}"
+```
+
+- PDF 는 넣지 않는다. 메인 세션이 받아 원문 · 크롭과 대조하고, 크롭을 다듬어 INDEX · comparison 에 잇는다.

@@ -1,0 +1,37 @@
+{
+ "note": "PROFILE=litdb ENGINE=anthropic 실행 목록 (2026-12-06 · 1저자 Claude API 크레딧 · DEM 관련 네 편 · 1저자가 이어 주는 편은 같은 목록에 붙인다) — tools/litdb/run_space_codex.sh 가 LIST_JSON= 으로 읽는다 (방법 = batch_2026_12_06_api_claude/README.md). key = PDF 파일 이름 앞머리 ('2. <원제>.pdf' · SI 는 '2. Sup) <원제>.pdf') · dir = 이 묶음 폴더. slug = 원문 첫 쪽에서 확인한 1 저자 성 · 연도. 서지 = 원문 첫 쪽 그대로 · 못 본 것은 [미확인]. purpose = digest '## 0.' 절에서 답할 질문 · '1저자 강조' 두 편 (2 · 3) 은 카드가 나오면 1저자와 같이 읽는다.",
+ "items": [
+  {
+   "key": "2",
+   "slug": "wang2026_sodium_gradient_electrode_dem_biobjective_optimization",
+   "title": "Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes",
+   "venue": "Y. Wang, R. Xu, J. Wang, X. Hu, H. Teng, P. Liu, Q. Zheng · Journal of Energy Chemistry (2026 · Journal Pre-proof) · DOI 10.1016/j.jechem.2026.11.034",
+   "purpose": "(1저자 강조 — 같이 읽을 논문) DEM 으로 전극을 쌓아 (stacking) 경사 전극을 만든 방법을 우리 DEM (LIGGGHTS 압축 침대 · 층상 침대 · 후막 · 층상 복합 양극 계획) 에 참고하려고 읽는다 — ① 입자 생성 · 쌓기 절차 (삽입 방식 · 침강 · 압축 순서 · 판 속도 · 목표 압력 또는 두께) · 입자 크기 분포 · 접촉 모델과 매개변수 값 (탄성률 · 마찰 · 점착 · 시간 간격) 과 그 출처 ② 경사 (층마다 조성 · 입자 크기 · 기공) 를 어떻게 만들고 층 경계를 어떻게 다뤘는지 ③ '이질 모델 (heterogeneous model)' 이 무엇을 어떻게 잇는지 (DEM → 기하 → 전기화학 모델 · 넘긴 양 · 해상도) ④ 이중 목적 최적화 (목적 둘 · 설계 변수 · 방법 · 파레토 결과 · 고른 설계) ⑤ 실험 검증 (무엇과 대조 · 오차) ⑥ 한계 · 우리가 가져다 쓸 수 있는 것과 없는 것 (Na 이온 · 전해질 종류 확인).",
+   "dir": "litdb/inbox/dem_api_20261206"
+  },
+  {
+   "key": "3",
+   "slug": "nam2026_particle_packing_theory_assb_composite_electrode",
+   "title": "Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory",
+   "venue": "S. W. Nam, Y. Shim, D. Lee, G.-J. Lee, J. Yeom, E. Choi, J. A. Gu, K. Kim, J. Song, S. H. Choi, W. Cho, D.-J. Yoo · Nature Energy (2026) · DOI 10.1038/s41560-026-02168-6",
+   "purpose": "(1저자 강조 — 같이 읽을 논문) 입자 충전 이론으로 전고체 복합 양극의 성능 한계를 진단 · 극복한 방법을 우리 DEM 결과 (기공 ↔ AM 함량의 Furnas dip · 크기비 · SE 퍼콜레이션 · 이온 경로의 수송 tortuosity · 접촉 수) 와 대조하려고 읽는다 — ① 쓴 충전 이론 (식 · 가정 · 입력 = 입자 크기 · 분포 · 부피 분율 · 출력 = 충전 밀도 · 공극 · 접촉) 과 매개변수 값 · 출처 ② 성능 한계 진단 지표 (이온 · 전자 경로 · 활물질 이용률) 와 실측 (로딩 · AM 분율 · 압력 · 전도도 · 용량 · 율) ③ 한계를 넘은 설계 (입자 크기 조합 · 조성) 와 그 근거 ④ 미세구조 분석 (영상 · 분할 · 지표 정의 — SI · 그림 원자료 · 공개 코드 저장소) ⑤ 우리 DEM 이 같은 조성 · 크기비에서 낼 수 있는 숫자와 대조할 표 (조건 · 값 · 단위).",
+   "dir": "litdb/inbox/dem_api_20261206"
+  },
+  {
+   "key": "6",
+   "slug": "chang2026_li_percolation_interfacial_resistance_cathode_diagnostic",
+   "title": "Unraveling li-ion percolation and interfacial resistance in sulfide-based all-solid-state batteries: A quantitative diagnostic tool for cathode composite analysis",
+   "venue": "C. Chang, Y. J. Kim, M. Lee, S. Kim, L. Y. Choi, S. Han, J. Jang · Chemical Engineering Journal 547 (2026) 180265 · DOI [미확인]",
+   "purpose": "황화물 전고체 양극 복합체의 Li 이온 퍼콜레이션과 계면 저항을 정량 진단하는 방법을 우리 σ_ion 모델 (퍼콜레이션 문턱 · 배위수 · 접촉 협착 저항 · SE–AM 계면 저항) 과 대조하려고 읽는다 — 진단 방법 (측정 · 셀 · 등가 회로 · 분해 식) · 조성 · 압력 · 입자 크기 조건 · 퍼콜레이션 문턱 값 · 계면 저항 크기와 단위 · 실측 이온 전도도 · 한계.",
+   "dir": "litdb/inbox/dem_api_20261206"
+  },
+  {
+   "key": "9",
+   "slug": "dahari2026_calendering_microstructure_rate_data_fused_imaging",
+   "title": "Can Electrode Microstructure Explain Rate Performance? Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling",
+   "venue": "A. Dahari, N. E. Courtier, T. Lombardo, B. Winiarski, S. Daubner, E. Yerumoh, D. A. Howey, A. A. Franco, S. J. Cooper · 2026-11-30 판 원고 (게재처 [미확인])",
+   "purpose": "캘린더링 → 미세구조 → 율 특성을 데이터 융합 3D 영상과 전기화학 모델로 잇는 방법을 우리 압축 침대 (DEM · MPM) · tortuosity (기하 · 수송 구분) · COMSOL 입력과 대조하려고 읽는다 — 영상 방법 (장비 · 해상도 · 융합 · 분할) · 미세구조 지표 정의와 값 (기공 · tortuosity · 비표면 · 탄소 결합제 상) · 모델 (차원 · 입력 · 보정) · 결론 (미세구조가 율 특성을 어디까지 설명하는가) · 공개 데이터 · 코드.",
+   "dir": "litdb/inbox/dem_api_20261206"
+  }
+ ]
+}
