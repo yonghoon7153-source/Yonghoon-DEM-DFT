@@ -4031,10 +4031,11 @@
   ]
  },
  "sakuda2013_sulfide_mechanical_property": {
-  "figures": 5,
+  "figures": 8,
   "generated": "2026-08-05",
   "pdfs": [
-   "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+   "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf"
   ]
  },
  "sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking": {

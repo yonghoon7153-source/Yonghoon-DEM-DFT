@@ -8,7 +8,8 @@
 
 > slug `sakuda2013_sulfide_mechanical_property` · DOI `10.1038/srep02261` · type `exp` (압축시험 + 초음파 E + EIS + 셀) ·
 > PDF `48827b6a-05._Sulfide_Solid_Electrolyte_with_Favorable_Mechanical_Property_for_AllSolidState_Lithium_Battery.pdf` ·
-> digested `2026-06-26` · status ✅ (본문 5쪽 전체; SI = Supplementary Fig S1–S3은 PDF에 미첨부 — 본문 인용만 존재)
+> digested `2026-06-26` · SI 보강 `2026-12-06` · status ✅ (본문 5쪽 전체 · SI 4 쪽 = Supplementary Fig. S1–S3 원문 대조 → 맨 끝 'SI 보강' 절 ·
+> 옛 표기 "SI 는 PDF 에 미첨부 — 본문 인용만" 은 12-06 해소)
 >
 > 🔎 **원문 대조 2026-10-21** — 사용자가 PDF 를 다시 올렸다 (`1852c758-05._Sulfide_…_All-Solid-State_Lithium_Battery.pdf` · 5 pp ·
 > sha256 `cc61f8c0…68dd3182`). 본문 전체를 이 digest 와 대조했다 — **ρ = 1.88 g/cm³ 는 75Li₂S·25P₂S₅ 를 약 200 ℃ 로 열간프레스한
@@ -62,7 +63,7 @@ pressure sintering"(Li⁺·PS₄³⁻ 이온이 입계로 확산·회전)으로 
 | σ vs 압력 (Fig 4) | ~10⁻⁵서 시작 → **70 MPa서 ~10⁻⁴로 급상승** → 360 MPa서 3.1 × 10⁻⁴로 점진 | 75Li₂S·25P₂S₅, 상온 EIS | **digitized + stated** | "increases dramatically to 10⁻⁴ at 70 MPa then gradually" — σ-vs-P가 밀도-vs-P와 같은 형태 |
 | bulk σ (열간프레스, 점선) | **3.4 × 10⁻⁴ S/cm** | hot-pressed 투명 펠릿 | **stated** | Fig 4 점선 기준 |
 | LLZO(산화물) σ (냉간프레스) | "측정 어려울 만큼 낮음(GB저항 매우 큼)" | Li₇La₃Zr₂O₁₂, 상온 가압 | **stated (정성)** | 황화물과 대비 — 산화물은 1000 ℃+ 소결 필요 |
-| ASSB 셀 용량 | **133 mAh g⁻¹** | LiCoO₂(SE-코팅) / graphite / Li₂S–P₂S₅, 11 mA g⁻¹, 360 MPa 셀 | **stated** | "relatively good cycle performance"(SI Fig S3) · 용량 분모 = **양극 복합체 질량(전해질 포함)** (p.4) |
+| ASSB 셀 용량 | **133 mAh g⁻¹** | LiCoO₂(SE-코팅) / graphite / Li₂S–P₂S₅, 11 mA g⁻¹, 360 MPa 셀 | **stated** | "relatively good cycle performance"(SI Fig S3) · ⚠ **SI Fig. S3 는 이 풀셀이 아니라 반쪽 셀 둘이다** (SI p.4 캡션): (a) SE 코팅 LiCoO₂ ‖ In 박 · 유지율 1 → 10 사이클 ≈ 100 → **96.0 %** · (b) SE 코팅 graphite ‖ Li–In · 1 → 50 사이클 ≈ 100 → **95.6 %** (SE = 80Li₂S·20P₂S₅ · 점 값 = PDF 벡터 좌표 판독 · 전류 · 전압창은 SI 에 없음) · 이 행의 LiCoO₂/graphite 풀셀 사이클 자료는 **SI 에도 없음** · 용량 분모 = **양극 복합체 질량(전해질 포함)** (p.4) |
 | 셀 시험 조건 | 0.13 mA cm⁻² (≈11 mA g⁻¹), 2.8–4.6 V, 상온, Ar | 셀 = 360 MPa 가압 3층 펠릿 | **stated (Methods)** | 양극=PLD로 80Li₂S·20P₂S₅ 코팅한 LiCoO₂ |
 | PSD (입자크기) | 유리 분말 **수 µm–10 µm** ("several to ten micrometers" · 이전 판 '수~수십 µm' 정정) | 75Li₂S·25P₂S₅ glass powder | **stated (정성)** | D10/D50/D90 수치 **없음** — 정성만 |
 | porosity / coverage / Z / Heckel P_y | **n/a** | — | — | 이 논문은 porosity·coordination·coverage·Heckel **수치 안 줌**(밀도 곡선만) |
@@ -103,7 +104,11 @@ pressure sintering"(Li⁺·PS₄³⁻ 이온이 입계로 확산·회전)으로 
 ## 6. Post-processing ★
 - **무엇**: (1) **상대밀도** = ρ_coldpress / ρ_glass(완전치밀 근사 = 열간프레스 투명 유리 펠릿 1.88 g/cm³ · 결정 아님) vs 압력 — *Heckel·porosity convention*의
   실험판(공극 = 1 − rel.density). (2) **초음파 펄스 E** (McSkimin). (3) **EIS σ** (Nyquist → bulk σ). (4) **Raman**(SI S1: 가압
-  전후 국소환경 거의 불변) + **XRD**(SI S2: 가압 후 비정질 유지 = 저온 소결, Tg보다 훨씬 낮은 온도서 치밀화). (5) **단면 SEM**(이온밀링).
+  전후 국소환경 거의 불변 — SI p.2 · 75Li₂S·25P₂S₅ 미가압 분말 · **370 MPa** · **480 MPa** 펠릿 세 스펙트럼의 주 피크가 모두 ≈ 420 cm⁻¹
+  · 위치 차 < 1 cm⁻¹ (PDF 벡터 판독 · 피크 귀속 문장은 SI 에 없음) · ⚠ 이 그림의 캡션은 'Supplementary Figure **S3**' 로 오식 인쇄)
+  + **XRD**(SI S2: 가압 후 비정질 유지 = 저온 소결, Tg보다 훨씬 낮은 온도서 치밀화 — SI p.3 · 같은 분말 가압 전 · **370 MPa** 가압 후 ·
+  2θ 10–80° (CuKα) 에 넓은 halo 둘 (≈ 17° · ≈ 30° · PDF 벡터 판독 · 넓어서 ±1°) 뿐 · 결정 피크 없음). (5) **단면 SEM**(이온밀링).
+  ⚠ SI 의 가압 370 · 480 MPa 는 본문 σ · 셀 압력 (360 MPa) 과 다른 값이다.
 - **도구**: Fritsch P7 볼밀, Solartron 147055BEC, 초음파 장비(JFCC), Hitachi E-3500 이온밀, PLD(양극 코팅).
 - **수치화·플롯**: 밀도-vs-P / σ-vs-P / E-vs-Li₂S% 3개 곡선. **porosity·coordination·coverage·tortuosity·Heckel-fit 수치 없음**
   (우리가 이 논문에서 가져올 수 있는 *직접* 수치는 **밀도-vs-P 곡선 + E 18–25/24 + σ 0.31/0.34 mS/cm** 뿐).
@@ -198,7 +203,8 @@ pressure sintering"(Li⁺·PS₄³⁻ 이온이 입계로 확산·회전)으로 
 - ⚠ **E는 hot-press 고밀도 펠릿서 초음파 측정**(공극 배제) = *재료 고유 E*. 우리 *압밀용 E_eff* (granular bed의 유효강성)와는
   **층위가 다름**(real-material E vs effective-bed E) — Sakuda 24는 우리 *real-bulk* 칸에만 매핑, E_eff 1.35와 직접 동일시 금지.
 - ⚠ **porosity·coordination·coverage·tortuosity·Heckel-fit 수치 없음** — 우리가 가져올 직접 수치는 밀도-vs-P 곡선 + E + σ 뿐.
-- ⚠ **2013년 초기 황화물 논문** — PSD(D10/50/90) 수치 없음(정성 "수~수십 µm"), SI(S1–S3) PDF 미첨부(본문 인용만).
+- ⚠ **2013년 초기 황화물 논문** — PSD(D10/50/90) 수치 없음(정성 "수~수십 µm" → §13-4 에서 "수 µm–10 µm" 로 정정), SI(S1–S3) =
+  정성 그림 셋 (Raman · XRD · 반쪽 셀 유지율 · 12-06 원문 대조) — 밀도 · E · PSD · porosity 수치는 **SI 에도 없음**.
 - ⚠ **시뮬레이션 없음** — frame[4] **외부 실험/물리 앵커**로만(우리 Kirchhoff/Holm·삼중항·MPM 변형장 우위 유지).
 - ⚠ **ρ_glass 1.88 은 열간프레스 *유리 펠릿* 밀도** — "결정 Li₃PS₄ 밀도" 로 인용 금지 (§13).
 
@@ -256,6 +262,46 @@ pressure sintering"(Li⁺·PS₄³⁻ 이온이 입계로 확산·회전)으로 
 - p.3: *"the Young's modulus of 50Li₂S·50P₂S₅ sulfide glass (**18 Pa**)"* → **18 GPa** (범위 18–25 GPa · Fig 5 와 맞춤).
 - 참고문헌 15: *"**McSram**, H. J. Pulse Superposition Method for Measuring Ultrasonic Wave Velocities in Solids. J. Acoust. Soc. Am. 33, 12–16 (1961)"*
   → 저자는 **McSkimin** (같은 제목 · 권 · 쪽).
+
+## SI 보강 (12-06 · 원문 SI 대조)
+**파일**: `99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf` (1저자 12-06 업로드 · 4 쪽 · sha256
+`f0211bccc18cf94ac1d6f4b41c1591e53155d43dc42a1edda33e64ba82567533` · 리포에 안 넣음) — PowerPoint 를 인쇄한 PDF (메타 제목
+"Supplementary figures" · 2013-06-27). 글 본문 · 표 · 수치 표는 없고 **그림 셋 + 캡션**뿐이다.
+
+### SI 구성
+| 쪽 | 무엇 | 크롭 |
+|---|---|---|
+| p.1 | 표지 — 논문 제목 · 저자 셋 · 소속 (오사카부립대 · 제1저자 현 AIST) · 교신 | — |
+| p.2 | **Fig. S1** Raman — 75Li₂S·25P₂S₅ (a) 미가압 유리 분말 · (b) 370 MPa · (c) 480 MPa 가압 펠릿 · 700–200 cm⁻¹ · ⚠ 캡션 인쇄는 "Supplementary Figure **S3**" (오식 — p.4 도 S3 · 쪽 순서와 본문 인용 §6 = Raman S1) | `fig_S1.png` |
+| p.3 | **Fig. S2** XRD — 같은 유리 분말 가압 전 · 370 MPa 가압 후 · 2θ 10–80° CuKα | `fig_S2.png` |
+| p.4 | **Fig. S3** 용량 유지율 — **반쪽 셀** (a) SE 코팅 LiCoO₂ ‖ In 박 (10 사이클) · (b) SE 코팅 graphite ‖ Li–In 합금 (50 사이클) · SE = 80Li₂S·20P₂S₅ 유리 | `fig_S3.png` |
+
+### 그림에서 읽은 것 (값은 원문 그림에서만 · 판독 방법 표기)
+| 그림 | 값 | 어떻게 |
+|---|---|---|
+| S1 | 세 스펙트럼 주 피크 ≈ **420 cm⁻¹** · 위치 차 < 1 cm⁻¹ · 작은 어깨 ≈ 385 cm⁻¹ · 넓은 띠 ≈ 270 cm⁻¹ 도 셋이 같은 모양 | PDF 벡터 좌표 (주 피크) · 그림 판독 (어깨 · 띠) · 피크 귀속 (PS₄³⁻ 등) 은 **SI 에 없음** |
+| S2 | 넓은 halo ≈ 17° · ≈ 30° 둘뿐 · 결정 피크 없음 · 가압 전후 모양 같음 | PDF 벡터 좌표 · 넓어서 ±1° |
+| S3 (a) | 유지율 1 사이클 ≈ 100 → 10 사이클 **96.0 %** (10 점 단조 감소) | PDF 벡터 점 중심 (축 눈금 80 · 60 % 로 환산) |
+| S3 (b) | 유지율 1 사이클 ≈ 100 → 50 사이클 **95.6 %** | 같은 방법 |
+| — | 유지율의 기준 (첫 방전 용량?) · 전류 · 전압창 · 셀 압력 | **SI 에도 없음** |
+
+### 우리 모델에 쓸 값
+- **새 수치 앵커 없음.** 밀도-압력 · E · σ · PSD 는 SI 에도 없다 — 우리가 이 논문에서 가져오는 수치는 그대로 본문 셋 (밀도 곡선 ·
+  E 18–25 / 24 GPa · σ 0.31 / 0.34 mS/cm) 이다.
+- **정성 근거 하나를 SI 가 직접 받친다**: 480 MPa 까지 상온 가압해도 국소 구조 (Raman) 와 비정질 (XRD) 이 그대로 = 치밀화가
+  상전이 · 결정화가 아니라 물리적 변형 · 유합이라는 §7-3 논지. 우리 DEM / MPM 이 SE 를 "가압 중 상이 바뀌지 않는 한 재료" 로 두는
+  가정과 같은 쪽이다 (⚠ 소재는 75Li₂S·25P₂S₅ 유리 · LPSCl 결정이 아니다 — §12 그대로).
+- S3 유지율은 반쪽 셀 · 80Li₂S·20P₂S₅ 유리 · 10 / 50 사이클이라 우리 R_int(N) · 사이클 트랙의 앵커로 쓰지 않는다.
+
+### 고친 자리 (이 보강에서)
+1. 머리말 — "SI = Fig S1–S3 PDF 미첨부 · 본문 인용만" → SI 4 쪽 대조 · 이 절로 연결.
+2. §3 셀 용량 행 — "(SI Fig S3)" 가 가리키는 것 = **반쪽 셀 둘** (풀셀 아님) · 유지율 값 · 풀셀 사이클 자료는 SI 에도 없음.
+3. §6 Raman (SI S1) — 시료 · 압력 370 / 480 MPa · 주 피크 위치 · 캡션 오식 'S3'.
+4. §6 XRD (SI S2) — 압력 370 MPa · halo 두 자리 · 결정 피크 없음 · SI 압력 ≠ 본문 360 MPa.
+5. §12 한계 — "SI 미첨부" → SI 내용 · 밀도 · E · PSD · porosity 수치는 SI 에도 없음.
+
+크롭 (`litdb/figures/sakuda2013_sulfide_mechanical_property/`): `fig_S1.png` · `fig_S2.png` · `fig_S3.png` — 셋 다 손 크롭 (추출기는
+'S3' 를 두 번 잡고 p.3 XRD 를 그래픽 없음으로 버렸다 · figures.json `manual_crop` · Raman 은 `printed_label: S3`).
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->
