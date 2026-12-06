@@ -1,0 +1,393 @@
+{
+  "merged_payloads": [
+    {
+      "case": "Rint2_SBE_P0",
+      "sigma_e_a0_mS_cm": 1.616664,
+      "focus_top_e": 134.5,
+      "j_top_e_A_cm2_1V": 29.98,
+      "sigma_ion_a0_bazz_mS_cm": 0.137132,
+      "focus_top_ion": 11.47,
+      "j_top_ion_bazz_A_cm2_1V": 0.2168,
+      "checks_e_ok": {
+        "check5_fp": true,
+        "map": true,
+        "check1_node": true,
+        "check3_plate": true,
+        "check4_energy": true,
+        "check2_plane": true
+      },
+      "n_e_pts": 90000,
+      "n_ion_pts": 90000,
+      "n_particles": 1271,
+      "size_MB": 128.78,
+      "file": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/mpm_lab_ready/Rint2_SBE_P0_je_jion.json"
+    },
+    {
+      "case": "Rint2_DBE_P0",
+      "sigma_e_a0_mS_cm": 2.129854,
+      "focus_top_e": 170.2,
+      "j_top_e_A_cm2_1V": 49.97,
+      "sigma_ion_a0_bazz_mS_cm": 0.13808,
+      "focus_top_ion": 11.33,
+      "j_top_ion_bazz_A_cm2_1V": 0.2156,
+      "checks_e_ok": {
+        "check5_fp": true,
+        "map": true,
+        "check1_node": true,
+        "check3_plate": true,
+        "check4_energy": true,
+        "check2_plane": true
+      },
+      "n_e_pts": 90000,
+      "n_ion_pts": 90000,
+      "n_particles": 1271,
+      "size_MB": 127.47,
+      "file": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/mpm_lab_ready/Rint2_DBE_P0_je_jion.json"
+    },
+    {
+      "case": "Rint2_SBE_P1",
+      "sigma_e_a0_mS_cm": 1.620772,
+      "focus_top_e": 134.8,
+      "j_top_e_A_cm2_1V": 30.13,
+      "sigma_ion_a0_bazz_mS_cm": 0.137132,
+      "focus_top_ion": 11.47,
+      "j_top_ion_bazz_A_cm2_1V": 0.2168,
+      "checks_e_ok": {
+        "check5_fp": true,
+        "map": true,
+        "check1_node": true,
+        "check3_plate": true,
+        "check4_energy": true,
+        "check2_plane": true
+      },
+      "n_e_pts": 90000,
+      "n_ion_pts": 90000,
+      "n_particles": 1271,
+      "size_MB": 128.78,
+      "file": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/mpm_lab_ready/Rint2_SBE_P1_je_jion.json"
+    },
+    {
+      "case": "Rint2_DBE_P1",
+      "sigma_e_a0_mS_cm": 2.15101,
+      "focus_top_e": 170.1,
+      "j_top_e_A_cm2_1V": 50.44,
+      "sigma_ion_a0_bazz_mS_cm": 0.13808,
+      "focus_top_ion": 11.33,
+      "j_top_ion_bazz_A_cm2_1V": 0.2156,
+      "checks_e_ok": {
+        "check5_fp": true,
+        "map": true,
+        "check1_node": true,
+        "check3_plate": true,
+        "check4_energy": true,
+        "check2_plane": true
+      },
+      "n_e_pts": 90000,
+      "n_ion_pts": 90000,
+      "n_particles": 1271,
+      "size_MB": 127.47,
+      "file": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/mpm_lab_ready/Rint2_DBE_P1_je_jion.json"
+    }
+  ],
+  "ionic_3bed": {
+    "beds": {
+      "SBE": {
+        "arms": [
+          {
+            "arm": 0,
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sigma_ion_eff_S_cm": 0.0005551527818546142,
+            "f_geom": 0.1850509272848714,
+            "checks_ok": {
+              "check5_fp": true,
+              "check1_node": true,
+              "check3_plate": true,
+              "check4_energy": true,
+              "check2_plane": true
+            }
+          },
+          {
+            "bed": "SBE",
+            "tag": "I0_a1",
+            "arm": 1,
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.075
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.000554703,
+            "f_geom": 0.184901,
+            "conv_ok": true,
+            "source": "slurm_4_out"
+          },
+          {
+            "bed": "SBE",
+            "tag": "I0_a2",
+            "arm": 2,
+            "origin_xyz": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.000554001,
+            "f_geom": 0.184667,
+            "conv_ok": true,
+            "source": "slurm_4_out"
+          }
+        ],
+        "f_mean3": 0.18487297576162381,
+        "f_min3": 0.184667,
+        "f_max3": 0.1850509272848714,
+        "origin_ln_spread": 0.002076866684246298,
+        "focus_top_ion_a0": 11.47,
+        "j_top_raw_A_cm2_per_V_a0": 0.8777,
+        "payload_path": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/ionic/SBE/SBE_ionic_payload.json",
+        "sigma_ion_bazzoun_mean3_mS_cm": 0.137,
+        "ratio_vs_SBE_mean3": 1.0,
+        "ptfe_blocking_share_I2_a0": 0.025674
+      },
+      "DBE": {
+        "arms": [
+          {
+            "arm": 0,
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sigma_ion_eff_S_cm": 0.0005589900762030313,
+            "f_geom": 0.18633002540101043,
+            "checks_ok": {
+              "check5_fp": true,
+              "check1_node": true,
+              "check3_plate": true,
+              "check4_energy": true,
+              "check2_plane": true
+            }
+          },
+          {
+            "bed": "DBE",
+            "tag": "I0_a1",
+            "arm": 1,
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.075
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.000558432,
+            "f_geom": 0.186144,
+            "conv_ok": true,
+            "source": "slurm_4_out"
+          },
+          {
+            "bed": "DBE",
+            "tag": "I0_a2",
+            "arm": 2,
+            "origin_xyz": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.000557898,
+            "f_geom": 0.185966,
+            "conv_ok": true,
+            "source": "slurm_4_out"
+          }
+        ],
+        "f_mean3": 0.18614667513367014,
+        "f_min3": 0.185966,
+        "f_max3": 0.18633002540101043,
+        "origin_ln_spread": 0.0019555702569149266,
+        "focus_top_ion_a0": 11.33,
+        "j_top_raw_A_cm2_per_V_a0": 0.8729,
+        "payload_path": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/ionic/DBE/DBE_ionic_payload.json",
+        "sigma_ion_bazzoun_mean3_mS_cm": 0.137944,
+        "ratio_vs_SBE_mean3": 1.00689,
+        "ptfe_blocking_share_I2_a0": 0.012385
+      },
+      "arm2": {
+        "arms": [
+          {
+            "arm": 0,
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "sigma_ion_eff_S_cm": 0.0005629801956746054,
+            "f_geom": 0.18766006522486844,
+            "checks_ok": {
+              "check5_fp": true,
+              "check1_node": true,
+              "check3_plate": true,
+              "check4_energy": true,
+              "check2_plane": true
+            }
+          },
+          {
+            "bed": "arm2",
+            "tag": "I0_a1",
+            "origin_xyz": [
+              0.0,
+              0.0,
+              0.075
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.0005624970265658089,
+            "f_geom": 0.18749900885526963,
+            "conv_ok": true,
+            "resid": 1.0010188020302411e-12,
+            "elapsed_s": 573.7,
+            "arm": 1
+          },
+          {
+            "bed": "arm2",
+            "tag": "I0_a2",
+            "origin_xyz": [
+              0.0,
+              0.075,
+              0.0
+            ],
+            "ptfe_stamp": "face_alpha",
+            "sigma_ion_sdcp": null,
+            "sigma_se_S_cm": 0.003,
+            "sigma_ion_eff_S_cm": 0.0005619552942725158,
+            "f_geom": 0.18731843142417193,
+            "conv_ok": true,
+            "resid": 9.966839391467247e-13,
+            "elapsed_s": 570.0,
+            "arm": 2
+          }
+        ],
+        "f_mean3": 0.18749250183477,
+        "f_min3": 0.18731843142417193,
+        "f_max3": 0.18766006522486844,
+        "origin_ln_spread": 0.0018221519275101559,
+        "focus_top_ion_a0": 11.37,
+        "j_top_raw_A_cm2_per_V_a0": 0.8825,
+        "payload_path": "<ibb 작업 폴더>/continue-hi-v2/field_fig_1205/ionic/arm2/arm2_ionic_payload.json",
+        "sigma_ion_bazzoun_mean3_mS_cm": 0.138941,
+        "ratio_vs_SBE_mean3": 1.014169,
+        "ptfe_blocking_share_I2_a0": 0.012952
+      }
+    },
+    "controls": {
+      "I1_DBE_sdcp0": {
+        "bed": "DBE",
+        "tag": "I1_sdcp0",
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ptfe_stamp": "face_alpha",
+        "sigma_ion_sdcp": 0.0,
+        "sigma_se_S_cm": 0.003,
+        "sigma_ion_eff_S_cm": 0.0005438258357367854,
+        "f_geom": 0.18127527857892847,
+        "conv_ok": true,
+        "resid": 1.0014106138238493e-12,
+        "elapsed_s": 631.6
+      },
+      "I3_DBE_sdcp_eq_se": {
+        "bed": "DBE",
+        "tag": "I3_sdcp_eq_se",
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ptfe_stamp": "face_alpha",
+        "sigma_ion_sdcp": 0.003,
+        "sigma_se_S_cm": 0.003,
+        "sigma_ion_eff_S_cm": 0.0005692155699856072,
+        "f_geom": 0.18973852332853572,
+        "conv_ok": true,
+        "resid": 9.974205703445436e-13,
+        "elapsed_s": 624.4
+      },
+      "I2_SBE_ptfe_off": {
+        "bed": "SBE",
+        "tag": "I2_ptfe_off",
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ptfe_stamp": "off",
+        "sigma_ion_sdcp": null,
+        "sigma_se_S_cm": 0.003,
+        "sigma_ion_eff_S_cm": 0.0005697811243145551,
+        "f_geom": 0.189927041438185,
+        "conv_ok": true,
+        "resid": 1.001675438726285e-12,
+        "elapsed_s": 499.3
+      },
+      "I2_DBE_ptfe_off": {
+        "bed": "DBE",
+        "tag": "I2_ptfe_off",
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ptfe_stamp": "off",
+        "sigma_ion_sdcp": null,
+        "sigma_se_S_cm": 0.003,
+        "sigma_ion_eff_S_cm": 0.0005659997494387158,
+        "f_geom": 0.1886665831462386,
+        "conv_ok": true,
+        "resid": 1.0013254556289036e-12,
+        "elapsed_s": 535.7
+      },
+      "I2_arm2_ptfe_off": {
+        "bed": "arm2",
+        "tag": "I2_ptfe_off",
+        "origin_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ptfe_stamp": "off",
+        "sigma_ion_sdcp": null,
+        "sigma_se_S_cm": 0.003,
+        "sigma_ion_eff_S_cm": 0.0005703677498808678,
+        "f_geom": 0.1901225832936226,
+        "conv_ok": true,
+        "resid": 1.0029806060300756e-12,
+        "elapsed_s": 496.0
+      }
+    },
+    "monotonicity": {
+      "E1_SBE_I2_ge_I0": true,
+      "E1_DBE_I2_ge_I0": true,
+      "E1_arm2_I2_ge_I0": true,
+      "E2_DBE_I1_le_I0": true,
+      "E3_DBE_I3_ge_I0": true
+    },
+    "bazzoun_anchor": {
+      "target_SBE_mS_cm": 0.137,
+      "sigma_se_eff_S_cm": 0.000741049358001618,
+      "sigma_sdcp_eff_S_cm": 0.000247016452667206,
+      "scale_from_3mS": 0.24701645266720598
+    }
+  }
+}
