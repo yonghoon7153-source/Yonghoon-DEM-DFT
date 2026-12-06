@@ -2,6 +2,14 @@
  "note": "PROFILE=litdb ENGINE=anthropic 실행 목록 (2026-12-06 · 1저자 Claude API 크레딧 · DEM 관련 네 편 · 1저자가 이어 주는 편은 같은 목록에 붙인다) — tools/litdb/run_space_codex.sh 가 LIST_JSON= 으로 읽는다 (방법 = batch_2026_12_06_api_claude/README.md). key = PDF 파일 이름 앞머리 ('2. <원제>.pdf' · SI 는 '2. Sup) <원제>.pdf') · dir = 이 묶음 폴더. slug = 원문 첫 쪽에서 확인한 1 저자 성 · 연도. 서지 = 원문 첫 쪽 그대로 · 못 본 것은 [미확인]. purpose = digest '## 0.' 절에서 답할 질문 · '1저자 강조' 두 편 (2 · 3) 은 카드가 나오면 1저자와 같이 읽는다.",
  "items": [
   {
+   "key": "1",
+   "slug": "vajja2027_image_based_tortuosity_bayesian_regression",
+   "title": "Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression",
+   "venue": "J. V. R. Vajja, B. C. Chang, M. Sudarshan, A. L. Garner, V. Tomar · Journal of Energy Storage 187 (2027) 126092 (온라인 2026-12-03) · DOI 10.1016/j.est.2026.126092",
+   "purpose": "(평소 카드 · 1저자 12-06 저녁) ① 그들의 'tortuosity' (기공 상 · 복셀 정상 확산 풀이) 가 τ (경로 비 · 제곱근 쪽) 인가 τ² (tortuosity factor) 인가 — 식 그대로 옮기고 우리 τ 규약 (tau2 = 수송 tortuosity · τ_geo = 기하) 과 대조 ② porosity 만 (훈련 보정 Bruggeman 기준선) 과 영상 특징 (직교 단면 6 장 · PCA 15) 의 예측 성능이 거의 같다는 결론의 근거 숫자 (holdout 32 · RMSE · R² · ablation) — 우리 LHS ML (194 행 · porosity–σ–CN 재적합) · d_h 접힘과 견줄 점 ③ 합성 150 (NMC 입도 통계) + 실측 NMC532 7 · 원천 통제 holdout · 반복 원천 층화 CV — 우리 중첩 CV 와 방법 대조 · 실측 2 개 holdout 의 한계 ④ 전해액 기공 상 결과를 우리 SE 상 이온 수송 (복셀 · 접촉망) 에 옮길 수 있는 것 / 없는 것.",
+   "dir": "litdb/inbox/dem_api_20261206"
+  },
+  {
    "key": "2",
    "slug": "wang2026_sodium_gradient_electrode_dem_biobjective_optimization",
    "title": "Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes",
