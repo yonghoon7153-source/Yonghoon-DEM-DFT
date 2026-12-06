@@ -1,0 +1,1510 @@
+{
+  "source_repo": "https://github.com/caneparesearch/project_grainboundary",
+  "source_commit_sha": "1497dd208fdd9e831c1078c0c6b73499a2417a49",
+  "source_commit_date": "2024-01-07T17:47:54Z",
+  "material": "Li6PS5Cl",
+  "n_gb_json": 24,
+  "n_gb_cif_present": 23,
+  "missing_gb_cif": [
+    "20-1_0.13.cif"
+  ],
+  "n_slab_cif_present": 24,
+  "readme_unit_note": "README.md states sigma/gamma are in J m^-2, but JSON float values are in eV/A^2 (multiply by 16.02176634 for J/m^2).",
+  "entries": [
+    {
+      "name": "010_0.25",
+      "xie_miller": "010",
+      "is_stoichiometric": true,
+      "table_s3": {
+        "env": "stoich",
+        "sigma_tab": 0.4,
+        "gamma_tab": 0.34,
+        "W_ad_tab": 0.28
+      },
+      "formula_gb": "(Li3PS4)12.0(Li2S)12.0(LiCl)12.0",
+      "formula_slab": "(Li3PS4)6.0(Li2S)6.0(LiCl)6.0",
+      "n_atoms_gb": 156,
+      "n_atoms_slab": 78,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 71.838991,
+      "area_slab_A2": 71.838991,
+      "final_energy_gb_eV": -648.43381118,
+      "final_energy_slab_eV": -322.95400516,
+      "sigma_eV_A2": 0.0248105680859195,
+      "gamma_eV_A2": 0.021195082018157063,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.0004,
+        0.0066,
+        0.7767,
+        0.8061
+      ],
+      "dz_P_A": 3.668,
+      "area_per_P_layer_A2": 71.839,
+      "true_cubic_family": [
+        0,
+        1,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.0,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.02,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 1.1198,
+        "C2z": 0.0062,
+        "Mirror_xy": 1.1276,
+        "Inversion": 0.0862
+      }
+    },
+    {
+      "name": "02-1_0.09",
+      "xie_miller": "02-1",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)10.0(Li2S)6.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)5.0(Li2S)3.0(LiCl)5.0",
+      "n_atoms_gb": 118,
+      "n_atoms_slab": 59,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 68.987392,
+      "area_slab_A2": 71.800778,
+      "final_energy_gb_eV": -494.2992753,
+      "final_energy_slab_eV": -245.33917085,
+      "sigma_eV_A2": 0.007593575087123626,
+      "gamma_eV_A2": 0.016255588044040675,
+      "cl_4a_4c_interior": [
+        3,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        3
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.0132,
+        0.028,
+        0.8278,
+        0.8498
+      ],
+      "dz_P_A": 3.562,
+      "area_per_P_layer_A2": 71.801,
+      "true_cubic_family": [
+        0,
+        1,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 2.03,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.84,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 1.0875,
+        "C2z": 0.1236,
+        "Mirror_xy": 1.0637,
+        "Inversion": 0.1445
+      }
+    },
+    {
+      "name": "02-1_0.22",
+      "xie_miller": "02-1",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_poor",
+        "sigma_tab": 0.09,
+        "gamma_tab": 0.29,
+        "W_ad_tab": 0.48
+      },
+      "formula_gb": "(Li3PS4)10.0(Li2S)6.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)5.0(Li2S)3.0(LiCl)5.0",
+      "n_atoms_gb": 118,
+      "n_atoms_slab": 59,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 70.891861,
+      "area_slab_A2": 71.800778,
+      "final_energy_gb_eV": -494.51916619,
+      "final_energy_slab_eV": -245.08462829,
+      "sigma_eV_A2": 0.005838688554720097,
+      "gamma_eV_A2": 0.018028149332359085,
+      "cl_4a_4c_interior": [
+        3,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        3
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.0057,
+        0.0708,
+        0.7975,
+        0.8545
+      ],
+      "dz_P_A": 3.573,
+      "area_per_P_layer_A2": 71.801,
+      "true_cubic_family": [
+        0,
+        1,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 2.43,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 2.2,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 1.0848,
+        "C2z": 0.0386,
+        "Mirror_xy": 1.1176,
+        "Inversion": 0.1327
+      }
+    },
+    {
+      "name": "11-1_0.03",
+      "xie_miller": "11-1",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)10.0(Li2S)8.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)5.0(Li2S)4.0(LiCl)5.0",
+      "n_atoms_gb": 124,
+      "n_atoms_slab": 62,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 49.606163,
+      "area_slab_A2": 51.974238,
+      "final_energy_gb_eV": -517.64137187,
+      "final_energy_slab_eV": -257.51579916,
+      "sigma_eV_A2": 0.017116689062355833,
+      "gamma_eV_A2": 0.02072161250353386,
+      "cl_4a_4c_interior": [
+        3,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5818,
+        0.5843,
+        0.5926,
+        0.595
+      ],
+      "dz_P_A": 4.957,
+      "area_per_P_layer_A2": 51.974,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.32,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 1.43,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.0921,
+        "C2z": 0.0755,
+        "Mirror_xy": 1.1134,
+        "Inversion": 1.1041
+      }
+    },
+    {
+      "name": "11-1_0.12",
+      "xie_miller": "11-1",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)10.0(Li2S)8.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)5.0(Li2S)4.0(LiCl)5.0",
+      "n_atoms_gb": 124,
+      "n_atoms_slab": 62,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 49.559927,
+      "area_slab_A2": 51.974238,
+      "final_energy_gb_eV": -517.71556468,
+      "final_energy_slab_eV": -257.49063992,
+      "sigma_eV_A2": 0.0163841414410337,
+      "gamma_eV_A2": 0.020963648183106993,
+      "cl_4a_4c_interior": [
+        3,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5668,
+        0.5956,
+        0.6128,
+        0.6181
+      ],
+      "dz_P_A": 4.976,
+      "area_per_P_layer_A2": 51.974,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.95,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.42,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.0522,
+        "C2z": 0.0391,
+        "Mirror_xy": 1.1271,
+        "Inversion": 1.1274
+      }
+    },
+    {
+      "name": "11-1_0.22",
+      "xie_miller": "11-1",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)6.0(Li2S)12.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)3.0(Li2S)6.0(LiCl)5.0",
+      "n_atoms_gb": 104,
+      "n_atoms_slab": 52,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 48.9506,
+      "area_slab_A2": 51.974238,
+      "final_energy_gb_eV": -423.57969341,
+      "final_energy_slab_eV": -209.62989466,
+      "sigma_eV_A2": 0.024588489920921424,
+      "gamma_eV_A2": 0.03235808280548049,
+      "cl_4a_4c_interior": [
+        1,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5798,
+        0.5806,
+        0.5997,
+        0.6274
+      ],
+      "dz_P_A": 5.107,
+      "area_per_P_layer_A2": 51.974,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.82,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.56,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.084,
+        "C2z": 0.0594,
+        "Mirror_xy": 1.1228,
+        "Inversion": 1.1106
+      }
+    },
+    {
+      "name": "11-1_0.35",
+      "xie_miller": "11-1",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_rich",
+        "sigma_tab": 0.33,
+        "gamma_tab": 0.52,
+        "W_ad_tab": 0.71
+      },
+      "formula_gb": "(Li3PS4)6.0(Li2S)12.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)3.0(Li2S)6.0(LiCl)5.0",
+      "n_atoms_gb": 104,
+      "n_atoms_slab": 52,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 48.622193,
+      "area_slab_A2": 51.974238,
+      "final_energy_gb_eV": -424.00821269,
+      "final_energy_slab_eV": -209.63611829,
+      "sigma_eV_A2": 0.02034794478313552,
+      "gamma_eV_A2": 0.0322982105471584,
+      "cl_4a_4c_interior": [
+        1,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5781,
+        0.5794,
+        0.6027,
+        0.6313
+      ],
+      "dz_P_A": 5.107,
+      "area_per_P_layer_A2": 51.974,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.55,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.89,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.1368,
+        "C2z": 0.0178,
+        "Mirror_xy": 1.1452,
+        "Inversion": 1.08
+      }
+    },
+    {
+      "name": "11-1_0.48",
+      "xie_miller": "11-1",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_poor",
+        "sigma_tab": 0.21,
+        "gamma_tab": 0.44,
+        "W_ad_tab": 0.67
+      },
+      "formula_gb": "(Li3PS4)6.0(Li2S)8.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)3.0(Li2S)4.0(LiCl)5.0",
+      "n_atoms_gb": 92,
+      "n_atoms_slab": 46,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 48.974338,
+      "area_slab_A2": 51.974238,
+      "final_energy_gb_eV": -378.23862265,
+      "final_energy_slab_eV": -186.90866506,
+      "sigma_eV_A2": 0.012995026089861358,
+      "gamma_eV_A2": 0.027389233352597325,
+      "cl_4a_4c_interior": [
+        1,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        2
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.575,
+        0.5769,
+        0.596,
+        0.5995
+      ],
+      "dz_P_A": 4.879,
+      "area_per_P_layer_A2": 51.974,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.63,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.29,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.0956,
+        "C2z": 0.0047,
+        "Mirror_xy": 1.1474,
+        "Inversion": 1.09
+      }
+    },
+    {
+      "name": "110_0.02",
+      "xie_miller": "110",
+      "is_stoichiometric": true,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)16.0(Li2S)16.0(LiCl)16.0",
+      "formula_slab": "(Li3PS4)8.0(Li2S)8.0(LiCl)8.0",
+      "n_atoms_gb": 208,
+      "n_atoms_slab": 104,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 103.944005,
+      "area_slab_A2": 103.944005,
+      "final_energy_gb_eV": -865.98981479,
+      "final_energy_slab_eV": -429.85629544,
+      "sigma_eV_A2": 0.01607392638839915,
+      "gamma_eV_A2": 0.023134572502137223,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5702,
+        0.5852,
+        0.5912,
+        0.5941
+      ],
+      "dz_P_A": 4.949,
+      "area_per_P_layer_A2": 51.972,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.19,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 2.39,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.1036,
+        "C2z": 0.0497,
+        "Mirror_xy": 1.1036,
+        "Inversion": 1.1018
+      }
+    },
+    {
+      "name": "110_0.15",
+      "xie_miller": "110",
+      "is_stoichiometric": true,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)16.0(Li2S)16.0(LiCl)16.0",
+      "formula_slab": "(Li3PS4)8.0(Li2S)8.0(LiCl)8.0",
+      "n_atoms_gb": 208,
+      "n_atoms_slab": 104,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 103.944005,
+      "area_slab_A2": 103.944005,
+      "final_energy_gb_eV": -866.10043799,
+      "final_energy_slab_eV": -429.85526587,
+      "sigma_eV_A2": 0.015541797575426237,
+      "gamma_eV_A2": 0.023139525024410842,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5727,
+        0.583,
+        0.5889,
+        0.5959
+      ],
+      "dz_P_A": 4.946,
+      "area_per_P_layer_A2": 51.972,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.18,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 2.47,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.1084,
+        "C2z": 0.054,
+        "Mirror_xy": 1.1022,
+        "Inversion": 1.1008
+      }
+    },
+    {
+      "name": "110_0.28",
+      "xie_miller": "110",
+      "is_stoichiometric": true,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)16.0(Li2S)16.0(LiCl)16.0",
+      "formula_slab": "(Li3PS4)8.0(Li2S)8.0(LiCl)8.0",
+      "n_atoms_gb": 208,
+      "n_atoms_slab": 104,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 103.944005,
+      "area_slab_A2": 103.944005,
+      "final_energy_gb_eV": -866.2306904,
+      "final_energy_slab_eV": -429.85204179,
+      "sigma_eV_A2": 0.014915246722440658,
+      "gamma_eV_A2": 0.02315503375913669,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5732,
+        0.5817,
+        0.5905,
+        0.5953
+      ],
+      "dz_P_A": 4.953,
+      "area_per_P_layer_A2": 51.972,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.16,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 1.87,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.0901,
+        "C2z": 0.1157,
+        "Mirror_xy": 1.1081,
+        "Inversion": 1.1152
+      }
+    },
+    {
+      "name": "110_0.38",
+      "xie_miller": "110",
+      "is_stoichiometric": true,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)16.0(Li2S)16.0(LiCl)16.0",
+      "formula_slab": "(Li3PS4)8.0(Li2S)8.0(LiCl)8.0",
+      "n_atoms_gb": 208,
+      "n_atoms_slab": 104,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 103.944005,
+      "area_slab_A2": 103.944005,
+      "final_energy_gb_eV": -865.98966882,
+      "final_energy_slab_eV": -429.85651198,
+      "sigma_eV_A2": 0.016074628545295733,
+      "gamma_eV_A2": 0.023133530883623573,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5719,
+        0.5836,
+        0.592,
+        0.5939
+      ],
+      "dz_P_A": 4.953,
+      "area_per_P_layer_A2": 51.972,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.2,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 2.48,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.102,
+        "C2z": 0.0467,
+        "Mirror_xy": 1.1057,
+        "Inversion": 1.1039
+      }
+    },
+    {
+      "name": "110_0.47",
+      "xie_miller": "110",
+      "is_stoichiometric": true,
+      "table_s3": {
+        "env": "stoich",
+        "sigma_tab": 0.18,
+        "gamma_tab": 0.37,
+        "W_ad_tab": 0.56
+      },
+      "formula_gb": "(Li3PS4)16.0(Li2S)16.0(LiCl)16.0",
+      "formula_slab": "(Li3PS4)8.0(Li2S)8.0(LiCl)8.0",
+      "n_atoms_gb": 208,
+      "n_atoms_slab": 104,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 103.944005,
+      "area_slab_A2": 103.944005,
+      "final_energy_gb_eV": -866.95738577,
+      "final_energy_slab_eV": -429.85422831,
+      "sigma_eV_A2": 0.01141963689891041,
+      "gamma_eV_A2": 0.02314451598083933,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5762,
+        0.5774,
+        0.5838,
+        0.5959
+      ],
+      "dz_P_A": 4.955,
+      "area_per_P_layer_A2": 51.972,
+      "true_cubic_family": [
+        0,
+        0,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 1.17,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 1.98,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.093,
+        "C2z": 0.1234,
+        "Mirror_xy": 1.1061,
+        "Inversion": 1.115
+      }
+    },
+    {
+      "name": "111_0.45",
+      "xie_miller": "111",
+      "is_stoichiometric": true,
+      "table_s3": {
+        "env": "stoich",
+        "sigma_tab": 0.32,
+        "gamma_tab": 0.22,
+        "W_ad_tab": 0.11
+      },
+      "formula_gb": "(Li3PS4)24.0(Li2S)24.0(LiCl)24.0",
+      "formula_slab": "(Li3PS4)12.0(Li2S)12.0(LiCl)12.0",
+      "n_atoms_gb": 312,
+      "n_atoms_slab": 156,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 143.697745,
+      "area_slab_A2": 143.697745,
+      "final_energy_gb_eV": -1298.30221042,
+      "final_energy_slab_eV": -648.13670543,
+      "sigma_eV_A2": 0.019815469738245488,
+      "gamma_eV_A2": 0.013437365005881007,
+      "cl_4a_4c_interior": [
+        4,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        4
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.0002,
+        0.0426,
+        0.8061,
+        0.8062
+      ],
+      "dz_P_A": 3.617,
+      "area_per_P_layer_A2": 71.849,
+      "true_cubic_family": [
+        0,
+        1,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.01,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 0.02,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 1.1026,
+        "C2z": 0.0007,
+        "Mirror_xy": 1.1328,
+        "Inversion": 0.0998
+      }
+    },
+    {
+      "name": "130_0.01",
+      "xie_miller": "130",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)32.0(Li2S)28.0(LiCl)32.0",
+      "formula_slab": "(Li3PS4)16.0(Li2S)14.0(LiCl)16.0",
+      "n_atoms_gb": 404,
+      "n_atoms_slab": 202,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 228.10521,
+      "area_slab_A2": 228.10521,
+      "final_energy_gb_eV": -1677.51532524,
+      "final_energy_slab_eV": -835.25537425,
+      "sigma_eV_A2": 0.02885145651628153,
+      "gamma_eV_A2": 0.022102642732445877,
+      "cl_4a_4c_interior": [
+        12,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        10
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.2548,
+        0.2639,
+        0.795,
+        0.8029
+      ],
+      "dz_P_A": 2.262,
+      "area_per_P_layer_A2": 114.053,
+      "true_cubic_family": [
+        0,
+        1,
+        2
+      ],
+      "cubic_normal_fit_err_deg": 0.11,
+      "true_cubic_sigma_csl": 5,
+      "true_cubic_theta_deg": 36.87,
+      "gb_P_misorientation_deg": 37.92,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.6071,
+        "C2z": 0.011,
+        "Mirror_xy": 1.1473,
+        "Inversion": 0.6488
+      }
+    },
+    {
+      "name": "130_0.04",
+      "xie_miller": "130",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)32.0(Li2S)28.0(LiCl)32.0",
+      "formula_slab": "(Li3PS4)16.0(Li2S)14.0(LiCl)16.0",
+      "n_atoms_gb": 404,
+      "n_atoms_slab": 202,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 228.10521,
+      "area_slab_A2": 228.10521,
+      "final_energy_gb_eV": -1677.83830569,
+      "final_energy_slab_eV": -837.83295632,
+      "sigma_eV_A2": 0.028143492742436074,
+      "gamma_eV_A2": 0.016452657633733884,
+      "cl_4a_4c_interior": [
+        8,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        10
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.2196,
+        0.2449,
+        0.7927,
+        0.8279
+      ],
+      "dz_P_A": 2.308,
+      "area_per_P_layer_A2": 114.053,
+      "true_cubic_family": [
+        0,
+        1,
+        2
+      ],
+      "cubic_normal_fit_err_deg": 0.68,
+      "true_cubic_sigma_csl": 5,
+      "true_cubic_theta_deg": 36.87,
+      "gb_P_misorientation_deg": 37.52,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.626,
+        "C2z": 0.0072,
+        "Mirror_xy": 1.1429,
+        "Inversion": 0.6377
+      }
+    },
+    {
+      "name": "130_0.07",
+      "xie_miller": "130",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_poor",
+        "sigma_tab": 0.37,
+        "gamma_tab": 0.34,
+        "W_ad_tab": 0.31
+      },
+      "formula_gb": "(Li3PS4)32.0(Li2S)24.0(LiCl)32.0",
+      "formula_slab": "(Li3PS4)16.0(Li2S)12.0(LiCl)16.0",
+      "n_atoms_gb": 392,
+      "n_atoms_slab": 196,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 228.10521,
+      "area_slab_A2": 228.10521,
+      "final_energy_gb_eV": -1632.26137172,
+      "final_energy_slab_eV": -811.69806311,
+      "sigma_eV_A2": 0.022864813565058734,
+      "gamma_eV_A2": 0.021148587220466017,
+      "cl_4a_4c_interior": [
+        11,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        10
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.2374,
+        0.3064,
+        0.7406,
+        0.7981
+      ],
+      "dz_P_A": 2.259,
+      "area_per_P_layer_A2": 114.053,
+      "true_cubic_family": [
+        0,
+        1,
+        2
+      ],
+      "cubic_normal_fit_err_deg": 0.58,
+      "true_cubic_sigma_csl": 5,
+      "true_cubic_theta_deg": 36.87,
+      "gb_P_misorientation_deg": 37.47,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.6566,
+        "C2z": 0.007,
+        "Mirror_xy": 1.148,
+        "Inversion": 0.5977
+      }
+    },
+    {
+      "name": "130_0.10",
+      "xie_miller": "130",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)24.0(Li2S)36.0(LiCl)32.0",
+      "formula_slab": "(Li3PS4)12.0(Li2S)18.0(LiCl)16.0",
+      "n_atoms_gb": 364,
+      "n_atoms_slab": 182,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 228.10521,
+      "area_slab_A2": 228.10521,
+      "final_energy_gb_eV": -1489.14612116,
+      "final_energy_slab_eV": -741.63325186,
+      "sigma_eV_A2": 0.03249880743200292,
+      "gamma_eV_A2": 0.0226933791200758,
+      "cl_4a_4c_interior": [
+        6,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.2595,
+        0.301,
+        0.7717,
+        0.8009
+      ],
+      "dz_P_A": 2.309,
+      "area_per_P_layer_A2": 114.053,
+      "true_cubic_family": [
+        0,
+        1,
+        2
+      ],
+      "cubic_normal_fit_err_deg": 0.27,
+      "true_cubic_sigma_csl": 5,
+      "true_cubic_theta_deg": 36.87,
+      "gb_P_misorientation_deg": 37.27,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.7418,
+        "C2z": 0.034,
+        "Mirror_xy": 1.1314,
+        "Inversion": 0.5228
+      }
+    },
+    {
+      "name": "130_0.14",
+      "xie_miller": "130",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_rich",
+        "sigma_tab": 0.23,
+        "gamma_tab": 0.36,
+        "W_ad_tab": 0.5
+      },
+      "formula_gb": "(Li3PS4)24.0(Li2S)36.0(LiCl)32.0",
+      "formula_slab": "(Li3PS4)12.0(Li2S)18.0(LiCl)16.0",
+      "n_atoms_gb": 364,
+      "n_atoms_slab": 182,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 228.10521,
+      "area_slab_A2": 228.10521,
+      "final_energy_gb_eV": -1497.4496854,
+      "final_energy_slab_eV": -741.63093856,
+      "sigma_eV_A2": 0.014297635578647829,
+      "gamma_eV_A2": 0.022698449806546193,
+      "cl_4a_4c_interior": [
+        6,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        6
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.2584,
+        0.2976,
+        0.7719,
+        0.8032
+      ],
+      "dz_P_A": 2.314,
+      "area_per_P_layer_A2": 114.053,
+      "true_cubic_family": [
+        0,
+        1,
+        2
+      ],
+      "cubic_normal_fit_err_deg": 0.16,
+      "true_cubic_sigma_csl": 5,
+      "true_cubic_theta_deg": 36.87,
+      "gb_P_misorientation_deg": 37.87,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.7968,
+        "C2z": 0.0061,
+        "Mirror_xy": 1.125,
+        "Inversion": 0.4687
+      }
+    },
+    {
+      "name": "20-1_0.13",
+      "xie_miller": "20-1",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_rich",
+        "sigma_tab": 0.3,
+        "gamma_tab": 0.66,
+        "W_ad_tab": 1.02
+      },
+      "formula_gb": "(Li3PS4)6.0(Li2S)14.0(LiCl)10.0",
+      "formula_slab": "(Li3PS4)3.0(Li2S)7.0(LiCl)5.0",
+      "n_atoms_gb": 110,
+      "n_atoms_slab": 55,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 72.393609,
+      "area_slab_A2": 75.166049,
+      "final_energy_gb_eV": -446.77048756,
+      "final_energy_slab_eV": -218.54502099,
+      "sigma_eV_A2": 0.018688055360150353,
+      "gamma_eV_A2": 0.041196249108181024,
+      "cl_4a_4c_interior": [
+        1,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        1
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.0037,
+        0.0115,
+        0.8176,
+        0.8295
+      ],
+      "dz_P_A": 3.532,
+      "area_per_P_layer_A2": 75.166,
+      "true_cubic_family": [
+        0,
+        1,
+        1
+      ],
+      "cubic_normal_fit_err_deg": 0.53,
+      "true_cubic_sigma_csl": 1,
+      "true_cubic_theta_deg": 0.0,
+      "gb_P_misorientation_deg": 2.15,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 1.0856,
+        "C2z": 0.092,
+        "Mirror_xy": 1.107,
+        "Inversion": 0.1026
+      }
+    },
+    {
+      "name": "230_0.01",
+      "xie_miller": "230",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)42.0(Li2S)42.0(LiCl)46.0",
+      "formula_slab": "(Li3PS4)21.0(Li2S)21.0(LiCl)23.0",
+      "n_atoms_gb": 554,
+      "n_atoms_slab": 277,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 262.649379,
+      "area_slab_A2": 262.649379,
+      "final_energy_gb_eV": -2293.89478994,
+      "final_energy_slab_eV": -1142.08249739,
+      "sigma_eV_A2": 0.03354233636597229,
+      "gamma_eV_A2": 0.02603236954427523,
+      "cl_4a_4c_interior": [
+        13,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        13
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.3993,
+        0.4016,
+        0.7455,
+        0.7471
+      ],
+      "dz_P_A": 0.986,
+      "area_per_P_layer_A2": 262.649,
+      "true_cubic_family": [
+        0,
+        1,
+        5
+      ],
+      "cubic_normal_fit_err_deg": 0.37,
+      "true_cubic_sigma_csl": 13,
+      "true_cubic_theta_deg": 22.62,
+      "gb_P_misorientation_deg": 22.15,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.3973,
+        "C2z": 0.02,
+        "Mirror_xy": 1.1196,
+        "Inversion": 0.8615
+      }
+    },
+    {
+      "name": "230_0.05",
+      "xie_miller": "230",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_poor",
+        "sigma_tab": 0.42,
+        "gamma_tab": 0.42,
+        "W_ad_tab": 0.42
+      },
+      "formula_gb": "(Li3PS4)42.0(Li2S)42.0(LiCl)46.0",
+      "formula_slab": "(Li3PS4)21.0(Li2S)21.0(LiCl)23.0",
+      "n_atoms_gb": 554,
+      "n_atoms_slab": 277,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 262.649379,
+      "area_slab_A2": 262.649379,
+      "final_energy_gb_eV": -2297.83426026,
+      "final_energy_slab_eV": -1142.07877008,
+      "sigma_eV_A2": 0.02604285106532945,
+      "gamma_eV_A2": 0.026039465144517528,
+      "cl_4a_4c_interior": [
+        13,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        13
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.4024,
+        0.406,
+        0.7447,
+        0.7457
+      ],
+      "dz_P_A": 0.985,
+      "area_per_P_layer_A2": 262.649,
+      "true_cubic_family": [
+        0,
+        1,
+        5
+      ],
+      "cubic_normal_fit_err_deg": 0.44,
+      "true_cubic_sigma_csl": 13,
+      "true_cubic_theta_deg": 22.62,
+      "gb_P_misorientation_deg": 21.7,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.4388,
+        "C2z": 0.0144,
+        "Mirror_xy": 1.1247,
+        "Inversion": 0.823
+      }
+    },
+    {
+      "name": "320_0.02",
+      "xie_miller": "320",
+      "is_stoichiometric": false,
+      "table_s3": null,
+      "formula_gb": "(Li3PS4)42.0(Li2S)46.0(LiCl)46.0",
+      "formula_slab": "(Li3PS4)21.0(Li2S)23.0(LiCl)23.0",
+      "n_atoms_gb": 566,
+      "n_atoms_slab": 283,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 267.342363,
+      "area_slab_A2": 267.342363,
+      "final_energy_gb_eV": -2339.30360721,
+      "final_energy_slab_eV": -1163.92355352,
+      "sigma_eV_A2": 0.03777189026644529,
+      "gamma_eV_A2": 0.029599267967740532,
+      "cl_4a_4c_interior": [
+        11,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        11
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5318,
+        0.5328,
+        0.6435,
+        0.6442
+      ],
+      "dz_P_A": 0.979,
+      "area_per_P_layer_A2": 267.342,
+      "true_cubic_family": [
+        0,
+        1,
+        5
+      ],
+      "cubic_normal_fit_err_deg": 0.89,
+      "true_cubic_sigma_csl": 13,
+      "true_cubic_theta_deg": 22.62,
+      "gb_P_misorientation_deg": 23.63,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.2576,
+        "C2z": 0.0295,
+        "Mirror_xy": 1.1263,
+        "Inversion": 0.977
+      }
+    },
+    {
+      "name": "320_0.06",
+      "xie_miller": "320",
+      "is_stoichiometric": false,
+      "table_s3": {
+        "env": "S_poor",
+        "sigma_tab": 0.54,
+        "gamma_tab": 0.36,
+        "W_ad_tab": 0.19
+      },
+      "formula_gb": "(Li3PS4)42.0(Li2S)42.0(LiCl)46.0",
+      "formula_slab": "(Li3PS4)21.0(Li2S)21.0(LiCl)23.0",
+      "n_atoms_gb": 554,
+      "n_atoms_slab": 277,
+      "occupancies": [
+        1
+      ],
+      "incar_summary": {
+        "ISIF_gb": 3,
+        "ISIF_slab": 2,
+        "LUSE_VDW": false,
+        "GGA": "--",
+        "LDIPOL": false,
+        "ENMAX": 520.0,
+        "EDIFF": 1e-05,
+        "EDIFFG": -0.01
+      },
+      "area_gb_A2": 267.342363,
+      "area_slab_A2": 267.342363,
+      "final_energy_gb_eV": -2293.55921517,
+      "final_energy_slab_eV": -1143.66173267,
+      "sigma_eV_A2": 0.03358113960390335,
+      "gamma_eV_A2": 0.022621809714033752,
+      "cl_4a_4c_interior": [
+        13,
+        0
+      ],
+      "s_free_4a_4c_interior": [
+        0,
+        13
+      ],
+      "ps4_abs_cos_theta_z": [
+        0.5251,
+        0.5269,
+        0.6523,
+        0.6547
+      ],
+      "dz_P_A": 0.974,
+      "area_per_P_layer_A2": 267.342,
+      "true_cubic_family": [
+        0,
+        1,
+        5
+      ],
+      "cubic_normal_fit_err_deg": 0.77,
+      "true_cubic_sigma_csl": 13,
+      "true_cubic_theta_deg": 22.62,
+      "gb_P_misorientation_deg": 23.75,
+      "ps4_lo_hi_rmsd": {
+        "Identity": 0.2266,
+        "C2z": 0.0546,
+        "Mirror_xy": 1.1089,
+        "Inversion": 1.0122
+      }
+    }
+  ]
+}

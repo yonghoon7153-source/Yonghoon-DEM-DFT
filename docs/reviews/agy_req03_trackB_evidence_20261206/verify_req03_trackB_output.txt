@@ -1,0 +1,77 @@
+=========================================================================
+AGY INDEPENDENT VERIFICATION SUITE — REQ03B-1206 (0 simulation steps)
+=========================================================================
+Draft lines      : 311
+B3 script lines  : 385
+B3 summary cases : 6
+Canepa snapshot  : https://github.com/caneparesearch/project_grainboundary @ 1497dd208fdd (24 GB JSONs, 23 GB CIFs)
+
+[SECTION 1] XIE 2024 TABLE S3 / S4 + PUBLIC REPO CRYSTALLOGRAPHY AUDIT
+name       env    sig_J gam_J 2g-s  tabW dA%    W_Agb | draft_CSL      -> TRUE_cub   TRUE_CSL       th_GB C2z   Mir   Id   
+010_0.25   stoich 0.398 0.340 0.282 0.28  +0.0% 0.282 | Sigma1 ( 0.00) -> (0, 1, 1)  Sigma1 ( 0.00)  0.02 0.006 1.128 1.120
+02-1_0.22  S_poor 0.094 0.289 0.484 0.48  -1.3% 0.492 | Sigma5 (36.87) -> (0, 1, 1)  Sigma1 ( 0.00)  2.20 0.039 1.118 1.085
+11-1_0.35  S_rich 0.326 0.517 0.709 0.71  -6.4% 0.780 | Sigma3 (60.00) -> (0, 0, 1)  Sigma1 ( 0.00)  0.89 0.018 1.145 0.137
+11-1_0.48  S_poor 0.208 0.439 0.669 0.67  -5.8% 0.723 | Sigma3 (60.00) -> (0, 0, 1)  Sigma1 ( 0.00)  0.29 0.005 1.147 0.096
+110_0.47   stoich 0.183 0.371 0.559 0.56  +0.0% 0.559 | Sigma1 ( 0.00) -> (0, 0, 1)  Sigma1 ( 0.00)  1.98 0.123 1.106 0.093
+111_0.45   stoich 0.317 0.215 0.113 0.11  +0.0% 0.113 | Sigma3 (60.00) -> (0, 1, 1)  Sigma1 ( 0.00)  0.02 0.001 1.133 1.103
+130_0.07   S_poor 0.366 0.339 0.311 0.31  +0.0% 0.311 | Sigma5 (36.87) -> (0, 1, 2)  Sigma5 (36.87) 37.47 0.007 1.148 0.657
+130_0.14   S_rich 0.229 0.364 0.498 0.50  +0.0% 0.498 | Sigma5 (36.87) -> (0, 1, 2)  Sigma5 (36.87) 37.87 0.006 1.125 0.797
+20-1_0.13  S_rich 0.299 0.660 1.021 1.02  -3.7% 1.071 | Sigma5 (36.87) -> (0, 1, 1)  Sigma1 ( 0.00)  2.15 0.092 1.107 1.086
+230_0.05   S_poor 0.417 0.417 0.417 0.42  +0.0% 0.417 | Sigma13(22.62) -> (0, 1, 5)  Sigma13(22.62) 21.70 0.014 1.125 0.439
+320_0.06   S_poor 0.538 0.362 0.187 0.19  +0.0% 0.187 | Sigma13(22.62) -> (0, 1, 5)  Sigma13(22.62) 23.75 0.055 1.109 0.227
+Table S3 summary: n=11, range=[0.11, 1.02] J/m^2, mean_11=0.477273 (draft 0.477), stoich=[0.11, 0.28, 0.56], mean_stoich=0.316667 (draft 0.317)
+P1-01 CHECK: Cubic plane family mismatched = 9/9 ['010', '02-1', '11-1', '110', '111', '130', '20-1', '230', '320']; CSL Sigma/theta mismatched = 4/9 ['02-1', '11-1', '111', '20-1']
+P1-01 CHECK: High-angle (Sigma>1) entries among 3 stoichiometric GBs = 0/3 (ALL 3 stoichiometric GBs are cubic Sigma1, theta ~ 0 deg!)
+Direct PS4 |cos(theta_z)| proof (ideal cubic {100}=[0.577]*4, {110}=[0,0,0.816,0.816], {111}=[0.333,0.333,0.333,1.000]):
+  Xie 111_0.45 (W=0.11, stoich)   : |cos|=[0.0002, 0.0426, 0.8061, 0.8062], dz_P=3.617 A, A/P=71.849 A^2, Cl(4a,4c)=[4, 0], S_free(4a,4c)=[0, 4]
+  Xie 010_0.25 (W=0.28, stoich)   : |cos|=[0.0004, 0.0066, 0.7767, 0.8061], dz_P=3.668 A, A/P=71.839 A^2, Cl(4a,4c)=[4, 0], S_free(4a,4c)=[0, 2]
+  Xie 110_0.47 (W=0.56, stoich)   : |cos|=[0.5762, 0.5774, 0.5838, 0.5959], dz_P=4.955 A, A/P=51.972 A^2, Cl(4a,4c)=[4, 0], S_free(4a,4c)=[0, 6]
+  Xie 11-1_0.48 (W=0.67, S_poor)  : |cos|=[0.575, 0.5769, 0.596, 0.5995], dz_P=4.879 A, A/P=51.974 A^2, Cl(4a,4c)=[1, 0], S_free(4a,4c)=[0, 2]
+All 24 JSONs: Cl@4c_count=0, S_free@4a_count=0 (100% ordered Cl@4a/S@4c), occs={1}, LUSE_VDW={False}, ISIF(gb,slab)={(3, 2)}
+All 24 JSONs symmetry op: max PS4 RMSD(C2z)=0.1236 vs min PS4 RMSD(Mirror_xy)=1.0637 -> pure 180-deg twist (C2z), NOT mirror!
+I5 plane-matched check: cubic {110} Xie(111_0.45) 2g=0.431 vs Pustorino (110) 0.37 (ratio=1.16x, NOT 2.0x!); cubic {100} Xie(110_0.47) 2g=0.742 vs Pustorino (100) pair 0.47-0.53 (ratio=1.58-1.40x)
+Implied E_bulk(Li6PS5Cl) from 3 stoich GBs = [-54.333212, -54.333212, -54.333212] eV/f.u.
+Solved mu_poor (Li3PS4, Li2S, LiCl) = [-34.957023, -11.996281, -7.379909] eV (sum=-54.333212)
+Solved mu_rich (Li3PS4, Li2S, LiCl) = [-35.208632, -11.744672, -7.379909] eV (sum=-54.333212, 130_0.14 residual=1.10e-09)
+  11-1_0.35 : JSON_sig=0.326, sig(S_poor)=0.575, sig(S_rich)=0.326, W_ad=0.709 J/m^2
+  11-1_0.48 : JSON_sig=0.208, sig(S_poor)=0.208, sig(S_rich)=0.126, W_ad=0.669 J/m^2
+  130_0.14  : JSON_sig=0.229, sig(S_poor)=0.335, sig(S_rich)=0.229, W_ad=0.498 J/m^2
+  130_0.04  : JSON_sig=0.451, sig(S_poor)=0.451, sig(S_rich)=0.486, W_ad=0.076 J/m^2
+Xie Table S4 (E=22.1 GPa PBEsol, nu=0.37): K_Ic(GB, E/2)=0.03753 (tab 0.038), K_Ic(GB, E)=0.05307, K_Ic(bulk)=0.10493 (tab 0.105)
+
+[SECTION 2] MAPPING EQUATIONS, UNITS, REPRESENTATIVE TABLE & CONTROLS
+E = 22.06 GPa, nu = 0.356 -> E* = 12.630774 GPa (draft 12.63)
+  a=0.10 um | Ab=0.0314 um^2 | Kn=80.41 MPa/nm | T/dc=['133.0/1.65', '212.2/2.64', '263.0/3.27', '300.1/3.73', '405.0/5.04']
+  a=0.25 um | Ab=0.1963 um^2 | Kn=32.16 MPa/nm | T/dc=['84.1/2.62', '134.2/4.17', '166.3/5.17', '189.8/5.90', '256.2/7.96']
+  a=0.50 um | Ab=0.7854 um^2 | Kn=16.08 MPa/nm | T/dc=['59.5/3.70', '94.9/5.90', '117.6/7.31', '134.2/8.35', '181.1/11.26']
+PBE-D3 scaling: Kn x1.2567 (1.257), T x1.1210 (1.121); a=0.25 W=0.43 -> 40.42 MPa/nm, 186.4 MPa
+Micro ex: Ab=0.19635 um^2, kr=6.3154e+06 pg/us^2, frc=3.2656e+04 nN, uc=5.1709e-03 um, Eb=84.43 fJ, m=0.8587 pg
+LEFM ratio: T_lefm/T_energy = 1.414214 (sqrt(2)=1.414214), U_lefm/(W*Ab) = 2.000000
+Mindlin ks/kr = 0.783455 (0.783), u_sc/u_c = 1.276398 (1.276), GB 1nm E/2 compliance = 0.2916% (0.29%)
+Control checks: C-mean Jensen gap (sqrt(E[W])/E[sqrt(W)] - 1) = +4.91%; A2+ cone(<30 deg)=13.4% vs 33.3% {111} share, A2- (>60 deg)=50.0%
+
+[SECTION 3] KIM2024 EXCLUSION & SONG 2025 TARGET CHECK
+kim2024/Xie sigma ratio = 2.50x - 34.44x (draft 2.5-34x); max Dupre W = 1.32 - 1.35 = -0.03 J/m^2 (< 0 everywhere)
+Song 2025: Gc(p-stress)=6.1489 (6.15), Gc(p-strain, nu=0.37)=5.3071 (5.31); wrongly pairing Gc=6.15 with crystal E=22.06 -> K_Ic=0.394 MPa*m^0.5 (2.32x Song 0.17)
+
+[SECTION 4] TWO-SPHERE B3 BENCHMARK & §5 GATE COUNTEREXAMPLES
+  B3_1_tension_nosmooth: nb=666, F_pred=0.999000000000000 vs meas=0.999000000000027 (|err|=2.71e-14), W_pred=0.998001000000000 vs meas=0.998001000000077 (|err|=7.73e-14)
+  B3_6_tension_v0p5: nb=1333, F_pred=0.999750000000000 vs meas=0.999750000000021 (|err|=2.10e-14), W_pred=0.999500062500000 vs meas=0.999500062500064 (|err|=6.41e-14)
+  T4 (3001 steps): exact F=0.999666777741 (prose 0.999667, diff=2.22e-07 > 1e-9), exact W=0.999333666519 (prose 0.999334, diff=3.33e-07 > 1e-9)
+  B3_4 global-frame artifact: meas B=1.001489 (>1!), fr*sin(alpha)/fsc = +0.00249 (0.49950 + 0.00249 = 0.50199 vs JSON fs/fsc=0.50199)
+  T5 (r0=866.0 nm): quad dr/uc = 1.21595e-03 (draft 1.2e-3), global fx proj fr*sin(a)/fsc = 1.90528e-03 (larger than quad term!)
+  P1-02A (T8 period): ONLY particle 2 free -> T = 2pi*sqrt(m/kr) = 2.3169 ns vs draft 2pi*sqrt(m_red/kr) = 1.6383 ns (error = +41.42% >> +/-1% gate -> FAIL!)
+  P1-02B (T3 vs T7): draft has ('a < R'=True, T3 'a 0.1 · 0.5'=True, T7 'a >= R'=True) at R=0.5 um; r0(a=R)=0.0 um -> mutually unsatisfiable!
+
+[SECTION 5] G-E STIFFNESS/SPRINGBACK (P1-03) & G-O MECHANICS (P2-02)
+  P1-03A (G-E stiffness): overlay/pair yes -> dF/dr = k_Hertz(2E*a) + k_bond(2E*a) = 4E*a = 2.00x physical!
+  P1-03B (G-E springback @ 100 MPa): Fc=  81812 nN, a_H=0.107 um | Fc/frc(W=0.11)= 17.8x, Fc/frc(W=0.43)=  9.0x
+  P1-03B (G-E springback @ 220 MPa): Fc= 179987 nN, a_H=0.139 um | Fc/frc(W=0.11)= 26.4x, Fc/frc(W=0.43)= 13.3x
+  P1-03B (G-E springback @ 400 MPa): Fc= 327249 nN, a_H=0.169 um | Fc/frc(W=0.11)= 35.5x, Fc/frc(W=0.43)= 18.0x
+  P2-02 (G-O @ a=0.25): initial overlap=133.97 nm vs uc=5.17 nm; re-enabling Hertz at break gives 389252 nN = 11.9x frc
+  P2-02 (G-O affine Voigt, lam=1.20, a/R=0.553, Z= 6): E_aff=9.31 GPa (Song 4.7 GPa)
+  P2-02 (G-O affine Voigt, lam=1.20, a/R=0.553, Z= 8): E_aff=12.42 GPa (Song 4.7 GPa)
+  P2-02 (G-O affine Voigt, lam=1.20, a/R=0.553, Z=10): E_aff=15.52 GPa (Song 4.7 GPa)
+  Q4 comparison @ a=0.25, R=0.5: Kn_punch=32.16 vs Kn_BPM(E/d)=25.47 (0.792x) vs Kn_BPM(E/2R)=22.06 (0.686x) MPa/nm
+
+ALL INDEPENDENT CHECKS COMPLETED (0 simulation steps).
