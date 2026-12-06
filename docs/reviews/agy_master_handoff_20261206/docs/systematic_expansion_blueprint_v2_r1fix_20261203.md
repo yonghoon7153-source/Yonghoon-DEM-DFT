@@ -1,8 +1,8 @@
 # 체계적 확장 청사진 v2 (`R1-Fix`) — XCT-Free Bottom-Up 통합 3D MPM 가상 전극 엔진 & 전 트랙 멀티스케일 로드맵
 
 **작성일**: 2026-12-03 (`v2` · Codex Round 1 `XCTFREE-3DMPM-R1` 적대적 감사 `R1-01..R1-10` 전수 반영)
-**현재 판정 지위**: **`HOLD` 유지** — 진행 중 Wave 1(`d14155c5f`)은 개발 진단으로 완주·회수하되, 강체 AM 모델 최종 채택 및 Wave 2 후막 확대는 본 문서 §7의 **Wave 1B (`dac0cdd66`) 및 Wave 2 선행 게이트 통과 이후**로 보류 (`DEVELOPMENT_DATA_ONLY`).
-**코드·단위검증 핀**: 브랜치 `agy/suyoung-1130` · 커밋 `dac0cdd66` (`26/26` CPU 단위검증 PASS, `HYGIENE_HITS = 0`) · 보완 원장 [r1_remediation_log.md](docs/reviews/suyoung_3d_wave1_p1b_am3way_20261203/r1_remediation_log.md)
+**현재 판정 지위**: **`HOLD` 유지** — 진행 중 Wave 1(`d14155c5f`)은 개발 진단으로 완주·회수하되, 강체 AM 모델 최종 채택 및 Wave 2 후막 확대는 본 문서 §7의 **Wave 1B (dac0cdd66) 및 Wave 2 선행 게이트 통과 이후**로 보류 (`DEVELOPMENT_DATA_ONLY`).
+**코드·단위검증 핀**: 브랜치 `agy/suyoung-1130` · 커밋 dac0cdd66 (`26/26` CPU 단위검증 PASS, `HYGIENE_HITS = 0`) · 보완 원장 [r1_remediation_log.md](docs/reviews/suyoung_3d_wave1_p1b_am3way_20261203/r1_remediation_log.md)
 **독립 경계 원칙**: 기존 Rint ② 생산 사다리([mpm3d_compaction.py](scripts/mpm3d_compaction.py), `CLAUDE.md`, `findings.json`, `verdict_results.json` 등)는 일절 수정하지 않는다. 모든 수치는 실물 코드([suyoung_3d_stage4_dev.py](scripts/suyoung_3d_stage4_dev.py), [suyoung_3d_am_benchmark.py](scripts/suyoung_3d_am_benchmark.py), [suyoung_3d_r1_validators.py](scripts/suyoung_3d_r1_validators.py))와 검증 스크립트([r1_blueprint_v2_numbers.py](<AGY_BRAIN_ROOT>/scratch/r1_blueprint_v2_numbers.py), [r1_blueprint_v2_vram_table.py](<AGY_BRAIN_ROOT>/scratch/r1_blueprint_v2_vram_table.py))로 기계 산출하였다.
 
 ---
@@ -89,7 +89,7 @@ flowchart TD
 | `0.05` | `12.45` 회 | `6.23` 회 | 제하/유지 기준 대조 (`ζ_ul = 0.05`) |
 | `0.10` | `6.23` 회 | `3.11` 회 | 제하 감쇠 민감도 대조 (`ζ_ul = 0.10`) |
 
-- **상판 상한 속도 정합 및 재접촉 취소 (`dac0cdd66` 반영)**:
+- **상판 상한 속도 정합 및 재접촉 취소 (dac0cdd66 반영)**:
   - 제하 중 상판이 상한(`z_lid_init + 5 dx`)에 도달하면 `v_plate_eff = (z_next - z_lid) / dt = 0.0`으로 경계속도를 즉시 0으로 맞춘다 (`+v_wall` 잔류 버그 제거).
   - `detached == True` 판정 후 잔여 안정 창 동안 `p_top > detach_threshold_gpa` 재접촉이 한 번이라도 발생하면 **`detached = False`로 즉시 취소**하고 `recontact_after_detach = True`를 기록한다.
 
@@ -110,12 +110,12 @@ flowchart TD
 | PTFE 바인더 | `1.80` | `0.30` | `2.20` | `1.50` | `1.049` | `0.561` | `0.236×` | `0.263×` |
 | SuperP 응집체 | `0.50` | `0.30` | `1.80` | `0.42` | `0.611` | `0.327` | `0.137×` | `0.153×` |
 
-- **공통 물리시간 보정 (`R1-06` · `dac0cdd66` 반영)**:
+- **공통 물리시간 보정 (`R1-06` · dac0cdd66 반영)**:
   - 등록 `ν_SE = 0.36`에서 `c_AM / c_SE = 5.935 / 4.453 = 1.333×`이므로, 동일 스텝 수(예: `400` 유지 스텝)를 쓰면 `full_mpm`의 물리시간이 강체 팔의 **`75.03%`**에 불과하다.
   - 수정 코드에서는 `dt_se_ref` 기준 물리 유지시간(`hold_steps_eff`)과 물리 제하 이동거리(`max_unload_steps_eff`)를 모든 팔에서 동일하게 맞춘다.
-- **공유 작용점 접촉 (`R1-06` · `dac0cdd66` 반영)**:
+- **공유 작용점 접촉 (`R1-06` · dac0cdd66 반영)**:
   - 강체 AM–SE 절점 접촉에서 팔길이를 `R·n` 대신 **실제 공유 작용점 `r_c = dvec = x_node - x_am`**으로 수정하여 침투 마찰 상태(`d=0.9, R=1, μ=0.25`)에서도 총 각운동량 보존(`|ΔL| < 1e-13`)을 보장하고, `--beta-pos`를 `0.0` 대조 가능하도록 개방하였다.
-- **변형 관성텐서·실체적률·변형 복셀 (`R1-01`, `R1-06` · `dac0cdd66` 반영)**:
+- **변형 관성텐서·실체적률·변형 복셀 (`R1-01`, `R1-06` · dac0cdd66 반영)**:
   - `full_mpm`은 초기 구 관성 `0.4 m R²` 대신 실제 변형 3×3 관성텐서 `I_mat`으로 `KE_am_trans / rot / int`를 분리하고, 초기 고체체적비 `Φ` 외에 압축 변형 체적률 `Σ det(F_p) V_p0 / V_bed` 및 변형 물질점 다수결 복셀(`deformed_mpm_points`)·주반축·방향별 접촉면·잔존 SE 목(`min_se_z_slice_frac`)을 동시 출력한다.
 - **사전등록 원기준 우선 보고 + 짝별 종합 판정기 (`R1-06`)**:
   - 기존 `AM_3WAY_PASS`는 개별 팔 `U4` 적격성만 뜻하며, 모델 채택 판정은 별도 `evaluate_3way_selection_verdict`로 분리한다.
@@ -169,7 +169,7 @@ flowchart TD
 1. **정본 `sid` 상 계약 통일 (`step3_sigma.py` 100% 직결)**:
    - 모든 복셀 출력은 **`SID_VOID = 0`, `SID_AM_S = 1`, `SID_AM_P = 2`, `SID_SE = 6`**을 엄격히 준수한다 (`SE = 1` 오매핑 영구 제거).
    - `full_mpm`은 변형 물질점 다수결 복셀(`deformed_mpm_points`)만 허용하며, 강체 AM(`analytical_rigid_spheres`)과 구분 기록한다.
-2. **수송 솔버 fail-closed 3중 게이트 (`dac0cdd66` 반영)**:
+2. **수송 솔버 fail-closed 3중 게이트 (dac0cdd66 반영)**:
    - 기본 `downsample = 1` (다운샘플링에 의한 비관통→관통 허위 연결 원천 차단).
    - 6-이웃 BFS `z=0 → z=nz-1` 관통 검사(`check_6conn_percolation_z`) 선행.
    - CG 진성 잔차(`rel_res <= 1e-5`)와 양단 플럭스 보존(`|I_top - I_bot| / max(|I_top|,|I_bot|) <= 0.02`) 미충족 시 `converged = False, sigma_rel = 0.0` fail-closed.
@@ -218,7 +218,7 @@ flowchart TD
 | Wave | 핵심 실행 모듈 | 사용 장비 | 정량 Go/No-Go 통과 게이트 *(미통과 시 다음 Wave 진입 금지)* |
 |---|---|---|---|
 | **Wave 1** *(진행 중 · 진단)* | `d14155c5f` 5-GPU 진단 완주·회수 (Phase 1B 감쇠 + 초기 3-Way AM) | `RTX 3090 × 5` | 개발 진단 자료로만 보관 (강체 AM 채택·Wave 2 확대 **HOLD**) |
-| **Wave 1B** *(R1-01/03/05/06/07 판정)* | ① `dac0cdd66` 3-Way 재실행 (`deformed_mpm_points`, `--save-state .npz`, `r_c=dvec`, 동일 물리시간 `hold/unload`, `μ=0.25` 반속 짝)<br/>② 소형 `20×20×18 µm` **`6c vs 8c` + `0.5 dx` 원점 이동** 수렴 검사<br/>③ 저장 `.npz` 대상 `step3_sigma.py` + `r_gb=0 vs >0` FV 대조 | `RTX 3090 × 5` (`~2–3시간`) | • `26/26` CPU 단위검증 + GPU `U9/U10` PASS<br/>• `evaluate_3way_selection_verdict` 최초 사전등록 기준 통과 (`am_vox_source="deformed_mpm_points"`, `fv_converged=True`, `recontact_after_detach=False`)<br/>• `6c→8c` 및 원점 이동 오차 정량 보고 (`Φ, f_AM, A_real, τ²`) |
+| **Wave 1B** *(R1-01/03/05/06/07 판정)* | ① dac0cdd66 3-Way 재실행 (`deformed_mpm_points`, `--save-state .npz`, `r_c=dvec`, 동일 물리시간 `hold/unload`, `μ=0.25` 반속 짝)<br/>② 소형 `20×20×18 µm` **`6c vs 8c` + `0.5 dx` 원점 이동** 수렴 검사<br/>③ 저장 `.npz` 대상 `step3_sigma.py` + `r_gb=0 vs >0` FV 대조 | `RTX 3090 × 5` (`~2–3시간`) | • `26/26` CPU 단위검증 + GPU `U9/U10` PASS<br/>• `evaluate_3way_selection_verdict` 최초 사전등록 기준 통과 (`am_vox_source="deformed_mpm_points"`, `fv_converged=True`, `recontact_after_detach=False`)<br/>• `6c→8c` 및 원점 이동 오차 정량 보고 (`Φ, f_AM, A_real, τ²`) |
 | **Wave 2** *(무손실 `4-Slot+Spill` & 수송 검증)* | ① CUDA `4-Slot` + 무손실 `spill` 커널 구현 + `(node, grain_id)` 전수 정렬 참조 대조<br/>② 폭별 독립 패킹·다중 시드 RVE/격자 오차 분리<br/>③ 실측 GPU 할당 고수위 프로파일링 + 다압력 문헌 대조 (`Minnmann`, `Doux`, `50kg`) | `RTX 3090 × 5` | • 처리 실패율 `0` (`dropped_mass == 0`), `(node, grain_id)` 참조 일치<br/>• `6→8→12c` 관측별 오차 예산 내 수렴 확인<br/>• 외부 보류 시편 프로토콜 수립 완료 |
 | **Wave 3** *(정확 적재량 후막 & 독립 계면/파괴)* | ① 실측 `C_sp · M_AM` 확정 후 `6 / 8 mAh/cm²` 후막 (`35²` 또는 `A6000` 프로파일링 통과 격자)<br/>② 단일 재료쌍 `개방→재접촉→재개방` `G_c/σ_coh` 독립 검증 후 Vegard 호흡 (`ΔR=-1.695/+1.640%`)<br/>③ PC 단입자 압괴 보정 + **SC 파손 음성 대조** | `RTX 3090 × 5` + (필요 시) `A6000 48G` | • `compute_areal_loading_budget` `physically_feasible_1li == True` + 실측 VRAM 안전 여유 확인<br/>• `h∫σdε_inel=G_c` / `∫Tdδ=G_c` 해상도 독립성 통과<br/>• 외부 보류 시편 정합도 실측 확인 |
 | **Wave 4** *(공정 연동 & 그룹분할 역설계)* | ① `Mixer`/`Coating` 비무작위 초기분포 직결<br/>② 규모·예산에 맞춘 3D MPM 코퍼스 (중형 탐색 1–4일 / 정밀 후막 11–22일+) → 그룹 분할 CV `TabPFN + SISSO + GP-Hedge BO` | `RTX 3090 × 5` + WSL PyTorch | • 시드·소재·두께 그룹 분할 holdout에서 `R²` + 물리단위 잔차·예측구간 보고<br/>• 자격 통과 데이터만 학습 투입 |

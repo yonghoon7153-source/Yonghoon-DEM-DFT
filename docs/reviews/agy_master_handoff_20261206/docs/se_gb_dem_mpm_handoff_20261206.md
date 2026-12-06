@@ -23,7 +23,7 @@
 - `Fig1_AgC_VGCF_binder_effect_Stage5_Mold.{svg,pdf,png}`: Panel (a) `s101` 응력–변위 곡선 + 초기 확대 + 3시드 중앙값, Panel (b) 실제 `s101` (`u_grip = 0.20 µm`) 3D 사선 절개도 (`yaw = 25°`, `pitch = 8.5°`, 6층 직교 연속 원통형 VGCF 나노섬유 15가닥 + Ag–C 응집 균열 `~124 nm` 확산 vs `~211 nm` 국소화).
 - `AgC_VGCF_Stage5_Mold_s101_full_curves.csv` (`8,801` none + `7,301` 1× 행, `disp_grip` 및 `disp_band` 병기).
 - `AgC_VGCF_Stage5_Mold_summary_metrics.csv` (3시드 개별·중앙값 + 겉보기/고유값 분리).
-- `README_AgC_VGCF_req01_summary.md` (본 ZIP `docs/req01_AgC_VGCF_summary.md` 동봉).
+- `README_AgC_VGCF_req01_summary.md` (본 ZIP docs/req01_AgC_VGCF_summary.md 동봉).
 
 ---
 
@@ -55,7 +55,7 @@
 | `kim2024_mtp_argyrodite_disorder_gb` | `Li₆PS₅X` `pymatgen GrainBoundaryGenerator` + MTP-MLIP (`optB88-vdW`, `>13,860`원자 `Σ5` GB MD) | 6종 `γ_GB`: tilt `Σ5[100](021) ≈ 1.35` < twist `Σ3[110](110) ≈ 1.4` ≈ tilt `Σ5[010](001) ≈ 1.45` < tilt `Σ3[110](1-11) ≈ 1.5` < twist `Σ5[100](100) ≈ 2.0` < twist `Σ3[111](111) ≈ 3.1 J/m²` | GB 모델링 선례는 있으나 **기계 물성(`σ_y,GB`, `G_c,GB`, 인장/전단 파단)은 미계산** → 바로 이 공백이 요청 대상. |
 
 ### 2.3 내부 DFT 브랜치 (`origin/claude/friendly-meitner-lldvar` `163aeb428`, 18파일 원문 감사) — 사용 가능 vs 절대 금지
-1. **즉시 사용 가능한 Paper-Grade 벌크 기준선 (`db/properties/elastic.json` · `comp1_v3`)**:
+1. **즉시 사용 가능한 Paper-Grade 벌크 기준선 (db/properties/elastic.json · `comp1_v3`)**:
    - QE USPP `PBE` (vdW 없음), `k=4×4×4`, `0K relaxed-ion`: `C11=37.67±1.20`, `C12=20.43±1.33`, `C44=7.98±0.97 GPa` → **`B_VRH=25.51`, `G_VRH=8.13`, `E_VRH=22.06 GPa`, `ν=0.3559`, `B/G=3.14`**.
    - `Zener_A` triplet `[1.144, 0.751, 0.918]` (`avg-Cij = 0.926`): `1.144` 단독 인용 금지(범위·평균 병기).
    - `clamped-ion`은 `E_VRH = 52.31 GPa` (`2.4×` 과대) → Li 부격자 이완(Born screening) 필수.

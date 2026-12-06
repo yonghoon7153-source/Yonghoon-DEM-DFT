@@ -4,7 +4,7 @@
 - **무결성** = 목록 sha256 127/127 · stable patch-id 101/101 (ZIP 의 PATCH_IDS).
 - **코드** = `git am --3way` 97 (믹서 4 → 코팅 25 → W_ad 30 → 수영 38 · 인계서 §5 순서 · 바탕 `14a6e501f` · 충돌 0) · patch-id 96/97 같음 · 다른 1 = 수영 03 (지운 줄 두 줄을 우리 트리의 가린 꼴 `<agy 작업 폴더>/` 에 맞춤 · 만들어진 파일은 agy 원본 결과와 같음) · 대응표 = `docs/collab/claude_to_agy/20261206-2010_intake-master-handoff-sha-map.md` · agy 문서가 가리키는 agy 커밋 번호 넷 = `docs/reviews/doc_refs_sha_exceptions.tsv` 끝 네 줄.
 - **반입 안 한 것** — `patches/webapp_already_pushed/` 4 (= stoic `b94144fb8` 에 이미 있음 · 사후 등재 `14a6e501f`) · 인계서 §5 1 단계 (stoic fast-forward = 본 세션 몫) · 원본 패치 파일 · `MANIFEST.json` · `SHA256SUMS.txt` (계정 · 노드 · 경로 — 아래 표가 대신) · **`rint2_intake/` 3 파일** (Rint ② R 결과 · 비열람 규칙 — 서브 세션의 R_j 확인 명령을 자동 권한 검사가 막음 · 넣을지 = 1저자):
-  `Rint_verified_12plus2_tables_20261205.md` (sha256 앞 12 `b7dfed772dae`) · `merged_report.json` (`8cc88e871bb3`) · `ion_3bed_summary.json` (`e03364017752` · 3 침대 이온 · 원고 이온 범위 답에 씀).
+  `Rint_verified_12plus2_tables_20261205.md` (sha256 앞 12 b7dfed772dae) · `merged_report.json` (8cc88e871bb3) · `ion_3bed_summary.json` (e03364017752 · 3 침대 이온 · 원고 이온 범위 답에 씀).
 - **위생** — 인계서 머리의 `HYGIENE_HITS = 0` 은 틀림. 패치 밖 파일에 노드 이름 · Windows 사용자 경로 · 서버 계정 경로 · 사람 이름 1 → 리포에는 **가린 사본**만 (`<노드>` · `<Windows 사용자 폴더>` · `<ibb 홈>` · `~` · `<요청자>`) · 인계서 본문의 Rint ② R 값 줄 3 = `<Rint ② R 값 줄 — …>` 로 가림 · 97 패치의 더한 줄 = 걸림 0 · 가린 뒤 다시 훑기 = 걸림 0.
 - **표지** — agy 실무 결과 · agy 판정 = agy 표지 (Codex verified 아님 · 1저자 확인 전 권고) · 이 폴더 `claude_reviews_1206/` = 이 세션 (Claude) 이 12-06 에 쓴 독립 리뷰 셋의 사본 (agy 가 돌려준 것 · 경로만 가림) · Rint ② 는 인계서 말대로 "기계 확장 포함 기술 집계" — 주 판정 아님 · 12 칸 중 ibb 3 칸 = 봉인 허용 기계 (kgy · gabia · v100) 밖 → 주 판정 처리 = 1저자.
 - **편성 (1저자 12-06 저녁)** *"여기서 work 진행하고 agy한테는 반박을 받을거야"* = 실무 = 이 Claude 세션 · 반박 리뷰 = agy.
@@ -27,24 +27,29 @@
 
 | 파일 | 원본 sha256 앞 12 (ZIP 목록) | 가림 (바꾼 수) | Rint 줄 가림 | 넣은 파일 sha256 앞 12 |
 |---|---|---|---|---|
-| `docs/00_CODEX_SUNDAY_GUIDE.md` | `799ae518f561` | 11 | 0 | `b04ac7b0dcd5` |
-| `docs/20261203_codex_remediation_tracker.md` | `17b89a657ed9` | 4 | 0 | `e53dbf1d014b` |
-| `docs/codex_prompt_coating_stage2c_postmortem_stage3_design.md` | `8d483fbde9c3` | 4 | 0 | `9f33ce1b2222` |
-| `docs/codex_prompt_prelaunch_wad_followup_r7.md` | `03bc600fb269` | 4 | 0 | `1e7f8af6746b` |
-| `docs/codex_prompt_wave1c_m3_pregpu_r4.md` | `c78b100c305d` | 5 | 0 | `a57307f4975d` |
-| `docs/post3d_mpm_ptfe_microstructure_backlog.md` | `ebe0dc156aff` | 0 | 0 | `ebe0dc156aff` |
-| `docs/req01_AgC_VGCF_summary.md` | `6a06bbf3dd70` | 0 | 0 | `6a06bbf3dd70` |
-| `docs/sdcp_code_bug_and_ion_sensitivity_note_20261206.md` | `87958609c0c4` | 0 | 0 | `87958609c0c4` |
-| `docs/se_gb_dem_mpm_handoff_20261206.md` | `6823a01662c1` | 1 | 0 | `77321cac5510` |
-| `docs/systematic_expansion_blueprint_v2_r1fix_20261203.md` | `9c432dcfd1cd` | 0 | 0 | `9c432dcfd1cd` |
-| `results_summaries/WAD_22RUNS_SUMMARY_20261204.md` | `ce8d1f3d7345` | 0 | 0 | `ce8d1f3d7345` |
-| `results_summaries/mixer_b2_ms_returns_1206_manifest.json` | `2bb967062d93` | 3 | 0 | `9ee82a863212` |
-| `results_summaries/stage2c_offline_analysis.json` | `b42f0875baf7` | 0 | 0 | `b42f0875baf7` |
-| `results_summaries/stage2c_run_status.json` | `37804d8d096d` | 0 | 0 | `37804d8d096d` |
-| `results_summaries/stepA2c_offline_analysis.json` | `cc32e53c7319` | 0 | 0 | `cc32e53c7319` |
-| `results_summaries/wave1b_f832b80c3_summary.json` | `5236ef699334` | 1 | 0 | `7f937ca390c2` |
-| `claude_reviews_1206/coating_stage3_REVIEW.md` | `c553940a7f37` | 0 | 0 | `c553940a7f37` |
-| `claude_reviews_1206/wad_r7_REVIEW.md` | `0fd16434a53d` | 2 | 0 | `156e7406e3b8` |
-| `claude_reviews_1206/wave1c_r4_REVIEW.md` | `30fea502da5a` | 4 | 0 | `bcc7927b8689` |
-| `handoff/00_CLAUDE_PASTE_PROMPT_20261206.md` | `86daf975cd7c` | 2 | 0 | `1055d0a1969e` |
-| `handoff/01_CLAUDE_MASTER_HANDOFF_20261206.md` | `1b59b61ebff0` | 7 | 3 | `e0e91516fb5e` |
+| `docs/post3d_mpm_ptfe_microstructure_backlog.md` | ebe0dc156aff | 0 | 0 | ebe0dc156aff |
+| `docs/req01_AgC_VGCF_summary.md` | 6a06bbf3dd70 | 0 | 0 | 6a06bbf3dd70 |
+| `docs/sdcp_code_bug_and_ion_sensitivity_note_20261206.md` | 87958609c0c4 | 0 | 0 | 87958609c0c4 |
+| `docs/se_gb_dem_mpm_handoff_20261206.md` | 6823a01662c1 | 1 | 0 | 0248bac905cb |
+| `docs/systematic_expansion_blueprint_v2_r1fix_20261203.md` | 9c432dcfd1cd | 0 | 0 | ff55d52bbaf8 |
+| `results_summaries/WAD_22RUNS_SUMMARY_20261204.md` | ce8d1f3d7345 | 0 | 0 | 12dd66083a7a |
+| `results_summaries/mixer_b2_ms_returns_1206_manifest.json` | 2bb967062d93 | 3 | 0 | 9ee82a863212 |
+| `results_summaries/stage2c_offline_analysis.json` | b42f0875baf7 | 0 | 0 | b42f0875baf7 |
+| `results_summaries/stage2c_run_status.json` | 37804d8d096d | 0 | 0 | 37804d8d096d |
+| `results_summaries/stepA2c_offline_analysis.json` | cc32e53c7319 | 0 | 0 | cc32e53c7319 |
+| `results_summaries/wave1b_f832b80c3_summary.json` | 5236ef699334 | 1 | 0 | 7f937ca390c2 |
+| `claude_reviews_1206/coating_stage3_REVIEW.md` | c553940a7f37 | 0 | 0 | c553940a7f37 |
+| `claude_reviews_1206/wad_r7_REVIEW.md` | 0fd16434a53d | 2 | 0 | 30cb6d268887 |
+| `claude_reviews_1206/wave1c_r4_REVIEW.md` | 30fea502da5a | 4 | 0 | bcc7927b8689 |
+| `handoff/01_CLAUDE_MASTER_HANDOFF_20261206.md` | 1b59b61ebff0 | 7 | 3 | 3f81e3497e75 |
+
+받았지만 리포에 넣지 않은 파일 (agy · Codex 작업 문서 · 붙여넣기 프롬프트 — 안의 agy · Codex 로컬 커밋 번호와 꾸러미 경로가 이 리포에서 풀리지 않는다):
+
+- `00_CODEX_SUNDAY_GUIDE.md` (sha256 앞 12 799ae518f561)
+- `20261203_codex_remediation_tracker.md` (sha256 앞 12 17b89a657ed9)
+- `codex_prompt_coating_stage2c_postmortem_stage3_design.md` (sha256 앞 12 8d483fbde9c3)
+- `codex_prompt_prelaunch_wad_followup_r7.md` (sha256 앞 12 03bc600fb269)
+- `codex_prompt_wave1c_m3_pregpu_r4.md` (sha256 앞 12 c78b100c305d)
+- `00_CLAUDE_PASTE_PROMPT_20261206.md` (sha256 앞 12 86daf975cd7c)
+
+- 넣은 사본에서 문서 참조 검사에 걸린 agy · Codex 커밋 번호와 꾸러미 안 경로는 backtick 만 뗐다 (뜻 그대로).

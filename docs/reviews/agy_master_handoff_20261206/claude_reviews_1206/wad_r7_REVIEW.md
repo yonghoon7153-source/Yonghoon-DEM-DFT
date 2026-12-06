@@ -1,7 +1,7 @@
 DESIGN_GO
 
 [CLAUDE 독립 리뷰 — independent assistant, not Codex] W_ad 23-Run Follow-Up Pack R7 (`279d6a3eb`) — DESIGN_GO (조건부 · 범위 한정)
-요청: `01_wad_23run_r7/codex_prompt_prelaunch_wad_followup_r7.md` (ZIP `codex_sunday_review_20261205.zip` · sha256 `049e5707…95e7e0` · 내부 `SHA256SUMS.txt` 12/12 OK)
+요청: 01_wad_23run_r7/codex_prompt_prelaunch_wad_followup_r7.md (ZIP `codex_sunday_review_20261205.zip` · sha256 `049e5707…95e7e0` · 내부 `SHA256SUMS.txt` 12/12 OK)
 
 ## 0. 결론과 범위
 
