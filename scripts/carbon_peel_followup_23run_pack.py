@@ -23,6 +23,11 @@ Hardening guarantees (C-01 / Q-C1 / X-01 / R2-6B03 / R2-B101):
     and rejects conflicting --prior-archive bytes fail-closed (rc=1, 0 output).
   - Real LAMMPS binary qualification (--qualify-lmp) with 0 production steps.
   - Pre-launch safety guard (--confirm-design-go required for RUN_ALL).
+  - W23-02b (12-07 · post-hoc rule amendment registered BEFORE 7C/6C values were opened): a chunk-boundary
+    duplicate pull_trace row is accepted only as exactly two lines with kinematic columns within 1e-12
+    relative and every other column within 1e-2 of that column's curve |max|; the FIRST line is kept and
+    the comparison is recorded.  --mode refinalize-preserved re-finalizes quarantined raw files of an
+    already-finished run (job 395821) into a NEW out-dir with zero LAMMPS runs and a read-only source.
 
 Preregistration:
   docs/reviews/dft_carbon_peel_stage7c_6c_8b1ext_20261204/preregistration.md
@@ -33,7 +38,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
-from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN
+from decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN, localcontext
 import hashlib
 import json
 import math
@@ -71,7 +76,7 @@ import carbon_peel_stage7b_multiseed_run as s7b
 import carbon_peel_stage8_mode2_run as s8
 
 
-PACK_VERSION = "wad_followup_23run_v7"
+PACK_VERSION = "wad_followup_23run_v8"  # v8 = W23-02b boundary-duplicate rule + refinalize-preserved mode (12-07)
 MOCK_SKIP_QUALIFY_SHA256 = "0" * 64
 NW_MANIFEST_NAME = "nw_cache_manifest.json"
 EXPECTED_ATOM_COUNTS_7C = {"n_total": 3059, "n_cnf": 116, "n_cb": 1797, "n_ag": 1146, "n_agc": 2943}
@@ -83,6 +88,32 @@ PEEL_EARLY_STOP_MIN_DISP_UM = 0.25
 SHEAR_DT_US = 5.0e-6
 SHEAR_PRINT_EVERY = 200
 SHEAR_CHUNK_STEPS = 20000
+
+# ---------------------------------------------------------------------------
+# W23-02b chunk-boundary duplicate rule (1저자 12-07 Q1 (가) · 사후 규칙 바꿈 · 값 열기 전 등록)
+#   docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md
+# LAMMPS prints the chunk-boundary step twice (end of one `run 20000` and setup of the next); the second line
+# re-computes forces, so trailing digits differ.  The legacy rule W23-02 (exact Decimal equality) rejected all
+# 7C/6C arms of ibb job 395821.  W23-02 stays selectable ONLY to reproduce that failure (tests/records).
+# ---------------------------------------------------------------------------
+PULL_TRACE_KINEMATIC_COLS = ("time_us", "disp_band_um", "disp_grip_um")
+PULL_TRACE_DUP_RULES: dict[str, dict[str, Any]] = {
+    "W23-02": {
+        "kinematic_rel_tol": Decimal("0"),
+        "kinematic_rel_tol_str": "0",
+        "other_rel_to_curve_max_tol": Decimal("0"),
+        "other_rel_to_curve_max_tol_str": "0",
+        "note": "legacy v7 rule of job 395821 (exact Decimal equality on every column); reproduction only",
+    },
+    "W23-02b": {
+        "kinematic_rel_tol": Decimal("1e-12"),
+        "kinematic_rel_tol_str": "1e-12",
+        "other_rel_to_curve_max_tol": Decimal("1e-2"),
+        "other_rel_to_curve_max_tol_str": "1e-2",
+        "note": "post-hoc amendment registered before 7C/6C judgment values were opened",
+    },
+}
+PULL_TRACE_DUP_RULE = "W23-02b"
 _HEX64_RE = re.compile(r"\A[0-9a-f]{64}\Z")
 _HEX16_RE = re.compile(r"\A[0-9a-f]{16}\Z")
 SCOPE_LABELS: dict[str, Any] = {
@@ -583,8 +614,16 @@ def compute_init_geom_sha256(spec: dict[str, Any]) -> str:
     return _sha256_bytes(_canonical_json_bytes(payload))
 
 
-def compute_arm_spec_sha256(spec: dict[str, Any], code_hashes: dict[str, str], init_geom_sha: str | None = None) -> str:
-    """Compute immutable spec_sha256 binding code hashes, spec fields, radii, and initial geometry."""
+def compute_arm_spec_sha256(
+    spec: dict[str, Any],
+    code_hashes: dict[str, str],
+    init_geom_sha: str | None = None,
+    pack_version: str | None = None,
+) -> str:
+    """Compute immutable spec_sha256 binding code hashes, spec fields, radii, and initial geometry.
+
+    pack_version (default PACK_VERSION) lets refinalize-preserved reconstruct a SOURCE run's spec_sha256.
+    """
     geom_sha = init_geom_sha if init_geom_sha is not None else compute_init_geom_sha256(spec)
     ptbl = s2.build_pair_table_custom(
         W_cc=float(spec["W_CC_Jm2"]),
@@ -594,7 +633,7 @@ def compute_arm_spec_sha256(spec: dict[str, Any], code_hashes: dict[str, str], i
     )
     ptbl_norm = {f"{i}_{j}": list(vals) for (i, j), vals in sorted(ptbl.items())}
     payload = {
-        "pack_version": PACK_VERSION,
+        "pack_version": PACK_VERSION if pack_version is None else pack_version,
         "scope_labels": SCOPE_LABELS,
         "code_hashes": code_hashes,
         "radii_by_type": EXPECTED_RADII_STANDARD,
@@ -882,150 +921,374 @@ def get_peel_stop_params(spec: dict[str, Any], A_app_um2: float = 4.0) -> dict[s
     }
 
 
-def parse_pull_trace_strict(
+def _fmt_ratio(x: Decimal) -> str:
+    return format(float(x), ".3e")
+
+
+def _dup_rule_params(dup_rule: str | None) -> tuple[str, dict[str, Any]]:
+    """Resolve the chunk-boundary duplicate rule AT CALL TIME (module default PULL_TRACE_DUP_RULE)."""
+    name = dup_rule if dup_rule is not None else PULL_TRACE_DUP_RULE
+    if name not in PULL_TRACE_DUP_RULES:
+        raise ValueError(f"unknown pull_trace duplicate rule {name!r}")
+    return name, PULL_TRACE_DUP_RULES[name]
+
+
+def _peel_completion_mode(
+    chunk_rows: dict[int, tuple[float, float]],
+    last_step: int,
+    peel_stop_params: dict[str, Any] | None,
+    cap_steps: int | None,
+) -> tuple[str | None, str]:
+    """Replay the exact LAMMPS chunk-boundary early-stop state machine (R2-F) on the kept chunk rows."""
+    if peel_stop_params is None:
+        return "UNCHECKED_LEGACY_CALL", "ok"
+    f_stop = float(peel_stop_params["f_stop_nN"])
+    peak_thr = float(peel_stop_params["peak_thr_nN"])
+    assert cap_steps is not None
+    peak_seen = 0
+    zero_streak = 0
+    triggered_step: int | None = None
+    for cst in range(PEEL_CHUNK_STEPS, last_step + 1, PEEL_CHUNK_STEPS):
+        dg_c, ft_c = chunk_rows[cst]
+        if ft_c > peak_thr:
+            peak_seen = 1
+        if peak_seen == 1 and dg_c >= PEEL_EARLY_STOP_MIN_DISP_UM and abs(ft_c) < f_stop:
+            zero_streak += 1
+        else:
+            zero_streak = 0
+        if zero_streak >= 2:
+            triggered_step = cst
+            break
+    if last_step == cap_steps:
+        if triggered_step is not None and triggered_step < cap_steps:
+            return None, f"peel_continued_past_early_stop:{triggered_step}<{cap_steps}"
+        return ("EARLY_STOP_PREDICATE_MET" if triggered_step == cap_steps else "REACHED_MAX_DISP_CAP"), "ok"
+    if triggered_step != last_step:
+        return None, f"peel_premature_stop_without_predicate:last={last_step}_trig={triggered_step}"
+    return "EARLY_STOP_PREDICATE_MET", "ok"
+
+
+def _parse_pull_trace_core(
     trace_path: Path,
-    peel_stop_params: dict[str, Any] | None = None,
-    max_cap_steps: int | None = None,
-) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None, bool, str]:
-    """Strictly parse pull_trace.txt (W23-02, R2-A, R2-F):
-    - Exact Decimal equality on chunk-boundary duplicates (ZERO epsilon slack; rejects both orders on any conflict).
-    - Step cadence (0, 200, ...), kinematic time_us & disp_grip_um verification on every row.
-    - Exact LAMMPS chunk-boundary early-stop state machine OR max_disp cap completion check.
-    """
+    peel_stop_params: dict[str, Any] | None,
+    max_cap_steps: int | None,
+    dup_rule: str | None,
+    keep_boundary_dup: str,
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None, bool, str, dict[int, dict[str, Any]]]:
+    """Shared strict pull_trace parser; also returns {step: the NOT-kept duplicate row} for sensitivity only."""
+    dropped_by_step: dict[int, dict[str, Any]] = {}
+    if keep_boundary_dup not in ("first", "last"):
+        return None, None, False, f"invalid_keep_boundary_dup:{keep_boundary_dup}", dropped_by_step
+    try:
+        rule_name, rule = _dup_rule_params(dup_rule)
+    except ValueError as exc:
+        return None, None, False, f"invalid_dup_rule:{exc}", dropped_by_step
+    kin_tol: Decimal = rule["kinematic_rel_tol"]
+    oth_tol: Decimal = rule["other_rel_to_curve_max_tol"]
     if not trace_path.is_file():
-        return None, None, False, "missing_pull_trace"
+        return None, None, False, "missing_pull_trace", dropped_by_step
     rows: list[dict[str, Any]] = []
+    rows_dec: list[dict[str, Decimal]] = []
     seen_dec_by_step: dict[int, dict[str, Decimal]] = {}
+    first_line_by_step: dict[int, int] = {}
     step_counts: dict[int, int] = {}
     prev_st: int | None = None
     header: list[str] | None = None
     required_cols = ("step", "time_us", "disp_band_um", "disp_grip_um", "F_top_nN", "F_bot_nN", "ke")
     raw_data_rows = 0
     raw_exact_dups = 0
+    raw_tolerant_dups = 0
     raw_conflicting_dups = 0
+    deferred: list[tuple[int, int, dict[str, Decimal], dict[str, Decimal]]] = []
+    dup_line_pairs: list[list[int]] = []
+    kin_max: dict[str, tuple[Decimal, int | None]] = {c: (Decimal(0), None) for c in PULL_TRACE_KINEMATIC_COLS}
     v_pull_exp = float(peel_stop_params["velocity_mps"]) if peel_stop_params is not None else None
     cap_steps = int(peel_stop_params["cap_steps"]) if peel_stop_params is not None else max_cap_steps
 
-    for line_no, raw_ln in enumerate(trace_path.read_text(encoding="utf-8").splitlines(), start=1):
-        s = raw_ln.strip()
-        if not s or s.startswith("#"):
-            continue
-        parts = s.split()
-        if header is None:
-            header = parts
-            if not header or header[0] != "step" or len(set(header)) != len(header):
-                return None, None, False, "invalid_pull_trace_header"
-            for rc in required_cols:
-                if rc not in header:
-                    return None, None, False, f"missing_header_col:{rc}"
-            continue
-        raw_data_rows += 1
-        if len(parts) != len(header):
-            return None, None, False, f"malformed_row_cols:line_{line_no}"
-        try:
-            st = _parse_strict_int_tok(parts[0])
-            rec: dict[str, Any] = {"step": float(st)}
-            rec_dec: dict[str, Decimal] = {}
-            for col, tok in zip(header[1:], parts[1:]):
-                dv = Decimal(tok)
-                if not dv.is_finite():
-                    return None, None, False, f"nonfinite_value:{col}:line_{line_no}"
-                fv = float(dv)
-                if not math.isfinite(fv):
-                    return None, None, False, f"nonfinite_value:{col}:line_{line_no}"
-                rec[col] = fv
-                rec_dec[col] = dv
-                if col == "F_top_nN":
-                    rec["F_top_nN_dec"] = dv
-                    rec["F_top_nN_raw_str"] = tok
-        except (ValueError, InvalidOperation):
-            return None, None, False, f"non_numeric_row:line_{line_no}"
-        if prev_st is not None and st < prev_st:
-            return None, None, False, f"step_regression:line_{line_no}"
-        if st in seen_dec_by_step:
-            prev_dec = seen_dec_by_step[st]
-            # W23-02 & R2-A: duplicate rows permitted ONLY once at chunk boundaries AND ONLY with exact Decimal equality!
-            if st % PEEL_CHUNK_STEPS != 0:
-                raw_conflicting_dups += 1
-                return None, None, False, f"non_chunk_boundary_duplicate_step:{st}:line_{line_no}"
-            if step_counts.get(st, 0) >= 2:
-                raw_conflicting_dups += 1
-                return None, None, False, f"excessive_duplicate_step:{st}:line_{line_no}"
-            for col in header[1:]:
-                if prev_dec[col] != rec_dec[col]:
+    with localcontext() as dctx:
+        dctx.prec = 60
+        for line_no, raw_ln in enumerate(trace_path.read_text(encoding="utf-8").splitlines(), start=1):
+            s = raw_ln.strip()
+            if not s or s.startswith("#"):
+                continue
+            parts = s.split()
+            if header is None:
+                header = parts
+                if not header or header[0] != "step" or len(set(header)) != len(header):
+                    return None, None, False, "invalid_pull_trace_header", dropped_by_step
+                for rc in required_cols:
+                    if rc not in header:
+                        return None, None, False, f"missing_header_col:{rc}", dropped_by_step
+                continue
+            raw_data_rows += 1
+            if len(parts) != len(header):
+                return None, None, False, f"malformed_row_cols:line_{line_no}", dropped_by_step
+            try:
+                st = _parse_strict_int_tok(parts[0])
+                rec: dict[str, Any] = {"step": float(st)}
+                rec_dec: dict[str, Decimal] = {}
+                for col, tok in zip(header[1:], parts[1:]):
+                    dv = Decimal(tok)
+                    if not dv.is_finite():
+                        return None, None, False, f"nonfinite_value:{col}:line_{line_no}", dropped_by_step
+                    fv = float(dv)
+                    if not math.isfinite(fv):
+                        return None, None, False, f"nonfinite_value:{col}:line_{line_no}", dropped_by_step
+                    rec[col] = fv
+                    rec_dec[col] = dv
+                    if col == "F_top_nN":
+                        rec["F_top_nN_dec"] = dv
+                        rec["F_top_nN_raw_str"] = tok
+            except (ValueError, InvalidOperation):
+                return None, None, False, f"non_numeric_row:line_{line_no}", dropped_by_step
+            if prev_st is not None and st < prev_st:
+                return None, None, False, f"step_regression:line_{line_no}", dropped_by_step
+            if st in seen_dec_by_step:
+                prev_dec = seen_dec_by_step[st]
+                # W23-02b: a duplicate is allowed ONLY at a chunk boundary, ONLY as exactly two lines,
+                # (a) kinematic columns within kin_tol relative, (b) every other column within
+                # oth_tol x curve |max| (decided after the whole file is read).  W23-02 = both tolerances 0.
+                if st % PEEL_CHUNK_STEPS != 0:
                     raw_conflicting_dups += 1
-                    return None, None, False, f"conflicting_duplicate_step:{st}:{col}:line_{line_no}"
-            step_counts[st] = step_counts.get(st, 1) + 1
-            raw_exact_dups += 1
-            continue
-        seen_dec_by_step[st] = rec_dec
-        step_counts[st] = 1
-        prev_st = st
-        rows.append(rec)
+                    return None, None, False, f"non_chunk_boundary_duplicate_step:{st}:line_{line_no}", dropped_by_step
+                if step_counts.get(st, 0) >= 2:
+                    raw_conflicting_dups += 1
+                    return None, None, False, f"excessive_duplicate_step:{st}:line_{line_no}", dropped_by_step
+                is_exact = True
+                for col in header[1:]:
+                    a_v, b_v = prev_dec[col], rec_dec[col]
+                    if a_v == b_v:
+                        continue
+                    is_exact = False
+                    if col in PULL_TRACE_KINEMATIC_COLS:
+                        scale = max(abs(a_v), abs(b_v))
+                        diff = abs(a_v - b_v)
+                        if diff > kin_tol * scale:
+                            raw_conflicting_dups += 1
+                            rsn = f"conflicting_duplicate_step:{st}:{col}:line_{line_no}"
+                            if kin_tol > 0:
+                                rsn += f":{rule_name}_kinematic_rel_diff={_fmt_ratio(diff / scale)}>{rule['kinematic_rel_tol_str']}"
+                            return None, None, False, rsn, dropped_by_step
+                    elif oth_tol == 0:
+                        raw_conflicting_dups += 1
+                        return None, None, False, f"conflicting_duplicate_step:{st}:{col}:line_{line_no}", dropped_by_step
+                for col in PULL_TRACE_KINEMATIC_COLS:
+                    a_v, b_v = prev_dec[col], rec_dec[col]
+                    scale = max(abs(a_v), abs(b_v))
+                    rel = (abs(a_v - b_v) / scale) if scale > 0 else Decimal(0)
+                    if rel > kin_max[col][0]:
+                        kin_max[col] = (rel, st)
+                step_counts[st] = step_counts.get(st, 1) + 1
+                if is_exact:
+                    raw_exact_dups += 1
+                else:
+                    raw_tolerant_dups += 1
+                    if oth_tol > 0:
+                        deferred.append((st, line_no, prev_dec, rec_dec))
+                if keep_boundary_dup == "first":
+                    dup_line_pairs.append([st, first_line_by_step[st], line_no])
+                    dropped_by_step[st] = rec
+                else:
+                    dup_line_pairs.append([st, line_no, first_line_by_step[st]])
+                    dropped_by_step[st] = rows[-1]
+                    rows[-1] = rec
+                    rows_dec[-1] = rec_dec
+                continue
+            seen_dec_by_step[st] = rec_dec
+            first_line_by_step[st] = line_no
+            step_counts[st] = 1
+            prev_st = st
+            rows.append(rec)
+            rows_dec.append(rec_dec)
+
+        other_cols = [c for c in (header[1:] if header else []) if c not in PULL_TRACE_KINEMATIC_COLS]
+        col_abs_max: dict[str, Decimal] = {c: max((abs(d[c]) for d in rows_dec), default=Decimal(0)) for c in other_cols}
+        oth_max: dict[str, tuple[Decimal, int | None]] = {c: (Decimal(0), None) for c in other_cols}
+        for st_d, dup_line_no, d_a, d_b in deferred:
+            for col in other_cols:
+                diff = abs(d_a[col] - d_b[col])
+                cmax = col_abs_max[col]
+                if diff > oth_tol * cmax:
+                    raw_conflicting_dups += 1
+                    ratio_s = _fmt_ratio(diff / cmax) if cmax > 0 else "inf"
+                    return (
+                        None,
+                        None,
+                        False,
+                        f"conflicting_duplicate_step:{st_d}:{col}:line_{dup_line_no}:"
+                        f"{rule_name}_rel_to_curve_max={ratio_s}>{rule['other_rel_to_curve_max_tol_str']}",
+                        dropped_by_step,
+                    )
+                if cmax > 0 and diff > 0:
+                    ratio = diff / cmax
+                    if ratio > oth_max[col][0]:
+                        oth_max[col] = (ratio, st_d)
 
     if len(rows) < 5:
-        return None, None, False, "too_few_pull_trace_rows"
+        return None, None, False, "too_few_pull_trace_rows", dropped_by_step
     if int(rows[0]["step"]) != 0:
-        return None, None, False, f"pull_trace_first_step_nonzero:{int(rows[0]['step'])}"
+        return None, None, False, f"pull_trace_first_step_nonzero:{int(rows[0]['step'])}", dropped_by_step
 
     chunk_rows: dict[int, tuple[float, float]] = {}
     for k, r in enumerate(rows):
         st = int(r["step"])
         if st != k * PEEL_PRINT_EVERY:
-            return None, None, False, f"pull_trace_step_cadence_mismatch:idx_{k}_step_{st}"
+            return None, None, False, f"pull_trace_step_cadence_mismatch:idx_{k}_step_{st}", dropped_by_step
         if abs(float(r["time_us"]) - st * PEEL_DT_US) > 1e-4:
-            return None, None, False, f"pull_trace_time_mismatch:step_{st}"
+            return None, None, False, f"pull_trace_time_mismatch:step_{st}", dropped_by_step
         if v_pull_exp is not None:
             exp_dg = v_pull_exp * st * PEEL_DT_US
             if abs(float(r["disp_grip_um"]) - exp_dg) > 2e-4:
-                return None, None, False, f"pull_trace_disp_grip_kinematic_mismatch:step_{st}"
+                return None, None, False, f"pull_trace_disp_grip_kinematic_mismatch:step_{st}", dropped_by_step
         if st > 0 and st % PEEL_CHUNK_STEPS == 0:
             chunk_rows[st] = (float(r["disp_grip_um"]), float(r["F_top_nN"]))
 
     last_step = int(rows[-1]["step"])
     if last_step <= 0 or last_step % PEEL_CHUNK_STEPS != 0:
-        return None, None, False, f"pull_trace_end_step_not_chunk_boundary:{last_step}"
+        return None, None, False, f"pull_trace_end_step_not_chunk_boundary:{last_step}", dropped_by_step
     if cap_steps is not None and last_step > cap_steps:
-        return None, None, False, f"pull_trace_end_step_exceeds_cap:{last_step}>{cap_steps}"
+        return None, None, False, f"pull_trace_end_step_exceeds_cap:{last_step}>{cap_steps}", dropped_by_step
 
-    completion_mode = "UNCHECKED_LEGACY_CALL"
-    if peel_stop_params is not None:
-        f_stop = float(peel_stop_params["f_stop_nN"])
-        peak_thr = float(peel_stop_params["peak_thr_nN"])
-        assert cap_steps is not None
-        peak_seen = 0
-        zero_streak = 0
-        triggered_step: int | None = None
-        for cst in range(PEEL_CHUNK_STEPS, last_step + 1, PEEL_CHUNK_STEPS):
-            dg_c, ft_c = chunk_rows[cst]
-            if ft_c > peak_thr:
-                peak_seen = 1
-            if peak_seen == 1 and dg_c >= PEEL_EARLY_STOP_MIN_DISP_UM and abs(ft_c) < f_stop:
-                zero_streak += 1
-            else:
-                zero_streak = 0
-            if zero_streak >= 2:
-                triggered_step = cst
-                break
-        if last_step == cap_steps:
-            if triggered_step is not None and triggered_step < cap_steps:
-                return None, None, False, f"peel_continued_past_early_stop:{triggered_step}<{cap_steps}"
-            completion_mode = "EARLY_STOP_PREDICATE_MET" if triggered_step == cap_steps else "REACHED_MAX_DISP_CAP"
-        else:
-            if triggered_step != last_step:
-                return None, None, False, f"peel_premature_stop_without_predicate:last={last_step}_trig={triggered_step}"
-            completion_mode = "EARLY_STOP_PREDICATE_MET"
+    completion_mode, rsn_cm = _peel_completion_mode(chunk_rows, last_step, peel_stop_params, cap_steps)
+    if completion_mode is None:
+        return None, None, False, rsn_cm, dropped_by_step
 
     trace_stats: dict[str, Any] = {
         "raw_trace_rows": raw_data_rows,
         "raw_trace_exact_dup_steps": raw_exact_dups,
+        "raw_trace_tolerant_dup_steps": raw_tolerant_dups,
         "raw_trace_conflicting_dup_steps": raw_conflicting_dups,
         "dedup_trace_rows": len(rows),
         "first_step": int(rows[0]["step"]),
         "last_step": last_step,
         "peel_completion_mode": completion_mode,
+        "boundary_dup_rule": rule_name,
+        "boundary_dup_kept_line": keep_boundary_dup,
+        "boundary_dup_stats": {
+            "n_boundary_dups": raw_exact_dups + raw_tolerant_dups,
+            "kinematic_rel_tol": rule["kinematic_rel_tol_str"],
+            "other_rel_to_curve_max_tol": rule["other_rel_to_curve_max_tol_str"],
+            "kinematic_max_rel_diff": {
+                c: {"max": float(kin_max[c][0]), "step": kin_max[c][1]} for c in PULL_TRACE_KINEMATIC_COLS
+            },
+            "other_max_diff_over_curve_max": {
+                c: {"max": float(oth_max[c][0]), "step": oth_max[c][1], "curve_abs_max": float(col_abs_max[c])}
+                for c in other_cols
+            },
+            "dup_line_pairs": dup_line_pairs,
+        },
     }
-    return rows, trace_stats, True, "ok"
+    return rows, trace_stats, True, "ok", dropped_by_step
+
+
+def parse_pull_trace_strict(
+    trace_path: Path,
+    peel_stop_params: dict[str, Any] | None = None,
+    max_cap_steps: int | None = None,
+    *,
+    dup_rule: str | None = None,
+    keep_boundary_dup: str = "first",
+) -> tuple[list[dict[str, Any]] | None, dict[str, Any] | None, bool, str]:
+    """Strictly parse pull_trace.txt (W23-02b · R2-F):
+    - Chunk-boundary duplicates: exactly two lines; kinematic columns (time_us, disp_band_um, disp_grip_um)
+      within 1e-12 relative; every other column within 1e-2 of that column's curve |max| (kept rows);
+      the FIRST line is kept (= what s5.parse_trace_dedup wrote into peel_curve CSV) and every comparison is
+      recorded in trace_stats["boundary_dup_stats"].  Non-boundary duplicates, 3+ lines, non-finite values,
+      malformed rows are rejected.  dup_rule="W23-02" reproduces the legacy exact-equality rule of job 395821.
+    - keep_boundary_dup="last" exists ONLY for the report-only sensitivity path (never for publication).
+    - Step cadence (0, 200, ...), kinematic time_us & disp_grip_um verification on every row.
+    - Exact LAMMPS chunk-boundary early-stop state machine OR max_disp cap completion check.
+    """
+    rows, stats, ok, rsn, _ = _parse_pull_trace_core(trace_path, peel_stop_params, max_cap_steps, dup_rule, keep_boundary_dup)
+    return rows, stats, ok, rsn
+
+
+def _peel_trace_curve_metrics(trace: list[dict[str, Any]], A_app_um2: float) -> dict[str, Any]:
+    """Trace-only Mode-B peel metrics (unrounded) shared by the verifier and the W23-02b sensitivity path."""
+    forces_top_dec = [r["F_top_nN_dec"] for r in trace]
+    forces_top = [float(r["F_top_nN"]) for r in trace]
+    sigmas = [ft / (A_app_um2 * 1000.0) for ft in forces_top]
+    sigmas_bot = [float(r["F_bot_nN"]) / (A_app_um2 * 1000.0) for r in trace]
+    dbands = [0.0 if abs(float(r["disp_band_um"])) < 1e-12 else float(r["disp_band_um"]) for r in trace]
+    dgrips = [0.0 if abs(float(r["disp_grip_um"])) < 1e-12 else float(r["disp_grip_um"]) for r in trace]
+
+    idx_max = max(range(len(forces_top_dec)), key=lambda k: forces_top_dec[k])
+    F_top_max_nN_dec = forces_top_dec[idx_max]
+    F_top_max_nN_exact = float(F_top_max_nN_dec)
+    sigma_max = F_top_max_nN_exact / (A_app_um2 * 1000.0)
+    lo_p, hi_p = max(0, idx_max - 2), min(len(sigmas), idx_max + 3)
+    ft_pk = sum(sigmas[lo_p:hi_p]) / (hi_p - lo_p)
+    fb_pk = sum(sigmas_bot[lo_p:hi_p]) / (hi_p - lo_p)
+    ar_diff_pct = 100.0 * abs(ft_pk - fb_pk) / max(abs(ft_pk), abs(fb_pk), 1e-12)
+
+    G_dem = 0.0
+    G_dem_grip = 0.0
+    for k in range(1, len(trace)):
+        y0, y1 = max(0.0, sigmas[k - 1]), max(0.0, sigmas[k])
+        x0, x1 = dbands[k - 1], dbands[k]
+        if x1 >= 0.0 and x0 >= 0.0 and (y0 > 0.0 or y1 > 0.0):
+            G_dem += 0.5 * (y0 + y1) * (x1 - x0)
+        g0, g1 = dgrips[k - 1], dgrips[k]
+        if g1 >= 0.0 and g0 >= 0.0 and (y0 > 0.0 or y1 > 0.0):
+            G_dem_grip += 0.5 * (y0 + y1) * (g1 - g0)
+
+    end_sigma = sigmas[-1]
+    end_dg = dgrips[-1]
+    truncated = bool(sigma_max <= 0.0 or abs(end_sigma) >= 0.01 * sigma_max)
+    closing_stress_pct = round(100.0 * abs(end_sigma) / sigma_max, 5) if sigma_max > 0.0 else None
+    return {
+        "idx_max": idx_max,
+        "peak_step": int(trace[idx_max]["step"]),
+        "F_top_max_nN_raw_str": str(F_top_max_nN_dec),
+        "F_top_max_nN_exact": F_top_max_nN_exact,
+        "sigma_max": sigma_max,
+        "ar_diff_pct": ar_diff_pct,
+        "G_dem": G_dem,
+        "G_dem_grip": G_dem_grip,
+        "end_sigma": end_sigma,
+        "end_dg": end_dg,
+        "truncated": truncated,
+        "closing_stress_pct": closing_stress_pct,
+    }
+
+
+def _endpoint_break_metrics(
+    ep_atoms: dict[str, Any],
+    end_dg: float,
+    n_inter_start: int,
+    n_inter_end: int,
+) -> dict[str, Any]:
+    """Break-location metrics from the 2-frame endpoint atoms (threshold depends on the final grip stroke)."""
+    a0, a1 = ep_atoms["a0"], ep_atoms["a1"]
+    thresh = 0.5 * max(end_dg, 0.05)
+    n_agc_tot = n_agc_up = n_cnf_tot = n_cnf_dn = 0
+    for aid, (tp, z0) in a0.items():
+        dz = a1[aid][1] - z0
+        if tp in (2, 3):
+            n_agc_tot += 1
+            if dz > thresh:
+                n_agc_up += 1
+        elif tp == 1:
+            n_cnf_tot += 1
+            if dz <= thresh:
+                n_cnf_dn += 1
+    frac_agc_up = n_agc_up / n_agc_tot
+    frac_cnf_dn = n_cnf_dn / n_cnf_tot
+    inter_lost_frac = (n_inter_start - n_inter_end) / max(n_inter_start, 1)
+    if frac_agc_up >= 0.80 and frac_cnf_dn >= 0.80 and inter_lost_frac >= 0.80:
+        break_loc = "interlayer"
+    elif frac_agc_up < 0.80 and frac_cnf_dn >= 0.80:
+        break_loc = "mixed_interlayer_AgC" if inter_lost_frac >= 0.50 else "intralayer_AgC"
+    elif frac_cnf_dn < 0.80 and frac_agc_up >= 0.80:
+        break_loc = "mixed_interlayer_VGCF" if inter_lost_frac >= 0.50 else "intralayer_VGCF"
+    else:
+        break_loc = "mixed"
+    return {
+        "frac_agc_up": frac_agc_up,
+        "frac_cnf_dn": frac_cnf_dn,
+        "inter_lost_frac": inter_lost_frac,
+        "break_loc": break_loc,
+    }
 
 
 def recompute_peel_metrics_from_raw(
@@ -1040,7 +1303,7 @@ def recompute_peel_metrics_from_raw(
     peel_stop_params: dict[str, Any] | None = None,
     max_cap_steps: int | None = None,
 ) -> tuple[dict[str, Any] | None, bool, str]:
-    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files (W23-01/02/03, R2-A/B/F)."""
+    """Independently recompute ALL published Mode-B peel metrics directly from archived raw files (W23-01/02b/03, R2-A/B/F)."""
     _ensure_standard_radii()
     curve_qc = s7b.audit_peel_curve_csv(peel_curve_path)
     if not curve_qc.get("exists"):
@@ -1081,38 +1344,10 @@ def recompute_peel_metrics_from_raw(
         if abs(float(r_csv["disp_band_um"]) - db_tr) > 2e-6:
             return None, False, "csv_trace_disp_band_mismatch"
 
-    forces_top_dec = [r["F_top_nN_dec"] for r in trace]
-    forces_top = [float(r["F_top_nN"]) for r in trace]
-    sigmas = [ft / (A_app_um2 * 1000.0) for ft in forces_top]
-    sigmas_bot = [float(r["F_bot_nN"]) / (A_app_um2 * 1000.0) for r in trace]
-    dbands = [0.0 if abs(float(r["disp_band_um"])) < 1e-12 else float(r["disp_band_um"]) for r in trace]
-    dgrips = [0.0 if abs(float(r["disp_grip_um"])) < 1e-12 else float(r["disp_grip_um"]) for r in trace]
-
-    idx_max = max(range(len(forces_top_dec)), key=lambda k: forces_top_dec[k])
-    F_top_max_nN_dec = forces_top_dec[idx_max]
-    F_top_max_nN_raw_str = str(F_top_max_nN_dec)
-    F_top_max_nN_exact = float(F_top_max_nN_dec)
-    sigma_max = F_top_max_nN_exact / (A_app_um2 * 1000.0)
-    lo_p, hi_p = max(0, idx_max - 2), min(len(sigmas), idx_max + 3)
-    ft_pk = sum(sigmas[lo_p:hi_p]) / (hi_p - lo_p)
-    fb_pk = sum(sigmas_bot[lo_p:hi_p]) / (hi_p - lo_p)
-    ar_diff_pct = 100.0 * abs(ft_pk - fb_pk) / max(abs(ft_pk), abs(fb_pk), 1e-12)
-
-    G_dem = 0.0
-    G_dem_grip = 0.0
-    for k in range(1, len(trace)):
-        y0, y1 = max(0.0, sigmas[k - 1]), max(0.0, sigmas[k])
-        x0, x1 = dbands[k - 1], dbands[k]
-        if x1 >= 0.0 and x0 >= 0.0 and (y0 > 0.0 or y1 > 0.0):
-            G_dem += 0.5 * (y0 + y1) * (x1 - x0)
-        g0, g1 = dgrips[k - 1], dgrips[k]
-        if g1 >= 0.0 and g0 >= 0.0 and (y0 > 0.0 or y1 > 0.0):
-            G_dem_grip += 0.5 * (y0 + y1) * (g1 - g0)
-
-    end_sigma = sigmas[-1]
-    end_dg = dgrips[-1]
-    truncated = bool(sigma_max <= 0.0 or abs(end_sigma) >= 0.01 * sigma_max)
-    closing_stress_pct = round(100.0 * abs(end_sigma) / sigma_max, 5) if sigma_max > 0.0 else None
+    cm = _peel_trace_curve_metrics(trace, A_app_um2)
+    sigma_max = cm["sigma_max"]
+    end_sigma = cm["end_sigma"]
+    end_dg = cm["end_dg"]
 
     # W23-01: strict 2-frame endpoint atoms & step alignment with pull_trace and pairs dumps
     ep_atoms, ok_ep, rsn_ep = parse_atoms_key_endpoints_strict(atoms_endpoints_path, expected_atom_counts)
@@ -1141,59 +1376,43 @@ def recompute_peel_metrics_from_raw(
     st0 = snaps0[p0_step]
     st1 = snaps1[p1_step]
 
-    a0, a1 = ep_atoms["a0"], ep_atoms["a1"]
-    thresh = 0.5 * max(end_dg, 0.05)
-    n_agc_tot = n_agc_up = n_cnf_tot = n_cnf_dn = 0
-    for aid, (tp, z0) in a0.items():
-        dz = a1[aid][1] - z0
-        if tp in (2, 3):
-            n_agc_tot += 1
-            if dz > thresh:
-                n_agc_up += 1
-        elif tp == 1:
-            n_cnf_tot += 1
-            if dz <= thresh:
-                n_cnf_dn += 1
-    frac_agc_up = n_agc_up / n_agc_tot
-    frac_cnf_dn = n_cnf_dn / n_cnf_tot
     n_inter_start = int(st0["n_inter"])
     n_inter_end = int(st1["n_inter"])
     if int(round(float(rdr[0]["n_contacts_interlayer"]))) != n_inter_start:
         return None, False, "csv_first_n_inter_mismatch_pairs_step0"
     if int(round(float(rdr[-1]["n_contacts_interlayer"]))) != n_inter_end:
         return None, False, "csv_last_n_inter_mismatch_pairs_end"
-    inter_lost_frac = (n_inter_start - n_inter_end) / max(n_inter_start, 1)
-    if frac_agc_up >= 0.80 and frac_cnf_dn >= 0.80 and inter_lost_frac >= 0.80:
-        break_loc = "interlayer"
-    elif frac_agc_up < 0.80 and frac_cnf_dn >= 0.80:
-        break_loc = "mixed_interlayer_AgC" if inter_lost_frac >= 0.50 else "intralayer_AgC"
-    elif frac_cnf_dn < 0.80 and frac_agc_up >= 0.80:
-        break_loc = "mixed_interlayer_VGCF" if inter_lost_frac >= 0.50 else "intralayer_VGCF"
-    else:
-        break_loc = "mixed"
+    bm = _endpoint_break_metrics(ep_atoms, end_dg, n_inter_start, n_inter_end)
+    frac_agc_up = bm["frac_agc_up"]
+    frac_cnf_dn = bm["frac_cnf_dn"]
+    inter_lost_frac = bm["inter_lost_frac"]
 
     return (
         {
             "trace_rows_dedup": len(trace),
             "raw_trace_rows": trace_stats["raw_trace_rows"],
             "raw_trace_exact_dup_steps": trace_stats["raw_trace_exact_dup_steps"],
+            "raw_trace_tolerant_dup_steps": trace_stats["raw_trace_tolerant_dup_steps"],
             "raw_trace_conflicting_dup_steps": trace_stats["raw_trace_conflicting_dup_steps"],
+            "trace_boundary_dup_rule": trace_stats["boundary_dup_rule"],
+            "trace_boundary_dup_kept_line": trace_stats["boundary_dup_kept_line"],
+            "trace_boundary_dup_stats": trace_stats["boundary_dup_stats"],
             "csv_dup_steps": curve_qc["dup_steps"],
             "curve_qc": curve_qc,
             "A_app_um2_exact": float(A_app_um2),
-            "F_top_max_nN_raw_str": F_top_max_nN_raw_str,
-            "F_top_max_nN_exact": float(F_top_max_nN_exact),
+            "F_top_max_nN_raw_str": cm["F_top_max_nN_raw_str"],
+            "F_top_max_nN_exact": float(cm["F_top_max_nN_exact"]),
             "sigma_max_MPa_exact": float(sigma_max),
             "peel_completion_mode": trace_stats["peel_completion_mode"],
             "peel_last_step": trace_stats["last_step"],
             "sigma_max_MPa": round(sigma_max, 5),
             "end_sigma_MPa": round(end_sigma, 5),
-            "closing_stress_pct": closing_stress_pct,
+            "closing_stress_pct": cm["closing_stress_pct"],
             "final_disp_grip_um": round(end_dg, 5),
-            "G_dem_J_m2": round(G_dem, 6),
-            "G_dem_grip_J_m2": round(G_dem_grip, 6),
-            "action_reaction_diff_peak_pct": round(ar_diff_pct, 3),
-            "truncated": truncated,
+            "G_dem_J_m2": round(cm["G_dem"], 6),
+            "G_dem_grip_J_m2": round(cm["G_dem_grip"], 6),
+            "action_reaction_diff_peak_pct": round(cm["ar_diff_pct"], 3),
+            "truncated": cm["truncated"],
             "frac_agc_moved_up": round(frac_agc_up, 4),
             "frac_agc_moved_up_exact": round(frac_agc_up, 6),
             "frac_cnf_stayed_bot": round(frac_cnf_dn, 4),
@@ -1201,10 +1420,10 @@ def recompute_peel_metrics_from_raw(
             "n_contacts_interlayer_start": n_inter_start,
             "n_contacts_interlayer_end": n_inter_end,
             "interfacial_contact_loss_frac": round(inter_lost_frac, 6),
-            "break_location": break_loc,
+            "break_location": bm["break_loc"],
             "endpoint_atoms_step0": ep_atoms["step0"],
             "endpoint_atoms_step1": ep_atoms["step1"],
-            "endpoint_atoms_count": len(a0),
+            "endpoint_atoms_count": len(ep_atoms["a0"]),
         },
         True,
         "ok",
@@ -1537,8 +1756,13 @@ def verify_arm_bundle(
     expected_lammps_bin_sha256: str | None = None,
     nw_lammps_bin_sha256: str | None = None,
     expected_nw_geom_sha256: str | None = None,
+    expected_pack_version: str | None = None,
 ) -> tuple[bool, list[str], dict[str, Any] | None, dict[str, Any]]:
-    """Fail-closed full verification of one archived arm directory against raw files on disk."""
+    """Fail-closed full verification of one archived arm directory against raw files on disk.
+
+    expected_pack_version (default PACK_VERSION) lets refinalize-preserved verify receipts against the
+    SOURCE run identity (its pack_version + spec_sha256) while using the current (W23-02b) raw verifier.
+    """
     _ensure_standard_radii()
     cid = spec["case_id"]
     track_id = spec["track_id"]
@@ -1556,7 +1780,7 @@ def verify_arm_bundle(
         return False, ["receipt_not_dict"], None, diag
 
     # 1) Core identity, immutable spec_sha256, engine SHA, nw_cache binding, and spec-echoed metadata parity
-    if receipt.get("pack_version") != PACK_VERSION:
+    if receipt.get("pack_version") != (expected_pack_version if expected_pack_version is not None else PACK_VERSION):
         reasons.append("pack_version_mismatch")
     if receipt.get("case_id") != cid:
         reasons.append("case_id_mismatch")
@@ -1769,7 +1993,11 @@ def verify_arm_bundle(
                 "trace_rows_dedup",
                 "raw_trace_rows",
                 "raw_trace_exact_dup_steps",
+                "raw_trace_tolerant_dup_steps",
                 "raw_trace_conflicting_dup_steps",
+                "trace_boundary_dup_rule",
+                "trace_boundary_dup_kept_line",
+                "trace_boundary_dup_stats",
                 "csv_dup_steps",
                 "n_contacts_interlayer_start",
                 "n_contacts_interlayer_end",
@@ -2820,6 +3048,217 @@ def _preserve_prior_engine_dir(src_dir: Path, out_dir: Path, old_sha: str, tag: 
     return dst
 
 
+def _materialize_arm_inputs(
+    spec: dict[str, Any],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    settled_nw: dict[str, Any] | None,
+    tdir: Path,
+) -> tuple[dict[str, Any], str, str, str]:
+    """Write bed.data + deck for one arm into tdir; return (bed, deck_name, bed_sha256, deck_sha256).
+
+    Shared by RUN_ALL (LAMMPS workdir) and REFINALIZE_PRESERVED (deterministic regeneration, never run).
+    """
+    track_id = spec["track_id"]
+    if track_id == TRACK_7C:
+        assert settled_nw is not None
+        bed = s6.add_agc_layer_on_cnf(settled_nw, seed=int(spec["seed"]))
+        s7.write_lammps_data_ntypes(bed, tdir / "bed.data", n_bond_types=2)
+        deck = s7b.build_stage7b_peel_deck(spec, bed, ptbl)
+        deck_name = "in.peel"
+    elif track_id == TRACK_6C:
+        bed = s1.build_stage1_bed(seed=int(spec["seed"]), include_agc=True)
+        s1.write_lammps_data(bed, tdir / "bed.data")
+        deck = build_track_6c_deck(spec, bed, ptbl)
+        deck_name = "in.peel"
+    else:
+        assert settled_nw is not None
+        bed = s6.add_agc_layer_on_cnf(settled_nw, seed=int(spec["seed"]))
+        s7.write_lammps_data_ntypes(bed, tdir / "bed.data", n_bond_types=2)
+        deck = s8.build_stage8_b1_deck(spec, bed, ptbl)
+        deck_name = "in.shear"
+    (tdir / deck_name).write_text(deck, encoding="utf-8", newline="\n")
+    return bed, deck_name, _sha256_file(tdir / "bed.data"), _sha256_file(tdir / deck_name)
+
+
+def _parse_peel_markers_strict(
+    spec: dict[str, Any],
+    marker_txt: str,
+) -> tuple[dict[str, Any], dict[str, float], dict[str, float]]:
+    """Strict STATE_GRIP / STATE_FORM / STATE_ZERO parse for 7C/6C (raises RuntimeError like the original arm runner)."""
+    cid = spec["case_id"]
+    grip_info, ok_g, rsn_g = parse_state_grip_strict(marker_txt, require_p95=bool(spec["p95_grip"]))
+    if not ok_g or grip_info is None:
+        raise RuntimeError(f"{cid}: invalid STATE_GRIP ({rsn_g})")
+    if int(grip_info["n_top_grip"]) < int(spec["min_ngrip"]):
+        raise RuntimeError(f"{cid}: ngrip={grip_info['n_top_grip']} < {spec['min_ngrip']}")
+    st_form, ok_f, rsn_f = parse_state_kv_strict(marker_txt, "STATE_FORM", ("Ptop", "Pbot"))
+    if not ok_f or st_form is None:
+        raise RuntimeError(f"{cid}: invalid STATE_FORM ({rsn_f})")
+    st_zero, ok_z, rsn_z = parse_state_kv_strict(marker_txt, "STATE_ZERO", ("Pbot", "ke"))
+    if not ok_z or st_zero is None:
+        raise RuntimeError(f"{cid}: invalid STATE_ZERO ({rsn_z})")
+    return grip_info, st_form, st_zero
+
+
+def _stage_peel_raw_files(tdir: Path, stage_dir: Path, cid: str, track_id: str) -> None:
+    """Copy/extract the 7C/6C raw archives from the LAMMPS workdir into stage_dir (RUN_ALL only)."""
+    shutil.copy2(tdir / "pull_trace.txt", stage_dir / f"pull_trace_{cid}.txt")
+    extract_first_and_last_dump_frames(tdir / "atoms_key.dump", stage_dir / f"atoms_key_endpoints_{cid}.dump")
+
+    cdir = stage_dir / "contacts_raw"
+    cdir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(tdir / "pairs_peak_comp.dump", cdir / f"pairs_peak_comp_{cid}.dump")
+    if (tdir / "atoms_peak_comp.dump").is_file():
+        shutil.copy2(tdir / "atoms_peak_comp.dump", cdir / f"atoms_peak_comp_{cid}.dump")
+    if (tdir / "pairs_step0.dump").is_file():
+        shutil.copy2(tdir / "pairs_step0.dump", cdir / f"pairs_step0_{cid}.dump")
+    else:
+        s7.extract_first_dump_frame(tdir / "pairs.dump", cdir / f"pairs_step0_{cid}.dump")
+    extract_last_dump_frame(tdir / "pairs.dump", cdir / f"pairs_end_{cid}.dump")
+    if (tdir / "atoms_step0.dump").is_file():
+        shutil.copy2(tdir / "atoms_step0.dump", cdir / f"atoms_step0_{cid}.dump")
+    elif (tdir / "peel_traj.lammpstrj").is_file():
+        s7.extract_first_dump_frame(tdir / "peel_traj.lammpstrj", cdir / f"atoms_step0_{cid}.dump")
+
+    if (tdir / "peel_traj.lammpstrj").is_file():
+        t_out = stage_dir / "trajectories"
+        t_out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(tdir / "peel_traj.lammpstrj", t_out / f"peel_traj_{cid}.lammpstrj")
+
+    if track_id == TRACK_6C:
+        bdir = stage_dir / "bonds_raw"
+        bdir.mkdir(parents=True, exist_ok=True)
+        for st in s6b.STAGE_ORDER:
+            src_b = tdir / f"bonds_{st}.dump"
+            if src_b.is_file():
+                shutil.copy2(src_b, bdir / f"bonds_{st}.dump")
+
+
+def _assemble_peel_receipt(
+    spec: dict[str, Any],
+    bed: dict[str, Any],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    states: dict[str, dict[str, float]],
+    marker_txt: str,
+    grip_info: dict[str, Any],
+    st_form: dict[str, float],
+    st_zero: dict[str, float],
+    postproc_tdir: Path,
+    curve_out_dir: Path,
+    stage_dir: Path,
+    wall_s: float,
+    common_meta: dict[str, Any],
+) -> dict[str, Any]:
+    """Build the 7C/6C arm receipt from raw files already in stage_dir (shared by RUN_ALL & REFINALIZE_PRESERVED).
+
+    postproc_tdir feeds s5.postprocess_stage5 (RUN_ALL: the LAMMPS workdir); curve_out_dir receives the CSV it
+    writes (RUN_ALL: stage_dir itself).  The independent raw recomputation always reads stage_dir.
+    """
+    cid = spec["case_id"]
+    track_id = spec["track_id"]
+    cdir = stage_dir / "contacts_raw"
+
+    bond_stats: dict[str, Any] | None = None
+    bond_audit: dict[str, Any] | None = None
+    if track_id == TRACK_6C:
+        bdir = stage_dir / "bonds_raw"
+        bond_markers = s6b.parse_bond_engine_markers(marker_txt)
+        bond_audit = s6b.analyze_bond_stages(bdir, bond_markers)
+        bond_stats = s6b.derive_vgcf_bond_stats_from_audit(bond_audit)
+    else:
+        nb0 = int(round(states.get("STATE_BONDS_INIT", {}).get("nb", bed["n_bonds"])))
+        nb_comp = int(round(states.get("STATE_ZERO", {}).get("nb", nb0)))
+        nb_end = int(round(states.get("STATE_BONDS_END", {}).get("nb", nb_comp)))
+        bond_stats = {
+            "nbonds_init": nb0,
+            "nbonds_post_comp": nb_comp,
+            "nbonds_end": nb_end,
+            "nbonds_broken_comp": max(0, nb0 - nb_comp),
+            "nbonds_broken_peel": max(0, nb_comp - nb_end),
+        }
+
+    res = s5.postprocess_stage5(spec, bed, ptbl, states, postproc_tdir, curve_out_dir, wall_s, bond_stats=bond_stats)
+    peel_params = get_peel_stop_params(spec, A_app_um2=bed["A_app_um2"])
+    recomp, ok_rc, rsn_rc = recompute_peel_metrics_from_raw(
+        stage_dir / f"pull_trace_{cid}.txt",
+        stage_dir / f"peel_curve_{cid}.csv",
+        stage_dir / f"atoms_key_endpoints_{cid}.dump",
+        cdir / f"pairs_step0_{cid}.dump",
+        cdir / f"pairs_end_{cid}.dump",
+        bed["A_app_um2"],
+        ptbl,
+        expected_atom_counts=spec["expected_atom_counts"],
+        peel_stop_params=peel_params,
+    )
+    if not ok_rc or recomp is None:
+        raise RuntimeError(f"{cid}: self-recomp failed ({rsn_rc})")
+
+    exact_peak = s6b.compute_exact_contact_metrics(cdir / f"pairs_peak_comp_{cid}.dump", bed["A_app_um2"], ptbl)
+    exact_step0 = s6b.compute_exact_contact_metrics(cdir / f"pairs_step0_{cid}.dump", bed["A_app_um2"], ptbl)
+
+    res.update(common_meta)
+    res.update(grip_info)
+    res["P_fab_target_MPa"] = float(spec["P_form_MPa"])
+    res["Ptop_form_MPa"] = round(st_form["Ptop"], 6)
+    res["Pbot_form_MPa"] = round(st_form["Pbot"], 6)
+    res["P_fab_actual_MPa"] = round(0.5 * (st_form["Ptop"] + st_form["Pbot"]), 6)
+    res["P_unload_nominal_MPa"] = 0.0
+    res["Pbot_after_unload_MPa"] = round(st_zero["Pbot"], 6)
+    res["ke_after_unload"] = round(st_zero["ke"], 6)
+    if track_id == TRACK_7C:
+        res["P_oper_achieved_MPa_note"] = "legacy_copy_of_STATE_FORM_in_s5_postprocess_use_Pbot_after_unload_MPa"
+        res["role_tag"] = spec["role_tag"]
+        res["bond_break_stats"] = bond_stats
+    else:
+        res["condition_tag"] = spec["condition_tag"]
+        res["type1_thresh_scale"] = spec["type1_thresh_scale"]
+        res["type2_thresh_scale"] = spec["type2_thresh_scale"]
+        res["type2_Fcr_nN"] = round(s6b.B2_THRESH_BASE[0] * float(spec["type2_thresh_scale"]), 2)
+        res["vgcf_bond_stats"] = bond_stats
+        res["bond_stage_type_audit"] = bond_audit
+
+    res["A_app_um2_exact"] = recomp["A_app_um2_exact"]
+    res["F_top_max_nN_raw_str"] = recomp["F_top_max_nN_raw_str"]
+    res["F_top_max_nN_exact"] = recomp["F_top_max_nN_exact"]
+    res["sigma_max_MPa_exact"] = recomp["sigma_max_MPa_exact"]
+    res["peel_completion_mode"] = recomp["peel_completion_mode"]
+    res["peel_last_step"] = recomp["peel_last_step"]
+    res["raw_trace_rows"] = recomp["raw_trace_rows"]
+    res["raw_trace_exact_dup_steps"] = recomp["raw_trace_exact_dup_steps"]
+    res["raw_trace_tolerant_dup_steps"] = recomp["raw_trace_tolerant_dup_steps"]
+    res["raw_trace_conflicting_dup_steps"] = recomp["raw_trace_conflicting_dup_steps"]
+    res["trace_boundary_dup_rule"] = recomp["trace_boundary_dup_rule"]
+    res["trace_boundary_dup_kept_line"] = recomp["trace_boundary_dup_kept_line"]
+    res["trace_boundary_dup_stats"] = recomp["trace_boundary_dup_stats"]
+    res["csv_dup_steps"] = recomp["csv_dup_steps"]
+    res["dup_steps"] = recomp["curve_qc"]["dup_steps"]
+    res["nonfinite_count"] = recomp["curve_qc"]["nonfinite_count"]
+    res["curve_qc"] = recomp["curve_qc"]
+    res["closing_stress_pct"] = recomp["closing_stress_pct"]
+    res["frac_agc_moved_up_exact"] = recomp["frac_agc_moved_up_exact"]
+    res["frac_cnf_stayed_bot_exact"] = recomp["frac_cnf_stayed_bot_exact"]
+    res["interfacial_contact_loss_frac"] = recomp["interfacial_contact_loss_frac"]
+    res["endpoint_atoms_step0"] = recomp["endpoint_atoms_step0"]
+    res["endpoint_atoms_step1"] = recomp["endpoint_atoms_step1"]
+    res["endpoint_atoms_count"] = recomp["endpoint_atoms_count"]
+    res["exact_dR_peak_comp"] = exact_peak
+    res["exact_dR_step0"] = exact_step0
+    res["contact_area_ratio_start"] = exact_step0["A_real_over_A_app_exact_dR"]
+    res["n_total_spheres"] = bed["n_total"]
+    return res
+
+
+def _write_receipt_with_artifacts(stage_dir: Path, res: dict[str, Any]) -> None:
+    """Hash every archived file in stage_dir into artifact_sha256s BEFORE writing receipt.json."""
+    art_sha: dict[str, str] = {}
+    for fp in sorted(stage_dir.rglob("*"), key=lambda x: x.relative_to(stage_dir).as_posix()):
+        if fp.is_file() and fp.name != "receipt.json":
+            rel = fp.relative_to(stage_dir).as_posix()
+            art_sha[rel] = _sha256_file(fp)
+    res["artifact_sha256s"] = art_sha
+    _atomic_write_json(stage_dir / "receipt.json", res)
+
+
 def _execute_one_arm(
     spec: dict[str, Any],
     spec_sha256: str,
@@ -2855,27 +3294,7 @@ def _execute_one_arm(
     try:
         with tempfile.TemporaryDirectory(prefix=f"wad23_{cid}_") as td:
             tdir = Path(td)
-            if track_id == TRACK_7C:
-                assert settled_nw is not None
-                bed = s6.add_agc_layer_on_cnf(settled_nw, seed=int(spec["seed"]))
-                s7.write_lammps_data_ntypes(bed, tdir / "bed.data", n_bond_types=2)
-                deck = s7b.build_stage7b_peel_deck(spec, bed, ptbl)
-                deck_name = "in.peel"
-            elif track_id == TRACK_6C:
-                bed = s1.build_stage1_bed(seed=int(spec["seed"]), include_agc=True)
-                s1.write_lammps_data(bed, tdir / "bed.data")
-                deck = build_track_6c_deck(spec, bed, ptbl)
-                deck_name = "in.peel"
-            else:
-                assert settled_nw is not None
-                bed = s6.add_agc_layer_on_cnf(settled_nw, seed=int(spec["seed"]))
-                s7.write_lammps_data_ntypes(bed, tdir / "bed.data", n_bond_types=2)
-                deck = s8.build_stage8_b1_deck(spec, bed, ptbl)
-                deck_name = "in.shear"
-
-            (tdir / deck_name).write_text(deck, encoding="utf-8", newline="\n")
-            bed_sha = _sha256_file(tdir / "bed.data")
-            deck_sha = _sha256_file(tdir / deck_name)
+            bed, deck_name, bed_sha, deck_sha = _materialize_arm_inputs(spec, ptbl, settled_nw, tdir)
 
             rc, stdout_txt, stderr_txt, wall_s, timed_out = _run_lammps_with_deadline(
                 lmp_bin, deck_name, tdir, deadline_monotonic
@@ -2923,131 +3342,23 @@ def _execute_one_arm(
             }
 
             if track_id in (TRACK_7C, TRACK_6C):
-                grip_info, ok_g, rsn_g = parse_state_grip_strict(marker_txt, require_p95=bool(spec["p95_grip"]))
-                if not ok_g or grip_info is None:
-                    raise RuntimeError(f"{cid}: invalid STATE_GRIP ({rsn_g})")
-                if int(grip_info["n_top_grip"]) < int(spec["min_ngrip"]):
-                    raise RuntimeError(f"{cid}: ngrip={grip_info['n_top_grip']} < {spec['min_ngrip']}")
-
-                st_form, ok_f, rsn_f = parse_state_kv_strict(marker_txt, "STATE_FORM", ("Ptop", "Pbot"))
-                if not ok_f or st_form is None:
-                    raise RuntimeError(f"{cid}: invalid STATE_FORM ({rsn_f})")
-                st_zero, ok_z, rsn_z = parse_state_kv_strict(marker_txt, "STATE_ZERO", ("Pbot", "ke"))
-                if not ok_z or st_zero is None:
-                    raise RuntimeError(f"{cid}: invalid STATE_ZERO ({rsn_z})")
-
-                # Copy raw archives into stage_dir
-                shutil.copy2(tdir / "pull_trace.txt", stage_dir / f"pull_trace_{cid}.txt")
-                extract_first_and_last_dump_frames(tdir / "atoms_key.dump", stage_dir / f"atoms_key_endpoints_{cid}.dump")
-
-                cdir = stage_dir / "contacts_raw"
-                cdir.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(tdir / "pairs_peak_comp.dump", cdir / f"pairs_peak_comp_{cid}.dump")
-                if (tdir / "atoms_peak_comp.dump").is_file():
-                    shutil.copy2(tdir / "atoms_peak_comp.dump", cdir / f"atoms_peak_comp_{cid}.dump")
-                if (tdir / "pairs_step0.dump").is_file():
-                    shutil.copy2(tdir / "pairs_step0.dump", cdir / f"pairs_step0_{cid}.dump")
-                else:
-                    s7.extract_first_dump_frame(tdir / "pairs.dump", cdir / f"pairs_step0_{cid}.dump")
-                extract_last_dump_frame(tdir / "pairs.dump", cdir / f"pairs_end_{cid}.dump")
-                if (tdir / "atoms_step0.dump").is_file():
-                    shutil.copy2(tdir / "atoms_step0.dump", cdir / f"atoms_step0_{cid}.dump")
-                elif (tdir / "peel_traj.lammpstrj").is_file():
-                    s7.extract_first_dump_frame(tdir / "peel_traj.lammpstrj", cdir / f"atoms_step0_{cid}.dump")
-
-                if (tdir / "peel_traj.lammpstrj").is_file():
-                    t_out = stage_dir / "trajectories"
-                    t_out.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(tdir / "peel_traj.lammpstrj", t_out / f"peel_traj_{cid}.lammpstrj")
-
-                bond_stats: dict[str, Any] | None = None
-                bond_audit: dict[str, Any] | None = None
-                if track_id == TRACK_6C:
-                    bdir = stage_dir / "bonds_raw"
-                    bdir.mkdir(parents=True, exist_ok=True)
-                    for st in s6b.STAGE_ORDER:
-                        src_b = tdir / f"bonds_{st}.dump"
-                        if src_b.is_file():
-                            shutil.copy2(src_b, bdir / f"bonds_{st}.dump")
-                    bond_markers = s6b.parse_bond_engine_markers(marker_txt)
-                    bond_audit = s6b.analyze_bond_stages(bdir, bond_markers)
-                    bond_stats = s6b.derive_vgcf_bond_stats_from_audit(bond_audit)
-                else:
-                    nb0 = int(round(states.get("STATE_BONDS_INIT", {}).get("nb", bed["n_bonds"])))
-                    nb_comp = int(round(states.get("STATE_ZERO", {}).get("nb", nb0)))
-                    nb_end = int(round(states.get("STATE_BONDS_END", {}).get("nb", nb_comp)))
-                    bond_stats = {
-                        "nbonds_init": nb0,
-                        "nbonds_post_comp": nb_comp,
-                        "nbonds_end": nb_end,
-                        "nbonds_broken_comp": max(0, nb0 - nb_comp),
-                        "nbonds_broken_peel": max(0, nb_comp - nb_end),
-                    }
-
-                res = s5.postprocess_stage5(spec, bed, ptbl, states, tdir, stage_dir, wall_s, bond_stats=bond_stats)
-                peel_params = get_peel_stop_params(spec, A_app_um2=bed["A_app_um2"])
-                recomp, ok_rc, rsn_rc = recompute_peel_metrics_from_raw(
-                    stage_dir / f"pull_trace_{cid}.txt",
-                    stage_dir / f"peel_curve_{cid}.csv",
-                    stage_dir / f"atoms_key_endpoints_{cid}.dump",
-                    cdir / f"pairs_step0_{cid}.dump",
-                    cdir / f"pairs_end_{cid}.dump",
-                    bed["A_app_um2"],
+                grip_info, st_form, st_zero = _parse_peel_markers_strict(spec, marker_txt)
+                _stage_peel_raw_files(tdir, stage_dir, cid, track_id)
+                res = _assemble_peel_receipt(
+                    spec,
+                    bed,
                     ptbl,
-                    expected_atom_counts=spec["expected_atom_counts"],
-                    peel_stop_params=peel_params,
+                    states,
+                    marker_txt,
+                    grip_info,
+                    st_form,
+                    st_zero,
+                    postproc_tdir=tdir,
+                    curve_out_dir=stage_dir,
+                    stage_dir=stage_dir,
+                    wall_s=wall_s,
+                    common_meta=common_meta,
                 )
-                if not ok_rc or recomp is None:
-                    raise RuntimeError(f"{cid}: self-recomp failed ({rsn_rc})")
-
-                exact_peak = s6b.compute_exact_contact_metrics(cdir / f"pairs_peak_comp_{cid}.dump", bed["A_app_um2"], ptbl)
-                exact_step0 = s6b.compute_exact_contact_metrics(cdir / f"pairs_step0_{cid}.dump", bed["A_app_um2"], ptbl)
-
-                res.update(common_meta)
-                res.update(grip_info)
-                res["P_fab_target_MPa"] = float(spec["P_form_MPa"])
-                res["Ptop_form_MPa"] = round(st_form["Ptop"], 6)
-                res["Pbot_form_MPa"] = round(st_form["Pbot"], 6)
-                res["P_fab_actual_MPa"] = round(0.5 * (st_form["Ptop"] + st_form["Pbot"]), 6)
-                res["P_unload_nominal_MPa"] = 0.0
-                res["Pbot_after_unload_MPa"] = round(st_zero["Pbot"], 6)
-                res["ke_after_unload"] = round(st_zero["ke"], 6)
-                if track_id == TRACK_7C:
-                    res["P_oper_achieved_MPa_note"] = "legacy_copy_of_STATE_FORM_in_s5_postprocess_use_Pbot_after_unload_MPa"
-                    res["role_tag"] = spec["role_tag"]
-                    res["bond_break_stats"] = bond_stats
-                else:
-                    res["condition_tag"] = spec["condition_tag"]
-                    res["type1_thresh_scale"] = spec["type1_thresh_scale"]
-                    res["type2_thresh_scale"] = spec["type2_thresh_scale"]
-                    res["type2_Fcr_nN"] = round(s6b.B2_THRESH_BASE[0] * float(spec["type2_thresh_scale"]), 2)
-                    res["vgcf_bond_stats"] = bond_stats
-                    res["bond_stage_type_audit"] = bond_audit
-
-                res["A_app_um2_exact"] = recomp["A_app_um2_exact"]
-                res["F_top_max_nN_raw_str"] = recomp["F_top_max_nN_raw_str"]
-                res["F_top_max_nN_exact"] = recomp["F_top_max_nN_exact"]
-                res["sigma_max_MPa_exact"] = recomp["sigma_max_MPa_exact"]
-                res["peel_completion_mode"] = recomp["peel_completion_mode"]
-                res["peel_last_step"] = recomp["peel_last_step"]
-                res["raw_trace_rows"] = recomp["raw_trace_rows"]
-                res["raw_trace_exact_dup_steps"] = recomp["raw_trace_exact_dup_steps"]
-                res["raw_trace_conflicting_dup_steps"] = recomp["raw_trace_conflicting_dup_steps"]
-                res["csv_dup_steps"] = recomp["csv_dup_steps"]
-                res["dup_steps"] = recomp["curve_qc"]["dup_steps"]
-                res["nonfinite_count"] = recomp["curve_qc"]["nonfinite_count"]
-                res["curve_qc"] = recomp["curve_qc"]
-                res["closing_stress_pct"] = recomp["closing_stress_pct"]
-                res["frac_agc_moved_up_exact"] = recomp["frac_agc_moved_up_exact"]
-                res["frac_cnf_stayed_bot_exact"] = recomp["frac_cnf_stayed_bot_exact"]
-                res["interfacial_contact_loss_frac"] = recomp["interfacial_contact_loss_frac"]
-                res["endpoint_atoms_step0"] = recomp["endpoint_atoms_step0"]
-                res["endpoint_atoms_step1"] = recomp["endpoint_atoms_step1"]
-                res["endpoint_atoms_count"] = recomp["endpoint_atoms_count"]
-                res["exact_dR_peak_comp"] = exact_peak
-                res["exact_dR_step0"] = exact_step0
-                res["contact_area_ratio_start"] = exact_step0["A_real_over_A_app_exact_dR"]
-                res["n_total_spheres"] = bed["n_total"]
             else:
                 # TRACK_8B1_EXT
                 grip_info, ok_g, rsn_g = parse_state_grip_strict(marker_txt, require_p95=True)
@@ -3097,14 +3408,7 @@ def _execute_one_arm(
                     "wall_s": round(wall_s, 2),
                 }
 
-            # Hash every archived file in stage_dir into artifact_sha256s BEFORE writing receipt.json
-            art_sha: dict[str, str] = {}
-            for fp in sorted(stage_dir.rglob("*"), key=lambda x: x.relative_to(stage_dir).as_posix()):
-                if fp.is_file() and fp.name != "receipt.json":
-                    rel = fp.relative_to(stage_dir).as_posix()
-                    art_sha[rel] = _sha256_file(fp)
-            res["artifact_sha256s"] = art_sha
-            _atomic_write_json(stage_dir / "receipt.json", res)
+            _write_receipt_with_artifacts(stage_dir, res)
 
         # Self-verify staged arm BEFORE publishing into out_dir/arms/<cid>
         ok_v, v_reasons, verified_rec, _ = verify_arm_bundle(
@@ -4029,6 +4333,7 @@ def _scan_existing_arms(
     spec_sha_by_id: dict[str, str],
     quarantine_bad: bool,
     expected_lammps_bin_sha256: str | None = None,
+    expected_pack_version: str | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """Inspect out_dir/arms/* and verify every arm fail-closed (W23-05 mandatory nw_cache + W23-06 engine SHA)."""
     if quarantine_bad:
@@ -4068,6 +4373,7 @@ def _scan_existing_arms(
             expected_lammps_bin_sha256=expected_lammps_bin_sha256,
             nw_lammps_bin_sha256=nw_lmp_sha,
             expected_nw_geom_sha256=exp_nw_geom,
+            expected_pack_version=expected_pack_version,
         )
         if ok and rec is not None:
             verified_by_id[cid] = rec
@@ -4534,9 +4840,831 @@ def analyze_only_mode(args: argparse.Namespace) -> int:
         return 1
 
 
+# ---------------------------------------------------------------------------
+# REFINALIZE_PRESERVED (W23-02b · 1저자 12-07 Q1 (가)): re-finalize the quarantined raw files of a FINISHED run
+#   * zero LAMMPS runs · source out-dir is read-only (no write / move / lock file; shared flock on its lock only)
+#   * publishes into a NEW out-dir: arms/ (copied verified arms byte-identical + refinalized arms) + summary/report
+#   * every refinalized receipt keeps the SOURCE identity (pack_version, spec_sha256, engine) and adds a
+#     "refinalization" block (rule, amendment doc sha256, source job id, source raw sha256s, sensitivity).
+#   docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md
+# ---------------------------------------------------------------------------
+REFINALIZE_MODE_NAME = "REFINALIZE_PRESERVED"
+REFINALIZE_STATUS_OK = "REFINALIZED_W23_02B"
+REFINALIZE_STATUS_INCOMPLETE = "REFINALIZED_W23_02B_INCOMPLETE"
+REFINALIZE_STATUS_SOURCE_CHANGED = "REFINALIZE_ABORTED_SOURCE_CHANGED"
+REFINALIZE_RULE = "W23-02b"
+REFINALIZE_AMENDMENT_LABEL = "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED"
+REFINALIZE_AMENDMENT_LABEL_KO = "사후 규칙 바꿈 (값 열기 전 등록)"
+REFINALIZE_SUMMARY_NAME = "wad_followup_refinalized_summary.json"
+REFINALIZE_RECEIPT_NAME = "wad_followup_refinalized_receipt.json"
+REFINALIZE_REPORT_NAME = "wad_followup_refinalized_report.md"
+REFINALIZE_SOURCE_MANIFEST_NAME = "wad_followup_refinalized_source_manifest.json"
+REFINALIZE_SCOPE_ERROR_MARK = "self-recomp failed (conflicting_duplicate_step:"
+# sha256 of scripts/carbon_peel_followup_23run_pack.py (v7) at repo commit 7b3a8c440 (= agy 279d6a3eb by the
+# intake sha map).  Whether the server bundle copy has these exact bytes is [미확인]: the source summary's
+# code_manifest_sha256 is checked below and refinalize refuses (rc 1, nothing written) on any mismatch.
+REFINALIZE_DEFAULT_SOURCE_PACK_SHA256 = "7c44fc9f09dc59bdde347a3fdaab9ebeb674fa17a95f8c2a16c2a54cf8333747"
+REFINALIZE_UNRECOVERABLE_FIELDS: dict[str, str] = {
+    "wall_s": "LAMMPS wall time lived only in the in-memory result of the source run (its receipt was never written)",
+    "sigma_first_MPa": "needs every pairs.dump frame; only the step-0 and end frames were archived (LAMMPS workdir was a deleted temp dir)",
+    "delta_full_um": "needs every pairs.dump frame (first n_inter == 0 snapshot); only step-0 and end frames were archived",
+    "delta_f_full_um": "same as delta_full_um",
+    "G_czm_full_J_m2": "derived from delta_full_um",
+    "G_czm_full_over_G_dem": "derived from delta_full_um",
+}
+SENSITIVITY_NUMERIC_KEYS = (
+    "sigma_max_MPa_exact",
+    "F_top_max_nN_exact",
+    "end_sigma_MPa",
+    "closing_stress_pct",
+    "final_disp_grip_um",
+    "G_dem_J_m2",
+    "G_dem_grip_J_m2",
+    "action_reaction_diff_peak_pct",
+    "frac_agc_moved_up_exact",
+    "frac_cnf_stayed_bot_exact",
+    "interfacial_contact_loss_frac",
+)
+SENSITIVITY_CATEGORICAL_KEYS = ("truncated", "break_location", "peak_step", "peel_completion_mode")
+
+
+class RefinalizeRefused(RuntimeError):
+    """Raised for any refinalize precondition failure (nothing is published)."""
+
+
+def _path_is_within(child: Path, parent: Path) -> bool:
+    return child == parent or parent in child.parents
+
+
+class _SourceReadOnlyLock:
+    """Shared flock on the source's EXISTING lock file (opened read-only, never created, never written).
+
+    A RUN_ALL / ANALYZE_ONLY writer holding the exclusive lock makes refinalize refuse; while we hold the shared
+    lock no new writer can start on the source.  Nothing is written to the source directory.
+    """
+
+    def __init__(self, src_dir: Path) -> None:
+        self.path = src_dir / LOCK_FILENAME
+        self._fp: Any = None
+        self.status = "not_checked"
+
+    def __enter__(self) -> "_SourceReadOnlyLock":
+        if os.name == "nt":
+            self.status = "not_checked_windows"
+            return self
+        if not self.path.is_file():
+            self.status = "no_lock_file"
+            return self
+        fp = self.path.open("rb")
+        try:
+            fcntl.flock(fp.fileno(), fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            fp.close()
+            raise LockContentionError(f"source out-dir lock {LOCK_FILENAME} is held by an active writer") from exc
+        except OSError as exc:
+            fp.close()
+            self.status = f"shared_lock_unavailable_errno_{exc.errno}"
+            return self
+        self._fp = fp
+        self.status = "shared_lock_held"
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> bool:
+        if self._fp is not None:
+            try:
+                fcntl.flock(self._fp.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+            self._fp.close()
+            self._fp = None
+        return False
+
+
+def _tree_manifest(root: Path) -> dict[str, dict[str, Any]]:
+    """Read-only sha256 + size of every regular file under root (symlinks / special files refused)."""
+    out: dict[str, dict[str, Any]] = {}
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        dp = Path(dirpath)
+        for d in dirnames:
+            if (dp / d).is_symlink():
+                raise RefinalizeRefused(f"symlinked directory refused: {(dp / d).relative_to(root).as_posix()}")
+        dirnames.sort()
+        for fn in sorted(filenames):
+            fp = dp / fn
+            rel = fp.relative_to(root).as_posix()
+            if fp.is_symlink() or not fp.is_file():
+                raise RefinalizeRefused(f"non-regular file refused: {rel}")
+            out[rel] = {"sha256": _sha256_file(fp), "size": fp.stat().st_size}
+    return dict(sorted(out.items()))
+
+
+def _copy_tree_verified(src: Path, dst: Path) -> dict[str, str]:
+    """Copy every regular file under src into dst (same relative paths) and prove byte identity by sha256."""
+    shas: dict[str, str] = {}
+    for rel, meta in _tree_manifest(src).items():
+        d_fp = dst / rel
+        d_fp.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src / rel, d_fp)
+        d_sha = _sha256_file(d_fp)
+        if d_sha != meta["sha256"]:
+            raise RuntimeError(f"copy verification failed for {rel}")
+        shas[rel] = d_sha
+    return shas
+
+
+def _compare_csv_trace_columns(regen_csv: Path, orig_csv: Path) -> tuple[bool, str]:
+    """Trace-derived CSV columns must be byte-identical to a first-kept regeneration from the same pull_trace."""
+    cols = ("step", "time_s", "disp_band_um", "disp_grip_um", "Fn_N", "sigma_MPa")
+    with regen_csv.open("r", encoding="utf-8", newline="") as f:
+        a = list(csv.DictReader(f))
+    with orig_csv.open("r", encoding="utf-8", newline="") as f:
+        b = list(csv.DictReader(f))
+    if len(a) != len(b):
+        return False, f"row_count:{len(a)}!={len(b)}"
+    for i, (ra, rb) in enumerate(zip(a, b)):
+        for c in cols:
+            if ra.get(c) != rb.get(c):
+                return False, f"row_{i}:{c}:{ra.get(c)}!={rb.get(c)}"
+    return True, "ok"
+
+
+def _sensitivity_view(cm: dict[str, Any], bm: dict[str, Any], completion_mode: str | None) -> dict[str, Any]:
+    return {
+        "sigma_max_MPa_exact": cm["sigma_max"],
+        "F_top_max_nN_exact": cm["F_top_max_nN_exact"],
+        "F_top_max_nN_raw_str": cm["F_top_max_nN_raw_str"],
+        "end_sigma_MPa": cm["end_sigma"],
+        "closing_stress_pct": cm["closing_stress_pct"],
+        "final_disp_grip_um": cm["end_dg"],
+        "G_dem_J_m2": cm["G_dem"],
+        "G_dem_grip_J_m2": cm["G_dem_grip"],
+        "action_reaction_diff_peak_pct": cm["ar_diff_pct"],
+        "truncated": cm["truncated"],
+        "peak_step": cm["peak_step"],
+        "frac_agc_moved_up_exact": bm["frac_agc_up"],
+        "frac_cnf_stayed_bot_exact": bm["frac_cnf_dn"],
+        "interfacial_contact_loss_frac": bm["inter_lost_frac"],
+        "break_location": bm["break_loc"],
+        "peel_completion_mode": completion_mode,
+    }
+
+
+def compute_w2302b_peel_sensitivity(
+    arm_dir: Path,
+    spec: dict[str, Any],
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    A_app_um2: float = 4.0,
+) -> dict[str, Any]:
+    """REPORT ONLY (W23-02b (f)): judgment metrics with the FIRST (official) vs the LAST line of every boundary duplicate."""
+    cid = spec["case_id"]
+    out: dict[str, Any] = {"kind": "REPORT_ONLY_NOT_A_VERDICT", "official_kept_line": "first", "computed": False}
+    peel_params = get_peel_stop_params(spec, A_app_um2=A_app_um2)
+    rows_f, stats, ok, rsn, dropped = _parse_pull_trace_core(arm_dir / f"pull_trace_{cid}.txt", peel_params, None, None, "first")
+    if not ok or rows_f is None or stats is None:
+        out["reason"] = rsn
+        return out
+    rows_l = [dropped.get(int(r["step"]), r) for r in rows_f]
+    first_by_step = {int(r["step"]): r for r in rows_f}
+    n_diff = 0
+    for st_d, rec2 in dropped.items():
+        rec1 = first_by_step[st_d]
+        if any(rec1[k] != rec2[k] for k in rec1 if k not in ("F_top_nN_dec", "F_top_nN_raw_str")):
+            n_diff += 1
+    ep_atoms, ok_ep, rsn_ep = parse_atoms_key_endpoints_strict(
+        arm_dir / f"atoms_key_endpoints_{cid}.dump", spec["expected_atom_counts"]
+    )
+    if not ok_ep or ep_atoms is None:
+        out["reason"] = f"atoms_endpoints_invalid:{rsn_ep}"
+        return out
+    snaps0, _ = s2.parse_pairs_dump_custom(arm_dir / "contacts_raw" / f"pairs_step0_{cid}.dump", A_app_um2, ptbl)
+    snaps1, _ = s2.parse_pairs_dump_custom(arm_dir / "contacts_raw" / f"pairs_end_{cid}.dump", A_app_um2, ptbl)
+    n0 = int(next(iter(snaps0.values()))["n_inter"])
+    n1 = int(next(iter(snaps1.values()))["n_inter"])
+    cm_f = _peel_trace_curve_metrics(rows_f, A_app_um2)
+    cm_l = _peel_trace_curve_metrics(rows_l, A_app_um2)
+    bm_f = _endpoint_break_metrics(ep_atoms, cm_f["end_dg"], n0, n1)
+    bm_l = _endpoint_break_metrics(ep_atoms, cm_l["end_dg"], n0, n1)
+    chunk_l = {
+        int(r["step"]): (float(r["disp_grip_um"]), float(r["F_top_nN"]))
+        for r in rows_l
+        if int(r["step"]) > 0 and int(r["step"]) % PEEL_CHUNK_STEPS == 0
+    }
+    mode_l, rsn_l = _peel_completion_mode(chunk_l, int(rows_l[-1]["step"]), peel_params, int(peel_params["cap_steps"]))
+    v_f = _sensitivity_view(cm_f, bm_f, stats["peel_completion_mode"])
+    v_l = _sensitivity_view(cm_l, bm_l, mode_l)
+    abs_diff: dict[str, float | None] = {}
+    rel_diff: dict[str, float | None] = {}
+    for k in SENSITIVITY_NUMERIC_KEYS:
+        a_v, b_v = v_f[k], v_l[k]
+        if a_v is None or b_v is None:
+            abs_diff[k] = None if a_v != b_v else 0.0
+            rel_diff[k] = None if a_v != b_v else 0.0
+            continue
+        d = abs(float(a_v) - float(b_v))
+        sc = max(abs(float(a_v)), abs(float(b_v)))
+        abs_diff[k] = d
+        rel_diff[k] = (d / sc) if sc > 0.0 else 0.0
+    cand = [k for k in SENSITIVITY_NUMERIC_KEYS if rel_diff[k] is not None]
+    max_k = max(cand, key=lambda k: float(rel_diff[k] or 0.0)) if cand else None
+    out.update(
+        {
+            "computed": True,
+            "n_boundary_dups": stats["boundary_dup_stats"]["n_boundary_dups"],
+            "n_boundary_dups_with_difference": n_diff,
+            "metrics_first": v_f,
+            "metrics_last": v_l,
+            "abs_diff": abs_diff,
+            "rel_diff": rel_diff,
+            "max_rel_diff": float(rel_diff[max_k] or 0.0) if max_k else 0.0,
+            "max_rel_diff_metric": max_k,
+            "categorical_same": {k: v_f[k] == v_l[k] for k in SENSITIVITY_CATEGORICAL_KEYS},
+            "last_variant_early_stop_replay": {"mode": mode_l, "reason": rsn_l},
+        }
+    )
+    return out
+
+
+def _sensitivity_variant_record(rec: dict[str, Any], v: dict[str, Any]) -> dict[str, Any]:
+    """Copy of a verified record with every trace-dependent judgment field replaced by its last-line value."""
+    out = dict(rec)
+    out.update(
+        {
+            "sigma_max_MPa": round(float(v["sigma_max_MPa_exact"]), 5),
+            "sigma_max_MPa_exact": float(v["sigma_max_MPa_exact"]),
+            "F_top_max_nN_exact": float(v["F_top_max_nN_exact"]),
+            "F_top_max_nN_raw_str": v["F_top_max_nN_raw_str"],
+            "end_sigma_MPa": round(float(v["end_sigma_MPa"]), 5),
+            "closing_stress_pct": v["closing_stress_pct"],
+            "final_disp_grip_um": round(float(v["final_disp_grip_um"]), 5),
+            "G_dem_J_m2": round(float(v["G_dem_J_m2"]), 6),
+            "G_dem_grip_J_m2": round(float(v["G_dem_grip_J_m2"]), 6),
+            "action_reaction_diff_peak_pct": round(float(v["action_reaction_diff_peak_pct"]), 3),
+            "truncated": bool(v["truncated"]),
+            "frac_agc_moved_up": round(float(v["frac_agc_moved_up_exact"]), 4),
+            "frac_agc_moved_up_exact": round(float(v["frac_agc_moved_up_exact"]), 6),
+            "frac_cnf_stayed_bot": round(float(v["frac_cnf_stayed_bot_exact"]), 4),
+            "frac_cnf_stayed_bot_exact": round(float(v["frac_cnf_stayed_bot_exact"]), 6),
+            "interfacial_contact_loss_frac": round(float(v["interfacial_contact_loss_frac"]), 6),
+            "break_location": v["break_location"],
+        }
+    )
+    return out
+
+
+def _json_leaf_diff(a: Any, b: Any, path: str, out: list[tuple[str, Any, Any]]) -> None:
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b), key=str):
+            _json_leaf_diff(a.get(k, "<missing>"), b.get(k, "<missing>"), f"{path}.{k}", out)
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            _json_leaf_diff(x, y, f"{path}[{i}]", out)
+    elif a != b or type(a) is not type(b):
+        out.append((path, a, b))
+
+
+def _summarize_eval_diff(official: dict[str, Any], variant: dict[str, Any]) -> dict[str, Any]:
+    diffs: list[tuple[str, Any, Any]] = []
+    _json_leaf_diff(official, variant, "$", diffs)
+    cat: list[dict[str, Any]] = []
+    num: list[tuple[str, Any, Any, float, float]] = []
+    for path, a_v, b_v in diffs:
+        a_num = isinstance(a_v, (int, float)) and not isinstance(a_v, bool)
+        b_num = isinstance(b_v, (int, float)) and not isinstance(b_v, bool)
+        if a_num and b_num:
+            d = abs(float(a_v) - float(b_v))
+            sc = max(abs(float(a_v)), abs(float(b_v)))
+            num.append((path, a_v, b_v, d, (d / sc) if sc > 0.0 else 0.0))
+        else:
+            cat.append({"path": path, "official_first_line": a_v, "sensitivity_last_line": b_v})
+    num.sort(key=lambda t: (-t[4], t[0]))
+    return {
+        "kind": "REPORT_ONLY_NOT_A_VERDICT",
+        "n_categorical_diffs": len(cat),
+        "categorical_diffs": cat[:200],
+        "n_numeric_diffs": len(num),
+        "max_numeric_rel_diff": num[0][4] if num else 0.0,
+        "max_numeric_rel_diff_path": num[0][0] if num else None,
+        "numeric_diff_top10": [
+            {"path": p, "official_first_line": a_v, "sensitivity_last_line": b_v, "abs_diff": d, "rel_diff": r}
+            for p, a_v, b_v, d, r in num[:10]
+        ],
+    }
+
+
+def _scrub_paths(obj: Any, replacements: list[tuple[str, str]]) -> Any:
+    if isinstance(obj, str):
+        for old, new in replacements:
+            if old:
+                obj = obj.replace(old, new)
+        return obj
+    if isinstance(obj, dict):
+        return {k: _scrub_paths(v, replacements) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_scrub_paths(v, replacements) for v in obj]
+    return obj
+
+
+_PRESERVED_NAME_RE = re.compile(r"(?P<cid>.+)_(?P<utc>\d{8}T\d{6}Z)_(?P<hex>[0-9a-f]{6})_exception")
+
+
+def _refinalize_build_peel_arm(
+    spec: dict[str, Any],
+    stage_dir: Path,
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+    settled_nw: dict[str, Any] | None,
+    common_meta: dict[str, Any],
+    provenance: dict[str, Any],
+) -> dict[str, Any]:
+    """Build (do not publish) a W23-02b receipt from raw files already copied into stage_dir."""
+    cid = spec["case_id"]
+    if (stage_dir / "receipt.json").exists():
+        raise RefinalizeRefused(f"{cid}: preserved folder unexpectedly contains receipt.json")
+    marker_txt = (stage_dir / "engine_state_markers.txt").read_text(encoding="utf-8")
+    states = s6.parse_states(marker_txt)
+    grip_info, st_form, st_zero = _parse_peel_markers_strict(spec, marker_txt)
+    with tempfile.TemporaryDirectory(prefix=f"wad23_refin_in_{cid}_") as td_in:
+        bed, _deck_name, bed_sha, deck_sha = _materialize_arm_inputs(spec, ptbl, settled_nw, Path(td_in))
+    meta = dict(common_meta)
+    meta["bed_data_sha256"] = bed_sha
+    meta["deck_sha256"] = deck_sha
+    cdir = stage_dir / "contacts_raw"
+    with tempfile.TemporaryDirectory(prefix=f"wad23_refin_pp_{cid}_") as td_pp, tempfile.TemporaryDirectory(
+        prefix=f"wad23_refin_csv_{cid}_"
+    ) as td_csv:
+        pp = Path(td_pp)
+        shutil.copy2(stage_dir / f"pull_trace_{cid}.txt", pp / "pull_trace.txt")
+        shutil.copy2(stage_dir / f"atoms_key_endpoints_{cid}.dump", pp / "atoms_key.dump")
+        (pp / "pairs.dump").write_text(
+            (cdir / f"pairs_step0_{cid}.dump").read_text(encoding="utf-8")
+            + (cdir / f"pairs_end_{cid}.dump").read_text(encoding="utf-8"),
+            encoding="utf-8",
+            newline="\n",
+        )
+        res = _assemble_peel_receipt(
+            spec,
+            bed,
+            ptbl,
+            states,
+            marker_txt,
+            grip_info,
+            st_form,
+            st_zero,
+            postproc_tdir=pp,
+            curve_out_dir=Path(td_csv),
+            stage_dir=stage_dir,
+            wall_s=0.0,
+            common_meta=meta,
+        )
+        csv_ok, csv_rsn = _compare_csv_trace_columns(Path(td_csv) / f"peel_curve_{cid}.csv", stage_dir / f"peel_curve_{cid}.csv")
+    if not csv_ok:
+        raise RuntimeError(f"{cid}: run-written peel_curve CSV differs from first-kept regeneration ({csv_rsn})")
+    for k in REFINALIZE_UNRECOVERABLE_FIELDS:
+        if k in res:
+            res[k] = None
+    sens = compute_w2302b_peel_sensitivity(stage_dir, spec, ptbl, A_app_um2=float(bed["A_app_um2"]))
+    res["refinalization"] = {
+        **provenance,
+        "regenerated_not_observed": {
+            "bed_data_sha256": bed_sha,
+            "deck_sha256": deck_sha,
+            "note": "deterministic regeneration with the source code identity; the source run never wrote these into a receipt",
+        },
+        "unrecoverable_fields": dict(REFINALIZE_UNRECOVERABLE_FIELDS),
+        "csv_trace_columns_match_first_kept_regeneration": True,
+        "w23_02b_sensitivity": sens,
+    }
+    return res
+
+
+def _render_refinalize_report(summary: dict[str, Any]) -> str:
+    am = summary["amendment"]
+    sr = summary["source_run"]
+    head = [
+        f"# W_ad 23-run refinalize (`{summary['status']}`)",
+        "",
+        f"- **{am['label_ko']}** · `{am['label']}` · rule `{am['rule']}` (kinematic rel ≤ `{am['kinematic_rel_tol']}`, other ≤ `{am['other_rel_to_curve_max_tol']}` × curve |max|, kept = `{am['kept_line']}`)",
+        f"- Amendment doc `{am['doc_name']}` sha256 `{am['doc_sha256']}`",
+        f"- Source job `{sr['job_id']}` · source dir `{sr['out_dir_name']}` · source status `{sr['status']}` · tree unchanged `{sr['tree_unchanged']}`",
+        f"- LAMMPS runs in this mode: `{summary['lammps_runs']}` · refinalized `{len(summary['arms_refinalized'])}` · copied `{len(summary['arms_copied_verified'])}`",
+        f"- Sensitivity (report only, not a verdict): categorical evaluation diffs `{summary['w23_02b_sensitivity']['evaluation_last_variant_diff']['n_categorical_diffs']}` · max numeric rel diff `{summary['w23_02b_sensitivity']['evaluation_last_variant_diff']['max_numeric_rel_diff']}`",
+        "",
+    ]
+    return "\n".join(head) + render_markdown_report(summary)
+
+
+def refinalize_preserved_mode(args: argparse.Namespace) -> int:
+    """Re-finalize quarantined raw files of a finished RUN_ALL into a NEW out-dir under W23-02b (0 LAMMPS runs)."""
+
+    def _refuse(msg: str) -> int:
+        print(f"[REFINALIZE-REFUSED] {msg}", file=sys.stderr, flush=True)
+        return 1
+
+    if args.from_out_dir is None:
+        return _refuse("--from-out-dir is required")
+    if args.amendment_doc is None:
+        return _refuse("--amendment-doc is required")
+    if args.source_job_id is None or not re.fullmatch(r"[0-9]+", str(args.source_job_id)):
+        return _refuse("--source-job-id must be a decimal job id")
+    src_pack_sha = str(args.source_pack_sha256)
+    if not _is_valid_full_sha256(src_pack_sha):
+        return _refuse("--source-pack-sha256 must be an exact 64-hex SHA-256")
+    if not Path(args.from_out_dir).is_dir():
+        return _refuse("--from-out-dir is not a directory")
+    src = Path(args.from_out_dir).resolve()
+    dst = Path(args.out_dir).resolve()
+    if _path_is_within(dst, src) or _path_is_within(src, dst):
+        return _refuse("--out-dir must be a separate folder (not the source, not inside it, not containing it)")
+    if dst.exists():
+        if not dst.is_dir():
+            return _refuse("--out-dir exists and is not a directory")
+        leftovers = sorted(p.name for p in dst.iterdir() if p.name != LOCK_FILENAME)
+        if leftovers:
+            return _refuse(f"--out-dir must be empty (found {len(leftovers)} entries); use a new folder")
+    amend_p = Path(args.amendment_doc)
+    if not amend_p.is_file():
+        return _refuse("--amendment-doc not found")
+    amend_sha = _sha256_file(amend_p)
+    scrub = [(str(dst), "<out>"), (str(src), "<source>"), (tempfile.gettempdir(), "<tmp>")]
+
+    _ensure_standard_radii()
+    t0 = time.perf_counter()
+    try:
+        with _SourceReadOnlyLock(src) as slock:
+            # ---------------- read-only preparation (nothing written anywhere yet) ----------------
+            before = _tree_manifest(src)
+            sum_p = src / CANONICAL_SUMMARY_NAME
+            rcp_p = src / CANONICAL_RECEIPT_NAME
+            if not sum_p.is_file() or not rcp_p.is_file():
+                raise RefinalizeRefused("source canonical summary/receipt missing")
+            src_summary = json.loads(sum_p.read_text(encoding="utf-8"))
+            src_receipt = json.loads(rcp_p.read_text(encoding="utf-8"))
+            if src_summary.get("mode") != "RUN_ALL" or src_summary.get("canonical_full_pack") is not True:
+                raise RefinalizeRefused("source is not a canonical full-pack RUN_ALL summary")
+            if set(src_summary.get("selected_tracks") or []) != set(ALL_TRACKS):
+                raise RefinalizeRefused("source selected_tracks is not the full 3-track pack")
+            if src_receipt.get("summary_sha256") != before.get(CANONICAL_SUMMARY_NAME, {}).get("sha256"):
+                raise RefinalizeRefused("source receipt.summary_sha256 does not match the source summary bytes")
+            source_pv = src_summary.get("pack_version")
+            if not isinstance(source_pv, str) or not source_pv:
+                raise RefinalizeRefused("source pack_version missing")
+
+            current_code = collect_code_hashes()
+            source_code = dict(current_code)
+            source_code["carbon_peel_followup_23run_pack.py"] = src_pack_sha
+            source_manifest_sha = _sha256_bytes(_canonical_json_bytes(source_code))
+            if source_manifest_sha != src_summary.get("code_manifest_sha256"):
+                raise RefinalizeRefused(
+                    "code identity mismatch: current audited modules + --source-pack-sha256 do not reproduce the source "
+                    f"code_manifest_sha256 (got {source_manifest_sha[:16]}, source {str(src_summary.get('code_manifest_sha256'))[:16]})"
+                )
+
+            lmp_q = src_summary.get("lammps_qualification") or {}
+            lmp_sha = lmp_q.get("lammps_bin_sha256") if isinstance(lmp_q, dict) else None
+            if not _is_valid_full_sha256(lmp_sha):
+                raise RefinalizeRefused("source lammps_qualification.lammps_bin_sha256 missing or invalid")
+
+            specs = build_followup_23run_specs()
+            spec_by_id = {sp["case_id"]: sp for sp in specs}
+            src_spec_sha = {sp["case_id"]: compute_arm_spec_sha256(sp, source_code, pack_version=source_pv) for sp in specs}
+            for cid_v, sh_v in (src_receipt.get("verified_arm_spec_sha256") or {}).items():
+                if src_spec_sha.get(cid_v) != sh_v:
+                    raise RefinalizeRefused(f"source spec_sha256 reconstruction mismatch for {cid_v}")
+
+            nw_src = src / "nw_cache"
+            nw_by_seed: dict[int, dict[str, Any]] = {}
+            nw_meta: dict[int, tuple[str, str, str | None]] = {}
+            for sd in (101, 202, 303):
+                f_sha, g_sha, ent, ok_nw, rsn_nw = validate_nw_cache_entry(nw_src, sd, expected_lammps_bin_sha256=lmp_sha)
+                if not ok_nw or f_sha is None or g_sha is None:
+                    raise RefinalizeRefused(f"source nw_cache invalid for s{sd} ({rsn_nw})")
+                nw_obj, f_sha2, g_sha2 = _load_and_validate_nw_json(nw_src / f"_settled_nonwoven_cnf_s{sd}.json", sd)
+                if (f_sha2, g_sha2) != (f_sha, g_sha):
+                    raise RefinalizeRefused(f"source nw_cache s{sd} changed while reading")
+                nw_by_seed[sd] = nw_obj
+                nw_meta[sd] = (f_sha, g_sha, str(ent.get("lammps_bin_sha256") or "") if isinstance(ent, dict) else None)
+
+            error_arms = src_summary.get("error_arms") or {}
+            pres_root = src / "_preserved_incomplete"
+            pres_dirs = sorted(p for p in pres_root.iterdir() if p.is_dir()) if pres_root.is_dir() else []
+            plan: dict[str, tuple[str, Any]] = {}
+            attempt_diags: dict[str, dict[str, Any]] = {}
+            for sp in specs:
+                cid = sp["case_id"]
+                cands = []
+                for pdir in pres_dirs:
+                    m = _PRESERVED_NAME_RE.fullmatch(pdir.name)
+                    if m and m.group("cid") == cid:
+                        cands.append((pdir, m.group("utc")))
+                if (src / "arms" / cid).is_dir():
+                    if cands or cid in error_arms:
+                        attempt_diags[cid] = {"case_id": cid, "track_id": sp["track_id"], "reasons": ["ambiguous_source_arm_and_preserved_or_error"]}
+                        continue
+                    plan[cid] = ("COPY", src / "arms" / cid)
+                elif cid in error_arms:
+                    msg = str(error_arms[cid])
+                    if sp["track_id"] not in (TRACK_7C, TRACK_6C) or REFINALIZE_SCOPE_ERROR_MARK not in msg:
+                        attempt_diags[cid] = {"case_id": cid, "track_id": sp["track_id"], "reasons": ["source_failure_outside_W23-02b_scope"], "source_error": msg}
+                        continue
+                    if len(cands) != 1:
+                        attempt_diags[cid] = {"case_id": cid, "track_id": sp["track_id"], "reasons": [f"preserved_folder_count_{len(cands)}_not_1"], "source_error": msg}
+                        continue
+                    plan[cid] = ("REFINALIZE", (cands[0][0], cands[0][1], msg))
+                else:
+                    attempt_diags[cid] = {"case_id": cid, "track_id": sp["track_id"], "reasons": ["absent_in_source_run"]}
+
+            # ---------------- write phase (NEW out-dir only) ----------------
+            with OutDirLock(dst, REFINALIZE_MODE_NAME):
+                staging_root = dst / ".staging"
+                staging_root.mkdir(parents=True, exist_ok=True)
+                (dst / "arms").mkdir(parents=True, exist_ok=True)
+                _copy_tree_verified(nw_src, dst / "nw_cache")
+                now_utc = _utc_now()
+                refin_code = current_code
+                provenance_base = {
+                    "kind": "REFINALIZED_FROM_PRESERVED_RAW_NO_RERUN",
+                    "refinalization_label": REFINALIZE_STATUS_OK,
+                    "rule": REFINALIZE_RULE,
+                    "rule_tolerances": {
+                        "kinematic_rel_tol": PULL_TRACE_DUP_RULES[REFINALIZE_RULE]["kinematic_rel_tol_str"],
+                        "other_rel_to_curve_max_tol": PULL_TRACE_DUP_RULES[REFINALIZE_RULE]["other_rel_to_curve_max_tol_str"],
+                        "kept_line": "first",
+                    },
+                    "amendment_label": REFINALIZE_AMENDMENT_LABEL,
+                    "amendment_label_ko": REFINALIZE_AMENDMENT_LABEL_KO,
+                    "amendment_doc_name": amend_p.name,
+                    "amendment_doc_sha256": amend_sha,
+                    "source_job_id": str(args.source_job_id),
+                    "source_out_dir_name": src.name,
+                    "source_pack_version": source_pv,
+                    "source_code_manifest_sha256": src_summary.get("code_manifest_sha256"),
+                    "source_pack_sha256": src_pack_sha,
+                    "refinalize_pack_version": PACK_VERSION,
+                    "refinalize_code_manifest_sha256": _sha256_bytes(_canonical_json_bytes(refin_code)),
+                    "refinalize_pack_sha256": refin_code.get("carbon_peel_followup_23run_pack.py"),
+                    "refinalize_code_git_sha": _git_head_sha_or_bundle_tag(),
+                    "refinalize_utc": now_utc,
+                    "lammps_runs": 0,
+                }
+
+                copied: list[str] = []
+                refinalized: list[str] = []
+                regen_check: dict[str, Any] = {}
+                sens_by_cid: dict[str, dict[str, Any]] = {}
+                for sp in specs:
+                    cid = sp["case_id"]
+                    if cid not in plan:
+                        continue
+                    kind, payload = plan[cid]
+                    track_id = sp["track_id"]
+                    sd = int(sp["seed"])
+                    ptbl = s2.build_pair_table_custom(
+                        W_cc=float(sp["W_CC_Jm2"]),
+                        W_agc=float(sp["W_AgC_Jm2"]),
+                        E_cb_gpa=float(sp["E_CB_GPa"]),
+                        E_cnf_gpa=float(sp["E_CNF_GPa"]),
+                    )
+                    uses_nw = track_id in (TRACK_7C, TRACK_8B1)
+                    exp_nw, exp_geom, nw_lmp = (nw_meta[sd] if uses_nw else (None, None, None))
+                    stage_dir = staging_root / f"{cid}.{os.getpid()}.{uuid.uuid4().hex[:8]}"
+                    stage_dir.mkdir(parents=True, exist_ok=False)
+                    try:
+                        if kind == "COPY":
+                            src_arm: Path = payload
+                            _copy_tree_verified(src_arm, stage_dir)
+                            with tempfile.TemporaryDirectory(prefix=f"wad23_refin_rg_{cid}_") as td_rg:
+                                _bed, _dn, rg_bed, rg_deck = _materialize_arm_inputs(sp, ptbl, nw_by_seed.get(sd), Path(td_rg))
+                            rc_obj = json.loads((stage_dir / "receipt.json").read_text(encoding="utf-8"))
+                            regen_check[cid] = {
+                                "bed_data_sha256_match": rc_obj.get("bed_data_sha256") == rg_bed,
+                                "deck_sha256_match": rc_obj.get("deck_sha256") == rg_deck,
+                            }
+                        else:
+                            pdir, q_utc, src_err = payload
+                            src_files = _copy_tree_verified(pdir, stage_dir)
+                            common_meta = {
+                                "pack_version": source_pv,
+                                "track_id": track_id,
+                                "case_id": cid,
+                                "spec_sha256": src_spec_sha[cid],
+                                "code_git_sha": src_summary.get("code_git_sha"),
+                                "code_manifest_sha256": src_summary.get("code_manifest_sha256"),
+                                "bed_data_sha256": None,
+                                "deck_sha256": None,
+                                "nw_settled_sha256": exp_nw,
+                                "nw_settled_geom_sha256": exp_geom,
+                                "lammps_bin_sha256": lmp_sha,
+                                "lammps_version": lmp_q.get("lammps_version"),
+                                "grip_method": sp["grip_method"],
+                                "min_ngrip": int(sp["min_ngrip"]),
+                                "study_status": sp["study_status"],
+                                "timestamp_utc": now_utc,
+                                **SCOPE_LABELS,
+                            }
+                            provenance = {
+                                **provenance_base,
+                                "source_spec_sha256": src_spec_sha[cid],
+                                "source_preserved_dir": f"_preserved_incomplete/{pdir.name}",
+                                "source_quarantine_utc": q_utc,
+                                "source_error": _scrub_paths(src_err, scrub),
+                                "source_files_sha256": src_files,
+                            }
+                            res = _refinalize_build_peel_arm(sp, stage_dir, ptbl, nw_by_seed.get(sd) if uses_nw else None, common_meta, provenance)
+                            sens_by_cid[cid] = res["refinalization"]["w23_02b_sensitivity"]
+                            _write_receipt_with_artifacts(stage_dir, res)
+
+                        ok_v, v_reasons, _rec_v, v_diag = verify_arm_bundle(
+                            stage_dir,
+                            sp,
+                            src_spec_sha[cid],
+                            expected_nw_sha256=exp_nw,
+                            expected_lammps_bin_sha256=lmp_sha,
+                            nw_lammps_bin_sha256=(nw_lmp if uses_nw else None),
+                            expected_nw_geom_sha256=exp_geom,
+                            expected_pack_version=source_pv,
+                        )
+                        if not ok_v:
+                            v_diag = dict(v_diag)
+                            v_diag["reasons"] = v_reasons
+                            v_diag.pop("arm_dir", None)
+                            attempt_diags[cid] = _scrub_paths(v_diag, scrub)
+                            _quarantine_dir(stage_dir, dst, cid, f"refin_verify_fail_{v_reasons[0] if v_reasons else 'unknown'}")
+                            sens_by_cid.pop(cid, None)
+                            continue
+                        _replace_path_safe(stage_dir, dst / "arms" / cid)
+                        (copied if kind == "COPY" else refinalized).append(cid)
+                        print(f"[REFINALIZE {'COPY' if kind == 'COPY' else 'W23-02b'}-VERIFIED] {cid}", flush=True)
+                    except Exception as exc:
+                        attempt_diags[cid] = {
+                            "case_id": cid,
+                            "track_id": track_id,
+                            "reasons": [_scrub_paths(f"refinalize_build_failed:{exc}", scrub)],
+                        }
+                        sens_by_cid.pop(cid, None)
+                        if stage_dir.exists():
+                            _quarantine_dir(stage_dir, dst, cid, "refin_exception")
+                        print(f"[REFINALIZE-ERROR] {cid}: {_scrub_paths(str(exc), scrub)}", file=sys.stderr, flush=True)
+
+                after = _tree_manifest(src)
+                tree_unchanged = after == before
+                final_verified, final_unverified = _scan_existing_arms(
+                    dst,
+                    specs,
+                    src_spec_sha,
+                    quarantine_bad=False,
+                    expected_lammps_bin_sha256=lmp_sha,
+                    expected_pack_version=source_pv,
+                )
+                unverified_all: dict[str, dict[str, Any]] = {}
+                for cid_u, dg_u in {**attempt_diags, **final_unverified}.items():
+                    dg_c = dict(dg_u)
+                    dg_c.pop("arm_dir", None)
+                    unverified_all[cid_u] = _scrub_paths(dg_c, scrub)
+                evaluation = build_pack_evaluation(specs, final_verified, unverified_all, prior_cases_by_id=None)
+                variant_verified = {
+                    cid_v: (
+                        _sensitivity_variant_record(rec_v, sens_by_cid[cid_v]["metrics_last"])
+                        if sens_by_cid.get(cid_v, {}).get("computed")
+                        else rec_v
+                    )
+                    for cid_v, rec_v in final_verified.items()
+                }
+                evaluation_last = build_pack_evaluation(specs, variant_verified, unverified_all, prior_cases_by_id=None)
+
+                if not tree_unchanged:
+                    status = REFINALIZE_STATUS_SOURCE_CHANGED
+                elif len(final_verified) == len(specs):
+                    status = REFINALIZE_STATUS_OK
+                else:
+                    status = REFINALIZE_STATUS_INCOMPLETE
+
+                src_manifest_payload = {"source_out_dir_name": src.name, "before": before, "after": after}
+                src_manifest_path = dst / REFINALIZE_SOURCE_MANIFEST_NAME
+                _atomic_write_json(src_manifest_path, src_manifest_payload)
+                summary: dict[str, Any] = {
+                    "pack_version": PACK_VERSION,
+                    "mode": REFINALIZE_MODE_NAME,
+                    "status": status,
+                    **SCOPE_LABELS,
+                    "amendment": {
+                        "rule": REFINALIZE_RULE,
+                        "label": REFINALIZE_AMENDMENT_LABEL,
+                        "label_ko": REFINALIZE_AMENDMENT_LABEL_KO,
+                        "kinematic_rel_tol": PULL_TRACE_DUP_RULES[REFINALIZE_RULE]["kinematic_rel_tol_str"],
+                        "other_rel_to_curve_max_tol": PULL_TRACE_DUP_RULES[REFINALIZE_RULE]["other_rel_to_curve_max_tol_str"],
+                        "kept_line": "first",
+                        "doc_name": amend_p.name,
+                        "doc_sha256": amend_sha,
+                    },
+                    "source_run": {
+                        "job_id": str(args.source_job_id),
+                        "out_dir_name": src.name,
+                        "pack_version": source_pv,
+                        "status": src_summary.get("status"),
+                        "code_git_sha": src_summary.get("code_git_sha"),
+                        "code_manifest_sha256": src_summary.get("code_manifest_sha256"),
+                        "source_pack_sha256": src_pack_sha,
+                        "lammps_bin_sha256": lmp_sha,
+                        "lammps_version": lmp_q.get("lammps_version"),
+                        "lammps_qualified": lmp_q.get("qualified"),
+                        "summary_sha256": before.get(CANONICAL_SUMMARY_NAME, {}).get("sha256"),
+                        "receipt_sha256": before.get(CANONICAL_RECEIPT_NAME, {}).get("sha256"),
+                        "n_verified_arms": src_summary.get("n_verified_arms"),
+                        "error_arms_count": len(error_arms),
+                        "n_files": len(before),
+                        "tree_manifest_sha256_before": _sha256_bytes(_canonical_json_bytes(before)),
+                        "tree_manifest_sha256_after": _sha256_bytes(_canonical_json_bytes(after)),
+                        "tree_unchanged": tree_unchanged,
+                        "shared_lock_status": slock.status,
+                        "source_manifest_file": REFINALIZE_SOURCE_MANIFEST_NAME,
+                        "source_manifest_file_sha256": _sha256_file(src_manifest_path),
+                    },
+                    "refinalize_code": {
+                        "code_git_sha": provenance_base["refinalize_code_git_sha"],
+                        "code_manifest_sha256": provenance_base["refinalize_code_manifest_sha256"],
+                        "pack_sha256": provenance_base["refinalize_pack_sha256"],
+                        "audited_modules_identical_to_source": True,
+                    },
+                    "lammps_runs": 0,
+                    "timestamp_utc": _utc_now(),
+                    "total_wall_s": round(time.perf_counter() - t0, 2),
+                    "n_scheduled_arms": len(specs),
+                    "n_verified_arms": len(final_verified),
+                    "arms_copied_verified": copied,
+                    "arms_refinalized": refinalized,
+                    "missing_or_unverified_arms": [sp["case_id"] for sp in specs if sp["case_id"] not in final_verified],
+                    "regeneration_crosscheck_copied_arms": regen_check,
+                    "unverified_diagnostics": unverified_all,
+                    "abort_error": None,
+                    "evaluation": evaluation,
+                    "w23_02b_sensitivity": {
+                        "kind": "REPORT_ONLY_NOT_A_VERDICT",
+                        "official_kept_line": "first",
+                        "per_arm": {
+                            cid_s: {
+                                k: s_v.get(k)
+                                for k in (
+                                    "computed",
+                                    "reason",
+                                    "n_boundary_dups",
+                                    "n_boundary_dups_with_difference",
+                                    "max_rel_diff",
+                                    "max_rel_diff_metric",
+                                    "categorical_same",
+                                    "last_variant_early_stop_replay",
+                                )
+                                if k in s_v
+                            }
+                            for cid_s, s_v in sorted(sens_by_cid.items())
+                        },
+                        "evaluation_last_variant_diff": _summarize_eval_diff(evaluation, evaluation_last),
+                    },
+                    "verified_arm_receipts": [final_verified[sp["case_id"]] for sp in specs if sp["case_id"] in final_verified],
+                }
+                summary = _scrub_paths(summary, scrub)
+                sum_path = dst / REFINALIZE_SUMMARY_NAME
+                rep_path = dst / REFINALIZE_REPORT_NAME
+                _atomic_write_json(sum_path, summary)
+                _atomic_write_text(rep_path, _render_refinalize_report(summary))
+                _atomic_write_json(
+                    dst / REFINALIZE_RECEIPT_NAME,
+                    {
+                        "pack_version": PACK_VERSION,
+                        "mode": REFINALIZE_MODE_NAME,
+                        "status": status,
+                        **SCOPE_LABELS,
+                        "summary_file": sum_path.name,
+                        "summary_sha256": _sha256_file(sum_path),
+                        "report_file": rep_path.name,
+                        "report_sha256": _sha256_file(rep_path),
+                        "source_manifest_file": src_manifest_path.name,
+                        "source_manifest_sha256": _sha256_file(src_manifest_path),
+                        "amendment_doc_sha256": amend_sha,
+                        "source_job_id": str(args.source_job_id),
+                        "n_scheduled_arms": len(specs),
+                        "n_verified_arms": len(final_verified),
+                        "verified_arm_spec_sha256": {c: final_verified[c]["spec_sha256"] for c in sorted(final_verified)},
+                        "timestamp_utc": summary["timestamp_utc"],
+                    },
+                )
+                print(
+                    f"[{REFINALIZE_MODE_NAME} {status}] verified={len(final_verified)}/{len(specs)} "
+                    f"refinalized={len(refinalized)} copied={len(copied)} source_unchanged={tree_unchanged} lammps_runs=0",
+                    flush=True,
+                )
+                return 0 if status == REFINALIZE_STATUS_OK else 1
+    except LockContentionError as exc:
+        print(f"[LOCK-CONTENTION] {exc}", file=sys.stderr, flush=True)
+        return 1
+    except RefinalizeRefused as exc:
+        return _refuse(_scrub_paths(str(exc), scrub))
+    except Exception as exc:  # fail closed: nothing is ever written to the source; the NEW out-dir may hold partial staging
+        print(f"[REFINALIZE-FAILED] {type(exc).__name__}: {_scrub_paths(str(exc), scrub)}", file=sys.stderr, flush=True)
+        return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="W_ad Follow-Up Pack (23 runs: 7C 12 + 6C 8 + 8B1_EXT 3).")
-    ap.add_argument("--mode", choices=["check-only", "run-all", "analyze-only"], default="check-only")
+    ap.add_argument("--mode", choices=["check-only", "run-all", "analyze-only", "refinalize-preserved"], default="check-only")
     ap.add_argument("--out-dir", type=Path, default=Path("out_wad_followup_23run"))
     ap.add_argument("--lmp-bin", default=os.environ.get("LAMMPS_BIN", "lmp_serial"))
     ap.add_argument("--nw-cache-dir", type=Path, default=None, help="Optional dir with _settled_nonwoven_cnf_s*.json caches.")
@@ -4549,6 +5677,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--expected-lammps-bin-sha256", default=None, help="Optional engine SHA-256 filter for analyze-only.")
     ap.add_argument("--confirm-design-go", action="store_true", help="Required guard for run-all after Codex DESIGN_GO.")
     ap.add_argument("--prior-archive", action="append", default=None, help="Optional prior archive/dir/json for analyze-only.")
+    ap.add_argument(
+        "--from-out-dir",
+        type=Path,
+        default=None,
+        help="refinalize-preserved: finished RUN_ALL out-dir (read-only source; never written, moved or locked exclusively).",
+    )
+    ap.add_argument(
+        "--amendment-doc",
+        type=Path,
+        default=None,
+        help="refinalize-preserved: W23-02b registration document; its sha256 is bound into every refinalized receipt.",
+    )
+    ap.add_argument("--source-job-id", default=None, help="refinalize-preserved: scheduler job id of the source run (e.g. 395821).")
+    ap.add_argument(
+        "--source-pack-sha256",
+        default=REFINALIZE_DEFAULT_SOURCE_PACK_SHA256,
+        help="refinalize-preserved: sha256 of the pack script the SOURCE run used (default = v7 bytes; checked against the source code_manifest_sha256).",
+    )
     args = ap.parse_args(argv)
 
     if args.mode == "check-only":
@@ -4557,6 +5703,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.mode == "run-all":
         return run_all_mode(args)
+    if args.mode == "refinalize-preserved":
+        return refinalize_preserved_mode(args)
     return analyze_only_mode(args)
 
 

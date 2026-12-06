@@ -838,8 +838,9 @@ os._exit(67)
     def test_10_w23_02_conflicting_duplicate_step_rejected_both_orders(self) -> None:
         """W23-02: conflicting duplicate step rows MUST be rejected in BOTH orders; exact chunk dup allowed & counted.
 
-        W23-02b (12-07) 뒤에도 뜻이 그대로다: 아래 가짜 충돌 (2440 vs 12000 nN) 은 곡선 최대의 약 3.9 배라
-        새 허용폭 (곡선 최대의 1e-2) 밖이다.  허용폭 안의 끝자리 차이는 test_17 · test_wad_w2302b_refinalize 가 본다.
+        W23-02b (12-07) 뒤에도 뜻이 그대로다: 아래 가짜 충돌 (2440 vs 12000 nN · 차 9560 nN) 은 남는 줄의 곡선 최대
+        기준으로 약 3.9 배 (2440 줄이 남을 때) · 약 0.80 배 (12000 줄이 남을 때) 라 두 순서 모두 새 허용폭 (1e-2) 밖이다.
+        허용폭 안의 끝자리 차이는 test_17 · test_wad_w2302b_refinalize 가 본다.
         """
         with tempfile.TemporaryDirectory(prefix="wad23_w02_") as td:
             tp = Path(td)

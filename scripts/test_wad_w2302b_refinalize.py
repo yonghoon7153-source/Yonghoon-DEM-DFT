@@ -489,6 +489,9 @@ class TestRefinalizePreserved(unittest.TestCase):
             self.assertEqual(rsum["amendment"]["label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED")
             self.assertEqual(rsum["amendment"]["doc_sha256"], pack._sha256_file(amend))
             self.assertNotIn(str(tp), json.dumps(rsum))  # no absolute paths in published outputs
+            # ... nor in ANY file of the new folder (written by refinalize or byte-copied from the source)
+            for fp_w in sorted(p for p in new.rglob("*") if p.is_file()):
+                self.assertNotIn(str(tp), fp_w.read_text(encoding="utf-8", errors="replace"), fp_w.relative_to(new).as_posix())
 
             # 8B1 arms copied byte-identically
             for cid in rsum["arms_copied_verified"]:
@@ -561,12 +564,22 @@ class TestRefinalizePreserved(unittest.TestCase):
             self.assertEqual(rc_bad, 1)
             self.assertFalse((bad_out / pack.REFINALIZE_SUMMARY_NAME).exists())
             self.assertFalse((bad_out / "arms").exists())
-            # missing amendment doc / bad job id
+            # missing amendment doc / bad job id / malformed source pack sha -> refused before any write (new folder not created)
             self.assertEqual(
                 pack.main(["--mode", "refinalize-preserved", "--from-out-dir", str(orig), "--out-dir", str(tp / "o2"),
                            "--amendment-doc", str(tp / "missing.md"), "--source-job-id", "395821", "--source-pack-sha256", pack_sha]),
                 1,
             )
+            self.assertFalse((tp / "o2").exists())
+            for job_id, psha in (("39582x", pack_sha), ("", pack_sha), ("395821", "abc123")):
+                self.assertEqual(
+                    pack.main(["--mode", "refinalize-preserved", "--from-out-dir", str(orig), "--out-dir", str(tp / "o3"),
+                               "--amendment-doc", str(amend), "--source-job-id", job_id, "--source-pack-sha256", psha]),
+                    1,
+                    (job_id, psha),
+                )
+                self.assertFalse((tp / "o3").exists())
+            self.assertFalse(bad_out.exists())  # code-identity refusal happens before the write phase
             self.assertEqual(_sha_tree(orig), before)
 
             # Tampered preserved raw (not this amendment's scope): one arm's pull_trace gets a real conflict
