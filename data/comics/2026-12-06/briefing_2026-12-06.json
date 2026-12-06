@@ -1,0 +1,757 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06 11:55 KST",
+  "market_line": "코스피 5,241.55 (-5.01%) · 코스닥 711.39 (-5.92%) · 원/달러 1,320.6원 · 기술 조건 5/5 충족 230종목",
+  "market_flow": {
+    "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
+    "as_of_date": "2026-12-04",
+    "updated_at": "2026-12-06 11:54 KST",
+    "indices": [
+      {
+        "id": "KOSPI",
+        "name": "코스피",
+        "close": 5241.55,
+        "change_pct": -5.01,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-04 20:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "KOSDAQ",
+        "name": "코스닥",
+        "close": 711.39,
+        "change_pct": -5.92,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-04 20:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "USDKRW",
+        "name": "원/달러",
+        "close": 1320.6,
+        "change_pct": -0.03,
+        "trade_date": "2026-12-06",
+        "observed_at": "12-06 10:37 KST",
+        "session": "실시간/지연"
+      },
+      {
+        "id": "IXIC",
+        "name": "나스닥",
+        "close": 24186.78,
+        "change_pct": -2.37,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 07:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "INX",
+        "name": "S&P 500",
+        "close": 7297.07,
+        "change_pct": -1.47,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 06:45 KST",
+        "session": "마감"
+      },
+      {
+        "id": "SOX",
+        "name": "필라델피아 반도체",
+        "close": 9362.48,
+        "change_pct": -6.4,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 07:15 KST",
+        "session": "마감"
+      }
+    ],
+    "breadth_and_investor_flow_eok": {
+      "KOSPI": {
+        "bizdate": "20261204",
+        "observed_at": "12-04 20:15 KST",
+        "session": "마감",
+        "source": "네이버금융/KRX",
+        "personal_eok": -4142,
+        "foreign_eok": -10079,
+        "institution_eok": 4706,
+        "upper": 1,
+        "rise": 127,
+        "steady": 24,
+        "fall": 759,
+        "lower": 0
+      },
+      "KOSDAQ": {
+        "bizdate": "20261204",
+        "observed_at": "12-04 20:15 KST",
+        "session": "마감",
+        "source": "네이버금융/KRX",
+        "personal_eok": 3196,
+        "foreign_eok": 1247,
+        "institution_eok": -4361,
+        "upper": 8,
+        "rise": 288,
+        "steady": 58,
+        "fall": 1404,
+        "lower": 0
+      }
+    }
+  },
+  "hot_topics": [
+    {
+      "topic": "코스피·코스닥 지수",
+      "heat": 24,
+      "headline": "코스피 5,000선 회복에도 공매도 잔고 '코스피 15조·합산 22조' 경계감…코스닥 IR 의무화 추진",
+      "bullets": [
+        "코스피 5000선 회복에도…공매도 잔고 1.6조 불어 '22조' 돌파 (뉴시스)",
+        "거래소, IR 의무화 공청회 추진…미이행시 관리종목 검토 (서울경제)",
+        "외국인 투자 빗장 풀린다…글로벌 뭉칫돈 들어올까 (뉴시스)"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/003/0014365921",
+        "https://n.news.naver.com/mnews/article/011/0004689796",
+        "https://n.news.naver.com/mnews/article/029/0003062927",
+        "https://n.news.naver.com/mnews/article/421/0009328912",
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWFl0d3Zzdl85anVNVkhmNkNiUFFhSERMNkN0ZGhPRm5FVkdKZTBpa0loRUx3RU1PYU1TNWtjdXlFUFMxR1YtX1R5bTlmdXhxcnZqb01KUE85VUV5X0NZN2gzWENTZ0NYaGh3TmNSdkpaQkNMRU5OdnBuZndxS3BMZw?oc=5",
+        "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jMmhUSFhRNVppdENENEdTM1NJRUZ1OURyeWllelNnbl9qNUJWN3hOUjliWGdxbDV1Zy1VS1d4bkVpZk1OVzZvS1BFdU9iVUN0dm9heHVPZndWZjBFUV8tbE9yOTlnZw?oc=5",
+        "https://n.news.naver.com/mnews/article/011/0004689807",
+        "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBUSU1jQURaVFJfMlF2bVdlektwTHBYbzdGQTdlZ005SENLQkM4cF9qY0lzM0tneDlPZjFGajFPeV81bUZhMjd0c0h2UWthcEJRQlo4U0pmbHhVeGtiLTNTV3BwZw?oc=5",
+        "https://n.news.naver.com/mnews/article/003/0014365788"
+      ],
+      "video_ids": [
+        "nw1FM7hdZv0",
+        "_e1yySBAbgk",
+        "HxWxJTdomPo"
+      ],
+      "news_count": 9,
+      "video_count": 3,
+      "credibility": "높음",
+      "credibility_note": "4일 코스피 5,241.55(-5.01%)·코스닥 711.39(-5.92%) 마감과 투자자별 수급은 네이버 금융 경유 KRX 마감 데이터(12-04 20:15 KST) 기준입니다. 반등장 속 공매도 잔고 급증은 6개 매체(뉴시스·서울경제·디지털타임스·뉴스1·이데일리·KBS)에서 교차 확인됐으나, 15조 원(서울경제·디지털타임스·KBS)과 22조 원 돌파(뉴시스 단일 보도), 증가폭(+1조~1.7조 원대)은 매체별 집계 범위 차이를 구분해 반영했습니다. 코스닥 연 1회 IR 의무화 추진은 서울경제·에너지경제신문 2곳(공청회·관리종목 검토는 서울경제, 70% 미실시·내년 추진은 에너지경제신문)에서 확인됐고, '글로벌 개미' 직구 확대는 뉴시스 단일 보도입니다. 외국인 막판 매도 전환 이후 다음 주 향방(한국경제TV)·공포 완화 시각(MTN 머니투데이방송)·지금 증시 투자 판단 주의(삼프로TV)는 유튜브 3편의 전문가 의견입니다.",
+      "overview": "최근 국내 증시가 반등하며 코스피 5,000선을 회복했지만, 지난 4일(금) 코스피 5,241.55(-5.01%)·코스닥 711.39(-5.92%) 급락 마감과 맞물려 하락에 베팅하는 공매도 잔고가 크게 늘며 경계감이 커졌습니다. 이와 함께 한국거래소가 코스닥 상장사의 연 1회 이상 기업설명회(IR) 의무화 공청회를 추진하고, 해외 개인투자자('글로벌 개미')의 국내 증시 직구 문턱이 낮아지는 제도 변화도 주목받고 있습니다.",
+      "facts": [
+        "4일(금) 네이버 금융 경유 KRX 마감 데이터(12-04 20:15 KST) 기준 코스피는 5,241.55(-5.01%, 외국인 -1조79억 원·개인 -4,142억 원·기관 +4,706억 원, 상승 127·하락 759), 코스닥은 711.39(-5.92%, 개인 +3,196억 원·외국인 +1,247억 원·기관 -4,361억 원, 상승 288·하락 1,404)로 마감했습니다.",
+        "국내 증시 반등에도 공매도 잔고가 크게 불어, 코스피 기준 15조 원 육박·돌파(서울경제 '1조 원 넘게 증가해 15조 원 넘어'·디지털타임스 '15조원 육박', KBS '하락 베팅 15조 원') 보도가 이어졌고, 국내 증시 전체 기준으로는 증가폭이 1조6,000억~1조7,000억 원대(뉴스1 '1조 7000억 원 가까이'·이데일리 '코스피·코스닥 1.7조원 증가')로 집계된 가운데 뉴시스는 1조6,000억 원 넘게 불어 22조 원을 돌파했다고 보도했습니다(22조 원 수치는 뉴시스 단일 보도). 특히 AI 투자 수익성 우려로 재차 급락한 4일에는 공매도 거래대금도 크게 늘었습니다(뉴스1).",
+        "한국거래소는 코스닥 상장사의 연 1회 이상 IR 개최를 의무화하기 위해 공청회를 열고 상장규정 개정을 예고할 계획이며, 미이행 시 관리종목 지정도 검토하고 있습니다(서울경제). 코스닥 상장사 70%가 IR을 미실시해 내년부터 연 1회 IR 의무화를 추진한다는 보도도 나왔습니다(에너지경제신문).",
+        "국내 증시의 외국인 투자 문턱이 대폭 낮아지면서 기존 글로벌 기관투자자 중심이던 외국인 수급이 해외 개인투자자('글로벌 개미')의 한국 증시 직구로 넓어질지 주목됩니다(뉴시스 단일 보도)."
+      ],
+      "bull_vs_bear": {
+        "bull": "코스닥 상장사 연 1회 IR 의무화 추진과 해외 개인투자자('글로벌 개미') 투자 문턱 완화는 중장기 신뢰·수급 저변 확대 재료로 거론되며, 주말 방송(MTN 머니투데이방송 단일 방송)에서도 공포 완화 이후 새 랠리 준비 시각이 제기됐습니다.",
+        "bear": "코스피 5,000선 회복 이후에도 공매도 잔고가 크게 불어난 데다(코스피 15조 원 육박·돌파, 국내 증시 합산 22조 원 돌파 보도) 4일 코스피 외국인 -1조79억 원 순매도가 나타나며 단기 변동성 경계심이 높습니다."
+      },
+      "beginner_tip": "지수가 크게 흔들리고 공매도 잔고가 급증한 직후에는 주말 방송(삼프로TV)에서 경고하듯 엇박자 매매 위험이 큽니다. 다음 주 외국인 수급 전환 여부와 보유 종목의 공매도·펀더멘털을 먼저 점검하세요."
+    },
+    {
+      "topic": "미국증시·글로벌",
+      "heat": 18,
+      "headline": "내일(7일)부터 나스닥 하루 23시간 거래 개막…하반기 서학개미 美 자산 32조~33조 역대급 순매수",
+      "bullets": [
+        "내일부터 美 증시 23시간 거래…서학개미 ‘얇은 호가창’ 주의 (조선비즈)",
+        "하반기 美 자산에 33조원 베팅한 개미…나스닥 23시간 거래 시대 개막 (이데일리)",
+        "소비시장 넘어 월가 입성까지...주목받는 K-○○[주末머니] (아시아경제)"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/018/0006420781",
+        "https://n.news.naver.com/mnews/article/003/0014365842",
+        "https://n.news.naver.com/mnews/article/366/0001209661",
+        "https://www.mk.co.kr/news/world/12227030",
+        "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LTV9QeFoxWVNBMExxaDBYVE9nSmU2OFZDTVNFRmVYU0pWU0VNRDFGaHBBbktBRWpycEtpMF9OZWp1Ym4xNVFaNlJwRWpINXVNM0JzeFNudHpzYVVPRzJvWW93MlQ2Z2t2NDV1S0xDT0PSAXRBVV95cUxNekJ6eThZQ2FrVUNHaVNBdzJObFJIc0xpNUhHcmN5M2kwRk1zWmllZmtVZlpTWUFCREZObU93anRvQlJ2dUZDR1VFd2xXRkJoUHRpaUM4dnBjLUNUMGVQc2J6b0h2eU5ib0lKWDgxU2p4Q0lvNA?oc=5",
+        "https://n.news.naver.com/mnews/article/277/0005852454"
+      ],
+      "video_ids": [],
+      "news_count": 6,
+      "video_count": 0,
+      "credibility": "높음",
+      "credibility_note": "나스닥(미국 증시) 하루 23시간 거래 개시·확대는 이데일리·조선비즈·매일경제·산경투데이 4개 매체에서 교차 확인됐습니다. 유동성·호가창 주의는 조선비즈('얇은 호가창')·매일경제('기관 유동성 부족으로 참여 신중') 2곳, 국내 증시 영향·수급 부담 우려는 조선비즈·산경투데이 2곳에서 확인됐고, 주요 거래소 5곳 야간 거래 도입 및 한국 오전 11시 매매 가능은 매일경제, 국내 증권사 24시간 거래 서비스 도입은 조선비즈 기준입니다. 하반기 개인투자자의 미국 주식·채권 역대 최대 순매수는 뉴시스(32조 원)와 이데일리(33조 원) 2곳에서 교차 확인됐으며 매체별 표기 차이를 함께 적었습니다. 4일(현지) 나스닥·S&P 500 마감 수치는 네이버 금융 경유 미국 지수 마감 시세 기준이고, 뉴욕증시 K뷰티 전용 ETF 상장 및 국내 화장품 재평가 전망은 아시아경제(신한투자증권 연구위원 인용) 단일 보도입니다.",
+      "overview": "내일(7일)부터 나스닥 등 미국 증시가 하루 23시간 거래 체제에 돌입하며(주요 거래소 5곳 야간 거래 도입), 한국에서도 오전 11시부터 낮 시간대에 미국 정규 거래소 매매가 가능해집니다. 올해 하반기 개인투자자들이 미국 주식·채권을 역대 최대인 32조~33조 원 규모로 순매수한 가운데, 야간 '얇은 호가창' 변동성과 국내 증시 수급 부담 우려가 함께 제기되고 있으며, 뉴욕증시 K뷰티 전용 ETF 상장 소식도 전해졌습니다.",
+      "facts": [
+        "내일(7일)부터 미국 증시(나스닥)가 하루 23시간 거래 체제에 들어가며(조선비즈·이데일리·산경투데이), 국내 증권사의 미국 주식 24시간 거래 서비스 도입과 함께 낮 시간대 미국 정규 거래소 매매가 열립니다(조선비즈). 매일경제는 주요 거래소 5곳의 야간 거래 도입으로 한국에서 오전 11시부터 매매가 가능하다고 전했습니다.",
+        "올해 하반기 국내 개인투자자의 미국 주식·채권 순매수는 역대 최대인 32조~33조 원 규모로 집계됐습니다(뉴시스 '반기 기준 역대 최대·32조'·이데일리 '역대 최대·33조원'). 뉴시스는 국내 증시 부진에 따른 대안 투자 수요와 원·달러 환율 하락을 배경으로 꼽았습니다.",
+        "다만 기관투자자가 유동성 부족을 이유로 참여에 신중한 만큼(매일경제) '얇은 호가창'에 따른 가격 변동성과 국내 증시 영향·수급 부담을 주의해야 한다는 지적이 나옵니다(조선비즈·산경투데이).",
+        "4일(현지) 네이버 금융 경유 미국 지수 마감 시세(12-05 07:15/06:45 KST) 기준 나스닥은 24,186.78(-2.37%), S&P 500은 7,297.07(-1.47%)로 내렸습니다. 한편 뉴욕증시에 K뷰티 전용 ETF가 상장되면서 국내 화장품 업종의 글로벌 자본시장 재평가 가능성이 거론됐습니다(아시아경제 단일 보도, 신한투자증권 박현진 연구위원)."
+      ],
+      "bull_vs_bear": {
+        "bull": "한국 낮 시간대에도 미국 정규 거래소 접근성이 크게 높아지고, 뉴욕증시 K뷰티 전용 ETF 상장처럼 K뷰티(국내 화장품) 테마의 글로벌 자본시장 접점이 넓어지는 긍정적 변화가 나타났습니다.",
+        "bear": "23시간 거래 초기에는 기관 참여가 신중한 시간대의 얇은 호가창으로 가격 변동성 위험이 크고, 서학개미 자금의 추가 이탈이 국내 증시 수급에 부담이 될 수 있습니다."
+      },
+      "beginner_tip": "나스닥 23시간 거래가 열려도 기관 유동성이 적은 낮·야간 시간대에는 호가 공백이 커 시장가 주문 시 불리한 가격에 체결될 수 있습니다. 거래량이 집중되는 정규장 시간대와 지정가 주문을 우선 활용하세요."
+    },
+    {
+      "topic": "반도체·AI",
+      "heat": 10,
+      "headline": "젠슨 황 의회 '중국 밀반출 인정' 증언에 엔비디아 소송 확대 조짐…삼전·하이닉스 AI 메모리 집중",
+      "bullets": [
+        "“불리한 증언 쏟아졌다”…젠슨 황 청문회에 엔비디아 소송 요동 (이데일리)",
+        "삼성전자·SK하이닉스, AI 메모리 집중…中 구형 D램 시장 공략 (글로벌이코노믹)",
+        "[유튜브 · MTN 머니투데이방송] SK하이닉스 '용인 1기 팹' 수혜주·특수가스 협력사 종목 소개"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/018/0006420779",
+        "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMzU3NWItaEpucTQ4UWNuVzlTWHBWVUYwYlVpNkU5TjM0dzRGT0ZDWFVqczZXa3Y1YkVRVk5NRU83a2F4X3FvNklRdmJFeGs0REg2bmhEcVFmZFNrMnphTlQxaXJzRWl1ZXdKVUpqUkRjTEhrTTJxRTZQTFVqN3A0MTl0Y2g?oc=5"
+      ],
+      "video_ids": [
+        "IBGSI2L4xkc",
+        "uvkN7RReTZo"
+      ],
+      "news_count": 2,
+      "video_count": 2,
+      "credibility": "주의",
+      "credibility_note": "4일(현지) 필라델피아 반도체지수(SOX) 9,362.48(-6.40%) 마감은 네이버 금융 경유 해외 지수 마감 시세(12-05 07:15 KST) 기준입니다. 다만 교차 확인된 뉴스는 없으며, 젠슨 황 CEO 의회 증언에 따른 엔비디아 투자자 소송 확대 조짐(이데일리)과 삼성전자·SK하이닉스 AI 메모리 집중·중국 구형 D램 공략(글로벌이코노믹·제목 기준)은 각 단일 보도이고, SK하이닉스 용인 1기 팹 수혜주·특수가스 협력사 주목 종목 소개는 MTN 머니투데이방송 단일 채널의 방송 의견입니다.",
+      "overview": "4일(현지) 미국 필라델피아 반도체지수(SOX)가 9,362.48(-6.40%)로 급락 마감한 가운데, 젠슨 황 엔비디아 CEO가 미국 의회 증언에서 AI 반도체의 중국 밀반출 사실을 인정하면서 엔비디아 상대 투자자 소송이 확대될 조짐이라는 보도가 전해졌습니다. 국내에서는 삼성전자·SK하이닉스의 AI 메모리 집중을 다룬 보도와 함께 주말 방송에서 SK하이닉스 '용인 1기 팹' 수혜주와 특수가스 협력사 주목 종목이 소개됐습니다.",
+      "facts": [
+        "4일(현지) 네이버 금융 경유 해외 지수 마감 시세(12-05 07:15 KST) 기준 미국 필라델피아 반도체지수(SOX)는 9,362.48(-6.40%)로 큰 폭 하락했습니다.",
+        "젠슨 황 엔비디아 CEO가 미국 의회 증언에서 AI 반도체의 중국 밀반출 사실을 인정하면서 엔비디아를 상대로 한 투자자 소송이 확대될 조짐을 보이고 있습니다(이데일리 단일 보도).",
+        "국내에서는 삼성전자·SK하이닉스가 AI 메모리에 집중하는 가운데 중국 구형 D램 시장 공략을 다룬 보도가 나왔습니다(글로벌이코노믹 단일 보도·제목 기준).",
+        "주말 증시 방송(MTN 머니투데이방송 2편)에서는 SK하이닉스 '용인 1기 팹' 수혜주 분석과 'SK하이닉스 특수가스 협력사' 월요일 주목 종목 소개가 방송됐습니다(단일 채널 방송 의견)."
+      ],
+      "bull_vs_bear": {
+        "bull": "삼성전자·SK하이닉스의 AI 메모리 집중 흐름(글로벌이코노믹)과 함께, 방송가(MTN 머니투데이방송)에서는 SK하이닉스 '용인 1기 팹'·특수가스 협력사 등 관련 수혜주에 대한 관심이 이어졌습니다.",
+        "bear": "필라델피아 반도체지수 -6.40% 급락과 젠슨 황 CEO 청문회 증언에 따른 엔비디아 투자자 소송 확대 조짐(이데일리 단일 보도)이 단기 반도체 투자심리를 압박할 수 있습니다."
+      },
+      "beginner_tip": "필라델피아 반도체지수 급락과 엔비디아 소송 리스크 같은 해외 악재가 부각된 만큼, 월요일 장 초반 방송 추천성 테마 협력사 추격 매수보다 실제 수주·실적 가시성과 대형주 시초가 안착 여부를 먼저 확인하세요."
+    },
+    {
+      "topic": "AI 보안·양자컴·비트코인",
+      "heat": 10,
+      "headline": "비트코인 '양자컴 공포'에 6,000만원선 붕괴·5,700만원대…가상자산 과세 재설계·'손실 인증 반값' 확산",
+      "bullets": [
+        "비트코인 '양자컴 공포' 어디까지…6000만원선 깨지며 최고가 대비 66% 폭락 (뉴시스)",
+        "네 번 미룬 가상자산 과세…\"공제·세율 손봐야\" (시대신문)",
+        "'너도 잃었어?' 주식·코인 손실 인증하면 '반값'…이색 마케팅, 정체는 (이코노미스트)"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/003/0014365796",
+        "https://n.news.naver.com/mnews/article/417/0001166864",
+        "https://n.news.naver.com/mnews/article/016/0002733075",
+        "https://n.news.naver.com/mnews/article/243/0000106764"
+      ],
+      "video_ids": [],
+      "news_count": 4,
+      "video_count": 0,
+      "credibility": "주의",
+      "credibility_note": "수록된 4건 모두 복수 매체 교차 확인이나 공식 지수·시세 대조가 없는 각 단일 매체 보도 기준입니다. 비트코인 6,000만 원선 붕괴·5,700만 원대(2년 10개월 만)·최고가 대비 66% 폭락은 뉴시스 단일 보도이며, 가상자산 과세 2년 유예 및 공제·세율 재설계 요구(시대신문), 바이낸스 리처드 텅 공동 대표 발언(헤럴드경제), 주식·코인 손실 인증 반값 '동병상련 마케팅'(이코노미스트) 역시 각 단일 보도 기준으로 참고해야 합니다.",
+      "overview": "AI와 양자컴퓨팅 발전에 따른 보안 위협 공포가 가상자산 시장을 덮치며 비트코인 가격이 6,000만 원선을 밑돌아 2년 10개월 만에 5,700만 원대(최고가 대비 66% 폭락)까지 주저앉았습니다. 한편 네 차례 연기된 가상자산 과세의 공제·세율 재설계 요구와 한국 시장의 기관·법인 저변 확대 제언이 이어지는 가운데, 투자 손실을 인증하면 이용 요금을 깎아주는 소상공인 '동병상련 마케팅'까지 확산했습니다.",
+      "facts": [
+        "AI·양자컴퓨팅 보안 위협 공포가 확산하면서 비트코인 가격이 6,000만 원선을 깨고 2년 10개월 만에 5,700만 원대까지 하락해 최고가 대비 66% 폭락했으며, 기술적 반등 시도에도 연쇄 급락 충격에서 벗어나지 못하고 있습니다(뉴시스 단일 보도).",
+        "가상자산 과세 시행이 2년 늦춰지면서(네 번째 연기) 기본공제 한도, 손실 이월공제 기간, 거래 유형별 과세 기준을 다시 설계해야 한다는 요구가 커지고 있으며, 전문가들은 다른 금융투자자산과의 과세 형평성을 고려해 제도 전반을 정비해야 한다고 지적합니다(시대신문 단일 보도).",
+        "리처드 텅 바이낸스 공동 대표는 개인투자자 중심인 한국 디지털자산 시장에 기관투자자와 기업 참여를 확대하고 투자 상품을 다양화해야 하며, 자산 토큰화가 국가 간 금융시장의 경계를 허물며 산업 성장으로 이어질 수 있다는 취지로 강조했습니다(헤럴드경제 단일 보도).",
+        "국내 증시와 가상자산 시장의 급락세가 이어지며 개인투자자 속앓이가 깊어지자, 투자 손실을 인증하면 이용 요금을 대폭 할인해 주는 소상공인들의 이른바 '동병상련 마케팅'(경기 안양시 사례 등)이 확산하고 있습니다(이코노미스트 단일 보도)."
+      ],
+      "bull_vs_bear": {
+        "bull": "가상자산 과세 시행이 2년 늦춰지면서 기본공제·손실 이월 등 제도 정비 요구가 커지고 있고(시대신문), 글로벌 거래소 공동 대표가 한국 시장의 기관·법인 저변 확대와 자산 토큰화 필요성을 강조했습니다(헤럴드경제).",
+        "bear": "AI·양자컴 보안 위협 공포 속에 비트코인이 5,700만 원대(최고가 대비 66% 폭락)까지 밀리며 개인투자자 투심이 크게 위축돼 단기 변동성 위험이 매우 큽니다(뉴시스)."
+      },
+      "beginner_tip": "비트코인과 관련 테마주는 공포 심리가 극대화될 때 기술적 반등과 추가 급락이 빠르게 교차합니다. '많이 빠졌으니 반등하겠지'라는 막연한 저가 매수보다 변동성 축소와 제도·보안 이슈 진정을 먼저 확인하세요."
+    },
+    {
+      "topic": "환율·금리·거시",
+      "heat": 8,
+      "headline": "증안펀드 가동·기존 출자 약정액 10% 납입 요청…원/달러 1,320.6원 속 FOMC 추가 하락 경계",
+      "bullets": [
+        "금융사 돈으로 증안펀드를?…금융사 재무부담은 얼마나 [주末머니] (아시아경제)",
+        "[유튜브 · 한국경제TV] FOMC 결과 '이렇게' 나오면, 다음주 추가하락 대비하세요 | 박석현 우리은행 WM그룹 부부장"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/277/0005852452"
+      ],
+      "video_ids": [
+        "ymC2dyf1t2Q"
+      ],
+      "news_count": 1,
+      "video_count": 1,
+      "credibility": "주의",
+      "credibility_note": "원/달러 환율 1,320.6원(-0.03%)은 네이버 금융 시장 시세(12-06 10:37 KST 실시간/지연) 기준입니다. 교차 확인된 뉴스는 없으며, 증안펀드 기존 출자 약정액 10% 납입 요청 및 금융사 재무부담 분석은 아시아경제 단일 보도, FOMC 결과에 따른 다음 주 추가 하락 대비 의견은 한국경제TV 단일 방송(제목 기준 전문가 의견)입니다.",
+      "overview": "증시 변동성 확대에 대응해 금융당국이 기존 출자 약정액의 10% 자금 납입을 요청하며 증권시장안정펀드(증안펀드) 가동이 본격화한 가운데, 금융권에 미치는 재무적 부담은 크지 않을 것이라는 분석이 나왔습니다. 원/달러 환율이 1,320.6원(12-06 10:37 KST 실시간/지연) 수준을 보이는 가운데, 주말 증시 방송에서는 FOMC 결과에 따른 다음 주 추가 하락 대비 의견도 제기됐습니다.",
+      "facts": [
+        "증시 변동성 대응을 위한 증안펀드 가동이 본격화되며 금융당국이 금융사에 기존 출자 약정액의 10%에 해당하는 자금 납입을 요청했으나, 금융권에 미치는 재무적 부담은 크지 않을 것이라는 분석이 제시됐습니다(아시아경제 단일 보도).",
+        "원/달러 환율은 12월 6일 10:37 KST 실시간/지연 기준 1,320.6원(-0.03%)을 기록했습니다(네이버 금융 시장 시세 확인).",
+        "주말 방송(한국경제TV 위클리뷰·제목 기준)에서는 FOMC 결과에 따라 다음 주 추가 하락에 대비해야 한다는 전문가(박석현 우리은행 WM그룹 부부장) 의견이 제기됐습니다(단일 방송 의견)."
+      ],
+      "bull_vs_bear": {
+        "bull": "증안펀드 가동 본격화(기존 출자 약정액 10% 납입 요청)가 급락 국면에서 시장 안전판 역할을 기대하게 하며, 금융사 재무부담도 크지 않다는 분석이 나옵니다(아시아경제).",
+        "bear": "한국경제TV 주말 방송(제목 기준)에서 FOMC 결과에 따라 다음 주 증시 추가 하락에 대비해야 한다는 경계 의견이 나오는 등 거시 이벤트 변동성 부담이 남아 있습니다."
+      },
+      "beginner_tip": "증안펀드 가동 소식은 시장 급락 시 심리적 안전판이 되지만 개별 종목의 반등을 보장하지 않습니다. FOMC 결과 등 거시 이벤트를 앞두고 현금 비중과 분할 매수 원칙을 점검하세요."
+    }
+  ],
+  "news": [
+    {
+      "title": "거래소, IR 의무화 공청회 추진…미이행시 관리종목 검토 [마켓시그널]",
+      "summary": "한국거래소가 코스닥 상장사의 기업설명회(IR) 의무화를 위해 공청회를 연다. 이를 거쳐 연 1회 이상 IR 개최를 의무화하는 상장규정 개정을 예고할 계획이다. 이재명 대통령이 IR에 소극적인 코스닥 상장사를 질타한",
+      "source": "서울경제",
+      "published": "2026-12-06 11:21",
+      "url": "https://n.news.naver.com/mnews/article/011/0004689807",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "코스피 5000선 회복에도…공매도 잔고 1.6조 불어 '22조' 돌파",
+      "summary": "국내 증시가 최근 반등세를 타며 코스피 5000선을 회복했지만, 주가 하락에 베팅하는 공매도 순보유잔고는 오히려 1조6000억원 넘게 불어나며 22조원을 돌파한 것으로 나타났다. 지수의 단기 급반등에도 불구하고 거시",
+      "source": "뉴시스",
+      "published": "2026-12-06 11:20",
+      "url": "https://n.news.naver.com/mnews/article/003/0014365921",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "배터리株 부진 속 ESS 수주株 ‘들썩’…커지는 전력저장 시장",
+      "summary": "전기차 캐즘(일시적 수요 정체) 장기화로 이차전지 업종의 투자심리가 위축된 가운데 에너지저장장치(ESS) 관련주들이 잇단 대형 수주를 동력으로 차별화된 주가 흐름을 보이고 있다. 인공지능(AI) 데이터센터의 전력 수",
+      "source": "이데일리",
+      "published": "2026-12-06 11:10",
+      "url": "https://n.news.naver.com/mnews/article/018/0006420806",
+      "topic": "조선·방산·전력",
+      "origin": "naver_main"
+    },
+    {
+      "title": "100만원 꿈꾸던 현대차, 26만원대 '털썩'…로봇랠리 다시 올까[급등주 지금은]",
+      "summary": "올해 초 세계 최대 가전·정보기술(IT) 전시회 'CES 2026'을 계기로 피지컬 인공지능(AI) 대표주로 떠올랐던 현대차 주가가 고점 대비 65% 넘게 급락했다. 로봇과 자율주행 등 신사업 기대감에 가려졌던 자동",
+      "source": "뉴시스",
+      "published": "2026-12-06 11:00",
+      "url": "https://n.news.naver.com/mnews/article/003/0014365867",
+      "topic": "2차전지·자동차",
+      "origin": "naver_main"
+    },
+    {
+      "title": "국장 흔들리자 '서학개미' 역대급 베팅…하반기 美자산 32조 순매수",
+      "summary": "올해 하반기 국내 증시가 가파른 하락세를 보이면서 개인투자자들이 미국 주식과 채권을 반기 기준 역대 최대 규모로 사들인 것으로 나타났다. 국내 증시 부진에 따른 대안 투자 수요와 원·달러 환율 하락에 따른 환전 부담",
+      "source": "뉴시스",
+      "published": "2026-12-06 10:38",
+      "url": "https://n.news.naver.com/mnews/article/003/0014365842",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "‘5천피’ 탈환에도 경계감…코스피, 공매도 잔고 15조원 육박",
+      "summary": "국내 증시가 최근 가파른 반등세를 보이며 코스피 5000선을 회복했지만, 주가 하락에 베팅하는 공매도 잔고 역시 큰 폭으로 증가한 것으로 나타났다. 단기 급등에 따른 시장의 경계감이 반영된 결과로 풀이된다. 6일 한",
+      "source": "디지털타임스",
+      "published": "2026-12-06 10:34",
+      "url": "https://n.news.naver.com/mnews/article/029/0003062927",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "“주식으로 돈 좀 벌었어요”…금융자산 10억 넘는 부자, 작년 7만명 늘어",
+      "summary": "지난해 증시 상승에 힘입어 국내에서 금융자산을 10억원 이상 보유한 부자가 1년 새 약 7만명 늘어 처음으로 50만명을 넘어선 것으로 추정됐다. 이들이 보유한 금융자산은 전체 가계 금융자산의 60%에 달했다. 부자들",
+      "source": "매일경제",
+      "published": "2026-12-06 10:34",
+      "url": "https://n.news.naver.com/mnews/article/009/0005773831",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "코스피 반등에도 공매도 잔고 1조 늘어…'급락장 재현' 우려에 긴장",
+      "summary": "지난달 말 급락했던 국내 증시가 반등했음에도 공매도 잔고는 1조 7000억 원 가까이 불어난 것으로 나타났다. 인공지능(AI) 투자 수익성을 둘러싼 우려에 증시가 재차 급락한 지난 4일에는 공매도 거래대금도 크게 늘",
+      "source": "뉴스1",
+      "published": "2026-12-06 10:25",
+      "url": "https://n.news.naver.com/mnews/article/421/0009328912",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "코스피 상승하자 하락 베팅 늘어…공매도 잔액 15조 넘겨 [마켓시그널]",
+      "summary": "코스피가 단기간에 큰 폭으로 반등하며 ‘5000피’를 회복했지만 하락에 베팅하는 공매도 잔액은 1조 원 넘게 증가해 15조 원을 넘어섰다. 지수가 빠르게 오른 만큼 시장의 경계심도 커졌다는 관측이 제기된다. 6일 한",
+      "source": "서울경제",
+      "published": "2026-12-06 10:19",
+      "url": "https://n.news.naver.com/mnews/article/011/0004689796",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "네 번 미룬 가상자산 과세…\"공제·세율 손봐야\"",
+      "summary": "가상자산 과세 시행이 2년 늦춰지면서 기본공제 한도와 손실 이월공제 기간, 거래 유형별 과세 기준을 다시 설계해야 한다는 요구가 커지고 있다. 전문가들은 다른 금융투자자산과 과세 형평성을 고려해 제도 전반을 정비해야",
+      "source": "시대신문",
+      "published": "2026-12-06 10:05",
+      "url": "https://n.news.naver.com/mnews/article/417/0001166864",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "naver_main"
+    },
+    {
+      "title": "리처드 텅 바이낸스 공동 대표 “한국 디지털자산 시장, 기관·법인으로 저변 넓혀야” [크립토360]",
+      "summary": "리처드 텅 바이낸스 공동 대표가 개인투자자 중심인 한국 디지털자산 시장에 기관투자자와 기업의 참여를 확대하고, 투자 상품을 다양화해야 한다고 강조했다. 자산 토큰화가 국가 간 금융시장의 경계를 허물며 산업 성장의 동",
+      "source": "헤럴드경제",
+      "published": "2026-12-06 10:01",
+      "url": "https://n.news.naver.com/mnews/article/016/0002733075",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "naver_main"
+    },
+    {
+      "title": "하반기 美 자산에 33조원 베팅한 개미…나스닥 23시간 거래 시대 개막",
+      "summary": "개인투자자들이 올해 하반기 미국 주식과 채권을 역대 최대 규모로 순매수한 가운데 미국 자산에 대한 투자 접근성도 한층 높아질 전망이다. 이번 주부터 미국 나스닥 거래시간이 하루 23시간으로 확대돼서다. 하나은행 딜링",
+      "source": "이데일리",
+      "published": "2026-12-06 10:01",
+      "url": "https://n.news.naver.com/mnews/article/018/0006420781",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "비트코인 '양자컴 공포' 어디까지…6000만원선 깨지며 최고가 대비 66% 폭락",
+      "summary": "인공지능(AI)과 양자컴퓨팅 기술 발전에 따른 보안 위협 공포가 가상자산 시장을 덮치면서 비트코인 가격이 2년 10개월 만에 5700만원대까지 주저앉았다. 기술적 반등 시도에도 연쇄 급락의 충격에서 벗어나지 못하는",
+      "source": "뉴시스",
+      "published": "2026-12-06 10:01",
+      "url": "https://n.news.naver.com/mnews/article/003/0014365796",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "naver_main"
+    },
+    {
+      "title": "외국인 투자 빗장 풀린다…글로벌 뭉칫돈 들어올까[갈림길 선 코스피③]",
+      "summary": "국내 증시의 외국인 투자 문턱이 대폭 낮아지면서 '글로벌 개미(해외 개인투자자)'의 한국 증시 직구 시대가 본격적으로 열리고 있다. 그동안 글로벌 기관투자자 중심으로 짜여 있던 외국인 수급 구조가 개인 투자자층으로",
+      "source": "뉴시스",
+      "published": "2026-12-06 10:00",
+      "url": "https://n.news.naver.com/mnews/article/003/0014365788",
+      "topic": "코스피·코스닥 지수",
+      "origin": "naver_main"
+    },
+    {
+      "title": "소비시장 넘어 월가 입성까지...주목받는 K-○○[주末머니]",
+      "summary": "미국 뉴욕증시에 K뷰티 전용 상장지수펀드(ETF)가 상장하면서 국내 화장품 업종이 글로벌 자본시장에서 재평가받을 수 있다는 전망이 나왔다. 박현진 신한투자증권 연구위원은 최근 'K뷰티, 월가의 새로운 투자 테마로 부",
+      "source": "아시아경제",
+      "published": "2026-12-06 09:55",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852454",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "'너도 잃었어?' 주식·코인 손실 인증하면 '반값'…이색 마케팅, 정체는",
+      "summary": "국내 증시와 가상자산 시장의 급락세가 이어지며 개인투자자들의 속앓이가 깊어지는 가운데, 투자 손실을 인증하면 이용 요금을 대폭 깎아주는 소상공인들의 이른바 '동병상련 마케팅'이 확산하고 있다. 최근 경기 안양시에 개",
+      "source": "이코노미스트",
+      "published": "2026-12-06 09:50",
+      "url": "https://n.news.naver.com/mnews/article/243/0000106764",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "naver_main"
+    },
+    {
+      "title": "금융사 돈으로 증안펀드를?…금융사 재무부담은 얼마나 [주末머니]",
+      "summary": "증시 변동성에 대응하기 위한 증권시장안정펀드(증안펀드) 가동이 본격화하는 가운데 금융권에 미치는 재무적 부담은 크지 않을 것이라는 분석이 나왔다. 금융당국이 기존 출자 약정액의 10%에 해당하는 자금 납입을 요청한",
+      "source": "아시아경제",
+      "published": "2026-12-06 09:48",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852452",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "“불리한 증언 쏟아졌다”…젠슨 황 청문회에 엔비디아 소송 요동",
+      "summary": "젠슨 황 엔비디아 최고경영자(CEO)가 미국 의회 증언에서 인공지능(AI) 반도체의 중국 밀반출 사실을 인정하면서 엔비디아를 상대로 한 투자자 소송이 확대될 조짐을 보이고 있다. 황 CEO의 증언이 투자자 대상 허위",
+      "source": "이데일리",
+      "published": "2026-12-06 09:46",
+      "url": "https://n.news.naver.com/mnews/article/018/0006420779",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "내일부터 美 증시 23시간 거래…서학개미 ‘얇은 호가창’ 주의",
+      "summary": "국내 증권사, 美 주식 24시간 거래 서비스 도입 “가격 변동성이 국내 증시 미칠 영향 주의해야” 내일부터 미국 증시가 23시간 거래 체제에 돌입한다. 국내에서도 낮 시간대에 미국 정규 거래소를 통해 주식을 매매할",
+      "source": "조선비즈",
+      "published": "2026-12-06 09:41",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209661",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "나스닥 하루 23시간 거래 시대 개막…국내 증시 수급 부담 커지나",
+      "summary": "나스닥 하루 23시간 거래 시대 개막…국내 증시 수급 부담 커지나 산경투데이",
+      "source": "산경투데이",
+      "published": "2026-12-06 11:24",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5LTV9QeFoxWVNBMExxaDBYVE9nSmU2OFZDTVNFRmVYU0pWU0VNRDFGaHBBbktBRWpycEtpMF9OZWp1Ym4xNVFaNlJwRWpINXVNM0JzeFNudHpzYVVPRzJvWW93MlQ2Z2t2NDV1S0xDT0PSAXRBVV95cUxNekJ6eThZQ2FrVUNHaVNBdzJObFJIc0xpNUhHcmN5M2kwRk1zWmllZmtVZlpTWUFCREZObU93anRvQlJ2dUZDR1VFd2xXRkJoUHRpaUM4dnBjLUNUMGVQc2J6b0h2eU5ib0lKWDgxU2p4Q0lvNA?oc=5",
+      "topic": "미국증시·글로벌",
+      "origin": "구글뉴스 반도체·환율"
+    },
+    {
+      "title": "코스닥 70% IR 미실시…내년부터 연 1회 IR 의무화 추진한다",
+      "summary": "코스닥 70% IR 미실시…내년부터 연 1회 IR 의무화 추진한다 에너지경제신문",
+      "source": "에너지경제신문",
+      "published": "2026-12-06 11:17",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBUSU1jQURaVFJfMlF2bVdlektwTHBYbzdGQTdlZ005SENLQkM4cF9qY0lzM0tneDlPZjFGajFPeV81bUZhMjd0c0h2UWthcEJRQlo4U0pmbHhVeGtiLTNTV3BwZw?oc=5",
+      "topic": "코스피·코스닥 지수",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "서울시, 60세 이상 근무환경 '시니어 동행기업' 30곳 인증",
+      "summary": "(서울=연합뉴스) 김준태 기자 = 서울시는 60세 이상 시니어가 경력과 전문성을 살려 오래 일할 수 있는 근무환경을 갖춘 기업 30곳을 '시니어...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-06 11:15",
+      "url": "https://www.yna.co.kr/view/AKR20261205024400004",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "위례선 트램 건설 현장소장 등 13명에 '서울시 건설상'",
+      "summary": "(서울=연합뉴스) 김준태 기자 = 서울시는 이달 4일 '제11회 서울특별시 건설상' 시상식을 개최하고 13명에게 상을 수여했다고 6일 밝혔다.",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-06 11:15",
+      "url": "https://www.yna.co.kr/view/AKR20261205024900004",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "서울시, 2026 중장년 가치동행일자리 성과공유회",
+      "summary": "(서울=연합뉴스) 김준태 기자 = 서울시는 오는 9일 시청 다목적홀에서 '2026 중장년 가치동행일자리 성과공유회'를 연다고 6일 밝혔다.",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-06 11:15",
+      "url": "https://www.yna.co.kr/view/AKR20261205025000004",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "서울시 '서울그린바이오허브' 입주기업 12곳 모집",
+      "summary": "(서울=연합뉴스) 김준태 기자 = 서울시는 강동구에 위치한 서울그린바이오허브에 입주할 유망 창업기업 12곳을 이달 7일부터 21일까지 모집한다고...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-06 11:15",
+      "url": "https://www.yna.co.kr/view/AKR20261205025200004",
+      "topic": "바이오·헬스케어",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "코스피·코스닥 반등에도 공매도 잔고 1.7조원 증가…경계감 여전",
+      "summary": "코스피·코스닥 반등에도 공매도 잔고 1.7조원 증가…경계감 여전 이데일리",
+      "source": "이데일리",
+      "published": "2026-12-06 11:09",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWFl0d3Zzdl85anVNVkhmNkNiUFFhSERMNkN0ZGhPRm5FVkdKZTBpa0loRUx3RU1PYU1TNWtjdXlFUFMxR1YtX1R5bTlmdXhxcnZqb01KUE85VUV5X0NZN2gzWENTZ0NYaGh3TmNSdkpaQkNMRU5OdnBuZndxS3BMZw?oc=5",
+      "topic": "코스피·코스닥 지수",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "삼성전자·SK하이닉스, AI 메모리 집중…中 구형 D램 시장 공략",
+      "summary": "삼성전자·SK하이닉스, AI 메모리 집중…中 구형 D램 시장 공략 글로벌이코노믹",
+      "source": "글로벌이코노믹",
+      "published": "2026-12-06 11:08",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNMzU3NWItaEpucTQ4UWNuVzlTWHBWVUYwYlVpNkU5TjM0dzRGT0ZDWFVqczZXa3Y1YkVRVk5NRU83a2F4X3FvNklRdmJFeGs0REg2bmhEcVFmZFNrMnphTlQxaXJzRWl1ZXdKVUpqUkRjTEhrTTJxRTZQTFVqN3A0MTl0Y2g?oc=5",
+      "topic": "반도체·AI",
+      "origin": "구글뉴스 반도체·환율"
+    },
+    {
+      "title": "반등장 속 ‘하락 베팅’ 15조 원…“여전한 경계감”",
+      "summary": "반등장 속 ‘하락 베팅’ 15조 원…“여전한 경계감” KBS 뉴스",
+      "source": "KBS 뉴스",
+      "published": "2026-12-06 11:04",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jMmhUSFhRNVppdENENEdTM1NJRUZ1OURyeWllelNnbl9qNUJWN3hOUjliWGdxbDV1Zy1VS1d4bkVpZk1OVzZvS1BFdU9iVUN0dm9heHVPZndWZjBFUV8tbE9yOTlnZw?oc=5",
+      "topic": "기타 증시",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "“다른 데 말고 미장으로 오세요”...나스닥, 이제 하루 23시간 거래된다",
+      "summary": "주요 거래소 5곳 야간 거래 도입 해외투자 유치 놓고 거래소 경쟁 기관은 유동성 부족에 참여 신중 한국선 오전 11시부터 매매 가능미국 나스닥 등 주요 증권거래소들이 하루 거래시간..",
+      "source": "매일경제 증권",
+      "published": "2026-12-06 11:00",
+      "url": "https://www.mk.co.kr/news/world/12227030",
+      "topic": "미국증시·글로벌",
+      "origin": "매일경제 증권"
+    },
+    {
+      "title": "건설 추락사고 막을 국민 아이디어 16건 선정…현장 적용 검토",
+      "summary": "(서울=연합뉴스) 옥성구 기자 = 고용노동부와 국토교통부는 건설 추락사고를 막을 참신한 아이디어를 모으기 위해 개최한 '2026년 건설 추락사고...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-06 11:00",
+      "url": "https://www.yna.co.kr/view/AKR20261204153500530",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    }
+  ],
+  "youtube": [
+    {
+      "title": "실패할 줄 알면서도 싸웠던 제갈량, 그가 끝까지 포기하지 못한 이유 [이성원의 삼국지-(6)천하삼분과 사라지는 영웅들]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "UQJwTuTaLWk",
+      "published": "2026-12-06 11:00",
+      "url": "https://www.youtube.com/watch?v=UQJwTuTaLWk",
+      "thumbnail": "https://i.ytimg.com/vi/UQJwTuTaLWk/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "놓쳤다고 따라 사면 큰일? 1월 변곡점 대비하는 매매 전략ㅣ장우진 금시공 대표 [주말인터뷰]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "aKGe3CD-X8Y",
+      "published": "2026-12-06 08:00",
+      "url": "https://www.youtube.com/watch?v=aKGe3CD-X8Y",
+      "thumbnail": "https://i.ytimg.com/vi/aKGe3CD-X8Y/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "[W디펜스] \"F-35 너무 갖고 싶어서..\" 튀르, 러 방공망 뜯어내 / 머니투데이방송",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "NlhLT-XKbp0",
+      "published": "2026-12-06 08:00",
+      "url": "https://www.youtube.com/watch?v=NlhLT-XKbp0",
+      "thumbnail": "https://i.ytimg.com/vi/NlhLT-XKbp0/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "'외국인 막판 매도 전환' 다음주 향방은",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "nw1FM7hdZv0",
+      "published": "2026-12-06 07:00",
+      "url": "https://www.youtube.com/shorts/nw1FM7hdZv0",
+      "thumbnail": "https://i.ytimg.com/vi/nw1FM7hdZv0/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "FOMC 결과 '이렇게' 나오면, 다음주 추가하락 대비하세요 | 박석현 우리은행 WM그룹 부부장｜위클리뷰",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "ymC2dyf1t2Q",
+      "published": "2026-12-06 07:00",
+      "url": "https://www.youtube.com/watch?v=ymC2dyf1t2Q",
+      "thumbnail": "https://i.ytimg.com/vi/ymC2dyf1t2Q/hqdefault.jpg",
+      "topic": "환율·금리·거시"
+    },
+    {
+      "title": "[여의도튜브] 英매체 영향력 100인 선정..'얼굴없는' 韓 파워맨 / 머니투데이방송",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "-RYHKK633yE",
+      "published": "2026-12-06 06:00",
+      "url": "https://www.youtube.com/watch?v=-RYHKK633yE",
+      "thumbnail": "https://i.ytimg.com/vi/-RYHKK633yE/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "워렌 버핏 최고의 딜",
+      "channel": "슈카월드",
+      "tag": "경제해설",
+      "video_id": "5Jpsg45Yquw",
+      "published": "2026-12-05 21:18",
+      "url": "https://www.youtube.com/shorts/5Jpsg45Yquw",
+      "thumbnail": "https://i.ytimg.com/vi/5Jpsg45Yquw/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "청약통장 해지 안하는 법",
+      "channel": "슈카월드",
+      "tag": "경제해설",
+      "video_id": "zFt1RrtuShI",
+      "published": "2026-12-05 21:17",
+      "url": "https://www.youtube.com/shorts/zFt1RrtuShI",
+      "thumbnail": "https://i.ytimg.com/vi/zFt1RrtuShI/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "모히또 한잔, 젓지 말고 흔들어서.",
+      "channel": "슈카월드",
+      "tag": "경제해설",
+      "video_id": "CVTaooXMMjo",
+      "published": "2026-12-05 19:33",
+      "url": "https://www.youtube.com/watch?v=CVTaooXMMjo",
+      "thumbnail": "https://i.ytimg.com/vi/CVTaooXMMjo/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "약을 먹어도 낫지 않는 강아지? 반복되는 증상과 정밀검사의 중요성｜24시사람앤동물메디컬센터 곽정민 원장 [몸쓸이야기]",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "EWPF8g_sNPo",
+      "published": "2026-12-05 19:00",
+      "url": "https://www.youtube.com/watch?v=EWPF8g_sNPo",
+      "thumbnail": "https://i.ytimg.com/vi/EWPF8g_sNPo/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "강아지가 뒷다리를 끌고 걷는다면? 디스크 증상과 수술이 필요한 경우｜우리들외과동물의료센터 김현조 원장 [몸쓸이야기]",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "Jxmj89iohrE",
+      "published": "2026-12-05 18:30",
+      "url": "https://www.youtube.com/watch?v=Jxmj89iohrE",
+      "thumbnail": "https://i.ytimg.com/vi/Jxmj89iohrE/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "\"서울은 안 떨어진다더니...\" 95주 만의 집값 하락, 이제 시작?｜한정훈의 부동산 카페",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "9g8ulAQ9v4I",
+      "published": "2026-12-05 18:00",
+      "url": "https://www.youtube.com/watch?v=9g8ulAQ9v4I",
+      "thumbnail": "https://i.ytimg.com/vi/9g8ulAQ9v4I/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "나이 들수록 얼굴이 커 보이는 이유 3가지! 피부 처짐과 꺼짐, 관리법이 다르다?｜동안나라의원 이종상 원장 [몸쓸이야기]",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "Tl5GPs-_bWY",
+      "published": "2026-12-05 18:00",
+      "url": "https://www.youtube.com/watch?v=Tl5GPs-_bWY",
+      "thumbnail": "https://i.ytimg.com/vi/Tl5GPs-_bWY/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "'오마하의 현인' 그의 발자취로 본 오늘의 시장 | 이건규 르네상스자산운용 대표 [주말인터뷰]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "FK02hpdt3FU",
+      "published": "2026-12-05 15:00",
+      "url": "https://www.youtube.com/watch?v=FK02hpdt3FU",
+      "thumbnail": "https://i.ytimg.com/vi/FK02hpdt3FU/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "지금 K9 수출로 기뻐할 때가 아닙니다... | 샤를세환 & 박주근 대표 [신과대화]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "MX4nuG4BRbQ",
+      "published": "2026-12-05 13:00",
+      "url": "https://www.youtube.com/watch?v=MX4nuG4BRbQ",
+      "thumbnail": "https://i.ytimg.com/vi/MX4nuG4BRbQ/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "[주식특공대 3부 - 박진섭+김도형] 공포의 완화...\"새로운 랠리를 준비하자\" / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "_e1yySBAbgk",
+      "published": "2026-12-05 11:40",
+      "url": "https://www.youtube.com/watch?v=_e1yySBAbgk",
+      "thumbnail": "https://i.ytimg.com/vi/_e1yySBAbgk/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "엇박자 타면 큰일 난다? 지금 증시에서 가장 중요한 투자 판단 | 윤지호 경제평론가 [주말인터뷰]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "HxWxJTdomPo",
+      "published": "2026-12-05 11:00",
+      "url": "https://www.youtube.com/watch?v=HxWxJTdomPo",
+      "thumbnail": "https://i.ytimg.com/vi/HxWxJTdomPo/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[공명 정지우의 주식싹쓰리] SK하이닉스 '용인 1기 팹' 수혜주 분석 / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "IBGSI2L4xkc",
+      "published": "2026-12-05 09:40",
+      "url": "https://www.youtube.com/watch?v=IBGSI2L4xkc",
+      "thumbnail": "https://i.ytimg.com/vi/IBGSI2L4xkc/hqdefault.jpg",
+      "topic": "반도체·AI"
+    },
+    {
+      "title": "[강남큰손의 명품투자] CES 2027 앞두고 휴머노이드 공개 기대감 / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "z4gYz3RIanM",
+      "published": "2026-12-05 09:38",
+      "url": "https://www.youtube.com/watch?v=z4gYz3RIanM",
+      "thumbnail": "https://i.ytimg.com/vi/z4gYz3RIanM/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[적중! 대박예감] 'SK하이닉스 특수가스 협력사' 월요일에 선택할 이 종목은? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "uvkN7RReTZo",
+      "published": "2026-12-05 09:10",
+      "url": "https://www.youtube.com/watch?v=uvkN7RReTZo",
+      "thumbnail": "https://i.ytimg.com/vi/uvkN7RReTZo/hqdefault.jpg",
+      "topic": "반도체·AI"
+    }
+  ],
+  "comic": {
+    "date": "2026-12-06",
+    "generated_at": "2026-12-06 11:55",
+    "title": "낮에 미장 보고 꿀잠 자는 법",
+    "subtitle": "2026.12.06 일요일 · 6컷 시황 웹툰",
+    "topic": "미국증시·글로벌",
+    "panel_count": 6,
+    "sheet_image": "/comics/2026-12-06/sheet.jpg",
+    "panels": [],
+    "updated_at": "2026-12-06 12:26"
+  }
+}

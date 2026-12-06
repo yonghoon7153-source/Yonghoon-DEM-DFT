@@ -1,0 +1,180 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [139, 171],
+      "text": "선배! 내일부터\n나스닥이 23시간\n열린대요!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.88,
+      "height_ratio": 0.86,
+      "dy": 1
+    },
+    {
+      "seed": [322, 175],
+      "text": "오전 11시부터라더라.\n진짜 꿀잠 잘 수 있을까?",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.87,
+      "height_ratio": 0.84,
+      "dy": 1
+    },
+    {
+      "seed": [523, 170],
+      "text": "그럼요! 낮에 미장 보고\n밤엔 푹 자는\n갓생 살래요!",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "dy": 3
+    },
+    {
+      "seed": [231, 540],
+      "text": "잠깐, 9시엔 국장이고\n11시엔 나스닥이잖아?",
+      "font_size": 20,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "dy": -2
+    },
+    {
+      "seed": [550, 545],
+      "text": "……그럼 하루 종일\n장이 안 닫혀요?!",
+      "font_size": 19,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": -1
+    },
+    {
+      "seed": [139, 916],
+      "text": "내일 월요일인데…\n회사 일은 언제 해요?",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.89,
+      "height_ratio": 0.84,
+      "dy": 1
+    },
+    {
+      "seed": [319, 922],
+      "text": "낮엔 호가도 얇대.\n몰래 보다 심장만 뛴다.",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.87,
+      "height_ratio": 0.84,
+      "dy": 1
+    },
+    {
+      "seed": [545, 914],
+      "text": "맞아요, 무리 안 해요.\n알람 딱 세 개만 쓸래요.",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "dy": 2
+    },
+    {
+      "seed": [723, 916],
+      "text": "그게 24시간\n풀근무야…",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.84,
+      "dy": 2
+    }
+  ],
+  "screens": [
+    {
+      "rect": [674, 518, 780, 738],
+      "corner_radius": 8,
+      "bg_rgba": [255, 255, 255, 255],
+      "pad_x": 6,
+      "pad_y": 14,
+      "gap": 15,
+      "badge": {
+        "text": "12월 7일부터",
+        "bg": [230, 239, 248, 255],
+        "fill": [38, 76, 122, 255],
+        "size": 12,
+        "px": 10,
+        "py": 4,
+        "radius": 99
+      },
+      "title": {
+        "text": "개미 하루 시간표",
+        "size": 14,
+        "weight": "bold",
+        "fill": [26, 28, 34, 255]
+      },
+      "value": {
+        "text": "09:00 국장\n11:00 나스닥",
+        "size": 16,
+        "weight": "bold",
+        "fill": [40, 86, 140, 255]
+      },
+      "subtitle": {
+        "text": "밤엔 미장 본장까지\n하루 종일 풀가동",
+        "size": 12,
+        "weight": "regular",
+        "fill": [82, 90, 102, 255]
+      }
+    },
+    {
+      "rect": [544, 1131, 708, 1197],
+      "corner_radius": 6,
+      "bg_rgba": [255, 255, 255, 255],
+      "pad_x": 5,
+      "pad_y": 3,
+      "gap": 3,
+      "badge": {
+        "text": "개장 5분 전 알람",
+        "bg": [36, 56, 84, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 11,
+        "px": 10,
+        "py": 2,
+        "radius": 99
+      },
+      "value": {
+        "text": "08:55 국장 [ON]\n10:55 나스닥 [ON]\n23:25 본장 [ON]",
+        "size": 12,
+        "weight": "bold",
+        "fill": [32, 42, 56, 255]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "rect": [44, 72, 370, 90],
+      "bg_rgba": [250, 224, 132, 255],
+      "feather_px": 1.0,
+      "texts": [
+        {
+          "text": "낮에 미장 보고 꿀잠 자는 법",
+          "center": [206, 70],
+          "size": 29,
+          "weight": "comic",
+          "fill": [26, 28, 34, 255]
+        },
+        {
+          "text": "2026.12.06 일요일 · 6컷 시황 웹툰",
+          "center": [691, 78],
+          "size": 14,
+          "weight": "bold",
+          "fill": [108, 114, 124, 255]
+        }
+      ]
+    }
+  ],
+  "footer": "2026-12-06 11:55 브리핑 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 14
+}
