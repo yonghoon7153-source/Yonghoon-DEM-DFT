@@ -1,0 +1,31 @@
+=== (b) G-C quantization-aware rule (0 MPM steps) ===
+R_grid(p=0.5)=0.843039  R_grid(p=3)=1.947368  h18=0.003333 h24=0.002500 h36=0.001667
+
+[b1] agy quantized L_c model, 1000 exact constants L* in [0.035, 0.065]
+  node h       : false FAIL r0 rule 556/1000 | r1 rule (if kept in gate) 556/1000 | closeness+2q 0/1000 | power vs 10% drift (closeness+2q) 40/1000
+  particle h/2 : false FAIL r0 rule 666/1000 | r1 rule (if kept in gate) 666/1000 | closeness+2q 0/1000 | power vs 10% drift (closeness+2q) 341/1000
+
+[b2] continuous L_c^jn = sqrt(12)*sigma_s (line load spread by the pinned stencil)
+  18c: L_jn/L* in [1.00394, 1.01352]  max|L_jn/L* - sqrt(1+3h^2/L*^2)| = 1.62e-06
+  24c: L_jn/L* in [1.00222, 1.00762]  max|L_jn/L* - sqrt(1+3h^2/L*^2)| = 6.51e-07
+  36c: L_jn/L* in [1.00099, 1.00340]  max|L_jn/L* - sqrt(1+3h^2/L*^2)| = 8.56e-08
+  grid ladder, exact constant L*: false FAIL (r1 rule) 0/1000
+  grid ladder, true first-order drift x24/x36 = 1.04: r1 FAIL 0/1000
+  grid ladder, true first-order drift x24/x36 = 1.06: r1 FAIL 1000/1000
+  grid ladder, true first-order drift x24/x36 = 1.10: r1 FAIL 1000/1000
+  dt ladder (24c), true first-order drift x(dt/2)/x(dt/4) = 1.00: r1 FAIL 0/1000
+  dt ladder (24c), true first-order drift x(dt/2)/x(dt/4) = 1.01: r1 FAIL 0/1000
+  dt ladder (24c), true first-order drift x(dt/2)/x(dt/4) = 1.04: r1 FAIL 0/1000
+  dt ladder (24c), true first-order drift x(dt/2)/x(dt/4) = 1.10: r1 FAIL 1000/1000
+
+[b3] integral metrics (I_pinch, P_W, P_dwell) - pure arithmetic sequences
+  C3-13 s202 mu0.5 F window (Stage 2C JSON)    : r0 FAIL | r1 FAIL
+  C3-13 s101 mu0.5 F peak   (Stage 2C JSON)    : r0 FAIL | r1 FAIL
+  exact constant                               : r0 PASS | r1 PASS
+  first order, x36 2% above limit              : r0 PASS | r1 PASS
+  second order, x36 1% above limit             : r0 PASS | r1 PASS
+  true 10% drift (x24 = 1.10 x36)              : r0 FAIL | r1 FAIL
+  random jitter +-0.10% around a converged value (20000 trials): false FAIL r0 93.3% | r1 0.0%
+  random jitter +-0.25% around a converged value (20000 trials): false FAIL r0 93.5% | r1 0.0%
+  random jitter +-0.50% around a converged value (20000 trials): false FAIL r0 93.1% | r1 41.5%
+  random jitter +-1.00% around a converged value (20000 trials): false FAIL r0 93.3% | r1 76.4%

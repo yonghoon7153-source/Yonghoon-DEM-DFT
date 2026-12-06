@@ -1,0 +1,41 @@
+=== (a) seeding r1 vs r0 (0 MPM steps) ===
+R_SE=0.03 R_AM=0.18 g0=0.003 | r0: AM=[0.5, 0.22] SE=[0.5, 0.43300000000000005] | r1: AM=[0.500, 0.217] SE=[0.5, 0.43]
+
+[a1] old pinned seeder (impact_pilot.seed_single_se_disk) at r0 geometry
+  cells  g    n   cardinal_kept  extent+s/2 - R (in s)  (min_dp-g0)/h
+   12c  200   441  True           +0.500                 -0.250
+   18c  300  1005  False          -0.500                 +0.250
+   24c  400  1793  True           +0.500                 -0.250
+   36c  600  4049  False          -0.500                 +0.250
+   48c  800  7213  True           +0.500                 -0.250
+
+[a2] r1 seeder (half-cell, integer inclusion) at r1 geometry
+  cells  g    n  int==float  min|q|  margin=1/(2c^2)  extent+s/2-R (abs)  (min_dp-g0)/h  f-set(x,y)        PCA d_minor/D-1  d_major/D-1
+   12c  200   448  True         2    3.472e-03        5.6e-17            +0.0008      [0.75, 1.25],[0.75, 1.25]  -0.00497       -0.00497
+   18c  300  1020  True        10    1.543e-03        6.9e-18            +0.0006      [0.75, 1.25],[0.75, 1.25]  +0.00094       +0.00094
+   24c  400  1804  True         2    8.681e-04        4.2e-17            +0.0004      [0.75, 1.25],[0.75, 1.25]  -0.00155       -0.00155
+   36c  600  4060  True         2    3.858e-04        1.7e-17            +0.0003      [0.75, 1.25],[0.75, 1.25]  -0.00142       -0.00142
+   48c  800  7232  True        22    2.170e-04        2.1e-17            +0.0002      [0.75, 1.25],[0.75, 1.25]  -0.00044       -0.00044
+  -> all checks (int==float, |q|>=2 and |q| = 2 mod 4 (never 0), extent exact, quarter points, area exact): True
+
+[a2b] PCA diameters of the old seeder at the r0 geometry (diagnostic comparison)
+   12c: d_minor/D-1=-0.01268  d_major/D-1=-0.01268
+   18c: d_minor/D-1=-0.00633  d_major/D-1=-0.00633
+   24c: d_minor/D-1=-0.00459  d_major/D-1=-0.00459
+   36c: d_minor/D-1=-0.00277  d_major/D-1=-0.00277
+   48c: d_minor/D-1=-0.00174  d_major/D-1=-0.00174
+
+[a3] same r1 seeder but disc centre at the r0 height y=0.433 (not on the node lattice)
+   12c: stencil f-set in y = [0.85, 1.35]  (r1 lattice centre gives [0.75, 1.25])
+   18c: stencil f-set in y = [0.65, 1.15]  (r1 lattice centre gives [0.75, 1.25])
+   24c: stencil f-set in y = [0.95, 1.45]  (r1 lattice centre gives [0.75, 1.25])
+   36c: stencil f-set in y = [0.55, 1.05]  (r1 lattice centre gives [0.75, 1.25])
+   48c: stencil f-set in y = [0.65, 1.15]  (r1 lattice centre gives [0.75, 1.25])
+
+[a4] B geometry (analytic circles overlap 0.1h; disc centre on the lattice)
+   12c: AM y=0.220500  min delta_p/h = -0.0991  (target -0.1)
+   24c: AM y=0.220250  min delta_p/h = -0.0996  (target -0.1)
+
+[a5] D2 geometry (disc 10 deg off the crown, same g0; dev arm)
+   12c: (i) re-seeded axis-aligned at (0.53699, 0.42676): (min_dp-g0)/h=-0.1290 | (ii) arm-A set rotated: centre=(0.53699, 0.42676) (min_dp-g0)/h=+0.0008
+   24c: (i) re-seeded axis-aligned at (0.53699, 0.42676): (min_dp-g0)/h=-0.2120 | (ii) arm-A set rotated: centre=(0.53699, 0.42676) (min_dp-g0)/h=+0.0004

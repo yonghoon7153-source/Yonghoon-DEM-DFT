@@ -1,0 +1,37 @@
+=== (d) per-phase step counts and time estimate (0 MPM steps) ===
+c_p=1.947589 c_s=0.587220 v_b=0.0176166 H=0.0630
+  dt_CFL(12c) = 8.98546807e-04
+  dt_CFL(18c) = 5.99031204e-04
+  dt_CFL(24c) = 4.49273403e-04
+  dt_CFL(36c) = 2.99515602e-04
+  dt_CFL(48c) = 2.24636702e-04
+  r1 points per disc: {12: 448, 18: 1020, 24: 1804, 36: 4060}
+  pinch_frac 0.40: u_pinch=0.02920  net disc compression=0.02370 = 39.50% D_SE  phase T = [1.65753, 1.0, 2.05204, 2.0]  total = 6.70957
+  pinch_frac 0.25: u_pinch=0.01975  net disc compression=0.01425 = 23.75% D_SE  phase T = [1.1211, 1.0, 1.51562, 2.0]  total = 5.63672
+  D1 (shear) phase T = [1.65753, 4.08705, 2.05204, 2.0]  total = 9.79662
+
+  per-phase ceil detail:
+    A (36c dt)    : [5535, 3339, 6852, 6678] = 22404  (ceil of total 22402)
+    At (24c dt)   : [3690, 2226, 4568, 4452] = 14936  (ceil of total 14935)
+    At (24c dt/2) : [7379, 4452, 9135, 8904] = 29870  (ceil of total 29869)
+    At (24c dt/4) : [14758, 8904, 18270, 17807] = 59739  (ceil of total 59738)
+    A25 (36c dt)  : [3744, 3339, 5061, 6678] = 18822  (ceil of total 18820)
+    D1 (24c dt)   : [3690, 9098, 4568, 4452] = 21808  (ceil of total 21806)
+    D2 (24c dt)   : [3690, 2226, 4568, 4452] = 14936  (ceil of total 14935)
+
+  Stage 2B receipts n=32: min 34.8310 median 43.2116 (middle 43.1574, 43.2657) max 45.4364 ms/step; max per point 0.01472 ms
+  kappa = 0.0138 .. 0.0589 ms per point-step  [estimate]
+
+  group  runs  steps per run                       CPU s (low .. high)
+  E0       4  [22402]       2267 ..      9670
+  E0t      3  [14935, 29869, 59738]       2603 ..     11103
+  A        8  [22404]       4534 ..     19342
+  At       6  [14936, 29870, 59739]       5205 ..     22207
+  A25      3  [18822]       1788 ..      7628
+  B        4  [1113, 2226]        125 ..       532
+  D1       4  [21808]       1355 ..      5783
+  D2       4  [14936]        928 ..      3961
+  R        4  [13078, 16350]       2563 ..      4011
+  total runs 40: CPU 21367 .. 84238 s = 5.9 .. 23.4 CPU h
+  longest run: At 24c mu0.0 dt/4 (59739 steps, 1804 pts) = 0.41 .. 1.76 h
+  wall at 10 parallel = max(longest, total/10) = 0.59 .. 2.34 h (+ tests, analysis)

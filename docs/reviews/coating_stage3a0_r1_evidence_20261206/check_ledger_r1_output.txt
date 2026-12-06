@@ -1,0 +1,27 @@
+=== (c) energy ledger r1 (0 MPM steps) ===
+E=1.0 NU=0.45 RHO=1.0 c_p=1.947589 c_s=0.587220 v_b=0.0176166 YIELD/(2MU)=0.047357
+[c1] E0 one transfer with the r1 seeding (centre (0.5, 0.5); D = dissipation >= 0 by Jensen)
+[c2] continuous-time turning-point overshoot of E_kin + E_el (max E_el/K_tot = 0.999244)
+  12c n= 448 E_aff/E_tr=2.8056% | A(C0=0): D_P2G/K0=+2.582e-02 D_G2P/K0=+1.156e-04 dE_tr=-5.0332% | B(C0=exact): D_P2G/K0=-3.44e-15 D_G2P/K0=-3.20e-15 | overshoot r0 (affine out) +2.8035% / r1 (affine in) +0 (exact in continuous time)
+  18c n=1020 E_aff/E_tr=1.2323% | A(C0=0): D_P2G/K0=+1.168e-02 D_G2P/K0=+3.445e-05 dE_tr=-2.2985% | B(C0=exact): D_P2G/K0=+2.38e-16 D_G2P/K0=+1.19e-16 | overshoot r0 (affine out) +1.2313% / r1 (affine in) +0 (exact in continuous time)
+  24c n=1804 E_aff/E_tr=0.6966% | A(C0=0): D_P2G/K0=+6.695e-03 D_G2P/K0=+1.477e-05 dE_tr=-1.3235% | B(C0=exact): D_P2G/K0=-2.40e-16 D_G2P/K0=-4.81e-16 | overshoot r0 (affine out) +0.6961% / r1 (affine in) +0 (exact in continuous time)
+  36c n=4060 E_aff/E_tr=0.3095% | A(C0=0): D_P2G/K0=+3.015e-03 D_G2P/K0=+4.401e-06 dE_tr=-0.5985% | B(C0=exact): D_P2G/K0=-1.21e-16 D_G2P/K0=-1.21e-16 | overshoot r0 (affine out) +0.3093% / r1 (affine in) +0 (exact in continuous time)
+
+[c3] discrete symplectic-Euler modal surrogate (Bessel modes with x_n <= pi R_SE/h, zero transfer dissipation)
+  T_1 = 2 pi R_SE/(x_1 c_p) = 0.041619  (x_1 = 2.325478); W_E = 10 T_1 = 0.41619; T = 6.709568
+  E0 12c, dt_CFL(36c)    dt=2.995156e-04 steps= 22402 modes= 6 (KE left out 0.0366%) | w1 dt/2=2.261% env=2.404% | r0 max|E-E0|/E0=2.463% (FAIL at 0.5%) | r1 window drift=2.2e-05% (PASS) | b crossings=322 T_hat/T_1-1=-3.1e-05
+  E0 18c, dt_CFL(36c)    dt=2.995156e-04 steps= 22402 modes= 9 (KE left out 0.0114%) | w1 dt/2=2.261% env=2.409% | r0 max|E-E0|/E0=2.461% (FAIL at 0.5%) | r1 window drift=8.2e-06% (PASS) | b crossings=322 T_hat/T_1-1=-3.1e-05
+  E0 24c, dt_CFL(36c)    dt=2.995156e-04 steps= 22402 modes=12 (KE left out 0.0049%) | w1 dt/2=2.261% env=2.411% | r0 max|E-E0|/E0=2.464% (FAIL at 0.5%) | r1 window drift=6.8e-06% (PASS) | b crossings=322 T_hat/T_1-1=-3.1e-05
+  E0 36c, dt_CFL(36c)    dt=2.995156e-04 steps= 22402 modes=18 (KE left out 0.0015%) | w1 dt/2=2.261% env=2.412% | r0 max|E-E0|/E0=2.464% (FAIL at 0.5%) | r1 window drift=6.2e-06% (PASS) | b crossings=322 T_hat/T_1-1=-3.1e-05
+  E0t 24c dt             dt=4.492734e-04 steps= 14935 modes=12 (KE left out 0.0049%) | w1 dt/2=3.391% env=3.616% | r0 max|E-E0|/E0=3.727% (FAIL at 0.5%) | r1 window drift=8.4e-04% (PASS) | b crossings=322 T_hat/T_1-1=-1.5e-04
+  E0t 24c dt/2           dt=2.246367e-04 steps= 29869 modes=12 (KE left out 0.0049%) | w1 dt/2=1.696% env=1.808% | r0 max|E-E0|/E0=1.839% (FAIL at 0.5%) | r1 window drift=6.8e-04% (PASS) | b crossings=322 T_hat/T_1-1=-9.7e-06
+  E0t 24c dt/4           dt=1.123184e-04 steps= 59738 modes=12 (KE left out 0.0049%) | w1 dt/2=0.848% env=0.904% | r0 max|E-E0|/E0=0.909% (FAIL at 0.5%) | r1 window drift=4.0e-04% (PASS) | b crossings=322 T_hat/T_1-1=+1.9e-05
+
+[c4] contact one step (agy [4] form) with the r1 seeding and geometry: per-step ledger
+  12c: W_b=3.6725e-10 W_proj=-1.8362e-10 (<=0 True) | wrong sign W_proj=+5.5087e-10 | AM st1/st2 dK=0.0e+00/0.0e+00 | D_P2G=0.0e+00 D_G2P=1.4202e-10 (D_G2P/K_gc=77.34%) D_pl=0.0e+00 R_t=1.757e-11 | identity residual 0.0e+00
+  24c: W_b=1.5200e-10 W_proj=-7.6001e-11 (<=0 True) | wrong sign W_proj=+2.2800e-10 | AM st1/st2 dK=0.0e+00/0.0e+00 | D_P2G=0.0e+00 D_G2P=5.8782e-11 (D_G2P/K_gc=77.34%) D_pl=0.0e+00 R_t=7.274e-12 | identity residual 0.0e+00
+  36c: W_b=8.1048e-11 W_proj=-4.0524e-11 (<=0 True) | wrong sign W_proj=+1.2157e-10 | AM st1/st2 dK=0.0e+00/0.0e+00 | D_P2G=0.0e+00 D_G2P=3.1343e-11 (D_G2P/K_gc=77.34%) D_pl=0.0e+00 R_t=3.878e-12 | identity residual 3.2e-27
+
+[c5] 1D chain toy: symplectic Euler + the code's unilateral projections (no transfer, no plasticity)
+  12c-like chain: steps PINCH 386 + DWELL 1113 | max W_b=8.672e-05 | sum R_t=1.083e-03 D_c=1.150e-03 | r0 max|r|/maxW_b=12.49 (FAIL at 1%) | r1 Pi/maxW_b in [-0.7924, +3.68e-26] (PASS) | identity max residual 1.4e-20
+  24c-like chain: steps PINCH 771 + DWELL 2226 | max W_b=8.801e-05 | sum R_t=1.458e-03 D_c=1.527e-03 | r0 max|r|/maxW_b=16.57 (FAIL at 1%) | r1 Pi/maxW_b in [-0.7957, +2.99e-25] (PASS) | identity max residual 1.4e-20
