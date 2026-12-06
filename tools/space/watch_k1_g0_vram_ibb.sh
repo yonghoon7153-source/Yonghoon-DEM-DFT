@@ -10,9 +10,11 @@ set -u
 show() {
   local J="$1" D="${K1_JOBDIR:-$HOME/work/ibb_jobs/k1_g0_vram_$1}" q run=0
   echo "══ K1 G0 · VRAM 드라이런 · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
-  if [ -n "${FAKE_Q+x}" ]; then q="$FAKE_Q"; else q=$(squeue -h -j "$J" -o '%T %M %N' 2>/dev/null); fi
-  if [ -n "$q" ]; then echo "Slurm  $q"; case "$q" in RUNNING*) run=1;; esac
+  if [ -n "${FAKE_Q+x}" ]; then q="$FAKE_Q"; else q=$(squeue -h -j "$J" -o '%T %M %R' 2>/dev/null); fi   # %R = 돌면 노드 · 기다리면 이유
+  local qw=""
+  if [ -n "$q" ]; then echo "Slurm  $q"; case "$q" in RUNNING*) run=1;; PENDING*QOS*) qw="Slurm 이 QOS 한도로 기다린다 — 같은 계정의 다른 잡이 몫을 쓰는 중이다 (자리 대기와 다르다 · 그 잡이 끝나야 뜬다)";; esac
   else echo "Slurm  큐에 없음 · sacct: $( [ -n "${FAKE_Q+x}" ] || sacct -j "$J" -X -n -o State,Elapsed,ExitCode 2>/dev/null | head -1 | xargs)"; fi
+  [ -n "$qw" ] && echo "⚠      $qw"
   [ -d "$D" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다"; return 0; }
   case $D in "$HOME"/*) echo "폴더   ~${D#$HOME}";; *) echo "폴더   $D";; esac
   local g0=""; [ -f "$D/g0.txt" ] && g0=$(cat "$D/g0.txt")
@@ -77,6 +79,8 @@ selftest() {
   chk "[음성] 멈춤" "416 turbo \[멈춤\]"; chk "[음성] 멈춤 경고" "416 turbo 멈춤 — 로그는 있는데"; chk "[음성] Traceback" "⚠      vram_2_turbo.log:.*CUDA error"
   # ⑤ 폴더 없음
   o=$(HOME="$T" FAKE_Q="PENDING 0:00 (Resources)" show 888); chk "대기 중 폴더 없음" "아직 없음 — 잡이 시작하면"; chk "PENDING" "Slurm  PENDING"
+  nchk "자리 대기는 경고 없음" "QOS 한도"
+  o=$(HOME="$T" FAKE_Q="PENDING 0:00 (QOSMaxGRESPerUser)" show 888); chk "[음성] QOS 대기 경고" "⚠      Slurm 이 QOS 한도로 기다린다"
   rm -rf "$T"; echo "selftest ${ok}/$((ok + bad))"; [ "$bad" = 0 ]
 }
 
