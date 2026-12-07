@@ -19616,7 +19616,7 @@
    "opened_in": "docs/reviews/agy_review_req03_trackB_20261206.md",
    "external_id": "REQ03B-P2-02",
    "title": "(Q4 · Q5 · Q12) G-O 큰 겹침 (a/R ≈ 0.49–0.60) · K_n^punch ↔ BPM E/d 차이 · 깨진 쌍의 유령 관통 편향",
-   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (ec255cb35 · 문서만 · 결과 0 건 · 실행 0) · 1저자 12-07 새벽 *\"ㄱㄱ\"* + 12-07 r1 보고 Q1–Q6 *\"다 권고대로\"* · agy 좁은 재확인 REQ03B-R1 전 (요청서 docs/reviews/agy_req03_trackB_r1_recheck_request_20261207.md) · ⛔ agy REQ03B-R1-1207 (12-07) = 부분 (재개방) — 파단 쌍 Hertz 제외 기전이 상류 LAMMPS 098ffdefa525 와 충돌 (= 새 P1 RQ3BR-P101) · k_s 규약 미정 (= RQ3BR-P202) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 남은 둘 고침 = A안 + 두 입자 · 세 입자 시험 T1b (A1333/A1334 파단 · 파단 뒤 힘 ≤ 1e-12 f_rc) + T1b-음성 · T1c → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "대상 = W_ad 요청문_03 트랙 B 사전등록 초안 docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 화면 77 줄 차이 0 (docs/reviews/agy_req03_trackB_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (ec255cb35 · 문서만 · 결과 0 건 · 실행 0) · 1저자 12-07 새벽 *\"ㄱㄱ\"* + 12-07 r1 보고 Q1–Q6 *\"다 권고대로\"* · agy 좁은 재확인 REQ03B-R1 전 (요청서 docs/reviews/agy_req03_trackB_r1_recheck_request_20261207.md) · ⛔ agy REQ03B-R1-1207 (12-07) = 부분 (재개방) — 파단 쌍 Hertz 제외 기전이 상류 LAMMPS 098ffdefa525 와 충돌 (= 새 P1 RQ3BR-P101) · k_s 규약 미정 (= RQ3BR-P202) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 남은 둘 고침 = A안 + 두 입자 · 세 입자 시험 T1b (A1333/A1334 파단 · 파단 뒤 힘 ≤ 1e-12 f_rc) + T1b-음성 · T1c → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19756,7 +19756,7 @@
    "found_by": "ibb 잡 395821 실패 (12-07 · 1저자 서버 출력 전달) · Claude 서브 세션 진단",
    "opened_in": "docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md",
    "title": "W_ad 23 런 팩 v7 의 청크 경계 중복 규칙 W23-02 (전 물리열 Decimal 완전 일치 — 사전등록 §4 의 2 번 항목 괄호를 그대로 옮김) 가 실제 LAMMPS 경계 중복 (조각 경계 step 을 두 번 찍고 두 번째 줄 끝자리만 다름 · 시간 · 변위 상대 ≤ 7.1e-13 · 힘 등 열 / 곡선 최대 ≤ 1.8e-3) 을 상충으로 거부 — 395821 의 7C 12 + 6C 8 = 20 팔 전부 self-recomp 실패로 게시 거부 (통과 3/23)",
-   "note": "원인 = 검증기 규칙 (확인) · LAMMPS 쪽 (fix print setup 재출력 · 재계산) = [추정].  그 전 시험 · agy §5 PC 확인 · Claude 12-06 DESIGN_GO 리뷰 (wad_r7_REVIEW.md) 모두 완전히 같은 가짜 중복만 써서 못 잡음.  고침 = W23-02b (1저자 12-07 Q1 (가) · 사후 규칙 바꿈 · 값 열기 전 등록): 경계에서 정확히 두 줄 · (a) 시간 · 변위 세 열 상대 1e-12 (b) 그 밖 수치 열 1e-2 × 곡선 |최대| (c) 첫 줄 유지 + 기록 · 옛 규칙은 재현 전용 + 재실행 없이 보존 원자료 재확정 --mode refinalize-preserved (팩 v8 · LAMMPS 0).  이미 본 값 = 등록 §5 (6C 성형 뒤 결합 수 '이미 열람').  남은 것 = agy 반박 W23B-1207 · 서버 시험 35 (원본 s6 · s7 · [TEST-STANDIN] 0) · 재확정 · 반입 · 판정 열람.  (a) 여유 1.4 배 = 넘는 런은 거부 (멈춤 쪽). · agy W23B-1207 (12-07 · 리뷰 핀 6c624b3ae · docs/reviews/agy_review_w2302b_amendment_20261207.md) = 조건부 GO (새 P1 0 · Antigravity 표지) · closed 는 조건 1 뒤 — ① 서버 원본 s6/s7: (a) 시험 35/35 · TEST-STANDIN 0 (= ibb 잡 397282 ✓) (b) 원 출력 폴더 ↔ 395821 반환 아카이브 sha256 연속 확인 뒤 refinalize-preserved (REFINALIZED_W23_02B · 23/23 · rc 0 · source_unchanged True · lammps_runs 0) (c) 8B1 regeneration_crosscheck_copied_arms · 팔별 w23_02b_sensitivity.per_arm[*].categorical_same.peel_completion_mode · last_variant_early_stop_replay 전수 ② Q3 '값 열기 전' 문구 한정 (6C STATE_BONDS_AFTER_FORM 결합 수 · S7C_plam30_B_s101_p95 일부 행 기열람) · 조건 2 = v8.1 (12-07 · 1저자 Q1 (나)): 영수증 표지 두 상수를 판정문 문구로 한정 (팩 253bb964… · 등록 §11 · 시험 먼저 5 중 1 실패 → 35 OK) · 서버 시험 35 다시 (원본 모듈) 뒤 재확정",
+   "note": "원인 = 검증기 규칙 (확인) · LAMMPS 쪽 (fix print setup 재출력 · 재계산) = [추정].  그 전 시험 · agy §5 PC 확인 · Claude 12-06 DESIGN_GO 리뷰 (wad_r7_REVIEW.md) 모두 완전히 같은 가짜 중복만 써서 못 잡음.  고침 = W23-02b (1저자 12-07 Q1 (가) · 사후 규칙 바꿈 · 값 열기 전 등록): 경계에서 정확히 두 줄 · (a) 시간 · 변위 세 열 상대 1e-12 (b) 그 밖 수치 열 1e-2 × 곡선 |최대| (c) 첫 줄 유지 + 기록 · 옛 규칙은 재현 전용 + 재실행 없이 보존 원자료 재확정 --mode refinalize-preserved (팩 v8 · LAMMPS 0).  이미 본 값 = 등록 §5 (6C 성형 뒤 결합 수 '이미 열람').  남은 것 = agy 반박 W23B-1207 · 서버 시험 35 (원본 s6 · s7 · [TEST-STANDIN] 0) · 재확정 · 반입 · 판정 열람.  (a) 여유 1.4 배 = 넘는 런은 거부 (멈춤 쪽). · agy W23B-1207 (12-07 · 리뷰 핀 6c624b3ae · docs/reviews/agy_review_w2302b_amendment_20261207.md) = 조건부 GO (새 P1 0 · Antigravity 표지) · closed 는 조건 1 뒤 — ① 서버 원본 s6/s7: (a) 시험 35/35 · TEST-STANDIN 0 (= ibb 잡 397282 ✓) (b) 원 출력 폴더 ↔ 395821 반환 아카이브 sha256 연속 확인 뒤 refinalize-preserved (REFINALIZED_W23_02B · 23/23 · rc 0 · source_unchanged True · lammps_runs 0) (c) 8B1 regeneration_crosscheck_copied_arms · 팔별 w23_02b_sensitivity.per_arm[*].categorical_same.peel_completion_mode · last_variant_early_stop_replay 전수 ② Q3 '값 열기 전' 문구 한정 (6C STATE_BONDS_AFTER_FORM 결합 수 · S7C_plam30_B_s101_p95 일부 행 기열람) · 조건 2 = v8.1 (12-07 · 1저자 Q1 (나)): 영수증 표지 두 상수를 판정문 문구로 한정 (팩 253bb964… · 등록 §11 · 시험 먼저 5 중 1 실패 → 35 OK) · 서버 시험 35 다시 (원본 모듈) 뒤 재확정 · ✅ 12-07 ibb 397626 재확정 (agy 실무 · 12-08 반입 eacf33457) = 조건 1 (b) 반환 tar 연속 확인 CONTINUITY_OK (members 260 · 차이 0) · 1 (c) 범주 칸 일관 (재확정 20 팔 peel_mode 같음) · 판정 파일 미열람 · 판정 열람 GO = 1저자 · claimed_fixed 유지",
    "claimed_fixed_sha": "4a265216e9e6ce5e68955c60858a7670d86827c6",
    "evidence_tests": [
     "scripts/test_wad_w2302b_refinalize.py (새 5: test_a 실제 꼴 경계 중복 · test_b 자기 재계산 경로 · test_c 반례 허용폭 칼날 · test_d 395821 재현 → 재확정 끝-끝 · test_e 가드) — 고치기 전 0/5 → 뒤 5/5 (대역)",
@@ -19788,7 +19788,7 @@
    "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r2 작성 중 · 12-07 · agy 판정 밖)",
    "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
    "title": "r2 기하에서 날 (blade) DWELL 면의 격자 위상이 18c · 24c · 36c 에서 0.89 · 0.52 · 0.78 로 비단조 — δ_top/h −0.860 · −1.230 · −0.970 · 유효 압축 −1.5 · −5.1 · −1.5 % (r1 = −0.1 · −7.2 · −0.1 %) · P_dwell · P̄_W 영향 미확인",
-   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수) · ⛔ agy COAT3A0-R2-1207 (12-07) = P1 승격 (HOLD 유일 사유): 실제 날 연산자 1D 평형 −0.86 · −1.23 · −0.97h · 날 쪽 유효 완화 0.002867 → 0.003075 → 0.001617 (24c 역전) · P_dwell R 0.141–0.458 (0/12) · P̄_W R 2.036–2.901 · L_c^jn 24c→36c +3.36–5.13 % · 고칠 꼴 (가-1) y_b,end 0.4400 (33.33 %) + A25 0.4500 (16.67 %) + DWELL 진입 y_blade = y_b,end 고정 + G-E0 (다) 창 j = 0…floor(T/W_E)−1 + 걸음 · 시간 표 갱신 = r3 (1저자 12-07 '권고대로' = P1 이면 r3) · ✅ r3 (12-07 · 조수 · 결과 0 건) = 날 DWELL 면을 18 · 24 · 36c 공통 1/100 마디에 둠 (팔 A · At · D1 · D2 = 0.4400 · u_pinch 0.0255 · 순 압축 33.33 % · A25 = 0.4500 · 16.67 %) + 날 위치 고정 규칙 + G-E0 창 J = floor(T/W_E) · 남는 것 = 마디에 둬도 O(h) 오프셋 몫 (agy 모형 기준 P_dwell G-C 5/12 · 계단 모형 I_pinch (ㄱ) 실패 · 요청서 Q1 ④) → agy COAT3A0-R3-1207 확인 전 claimed_fixed",
+   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수) · ⛔ agy COAT3A0-R2-1207 (12-07) = P1 승격 (HOLD 유일 사유): 실제 날 연산자 1D 평형 −0.86 · −1.23 · −0.97h · 날 쪽 유효 완화 0.002867 → 0.003075 → 0.001617 (24c 역전) · P_dwell R 0.141–0.458 (0/12) · P̄_W R 2.036–2.901 · L_c^jn 24c→36c +3.36–5.13 % · 고칠 꼴 (가-1) y_b,end 0.4400 (33.33 %) + A25 0.4500 (16.67 %) + DWELL 진입 y_blade = y_b,end 고정 + G-E0 (다) 창 j = 0…floor(T/W_E)−1 + 걸음 · 시간 표 갱신 = r3 (1저자 12-07 '권고대로' = P1 이면 r3) · ✅ r3 (12-07 · 조수 · 결과 0 건) = 날 DWELL 면을 18 · 24 · 36c 공통 1/100 마디에 둠 (팔 A · At · D1 · D2 = 0.4400 · u_pinch 0.0255 · 순 압축 33.33 % · A25 = 0.4500 · 16.67 %) + 날 위치 고정 규칙 + G-E0 창 J = floor(T/W_E) · 남는 것 = 마디에 둬도 O(h) 오프셋 몫 (agy 모형 기준 P_dwell G-C 5/12 · 계단 모형 I_pinch (ㄱ) 실패 · 요청서 Q1 ④) → agy COAT3A0-R3-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 COAT3A0-R3-1207 (리뷰 핀 91e992631 · 12-08 반입 ee8ccbbc1) = 닫힘 (Antigravity 판정 · Codex verified 아님) · claimed_fixed 유지",
    "external_id": "COAT3A0-R2-P1-01",
    "claimed_fixed_sha": "f3e4c26f67728ec0326dd214b2fee3ab0651acfe",
    "evidence_tests": [
@@ -19866,7 +19866,7 @@
    "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
    "title": "L_c^jn 거짓 실패 잔여 위험 — 하중이 실린 곡면 접촉 호가 가장자리에서 0h 로 얕아질 때 (DWELL 탄성 울림 · 가장자리 채터링) 실제 1-걸음 p2g + project 에서 AM 0.220 · 바닥 2.0 % 로도 18/50 (−1.5h→0h · max|d| 4.92 %) · 40/50 (−1.0h→0h) 거짓 FAIL (보수 방향 · 거짓 PASS 없음)",
-   "note": "알려진 한계 (HOLD 사유 아님) · r3 에서 E-13 알려진 한계에 '가장자리 얕은 테이퍼 · 탄성 울림' 한 줄 · 실측에서 L_c^jn 만 탈락하고 δ_eq/h 가 얕은 테이퍼를 가리키면 사후 개정 논의 (결정 = 1저자) · r3 (12-07) E-13 에 한 줄 넣음 — 알려진 한계 그대로 open"
+   "note": "알려진 한계 (HOLD 사유 아님) · r3 에서 E-13 알려진 한계에 '가장자리 얕은 테이퍼 · 탄성 울림' 한 줄 · 실측에서 L_c^jn 만 탈락하고 δ_eq/h 가 얕은 테이퍼를 가리키면 사후 개정 논의 (결정 = 1저자) · r3 (12-07) E-13 에 한 줄 넣음 — 알려진 한계 그대로 open · ✅ 12-07 agy 좁은 재확인 COAT3A0-R3-1207 = r3 §4-5 E-13 에 반영 확인 (Antigravity 판정) · 한계 자체는 남으므로 알려진 한계 open 유지 (12-08 반입 ee8ccbbc1)"
   },
   {
    "id": "C3R2-P301",
@@ -19877,7 +19877,7 @@
    "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
    "title": "δ_eq 양 끝 연속 빈 칸 자르기에 상한이 없다 — 입자 2 칸 폭 · 결함 후광 40 칸이면 38 칸을 잘라 defined = True 로 통과 (정상 B-스플라인 후광의 끝 빈 칸 = 한쪽 ≤ 2 · 합 ≤ 4)",
-   "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자 · ✅ 1저자 12-07 *\"권고대로\"* = r3 에 넣음 (한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 정의 안 됨 · 시험 먼저) · ✅ r3 §4-3 · §4-7 T18 에 넣음 (12-07) → agy COAT3A0-R3-1207 확인 전 claimed_fixed",
+   "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자 · ✅ 1저자 12-07 *\"권고대로\"* = r3 에 넣음 (한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 정의 안 됨 · 시험 먼저) · ✅ r3 §4-3 · §4-7 T18 에 넣음 (12-07) → agy COAT3A0-R3-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 COAT3A0-R3-1207 (리뷰 핀 91e992631 · 12-08 반입 ee8ccbbc1) = 닫힘 (Antigravity 판정 · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "f3e4c26f67728ec0326dd214b2fee3ab0651acfe",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r3_evidence_20261207/check_bins_r3.py (끝 빈 칸 자르기 상한 한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 END_TRIM_OVER_CAP · r2 규칙 27/35 → r3 35/35 · agy 40 칸 후광 반례 = 정의 안 됨 · 메인 재실행 출력 바이트 같음)"
@@ -19902,7 +19902,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "G-O 집합체 = granular Hertz + bond bpm/rotational overlay/pair no break yes 조합이면 상류 LAMMPS 098ffdefa525 가 BPM_UPDATE_SPECIAL_BONDS 를 자동으로 만든다 (bond_bpm.cpp 134–173 · 332–334) → 결합이 끊긴 다음 걸음에 남은 겹침에 Hertz 가 켜짐 (11.9–33.9× f_rc · 238–1,869× W·A_b · a 0.25–0.30 µm) → 54 런의 σ_init · σ_peak · G_eff · G_out · 에너지 장부 · 제하 잔류 무효",
-   "note": "HOLD 유일 사유 (§3 G-O 54 런 봉인 · 실행 보류) · 고칠 곳 §3-1 (150 · 154–155) · §3-2 (162) · §8 ④ · 권고 A = G-O 를 pair_style zero (순수 BPM 망) + 비결합 관통 열 n_nonbonded_overlap (r < 2R) + 두 입자 시험 T1b · 대안 B = r0 ≥ 2R 침대 + 가상 목 반지름 · 비권고 C = 상류 소스 패치 · 우리 재현 = 상류 원문 발췌 20/20 글자 같음 · Hertz 한 점 손 검산 같음 · r2 방향 = 1저자 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = G-O 54 런 = pair_style zero + bond_style bpm/rotational overlay/pair no break yes smooth no frame average (파단 쌍 힘 0 · A안) · 진단 열 n_nonbonded_overlap (결합 없던 쌍 · 파단 쌍) + 최대 깊이 + ρ 등급 · 상류 발췌 줄 38 토큰 대조 → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "HOLD 유일 사유 (§3 G-O 54 런 봉인 · 실행 보류) · 고칠 곳 §3-1 (150 · 154–155) · §3-2 (162) · §8 ④ · 권고 A = G-O 를 pair_style zero (순수 BPM 망) + 비결합 관통 열 n_nonbonded_overlap (r < 2R) + 두 입자 시험 T1b · 대안 B = r0 ≥ 2R 침대 + 가상 목 반지름 · 비권고 C = 상류 소스 패치 · 우리 재현 = 상류 원문 발췌 20/20 글자 같음 · Hertz 한 점 손 검산 같음 · r2 방향 = 1저자 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = G-O 54 런 = pair_style zero + bond_style bpm/rotational overlay/pair no break yes smooth no frame average (파단 쌍 힘 0 · A안) · 진단 열 n_nonbonded_overlap (결합 없던 쌍 · 파단 쌍) + 최대 깊이 + ρ 등급 · 상류 발췌 줄 38 토큰 대조 → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19917,7 +19917,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "기본 frame average 가 파단 판정에 fabs(Fr)/Fcr (압축도 더함 · cpp:482) — 문서 rst:99 는 부호 있는 식 · A3 배치에서 약한 결합이 압축으로 끊길 수 있음",
-   "note": "알려진 한계 · frame 선택과 압축 파단 건수를 명시 (§3-1 결합 규약 · §3-3 A3) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = frame average 명시 (압축도 파단으로 셈) + 기록 열 n_broken_compression (100 걸음마다) → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "알려진 한계 · frame 선택과 압축 파단 건수를 명시 (§3-1 결합 규약 · §3-3 A3) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = frame average 명시 (압축도 파단으로 셈) + 기록 열 n_broken_compression (100 걸음마다) → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19932,7 +19932,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "K_n = E/d 민감도 팔의 전단 강성 k_s 규약 미명시 → E_aff 22–25 % 갈림 · a/R > 0.589 에서 이 팔 dt 에너지 점검 따로 필요",
-   "note": "알려진 한계 · §2-2 (111) · §3-3 · §3-5 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = E/d 팔 k_s = Mindlin 고정 (E_eff −5.7 %) · 그 팔 dt 따로 점검 → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "알려진 한계 · §2-2 (111) · §3-3 · §3-5 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = E/d 팔 k_s = Mindlin 고정 (E_eff −5.7 %) · 그 팔 dt 따로 점검 → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19947,7 +19947,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "§3-1 z 일축 인장의 횡 경계 조건 (L_x · L_y 고정 vs σ_xx = σ_yy = 0) 미명시 — 고정이면 탄성률이 M/E 1.200–1.649× 로 편향",
-   "note": "알려진 한계 · §3-1 (150 · 155) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 횡 경계 σ_xx = σ_yy = 0 권고 (Song E = 외팔보 굽힘 FE 영률) · |σ_lat| > 1 % 면 lateral_control_unmet · ν_eff 기록 — 1저자 Q1 → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "알려진 한계 · §3-1 (150 · 155) · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 횡 경계 σ_xx = σ_yy = 0 권고 (Song E = 외팔보 굽힘 FE 영률) · |σ_lat| > 1 % 면 lateral_control_unmet · ν_eff 기록 — 1저자 Q1 → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19962,7 +19962,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "smooth yes 에서 bond_bpm_rotational 의 ebond (compute bond/local engpot) 가 비평활 ½ k_r Δr² (1.5× W·A_b) 를 낸다 → T6 G_out 은 ∫F du 로",
-   "note": "알려진 한계 · §5-6 · §7 #5 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = T6 G_out = ∫F du (engpot 안 씀) → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "알려진 한계 · §5-6 · §7 #5 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = T6 G_out = ∫F du (engpot 안 씀) → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19977,7 +19977,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "확인 스크립트 1e-10 허용치 · b > 1.0 경계 ↔ §5-1 '1e-11 안' · LAMMPS breaking >= 1.0 어긋남",
-   "note": "스크립트 381 · 396 · 403 · §5-1 258 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 허용폭 · 경계를 §5-1 과 같게 (1e-11 · breaking >= 1.0) → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "스크립트 381 · 396 · 403 · §5-1 258 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = 허용폭 · 경계를 §5-1 과 같게 (1e-11 · breaking >= 1.0) → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -19992,7 +19992,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "§4-3 그림 (a) 대표 곡선 0.44 · 0.317 · 0.31 · 0.50 ↔ §5-4 T1/T2 대상 0.43 · 0.11 · 0.28 · 0.56 · 1.02 부분 불일치",
-   "note": "T2 에 추가하거나 범위를 맞춤 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = Fig (a) 곡선 = T1/T2 점 (T2 = W 일곱 · 벽개선 W_f 0.43) → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "T2 에 추가하거나 범위를 맞춤 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = Fig (a) 곡선 = T1/T2 점 (T2 = W 일곱 · 벽개선 W_f 0.43) → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -20007,7 +20007,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R1-1207 (리뷰 핀 bca208ed6 · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r1_recheck_20261207.md",
    "title": "T8 초기 변위 전 run 0 필수 (store_data 덮어쓰기) · 집합체 dt 후보에 T_b,min/400 예비 · 재축척 상자 첫 크기 10λ µm",
-   "note": "§5-4 T8 · §3-6 · §3-1 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = T8 run 0 · dt 예비 T_b,min/400 · 첫 상자 10 λ_ref = 12 µm (N 2,112) → agy REQ03B-R2-1207 확인 전 claimed_fixed",
+   "note": "§5-4 T8 · §3-6 · §3-1 · ✅ 트랙 B 사전등록 r2 (12-07 · 조수 · 결과 0 건 · LAMMPS 0) = T8 run 0 · dt 예비 T_b,min/400 · 첫 상자 10 λ_ref = 12 µm (N 2,112) → agy REQ03B-R2-1207 확인 전 claimed_fixed · ✅ 12-07 agy 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) = 닫힘 (Antigravity 판정 · 조건부 GO · Codex verified 아님) · claimed_fixed 유지",
    "claimed_fixed_sha": "8f9430376ed33fa14e9554af74912ea8b6db0db4",
    "evidence_tests": [
     "docs/reviews/w_ad_req03_trackB_r2_evidence_20261207/check_req03b_r2.py (r1 rc 1 · [FAIL] 56 → r2 rc 0 · [OK] 85 · [FAIL] 0 · 메인 재실행 출력 바이트 같음)"
@@ -20089,6 +20089,80 @@
    "opened_in": "docs/reviews/agy_review_w2302b_amendment_20261207.md",
    "title": "재확정 영수증 최상위 bed_data_sha256 · deck_sha256 에 관측하지 않은 재생성 해시를 채움 (null 이 정직)",
    "note": "5188–5189 · 5227–5231 · 5451–5452 · 보고 때 '재생성 · 관측 아님' 표지"
+  },
+  {
+   "id": "C3R3-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3A0-R3-P3-01",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 COAT3A0-R3-1207 (리뷰 핀 91e992631 · 12-08 반입 ee8ccbbc1) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coating_stage3a0_r3_recheck_20261207.md",
+   "title": "일반 미래 T (frac(T/W_E) < 0.005) 에서 슬라이싱 반올림 넘침 위험 — 새 모듈 루프는 J_step = n // n_w 로 · T14 에 J_step == floor(T/W_E) 단언",
+   "note": "알려진 한계 · 구현 메모 (HOLD 사유 아님) · r3 4/4 는 110–408 걸음 여유로 이미 성립 (agy 판정문)"
+  },
+  {
+   "id": "C3R3-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3A0-R3-P3-02",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 COAT3A0-R3-1207 (리뷰 핀 91e992631 · 12-08 반입 ee8ccbbc1) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coating_stage3a0_r3_recheck_20261207.md",
+   "title": "끝 빈 칸 상한 (2, 4) 안의 끝 결함 후광 + 50 % 이하 내부 구멍 조합 = 구조적 잔여 엣지",
+   "note": "알려진 잔여 엣지 · 상한을 줄이면 정상 45° 대각 후광이 거짓 탈락 → 2 / 4 유지 + left · right · kept_empty 기록 열로 진단 (agy 판정문)"
+  },
+  {
+   "id": "RQ3B2-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-R2-P2-01",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_r2_recheck_20261207.md",
+   "title": "구현 전 필수 게이트 — 상류 BondBPMRotational::compute() 결합 비리얼 부호 반전 · T1 에 P_zz 부호 실측 · 내장 바로스탯 · 운동항 포함 compute pressure 금지",
+   "note": "agy 실무 구현 (adbeb7b8d BPM 묶음 · d94c55861 횡응력 제어) + 54 런 QC 54/54 (|σ_lat|/|σ_zz| 최대 0.954 %) = 충족 주장 · Claude 내용 확인 전 · 12-08 반입",
+   "claimed_fixed_sha": "adbeb7b8d09e9b345e96e027fc0f9f03793d12a9",
+   "evidence_tests": [
+    "scripts/test_req03_trackb.py"
+   ]
+  },
+  {
+   "id": "RQ3B2-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-R2-P2-02",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_r2_recheck_20261207.md",
+   "title": "구현 전 필수 게이트 — fix move linear 0 0 vz 금지 · 중복 적분 금지 · ghost atom 유지 (pair_style zero 1.5 또는 comm_modify cutoff)",
+   "note": "agy 실무 구현 (d94c55861 아핀 시작 · change_box 직후 횡응력 제어 ≤ 0.63 %) = 충족 주장 · Claude 내용 확인 전 · 12-08 반입",
+   "claimed_fixed_sha": "d94c5586194a9b103125c43b1d5544eb7201457a",
+   "evidence_tests": [
+    "scripts/test_req03_trackb.py"
+   ]
+  },
+  {
+   "id": "RQ3B2-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-R2-P3-01",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_r2_recheck_20261207.md",
+   "title": "ρ_nb 문턱 0.1 / 1 유지 — 분석에 sum_FH_never_over_Fzz 보조 진단 · 결합 생성과 n_nb_overlap_never 문턱을 같은 2R 로",
+   "note": "알려진 한계 · 유지 (agy 판정문)"
+  },
+  {
+   "id": "RQ3B2-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-R2-P3-02",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03_trackB_r2_recheck_20261207.md",
+   "title": "§3-3 \"상자 2 배 (20 µm)\" 표기 — 첫 충전 상자 L_0 = 24 µm (최종 ≈ 20 µm · N_p ≈ 16,897) 명시",
+   "note": "표기 명확화 · 유지 (agy 판정문)"
   }
  ]
 }

@@ -2544,7 +2544,8 @@
    "claim": "CL-41",
    "why": "1.143817 의 백분율 표기",
    "allowed_in": [
-    "docs/data/prereg_v2/raw_sigma.json"
+    "docs/data/prereg_v2/raw_sigma.json",
+    "docs/reviews/agy_review_coating_stage3a0_r3_recheck_20261207.md"
    ]
   },
   {
