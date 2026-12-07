@@ -1,78 +1,78 @@
 # 분야 지도와 리뷰
 
-전해질 · 계면 · 장 `se-review` · 논문 23편 · 읽기 카드 23편
+전해질 · 계면 · 장 `se-review` · 논문 25편 · 읽기 카드 25편
 
 > 분야 전체를 한 번에 잡는 리뷰와 필독 문헌.
 
-## 장 서문 — 고체전지의 병목은 전도도에서 계면으로 옮겨 갔다
+## 장 서문 — 고체전해질의 병목은 전도도에서 계면으로 옮겨 갔다
 
-*읽기 카드 23편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-01*
+*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
 
-여러 리뷰는 고체전해질의 bulk 전도도가 충분히 올라왔고 남은 병목이 계면이라고 본다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`)]
+무기 고체전해질 리뷰들은 상온 전도도가 액체 전해질과 대등해졌고, 남은 병목은 계면과 역학이라는 데 대체로 모인다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`)]
 
-황화물의 열역학 창이 좁다는 데는 계산 리뷰들이 대체로 일치하지만, 계산 창과 계면 반응에너지를 실제 셀에서 어떻게 읽을지는 아직 갈린다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); Wang et al. 2025 (`wang2025_ai_ecosystems_electrolyte_interface_ssb`); Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`)]
+황화물 전해질의 열역학 안정창은 좁고, 셀이 도는 것은 분해산물 계면상이 전자를 막기 때문이라는 설명도 공유된다. 그러나 계산한 창을 최악의 경우로 읽을지, 실제 창을 과소평가한 값으로 읽을지는 리뷰마다 갈린다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); Fan 2026 (`fan2026_sulfide_assb_stability_review_ECERD2600097`)]
 
-실린 글의 대부분은 자체 계산이나 실험 없이 문헌을 엮은 리뷰라서, 검토 측은 수치를 원전에서 다시 확인해야 한다고 본다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`); Zhang et al. 2026 (`zhang2026_ai_cross_scale_simulation_li_battery_review`)]
+리뷰에 실린 수치는 거의 모두 2차 인용이고, 같은 조성에서도 값이 엇갈린다. 그래서 계산 결과를 셀 수준으로 넘기기 전의 검증 규율이 최근 리뷰들의 새 쟁점이 되었다. [근거: He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`); Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`); Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`); Zhang et al. 2026 (`zhang2026_ai_cross_scale_simulation_li_battery_review`)]
 
-### 무엇이 남은 병목인가
+### 병목은 계면이다
 
-리뷰들은 bulk 전도도를 올리는 경쟁이 사실상 끝났고 이제 계면이 병목이라고 본다. Famprikis et al. 2019는 Li⁺ 상온 전도도가 10 mS/cm 수준에 이르러 액체 전해질과 대등해졌다고 적었다. Kim et al. 2021이 인용한 황화물 셀의 전체 저항은 350–450 Ω cm²로, 상용 LIB의 10–25 Ω cm²보다 한 자릿수 이상 크다. Banerjee et al. 2020은 고출력 전고체전지의 병목을 양극 전하이동 저항으로 진단했다. Liang et al. 2026은 이제 과제가 Li를 통하는 물질을 찾는 것이 아니라 수천 사이클을 견디는 계면을 설계하는 것이라고 본다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`)]
+2019년 이후 리뷰들은 bulk 전도도를 올리는 경쟁이 사실상 끝났다고 본다. Famprikis et al. 2019는 상온 거시 전도도가 Li⁺에서 10 mS/cm 수준에 이르렀다고 적었다. 이 값은 액체 전해질의 ~10 mS/cm와 대등하다. 그런데 Kim et al. 2021이 인용한 β-Li3PS4 황화물 셀의 전체 저항은 350–450 Ω cm²로, 상용 LIB의 10–25 Ω cm²보다 한 자릿수 이상 크다. Banerjee et al. 2020은 고출력 전고체전지의 병목으로 양극 전하이동 저항을 꼽고, 새 SE는 전도도보다 전극 계면 성질로 먼저 걸러야 한다고 적었다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`)]
 
-큰 에너지 이득은 Li 금속 음극을 전제로 하지만, Li 성장을 막는 기준의 평가는 리뷰마다 다르다. Janek · Zeier 2016은 흑연을 둔 채 액체만 바꾸면 무게 에너지가 −10 %로 줄고, Li 금속 음극을 써야 부피 에너지가 +70 % 늘어난다고 어림했다. Famprikis et al. 2019는 대부분의 무기 Li 고체전해질에서 임계전류밀도가 0.3 mA/cm² 이하이고 목표는 3–10 mA/cm²라고 적었다. 전단탄성률로 Li 성장을 막는다는 Monroe–Newman 기준을 Famprikis et al. 2019는 무기 고체전해질에 적용되지 않는다고 판정했고, Alharbi 2026은 필요하지만 충분하지 않다고 적었다. Kim et al. 2021은 LiPON을 빼면 거의 모든 무기 SE에서 dendrite가 관찰됐다고 적었다. [근거: Janek · Zeier 2016 (`janek2016_solid_future_battery_development`); Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Alharbi 2026 (`alharbi2026_coupled_design_ultrathin_composite_se_review`)]
+계면을 나누는 방식은 리뷰마다 다르다. Miao et al. 2023은 계면을 SE 내부 입계, 복합전극 내부, 전극과 분리막·집전체 사이의 세 층위로 나눴다. Wang et al. 2026은 결정립계, 입자 접촉, SEI와 CEI를 유한 폭으로 진화하는 경계 상간 하나로 묶었다. Liang et al. 2026은 계면 분해, 스트리핑 보이드, 양극 상호확산을 서로 이어진 파손 연쇄로 정리했다. 더 앞서 Janek & Zeier 2016은 큰 에너지 이득이 Li 금속 음극에서만 나온다고 어림했지만, 검토 측은 그 숫자들이 입력 없는 어림이라 과제 틀로만 인용할 수 있다고 본다. [근거: Miao et al. 2023 (`miao2023_role_of_interfaces_solid_state_batteries`); Wang et al. 2026 (`wang2026_boundary_interphases_ssb_review`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`); Janek · Zeier 2016 (`janek2016_solid_future_battery_development`)]
 
-### 좁은 창은 무엇을 뜻하나
+### 안정창은 얼마나 좁나
 
-황화물 고체전해질의 열역학 창이 좁다는 데는 계산 리뷰들이 일치한다. Nolan et al. 2018은 Li₃PS₄, Li₇P₃S₁₁, Li₆PS₅Cl이 1.7 V에서 환원되고 2.4 V에서 산화된다고 정리했다. Banerjee et al. 2020은 LPSCl이 2.3 V부터, Kim et al. 2021은 Li₆PS₅Cl이 2.01 V에서 산화 분해한다는 계산을 옮겼다. Nolan et al. 2018, Banerjee et al. 2020, Xiao et al. 2020은 CV로 보고된 넓은 창을 반응 면적이 작은 전극에서 분해 전류가 작게 잡힌 결과로 본다. Nolan et al. 2018과 Fan 2026은 그런데도 셀이 도는 이유를 분해산물이 만든 계면층에서 찾는다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Fan 2026 (`fan2026_sulfide_assb_stability_review_ECERD2600097`)]
+계산 리뷰들은 황화물 SE가 좁은 전압 구간에서만 열역학적으로 안정하다는 데 일치한다. 다만 인용한 한계값은 리뷰마다 조금씩 다르다. Nolan et al. 2018은 Li₃PS₄, Li₇P₃S₁₁, Li₆PS₅Cl의 창을 1.7 V에서 2.4 V까지로 정리했다. Li₆PS₅Cl의 산화 개시는 Banerjee et al. 2020에 2.3 V로, Kim et al. 2021에 2.01 V로 실렸다. 검토 측은 계산 창의 표에 grand-potential과 stoichiometry 방법이 섞여 있으므로 창을 단일 숫자가 아닌 범위로 인용해야 한다고 본다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`)]
 
-계산 창이 실제 셀의 한계와 맞는지는 리뷰마다 답이 다르다. Xiao et al. 2020은 실험을 제대로 쟀을 때 전압 한계가 계산과 정량으로도 맞았다고 채점했다. 반면 Dutra et al. 2025와 Kim et al. 2021은 분해가 (탈)리튬화 중간상을 거치는 간접 경로라서 실제 창이 더 넓다는 결과를 옮겼다. He et al. 2019의 검토 측은 Schwietert 2020을 들어 band-edge 창은 반대로 분해창을 2–3배 과대평가한다고 본다. Kansara et al. 2026은 계산법이 다르면 ESW를 서로 바꿔 쓸 수 없고 비교용 지표로 읽어야 한다고 정리했다. [근거: He et al. 2019 (`he2019_dft_for_battery_materials_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`)]
+창을 어떻게 읽을지는 값보다 크게 갈린다. Xiao et al. 2020은 grand-potential 창을 동역학 안정화가 없는 최악 시나리오로, topotactic 추출 전압을 최선 시나리오로 두었다. 같은 리뷰는 실험값이 그 두 값 사이에 떨어져야 한다고 적었다. Dutra et al. 2025는 Schwietert 2020과 2021을 들어 hull 기반 창이 관측을 과소평가할 수 있다고 적었다. 반대 방향으로 검토 측은 He et al. 2019의 HOMO/LUMO band-edge 창이 실제 분해창을 과대평가한다고 보며, Nolan et al. 2018과 Xiao et al. 2020은 보고된 넓은 CV 창을 반응면적이 작은 전극 배치의 산물로 보았다. [근거: Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); He et al. 2019 (`he2019_dft_for_battery_materials_review`); Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`)]
 
-### 계면은 무엇으로 버티나
+### 계면 반응과 계면상
 
-리뷰들은 계면이 버티는지를 이온은 통하고 전자는 막는 층이 생기는가로 판정한다. Nolan et al. 2018, Xiao et al. 2020, Miao et al. 2023은 계면을 본질적으로 안정한 것, 혼합전도 층이 계속 자라는 것, 자기제한되는 SEI형의 세 유형으로 나눴다. He et al. 2023은 Li 금속과 만난 Li₃MX₆ 할라이드는 M⁰로 환원되어 혼합전도 계면이 계속 자라고, Li₆PS₅X는 자기제한 SEI를 만든다고 정리했다. Banerjee et al. 2020은 산화물 양극과 황화물 SE가 접촉만으로도 반응한다고 적었다. Xiao et al. 2020은 황화물과 산화물 양극의 반응 구동력을 >300 meV/atom으로 정리했다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`); Miao et al. 2023 (`miao2023_role_of_interfaces_solid_state_batteries`)]
+리뷰들은 황화물과 산화물 양극이 접촉만으로도 반응할 구동력이 크다는 데 일치한다. Xiao et al. 2020은 S와 O의 교환과 Li₃PO₄ 형성으로 >300 meV/atom의 구동력이 생긴다고 적었다. Nolan et al. 2018은 Zhu 2016 계산을 인용해 Li₃PS₄와 LiCoO₂의 ΔH_D를 −0.41 eV/atom으로 적었다. Banerjee et al. 2020도 같은 계산을 옮기며, 탈리튬된 Li₀.₅CoO₂와의 반응이 더 음으로 간다고 적었다. 우리 comp1|LiCoO₂ 값 −0.3227 eV/atom은 계와 hull 세대가 달라 −0.41과 나란히 비교하지 않으며, 대조는 원출처 Table S2의 −339 meV/atom으로 한다. [근거: Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`)]
 
-코팅이 효과를 내는 이유를 리뷰들은 높은 이온 전도보다 분해 억제와 낮은 전자 전도에서 찾는다. Nolan et al. 2018은 코팅의 역할을 공간전하층 억제가 아니라 계면 분해 억제로 다시 해석했다. Banerjee et al. 2020은 대부분의 산화물 코팅이 4 V 위에서 불안정한데도 오래 버티는 이유를 낮은 전자 전도에서 찾았다. Liang et al. 2026은 Li₃PO₄의 σ가 ~10⁻⁶ S cm⁻¹이지만 5–10 nm 두께라서 저항 기여가 작다고 적었다. Pandey et al. 2026의 검토 측은 금속성 MXene 인터레이어는 전자 차단층이 될 수 없다고 보고, 유일한 황화물 성공 사례에서 MXene이 절연성 Li₂TiO₃로 바뀐 점을 같은 방향으로 읽는다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`); Pandey et al. 2026 (`pandey2026_mxene_ion_conducting_interfaces_ssb_review`)]
+리뷰들은 그런데도 셀이 도는 이유를 계면상의 전자 성격에서 찾는다. Nolan et al. 2018과 Xiao et al. 2020은 계면을 안정형, 혼합전도 계면상(MCI)을 만드는 유형, 전자를 막는 SEI를 만드는 유형의 셋으로 나눴다. Famprikis et al. 2019도 계속 자라는 MCI를 최악으로 분류했다. Fan 2026은 황화물의 전기화학 안정성을 고유 열역학이 아니라 계면반응이 지배하는 kinetic 안정성으로 정리했다. 같은 산물의 해석도 갈린다. 우리는 Li₃P를 전자 누설 산물로 판정해 왔지만, Xiao et al. 2020은 Li₃PO₄/Li와 LiPON/Li 계면에서 Li₃P를 부동태 산물로 쓴다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Fan 2026 (`fan2026_sulfide_assb_stability_review_ECERD2600097`)]
 
-### 무엇이 전도도를 정하나
+### 역학과 Li 침투
 
-아지로다이트의 빠른 전도를 할라이드와 S²⁻가 자리를 섞는 음이온 무질서로 설명하는 데는 리뷰들이 일치한다. Bai et al. 2020과 He et al. 2023은 무질서가 cage 사이 점프를 켜고, S²⁻보다 큰 I⁻는 섞이지 않는다고 적었다. He et al. 2023은 de Klerk 2016을 따라 Cl이 두 자리에 1:3으로 나뉠 때 전도도가 가장 높다고 옮겼고, 검토 측은 중간 무질서에 최적이 있다는 데까지만 인용하라고 본다. Wu et al. 2026이 옮긴 MLIP 연구는 Li₆PS₅Cl의 음이온 무질서 최적창을 37.5 – 50 %로 제시했다. Nosrati et al. 2026은 Kraft 2017을 따라 분극률이 큰 음이온이 Ea를 낮추지만 전지수 σ₀도 함께 낮춘다며, 강성을 최소화하지 말고 최적화해야 한다고 정리했다. [근거: Bai et al. 2020 (`bai2020_argyrodite_review_progress`); He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`); Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`)]
+리뷰들은 탄성률 기준만으로는 Li 침투를 막을 수 없다는 쪽으로 모인다. Famprikis et al. 2019는 Monroe–Newman 기준이 무기 SE에는 적용되지 않는다고 판정했다. Alharbi 2026은 이 기준을 필요하지만 충분하지 않은 조건으로 보았다. 그 대신 실패를 핵생성, 전파, 손상 누적의 세 단계로 나눴다. 황화물의 탄성률도 출처마다 갈려, Bai et al. 2020은 argyrodite의 Young's modulus를 22.1–30.0 GPa로 실었다. 반면 검토 측은 Kim et al. 2021 SI의 E 92–100 GPa를 outlier로 보고, 그 표에서는 연성 결론만 가져다 쓸 수 있다고 본다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Alharbi 2026 (`alharbi2026_coupled_design_ultrathin_composite_se_review`); Bai et al. 2020 (`bai2020_argyrodite_review_progress`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`)]
 
-같은 조성의 전도도가 출처마다 다르게 실려 있다. Nosrati et al. 2026의 비교표는 우리 modelc와 같은 명목 조성인 Li₅.₄PS₄.₄Cl₁.₆을 20.2 mS cm⁻¹로 실었지만, 검토 측은 Adeli 2019가 같은 조성을 LiCl 석출과 함께 3.3 mS cm⁻¹로 보고했다고 짚었다. Li₆PS₅I는 Bai et al. 2020에 ~10⁻⁷ S/cm로, He et al. 2023의 SI 표에는 2.2×10⁻⁴ S cm⁻¹로 실렸다. Famprikis et al. 2019도 임피던스로 얻은 σ와 Ea가 연구그룹 사이에서 약 한 자릿수 벌어진다고 경고했다. He et al. 2023의 검토 측은 압력 조건이 세 행에만 적힌 SI 표에서는 같은 원 출처 안에서만 값을 비교하라고 본다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Bai et al. 2020 (`bai2020_argyrodite_review_progress`); He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`); Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`)]
+임계전류밀도(CCD)는 목표에 한참 못 미치고, 시험 조건이 달라 리뷰끼리 견주기도 어렵다. Famprikis et al. 2019는 대부분의 무기 Li SE에서 CCD가 0.3 mA/cm² 이하이고 목표는 3–10 mA/cm²라고 적었다. Liang et al. 2026이 옮긴 Li/Li₆PS₅Cl/Li의 임계 스트리핑 전류는 0.2 mA cm⁻²다. Wang et al. 2026은 DPF로 처리한 LPSCl의 CCD가 3.4 mA cm⁻²를 넘었다고 적었다. 같은 리뷰는 온도, 적층압, 전류 계단, 전극이 제각각이어서 CCD끼리 직접 비교할 수 없다고 밝혔다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`); Wang et al. 2026 (`wang2026_boundary_interphases_ssb_review`)]
 
-### 계산을 어디까지 믿나
+### 전도도 값과 검증
 
-MLIP은 AIMD의 크기와 시간 한계를 넘게 해 주지만, 학습 오차가 낮다고 수송값이 검증되지는 않는다. Nolan et al. 2018은 AIMD가 보통 600 K 이상에서 돌아 실온 전도도 외삽 오차가 두 자릿수까지 커질 수 있다고 적었다. Dutra et al. 2025는 AIMD가 보통 <500 ions와 수백 ps에 머문다고 적었다. Wu et al. 2026은 범용 uMLIP의 힘 RMSE를 40–80 meV/Å 수준으로 옮기면서도, 낮은 RMSE가 동역학 물성의 정확도를 보장하지 않는다고 못박았다. Oginni et al. 2026은 ML 모델이 학습 범함수의 편향을 상속한다고 적고, 최근 연구가 힘 오차보다 이온전도도 같은 관측량으로 검증한다고 정리했다. [근거: Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`); Oginni et al. 2026 (`oginni2026_computational_design_review`); Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`)]
+아지로다이트의 전도도는 음이온 자리 무질서가 켠다는 설명이 공유되지만, 같은 조성의 값은 리뷰마다 다르다. Bai et al. 2020과 He et al. 2023은 halide와 S²⁻가 4a와 4d 자리에 섞이면 inter-cage 점프가 켜진다고 적었다. Li₅.₅PS₄.₅Cl₁.₅는 Bai et al. 2020에 10 mS/cm로, He et al. 2023의 같은 논문 안 비교에 6.41×10⁻³ S cm⁻¹로 실렸다. Nosrati et al. 2026의 Table 1은 Li₅.₄PS₄.₄Cl₁.₆을 20.2 mS cm⁻¹로 실었다. 검토 측은 같은 명목 조성을 Adeli 2019가 LiCl 석출과 함께 3.3 mS cm⁻¹로 보고했다고 짚었다. [근거: Bai et al. 2020 (`bai2020_argyrodite_review_progress`); He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`); Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`)]
 
-원자 계산을 셀 거동까지 잇는 고리는 아직 구현이 아니라 제안 단계다. Wang et al. 2025는 SSB 분야에 AI, 계산, 실험을 잇는 폐루프 인프라가 아직 없다고 적었다. Zhang et al. 2026은 MLP 결과를 상위 모델로 넘길 때 불확실도와 민감도를 함께 보고하고 추적자 확산도와 화학 확산계수를 구분하라고 적었지만, 어느 플랫폼도 모든 검증 단계를 마치지 않았다고 스스로 밝혔다. Kansara et al. 2026의 검토 측도 닫힌 고리가 실제로 구현됐다는 주장의 근거가 약하다고 본다. Zhang et al. 2026의 구분에 따르면 우리 UMA-MD의 D와 σ도 연속체 입력으로 그대로 넘길 수 없다. [근거: Wang et al. 2025 (`wang2025_ai_ecosystems_electrolyte_interface_ssb`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`); Zhang et al. 2026 (`zhang2026_ai_cross_scale_simulation_li_battery_review`)]
+계산과 셀을 잇는 최근 리뷰들은 MLIP 결과를 그대로 넘기지 말라는 규율을 세운다. Wu et al. 2026은 범용 uMLIP의 힘 RMSE를 40–80 meV/Å 수준으로 적었다. 같은 리뷰는 낮은 RMSE가 동역학 물성의 정확도를 보장하지 않는다고 못박았다. Zhang et al. 2026은 추적자 확산도와 화학 확산계수를 구분하라고 적었고, 어느 플랫폼도 모든 검증 단계를 마치지 않았다고 스스로 밝혔다. 검토 측은 Kansara et al. 2026이 제안한 닫힌 고리도 끝까지 돈 사례가 없다고 보며, 우리 UMA-MD의 D와 σ도 연속체 입력으로 그대로 넘길 수 없다. [근거: Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`); Zhang et al. 2026 (`zhang2026_ai_cross_scale_simulation_li_battery_review`); Kansara et al. 2026 (`kansara2026_experiment_computation_integration_assb_review`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 무기 Li SE의 상온 Li⁺ 전도도 수준 | 10 mS/cm | Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) |
-| 황화물 전고체 셀의 전체 저항 | 350–450 Ω cm² | Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`) |
-| 황화물 SE의 계산 환원 전위(Li₆PS₅Cl 등) | 1.7 V | Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`) |
-| LPSCl의 계산 산화 개시 전압 | 2.3 V | Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`) |
-| 황화물과 산화물 양극의 반응 구동력 | >300 meV/atom | Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`) |
-| 무기 Li SE의 임계전류밀도(상온) | ≤ 0.3 mA/cm² | Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) |
-| Li 금속 음극 SSB의 부피 에너지 변화(어림) | +70 % | Janek · Zeier 2016 (`janek2016_solid_future_battery_development`) |
-| 범용 uMLIP의 힘 RMSE(분포 안 시험셋) | 40–80 meV/Å | Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`) |
+| Li⁺ 고체전해질 상온 거시 전도도 | 10 mS/cm | Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) |
+| 황화물 SE 계산 산화 전위 | 2.4 V | Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`) |
+| LPSCl 산화 개시 전압(grand potential) | 2.3 V | Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`) |
+| β-Li3PS4 황화물 셀 전체 저항 | 350–450 Ω cm² | Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`) |
+| 무기 Li SE 임계전류밀도(상온) | ≤ 0.3 mA/cm² | Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) |
+| argyrodite LPSX Young's modulus | 22.1–30.0 GPa | Bai et al. 2020 (`bai2020_argyrodite_review_progress`) |
+| Li₅.₄PS₄.₄Cl₁.₆ 다른 보고 전도도 | 3.3 mS cm⁻¹ | Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`) |
+| 범용 uMLIP 힘 RMSE | 40–80 meV/Å | Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`) |
 
 ### 아직 열린 문제
 
-- 열역학 반응에너지가 계면이 부동태로 멈출지, 얼마나 빨리 자랄지까지 순서짓는지는 답이 없다. Wang et al. 2025의 검토 측은 세 분류의 반응에너지 범위가 겹친다고 보고, Wu et al. 2026은 열화의 속도와 최종 형태를 운동학 인자가 지배한다고 적었다. [근거: Wang et al. 2025 (`wang2025_ai_ecosystems_electrolyte_interface_ssb`); Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`)]
-- 할라이드 치환이 황화물의 산화 한계를 올리는지는 정리되지 않았다. Nosrati et al. 2026은 above 4.8 V vs Li⁺/Li까지 오른다고 적었지만 같은 리뷰의 다른 쪽은 열역학 상한을 ≈1.6–2.3 V로 적었다. 우리 grand-potential onset은 comp1과 modelc 모두 2.256 V로, 할라이드 치환이 산화 한계를 올린다는 서술과 맞지 않는다. [근거: Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`)]
-- Monroe–Newman 기준을 대신할 Li 성장 판정 지표는 정해지지 않았다. Alharbi 2026은 풀셀 CCD를 주된 서술자로 쓰자고 제안했고, Kim et al. 2021은 입계, 기공, 전자전도, 파괴인성을 실제 변수로 꼽았다. 검토 측은 Famprikis et al. 2019가 파괴인성을 결정 인자로 올려놓고 값은 하나도 주지 않았다고 본다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Alharbi 2026 (`alharbi2026_coupled_design_ultrathin_composite_se_review`)]
-- 우주 임무 조건에서 전고체전지가 얼마나 버티는지는 비행 자료로 확인되지 않았다. 제트추진연구소 평가팀은 2017년 전고체를 장기 개발 대상으로 분류했고, Yost 외 2026은 국제우주정거장 시험 기간을 434일로 적었지만 셀 온도나 용량 유지율은 제시하지 않았다. [근거: Energy Storage Technologies for Future … (`nasa_jpl_d101146_energy_storage`); Yost · Kempa · Burkhard 외 2026 (`yost2026_nasa_smallsat_soa_power`)]
+- 계산한 황화물 안정창을 최악 시나리오로 읽을지, 실제 창의 과소평가로 읽을지 정해지지 않았다. Xiao et al. 2020은 실험값이 grand-potential 창과 topotactic 창 사이에 떨어져야 한다고 보았다. Dutra et al. 2025는 간접 분해 경로 때문에 실제 창이 더 넓을 수 있다고 적었다. [근거: Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`)]
+- 할라이드 치환이 산화 한계를 올리는지는 엇갈린다. Nosrati et al. 2026은 산화 한계가 above 4.8 V vs Li⁺/Li까지 오른다고 적었다. 그러나 같은 리뷰는 LPSCl 등의 열역학 상한을 ≈1.6–2.3 V로 적었다. 우리 grand-potential onset은 comp1과 modelc 모두 2.256 V이고 VBM도 모두 S 3p여서, 원문 서술과 맞지 않는다. [근거: Nosrati et al. 2026 (`nosrati2026_anion_engineering_sulfide_se_review`)]
+- 계면상이 부동태로 멈추는지, 얼마나 빨리 자라는지는 계산으로 판정할 방법이 정해지지 않았다. 우리 0 K hull grand-potential 방법은 반응이 일어나는가에만 답한다. 검토 측은 Wang et al. 2025가 실은 분류에서 세 분류의 ΔE_rxn 범위가 겹친다고 본다. 그래서 열역학 반응에너지가 운동학 결과를 순서짓지 못한다고 읽는다. [근거: Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`); Wang et al. 2025 (`wang2025_ai_ecosystems_electrolyte_interface_ssb`)]
+- 저온과 우주 환경에서 황화물 전고체 셀의 실증 자료는 비어 있다. 제트추진연구소 평가 보고서에는 가열 없이 방치한 Li₆PS₅Cl 전지를 다시 데웠을 때 용량이 얼마나 회복됐는지 보여 주는 자료가 없다. Yost et al. 2026이 인용한 국제우주정거장 434일 시험에는 셀 온도와 용량 유지율이 없다. [근거: Energy Storage Technologies for Future … (`nasa_jpl_d101146_energy_storage`); Yost · Kempa · Burkhard 외 2026 (`yost2026_nasa_smallsat_soa_power`)]
 
 ### 먼저 읽을 논문
 
-1. Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) — 이온수송, 전기화학 안정성, 역학, 공정의 네 기둥으로 분야의 축을 세운 리뷰라서, 수치 출처가 아니라 틀로 먼저 읽는다.
-2. Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`) — 계면 계산의 네 층이 각각 무엇의 상한과 하한인지 밝히고 실험과 대조해, 계산 창과 분해산물을 읽는 기준을 준다.
-3. Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`) — 황화물 전고체전지의 양극과 음극 계면을 화학, 전기화학, 물리 접촉, 기계의 네 갈래로 나누고 코팅 요건까지 한곳에 모았다.
-4. He et al. 2023 (`he2023_halogen_chemistry_solid_electrolytes`) — 아지로다이트 전도도를 자리 무질서로 설명하는 계보를 정리했고, 검토 측이 원전과 대조해 옮김이 정확하다고 확인한 대목이 있다.
-5. Dutra et al. 2025 (`dutra2025_atomistic_modelling_ml_se_review`) — 원자단위 계산 문헌을 이온전도 기전, 상형성과 안정성, 계면의 세 축으로 정리한 분야 지도라서 계산 쪽 문헌의 자리를 잡아 준다.
+1. Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`) — 수송, 안정성, 역학, 공정의 네 기둥으로 분야의 축을 정의하므로 다른 리뷰를 읽는 틀이 된다.
+2. Nolan et al. 2018 (`nolan2018_computation_accelerated_design_review`) — AIMD와 grand-potential 열역학의 정의, 황화물 창, 계면 세 유형을 한곳에 모았다.
+3. Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`) — 계산 모델을 최악과 최선 시나리오로 줄 세우고, 예측한 분해산물을 실험과 대조한다.
+4. Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`) — 양극 계면 반응, CV 창의 과대평가, 코팅 요건을 실험 설계와 함께 정리했다.
+5. Wu et al. 2026 (`wu2026_ml_driven_electrolyte_interface_design_review`) — MLIP 정확도 대역과 세 단계 검증, 열역학 너머의 계면 판정 쟁점을 다룬다.
 
-## 이 장의 논문 (23편)
+## 이 장의 논문 (25편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -96,6 +96,8 @@ MLIP은 AIMD의 크기와 시간 한계를 넘게 해 주지만, 학습 오차�
 | `nosrati2026_anion_engineering_sulfide_se_review` | Nosrati et al. 2026 | Anion Engineering of Sulfide Solid Electrolytes: From Fundamentals to High‐Performance All‐Solid‐State Batteries | 단일 음이온 치환은 한 성질을 올리고 다른 성질에서 손해를 보며, 기능을 나눠 맡기는 공도핑이 그 손해를 피한다고 원문은 정리했다. |
 | `oginni2026_computational_design_review` | Oginni et al. 2026 | Computational design of quantum and functional materials for next generation electronic and energy technologies | DFT, beyond-DFT, MD·MC, ML, 양자컴퓨팅을 정확도와 비용의 계층으로 묶었지만 정량 비교와 방법 파라미터는 없는 개관 리뷰다. |
 | `pandey2026_mxene_ion_conducting_interfaces_ssb_review` | Pandey et al. 2026 | Two‐Dimensional MXenes for Ion‐Conducting Interfaces in Solid‐State Energy Storage Systems | MXene을 고분자 전해질 충전재, 금속 음극 계면층, 다가 이온 숙주로 묶은 리뷰지만 무기 SSE의 1차 근거는 얇다. |
+| `sagagi2026_na_ssb_defect_interface_engineering_review` | Sagagi et al. 2026 | Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries | Na 고체전지 성능은 결함, 결정립계, 계면, 기계의 결합이 정하며, 원문은 정량 값 없이 원리와 보고 체크리스트만 낸다. |
+| `wang2026_boundary_interphases_ssb_review` | Wang et al. 2026 | Boundary Interphases in Solid‐State Batteries: From Structural Defects to Design Elements | 고체전지의 결정립계, 입자 접촉, SEI와 CEI를 진화하는 경계 상간 하나로 묶고, 해로운 상간을 기능성 상간으로 바꾸는 것을 설계 원리로 제안한 리뷰다. |
 | `wu2026_ml_driven_electrolyte_interface_design_review` | Wu et al. 2026 | Machine Learning‐Driven Design of Electrolytes and Interfaces for Solid‐State Lithium Batteries: Progress and Outlook | 고체 리튬전지 전해질과 계면의 ML 연구를 정리하며, 정적 계면에너지만으로는 계면 품질을 판정할 수 없다고 주장한 리뷰다. |
 | `yost2026_nasa_smallsat_soa_power` | Yost · Kempa · Burkhard 외 2026 | State-of-the-Art Small Spacecraft Technology | 상용 리튬이온 셀은 여러 임무에 쓰였지만, 보고서가 전고체전지의 비행 근거로 인용한 것은 국제우주정거장 시험 한 건이다. |
 | `zhang2026_ai_cross_scale_simulation_li_battery_review` | Zhang et al. 2026 | AI-Driven Cross-Scale Simulation of Lithium Batteries | AI로 원자에서 셀까지 잇는 사례를 184 편으로 정리했고, 쓸모 있는 것은 사례보다 불확실도와 정의에 관한 규율이다. |

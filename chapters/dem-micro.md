@@ -4,74 +4,71 @@
 
 > 공극률, 굴곡도, 이온 · 전자 경로의 연결성.
 
-## 장 서문 — 복합양극 이온 수송은 SE 연결과 접촉이 정한다
+## 장 서문 — SE 망의 연결과 접촉이 복합양극 이온 수송을 정한다
 
-*읽기 카드 100편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 100편을 엮어 쓴 글 · 항목 29개 중 29개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
-복합양극에서 이온과 전자의 수송이 미세구조의 어느 성질에 묶여 있는지가 이 갈래의 질문이다. 그 수송을 어떤 τ로 재고 부를지도 함께 묻는다. [근거: Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`); Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`); Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`)]
+복합양극 미세구조 연구가 묻는 것은 고체전해질과 활물질 입자망이 이온과 전자를 얼마나 잘 잇는가다. 측정과 계산은 CAM 분율이 오르고 공극이 남을수록 이온 경로가 먼저 막힌다는 데에 모인다. [근거: Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`); Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`); Kim et al. 2024 (`kim2024_carbon_volumetric_occupation_se_domain`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`)]
 
-두 가지에서는 여러 논문이 같은 쪽을 가리킨다. 첫째, 접촉 항이 없는 영상 연속체 계산은 상한 쪽 값을 낸다. 둘째, SE 분율이 줄거나 공극이 SE 통로를 끊으면 이온 τ가 가파르게 커진다. [근거: Bielefeld et al. 2019 (`bielefeld2020_effective_ionic_conductivity_binder`); Kodama et al. 2020 (`kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation`); Lee et al. 2026 (`lee2026_unveiling_ptfe_dry_electrode_digital_twin`); Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`); Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`); Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`)]
+남은 쟁점은 굴곡도의 정의, 접촉 저항을 뺀 연속체 계산의 편향, 두께 방향 반응 분포처럼 한 값으로 담기 어려운 부분이다. [근거: Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`); Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`); Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`); Kim et al. 2026 (`kim2026_operando_neutron_thick_nmc811_interior_hotspot`)]
 
-측정법과 정규화가 다르면 같은 이름의 τ라도 숫자를 나란히 놓을 수 없다. 두께 방향 반응 분포와 접촉 저항의 크기는 아직 엇갈린다. [근거: Landesfeind et al. 2016 (`landesfeind2016_tortuosity_eis_electrodes_separators`); Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`); Stavola et al. 2023 (`stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity`); Ji et al. 2025 (`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`); Kim et al. 2026 (`kim2026_operando_neutron_thick_nmc811_interior_hotspot`); Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`)]
+### 굴곡도 정의의 갈림
 
-### τ는 무엇을 재나
+굴곡도라는 이름 아래 서로 다른 양이 섞여 있다. Shen · Chen 2007은 경로비를 쓰면 그 제곱으로, 이미 제곱한 인자를 쓰면 그 인자로 자유 확산계수를 나눌 때 같은 공극수 확산계수가 나온다고 정리했다. Tjaden et al. 2018은 같은 시료에서 flux 기반 값이 기하 기반 값보다 높다고 적었고, 검토 측은 세 쌍에서 그 비를 1.24–1.59배로 계산했다. 검토 측은 Choi et al. 2018의 L/H 값과 Lee et al. 2026의 경로 길이 비를 수송 tortuosity와 다른 양으로 본다. [근거: Shen · Chen 2007 (`shen2007_tortuosity_diffusion_critical_review`); Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`); Choi et al. 2018 (`choi2018_fibsem_3d_composite_cathode_microstructure_tpb_pore_decomposition`); Lee et al. 2026 (`lee2026_unveiling_ptfe_dry_electrode_digital_twin`)]
 
-같은 시료라도 τ를 어떻게 정의하느냐에 따라 값이 체계적으로 갈린다. Tjaden et al. 2018은 τ와 τ²가 섞여 쓰인다고 정리했다. 같은 리뷰는 같은 시료에서 flux 기반 값이 기하 기반 값보다 높다고 적었다. 검토 측은 같은 시료 세 쌍에서 flux τ가 기하 τ의 1.24–1.59 배라고 계산했다. Landesfeind et al. 2016도 원문 Eq. 5의 τ가 다른 문헌에서는 흔히 τ²로 나타난다고 적었다. [근거: Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`); Landesfeind et al. 2016 (`landesfeind2016_tortuosity_eis_electrodes_separators`)]
+관통형 τ와 차단 임피던스의 τ_e도 구조에 따라 갈린다. Nguyen et al. 2020의 두 층 구조에서 관통형 τ는 7.4로 방향과 무관했지만 τ_e는 조밀층 위치에 따라 4.0과 11.9로 갈렸다. Morasch et al. 2018은 총 이온 저항이 같아도 고저항층이 분리막 쪽이면 차단 EIS의 겉보기 τ가 커진다고 보였다. Kaiser et al. 2018에서는 ε 0.3에서 TLM 값이 Li⁺ 전류 값보다 거의 한 자릿수 높았고, 검토 측은 두 방법이 경계조건이 달라 다른 양을 잰다고 본다. [근거: Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`); Morasch et al. 2018 (`morasch2018_binder_gradient_impedance_tortuosity`); Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`)]
 
-기하 굴곡도와 수송 굴곡도 사이의 격차는 협착이 메운다는 해석이 액체 격막 연구에서 나왔다. Wiedenmann et al. 2013의 여덟 시료에서 τ_geo는 1.62–1.87로 평평했지만 EIS로 역산한 τ_elc는 2.02–5.61로 퍼졌다. Holzer et al. 2013은 이 격차를 협착 δ로 보고 기하 β와 경험 사인식으로 이었다. 검토 측은 이 사인식을 같은 8개 시료로 맞춘 휴리스틱으로 본다. [근거: Wiedenmann et al. 2013 (`wiedenmann2013_pore_structure_ion_conductivity_ceramic_diaphragms`); Holzer et al. 2013 (`holzer2013_constrictivity_effective_transport_porous_layers`)]
+### 연속체와 접촉망
 
-관통형 τ와 차단형 τ_e도 같은 양이 아니다. Nguyen et al. 2020은 전극 수송을 차단 임피던스의 τ_e로 재라고 권했다. 두 층 구조를 뒤집으면 τ_e만 4.0에서 11.9로 바뀌었다. 검토 측은 이 권고가 실제 전극 성능으로 입증되지 않았다고 본다. [근거: Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`)]
+접촉 저항이 없는 복셀 연속체 계산은 실측보다 높은 전도도를 내는 쪽으로 기운다. Kodama et al. 2020은 누른 채 찍은 CT 계산이 실측과 거의 같다고 결론지었지만, 검토 측은 그림에서 읽은 비가 8.7 MPa의 1.80에서 104 MPa의 1.07로 좁혀져 고압에서만 그 결론이 받쳐진다고 본다. Ketter et al. 2025의 저항망은 σ를 로그 척도에서 따라갔으나 φ_NCM ≥ 60 %에서 σ_ion을 10.7–58× 과대 예측했다. Lee et al. 2026의 재구성 위 계산도 실측보다 높은 σ_ion을 냈고, 검토 측은 실측 상승에 상대밀도 몫이 섞여 있다고 본다. [근거: Kodama et al. 2020 (`kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation`); Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`); Lee et al. 2026 (`lee2026_unveiling_ptfe_dry_electrode_digital_twin`)]
 
-### 연속체 계산의 상한
+접촉을 명시한 저항망은 반대 방향의 오차를 보인다. Bazzoun et al. 2026은 DEM 구조 위에 Holm 접촉저항과 Kirchhoff 식을 쓴 RNM을 같은 Li₆PS₅Cl/NMC811 계의 EIS와 맞댔고, 검토 측은 구속저항만 담은 RNM이 고-CAM에서 실측보다 낮다고 본다. Ohashi et al. 2020은 SE 응력을 국소 전도도로 바꾸자 계산 대 실측 비가 1.72–4.71에서 0.67–1.66으로 줄었다고 보였다. Sangrós Giménez et al. 2020은 경로 사이 교차연결을 빼서 고-CB에서 전자전도도를 과소평가한다고 원문에서 인정했다. [근거: Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`); Ohashi et al. 2020 (`ohashi2020_stress_distribution_composite_electrode_sulfide_assb`); Sangrós Giménez et al. 2020 (`sangros2020_dem_electrical_conductive_paths_assb`)]
 
-접촉 항이 없는 영상 연속체 계산은 실측보다 높은 전도도 쪽으로 치우친다. Kodama et al. 2020은 누른 채 찍은 CT 위 계산이 실측과 거의 같아 접촉 저항을 무시할 만하다고 결론지었다. 검토 측은 계산 대 실측 비가 8.7 MPa의 1.80에서 104 MPa의 1.07로 좁혀지므로, 그 결론을 고압에서만 자료가 받친다고 본다. Lee et al. 2026의 PTFE 건식 양극 재구성에서는 σ_ion 시뮬이 6.9 × 10⁻⁵ S cm⁻¹, 실측이 4.85 × 10⁻⁵ S cm⁻¹였다. 검토 측은 Bielefeld et al. 2019의 연속체 σ_eff를 SE-SE 점접촉 수렴저항이 빠진 상한으로 본다. [근거: Kodama et al. 2020 (`kodama2020_high_pressure_insitu_xct_sulfide_se_voxel_simulation`); Lee et al. 2026 (`lee2026_unveiling_ptfe_dry_electrode_digital_twin`); Bielefeld et al. 2019 (`bielefeld2020_effective_ionic_conductivity_binder`)]
+### 임피던스 판독
 
-SE 입자끼리의 접촉이 수송 τ의 큰 몫을 정한다는 증거는 압력 실험과 계산 양쪽에서 나온다. Park et al. 2022에서는 성형압을 올리자 기공은 조금만 줄었는데 tortuosity는 크게 줄었다. 원문은 이를 SE 입자 사이의 맞닿음이 나아진 결과로 읽었다. 우리 ps45 Hertz 계산에서는 SE–SE 접촉 협착이 수송 tortuosity의 73–75 %를 차지한다. 우리 수송 tortuosity는 Zhou et al. 2026의 매끈한 자이로이드 채널 값의 2.4–4.0 배다. 다만 같은 논문에서 협착 없이 눌린 기하만으로도 z tau2가 5.70에 닿는다. 그래서 우리는 기하 몫의 가능성을 한정어로 남겨 둔다. [근거: Park et al. 2022 (`park2022_am_shape_size_pressure_tortuosity_electron_blocking_al2o3`); Greenwood 1966 (`greenwood1966_constriction_resistance_microcontact_cluster_real_area`); Zhou et al. 2026 (`zhou2026_gyroid_structural_electrolyte_stiffness_ionic_tradeoff`)]
+차단 대칭셀 임피던스는 이온 저항을 떼어 내는 표준 경로지만 판독 규칙에 기댄다. Ogihara et al. 2012는 한 전극의 차단 응답 가로 폭이 Rion 전체가 아니라 Rion/3이라고 정리했다. Landesfeind et al. 2018은 1 mm 강구 packing에서 τ_EIS 1.56을 얻어 Bruggeman 1.60–1.62와 맞췄고, 같은 코팅의 단층촬영 값보다 EIS가 ~2배 큰 원인을 미해상 바인더와 탄소로 추론했다. Pouraghajan et al. 2018은 편극-중단법과 차단 전해질법이 상용 전극 넷에서 불확도 안에서 맞았다고 보고했다. [근거: Ogihara et al. 2012 (`ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity`); Landesfeind et al. 2018 (`landesfeind2018_tortuosity_impedance_vs_tomography`); Pouraghajan et al. 2018 (`pouraghajan2018_tortuosity_polarization_interrupt_vs_blocking_electrolyte`)]
 
-### SE 분율과 공극
+전고체 복합양극에서는 전자 저항이 무시되지 않아 해석 회로부터 달라진다. Siroma et al. 2016은 전자 저항을 넣은 세 줄 TLM으로 두 집전체 사이 물방울 꼴에서 이온과 전자 유효 전도도를 함께 얻었다. Asano et al. 2017은 DC와 AC가 전자 최대 5%, 이온 최대 20% 안에서 맞는다고 적었다. Minnmann et al. 2021은 42 vol% CAM에서 이온 τ² 4.3을 보고했지만, 검토 측은 인쇄된 Eq 4가 역수 오식이고 τ²가 펠릿 σ₀ 기준이라고 본다. Malifarge et al. 2017에 대해 검토 측은 해석식이 두 레일 저항의 교환에 대칭이라 독립 전자 측정 없이는 레일을 가를 수 없다고 본다. [근거: Siroma et al. 2016 (`siroma2016_ac_impedance_tlm_electron_electron_connection_effective_conductivity_assb`); Asano et al. 2017 (`asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity`); Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`); Malifarge et al. 2017 (`malifarge2017_tortuosity_symmetric_cell_impedance_tlm`)]
 
-공극이 SE 통로를 끊거나 SE가 줄면 이온 τ는 빠르게 커진다. Hlushkou et al. 2018에서 void 13.2 vol%가 든 실제 구조의 τ_diff는 1.74였다. void를 SE로 채운 가상 구조에서는 τ_diff가 1.27로 떨어졌다. 검토 측은 이 void 값이 안정화 수지를 포함한다고 지적한다. Kaiser et al. 2018의 LTO–LPSI 전극에서 맞춘 Bruggeman 지수는 5.6–5.7로 구형 입자 값보다 훨씬 컸다. [근거: Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`); Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`)]
+### SE 망을 끊는 요인
 
-CAM 분율이 높은 영역의 처방은 공극을 줄이는 입도 설계로 모인다. Minnmann et al. 2021은 CAM이 적으면 전자 경로가, 많으면 이온 경로가 막혀 비용량 최적이 두 병목 사이에 있음을 보였다. Minnmann et al. 2024는 SE 입경을 줄여 CAM 이용률을 62에서 77 %로 올렸고, 공극을 이온 수송의 주된 병목으로 꼽았다. Nam et al. 2026의 삼봉 조합과 Oh et al. 2026의 bimodal 조합은 모두 공극과 이온 굴곡도를 함께 낮췄다. Froboese et al. 2019는 입경 효과가 공정 기공을 거쳐 나타난다고 보았다. 검토 측은 그 연구에서 입경과 기공률이 함께 변해 두 효과를 가를 수 없다고 본다. [근거: Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`); Minnmann et al. 2024 (`minnmann2024_microstructure_porosity_visualization`); Nam et al. 2026 (`nam2026_particle_packing_theory_assb_composite_electrode`); Oh et al. 2026 (`oh2026_bimodal_composite_cathode`); Froboese et al. 2019 (`froboese2019_microstructure_ionic_conductivity_assb_electrode`)]
+CAM 분율이 오르면 병목이 전자에서 이온으로 넘어간다. Minnmann et al. 2021은 CAM이 적으면 전자 경로가, 많으면 이온 경로가 막힌다고 보였다. Kim et al. 2024의 펠릿 σ_ionic은 AM 80/85/90 wt%에서 0.125 / 0.0458 / 0.0138 mS/cm로 떨어졌고, Bazzoun et al. 2026의 실측도 f_CAM 70/75/80 wt%에서 0.137 / 0.101 / 0.065 mS/cm로 같은 방향이다. Cho et al. 2024는 VGCF가 전자저항을 늘 낮추지만 SE가 적은 88 wt% 전극에서는 이온 저항과 굴곡도를 키운다고 보였다. [근거: Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`); Kim et al. 2024 (`kim2024_carbon_volumetric_occupation_se_domain`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`); Cho et al. 2024 (`cho2024_conflicting_roles_conductive_additive`)]
 
-### 측정법이 가르는 값
+잔류 공극과 성형압은 SE 통로의 연결을 바꾼다. Hlushkou et al. 2018은 void를 SE로 채운 가상 구조에서 τ_diff가 1.74에서 1.27로 떨어진다고 계산했고, Minnmann et al. 2024는 SE 입경을 줄여 공극을 줄이자 CAM 이용률이 올랐다고 적었다. Park et al. 2022는 성형압을 44에서 655 MPa로 올리자 기공은 조금만 줄었는데 tortuosity가 크게 줄었다고 보고했다. Miß et al. 2026의 압밀 측정에서는 τ_eon이 대체로 한 자릿수 떨어졌지만 τ_ion은 약하게 변했고, 검토 측은 그 둔감함이 정규화의 산물일 수 있다고 본다. [근거: Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`); Minnmann et al. 2024 (`minnmann2024_microstructure_porosity_visualization`); Park et al. 2022 (`park2022_am_shape_size_pressure_tortuosity_electron_blocking_al2o3`); Miß et al. 2026 (`miss2026_pressure_tortuosity_composite_cathode_coating`)]
 
-같은 전극이라도 측정과 적합 방식에 따라 이온 저항이 달라진다. Kaiser et al. 2018에서 TLM 적합과 관통 Li⁺ 전류는 SE가 많은 전극에서 거의 같은 τ_eff를 주었다. SE가 적은 전극에서는 TLM 값이 Li⁺ 전류 값보다 거의 한 자릿수 높았다. Siroma et al. 2016의 NCM 전극에서는 같은 스펙트럼을 세 모형으로 맞추자 이온 저항이 최대 22% 갈렸다. Morasch et al. 2018의 모의에서는 총저항이 같아도 저항이 몰린 위치에 따라 겉보기 R_ion이 달라졌다. [근거: Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`); Siroma et al. 2016 (`siroma2016_ac_impedance_tlm_electron_electron_connection_effective_conductivity_assb`); Morasch et al. 2018 (`morasch2018_binder_gradient_impedance_tortuosity`)]
+### 두께 방향 반응 분포
 
-액체 전극의 비교에서도 EIS 값이 영상 값보다 크게 나왔다. Landesfeind et al. 2018에서 강구 packing의 τ_EIS 1.56은 Bruggeman 값과 맞았다. 같은 코팅의 실제 전극에서는 EIS 값이 단층촬영 값보다 ~2배 컸다. 원문은 그 원인을 미해상 바인더와 탄소로 보았고, 검토 측은 이 결론을 추론으로 본다. Asano et al. 2017의 tortuosity 4 to 6에는 식과 기공률 기준이 없어, 검토 측은 이 값을 상한으로만 읽는다. [근거: Landesfeind et al. 2018 (`landesfeind2018_tortuosity_impedance_vs_tomography`); Asano et al. 2017 (`asano2017_ncm111_li3ps4_composite_electronic_ionic_conductivity`)]
+후막 양극에서는 두께 방향 반응 위치가 조성과 전류에 따라 바뀐다. Stavola et al. 2023은 탄소 없는 NMC111–LPSC 양극에서 CAM 70 wt%는 집전체 쪽이, 80 wt%는 분리막 쪽이 먼저 반응한다고 보였다. Kim et al. 2026의 중성자 영상에서는 0.5 mA cm⁻²의 반응이 가운데 띠에 몰렸고 1.0 mA cm⁻²에서는 SE 계면 쪽에 Li 결핍 띠가 생겼다. Adam et al. 2026의 모형도 충전 중 양 끝보다 중앙이 더 고갈되는 분포를 재현했다. [근거: Stavola et al. 2023 (`stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity`); Kim et al. 2026 (`kim2026_operando_neutron_thick_nmc811_interior_hotspot`); Adam et al. 2026 (`adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model`)]
 
-### 탄소 도전재의 득실
-
-도전재는 전자 경로를 잇지만 SE 영역을 차지해 이온 경로를 막는다. Reisacher et al. 2023은 LPSCl–C65 매트릭스의 전자 percolation 임계를 약 4 wt%로 정했다. Cho et al. 2024에서 VGCF는 두 조성 모두에서 전자저항을 낮췄다. 그러나 SE가 적은 88 wt% 전극에서는 이온 저항, 계면 저항, 굴곡도를 키우고 LPSCl 분해를 가속했다. Kim et al. 2024는 carbon이 SE 도메인을 부피로 점유한다고 보았고, 섬유형 carbon이 SE와 덜 닿아 σ_ionic을 지켰다고 보고했다. [근거: Reisacher et al. 2023 (`reisacher2023_percolation_sulfide_carbon_matrix`); Cho et al. 2024 (`cho2024_conflicting_roles_conductive_additive`); Kim et al. 2024 (`kim2024_carbon_volumetric_occupation_se_domain`)]
-
-탄소가 없으면 활물질 입자끼리의 전자 접촉이 용량을 정한다. Strauss et al. 2018의 탄소 없는 NCM622 양극에서는 입자가 클수록 첫 충전 용량이 줄었다. 같은 양극에서 크기에 따라 떨어진 것은 이온이 아니라 전자 부분 전도도였다. SE 코팅에 도전재를 섞은 Kim et al. 2025에서는 Super P가 코팅층 전자전도도를 3.3×10⁻²에서 1.0×10⁻⁵ S/cm로 떨어뜨렸고, VGCF는 전도도를 지켰다. 섬유 접합 하나의 저항도 크게 흩어진다. Li et al. 2026은 한 MWCNT 쌍 안에서 2.2 × 10³에서 5.6 × 10⁴ Ω까지의 산포와 열린 회로 한 건을 보고했다. [근거: Strauss et al. 2018 (`strauss2018_cam_particle_size_inactive_ncm622_electronic_percolation`); Kim et al. 2025 (`kim2025_conductive_agent_se_coating_cathode`); Li et al. 2026 (`li2026_insitu_em_mwcnt_contact_transport`)]
+SE를 분리막 쪽에 몰면 고율 용량이 오른다는 실험이 두 편 있다. Ji et al. 2025는 정방향 양극의 2C 방전 용량이 균일 전극의 171%라고 보고했지만, 검토 측은 원자료로 이 비를 재현하는 방식을 찾지 못했다. Luan et al. 2025에서는 SE를 분리막쪽에 둔 positive가 204.7 mAh g⁻¹로 uniform의 186.1 mAh g⁻¹보다 높았다. Nguyen et al. 2020과 Morasch et al. 2018이 보인 대로 관통형 τ는 층 순서를 뒤집어도 변하지 않아 이런 차이를 담지 못한다. [근거: Ji et al. 2025 (`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`); Luan et al. 2025 (`luan2025_graded_cathode_400whkg_pouch`); Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`); Morasch et al. 2018 (`morasch2018_binder_gradient_impedance_tortuosity`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| 실제 구조 τ_diff, LCO–LPSI 양극 | 1.74 | Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`) |
-| 이온 τ², 42 vol% NCM-622 | 4.3 | Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`) |
+| NCM-622 42 vol% 이온 τ² | 4.3 | Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`) |
+| LPSI/LCO 양극 τ_diff, void 포함 | 1.74 | Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`) |
+| LPSCl/NMC811 실측 σ_ion, 400 MPa | 0.137 / 0.101 / 0.065 mS/cm | Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) |
+| φ_NCM ≥ 60 % 저항망 σ_ion 과대 배수 | 10.7–58× | Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`) |
 | NCA 전극 τ_EIS (액체 LIB) | 4.0 ± 0.05 | Landesfeind et al. 2018 (`landesfeind2018_tortuosity_impedance_vs_tomography`) |
-| 2층 구조 τ_e, 조밀층 위치별 | 4.0 / 11.9 | Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`) |
+| 두 층 구조 τ_e, 조밀층 위치별 | 4.0 / 11.9 | Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`) |
 | LPSCl+C65 전자 percolation 임계 | 3 < p_c < 5 wt% | Reisacher et al. 2023 (`reisacher2023_percolation_sulfide_carbon_matrix`) |
-| 고-NCM 저항망 σ_ion 과대 배수 | 10.7–58× | Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`) |
-| LPSCl/NMC811 σ_ion 실측, 400 MPa | 0.137 / 0.101 / 0.065 mS/cm | Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) |
+| 92 wt% 단일 4 μm 전극 2D τ | 19.0±3.8 | Nam et al. 2026 (`nam2026_particle_packing_theory_assb_composite_electrode`) |
 
 ### 아직 열린 문제
 
-- 후막 양극에서 어느 깊이가 먼저 반응하는지는 논문마다 다르게 보고됐다. Stavola et al. 2023은 CAM 70 wt%에서는 집전체 쪽이, 80 wt%에서는 분리막 쪽이 먼저 반응했다고 보고했다. Ji et al. 2025는 전해질막 쪽에서 리튬이 먼저 빠졌다고 보았다. Adam et al. 2026과 Kim et al. 2026은 중앙 쪽의 고갈이나 반응을 보고했다. 검토 측은 Kim et al. 2026의 가운데 최대가 해상도에서 생겼을 수 있다고 본다. [근거: Stavola et al. 2023 (`stavola2023_thick_nmc111_lpscl_lithiation_gradient_tortuosity`); Ji et al. 2025 (`ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode`); Adam et al. 2026 (`adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model`); Kim et al. 2026 (`kim2026_operando_neutron_thick_nmc811_interior_hotspot`)]
-- 고-CAM 조성에서 저항망 모형은 서로 반대 방향으로 실측과 어긋난다. Ketter et al. 2025의 voxel 저항망은 φ_NCM ≥ 60 %에서 σ_ion을 실측보다 10.7–58× 크게 냈다. 검토 측은 Bazzoun et al. 2026의 RNM이 고-CAM에서 실측보다 낮게 나온다고 본다. 고-CAM 실측에 맞추려면 접촉을 어느 크기로 넣어야 하는지는 정해지지 않았다. [근거: Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`)]
-- 압력이 이온 τ를 얼마나 바꾸는지도 엇갈린다. Park et al. 2022에서는 성형압이 오르면 tortuosity가 크게 줄었다. Miß et al. 2026의 가압 중 측정에서는 τ_ion이 약하게만 변했다. 검토 측은 후자의 둔감함이 같은 압력의 순수 펠릿 σ로 정규화해서 생겼을 수 있다고 본다. [근거: Park et al. 2022 (`park2022_am_shape_size_pressure_tortuosity_electron_blocking_al2o3`); Miß et al. 2026 (`miss2026_pressure_tortuosity_composite_cathode_coating`)]
-- SE 입계의 몫은 계산과 측정이 다르게 본다. Islam et al. 2026의 2D 계산에서는 입계만으로 임피던스가 거의 변하지 않았다. Choi et al. 2024는 순수 SE 펠릿에서도 입계가 이온 저항의 대부분을 차지한다고 보고했다. Kim et al. 2025의 임피던스 분리는 입계 저항이 bulk와 맞먹는다고 보고했다. 검토 측은 앞의 계산 결론을 입계를 표현한 방식에서 생긴 결과로 본다. [근거: Islam, Katsube, Ji 2026 (`islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell`); Choi et al. 2024 (`interfacial_impedance_formulation_assb_cathode`); Kim et al. 2025 (`kim2025_impedance_decoupling_tlm_assb`)]
+- 고-CAM 영역의 이온전도도는 접촉 없는 복셀 저항망이 위로, 구속저항만 담은 DEM 저항망이 아래로 빗나가 어느 쪽도 실측을 맞추지 못한다. [근거: Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`); Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`)]
+- 입계의 몫은 카드끼리 엇갈린다. Choi et al. 2024와 Kim et al. 2025는 SE 입계 저항이 크다고 보고, Neumann et al. 2021도 입계를 넣어야 실험 자릿수에 다가간다고 적었다. Islam, Katsube, Ji 2026은 입계 단독 효과가 거의 없다고 계산했지만 검토 측은 이를 GB 표현 방식의 산물로 본다. [근거: Choi et al. 2024 (`interfacial_impedance_formulation_assb_cathode`); Kim et al. 2025 (`kim2025_impedance_decoupling_tlm_assb`); Neumann et al. 2021 (`neumann2021_garnet_3d_structure_grain_boundaries_li_transport`); Islam, Katsube, Ji 2026 (`islam2026_microstructure_resolved_impedance_lpscl_symmetric_cell`)]
+- 관통형 τ 대신 τ_e를 쓰라는 Nguyen et al. 2020의 권고는 실제 전극 성능으로 검증되지 않았다. Kaiser et al. 2018에서는 SE가 적을 때 TLM 값과 Li⁺ 전류 값이 크게 갈려, 전고체 복합양극에서 어느 값을 기준으로 삼을지 정해지지 않았다. [근거: Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`); Kaiser et al. 2018 (`kaiser2018_ion_transport_limitations_assb_sulfide_electrodes`)]
+- 후막 양극의 가운데 반응대가 실제인지는 아직 열려 있다. 검토 측은 Kim et al. 2026의 가운데 최대 모양을 해상도가 만들 수 있다고 보며, Adam et al. 2026의 굴곡도는 단일 단면에서 나와 입체 경로로 환산할 근거가 없다고 본다. [근거: Kim et al. 2026 (`kim2026_operando_neutron_thick_nmc811_interior_hotspot`); Adam et al. 2026 (`adam2026_operando_neutron_radiography_thick_ssb_cathode_transport_model`)]
 
 ### 먼저 읽을 논문
 
-1. Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`) — τ와 τ², 기하 계열과 flux 계열을 가르는 용어 지도를 먼저 준다.
-2. Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`) — 관통형 τ와 차단형 τ_e가 언제 갈리는지 보여 줘 측정값을 읽는 기준이 된다.
-3. Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`) — 황화물 복합양극에서 이온과 전자 병목을 같은 계로 잰 기준 실측이다.
-4. Hlushkou et al. 2018 (`hlushkou2018_void_space_ion_transport_assb_cathode`) — 공극을 SE로 채운 가상 구조와 실제 구조를 비교해 공극이 이온 경로를 끊는 정도를 보여 준다.
-5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 구조, 저항망, EIS 실측을 같은 LPSCl/NMC811 계에서 이어 계산과 실측의 거리를 보여 준다.
+1. Tjaden et al. 2018 (`tjaden2018_tortuosity_review_calculation_approaches`) — τ와 τ², 기하 계열과 flux 계열을 가르는 기준을 먼저 세워 준다.
+2. Nguyen et al. 2020 (`nguyen2020_electrode_tortuosity_factor`) — 관통형 τ와 차단형 τ_e가 언제 갈리는지 같은 구조에서 보여 준다.
+3. Minnmann et al. 2021 (`minnmann2021_jes_charge_transport_bottlenecks`) — 황화물 복합양극에서 CAM 분율에 따른 이온과 전자 병목을 함께 잰 기준 실험이다.
+4. Ketter et al. 2025 (`ketter2025_resistor_network_models_predict_transport_properties`) — 접촉 없는 저항망이 어디까지 맞고 고-NCM에서 어떻게 빗나가는지 보여 준다.
+5. Bazzoun et al. 2026 (`bazzoun2026_dem_fem_rnm_ionic`) — DEM 구조 위 접촉 저항망을 같은 계의 EIS와 맞대 반대 방향의 편향을 드러낸다.
 
 ## 이 장의 논문 (100편)
 
@@ -88,7 +85,7 @@ CAM 분율이 높은 영역의 처방은 공극을 줄이는 입도 설계로 �
 | `nirmalraj2009_swcnt_network_junction_resistance` | Nirmalraj et al. 2009 | Electrical Connectivity in Single-Walled Carbon Nanotube Networks | 전도성 AFM으로 잰 SWCNT 접합 저항은 다발 크기와 화학 처리에 따라 크게 달랐고, 필름 전도도는 그 역수에 비례했다. |
 | `thorat2009_quantifying_tortuosity_porous_liion` | Thorat et al. 2009 | Quantifying tortuosity in porous Li-ion battery materials | 액체 LIB 활물질 막의 τ는 τ = 1.8 ε^−0.53으로 맞고, 지수는 Bruggeman과 같지만 값은 거의 두 배다. |
 | `ziegel2010_surface_area_measure_digitizations` | Ziegel · Kiderlen 2010 | Estimation of surface area and surface area measure of three-dimensional sets from digitizations | 2×2×2 배치 수에 가중을 주는 국소 넓이 추정기는 점근 최악 상대오차 3.98 %가 한계이고, 같은 배치 수로 법선 분포도 추정한다. |
-| `chen2011_percolation_micromodel_composite_electrode` | Chen et al. 2011 | Percolation micro-model to predict the effective properties of the composite electrode with poly-dispersed particle sizes | 다분산 복합전극을 닫힌식 percolation 모델로 풀었다. PSD가 넓으면 TPB는 줄고, 임계는 낮아지며, 입자 간 이온전도는 오른다. |
+| `chen2011_percolation_micromodel_composite_electrode` | Chen et al. 2011 | Percolation micro-model to predict the effective properties of the composite electrode with poly-dispersed particle sizes | 다분산 입경을 닫힌식 percolation 미시모델로 풀면 분포 폭이 커질수록 TPB 최댓값은 줄고 percolation 임계는 낮아진다. |
 | `ender2011_3d_reconstruction_composite_cathode` | Ender et al. 2011 | Three-dimensional reconstruction of a composite cathode for lithium-ion cells | FIB/SEM 재구성으로 카본블랙, LiFePO₄, 기공을 나눴고, 세 굴곡도 중 FEM 값이 가장 믿을 만하다고 원문은 판정했다. |
 | `ogihara2012_porous_electrode_eis_symmetric_cell_ionic_resistance_tortuosity` | Ogihara et al. 2012 | Theoretical and Experimental Analysis of Porous Electrodes for Lithium-Ion Batteries by Electrochemical Impedance Spectroscopy Using a Symmetric Cell | 한 전극의 차단 응답에서 고주파 절편과 저주파 수직 가지 사이의 가로 폭은 기공 이온저항 Rion 전체가 아니라 Rion/3이다. |
 | `ebner2013_srxtm_nmc_cathode_microstructure_open_dataset_segmentation` | Ebner et al. 2013 | X‐Ray Tomography of Porous, Transition Metal Oxide Based Lithium Ion Battery Electrodes | NMC111 양극 열여섯 개를 입자 단위로 분할해 공개했고, 압연은 탄소와 바인더 함량보다 기공률을 크게 바꾸고 2000 bar에서 큰 입자를 깨뜨렸다. |
@@ -145,9 +142,9 @@ CAM 분율이 높은 영역의 처방은 공극을 줄이는 입도 설계로 �
 | `interfacial_impedance_formulation_assb_cathode` | Choi et al. 2024 | Formulating Interfacial Impedances for Designing High-Energy and High-Power All-Solid-State Battery Cathodes | 복합 양극의 낮은 이온전도는 SE 입계 저항 때문이고, 입경에 따른 입계 저항과 전하전달 저항의 trade-off는 bimodal CAM으로 풀린다. |
 | `kim2024_carbon_volumetric_occupation_se_domain` | Kim et al. 2024 | Accelerated Degradation of All‐Solid‐State Batteries Induced through Volumetric Occupation of the Carbon Additive in the Solid Electrolyte Domain | 도전 carbon은 SE 도메인을 부피로 점유해 Li⁺ 경로를 막고 SE 산화분해를 촉매하며, 섬유형 carbon이 이를 줄인다. |
 | `minnmann2024_microstructure_porosity_visualization` | Minnmann et al. 2024 | Editors’ Choice—Visualizing the Impact of the Composite Cathode Microstructure and Porosity on Solid-State Battery Performance | SE 입경을 줄이면 복합 양극이 균질해져 공극과 이온 굴곡도가 줄고, CAM-ISE 계면과 CAM 이용률이 늘어난다. |
-| `nisar2024_dem_effective_electrical_conductivity_sps` | Nisar et al. 2024 | Discrete element model for effective electrical conductivity of spark plasma sintered porous materials | 부피보존 neck 반경과 neck 내부 입계 저항을 넣은 DEM 저항망이 SPS 소결 NiAl의 실측 전기전도도와 근사 일치했다. |
+| `nisar2024_dem_effective_electrical_conductivity_sps` | Nisar et al. 2024 | Discrete element model for effective electrical conductivity of spark plasma sintered porous materials | 소결 neck 컨덕턴스로 만든 DEM 저항망은 neck 내부 입계 저항을 더했을 때 SPS 다공성 NiAl의 실측 전도도를 근사적으로 재현했다. |
 | `bazzoun2025_dem_parameter_sensitivity_assb_cathode` | Bazzoun et al. 2025 | Parameter sensitivity analysis and calibration of a discrete element model for optimizing all-solid-state-battery cathode microstructures | 강체구 DEM에서 μ_CAM-SE가 percolation과 공극률에 가장 민감했고, 모델은 고-CAM 로딩에서 실험과 어긋났다. |
-| `huang2025_dem_lbm_heat_conduction_composite_cathode` | Huang et al. 2025 | Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries | DEM으로 만든 LCO/LLZO 복합 양극에서 LBM으로 구한 유효 열전도도는 공극률, 체적비, 입자크기에 좌우되고 굴곡도도 무시할 수 없다. |
+| `huang2025_dem_lbm_heat_conduction_composite_cathode` | Huang et al. 2025 | Modelling heat conduction in 3D composite cathode microstructures of all-solid-state batteries | DEM으로 만든 LCO/LLZO 복합 양극에 3D LBM을 풀자 유효 열전도도는 여러 미세구조 인자의 비선형 결합으로 정해졌다. |
 | `ji2025_operando_neutron_imaging_gradient_catholyte_high_loading_cathode` | Ji et al. 2025 | Operando neutron imaging-guided gradient design of Li-ion solid conductor for high-mass-loading cathodes | 활물질 함량이 같아도 고율 방전 용량은 전해질막 쪽에 고체전해질을 더 둔 양극에서 가장 컸고, 같은 층을 거꾸로 쌓은 양극에서 가장 작았다. |
 | `ketter2025_resistor_network_models_predict_transport_properties` | Ketter et al. 2025 | Using resistor network models to predict the transport properties of solid-state battery composites | voxel 저항망은 NCM83–LPSCl 복합양극의 σ와 κ 조성 의존을 따라가지만 이온 문턱 근처에서는 σ_ion을 크게 과대 예측한다. |
 | `kim2025_conductive_agent_se_coating_cathode` | Kim et al. 2025 | Impact of Conductive Agents in Sulfide Electrolyte Coating on Cathode Active Materials for Composite Electrodes in All‐Solid‐State Batteries | SE 코팅 중 넣은 0D Super P는 코팅층에 응집해 전자전도를 떨어뜨리고, 1D VGCF는 전자경로를 만들어 성능을 지킨다. |

@@ -1,12 +1,12 @@
 # 화학-기계 열화와 계면
 
-전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 48편 · 읽기 카드 48편
+전극 미세구조 · 공정 · 장 `dem-degrade` · 논문 49편 · 읽기 카드 49편
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
 ## 장 서문 — 사이클 열화는 입계 균열과 계면 화학이 함께 만든다
 
-*읽기 카드 48편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06*
+*읽기 카드 48편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 전고체 복합양극이 사이클 중 용량을 잃는 경로는 세 갈래로 모인다. 첫째는 활물질 2차입자의 입계 균열, 둘째는 활물질과 고체전해질 사이의 접촉 손실, 셋째는 계면의 화학 분해다. [근거: Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Jung et al. 2019 (`jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb`); Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`)]
 
@@ -72,13 +72,13 @@ NMC 2차입자의 강도는 측정 기하와 전기화학 이력에 따라 크�
 4. Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`) — 음극만 바꾼 비교와 TLM 저항 분해로 기계 응력과 계면 열화가 얽히는 방식을 보여 준다.
 5. Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`) — 박리 개시 임계와 박리 배치의 효과를 해석식 설계맵으로 정리해, 뒤의 계산 논문들을 읽을 틀을 준다.
 
-## 이 장의 논문 (48편)
+## 이 장의 논문 (49편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `dem_mechanical_stresses_ssb_electrode_cycling` | Alabdali et al. | Understanding mechanical stresses upon solid-state battery electrode cycling using discrete element method | 황화물 복합양극에서 등방 1–5 MPa 압밀은 단축 375 MPa와 비슷한 전도도를 내면서 입자 응력을 크게 낮추고, 사이클 중 응력은 AM과 SE 사이를 오간다. |
 | `hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load` | Hiramatsu · Oka 1966 | Determination of the tensile strength of rock by a compression test of an irregular test piece | 불규칙 암석 시편을 두 점으로 눌러 깨는 하중에 0.9를 곱하고 하중점 거리의 제곱으로 나누면 원판 시험과 거의 같은 정확도로 인장강도가 나온다. |
-| `bucci2017_chemomech_failure_assb_cycling_czm` | Bucci et al. 2017 | Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design | 전극입자 팽창이 7.5 % 미만이고 SE 파괴에너지가 4 J/m² 이상이면 사이클 균열이 억제되며, compliant SE는 오히려 더 잘 깨진다. |
+| `bucci2017_chemomech_failure_assb_cycling_czm` | Bucci et al. 2017 | Modeling of internal mechanical failure of all-solid-state batteries during electrochemical cycling, and implications for battery design | 전극입자 팽창이 7.5 % 미만이고 SE의 G_c가 4 J/m² 이상이면 균열이 억제되며, compliant SE일수록 더 잘 깨진다. |
 | `koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate` | Koerver et al. 2017 | Capacity Fade in Solid-State Batteries: Interphase Formation and Chemomechanical Processes in Nickel-Rich Layered Oxide Cathodes and Lithium Thiophosphate Solid Electrolytes | β-Li₃PS₄를 쓴 복합 양극의 유효 계면저항은 첫 충전에서 약 140 Ω 늘었고 그 증가분은 다음 방전에도 대부분 남았다. |
 | `tian2017_contact_area_loss_assb_simulation` | Tian · Qi 2017 | Simulation of the Effect of Contact Area Loss in All-Solid-State Li-Ion Batteries | 박막 셀에서 용량 손실은 접촉 손실을 거의 그대로 따르고, 거칠어진 계면은 20에서 60 MPa로 압력을 올리면 접촉 70 %를 되찾는다고 계산했다. |
 | `xu2017_nmc532_nanoindentation_modulus_hardness_toughness` | Xu et al. 2017 | Mechanical and Structural Degradation of LiNixMnyCozO₂Cathode in Li-Ion Batteries: An Experimental Study | NMC532 이차입자의 E, H, 계면 K_c는 소결 펠릿보다 낮고, 탈리튬화와 사이클을 거치며 함께 떨어진다. |
@@ -101,6 +101,7 @@ NMC 2차입자의 강도는 측정 기하와 전기화학 이력에 따라 크�
 | `zhang2023_pfib_multiscale_imaging_4d_thick_cathode` | Zhang et al. 2023 | Coupling of multiscale imaging analysis and computational modeling for understanding thick cathode degradation mechanisms | NMC811 후막에서 분리막 쪽 CEI가 두꺼워 두께방향 리튬화가 불균일해지고, 이것이 균열과 NMC와 CBD 사이 접촉 손실로 이어진다. |
 | `lin2024_solid_electrolyte_pore_arrangement_filament_failure` | Lin et al. 2024 | Nonintuitive Role of Solid Electrolyte Porosity on Failure | 영상 기반 계산은 치밀한 미분 시편이 낮은 전류밀도에서 단락된 이유로 불균일한 기공 배치에 따른 계면 전류 집중을 제시한다. |
 | `liu2024_grain_level_chemomechanics_composite_cathode_degradation` | Liu et al. 2024 | Role of grain-level chemo-mechanics in composite cathode degradation of solid-state lithium batteries | 방전을 늦추면 양극 입자 안팎의 리튬 농도 차이는 줄지만, 고체전해질과 맞닿은 면의 인장응력은 사라지지 않는다. |
+| `perera2024_fracture_toughening_solid_electrolytes_thesis` | Perera 2024 | Fracture Processes and Toughening Mechanisms in Solid-State Electrolytes | 공기 노출 없이 잰 조밀 Li₆PS₅Cl의 K_IC는 0.669 MPa m^0.5이고, CSZ 15 % 복합에서 0.834 MPa m^0.5로 오른다. |
 | `wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode` | Wei et al. 2024 | Removing electrochemical constraints on polytetrafluoroethylene as dry-process binder for high-loading graphite anodes | 액체 반전지의 첫 리튬화에서 폴리테트라플루오로에틸렌(PTFE)이 환원되지만, 흑연을 폴리에틸렌옥사이드(PEO)로 먼저 피복하면 환원이 줄어든다. |
 | `xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes` | Xie et al. 2024 | Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes | 11개 고체전해질의 쌍정 입계 분리 일은 bulk 벽개 에너지보다 낮을 수 있고, Li₆PS₅Cl은 입계 파괴 인성 추정값이 가장 낮다. |
 | `jeong2025_tough_adhesive_binder_shield_ncm811` | Jeong et al. 2025 | A Tough, Adhesive, and Protective Binder Shield for Stabilizing High‐Nickel Cathodes in Lithium‐Ion Batteries | PVDF에 PAA를 붙이고 PEI로 가교한 바인더만 접착과 인성이 함께 올라 PVDF보다 오래 버텼다. |
