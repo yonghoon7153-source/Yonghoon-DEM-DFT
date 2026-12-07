@@ -152,9 +152,10 @@ SYN_N_UNLOAD = math.ceil((0.15 * SYN_W) / (SYN_VW * SYN_DT))     # 41
 SYN_N_LOADMAX = math.ceil((0.35 * SYN_W) / (SYN_VW * SYN_DT))    # 95
 SYN_K_U = 25                     # 25 걸음 평균이 처음 서는 걸음 (p_bot 0.405 ≥ 0.40)
 SYN_SOURCES = {f"synthetic/source_{i}.py": _sha(f"src{i}".encode()) for i in range(7)}
+# 핀 파일 · 러너 sha = 이 러너 판의 진짜 값 (판정 전용 모드가 다른 판 · 다른 핀으로 만든 팔을 거부하므로) · 원천만 합성
 SYN_PINS = {"pinned_sources": SYN_SOURCES,
-            "pinned_files": {"synthetic/pinned.py": "0" * 64},
-            "runner_sha256": "1" * 64}
+            "pinned_files": dict(R.PINNED_FILES) if RUNNER else {"synthetic/pinned.py": "0" * 64},
+            "runner_sha256": R.RUNNER_SHA if RUNNER else "1" * 64}
 GOOD_ENV = {"python": "3.0.0-syn", "numpy": "0.0-syn", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
             "MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1"}
 
@@ -223,10 +224,10 @@ class ScriptedState:
                 self.k_u = k - 1
             m = k - self.k_u
             p_top = 0.0 if (sc.sep_m is not None and m >= sc.sep_m) else sc.p_top_contact
+            p_bot = p_top                       # 바닥은 덮어쓰기 전 값 (NaN · 음수는 p_top 에만 — agy CE-NaN 꼴)
             for mm, val in sc.tops:
                 if mm == m:
                     p_top = val
-            p_bot = p_top
             phi = 0.70 + 0.005 * self.k_u - 0.001 * m
         jb = p_bot * self.dt * self.width
         jt = p_top * self.dt * self.width
@@ -253,6 +254,20 @@ def syn_patches(sc: Scenario):
             mock.patch.object(s2, "make_3b_elastic_material", fake_material), \
             mock.patch.object(s2, "CoupledMPMDEMState", ScriptedState), \
             mock.patch.object(s2, "time", fake_time):
+        yield
+
+
+@contextlib.contextmanager
+def no_real_run():
+    """실제 실행 길 (사양 · 엔진 · 교차 대조 · 드라이버 · run_all · judge_only) 을 부르면 바로 실패한다 —
+    CLI 거부 검사가 깨져도 시험이 진짜 MPM 을 띄우지 않게 (변이 시험 M16 에서 실제로 났던 구멍)."""
+    boom = AssertionError("실제 실행 길에 들어감 (시험 금지)")
+    with mock.patch.object(R, "build_real_specs", side_effect=boom), \
+            mock.patch.object(R, "run_all", side_effect=boom), \
+            mock.patch.object(R, "judge_only", side_effect=boom), \
+            mock.patch.object(s2, "run_3b_arm", side_effect=boom), \
+            mock.patch.object(s2, "load_engine", side_effect=boom), \
+            mock.patch.object(R.a2c, "run_crosscheck_100", side_effect=boom):
         yield
 
 
@@ -603,6 +618,12 @@ class C_Tech(_Tmp):
         core = analyze(spec, out, exc)
         self.assertTrue(is_tech_with(core, "h_sep"), f"{core.get('state')} {core.get('tech_reasons')}")
 
+    def test_C10b_hu_bit_mismatch(self):
+        spec, out, exc = self.make(Scenario(sep_m=20))
+        edit_result(out, lambda r: r.__setitem__("h_u", math.nextafter(r["h_u"], 1.0)))
+        core = analyze(spec, out, exc)
+        self.assertTrue(is_tech_with(core, "h_u"), f"{core.get('state')} {core.get('tech_reasons')}")
+
     def test_C11_e_bit_mismatch(self):
         spec, out, exc = self.make(Scenario(sep_m=20))
         edit_result(out, lambda r: r.__setitem__("e_springback", math.nextafter(r["e_springback"], math.inf)))
@@ -653,12 +674,17 @@ class C_Tech(_Tmp):
         self.assertTrue(is_tech_with(core, "W"), f"{core.get('state')} {core.get('tech_reasons')}")
 
     def test_C15_hash_and_receipt_binding(self):
-        cases = ["trace_edit_no_rebind", "receipt_result_sha", "receipt_rows", "receipt_missing", "trace_missing"]
+        cases = ["trace_edit_no_rebind", "receipt_result_sha", "receipt_rows", "receipt_extra_key", "receipt_missing",
+                 "trace_missing"]
         for tag in cases:
             with self.subTest(tag=tag):
                 spec, out, exc = self.make(Scenario(sep_m=20), name=tag)
                 if tag == "trace_edit_no_rebind":
                     set_cell(out, unload_row(30), "kinetic_energy", "2e-06", rebind_hashes=False)
+                elif tag == "receipt_extra_key":
+                    rc = json.loads((out / "receipt.json").read_text())
+                    rc["note"] = "x"
+                    write_driver_json(out / "receipt.json", rc)
                 elif tag == "receipt_result_sha":
                     rc = json.loads((out / "receipt.json").read_text())
                     rc["result_sha256"] = "0" * 64
@@ -718,16 +744,19 @@ class C_Tech(_Tmp):
         self.assertEqual(core["state"], "TECH")
 
     def test_C18_stop_replay_mismatch(self):
-        for tag in ("phi_target_shift", "phi_target_ulp", "load_mean_below_target"):
+        for tag in ("phi_target_shift", "phi_target_ulp", "phi_d_ulp", "load_mean_below_target", "trace_says_cap"):
             with self.subTest(tag=tag):
                 spec, out, exc = self.make(Scenario(sep_m=20), name=tag)
                 if tag == "phi_target_shift":
                     edit_result(out, lambda r: r.__setitem__("phi_m_at_target", r["phi_m_at_target"] + 0.01))
                 elif tag == "phi_target_ulp":
                     edit_result(out, lambda r: r.__setitem__("phi_m_at_target", math.nextafter(r["phi_m_at_target"], 1.0)))
+                elif tag == "phi_d_ulp":
+                    edit_result(out, lambda r: r.__setitem__("phi_d_at_target", math.nextafter(r["phi_d_at_target"], 1.0)))
                 else:
+                    val = "0.3" if tag == "load_mean_below_target" else "0.55"   # 0.55 = 25 걸음 평균이 상한 (CAP)
                     for k in range(1, SYN_K_U + 1):
-                        set_cell(out, k, "p_bot_over_E", "0.3", rebind_hashes=False)
+                        set_cell(out, k, "p_bot_over_E", val, rebind_hashes=False)
                     rebind(out)
                 core = analyze(spec, out, exc)
                 self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
@@ -1165,11 +1194,16 @@ class G_Runner(_Tmp):
 
     @runner_only
     def test_G09_crosscheck_failure_stops_before_arms(self):
-        def bad_xc(_e, _o):
+        def raises(_e, _o):
             raise RuntimeError("REF_S100 parity failed")
-        with self.assertRaises(R.RunnerStop):
-            self.run_all(self.tmp / "run", crosscheck_fn=bad_xc)
-        self.assertEqual(CALLS, [])
+
+        def not_ok(_e, _o):
+            return {"crosscheck_ok": False, "diffs": {"d_phi_m": 1e-9}}
+        for tag, fn in (("raises", raises), ("not_ok", not_ok)):
+            with self.subTest(tag=tag):
+                with self.assertRaises(R.RunnerStop):
+                    self.run_all(self.tmp / f"run_{tag}", crosscheck_fn=fn)
+                self.assertEqual(CALLS, [])
 
     @runner_only
     def test_G10_thread_vars_must_be_one(self):
@@ -1200,8 +1234,8 @@ class G_Runner(_Tmp):
     def test_G13_dry_run_no_writes_no_packing(self):
         out = self.tmp / "dry"
         buf = io.StringIO()
-        with mock.patch.object(R.a2c, "expected_arm_physics_params", side_effect=AssertionError("packing")), \
-                mock.patch.object(s2, "run_3b_arm", side_effect=AssertionError("MPM")), \
+        with no_real_run(), \
+                mock.patch.object(R.a2c, "expected_arm_physics_params", side_effect=AssertionError("packing")), \
                 contextlib.redirect_stdout(buf):
             rc = R.main(["--dry-run", "--out", str(out)])
         self.assertEqual(rc, 0)
@@ -1217,10 +1251,14 @@ class G_Runner(_Tmp):
     def test_G14_out_inside_repo_refused(self):
         target = REPO / "_k02ul_should_not_exist"
         self.assertFalse(target.exists())
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            rc = R.main(["--out", str(target)])
-        self.assertNotEqual(rc, 0)
-        self.assertFalse(target.exists())
+        for argv in (["--out", str(target)], ["--judge-only", "--out", str(target)],
+                     ["--dry-run", "--out", str(target)]):
+            with self.subTest(argv=argv[:-1]):
+                with no_real_run(), contextlib.redirect_stdout(io.StringIO()), \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    rc = R.main(argv)
+                self.assertNotEqual(rc, 0)
+                self.assertFalse(target.exists())
 
     @runner_only
     def test_G15_old_record_pins(self):
@@ -1233,6 +1271,22 @@ class G_Runner(_Tmp):
         bad["sha256"] = "0" * 64
         with self.assertRaises(R.RunnerStop):
             R.old_record_for({"old_record_ref": bad})
+
+    @runner_only
+    def test_G17_foreign_work_folder_refused(self):
+        for tag in ("stray_file", "old_arm_name", "other_registration_summary"):
+            with self.subTest(tag=tag):
+                out = self.tmp / tag
+                out.mkdir()
+                if tag == "stray_file":
+                    (out / "notes.txt").write_text("x")
+                elif tag == "old_arm_name":                 # 옛 A-2 팔 이름 폴더 (같은 이름 캐시 재사용 함정)
+                    (out / "K02_A05_g12_s101_UL").mkdir()
+                else:
+                    (out / "k02ul_summary.json").write_text(json.dumps({"registration": "other"}))
+                with self.assertRaises(R.RunnerStop):
+                    self.run_all(out)
+                self.assertEqual(CALLS, [])
 
     @runner_only
     def test_G16_summary_predictions_and_flags(self):
