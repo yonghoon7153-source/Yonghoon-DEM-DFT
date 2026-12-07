@@ -58,7 +58,7 @@ evidenceScope: single-source
     git status --short                                                # 비어 있어야 한다
     git fetch origin claude/friendly-meitner-lldvar claude/evac-2026-12-02
     git log --oneline origin/claude/friendly-meitner-lldvar..HEAD     # 0 이어야 한다
-    git log --oneline -3 origin/claude/evac-2026-12-02                # 맨 위 = 복귀 카드 커밋 (병합 3be2ecec9 위)
+    git log --oneline -3 origin/claude/evac-2026-12-02                # 맨 위 = 'Evacuation return card 2026-12-07 …' 커밋 (덧붙임 커밋이 그 위에 더 있을 수 있다 · 전부 병합 3be2ecec9 위)
     git merge-base --is-ancestor origin/claude/friendly-meitner-lldvar origin/claude/evac-2026-12-02 && echo FF가능
 
 ■ 1. 들이기
@@ -121,7 +121,8 @@ evidenceScope: single-source
   기록 litdb/_curation/crop_gaps_*) · 12-06 다섯 편 (키 1 · 4 · 5 · 7 · 8 · 목록 api_litdb_list_20261206_evac.json · README_evac.md) ·
   12-07 취성 파괴 · DEM-DFT 14 편 (Claude API · lab · $58.82 · 목록 api_litdb_list_fracture.json · INDEX '🔨' 절 · comparison 참조 키 14 ·
   comparison_vs_ours_DEM §I-38 · 코드 · 자료 대조 키 1 (Xie 저장소) · 2 · 7 · 13 (Zenodo) · litdb/_curation/batch_fracture/).
-- 같은 논문 카드 둘 (Xie 2024) — §3 결정 대기 · 그때까지 둘 다 둔다.
+- 같은 논문 카드 둘 (Xie 2024) — ✅ 사용자 12-07 '권고대로': 대피 쪽 카드 (xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes) 가 W_ad · DEM 쪽 정본 · friendly 쪽 카드 머리에는
+  litdb 정리 세션이 같은 논문 표지 한 줄을 단다 (§0b ② · 그 세션 몫) · 두 카드를 하나로 다시 쓰지 않는다.
 - litdb 정리 세션 맞추기: 들이고 push 한 뒤 사용자에게 말한다 — litdb 정리 세션에 복귀 카드 §0b 를 붙여 달라고
   (그 세션이 다음 커밋 전에 friendly 를 받아야 push 가 거절되지 않는다).
 - Claude API 로 litdb 묶음을 다시 돌릴 때 = litdb/_curation/batch_fracture/run_lab.sh 꼴 (셸 변수 정리 · 목록 경로 고정 · --status ·
@@ -131,6 +132,9 @@ evidenceScope: single-source
 - 회신문 보냄 (kb/projects/dem_request03_lpscl_gb_2026_12_07.md §5 · 보낸 판의 '§I-37' = 지금 §I-38).
 - DEM 이 답함 (같은 파일 §6 — T(δ) 꼴 = 이완 W_sep + 수치 표 (δ · ΔE/A · T) + UBER 넷 · a 0.25 µm · d 0.866 µm · 결정식 · 우리 검산 일치).
 - ⏭ (2) 보고량 카드 초안 — kb/templates/estimand_card.md 로 · 결정 원장 proposed · 사용자 비준 뒤 계산 · 카드는 사용자가 DEM 에 보낸다.
+  계산 기계 = ibb RTX 3090 한 장 (사용자 12-07 밤 'ibb 한자리 남았어' · 그때 w1d_full 이 4 장 · qos rtx3090-5 · 그 자리는 그사이 찰 수 있다).
+  순서: 카드 → 비준 → CPU 메모리 프로브 (검사용 · run 아님) 로 입계 셋 중 한 장 (24 GB) 에 드는 것부터 → 제출 블록 · watch (서버매니저 ⑤ 꼴).
+  ⚠ 원자 수 = 010_0.25 156 · 110_0.47 208 · 111_0.45 312 (입계 셀 = 알갱이 둘) — 312 는 한 장에 안 들 수 있다 (그러면 장 수를 늘리거나 모델을 줄인다 · CLAUDE.md 계산 자원).
   적을 것 = 같은 파일 §6 끝 목록 (대상 셋 · 보고량 · 전단은 검토만 · 펠릿 E_eff 대 Song 질문 · 기계 · 일정).
 - a5 (외주 VASP) — 반송이 오면 받아 들이고 회신 10 (🔔).
 
@@ -145,7 +149,7 @@ evidenceScope: single-source
 - b2o3 — bsite_s2 → b2o3 사슬 감시만 · 판독은 사용자가 부를 때.
 - W_ad U 단계 B6 두께 한 잡 = gabia 가 빌 때 혼자 (사용자 12-02).
 - litdb — 빠진 그림 남은 것 (사용자 12-02 '원래 브랜치에서 이어서' · litdb/_curation/crop_gaps_why_2026_12_02_found.json · 대피 중 ① ② ③ ②b 끝) ·
-  Xie 카드 둘 정리 (사용자 결정 뒤).
+  Xie 카드 — litdb 정리 세션이 friendly 쪽 카드에 표지 한 줄을 달았는지 확인 (§0b ②).
 - 🔔 용훈 포메이션 대기 줄들.
 ```
 
@@ -169,7 +173,10 @@ friendly (claude/friendly-meitner-lldvar) 에 대피 세션 (claude/evac-2026-12
    (같은 폴더의 run_lab.sh 는 대피 쪽 것이다). ⚠ 두 목록에서 키 1 은 다른 논문이다 (너 = vajja2027 · 대피 = wang2026 가넷 리뷰).
 ② Xie 2024 (Adv. Energy Mater. 14, 2304230) 카드가 둘이다 — 너의 xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes (12-06 · DEM §I-37) 와
    대피 세션의 xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes (12-07 취성 파괴 묶음 키 1 · 공개 저장소 원자료 대조 · DEM 부류 표지 · DEM §I-38).
-   대피 쪽에만 교차 표지를 달았다 (너의 카드는 안 건드렸다). 하나로 합칠지는 사용자가 정한다 — 그 전에 두 카드를 고치거나 지우지 않는다.
+   대피 쪽에만 교차 표지를 달았다 (너의 카드는 안 건드렸다). ✅ 사용자 12-07 결정 (권고대로) — 대피 쪽 카드가 W_ad · DEM 쪽 정본이다.
+   너의 카드 머리 (> slug 줄 바로 아래) 에 이 한 줄을 단다:
+     > ⚠ 같은 논문 카드가 하나 더 있다 — `xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes` (12-07 · 공개 저장소 원자료 대조 · DEM 부류 표지 · comparison_vs_ours_DEM §I-38) = W_ad · DEM 쪽 정본 (사용자 12-07).
+   두 카드를 하나로 다시 쓰지 않는다 · 그 밖은 고치거나 지우지 않는다 · 단 뒤 python3 tools/litdb/build_index.py --check (rc 0).
    참조 키 [Xie24GB] 는 두 카드가 같이 쓴다 (comparison_vs_ours.md 의 [Xie24GB] 행은 대피 쪽 행이다).
 ③ comparison_vs_ours_DEM.md — 너의 I-37 (Xie) 은 그대로 · 대피 세션의 취성 파괴 부류 지도는 I-38 로 그 뒤에 붙였다.
 ④ sakuda2013 figures.json — 너의 fS1–fS3 + 대피 세션 12-02 --fill_gaps 의 f5 (fig_5.png) = 9 장 · _sources.json 의 figures = 9.
@@ -208,9 +215,9 @@ sakuda2013 figures.json (항목 합집합) · `_sources.json` (합집합). frien
 
 ## 3. 사용자 결정 대기
 
-- [litdb] Xie 2024 카드 둘 — 권고: 대피 쪽 카드 (`xie2024_gb_…` · 공개 저장소 원자료 대조 · DEM 부류 표지) 를 W_ad · DEM 쪽 정본으로 쓰고, friendly 쪽 카드 머리에는
+- ✅ [litdb] Xie 2024 카드 둘 — 사용자 12-07 '권고대로' (§0 ■6 · §0b ②). 원래 권고: 대피 쪽 카드 (`xie2024_gb_…` · 공개 저장소 원자료 대조 · DEM 부류 표지) 를 W_ad · DEM 쪽 정본으로 쓰고, friendly 쪽 카드 머리에는
   litdb 정리 세션이 '같은 논문 · 정본 = …' 한 줄을 단다 (두 카드를 하나로 다시 쓰지 않는다 — 두 세션의 기록이 엉킨다).
-- [W_ad · DEM] (2) 보고량 카드 — 계산 기계 · 일정 (gabia = B 자리 · b2o3 사슬 · W_ad B6 대기 · kgy = K1 · ibb = DEM 몫).
+- ✅ [W_ad · DEM] (2) 보고량 카드의 계산 기계 — 사용자 12-07 밤 'ibb 한자리 남았어' → ibb 3090 한 장 (§0 ■7 · 카드 · 비준 · 메모리 프로브 먼저).
 - [우주 K1] C3 · G7 띄우기 전 결정 (open_items K1 줄).
 
 ## 4. 복귀 진행 체크
