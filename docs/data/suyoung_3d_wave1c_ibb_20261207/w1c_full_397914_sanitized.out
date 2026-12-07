@@ -1,0 +1,196 @@
+=== [WAVE1C_IBB_FULL] START 2026-12-07T04:01:32Z | SLURM_JOB_ID=397914 | GPU_IDS=0,1,2,3 ===
+VISIBLE_GPUS=4
+[SEED] Copied verified ref1 arm (w1c_m3_mu25_v010_s101) into out_wave1c_4fb83ba6f_ibb
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+{
+  "label": "개발 자료 · ibb 실행",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-07T04:01:52Z",
+  "slurm_job_id": "397914",
+  "n_gpus_allocated": 4,
+  "bundle_sha256": "5216e3de693311d877615ba6b9d894fdca11166a0f73c1a97bbeeb37f092f8ea",
+  "ref1_reused_job_id": "397861",
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": "1.7.3",
+  "cupy": "13.6.0",
+  "gpu_summary": "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+  "nvcc": "Build cuda_12.1.r12.1/compiler.32688072_0"
+}
+=== WAVE 1C (4fb83ba6f) START: 2026-12-07 13:01:52 | GPUS=0,1,2,3 | GPU_MEM=18.0 GB | PY=~/gpu-venv/bin/python ===
+scripts/suyoung_3d_stage4_dev.py: OK
+scripts/suyoung_3d_am_benchmark.py: OK
+scripts/suyoung_3d_r1_validators.py: OK
+scripts/test_suyoung_3d_stage4_dev.py: OK
+scripts/test_suyoung_3d_am_benchmark.py: OK
+docs/reviews/suyoung_3d_wave1c_m3_qual_20261204/preregistration.md: OK
+docs/reviews/suyoung_3d_wave1_p1b_am3way_20261203/r1_remediation_log.md: OK
+--- STEP 1: GPU U10_UNIT ON GPU 0 ---
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+[Taichi] Starting on arch=cuda
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "status": "U10_AM_3WAY_PASS",
+  "p_err": 0.0,
+  "l_err": 0.0,
+  "ke0": 2.5,
+  "ke1": 0.17643454440599768,
+  "separating_zero": true,
+  "hertz_app": 10.090273,
+  "hertz_fast_sep": 0.0,
+  "gpu_ok": true
+}
+[GPU 1][START] w1c_m3_mu25_v005_s101 (model=full_mpm mu=0.25 mach=0.005 cells=6 shift=0.0 seed=101) at 2026-12-07 13:01:55
+[GPU 3][START] w1c_m3_mu00_v005_s101 (model=full_mpm mu=0.0 mach=0.005 cells=6 shift=0.0 seed=101) at 2026-12-07 13:01:55
+[GPU 2][START] w1c_m3_mu25_v0025_s101 (model=full_mpm mu=0.25 mach=0.0025 cells=6 shift=0.0 seed=101) at 2026-12-07 13:01:55
+[GPU 0][SKIP-VERIFIED] w1c_m3_mu25_v010_s101
+[GPU 0][START] w1c_m3_mu00_v0025_s101 (model=full_mpm mu=0.0 mach=0.0025 cells=6 shift=0.0 seed=101) at 2026-12-07 13:01:55
+[GPU 1][DONE-VERIFIED] w1c_m3_mu25_v005_s101 rc=0 at 2026-12-07 13:25:56
+[GPU 1][START] w1c_m3_mu25_v005_6c_sh05 (model=full_mpm mu=0.25 mach=0.005 cells=6 shift=0.5 seed=101) at 2026-12-07 13:25:56
+[GPU 3][DONE-VERIFIED] w1c_m3_mu00_v005_s101 rc=0 at 2026-12-07 13:26:41
+[GPU 3][START] w1c_m3_mu25_v005_s202 (model=full_mpm mu=0.25 mach=0.005 cells=6 shift=0.0 seed=202) at 2026-12-07 13:26:41
+[GPU 2][DONE-VERIFIED] w1c_m3_mu25_v0025_s101 rc=0 at 2026-12-07 13:48:47
+[GPU 2][START] w1c_m3_mu25_v005_8c (model=full_mpm mu=0.25 mach=0.005 cells=8 shift=0.0 seed=101) at 2026-12-07 13:48:47
+[GPU 1][DONE-VERIFIED] w1c_m3_mu25_v005_6c_sh05 rc=0 at 2026-12-07 13:50:37
+[GPU 3][DONE-VERIFIED] w1c_m3_mu25_v005_s202 rc=0 at 2026-12-07 13:53:22
+[GPU 0][DONE-VERIFIED] w1c_m3_mu00_v0025_s101 rc=0 at 2026-12-07 13:53:28
+[GPU 0][START] w1c_m3_mu25_v005_s303 (model=full_mpm mu=0.25 mach=0.005 cells=6 shift=0.0 seed=303) at 2026-12-07 13:53:29
+[GPU 0][DONE-VERIFIED] w1c_m3_mu25_v005_s303 rc=0 at 2026-12-07 14:17:21
+[GPU 2][DONE-VERIFIED] w1c_m3_mu25_v005_8c rc=0 at 2026-12-07 15:03:07
+--- STEP 2: WAVE 1C ARMS FINISHED (VERIFIED=9/9 ARM_FAIL=0) ---
+--- STEP 3: OFFICIAL EVAL_M3_QS, EVAL_GRID_SHIFT, EVAL_M3_SEEDS & ANALYZE_STATE ---
+[EVAL][SCIENTIFIC_HOLD] eval_m3_qs_mu25_v005_v0025 (kind=qs rc=1)
+[EVAL][SCIENTIFIC_HOLD] eval_m3_qs_mu00_v005_v0025 (kind=qs rc=1)
+[EVAL][SCIENTIFIC_HOLD] eval_m3_qs_mu25_v010_v005_diag (kind=qs rc=1)
+[EVAL][SCIENTIFIC_HOLD] eval_grid_shift_m3_mu25_v005 (kind=grid_shift rc=1)
+[EVAL][SCIENTIFIC_HOLD] eval_m3_seeds_mu25_v005 (kind=seeds rc=1)
+[EVAL][GO] anz_w1c_m3_mu25_v005_s101_rgb0 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_s101_rasr3e6_sig03 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_s101_rasr3e6_sig10 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_8c_rgb0 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_8c_rasr3e6_sig03 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_8c_rasr3e6_sig10 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_6c_sh05_rgb0 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig03 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig10 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v0025_s101_rgb0 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig03 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig10 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu00_v005_s101_rgb0 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu00_v005_s101_rasr3e6_sig03 (kind=analyze rc=0)
+[EVAL][GO] anz_w1c_m3_mu00_v005_s101_rasr3e6_sig10 (kind=analyze rc=0)
+-rw-rw-r-- 1 USER GROUP 1.1G Dec  7 15:34 wave1c_4fb83ba6f_kgy_full.tar.gz
+-rw-rw-r-- 1 USER GROUP 157K Dec  7 15:33 wave1c_4fb83ba6f_kgy_jsons.tar.gz
+=== WAVE 1C COMPLETE (9/9 arms verified; scientific GO/HOLD recorded in JSON): 2026-12-07 15:34:13 ===
+=== OFFICIAL_RUNNER_RC=0 ===
+{
+  "status": "COMPLETE",
+  "n_arms_planned": 9,
+  "n_arms_verified": 9,
+  "arm_fail": 0,
+  "eval_tech_fail": 0,
+  "analyze_tech_fail": 0,
+  "evaluator_outcomes": {
+    "eval_m3_qs_mu25_v005_v0025": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_qs_mu00_v005_v0025": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_qs_mu25_v010_v005_diag": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_grid_shift_m3_mu25_v005": {
+      "kind": "grid_shift",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_seeds_mu25_v005": {
+      "kind": "seeds",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    }
+  }
+}

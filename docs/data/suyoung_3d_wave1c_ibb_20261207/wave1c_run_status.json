@@ -1,0 +1,110 @@
+{
+  "status": "COMPLETE",
+  "n_arms_planned": 9,
+  "n_arms_verified": 9,
+  "arm_fail": 0,
+  "eval_tech_fail": 0,
+  "analyze_tech_fail": 0,
+  "evaluator_outcomes": {
+    "eval_m3_qs_mu25_v005_v0025": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_qs_mu00_v005_v0025": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_qs_mu25_v010_v005_diag": {
+      "kind": "qs",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_grid_shift_m3_mu25_v005": {
+      "kind": "grid_shift",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "eval_m3_seeds_mu25_v005": {
+      "kind": "seeds",
+      "rc": 1,
+      "classification": "SCIENTIFIC_HOLD"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_8c_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v005_6c_sh05_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu25_v0025_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rgb0": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rasr3e6_sig03": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    },
+    "anz_w1c_m3_mu00_v005_s101_rasr3e6_sig10": {
+      "kind": "analyze",
+      "rc": 0,
+      "classification": "GO"
+    }
+  }
+}

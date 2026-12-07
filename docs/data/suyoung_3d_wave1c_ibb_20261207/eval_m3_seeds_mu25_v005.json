@@ -1,0 +1,72 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "multiseed_summary": {
+    "m3_multiseed_valid": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "seed_arm_0_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "seed_arm_1_ke_am_over_wext=0.012656_out_of_[0,0.01)",
+      "seed_arm_2_ke_am_over_wext=0.014645_out_of_[0,0.01)"
+    ],
+    "gate_observables": [
+      "phi_at_target",
+      "f_am_top_at_target",
+      "tau2_bulk_fv"
+    ],
+    "diagnostic_only_observables": [
+      "a_real_over_a_am"
+    ],
+    "contact_area_gated": false,
+    "contact_area_role": "diagnostic_only",
+    "n_expected_seeds": 3,
+    "n_valid_arms": 0,
+    "per_seed": [
+      {
+        "name": "w1c_m3_mu25_v005_s101",
+        "seed": 101,
+        "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+        "phi_at_target": 0.68641,
+        "f_am_top_at_target": 0.773,
+        "tau2_bulk_fv": 37.2456,
+        "springback_pct": 9.943,
+        "ke_am_over_wext_target": 0.013288,
+        "ke_se_over_wext_target": 0.002481,
+        "a_real_over_a_am_diagnostic_only": 0.00027
+      },
+      {
+        "name": "w1c_m3_mu25_v005_s202",
+        "seed": 202,
+        "pack_sha256": "c7c3d430918b43d2742b9b2226099f406fc3fa59b18301cfd623abf5110f4a87",
+        "phi_at_target": 0.70767,
+        "f_am_top_at_target": 0.5578,
+        "tau2_bulk_fv": 18.2164,
+        "springback_pct": 14.382,
+        "ke_am_over_wext_target": 0.012656,
+        "ke_se_over_wext_target": 0.002652,
+        "a_real_over_a_am_diagnostic_only": 0.00096
+      },
+      {
+        "name": "w1c_m3_mu25_v005_s303",
+        "seed": 303,
+        "pack_sha256": "a9d1c7badb3a4cc2c87393b3a567bedc4fa29d2299cff3e4527b86ed34c38b74",
+        "phi_at_target": 0.66558,
+        "f_am_top_at_target": 0.7057,
+        "tau2_bulk_fv": 140.9377,
+        "springback_pct": 10.153,
+        "ke_am_over_wext_target": 0.014645,
+        "ke_se_over_wext_target": 0.002799,
+        "a_real_over_a_am_diagnostic_only": 0.00046
+      }
+    ],
+    "summary": null,
+    "fail_reasons": [
+      "seed_arm_0_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "seed_arm_1_ke_am_over_wext=0.012656_out_of_[0,0.01)",
+      "seed_arm_2_ke_am_over_wext=0.014645_out_of_[0,0.01)"
+    ]
+  }
+}

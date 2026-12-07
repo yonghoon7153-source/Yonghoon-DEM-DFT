@@ -1,0 +1,46 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm_v_name": "w1c_m3_mu25_v010_s101",
+  "arm_vhalf_name": "w1c_m3_mu25_v005_s101",
+  "quasistatic_verdict": {
+    "m3_quasistatic_go": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "arm_v_ke_am_over_wext=0.033826_out_of_[0,0.01)",
+      "arm_vhalf_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "achieved_pressure_bot_mismatch:arm_v=0.31015_vs_arm_vhalf=0.26945_rel=0.13567>=0.10",
+      "rel_tau2=0.16251>=0.05"
+    ],
+    "qs_pair_role": "aux_mu25_v010_v005",
+    "is_auxiliary_pair": true,
+    "gate_observables": [
+      "phi_at_target",
+      "f_am_top_at_target",
+      "tau2_bulk_fv"
+    ],
+    "diagnostic_only_observables": [
+      "a_real_over_a_am"
+    ],
+    "contact_area_gated": false,
+    "contact_area_role": "diagnostic_only",
+    "d_phi_abs": 0.00064,
+    "d_fam_abs": 0.0209,
+    "rel_tau2": 0.16251,
+    "d_areal_abs_diagnostic": 0.00015,
+    "achieved_pressure_parity": {
+      "d_p_top_rel_target": 0.02487,
+      "d_p_bot_rel_target": 0.13567,
+      "d_p_mean_rel_target": 0.08027
+    },
+    "fail_reasons": [
+      "arm_v_ke_am_over_wext=0.033826_out_of_[0,0.01)",
+      "arm_vhalf_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "achieved_pressure_bot_mismatch:arm_v=0.31015_vs_arm_vhalf=0.26945_rel=0.13567>=0.10",
+      "rel_tau2=0.16251>=0.05"
+    ]
+  }
+}

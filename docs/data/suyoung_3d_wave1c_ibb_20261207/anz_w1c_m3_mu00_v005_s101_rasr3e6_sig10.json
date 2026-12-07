@@ -1,0 +1,173 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "analysis": {
+    "sid_contract": {
+      "void": 0,
+      "am_s": 1,
+      "am_p": 2,
+      "se": 6
+    },
+    "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+    "contact_area_role": "diagnostic_only",
+    "occ_threshold": 0.5,
+    "am_vox_source": "deformed_mpm_points",
+    "se_grain_ids_valid": true,
+    "n_se_vox_gid_bspline_filled": 0,
+    "eps_voxel": 0.31773,
+    "phi_se_voxel": 0.25987,
+    "phi_am_voxel": 0.4224,
+    "eps_z_10bins": [
+      0.38,
+      0.2909,
+      0.251,
+      0.2653,
+      0.31,
+      0.3197,
+      0.2792,
+      0.2754,
+      0.3294,
+      0.4704
+    ],
+    "a_real_over_a_am": 0.00038,
+    "a_real_um2": 0.688,
+    "a_real_physical_over_a_am": 0.00038,
+    "a_real_physical_um2": 0.688,
+    "a_real_voxel_adj_over_a_am": 0.00728,
+    "a_real_voxel_adj_um2": 12.963,
+    "am_se_face_dir_um2": [
+      0.309,
+      0.268,
+      0.48
+    ],
+    "am_se_voxel_face_dir_um2": [
+      4.417,
+      4.556,
+      10.472
+    ],
+    "min_se_z_slice_frac": 0.17528,
+    "se_percolating": true,
+    "fv_converged": true,
+    "fv_rel_res": 9.6e-07,
+    "fv_flux_imbalance": 0.000316,
+    "fv_iters": 2534,
+    "r_gb": 18.0,
+    "r_asr_ohm_m2": 3e-06,
+    "sigma_bulk_s_m": 1.0,
+    "dx_um": 0.166667,
+    "sigma_se_rel_fv": 0.001362,
+    "tau2_bulk_fv": 190.7672,
+    "vox_grid": [
+      120,
+      120,
+      64
+    ],
+    "tau_grid": [
+      120,
+      120,
+      64
+    ],
+    "downsample_used": 1,
+    "deformed_am_shape": {
+      "mean_semi_axes_um": [
+        3.0033,
+        2.9987,
+        2.9881
+      ],
+      "min_aspect_ratio": 0.9889,
+      "mean_aspect_ratio": 0.9949,
+      "per_am_semi_axes_um": [
+        [
+          3.0087,
+          2.9978,
+          2.981
+        ],
+        [
+          3.0032,
+          2.9988,
+          2.9868
+        ],
+        [
+          3.0053,
+          3.0011,
+          2.9846
+        ],
+        [
+          3.0077,
+          3.0031,
+          2.9745
+        ],
+        [
+          3.0011,
+          2.9993,
+          2.9942
+        ],
+        [
+          3.0019,
+          2.9982,
+          2.9938
+        ],
+        [
+          3.005,
+          2.9944,
+          2.9857
+        ],
+        [
+          3.0007,
+          2.9976,
+          2.9884
+        ],
+        [
+          3.0013,
+          2.9972,
+          2.9923
+        ],
+        [
+          3.0059,
+          2.9985,
+          2.98
+        ],
+        [
+          2.9999,
+          2.9981,
+          2.9975
+        ],
+        [
+          3.0023,
+          2.9994,
+          2.9913
+        ],
+        [
+          2.9997,
+          2.9988,
+          2.9975
+        ],
+        [
+          3.0026,
+          3.001,
+          2.9886
+        ],
+        [
+          2.9996,
+          2.9977,
+          2.9961
+        ],
+        [
+          3.0076,
+          2.9987,
+          2.9766
+        ]
+      ]
+    },
+    "state_loaded": "load",
+    "grid_origin_shift_dx": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+    "am_model": "full_mpm"
+  }
+}

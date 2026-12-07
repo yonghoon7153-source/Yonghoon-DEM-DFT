@@ -1,0 +1,60 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "base_name": "w1c_m3_mu25_v005_s101",
+  "refined_name": "w1c_m3_mu25_v005_8c",
+  "shifted_name": "w1c_m3_mu25_v005_6c_sh05",
+  "grid_shift_verdict": {
+    "grid_shift_gate_go": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "base_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "grid_refinement_ke_am_over_wext=0.021525_out_of_[0,0.01)",
+      "achieved_pressure_bot_mismatch:base=0.26945_vs_grid_refinement=0.29968_rel=0.10077>=0.10",
+      "grid_refinement_d_phi=0.01281>=0.01",
+      "grid_refinement_rel_tau2=0.42611>=0.1",
+      "origin_shift_ke_am_over_wext=0.013350_out_of_[0,0.01)",
+      "origin_shift_d_phi=0.00505>=0.005"
+    ],
+    "gate_observables": [
+      "phi_at_target",
+      "f_am_top_at_target",
+      "tau2_bulk_fv"
+    ],
+    "diagnostic_only_observables": [
+      "a_real_over_a_am"
+    ],
+    "contact_area_gated": false,
+    "contact_area_role": "diagnostic_only",
+    "grid_refinement": {
+      "d_phi_abs": 0.01281,
+      "d_fam_abs": 0.0347,
+      "d_areal_abs_diagnostic": 0.0003,
+      "d_p_top_rel_target": 0.01143,
+      "d_p_bot_rel_target": 0.10077,
+      "d_p_mean_rel_target": 0.0561,
+      "rel_tau2": 0.42611
+    },
+    "origin_shift": {
+      "d_phi_abs": 0.00505,
+      "d_fam_abs": 0.0039,
+      "d_areal_abs_diagnostic": 7e-05,
+      "d_p_top_rel_target": 0.0022,
+      "d_p_bot_rel_target": 0.00183,
+      "d_p_mean_rel_target": 0.00018,
+      "rel_tau2": 0.00325
+    },
+    "fail_reasons": [
+      "base_ke_am_over_wext=0.013288_out_of_[0,0.01)",
+      "grid_refinement_ke_am_over_wext=0.021525_out_of_[0,0.01)",
+      "achieved_pressure_bot_mismatch:base=0.26945_vs_grid_refinement=0.29968_rel=0.10077>=0.10",
+      "grid_refinement_d_phi=0.01281>=0.01",
+      "grid_refinement_rel_tau2=0.42611>=0.1",
+      "origin_shift_ke_am_over_wext=0.013350_out_of_[0,0.01)",
+      "origin_shift_d_phi=0.00505>=0.005"
+    ]
+  }
+}
