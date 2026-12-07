@@ -1,0 +1,24 @@
+status = REFINALIZED_W23_02B · n_verified_arms = 23 · lammps_runs = 0
+source_run.tree_unchanged = True · source_run.status = FAILED_INCOMPLETE
+8B1 regeneration_crosscheck_copied_arms = {"S8_mix45_mold20_s101_v0p05_p95_ext": {"bed_data_sha256_match": true, "deck_sha256_match": true}, "S8_mode2_freez_mold20_s202_v0p025_p95": {"bed_data_sha256_match": true, "deck_sha256_match": true}, "S8_mode2_freez_mold20_s303_v0p025_p95": {"bed_data_sha256_match": true, "deck_sha256_match": true}}
+S6C_fcr1x_mold20_s202              computed=True dups=82/81 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr1x_mold20_s303              computed=True dups=121/120 peel_mode_same=True all_cat_same=True last_mode=REACHED_MAX_DISP_CAP 
+S6C_fcr1x_pouch1_s202              computed=True dups=40/39 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr1x_pouch1_s303              computed=True dups=29/28 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr2x_all_mold20_s202          computed=True dups=81/80 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr2x_all_mold20_s303          computed=True dups=77/76 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr4x_all_mold20_s202          computed=True dups=61/60 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S6C_fcr4x_all_mold20_s303          computed=True dups=75/74 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam20_B_s101_p95              computed=True dups=84/83 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam20_B_s202_p95              computed=True dups=88/87 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam20_B_s303_p95              computed=True dups=64/63 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam25_B_s101_p95              computed=True dups=59/58 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam25_B_s202_p95              computed=True dups=105/104 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam25_B_s303_p95              computed=True dups=120/119 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam30_B_s101_p95              computed=True dups=51/50 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam30_B_s202_p95              computed=True dups=77/76 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam30_B_s303_p95              computed=True dups=82/81 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam35_B_s101_p95              computed=True dups=98/97 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam35_B_s202_p95              computed=True dups=95/94 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+S7C_plam35_B_s303_p95              computed=True dups=97/96 peel_mode_same=True all_cat_same=True last_mode=EARLY_STOP_PREDICATE_MET 
+per_arm = 20 · 확인 필요 = 0
