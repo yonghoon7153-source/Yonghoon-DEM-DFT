@@ -16962,6 +16962,68 @@
         "근거_발화": "사용자 2026-12-07 AskUserQuestion '비준 — 이대로 내기' (질문: 010_0.25 강체 15 점 + k 탐침 2 · QE PBE 52/520 · 게이트 결과 전 고정 · ibb 3090 한 장) · 앞서 'ㅇㅇ ibb에 넣어 한장'",
         "decision_digest": "sha256:1eb3d974e9dfbd73d4790eaf69361c08959e439e2bcfa6c560803f8319e7b41e"
       }
+    },
+    {
+      "id": "D-2026-12-08-dem-req03-gb-sep-amend1-2gpu",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_rigid_separation_amend_2gpu",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 저장소 · 156 원자)"
+        ],
+        "tasks": [
+          "rigid_separation_curve"
+        ],
+        "methods": [
+          "qe-7.4.1-gpu-pbe"
+        ],
+        "use_cases": [
+          "dem_request03"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 강체 분리 곡선 — 개정 1 (결과 전): G0 갈래 · 같은 입력을 ibb 3090 두 장 (평면파 나눔)",
+      "statement": "카드 키 '⏩_개정_1_2026_12_08_결과_전 (G0 갈래 · 같은 입력 · 3090 두 장)' 이 내용이다 — 입력 17 개 · pseudo · DFT 설정 · 보고량 · 게이트 그대로 · 기계만 3090 두 장 (sbatch --gres=gpu:rtx3090:2 · NGPU=2 · mpirun -np 2 · pw.x -nk 1) · 실행기 sha256 b1bf2a2df76de076b6fc524536adbbb90deb58dcf50adf2780764fa6c3ba1c60 · 새 계산 폴더에서 첫 점부터 17 점 · 398789 는 기록으로만.",
+      "rationale": "398789 첫 점이 SCF 수렴 뒤 힘 계산의 장치 메모리 14.9 GB 한 번 할당에서 죽었다 (빈 12.7 / 25.3 GB) — 카드 G0 와 원 결정 reopen_criteria 가 정한 '장 수 · 모델' 갈래 · 힘은 G1 에 쓰여 끌 수 없다 · 사용자가 두 장을 골랐다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-07-dem-req03-gb-rigid-separation"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "결과 전 · W_sep 0 건 — 사용자 2026-12-08 AskUserQuestion '같은 입력 · 3090 두 장 (Recommended)'"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-07T16:52:34Z",
+        "commit": "aeb693019cab54c36ae0d94a75584ec05cae3196",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-08 AskUserQuestion '같은 입력 · 3090 두 장 (Recommended)'",
+        "decision_digest": "sha256:acbded25c605a9d1c606d895949ba2bd1bdc55f4c1e6f6104813d3a81225e80b"
+      }
     }
   ]
 }
