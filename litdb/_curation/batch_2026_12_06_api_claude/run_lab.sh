@@ -9,7 +9,7 @@
 # 줄이는 까닭: 실행기는 본문 + SI 누적 16 MB · 100 쪽까지만 쪽 그림을 보낸다 — 넘으면 그 PDF 는 글 층만 간다 (7 번 본문 20.9 MB · 7 쪽).
 #   줄인 사본 = PyMuPDF rewrite_images (220 dpi 넘는 그림만 200 dpi · JPEG 80) · 글 층 · 쪽 수가 같을 때만 쓴다 · 원본은 orig/.
 set -u
-ROOT=$(pwd); I=litdb/inbox/batch_20261206; L=litdb/_curation/api_litdb_list_20261206.json
+ROOT=$(pwd); I=litdb/inbox/batch_20261206; L=litdb/_curation/api_litdb_list_20261206_evac.json
 PY="${PYFITZ:-$HOME/.venvs/litdb/bin/python3}"; [ -x "$PY" ] || { echo "⛔ PyMuPDF 파이썬 없음 ($PY)"; exit 1; }
 KEYS="1 4 5 7 8"; SIKEYS="5 7"; LIMIT=16000000
 [ -f "$L" ] && [ -f tools/litdb/run_space_codex.sh ] || { echo "⛔ 저장소 뿌리에서 돌린다 (목록 · 실행기 없음: $ROOT)"; exit 1; }

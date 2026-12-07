@@ -53,6 +53,6 @@
 ## 반입
 
 - 받은 ZIP `claude_batch_fracture_20261207_1633.zip` · 161,063,885 B · sha256 `adecbfcd20aea3f4bd36a4863c19b92a5b7f9b7ccffb468899ceb8486c269985` · 25 MB 일곱 조각 (`split`) 을 이 세션에서 이어 붙임 · 467 개 · 경로 이상 0 · 압축 검사 통과 · 키 흔적 (`sk-ant`) 0.
-- 정본 반영: `litdb/papers/` 14 · `litdb/figures/<slug>/` 14 (파일 347 = ZIP 과 같음) · `_sources.json` +14 · `pdf_map.tsv` +14 · INDEX '✅ Digest 완료' 머리 14 행 + '🔨 취성 파괴 · 벽개 · 입계 분리' 절 · `comparison_vs_ours.md` 참조 키 14 (수치 비교 행 안 만듦) · `comparison_vs_ours_DEM.md` §I-37 (부류 지도) · `INDEX_DEM.md` 다시 생성 · wishlist ✅.
+- 정본 반영: `litdb/papers/` 14 · `litdb/figures/<slug>/` 14 (파일 347 = ZIP 과 같음) · `_sources.json` +14 · `pdf_map.tsv` +14 · INDEX '✅ Digest 완료' 머리 14 행 + '🔨 취성 파괴 · 벽개 · 입계 분리' 절 · `comparison_vs_ours.md` 참조 키 14 (수치 비교 행 안 만듦) · `comparison_vs_ours_DEM.md` §I-38 (머지 전 I-37) (부류 지도) · `INDEX_DEM.md` 다시 생성 · wishlist ✅.
 - 숫자 표본 대조 (기계 · 로컬 PDF 글 층 · §3 · §4 · §5 · §8 의 '[인쇄' 줄): 9 편 전부 찾음 · 나머지 = 글 층 깨짐 (니우 0.025 · 마즈니크 0.096 → '0:0…') · 단위 바꿈 (페이 10 % → 0.1) · digest 산술 (쇠렌센 1 · 포르즈 4 · 마즈니크 1) · 그림 글자 (포르즈 축 11 · 포카시오 17 — Fig. 2a · 2b RMSE 6 개 크롭 확인) · 니우 21.7 카드 판독 1 (미확인). ⚠ 뜻 (해석) 대조는 안 했다.
 - 14 편 모두 '## 0. 읽는 목적' 절과 '## 용훈 포메이션' 표 (트랙 7 행) 가 있다 · 코드 저장소 대조 절 = 키 1 (Xie · 메인 세션이 저장소를 읽음) · 2 · 7 · 키 13 = Zenodo 조회 ZIP 대조 (12-07 · `focassio_models_peek.zip` 524,398 B · sha256 `ef10666e…fd2fc9` · 목록 `focassio_models_listing.json` · digest 끝 절 + `github_notes.md` 키 13).

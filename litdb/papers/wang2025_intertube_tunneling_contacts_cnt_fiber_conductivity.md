@@ -12,7 +12,7 @@
 > slug `wang2025_intertube_tunneling_contacts_cnt_fiber_conductivity` · DOI `10.1021/acsaelm.4c02092` · type `model (2D 전송선 모형 TLM + Simmons 터널링 자기일관 접합 · 직·병렬 저항망 · 가우시안 표본) · 실험 0 (실험값은 ref 8 · 9 · 49 에서 소환) · 원자 단위 계산 0` · PDF `litdb/inbox/rint_junction_20261201/2. Statistical analysis of intertube tunneling contacts in the macroscopic electrical conductivity of carbon nanotube fibers.pdf` (본문 10 pp = 1192–1201 · SI 없음) · digested `2026-12-01` · status ✅ · 태그 **[외부]**
 > elements: C
 > methods: —  (해당 없음 — 목록 기법 0 · 2D TLM + Simmons 터널 전류식 · 직병렬 저항망 · 가우시안 몬테카를로 표본 · KDE · 실험 0)
-> 작성: Claude API (모델 claude-opus-5-5 · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
+> 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
 
 > **저자**: Bingqing Wang (1) · Sneha Banerjee (2) · Peng Zhang\* (1, 3). 소속: 1 = Department of Nuclear Engineering and Radiological Sciences, University of Michigan, Ann Arbor · 2 = Sandia National Laboratories, Albuquerque · 3 = Department of Electrical and Computer Engineering, Michigan State University, East Lansing. 교신 = Peng Zhang (ORCID 0000-0003-0606-6855). 이해충돌 없음 (PDF p.9 = 1200).
 > 접수 2024-11-21 · 수정 2024-12-13 · 수리 2024-12-18 · 출판 2025-01-15 (PDF p.1) · © 2025 American Chemical Society · 자금: AFOSR Award Nos. FA9550-22-1-0523 · FA9550-20-1-0409 (Sandia 운영 계약 DE-NA-0003525 언급) · 자료 · 코드 공개 문장 없음 [미확인 — 원문에 data/code availability 절이 없다].

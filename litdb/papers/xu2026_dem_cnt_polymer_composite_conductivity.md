@@ -18,7 +18,7 @@
 > slug `xu2026_dem_cnt_polymer_composite_conductivity` · DOI `10.1177/09673911261481109` · type `모형 — 선형 섬유 = 구 요소 사슬 · coarse-grained MD (LAMMPS) 로 형상 생성 · 거리 의존 접합 전도 · 등가 저항망 Jacobi · 실험 0 (비교 실험값 = 제조사 자료표 ref 20) · 원자 단위 계산 0` · PDF `litdb/inbox/rint_junction_20261201/1. The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf` (본문 17 pp) + `litdb/inbox/rint_junction_20261201/1. Sup) The discrete-element-method application for the numerical investigation of the carbon nanotube-based polymer composite.pdf` (SI 12 pp · Fig. S1–S2 · Table S1–S7 · SI 참고문헌 8) · digested `2026-12-01` · status ✅ · 태그 **[외부]** · **🔧 방법 원전 후보**
 > elements: C
 > methods: MD  (coarse-grained LAMMPS bead–spring · 원자 단위 MD 아님 · 그 밖 = 등가 저항망 · Kirchhoff · Jacobi 반복 · NetworkX — 목록 밖 기법)
-> 작성: Claude API (모델 claude-opus-5-5 · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
+> 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF · SI 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 = 배치 README)
 
 > **저자**: Chensheng Xu (1, 교신) · Wolfgang Verestek (1) · Siegfried Schmauder (1). 소속 1 = Energy-, Process- and Bio-Engineering Faculty, University of Stuttgart, Stuttgart, Germany (p.1).
 > - 교신 = C. Xu (Pfaffenwaldring 9, 5. OG, Raum 5.214, 70569 Stuttgart · st153512@stud.uni-stuttgart.de · p.1).

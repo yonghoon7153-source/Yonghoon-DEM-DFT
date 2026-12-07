@@ -1,0 +1,11 @@
+key	slug	input_tokens	cached_tokens	output_tokens	reasoning_tokens	rc	response_id	cache_read_tokens	cache_write_tokens	usd_est	model	stop_reason	when
+2	wang2026_sodium_gradient_electrode_dem_biobjective_optimization	203756	16877	128000	88168	5	msg_011ChkHcgTNu9RzqjGimDcXU	16877	0	3.3109	[가림]	max_tokens	2026-12-06T19:25:43
+6	chang2026_li_percolation_interfacial_resistance_cathode_diagnostic	90417	16877	128000	76881	5	msg_011ChkK2Zr3PxvmqAUUFvpum	16877	0	2.8575	[가림]	max_tokens	2026-12-06T19:43:53
+2	wang2026_sodium_gradient_electrode_dem_biobjective_optimization	243995	16877	60913	29474	0	msg_011ChkNLN5iSdyyxEbLZzdxJ	16877	0	2.1301	[가림]	end_turn	2026-12-06T20:17:59
+6	chang2026_li_percolation_interfacial_resistance_cathode_diagnostic	141922	16877	7447	2185	0	msg_011ChkP1PY7RKXHHHQp6jkVL	16877	0	0.6525	[가림]	end_turn	2026-12-06T20:19:34
+3	nam2026_particle_packing_theory_assb_composite_electrode	225397	16877	128000	78236	5	msg_011ChkP85pwvymChDj8RNGAx	16877	0	3.3975	[가림]	max_tokens	2026-12-06T20:38:05
+9	dahari2026_calendering_microstructure_rate_data_fused_imaging	121070	16877	128000	81104	5	msg_011ChkQWqfADLgSUJwT3cjDK	16877	0	2.9801	[가림]	max_tokens	2026-12-06T20:55:45
+1	vajja2027_image_based_tortuosity_bayesian_regression	80918	16877	114729	69038	0	msg_011ChkRru9Bqmw4U9bR3frUN	16877	0	2.5541	[가림]	end_turn	2026-12-06T21:11:50
+3	nam2026_particle_packing_theory_assb_composite_electrode	275565	16877	42828	24494	0	msg_011ChkURsbpX8n5Xce6p8hUV	16877	0	1.8947	[가림]	end_turn	2026-12-06T21:35:32
+9	dahari2026_calendering_microstructure_rate_data_fused_imaging	168334	16877	23752	11910	0	msg_011ChkUtr1aThf5ZLUjyt8WB	16877	0	1.0842	[가림]	end_turn	2026-12-06T21:39:01
+10	xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes	150633	0	123015	69468	0	msg_011ChkbDmr2VxwTario2Lwa7	0	16877	3.1303	[가림]	end_turn	2026-12-06T23:15:29

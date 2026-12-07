@@ -149,6 +149,7 @@ zip -r ~/claude_rint_junction_20261201.zip "${F[@]}" litdb/_curation/api_litdb_l
   - 1 편 SI 표 크롭 7 장 (tab_S1–S7) 을 캡션 경계로 다시 잘랐다 — 이 SI 는 표 캡션이 표 **아래**인데 도구가 캡션을 걸친 표를 하나로 묶어 이웃 표와 섞였다 (tab_S2 = S2 + S3 위 · tab_S4 = S4 + S5 …) · S3 (SI p.8–10) · S7 (p.11–12) 은 이어 붙였다 · 영역 = 그 figures.json 의 `parts` · 카드 값은 SI 글 층에서 가져와 영향 없음.
 - **정본 반영**: `litdb/papers/` 4 · `litdb/figures/<slug>/` 4 · `INDEX_DEM.md` (생성 도구 · DEM 축 436 → 438 · 같은 실행에서 다른 세션이 먼저 넣은 카드 셋의 행도 함께 생김) · `comparison_vs_ours_DEM.md` §B-Rint ② 탄소 접합 +4 · `webapp/data.py` 축 수동 지정 둘 (xu2026 · tarasevich2026 = 'conductivity' 낱말 때문에 DFT 축으로 가던 것 → DEM).
 - PDF 경로: 카드에 적힌 `litdb/inbox/rint_junction_20261201/…` 은 1저자 PC 의 묶음 폴더다 (이 컨테이너의 사본은 inbox 바로 아래 · 4 편 파일 이름에 ' - ' 가 하나 더 있다 — PC 원본 이름 = 카드 그대로).
+- 12-06 밤 1저자 = 작성 줄 모델 이름 가림 (네 장 · xu2026 · wang2025 · li2026 · tarasevich2026 · `모델 [가림]` · 그 줄 말고는 안 바꿈 · 12-06 묶음 README '남은 것' Q2).
 
 ## 남은 것 (⬜)
 

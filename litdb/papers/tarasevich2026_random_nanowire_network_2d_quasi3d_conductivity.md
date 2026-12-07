@@ -12,7 +12,7 @@
 > slug `tarasevich2026_random_nanowire_network_2d_quasi3d_conductivity` · DOI `10.1209/0295-5075/ae4d83` · type `theory (평균장 해석식) + 시뮬레이션 (2D 무작위 선분 망 · '기억' 모형) · Q3D 자료는 ref [12] 에서 빌림 · 실험 0 · 원자 단위 계산 0` · PDF `litdb/inbox/rint_junction_20261201/4. Electrical conductivity of a random nanowire network Comparison of two-dimensional and quasi-three-dimensional models.pdf` (6 쪽 = 다운로드 표지 1 + 본문 51001-p1–p5 · SI 없음) · digested `2026-12-01` · status ✅ · 🔧 **방법 원전** (재료 물성값 0)
 > elements: —  (화학 원소를 다루지 않는다. 대상은 일반 '금속 나노선 (NW)' 과 '탄소 나노튜브 (CNT)' 를 0 폭 선분 · 원기둥으로 본 모형이고, 재료 · 원소 특정은 원문에 없다)
 > methods: —  (목록 기법 해당 없음. 평균장 (MFA) 해석식 [ref 8 의 식] · 2D 무작위 선분 망 몬테카를로 ('memory' 모형) · 망 전도도 시뮬레이션 (풀이 방식은 원문에 없음))
-> 작성: Claude API (모델 claude-opus-5-5 · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 없음)
+> 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-01 · 메인 세션 대조 2026-12-01 (독립 조수가 원문 PDF 와 대조 · 뜻이 바뀌는 오류 0 · 고친 곳 없음)
 
 > **저자**: Yuri Yu. Tarasevich\* · Andrei V. Eserkepov — Laboratory of Mathematical Modeling, Astrakhan Tatishchev State University, Astrakhan, Russia [인쇄 p.1]. 교신 = Y. Yu. Tarasevich (tarasevich@asu-edu.ru · p.1 각주). 실행 목록의 '저자 [미확인]' 은 원문 p.1 로 확인했다.
 > 접수 2026-02-03 · 최종 수락 2026-03-04 · 온라인 2026-03-18 · March 2026 호 [인쇄 p.1]. Copyright © 2026 EPLA. 원문 저작권 표기는 "All rights, including for text and data mining, AI training, and similar technologies, are reserved." (p.1) 이다 — 랩 내부 정리용으로만 쓴다.

@@ -3269,6 +3269,8 @@ LIT_TRACK_OVERRIDE = {
     "wei2024_ptfe_dry_binder_reduction_high_loading_graphite_anode": "dem",    # PTFE 건식 결합제
     #   2026-11-30 배치 (3 순위 · 5 묶음 · 대피) — 기본 판정이 dft 로 떨어진 카드
     "koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate": "dem",  # 충전 수축 → CAM–SE 접촉 상실 (Rint · DEM 접촉 해석)
+    #   2026-12-06 Claude API 묶음 10 번 — type 이 'DFT (VASP …)' 라 낱말 점수 dft 2 : dem 0 으로 기본 dft (build_index --check 가 '어느 인덱스에도 없음' 으로 잡는다)
+    "xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes": "dem",  # 쌍정 입계 W_ad · 벽개 W_f = DEM 결합 법칙 G_Ic 입력 (W_ad 요청문_03 트랙 B · 비교 = comparison_vs_ours_DEM §I-37)
     # 전해질 화학/전자구조/전기화학 쪽(순수 exp·경험식이어도 DFT 트랙 주제)
     "wang2022_sulfide_thermal_stability_th_descriptor": "dft",
     "kang2025_highvoltage_parasitic_reaction_benefit_sulfide_assb": "dft",

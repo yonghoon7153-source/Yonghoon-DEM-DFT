@@ -1,0 +1,407 @@
+{
+ "slug": "vajja2027_image_based_tortuosity_bayesian_regression",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Workflow for tortuosity prediction from electrode microstructures. Real NMC532 3D volumes are processed into 2D images, followed by PCA-based feature extraction and TauFactor-based tortuosity calculation. A synthetic microstructure dataset is generated to augment model training, and a Bayesian regression model is used to predict tortuosity. SEM images of other electrode chemistries are used as a qualitative transfer test. TauFactor numerically solves for the pore-network flux using finite- difference methods and derives tortuosity using the known porosity, which is computed directly from the voxelated structure [18]. This study used TauFactor to calculate the through-plane tortuosity of both real and synthetic microstructures along the z-axis. providing high fidelity ground-truth data for validating the performance of the proposed regression model; and (2) informing the generatio",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    49.7,
+    530.4,
+    266.0
+   ],
+   "w": 1944,
+   "h": 903,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.532,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Particle size distribution obtained from the 3D watershed-segmented NMC532 electrode microstructure. The histogram represents the frequency of particle sizes based on median distance to surface, capturing the intrinsic size variability and serving as a statistical basis for synthetic microstruc­ ture generation.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.7,
+    49.8,
+    255.2,
+    179.0
+   ],
+   "w": 770,
+   "h": 539,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.807,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. (a) 3D rendering of an NMC532 cathode microstructure reconstructed from X-ray tomography and segmented using a 3D watershed algorithm. (b) Representative 2D slice of the segmented volume, highlighting particle separation achieved through watershed segmentation, enabling identification of individual particles for subsequent analysis and synthetic microstructure generation. 4",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    493.1,
+    565.7,
+    711.7
+   ],
+   "w": 2227,
+   "h": 912,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.36,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. (a) Corresponding images from a real NMC electrode volume (NREL dataset) were resized to match the model's input format. (b) Six images extracted from a synthetic microstructure volume generated using a sphere packing algorithm. 2.3. Dimensionality reduction with principal component analysis Upon obtaining the six images for each microstructure, the pixel intensities were concatenated into a single high-dimensional feature vector. Though these voxel intensities capture much of the microstruc­ ture's complexity, their dimensionality poses computational and inter­ pretive challenges. PCA can effectively handle high-dimensional data",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    50.3,
+    297.0,
+    422.0
+   ],
+   "w": 1107,
+   "h": 1550,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.687,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) Explained variance ratio for the first 50 principal components obtained from the image descriptors. (b) Cumulative explained variance as the number of retained components increases. 5",
+   "rotated_deg": 0,
+   "bbox": [
+    121.2,
+    563.6,
+    474.0,
+    721.3
+   ],
+   "w": 1472,
+   "h": 658,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.778,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 5,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. PCA score plot for the first two principal components. Each point rep­ resents one real or synthetic microstructure and is colored by its TauFactor- derived tortuosity.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    343.1,
+    565.8,
+    515.4
+   ],
+   "w": 1106,
+   "h": 719,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.916,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 6,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Development-set sensitivity to the number of retained PCA components. (a) Mean cross-validated RMSE and (b) mean cross-validated R2 are shown with fold- to-fold standard deviations. The dashed vertical line marks the selected 15-component representation. 2.4. Predictive modeling using Bayesian regression uncertainty-quantification applications. In battery materials research, Bayesian convolutional neural net­ works have been used to quantify uncertainty in microstructural attri­ butes such as tortuosity and normalized conductivity, offering interpretable probabilistic predictions with domain-specific reliability [34]. Pasparakis et al. [35] compared several Bayesian inference tech­ niques, finding that Hamiltonian Monte Carlo provided the highest predictive accuracy. Simultaneously, Bayes by Backprop offered a practical balance between performance and computational efficiency [35",
+   "rotated_deg": 0,
+   "bbox": [
+    121.2,
+    50.1,
+    474.1,
+    208.4
+   ],
+   "w": 1472,
+   "h": 661,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.867,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 7,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. Tortuosity as a function of porosity for the synthetic and real NMC532 structures, together with the fixed Bruggeman baseline (α = 1) and the expo­ nent calibrated using development/training data only (α = 1.1002).",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    541.3,
+    565.7,
+    711.7
+   ],
+   "w": 1106,
+   "h": 711,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.915,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 8,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. Observed versus Bayesian-predicted tortuosity on the locked final holdout. Error bars show 95% posterior predictive intervals; synthetic and real NMC532 samples are identified separately. The dashed line denotes ideal one- to-one agreement. 4. Discussion",
+   "rotated_deg": 0,
+   "bbox": [
+    339.1,
+    49.7,
+    524.7,
+    208.0
+   ],
+   "w": 774,
+   "h": 661,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.874,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 9,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Holdout residual and uncertainty diagnostics. Residuals are shown against predicted tortuosity and porosity, while posterior predictive standard deviation is shown against porosity and observed tortuosity. Synthetic and real NMC532 samples are identified separately.",
+   "rotated_deg": 0,
+   "bbox": [
+    116.1,
+    49.7,
+    478.8,
+    376.0
+   ],
+   "w": 1512,
+   "h": 1360,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.913,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f11",
+   "kind": "figure",
+   "label": "11",
+   "page": 9,
+   "file": "fig_11.png",
+   "caption": "Fig. 11. Posterior distribution of Bayesian R2 for the development/training data. The distribution summarizes uncertainty in the fraction of response variance explained by the fitted Bayesian model. superior to deterministic regressors. The qualitative nature of the SEM exercise, together with the large errors observed on the two real NMC532 holdout volumes, motivates additional validation with independently acquired three-dimensional electrode datasets.",
+   "rotated_deg": 0,
+   "bbox": [
+    76.1,
+    414.0,
+    249.7,
+    558.1
+   ],
+   "w": 724,
+   "h": 601,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.747,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f12",
+   "kind": "figure",
+   "label": "12",
+   "page": 9,
+   "file": "fig_12.png",
+   "caption": "Fig. 12. SEM image preprocessing for the qualitative transfer test. (a) Raw SEM image of an NMC electrode and (b) its manually binarized version. (c) Raw SEM image of an LCO electrode and (d) its binarized version. The same binarized image is duplicated across the six model input positions, so these cases are not used as quantitative 3D validation.",
+   "rotated_deg": 0,
+   "bbox": [
+    300.6,
+    414.0,
+    565.8,
+    644.7
+   ],
+   "w": 1106,
+   "h": 963,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.369,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f13",
+   "kind": "figure",
+   "label": "13",
+   "page": 10,
+   "file": "fig_13.png",
+   "caption": "Fig. 13. Final-holdout RMSE for Bayesian regression, standard regression baselines, and fixed/calibrated Bruggeman baselines. Lower RMSE indicates better point-prediction accuracy. microstructures within the morphology and porosity range represented by the training data. Direct transfer to strongly different architectures, such as irregular lithium iron phosphate (LFP) particles or flake-like graphite anodes, is not supported by the present results. Such applica­ tions require chemistry- and morphology-specific validation and, pref­ erably, inclusion of representative real or synthetic structures during training. The model should therefore be viewed as a rapid surrogate within a defined microstructural domain rather than as a universal electrode tortuosity predictor.",
+   "rotated_deg": 0,
+   "bbox": [
+    54.2,
+    180.8,
+    271.4,
+    314.6
+   ],
+   "w": 906,
+   "h": 558,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.73,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 3,
+   "file": "tab_1.png",
+   "caption": "Table 1 NMC532 cathode sample properties, including calendering condition, designa­ tion, porosity, and active material areal density. Data correspond to the Li-ion cathode samples — Toda NMC532 dataset, reproduced from the NREL Battery Materials Library [23,24,26]. Calendering Designation Porosity (%) Active material density (mg/cm2) No 1UNCAL 49.1 29.78 Yes 1CAL 36.8 29.78 No 2UNCAL 51.8 24.65 Yes 2CAL 37.5 24.65 No 3UNCAL 47.4 20.40 Yes 3CAL 36.6 20.40 Yes 4CAL 33.5 8.25",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    607.3,
+    295.8,
+    744.6
+   ],
+   "w": 1098,
+   "h": 573,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 4,
+   "file": "tab_2.png",
+   "caption": "Table 2 Summary of TauFactor-derived transport properties for the seven real NMC532 electrode microstructures. Voxel volume, voxel size, physical sample size, tortuosity, relative diffusivity, and porosity are reported. Designation Volume (voxels) Voxel size (nm) Sample size (μm) Tortuosity Drel Porosity (%) 1CAL 600 × 604 × 256 298 × 298 × 298 179 × 180 × 76.3 2.07 0.178 36.8 1UNCAL 581 × 613 × 367 398 × 398 × 398 231 × 244 × 146 1.56 0.314 49.1 2CAL 627 × 607 × 171 398 × 398 × 398 250 × 242 × 68.1 2.21 0.17 37.6 2UNCAL 621 × 646 × 212 398 × 398 × 398 247 × 257 × 84.4 1.47 0.353 51.8 3CAL 451 × 532 × 131 398 × 398 × 398 179 × 212 × 52.1 2.2 0.166 36.5 3UNCAL 635 × 607 × 146 398 × 398 × 398 253 × 242 × 58.1 2.02 0.234 47.4 4CAL 562 × 555 × 52 398 × 398 × 398 224 × 221 × 20.7 2.47 0.136 33.6",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    361.4,
+    564.7,
+    479.7
+   ],
+   "w": 2219,
+   "h": 493,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 7,
+   "file": "tab_3.png",
+   "caption": "Table 3 Cross-validated feature-ablation, dimensionality-reduction, and image- resolution sensitivity results. All values are computed only within the develop­ ment data using identical source-stratified folds; the final holdout is not used for model selection. CV R2 (mean ± SD) Analysis Setting CV RMSE (mean ± SD) Feature Porosity only (Ridge) 0.0938 ± 0.0226 0.0526 ± 0.2217 ablation Feature Image only (Ridge) 0.0960 ± 0.0207 0.0133 ± 0.0819 ablation Feature Image + porosity (Ridge) 0.0944 ± 0.0211 0.0412 ± 0.1697 ablation Reducer PCA (15 components) 0.0944 ± 0.0211 0.0412 ± 0.1697 Reducer Truncated SVD 0.0948 ± 0.0205 0.0304 ± 0.1804 Reducer Gaussian random projection 0.1013 ± 0.0139 −0.1503 ± 0.2573 Resolution 128 × 128 0.0934 ± 0.0214 0.0635 ± 0.1703 Resolution 200 × 200 0.0937 ± 0.0213 0.0566 ± 0.1701 Resolution 300 × 300 0.0944 ± 0.0211 0.0412 ± 0.1697",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    538.7,
+    295.8,
+    744.6
+   ],
+   "w": 1098,
+   "h": 859,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 8,
+   "file": "tab_4.png",
+   "caption": "Table 4 Source-specific predictive performance on the locked final holdout. Subset n RMSE MAE R2 Pooled 32 0.1677 0.0849 0.0372 Synthetic 30 0.0761 0.0514 0.0065 Real NMC532 2 0.6026 0.5884 Not interpreted (n = 2)",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    670.3,
+    287.7,
+    744.6
+   ],
+   "w": 1064,
+   "h": 311,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.904
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 10,
+   "file": "tab_5.png",
+   "caption": "Table 5 Point-prediction accuracy of Bayesian regression, standard regression models, and fixed/calibrated Bruggeman baselines on the same locked final holdout. Model RMSE MAE R2 (held-out) Bruggeman calibrated (training only) 0.1648 0.0833 0.0699 ElasticNet 0.1675 0.0846 0.0396 Bayesian 0.1677 0.0849 0.0372 Ridge 0.1678 0.0850 0.0363 Gradient Boosting 0.1682 0.0785 0.0319 Random Forest 0.1699 0.0703 0.0114 Bruggeman fixed α = 1 0.1999 0.1200 −0.3684",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    47.5,
+    295.8,
+    165.7
+   ],
+   "w": 1098,
+   "h": 493,
+   "dpi": 300,
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "blank": 0.9
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 5,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "slug": "dahari2026_calendering_microstructure_rate_data_fused_imaging",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-06",
+ "sources": [
+  "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Workflow for testing how far calendering-induced changes in electrochemical performance can be explained from image-derived microstructural information. Kintsugi SEM and XCT are fused to generate three-dimensional cathode microstructures, from which phase fractions, particle information, and effective transport properties are extracted. These quantities are used as condition-specific inputs to a DFN model, while the remaining electrochemical parameters are calibrated using PyBOP. Modelled and experimental discharge curves are then compared to identify what the measured microstructure explains and where discrepancies remain.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    79.0,
+    524.8,
+    501.3
+   ],
+   "w": 1894,
+   "h": 1760,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.143,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2: SEM and XCT images of the Cal0 electrode alongside the corresponding segmentations. 2D SEM images were segmented into pore, active material (AM), and CBD phases using SAMBA Segment 12, while 3D XCT volumes were segmented into AM and combined pore/CBD phases using 3D Weka Segmentation 2. Bright regions in the original SEM image correspond to platinum deposited in the pore space during kintsugi preparation.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    255.2,
+    436.3,
+    667.7
+   ],
+   "w": 1525,
+   "h": 1720,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.549,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 13,
+   "file": "fig_3.png",
+   "caption": "Figure 3: Discharge capacity across the calendering series during the rate-capability protocol. Left: specific capacity of each experimental cell. Middle: mean capacity of the two cells per condition normalised by their initial C/50 discharge capacity, highlighting differences in capacity retention as the discharge rate increases. Right: mean volumetric capacity based on electrode thickness determined from SEM images.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    208.2,
+    525.9,
+    362.5
+   ],
+   "w": 1899,
+   "h": 644,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.874,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 14,
+   "file": "fig_4.png",
+   "caption": "Figure 4: ImageRep representativity analysis of SEM active-material phase fractions. (a) ImageRep-predicted distributions for the active-material phase fraction, with shaded 95% confidence intervals. (b) Relative half-widths of the predicted 95% confidence intervals for the initial one-image SEM dataset and the final SEM image set. The final datasets contained 4, 4, 4, and 5 usable SEM images for Cal0, Cal10, Cal20, and Cal30, respectively. The dashed line marks the 5% target used to guide additional SEM acquisition. (c0-c2) Interpretation of the decrease in predicted uncertainty with calendering. (c0) The analysed SEM width is constant across calendering conditions, while the image height decreases as the electrodes become thinner. (c1) However, the ImageRep characteristic length scale also decreases. Following the binomial-sampling interpretation of phase-fraction uncertainty, Var(ϕ) ∝",
+   "rotated_deg": 0,
+   "bbox": [
+    70.2,
+    79.0,
+    525.9,
+    460.8
+   ],
+   "w": 1900,
+   "h": 1591,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.851,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 15,
+   "file": "fig_5.png",
+   "caption": "Figure 5: Comparison of SliceGAN 18 and data-fusion reconstructions. SliceGAN is trained using only high-resolution 2D SEM images, so its objective is to generate locally realistic microstructure when judged over finite training windows. This can reproduce plausible local phase morphology, but does not constrain the long-range particle arrangement or spatial correlations. In contrast, the data-fusion approach combines high-resolution SEM with low-resolution 3D XCT, enabling the generated microstructures to retain both SEM-derived local morphology and the larger-scale three-dimensional scaffold provided by XCT. The highlighted squares indicate the local training window size used to judge generated slices.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.3,
+    269.9,
+    526.3,
+    655.1
+   ],
+   "w": 1901,
+   "h": 1606,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.499,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 17,
+   "file": "fig_6.png",
+   "caption": "Figure 6: Accessible active-material surface area density, as, obtained from the reconstructed microstructures. Points correspond to individual generated volumes and large circles indicate the ensemble means. The dashed line represents the increase expected if the accessible surface area scaled only with the active-material phase fraction. The measured increase in as exceeds this phase-fraction-only baseline, suggesting that calendering introduces additional accessible surface area beyond simple densification, such as particle cracking and roughening.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    79.0,
+    524.8,
+    274.6
+   ],
+   "w": 1894,
+   "h": 816,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.862,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 18,
+   "file": "fig_7.png",
+   "caption": "Figure 7: Particle-size and shape metrics extracted from the segmented active-material phase. (a) Volume-weighted equivalent particle-radius distributions obtained from SNOW segmentation of the 3D XCT volumes. (b) Corresponding volume-weighted sphericity distributions. (c) Area-weighted equivalent particle-radius distributions obtained from SNOW segmentation of the 2D SEM cross-sections. (d) Corresponding area-weighted circularity distributions. (e) Example Cal30 SEM segmentation and SNOW-labelled particle regions. Boundary-touching particles were omitted because truncation biases their measured radii towards smaller values.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    228.6,
+    502.6,
+    695.2
+   ],
+   "w": 1802,
+   "h": 1945,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.659,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 20,
+   "file": "fig_8.png",
+   "caption": "Figure 8: Normalised parameter trends across the calendering series. (left) Condition-specific microstructural model inputs extracted from the image-derived analysis. (right) Electrochemical parameters used in the DFN workflow. The idealised reaction-rate parameter is calculated from the microstructure-derived surface-area scaling, the accessible active-material fraction is calculated from each cell’s C/50 discharge capacity, and series resistance is fitted directly using PyBOP. Values are normalised to the Cal0 values listed in Table 1. Cell-specific quantities are averaged over two repeat cells for each calendering condition.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    79.0,
+    524.7,
+    260.5
+   ],
+   "w": 1894,
+   "h": 757,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.943,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 21,
+   "file": "fig_9.png",
+   "caption": "Figure 9: Discharge fits for representative highly calendered and uncalendered cells, Cal30 Rep1 (left) and Cal0 Rep1 (right). Solid lines show experimental discharge data and dashed lines show standard-DFN simulations for rates from C/50 to 10C. The lower panels show the absolute voltage error, and the weighted mean error is reported within each plot.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.3,
+    79.0,
+    526.3,
+    231.7
+   ],
+   "w": 1901,
+   "h": 637,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 21,
+   "file": "fig_10.png",
+   "caption": "Figure 10: Voltage-component decomposition for representative 1C discharge then rest simulations of Cal30 Rep1 (left) and Cal0 Rep1 (right) using the optimised DFN parameters.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.5,
+    285.9,
+    524.7,
+    416.4
+   ],
+   "w": 1894,
+   "h": 544,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.757,
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 12,
+   "file": "tab_1.png",
+   "caption": "Table 1: DFN model parameters used in the electrochemical simulations, with representative values corresponding to the case of no calendering. Microscopy parameters were extracted from the image-derived analysis and vary with calendering condition. Experimental and shared parameters were taken from the test conditions and literature and were kept fixed across all cells. The open-circuit potential, effective diffusivity, and reference reaction rate were calibrated using Cal30 Rep1. The accessible active-material fraction was calculated separately for each cell from its C/50 discharge capacity, ",
+   "rotated_deg": 0,
+   "bbox": [
+    72.0,
+    74.0,
+    522.0,
+    469.0
+   ],
+   "w": 1875,
+   "h": 1647,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.793,
+   "parts": [
+    {
+     "page": 12,
+     "bbox": [
+      72.0,
+      74.0,
+      522.0,
+      469.0
+     ]
+    }
+   ],
+   "manual_crop": "2026-12-06 메인 세션: 추출기가 Table 1 을 못 잡았다 (missing_labels t1 · 'p12 영역 없음' · 이 표는 캡션이 표 아래) → 표 + 아래 캡션을 손으로 잘랐다. API 실행은 이 크롭을 보지 못했다 (카드 = 글 층 · 쪽 그림으로 읽음)."
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 19,
+   "file": "tab_2.png",
+   "caption": "Table 2: Microstructure-derived model inputs for the four calendering conditions. Electrode thickness and phase fractions were obtained from the SEM analysis. Electrolyte tortuosity, effective electronic conductivity, accessible surface area density were obtained from the three-dimensional reconstructed microstructures. Particle radius was obtained from the corresponding XCT particle analysis. Ensemble means are reported for descriptors calculated across the generated volumes. Cal0 Cal10 Cal20 Cal30 Units AM phase fraction 0.377 0.409 0.450 0.562 – Pore phase fraction 0.476 0.394 0.329 0.181 – CBD phase fraction 0.147 0.197 0.221 0.257 – Electrode thickness 90.9 85.0 77.7 61.2 µm Electrolyte tortuosity 1.67 1.91 2.22 2.73 – Effective electronic conductivity 6.60 8.30 19.87 27.06 S m−1 Particle radius 5.87 5.51 5.27 5.10 µm Accessible surface area density 0.885 1.289 1.775 1.956 µm−1",
+   "rotated_deg": 0,
+   "bbox": [
+    71.2,
+    450.9,
+    524.1,
+    610.2
+   ],
+   "w": 1888,
+   "h": 665,
+   "dpi": 300,
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "blank": 0.893
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "t1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p12 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p12",
+    "p20"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ],
+ "note": "2026-12-06 메인 세션: 손 크롭 = Table 1 (p.12 · 캡션이 표 아래 · 추출기 '영역 없음') · 그 밖 크롭은 도구 그대로"
+}

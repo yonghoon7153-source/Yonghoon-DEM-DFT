@@ -667,10 +667,11 @@
   ]
  },
  "cho2025_multicompositional_argyrodite_experimental_active_learning": {
-  "figures": 7,
+  "figures": 14,
   "generated": "2026-09-09",
   "pdfs": [
-   "29b611c5-75._Discovering_MultiCompositional_LiArgyrodite_SolidState_Electrolytes_via_Experimental_Active_Learning.pdf"
+   "29b611c5-75._Discovering_MultiCompositional_LiArgyrodite_SolidState_Electrolytes_via_Experimental_Active_Learning.pdf",
+   "fdf36f5d-smll202410008-sup-0001-suppmat.pdf"
   ]
  },
  "cho2026_pore_network_homogeneity_powder_compacted_se_separator": {
@@ -2938,10 +2939,11 @@
   ]
  },
  "liu2026_ai_ready_finetuning_solid_solid_interfaces": {
-  "figures": 4,
+  "figures": 13,
   "generated": "2026-09-09",
   "pdfs": [
-   "a9f742ec-94._An_AIready_finetuning_framework_for_accurate_MLIPs_in_solidsolid_battery_interfaces.pdf"
+   "a9f742ec-94._An_AIready_finetuning_framework_for_accurate_MLIPs_in_solidsolid_battery_interfaces.pdf",
+   "8ce81d44-SI.pdf"
   ]
  },
  "liu2026_carbon_interlayer_preconditioning_plated_li_anode_free": {
@@ -2984,10 +2986,11 @@
   ]
  },
  "liu2026_li_in_s_composite_foil_built_in_field_li_lpscl": {
-  "figures": 5,
+  "figures": 39,
   "generated": "2026-11-23",
   "pdfs": [
-   "0c6f73d0-Li-In-S_composite_foil_with_built-in_electric_fields_to_stabilize_LiLi6PS5Cl_interface_for_long-life_all-solid-state_batteries.pdf"
+   "0c6f73d0-Li-In-S_composite_foil_with_built-in_electric_fields_to_stabilize_LiLi6PS5Cl_interface_for_long-life_all-solid-state_batteries.pdf",
+   "bdc54efa-41467_2026_74049_MOESM1_ESM.pdf"
   ]
  },
  "liyaru_gaf3_codoping_argyrodite": {
@@ -4129,10 +4132,11 @@
   ]
  },
  "sakuda2013_sulfide_mechanical_property": {
-  "figures": 6,
+  "figures": 9,
   "generated": "2026-08-05",
   "pdfs": [
-   "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+   "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+   "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf"
   ]
  },
  "sakuda2016_se_particle_size_electrode_morphology_ncm111_li2s_p2s5_cracking": {
@@ -4814,10 +4818,11 @@
   ]
  },
  "tron2023_lpscl_ccd_ambient_pressure": {
-  "figures": 19,
+  "figures": 26,
   "generated": "2026-10-14",
   "pdfs": [
-   "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf"
+   "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf",
+   "5b0c8980-jesad01e3supp1.pdf"
   ]
  },
  "tron2023_rational_cathode_composite_optimization_lpscl": {

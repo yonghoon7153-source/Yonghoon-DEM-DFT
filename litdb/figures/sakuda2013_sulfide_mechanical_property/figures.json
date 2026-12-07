@@ -4,7 +4,8 @@
  "maxpx": 3000,
  "generated": "2026-08-05",
  "sources": [
-  "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf"
+  "건식전극 논문/05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
+  "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf"
  ],
  "figures": [
   {
@@ -70,19 +71,18 @@
    "label": "4",
    "page": 3,
    "file": "fig_4.png",
-   "caption": "Figure 4 | Relationship between molding pressure and ionic conductivity of 75Li2S?25P2S5 glass. Dashed line indicates the conductivity of 75Li2S?25P2S5 bulk glass.",
+   "caption": "Figure 4 | Relationship between molding pressure and ionic conductivity of 75Li2S?25P2S5 glass. Dashed line indicates the conductivity of 75Li2S?25P2S5 bulk glass. Figure 5 | Young’s modulus of Li2S–P2S5 glassy solid electrolytes for four different Li2S contents.",
    "bbox": [
-    61.6,
-    526.0,
-    273.3,
-    713.3
+    36.9,
+    531.5,
+    558.9,
+    713.6
    ],
-   "w": 883,
-   "h": 782,
+   "w": 2176,
+   "h": 760,
    "dpi": 300,
    "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
-   "blank": 0.934,
-   "recrop": "2026-12-02 · 옛 크롭은 나란히 놓인 두 그림을 쪽 폭 한 장으로 잘랐다 (그림 4 + 그림 5 (아래 x 축 이름 잘림)) — 두 캡션이 한 글 덩어리였다 → ② (덩어리 가운데 캡션 나누기 · 415576237) 새 판 크롭 (lab 렌더 · 같은 dpi) 으로 바꿈 · bbox [36.9, 531.5, 558.9, 713.6] → [61.6, 526.0, 273.3, 713.3] · 캡션은 다음 그림 머리 앞에서 자름 · litdb/_curation/crop_gaps_fill_2026_12_02_mid_review.json"
+   "blank": 0.949
   },
   {
    "key": "f5",
@@ -123,8 +123,79 @@
    "dpi": 300,
    "src": "05. Sulfide Solid Electrolyte with Favorable Mechanical Property for All-Solid-State Lithium Battery.pdf",
    "blank": 0.787
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Supplementary Figure S3. Raman spectra of (a) uncompressed 75Li2S∙25P2S5 glass power and 75Li2S∙25P2S5 glassy pellets compressed at (b) 370 MPa and (c) 480 MPa.",
+   "printed_label": "S3",
+   "rotated_deg": 0,
+   "bbox": [
+    140.0,
+    160.0,
+    482.0,
+    520.0
+   ],
+   "w": 1426,
+   "h": 1501,
+   "dpi": 300,
+   "src": "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf",
+   "blank": 0.951,
+   "manual_crop": "2026-12-06 Claude 조수: SI p.2 캡션이 'Supplementary Figure S3' 로 인쇄 (오식 — p.4 유지율도 S3 · 쪽 순서와 카드 §6 의 본문 인용 = Raman S1) → 본문 번호 S1 로 잘랐다 · 캡션은 인쇄 그대로",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 세 스펙트럼 · 라벨 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Supplementary Figure S2. XRD patterns of 75Li2S∙25P2S5 glass powders (a) before and (b) after compression at 370 MPa.",
+   "rotated_deg": 0,
+   "bbox": [
+    135.0,
+    225.0,
+    497.0,
+    460.0
+   ],
+   "w": 1509,
+   "h": 980,
+   "dpi": 300,
+   "src": "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf",
+   "blank": 0.943,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기가 p.3 을 '그래픽 없음 (img0/draw3)' 으로 버렸다 → 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 두 패턴 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure S3. Capacity retention of all‐solid‐state half cells using (a) SE‐coated LiCoO2 and (b) SE‐coated graphite. Indium foil (a) and lithium‐indium alloy (b) were used as counter electrodes, and the 80Li2S∙20P2S5 glass was used as a solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.0,
+    108.0,
+    457.0,
+    655.0
+   ],
+   "w": 1447,
+   "h": 2280,
+   "dpi": 300,
+   "src": "99c9e1f6-41598_2013_BFsrep02261_MOESM1_ESM.pdf",
+   "blank": 0.968,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭 (쪽 폭 · 위 여백 통째) 대신 두 패널만 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 두 패널 · 축 확인 · 점 값은 PDF 벡터 좌표로 읽음"
   }
  ],
+ "note": "2026-12-06 Claude 조수 (SI 보강): SI 4 쪽 (Fig. S1–S3) 손 크롭 셋 — 추출기는 'Supplementary Figure S3' 를 두 번 잡고 (p.2 Raman 캡션 오식) S2 (p.3 XRD) 를 그래픽 없음으로 버렸다 → 본문 번호 (S1 Raman · S2 XRD · S3 유지율) 대로 손으로 잘랐다 · 본문 그림 f1–f6 은 그대로",
  "gap_fill_log": [
   {
    "date": "2026-12-02",

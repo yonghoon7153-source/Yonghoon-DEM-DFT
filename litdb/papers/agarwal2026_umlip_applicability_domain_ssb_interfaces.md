@@ -610,7 +610,7 @@ OMat24 로 사전학습한 범용 MLIP 6 종 (Allegro · MACE · NequIP · PET �
 
 ## 14. 비판 — 주의 / 한계 (over-claim 방지)
 
-> 표지: **[봄]** = 본문 · 그림에서 직접 확인 · **[추정]** = 우리 해석 (SI 가 없어 확인 못 함 포함).
+> 표지: **[봄]** = 본문 · 그림에서 직접 확인 · **[추정]** = 우리 해석 (SI 가 없어 확인 못 함 포함) — ⚠ 12-06 밤 1저자 확인: ChemRxiv v1 페이지에 부속 (Supplementary) 파일이 없다 ⇒ SI 는 아직 공개되지 않았다 · [추정] 표지는 그대로 두고 v2 또는 정식 출판 때 다시 확인한다.
 
 1. **[봄] 초록의 "MAE < 15 meV/atom" 은 모델별 여섯 화학 평균이다.** 화학별로는 PET · Li₂O/Li ≈ 24.7 · Allegro · NequIP 의 Li₂O/Li ≈ 21 · MACE 의 LiPON/Li ≈ 20 meV/atom 이다 (figure-read).
 2. **[봄] "오차는 다중음이온에서 크다" 는 힘 · E_f · W_adh 에만 맞고 총에너지에는 맞지 않는다.** E_interface 는 여섯 모델 중 넷에서 다중음이온 쪽이 작다 (`Fig. 2a`). 고찰 문장 *"the systems on which the models disagree most strongly … namely the interfaces with polyanion chemistries"* 는 힘 (`Fig. 7d`) 에는 맞지만 **E_interface (`Fig. 7c`) 에서는 오차 · 불일치 최대 네 점이 전부 Li₂O/Li** 다 — 그림이 문장과 어긋난다.

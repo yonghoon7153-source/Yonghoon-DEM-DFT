@@ -1,0 +1,45 @@
+{
+ "note": "PROFILE=litdb ENGINE=anthropic 실행 목록 (2026-12-06 · 1저자 Claude API 키 · lab 에서 · 다섯 편 1 · 4 · 5 · 7 · 8 — 2 · 3 · 6 은 아직 안 받음) — tools/litdb/run_space_codex.sh 가 LIST_JSON= 으로 읽는다 (방법 = batch_2026_12_01_api_claude/README.md · 돌리는 곳 = lab ~/wt_litdb_gaps). key = PDF 파일 이름 앞머리 ('1. <원제>.pdf' · SI 는 '5. Sup) <원제>.pdf') · dir = 이 묶음 폴더 (저장소 뿌리 기준). slug · venue 의 제1저자는 1 쪽 머리 글 층에서 읽은 것 — digest 가 원문으로 확인한다.",
+ "items": [
+  {
+   "key": "1",
+   "slug": "wang2026_garnet_ssb_failure_characterization_review",
+   "title": "Advanced Characterization Techniques for Understanding Failure Mechanisms and Guiding Materials Design in Garnet-Type Solid-State Batteries",
+   "venue": "제1저자 Yan-Feng Wang (1 쪽 머리 · 확인은 digest) · Rare Metals · Mini Review (2026) · DOI 10.1002/rar2.70746",
+   "purpose": "계면 · 덴드라이트 파손을 읽는 측정 기법과 판단 기준 — 기법마다 무엇을 직접 보고 무엇은 추론인지 · 공간 · 시간 분해능 · 시료 손상 · 조작 조건 (in situ / operando / post-mortem) — 우리 W_ad · SEI (Li 금속 쪽) 계산을 실험 관측과 맞댈 때 쓸 잣대 · garnet 에서 나온 결론 중 황화물 (LPSCl) 로 옮길 수 있는 것과 없는 것을 원문 근거로 가른다",
+   "dir": "litdb/inbox/batch_20261206"
+  },
+  {
+   "key": "4",
+   "slug": "sagagi2026_na_ssb_defect_interface_engineering_review",
+   "title": "Defect and Interface Engineering for Enhanced Ion Transport and Stability in Solid State Sodium Batteries",
+   "venue": "제1저자 Mukhtar Bashir Sagagi (1 쪽 머리 · 확인은 digest) · Indian Journal of Multidisciplinary Research and Studies 2(4) (Oct–Dec 2026) · DOI 10.70558/IJMRS.2026.v2.i4.301269 — 출판 형태 (심사 표기 · 발행처) 는 원문에 적힌 그대로만",
+   "purpose": "Na 고체전지 결함 · 계면 공학의 설계 원리 중 Li 황화물 (LPSCl 계열 도핑 · 코팅 · 계면층) 로 옮길 수 있는 것 — 수송 · 안정성 개선 주장마다 근거가 계산인지 실험인지 · 인용한 원 논문이 무엇인지 · 수치는 원 출처와 조건을 붙여서만 (리뷰가 옮긴 값은 소환값)",
+   "dir": "litdb/inbox/batch_20261206"
+  },
+  {
+   "key": "5",
+   "slug": "li2026_sulfide_composite_membrane_interlayer",
+   "title": "Ultra-High Ionic Conductivity Sulfide-Based Composite Membranes Paired With Stable Interfacial Layer Enables High-Energy-Density All-Solid-State Batteries",
+   "venue": "제1저자 Yang Li (1 쪽 머리 · 확인은 digest) · Advanced Energy Materials (2026) · DOI 10.1002/aenm.71813 · SI 있음",
+   "purpose": "황화물 복합막의 전도도와 계면층 — 수치마다 조성 · 막 두께 · 온도 · 압력 · 측정법 (EIS 셀 구성) 을 붙여서 · 계면층의 화학 (생성물 · 띠틈 · 안정 전압 주장과 그 근거) · Li 금속 / 양극 쪽 각각 · 계산 (DFT · MD) 이 있으면 설정 그대로 — 우리 LPSCl 계산 (전도도 상대 비교 · 계면 안정성 · CEI 판단 창 2.5–4.25 V) 과 같은 축에 놓을 수 있는지",
+   "dir": "litdb/inbox/batch_20261206"
+  },
+  {
+   "key": "7",
+   "slug": "wang2026_layered_li_organic_framework_electrolyte",
+   "title": "A layered crystalline lithium–organic-framework electrolyte for all-solid-state batteries",
+   "venue": "제1저자 Xudong Wang (1 쪽 머리 · 확인은 digest) · Science (2026) · DOI 10.1126/science.aei8355 · SI 있음",
+   "purpose": "층상 결정 Li–유기 골격 전해질의 전도 기구 (Li 자리 · 경로 · 활성화 에너지 · 측정법 · 온도 범위) 와 무기 황화물 (LPSCl) 대비 지표 (전도도 · 전기화학 창 · 계면 안정성 · 기계 성질) — 계산 부분 (DFT · AIMD · MLIP) 은 설정 · 셀 크기 · 시간 길이를 그대로 · 우리 MLIP-MD · DFT 로 재현할 수 있는 양인지",
+   "dir": "litdb/inbox/batch_20261206"
+  },
+  {
+   "key": "8",
+   "slug": "wang2026_boundary_interphases_ssb_review",
+   "title": "Boundary Interphases in Solid-State Batteries: From Structural Defects to Design Elements",
+   "venue": "제1저자 Yuhao Wang (1 쪽 머리 · 확인은 digest) · Advanced Energy Materials · Review (2026) · DOI 10.1002/aenm.71878",
+   "purpose": "고체전지 경계 · 상간 (결정립계 · 이종 계면 · SEI · CEI) 분류와 검증 기준 — 구조 결함에서 설계 요소로 넘어가는 주장의 근거 (계산 · 실험 구분) · 계산이 다룬 사례의 모델 크기 · 방법 · 한계 — 우리 W_ad · SEI · CEI · 결정립계 계산을 그 분류 어디에 놓을지",
+   "dir": "litdb/inbox/batch_20261206"
+  }
+ ]
+}

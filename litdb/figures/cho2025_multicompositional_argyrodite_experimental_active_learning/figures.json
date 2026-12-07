@@ -4,7 +4,8 @@
  "maxpx": 3000,
  "generated": "2026-09-09",
  "sources": [
-  "29b611c5-75._Discovering_MultiCompositional_LiArgyrodite_SolidState_Electrolytes_via_Experimental_Active_Learning.pdf"
+  "29b611c5-75._Discovering_MultiCompositional_LiArgyrodite_SolidState_Electrolytes_via_Experimental_Active_Learning.pdf",
+  "fdf36f5d-smll202410008-sup-0001-suppmat.pdf"
  ],
  "figures": [
   {
@@ -146,6 +147,168 @@
    "dpi": 284,
    "src": "29b611c5-75._Discovering_MultiCompositional_LiArgyrodite_SolidState_Electrolytes_via_Experimental_Active_Learning.pdf",
    "blank": 0.893
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Additional argyrodite samples, whose compositions lie outside the search space adopted in",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    446.0,
+    514.0,
+    637.0
+   ],
+   "w": 1867,
+   "h": 797,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.881,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기가 못 잡음 (그림 p.1 · 캡션 p.2 로 두 쪽에 걸침) → p.1 의 그림 (삼각형 · 사면체) 만 손 크롭 · 표 (a)(b) 는 글자 (p.1–2)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. XRD patterns for all swarm entries in the P-free(PF) argyrodite system.",
+   "rotated_deg": 0,
+   "bbox": [
+    122.0,
+    70.0,
+    473.0,
+    712.0
+   ],
+   "w": 1463,
+   "h": 2676,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.889,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭이 쪽 위 Wiley-VCH 로고까지 넣음 → 그림 범위로 손 크롭 (아래 축 글자 포함 · 캡션 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Observed(dots), calculated(redline), and difference(blue line) profiles obtained after the full- pattern Rietveld refinement of the Li6.425Ge0.25Si0.375Sb0.375S4.8I1.2 (A1) using the cubic in the F -43m space group.",
+   "rotated_deg": 0,
+   "bbox": [
+    122.0,
+    80.0,
+    468.0,
+    262.0
+   ],
+   "w": 1442,
+   "h": 759,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.916,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭이 쪽 위 Wiley-VCH 로고까지 넣음 → 그림 범위로 손 크롭 (아래 축 글자 포함 · 캡션 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. The XRD patterns for all swarm entries in the P-included(PI) Argyrodite system 5",
+   "rotated_deg": 0,
+   "bbox": [
+    122.0,
+    70.0,
+    473.0,
+    724.0
+   ],
+   "w": 1463,
+   "h": 2726,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.889,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭이 쪽 위 Wiley-VCH 로고까지 넣음 → 그림 범위로 손 크롭 (아래 축 글자 포함 · 캡션 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Mean squared displacement (MSD) curves from AIMD calculations for A1calc A2calc, and A3calc, illustrating Li-ion diffusivity over time at various temperatures; 600, 800, 1000, and 1200 OC from top to bottom.",
+   "rotated_deg": 0,
+   "bbox": [
+    74.0,
+    86.0,
+    510.0,
+    368.0
+   ],
+   "w": 1817,
+   "h": 1176,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.894,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭이 쪽 위 Wiley-VCH 로고까지 넣음 → 그림 범위로 손 크롭 (아래 축 글자 포함 · 캡션 제외)",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 8,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Refined atomic positions, thermal factors, occupancy, and fitting parameters for",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    284.0,
+    530.0,
+    526.0
+   ],
+   "w": 1934,
+   "h": 1009,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.939,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기가 못 잡음 (같은 쪽에 표 S1 끝 · 표 S3 시작이 붙어 있음) → 캡션 · 표 · 정련 지표 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 10,
+   "file": "tab_S4.png",
+   "caption": "Table S4. All argyrodite entries used for constructing Figure 3c.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    378.0,
+    530.0,
+    694.0
+   ],
+   "w": 1934,
+   "h": 1317,
+   "dpi": 300,
+   "src": "fdf36f5d-smll202410008-sup-0001-suppmat.pdf",
+   "blank": 0.964,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기 크롭이 쪽 위 (표 S3 끝) 부터 잡음 → 캡션 · 표만 손 크롭",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 모아 보기로 확인 · S2 · S4 · 아래 축 글자는 원 해상도로 다시 봄 · 표 값은 PDF 글자층에서 읽음"
   }
- ]
+ ],
+ "note": "2026-12-06 Claude 조수 (SI 보강): SI PDF 판 (1저자 PC 에서 .docx → PDF · Word LTSC) 12 쪽 — 그림 S1–S5 · 표 S2 · S4 손 크롭 (manual_crop 사유) · 긴 표 S1 · S3 · S5 (2–3 쪽) 는 크롭 안 함 (값 = 글자층) · 본문 그림 f1–f5 · 표 t1 · t2 는 그대로"
 }

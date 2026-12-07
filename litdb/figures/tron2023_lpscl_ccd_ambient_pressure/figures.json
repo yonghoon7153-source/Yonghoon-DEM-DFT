@@ -4,7 +4,8 @@
  "maxpx": 3000,
  "generated": "2026-10-14",
  "sources": [
-  "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf"
+  "1.Critical_Current_Density_Measurements_of_Argyrodite_Li6PS5Cl_Solid_Electrolyte_at_Ambient_Pressure.pdf",
+  "5b0c8980-jesad01e3supp1.pdf"
  ],
  "figures": [
   {
@@ -413,6 +414,168 @@
    "blank": 0.82,
    "manual_crop": "text-region crop at 300 dpi (evidence for card quotes) (2026-10-14)",
    "viewed": true
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1, images of the different measurement setups used for the CCD measurements. F.l.t.r. ECC-Std EL CELL, Swagelok cell, CR2032 cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    309.0,
+    528.0,
+    563.0
+   ],
+   "w": 1909,
+   "h": 1059,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.057,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2, step chronopotentiometry of Li|Li6PS5Cl|Li cells using, a, time-control (1 h) b, multiple cycles (3 cycles, 1 h).",
+   "rotated_deg": 0,
+   "bbox": [
+    74.0,
+    72.0,
+    522.0,
+    270.0
+   ],
+   "w": 1867,
+   "h": 825,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.938,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 2,
+   "file": "fig_S3.png",
+   "caption": "Figure S3, results obtained from PEIS measurements of Li|Li6PS5Cl|Li cells after cell assembly (initial) and after different amounts of Li plating/ stripping cycles applied during step chronopotentiometry (as shown in Figure S2a).",
+   "rotated_deg": 0,
+   "bbox": [
+    72.0,
+    344.0,
+    519.0,
+    705.0
+   ],
+   "w": 1863,
+   "h": 1505,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.946,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 3,
+   "file": "fig_S4.png",
+   "caption": "Figure S4, ssNMR spectrum of LPSCl solid electrolyte after the plating/ stripping measurements.",
+   "rotated_deg": 0,
+   "bbox": [
+    135.0,
+    73.0,
+    460.0,
+    258.0
+   ],
+   "w": 1355,
+   "h": 771,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.967,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 3,
+   "file": "fig_S5.png",
+   "caption": "Figure S5, long cycling measurements of Li6PS5Cl pellets using CR2032 (red) and Swagelok (black) cells. The pellets showed thicknesses of 800 µm and Li chips were used for both samples. A current of 0.10 mA/cm² was applied for 1 h during plating/stripping.",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    320.0,
+    528.0,
+    681.0
+   ],
+   "w": 1909,
+   "h": 1505,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.899,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 4,
+   "file": "fig_S6.png",
+   "caption": "Figure S6, CCD measurement using programmed current chronopotentiometry at different sweep rates. In addition the data from the step-chronopotentiometry are plotted (yellow).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    75.0,
+    430.0,
+    364.0
+   ],
+   "w": 1501,
+   "h": 1205,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.921,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 4,
+   "file": "fig_S7.png",
+   "caption": "Figure S7, results obtained from PEIS measurements of Li|Li6PS5Cl|Li cells using the ECC-Std setup and step chronopotentiometry (as shown in Figure 3a).",
+   "rotated_deg": 0,
+   "bbox": [
+    70.0,
+    416.0,
+    436.0,
+    709.0
+   ],
+   "w": 1526,
+   "h": 1222,
+   "dpi": 300,
+   "src": "5b0c8980-jesad01e3supp1.pdf",
+   "blank": 0.935,
+   "manual_crop": "2026-12-06 Claude 조수: 추출기는 S6 하나만 잡았다 (Word 출력 SI — 캡션 블록 첫 줄이 빈 줄이라 그림과 겹쳐 S1–S5 · S7 탈락) → 일곱 장 모두 그림 이미지 사각형에 맞춰 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-06 Claude 조수: 크롭 PNG 를 열어 축 · 범례 확인 · 판독 값은 눈금 픽셀 보정 (카드 'SI 보강' 절)"
   }
- ]
+ ],
+ "note": "2026-12-06 Claude 조수 (SI 보강): SI 5 쪽 (Fig. S1–S7) 손 크롭 일곱 — 본문 크롭 19 장 (f · t · x) 은 그대로"
 }
