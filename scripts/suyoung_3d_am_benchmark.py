@@ -45,6 +45,22 @@ RHO_AM_GCC = 4.77
 RHO_SE_GCC = 1.87
 RHO_AM_REL = RHO_AM_GCC / RHO_SE_GCC  # 2.550802139...
 
+
+def _resolve_benchmark_densities(dens_gen=None):
+    """Resolve (rho_am_gcc, rho_se_gcc, rho_am_rel, dens_record_or_None).
+
+    A-1/A-2/A-3 contract:
+      - dens_gen is None -> legacy local constants (4.77, 1.87), bit-identical, no record keys.
+      - dens_gen provided -> read strictly from canonical scripts/additives.py via dens_record().
+    """
+    if dens_gen is None:
+        return RHO_AM_GCC, RHO_SE_GCC, RHO_AM_REL, None
+    import additives  # noqa: E402
+    rec = additives.dens_record(dens_gen)
+    rho_am = float(rec["dens_g_cm3"]["AM"])
+    rho_se = float(rec["dens_g_cm3"]["SE"])
+    return rho_am, rho_se, (rho_am / rho_se), rec
+
 # Canonical step3_sigma.py voxel phase IDs (R1-03 contract: NEVER use SE=1!)
 SID_VOID = 0
 SID_AM_S = 1
@@ -75,11 +91,13 @@ def generate_composite_3d_packing(
     seed=101,
     am_clear_um=0.05,
     se_clear_um=0.02,
+    dens_gen=None,
 ):
     """Deterministic zero-overlap 3D composite packing (AM first, then SE) with periodic x, y.
 
     Returns exact same particle set for Models 1, 2, and 3 (verified by pack_sha256 & Z0 == 0).
     """
+    rho_am_gcc, rho_se_gcc, rho_am_rel, drec = _resolve_benchmark_densities(dens_gen)
     rng = np.random.default_rng(int(seed))
     r_am = 0.5 * float(d_am_um)
     r_se = 0.5 * float(d_se_um)
@@ -117,9 +135,9 @@ def generate_composite_3d_packing(
 
     # 2. Exact SE sphere count matching target AM:SE mass fraction
     v_am_tot = n_am * (4.0 / 3.0) * math.pi * (r_am ** 3)
-    m_am_tot = v_am_tot * RHO_AM_GCC
+    m_am_tot = v_am_tot * rho_am_gcc
     m_se_tgt = m_am_tot * (1.0 - float(am_wt_frac)) / float(am_wt_frac)
-    v_se_tgt = m_se_tgt / RHO_SE_GCC
+    v_se_tgt = m_se_tgt / rho_se_gcc
     v_one_se = (4.0 / 3.0) * math.pi * (r_se ** 3)
     n_se_target = max(1, int(round(v_se_tgt / v_one_se)))
 
@@ -187,6 +205,11 @@ def generate_composite_3d_packing(
 
     se_centers = np.asarray(se_centers, dtype=np.float64)
     n_se = len(se_centers)
+    if n_se != n_se_target:
+        raise RuntimeError(
+            f"Placed only {n_se}/{n_se_target} SE spheres in {lx}x{ly}x{lz} um "
+            f"(dens_gen={dens_gen!r}, am_wt_frac={am_wt_frac})"
+        )
     se_radii = np.full(n_se, r_se, dtype=np.float64)
 
     # Full Z0 == 0 verification across ALL spheres (AM + SE)
@@ -200,10 +223,10 @@ def generate_composite_3d_packing(
     v_box = lx * ly * lz
     phi_am = v_am_tot / v_box
     phi_se = v_se_tot / v_box
-    am_wt_actual = (v_am_tot * RHO_AM_GCC) / (v_am_tot * RHO_AM_GCC + v_se_tot * RHO_SE_GCC)
+    am_wt_actual = (v_am_tot * rho_am_gcc) / (v_am_tot * rho_am_gcc + v_se_tot * rho_se_gcc)
     h = hashlib.sha256(all_c.tobytes() + all_r.tobytes()).hexdigest()
 
-    return dict(
+    out = dict(
         am_centers_um=am_centers,
         am_radii_um=am_radii,
         se_centers_um=se_centers,
@@ -218,6 +241,14 @@ def generate_composite_3d_packing(
         max_overlap=float(max_ov),
         pack_sha256=h,
     )
+    if drec is not None:
+        out["dens_gen"] = drec["dens_gen"]
+        out["dens_g_cm3"] = drec["dens_g_cm3"]
+        out["dens_carried_from_gen1"] = drec["dens_carried_from_gen1"]
+        out["rho_am_rel"] = float(rho_am_rel)
+        out["se_vol_frac_target"] = round(v_se_tgt / (v_am_tot + v_se_tgt), 6)
+        out["se_vol_frac_realized"] = round(v_se_tot / (v_am_tot + v_se_tot), 6)
+    return out
 
 
 def rigid_am_se_node_contact_numpy(
@@ -3157,6 +3188,7 @@ def prepare_shifted_3way_initial_state(
     seed=101,
     grid_origin_shift_dx=0.0,
     z_floor_base_um=0.50,
+    dens_gen=None,
 ):
     """Pure-NumPy deterministic 3-way composite packing, seeding, unique SE grain IDs, and origin shift (R1-03/R1-07).
 
@@ -3167,6 +3199,7 @@ def prepare_shifted_3way_initial_state(
     """
     if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
         raise ValueError(f"Unsupported am_model={am_model!r}")
+    _rho_am, _rho_se, rho_am_rel, drec = _resolve_benchmark_densities(dens_gen)
     sx, sy, sz = parse_grid_origin_shift_dx(grid_origin_shift_dx)
 
     nx = int(round(float(lx_um) * int(cells_per_d_se)))
@@ -3178,7 +3211,7 @@ def prepare_shifted_3way_initial_state(
 
     pack = generate_composite_3d_packing(
         lx_um=lx_um, ly_um=ly_um, lz_um=lz_um, d_am_um=d_am_um, d_se_um=d_se_um,
-        am_wt_frac=am_wt_frac, n_am_target=n_am_target, seed=seed,
+        am_wt_frac=am_wt_frac, n_am_target=n_am_target, seed=seed, dens_gen=dens_gen,
     )
     n_am = pack["n_am"]
     n_se = pack["n_se"]
@@ -3219,7 +3252,7 @@ def prepare_shifted_3way_initial_state(
     am_c_box_init[:, 2] += z_floor_box
     am_r_box = (am_r_um / float(lx_um)).astype(np.float64)
     am_vol_box = (4.0 / 3.0) * math.pi * (am_r_box ** 3)
-    am_m_box = RHO_AM_REL * am_vol_box
+    am_m_box = rho_am_rel * am_vol_box
     am_I_box = 0.4 * am_m_box * (am_r_box ** 2)
 
     if am_model == "full_mpm":
@@ -3275,8 +3308,21 @@ def prepare_shifted_3way_initial_state(
     solid_vol_box = float(np.sum(am_vol_box)) + float(n_pts_se) * float(pvol_se)
     por0 = 1.0 - solid_vol_box / (box_area * max(z_lid_init - z_floor_box, dx))
 
+    dens_meta = None
+    if drec is not None:
+        dens_meta = dict(
+            dens_gen=drec["dens_gen"],
+            dens_g_cm3=drec["dens_g_cm3"],
+            dens_carried_from_gen1=drec["dens_carried_from_gen1"],
+            rho_am_rel=float(rho_am_rel),
+            se_vol_frac_target=pack["se_vol_frac_target"],
+            se_vol_frac_realized=pack["se_vol_frac_realized"],
+        )
+
     return dict(
         pack=pack,
+        rho_am_rel=float(rho_am_rel),
+        dens_meta=dens_meta,
         nx=nx,
         ny=ny,
         nz=nz,
@@ -3355,6 +3401,7 @@ def save_benchmark_state_npz(
     mu_am_se=None,
     platen_mach=None,
     cells_per_d_se=None,
+    dens_meta=None,
 ):
     """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and full role binding metadata (R1-01/R1-03/R1-07/W1C-R2-A)."""
     sp = Path(save_path)
@@ -3410,6 +3457,13 @@ def save_benchmark_state_npz(
     if vox_se_gid_ul is not None:
         vg_u = _validate_nonneg_int64_grain_ids(vox_se_gid_ul, context="vox_se_gid_ul", allow_void_sentinel=True)
         payload["vox_se_gid_ul"] = vg_u.astype(np.int32) if (vg_u.size == 0 or int(np.max(vg_u)) <= int(np.iinfo(np.int32).max)) else vg_u
+    if dens_meta is not None:
+        payload["dens_gen"] = np.array(str(dens_meta["dens_gen"]))
+        payload["dens_g_cm3_json"] = np.array(json.dumps(dens_meta["dens_g_cm3"], sort_keys=True))
+        payload["dens_carried_from_gen1_json"] = np.array(json.dumps(dens_meta["dens_carried_from_gen1"]))
+        payload["rho_am_rel"] = np.array([float(dens_meta["rho_am_rel"])], dtype=np.float64)
+        payload["se_vol_frac_target"] = np.array([float(dens_meta["se_vol_frac_target"])], dtype=np.float64)
+        payload["se_vol_frac_realized"] = np.array([float(dens_meta["se_vol_frac_realized"])], dtype=np.float64)
     np.savez_compressed(sp, **payload)
     return sp
 
@@ -3593,6 +3647,7 @@ def compute_3way_physical_clock_schedule(
     detach_extra_steps=500,
     substeps_per_frame=20,
     clock_ref_cells_per_d_se=6,
+    dens_gen=None,
 ):
     """Pure-NumPy resolution- & model-independent physical clock schedule for hold/unload/detach (R1-06/W1C-02).
 
@@ -3603,6 +3658,7 @@ def compute_3way_physical_clock_schedule(
     """
     if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
         raise ValueError(f"Unsupported am_model={am_model!r}")
+    _rho_am, _rho_se, rho_am_rel, _drec = _resolve_benchmark_densities(dens_gen)
     sub_n = max(1, int(substeps_per_frame))
     nx = max(4, int(round(float(lx_um) * float(cells_per_d_se) / float(d_se_um))))
     dx = 1.0 / float(nx)
@@ -3610,7 +3666,7 @@ def compute_3way_physical_clock_schedule(
     dx_clock_ref = 1.0 / float(nx_clock_ref)
 
     cfl_se = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx, rho=1.0, cfl=0.20)
-    cfl_am = s3d.compute_cfl_dt_3d(e_am_gpa, nu_am, dx, rho=RHO_AM_REL, cfl=0.20)
+    cfl_am = s3d.compute_cfl_dt_3d(e_am_gpa, nu_am, dx, rho=rho_am_rel, cfl=0.20)
     cfl_clock_ref = s3d.compute_cfl_dt_3d(e_se_gpa, nu_se, dx_clock_ref, rho=1.0, cfl=0.20)
     dt_se_ref = float(cfl_se["dt"])
     dt_clock_ref = float(cfl_clock_ref["dt"])
@@ -3693,6 +3749,7 @@ def run_am_3way_benchmark(
     arch="cuda",
     gpu_mem_gb=18.0,
     label=None,
+    dens_gen=None,
 ):
     """Run Model 1 (hard_rigid), Model 2 (hertz_rigid), or Model 3 (full_mpm) on identical 3D packing."""
     import taichi as ti
@@ -3713,8 +3770,11 @@ def run_am_3way_benchmark(
         cells_per_d_se=cells_per_d_se,
         seed=seed,
         grid_origin_shift_dx=grid_origin_shift_dx,
+        dens_gen=dens_gen,
     )
     pack = init_st["pack"]
+    rho_am_rel_val = float(init_st["rho_am_rel"])
+    dens_meta = init_st["dens_meta"]
     nx = init_st["nx"]
     ny = init_st["ny"]
     nz = init_st["nz"]
@@ -3771,6 +3831,7 @@ def run_am_3way_benchmark(
         detach_extra_steps=detach_extra_steps,
         substeps_per_frame=sub_n,
         clock_ref_cells_per_d_se=6,
+        dens_gen=dens_gen,
     )
     cfl_se = clk["cfl_se"]
     cfl_am = clk["cfl_am"]
@@ -3981,7 +4042,7 @@ def run_am_3way_benchmark(
             la_p = la_am_val if is_am_p == 1 else la_se_val
             y_p = y_am_val if is_am_p == 1 else y_se_val
             pv_p = pvol_am if is_am_p == 1 else pvol_se
-            mp_p = (RHO_AM_REL * pvol_am) if is_am_p == 1 else pvol_se
+            mp_p = (rho_am_rel_val * pvol_am) if is_am_p == 1 else pvol_se
 
             Fp = (ti.Matrix.identity(ti.f32, 3) + dt * C[p]) @ F[p]
             U, sig, V = ti.svd(Fp)
@@ -4332,7 +4393,7 @@ def run_am_3way_benchmark(
             C[p] = new_C
             if ti.static(is_full_mpm):
                 if ph[p] == 1:
-                    ti.atomic_add(ke_am_step[None], 0.5 * (RHO_AM_REL * pvol_am) * new_v.dot(new_v))
+                    ti.atomic_add(ke_am_step[None], 0.5 * (rho_am_rel_val * pvol_am) * new_v.dot(new_v))
                 else:
                     ti.atomic_add(ke_se_step[None], 0.5 * pvol_se * new_v.dot(new_v))
             else:
@@ -4378,7 +4439,7 @@ def run_am_3way_benchmark(
             am_x_pts = x_np[:n_pts_am]
             am_v_pts = v_np[:n_pts_am]
             gids = am_gid_pts
-            mp_a = RHO_AM_REL * pvol_am
+            mp_a = rho_am_rel_val * pvol_am
             ke_tr_tot = 0.0
             ke_rot_tot = 0.0
             ke_int_tot = 0.0
@@ -4718,6 +4779,7 @@ def run_am_3way_benchmark(
             mu_am_se=mu_as_c,
             platen_mach=float(platen_mach),
             cells_per_d_se=int(cells_per_d_se),
+            dens_meta=dens_meta,
         )
         state_npz_sha256 = _sha256_file_hex(saved_npz_p)
 
@@ -4747,7 +4809,7 @@ def run_am_3way_benchmark(
         recontact_after_detach=recontact_after_detach,
     )
 
-    return dict(
+    receipt = dict(
         label=str(label) if label else LABEL_DEFAULT,
         physics_result=False,
         stage3_go=False,
@@ -4785,7 +4847,7 @@ def run_am_3way_benchmark(
         e_am_gpa=e_am_gpa,
         nu_am=nu_am,
         target_gpa=float(target_gpa),
-        rho_am_rel=round(RHO_AM_REL, 5),
+        rho_am_rel=round(rho_am_rel_val, 5),
         mu_se_se=mu_se_c,
         mu_am_se=mu_as_c,
         mu_am_am=mu_aa_c,
@@ -4876,6 +4938,13 @@ def run_am_3way_benchmark(
         status="AM_3WAY_PASS" if verdict["u4_real_load_verified"] else "AM_3WAY_INCOMPLETE",
         trace=trace,
     )
+    if dens_meta is not None:
+        receipt["dens_gen"] = dens_meta["dens_gen"]
+        receipt["dens_g_cm3"] = dens_meta["dens_g_cm3"]
+        receipt["dens_carried_from_gen1"] = dens_meta["dens_carried_from_gen1"]
+        receipt["se_vol_frac_target"] = dens_meta["se_vol_frac_target"]
+        receipt["se_vol_frac_realized"] = dens_meta["se_vol_frac_realized"]
+    return receipt
 
 
 def main(argv=None):
@@ -4918,6 +4987,7 @@ def main(argv=None):
     run.add_argument("--seed", type=int, default=101)
     run.add_argument("--arch", default="cuda", choices=("cpu", "cuda"))
     run.add_argument("--gpu-mem", type=float, default=18.0)
+    run.add_argument("--dens-gen", default=None, help="Optional density generation from scripts/additives.py (e.g. lab20261014); omit for legacy 4.77/1.87")
     run.add_argument("--label", default=None)
     run.add_argument("--out", type=Path)
 
@@ -4985,7 +5055,7 @@ def main(argv=None):
             damp_unload=args.damp_unload, max_load_steps=args.max_load_steps, hold_steps=args.hold_steps,
             max_unload_steps=args.max_unload_steps, voxel_downsample=args.voxel_downsample,
             save_state_path=args.save_state, grid_origin_shift_dx=shift_dx, seed=args.seed,
-            arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label,
+            arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label, dens_gen=args.dens_gen,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
