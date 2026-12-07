@@ -1,0 +1,772 @@
+{
+ "slug": "borgsmiller2022_lower_limit_fracture_toughness_ideal_strength",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+  "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 The integral stress–displacement method of determining the fracture energy, G. The physics of fracture is captured by the continuous deformation of the atomic structure in the computational simulation (left). The work required to create two new surfaces is found by integrating the stress–displacement curve (right). The stress–displacement curve is expected to be different for different crystallographic directions within a material (illustrated as ‘strong direction’ and ‘weak direction’ in figure), and can be impacted by the presence of defects, such as twins, to the crystallographic structure. These defect structures may or may not increase fracture energy. For this work, we integrated under the curve for the weakest crystallographic direction, probing the lower-limit of fracture toughness.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    454.0,
+    558.7,
+    656.6
+   ],
+   "w": 2176,
+   "h": 845,
+   "dpi": 300,
+   "src": "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.79,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a) Ideal stress–strain curves for TiC and TiN under shear conditions. (b) Bond length against shear strain of TiC and TiN. (c) Lattice deformation in TiC and TiN as a result of applied shear stress right before failure and at the point of failure.",
+   "rotated_deg": 0,
+   "bbox": [
+    126.8,
+    43.8,
+    468.5,
+    389.1
+   ],
+   "w": 1425,
+   "h": 1440,
+   "dpi": 300,
+   "src": "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.888,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) Comparison between fracture toughness values measured experimentally for single crystals23,47–50 and those calculated using fracture energies estimated from the integral stress–displacement method. This calculation is an estimate of the experimental fracture toughness in bulk materials using the idealized case where fracture occurs in the weakest crystallographic direction and without consideration of any additional toughening mechanisms. Both mode I and mode II fracture toughness calculations are plotted (see Table S1, ESI†). This plot demonstrates good agreement between single crystal experiments and calculation for all materials except for tungsten due to the temperature dependent fracture behavior in tungsten shown in panel b. (b) Temperature dependent behavior of the fracture toughness of single crystal tungsten.50 Extending the curve from Gumbsch et al.50 to 0 K agrees w",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    391.8,
+    558.8,
+    643.3
+   ],
+   "w": 2177,
+   "h": 1049,
+   "dpi": 300,
+   "src": "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.821,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Comparison of fracture toughness values measured experimentally for both polycrystalline and single crystalline samples6,22–25,31,47–61 to those calculated using fracture energies estimated from the integral stress–displacement method. All markers that lie above the black diagonal line have higher experimental fracture toughness values than calculated fracture toughness values. Thus, while this approach captures the magnitude of single crystal results very well (as seen in Fig. 3), these calculations serve as a lower bound for polycrystalline fracture toughness.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.2,
+    422.0,
+    484.2,
+    673.2
+   ],
+   "w": 1555,
+   "h": 1047,
+   "dpi": 300,
+   "src": "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.712,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Shear stress-displacement curve for Bi2Te3 calculated from the (001) <502> stress-strain curve1. The red line is a linear extrapolation of the last two data points to extrapolate the curve to a shear stress of zero. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    53.1,
+    341.9,
+    563.4,
+    525.6
+   ],
+   "w": 2127,
+   "h": 766,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.944,
+   "duplicate_label": "S1",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1p5",
+   "kind": "figure",
+   "label": "S1 (p.5)",
+   "page": 5,
+   "file": "fig_S1_p5.png",
+   "caption": "Figure S1 Figure S2",
+   "rotated_deg": 0,
+   "bbox": [
+    62.2,
+    111.3,
+    563.4,
+    295.0
+   ],
+   "w": 2089,
+   "h": 767,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.945,
+   "duplicate_label": "S1",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3 Figure S4",
+   "rotated_deg": 0,
+   "bbox": [
+    62.2,
+    111.3,
+    563.4,
+    295.0
+   ],
+   "w": 2089,
+   "h": 767,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5 Figure S6",
+   "rotated_deg": 0,
+   "bbox": [
+    56.3,
+    107.7,
+    570.5,
+    295.0
+   ],
+   "w": 2144,
+   "h": 782,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.943,
+   "duplicate_label": "S5",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5p6",
+   "kind": "figure",
+   "label": "S5 (p.6)",
+   "page": 6,
+   "file": "fig_S5_p6.png",
+   "caption": "Figure S5: Tensile stress-displacement curve for CoSb3 calculated from the <100> stress-strain curve35. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.5,
+    342.1,
+    572.1,
+    525.6
+   ],
+   "w": 2149,
+   "h": 765,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.945,
+   "duplicate_label": "S5",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 6,
+   "file": "fig_S7.png",
+   "caption": "Figure S7 Figure S8",
+   "rotated_deg": 0,
+   "bbox": [
+    56.3,
+    107.7,
+    570.5,
+    295.0
+   ],
+   "w": 2144,
+   "h": 782,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.943,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 7,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Shear stress-displacement curve for Mg3Sb2 calculated from the <100> stress-strain curve3. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.4,
+    337.8,
+    567.7,
+    525.6
+   ],
+   "w": 2132,
+   "h": 784,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.937,
+   "duplicate_label": "S9",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9p7",
+   "kind": "figure",
+   "label": "S9 (p.7)",
+   "page": 7,
+   "file": "fig_S9_p7.png",
+   "caption": "Figure S9 Figure S10",
+   "rotated_deg": 0,
+   "bbox": [
+    63.8,
+    126.1,
+    567.1,
+    309.6
+   ],
+   "w": 2098,
+   "h": 766,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.941,
+   "duplicate_label": "S9",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 7,
+   "file": "fig_S11.png",
+   "caption": "Figure S11 Figure S12",
+   "rotated_deg": 0,
+   "bbox": [
+    63.8,
+    126.1,
+    567.1,
+    309.6
+   ],
+   "w": 2098,
+   "h": 766,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.941,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 8,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Tensile stress-displacement curve for PbTe calculated from the <100> stress-strain curve8. The red line is a linear extrapolation of the last few data points to extrapolate the curve to a shear stress of zero. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    56.9,
+    348.6,
+    570.0,
+    536.3
+   ],
+   "w": 2139,
+   "h": 783,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.94,
+   "duplicate_label": "S13",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS13p8",
+   "kind": "figure",
+   "label": "S13 (p.8)",
+   "page": 8,
+   "file": "fig_S13_p8.png",
+   "caption": "Figure S13 Figure S14",
+   "rotated_deg": 0,
+   "bbox": [
+    57.6,
+    120.4,
+    567.2,
+    307.6
+   ],
+   "w": 2125,
+   "h": 781,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.937,
+   "duplicate_label": "S13",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 8,
+   "file": "fig_S15.png",
+   "caption": "Figure S15 Figure S16",
+   "rotated_deg": 0,
+   "bbox": [
+    57.6,
+    120.4,
+    567.2,
+    307.6
+   ],
+   "w": 2125,
+   "h": 781,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.937,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 9,
+   "file": "fig_S17.png",
+   "caption": "Figure S17: Shear stress-displacement curve for TiN calculated from the (100)<011> stress-strain curve calculated by us using the process outlined in the methods section. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    38.5,
+    335.7,
+    551.1,
+    523.6
+   ],
+   "w": 2137,
+   "h": 784,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.947,
+   "duplicate_label": "S17",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS17p9",
+   "kind": "figure",
+   "label": "S17 (p.9)",
+   "page": 9,
+   "file": "fig_S17_p9.png",
+   "caption": "Figure S17 Figure S18",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    107.2,
+    544.5,
+    295.0
+   ],
+   "w": 2121,
+   "h": 784,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.939,
+   "duplicate_label": "S17",
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 9,
+   "file": "fig_S19.png",
+   "caption": "Figure S19 Figure S20",
+   "rotated_deg": 0,
+   "bbox": [
+    35.6,
+    107.2,
+    544.5,
+    295.0
+   ],
+   "w": 2121,
+   "h": 784,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.939,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 10,
+   "file": "fig_S21.png",
+   "caption": "Figure S21: Tensile stress-displacement curve for W calculated from the (110)<111>stress-strain curve38. G was calculated for this material by integrating under this curve.",
+   "rotated_deg": 0,
+   "bbox": [
+    166.5,
+    67.0,
+    466.5,
+    286.8
+   ],
+   "w": 1251,
+   "h": 916,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.943,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 10,
+   "file": "fig_S22.png",
+   "caption": "Figure S22: Comparison of the stress-displacement curve for the pristine Bi2Te3 structure in the weak <502> direction with the nanotwinned Bi2Te3 structure in the <501> direction calculated from literature stress-strain curves1. Here it can clearly be shown that there is a significant increase in the area under the curve by introducing nanotwinning, and thus we expect a 2-4 fold increase in fracture toughness. References 1. Li, G. et al. Superstrengthening Bi2Te3 through Nanotwinning. Phys. Rev. Lett. 119, 1–6 (2017).",
+   "rotated_deg": 0,
+   "bbox": [
+    187.0,
+    327.9,
+    427.0,
+    609.0
+   ],
+   "w": 1001,
+   "h": 1172,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.935,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Calculated fracture toughness values from this estimation of G for shear (mode II) and tensile (mode I) loading conditions. Additional parameters used in estimating fracture toughness are also tabulated where E is the Young’s modulus, μ is the shear modulus, and ν is the Poisson’s ratio. The elastic properties (E, μ, and ν) are isotropic values unless otherwise noted by a crystallographic direction in parenthesis. Material Fracture Calculated Estimated Unit cell parameter(s) E (GPa) μ (GPa) ν Mode Fracture Toughness G (Å) (𝑴𝑷𝒂√𝒎) 152 112 0.272 Bi2Te3 Mode II 0.02 0.02 a=4.47, c=31.151 693 283 0.223 CaMg2Sb2 Mode II 0.17 0.40 a=4.69, c=7.593 523 203 0.303 CaZn2Sb2 Mode II 0.13 0.30 a=4.50, b=7.513 CoSb3 Mode II 0.46 1.38 a=9.0484 1454 594 0.234 CoSb3 Mode I 0.56 2.04 a=9.0484 1454 594 0.234 Ge Mode I 0.80 3.95 a=4.0752 155 (<111>)5 452 0.192 InSb Mode II 0.24 1.07 a=6.6486 496 1",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.3,
+    555.1,
+    570.5
+   ],
+   "w": 2030,
+   "h": 2093,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 3,
+   "file": "tab_S2.png",
+   "caption": "Table S2: Comparison between fracture toughness values calculated with this method and fracture toughness values from literature experiments Material Calculated Fracture Crystallographic Experimental Crystallographic Fracture Toughness Mode of Calculation Plane/Direction Fracture Toughness Direction of Experiment of calculation (𝑀𝑃𝑎√𝑚) (𝑀𝑃𝑎√𝑚) Bi2Te3 0.02 Mode II (001)<502> 0.042 ±0.1615 (0001) 0.6-0.716 Polycrystalline 0.46 Mode II (001)<100> 1.717 Polycrystalline 0.56 Mode 1 <100> 0.51 ± 0.0618 Polycrystalline 0.82 ±0.1118 Polycrystalline Ge 0.80 Mode 1 <111> 0.72-0.745 <111> La3Te4 0.07 Mode II (001)<100> 0.68-0.7119 Polycrystalline PbS 0.43 Mode II (001)<100> 0.75±0.048 Polycrystalline PbSe 0.33 Mode II (001)<100> 0.67±0.058 Polycrystalline CoSb3 PbTe 0.23 Mode II (001)<100> 0.59±0.028 Polycrystalline 0.28 Mode I <100> 0.8320 <111> 0.9520 <111> 0.91 ±0.0921 <110> Si 0.82 Mode 1 <111>",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.3,
+    545.7,
+    725.3
+   ],
+   "w": 1991,
+   "h": 2738,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.888
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 4,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Calculated surface energies for CoSb3,TiNiSn, PbTe, TiC, and TiN surfaces and the comparison of fracture energy G values estimated from slab calculations of surface energy and the integral stress-displacement method utilized in this study. CoSb3 TiNiSn PbTe TiC TiN Surface Plane (100) (111) (100) (100) (100) G=2γs (Using Eq. 4) (J/m2) 2.36 5.14 0.31 3.22 2.44 G (using integral method) (J/m2) 1.38 4.31 1.27 8.35 6.69",
+   "rotated_deg": 0,
+   "bbox": [
+    68.0,
+    68.3,
+    545.8,
+    202.2
+   ],
+   "w": 1991,
+   "h": 559,
+   "dpi": 300,
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "blank": 0.886
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p5 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5"
+   ]
+  },
+  {
+   "key": "fS4",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p5 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5"
+   ]
+  },
+  {
+   "key": "fS6",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p6 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p6"
+   ]
+  },
+  {
+   "key": "fS8",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p6 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p6"
+   ]
+  },
+  {
+   "key": "fS10",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p7 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7"
+   ]
+  },
+  {
+   "key": "fS12",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p7 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7"
+   ]
+  },
+  {
+   "key": "fS14",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  },
+  {
+   "key": "fS16",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p8 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  },
+  {
+   "key": "fS18",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p9 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p9"
+   ]
+  },
+  {
+   "key": "fS20",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p9 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p9"
+   ]
+  }
+ ],
+ "duplicate_labels": [
+  {
+   "kind": "figure",
+   "label": "S1",
+   "keys": [
+    "fS1",
+    "fS1p5"
+   ],
+   "pages": [
+    5,
+    5
+   ],
+   "files": [
+    "fig_S1.png",
+    "fig_S1_p5.png"
+   ],
+   "src": [
+    "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  },
+  {
+   "kind": "figure",
+   "label": "S5",
+   "keys": [
+    "fS5",
+    "fS5p6"
+   ],
+   "pages": [
+    6,
+    6
+   ],
+   "files": [
+    "fig_S5.png",
+    "fig_S5_p6.png"
+   ],
+   "src": [
+    "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  },
+  {
+   "kind": "figure",
+   "label": "S9",
+   "keys": [
+    "fS9",
+    "fS9p7"
+   ],
+   "pages": [
+    7,
+    7
+   ],
+   "files": [
+    "fig_S9.png",
+    "fig_S9_p7.png"
+   ],
+   "src": [
+    "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  },
+  {
+   "kind": "figure",
+   "label": "S13",
+   "keys": [
+    "fS13",
+    "fS13p8"
+   ],
+   "pages": [
+    8,
+    8
+   ],
+   "files": [
+    "fig_S13.png",
+    "fig_S13_p8.png"
+   ],
+   "src": [
+    "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  },
+  {
+   "kind": "figure",
+   "label": "S17",
+   "keys": [
+    "fS17",
+    "fS17p9"
+   ],
+   "pages": [
+    9,
+    9
+   ],
+   "files": [
+    "fig_S17.png",
+    "fig_S17_p9.png"
+   ],
+   "src": [
+    "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+   ],
+   "rule": "같은 번호 캡션이 둘 이상 — 크롭은 다 남겼다: 가장 큰 크롭이 본 키 · 파일 (종전 '큰 쪽만' 의 그 크롭 · 단 'Cont’d' · '(continued)' 이어지는 쪽은 본 키를 안 가져간다) · 나머지는 쪽 꼬리표 (키 f3p6 · 파일 fig_3_p6.png · 라벨 '3 (p.6)'). 어느 쪽이 본문의 그 번호인지는 사람이 본다."
+  }
+ ],
+ "table_caption_vote": [
+  {
+   "src": "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,460 @@
+{
+ "slug": "xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+  "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Predicted work of adhesion, Wad of various SEs’ grain boundaries. Li7La3Zr2O12 (LLZO), and Na3Zr2Si2PO12 (NaSICON). The radial length of each sector is the Wad (Equation (7)) of each GB. The width of each sector is proportional to the relative thermodynamic abundance of each GB evaluated from a Boltzmann distribution of the formation energy (Equation (6)) of all GBs of each SE. Each GB model may show diﬀerent chemical terminations and diﬀerent 𝜎; here, models with the lowest value of 𝜎(see Equation (5)) are reported. Green lines are the fracture (cleavage) energies of SEs in J m−2. The maximum scales of Wad and Wf are: 2.0 J m−2 for oxides/phosphates, 1.0 J m−2 for sulﬁdes/thiophosphates, LiCl, and argyrodite, and 0.5 J m−2 for Li3YCl6. The data graphed in this ﬁgure is tabulated in Section S6, Supporting Information.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.0,
+    70.5,
+    482.0,
+    162.7
+   ],
+   "w": 1551,
+   "h": 386,
+   "dpi": 300,
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.869,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Relationship between the excess volume Ω (in Å) and excess energy 𝜎(in J m−2) of GB models of diﬀerent SEs. Each data point cor- responds to a GB model. Gray lines mark the atomic radii of Li and Na. Colors categorize GBs that share “similar” chemistries.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.9,
+    297.8,
+    312.8
+   ],
+   "w": 1055,
+   "h": 1009,
+   "dpi": 300,
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.592,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Variation in predicted bandgaps (in eV) in GB and surface models of SEs compared to their bulk analogs. Orange shapes show the distribution in bandgap change of grain GBs to their bulks, while the blue shapes are for surface (slab) models. Each horizontal line of violin shapes represents the most stable GBs (or surfaces) models of various crystallographic directions, and thus violin shapes with large widths indicate stable GBs or surfaces with high probability. The horizontal dashed line sets the bulk reference. The bandgap change is calculated based on the semi-local GGA (PBE) bandgap of each SE. Accurate hybrid functional bandgaps (HSE06) of bulk SEs are reported as a reference under the respective chemical formulas of SEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.0,
+    70.9,
+    482.0,
+    270.7
+   ],
+   "w": 1551,
+   "h": 834,
+   "dpi": 300,
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.858,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Alignment of SE surfaces versus Li and Na metal references indicated by the gray areas enclosed in red dotted borders. The y-axis is the energy level relative to the vacuum level of each SE, with y = 0 indicating the vacuum level. The upper bars are the conduction band minima, and the bottom bars are the valence band maxima of each SE. NZSP refers to NaSICON Na3Zr2Si2PO12.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    497.4,
+    550.1,
+    691.4
+   ],
+   "w": 2118,
+   "h": 809,
+   "dpi": 300,
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.529,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Estimated fracture toughness KIcs from Equation (2) of SEs de- rived from computed cleavage energy, Wf and work of adhesion, Wad, re- spectively. LLZO is for Li7La3Zr2O12, and NZSP is for Na3Zr2Si2PO12. De- tails used in calculations of Figure 5 are in Table S4, Supporting Informa- tion.",
+   "rotated_deg": 0,
+   "bbox": [
+    297.1,
+    71.4,
+    550.0,
+    313.7
+   ],
+   "w": 1055,
+   "h": 1011,
+   "dpi": 300,
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.762,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1: Energy hypersurfaces of the {012} Li3PO4 GB to the in-plane translation between two grains. τx, τy are the axes of in-plane translations shown in terms of fractional coordinates. a shows the energy hypersurfaces EEwald(τx, τy) approximated through the Ewald method, and b: shows the same quantity but evaluated with DFT, EDFT(τx, τy). The computed Σ hypersurfaces with the two methodologies are nearly identical, which motivates the use of the approximated Ewald energy as an accurate method for identifying representative GB models.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    66.5,
+    528.0,
+    308.2
+   ],
+   "w": 1851,
+   "h": 1007,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.83,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 6,
+   "file": "fig_S2.png",
+   "caption": "Figure S2: Ewald energies of slab and GB models of γ-Li3PO4 are compared in the figure. Relationship between the clas- sical Ewald energy of (012) slab models and {012} GB models of γ-Li3PO4. 336 slab models are generated parallel to the cutting plane (012). In this context, several cut positions parallel to the Miller plane (012) can be chosen, but these sur- faces (or their reconstructions) must be represented by electrostatically meaningful surfaces. The 336 slab models are then used to build 336 GB models. The “zero points” are assigned to the lowest energy slab model and GB models, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    96.1,
+    528.0,
+    453.7
+   ],
+   "w": 1852,
+   "h": 1491,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.955,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 7,
+   "file": "fig_S3.png",
+   "caption": "Figure S3: Computed Wulff shapes of LiCl, Li2O, Li2S, Na2S, and Na3PS4.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.0,
+    80.0,
+    447.0,
+    482.0
+   ],
+   "w": 1176,
+   "h": 1676,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.89,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 8,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Computed Wulff shapes of Li3PS4,Li3PO4, Li7La3Zr2O12, Na3Zr2Si2PO12, and Li6PS5Cl.",
+   "rotated_deg": 0,
+   "bbox": [
+    138.0,
+    30.0,
+    474.0,
+    510.0
+   ],
+   "w": 1402,
+   "h": 2002,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.917,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 8,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Computed Wulff shape of Li3YCl6.",
+   "rotated_deg": 0,
+   "bbox": [
+    174.5,
+    528.5,
+    612.0,
+    714.6
+   ],
+   "w": 1823,
+   "h": 777,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.953,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 12,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Relationship between surface energy, γ (x-axis) and GB excess energy, σ (y-axis) of each Miller index of several SEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    93.1,
+    528.0,
+    416.4
+   ],
+   "w": 1852,
+   "h": 1349,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.969,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 13,
+   "file": "fig_S7.png",
+   "caption": "Figure S7: Computed Li3YCl6 phase diagram, where Li3YCl6 are assumed to be stable instead of metastable.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.0,
+    219.5,
+    447.0,
+    434.0
+   ],
+   "w": 1176,
+   "h": 895,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.967,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 14,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: Inversed participation ratio, the density of states, and their projections of the bulk LLZO.",
+   "rotated_deg": 0,
+   "bbox": [
+    78.6,
+    203.9,
+    533.4,
+    405.6
+   ],
+   "w": 1896,
+   "h": 842,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.934,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 14,
+   "file": "fig_S9.png",
+   "caption": "Figure S9: Inversed participation ratio, the density of states, and their projections of a (001) Zr terminated surface of LLZO.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.2,
+    438.7,
+    528.7,
+    640.4
+   ],
+   "w": 1858,
+   "h": 842,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.897,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 15,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: Inversed participation ratio, the density of states, and their projections of a {001} GB of LLZO.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.2,
+    283.8,
+    528.7,
+    485.5
+   ],
+   "w": 1858,
+   "h": 842,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.905,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 16,
+   "file": "fig_S11.png",
+   "caption": "Figure S11: Relationship between excess energy σ or γ (see Eq. 3 and 5 in the main text) and bandgap change in surfaces and GB of SEs.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.8,
+    65.9,
+    523.1,
+    506.1
+   ],
+   "w": 1827,
+   "h": 1835,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.957,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 3,
+   "file": "tab_S1.png",
+   "caption": "Table S1: Characteristics of SE bulks examined to develop GB models. Structures were obtained from the inorganic chem- ical structure database (ICSD).1 Miller Indices indicate the number of unique Miller indices explored in each type of solid electrolyte, and GBs indicate the total number of surfaces or grain boundaries simulated (more than one surface/GBs can be generated on each Miller index considering different cutting planes d position).",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    68.1,
+    581.0,
+    284.2
+   ],
+   "w": 2292,
+   "h": 902,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.927
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 9,
+   "file": "tab_S2.png",
+   "caption": "Table S2: General synthesis conditions of the solid electrolytes investigated.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    123.5,
+    581.1,
+    269.4
+   ],
+   "w": 2293,
+   "h": 609,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 10,
+   "file": "tab_S3.png",
+   "caption": "Table S3: Thermodynamic and mechanical data of representative surfaces and grain boundaries. The surface energy γ, the grain boundary excess energy σ, and the work of adhesion Wad Wad Wad are reported in J m−2. Material Miller Index Formula σ γ Wad Wad Wad Stochiometric 001 Li224La88Zr56O356 0.63 0.97 1.30 False 100 Li160La64Zr40O256 0.71 0.87 1.03 False 101 Li148La60Zr40O244 0.79 0.70 0.61 False 110 Li160La72Zr40O268 0.81 0.99 1.17 False 201 Li168La72Zr40O272 0.85 0.88 0.92 False 112 Li272La120Zr72O460 0.90 0.84 0.78 False 301 Li224La96Zr64O384 0.91 0.93 0.95 True Li7La3Zr2O12 110 Na36Zr24Si24P12O144 0.12 0.87 1.63 False 101 Na48Zr32Si32P16O192 0.22 0.73 1.24 True 10¯1 Na60Zr40Si40P20O240 0.33 0.99 1.66 True 001 Na48Zr28Si28P16O176 0.88 0.92 0.96 False 100 Na24Zr16Si16P8O96 0.93 0.96 0.99 True 112 Na60Zr40Si32P20O224 0.97 0.88 0.79 False 1¯10 Na60Zr48Si40P20O256 0.98 1.15 1.32 False 1¯1",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    152.0,
+    577.9,
+    689.6
+   ],
+   "w": 2279,
+   "h": 2241,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.94
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 17,
+   "file": "tab_S4.png",
+   "caption": "Table S4: Mechanical properties of solid electrolytes, such as W min",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    175.7,
+    581.0,
+    407.2
+   ],
+   "w": 2292,
+   "h": 965,
+   "dpi": 300,
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "blank": 0.904
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}

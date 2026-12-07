@@ -434,6 +434,14 @@
    "130. JPowerSources_2023_Bong_LiNbO3_thickness_uniformity_NCM523_sulfide_ASSB_MAIN.pdf"
   ]
  },
+ "borgsmiller2022_lower_limit_fracture_toughness_ideal_strength": {
+  "figures": 24,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "5. Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf",
+   "5. Sup) Estimating the lower-limit of fracture toughness from ideal-strength calculations.pdf"
+  ]
+ },
  "boschpadros2014_dem_liggghts_msc_thesis": {
   "figures": 4,
   "generated": "2026-08-05",
@@ -1173,6 +1181,14 @@
   "pdfs": [
    "121. Solid–electrolyte-interphase design in constrained ensemble for solid-state batteries.pdf",
    "121. Sup) Solid–electrolyte-interphase design in constrained ensemble for solid-state batteries.pdf"
+  ]
+ },
+ "focassio2024_umlip_surfaces_assessment": {
+  "figures": 17,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf"
   ]
  },
  "fowkes1964_attractive_forces_interfaces_dispersion": {
@@ -2791,6 +2807,14 @@
    "678013c7-100._Sup_Nonintuitive_role_of_solid_electrolyte_porosity_on_failure.pdf"
   ]
  },
+ "lin2025_diboride_mlip_fracture_orientation_mode": {
+  "figures": 20,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "6. Machine-learning potentials predict orientation-and mode-dependent fracture in refractory diborides.pdf",
+   "6. Sup) Machine-learning potentials predict orientation-and mode-dependent fracture in refractory diborides.pdf"
+  ]
+ },
  "lin2025_submicron_lpscl_cathode_li_kinetics": {
   "figures": 25,
   "generated": "2026-10-30",
@@ -3155,6 +3179,13 @@
    "5. JCP_2015_Maurer_Many-body_dispersion_effects_in_the_binding_of_adsorbates_on_metal_surfaces_MAIN.pdf"
   ]
  },
+ "mazhnik2019_hardness_fracture_toughness_model": {
+  "figures": 9,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "12. A model of hardness and fracture toughness of solids.pdf"
+  ]
+ },
  "mccluskey2025_accurate_diffusion_coefficients_uncertainties": {
   "figures": 12,
   "generated": "2026-09-09",
@@ -3176,6 +3207,14 @@
   "pdfs": [
    "9. Mechanistic_origin_superionic_Li_diffusion_anion_disordered_Li6PS5X_MAIN.pdf",
    "9. Sup) Mechanistic_origin_superionic_Li6PS5X_SI.pdf"
+  ]
+ },
+ "mehdizadeh2025_umlip_cleavage_energy_benchmark": {
+  "figures": 76,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "2. Surface stability modeling with universal machine learning interatomic potentials a comprehensive cleavage energy benchmarking study.pdf",
+   "2. Sup) Surface stability modeling with universal machine learning interatomic potentials a comprehensive cleavage energy benchmarking study.pdf"
   ]
  },
  "mellmann2001_transverse_bed_motion_rotating_cylinders_slumping_rolling_cascading_froude": {
@@ -3498,6 +3537,14 @@
    "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf"
   ]
  },
+ "ning2023_dendrite_initiation_propagation_li_ssb": {
+  "figures": 27,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf"
+  ]
+ },
  "nirmalraj2009_swcnt_network_junction_resistance": {
   "figures": 9,
   "generated": "2026-11-03",
@@ -3519,6 +3566,13 @@
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf"
+  ]
+ },
+ "niu2019_fracture_toughness_model_solids": {
+  "figures": 7,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "11. Simple and accurate model of fracture toughness of solids.pdf"
   ]
  },
  "noh2026_pedotpss_peg_swcnt_binder_ultrahigh_loading_lfp": {
@@ -3826,6 +3880,13 @@
    "4. Sup) All-solid-state battery safety in abnormal thermal situations.pdf"
   ]
  },
+ "pei2026_crack_dendrite_coevolution_phase_field": {
+  "figures": 5,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf"
+  ]
+ },
  "peng2023_ebeam_charging_li_growth": {
   "figures": 17,
   "generated": "2026-11-29",
@@ -3840,6 +3901,13 @@
   "pdfs": [
    "8. Rational Electrolyte Solvent Screening for Practical Lithium–Sulfur Batteries.pdf",
    "8. Sup) Rational Electrolyte Solvent Screening for Practical Lithium–Sulfur Batteries.pdf"
+  ]
+ },
+ "perera2024_fracture_toughening_solid_electrolytes_thesis": {
+  "figures": 75,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "8. Fracture processes and toughening mechanisms in solid-state electrolytes.pdf"
   ]
  },
  "perseverance_ingenuity_battery": {
@@ -3877,6 +3945,14 @@
   "generated": "2026-11-29",
   "pdfs": [
    "da51bc46-117._Coordination_number_of_binary_mixtures_of_spheres.pdf"
+  ]
+ },
+ "porz2017_li_metal_penetration_inorganic_se": {
+  "figures": 12,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "9. Sup) Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf"
   ]
  },
  "pouraghajan2018_tortuosity_polarization_interrupt_vs_blocking_electrolyte": {
@@ -4399,6 +4475,14 @@
    "26d1df58-68-3._Discrete_modeling_of_the_calendering_process_for_positive_electrodes_of_Li-ion_batteries.pdf"
   ]
  },
+ "sorensen2025_li_thiosilicate_glass_fracture_conductivity": {
+  "figures": 20,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf"
+  ]
+ },
  "spencer2022_review_tco_band_structure_oxides": {
   "figures": 33,
   "generated": "2026-08-05",
@@ -4665,6 +4749,14 @@
   "generated": "2026-11-17",
   "pdfs": [
    "Simulation_of_the_effect_of_contact_area_loss_in_all-solid-state_Li-ion_batteries.pdf"
+  ]
+ },
+ "tian2019_se_electronic_mechanical_descriptors_dendrite": {
+  "figures": 16,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf"
   ]
  },
  "tian2020_electrochemo_mechanical_stress_assb": {
@@ -5202,6 +5294,14 @@
    "xie2024_agc_buffer_lithiation_mechanism_SI.pdf"
   ]
  },
+ "xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes": {
+  "figures": 20,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
+   "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf"
+  ]
+ },
  "xu2017_nmc532_nanoindentation_modulus_hardness_toughness": {
   "figures": 9,
   "generated": "2026-09-25",
@@ -5368,6 +5468,13 @@
   "pdfs": [
    "Yuan 2026 - Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0).pdf",
    "Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf"
+  ]
+ },
+ "yuan2026_llzo_phase_instability_fracture_mlff": {
+  "figures": 5,
+  "generated": "2026-12-07",
+  "pdfs": [
+   "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf"
   ]
  },
  "yuan2026_percolating_li2s_interphase_efield_md": {

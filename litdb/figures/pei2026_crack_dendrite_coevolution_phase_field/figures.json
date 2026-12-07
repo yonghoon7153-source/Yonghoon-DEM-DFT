@@ -1,0 +1,131 @@
+{
+ "slug": "pei2026_crack_dendrite_coevolution_phase_field",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 7,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Crack propagation and dendrite evolution based on electro-chemo-thermal- mechanical coupled phase-field model. (a) Schematic of the model framework, showing the coupled fields: dendrite phase-field, crack phase-field, stress field, concentration field, electric potential field, and temperature field. (b) Crack propagation and dendrite evolution with multi-initial defects; (c) Crack propagation and dendrite evolution are characterized by three stages: Stage I (near-stationary crack and lithium fronts), Stage II (crack-dominated propagation), and Stage III (near-synchronous propagation of the crack and lithium fronts). In the established electro-chemo-thermal-mechanical coupled phase-field model for lithium deposition and crack propagation in the SSLMBs, the Gibbs free energy of the system is expressed as: 𝐹𝐹= ∫ 𝑉𝑉ൣ𝑓𝑓local(𝜉𝜉) + 𝑓𝑓grad(∇𝜉𝜉, 𝜃𝜃) + 𝑓𝑓mech(𝜉𝜉, 𝑢𝑢𝑖𝑖)൧𝑑𝑑𝑑𝑑 (1) where𝑓𝑓",
+   "rotated_deg": 0,
+   "bbox": [
+    101.6,
+    189.6,
+    490.0,
+    375.2
+   ],
+   "w": 1619,
+   "h": 775,
+   "dpi": 300,
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "blank": 0.478,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 14,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Evolution of the farthest growth distance, dendrite growth driving force, and dendrite/crack area over time for different initial crack lengths (L = 10 μm, 20 μm, 30 μm) under three different initial crack shapes. (a-c) Rectangular crack; (d-f) Triangular crack; (g-i) Elliptical crack. Solid symbols represent crack evolution, while hollow symbols represent dendrite evolution. The green shaded regions in (b), (e), and (h) denote the initial transient growth stage. The dendrite growth driving force curves further validate the aforementioned stage-specific characteristics (Figure 2 (b, e, h)). During the early deposition phase, lithium dendrite growth rates vary significantly with different initial lengths. Longer initial crack renders higher local deposition rate, accelerating the dendrite deposition process. However, in the later stages, the curves gradually remain relatively st",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    73.6,
+    514.3,
+    432.3
+   ],
+   "w": 1794,
+   "h": 1496,
+   "dpi": 300,
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "blank": 0.802,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 17,
+   "file": "fig_3.png",
+   "caption": "Figure 3 Crack-dendrite coupling evolution for different initial crack numbers (N = 1, 2, 3): (a) Temporal evolution of the first and second principal stresses;(b) Temporal evolution of the crack deflection angle; (c) Temporal evolution of the crack/dendrite area; (d) Temporal evolution of the maximum crack/dendrite growth distance; (e) Stress field distribution for N=2 and N=3. Solid symbols represent crack propagation, while hollow symbols represent dendrite evolution. As shown in Figure 3(ad), for N = 1, 2, and 3, the magnitude of the first principal stress is almost identical, with a steady value around 590 MPa. However, as shown in Figure 3(a), the second principal stress reaches its minimum at N = 2 (approximately 210 MPa), which slows down crack propagation and further restrains dendrite growth. For N = 2, especially in the later stage (120–200 s), the slope of the area evolution ",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    117.1,
+    514.3,
+    376.5
+   ],
+   "w": 1794,
+   "h": 1082,
+   "dpi": 300,
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "blank": 0.734,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 20,
+   "file": "fig_4.png",
+   "caption": "Figure 4 Temporal crack-dendrite coupling evolution under different intercell temperature difference (ΔT = 0 K, 30 K, 60 K, 70 K, 80 K): (a) Temporal evolution of the crack deflection angle;(b) Temporal evolution of the maximum crack/dendrite growth distance; (c) Temporal evolution of the crack/dendrite area; (d) Temporal evolution of the dendrite growth driving force;(e) Dendrite morphology evolution at different time points (10 s, 50 s, 100 s, 150 s, 200 s) under conditions of uniform temperature condition and large temperature gradient ΔT = 80 K). Solid symbols represent crack evolution, while hollow symbols represent dendrite evolution. Figure 4 illustrates the time-dependent evolution of crack deflection angle, dendrite length, dendrite area, and dendrite growth driving force under different trans- cell temperature gradient, along with stress distributions. The investigated thermal ",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    70.8,
+    517.3,
+    322.4
+   ],
+   "w": 1806,
+   "h": 1050,
+   "dpi": 300,
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "blank": 0.706,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 22,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Comparative effects of thermal kinetics and thermal stress on coupled crack propagation and lithium dendrite growth at ΔT = 80 K. (a) Maximum axial crack and lithium-front positions, X (μm), versus time (s) for the cases with neither thermal effect and thermal kinetics only. (b) Corresponding crack phase-field distributions, with neither effect in the upper row and thermal kinetics only in the lower row. (c) Maximum axial crack and lithium-front positions versus time for the cases with thermal stress only and both effects. (d) Corresponding crack phase-field distributions, with both effects in the upper row and thermal stress only in the lower row. The dashed lines marked ①, ② and ③ indicate 100, 150, and 200 s, respectively, corresponding to the snapshot columns from left to right. Solid and open symbols denote crack and lithium fronts, respectively. Thermal stress refers to t",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    190.2,
+    514.3,
+    502.5
+   ],
+   "w": 1794,
+   "h": 1302,
+   "dpi": 300,
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "blank": 0.626,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "14. Coordinated crack-dendrite evolution and directional regulation mechanisms in  solid state lithium-metal batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

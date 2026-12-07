@@ -1,0 +1,362 @@
+{
+ "slug": "tian2019_se_electronic_mechanical_descriptors_dendrite",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+  "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Calculated TDOS for the four SE surface structures aligned with the vacuum level. The position of CBM of the corresponding bulk structure is labeled as the cyan dot lines. The position of the vacuum level, and the Fermi level of Li metal (Li EF), and the potential corresponding to the Li+/Li0 deposition are labeled. Eg,surface stands for the surface band gap, and Tg is the energy diﬀerence from Li-metal in vacuum to the CBM of the SE.",
+   "rotated_deg": 0,
+   "bbox": [
+    318.5,
+    122.2,
+    570.5,
+    275.7
+   ],
+   "w": 1052,
+   "h": 640,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.825,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Distribution of excess electrons (yellow region), which are calculated from the diﬀerence in the charge density before and after inserting the additional electrons.",
+   "rotated_deg": 0,
+   "bbox": [
+    74.5,
+    390.6,
+    286.4,
+    601.3
+   ],
+   "w": 884,
+   "h": 879,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.752,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Calculated LDOS for diﬀerent surface structures; only the states around the CBM (with respect the valance band maximum) are shown.",
+   "rotated_deg": 0,
+   "bbox": [
+    81.5,
+    63.2,
+    543.4,
+    326.7
+   ],
+   "w": 1926,
+   "h": 1099,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.928,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Phase-ﬁeld simulation results on the impacts of surface-trapped electrons and grain size on the morphologies and electric potential distributions after 800 s Li electrodeposition in a 500 × 500 μm2 half-cell. A comparison of the ﬁnal phase morphologies in (a1−d1) the ideal SEs with excess electron-free surfaces and (e1−h1) the real SEs with the calculated surface electron concentrations from DFT, in a series of grain sizes. A comparison of their corresponding ﬁnal electric overpotential distributions for the SEs in (a1−h1). The dynamic evolution of (i) the Li dendrite penetration depths and (j) the total amount of metallic Li in SEs of diﬀerent grain sizes. The initiation of isolated dendrite nucleation is demonstrated by (k1) the phase morphology and (k2) the corresponding electric potential distribution in the SE of the 75 μm grain size at 200 s. −0.1 V. The properties of bul",
+   "rotated_deg": 0,
+   "bbox": [
+    81.5,
+    346.2,
+    543.4,
+    622.9
+   ],
+   "w": 1926,
+   "h": 1154,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.455,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 4,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. The most energetic-favorable surface structure for different solid electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    94.0,
+    543.4,
+    385.5
+   ],
+   "w": 1990,
+   "h": 1216,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.852,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. LATP surface structures with different orientations, terminations, and Al distributions,",
+   "rotated_deg": 0,
+   "bbox": [
+    79.5,
+    66.0,
+    532.5,
+    618.0
+   ],
+   "w": 1888,
+   "h": 2300,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.771,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 9,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Electron potential in slab cell for different materials from (a) GGA-PBE and (b) HSE06",
+   "rotated_deg": 0,
+   "bbox": [
+    118.5,
+    66.0,
+    493.5,
+    611.2
+   ],
+   "w": 1564,
+   "h": 2272,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 10,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Total density of states calculated by DFT HSE06 calculation. Li EF stands for the",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    535.8,
+    345.0
+   ],
+   "w": 1958,
+   "h": 1163,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.838,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 18,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Morphology, Li ion concentration and electric potential evolution during electrodeposition in ideal LLZO SSEs of 75 𝜇𝑚 grain size with no surface electrons.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    549.2,
+    315.7
+   ],
+   "w": 2014,
+   "h": 1041,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.286
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 18,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Morphology, Li ion concentration and electric potential evolution during electrodeposition in real LLZO SSEs of 75 𝜇𝑚 grain size with excess surface electrons.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    377.4,
+    549.2,
+    620.4
+   ],
+   "w": 2014,
+   "h": 1013,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.266
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "Table 1. Comparison of the Intrinsic Material Properties of Diﬀerent Solid Electrolytes GGA-PBE HSE06 Li (V)38 Eg,bulk (eV) Eg,surface (eV) Tg (eV) Eg,bulk (eV) Eg,surface (eV) shear modulus fracture energy reduction potential vs",
+   "rotated_deg": 0,
+   "bbox": [
+    55.5,
+    63.2,
+    564.4,
+    166.3
+   ],
+   "w": 2121,
+   "h": 430,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.626
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "Table 2. Comparison of the Cycling Results of Symmetric Cells from Literature current density (mA/cm2) areal capacity (mAh/cm2) short-circuit? cycle number temperature (°C) reference c-LLZO (Al-substituted) 0.046 0.092 no 20 RT 9 c-LLZO (Al-substituted) 0.049 0.098 no 5 RT 78 c-LLZO (Ta-substituted) 0.05 yes 25 18 c-LLZO (Ta-substituted) 0.1 0.41 yes 10 25 19 c-LLZO (Ta-substituted) 0.3 0.15 yes 5 RT 20 β-Li3PS4 0.1 0.2 no 20 25 55 β-Li3PS4 0.3 no 500 RT 79 β-Li3PS4 0.38 1.5 yes 4 RT 24 β-Li3PS4 0.75 no 24 RT 32 LATP 0.1 0.1 no 19 RT 80 glass-LATP 0.1 0.1 no 5 RT 81 LATP 0.01 0.01 no 300 RT 82 LiPON 0.3 no 25 18",
+   "rotated_deg": 0,
+   "bbox": [
+    55.5,
+    64.0,
+    566.3,
+    244.6
+   ],
+   "w": 2129,
+   "h": 754,
+   "dpi": 300,
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.893
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 7,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Chemical potentials (eV/atom) used in surface energy calculations.",
+   "rotated_deg": 0,
+   "bbox": [
+    75.9,
+    185.7,
+    527.3,
+    278.7
+   ],
+   "w": 1882,
+   "h": 389,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 7,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Comparison of the surface energy for different surface structures of LATP",
+   "rotated_deg": 0,
+   "bbox": [
+    84.3,
+    295.2,
+    537.3,
+    632.9
+   ],
+   "w": 1888,
+   "h": 1408,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 10,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Amount of additional electrons in each slab based on difference cross-section area. Surface structures Cross-section area per unit cell(Å2) Excess electrons Excess electrons per unit area at the surface (#/Å2) c-LLZO 118.23 0.5460 0.0046 LATP 216.54 1 β-Li3PS4 50.31 0.2323 Li2PO2N 25.30 0.1168",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    573.2,
+    542.7,
+    706.2
+   ],
+   "w": 1983,
+   "h": 555,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.926
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 16,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Phase-field simulation parameters and their normalizations.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    198.0,
+    544.5,
+    650.1
+   ],
+   "w": 1990,
+   "h": 1885,
+   "dpi": 300,
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "blank": 0.939
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "10. Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "10. Sup) Interfacial electronic properties dictate Li dendrite growth in solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}

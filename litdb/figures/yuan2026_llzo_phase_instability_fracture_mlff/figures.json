@@ -1,0 +1,142 @@
+{
+ "slug": "yuan2026_llzo_phase_instability_fracture_mlff",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 (a) Geometries of the three LLZO variants, i.e., the cubic (c-LLZO and c-Li6.3La3Zr2O12) or tetragonal LLZO (t-LLZO). All initiated with a (001) [001] center crack of the same dimension. (b) Hydrostatic tension–volumetric strain curves of the pristine c-LLZO and t-LLZO samples under isotro- pic expansion. The dashed lines indicate the volumetric strain (6.4%) applied to the cracked LLZO samples in panels (c1–c3). (c1–c3) Stress-release curves of c-LLZO, t-LLZO, and c-Li6.3La3Zr2O12 in the [100], [001], and [010] directions during fracture simulations.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    424.5,
+    558.7,
+    677.2
+   ],
+   "w": 2176,
+   "h": 1054,
+   "dpi": 300,
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "blank": 0.774,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 Illustrations of Zr–O bonding states around the crack in (a) c-LLZO, (b) t-LLZO, and (c) c-Li6.3La3Zr2O12.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    298.0,
+    292.0
+   ],
+   "w": 1090,
+   "h": 1032,
+   "dpi": 300,
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "blank": 0.629,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 Evolution of the local atomic structure in c-LLZO during fracture. (a) Zr sublattice symmetry from adaptive common-neighbor analysis; body-centered cubic (BCC) or body-centered tetragonal (BCT) environments are shown in blue, while sites lacking clear symmetry (“frustrated” structures) are rendered in gray. (b) Spatial map of the local lattice c/a ratio, computed from the Zr sublattice’s local elastic strain (a∥x, c∥y). (c) Local volumetric strain of the Zr-sublattice; pink markers denote regions of negative (compressive) volumetric change. (d) Distribution of local atomic viral stress. In each color bar, the white line marks the zero or middle value.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    406.0,
+    558.8,
+    667.2
+   ],
+   "w": 2177,
+   "h": 1090,
+   "dpi": 300,
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "blank": 0.271
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Li-ion rearrangement in initially cubic phase LLZO during fracture. (a1–a4) Evolution of local entropy for Li ions in c-LLZO and c-Li6.3La3Zr2O12, respectively; only Li sites are displayed, with cooler colors indicating lower (more negative) entropy and hence greater ordering. (b) Site-speciﬁc entropy signatures in pristine t-LLZO: top row shows per-atom entropy for Li at the three Wyckoﬀpositions (8a, 16f, and 32g); middle row displays Li with entropy values below −10 in t-LLZO (aligned atom sites denote 8a-site Li in body-centered symmetry); bottom row shows pris- tine c-LLZO using the same threshold, with atom sites lacking identiﬁable symmetry. (c1 and c2) Li ions with local entropy values below −10 in c-LLZO and c-Li6.3La3Zr2O12 during fracture; blue atoms denote 8a-site Li in body-centered symmetry, grey atoms denote Li sites lacking identiﬁable symmetry and red outlines hig",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    350.5,
+    558.7,
+    647.2
+   ],
+   "w": 2177,
+   "h": 1237,
+   "dpi": 300,
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "blank": 0.599,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Inﬂuence of Li stoichiometry on LLZO phase stability and fracture response. (a) Free-energy proﬁles along the Bain path at 300 K for stoi- chiometric and Li-deﬁcient LLZO, each plotted relative to its own minimum. (b) Uniaxial [001] stress–strain curves under tension and compression for pristine c-LLZO, t-LLZO, and c-Li6.3La3Zr2O12. (c) Schematic of crack advancement in c-LLZO if the cubic phase were to remain stable (left), in comparison with the observed scenario when a local c-to-t phase transformation occurs at the crack ﬂanks (second from left); arrows indicate the additional driving force opening the crack from coherent misﬁt strains.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    44.6,
+    558.7,
+    397.2
+   ],
+   "w": 2177,
+   "h": 1471,
+   "dpi": 300,
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "blank": 0.811
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS7",
+   "why": "캡션 모양 후보가 규칙에 떨어졌고 추출 0 — 본문 참조일 수도 있다 (확인)",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 9,
+     "text": "Fig. S7 presents the radial distribution functions (RDFs) of all element pairs for cubic L"
+    }
+   ],
+   "refs": [
+    "p9"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "4. Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes a machine learning-enabled atomistic study.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,611 @@
+{
+ "slug": "ning2023_dendrite_initiation_propagation_li_ssb",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+  "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 | Operando XCT virtual cross-sections during plating of a Li/Li6PS5Cl/ Li cell showing the development of a dendrite crack from initiation through propagation to complete short circuit. Combined FIB-SEM with SIMS as well as mass spectrometry provides evidence supporting the presence of Li in subsurface regions of the solid electrolyte. a, Voltage versus time for a Li/Li6PS5Cl/Li cell, plated at a current density of 3.0 mA cm−2 to a capacity of 3.0 mAh cm−2 under 7 MPa stack pressure. The points indicate times at which XCT scans, shown in b (i)–(ix), terminated. b, Virtual cross-sectional image slices show the growth of a crack through an initially pristine electrolyte. A dendrite initiates at the lithium-plating (top) surface (i)–(iii), forming a transverse crack that propagates until the cell short circuits (iv)–(ix). See also Supplementary Video 1. Scale bar, 100 μm. c, Magnifie",
+   "rotated_deg": 0,
+   "bbox": [
+    123.9,
+    44.5,
+    477.1,
+    536.5
+   ],
+   "w": 1472,
+   "h": 2051,
+   "dpi": 300,
+   "src": "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.444,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 | Schematics and implications of the dendritic crack initiation process. Higher current density leads to greater pressure in the pore, with cracking occurring when the pressure exceeds the local (grain boundary) fracture strength of the solid electrolyte. a, Schematic of a pore connected to the lithium–solid electrolyte interface through a microcrack and being filled by Li deposition. b, Schematic of the filled subsurface pore-microcrack system, labelled with parameters relevant to the dendrite initiation model: Pstack is the stack pressure on the cell. During constant-current charging, Li is plated with a current density of isurf, whereas the pore interior experiences a different current density ipore. Because the lithium is incompressible and ductile, ipore induces extrusion of lithium towards the surface. As a consequence of this current- induced lithium extrusion, a pressure, ",
+   "rotated_deg": 0,
+   "bbox": [
+    123.9,
+    44.5,
+    476.4,
+    437.4
+   ],
+   "w": 1469,
+   "h": 1638,
+   "dpi": 300,
+   "src": "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.621,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 | Dendrite crack propagation. Longer Li dendrites, higher currents and greater stack pressures promote crack propagation. Li dendrites do not need to fill a crack completely to meet the fracture criterion required for crack lengthening. a, Schematic of a planar dendritic crack: length lc and width 2a, partially filled by a Li dendrite of length ld. Cell stack pressure of Pstack, cell-level current density of isurf. Li plating takes place at all Li–electrolyte interfaces. b, Li deposition in which the crack surface in contact with the metal (blue region) drives viscoplastic flow that causes an extrusion flux Qext back into the bulk Li at the base of the dendrite and a flow Qgrow that extends the Li",
+   "rotated_deg": 0,
+   "bbox": [
+    95.4,
+    42.1,
+    507.0,
+    331.7
+   ],
+   "w": 1716,
+   "h": 1207,
+   "dpi": 300,
+   "src": "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.779,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 | Propagation of a Li dendrite under various stack pressures. Larger stack pressures reduce the number of cycles to short circuit. Removal of applied stack pressure can enable prolonged cycling. a, The net change in Li dendrite length within the crack on one charge–discharge cycle as a function of capacity under various stack pressures. b, Cumulative dendrite length during cell cycling under various stack pressures. As stack pressures reduce, the net",
+   "rotated_deg": 0,
+   "bbox": [
+    96.0,
+    44.5,
+    504.9,
+    432.2
+   ],
+   "w": 1705,
+   "h": 1616,
+   "dpi": 300,
+   "src": "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.894,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 3,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Dendrite initiation at a pore connected to the interface modelled with cylindrical coordinates. For a plating current density, 𝑖, the electric potential, 𝛷, and electric field distribution, 𝛦, in Domain 1 can be solved from Laplace’s equation, ∇2𝛷= 0, using a combination of Dirichlet and Neumann boundary conditions (for a Li6PS5Cl conductivity = 𝜅 = 0.1 mS/m)1. The system is simulated in a cylindrical coordinate with the maximum length in the radial direction given by half of the pore-pore distance 𝑑. In the presence of many pores, one pore can only affect the electric field in its neighbouring region. Dirichlet boundary conditions are applied at all electrode/solid-electrolyte interfaces, Φ = 0 holds at the right (plating) electrode and 𝛷= 𝛷1 = 𝑖𝐿/𝜅 at the left. A Neumann boundary condition of 𝜕𝛷= 0 is applied to the edges of Domain 1 at 𝑑/2 away from the centre of the pore /",
+   "rotated_deg": 0,
+   "bbox": [
+    51.9,
+    284.9,
+    586.8,
+    490.0
+   ],
+   "w": 2230,
+   "h": 856,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.422,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 4,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Current density distribution for different pore sizes 0.3 µm (left column), 1.5 µm (middle column), and 2.1 µm (right column) and different pore separations. 5 µm (top row), 10 µm (middle row), and 40 µm (bottom row). The applied current is 1 mA/cm2. Without field enhancement and for pores that are far apart, 𝑖surf equals the applied current density, and 𝑖pore is lowered by the ratio of the interior pore surface area to that of the microcrack aperture at the surface of the anode. With 3",
+   "rotated_deg": 0,
+   "bbox": [
+    70.7,
+    473.6,
+    528.6,
+    707.6
+   ],
+   "w": 1909,
+   "h": 976,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.526,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Crack propagation and dendrite growth As in the initiation model, for a plating current density, 𝑖, the electric potential, 𝛷, and electric field distribution, 𝐸, in Domain 1 can be solved from Laplace’s equation using a combination of Dirichlet and Neumann boundary conditions as shown in Figure S4. Dirichlet boundary conditions are applied at all electrode/solid-electrolyte interfaces, 𝛷= 0 holds at the left (plating) electrode and 𝛷= 𝛷1 = 𝑖𝐿/𝜅 at the right. A Neumann boundary condition of 𝜕𝛷= 0 is applied to the edge of Domain 1. The current distribution at the lithium-electrolyte interface determined from the electric field distribution in turn determines the local deposition rate of lithium.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    233.5,
+    568.4,
+    432.8
+   ],
+   "w": 2244,
+   "h": 832,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.437,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Model of the electric field in the solid electrolyte 4",
+   "rotated_deg": 0,
+   "bbox": [
+    15.1,
+    580.7,
+    550.0,
+    750.9
+   ],
+   "w": 2230,
+   "h": 710,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.347,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Model of the creeping flow in the lithium dendrite The creeping flow in the dendrite will create a hydrodynamic stress in the lithium, which will apply a perpendicular force on the lithium-electrolyte interface as shown at the blue boundaries in Figure S6.",
+   "rotated_deg": 0,
+   "bbox": [
+    15.2,
+    218.9,
+    550.1,
+    402.0
+   ],
+   "w": 2229,
+   "h": 765,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.397,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Model of the stress field in the solid electrolyte. The stress field σ⃑⃑ ⃑⃑ in the solid electrolyte can be solved from the Cauchy equation ∇∙𝜎 = 0 after assuming linear elastic behaviour. Two pressure boundary condition 𝜎 ∙𝑛̂ = −𝑝stack are applied to the red boundaries, where 𝑛̂ is the normal direction of the boundary. The force on the dendrite sides (blue boundaries) is given by the equations 𝜎 SE ∙𝑛̂ = −𝑝Li + 𝜏 Li ∙𝑛̂ and (𝜎 SE) xy = 0, where 𝜎 SE is",
+   "rotated_deg": 0,
+   "bbox": [
+    14.6,
+    474.7,
+    550.1,
+    658.8
+   ],
+   "w": 2232,
+   "h": 769,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.397,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Calculation of J-integral. As shown in Figure S7, if a crack opens along the y direction and propagates along the x direction, the J-integral is expressed as 𝜕x 𝑑s] Γ (S7) 𝜕𝑢⃑⃑ 𝐽= ∫[𝑊(x, y)𝑑y −𝑡 ∙ where Γ is the integral path, 𝑡 = 𝜎 ∙𝑛̂ is the traction to the outer normal of the integral path, and 𝑊 is the strain energy density 𝜖⃑ ⃑ 0 . (S8) Fundamental assumptions of the models 𝑊= 𝑊(x, y) = ∫𝜎ijd𝜖ij 1. Materials are assumed to be at steady states. 2. The lithium electrode is modelled as a perfect conductor and is equipotential. 3. The interface of lithium and solid electrolyte is an equipotential surface. 4. The current in the solid electrolyte is assumed to be steady, so the electric field can be solved from a Laplace’s equation. 5. The plastic creep of lithium is modelled as a viscous flow. 6. The creep velocity of lithium at the interface of lithium and solid electrolyte i",
+   "rotated_deg": 0,
+   "bbox": [
+    14.1,
+    288.3,
+    548.9,
+    456.3
+   ],
+   "w": 2230,
+   "h": 701,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.387,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8: (a) Operando XCT images showing the growth of Li metal within the crack which has reached the counter electrode. Li metal propagating within the crack from the working electrode towards the counter electrode is highlighted in green. (b) Voltage profile of the corresponding Li/Li6PS5Cl/Li cell during the single plating. The drop in voltage indicates the short-circuit and occurs at the point when the Li metal reaches the counter electrode from within the crack.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    65.3,
+    581.0,
+    220.7
+   ],
+   "w": 2232,
+   "h": 648,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.562,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. The Li anode is removed then the SE subjected to slow etching/dissolution while the gas is monitored by mass spectrometry. No Li is detected in pristine sample whereas there is detection of sub-surface Li deposition in the sample after charging at 0.05 mA/cm2 for 2 mAh/cm2, indicating the presence of Li in sub-surface regions of SE after charging. 7",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    307.8,
+    595.0,
+    693.8
+   ],
+   "w": 2480,
+   "h": 1609,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.884,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. FIB-SEM of Li6PS5Cl pellet, showing the presence of a sub-surface pore connected to the interface via a micro-crack.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    26.0,
+    565.7,
+    309.7
+   ],
+   "w": 2237,
+   "h": 1183,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.857,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11. 3D rendering of pores in a 500 × 500 × 20 µm3 sub-volume of the solid electrolyte adjacent to the plated interface from the Operando XCT scan at pristine in Fig. 1. Colours are used to distinguish the neighboured pores. The sub-volume was selected for the quantitative analysis of pore distribution in Avizo Fire. Pores larger than 2 × 2 × 2 voxels (3.25 × 3.25 × 3.25 µm3) in the sub-volume were segmented out with interactive thresholding. The distance between pores in the X-Y plane (parallel to the Li/Li6PS5Cl interface) were calculated based on the space coordinates of pores. The average distance from a pore to a nearest neighboured pore was then calculated and used as the average distance between pores in the dendrite initiation modelling.",
+   "rotated_deg": 0,
+   "bbox": [
+    29.1,
+    370.1,
+    568.5,
+    509.7
+   ],
+   "w": 2248,
+   "h": 582,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.813,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12. 3D rendering of the dendritic crack and Li electrode from the Operando XCT scan of Fig. 1b(vii). 0.1 MPa 7 MPa 1400 1200 Nanomoles of Li metal 1000 800 600 400 200",
+   "rotated_deg": 0,
+   "bbox": [
+    58.5,
+    26.0,
+    565.4,
+    317.0
+   ],
+   "w": 2113,
+   "h": 1213,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.799
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 10,
+   "file": "fig_S13.png",
+   "caption": "Figure S13: Quantification of Li metal within the solid electrolyte after stripping, determined through mass spectrometry. The Li anode is removed then the solid electrolyte subjected to slow etching/dissolution while the gas is monitored by mass spectrometry. Cells are cycled under 4 mA/cm2 plating current and 0.05 mA/cm2 stripping current for 0.5 mAh/cm2 each half cycle, in accord with the cells in Figure 4. The amount of Li metal in the solid electrolyte cycled only once at 0.1 MPa was undetectable. The results demonstrate the effect of pressure in encouraging dendrite formation in solid electrolyte and how dendrites progressively grow over multiple cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    377.1,
+    570.8,
+    629.8
+   ],
+   "w": 2254,
+   "h": 1054,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.839
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 11,
+   "file": "fig_S14.png",
+   "caption": "Figure S14: Number of cycles to short-circuit vs applied stack pressure for Li/Li6PS5Cl 3-electrode cells cycled under identical conditions to Figure 4 (4 mA.cm-2 plating current density, 0.05 mA.cm-2 stripping current density). Cells cycled at 10MPa, 28MPa and 34MPa failed at the 26th, 14th and 11th cycle respectively. a.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    26.0,
+    567.5,
+    286.7
+   ],
+   "w": 2240,
+   "h": 1087,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.985
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 11,
+   "file": "fig_S15.png",
+   "caption": "Figure S15: Voltage profiles corresponding to data points at (a) 10 MPa, (b) 28 MPa and (c) 34 MPa in Figure S14. The voltage profiles for the other two data points in Figure S14 are in Figure 4. Cycling of employed Li/Li6PS5Cl 3-electrode cells with current densities of 4.0 mA/cm2 for plating, 0.05 mA/cm2 for stripping (to avoid void formation), both for a capacity of 0.5 mAh/cm2.",
+   "rotated_deg": 0,
+   "bbox": [
+    102.3,
+    356.9,
+    499.4,
+    665.3
+   ],
+   "w": 1655,
+   "h": 1287,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.883
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 12,
+   "file": "fig_S17.png",
+   "caption": "Figure S17: Cycling of Li/Li6PS5Cl 3-electrode cell with current densities of 4.0 mA/cm2 for plating, 0.05 mA/cm2 for stripping, both for a capacity of 0.5 mAh/cm2, under 7 MPa pressure at 0°C. Failure occurs on the 16th cycle, which is earlier than in Figure 4d (35 cycles), which was cycled at 30°C, this is due to the limited creep of Li at low temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    80.3,
+    389.9,
+    514.7,
+    497.2
+   ],
+   "w": 1811,
+   "h": 448,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.903
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 12,
+   "file": "fig_S18.png",
+   "caption": "Figure S18: FIB-SEM images demonstrating good conformal contact between the Li metal electrode and Li6PS5Cl solid electrolyte. 11",
+   "rotated_deg": 0,
+   "bbox": [
+    80.3,
+    570.2,
+    514.6,
+    756.6
+   ],
+   "w": 1811,
+   "h": 778,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.351
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 13,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. (a) SEM image of a microcantilever of Li6PS5Cl prepared using PFIB. (b) Side view SEM images showing “+” reference point. a. b.",
+   "rotated_deg": 0,
+   "bbox": [
+    61.2,
+    26.0,
+    534.0,
+    233.0
+   ],
+   "w": 1971,
+   "h": 863,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.231
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 13,
+   "file": "fig_S20.png",
+   "caption": "Figure S20: SEM images of the fracture surfaces of Li6PS5Cl microcantilevers.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    250.4,
+    533.8,
+    440.5
+   ],
+   "w": 2100,
+   "h": 793,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.268
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 13,
+   "file": "fig_S21.png",
+   "caption": "Figure S21: 3D reconstructed height map of an Li6PS5Cl indent. 12",
+   "rotated_deg": 0,
+   "bbox": [
+    75.0,
+    486.9,
+    520.4,
+    667.1
+   ],
+   "w": 1857,
+   "h": 752,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.274
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 14,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Governing equations and boundary conditions in the initiation model Region Equations Lithium bulk 𝜌∇⃑⃑ ∙𝑢⃑ = 0 (S1) 𝜌(𝑢⃑ ∙∇⃑⃑ )𝑢⃑ = ∇⃑⃑ ∙(−𝑝𝐼 + 𝜏 ) (S2) 𝜀 ̇p = 1 2 (∇⃑⃑ 𝑢⃑ + ∇⃑⃑ 𝑢⃑ 𝑇), 𝜏 = 2𝜂𝜀 ̇p (S3) (S4) 𝑛−1 𝜂= 𝐾 ( 𝜀̅̇ , 𝜀̅̇ = √2𝜀 ̇p: 𝜀 ̇p ) 𝜀̅̇ref Boundary condition of lithium (−𝑝𝐼 + 𝜏 ) ∙𝑛̂ = −𝑝stack𝑛̂ at the right (plating) boundary in Fig. S1 Solid electrolyte bulk ∇2𝛷= 0, 𝐸⃑ = −∇⃑⃑ 𝛷 Boundary condition of solid electrolytes 𝛷= 0 at the right (plating) boundary in Fig. S1 𝛷= 𝛷1 = 𝑖𝐿/𝜅 at the left (stripping) boundary in Fig. S1 𝜕𝛷= 0 at the top and bottom boundaries in Fig. S1 Lithium-electrolyte Interface 𝛷= 0 𝑢in = 𝜅𝑀Li 𝐸⊥ (S5) 𝐹𝜌Li",
+   "rotated_deg": 0,
+   "bbox": [
+    36.8,
+    59.4,
+    549.3,
+    784.8
+   ],
+   "w": 2115,
+   "h": 2993,
+   "dpi": 297,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 14,
+   "file": "tab_S2.png",
+   "caption": "Table S2. Governing equations and boundary conditions in the propagation model Region Equations Lithium bulk 𝜌∇⃑⃑ ∙u⃑ = 0 (S1) 𝜌(𝑢⃑ ∙∇⃑⃑ )𝑢⃑ = ∇⃑⃑ ∙(−𝑝𝐼 + 𝜏 ) (S2) 𝜀 ̇p = 2 (∇⃑⃑ 𝑢⃑ + ∇⃑⃑ 𝑢⃑ 𝑇), 𝜏 = 2𝜂𝜀 ̇p (S3) 1 (S4) 𝑛−1 𝜂= 𝐾 ( 𝜀̅̇ , 𝜀̅̇ = √2𝜀 ̇p: 𝜀 ̇p ) 𝜀̅̇ref Boundary condition of lithium (−𝑝𝐼 + 𝜏 ) ∙𝑛̂ = −𝑝stack𝑛̂ at the right (plating) boundary in Fig. S5 (−𝑝𝐼 + 𝜏 ) ∙𝑛̂ = −𝑝tip𝑛̂, 𝑝tip = 𝑟 at the left (tip) boundary 𝛾 Solid electrolyte bulk ∇2𝛷= 0, 𝐸⃑ = −∇⃑⃑ 𝛷 ∇∙𝜎 SE = 0, 𝜎 SE = −𝑝SE𝐼 + 𝜏 SE Linear elasticity Boundary condition of solid electrolytes 𝛷= 0 at the right (plating) boundary in Fig. S4 𝛷= 𝛷1 = 𝑖𝐿/𝜅 at the left (stripping) boundary in Fig. S4 𝜕𝛷= 0 at the other boundaries in Fig. S4 𝜎 ∙𝑛̂ = −𝑝stack𝑛̂ at the left and right boundaries in Fig. S6 13",
+   "rotated_deg": 0,
+   "bbox": [
+    31.0,
+    76.0,
+    564.4,
+    811.6
+   ],
+   "w": 2171,
+   "h": 2994,
+   "dpi": 293,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.915
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 15,
+   "file": "tab_S3.png",
+   "caption": "Table S3. List of Li6PS5Cl mechanical properties determined in this work. Name Symbol Unit Method Value Elastic Modulus E GPa Nanoindentation 28.0 ± 1.8 Hardness H MPa Nanoindentation 921 ± 196 Fracture Toughness KIC MPa m1/2 Nanoindentation 0.69 ± 0.12 Local Fracture σc MPa Microcantilever 91.1 ± 14.5 Strength bending References 1. Deiseroth, H. J. et al. Li6PS5X: A class of crystalline Li-rich solids with an unusually high Li+ mobility. Angewandte Chemie - International Edition 47, 755–758 (2008). 2. Masias, A., Felten, N., Garcia-Mendez, R., Wolfenstine, J. & Sakamoto, J. Elastic, plastic, and creep mechanical properties of lithium metal. J. Mater. Sci. 54, 2585–2600 (2019). 3. Sharafi, A. et al. Surface Chemistry Mechanism of Ultra-Low Interfacial Resistance in the Solid-State Electrolyte Li7La3Zr2O12. Chem. Mater. 29, 7961–7968 (2017). 4. Deng, Z., Wang, Z., Chu, I.-H., Luo, J. & On",
+   "rotated_deg": 0,
+   "bbox": [
+    30.7,
+    173.2,
+    565.3,
+    528.2
+   ],
+   "w": 2228,
+   "h": 1480,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.902
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS16",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p12 거의 백지(0.987)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p5",
+    "p12"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "above_adjacent": 1,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ]
+}

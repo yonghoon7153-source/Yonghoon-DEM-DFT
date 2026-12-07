@@ -1,0 +1,171 @@
+{
+ "slug": "niu2019_fracture_toughness_model_solids",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "11. Simple and accurate model of fracture toughness of solids.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Correlation between shear modulus G and experimental fracture tough- ness KIC.",
+   "rotated_deg": 0,
+   "bbox": [
+    309.0,
+    96.0,
+    565.0,
+    316.5
+   ],
+   "w": 1068,
+   "h": 920,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.936,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. Comparison between experimental and predicted fracture toughness KIC for a series of ceramics. The root mean square error (RMSE) between experimental and predicted values is drawn with a dotted line to guide the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    96.0,
+    301.0,
+    351.1
+   ],
+   "w": 1051,
+   "h": 1064,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIG. 3. Correlation between the enhancement factor α and the electronegativity factor fEN and the relative DOS at the Fermi level g(EF)R. The color bar gives the magnitude of the enhancement factor α, which is a dimensionless factor.",
+   "rotated_deg": 0,
+   "bbox": [
+    49.0,
+    427.2,
+    301.0,
+    656.9
+   ],
+   "w": 1051,
+   "h": 959,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.335,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIG. 4. Comparison between experimental and predicted fracture toughness KIC for all the materials listed in Tables I and II. The dotted lines along the x-axis refer to the experimental KIC distributions of metals.",
+   "rotated_deg": 0,
+   "bbox": [
+    311.0,
+    412.7,
+    563.0,
+    656.9
+   ],
+   "w": 1051,
+   "h": 1019,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.96,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "FIG. 5. Correlation between hardness Hv and fracture toughness KIC.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.0,
+    96.0,
+    303.0,
+    284.4
+   ],
+   "w": 1068,
+   "h": 787,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.932,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 4,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Comparison between predicted fracture toughness KIC and available experimental values at room temperature for a series of covalent and ionic crystals, along with predictions for some materials, such as CrB4, γ\u0001B28, and Fe3C. The calculated shear modulus G, bulk modulus B, volume per atom V0, and Pugh’s modulus ratio B=G are also given. Experimental KIC obtained according to American Society for Testing and Materials (ASTM) standards is taken from Ref. 20 unless otherwise specified. Experimental Hexp v is estimated by Chen’s model.9 Elastic properties and volume per atom V0 of materials are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional21 within the generalized gradient approximation and the projector-augmented waves method22 as implemented in Vienna Ab Initio Simulation Package (VASP).23,2",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    96.4,
+    573.0,
+    512.3
+   ],
+   "w": 2188,
+   "h": 1734,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 5,
+   "file": "tab_2.png",
+   "caption": "TABLE II. Comparison between predicted fracture toughness KIC with available experimental values at room temperature for a series of metals and intermetallics. The shear modulus G, bulk modulus B, volume per atom V0, the enhancement factor α, Pugh’s modulus ratio B=G, the density of states at the Fermi level are also given. Allen scale electronegativity χ36 of elements A and B of compound AmBn are also listed. Material G B V0 α B=G g(EF)R χA χB Kexp IC K pre IC (GPa) (GPa) (Å3/atom) (MPa m1=2) (MPa m1=2) Mg 24.3 44.6 22.87 35.3 1.84 0.45 . . . . . . 16-18 20.1 Al 27.6 75 16.47 44.2 2.72 1.12 . . . . . . 30-35 32.8 V 37.1 179.2 13.41 65.9 4.84 5.52 . . . . . . 70-150 84.0 Ti 44.8 110.8 17.05 52.3 2.47 2.18 . . . . . . 50-55 60.2 Ni 82.3 180.8 10.78 68.6 2.20 6.48 . . . . . . 100-150 126.2 Fea 94.1 193.9 11.97 59.2 2.06 3.60 . . . . . . 120-150 123.1 Ag 29.6 103.8 17.67 36.9 3.51 0.54 . . ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    411.1,
+    564.0,
+    702.6
+   ],
+   "w": 2150,
+   "h": 1216,
+   "dpi": 300,
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "blank": 0.896
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "11. Simple and accurate model of fracture toughness of solids.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

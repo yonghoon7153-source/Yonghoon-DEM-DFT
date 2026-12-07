@@ -34,8 +34,25 @@
 
 | 실행 | 키 | 결과 | 어림 |
 |---|---|---|---|
-| (lab 에서 돌린 뒤 ZIP 반입 때 채운다) | | | |
+| 12-07 16:2x–22:xx | 1 `xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes` | max_tokens (출력 128000 · 생각 79776) → end_turn (출력 46918 · 생각 28932) | $4.91 |
+| 12-07 16:2x–22:xx | 2 `mehdizadeh2025_umlip_cleavage_energy_benchmark` | max_tokens (출력 128000 · 생각 85910) → end_turn (출력 61834 · 생각 31024) | $6.10 |
+| 12-07 16:2x–22:xx | 3 `ning2023_dendrite_initiation_propagation_li_ssb` | max_tokens (출력 128000 · 생각 89971) → end_turn (출력 38841 · 생각 17357) | $4.38 |
+| 12-07 16:2x–22:xx | 4 `yuan2026_llzo_phase_instability_fracture_mlff` | end_turn (출력 126971 · 생각 78609) | $2.74 |
+| 12-07 16:2x–22:xx | 5 `borgsmiller2022_lower_limit_fracture_toughness_ideal_strength` | max_tokens (출력 128000 · 생각 89725) → end_turn (출력 25046 · 생각 13732) | $4.11 |
+| 12-07 16:2x–22:xx | 6 `lin2025_diboride_mlip_fracture_orientation_mode` | max_tokens (출력 128000 · 생각 104126) → end_turn (출력 89142 · 생각 46273) | $5.23 |
+| 12-07 16:2x–22:xx | 7 `sorensen2025_li_thiosilicate_glass_fracture_conductivity` | max_tokens (출력 128000 · 생각 96725) → end_turn (출력 55337 · 생각 29133) | $4.64 |
+| 12-07 16:2x–22:xx | 8 `perera2024_fracture_toughening_solid_electrolytes_thesis` | end_turn (출력 107586 · 생각 58415) | $2.91 |
+| 12-07 16:2x–22:xx | 9 `porz2017_li_metal_penetration_inorganic_se` | end_turn (출력 108489 · 생각 59552) | $2.42 |
+| 12-07 16:2x–22:xx | 10 `tian2019_se_electronic_mechanical_descriptors_dendrite` | max_tokens (출력 128000 · 생각 86543) → end_turn (출력 42932 · 생각 21568) | $4.45 |
+| 12-07 16:2x–22:xx | 11 `niu2019_fracture_toughness_model_solids` | max_tokens (출력 128000 · 생각 95337) → end_turn (출력 22166 · 생각 10237) | $3.40 |
+| 12-07 16:2x–22:xx | 12 `mazhnik2019_hardness_fracture_toughness_model` | max_tokens (출력 128000 · 생각 89152) → end_turn (출력 55758 · 생각 37715) | $4.19 |
+| 12-07 16:2x–22:xx | 13 `focassio2024_umlip_surfaces_assessment` | max_tokens (출력 128000 · 생각 101324) → end_turn (출력 85173 · 생각 44576) | $5.18 |
+| 12-07 16:2x–22:xx | 14 `pei2026_crack_dendrite_coevolution_phase_field` | max_tokens (출력 128000 · 생각 86786) → end_turn (출력 37436 · 생각 20122) | $4.16 |
+| 합계 | 14 편 · 장부 25 줄 (전부 claude-opus-5-5) | 이어 쓰기 11 편 1 회씩 · 보류 0 · 멈춤 0 | **$58.82** |
 
 ## 반입
 
-- (ZIP 받은 뒤: 해시 · 숫자 표본 대조 · INDEX '🔨' 절 · comparison · `_sources.json` · `pdf_map.tsv` · INDEX_DEM · wishlist ✅ · 코드 저장소 대조 절 · 용훈 포메이션 표 있는지)
+- 받은 ZIP `claude_batch_fracture_20261207_1633.zip` · 161,063,885 B · sha256 `adecbfcd20aea3f4bd36a4863c19b92a5b7f9b7ccffb468899ceb8486c269985` · 25 MB 일곱 조각 (`split`) 을 이 세션에서 이어 붙임 · 467 개 · 경로 이상 0 · 압축 검사 통과 · 키 흔적 (`sk-ant`) 0.
+- 정본 반영: `litdb/papers/` 14 · `litdb/figures/<slug>/` 14 (파일 347 = ZIP 과 같음) · `_sources.json` +14 · `pdf_map.tsv` +14 · INDEX '✅ Digest 완료' 머리 14 행 + '🔨 취성 파괴 · 벽개 · 입계 분리' 절 · `comparison_vs_ours.md` 참조 키 14 (수치 비교 행 안 만듦) · `comparison_vs_ours_DEM.md` §I-37 (부류 지도) · `INDEX_DEM.md` 다시 생성 · wishlist ✅.
+- 숫자 표본 대조 (기계 · 로컬 PDF 글 층 · §3 · §4 · §5 · §8 의 '[인쇄' 줄): 9 편 전부 찾음 · 나머지 = 글 층 깨짐 (니우 0.025 · 마즈니크 0.096 → '0:0…') · 단위 바꿈 (페이 10 % → 0.1) · digest 산술 (쇠렌센 1 · 포르즈 4 · 마즈니크 1) · 그림 글자 (포르즈 축 11 · 포카시오 17 — Fig. 2a · 2b RMSE 6 개 크롭 확인) · 니우 21.7 카드 판독 1 (미확인). ⚠ 뜻 (해석) 대조는 안 했다.
+- 14 편 모두 '## 0. 읽는 목적' 절과 '## 용훈 포메이션' 표 (트랙 7 행) 가 있다 · 코드 저장소 대조 절 = 키 1 (Xie · 메인 세션이 저장소를 읽음) · 2 · 7 · 키 13 은 Zenodo 조회 ZIP 을 받으면 붙인다.

@@ -1,0 +1,460 @@
+{
+ "slug": "sorensen2025_li_thiosilicate_glass_fracture_conductivity",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+  "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1 Structure factors [S(Q)] from (a) X-ray and (b) neutron diﬀraction experiments, where simulation results (red) are compared to experimental data (black) from ref. 27 for the x = {40, 50, 60} glasses in the xLi2S–(100\u0002x)SiS2 series. Generally, a high level of structural agreement is found between the simulated and experimental data. Spectra in both panels (a) and (b) are shifted vertically in steps of +1 for clarity. (c) Simulated composition dependence of Qn speciation for all studied xLi2S–(100 \u0002 x)SiS2 glasses. The dashed lines in panel (c) serve as guides for the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    76.9,
+    43.8,
+    518.4,
+    363.4
+   ],
+   "w": 1840,
+   "h": 1332,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.933,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Fig. 2 (a) Young’s, bulk, and shear moduli (E, B, G) and (b) Poisson’s ratio (n) as a function of Li2S content in the studied xLi2S–(100\u0002x)SiS2 glasses. The circular data points represent the results from the present simulations, while the crosses represent experimental values from Kato et al.16 determined using a compressed pellet of 50Li2S–50SiS2 glass. The dashed lines serve as guides for the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.9,
+    43.8,
+    509.4,
+    208.9
+   ],
+   "w": 1766,
+   "h": 689,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.932,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Fig. 3 (a) Atomic snapshots of the fracture process from 0% to 40% strain. (b) Averaged stress–strain curves for the four studied composition. (c) Ultimate strength as a function of Li2S content as extracted from the fracture simulations. The dashed line in panel (c) is a guide for the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    69.9,
+    43.8,
+    525.6,
+    321.9
+   ],
+   "w": 1899,
+   "h": 1160,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.782,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4 Fracture toughness (KIc) as function of Li2S content in the four studied xLi2S–(100\u0002x)SiS2 glasses. The dashed line is a guide for the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    488.9,
+    298.0,
+    696.4
+   ],
+   "w": 1090,
+   "h": 865,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.952,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Bond switching events of Si atoms as a function of applied strain in the simulated xLi2S–(100\u0002x)SiS2 glasses during the forced crack opening. The silicon atoms are divided based on the coordination state as compared to the initial state. (a) Unchanged Si, i.e., Si atom has exactly the same neighbors as initially. (b) Swapped Si atoms, i.e., where the coordination number is the same as the initial state but at least one neighbor is different. (c) Increasing or (d) decreasing coordination number compared to the initial state.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    43.8,
+    510.3,
+    384.6
+   ],
+   "w": 1773,
+   "h": 1421,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.927,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6 (a) Mean-square displacement (MSD) of Li in the simulated 30Li2S–70SiS2 glass for different temperatures: 300, 600, 800, 1000, 1200, 1400, and 1600 K. (b) Non-Gaussian parameter (a2) of Li in the simulated x = {30, 40, 50, 60} glasses in the xLi2S–(100\u0002x)SiS2 series (from blue to red) over the course of a simulation time of 10 ns at a temperature of 1600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.3,
+    43.8,
+    510.0,
+    209.9
+   ],
+   "w": 1771,
+   "h": 693,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.917,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 9,
+   "file": "fig_7.png",
+   "caption": "Fig. 7 (a) Ionic conductivity (s) of the simulated x = {30, 40, 50, 60} glasses in the xLi2S–(100\u0002x)SiS2 series (closed circles) and the inherent contribution from Li (open circles). Experimental conductivity data at lower temperatures are included for comparison (closed squares).27 Note that experimental values are only given for the x = {40, 50, 60} glasses and that the values of total and Li conductivity are overlapping for nearly all values. (b) Activation energy (Ea) of the simulated (black) and experimental (red) glasses as a function of Li2S content. (c) Ionic conductivity at 300 K (s300K) from experiments (red) as well as simulations (black) based on a linear extrapolation from the high-temperature data in panel (a). The dashed lines in panels (b) and (c) serve as guides for the eye.",
+   "rotated_deg": 0,
+   "bbox": [
+    86.7,
+    43.8,
+    508.6,
+    392.3
+   ],
+   "w": 1759,
+   "h": 1453,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.941,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 10,
+   "file": "fig_8.png",
+   "caption": "Fig. 8 Square root of mean square displacement of Li atoms (after 30 ps of simulation at 1200 K) as a function of non-aﬃne displacement of Li atoms in a uniaxial stretching simulation (values of non-aﬃne displace- ment taken after a strain of e = 10%). All Li atoms in three independent 40Li2S–60SiS2 simulations are presented. Color bar represents the number of atoms.",
+   "rotated_deg": 0,
+   "bbox": [
+    36.5,
+    43.8,
+    298.0,
+    213.0
+   ],
+   "w": 1090,
+   "h": 706,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.443,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Comparing the effect of strain rate on the stress-strain response of the simulated 30Li2S-70SiS2 glass.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    495.6,
+    381.0
+   ],
+   "w": 1790,
+   "h": 1320,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.968,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Schematic of how addition of Li2S to a SiS2-network induces Si-S bond breaking and the formation of non-bridging sulfur (S-) in the structure.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    549.0,
+    220.3
+   ],
+   "w": 2013,
+   "h": 650,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.977,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Calculated internal surface areas in the cases of removal of (a) none, (b) all silicon, (c) all sulfur, and (d) all lithium atoms for a 30Li2S-70SiS2 glass (at a strain of 10%).",
+   "rotated_deg": 0,
+   "bbox": [
+    63.3,
+    412.2,
+    531.7,
+    632.4
+   ],
+   "w": 1953,
+   "h": 918,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.399,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. MSD for Li atoms in (a) 40Li2S-60SiS2, (b) 50Li2S-50SiS2, and (c) 60Li2S-40SiS2 simulated glasses at temperatures of 300, 600, 800, 1000, 1200, 1400, and 1600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    532.0,
+    435.6
+   ],
+   "w": 1942,
+   "h": 1547,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.958,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. MSD for S atoms in (a) 30Li2S-70SiS2, (b) 40Li2S-60SiS2, (c) 50Li2S-50SiS2, and (d) 60Li2S-40SiS2 simulated glasses at temperatures of 300, 600, 800, 1000, 1200, 1400, and 1600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    532.0,
+    435.6
+   ],
+   "w": 1942,
+   "h": 1547,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.947,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. MSD for Si atoms in (a) 30Li2S-70SiS2, (b) 40Li2S-60SiS2, (c) 50Li2S-50SiS2, and (d) 60Li2S-40SiS2 simulated glasses at temperatures of 300, 600, 800, 1000, 1200, 1400, and 1600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    532.0,
+    435.6
+   ],
+   "w": 1942,
+   "h": 1547,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.947,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Diffusion coefficients for (a) Li, (b) S, and (c) Si atoms in 30Li2S-70SiS2, 40Li2S- 60SiS2, 50Li2S-50SiS2, and 60Li2S-40SiS2 simulated glasses at temperatures of 600, 800, 1000, 1200, 1400, and 1600 K.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    532.0,
+    435.6
+   ],
+   "w": 1942,
+   "h": 1547,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.959,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. Non-gaussian parameter for Li atoms at (a) 300 K, (b) 600 K, (c) 800 K, (d) 1000 K, (e) 1200 K, and (f) 1400 K for the 30Li2S-70SiS2, 40Li2S-60SiS2, 50Li2S-50SiS2, and 60Li2S- 40SiS2 simulated glasses. Note the difference in the scale of the vertical axis compared to that in Figure 6b in the main text.",
+   "rotated_deg": 0,
+   "bbox": [
+    57.6,
+    64.5,
+    518.0,
+    586.8
+   ],
+   "w": 1919,
+   "h": 2177,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.952
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. Fracture toughness (KIc) as a function of extracted ionic conductivity at 300 K (σ300K) for the 30Li2S-70SiS2, 40Li2S-60SiS2, 50Li2S-50SiS2, and 60Li2S-40SiS2 simulated glasses. Note the log-scale on the horizontal axis.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    527.6,
+    339.1
+   ],
+   "w": 1924,
+   "h": 1145,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.973,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Square root of mean square displacement of Li atoms (after 1 ns of simulation at 1200 K) as a function of non-affine displacement of Li atoms in a uniaxial stretching simulation (values of non-affine displacement taken after a strain of ε=10%). Results are shown for (a) 30Li2S-70SiS2, (b) 40Li2S-60SiS2, (c) 50Li2S-50SiS2, and (d) 60Li2S-40SiS2 simulated glasses. Color bar represents the number of atoms. Note that panel (b) is shown in the main text as Figure 8 but included here for easy comparison.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    64.5,
+    538.7,
+    417.1
+   ],
+   "w": 1970,
+   "h": 1470,
+   "dpi": 300,
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.587
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 2,
+   "file": "tab_1.png",
+   "caption": "Table 1 Employed force field parameters for the present simulations of xLi2S–(100 \u0002 x)SiS2 glasses. The force field parameters were taken from ref. 21",
+   "rotated_deg": 0,
+   "bbox": [
+    298.3,
+    45.0,
+    557.7,
+    158.5
+   ],
+   "w": 1082,
+   "h": 474,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.907
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 2,
+   "file": "tab_2.png",
+   "caption": "Table 2 Experimental densities for the studied glasses as obtained experimentally in ref. 13 and 27 and the corresponding box side length for the present simulations using 3000 atoms",
+   "rotated_deg": 0,
+   "bbox": [
+    298.3,
+    641.0,
+    557.7,
+    720.5
+   ],
+   "w": 1082,
+   "h": 333,
+   "dpi": 300,
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "blank": 0.9
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "7. Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "7. Sup) Balancing fracture toughness and ionic conductivity in lithium thiosilicate glassy electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

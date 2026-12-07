@@ -1,0 +1,428 @@
+{
+ "slug": "focassio2024_umlip_surfaces_assessment",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+  "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. MP surfaces data set exploration. (a) Periodic table heatmap for the number of surfaces of each element. (b) Boxplot and violin plot for surface energy of each element within the data set. The horizontal lines in the middle of the boxes mark the medians. The boxes are plotted from the first to the third quartile. The whiskers extend to 1.5 times the interquartile range from the third (above) and first (below) quartile and empty circles mark the outliers (data points outside the whiskers). proposed as foundational models, a starting point from which further specialized models could be trained upon. Here we investigate one of the main questions for users of MLIPs: given a new problem, what is the most accurate and efficient way to tackle it? The assessment follows two steps, i) evaluating if universal MLIPs are accurate enough for systems that are significantly different than the",
+   "rotated_deg": 0,
+   "bbox": [
+    119.4,
+    51.4,
+    490.9,
+    424.4
+   ],
+   "w": 1549,
+   "h": 1555,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.687,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Performance assessment of the universal interatomic potentials over the surfaces data set. (a) Parity plot for the total energy per atom of the bulk systems that gave origin to the surfaces of the data set. (b) Parity plot for the total energy per atom of the surfaces within the data set. (c) Parity plot for the surface energy (γhkl σ ) for the surfaces within the data set. For (a), (b), and (c), the dashed line marks the x = y line. (d) Boxplot and violin plot for the error (γML −γDFT) in the prediction of the surface energy (γhkl σ ) from the three universal interatomic potentials evaluated. The horizontal lines in the middle of the boxes mark the medians. The boxes are plotted from the first to the third quartile. The whiskers extend to 1.5 times the interquartile range from the third (above) and first (below) quartile and empty circles mark the outliers (data points outside",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    362.3,
+    297.5,
+    604.4
+   ],
+   "w": 1051,
+   "h": 1010,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.912,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. Root mean squared error (RMSE) of the universal interatomic potentials concerning surface chemistry. The upper triangle is surface energy (γhkl σ ) RMSE, the lower leftmost triangle is the bulk total energy per atom RMSE and the lower rightmost triangle is the surface total energy per atom RMSE. The numbers in parentheses are the number of surface structures evaluated for each chemical element. 2.3.2. System Global Geometries (Surface Structures). Figure 4 shows the RMSE of each UIP separated by surface (hkl) index. Although one expects that lower-angle surfaces show fewer errors because the atoms would keep a higher coordination degree, this depends on the termination of the slab, therefore extracting correlations with the surface orientation in such case is challenging. Across the different surface orientations, all UIPs show slightly similar errors in their prediction. Sever",
+   "rotated_deg": 0,
+   "bbox": [
+    43.9,
+    51.4,
+    562.0,
+    400.4
+   ],
+   "w": 2159,
+   "h": 1455,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.381,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Root mean squared error (RMSE) of the universal interatomic potentials concerning surface orientation (h k l). The numbers in parentheses are the number of surface structures evaluated for each Miller index. the UIPs: MACE, M3GNet, and CHGNet with two sets of specialized MLIPs: MTP [Ong21], and NequIP [Ong21], as shown in Figure 6 and summarized in Table 1. See the Supporting Information for the parity plot containing all these models for this reduced set of elements. First, by comparing the RMSE in Table 1 with the RMSE of the full set of elements from the MPtrj data set, the RMSE of UIPs shows a different trend. For this smaller set of elements, although MACE and CHGNet are still not the most accurate total energy prediction on the bulk structures, there is not a significant increase in the error for surface total energy predictions, in fact, the RMSE decreases for the predic",
+   "rotated_deg": 0,
+   "bbox": [
+    66.6,
+    54.4,
+    540.3,
+    426.7
+   ],
+   "w": 1975,
+   "h": 1552,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.46,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. Kernel PCA (kPCA) map of the surfaces data set, where each point corresponds to a structure and distances represent differences in input features. kPCA map with MACE representation and REMatch kernel, colored by the absolute surface energy error given by the MACE model, with selected elements highlighted. Markers represent the lattice structure of the bulk that generated each surface, with FCC, BCC, and HCP crystalline systems highlighted. networks, similar to the UIPs, and highly efficient in data use. We trained a NequIP model using ref28 training and test sets, which we called NequIP [Ong21]. Our comparison contrasts",
+   "rotated_deg": 0,
+   "bbox": [
+    45.5,
+    455.5,
+    297.5,
+    637.1
+   ],
+   "w": 1051,
+   "h": 758,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.891,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. Performance comparison between universal, specialized, and universal fine-tuned interatomic potentials. The root mean squared errors (RMSE) of the universal interatomic potentials are compared to the surface chemistry, for selected elements. The upper triangle is the surface energy (γhkl σ ) RMSE, the lower leftmost triangle is the bulk total energy per atom RMSE and the lower rightmost triangle is the surface total energy per atom RMSE. The numbers in parentheses are the number of surface structures evaluated for each chemical element.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.0,
+    51.7,
+    298.6,
+    384.4
+   ],
+   "w": 1062,
+   "h": 1387,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.445,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Performance comparison between universal, specialized, and universal fine-tuned interatomic potentials for prediction of relative surface energy order. The evaluated surfaces are derived from the bulk structures for Ni (mp-23), Cu (mp-30), Li (mp-51), Mo (mp-129), Si (mp- 149), and Ge (mp-32). model can use its previous knowledge to improve its prediction versus learning from the data from scratch. systems, the fine-tuned MACE model is of similar performance to specialized MLIPs. On comparison between MACE [FT] and MACE [Ong21], for Ni, Cu, and Li, their accuracy is very similar, while for Mo and Si, MACE [FT] shows significantly more accurate prediction, with the opposite for Ge. A closer look at Ge reveals that performance over bulk structures is of a similar error, however, the FT model outperforms MACE [Ong21] on surface total energies, while for surface energies, MACE [Ong",
+   "rotated_deg": 0,
+   "bbox": [
+    44.5,
+    51.6,
+    562.6,
+    538.4
+   ],
+   "w": 2160,
+   "h": 2029,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.73,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 1,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. Detailed MP surfaces dataset exploration. Boxplot and violin plot for surface energy of each element within the dataset, including rare-earth elements. The horizontal lines in the middle of the boxes mark the medians. The boxes are plotted from the first to the third quartile. The whiskers extend to 1.5 times the interquartile range from the third (above) and first (below) quartile and empty circles mark the outliers (data points outside the whiskers).",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    220.6,
+    568.2,
+    500.3
+   ],
+   "w": 2168,
+   "h": 1166,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.942,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 2,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Correlation plot for the prediction of surface energy using universal interatomic potentials over the MP surfaces dataset.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    73.7,
+    568.1,
+    287.2
+   ],
+   "w": 2168,
+   "h": 891,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.95,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. Kernel PCA (kPCA) map of surfaces dataset. kPCA map with MACE representation and REMatch kernel, colored by the absolute surface energy error given by the MACE model.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    46.1,
+    568.1,
+    646.2
+   ],
+   "w": 2168,
+   "h": 2502,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.948,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Performance assessment of the universal interatomic potentials over the surfaces dataset. Parity plot for the surface energy (γσ hkl) for the surfaces within the dataset, including all models evaluated, both universal and specialized IPs. The dashed line marks the ideal x = y line.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.5,
+    83.9,
+    504.6,
+    464.2
+   ],
+   "w": 1639,
+   "h": 1586,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.903,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. Performance assessment of the universal interatomic potentials over the surfaces dataset. Parity plot for the surface energy (γσ hkl) for the surfaces within the dataset, including all models evaluated, both universal and specialized IPs. The dashed line marks the ideal x = y line.",
+   "rotated_deg": 0,
+   "bbox": [
+    111.5,
+    46.1,
+    504.6,
+    426.4
+   ],
+   "w": 1639,
+   "h": 1586,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.89,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 8,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Performance and computational cost assessment of fine-tuning and training models from scratch with respect to dataset size. The training was performed using a single NVIDIA Tesla P100 16 GPU. The dataset for fine-tuning and training was the [Ong21] dataset as described in the main text. Downsampling the [Ong21] dataset was performed by randomly selecting structures, and a progressive increase of the data volume incorporates structures from lower volume fine-tunings/trainings. For surface energies (right panel), it is unclear whether further increases in fine-tuning training data benefit MACE performance, even though total energy errors decrease. Further investigations are needed for training data selection and for small data regimes in fine-tuning.",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    162.2,
+    568.2,
+    231.0
+   ],
+   "w": 2168,
+   "h": 288,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.939,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 6,
+   "file": "tab_1.png",
+   "caption": "Table 1. Root Mean Squared Errors (RMSE) for Universal Interatomic Potentials, Specialized Machine Learning Interatomic Potentials, And Fine-Tuned Universal Interatomic Potential for a Selected Set of Elements: Ni, Cu, Li, Mo, Si, and Gea RMSE over structures with Ni, Cu, Li, Mo, Si, and Ge ML model Bulk total energy (eV atom−1) Surface total energy (eV atom−1) Surface energy (J m−2) Type MACE 0.0856 0.0455 0.3512 UIP CHGNet 0.0791 0.0386 0.5128 UIP M3GNet 0.0084 0.0704 0.4246 UIP MACE [FT] 0.0464 0.0139 0.2228 UIP-FT M3GNet [FT] 0.0399 0.0590 0.3852 UIP-FT MACE [Ong21] 0.0372 0.0580 0.2144 GNN M3GNet [Ong21] 0.0448 0.0859 0.7247 GNN NequIP [Ong21] 0.0378 0.0542 0.2696 GNN MTP [Ong21] 0.0371 0.0537 0.2820 MTP aFor the column type, we label the models as universal interatomic potential (UIP), UIP fine-tuned (UIP-FT), graph neural network (GNN), and moment tensor potentials (MTP). https://",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    567.3,
+    560.5,
+    783.4
+   ],
+   "w": 2143,
+   "h": 902,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.823
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 9,
+   "file": "tab_2.png",
+   "caption": "Table 2. Details and Version of UIPs Tested",
+   "rotated_deg": 0,
+   "bbox": [
+    46.5,
+    201.2,
+    296.0,
+    271.8
+   ],
+   "w": 1041,
+   "h": 295,
+   "dpi": 300,
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.754
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 9,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Hyperparameters of the NequIP model across different chemistries of the [Ong21] dataset. Ni Cu Li Mo Si Ge cutoff radius (˚A) 5.0 5.0 7.0 5.0 6.0 7.0 multiplicity of the features 64 32 32 32 64 32 maximum irrep order (lmax) 2 2 2 2 2 2",
+   "rotated_deg": 0,
+   "bbox": [
+    98.1,
+    456.0,
+    518.0,
+    532.2
+   ],
+   "w": 1751,
+   "h": 318,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.919
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 9,
+   "file": "tab_S4.png",
+   "caption": "Table S4. Hyperparameters of the NequIP model across different chemistries of the MPtrj∗dataset. Ni Cu Li Mo Si Ge cutoff radius (˚A) 6.0 7.0 6.0 7.0 6.0 6.0 multiplicity of the features 64 64 64 32 32 64 maximum irrep order (lmax) 2 2 2 2 2 2",
+   "rotated_deg": 0,
+   "bbox": [
+    99.2,
+    557.3,
+    516.9,
+    634.5
+   ],
+   "w": 1741,
+   "h": 322,
+   "dpi": 300,
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "blank": 0.915
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS7",
+   "why": "끝 번호 — 본문이 Fig. S7 까지 가리키는데 추출 최대는 6 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p8 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p8"
+   ]
+  },
+  {
+   "key": "tS1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p7 거의 백지(0.998)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7"
+   ]
+  },
+  {
+   "key": "tS2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p9 거의 백지(0.990)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p9"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "13. Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  },
+  {
+   "src": "13. Sup) Performance assessment of universal machine learning interatomic potentials Challenges and directions for materials' surfaces.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 2,
+   "caption_below": false
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "slug": "mazhnik2019_hardness_fracture_toughness_model",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "12. A model of hardness and fracture toughness of solids.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIG. 2. A microscopic image of indentation on a metallic surface from a Vickers hardness test obtained from Franco et al., Mater. Res. 7(3), 483491 (2004).12",
+   "rotated_deg": 0,
+   "bbox": [
+    311.0,
+    467.3,
+    563.0,
+    648.4
+   ],
+   "w": 1051,
+   "h": 755,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.114,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "TABLE I. Comparison between experimental hardness and hardness predicted by the current model and models of Chen,5 Gao,6 and Simunek7 for covalent and ionic crystals. The elastic properties are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional13 within the generalized gradient approximation and the projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within the Voigt-Reuss-Hill approximation.17 Root Mean Square Error (RMSE) and Mean Absolute Error (MAE) are provided for the comparison. Hexp v Hcalc v HChen v HGao v HSimunek Young’s modulus E v (GPa) (GPa) (GPa) (GPa) (GPa) (GPa) Poisson’s ratio ν Material Diamond 1114 0.07 96.018 98.9 93.6 93.6 95.4 BC2N 895 0.09 76.04 77.1 76.5 78",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    92.7,
+    573.0,
+    624.5
+   ],
+   "w": 2188,
+   "h": 2216,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.941
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 6,
+   "file": "tab_2.png",
+   "caption": "TABLE II. Comparison between experimental hardness and hardness predicted by the current model and model of Chen5 for bulk metallic glasses. Note that Chen et al. used another formula to calculate the hardness, whereas our formula is the same for crystals and glasses. The elastic properties are calculated using the experimental shear modulus G and bulk modulus B (Ref. 5) using the homogeneous approximation. Hexp v Hcalc v HChen Young’s modulus E Shear modulus G v (GPa) (GPa) (GPa) (GPa) (GPa) Poisson’s ratio ν Material 48 226 84 0.34 12.6 12.5 12.7 Ni50Nb50 Fe41Co7Cr15Mo14C15B6Y2 49 132 48 0.37 8.9 7.5 7.3 Ni40Cu5Ti17Zr28Al10 50 134 50 0.35 8.5 7.5 7.5 Ni39.8Cu5.97Ti15.92Zr27.86Al9.95Si0.5 50 117 43 0.36 8.1 6.6 6.5 Ni40Cu5Ti16.5Zr28.5Al10 50 122 45 0.35 7.8 6.8 6.8 Ni45Ti20Zr25Al10 50 114 42 0.36 7.8 6.4 6.3 Ni40Cu6Ti16Zr28Al10 50 111 41 0.36 7.7 6.2 6.2 {Zr41Ti14Cu12.5Ni10Be22.5}98Y2 5",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    92.7,
+    573.0,
+    524.9
+   ],
+   "w": 2188,
+   "h": 1801,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.942
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 6,
+   "file": "tab_3.png",
+   "caption": "TABLE III. Comparison between hardness predicted by the current model and models of Chen5 and Gao6 for auxetic materials found in Ref. 53 by computational search. Experimental data are available only for α −SiO2. Apparently, all other models signiﬁcantly overestimate hardness of these materials. Elastic properties are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional13 within the generalized gradient approximation and the projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within the Voigt-Reuss-Hill approximation.17 Hexp v Hcalc v HChen v HGao Young’s modulus E v (GPa) (GPa) (GPa) (GPa) (GPa) Poisson’s ratio ν Material α-SiO2 65 −0.20 11.02 7.7 51.0 30.6a b 44 −0.28 … 5.7 55.7 … ",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    539.2,
+    564.0,
+    703.3
+   ],
+   "w": 2150,
+   "h": 685,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 7,
+   "file": "tab_4.png",
+   "caption": "TABLE IV. Comparison between experimental fracture toughness KIC and fracture toughness predicted by the current model and other models for covalent and ionic crystals. The elastic properties and volume per atom V0 are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange- correlation functional13 within the generalized gradient approximation and the projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within the Voigt-Reuss-Hill approximation.17 V0 Kexp IC Kcalc IC KNiu Young’s modulus E IC (GPa) (Å3/atom) (MPa m1/2) (MPa m1/2) (MPa m1/2) Poisson’s ratio ν Material",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    320.6,
+    573.0,
+    693.4
+   ],
+   "w": 2188,
+   "h": 1555,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.935
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 8,
+   "file": "tab_5.png",
+   "caption": "TABLE V. Comparison between experimental fracture toughness KIC and fracture toughness predicted by the current model and model of Niu10 for a series of metals. The elastic properties and volume per atom V0 are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional13 within the generalized gradient approximation and the projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within the Voigt-Reuss-Hill approximation.17 V0 Kexp IC Kcalc IC KNiu Young’s modulus E IC (GPa) (Å3/atom) (MPa m1/2) (MPa m1/2) (MPa m1/2) Poisson’s ratio ν Material Mg 62 0.27 22.87 16–18 17 20 Al 74 0.34 16.47 30–35 31 33 V 104 0.40 13.41 70–150 76 84 Ti 118 0.32 17.05 50–55 55 60 Ni 214 0.30 10.78 100–150 112 126 F",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    92.7,
+    564.0,
+    300.8
+   ],
+   "w": 2151,
+   "h": 868,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.916
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 8,
+   "file": "tab_6.png",
+   "caption": "TABLE VI. Comparison between experimental fracture toughness KIC and fracture toughness predicted by the current model and model of Niu10 for a series of binary interme- tallics. The elastic properties and volume per atom V0 are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange- correlation functional13 within the generalized gradient approximation and the projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within the Voigt-Reuss-Hill approximation.17 Electronegativity factors fEN are obtained from Niu et al.10 V0 Electronegativity factor Kexp IC Kcalc IC KNiu Young’s modulus E IC (GPa) (Å3/atom) fEN (MPa m1/2) (MPa m1/2) (MPa m1/2) Poisson’s ratio ν Material Cu-Sn (3% Sn)a 148 0.32 12.25 1.00 40–8055 7",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    507.4,
+    564.1,
+    703.5
+   ],
+   "w": 2151,
+   "h": 818,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.902
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 9,
+   "file": "tab_7.png",
+   "caption": "TABLE VII. Predictions of hardness Hv and fracture toughness KIC for some mate- rials for which no experimental data were found. The elastic properties and volume per atom V0 are calculated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional13 within the generalized gradient approximation projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calcu- lated Young’s modulus E and Poisson’s ratio ν are determined within Voigt-Reuss- Hill approximation.17",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    96.1,
+    300.3,
+    306.8
+   ],
+   "w": 1052,
+   "h": 879,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.871
+  },
+  {
+   "key": "t8",
+   "kind": "table",
+   "label": "8",
+   "page": 9,
+   "file": "tab_8.png",
+   "caption": "TABLE VIII. Predictions of hardness Hv and fracture toughness KIC for some mate- rials obtained from Ref. 73. The elastic properties and volume per atom V0 are cal- culated within the framework of density functional theory using the Perdew, Burke, and Ernzerhof (PBE) exchange-correlation functional13 within the generalized gradi- ent approximation projector-augmented wave method14 as implemented in the Vienna Ab Initio Simulation Package (VASP).15,16 The calculated Young’s modulus E and Poisson’s ratio ν are determined within Voigt-Reuss-Hill approximation.17 Young’s modulus E Poisson’s",
+   "rotated_deg": 0,
+   "bbox": [
+    310.0,
+    96.1,
+    561.5,
+    611.3
+   ],
+   "w": 1049,
+   "h": 2147,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.911
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f1",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p3 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p2",
+    "p3"
+   ]
+  },
+  {
+   "key": "f3",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p4 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p8"
+   ]
+  },
+  {
+   "key": "f4",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p4 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p9"
+   ]
+  },
+  {
+   "key": "f5",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p4 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p9"
+   ]
+  },
+  {
+   "key": "f6",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p7 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p10"
+   ]
+  },
+  {
+   "key": "f7",
+   "why": "끝 번호 — 본문이 Fig. 7 까지 가리키는데 추출 최대는 2 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [
+    "p10 그래픽 없음(img0/draw0)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p10",
+    "p11"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 8,
+   "caption_below": false
+  }
+ ]
+}

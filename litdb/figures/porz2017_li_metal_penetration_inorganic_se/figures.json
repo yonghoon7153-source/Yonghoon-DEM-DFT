@@ -1,0 +1,274 @@
+{
+ "slug": "porz2017_li_metal_penetration_inorganic_se",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-07",
+ "sources": [
+  "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+  "9. Sup) Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Schematic of apparatus for Li plating on a metal electrode in contact with a solid electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.2,
+    592.9,
+    297.1,
+    703.2
+   ],
+   "w": 1064,
+   "h": 460,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.685,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Figure 2. Optical microscopy images showing lithium plating onto a brass tip electrode (≈10 mA cm−2 initial current density) in contact with the frac- ture surface of glass LPS. The total charge passed, and corresponding volume of lithium metal deposited, are labeled at top. a–d) Lithium deposition at a pristine as-fractured surface. Surface deposition of lithium metal without crack formation or propagation is observed. e,f) Lithium deposition at a region precracked using a diamond-tipped tool. No surface deposition of lithium is observed, whereas growth of a crack from the initially damaged region is observed. At top left of images (e)–(h) is seen the lithium deposit from the preceding experiment. seen in Figure 3a. To obtain a surface with much finer defect size, a highly polished single-crystal surface was also prepared, as shown in Figure 3b. This surface was prepared by polishing LL",
+   "rotated_deg": 0,
+   "bbox": [
+    45.0,
+    70.5,
+    555.4,
+    331.7
+   ],
+   "w": 2128,
+   "h": 1090,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.231,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Figure 3. AFM scans of single-crystal LLZTO surfaces a) ground with 400 grit SiC abrasive paper and b) polished with successively finer media to a final particle size of 50 nm. The rms roughness is 200 and 4 nm, respectively, measured with a scan size of 10 µm × 10 µm and a tip radius of 7 nm. However, SEM images reveal much larger defects than the mean. c,e) The 400 grit finished surface shows features of ≈10 µm scale, although litera- ture[48] suggests that subsurface damage may extend as deep as 50 µm. d,f) The 50 nm polished surface had maximum-sized defects due to residual polishing scratches that are ≈0.4 µm in width.",
+   "rotated_deg": 0,
+   "bbox": [
+    80.3,
+    70.5,
+    512.2,
+    509.9
+   ],
+   "w": 1801,
+   "h": 1832,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.353
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Figure 4. a–d) Optical microscopy images of a polished single crystal of LLZTO (4 nm rms roughness) with sputtered gold electrode during galva- nostatic deposition of lithium metal beneath the gold electrode at 5 mA cm−2 current density. Uniform plating behavior appears to take place until a crack is observed to propagate (white silhouette). in Figure 5. During real-time observation, cracks could be observed propagating into the SSE away from the gold elec- trode. The dark contrast reflections in the image correspond to cracks filled with electrodeposited lithium metal. In the inset figure in Figure 5b, one such lithium-filled crack is shown after the single crystal was polished to half its initial thickness of 3 mm. Since multiple cracks were created under the sputtered gold electrode, the specific crack responsible for the short cir- cuit was not identified. These results conducted on ",
+   "rotated_deg": 0,
+   "bbox": [
+    113.1,
+    70.5,
+    485.1,
+    365.3
+   ],
+   "w": 1551,
+   "h": 1230,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.208,
+   "viewed": true,
+   "viewed_how": "2026-12-07 Claude API: image 블록 첨부 (긴 변 ≤ 2000 px) — 모델이 본 것은 digest 로만 확인"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 5,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Optical microscopy image of a single-crystal LLZTO polished with 50 nm particle size polishing media sample, after deposition of the gold electrode. Scratches on the gold film are due to positioning of the contact probe. b) After lithium deposition at 1 mA cm−2 to short circuit, cracks are clearly visible. In the inset, a crack is still clearly visible when the sample has been polished to half its original thickness. The dark background in (b) is the reflection of lithium metal filling the cracks.",
+   "rotated_deg": 0,
+   "bbox": [
+    113.1,
+    530.3,
+    485.1,
+    684.2
+   ],
+   "w": 1551,
+   "h": 642,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.131
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 6,
+   "file": "fig_6.png",
+   "caption": "Figure 6. a–c) Lithium metal deposition at high current density (≈50 mA cm−2) propagates into densely pressed polycrystalline β-Li3PS4 from a brass tip electrode. d) Viewed in transmission optical microscopy, the lithium metal network shows a branching pattern. e) The starting as-pressed surface of the β-Li3PS4 polycrystal exhibits sub-micrometer (≈200 nm length scale) cracks or pores.",
+   "rotated_deg": 0,
+   "bbox": [
+    110.2,
+    70.5,
+    482.2,
+    347.1
+   ],
+   "w": 1551,
+   "h": 1154,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.172
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 7,
+   "file": "fig_7.png",
+   "caption": "Figure 7. Scanning electron microscope images of the fracture surface of a polycrystalline β-Li3PS4 sample into which Li metal has electrodeposited via the experiment shown in Figure 6. a,b,d) Secondary electron images of the fracture surface. c) Backscattered electron images of the fracture sur- face. Samples in (a)–(c) were exposed to air for <1 min while the sample in (d) was transported in a vacuum operated transfer box. The secondary electron images show ductile fracture of a cellar network of lithium metal within the cells of which are β-Li3PS4 particle agglomerates. The lithium metal network appears to have penetrated along pore channels and/or grain boundaries of the polycrystalline β-Li3PS4, resulting in isolation of packed polycrystalline aggregates.",
+   "rotated_deg": 0,
+   "bbox": [
+    113.1,
+    70.5,
+    485.1,
+    318.4
+   ],
+   "w": 1551,
+   "h": 1034,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.147
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 8,
+   "file": "fig_8.png",
+   "caption": "Figure 8. The voltage across a cell of the configuration in Figure 1 can be used to monitor the advancement of the lithium metal network through the solid electrolyte. a) Voltage during galvanostatic plating of lithium onto a brass tip through a β-Li3PS4 and LLZTO solid electrolyte pellet. At a constant lithium plating rate of 250 µm3 s−1 (2 µA), the cell potential initially decreased while lithium network growth was simultaneously observed in β-Li3PS4. After about 8 × 104 µm3 of plated lithium (5 min), the voltage reaches approximately a steady-state value, suggesting that the lithium network is no longer propagating forward through the sample. b) A galvanostatic current of 2 µA is applied for 2 h, following which the current is linearly ramped from 2 to 17 µA at a rate of 0.025 µA s−1, and the cell voltage is monitored. The dashed lines show the expected rate of the cell voltage if the",
+   "rotated_deg": 0,
+   "bbox": [
+    42.2,
+    66.6,
+    552.3,
+    430.4
+   ],
+   "w": 2127,
+   "h": 1517,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.868
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 9,
+   "file": "fig_9.png",
+   "caption": "Figure 9. Simplified schematic of a Li filament in a solid electrolyte matrix. The arrows at the rounded end of the filament depict the applied pressure from the Li metal (and are also present along the length of the filament), and the arrows along the side show shear tractions due to friction along this interface. The model predicts a maximal stress at the filament tip that decays along the length of the filament from the tip backward. Note that the actual filaments that were observed have a much higher aspect ratio than what is shown here, and that the crack extension model is based on an atomically sharp tip. The thickness of the filament in the y-direction, h, was observed to be ≈300 nm for extended cracks in the experiments.",
+   "rotated_deg": 0,
+   "bbox": [
+    45.2,
+    498.3,
+    300.2,
+    627.3
+   ],
+   "w": 1063,
+   "h": 538,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.206
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 10,
+   "file": "fig_10.png",
+   "caption": "Figure 10. Inverse square root dependence of Li plating overpotential and crack-extension stress (σ0,max) on defect size. Curves for glassy LPS and LLZTO are shown. Measured fracture toughness of LLZTO is five times that of glassy LPS, increasing the overpotential and fracture stress required to extend a crack of like size. Vertical lines correspond to the large-flaw population of the indicated experimental samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.2,
+    471.9,
+    297.1,
+    665.6
+   ],
+   "w": 1064,
+   "h": 808,
+   "dpi": 300,
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.73
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. EIS results for single crystal-LLZTO, polycrystalline-LLZTO, and polycrystalline β- Li3PS4 solid-state electrolytes used in this study. The frequency range used is 1 MHz to 100 Hz for the β-Li3PS4 sample and 5 MHz to 100 Hz for the single crystal and poly crystalline LLZTO samples. In each instance, the highest frequency intercept with the x-axis, or the projected intercept from fitting to an equivalent circuit model, is interpreted as the ionic conductivity of the solid electrolyte. The bulk",
+   "rotated_deg": 0,
+   "bbox": [
+    57.5,
+    229.5,
+    480.8,
+    611.2
+   ],
+   "w": 1765,
+   "h": 1591,
+   "dpi": 300,
+   "src": "9. Sup) Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.937
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. (a) X-ray diffraction pattern for the polycrystalline β-Li3PS4 sample, exhibiting only reflections characteristic of orthorhombic β-Li3PS4.[1] (b) X-ray diffraction pattern for polycrystalline LLZTO, showing only reflections characteristic of the cubic garnet phase.[2]",
+   "rotated_deg": 0,
+   "bbox": [
+    115.9,
+    133.7,
+    497.4,
+    689.8
+   ],
+   "w": 1590,
+   "h": 2319,
+   "dpi": 300,
+   "src": "9. Sup) Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "blank": 0.913
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "9. Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "9. Sup) Mechanism of lithium metal penetration through inorganic solid electrolytes.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  }
+ ]
+}

@@ -6212,6 +6212,24 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 > 2026-11-25 추가 — `park2025_li_kinetics_agc_porous_interlayer_reservoir_free` [Park25AgC] — Ag–C 층 (카본블랙 : Ag 3 : 1 · PVDF 5 % · 캐스팅 · **7.2 ± 0.2 µm** · 시료 9 개) 을 Li₃PS₄ 에 **단축 380 MPa** 로 붙인 뒤 cryo FIB-SEM 단면 **2D 기공률 29.1 / 29.2 / 29.2 %** (단면 한 장 + 반복 한 장 · 분할 문턱 미기재 · 기공 최대 90 × 10⁻³ µm² ✎ 등면적 지름 0.34 µm) → Li 1 mAh cm⁻² 뒤 4.4 / 8.2 / 3.1 % · ✎ 처음 기공 부피 (2.1 µm) 가 층 안 Li 금속 0.5 mAh cm⁻² (2.4 µm) 보다 작아 29 % 를 3D 값으로 확정하지 않는다 · 같은 질문의 다른 2D 값 = `metzler2026_…` 26.7 → 18.5 % (500 MPa · ImageJ).
 
+
+### I-37. 🔨 취성 파괴 · 벽개 · 입계 분리 묶음 (2026-12-07 · 14 편 · Claude API) — **DEM 결합 법칙 입력의 부류 지도**
+
+> 왜: DEM 요청문 03 (LPSCl 1 µm 입계 물성 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md`) 과 DEM 트랙 B 의 약입계 민감도 — 입계 W_sep · 분리 곡선 T(δ) · K_IC 를 어디서 가져오는지 부류별로 묶는다.
+> ⛔ 이 표의 부류끼리 숫자를 같은 줄에 두지 않는다 · 문헌 값은 소환값 (조건과 같이) · 우리 값은 위치만.
+
+| 부류 | digest | DEM 에 주는 것 | 조건 · 주의 |
+|---|---|---|---|
+| 【DFT-W_ad^GB · W_f】 | `xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes` | LPSCl 쌍정형 입계 W_ad 0.11–0.56 J m⁻² (화학량론 7) · W_f 0.43 | PBE vdW 없음 · 0 K · 면마다 쌍정 하나 (θ 자료 없음) · 저장소 단위 eV Å⁻² |
+| 【DFT-이상 강도 적분 G】 | `borgsmiller2022_lower_limit_fracture_toughness_ideal_strength` | T(δ) 정의 (응력–변위 면적 = G) · K_IC 하한 | G 가 셀 길이 규약에 비례 · LPSCl 계산 없음 |
+| 【실측 · 국부 강도 · K_IC】 | `ning2023_dendrite_initiation_propagation_li_ssb` | LPSCl 입계 국부 강도 σc 91.1 MPa · 거시 K_IC 0.69 MPa m^½ | 소결 펠릿 · 미세 외팔보 · 밀도 · 입경 조건 같이 |
+| 【실측 · E · H · K_IC】 | `perera2024_fracture_toughening_solid_electrolytes_thesis` | LPSCl E · H · 국소 파괴응력 · K_IC 0.669 (SPS 98–99 %) · 냉간 압축 84 % 는 K_IC 못 잼 | 학위논문 값 (MRS 초록 0.76 과 다름) |
+| 【해석 · Griffith 침투】 | `porz2017_li_metal_penetration_inorganic_se` | 흠 크기 a ↔ 침투 과전압 문턱 | 흠 크기 대부분 가정 |
+| 【경험식 K_IC】 | `niu2019_fracture_toughness_model_solids` · `mazhnik2019_hardness_fracture_toughness_model` | 탄성 (G · B · E · ν · V0) → K_IC 어림 | Li 화합물 없음 · 부류 선택 의존 |
+| 【MLIP · MD 균열】 | `yuan2026_llzo_phase_instability_fracture_mlff` · `lin2025_diboride_mlip_fracture_orientation_mode` · `sorensen2025_li_thiosilicate_glass_fracture_conductivity` | 균열 MD 절차 (셀 · 하중 · 외삽) | LLZO · 이붕화물 · 고전 힘장 — 값 이식 금지 |
+| 【MLIP 정확도】 | `mehdizadeh2025_umlip_cleavage_energy_benchmark` · `focassio2024_umlip_surfaces_assessment` | UMA 로 입계 W 를 훑어도 되나의 근거 | uma-m-1p1 · 단일점 · 금속 · 단원소 표면만 — LPSCl 은 분포 밖 |
+| 【DFT 2γ · 전자】 · 【phase-field】 | `tian2019_se_electronic_mechanical_descriptors_dendrite` · `pei2026_crack_dendrite_coevolution_phase_field` | 결함면 전자 · 균열–Li 결합 개념 · 열 기울기 효과 | 'fracture energy' = 2γ · 재료 상수 본문 없음 |
+
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)
 
 > 문헌마다 같은 양을 τ 로도 τ² 로도 부른다. 이 절은 **양**으로 묶고 이름은 원문 그대로 병기한다.
