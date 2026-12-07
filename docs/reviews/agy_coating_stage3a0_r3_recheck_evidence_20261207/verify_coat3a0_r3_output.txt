@@ -1,0 +1,37 @@
+=== [AGY COAT3A0-R3-1207] Independent Adversarial Verification (0 MPM steps) ===
+draft sha256 = 4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+
+[1] findings.json audit and active-line stale-r2 value scan
+  findings.json match: open_3=True | claimed_fixed_23=True | severities_P1_P2_P3=True
+  active-line stale r2 values found: 0
+
+[2] Q1 (4) & (3): closed-form O(h) scaling (P_dwell ~ u^0.5 vs I_pinch ~ u^1.5) & A vs A25 ratio
+  blade_only (0.00)  A_33pct  : P_dwell d2=+1.68% R=1.017 | I_pinch d2= +8.59% R=0.970
+  blade_only (0.00)  A25_17pct: P_dwell d2=+3.64% R=1.039 | I_pinch d2=+19.07% R=0.927
+    -> O(h) diagnostic ratio |d2(A25)| / |d2(A)| : P_dwell=2.16x | I_pinch=2.22x
+  1D_AM (0.75)       A_33pct  : P_dwell d2=+3.64% R=1.039 | I_pinch d2=+14.62% R=0.946
+  1D_AM (0.75)       A25_17pct: P_dwell d2=+8.71% R=1.106 | I_pinch d2=+35.05% R=0.844
+    -> O(h) diagnostic ratio |d2(A25)| / |d2(A)| : P_dwell=2.40x | I_pinch=2.40x
+  2D_AM (1.65)       A_33pct  : P_dwell d2=+6.46% R=1.074 | I_pinch d2=+22.92% R=0.909
+  2D_AM (1.65)       A25_17pct: P_dwell d2=+18.35% R=1.303 | I_pinch d2=+61.17% R=0.608
+    -> O(h) diagnostic ratio |d2(A25)| / |d2(A)| : P_dwell=2.84x | I_pinch=2.67x
+
+[3] Q2: G-E0 (da) window margins on r3 and future-T rounding counterexample (COAT3A0-R3-P3-01)
+  r3 E0 dt36   : n=20999 nw(dt_E)=1390 nw(nom)=1390 | J*nw_e=20850 margin=149 (10.7% nw) | floor(n/nw_e)=15 == floor(n/nw_nom)=15 == J=15
+  r3 E0t dt24  : n=14000 nw(dt_E)= 926 nw(nom)= 926 | J*nw_e=13890 margin=110 (11.9% nw) | floor(n/nw_e)=15 == floor(n/nw_nom)=15 == J=15
+  r3 E0t dt24/2: n=27999 nw(dt_E)=1853 nw(nom)=1853 | J*nw_e=27795 margin=204 (11.0% nw) | floor(n/nw_e)=15 == floor(n/nw_nom)=15 == J=15
+  r3 E0t dt24/4: n=55998 nw(dt_E)=3706 nw(nom)=3705 | J*nw_e=55590 margin=408 (11.0% nw) | floor(n/nw_e)=15 == floor(n/nw_nom)=15 == J=15
+  Future-T counterexample at dt36 (W_E/dt36 = 1389.543327 rounds UP to 1390):
+    T=(15+0.0010)*W_E: n=20845 nw=1390 J*nw=20850 overflow=True (diff=  -5) | floor(n/nw)=14
+    T=(15+0.0030)*W_E: n=20848 nw=1390 J*nw=20850 overflow=True (diff=  -2) | floor(n/nw)=14
+    T=(15+0.0051)*W_E: n=20851 nw=1390 J*nw=20850 overflow=False (diff=  +1) | floor(n/nw)=15
+    T=(15+0.1121)*W_E: n=20999 nw=1390 J*nw=20850 overflow=False (diff=+149) | floor(n/nw)=15
+
+[4] Q3 (1) & (2): 225-case curved/wide/rotated real-operator halo scan & cap-edge interaction
+  225 real-operator curved/rotated patches (0..45 deg): over_cap=0/225 | max_side=2 max_tot=4 | worst=(18, 45.0, 4.0, -1.5, 2, 2, True)
+  Cap-edge + interior hole (COAT3A0-R3-P3-02): n=10 (70% empty) -> defined=True (OK) | n=5 (80% empty) -> defined=True (OK)
+
+[5] Q1 (2): bit-exact node equality & W_blade <= 0 invariance on PINCH last-step overwrite
+  A   0.44 node j/grid == y_b,end (12/18/24/36/48c): True ([True, True, True, True, True])
+  A25 0.45 node j/grid == y_b,end (12/18/24/36/48c): True ([True, True, True, True, True])
+  500-trial PINCH last-step W_blade: overwrite(0.44) max=-3.094e-09 | drifted(+1.15e-13) max=-3.094e-09 (both <= 0)
