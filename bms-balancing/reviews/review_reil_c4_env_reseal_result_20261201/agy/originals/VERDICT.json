@@ -1,0 +1,66 @@
+{
+  "request_id": "REIL-C4ENV-RESEAL-RESULT",
+  "reviewer": "AGY",
+  "target_commit": "c3275278d704a6f36ca68af739dc5cdd0d5eec14",
+  "verdict": "ACCEPT_IF",
+  "independence_note": "Independent static and record-crosscheck review completed on 2026-12-01 solely on commit c3275278d704a6f36ca68af739dc5cdd0d5eec14 and its ancestor chain back to 6b86fd45c92ae70c3b5e19c319864f7fad22797a via read-only git archive/log/diff-tree. Local repo HEAD at review time was at 1e72a17d... and was NOT inspected during the review. Separately on 2026-12-02 (after this review and its ACCEPT_IF verdict were already complete), an unrelated webapp UI task in this same chat inspected webapp/ at 1e72a17d... (which contained only the pre-reply §147 submission text); no post-c3275278 REIL documents, no peer verdict (ledger §147 records this round as AGY-only by 1st-author decision; only ledger §144-§147 were read), and no Claude synthesis draft were ever searched or opened. On 2026-12-08 the completed review was repacked verbatim with zero verdict/technical changes (only adding PROMPT_RECEIVED.txt and normalizing finding IDs ENV18-RES-IF1/ENV18-RES-N1 to RES-IF1/RES-N1 per the follow-up packaging request). Executed zero supplied scripts (runner, harness, checker, selftest, mutation proof), zero venv/pip/precheck/emit/check/C4-A/COMSOL operations, and made zero modifications/commits/branches/PRs in any repository copy.",
+  "answers": [
+    {
+      "qid": "R1",
+      "answer": "YES — every table, count, timing, disk sample, porcelain set, Downloading line count, and SHA-256 in Result Report §0-§5 (and §7-§8) matches the committed records (commits 0e0e9145, 1b0ce104, 1b5865d6) with zero discrepancies upon independent stdlib cross-checking. Note on evidence boundary: §5 L134's claim that off-repo scratchpad originals (SP/c4env18_outer/run/*, SP/reil_env18/11_after_commit.json) equal the committed copies in evidence/reil_c4_env_20261124_after/ is requester-reported for scratchpad originals (precheck copies match E/00_precheck_before_t0/ byte-for-byte, and all internal hash bindings—10_end_json_sha256, outer stdout/stderr SHAs, runner/harness SHAs—match)."
+    },
+    {
+      "qid": "R2",
+      "answer": "YES for the committed new seal reil_c6_rebuild_20261124 (MANIFEST 44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e) — all differences are strictly within Request v3 §1-8 allowlist (independently byte-verified: 8 seal files byte-identical + 6 Sobol .npy raw <f8 payloads independently verified; PROFILE.json differs only in python.version and python.build with identical BLAS/LAPACK; REIL_C6.lock.txt differs only in #@ python and 4 expected dist record-sha256s, all 30 matching preserved 09_records/*.RECORD; MANIFEST.json differs only in PROFILE and lock with all 10 entries matching; 34 RECORDs preserve 13,398 rows and exact CRLF/LF endings with only 13 wrapper rows + 1 declared pip cacert.pem row differing; 7,657 hashed rows checked; 1 explained LICENSE collision; 0/0 unlisted files; 28+4 wheels identical; all 12 step stderrs 0 B; 0 secret leaks). Binding the live post-reboot runtime SP/reil_env18/{venv,pytest_t} is conditioned on RES-IF1."
+    },
+    {
+      "qid": "R3",
+      "answer": "YES for coordinates, old->new text, identifiers, and using the correction record without a v5 rewrite — full 563-line scan of C4-A v4 (85e148b4...) confirmed L318 and L458 are the only two old seal/env identity bindings and verbatim quotes match exactly (L319 Phase A array 861c33ac... and H array d122117f... properly preserved). However, ACCEPT_IF condition RES-IF1 requires adding the strengthened post-reboot pre-start read-only verification gate (including pytest_t and committed preserved RECORDs) into docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md before C4 binding takes effect."
+    },
+    {
+      "qid": "R4",
+      "answer": "CONDITIONAL YES — credit 08_check (rc 0, 'check OK', 1.169 s) as 1 C4 environment self-check under the same immutability condition as October (same code, environment, and seal identity maintained), subject to passing the RES-IF1 read-only verification gate at C4-A start to prove the post-reboot environment remains unchanged. If any item drifts or the environment changes, both this credit and the binding become invalid immediately. Does not imply C4-E E3a carryover (Request v3 §7 Q2)."
+    },
+    {
+      "qid": "R5",
+      "answer": "No separate check before C4 binding is required; placing a mandatory fail-closed read-only verification as the first gate at C4-A start (using system /usr/bin/python3.11 -I -B stdlib only, zero venv/pip/emit/check execution) is operationally stronger because it also guards against any future reboot prior to C4-A start. However, R5's proposed scope must be strengthened via RES-IF1 to: (1) include SP/reil_env18/pytest_t (4 test-tool dists), (2) anchor against the committed preserved RECORDs in commit 1b0ce10 (E/09_records/ 30 + E/09_test_tool_records/ 4) rather than trusting on-disk RECORDs alone, (3) verify 0/0 unlisted files, (4) verify interpreter sha + deb 3 + glibc 2.39 + venv/bin/python realpath + seal 11 SHAs + record uname -r, and (5) halt fail-closed before b1/b2/c on any mismatch."
+    },
+    {
+      "qid": "R6",
+      "answer": "YES — adopt the 0/0 unlisted-file observation as the baseline for the next generation, while explicitly deciding in the next-generation request how execution-relevant unlisted files (.pth/.py/.pyc/.pyo/.so/.so.<ver>/.pyd) vs non-execution surplus files are classified (adoption_hold vs immediate fail)."
+    },
+    {
+      "qid": "R7",
+      "answer": "YES — verdict is ACCEPT_IF with 1 single pre-binding document-correction condition (RES-IF1, formerly ENV18-RES-IF1: update docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md once before C4 binding to embed the strengthened fail-closed C4-A pre-start read-only environment verification gate; verified by the 1-commit doc update + attaching the read-only check raw output in the C4-A implementation result review bundle). Zero re-runs and zero code changes required."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RES-IF1",
+      "ref": "Result Report §6, §8, §9 (R3, R4, R5, R7); bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md:28-31",
+      "blocking": false,
+      "severity": "P2",
+      "evidence": "원자료 대조 · 정적 추론 (라이브 디스크 상태는 NOT_RUN / 미확인)",
+      "claim": "[ACCEPT_IF 연결 전 문서 정정 1회 조건 · 구 ENV18-RES-IF1] The session VM rebooted ~10 h after run/commit completion (10:50:58Z, kernel 6.18.44-fc-v880 -> 6.18.44-fc-v1045) and live files inside SP/reil_env18/venv and SP/reil_env18/pytest_t have not been re-verified since reboot. docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md does not yet state a pre-start read-only verification gate despite C4-A implementation (§135) already being approved, and Report §9 R5's proposed scope omits (1) SP/reil_env18/pytest_t (the 4 test-tool dists directly invoked by C4-A pytest), (2) anchoring against the committed preserved RECORDs in commit 1b0ce10 (E/09_records/ 30 + E/09_test_tool_records/ 4) rather than trusting on-disk RECORDs alone, (3) verifying 0/0 unlisted files, and (4) explicit fail-closed halt + deb/glibc/uname -r recording.",
+      "min_fix": "Make 1 pre-binding document commit updating docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md (keeping C4-A v4 85e148b4... untouched) to add a mandatory fail-closed pre-start read-only check before C4-A b1/b2/c using system /usr/bin/python3.11 -I -B (stdlib only; zero venv/pip/emit/check runs): (1) /usr/bin/python3.11 size/sha256 (ca969be9adfb...), deb 3 versions, glibc 2.39, venv/bin/python realpath, uname -r; (2) exact byte match between committed E/09_records/ (30) + E/09_test_tool_records/ (4) and on-disk RECORDs in SP/reil_env18/venv and SP/reil_env18/pytest_t; (3) all 7,657 hashed rows match installed disk bytes (with explained ../../../LICENSE collision matching alive-progress); (4) 0/0 unlisted files in site-packages and pytest_t; (5) all 11 files in reil_c6_rebuild_20261124/ and MANIFEST 44e7900e... match; (6) immediate fail-closed halt before b1/b2/c on any mismatch (invalidating R4 check credit and binding).",
+      "close_condition": "1 pre-binding commit updating docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md with the updated file size/SHA-256 recorded in the C4 binding confirmation ledger entry, followed by attaching the pre-start read-only verification raw output (rc 0, 0 mismatches) in the future C4-A implementation result review bundle."
+    },
+    {
+      "id": "RES-N1",
+      "ref": "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md:8,13 (R3)",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조",
+      "claim": "[구 ENV18-RES-N1] Row 2 of docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md binds SP/reil_env18/venv and SP/reil_env18/pytest_t transitively via Request v3 §1-3 (for SP literal) and evidence tree c3360890.../ledger §146 (for /usr/bin/python3.11 SHA-256), without spelling out the literal SP path or interpreter SHA-256 inline.",
+      "min_fix": "Optional hygiene addition when applying RES-IF1: include the literal SP path and /usr/bin/python3.11 SHA-256 (ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4) inline in the correction document for self-contained readability.",
+      "close_condition": "Accepted as optional non-blocking note."
+    }
+  ],
+  "not_verified": [
+    "NOT_RUN: Reviewer execution or import of reil_c4_env_reseal_run.py, reil_c4_env_reseal_harness.py, reil_c4_env_reseal_check.py, selftest/mutation scripts, venv/pip/emit/check/precheck, C4-A tests, or COMSOL (prohibited by static-review boundary).",
+    "NOT_EVALUATED: Post-reboot on-disk byte integrity of live SP/reil_env18/venv and SP/reil_env18/pytest_t after the 2026-12-01 10:50:58Z VM restart (kernel 6.18.44-fc-v880 -> 6.18.44-fc-v1045); delegated to mandatory fail-closed pre-start read-only check under RES-IF1.",
+    "NOT_EVALUATED (requester-reported only): Direct byte comparison of off-repo scratchpad originals SP/c4env18_outer/run/* and SP/reil_env18/11_after_commit.json against committed copies in evidence/reil_c4_env_20261124_after/ (internal hash links and precheck copy equality verified from git).",
+    "NOT_EVALUATED: Provenance of the modified ensurepip pip-24.0-py3-none-any.whl (residual risk accepted by 1st author in ledger §138) and independent network/proxy audit beyond pip Downloading Link-host observation (ENV-P2-04 documented limit).",
+    "NOT_EVALUATED: Carryover of C4-E E3a results from CPython 3.11.17 to 3.11.18 (Request v3 §7 Q2), C4-A implementation/real-data execution, and COMSOL calculations (paused)."
+  ]
+}
