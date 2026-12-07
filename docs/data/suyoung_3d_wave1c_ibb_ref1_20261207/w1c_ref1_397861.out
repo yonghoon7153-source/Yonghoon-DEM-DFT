@@ -1,0 +1,65 @@
+=== [WAVE1C_IBB_REF1] START 2026-12-07T03:35:09Z | SLURM_JOB_ID=397861 ===
+scripts/suyoung_3d_stage4_dev.py: OK
+scripts/suyoung_3d_am_benchmark.py: OK
+scripts/suyoung_3d_r1_validators.py: OK
+scripts/test_suyoung_3d_stage4_dev.py: OK
+scripts/test_suyoung_3d_am_benchmark.py: OK
+docs/reviews/suyoung_3d_wave1c_m3_qual_20261204/preregistration.md: OK
+docs/reviews/suyoung_3d_wave1_p1b_am3way_20261203/r1_remediation_log.md: OK
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+{
+  "label": "개발 자료 · ibb 첫 실행",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-07T03:35:34Z",
+  "slurm_job_id": "397861",
+  "bundle_sha256": "5216e3de693311d877615ba6b9d894fdca11166a0f73c1a97bbeeb37f092f8ea",
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": "1.7.3",
+  "cupy": "13.6.0",
+  "pyvenv_home_tail": "envs/myenv/bin",
+  "nvidia_smi": "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+  "nvcc": "Build cuda_12.1.r12.1/compiler.32688072_0"
+}
+--- STEP 1: U10_UNIT (--arch cuda) ---
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+[Taichi] Starting on arch=cuda
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "status": "U10_AM_3WAY_PASS",
+  "p_err": 0.0,
+  "l_err": 0.0,
+  "ke0": 2.5,
+  "ke1": 0.17643454440599768,
+  "separating_zero": true,
+  "hertz_app": 10.090273,
+  "hertz_fast_sep": 0.0,
+  "gpu_ok": true
+}
+--- STEP 2: RUN_3WAY (w1c_m3_mu25_v010_s101) ---
+--- STEP 3: VERIFY_WAVE1C_ARM ---
+{
+  "verified": true,
+  "arm_name": "w1c_m3_mu25_v010_s101",
+  "pack_sha256": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+  "state_npz_sha256": "d8c9e2a111ccbe865e41b13f5bb84d9d1bca4eca6b5c2c8f4f17ac78767b9fb5",
+  "fail_reasons": []
+}
+--- STEP 4: kgy Wave 1B vs ibb Wave 1C 1-ARM CROSS-CHECK ---
+[PASS] pack_sha256: ibb=c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692 vs kgy=c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692 (exact)
+[PASS] v_wall: ibb=0.060889761251051756 vs kgy=0.060889761251051756 (rel=0.000e+00 <= 1e-12)
+[PASS] p_top_at_target_gpa: ibb=0.3122 vs kgy=0.31218 (|d|/0.30=0.00007 < 0.02)
+[PASS] p_bot_at_target_gpa: ibb=0.31015 vs kgy=0.31013 (|d|/0.30=0.00007 < 0.02)
+[PASS] phi_at_target: ibb=0.68705 vs kgy=0.68705 (|d|=0.00000 < 0.002)
+[PASS] f_am_top_at_target: ibb=0.7521 vs kgy=0.7521 (|d|=0.00000 < 0.015)
+[PASS] z_bed_load_um: ibb=10.7774 vs kgy=10.7774 (|d|=0.00000 < 0.05)
+[PASS] z_bed_unload_um: ibb=11.9688 vs kgy=11.9688 (|d|=0.00000 < 0.05)
+[PASS] springback_pct: ibb=11.054 vs kgy=11.054 (|d|=0.00000 < 0.5)
+[PASS] ke_am_over_wext_target: ibb=0.033826 vs kgy=0.033829 (rel=0.0001 < 0.05)
+[PASS] ke_se_over_wext_target: ibb=0.007405 vs kgy=0.007405 (rel=0.0000 < 0.05 & <0.01)
+[PASS] voxel_load.tau2_bulk_fv: ibb=43.2982 vs kgy=43.2765 (rel=0.0005 < 0.03)
+[PASS] voxel_load.se_grain_ids_valid: ibb=True vs kgy=True (W1C-01 fix)
+[PASS] reached_target_detached_finite: ibb=[True, True, 0] vs kgy=[True, True, 0] (health)
+=== CROSS_CHECK_STATUS: REF1_PASS (14/14) ===
+=== [WAVE1C_IBB_REF1] DONE 2026-12-07T03:48:32Z ===

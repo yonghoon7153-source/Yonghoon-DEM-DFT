@@ -1,0 +1,15 @@
+{
+  "label": "개발 자료 · ibb 첫 실행",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-07T03:35:34Z",
+  "slurm_job_id": "397861",
+  "bundle_sha256": "5216e3de693311d877615ba6b9d894fdca11166a0f73c1a97bbeeb37f092f8ea",
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": "1.7.3",
+  "cupy": "13.6.0",
+  "pyvenv_home_tail": "envs/myenv/bin",
+  "nvidia_smi": "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+  "nvcc": "Build cuda_12.1.r12.1/compiler.32688072_0"
+}

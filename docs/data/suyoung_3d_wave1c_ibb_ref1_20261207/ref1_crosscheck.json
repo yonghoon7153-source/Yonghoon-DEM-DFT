@@ -1,0 +1,114 @@
+{
+  "label": "개발 자료 · ibb 첫 실행",
+  "status": "REF1_PASS",
+  "n_pass": 14,
+  "n_total": 14,
+  "checks": [
+    {
+      "metric": "pack_sha256",
+      "ibb": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+      "kgy_w1b": "c51e371969c4d324df3de86d1d46b5b3c86c440f4fe0aec22b0f17ddeb9bf692",
+      "ok": true,
+      "detail": "exact"
+    },
+    {
+      "metric": "v_wall",
+      "ibb": 0.060889761251051756,
+      "kgy_w1b": 0.060889761251051756,
+      "ok": true,
+      "detail": "rel=0.000e+00 <= 1e-12"
+    },
+    {
+      "metric": "p_top_at_target_gpa",
+      "ibb": 0.3122,
+      "kgy_w1b": 0.31218,
+      "ok": true,
+      "detail": "|d|/0.30=0.00007 < 0.02"
+    },
+    {
+      "metric": "p_bot_at_target_gpa",
+      "ibb": 0.31015,
+      "kgy_w1b": 0.31013,
+      "ok": true,
+      "detail": "|d|/0.30=0.00007 < 0.02"
+    },
+    {
+      "metric": "phi_at_target",
+      "ibb": 0.68705,
+      "kgy_w1b": 0.68705,
+      "ok": true,
+      "detail": "|d|=0.00000 < 0.002"
+    },
+    {
+      "metric": "f_am_top_at_target",
+      "ibb": 0.7521,
+      "kgy_w1b": 0.7521,
+      "ok": true,
+      "detail": "|d|=0.00000 < 0.015"
+    },
+    {
+      "metric": "z_bed_load_um",
+      "ibb": 10.7774,
+      "kgy_w1b": 10.7774,
+      "ok": true,
+      "detail": "|d|=0.00000 < 0.05"
+    },
+    {
+      "metric": "z_bed_unload_um",
+      "ibb": 11.9688,
+      "kgy_w1b": 11.9688,
+      "ok": true,
+      "detail": "|d|=0.00000 < 0.05"
+    },
+    {
+      "metric": "springback_pct",
+      "ibb": 11.054,
+      "kgy_w1b": 11.054,
+      "ok": true,
+      "detail": "|d|=0.00000 < 0.5"
+    },
+    {
+      "metric": "ke_am_over_wext_target",
+      "ibb": 0.033826,
+      "kgy_w1b": 0.033829,
+      "ok": true,
+      "detail": "rel=0.0001 < 0.05"
+    },
+    {
+      "metric": "ke_se_over_wext_target",
+      "ibb": 0.007405,
+      "kgy_w1b": 0.007405,
+      "ok": true,
+      "detail": "rel=0.0000 < 0.05 & <0.01"
+    },
+    {
+      "metric": "voxel_load.tau2_bulk_fv",
+      "ibb": 43.2982,
+      "kgy_w1b": 43.2765,
+      "ok": true,
+      "detail": "rel=0.0005 < 0.03"
+    },
+    {
+      "metric": "voxel_load.se_grain_ids_valid",
+      "ibb": true,
+      "kgy_w1b": true,
+      "ok": true,
+      "detail": "W1C-01 fix"
+    },
+    {
+      "metric": "reached_target_detached_finite",
+      "ibb": [
+        true,
+        true,
+        0
+      ],
+      "kgy_w1b": [
+        true,
+        true,
+        0
+      ],
+      "ok": true,
+      "detail": "health"
+    }
+  ]
+}
