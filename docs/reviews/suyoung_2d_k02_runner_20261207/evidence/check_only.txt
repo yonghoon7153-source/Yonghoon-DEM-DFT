@@ -1,0 +1,135 @@
+[CHECK-ONLY] suyoung_stepA2d_k02ul_r1_20261207 · docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md
+[CHECK-ONLY] 핀 4 파일 sha256 OK (드라이버 둘 · A-2C 러너 · 확인 스크립트) · 러너 sha256 8e76d323f25d57ea…
+[CHECK-ONLY] 환경 python 3.11.18 · numpy 2.4.6 · OMP_NUM_THREADS=1 · OPENBLAS_NUM_THREADS=1 · MKL_NUM_THREADS=1 · NUMEXPR_NUM_THREADS=1
+[CHECK-ONLY] 핀 원천 7 OK · 12 팔 사양 (MPM 0 걸음 · 팩 생성기만 · 쓰기 0)
+  K02UL_A05_g16_s101: grid=242 dt=0.00029966010870562457 n_unload=17791 max_load=41512 old=A-2 old_load_steps=18802 P파왕복/행정=5.34% spec_sha256=b437f50feebd1dfa…
+  K02UL_F05_g16_s101: grid=242 dt=0.00029966010870562457 n_unload=17791 max_load=41512 old=A-2 old_load_steps=21072 P파왕복/행정=5.22% spec_sha256=0f5669af6212ee36…
+  K02UL_A05_g16_s202: grid=240 dt=0.00030215727627817146 n_unload=17644 max_load=41169 old=A-2C old_load_steps=18524 P파왕복/행정=5.35% spec_sha256=60bb3bac767f912b…
+  K02UL_F05_g16_s202: grid=240 dt=0.00030215727627817146 n_unload=17644 max_load=41169 old=A-2C old_load_steps=18732 P파왕복/행정=5.34% spec_sha256=144f56dceb624aab…
+  K02UL_A05_g16_s303: grid=239 dt=0.00030342153266427256 n_unload=17571 max_load=40997 old=A-2C old_load_steps=18677 P파왕복/행정=5.34% spec_sha256=f8e0465f95b2e093…
+  K02UL_F05_g16_s303: grid=239 dt=0.00030342153266427256 n_unload=17571 max_load=40997 old=A-2C old_load_steps=17941 P파왕복/행정=5.38% spec_sha256=f154325c88b9dc49…
+  K02UL_A05_g12_s101: grid=182 dt=0.0003984491555316546 n_unload=13380 max_load=31220 old=A-2 old_load_steps=14431 P파왕복/행정=5.32% spec_sha256=b46fc7099384a6a2…
+  K02UL_F05_g12_s101: grid=182 dt=0.0003984491555316546 n_unload=13380 max_load=31220 old=A-2 old_load_steps=15596 P파왕복/행정=5.24% spec_sha256=3fe0213cb2aa5e23…
+  K02UL_A05_g12_s202: grid=180 dt=0.0004028763683708953 n_unload=13233 max_load=30877 old=A-2 old_load_steps=13964 P파왕복/행정=5.34% spec_sha256=cbc295a1ce9a62ae…
+  K02UL_F05_g12_s202: grid=180 dt=0.0004028763683708953 n_unload=13233 max_load=30877 old=A-2 old_load_steps=14066 P파왕복/행정=5.34% spec_sha256=73c35ee6b004d8be…
+  K02UL_A05_g12_s303: grid=179 dt=0.00040512707433944776 n_unload=13160 max_load=30705 old=A-2B old_load_steps=14317 P파왕복/행정=5.31% spec_sha256=6f2af99a6f13a004…
+  K02UL_F05_g12_s303: grid=179 dt=0.00040512707433944776 n_unload=13160 max_load=30705 old=A-2B old_load_steps=14226 P파왕복/행정=5.32% spec_sha256=9517121ebc651db6…
+[CHECK-ONLY] A-2C 팔 환경 (arm_meta): {"MKL_NUM_THREADS": "1", "NUMEXPR_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "numpy": "2.5.5", "python": "3.14.4"} — 같은 기계 · 같은 판이면 --same-machine-as-a2c
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "slim_3b_n64": true,
+  "full_memo32_stage3_complete": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "registration": "suyoung_stepA2d_k02ul_r1_20261207",
+  "mpm_steps": 0,
+  "n_arms": 12,
+  "env": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "runner_sha256": "8e76d323f25d57eaae1b7d797137e4a4679e0cc794fdbb26391a47e291cc371a",
+  "arms": {
+    "K02UL_A05_g16_s101": {
+      "grid": 242,
+      "dt": 0.00029966010870562457,
+      "n_unload": 17791,
+      "old_source": "A-2",
+      "old_load_steps": 18802,
+      "spec_sha256": "b437f50feebd1dfaec4cf259aa422d2b83638c804c4cd7628552b7b5686eaec4"
+    },
+    "K02UL_F05_g16_s101": {
+      "grid": 242,
+      "dt": 0.00029966010870562457,
+      "n_unload": 17791,
+      "old_source": "A-2",
+      "old_load_steps": 21072,
+      "spec_sha256": "0f5669af6212ee369dc12e3d63a46de8598ec90e54498e35870cbd0a7b572ca7"
+    },
+    "K02UL_A05_g16_s202": {
+      "grid": 240,
+      "dt": 0.00030215727627817146,
+      "n_unload": 17644,
+      "old_source": "A-2C",
+      "old_load_steps": 18524,
+      "spec_sha256": "60bb3bac767f912b89f263929a50d608339689b402262b656fc2ac1e358100fc"
+    },
+    "K02UL_F05_g16_s202": {
+      "grid": 240,
+      "dt": 0.00030215727627817146,
+      "n_unload": 17644,
+      "old_source": "A-2C",
+      "old_load_steps": 18732,
+      "spec_sha256": "144f56dceb624aabdf02531a14c6f6cab98a651a781d1556da071fb5b29a1586"
+    },
+    "K02UL_A05_g16_s303": {
+      "grid": 239,
+      "dt": 0.00030342153266427256,
+      "n_unload": 17571,
+      "old_source": "A-2C",
+      "old_load_steps": 18677,
+      "spec_sha256": "f8e0465f95b2e0935c8bfd44e0695c0ef6c77106811501bb3ae2964f26394455"
+    },
+    "K02UL_F05_g16_s303": {
+      "grid": 239,
+      "dt": 0.00030342153266427256,
+      "n_unload": 17571,
+      "old_source": "A-2C",
+      "old_load_steps": 17941,
+      "spec_sha256": "f154325c88b9dc49dc5fac1c465b2241396b2ddacc4fd5ac667e889cb5e793ce"
+    },
+    "K02UL_A05_g12_s101": {
+      "grid": 182,
+      "dt": 0.0003984491555316546,
+      "n_unload": 13380,
+      "old_source": "A-2",
+      "old_load_steps": 14431,
+      "spec_sha256": "b46fc7099384a6a29e518df03462013667ba8ffefdacc225e1029dabcf035316"
+    },
+    "K02UL_F05_g12_s101": {
+      "grid": 182,
+      "dt": 0.0003984491555316546,
+      "n_unload": 13380,
+      "old_source": "A-2",
+      "old_load_steps": 15596,
+      "spec_sha256": "3fe0213cb2aa5e23014e578922c37647c8df30fa2dc6b73d1660831818c5790c"
+    },
+    "K02UL_A05_g12_s202": {
+      "grid": 180,
+      "dt": 0.0004028763683708953,
+      "n_unload": 13233,
+      "old_source": "A-2",
+      "old_load_steps": 13964,
+      "spec_sha256": "cbc295a1ce9a62aea3860cd3c27c4725c29e838a91c0d4dbc7c6e84296a7ee1e"
+    },
+    "K02UL_F05_g12_s202": {
+      "grid": 180,
+      "dt": 0.0004028763683708953,
+      "n_unload": 13233,
+      "old_source": "A-2",
+      "old_load_steps": 14066,
+      "spec_sha256": "73c35ee6b004d8bef0dd94c975aa49ea25fa11de23b55aba1b8ac083c9626dd8"
+    },
+    "K02UL_A05_g12_s303": {
+      "grid": 179,
+      "dt": 0.00040512707433944776,
+      "n_unload": 13160,
+      "old_source": "A-2B",
+      "old_load_steps": 14317,
+      "spec_sha256": "6f2af99a6f13a004284ac1360010f38e66d662212c877ef1bd053fddeaf35e8a"
+    },
+    "K02UL_F05_g12_s303": {
+      "grid": 179,
+      "dt": 0.00040512707433944776,
+      "n_unload": 13160,
+      "old_source": "A-2B",
+      "old_load_steps": 14226,
+      "spec_sha256": "9517121ebc651db6f05468969eef214f22db8b7210efc975260186121278b6cd"
+    }
+  }
+}

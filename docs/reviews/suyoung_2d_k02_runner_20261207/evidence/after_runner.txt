@@ -1,0 +1,324 @@
+8e76d323f25d57eaae1b7d797137e4a4679e0cc794fdbb26391a47e291cc371a  scripts/run_stepA2d_k02ul.py
+92dbc8fe69a814905c4e0a3c01920863ff7c33b44d74f42c6b90c706f4248dc3  scripts/test_stepA2d_k02ul.py
+[k02ul tests] impl=runner
+test_A1_driver_pinned_and_lines (__main__.A_Pins.test_A1_driver_pinned_and_lines) ... ok
+test_A2_check_script_pinned (__main__.A_Pins.test_A2_check_script_pinned) ... ok
+test_A3_synthetic_geometry (__main__.A_Pins.test_A3_synthetic_geometry) ... ok
+test_B1_separated (__main__.B_ArmStates.test_B1_separated) ... ok
+test_B2_censored_stroke (__main__.B_ArmStates.test_B2_censored_stroke) ... ok
+test_B3_separation_on_last_step_is_margin (__main__.B_ArmStates.test_B3_separation_on_last_step_is_margin) ... ok
+test_B4_margin_threshold_steps (__main__.B_ArmStates.test_B4_margin_threshold_steps) ... ok
+test_B5_margin_knife_edge (__main__.B_ArmStates.test_B5_margin_knife_edge) ... ok
+test_C01_T1_hit_cap_unload_still_ran (__main__.C_Tech.test_C01_T1_hit_cap_unload_still_ran) ... ok
+test_C02_T2_target_unreached (__main__.C_Tech.test_C02_T2_target_unreached) ... ok
+test_C03_T3_time_limit_during_unload (__main__.C_Tech.test_C03_T3_time_limit_during_unload) ... ok
+test_C04_T4_nan_ptop_end (__main__.C_Tech.test_C04_T4_nan_ptop_end) ... ok
+test_C05_T4_nan_ptop_mid (__main__.C_Tech.test_C05_T4_nan_ptop_mid) ... ok
+test_C06_T4_inf_ptop (__main__.C_Tech.test_C06_T4_inf_ptop) ... ok
+test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) ... ok
+test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) ... ok
+test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) ... ok
+test_C10_hsep_bit_mismatch (__main__.C_Tech.test_C10_hsep_bit_mismatch) ... ok
+test_C10b_hu_bit_mismatch (__main__.C_Tech.test_C10b_hu_bit_mismatch) ... ok
+test_C11_e_bit_mismatch (__main__.C_Tech.test_C11_e_bit_mismatch) ... ok
+test_C12a_u4_result_disagrees_with_trace (__main__.C_Tech.test_C12a_u4_result_disagrees_with_trace) ... ok
+test_C12b_u4_fail_consistent (__main__.C_Tech.test_C12b_u4_fail_consistent) ... ok
+test_C13_unload_rows_short (__main__.C_Tech.test_C13_unload_rows_short) ... ok
+test_C14_initial_height_not_W (__main__.C_Tech.test_C14_initial_height_not_W) ... ok
+test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) ... ok
+test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) ... ok
+test_C17_driver_exception_partial (__main__.C_Tech.test_C17_driver_exception_partial) ... ok
+test_C17b_nan_target_breaks_result_json (__main__.C_Tech.test_C17b_nan_target_breaks_result_json) ... ok
+test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) ... ok
+test_D1_CE1a_CE1b_censored_g16 (__main__.D_Seed.test_D1_CE1a_CE1b_censored_g16) ... ok
+test_D2_CE4_last_step_margin (__main__.D_Seed.test_D2_CE4_last_step_margin) ... ok
+test_D3_CE2_band_cases (__main__.D_Seed.test_D3_CE2_band_cases) ... ok
+test_D4_band_and_verdict_knife_edges (__main__.D_Seed.test_D4_band_and_verdict_knife_edges) ... ok
+test_D5_81_states_no_leak (__main__.D_Seed.test_D5_81_states_no_leak) ... ok
+test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) ... ok
+test_D7_tech_arm_blocks_seed (__main__.D_Seed.test_D7_tech_arm_blocks_seed) ... ok
+test_E1_bundle_forms (__main__.E_Bundle.test_E1_bundle_forms) ... ok
+test_E2_tech_seed_makes_bundle_tech (__main__.E_Bundle.test_E2_tech_seed_makes_bundle_tech) ... ok
+test_E3_predicted_form_and_undet_tail (__main__.E_Bundle.test_E3_predicted_form_and_undet_tail) ... ok
+test_F1_same_env_identical (__main__.F_LoadIdentity.test_F1_same_env_identical) ... ok
+test_F2_same_env_mismatch_is_tech (__main__.F_LoadIdentity.test_F2_same_env_mismatch_is_tech) ... ok
+test_F3_not_asserted_reports_only (__main__.F_LoadIdentity.test_F3_not_asserted_reports_only) ... ok
+test_F4_versions_differ_reports_only (__main__.F_LoadIdentity.test_F4_versions_differ_reports_only) ... ok
+test_F5_old_env_unknown_reports_only (__main__.F_LoadIdentity.test_F5_old_env_unknown_reports_only) ... ok
+test_F6_old_unload_record_full_trace (__main__.F_LoadIdentity.test_F6_old_unload_record_full_trace) ... ok
+test_G01_arms_table (__main__.G_Runner.test_G01_arms_table) ... ok
+test_G02_spec_binding (__main__.G_Runner.test_G02_spec_binding) ... ok
+test_G03_driver_call_binds_real_signature (__main__.G_Runner.test_G03_driver_call_binds_real_signature) ... ok
+test_G04_end_to_end_serial (__main__.G_Runner.test_G04_end_to_end_serial) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+ok
+test_G05_resume_skips_verified (__main__.G_Runner.test_G05_resume_skips_verified) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[SKIP] K02UL_A05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g16_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g16_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s101: 영수증 검증 통과 · state=NEAR_CAP_MARGINAL
+[SKIP] K02UL_F05_g12_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g12_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g12_s303: 영수증 검증 통과 · state=SEPARATED
+ok
+test_G06_resume_refuses_tampered (__main__.G_Runner.test_G06_resume_refuses_tampered) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[SKIP] K02UL_A05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g16_s202: 영수증 검증 통과 · state=SEPARATED
+ok
+test_G07_stale_staging_preserved_and_rerun (__main__.G_Runner.test_G07_stale_staging_preserved_and_rerun) ... [PRESERVE] 끊긴 staging → _incomplete/K02UL_A05_g16_s101.STALE_STAGING.14844.1796603104978064255 (지우지 않음)
+[RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+ok
+test_G08_tech_arm_kept_not_rerun (__main__.G_Runner.test_G08_tech_arm_kept_not_rerun) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=TECH u=- m_sep=None wall=0.0s reasons=["trace:nonfinite:행 55 · UNLOAD · 2 칸: p_top_over_E='nan'(nonfinite) · p_top_SE_over_E='nan'(nonfinite)"]
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[SKIP] K02UL_A05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g16_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s202: 영수증 검증 통과 · state=TECH
+[SKIP] K02UL_A05_g16_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g16_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s101: 영수증 검증 통과 · state=NEAR_CAP_MARGINAL
+[SKIP] K02UL_F05_g12_s101: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g12_s202: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_A05_g12_s303: 영수증 검증 통과 · state=SEPARATED
+[SKIP] K02UL_F05_g12_s303: 영수증 검증 통과 · state=SEPARATED
+ok
+test_G09_crosscheck_failure_stops_before_arms (__main__.G_Runner.test_G09_crosscheck_failure_stops_before_arms) ... ok
+test_G10_thread_vars_must_be_one (__main__.G_Runner.test_G10_thread_vars_must_be_one) ... ok
+test_G11_pool_matches_serial (__main__.G_Runner.test_G11_pool_matches_serial) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[RUN] 팔 12 · workers=2 · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+ok
+test_G12_judge_only (__main__.G_Runner.test_G12_judge_only) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+ok
+test_G13_dry_run_no_writes_no_packing (__main__.G_Runner.test_G13_dry_run_no_writes_no_packing) ... ok
+test_G14_out_inside_repo_refused (__main__.G_Runner.test_G14_out_inside_repo_refused) ... ok
+test_G15_old_record_pins (__main__.G_Runner.test_G15_old_record_pins) ... ok
+test_G16_summary_predictions_and_flags (__main__.G_Runner.test_G16_summary_predictions_and_flags) ... [RUN] 팔 12 · workers=0 (한 프로세스) · CPU 4
+[START] K02UL_A05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s101 state=SEPARATED u=0.495343 m_sep=20 wall=0.0s
+[START] K02UL_F05_g16_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s202 state=SEPARATED u=0.421042 m_sep=17 wall=0.0s
+[START] K02UL_F05_g16_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g16_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g16_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_A05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s101 state=NEAR_CAP_MARGINAL u=0.990686 m_sep=40 wall=0.0s
+[START] K02UL_F05_g12_s101 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s101 state=SEPARATED u=0.371507 m_sep=15 wall=0.0s
+[START] K02UL_A05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_F05_g12_s202 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s202 state=SEPARATED u=0.396275 m_sep=16 wall=0.0s
+[START] K02UL_A05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_A05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+[START] K02UL_F05_g12_s303 grid=2 n_unload=41 limit_s=43200
+[DONE] K02UL_F05_g12_s303 state=SEPARATED u=0.247672 m_sep=10 wall=0.0s
+ok
+test_G17_foreign_work_folder_refused (__main__.G_Runner.test_G17_foreign_work_folder_refused) ... ok
+test_H1_real_specs_match_old_records (__main__.H_RealSpecs.test_H1_real_specs_match_old_records) ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 14.665s
+
+OK

@@ -1,0 +1,20 @@
+[DRY-RUN] suyoung_stepA2d_k02ul_r1_20261207 · docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md
+[DRY-RUN] 핀 4 파일 sha256 OK (드라이버 둘 · A-2C 러너 · 확인 스크립트) · 러너 sha256 8e76d323f25d57ea…
+[DRY-RUN] 환경 python 3.11.18 · numpy 2.4.6 · OMP_NUM_THREADS=1 · OPENBLAS_NUM_THREADS=1 · MKL_NUM_THREADS=1 · NUMEXPR_NUM_THREADS=1
+[DRY-RUN] 팔 목록 · 명령만 (MPM 0 걸음 · 팩 생성 0 · 쓰기 0)
+   1 K02UL_A05_g16_s101  contact=A mu=0.5 cells=16 seed=101 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_A05_g16_s101
+   2 K02UL_F05_g16_s101  contact=F mu=0.5 cells=16 seed=101 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_F05_g16_s101
+   3 K02UL_A05_g16_s202  contact=A mu=0.5 cells=16 seed=202 kappa=0.2 do_unload=True limit_s=43200 old=A-2C:K02_A05_g16_s202
+   4 K02UL_F05_g16_s202  contact=F mu=0.5 cells=16 seed=202 kappa=0.2 do_unload=True limit_s=43200 old=A-2C:K02_F05_g16_s202
+   5 K02UL_A05_g16_s303  contact=A mu=0.5 cells=16 seed=303 kappa=0.2 do_unload=True limit_s=43200 old=A-2C:K02_A05_g16_s303
+   6 K02UL_F05_g16_s303  contact=F mu=0.5 cells=16 seed=303 kappa=0.2 do_unload=True limit_s=43200 old=A-2C:K02_F05_g16_s303
+   7 K02UL_A05_g12_s101  contact=A mu=0.5 cells=12 seed=101 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_A05_g12_s101_UL
+   8 K02UL_F05_g12_s101  contact=F mu=0.5 cells=12 seed=101 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_F05_g12_s101_UL
+   9 K02UL_A05_g12_s202  contact=A mu=0.5 cells=12 seed=202 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_A05_g12_s202
+  10 K02UL_F05_g12_s202  contact=F mu=0.5 cells=12 seed=202 kappa=0.2 do_unload=True limit_s=43200 old=A-2:K02_F05_g12_s202
+  11 K02UL_A05_g12_s303  contact=A mu=0.5 cells=12 seed=303 kappa=0.2 do_unload=True limit_s=43200 old=A-2B:K02_A05_g12_s303
+  12 K02UL_F05_g12_s303  contact=F mu=0.5 cells=12 seed=303 kappa=0.2 do_unload=True limit_s=43200 old=A-2B:K02_F05_g12_s303
+[DRY-RUN] 팔마다 부르는 함수: suyoung_planA_step2_driver.run_3b_arm(engine, kappa_target=0.2, contact=<A|F>, mu=0.5, cells_min_d=<12|16>, n_disks=64, seed=<s>, out=<작업 폴더>/.<팔>.staging.<pid>.<ns>, do_unload=True, max_steps_override=None, kind='RUN', limit_s=43200.0)
+[DRY-RUN] 순서: 100 걸음 교차 대조 (REF_S100) → 12 팔 (g16 먼저) → 엄격 판독 · 영수증 → 시드 판정 · 묶음
+[DRY-RUN] 사전 점검 (계산 0 · 팩 생성기만): python3 scripts/run_stepA2d_k02ul.py --check-only
+[DRY-RUN] 실행: python3 scripts/run_stepA2d_k02ul.py --out <작업 폴더> --workers 12

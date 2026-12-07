@@ -1,0 +1,830 @@
+8e76d323f25d57eaae1b7d797137e4a4679e0cc794fdbb26391a47e291cc371a  scripts/run_stepA2d_k02ul.py
+92dbc8fe69a814905c4e0a3c01920863ff7c33b44d74f42c6b90c706f4248dc3  scripts/test_stepA2d_k02ul.py
+[k02ul tests] impl=baseline_r1_check
+test_A1_driver_pinned_and_lines (__main__.A_Pins.test_A1_driver_pinned_and_lines) ... ok
+test_A2_check_script_pinned (__main__.A_Pins.test_A2_check_script_pinned) ... ok
+test_A3_synthetic_geometry (__main__.A_Pins.test_A3_synthetic_geometry) ... ok
+test_B1_separated (__main__.B_ArmStates.test_B1_separated) ... ok
+test_B2_censored_stroke (__main__.B_ArmStates.test_B2_censored_stroke) ... ok
+test_B3_separation_on_last_step_is_margin (__main__.B_ArmStates.test_B3_separation_on_last_step_is_margin) ... ok
+test_B4_margin_threshold_steps (__main__.B_ArmStates.test_B4_margin_threshold_steps) ... ok
+test_B5_margin_knife_edge (__main__.B_ArmStates.test_B5_margin_knife_edge) ... ok
+test_C01_T1_hit_cap_unload_still_ran (__main__.C_Tech.test_C01_T1_hit_cap_unload_still_ran) ... ok
+test_C02_T2_target_unreached (__main__.C_Tech.test_C02_T2_target_unreached) ... ok
+test_C03_T3_time_limit_during_unload (__main__.C_Tech.test_C03_T3_time_limit_during_unload) ... ok
+test_C04_T4_nan_ptop_end (__main__.C_Tech.test_C04_T4_nan_ptop_end) ... FAIL
+test_C05_T4_nan_ptop_mid (__main__.C_Tech.test_C05_T4_nan_ptop_mid) ... FAIL
+test_C06_T4_inf_ptop (__main__.C_Tech.test_C06_T4_inf_ptop) ... FAIL
+test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) ... 
+  test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='load_p_bot_nan') ... FAIL
+  test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='load_ke_inf') ... FAIL
+  test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='unload_phi_nan') ... FAIL
+  test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='unload_pen_ninf') ... FAIL
+test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) ... 
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='abc') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value=' 0.05') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0.05 ') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='+0.05') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1_0') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0x1p-3') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='nan') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='NaN') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='inf') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-inf') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='Infinity') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1e999') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-1e999') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1e') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='.') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0.05e') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='٣') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='０.05') ... FAIL
+  test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='"0.05"') ... FAIL
+test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) ... 
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='dup_col') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='drop_last_col') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='extra_col') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='ragged') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='short') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='step_gap') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='step_leading_zero') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='load_after_unload') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='second_initial') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='lf_only') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='no_final_newline') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='bom') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='empty') ... FAIL
+  test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='header_only') ... FAIL
+test_C10_hsep_bit_mismatch (__main__.C_Tech.test_C10_hsep_bit_mismatch) ... FAIL
+test_C10b_hu_bit_mismatch (__main__.C_Tech.test_C10b_hu_bit_mismatch) ... FAIL
+test_C11_e_bit_mismatch (__main__.C_Tech.test_C11_e_bit_mismatch) ... FAIL
+test_C12a_u4_result_disagrees_with_trace (__main__.C_Tech.test_C12a_u4_result_disagrees_with_trace) ... FAIL
+test_C12b_u4_fail_consistent (__main__.C_Tech.test_C12b_u4_fail_consistent) ... ok
+test_C13_unload_rows_short (__main__.C_Tech.test_C13_unload_rows_short) ... ok
+test_C14_initial_height_not_W (__main__.C_Tech.test_C14_initial_height_not_W) ... FAIL
+test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) ... 
+  test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='trace_edit_no_rebind') ... FAIL
+  test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_result_sha') ... FAIL
+  test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_rows') ... FAIL
+  test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_extra_key') ... FAIL
+  test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_missing') ... FAIL
+test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) ... 
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='dup_key') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='overflow_inf') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='physics_true') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='registration') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='seed') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='dt_ulp') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='hit_cap_int') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='steps_float') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='extra_key') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='do_unload_false') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='sources') ... FAIL
+  test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='non_ascii') ... FAIL
+test_C17_driver_exception_partial (__main__.C_Tech.test_C17_driver_exception_partial) ... ok
+test_C17b_nan_target_breaks_result_json (__main__.C_Tech.test_C17b_nan_target_breaks_result_json) ... ok
+test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) ... 
+  test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_target_shift') ... FAIL
+  test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_target_ulp') ... FAIL
+  test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_d_ulp') ... FAIL
+  test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='load_mean_below_target') ... FAIL
+  test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='trace_says_cap') ... FAIL
+test_D1_CE1a_CE1b_censored_g16 (__main__.D_Seed.test_D1_CE1a_CE1b_censored_g16) ... ok
+test_D2_CE4_last_step_margin (__main__.D_Seed.test_D2_CE4_last_step_margin) ... ok
+test_D3_CE2_band_cases (__main__.D_Seed.test_D3_CE2_band_cases) ... ok
+test_D4_band_and_verdict_knife_edges (__main__.D_Seed.test_D4_band_and_verdict_knife_edges) ... ok
+test_D5_81_states_no_leak (__main__.D_Seed.test_D5_81_states_no_leak) ... ok
+test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) ... 
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='A16 절단 · F16 경계') ... FAIL
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='A16 절단 · F16 분리') ... FAIL
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='F16 절단 · A16 경계') ... FAIL
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='F16 절단 · A16 분리') ... FAIL
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='g16 둘 다 절단') ... FAIL
+  test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='g12 만 절단') ... FAIL
+test_D7_tech_arm_blocks_seed (__main__.D_Seed.test_D7_tech_arm_blocks_seed) ... FAIL
+test_E1_bundle_forms (__main__.E_Bundle.test_E1_bundle_forms) ... ok
+test_E2_tech_seed_makes_bundle_tech (__main__.E_Bundle.test_E2_tech_seed_makes_bundle_tech) ... FAIL
+test_E3_predicted_form_and_undet_tail (__main__.E_Bundle.test_E3_predicted_form_and_undet_tail) ... ok
+test_F1_same_env_identical (__main__.F_LoadIdentity.test_F1_same_env_identical) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_F2_same_env_mismatch_is_tech (__main__.F_LoadIdentity.test_F2_same_env_mismatch_is_tech) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_F3_not_asserted_reports_only (__main__.F_LoadIdentity.test_F3_not_asserted_reports_only) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_F4_versions_differ_reports_only (__main__.F_LoadIdentity.test_F4_versions_differ_reports_only) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_F5_old_env_unknown_reports_only (__main__.F_LoadIdentity.test_F5_old_env_unknown_reports_only) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_F6_old_unload_record_full_trace (__main__.F_LoadIdentity.test_F6_old_unload_record_full_trace) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G01_arms_table (__main__.G_Runner.test_G01_arms_table) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G02_spec_binding (__main__.G_Runner.test_G02_spec_binding) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G03_driver_call_binds_real_signature (__main__.G_Runner.test_G03_driver_call_binds_real_signature) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G04_end_to_end_serial (__main__.G_Runner.test_G04_end_to_end_serial) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G05_resume_skips_verified (__main__.G_Runner.test_G05_resume_skips_verified) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G06_resume_refuses_tampered (__main__.G_Runner.test_G06_resume_refuses_tampered) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G07_stale_staging_preserved_and_rerun (__main__.G_Runner.test_G07_stale_staging_preserved_and_rerun) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G08_tech_arm_kept_not_rerun (__main__.G_Runner.test_G08_tech_arm_kept_not_rerun) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G09_crosscheck_failure_stops_before_arms (__main__.G_Runner.test_G09_crosscheck_failure_stops_before_arms) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G10_thread_vars_must_be_one (__main__.G_Runner.test_G10_thread_vars_must_be_one) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G11_pool_matches_serial (__main__.G_Runner.test_G11_pool_matches_serial) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G12_judge_only (__main__.G_Runner.test_G12_judge_only) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G13_dry_run_no_writes_no_packing (__main__.G_Runner.test_G13_dry_run_no_writes_no_packing) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G14_out_inside_repo_refused (__main__.G_Runner.test_G14_out_inside_repo_refused) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G15_old_record_pins (__main__.G_Runner.test_G15_old_record_pins) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G16_summary_predictions_and_flags (__main__.G_Runner.test_G16_summary_predictions_and_flags) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_G17_foreign_work_folder_refused (__main__.G_Runner.test_G17_foreign_work_folder_refused) ... skipped 'baseline 모드 — 러너 전용 시험'
+test_H1_real_specs_match_old_records (__main__.H_RealSpecs.test_H1_real_specs_match_old_records) ... skipped 'baseline 모드 — 러너 전용 시험'
+
+======================================================================
+FAIL: test_C04_T4_nan_ptop_end (__main__.C_Tech.test_C04_T4_nan_ptop_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 514, in test_C04_T4_nan_ptop_end
+    self._nan_case(tops=((SYN_N_UNLOAD, float("nan")),), sep_m=None)
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 509, in _nan_case
+    self.assertTrue(is_tech_with(core, "nonfinite", "p_top_over_E"),
+AssertionError: False is not true : UNLOAD p_top NaN 이 조용히 통과: state=NEAR_CAP_MARGINAL reasons=[]
+
+======================================================================
+FAIL: test_C05_T4_nan_ptop_mid (__main__.C_Tech.test_C05_T4_nan_ptop_mid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 518, in test_C05_T4_nan_ptop_mid
+    self._nan_case(tops=((21, float("nan")),), sep_m=22)
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 509, in _nan_case
+    self.assertTrue(is_tech_with(core, "nonfinite", "p_top_over_E"),
+AssertionError: False is not true : UNLOAD p_top NaN 이 조용히 통과: state=SEPARATED reasons=[]
+
+======================================================================
+FAIL: test_C06_T4_inf_ptop (__main__.C_Tech.test_C06_T4_inf_ptop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 523, in test_C06_T4_inf_ptop
+    self.assertTrue(is_tech_with(core, "nonfinite", "p_top_over_E"), core.get("tech_reasons"))
+AssertionError: False is not true : []
+
+======================================================================
+FAIL: test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='load_p_bot_nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 536, in test_C07_nonfinite_other_columns
+    self.assertTrue(is_tech_with(core, "nonfinite", col), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : load_p_bot_nan: SEPARATED []
+
+======================================================================
+FAIL: test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='load_ke_inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 536, in test_C07_nonfinite_other_columns
+    self.assertTrue(is_tech_with(core, "nonfinite", col), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : load_ke_inf: SEPARATED []
+
+======================================================================
+FAIL: test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='unload_phi_nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 536, in test_C07_nonfinite_other_columns
+    self.assertTrue(is_tech_with(core, "nonfinite", col), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : unload_phi_nan: SEPARATED []
+
+======================================================================
+FAIL: test_C07_nonfinite_other_columns (__main__.C_Tech.test_C07_nonfinite_other_columns) (tag='unload_pen_ninf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 536, in test_C07_nonfinite_other_columns
+    self.assertTrue(is_tech_with(core, "nonfinite", col), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : unload_pen_ninf: SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='abc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : 'abc': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value=' 0.05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : ' 0.05': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0.05 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '0.05 ': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='+0.05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '+0.05': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1_0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '1_0': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0x1p-3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '0x1p-3': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : 'nan': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='NaN')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : 'NaN': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : 'inf': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '-inf': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='Infinity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : 'Infinity': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1e999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '1e999': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-1e999')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '-1e999': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='1e')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '1e': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '.': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='-')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '-': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='0.05e')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '0.05e': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='٣')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '٣': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='０.05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '０.05': SEPARATED []
+
+======================================================================
+FAIL: test_C08_non_numeric_or_noncanonical_cells (__main__.C_Tech.test_C08_non_numeric_or_noncanonical_cells) (value='"0.05"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 546, in test_C08_non_numeric_or_noncanonical_cells
+    self.assertTrue(is_tech_with(core, "trace:"), f"{val!r}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : '"0.05"': SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='dup_col')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : dup_col: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='drop_last_col')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : drop_last_col: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='extra_col')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : extra_col: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='ragged')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : ragged: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='short')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : short: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='step_gap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : step_gap: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='step_leading_zero')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : step_leading_zero: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='load_after_unload')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : load_after_unload: TECH ['unload_rows=40!=n_unload=41']
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='second_initial')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : second_initial: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='lf_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : lf_only: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='no_final_newline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : no_final_newline: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='bom')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : bom: SEPARATED []
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : empty: TECH ['unload_rows=0!=n_unload=41']
+
+======================================================================
+FAIL: test_C09_trace_structure_defects (__main__.C_Tech.test_C09_trace_structure_defects) (tag='header_only')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 613, in test_C09_trace_structure_defects
+    self.assertTrue(is_tech_with(core, "trace:"), f"{tag}: {core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : header_only: TECH ['unload_rows=0!=n_unload=41']
+
+======================================================================
+FAIL: test_C10_hsep_bit_mismatch (__main__.C_Tech.test_C10_hsep_bit_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 619, in test_C10_hsep_bit_mismatch
+    self.assertTrue(is_tech_with(core, "h_sep"), f"{core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : SEPARATED []
+
+======================================================================
+FAIL: test_C10b_hu_bit_mismatch (__main__.C_Tech.test_C10b_hu_bit_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 625, in test_C10b_hu_bit_mismatch
+    self.assertTrue(is_tech_with(core, "h_u"), f"{core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : SEPARATED []
+
+======================================================================
+FAIL: test_C11_e_bit_mismatch (__main__.C_Tech.test_C11_e_bit_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 631, in test_C11_e_bit_mismatch
+    self.assertTrue(is_tech_with(core, "e_"), f"{core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : SEPARATED []
+
+======================================================================
+FAIL: test_C12a_u4_result_disagrees_with_trace (__main__.C_Tech.test_C12a_u4_result_disagrees_with_trace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 643, in test_C12a_u4_result_disagrees_with_trace
+    self.assertTrue(is_tech_with(core, "u4"), f"{core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : SEPARATED []
+
+======================================================================
+FAIL: test_C14_initial_height_not_W (__main__.C_Tech.test_C14_initial_height_not_W)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 674, in test_C14_initial_height_not_W
+    self.assertTrue(is_tech_with(core, "W"), f"{core.get('state')} {core.get('tech_reasons')}")
+AssertionError: False is not true : SEPARATED []
+
+======================================================================
+FAIL: test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='trace_edit_no_rebind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 701, in test_C15_hash_and_receipt_binding
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : trace_edit_no_rebind: []
+
+======================================================================
+FAIL: test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_result_sha')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 701, in test_C15_hash_and_receipt_binding
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : receipt_result_sha: []
+
+======================================================================
+FAIL: test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 701, in test_C15_hash_and_receipt_binding
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : receipt_rows: []
+
+======================================================================
+FAIL: test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_extra_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 701, in test_C15_hash_and_receipt_binding
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : receipt_extra_key: []
+
+======================================================================
+FAIL: test_C15_hash_and_receipt_binding (__main__.C_Tech.test_C15_hash_and_receipt_binding) (tag='receipt_missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 701, in test_C15_hash_and_receipt_binding
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : receipt_missing: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='dup_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : dup_key: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='overflow_inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : overflow_inf: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='physics_true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : physics_true: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='registration')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : registration: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='seed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : seed: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='dt_ulp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : dt_ulp: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='hit_cap_int')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : hit_cap_int: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='steps_float')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : steps_float: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='extra_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : extra_key: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='do_unload_false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : do_unload_false: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='sources')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : sources: []
+
+======================================================================
+FAIL: test_C16_result_json_strict (__main__.C_Tech.test_C16_result_json_strict) (tag='non_ascii')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 728, in test_C16_result_json_strict
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : non_ascii: []
+
+======================================================================
+FAIL: test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_target_shift')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 762, in test_C18_stop_replay_mismatch
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : phi_target_shift: []
+
+======================================================================
+FAIL: test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_target_ulp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 762, in test_C18_stop_replay_mismatch
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : phi_target_ulp: []
+
+======================================================================
+FAIL: test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='phi_d_ulp')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 762, in test_C18_stop_replay_mismatch
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : phi_d_ulp: []
+
+======================================================================
+FAIL: test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='load_mean_below_target')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 762, in test_C18_stop_replay_mismatch
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : load_mean_below_target: []
+
+======================================================================
+FAIL: test_C18_stop_replay_mismatch (__main__.C_Tech.test_C18_stop_replay_mismatch) (tag='trace_says_cap')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 762, in test_C18_stop_replay_mismatch
+    self.assertEqual(core["state"], "TECH", f"{tag}: {core.get('tech_reasons')}")
+AssertionError: 'SEPARATED' != 'TECH'
+- SEPARATED
++ TECH
+ : trace_says_cap: []
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='A16 절단 · F16 경계')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'OBSERVED_0P15W_BASIS' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['CENSORED_STROKE(A16)', 'NEAR_CAP_MARGINAL(F16)'], 'one_sided': 'L_s >= 0.018452'}
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='A16 절단 · F16 분리')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'STRICT_ONE_SIDED' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['CENSORED_STROKE(A16)'], 'one_sided': 'L_s >= 0.241595'}
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='F16 절단 · A16 경계')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'OBSERVED_0P15W_BASIS' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['NEAR_CAP_MARGINAL(A16)', 'CENSORED_STROKE(F16)'], 'one_sided': 'L_s <= -0.018452'}
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='F16 절단 · A16 분리')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'STRICT_ONE_SIDED' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['CENSORED_STROKE(F16)'], 'one_sided': 'L_s <= -0.241595'}
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='g16 둘 다 절단')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'NONE_BOTH_G16_CENSORED' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['CENSORED_STROKE(A16)', 'CENSORED_STROKE(F16)'], 'one_sided': None}
+
+======================================================================
+FAIL: test_D6_P301_one_sided_qualifier (__main__.D_Seed.test_D6_P301_one_sided_qualifier) (tag='g12 만 절단')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 888, in test_D6_P301_one_sided_qualifier
+    self.assertEqual(j.get("one_sided_kind"), kind, j)
+AssertionError: None != 'NONE_NO_G16_CENSORED' : {'seed': 101, 'status': 'JUDGED', 'verdict': '미정', 'reasons': ['CENSORED_STROKE(A12)'], 'one_sided': None}
+
+======================================================================
+FAIL: test_D7_tech_arm_blocks_seed (__main__.D_Seed.test_D7_tech_arm_blocks_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 904, in test_D7_tech_arm_blocks_seed
+    self.assertEqual(j.get("status"), "TECH", j)
+AssertionError: 'JUDGED' != 'TECH'
+- JUDGED
++ TECH
+ : {'seed': 101, 'status': 'JUDGED', 'verdict': '밴드 안', 'd_a': 0.06899287148695142, 'd_f': 0.3364722366212129, 'band': 1.554125064795458, 'l_val': 0.4054651081081642}
+
+======================================================================
+FAIL: test_E2_tech_seed_makes_bundle_tech (__main__.E_Bundle.test_E2_tech_seed_makes_bundle_tech)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_stepA2d_k02ul.py", line 943, in test_E2_tech_seed_makes_bundle_tech
+    self.assertEqual(b["form"], "K02UL_TECH", b)
+AssertionError: 'K02UL_A_GT_F_PARTIAL' != 'K02UL_TECH'
+- K02UL_A_GT_F_PARTIAL
++ K02UL_TECH
+ : {'form': 'K02UL_A_GT_F_PARTIAL', 'text': 'K02UL_A_GT_F_PARTIAL (A>F 1 · F>A 0 · 밴드 안 1 · 미정 0)'}
+
+----------------------------------------------------------------------
+Ran 63 tests in 0.439s
+
+FAILED (failures=77, skipped=24)

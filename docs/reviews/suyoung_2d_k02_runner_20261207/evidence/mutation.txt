@@ -1,0 +1,21 @@
+before: 8e76d323f25d57eaae1b7d797137e4a4679e0cc794fdbb26391a47e291cc371a  scripts/run_stepA2d_k02ul.py
+M1 trace 수치 칸 느슨하게 (NaN · inf · 공백 · 밑줄 통과): 잡음 rc=1 · FAILED (failures=18)
+M2 시드 TECH 우선 없앰: 잡음 rc=1 · FAILED (failures=1)
+M3 P301 표지 = 늘 엄밀: 잡음 rc=1 · FAILED (failures=2)
+M4 h_sep 비트 대조 없앰: 잡음 rc=1 · FAILED (failures=1)
+M5 같은 환경 가압 신원 TECH 없앰: 잡음 rc=1 · FAILED (failures=1)
+M6 재개 검증 없앰 (영수증만 읽음): 잡음 rc=1 · FAILED (failures=1)
+M7 U4 결과 ↔ trace 대조 없앰: 잡음 rc=1 · FAILED (failures=1)
+M8 묶음 TECH 우선 없앰: 잡음 rc=1 · FAILED (errors=2)
+M9 경계 문턱 > → >=: 잡음 rc=1 · FAILED (failures=1)
+M10 W 대조 없앰: 잡음 rc=1 · FAILED (failures=1)
+M11 목표점 Φ_m 비트 대조 없앰: 잡음 rc=1 · FAILED (failures=1)
+M12 JSON 중복 키 허용: 잡음 rc=1 · FAILED (failures=1)
+M13 재개 core 대조 없앰: 잡음 rc=1 · FAILED (failures=1)
+M14 교차 대조 결과 꼴 무시: 잡음 rc=1 · FAILED (failures=1)
+M15 스레드 변수 검사 없앰: 잡음 rc=1 · FAILED (failures=1)
+M16 리포 안 작업 폴더 허용: 잡음 rc=1 · FAILED (failures=2)
+M17 --dry-run 이 실제 실행으로 빠짐: 잡음 rc=1 · FAILED (failures=1)
+원본 되돌림 확인
+mutate_rc=0
+after: 8e76d323f25d57eaae1b7d797137e4a4679e0cc794fdbb26391a47e291cc371a  scripts/run_stepA2d_k02ul.py
