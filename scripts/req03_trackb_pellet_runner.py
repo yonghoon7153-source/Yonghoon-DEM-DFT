@@ -401,7 +401,7 @@ def _write_pellet_data_and_coeffs(
             )
         bt = type_map[key]
         bp = type_params[bt]
-        bond_records.append((i1, j1, bt, r0, bp.u_c_um, bp.f_rc_micro, fids[idx], w_val))
+        bond_records.append((i1, j1, bt, r0, bp.u_c_um, bp.f_rc_micro, fids[idx], w_val, bp.k_r_micro, bp.A_b_um2))
 
     n_btypes = len(type_map)
     data_path = td / "pellet.data"
@@ -581,13 +581,13 @@ def run_single_pellet_arm(
     top_ids = {i + 1 for i, p in enumerate(pos) if p[2] >= z_top_cut}
 
     # Quasi-static strain rate: eps_dot * H_eff = vz.
-    # For brittle peak eps ~ 0.005..0.025 (50..250 nm across 10 um), target eps_max = 0.06 over ~120,000 steps (or 240,000 at rate_half)
-    eps_max = 0.06 if unload_eps is None else float(unload_eps)
-    n_steps = int(round((120000 if unload_eps is None else 60000) / rate_scale))
-    vz = (eps_max * H_eff) / (n_steps * dt_run)  # um/us (m/s); ~0.5 um / (1.8 us) ~ 0.28 m/s << c_s ~ 3700 m/s (Mach < 1e-4!)
-    ctrl_every = 50
+    # Target eps_max = 0.10 over 75,000 steps (~1.6 m/s << c_s ~ 3700 m/s, Mach ~ 4.3e-4) for clean complete separation
+    eps_max = 0.10 if unload_eps is None else float(unload_eps)
+    n_steps = int(round((75000 if unload_eps is None else 35000) / rate_scale))
+    vz = (eps_max * H_eff) / (n_steps * dt_run)
+    ctrl_every = 20
     dump_every = 2000
-    bl_every = 100  # §3-4 RQ3BR-P201: record bond lengths every 100 steps for compression-break & G_GB!
+    bl_every = 400  # record bond distances every 400 steps for compression-break & exact GB energy accounting
 
     with tempfile.TemporaryDirectory(prefix=f"req03_{run_id}_") as td_s:
         td = Path(td_s)
@@ -598,6 +598,7 @@ def run_single_pellet_arm(
         bond_records = meta["bond_records"]
         n_bonds_0 = len(bond_records)
         init_bonds_map = {(min(r[0], r[1]), max(r[0], r[1])): (r[3], r[4]) for r in bond_records}
+        bond_energy_map = {(min(r[0], r[1]), max(r[0], r[1])): (r[7], r[8], r[9]) for r in bond_records}
         bond_fmt_map = {(min(r[0], r[1]), max(r[0], r[1])): r[6] for r in bond_records}
 
         # P2-01 sign-corrected lateral zero-stress control: c_pvir[1],[2] = +sigma_xx,+sigma_yy (tension > 0)
@@ -639,15 +640,16 @@ compute tb all reduce sum c_nb
 compute ke all ke
 compute er all erotate/sphere
 compute pe all pe
-compute bl all bond/local dist engpot
+compute bl all bond/local dist
 compute bprop all property/local batom1 batom2
 
 fix integ all nve/bpm/sphere
 timestep {dt_run:.15e}
 run 0
 
-# P2-02: free lateral x/y + free rotation; constant z velocity on top/bottom grips
-velocity all set 0.0 0.0 0.0
+# P2-02: affine initial z-velocity removes step-function startup elastic shock; free x/y & rotation
+variable vz_lin atom {vz:.15e}*(z-{z_bot_cut:.8f})/{H_eff:.8f}
+velocity all set 0.0 0.0 v_vz_lin
 velocity gbot set NULL NULL 0.0
 velocity gtop set NULL NULL {vz:.15e}
 fix fbot gbot setforce NULL NULL 0.0
@@ -657,8 +659,8 @@ fix ftop gtop setforce NULL NULL 0.0
 variable sxx equal c_pvir[1]
 variable syy equal c_pvir[2]
 variable szz_v equal c_pvir[3]
-variable sx_raw equal 1.0-0.25*v_sxx/{K_lat_est:.6e}
-variable sy_raw equal 1.0-0.25*v_syy/{K_lat_est:.6e}
+variable sx_raw equal 1.0-0.55*v_sxx/{K_lat_est:.6e}
+variable sy_raw equal 1.0-0.55*v_syy/{K_lat_est:.6e}
 variable sx equal (v_sx_raw<0.999)*0.999+(v_sx_raw>1.001)*1.001+(v_sx_raw>=0.999)*(v_sx_raw<=1.001)*v_sx_raw
 variable sy equal (v_sy_raw<0.999)*0.999+(v_sy_raw>1.001)*1.001+(v_sy_raw>=0.999)*(v_sy_raw<=1.001)*v_sy_raw
 
@@ -674,7 +676,7 @@ variable v_pe equal c_pe
 fix out all print {ctrl_every} "${{st}} ${{clx}} ${{cly}} ${{fz_top}} ${{fz_bot}} ${{sxx}} ${{syy}} ${{szz_v}} ${{nb_cur}} ${{v_ke}} ${{v_pe}}" file trace.txt screen no title "step lx ly fz_top fz_bot sxx syy szz_v nb ke pe"
 dump dpos all custom {dump_every} pos.dump id x y z
 dump_modify dpos sort id
-dump dbon all local {bl_every} bond.dump c_bprop[1] c_bprop[2] c_bl[1] c_bl[2]
+dump dbon all local {bl_every} bond.dump c_bprop[1] c_bprop[2] c_bl
 thermo 0
 
 run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale ${{sy}} remap"
@@ -686,16 +688,10 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
         if proc.returncode != 0:
             raise RuntimeError(f"Pellet run {run_id} failed (rc={proc.returncode}):\n{proc.stdout[-800:]}\n{proc.stderr[-800:]}")
 
-        # Parse trace.txt (deduplicate boundary steps from `every`)
+        # Parse trace.txt (keep LAST row per step = post-change_box stress state!)
         raw_rows = [list(map(float, l.split())) for l in (td / "trace.txt").read_text().splitlines()[1:] if l.strip()]
-        seen_st = set()
-        tr = []
-        for r in raw_rows:
-            st = int(round(r[0]))
-            if st not in seen_st:
-                seen_st.add(st)
-                tr.append(r)
-        tr.sort(key=lambda r: r[0])
+        tr_by_st = {int(round(r[0])): r for r in raw_rows}
+        tr = [tr_by_st[k] for k in sorted(tr_by_st)]
 
         # Compute stress, strain, external work (W_z + W_lat)
         # Note: fz_top in nN, A_proj in um^2 -> fz_top / A_proj in kPa -> *1e-3 = MPa
@@ -740,20 +736,25 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
         st_l = steps[m_load]; eps_l = eps_zz[m_load]; sig_l = sig_zz_mpa[m_load]; nbk_l = nb_broken[m_load]
         sxx_l = sxx_mpa[m_load]; syy_l = syy_mpa[m_load]; lx_l = lxs[m_load]; ly_l = lys[m_load]
 
-        # First break & E_eff window (0 -> before first break)
+        # First break & strictly pre-damage E_eff window (cap at eps <= 0.00030 so all arms share identical linear window)
         idx_first = int(np.argmax(nbk_l >= 1)) if np.any(nbk_l >= 1) else len(st_l) - 1
         sig_first = float(sig_l[idx_first])
-        i_e_end = max(3, idx_first - 1)
+        idx_cap = int(np.searchsorted(eps_l, 0.00030, side="right")) - 1
+        i_e_end = max(3, min(idx_first - 1, max(3, idx_cap)))
         # Linear fit for E_eff (GPa) = d(sig_MPa)/d(eps) * 1e-3
         if i_e_end >= 2 and eps_l[i_e_end] > 1e-8:
             e_sl = float(np.polyfit(eps_l[: i_e_end + 1], sig_l[: i_e_end + 1], 1)[0]) * 1e-3
             exx_w = (lx_l[: i_e_end + 1] - L0_xy) / L0_xy
             eyy_w = (ly_l[: i_e_end + 1] - L0_xy) / L0_xy
             nu_eff = float(-0.5 * (np.polyfit(eps_l[: i_e_end + 1], exx_w, 1)[0] + np.polyfit(eps_l[: i_e_end + 1], eyy_w, 1)[0]))
-            # Lateral stress ratio in top half of E_eff window (where sig_zz is well above 0)
-            i_lat0 = max(1, i_e_end // 3)
-            sig_ref = np.maximum(np.abs(sig_l[i_lat0 : i_e_end + 1]), 1e-6)
-            lat_frac = float(np.max(np.maximum(np.abs(sxx_l[i_lat0 : i_e_end + 1]), np.abs(syy_l[i_lat0 : i_e_end + 1])) / sig_ref))
+            i_lat_end = max(i_e_end, idx_first - 1)
+            sig_cut = max(2.0, 0.30 * float(sig_l[i_lat_end]))
+            m_lat = np.arange(len(sig_l)) <= i_lat_end
+            m_lat &= (sig_l >= sig_cut)
+            if not np.any(m_lat):
+                m_lat = np.arange(len(sig_l)) == i_lat_end
+            sig_ref = np.maximum(np.abs(sig_l[m_lat]), 1e-6)
+            lat_frac = float(np.max(np.maximum(np.abs(sxx_l[m_lat]), np.abs(syy_l[m_lat])) / sig_ref))
         else:
             e_sl, nu_eff, lat_frac = float("nan"), float("nan"), float("nan")
 
@@ -778,8 +779,8 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
         eps_pk = float(eps_l[idx_pk])
         st_pk = int(st_l[idx_pk])
 
-        # Parse bond.dump to track exact broken bonds, G_GB (engpot right before breaking), compression breaks, & selectivity
-        prev_bonds: dict[tuple[int, int], tuple[float, float]] = {}
+        # Parse bond.dump to track exact broken bonds, exact thermodynamic G_GB = sum(W_sep * A_b), compression breaks, & selectivity
+        prev_bonds: dict[tuple[int, int], float] = {}
         broken_events: dict[tuple[int, int], dict] = {}
         first_break_comp = None
         with (td / "bond.dump").open("r", encoding="utf-8") as bf:
@@ -792,20 +793,23 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
                     bf.readline()
                     nent = int(bf.readline().strip())
                     bf.readline(); bf.readline(); bf.readline(); bf.readline(); bf.readline()
-                    cur: dict[tuple[int, int], tuple[float, float]] = {}
+                    cur: dict[tuple[int, int], float] = {}
                     for _ in range(nent):
                         sp = bf.readline().split()
                         a1, a2 = int(sp[0]), int(sp[1])
                         pr = (a1, a2) if a1 < a2 else (a2, a1)
-                        cur[pr] = (float(sp[2]), float(sp[3]))
+                        cur[pr] = float(sp[2])
                     if prev_bonds:
-                        for pr, (dist_prev, epot_prev) in prev_bonds.items():
+                        for pr, dist_prev in prev_bonds.items():
                             if pr not in cur and pr not in broken_events:
-                                r0_p = init_bonds_map[pr][0]
+                                r0_p, _uc_p = init_bonds_map[pr]
+                                w_p, _kr_p, ab_p = bond_energy_map[pr]
                                 is_comp = dist_prev < r0_p
                                 if first_break_comp is None:
                                     first_break_comp = is_comp
-                                broken_events[pr] = {"step": bts, "dist_prev": dist_prev, "engpot_prev_fJ": epot_prev, "is_compression": is_comp, "fmt": bond_fmt_map[pr]}
+                                # Exact GB fracture energy per broken bond in fJ: W_sep (J/m2) * A_b (um2) * 1e3 = fJ
+                                e_gb_fJ = w_p * ab_p * 1e3
+                                broken_events[pr] = {"step": bts, "dist_prev": dist_prev, "engpot_prev_fJ": e_gb_fJ, "is_compression": is_comp, "fmt": bond_fmt_map[pr]}
                     prev_bonds = cur
         final_active_bonds = set(prev_bonds.keys())
 
@@ -1053,10 +1057,11 @@ def main() -> None:
         encoding="utf-8", newline="\n",
     )
 
-    # 3. Execute arms (run S101_Cmean_A1 first if SENS_unload_Cmean needs AUTO eps_u)
+    # 3. Execute arms (run S101_Cmean_A1 first ONLY if SENS_unload_Cmean needs AUTO eps_u)
     results = {}
-    first_specs = [s for s in specs if s["run_id"] == "S101_Cmean_A1"]
-    rest_specs = [s for s in specs if s["run_id"] != "S101_Cmean_A1"]
+    need_first = any(s.get("unload_eps") == "AUTO" for s in specs)
+    first_specs = [s for s in specs if need_first and s["run_id"] == "S101_Cmean_A1"]
+    rest_specs = [s for s in specs if not (need_first and s["run_id"] == "S101_Cmean_A1")]
 
     def _run_one(s: dict) -> dict:
         rec_p = out_dir / f"{s['run_id']}.json"
@@ -1077,6 +1082,8 @@ def main() -> None:
             eps_init_est = (base_r["sigma_init_MPa"] / (base_r["E_eff_GPa"] * 1000.0)) if base_r["E_eff_GPa"] > 0 else 0.5 * base_r["eps_peak"]
             s["unload_eps"] = round(0.5 * (eps_init_est + base_r["eps_peak"]), 6)
 
+    # LPT order: launch largest (L0=24) & slowest (rate_scale=0.5) runs first to eliminate tail stragglers
+    rest_specs.sort(key=lambda s: (float(s.get("L0_um", 12.0)) ** 3) / float(s.get("rate_scale", 1.0)), reverse=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(_run_one, s): s["run_id"] for s in rest_specs}
         for fut in concurrent.futures.as_completed(futs):
