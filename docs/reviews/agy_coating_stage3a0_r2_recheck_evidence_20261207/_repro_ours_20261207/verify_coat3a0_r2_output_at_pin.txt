@@ -1,0 +1,82 @@
+=== [AGY COAT3A0-R2-1207] Independent Adversarial Verification (0 MPM steps) ===
+draft sha256 = 35b0ef5e80120fcdc765eba8a77ffa8018a938bcaa5a2dfcf308ecc22c09e715  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+
+[1] findings.json status audit, G-E0 window bounds, and r3 S3 step/window arithmetic
+  findings.json match: open_12=True | claimed_fixed_11=True | SELF-220/221_P2=True
+  G-E0 E0 dt36   : n_steps=22402 n_w=1390 16*n_w=22240 <= n_steps: True
+  G-E0 E0t dt24  : n_steps=14935 n_w= 926 16*n_w=14816 <= n_steps: True
+  G-E0 E0t dt24/2: n_steps=29869 n_w=1853 16*n_w=29648 <= n_steps: True
+  G-E0 E0t dt24/4: n_steps=59738 n_w=3706 16*n_w=59296 <= n_steps: True
+  r3 candidate geometries (18/24/36c common nodes = 1/100 multiples):
+    r2 current (39.50%, y_b=0.4363) : u_pinch=0.02920 T=6.70957 n_A=22404 n_E0=22402 win=16+1 phis=[0.26, 0.89, 0.52, 0.78, 0.04]
+    r3 opt-A1  (33.33%, y_b=0.4400) : u_pinch=0.02550 T=6.28951 n_A=21000 n_E0=20999 win=15+1 phis=[0.0, 0.0, 0.0, 0.0, 0.0]
+    r3 opt-A2  (50.00%, y_b=0.4300) : u_pinch=0.03550 T=7.42480 n_A=24792 n_E0=24790 win=17+1 phis=[0.0, 0.0, 0.0, 0.0, 0.0]
+    r2 A25     (23.75%, y_b=0.44575): u_pinch=0.01975 T=5.63672 n_A=18822 n_E0=18820 win=13+1 phis=[0.15, 0.725, 0.3, 0.45, 0.6]
+    r3 A25-opt (16.67%, y_b=0.4500) : u_pinch=0.01550 T=5.15422 n_A=17210 n_E0=17209 win=12+1 phis=[0.0, 0.0, 0.0, 0.0, 0.0]
+
+[2] Self-found S3 (COAT3A0-R2-P1-01): real-operator 1D blade eq & G-C breakdown
+  real-op 1D eq delta_top/h (r2  y_b=0.43630): 18c=-0.8599h 24c=-1.2299h 36c=-0.9699h
+  real-op 1D eq delta_top/h (A1  y_b=0.44000): 18c=-0.7499h 24c=-0.7499h 36c=-0.7499h
+  real-op 1D eq delta_top/h (A2  y_b=0.43000): 18c=-0.7499h 24c=-0.7499h 36c=-0.7499h
+  real-op 1D eq delta_top/h (A25 y_b=0.44575): 18c=-1.0249h 24c=-1.4499h 36c=-1.2999h
+  P_dwell G-C sweep over P ~ u_eff^alpha (alpha in {0.50, 0.75, 1.00, 1.50} x c_AM in {0, 0.75, 2D}):
+  r2  39.50% (0.4363): R_in_gate= 0/12 GC_pass= 0/12 sign_flips=4 R_range=[0.141, 0.458]
+    blade_only a=0.50: d1= -0.49% d2= +3.36% R=0.145 same=False GC=False
+    1D_AM      a=0.50: d1= +1.06% d2= +5.13% R=0.207 same=True  GC=False
+    2D_AM      a=0.50: d1= +3.57% d2= +7.80% R=0.458 same=True  GC=False
+  A1  33.33% (0.4400): R_in_gate=12/12 GC_pass= 5/12 sign_flips=0 R_range=[0.936, 1.086]
+    blade_only a=0.50: d1= +1.71% d2= +1.68% R=1.017 same=True  GC=True
+    1D_AM      a=0.50: d1= +3.78% d2= +3.64% R=1.039 same=True  GC=True
+    2D_AM      a=0.50: d1= +7.25% d2= +6.67% R=1.086 same=True  GC=False
+  A2  50.00% (0.4300): R_in_gate=12/12 GC_pass= 8/12 sign_flips=0 R_range=[0.965, 1.053]
+    blade_only a=0.50: d1= +1.11% d2= +1.09% R=1.011 same=True  GC=True
+    1D_AM      a=0.50: d1= +2.35% d2= +2.30% R=1.024 same=True  GC=True
+    2D_AM      a=0.50: d1= +4.27% d2= +4.05% R=1.053 same=True  GC=True
+  Hlf 41.67% (0.4350): R_in_gate= 3/12 GC_pass= 0/12 sign_flips=0 R_range=[1.677, 3.788]
+    blade_only a=0.50: d1= +5.02% d2= +1.32% R=3.788 same=True  GC=False
+    1D_AM      a=0.50: d1= +6.92% d2= +2.82% R=2.454 same=True  GC=False
+    2D_AM      a=0.50: d1= +9.91% d2= +5.04% R=1.965 same=True  GC=False
+  Staircase stroke (I_pinch, Pbar_W, P_dwell) at alpha=0.50, 1D_AM(0.75) vs blade_only(0):
+    r2  39.50% 1D_AM     : I_pinch(d1=+11.34%,d2=+11.73%,R=0.966,FAIL) | Pbar_W(d1=+6.80%,d2=+3.34%,R=2.036,FAIL) | P_dwell(d1=+1.06%,d2=+5.13%,R=0.207,FAIL)
+    r2  39.50% blade_only: I_pinch(d1=+6.73%,d2=+6.81%,R=0.988,FAIL) | Pbar_W(d1=+4.64%,d2=+1.60%,R=2.901,FAIL) | P_dwell(d1=-0.49%,d2=+3.36%,R=0.145,FAIL)
+    A1  33.33% 1D_AM     : I_pinch(d1=+13.56%,d2=+14.38%,R=0.943,FAIL) | Pbar_W(d1=+7.33%,d2=+6.80%,R=1.079,FAIL) | P_dwell(d1=+3.78%,d2=+3.64%,R=1.039,PASS)
+    A1  33.33% blade_only: I_pinch(d1=+7.97%,d2=+8.28%,R=0.963,FAIL) | Pbar_W(d1=+4.56%,d2=+4.35%,R=1.048,PASS) | P_dwell(d1=+1.71%,d2=+1.68%,R=1.017,PASS)
+    A2  50.00% 1D_AM     : I_pinch(d1=+8.79%,d2=+9.11%,R=0.965,FAIL) | Pbar_W(d1=+4.30%,d2=+3.92%,R=1.097,PASS) | P_dwell(d1=+2.35%,d2=+2.30%,R=1.024,PASS)
+    A2  50.00% blade_only: I_pinch(d1=+5.25%,d2=+5.38%,R=0.976,FAIL) | Pbar_W(d1=+2.81%,d2=+2.54%,R=1.104,PASS) | P_dwell(d1=+1.11%,d2=+1.09%,R=1.011,PASS)
+  Per-grid snap counterexample (y_snap=[0.43667, 0.4375, 0.43667], a=0.50): d1=+1.06% d2=+5.13% R=0.207 FAIL
+
+[3] Q2 (C3R1-P102 & COAT3A0-R2-P2-01): stress-driven curved patch & At dt-ladder
+  Flat -1.50h (gcr2 [b4] baseline)      : false FAIL r1(0.5%)= 0/50 -> r2(2.0%)= 0/50 | max|d|= 0.94% max|d2|= 0.71%
+  Flat -1.50h + outer stress-free disc  : false FAIL r1(0.5%)= 5/50 -> r2(2.0%)= 0/50 | max|d|= 1.02% max|d2|= 0.73%
+  Flat -1.00h + outer stress-free disc  : false FAIL r1(0.5%)=16/50 -> r2(2.0%)= 0/50 | max|d|= 0.91% max|d2|= 0.67%
+  Tapered -1.50h -> -0.50h (loaded)     : false FAIL r1(0.5%)=26/50 -> r2(2.0%)= 2/50 | max|d|= 2.13% max|d2|= 1.94%
+  Tapered -1.50h ->  0.00h (loaded)     : false FAIL r1(0.5%)=46/50 -> r2(2.0%)=18/50 | max|d|= 4.92% max|d2|= 4.92%
+  Tapered -1.00h ->  0.00h (loaded)     : false FAIL r1(0.5%)=45/50 -> r2(2.0%)=40/50 | max|d|= 4.81% max|d2|= 4.81%
+  At C3-13 s202                         : sat 0.5%=False | sat 2.0%=False
+  At C3-13 s101                         : sat 0.5%=False | sat 2.0%=False
+  At true 6% drift                      : sat 0.5%=False | sat 2.0%=False
+  At wiggle +-1.9% (1.000,1.019,1.000)  : sat 0.5%=False | sat 2.0%=True
+  At wiggle +-3.0% (1.000,1.030,1.000)  : sat 0.5%=False | sat 2.0%=False
+
+[4] Q4 (2) (C3R1-P202): 11,000-trial subprojection energy non-increase stress test
+  Fixed AM random (4000, mu in {0,0.5}, sweeps in {1,6,8}) : max dK/K0 = -2.462e-03 (<= 0)
+  Blade random (4000, PINCH/DWELL/RELEASE/SHEAR)          : max W/sc  = +0.000e+00 (<= 0)
+  Fixed AM near-threshold allow>0 (2000, sweeps=8, mu=0.5): max dK/K0 = -1.337e-10 (<= 0)
+  Cancellation 1000 passive + tiny active (500+500 trials): AM=-7.000e-13 | Blade=-1.126e-13 (<= 0)
+
+[5] Q5 (C3R1-P203) FFT unbanded vs [0.5, 2] f_1 & Q3 (C3R1-P201) short pulse dilution
+  FFT exp-drift c0=0.40 (tau_b=0.8): unbanded k=161 err=    +0.13% | band[0.5,2] k=161 err= +0.13%
+  FFT exp-drift c0=0.50 (tau_b=0.8): unbanded k=  1 err=+16021.41% | band[0.5,2] k=161 err= +0.13%
+  FFT COM-drift vcm/vb=0.20        : unbanded k=161 err=    +0.13% | band[0.5,2] k=161 err= +0.13%
+  FFT COM-drift vcm/vb=0.25        : unbanded k=  1 err=+16021.41% | band[0.5,2] k=161 err= +0.13%
+  FFT 2nd-mode a2=0.15 (f2=2.335f1): unbanded k=161 err=    +0.13% | band[0.5,2] k=161 err= +0.13%
+  FFT 2nd-mode a2=0.20 (f2=2.335f1): unbanded k=376 err=   -57.12% | band[0.5,2] k=161 err= +0.13%
+  Q3 +5% spike for  50/1390 steps (<=1 T1): window mean=0.180% -> PASS (diluted)
+  Q3 +5% spike for 138/1390 steps (<=1 T1): window mean=0.496% -> PASS (diluted)
+  Q3 +5% spike for 140/1390 steps (<=1 T1): window mean=0.504% -> FAIL
+
+[6] Q7 (C3R1-P301 & COAT3A0-R2-P3-01): unbounded end-bin trim & whole-disc overhang
+  Buggy 40-bin halo over 2-bin particles -> bins_r2: {'n': 40, 'empty': 38, 'trimmed': 38, 'kept': 2, 'kept_empty': 0, 'defined': True}
+  Whole-disc overhang (n_core= 6 + 2 halo bins at +0.5h): median -1.500 -> -1.420 (+5.3%)
+  Whole-disc overhang (n_core=10 + 2 halo bins at +0.5h): median -1.500 -> -1.456 (+3.0%)
+  Whole-disc overhang (n_core=20 + 2 halo bins at +0.5h): median -1.500 -> -1.479 (+1.4%)

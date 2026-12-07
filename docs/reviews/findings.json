@@ -19244,7 +19244,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P1-02",
    "title": "초안 §4-1 의 impact_pilot.seed_single_se_disk 가 1-ULP 반올림 (18·(0.5/300) > 0.03 · 36·(0.5/600) > 0.03) 으로 18c · 36c 에서 꼭짓점 점을 떨어뜨려 18c → 24c → 36c 원판 지름 · 초기 간극이 비단조로 진동한다 (실효 압축 깊이 −5.56 % → 0 % → −2.78 %) · 고칠 꼴 = 새 모듈에서 반 셀 엇갈림 2×2 시딩",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §1 #7 · §4-1 반 셀 2×2 정수 시딩 · 중심 마디 맞춤 · D2 · B · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인 · ⛔ 12-07 agy 좁은 재확인 COAT3A0-R1-1206 = 부분 (재개방) — 반 셀 정수 시딩 자체는 닫힘 · 같이 바꾼 0.003 내림 (AM 0.220 → 0.217) 이 새 P1 C3R1-P101 을 만듦 · 고칠 곳 = 사전등록 r2 (C3R1-P101 와 같이) · 판정문 docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md §1 · §4-1 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §1 #7 · §4-1 반 셀 2×2 정수 시딩 · 중심 마디 맞춤 · D2 · B · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인 · ⛔ 12-07 agy 좁은 재확인 COAT3A0-R1-1206 = 부분 (재개방) — 반 셀 정수 시딩 자체는 닫힘 · 같이 바꾼 0.003 내림 (AM 0.220 → 0.217) 이 새 P1 C3R1-P101 을 만듦 · 고칠 곳 = 사전등록 r2 (C3R1-P101 와 같이) · 판정문 docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md §1 · §4-1 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_seed_r2.py (r2 기하 0.220 · 0.433 에서 반 셀 정수 시딩 · 점 수 448 → 7,232 단조 · 옛 핀 시딩 ±0.25 꼴 재현)"
@@ -19259,7 +19259,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_20261206.md",
    "external_id": "COAT3A0-P1-03",
    "title": "G-C 의 이산 L_c = R_AM · θ_react 양자화 + 1e-6 |x| 둔감 바닥 — 오차 0 인 연속체 상수 L_c* 도 18c · 24c · 36c 에서 55.6 % (노드 h) ~ 66.6 % (입자 h/2) 확률로 거짓 3A0_HOLD",
-   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §4-3 L_c^jn (판정) · L_c^θ (기록) · §4-4 G-C · §3 C3-13 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인 · ⛔ 12-07 agy 좁은 재확인 COAT3A0-R1-1206 = 부분 (재개방) — L_c^θ 를 판정에서 뺀 것은 닫힘 · 대체 지표 L_c^jn 의 연속 증명이 DWELL 안쪽 마디 절단을 빠뜨려 sat 0.5 % 에서 거짓 실패가 남음 = 새 P1 C3R1-P102 · 고칠 곳 = 사전등록 r2 (C3R1-P102 와 같이) · 판정문 docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md §1 · §4-1 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 초안 r0 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (결과 0 건 · 실행 0) · 우리 트리 재현 (12-06) = agy 검증 스크립트 다시 돌림 → 판정값 글자 같음 (CaseB dK_tot 기계 정밀도 끝자리 셋만 다름 · docs/reviews/agy_coating_stage3a0_evidence_20261206/_repro_ours_20261206/) · 처분 = 1저자 결정 전 · ✅ 12-07 사전등록 r1 (39f347b61) = §4-3 L_c^jn (판정) · L_c^θ (기록) · §4-4 G-C · §3 C3-13 · agy 좁은 재확인 COAT3A0-R1-1206 전 (요청서 docs/reviews/agy_coating_stage3a0_r1_recheck_request_20261206.md) · 1저자 12-07 *\"ㄱㄱ\"* 확인 · ⛔ 12-07 agy 좁은 재확인 COAT3A0-R1-1206 = 부분 (재개방) — L_c^θ 를 판정에서 뺀 것은 닫힘 · 대체 지표 L_c^jn 의 연속 증명이 DWELL 안쪽 마디 절단을 빠뜨려 sat 0.5 % 에서 거짓 실패가 남음 = 새 P1 C3R1-P102 · 고칠 곳 = 사전등록 r2 (C3R1-P102 와 같이) · 판정문 docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md §1 · §4-1 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gc_r2.py (오차 0 상수 L* 거짓 FAIL · 바닥 2.0 % 에서 모형 (ii) · (iii) 0 · (iv) −0.75h 이하 0)"
@@ -19402,7 +19402,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P1-01",
    "title": "r1 이 반 셀 시딩 정렬을 위해 기하 전체를 0.003 내린 것 (AM 0.220 → 0.217 · SE 0.433 → 0.430) 이 고정 AM 꼭대기를 격자 마디 0.400 (모든 격자 φ_cr 0.00h) 에서 0.397 로 밀어 18c → 24c → 36c 에 비단조 위상 φ_cr 0.10h → 0.80h → 0.20h 를 넣는다 → 1D 꼭대기 평형 δ_eq/h −0.85 / −1.55 / −0.95h (편차 38.8 % > 20 % · G-S FAIL) · G-C 오염 · 고칠 꼴 = A · At · A25 · D1 · D2 를 AM 0.220 · SE 0.433 으로 되돌림 (걸음 수 · 입자 수 · 시간 어림 변경 0) · 1저자 12-07 Q3 (0.003 내림 그대로) 결정의 근거가 무너짐",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · HOLD 범위 = 3A-0 실행 GO · 40 런 진입 · 고칠 곳 = 사전등록 r2 (§4-1 L100–104 · §4-4 G-S · G-C · check_seed) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · HOLD 범위 = 3A-0 실행 GO · 40 런 진입 · 고칠 곳 = 사전등록 r2 (§4-1 L100–104 · §4-4 G-S · G-C · check_seed) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_seed_r2.py (AM 꼭대기 위상 모든 격자 0 · 시딩 점 수 단조) · docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py (1D δ_eq/h −0.750 셋 · 편차 0.0 % · 2D 0.4–3.0 %)"
@@ -19417,7 +19417,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P1-02",
    "title": "r1 [확인 (b2)] 의 L_c^jn = √(L² + 3h²) 연속 증명 (거짓 실패 0/1000) 이 9 스텐실 마디를 조건 없이 합산했다 — 실제 DWELL (impact_pilot.py L107) 은 dist ≤ R_AM 안쪽 마디만 반력을 받으므로 그 절단을 넣으면 sat 0.5 % 에서 거짓 실패 166–187/200 (AM 0.220) · 200/200 (AM 0.217) · 고칠 꼴 = G-C 에서 L_c^jn 포화 바닥만 2.0 % (또는 arcsin 투영 + 2.0 %)",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · HOLD 범위 = 3A-0 실행 GO · 고칠 곳 = 사전등록 r2 (§4-3 L167 · §4-4 G-C · check_gc [b2] 에 절단 반영) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · HOLD 범위 = 3A-0 실행 GO · 고칠 곳 = 사전등록 r2 (§4-3 L167 · §4-4 G-C · check_gc [b2] 에 절단 반영) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gc_r2.py (DWELL 절단 모형 넷 · 바닥 0.5 % → 2.0 % 거짓 실패 · 검정력 6 % · 10 % 표류 전수 검출)"
@@ -19432,7 +19432,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P2-01",
    "title": "G-E0 (다) 가 첫 창과 끝 창만 견주어 첫 걸음 점프 (+5 % E(0)) · 중간 폭주 (+10 % E(0)) 를 둘 다 거짓 PASS · 고칠 꼴 = 16 개 비겹침 창 전부 max_j |⟨E + D_xfer⟩_j − E(0)| ≤ 0.005 E(0) (정상 7/7 최대 0.0096–0.1531 %)",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_ledger_r2.py (G-E0 모든 창 · 대리 7/7 PASS · CE-1A · 1B 검출)"
@@ -19447,7 +19447,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P2-02",
    "title": "G-L (나) 의 합산 W_proj 가 하위 투영 (st1 · blade · st2) 의 에너지 주입을 가린다 (blade −0.50 W_b 소산 뒤 st2 +0.25 W_b 주입이 합산 ≤ 0 으로 G-L 네 항 거짓 PASS) · 고칠 꼴 = W_st1 · W_blade · W_st2 따로 Σ max(·, 0) ≤ 1e-9 max W_b",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_ledger_r2.py (G-L 하위 투영 셋 따로 · st2 +0.25 W_b 주입 FAIL)"
@@ -19462,7 +19462,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P2-03",
    "title": "G-E0 (라) b(t) 부호 바뀜 판독이 정확 영점 (b == 0) 을 빠뜨리고 (322 → 321) 후반 감쇠 + 0.1 % 잡음에서 교차 322 → 2,987 로 거짓 FAIL (T̂₁/T₁ − 1 = −89 %) · 고칠 꼴 = 주 판독 FFT 주 피크 (또는 초기 [0, 20 T₁] 부호 바뀜 + 영점 처리) · 부호 바뀜 수 = 보조 진단",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_ledger_r2.py (FFT 주 피크 · 감쇠 + 잡음 −89.22 % → +0.14 %)"
@@ -19477,7 +19477,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P2-04",
    "title": "G-θ 가 HOLD_FREE 마지막 1 걸음만 보아 끝 걸음 스침 = 거짓 FAIL · 40 % 걸음 반복 충돌 뒤 끝에만 떨어진 원판 = 거짓 PASS · 고칠 꼴 = 꼬리 창 (마지막 5 T₁ 또는 HOLD_FREE 끝 10 %) 전체 active_nodes == 0 + active_step_frac_tail · recontact_steps_in_hold_free 기록",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 판정문 권고 = r2 에 같이 넣음 (재설계 없음) · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_ledger_r2.py (G-θ 꼬리 창 · Case B r1 PASS → r2 FAIL)"
@@ -19492,7 +19492,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P3-01",
    "title": "§4-3 폭 칸 판독 가장자리 — 단일 활성 마디 (φ_min == φ_max) 면 칸 수 0 · 좁은 접촉 (4–6h) 은 B-spline 후광이 빈 끝 칸 2–4 개 → > 50 % 거짓 FAIL 가능 · st1 · st2 활성 마디 겹침 (21 + 5 의 합집합 = 21) → 시험 T5 는 호출마다 따로",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py (칸 판독 가장자리 · T5 호출마다)"
@@ -19507,7 +19507,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P3-02",
    "title": "L_c^θ 를 G-C 에서 뺀 상태에서 ±1.5a 가장자리 0.2 % 스침 충격량으로 L_c^jn +0.57 % · L_c^θ +50.0 % → 3A-1 사전등록 때 Λ = W_ad L_c / U_el 을 L_c^jn 기준으로 바꾸거나 L_c^θ/L_c^jn 안정성 관문을 둘 것 (3A-1 인계 조건)",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_prereg_draft_20261206.md (r2 · 3A-1 인계 조건) · docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gc_r2.py (L_c^jn +0.57 % · L_c^θ +50.00 %)"
@@ -19522,7 +19522,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P3-03",
    "title": "반 셀 정수 시딩의 정확한 정수 격자 조건 = 3 | c (c = 10 이면 0.06·167 = 10.02) · 공통 1/100 마디 = 100 | grid · §4-5 E-10 R_t / max W_b [추정] 범위는 양면 · 경계 반질량 · T_dwell 1.0 을 넣으면 18/24/36c 에서 1.01 / 1.35 / 2.03 — 추정 범위 문장 고침",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_r2_evidence_20261207/check_seed_r2.py · docs/reviews/coating_stage3a0_r2_evidence_20261207/check_ledger_r2.py (3 | c · 100 | grid · E-10 1.01 / 1.35 / 2.03)"
@@ -19537,7 +19537,7 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r1_recheck_20261206.md",
    "external_id": "COAT3A0-R1-P3-04",
    "title": "r1 머리 L4 는 S1 · S2 = SELF-220 · SELF-221 (claimed_fixed) 인데 L7 · §9 L314–315 · 요청서 L10 은 \"원장 ID 없음\" · 요청서 L47 은 C3A0-P101..P304 = 아직 open (6d82ce4eb 원장은 이미 claimed_fixed) — 메타 정합 · r2 에서 통일",
-   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음)",
+   "note": "대상 = 사전등록 r1 docs/reviews/coating_stage3a0_prereg_draft_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 105 줄 차이 0 (docs/reviews/agy_coating_stage3a0_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선) · r2 에서 같이 고침 · ✅ 12-07 r2 (1저자 12-07 *\"권고대로해\"* · 조수 구현) = claimed_fixed e6b9302ea · agy 좁은 재확인 COAT3A0-R2-1207 전 (확인 스크립트 넷 메인 재실행 출력 4/4 같음) · agy 좁은 재확인 COAT3A0-R2-1207 (12-07 · 리뷰 핀 84110fb5b · 판정문 docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md §3-1) = 닫힘 (Antigravity 판정 · Codex verified 아님 · claimed_fixed 유지)",
    "claimed_fixed_sha": "e6b9302ead456f15b7c38d962c587a86fb7476aa",
    "evidence_tests": [
     "docs/reviews/coating_stage3a0_prereg_draft_20261206.md (r2 머리 · §9 메타 통일)"
@@ -19782,13 +19782,14 @@
   },
   {
    "id": "C3R2-S3",
-   "severity": "P2",
+   "severity": "P1",
    "status": "open",
    "owner": "claude",
    "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r2 작성 중 · 12-07 · agy 판정 밖)",
    "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
    "title": "r2 기하에서 날 (blade) DWELL 면의 격자 위상이 18c · 24c · 36c 에서 0.89 · 0.52 · 0.78 로 비단조 — δ_top/h −0.860 · −1.230 · −0.970 · 유효 압축 −1.5 · −5.1 · −1.5 % (r1 = −0.1 · −7.2 · −0.1 %) · P_dwell · P̄_W 영향 미확인",
-   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수)"
+   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수) · ⛔ agy COAT3A0-R2-1207 (12-07) = P1 승격 (HOLD 유일 사유): 실제 날 연산자 1D 평형 −0.86 · −1.23 · −0.97h · 날 쪽 유효 완화 0.002867 → 0.003075 → 0.001617 (24c 역전) · P_dwell R 0.141–0.458 (0/12) · P̄_W R 2.036–2.901 · L_c^jn 24c→36c +3.36–5.13 % · 고칠 꼴 (가-1) y_b,end 0.4400 (33.33 %) + A25 0.4500 (16.67 %) + DWELL 진입 y_blade = y_b,end 고정 + G-E0 (다) 창 j = 0…floor(T/W_E)−1 + 걸음 · 시간 표 갱신 = r3 (1저자 12-07 '권고대로' = P1 이면 r3)",
+   "external_id": "COAT3A0-R2-P1-01"
   },
   {
    "id": "SELF-223",
@@ -19851,6 +19852,28 @@
    "evidence_tests": [
     "docs/reviews/suyoung_2d_k02_runner_20261207/README.md (§8 · §10 표지 = 1저자 실제 답 12-07 '권고대로' 뒤에만 승인 문구 · 그 전 판 be4c437f7 = '권고 · 1저자 확인 전')"
    ]
+  },
+  {
+   "id": "C3R2-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3A0-R2-P2-01",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
+   "title": "L_c^jn 거짓 실패 잔여 위험 — 하중이 실린 곡면 접촉 호가 가장자리에서 0h 로 얕아질 때 (DWELL 탄성 울림 · 가장자리 채터링) 실제 1-걸음 p2g + project 에서 AM 0.220 · 바닥 2.0 % 로도 18/50 (−1.5h→0h · max|d| 4.92 %) · 40/50 (−1.0h→0h) 거짓 FAIL (보수 방향 · 거짓 PASS 없음)",
+   "note": "알려진 한계 (HOLD 사유 아님) · r3 에서 E-13 알려진 한계에 '가장자리 얕은 테이퍼 · 탄성 울림' 한 줄 · 실측에서 L_c^jn 만 탈락하고 δ_eq/h 가 얕은 테이퍼를 가리키면 사후 개정 논의 (결정 = 1저자)"
+  },
+  {
+   "id": "C3R2-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3A0-R2-P3-01",
+   "owner": "claude",
+   "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
+   "title": "δ_eq 양 끝 연속 빈 칸 자르기에 상한이 없다 — 입자 2 칸 폭 · 결함 후광 40 칸이면 38 칸을 잘라 defined = True 로 통과 (정상 B-스플라인 후광의 끝 빈 칸 = 한쪽 ≤ 2 · 합 ≤ 4)",
+   "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자"
   }
  ]
 }
