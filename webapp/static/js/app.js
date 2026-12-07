@@ -2504,6 +2504,15 @@
     if (IS_STATIC) {
       // Refresh live 1-min macro once on initial visit (lightweight, zero wasted idle polling!)
       runPublicRefresh(false);
+    } else if (document.getElementById("macro-updated-at")) {
+      // Local Flask server (127.0.0.1:5380) also serves 60s-cached /api/live-macro: refresh once on load
+      fetchJson("/api/live-macro?t=" + Date.now(), { cache: "no-store" })
+        .then(function (m) {
+          if (m && m.ok !== false && (m.valid_count === undefined || m.valid_count > 0)) {
+            applyLiveMacroDom(m);
+          }
+        })
+        .catch(function () {});
     }
   });
 })();

@@ -131,7 +131,7 @@ async function fetchOneTarget(target) {
     if (target.kind === "kr_index") {
       const [basic, integ] = await Promise.all([
         fetchJsonSafe(`https://m.stock.naver.com/api/index/${target.symbol}/basic`),
-        fetchJsonSafe(`https://m.stock.naver.com/api/index/${target.symbol}/integration`),
+        fetchJsonSafe(`https://m.stock.naver.com/api/index/${target.symbol}/integration`).catch(() => null),
       ]);
       entry.close = parseNum(basic.closePrice);
       entry.change = parseNum(basic.compareToPreviousClosePrice);
@@ -143,22 +143,24 @@ async function fetchOneTarget(target) {
       entry.session = mstat === "CLOSE" ? "마감" : mstat === "OPEN" ? "장중" : "확인필요";
       entry.source = "네이버금융/KRX";
 
-      const deal = integ.dealTrendInfo || {};
-      const ud = integ.upDownStockInfo || {};
-      breadthObj = {
-        bizdate: deal.bizdate || "",
-        observed_at: obs.observed_at,
-        session: entry.session,
-        source: "네이버금융/KRX",
-        personal_eok: optInt(deal.personalValue),
-        foreign_eok: optInt(deal.foreignValue),
-        institution_eok: optInt(deal.institutionalValue),
-        upper: optInt(ud.upperCount),
-        rise: optInt(ud.riseCount),
-        steady: optInt(ud.steadyCount),
-        fall: optInt(ud.fallCount),
-        lower: optInt(ud.lowerCount),
-      };
+      if (integ) {
+        const deal = integ.dealTrendInfo || {};
+        const ud = integ.upDownStockInfo || {};
+        breadthObj = {
+          bizdate: deal.bizdate || "",
+          observed_at: obs.observed_at,
+          session: entry.session,
+          source: "네이버금융/KRX",
+          personal_eok: optInt(deal.personalValue),
+          foreign_eok: optInt(deal.foreignValue),
+          institution_eok: optInt(deal.institutionalValue),
+          upper: optInt(ud.upperCount),
+          rise: optInt(ud.riseCount),
+          steady: optInt(ud.steadyCount),
+          fall: optInt(ud.fallCount),
+          lower: optInt(ud.lowerCount),
+        };
+      }
     } else if (target.kind === "world_index") {
       const basic = await fetchJsonSafe(`https://api.stock.naver.com/index/${target.symbol}/basic`);
       entry.close = parseNum(basic.closePrice);

@@ -6,7 +6,9 @@
   1) 단일 인스턴스 Mutex(Global\KRXReboundDesk_AutoSyncPublish)로 중복 실행을 방지합니다.
   2) data\comics\YYYY-MM-DD\ready_for_codex.json 중 최신 날짜를 읽어 comic_sha256·briefing_sha256을
      실제 디스크 파일 해시와 교차 검증합니다(반쯤 쓰인 파일 배포 원천 차단).
-  3) 마지막 처리 지문(date|revision|comic_sha256|briefing_sha256)과 다를 때만 실행합니다.
+  3) 개장 직후(09:00:01) 수집으로 인해 평일 09:02 이후에도 snapshot.json의 KOSPI 등락 종목 수가 0(미집계)인
+     경우 자동으로 scripts\run_daily.ps1(증분 수집·검수 완료 AI 카드/만화 보존)을 실행해 실제 장중 지수·수급·거래량으로
+     갱신한 뒤 배포합니다(하루 최대 2회·15분 쿨다운으로 무한 재시도 차단).
   4) Google Drive 동기화(scripts\sync_drive.py)와 Git/Cloudflare 배포(scripts\publish_todaykospi.ps1)를
      각각 독립 추적하므로, 한쪽만 일시 실패해도 다음 주기(5분)에 실패한 단계만 자동 재시도합니다.
   5) 어떤 작업 디렉터리에서 실행해도 프로젝트 루트로 자동 이동합니다.
@@ -54,6 +56,9 @@ function Load-State {
     published_fingerprint = ""
     published_date = ""
     published_at = ""
+    stale_macro_date = ""
+    stale_macro_attempts = 0
+    stale_macro_last_epoch = 0
     last_error = ""
   }
   if (Test-Path $StatePath -PathType Leaf) {
@@ -78,6 +83,50 @@ function Save-State($obj) {
   $json = $obj | ConvertTo-Json -Depth 4
   Set-Content -Path $tmp -Value $json -Encoding UTF8
   Move-Item -Path $tmp -Destination $StatePath -Force
+}
+
+function Test-StaleOpeningSnapshot {
+  $now = Get-Date
+  $isWeekday = ($now.DayOfWeek -ge [DayOfWeek]::Monday -and $now.DayOfWeek -le [DayOfWeek]::Friday)
+  $hhmm = $now.Hour * 100 + $now.Minute
+  if (-not $isWeekday -or $hhmm -lt 902) {
+    return $false
+  }
+
+  $snapPath = Join-Path $Root "data\latest\snapshot.json"
+  $ptrPath = Join-Path $Root "data\current_release.json"
+  if (Test-Path $ptrPath -PathType Leaf) {
+    try {
+      $ptr = Get-Content -Path $ptrPath -Raw -Encoding UTF8 | ConvertFrom-Json
+      if (-not [string]::IsNullOrWhiteSpace([string]$ptr.release_dir)) {
+        $candSnap = Join-Path (Join-Path (Join-Path $Root "data\releases") ([string]$ptr.release_dir)) "snapshot.json"
+        if (Test-Path $candSnap -PathType Leaf) {
+          $snapPath = $candSnap
+        }
+      }
+    } catch {}
+  }
+
+  if (-not (Test-Path $snapPath -PathType Leaf)) {
+    return $false
+  }
+
+  try {
+    $snap = Get-Content -Path $snapPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $todayStr = $now.ToString("yyyy-MM-dd")
+    $asOf = [string]$snap.meta.as_of_date
+    if ($asOf -ne $todayStr) {
+      return $false
+    }
+    $kp = $snap.macro.breadth.KOSPI
+    if ($null -eq $kp) {
+      return $true
+    }
+    $tot = ([int]$kp.upper) + ([int]$kp.rise) + ([int]$kp.steady) + ([int]$kp.fall) + ([int]$kp.lower)
+    return ($tot -le 0)
+  } catch {
+    return $false
+  }
 }
 
 $createdNew = $false
@@ -151,21 +200,53 @@ try {
   $fp = "$dateStr|rev$rev|$actComicSha|$actBriefSha"
   $st = Load-State
 
+  $todayStr = Get-Date -Format "yyyy-MM-dd"
+  $nowEpoch = [int][DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+  $attemptsToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_attempts } else { 0 }
+  $minsSinceStale = if ($st.stale_macro_last_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.stale_macro_last_epoch) / 60) } else { 999 }
+  $isStaleOpening = Test-StaleOpeningSnapshot
+  $needStaleMacroRefresh = $isStaleOpening -and ($Force -or ($attemptsToday -lt 2 -and $minsSinceStale -ge 15))
+
   $needSync = $Force -or ($st.synced_fingerprint -ne $fp)
-  $needPublish = $Force -or ($st.published_fingerprint -ne $fp)
+  $needPublish = $Force -or ($st.published_fingerprint -ne $fp) -or $needStaleMacroRefresh
 
   if (-not $needSync -and -not $needPublish) {
     exit 0
   }
 
-  Write-AutoLog "INFO" "신규 산출물 감지: date=$dateStr rev=$rev needSync=$needSync needPublish=$needPublish"
+  Write-AutoLog "INFO" "실행 조건 감지: date=$dateStr rev=$rev needSync=$needSync needPublish=$needPublish needStaleMacroRefresh=$needStaleMacroRefresh"
 
   if ($DryRun) {
-    Write-AutoLog "DRYRUN" "검증 통과(SHA-256 일치). 실행 예정: sync_drive=$needSync, publish_todaykospi=$needPublish"
+    Write-AutoLog "DRYRUN" "검증 통과(SHA-256 일치). 실행 예정: staleMacroRefresh=$needStaleMacroRefresh, sync_drive=$needSync, publish_todaykospi=$needPublish"
     exit 0
   }
 
   $hadError = $false
+
+  if ($needStaleMacroRefresh) {
+    Write-AutoLog "INFO" "09:00 개장 직후 미집계(0억/등락 0) 스냅샷 감지 — run_daily.ps1 증분 재수집 시작 (검수 완료 AI 카드·만화 보존)"
+    $st.stale_macro_date = $todayStr
+    $st.stale_macro_attempts = $attemptsToday + 1
+    $st.stale_macro_last_epoch = $nowEpoch
+    Save-State $st
+
+    $runExit = 1
+    try {
+      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1")
+      $runExit = $LASTEXITCODE
+    } catch {
+      Write-AutoLog "ERROR" "run_daily.ps1 예외: $($_.Exception.Message)"
+      $runExit = 1
+    }
+    if ($runExit -eq 0) {
+      Write-AutoLog "OK" "실제 장중 지수·수급·거래량 재수집 완료"
+    } else {
+      $hadError = $true
+      $st.last_error = "run_daily refresh failed (exit $runExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+      Save-State $st
+      Write-AutoLog "ERROR" "run_daily.ps1 재수집 실패 (exit $runExit) — 다음 주기에 자동 재시도"
+    }
+  }
 
   if ($needSync) {
     Write-AutoLog "INFO" "Google Drive 동기화 시작: scripts\sync_drive.py --date $dateStr"
@@ -180,7 +261,7 @@ try {
     if ($syncExit -eq 0) {
       $st.synced_fingerprint = $fp
       $st.synced_date = $dateStr
-      $st.synced_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss KST"
+      $st.synced_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
       $st.last_error = ""
       Save-State $st
       Write-AutoLog "OK" "Google Drive 동기화 완료 ($dateStr rev=$rev)"
@@ -193,7 +274,11 @@ try {
   }
 
   if ($needPublish) {
-    $msg = "deploy(todaykospi): daily comic & briefing ($dateStr rev $rev)"
+    $msg = if ($needStaleMacroRefresh) {
+      "deploy(todaykospi): intraday market refresh & daily comic ($dateStr rev $rev)"
+    } else {
+      "deploy(todaykospi): daily comic & briefing ($dateStr rev $rev)"
+    }
     Write-AutoLog "INFO" "정적 빌드·테스트·Git 배포 시작: scripts\publish_todaykospi.ps1"
     $pubExit = 1
     try {
@@ -206,7 +291,7 @@ try {
     if ($pubExit -eq 0) {
       $st.published_fingerprint = $fp
       $st.published_date = $dateStr
-      $st.published_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss KST"
+      $st.published_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
       if (-not $hadError) { $st.last_error = "" }
       Save-State $st
       Write-AutoLog "OK" "todaykospi 배포 완료 ($dateStr rev=$rev)"
