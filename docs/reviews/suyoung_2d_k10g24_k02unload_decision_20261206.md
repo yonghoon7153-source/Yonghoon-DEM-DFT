@@ -176,7 +176,7 @@
 - ⚠ (보류 기록 · K10 g24 생략) A-2C 러너의 기본 limit_s 는 cells ≥ 20 이면 30 h (84–85 · 459 행) — g24 는 명시값 (60 h) 을 넘긴다.
 - 기계 = hit2 (CPU 20 · RAM 48 GB / 40 GB 상한 · 12-06 기준 유휴 · 인계서 36 행).  연구실 WSL = 예비 (코어 수 · 속도 [미확인] · 두 기계에 섞어 돌리지 않는다 = agy 판정문 Q9).  주소 · 계정 · 노드 이름은 리포에 적지 않는다.
 - 순서: **[정정 12-06 · 1저자 Q1]** 단계 1 = K02 탈압 12 팔 (약 3 h) → 회수 · 대조 (가압 신원 · U4 · 영수증 · 팔 상태) → 끝 (단계 2 없음).  옛 순서: "→ 단계 2 = K10 g24 9 팔 (29–38 h) · 단계 1 에서 러너 결함이 보이면 단계 2 를 띄우지 않는다 · 합 ≈ 32–41 h · 동시 21 팔 > CPU 20 이라 겹쳐 띄우지 않는다".
-- 같은 환경 (A2C 기록 Python 3.12.3 · numpy 2.5.2) 이면 g16 가압 구간 비트 같음을 기대한다 (P-UL-2).  [정정 12-07 · 독립 확인] 3.12.3 · 2.5.2 = 오프라인 재판독 환경 (`docs/reviews/agy_master_handoff_20261206/results_summaries/stepA2c_offline_analysis.json` · phase `all_analyze_only`) · A-2C 팔을 실제로 돌린 환경 = python 3.14.4 · numpy 2.5.5 · 스레드 1 (arm_meta 19/19 · 실행 요약 phase `all`) · 러너의 같은 환경 기준 = arm_meta (러너 README §10 Q1 권고 · 1저자 확인 전) · 판정 규칙 · 팔 정의 무변경.
+- 같은 환경 (A2C 기록 Python 3.12.3 · numpy 2.5.2) 이면 g16 가압 구간 비트 같음을 기대한다 (P-UL-2).  [정정 12-07 · 독립 확인] 3.12.3 · 2.5.2 = 오프라인 재판독 환경 (`docs/reviews/agy_master_handoff_20261206/results_summaries/stepA2c_offline_analysis.json` · phase `all_analyze_only`) · A-2C 팔을 실제로 돌린 환경 = python 3.14.4 · numpy 2.5.5 · 스레드 1 (arm_meta 19/19 · 실행 요약 phase `all`) · 러너의 같은 환경 기준 = arm_meta (1저자 12-07 러너 README §10 Q1 권고대로) · 판정 규칙 · 팔 정의 무변경.
 - 출력 = 리포 밖 작업 폴더 · 회수 = tar + SHA-256 · 리포에는 요약 JSON · 영수증만 (A-2C 와 같이).
 - 실행 전 차례: **[정정 12-06]** agy 반박 (HOLD · 새 P1 1) → r1 (이 판 · 결과 0 건) → agy 좁은 재확인 (`SUY2D-R1-1206` · 요청서 `docs/reviews/agy_suyoung2d_k02_r1_recheck_request_20261206.md`) → 러너 시험 먼저 (확인 스크립트 반례 포함) → 구현 → 사전 점검 (계산 0: 핀 해시 · 팔 사양 해시 · n_unload) → 1저자 GO → 단계 1 → 회수 · 대조.  옛 차례: "agy 반박 → 반영판 커밋 → … → 단계 1 → 회수 · 대조 → 단계 2".
 
