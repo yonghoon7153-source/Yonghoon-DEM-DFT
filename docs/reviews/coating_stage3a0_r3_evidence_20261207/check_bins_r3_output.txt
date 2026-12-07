@@ -1,0 +1,47 @@
+=== (r3-b) delta_eq end-bin trimming cap (C3R2-P301) — r2 rule vs r3 rule (0 MPM steps) ===
+draft sha256 = 4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+cap: one side <= 2 bins, total <= 4 bins (quadratic B-spline halo +-1.5 h -> ceil(1.5) = 2 per side)
+
+[p1] defect halos (must be undefined)
+  agy [6]: particles 2 bins, halo 40 bins (24c)              expect False | r2 n=40 trimmed=38 defined=True  [FAIL] | r3 left=19 right=19 defined=False END_TRIM_OVER_CAP [PASS]
+  one-sided halo 3 bins (8 bins, 24c)                        expect False | r2 n= 8 trimmed= 3 defined=True  [FAIL] | r3 left= 3 right= 0 defined=False END_TRIM_OVER_CAP [PASS]
+
+[p2] normal halos (must stay defined) — whole r2 disc at a single crown node; check_gs_r2 [e3] patches
+  single crown node, whole disc, 18c                         expect True  | r2 n= 1 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  single crown node, whole disc, 24c                         expect True  | r2 n= 1 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  single crown node, whole disc, 36c                         expect True  | r2 n= 1 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 18c L=3h (nodes 11 = pin 11)                         expect True  | r2 n= 5 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 18c L=4h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 18c L=5h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 18c L=6h (nodes 19 = pin 19)                         expect True  | r2 n= 9 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 18c L=8h (nodes 23 = pin 23)                         expect True  | r2 n=11 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 24c L=3h (nodes 11 = pin 11)                         expect True  | r2 n= 5 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 24c L=4h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 24c L=5h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 24c L=6h (nodes 19 = pin 19)                         expect True  | r2 n= 9 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 24c L=8h (nodes 23 = pin 23)                         expect True  | r2 n=11 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 36c L=3h (nodes 11 = pin 11)                         expect True  | r2 n= 5 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 36c L=4h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 36c L=5h (nodes 15 = pin 15)                         expect True  | r2 n= 7 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  patch 36c L=6h (nodes 19 = pin 19)                         expect True  | r2 n= 9 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  patch 36c L=8h (nodes 23 = pin 23)                         expect True  | r2 n=11 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  -> largest normal end run in [p2]: one side 1 · total 2 (cap 2 · 4)
+
+[p3] boundaries (synthetic, 10 bins at 24c; one particle per filled bin)
+  left 0 right 0 (total 0)                                   expect True  | r2 n=10 trimmed= 0 defined=True  [PASS] | r3 left= 0 right= 0 defined=True  OK                [PASS]
+  left 1 right 1 (total 2)                                   expect True  | r2 n=10 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  left 2 right 0 (total 2)                                   expect True  | r2 n=10 trimmed= 2 defined=True  [PASS] | r3 left= 2 right= 0 defined=True  OK                [PASS]
+  left 0 right 2 (total 2)                                   expect True  | r2 n=10 trimmed= 2 defined=True  [PASS] | r3 left= 0 right= 2 defined=True  OK                [PASS]
+  left 1 right 2 (total 3)                                   expect True  | r2 n=10 trimmed= 3 defined=True  [PASS] | r3 left= 1 right= 2 defined=True  OK                [PASS]
+  left 2 right 2 (total 4)                                   expect True  | r2 n=10 trimmed= 4 defined=True  [PASS] | r3 left= 2 right= 2 defined=True  OK                [PASS]
+  left 3 right 0 (total 3)                                   expect False | r2 n=10 trimmed= 3 defined=True  [FAIL] | r3 left= 3 right= 0 defined=False END_TRIM_OVER_CAP [PASS]
+  left 0 right 3 (total 3)                                   expect False | r2 n=10 trimmed= 3 defined=True  [FAIL] | r3 left= 0 right= 3 defined=False END_TRIM_OVER_CAP [PASS]
+  left 3 right 1 (total 4)                                   expect False | r2 n=10 trimmed= 4 defined=True  [FAIL] | r3 left= 3 right= 1 defined=False END_TRIM_OVER_CAP [PASS]
+  left 2 right 3 (total 5)                                   expect False | r2 n=10 trimmed= 5 defined=True  [FAIL] | r3 left= 2 right= 3 defined=False END_TRIM_OVER_CAP [PASS]
+  left 3 right 2 (total 5)                                   expect False | r2 n=10 trimmed= 5 defined=True  [FAIL] | r3 left= 3 right= 2 defined=False END_TRIM_OVER_CAP [PASS]
+  left 5 right 0 (total 5)                                   expect False | r2 n=10 trimmed= 5 defined=True  [FAIL] | r3 left= 5 right= 0 defined=False END_TRIM_OVER_CAP [PASS]
+  left 1 right 1, middle hole 5 of 8 kept bins (half rule)   expect False | r2 n=10 trimmed= 2 defined=False [PASS] | r3 left= 1 right= 1 defined=False HALF_EMPTY        [PASS]
+  left 1 right 1, middle hole 4 of 8 kept bins (half rule)   expect True  | r2 n=10 trimmed= 2 defined=True  [PASS] | r3 left= 1 right= 1 defined=True  OK                [PASS]
+  all bins empty                                             expect False | r2 n=10 trimmed=10 defined=False [PASS] | r3 left=10 right= 0 defined=False ALL_EMPTY         [PASS]
+
+summary: r2 rule 27/35 cases as expected | r3 rule 35/35

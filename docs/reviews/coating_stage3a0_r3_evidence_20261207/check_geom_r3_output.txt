@@ -1,0 +1,178 @@
+=== (r3-g) blade face phase, step counts, G-E0 windows, time estimate (0 MPM steps) ===
+draft sha256 = 4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+c_p=1.947589 c_s=0.587220 v_b=0.0176166 | crown 0.4 disc top 0.46299999999999997 blade start 0.46549999999999997 release end 0.47245 | dt_CFL 12c 8.98546807e-04 24c 4.49273403e-04 36c 2.99515602e-04
+
+[g1] face phase phi_b = frac(y_b,end * grid) on 12/18/24/36/48c; test = exact 0 on all five AND node double == face double
+  r2 A   (pinch_frac 0.40): y_b,end=0.4363 (float 0.43629999999999997) net 0.0237 = 39.50% D_SE
+     phi_b 12c=0.260 18c=0.890 24c=0.520 36c=0.780 48c=0.040 | float y*g - round +2.6e-01 -1.1e-01 -4.8e-01 -2.2e-01 +4.0e-02 | node==face F F F F F
+     18/24/36c phases monotone: False -> test FAIL
+  r2 A25 (pinch_frac 0.25): y_b,end=0.44575 (float 0.44575) net 0.01425 = 23.75% D_SE
+     phi_b 12c=0.150 18c=0.725 24c=0.300 36c=0.450 48c=0.600 | float y*g - round +1.5e-01 -2.8e-01 +3.0e-01 +4.5e-01 -4.0e-01 | node==face F F F F F
+     18/24/36c phases monotone: False -> test FAIL
+  r3 A   (face 0.4400)    : y_b,end=0.44 (float 0.44) net 0.02 = 33.33% D_SE
+     phi_b 12c=0.000 18c=0.000 24c=0.000 36c=0.000 48c=0.000 | float y*g - round +0.0e+00 +0.0e+00 +0.0e+00 +0.0e+00 +0.0e+00 | node==face T T T T T
+     18/24/36c phases monotone: True -> test PASS
+  r3 A25 (face 0.4500)    : y_b,end=0.45 (float 0.45) net 0.01 = 16.67% D_SE
+     phi_b 12c=0.000 18c=0.000 24c=0.000 36c=0.000 48c=0.000 | float y*g - round +0.0e+00 +0.0e+00 +0.0e+00 +0.0e+00 +0.0e+00 | node==face T T T T T
+     18/24/36c phases monotone: True -> test PASS
+  gcd(300, 400, 600) = 100 -> the common nodes of the three judging grids (18/24/36c) are the multiples of 0.01 only
+
+[g2] 1D blade equilibrium delta_top/h (18/24/36c): real pinned operator (agy, unchanged) | r2 mirror model (unchanged)
+  r2 A   (pinch_frac 0.40): real -0.8599 -1.2299 -0.9699 (dev 20.6%) | mirror -0.860 -1.230 -0.970 | blade-side relief 0.002866 0.003075 0.001616 = 12.09% 12.97% 6.82% of u_net -> FAIL (grid-dependent)
+  r2 A25 (pinch_frac 0.25): real -1.0249 -1.4499 -1.2999 (dev 18.5%) | mirror -1.025 -1.450 -1.300 | blade-side relief 0.003416 0.003625 0.002166 = 23.97% 25.44% 15.20% of u_net -> FAIL (grid-dependent)
+  r3 A   (face 0.4400)    : real -0.7499 -0.7499 -0.7499 (dev 0.0%) | mirror -0.750 -0.750 -0.750 | blade-side relief 0.002500 0.001875 0.001250 = 12.50% 9.37% 6.25% of u_net -> PASS (uniform)
+  r3 A25 (face 0.4500)    : real -0.7499 -0.7499 -0.7499 (dev 0.0%) | mirror -0.750 -0.750 -0.750 | blade-side relief 0.002500 0.001875 0.001250 = 25.00% 18.75% 12.50% of u_net -> PASS (uniform)
+
+[g3] agy [2] P_dwell G-C sensitivity model (re-implemented; alpha 0.50/0.75/1.00/1.50 x blade_only / 1D_AM 0.75 / 2D_AM 1.69,1.67,1.64)
+  r2 A   (pinch_frac 0.40): phi_b(18/24/36c)=[0.89, 0.52, 0.78] R_in_gate= 0/12 GC_pass= 0/12 sign_flips=4 R_range=[0.141, 0.458] | |d2| > 5% (clause ga) in 10/12 | gc_rule == rule_r1: True
+     blade_only a=0.50: u_eff/u_net = 0.879 0.870 0.932 | d1= -0.49% d2= +3.36% R=0.145 same=False GC=False
+     1D_AM      a=0.50: u_eff/u_net = 0.774 0.791 0.879 | d1= +1.06% d2= +5.13% R=0.207 same=True  GC=False
+     2D_AM      a=0.50: u_eff/u_net = 0.641 0.694 0.816 | d1= +3.57% d2= +7.80% R=0.458 same=True  GC=False
+  r2 A25 (pinch_frac 0.25): phi_b(18/24/36c)=[0.725, 0.3, 0.45] R_in_gate= 0/12 GC_pass= 0/12 sign_flips=4 R_range=[0.139, 0.501] | |d2| > 5% (clause ga) in 12/12 | gc_rule == rule_r1: True
+     blade_only a=0.50: u_eff/u_net = 0.760 0.746 0.848 | d1= -0.91% d2= +6.23% R=0.147 same=False GC=False
+     1D_AM      a=0.50: u_eff/u_net = 0.585 0.614 0.760 | d1= +2.17% d2=+10.13% R=0.214 same=True  GC=False
+     2D_AM      a=0.50: u_eff/u_net = 0.365 0.453 0.656 | d1= +8.48% d2=+16.94% R=0.501 same=True  GC=False
+  r3 A   (face 0.4400)    : phi_b(18/24/36c)=[0.0, 0.0, 0.0] R_in_gate=12/12 GC_pass= 5/12 sign_flips=0 R_range=[0.936, 1.086] | |d2| > 5% (clause ga) in 7/12 | gc_rule == rule_r1: True
+     blade_only a=0.50: u_eff/u_net = 0.875 0.906 0.938 | d1= +1.71% d2= +1.68% R=1.017 same=True  GC=True
+     1D_AM      a=0.50: u_eff/u_net = 0.750 0.812 0.875 | d1= +3.78% d2= +3.64% R=1.039 same=True  GC=True
+     2D_AM      a=0.50: u_eff/u_net = 0.593 0.698 0.801 | d1= +7.25% d2= +6.67% R=1.086 same=True  GC=False
+  r3 A25 (face 0.4500)    : phi_b(18/24/36c)=[0.0, 0.0, 0.0] R_in_gate=11/12 GC_pass= 1/12 sign_flips=0 R_range=[0.767, 1.335] | |d2| > 5% (clause ga) in 11/12 | gc_rule == rule_r1: True
+     blade_only a=0.50: u_eff/u_net = 0.750 0.812 0.875 | d1= +3.78% d2= +3.64% R=1.039 same=True  GC=True
+     1D_AM      a=0.50: u_eff/u_net = 0.500 0.625 0.750 | d1= +9.64% d2= +8.71% R=1.106 same=True  GC=False
+     2D_AM      a=0.50: u_eff/u_net = 0.187 0.395 0.602 | d1=+25.33% d2=+18.97% R=1.335 same=True  GC=False
+
+[g3b] agy [2] staircase-stroke model at alpha 0.5 (re-implemented), G-C rule with the 0.5 % floor
+  r2 A   (u_pinch 0.0292) 1D_AM     : I_pinch(d1=+11.34%,d2=+11.73%,R=0.966,FAIL) | Pbar_W(d1=+6.80%,d2=+3.34%,R=2.036,FAIL) | P_dwell(d1=+1.06%,d2=+5.13%,R=0.207,FAIL)
+  r2 A   (u_pinch 0.0292) blade_only: I_pinch(d1=+6.73%,d2=+6.81%,R=0.988,FAIL) | Pbar_W(d1=+4.64%,d2=+1.60%,R=2.901,FAIL) | P_dwell(d1=-0.49%,d2=+3.36%,R=0.145,FAIL)
+  r3 A   (u_pinch 0.0255) 1D_AM     : I_pinch(d1=+13.56%,d2=+14.38%,R=0.943,FAIL) | Pbar_W(d1=+7.33%,d2=+6.80%,R=1.079,FAIL) | P_dwell(d1=+3.78%,d2=+3.64%,R=1.039,PASS)
+  r3 A   (u_pinch 0.0255) blade_only: I_pinch(d1=+7.97%,d2=+8.28%,R=0.963,FAIL) | Pbar_W(d1=+4.56%,d2=+4.35%,R=1.048,PASS) | P_dwell(d1=+1.71%,d2=+1.68%,R=1.017,PASS)
+  r3 A25 (u_pinch 0.0155) 1D_AM     : I_pinch(d1=+28.75%,d2=+34.06%,R=0.844,FAIL) | Pbar_W(d1=+26.59%,d2=+19.74%,R=1.348,FAIL) | P_dwell(d1=+9.64%,d2=+8.71%,R=1.106,FAIL)
+  r3 A25 (u_pinch 0.0155) blade_only: I_pinch(d1=+16.49%,d2=+17.95%,R=0.918,FAIL) | Pbar_W(d1=+12.35%,d2=+10.83%,R=1.140,FAIL) | P_dwell(d1=+3.78%,d2=+3.64%,R=1.039,PASS)
+
+[g4] blade position after PINCH: float accumulation y += (-v_b) * dt_ph (stage2c L1951 form) vs rule y_blade = y_b,end
+  r2 A   dt36  : n_pinch= 5535 | accumulated - y_b,end = -2.642e-14 (-476 ulp) bit-exact False | on-face node allow error 0.00e+00 = 0.0e+00 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  r3 A   dt36  : n_pinch= 4833 | accumulated - y_b,end = +1.147e-13 (+2066 ulp) bit-exact False | on-face node allow error 3.83e-10 = 2.2e-08 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  r3 A   dt24  : n_pinch= 3222 | accumulated - y_b,end = -6.417e-14 (-1156 ulp) bit-exact False | on-face node allow error 0.00e+00 = 0.0e+00 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  r3 A   dt24/2: n_pinch= 6444 | accumulated - y_b,end = +1.147e-13 (+2066 ulp) bit-exact False | on-face node allow error 5.11e-10 = 2.9e-08 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  r3 A   dt24/4: n_pinch=12888 | accumulated - y_b,end = -2.430e-13 (-4378 ulp) bit-exact False | on-face node allow error 0.00e+00 = 0.0e+00 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  r3 A25 dt36  : n_pinch= 2938 | accumulated - y_b,end = +7.472e-14 (+1346 ulp) bit-exact False | on-face node allow error 2.49e-10 = 1.4e-08 v_b | rule y_blade = y_b,end: residual 0 (bit-exact True)
+  ulp(0.44) = 5.551e-17
+
+[g5] per-phase ceil(T/dt) step counts (single-phase n = ceil(T/dt) for E0 / E0t / B); min distance of T/dt to an integer
+  r2: u_pinch A 0.02920 A25 0.01975 | phase T A [1.65753, 1.0, 2.05204, 2.0] total 6.70957 | A25 [1.1211, 1.0, 1.51562, 2.0] total 5.63672 | D1 [1.65753, 4.08705, 2.05204, 2.0] total 9.79662
+     A 12-36c dt36   : [5535, 3339, 6852, 6678] = 22404  (min ceil margin 0.0254)
+     At 24c dt       : [3690, 2226, 4568, 4452] = 14936  (min ceil margin 0.1838)
+     At 24c dt/2     : [7379, 4452, 9135, 8904] = 29870  (min ceil margin 0.0677)
+     At 24c dt/4     : [14758, 8904, 18270, 17807] = 59739  (min ceil margin 0.1354)
+     A25 18-36c dt36 : [3744, 3339, 5061, 6678] = 18822  (min ceil margin 0.0480)
+     D1 12/24c dt24  : [3690, 9098, 4568, 4452] = 21808  (min ceil margin 0.0280)
+     D2 12/24c dt24  : [3690, 2226, 4568, 4452] = 14936  (min ceil margin 0.1838)
+     E0 12-36c dt36  : T = 6.70957 -> n = 22402  (ceil margin 0.3973)
+     E0t 24c dt      : T = 6.70957 -> n = 14935  (ceil margin 0.2649)
+     E0t 24c dt/2    : T = 6.70957 -> n = 29869  (ceil margin 0.4703)
+     E0t 24c dt/4    : T = 6.70957 -> n = 59738  (ceil margin 0.0594)
+     B 12c           : T = 1.0 -> n = 1113
+     B 24c           : T = 1.0 -> n = 2226
+     equivalent pinch_frac = (u_pinch - 0.8 H_REF)/H: A 0.40000 A25 0.25000
+  r3: u_pinch A 0.02550 A25 0.01550 | phase T A [1.4475, 1.0, 1.84201, 2.0] total 6.28951 | A25 [0.87985, 1.0, 1.27437, 2.0] total 5.15422 | D1 [1.4475, 4.08705, 1.84201, 2.0] total 9.37656
+     A 12-36c dt36   : [4833, 3339, 6150, 6678] = 21000  (min ceil margin 0.0300) | route u_pinch=0.0255 literal: [4833, 3339, 6150, 6678] = 21000 (same True)
+     At 24c dt       : [3222, 2226, 4100, 4452] = 14000  (min ceil margin 0.0200) | route u_pinch=0.0255 literal: [3222, 2226, 4100, 4452] = 14000 (same True)
+     At 24c dt/2     : [6444, 4452, 8200, 8904] = 28000  (min ceil margin 0.0400) | route u_pinch=0.0255 literal: [6444, 4452, 8200, 8904] = 28000 (same True)
+     At 24c dt/4     : [12888, 8904, 16400, 17807] = 55999  (min ceil margin 0.0801) | route u_pinch=0.0255 literal: [12888, 8904, 16400, 17807] = 55999 (same True)
+     A25 18-36c dt36 : [2938, 3339, 4255, 6678] = 17210  (min ceil margin 0.2442)
+     D1 12/24c dt24  : [3222, 9098, 4100, 4452] = 20872  (min ceil margin 0.0200)
+     D2 12/24c dt24  : [3222, 2226, 4100, 4452] = 14000  (min ceil margin 0.0200) | route u_pinch=0.0255 literal: [3222, 2226, 4100, 4452] = 14000 (same True)
+     E0 12-36c dt36  : T = 6.28951 -> n = 20999  (ceil margin 0.0612)
+     E0t 24c dt      : T = 6.28951 -> n = 14000  (ceil margin 0.2925)
+     E0t 24c dt/2    : T = 6.28951 -> n = 27999  (ceil margin 0.4149)
+     E0t 24c dt/4    : T = 6.28951 -> n = 55998  (ceil margin 0.1701)
+     B 12c           : T = 1.0 -> n = 1113
+     B 24c           : T = 1.0 -> n = 2226
+     equivalent pinch_frac = (u_pinch - 0.8 H_REF)/H: A 0.34127 A25 0.18254
+
+[g6] G-E0 (da) windows (T_1 = 0.041619 · W_E = 10 T_1 = 0.41619); per run: n = ceil(T/dt), dt_E = T/n, n_w = round(W_E/dt_E)
+  r2: E0 length T = T_A = 6.70957 = 16.121 W_E -> J = floor(T/W_E) = 16 -> windows j = 0..15 + end window
+     E0 dt36    : n=22402 n_w=1390 | r2 text j=0..15: 16 n_w=22240 <= n True (PASS) | general J=16: J n_w=22240 <= n and floor(n/n_w)=16 == J -> PASS | end window [21012, 22402)
+     E0t dt24   : n=14935 n_w= 926 | r2 text j=0..15: 16 n_w=14816 <= n True (PASS) | general J=16: J n_w=14816 <= n and floor(n/n_w)=16 == J -> PASS | end window [14009, 14935)
+     E0t dt24/2 : n=29869 n_w=1853 | r2 text j=0..15: 16 n_w=29648 <= n True (PASS) | general J=16: J n_w=29648 <= n and floor(n/n_w)=16 == J -> PASS | end window [28016, 29869)
+     E0t dt24/4 : n=59738 n_w=3706 | r2 text j=0..15: 16 n_w=59296 <= n True (PASS) | general J=16: J n_w=59296 <= n and floor(n/n_w)=16 == J -> PASS | end window [56032, 59738)
+     FFT bin width 1/T = 0.6203% f_1 -> period quantum +-0.310%
+  r3: E0 length T = T_A = 6.28951 = 15.112 W_E -> J = floor(T/W_E) = 15 -> windows j = 0..14 + end window
+     E0 dt36    : n=20999 n_w=1390 | r2 text j=0..15: 16 n_w=22240 <= n False (FAIL: window 15 runs past the end) | general J=15: J n_w=20850 <= n and floor(n/n_w)=15 == J -> PASS | end window [19609, 20999)
+     E0t dt24   : n=14000 n_w= 926 | r2 text j=0..15: 16 n_w=14816 <= n False (FAIL: window 15 runs past the end) | general J=15: J n_w=13890 <= n and floor(n/n_w)=15 == J -> PASS | end window [13074, 14000)
+     E0t dt24/2 : n=27999 n_w=1853 | r2 text j=0..15: 16 n_w=29648 <= n False (FAIL: window 15 runs past the end) | general J=15: J n_w=27795 <= n and floor(n/n_w)=15 == J -> PASS | end window [26146, 27999)
+     E0t dt24/4 : n=55998 n_w=3706 | r2 text j=0..15: 16 n_w=59296 <= n False (FAIL: window 15 runs past the end) | general J=15: J n_w=55590 <= n and floor(n/n_w)=15 == J -> PASS | end window [52292, 55998)
+     FFT bin width 1/T = 0.6617% f_1 -> period quantum +-0.331%
+  G-theta tail (A / A25 dt36): HOLD_FREE 6678 steps -> tail 695 (10.4%) — same in r2 and r3 (HOLD_FREE = 2.0)
+  G-theta tail (At dt24): HOLD_FREE 4452 steps -> tail 464 (10.4%) — same in r2 and r3 (HOLD_FREE = 2.0)
+  G-theta tail (At dt24/2): HOLD_FREE 8904 steps -> tail 927 (10.4%) — same in r2 and r3 (HOLD_FREE = 2.0)
+  G-theta tail (At dt24/4): HOLD_FREE 17807 steps -> tail 1853 (10.4%) — same in r2 and r3 (HOLD_FREE = 2.0)
+  P-bar_W window W = 0.05 T_pinch (r2): A / At / D1 / D2 0.08288 · A25 0.05606
+  P-bar_W window W = 0.05 T_pinch (r3): A / At / D1 / D2 0.07237 · A25 0.04399
+
+[g7] G-E0 surrogate (r2 functions unchanged; modal symplectic Euler, nominal dt, n = ceil(T/dt), n_w = round(W_E/dt))
+  r2 (T = 6.70957):
+     E0 12c dt36  : windows 16+1 of 1390 | max|<E>_j-E0|/E0 0.0662% (PASS) | FFT T/T1-1 +1.40e-03 (bin 0.62%) tol 0.167 -> PASS
+     E0 18c dt36  : windows 16+1 of 1390 | max|<E>_j-E0|/E0 0.0676% (PASS) | FFT T/T1-1 +1.40e-03 (bin 0.62%) tol 0.111 -> PASS
+     E0 24c dt36  : windows 16+1 of 1390 | max|<E>_j-E0|/E0 0.0683% (PASS) | FFT T/T1-1 +1.40e-03 (bin 0.62%) tol 0.083 -> PASS
+     E0 36c dt36  : windows 16+1 of 1390 | max|<E>_j-E0|/E0 0.0692% (PASS) | FFT T/T1-1 +1.40e-03 (bin 0.62%) tol 0.056 -> PASS
+     E0t 24c dt   : windows 16+1 of 926 | max|<E>_j-E0|/E0 0.1531% (PASS) | FFT T/T1-1 +1.45e-03 (bin 0.62%) tol 0.083 -> PASS
+     E0t 24c dt/2 : windows 16+1 of 1853 | max|<E>_j-E0|/E0 0.0382% (PASS) | FFT T/T1-1 +1.38e-03 (bin 0.62%) tol 0.083 -> PASS
+     E0t 24c dt/4 : windows 16+1 of 3705 | max|<E>_j-E0|/E0 0.0096% (PASS) | FFT T/T1-1 +1.36e-03 (bin 0.62%) tol 0.083 -> PASS
+     CE-1A +5% from step 1 5.0692% (FAIL = caught) | CE-1B +10% mid-run 9.2940% (FAIL = caught) | exact zero FFT +1.40e-03 | damped tau 0.8 + 0.1% noise FFT +0.14% (PASS) | plane-stress FFT +73.36% (FAIL = caught)
+  r3 (T = 6.28951):
+     E0 12c dt36  : windows 15+1 of 1390 | max|<E>_j-E0|/E0 0.0664% (PASS) | FFT T/T1-1 +8.53e-04 (bin 0.66%) tol 0.167 -> PASS
+     E0 18c dt36  : windows 15+1 of 1390 | max|<E>_j-E0|/E0 0.0678% (PASS) | FFT T/T1-1 +8.53e-04 (bin 0.66%) tol 0.111 -> PASS
+     E0 24c dt36  : windows 15+1 of 1390 | max|<E>_j-E0|/E0 0.0685% (PASS) | FFT T/T1-1 +8.53e-04 (bin 0.66%) tol 0.083 -> PASS
+     E0 36c dt36  : windows 15+1 of 1390 | max|<E>_j-E0|/E0 0.0694% (PASS) | FFT T/T1-1 +8.53e-04 (bin 0.66%) tol 0.056 -> PASS
+     E0t 24c dt   : windows 15+1 of 926 | max|<E>_j-E0|/E0 0.1531% (PASS) | FFT T/T1-1 +9.24e-04 (bin 0.66%) tol 0.083 -> PASS
+     E0t 24c dt/2 : windows 15+1 of 1853 | max|<E>_j-E0|/E0 0.0384% (PASS) | FFT T/T1-1 +8.53e-04 (bin 0.66%) tol 0.083 -> PASS
+     E0t 24c dt/4 : windows 15+1 of 3705 | max|<E>_j-E0|/E0 0.0096% (PASS) | FFT T/T1-1 +8.35e-04 (bin 0.66%) tol 0.083 -> PASS
+     CE-1A +5% from step 1 5.0694% (FAIL = caught) | CE-1B +10% mid-run 9.7802% (FAIL = caught) | exact zero FFT +8.53e-04 | damped tau 0.8 + 0.1% noise FFT +0.09% (PASS) | plane-stress FFT +73.71% (FAIL = caught)
+
+[g8] section 6 time estimate (r1 (d) arithmetic: kappa from Stage 2B receipts, points = half-cell seeding at SE 0.433)
+  points per disc {12: 448, 18: 1020, 24: 1804, 36: 4060} | Stage 2B receipts n=32 median 43.2116 ms/step | kappa 0.0138 .. 0.0589 ms per point-step
+  r2:
+     E0    4 runs  steps [22402]  CPU     2267 ..     9670 s
+     E0t   3 runs  steps [14935, 29869, 59738]  CPU     2603 ..    11103 s
+     A     8 runs  steps [22404]  CPU     4534 ..    19342 s
+     At    6 runs  steps [14936, 29870, 59739]  CPU     5205 ..    22207 s
+     A25   3 runs  steps [18822]  CPU     1788 ..     7628 s
+     B     4 runs  steps [1113, 2226]  CPU      125 ..      532 s
+     D1    4 runs  steps [21808]  CPU     1355 ..     5783 s
+     D2    4 runs  steps [14936]  CPU      928 ..     3961 s
+     R     4 runs  steps [13078, 16350]  CPU     2563 ..     4011 s
+     total 40 runs: CPU 21367 .. 84238 s = 5.9 .. 23.4 CPU h | longest At 24c dt/4 (59739 steps, 1804 pts) = 0.41 .. 1.76 h | 36c A 0.35 .. 1.49 h | wall (10 parallel) 0.59 .. 2.34 h
+  r3:
+     E0    4 runs  steps [20999]  CPU     2125 ..     9065 s
+     E0t   3 runs  steps [14000, 27999, 55998]  CPU     2440 ..    10408 s
+     A     8 runs  steps [21000]  CPU     4250 ..    18130 s
+     At    6 runs  steps [14000, 28000, 55999]  CPU     4879 ..    20817 s
+     A25   3 runs  steps [17210]  CPU     1635 ..     6975 s
+     B     4 runs  steps [1113, 2226]  CPU      125 ..      532 s
+     D1    4 runs  steps [20872]  CPU     1297 ..     5535 s
+     D2    4 runs  steps [14000]  CPU      870 ..     3712 s
+     R     4 runs  steps [13078, 16350]  CPU     2563 ..     4011 s
+     total 40 runs: CPU 20183 .. 79185 s = 5.6 .. 22.0 CPU h | longest At 24c dt/4 (55999 steps, 1804 pts) = 0.39 .. 1.65 h | 36c A 0.33 .. 1.39 h | wall (10 parallel) 0.56 .. 2.20 h
+
+[g9] side by side with agy (verdict COAT3A0-R2-1207 section 1 · its output [1] [2])
+  A u_pinch                    : mine 0.0255                           agy 0.0255                           same True
+  A T_A                        : mine 6.28951                          agy 6.28951                          same True
+  A n_A per phase              : mine (4833, 3339, 6150, 6678)         agy (4833, 3339, 6150, 6678)         same True
+  A n_A total                  : mine 21000                            agy 21000                            same True
+  A n_E0 (dt36)                : mine 20999                            agy 20999                            same True
+  A equiv pinch_frac           : mine 0.3413                           agy 0.3413                           same True
+  A windows                    : mine 15+1                             agy 15+1                             same True
+  A25 u_pinch                  : mine 0.0155                           agy 0.0155                           same True
+  A25 T                        : mine 5.15422                          agy 5.15422                          same True
+  A25 n total                  : mine 17210                            agy 17210                            same True
+  A25 ceil(T/dt36) (agy col)   : mine 17209                            agy 17209                            same True
+  A25 floor(T/W_E)+1 (agy col) : mine 12+1                             agy 12+1                             same True
+  phi_b A 12-48c               : mine (0.0, 0.0, 0.0, 0.0, 0.0)        agy (0.0, 0.0, 0.0, 0.0, 0.0)        same True
+  phi_b A25 12-48c             : mine (0.0, 0.0, 0.0, 0.0, 0.0)        agy (0.0, 0.0, 0.0, 0.0, 0.0)        same True
+  real-op eq A (18/24/36c)     : mine (-0.7499, -0.7499, -0.7499)      agy (-0.7499, -0.7499, -0.7499)      same True
+  (the two 'agy col' rows are columns of agy's table; in 3A-0 the E0 length follows arm A, A25 has no E0)
+
+[g10] E-10 two-face DWELL arithmetic (check_ledger_r2 [c5] formula: p = 0.08, L = 0.05, T_dwell 1.0, dt = dt36)
+  r2 (net 0.0237): R_t_est / W_b_est = 1.01 · 1.35 · 2.03 (18 / 24 / 36c)
+  r3 (net 0.02): R_t_est / W_b_est = 1.13 · 1.50 · 2.25 (18 / 24 / 36c)
