@@ -20,13 +20,13 @@ if [ "\$n" = "${1:-none}" ]; then echo "convergence NOT achieved after 300 itera
 echo "convergence has been achieved in 12 iterations"; echo "!    total energy = -1.0 Ry"
 [ "\$n" = "${2:-none}" ] || echo "JOB DONE."
 EOF
-  printf '#!/bin/bash\nshift 3; exec "$@"\n' > "$T/bin/mpirun"   # --oversubscribe -np 1 를 버리고 pw.x 실행
-  printf '#!/bin/bash\necho "0, 1234"\n' > "$T/bin/nvidia-smi"
+  printf '#!/bin/bash\necho "$2 $3" >> "%s/mpi.txt"\nshift 3; exec "$@"\n' "$T" > "$T/bin/mpirun"   # --oversubscribe -np N 를 적고 버린 뒤 pw.x 실행
+  printf '#!/bin/bash\nfor i in $(seq 0 $(( ${FAKE_NGPU:-1} - 1 ))); do echo "$i, 1234"; done\n' > "$T/bin/nvidia-smi"   # 보이는 GPU = FAKE_NGPU 장
   chmod +x "$T/bin/"*
   cat > "$T/repo/tools/lib/qe_gpu_runtime.sh" <<EOF
 qe_gpu_require() { [ "\${FAKE_RT_FAIL:-0}" = 1 ] && return 2; QE_GPU_MPIRUN=$T/bin/mpirun; }
 EOF
-  : > "$T/ran.txt"
+  : > "$T/ran.txt"; : > "$T/mpi.txt"
 }
 run() {  # $1 잡 id · 나머지 = 추가 export
   local id=$1; shift
@@ -51,4 +51,14 @@ chk 4 '[ "$rc" = 3 ]'; chk 4 '[ ! -s "$T/ran.txt" ]'; chk 4 'grep -q sha256 "$T/
 mkfake; rc=$(run 105 FAKE_RT_FAIL=1); chk 5 '[ "$rc" = 2 ]'; chk 5 '[ ! -s "$T/ran.txt" ]'
 # ⑥ 수렴했지만 JOB DONE 없이 끝 → 멈춤
 mkfake none 01_d00p00; rc=$(run 106); chk 6 '[ "$rc" = 4 ]'; chk 6 '! grep -q 02_d00p25 "$T/ran.txt"'
-rm -rf "$T"; echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]
+rm -rf "$T"; # ⑦ NGPU=2 · 보이는 GPU 2 장 → 점마다 mpirun -np 2 · node.txt 에 기록 (카드 덧붙임 1)
+mkfake; rc=$(run 701 NGPU=2 FAKE_NGPU=2); R=$T/home/work/ibb_jobs/gbsep_701
+chk 7 '[ "$rc" = 0 ]'; chk 7 '[ $(grep -c "^-np 2$" "$T/mpi.txt") = 3 ]'; chk 7 '! grep -q "^-np 1$" "$T/mpi.txt"'; chk 7 'grep -q "^NGPU=2 " "$R/node.txt"'
+# ⑧ NGPU=2 인데 보이는 GPU 1 장 → 시작 안 함 · RC=2 · 아무것도 안 돌림 (음성 · --gres 를 빠뜨린 경우)
+mkfake; rc=$(run 702 NGPU=2 FAKE_NGPU=1); R=$T/home/work/ibb_jobs/gbsep_702
+chk 8 '[ "$rc" = 2 ]'; chk 8 '[ ! -s "$T/ran.txt" ]'; chk 8 'grep -q "보이는 GPU 1 장 ≠ NGPU=2" "$R/STOPPED.txt"'; chk 8 'grep -q "^RC=2" "$R/done.txt"'
+# ⑨ NGPU 가 1–4 밖 (abc · 0 · 5) → 시작 안 함 (음성)
+for v in abc 0 5; do mkfake; rc=$(run 703 NGPU=$v FAKE_NGPU=$v); chk 9 "[ \"$rc\" = 2 ] && [ ! -s \"$T/ran.txt\" ]"; done
+# ⑩ NGPU 를 안 주면 종전 그대로 -np 1 (한 장)
+mkfake; rc=$(run 704); chk 10 '[ "$rc" = 0 ]'; chk 10 '[ $(grep -c "^-np 1$" "$T/mpi.txt") = 3 ]'
+echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]
