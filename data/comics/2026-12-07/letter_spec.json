@@ -1,0 +1,148 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [216, 137],
+      "text": "양자보안주 무더기 상한가?!\n이름에 ‘양자’만 찾으면 되잖아!",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [526, 141],
+      "text": "선배! ‘양자’ 들어간 거\n하나 바로 담아볼까요?",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [734, 142],
+      "text": "잠깐, ‘PQC’ 뜻은 알고?\n진짜 기술 있는 곳은\n일부래.",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.88,
+      "height_ratio": 0.85,
+      "dy": 1
+    },
+    {
+      "seed": [151, 523],
+      "text": "어?! 이 회사 본업엔\n‘양자’ 얘기가 1도 없는데요?",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [628, 525],
+      "text": "하마터면 이름만 보고\n냅다 살 뻔했네…!",
+      "font_size": 20,
+      "weight": "comic",
+      "spacing": 6,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [119, 918],
+      "text": "조심할게요!\n이제 진짜 본업 확실한\n‘양자’만 볼래요.",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.88,
+      "height_ratio": 0.85,
+      "dy": 1
+    },
+    {
+      "seed": [329, 913],
+      "text": "그래, 이름 말고\n실제 사업부터 확인하는\n습관이 중요해.",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.88,
+      "height_ratio": 0.85,
+      "dy": 1
+    },
+    {
+      "seed": [530, 917],
+      "text": "찾았어요! 본업 확실하고\n단골 검증 끝난 ‘양자’!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [737, 918],
+      "text": "……그건 우리 동네\n중국집 ‘양자강’이잖아.",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    }
+  ],
+  "screens": [
+    {
+      "seed": [349, 654],
+      "bg_rgba": [253, 253, 251, 255],
+      "pad_x": 6,
+      "pad_y": 10,
+      "gap": 10,
+      "badge": {
+        "text": "종목 검색",
+        "size": 12,
+        "px": 10,
+        "py": 4,
+        "radius": 6,
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "OO양자\n(예시)",
+        "size": 15,
+        "fill": [28, 25, 23, 255]
+      },
+      "value": {
+        "text": "PQC\n미확인",
+        "size": 16,
+        "fill": [185, 62, 48, 255]
+      },
+      "subtitle": {
+        "text": "주요 사업:\n부품·유통",
+        "size": 12,
+        "fill": [76, 84, 96, 255]
+      }
+    },
+    {
+      "seed": [647, 1188],
+      "bg_rgba": [255, 255, 255, 255],
+      "pad_x": 8,
+      "pad_y": 4,
+      "gap": 3,
+      "title": {
+        "text": "동네 맛집 · 양자강",
+        "size": 14,
+        "fill": [28, 25, 23, 255]
+      },
+      "subtitle": {
+        "text": "중식당 · 점심 주문 1위",
+        "size": 12,
+        "fill": [190, 68, 42, 255]
+      }
+    }
+  ],
+  "footer": "2026-12-07 09:00 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255]
+}

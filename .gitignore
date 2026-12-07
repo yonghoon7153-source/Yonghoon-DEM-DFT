@@ -11,10 +11,13 @@ data/current_release.json
 data/run_daily.lock
 data/sensor_state.json
 data/last_auto_publish.txt
+data/auto_sync_publish_state.json
+data/logs/
 data/comics/*/codex_review_*
 data/comics/*/ready_for_codex.json
 data/comics/*/storyboard.json
 data/comics/*/*_6cut_comic.jpg
+data/comics/*/raw_banana.*
 data/comics/*/panel_*.svg
 webapp/dist/
 webapp/.dist_staging/

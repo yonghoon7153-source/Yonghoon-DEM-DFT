@@ -1,0 +1,763 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07 09:01 KST",
+  "market_line": "코스피 5,241.55 (+0.00%) · 코스닥 711.39 (+0.00%) · 원/달러 1,318.0원 · 기술 조건 5/5 충족 214종목",
+  "market_flow": {
+    "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
+    "as_of_date": "2026-12-07",
+    "updated_at": "2026-12-07 09:00 KST",
+    "indices": [
+      {
+        "id": "KOSPI",
+        "name": "코스피",
+        "close": 5241.55,
+        "change_pct": 0.0,
+        "trade_date": "2026-12-07",
+        "observed_at": "12-07 09:00 KST",
+        "session": "장중"
+      },
+      {
+        "id": "KOSDAQ",
+        "name": "코스닥",
+        "close": 711.39,
+        "change_pct": 0.0,
+        "trade_date": "2026-12-07",
+        "observed_at": "12-07 09:00 KST",
+        "session": "장중"
+      },
+      {
+        "id": "USDKRW",
+        "name": "원/달러",
+        "close": 1318.0,
+        "change_pct": -0.23,
+        "trade_date": "2026-12-07",
+        "observed_at": "12-07 08:57 KST",
+        "session": "실시간/지연"
+      },
+      {
+        "id": "IXIC",
+        "name": "나스닥",
+        "close": 24186.78,
+        "change_pct": -2.37,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 07:15 KST",
+        "session": "마감"
+      },
+      {
+        "id": "INX",
+        "name": "S&P 500",
+        "close": 7297.07,
+        "change_pct": -1.47,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 06:45 KST",
+        "session": "마감"
+      },
+      {
+        "id": "SOX",
+        "name": "필라델피아 반도체",
+        "close": 9362.48,
+        "change_pct": -6.4,
+        "trade_date": "2026-12-04",
+        "observed_at": "12-05 07:15 KST",
+        "session": "마감"
+      }
+    ],
+    "breadth_and_investor_flow_eok": {
+      "KOSPI": {
+        "bizdate": "20261207",
+        "observed_at": "12-07 09:00 KST",
+        "session": "장중",
+        "source": "네이버금융/KRX",
+        "personal_eok": 0,
+        "foreign_eok": 0,
+        "institution_eok": 0,
+        "upper": 0,
+        "rise": 0,
+        "steady": 0,
+        "fall": 0,
+        "lower": 0
+      },
+      "KOSDAQ": {
+        "bizdate": "20261207",
+        "observed_at": "12-07 09:00 KST",
+        "session": "장중",
+        "source": "네이버금융/KRX",
+        "personal_eok": 0,
+        "foreign_eok": 0,
+        "institution_eok": 0,
+        "upper": 0,
+        "rise": 0,
+        "steady": 0,
+        "fall": 0,
+        "lower": 0
+      }
+    }
+  },
+  "hot_topics": [
+    {
+      "topic": "반도체·AI",
+      "heat": 16,
+      "headline": "오픈AI·엔비디아 악재에 AI 투심 급랭…삼성전자 냉각업체 인수 소식·증권가 '과도한 우려 경계'",
+      "bullets": [
+        "다올證, 삼성전자, 美 냉각업체 인수 소식에…“시너지 효과 기대”",
+        "‘3% 상승→5% 하락’ 냉온탕 오간 코스피, ‘검은 금요일’ 딛고 반등 ‘시험대’ [투자360]",
+        "[유튜브 · SBS Biz] [외신 헤드라인] \"SK하이닉스, 美 낸드 공장 계획 철회\" #shorts"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/366/0001209776",
+        "https://n.news.naver.com/mnews/article/016/0002733263",
+        "https://n.news.naver.com/mnews/article/018/0006421064",
+        "https://n.news.naver.com/mnews/article/243/0000106778",
+        "https://n.news.naver.com/mnews/article/015/0005362592"
+      ],
+      "video_ids": [
+        "rK3Smz9bTMA",
+        "WAXAB12ZF8s",
+        "MIeD5cl-YZg"
+      ],
+      "news_count": 5,
+      "video_count": 3,
+      "credibility": "높음",
+      "credibility_note": "엔비디아·오픈AI 악재에 따른 AI 투자심리 위축 및 대응 시각은 헤럴드경제·한국경제·한국경제TV·MTN 등 복수 매체·채널에서 교차 확인됐습니다. 다만 다올투자증권의 삼성전자 미국 데이터센터 냉각업체 인수 소식 관련 시너지 기대·목표주가 30만 원 유지(조선비즈), DS투자증권의 메모리 현물가 하락 과대해석 경계·LTA 확대 분석(이데일리), KB증권의 AI 토큰·매출 배분 재편 해석(한국경제), AI 애널리스트 어워즈(이코노미스트), SK하이닉스 미국 낸드 공장 계획 철회 외신 헤드라인(SBS Biz 쇼츠)은 각각 단일 매체·단일 증권사 리포트 또는 단일 방송 제목 기준 내용입니다.",
+      "overview": "지난주 금요일(4일) 코스피가 장중 3% 가까이 올랐다가 5% 넘게 급락하는 등 큰 변동성을 겪은 뒤 7일 반등 시험대에 섰습니다. 직전 4일(현지) 뉴욕증시에서 오픈AI·엔비디아 악재로 글로벌 AI 투자심리가 얼어붙었지만, 국내 증권가에서는 장기공급계약(LTA) 확대와 AI 경쟁 구도 재편을 근거로 과도한 비관을 경계하는 시각이 제시됐고, 삼성전자의 미국 데이터센터 냉각업체 인수 소식과 관련한 시너지 기대 분석도 나왔습니다.",
+      "facts": [
+        "헤럴드경제는 지난 금요일 장중 3% 가까이 상승했다가 5% 넘게 급락한 코스피가 7일 반등 시험대에 올랐으며, 오픈AI발 충격에 엔비디아의 돌발 악재까지 더해져 AI 투자심리가 급랭했다고 전했습니다.",
+        "삼성전자의 최근 미국 데이터센터 냉각업체 인수 소식과 관련해 다올투자증권은 인수가 적정성보다 시너지 효과를 기대한다며 투자의견 '매수(Buy)'와 목표주가 30만 원을 유지했습니다(조선비즈 단일 보도).",
+        "DS투자증권은 최근 메모리 반도체 현물가격 하락을 과도하게 확대 해석할 필요가 없으며, 장기공급계약(LTA) 확대와 AI 인프라 중심 수요 구조 변화가 이익 변동성을 낮춘다고 분석했습니다(이데일리 단일 보도).",
+        "KB증권은 오픈AI의 매출 목표치 하회가 AI 산업 성장 둔화를 뜻하지 않으며 주도권 경쟁 속 토큰 사용량과 매출 배분이 재편되는 과정이라고 해석했고(한국경제 단일 보도), 한편 SBS Biz 쇼츠에서는 'SK하이닉스, 美 낸드 공장 계획 철회' 외신 헤드라인이 다뤄졌습니다(단일 쇼츠 제목 기준)."
+      ],
+      "bull_vs_bear": {
+        "bull": "KB증권·DS투자증권은 AI 산업 성장세 지속과 LTA 확대에 따른 이익 변동성 완화를 근거로 단기 악재에 대한 과도한 우려를 경계했고, 삼성전자의 미국 데이터센터 냉각업체 인수 소식 관련 시너지 기대(다올투자증권)와 비중 확대 의견 방송(한국경제TV)도 제시됐습니다.",
+        "bear": "오픈AI·엔비디아 악재로 글로벌 AI 투자심리가 급랭해 미국 필라델피아 반도체지수(SOX)가 4일(현지) 9,362.48(-6.40%, 12-05 07:15 KST 마감)로 급락했고, 지난 4일 코스피 역시 5% 넘게 급락한 뒤 변동성 확대 우려와 SK하이닉스 미국 낸드 공장 계획 철회 외신 헤드라인(SBS Biz 단일 쇼츠 제목) 등이 부담 요인으로 거론됩니다."
+      },
+      "beginner_tip": "반도체·AI 업종은 단기 외신 악재와 증권사의 중장기 반론이 엇갈릴 때 장중 변동폭이 큽니다. 뉴스 헤드라인 하나만 보고 추격 매수·투매하기보다 메모리 업황 지표, 기업 공시, 5/5 기술 조건과 유동성을 함께 확인하세요."
+    },
+    {
+      "topic": "AI 보안·양자컴·비트코인",
+      "heat": 16,
+      "headline": "양자보안株 무더기 상한가 속 '진짜 PQC 기술' 옥석 가리기…보안주 순환매·코인 경계감",
+      "bullets": [
+        "양자보안株 무더기 상한가…진짜 기술 PQC 보유 기업은 일부",
+        "하나증권 \"AI 암호 위협, 국내 클라우드 업체에 수혜 전망\"",
+        "[유튜브 · SBS Biz] [외신 헤드라인] '양자컴' IBM 새 수혜주로 부상 #shorts"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/277/0005852612",
+        "https://www.yna.co.kr/view/AKR20261207022000008"
+      ],
+      "video_ids": [
+        "F5OnIiYqZww",
+        "Wz4pnv-KC-g",
+        "xSkIzfrV7rs",
+        "Ydzehm0gizc",
+        "eNUpyxHun6g",
+        "In1IVhmZ3pw"
+      ],
+      "news_count": 2,
+      "video_count": 6,
+      "credibility": "보통",
+      "credibility_note": "보안·양자컴·가상자산 관련 테마 흐름이 뉴스 2건과 유튜브 3개 채널에서 다뤄졌으나 세부 주제는 매체별로 상이합니다. 미국 NSA의 PQC 전환 권고 후 무더기 상한가 종목 중 실제 기술 보유 기업이 일부라는 지적(아시아경제)과 네이버·삼성SDS 등 국내 클라우드 수혜 전망(연합뉴스 인용 하나증권 리포트)은 각 단일 보도이며, IBM 양자컴 수혜·월가 반신반의(SBS Biz), 보안주 순환매(MTN), 비트코인 한 달새 반 토막 및 AI·QC 코멘트(한국경제TV)는 각 단일 채널 제목·방송 의견 수준으로만 확인됐습니다.",
+      "overview": "미국 국가안보국(NSA)의 양자내성암호(PQC) 전환 권고와 AI의 기존 암호체계 무력화 우려가 부각되면서 국내 양자보안 관련주가 무더기 상한가를 기록한 바 있고(7일 08:00 기사 보도 기준), 국내 클라우드 업체 수혜 전망까지 나왔습니다. 다만 관련 뉴스는 2건, 유튜브 영상은 6편으로 방송·테마 비중이 높으며, 실제 PQC 기술 보유 기업이 일부에 그친다는 옥석 가리기 지적과 월가의 신중론·가상자산 변동성 경계도 함께 제기됩니다.",
+      "facts": [
+        "미국 국가안보국(NSA)이 양자내성암호(PQC) 전환을 서두르라고 권고한 뒤 국내 양자보안 관련주가 무더기로 상한가를 기록했으나(7일 08:00 보도 기준), 해외 양자보안칩 개발 수주나 공기업 전용회선 암호전송장비 등 실질 기술을 보유한 기업은 일부라는 분석이 나왔습니다(아시아경제 단일 보도).",
+        "하나증권은 AI 기술이 기존 암호체계를 무력화할 수 있다는 우려가 커지면서 네이버, 삼성SDS 등 국내 클라우드 업체에 수혜가 기대된다고 전망했습니다(연합뉴스 단일 보도).",
+        "유튜브 방송에서는 IBM의 양자컴퓨터 새 수혜주 부상(SBS Biz), 사이버보안주 반짝 급등에 대한 월가의 반신반의 시각(SBS Biz), 오픈AI·엔비디아 충격 속 보안주 언급(한국경제TV), 보안주 순환매 지속 여부 점검(MTN 머니투데이방송) 등 채널별로 세부 주제가 나뉘어 다뤄졌습니다.",
+        "한국경제TV 아침 시황 방송('#당잠사'·한상춘 논설위원 코너) 제목에서는 '비트코인, 한 달새 반 토막' 및 AI·양자컴(QC) 사태와 가상자산 관련 논평이 다뤄졌습니다(단일 채널 제목·논평 기준)."
+      ],
+      "bull_vs_bear": {
+        "bull": "미국 NSA의 PQC 전환 권고와 AI 보안 위협 확대가 양자내성암호 및 국내 클라우드 보안 인프라(네이버·삼성SDS 등)의 중장기 수요 모멘텀으로 부각됐습니다.",
+        "bear": "테마성 무더기 상한가 종목 중 실제 PQC 기술·수주 이력을 갖춘 기업이 일부라는 지적(아시아경제 단일 보도)과 월가의 사이버보안주 반짝 급등 경계(SBS Biz 단일 쇼츠), '비트코인, 한 달새 반 토막' 등 가상자산 변동성 언급(한국경제TV '#당잠사' 방송 제목 기준)처럼 테마 급등락 위험이 큽니다."
+      },
+      "beginner_tip": "양자보안·테마성 상한가 종목은 실체 없는 동반 급등 뒤 급락하는 경우가 많습니다. 실제 수주·매출·재무 건전성을 확인하고 단기 급등(🔥) 경고 종목 추격은 피하세요."
+    },
+    {
+      "topic": "환율·금리·거시",
+      "heat": 14,
+      "headline": "이번 주 美 FOMC·CPI·국내 만기일 겹친 '슈퍼 위크'…코스피 5,200선 방어 시험대",
+      "bullets": [
+        "\"5000선 또 깨지는 거 아냐?\"…월요일 코스피 '살얼음판', 이번 주가 더 무서운 이유",
+        "美AI·반도체주 급락…코스피, 5200선 방어 시험대[굿모닝 증시]",
+        "[유튜브 · SBS Biz] [외신 헤드라인] TSMC, 美 현지화 속도…1천억 달러 추가 투자 #shorts"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/014/0005615070",
+        "https://n.news.naver.com/mnews/article/277/0005852624",
+        "https://n.news.naver.com/mnews/article/018/0006421047",
+        "https://www.yna.co.kr/view/AKR20261207021200008",
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdjRUYTBhaENEMUVybzVmYkRkNDVxaURXTXJzQzRGLUhVTE1pY1ctb2xlSjlkX3RxUk5rd25hdnRFaTZ6V1hhWHg2SGhsT2FoQkpCN09JNVYzZmI3NmJ6ZHZWd1VZTFZMQmFGb05uYlNmVDZQVmhIU25uUk5Xa3dfNw?oc=5"
+      ],
+      "video_ids": [
+        "1yvOiCHKgLo",
+        "6_SVWwauEO0"
+      ],
+      "news_count": 5,
+      "video_count": 2,
+      "credibility": "높음",
+      "credibility_note": "이번 주 미국 연방공개시장위원회(FOMC) 기준금리 결정과 소비자물가지수(CPI) 발표가 겹친 대형 거시 이벤트 일정은 파이낸셜뉴스·아시아경제·조선일보 3곳에서 교차 확인됐습니다(한국경제TV는 FOMC·반도체 실적 및 미·일·영 금리 인상 전망 언급). 다만 미국 11월 고용 감소에 따른 12월 50bp 빅스텝 우려 완화·점도표 주목(연합뉴스), 코스피 5,000선 아래 매수 구간 및 연준 은행 규제 완화 주목(이데일리), 브로드컴 실적·국내 선물·옵션 동시 만기(아시아경제)는 각 매체별 보도 내용입니다. 코스피(12-07 09:00 KST 장중)·원/달러 환율(12-07 08:57 KST 실시간/지연) 수치는 네이버 금융 경유 데이터 기준입니다.",
+      "overview": "지난 금요일(4일) 5%대 급락 마감한 코스피가 미국 반도체주 급락 여파 속에 7일 오전 코스피 5,241.55(12-07 09:00 KST 장중 +0.00%, 원/달러 1,318.0원 12-07 08:57 KST 실시간/지연 -0.23%)로 개장하며 5,200선 방어 시험대에 올랐습니다. 이번 주에는 미국 FOMC와 소비자물가지수(CPI), 브로드컴 실적 발표에 국내 선물·옵션 동시 만기까지 몰려 있어 거시 일정에 따른 변동성 경계감이 커졌습니다.",
+      "facts": [
+        "네이버 금융 경유 시장 데이터 기준 7일 09:00 KST 장중 코스피는 5,241.55(+0.00%), 코스닥은 711.39(+0.00%)이며, 08:57 KST 실시간/지연 기준 원/달러 환율은 1,318.0원(-0.23%)을 기록했습니다.",
+        "지난 4일 6거래일 만에 5%대 급락한 코스피가 미국 반도체주 급락 여파까지 맞은 가운데, 이번 주 미국 FOMC 기준금리 결정·CPI 발표·브로드컴 실적·국내 선물·옵션 동시 만기가 겹쳐 장중 변동성이 커질 수 있다는 분석이 복수 매체에서 나왔습니다(파이낸셜뉴스·아시아경제·조선일보).",
+        "미국 11월 고용이 예상과 달리 크게 감소하면서 연준의 12월 50bp(0.50%p) 빅스텝 우려는 완화됐으나 점도표에 주목해야 한다는 증권사 분석이 전해졌습니다(연합뉴스 단일 보도).",
+        "일각에서는 미국 장기금리 5%대에도 연준의 은행 규제 완화를 주목해야 하며 코스피 5,000선 아래는 매수 구간이라는 주장이 나왔고(이데일리 단일 보도), 한국경제TV 방송 제목에서는 미·일·영 기준금리 인상 전망과 FOMC·반도체 실적이 함께 언급됐습니다(단일 채널 제목 기준)."
+      ],
+      "bull_vs_bear": {
+        "bull": "미국 11월 고용 감소로 12월 50bp 빅스텝 우려가 일부 완화된 점(연합뉴스)과 원/달러 환율 소폭 하락(1,318.0원, -0.23%, 12-07 08:57 KST 실시간/지연), 연준의 은행 규제 완화 주목 시각(이데일리)이 완화 요인으로 거론됩니다.",
+        "bear": "이번 주 미국 FOMC·CPI·브로드컴 실적과 국내 선물·옵션 동시 만기 일정이 한꺼번에 몰려 있고, 미·일·영 금리 변수 우려(한국경제TV)로 코스피 5,200선 및 5,000선 방어 여부가 시험대에 올랐습니다."
+      },
+      "beginner_tip": "FOMC, CPI, 선물·옵션 동시 만기가 겹친 주간에는 발표 전후로 지수와 환율이 급변하기 쉽습니다. 거시 일정 발표 전 레버리지나 무리한 단기 방향성 베팅은 자제하세요."
+    },
+    {
+      "topic": "미국증시·글로벌",
+      "heat": 14,
+      "headline": "나스닥 -2.37%·엔비디아 악재에도 삼전닉스 프리마켓 1%대 반등…'버핏식 주주환원' 재조명",
+      "bullets": [
+        "삼전닉스 프리마켓 1~2%대 상승…오픈AI·엔비디아 악재 이겨낼까",
+        "美 AI 약세에도 프리마켓서 삼전닉스 1%대 강세",
+        "[유튜브 · 삼프로TV] K반도체 관세 300% 협박…유탄 맞은 솔리다임 | 수주 감소 먹구름…호황 끝에 선 K조선·방산 | 권순우 삼프로TV 취재팀장 [뉴스3]"
+      ],
+      "news_urls": [
+        "https://n.news.naver.com/mnews/article/029/0003063072",
+        "https://n.news.naver.com/mnews/article/003/0014366538",
+        "https://n.news.naver.com/mnews/article/018/0006421050",
+        "https://n.news.naver.com/mnews/article/366/0001209771"
+      ],
+      "video_ids": [
+        "f6iQdgSCGks",
+        "ugU9kp25D0c",
+        "oP3LXQCPbLw"
+      ],
+      "news_count": 4,
+      "video_count": 3,
+      "credibility": "높음",
+      "credibility_note": "4일(현지) 뉴욕증시 지수 마감(S&P 500 12-05 06:45 KST, 나스닥·SOX 12-05 07:15 KST)은 네이버 금융 경유 해외 지수 기준입니다. 엔비디아·AI 악재에 따른 뉴욕증시 하락은 이데일리·삼프로TV·MTN에서 확인됐고, 이 중 10-Q 제출 지연은 이데일리·삼프로TV 2곳, 오픈AI 매출 부진 우려·미 법무장관 발언은 이데일리 단일 보도 기준입니다. 7일 오전 국내 프리마켓에서 삼성전자·SK하이닉스 1~2%대 반발 강세는 디지털타임스·뉴시스 2곳에서 교차 확인됐습니다. 다만 지난 1일 별세한 워런 버핏 기준 국내 주주환원주 분석(조선비즈)과 K반도체 관세 300%·조선/방산 수주 우려 코멘트(삼프로TV)는 각 단일 매체·방송 기준입니다.",
+      "overview": "4일(현지) 뉴욕증시가 엔비디아·AI 악재로 일제히 하락(나스닥 -2.37% 12-05 07:15 KST 마감, S&P 500 -1.47% 12-05 06:45 KST 마감, 필라델피아 반도체 -6.40% 12-05 07:15 KST 마감)했지만, 7일 아침 국내 프리마켓에서는 삼성전자·SK하이닉스가 단기 급락에 따른 반발매수세 유입으로 1~2%대 강세를 보였습니다. 한편 지난 1일 작고한 워런 버핏의 투자 기준에 주주환원을 결합한 국내 방어주 분석과 글로벌 반도체 관세·조선/방산 업황 점검도 주목받았습니다.",
+      "facts": [
+        "4일(현지) 네이버 금융 경유 해외 지수 마감 시세 기준 S&P 500은 7,297.07(-1.47%, 12-05 06:45 KST 마감), 나스닥은 24,186.78(-2.37%, 12-05 07:15 KST 마감), 필라델피아 반도체지수(SOX)는 9,362.48(-6.40%, 12-05 07:15 KST 마감)로 하락 마감했습니다.",
+        "뉴욕증시 하락 배경으로 엔비디아·AI 악재가 이데일리·삼프로TV·MTN 3곳에서 확인됐으며, 구체적으로 엔비디아의 10-Q 분기보고서 제출 지연은 이데일리·삼프로TV 2곳에서, 오픈AI 매출 부진 우려 및 미 법무장관의 '엔비디아 위법 증거 없음' 발언과 내부통제·대중 수출 불확실성은 이데일리(카드 4 내 단일 보도)에서 전해졌습니다.",
+        "7일 오전 8시 직후 국내 프리마켓에서 삼성전자·SK하이닉스는 단기 급락에 따른 반발매수세와 미국 11월 고용지표 부진 영향 등으로 1~2%대 동반 강세를 나타냈습니다(디지털타임스·뉴시스 교차 확인).",
+        "조선비즈는 지난 1일 작고한 워런 버핏의 투자 기준에 주주환원 수준이 높은 국내 기업을 결합했을 때 급락장에서 방어력이 컸다는 분석을 전했고(단일 보도), 삼프로TV에서는 K반도체 관세 300% 협박·솔리다임 및 K조선·방산 수주 감소 우려가 다뤄졌습니다(단일 방송)."
+      ],
+      "bull_vs_bear": {
+        "bull": "단기 급락 이후 삼성전자·SK하이닉스 프리마켓에 1~2%대 반발매수세가 유입됐으며(디지털타임스·뉴시스), 급락장에서 주주환원이 탄탄한 기업들이 상대적으로 방어력을 보였다는 분석도 주목받았습니다(조선비즈).",
+        "bear": "엔비디아의 10-Q 제출 지연 및 대중국 수출·내부통제 불확실성, 오픈AI 매출 우려, 나아가 K반도체 관세 위협(삼프로TV) 등 대외 불확실성이 완전히 해소되지 않았습니다."
+      },
+      "beginner_tip": "프리마켓(장전 시간외) 등락은 정규장보다 거래량이 적어 방향이 바뀔 수 있습니다. 장 시작 후 정규장 수급과 거래량을 반드시 확인하고, 급락장 방어력이 높은 재무·주주환원 지표도 참고하세요."
+    },
+    {
+      "topic": "코스피·코스닥 지수",
+      "heat": 6,
+      "headline": "09:00 장 초반 코스피 5,241·코스닥 711 보합 출발…유튜브 '투매 자제·유동성' 점검",
+      "bullets": [
+        "[유튜브 · MTN 머니투데이방송] [단야선생의 단칼전략] 외국인, 양시장 장 중 매도 축소...산물 매수 확대 / 머니투데이방송 (증시, 증권)"
+      ],
+      "news_urls": [],
+      "video_ids": [
+        "1nYScWVZjC0",
+        "kiapk5DKsnk",
+        "IJind21JXt8"
+      ],
+      "news_count": 0,
+      "video_count": 3,
+      "credibility": "주의",
+      "credibility_note": "이 토픽에는 오늘 수집된 텍스트 뉴스가 0건이며, 유튜브 증권방송 3편(MTN 머니투데이방송 2편·삼프로TV 1편)의 제목·방송 의견만으로 구성돼 교차 확인된 기사 근거가 부족합니다. 지수 수치는 12-07 09:00 KST 장중 시세(개장 직후라 당일 외국인·기관 수급 및 등락 종목 수는 0으로 미집계) 기준입니다.",
+      "overview": "7일 오전 9시 00분 KST 기준 코스피는 5,241.55(+0.00%), 코스닥은 711.39(+0.00%)로 직전 종가 수준에서 출발했습니다(개장 직후 시점이라 당일 투자자별 순매수·상승/하락 종목 수는 아직 0으로 집계). 오늘 이 항목에 묶인 뉴스 기사는 없으며, 유튜브 방송 3편에서 선조정 이후 투매 대신 대응 섹터 고민, 장중 수급 흐름, 내년 시장의 핵심 변수인 유동성 점검이 다뤄졌습니다.",
+      "facts": [
+        "네이버 금융 경유 KRX 장중 데이터(12-07 09:00 KST) 기준 코스피는 5,241.55(+0.00%), 코스닥은 711.39(+0.00%)이며, 장 시작 정각 시점이라 당일 개인·외국인·기관 수급과 상승·하락 종목 수는 아직 0으로 표기됐습니다.",
+        "금일 수집된 텍스트 뉴스 기사 중 '코스피·코스닥 지수' 단독 분류 기사는 0건입니다.",
+        "MTN 머니투데이방송 2편에서는 '외국인, 양시장 장 중 매도 축소·선물(원제목 오기: 산물) 매수 확대' 전략과 '선조정 코스피! 투매 대신 추가 매수 할 섹터 고민' Q&A가 편성됐습니다(단일 채널 방송).",
+        "삼프로TV 글로벌 인터뷰(성상현 ABP자산운용 전무 출연)에서는 '증시를 움직이는 건 결국 유동성…내년 시장의 핵심 변수는 따로 있다?'를 주제로 내년 시장 변수를 다뤘습니다(단일 채널 방송 제목 기준)."
+      ],
+      "bull_vs_bear": {
+        "bull": "유튜브 방송(MTN 머니투데이방송)에서는 선조정 구간에서 무작정 투매하기보다 수급 변화와 추가 매수 가능 섹터를 선별하려는 시각이 제시됐습니다.",
+        "bear": "텍스트 뉴스 교차 근거 없이 개장 직후(09:00 KST) 수급 데이터가 미집계 상태이며, 글로벌 유동성 변수와 지난주 급락 이후의 투자심리 불안이 남아 있습니다."
+      },
+      "beginner_tip": "장 시작 직후(09:00)에는 전일 종가·시초가와 외국인·기관 수급 집계가 아직 반영되지 않았을 수 있습니다. 장중 수급 방향과 지수 안착 여부를 최소 장 초반 30분~1시간 이후에 확인하는 것이 안전합니다."
+    }
+  ],
+  "news": [
+    {
+      "title": "코람코 등 리츠 ‘자전거래’ 논란에 주가 급락, 주주들 피해 호소",
+      "summary": "3줄 요약 ㆍ코람코, 대주주 LF 측 안양물류센터 2700억원 매입 ㆍ한화리츠도 대주주 계열 한화손보 사옥 815억원 매입 ㆍ주주가 가격 적정성 따져볼 자료 회사 설명뿐 ‘상장 리츠(부동산투자회사)’가 운용사 대주주",
+      "source": "조선일보",
+      "published": "2026-12-07 08:53",
+      "url": "https://n.news.naver.com/mnews/article/023/0004013839",
+      "topic": "기타 증시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "키움운용, 'KIWOOM 미국반도체TOP10커버드콜 ETF' 8일 상장",
+      "summary": "키움투자자산운용은 8일 미국 반도체 대표 10개 기업에 집중 투자하면서 개별주식 옵션을 활용해 월배당을 추구하는 'KIWOOM 미국반도체TOP10커버드콜' 상장지수펀드(ETF)를 신규 상장한다고 7일 밝혔다. 이 상",
+      "source": "아시아경제",
+      "published": "2026-12-07 08:45",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852664",
+      "topic": "화장품·소비·실적",
+      "origin": "naver_main"
+    },
+    {
+      "title": "iM證 “LS, 美 BAAJA 법의 최대 수혜자…목표가는 30만원으로 하향\"",
+      "summary": "iM증권이 7일 LS가 미국 초당적 에너지 인프라 인허가 개혁법안(BAAJA)의 최대 수혜 기업이 될 것으로 분석했다. 인공지능(AI) 데이터센터 확산으로 전력 인프라 투자가 확대되는 가운데 관련 인허가 절차까지 간",
+      "source": "조선비즈",
+      "published": "2026-12-07 08:44",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209781",
+      "topic": "조선·방산·전력",
+      "origin": "naver_main"
+    },
+    {
+      "title": "\"5000선 또 깨지는 거 아냐?\"…월요일 코스피 '살얼음판', 이번 주가 더 무서운 이유",
+      "summary": "지난 금요일(4일) 6거래일 만에 5%대 급락한 코스피가 미국 반도체주 폭락의 여파까지 떠안게 되자 개인투자자들의 긴장감이 커지고 있다. 특히 이번 주에는 미국 연방공개시장위원회(FOMC)와 소비자물가지수(CPI)",
+      "source": "파이낸셜뉴스",
+      "published": "2026-12-07 08:43",
+      "url": "https://n.news.naver.com/mnews/article/014/0005615070",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "자본시장대전환위, 첫 메시지로 다올證 인수 비판…“주주 간 불평등”",
+      "summary": "첫 회의 나흘 만에 공식 입장 발표 자본시장대전환위원회가 유진투자증권의 다올투자증권 경영권 인수를 두고 일반주주의 이익이 공평하게 대우받지 못했다며 공개적으로 문제를 제기했다. 지난 3일 김용범 위원장 주재로 첫 회",
+      "source": "조선비즈",
+      "published": "2026-12-07 08:39",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209777",
+      "topic": "기타 증시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "다올證, 삼성전자, 美 냉각업체 인수 소식에…“시너지 효과 기대”",
+      "summary": "다올투자증권은 7일 최근 미국 데이터센터 냉각업체를 인수한다는 소식이 돈 삼성전자에 대해 인수가의 적정성보다는 시너지 효과를 기대한다고 분석했다. 투자 의견 ‘매수(Buy)’와 목표 주가 30만원을 유지했다. 삼성전",
+      "source": "조선비즈",
+      "published": "2026-12-07 08:38",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209776",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "대전환위 첫 공식 행보…\"다올證 인수, 주주 간 불평등 사례\"",
+      "summary": "자본시장 대전환위원회(대전환위)가 유진투자증권의 다올투자증권 경영권 인수 거래에 대해 주주 간 불평등을 초래하는 사례라며 우려를 표명했다. 지배주주만 높은 가격에 주식을 매각할 수 있는 구조가 코리아 디스카운트(한국",
+      "source": "뉴스1",
+      "published": "2026-12-07 08:35",
+      "url": "https://n.news.naver.com/mnews/article/421/0009329675",
+      "topic": "기타 증시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "‘3% 상승→5% 하락’ 냉온탕 오간 코스피, ‘검은 금요일’ 딛고 반등 ‘시험대’ [투자360]",
+      "summary": "장중 3% 가까이 상승했다가 5% 넘게 급락하는 등 극심한 변동성을 보인 코스피가 7일 반등 시험대에 올랐다. 오픈AI발(發) 충격에 엔비디아의 돌발 악재까지 더해지며 인공지능(AI) 투자심리가 급랭한 가운데 지난주",
+      "source": "헤럴드경제",
+      "published": "2026-12-07 08:35",
+      "url": "https://n.news.naver.com/mnews/article/016/0002733263",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "삼전닉스 프리마켓 1~2%대 상승…오픈AI·엔비디아 악재 이겨낼까",
+      "summary": "지난 주말 뉴욕증시에서 인공지능(AI) 관련주가 일제히 급락했음에도 7일 프리마켓에서 삼성전자와 SK하이닉스가 동반 강세를 나타내고 있다. 단기 급락에 따른 반발매수세와 함께 미국 11월 고용지표 부진으로 연방준비제",
+      "source": "디지털타임스",
+      "published": "2026-12-07 08:17",
+      "url": "https://n.news.naver.com/mnews/article/029/0003063072",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "\"메모리 반도체 현물가 하락…LTA 확대로 이익 변동성 낮춰\"-DS",
+      "summary": "DS투자증권은 7일 최근 메모리 반도체 현물가격 하락을 과도하게 확대 해석할 필요가 없다며, 장기공급계약(LTA·Long-Term Agreement) 확대와 인공지능(AI) 인프라 중심의 수요 구조 변화로 과거 다운",
+      "source": "이데일리",
+      "published": "2026-12-07 08:14",
+      "url": "https://n.news.naver.com/mnews/article/018/0006421064",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "美AI·반도체주 급락…코스피, 5200선 방어 시험대[굿모닝 증시]",
+      "summary": "코스피가 미국 반도체주 급락 여파로 추가 하락 압력을 받을 전망이다. 이번 주 미국 기준금리 결정과 물가 지표, 브로드컴 실적 발표가 한날에 몰린 데다 국내 선물·옵션 동시 만기도 겹쳐 장중 변동성이 커질 수 있다는",
+      "source": "아시아경제",
+      "published": "2026-12-07 08:11",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852624",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "美 AI 약세에도 프리마켓서 삼전닉스 1%대 강세",
+      "summary": "삼성전자와 SK하이닉스가 프리마켓에서 1%대 강세를 나타내고 있다. 지난 주말 뉴욕증시에서 인공지능(AI) 관련주가 하락했지만 반발매수세가 유입되고 있는 것으로 풀이된다. 7일 오전 8시1분 현재 삼성전자는 전 거래",
+      "source": "뉴시스",
+      "published": "2026-12-07 08:08",
+      "url": "https://n.news.naver.com/mnews/article/003/0014366538",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "에코프로비엠, 2028년 펀더멘털 풀 체인지…니켈 제련이 이익 절반-NH",
+      "summary": "NH투자증권이 에코프로비엠(247540)에 대해 이익 구성이 바뀌는 만큼 평가 방식을 바꿔야 한다며 목표주가를 24만원에서 12만5000원으로 낮췄다. 다만 니켈 제련 사업이 본격 반영되는 2028년에는 실적이 시장",
+      "source": "이데일리",
+      "published": "2026-12-07 08:05",
+      "url": "https://n.news.naver.com/mnews/article/018/0006421057",
+      "topic": "2차전지·자동차",
+      "origin": "naver_main"
+    },
+    {
+      "title": "343명 애널리스트 분석·예측력…AI가 평가했다 [2026 AI 애널리스트 어워즈]",
+      "summary": "“인공지능(AI)으로 애널리스트의 분석력과 예측력 등을 평가하기 때문에 주니어 애널리스트도 수상을 하게 됐다.”(2025년 12월 2일 열린 제1회 AI 애널리스트 어워즈 수상자의 수상 소감 중) 가 지난해 처음 연",
+      "source": "이코노미스트",
+      "published": "2026-12-07 08:00",
+      "url": "https://n.news.naver.com/mnews/article/243/0000106778",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "양자보안株 무더기 상한가…진짜 기술 PQC 보유 기업은 일부",
+      "summary": "미국 국가안보국(NSA)이 양자내성암호(PQC) 전환을 서두르라고 권고한 뒤 국내 양자보안 관련주가 무더기로 상한가를 기록했다. 오른 종목 가운데는 해외에서 양자보안칩 개발을 수주하거나 공기업 전용회선에 암호전송장비",
+      "source": "아시아경제",
+      "published": "2026-12-07 08:00",
+      "url": "https://n.news.naver.com/mnews/article/277/0005852612",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "naver_main"
+    },
+    {
+      "title": "엔비디아 악재에 뉴욕증시 일제히 하락…나스닥 2.37%↓[뉴스새벽배송]",
+      "summary": "엔비디아의 분기보고서 제출 지연과 오픈AI의 매출 부진 우려에 인공지능(AI) 투자 불안이 다시 커지고 있다. 미국 법무장관은 주말 엔비디아의 위법 증거가 없다고 밝혔지만, 내부통제와 대중국 반도체 수출 관련 불확실",
+      "source": "이데일리",
+      "published": "2026-12-07 07:54",
+      "url": "https://n.news.naver.com/mnews/article/018/0006421050",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "삼전닉스 '날벼락' 맞았는데…\"지금 사라\" 반전 전망의 이유",
+      "summary": "KB증권은 7일 오픈AI의 매출 목표치 하회가 인공지능(AI) 산업의 성장 둔화를 의미하는 것은 아니라고 분석했다. AI 모델의 주도권 경쟁이 격화하면서 개별 기업의 시장의 토큰 사용량과 매출 배분이 재편되는 과정이",
+      "source": "한국경제",
+      "published": "2026-12-07 07:50",
+      "url": "https://n.news.naver.com/mnews/article/015/0005362592",
+      "topic": "반도체·AI",
+      "origin": "naver_main"
+    },
+    {
+      "title": "\"코스피 5000 아래선 매수…금리 5% 뒤 연준 규제 완화 봐야\"",
+      "summary": "이번 주 초 코스피가 다시 5000선을 시험할 수 있지만 5000선 아래는 매수 구간이라는 주장이 나왔다. 미국 장기금리가 5%대에 머물고 있지만 그 뒤편에서 진행되는 미국 연방준비제도(연준)의 은행 규제 완화가 증",
+      "source": "이데일리",
+      "published": "2026-12-07 07:50",
+      "url": "https://n.news.naver.com/mnews/article/018/0006421047",
+      "topic": "환율·금리·거시",
+      "origin": "naver_main"
+    },
+    {
+      "title": "LS證 “코스피 5000선 밑은 매수 구간…반도체보다 전력·원전 주목”",
+      "summary": "최근 반등하던 코스피가 다시 급락하며 5000선을 위협할 가능성이 커진 가운데 지수가 5000선 아래로 내려가면 매수 기회로 삼아야 한다는 분석이 나왔다. 미국의 긴축적인 통화정책에도 은행 자본 규제 완화가 증시 하",
+      "source": "조선비즈",
+      "published": "2026-12-07 07:48",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209772",
+      "topic": "조선·방산·전력",
+      "origin": "naver_main"
+    },
+    {
+      "title": "코스피 반토막 날 때 3%만 빠졌다…한국서 통하는 ‘버핏식 투자’ 조건",
+      "summary": "지난 1일 작고한 ‘투자의 귀재’ 워런 버핏의 투자 방식을 국내 증시에 적용할 때 주주환원에 주목해야 한다는 분석이 나왔다. 버핏의 투자 기준을 충족한 국내 종목 가운데 주주환원 수준이 높은 기업에 투자했을 경우 시",
+      "source": "조선비즈",
+      "published": "2026-12-07 07:43",
+      "url": "https://n.news.naver.com/mnews/article/366/0001209771",
+      "topic": "미국증시·글로벌",
+      "origin": "naver_main"
+    },
+    {
+      "title": "하이트진로, 용산에 '테라 리얼펍'…생산 7일 이내 생맥주 판매",
+      "summary": "(서울=연합뉴스) 김세린 기자 = 하이트진로[000080]는 서울 용산구 용리단길에서 생산한 지 7일 이내의 테라 생맥주만 판매하는 특화 매장 ...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:56",
+      "url": "https://www.yna.co.kr/view/AKR20261207023000030",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "자본시장대전환위 \"다올證 지분거래 우려…제도개선 추진\"",
+      "summary": "(서울=연합뉴스) 강수련 기자 = 자본시장대전환위원회는 유진투자증권[001200]의 다올투자증권[030210] 인수와 관련 \"'대주주의 1주는 ...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:52",
+      "url": "https://www.yna.co.kr/view/AKR20261207023500002",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "증권사 \"美 고용 감소에 12월 빅스텝 우려 완화…점도표 주목\"",
+      "summary": "(서울=연합뉴스) 강수지 기자 = 미국의 11월 고용이 예상과 달리 큰 폭 감소하면서 연방준비제도(Fed)의 이달 50bp(1bp=0.01%포인...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:52",
+      "url": "https://www.yna.co.kr/view/AKR20261207021200008",
+      "topic": "환율·금리·거시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "부산시, 도시개발사업 취득세 누락분 찾아 80억원 추가 부과",
+      "summary": "(부산=연합뉴스) 김선호 기자 = 부산시가 도시개발사업 토지의 취득세 과세표준에서 누락된 기반시설 설치비용을 찾아내 취득세 약 80억원을 추가 ...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:49",
+      "url": "https://www.yna.co.kr/view/AKR20261207014300051",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "코스피, 반등 지속 시험대…美 기준금리, 소비자물가 발표되는 ‘수퍼 목요일’이 관건",
+      "summary": "코스피, 반등 지속 시험대…美 기준금리, 소비자물가 발표되는 ‘수퍼 목요일’이 관건 조선일보",
+      "source": "조선일보",
+      "published": "2026-12-07 08:43",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdjRUYTBhaENEMUVybzVmYkRkNDVxaURXTXJzQzRGLUhVTE1pY1ctb2xlSjlkX3RxUk5rd25hdnRFaTZ6V1hhWHg2SGhsT2FoQkpCN09JNVYzZmI3NmJ6ZHZWd1VZTFZMQmFGb05uYlNmVDZQVmhIU25uUk5Xa3dfNw?oc=5",
+      "topic": "환율·금리·거시",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "하나증권 \"AI 암호 위협, 국내 클라우드 업체에 수혜 전망\"",
+      "summary": "(서울=연합뉴스) 조현영 기자 = 하나증권은 최근 인공지능(AI) 기술이 기존 암호체계를 무력화할 수 있다는 우려가 커지면서 네이버, 삼성SDS...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:42",
+      "url": "https://www.yna.co.kr/view/AKR20261207022000008",
+      "topic": "AI 보안·양자컴·비트코인",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "벤슨, 서울 시청역 인근에 30호점…\"내년 100개 매장 목표\"",
+      "summary": "(서울=연합뉴스) 김세린 기자 = 아워홈은 오는 14일 서울 중구 시청역 인근에 아이스크림 브랜드 '벤슨' 30호점을 열고 내년 가맹사업을 통해...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:42",
+      "url": "https://www.yna.co.kr/view/AKR20261207020700030",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "신한증권 \"서브컬처, IP 경제적 가치 확대…비중확대 의견 유지\"",
+      "summary": "(서울=연합뉴스) 고은지 기자 = 신한투자증권은 7일 \"서브컬처 산업은 소비 접점 다변화로 지식재산권(IP)의 경제적 가치가 확대됐다\"며 해당 ...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:41",
+      "url": "https://www.yna.co.kr/view/AKR20261207022500008",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    },
+    {
+      "title": "[일본 특징주] 키옥시아 목표가 줄줄이 하향...2.2조엔 자사주 매입이 버팀목 될까",
+      "summary": "[일본 특징주] 키옥시아 목표가 줄줄이 하향...2.2조엔 자사주 매입이 버팀목 될까 뉴스핌",
+      "source": "뉴스핌",
+      "published": "2026-12-07 08:41",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1jTUZ2TXh2NUJYLW1jVXZsdllhN0tMYXc0ZUc0M3kzMmpjNVBjVHFhSC1PVzdGam80UjhUMndWUkx5T3Z5WHBlSW9kY0pPVmcybjZWbld5WnJja2FK?oc=5",
+      "topic": "화장품·소비·실적",
+      "origin": "구글뉴스 국내증시"
+    },
+    {
+      "title": "\"어르신 2천685명 일자리 사라져\"…전주시 본예산 복원 촉구",
+      "summary": "(전주=연합뉴스) 김동철 기자 = 전북 전주시의회 교섭단체인 혁신진보시민연대는 7일 성명을 내고 \"추경을 기다리지 말고 2027년도 본예산 심의...",
+      "source": "연합뉴스 경제",
+      "published": "2026-12-07 08:39",
+      "url": "https://www.yna.co.kr/view/AKR20261207021600055",
+      "topic": "기타 증시",
+      "origin": "연합뉴스 경제"
+    }
+  ],
+  "youtube": [
+    {
+      "title": "[외신 헤드라인] WSJ \"주식 공급 폭탄 온다\" 경고 #shorts",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "0esPOiUp9Q8",
+      "published": "2026-12-07 08:38",
+      "url": "https://www.youtube.com/shorts/0esPOiUp9Q8",
+      "thumbnail": "https://i.ytimg.com/vi/0esPOiUp9Q8/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "[외신 헤드라인] \"SK하이닉스, 美 낸드 공장 계획 철회\" #shorts",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "rK3Smz9bTMA",
+      "published": "2026-12-07 08:37",
+      "url": "https://www.youtube.com/shorts/rK3Smz9bTMA",
+      "thumbnail": "https://i.ytimg.com/vi/rK3Smz9bTMA/hqdefault.jpg",
+      "topic": "반도체·AI"
+    },
+    {
+      "title": "[외신 헤드라인] TSMC, 美 현지화 속도…1천억 달러 추가 투자 #shorts",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "1yvOiCHKgLo",
+      "published": "2026-12-07 08:36",
+      "url": "https://www.youtube.com/shorts/1yvOiCHKgLo",
+      "thumbnail": "https://i.ytimg.com/vi/1yvOiCHKgLo/hqdefault.jpg",
+      "topic": "환율·금리·거시"
+    },
+    {
+      "title": "[단야선생의 단칼전략] 외국인, 양시장 장 중 매도 축소...산물 매수 확대 / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "1nYScWVZjC0",
+      "published": "2026-12-07 08:35",
+      "url": "https://www.youtube.com/watch?v=1nYScWVZjC0",
+      "thumbnail": "https://i.ytimg.com/vi/1nYScWVZjC0/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[외신 헤드라인] '양자컴' IBM 새 수혜주로 부상 #shorts",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "F5OnIiYqZww",
+      "published": "2026-12-07 08:35",
+      "url": "https://www.youtube.com/shorts/F5OnIiYqZww",
+      "thumbnail": "https://i.ytimg.com/vi/F5OnIiYqZww/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    },
+    {
+      "title": "[외신 헤드라인] 사이버보안주 '반짝' 급등…월가는 반신반의 #shorts",
+      "channel": "SBS Biz",
+      "tag": "경제뉴스",
+      "video_id": "Wz4pnv-KC-g",
+      "published": "2026-12-07 08:34",
+      "url": "https://www.youtube.com/shorts/Wz4pnv-KC-g",
+      "thumbnail": "https://i.ytimg.com/vi/Wz4pnv-KC-g/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    },
+    {
+      "title": "12월 07일 글로벌 1분 시황✅ #당잠사 #굿모닝한경글로벌마켓 #1분시황",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "lDnYHakqE88",
+      "published": "2026-12-07 08:19",
+      "url": "https://www.youtube.com/shorts/lDnYHakqE88",
+      "thumbnail": "https://i.ytimg.com/vi/lDnYHakqE88/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "오픈AI·엔비디아發 성장 쇼크…산타랠리 달린 '슈퍼위크', 반등 불씨 살릴까 #오픈AI #엔비디아 #보안주",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "xSkIzfrV7rs",
+      "published": "2026-12-07 08:17",
+      "url": "https://www.youtube.com/watch?v=xSkIzfrV7rs",
+      "thumbnail": "https://i.ytimg.com/vi/xSkIzfrV7rs/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    },
+    {
+      "title": "K반도체 관세 300% 협박…유탄 맞은 솔리다임 | 수주 감소 먹구름…호황 끝에 선 K조선·방산 | 권순우 삼프로TV 취재팀장 [뉴스3]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "f6iQdgSCGks",
+      "published": "2026-12-07 08:15",
+      "url": "https://www.youtube.com/watch?v=f6iQdgSCGks",
+      "thumbnail": "https://i.ytimg.com/vi/f6iQdgSCGks/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "[투자뉴스7 Q&A] 선조정 코스피! 투매 대신 추가 매수 할 섹터 고민? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "kiapk5DKsnk",
+      "published": "2026-12-07 08:15",
+      "url": "https://www.youtube.com/watch?v=kiapk5DKsnk",
+      "thumbnail": "https://i.ytimg.com/vi/kiapk5DKsnk/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "엔비디아·오픈AI 악재에 美증시 하락…지금은 오히려 비중 확대 기회 #삼전닉스 #오픈AI #엔비디아악재",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "WAXAB12ZF8s",
+      "published": "2026-12-07 08:14",
+      "url": "https://www.youtube.com/watch?v=WAXAB12ZF8s",
+      "thumbnail": "https://i.ytimg.com/vi/WAXAB12ZF8s/hqdefault.jpg",
+      "topic": "반도체·AI"
+    },
+    {
+      "title": "[W디펜스] 국경맞댄 핀란드서 英佛瑞 병력 '억제' 작전 / 머니투데이방송",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "MuLnPzXWLKk",
+      "published": "2026-12-07 08:00",
+      "url": "https://www.youtube.com/watch?v=MuLnPzXWLKk",
+      "thumbnail": "https://i.ytimg.com/vi/MuLnPzXWLKk/hqdefault.jpg",
+      "topic": "기타 증시"
+    },
+    {
+      "title": "트럼프 반기? AI·QC 사태, “코인 없애버리자” | 비트코인, 희대의 사기 사건에 휘말리나? | 한상춘 한국경제신문 논설위원",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "Ydzehm0gizc",
+      "published": "2026-12-07 07:56",
+      "url": "https://www.youtube.com/watch?v=Ydzehm0gizc",
+      "thumbnail": "https://i.ytimg.com/vi/Ydzehm0gizc/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    },
+    {
+      "title": "증시를 움직이는 건 결국 유동성…내년 시장의 핵심 변수는 따로 있다? | 여도은, 성상현 ABP자산운용 전무 [글로벌 인터뷰]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "IJind21JXt8",
+      "published": "2026-12-07 07:44",
+      "url": "https://www.youtube.com/watch?v=IJind21JXt8",
+      "thumbnail": "https://i.ytimg.com/vi/IJind21JXt8/hqdefault.jpg",
+      "topic": "코스피·코스닥 지수"
+    },
+    {
+      "title": "[투자뉴스7 브리핑] 보안주 순환매 언제까지? 다음 타자는 누구? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "eNUpyxHun6g",
+      "published": "2026-12-07 07:42",
+      "url": "https://www.youtube.com/watch?v=eNUpyxHun6g",
+      "thumbnail": "https://i.ytimg.com/vi/eNUpyxHun6g/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    },
+    {
+      "title": "美 증시, FOMC·반도체 실적 주목ㅣ美·日·英 줄줄이 기준금리 인상 전망ㅣ 뉴욕인사이트_김선형 ㅣ261207",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "6_SVWwauEO0",
+      "published": "2026-12-07 07:22",
+      "url": "https://www.youtube.com/watch?v=6_SVWwauEO0",
+      "thumbnail": "https://i.ytimg.com/vi/6_SVWwauEO0/hqdefault.jpg",
+      "topic": "환율·금리·거시"
+    },
+    {
+      "title": "엔비디아, 10-Q 보고서 제출 지연에 급락...앤트로픽·오픈AI \"일부 암호 약점 확인\" | 여도은, 박명석 큐레이터 [월가 뉴스레터]",
+      "channel": "삼프로TV",
+      "tag": "심층분석",
+      "video_id": "ugU9kp25D0c",
+      "published": "2026-12-07 07:04",
+      "url": "https://www.youtube.com/watch?v=ugU9kp25D0c",
+      "thumbnail": "https://i.ytimg.com/vi/ugU9kp25D0c/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "[마켓 링크] 엔비디아 오픈AI 겹악재...AI 위기 일시적 vs 근본적? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "MIeD5cl-YZg",
+      "published": "2026-12-07 06:56",
+      "url": "https://www.youtube.com/watch?v=MIeD5cl-YZg",
+      "thumbnail": "https://i.ytimg.com/vi/MIeD5cl-YZg/hqdefault.jpg",
+      "topic": "반도체·AI"
+    },
+    {
+      "title": "[이항영의 히트앤 비트] 뉴욕증시, 엔비디아 AI 악재에 일제 하락...마감 평가는? / 머니투데이방송 (증시, 증권)",
+      "channel": "MTN 머니투데이방송",
+      "tag": "증시뉴스",
+      "video_id": "oP3LXQCPbLw",
+      "published": "2026-12-07 06:31",
+      "url": "https://www.youtube.com/watch?v=oP3LXQCPbLw",
+      "thumbnail": "https://i.ytimg.com/vi/oP3LXQCPbLw/hqdefault.jpg",
+      "topic": "미국증시·글로벌"
+    },
+    {
+      "title": "[🔴12/07 #당잠사] 엔비디아, 분기 보고서 제출 연기ㅣ오픈AI, 매출 목표치 밑돌아ㅣ비트코인, 한 달새 반 토막ㅣ비농업고용 ‘쇼크’ㅣ#엔비디아 #스페이스X #오픈AI",
+      "channel": "한국경제TV",
+      "tag": "시황·속보",
+      "video_id": "In1IVhmZ3pw",
+      "published": "2026-12-07 06:23",
+      "url": "https://www.youtube.com/watch?v=In1IVhmZ3pw",
+      "thumbnail": "https://i.ytimg.com/vi/In1IVhmZ3pw/hqdefault.jpg",
+      "topic": "AI 보안·양자컴·비트코인"
+    }
+  ],
+  "comic": {
+    "date": "2026-12-07",
+    "generated_at": "2026-12-07 09:01",
+    "title": "‘양자’만 붙으면 다 가는 줄 알았지",
+    "subtitle": "12월 7일 모닝 브리핑 · 6컷 시황 만화",
+    "topic": "AI 보안·양자컴·비트코인",
+    "panel_count": 6,
+    "sheet_image": "/comics/2026-12-07/sheet.jpg",
+    "panels": [],
+    "updated_at": "2026-12-07 09:09"
+  }
+}
