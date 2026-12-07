@@ -817,3 +817,21 @@ litdb 확인 = 정본 `litdb/papers/` 파일 목록 611 장 (`git ls-tree`) + `g
 ## 우주배터리 (대피 세션 · 2026-11-29 · 1저자 = 사용자)
 
 - [대피 11-25 · 2026-11-29] 이 트랙의 먹일 논문 12 편 · 받을 문서 7 · 기획 ZIP 문헌 16 편 · 이미 있는 digest 4 편은 **여기에 줄로 옮기지 않고** `litdb/_curation/space_reading_list.json` 한 곳에 둔다 — 웹앱 `/literature` 🚀 묶음이 그 파일에서 상태 (들어옴 · 먹일 것 · 기획 ZIP · 문서) 를 계산한다. 중복 확인 = 목록의 slug · doi 와 `litdb/papers/` 대조 (DEM 두 편 Alabdali 2024 · So 2022 와 lu2024 · damore2022 는 이미 있다).
+
+## 취성 파괴 · DFT (대피 세션 · 2026-12-07 · 사용자 *'DFT에서 취성물질 파괴강성 … 읽은적 없어?'* · *'필요하면 너한테 먹여줄 수 있고 … search해봐'*)
+
+이미 있는 digest (먹일 필요 없음): pustorino2025 (LPSCl 표면 · 파괴 에너지 DFT) · torii2025 (LPSCl 탄성 · 응력–변형 DFT) · song2025 (다공 LPSCl K_Ic 실측) · mcgrogan2017 (LPS 유리 K_Ic). 중복 확인 = `litdb/papers/` 파일 이름 · DOI · arXiv 번호 grep (12-07).
+★ = 먼저 먹일 것. '열린 판' = 공개 PDF 가 있다 (사용자가 받아서 주면 된다).
+
+- ★ [대피 · 12-07] W. Xie, Z. Deng, Z. Liu, T. Famprikis, K. T. Butler, P. Canepa, *Adv. Energy Mater.* 14, 2304230 (2024) · DOI 10.1002/aenm.202304230 · 열린 판 arXiv 2312.05294 — 11 개 SE (Li₆PS₅Cl 포함) 표면 · 입계 590 모형 DFT · 입계 분리 일이 벌크 벽개의 28 % 까지 · K_IC 를 '가장 약한 입계 (하한) ~ 벌크 (상한)' 로 · 우리 탄성 · W_ad 와 같은 재료로 하는 방법의 본보기 — INDEX 후보 표 397 줄에만 있음 · digest 없음
+- ★ [대피 · 12-07] Mehdizadeh & Schindler, 범용 MLIP 19 개의 벽개 에너지 벤치마크 (DFT 슬랩 36,718) · arXiv 2508.21663 (2025 · *AI Sci.*) · 열린 판 — OMat24 로 배운 모형은 MAPE 6 % 미만 · 가장 안정한 종결을 87 % 맞춤 → 우리 UMA (omat) 로 LPSCl 벽개 · 입계 에너지를 싸게 훑고 DFT 로 몇 점 확인하는 길의 근거 — 없음
+- ★ [대피 · 12-07] Z. Ning … P. G. Bruce, *Nature* 618, 287 (2023) · DOI 10.1038/s41586-023-05970-4 — 덴드라이트 시작 (국부 입계 파괴 강도 · 기공) 과 전파 (거시 K_IC) 를 나눔 · 리뷰 셋이 인용만 · 자기 digest 없음
+- [대피 · 12-07] Phase instability-coupled fracture behavior in garnet LLZO solid electrolytes: a machine learning-enabled atomistic study, *EES Batteries* (2026) · DOI 10.1039/d6eb00053c · 열린 판 (OA) — MLIP 대규모 MD 균열 · Li 결핍이 입방정을 안정화해 파괴를 늦춤 · MLIP 균열 MD 설정 (하중 · 균열 모형) 의 본보기 — 없음
+- [대피 · 12-07] Estimating the lower-limit of fracture toughness from ideal-strength calculations, *Mater. Horiz.* (2022 무렵 · [미확인 권 · 쪽]) · DOI 10.1039/d1mh01831k · 저자 원고판 RSC — DFT 이상 강도 + 응력–변위 적분 → 파괴 에너지 → K_IC 하한 · 단결정 실험과 맞음 · torii2025 의 응력–변형과 이어짐 — 없음
+- [대피 · 12-07] MLIP (moment tensor) 로 TiB₂ · ZrB₂ · HfB₂ 의 Mode I/II 파괴 · arXiv 2503.18171 (2025) · 열린 판 — 10⁶ 원자 균열판 → 거시 K_Ic 외삽 (1.8–2.9 MPa·m^½) · MLIP 에서 K_Ic 를 뽑는 절차 — 없음
+- [대피 · 12-07] 리튬 티오실리케이트 유리의 구조 · 이온 동역학 · 파괴 MD, *Phys. Chem. Chem. Phys.* 27, 10331 (2025) · [미확인 저자 — Micoulaut 그룹 힘장] — 전도도 ↑ ↔ 파괴 인성 ↓ 맞바꿈 · 황화물 유리 쪽 유사계 — 없음
+- [대피 · 12-07] J. Perera … D. Armstrong (Oxford) — 조밀 Li₆PS₅Cl K_IC 0.76 · ZrO₂ 복합 0.96 MPa·m^½ · 입계 강도 91 MPa (미세 외팔보) · MRS 2023 초록 + Oxford DPhil 학위논문 'Fracture processes and toughening mechanisms in solid-state electrolytes' (ORA · 열린 판) · 정식 논문 [미확인] — song2025 (다공 0.17) 와 맞대는 조밀 시편 실측 — 없음
+- [대피 · 12-07] Y. Tian … Y. Qi, *Chem. Mater.* 31, 7351 (2019) — LLZO · LPS · LATP · LiPON 의 기계 · 전자 기술자 표 (pustorino2025 의 ref 17 · 계보) — 인용만 · digest 없음
+- [대피 · 12-07] L. Porz … Y.-M. Chiang, *Adv. Energy Mater.* 7, 1701003 (2017) — 그리피스로 본 Li 금속 침투 (흠 크기 · 균열) 의 고전 — banerjee2020 리뷰가 인용만 · digest 없음
+- [대피 · 12-07] 기본 모형 (기억 · 원문 확인 안 함): H. Niu, S. Niu, A. R. Oganov, *J. Appl. Phys.* 125, 065105 (2019) · E. Mazhnik, A. R. Oganov, *J. Appl. Phys.* 126, 125109 (2019) — 탄성률로 K_IC 를 어림하는 경험식 — 없음
+- [대피 · 12-07] (낮음) R. Focassio, L. Freitas, G. Schleder, 범용 MLIP 표면 성능 평가 · arXiv 2403.04217 (2024) — 위 2508.21663 의 앞 세대 배경 · (낮음) 균열–덴드라이트 상장 모형 *Energy Mater. Devices* (2026 · DOI 10.26599/EMD.2026.9370113)
