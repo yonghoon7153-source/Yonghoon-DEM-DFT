@@ -1,0 +1,538 @@
+{
+  "registration": "coating_stage3a0_r3_20261207",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "study_scope": "STAGE3A0_SINGLE_DISK_WAD0_BASELINE",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "verdict": "3A0_HOLD (G-E0, G-C, G-S)",
+  "gates": {
+    "G-R": true,
+    "G-E0": false,
+    "G-L": true,
+    "G-A": true,
+    "G-B": true,
+    "G-C": false,
+    "G-theta": true,
+    "G-S": "FAIL"
+  },
+  "details": {
+    "G-R": {
+      "MU00_PF40": {
+        "pass": true,
+        "status_match": true,
+        "bit_exact": true,
+        "within_1e9": true,
+        "n_rows_old": 12455,
+        "n_rows_new": 12455,
+        "max_rel_diff": 0.0
+      },
+      "MU50_PF25": {
+        "pass": true,
+        "status_match": true,
+        "bit_exact": true,
+        "within_1e9": true,
+        "n_rows_old": 13079,
+        "n_rows_new": 13079,
+        "max_rel_diff": 0.0
+      }
+    },
+    "G-B": {
+      "12c": {
+        "pass": true,
+        "b1_ok": true,
+        "b2_ok": true,
+        "b1_max_ke": 0.0,
+        "b1_tol": 4.523893421169302e-18,
+        "b2_max_rel_err": 4.551914400963142e-15
+      },
+      "24c": {
+        "pass": true,
+        "b1_ok": true,
+        "b2_ok": true,
+        "b1_max_ke": 0.0,
+        "b1_tol": 4.523893421169302e-18,
+        "b2_max_rel_err": 7.105427357601002e-15
+      }
+    },
+    "G-S": {
+      "MU00": {
+        "status": "O(h)_OFFSET",
+        "delta_eq_over_h": [
+          -0.3632150319022418,
+          -0.4315983664468835,
+          -0.31275995516579486
+        ],
+        "mean_ratio": -0.3691911178383067,
+        "max_rel_dev_from_mean": 0.1690377844786316,
+        "theta_diff_deg": [
+          0.8474856981869436,
+          0.27747459415722275,
+          0.33933802067441476
+        ]
+      },
+      "MU50": {
+        "status": "FAIL",
+        "delta_eq_over_h": [
+          -0.21462296878409343,
+          -0.14704635340346806,
+          -0.05212067811944922
+        ],
+        "theta_diff_deg": [
+          0.9151839317255792,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "G-C": {
+      "grid": {
+        "MU00": {
+          "I_pinch": {
+            "pass": false,
+            "x": [
+              0.7447605854015442,
+              0.7311771374722467,
+              0.736536670030761
+            ],
+            "d1": -0.013583447929297554,
+            "d2": 0.0053595325585142906,
+            "d2_rel": 0.007276667648184378,
+            "R": 2.53444638706757,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "P_bar_W": {
+            "pass": false,
+            "x": [
+              0.9169610738849641,
+              0.9442983570703924,
+              0.9570010401027639
+            ],
+            "d1": 0.027337283185428385,
+            "d2": 0.012702683032371431,
+            "d2_rel": 0.013273426569115747,
+            "R": 2.1520873279890744,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "P_dwell": {
+            "pass": false,
+            "x": [
+              0.7992541962296775,
+              0.8076073882318152,
+              0.8021113731132843
+            ],
+            "d1": 0.008353192002137688,
+            "d2": -0.005496015118530928,
+            "d2_rel": 0.006851935158578922,
+            "R": 1.5198633595408444,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "L_c_jn": {
+            "pass": false,
+            "x": [
+              0.05790578162818341,
+              0.056545789846962485,
+              0.051818424450839645
+            ],
+            "d1": -0.0013599917812209261,
+            "d2": -0.00472736539612284,
+            "d2_rel": 0.09122943135038217,
+            "R": 0.28768492960927594,
+            "ga_ok": false,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.02,
+            "ladder": "grid"
+          }
+        },
+        "MU50": {
+          "I_pinch": {
+            "pass": false,
+            "x": [
+              0.7761431665205165,
+              0.7574063807816185,
+              0.7554651648738981
+            ],
+            "d1": -0.018736785738898032,
+            "d2": -0.0019412159077203395,
+            "d2_rel": 0.002569563757508748,
+            "R": 9.65208746970424,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "P_bar_W": {
+            "pass": false,
+            "x": [
+              1.0429336480468965,
+              1.0324431969164363,
+              1.0408186382257911
+            ],
+            "d1": -0.01049045113046021,
+            "d2": 0.008375441309354859,
+            "d2_rel": 0.008046974757900062,
+            "R": 1.2525251796276113,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "P_dwell": {
+            "pass": true,
+            "x": [
+              0.9152491437924033,
+              0.8891289603913808,
+              0.8697662616251982
+            ],
+            "d1": -0.026120183401022512,
+            "d2": -0.019362698766182573,
+            "d2_rel": 0.02226195659739949,
+            "R": 1.3489949782538604,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": true,
+            "sat": 0.005,
+            "ladder": "grid"
+          },
+          "L_c_jn": {
+            "pass": false,
+            "x": [
+              0.05794378655821104,
+              0.05514795857500159,
+              0.04919658554464024
+            ],
+            "d1": -0.002795827983209445,
+            "d2": -0.005951373030361355,
+            "d2_rel": 0.1209712618157447,
+            "R": 0.4697786492203276,
+            "ga_ok": false,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.02,
+            "ladder": "grid"
+          }
+        }
+      },
+      "dt": {
+        "MU00": {
+          "I_pinch": {
+            "pass": false,
+            "x": [
+              0.7250322868461094,
+              0.7360320624188017,
+              0.7493634299549143
+            ],
+            "d1": 0.010999775572692272,
+            "d2": 0.013331367536112637,
+            "d2_rel": 0.017790256373886197,
+            "R": 0.8251048171086396,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "P_bar_W": {
+            "pass": false,
+            "x": [
+              0.939941364329342,
+              0.9478538727445511,
+              0.9569285462914514
+            ],
+            "d1": 0.007912508415209074,
+            "d2": 0.00907467354690028,
+            "d2_rel": 0.009483125550041235,
+            "R": 0.8719331196119802,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "P_dwell": {
+            "pass": true,
+            "x": [
+              0.8030400282244838,
+              0.8101798591976107,
+              0.813810107529261
+            ],
+            "d1": 0.0071398309731268705,
+            "d2": 0.0036302483316502654,
+            "d2_rel": 0.004460805165804282,
+            "R": 1.9667610369456991,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": true,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "L_c_jn": {
+            "pass": true,
+            "x": [
+              0.056405862802816314,
+              0.056662670126940616,
+              0.05705198278815293
+            ],
+            "d1": 0.00025680732412430157,
+            "d2": 0.00038931266121231684,
+            "d2_rel": 0.006823823505975661,
+            "R": 0.6596428775899694,
+            "ga_ok": true,
+            "sat_ok": true,
+            "ord_ok": false,
+            "sat": 0.02,
+            "ladder": "dt"
+          }
+        },
+        "MU50": {
+          "I_pinch": {
+            "pass": false,
+            "x": [
+              0.7532222255609944,
+              0.7609612091798894,
+              0.7716952229177597
+            ],
+            "d1": 0.007738983618895023,
+            "d2": 0.010734013737870307,
+            "d2_rel": 0.013909654250916934,
+            "R": 0.7209776145144458,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "P_bar_W": {
+            "pass": false,
+            "x": [
+              1.029782038586188,
+              1.034478356236363,
+              1.0400082399398265
+            ],
+            "d1": 0.004696317650175086,
+            "d2": 0.005529883703463412,
+            "d2_rel": 0.005317153740804365,
+            "R": 0.8492615581108411,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": false,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "P_dwell": {
+            "pass": true,
+            "x": [
+              0.8841983330846183,
+              0.8918570991849586,
+              0.8964773652073131
+            ],
+            "d1": 0.007658766100340331,
+            "d2": 0.004620266022354547,
+            "d2_rel": 0.005153801090433662,
+            "R": 1.657646131907644,
+            "ga_ok": true,
+            "sat_ok": false,
+            "ord_ok": true,
+            "sat": 0.005,
+            "ladder": "dt"
+          },
+          "L_c_jn": {
+            "pass": true,
+            "x": [
+              0.05518657960119475,
+              0.055079023535668035,
+              0.05480566090077763
+            ],
+            "d1": -0.0001075560655267177,
+            "d2": -0.00027336263489040336,
+            "d2_rel": 0.004987853998974851,
+            "R": 0.3934556219427689,
+            "ga_ok": true,
+            "sat_ok": true,
+            "ord_ok": false,
+            "sat": 0.02,
+            "ladder": "dt"
+          }
+        }
+      },
+      "A25_record": {
+        "I_pinch": {
+          "pass": true,
+          "x": [
+            0.29740126254428384,
+            0.28670798433815636,
+            0.280669634726281
+          ],
+          "d1": -0.010693278206127477,
+          "d2": -0.006038349611875382,
+          "d2_rel": 0.021514082268871713,
+          "R": 1.7708941835857652,
+          "ga_ok": true,
+          "sat_ok": false,
+          "ord_ok": true,
+          "sat": 0.005,
+          "ladder": "grid"
+        },
+        "P_bar_W": {
+          "pass": false,
+          "x": [
+            0.6676185349763099,
+            0.7365013142909529,
+            0.6930034177973531
+          ],
+          "d1": 0.06888277931464304,
+          "d2": -0.04349789649359981,
+          "d2_rel": 0.0627672178469968,
+          "R": 1.583588744912718,
+          "ga_ok": false,
+          "sat_ok": false,
+          "ord_ok": false,
+          "sat": 0.005,
+          "ladder": "grid"
+        },
+        "P_dwell": {
+          "pass": false,
+          "x": [
+            0.6065431237408786,
+            0.5737968400121624,
+            0.5606226044372558
+          ],
+          "d1": -0.03274628372871624,
+          "d2": -0.013174235574906601,
+          "d2_rel": 0.02349929430357289,
+          "R": 2.485630649499631,
+          "ga_ok": true,
+          "sat_ok": false,
+          "ord_ok": false,
+          "sat": 0.005,
+          "ladder": "grid"
+        },
+        "L_c_jn": {
+          "pass": false,
+          "x": [
+            0.03182616122616449,
+            0.029566899964313102,
+            0.030456814569699266
+          ],
+          "d1": -0.0022592612618513863,
+          "d2": 0.0008899146053861634,
+          "d2_rel": 0.029218899545440893,
+          "R": 2.538739389349631,
+          "ga_ok": true,
+          "sat_ok": false,
+          "ord_ok": false,
+          "sat": 0.02,
+          "ladder": "grid"
+        },
+        "GS_record": {
+          "status": "FAIL",
+          "delta_eq_over_h": [
+            -0.18482639777609838,
+            -0.18958597242015296,
+            -0.08360093153492988
+          ],
+          "theta_diff_deg": [
+            0.9893634202657413,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "prod_dt_cfl_ok": {
+        "MU00": true,
+        "MU50": true
+      }
+    }
+  },
+  "production_dt_recommendation": "dt_CFL",
+  "wall_s": 3105.05,
+  "provenance": {
+    "git_head_sha": null,
+    "pinned_7_sources": {
+      "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+      "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+      "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+      "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
+      "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+      "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+      "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08"
+    },
+    "code_hashes": {
+      "scripts/coating_mpm_stage3a.py": "156143d9b42fde27677590964898159a3850bea74e94a3c3b5b21271b7fbd51f",
+      "scripts/test_coating_mpm_stage3a.py": "38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22",
+      "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
+      "scripts/coating_mpm_cluster_stage2b.py": "55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591",
+      "scripts/coating_mpm_cluster_pilot.py": "b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09",
+      "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8",
+      "docs/reviews/coating_stage3a0_prereg_draft_20261206.md": "4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1"
+    },
+    "python_version": "3.14.4",
+    "numpy_version": "2.5.5",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    }
+  },
+  "arm_statuses": {
+    "A25_C18_MU50_DT36": "COMPLETE",
+    "A25_C24_MU50_DT36": "COMPLETE",
+    "A25_C36_MU50_DT36": "COMPLETE",
+    "A_C12_MU00_DT36": "COMPLETE",
+    "A_C12_MU50_DT36": "COMPLETE",
+    "A_C18_MU00_DT36": "COMPLETE",
+    "A_C18_MU50_DT36": "COMPLETE",
+    "A_C24_MU00_DT36": "COMPLETE",
+    "A_C24_MU50_DT36": "COMPLETE",
+    "A_C36_MU00_DT36": "COMPLETE",
+    "A_C36_MU50_DT36": "COMPLETE",
+    "At_C24_MU00_DT025": "COMPLETE",
+    "At_C24_MU00_DT05": "COMPLETE",
+    "At_C24_MU00_DT10": "COMPLETE",
+    "At_C24_MU50_DT025": "COMPLETE",
+    "At_C24_MU50_DT05": "COMPLETE",
+    "At_C24_MU50_DT10": "COMPLETE",
+    "B1_C12_STATIC": "COMPLETE",
+    "B1_C24_STATIC": "COMPLETE",
+    "B2_C12_UPWARD": "COMPLETE",
+    "B2_C24_UPWARD": "COMPLETE",
+    "D1_C12_MU00_DT24": "COMPLETE",
+    "D1_C12_MU50_DT24": "COMPLETE",
+    "D1_C24_MU00_DT24": "COMPLETE",
+    "D1_C24_MU50_DT24": "COMPLETE",
+    "D2_C12_MU00_DT24": "DOMAIN_EXIT_HOLD_FREE",
+    "D2_C12_MU50_DT24": "COMPLETE",
+    "D2_C24_MU00_DT24": "DOMAIN_EXIT_HOLD_FREE",
+    "D2_C24_MU50_DT24": "COMPLETE",
+    "E0_C12_DT36": "COMPLETE",
+    "E0_C18_DT36": "COMPLETE",
+    "E0_C24_DT36": "COMPLETE",
+    "E0_C36_DT36": "COMPLETE",
+    "E0t_C24_DT025": "COMPLETE",
+    "E0t_C24_DT05": "COMPLETE",
+    "E0t_C24_DT10": "COMPLETE",
+    "R_NEW_MU00_PF40": "DOMAIN_EXIT_RELEASE",
+    "R_NEW_MU50_PF25": "COMPLETE",
+    "R_OLD_MU00_PF40": "DOMAIN_EXIT_RELEASE",
+    "R_OLD_MU50_PF25": "COMPLETE"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "registration": "coating_stage3a0_r3_20261207",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "study_scope": "STAGE3A0_SINGLE_DISK_WAD0_BASELINE",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "arm_kind": "D2",
+  "cells": 12,
+  "grid": 200,
+  "h": 0.005,
+  "n_particles": 448,
+  "dt_nominal": 0.0004492734032959116,
+  "mu": 0.0,
+  "w_ad": 0.0,
+  "status": "DOMAIN_EXIT_HOLD_FREE",
+  "steps_done": 13875,
+  "sim_time": 6.233355262397877,
+  "elapsed_s": 152.5399372660031,
+  "ms_per_step": 10.993869352504728,
+  "y_b_end": 0.44,
+  "max_abs_y_blade_err_dwell": 0.0,
+  "final_state_sha256": "c41c3ec6c00fb353bee549d4a483c0803a6eb115515b2eb46ed5cf76f7f04031",
+  "max_ke": 1.030224692268085e-05,
+  "ke_release_start": 1.0299705329121553e-05,
+  "e_tot_release_start": 1.0536450704227353e-05,
+  "ke_release_end": 1.029936979934653e-05,
+  "max_com_speed_release_hold": 0.08523121058462922,
+  "I_pinch": 0.443645210446715,
+  "P_bar_W": 0.6610202383657761,
+  "P_bar_W_half": 0.6909815735076057,
+  "P_bar_W_double": 0.5895405560871639,
+  "P_dwell": 0.0,
+  "peak_p_blade_step": 1.2669335457485233,
+  "L_c_jn": 0.0,
+  "L_c_theta": 0.0,
+  "delta_eq": null,
+  "delta_eq_over_h": null,
+  "delta_eq_bin_diag": {
+    "n_steps_total": 1113,
+    "n_steps_undef": 1113,
+    "max_left": 0,
+    "max_right": 0,
+    "max_kept_empty": 0,
+    "undef_reasons": {
+      "NO_REACTION_NODES": 1113
+    }
+  },
+  "theta_react_dwell_end_deg": {
+    "eps_half": 0.0,
+    "eps": 0.0,
+    "eps_double": 0.0
+  },
+  "theta_gap_dwell_end_deg": {
+    "eps_half": 0.0,
+    "eps": 0.0,
+    "eps_double": 0.0
+  },
+  "final_shape": {
+    "cm_x": 0.9683185882538841,
+    "cm_y": 0.29234911246965645,
+    "d_major": 0.06123252134620614,
+    "d_minor": 0.058297147776321605,
+    "aspect_ratio": 1.050351924268185,
+    "flat_pct": 2.838087039463988
+  },
+  "separation": {
+    "outcome_category": "DOMAIN_EXIT",
+    "separation_step": 5449,
+    "separation_phase": "RELEASE",
+    "separation_time": 2.44794711231331,
+    "separation_com_v": [
+      0.08146226243160108,
+      -0.025065096394111298
+    ],
+    "separation_ke": 1.0299703782079861e-05,
+    "exit_step": 13876,
+    "exit_phase": "HOLD_FREE"
+  },
+  "domain_exit_info": {
+    "exit_phase": "HOLD_FREE",
+    "exit_step": 13876,
+    "exit_reason": "material point left supported grid",
+    "x_bounds": [
+      0.939423,
+      0.997526
+    ],
+    "y_bounds": [
+      0.262602,
+      0.32201
+    ]
+  },
+  "ledger_summary": {
+    "e0_init": 0.0,
+    "e0_affine_ke_init": 0.0,
+    "cum_w_b": 1.8757255526292017e-05,
+    "max_w_b": 1.8757255526292017e-05,
+    "cum_d_p2g": 6.596338474360547e-07,
+    "cum_d_g2p": 1.3636973336033104e-06,
+    "cum_D_xfer": 2.023331181039365e-06,
+    "cum_D_pl": 5.5731726953555734e-06,
+    "cum_D_c": 3.1614098577333416e-05,
+    "cum_R_t": 3.0926391581395986e-05,
+    "max_Pi": 0.0,
+    "max_abs_r": 2.9222224614487653e-05,
+    "sum_pos_st1": 0.0,
+    "sum_pos_blade": 0.0,
+    "sum_pos_st2": 0.0,
+    "sum_pos_subproj": 0.0,
+    "min_D_P2G": 0.0,
+    "min_D_G2P": 0.0,
+    "d_xfer_sign_ok": true,
+    "d_pl_sign_ok": true,
+    "max_identity_rel_residual": 1.0943692077895857e-16,
+    "plastic_step_count": 3050,
+    "max_dev_log_strain": 0.049280088416242325
+  },
+  "gate_GL": {
+    "pass": true,
+    "ga_pi_ok": true,
+    "na_subproj_ok": true,
+    "da_xfer_sign_ok": true,
+    "ra_dpl_sign_ok": true,
+    "max_Pi": 0.0,
+    "tol_pi": 1.8757255526292017e-07,
+    "sum_pos_subproj": 0.0,
+    "tol_proj": 1.8757255526292017e-14
+  },
+  "arm_id": "D2_C12_MU00_DT24"
+}

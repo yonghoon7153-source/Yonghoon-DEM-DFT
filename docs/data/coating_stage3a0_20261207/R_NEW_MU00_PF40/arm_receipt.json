@@ -1,0 +1,126 @@
+{
+  "registration": "coating_stage3a0_r3_20261207",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "study_scope": "STAGE3A0_SINGLE_DISK_WAD0_BASELINE",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm_id": "R_NEW_MU00_PF40",
+  "status": "DOMAIN_EXIT_RELEASE",
+  "steps_done": 12454,
+  "elapsed_s": 862.7714891799842,
+  "domain_exit_info": {
+    "exit_phase": "RELEASE",
+    "exit_step": 12455,
+    "exit_reason": "material point left supported grid",
+    "x_bounds": [
+      0.002496,
+      0.686536
+    ],
+    "y_bounds": [
+      0.236129,
+      0.475627
+    ]
+  },
+  "trace_sha256": "bc80b662b059319b4e29a0e8562a519875f4fd2df05c6d752e696f3623f49484",
+  "per_disk_separation": [
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        -0.019127623407040464,
+        -0.012948855899951194
+      ],
+      "separation_ke": 7.573948957487958e-07,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        0.0229034181273263,
+        -0.007827703588503793
+      ],
+      "separation_ke": 8.593633995243108e-07,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        -0.023009233894473173,
+        -0.00405140479895687
+      ],
+      "separation_ke": 7.718527250291535e-07,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        -0.006314710915725947,
+        0.0002302667518865131
+      ],
+      "separation_ke": 8.018504837854322e-08,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        0.02553157984857982,
+        -0.02870544079139914
+      ],
+      "separation_ke": 2.087283735626227e-06,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        -0.012946898942234466,
+        -0.00886594268086349
+      ],
+      "separation_ke": 3.7232423363953094e-07,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    },
+    {
+      "outcome_category": "DOMAIN_EXIT",
+      "separation_step": 9166,
+      "separation_phase": "RELEASE",
+      "separation_time": 8.234799541916718,
+      "separation_com_v": [
+        0.010038092317532462,
+        0.004502875633652489
+      ],
+      "separation_ke": 1.7622343706666716e-07,
+      "exit_step": 12455,
+      "exit_phase": "RELEASE"
+    }
+  ],
+  "ledger_diag": {
+    "cum_w_b": 1.0088000219213168e-05,
+    "cum_D_xfer": 2.65680733594042e-06,
+    "cum_D_pl": 9.06876760868701e-07,
+    "max_Pi": -3.5404152124736095e-13,
+    "sum_pos_subproj": 0.0
+  }
+}
