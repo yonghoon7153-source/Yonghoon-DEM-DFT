@@ -19779,13 +19779,17 @@
   {
    "id": "C3R2-S3",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r2 작성 중 · 12-07 · agy 판정 밖)",
    "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
    "title": "r2 기하에서 날 (blade) DWELL 면의 격자 위상이 18c · 24c · 36c 에서 0.89 · 0.52 · 0.78 로 비단조 — δ_top/h −0.860 · −1.230 · −0.970 · 유효 압축 −1.5 · −5.1 · −1.5 % (r1 = −0.1 · −7.2 · −0.1 %) · P_dwell · P̄_W 영향 미확인",
-   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수) · ⛔ agy COAT3A0-R2-1207 (12-07) = P1 승격 (HOLD 유일 사유): 실제 날 연산자 1D 평형 −0.86 · −1.23 · −0.97h · 날 쪽 유효 완화 0.002867 → 0.003075 → 0.001617 (24c 역전) · P_dwell R 0.141–0.458 (0/12) · P̄_W R 2.036–2.901 · L_c^jn 24c→36c +3.36–5.13 % · 고칠 꼴 (가-1) y_b,end 0.4400 (33.33 %) + A25 0.4500 (16.67 %) + DWELL 진입 y_blade = y_b,end 고정 + G-E0 (다) 창 j = 0…floor(T/W_E)−1 + 걸음 · 시간 표 갱신 = r3 (1저자 12-07 '권고대로' = P1 이면 r3)",
-   "external_id": "COAT3A0-R2-P1-01"
+   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수) · ⛔ agy COAT3A0-R2-1207 (12-07) = P1 승격 (HOLD 유일 사유): 실제 날 연산자 1D 평형 −0.86 · −1.23 · −0.97h · 날 쪽 유효 완화 0.002867 → 0.003075 → 0.001617 (24c 역전) · P_dwell R 0.141–0.458 (0/12) · P̄_W R 2.036–2.901 · L_c^jn 24c→36c +3.36–5.13 % · 고칠 꼴 (가-1) y_b,end 0.4400 (33.33 %) + A25 0.4500 (16.67 %) + DWELL 진입 y_blade = y_b,end 고정 + G-E0 (다) 창 j = 0…floor(T/W_E)−1 + 걸음 · 시간 표 갱신 = r3 (1저자 12-07 '권고대로' = P1 이면 r3) · ✅ r3 (12-07 · 조수 · 결과 0 건) = 날 DWELL 면을 18 · 24 · 36c 공통 1/100 마디에 둠 (팔 A · At · D1 · D2 = 0.4400 · u_pinch 0.0255 · 순 압축 33.33 % · A25 = 0.4500 · 16.67 %) + 날 위치 고정 규칙 + G-E0 창 J = floor(T/W_E) · 남는 것 = 마디에 둬도 O(h) 오프셋 몫 (agy 모형 기준 P_dwell G-C 5/12 · 계단 모형 I_pinch (ㄱ) 실패 · 요청서 Q1 ④) → agy COAT3A0-R3-1207 확인 전 claimed_fixed",
+   "external_id": "COAT3A0-R2-P1-01",
+   "claimed_fixed_sha": "f3e4c26f67728ec0326dd214b2fee3ab0651acfe",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r3_evidence_20261207/check_geom_r3.py (φ_b 날 면 0.4400 · A25 0.4500 = 12 · 18 · 24 · 36 · 48c 모두 0 · agy 대조 [g9] 15/15 · 1D 평형 편차 20.6 · 18.5 % → 0.0 % · 메인 재실행 출력 바이트 같음)"
+   ]
   },
   {
    "id": "SELF-223",
@@ -19858,18 +19862,22 @@
    "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
    "title": "L_c^jn 거짓 실패 잔여 위험 — 하중이 실린 곡면 접촉 호가 가장자리에서 0h 로 얕아질 때 (DWELL 탄성 울림 · 가장자리 채터링) 실제 1-걸음 p2g + project 에서 AM 0.220 · 바닥 2.0 % 로도 18/50 (−1.5h→0h · max|d| 4.92 %) · 40/50 (−1.0h→0h) 거짓 FAIL (보수 방향 · 거짓 PASS 없음)",
-   "note": "알려진 한계 (HOLD 사유 아님) · r3 에서 E-13 알려진 한계에 '가장자리 얕은 테이퍼 · 탄성 울림' 한 줄 · 실측에서 L_c^jn 만 탈락하고 δ_eq/h 가 얕은 테이퍼를 가리키면 사후 개정 논의 (결정 = 1저자)"
+   "note": "알려진 한계 (HOLD 사유 아님) · r3 에서 E-13 알려진 한계에 '가장자리 얕은 테이퍼 · 탄성 울림' 한 줄 · 실측에서 L_c^jn 만 탈락하고 δ_eq/h 가 얕은 테이퍼를 가리키면 사후 개정 논의 (결정 = 1저자) · r3 (12-07) E-13 에 한 줄 넣음 — 알려진 한계 그대로 open"
   },
   {
    "id": "C3R2-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3A0-R2-P3-01",
    "owner": "claude",
    "found_by": "Antigravity 좁은 재확인 COAT3A0-R2-1207 (리뷰 핀 84110fb5b · 12-07 반입) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
    "title": "δ_eq 양 끝 연속 빈 칸 자르기에 상한이 없다 — 입자 2 칸 폭 · 결함 후광 40 칸이면 38 칸을 잘라 defined = True 로 통과 (정상 B-스플라인 후광의 끝 빈 칸 = 한쪽 ≤ 2 · 합 ≤ 4)",
-   "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자 · ✅ 1저자 12-07 *\"권고대로\"* = r3 에 넣음 (한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 정의 안 됨 · 시험 먼저)"
+   "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자 · ✅ 1저자 12-07 *\"권고대로\"* = r3 에 넣음 (한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 정의 안 됨 · 시험 먼저) · ✅ r3 §4-3 · §4-7 T18 에 넣음 (12-07) → agy COAT3A0-R3-1207 확인 전 claimed_fixed",
+   "claimed_fixed_sha": "f3e4c26f67728ec0326dd214b2fee3ab0651acfe",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a0_r3_evidence_20261207/check_bins_r3.py (끝 빈 칸 자르기 상한 한쪽 ≤ 2 · 합 ≤ 4 · 넘으면 END_TRIM_OVER_CAP · r2 규칙 27/35 → r3 35/35 · agy 40 칸 후광 반례 = 정의 안 됨 · 메인 재실행 출력 바이트 같음)"
+   ]
   },
   {
    "id": "SELF-226",
