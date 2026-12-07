@@ -1,37 +1,37 @@
 {
   "date": "2026-12-07",
   "generated_at": "2026-12-07 09:01 KST",
-  "market_line": "코스피 5,250.59 (+0.17%) · 코스닥 709.34 (-0.29%) · 원/달러 1,316.7원 · 기술 조건 5/5 충족 306종목",
+  "market_line": "코스피 5,223.94 (-0.34%) · 코스닥 707.27 (-0.58%) · 원/달러 1,313.8원 · 기술 조건 5/5 충족 346종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-07",
-    "updated_at": "2026-12-07 11:42 KST",
+    "updated_at": "2026-12-07 15:47 KST",
     "indices": [
       {
         "id": "KOSPI",
         "name": "코스피",
-        "close": 5250.59,
-        "change_pct": 0.17,
+        "close": 5223.94,
+        "change_pct": -0.34,
         "trade_date": "2026-12-07",
-        "observed_at": "12-07 11:42 KST",
-        "session": "장중"
+        "observed_at": "12-07 15:46 KST",
+        "session": "마감"
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
-        "close": 709.34,
-        "change_pct": -0.29,
+        "close": 707.27,
+        "change_pct": -0.58,
         "trade_date": "2026-12-07",
-        "observed_at": "12-07 11:41 KST",
-        "session": "장중"
+        "observed_at": "12-07 15:46 KST",
+        "session": "마감"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1316.7,
-        "change_pct": -0.33,
+        "close": 1313.8,
+        "change_pct": -0.55,
         "trade_date": "2026-12-07",
-        "observed_at": "12-07 11:40 KST",
+        "observed_at": "12-07 15:44 KST",
         "session": "실시간/지연"
       },
       {
@@ -65,30 +65,30 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261207",
-        "observed_at": "12-07 11:42 KST",
-        "session": "장중",
+        "observed_at": "12-07 15:46 KST",
+        "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": -153,
-        "foreign_eok": -5512,
-        "institution_eok": 2155,
+        "personal_eok": -14,
+        "foreign_eok": -5863,
+        "institution_eok": -3040,
         "upper": 0,
-        "rise": 592,
-        "steady": 39,
-        "fall": 277,
+        "rise": 626,
+        "steady": 40,
+        "fall": 243,
         "lower": 0
       },
       "KOSDAQ": {
         "bizdate": "20261207",
-        "observed_at": "12-07 11:41 KST",
-        "session": "장중",
+        "observed_at": "12-07 15:46 KST",
+        "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": 1100,
-        "foreign_eok": -634,
-        "institution_eok": -452,
-        "upper": 7,
-        "rise": 840,
-        "steady": 88,
-        "fall": 823,
+        "personal_eok": 2279,
+        "foreign_eok": -861,
+        "institution_eok": -1431,
+        "upper": 10,
+        "rise": 876,
+        "steady": 69,
+        "fall": 807,
         "lower": 0
       }
     }

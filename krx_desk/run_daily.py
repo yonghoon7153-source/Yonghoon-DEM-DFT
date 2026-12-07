@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import analyzer, collector, comic_pipeline, db, news_youtube
-from .config import DATA_DIR, DB_PATH, LATEST_DIR, ROOT_DIR
+from .config import COMICS_DIR, DATA_DIR, DB_PATH, LATEST_DIR, ROOT_DIR
 
 
 def _sha256_file(path: Path) -> str:
@@ -373,23 +373,35 @@ def run_pipeline(
         # 5. Morning News + YouTube Hot Briefing (preserve audited briefing ONLY if ALL hot topics are audited)
         logger.info("[5/5] 오늘 핫뉴스 · 경제 유튜브 수집 및 브리핑 정합성 검증 중...")
         active_rel = db.resolve_active_release_dir(DATA_DIR, LATEST_DIR)
-        briefing_path = active_rel / "briefing.json"
-        prev_briefing = None
-        if briefing_path.exists():
-            try:
-                prev_briefing = json.loads(briefing_path.read_text(encoding="utf-8-sig"))
-            except Exception:
-                prev_briefing = None
-
         as_of_date = snapshot.get("meta", {}).get("as_of_date", "")
         today_kst = datetime.now().strftime("%Y-%m-%d")
-        prev_topics = (prev_briefing or {}).get("hot_topics") or []
-        prev_audited = bool(
-            prev_briefing
-            and len(prev_topics) > 0
-            and all(bool(t.get("credibility")) for t in prev_topics)
-            and prev_briefing.get("date") == today_kst
-        )
+
+        # Check active release, latest mirror, AND today's comics archive so audited AI cards
+        # written to data/latest/briefing.json or data/comics/YYYY-MM-DD/briefing_YYYY-MM-DD.json
+        # are ALWAYS promoted cleanly into the new immutable release!
+        prev_briefing = None
+        prev_audited = False
+        for cand_bp in (
+            active_rel / "briefing.json",
+            LATEST_DIR / "briefing.json",
+            COMICS_DIR / today_kst / f"briefing_{today_kst}.json",
+        ):
+            if not cand_bp.exists():
+                continue
+            try:
+                cand_obj = json.loads(cand_bp.read_text(encoding="utf-8-sig"))
+            except Exception:
+                continue
+            cand_topics = (cand_obj or {}).get("hot_topics") or []
+            if (
+                isinstance(cand_obj, dict)
+                and cand_obj.get("date") == today_kst
+                and len(cand_topics) > 0
+                and all(bool(t.get("credibility")) for t in cand_topics)
+            ):
+                prev_briefing = cand_obj
+                prev_audited = True
+                break
 
         if prev_audited and prev_briefing is not None:
             briefing = prev_briefing

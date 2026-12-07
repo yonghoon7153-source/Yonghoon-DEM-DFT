@@ -27,6 +27,14 @@ try {
   git add -A
   $status = git status --porcelain
   if (-not $status) {
+    $aheadRaw = git rev-list --count "origin/$Branch..HEAD" 2>$null
+    $ahead = 0
+    [void][int]::TryParse(($aheadRaw | Select-Object -First 1), [ref]$ahead)
+    if ($ahead -gt 0) {
+      Write-Host "미전송 로컬 커밋 ${ahead}건 발견 — 원격($Branch) push 재시도합니다."
+      git -c credential.helper= -c credential.helper=manager push -u origin $Branch
+      exit $LASTEXITCODE
+    }
     Write-Host "변경 사항이 없습니다 (이미 최신 상태)."
     exit 0
   }

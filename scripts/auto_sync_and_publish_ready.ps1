@@ -1,17 +1,19 @@
 ﻿<#
 .SYNOPSIS
-  Antigravity가 생성한 최신 ready_for_codex.json을 감지해 Google Drive 동기화 및 todaykospi 자동 배포를 수행합니다.
+  국장 반등 데스크 무인 자동 동기화·재수집·배포 워커 (Windows 작업 스케줄러 5분 주기 실행).
 
 .DESCRIPTION
-  1) 단일 인스턴스 Mutex(Global\KRXReboundDesk_AutoSyncPublish)로 중복 실행을 방지합니다.
+  1) 단일 인스턴스 Mutex(Global\KRXReboundDesk_AutoSyncPublish)로 중복 실행을 원천 차단합니다.
   2) data\comics\YYYY-MM-DD\ready_for_codex.json 중 최신 날짜를 읽어 comic_sha256·briefing_sha256을
      실제 디스크 파일 해시와 교차 검증합니다(반쯤 쓰인 파일 배포 원천 차단).
-  3) 개장 직후(09:00:01) 수집으로 인해 평일 09:02 이후에도 snapshot.json의 KOSPI 등락 종목 수가 0(미집계)인
-     경우 자동으로 scripts\run_daily.ps1(증분 수집·검수 완료 AI 카드/만화 보존)을 실행해 실제 장중 지수·수급·거래량으로
-     갱신한 뒤 배포합니다(하루 최대 2회·15분 쿨다운으로 무한 재시도 차단).
-  4) Google Drive 동기화(scripts\sync_drive.py)와 Git/Cloudflare 배포(scripts\publish_todaykospi.ps1)를
-     각각 독립 추적하므로, 한쪽만 일시 실패해도 다음 주기(5분)에 실패한 단계만 자동 재시도합니다.
-  5) 어떤 작업 디렉터리에서 실행해도 프로젝트 루트로 자동 이동합니다.
+  3) 개장 직후(09:00:01) 미집계 스냅샷 방어: 평일 09:02 이후 snapshot.json의 거래일이 오늘이 아니거나
+     KOSPI 등락 종목 수 합계가 0이면 자동으로 run_daily.ps1(검수 완료 AI 카드·만화 보존)을 실행합니다
+     (하루 최대 2회 · 15분 쿨다운 · 락 점유 exit 2 시 시도 횟수 미차감).
+  4) 검수 완료 AI 카드 자동 승격: data\comics\YYYY-MM-DD\briefing_YYYY-MM-DD.json은 검수 완료인데
+     활성 릴리스 briefing.json이 미검수 상태면 run_daily.ps1 -Fast로 새 불변 릴리스를 원자 승격합니다.
+  5) 평일 장 마감 확정 자동 배포: 평일 15:45 이후 하루 1회 run_daily.ps1 + publish_todaykospi.ps1을 자동 실행해
+     공식 종가·확정 수급·4,396종목 최종 일봉을 반영합니다(오늘 AI 카드·6컷 만화 유지).
+  6) 미전송 로컬 커밋(origin/todaykospi..HEAD > 0) 또는 일시 오류 시 다음 5분 주기에 실패한 단계만 자동 재시도합니다.
 #>
 param(
   [string]$Date = "",
@@ -48,6 +50,22 @@ function Get-FileSha256Lower([string]$FilePath) {
   return (Get-FileHash -Path $FilePath -Algorithm SHA256).Hash.ToLower()
 }
 
+function Get-ActiveReleaseDir {
+  $ptrPath = Join-Path $Root "data\current_release.json"
+  if (Test-Path $ptrPath -PathType Leaf) {
+    try {
+      $ptr = Get-Content -Path $ptrPath -Raw -Encoding UTF8 | ConvertFrom-Json
+      if (-not [string]::IsNullOrWhiteSpace([string]$ptr.release_dir)) {
+        $cand = Join-Path (Join-Path $Root "data\releases") ([string]$ptr.release_dir)
+        if (Test-Path $cand -PathType Container) {
+          return $cand
+        }
+      }
+    } catch {}
+  }
+  return (Join-Path $Root "data\latest")
+}
+
 function Load-State {
   $def = [pscustomobject]@{
     synced_fingerprint = ""
@@ -59,6 +77,9 @@ function Load-State {
     stale_macro_date = ""
     stale_macro_attempts = 0
     stale_macro_last_epoch = 0
+    close_refresh_date = ""
+    close_refresh_at = ""
+    close_published_date = ""
     last_error = ""
   }
   if (Test-Path $StatePath -PathType Leaf) {
@@ -85,6 +106,22 @@ function Save-State($obj) {
   Move-Item -Path $tmp -Destination $StatePath -Force
 }
 
+function Test-BriefingAudited([string]$Path, [string]$ExpectedDate) {
+  if (-not (Test-Path $Path -PathType Leaf)) { return $false }
+  try {
+    $b = Get-Content -Path $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ([string]$b.date -ne $ExpectedDate) { return $false }
+    $topics = @($b.hot_topics)
+    if ($topics.Count -le 0) { return $false }
+    foreach ($t in $topics) {
+      if ([string]::IsNullOrWhiteSpace([string]$t.credibility)) { return $false }
+    }
+    return $true
+  } catch {
+    return $false
+  }
+}
+
 function Test-StaleOpeningSnapshot {
   $now = Get-Date
   $isWeekday = ($now.DayOfWeek -ge [DayOfWeek]::Monday -and $now.DayOfWeek -le [DayOfWeek]::Friday)
@@ -93,30 +130,18 @@ function Test-StaleOpeningSnapshot {
     return $false
   }
 
-  $snapPath = Join-Path $Root "data\latest\snapshot.json"
-  $ptrPath = Join-Path $Root "data\current_release.json"
-  if (Test-Path $ptrPath -PathType Leaf) {
-    try {
-      $ptr = Get-Content -Path $ptrPath -Raw -Encoding UTF8 | ConvertFrom-Json
-      if (-not [string]::IsNullOrWhiteSpace([string]$ptr.release_dir)) {
-        $candSnap = Join-Path (Join-Path (Join-Path $Root "data\releases") ([string]$ptr.release_dir)) "snapshot.json"
-        if (Test-Path $candSnap -PathType Leaf) {
-          $snapPath = $candSnap
-        }
-      }
-    } catch {}
-  }
-
+  $snapPath = Join-Path (Get-ActiveReleaseDir) "snapshot.json"
   if (-not (Test-Path $snapPath -PathType Leaf)) {
-    return $false
+    return $true
   }
 
   try {
     $snap = Get-Content -Path $snapPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $todayStr = $now.ToString("yyyy-MM-dd")
     $asOf = [string]$snap.meta.as_of_date
+    # 평일 09:05 이후인데 아직 전일 기준 스냅샷이면 1회 재수집 시도(공휴일이면 최대 2회 후 자동 중단)
     if ($asOf -ne $todayStr) {
-      return $false
+      return ($hhmm -ge 905)
     }
     $kp = $snap.macro.breadth.KOSPI
     if ($null -eq $kp) {
@@ -129,6 +154,15 @@ function Test-StaleOpeningSnapshot {
   }
 }
 
+function Get-GitUnpushedCount([string]$Branch = "todaykospi") {
+  try {
+    $raw = (& git -C $Root rev-list --count "origin/$Branch..HEAD" 2>$null | Select-Object -First 1)
+    $cnt = 0
+    if ([int]::TryParse($raw, [ref]$cnt)) { return $cnt }
+  } catch {}
+  return 0
+}
+
 $createdNew = $false
 $mutex = New-Object System.Threading.Mutex($true, $MutexName, [ref]$createdNew)
 if (-not $createdNew) {
@@ -138,98 +172,106 @@ if (-not $createdNew) {
 
 Push-Location $Root
 try {
-  if (-not (Test-Path $ComicsDir)) {
-    Write-AutoLog "SKIP" "만화 폴더가 없습니다: $ComicsDir"
-    exit 0
-  }
+  $now = Get-Date
+  $todayStr = $now.ToString("yyyy-MM-dd")
+  $isWeekday = ($now.DayOfWeek -ge [DayOfWeek]::Monday -and $now.DayOfWeek -le [DayOfWeek]::Friday)
+  $hhmm = $now.Hour * 100 + $now.Minute
+  $nowEpoch = [int][DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+  $st = Load-State
 
   $targetReady = $null
-  if (-not [string]::IsNullOrWhiteSpace($Date)) {
-    $cand = Join-Path (Join-Path $ComicsDir $Date) "ready_for_codex.json"
-    if (-not (Test-Path $cand -PathType Leaf)) {
-      Write-AutoLog "ERROR" "지정한 날짜의 ready_for_codex.json이 없습니다: $cand"
-      exit 1
-    }
-    $targetReady = Get-Item $cand
-  } else {
-    $dayDirs = Get-ChildItem -Path $ComicsDir -Directory |
-      Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}$' } |
-      Sort-Object Name -Descending
-    foreach ($d in $dayDirs) {
-      $cand = Join-Path $d.FullName "ready_for_codex.json"
-      if (Test-Path $cand -PathType Leaf) {
-        $targetReady = Get-Item $cand
-        break
+  if (Test-Path $ComicsDir) {
+    if (-not [string]::IsNullOrWhiteSpace($Date)) {
+      $cand = Join-Path (Join-Path $ComicsDir $Date) "ready_for_codex.json"
+      if (-not (Test-Path $cand -PathType Leaf)) {
+        Write-AutoLog "ERROR" "지정한 날짜의 ready_for_codex.json이 없습니다: $cand"
+        exit 1
+      }
+      $targetReady = Get-Item $cand
+    } else {
+      $dayDirs = Get-ChildItem -Path $ComicsDir -Directory |
+        Where-Object { $_.Name -match '^\d{4}-\d{2}-\d{2}$' } |
+        Sort-Object Name -Descending
+      foreach ($d in $dayDirs) {
+        $cand = Join-Path $d.FullName "ready_for_codex.json"
+        if (Test-Path $cand -PathType Leaf) {
+          $targetReady = Get-Item $cand
+          break
+        }
       }
     }
   }
 
-  if ($null -eq $targetReady) {
-    Write-AutoLog "SKIP" "처리할 ready_for_codex.json이 없습니다."
-    exit 0
+  $dateStr = $todayStr
+  $rev = 0
+  $fp = ""
+  $readyValid = $false
+  $needPromoteBriefing = $false
+
+  if ($null -ne $targetReady) {
+    $dayDir = $targetReady.DirectoryName
+    $ready = Get-Content -Path $targetReady.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+    $dateStr = [string]$ready.date
+    $rev = [int]$ready.revision
+    $comicName = [string]$ready.comic_file
+    $briefName = [string]$ready.briefing_file
+    $expComicSha = ([string]$ready.comic_sha256).Trim().ToLower()
+    $expBriefSha = ([string]$ready.briefing_sha256).Trim().ToLower()
+
+    if ($dateStr -match '^\d{4}-\d{2}-\d{2}$' -and $expComicSha -and $expBriefSha) {
+      $comicPath = Join-Path $dayDir $comicName
+      $briefPath = Join-Path $dayDir $briefName
+      if ((Test-Path $comicPath -PathType Leaf) -and (Test-Path $briefPath -PathType Leaf)) {
+        $actComicSha = Get-FileSha256Lower $comicPath
+        $actBriefSha = Get-FileSha256Lower $briefPath
+        if ($actComicSha -eq $expComicSha -and $actBriefSha -eq $expBriefSha) {
+          $fp = "$dateStr|rev$rev|$actComicSha|$actBriefSha"
+          $readyValid = $true
+          if ($dateStr -eq $todayStr) {
+            $activeBriefPath = Join-Path (Get-ActiveReleaseDir) "briefing.json"
+            if ((Test-BriefingAudited $briefPath $todayStr) -and -not (Test-BriefingAudited $activeBriefPath $todayStr)) {
+              $needPromoteBriefing = $true
+            }
+          }
+        } else {
+          Write-AutoLog "WAIT" "SHA-256 불일치(파일 갱신 중 가능성, $dateStr rev=$rev) — 다음 주기에 재확인"
+        }
+      } else {
+        Write-AutoLog "WAIT" "대상 파일 준비 중($dateStr) — 다음 주기에 재확인"
+      }
+    }
   }
 
-  $dayDir = $targetReady.DirectoryName
-  $ready = Get-Content -Path $targetReady.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-  $dateStr = [string]$ready.date
-  $rev = [int]$ready.revision
-  $comicName = [string]$ready.comic_file
-  $briefName = [string]$ready.briefing_file
-  $expComicSha = ([string]$ready.comic_sha256).Trim().ToLower()
-  $expBriefSha = ([string]$ready.briefing_sha256).Trim().ToLower()
-
-  if ($dateStr -notmatch '^\d{4}-\d{2}-\d{2}$' -or -not $expComicSha -or -not $expBriefSha) {
-    Write-AutoLog "ERROR" "ready_for_codex.json 필수 필드 누락 ($($targetReady.FullName))"
-    exit 1
-  }
-
-  $comicPath = Join-Path $dayDir $comicName
-  $briefPath = Join-Path $dayDir $briefName
-  if (-not (Test-Path $comicPath -PathType Leaf) -or -not (Test-Path $briefPath -PathType Leaf)) {
-    Write-AutoLog "WAIT" "대상 파일 준비 중($dateStr) — 다음 주기에 재확인"
-    exit 0
-  }
-
-  $actComicSha = Get-FileSha256Lower $comicPath
-  $actBriefSha = Get-FileSha256Lower $briefPath
-  if ($actComicSha -ne $expComicSha -or $actBriefSha -ne $expBriefSha) {
-    Write-AutoLog "WAIT" "SHA-256 불일치(파일 갱신 중 가능성, $dateStr rev=$rev) — 다음 주기에 재확인"
-    exit 0
-  }
-
-  $fp = "$dateStr|rev$rev|$actComicSha|$actBriefSha"
-  $st = Load-State
-
-  $todayStr = Get-Date -Format "yyyy-MM-dd"
-  $nowEpoch = [int][DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
   $attemptsToday = if ($st.stale_macro_date -eq $todayStr) { [int]$st.stale_macro_attempts } else { 0 }
   $minsSinceStale = if ($st.stale_macro_last_epoch -gt 0) { [math]::Floor(($nowEpoch - [int]$st.stale_macro_last_epoch) / 60) } else { 999 }
   $isStaleOpening = Test-StaleOpeningSnapshot
   $needStaleMacroRefresh = $isStaleOpening -and ($Force -or ($attemptsToday -lt 2 -and $minsSinceStale -ge 15))
 
-  $needSync = $Force -or ($st.synced_fingerprint -ne $fp)
-  $needPublish = $Force -or ($st.published_fingerprint -ne $fp) -or $needStaleMacroRefresh
+  $needCloseRefresh = $isWeekday -and ($hhmm -ge 1545) -and ($st.close_refresh_date -ne $todayStr)
+  $needClosePublish = $isWeekday -and ($hhmm -ge 1545) -and ($st.close_refresh_date -eq $todayStr) -and ($st.close_published_date -ne $todayStr)
+  $unpushedCount = Get-GitUnpushedCount "todaykospi"
+  $needUnpushedPush = ($unpushedCount -gt 0)
+
+  $needSync = $readyValid -and ($Force -or ($st.synced_fingerprint -ne $fp))
+  $needPublish = ($readyValid -and ($Force -or ($st.published_fingerprint -ne $fp))) -or $needStaleMacroRefresh -or $needCloseRefresh -or $needClosePublish -or $needPromoteBriefing -or $needUnpushedPush
 
   if (-not $needSync -and -not $needPublish) {
     exit 0
   }
 
-  Write-AutoLog "INFO" "실행 조건 감지: date=$dateStr rev=$rev needSync=$needSync needPublish=$needPublish needStaleMacroRefresh=$needStaleMacroRefresh"
+  Write-AutoLog "INFO" "실행 조건 감지: date=$dateStr rev=$rev sync=$needSync publish=$needPublish staleMacro=$needStaleMacroRefresh closeRefresh=$needCloseRefresh promoteBriefing=$needPromoteBriefing unpushed=$unpushedCount"
 
   if ($DryRun) {
-    Write-AutoLog "DRYRUN" "검증 통과(SHA-256 일치). 실행 예정: staleMacroRefresh=$needStaleMacroRefresh, sync_drive=$needSync, publish_todaykospi=$needPublish"
+    Write-AutoLog "DRYRUN" "검증 통과. 실행 예정: staleMacro=$needStaleMacroRefresh, closeRefresh=$needCloseRefresh, promoteBriefing=$needPromoteBriefing, sync_drive=$needSync, publish_todaykospi=$needPublish"
     exit 0
   }
 
   $hadError = $false
 
-  if ($needStaleMacroRefresh) {
-    Write-AutoLog "INFO" "09:00 개장 직후 미집계(0억/등락 0) 스냅샷 감지 — run_daily.ps1 증분 재수집 시작 (검수 완료 AI 카드·만화 보존)"
-    $st.stale_macro_date = $todayStr
-    $st.stale_macro_attempts = $attemptsToday + 1
-    $st.stale_macro_last_epoch = $nowEpoch
-    Save-State $st
-
+  # Full incremental run_daily for opening-second zero snapshot OR after-close official closing snapshot
+  if ($needStaleMacroRefresh -or $needCloseRefresh) {
+    $reason = if ($needCloseRefresh) { "평일 장 마감(15:45+) 공식 종가·수급 확정 재수집" } else { "09:00 개장 직후 미집계(0억/등락 0) 스냅샷 자동 재수집" }
+    Write-AutoLog "INFO" "$reason — scripts\run_daily.ps1 시작 (검수 완료 AI 카드·만화 보존)"
     $runExit = 1
     try {
       & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1")
@@ -238,13 +280,52 @@ try {
       Write-AutoLog "ERROR" "run_daily.ps1 예외: $($_.Exception.Message)"
       $runExit = 1
     }
-    if ($runExit -eq 0) {
-      Write-AutoLog "OK" "실제 장중 지수·수급·거래량 재수집 완료"
+    if ($runExit -eq 2) {
+      Write-AutoLog "WAIT" "다른 run_daily 배치 실행 중(exit 2) — 시도 횟수 차감 없이 다음 5분 주기에 재시도"
+      exit 0
+    } elseif ($runExit -eq 0) {
+      if ($needStaleMacroRefresh) {
+        $st.stale_macro_date = $todayStr
+        $st.stale_macro_attempts = $attemptsToday + 1
+        $st.stale_macro_last_epoch = $nowEpoch
+      }
+      if ($needCloseRefresh) {
+        $st.close_refresh_date = $todayStr
+        $st.close_refresh_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
+      }
+      Save-State $st
+      Write-AutoLog "OK" "$reason 완료"
     } else {
       $hadError = $true
-      $st.last_error = "run_daily refresh failed (exit $runExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+      if ($needStaleMacroRefresh) {
+        $st.stale_macro_date = $todayStr
+        $st.stale_macro_attempts = $attemptsToday + 1
+        $st.stale_macro_last_epoch = $nowEpoch
+      }
+      $st.last_error = "run_daily failed (exit $runExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
       Save-State $st
-      Write-AutoLog "ERROR" "run_daily.ps1 재수집 실패 (exit $runExit) — 다음 주기에 자동 재시도"
+      Write-AutoLog "ERROR" "run_daily.ps1 실패 (exit $runExit) — 다음 주기에 자동 재시도"
+    }
+  } elseif ($needPromoteBriefing) {
+    Write-AutoLog "INFO" "검수 완료 AI 브리핑을 활성 불변 릴리스로 원자 승격 — scripts\run_daily.ps1 -Fast"
+    $runExit = 1
+    try {
+      & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "run_daily.ps1") -Fast
+      $runExit = $LASTEXITCODE
+    } catch {
+      Write-AutoLog "ERROR" "run_daily.ps1 -Fast 예외: $($_.Exception.Message)"
+      $runExit = 1
+    }
+    if ($runExit -eq 2) {
+      Write-AutoLog "WAIT" "다른 run_daily 배치 실행 중(exit 2) — 다음 5분 주기에 재시도"
+      exit 0
+    } elseif ($runExit -ne 0) {
+      $hadError = $true
+      $st.last_error = "run_daily -Fast failed (exit $runExit) at $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+      Save-State $st
+      Write-AutoLog "ERROR" "run_daily.ps1 -Fast 실패 (exit $runExit)"
+    } else {
+      Write-AutoLog "OK" "검수 완료 AI 브리핑 활성 릴리스 승격 완료"
     }
   }
 
@@ -274,7 +355,9 @@ try {
   }
 
   if ($needPublish) {
-    $msg = if ($needStaleMacroRefresh) {
+    $msg = if ($needCloseRefresh) {
+      "deploy(todaykospi): market close snapshot ($todayStr)"
+    } elseif ($needStaleMacroRefresh) {
       "deploy(todaykospi): intraday market refresh & daily comic ($dateStr rev $rev)"
     } else {
       "deploy(todaykospi): daily comic & briefing ($dateStr rev $rev)"
@@ -289,8 +372,13 @@ try {
       $pubExit = 1
     }
     if ($pubExit -eq 0) {
-      $st.published_fingerprint = $fp
-      $st.published_date = $dateStr
+      if ($readyValid) {
+        $st.published_fingerprint = $fp
+        $st.published_date = $dateStr
+      }
+      if ($needCloseRefresh -or $needClosePublish) {
+        $st.close_published_date = $todayStr
+      }
       $st.published_at = Get-Date -Format "yyyy-MM-dd HH:mm:ss 'KST'"
       if (-not $hadError) { $st.last_error = "" }
       Save-State $st

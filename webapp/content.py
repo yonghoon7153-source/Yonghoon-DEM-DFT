@@ -164,6 +164,25 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
 
     # Bind matching comic manifest for the active briefing date (never mix dates!)
     selected_date = target_date or briefing.get("date")
+    if not target_date and selected_date and selected_date != "-":
+        cur_topics = briefing.get("hot_topics") or []
+        cur_audited = bool(cur_topics) and all(bool(t.get("credibility")) for t in cur_topics)
+        if not cur_audited:
+            day_brief = COMICS_DIR / str(selected_date) / f"briefing_{selected_date}.json"
+            if day_brief.exists():
+                cand = _load_json(day_brief, None)
+                cand_topics = (cand or {}).get("hot_topics") or []
+                if (
+                    isinstance(cand, dict)
+                    and str(cand.get("date") or "").strip() == str(selected_date)
+                    and cand_topics
+                    and all(bool(t.get("credibility")) for t in cand_topics)
+                ):
+                    briefing["hot_topics"] = cand_topics
+                    if cand.get("news"):
+                        briefing["news"] = cand["news"]
+                    if cand.get("youtube"):
+                        briefing["youtube"] = cand["youtube"]
     if selected_date in by_date:
         briefing["comic"] = by_date[selected_date]
     elif not target_date and archive and not (briefing.get("comic") or {}).get("sheet_image"):
