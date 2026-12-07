@@ -1,0 +1,6 @@
+src/BPM/bond_bpm.cpp: lines upstream=639 excerpt=639 · sha256 basis=CRLF · snippets same 6/6
+src/BPM/fix_update_special_bonds.cpp: lines upstream=323 excerpt=323 · sha256 basis=CRLF · snippets same 2/2
+src/BPM/bond_bpm_rotational.cpp: lines upstream=1244 excerpt=1244 · sha256 basis=CRLF · snippets same 8/8
+src/GRANULAR/pair_granular.cpp: lines upstream=978 excerpt=978 · sha256 basis=LF · snippets same 1/1
+doc/src/bond_bpm_rotational.rst: lines upstream=356 excerpt=356 · sha256 basis=CRLF · snippets same 3/3
+FILES_CONTENT_MATCH 5/5 · SNIPPETS_SAME 20/20
