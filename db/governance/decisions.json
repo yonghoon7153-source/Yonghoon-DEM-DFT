@@ -16885,6 +16885,67 @@
         "근거_발화": "사용자 2026-12-06 '그게 나을듯' — 권고 'K1 을 kgy 로 옮기는 개정 6 (기계만 바꿈) · ibb 가 꽉 차 1 시간짜리 점검을 이틀 기다리게 된다 · 옮기면 ibb 대기 잡은 취소하고 kgy 에서 G0 · VRAM 블록을 새로' 에 대한 답 · 기계 배정 위임 12-06 ('관련해서 마음대로 하고 … ibb, kgy 쓰겠습니다~ 라고 프롬프트만 주면돼')",
         "decision_digest": "sha256:71ded33b5579d4bebf0f5307e0a9fd0f93e2a9425b89460e1d52d59b6c09c2c3"
       }
+    },
+    {
+      "id": "D-2026-12-07-dem-req03-gb-rigid-separation",
+      "schema_version": 2,
+      "kind": "estimand",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_rigid_separation",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 저장소 · 156 원자)",
+          "110_0.47 · 111_0.45 (개정으로)"
+        ],
+        "tasks": [
+          "rigid_separation_curve",
+          "uber_fit"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry",
+          "D3(BJ) 사후 (부 보고량)"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) — LPSCl 쌍정 입계 강체 분리 곡선 · W_sep^rigid · UBER 넷 (1 단계 010_0.25 · ibb 3090 한 장)",
+      "statement": "카드 db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json §1–9 가 정의다 — Xie 저장소 이완 구조 그대로 · 셀 경계 입계를 c → c + δ 로 연다 · δ 15 점 · QE PBE 52/520 · k 주 2×3×1 · 탐침 3×5×1 (δ 0 · 10) · 게이트 G0–G5 · k 탐침 재개 규칙 · 결과 전 고정.",
+      "rationale": "DEM 이 결합 법칙의 원자 척도 기준선 (수치 표 + UBER) 을 요청했고 (12-07 §6) LPSCl 입계 T(δ) 문헌이 없다 · 사용자가 ibb 3090 한 장을 정했다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand",
+      "results_seen": false,
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/manifest.json"
+      ],
+      "reopen_criteria": [
+        "G0 에서 메모리가 넘으면 장 수 · 모델을 바꾸는 개정 (결과 전)",
+        "G2 고원 실패면 δ 12 · 15 Å 를 더하는 개정"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-07",
+          "session": "대피 세션 claude/evac-2026-12-02"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-07",
+          "state": "proposed",
+          "by": "claude",
+          "note": "카드 · 도구 · 입력 끝 · 계산 0 건 · 사용자 비준 대기"
+        }
+      ]
     }
   ]
 }

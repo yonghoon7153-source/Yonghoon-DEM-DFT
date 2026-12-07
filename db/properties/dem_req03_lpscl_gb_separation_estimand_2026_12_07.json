@@ -1,0 +1,98 @@
+{
+ "schema": "estimand_card/v1",
+ "kind": "estimand",
+ "record_kind": "card",
+ "date": "2026-12-07",
+ "status": "proposed — 사용자 비준 전 · 계산 0 건",
+ "decision": "D-2026-12-07-dem-req03-gb-rigid-separation",
+ "track": {
+  "name": "W_ad (DEM 협업) · DEM 요청문 03",
+  "first_author": "사용자"
+ },
+ "results_seen": false,
+ "results_seen_note": "구조 · 넓이 · 원자 수 · 입계 자리만 봤다 (에너지 0 건)",
+ "citable": false,
+ "제목": "LPSCl 쌍정 입계 (Xie 2024 화학량론 셋) 의 강체 분리 곡선 ΔE(δ)/A · W_sep^rigid · UBER 넷 — DEM 결합 법칙의 원자 척도 기준선 (1 단계 = 010_0.25)",
+ "0_배경": [
+  "DEM 요청문 03 (Li₆PS₅Cl 1 µm 입계 물성) — 문헌에 LPSCl 입계 T(δ) 보고가 없다 (회신문 kb/projects/dem_request03_lpscl_gb_2026_12_07.md §5 (2)①).",
+  "DEM 의 답 (같은 파일 §6): 핵심 입력 = 입계별 이완 W_sep + 원자료 수치 표 (δ Å · ΔE/A J/m² · T GPa) + UBER 맞춤 (W_sep · δ_c · T_n,max^int · K_n^int) · T_n,max^int 는 µm 결합에 직접 넣지 않고 기준선으로.",
+  "사용자 12-07: 계산 기계 = ibb RTX 3090 한 장 ('ibb 한자리 남았어' · 'ㅇㅇ ibb에 넣어 한장')."
+ ],
+ "1_무엇을_원하는가": "Xie 2024 공개 저장소의 화학량론 쌍정 입계 (010_0.25 · 110_0.47 · 111_0.45 · 논문 셀 지수) 를 강체로 열었을 때의 분리 에너지 곡선과 그 고원 (W_sep^rigid) · UBER 넷 — 우리 QE 설정에서.",
+ "1b_설계_선언": {
+  "구조": "db/inputs/dem_req03_gb_sep_2026_12_07/source/<이름>.json = caneparesearch/project_grainboundary @ 1497dd208fdd 의 relaxed_structures (VASP PBE 이완 · MIT) 그대로 · QE 로 다시 이완하지 않는다.",
+  "입계_셀": "셀을 꽉 채운 주기 쌍결정 (진공 없음) · 입계 둘 = 셀 가운데 (z = c/2) · 셀 경계 (z = 0 ≡ c) · 두 입계 주변 ±2.5 Å 의 원소 · 높이가 거울상으로 같다 (010 · 110 확인).",
+  "여는_입계": "셀 경계 입계 하나 — 셀 c 를 c + δ 로 늘리고 데카르트 좌표는 그대로 (가운데 입계는 그대로).",
+  "δ_격자_Å": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0,
+   1.25,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0,
+   6.0,
+   8.0,
+   10.0
+  ],
+  "DFT": "QE 7.4.1 GPU · PBE (vdW 없음 — Xie 와 같다) · GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P) · ecutwfc 52 / ecutrho 520 Ry (우리 정본) · gaussian 0.01 Ry · conv_thr 1e-8 Ry · local-TF β 0.2 · electron_maxstep 300 · tprnfor",
+  "k": "주 = ceil(20 Å / |a_i|) (010: 2×3×1) · 탐침 = ceil(30 Å / |a_i|) (010: 3×5×1) · c 방향 1",
+  "D3": "부 보고량 — 같은 기하에 D3(BJ) 에너지를 사후로 더한 곡선 (simple-dftd3 · PBE 매개변수) · W_ad 갈래의 PBE+D3 관례와 맞춰 보기 위해 · DFT 를 다시 돌리지 않는다.",
+  "기계": "ibb RTX 3090 한 장 (qos rtx3090-5 · -N 1 · -c 8 · 6 일 이내) · -np 1 -nk 1 · 점을 차례로 · 실패하면 멈춘다 (실행기 tools/wad/run_gb_sep_ibb.sbatch).",
+  "도구": "tools/wad/gb_rigid_separation.py (prepare · read · selftest 23 · 변이 4 빨강) · 실행기 시험 tools/wad/test_run_gb_sep_ibb.sh (23 · 변이 3 빨강) · 감시 tools/electronic/watch_qe_chain_ibb.sh (VERDICT=none · 41 · 변이 4 빨강)",
+  "입력": "db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/ (17 입력 · manifest.json · SHA256SUMS · PSEUDO_SHA256)"
+ },
+ "1c_이_계산이_답하지_않는_것": [
+  "이완 W_sep (표면 · 입계를 다시 이완한 값) — 2 단계 (개정으로 · 이 카드 결과 뒤)",
+  "방위차 θ 의존성 (Xie 모형은 면마다 쌍정형 하나)",
+  "전단 (접선) 곡선 — 가능 범위 검토만 (DEM 12-07)",
+  "유한 온도 · 결함 · 불순물 · 실측 국부 강도 · K_IC · 펠릿 강도"
+ ],
+ "2_그것을_재는_양": {
+  "ΔE(δ)/A": "[E(δ) − E(0)] / A (J/m²) · A = |a × b| (010: 71.839 Å²) · 입계 하나를 연 에너지",
+  "W_sep^rigid": "ΔE(10 Å)/A — G2 (고원) 통과일 때만 값 · 못 넘으면 '하한'",
+  "T(δ)": "d(ΔE/A)/dδ — 원자료는 중앙차분 · 맞춤은 UBER 해석 도함수 · (J/m²)/Å = 10 GPa",
+  "UBER": "ΔE/A = W [1 − (1 + δ/l) e^(−δ/l)] (δ ≤ 6 Å 점으로 맞춤) → T_max^int = W/(e l) · K_n^int = W/l² · δ_c99 = 6.638 l (ΔE/A = 0.99 W)",
+  "보고_꼴": "CSV (delta_A · dE_per_A_J_m2 · T_num_GPa · T_uber_GPa) + JSON (게이트 · W_sep^rigid · UBER 넷 · 메타: 저장소 이름 · 쌍정형 · 화학량론 · 원자 수 · 넓이 · 방법)"
+ },
+ "3_이_계에서_잘_정의되는가": [
+  "상태 하나: 구조 = Xie 이완 구조 하나 (화학량론 · 쌍정형 · 단일 배치) · 절연체 · 짝 전자 · 산화환원 · 자성 없음 → 스칼라 곡선이 정의된다 (X(Xie 기하 · 강체)).",
+  "강체는 정의의 일부다 — 표면이 안 풀리므로 W_sep^rigid ≥ 이완 W_sep 이어야 한다 · 둘을 섞지 않는다.",
+  "두 입계의 동등성은 배치 확인 (거울상) 까지만 · 1 단계는 경계 입계만 연다 (결과에 그 사실을 적는다).",
+  "Xie 기하는 VASP PBE 최소 — 우리 QE PBE 에서는 δ = 0 에 잔류 힘이 남는다 → G1."
+ ],
+ "4_검증_게이트 (결과 전)": {
+  "G0_메모리": "pw.x 'Estimated max dynamical RAM' ≤ 23 GB (3090 24 GB 한 장) — 넘으면 멈추고 보고 (장 수 · 모델 결정)",
+  "G1_δ0_잔류힘": "최대 원자 힘 ≤ 0.10 eV/Å 통과 · 0.10–0.30 표지 (곡선은 내고 힘을 같이 보고) · > 0.30 멈춤 (설정 확인)",
+  "G2_고원": "|ΔE(10)/A − ΔE(8)/A| ≤ 0.005 J/m² 이고 ≤ 2 % — 못 넘으면 W_sep^rigid 는 하한 · δ 12 · 15 Å 를 개정으로 더한다",
+  "G3_수렴": "주 15 점이 다 'convergence has been achieved' + JOB DONE — 하나라도 아니면 사슬을 멈추고 곡선을 내지 않는다 · 다시 돌리기는 그 점부터 β 0.1 로 한 번 (개정 없이 허용)",
+  "G4_UBER": "δ ≤ 6 Å 맞춤 R² ≥ 0.99 — 못 넘으면 UBER 칸은 '맞춤 실패' · 원자료 표만",
+  "G5_부호_크기": "W_sep^rigid > 0 · W_sep^rigid ≥ Xie 이완 W_ad − 0.05 J/m² (010: 0.2817) — 어기면 멈추고 설정을 본다 (판정이 아니라 설정 점검)",
+  "k_탐침 (재개 규칙)": "δ 0 · 10 Å 를 탐침 k 로 → |ΔW_sep^rigid| ≤ 0.01 J/m² 통과 · 넘으면 주 15 점을 탐침 k 로 다시 돌리거나 사용자 명시 결정으로 닫는다"
+ },
+ "5a_나오면_말할_수_있는_것": "QE PBE (vdW 없음) 로 Xie 2024 의 화학량론 쌍정 입계 (저장소 이름 010_0.25) 를 강체로 열었을 때의 분리 에너지 곡선 · W_sep^rigid · UBER 넷 — 결함 없는 0 K 원자 척도 기준선 (게이트 상태와 함께).",
+ "5b_나와도_말하지_않을_것": [
+  "T_n,max^int 를 µm DEM 결합 강도로 (DEM 도 기준선으로만 쓴다고 했다)",
+  "W_sep^rigid 를 이완 W_sep · G_c · K_IC 로",
+  "실측 σc · K_IC 와 같은 줄에 (부류가 다르다)",
+  "관용 입방 지수로 (010_0.25 = 논문 셀 지수 · 입방 대응은 우리 미확인)",
+  "방위차 θ 의존성 · LPSCl 입계 일반"
+ ],
+ "6_DEM_전달_꼴": "DEM 요청 그대로 — CSV + UBER 넷 + 메타 · 보내기는 사용자 (판독은 사용자가 부를 때 · 결과 전 규칙).",
+ "7_규약_대조_30초": "rg 'UBER|분리 곡선|T(δ)|강체 분리' kb db/properties decisions → 같은 양 카드 없음 · 가까운 것: wad_agc_li_interfaces_estimand_2026_12_01 · wad_se_pairs_uma_prediction_card_2026_10_01 (이종 계면 W_ad · PBE+D3 · UMA — 다른 양) · 그 관례 (D3) 와는 부 보고량 (사후 D3) 으로 맞춰 본다.",
+ "8_비용과_순서": "1 단계 = 010_0.25 (156 원자) 17 점 (주 15 + 탐침 2) · 어림 점당 1–2.5 h → 1–2 일 · 그 뒤 110_0.47 (208) · 111_0.45 (312 · 24 GB 한 장에 안 들 수 있다) 는 G0 실측을 보고 개정으로.",
+ "9_닫는_조건_결과_전": "1 단계는 G0–G5 · k 탐침이 다 판정되면 (통과든 걸림이든) 결과 기록 (db/properties/dem_req03_gb_separation_010_result_<날짜>.json + CSV) 을 남기고 닫는다 · 2 단계 (이완 W_sep · 다른 입계) 는 새 개정.",
+ "status_history": [
+  {
+   "at": "2026-12-07",
+   "state": "proposed",
+   "by": "claude",
+   "note": "카드 · 도구 · 입력 · 실행기 · 감시 끝 · 계산 0 건 · 반박 (Codex · agy) 은 생략 — 사용자 12-07 'ㅇㅇ ibb에 넣어 한장' (빠른 시작) · 결과 전 개정은 열어 둔다"
+  }
+ ]
+}
