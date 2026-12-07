@@ -19762,7 +19762,8 @@
    "evidence_tests": [
     "scripts/test_wad_w2302b_refinalize.py (새 5: test_a 실제 꼴 경계 중복 · test_b 자기 재계산 경로 · test_c 반례 허용폭 칼날 · test_d 395821 재현 → 재확정 끝-끝 · test_e 가드) — 고치기 전 0/5 → 뒤 5/5 (대역)",
     "scripts/test_wad_followup_23run_pack.py (test_17 고침 · test_10 주석) — 고치기 전 29/30 → 뒤 30/30 (대역) · 두 파일 합 Ran 35 OK (evidence/03) · 12-07 메인 트리 재실행: 첫 전체 34/35 (test_06 시간 제한 0.40 초 · n_verified_arms 0) → test_06 혼자 11/11 → 두 번째 전체 35/35 OK",
-    "docs/reviews/wad_23run_w2302b_amendment_20261207/evidence/ (00–06 = 고치기 전 · 뒤 시험 출력)"
+    "docs/reviews/wad_23run_w2302b_amendment_20261207/evidence/ (00–06 = 고치기 전 · 뒤 시험 출력)",
+    "ibb 잡 397282 (12-07 · 원 번들 사본 + v8 파일 넷 · 원본 s6 · s7 모듈) = COMPLETED 0:0 · 4 분 44 초 · Ran 35 tests OK · [TEST-STANDIN] 0 줄 (1저자 화면 전달)"
    ]
   },
   {
