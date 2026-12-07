@@ -1,0 +1,53 @@
+[
+  {
+    "file": "req03_se1um_p010mpa.json",
+    "target_gpa": 0.01,
+    "p_top_gpa": 0.01245,
+    "p_bot_gpa": 0.01048,
+    "FB_pct": 15.8,
+    "por_init": 0.585,
+    "por_load": 0.53455,
+    "rho_rel_load_pct": 46.55,
+    "por_unload": 0.54458,
+    "rho_rel_unload_pct": 45.54,
+    "springback_pct": 3.435,
+    "detached": true,
+    "nf": 0,
+    "run_s": 1544.117,
+    "status": "PHASE1_PASS"
+  },
+  {
+    "file": "req03_se1um_p100mpa.json",
+    "target_gpa": 0.1,
+    "p_top_gpa": 0.10115,
+    "p_bot_gpa": 0.09984,
+    "FB_pct": 1.29,
+    "por_init": 0.585,
+    "por_load": 0.42271,
+    "rho_rel_load_pct": 57.73,
+    "por_unload": 0.49538,
+    "rho_rel_unload_pct": 50.46,
+    "springback_pct": 14.73,
+    "detached": true,
+    "nf": 0,
+    "run_s": 4201.46,
+    "status": "PHASE1_PASS"
+  },
+  {
+    "file": "req03_se1um_p400mpa.json",
+    "target_gpa": 0.4,
+    "p_top_gpa": 0.40036,
+    "p_bot_gpa": 0.38059,
+    "FB_pct": 4.94,
+    "por_init": 0.585,
+    "por_load": 0.29842,
+    "rho_rel_load_pct": 70.16,
+    "por_unload": 0.41729,
+    "rho_rel_unload_pct": 58.27,
+    "springback_pct": 19.812,
+    "detached": false,
+    "nf": 2975,
+    "run_s": 17755.637,
+    "status": "PHASE1_INCOMPLETE"
+  }
+]
