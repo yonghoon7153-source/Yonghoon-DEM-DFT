@@ -19874,6 +19874,16 @@
    "opened_in": "docs/reviews/agy_review_coating_stage3a0_r2_recheck_20261207.md",
    "title": "δ_eq 양 끝 연속 빈 칸 자르기에 상한이 없다 — 입자 2 칸 폭 · 결함 후광 40 칸이면 38 칸을 잘라 defined = True 로 통과 (정상 B-스플라인 후광의 끝 빈 칸 = 한쪽 ≤ 2 · 합 ≤ 4)",
    "note": "agy 권고 = 한쪽 ≤ 2 칸 · 합 ≤ 4 칸 상한 · 넘으면 정의 안 됨 (r3 1 줄) · 1저자 12-07 Q3 '칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로' 와 걸리므로 넣을지 = 1저자"
+  },
+  {
+   "id": "SELF-226",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "1저자 12-07 *\"이런거 조심해줘\"* (hit2 첫 발사 실패 뒤)",
+   "opened_in": "docs/reviews/suyoung_2d_k02_runner_20261207/README.md",
+   "title": "hit2 K02 명령을 기본 python3 에 numpy 가 있다고 가정하고 줬다 + 시험 · 사전 점검 · 발사를 따로 줄로 줘서 앞 줄이 실패해도 nohup 발사 줄이 돌았다 → 첫 발사가 import 에서 끝남 (해 없음 · 작업 폴더 생기기 전 · 1저자가 다시 찾아 돌림)",
+   "note": "앞으로 다른 기계 명령 = ① 첫 줄에 그 기계의 해석기 · 패키지 판 확인 (A-2C · 앞 실행 기록과 대조) ② 해석기를 경로로 고정 (PY=…) ③ 검사 줄과 발사 줄을 && 로 이어 검사가 실패하면 발사 안 됨 · 고침 = 다음 명령부터 (이 원장 줄 claimed_fixed 는 그 꼴로 준 첫 명령 뒤)"
   }
  ]
 }
