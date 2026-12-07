@@ -12,15 +12,23 @@
 # 보류 (배포 제한 표지 후보) 는 그 편만 건너뛰고 다음 편으로 간다 — 목록의 mark_ok (걸린 곳을 보고 적은 이유) 가 있는 키는 표지 검사를 건너뛴다.
 # 못 하는 것: 출력 상한 · 보류가 아닌 실패 (거절 · 형식 검사 · 키 · 네트워크) 는 잇지 않고 멈춘다 · 비용 상한은 실행기 CAP_USD 그대로 ·
 #   slug 가 TODO_ 인 키는 돌지 않는다 (제1저자 확인 뒤 목록을 고친다) · 한 키에 본문 PDF 가 둘 이상이면 그 키를 건너뛴다.
-# RUNNER= 는 시험용 (가짜 실행기) · --status = 진행 화면 (키 · 돈 없이 · watch 용).
+# 셸에 남은 실행기 변수 (LIST_JSON · CONT · DRY · EFFORT · ABASE …) 는 받지 않는다 — 처음에 지우고 지운 이름을 찍는다
+#   (12-07 lab: 12-06 때 쓴 LIST_JSON 이 셸에 남아 이 스크립트가 12-06 목록을 읽었다 · 시험 3/19). 목록 · inbox 경로는 고정이다.
+# FRACTURE_TEST_RUNNER · FRACTURE_TEST_STAMP 는 시험용 (가짜 실행기 · 시각) · --status = 진행 화면 (키 · 돈 없이 · watch 용).
 set -u
-ROOT=$(pwd); I=${INBOX:-litdb/inbox/batch_fracture}; L=${LIST_JSON:-litdb/_curation/api_litdb_list_fracture.json}
+LEAKED=""
+for v in ABASE AHELPER APRICES ASI CACHE_TTL CAP_USD CONT COUNT DRY EFFORT ENGINE EXTRACTOR FALLBACKS FRESH HELPER IMG_MAX IMG_MB \
+         LIST_JSON MAX MAXOUT MODEL MODEL_SET NOCOPY NOEXTRACT NOMARKCHECK NOTITLECHECK OPENAI_API_KEY PDF_MODE PRICE_CACHED PRICE_IN \
+         PRICE_OUT PROFILE PURPOSE Q QA SI TOKCAP ROOT RUNS INBOX RUNNER STAMP; do
+  [ -n "${!v+x}" ] && LEAKED="$LEAKED $v"; unset "$v"
+done
+ROOT=$(pwd); I=litdb/inbox/batch_fracture; L=litdb/_curation/api_litdb_list_fracture.json
 PY="${PYFITZ:-$HOME/.venvs/litdb/bin/python3}"; [ -x "$PY" ] || { echo "⛔ PyMuPDF 파이썬 없음 ($PY)"; exit 1; }
-LIMIT=16000000; STAMP="${STAMP:-$(date +%Y%m%d_%H%M)}"
+LIMIT=16000000; STAMP="${FRACTURE_TEST_STAMP:-$(date +%Y%m%d_%H%M)}"
 [ -f "$L" ] && [ -f tools/litdb/run_space_codex.sh ] || { echo "⛔ 저장소 뿌리에서 돌린다 (목록 · 실행기 없음: $ROOT)"; exit 1; }
 if [ "${1:-}" = --status ]; then   # 진행 화면 (돈 안 듦 · 키 필요 없음): watch -n 30 'cd ~/wt_litdb_gaps && bash litdb/_curation/batch_fracture/run_lab.sh --status'
   "$PY" -I - "$L" "$I" <<'PY'
-import glob, json, re, sys, time
+import glob, json, os, re, sys, time
 from pathlib import Path
 L, d, R = json.load(open(sys.argv[1], encoding="utf-8")), Path(sys.argv[2]), Path("_api_runs")
 rows, led = [], R / "anthropic_ledger.tsv"
@@ -28,9 +36,45 @@ if led.exists():
     ls = led.read_text(encoding="utf-8", errors="replace").splitlines()
     head = ls[0].split("\t") if ls else []
     rows = [dict(zip(head, ln.split("\t"))) for ln in ls[1:] if len(ln.split("\t")) >= len(head) > 0]
-logs = sorted(R.glob("anthropic_*.log"), key=lambda q: q.stat().st_mtime) if R.exists() else []
-newest, now, tot = (logs[-1] if logs else None), time.time(), 0.0
+now, tot = time.time(), 0.0
+hm = lambda t: time.strftime("%H:%M", time.localtime(t))
+sf = R / "batch_fracture_state.json"          # 실행기가 편마다 쓰는 상태 (pid · 단계 · 키 · 시각) — 옛 판은 안 쓴다
+try:
+    state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
+except ValueError:
+    state = {}
+def alive(pid):
+    try:
+        os.kill(int(pid), 0); return True
+    except PermissionError:
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+run_alive = bool(state) and alive(state.get("pid"))
+act = {it["slug"]: max((q.stat().st_mtime for q in R.glob(f"anthropic_{it['slug']}.*")), default=0) for it in L["items"]} if R.exists() else {}
+def done(s):
+    return (Path("litdb/papers") / f"{s}.md").exists() or bool(glob.glob(f"_api_runs/out_*/litdb/papers/{s}.md"))
+def held(it):
+    return (R / f"anthropic_{it['slug']}.hold.txt").exists() and not it.get("mark_ok")
+if state.get("stage") == "digest" and run_alive:
+    live, guess = state.get("slug"), False
+elif not state:   # 상태 파일이 없으면 (옛 판) 그 편의 파일 (.log · .extract.log · .partial.md …) 가운데 가장 새 것의 시각으로 어림
+    cand = [it["slug"] for it in L["items"] if act.get(it["slug"], 0) > now - 3 * 3600 and not done(it["slug"]) and not held(it)]
+    live, guess = (max(cand, key=lambda x: act[x]) if cand else None), True
+else:
+    live, guess = None, False
+since = state.get("since", now)
 print(f"══ litdb 취성 파괴 묶음 · Claude API · {time.strftime('%m-%d %H:%M')} ══")
+if not state:
+    print("실행기  상태 파일 없음 — 옛 판으로 도는 중이면 '진행?' 은 파일 시각으로 어림한 것")
+elif run_alive and state.get("stage") == "digest":
+    print(f"실행기  돌고 있음 · 키 {state.get('key')} · {int((now - since) / 60)} 분째 (시작 {hm(since)})")
+elif run_alive:
+    print(f"실행기  돌고 있음 · 단계 {state.get('stage')} ({hm(since)})")
+elif state.get("stage") == "끝":
+    print(f"실행기  끝 ({hm(since)})" + (f" · 멈춘 키 {state['stopped']}" if state.get("stopped") else "") + (f" · 보류{state['held']}" if state.get("held") else ""))
+else:
+    print(f"⚠ 실행기가 멈췄다 — 마지막 단계 {state.get('stage')} · 키 {state.get('key') or '-'} · {hm(since)} (실행 로그 끝을 본다)")
 cnt = {}
 for it in L["items"]:
     k, s = it["key"], it["slug"]
@@ -38,13 +82,12 @@ for it in L["items"]:
     usd = sum(float(r["usd_est"]) for r in mine if re.fullmatch(r"[0-9]+(\.[0-9]+)?", r.get("usd_est", "")))
     tot += usd
     last, model = (mine[-1].get("stop_reason", ""), mine[-1].get("model", "")) if mine else ("", "")
-    lg = R / f"anthropic_{s}.log"
     pdf = any(q.suffix.lower() == ".pdf" and not re.match(rf"^{re.escape(k)}\. Sup\d*\) ", q.name) for q in d.glob(f"{k}. *"))
-    if (Path("litdb/papers") / f"{s}.md").exists() or glob.glob(f"_api_runs/out_*/litdb/papers/{s}.md"): st = "끝"
+    if done(s): st = "끝"
     elif not re.fullmatch(r"[a-z0-9_]+", s): st = "자리표시 slug"
     elif not pdf: st = "PDF 없음"
-    elif lg == newest and now - lg.stat().st_mtime < 3 * 3600 and last != "refusal": st = f"진행 (로그 {time.strftime('%H:%M', time.localtime(lg.stat().st_mtime))})"
-    elif (R / f"anthropic_{s}.hold.txt").exists() and not it.get("mark_ok"): st = "보류"
+    elif s == live: st = ("진행? " if guess else "진행 ") + f"(최근 {hm(act.get(s) or now)})"
+    elif held(it): st = "보류"
     elif last == "max_tokens": st = "끊김 · 이어 쓰기"
     elif last and last != "end_turn": st = "멈춤"
     else: st = "대기"
@@ -52,16 +95,20 @@ for it in L["items"]:
     tail = (f" · {last}" if last else "") + (f" · ${usd:.2f}" if usd else "") + (f" · ⚠ 모델 {model}" if model and not model.startswith("claude-") else "")
     print(f"  {k:>2}  {st:<16} {s[:56]}{tail}")
 print("합계  " + " · ".join(f"{a} {b}" for a, b in cnt.items()) + f" · 비용 어림 ${tot:.2f} (청구 정본 Console) · 장부 {len(rows)} 줄")
-if newest is not None:
-    t = newest.read_text(encoding="utf-8", errors="replace").strip().splitlines()
-    print(f"최근 로그 {newest.name[10:60]} — {t[-1][:140] if t else ''}")
+mains = [q for q in (R / f"anthropic_{it['slug']}.log" for it in L["items"]) if q.exists()]
+pick = R / f"anthropic_{live}.log" if live and (R / f"anthropic_{live}.log").exists() else (max(mains, key=lambda q: q.stat().st_mtime) if mains else None)
+if pick is not None:
+    t = [x.strip() for x in pick.read_text(encoding="utf-8", errors="replace").splitlines() if x.strip()]
+    print(f"최근 로그 {pick.name[10:60]} ({hm(pick.stat().st_mtime)}) — {t[-1][:140] if t else '(아직 빈 파일 — 요청을 보내고 답을 기다리는 중일 수 있다)'}")
 PY
   exit 0
 fi
 [ -d "$I" ] || { echo "⛔ inbox 폴더 $I 가 없다 — mkdir -p $I 하고 PDF 를 넣는다"; exit 1; }
 if [ -z "${TEST:-}" ] && [ -z "${ANTHROPIC_API_KEY:-}" ]; then echo "⛔ 키 없음 — 먼저: read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY"; exit 1; fi
 export ENGINE=anthropic MODEL=claude-opus-5-5; unset OPENAI_API_KEY MODEL_SET
-echo "== 엔진 Claude API (anthropic · $MODEL) 만 — OpenAI 키는 이 실행에서 지움"
+echo "== 엔진 Claude API (anthropic · $MODEL) 만 — OpenAI 키는 이 실행에서 지움 · 목록 $L · inbox $I"
+[ -n "$LEAKED" ] && echo "== 셸에 남아 있던 변수를 이 실행에서 지움:$LEAKED"
+[ -n "${TEST:-}" ] && echo "== TEST=1 — DRY (안 보냄 · 돈 안 듦)"
 
 echo "== ⓪ 이름 정리 ($I · '<키>. <제목>.pdf' · '<키>. Sup) <제목>.pdf' · 영상 '<키>. Sup2) <제목>.mp4' 는 '영상 · 안 봄' 으로만 적힌다)"
 "$PY" -I - "$I" <<'PY' || exit 1
@@ -141,6 +188,9 @@ for p in sorted(d.glob("*.pdf")) + sorted(d.glob("*.PDF")):
         shutil.move(o, p); print(f"   ⚠ {p.name}: 줄이지 못함 ({e}) — 원본 그대로 (이 PDF 는 글 층만 간다)")
 PY
 mkdir -p _api_runs
+state() { printf '{"pid": %d, "stage": "%s", "key": "%s", "slug": "%s", "since": %d, "stopped": "%s", "held": "%s"}\n' \
+          "$$" "$1" "${2:-}" "${3:-}" "$(date +%s)" "${STOPPED:-}" "${HELD:-}" > _api_runs/batch_fracture_state.json; }   # --status 가 읽는다
+state 준비
 ( cd "$I" && for f in *.pdf orig/*.pdf *.mp4 *.mov *.avi; do [ -e "$f" ] && echo "$(sha256sum "$f" | cut -c1-64)  $(stat -c %s "$f")  $f"; done ) > "_api_runs/batch_fracture_pdfs_$STAMP.txt" 2>/dev/null || true
 
 echo "== ③ selftest (돈 안 듦)"
@@ -151,7 +201,7 @@ for x in "$A" "$E"; do n=$(echo "$x" | grep -oE '[0-9]+/[0-9]+' | head -1); [ -n
 
 echo "== ④ digest $KEYS (Claude API · 출력 상한 128000 · 편마다 · 상한에 닿으면 그 편만 이어 쓰기 최대 2 번 · 보류는 건너뛰고 다음 편 · 그 밖의 실패는 거기서 멈춘다 · 편당 약 15–40 분)"
 export PROFILE=litdb LIST_JSON="$L" MAXOUT=128000 PYFITZ="$PY"
-RUNNER="${RUNNER:-tools/litdb/run_space_codex.sh}"
+RUNNER="${FRACTURE_TEST_RUNNER:-tools/litdb/run_space_codex.sh}"
 field_of() { "$PY" -I -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); print(next(i for i in d["items"] if i["key"]==sys.argv[2]).get(sys.argv[3],""))' "$L" "$1" "$2"; }
 last_col() { awk -F'\t' -v s="$1" -v c="$2" '$2==s {r=$c} END{print r}' _api_runs/anthropic_ledger.tsv 2>/dev/null; }   # 12 = model · 13 = stop_reason
 last_stop() { last_col "$1" 13; }
@@ -159,7 +209,7 @@ run_k() { NOMARKCHECK="$NMC" bash "$RUNNER" "$k"; }   # 보류 면제 (mark_ok) 
 SLUGS=""; for k in $KEYS; do SLUGS="$SLUGS $(field_of "$k" slug)"; done
 HELD=""; STOPPED=""
 for k in $KEYS; do
-  s=$(field_of "$k" slug); mok=$(field_of "$k" mark_ok); NMC=""; n=0; t0=$(date +%s)
+  s=$(field_of "$k" slug); mok=$(field_of "$k" mark_ok); NMC=""; n=0; t0=$(date +%s); state digest "$k" "$s"
   [ -n "$mok" ] && { NMC=1; echo "   ⓘ 키 $k 배포 표지 검사 건너뜀 — 목록 mark_ok: ${mok:0:160}"; }
   if [ -n "${TEST:-}" ]; then DRY=1 run_k
   elif [ -f "_api_runs/anthropic_$s.partial.md" ] && [ "$(last_stop "$s")" = max_tokens ]; then
@@ -217,6 +267,7 @@ sys.exit(0 if isinstance(a,dict) and isinstance(b,dict) and all(k in b and b[k]=
 fi
 [ -n "$HELD" ] && echo "   ⏸ 보류한 키:$HELD — _api_runs/anthropic_<slug>.hold.txt 의 걸린 곳을 메인 세션에 보낸다"
 [ -n "$STOPPED" ] && echo "   ■ 키 $STOPPED 에서 멈췄다 — 그 뒤 키는 안 돌았다"
+state 끝
 [ -n "$miss" ] && echo "   ⚠ 빠진 편:$miss — 위 ■ · ⏸ 줄의 이유를 본다 · 다시 돌리면 끝난 편은 건너뛰고 끊긴 편은 이어 쓴다"
 tail -4 _api_runs/anthropic_ledger.tsv 2>/dev/null | cut -c1-160
 true

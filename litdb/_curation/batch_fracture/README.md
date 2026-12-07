@@ -9,7 +9,9 @@
 - **돌리는 법**: `bash litdb/_curation/batch_fracture/run_lab.sh` — 본문 PDF 가 있고 digest 가 없는 키만 (`litdb/papers/` · 지난 `_api_runs/out_*/` 둘 다 본다) · 편마다 ·
   출력 상한이면 그 편만 이어 쓰기 최대 2 번 · **보류 (배포 제한 표지 후보) 는 그 편만 건너뛰고 다음 편** · 그 밖의 실패는 그 편에서 멈춘다 · ZIP `~/claude_batch_fracture_<시각>.zip` (PDF 없음) ·
   끝난 digest · 크롭은 `_api_runs/out_<시각>/` 로 옮기고 그림 추출이 고친 `_sources.json` 은 (옛 항목이 그대로일 때만) 사본을 두고 되돌린다 — 다음 판 올리기와 안 부딪히게.
-  진행 화면 `bash …/run_lab.sh --status` (키 · 돈 없이) · `TEST=1` = 키 없이 DRY.
+  진행 화면 `bash …/run_lab.sh --status` (키 · 돈 없이 · 실행기가 편마다 쓰는 `_api_runs/batch_fracture_state.json` 의 pid 로 '진행' · '멈췄다' 를 가른다 —
+  상태 파일이 없는 옛 판은 그 편 파일 시각으로 '진행?' 어림 · 12-07 첫 판은 `.extract.log` 가 본 로그보다 새것이라 도는 편을 '대기' 로 보였다) · `TEST=1` = 키 없이 DRY.
+  셸에 남은 실행기 변수는 시작할 때 지운다 (12-07 lab: 12-06 때 쓴 `LIST_JSON` 이 남아 12-06 목록을 읽었다 · 시험 3/19).
 - **mark_ok** (표지 검사 면제 · 걸린 곳을 보고 적은 이유): 키 2 (p7 표 · p9 본문의 'proprietary' = MatterSim 학습 자료 설명 · OA CC BY 4.0) ·
   키 13 (p2 'the proprietary GNoME model' · 'proprietary MatterSim models' = 남의 모델 설명 · ACS 출판본). 둘 다 12-07 DRY 에서 보류로 걸렸다.
 - **분류 · 용훈 포메이션**: 모든 키의 읽는 목적 끝에 같은 꼬리 — 【분류】 litdb W_ad (DEM-DFT) 갈래 '🔨 취성 파괴 · 벽개 · 입계 분리' 절 (DFT · MLIP 의 2γ · W_sep · W_ad 와 실측 G_c · K_IC 는 부류 표지 · 같은 줄 금지) ·
