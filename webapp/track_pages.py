@@ -138,6 +138,9 @@ NOT_REPORTS = (
          why='3D 응력 그림을 그리는 렌더 틀 (글 없음 · 도구)'),
     dict(kind='file', rel='webapp/static/dem_method_figs/index.html',
          why='그림 · 자료 받기 화면 — 사이드바 트랙 묶음 50kg (후막) 아래 화면 줄로 연다 (11-25 · 일반 줄은 뺐다) · 보기 틀에서는 json · txt · md 받기 링크가 막힌다 (자산 규칙 밖)'),
+    dict(kind='file', rel='docs/reviews/agy_supp_20261206/03_wad/wad_dem_report_stage1_to_8.html',
+         why='12-06 agy 보충 ZIP 으로 들어온 W_ad Stage 1–8 연구 노트의 반입 기록 사본 (그림 내장 · 원본 sha256 = 그 묶음 README) — '
+             '웹앱 트랙 표에 W_ad 트랙이 없어 공유 보고서로 올리지 않는다 · 올릴지 = 1저자 (12-08)'),
 )
 
 TRACKS_BY_SLUG = {t['slug']: t for t in TRACKS}

@@ -31,9 +31,9 @@
 
 | 가지 | 지금 | 할 일 |
 |---|---|---|
-| `claude/stoic-knuth-NObVQ` (stoic) | origin `62cac4b2e` | 본 세션이 pqwtv8 끝 (이 인계 커밋) 으로 fast-forward |
+| `claude/stoic-knuth-NObVQ` (stoic) | origin `62cac4b2e` | 본 세션이 pqwtv8 끝 (서브 세션 마지막 커밋 · 아래 줄) 으로 fast-forward |
 | `claude/stoic-knuth-NObVQ-backup` | origin `fb13d0ea0` (12-02 인계 커밋) | 같은 끝으로 fast-forward → A안 다시 |
-| `claude/sdcp-dem-manuscript-si-pqwtv8` (pqwtv8) | 이 인계 커밋 = 끝 | 서브 세션은 더 쓰지 않는다 |
+| `claude/sdcp-dem-manuscript-si-pqwtv8` (pqwtv8) | 끝 = 이 인계 커밋 위 게이트 고침 커밋 (`webapp/track_pages.py` 제외 목록 한 줄 · §6 끝) | 서브 세션은 더 쓰지 않는다 |
 | `claude/rint2-seal-20261118` | 봉인 `29643188524f` | push 금지 그대로 |
 | `claude/friendly-meitner-lldvar` (litdb 정본) | origin `2c857e077` | 카드만 · push 전 fetch |
 | agy 로컬 `agy/handoff-1207` | practice_5 = agy 끝 커밋까지 반입 (우리 쪽 끝 `cf0c4fa90` · 대응표 표 18 행) | 다음 ZIP = 그 뒤 커밋 (§3-1 · §4) |
@@ -100,3 +100,4 @@
 - W_ad 판정 열람 GO · 트랙 B 다음 · 코팅 3A-0 다음 · 수영 3D 다음 (Wave 1D 결과 뒤).
 - 원장 (이 인계 커밋 기준) = 1287 항목 · open 411 · claimed_fixed 514 · verified 349 · wontfix 13 · 이 서브 세션이 연 SELF 216–226 가운데 열린 것 = `SELF-225` · `SELF-226`.
 - 로컬 GPU 카드 · litdb 정본 `INDEX.md` DFT 시트 11.0 행.
+- 복귀 게이트에서 잡은 것 (고침 = 이 인계 커밋 위 커밋): 12-06 agy 보충 반입 (`ec648af05`) 의 W_ad Stage 1–8 연구 노트 HTML 이 웹앱 보고서 표 밖에 있었다 (`webapp/test_track_reports.py` 306/307 · 반입 때 등재 누락 · merge 와 무관) → `webapp/track_pages.py` 제외 목록 (NOT_REPORTS) 에 사유와 함께 한 줄 (308/308 · 웹앱 화면 무변경) · 공유 보고서로 올릴지 = 1저자.
