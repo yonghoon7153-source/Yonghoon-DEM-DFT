@@ -19787,7 +19787,7 @@
    "found_by": "Claude 서브 세션 조수 (코팅 3A-0 r2 작성 중 · 12-07 · agy 판정 밖)",
    "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
    "title": "r2 기하에서 날 (blade) DWELL 면의 격자 위상이 18c · 24c · 36c 에서 0.89 · 0.52 · 0.78 로 비단조 — δ_top/h −0.860 · −1.230 · −0.970 · 유효 압축 −1.5 · −5.1 · −1.5 % (r1 = −0.1 · −7.2 · −0.1 %) · P_dwell · P̄_W 영향 미확인",
-   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py"
+   "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py · 1저자 12-07 *\"권고대로\"* (코팅 r2 Q1–Q4) = r2 그대로 agy 판단 · P1 이면 r3 (날 면을 마디 위로) · Q2 L_c^jn 바닥 2.0 % 유지 · Q3 칸 끝 빈 칸 자르기 = agy 확인 뒤 그대로 · Q4 Case A = 실패 (보수)"
   },
   {
    "id": "SELF-223",
