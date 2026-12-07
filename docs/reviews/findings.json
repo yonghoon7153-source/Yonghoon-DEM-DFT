@@ -19763,7 +19763,7 @@
     "scripts/test_wad_w2302b_refinalize.py (새 5: test_a 실제 꼴 경계 중복 · test_b 자기 재계산 경로 · test_c 반례 허용폭 칼날 · test_d 395821 재현 → 재확정 끝-끝 · test_e 가드) — 고치기 전 0/5 → 뒤 5/5 (대역)",
     "scripts/test_wad_followup_23run_pack.py (test_17 고침 · test_10 주석) — 고치기 전 29/30 → 뒤 30/30 (대역) · 두 파일 합 Ran 35 OK (evidence/03) · 12-07 메인 트리 재실행: 첫 전체 34/35 (test_06 시간 제한 0.40 초 · n_verified_arms 0) → test_06 혼자 11/11 → 두 번째 전체 35/35 OK",
     "docs/reviews/wad_23run_w2302b_amendment_20261207/evidence/ (00–06 = 고치기 전 · 뒤 시험 출력)",
-    "ibb 잡 397282 (12-07 · 원 번들 사본 + v8 파일 넷 · 원본 s6 · s7 모듈) = COMPLETED 0:0 · 4 분 44 초 · Ran 35 tests OK · [TEST-STANDIN] 0 줄 (1저자 화면 전달)"
+    "docs/session_20260923_progress.md (12-07 줄 · ibb 잡 397282 = 원 번들 사본 + v8 파일 넷 · 원본 s6 · s7 모듈 · COMPLETED 0:0 · 4 분 44 초 · Ran 35 tests OK · [TEST-STANDIN] 0 줄 · 1저자 화면 전달)"
    ]
   },
   {
@@ -19803,6 +19803,16 @@
    "evidence_tests": [
     "scripts/test_stepA2d_k02ul.py (no_real_run 가드) · docs/reviews/suyoung_2d_k02_runner_20261207/evidence/mutation.txt (변이 17/17 · 러너 sha256 전후 같음)"
    ]
+  },
+  {
+   "id": "SELF-224",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 (12-07 · push 직후 화면에서 발견)",
+   "opened_in": "docs/reviews/findings.json",
+   "title": "원장 검사가 'evidence 가 실재하지 않는다' 로 실패했는데 커밋 · push 함 (278c4b699) — `check_review_findings.py | tail -1 && git commit` 에서 파이프의 종료 코드가 tail 의 것이라 실패가 커밋을 막지 못했다",
+   "note": "고침 = 다음 커밋 (W23D-01 증거 칸을 실재 경로로 시작) · 앞으로 원장 검사는 파이프 없이 실행해 종료 코드로 커밋을 막는다"
   }
  ]
 }
