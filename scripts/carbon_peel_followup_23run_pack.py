@@ -4853,8 +4853,11 @@ REFINALIZE_STATUS_OK = "REFINALIZED_W23_02B"
 REFINALIZE_STATUS_INCOMPLETE = "REFINALIZED_W23_02B_INCOMPLETE"
 REFINALIZE_STATUS_SOURCE_CHANGED = "REFINALIZE_ABORTED_SOURCE_CHANGED"
 REFINALIZE_RULE = "W23-02b"
-REFINALIZE_AMENDMENT_LABEL = "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED"
-REFINALIZE_AMENDMENT_LABEL_KO = "사후 규칙 바꿈 (값 열기 전 등록)"
+REFINALIZE_AMENDMENT_LABEL = "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED"
+# agy W23B-1207 조건 2 (1저자 12-07 Q1 (나)) — "값 열기 전" 을 판정 지표로 한정 · 진단 중 기열람 값 명시
+REFINALIZE_AMENDMENT_LABEL_KO = ("사후 규칙 바꿈 — 7C 브래킷 및 6C 강도비 (>2.0x) 판정 지표 열람 전 등록; "
+                                 "6C STATE_BONDS_AFTER_FORM 결합 수 (성형 파단 단조성과 직결) 및 S7C_plam30_B_s101_p95 일부 행은 진단 중 기열람 "
+                                 "(단 W23-02b 는 pull_trace 중복만 대상으로 하며 6C 결합 수에 영향 없음)")
 REFINALIZE_SUMMARY_NAME = "wad_followup_refinalized_summary.json"
 REFINALIZE_RECEIPT_NAME = "wad_followup_refinalized_receipt.json"
 REFINALIZE_REPORT_NAME = "wad_followup_refinalized_report.md"

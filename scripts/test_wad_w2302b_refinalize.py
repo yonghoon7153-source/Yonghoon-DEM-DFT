@@ -486,7 +486,7 @@ class TestRefinalizePreserved(unittest.TestCase):
             self.assertEqual(rsum["source_run"]["job_id"], "395821")
             self.assertTrue(rsum["source_run"]["tree_unchanged"])
             self.assertEqual(rsum["amendment"]["rule"], "W23-02b")
-            self.assertEqual(rsum["amendment"]["label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED")
+            self.assertEqual(rsum["amendment"]["label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED")
             self.assertEqual(rsum["amendment"]["doc_sha256"], pack._sha256_file(amend))
             self.assertNotIn(str(tp), json.dumps(rsum))  # no absolute paths in published outputs
             # ... nor in ANY file of the new folder (written by refinalize or byte-copied from the source)
@@ -511,7 +511,7 @@ class TestRefinalizePreserved(unittest.TestCase):
                 self.assertEqual(rf["source_job_id"], "395821")
                 self.assertEqual(rf["source_files_sha256"], src_tree)
                 self.assertEqual(rf["amendment_doc_sha256"], pack._sha256_file(amend))
-                self.assertEqual(rf["amendment_label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED")
+                self.assertEqual(rf["amendment_label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED")
                 self.assertEqual(rf["lammps_runs"], 0)
                 self.assertTrue(rf["csv_trace_columns_match_first_kept_regeneration"])
                 self.assertIsNone(rec["wall_s"])

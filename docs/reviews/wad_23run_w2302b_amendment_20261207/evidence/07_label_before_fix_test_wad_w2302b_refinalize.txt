@@ -1,0 +1,156 @@
+[TEST-STANDIN] carbon_peel_stage6_bonus_run missing -> using wad_followup_test_standins.py (test only)
+[TEST-STANDIN] carbon_peel_stage7_physics_run missing -> using wad_followup_test_standins.py (test only)
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[ERROR] S6C_fcr4x_all_mold20_s202: S6C_fcr4x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[ERROR] S6C_fcr2x_all_mold20_s202: S6C_fcr2x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s202: S6C_fcr1x_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr4x_all_mold20_s303: S6C_fcr4x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s101_p95: S7C_plam35_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s303: S6C_fcr2x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s303: S6C_fcr1x_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s202_p95: S7C_plam35_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s303_p95: S7C_plam35_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s202_p95: S7C_plam30_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s303_p95: S7C_plam30_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s101_p95: S7C_plam25_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s303_p95: S7C_plam25_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s202_p95: S7C_plam20_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s101_p95: S7C_plam20_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s303_p95: S7C_plam20_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s202: S6C_fcr1x_pouch1_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s303: S6C_fcr1x_pouch1_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[RUN_ALL FAILED_INCOMPLETE] verified=3/23 wall=4.09s -> <tmp>
+[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s202
+[DONE-VERIFIED] S6C_fcr1x_mold20_s202
+[DONE-VERIFIED] S6C_fcr4x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr2x_all_mold20_s303
+[DONE-VERIFIED] S6C_fcr1x_mold20_s303
+[DONE-VERIFIED] S7C_plam35_B_s101_p95
+[DONE-VERIFIED] S7C_plam35_B_s202_p95
+[DONE-VERIFIED] S7C_plam35_B_s303_p95
+[DONE-VERIFIED] S7C_plam30_B_s101_p95
+[DONE-VERIFIED] S7C_plam30_B_s202_p95
+[DONE-VERIFIED] S7C_plam30_B_s303_p95
+[DONE-VERIFIED] S7C_plam25_B_s101_p95
+[DONE-VERIFIED] S7C_plam25_B_s202_p95
+[DONE-VERIFIED] S7C_plam25_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s101_p95
+[DONE-VERIFIED] S7C_plam20_B_s303_p95
+[DONE-VERIFIED] S7C_plam20_B_s202_p95
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s202
+[DONE-VERIFIED] S6C_fcr1x_pouch1_s303
+[RUN_ALL COMPLETE] verified=23/23 wall=6.91s -> <tmp>
+[REFINALIZE COPY-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[REFINALIZE COPY-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[REFINALIZE COPY-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam25_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam25_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam25_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_pouch1_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_pouch1_s303
+[REFINALIZE_PRESERVED REFINALIZED_W23_02B] verified=23/23 refinalized=20 copied=3 source_unchanged=True lammps_runs=0
+F[NW-CACHE s101] Loaded canonical H=1.62561 um sha=0a1bb939dc0a3850 geom=f95c472f2ede
+[NW-CACHE s202] Imported manifest-verified H=1.63 um sha=0b71ebcbc475765d geom=3e41419323d9
+[NW-CACHE s303] Imported manifest-verified H=1.63 um sha=87277eade734410f geom=8998d6008b16
+[DONE-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[ERROR] S6C_fcr4x_all_mold20_s202: S6C_fcr4x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[DONE-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[DONE-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[ERROR] S6C_fcr2x_all_mold20_s202: S6C_fcr2x_all_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s202: S6C_fcr1x_mold20_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr4x_all_mold20_s303: S6C_fcr4x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr2x_all_mold20_s303: S6C_fcr2x_all_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s101_p95: S7C_plam35_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_mold20_s303: S6C_fcr1x_mold20_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s202_p95: S7C_plam35_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam35_B_s303_p95: S7C_plam35_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s101_p95: S7C_plam30_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s202_p95: S7C_plam30_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam30_B_s303_p95: S7C_plam30_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s101_p95: S7C_plam25_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam25_B_s303_p95: S7C_plam25_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s101_p95: S7C_plam20_B_s101_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s202_p95: S7C_plam20_B_s202_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S7C_plam20_B_s303_p95: S7C_plam20_B_s303_p95: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s202: S6C_fcr1x_pouch1_s202: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[ERROR] S6C_fcr1x_pouch1_s303: S6C_fcr1x_pouch1_s303: self-recomp failed (conflicting_duplicate_step:20000:disp_band_um:line_104)
+[RUN_ALL FAILED_INCOMPLETE] verified=3/23 wall=4.07s -> <tmp>
+[REFINALIZE-REFUSED] --out-dir must be a separate folder (not the source, not inside it, not containing it)
+[REFINALIZE-REFUSED] --out-dir must be a separate folder (not the source, not inside it, not containing it)
+[REFINALIZE-REFUSED] --out-dir must be empty (found 1 entries); use a new folder
+[REFINALIZE-REFUSED] code identity mismatch: current audited modules + --source-pack-sha256 do not reproduce the source code_manifest_sha256 (got ad673df928b1aadc, source 80d9fa0f5f2a6779)
+[REFINALIZE-REFUSED] --amendment-doc not found
+[REFINALIZE-REFUSED] --source-job-id must be a decimal job id
+[REFINALIZE-REFUSED] --source-job-id must be a decimal job id
+[REFINALIZE-REFUSED] --source-pack-sha256 must be an exact 64-hex SHA-256
+[REFINALIZE COPY-VERIFIED] S8_mode2_freez_mold20_s202_v0p025_p95
+[REFINALIZE COPY-VERIFIED] S8_mode2_freez_mold20_s303_v0p025_p95
+[REFINALIZE COPY-VERIFIED] S8_mix45_mold20_s101_v0p05_p95_ext
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr4x_all_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr2x_all_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_mold20_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr4x_all_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr2x_all_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_mold20_s303
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam35_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam30_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam25_B_s101_p95
+[REFINALIZE-ERROR] S7C_plam25_B_s202_p95: S7C_plam25_B_s202_p95: self-recomp failed (conflicting_duplicate_step:40000:F_top_nN:line_205:W23-02b_rel_to_curve_max=2.050e-01>1e-2)
+[REFINALIZE W23-02b-VERIFIED] S7C_plam25_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s101_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s202_p95
+[REFINALIZE W23-02b-VERIFIED] S7C_plam20_B_s303_p95
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_pouch1_s202
+[REFINALIZE W23-02b-VERIFIED] S6C_fcr1x_pouch1_s303
+[REFINALIZE_PRESERVED REFINALIZED_W23_02B_INCOMPLETE] verified=22/23 refinalized=19 copied=3 source_unchanged=True lammps_runs=0
+....
+======================================================================
+FAIL: test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control (scripts.test_wad_w2302b_refinalize.TestRefinalizePreserved.test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_w2302b_refinalize.py", line 489, in test_d_refinalize_end_to_end_reproduces_395821_and_matches_new_rule_control
+    self.assertEqual(rsum["amendment"]["label"], "POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED")
+AssertionError: 'POST[33 chars]FORE_VALUES_OPENED' != 'POST[33 chars]FORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C[38 chars]EWED'
+- POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_VALUES_OPENED
++ POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 31.261s
+
+FAILED (failures=1)
+rc=1

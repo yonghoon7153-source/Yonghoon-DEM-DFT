@@ -5,6 +5,7 @@
 - **바꾸는 정본 조항**: 사전등록 `docs/reviews/dft_carbon_peel_stage7c_6c_8b1ext_20261204/preregistration.md` §4 의 2 번 항목 괄호 안 *"청크 경계 중복은 전 물리열 Decimal 완전 일치 1회만 허용, 미세 상충 … 전면 거부"*.  원 문장은 고치지 않는다 (등록 기록 보존) — 이 문서가 그 괄호를 대신한다.
 - **코드 · 시험**: `scripts/carbon_peel_followup_23run_pack.py` (팩 판 `wad_followup_23run_v8`) · `scripts/test_wad_w2302b_refinalize.py` (새) · `scripts/test_wad_followup_23run_pack.py` (test_17 · test_10 · 대역 설치 두 줄) · `scripts/wad_followup_test_standins.py` (새 · 시험 전용)
 - **팩 sha256**: 이 등록과 같은 판 (v8) = 66af516f69344e55021743add689c9652d639aa54bcc4299b90cfce8794d7f72 · 고치기 전 (v7) = 7c44fc9f09dc59bdde347a3fdaab9ebeb674fa17a95f8c2a16c2a54cf8333747
+- **v8.1 (12-07 · agy W23B-1207 조건 2 · 1저자 Q1 (나))**: 재확정 영수증 표지 두 상수만 좁힘 (§11) · 팩 sha256 = 253bb96489d39ccb7ff86572bcee4057a9cd7590744120e22e33b314b4dd865e · `test_wad_w2302b_refinalize.py` = f3541590d667f0f4541d52c6cf1de5656aab1503e0b7da44302e95022960e703 · 서버 절차 §8 의 기대값은 v8.1 로 읽는다
 - **시험 출력**: 같은 폴더 `evidence/` (고치기 전 · 뒤 · 경로는 `<리포>` · `<임시>` 로 가림)
 
 ## 0. 이번에 닫는 것 / 닫지 않는 것
@@ -155,7 +156,7 @@ cp <리포 사본>/scripts/carbon_peel_followup_23run_pack.py \
    <리포 사본>/scripts/test_wad_w2302b_refinalize.py \
    <리포 사본>/scripts/wad_followup_test_standins.py  wad23_refin_code/scripts/
 cp <리포 사본>/docs/reviews/wad_23run_w2302b_amendment_20261207/registration.md wad23_refin_code/registration_w2302b.md
-sha256sum wad23_refin_code/scripts/carbon_peel_followup_23run_pack.py   # 이제 새 팩 — 기대 66af516f69344e55021743add689c9652d639aa54bcc4299b90cfce8794d7f72
+sha256sum wad23_refin_code/scripts/carbon_peel_followup_23run_pack.py   # 이제 새 팩 — 기대 (v8.1) 253bb96489d39ccb7ff86572bcee4057a9cd7590744120e22e33b314b4dd865e  (v8 = 66af516f…)
 sha256sum wad23_refin_code/registration_w2302b.md          # 영수증에 묶이는 값 — 기록
 
 # 1) 시험 (원본 모듈 · 대역 꺼짐)
@@ -207,3 +208,11 @@ sha256sum w2302b_refin_return.tgz
 - **Q3** 재생성 bed/deck sha256 을 영수증 윗단 칸에 둘까 (지금 = 두고 출처 표지) null 로 둘까? — 권고: 지금대로 · 서버의 8B1 교차 확인이 어긋나면 null 로 바꾼다.
 - **Q4** 팩 판을 v7 → v8 로 올린 것 (앞으로의 run-all 영수증 세대 구분) — 권고: 그대로.
 - **Q5** 서버 실행 순서 — 권고: agy 반박 (이 문서 · 코드) → 서버 시험 35 → 재확정 → 돌려받은 묶음 반입 → 판정 열람.
+
+## 11. 12-07 개정 — agy W23B-1207 조건 2 (1저자 Q1 (나))
+
+- agy W23B-1207 (조건부 GO · 판정문 `docs/reviews/agy_review_w2302b_amendment_20261207.md`) 조건 2: 재확정 영수증의 일괄 표지 "사후 규칙 바꿈 (값 열기 전 등록)" 을 그대로 쓰지 않고 한정한다 — §5 에 적은 대로 6C STATE_BONDS_AFTER_FORM 결합 수와 S7C_plam30_B_s101_p95 일부 행을 진단 중 이미 봤기 때문.
+- 고친 것 = 팩 상수 둘 (`REFINALIZE_AMENDMENT_LABEL` · `REFINALIZE_AMENDMENT_LABEL_KO`) + 그 값을 고정하는 시험 두 줄.  새 한국어 표지 = 판정문 조건 2 문구 그대로: "사후 규칙 바꿈 — 7C 브래킷 및 6C 강도비 (>2.0x) 판정 지표 열람 전 등록; 6C STATE_BONDS_AFTER_FORM 결합 수 (성형 파단 단조성과 직결) 및 S7C_plam30_B_s101_p95 일부 행은 진단 중 기열람 (단 W23-02b 는 pull_trace 중복만 대상으로 하며 6C 결합 수에 영향 없음)".  영문 표지 = `POST_HOC_RULE_AMENDMENT_REGISTERED_BEFORE_7C_BRACKET_AND_6C_RATIO_METRICS_OPENED_6C_BOND_COUNTS_AND_S7C_PLAM30_ROWS_PREVIEWED`.
+- 규칙 · 판정 · 조립 · 검증 함수 무변경 (상수 두 줄 · 시험 두 줄).
+- 시험 먼저: 시험만 바꾼 상태 = `test_wad_w2302b_refinalize.py` 5 개 중 1 실패 (옛 표지 글자가 나옴 · `evidence/07_label_before_fix_test_wad_w2302b_refinalize.txt`) → 상수 고친 뒤 = 두 시험 파일 35 개 OK (이 컨테이너 · 원본 s6 · s7 없어 대역 4 줄 · `evidence/08_label_after_fix_both_test_files.txt`).  서버에서 원본 모듈로 35 를 다시 돌린다 (조건 1 (a) · §8 의 1).
+
