@@ -9613,14 +9613,14 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
           title="x-ray 깊이누적 발광 (primer 논문 Fig4f 문법) — 겹칠수록 색이 짙어져 케이스 차이가 증폭됨. 필드 모드에선 고스트 없이 순수 볼륨 렌더">
           ✨<input type="checkbox" id="cmp-glow" checked>glow</label>
         <span id="cmp-wscale-wrap" style="font-size:11.5px;color:#e5e7eb;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">
-          <select id="cmp-wscale-mode" title="배선 공동 스케일 모드 — 백분위 모드(p5–95 / p15–85) 또는 정규화 고정 범위(Fig5a 불투명 전체구: jet 0.85–1.25 / 0.80–1.20 / RdBu_r 0.80–1.20 / jet 0.90–1.36)"
+          <select id="cmp-wscale-mode" title="배선 공동 스케일 모드 — 원래 도메인 패치+glow 그대로 유지하며 정규화 하한/상한으로 즉시 이동 (jet 0.85–1.25 / 0.80–1.20 / RdBu_r 0.80–1.20 / jet 0.90–1.36)"
             style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">
             <option value="default">기본 (p5–95 · γ1.6)</option>
             <option value="contrast">대비 강조 (p15–85 · γ1.0)</option>
-            <option value="fig5a_085_125">Fig5a 기본 (jet 0.85–1.25 · 전체구)</option>
-            <option value="fig5a_080_120">Fig5a 비교 (jet 0.80–1.20 · 전체구)</option>
-            <option value="fig5a_bwr_080_120">Fig5a 파랑–흰–빨 (0.80–1.20 · 전체구)</option>
-            <option value="fig5a_090_136">Fig5a 비교 (jet 0.90–1.36 · 전체구)</option>
+            <option value="fig5a_085_125">Fig5a (jet 0.85–1.25)</option>
+            <option value="fig5a_080_120">Fig5a (jet 0.80–1.20)</option>
+            <option value="fig5a_bwr_080_120">Fig5a (파랑–흰–빨 0.80–1.20)</option>
+            <option value="fig5a_090_136">Fig5a (jet 0.90–1.36)</option>
             <option value="norm_custom">정규화 범위 직접 지정</option>
             <option value="custom">백분위 직접 지정</option>
           </select>
@@ -9628,9 +9628,9 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
             <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 하한 백분위 (%)">하한<input type="number" id="cmp-wlo" min="0" max="45" step="1" value="5" style="width:40px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
             <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 백분위 (%)">상한<input type="number" id="cmp-whi" min="55" max="100" step="1" value="95" style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
           </span>
-          <span id="cmp-wnorm-wrap" style="display:none;align-items:center;gap:4px">
-            <label style="display:flex;align-items:center;gap:2px" title="정규화 하한 (SBE 중앙값=1.00 기준, 범위 밖 끝색 포화)">min<input type="number" id="cmp-wnlo" min="0.1" max="2.0" step="0.01" value="0.85" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
-            <label style="display:flex;align-items:center;gap:2px" title="정규화 상한 (SBE 중앙값=1.00 기준, 범위 밖 끝색 포화)">max<input type="number" id="cmp-wnhi" min="0.5" max="3.0" step="0.01" value="1.25" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+          <span id="cmp-wnorm-wrap" style="display:inline-flex;align-items:center;gap:4px">
+            <label style="display:flex;align-items:center;gap:2px" title="정규화 하한값 (SBE 중앙값=1.00 기준 — 값 바꾸면 바로 그 하한으로 적용)">min<input type="number" id="cmp-wnlo" min="0.1" max="2.0" step="0.01" value="0.85" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+            <label style="display:flex;align-items:center;gap:2px" title="정규화 상한값 (SBE 중앙값=1.00 기준 — 값 바꾸면 바로 그 상한으로 적용)">max<input type="number" id="cmp-wnhi" min="0.5" max="3.0" step="0.01" value="1.25" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
           </span>
           <label style="display:flex;align-items:center;gap:2px" title="컬러맵 감마 (1.0=선형, 1.6=기존)">γ<input type="number" id="cmp-wgam" min="0.5" max="2.5" step="0.1" value="1.6" style="width:44px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
           <select id="cmp-wcmap" title="컬러맵 (jet 또는 파랑–흰색–빨강 RdBu_r)"
@@ -10490,7 +10490,7 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
       const wMode = $('cmp-wscale-mode') ? $('cmp-wscale-mode').value : 'default';
       const useNormFixed = (wMode.startsWith('fig5a_') || wMode === 'norm_custom');
       if ($('cmp-wpct-wrap')) $('cmp-wpct-wrap').style.display = useNormFixed ? 'none' : 'inline-flex';
-      if ($('cmp-wnorm-wrap')) $('cmp-wnorm-wrap').style.display = useNormFixed ? 'inline-flex' : 'none';
+      if ($('cmp-wnorm-wrap')) $('cmp-wnorm-wrap').style.display = 'inline-flex';
       const wGam = ($('cmp-wgam') && +$('cmp-wgam').value > 0) ? +$('cmp-wgam').value : 1.6;
       const wCmap = $('cmp-wcmap') ? $('cmp-wcmap').value : 'jet';
       const wSolid = !!($('cmp-wsolid') && $('cmp-wsolid').checked);
@@ -10510,6 +10510,8 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
         const joint = [...wireA.counts, ...wireB.counts].sort((a, b) => a - b);
         lo = joint.length ? joint[Math.floor((wLoPct / 100) * (joint.length - 1))] : 0;
         hi = joint.length ? Math.max(joint[Math.floor((wHiPct / 100) * (joint.length - 1))], lo + 1) : 1;
+        if ($('cmp-wnlo')) $('cmp-wnlo').value = (lo / _ref).toFixed(2);
+        if ($('cmp-wnhi')) $('cmp-wnhi').value = (hi / _ref).toFixed(2);
         scaleDesc = `공동 스케일 p${wLoPct}–p${wHiPct} (${(lo / _ref).toFixed(2)}–${(hi / _ref).toFixed(2)}, γ=${wGam}${wSolid ? ', 불투명 전체구' : ''})`;
       }
       buildWiring(SA, A, wireA, lo, hi, patchF, glowOn, wGam, wCmap, wSolid);
@@ -10802,25 +10804,25 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
         if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.25';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
         if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
-        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
       } else if (v === 'fig5a_080_120') {
         if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.80';
         if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.20';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
         if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
-        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
       } else if (v === 'fig5a_bwr_080_120') {
         if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.80';
         if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.20';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
         if ($('cmp-wcmap')) $('cmp-wcmap').value = 'rdbu_r';
-        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
       } else if (v === 'fig5a_090_136') {
         if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.90';
         if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.36';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
         if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
-        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
       }
       rebuild();
     };
