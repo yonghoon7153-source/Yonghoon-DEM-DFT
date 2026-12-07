@@ -1,0 +1,54 @@
+=== (r2-c) G-E0 windows / FFT period, G-L per subprojection, G-theta tail window (0 MPM steps) ===
+draft sha256 = 35b0ef5e80120fcdc765eba8a77ffa8018a938bcaa5a2dfcf308ecc22c09e715  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+T_1 = 0.041619 · W_E = 10 T_1 = 0.41619 · E0 length T = 6.709568 = 16.12 W_E
+
+[c1] G-E0 (da): r1 first-vs-last window | r2 max over all windows (16 non-overlapping + end window)
+  E0 12c dt36  : windows 16+1 of 1390 steps | r1 drift 0.0000% (PASS) | r2 max|<E>_j-E0|/E0 0.0662% (PASS) | theory (w dt/2)^2 mean 0.0649%
+  E0 18c dt36  : windows 16+1 of 1390 steps | r1 drift 0.0000% (PASS) | r2 max|<E>_j-E0|/E0 0.0676% (PASS) | theory (w dt/2)^2 mean 0.0662%
+  E0 24c dt36  : windows 16+1 of 1390 steps | r1 drift 0.0000% (PASS) | r2 max|<E>_j-E0|/E0 0.0683% (PASS) | theory (w dt/2)^2 mean 0.0670%
+  E0 36c dt36  : windows 16+1 of 1390 steps | r1 drift 0.0000% (PASS) | r2 max|<E>_j-E0|/E0 0.0692% (PASS) | theory (w dt/2)^2 mean 0.0678%
+  E0t 24c dt   : windows 16+1 of 926 steps | r1 drift 0.0008% (PASS) | r2 max|<E>_j-E0|/E0 0.1531% (PASS) | theory (w dt/2)^2 mean 0.1517%
+  E0t 24c dt/2 : windows 16+1 of 1853 steps | r1 drift 0.0007% (PASS) | r2 max|<E>_j-E0|/E0 0.0382% (PASS) | theory (w dt/2)^2 mean 0.0376%
+  E0t 24c dt/4 : windows 16+1 of 3705 steps | r1 drift 0.0004% (PASS) | r2 max|<E>_j-E0|/E0 0.0096% (PASS) | theory (w dt/2)^2 mean 0.0094%
+  CE-1A +5% from step 1   : r1 0.0036% (PASS = false PASS) | r2 5.0692% (FAIL = caught)
+  CE-1B +10% mid-run bump : r1 0.0000% (PASS = false PASS) | r2 9.2940% (FAIL = caught)
+
+[c2] G-E0 (ra): r1 sign-crossing period | r2 FFT main peak (aux: crossings with exact zeros carried)
+  E0 12c dt36  : r1 T/T1-1=-3.10e-05 (322 crossings) | r2 FFT T/T1-1=+1.40e-03 (bin df/f1=0.62%) tol h/R_SE=0.167 -> PASS
+  E0 18c dt36  : r1 T/T1-1=-3.11e-05 (322 crossings) | r2 FFT T/T1-1=+1.40e-03 (bin df/f1=0.62%) tol h/R_SE=0.111 -> PASS
+  E0 24c dt36  : r1 T/T1-1=-3.11e-05 (322 crossings) | r2 FFT T/T1-1=+1.40e-03 (bin df/f1=0.62%) tol h/R_SE=0.083 -> PASS
+  E0 36c dt36  : r1 T/T1-1=-3.11e-05 (322 crossings) | r2 FFT T/T1-1=+1.40e-03 (bin df/f1=0.62%) tol h/R_SE=0.056 -> PASS
+  E0t 24c dt   : r1 T/T1-1=-1.49e-04 (322 crossings) | r2 FFT T/T1-1=+1.45e-03 (bin df/f1=0.62%) tol h/R_SE=0.083 -> PASS
+  E0t 24c dt/2 : r1 T/T1-1=-9.71e-06 (322 crossings) | r2 FFT T/T1-1=+1.38e-03 (bin df/f1=0.62%) tol h/R_SE=0.083 -> PASS
+  E0t 24c dt/4 : r1 T/T1-1=+1.87e-05 (322 crossings) | r2 FFT T/T1-1=+1.36e-03 (bin df/f1=0.62%) tol h/R_SE=0.083 -> PASS
+  exact zero at one sample (36c): r1 crossings 322 -> 321 (T/T1-1 +3.09e-03) | r2 aux crossings 322 | r2 FFT T/T1-1 +1.40e-03
+  damped tau=0.8 + 0.1% noise (agy, 36c): r1 2987 crossings T/T1-1 -89.22% (FAIL = false FAIL) | r2 FFT T/T1-1 +0.14% (PASS)
+  power: plane-stress wave speed (c_p 1.1198 vs 1.9476) 36c: r2 FFT T/T1-1 +73.36% (FAIL = caught)
+
+[c3] G-L (na): lumped W_proj vs per-subprojection W_st1 / W_blade / W_st2 (sum of positive parts <= 1e-9 max W_b)
+  agy [4a] r1 geometry 24c first blade step            clean code            : W_b=1.520e-10 | lumped W_proj/W_b=-0.5000 r1 PASS | W_st1/W_b=+0.0000 W_blade/W_b=-0.5000 W_st2/W_b=+0.0000 r2 PASS
+  agy [4a] r1 geometry 24c first blade step            injected st2 +0.25 W_b: W_b=1.520e-10 | lumped W_proj/W_b=-0.2500 r1 PASS | W_st1/W_b=+0.0000 W_blade/W_b=-0.5000 W_st2/W_b=+0.2500 r2 FAIL
+  same at the r2 geometry 24c                          clean code            : W_b=4.925e-10 | lumped W_proj/W_b=-0.5000 r1 PASS | W_st1/W_b=+0.0000 W_blade/W_b=-0.5000 W_st2/W_b=+0.0000 r2 PASS
+  same at the r2 geometry 24c                          injected st2 +0.25 W_b: W_b=4.925e-10 | lumped W_proj/W_b=-0.2500 r1 PASS | W_st1/W_b=+0.0000 W_blade/W_b=-0.5000 W_st2/W_b=+0.2500 r2 FAIL
+  active state (agy [5]) 24c: AM + blade + AM all act  clean code            : W_b=1.668e-06 | lumped W_proj/W_b=-0.2517 r1 PASS | W_st1/W_b=-0.0017 W_blade/W_b=-0.2500 W_st2/W_b=+0.0000 r2 PASS
+  active state (agy [5]) 24c: AM + blade + AM all act  injected st2 +0.25 W_b: W_b=1.668e-06 | lumped W_proj/W_b=-0.0017 r1 PASS | W_st1/W_b=-0.0017 W_blade/W_b=-0.2500 W_st2/W_b=+0.2500 r2 FAIL
+
+[c4] clean one-step ledger at the r2 geometry (blade 0.2h above the disc top, v = 0): identity, E-3, E-11
+  12c: W_b=5.6850e-09 W_st1=+0.0e+00 W_blade/W_b=-0.5000 W_st2=+0.0e+00 | D_G2P/K_gc=17.68% | identity residual 0.0e+00
+  18c: W_b=7.7425e-11 W_st1=+0.0e+00 W_blade/W_b=-0.5000 W_st2=+0.0e+00 | D_G2P/K_gc=90.67% | identity residual 1.6e-27
+  24c: W_b=4.9249e-10 W_st1=+0.0e+00 W_blade/W_b=-0.5000 W_st2=+0.0e+00 | D_G2P/K_gc=45.22% | identity residual 0.0e+00
+  36c: W_b=2.0840e-09 W_st1=+0.0e+00 W_blade/W_b=-0.5000 W_st2=+0.0e+00 | D_G2P/K_gc=9.98% | identity residual 0.0e+00
+
+[c5] E-10 two-face half-node DWELL arithmetic (agy [4c]: p = 0.08 = 2 sigma_y, L = 0.05, T_dwell 1.0, dt = dt36)
+  18c: R_t_est / W_b_est = 1.01  (C_eff = 0.175 · grows ~1/h at fixed dt)
+  24c: R_t_est / W_b_est = 1.35  (C_eff = 0.233 · grows ~1/h at fixed dt)
+  36c: R_t_est / W_b_est = 2.03  (C_eff = 0.350 · grows ~1/h at fixed dt)
+
+[c6] G-theta tail window = last ceil(5 T_1 / dt_HOLD_FREE) steps of HOLD_FREE (5 T_1 = 0.20809)
+  A / A25 18-36c (dt_CFL(36c))  : HOLD_FREE 6678 steps -> tail 695 steps (10.4% of HOLD_FREE)
+  At 24c dt                     : HOLD_FREE 4452 steps -> tail 464 steps (10.4% of HOLD_FREE)
+  At 24c dt/2                   : HOLD_FREE 8904 steps -> tail 927 steps (10.4% of HOLD_FREE)
+  At 24c dt/4                   : HOLD_FREE 17807 steps -> tail 1853 steps (10.4% of HOLD_FREE)
+  Case A: graze on the last 2 steps             : r1 last step FAIL | r2 tail active_step_frac_tail=0.29% -> FAIL | recontact_steps_in_hold_free=2 | active steps in HOLD_FREE=2
+  Case B: 40% chattering, free on the last step : r1 last step PASS | r2 tail active_step_frac_tail=39.86% -> FAIL | recontact_steps_in_hold_free=2673 | active steps in HOLD_FREE=2673
+  Case C: separates early, never returns        : r1 last step PASS | r2 tail active_step_frac_tail=0.00% -> PASS | recontact_steps_in_hold_free=0 | active steps in HOLD_FREE=40

@@ -1,0 +1,46 @@
+=== (r2-e) G-S crown-phase contamination, bin edges, T5 per call (0 MPM steps) ===
+draft sha256 = 35b0ef5e80120fcdc765eba8a77ffa8018a938bcaa5a2dfcf308ecc22c09e715  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+
+[e1] 1D crown unilateral equilibrium delta_eq/h (agy eq_delta_1d) -> G-S rule (18/24/36c)
+  r1 AM=0.217: 18c=-0.850h 24c=-1.550h 36c=-0.950h | max dev from mean 38.8% -> FAIL  (record: 12c=-1.150h 48c=-1.350h)
+  r2 AM=0.220: 18c=-0.750h 24c=-0.750h 36c=-0.750h | max dev from mean 0.0% -> O(h)_OFFSET  (record: 12c=-0.750h 48c=-0.750h)
+
+[e2] 2D curved-arc equilibrium median delta_eq/h (agy curved_arc_eq_delta) -> G-S rule
+  L=0.015: AM=0.217 (-0.84,-1.53,-0.92) dev=39.7% FAIL        | AM=0.220 (-1.74,-1.73,-1.73) dev= 0.4% O(h)_OFFSET
+  L=0.025: AM=0.217 (-0.84,-1.51,-0.93) dev=37.9% FAIL        | AM=0.220 (-1.71,-1.71,-1.68) dev= 1.2% O(h)_OFFSET
+  L=0.030: AM=0.217 (-1.28,-1.49,-0.94) dev=23.6% FAIL        | AM=0.220 (-1.70,-1.69,-1.67) dev= 1.0% O(h)_OFFSET
+  L=0.035: AM=0.217 (-1.65,-1.47,-0.95) dev=29.9% FAIL        | AM=0.220 (-1.69,-1.67,-1.64) dev= 1.7% O(h)_OFFSET
+  L=0.040: AM=0.217 (-1.21,-1.44,-1.15) dev=13.7% O(h)_OFFSET | AM=0.220 (-1.67,-1.64,-1.58) dev= 2.8% O(h)_OFFSET
+  L=0.050: AM=0.217 (-1.52,-1.38,-1.11) dev=16.8% O(h)_OFFSET | AM=0.220 (-1.61,-1.58,-1.56) dev= 1.6% O(h)_OFFSET
+  L=0.060: AM=0.217 (-1.35,-1.44,-1.25) dev= 7.1% O(h)_OFFSET | AM=0.220 (-1.59,-1.58,-1.51) dev= 3.0% O(h)_OFFSET
+
+[e3] bin edges (C3R1-P301): r1 = floor bins, no trim | r2 = max(1, ceil) bins, +-w/2 single-node pad, end empty bins trimmed
+  single crown node, 18c, particles = whole r2 disc: r1 n=0 defined=False | r2 n=1 empty=0 defined=True
+  single crown node, 24c, particles = whole r2 disc: r1 n=0 defined=False | r2 n=1 empty=0 defined=True
+  single crown node, 36c, particles = whole r2 disc: r1 n=0 defined=False | r2 n=1 empty=0 defined=True
+  narrow patch 18c L=3h (particles = contact layer only): reaction nodes 11 (= pin active_nodes 11) span=4.15h | r1 n=4 empty=0 (0%) defined=True | r2 n=5 trimmed end=0 kept=5 kept empty=0 defined=True
+  narrow patch 18c L=4h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.22h | r1 n=6 empty=2 (33%) defined=True | r2 n=7 trimmed end=2 kept=5 kept empty=0 defined=True
+  narrow patch 18c L=5h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.22h | r1 n=6 empty=0 (0%) defined=True | r2 n=7 trimmed end=0 kept=7 kept empty=0 defined=True
+  narrow patch 18c L=6h (particles = contact layer only): reaction nodes 19 (= pin active_nodes 19) span=8.29h | r1 n=8 empty=2 (25%) defined=True | r2 n=9 trimmed end=2 kept=7 kept empty=0 defined=True
+  narrow patch 18c L=8h (particles = contact layer only): reaction nodes 23 (= pin active_nodes 23) span=10.35h | r1 n=10 empty=2 (20%) defined=True | r2 n=11 trimmed end=2 kept=9 kept empty=0 defined=True
+  narrow patch 24c L=3h (particles = contact layer only): reaction nodes 11 (= pin active_nodes 11) span=4.11h | r1 n=4 empty=0 (0%) defined=True | r2 n=5 trimmed end=0 kept=5 kept empty=0 defined=True
+  narrow patch 24c L=4h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.17h | r1 n=6 empty=2 (33%) defined=True | r2 n=7 trimmed end=2 kept=5 kept empty=0 defined=True
+  narrow patch 24c L=5h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.17h | r1 n=6 empty=0 (0%) defined=True | r2 n=7 trimmed end=0 kept=7 kept empty=0 defined=True
+  narrow patch 24c L=6h (particles = contact layer only): reaction nodes 19 (= pin active_nodes 19) span=8.22h | r1 n=8 empty=2 (25%) defined=True | r2 n=9 trimmed end=2 kept=7 kept empty=0 defined=True
+  narrow patch 24c L=8h (particles = contact layer only): reaction nodes 23 (= pin active_nodes 23) span=10.27h | r1 n=10 empty=2 (20%) defined=True | r2 n=11 trimmed end=2 kept=9 kept empty=0 defined=True
+  narrow patch 36c L=3h (particles = contact layer only): reaction nodes 11 (= pin active_nodes 11) span=4.07h | r1 n=4 empty=0 (0%) defined=True | r2 n=5 trimmed end=0 kept=5 kept empty=0 defined=True
+  narrow patch 36c L=4h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.11h | r1 n=6 empty=2 (33%) defined=True | r2 n=7 trimmed end=2 kept=5 kept empty=0 defined=True
+  narrow patch 36c L=5h (particles = contact layer only): reaction nodes 15 (= pin active_nodes 15) span=6.11h | r1 n=6 empty=0 (0%) defined=True | r2 n=7 trimmed end=0 kept=7 kept empty=0 defined=True
+  narrow patch 36c L=6h (particles = contact layer only): reaction nodes 19 (= pin active_nodes 19) span=8.15h | r1 n=8 empty=2 (25%) defined=True | r2 n=9 trimmed end=2 kept=7 kept empty=0 defined=True
+  narrow patch 36c L=8h (particles = contact layer only): reaction nodes 23 (= pin active_nodes 23) span=10.18h | r1 n=10 empty=2 (20%) defined=True | r2 n=11 trimmed end=2 kept=9 kept empty=0 defined=True
+  -> worst r1 empty fraction in this model = 33% (the end bins beyond the layer; not > 50 % here)
+
+[e4] T5 per call (agy [5] state at AM 0.220): count(m dv.n > 0) per projection call vs pinned active_nodes
+  st1: count=21 pin active_nodes=21 (match True) | st2: count=5 pin active_nodes=5 (match True) | |st1 U st2|=21 vs sum 26 -> T5 = per call; the reaction-node set of section 4-3 = the union
+
+[e5] blade DWELL face phase (self-found · outside the agy verdict · question only)
+  u_pinch=0.0292 · net disc compression=0.0237 (39.50% D_SE)
+  check: same mirror model with the face on a node -> delta_top/h = -0.750 (AM side, agy: -0.750)
+  r0 = r2 (SE 0.433): y_b,end=0.4363 | 18c phi_b=0.89 delta_top=-0.860h eff.compression -1.5% | 24c phi_b=0.52 delta_top=-1.230h eff.compression -5.1% | 36c phi_b=0.78 delta_top=-0.970h eff.compression -1.5%
+  r1 (SE 0.430): y_b,end=0.4333 | 18c phi_b=0.99 delta_top=-0.760h eff.compression -0.1% | 24c phi_b=0.32 delta_top=-1.430h eff.compression -7.2% | 36c phi_b=0.98 delta_top=-0.770h eff.compression -0.1%
+  -> the AM crown is on a node in r2 (phi_cr = 0), the blade face is not (r0 = r2 and r1 alike): a non-monotone O(h) offset of the effective compression remains on the blade side.

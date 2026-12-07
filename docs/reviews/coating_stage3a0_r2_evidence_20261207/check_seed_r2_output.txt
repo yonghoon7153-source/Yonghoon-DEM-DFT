@@ -1,0 +1,47 @@
+=== (r2-a) seeding at the r2 geometry (0 MPM steps) ===
+draft sha256 = 35b0ef5e80120fcdc765eba8a77ffa8018a938bcaa5a2dfcf308ecc22c09e715  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+R_SE=0.03 R_AM=0.18 g0=0.003 | r2: AM=[0.5, 0.22] SE=[0.5, 0.433] | r1: AM=[0.5, 0.217] SE=[0.5, 0.43]
+
+[a1] lattice conditions: c = R_SE/s = 0.06*grid (cells across the diameter)
+  c   grid=50c/3   3|c   100|grid   6|c   crown 0.400*g   E0 0.5*g   B-SE 0.430*g
+   12    200.000  True   True   True      80.000      100.000     86.000
+   18    300.000  True   True   True     120.000      150.000    129.000
+   24    400.000  True   True   True     160.000      200.000    172.000
+   36    600.000  True   True   True     240.000      300.000    258.000
+   48    800.000  True   True   True     320.000      400.000    344.000
+   10    166.667  False  False  False     66.800       83.500     71.810  <- counterexample
+   15    250.000  True   False  False    100.000      125.000    107.500  <- counterexample
+  c=10: grid not an integer (round -> 167, 0.06*167 = 10.0200 != 10) -> half-cell lattice impossible
+  c=15: grid 250 (3|c) but 100 does not divide 250 -> B disc centre 0.430*250 = 107.5 is not a node
+
+[a2] fixed AM crown phase phi_cr = (y_crown*g) mod 1 and the crown node gap (pinned arithmetic)
+  r1 AM=0.217 (crown 0.397): 12c phi=0.40 gap=-2.0e-03 | 18c phi=0.10 gap=-3.3e-04 | 24c phi=0.80 gap=-2.0e-03 | 36c phi=0.20 gap=-3.3e-04 | 48c phi=0.60 gap=-7.5e-04
+  r2 AM=0.220 (crown 0.400): 12c phi=0.00 gap=+2.8e-17 | 18c phi=0.00 gap=+2.8e-17 | 24c phi=0.00 gap=+2.8e-17 | 36c phi=0.00 gap=+2.8e-17 | 48c phi=0.00 gap=+2.8e-17
+  (r2: the crown node sits at dist - R_AM = +2.8e-17 on every grid -> allow = gap/dt ~ 1e-13, same on all grids)
+
+[a3] r2 seeder (half-cell, integer inclusion, built around the disc centre) at the r2 geometry
+  cells  g     n  =r1  int==float  min|q|  |q|%4  ext_err   area_ok  (min_dp-g0)/h  PCA d/D-1   SE phase  f-set y        tie margin
+    12c  200   448 True  True         2    [2]    5.6e-17  True     +0.0008       -0.00497   0.60      [0.85, 1.35]  0.150  (x f-set [0.75, 1.25] · base same as computed 0.433: True)
+    18c  300  1020 True  True        10    [2]    6.9e-18  True     +0.0006       +0.00094   0.90      [0.65, 1.15]  0.150  (x f-set [0.75, 1.25] · base same as computed 0.433: True)
+    24c  400  1804 True  True         2    [2]    4.2e-17  True     +0.0004       -0.00155   0.20      [0.95, 1.45]  0.050  (x f-set [0.75, 1.25] · base same as computed 0.433: True)
+    36c  600  4060 True  True         2    [2]    1.7e-17  True     +0.0003       -0.00142   0.80      [0.55, 1.05]  0.050  (x f-set [0.75, 1.25] · base same as computed 0.433: True)
+    48c  800  7232 True  True        22    [2]    2.1e-17  True     +0.0002       -0.00044   0.40      [0.65, 1.15]  0.150  (x f-set [0.75, 1.25] · base same as computed 0.433: True)
+
+[a4] old pinned seeder impact_pilot.seed_single_se_disk at the r2 geometry (C3A0-P102 pattern)
+  cells  g    n   cardinal_kept  extent+s/2-R (in s)  (min_dp-g0)/h
+    12c  200   441  True           +0.500               -0.250
+    18c  300  1005  False          -0.500               +0.250
+    24c  400  1793  True           +0.500               -0.250
+    36c  600  4049  False          -0.500               +0.250
+    48c  800  7213  True           +0.500               -0.250
+  -> the 1-ULP vertex drop (18c, 36c) comes back with the old seeder at any height; r2 single-disc arms use the r2 seeder ([a3]).
+
+[a5] D2 / B / E0
+  D2 12c: arm-A set rotated about AM (0.50, 0.220): centre=(0.53699, 0.42976) (min_dp-g0)/h=+0.0008 | (re-seeded axis-aligned at the rotated centre: -0.1290)
+  D2 24c: arm-A set rotated about AM (0.50, 0.220): centre=(0.53699, 0.42976) (min_dp-g0)/h=+0.0004 | (re-seeded axis-aligned at the rotated centre: -0.2120)
+  B  12c (r2 unchanged: SE 0.430, AM 0.220 + 0.1h): min delta_p/h = -0.0991 (target -0.1) · f-set y [0.75, 1.25]
+  B  24c (r2 unchanged: SE 0.430, AM 0.220 + 0.1h): min delta_p/h = -0.0996 (target -0.1) · f-set y [0.75, 1.25]
+  E0 12c (r2 unchanged: centre (0.5, 0.5)): n=448 f-set x [0.75, 1.25] y [0.75, 1.25]
+  E0 18c (r2 unchanged: centre (0.5, 0.5)): n=1020 f-set x [0.75, 1.25] y [0.75, 1.25]
+  E0 24c (r2 unchanged: centre (0.5, 0.5)): n=1804 f-set x [0.75, 1.25] y [0.75, 1.25]
+  E0 36c (r2 unchanged: centre (0.5, 0.5)): n=4060 f-set x [0.75, 1.25] y [0.75, 1.25]

@@ -1,0 +1,66 @@
+=== (r2-b) G-C: L_c^jn under the DWELL truncation, floor 0.5 % (r1) vs 2.0 % (r2) (0 MPM steps) ===
+draft sha256 = 35b0ef5e80120fcdc765eba8a77ffa8018a938bcaa5a2dfcf308ecc22c09e715  (docs/reviews/coating_stage3a0_prereg_draft_20261206.md)
+rule = check_gc_r1.rule_r1 (|d2|<=5% and [both <= sat or same sign and R in [0.843, 1.947]]); r1 sat=0.005, r2 sat=0.02 (L_c^jn only)
+
+[b1] (i) agy [3a] truncated B-spline spread, exterior shares dropped - 200 L* = linspace(0.035, 0.065)
+  NO-MASK (r1 b2) uniform rsh=+0.0h AM=0.220: false FAIL r1   0/200 -> r2   0/200 | of which |d2|>5% (no floor can pass)   0 | max|d2|/x36=0.42%
+  MASK            uniform rsh=+0.0h AM=0.220: false FAIL r1 182/200 -> r2 182/200 | of which |d2|>5% (no floor can pass) 130 | max|d2|/x36=8.12%
+  MASK            uniform rsh=-0.5h AM=0.220: false FAIL r1 166/200 -> r2  94/200 | of which |d2|>5% (no floor can pass)   0 | max|d2|/x36=3.63%
+  MASK            hertz   rsh=+0.0h AM=0.220: false FAIL r1 187/200 -> r2 187/200 | of which |d2|>5% (no floor can pass) 103 | max|d2|/x36=9.57%
+  MASK            hertz   rsh=-0.5h AM=0.220: false FAIL r1 170/200 -> r2 106/200 | of which |d2|>5% (no floor can pass)   0 | max|d2|/x36=2.37%
+  MASK            uniform rsh=+0.0h AM=0.217: false FAIL r1 200/200 -> r2 200/200 | of which |d2|>5% (no floor can pass) 200 | max|d2|/x36=39.77%
+  MASK            uniform rsh=-0.5h AM=0.217: false FAIL r1 200/200 -> r2 194/200 | of which |d2|>5% (no floor can pass) 120 | max|d2|/x36=12.76%
+  MASK            hertz   rsh=+0.0h AM=0.217: false FAIL r1 200/200 -> r2 200/200 | of which |d2|>5% (no floor can pass) 200 | max|d2|/x36=40.79%
+  MASK            hertz   rsh=-0.5h AM=0.217: false FAIL r1 200/200 -> r2 200/200 | of which |d2|>5% (no floor can pass) 169 | max|d2|/x36=13.52%
+
+[b2] (ii) truncated spread with the load kept per load point - 200 L* = linspace(0.035, 0.065)
+  uniform rsh=+0.0h AM=0.220: false FAIL r1  96/200 -> r2   0/200 | max|d|/x36=1.33%
+  uniform rsh=+0.0h AM=0.217: false FAIL r1 180/200 -> r2   9/200 | max|d|/x36=2.35%
+  uniform rsh=-0.5h AM=0.220: false FAIL r1  46/200 -> r2   0/200 | max|d|/x36=0.72%
+  uniform rsh=-0.5h AM=0.217: false FAIL r1  71/200 -> r2   0/200 | max|d|/x36=0.75%
+  uniform rsh=-1.0h AM=0.220: false FAIL r1   0/200 -> r2   0/200 | max|d|/x36=0.66%
+  uniform rsh=-1.0h AM=0.217: false FAIL r1   0/200 -> r2   0/200 | max|d|/x36=0.50%
+  hertz   rsh=+0.0h AM=0.220: false FAIL r1  73/200 -> r2   0/200 | max|d|/x36=1.03%
+  hertz   rsh=+0.0h AM=0.217: false FAIL r1 123/200 -> r2  33/200 | max|d|/x36=3.06%
+  hertz   rsh=-0.5h AM=0.220: false FAIL r1  39/200 -> r2   0/200 | max|d|/x36=0.85%
+  hertz   rsh=-0.5h AM=0.217: false FAIL r1  82/200 -> r2   0/200 | max|d|/x36=1.03%
+  hertz   rsh=-1.0h AM=0.220: false FAIL r1   0/200 -> r2   0/200 | max|d|/x36=0.85%
+  hertz   rsh=-1.0h AM=0.217: false FAIL r1   0/200 -> r2   0/200 | max|d|/x36=0.63%
+  power (ii) hertz rsh=-0.5h AM=0.220, true drift x24/x36=1.06: r2 FAIL 200/200
+  power (ii) hertz rsh=-0.5h AM=0.220, true drift x24/x36=1.10: r2 FAIL 200/200
+
+[b3] (iii) agy [3b] force-balanced clamped columns (atan2 arc) - 1000 L* = linspace(0.035, 0.065)
+  AM=0.220 hertz   edge thr=0.00: false FAIL r1   65/1000 -> r2    0/1000 | max|d2|/x36=0.77%
+  AM=0.220 uniform edge thr=0.00: false FAIL r1  386/1000 -> r2    0/1000 | max|d2|/x36=1.09%
+  AM=0.220 hertz   edge thr=0.05: false FAIL r1  524/1000 -> r2    1/1000 | max|d2|/x36=1.65%
+  AM=0.217 hertz   edge thr=0.00: false FAIL r1  658/1000 -> r2    0/1000 | max|d2|/x36=0.62%
+  AM=0.217 uniform edge thr=0.00: false FAIL r1  526/1000 -> r2    0/1000 | max|d2|/x36=0.84%
+  power (iii) AM=0.220 hertz, true drift x24/x36=1.06: r2 FAIL 1000/1000
+  power (iii) AM=0.220 hertz, true drift x24/x36=1.10: r2 FAIL 1000/1000
+
+[b4] (iv) real one-step P2G + pinned projection (agy [3c] patch) - 200 L* ~ U(0.035, 0.065), seed 20261207, per roff
+  roff=-0.50h (deepest row delta_p/h): AM=0.220: r1 170/200 -> r2 105/200 (max|d|/x36= 2.61%) | AM=0.217: r1 200/200 -> r2 200/200 (max|d|/x36=13.66%)
+  roff=-0.75h (deepest row delta_p/h): AM=0.220: r1 113/200 -> r2   0/200 (max|d|/x36= 1.46%) | AM=0.217: r1 187/200 -> r2 138/200 (max|d|/x36= 5.56%)
+  roff=-1.00h (deepest row delta_p/h): AM=0.220: r1  52/200 -> r2   0/200 (max|d|/x36= 0.78%) | AM=0.217: r1 158/200 -> r2   0/200 (max|d|/x36= 1.02%)
+  roff=-1.25h (deepest row delta_p/h): AM=0.220: r1   0/200 -> r2   0/200 (max|d|/x36= 0.91%) | AM=0.217: r1 155/200 -> r2   0/200 (max|d|/x36= 1.14%)
+  roff=-1.50h (deepest row delta_p/h): AM=0.220: r1   0/200 -> r2   0/200 (max|d|/x36= 0.95%) | AM=0.217: r1   0/200 -> r2   0/200 (max|d|/x36= 0.97%)
+  roff=-1.75h (deepest row delta_p/h): AM=0.220: r1   0/200 -> r2   0/200 (max|d|/x36= 0.91%) | AM=0.217: r1  83/200 -> r2   0/200 (max|d|/x36= 0.85%)
+  power (iv) roff=-1.0h AM=0.220, true drift x24/x36=1.06: r2 FAIL 200/200
+  power (iv) roff=-1.0h AM=0.220, true drift x24/x36=1.10: r2 FAIL 200/200
+  equilibrium depth for reference ([r2-e]): 1D unilateral -0.75h (all grids, AM 0.220) · 2D curved -1.51 .. -1.74h
+
+[b5] what the r2 floor accepts / rejects (pure arithmetic, x36 = 1)
+  C3-13 s202 mu0.5 F window (Stage 2C JSON) : sat 0.5% FAIL | sat 2.0% FAIL
+  C3-13 s101 mu0.5 F peak   (Stage 2C JSON) : sat 0.5% FAIL | sat 2.0% FAIL
+  exact constant                            : sat 0.5% PASS | sat 2.0% PASS
+  first order, x36 3% above limit           : sat 0.5% PASS | sat 2.0% PASS
+  non-monotone +-1.9% (inside the floor)    : sat 0.5% FAIL | sat 2.0% PASS
+  non-monotone +-3.0% (outside the floor)   : sat 0.5% FAIL | sat 2.0% FAIL
+  true 6% drift (x24 = 1.06 x36)            : sat 0.5% FAIL | sat 2.0% FAIL
+
+[b6] quantized L_c^theta (record only in r1/r2 - C3A0-P103): if it were gated, 1000 L* (r1 [b1] model)
+  node h       : false FAIL sat 0.5% 556/1000 | sat 2.0% 556/1000  (-> stays out of the gate)
+  particle h/2 : false FAIL sat 0.5% 666/1000 | sat 2.0% 447/1000  (-> stays out of the gate)
+
+[b7] grazing skirt (agy [3d], C3R1-P302): 0.2 % impulse at +-1.5a on a uniform core
+  L_c^jn change = +0.57% | L_c^theta (span of reacting nodes) = +50.00%
