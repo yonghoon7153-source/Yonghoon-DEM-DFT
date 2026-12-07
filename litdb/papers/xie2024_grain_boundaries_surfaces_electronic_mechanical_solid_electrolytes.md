@@ -10,6 +10,7 @@
 # Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes — Xie et al. (*Adv. Energy Mater.* **2024**, 14, 2304230)
 
 > slug `xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes` · DOI `10.1002/aenm.202304230` · type `DFT (VASP 6.3.0 · GGA-PBE · 표면 슬랩 + 쌍정 입계 '590 모형') + 문헌 탄성값을 넣은 K_Ic 산수 · 실험 0` · PDF `litdb/inbox/dem_api_20261206/10. Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes.pdf` (본문 12 pp = 2304230 (1–12 of 12)) + `litdb/inbox/dem_api_20261206/10. Sup) Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes.pdf` (SI PDF 19 pp = 표지 1 + 인쇄 18 · §S1–S11 · `Fig. S1`–`S11` · `Table S1`–`S4`) · digested `2026-12-06` · status ✅ · 태그 **[외부]**
+> ⚠ 같은 논문 카드가 하나 더 있다 — `xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes` (12-07 · 공개 저장소 원자료 대조 · DEM 부류 표지 · comparison_vs_ours_DEM §I-38) = W_ad · DEM 쪽 정본 (사용자 12-07).
 > elements: Li, Na, O, S, P, Cl, Y, La, Zr, Si
 > methods: DFT, DOS, PDOS  (목록 밖: Ewald 에너지로 Σ-면 (병진) 사전 탐색 · Wulff 작도 · 진공 준위 띠 정렬 · IPR · HSE06 bulk 띠 간격 · 위상도 꼭짓점 화학 퍼텐셜 · 선형 탄성 파괴 K_Ic 산수 — elastic 계산은 하지 않았다 (E · ν 는 문헌값))
 > 작성: Claude API (모델 [가림] · 추론 xhigh) · 2026-12-06 · 메인 세션 대조 2026-12-06 (반입 조수가 원문 PDF · SI 와 [인쇄] 값 약 400 개 (표 셀 약 270 · 그림 글자 40 · 본문 · SI 글 수치 약 100) + 인용문 42 개를 대조 · [인쇄] 값 다름 0 · 카드 산술 표본 다시 셈 = 같음 · 고친 곳 = 카드 산술 셈 1 (§10 ①) · 범위 문장 2 (§0 ①) · 쪽 그림으로 푼 [미확인] 3 (§4b · §4g · §5.2/§14 ②) · 해석 보탬 1 (§14 ⑤) · 상세 = 배치 README)
