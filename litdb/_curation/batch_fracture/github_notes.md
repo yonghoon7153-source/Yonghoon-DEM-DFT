@@ -48,3 +48,11 @@
   ⚠ 저장소에는 **K_IC 를 뽑는 후처리가 없다** (응력 · 궤적만 쓴다) — 판독식은 논문 · SI 에서 가져온다.
 - 우리 쪽 의미: 고정 전하 Buckingham 고전 힘장이다 (우리 MLIP · DFT 와 다른 부류) · 부피 고정 담금질 · 10⁹ s⁻¹ 계단 변형 — 이 셋을 같이 적지 않고 이 논문의 K_IC 를
   우리 황화물 유리 값과 나란히 두지 않는다.
+
+## 키 13 · focassio2024 — Zenodo 10.5281/zenodo.11391989 `models.zip` (✅ 12-07 메인 세션 · 조회 ZIP)
+
+- 조회 ZIP `focassio_models_peek.zip` (524,398 B · sha256 `ef10666ebce955f3a5d0b045ff8ddf4b1350e32090c6eba70f6e8279bdfd2fc9`) = 목록 (`focassio_models_listing.json` · 196 파일 · 원 ZIP 360,745,147 B) + 작은 글 파일 75 개 + xyz 장 수.
+- 폴더 7: mace_ft · m3gnet_direct_ft (미세조정) · mace_ong21 · m3gnet_ong21 · nequip_ong21 (원소별 처음부터) · nequip · mtp (MPtrj\* 추정). 자료는 Cu · Ge · Li · Mo · Ni · Si 6 원소뿐.
+- §16 B1 · B2 · B3 · B4 는 스크립트에서 채움 (손실 가중 MACE 1 : 10 : 100 · M3GNet 1 : 1 : 0.1 · 검증 5 % · 90 / 10 · E0 다시 맞춤) · A · B5 · B6 · B7 은 묶음에 없음.
+- 어긋남: M3GNet [FT] 스크립트에 조기 정지 없음 (원문은 patience 50) · 미세조정 MACE 파일 이름이 `mace-mp-large_2024.model` (원 모델로 오인 주의) · 자료 출처 mlearn 대 maml.
+- 자세한 것 = digest 끝 '## 코드 저장소 대조 — Zenodo `models.zip`' 절.

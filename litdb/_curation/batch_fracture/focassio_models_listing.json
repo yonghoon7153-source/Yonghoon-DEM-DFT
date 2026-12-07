@@ -1,0 +1,1193 @@
+{
+ "zip": "models.zip",
+ "zip_bytes": 360745147,
+ "members": [
+  {
+   "name": "models/mace_ft/mace-mp-large_2024.model",
+   "bytes": 28136434
+  },
+  {
+   "name": "models/mace_ft/run_train.slurm.sh",
+   "bytes": 1502,
+   "copied": true
+  },
+  {
+   "name": "models/mace_ft/test_data.xyz",
+   "bytes": 1308300,
+   "frames": 164,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu",
+    "Ge",
+    "Li",
+    "Mo",
+    "Ni",
+    "Si"
+   ]
+  },
+  {
+   "name": "models/mace_ft/training_data.xyz",
+   "bytes": 11365823,
+   "frames": 1402,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu",
+    "Ge",
+    "Li",
+    "Mo",
+    "Ni",
+    "Si"
+   ]
+  },
+  {
+   "name": "models/mace_ft/README",
+   "bytes": 1014,
+   "copied": true
+  },
+  {
+   "name": "models/mace_ft/logs/mace-mp-large_2024_run-1.log",
+   "bytes": 25394
+  },
+  {
+   "name": "models/m3gnet_direct_ft/test_gpa.xyz",
+   "bytes": 1299564,
+   "frames": 164,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu",
+    "Ge",
+    "Li",
+    "Mo",
+    "Ni",
+    "Si"
+   ]
+  },
+  {
+   "name": "models/m3gnet_direct_ft/training_gpa.xyz",
+   "bytes": 11291606,
+   "frames": 1402,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu",
+    "Ge",
+    "Li",
+    "Mo",
+    "Ni",
+    "Si"
+   ]
+  },
+  {
+   "name": "models/m3gnet_direct_ft/README",
+   "bytes": 979,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_direct_ft/run_finetune.py",
+   "bytes": 9262,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_direct_ft/finetune_m3gnet/model.json",
+   "bytes": 6639,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_direct_ft/finetune_m3gnet/state.pt",
+   "bytes": 4542622
+  },
+  {
+   "name": "models/m3gnet_direct_ft/finetune_m3gnet/model.pt",
+   "bytes": 7622
+  },
+  {
+   "name": "models/mtp/Cu_fitted.mtp",
+   "bytes": 55985
+  },
+  {
+   "name": "models/mtp/Ge_fitted.mtp",
+   "bytes": 22666
+  },
+  {
+   "name": "models/mtp/Li_fitted.mtp",
+   "bytes": 320335
+  },
+  {
+   "name": "models/mtp/Mo_fitted.mtp",
+   "bytes": 759503
+  },
+  {
+   "name": "models/mtp/Ni_fitted.mtp",
+   "bytes": 22616
+  },
+  {
+   "name": "models/mtp/Si_fitted.mtp",
+   "bytes": 56016
+  },
+  {
+   "name": "models/mtp/README",
+   "bytes": 1779,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/train_element.py",
+   "bytes": 4591,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/mtp_templates/04.mtp",
+   "bytes": 394
+  },
+  {
+   "name": "models/mtp/mtp_templates/02.mtp",
+   "bytes": 379
+  },
+  {
+   "name": "models/mtp/mtp_templates/06.mtp",
+   "bytes": 515
+  },
+  {
+   "name": "models/mtp/mtp_templates/08.mtp",
+   "bytes": 766
+  },
+  {
+   "name": "models/mtp/mtp_templates/10.mtp",
+   "bytes": 1440
+  },
+  {
+   "name": "models/mtp/mtp_templates/12.mtp",
+   "bytes": 2990
+  },
+  {
+   "name": "models/mtp/mtp_templates/14.mtp",
+   "bytes": 7761
+  },
+  {
+   "name": "models/mtp/mtp_templates/16.mtp",
+   "bytes": 19924
+  },
+  {
+   "name": "models/mtp/mtp_templates/18.mtp",
+   "bytes": 51740
+  },
+  {
+   "name": "models/mtp/mtp_templates/20.mtp",
+   "bytes": 124543
+  },
+  {
+   "name": "models/mtp/mtp_templates/22.mtp",
+   "bytes": 309329
+  },
+  {
+   "name": "models/mtp/mtp_templates/24.mtp",
+   "bytes": 741316
+  },
+  {
+   "name": "models/mtp/mtp_templates/26.mtp",
+   "bytes": 1712426
+  },
+  {
+   "name": "models/mtp/mtp_templates/28.mtp",
+   "bytes": 3852805
+  },
+  {
+   "name": "models/mtp/data/Cu_dataset.json",
+   "bytes": 51178,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/data/Ge_dataset.json",
+   "bytes": 547635,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/data/Li_dataset.json",
+   "bytes": 102975,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/data/Mo_dataset.json",
+   "bytes": 28342,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/data/Ni_dataset.json",
+   "bytes": 129978,
+   "copied": true
+  },
+  {
+   "name": "models/mtp/data/Si_dataset.json",
+   "bytes": 3990486
+  },
+  {
+   "name": "models/mace_ong21/train_element.py",
+   "bytes": 1937,
+   "copied": true
+  },
+  {
+   "name": "models/mace_ong21/README",
+   "bytes": 1009,
+   "copied": true
+  },
+  {
+   "name": "models/mace_ong21/Li/train_Li.log",
+   "bytes": 2862922
+  },
+  {
+   "name": "models/mace_ong21/Li/mace-jpca-Li-L2.model",
+   "bytes": 11866738
+  },
+  {
+   "name": "models/mace_ong21/Li/test.xyz",
+   "bytes": 148411,
+   "frames": 29,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Li"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Li/training.xyz",
+   "bytes": 1297701,
+   "frames": 241,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Li"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Li/logs/mace-jpca-Li-L2_run-1.log",
+   "bytes": 30035
+  },
+  {
+   "name": "models/mace_ong21/Si/train_Si.log",
+   "bytes": 2533799
+  },
+  {
+   "name": "models/mace_ong21/Si/mace-jpca-Si-L2.model",
+   "bytes": 11866802
+  },
+  {
+   "name": "models/mace_ong21/Si/test.xyz",
+   "bytes": 168391,
+   "frames": 25,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Si"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Si/training.xyz",
+   "bytes": 1459801,
+   "frames": 214,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Si"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Si/logs/mace-jpca-Si-L2_run-1.log",
+   "bytes": 30076
+  },
+  {
+   "name": "models/mace_ong21/Ge/test.xyz",
+   "bytes": 172889,
+   "frames": 25,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ge"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Ge/mace-jpca-Ge-L2.model",
+   "bytes": 11866738
+  },
+  {
+   "name": "models/mace_ong21/Ge/train_Ge.log",
+   "bytes": 2701752
+  },
+  {
+   "name": "models/mace_ong21/Ge/training.xyz",
+   "bytes": 1552150,
+   "frames": 228,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ge"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Ge/logs/mace-jpca-Ge-L2_run-1.log",
+   "bytes": 30332
+  },
+  {
+   "name": "models/mace_ong21/Ni/train_Ni.log",
+   "bytes": 3091530
+  },
+  {
+   "name": "models/mace_ong21/Ni/mace-jpca-Ni-L2.model",
+   "bytes": 11866738
+  },
+  {
+   "name": "models/mace_ong21/Ni/test.xyz",
+   "bytes": 341985,
+   "frames": 31,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ni"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Ni/training.xyz",
+   "bytes": 2966201,
+   "frames": 263,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ni"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Ni/logs/mace-jpca-Ni-L2_run-1.log",
+   "bytes": 30275
+  },
+  {
+   "name": "models/mace_ong21/Cu/mace-jpca-Cu-L2.model",
+   "bytes": 11866802
+  },
+  {
+   "name": "models/mace_ong21/Cu/test.xyz",
+   "bytes": 343922,
+   "frames": 31,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Cu/train_Cu.log",
+   "bytes": 3076401
+  },
+  {
+   "name": "models/mace_ong21/Cu/training.xyz",
+   "bytes": 2964442,
+   "frames": 262,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Cu/logs/mace-jpca-Cu-L2_run-1.log",
+   "bytes": 30089
+  },
+  {
+   "name": "models/mace_ong21/Mo/train_Mo.log",
+   "bytes": 2287739
+  },
+  {
+   "name": "models/mace_ong21/Mo/mace-jpca-Mo-L2.model",
+   "bytes": 11866802
+  },
+  {
+   "name": "models/mace_ong21/Mo/test.xyz",
+   "bytes": 132702,
+   "frames": 23,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Mo"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Mo/training.xyz",
+   "bytes": 1125528,
+   "frames": 194,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Mo"
+   ]
+  },
+  {
+   "name": "models/mace_ong21/Mo/logs/mace-jpca-Mo-L2_run-1.log",
+   "bytes": 30264
+  },
+  {
+   "name": "models/nequip_ong21/Cu-nequip_jpca.pth",
+   "bytes": 3285330
+  },
+  {
+   "name": "models/nequip_ong21/Ge-nequip_jpca.pth",
+   "bytes": 3287186
+  },
+  {
+   "name": "models/nequip_ong21/Li-nequip_jpca.pth",
+   "bytes": 3287442
+  },
+  {
+   "name": "models/nequip_ong21/Mo-nequip_jpca.pth",
+   "bytes": 3286418
+  },
+  {
+   "name": "models/nequip_ong21/Ni-nequip_jpca.pth",
+   "bytes": 3287954
+  },
+  {
+   "name": "models/nequip_ong21/README.txt",
+   "bytes": 519,
+   "copied": true
+  },
+  {
+   "name": "models/nequip_ong21/Si-nequip_jpca.pth",
+   "bytes": 3286866
+  },
+  {
+   "name": "models/nequip/Cu-nequip_mptrj.pth",
+   "bytes": 3283971
+  },
+  {
+   "name": "models/nequip/Ge-nequip_mptrj.pth",
+   "bytes": 3288564
+  },
+  {
+   "name": "models/nequip/Li-nequip_mptrj.pth",
+   "bytes": 3284611
+  },
+  {
+   "name": "models/nequip/Mo-nequip_mptrj.pth",
+   "bytes": 3283267
+  },
+  {
+   "name": "models/nequip/Ni-nequip_mptrj.pth",
+   "bytes": 3284931
+  },
+  {
+   "name": "models/nequip/Si-nequip_mptrj.pth",
+   "bytes": 3296116
+  },
+  {
+   "name": "models/m3gnet_ong21/README",
+   "bytes": 973,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/run_train.py",
+   "bytes": 10447,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/test_gpa.xyz",
+   "bytes": 342586,
+   "frames": 31,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/training_gpa.xyz",
+   "bytes": 2952641,
+   "frames": 262,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Cu"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/checkpoints/epoch=144-step=8555.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/checkpoints/epoch=164-step=9735.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/checkpoints/epoch=156-step=9263.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 70733,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/Cu_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/Cu_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Cu/Cu_m3gnet/model.json",
+   "bytes": 1639,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/test_gpa.xyz",
+   "bytes": 171551,
+   "frames": 25,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ge"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/training_gpa.xyz",
+   "bytes": 1540428,
+   "frames": 228,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ge"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/checkpoints/epoch=155-step=8112.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/checkpoints/epoch=157-step=8216.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/checkpoints/epoch=159-step=8320.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 71009,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/logs/M3GNet_finetuning/version_0/checkpoints/epoch=199-step=5200.ckpt",
+   "bytes": 3538360
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/logs/M3GNet_finetuning/version_1/metrics.csv",
+   "bytes": 70915,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/logs/M3GNet_finetuning/version_1/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/Ge_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/Ge_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Ge/Ge_m3gnet/model.json",
+   "bytes": 1640,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/test_gpa.xyz",
+   "bytes": 146747,
+   "frames": 29,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Li"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/training_gpa.xyz",
+   "bytes": 1284109,
+   "frames": 241,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Li"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/checkpoints/epoch=47-step=2592.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/checkpoints/epoch=50-step=2754.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/checkpoints/epoch=48-step=2646.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 73269,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/logs/M3GNet_finetuning/version_0/checkpoints/epoch=199-step=5400.ckpt",
+   "bytes": 3538360
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/logs/M3GNet_finetuning/version_1/metrics.csv",
+   "bytes": 37308,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/logs/M3GNet_finetuning/version_1/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/Li_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/Li_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Li/Li_m3gnet/model.json",
+   "bytes": 1639,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/test_gpa.xyz",
+   "bytes": 130956,
+   "frames": 23,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Mo"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/training_gpa.xyz",
+   "bytes": 1111882,
+   "frames": 194,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Mo"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/Mo_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/Mo_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/Mo_m3gnet/model.json",
+   "bytes": 1639,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/checkpoints/epoch=60-step=2684.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/checkpoints/epoch=55-step=2464.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/checkpoints/epoch=61-step=2728.ckpt",
+   "bytes": 13418034
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_8/metrics.csv",
+   "bytes": 2596,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_8/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_5/metrics.csv",
+   "bytes": 3433,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_5/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_2/metrics.csv",
+   "bytes": 6943,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_2/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_2/checkpoints/epoch=20-step=462.ckpt",
+   "bytes": 13416440
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 69216,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_0/checkpoints/epoch=199-step=4400.ckpt",
+   "bytes": 3538360
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_6/metrics.csv",
+   "bytes": 1853,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_6/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_9/metrics.csv",
+   "bytes": 38620,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_9/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_3/metrics.csv",
+   "bytes": 294,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_3/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_1/metrics.csv",
+   "bytes": 69116,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_1/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_1/checkpoints/epoch=199-step=4400.ckpt",
+   "bytes": 13416440
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_7/metrics.csv",
+   "bytes": 2583,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_7/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_4/metrics.csv",
+   "bytes": 3435,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Mo/logs/M3GNet_finetuning/version_4/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/test_gpa.xyz",
+   "bytes": 340493,
+   "frames": 31,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ni"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/training_gpa.xyz",
+   "bytes": 2953324,
+   "frames": 263,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Ni"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/checkpoints/epoch=103-step=6136.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/checkpoints/epoch=178-step=10561.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/checkpoints/epoch=94-step=5605.ckpt",
+   "bytes": 13417460
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_2/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 65927,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_0/checkpoints/epoch=199-step=6000.ckpt",
+   "bytes": 3538360
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_3/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/logs/M3GNet_finetuning/version_1/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/lightning_logs/version_59094/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/lightning_logs/version_59094/events.out.tfevents.1716583903.gn01.1383130.0",
+   "bytes": 1158
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/Ni_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/Ni_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Ni/Ni_m3gnet/model.json",
+   "bytes": 1640,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/test_gpa.xyz",
+   "bytes": 167231,
+   "frames": 25,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Si"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/training_gpa.xyz",
+   "bytes": 1449222,
+   "frames": 214,
+   "comment_keys": [
+    "Lattice",
+    "Properties",
+    "energy",
+    "stress",
+    "pbc"
+   ],
+   "elements": [
+    "Si"
+   ]
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/checkpoints/epoch=157-step=7584.ckpt",
+   "bytes": 13417588
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/checkpoints/epoch=159-step=7680.ckpt",
+   "bytes": 13417588
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/checkpoints/epoch=158-step=7632.ckpt",
+   "bytes": 13417588
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_5/metrics.csv",
+   "bytes": 4330,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_5/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_2/metrics.csv",
+   "bytes": 2647,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_2/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_0/metrics.csv",
+   "bytes": 70415,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_0/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_0/checkpoints/epoch=199-step=4800.ckpt",
+   "bytes": 3538360
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_6/metrics.csv",
+   "bytes": 10341,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_6/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_3/metrics.csv",
+   "bytes": 4334,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_3/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_1/metrics.csv",
+   "bytes": 1893,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_1/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_7/metrics.csv",
+   "bytes": 70471,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_7/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_4/metrics.csv",
+   "bytes": 3502,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/logs/M3GNet_finetuning/version_4/hparams.yaml",
+   "bytes": 653,
+   "copied": true
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/Si_m3gnet/state.pt",
+   "bytes": 4467166
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/Si_m3gnet/model.pt",
+   "bytes": 2444
+  },
+  {
+   "name": "models/m3gnet_ong21/Si/Si_m3gnet/model.json",
+   "bytes": 1639,
+   "copied": true
+  }
+ ]
+}

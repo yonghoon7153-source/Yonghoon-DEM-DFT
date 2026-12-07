@@ -1233,3 +1233,63 @@ comparison_vs_ours 에 넣을 점: 물성 4축 표가 아니라 '🔧 방법 원
   - UIP 는 표면 γ 를 대부분 과소평가한다 (zero-shot RMSE 0.43–0.71 J m⁻² · 단원소 · Cl 없음).
   - 우리 W_ad · 계면 계산에 UIP (UMA 포함) 를 쓰면 DFT 점검이 필요하다는 근거로만 쓴다. 우리 Ea · D (UMA MLIP-MD · 벌크) 는 이 논문 범위 밖이다.
 -->
+
+## 코드 저장소 대조 — Zenodo `models.zip` (메인 세션 · 2026-12-07)
+
+> 1저자가 lab 에서 받은 Zenodo `models.zip` (360,745,147 B · 196 파일 · 받은 곳 = 10.5281/zenodo.11391989 · 묶음 README 기록) 에서 **목록 · 작은 글 파일 75 개 · xyz 장 수만** 뽑은 조회 ZIP
+> (`focassio_models_peek.zip` · 524,398 B · sha256 `ef10666ebce955f3a5d0b045ff8ddf4b1350e32090c6eba70f6e8279bdfd2fc9`) 을 메인 세션이 읽었다. 모델 가중치 · 학습 xyz 본문 · 학습 로그 (`*.log`) 는 받지 않았다.
+> 논문 본문과 섞지 않는다 — 어긋나면 '어긋남' 으로 적고 어느 쪽이 맞는지 정하지 않는다. 목록 원본 = `litdb/_curation/batch_fracture/focassio_models_listing.json`.
+
+**묶음 구성** (폴더 7 · 196 파일)
+
+| 폴더 | 논문 표기 | 들어 있는 것 |
+|---|---|---|
+| `mace_ft` | MACE [FT] | 미세조정 모델 `mace-mp-large_2024.model` (28 MB) · 학습 1402 / 시험 164 구조 (6 원소) · `run_train.slurm.sh` · 학습 로그 |
+| `m3gnet_direct_ft` | M3GNet [FT] | 미세조정 모델 `finetune_m3gnet/` · 같은 자료 (`*_gpa.xyz`) · `run_finetune.py` |
+| `mace_ong21` | MACE [Ong21] | 원소별 처음부터 학습 모델 6 · 학습 · 시험 xyz · `train_element.py` |
+| `m3gnet_ong21` | M3GNet [Ong21] | 원소별 모델 6 · 체크포인트 (원소마다 검증 손실 상위 3) · 학습 기록 (`metrics.csv` · `hparams.yaml`) · `run_train.py` |
+| `nequip_ong21` | NequIP [Ong21] | 원소별 배포 모델 `.pth` 6 (설정 파일 없음) |
+| `nequip` | NequIP [MPtrj\*] | 원소별 배포 모델 `*-nequip_mptrj.pth` 6 (설정 파일 없음) |
+| `mtp` | MTP [MPtrj\*] (추정) | 원소별 맞춘 MTP 6 · 템플릿 · 원소별 자료 JSON · `train_element.py` |
+
+- 자료는 6 원소 (Cu · Ge · Li · Mo · Ni · Si) 뿐이다 — S · P · Cl 같은 다른 원소는 없다. xyz 장 수 합 6264 = (1402 + 164) × 4 묶음 (mace_ft · m3gnet_direct_ft · mace_ong21 · m3gnet_ong21).
+- 원소별 학습 / 시험 장 수가 논문 p.13119 와 같다 (Ni 263/31 · Cu 262/31 · Li 241/29 · Mo 194/23 · Si 214/25 · Ge 228/25) ✓.
+- xyz 머리 키 = Lattice · Properties · energy · stress · pbc — 구조 종류 표지 (config_type) 가 없어서, 학습 자료에 표면 구조가 몇 개인지는 묶음으로도 못 센다.
+- 자료 출처 표기: README 넷이 Zuo 2020 (*J. Phys. Chem. A* 124, 731) + `materialsvirtuallab/mlearn` 저장소 data 폴더를 적었다 — 논문 p.13119 는 maml 패키지라고 적었다 (어긋남 · 작음).
+- `mtp/data/*_dataset.json` 은 Ong21 이 아니다 (추정 MPtrj\*) — Cu 55 · Ge 225 · Li 83 · Mo 25 · Ni 96 구조 (Si 는 4 MB 라 안 받음) · 원자 1–34 개 · 원자 힘 최댓값의 중앙값 Cu · Li · Mo 0.000 eV/Å.
+  구조 수 · 크기가 Ong21 (원소당 학습 194–263) 과 다르고, 원문의 MPtrj\* 서술 (*"forces and stresses close to zero"*) 과 맞는다.
+  스크립트 기본값 (Cu · cutoff 5.30 Å · polynomial 18 · radial basis 8 · 가중 1.0 / 0.01 · 반복 상한 500 / 1000 / 2000) 이 Table S2 의 Cu 열 · 규칙과 같다 ✓ (검증 분할 10 % · random_state 9 는 원문에 없음).
+  ⇒ MTP [Ong21] 모델은 이 묶음에 없다 — 원문 '다시 학습하지 않고 ref 28 의 모델을 가져왔다' 와 맞다.
+
+**§16 대조표 결과**
+
+| §16 항목 | 결과 | 근거 (묶음 안 파일) |
+|---|---|---|
+| A. 숫자 불일치 5 건 | ✗ 못 가림 — 묶음에 MP 표면 평가 결과 (γ · 표면 총에너지 예측) 가 없다 | 목록 196 파일 전수 |
+| B1. 학습률 · 손실 가중 | ✅ MACE [FT]: lr 0.005 · 손실 'universal' · E : F : σ = 1 : 10 : 100 · weight decay 1e-8 · EMA 0.995 · AMSGrad · batch 2 · float64 · clip 100. M3GNet [FT]: lr 1e-3 · cosine (decay_steps 100 · 1 % 까지) · E : F : σ = 1 : 1 : 0.1 · batch 4 | `mace_ft/run_train.slurm.sh` · `m3gnet_direct_ft/run_finetune.py` |
+| B2. 검증 분할 | ✅ MACE [FT]: 학습 집합의 5 % 무작위 (`valid_fraction 0.05`) · M3GNet [FT]: 학습 집합 90 / 10 (`random_state 42`) · 두 스크립트 모두 시험 집합 (164) 은 평가에만 쓴다 ⇒ p.13116 의 'training and test sets to fine-tune' 대 'training set' 모순에서 스크립트는 'training set' 쪽 | 같은 두 파일 |
+| B3. 층 고정 · 헤드 · E0 | 일부 ✅ 층 고정 옵션은 두 스크립트에 없다 (MACE 는 `mace-foundations` 포크의 `run_train.py` 를 불러서 그 포크의 기본값은 미확인) · E0: MACE `E0s="average"` (미세조정 자료로 다시 맞춤) · M3GNet: 6 원소의 기준 에너지를 미세조정 자료의 선형 회귀로 다시 맞추고 나머지 원소는 원 모델 값 · data_std 는 원 모델 값 | 같은 두 파일 |
+| B4. seed | 일부 ✅ MACE seed 1 · M3GNet 분할 random_state 42 (가중치 · 순서 seed 는 안 정함) · 학습량 실험 (351 / 701 / 1051 / 1402) 의 추출 seed 는 묶음에 없다 | 같은 두 파일 |
+| B5. ML γ 계산 절차 | ✗ 묶음에 슬랩 · γ 계산 스크립트가 없다 | 목록 전수 |
+| B6. MP 와 Ong21 DFT 설정 일치 | ✗ 묶음에 없다 | 목록 전수 |
+| B7. MD 설정 | ✗ 묶음에 없다 | 목록 전수 |
+| C. Zenodo 번호 (…989 · …988) | 받은 곳은 …989 · 두 번호의 관계는 묶음에 없다 | `litdb/_curation/batch_fracture/README.md` |
+
+**새로 찾은 어긋남 · 함정**
+
+1. ⚠ M3GNet [FT] 스크립트에는 조기 정지가 없다 — `Trainer(max_epochs=200)` 에 콜백이 없고, 학습이 끝난 마지막 epoch 모델을 저장한다.
+   원문 p.13119 는 미세조정 공통 조건으로 '검증 지표가 50 epoch 동안 나아지지 않으면 정지' 를 적었다 (MACE [FT] 스크립트는 `patience 50` 으로 맞다).
+   반면 M3GNet [Ong21] 스크립트는 patience 50 조기 정지 + 검증 손실 최저 체크포인트를 다시 읽어 저장한다 (원문 §4f 와 같다).
+2. MACE [Ong21] 스크립트는 `patience 200` (= 200 epoch 안에서는 조기 정지 없음) · batch 1 · float32 · `ScaleShiftMACE` 다 — 원문은 'ref 22 와 같다' 로만 적었다 (모순은 아님).
+3. ⚠ 이름 함정: 미세조정 결과 파일 이름이 `mace-mp-large_2024.model` 이다. 원 MACE-MP-0 large 모델처럼 읽히지만 스크립트의 `--name` 출력 = 6 원소로 미세조정한 모델이다
+   (시작 모델은 `2024-01-07-mace-128-L2_epoch-199.model`). 이 파일을 '원 MACE-MP-0' 로 쓰지 않는다.
+4. 같은 학습 자료가 두 벌이다 — MACE 쪽 `training_data.xyz` 와 M3GNet 쪽 `training_gpa.xyz` (이름으로 보아 응력 단위를 GPa 로 바꾼 판 · 내용은 안 봄 · 11,365,823 대 11,291,606 B).
+5. m3gnet_ong21 학습 기록이 원소마다 여러 판이다 (Mo 10 · Si 8 · Ni 4 + 다른 이름 하나 · Ge 2 · Li 2 · Cu 1) — 어느 판이 최종 모델을 만들었는지는 묶음으로 못 가른다
+   (체크포인트 epoch: Cu 144–164 · Ge 155–159 · Li 47–50 · Mo 55–61 · Ni 94–178 · Si 157–159).
+
+**우리 쪽 의미**
+
+- 이 묶음의 모델 · 자료는 금속 · 반도체 6 원소뿐이라 LPSCl (S · P · Cl) 에 그대로 쓸 곳이 없다.
+- 쓸 수 있는 것은 미세조정 '조리법' 이다 — 우리가 UMA 를 LPSCl 표면 · 입계 DFT 자료로 미세조정하게 되면, 손실 가중 (E : F : σ) · 검증 분할 · E0 처리 · 조기 정지 조건을 카드에 미리 적을 때 참고로만 쓴다 (MACE · M3GNet 과 UMA 는 다른 모델이라 값을 그대로 옮기지 않는다).
+- 원문의 '범용 모델이 단원소 표면 γ 를 대부분 낮게 준다' 는 논문 본문 결과 (Fig. 2) 이고 이 묶음과 무관하다 — 이번 대조로 바뀌지 않는다.
+- 같은 UMA-s-1p1 (omat) 을 고체 계면에서 잰 편은 `agarwal2026_umlip_applicability_domain_ssb_interfaces` 다 (W_ad 갈래에서 UMA 정확도를 말할 때는 그 편이 더 가깝다).
