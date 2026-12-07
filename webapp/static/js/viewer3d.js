@@ -172,6 +172,30 @@ function coolwarmColor(t) {
   return (r << 16) | (g << 8) | b;
 }
 
+/* ColorBrewer RdBu_r 11-stop diverging (blue -> pure white at t=0.50 -> deep red).
+ * Used by Figure 5a wiring diverging mode (white = SBE median 1.00). */
+const _RDBU_R = [
+  [0.00, 0x05, 0x30, 0x61], [0.10, 0x21, 0x66, 0xac], [0.20, 0x43, 0x93, 0xc3],
+  [0.30, 0x92, 0xc5, 0xde], [0.40, 0xd1, 0xe5, 0xf0], [0.50, 0xff, 0xff, 0xff],
+  [0.60, 0xfd, 0xdb, 0xc7], [0.70, 0xf4, 0xa5, 0x82], [0.80, 0xd6, 0x60, 0x4d],
+  [0.90, 0xb2, 0x18, 0x2b], [1.00, 0x67, 0x00, 0x1f],
+];
+function rdbuRColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  for (let i = 0; i < _RDBU_R.length - 1; i++) {
+    const a = _RDBU_R[i], b = _RDBU_R[i + 1];
+    if (t <= b[0]) {
+      const u = (t - a[0]) / (b[0] - a[0]);
+      const r = Math.round(a[1] + (b[1] - a[1]) * u);
+      const g = Math.round(a[2] + (b[2] - a[2]) * u);
+      const bl = Math.round(a[3] + (b[3] - a[3]) * u);
+      return (r << 16) | (g << 8) | bl;
+    }
+  }
+  const last = _RDBU_R[_RDBU_R.length - 1];
+  return (last[1] << 16) | (last[2] << 8) | last[3];
+}
+
 /* ColorBrewer RdYlGn 5-class diverging — muted "red/yellow/green"
  * with proper academic anchors. Continuous interpolation between
  * the 5 anchor points so the legend can show 0/50/100 % swatches
@@ -9100,24 +9124,63 @@ function exportColorbarPNG(spec, fname) {
   const sFit = sp.sub ? fitTextLines(mkMeasure(''), sp.sub, innerW, 9.5 * S2, 7 * S2, 2)
                       : { lines: [], px: 9.5 * S2 };
   const tLH = tFit.px * 1.18, sLH = sFit.px * 1.22;
+  const hasMk = !!(sp.markers && sp.markers.length);
+  const mkPad = hasMk ? 24 * S2 : 0;
   const titleH = Math.max(1, tFit.lines.length) * tLH;
-  const H2 = Math.round(titleH + 8 * S2 + 25 * S2 + 20 * S2
+  const H2 = Math.round(titleH + 8 * S2 + mkPad + 25 * S2 + 20 * S2
                         + (sFit.lines.length ? sFit.lines.length * sLH + 4 * S2 : 0));
   const cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
   const cx = cv.getContext('2d');
   cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, W2, H2);
   cx.fillStyle = '#111111'; cx.font = `600 ${tFit.px}px Arial`; cx.textAlign = 'left';
   tFit.lines.forEach((ln, i) => cx.fillText(ln, 10 * S2, tFit.px + i * tLH));
-  const bx = 10 * S2, by = titleH + 8 * S2, bw = innerW, bh = 25 * S2;
+  const bx = 10 * S2, by = titleH + 8 * S2 + mkPad, bw = innerW, bh = 25 * S2;
   for (let i = 0; i < bw; i++) {
     const t = i / (bw - 1);
-    //  sp.colorFn (t → 0xRRGGBB) 가 있으면 그 사상 (예: Tortuosity 후보 경로의 한 색상 램프 · 10-07) — 없으면 옛 그대로 (coolwarm · jet)
+    //  sp.colorFn (t → 0xRRGGBB) 가 있으면 그 사상 (예: Tortuosity 후보 경로의 한 색상 램프 · 10-07) — 없으면 옛 그대로 (coolwarm · rdbu_r · jet)
     const hx = typeof sp.colorFn === 'function' ? sp.colorFn(t)
-      : (sp.map === 'coolwarm' ? coolwarmColor(t) : jetColor(sp.gamma ? Math.pow(t, sp.gamma) : t));
+      : (sp.map === 'coolwarm' ? coolwarmColor(t)
+      : (sp.map === 'rdbu_r' ? rdbuRColor(sp.gamma ? Math.pow(t, sp.gamma) : t)
+      : jetColor(sp.gamma ? Math.pow(t, sp.gamma) : t)));
     cx.fillStyle = '#' + hx.toString(16).padStart(6, '0');
     cx.fillRect(bx + i, by, 1.5, bh);
   }
   cx.strokeStyle = '#111111'; cx.lineWidth = S2 * 0.7; cx.strokeRect(bx, by, bw, bh);
+  if (hasMk) {
+    const triH = 5.5 * S2, triW = 3.8 * S2;
+    cx.font = `600 ${8.8 * S2}px Arial`;
+    for (const mk of sp.markers) {
+      if (!(mk && isFinite(mk.p)) || mk.p < 0 || mk.p > 1) continue;
+      const mx = bx + mk.p * bw;
+      cx.fillStyle = '#111111';
+      cx.beginPath();
+      cx.moveTo(mx, by - 0.8 * S2);
+      cx.lineTo(mx - triW, by - 0.8 * S2 - triH);
+      cx.lineTo(mx + triW, by - 0.8 * S2 - triH);
+      cx.closePath();
+      cx.fill();
+      cx.save();
+      cx.strokeStyle = 'rgba(17,17,17,0.55)'; cx.lineWidth = 0.5 * S2;
+      cx.setLineDash([1.6 * S2, 1.3 * S2]);
+      cx.beginPath(); cx.moveTo(mx, by + 0.5 * S2); cx.lineTo(mx, by + bh - 0.5 * S2); cx.stroke();
+      cx.restore();
+      if (mk.label) {
+        const lbl = String(mk.label);
+        const tw = cx.measureText(lbl).width;
+        let al = mk.align || 'center';
+        let lx = mx + (mk.dx || 0) * S2;
+        if (al === 'right' && lx - tw < bx) { al = 'left'; lx = mx + 4 * S2; }
+        else if (al === 'left' && lx + tw > bx + bw) { al = 'right'; lx = mx - 4 * S2; }
+        else if (al === 'center') {
+          if (lx - tw / 2 < bx) { al = 'left'; lx = bx; }
+          else if (lx + tw / 2 > bx + bw) { al = 'right'; lx = bx + bw; }
+        }
+        cx.fillStyle = '#111111';
+        cx.textAlign = al;
+        cx.fillText(lbl, lx, by - triH - 3.2 * S2);
+      }
+    }
+  }
   cx.fillStyle = '#111111'; cx.font = `${11.5 * S2}px Arial`;
   if (sp.ticks && sp.ticks.length) {                        // 수치 눈금 모드 (left/right 대신)
     cx.lineWidth = S2 * 0.55;
@@ -9549,16 +9612,36 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
         <label id="cmp-glow-wrap" style="font-size:11.5px;color:#e5e7eb;display:flex;align-items:center;gap:3px"
           title="x-ray 깊이누적 발광 (primer 논문 Fig4f 문법) — 겹칠수록 색이 짙어져 케이스 차이가 증폭됨. 필드 모드에선 고스트 없이 순수 볼륨 렌더">
           ✨<input type="checkbox" id="cmp-glow" checked>glow</label>
-        <span id="cmp-wscale-wrap" style="font-size:11.5px;color:#e5e7eb;display:inline-flex;align-items:center;gap:5px">
-          <select id="cmp-wscale-mode" title="배선 공동 스케일 모드 — 기본(p5–95, γ1.6) vs 대비 강조(p15–85, 선형 γ1.0). 두 패널이 항상 동일 눈금을 공유하며 컬러바 PNG에도 그대로 반영됨"
+        <span id="cmp-wscale-wrap" style="font-size:11.5px;color:#e5e7eb;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap">
+          <select id="cmp-wscale-mode" title="배선 공동 스케일 모드 — 백분위 모드(p5–95 / p15–85) 또는 정규화 고정 범위(Fig5a 불투명 전체구: jet 0.85–1.25 / 0.80–1.20 / RdBu_r 0.80–1.20 / jet 0.90–1.36)"
             style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">
             <option value="default">기본 (p5–95 · γ1.6)</option>
             <option value="contrast">대비 강조 (p15–85 · γ1.0)</option>
-            <option value="custom">사용자 지정</option>
+            <option value="fig5a_085_125">Fig5a 기본 (jet 0.85–1.25 · 전체구)</option>
+            <option value="fig5a_080_120">Fig5a 비교 (jet 0.80–1.20 · 전체구)</option>
+            <option value="fig5a_bwr_080_120">Fig5a 파랑–흰–빨 (0.80–1.20 · 전체구)</option>
+            <option value="fig5a_090_136">Fig5a 비교 (jet 0.90–1.36 · 전체구)</option>
+            <option value="norm_custom">정규화 범위 직접 지정</option>
+            <option value="custom">백분위 직접 지정</option>
           </select>
-          <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 하한 백분위 (%)">하한<input type="number" id="cmp-wlo" min="0" max="45" step="1" value="5" style="width:40px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
-          <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 백분위 (%)">상한<input type="number" id="cmp-whi" min="55" max="100" step="1" value="95" style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
+          <span id="cmp-wpct-wrap" style="display:inline-flex;align-items:center;gap:4px">
+            <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 하한 백분위 (%)">하한<input type="number" id="cmp-wlo" min="0" max="45" step="1" value="5" style="width:40px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
+            <label style="display:flex;align-items:center;gap:2px" title="공동 스케일 상한 백분위 (%)">상한<input type="number" id="cmp-whi" min="55" max="100" step="1" value="95" style="width:42px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">%</label>
+          </span>
+          <span id="cmp-wnorm-wrap" style="display:none;align-items:center;gap:4px">
+            <label style="display:flex;align-items:center;gap:2px" title="정규화 하한 (SBE 중앙값=1.00 기준, 범위 밖 끝색 포화)">min<input type="number" id="cmp-wnlo" min="0.1" max="2.0" step="0.01" value="0.85" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+            <label style="display:flex;align-items:center;gap:2px" title="정규화 상한 (SBE 중앙값=1.00 기준, 범위 밖 끝색 포화)">max<input type="number" id="cmp-wnhi" min="0.5" max="3.0" step="0.01" value="1.25" style="width:50px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+          </span>
           <label style="display:flex;align-items:center;gap:2px" title="컬러맵 감마 (1.0=선형, 1.6=기존)">γ<input type="number" id="cmp-wgam" min="0.5" max="2.5" step="0.1" value="1.6" style="width:44px;background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px"></label>
+          <select id="cmp-wcmap" title="컬러맵 (jet 또는 파랑–흰색–빨강 RdBu_r)"
+            style="background:#16192e;color:#e4e6f0;border:1px solid #2a2d3e;border-radius:4px;font-size:11px;padding:1px 3px">
+            <option value="jet">jet</option>
+            <option value="rdbu_r">파랑–흰–빨 (RdBu_r)</option>
+          </select>
+          <label style="display:flex;align-items:center;gap:3px" title="불투명 전체구 단색 채색 (회색 바탕 · 접촉 패치 · glow 끔, opacity 1.0)">
+            <input type="checkbox" id="cmp-wsolid">불투명 전체구</label>
+          <button id="cmp-wcsv" type="button" style="background:#1f2937;color:#e5e7eb;border:1px solid #374151;border-radius:4px;font-size:11px;padding:2px 7px;cursor:pointer"
+            title="입자별 CA density (SBE/DBE 원값·정규화값) CSV 내려받기">입자 CSV</button>
         </span>
         <span id="cmp-add-wrap" style="display:none;font-size:11.5px;color:#e5e7eb;align-items:center;gap:4px">
           <select id="cmp-add-lock" title="첨가제(VGCF·PTFE·SDCP 등) 표시 모드 — 함량비 락은 두 패널의 표시 샘플링률을 실제 additive_counts 비율(예: VGCF 1:1, PTFE 2:1)에 맞춰 통일. 전부 표시는 payload 원본 가닥/점 그대로 표시"
@@ -9602,6 +9685,8 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
           title="A|B 합성 한 장 (4× 고해상, 흰 배경+이름표)">PNG</button>
         <button id="cmp-shot" class="data-modal-btn" style="width:auto;margin:0;padding:5px 12px"
           title="A·B 각각 별도 파일 — 투명 배경 4× 고해상 (PPT/논문 오버레이용, 메인 뷰어 Screenshot과 동일 문법)">투명샷 ×2</button>
+        <button id="cmp-shot-white" class="data-modal-btn" style="width:auto;margin:0;padding:5px 12px"
+          title="A·B 각각 별도 파일 — 흰 배경(#ffffff) 가로 3000px 이상 고해상 PNG">흰바탕샷 ×2</button>
       </div>
       <div id="cmp-table" style="font-size:12px;margin-bottom:6px;overflow-x:auto"></div>
       <div id="cmp-st4-wrap" style="display:none;margin-bottom:8px">
@@ -9961,26 +10046,39 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
   const jstops = [0, 0.25, 0.5, 0.75, 1].map(v => '#' + jetColor(v).toString(16).padStart(6, '0'));
   const barHtml = (lab) => `<div style="margin:2px 0;height:8px;border-radius:3px;background:linear-gradient(90deg,${jstops.join(',')})"></div>
     <div style="display:flex;justify-content:space-between;font-size:10px"><span>${lab[0]}</span><span>${lab[1]}</span><span>${lab[2]}</span></div>`;
-  function buildWiring(S, payload, wire, lo, hi, patchF, glowOn, gamma) {
-    // 최신 econn 문법: AM은 본색 유지, 카본 접촉부만 표면 패치로 (감마-jet, 공동 스케일).
+  function buildWiring(S, payload, wire, lo, hi, patchF, glowOn, gamma, cmapName, solidSphere) {
+    // 최신 econn 문법: 기본 = AM 본색 + 표면 패치; solidSphere=true 시 불투명 전체 구(opacity 1.0)를 값 색으로 직접 채색 (회색 바탕·캡·glow 끔).
     const parts = payload.particles || [];
     const grp = new THREE.Group();
-    const mesh = createInstancedSpheres(parts, 16, 0xffffff, 1.0, false);
+    const gm = (typeof gamma === 'number' && isFinite(gamma) && gamma > 0) ? gamma : 1.6;
+    const colorFn = (cmapName === 'rdbu_r') ? rdbuRColor : jetColor;
+    const segs = solidSphere ? 28 : 16;
+    const mesh = createInstancedSpheres(parts, segs, 0xffffff, 1.0, false);
     if (mesh) {
-      // 논문 질감: 밝은 무광 세라믹 회색 (검정은 음영이 죽어 입체감 상실 — ARTISTIC Fig-5B 문법).
-      // 패치 색이 정보 전달자라 AM은 중립 밝은 회색이 정답 (음영 보이고 패치가 튐).
+      // 논문 질감: 동일 스튜디오 조명 + shininess 8 · specular 0x161616
       mesh.material.shininess = 8;
       if (mesh.material.specular) mesh.material.specular.setHex(0x161616);
       const c = new THREE.Color();
-      const PAPER_AM = { AM_P: 0xaeb4bc, AM_S: 0xc7ccd2 };
-      parts.forEach((p, i) => mesh.setColorAt(i, c.setHex(PAPER_AM[p.type] || 0xb4bac1)));
+      if (solidSphere) {
+        parts.forEach((p, i) => {
+          const t = Math.max(0, Math.min(1, (wire.counts[i] - lo) / Math.max(hi - lo, 1e-9)));
+          mesh.setColorAt(i, c.setHex(colorFn(Math.pow(t, gm))));
+        });
+      } else {
+        const PAPER_AM = { AM_P: 0xaeb4bc, AM_S: 0xc7ccd2 };
+        parts.forEach((p, i) => mesh.setColorAt(i, c.setHex(PAPER_AM[p.type] || 0xb4bac1)));
+      }
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       grp.add(mesh);
+    }
+    if (solidSphere) {
+      S.grp = grp; S.scene.add(grp);
+      return;
     }
     // ── 접촉 DOMAIN 렌더 (점 뿌리기 → 융합 캡, user: "근접한 것들은 하나의 도메인으로") ──
     // 입자별 접점 방향들을 각도 클러스터링(임계 28°)해 클러스터당 구면 캡 하나를 만든다.
     // 캡 = 코팅 패치처럼 읽히는 매끈한 디스크 (Lambert 음영, 논문 질감).  캡 색 = 입자 배선
-    // 등급(감마 jet, 공동 스케일).  patchF 슬라이더 = 캡 각반경 배율.
+    // 등급(감마 jet/RdBu_r, 공동 스케일).  patchF 슬라이더 = 캡 각반경 배율.
     const f = (typeof patchF === 'number' ? patchF : 1.5);
     const SEG = 20, MERGE = Math.cos(28 * Math.PI / 180);
     const PADR = (3 + 3 * f) * Math.PI / 180, MINR = (5 + 3 * f) * Math.PI / 180, MAXR = 0.95;
@@ -9989,8 +10087,7 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     parts.forEach((p, i) => {
       const hh = wire.hits && wire.hits[i]; if (!hh) return;
       const t = Math.max(0, Math.min(1, (wire.counts[i] - lo) / Math.max(hi - lo, 1e-9)));
-      const gm = (typeof gamma === 'number' && isFinite(gamma) && gamma > 0) ? gamma : 1.6;
-      c2.setHex(jetColor(Math.pow(t, gm)));
+      c2.setHex(colorFn(Math.pow(t, gm)));
       // 1) 단위 방향 클러스터링 (greedy, 평균 방향과 28° 이내면 병합)
       const cls = [];
       for (const q of hh) {
@@ -10380,47 +10477,99 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
     if (overlay._cmpSt4Timer) { clearInterval(overlay._cmpSt4Timer); overlay._cmpSt4Timer = null; }
     if (mode === 'st4_v2') { buildSt4Compare(overlay, $, SA, SB, A, B, pidA, pidB, nameA, nameB); return; }   // 3D 애니메이션 유지
     if (mode === 'wiring') {
-      const wLoPct = Math.max(0, Math.min(49, $('cmp-wlo') ? (+$('cmp-wlo').value || 0) : 5));
-      const wHiPct = Math.max(wLoPct + 1, Math.min(100, $('cmp-whi') ? (+$('cmp-whi').value || 95) : 95));
-      const wGam = ($('cmp-wgam') && +$('cmp-wgam').value > 0) ? +$('cmp-wgam').value : 1.6;
-      const joint = [...wireA.counts, ...wireB.counts].sort((a, b) => a - b);
-      const lo = joint.length ? joint[Math.floor((wLoPct / 100) * (joint.length - 1))] : 0;
-      const hi = joint.length ? Math.max(joint[Math.floor((wHiPct / 100) * (joint.length - 1))], lo + 1) : 1;
-      buildWiring(SA, A, wireA, lo, hi, patchF, glowOn, wGam);
-      buildWiring(SB, B, wireB, lo, hi, patchF, glowOn, wGam);
-      const leg = (w) => `중앙값 <b>${Math.round(w.median)}</b> (임의단위) · 공동 스케일 p${wLoPct}–p${wHiPct} (${Math.round(lo)}–${Math.round(hi)}, γ=${wGam}) · <b>패턴 비교용</b> (도메인=클러스터 융합 캡, periodic 이미지 포함)`
-        + `<div style="margin-top:2px;color:#f59e0b;font-size:10px">⚠ <b>접점 수가 아니다</b> — r+0.3&nbsp;µm 안의 탄소 <b>점</b> 개수 × 부표본 가중.  두 패널 차이에는 “탄소가 더 많다”와 “다르게 표본됐다”가 섞인다 (SDCP 는 DBE 에만 있다).  <b>숫자 인용 금지</b> — 정량은 <code>cbd_contacts_per_am.py</code>.</div>`
-        + barHtml([`약함 ${Math.round(lo)}`, 'AM 근접 탄소 점밀도 (임의단위)', `강함 ${Math.round(hi)}`]);
-      $('cmp-leg-a').innerHTML = leg(wireA);
-      $('cmp-leg-b').innerHTML = leg(wireB);
-      //  ★ 2026-08-31 — 이 컬러바는 **논문 그림에 그대로 들어간다** (PNG export).  옛 제목
-      //    'weighted contacts per AM' 은 철회된 해석이라(§18) 그림 안에서 살아남으면 안 된다:
-      //    평문·pptx 스윕은 PNG 속 글자를 못 읽으므로 여기가 유일한 방어선이다.
-      //  ★★ 2026-08-31 — 논문 export 용 눈금을 **SBE 중앙값으로 정규화**한다.
-      //    옛 판은 원시 점밀도(arb. units)를 찍었는데, 그 절대값은 표본 밀도에 딸린 값이라
-      //    뜻이 없고 독자가 본문의 접점 수(개체 단위)와 연결하려다 어긋난다.  1.0 = SBE
-      //    중앙값으로 두면 눈금이 **정량이면서** 접점 수와 자릿수가 달라 혼동이 없다.
-      //    ⚠ 기준은 `wireA.median` = **패널 A** 의 중앙값이다 (A 에 SBE 를 올리는 규약).
-      //    ⚠ 철자는 미국식 — 'centre' 가 그림에 그대로 찍혀 나가던 것을 고쳤다.
-      //    ⚠⚠ 'Carbon' 이 아니라 'Conductive-additive' 다 — 세는 상이 VGCF·SuperP·**SDCP**·
-      //      SWCNT 인데 SDCP 는 전도성 **고분자**이지 탄소가 아니다 (2026-08-31 사용자 지적).
-      //  ★ 기준은 **중앙값이 낮은 쪽 패널**이다 — 이 뷰어는 임의의 두 payload 를 비교하므로
-      //    'SBE' 같은 우리 원고 이름을 코드에 박으면 안 된다.  낮은 쪽을 1.0 으로 두면
-      //    기준이 결정론적이고(적재 순서에 안 딸림) 다른 쪽이 항상 1 위로 온다.
-      //    ⚠ 이름에서 ` arm<N>` 은 뗀다 — 내부 표기이지 그림에 나갈 이름이 아니다.
       const _mA = (wireA && wireA.median > 0) ? wireA.median : 0;
       const _mB = (wireB && wireB.median > 0) ? wireB.median : 0;
       const _refIsA = !(_mB > 0 && _mA > 0 && _mB < _mA);
       const _ref = (_refIsA ? _mA : _mB) || 1;
+      const _otherMed = (_refIsA ? _mB : _mA) || _ref;
       const _refNm = String((_refIsA ? nameA : nameB) || (_refIsA ? 'A' : 'B'))
                        .replace(/\s*arm\s*\d+\s*$/i, '').trim() || (_refIsA ? 'A' : 'B');
-      //  ⚠ `sub` 를 일부러 넣지 않는다 — 정의(0.3 µm · center · 공동 스케일)는 **원고
-      //    캡션**이 들고 간다 (저자 결정 2026-08-31).  그림 안에 같은 문장을 또 두면
-      //    캡션과 어긋날 때 어느 쪽이 정본인지 갈리지 않는다.  `exportColorbarPNG` 는
-      //    `sp.sub ?` 로 가드돼 있어 없어도 안전하다.
-      cbarSpec = { map: 'jet', gamma: wGam,
+      const _othNm = String((_refIsA ? nameB : nameA) || (_refIsA ? 'B' : 'A'))
+                       .replace(/\s*arm\s*\d+\s*$/i, '').trim() || (_refIsA ? 'B' : 'A');
+
+      const wMode = $('cmp-wscale-mode') ? $('cmp-wscale-mode').value : 'default';
+      const useNormFixed = (wMode.startsWith('fig5a_') || wMode === 'norm_custom');
+      if ($('cmp-wpct-wrap')) $('cmp-wpct-wrap').style.display = useNormFixed ? 'none' : 'inline-flex';
+      if ($('cmp-wnorm-wrap')) $('cmp-wnorm-wrap').style.display = useNormFixed ? 'inline-flex' : 'none';
+      const wGam = ($('cmp-wgam') && +$('cmp-wgam').value > 0) ? +$('cmp-wgam').value : 1.6;
+      const wCmap = $('cmp-wcmap') ? $('cmp-wcmap').value : 'jet';
+      const wSolid = !!($('cmp-wsolid') && $('cmp-wsolid').checked);
+      if (pWrap) pWrap.style.display = wSolid ? 'none' : 'flex';
+      if (gWrap) gWrap.style.display = wSolid ? 'none' : 'flex';
+
+      let lo, hi, scaleDesc;
+      if (useNormFixed) {
+        const nLo = Math.max(0.01, $('cmp-wnlo') ? (+$('cmp-wnlo').value || 0.85) : 0.85);
+        const nHi = Math.max(nLo + 0.02, $('cmp-wnhi') ? (+$('cmp-wnhi').value || 1.25) : 1.25);
+        lo = nLo * _ref;
+        hi = nHi * _ref;
+        scaleDesc = `고정 정규화 ${nLo.toFixed(2)}–${nHi.toFixed(2)} (${wCmap === 'rdbu_r' ? 'RdBu_r' : 'jet'}, γ=${wGam}${wSolid ? ', 불투명 전체구' : ''})`;
+      } else {
+        const wLoPct = Math.max(0, Math.min(49, $('cmp-wlo') ? (+$('cmp-wlo').value || 0) : 5));
+        const wHiPct = Math.max(wLoPct + 1, Math.min(100, $('cmp-whi') ? (+$('cmp-whi').value || 95) : 95));
+        const joint = [...wireA.counts, ...wireB.counts].sort((a, b) => a - b);
+        lo = joint.length ? joint[Math.floor((wLoPct / 100) * (joint.length - 1))] : 0;
+        hi = joint.length ? Math.max(joint[Math.floor((wHiPct / 100) * (joint.length - 1))], lo + 1) : 1;
+        scaleDesc = `공동 스케일 p${wLoPct}–p${wHiPct} (${(lo / _ref).toFixed(2)}–${(hi / _ref).toFixed(2)}, γ=${wGam}${wSolid ? ', 불투명 전체구' : ''})`;
+      }
+      buildWiring(SA, A, wireA, lo, hi, patchF, glowOn, wGam, wCmap, wSolid);
+      buildWiring(SB, B, wireB, lo, hi, patchF, glowOn, wGam, wCmap, wSolid);
+
+      const satStats = (w) => {
+        const c = w.counts || [];
+        let nLo = 0, nHi = 0;
+        for (let i = 0; i < c.length; i++) { if (c[i] < lo) nLo++; else if (c[i] > hi) nHi++; }
+        const n = c.length || 1;
+        return { nLo, nHi, pLo: (100 * nLo / n).toFixed(2), pHi: (100 * nHi / n).toFixed(2), n: c.length };
+      };
+      const cmFn = (wCmap === 'rdbu_r') ? rdbuRColor : jetColor;
+      const wStops = [0, 0.25, 0.5, 0.75, 1].map(v => '#' + cmFn(Math.pow(v, wGam)).toString(16).padStart(6, '0'));
+      const wBarHtml = (lab) => `<div style="margin:2px 0;height:8px;border-radius:3px;background:linear-gradient(90deg,${wStops.join(',')})"></div>`
+        + `<div style="display:flex;justify-content:space-between;font-size:10px"><span>${lab[0]}</span><span>${lab[1]}</span><span>${lab[2]}</span></div>`;
+      const leg = (w) => {
+        const st = satStats(w);
+        const nMed = (w.median / _ref).toFixed(4);
+        return `중앙값 <b>${nMed}</b> (원값 ${Math.round(w.median)}) · ${scaleDesc}`
+          + ` · 포화 &lt;하한 <b>${st.pLo}%</b>(${st.nLo}/${st.n}) · &gt;상한 <b>${st.pHi}%</b>(${st.nHi}/${st.n})`
+          + `<div style="margin-top:2px;color:#f59e0b;font-size:10px">⚠ <b>접점 수가 아니다</b> — r+0.3&nbsp;µm 안의 탄소 <b>점</b> 개수 × 부표본 가중.  두 패널 차이에는 “탄소가 더 많다”와 “다르게 표본됐다”가 섞인다 (SDCP 는 DBE 에만 있다).  <b>숫자 인용 금지</b> — 정량은 <code>cbd_contacts_per_am.py</code>.</div>`
+          + wBarHtml([(lo / _ref).toFixed(2), `normalized to ${_refNm} median (1.00)`, (hi / _ref).toFixed(2)]);
+      };
+      $('cmp-leg-a').innerHTML = leg(wireA);
+      $('cmp-leg-b').innerHTML = leg(wireB);
+
+      const nLoBar = lo / _ref, nHiBar = hi / _ref, span = Math.max(nHiBar - nLoBar, 1e-9);
+      const pRef = (1.0 - nLoBar) / span;
+      const otherNorm = _otherMed / _ref;
+      const pOth = (otherNorm - nLoBar) / span;
+      const ticks = [{ p: 0, label: nLoBar.toFixed(2) }];
+      if (pRef > 0.08 && pRef < 0.92) ticks.push({ p: pRef, label: '1.00' });
+      ticks.push({ p: 1, label: nHiBar.toFixed(2) });
+      const markers = [];
+      if (useNormFixed) {
+        const hasOth = (pOth >= 0 && pOth <= 1 && Math.abs(pOth - pRef) > 0.03);
+        const refLeft = hasOth && pRef < pOth;
+        if (pRef >= 0 && pRef <= 1) {
+          markers.push({
+            p: pRef,
+            label: `${_refNm} median 1.00`,
+            align: hasOth ? (refLeft ? 'right' : 'left') : 'center',
+            dx: hasOth ? (refLeft ? -4 : 4) : 0,
+          });
+        }
+        if (hasOth) {
+          markers.push({
+            p: pOth,
+            label: `${_othNm} median ${otherNorm.toFixed(2)}`,
+            align: refLeft ? 'left' : 'right',
+            dx: refLeft ? 4 : -4,
+          });
+        }
+      }
+      cbarSpec = { map: wCmap, gamma: wGam,
                    title: `Conductive-additive density near AM (normalized to ${_refNm} median)`,
-                   left: (lo / _ref).toFixed(2), right: (hi / _ref).toFixed(2) };
+                   left: nLoBar.toFixed(2), right: nHiBar.toFixed(2),
+                   ticks: useNormFixed ? ticks : null,
+                   markers: markers.length ? markers : null };
     } else if (mode === 'wiring_delta') {
       // Δ 배선 — 같은 AM 골격(같은 케이스 파생) 두 payload의 입자별 접점 차이 (user: "차이 자체를 색칠")
       const partsA = A.particles || [], partsB = B.particles || [];
@@ -10640,18 +10789,83 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
         if ($('cmp-wlo')) $('cmp-wlo').value = '5';
         if ($('cmp-whi')) $('cmp-whi').value = '95';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.6';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
       } else if (v === 'contrast') {
         if ($('cmp-wlo')) $('cmp-wlo').value = '15';
         if ($('cmp-whi')) $('cmp-whi').value = '85';
         if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = false;
+      } else if (v === 'fig5a_085_125') {
+        if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.85';
+        if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.25';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+      } else if (v === 'fig5a_080_120') {
+        if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.80';
+        if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.20';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+      } else if (v === 'fig5a_bwr_080_120') {
+        if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.80';
+        if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.20';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'rdbu_r';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
+      } else if (v === 'fig5a_090_136') {
+        if ($('cmp-wnlo')) $('cmp-wnlo').value = '0.90';
+        if ($('cmp-wnhi')) $('cmp-wnhi').value = '1.36';
+        if ($('cmp-wgam')) $('cmp-wgam').value = '1.0';
+        if ($('cmp-wcmap')) $('cmp-wcmap').value = 'jet';
+        if ($('cmp-wsolid')) $('cmp-wsolid').checked = true;
       }
       rebuild();
     };
   }
-  for (const wid of ['cmp-wlo', 'cmp-whi', 'cmp-wgam']) {
+  for (const wid of ['cmp-wlo', 'cmp-whi']) {
     if ($(wid)) $(wid).onchange = () => {
       if ($('cmp-wscale-mode')) $('cmp-wscale-mode').value = 'custom';
       rebuild();
+    };
+  }
+  for (const wid of ['cmp-wnlo', 'cmp-wnhi']) {
+    if ($(wid)) $(wid).onchange = () => {
+      if ($('cmp-wscale-mode')) $('cmp-wscale-mode').value = 'norm_custom';
+      rebuild();
+    };
+  }
+  if ($('cmp-wgam')) $('cmp-wgam').onchange = rebuild;
+  if ($('cmp-wcmap')) $('cmp-wcmap').onchange = rebuild;
+  if ($('cmp-wsolid')) $('cmp-wsolid').onchange = rebuild;
+  if ($('cmp-wcsv')) {
+    $('cmp-wcsv').onclick = () => {
+      const pA = A.particles || [], pB = B.particles || [];
+      const mA = (wireA && wireA.median > 0) ? wireA.median : 0;
+      const mB = (wireB && wireB.median > 0) ? wireB.median : 0;
+      const refIsA = !(mB > 0 && mA > 0 && mB < mA);
+      const ref = (refIsA ? mA : mB) || 1;
+      const mapB = new Map();
+      pB.forEach((p, idx) => mapB.set(p.id != null ? p.id : idx, wireB.counts[idx]));
+      const rows = ['am_id,x_um,y_um,z_um,r_um,ca_density_A_raw,ca_density_B_raw,ca_density_A_norm,ca_density_B_norm'];
+      pA.forEach((p, idx) => {
+        const pid = p.id != null ? p.id : idx;
+        const cA = wireA.counts[idx];
+        const cB = mapB.has(pid) ? mapB.get(pid) : NaN;
+        rows.push([
+          pid, Number(p.x).toFixed(4), Number(p.y).toFixed(4), Number(p.z).toFixed(4), Number(p.r).toFixed(4),
+          cA.toFixed(6), isFinite(cB) ? cB.toFixed(6) : '',
+          (cA / ref).toFixed(6), isFinite(cB) ? (cB / ref).toFixed(6) : '',
+        ].join(','));
+      });
+      const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wiring_ca_density_particles.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     };
   }
   if ($('cmp-cube')) $('cmp-cube').onchange = rebuild;
@@ -10710,6 +10924,38 @@ export async function showLabCompareModal(pidA, pidB, nameA, nameB) {
       btn.disabled = false; btn.textContent = '투명샷 ×2';
     }
   };
+  if ($('cmp-shot-white')) {
+    $('cmp-shot-white').onclick = async () => {
+      // A·B 각각 별도 파일 — 흰 배경(#ffffff) · 가로 3000 px 이상 고해상 PNG
+      const btn = $('cmp-shot-white');
+      btn.disabled = true; btn.textContent = '촬영 중…';
+      try {
+        const shotW = (S, tag, nm) => {
+          const sz = new THREE.Vector2(); S.renderer.getSize(sz);
+          const sc = Math.max(4, Math.ceil(3200 / Math.max(sz.x || 600, 1)));
+          const prevC = new THREE.Color(); S.renderer.getClearColor(prevC);
+          const prevA = S.renderer.getClearAlpha();
+          const prevBg = S.scene.background;
+          S.scene.background = null;
+          S.renderer.setClearColor(0xffffff, 1);
+          const url = captureHighRes(S.renderer, S.scene, S.cam, sc);
+          S.scene.background = prevBg;
+          S.renderer.setClearColor(prevC, prevA);
+          S.renderer.render(S.scene, S.cam);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'shot_white_' + $('cmp-mode').value + '_' + tag + '_'
+            + String(nm || '').replace(/[^\w.-]+/g, '_').slice(0, 40) + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+        };
+        shotW(SA, 'A', nameA);
+        await new Promise(r => setTimeout(r, 500));
+        shotW(SB, 'B', nameB);
+      } finally {
+        btn.disabled = false; btn.textContent = '흰바탕샷 ×2';
+      }
+    };
+  }
   (function anim() {
     if (stopped || !overlay.isConnected) return;
     SA.renderer.render(SA.scene, SA.cam);
