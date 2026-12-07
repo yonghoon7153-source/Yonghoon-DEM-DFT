@@ -19807,12 +19807,36 @@
   {
    "id": "SELF-224",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Claude 서브 세션 (12-07 · push 직후 화면에서 발견)",
    "opened_in": "docs/reviews/findings.json",
    "title": "원장 검사가 'evidence 가 실재하지 않는다' 로 실패했는데 커밋 · push 함 (278c4b699) — `check_review_findings.py | tail -1 && git commit` 에서 파이프의 종료 코드가 tail 의 것이라 실패가 커밋을 막지 못했다",
-   "note": "고침 = 다음 커밋 (W23D-01 증거 칸을 실재 경로로 시작) · 앞으로 원장 검사는 파이프 없이 실행해 종료 코드로 커밋을 막는다"
+   "note": "고침 = 다음 커밋 (W23D-01 증거 칸을 실재 경로로 시작) · 앞으로 원장 검사는 파이프 없이 실행해 종료 코드로 커밋을 막는다",
+   "claimed_fixed_sha": "5b53d53d9be9feda711804b33d4acab1e91808f7",
+   "evidence_tests": [
+    "scripts/check_review_findings.py (원장 자기일관 ✓ · rc 0 · 파이프 없이 실행)"
+   ]
+  },
+  {
+   "id": "K02R-P201",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 내부 독립 확인 (12-07 · 조수 · Codex 아님 · agy 아님 · 러너 sha256 8e76d323…)",
+   "opened_in": "docs/reviews/suyoung_2d_k02_runner_20261207/independent_check_20261207.md",
+   "title": "K02 러너 _preserve_stale 가 살아 있는 일꾼의 staging 을 옮길 수 있다 — Python 3.14 기본 forkserver 라 일꾼이 잠금을 물려받지 않음 · 메인만 끝내고 곧바로 다시 시작하면 그 팔을 _incomplete/ 로 옮기고 옛 일꾼이 끝날 때 빈 TECH 팔 게시 또는 RUNNER_ERROR (판정 불변 · 런 하나 버림) · A-2C 러너엔 주인 pid 확인 (R2-05) 이 있었다",
+   "note": "알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 운영으로 막음 = README §2 운영 주의 (멈춤 = kill -- -<PGID> · 다시 시작 전 pgrep 확인) · 코드 고침 (주인 pid 살아 있으면 RunnerStop) = 다음 판 (시험 먼저)"
+  },
+  {
+   "id": "K02R-P301",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 내부 독립 확인 (12-07 · 조수 · Codex 아님 · agy 아님 · 러너 sha256 8e76d323…)",
+   "opened_in": "docs/reviews/suyoung_2d_k02_runner_20261207/independent_check_20261207.md",
+   "title": "K02 러너 P3 일곱 — ① 묶음 K02UL_TECH 인데 status JUDGED · 시드 줄 출력 ② --same-machine-as-a2c 면 A-2C 넷 중 1 바이트 차로 묶음 TECH (규칙 그대로 · OS 라이브러리 변화 못 거름) ③ no_real_run 가드 범위 G13 · G14 만 ④ 잘못된 비어 있지 않은 --out 에 거부 전 잠금 파일 생성 ⑤ 팔 끝에 옛 기록 재판독 → 실행 중 pull · checkout 이면 RUNNER_ERROR ⑥ docstring '쓰는 곳 = --out 만' ↔ 리포 __pycache__ ⑦ P-UL-4 holds 는 묶음 꼴만 (보고 전용)",
+   "note": "알려진 한계 · ① ⑤ ⑥ = README §2 운영 주의 (TECH 묶음 = 판정 없음 · 실행 중 pull 금지 · python3 -B) · ② = 결정안 규칙 그대로 · ③ ④ ⑦ = 다음 판"
   }
  ]
 }

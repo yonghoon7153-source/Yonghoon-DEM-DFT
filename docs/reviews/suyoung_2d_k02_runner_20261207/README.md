@@ -29,7 +29,7 @@ cd <리포>
 python3 scripts/test_stepA2d_k02ul.py                  # 63/63 OK 기대 · 약 15 s · MPM 0 걸음
 python3 scripts/run_stepA2d_k02ul.py --dry-run          # 팔 목록 · 명령만 (쓰기 0)
 python3 scripts/run_stepA2d_k02ul.py --check-only       # 핀 · 12 팔 사양 · n_unload (팩 생성기만 · MPM 0 · 약 15 s)
-nohup python3 scripts/run_stepA2d_k02ul.py --out <작업 폴더> --workers 12 > <작업 폴더>.log 2>&1 &
+nohup python3 -B scripts/run_stepA2d_k02ul.py --out <작업 폴더> --workers 12 > <작업 폴더>.log 2>&1 &
 ```
 
 - 작업 폴더는 러너가 만든다.  로그는 **작업 폴더 밖** (`<작업 폴더>.log`) 에 둔다 — 러너는 작업 폴더 안의 모르는 항목을 보면 멈춘다.
@@ -39,6 +39,11 @@ nohup python3 scripts/run_stepA2d_k02ul.py --out <작업 폴더> --workers 12 > 
 - 끝난 뒤 다시 판독만 (계산 0): `python3 scripts/run_stepA2d_k02ul.py --out <작업 폴더> --judge-only` → `k02ul_judge_only.json`.
 - 종료 코드: 0 = 판정 끝 (화면 끝에 묶음 · 시드 셋 · 팔 상태 줄) · 2 = `[STOP] 사유` (판정 없음) · 핀 불일치 = import 때 traceback (rc 1).
 - `--workers 0` = 한 프로세스에서 차례로 (시험 · 메모리 부족 때).
+- ⚠ 운영 주의 (12-07 내부 독립 확인 `independent_check_20261207.md` · 원장 `K02R-P201` · `K02R-P301`):
+  - **멈출 때는 프로세스 그룹 전체** — `kill -- -<PGID>` (`ps -o pgid= -p <메인 PID>` 로 PGID 확인).  메인만 끝내면 Python 3.14 (forkserver) 일꾼이 몇 시간 더 돌 수 있고, 그 상태로 곧바로 다시 시작하면 그 팔의 staging 을 `_incomplete/` 로 옮겨 런 하나를 버린다 → 다시 시작 전 `pgrep -f run_stepA2d_k02ul` 이 비었는지 본다.
+  - 실행 중 그 체크아웃에서 `git pull` · checkout 하지 않는다 (팔 끝에 옛 기록을 다시 읽는다 → 바뀌면 RUNNER_ERROR).
+  - `python3 -B` 로 띄운다 (리포 안 `__pycache__` 쓰기 0).
+  - 묶음이 `K02UL_TECH` 이면 요약 `status` 가 `JUDGED` 여도 판정 없음 · 시드 줄 = 참고값.
 
 ## 3. 나오는 것 (`<작업 폴더>`)
 
@@ -100,7 +105,7 @@ sha256sum k02ul_receipts.tgz k02ul_full.tgz > k02ul_tgz.sha256
 
 - 실제 12 팔은 돌리지 않았다 (합성 · 작은 모의만).  실제 탈압 궤적 · 시간 한도 도달 · 디스크 부족은 시험 밖.
 - ⚠ 사고 (기록): 변이 시험 중 한 번, 옛 판 G14 시험이 막지 못해 이 컨테이너에서 실제 러너가 약 10 분 돌았다 (일꾼 12 · 교차 대조 REF_S100 통과 [관찰 · 차 값 기록 안 함] · 작업 트리 안 시험 폴더에 staging 생성).  내 자식 프로세스만 하나씩 끝내고 그 폴더를 지웠다 · 판정 · 기록에 쓰지 않음.  그 뒤 시험에 실제 실행 함수를 부르면 실패하는 가드 (`no_real_run` · G13 · G14) 를 넣고 변이 17 을 다시 돌림 (실제 실행 0).
-- 결정안 §4 "같은 환경 (A2C 기록 Python 3.12.3 · numpy 2.5.2)" ↔ A-2C arm_meta 19/19 = python 3.14.4 · numpy 2.5.5.  3.12.3 · 2.5.2 는 `docs/reviews/agy_master_handoff_20261206/results_summaries/stepA2c_offline_analysis.json` (오프라인 판독 환경) 의 값이다.  러너는 arm_meta (팔을 돌린 환경) 를 기준으로 삼는다 (결정안은 안 고침 · 질문).
+- 결정안 §4 "같은 환경 (A2C 기록 Python 3.12.3 · numpy 2.5.2)" ↔ A-2C arm_meta 19/19 = python 3.14.4 · numpy 2.5.5.  3.12.3 · 2.5.2 는 `docs/reviews/agy_master_handoff_20261206/results_summaries/stepA2c_offline_analysis.json` (오프라인 판독 환경) 의 값이다.  러너는 arm_meta (팔을 돌린 환경) 를 기준으로 삼는다 (결정안은 안 고침 · 질문).  → [12-07 · 1저자 Q1 권고대로] 결정안 L179 에 정정 표지 (메인 · 줄 수 그대로 · agy 재확인 스크립트 출력 = 기록과 같음).
 - A-2 요약의 일부 값은 반올림 (예: F05 g16 s101 `phi_m_at_target` 0.851236946591) — A-2 기록은 환경 미상이라 가압 신원 차는 어차피 보고만.
 - 한쪽 경계 · 예측 P-UL-1–5 대조 = 판정 밖 보고.  잠금 2 표지 = 1저자 12-07 해석 (경계로 미정인 시드도 셈 · s101 미정이면 건다) 그대로.
 - 원장 (`SY2R1-P201` · `P301` · `P302`) 갱신 · 게이트 단계 연결 = 메인 몫.
