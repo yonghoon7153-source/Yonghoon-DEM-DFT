@@ -1,0 +1,5 @@
+agy_tests=35 ours_tests=35 same_ordered_list=True
+agy_final=(35, 'OK') ours_final=(35, 'OK')
+agy_TEST-STANDIN_lines=4 ours_TEST-STANDIN_lines=4
+bracket_tags_distinct=26 tag_count_diffs=0
+STRUCTURE_SAME=True

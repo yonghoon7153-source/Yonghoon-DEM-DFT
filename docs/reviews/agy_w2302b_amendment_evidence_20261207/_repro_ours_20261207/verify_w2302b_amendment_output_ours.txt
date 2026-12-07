@@ -1,0 +1,40 @@
+=== CHECK 0: PACK SHA256 & STANDIN STATUS ===
+pack_v8_sha256=66af516f69344e55021743add689c9652d639aa54bcc4299b90cfce8794d7f72
+pack_v8_sha256_matches_expected=True
+default_source_pack_sha256_matches_v7=True
+standins_active={'carbon_peel_stage6_bonus_run': True, 'carbon_peel_stage7_physics_run': True}
+
+=== CHECK 1: Q1 W23-02b ADVERSARIAL COUNTEREXAMPLES ===
+1a_tail_flip: w2302b_first_ok=True mode_first=EARLY_STOP_PREDICATE_MET trunc_first=False | last_early_stop_ok=False rsn_last=peel_premature_stop_without_predicate:last=520000_trig=None trunc_last=True
+1b_gt2x_flip_within_1pct: l1_ratio=1.990142 gt2x=False | l2_ratio=2.009844 gt2x=True
+1c_order_asymmetry: a_then_b=False (conflicting_duplicate_step:20000:F_top_nN:line_103:W23-02b_rel_to_curve_max=1.005e-02>1e-2) | b_then_a=True (ok)
+1d_step0_force_diff_10nN: ok=True rsn=ok kin_max_db=0.0
+1d_strict_rejects: step0_kin_1e-30_ok=False zmax_l1_1e-30_ok=False bad_tokens={'1e309': False, 'sNaN': False, 'Infinity': False, '1_000': False}
+1e_post_boundary_disp_band_jump_0p5um: ok=True rsn=ok
+
+=== CHECK 2: Q2 6C DECK TIMING & S5 DEDUP ===
+6c_deck: fix_ftrace=True unfix_ftrace=False run0_before_loop=True immediate_ft_now_after_run=True end_peel_run0_while_ftrace_active=True s5_dedup_keeps_first=True
+
+=== CHECK 3: CROSS-VERSION v7->v8 REFINALIZE + P2-01 ANALYZE-ONLY 0/23 ===
+v7_to_v8_refinalize: rc=0 status=REFINALIZED_W23_02B verified=23/23 source_unchanged=True eval_eq_ctrl=True regen_copied_all_ok=True all_6_null_ok=True
+P2-01_analyze_only_on_refinalized: rc=0 verified=0/23 unverified=23 distinct_reason_sets=[('pack_version_mismatch', 'spec_sha256_mismatch')]
+
+=== CHECK 4: P2-02 SUBSTITUTED PRESERVED DIR + FUTURE UTC + 0 DUPS ACCEPTED ===
+P2-02_substituted_arm: rc=0 status=REFINALIZED_W23_02B verified=23/23 source_quarantine_utc=20991231T235959Z extra_non_exception_dir_ignored=True exact_dups=0 tol_dups=0 published_sigma_max=0.91
+
+=== CHECK 5: P2-03 REFINALIZE_ABORTED_SOURCE_CHANGED STILL PUBLISHES 23 ARMS + FULL EVAL ===
+P2-03_source_changed: rc=1 status=REFINALIZE_ABORTED_SOURCE_CHANGED tree_unchanged=False arms_on_disk=23 summary_verified=23 receipt_spec_count=23 published_7c_envelope=[25.0, 30.0]
+
+=== CHECK 6: Q8 SENSITIVITY REPORT BLIND SPOT (P2-04) & SUB-ULP n_diff (P3-01) ===
+6a_P2-04_sens_blind_spot: cat_same_completion_mode=False last_replay={'mode': None, 'reason': 'peel_premature_stop_without_predicate:last=520000_trig=None'} eval_n_categorical_diffs=0
+6b_P3-01_sub_ulp_mismatch: float_equal=True dec_equal=False parser_tolerant_dups=1 sens_n_dups_with_diff=0
+
+=== CHECK 7: Q5 NULL-FIELD AST AUDIT & P3-02 PAIRS CONCAT NEWLINE ===
+7a_null_field_refs_in_verify_eval_report={'build_pack_evaluation': [], 'classify_7c_arm_c01': [], 'evaluate_track_6c': [], 'evaluate_track_7c': [], 'evaluate_track_8b1_ext': [], 'render_markdown_report': [], 'verify_arm_bundle': []}
+7a_bed_deck_sha_refs_in_verify_eval_report={'build_pack_evaluation': [], 'classify_7c_arm_c01': [], 'evaluate_track_6c': [], 'evaluate_track_7c': [], 'evaluate_track_8b1_ext': [], 'render_markdown_report': [], 'verify_arm_bundle': []}
+7b_P3-02_pairs_concat_no_nl: without_nl_error="ValueError:could not convert string to float: '4.0ITEM:'" frames_with_nl=[0, 520000]
+
+=== CHECK 8: Q6 DEFAULT ARGS PARITY ===
+8a_spec_sha_default_eq_explicit=True
+
+ALL_W23B_ADVERSARIAL_CHECKS_PASSED
