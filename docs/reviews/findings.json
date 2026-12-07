@@ -19177,35 +19177,47 @@
   {
    "id": "SY2R1-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 좁은 재확인 SUY2D-R1-1206 (리뷰 핀 6d82ce4eb · 12-07 반입 3fc2ffb3c) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k02_r1_recheck_20261206.md",
    "external_id": "SUY2D-R1-P2-01",
    "title": "핀 드라이버 scripts/suyoung_planA_step2_driver.py 의 U4 (p_top < -1e-4) · smax (max(cur, tops[i])) 가 Python NaN 을 조용히 통과시킨다 (nan < x = False · max(x, nan) = x) → UNLOAD 궤적 p_top_over_E 에 NaN 이 끼어도 U4 PASS · 유한한 h_sep · e_springback 이 남고 확인 스크립트 tech_r1 (요약값 셋만 isfinite) 도 통과 · 고칠 꼴 = 새 K02 러너 (시험 먼저) 의 trace.csv 재판독에서 UNLOAD · LOAD 수치 열 전체 math.isfinite + 시험 T4_nan_ptop (핀 드라이버 무변경)",
-   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = K02 12 팔 러너 구현 (시험 먼저 · 1저자 실행 GO 전)"
+   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = K02 12 팔 러너 구현 (시험 먼저 · 1저자 실행 GO 전) · ✅ 12-07 K02 12 팔 러너 scripts/run_stepA2d_k02ul.py (시험 먼저 · 63/63 · 변이 17/17 · 조수 구현) = claimed_fixed · 짧은 독립 내부 확인 진행 (agy 재확인 없음 · 1저자 12-07)",
+   "claimed_fixed_sha": "063ac9646f1506a998886f79b5f4b3306623e42a",
+   "evidence_tests": [
+    "scripts/test_stepA2d_k02ul.py (T4_nan_ptop · trace 전수 유한성 · inf · 다른 열 비유한 · 숫자 아님 21 꼴 · 구조 결함 14 꼴 · 엄격 JSON 14 꼴 → TECH + 사유 · 고치기 전 판 = 조용히 통과) · 메인 재실행 Ran 63 OK"
+   ]
   },
   {
    "id": "SY2R1-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 좁은 재확인 SUY2D-R1-1206 (리뷰 핀 6d82ce4eb · 12-07 반입 3fc2ffb3c) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k02_r1_recheck_20261206.md",
    "external_id": "SUY2D-R1-P3-01",
    "title": "한 팔이 CENSORED_STROKE 이고 상대 g16 팔이 NEAR_CAP_MARGINAL (u > 0.95) 일 때 classify_r1 의 한쪽 경계 (예: L_s >= 0.018452) 는 연장 행정 참값의 엄밀한 하한이 아니다 · 러너 기록 = 상대 팔 u ≤ 0.95 일 때만 엄밀 한쪽 경계 · 그 밖은 \"0.15 W 관측 기준 (양 팔 경계 / 절단)\" 표지",
-   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = K02 러너 기술 보고 칸"
+   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = K02 러너 기술 보고 칸 · ✅ 12-07 K02 12 팔 러너 scripts/run_stepA2d_k02ul.py (시험 먼저 · 63/63 · 변이 17/17 · 조수 구현) = claimed_fixed · 짧은 독립 내부 확인 진행 (agy 재확인 없음 · 1저자 12-07)",
+   "claimed_fixed_sha": "063ac9646f1506a998886f79b5f4b3306623e42a",
+   "evidence_tests": [
+    "scripts/test_stepA2d_k02ul.py (상대 g16 팔 u > 0.95 = '0.15 W 관측 기준 (양 팔 경계 / 절단)' · u ≤ 0.95 = 엄밀 한쪽 경계 · 6 꼴)"
+   ]
   },
   {
    "id": "SY2R1-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "Antigravity 좁은 재확인 SUY2D-R1-1206 (리뷰 핀 6d82ce4eb · 12-07 반입 3fc2ffb3c) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_suyoung2d_k02_r1_recheck_20261206.md",
    "external_id": "SUY2D-R1-P3-02",
    "title": "결정안 r1 §7 (L233) 괄호 안 \"1저자 확인 대상\" 이 옛 상태로 남음 (§3 L159 · §7 끝 L236 은 12-07 확인 반영) — 편집 정리 · 판정 규칙 · 수치 무영향",
-   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = 결정안 다음 개정 때 한 줄"
+   "note": "대상 = 결정안 r1 docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (6d82ce4eb · 결과 0 건 · 실행 0) · 우리 트리 재현 (12-07) = agy 검증 스크립트 다시 돌림 → 화면 16 줄 차이 0 (docs/reviews/agy_suyoung2d_k02_r1_recheck_evidence_20261206/_repro_ours_20261207/) · 알려진 한계 (11-16 실행 우선 · HOLD 사유 아님) · 고칠 곳 = 결정안 다음 개정 때 한 줄 · ✅ 12-07 K02 12 팔 러너 scripts/run_stepA2d_k02ul.py (시험 먼저 · 63/63 · 변이 17/17 · 조수 구현) = claimed_fixed · 짧은 독립 내부 확인 진행 (agy 재확인 없음 · 1저자 12-07)",
+   "claimed_fixed_sha": "91a26967ff87ef3e542bc7b1339442860ce46c5e",
+   "evidence_tests": [
+    "docs/reviews/suyoung_2d_k10g24_k02unload_decision_20261206.md (§7 L233 [정정 12-07 · SY2R1-P302] · agy 확인 스크립트 다시 돌림 = stale L233 True → False 한 줄만 다름)"
+   ]
   },
   {
    "id": "C3A0-P101",
@@ -19776,6 +19788,20 @@
    "opened_in": "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
    "title": "r2 기하에서 날 (blade) DWELL 면의 격자 위상이 18c · 24c · 36c 에서 0.89 · 0.52 · 0.78 로 비단조 — δ_top/h −0.860 · −1.230 · −0.970 · 유효 압축 −1.5 · −5.1 · −1.5 % (r1 = −0.1 · −7.2 · −0.1 %) · P_dwell · P̄_W 영향 미확인",
    "note": "판정 · 기하는 바꾸지 않음 · agy COAT3A0-R2-1207 요청서 Q9 로 심각도 판단 요청 · P1 이면 r3 = 순 압축 33.33 % (u_pinch 0.0255) 로 날 면을 마디 위에 둠 (조수 권고) · 확인 = docs/reviews/coating_stage3a0_r2_evidence_20261207/check_gs_r2.py"
+  },
+  {
+   "id": "SELF-223",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Claude 서브 세션 조수 자기 보고 (수영 K02 러너 구현 · 12-07)",
+   "opened_in": "docs/reviews/suyoung_2d_k02_runner_20261207/README.md",
+   "title": "K02 러너 변이 시험 중 옛 판 G14 시험이 실제 실행을 막지 못해 이 컨테이너에서 실제 러너가 약 10 분 (일꾼 12) 돌았다 — 판정 · 기록에 쓰지 않음 · 교차 대조 REF_S100 통과만 관찰 (차 값 기록 안 함) · 자식 프로세스만 끝내고 작업 트리 안 생성 폴더 지움",
+   "note": "고침 = 시험에 실제 실행 막는 가드 (no_real_run) 를 넣고 변이 17 다시 돌림 (실제 실행 0) · 메인 확인 12-07 = 남은 러너 프로세스 0 · 독립 내부 확인에 '가드가 모든 시험에서 켜지는가' 포함",
+   "claimed_fixed_sha": "063ac9646f1506a998886f79b5f4b3306623e42a",
+   "evidence_tests": [
+    "scripts/test_stepA2d_k02ul.py (no_real_run 가드) · docs/reviews/suyoung_2d_k02_runner_20261207/evidence/mutation.txt (변이 17/17 · 러너 sha256 전후 같음)"
+   ]
   }
  ]
 }
