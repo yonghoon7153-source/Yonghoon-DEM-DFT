@@ -1,0 +1,44 @@
+=== REQ03B-R2-1207 Independent Verification (Pure-Python, Read-Only) ===
+
+--- S1. Draft Digest, Header Index, Evidence Outputs & Findings ---
+[OK]   S1.draft_line_count | lines=436 sha256=b82ea5ab20eb6f38
+[OK]   S1.draft_sha256_exact | bytes=99655
+[OK]   S1.l6_changed_line_list_count | listed=105 unique=105 unchanged=331
+[OK]   S1.r2_script_saved_output | OK=85 FAIL=0
+[OK]   S1.r1_script_saved_output | OK=29 FAIL=56
+[OK]   S1.findings_open_9_items | open=9
+[OK]   S1.s54_table_rows | rows=13 (T1..T10 incl T1b,T1b-neg,T1c)
+[OK]   S1.s54_lammps_case_count | mandatory=17 with_optional_T9=18
+[OK]   S1.no_stale_1e10_on_active_lines | unexpected=[]
+
+--- S2. Upstream LAMMPS 098ffdefa525 Source Audit ---
+[OK]   S2.excerpt_commit | excerpts=38
+[OK]   S2.all_excerpt_sha256_valid | count=38
+[OK]   S2.Q3_verlet_step_order | init=258 prex=273 fclr=306 pref=311 pair=316 bond=321 eos=349 out=356
+[OK]   S2.Q3_special_bonds_keeps_12_in_neigh | L73,L75,L78
+[OK]   S2.Q3_hertz_material_exact_formula | F=(4/3)*E*sqrt(R/2)*delta^(3/2)
+[OK]   S2.Q4_bond_local_b1_is_ri_norm | compute_bond_local L119-120,486 -> bond_bpm_rotational L1226
+[OK]   S2.Q4_store_local_exact_9_fields | fields=['id1', 'id2', 'time', 'x', 'y', 'z', 'x/ref', 'y/ref', 'z/ref']
+[OK]   S2.Q1_pair_zero_force_0_and_cutoff | pair_zero.cpp L56,L92
+[OK]   S2.Q6_bpm_rotational_virial_sign_inverted | L867 rf=x2-x1, L896 f1=-force1on2, L918-919 ev_tally_xyz(-force1on2,+rf) -> v=+(x2-x1)*f1=-W_true
+[OK]   S2.Q6_berendsen_and_npt_traps | B_default=10 kPa; rejects B<=0/Tp<=0/non-pressflag; positive feedback on flipped virial
+[OK]   S2.Q6_fix_move_and_fix_deform_verified | linear 0 overwrites xoriginal; linear NULL does NVE xy without quat; fix deform variable available
+
+--- S3. Symbolic C++ Virial Sign & Berendsen Stability Proof ---
+[OK]   S3.forces_identical_across_all_bond_styles | f1=+10.0 f2=-10.0
+[OK]   S3.reference_virials_match_physics | true=-11.0 harm=-11.0 bpm_spring=-11.0 gran_comp=+9.0
+[OK]   S3.bpm_rotational_virial_exact_minus_one_flip | avg=+11.0 part=+11.0 (expected -11.0)
+[OK]   S3.berendsen_stable_true_vs_runaway_bpm_rot | after_1000_steps: eps_true=3.547e-06 (decays) vs eps_bpm_rot=2.795e-03 (28.0x growth)
+[OK]   S3.berendsen_default_B10kPa_negative_base | 1 - (dt/Tp)*(dP/10kPa) = -9.00 < 0 at dP=10 MPa
+
+--- S4. Independent Recomputation of Q1-Q9 ---
+[OK]   S4.Q3_T1b_neg_Hertz_A1335_and_uc | break=A1334 FH(uc)=389.25uN FH(A1335)=389.22uN (11.92f_rc) U_H/WAb=237.5
+[OK]   S4.Q3_T1b_all_transitions_and_margins | min_margin=1.724e-07um FH_end=94.14uN rho_nb=2.8829 rho_cl=0.8000
+[OK]   S4.Q2_rho_nb_weak_bond_sensitivity | f_rc(0.11)/f_rc(med): A1=0.627 (1.60x tighter), A3=0.479 (2.09x tighter)
+[OK]   S4.Q4_compression_break_ratios | crys(0.356): A3=1.084 A1=0.803; aff(0.0453): A3=0.138 A1=0.102
+[OK]   S4.Q5_Ed_voigt_and_dt | E(Z=8): pri=12.42 Ed+Mindlin=11.71 (-5.7%) dt60=14.74ps
+[OK]   S4.Q6_uniaxial_strain_M_over_E | M/E: aff=1.0043 nu0.25=1.2000 nu0.356=1.6490
+[OK]   S4.Q7_T6_smooth_yes_peak_and_trapezoid | F_peak/f_rc=0.534992 G_out/WAb=0.999998923 engpot_break=1.5*WAb
+[OK]   S4.Q8_VV_T8_box12_figA_knife_edge | Z10(/400)=3.09e-04 T8=1.6383/1.6382ns Np=2112 knife=(>=:1024,>:1025)
+
+=== SUMMARY: [OK] 33 · [FAIL] 0 ===

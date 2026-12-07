@@ -1,0 +1,4464 @@
+{
+  "source_repo": "https://github.com/lammps/lammps",
+  "commit": "098ffdefa525",
+  "purpose": "Read-only upstream LAMMPS 098ffdefa525 source excerpts for REQ03B-R2-1207 (Q1, Q3, Q4, Q6)",
+  "excerpt_count": 38,
+  "excerpts": [
+    {
+      "id": "verlet_step_order",
+      "path": "src/verlet.cpp",
+      "start_line": 255,
+      "end_line": 358,
+      "note": "Verlet single-step order: initial_integrate -> neighbor -> force_clear -> pre_force -> pair -> bond -> final_integrate/end_of_step -> output",
+      "sha256": "667e1ccd88b338bbfd26df7a3b8b3182321eeb02441be7c8550c369242b3252c",
+      "lines": [
+        {
+          "line": 255,
+          "text": "    // initial time integration"
+        },
+        {
+          "line": 256,
+          "text": ""
+        },
+        {
+          "line": 257,
+          "text": "    timer->stamp();"
+        },
+        {
+          "line": 258,
+          "text": "    modify->initial_integrate(vflag);"
+        },
+        {
+          "line": 259,
+          "text": "    if (n_post_integrate) modify->post_integrate();"
+        },
+        {
+          "line": 260,
+          "text": "    timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 261,
+          "text": ""
+        },
+        {
+          "line": 262,
+          "text": "    // regular communication vs neighbor list rebuild"
+        },
+        {
+          "line": 263,
+          "text": ""
+        },
+        {
+          "line": 264,
+          "text": "    nflag = neighbor->decide();"
+        },
+        {
+          "line": 265,
+          "text": ""
+        },
+        {
+          "line": 266,
+          "text": "    if (nflag == 0) {"
+        },
+        {
+          "line": 267,
+          "text": "      timer->stamp();"
+        },
+        {
+          "line": 268,
+          "text": "      comm->forward_comm();"
+        },
+        {
+          "line": 269,
+          "text": "      timer->stamp(Timer::COMM);"
+        },
+        {
+          "line": 270,
+          "text": "    } else {"
+        },
+        {
+          "line": 271,
+          "text": "      if (n_pre_exchange) {"
+        },
+        {
+          "line": 272,
+          "text": "        timer->stamp();"
+        },
+        {
+          "line": 273,
+          "text": "        modify->pre_exchange();"
+        },
+        {
+          "line": 274,
+          "text": "        timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 275,
+          "text": "      }"
+        },
+        {
+          "line": 276,
+          "text": "      if (triclinic) domain->x2lamda(atom->nlocal);"
+        },
+        {
+          "line": 277,
+          "text": "      domain->pbc();"
+        },
+        {
+          "line": 278,
+          "text": "      if (domain->box_change) {"
+        },
+        {
+          "line": 279,
+          "text": "        domain->reset_box();"
+        },
+        {
+          "line": 280,
+          "text": "        comm->setup();"
+        },
+        {
+          "line": 281,
+          "text": "        if (neighbor->style) neighbor->setup_bins();"
+        },
+        {
+          "line": 282,
+          "text": "      }"
+        },
+        {
+          "line": 283,
+          "text": "      timer->stamp();"
+        },
+        {
+          "line": 284,
+          "text": "      comm->exchange();"
+        },
+        {
+          "line": 285,
+          "text": "      if (sortflag && ntimestep >= atom->nextsort) atom->sort();"
+        },
+        {
+          "line": 286,
+          "text": "      comm->borders();"
+        },
+        {
+          "line": 287,
+          "text": "      if (triclinic) domain->lamda2x(atom->nlocal+atom->nghost);"
+        },
+        {
+          "line": 288,
+          "text": "      timer->stamp(Timer::COMM);"
+        },
+        {
+          "line": 289,
+          "text": "      if (n_pre_neighbor) {"
+        },
+        {
+          "line": 290,
+          "text": "        modify->pre_neighbor();"
+        },
+        {
+          "line": 291,
+          "text": "        timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 292,
+          "text": "      }"
+        },
+        {
+          "line": 293,
+          "text": "      neighbor->build(1);"
+        },
+        {
+          "line": 294,
+          "text": "      timer->stamp(Timer::NEIGH);"
+        },
+        {
+          "line": 295,
+          "text": "      if (n_post_neighbor) {"
+        },
+        {
+          "line": 296,
+          "text": "        modify->post_neighbor();"
+        },
+        {
+          "line": 297,
+          "text": "        timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 298,
+          "text": "      }"
+        },
+        {
+          "line": 299,
+          "text": "    }"
+        },
+        {
+          "line": 300,
+          "text": ""
+        },
+        {
+          "line": 301,
+          "text": "    // force computations"
+        },
+        {
+          "line": 302,
+          "text": "    // important for pair to come before bonded contributions"
+        },
+        {
+          "line": 303,
+          "text": "    // since some bonded potentials tally pairwise energy/virial"
+        },
+        {
+          "line": 304,
+          "text": "    // and Pair:ev_tally() needs to be called before any tallying"
+        },
+        {
+          "line": 305,
+          "text": ""
+        },
+        {
+          "line": 306,
+          "text": "    force_clear();"
+        },
+        {
+          "line": 307,
+          "text": ""
+        },
+        {
+          "line": 308,
+          "text": "    timer->stamp();"
+        },
+        {
+          "line": 309,
+          "text": ""
+        },
+        {
+          "line": 310,
+          "text": "    if (n_pre_force) {"
+        },
+        {
+          "line": 311,
+          "text": "      modify->pre_force(vflag);"
+        },
+        {
+          "line": 312,
+          "text": "      timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 313,
+          "text": "    }"
+        },
+        {
+          "line": 314,
+          "text": ""
+        },
+        {
+          "line": 315,
+          "text": "    if (pair_compute_flag) {"
+        },
+        {
+          "line": 316,
+          "text": "      force->pair->compute(eflag,vflag);"
+        },
+        {
+          "line": 317,
+          "text": "      timer->stamp(Timer::PAIR);"
+        },
+        {
+          "line": 318,
+          "text": "    }"
+        },
+        {
+          "line": 319,
+          "text": ""
+        },
+        {
+          "line": 320,
+          "text": "    if (atom->molecular != Atom::ATOMIC) {"
+        },
+        {
+          "line": 321,
+          "text": "      if (force->bond) force->bond->compute(eflag,vflag);"
+        },
+        {
+          "line": 322,
+          "text": "      if (force->angle) force->angle->compute(eflag,vflag);"
+        },
+        {
+          "line": 323,
+          "text": "      if (force->dihedral) force->dihedral->compute(eflag,vflag);"
+        },
+        {
+          "line": 324,
+          "text": "      if (force->improper) force->improper->compute(eflag,vflag);"
+        },
+        {
+          "line": 325,
+          "text": "      timer->stamp(Timer::BOND);"
+        },
+        {
+          "line": 326,
+          "text": "    }"
+        },
+        {
+          "line": 327,
+          "text": ""
+        },
+        {
+          "line": 328,
+          "text": "    if (kspace_compute_flag) {"
+        },
+        {
+          "line": 329,
+          "text": "      force->kspace->compute(eflag,vflag);"
+        },
+        {
+          "line": 330,
+          "text": "      timer->stamp(Timer::KSPACE);"
+        },
+        {
+          "line": 331,
+          "text": "    }"
+        },
+        {
+          "line": 332,
+          "text": ""
+        },
+        {
+          "line": 333,
+          "text": "    if (n_pre_reverse) {"
+        },
+        {
+          "line": 334,
+          "text": "      modify->pre_reverse(eflag,vflag);"
+        },
+        {
+          "line": 335,
+          "text": "      timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 336,
+          "text": "    }"
+        },
+        {
+          "line": 337,
+          "text": ""
+        },
+        {
+          "line": 338,
+          "text": "    // reverse communication of forces"
+        },
+        {
+          "line": 339,
+          "text": ""
+        },
+        {
+          "line": 340,
+          "text": "    if (force->newton) {"
+        },
+        {
+          "line": 341,
+          "text": "      comm->reverse_comm();"
+        },
+        {
+          "line": 342,
+          "text": "      timer->stamp(Timer::COMM);"
+        },
+        {
+          "line": 343,
+          "text": "    }"
+        },
+        {
+          "line": 344,
+          "text": ""
+        },
+        {
+          "line": 345,
+          "text": "    // force modifications, final time integration, diagnostics"
+        },
+        {
+          "line": 346,
+          "text": ""
+        },
+        {
+          "line": 347,
+          "text": "    if (n_post_force_any) modify->post_force(vflag);"
+        },
+        {
+          "line": 348,
+          "text": "    modify->final_integrate();"
+        },
+        {
+          "line": 349,
+          "text": "    if (n_end_of_step) modify->end_of_step();"
+        },
+        {
+          "line": 350,
+          "text": "    timer->stamp(Timer::MODIFY);"
+        },
+        {
+          "line": 351,
+          "text": ""
+        },
+        {
+          "line": 352,
+          "text": "    // all output"
+        },
+        {
+          "line": 353,
+          "text": ""
+        },
+        {
+          "line": 354,
+          "text": "    if (ntimestep == output->next) {"
+        },
+        {
+          "line": 355,
+          "text": "      timer->stamp();"
+        },
+        {
+          "line": 356,
+          "text": "      output->write(ntimestep);"
+        },
+        {
+          "line": 357,
+          "text": "      timer->stamp(Timer::OUTPUT);"
+        },
+        {
+          "line": 358,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "id": "fix_update_special_bonds_setup",
+      "path": "src/BPM/fix_update_special_bonds.cpp",
+      "start_line": 64,
+      "end_line": 79,
+      "note": "special_bonds lj 0 1 1 coul 1 1 1 keeps 1-2 pairs in neighbor list (special_flag[1]=2)",
+      "sha256": "4d8b451faa6be356a4b1ca1383e5e827c283867a04263a3e778e101c3b342c85",
+      "lines": [
+        {
+          "line": 64,
+          "text": "  // Require atoms know about all of their bonds and if they break"
+        },
+        {
+          "line": 65,
+          "text": "  if (force->newton_bond) error->all(FLERR, \"Fix update/special/bonds requires Newton bond off\");"
+        },
+        {
+          "line": 66,
+          "text": ""
+        },
+        {
+          "line": 67,
+          "text": "  if (!atom->avec->bonds_allow)"
+        },
+        {
+          "line": 68,
+          "text": "    error->all(FLERR, \"Fix update/special/bonds requires an atom style supporting bonds\");"
+        },
+        {
+          "line": 69,
+          "text": ""
+        },
+        {
+          "line": 70,
+          "text": "  // special lj must be 0 1 1 to exclude pair forces between bonded particles"
+        },
+        {
+          "line": 71,
+          "text": "  // special coulomb must be 1 1 1 to ensure all pairs are included in the"
+        },
+        {
+          "line": 72,
+          "text": "  //   neighbor list and 1-3 and 1-4 special bond lists are skipped"
+        },
+        {
+          "line": 73,
+          "text": "  if (force->special_lj[1] != 0.0 || force->special_lj[2] != 1.0 || force->special_lj[3] != 1.0)"
+        },
+        {
+          "line": 74,
+          "text": "    error->all(FLERR, \"Fix update/special/bonds requires special LJ weights = 0,1,1\");"
+        },
+        {
+          "line": 75,
+          "text": "  if (force->special_coul[1] != 1.0 || force->special_coul[2] != 1.0 ||"
+        },
+        {
+          "line": 76,
+          "text": "      force->special_coul[3] != 1.0)"
+        },
+        {
+          "line": 77,
+          "text": "    error->all(FLERR, \"Fix update/special/bonds requires special Coulomb weights = 1,1,1\");"
+        },
+        {
+          "line": 78,
+          "text": "  // Implies neighbor->special_flag = [X, 2, 1, 1]"
+        },
+        {
+          "line": 79,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "gran_sub_mod_mix_stiffnessE",
+      "path": "src/GRANULAR/gran_sub_mod.cpp",
+      "start_line": 87,
+      "end_line": 92,
+      "note": "mix_stiffnessE(E,E,nu,nu) = E/(2*(1-nu^2)) = E*",
+      "sha256": "41a78f92680b28fd732d310fffaebfc8f7341d01398731d6656ff53e4c784f2d",
+      "lines": [
+        {
+          "line": 87,
+          "text": "double GranSubMod::mix_stiffnessE(double E1, double E2, double poiss1, double poiss2)"
+        },
+        {
+          "line": 88,
+          "text": "{"
+        },
+        {
+          "line": 89,
+          "text": "  double factor1 = (1 - poiss1 * poiss1) / E1;"
+        },
+        {
+          "line": 90,
+          "text": "  double factor2 = (1 - poiss2 * poiss2) / E2;"
+        },
+        {
+          "line": 91,
+          "text": "  return 1 / (factor1 + factor2);"
+        },
+        {
+          "line": 92,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "gran_sub_mod_normal_hertz_material",
+      "path": "src/GRANULAR/gran_sub_mod_normal.cpp",
+      "start_line": 111,
+      "end_line": 223,
+      "note": "GranSubModNormalHertzMaterial: contact_radius=sqrt(dR), k=(4/3)*E*, F=k*contact_radius*delta",
+      "sha256": "cba0f5c8f209fd764e74b16b5c49e11ee5d5c20774c604cfe812c42917cb8a83",
+      "lines": [
+        {
+          "line": 111,
+          "text": "double GranSubModNormal::calculate_contact_radius()"
+        },
+        {
+          "line": 112,
+          "text": "{"
+        },
+        {
+          "line": 113,
+          "text": "  return sqrt(gm->dR);"
+        },
+        {
+          "line": 114,
+          "text": "}"
+        },
+        {
+          "line": 189,
+          "text": "double GranSubModNormalHertz::calculate_forces()"
+        },
+        {
+          "line": 190,
+          "text": "{"
+        },
+        {
+          "line": 191,
+          "text": "  return k * gm->contact_radius * gm->delta;"
+        },
+        {
+          "line": 192,
+          "text": "}"
+        },
+        {
+          "line": 209,
+          "text": "void GranSubModNormalHertzMaterial::coeffs_to_local()"
+        },
+        {
+          "line": 210,
+          "text": "{"
+        },
+        {
+          "line": 211,
+          "text": "  Emod = coeffs[0];"
+        },
+        {
+          "line": 212,
+          "text": "  damp = coeffs[1];"
+        },
+        {
+          "line": 213,
+          "text": "  poiss = coeffs[2];"
+        },
+        {
+          "line": 214,
+          "text": "  if (!mixed_coefficients) {"
+        },
+        {
+          "line": 215,
+          "text": "    if (gm->contact_type == PAIR) {"
+        },
+        {
+          "line": 216,
+          "text": "      k = FOURTHIRDS * mix_stiffnessE(Emod, Emod, poiss, poiss);"
+        },
+        {
+          "line": 217,
+          "text": "    } else {"
+        },
+        {
+          "line": 218,
+          "text": "      k = FOURTHIRDS * mix_stiffnessE_wall(Emod, poiss);"
+        },
+        {
+          "line": 219,
+          "text": "    }"
+        },
+        {
+          "line": 220,
+          "text": "  }"
+        },
+        {
+          "line": 221,
+          "text": ""
+        },
+        {
+          "line": 222,
+          "text": "  if (Emod < 0.0 || damp < 0.0) error->all(FLERR, \"Illegal Hertz material normal model\");"
+        },
+        {
+          "line": 223,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "granular_model_geometry_force",
+      "path": "src/GRANULAR/granular_model.cpp",
+      "start_line": 403,
+      "end_line": 474,
+      "note": "dx=xi-xj, Reff=Ri*Rj/(Ri+Rj), delta=radsum-r, dR=delta*Reff, forces=Fntot*nx",
+      "sha256": "c249b5ea07a2529a7d85d54505ead691ec087f26a2fc36e6ac006e3db956f66b",
+      "lines": [
+        {
+          "line": 403,
+          "text": "  } else {"
+        },
+        {
+          "line": 404,
+          "text": "    sub3(xi, xj, dx);"
+        },
+        {
+          "line": 405,
+          "text": "    rsq = lensq3(dx);"
+        },
+        {
+          "line": 406,
+          "text": "    radsum = radi + radj;"
+        },
+        {
+          "line": 407,
+          "text": "    Reff = radi * radj / radsum;"
+        },
+        {
+          "line": 408,
+          "text": "  }"
+        },
+        {
+          "line": 409,
+          "text": ""
+        },
+        {
+          "line": 410,
+          "text": "  touch = normal_model->touch();"
+        },
+        {
+          "line": 411,
+          "text": ""
+        },
+        {
+          "line": 412,
+          "text": "  return touch;"
+        },
+        {
+          "line": 413,
+          "text": "}"
+        },
+        {
+          "line": 414,
+          "text": ""
+        },
+        {
+          "line": 415,
+          "text": "/* ---------------------------------------------------------------------- */"
+        },
+        {
+          "line": 416,
+          "text": ""
+        },
+        {
+          "line": 417,
+          "text": "void GranularModel::calculate_forces()"
+        },
+        {
+          "line": 418,
+          "text": "{"
+        },
+        {
+          "line": 419,
+          "text": "  // Standard geometric quantities"
+        },
+        {
+          "line": 420,
+          "text": ""
+        },
+        {
+          "line": 421,
+          "text": "  if (contact_type != WALLREGION) r = sqrt(rsq);"
+        },
+        {
+          "line": 422,
+          "text": ""
+        },
+        {
+          "line": 423,
+          "text": "  rinv = 1.0 / r;"
+        },
+        {
+          "line": 424,
+          "text": "  delta = radsum - r;"
+        },
+        {
+          "line": 425,
+          "text": "  dR = delta * Reff;"
+        },
+        {
+          "line": 426,
+          "text": ""
+        },
+        {
+          "line": 427,
+          "text": "  // relative translational velocity"
+        },
+        {
+          "line": 428,
+          "text": "  sub3(vi, vj, vr);"
+        },
+        {
+          "line": 429,
+          "text": ""
+        },
+        {
+          "line": 430,
+          "text": "  if (synchronized_verlet == 1 && contact_type != WALL && contact_type != SURFACE) {"
+        },
+        {
+          "line": 431,
+          "text": "    //Calculating half step normal for synchronized verlet"
+        },
+        {
+          "line": 432,
+          "text": "    double temp1[3], nhalf[3];"
+        },
+        {
+          "line": 433,
+          "text": "    scale3(rinv, dx, nx_unrotated);"
+        },
+        {
+          "line": 434,
+          "text": "    scale3(0.5 * dt, vr, temp1);"
+        },
+        {
+          "line": 435,
+          "text": "    sub3(dx, temp1, nhalf);"
+        },
+        {
+          "line": 436,
+          "text": "    norm3(nhalf);"
+        },
+        {
+          "line": 437,
+          "text": "    copy3(nhalf, nx);"
+        },
+        {
+          "line": 438,
+          "text": "  } else {"
+        },
+        {
+          "line": 439,
+          "text": "    scale3(rinv, dx, nx);"
+        },
+        {
+          "line": 440,
+          "text": "  }"
+        },
+        {
+          "line": 441,
+          "text": ""
+        },
+        {
+          "line": 442,
+          "text": "  // normal component"
+        },
+        {
+          "line": 443,
+          "text": "  vnnr = dot3(vr, nx);"
+        },
+        {
+          "line": 444,
+          "text": "  scale3(vnnr, nx, vn);"
+        },
+        {
+          "line": 445,
+          "text": ""
+        },
+        {
+          "line": 446,
+          "text": "  // tangential component"
+        },
+        {
+          "line": 447,
+          "text": "  sub3(vr, vn, vt);"
+        },
+        {
+          "line": 448,
+          "text": ""
+        },
+        {
+          "line": 449,
+          "text": "  // relative rotational velocity"
+        },
+        {
+          "line": 450,
+          "text": "  scaleadd3(radi, omegai, radj, omegaj, wr);"
+        },
+        {
+          "line": 451,
+          "text": ""
+        },
+        {
+          "line": 452,
+          "text": "  // relative tangential velocities"
+        },
+        {
+          "line": 453,
+          "text": "  double temp[3];"
+        },
+        {
+          "line": 454,
+          "text": "  cross3(wr, nx, temp);"
+        },
+        {
+          "line": 455,
+          "text": "  sub3(vt, temp, vtr);"
+        },
+        {
+          "line": 456,
+          "text": "  vrel = len3(vtr);"
+        },
+        {
+          "line": 457,
+          "text": ""
+        },
+        {
+          "line": 458,
+          "text": "  // calculate forces/torques"
+        },
+        {
+          "line": 459,
+          "text": "  double Fdamp, dist_to_contact;"
+        },
+        {
+          "line": 460,
+          "text": "  if (contact_radius_flag)"
+        },
+        {
+          "line": 461,
+          "text": "    contact_radius = normal_model->calculate_contact_radius();"
+        },
+        {
+          "line": 462,
+          "text": "  Fnormal = normal_model->calculate_forces();"
+        },
+        {
+          "line": 463,
+          "text": "  Fdamp = damping_model->calculate_forces();"
+        },
+        {
+          "line": 464,
+          "text": ""
+        },
+        {
+          "line": 465,
+          "text": "  Fntot = Fnormal + Fdamp;"
+        },
+        {
+          "line": 466,
+          "text": "  if (limit_damping && Fntot < 0.0) Fntot = 0.0;"
+        },
+        {
+          "line": 467,
+          "text": ""
+        },
+        {
+          "line": 468,
+          "text": "  normal_model->set_fncrit(); // Needed for tangential, rolling, twisting"
+        },
+        {
+          "line": 469,
+          "text": "  tangential_model->calculate_forces();"
+        },
+        {
+          "line": 470,
+          "text": ""
+        },
+        {
+          "line": 471,
+          "text": "  // sum normal + tangential contributions"
+        },
+        {
+          "line": 472,
+          "text": "  scale3(Fntot, nx, forces);"
+        },
+        {
+          "line": 473,
+          "text": "  add3(forces, fs, forces);"
+        },
+        {
+          "line": 474,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "pair_granular_tally",
+      "path": "src/GRANULAR/pair_granular.cpp",
+      "start_line": 284,
+      "end_line": 306,
+      "note": "PairGranular applies +forces to i, -forces to j, ev_tally_xyz(forces, dx=xi-xj) -> compression virial > 0",
+      "sha256": "2fc93abe028f09b2d5db88dacc7bd8a44b3ec0c052011f9c9f3a488f646f4533",
+      "lines": [
+        {
+          "line": 284,
+          "text": "      // apply forces & torques"
+        },
+        {
+          "line": 285,
+          "text": "      scale3(factor_lj, forces);"
+        },
+        {
+          "line": 286,
+          "text": "      add3(f[i], forces, f[i]);"
+        },
+        {
+          "line": 287,
+          "text": ""
+        },
+        {
+          "line": 288,
+          "text": "      scale3(factor_lj, torquesi);"
+        },
+        {
+          "line": 289,
+          "text": "      add3(torque[i], torquesi, torque[i]);"
+        },
+        {
+          "line": 290,
+          "text": ""
+        },
+        {
+          "line": 291,
+          "text": "      if (force->newton_pair || j < nlocal) {"
+        },
+        {
+          "line": 292,
+          "text": "        sub3(f[j], forces, f[j]);"
+        },
+        {
+          "line": 293,
+          "text": "        scale3(factor_lj, torquesj);"
+        },
+        {
+          "line": 294,
+          "text": "        add3(torque[j], torquesj, torque[j]);"
+        },
+        {
+          "line": 295,
+          "text": "      }"
+        },
+        {
+          "line": 296,
+          "text": ""
+        },
+        {
+          "line": 297,
+          "text": "      if (heat_flag) {"
+        },
+        {
+          "line": 298,
+          "text": "        dq = model->dq;"
+        },
+        {
+          "line": 299,
+          "text": "        heatflow[i] += dq;"
+        },
+        {
+          "line": 300,
+          "text": "        if (force->newton_pair || j < nlocal) heatflow[j] -= dq;"
+        },
+        {
+          "line": 301,
+          "text": "      }"
+        },
+        {
+          "line": 302,
+          "text": ""
+        },
+        {
+          "line": 303,
+          "text": "      if (evflag)"
+        },
+        {
+          "line": 304,
+          "text": "        ev_tally_xyz(i, j, nlocal, force->newton_pair, 0.0, 0.0, forces[0], forces[1], forces[2],"
+        },
+        {
+          "line": 305,
+          "text": "            model->dx[0], model->dx[1], model->dx[2]);"
+        },
+        {
+          "line": 306,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "id": "compute_bond_local_bn",
+      "path": "src/compute_bond_local.cpp",
+      "start_line": 115,
+      "end_line": 123,
+      "note": "b1..bN keyword maps to bstyle=BN, bindex=n-1",
+      "sha256": "7532d3b0ddc1974eacabc3e1c0e00c1168343bf04b41b937a63acc17682322b5",
+      "lines": [
+        {
+          "line": 115,
+          "text": "    } else if (utils::strmatch(arg[iarg], R\"(^b\\d+$)\")) {    // b1, b2, b3, ... bN"
+        },
+        {
+          "line": 116,
+          "text": "      int n = utils::inumeric(FLERR, &arg[iarg][1], false, lmp);"
+        },
+        {
+          "line": 117,
+          "text": "      if (n <= 0)"
+        },
+        {
+          "line": 118,
+          "text": "        error->all(FLERR, iarg, \"Invalid keyword {} in compute bond/local command\", arg[iarg]);"
+        },
+        {
+          "line": 119,
+          "text": "      bstyle[nvalues] = BN;"
+        },
+        {
+          "line": 120,
+          "text": "      bindex[nvalues++] = n - 1;"
+        },
+        {
+          "line": 121,
+          "text": "    } else"
+        },
+        {
+          "line": 122,
+          "text": "      break;"
+        },
+        {
+          "line": 123,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "compute_bond_local_single_bn",
+      "path": "src/compute_bond_local.cpp",
+      "start_line": 170,
+      "end_line": 176,
+      "note": "BN sets singleflag=1",
+      "sha256": "b2a5c59d598aa1237164355b52a7a8020f2c765420ec02c045ce236c407e7c8c",
+      "lines": [
+        {
+          "line": 170,
+          "text": "  velflag = 0;"
+        },
+        {
+          "line": 171,
+          "text": "  for (int i = 0; i < nvalues; i++) {"
+        },
+        {
+          "line": 172,
+          "text": "    if (bstyle[i] == ENGPOT || bstyle[i] == FORCE || bstyle[i] == FX || bstyle[i] == FY ||"
+        },
+        {
+          "line": 173,
+          "text": "        bstyle[i] == FZ || bstyle[i] == BN)"
+        },
+        {
+          "line": 174,
+          "text": "      singleflag = 1;"
+        },
+        {
+          "line": 175,
+          "text": "    if (bstyle[i] == VELVIB || bstyle[i] == OMEGA || bstyle[i] == ENGTRANS || bstyle[i] == ENGVIB ||"
+        },
+        {
+          "line": 176,
+          "text": "        bstyle[i] == ENGROT)"
+        }
+      ]
+    },
+    {
+      "id": "compute_bond_local_eval_bn",
+      "path": "src/compute_bond_local.cpp",
+      "start_line": 360,
+      "end_line": 364,
+      "note": "Calls bond->single() when singleflag=1",
+      "sha256": "c33434dcf06b53d288e5119f728b4b8fabb22baf64ca0dadb4548dd56ee22477",
+      "lines": [
+        {
+          "line": 360,
+          "text": "        if (singleflag)"
+        },
+        {
+          "line": 361,
+          "text": "          engpot = bond->single(btype, rsq, atom1, atom2, fbond);"
+        },
+        {
+          "line": 362,
+          "text": "        else"
+        },
+        {
+          "line": 363,
+          "text": "          fbond = engpot = 0.0;"
+        },
+        {
+          "line": 364,
+          "text": "        engvib = engrot = engtrans = omegasq = vvib = 0.0;"
+        }
+      ]
+    },
+    {
+      "id": "compute_bond_local_store_bn",
+      "path": "src/compute_bond_local.cpp",
+      "start_line": 485,
+      "end_line": 488,
+      "note": "case BN outputs bond->svector[bindex[n]]",
+      "sha256": "fdb3c9b474bd1d9c0ba23fb5be3b3fa8df27e3af10ef4ecee83fe040db4b9f6e",
+      "lines": [
+        {
+          "line": 485,
+          "text": "            case BN:"
+        },
+        {
+          "line": 486,
+          "text": "              ptr[n] = bond->svector[bindex[n]];"
+        },
+        {
+          "line": 487,
+          "text": "              break;"
+        },
+        {
+          "line": 488,
+          "text": "          }"
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_svector_alloc",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 125,
+      "end_line": 127,
+      "note": "single_extra=7, svector=new double[7]",
+      "sha256": "b8cbb26fe317afa160eaaa18b6415bc10df6c8df290847e091ed44ccdd3fc9b4",
+      "lines": [
+        {
+          "line": 125,
+          "text": "  single_extra = 7;"
+        },
+        {
+          "line": 126,
+          "text": "  svector = new double[7];"
+        },
+        {
+          "line": 127,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_avg_radial",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 306,
+      "end_line": 313,
+      "note": "average_frame_forces: Fr_elastic_mag = Kr*(rc_norm - ri_norm)",
+      "sha256": "a610df876fac56a02bf6783cc3699775b6fadc1b638d78f5a0373666e77615f8",
+      "lines": [
+        {
+          "line": 306,
+          "text": "  // Radial force in C frame"
+        },
+        {
+          "line": 307,
+          "text": "  double rc[3];"
+        },
+        {
+          "line": 308,
+          "text": "  MathExtra::quatrotvec(qcf_inv, rf, rc);"
+        },
+        {
+          "line": 309,
+          "text": "  double rc_norm = MathExtra::len3(rc);"
+        },
+        {
+          "line": 310,
+          "text": "  double Fr_c[3];"
+        },
+        {
+          "line": 311,
+          "text": "  double Fr_elastic_mag = Kr_type * (rc_norm - ri_norm);"
+        },
+        {
+          "line": 312,
+          "text": "  double Fr_mag = Fr_elastic_mag;"
+        },
+        {
+          "line": 313,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_avg_force_sign",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 450,
+      "end_line": 480,
+      "note": "average_frame_forces: force2on1 = +Fr*rc_hat, force1on2 = -force2on1",
+      "sha256": "bc394c85a161d5cdd248479d6ecb5ca8a6e977e48c79021351497491dcaa1713",
+      "lines": [
+        {
+          "line": 450,
+          "text": "  MathExtra::scale3(Fr_mag, rc_hat, Fr_c);"
+        },
+        {
+          "line": 451,
+          "text": ""
+        },
+        {
+          "line": 452,
+          "text": "  if (rixrc_mag > EPSILON) {"
+        },
+        {
+          "line": 453,
+          "text": "    MathExtra::scale3(Fs_mag, s_hat, Fst_c);"
+        },
+        {
+          "line": 454,
+          "text": "    double Tst_mag = 0.5 * rc_norm * Fs_mag;"
+        },
+        {
+          "line": 455,
+          "text": "    MathExtra::scale3(Tst_mag, t_hat, Tst_c);"
+        },
+        {
+          "line": 456,
+          "text": "  }"
+        },
+        {
+          "line": 457,
+          "text": ""
+        },
+        {
+          "line": 458,
+          "text": "  MathExtra::scale3(Tt_mag, taxis, Tt_p);"
+        },
+        {
+          "line": 459,
+          "text": "  MathExtra::scale3(Tb_mag, baxis, Tb_p);"
+        },
+        {
+          "line": 460,
+          "text": ""
+        },
+        {
+          "line": 461,
+          "text": "  // Rotate torques to C frame"
+        },
+        {
+          "line": 462,
+          "text": "  double Tb_c[3], Tt_c[3];"
+        },
+        {
+          "line": 463,
+          "text": "  MathExtra::quatrotvec(qm, Tb_p, Tb_c);"
+        },
+        {
+          "line": 464,
+          "text": "  MathExtra::quatrotvec(qm, Tt_p, Tt_c);"
+        },
+        {
+          "line": 465,
+          "text": ""
+        },
+        {
+          "line": 466,
+          "text": "  // Total forces and torques in C frame"
+        },
+        {
+          "line": 467,
+          "text": "  double F1_c[3], T1_c[3], T2_c[3], Ttmp[3];"
+        },
+        {
+          "line": 468,
+          "text": "  MathExtra::add3(Fr_c, Fst_c, F1_c);"
+        },
+        {
+          "line": 469,
+          "text": "  MathExtra::add3(Tb_c, Tt_c, Ttmp);"
+        },
+        {
+          "line": 470,
+          "text": "  MathExtra::add3(Tst_c, Ttmp, T1_c);"
+        },
+        {
+          "line": 471,
+          "text": "  MathExtra::sub3(Tst_c, Ttmp, T2_c);"
+        },
+        {
+          "line": 472,
+          "text": ""
+        },
+        {
+          "line": 473,
+          "text": "  // Rotate to global frame"
+        },
+        {
+          "line": 474,
+          "text": "  double force2on1[3];"
+        },
+        {
+          "line": 475,
+          "text": "  MathExtra::quatrotvec(qcf, F1_c, force2on1);"
+        },
+        {
+          "line": 476,
+          "text": "  MathExtra::scale3(-1.0, force2on1, force1on2);"
+        },
+        {
+          "line": 477,
+          "text": ""
+        },
+        {
+          "line": 478,
+          "text": "  MathExtra::quatrotvec(qcf, T1_c, torque2on1);"
+        },
+        {
+          "line": 479,
+          "text": "  MathExtra::quatrotvec(qcf, T2_c, torque1on2);"
+        },
+        {
+          "line": 480,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_part_force_sign",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 548,
+      "end_line": 554,
+      "note": "particle_frame_forces: rb = -rf, Fr = Kr*(r_mag - r0_mag)",
+      "sha256": "6af4cda665e1098f4bed893c5fa490dc75fba6060a614fcbc836f082e33ef517",
+      "lines": [
+        {
+          "line": 548,
+          "text": "  // Calculate normal forces, rb = bond vector in particle 1's frame"
+        },
+        {
+          "line": 549,
+          "text": "  MathExtra::qconjugate(q2, q2inv);"
+        },
+        {
+          "line": 550,
+          "text": "  MathExtra::quatrotvec(q2inv, r, rb);"
+        },
+        {
+          "line": 551,
+          "text": "  MathExtra::negate3(rb); // Note, reverse of Mora & Wang and Alkuino et al."
+        },
+        {
+          "line": 552,
+          "text": "  MathExtra::scale3(-1.0, r0_neg, r0);"
+        },
+        {
+          "line": 553,
+          "text": "  Fr = Kr_type * (r_mag - r0_mag);"
+        },
+        {
+          "line": 554,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_part_force_out",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 690,
+      "end_line": 710,
+      "note": "particle_frame_forces: Fn = Fr*rb_hat -> force1on2 same sign as average",
+      "sha256": "e047ed84e04a0b29cade88fae48d3f3f998189d28c9cd7ed53bc91ee6a87c6d7",
+      "lines": [
+        {
+          "line": 690,
+          "text": "  // Calculate net radial/shear forces (after damping)"
+        },
+        {
+          "line": 691,
+          "text": ""
+        },
+        {
+          "line": 692,
+          "text": "  MathExtra::scale3(Fr * r_mag_inv, rb, Fn);"
+        },
+        {
+          "line": 693,
+          "text": "  MathExtra::scale3(Fr * r_mag_inv, rb, F_rot);"
+        },
+        {
+          "line": 694,
+          "text": "  MathExtra::scale3(Fs_mag, s, Fsrt);"
+        },
+        {
+          "line": 695,
+          "text": "  double Tst_mag = 0.5 * r_mag * Fs_mag;"
+        },
+        {
+          "line": 696,
+          "text": "  MathExtra::scale3(Tst_mag, t, Tst);"
+        },
+        {
+          "line": 697,
+          "text": ""
+        },
+        {
+          "line": 698,
+          "text": "  // Rotate forces/torques back to 1st particle's frame"
+        },
+        {
+          "line": 699,
+          "text": ""
+        },
+        {
+          "line": 700,
+          "text": "  MathExtra::quatrotvec(mq, Fsrp, Fsr);"
+        },
+        {
+          "line": 701,
+          "text": "  MathExtra::quatrotvec(mq, Tsrp, Tsr);"
+        },
+        {
+          "line": 702,
+          "text": "  MathExtra::quatrotvec(mq, Tbp, Tb);"
+        },
+        {
+          "line": 703,
+          "text": "  MathExtra::quatrotvec(mq, Ttp, Tt);"
+        },
+        {
+          "line": 704,
+          "text": ""
+        },
+        {
+          "line": 705,
+          "text": "  // Sum forces and calculate magnitudes"
+        },
+        {
+          "line": 706,
+          "text": "  F_rot[0] = Fn[0] + Fsrt[0] + Fsr[0];"
+        },
+        {
+          "line": 707,
+          "text": "  F_rot[1] = Fn[1] + Fsrt[1] + Fsr[1];"
+        },
+        {
+          "line": 708,
+          "text": "  F_rot[2] = Fn[2] + Fsrt[2] + Fsr[2];"
+        },
+        {
+          "line": 709,
+          "text": "  MathExtra::quatrotvec(q2, F_rot, force1on2);"
+        },
+        {
+          "line": 710,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_compute_virial_bug",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 861,
+      "end_line": 923,
+      "note": "rf=x[i2]-x[i1], f[i1]-=force1on2, f[i2]+=force1on2, ev_tally_xyz(-force1on2, +rf) -> INVERTED virial sign",
+      "sha256": "65b82c0f913cff9bf468221b47686551d60d90f83f1fe502fdbd2e039d195d48",
+      "lines": [
+        {
+          "line": 861,
+          "text": "    // ri points from i1 (lower tag) to i2 (higher tag)"
+        },
+        {
+          "line": 862,
+          "text": "    ri[0] = bondstore[n][1] * ri_norm;"
+        },
+        {
+          "line": 863,
+          "text": "    ri[1] = bondstore[n][2] * ri_norm;"
+        },
+        {
+          "line": 864,
+          "text": "    ri[2] = bondstore[n][3] * ri_norm;"
+        },
+        {
+          "line": 865,
+          "text": ""
+        },
+        {
+          "line": 866,
+          "text": "    // rf = x[i2] - x[i1]"
+        },
+        {
+          "line": 867,
+          "text": "    MathExtra::sub3(x[i2], x[i1], rf);"
+        },
+        {
+          "line": 868,
+          "text": ""
+        },
+        {
+          "line": 869,
+          "text": "    if (frame_style == AVERAGE) {"
+        },
+        {
+          "line": 870,
+          "text": "      breaking = average_frame_forces(i1, i2, type, ri, rf,"
+        },
+        {
+          "line": 871,
+          "text": "                                  force1on2, torque1on2, torque2on1, ebond, bondstore[n]);"
+        },
+        {
+          "line": 872,
+          "text": "    } else {"
+        },
+        {
+          "line": 873,
+          "text": "      breaking = particle_frame_forces(i1, i2, type, ri, rf,"
+        },
+        {
+          "line": 874,
+          "text": "                                force1on2, torque1on2, torque2on1, ebond, bondstore[n]);"
+        },
+        {
+          "line": 875,
+          "text": "    }"
+        },
+        {
+          "line": 876,
+          "text": ""
+        },
+        {
+          "line": 877,
+          "text": "    if (damping_style == DEM)"
+        },
+        {
+          "line": 878,
+          "text": "      dem_damping_forces(i1, i2, type, rf, force1on2, torque1on2, torque2on1);"
+        },
+        {
+          "line": 879,
+          "text": ""
+        },
+        {
+          "line": 880,
+          "text": "    if ((breaking >= 1.0) && break_flag) {"
+        },
+        {
+          "line": 881,
+          "text": "      bondlist[n][2] = 0;"
+        },
+        {
+          "line": 882,
+          "text": "      process_broken(i1, i2);"
+        },
+        {
+          "line": 883,
+          "text": "      continue;"
+        },
+        {
+          "line": 884,
+          "text": "    }"
+        },
+        {
+          "line": 885,
+          "text": ""
+        },
+        {
+          "line": 886,
+          "text": "    if (smooth_flag) {"
+        },
+        {
+          "line": 887,
+          "text": "      smooth = breaking * breaking;"
+        },
+        {
+          "line": 888,
+          "text": "      smooth = 1.0 - smooth * smooth;"
+        },
+        {
+          "line": 889,
+          "text": "    } else {"
+        },
+        {
+          "line": 890,
+          "text": "      smooth = 1.0;"
+        },
+        {
+          "line": 891,
+          "text": "    }"
+        },
+        {
+          "line": 892,
+          "text": ""
+        },
+        {
+          "line": 893,
+          "text": "    MathExtra::scale3(smooth, force1on2);"
+        },
+        {
+          "line": 894,
+          "text": ""
+        },
+        {
+          "line": 895,
+          "text": "    if (newton_bond || i1 < nlocal) {"
+        },
+        {
+          "line": 896,
+          "text": "      f[i1][0] -= force1on2[0];"
+        },
+        {
+          "line": 897,
+          "text": "      f[i1][1] -= force1on2[1];"
+        },
+        {
+          "line": 898,
+          "text": "      f[i1][2] -= force1on2[2];"
+        },
+        {
+          "line": 899,
+          "text": ""
+        },
+        {
+          "line": 900,
+          "text": "      MathExtra::scale3(smooth, torque2on1);"
+        },
+        {
+          "line": 901,
+          "text": "      torque[i1][0] += torque2on1[0];"
+        },
+        {
+          "line": 902,
+          "text": "      torque[i1][1] += torque2on1[1];"
+        },
+        {
+          "line": 903,
+          "text": "      torque[i1][2] += torque2on1[2];"
+        },
+        {
+          "line": 904,
+          "text": "    }"
+        },
+        {
+          "line": 905,
+          "text": ""
+        },
+        {
+          "line": 906,
+          "text": "    if (newton_bond || i2 < nlocal) {"
+        },
+        {
+          "line": 907,
+          "text": "      f[i2][0] += force1on2[0];"
+        },
+        {
+          "line": 908,
+          "text": "      f[i2][1] += force1on2[1];"
+        },
+        {
+          "line": 909,
+          "text": "      f[i2][2] += force1on2[2];"
+        },
+        {
+          "line": 910,
+          "text": ""
+        },
+        {
+          "line": 911,
+          "text": "      MathExtra::scale3(smooth, torque1on2);"
+        },
+        {
+          "line": 912,
+          "text": "      torque[i2][0] += torque1on2[0];"
+        },
+        {
+          "line": 913,
+          "text": "      torque[i2][1] += torque1on2[1];"
+        },
+        {
+          "line": 914,
+          "text": "      torque[i2][2] += torque1on2[2];"
+        },
+        {
+          "line": 915,
+          "text": "    }"
+        },
+        {
+          "line": 916,
+          "text": ""
+        },
+        {
+          "line": 917,
+          "text": "    if (evflag)"
+        },
+        {
+          "line": 918,
+          "text": "      ev_tally_xyz(i1, i2, nlocal, newton_bond, ebond, -force1on2[0], -force1on2[1],"
+        },
+        {
+          "line": 919,
+          "text": "                   -force1on2[2], rf[0], rf[1], rf[2]);"
+        },
+        {
+          "line": 920,
+          "text": "  }"
+        },
+        {
+          "line": 921,
+          "text": ""
+        },
+        {
+          "line": 922,
+          "text": "  post_compute();"
+        },
+        {
+          "line": 923,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_rotational_single_svector0",
+      "path": "src/BPM/bond_bpm_rotational.cpp",
+      "start_line": 1225,
+      "end_line": 1244,
+      "note": "single(): svector[0] = ri_norm (= b1 reference length r0)",
+      "sha256": "1362096ced73d0a071f176a4012482a69cf3972948938e444a119597e3c4069c",
+      "lines": [
+        {
+          "line": 1225,
+          "text": "  MathExtra::scale3(smooth, force1on2);"
+        },
+        {
+          "line": 1226,
+          "text": "  svector[0] = ri_norm;"
+        },
+        {
+          "line": 1227,
+          "text": "  if (flipped) {"
+        },
+        {
+          "line": 1228,
+          "text": "    svector[1] = -ri[0];"
+        },
+        {
+          "line": 1229,
+          "text": "    svector[2] = -ri[1];"
+        },
+        {
+          "line": 1230,
+          "text": "    svector[3] = -ri[2];"
+        },
+        {
+          "line": 1231,
+          "text": "    svector[4] = -force1on2[0];"
+        },
+        {
+          "line": 1232,
+          "text": "    svector[5] = -force1on2[1];"
+        },
+        {
+          "line": 1233,
+          "text": "    svector[6] = -force1on2[2];"
+        },
+        {
+          "line": 1234,
+          "text": "  } else {"
+        },
+        {
+          "line": 1235,
+          "text": "    svector[1] = ri[0];"
+        },
+        {
+          "line": 1236,
+          "text": "    svector[2] = ri[1];"
+        },
+        {
+          "line": 1237,
+          "text": "    svector[3] = ri[2];"
+        },
+        {
+          "line": 1238,
+          "text": "    svector[4] = force1on2[0];"
+        },
+        {
+          "line": 1239,
+          "text": "    svector[5] = force1on2[1];"
+        },
+        {
+          "line": 1240,
+          "text": "    svector[6] = force1on2[2];"
+        },
+        {
+          "line": 1241,
+          "text": "  }"
+        },
+        {
+          "line": 1242,
+          "text": ""
+        },
+        {
+          "line": 1243,
+          "text": "  return ebond;"
+        },
+        {
+          "line": 1244,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_store_local_fields",
+      "path": "src/BPM/bond_bpm.cpp",
+      "start_line": 230,
+      "end_line": 262,
+      "note": "store/local supports only id1, id2, time, x, y, z, x/ref, y/ref, z/ref (no dist/r0/ebond)",
+      "sha256": "d16c0266758747059fdd1f58c0021757fcdbf1d524deb6c55b0415b206030974",
+      "lines": [
+        {
+          "line": 230,
+          "text": "    if (strcmp(arg[iarg], \"store/local\") == 0) {"
+        },
+        {
+          "line": 231,
+          "text": "      nvalues = 0;"
+        },
+        {
+          "line": 232,
+          "text": "      id_fix_store_local = utils::strdup(arg[iarg + 1]);"
+        },
+        {
+          "line": 233,
+          "text": "      store_local_freq = utils::inumeric(FLERR, arg[iarg + 2], false, lmp);"
+        },
+        {
+          "line": 234,
+          "text": "      pack_choice = new FnPtrPack[narg - iarg - 1];"
+        },
+        {
+          "line": 235,
+          "text": "      iarg += 3;"
+        },
+        {
+          "line": 236,
+          "text": "      while (iarg < narg) {"
+        },
+        {
+          "line": 237,
+          "text": "        if (strcmp(arg[iarg], \"id1\") == 0) {"
+        },
+        {
+          "line": 238,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_id1;"
+        },
+        {
+          "line": 239,
+          "text": "        } else if (strcmp(arg[iarg], \"id2\") == 0) {"
+        },
+        {
+          "line": 240,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_id2;"
+        },
+        {
+          "line": 241,
+          "text": "        } else if (strcmp(arg[iarg], \"time\") == 0) {"
+        },
+        {
+          "line": 242,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_time;"
+        },
+        {
+          "line": 243,
+          "text": "        } else if (strcmp(arg[iarg], \"x\") == 0) {"
+        },
+        {
+          "line": 244,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_x;"
+        },
+        {
+          "line": 245,
+          "text": "        } else if (strcmp(arg[iarg], \"y\") == 0) {"
+        },
+        {
+          "line": 246,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_y;"
+        },
+        {
+          "line": 247,
+          "text": "        } else if (strcmp(arg[iarg], \"z\") == 0) {"
+        },
+        {
+          "line": 248,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_z;"
+        },
+        {
+          "line": 249,
+          "text": "        } else if (strcmp(arg[iarg], \"x/ref\") == 0) {"
+        },
+        {
+          "line": 250,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_x_ref;"
+        },
+        {
+          "line": 251,
+          "text": "          property_atom_flag = 1;"
+        },
+        {
+          "line": 252,
+          "text": "        } else if (strcmp(arg[iarg], \"y/ref\") == 0) {"
+        },
+        {
+          "line": 253,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_y_ref;"
+        },
+        {
+          "line": 254,
+          "text": "          property_atom_flag = 1;"
+        },
+        {
+          "line": 255,
+          "text": "        } else if (strcmp(arg[iarg], \"z/ref\") == 0) {"
+        },
+        {
+          "line": 256,
+          "text": "          pack_choice[nvalues++] = &BondBPM::pack_z_ref;"
+        },
+        {
+          "line": 257,
+          "text": "          property_atom_flag = 1;"
+        },
+        {
+          "line": 258,
+          "text": "        } else {"
+        },
+        {
+          "line": 259,
+          "text": "          break;"
+        },
+        {
+          "line": 260,
+          "text": "        }"
+        },
+        {
+          "line": 261,
+          "text": "        iarg++;"
+        },
+        {
+          "line": 262,
+          "text": "      }"
+        }
+      ]
+    },
+    {
+      "id": "bond_ev_tally_xyz",
+      "path": "src/bond.cpp",
+      "start_line": 262,
+      "end_line": 291,
+      "note": "Bond::ev_tally_xyz computes v[0..2] = delx*fx, dely*fy, delz*fz",
+      "sha256": "ccdd1834ec1f9ed00ffe4d47ce0b4781c98cdb15e9bfee90c7d7764f067652d3",
+      "lines": [
+        {
+          "line": 262,
+          "text": "void Bond::ev_tally_xyz(int i, int j, int nlocal, int newton_bond, double ebond, double fx,"
+        },
+        {
+          "line": 263,
+          "text": "                        double fy, double fz, double delx, double dely, double delz)"
+        },
+        {
+          "line": 264,
+          "text": "{"
+        },
+        {
+          "line": 265,
+          "text": "  double ebondhalf, v[6];"
+        },
+        {
+          "line": 266,
+          "text": ""
+        },
+        {
+          "line": 267,
+          "text": "  if (eflag_either) {"
+        },
+        {
+          "line": 268,
+          "text": "    if (eflag_global) {"
+        },
+        {
+          "line": 269,
+          "text": "      if (newton_bond) {"
+        },
+        {
+          "line": 270,
+          "text": "        energy += ebond;"
+        },
+        {
+          "line": 271,
+          "text": "      } else {"
+        },
+        {
+          "line": 272,
+          "text": "        ebondhalf = 0.5 * ebond;"
+        },
+        {
+          "line": 273,
+          "text": "        if (i < nlocal) energy += ebondhalf;"
+        },
+        {
+          "line": 274,
+          "text": "        if (j < nlocal) energy += ebondhalf;"
+        },
+        {
+          "line": 275,
+          "text": "      }"
+        },
+        {
+          "line": 276,
+          "text": "    }"
+        },
+        {
+          "line": 277,
+          "text": "    if (eflag_atom) {"
+        },
+        {
+          "line": 278,
+          "text": "      ebondhalf = 0.5 * ebond;"
+        },
+        {
+          "line": 279,
+          "text": "      if (newton_bond || i < nlocal) eatom[i] += ebondhalf;"
+        },
+        {
+          "line": 280,
+          "text": "      if (newton_bond || j < nlocal) eatom[j] += ebondhalf;"
+        },
+        {
+          "line": 281,
+          "text": "    }"
+        },
+        {
+          "line": 282,
+          "text": "  }"
+        },
+        {
+          "line": 283,
+          "text": ""
+        },
+        {
+          "line": 284,
+          "text": "  if (vflag_either) {"
+        },
+        {
+          "line": 285,
+          "text": "    v[0] = delx * fx;"
+        },
+        {
+          "line": 286,
+          "text": "    v[1] = dely * fy;"
+        },
+        {
+          "line": 287,
+          "text": "    v[2] = delz * fz;"
+        },
+        {
+          "line": 288,
+          "text": "    v[3] = delx * fy;"
+        },
+        {
+          "line": 289,
+          "text": "    v[4] = delx * fz;"
+        },
+        {
+          "line": 290,
+          "text": "    v[5] = dely * fz;"
+        },
+        {
+          "line": 291,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "bond_harmonic_virial_ref",
+      "path": "src/MOLECULE/bond_harmonic.cpp",
+      "start_line": 68,
+      "end_line": 101,
+      "note": "Reference: del=x[i1]-x[i2], f[i1]+=del*fbond, ev_tally -> tension virial < 0",
+      "sha256": "35056192c3cd5e85c781e921a79640623e58e326b81cd18ed2ae1f61be226319",
+      "lines": [
+        {
+          "line": 68,
+          "text": "    delx = x[i1][0] - x[i2][0];"
+        },
+        {
+          "line": 69,
+          "text": "    dely = x[i1][1] - x[i2][1];"
+        },
+        {
+          "line": 70,
+          "text": "    delz = x[i1][2] - x[i2][2];"
+        },
+        {
+          "line": 71,
+          "text": ""
+        },
+        {
+          "line": 72,
+          "text": "    rsq = delx * delx + dely * dely + delz * delz;"
+        },
+        {
+          "line": 73,
+          "text": "    r = sqrt(rsq);"
+        },
+        {
+          "line": 74,
+          "text": "    dr = r - r0[type];"
+        },
+        {
+          "line": 75,
+          "text": "    rk = k[type] * dr;"
+        },
+        {
+          "line": 76,
+          "text": ""
+        },
+        {
+          "line": 77,
+          "text": "    // force & energy"
+        },
+        {
+          "line": 78,
+          "text": ""
+        },
+        {
+          "line": 79,
+          "text": "    if (r > 0.0)"
+        },
+        {
+          "line": 80,
+          "text": "      fbond = -2.0 * rk / r;"
+        },
+        {
+          "line": 81,
+          "text": "    else"
+        },
+        {
+          "line": 82,
+          "text": "      fbond = 0.0;"
+        },
+        {
+          "line": 83,
+          "text": ""
+        },
+        {
+          "line": 84,
+          "text": "    if (eflag) ebond = rk * dr;"
+        },
+        {
+          "line": 85,
+          "text": ""
+        },
+        {
+          "line": 86,
+          "text": "    // apply force to each of 2 atoms"
+        },
+        {
+          "line": 87,
+          "text": ""
+        },
+        {
+          "line": 88,
+          "text": "    if (newton_bond || i1 < nlocal) {"
+        },
+        {
+          "line": 89,
+          "text": "      f[i1][0] += delx * fbond;"
+        },
+        {
+          "line": 90,
+          "text": "      f[i1][1] += dely * fbond;"
+        },
+        {
+          "line": 91,
+          "text": "      f[i1][2] += delz * fbond;"
+        },
+        {
+          "line": 92,
+          "text": "    }"
+        },
+        {
+          "line": 93,
+          "text": ""
+        },
+        {
+          "line": 94,
+          "text": "    if (newton_bond || i2 < nlocal) {"
+        },
+        {
+          "line": 95,
+          "text": "      f[i2][0] -= delx * fbond;"
+        },
+        {
+          "line": 96,
+          "text": "      f[i2][1] -= dely * fbond;"
+        },
+        {
+          "line": 97,
+          "text": "      f[i2][2] -= delz * fbond;"
+        },
+        {
+          "line": 98,
+          "text": "    }"
+        },
+        {
+          "line": 99,
+          "text": ""
+        },
+        {
+          "line": 100,
+          "text": "    if (evflag) ev_tally(i1, i2, nlocal, newton_bond, ebond, fbond, delx, dely, delz);"
+        },
+        {
+          "line": 101,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "bond_bpm_spring_virial_ref",
+      "path": "src/BPM/bond_bpm_spring.cpp",
+      "start_line": 193,
+      "end_line": 267,
+      "note": "Reference: del=x[i1]-x[i2], f[i1]+=del*fbond, ev_tally -> tension virial < 0",
+      "sha256": "e07cb65adf42cf3408895a417bcefdf3b553f5b9c67354ca7eb328f7cedd3dda",
+      "lines": [
+        {
+          "line": 193,
+          "text": "    delx = x[i1][0] - x[i2][0];"
+        },
+        {
+          "line": 194,
+          "text": "    dely = x[i1][1] - x[i2][1];"
+        },
+        {
+          "line": 195,
+          "text": "    delz = x[i1][2] - x[i2][2];"
+        },
+        {
+          "line": 196,
+          "text": ""
+        },
+        {
+          "line": 197,
+          "text": "    rsq = delx * delx + dely * dely + delz * delz;"
+        },
+        {
+          "line": 198,
+          "text": "    r = sqrt(rsq);"
+        },
+        {
+          "line": 199,
+          "text": ""
+        },
+        {
+          "line": 200,
+          "text": "    // If bond hasn't been set (should be initialized to zero)"
+        },
+        {
+          "line": 201,
+          "text": "    r0 = bondstore[n][0];"
+        },
+        {
+          "line": 202,
+          "text": "    if (r0 < EPSILON || std::isnan(r0)) {"
+        },
+        {
+          "line": 203,
+          "text": "      r0 = bondstore[n][0] = r;"
+        },
+        {
+          "line": 204,
+          "text": "      process_new(n, i1, i2);"
+        },
+        {
+          "line": 205,
+          "text": "    }"
+        },
+        {
+          "line": 206,
+          "text": ""
+        },
+        {
+          "line": 207,
+          "text": "    e = (r - r0) / r0;"
+        },
+        {
+          "line": 208,
+          "text": ""
+        },
+        {
+          "line": 209,
+          "text": "    if ((fabs(e) > ecrit[type]) && allow_breaks) {"
+        },
+        {
+          "line": 210,
+          "text": "      bondlist[n][2] = 0;"
+        },
+        {
+          "line": 211,
+          "text": "      process_broken(i1, i2);"
+        },
+        {
+          "line": 212,
+          "text": ""
+        },
+        {
+          "line": 213,
+          "text": "      if (volume_flag) {"
+        },
+        {
+          "line": 214,
+          "text": "        bond_change_flag = 1;"
+        },
+        {
+          "line": 215,
+          "text": "        vol_temp = r0 * r0;"
+        },
+        {
+          "line": 216,
+          "text": "        if (dim == 3) vol_temp *= r0;"
+        },
+        {
+          "line": 217,
+          "text": "        if (newton_bond || i1 < nlocal) dvol0[i1] -= vol_temp;"
+        },
+        {
+          "line": 218,
+          "text": "        if (newton_bond || i2 < nlocal) dvol0[i2] -= vol_temp;"
+        },
+        {
+          "line": 219,
+          "text": "      }"
+        },
+        {
+          "line": 220,
+          "text": ""
+        },
+        {
+          "line": 221,
+          "text": "      continue;"
+        },
+        {
+          "line": 222,
+          "text": "    }"
+        },
+        {
+          "line": 223,
+          "text": ""
+        },
+        {
+          "line": 224,
+          "text": "    rinv = 1.0 / r;"
+        },
+        {
+          "line": 225,
+          "text": "    if (normalize_flag)"
+        },
+        {
+          "line": 226,
+          "text": "      fbond = -k[type] * e;"
+        },
+        {
+          "line": 227,
+          "text": "    else"
+        },
+        {
+          "line": 228,
+          "text": "      fbond = -k[type] * (r - r0);"
+        },
+        {
+          "line": 229,
+          "text": ""
+        },
+        {
+          "line": 230,
+          "text": "    if (eflag) ebond = -0.5 * fbond * (r - r0);"
+        },
+        {
+          "line": 231,
+          "text": ""
+        },
+        {
+          "line": 232,
+          "text": "    if (volume_flag) {"
+        },
+        {
+          "line": 233,
+          "text": "      vol_sum = vol[i1] + vol[i2];"
+        },
+        {
+          "line": 234,
+          "text": "      vol0_sum = vol0[i1] + vol0[i2];"
+        },
+        {
+          "line": 235,
+          "text": "      fbond += av[type] * (pow(vol_sum / vol0_sum, invdim) - 1.0 - e);"
+        },
+        {
+          "line": 236,
+          "text": "    }"
+        },
+        {
+          "line": 237,
+          "text": ""
+        },
+        {
+          "line": 238,
+          "text": "    delvx = v[i1][0] - v[i2][0];"
+        },
+        {
+          "line": 239,
+          "text": "    delvy = v[i1][1] - v[i2][1];"
+        },
+        {
+          "line": 240,
+          "text": "    delvz = v[i1][2] - v[i2][2];"
+        },
+        {
+          "line": 241,
+          "text": "    dot = delx * delvx + dely * delvy + delz * delvz;"
+        },
+        {
+          "line": 242,
+          "text": "    fbond -= gamma[type] * dot * rinv;"
+        },
+        {
+          "line": 243,
+          "text": "    fbond *= rinv;"
+        },
+        {
+          "line": 244,
+          "text": ""
+        },
+        {
+          "line": 245,
+          "text": "    if (smooth_flag) {"
+        },
+        {
+          "line": 246,
+          "text": "      smooth = (r - r0) / (r0 * ecrit[type]);"
+        },
+        {
+          "line": 247,
+          "text": "      smooth *= smooth;"
+        },
+        {
+          "line": 248,
+          "text": "      smooth *= smooth;"
+        },
+        {
+          "line": 249,
+          "text": "      smooth *= smooth;"
+        },
+        {
+          "line": 250,
+          "text": "      smooth = 1 - smooth;"
+        },
+        {
+          "line": 251,
+          "text": "      fbond *= smooth;"
+        },
+        {
+          "line": 252,
+          "text": "    }"
+        },
+        {
+          "line": 253,
+          "text": ""
+        },
+        {
+          "line": 254,
+          "text": "    if (newton_bond || i1 < nlocal) {"
+        },
+        {
+          "line": 255,
+          "text": "      f[i1][0] += delx * fbond;"
+        },
+        {
+          "line": 256,
+          "text": "      f[i1][1] += dely * fbond;"
+        },
+        {
+          "line": 257,
+          "text": "      f[i1][2] += delz * fbond;"
+        },
+        {
+          "line": 258,
+          "text": "    }"
+        },
+        {
+          "line": 259,
+          "text": ""
+        },
+        {
+          "line": 260,
+          "text": "    if (newton_bond || i2 < nlocal) {"
+        },
+        {
+          "line": 261,
+          "text": "      f[i2][0] -= delx * fbond;"
+        },
+        {
+          "line": 262,
+          "text": "      f[i2][1] -= dely * fbond;"
+        },
+        {
+          "line": 263,
+          "text": "      f[i2][2] -= delz * fbond;"
+        },
+        {
+          "line": 264,
+          "text": "    }"
+        },
+        {
+          "line": 265,
+          "text": ""
+        },
+        {
+          "line": 266,
+          "text": "    if (evflag) ev_tally(i1, i2, nlocal, newton_bond, ebond, fbond, delx, dely, delz);"
+        },
+        {
+          "line": 267,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "pair_zero_compute",
+      "path": "src/pair_zero.cpp",
+      "start_line": 54,
+      "end_line": 117,
+      "note": "PairZero::compute applies 0 force/virial; cut_global sets ghost/neighbor cutoff",
+      "sha256": "5730fdcd45b66175bcc67e869c69e0cc0b305093b11a12b8b8217a7478cab4cf",
+      "lines": [
+        {
+          "line": 54,
+          "text": "void PairZero::compute(int eflag, int vflag)"
+        },
+        {
+          "line": 55,
+          "text": "{"
+        },
+        {
+          "line": 56,
+          "text": "  ev_init(eflag, vflag);"
+        },
+        {
+          "line": 57,
+          "text": "  if (vflag_fdotr) virial_fdotr_compute();"
+        },
+        {
+          "line": 58,
+          "text": "}"
+        },
+        {
+          "line": 59,
+          "text": ""
+        },
+        {
+          "line": 60,
+          "text": "/* ---------------------------------------------------------------------- */"
+        },
+        {
+          "line": 61,
+          "text": ""
+        },
+        {
+          "line": 62,
+          "text": "void PairZero::compute_outer(int eflag, int vflag)"
+        },
+        {
+          "line": 63,
+          "text": "{"
+        },
+        {
+          "line": 64,
+          "text": "  ev_init(eflag, vflag);"
+        },
+        {
+          "line": 65,
+          "text": "}"
+        },
+        {
+          "line": 66,
+          "text": ""
+        },
+        {
+          "line": 67,
+          "text": "/* ----------------------------------------------------------------------"
+        },
+        {
+          "line": 68,
+          "text": "   allocate all arrays"
+        },
+        {
+          "line": 69,
+          "text": "------------------------------------------------------------------------- */"
+        },
+        {
+          "line": 70,
+          "text": ""
+        },
+        {
+          "line": 71,
+          "text": "void PairZero::allocate()"
+        },
+        {
+          "line": 72,
+          "text": "{"
+        },
+        {
+          "line": 73,
+          "text": "  allocated = 1;"
+        },
+        {
+          "line": 74,
+          "text": "  int np1 = atom->ntypes + 1;"
+        },
+        {
+          "line": 75,
+          "text": ""
+        },
+        {
+          "line": 76,
+          "text": "  memory->create(setflag, np1, np1, \"pair:setflag\");"
+        },
+        {
+          "line": 77,
+          "text": "  for (int i = 1; i < np1; i++)"
+        },
+        {
+          "line": 78,
+          "text": "    for (int j = i; j < np1; j++) setflag[i][j] = 0;"
+        },
+        {
+          "line": 79,
+          "text": ""
+        },
+        {
+          "line": 80,
+          "text": "  memory->create(cutsq, np1, np1, \"pair:cutsq\");"
+        },
+        {
+          "line": 81,
+          "text": "  memory->create(cut, np1, np1, \"pair:cut\");"
+        },
+        {
+          "line": 82,
+          "text": "}"
+        },
+        {
+          "line": 83,
+          "text": ""
+        },
+        {
+          "line": 84,
+          "text": "/* ----------------------------------------------------------------------"
+        },
+        {
+          "line": 85,
+          "text": "   global settings"
+        },
+        {
+          "line": 86,
+          "text": "------------------------------------------------------------------------- */"
+        },
+        {
+          "line": 87,
+          "text": ""
+        },
+        {
+          "line": 88,
+          "text": "void PairZero::settings(int narg, char **arg)"
+        },
+        {
+          "line": 89,
+          "text": "{"
+        },
+        {
+          "line": 90,
+          "text": "  if (narg < 1) utils::missing_cmd_args(FLERR, \"pair_style zero\", error);"
+        },
+        {
+          "line": 91,
+          "text": ""
+        },
+        {
+          "line": 92,
+          "text": "  cut_global = utils::numeric(FLERR, arg[0], false, lmp);"
+        },
+        {
+          "line": 93,
+          "text": ""
+        },
+        {
+          "line": 94,
+          "text": "  // reset to defaults"
+        },
+        {
+          "line": 95,
+          "text": "  coeffflag = 1;"
+        },
+        {
+          "line": 96,
+          "text": "  fullneighflag = 0;"
+        },
+        {
+          "line": 97,
+          "text": ""
+        },
+        {
+          "line": 98,
+          "text": "  int iarg = 1;"
+        },
+        {
+          "line": 99,
+          "text": "  while (iarg < narg) {"
+        },
+        {
+          "line": 100,
+          "text": "    if (strcmp(\"nocoeff\", arg[iarg]) == 0) {"
+        },
+        {
+          "line": 101,
+          "text": "      coeffflag = 0;"
+        },
+        {
+          "line": 102,
+          "text": "      ++iarg;"
+        },
+        {
+          "line": 103,
+          "text": "    } else if (strcmp(\"full\", arg[iarg]) == 0) {"
+        },
+        {
+          "line": 104,
+          "text": "      fullneighflag = 1;"
+        },
+        {
+          "line": 105,
+          "text": "      ++iarg;"
+        },
+        {
+          "line": 106,
+          "text": "    } else"
+        },
+        {
+          "line": 107,
+          "text": "      error->all(FLERR, \"Unknown pair style zero option {}\", arg[iarg]);"
+        },
+        {
+          "line": 108,
+          "text": "  }"
+        },
+        {
+          "line": 109,
+          "text": ""
+        },
+        {
+          "line": 110,
+          "text": "  // reset cutoffs that have been explicitly set"
+        },
+        {
+          "line": 111,
+          "text": ""
+        },
+        {
+          "line": 112,
+          "text": "  if (allocated) {"
+        },
+        {
+          "line": 113,
+          "text": "    int i, j;"
+        },
+        {
+          "line": 114,
+          "text": "    for (i = 1; i <= atom->ntypes; i++)"
+        },
+        {
+          "line": 115,
+          "text": "      for (j = i + 1; j <= atom->ntypes; j++) cut[i][j] = cut_global;"
+        },
+        {
+          "line": 116,
+          "text": "  }"
+        },
+        {
+          "line": 117,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_defaults_and_checks",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 50,
+      "end_line": 55,
+      "note": "Default bulkmodulus=10.0 (in pressure units, i.e. 10 kPa in micro units!), allremap=1",
+      "sha256": "357cac1a9b8f107a8e5042a2b7740a1dbabf99ccd7d3f2a86dc3d40ba8cea28e",
+      "lines": [
+        {
+          "line": 50,
+          "text": "  // default values"
+        },
+        {
+          "line": 51,
+          "text": ""
+        },
+        {
+          "line": 52,
+          "text": "  pcouple = NONE;"
+        },
+        {
+          "line": 53,
+          "text": "  bulkmodulus = 10.0;"
+        },
+        {
+          "line": 54,
+          "text": "  allremap = 1;"
+        },
+        {
+          "line": 55,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_modulus_check",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 133,
+      "end_line": 146,
+      "note": "Rejects bulkmodulus <= 0.0; dilate all/partial",
+      "sha256": "aac9b225eb8d746c80acf6e4849b9981702da0bae0c51b3a6ad8e9961c2380b6",
+      "lines": [
+        {
+          "line": 133,
+          "text": "    } else if (strcmp(arg[iarg], \"modulus\") == 0) {"
+        },
+        {
+          "line": 134,
+          "text": "      if (iarg + 2 > narg) error->all(FLERR, \"Illegal fix press/berendsen command\");"
+        },
+        {
+          "line": 135,
+          "text": "      bulkmodulus = utils::numeric(FLERR, arg[iarg + 1], false, lmp);"
+        },
+        {
+          "line": 136,
+          "text": "      if (bulkmodulus <= 0.0) error->all(FLERR, \"Illegal fix press/berendsen command\");"
+        },
+        {
+          "line": 137,
+          "text": "      iarg += 2;"
+        },
+        {
+          "line": 138,
+          "text": "    } else if (strcmp(arg[iarg], \"dilate\") == 0) {"
+        },
+        {
+          "line": 139,
+          "text": "      if (iarg + 2 > narg) error->all(FLERR, \"Illegal fix press/berendsen command\");"
+        },
+        {
+          "line": 140,
+          "text": "      if (strcmp(arg[iarg + 1], \"all\") == 0)"
+        },
+        {
+          "line": 141,
+          "text": "        allremap = 1;"
+        },
+        {
+          "line": 142,
+          "text": "      else if (strcmp(arg[iarg + 1], \"partial\") == 0)"
+        },
+        {
+          "line": 143,
+          "text": "        allremap = 0;"
+        },
+        {
+          "line": 144,
+          "text": "      else"
+        },
+        {
+          "line": 145,
+          "text": "        error->all(FLERR, \"Illegal fix press/berendsen command\");"
+        },
+        {
+          "line": 146,
+          "text": "      iarg += 2;"
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_period_and_computes",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 195,
+      "end_line": 227,
+      "note": "Rejects p_period <= 0.0; creates default temp+pressure computes (includes KE)",
+      "sha256": "89bdb0b58f954a2045cad83951b841d2e854f5e2187145ad308d5f957d8c2669",
+      "lines": [
+        {
+          "line": 195,
+          "text": "  if ((p_flag[0] && p_period[0] <= 0.0) || (p_flag[1] && p_period[1] <= 0.0) ||"
+        },
+        {
+          "line": 196,
+          "text": "      (p_flag[2] && p_period[2] <= 0.0))"
+        },
+        {
+          "line": 197,
+          "text": "    error->all(FLERR, \"Fix press/berendsen damping parameters must be > 0.0\");"
+        },
+        {
+          "line": 198,
+          "text": ""
+        },
+        {
+          "line": 199,
+          "text": "  if (p_flag[0]) box_change |= BOX_CHANGE_X;"
+        },
+        {
+          "line": 200,
+          "text": "  if (p_flag[1]) box_change |= BOX_CHANGE_Y;"
+        },
+        {
+          "line": 201,
+          "text": "  if (p_flag[2]) box_change |= BOX_CHANGE_Z;"
+        },
+        {
+          "line": 202,
+          "text": ""
+        },
+        {
+          "line": 203,
+          "text": "  // pstyle = ISO if XYZ coupling or XY coupling in 2d -> 1 dof"
+        },
+        {
+          "line": 204,
+          "text": "  // else pstyle = ANISO -> 3 dof"
+        },
+        {
+          "line": 205,
+          "text": ""
+        },
+        {
+          "line": 206,
+          "text": "  if (pcouple == XYZ || (dimension == 2 && pcouple == XY))"
+        },
+        {
+          "line": 207,
+          "text": "    pstyle = ISO;"
+        },
+        {
+          "line": 208,
+          "text": "  else"
+        },
+        {
+          "line": 209,
+          "text": "    pstyle = ANISO;"
+        },
+        {
+          "line": 210,
+          "text": ""
+        },
+        {
+          "line": 211,
+          "text": "  // create a new compute temp style"
+        },
+        {
+          "line": 212,
+          "text": "  // id = fix-ID + temp"
+        },
+        {
+          "line": 213,
+          "text": "  // compute group = all since pressure is always global (group all)"
+        },
+        {
+          "line": 214,
+          "text": "  //   and thus its KE/temperature contribution should use group all"
+        },
+        {
+          "line": 215,
+          "text": ""
+        },
+        {
+          "line": 216,
+          "text": "  id_temp = utils::strdup(std::string(id) + \"_temp\");"
+        },
+        {
+          "line": 217,
+          "text": "  modify->add_compute(fmt::format(\"{} all temp\", id_temp));"
+        },
+        {
+          "line": 218,
+          "text": "  tflag = 1;"
+        },
+        {
+          "line": 219,
+          "text": ""
+        },
+        {
+          "line": 220,
+          "text": "  // create a new compute pressure style"
+        },
+        {
+          "line": 221,
+          "text": "  // id = fix-ID + press, compute group = all"
+        },
+        {
+          "line": 222,
+          "text": "  // pass id_temp as 4th arg to pressure constructor"
+        },
+        {
+          "line": 223,
+          "text": ""
+        },
+        {
+          "line": 224,
+          "text": "  id_press = utils::strdup(std::string(id) + \"_press\");"
+        },
+        {
+          "line": 225,
+          "text": "  modify->add_compute(fmt::format(\"{} all pressure {}\", id_press, id_temp));"
+        },
+        {
+          "line": 226,
+          "text": "  pflag = 1;"
+        },
+        {
+          "line": 227,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_end_of_step",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 317,
+      "end_line": 350,
+      "note": "dilation[i] = pow(1 - dt/p_period*(p_target - p_current)/bulkmodulus, 1/3) -> unstable if P_current sign inverted",
+      "sha256": "4fcbfb6732762239ca4b79ab78181c7f8c07ad9ed90fdd60898c7f28a479dbed",
+      "lines": [
+        {
+          "line": 317,
+          "text": "void FixPressBerendsen::end_of_step()"
+        },
+        {
+          "line": 318,
+          "text": "{"
+        },
+        {
+          "line": 319,
+          "text": "  // compute new T,P"
+        },
+        {
+          "line": 320,
+          "text": ""
+        },
+        {
+          "line": 321,
+          "text": "  if (pstyle == ISO) {"
+        },
+        {
+          "line": 322,
+          "text": "    temperature->compute_scalar();"
+        },
+        {
+          "line": 323,
+          "text": "    pressure->compute_scalar();"
+        },
+        {
+          "line": 324,
+          "text": "  } else {"
+        },
+        {
+          "line": 325,
+          "text": "    temperature->compute_vector();"
+        },
+        {
+          "line": 326,
+          "text": "    pressure->compute_vector();"
+        },
+        {
+          "line": 327,
+          "text": "  }"
+        },
+        {
+          "line": 328,
+          "text": "  couple();"
+        },
+        {
+          "line": 329,
+          "text": ""
+        },
+        {
+          "line": 330,
+          "text": "  double delta = update->ntimestep - update->beginstep;"
+        },
+        {
+          "line": 331,
+          "text": "  if (delta != 0.0) delta /= update->endstep - update->beginstep;"
+        },
+        {
+          "line": 332,
+          "text": ""
+        },
+        {
+          "line": 333,
+          "text": "  for (int i = 0; i < 3; i++) {"
+        },
+        {
+          "line": 334,
+          "text": "    if (p_flag[i]) {"
+        },
+        {
+          "line": 335,
+          "text": "      p_target[i] = p_start[i] + delta * (p_stop[i] - p_start[i]);"
+        },
+        {
+          "line": 336,
+          "text": "      dilation[i] = pow(1.0 - update->dt / p_period[i] * (p_target[i] - p_current[i]) / bulkmodulus,"
+        },
+        {
+          "line": 337,
+          "text": "                        1.0 / 3.0);"
+        },
+        {
+          "line": 338,
+          "text": "    }"
+        },
+        {
+          "line": 339,
+          "text": "  }"
+        },
+        {
+          "line": 340,
+          "text": ""
+        },
+        {
+          "line": 341,
+          "text": "  // remap simulation box and atoms"
+        },
+        {
+          "line": 342,
+          "text": "  // redo KSpace coeffs since volume has changed"
+        },
+        {
+          "line": 343,
+          "text": ""
+        },
+        {
+          "line": 344,
+          "text": "  remap();"
+        },
+        {
+          "line": 345,
+          "text": "  if (kspace_flag) force->kspace->setup();"
+        },
+        {
+          "line": 346,
+          "text": ""
+        },
+        {
+          "line": 347,
+          "text": "  // trigger virial computation on next timestep"
+        },
+        {
+          "line": 348,
+          "text": ""
+        },
+        {
+          "line": 349,
+          "text": "  pressure->addstep(update->ntimestep + 1);"
+        },
+        {
+          "line": 350,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_remap",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 388,
+      "end_line": 433,
+      "note": "remap() rescales box and atom x (all or group) without modifying bond history or quat",
+      "sha256": "40464aef2dc9363746328a2ac816531245f8e52c0d65a2746ab3631a8899411a",
+      "lines": [
+        {
+          "line": 388,
+          "text": "void FixPressBerendsen::remap()"
+        },
+        {
+          "line": 389,
+          "text": "{"
+        },
+        {
+          "line": 390,
+          "text": "  int i;"
+        },
+        {
+          "line": 391,
+          "text": "  double oldlo, oldhi, ctr;"
+        },
+        {
+          "line": 392,
+          "text": ""
+        },
+        {
+          "line": 393,
+          "text": "  double **x = atom->x;"
+        },
+        {
+          "line": 394,
+          "text": "  int *mask = atom->mask;"
+        },
+        {
+          "line": 395,
+          "text": "  int nlocal = atom->nlocal;"
+        },
+        {
+          "line": 396,
+          "text": ""
+        },
+        {
+          "line": 397,
+          "text": "  // convert pertinent atoms and rigid bodies to lamda coords"
+        },
+        {
+          "line": 398,
+          "text": ""
+        },
+        {
+          "line": 399,
+          "text": "  if (allremap)"
+        },
+        {
+          "line": 400,
+          "text": "    domain->x2lamda(nlocal);"
+        },
+        {
+          "line": 401,
+          "text": "  else {"
+        },
+        {
+          "line": 402,
+          "text": "    for (i = 0; i < nlocal; i++)"
+        },
+        {
+          "line": 403,
+          "text": "      if (mask[i] & groupbit) domain->x2lamda(x[i], x[i]);"
+        },
+        {
+          "line": 404,
+          "text": "  }"
+        },
+        {
+          "line": 405,
+          "text": ""
+        },
+        {
+          "line": 406,
+          "text": "  for (auto &ifix : rfix) ifix->deform(0);"
+        },
+        {
+          "line": 407,
+          "text": ""
+        },
+        {
+          "line": 408,
+          "text": "  // reset global and local box to new size/shape"
+        },
+        {
+          "line": 409,
+          "text": ""
+        },
+        {
+          "line": 410,
+          "text": "  for (i = 0; i < 3; i++) {"
+        },
+        {
+          "line": 411,
+          "text": "    if (p_flag[i]) {"
+        },
+        {
+          "line": 412,
+          "text": "      oldlo = domain->boxlo[i];"
+        },
+        {
+          "line": 413,
+          "text": "      oldhi = domain->boxhi[i];"
+        },
+        {
+          "line": 414,
+          "text": "      ctr = 0.5 * (oldlo + oldhi);"
+        },
+        {
+          "line": 415,
+          "text": "      domain->boxlo[i] = (oldlo - ctr) * dilation[i] + ctr;"
+        },
+        {
+          "line": 416,
+          "text": "      domain->boxhi[i] = (oldhi - ctr) * dilation[i] + ctr;"
+        },
+        {
+          "line": 417,
+          "text": "    }"
+        },
+        {
+          "line": 418,
+          "text": "  }"
+        },
+        {
+          "line": 419,
+          "text": ""
+        },
+        {
+          "line": 420,
+          "text": "  domain->set_global_box();"
+        },
+        {
+          "line": 421,
+          "text": "  domain->set_local_box();"
+        },
+        {
+          "line": 422,
+          "text": ""
+        },
+        {
+          "line": 423,
+          "text": "  // convert pertinent atoms and rigid bodies back to box coords"
+        },
+        {
+          "line": 424,
+          "text": ""
+        },
+        {
+          "line": 425,
+          "text": "  if (allremap)"
+        },
+        {
+          "line": 426,
+          "text": "    domain->lamda2x(nlocal);"
+        },
+        {
+          "line": 427,
+          "text": "  else {"
+        },
+        {
+          "line": 428,
+          "text": "    for (i = 0; i < nlocal; i++)"
+        },
+        {
+          "line": 429,
+          "text": "      if (mask[i] & groupbit) domain->lamda2x(x[i], x[i]);"
+        },
+        {
+          "line": 430,
+          "text": "  }"
+        },
+        {
+          "line": 431,
+          "text": ""
+        },
+        {
+          "line": 432,
+          "text": "  for (auto &ifix : rfix) ifix->deform(1);"
+        },
+        {
+          "line": 433,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "fix_press_berendsen_modify_press",
+      "path": "src/fix_press_berendsen.cpp",
+      "start_line": 467,
+      "end_line": 482,
+      "note": "fix_modify press requires compute with pressflag != 0 (rejects variables/non-pressure computes)",
+      "sha256": "5d3e88127882a7f113470fa86458f0338cc368ae2df5a246e19ef8a4c8dbd227",
+      "lines": [
+        {
+          "line": 467,
+          "text": "  } else if (strcmp(arg[0], \"press\") == 0) {"
+        },
+        {
+          "line": 468,
+          "text": "    if (narg < 2) error->all(FLERR, \"Illegal fix_modify command\");"
+        },
+        {
+          "line": 469,
+          "text": "    if (pflag) {"
+        },
+        {
+          "line": 470,
+          "text": "      modify->delete_compute(id_press);"
+        },
+        {
+          "line": 471,
+          "text": "      pflag = 0;"
+        },
+        {
+          "line": 472,
+          "text": "    }"
+        },
+        {
+          "line": 473,
+          "text": "    delete[] id_press;"
+        },
+        {
+          "line": 474,
+          "text": "    id_press = utils::strdup(arg[1]);"
+        },
+        {
+          "line": 475,
+          "text": ""
+        },
+        {
+          "line": 476,
+          "text": "    pressure = modify->get_compute_by_id(arg[1]);"
+        },
+        {
+          "line": 477,
+          "text": "    if (!pressure) error->all(FLERR, \"Could not find fix_modify pressure compute ID: {}\", arg[1]);"
+        },
+        {
+          "line": 478,
+          "text": "    if (pressure->pressflag == 0)"
+        },
+        {
+          "line": 479,
+          "text": "      error->all(FLERR, \"Fix_modify pressure compute {} does not compute pressure\", arg[1]);"
+        },
+        {
+          "line": 480,
+          "text": "    return 2;"
+        },
+        {
+          "line": 481,
+          "text": "  }"
+        },
+        {
+          "line": 482,
+          "text": "  return 0;"
+        }
+      ]
+    },
+    {
+      "id": "fix_nh_barostat_sign",
+      "path": "src/fix_nh.cpp",
+      "start_line": 2555,
+      "end_line": 2562,
+      "note": "fix npt: f_omega = (p_current - p_hydro)*V/... -> same instability if P_current sign inverted",
+      "sha256": "2c3a3eaa2aa7061b666d1d37f35e826b0b868baff6b4b9ee059601a7aadbf895",
+      "lines": [
+        {
+          "line": 2555,
+          "text": "  for (int i = 0; i < 3; i++)"
+        },
+        {
+          "line": 2556,
+          "text": "    if (p_flag[i]) {"
+        },
+        {
+          "line": 2557,
+          "text": "      f_omega = (p_current[i]-p_hydro)*volume /"
+        },
+        {
+          "line": 2558,
+          "text": "        (omega_mass[i] * nktv2p) + mtk_term1 / omega_mass[i];"
+        },
+        {
+          "line": 2559,
+          "text": "      if (deviatoric_flag) f_omega -= fdev[i]/(omega_mass[i] * nktv2p);"
+        },
+        {
+          "line": 2560,
+          "text": "      omega_dot[i] += f_omega*dthalf;"
+        },
+        {
+          "line": 2561,
+          "text": "      omega_dot[i] *= pdrag_factor;"
+        },
+        {
+          "line": 2562,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "id": "compute_pressure_virial",
+      "path": "src/compute_pressure.cpp",
+      "start_line": 56,
+      "end_line": 71,
+      "note": "compute pressure requires group all; NULL skips temp",
+      "sha256": "83b35593667e1218048d3e1ee0f45c3039d35a862bbdcdfe5940580d0e3e9e5b",
+      "lines": [
+        {
+          "line": 56,
+          "text": "  if (narg < 4) utils::missing_cmd_args(FLERR,\"compute pressure\", error);"
+        },
+        {
+          "line": 57,
+          "text": "  if (igroup) error->all(FLERR, 1, \"Compute pressure must use group all\");"
+        },
+        {
+          "line": 58,
+          "text": ""
+        },
+        {
+          "line": 59,
+          "text": "  scalar_flag = vector_flag = 1;"
+        },
+        {
+          "line": 60,
+          "text": "  size_vector = 6;"
+        },
+        {
+          "line": 61,
+          "text": "  extscalar = 0;"
+        },
+        {
+          "line": 62,
+          "text": "  extvector = 0;"
+        },
+        {
+          "line": 63,
+          "text": "  pressflag = 1;"
+        },
+        {
+          "line": 64,
+          "text": "  timeflag = 1;"
+        },
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "  // store temperature ID used by pressure computation"
+        },
+        {
+          "line": 67,
+          "text": "  // ensure it is valid for temperature computation"
+        },
+        {
+          "line": 68,
+          "text": ""
+        },
+        {
+          "line": 69,
+          "text": "  if (strcmp(arg[3],\"NULL\") == 0) {"
+        },
+        {
+          "line": 70,
+          "text": "    id_temp = nullptr;"
+        },
+        {
+          "line": 71,
+          "text": "  } else {"
+        }
+      ]
+    },
+    {
+      "id": "compute_pressure_vector",
+      "path": "src/compute_pressure.cpp",
+      "start_line": 349,
+      "end_line": 364,
+      "note": "keflag=0 (NULL virial) gives vector[i] = virial[i] * inv_volume * nktv2p",
+      "sha256": "2d26e89ce9f53d7748ff6166caa03a743f53c2c836b129841bcbd8807cf95eac",
+      "lines": [
+        {
+          "line": 349,
+          "text": "  // KSpace virial contribution is already summed across procs"
+        },
+        {
+          "line": 350,
+          "text": ""
+        },
+        {
+          "line": 351,
+          "text": "  if (kspace_virial)"
+        },
+        {
+          "line": 352,
+          "text": "    for (i = 0; i < n; i++) virial[i] += kspace_virial[i];"
+        },
+        {
+          "line": 353,
+          "text": ""
+        },
+        {
+          "line": 354,
+          "text": "  // LJ long-range tail correction, only if pair contributions are included"
+        },
+        {
+          "line": 355,
+          "text": ""
+        },
+        {
+          "line": 356,
+          "text": "  if (force->pair && pairflag && force->pair->tail_flag)"
+        },
+        {
+          "line": 357,
+          "text": "    for (i = 0; i < ndiag; i++) virial[i] += force->pair->ptail * inv_volume;"
+        },
+        {
+          "line": 358,
+          "text": "}"
+        },
+        {
+          "line": 359,
+          "text": ""
+        },
+        {
+          "line": 360,
+          "text": "/* ---------------------------------------------------------------------- */"
+        },
+        {
+          "line": 361,
+          "text": ""
+        },
+        {
+          "line": 362,
+          "text": "void ComputePressure::reset_extra_compute_fix(const char *id_new)"
+        },
+        {
+          "line": 363,
+          "text": "{"
+        },
+        {
+          "line": 364,
+          "text": "  delete[] id_temp;"
+        }
+      ]
+    },
+    {
+      "id": "compute_stress_atom_bond",
+      "path": "src/compute_stress_atom.cpp",
+      "start_line": 188,
+      "end_line": 192,
+      "note": "compute stress/atom sums force->bond->vatom (inherits inverted sign from BondBPMRotational)",
+      "sha256": "90793024115d0917c9e897d40f88a60fe70b366cb7d801e3af3934a95754c3cb",
+      "lines": [
+        {
+          "line": 188,
+          "text": "  if (bondflag && force->bond) {"
+        },
+        {
+          "line": 189,
+          "text": "    double **vatom = force->bond->vatom;"
+        },
+        {
+          "line": 190,
+          "text": "    for (i = 0; i < nbond; i++)"
+        },
+        {
+          "line": 191,
+          "text": "      for (j = 0; j < 6; j++) stress[i][j] += vatom[i][j];"
+        },
+        {
+          "line": 192,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "fix_move_xoriginal",
+      "path": "src/fix_move.cpp",
+      "start_line": 331,
+      "end_line": 336,
+      "note": "fix move snapshots xoriginal at construction",
+      "sha256": "fee6ff5d334de504f0996d41f422609d814c7d94414bf07536e70684ad8f0e09",
+      "lines": [
+        {
+          "line": 331,
+          "text": "  for (int i = 0; i < nlocal; i++) {"
+        },
+        {
+          "line": 332,
+          "text": "    if (mask[i] & groupbit)"
+        },
+        {
+          "line": 333,
+          "text": "      domain->unmap(x[i], image[i], xoriginal[i]);"
+        },
+        {
+          "line": 334,
+          "text": "    else"
+        },
+        {
+          "line": 335,
+          "text": "      xoriginal[i][0] = xoriginal[i][1] = xoriginal[i][2] = 0.0;"
+        },
+        {
+          "line": 336,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "fix_move_linear_initial",
+      "path": "src/fix_move.cpp",
+      "start_line": 605,
+      "end_line": 645,
+      "note": "fix move linear: numeric vx/vy overwrites x=xoriginal+v*t (fights box dilation); NULL runs NVE x,y without quat/omega",
+      "sha256": "2814f63a473141c539287317aa34192fb89ce117b670fb3f681db404a89671f2",
+      "lines": [
+        {
+          "line": 605,
+          "text": "        if (vxflag) {"
+        },
+        {
+          "line": 606,
+          "text": "          v[i][0] = vx;"
+        },
+        {
+          "line": 607,
+          "text": "          x[i][0] = xoriginal[i][0] + vx * delta;"
+        },
+        {
+          "line": 608,
+          "text": "        } else if (rmass) {"
+        },
+        {
+          "line": 609,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 610,
+          "text": "          v[i][0] += dtfm * f[i][0];"
+        },
+        {
+          "line": 611,
+          "text": "          x[i][0] += dtv * v[i][0];"
+        },
+        {
+          "line": 612,
+          "text": "        } else {"
+        },
+        {
+          "line": 613,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 614,
+          "text": "          v[i][0] += dtfm * f[i][0];"
+        },
+        {
+          "line": 615,
+          "text": "          x[i][0] += dtv * v[i][0];"
+        },
+        {
+          "line": 616,
+          "text": "        }"
+        },
+        {
+          "line": 617,
+          "text": ""
+        },
+        {
+          "line": 618,
+          "text": "        if (vyflag) {"
+        },
+        {
+          "line": 619,
+          "text": "          v[i][1] = vy;"
+        },
+        {
+          "line": 620,
+          "text": "          x[i][1] = xoriginal[i][1] + vy * delta;"
+        },
+        {
+          "line": 621,
+          "text": "        } else if (rmass) {"
+        },
+        {
+          "line": 622,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 623,
+          "text": "          v[i][1] += dtfm * f[i][1];"
+        },
+        {
+          "line": 624,
+          "text": "          x[i][1] += dtv * v[i][1];"
+        },
+        {
+          "line": 625,
+          "text": "        } else {"
+        },
+        {
+          "line": 626,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 627,
+          "text": "          v[i][1] += dtfm * f[i][1];"
+        },
+        {
+          "line": 628,
+          "text": "          x[i][1] += dtv * v[i][1];"
+        },
+        {
+          "line": 629,
+          "text": "        }"
+        },
+        {
+          "line": 630,
+          "text": ""
+        },
+        {
+          "line": 631,
+          "text": "        if (vzflag) {"
+        },
+        {
+          "line": 632,
+          "text": "          v[i][2] = vz;"
+        },
+        {
+          "line": 633,
+          "text": "          x[i][2] = xoriginal[i][2] + vz * delta;"
+        },
+        {
+          "line": 634,
+          "text": "        } else if (rmass) {"
+        },
+        {
+          "line": 635,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 636,
+          "text": "          v[i][2] += dtfm * f[i][2];"
+        },
+        {
+          "line": 637,
+          "text": "          x[i][2] += dtv * v[i][2];"
+        },
+        {
+          "line": 638,
+          "text": "        } else {"
+        },
+        {
+          "line": 639,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 640,
+          "text": "          v[i][2] += dtfm * f[i][2];"
+        },
+        {
+          "line": 641,
+          "text": "          x[i][2] += dtv * v[i][2];"
+        },
+        {
+          "line": 642,
+          "text": "        }"
+        },
+        {
+          "line": 643,
+          "text": ""
+        },
+        {
+          "line": 644,
+          "text": "        domain->remap_near(x[i], xold);"
+        },
+        {
+          "line": 645,
+          "text": "      }"
+        }
+      ]
+    },
+    {
+      "id": "fix_move_final_integrate",
+      "path": "src/fix_move.cpp",
+      "start_line": 1188,
+      "end_line": 1269,
+      "note": "fix move final_integrate finishes NVE velocity update on NULL components only",
+      "sha256": "897a8e8b331ec0fbd44d078c74f52a0abb307c8959bf6053b8fd426837735a88",
+      "lines": [
+        {
+          "line": 1188,
+          "text": "void FixMove::final_integrate()"
+        },
+        {
+          "line": 1189,
+          "text": "{"
+        },
+        {
+          "line": 1190,
+          "text": "  double dtfm;"
+        },
+        {
+          "line": 1191,
+          "text": ""
+        },
+        {
+          "line": 1192,
+          "text": "  int xflag = 1;"
+        },
+        {
+          "line": 1193,
+          "text": "  if (mstyle == LINEAR && vxflag)"
+        },
+        {
+          "line": 1194,
+          "text": "    xflag = 0;"
+        },
+        {
+          "line": 1195,
+          "text": "  else if (mstyle == WIGGLE && axflag)"
+        },
+        {
+          "line": 1196,
+          "text": "    xflag = 0;"
+        },
+        {
+          "line": 1197,
+          "text": "  else if (mstyle == ROTATE)"
+        },
+        {
+          "line": 1198,
+          "text": "    xflag = 0;"
+        },
+        {
+          "line": 1199,
+          "text": "  else if (mstyle == TRANSROT)"
+        },
+        {
+          "line": 1200,
+          "text": "    xflag = 0;"
+        },
+        {
+          "line": 1201,
+          "text": "  else if (mstyle == VARIABLE && (xvarstr || vxvarstr))"
+        },
+        {
+          "line": 1202,
+          "text": "    xflag = 0;"
+        },
+        {
+          "line": 1203,
+          "text": ""
+        },
+        {
+          "line": 1204,
+          "text": "  int yflag = 1;"
+        },
+        {
+          "line": 1205,
+          "text": "  if (mstyle == LINEAR && vyflag)"
+        },
+        {
+          "line": 1206,
+          "text": "    yflag = 0;"
+        },
+        {
+          "line": 1207,
+          "text": "  else if (mstyle == WIGGLE && ayflag)"
+        },
+        {
+          "line": 1208,
+          "text": "    yflag = 0;"
+        },
+        {
+          "line": 1209,
+          "text": "  else if (mstyle == ROTATE)"
+        },
+        {
+          "line": 1210,
+          "text": "    yflag = 0;"
+        },
+        {
+          "line": 1211,
+          "text": "  else if (mstyle == TRANSROT)"
+        },
+        {
+          "line": 1212,
+          "text": "    yflag = 0;"
+        },
+        {
+          "line": 1213,
+          "text": "  else if (mstyle == VARIABLE && (yvarstr || vyvarstr))"
+        },
+        {
+          "line": 1214,
+          "text": "    yflag = 0;"
+        },
+        {
+          "line": 1215,
+          "text": ""
+        },
+        {
+          "line": 1216,
+          "text": "  int zflag = 1;"
+        },
+        {
+          "line": 1217,
+          "text": "  if (mstyle == LINEAR && vzflag)"
+        },
+        {
+          "line": 1218,
+          "text": "    zflag = 0;"
+        },
+        {
+          "line": 1219,
+          "text": "  else if (mstyle == WIGGLE && azflag)"
+        },
+        {
+          "line": 1220,
+          "text": "    zflag = 0;"
+        },
+        {
+          "line": 1221,
+          "text": "  else if (mstyle == ROTATE)"
+        },
+        {
+          "line": 1222,
+          "text": "    zflag = 0;"
+        },
+        {
+          "line": 1223,
+          "text": "  else if (mstyle == TRANSROT)"
+        },
+        {
+          "line": 1224,
+          "text": "    zflag = 0;"
+        },
+        {
+          "line": 1225,
+          "text": "  else if (mstyle == VARIABLE && (zvarstr || vzvarstr))"
+        },
+        {
+          "line": 1226,
+          "text": "    zflag = 0;"
+        },
+        {
+          "line": 1227,
+          "text": ""
+        },
+        {
+          "line": 1228,
+          "text": "  double **v = atom->v;"
+        },
+        {
+          "line": 1229,
+          "text": "  double **f = atom->f;"
+        },
+        {
+          "line": 1230,
+          "text": "  double *rmass = atom->rmass;"
+        },
+        {
+          "line": 1231,
+          "text": "  double *mass = atom->mass;"
+        },
+        {
+          "line": 1232,
+          "text": "  int *type = atom->type;"
+        },
+        {
+          "line": 1233,
+          "text": "  int *mask = atom->mask;"
+        },
+        {
+          "line": 1234,
+          "text": "  int nlocal = atom->nlocal;"
+        },
+        {
+          "line": 1235,
+          "text": ""
+        },
+        {
+          "line": 1236,
+          "text": "  for (int i = 0; i < nlocal; i++) {"
+        },
+        {
+          "line": 1237,
+          "text": "    if (mask[i] & groupbit) {"
+        },
+        {
+          "line": 1238,
+          "text": "      if (xflag) {"
+        },
+        {
+          "line": 1239,
+          "text": "        if (rmass) {"
+        },
+        {
+          "line": 1240,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 1241,
+          "text": "          v[i][0] += dtfm * f[i][0];"
+        },
+        {
+          "line": 1242,
+          "text": "        } else {"
+        },
+        {
+          "line": 1243,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 1244,
+          "text": "          v[i][0] += dtfm * f[i][0];"
+        },
+        {
+          "line": 1245,
+          "text": "        }"
+        },
+        {
+          "line": 1246,
+          "text": "      }"
+        },
+        {
+          "line": 1247,
+          "text": ""
+        },
+        {
+          "line": 1248,
+          "text": "      if (yflag) {"
+        },
+        {
+          "line": 1249,
+          "text": "        if (rmass) {"
+        },
+        {
+          "line": 1250,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 1251,
+          "text": "          v[i][1] += dtfm * f[i][1];"
+        },
+        {
+          "line": 1252,
+          "text": "        } else {"
+        },
+        {
+          "line": 1253,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 1254,
+          "text": "          v[i][1] += dtfm * f[i][1];"
+        },
+        {
+          "line": 1255,
+          "text": "        }"
+        },
+        {
+          "line": 1256,
+          "text": "      }"
+        },
+        {
+          "line": 1257,
+          "text": ""
+        },
+        {
+          "line": 1258,
+          "text": "      if (zflag) {"
+        },
+        {
+          "line": 1259,
+          "text": "        if (rmass) {"
+        },
+        {
+          "line": 1260,
+          "text": "          dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 1261,
+          "text": "          v[i][2] += dtfm * f[i][2];"
+        },
+        {
+          "line": 1262,
+          "text": "        } else {"
+        },
+        {
+          "line": 1263,
+          "text": "          dtfm = dtf / mass[type[i]];"
+        },
+        {
+          "line": 1264,
+          "text": "          v[i][2] += dtfm * f[i][2];"
+        },
+        {
+          "line": 1265,
+          "text": "        }"
+        },
+        {
+          "line": 1266,
+          "text": "      }"
+        },
+        {
+          "line": 1267,
+          "text": "    }"
+        },
+        {
+          "line": 1268,
+          "text": "  }"
+        },
+        {
+          "line": 1269,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "id": "fix_nve_bpm_sphere_integrate",
+      "path": "src/BPM/fix_nve_bpm_sphere.cpp",
+      "start_line": 122,
+      "end_line": 140,
+      "note": "fix nve/bpm/sphere integrates x, v, omega, quat (richardson_sphere)",
+      "sha256": "2f915325a45dfb62af597b91852f1af00a79a00c595991138cf84be9d9bc1184",
+      "lines": [
+        {
+          "line": 122,
+          "text": "  for (int i = 0; i < nlocal; i++) {"
+        },
+        {
+          "line": 123,
+          "text": "    if (mask[i] & groupbit) {"
+        },
+        {
+          "line": 124,
+          "text": "      dtfm = dtf / rmass[i];"
+        },
+        {
+          "line": 125,
+          "text": "      v[i][0] += dtfm * f[i][0];"
+        },
+        {
+          "line": 126,
+          "text": "      v[i][1] += dtfm * f[i][1];"
+        },
+        {
+          "line": 127,
+          "text": "      v[i][2] += dtfm * f[i][2];"
+        },
+        {
+          "line": 128,
+          "text": "      x[i][0] += dtv * v[i][0];"
+        },
+        {
+          "line": 129,
+          "text": "      x[i][1] += dtv * v[i][1];"
+        },
+        {
+          "line": 130,
+          "text": "      x[i][2] += dtv * v[i][2];"
+        },
+        {
+          "line": 131,
+          "text": ""
+        },
+        {
+          "line": 132,
+          "text": "      particle_inertia = inertia * (radius[i] * radius[i] * rmass[i]);"
+        },
+        {
+          "line": 133,
+          "text": "      dtirotate = dtf / particle_inertia;"
+        },
+        {
+          "line": 134,
+          "text": "      omega[i][0] += dtirotate * torque[i][0];"
+        },
+        {
+          "line": 135,
+          "text": "      omega[i][1] += dtirotate * torque[i][1];"
+        },
+        {
+          "line": 136,
+          "text": "      omega[i][2] += dtirotate * torque[i][2];"
+        },
+        {
+          "line": 137,
+          "text": ""
+        },
+        {
+          "line": 138,
+          "text": "      MathExtra::richardson_sphere(quat[i], omega[i], dtq);"
+        },
+        {
+          "line": 139,
+          "text": "    }"
+        },
+        {
+          "line": 140,
+          "text": "  }"
+        }
+      ]
+    },
+    {
+      "id": "fix_deform_variable",
+      "path": "src/fix_deform.cpp",
+      "start_line": 210,
+      "end_line": 222,
+      "note": "fix deform supports variable style (hvar, hratevar) in core LAMMPS",
+      "sha256": "00fec1bac341229f8223a5cb33a3143f8ac00b0e839d45342addf19a22975992",
+      "lines": [
+        {
+          "line": 210,
+          "text": "      } else if (strcmp(arg[iarg + 1], \"variable\") == 0) {"
+        },
+        {
+          "line": 211,
+          "text": "        if (iarg + 4 > narg) utils::missing_cmd_args(FLERR, thiscmd + \" variable\", error);"
+        },
+        {
+          "line": 212,
+          "text": "        set[index].style = VARIABLE;"
+        },
+        {
+          "line": 213,
+          "text": "        if (strstr(arg[iarg + 2], \"v_\") != arg[iarg + 2])"
+        },
+        {
+          "line": 214,
+          "text": "          error->all(FLERR, \"Illegal fix {} variable name {}\", style, arg[iarg + 2]);"
+        },
+        {
+          "line": 215,
+          "text": "        if (strstr(arg[iarg + 3], \"v_\") != arg[iarg + 3])"
+        },
+        {
+          "line": 216,
+          "text": "          error->all(FLERR, \"Illegal fix {} variable name {}\", style, arg[iarg + 3]);"
+        },
+        {
+          "line": 217,
+          "text": "        delete[] set[index].hstr;"
+        },
+        {
+          "line": 218,
+          "text": "        delete[] set[index].hratestr;"
+        },
+        {
+          "line": 219,
+          "text": "        set[index].hstr = utils::strdup(&arg[iarg + 2][2]);"
+        },
+        {
+          "line": 220,
+          "text": "        set[index].hratestr = utils::strdup(&arg[iarg + 3][2]);"
+        },
+        {
+          "line": 221,
+          "text": "        iarg += 4;"
+        },
+        {
+          "line": 222,
+          "text": "      } else if (child_styles.find(arg[iarg + 1]) != child_styles.end()) {"
+        }
+      ]
+    },
+    {
+      "id": "fix_deform_variable_eval",
+      "path": "src/fix_deform.cpp",
+      "start_line": 1050,
+      "end_line": 1055,
+      "note": "fix deform VARIABLE evaluates equal-style variables every step",
+      "sha256": "deeb5f84f64cc177c7ba21e335cf3bec0cc7eebade402268b5bc57b61944d338",
+      "lines": [
+        {
+          "line": 1050,
+          "text": "      } else if (set[i].style == VARIABLE) {"
+        },
+        {
+          "line": 1051,
+          "text": "        double delta_tilt = input->variable->compute_equal(set[i].hvar);"
+        },
+        {
+          "line": 1052,
+          "text": "        set[i].tilt_target = set[i].tilt_start + delta_tilt;"
+        },
+        {
+          "line": 1053,
+          "text": "        h_rate[i] = input->variable->compute_equal(set[i].hratevar);"
+        },
+        {
+          "line": 1054,
+          "text": "      } else {"
+        },
+        {
+          "line": 1055,
+          "text": "        set[i].tilt_target = set[i].tilt_start + delta * (set[i].tilt_stop - set[i].tilt_start);"
+        }
+      ]
+    }
+  ]
+}
