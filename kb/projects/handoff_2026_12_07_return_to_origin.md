@@ -106,7 +106,7 @@ evidenceScope: single-source
   ⚠ C3 · G7 은 띄우기 전 카드를 다시 보고 사용자 결정 · 사용자 12-07 'kgy 는 놔두지' (K1 은 kgy 그대로 · ibb 병렬 안 함).
 - gabia — B 자리 DFT 단계 2 (tmux bsite_s2 · pw.x 36 GB) → 끝나면 b2o3 사슬 (b2o3_chain · 12-01 19:37 무장) 이 이완 셋 → 12 단계 ·
   W_ad U 단계 큐 (wad_u) 는 B6 두께 잡 하나 남기고 섰다 (가드 3) → 사용자 12-02 '나중에 혼자' (gabia 에 다른 GPU 잡이 없을 때 같은 판으로 그 한 잡만).
-- ibb — 빈 GPU 는 DEM 쪽이 쓴다 (사용자 12-07) · 본 세션은 ibb 에 잡을 올리지 않는다 · 바깥 컴퓨터 (lmb) 요청이 오면 '서버매니저' 절차
+- ibb — 우리 잡 하나: gbsep010 398789 (DEM 요청문 03 입계 분리 곡선 · 3090 한 장 · 12-07 밤 · ■7) · 나머지 빈 GPU 는 DEM 쪽이 쓴다 (사용자 12-07) · 바깥 컴퓨터 (lmb) 요청이 오면 '서버매니저' 절차
   (첫 사례 12-03 Li₂ZrO₃ 띠틈 재현 383558 · 끝 · 기록 db/inputs/ibb_lmb_2026_12_03/ · db/properties/ibb_gpu_benchmark_2026_12_03.json).
 - lab — ~/wt_litdb_gaps 는 대피 동안 대피 브랜치로 push 했다. 들이고 push 한 뒤 사용자에게 이 한 줄 (friendly 로 되돌리기):
     git -C ~/wt_litdb_gaps fetch -q origin claude/friendly-meitner-lldvar && git -C ~/wt_litdb_gaps checkout -q --detach FETCH_HEAD
@@ -132,8 +132,8 @@ evidenceScope: single-source
 - 회신문 보냄 (kb/projects/dem_request03_lpscl_gb_2026_12_07.md §5 · 보낸 판의 '§I-37' = 지금 §I-38).
 - DEM 이 답함 (같은 파일 §6 — T(δ) 꼴 = 이완 W_sep + 수치 표 (δ · ΔE/A · T) + UBER 넷 · a 0.25 µm · d 0.866 µm · 결정식 · 우리 검산 일치).
 - ✅ (2) 보고량 카드 — 대피 세션이 12-07 밤에 썼고 사용자가 비준했다 (D-2026-12-07-dem-req03-gb-rigid-separation active ·
-  db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json) · 1 단계 010_0.25 ibb 잡 = 카드 키 '⏩_제출_블록_2026_12_07' (사용자가 냈으면 JOBID 는 open_items 🧱 줄) ·
-  감시 watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh <JOBID>' · 값은 사용자가 판독을 부를 때만 (gb_rigid_separation.py read) ·
+  db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json) · 1 단계 010_0.25 ibb 잡 **JOBID 398789** (12-07 밤 제출 · 판 1ce156c54 · 문턱 셋 ✓ · 블록 = 카드 키 '⏩_제출_블록_2026_12_07') ·
+  감시 watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh 398789' · 값은 사용자가 판독을 부를 때만 (gb_rigid_separation.py read) ·
   ⚠ ibb worktree ~/work/wt_gbsep 는 대피 브랜치 커밋에 떠 있다 — 잡이 끝날 때까지 옮기지 않는다 · 아래 줄들은 카드 쓰기 전 기록.
 - (옛 계획) (2) 보고량 카드 초안 — kb/templates/estimand_card.md 로 · 결정 원장 proposed · 사용자 비준 뒤 계산 · 카드는 사용자가 DEM 에 보낸다.
   계산 기계 = ibb RTX 3090 한 장 (사용자 12-07 밤 'ibb 한자리 남았어' · 그때 w1d_full 이 4 장 · qos rtx3090-5 · 그 자리는 그사이 찰 수 있다).
@@ -241,5 +241,5 @@ sakuda2013 figures.json (항목 합집합) · `_sources.json` (합집합). frien
 - 사용자 *'ㅇㅇ ibb에 넣어 한장'* → 대피 세션이 카드 · 도구 · 입력 · 실행기 · 감시를 쓰고 (`8d814a388`) 사용자가 비준했다 (AskUserQuestion '비준 — 이대로 내기').
 - 새 원장 항목 1: `D-2026-12-07-dem-req03-gb-rigid-separation` (active · 결과 전 · 계산 0 건) — §0 ■4 의 '새 결정 5' 에 더해 **6** 이다 · 결정 수 기대값 234 → **235**.
 - 새 도구: `tools/wad/gb_rigid_separation.py` (selftest 23) · `tools/wad/run_gb_sep_ibb.sbatch` + `tools/wad/test_run_gb_sep_ibb.sh` (23) · `tools/electronic/watch_qe_chain_ibb.sh` 넓힘 (두 자리 단계 · 미수렴 칸 · STOPPED · VERDICT=none · selftest 41).
-- ibb 잡은 사용자가 낸다 (블록 = 카드 키) · JOBID 가 오면 open_items 🧱 줄에 적는다 · 값은 사용자가 판독을 부를 때만.
+- ibb 잡 **398789** 제출 (12-07 밤 · 사용자 화면: 판 1ce156c54 · ① 입력 sha256 ✓ · ② pseudo sha256 ✓ · ③ 같은 이름 잡 없음 ✓) · 폴더 `~/work/ibb_jobs/gbsep010_398789` · 값은 사용자가 판독을 부를 때만.
 

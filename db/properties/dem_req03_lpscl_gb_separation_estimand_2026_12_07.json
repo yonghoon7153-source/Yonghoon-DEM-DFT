@@ -109,5 +109,13 @@
   "화면": "머리 '══ QE 사슬 · 잡 <JOBID> · 시각 ══' · Slurm · 폴더 (~/work/ibb_jobs/gbsep010_<JOBID>) · 단계 (17 개 · 끝 · 진행 · 대기 · 멈춤/미수렴) · scf 반복 · 정확도 · GPU 메모리 지금/최대 · ⚠ 경고 · ⚠ 멈춤 (STOPPED.txt) · 끝 (RC · WALL) · 판정 = 없음 (값은 판독 도구로 · 사용자가 부를 때)",
   "이어_돌리기": "시간 한도 · 멈춤 뒤 다시 낼 때 = 같은 블록의 sbatch 에 RUN_DIR=<옛 폴더> 를 --export 에 더한다 (끝난 점은 건너뛴다 · G3 의 β 0.1 다시 돌리기는 그 점 입력만 고쳐 개정 기록과 함께)",
   "판독 (사용자가 부를 때)": "python3 tools/wad/gb_rigid_separation.py read --dir <계산 폴더> --json <결과.json> --csv <결과.csv> [--d3]"
+ },
+ "⏩_제출_2026_12_07 (사용자 화면)": {
+  "JOBID": "398789",
+  "판": "1ce156c54",
+  "문턱": "① 입력 sha256 ✓ · ② pseudo sha256 ✓ · ③ 같은 이름 잡 없음 ✓",
+  "계산_폴더": "~/work/ibb_jobs/gbsep010_398789",
+  "watch": "watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh 398789'",
+  "값": "아직 안 봄 (판독은 사용자가 부를 때)"
  }
 }
