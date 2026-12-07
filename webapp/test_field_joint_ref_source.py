@@ -18,10 +18,11 @@ p99.8 SBE > DBE) 눈금이 k = 1 이 아닌 패널의 값을 적는다.  부제�
      J7 불변식 — 공동 척도에서 컬러바 기준 = k = 1 인 패널 (무작위 240 조합 · p998 · 1C · max · A · B)
      J8 p998 · 두 payload 다 j_top 없음 (옛) → σ 순서 (옛 동작)
   S  부제 (`let subT; …` 블록 그대로)
-     S1 p998 · A 큼 → 'p99.8-max (case A)' · '클리핑 없음' · 'case p998' 없음 · '반대쪽 상단 클립' 없음
+     S1 p998 · A 큼 → 'p99.8-max (case A)' · 'no clipping' · 'case p998' 없음 · 한글 없음
      S2 p998 · B 큼 → 'p99.8-max (case B)'
      S3 p998 부제 top 숫자 = 큰 쪽 j_top (= k = 1 패널)
-     S4 A · max 부제 = 옛 문구 그대로
+     S4 A · max 부제 = 영문 논문 문구 ('other panel may clip at top' · '@1V transport')
+     S5 모든 컬러바 부제 (비교 p998·1C·max·A·B·비공동 + 단일 화면) 한글 0 자
   N  출처 표지 `_fieldSourceNote(fsc)` (새 함수 · scripts/rint2_current_density_figure.py 의 field_scale 키)
      N0 뷰어에 있다
      N1 옛 field_scale (field_source 없음) · null → '' (표시 없음)
@@ -38,6 +39,7 @@ p99.8 SBE > DBE) 눈금이 k = 1 이 아닌 패널의 값을 적는다.  부제�
 """
 import json
 import os
+import re
 import random
 import sys
 
@@ -133,6 +135,7 @@ def main():
         'J6b': dict(refSel='B', jointOn=True, sgA=2e-3, sgB=1e-3, fA=scale(0.9, 60.0, 2.0), fB=scale(0.5, 50.0, 2.0)),
         'J8': dict(refSel='p998', jointOn=True, sgA=3e-3, sgB=2e-3, fA=scale(None, 50.0, 2.0), fB=scale(None, 60.0, 2.0)),
         'S2': dict(refSel='p998', jointOn=True, sgA=2e-3, sgB=1e-3, fA=scale(0.4, 50.0, 2.0), fB=scale(0.9, 60.0, 2.0)),
+        'S5nj': dict(refSel='p998', jointOn=False, sgA=2e-3, sgB=1e-3, fA=scale(0.4, 50.0, 2.0), fB=scale(0.9, 60.0, 2.0)),
     }
     rng = random.Random(20261130)
     rand = []
@@ -163,15 +166,20 @@ def main():
         r is not None and len((r or {}).get('_rand') or []) == len(rand) and not bad, f'{len(bad)} 어긋남 · 앞 3 {bad[:3]}')
     chk('J8 p998 · 둘 다 j_top 없음 (옛 payload) → σ 순서 (A · 옛 동작)', g('J8').get('ref') == 'A', g('J8'))
     s1 = g('J1').get('subT') or ''
-    chk("S1 p998 부제 (A 큼) = 'p99.8-max (case A)' · '클리핑 없음' · 'case p998' 없음 · '반대쪽 상단 클립' 없음",
-        'p99.8-max (case A)' in s1 and '클리핑 없음' in s1 and 'case p998' not in s1 and '반대쪽 상단 클립' not in s1, s1)
+    chk("S1 p998 부제 (A 큼) = 'p99.8-max (case A)' · 'no clipping' · 'case p998' 없음",
+        'p99.8-max (case A)' in s1 and 'no clipping' in s1 and 'case p998' not in s1, s1)
     s2 = g('S2').get('subT') or ''
     chk("S2 p998 부제 (B 큼) = 'p99.8-max (case B)'", 'p99.8-max (case B)' in s2 and 'case p998' not in s2, s2)
     fm = (r or {}).get('_fmt') or {}
     chk('S3 p998 부제 top 숫자 = 큰 쪽 j_top (k = 1 패널) — J1 0.886 · S2 0.9',
         ('top(p99.8) = ' + str(fm.get('j1a'))) in s1 and ('top(p99.8) = ' + str(fm.get('s2b'))) in s2, (s1, s2))
     sa, sm = g('J6a').get('subT') or '', g('J5').get('subT') or ''
-    chk('S4 A · max 부제 = 옛 문구 그대로', 'case A (반대쪽 상단 클립 가능)' in sa and 'σ-max case (@1V 수송)' in sm, (sa, sm))
+    chk('S4 A · max 부제 = 영문 논문 문구', 'case A (other panel may clip at top)' in sa and 'σ-max case (@1V transport)' in sm, (sa, sm))
+    _hangul = re.compile(r'[가-힣]')
+    _all_subs = [g(k).get('subT') or '' for k in ('J1', 'J2', 'J3', 'J4', 'J5', 'J6a', 'J6b', 'S2', 'S5nj')]
+    _single_blk = block(src, 'state.cbarSpec = fsc', 'state.cbarSpecMode = mode;')
+    _bad_ko = [s for s in _all_subs if _hangul.search(s)] + ([_single_blk] if _hangul.search(_single_blk) else [])
+    chk('S5 모든 컬러바 부제 (비교 p998·1C·max·A·B·비공동 + 단일 화면) 한글 0 자', not _bad_ko, _bad_ko[:2])
 
     # ── N: 출처 표지 ──
     try:
