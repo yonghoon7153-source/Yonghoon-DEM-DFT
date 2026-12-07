@@ -82,7 +82,7 @@ evidenceScope: single-source
 
 ■ 2. 점검 (대피 세션 12-07 · 병합 3be2ecec9 실측 = 기대값)
     python3 tools/kb_wiki.py lint | tail -1               # RESULT: 0 errors
-    python3 tools/db/validate_canonical.py | tail -3      # 거버넌스 결정 234 · 판정 8 · 그래프 무결성 ✅ · 배선 전부 일치
+    python3 tools/db/validate_canonical.py | tail -3      # 거버넌스 결정 235 · 판정 8 · 그래프 무결성 ✅ · 배선 전부 일치
     python3 tools/convention_check.py | tail -1           # RESULT: 0 위반
     python3 tools/litdb/build_index.py --check > /tmp/bi.log; echo rc=$?   # rc=0 (표 셀 0 · 옛 조각 경고 69 / 148 / 121 은 전부터 있던 것)
     bash litdb/_curation/batch_fracture/test_run_lab.sh | tail -1          # 시험 24/24
@@ -131,7 +131,11 @@ evidenceScope: single-source
 ■ 7. W_ad · DEM 요청문 03 (트랙 W_ad (DEM-DFT) · 1저자 = 사용자)
 - 회신문 보냄 (kb/projects/dem_request03_lpscl_gb_2026_12_07.md §5 · 보낸 판의 '§I-37' = 지금 §I-38).
 - DEM 이 답함 (같은 파일 §6 — T(δ) 꼴 = 이완 W_sep + 수치 표 (δ · ΔE/A · T) + UBER 넷 · a 0.25 µm · d 0.866 µm · 결정식 · 우리 검산 일치).
-- ⏭ (2) 보고량 카드 초안 — kb/templates/estimand_card.md 로 · 결정 원장 proposed · 사용자 비준 뒤 계산 · 카드는 사용자가 DEM 에 보낸다.
+- ✅ (2) 보고량 카드 — 대피 세션이 12-07 밤에 썼고 사용자가 비준했다 (D-2026-12-07-dem-req03-gb-rigid-separation active ·
+  db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json) · 1 단계 010_0.25 ibb 잡 = 카드 키 '⏩_제출_블록_2026_12_07' (사용자가 냈으면 JOBID 는 open_items 🧱 줄) ·
+  감시 watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh <JOBID>' · 값은 사용자가 판독을 부를 때만 (gb_rigid_separation.py read) ·
+  ⚠ ibb worktree ~/work/wt_gbsep 는 대피 브랜치 커밋에 떠 있다 — 잡이 끝날 때까지 옮기지 않는다 · 아래 줄들은 카드 쓰기 전 기록.
+- (옛 계획) (2) 보고량 카드 초안 — kb/templates/estimand_card.md 로 · 결정 원장 proposed · 사용자 비준 뒤 계산 · 카드는 사용자가 DEM 에 보낸다.
   계산 기계 = ibb RTX 3090 한 장 (사용자 12-07 밤 'ibb 한자리 남았어' · 그때 w1d_full 이 4 장 · qos rtx3090-5 · 그 자리는 그사이 찰 수 있다).
   순서: 카드 → 비준 → CPU 메모리 프로브 (검사용 · run 아님) 로 입계 셋 중 한 장 (24 GB) 에 드는 것부터 → 제출 블록 · watch (서버매니저 ⑤ 꼴).
   ⚠ 원자 수 = 010_0.25 156 · 110_0.47 208 · 111_0.45 312 (입계 셀 = 알갱이 둘) — 312 는 한 장에 안 들 수 있다 (그러면 장 수를 늘리거나 모델을 줄인다 · CLAUDE.md 계산 자원).
@@ -231,3 +235,11 @@ sakuda2013 figures.json (항목 합집합) · `_sources.json` (합집합). frien
 - [x] 로컬 웹앱 안내 = §0 ■8
 - [ ] (사용자) §0 을 본 세션에 · §0b 를 litdb 정리 세션에 붙인다
 - [ ] (본 세션) 경우 B ff-only · push · ■2 점검 · lab 한 줄 · 로컬 웹앱 안내
+
+## 5. 덧붙임 (12-07 밤) — DEM 요청문 03 입계 분리 곡선
+
+- 사용자 *'ㅇㅇ ibb에 넣어 한장'* → 대피 세션이 카드 · 도구 · 입력 · 실행기 · 감시를 쓰고 (`8d814a388`) 사용자가 비준했다 (AskUserQuestion '비준 — 이대로 내기').
+- 새 원장 항목 1: `D-2026-12-07-dem-req03-gb-rigid-separation` (active · 결과 전 · 계산 0 건) — §0 ■4 의 '새 결정 5' 에 더해 **6** 이다 · 결정 수 기대값 234 → **235**.
+- 새 도구: `tools/wad/gb_rigid_separation.py` (selftest 23) · `tools/wad/run_gb_sep_ibb.sbatch` + `tools/wad/test_run_gb_sep_ibb.sh` (23) · `tools/electronic/watch_qe_chain_ibb.sh` 넓힘 (두 자리 단계 · 미수렴 칸 · STOPPED · VERDICT=none · selftest 41).
+- ibb 잡은 사용자가 낸다 (블록 = 카드 키) · JOBID 가 오면 open_items 🧱 줄에 적는다 · 값은 사용자가 판독을 부를 때만.
+

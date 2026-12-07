@@ -3,7 +3,7 @@
  "kind": "estimand",
  "record_kind": "card",
  "date": "2026-12-07",
- "status": "proposed — 사용자 비준 전 · 계산 0 건",
+ "status": "active — 사용자 비준 2026-12-07 · 계산 0 건 (비준 시점)",
  "decision": "D-2026-12-07-dem-req03-gb-rigid-separation",
  "track": {
   "name": "W_ad (DEM 협업) · DEM 요청문 03",
@@ -93,6 +93,21 @@
    "state": "proposed",
    "by": "claude",
    "note": "카드 · 도구 · 입력 · 실행기 · 감시 끝 · 계산 0 건 · 반박 (Codex · agy) 은 생략 — 사용자 12-07 'ㅇㅇ ibb에 넣어 한장' (빠른 시작) · 결과 전 개정은 열어 둔다"
+  },
+  {
+   "at": "2026-12-07",
+   "state": "active",
+   "by": "사용자 (1저자 = 사용자)",
+   "note": "사용자 2026-12-07 AskUserQuestion '비준 — 이대로 내기' (질문: 010_0.25 강체 15 점 + k 탐침 2 · QE PBE 52/520 · 게이트 결과 전 고정 · ibb 3090 한 장) · 앞서 'ㅇㅇ ibb에 넣어 한장'"
   }
- ]
+ ],
+ "⏩_제출_블록_2026_12_07 (비준 뒤 · 계산 0 건)": {
+  "블록 (ibb · 사용자가 붙여넣는다 · set +H 먼저)": "set +H\nB=claude/evac-2026-12-02; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; S=$W/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25; git -C \"$MAIN\" fetch -q origin \"$B\" && { if git -C \"$W\" rev-parse --git-dir >/dev/null 2>&1; then git -C \"$W\" fetch -q origin \"$B\" && git -C \"$W\" checkout -q --detach FETCH_HEAD; else git -C \"$MAIN\" worktree add -q --detach \"$W\" FETCH_HEAD; fi; } && git -C \"$W\" log -1 --format='판 %h %s' | cut -c1-72 && (cd \"$S\" && sha256sum -c --quiet SHA256SUMS) && echo \"① 입력 sha256 ✓\" && (cd \"$HOME/work/pseudo\" && sha256sum -c --quiet \"$S/PSEUDO_SHA256\") && echo \"② pseudo sha256 ✓\" && ! squeue -u \"$USER\" -h -o \"%j\" | grep -qx gbsep010 && echo \"③ 같은 이름 잡 없음 ✓\" && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbsep010 --export=ALL,SRC=\"$S\",REPO=\"$W\" \"$W/tools/wad/run_gb_sep_ibb.sbatch\") && echo \"JOBID $J\" || echo \"멈춤 — 마지막 ✓ 다음 단계에서 섰어요 (잡 안 냄)\"",
+  "문턱 셋 (다 넘을 때만 sbatch)": "① 입력 SHA256SUMS ② pseudo PSEUDO_SHA256 (W_ad 사전등록과 같은 판) ③ 같은 이름 잡 (gbsep010) 이 큐에 없음",
+  "가짜 홈 시험 (12-07 · 이 세션)": "처음 → 제출 · worktree 있음 → 제출 · 같은 이름 잡 → 안 냄 · pseudo 다름 → 안 냄 (4/4)",
+  "watch": "watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh <JOBID>'",
+  "화면": "머리 '══ QE 사슬 · 잡 <JOBID> · 시각 ══' · Slurm · 폴더 (~/work/ibb_jobs/gbsep010_<JOBID>) · 단계 (17 개 · 끝 · 진행 · 대기 · 멈춤/미수렴) · scf 반복 · 정확도 · GPU 메모리 지금/최대 · ⚠ 경고 · ⚠ 멈춤 (STOPPED.txt) · 끝 (RC · WALL) · 판정 = 없음 (값은 판독 도구로 · 사용자가 부를 때)",
+  "이어_돌리기": "시간 한도 · 멈춤 뒤 다시 낼 때 = 같은 블록의 sbatch 에 RUN_DIR=<옛 폴더> 를 --export 에 더한다 (끝난 점은 건너뛴다 · G3 의 β 0.1 다시 돌리기는 그 점 입력만 고쳐 개정 기록과 함께)",
+  "판독 (사용자가 부를 때)": "python3 tools/wad/gb_rigid_separation.py read --dir <계산 폴더> --json <결과.json> --csv <결과.csv> [--d3]"
+ }
 }

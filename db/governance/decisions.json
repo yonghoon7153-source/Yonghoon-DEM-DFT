@@ -16913,7 +16913,7 @@
       "title": "DEM 요청문 03 (2) — LPSCl 쌍정 입계 강체 분리 곡선 · W_sep^rigid · UBER 넷 (1 단계 010_0.25 · ibb 3090 한 장)",
       "statement": "카드 db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json §1–9 가 정의다 — Xie 저장소 이완 구조 그대로 · 셀 경계 입계를 c → c + δ 로 연다 · δ 15 점 · QE PBE 52/520 · k 주 2×3×1 · 탐침 3×5×1 (δ 0 · 10) · 게이트 G0–G5 · k 탐침 재개 규칙 · 결과 전 고정.",
       "rationale": "DEM 이 결합 법칙의 원자 척도 기준선 (수치 표 + UBER) 을 요청했고 (12-07 §6) LPSCl 입계 T(δ) 문헌이 없다 · 사용자가 ibb 3090 한 장을 정했다.",
-      "decision_state": "proposed",
+      "decision_state": "active",
       "record_kind": "estimand",
       "results_seen": false,
       "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
@@ -16937,15 +16937,31 @@
           "session": "대피 세션 claude/evac-2026-12-02"
         }
       ],
-      "status": "proposed",
+      "status": "active",
       "status_history": [
         {
           "at": "2026-12-07",
           "state": "proposed",
           "by": "claude",
           "note": "카드 · 도구 · 입력 끝 · 계산 0 건 · 사용자 비준 대기"
+        },
+        {
+          "at": "2026-12-07",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "비준 (결과 전 · 계산 0 건) — 사용자 2026-12-07 AskUserQuestion '비준 — 이대로 내기' (질문: 010_0.25 강체 15 점 + k 탐침 2 · QE PBE 52/520 · 게이트 결과 전 고정 · ibb 3090 한 장) · 앞서 'ㅇㅇ ibb에 넣어 한장'"
         }
-      ]
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-07T14:54:53Z",
+        "commit": "8d814a38828b50f1aca80dfbd3596578d9907be5",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-07 AskUserQuestion '비준 — 이대로 내기' (질문: 010_0.25 강체 15 점 + k 탐침 2 · QE PBE 52/520 · 게이트 결과 전 고정 · ibb 3090 한 장) · 앞서 'ㅇㅇ ibb에 넣어 한장'",
+        "decision_digest": "sha256:1eb3d974e9dfbd73d4790eaf69361c08959e439e2bcfa6c560803f8319e7b41e"
+      }
     }
   ]
 }
