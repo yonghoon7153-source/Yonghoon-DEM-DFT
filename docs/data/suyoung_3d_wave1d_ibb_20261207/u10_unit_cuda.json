@@ -1,0 +1,12 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1_AM_3WAY",
+  "status": "U10_AM_3WAY_PASS",
+  "p_err": 0.0,
+  "l_err": 0.0,
+  "ke0": 2.5,
+  "ke1": 0.17643454440599768,
+  "separating_zero": true,
+  "hertz_app": 10.090273,
+  "hertz_fast_sep": 0.0,
+  "gpu_ok": true
+}

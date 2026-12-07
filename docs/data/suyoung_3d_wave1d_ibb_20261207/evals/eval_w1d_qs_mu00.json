@@ -1,0 +1,48 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_M3_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm_v_name": "w1d_m3_mu00_v0025_s101",
+  "arm_vhalf_name": "w1d_m3_mu00_v00125_s101",
+  "quasistatic_verdict": {
+    "m3_quasistatic_go": false,
+    "outcome_class": "TECH_ERROR",
+    "mechanical_verdict": "TECH_ERROR",
+    "transport_verdict": "TECH_ERROR",
+    "pair_role": "control_mu00",
+    "pair_role_class": "report_only_friction_control",
+    "dens_gen": "lab20261014",
+    "speed_ratio": 0.5,
+    "d_phi_abs": 0.00269,
+    "d_fam_abs": 0.0169,
+    "rel_tau2": 0.06313,
+    "pressure_parity": {
+      "d_p_top_rel_target": 0.0088,
+      "d_p_bot_rel_target": 0.09363,
+      "d_p_mean_rel_target": 0.04242
+    },
+    "ke_am_v": 0.00411,
+    "ke_am_vhalf": 0.001263,
+    "ke_am_reduction_ratio": 3.2542,
+    "ke_am_velocity_exponent": 1.702,
+    "non_inertial_sliding_mixed": false,
+    "estimator_phi_fam_converged": false,
+    "mechanical_hold_reasons": [
+      "arm_vhalf_recontact_after_detach"
+    ],
+    "transport_hold_reasons": [
+      "rel_tau2=0.06313>=0.05"
+    ],
+    "technical_error_reasons": [
+      "arm_v_voxel_downsample_not_1:None",
+      "arm_vhalf_status_not_pass:'AM_3WAY_INCOMPLETE'",
+      "arm_vhalf_u4_real_load_verified_not_true",
+      "arm_vhalf_voxel_downsample_not_1:None"
+    ],
+    "scientific_hold_reasons": [
+      "arm_vhalf_recontact_after_detach",
+      "rel_tau2=0.06313>=0.05"
+    ]
+  }
+}

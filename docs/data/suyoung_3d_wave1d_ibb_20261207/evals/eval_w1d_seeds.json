@@ -1,0 +1,32 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_M3_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "multiseed_summary": {
+    "m3_multiseed_valid": false,
+    "outcome_class": "TECH_ERROR",
+    "mechanical_verdict": "TECH_ERROR",
+    "transport_verdict": "TECH_ERROR",
+    "summary": null,
+    "diagnostic_summary_if_hold": null,
+    "mechanical_hold_reasons": [
+      "seed_arm_0_recontact_after_detach",
+      "achieved_pressure_bot_mismatch:s101=0.27910_vs_s202=0.31310_rel=0.11333>=0.10",
+      "achieved_pressure_bot_mismatch:s202=0.31310_vs_s303=0.26866_rel=0.14813>=0.10"
+    ],
+    "transport_hold_reasons": [],
+    "technical_error_reasons": [
+      "seed_arm_0_status_not_pass:'AM_3WAY_INCOMPLETE'",
+      "seed_arm_0_u4_real_load_verified_not_true",
+      "seed_arm_0_voxel_downsample_not_1:None",
+      "seed_arm_1_voxel_downsample_not_1:None",
+      "seed_arm_2_voxel_downsample_not_1:None"
+    ],
+    "scientific_hold_reasons": [
+      "seed_arm_0_recontact_after_detach",
+      "achieved_pressure_bot_mismatch:s101=0.27910_vs_s202=0.31310_rel=0.11333>=0.10",
+      "achieved_pressure_bot_mismatch:s202=0.31310_vs_s303=0.26866_rel=0.14813>=0.10"
+    ]
+  }
+}

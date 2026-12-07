@@ -103,3 +103,5 @@
    - `EVAL_W1D_SEEDS` (`s101/202/303` @ `v0025`): 산술 평균·표준편차·CV%와 함께 **`tau2_bulk_fv_log_stats` (`geom_mean`, `ln_std`, `max_over_min`)**를 필수 게시한다.
 4. **사후 입계 면저항 검증 (`ANALYZE_STATE`)**:
    - `w1d_m3_mu25_v0025_s101.npz`, `w1d_m3_mu25_v0025_8c.npz`, `w1d_m3_mu25_v0025_6c_sh05.npz`, `w1d_m3_mu25_v0025_8c_sh05.npz`, `w1d_m3_mu25_v00125_s101.npz`, `w1d_m3_mu00_v0025_s101.npz` (6팔 × 3조건: `r_gb=0`, `R_ASR=3e-6 Ω·m² @ σ_bulk=0.3 / 1.0 S/m` = 18건) 수행.
+
+- **1저자 발사 GO**: 2026-12-07 18:29 KST · "ㄱㄱ" (및 2026-12-07 19:50 KST `sbatch ... run_wave1d_ibb.sh --confirm-first-author-go` 직접 제출, 잡 `398632`).

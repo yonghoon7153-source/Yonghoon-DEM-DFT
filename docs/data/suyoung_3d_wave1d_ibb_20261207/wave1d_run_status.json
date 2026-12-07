@@ -1,0 +1,11 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_M3_LAB20261014",
+  "code_commit": "68cfd752a228b4c84f6389febc3bd2770dc7a327",
+  "dens_gen": "lab20261014",
+  "status": "PARTIAL_FAILED",
+  "n_arms_verified": 6,
+  "n_arms_expected": 10,
+  "arm_fail": 1,
+  "eval_tech_fail": 0,
+  "analyze_tech_fail": 0
+}

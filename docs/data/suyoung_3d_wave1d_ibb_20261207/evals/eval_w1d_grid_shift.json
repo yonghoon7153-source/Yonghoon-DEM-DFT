@@ -1,0 +1,74 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_M3_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "base_name": "w1d_m3_mu25_v0025_s101",
+  "refined_name": "w1d_m3_mu25_v0025_8c",
+  "shifted_name": "w1d_m3_mu25_v0025_6c_sh05",
+  "shifted_8c_name": "w1d_m3_mu25_v0025_8c_sh05",
+  "grid_shift_verdict": {
+    "grid_shift_gate_go": false,
+    "outcome_class": "TECH_ERROR",
+    "mechanical_verdict": "TECH_ERROR",
+    "transport_verdict": "TECH_ERROR",
+    "dens_gen": null,
+    "grid_d_phi_abs": 0.013,
+    "grid_d_fam_abs": 0.0943,
+    "grid_rel_tau2": 0.3772,
+    "shift_d_phi_abs": 0.0054,
+    "shift_d_fam_abs": 0.0058,
+    "shift_rel_tau2": 0.05015,
+    "shift_dh_over_dx": 0.5008,
+    "shift_dz_after_load_over_dx": 1.0008,
+    "classified_as_6c_grid_limit_hold": true,
+    "diagnostic_8c_shift": {
+      "role": "report_only_8c_grid_quantization_diagnostic",
+      "d_phi_abs": 0.00495,
+      "d_fam_abs": 0.008,
+      "rel_tau2": 0.04412,
+      "shift_dh_over_dx8": -0.5816,
+      "passes_shift_0p005": true,
+      "tech_reasons": [
+        "shifted_8c_voxel_downsample_not_1:None"
+      ]
+    },
+    "pressure_parity_grid": {
+      "d_p_top_rel_target": 0.01857,
+      "d_p_bot_rel_target": 0.1115,
+      "d_p_mean_rel_target": 0.04647
+    },
+    "pressure_parity_shift": {
+      "d_p_top_rel_target": 0.0061,
+      "d_p_bot_rel_target": 0.00567,
+      "d_p_mean_rel_target": 0.00588
+    },
+    "mechanical_hold_reasons": [
+      "base_recontact_after_detach",
+      "achieved_pressure_bot_mismatch:base=0.27910_vs_refined=0.31255_rel=0.11150>=0.10",
+      "grid_d_phi=0.01300>=0.01",
+      "grid_d_fam=0.09430>=0.05",
+      "shift_d_phi=0.00540>=0.005"
+    ],
+    "transport_hold_reasons": [
+      "grid_rel_tau2=0.37720>=0.10",
+      "shift_rel_tau2=0.05015>=0.05"
+    ],
+    "technical_error_reasons": [
+      "base_status_not_pass:'AM_3WAY_INCOMPLETE'",
+      "base_u4_real_load_verified_not_true",
+      "base_voxel_downsample_not_1:None",
+      "refined_voxel_downsample_not_1:None",
+      "shifted_voxel_downsample_not_1:None"
+    ],
+    "scientific_hold_reasons": [
+      "base_recontact_after_detach",
+      "achieved_pressure_bot_mismatch:base=0.27910_vs_refined=0.31255_rel=0.11150>=0.10",
+      "grid_d_phi=0.01300>=0.01",
+      "grid_d_fam=0.09430>=0.05",
+      "shift_d_phi=0.00540>=0.005",
+      "grid_rel_tau2=0.37720>=0.10",
+      "shift_rel_tau2=0.05015>=0.05"
+    ]
+  }
+}

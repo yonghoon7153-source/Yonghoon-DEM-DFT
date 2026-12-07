@@ -1,0 +1,25 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_C2_BIT_IDENTICAL_PROOF",
+  "old_commit": "4fb83ba6f",
+  "new_commit": "68cfd752a",
+  "deterministic_1thread_cpu": {
+    "cpu_max_num_threads": 1,
+    "old_npz_sha256": "f4245bdd781884151b130b1c89d5db65df798ea27a3a8b884c66e7792b6099c9",
+    "new_npz_sha256": "f4245bdd781884151b130b1c89d5db65df798ea27a3a8b884c66e7792b6099c9",
+    "npz_sha256_identical": true,
+    "receipt_diff_keys": [],
+    "new_has_dens_gen_key": false
+  },
+  "cuda_atomic_add_fp32_note": {
+    "nonzero_array_max_abs_diff": {
+      "am_pts_load": 8.195638656616211e-08,
+      "am_pts_ul": 3.725290298461914e-07,
+      "se_pts_load": 4.172325134277344e-07,
+      "se_pts_ul": 6.258487701416016e-07
+    },
+    "cause": "CUDA ti.atomic_add float32 warp-order non-determinism (<=6.3e-7)"
+  },
+  "old_npz_sha256": "f4245bdd781884151b130b1c89d5db65df798ea27a3a8b884c66e7792b6099c9",
+  "new_npz_sha256": "f4245bdd781884151b130b1c89d5db65df798ea27a3a8b884c66e7792b6099c9",
+  "bit_identical": true
+}

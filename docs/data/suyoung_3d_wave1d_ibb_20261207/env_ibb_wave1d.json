@@ -1,0 +1,16 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1D_M3_LAB20261014",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-07T09:50:06Z",
+  "code_commit": "68cfd752a228b4c84f6389febc3bd2770dc7a327",
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": [
+    1,
+    7,
+    3
+  ],
+  "cupy": "13.6.0",
+  "gpu_summary": "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06"
+}
