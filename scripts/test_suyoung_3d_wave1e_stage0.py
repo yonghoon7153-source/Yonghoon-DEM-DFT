@@ -18,10 +18,8 @@ SYNTHETIC npz only: every state below is built here and saved with the producer'
 """
 from __future__ import annotations
 
-import contextlib
 from decimal import Decimal
 import hashlib
-import io
 import json
 import math
 import os
@@ -560,6 +558,14 @@ class TestCompute(unittest.TestCase):
             s0.load_state(self.S["npz"] / f"{A1}.npz", A1, arms=reg)
         with self.assertRaises(s0.InputMismatch):  # arm name inside the npz must be the registered one
             s0.load_state(self.S["npz"] / f"{A2}.npz", A1, arms=self.S["reg"])
+        # the pre-run (login node) check reads only the small members and still refuses the same mismatches
+        light = s0.load_state(self.S["npz"] / f"{A1}.npz", A1, arms=self.S["reg"], light=True)
+        self.assertNotIn("se_pts", light)
+        self.assertNotIn("am_pts", light)
+        with self.assertRaises(s0.InputMismatch):
+            s0.load_state(self.S["npz"] / f"{A2}.npz", A1, arms=self.S["reg"], light=True)
+        with self.assertRaises(s0.InputMismatch):
+            s0.load_state(self.S["npz"] / f"{A1}.npz", A1, arms=reg, light=True)
 
     def test_c0_reproduction_rule(self):
         reg = self.S["reg"][A1]
@@ -623,6 +629,20 @@ class TestCompute(unittest.TestCase):
         sh = s0.shares_and_route(dict(base, T4=6.8834, T4w=7.2, T4wx=7.3), tech_reasons=["roll_check_fail"])
         self.assertEqual(sh["route_label"], s0.NO_DECISION_TECH)
         self.assertEqual(s0.ROUTE_WINDOW_FRACTION, Decimal("0.5"))
+
+    def test_error_messages_lose_absolute_folders(self):
+        msg = s0._scrub("cannot open /data/a/b/npz/x.npz under /data/a/out", ("/data/a/b/npz", "<npz>"), ("/data/a/out", "<out>"))
+        self.assertEqual(msg, "cannot open <npz>/x.npz under <out>")
+        home = os.path.expanduser("~")
+        if home not in ("", "/"):
+            self.assertNotIn(home + "/", s0._scrub(f"{home}/w1e_stage0_labpc/cases"))
+
+    def test_route_blocking_flags(self):
+        # only flags on the six share cases, the roll check, the inputs and C0-vs-CLI block the route rule
+        flags = [f"analyze_state_rc_1:C4__{A1}__rasr3e6_sig10", f"case_error:C1__{A2}__xy_0.25_0", "roll_check_fail",
+                 f"fv_not_converged:C2__{A4}__window_of_{A1}", f"case_error:C1__{A1}__xy_0.5_0.5",
+                 f"npz_changed_during_run:{A3}", f"c0_vs_analyze_state_rgb0_differs:{A2}"]
+        self.assertEqual(s0.route_relevant_flags(flags), flags[2:])
 
     def test_c1_summary(self):
         offs = ("0", "0.25", "0.5", "0.75")
@@ -984,7 +1004,8 @@ class TestIbbBlockFakeSlurm(unittest.TestCase):
     def test_same_name_job_blocks_submission(self):
         env = self._env(squeue_out="1|w1e_stage0|RUNNING|cpu-60|2")
         r = self._paste(self._test_block(), env)
-        self.assertIn("같은 이름 잡", r.stdout)
+        self.assertIn("같은 이름 잡 (w1e_stage0) 이 큐에 있음", r.stdout)
+        self.assertNotIn("점검 통과", r.stdout)
         tool = self.home / "suyoung3d_w1e_20261208" / "stage0" / "w1e_stage0_ibb.sh"
         r2 = subprocess.run(["bash", str(tool), "start"], capture_output=True, text=True, env=env, cwd=self.home, timeout=900)
         self.assertNotEqual(r2.returncode, 0)
