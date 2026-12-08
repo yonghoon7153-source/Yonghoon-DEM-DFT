@@ -767,6 +767,11 @@ def selftest():
         finally:
             shutil.rmtree(d, ignore_errors=True)
     check("★ 실제 자료 (리포 ep01 · 실제 음성 시각): 샷 37 · 개체 300 넘게 · 닻 · id · 자막 22 자 · 마침표 걸림 0 (렌더된 판)", real)
+    # 렌더러 대조의 시각 비교 (PIL 없이) — 렌더러는 '안 사라짐' 을 1e9 로 (avi_render.INF), 이 점검기는 inf 로 적는다.
+    # 12-08 PIL 있는 환경에서 처음 돌린 대조가 바로 이것 하나로 '다름 8' 을 냈다 (끝 화면 개체 6 · 시험 편 2 · 나머지 400 개 같음).
+    check("렌더러 대조의 시각 비교: '안 사라짐' = 렌더러 1e9 ↔ 점검기 inf 같음 · 5 s ↔ 1e9 다름 · 1e-12 차 같음 · 0.001 차 다름",
+          lambda: _same_t(INF, 1e9) and _same_t(1e9, INF) and not _same_t(5.0, 1e9) and not _same_t(INF, 5.0)
+          and _same_t(3.0, 3.0 + 1e-12) and not _same_t(3.0, 3.001))
     rc_ok, rc_msg = _render_consistency(ep01)
     sk = rc_msg if rc_ok is None else None
     if rc_ok is not None:
