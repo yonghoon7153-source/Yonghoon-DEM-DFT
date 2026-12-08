@@ -11,4 +11,7 @@ REIL RUN-N1 원인 확인 (원장 §173 절차 · §174 결과) — 2026-12-08 �
   - snap_test.py — 좌표마다 {하한 · 중앙 · 상한} 으로 옮긴 점으로 묶으면 묶음 안의 결과가 모두 같다 → outputs/snap_test.txt
   - snap_counter.py — 틀린 경계 (±0.3 · ±0.7) 의 반대 시험 · 옮겨진 점에서 184 / 185 의 경계 → outputs/snap_counter.txt
   - recheck_n2n3.py — C4BS-N2 · N3 의 셈 (원장 §172) → outputs/recheck_n2n3.txt
+  - repro_cs.py — REIL-COBYQA-START-v1 회신 (agy) 의 새 셈을 따로 다시 셈 (원장 §176): 처음 9 평가 예측 · seed 겹침 · 고유 유효 해 · C5 시범 · r 표
+    (P0_RESULT.json 의 max_q · q_NE_hc_max_record_only 와 C5 의 evidence/reil_c5_pilot_20261006/ROWS.json 도 읽음) → outputs/repro_cs.txt
+- COBYQA_INIT_NOTE.md — 봉인 SciPy 1.17.1 COBYQA 초기화의 줄 지도 · 요지 · sha256 (원장 §175 · 원문 옮김 0).
 - 검토자는 실행하지 않는다 (읽기 근거).

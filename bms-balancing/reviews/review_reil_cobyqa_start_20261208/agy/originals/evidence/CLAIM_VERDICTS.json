@@ -1,0 +1,30 @@
+{
+  "request_id": "REIL-COBYQA-START-v1",
+  "reviewer": "AGY",
+  "target_commit": "785c96f6744dc6dca1036511557166bf2676e2cc",
+  "overall_verdict": "CONFIRMED_IF",
+  "q5_recommendation": "(b) 옵션 새 등록 + Phase A 재실행 (기존 C4-A v1 기록은 원문 불변 보존, 새 C4-A v2 를 C4-B 유일 입력으로 사전 결속, v1↔v2 서술적 비교만 병기)",
+  "q6_recommendation": "(β) scale=True 유지 + initial_tr_radius 축소 (사전 기하 기준 r = 0.1 또는 0.2, REIL 실자료 튜닝 0) + 보완 (ε): 행마다 실제 x_base 및 이동 여부 기록",
+  "claims": {
+    "F1": {
+      "verdict": "CONFIRMED",
+      "basis": "봉인 SciPy 1.17.1 과 바이트 동일(5/5 SHA-256 일치)한 cobyqa/problem.py:689-763, models.py:33-90, 655-704, framework.py:53-75, settings.py:79, main.py:490-585 직접 정적 확인. 선형 제약 G/LII 는 x0·x_base·xpt 에 미반영, 평가 순서는 k=0(x_base)→1..2n 엄격 순차."
+    },
+    "F2": {
+      "verdict": "CONFIRMED",
+      "basis": "STORE_A 55 unit 7,040 행 IEEE-754 완전 정밀도 재현: 55/55 unit 59 고유 스냅, 다중 묶음 1,925/1,925 비트 동일(어긋남 0), 수렴 복제 2,869, 서로 다른 스냅 묶음 간 결과·최종 x(12자리) 충돌 0."
+    },
+    "F3": {
+      "verdict": "CONFIRMED",
+      "basis": "util 미개봉(원장 §174 요지 전제) 하에 커밋된 P0_RESULT.json 의 PE max_q=3.149013767655145 · NE q_max=3.6685628130367562 와 models.py:33-85, 660-677 을 결합해 J_V A1/A2 2,816 행 중 n_eval≤9 오류 1,892 행과 생존 924 행의 (n_eval, util 행 184/185) 를 2,816/2,816 (100.00%, 불일치 0) 결정론적 예측. 오류 자체는 util 영역 밖(등록상 지역 오류)."
+    },
+    "F4": {
+      "verdict": "CONFIRMED",
+      "basis": "reil_c4_h.py:832-841, reil_c4_hb.py:149-200, 239-247, 450-480, 554-584, 613-621 및 models.py:33-90 정적 확인: 프로파일(3-D)은 27 격자, 동시(4-D)는 {-1,0,1}^4, 명목 다듬기(1-D)는 201점 격자 최저점을 {하한,중앙,상한} 3점으로 붕괴시켜 등록 설계가 서지 않음."
+    },
+    "F5": {
+      "verdict": "PARTIAL",
+      "basis": "(1) C4-E E1 은 pymoo(GA/NSGA2/NSGA3) 만 쓰며 COBYQA 호출 0 — 'C4-E E1 도 같은 옵션' 은 사실 오류(CS-IF1). (2) C5 시범은 추론·미확인이 아니라 ROWS.json 직접 대조로 128→59, 35/35 비트 동일, 복제 69, 최빈 851(12건)=(0,0,0,0) 12복제 직접 확증. (3) Ĵ⁽⁰⁾ 은 '128→59 복제 제거' 에만 불변이며 '스냅 자체' 에 불변이 아니고, seed 0(33)·seed 1(49) 간 23 점 중복 및 J_V A1/A2 고유 유효해 14–15 축소도 명시 필요."
+    }
+  }
+}

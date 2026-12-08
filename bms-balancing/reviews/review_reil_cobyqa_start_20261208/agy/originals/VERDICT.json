@@ -1,0 +1,104 @@
+{
+  "request_id": "REIL-COBYQA-START-v1",
+  "reviewer": "AGY",
+  "target_commit": "785c96f6744dc6dca1036511557166bf2676e2cc",
+  "verdict": "CONFIRMED_IF",
+  "independence_note": "대상 커밋 785c96f6744dc6dca1036511557166bf2676e2cc 는 로컬 저장소(/home/yonghoon71/Yonghoon-BMS/.git)에 이미 존재했으며 검토자 네트워크 접근(git fetch 등)은 0 입니다. 검토자는 작업 트리를 일절 변경하지 않고(checkout · pull · 쓰기 0) git --git-dir=/home/yonghoon71/Yonghoon-BMS/.git archive 및 읽기 전용 객체 조회만으로 스냅샷을 추출해 읽었습니다. 로컬 기계에 이미 있던 SciPy 1.18.1 의 scipy/_external/cobyqa/{models,problem,settings,framework,main}.py 5 파일은 봉인 SciPy 1.17.1 (COBYQA_INIT_NOTE.md · COBYQA_OPTIONS.json) 과 5/5 SHA-256 바이트 동일함을 확인한 뒤 순수 텍스트로만 읽었습니다 (설치·import·실행 0). 저장소 스크립트·evidence/reil_c4b_runn1_20261208/tools/ 실행·import 0, 실자료(LFP_Data.xlsx·util_LFP.py 및 사본) 개봉 0, COMSOL 0, 대상 커밋 이후 커밋·타 검토자 회신·종합 초안 열람 0 입니다.",
+  "answers": [
+    {
+      "qid": "Q1",
+      "answer": "맞습니다(F1=CONFIRMED, 바이트 동일 COBYQA 소스 5 파일 직접 정적 확인). 빠졌던 조건 둘을 닫았습니다: (1) 선형 제약(A0·A1 의 G, Phase B 의 LII 면)은 problem.py:710,713-758 에서 x0 를 투영하지 않고 저장·축척만 하므로 x_base·초기 2n+1 격자 생성에 전혀 개입하지 않습니다; (2) 평가 순서는 models.py:660-677(Models.__init__)에서 k=0(x_base) 을 먼저 평가한 뒤 k=1..2n 을 순서대로 평가하며(선형 실행가능성 무시), 이 순서가 J_V A1/A2 의 n_eval=1,4,5,6,7,8,9 오류 및 n_eval=2,3=0 건을 2,816/2,816 (100%) 정확히 설명합니다."
+    },
+    {
+      "qid": "Q2",
+      "answer": "강하게 뒷받침하며 다른 설명은 배제됩니다(F2=CONFIRMED). AGY 가 12자리 반올림이 아닌 IEEE-754 완전 정밀도(termination·status·n_eval·nfev·nit·full float x·full float value·util_line)로 재검증한 결과 55/55 unit 모두 59 고유 스냅, ≥2 run 묶음 1,925/1,925 가 비트 수준 완전 동일(어긋남 0)인 반면, 서로 다른 스냅 묶음 간 결과·최종 x(12자리) 충돌은 0 건입니다. 여기에 ±0.3(1,727)·±0.7(1,067) 반대 시험과 k=0..8 오류 1,892/1,892 결정론적 예측까지 결합되어 우연한 동일 극소 수렴 가설은 완전히 배제됩니다."
+    },
+    {
+      "qid": "Q3",
+      "answer": "맞습니다(F3=CONFIRMED — util 미개봉, 원장 §174 요지 + 커밋된 P0_RESULT.json 대조). 커밋된 P0_RESULT.json 의 PE max_q=3.149013767655145 · NE q_max=3.6685628130367562 로 m·q_max−d≤0 을 평가하면 J_V A1/A2 2,816 행의 초기 9 평가 오류 1,892 행과 생존 924 행의 (n_eval, util 행 184/185)가 2,816/2,816 정확히 일치합니다. 오류 자체는 util 이 A1/A2 넓은 상자 모서리에서 빈 보간 구간을 내는 성질(등록상 지역 오류)이므로 오류 행 처리 규칙은 유지하되, 오류가 3.1%(원 x0)→67.2%(r=1.0)로 폭증한 원인은 COBYQA 옵션입니다."
+    },
+    {
+      "qid": "Q4",
+      "answer": "실행기는 등록 옵션과 봉인 배열을 그대로 전달해 절차 위반은 아니나, 등록 문서(부속 A) 내부의 옵션(:189-190)이 봉인 128 Sobol 다중시작 설계(:199-206)와 구조적으로 충돌한 실질적 설계 이탈입니다. 바뀌는 것: (1) 유효 실행·판정기 MATCH·인계 55 는 '원 등록 옵션 기준 기록' 자체로 유지되나, 실질 탐색은 128→59 (A1/A2 유효 증인은 40-42→고유 14-15)로 축소됨; (2) Ĵ⁽⁰⁾·UNFIT 은 '128→59 복제 제거'에는 불변이나 '스냅 없는 128 연속 시작' 대비 불변 보장이 없음; (3) per_seed_min(부속 A §2-4)은 seed 0(33)·seed 1(49) 간 23 점 중복으로 독립 안정 지표 의미가 훼손됨; (4) hb._ranked 에 복제가 들어가며 profile/sim 이 중복을 건너뛰어도 A1/A2 고유 증인 풀이 14-15 로 좁아짐."
+    },
+    {
+      "qid": "Q5",
+      "answer": "방어 가능한 쪽은 (b) 옵션 새 등록 + Phase A 재실행입니다(권고: (b)). C4-B 는 F4 때문에 옵션 변경이 불가피하므로 (a) 를 택하면 Phase A(r=1.0, A1/A2 고유해 14-15)와 Phase B(새 r)가 다른 옵션 체계로 공통 갱신·ρ 분모·증인 시작을 섞게 되고, C4-A 재실행 비용은 ~24분(1,454 s)으로 작습니다. (b) 에서 기존 C4-A(evidence/reil_c4a_20261208/, §167-§170)의 지위는: ① 원문 불변 보존(삭제·덮어쓰기 0), ② 새 Phase A(C4-A v2)를 실행 전부터 C4-B 의 유일 인계 입력으로 사전 대체 결속(결과 보고 유리한 쪽 선택 금지), ③ v1↔v2 서술적 비교표 병기입니다."
+    },
+    {
+      "qid": "Q6",
+      "answer": "권고는 (β) scale=True 유지 + initial_tr_radius 축소(r=0.1 또는 0.2) + 놓친 보완 (ε): 행마다 실제 x_base·이동 여부 기록입니다. 대가 비교: (α)는 Phase B 1-D 명목 다듬기 3점 붕괴·3-D 27점 붕괴를 못 고쳐 부적합; (γ) scale=False 는 models.py:35-37 의 max_radius 자르기로 가장 좁은 좌표(A0 d_P 0.2475, 동시 τ=0.02 ≤0.02)가 여전히 3점 붕괴하며 2×-50× 축척 불균형을 유발; (δ)는 봉인 배열 전면 재생성 필요 + Phase B 적응 시작(증인·격자 최저점) 미해결. (β) 의 정확한 식은 좌표 이동 확률 r(n좌표 중 ≥1 이동 = 1-(1-r)^n)·최대 좌표 이동 r/2(원 상자 폭의 r/4)이며, r 은 REIL 실자료 튜닝 0으로 COBYQA 문서 기준('최대 기대 변화의 ~1/10'→0.2, 반폭 기준 0.1)과 무자료 봉인 Sobol 고유성(r=0.1 에서 128/128 고유, 88/128 무이동, 1-D 명목 90% 무이동, A1/A2 init-9 오류 86→7)으로 사전 고정해야 합니다."
+    },
+    {
+      "qid": "Q7",
+      "answer": "맞습니다(F4=CONFIRMED). h:832 와 hb:149-200,239-247,450-480,554-584,613-621 대조 결과 Phase B 의 모든 지역 문제(3-D 프로파일·4-D 동시·1-D 명목 다듬기)가 유한 상자 + scale=True, r=1.0 을 받아 각각 27점/81점/3점 격자로 붕괴합니다(특히 1-D 명목 다듬기는 201점 격자 최저점을 버리고 항상 {lo,mid,hi} 3점 초기 집합으로 시작). C4-B 구현 요청서 전 고정 사항: (1) 부속 A 옵션 표 새 등록(r 확정 + x_base 기록 여부), (2) C4-A v2 재실행 및 유일 인계 결속, (3) 기존 C4BS-IF1–IF3 대응 및 무자료 시험에 COBYQA x_base 고유성·1-D 명목 비붕괴 대조 추가."
+    },
+    {
+      "qid": "Q8",
+      "answer": "둘을 명확히 갈라야 합니다(F5=PARTIAL, CS-IF1). (1) C4-E E1 은 reil_c4_e3a.py·reil_c4e_run.py 확인상 pymoo(GA/NSGA2/NSGA3)만 호출하고 COBYQA 호출 0 이므로 전혀 영향 없으며 §122 수용을 다시 볼 필요가 없습니다. (2) C5 시범(evidence/reil_c5_pilot_20261006/ROWS.json)은 추론이 아니라 직접 대조로 128→59 고유 스냅·35/35 비트 동일(복제 69)·최빈 851(12건)=(0,0,0,0) 12복제가 확증됐습니다(평균 평가 수 365.16→고유 59 점 315.36, -13.6%). 다만 C5 는 확인적 과학 결과가 아니라 보수적 예산 추정 근거로만 쓰였으므로 재실행·무효화는 불필요하며 원장에 1줄 주석만 남기면 충분합니다."
+    },
+    {
+      "qid": "Q9",
+      "answer": "수용합니다 — 본 회신의 전체 판정은 CONFIRMED_IF (F1–F4=CONFIRMED, F5=PARTIAL; Q5 권고=(b), Q6 권고=(β)+x_base 기록) 입니다. 핵심 발견과 (b)/(β) 방향은 확증되었으며, 남은 조건 2건(CS-IF1: F5/§174 의 C4-E E1 오기 정정·C5 직접 재현 반영·Ĵ⁽⁰⁾ 불변 범위 한정; CS-IF2: (β) 식 정정 및 REIL 비튜닝 사전 r 고정·C4-A v1 보존/v2 유일 인계 사전 결속·x_base 기록 및 무자료 대조)을 원장 정정 및 새 옵션 등록 요청서에 반영하면 바로 다음 단계로 진행 가능합니다."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CS-IF1",
+      "ref": "docs/REIL_PREREQUISITES_STATUS_20261004.md:4640-4645; scripts/reil_c4_e3a.py:10, 45-50, 100-108; scripts/reil_c4e_run.py; evidence/reil_c5_pilot_20261006/ROWS.json; evidence/reil_c4a_20261208/run/STORE_A.json",
+      "blocking": true,
+      "severity": "P2",
+      "evidence": "원자료 대조",
+      "claim": "F5 와 원장 §174:4640-4645 에 세 가지 사실·범위 오류가 있다: (1) '앞 단계 (C5 시범 · C4-E E1) 도 같은 옵션' 이라 했으나 C4-E E1 은 util.run_optimization(pymoo GA/NSGA2/NSGA3)만 실행하며 COBYQA 호출이 0 이다(reil_c4_e3a.py·reil_c4e_run.py 전수 확인). (2) C5 시범은 '미확인 추론'이 아니라 커밋된 ROWS.json 직접 대조로 128→59 스냅·35/35 비트 동일(복제 69)·최빈 851(12건)=(0,0,0,0) 12복제·평균 평가 365.16→315.36 이 확증된다. (3) 'Ĵ⁽⁰⁾·UNFIT 은 복제와 무관'은 이미 수행된 128→59 의 복제 제거에만 성립하며 스냅 자체(59 격자 vs 128 연속 Sobol)에 불변이 아니고, seed 0(33)·seed 1(49) 간 23 점 중복(per_seed_min 독립성 훼손)과 J_V A1/A2 고유 유효해 14-15 축소도 누락됐다(기준 (c)).",
+      "min_fix": "원장 후속 §(또는 정오 기록)와 새 옵션 등록 요청서에서 (1) C4-E E1 을 COBYQA 영향 목록에서 제외하고 §122 수용 무변동을 명시, (2) C5 시범은 ROWS.json 직접 확증(128→59, 851×12=(0,0,0,0), 예산 참고용 주석만·재실행 불요)으로 갱신, (3) C4-A 영향 서술을 '복제 제거에 불변 ≠ 스냅에 불변', seed 간 23 점 중복, A1/A2 고유 유효해 14-15 로 정확히 한정한다.",
+      "close_condition": "원장 후속 § 및 새 옵션 등록 요청서에 C4-E E1 비해당, C5 시범 직접 재현 주석, Ĵ⁽⁰⁾/per_seed_min/고유 유효해 범위 정정이 반영됨을 확인."
+    },
+    {
+      "id": "CS-IF2",
+      "ref": "docs/REIL_PREREQUISITES_STATUS_20261004.md:4648-4659; scripts/reil_c4_h.py:832-878; scipy/_lib/cobyqa/models.py:33-90 (sha256 2c63e4d2…)",
+      "blocking": true,
+      "severity": "P2",
+      "evidence": "원자료 대조",
+      "claim": "처분 (b) 와 옵션 (β) 를 그대로 진행할 때 세 가지 계약 공백이 남는다: (1) 요청서 (β) 의 '옮김 ≤ r' 은 부정확하며 [-1,1] 에서 좌표당 최대 이동은 r/2(원 상자 폭의 r/4), n좌표 중 ≥1 이동 확률은 1-(1-r)^n 이다 — 또한 r 을 REIL 실자료/C4-A 결과에 맞춰 고르면 사후 튜닝 이탈이 된다(기준 (a)). (2) (b) 채택 시 기존 C4-A v1(evidence/reil_c4a_20261208/) 보존과 새 C4-A v2 의 'C4-B 유일 인계 입력' 사전 결속이 없으면 결과 비교 뒤 유리한 쪽을 고르는 위험이 남는다(기준 (a)). (3) r 을 줄여도 경계 부근 일부 시작점은 COBYQA 가 여전히 옮기므로(r=0.1 에서 4-D 40/128, 1-D 10%), 실제 x_base 기록과 무자료 시험 대조 없이는 C4-B 시작점 충실도를 검증할 수 없다(기준 (b)).",
+      "min_fix": "새 옵션 등록 요청서(부속 A 옵션 표 정정)와 Phase A v2 실행 요청서에 (1) (β) 정확한 기하식(최대 이동 r/2, 비이동 (1-r)^n) 과 REIL 실자료 미사용 사전 r 고정 근거(예: r=0.1 또는 0.2), (2) 기존 C4-A v1 원문 불변 보존 + 새 C4-A v2 를 C4-B 유일 인계 입력으로 실행 전 고정(v1↔v2 는 서술적 비교만), (3) 행 기록(또는 사후 감사)에 결정론적 x_base 및 이동 표지 추가와 무자료 시험(128/128 고유 x_base, 1-D 명목 비붕괴)을 고정한다.",
+      "close_condition": "새 옵션 등록 요청서 및 Phase A v2 / C4-B 구현 요청서에 위 세 계약(사전 r 고정·v1 보존/v2 유일 인계·x_base 기록 및 무자료 대조)이 명시됨을 확인."
+    },
+    {
+      "id": "CS-N1",
+      "ref": "evidence/reil_c4b_runn1_20261208/COBYQA_INIT_NOTE.md:24; evidence/reil_p0_20261006/P0_RESULT.json; scipy/_lib/cobyqa/models.py:655-704",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조",
+      "claim": "요청서 '닫지 않은 것' 중 두 항목은 실행·자료 개봉 없이 커밋 증거와 COBYQA 소스로 닫힌다: (1) models.py:660-677 이 k=0(x_base)→1..2n 순차 평가를 직접 확증하며, (2) 커밋된 P0_RESULT.json 에 PE max_q=3.149013767655145 · NE q_max=3.6685628130367562 가 이미 기록돼 있어 J_V A1/A2 2,816 행의 init-9 결과(오류 1,892 · 생존 924)를 2,816/2,816 (100%) 예측한다(원 Sobol x0 위반은 88/2,816=3.1%뿐).",
+      "min_fix": "후속 원장·옵션 등록 문서의 배경 정리에 models.py:660-677 평가 순서와 P0_RESULT.json q_max 기반 2,816/2,816 대조 사실을 반영한다.",
+      "close_condition": "후속 문서 배경에 두 항목의 정적 확인 사실이 기록됨."
+    },
+    {
+      "id": "CS-N2",
+      "ref": "scipy/_lib/cobyqa/models.py:35-43; scripts/reil_c4_hb.py:182-200, 363-408, 520-551, 588-628",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조",
+      "claim": "옵션 안 (γ)(scale=False)는 models.py:35-37 의 max_radius=0.5*min(xu-xl) 자르기 때문에 A0(0.2475)와 동시 τ=0.02(≤0.02)에서 가장 좁은 좌표를 여전히 3점으로 붕괴시키며 2×-50× 축척 불균형을 유발한다. 옵션 안 (δ)(시작점 경계 이격)는 봉인 배열 전면 재생성이 필요하고 Phase B 적응 시작(증인·경계 절단·격자 최저점)을 해결하지 못한다.",
+      "min_fix": "새 옵션 등록 요청서의 대안 비교표에 (γ) 의 max_radius 자르기·축척 불균형과 (δ) 의 적응 시작 미해결 근거를 명시해 (β) 채택 근거를 보강한다.",
+      "close_condition": "옵션 등록 요청서 대안 비교표에 (γ)·(δ) 기각 근거가 반영됨."
+    },
+    {
+      "id": "CS-N3",
+      "ref": "reil_c6_rebuild_20261124/COBYQA_OPTIONS.json:4-9; evidence/reil_c4b_runn1_20261208/COBYQA_INIT_NOTE.md:7-11",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조",
+      "claim": "C6 봉인의 COBYQA_OPTIONS.json implementation_files_sha256 에는 framework.py·main.py·problem.py·settings.py 넷만 있고 정작 시작점 스냅이 구현된 models.py (2c63e4d2…) 가 빠져 있다.",
+      "min_fix": "옵션 새 등록 문서에 models.py sha256(2c63e4d2…)을 공식 COBYQA 구현 식별 목록에 병기한다(C6 기존 봉인 파일은 변경하지 않음).",
+      "close_condition": "옵션 새 등록 문서에 models.py sha256 이 함께 기록됨."
+    }
+  ],
+  "not_verified": [
+    "NOT_RUN: 저장소 스크립트 · evidence/reil_c4b_runn1_20261208/tools/ 4개 스크립트 · SciPy COBYQA 의 실행 및 import 일절 미수행 (x_base 런타임 출력 직접 관측 없음)",
+    "NOT_EVALUATED: LFP_Data.xlsx · util_LFP.py (실자료 및 보존 사본 reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt 포함) 미개봉 — util 130-156, 157-237 행 요지는 원장 §174 기록에 근거하며 P0_RESULT.json q_max 와 STORE_A 2,816/2,816 예측으로 간접 정합 확인",
+    "NOT_RUN: SP/reil_env18/venv · pytest · 설치 · 네트워크 · COMSOL 계산 일절 미수행",
+    "NOT_EVALUATED: 새 옵션(예: r=0.1 또는 0.2) 하에서의 실제 C4-A v2 / Phase B 수렴 평가 수·오류율·Ĵ⁽⁰⁾ 변화량 (실행 전 미관측)",
+    "NOT_EVALUATED: 대상 커밋 785c96f6744dc6dca1036511557166bf2676e2cc 이후 커밋, 타 검토자 회신, 종합 초안 미열람 (독립성 유지)"
+  ]
+}

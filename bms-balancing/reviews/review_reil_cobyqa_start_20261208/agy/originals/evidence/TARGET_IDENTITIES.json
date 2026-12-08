@@ -1,0 +1,169 @@
+{
+  "request_id": "REIL-COBYQA-START-v1",
+  "reviewer": "AGY",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "785c96f6744dc6dca1036511557166bf2676e2cc",
+  "previous_review_commit": "e860fbd337d50a2944573ac02d70d9773a011138",
+  "baseline_code_commit": "e17047d25d3ea77b15cce80c16c2f4da5e304815",
+  "diff_scripts_tests_from_e17047d": [],
+  "acquisition": {
+    "local_repo": "/home/yonghoon71/Yonghoon-BMS/.git",
+    "target_commit_already_local": true,
+    "reviewer_network_access": 0,
+    "working_tree_checkout_or_pull": 0,
+    "read_method": "git --git-dir=/home/yonghoon71/Yonghoon-BMS/.git archive 785c96f6744dc6dca1036511557166bf2676e2cc (read-only)",
+    "local_scipy_source_read": "Read-only text read of pre-existing local /home/yonghoon71/ddvenv/lib/python3.12/site-packages/scipy/_external/cobyqa/{models,problem,settings,framework,main}.py (SciPy 1.18.1), all 5 files verified SHA-256 byte-identical to sealed SciPy 1.17.1 (COBYQA_INIT_NOTE.md & COBYQA_OPTIONS.json); zero install/import/execution."
+  },
+  "commits_since_prev": [
+    {
+      "sha": "13be3e7394d9afadce475c4c0453c2e3f40505a1",
+      "committer_iso": "2026-12-08 15:14:33 +0000",
+      "subject": "chore(bms): REIL C4-B 범위안 v1 검토 회신 (agy) 보존 규칙"
+    },
+    {
+      "sha": "91795a23d677d14e0d768fa3c5398e9033b35c56",
+      "committer_iso": "2026-12-08 15:17:12 +0000",
+      "subject": "docs(bms): REIL C4-B 범위안 v1 검토 (REIL-C4B-SCOPE-v1) agy 회신 반입 · 대조 · 원장 §172"
+    },
+    {
+      "sha": "e581f7984570aaca4dae3d0684a46eeccef0f9f3",
+      "committer_iso": "2026-12-08 15:49:36 +0000",
+      "subject": "docs(bms): REIL C4-B 1저자 결정 권고대로 · util 정적 읽기 절차 고정 · 원장 §173"
+    },
+    {
+      "sha": "b3161287cec71ce61924bce4a222a20470f94bce",
+      "committer_iso": "2026-12-08 15:59:31 +0000",
+      "subject": "chore(bms): REIL RUN-N1 원인 확인 증거 보존 규칙 (evidence/reil_c4b_runn1_20261208/** -text)"
+    },
+    {
+      "sha": "8c7cffefb45c5a8a509ba31476a7719d9f0d084d",
+      "committer_iso": "2026-12-08 16:00:48 +0000",
+      "subject": "docs(bms): REIL RUN-N1 원인 · 새 발견 COBYQA 시작점 옮김 · C4-B 보류 · 원장 §174"
+    },
+    {
+      "sha": "785c96f6744dc6dca1036511557166bf2676e2cc",
+      "committer_iso": "2026-12-08 16:13:44 +0000",
+      "subject": "docs(bms): REIL 1저자 결정 D1 · REIL-COBYQA-START-v1 · COBYQA_INIT_NOTE.md · 원장 §175"
+    }
+  ],
+  "trees": {
+    "bms-balancing/evidence/reil_c4b_runn1_20261208": "59b91eed02f499974952073fa970fcfaf1cd6369",
+    "bms-balancing/evidence/reil_c4a_20261208": "a0e845ce621397e4a1073fa90a7c117325673942",
+    "bms-balancing/evidence/reil_c5_pilot_20261006": "514e4dcd284f831a92e158ad4542136cc455f018"
+  },
+  "runn1_evidence_files": {
+    "evidence/reil_c4b_runn1_20261208/COBYQA_INIT_NOTE.md": {
+      "bytes": 2897,
+      "sha256": "e3ed7b8e898f781b940f79330e31ab30c54595edabd841837fda7f51773d2e1f"
+    },
+    "evidence/reil_c4b_runn1_20261208/outputs/recheck_n2n3.txt": {
+      "bytes": 976,
+      "sha256": "d7e638bfe5080a52fe92dbfc2be742d5e6a1c6476f47b7be26c178c9a1a7091e"
+    },
+    "evidence/reil_c4b_runn1_20261208/outputs/runn1_ratio.txt": {
+      "bytes": 435,
+      "sha256": "858a18a5c2cb349a144581c401a09954b2cc1b4932dba16ac623d4084e86e0f6"
+    },
+    "evidence/reil_c4b_runn1_20261208/outputs/snap_counter.txt": {
+      "bytes": 710,
+      "sha256": "3b6e5ea0be82e00ae2b39f832f012e23240fc299721d4e29c04e5eaf6ec04284"
+    },
+    "evidence/reil_c4b_runn1_20261208/outputs/snap_test.txt": {
+      "bytes": 231,
+      "sha256": "2be99097dd81948edc5ff4923d9cc125555b68c1a77f40b4bf7d5d6c334f18d9"
+    },
+    "evidence/reil_c4b_runn1_20261208/README.txt": {
+      "bytes": 1797,
+      "sha256": "db16f413e7fa62953ee52e16423078d6c8be61986ee11dafeb9ba24075b2d4fa"
+    },
+    "evidence/reil_c4b_runn1_20261208/tools/recheck_n2n3.py": {
+      "bytes": 2302,
+      "sha256": "1de43c2d2af73e194cafec607b020b0ca9d672438571ddb599c1c8f47928a9b1"
+    },
+    "evidence/reil_c4b_runn1_20261208/tools/runn1_ratio.py": {
+      "bytes": 2571,
+      "sha256": "8361d1a560079627c0305497bb3ea453dcf9eef49783f18db40e164d409a0711"
+    },
+    "evidence/reil_c4b_runn1_20261208/tools/snap_counter.py": {
+      "bytes": 2402,
+      "sha256": "ac70450dd8d00f3aa394a429ca5b3d7b9a5a0fdc269ac8c5f0d7dcf30c931aed"
+    },
+    "evidence/reil_c4b_runn1_20261208/tools/snap_test.py": {
+      "bytes": 2601,
+      "sha256": "00746a5f59160cdf45424f30ddbff56e9c8647f68e9ae66ff3b5e54b941caf59"
+    }
+  },
+  "local_cobyqa_files_verified_identical_to_sealed_1_17_1": {
+    "models.py": {
+      "bytes": 50694,
+      "sha256": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "matches_sealed_scipy_1_17_1": true
+    },
+    "problem.py": {
+      "bytes": 40203,
+      "sha256": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "matches_sealed_scipy_1_17_1": true
+    },
+    "settings.py": {
+      "bytes": 3826,
+      "sha256": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "matches_sealed_scipy_1_17_1": true
+    },
+    "framework.py": {
+      "bytes": 38900,
+      "sha256": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "matches_sealed_scipy_1_17_1": true
+    },
+    "main.py": {
+      "bytes": 57527,
+      "sha256": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "matches_sealed_scipy_1_17_1": true
+    }
+  },
+  "reference_files_in_snapshot": {
+    "docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 677989,
+      "sha256": "f4bc20c1bb0b17361bb7e213d929c674c9d9122814c96cc16e75fca9605ece5a"
+    },
+    "evidence/reil_c5_pilot_20261006/ROWS.json": {
+      "bytes": 165377,
+      "sha256": "c7000fbbdeeb96b1a9b6803e1e5700692ec76527048b2f0a2cee34af8719b5a2"
+    },
+    "evidence/reil_c5_pilot_20261006/SUMMARY.json": {
+      "bytes": 1601,
+      "sha256": "117331931ca1151f3c4184b0fde168df815d1146251bcd8aa101ed59620c5fca"
+    },
+    "evidence/reil_c5_pilot_20261006/RUN_RECORD.json": {
+      "bytes": 6048,
+      "sha256": "4dbf93f8e5bbf5a013b69b8af71442c586ef0af18def3610de99606f25e18321"
+    },
+    "evidence/reil_c4e1_20261106/run/HEADER.json": {
+      "bytes": 11965,
+      "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+    },
+    "evidence/reil_c4e1_20261106/run/END_RECORD.json": {
+      "bytes": 639,
+      "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+    },
+    "reil_c6_rebuild_20261124/COBYQA_OPTIONS.json": {
+      "bytes": 2823,
+      "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+    },
+    "reil_c6_rebuild_20261124/REIL_C6.lock.txt": {
+      "bytes": 4117,
+      "sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59"
+    },
+    "scripts/reil_c4_e3a.py": {
+      "bytes": 32311,
+      "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+    },
+    "scripts/reil_c4e_run.py": {
+      "bytes": 53853,
+      "sha256": "a94f535fd8ab5718b0ed47e0322a067300f808ef42c530cd95668aa77f0a53a9"
+    }
+  },
+  "hygiene": {
+    "gitattributes_has_runn1_rule": true,
+    "secret_hits": {}
+  }
+}

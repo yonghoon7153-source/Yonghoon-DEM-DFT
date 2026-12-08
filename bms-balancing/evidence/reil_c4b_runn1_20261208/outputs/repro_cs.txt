@@ -1,0 +1,19 @@
+q_max PE 3.149013767655145 · NE 3.6685628130367562
+(a) init-9 prediction J_V A1/A2: 2816 match · 0 mismatch · {'n_eval 1 @184': 176, 'n_eval 1 @185': 176, 'n_eval 4 @184': 352, 'n_eval 5 @185': 264, 'n_eval 6 @184': 418, 'n_eval 7 @185': 308, 'n_eval 8 @184': 132, 'n_eval 9 @185': 66, 'survive init-9': 924}
+    raw x0 would fail at first eval: 88 / 2816
+(b) J_V|A0|0: seed0 33 · seed1 49 · overlap 23 · union 59
+(b) J_V|A1|0: seed0 33 · seed1 49 · overlap 23 · union 59
+(c) valid / distinct valid x per unit (min–max): {'J_D|A0': (128, 128, 59, 59), 'J_V|A0': (128, 128, 59, 59), 'J_V|A1': (40, 42, 14, 15), 'J_V|A2': (40, 42, 14, 15), 'rho|A0': (128, 128, 59, 59)}
+(d) C5: rows 128 · moved points 59 · multi groups 35 identical 35 · duplicates 69 · size hist {1: 24, 2: 14, 3: 16, 4: 4, 12: 1} · largest (0.0, 0.0, 0.0, 0.0) × 12 (n_eval 851) · mean n_eval 365.16 → per moved point 315.36
+(e) A0 r=1.0: distinct x_base 59 · unmoved 0 · eval1 err 0 · init9 err 0
+(e) A0 r=0.5: distinct x_base 128 · unmoved 12 · eval1 err 0 · init9 err 0
+(e) A0 r=0.25: distinct x_base 128 · unmoved 44 · eval1 err 0 · init9 err 0
+(e) A0 r=0.2: distinct x_base 128 · unmoved 52 · eval1 err 0 · init9 err 0
+(e) A0 r=0.1: distinct x_base 128 · unmoved 88 · eval1 err 0 · init9 err 0
+(e) A0 r=0.05: distinct x_base 128 · unmoved 104 · eval1 err 0 · init9 err 0
+(e) A1 r=1.0: distinct x_base 59 · unmoved 0 · eval1 err 16 · init9 err 86
+(e) A1 r=0.5: distinct x_base 128 · unmoved 12 · eval1 err 6 · init9 err 25
+(e) A1 r=0.25: distinct x_base 128 · unmoved 44 · eval1 err 5 · init9 err 12
+(e) A1 r=0.2: distinct x_base 128 · unmoved 52 · eval1 err 3 · init9 err 10
+(e) A1 r=0.1: distinct x_base 128 · unmoved 88 · eval1 err 4 · init9 err 7
+(e) A1 r=0.05: distinct x_base 128 · unmoved 104 · eval1 err 4 · init9 err 7
