@@ -286,3 +286,10 @@ python3 scripts/wad_binder_screen_optB.py screen --out <OUT>          # 스크�
 | 골격 참고 문턱 | `scripts/carbon_peel_stage6b_fcr_sweep_run.py` (B1 · B2 문턱 상수 · 입력만) |
 | 답 초안 · 반박 | `docs/reviews/wad_binder_screen_answer_20261208.md` · `docs/reviews/agy_review_hit2frames_wadb_20261208.md` · `docs/reviews/wad_binder_force_explainer_20261208.md` |
 | 바탕 커밋 (이 등록 코드의 출발점) | `93ad7bf15` |
+
+## 1저자 결정 (12-08 · 결과 전)
+
+- 1저자 12-08 *"권고대로하고 agy 반박요청서 만들어줘"* = Q1–Q10 모두 권고대로.
+- **Q7 = 4 런** — 새 기록 (압축 · 인장 끊김 구분 · 골격 힘 · 원 출력 보존) 을 가진 ×1 팔을 함께 돌린다 (×1 · ×3 · ×10 · ×30 · 같은 벽시계). '3 런' 결정을 이 결정으로 바꾼다.
+- 나머지 = Q1 시간 간격 규칙 (0.8 여유 + 사전 안정 시험) · Q2 기록 간격 0.01 µs · Q3 압축 판정 ρ ≥ 0.5 · 표지 10 % · 50 % · Q4 그립 한계 +0.10 · Q5 골격 참고 문턱 (Stage 6 B 입력값) 넘으면 표지 · 덱 문턱이면 제외 · Q6 Stage 5 준비물 재사용 (다리 수 다르면 새 침대 + ×1 대조) · Q8 나머지 팔은 결과 뒤 개정 · Q9 hit2 · 같은 빌드 · Q10 순서 = 이 초안 → agy 반박 → 1저자 GO → hit2.
+- 상태 = 등록 초안 (결정 반영) · agy 반박 전 · 결과 0 건 · 실행 GO 아님.
