@@ -1,0 +1,153 @@
+{
+ "basis": "요청서 v4 §7 c — I1–I5 구현 → 정적 자체 검토 → GREEN 1 회 (이 파일 = GREEN 대상의 확정 신원)",
+ "before_green": "pytest · 대상 import · 대상 실행 0 회 — 구현자 · 검토자는 읽기 · AST 검사 · stdlib 읽기만 (각 노트의 실행 목록)",
+ "commit": "1896b424de586135c2771c23a5721f9c5c3857dc",
+ "files": {
+  "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+   "b0_sha256": "77eef956c405992c3d916ca28fe0844eec791d486a40ef733b14aeccfd843153",
+   "bytes": 11793,
+   "lines": 207,
+   "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+  },
+  "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+   "b0_sha256": "d2b4963b3b7d2521ddeffd83a48d838b04740dbc416809845280c8e77b1aef9a",
+   "bytes": 46813,
+   "lines": 727,
+   "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+  },
+  "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+   "b0_sha256": "5ea706b1fa39d5d0371160902516001784063d376ad3d97cfc8764c9c425fd60",
+   "bytes": 42583,
+   "lines": 759,
+   "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+  },
+  "scripts/reil_c4_h.py": {
+   "b0_sha256": "fa4c12779f7f54cec9021fa8d3525b15195cbd74d4942d1882101403235d8e3d",
+   "bytes": 72864,
+   "lines": 1236,
+   "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+  },
+  "scripts/reil_c4a_launch.py": {
+   "b0_sha256": "800af5eaf62b4f258334750a3369b32ef69029e06c256821e77b168f9b3dac7f",
+   "bytes": 74614,
+   "lines": 1186,
+   "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+  },
+  "scripts/reil_c4a_run.py": {
+   "b0_sha256": "a304d8729462ec8548c8b65060f77dfbe2fffcf13494a7504ec9b0cecc276d48",
+   "bytes": 137867,
+   "lines": 2047,
+   "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+  }
+ },
+ "fix_batches": [
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R1-1 · L-F8",
+   "id": "R-A",
+   "what": "IDENTITY.json 에 ledger · section · request sha (§4-2 4)"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R1-3 · R2-1",
+   "id": "R-B",
+   "what": "감시의 디스크 표본 초과 (확인 ①) → P6 · 유효성 false · 인계 0 (§5-1 · §3 I3 표) — 반환 표본의 상한 초과도"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R2-2",
+   "id": "R-C",
+   "what": "RULE_A.json 에 wave 별 P4 · P5 (I4 198)"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R2-4",
+   "id": "R-D",
+   "what": "_finite · _n3 · _describe 예외 없음 · StopRule_A 내부 예외 → 사유"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R2-3",
+   "id": "R-E",
+   "what": "SUPERVISOR 줄 쓰기 실패 문구 → END_RECORD"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R1 NIT",
+   "id": "R-F",
+   "what": "prepare_a / run_a 의 resolve · 읽기 · JSON 오류 → C4AStop (rc 3)"
+  },
+  {
+   "file": "scripts/reil_c4a_launch.py",
+   "from": "L-F1",
+   "id": "L-A",
+   "what": "E1 launcher postcheck 의 identity_link 이식"
+  },
+  {
+   "file": "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+   "from": "L-F2",
+   "id": "L-B",
+   "what": "phase_a 경로 비교 양쪽 정규화"
+  },
+  {
+   "file": "scripts/reil_c4a_launch.py",
+   "from": "L 재검토 D1",
+   "id": "D1",
+   "what": "_one_block 이 RecursionError 도 거부 문제로 (run-a 와 같은 문구)"
+  },
+  {
+   "file": "scripts/reil_c4a_run.py",
+   "from": "R2 재검토 D2",
+   "id": "D2",
+   "what": "RunnerA.record() ok 가 StopRule_A 내부 예외 0 도 요구 (fail-closed) — 조정자가 고침 · R2 가 확인"
+  }
+ ],
+ "implementers": {
+  "h": "notes/IMPL_H_NOTES.md",
+  "launch_drafts": "notes/IMPL_L_NOTES.md",
+  "run": "notes/IMPL_R_NOTES.md"
+ },
+ "kind": "C4A_IMPL_FINAL",
+ "reviews": [
+  {
+   "confidence": "~90%",
+   "file": "notes/REVIEW_H.md",
+   "id": "H",
+   "scope": "h.py I3 (_WarnBox · cost_sample_judgment · _run_local / _partial) · T11 · T12 판정 · 0b1 / 0b2 회귀",
+   "would_fail_green": 0
+  },
+  {
+   "confidence": "~95%",
+   "delta_reviews": [
+    "fix batch R (406f013 → 4ed91ae)"
+   ],
+   "file": "notes/REVIEW_R1.md",
+   "id": "R1",
+   "scope": "run.py 계획 · 결속 · 무결성 · 게시 · 판정 · prepare_a / run_a / main · launcher 대응",
+   "would_fail_green": 0
+  },
+  {
+   "confidence": "~90%",
+   "delta_reviews": [
+    "fix batch R (406f013 → 4ed91ae)",
+    "D2 (4ed91ae → 1896b42)"
+   ],
+   "file": "notes/REVIEW_R2.md",
+   "id": "R2",
+   "scope": "run.py StopRule_A · RunnerA · execute_a",
+   "would_fail_green": 0
+  },
+  {
+   "confidence": "~90%",
+   "delta_reviews": [
+    "fix batch L (da39db3 → 7dadb5c)"
+   ],
+   "file": "notes/REVIEW_L.md",
+   "id": "L",
+   "scope": "launcher · v3 초안 셋 · run.py 대응점 9",
+   "would_fail_green": 0
+  }
+ ],
+ "skeleton_base_commit": "7706d580d8c18ec4ccbe0aa660a9a1717aaf55b4",
+ "working_state": "notes/C_WORKING_STATE.md"
+}

@@ -1,0 +1,8 @@
+import os
+X = 1
+def f(a):
+    return a + Y + X + os.sep
+class C:
+    def m(self):
+        return Z
+W = UNDEF_AT_MODULE
