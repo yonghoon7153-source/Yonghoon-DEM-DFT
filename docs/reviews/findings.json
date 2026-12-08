@@ -20473,6 +20473,87 @@
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "REQ3-06 (원 출력 남김) 구현 전 보완 다섯 — ① 남김 켬이면 -log none · thermo 0 해제 (펠릿 L249 · L502 · L507 · L680 · L687 · 두 입자 L47 · L139 · L346 · L564) ② trace 의 change_box 앞 · 뒤 두 줄 모두 (또는 위상 열) ③ 두 입자 러너 · generate_go_geometry (L207) · run_dt_energy_precheck (L463) 도 대상 ④ 디스크 여유 사전 검사 · 선택 압축 · 런별 SHA256SUMS · ctrl_every 20 과 bond.dump 간격 (재실행 계획 100 걸음) 배수 정렬 검사 ⑤ 끔 모드 바이트 같은 JSON 회귀에서 elapsed_s 제외 규칙 · 같은 묶음에 V_bed 분모 · m_lat = E_eff 창 회귀 (P1-01)",
    "note": "알려진 한계 (Antigravity 판정 · REQ3-06 뼈대는 타당) · 우리 확인 = agy S6 출력 재현 (TemporaryDirectory · -log none · thermo 0 줄 번호 같음) · 고침 = 러너 고침 묶음 (REQ3-06 과 한 묶음) · docs/reviews/req03b_xchk_fix_plan_20261208.md"
+  },
+  {
+   "id": "WSEND-A201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "WADSEND-A-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청1 답 송부본의 안 B 런 수 · 시간이 비준된 등록과 어긋남 — 본문 '3 런 (×3 · ×10 · ×30) · ×30 ≈6–7 h · 동시 ≈7 h · 반나절' ↔ 1저자 12-08 비준 Q7 = 4 런 (×1 진단 대조 추가 · docs/reviews/wad_binder_screen_optionB_prereg_20261208.md 1저자 결정 절) · 등록 §7 ×30 = 반나절–하루 (가장 그럴듯한 범위 약 7–14 h) · 선택지 D '≈3.5 h' = 10× 몰드 실측을 dt 보정 없이 둔 값 (√(s/10) 규칙 5.15 h · 등록 안정 규칙 N 8 / 10 / 12 → 4.15 / 5.53 / 6.22 h)",
+   "claimed_fixed_sha": "2f192044f",
+   "evidence_tests": [
+    "docs/data/wad_req1_send_20261208/wad_binder_screening_answer_send.md",
+    "docs/data/wad_req1_send_20261208/wad_binder_screening_answer_send.docx"
+   ],
+   "note": "글 고침뿐 (새 런 0) · 고친 자리 = §0 짧은 답 3 · 표 c-1 B 행 (×1 진단 대조 · 4 런 · ×30 반나절–하루 · 넷 동시 = 가장 느린 ×30) · D 행 (약 4–6 h · 추정 · 등록 안정 규칙으로 dt 가 정해지면 달라짐) · 시간 근거 줄 (A = √(s/10) · B ×30 · D = 안정 규칙 다시 어림) · (d) 권고 · 시간 · 짝 줄 · ×10 ≈3.5 h 는 그대로 (10× 실측 · 등록 규칙 N 10 이면 같은 dt) · 설명 송부본에는 해당 줄 없음 (확인) · docx = 같은 빌드 도구로 md 에서 다시 만듦 · md ↔ docx 숫자 토큰 923/923 · only_md {} · only_docx {} · agy 확인 스크립트 이 트리에서 rc 0 · 발송 = 1저자 결정 대기"
+  },
+  {
+   "id": "WSEND-B201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "WADSEND-B-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청4 크기 회신 §8 1 '옆 응력 분모는 남은 기록으로 다시 셌다' 가 계획한 점검 창까지 닫힌 것처럼 읽힘 — 남은 기록으로 다시 센 것은 실행 창 안 (상한 환산) 뿐이고 등록 창 (E_eff 맞춤 창 전체) 은 원 출력 재실행 뒤 (docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1 · RQ3BX-P101)",
+   "claimed_fixed_sha": "2f192044f",
+   "evidence_tests": [
+    "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.md",
+    "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.docx"
+   ],
+   "note": "글 고침뿐 · 덧붙인 한정 = '실제 계산이 점검한 구간 안의 값만이다 · 계획한 점검 구간 전체는 원 출력을 남기는 재실행으로 확인한다' · md ↔ docx 숫자 토큰 281/281 · only_md {} · only_docx {} · 발송 = 1저자 결정 대기"
+  },
+  {
+   "id": "WSEND-B202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "WADSEND-B-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청4 크기 회신 §7 MPM 줄에 고압 MPM 재등록 (300 MPa 이하 · 덧붙임 §0 Q5 · §5-1) 과 입자 사이 소성 접촉 면적의 담당 (MPM 아님 · 새 펠릿 런 §8 3) 이 빠짐 — 지난 회신의 MPM 약속 (제작압별 기공률 · 소성 접촉 면적 · 부하–제하 항복) 과의 경계",
+   "claimed_fixed_sha": "2f192044f",
+   "evidence_tests": [
+    "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.md",
+    "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.docx"
+   ],
+   "note": "글 고침뿐 · 덧붙인 두 문장 = '고압 (400 MPa) MPM 값은 300 MPa 이하로 다시 등록한 뒤에만 드린다' · '입자 사이 소성 접촉 면적은 MPM 이 아니라 새 펠릿 런 (8 절 3) 에서 낸다' · 새 펠릿 런 등록 초안 (docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md) = MDR 탄성-완전소성 접촉 권고 · 접촉 반지름 출력 · 1저자 확인 전 · 발송 = 1저자 결정 대기"
+  },
+  {
+   "id": "WSEND-A301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "WADSEND-A-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청1 송부본 — Stage 5 문서 · 요약 JSON 에 LAMMPS 바이너리 판 · 해시 줄이 없음 (Stage 2 · 3 · B3 · T1c 에는 있음) · T1c (overlay/pair no) 를 결합제 다리 (overlay/pair yes) 에 옮겨 말할 때 Hertz 반발이 압축을 함께 버팀 (+u_break 에서 CB–CB 18.7 · Ag–Ag 38.6 · CNF–CB 326 × f_rc) — 참고 맥락",
+   "note": "적용 없음 (판정식 기전 서술은 agy 가 타당하다고 봄 · 참고 맥락) · Stage 5 판 기록 = 다음 결합제 런 (안 B) 러너가 판 · sha256 · -h 를 남긴다 (등록 §8 0) · 송부본 고칠지 = 1저자 · open"
+  },
+  {
+   "id": "WSEND-A302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "WADSEND-A-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청1 송부본 다듬기 셋 — ① 용어 줄에 결합제 런의 0 MPa 제하 ② '고정 값을 미리 쓰지 않는다' (셋) 가 실행 중 dt 변동으로 읽힐 수 있음 → 등록 안정 규칙 값 (사전 안정 시험 통과) 을 결과 전에 확정 ③ 외부 송부본 제목의 'W_ad' · 설명 없는 'Stage 6 B'",
+   "note": "적용 (2f192044f) = ① 용어 줄 괄호 '결합제 런은 두 이력 모두 끝에 0 MPa 로 푼 뒤 다리를 건다' (본문 (a) 다리 거는 줄 · b-1 Stage 2 행이 이미 0 MPa 제하를 적음) · ② 세 곳 '임의의 고정 값을 미리 쓰지 않고, 등록의 안정 규칙으로 정한 값 (사전 안정 시험을 통과한 값) 을 결과 전에 확정한다' · 적용 안 함 = ③ 제목 W_ad · Stage 6 B (1저자 몫) · open (③ 대기 · 1저자가 ① ② 를 거부할 수 있다)"
+  },
+  {
+   "id": "WSEND-B301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "WADSEND-B-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (WAD-SEND-1209 · 리뷰 핀 7b02c68fb · 12-08 반입 = agy 커밋 4599b0f38 과 stable patch-id 2904a999dc38 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_wad_send_check_20261209.md",
+   "title": "W_ad 요청4 크기 회신 다듬기 — ① §4 균일 면 요소에는 K_n·φ 대신 연화 응집 법칙 (δ₀ < δf) + σ_GB,max = T_n,max·φ · G_face = W·φ · 큰 벌칙 강성 권고 ② §7 '방위별 펠릿 응력: 같은 이유로 낼 수 없다' 가 바로 앞 고각 특수 입계 조건부 추가와 어긋나 보임 ③ §1 한 줄 답 47–110 MPa 에 미산정 · 상한 어림 표지 · 제목의 'W_ad'",
+   "note": "적용 (2f192044f) = ② '저각 · 일반 고각 계열은 낼 수 없다 (고각 특수 입계 W 가 대조를 통과하면 그 W 로 민감도 비교만 덧붙일 수 있다)' · ③ 한 줄 답 '(미산정 · 결합 몫 상한 쪽 어림)' · 적용 안 함 = ① K_n·φ 권고 · 제목 W_ad (1저자 몫) · open (① 대기 · 1저자가 ② ③ 을 거부할 수 있다)"
   }
  ]
 }
