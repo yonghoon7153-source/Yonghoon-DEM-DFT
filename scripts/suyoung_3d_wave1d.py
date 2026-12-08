@@ -270,8 +270,16 @@ def _check_w1d_arm_qc(
         mech_hold_reasons.append(f"{tag}_detach_stabilization_incomplete")
     if arm.get("recontact_after_detach") is not False:
         mech_hold_reasons.append(f"{tag}_recontact_after_detach")
-    if arm.get("voxel_downsample") != 1:
-        tech_reasons.append(f"{tag}_voxel_downsample_not_1:{arm.get('voxel_downsample')!r}")
+    # W1DE-P201 (fixed 12-08 for Wave 1E): the producer (run_am_3way_benchmark) records the voxel
+    # downsample factor ONLY at voxel_load.downsample_used; real receipts carry no top-level
+    # voxel_downsample key, so the old top-level read flagged every real arm and could let a stale
+    # top-level key mask a bad real value.  Fail-closed: missing / bool / float / str / != 1 = TECH_ERROR
+    # (same strict-int check as the Wave 1C evaluators).  Wave 1D was judged on the archived evals/
+    # outputs of the pre-fix code (1st author 12-08); this fix is not used to re-judge Wave 1D.
+    if "downsample_used" not in vl:
+        tech_reasons.append(f"missing:{tag}.voxel_load.downsample_used")
+    elif not bm._is_strict_nonneg_int(vl.get("downsample_used"), expected=1):
+        tech_reasons.append(f"{tag}_voxel_downsample_not_1:{vl.get('downsample_used')!r}")
 
     # Energy ratios: negative -> TECH_ERROR; >= 0.01 -> mechanical SCIENTIFIC_HOLD
     ke_am = bm._extract_finite_float(arm, "ke_am_over_wext_target", tag, tech_reasons)
