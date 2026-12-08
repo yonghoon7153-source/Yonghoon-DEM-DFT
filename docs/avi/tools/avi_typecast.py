@@ -551,10 +551,102 @@ def selftest():
           lambda: (lambda led_: led_["lines"]["s01_l02"]["retake_rounds"] == 1 and led_["lines"]["s01_l02"]["retake_takes"] == 2
                    and retake_rounds(led_, "s01_l02") == 1 and led_["lines"]["s01_l01"]["retake_rounds"] == 0)(
               json.load(open(os.path.join(d, "audio_in", "typecast_ledger.json"), encoding="utf-8"))))
+    # 12-08 (hj01 인계 교훈 행 11 · 스킬 §7-1 4 · §16 #10 — 시험 먼저): 다시 찍은 판 = 높이만 보지 않고 쉼표 없는 자리 쉼 · 끝 꼬리 ·
+    # 빠르기 · 잘림을 먼저 거르고, 통과한 판 중에서 이웃 높이에 가장 가까운 판
+    _selftest_take_gate(d, ok, check, fake_wav, calls)
     for name_, good in ok:
         print(("PASS " if good else "FAIL ") + name_)
     shutil.rmtree(d, ignore_errors=True)
     return all(g for _, g in ok)
+
+
+def _selftest_take_gate(d, ok, check, fake_wav, calls):
+    import numpy as np
+    import avi_audio as A_
+    tdir = os.path.join(d, "takeprobe")
+    os.makedirs(tdir, exist_ok=True)
+
+    def wav(name, *parts):
+        p = os.path.join(tdir, name)
+        A_.write_wav(p, np.concatenate(parts), stereo=False)
+        return p
+
+    def v(dur, seed=0):
+        return A_._voiced(dur, 150.0, 142.0, seed=seed)
+
+    def z(dur):
+        return np.zeros(int(dur * A_.SR))
+    say_ = "쉼표 없이 이어지는 시험 문장입니다."
+    vv = v(1.4, 3)
+    sig_tail = np.random.default_rng(2).normal(0, float(np.sqrt(np.mean(vv ** 2))) * 10 ** (-16 / 20), int(0.5 * A_.SR))
+    paths = dict(clean=wav("clean.wav", z(0.2), v(1.6), z(0.3)), pause=wav("pause.wav", z(0.2), v(0.8, 1), z(0.32), v(0.8, 2), z(0.3)),
+                 cut=wav("cut.wav", z(0.2), v(1.6, 4)), tail=wav("tail.wav", z(0.2), vv, sig_tail, z(0.2)))
+    m = {}
+    check("★ 판 지표: 깨끗한 판 = 쉼표 없는 자리 쉼 0 · 안 잘림 · 끝 꼬리 짧음 · 빠르기 잼",
+          lambda: (m.__setitem__("clean", take_metrics(paths["clean"], say_)) or True) and m["clean"]["nocomma_pause_s"] == 0.0
+          and m["clean"]["cut"] is False and m["clean"]["tail_s"] < 0.12 and (m["clean"]["rate"] or 0) > 3)
+    check("★ 판 지표: 가운데 0.32 s 쉼 (쉼표 없는 자리) = 쉼표 없는 자리 쉼 ≈ 0.32 s",
+          lambda: abs((take_metrics(paths["pause"], say_)["nocomma_pause_s"] or 0) - 0.32) <= 0.06)
+    check("★ 판 지표: 말이 파일 끝까지 이어짐 = 잘림", lambda: take_metrics(paths["cut"], say_)["cut"] is True)
+    check("★ 판 지표: 말 뒤 낮은 소리 0.5 s = 끝 꼬리 ≈ 0.5 s", lambda: abs((take_metrics(paths["tail"], say_)["tail_s"] or 0) - 0.5) <= 0.12)
+    ref_ = dict(tail_p90=0.2, rate_p10=5.0, n=10)
+
+    def verdicts():
+        bad = [dict(nocomma_pause_s=0.32, cut=False, tail_s=0.1, rate=6.0), dict(nocomma_pause_s=0.0, cut=True, tail_s=0.1, rate=6.0),
+               dict(nocomma_pause_s=0.0, cut=False, tail_s=0.5, rate=6.0), dict(nocomma_pause_s=0.0, cut=False, tail_s=0.1, rate=4.0)]
+        good = dict(nocomma_pause_s=0.0, cut=False, tail_s=0.1, rate=6.0)
+        unk = take_verdict(dict(nocomma_pause_s=None, cut=None, tail_s=None, rate=None), ref_)
+        return (all(take_verdict(b, ref_)[0] is False and take_verdict(b, ref_)[1] for b in bad) and take_verdict(good, ref_)[0] is True
+                and unk[0] is True and any("미측정" in w for w in unk[1]))
+    check("★ 판 판정: 쉼표 없는 자리 쉼 · 잘림 · 끝 꼬리 > 편 p90 · 빠르기 < 편 p10 = 제외 (까닭) · 모르는 값 = 미측정 (제외 아님)", verdicts)
+    check("★ 편 기준 (끝 꼬리 p90 · 빠르기 p10) = 문장 3 개부터 · 모자라면 None (그 기준 = 미측정)",
+          lambda: (lambda r: abs(r["tail_p90"] - float(np.percentile([0.1, 0.2, 0.3, 0.4, 0.5], 90))) < 1e-9
+                   and abs(r["rate_p10"] - float(np.percentile([5, 6, 7, 8, 9], 10))) < 1e-9 and r["n"] == 5)(
+              take_ref([dict(tail_s=t_, rate=r_) for t_, r_ in zip([0.1, 0.2, 0.3, 0.4, 0.5], [5, 6, 7, 8, 9])]))
+          and take_ref([dict(tail_s=0.1, rate=5.0)])["tail_p90"] is None)
+    # 가짜 API: l02 의 첫 판 290 Hz (이웃 200 · 201) → 다시 찍기 두 판: t1 = 203 Hz 인데 쉼표 없는 자리 쉼 0.32 s · t2 = 215 Hz 깨끗
+    ep5 = dict(episode="ep98_test", title="시험", scenes=[dict(id="s01", lines=[
+        dict(id=f"s01_l0{k}", say=t_, text=t_) for k, t_ in ((1, "가 문장입니다."), (2, "나 문장이에요."), (3, "다 문장이죠."))])])
+    with open(os.path.join(d, "tts_typecast.tsv"), "w", encoding="utf-8") as f:
+        f.write("장면 번호\t문장 번호\t문장 (읽는 꼴)\t뒤 쉼 (초)\t빠르기 (1.0 기준 배수)\t감정\t강조 낱말\t메모\n")
+        f.write("S01\t01\t가 문장입니다.\t0.45\t1.00\t차분\t\t\nS01\t02\t나 문장이에요.\t0.45\t1.00\t차분\t\t\n"
+                "S01\t03\t다 문장이죠.\t0.45\t1.00\t차분\t\t\n")
+    import shutil
+    shutil.rmtree(os.path.join(d, "audio_in", "takes"), ignore_errors=True)   # 앞 시험의 판 번호를 물려받지 않게
+    q = [200.0, 290.0, 201.0, 203.0, 215.0, 205.0, 207.0]
+    f0_of, met_of = {}, {}
+    pause_hz = {203.0: dict(nocomma_pause_s=0.32), 205.0: dict(nocomma_pause_s=0.4), 207.0: dict(cut=True)}
+
+    def api(req):
+        calls.append(dict(req))
+        hz = q.pop(0)
+        data = fake_wav(1.0 + hz / 1e4 + 0.0001)
+        h = hashlib.sha256(data).hexdigest()
+        f0_of[h] = hz
+        met_of[h] = dict(dict(nocomma_pause_s=0.0, cut=False, tail_s=0.1, rate=6.0), **pause_hz.get(hz, {}))
+        return 200, "audio/wav", data
+
+    def measure(path):
+        return f0_of[_sha(path)]
+
+    def chk(path, text):
+        return met_of.get(_sha(path), dict(nocomma_pause_s=None, cut=None, tail_s=None, rate=None))
+    st = {}
+    check("판 고르기 준비: 세 문장 (가짜 API)", lambda: run(d, ep5, run_all=True, dry=False, force=True, caller=api,
+                                                    sleep=lambda s: None)[0]["made"] == ["s01_l01", "s01_l02", "s01_l03"])
+    check("★ 판 고르기: 높이로는 가장 가까운 t1 (203 Hz) 에 쉼표 없는 자리 쉼 0.32 s → 제외 · 통과한 판 중 가장 가까운 t2 (215 Hz) · "
+          "판마다 판정 · 원장에 고른 판의 판정",
+          lambda: (st.__setitem__("r", retake(d, ep5, ["s01_l02"], takes=2, caller=api, measure=measure, check=chk,
+                                              sleep=lambda s: None)) or True)
+          and st["r"][0]["chosen"] == 2 and measure(os.path.join(d, "audio_in", "ep98_s01_l02.wav")) == 215.0
+          and any(c_.get("take") == 1 and c_.get("ok") is False and "쉼표 없는 자리" in " ".join(c_.get("why", [])) for c_ in st["r"][0]["checks"])
+          and json.load(open(os.path.join(d, "audio_in", "typecast_ledger.json"), encoding="utf-8"))["lines"]["s01_l02"]
+          .get("take_check", {}).get("ok") is True)
+    check("★ 판 고르기: 새 판이 다 관문에 걸리면 (쉼 0.4 s · 잘림) 지금 판 그대로 · '통과한 판 없음' 을 적는다",
+          lambda: (st.__setitem__("r2", retake(d, ep5, ["s01_l02"], takes=2, caller=api, measure=measure, check=chk,
+                                               sleep=lambda s: None)) or True)
+          and st["r2"][0]["kept_current"] is True and measure(os.path.join(d, "audio_in", "ep98_s01_l02.wav")) == 215.0
+          and "통과한 판 없음" in (st["r2"][0].get("note") or ""))
 
 
 def main(argv=None):

@@ -574,24 +574,31 @@ def _selftest_body(root, shutil, struct, A):
     texts0 = ["가 문장입니다.", "나 문장이에요.", "다 문장이죠.", "라 문장이거든요.", "마 문장인 거죠.", "바 문장입니다."]
 
     class Sc:
-        """One fake episode: fake API (F0 per sentence per call) · measure = F0 of a file · prep / qc counters."""
+        """One fake episode: fake API (F0 per sentence per call) · measure = F0 of a file · prep / qc counters.
+        split = 앞 문장 수 (그 뒤는 장면 s02) · vm = voice_model · metrics = {문장 id: {몇 번째 호출: 판 지표}} (판 고르기 관문 시험)."""
 
-        def __init__(self, name, f0_seq=None, texts=texts0, episode="ep97_test"):
+        def __init__(self, name, f0_seq=None, texts=texts0, episode="ep97_test", split=None, vm=None, metrics=None):
             self.d = os.path.join(root, name)
             os.makedirs(self.d)
             self.episode, self.f0_seq, self.calls, self.f0_of, self.n = episode, dict(f0_seq or {}), [], {}, 0
+            self.split, self.vm, self.metrics, self.met_of = split, vm, dict(metrics or {}), {}
             self.prep_n = self.qc_n = 0
             self.write(texts)
 
         def write(self, texts):
-            self.ep = dict(episode=self.episode, title="시험", scenes=[dict(id="s01", lines=[
-                dict(id=f"s01_l{k + 1:02d}", say=t, text=t) for k, t in enumerate(texts)])])
+            k0 = self.split if self.split is not None else len(texts)
+            groups = [("s01", texts[:k0])] + ([("s02", texts[k0:])] if texts[k0:] else [])
+            self.ep = dict(episode=self.episode, title="시험", scenes=[dict(id=sid, lines=[
+                dict(id=f"{sid}_l{k + 1:02d}", say=t, text=t) for k, t in enumerate(ts)]) for sid, ts in groups])
+            if self.vm:
+                self.ep["voice_model"] = dict(self.vm)
             with open(os.path.join(self.d, "scenes.json"), "w", encoding="utf-8") as f:
                 json.dump(self.ep, f, ensure_ascii=False)
             with open(os.path.join(self.d, "tts_typecast.tsv"), "w", encoding="utf-8") as f:
                 f.write("장면 번호\t문장 번호\t문장 (읽는 꼴)\t뒤 쉼 (초)\t빠르기 (1.0 기준 배수)\t감정\t강조 낱말\t메모\n")
-                for k, t in enumerate(texts):
-                    f.write(f"S01\t{k + 1:02d}\t{t}\t0.45\t1.00\t차분\t\t\n")
+                for sid, ts in groups:
+                    for k, t in enumerate(ts):
+                        f.write(f"{sid.upper()}\t{k + 1:02d}\t{t}\t0.45\t1.00\t차분\t\t\n")
             return self.ep
 
         def api(self, r):
@@ -601,11 +608,17 @@ def _selftest_body(root, shutil, struct, A):
             hz = seq[min(k, len(seq) - 1)]
             self.n += 1
             data = fake_wav(1.0 + self.n / 1e4)                       # distinct bytes per call
-            self.f0_of[hashlib.sha256(data).hexdigest()] = hz
+            h = hashlib.sha256(data).hexdigest()
+            self.f0_of[h] = hz
+            self.met_of[h] = dict(dict(nocomma_pause_s=0.0, cut=False, tail_s=0.1, rate=6.0),
+                                  **(self.metrics.get(r["id"], {}).get(k) or {}))
             return 200, "audio/wav", data
 
         def measure(self, path):
             return self.f0_of[T._sha(path)]
+
+        def check(self, path, text):
+            return self.met_of.get(T._sha(path), dict(nocomma_pause_s=None, cut=None, tail_s=None, rate=None))
 
         def path(self, i):
             return os.path.join(self.d, "audio_in", f"{self.episode.split('_')[0]}_{i}.wav")
@@ -621,7 +634,8 @@ def _selftest_body(root, shutil, struct, A):
             sheet = T.read_sheet(ep_dir)
             rows = [dict(id=r["id"], f0_med=self.measure(self.path(r["id"])), pause_after=r["pause"]) for r in sheet]
             lid = {ln["id"]: ln for sc in ep["scenes"] for ln in sc["lines"]}
-            js = A.joins(rows, lid, self.ledger().get("lines", {}), {r["id"]: 1.5 * (k + 1) for k, r in enumerate(rows)})
+            kw = dict(scene_of={ln["id"]: sc["id"] for sc in ep["scenes"] for ln in sc["lines"]}) if self.split is not None else {}
+            js = A.joins(rows, lid, self.ledger().get("lines", {}), {r["id"]: 1.5 * (k + 1) for k, r in enumerate(rows)}, **kw)
             dd = sorted(abs(j["d_st"]) for j in js if j["d_st"] is not None)
             return dict(summary=dict(join_n=len(js), join_jumps=sum(1 for j in js if j["jump"]),
                                      join_max_st=round(dd[-1], 2) if dd else None,
@@ -833,6 +847,27 @@ def _selftest_body(root, shutil, struct, A):
           and st["j1"]["q_first"]["jumps"] == 2 and st["j1"]["q_last"]["jumps"] == 0
           and all(os.path.exists(os.path.join(jd, "audio", f_)) for f_ in
                   ("narration.wav", "timing.json", "audio_qc.json", "voice_auto_report.md", "voice_auto_report.json")))
+    # 12-08 (hj01 인계 교훈 · 스킬 §7-1 4 · §16 #10 — 시험 먼저)
+    k = Sc("k_breath")
+
+    def dec_line(sc):
+        return [ln for ln in open(os.path.join(sc.d, "DECISIONS.md"), encoding="utf-8") if "voice-auto" in ln]
+    check("★ 숨 줄이기 꺼짐 (voice_model.breath_db 없음 · hj01 행 8) = 보고 · DECISIONS 줄에 알림 (값 = 1저자)",
+          lambda: (k.va(run=True) or True) and "숨 줄이기 꺼짐" in k.report() and any("숨 줄이기 꺼짐" in ln for ln in dec_line(k)))
+    k2 = Sc("k_breath_on", vm=dict(breath_db=-10.0))
+    check("★ 숨 줄이기 켜짐 (voice_model.breath_db −10) = 꺼짐 알림 없음 · 보고에 켜짐과 값",
+          lambda: (k2.va(run=True) or True) and "숨 줄이기 꺼짐" not in k2.report() and "숨 줄이기 켜짐" in k2.report()
+          and "-10" in k2.report())
+    sb = Sc("l_scene", f0_seq={i: [290.0] for i in ("s02_l01", "s02_l02", "s02_l03")}, split=3)
+    check("★ 장 경계의 높이 차 (6.4 반음) = 뜀으로 세지 않음 (12-02) — 다시 찍기 0 · 멈춤 = 뜀 0 · 보고에 '장 경계'",
+          lambda: (st.__setitem__("l1", sb.va(run=True)) or True) and st["l1"]["rounds_done"] == 0
+          and st["l1"]["stop"] == "no_jumps" and len(sb.calls) == 6 and "장 경계" in sb.report())
+    tg = Sc("m_gate", f0_seq={"s01_l04": [290.0, 201.0, 288.0]}, metrics={"s01_l04": {1: dict(nocomma_pause_s=0.32)}})
+    check("★ voice-auto 다시 찍기 = 판 고르기 관문: 높이로 가장 가까운 t1 (201 Hz) 은 쉼표 없는 자리 쉼 0.32 s 로 제외 → t2 · "
+          "판단 줄에 제외 까닭",
+          lambda: (st.__setitem__("m1", tg.va(run=True, rounds=1, check=tg.check)) or True)
+          and tg.measure(tg.path("s01_l04")) == 288.0
+          and any("제외" in (d_["what"] + d_["nums"]) and "쉼표 없는 자리" in (d_["what"] + d_["nums"]) for d_ in st["m1"]["decisions"]))
     for name_, good in ok:
         print(("PASS " if good else "FAIL ") + name_)
     return all(g for _, g in ok)

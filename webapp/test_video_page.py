@@ -1113,6 +1113,7 @@ def _run(webapp, V, c, tpl, app_src, lib_src, td):
 
     _run_k(webapp, V, c, td, have, pkg, refused, lib, ep, bun, zman, ib, iman, repo, csha)
     _run_l(webapp, V, c, td, have, pkg, bun, ib, tpl, app_src, lib_src)
+    _run_k14(V, td, pkg, refused)
 
     print(f'\ntest_video_page: {_ok}/{_ok + len(_fail)} PASS' + (f'   FAILED: {_fail}' if _fail else ''))
     return 1 if _fail else 0
@@ -2006,6 +2007,85 @@ def _run_l_body(V, c, td, dele, rf, lib_state, moved, rec_of, post, far, same, L
         and '_videos_local_request()' in usrc and '_sec._same_origin(request)' in usrc and "via='web'" in dsrc
         and 'V.delete_episode(' in reg_src and "via='cli'" in reg_src
         and '_lock(' in lsrc and 'os.replace(' in lsrc and 'rmtree' not in lsrc and 'check_id(' in lsrc)
+
+
+#: K14 합성 참고 문헌 줄 · 화면 출처 줄 (실제 문헌 서지 꼴 — 저자 · 학술지 · 권 · 쪽 · 연도).  '같은 저자' = 앞 줄의 저자를 물려받음 ·
+#: 'JKR 1971' = 세 저자 성의 첫 글자 (Johnson · Kendall · Roberts).
+K14_REFS = ('3. M. Kissel 외, *Adv. Energy Mater.* **15**, 2405405 (2025)\n'
+            '4. K. L. Johnson · K. Kendall · A. D. Roberts, *Proc. R. Soc. Lond. A* **324**, 301 (1971)\n'
+            '5. P. Begat · D. A. V. Morton, *Pharm. Res.* **21**, 1591 (2004)\n'
+            '6. 같은 저자, *Pharm. Res.* **21**, 1826 (2004)\n')
+K14_SRC_OK = ('Kissel 외, Adv. Energy Mater. 15, 2405405 (2025) · 같은 재료', '산술 · 떼는 힘은 반지름에 비례 (JKR 1971)',
+              'Begat 외, Pharm. Res. 21, 1591 · 1826 (2004)', '개념도 (계산 결과 아님)')
+
+
+def _run_k14(V, td, pkg, refused):
+    """K14 화면 출처 ⊂ 참고 문헌 (AVI 스킬 §16 #10 · hj01 인계 교훈 행 16 — 시청자 대본의 참고 문헌이 화면 출처를 따라가지 않았다) ·
+    공개판에서 빠지는 역할 (제작 기록) 은 개수 검사에서 뺀다 (같은 행 — qc_report 가 둘이면 공개판도 거부되던 것)."""
+    have = V is not None and hasattr(V, 'source_refs_check')
+
+    def ep_with(name, sources, refs=K14_REFS, extra_qc_report=False):
+        d = make_ep(td / 'k14' / name, qc_secret=False)
+        sj = json.loads((d / 'scenes.json').read_text(encoding='utf-8'))
+        els = sj['scenes'][0]['shots'][0]['elements']
+        for k, s_ in enumerate(sources):
+            els.append(dict(id=f'src{k}', type='source', x=960, y=868, text=s_))
+        (d / 'scenes.json').write_text(json.dumps(sj, ensure_ascii=False), encoding='utf-8')
+        sp = d / 'script.md'
+        txt = sp.read_text(encoding='utf-8')
+        if refs is None:                                         # 참고 문헌 절이 아예 없는 제작 대본
+            txt = txt.replace('## 참고 문헌', '## 메모')
+        else:
+            i = txt.index('\n\n주: 목록 밖 줄')
+            txt = txt[:i] + '\n' + refs.rstrip('\n') + txt[i:]
+        sp.write_text(txt, encoding='utf-8')
+        if extra_qc_report:
+            (d / 'qc_report_v3.json').write_text('{"version": "v3", "note": "두 번째 점검 기록"}', encoding='utf-8')
+        return d
+    ok_a = ok_b = ok_c = ok_d = ok_e = ok_f = False
+    why_b = ''
+    if have:
+        try:
+            m_ = pkg(ep_with('ok', K14_SRC_OK), 'ep50_k14ok', td / 'k14' / 'ok.zip')
+            sc_ = m_.get('source_check') or {}
+            ok_a = (sc_.get('ok') is True and sc_.get('sources') == 4 and sc_.get('citations') == 3 and sc_.get('missing') == []
+                    and sc_.get('refs') == 6)
+        except Exception as e:                                   # noqa: BLE001
+            print(f'    (K14a 예외 {type(e).__name__}: {e})')
+        d_miss = ep_with('miss', K14_SRC_OK + ('Hersey, Powder Technol. 11, 41 (1975)',))
+        ok_b, why_b = refused(pkg, d_miss, 'ep51_k14miss', td / 'k14' / 'miss.zip')
+        ok_b = ok_b and '화면 출처' in why_b and 's01a' in why_b and 'Hersey' in why_b and not (td / 'k14' / 'miss.zip').exists()
+        try:
+            mi_ = pkg(d_miss, 'ep52_k14imiss', td / 'k14' / 'imiss.zip', internal=True)
+            si_ = mi_.get('source_check') or {}
+            ok_c = (si_.get('ok') is False and [x.get('shot') for x in si_.get('missing') or []] == ['s01a']
+                    and 'Hersey 1975' in ' '.join(x.get('cite', '') for x in si_.get('missing') or []))
+        except Exception as e:                                   # noqa: BLE001
+            print(f'    (K14c 예외 {type(e).__name__}: {e})')
+        ok_d, why_d = refused(pkg, ep_with('norefs', K14_SRC_OK[:1], refs=None), 'ep53_k14norefs', td / 'k14' / 'norefs.zip')
+        ok_d = ok_d and '참고 문헌' in why_d
+        try:
+            d_two = ep_with('two_qcr', K14_SRC_OK, extra_qc_report=True)
+            mt_ = pkg(d_two, 'ep54_k14two', td / 'k14' / 'two.zip')
+            exn = sorted(e_['name'] for e_ in mt_.get('excluded') or [])
+            ok_e = ('qc_report_v2.json' in exn and 'qc_report_v3.json' in exn
+                    and refused(pkg, d_two, 'ep55_k14itwo', td / 'k14' / 'itwo.zip', internal=True)[0])
+        except Exception as e:                                   # noqa: BLE001
+            print(f'    (K14e 예외 {type(e).__name__}: {e})')
+        try:
+            ep01 = ROOT / 'docs' / 'avi' / 'ep01_mixer'
+            r_ = V.source_refs_check(json.loads((ep01 / 'scenes.json').read_text(encoding='utf-8')),
+                                     (ep01 / 'script.md').read_text(encoding='utf-8'))
+            ok_f = r_.get('ok') is True and r_.get('sources') == 22 and r_.get('refs') == 15 and r_.get('citations', 0) >= 25
+        except Exception as e:                                   # noqa: BLE001
+            print(f'    (K14f 예외 {type(e).__name__}: {e})')
+    chk('K14a 화면 출처 줄 넷 (저자 외 · 연도 / 세 저자 첫 글자 JKR / 같은 저자 = 앞 줄 저자) ⊂ 참고 문헌 = 공개판 꾸림 · '
+        'episode.json source_check (출처 줄 4 · 인용 3 · 빠짐 0 · 목록 6)', ok_a)
+    chk(f'K14b 참고 문헌에 없는 화면 인용 (Hersey 1975) = 공개판 거부 (사유 = 화면 출처 · 샷 · 인용 · zip 없음) [{why_b[:80]}]', ok_b)
+    chk('K14c 같은 폴더를 내부판 (검토 후보) 으로 = 꾸림 + source_check 기록 (ok False · 빠진 샷 · 인용)', ok_c)
+    chk('K14d 화면 인용은 있는데 참고 문헌 목록이 없다 = 공개판 거부', ok_d)
+    chk('K14e qc_report 가 둘 = 공개판은 꾸림 (둘 다 excluded) · 내부판은 그대로 거부 (역할마다 하나)', ok_e)
+    chk('K14f 실제 자료 (리포 ep01): 화면 출처 줄 22 · 참고 문헌 15 · 인용 25 넘게 = 빠짐 0', ok_f)
 
 
 if __name__ == '__main__':
