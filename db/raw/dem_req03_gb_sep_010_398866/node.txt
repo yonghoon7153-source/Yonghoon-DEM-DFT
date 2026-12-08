@@ -1,0 +1,4 @@
+gpu03
+0, NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB
+1, NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB
+NGPU=2 (mpirun -np 2 · pw.x -nk 1 · 평면파 나눔)

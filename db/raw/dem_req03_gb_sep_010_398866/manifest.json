@@ -1,0 +1,214 @@
+{
+ "tool": "tools/wad/gb_rigid_separation.py",
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "decision": "D-2026-12-07-dem-req03-gb-rigid-separation",
+ "name": "010_0.25",
+ "source": "010_0.25.json",
+ "source_sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c",
+ "source_repo": "caneparesearch/project_grainboundary @ 1497dd208fdd (MIT)",
+ "nat": 156,
+ "area_A2": 71.838991,
+ "c0_A": 44.31703,
+ "composition": {
+  "Cl": 12,
+  "Li": 72,
+  "P": 12,
+  "S": 60
+ },
+ "open_interface": "셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · c → c + δ",
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)"
+ },
+ "gates": {
+  "G0_mem_GB": 23.0,
+  "G1_force_flag_eVA": 0.1,
+  "G1_force_stop_eVA": 0.3,
+  "G2_plateau_abs_J_m2": 0.005,
+  "G2_plateau_rel": 0.02,
+  "G4_fit_dmax_A": 6.0,
+  "G4_R2_min": 0.99,
+  "G5_tol_J_m2": 0.05,
+  "kprobe_tol_J_m2": 0.01
+ },
+ "ref_wad_xie_J_m2": 0.2817,
+ "points": [
+  {
+   "tag": "01_d00p00",
+   "delta_A": 0.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "02_d00p25",
+   "delta_A": 0.25,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "03_d00p50",
+   "delta_A": 0.5,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "04_d00p75",
+   "delta_A": 0.75,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "05_d01p00",
+   "delta_A": 1.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "06_d01p25",
+   "delta_A": 1.25,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "07_d01p50",
+   "delta_A": 1.5,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "08_d02p00",
+   "delta_A": 2.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "09_d02p50",
+   "delta_A": 2.5,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "10_d03p00",
+   "delta_A": 3.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "11_d04p00",
+   "delta_A": 4.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "12_d05p00",
+   "delta_A": 5.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "13_d06p00",
+   "delta_A": 6.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "14_d08p00",
+   "delta_A": 8.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "15_d10p00",
+   "delta_A": 10.0,
+   "kind": "main",
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "16_kp_d00p00",
+   "delta_A": 0.0,
+   "kind": "kprobe",
+   "k": [
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "tag": "17_kp_d10p00",
+   "delta_A": 10.0,
+   "kind": "kprobe",
+   "k": [
+    3,
+    5,
+    1
+   ]
+  }
+ ]
+}
