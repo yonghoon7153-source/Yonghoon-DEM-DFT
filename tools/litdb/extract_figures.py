@@ -98,6 +98,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -2928,7 +2929,8 @@ def _gap_targets(only="", slug=None):
         men = digest_mentions(text, chapter=chapter) if text is not None else Counter()
         base = {"slug": s, "zero": a["zero"], "gap_keys": a["gap_keys"], "digest": text is not None,
                 "sources": m.get("sources") or [], "generated": m.get("generated"),
-                "figs": [r for r in m.get("figures", []) if isinstance(r, dict)]}   # 원본 대조 (_source_check) 의 저장 행
+                "figs": [r for r in m.get("figures", []) if isinstance(r, dict)],   # 원본 대조 (_source_check) 의 저장 행
+                "ident": _digest_ident(text) if text is not None else None}       # `--pdf_find` 열쇠 (제목 · DOI · sha256 앞자리)
         if a["zero"]:
             tg.append(dict(base, keys=sorted((k for k in men if _key_parts(k)), key=_key_order), mentions=men))
         elif text is None:
@@ -2959,6 +2961,14 @@ GAP_RENDER_CAUSES = ("crop_rotated", "crop_no_region", "crop_no_graphics", "crop
 ROOT_SKIP_DIRS = {"AppData", "$Recycle.Bin", "node_modules", "__pycache__", "site-packages"}
 _ROOT_INDEX = {}                               # --pdf_roots 훑기 캐시 (뿌리 묶음 → {소문자 파일 이름: [경로]})
 _ROOT_STATS = {}                               # 같은 열쇠 → [{root, exists, pdfs}] (보고 파일 pdf_roots_index — '못 찾음' 과 '안 훑음 · 없는 뿌리' 를 가른다)
+# 내용으로 원본 찾기 (`--pdf_find` · 2026-12-08) — lab 실측: 13 편 링크가 교재 풀이 1 쪽 · 카톡 받은 파일을 가리켰고 같은 이름 원본은 0.
+#   digest 머리의 DOI · 제목 (· sha256 앞자리) 을 뿌리 PDF 의 첫 FIND_PAGES 쪽 글에서 찾고, 찾은 것은 저장 행 대조 (`_source_check`) 로 확인한다.
+FIND_PAGES = 2
+FIND_TITLE_MIN = 25                            # 정규화 (영숫자 소문자) 제목이 이보다 짧으면 제목으로 찾지 않는다 (흔한 말 충돌)
+FIND_TITLE_LEN = 60                            # 정규화 제목 앞 이만큼이 글에 있으면 제목 일치
+FIND_DOI_MIN = 10                              # 정규화 DOI 가 이보다 짧으면 DOI 로 찾지 않는다
+_HEAD_CACHE = {}                               # 경로 → 첫 쪽들 정규화 글 ('' = 못 읽음)
+REDACTED = "(가림 · 원본이 아닌 듯한 파일)"       # 의심 쪽 파일의 링크 대상 · 첫 쪽 글은 보고에 안 싣는다 (개인 파일일 수 있다 · lab 실측 12-08)
 
 
 def _side_of(k):
@@ -3029,11 +3039,13 @@ def _same_sha(a, b):
     return bool(sa & {f["sha16"] for f in b if f.get("sha16")})
 
 
-def _source_check(figs, now_figs, same_file=False):
+def _source_check(figs, now_figs, same_file=False, present=None):
     """저장 행 ↔ 지금 추출 행 → {'본문': {...}, 'SI': {...}} — 그 쪽 PDF 가 크롭을 만든 원본인가 (`--why_gaps` pdf_mismatch ·
     `--fill_gaps` 거르기 · `--pdf_roots` 후보가 같은 판정).
     쪽마다 stored = 저장 행 (손 크롭 manual_crop 뺀 것 · 키 있는 행) · same_key = 지금도 잘리는 키 · same_page = 그중 같은 쪽 번호 ·
     suspect = (stored ≥ MISMATCH_MIN 이고 same_page < MISMATCH_FRAC × stored) 또는 (본문과 SI 가 같은 파일이고 그 쪽이 비율로 '맞다' 가 아님).
+    present = {'본문': bool, 'SI': bool} (그 쪽에 PDF 가 있나) — 주면 PDF 가 없는 쪽은 suspect 가 아니고 no_pdf (원인은 pdf_not_found ·
+      lab 실측 12-08: kang2025 SI · liu2024 SI · park2026 본문이 PDF 없이 '다른 듯' 으로 셌다).
     ⛔ 못 하는 것: 그 쪽 저장 행이 MISMATCH_MIN 개 미만이면 같은 파일 규칙밖에 없다 · 추출기가 그 PDF 에서 **퇴행** 해도 (같은 원본인데
       지금 못 자름) 의심으로 보인다 — 그래서 원인 이름이 '다른 듯하다' 이고 pdf_facts (sha · 쪽 수 · 링크) 를 같이 본다 ·
       손 크롭만 있는 쪽은 판정할 재료가 없다 (stored 0)."""
@@ -3049,7 +3061,78 @@ def _source_check(figs, now_figs, same_file=False):
         ok_ratio = n >= MISMATCH_MIN and sp >= MISMATCH_FRAC * n
         out[side] = {"stored": n, "same_key": len(sk), "same_page": sp,
                      "suspect": bool((n >= MISMATCH_MIN and not ok_ratio) or (same_file and not ok_ratio))}
+        if present is not None and not present.get(side):
+            out[side].update(suspect=False, no_pdf=True)
     return out
+
+
+def _confirmed(sc_side):
+    """후보 한 쪽의 대조 → True (원본 · 저장 행 MISMATCH_MIN 이상 중 MISMATCH_FRAC 이상이 같은 키 · 같은 쪽) · False · None (저장 행이 적어 판정 못 함)."""
+    n = sc_side.get("stored") or 0
+    if n < MISMATCH_MIN:
+        return None
+    return (sc_side.get("same_page") or 0) >= MISMATCH_FRAC * n
+
+
+def _digest_ident(text):
+    """digest 머리 (앞 6000 자) → {title, doi, sha} — `--pdf_find` 의 열쇠. 제목 = 첫 '# ' 줄의 ' — ' 앞 · DOI = 'DOI `10.…`' ·
+    sha = 'sha256 `<앞자리 12+>`' 들 (본문 · SI 구분 없이). 없으면 None · 빈 목록.
+    ⛔ 못 하는 것: 머리 꼴이 다른 digest (제목 줄이 한국어 요약 · DOI 없음) 는 열쇠가 비어 내용으로 못 찾는다 (보고에 ident 로 남는다)."""
+    head = (text or "")[:6000]
+    m = re.search(r"(?m)^#\s+(.+?)\s*$", head)
+    title = re.split(r"\s+[—–]\s+", m.group(1))[0].strip() if m else None
+    m = re.search(r"\bDOI\s*[`:]?\s*`?(10\.\d{4,9}/[^\s`·)]+)", head, re.I)
+    doi = m.group(1).rstrip(".,;") if m else None
+    return {"title": title, "doi": doi, "sha": sorted(set(re.findall(r"sha256\s*`([0-9a-f]{12,64})", head)))}
+
+
+def _norm_alnum(s):
+    """NFKC · 소문자 · 영숫자만 ('Li₂S-modified' → 'li2smodified') — 줄바꿈 · 하이픈 · 빈칸에 안 흔들리게 맞춘다."""
+    return re.sub(r"[^0-9a-z]+", "", unicodedata.normalize("NFKC", s or "").lower())
+
+
+def _pdf_heads(paths):
+    """PDF 들 → 첫 FIND_PAGES 쪽 정규화 글 (_HEAD_CACHE · 못 여는 파일은 '') → (새로 읽은 수, 못 읽은 수). MuPDF 경고는 잠깐 끈다."""
+    tools_ = getattr(fitz, "TOOLS", None)
+    prev = None
+    try:
+        prev = tools_.mupdf_display_errors(False) if tools_ is not None else None
+    except Exception:
+        tools_ = None
+    new = bad = 0
+    try:
+        for p in paths:
+            if p in _HEAD_CACHE:
+                continue
+            new += 1
+            try:
+                doc = fitz.open(p)
+                try:
+                    t = " ".join(doc[i].get_text() for i in range(min(FIND_PAGES, doc.page_count)))
+                finally:
+                    doc.close()
+            except Exception:
+                t, bad = "", bad + 1
+            _HEAD_CACHE[p] = _norm_alnum(t)
+    finally:
+        if tools_ is not None:
+            try:
+                tools_.mupdf_display_errors(True if prev is None else prev)
+            except Exception:
+                pass
+    return new, bad
+
+
+def _ident_match(ident, norm):
+    """digest 열쇠 ↔ 첫 쪽들 정규화 글 → 일치 사유 ['doi', 'title'] (빈 목록 = 안 맞음)."""
+    why = []
+    nd = _norm_alnum((ident or {}).get("doi"))
+    if len(nd) >= FIND_DOI_MIN and nd in norm:
+        why.append("doi")
+    nt = _norm_alnum((ident or {}).get("title"))
+    if len(nt) >= FIND_TITLE_MIN and nt[:FIND_TITLE_LEN] in norm:
+        why.append("title")
+    return why
 
 
 def _pdf_index(roots):
@@ -3072,35 +3155,121 @@ def _pdf_index(roots):
     return _ROOT_INDEX[key]
 
 
-def _relink_candidates(slug, side, paths, figs, roots, dpi, maxpx, skip_sha=()):
-    """의심 쪽 PDF 와 **같은 파일 이름** 의 파일을 roots 에서 찾아 저장 행과 대조 (`--pdf_roots` · 읽기만 · extract 는 dry) →
-    [{path (~ 로 줄임), bytes, sha16, pages, stored, same_key, same_page, error}] — same_page 많은 차례.
-    skip_sha = 지금 쓰는 파일 sha (같은 파일은 후보가 아니다 · 같은 sha 의 사본은 하나만).
-    ⛔ 못 하는 것: 이름을 바꿔 둔 원본은 못 찾는다 (이름이 정확히 같아야 · 대소문자만 무시) · 후보가 이 PDF 하나뿐인 추출이라
-      본문 · SI 를 같이 넣었을 때와 키가 다를 수 있다 (SI 판별은 파일 이름 · 같은 이름이라 같다)."""
+def _side_names(sources):
+    """figures.json sources → {'본문': [이름 …], 'SI': [이름 …]} (.pdf 만 · SI 판별은 SI_TAG) — PDF 없는 쪽의 찾을 이름 · 새 링크 이름."""
+    out = {"본문": [], "SI": []}
+    for x in sources or ():
+        n = Path(str(x)).name
+        if n.lower().endswith(".pdf"):
+            out["SI" if SI_TAG.search(Path(n).stem) else "본문"].append(n)
+    return out
+
+
+def _find_candidates(slug, side, names, figs, roots, dpi, maxpx, skip_sha=(), ident=None, find=False):
+    """그 쪽 (본문 / SI) 원본 후보를 roots 에서 찾아 저장 행과 대조 (`--pdf_roots` · `--pdf_find` · 읽기만 · extract 는 dry) →
+    [{path (~ 로 줄임), match ['name' · 'doi' · 'title' · 'sha'], bytes, sha16, pages, stored, same_key, same_page, confirmed, error, _path}]
+    — 확인된 것 → same_page 많은 차례 (대조 못 한 후보는 맨 뒤). _path = 실제 경로 (`--relink_apply` 용 · 보고 파일에 쓰기 전에 뺀다).
+    찾는 길: ① names (지금 링크 이름 · figures.json sources 의 그 쪽 이름) 과 **같은 파일 이름** (대소문자 무시) ② find 면 digest 열쇠
+      (ident · `_digest_ident`) 의 DOI · 제목이 첫 FIND_PAGES 쪽 글에 있는 PDF (_HEAD_CACHE — why_gaps 가 미리 읽는다) ·
+      'sha' = 찾은 후보의 sha16 이 ident.sha 앞자리와 같음 (찾은 후보에만 붙인다 · 전수 해시 아님).
+    대조: 후보를 임시 이름 (SI 쪽이면 ' Sup)' 를 붙이고 본문 쪽이면 안 붙임) 으로 걸어 extract — SI 판별이 파일 이름이라 SI 표지가 없는
+      출판사 이름 (예 'adma…-sup-0001' 아닌 것) 도 그 쪽 키 (fS…) 로 잘린다 · confirmed = `_confirmed`.
+    skip_sha = 지금 쓰는 파일 sha (같은 파일은 후보가 아니다) · 같은 sha 사본은 하나로 묶고 찾은 사유를 합친다.
+    ⛔ 못 하는 것: 이름도 다르고 첫 쪽들에 DOI · 제목이 없는 파일 (스캔본 · 표지 없는 SI) 은 못 찾는다 · 저장 행이 MISMATCH_MIN 개 미만인
+      쪽은 확인 못 한다 (confirmed None) · 후보 하나만 넣은 추출이라 본문 · SI 를 같이 넣었을 때와 키가 다를 수 있다."""
     idx = _pdf_index(roots)
-    out, seen = [], set(x for x in skip_sha if x)
-    for p in paths:
-        for c in idx.get(Path(p).name.lower(), []):
+    cand = {}
+    for nm in names:
+        for c in idx.get(Path(nm).name.lower(), []):
+            cand.setdefault(c, set()).add("name")
+    if find and ident:
+        for ps in idx.values():
+            for c in ps:
+                why = _ident_match(ident, _HEAD_CACHE.get(c, ""))
+                if why:
+                    cand.setdefault(c, set()).update(why)
+    out, by_sha = [], {}
+    skip = set(x for x in skip_sha if x)
+    with tempfile.TemporaryDirectory() as td:
+        for i, c in enumerate(sorted(cand)):
             ff = _file_facts(c)
-            if ff.get("sha16") and ff["sha16"] in seen:
+            sha = ff.get("sha16")
+            if sha and sha in skip:
                 continue
-            row = {"path": _tilde(c), "bytes": ff["bytes"], "sha16": ff["sha16"], "pages": ff["pages"], "error": ff.get("error"),
-                   "stored": None, "same_key": None, "same_page": None}
-            if not ff.get("sha16"):            # 못 읽은 후보 (깨진 링크 · 클라우드에만 있음 · 권한) — 조용히 버리지 않고 남긴다 (대조는 못 함)
+            if sha and sha in by_sha:          # 같은 파일 사본 — 사유만 합친다
+                by_sha[sha]["match"] = sorted(set(by_sha[sha]["match"]) | cand[c])
+                continue
+            mt = set(cand[c])
+            if sha and any(sha.startswith(x[:16]) or x.startswith(sha) for x in (ident or {}).get("sha") or ()):
+                mt.add("sha")
+            row = {"path": _tilde(c), "match": sorted(mt), "bytes": ff["bytes"], "sha16": sha, "pages": ff["pages"],
+                   "error": ff.get("error"), "stored": None, "same_key": None, "same_page": None, "confirmed": None, "_path": c}
+            if not sha:                        # 못 읽은 후보 (깨진 링크 · 클라우드에만 있음 · 권한) — 조용히 버리지 않고 남긴다 (대조는 못 함)
                 row["error"] = row["error"] or "파일 없음 (깨진 링크 · 지워진 파일)"
                 out.append(row)
                 continue
-            seen.add(ff["sha16"])
+            by_sha[sha] = row
+            link = Path(td) / f"c{i}{' Sup)' if side == 'SI' else ''}.pdf"
             try:
-                meta, _sk = extract([c], slug, dry=True, dpi=dpi, maxpx=maxpx)
+                os.symlink(os.path.abspath(c), link)
+                meta, _sk = extract([str(link)], slug, dry=True, dpi=dpi, maxpx=maxpx)
                 sc = _source_check(figs, meta["figures"])[side]
-                row.update(stored=sc["stored"], same_key=sc["same_key"], same_page=sc["same_page"])
+                row.update(stored=sc["stored"], same_key=sc["same_key"], same_page=sc["same_page"], confirmed=_confirmed(sc))
             except Exception as e:             # 후보 하나가 깨져도 나머지는 본다
                 row["error"] = f"{type(e).__name__}: {e}"
+            if row["confirmed"] is False:      # 원본이 아닌 파일 (같은 이름 · DOI 를 인용한 남의 문서) — 경로는 싣지 않는다 (개인 파일일 수 있다)
+                row["path"] = REDACTED
             out.append(row)
-    out.sort(key=lambda x: (x.get("same_page") is None, -(x.get("same_page") or 0), -(x.get("same_key") or 0), x["path"]))
+    out.sort(key=lambda x: (x.get("same_page") is None, x.get("confirmed") is not True, -(x.get("same_page") or 0),
+                            -(x.get("same_key") or 0), "sha" not in x["match"], x["path"]))
     return out                                 # 대조 못 한 후보 (same_page None) 는 맨 뒤
+
+
+def _apply_relink(box, t, rec):
+    """`--relink_apply` — 쪽마다 확인된 첫 후보 (confirmed True) 로 box 의 링크를 바꿔 건다 → [{slug, side, link, new, old, match,
+    same_page, stored, done, skip}]. 바꾸는 곳: 그 쪽 지금 링크 (하나일 때) · PDF 없는 쪽이면 figures.json sources 의 그 쪽 이름 (하나일 때) 으로 새 링크.
+    old 는 의심 쪽이면 가린다 (REDACTED — 원본이 아닌 파일 경로 · 개인 파일일 수 있다).
+    ⛔ 안 하는 것: 진짜 파일 (링크 아님) 을 덮지 않는다 · box 밖에 안 쓴다 · 링크 이름이 그 논문 sources · 크롭 src 에 없으면 안 바꾼다
+      (매처가 남의 파일을 붙였을 수 있다) · 확인 못 한 후보 (False · None) 로는 안 건다 · 확인이 약한 후보 (같은 키 · 같은 쪽 < MISMATCH_MIN ·
+      저장 3 중 2 처럼 비율만 넘은 것) 로도 안 건다 (skip 으로 남긴다) · 같은 실행 안에서 다시 진단하지 않는다 (한 번 더 돌린다)."""
+    exp = _side_names(t.get("sources"))
+    known = set(exp["본문"] + exp["SI"]) | {r.get("src") for r in t.get("figs") or () if r.get("src")}
+    acts = []
+    for side, rows in (rec.get("relink") or {}).items():
+        best = next((r for r in rows if r.get("confirmed") is True and r.get("_path")), None)
+        if best is None:
+            continue
+        cur = (rec.get("pdf") or {}).get("si" if side == "SI" else "main") or []
+        act = {"slug": t["slug"], "side": side, "link": None, "new": best["path"], "old": None, "match": best["match"],
+               "same_page": best["same_page"], "stored": best["stored"], "done": False, "skip": None}
+        acts.append(act)
+        if (best.get("same_page") or 0) < MISMATCH_MIN:   # 저장 3 중 2 처럼 비율만 넘은 확인 — DOI 를 인용한 남의 문서가 우연히 맞을 수 있다
+            act["skip"] = f"확인 약함 (같은 키 · 같은 쪽 {best.get('same_page')} < {MISMATCH_MIN}) — 사람이 열어 보고 건다"
+            continue
+        if len(cur) > 1 or (not cur and len(exp[side]) != 1):
+            act["skip"] = "링크 이름을 하나로 못 정함 (" + (f"지금 {len(cur)} 개" if cur else f"sources 의 {side} 이름 {len(exp[side])} 개") + ")"
+            continue
+        lp = Path(box) / (cur[0] if cur else exp[side][0])
+        act["link"] = lp.name
+        if lp.name not in known:
+            act["skip"] = "링크 이름이 이 논문 sources · 크롭 src 에 없다 (매처가 남의 파일을 붙였을 수 있다)"
+            continue
+        if Path(box).resolve() not in lp.parent.resolve().parents and lp.parent.resolve() != Path(box).resolve():
+            act["skip"] = "box 밖"
+            continue
+        if lp.exists() and not lp.is_symlink():
+            act["skip"] = "진짜 파일 (링크 아님) — 안 건드린다"
+            continue
+        if lp.is_symlink() and os.path.realpath(lp) == os.path.realpath(best["_path"]):
+            act["skip"] = "이미 그 파일"
+            continue
+        old = os.readlink(lp) if lp.is_symlink() else None
+        tmp = lp.with_name(f".relink_{os.getpid()}_{lp.name}")
+        os.symlink(os.path.abspath(best["_path"]), tmp)
+        os.replace(tmp, lp)
+        act.update(done=True, old=(REDACTED if (old and (rec.get("source_check") or {}).get(side, {}).get("suspect"))
+                                   else (_tilde(old) if old else None)))
+    return acts
 
 
 def _gap_render(pdf_path, pno, out, r=None, block=None, dpi=GAP_RENDER_DPI):
@@ -3211,15 +3380,29 @@ def _gap_detail(cause, kr):
     return ""
 
 
-def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
+def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, find=False):
     """대상 한 편 → 보고 파일의 논문 항목 (읽기만 · extract 는 dry).
 
     t = `_gap_targets` 의 한 항목 · v = match_inbox 의 그 slug 짝 ({main, si, why}) or None. v 가 없으면 figures.json 의 sources
     (그 크롭을 만든 원본의 inbox 상대경로) 가 box 에 그대로 있는지 본다.
     2026-12-08 — pdf_facts (파일마다 링크 · 크기 · sha16 · 쪽 · 글자 · 'Fig' 낱말 · 1 쪽 머리) · pdf_same_file · source_check (`_source_check`)
       를 싣고, 의심 쪽 키는 pdf_mismatch (found_now 보다 먼저) · pages_dir = `--why_pages` 쪽 그림 · roots = `--pdf_roots` 후보 (relink).
+      의심 쪽 파일의 링크 대상 · 1 쪽 머리 · 그 PDF 가 자른 캡션은 싣지 않는다 (REDACTED — lab 실측 12-08: 남의 개인 파일이었다) ·
+      PDF 가 없는 쪽은 의심이 아니라 no_pdf (그 쪽 키는 pdf_not_found 쪽으로 간다) · find = `--pdf_find` (내용으로도 찾는다).
     """
     slug, keys = t["slug"], list(t["keys"])
+
+    def relink(sc_, cur, skip):
+        """원본 후보를 찾는 쪽: 의심 쪽 (PDF 가 있는데 원본이 아닌 듯) · PDF 없는 쪽 (저장 행이 있거나 sources 에 그 쪽 이름이 있다)."""
+        names = _side_names(t.get("sources"))
+        out = {}
+        for side in ("본문", "SI"):
+            paths, scs = cur[side], sc_.get(side) or {}
+            if (paths and scs.get("suspect")) or (not paths and ((scs.get("stored") or 0) >= 1 or names[side])):
+                nm = list(dict.fromkeys([p.name for p in paths] + names[side]))
+                out[side] = _find_candidates(slug, side, nm, t.get("figs"), roots, dpi, maxpx, skip_sha=skip,
+                                             ident=t.get("ident"), find=find)
+        return out
     main, si, how = ([Path(p) for p in v["main"]], [Path(p) for p in v["si"]], v["why"]) if v else ([], [], None)
     if not main and not si:
         for rel in t.get("sources") or []:
@@ -3230,7 +3413,7 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
     rec = {"slug": slug, "zero_figures": t["zero"], "digest": t["digest"], "figures_json_generated": t.get("generated"),
            "gap_keys": t["gap_keys"], "gap_keys_not_mentioned": [k for k in t["gap_keys"] if k not in keys],
            "pdf": {"main": [_relto(p, box) for p in main], "si": [_relto(p, box) for p in si], "how": how},
-           "now_figures": None, "error": None, "keys": []}
+           "now_figures": None, "error": None, "keys": [], "ident": t.get("ident")}
 
     def krec(k, **kw):
         kp = _key_parts(k)
@@ -3240,10 +3423,14 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
         r.update(kw)
         return r
     if not main and not si:
+        sc0 = _source_check(t.get("figs"), [], present={"본문": False, "SI": False})
+        rec["source_check"] = sc0
         for k in keys or ["*"]:
             kr = krec(k, cause="pdf_not_found")
             kr["detail"] = "본문 · SI PDF 둘 다 없음 (inbox 매처 · pdf_map · figures.json sources)"
             rec["keys"].append(kr)
+        if roots:
+            rec["relink"] = relink(sc0, {"본문": [], "SI": []}, [])
         return rec
     fm, fs = [_file_facts(p, box) for p in main], [_file_facts(p, box) for p in si]
     same = _same_sha(fm, fs)
@@ -3261,8 +3448,12 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
     for r in meta["figures"]:
         found.setdefault(r["key"], r)
     rec["now_figures"] = len(meta["figures"])
-    sc = _source_check(t.get("figs"), meta["figures"], same_file=same)
+    sc = _source_check(t.get("figs"), meta["figures"], same_file=same, present={"본문": bool(main), "SI": bool(si)})
     rec["source_check"] = sc
+    for side, fx in (("본문", fm), ("SI", fs)):
+        if sc[side]["suspect"]:                # 원본이 아닌 듯한 파일 — 링크 대상 · 첫 쪽 글은 싣지 않는다 (개인 파일일 수 있다 · lab 12-08)
+            for f in fx:
+                f.update(link=REDACTED if f.get("link") else None, head=None, redacted=True)
     chars, pages = sum(s["chars"] for s in src), sum(s["pages"] for s in src)
     notext = chars < NO_TEXT_CPP * max(1, pages)
     if t["zero"] and not keys:                 # digest 가 번호를 안 대는 그림 0 개 논문 — PDF 가 스스로 대는 번호로 본다
@@ -3293,8 +3484,8 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
             kr.update(cause="pdf_mismatch", mismatch=dict(scs, side=kr["side"], same_file=same,
                                                             facts={x: fx[0].get(x) for x in ("path", "pages", "bytes", "fig_words")}))
             if k in found:                     # 그 PDF 가 그 번호로 자른 것 (참고 — 다른 문서의 같은 번호일 수 있다 · luo2022 fS2)
-                r = found[k]
-                kr["now"] = {"src": r["src"], "page": r["page"], "bbox": r["bbox"], "caption": r["caption"][:160]}
+                r = found[k]                   # 캡션 글은 싣지 않는다 (원본이 아닌 듯한 파일의 글 · REDACTED)
+                kr["now"] = {"src": r["src"], "page": r["page"], "bbox": r["bbox"], "caption": REDACTED}
         elif k in found:
             r = found[k]
             kr.update(cause="found_now", now={"src": r["src"], "page": r["page"], "bbox": r["bbox"],
@@ -3345,13 +3536,12 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None):
             c.pop("_r", None)                  # 보고 파일에는 칸 (_why_json) 만
         rec["keys"].append(kr)
     if roots:                                  # 맨 끝에 — 후보 extract 가 굵은 머리 기록 (_TYPO_CAPS) 을 바꾸므로 이 편 판정이 다 끝난 뒤
-        rec["relink"] = {side: _relink_candidates(slug, side, paths, t.get("figs"), roots, dpi, maxpx,
-                                                  skip_sha=[f.get("sha16") for f in fm + fs])
-                         for side, paths in (("본문", main), ("SI", si)) if paths and sc[side]["suspect"]}
+        rec["relink"] = relink(sc, {"본문": main, "SI": si}, [f.get("sha16") for f in fm + fs])
     return rec
 
 
-def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_dir=None, roots=None):
+def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_dir=None, roots=None, find=False,
+             relink_apply=False):
     """빠진 그림 묶음 진단 (`--why_gaps`) — `--audit` 의 번호 구멍 · 그림 0 개 논문을 한 번에 `--why` 처럼 본다 (읽기만).
 
     ① 대상: `_gap_targets` (번호 구멍 중 digest 가 그 번호를 다루는 것 + 그림 0 개 · `--only` 부분 일치 · `--slug` 정확히)
@@ -3361,13 +3551,19 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
     ④ 출력: 보고 파일 (기본 litdb/_curation/crop_gaps_why_<YYYY_MM_DD>.json) · 화면은 논문마다 한 줄 + 원인별 개수 + 원인마다 예 2 개
     ⑤ 원본 대조 (2026-12-08): 논문마다 pdf_facts · pdf_same_file · source_check — 의심 쪽 키는 pdf_mismatch (화면에 의심 편 목록) ·
        pages_dir (`--why_pages`) = 캡션 · 후보 줄이 있는 실패 키 (GAP_RENDER_CAUSES) 의 쪽 그림 JPEG · roots (`--pdf_roots`) = 의심 쪽 PDF 와
-       같은 이름 파일을 그 뿌리들에서 찾아 저장 행과 대조 (relink 칸 · same_page 많은 차례 = 원본 후보).
-    반환 0 · 보고 파일 · 쪽 그림 폴더가 그림 폴더 · digest 폴더 안이면 2 (쓰지 않는다).
+       같은 이름 파일을 그 뿌리들에서 찾아 저장 행과 대조 (relink 칸 · same_page 많은 차례 = 원본 후보) · PDF 없는 쪽 (저장 행 ·
+       sources 이름이 있는 쪽) 도 찾는다.
+    ⑥ find (`--pdf_find`) = 이름이 달라도 digest 머리의 DOI · 제목이 첫 FIND_PAGES 쪽 글에 있는 PDF 를 후보로 (뿌리 PDF 전부를 한 번 읽는다) ·
+       relink_apply (`--relink_apply`) = 확인된 첫 후보 (confirmed True) 로 box 의 링크를 바꿔 건다 (`_apply_relink` · box 는 링크만 든 폴더 ·
+       litdb/inbox 는 거부) — 바꾼 뒤의 진단은 다음 실행에서 본다.
+    반환 0 · 보고 파일 · 쪽 그림 폴더가 그림 폴더 · digest 폴더 안이면 2 (쓰지 않는다) · find · relink_apply 인데 roots 가 없거나
+      relink_apply 인데 box 가 litdb/inbox 이거나 진짜 PDF 가 들었으면 2 (아무것도 안 쓴다).
     ⛔ 못 하는 것: 크롭을 고치거나 다시 자르지 않는다 (원인만 적는다) · found_now 는 '지금 판으로 다시 돌리면 생긴다' 는 뜻이지 그 크롭이
       맞는 그림이라는 뜻이 아니다 · 매처가 엉뚱한 PDF 를 붙이면 원인도 엉뚱하다 (pdf.how 칸을 본다) · 캡션과 그림이 다른 쪽인 배치 ·
       두 쪽에 걸친 그림은 crop_no_graphics · crop_no_region 으로만 보인다 · 번호 구멍은 그림만 (표 · 도식 · 끝 번호는 대상 아님) ·
       digest 언급 수는 `digest_mentions` 의 셈 (정확한 인용 수 아님) · pdf_mismatch 의 한계는 `_source_check` (추출기 퇴행도 의심으로 보인다 ·
-      저장 행 3 개 미만인 쪽은 같은 파일 규칙만) · relink 는 이름이 정확히 같은 파일만 찾는다.
+      저장 행 3 개 미만인 쪽은 같은 파일 규칙만) · relink 는 이름이 같은 파일 (find 면 + 첫 쪽들에 DOI · 제목이 있는 파일) 만 찾는다 ·
+      스캔본 (글 없음) 원본은 내용으로 못 찾는다.
     """
     box = Path(box)
     out_path = Path(out_path) if out_path else ROOT / "litdb" / "_curation" / f"crop_gaps_why_{time.strftime('%Y_%m_%d')}.json"
@@ -3380,6 +3576,17 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
             if op == g or g in op.parents:
                 print(f"⛔ {what}을 {guard} 안에 쓰지 않는다 (--why_gaps 는 읽기만 — 크롭 · figures.json · digest 를 안 건드린다): {pth}")
                 return 2
+    if (find or relink_apply) and not roots:
+        print("⛔ --pdf_find · --relink_apply 는 --pdf_roots <폴더> … 와 같이 쓴다 (어디서 찾을지가 없다)")
+        return 2
+    if relink_apply:                           # 링크를 바꾸는 유일한 길 — 링크만 든 따로 폴더에서만 (진짜 inbox · 진짜 PDF 는 안 건드린다)
+        if box.resolve() == INBOX.resolve():
+            print(f"⛔ --relink_apply 는 litdb/inbox 에 안 쓴다 — 링크만 든 따로 폴더 (예 ~/litdb_gap_inbox) 를 --inbox_dir 로: {box}")
+            return 2
+        real = sorted(q.name for q in box.rglob("*") if q.suffix.lower() == ".pdf" and not q.is_symlink() and q.is_file())
+        if real:
+            print(f"⛔ --relink_apply 는 링크만 든 폴더에서만 — 진짜 PDF {len(real)} 개 (예 {real[0]}) · 아무것도 안 바꾼다")
+            return 2
     if pages_dir is not None:
         try:
             import PIL                         # noqa: F401 — 쪽 그림은 PIL 로 그린다 · 없으면 시작 전에 멈춘다 (조용히 빈 폴더 금지)
@@ -3408,25 +3615,44 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
         miss = [s["root"] for s in root_stats if not s["exists"]]
         print(f"   --pdf_roots: 뿌리 {len(root_stats)} · PDF {sum(s['pdfs'] for s in root_stats)} 개 · {root_s} s"
               + (f" · ⚠ 없는 뿌리 {len(miss)}: {' · '.join(miss)}" if miss else ""))
+    heads = None
+    if find and roots and targets:             # 내용으로 찾기 — 뿌리 PDF 의 첫 쪽들을 한 번만 읽는다 (편마다 다시 안 읽는다)
+        t_h = time.time()
+        allp = sorted({c for ps in _pdf_index(roots).values() for c in ps})
+        new, bad = _pdf_heads(allp)
+        heads = {"files": len(allp), "read": new, "unreadable": bad, "pages": FIND_PAGES, "s": round(time.time() - t_h, 1)}
+        print(f"   --pdf_find: 첫 {FIND_PAGES} 쪽 글 {len(allp)} 개 · 못 읽음 {bad} · {heads['s']} s")
     papers, t_all = [], time.time()
     for i, t in enumerate(targets, 1):
         print(f"[{i}/{len(targets)}] {t['slug'][:60]} … ", end="", flush=True)
         t0 = time.time()
         try:
-            rec = _why_gaps_paper(t, assign.get(t["slug"]), box, dpi=dpi, maxpx=maxpx, pages_dir=pages_dir, roots=roots)
+            rec = _why_gaps_paper(t, assign.get(t["slug"]), box, dpi=dpi, maxpx=maxpx, pages_dir=pages_dir, roots=roots,
+                                  find=find)
         except Exception as e:                 # 진단 쪽 결함 — 그 편만 pdf_error 로 남기고 계속
             rec = {"slug": t["slug"], "error": f"{type(e).__name__}: {e}", "keys": [
                 {"key": k, "cause": "pdf_error", "branch": None, "detail": f"진단 오류 {type(e).__name__}: {e}",
                  "digest_mentions": t["mentions"].get(k, 0)} for k in (t["keys"] or ["*"])]}
+        if relink_apply and rec.get("relink"):
+            try:
+                rec["relinked"] = _apply_relink(box, t, rec)
+            except Exception as e:             # 한 편의 링크 바꾸기가 깨져도 나머지는 계속 (그 편은 오류로 남긴다)
+                rec["relinked_error"] = f"{type(e).__name__}: {e}"
         rec["elapsed_s"] = round(time.time() - t0, 1)
         papers.append(rec)
         pdf = rec.get("pdf") or {}
         print(f"({len(pdf.get('main', []))}+{len(pdf.get('si', []))} PDF · {rec['elapsed_s']} s) "
               + " · ".join(f"{x['key']} {x['cause']}{'/' + x['branch'] if x.get('branch') else ''}" for x in rec["keys"][:6])
               + (f" · 외 {len(rec['keys']) - 6}" if len(rec["keys"]) > 6 else ""), flush=True)
+    for p in papers:                           # 실제 경로 (_path · 링크 바꾸기 용) 는 보고 파일에 안 싣는다 (확인 못 한 후보 경로는 이미 가렸다)
+        for rows in (p.get("relink") or {}).values():
+            for r in rows:
+                r.pop("_path", None)
     keys = [(p["slug"], x) for p in papers for x in p["keys"]]
     by = Counter(x["cause"] for _s, x in keys)
     br = Counter(x["branch"] for _s, x in keys if x["cause"] == "caption_rejected")
+    sides = [(p, side, v) for p in papers for side, v in (p.get("source_check") or {}).items()]
+    acts = [a for p in papers for a in p.get("relinked") or ()]
     report = {
         "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": "tools/litdb/extract_figures.py --why_gaps",
         "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
@@ -3436,12 +3662,21 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
                     "caption_rejected_by_branch": dict(br.most_common()),
                     "papers_pdf_not_found": sum(1 for p in papers if p.get("pdf") and not (p["pdf"]["main"] or p["pdf"]["si"])),
                     "papers_pdf_suspect": sum(1 for p in papers if any(v.get("suspect") for v in (p.get("source_check") or {}).values())),
-                    "papers_same_file": sum(1 for p in papers if p.get("pdf_same_file"))},
+                    "papers_same_file": sum(1 for p in papers if p.get("pdf_same_file")),
+                    "sides_no_pdf": sum(1 for _p, _sd, v in sides if v.get("no_pdf") and v.get("stored")),
+                    "sides_searched": sum(1 for _p, sd, _v in sides if sd in (_p.get("relink") or {})),
+                    "sides_confirmed": sum(1 for _p, sd, _v in sides
+                                           if any(r.get("confirmed") is True for r in (_p.get("relink") or {}).get(sd) or ())),
+                    "relinked_done": sum(1 for a in acts if a.get("done")),
+                    "relinked_skipped": sum(1 for a in acts if not a.get("done"))},
         "mismatch_rule": {"min_stored": MISMATCH_MIN, "frac_same_page": MISMATCH_FRAC},
         "pages_dir": _tilde(Path(pages_dir).resolve()) if pages_dir is not None else None,
         "pages_written": sum(1 for _s, x in keys if x.get("render")),
         "pdf_roots": [_tilde(Path(r).expanduser()) for r in roots] if roots else None,
         "pdf_roots_index": root_stats, "pdf_roots_s": root_s,
+        "find": bool(find), "find_rule": {"pages": FIND_PAGES, "title_min": FIND_TITLE_MIN, "title_len": FIND_TITLE_LEN,
+                                          "doi_min": FIND_DOI_MIN} if find else None, "pdf_heads": heads,
+        "relink_apply": bool(relink_apply), "box_resolved": _tilde(box.resolve()) if relink_apply else None,
         "excluded": excluded, "match_notes": notes, "papers": papers}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -3454,18 +3689,41 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
     for c in GAP_CAUSES:
         for s, x in [(s, x) for s, x in keys if x["cause"] == c][:2]:
             print(f"  {c:<18} {s[:40]} {x['key']}: {x.get('detail', '')[:110]}")
-    sus = [(p["slug"], side, v) for p in papers for side, v in (p.get("source_check") or {}).items() if v.get("suspect")]
+    def cand_line(p, side):
+        rl = (p.get("relink") or {}).get(side)
+        if rl is None:
+            return ""
+        if not rl:
+            return " · 후보 0"
+        b = rl[0]
+        ok = {True: "✓", False: "✗"}.get(b.get("confirmed"), "?")
+        return (f" · 후보 {len(rl)} (최선 {ok} {b.get('same_page')}/{b.get('stored')} {'+'.join(b.get('match') or [])} "
+                f"{str(b.get('path'))[-56:]})")
+    sus = [(p, side, v) for p, side, v in sides if v.get("suspect")]
     if sus:
         print(f"=== 원본과 다른 듯한 PDF (쪽 {len(sus)} · 편 {report['summary']['papers_pdf_suspect']} · 본문=SI 같은 파일 "
-              f"{report['summary']['papers_same_file']}) — 저장 행 중 같은 키 · 같은 쪽으로 다시 잘린 수")
-        for s, side, v in sus[:12]:
-            rl = next((p.get("relink", {}).get(side) for p in papers if p["slug"] == s), None)
-            best = (rl or [None])[0]
-            print(f"  {s[:44]:<44} {side:<3} {v['same_page']}/{v['stored']}"
-                  + (f" · 후보 {len(rl)} (최선 {best['same_page']}/{best['stored']} {best['path'][-60:]})" if best else
-                     (" · 후보 0" if rl is not None else "")))
+              f"{report['summary']['papers_same_file']}) — 저장 행 중 같은 키 · 같은 쪽으로 다시 잘린 수 · 후보 ✓ = 원본 확인")
+        for p, side, v in sus[:12]:
+            print(f"  {p['slug'][:44]:<44} {side:<3} {v['same_page']}/{v['stored']}" + cand_line(p, side))
         if len(sus) > 12:
             print(f"  … 외 {len(sus) - 12} (보고 파일)")
+    nop = [(p, side, v) for p, side, v in sides if v.get("no_pdf") and side in (p.get("relink") or {})]
+    if nop:
+        print(f"=== PDF 없는 쪽 (저장 행 · sources 이름이 있는 쪽 {len(nop)}) — 원본 후보")
+        for p, side, v in nop[:12]:
+            print(f"  {p['slug'][:44]:<44} {side:<3} 저장 {v['stored']}" + cand_line(p, side))
+        if len(nop) > 12:
+            print(f"  … 외 {len(nop) - 12} (보고 파일)")
+    if relink_apply:
+        done = [a for a in acts if a.get("done")]
+        print(f"=== 링크 바꿈 (--relink_apply · {report['box_resolved']}): 바꿈 {len(done)} · 안 바꿈 {len(acts) - len(done)}"
+              + (" — 바뀐 링크의 진단은 다음 실행에서 본다" if done else ""))
+        for a in acts[:20]:
+            print(f"  {a['slug'][:40]:<40} {a['side']:<3} {a.get('link')} → "
+                  + (str(a['new'])[-60:] if a.get("done") else f"(안 바꿈: {a.get('skip')})"))
+        for p in papers:
+            if p.get("relinked_error"):
+                print(f"  ⚠ {p['slug'][:40]} 링크 바꾸기 오류: {p['relinked_error']}")
     if pages_dir is not None:
         print(f"→ 쪽 그림 {report['pages_written']} 장 · {report['pages_dir']}")
     try:
@@ -3485,7 +3743,8 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
 # 키를 안 옮긴 사유 — **고정 어휘** (보고 파일의 skip · 사유별로 묶는 열쇠). 차례 = 거르는 차례.
 FILL_SKIPS = {
     "no_keys": "채울 키가 없다 (digest 가 번호를 안 대는 그림 0 개 논문)",
-    "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources)",
+    "pdf_not_found": "본문 · SI PDF 를 못 찾았다 (inbox 매처 · pdf_map · figures.json sources) · 또는 그 키 쪽 (본문 / SI) PDF 만 없다 "
+                     "(그 쪽 키만 · withdrawn 다음 · pdf_mismatch 앞에 거른다 · lab 실측 12-08: PDF 없는 쪽이 pdf_mismatch 로 셌다)",
     "pdf_error": "PDF 를 열거나 자르다가 오류 · 미리보기와 실제 추출이 다름 (detail 칸)",
     "key_present": "figures.json 에 이미 그 키가 있다 — 덮어쓰지 않는다",
     "withdrawn": "사람이 판정해서 뺀 키다 (figures.json withdrawn · 판정 기록) — 다시 잘려도 넣지 않는다 (손으로 다시 자르거나 "
@@ -3737,6 +3996,8 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
                 sk.append((k, "key_present", ""))
             elif k in wd:
                 sk.append((k, "withdrawn", f"{wd[k].get('date') or '?'} · {' '.join(str(wd[k].get('why') or '').split())[:90]}"))
+            elif scx[_side_of(k)].get("no_pdf"):
+                sk.append((k, "pdf_not_found", f"{_side_of(k)} PDF 가 없다 (다른 쪽 PDF 에서 같은 번호가 잘려도 옮기지 않는다)"))
             elif scx[_side_of(k)]["suspect"]:
                 v_ = scx[_side_of(k)]
                 sk.append((k, "pdf_mismatch", f"{_side_of(k)} 저장 행 {v_['stored']} 중 같은 키 · 같은 쪽 {v_['same_page']}"
@@ -3771,7 +4032,7 @@ def _fill_paper(t, v, box, dpi=300, maxpx=3000, apply_it=False, today=None):
         same = bool({_sha16(p)[0] for p in main} & {_sha16(p)[0] for p in si})
     except OSError:
         same = False
-    scx = _source_check(figs, meta0["figures"], same_file=same)
+    scx = _source_check(figs, meta0["figures"], same_file=same, present={"본문": bool(main), "SI": bool(si)})
     rec.update(source_check=scx, pdf_same_file=same)
     cand, sk, tracked = pick(meta0)
     rec["git_index"] = tracked is not None
@@ -4072,7 +4333,7 @@ def selftest():
       ⚠ **영역 산정**은 여전히 PDF 가 필요해서 못 본다 — 그건 `--audit` 이 맡는다.
     """
     import tempfile
-    global OUT_ROOT, PAPERS, PDF_MAP
+    global OUT_ROOT, PAPERS, PDF_MAP, INBOX
     ok = fail = 0
 
     def chk(name, cond):
@@ -5440,10 +5701,12 @@ def selftest():
                 and kx.get("cause") == "pdf_mismatch" and "저장 행 4" in kx.get("detail", "")
                 and "다시 잘림 0" in kx.get("detail", "") and (kx.get("mismatch") or {}).get("side") == "본문")
             rl = (px_.get("relink") or {}).get("본문") or []
-            chk("★(X) --pdf_roots: 같은 이름 원본 (다른 폴더 · 4/4) 이 첫 후보 · 다른 문서 (0/4) 는 뒤 · ⛔ 숨김 폴더 · 같은 sha 사본은 후보 아님",
-                len(rl) == 3 and rl[0]["same_page"] == 4 and rl[0]["stored"] == 4
-                and rl[0]["path"].endswith("alt/gx_main.pdf") and rl[1]["same_page"] == 0
-                and rl[1]["path"].endswith("alt/sub/gx_main.pdf"))
+            chk("★(X) --pdf_roots: 같은 이름 원본 (다른 폴더 · 4/4 · 확인 ✓ · 사유 name) 이 첫 후보 · 다른 문서 (0/4 · ✗) 는 뒤 · "
+                "⛔ 확인 못 한 (✗) 후보 경로는 가린다 · 보고에 실제 경로 칸 (_path) 없음 · ⛔ 숨김 폴더 · 같은 sha 사본은 후보 아님",
+                len(rl) == 3 and rl[0]["same_page"] == 4 and rl[0]["stored"] == 4 and rl[0]["confirmed"] is True
+                and rl[0]["match"] == ["name"] and rl[0]["path"].endswith("alt/gx_main.pdf") and rl[1]["same_page"] == 0
+                and rl[1]["confirmed"] is False and rl[1]["path"] == REDACTED
+                and '"_path"' not in (rep / "r.json").read_text(encoding="utf-8"))
             chk("⛔(X) 못 읽는 후보 (깨진 링크) 는 조용히 버리지 않는다 — 맨 뒤에 오류 · sha 없음 · 대조 없음 (same_page None)",
                 len(rl) == 3 and rl[2]["path"].endswith("alt/broken/gx_main.pdf") and rl[2]["sha16"] is None
                 and "깨진 링크" in str(rl[2].get("error") or "") and rl[2]["same_page"] is None)
@@ -5464,21 +5727,26 @@ def selftest():
             ps_ = P.get("gs_same", {})
             fsm, fss = (ps_.get("pdf_facts") or {}).get("main") or [{}], (ps_.get("pdf_facts") or {}).get("si") or [{}]
             ks2, ks3 = K.get(("gs_same", "fS2"), {}), K.get(("gs_same", "f3"), {})
-            chk("★(S) 본문=SI 같은 파일 (SI 이름이 본문 파일 링크) → pdf_same_file · 두 sha16 같음 · SI 쪽 link 칸 · "
-                "fS2 는 그 파일에서 잘려도 (now p2) found_now 가 아니라 pdf_mismatch",
+            chk("★(S) 본문=SI 같은 파일 (SI 이름이 본문 파일 링크) → pdf_same_file · 두 sha16 같음 · 의심 쪽 (SI) link 는 가림 · "
+                "1 쪽 글 없음 · 본문 (의심 아님) 은 그대로 · fS2 는 그 파일에서 잘려도 (now p2 · 캡션 글 가림) found_now 가 아니라 pdf_mismatch",
                 ps_.get("pdf_same_file") is True and fsm[0].get("sha16") and fsm[0].get("sha16") == fss[0].get("sha16")
-                and str(fss[0].get("link") or "").endswith("gs_main.pdf") and fsm[0].get("link") is None
+                and fss[0].get("link") == REDACTED and fss[0].get("head") is None and fss[0].get("redacted") is True
+                and fsm[0].get("link") is None and str(fsm[0].get("head") or "").startswith("Fig. 1.")
+                and not fsm[0].get("redacted")
                 and ks2.get("cause") == "pdf_mismatch" and (ks2.get("now") or {}).get("page") == 2
+                and (ks2.get("now") or {}).get("caption") == REDACTED
                 and (ks2.get("mismatch") or {}).get("same_file") is True and "같은 파일" in ks2.get("detail", ""))
             chk("⛔(S) 같은 파일이어도 본문은 비율이 맞으면 (3 중 같은 쪽 3) 의심 아님 → f3 은 no_text · SI 후보 찾기는 빈 목록",
                 (ps_.get("source_check") or {}).get("본문", {}).get("suspect") is False and ks3.get("cause") == "no_text"
                 and ps_.get("relink") == {"SI": []})
             fx_ = (px_.get("pdf_facts") or {}).get("main") or [{}]
-            chk("pdf_facts: 쪽 수 · %PDF 머리 · 'Fig' 낱말 수 (쪽마다 'Fig. 7.' + 'figure' = 2 · 3 쪽 6) · 1 쪽 머리 글 · 크기 · "
-                "링크 아님 (붙은 다른 문서 gx_main)",
+            fn_ = (P.get("gn_notext", {}).get("pdf_facts") or {}).get("main") or [{}]
+            chk("pdf_facts: 쪽 수 · %PDF 머리 · 'Fig' 낱말 수 (쪽마다 'Fig. 7.' + 'figure' = 2 · 3 쪽 6) · 크기 · 링크 아님 (붙은 다른 문서 "
+                "gx_main) · ⛔ 의심 쪽이라 1 쪽 글은 싣지 않는다 (redacted) · 의심 아닌 편 (gn) 은 1 쪽 글을 싣는다",
                 fx_[0].get("pages") == 3 and fx_[0].get("pdf_header") is True and fx_[0].get("fig_words") == 6
-                and str(fx_[0].get("head") or "").startswith("Fig. 7.") and (fx_[0].get("bytes") or 0) > 0
-                and fx_[0].get("link") is None)
+                and fx_[0].get("head") is None and fx_[0].get("redacted") is True and (fx_[0].get("bytes") or 0) > 0
+                and fx_[0].get("link") is None and str(fn_[0].get("head") or "").startswith("Fig. 1.")
+                and not fn_[0].get("redacted"))
             kr_, kb_ = K.get(("gr_render", "f2"), {}), K.get(("gb_render", "f2"), {})
             jr = pages / str(kr_.get("render") or "-")
             red = 0
@@ -5499,7 +5767,7 @@ def selftest():
                 and '"_r"' not in (rep / "r.json").read_text(encoding="utf-8"))
             scr = buf.getvalue()
             chk("화면: 원본과 다른 듯한 PDF 목록 (gx_mismatch 본문 0/4 · 후보 3 · 최선 4/4 · gs_same SI) · 쪽 그림 2 장",
-                "=== 원본과 다른 듯한 PDF" in scr and "gx_mismatch" in scr and "0/4 · 후보 3 (최선 4/4" in scr
+                "=== 원본과 다른 듯한 PDF" in scr and "gx_mismatch" in scr and "0/4 · 후보 3 (최선 ✓ 4/4 name" in scr
                 and "gs_same" in scr and "→ 쪽 그림 2 장" in scr
                 and rj.get("summary", {}).get("papers_pdf_suspect") == 2 and rj.get("summary", {}).get("papers_same_file") == 1)
             chk("어휘: pdf_mismatch 도 GAP_CAUSES 열쇠 (보고 파일 causes 에 실린다)",
@@ -5537,6 +5805,236 @@ def selftest():
                 and (cj.get("pdf_roots") or [""])[0].endswith("alt"))
         finally:
             OUT_ROOT, PAPERS, PDF_MAP = keep
+
+    # ── 내용으로 원본 찾기 · 링크 바꾸기 · PDF 없는 쪽 (2026-12-08 · lab 실측: 13 편 링크가 남의 파일 · 같은 이름 원본 0) ─────────
+    #   (M) PDF 없는 쪽 (SI 링크 없음 · 저장 SI 행 3) → SI no_pdf · 의심 아님 · fS3 = pdf_not_found (pdf_mismatch 아님) · fill 도 pdf_not_found
+    #   (K) 이름이 다른 원본 — 본문은 DOI (+ digest sha256 앞자리) · SI 는 제목 (SI 표지 없는 이름 · 캡션 'Figure 1' → 강제 SI 이름으로 대조) ·
+    #       DOI 를 인용한 남의 문서는 ✗ (경로 가림) · --relink_apply 가 본문 링크를 바꾸고 SI 링크를 새로 건다 → 다시 돌리면 found_now ·
+    #   ⛔ 진짜 PDF 가 든 폴더 · litdb/inbox · 뿌리 없음 → 2 (아무것도 안 바뀐다) · find 를 끄면 이름으로만 (후보 0)
+    with tempfile.TemporaryDirectory() as td:
+        T = Path(td)
+        froot, pap, box, rep, alt, store, realbox = (T / "figures", T / "papers", T / "box", T / "rep", T / "alt", T / "store",
+                                                     T / "realbox")
+        for d_ in (froot, pap, box, rep, alt, store, realbox):
+            d_.mkdir()
+        KDOI, KTITLE = "10.1234/abcd.5678", "Synthetic anode-free interlayer test paper for content search"
+
+        def _kpdf(path, first, labels, word="Fig."):
+            dd_ = fitz.open()
+            for i_, lb in enumerate(labels):
+                p = dd_.new_page(width=595, height=791)
+                if i_ == 0 and first:
+                    p.insert_textbox(fitz.Rect(60, 20, 540, 56), first, fontsize=9)
+                if lb:
+                    p.insert_image(fitz.Rect(60, 60, 540, 320), pixmap=_pix(), keep_proportion=False)
+                    p.insert_textbox(fitz.Rect(60, 326, 540, 360), f"{word} {lb}. Synthetic figure number {lb} of the synthetic "
+                                     "test paper for this check.", fontsize=9)
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            dd_.save(str(path))
+            dd_.close()
+        _kpdf(store / "wrong.pdf", "Lecture handout page.", ["7", "8", "9"])                     # 지금 링크가 가리키는 남의 파일
+        _kpdf(alt / "papers" / "10.1234_x.pdf", f"https://doi.org/{KDOI}", ["1", "2", "4", "5", "3"])   # 본문 원본 (DOI)
+        _kpdf(alt / "supp" / "attach_0007.pdf", f"Supporting information for {KTITLE}", ["", "1", "2", "4", "3"],
+              word="Figure")                                                                     # SI 원본 (제목 · 'Figure 1')
+        _kpdf(alt / "cites" / "review.pdf", f"We compare with ref. 12 (doi {KDOI}).", ["", "", "", "1", "2"])   # DOI 를 인용한 남의 문서
+        _kpdf(store / "gm_main.pdf", "", ["1", "2", "4", "5"])
+        _kpdf(alt / "gone" / "gz_main.pdf", "", ["1", "2", "4", "3"])                              # PDF 가 하나도 없는 편의 원본 (같은 이름)
+        ksha = hashlib.sha256((alt / "papers" / "10.1234_x.pdf").read_bytes()).hexdigest()[:16]
+        os.symlink(str(store / "wrong.pdf"), box / "gk_main.pdf")
+        os.symlink(str(store / "gm_main.pdf"), box / "gm_main.pdf")
+        shutil.copyfile(store / "wrong.pdf", realbox / "gk_main.pdf")
+        (T / "pdf_map.tsv").write_text("gk_find\tgk_main\ngm_nosi\tgm_main\ngz_gone\tgz_main\n", encoding="utf-8")
+
+        def _kjson(slug_, rows, srcs, md):
+            (froot / slug_).mkdir()
+            figs_ = [{"key": k_, "kind": "figure", "label": k_[1:], "file": f"fig_{k_[1:]}.png", "page": pg, "src": sr,
+                      "bbox": [60.0, 60.0, 540.0, 320.0], "w": 10, "h": 10} for k_, pg, sr in rows]
+            for r_ in figs_:
+                (froot / slug_ / r_["file"]).write_bytes(b"\x89PNG-" + slug_.encode() + r_["label"].encode())
+            (froot / slug_ / "figures.json").write_text(json.dumps({"slug": slug_, "sources": srcs, "figures": figs_},
+                                                                   ensure_ascii=False, indent=1), encoding="utf-8")
+            (pap / f"{slug_}.md").write_text(md, encoding="utf-8")
+        _kjson("gk_find", [("f1", 1, "gk_main.pdf"), ("f2", 2, "gk_main.pdf"), ("f4", 3, "gk_main.pdf"), ("f5", 4, "gk_main.pdf"),
+                           ("fS1", 2, "gk_main Sup).pdf"), ("fS2", 3, "gk_main Sup).pdf"), ("fS4", 4, "gk_main Sup).pdf")],
+               ["gk_main.pdf", "gk_main Sup).pdf"],
+               f"# {KTITLE} — Test et al. (2026)\n\n> DOI `{KDOI}` · PDF sha256 `{ksha}`\n\nFig. 3 · Fig. S3 참고.\n")
+        _kjson("gm_nosi", [("f1", 1, "gm_main.pdf"), ("f2", 2, "gm_main.pdf"), ("f4", 3, "gm_main.pdf"),
+                           ("fS1", 1, "gm_main Sup).pdf"), ("fS2", 2, "gm_main Sup).pdf"), ("fS4", 3, "gm_main Sup).pdf")],
+               ["gm_main.pdf", "gm_main Sup).pdf"], "# gm_nosi synthetic\n\nFig. 3 · Fig. S3 참고.\n")
+        _kjson("gz_gone", [("f1", 1, "gz_main.pdf"), ("f2", 2, "gz_main.pdf"), ("f4", 3, "gz_main.pdf")], ["gz_main.pdf"],
+               "# gz_gone synthetic\n\nFig. 3 참고.\n")
+
+        def _khash(d_):
+            return {str(q.relative_to(d_)): (os.readlink(q) if q.is_symlink() else hashlib.sha1(q.read_bytes()).hexdigest())
+                    for q in sorted(Path(d_).rglob("*")) if q.is_symlink() or q.is_file()}
+        keep = (OUT_ROOT, PAPERS, PDF_MAP, INBOX)
+        OUT_ROOT, PAPERS, PDF_MAP = froot, pap, T / "pdf_map.tsv"
+        try:
+            chk("_digest_ident: 제목 = 첫 '# ' 줄의 ' — ' 앞 · DOI · sha256 앞자리 · ⛔ 머리가 없으면 None",
+                _digest_ident((pap / "gk_find.md").read_text(encoding="utf-8")) == {"title": KTITLE, "doi": KDOI, "sha": [ksha]}
+                and _digest_ident("본문만 있다") == {"title": None, "doi": None, "sha": []})
+            chk("⛔음성 _ident_match: 짧은 제목 (25 자 미만) · 짧은 DOI 로는 안 찾는다 · 줄바꿈 · 하이픈이 달라도 찾는다",
+                _ident_match({"title": "Short title", "doi": "10.1/x"}, _norm_alnum("short title 10.1/x")) == []
+                and _ident_match({"title": KTITLE, "doi": None}, _norm_alnum("Synthetic anode-\nfree inter layer test paper "
+                                                                             "for content search")) == ["title"])
+            wbox = T / "wbox"
+            wbox.mkdir()
+            tw = {"slug": "gw", "sources": ["gw_main Sup).pdf"], "figs": []}
+            aw = _apply_relink(wbox, tw, {"pdf": {"main": [], "si": []}, "source_check": {}, "relink": {"SI": [
+                {"confirmed": True, "same_page": 2, "stored": 3, "match": ["doi"], "path": "~/x.pdf",
+                 "_path": str(alt / "cites" / "review.pdf")}]}})
+            chk("⛔음성 _apply_relink: 비율만 넘은 확인 (저장 3 중 같은 쪽 2) 으로는 안 건다 — skip '확인 약함' · 링크 안 생김",
+                len(aw) == 1 and aw[0]["done"] is False and "확인 약함" in str(aw[0]["skip"]) and not any(wbox.iterdir()))
+            os.symlink(str(store / "wrong.pdf"), wbox / "zz Sup).pdf")
+            aw2 = _apply_relink(wbox, tw, {"pdf": {"main": [], "si": ["zz Sup).pdf"]}, "source_check": {"SI": {"suspect": True}},
+                                           "relink": {"SI": [{"confirmed": True, "same_page": 3, "stored": 3, "match": ["title"],
+                                                              "path": "~/y.pdf", "_path": str(alt / "supp" / "attach_0007.pdf")}]}})
+            chk("⛔음성 _apply_relink: 링크 이름이 그 논문 sources · 크롭 src 에 없으면 안 바꾼다 (남의 링크 · 매처 오인)",
+                len(aw2) == 1 and aw2[0]["done"] is False and "sources" in str(aw2[0]["skip"])
+                and os.readlink(wbox / "zz Sup).pdf") == str(store / "wrong.pdf"))
+            (wbox / "gw_main Sup).pdf").write_bytes(b"%PDF-1.4 real file")
+            aw3 = _apply_relink(wbox, tw, {"pdf": {"main": [], "si": ["gw_main Sup).pdf"]}, "source_check": {"SI": {"suspect": True}},
+                                           "relink": {"SI": [{"confirmed": True, "same_page": 3, "stored": 3, "match": ["title"],
+                                                              "path": "~/y.pdf", "_path": str(alt / "supp" / "attach_0007.pdf")}]}})
+            chk("⛔음성 _apply_relink: 그 이름이 진짜 파일 (링크 아님) 이면 안 덮는다 — skip '진짜 파일' · 내용 그대로",
+                len(aw3) == 1 and aw3[0]["done"] is False and "진짜 파일" in str(aw3[0]["skip"])
+                and (wbox / "gw_main Sup).pdf").read_bytes() == b"%PDF-1.4 real file"
+                and not (wbox / "gw_main Sup).pdf").is_symlink())
+            for cf_ in (False, None):
+                aw4 = _apply_relink(wbox, dict(tw, sources=["gv_main.pdf"]), {
+                    "pdf": {"main": [], "si": []}, "source_check": {},
+                    "relink": {"본문": [{"confirmed": cf_, "same_page": 0 if cf_ is False else None, "stored": 4, "match": ["doi"],
+                                        "path": "~/z.pdf", "_path": str(alt / "cites" / "review.pdf")}]}})
+                chk(f"⛔음성 _apply_relink: 확인 안 된 후보 (confirmed {cf_}) 로는 안 건다 — 행동 0 · 링크 안 생김",
+                    aw4 == [] and not (wbox / "gv_main.pdf").exists())
+            h_box, h_store = _khash(box), _khash(store)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc0 = why_gaps(box, out_path=rep / "r0.json", dpi=72, maxpx=0, roots=[alt])
+            r0 = json.loads((rep / "r0.json").read_text(encoding="utf-8")) if (rep / "r0.json").exists() else {"papers": []}
+            P0 = {p_["slug"]: p_ for p_ in r0["papers"]}
+            chk("⛔음성 find 를 끄면 이름으로만 찾는다 — 이름이 다른 원본은 후보 0 (본문 · SI 둘 다 찾기는 한다)",
+                rc0 == 0 and (P0.get("gk_find") or {}).get("relink") == {"본문": [], "SI": []})
+            gm0 = P0.get("gm_nosi") or {}
+            K0 = {(p_["slug"], x["key"]): x for p_ in r0["papers"] for x in p_["keys"]}
+            chk("★(M) PDF 없는 쪽 (SI · 저장 3) → no_pdf · 의심 아님 · fS3 = pdf_not_found (pdf_mismatch 아님) · 본문 f3 은 그대로 판정 · "
+                "summary sides_no_pdf · SI 는 이름으로 찾았고 후보 0",
+                (gm0.get("source_check") or {}).get("SI") == {"stored": 3, "same_key": 0, "same_page": 0, "suspect": False,
+                                                              "no_pdf": True}
+                and (gm0.get("source_check") or {}).get("본문", {}).get("suspect") is False
+                and K0.get(("gm_nosi", "fS3"), {}).get("cause") == "pdf_not_found"
+                and K0.get(("gm_nosi", "f3"), {}).get("cause") == "no_text"
+                and gm0.get("relink") == {"SI": []} and r0.get("summary", {}).get("sides_no_pdf") == 3)
+            gz0 = P0.get("gz_gone") or {}
+            rz = (gz0.get("relink") or {}).get("본문") or []
+            chk("★(M) PDF 가 하나도 없는 편 → 키는 pdf_not_found · source_check 두 쪽 no_pdf (저장 3 · 0) · 본문은 sources 이름으로 찾아 3/3 ✓ · "
+                "SI 는 저장 · 이름이 없어 안 찾는다",
+                K0.get(("gz_gone", "f3"), {}).get("cause") == "pdf_not_found"
+                and (gz0.get("source_check") or {}).get("본문", {}).get("no_pdf") is True
+                and (gz0.get("source_check") or {}).get("본문", {}).get("stored") == 3
+                and (gz0.get("source_check") or {}).get("SI", {}).get("no_pdf") is True
+                and list((gz0.get("relink") or {}).keys()) == ["본문"] and len(rz) == 1 and rz[0]["confirmed"] is True
+                and rz[0]["same_page"] == 3 and rz[0]["match"] == ["name"] and rz[0]["path"].endswith("alt/gone/gz_main.pdf"))
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc1 = why_gaps(box, out_path=rep / "r1.json", dpi=72, maxpx=0, roots=[alt], find=True)
+            r1 = json.loads((rep / "r1.json").read_text(encoding="utf-8")) if (rep / "r1.json").exists() else {"papers": []}
+            gk1 = {p_["slug"]: p_ for p_ in r1["papers"]}.get("gk_find") or {}
+            rm, rs = (gk1.get("relink") or {}).get("본문") or [], (gk1.get("relink") or {}).get("SI") or []
+            chk("★(K) --pdf_find 본문: DOI 로 찾은 원본 (이름 다름) 이 첫 후보 · 4/4 ✓ · 사유 doi + sha (digest 앞자리) · "
+                "DOI 를 인용한 남의 문서 · SI 원본은 ✗ (경로 가림)",
+                rc1 == 0 and len(rm) == 3 and rm[0]["confirmed"] is True and rm[0]["same_page"] == 4
+                and rm[0]["match"] == ["doi", "sha"] and rm[0]["path"].endswith("alt/papers/10.1234_x.pdf")
+                and all(x["confirmed"] is False and x["path"] == REDACTED for x in rm[1:]))
+            chk("★(K) --pdf_find SI (PDF 없는 쪽): 제목으로 찾은 SI 원본 (SI 표지 없는 이름 · 캡션 'Figure 1') 이 강제 SI 이름 대조로 3/3 ✓ · "
+                "본문 원본 · 인용 문서는 ✗",
+                len(rs) == 3 and rs[0]["confirmed"] is True and rs[0]["same_page"] == 3 and rs[0]["stored"] == 3
+                and rs[0]["match"] == ["title"] and rs[0]["path"].endswith("alt/supp/attach_0007.pdf")
+                and all(x["confirmed"] is False for x in rs[1:]))
+            fk_ = (gk1.get("pdf_facts") or {}).get("main") or [{}]
+            chk("★(K) 의심 본문 (링크가 남의 파일) — 링크 대상 · 1 쪽 글 가림 · 보고 파일에 남의 파일 글 ('Lecture handout') · 경로 ('store/') 없음 · "
+                "보고 find · pdf_heads (뿌리 PDF 3 · 못 읽음 0) · 화면 줄",
+                fk_[0].get("link") == REDACTED and fk_[0].get("head") is None
+                and "Lecture handout" not in (rep / "r1.json").read_text(encoding="utf-8")
+                and "wrong.pdf" not in (rep / "r1.json").read_text(encoding="utf-8")
+                and r1.get("find") is True and (r1.get("pdf_heads") or {}).get("files") == 4
+                and (r1.get("pdf_heads") or {}).get("unreadable") == 0
+                and "--pdf_find: 첫 2 쪽 글 4 개" in buf.getvalue() and "최선 ✓ 4/4 doi+sha" in buf.getvalue()
+                and "=== PDF 없는 쪽" in buf.getvalue() and r1.get("summary", {}).get("sides_confirmed") == 3)
+            chk("★읽기만 (find 를 켜도 · apply 없이): 링크 폴더 · 남의 파일 그대로 · 링크 바꿈 0",
+                _khash(box) == h_box and _khash(store) == h_store and not gk1.get("relinked")
+                and r1.get("summary", {}).get("relinked_done") == 0)
+            for nm_, kw_ in (("뿌리 없음", dict(find=True)), ("뿌리 없음 apply", dict(relink_apply=True)),
+                             ("진짜 PDF 폴더", dict(roots=[alt], find=True, relink_apply=True, box_=realbox)),
+                             ("litdb/inbox", dict(roots=[alt], find=True, relink_apply=True, inbox_=True))):
+                bx_ = kw_.pop("box_", box)
+                if kw_.pop("inbox_", False):
+                    INBOX = box
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_n = why_gaps(bx_, out_path=rep / "n.json", dpi=72, maxpx=0, **kw_)
+                INBOX = keep[3]
+                chk(f"⛔음성 --relink_apply · --pdf_find 거부 ({nm_}) → 2 · 보고 파일 · 링크 폴더 · 진짜 폴더 그대로",
+                    rc_n == 2 and not (rep / "n.json").exists() and _khash(box) == h_box
+                    and _khash(realbox) == {"gk_main.pdf": h_store["wrong.pdf"]})
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc2 = why_gaps(box, out_path=rep / "r2.json", dpi=72, maxpx=0, roots=[alt], find=True, relink_apply=True)
+            r2 = json.loads((rep / "r2.json").read_text(encoding="utf-8")) if (rep / "r2.json").exists() else {"papers": []}
+            acts = {(a_["slug"], a_["side"]): a_ for p_ in r2["papers"] for a_ in p_.get("relinked") or ()}
+            chk("★(K) --relink_apply: 본문 링크 (gk_main.pdf) 를 원본으로 바꾸고 · SI 링크 ('gk_main Sup).pdf' = sources 이름) 를 새로 건다 · "
+                "old 는 가림 (남의 파일) · 남의 파일 · 진짜 파일 그대로 · gm (확인 후보 없음) 은 안 건드린다",
+                rc2 == 0 and acts.get(("gk_find", "본문"), {}).get("done") is True
+                and acts.get(("gk_find", "본문"), {}).get("old") == REDACTED
+                and acts.get(("gk_find", "SI"), {}).get("done") is True
+                and acts.get(("gk_find", "SI"), {}).get("link") == "gk_main Sup).pdf"
+                and acts.get(("gz_gone", "본문"), {}).get("done") is True and acts.get(("gz_gone", "본문"), {}).get("old") is None
+                and ("gm_nosi", "SI") not in acts
+                and os.path.realpath(box / "gk_main.pdf") == os.path.realpath(alt / "papers" / "10.1234_x.pdf")
+                and os.path.realpath(box / "gk_main Sup).pdf") == os.path.realpath(alt / "supp" / "attach_0007.pdf")
+                and (box / "gk_main.pdf").is_symlink() and _khash(store) == h_store
+                and os.readlink(box / "gm_main.pdf") == str(store / "gm_main.pdf")
+                and sorted(q.name for q in box.iterdir()) == ["gk_main Sup).pdf", "gk_main.pdf", "gm_main.pdf", "gz_main.pdf"]
+                and os.path.realpath(box / "gz_main.pdf") == os.path.realpath(alt / "gone" / "gz_main.pdf")
+                and r2.get("summary", {}).get("relinked_done") == 3 and "=== 링크 바꿈" in buf.getvalue()
+                and '"_path"' not in (rep / "r2.json").read_text(encoding="utf-8"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc3 = why_gaps(box, out_path=rep / "r3.json", dpi=72, maxpx=0)
+            r3 = json.loads((rep / "r3.json").read_text(encoding="utf-8")) if (rep / "r3.json").exists() else {"papers": []}
+            K3 = {(p_["slug"], x["key"]): x for p_ in r3["papers"] for x in p_["keys"]}
+            sc3 = ({p_["slug"]: p_ for p_ in r3["papers"]}.get("gk_find") or {}).get("source_check") or {}
+            chk("★(K) 바꾼 뒤 다시 진단: 본문 4/4 · SI 3/3 의심 아님 · f3 · fS3 found_now (원본에 있던 그림)",
+                rc3 == 0 and sc3.get("본문", {}).get("same_page") == 4 and sc3.get("SI", {}).get("same_page") == 3
+                and not sc3.get("본문", {}).get("suspect") and not sc3.get("SI", {}).get("suspect")
+                and K3.get(("gk_find", "f3"), {}).get("cause") == "found_now"
+                and K3.get(("gk_find", "fS3"), {}).get("cause") == "found_now"
+                and K3.get(("gz_gone", "f3"), {}).get("cause") == "found_now")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc4 = why_gaps(box, out_path=rep / "r4.json", dpi=72, maxpx=0, roots=[alt], find=True, relink_apply=True)
+            r4 = json.loads((rep / "r4.json").read_text(encoding="utf-8")) if (rep / "r4.json").exists() else {"papers": []}
+            chk("⛔음성 두 번째 apply: 의심 · PDF 없는 쪽이 없으니 찾지도 바꾸지도 않는다 (gk relink 빈 칸 · 바꿈 0)",
+                rc4 == 0 and not ({p_["slug"]: p_ for p_ in r4["papers"]}.get("gk_find") or {}).get("relink")
+                and r4.get("summary", {}).get("relinked_done") == 0)
+            with contextlib.redirect_stdout(io.StringIO()):
+                rcf = fill_gaps(box, out_path=rep / "f.json", dpi=72, maxpx=0)
+            fj_ = json.loads((rep / "f.json").read_text(encoding="utf-8")) if (rep / "f.json").exists() else {"papers": []}
+            FS = {(p_["slug"], x["key"]): x["skip"] for p_ in fj_["papers"] for x in p_.get("skipped") or []}
+            chk("★(M) --fill_gaps: PDF 없는 쪽 키 (gm fS3) 는 pdf_not_found 로 거른다 (pdf_mismatch 아님)",
+                rcf == 0 and FS.get(("gm_nosi", "fS3")) == "pdf_not_found")
+            argv_keep = sys.argv
+            sys.argv = ["extract_figures.py", "--why_gaps", "--slug", "gk_find", "--inbox_dir", str(box), "--why_out",
+                        str(rep / "cli.json"), "--pdf_roots", str(alt), "--pdf_find", "--dpi", "72", "--maxpx", "0"]
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_m = main()
+            except SystemExit as e:
+                rc_m = f"SystemExit {e}"
+            finally:
+                sys.argv = argv_keep
+            cj = json.loads((rep / "cli.json").read_text(encoding="utf-8")) if (rep / "cli.json").exists() else {}
+            chk("★호출부: CLI --pdf_find 가 why_gaps 에 닿는다 (보고 find True · pdf_heads)",
+                rc_m == 0 and cj.get("find") is True and (cj.get("pdf_heads") or {}).get("files") == 4)
+        finally:
+            OUT_ROOT, PAPERS, PDF_MAP, INBOX = keep
 
     # ── --fill_gaps (2026-12-02) — 빠진 것만 채우는 다시 자르기 ───────────────────────────────────────────────────────
     #   (A) 빠진 키만 더한다 · 있는 행 (recrop 포함) · PNG 바이트 · 맨 위 칸 그대로 · 줄만 더해진다 · gap_fill 표지 · missing_labels resolved ·
@@ -6315,6 +6813,10 @@ def main():
                     help="--why_gaps 에서 캡션 · 후보 줄이 있는 실패 키의 쪽을 표시를 그려 JPEG 로 이 폴더에 (80 dpi · 그림 · digest 폴더 안은 거부)")
     ap.add_argument("--pdf_roots", nargs="+", default=None, metavar="DIR",
                     help="--why_gaps 에서 원본과 다른 듯한 쪽 PDF 와 같은 이름 파일을 이 폴더들에서 찾아 저장 행과 대조 (relink 후보)")
+    ap.add_argument("--pdf_find", action="store_true",
+                    help="--why_gaps --pdf_roots 에서 이름만이 아니라 내용 (digest 머리의 DOI · 제목 · 첫 2 쪽 글) 으로도 원본 후보를 찾는다")
+    ap.add_argument("--relink_apply", action="store_true",
+                    help="--why_gaps --pdf_roots 에서 확인된 원본 (저장 행 대조 통과) 으로 --inbox_dir (링크만 든 폴더) 의 링크를 바꿔 건다")
     ap.add_argument("--fill_gaps", action="store_true",
                     help="빠진 것만 채우는 다시 자르기: --why_gaps 와 같은 대상 중 지금 추출기가 자르는 빠진 키만 figures.json · PNG 에 더한다 "
                          "(기본 미리보기 · --apply 로 쓴다 · 있는 행 · 손작업은 안 건드린다 · --only · --slug 로 좁힌다)")
@@ -6354,9 +6856,10 @@ def main():
         if not box.is_dir():
             raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 PDF 폴더를 가리킨다 (랩 WSL: ~/litdb-api/litdb/inbox)")
         return why_gaps(box, only=a.only, slug=a.slug, out_path=a.why_out or None, dpi=a.dpi, maxpx=a.maxpx,
-                        pages_dir=Path(a.why_pages).expanduser() if a.why_pages else None, roots=a.pdf_roots)
-    if a.why_pages or a.pdf_roots:
-        print("⚠ --why_pages · --pdf_roots 는 --why_gaps 와만 쓴다 — 이번 실행에서는 무시한다")
+                        pages_dir=Path(a.why_pages).expanduser() if a.why_pages else None, roots=a.pdf_roots,
+                        find=a.pdf_find, relink_apply=a.relink_apply)
+    if a.why_pages or a.pdf_roots or a.pdf_find or a.relink_apply:
+        print("⚠ --why_pages · --pdf_roots · --pdf_find · --relink_apply 는 --why_gaps 와만 쓴다 — 이번 실행에서는 무시한다")
 
     if a.fill_gaps:                 # --slug 보다 먼저 (why_gaps 와 같은 까닭 — 자동 PDF 탐색 · 통째 추출 길로 새지 않게)
         box = Path(a.inbox_dir).expanduser() if a.inbox_dir else INBOX
