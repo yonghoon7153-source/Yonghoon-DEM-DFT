@@ -1,0 +1,14 @@
+E
+======================================================================
+ERROR: test_H4_prep_keeps_stdout_opt_in (test_wad_binder_screen_optB.H_RunnerAndReadout.test_H4_prep_keeps_stdout_opt_in)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<임시>", line 803, in test_H4_prep_keeps_stdout_opt_in
+    res = s2.prepare_eq_zero_for_bonds("mold", 150.0, 20.0, 101, "lmp_stub", wd, keep_stdout=keep)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: prepare_eq_zero_for_bonds() got an unexpected keyword argument 'keep_stdout'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

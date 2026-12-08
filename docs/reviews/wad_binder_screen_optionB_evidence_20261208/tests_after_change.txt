@@ -1,0 +1,38 @@
+test_A1_t4_only_scaled (__main__.A_PerTypeMultipliers.test_A1_t4_only_scaled) ... ok
+test_A2_equal_scales_equal_uniform_text (__main__.A_PerTypeMultipliers.test_A2_equal_scales_equal_uniform_text) ... ok
+test_A3_rejects_bad_inputs (__main__.A_PerTypeMultipliers.test_A3_rejects_bad_inputs) ... ok
+test_A4_store_local_suffix_on_bond_style_line_only (__main__.A_PerTypeMultipliers.test_A4_store_local_suffix_on_bond_style_line_only) ... ok
+test_A5_one_x_constants (__main__.A_PerTypeMultipliers.test_A5_one_x_constants) ... ok
+test_B1_per_type_needs_explicit_step_mult (__main__.B_DeckOptIn.test_B1_per_type_needs_explicit_step_mult) ... ok
+test_B2_step_mult_and_scales_in_deck (__main__.B_DeckOptIn.test_B2_step_mult_and_scales_in_deck) ... ok
+test_B3_eq_cycles (__main__.B_DeckOptIn.test_B3_eq_cycles) ... ok
+test_B4_diag_blocks_placement (__main__.B_DeckOptIn.test_B4_diag_blocks_placement) ... ok
+test_B5_diag_cadence_validation (__main__.B_DeckOptIn.test_B5_diag_cadence_validation) ... ok
+test_B6_bond_eq_diag_equals_old_inline (__main__.B_DeckOptIn.test_B6_bond_eq_diag_equals_old_inline) ... ok
+test_C1_known_answers_agy_B4 (__main__.C_DtRule.test_C1_known_answers_agy_B4) ... ok
+test_C2_rule_on_small_bed (__main__.C_DtRule.test_C2_rule_on_small_bed) ... ok
+test_C3_read_data_atoms_bonds (__main__.C_DtRule.test_C3_read_data_atoms_bonds) ... ok
+test_D1_stale_and_duplicate_rows (__main__.D_Breaks.test_D1_stale_and_duplicate_rows) ... ok
+test_D2_classification (__main__.D_Breaks.test_D2_classification) ... ok
+test_D3_duplicates_across_phases_keep_eq (__main__.D_Breaks.test_D3_duplicates_across_phases_keep_eq) ... ok
+test_D4_skeleton_summary (__main__.D_Breaks.test_D4_skeleton_summary) ... ok
+test_D5_break_heights_and_grip (__main__.D_Breaks.test_D5_break_heights_and_grip) ... ok
+test_D6_grip_fraction (__main__.D_Breaks.test_D6_grip_fraction) ... ok
+test_E1_labels (__main__.E_Decision.test_E1_labels) ... ok
+test_E2_qualifiers_and_usability (__main__.E_Decision.test_E2_qualifiers_and_usability) ... ok
+test_E3_screen_summary (__main__.E_Decision.test_E3_screen_summary) ... ok
+test_F1_pst_verdict (__main__.F_PstAndTwoSphere.test_F1_pst_verdict) ... ok
+test_F2_twosphere_deck (__main__.F_PstAndTwoSphere.test_F2_twosphere_deck) ... ok
+test_F3_twosphere_verdict (__main__.F_PstAndTwoSphere.test_F3_twosphere_verdict) ... ok
+test_G1_existing_decks_unchanged (__main__.G_BitIdentity.test_G1_existing_decks_unchanged) ... ok
+test_H1_raw_outputs_kept_and_no_overwrite (__main__.H_RunnerAndReadout.test_H1_raw_outputs_kept_and_no_overwrite) ... ok
+test_H2_readout_end_to_end (__main__.H_RunnerAndReadout.test_H2_readout_end_to_end) ... ok
+test_H3_arm_specs (__main__.H_RunnerAndReadout.test_H3_arm_specs) ... ok
+test_H4_prep_keeps_stdout_opt_in (__main__.H_RunnerAndReadout.test_H4_prep_keeps_stdout_opt_in) ... ok
+test_I1_skeleton_reference_matches_stage6b_input (__main__.I_Sources.test_I1_skeleton_reference_matches_stage6b_input) ... ok
+test_I2_stage5_pairing_counts (__main__.I_Sources.test_I2_stage5_pairing_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.274s
+
+OK
