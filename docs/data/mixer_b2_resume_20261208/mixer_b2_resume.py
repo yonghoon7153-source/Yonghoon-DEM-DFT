@@ -10,12 +10,16 @@ checkpoints on ibb (qos cpu-60, NP 20 each) with scripts/make_mixer_resume.py (s
 Order (each step refuses to run if the step before it is not done):
   find     locate the run folders under $HOME (no hard-coded paths) and check them against the committed release
            and receipts; print the checkpoint the resume would use.  Read only (writes a path cache next to the tool).
+           Progress L = max(last thermo step of log.liggghts, last complete dump) — a TIMEOUT kill loses the log's
+           buffered tail (12-08: all three logs end at 6,830,000) — then the make_mixer_resume.py rule; cross-checks
+           that stop on any disagreement: alternation (parity) rule, restart headers (LIGGGHTS 3.x), restart times
+           between the dumps around the step each file holds, a/b size, atom count (log line / dumps / header).
   prepare  copy log.liggghts to log.lmp (the name make_mixer_resume.py reads) and run make_mixer_resume.py on the run
            folder: in.resume, resume_receipt.json, a copy of the checkpoint, dumps after the checkpoint moved (kept)
            to post_pre_resume_<ckpt>/.  Never launches.
   smoke    one short job per arm in a COPY of the run folder (make_mixer_resume.py --smoke-steps 5000, the same
            lmp_mpi and mpirun as the original job, NP 20).  Call again to judge it: G1 RESUME_STEP = checkpoint,
-           G2 atom count = original log at the checkpoint, G3 first thermo line finite, plus job completed, target
+           G2 atom count = original count at the checkpoint, G3 first thermo line finite, plus job completed, target
            step reached and no ERROR line.  No automatic retry; --retry ARM re-runs one failed arm.
   start    only when the latest smoke of all three arms passed: one resume job per arm (20 cores, 60 in all),
            --time = frames left x observed minutes per frame x 2 + 60 min, rounded up to the hour, at most 2 days.
@@ -49,7 +53,7 @@ import sys
 import tempfile
 import time
 
-TOOL = "mixer_b2_resume/1 (2026-12-08)"
+TOOL = "mixer_b2_resume/2 (2026-12-08)"
 STATE = "resume_20261208"
 ORDER = ("B2S3U", "B2S4U", "B2S4C")
 NP = 20
@@ -79,7 +83,7 @@ CACHE = HERE / "located.json"
 EMBEDDED = {
     "label": "embedded-20261208",
     "bundle_pin": "489e0f0e62c3b70df66b335038cb26726f3a2e24",
-    "make_mixer_resume_sha256": "b0930cd7704fa2298578c147ccdb5f4e38780c867193a221783affc2cd82279e",
+    "make_mixer_resume_sha256": "0505c5035f080b438bfc912a7853a23735304cdb9d36368125f3a6bcd67022bf",
     "lib": {
         "lib/mixer_b1_pair_ibb.py": "02b61efb9fdd6c6296cd6669e3885e665befad3e9bad47b8a54e0aa42eb72458",
         "lib/mixer_rotation_n0_ibb.py": "db75434568338845bcdfd357d9608d0788ded31b4c90fae36cf68f5668b4cfff",
@@ -521,6 +525,24 @@ def frame_name(k, de):
     return "mix_%d.liggghts" % (k * de)
 
 
+def original_dumps(arm, de, nfr, ckpt):
+    """k -> Path of the ORIGINAL run's frame k (1..nfr).  Before prepare: post/.  After prepare: post/ up to the checkpoint
+    and post_pre_resume_<ckpt>/ after it (prepare moved them there; the resume job re-writes those names in post/)."""
+    out = {}
+    moved = arm.run / ("post_pre_resume_%d" % ckpt) if ckpt is not None else None
+    for k in range(1, nfr + 1):
+        q = (moved if (ckpt is not None and k * de > ckpt) else arm.run / "post") / frame_name(k, de)
+        if q.is_file():
+            out[k] = q
+    return out
+
+
+def progress_record(F):
+    """What prepare.json keeps of the progress decision (later phases recompute it and compare)."""
+    return dict(log_step=F.get("log_step"), dump_step=F.get("dump_step"), dump_file=F.get("dump_file"),
+                dump_incomplete=F.get("dump_incomplete") or [], step=F.get("progress"), source=F.get("progress_src"))
+
+
 def inspect_arm(arm, mmr, rows, args):
     """All checks for one arm → (facts, problems).  Read only."""
     P = []
@@ -659,50 +681,104 @@ def inspect_arm(arm, mmr, rows, args):
     run_total, rot = info0["run_total"], info0["rotation_start"]
     chk(run_total // de == PROFILE["expected_frames"], "frame_total", "덱 run 합 %d 이 %d 장을 내지 않는다" % (run_total, PROFILE["expected_frames"]))
     F.update(every=every, files=[fa, fb], thermo=thermo, run_total=run_total, rotation_start=rot, dump_every=de)
+    nfr = prof["frames"]
+    post = arm.run / "post"
+    pr = None
+    if not ph == "FRESH":
+        try:
+            pr = read_json(arm.rs / "prepare.json")
+        except (OSError, ValueError):
+            pr = None
+    orig = original_dumps(arm, de, nfr, pr.get("checkpoint_step") if pr else None)
+    # progress L = max(last thermo line in log.liggghts, last complete original dump) — CLAUDE.md resume checklist (1):
+    # a TIMEOUT kill loses the log's buffered tail (12-08: all three logs end at 6,830,000) while dumps are whole files
     log = arm.run / "log.liggghts"
     text = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
-    last = mmr.last_thermo_step(text)
-    F["last_step"] = last
-    if not chk(last is not None, "log_thermo", "log.liggghts 에 thermo 줄이 없다"):
+    l_th = mmr.last_thermo_step(text)
+    ld = mmr.last_complete_dump([str(p) for p in orig.values()]) or {}
+    l_dp = ld.get("step")
+    L, src = mmr.progress_step(l_th, l_dp)
+    F.update(log_step=l_th, dump_step=l_dp, dump_file=Path(ld["file"]).name if ld.get("file") else None,
+             dump_natoms=ld.get("natoms"), dump_incomplete=list(ld.get("incomplete") or []), progress=L, progress_src=src)
+    if not chk(L is not None, "progress", "log.liggghts 에 thermo 줄이 없고 끝까지 쓰인 원 덤프도 없다"):
         return F, P
+    chk(len(F["dump_incomplete"]) <= 1, "dump_incomplete", "끝까지 안 쓰인 늦은 덤프가 %d 장 (%s) — 끊긴 순간의 한 장보다 많다"
+        % (len(F["dump_incomplete"]), ", ".join(F["dump_incomplete"][:4])))
     lmp_copy = arm.run / "log.lmp"
     if lmp_copy.exists():
         chk(lmp_copy.read_bytes() == log.read_bytes(), "log_copy", "log.lmp 가 log.liggghts 사본이 아니다 (make_mixer_resume 가 읽는 이름)")
-    original_atoms = None
     try:
-        ckpt, which = mmr.choose_checkpoint(last, every, thermo, rot)
+        ckpt, which = mmr.choose_checkpoint(L, every, thermo, rot)
     except SystemExit as e:
         P.append(("ckpt_rule", "%s: %s" % (arm.name, e)))
         return F, P
+    F.update(ckpt=ckpt, which=which)
+    atoms = {}
     for ln in text.splitlines():
         mm = re.match(r"^ +(\d+) +(\d+) ", ln)
         if mm and int(mm.group(1)) == ckpt:
-            original_atoms = int(mm.group(2))
-    F.update(ckpt=ckpt, which=which, original_atoms=original_atoms)
-    chk(original_atoms is not None, "log_thermo", "원 로그에 체크포인트 step %d 의 thermo 줄이 없다" % ckpt)
+            atoms["log"] = int(mm.group(2))
+    kb = max((k for k in orig if k * de <= ckpt), default=None)
+    ka = min((k for k in orig if k * de > ckpt), default=None)
+    hb = mmr.dump_header(str(orig[kb])) if kb is not None else None
+    ha = mmr.dump_header(str(orig[ka])) if ka is not None else None
+    F["atoms_dumps"] = [[kb, hb[1] if hb else None], [ka, ha[1] if ha else None]]
+    if hb and ha and hb[1] == ha[1]:
+        atoms["dumps"] = hb[1]
     pa, pb = arm.run / fa, arm.run / fb
     if ph in ("FRESH", "PREPARED", "SMOKE_SUBMITTED", "SMOKE_PASS", "SMOKE_FAIL"):
         if not chk(pa.is_file() and pb.is_file() and pa.stat().st_size > 0 and pb.stat().st_size > 0, "restart_missing",
                    "체크포인트 %s · %s 가 없거나 비었다" % (fa, fb)):
             return F, P
         sa, sb = pa.stat(), pb.stat()
-        F["restart"] = {fa: {"bytes": sa.st_size, "mtime": sa.st_mtime}, fb: {"bytes": sb.st_size, "mtime": sb.st_mtime}}
+        heads = mmr.restart_headers(str(arm.run), (fa, fb))
+        F["restart"] = {f: {"bytes": s.st_size, "mtime": s.st_mtime, "header_step": (heads[f] or {}).get("step"),
+                            "header_natoms": (heads[f] or {}).get("natoms")} for f, s in ((fa, sa), (fb, sb))}
         newest, older = (fa, fb) if sa.st_mtime >= sb.st_mtime else (fb, fa)
         chosen = newest if which == "newest" else older
+        other = older if chosen == newest else newest
         par = parity_file(ckpt, every, fa, fb)
         F.update(file=chosen, newest=newest, parity=par)
-        chk(chosen == par, "parity", "시각으로 고른 체크포인트 %s 와 짝수/홀수 규칙 (첫 쓰기 = %s) 의 %s 가 다르다 — 파일이 손댄 것일 수 있다" % (chosen, fa, par))
+        why = "파일이 손댄 것일 수 있다"
+        if orig and (arm.run / newest).stat().st_mtime > orig[max(orig)].stat().st_mtime:
+            why = ("최신 %s 은 마지막 덤프 뒤에 쓰였다: 그 체크포인트는 덤프 · 로그 어느 쪽 증거로도 확인되지 않는다 "
+                   "(쓴 직후 죽었을 수 있다 · 하나 앞을 쓸지는 손으로 판단 — 이 도구는 자동으로 고르지 않는다)" % newest)
+        chk(chosen == par, "parity", "시각으로 고른 체크포인트 %s 와 짝수/홀수 규칙 (첫 쓰기 = %s) 의 %s 가 다르다 — %s"
+            % (chosen, fa, par, why))
+        for msg in mmr.header_problems(heads, chosen, other, ckpt, every, which):
+            P.append(("restart_header", "%s: %s" % (arm.name, msg)))
+        held = {chosen: ckpt, other: ckpt - every if which == "newest" else ckpt + every}
+        bracket = []
+        for f, S in held.items():
+            mt = (arm.run / f).stat().st_mtime
+            k0 = max((k for k in orig if k * de < S), default=None)
+            k1 = min((k for k in orig if k * de > S), default=None)
+            t0 = orig[k0].stat().st_mtime if k0 is not None else None
+            t1 = orig[k1].stat().st_mtime if k1 is not None else None
+            if t0 is not None and t0 > mt:
+                P.append(("restart_mtime", "%s: %s (step %s 를 담았어야) 의 시각 %s 이 그 앞 덤프 %s (%s) 보다 이르다"
+                          % (arm.name, f, format(S, ","), stamp(mt), frame_name(k0, de), stamp(t0))))
+            if t1 is not None and t1 < mt:
+                P.append(("restart_mtime", "%s: %s (step %s 를 담았어야) 의 시각 %s 이 그 뒤 덤프 %s (%s) 보다 늦다"
+                          % (arm.name, f, format(S, ","), stamp(mt), frame_name(k1, de), stamp(t1))))
+            bracket.append([f, S, k0, k1, (t0 is None or t0 <= mt) and (t1 is None or mt <= t1)])
+        F["restart_bracket"] = bracket
         chk(abs(sa.st_size - sb.st_size) <= SIZE_TOL * max(sa.st_size, sb.st_size), "restart_size",
             "a/b 크기가 20 %% 넘게 다르다 (%d vs %d) — 쓰다 잘린 파일일 수 있다" % (sa.st_size, sb.st_size))
+        if heads.get(chosen) and heads[chosen].get("natoms") is not None:
+            atoms["header"] = heads[chosen]["natoms"]
         try:
             mmr.transform(deck_text, chosen, ckpt)
         except SystemExit as e:
             P.append(("transform", "%s: 재개 덱 변환 실패 — %s" % (arm.name, e)))
-    nfr = prof["frames"]
+    vals = sorted(set(atoms.values()))
+    F["atoms_src"] = atoms
+    F["original_atoms"] = vals[0] if len(vals) == 1 else None
+    chk(len(vals) == 1, "atoms", "체크포인트 step %d 의 원자 수를 정할 수 없다 (%s)" % (
+        ckpt, "출처끼리 다르다 " + json.dumps(atoms) if vals else "원 로그에 그 step 줄이 없고 앞뒤 덤프 원자 수가 다르거나 없다"))
     all_names = {frame_name(k, de) for k in range(1, nfr + 1)}
     after = {frame_name(k, de) for k in range(1, nfr + 1) if k * de > ckpt}
     before = all_names - after
-    post = arm.run / "post"
     names = {p.name for p in post.glob("mix_*.liggghts")} if post.is_dir() else set()
     moved_dir = arm.run / ("post_pre_resume_%d" % ckpt)
     F.update(frames_post=len(names), move=len(after), move_names=sorted(after, key=lambda s: int(s[4:-9])))
@@ -711,16 +787,17 @@ def inspect_arm(arm, mmr, rows, args):
             % (nfr, len(names), sorted(all_names - names)[:3], sorted(names - all_names)[:3]))
         chk(not any(x.name.startswith("post_pre_resume_") for x in arm.run.iterdir()), "moved",
             "post_pre_resume_* 폴더가 이미 있다 — 손으로 돌린 재개?")
-        pr = None
     else:
         try:
-            pr = read_json(arm.rs / "prepare.json")
             rec = read_json(arm.run / "resume_receipt.json")
         except (OSError, ValueError):
-            pr, rec = None, {}
+            rec = {}
         if pr is not None:
             chk(rec.get("checkpoint_step") == ckpt == pr.get("checkpoint_step") and rec.get("checkpoint_file") == pr.get("checkpoint_file"),
-                "receipt", "resume_receipt.json / prepare 기록 / 로그 계획의 체크포인트가 서로 다르다")
+                "receipt", "resume_receipt.json / prepare 기록 / 진행 L 계획의 체크포인트가 서로 다르다")
+            chk(pr.get("progress") == progress_record(F) and rec.get("progress_step") == L and rec.get("progress_source") == src,
+                "receipt", "진행 L 의 출처 (로그 %s · 덤프 %s) 가 prepare 기록과 다르다" % (l_th, l_dp))
+            chk(pr.get("original_atoms") == F["original_atoms"], "receipt", "원자 수가 prepare 기록과 다르다")
             chk(sha_file(arm.run / "resume_receipt.json") == pr.get("resume_receipt_sha256"), "receipt", "resume_receipt.json 이 prepare 뒤 바뀌었다")
             chk((arm.run / "in.resume").is_file() and sha_file(arm.run / "in.resume") == pr.get("in_resume_sha256"), "receipt", "in.resume 이 prepare 뒤 바뀌었다")
             moved = set(os.listdir(str(moved_dir))) if moved_dir.is_dir() else set()
@@ -739,13 +816,7 @@ def inspect_arm(arm, mmr, rows, args):
     if pr is not None and args.min_per_frame is None:
         mpf, basis = pr.get("min_per_frame"), pr.get("min_per_frame_basis")
     else:
-        mt = {}
-        for k in range(1, nfr + 1):
-            n = frame_name(k, de)
-            for d in (post, moved_dir):
-                if (d / n).is_file():
-                    mt[k] = (d / n).stat().st_mtime
-                    break
+        mt = {k: q.stat().st_mtime for k, q in orig.items()}
         rotk = [k for k in sorted(mt) if k * de > rot][-21:]
         iv = [mt[b] - mt[a] for a, b in zip(rotk, rotk[1:]) if b == a + 1]
         if len(iv) >= 5 and min(iv) > 0:
@@ -797,15 +868,30 @@ def print_arm(arm, F):
     raw = s.get("raw") or []
     say("  원 잡               %s  %s %s  %s" % (arm.prof["job"], s.get("state", "?"), s.get("exit_code", ""), raw[3] if len(raw) > 3 else ""))
     say("  원 회수 영수증      %s · TECH_MISSING_TIMEOUT · %d 장" % (arm.prof["return_dir"], arm.prof["frames"]))
+    def num(v):
+        return "없음" if v is None else format(v, ",")
     for f in F.get("files") or []:
         st = (F.get("restart") or {}).get(f)
         if st:
-            say("  %-19s %s B · %s" % (f, format(st["bytes"], ","), stamp(st["mtime"])))
-    if F.get("last_step") is not None:
-        say("  로그 마지막 thermo  %s (log.liggghts)" % format(F["last_step"], ","))
+            say("  %-19s %s B · %s · 머리 step %s" % (f, format(st["bytes"], ","), stamp(st["mtime"]),
+                                                      num(st.get("header_step")) if st.get("header_step") is not None else "못 읽음 (대조 안 함)"))
+    if "log_step" in F:
+        say("  로그 마지막 thermo  %s (log.liggghts — 잡이 죽으면 버퍼에 남은 끝 줄은 날아갈 수 있다)" % num(F["log_step"]))
+        say("  마지막 온전한 덤프  %s%s" % (num(F.get("dump_step")), " (%s · 원자 %s)" % (F["dump_file"], F.get("dump_natoms")) if F.get("dump_file") else ""))
+        if F.get("dump_incomplete"):
+            say("  덜 쓰인 덤프 %d 장: %s (건너뜀)" % (len(F["dump_incomplete"]), ", ".join(F["dump_incomplete"])))
+    if F.get("progress") is not None:
+        say("  진행 L              %s ← %s (규칙 ① 의 L = 둘 중 큰 값)" % (num(F["progress"]), "덤프" if F.get("progress_src") == "dump" else "로그"))
     if F.get("ckpt") is not None:
-        say("  체크포인트          %s ← %s (%s · 짝수/홀수 규칙 %s)" % (format(F["ckpt"], ","), F.get("file", "?"), F.get("which"), F.get("parity", "?")))
-        say("  원자 수 (원 로그)   %s" % F.get("original_atoms"))
+        br = F.get("restart_bracket") or []
+        say("  체크포인트          %s ← %s (%s · 짝수/홀수 규칙 %s · 덤프 시각 사이 %s)" % (
+            format(F["ckpt"], ","), F.get("file", "?"), F.get("which"), F.get("parity", "?"),
+            ("예" if all(x[4] for x in br) else "아님") if br else "-"))
+        src = F.get("atoms_src") or {}
+        names = {"log": "원 로그 그 step 줄", "dumps": "앞뒤 덤프 %s · %s" % tuple(x[1] for x in F.get("atoms_dumps") or [[0, "?"], [0, "?"]]),
+                 "header": "restart 머리"}
+        say("  원자 수             %s (%s)" % (F.get("original_atoms"), " · ".join(names[k] if k == "dumps" else "%s %s" % (names[k], v)
+                                                                                 for k, v in src.items()) or "출처 없음"))
         mv = F.get("move_names") or []
         say("  덤프 (post/)        %d 장 · 체크포인트 뒤 %d 장 → post_pre_resume_%d/ (보존)%s" % (
             F.get("frames_post", 0), len(mv), F["ckpt"], (" · " + ", ".join(mv[:4]) + (" …" if len(mv) > 4 else "")) if mv else ""))
@@ -828,9 +914,11 @@ def cmd_find(args):
         stop_with(problems)
     for a in ORDER:
         F = facts[a]
-        say("FIND_OK arm=%s ckpt=%d file=%s which=%s last=%d frames=%d move=%d rewrite=%d steps=%d mpf=%.2f time=%s phase=%s" % (
-            a, F["ckpt"], F.get("file", "-"), F["which"], F["last_step"], arm_frames(F), F["move"], F["frames_to_write"],
-            F["steps_to_run"], F["mpf"], F["walltime"], F["phase"]))
+        say("FIND_OK arm=%s ckpt=%d file=%s which=%s log=%s dump=%s L=%d src=%s atoms=%s frames=%d move=%d rewrite=%d steps=%d "
+            "mpf=%.2f time=%s phase=%s" % (
+                a, F["ckpt"], F.get("file", "-"), F["which"], F.get("log_step"), F.get("dump_step"), F["progress"], F["progress_src"],
+                F["original_atoms"], arm_frames(F), F["move"], F["frames_to_write"], F["steps_to_run"], F["mpf"], F["walltime"],
+                F["phase"]))
     say("FIND_DONE ok=3")
     say("아무것도 바꾸지 않았다.  다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh prepare")
     return 0
@@ -861,6 +949,8 @@ def cmd_prepare(args):
         backup = arm.run / (rec.get("checkpoint_backup") or "-")
         ok = (rec.get("checkpoint_step") == F["ckpt"] and rec.get("checkpoint_file") == F["file"]
               and rec.get("checkpoint_choice") == F["which"] and rec.get("target") == F["run_total"]
+              and rec.get("progress_step") == F["progress"] and rec.get("progress_source") == F["progress_src"]
+              and rec.get("last_logged_step") == F["log_step"] and rec.get("last_complete_dump_step") == F["dump_step"]
               and rec.get("rotation_start") == F["rotation_start"] and rec.get("smoke_steps") is None
               and sorted(rec.get("dumps_moved") or []) == sorted(F["move_names"])
               and backup.is_file() and backup.read_bytes() == (arm.run / F["file"]).read_bytes())
@@ -875,7 +965,8 @@ def cmd_prepare(args):
                       restart=restart, resume_receipt_sha256=sha_file(arm.run / "resume_receipt.json"),
                       in_resume_sha256=sha_file(arm.run / "in.resume"), log_liggghts_sha256=sha_file(src),
                       dumps_moved=rec.get("dumps_moved"), dumps_moved_to=rec.get("dumps_moved_to"), run_total=F["run_total"],
-                      rotation_start=F["rotation_start"], original_atoms=F["original_atoms"],
+                      rotation_start=F["rotation_start"], original_atoms=F["original_atoms"], atoms_sources=F["atoms_src"],
+                      progress=progress_record(F), restart_bracket=F.get("restart_bracket"),
                       frames_from_original=F["frames_from_original"], frames_to_write=F["frames_to_write"],
                       steps_to_run=F["steps_to_run"], min_per_frame=F["mpf"], min_per_frame_basis=F["mpf_basis"],
                       binary=F["binary"], mpi=F["mpi"], bin_sha=F["bin_sha"], mpi_sha=F["mpi_sha"],
@@ -999,6 +1090,8 @@ def judge_smoke(arm, att):
     info = {}
     log = (arm.run / "log.lmp").read_text(encoding="utf-8", errors="replace").splitlines()
     oline = [ln for ln in log if re.match(r"^ +%d +\d+ " % ck, ln)]
+    if not oline:
+        info["original_log_line_at_checkpoint"] = "absent (the original log ends before the checkpoint)"
     if oline and first is not None:
         o = oline[0].split()
         info["first_line_equal_to_original"] = " ".join(o) == " ".join(first)
@@ -1025,12 +1118,19 @@ def submit_smoke(arm, F, n):
     (d / "post").mkdir()
     for f in F["files"]:
         shutil.copy2(str(arm.run / f), str(d / f))
-    r = run([sys.executable, "-I", "-B", str(MMR_PATH), str(d), "--smoke-steps", str(SMOKE_STEPS)], 900)
+    pr = read_json(arm.rs / "prepare.json")
+    prog = pr.get("progress") or {}
+    argv = [sys.executable, "-I", "-B", str(MMR_PATH), str(d), "--smoke-steps", str(SMOKE_STEPS)]
+    if prog.get("source") == "dump":
+        ev = arm.run / ("post_pre_resume_%d" % pr["checkpoint_step"]) / prog["dump_file"]
+        need(ev.is_file(), "%s: 진행 증거 덤프 %s 가 없다 (prepare 가 옮긴 자리)" % (arm.name, show(ev)), "receipt")
+        argv += ["--progress-dump", str(ev)]
+    r = run(argv, 900)
     need(r.returncode == 0, "%s: 시험 덱 만들기 실패 — %s" % (arm.name, tail(r.stdout + r.stderr)), "mmr_failed")
     sr = read_json(d / "smoke_receipt.json")
-    pr = read_json(arm.rs / "prepare.json")
     need(sr.get("checkpoint_step") == pr["checkpoint_step"] and sr.get("checkpoint_file") == pr["checkpoint_file"]
-         and sr.get("target") == pr["checkpoint_step"] + SMOKE_STEPS, "%s: 시험 덱의 체크포인트가 prepare 와 다르다" % arm.name, "receipt")
+         and sr.get("target") == pr["checkpoint_step"] + SMOKE_STEPS and sr.get("progress_step") == prog.get("step")
+         and sr.get("progress_source") == prog.get("source"), "%s: 시험 덱의 체크포인트 · 진행 L 이 prepare 와 다르다" % arm.name, "receipt")
     script = arm.rs / ("smoke_%d.sbatch" % n)
     script.write_text(job_script("smoke", d, "in.smoke", "log.smoke.liggghts", "smoke.stdout", "smoke.stderr",
                                  "smoke_start.json", "smoke_end.json", pr["binary"], pr["mpi"], pr["bin_sha"], pr["mpi_sha"],
@@ -1334,6 +1434,7 @@ def collect_arm(arm, live):
             original_return=dict(directory=ret0.get("directory"), archive_hashes=ret0.get("archive_hashes"),
                                  disposition=ret0.get("disposition"), frame_count=ret0.get("frame_count")),
             checkpoint_step=pr["checkpoint_step"], checkpoint_file=pr["checkpoint_file"], checkpoint_choice=pr["checkpoint_choice"],
+            progress=pr.get("progress"),
             checkpoint_sha256=pr["checkpoint_sha256"], resume_receipt_sha256=pr["resume_receipt_sha256"],
             in_resume_sha256=pr["in_resume_sha256"], frames_from_original=pr["frames_from_original"],
             frames_from_resume=PROFILE["expected_frames"] - pr["frames_from_original"],
