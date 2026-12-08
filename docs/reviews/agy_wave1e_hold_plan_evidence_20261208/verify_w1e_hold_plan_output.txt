@@ -1,0 +1,76 @@
+================================================================================================
+W1E-HOLD-1208 Independent Verification Evidence (CPU/receipts/code only, deterministic)
+================================================================================================
+
+[E1] Section 3 Reproduction & SHA256SUMS Integrity
+  hold_diagnosis_arith: rc=0 · S1_ALL_OK=True · L42-end_byte_exact=True · posix_normalized_exact=True · bytes=29197/29197
+  EVAL_W1E_ALL: json_equal=True · plan_problems=0 · outcomes=['SCIENTIFIC_HOLD', 'SCIENTIFIC_HOLD', 'SCIENTIFIC_HOLD']
+  SHA256SUMS: total=46 · ok=38 · mismatch=0 · missing_npz=8 (doc says 5 -> P3-01) · missing_other=0
+
+[E2] Same-Input Replicate Pair Audit (Wave 1D vs Wave 1E, 53 input keys + producer + env)
+  w1d_m3_mu25_v0025_8c <-> w1e_m3_mu25_v0025_8c_s101: diffs_53=[] · ds=(1, 1) · init_AM_diff=0.0e+00 · load_AM_max_MIC=0.00468 um · tau2_rel=0.00004
+  w1d_m3_mu25_v0025_8c_sh05 <-> w1e_m3_mu25_v0025_8c_sh05: diffs_53=[] · ds=(1, 1) · init_AM_diff=0.0e+00 · load_AM_max_MIC=0.01193 um · tau2_rel=0.01626
+  w1d_m3_mu25_v0025_s101 <-> w1e_m3_mu25_v0025_6c_s101: diffs_53=[] · ds=(1, 1) · init_AM_diff=0.0e+00 · load_AM_max_MIC=0.00114 um · tau2_rel=0.00477
+  producer_3_files_sha256_match=True · env_match(py/np/sp/gpu)=True
+
+[E3] P1-01 Proof: substep_kernel Floor-BC Clamping Offset & FP32 Miss (6c/8c/10c/12c)
+   6c (nx=120, z_base=3, k_base*dx_f32=0.0250000022, zf0_f32=0.0250000004): sz=0.00->k=2(-1.00dx) | sz=0.25->k=3(-0.25dx) | sz=0.50->k=3(-0.50dx) | sz=0.75->k=3(-0.75dx)
+   8c (nx=160, z_base=4, k_base*dx_f32=0.0250000004, zf0_f32=0.0250000004): sz=0.00->k=4(+0.00dx) | sz=0.25->k=4(-0.25dx) | sz=0.50->k=4(-0.50dx) | sz=0.75->k=4(-0.75dx)
+  10c (nx=200, z_base=5, k_base*dx_f32=0.0249999985, zf0_f32=0.0250000004): sz=0.00->k=5(+0.00dx) | sz=0.25->k=5(-0.25dx) | sz=0.50->k=5(-0.50dx) | sz=0.75->k=5(-0.75dx)
+  12c (nx=240, z_base=6, k_base*dx_f32=0.0250000022, zf0_f32=0.0250000004): sz=0.00->k=5(-1.00dx) | sz=0.25->k=6(-0.25dx) | sz=0.50->k=6(-0.50dx) | sz=0.75->k=6(-0.75dx)
+  Receipt verification (sh0.5 vs sh0.0 across W1E 8c, W1D 8c, W1D 6c, W1C 6c):
+    W1E 8c: d(z_after_load)=-0.0656dx · d(h)=-0.5656dx · AM_z_abs=-0.0261dx · AM_z_rel=-0.5261dx · min(am_z-R)=-0.521->-0.969dx · eps_z[0,-1]=(0.3692, 0.3808)->(0.3474, 0.4097)
+    W1D 8c: d(z_after_load)=-0.0816dx · d(h)=-0.5816dx · AM_z_abs=-0.0424dx · AM_z_rel=-0.5424dx · min(am_z-R)=-0.517->-0.968dx · eps_z[0,-1]=(0.3691, 0.3808)->(0.3478, 0.4098)
+    W1D 6c: d(z_after_load)=+1.0008dx · d(h)=+0.5008dx · AM_z_abs=+1.0055dx · AM_z_rel=+0.5056dx · min(am_z-R)=-1.004->-0.558dx · eps_z[0,-1]=(0.3541, 0.4119)->(0.3678, 0.3957)
+    W1C 6c: d(z_after_load)=+0.9802dx · d(h)=+0.4801dx · AM_z_abs=+0.9738dx · AM_z_rel=+0.4738dx · min(am_z-R)=-1.227->-0.736dx · eps_z[0,-1]=(0.3901, 0.4701)->(0.412, 0.4421)
+  8c shift d_phi: raw=0.00481 (96.2% of 0.005) -> actual_floor_k=4_corrected=0.00055 (11.1% of 0.005)
+  S-2 scalar sz=0.75 artificial d_phi bias: +0.00639 (> 0.005 gate by construction)
+  6c floor-miss (-1.00 dx) impact on 3-level R(phi): raw phi6=0.71621 (R=1.8357) -> corrected phi6=0.70551 (bias=+0.01070, R=3.3389)
+
+[E4] P1-02 Proof: Top-Lid Plane-Crossing Spikes & Piston-Stop Hold Rarefaction
+  w1e_m3_mu00_v0025_8c_s101     : frac=0.973 · dp(b-t)=-0.00613 · jumps>=12MPa@plane=12/12 · T_cell=0.4106 vs FFT=0.4146
+  w1e_m3_mu25_v00125_8c_s101    : frac=0.983 · dp(b-t)=-0.00528 · jumps>=12MPa@plane=2/2 · T_cell=0.8212 vs FFT=0.8292
+  w1e_m3_mu25_v0025_10c_s101    : frac=0.849 · dp(b-t)=-0.01515 · jumps>=12MPa@plane=15/15 · T_cell=0.3285 vs FFT=0.3317
+  w1e_m3_mu25_v0025_6c_s101     : frac=0.917 · dp(b-t)=-0.02726 · jumps>=12MPa@plane=11/11 · T_cell=0.5474 vs FFT=0.5528
+  w1e_m3_mu25_v0025_8c_s101     : frac=0.314 · dp(b-t)=+0.01102 · jumps>=12MPa@plane=10/10 · T_cell=0.4106 vs FFT=0.4146
+  w1e_m3_mu25_v0025_8c_s202     : frac=0.861 · dp(b-t)=-0.03100 · jumps>=12MPa@plane=10/10 · T_cell=0.4106 vs FFT=0.4146
+  w1e_m3_mu25_v0025_8c_s303     : frac=0.877 · dp(b-t)=-0.03125 · jumps>=12MPa@plane=14/14 · T_cell=0.4106 vs FFT=0.4146
+  w1e_m3_mu25_v0025_8c_sh05     : frac=0.249 · dp(b-t)=+0.00936 · jumps>=12MPa@plane=10/10 · T_cell=0.4106 vs FFT=0.4146
+  Summary jumps>=12MPa at integer plane: W1E=84/84 · W1E+W1D(Mach<=0.0025)=161/162
+  Acoustic scale M_SE=37.0756 GPa · damp_ul_c(8c)=1.758495e-04 (static step loss 0.0176%) · cum_vel_factor(660 steps)=0.8904
+  27-arm corr(pb/pt_hold, Mach)=+0.9661 · corr(pb/pt_hold, f_am_bot)=+0.0862 · Mach=0.0025 only(n=16) corr(pb/pt_hold, f_am_bot)=-0.2695
+    w1e_m3_mu25_v00125_8c_s101    : dp_top/(M_SE*Mach)=0.634 · pb/pt(hold)=1.083 · f_am_bot=0.5996
+    w1e_m3_mu25_v0025_8c_s101     : dp_top/(M_SE*Mach)=0.583 · pb/pt(hold)=1.250 · f_am_bot=0.5853
+    w1e_m3_mu25_v0025_8c_sh05     : dp_top/(M_SE*Mach)=0.577 · pb/pt(hold)=1.253 · f_am_bot=0.5875
+    w1e_m3_mu25_v0025_8c_s202     : dp_top/(M_SE*Mach)=0.874 · pb/pt(hold)=1.242 · f_am_bot=0.7452
+    w1e_m3_mu25_v0025_8c_s303     : dp_top/(M_SE*Mach)=0.853 · pb/pt(hold)=1.247 · f_am_bot=0.7171
+    w1e_m3_mu00_v0025_8c_s101     : dp_top/(M_SE*Mach)=0.584 · pb/pt(hold)=1.173 · f_am_bot=0.6497
+
+[E5] Cross-Correlation (diff vs linear-detrended level) & Effective Composite Wave Transit
+  w1e_m3_mu25_v0025_6c_s101     : diff_lag=3(0.199, r=0.51) · detrend_lag=2(0.133, r=0.95) · rho_mix=1.504 · M_tan=2.47 GPa · t_se_mix=0.1109 · t_tan=0.4295
+  w1e_m3_mu25_v0025_8c_s101     : diff_lag=4(0.199, r=0.49) · detrend_lag=3(0.149, r=0.94) · rho_mix=1.543 · M_tan=3.19 GPa · t_se_mix=0.1099 · t_tan=0.3747
+  w1e_m3_mu25_v0025_10c_s101    : diff_lag=5(0.199, r=0.61) · detrend_lag=4(0.159, r=0.92) · rho_mix=1.556 · M_tan=3.42 GPa · t_se_mix=0.1091 · t_tan=0.3593
+  w1e_m3_mu25_v00125_8c_s101    : diff_lag=4(0.199, r=0.58) · detrend_lag=3(0.149, r=0.93) · rho_mix=1.544 · M_tan=3.27 GPa · t_se_mix=0.1097 · t_tan=0.3690
+  w1e_m3_mu25_v0025_8c_s202     : diff_lag=4(0.199, r=0.64) · detrend_lag=3(0.149, r=0.91) · rho_mix=1.563 · M_tan=0.96 GPa · t_se_mix=0.1092 · t_tan=0.6787
+  w1e_m3_mu25_v0025_8c_s303     : diff_lag=4(0.199, r=0.61) · detrend_lag=3(0.149, r=0.87) · rho_mix=1.545 · M_tan=1.00 GPa · t_se_mix=0.1097 · t_tan=0.6674
+
+[E6] Pure-NumPy Synthetic compute_voxel_metrics_and_tau2 Test (32x32x17, S-1 / Q7 / z_origin)
+  1-cell shift (1,0): tau2=1.2271 · diff=+0.000000 · sig_diff=+0.00000000 · vox_roll_exact=True
+  1-cell shift (0,1): tau2=1.2271 · diff=+0.000000 · sig_diff=+0.00000000 · vox_roll_exact=True
+  1-cell shift (1,1): tau2=1.2271 · diff=+0.000000 · sig_diff=+0.00000000 · vox_roll_exact=True
+  16-offset (x,y) base=0.0: spread=0.01302 · arith=1.228463 · geom=1.228455 · mean(phi)/mean(sig)=1.228452
+  Q7 exact cancellation test (base=0.0 vs base=0.5, fixed particles): geom0=1.228455 vs geom05=1.228455 · rel_diff=0.00000000 (single-origin 0 vs 0.5 was 0.00554)
+  z_origin +0.00dx (+xy): grid=[32, 32, 17] · tau2=1.2271 · rel=+0.00000 · eps_z[0,-1]=(0.3809,0.1602)
+  z_origin +0.25dx (+xy): grid=[32, 32, 17] · tau2=1.2096 · rel=-0.01426 · eps_z[0,-1]=(0.2881,0.2026)
+  z_origin +0.50dx (+xy): grid=[32, 32, 17] · tau2=1.2323 · rel=+0.00424 · eps_z[0,-1]=(0.2480,0.2993)
+  z_origin +0.75dx (+xy): grid=[32, 32, 17] · tau2=1.4495 · rel=+0.18124 · eps_z[0,-1]=(0.1982,0.4492)
+  z_origin +1.00dx (+xy): grid=[32, 32, 16] · tau2=1.1666 · rel=-0.04930 · eps_z[0,-1]=(0.1309,0.1602)
+
+[E7] Clock/Cost Audit, Q-1 Scaling, and Public-Repo Hygiene Check
+  v/4 exact max_unload_steps_eff=422513 (plan used 422514)
+  vh_worst: at ② sps(20.71)=6.72h · plan=6.97h · at s202/min8c(19.40)=7.27h (2x card2=14.54h -> 2x margin=29.08h > 28h)
+  v4_worst: plan=13.52h · at min8c(19.40) & 2.02x②=14.41h (2x margin=28.83h > 28h)
+  Q-1 check: qs_8c=0.07167 · plan_est=0.04746 · W1C_6c_mu25_ratio=2.8233 · 8c_replicate_jitter=0.01626 · est+jitter=0.06372
+  Target 4 files hygiene: HYGIENE_HITS=0 · CR_total=0
+
+DONE · exit 0
