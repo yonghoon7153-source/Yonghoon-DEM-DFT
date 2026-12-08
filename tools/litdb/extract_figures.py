@@ -87,6 +87,7 @@ usage — 보통은 이 두 줄이면 끝난다 (inbox 를 훑어 digest 와 자
 """
 import argparse
 import contextlib
+import faulthandler
 import hashlib
 import io
 import json
@@ -95,6 +96,7 @@ import multiprocessing
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -2773,19 +2775,42 @@ def suggest(inbox):
     return 0
 
 
-def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False):
+REFRESH_TIMEOUT = 1800.0                       # --refresh 의 편 하나 dry 비교 제한 (초 · `--refresh_timeout`) — 편마다 fork 자식 (`_timed`) 에서 돈다
+
+
+def _dry_count(pdfs, slug, dpi, maxpx):
+    """refresh 의 자식 몫 — dry 추출의 그림 장수만 부모에게 돌려준다 (meta 통째보다 가볍다)."""
+    meta, _sk = extract(pdfs, slug, dry=True, dpi=dpi, maxpx=maxpx)
+    return len(meta["figures"])
+
+
+def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False, timeout=None):
     """추출기를 고친 뒤 **결과가 달라지는 논문만** 골라 다시 뽑는다.
 
     ⚠ 왜 (2026-08-06): 전체 재생성은 PNG 가 통째로 새 blob 이 되어 .git 이 한 번에
       수백 MB 늘어난다(실측: 재생성 4회에 .git 972 MB). 고친 규칙이 실제로 영향을 준
       논문만 다시 뽑으면 히스토리가 그만큼만 는다.
     먼저 dry-run 으로 장수를 비교해 표를 내고, --apply 를 줘야 실제로 덮어쓴다.
+
+    편마다 자식 (2026-12-08 lab 실측): 45 편 dry 비교가 한 편의 PyMuPDF 안 SIGSEGV 로 **통째로** 죽었다 (rc 139 · 표 없음 ·
+      예외가 아니라 신호라 아래 except 가 못 잡는다). 이제 편마다 `_timed` 자식에서 돌리고, 죽거나 timeout 초
+      (`--refresh_timeout` · 기본 REFRESH_TIMEOUT) 를 넘은 편은 '비교 못 한 편' 으로 따로 적은 뒤 나머지로 표를 낸다 —
+      그 편은 표에 없으니 --apply 도 안 건드린다 · 하나라도 있으면 반환 5 (표는 냈지만 빠진 편이 있다).
+      자식 안에서는 faulthandler 가 켜져 죽은 자리의 파이썬 스택이 stderr 에 남는다.
+    ⛔ 못 하는 것: fork 가 없는 곳 (Windows 원판 파이썬) 에서는 `_timed` 가 이 프로세스에서 돌려 예전처럼 한 편의 SIGSEGV 가 전체를 죽인다 ·
+      --apply 의 실제 추출 (렌더 · 쓰기) 은 이 프로세스에서 돈다 — dry 를 넘긴 편이 실제 추출에서 죽으면 그 편 폴더는 지운 채 멈춘다
+      (`git checkout -- litdb/figures/<slug>` 로 되돌린다) · 비교 못 한 편을 다시 돌리지 않는다 (사람이 그 편만 따로 본다) ·
+      timeout 이 0 이하면 거부한다 (반환 2 · 0 은 `_timed` 에서 '자식 없이 이 프로세스' 라 격리가 조용히 빠진다).
     """
+    tmo = REFRESH_TIMEOUT if timeout is None else timeout
+    if not tmo or tmo <= 0:
+        print(f"⛔ --refresh_timeout {tmo!r} 거부 — 0 보다 커야 편마다 자식 프로세스에서 돈다 (0 이면 격리 없이 이 프로세스)")
+        return 2
     assign, _o = match_inbox(box)
     todo = [d for d in sorted(OUT_ROOT.glob("*/figures.json")) if d.parent.name in assign]
     print(f"훑는 중… PDF 가 있는 {len(todo)}편을 dry-run 으로 비교한다 "
-          f"(렌더링은 안 하지만 쪽 분석은 실제와 같아 몇 분 걸린다)")
-    rows = []
+          f"(렌더링은 안 하지만 쪽 분석은 실제와 같아 몇 분 걸린다 · 편마다 자식 프로세스 · 한 편 {tmo:g} s 제한)")
+    rows, lost = [], []
     for k, d in enumerate(todo, 1):
         slug = d.parent.name
         v = assign[slug]
@@ -2797,15 +2822,24 @@ def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False):
             old = -1
         pdfs = [str(q) for q in v["main"] + v["si"]]
         try:
-            meta, _sk = extract(pdfs, slug, dry=True, dpi=dpi, maxpx=maxpx)
-            new = len(meta["figures"])
+            new = _timed(_dry_count, tmo, pdfs, slug, dpi, maxpx)
+        except _CandTimeout as e:
+            lost.append((slug, f"시간 초과 ({e})"))
+            print(f"\n   ⏱ {slug}: 시간 초과 ({e}) — 비교 못 함")
+            continue
         except Exception as e:
-            print(f"   ⛔ {slug}: {type(e).__name__}: {e}")
+            lost.append((slug, f"{type(e).__name__}: {e}"))
+            print(f"\n   ⛔ {slug}: {type(e).__name__}: {e} — 비교 못 함")
             continue
         if new != old:
             rows.append((slug, old, new, pdfs))
     print(f"\r{' ' * 68}\r", end="")
-    print(f"=== 재추출 대상: {len(rows)}편 (PDF 가 있는 {len(todo)}편 중)")
+    print(f"=== 재추출 대상: {len(rows)}편 (PDF 가 있는 {len(todo)}편 중 · 비교 못 함 {len(lost)})")
+    if lost:
+        print(f"⚠ 비교 못 한 편 {len(lost)} — 자식 프로세스에서 죽거나 시간을 넘었다 (아래 표에 없다 · --apply 도 안 건드린다 · 반환 5):")
+        for slug, why in lost:
+            print(f"   {slug[:56]:<56} {why}")
+    rc_ok = 5 if lost else 0
     # ⛔ 장수가 달라진 논문을 고르므로 **손으로 한 장 보탠 논문이 골라진다** (2026-09-27, qin2026 f8).
     #   가드에 걸리는 논문은 표에 🔒 로 보이고, --apply 에서도 건너뛴다 (--force_clean 로만 넘김).
     block = {slug: clean_blockers(slug, pdfs) for slug, _o, _n, pdfs in rows}
@@ -2814,11 +2848,11 @@ def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False):
         lock = f"  🔒 손작업 {len(hand)} · 원본 빠짐 {len(lost)}" if (lost or hand) else ""
         print(f"   {slug[:56]:<56} {old:>3} → {new:>3}  ({new-old:+d}){lock}")
     if not rows:
-        print("   바뀌는 게 없다 — 다시 뽑을 필요 없음")
-        return 0
+        print("   바뀌는 게 없다 — 다시 뽑을 필요 없음" + (" (비교 못 한 편은 모른다)" if lost else ""))
+        return rc_ok
     if not apply_it:
         print("\n※ 표만 냈다. 실제로 덮어쓰려면 --apply 를 붙인다.")
-        return 0
+        return rc_ok
     print()
     for i, (slug, _o, _n, pdfs) in enumerate(rows, 1):
         print(f"[{i}/{len(rows)}] {slug}")
@@ -2831,7 +2865,7 @@ def refresh(box, apply_it=False, dpi=300, maxpx=3000, force=False):
         meta, skipped = extract(pdfs, slug, dpi=dpi, maxpx=maxpx, relto=box)
         _report(slug, meta, skipped, dry=False)
         print()
-    return 0 if _write_sources_index() else 3
+    return rc_ok if _write_sources_index() else 3
 
 
 def _write_sources_index(force=False):
@@ -3438,15 +3472,19 @@ def _side_names(sources):
 
 
 class _CandTimeout(Exception):
-    """`_timed` 의 시간 초과 (후보 한 장의 읽기 · 대조가 제한을 넘었다)."""
+    """`_timed` 의 시간 초과 (후보 한 장의 읽기 · 대조 · `--refresh` 의 편 하나 dry 비교가 제한을 넘었다)."""
 
 
 def _timed(fn, timeout, *args, **kw):
     """fn(*args, **kw) 를 fork 한 자식 프로세스에서 돌려 timeout 초 안에 끝나면 그 값 (pickle 되는 것) · 넘으면 자식을 끝내고 _CandTimeout.
-    자식에서 난 예외는 RuntimeError ('<이름>: <글>') 로 · 자식이 값 없이 죽으면 RuntimeError ('종료 코드 N').
+    자식에서 난 예외는 RuntimeError ('<이름>: <글>') 로 · 자식이 값 없이 죽으면 RuntimeError ('종료 코드 N' · 신호로 죽었으면
+    '종료 코드 -11 · SIGSEGV' 처럼 신호 이름을 붙인다).
+    자식 안에서는 faulthandler 를 켠다 — C 안에서 죽으면 (PyMuPDF SIGSEGV 등) 죽은 자리의 파이썬 스택이 stderr 에 남는다 (2026-12-08 lab
+      `--refresh` rc 139: 진행 줄을 걸러 둔 로그로는 어느 편 · 어느 함수에서 죽었는지 못 읽었다).
     끝낼 때는 SIGTERM → 5 s 뒤에도 살아 있으면 SIGKILL (MuPDF 가 C 안에서 돌면 SIGINT · 파이썬 예외로는 못 세운다).
-    ⛔ 못 하는 것: fork 가 없는 곳 (Windows 원판 파이썬) · timeout 이 None · 0 이하면 시간 제한 없이 이 프로세스에서 돈다 ·
-      부모가 SIGKILL 로 죽으면 돌던 자식이 남을 수 있다 (daemon 정리는 부모가 정상 종료할 때만)."""
+    ⛔ 못 하는 것: fork 가 없는 곳 (Windows 원판 파이썬) · timeout 이 None · 0 이하면 시간 제한 없이 이 프로세스에서 돈다 (자식도 faulthandler 도 없다) ·
+      부모가 SIGKILL 로 죽으면 돌던 자식이 남을 수 있다 (daemon 정리는 부모가 정상 종료할 때만) ·
+      stderr 가 진짜 파일이 아니면 (StringIO 등) faulthandler 를 못 켠다 (조용히 건너뛴다 · 결과는 같다)."""
     try:
         ctx = multiprocessing.get_context("fork")
     except ValueError:
@@ -3457,6 +3495,10 @@ def _timed(fn, timeout, *args, **kw):
 
     def _child():
         r.close()
+        try:                                   # 죽은 자리의 파이썬 스택을 stderr 에 (부모 프로세스는 안 건드린다)
+            faulthandler.enable(file=sys.__stderr__ or sys.stderr)
+        except Exception:
+            pass
         try:
             w.send(("ok", fn(*args, **kw)))
         except BaseException as e:             # noqa: BLE001 — 자식 안 실패는 다 부모에게 넘긴다
@@ -3481,7 +3523,13 @@ def _timed(fn, timeout, *args, **kw):
             kind, val = r.recv()
         except EOFError:
             p.join(5)
-            raise RuntimeError(f"자식이 값 없이 끝남 (종료 코드 {p.exitcode})") from None
+            code, sig = p.exitcode, ""
+            if isinstance(code, int) and code < 0:
+                try:
+                    sig = f" · {signal.Signals(-code).name}"
+                except ValueError:
+                    sig = ""
+            raise RuntimeError(f"자식이 값 없이 끝남 (종료 코드 {code}{sig})") from None
         if kind != "ok":
             raise RuntimeError(val)
         return val
@@ -6366,6 +6414,88 @@ def selftest():
                 isinstance(errs_[0], RuntimeError) and "ValueError: boom" in str(errs_[0])
                 and isinstance(errs_[1], RuntimeError) and "종료 코드 3" in str(errs_[1])
                 and not isinstance(errs_[1], _CandTimeout))
+            # ── --refresh 편마다 자식 (2026-12-08 lab 실측: 45 편 dry 비교가 한 편의 PyMuPDF 안 SIGSEGV 로 통째로 죽었다 · rc 139 · 표 없음)
+            r_parent = os.getpid()
+
+            def _segv():
+                if os.getpid() == r_parent:            # 격리가 빠져 부모에서 불리면 selftest 가 죽지 않게 예외로 (시험은 빨간불)
+                    raise RuntimeError("SIGSEGV 를 부모에서 부르려 했다 (격리 없음)")
+                os.kill(os.getpid(), signal.SIGSEGV)   # 진짜 신호 — 자식 안에서만 (pid 는 자식이 스스로 읽는다)
+            rroot, r_old = T / "refresh_out", {"a_boom": 2, "b_segv": 2, "c_hang": 2, "d_diff": 2, "e_same": 3}
+            for s_, n_ in r_old.items():
+                (rroot / s_).mkdir(parents=True)
+                (rroot / s_ / "figures.json").write_text(json.dumps(
+                    {"slug": s_, "figures": [{"key": f"f{i}", "file": f"fig_{i}.png"} for i in range(n_)]}), encoding="utf-8")
+                (rroot / s_ / "fig_0.png").write_bytes(b"\x89PNG-keep")
+            r_hash0, r_hash1 = {s_: _khash(rroot / s_) for s_ in r_old}, None
+
+            def _fake_rx(paths, slug, *a_, dry=False, **k_):
+                if slug == "a_boom":
+                    raise ValueError("boom-refresh")
+                if slug == "b_segv":
+                    _segv()
+                if slug == "c_hang":
+                    time.sleep(12)
+                return {"figures": [{"key": f"f{i}", "kind": "figure", "label": str(i + 1), "page": 1, "w": 10, "h": 10,
+                                     "blank": 0.0, "caption": "Figure", "file": f"fig_{i}.png"} for i in range(3)]}, []
+            r_assign = {s_: {"main": [T / f"{s_}.pdf"], "si": []} for s_ in r_old}
+            r_sel = [r_assign]
+            _gr = globals()
+            saved_r = {k_: _gr[k_] for k_ in ("extract", "match_inbox", "_write_sources_index")}
+            keep_out, outs_, rcs_ = OUT_ROOT, [], []
+            errf = T / "refresh_stderr.txt"
+            sys.stdout.flush()
+            sys.stderr.flush()
+            fd2, t_r0 = os.dup(2), time.time()
+            try:
+                _gr["extract"] = _fake_rx
+                _gr["match_inbox"] = lambda box_, *a_, **k_: (dict(r_sel[0]), [])
+                _gr["_write_sources_index"] = lambda *a_, **k_: True
+                OUT_ROOT = rroot
+                with open(errf, "wb") as ef_:
+                    os.dup2(ef_.fileno(), 2)         # 자식의 faulthandler 스택을 이 파일로 받는다 (selftest 화면에 'Fatal Python error' 가 안 찍히게)
+                    try:
+                        for sel_, kw_ in ((r_assign, dict()), (r_assign, dict(apply_it=True)),
+                                          ({s_: r_assign[s_] for s_ in ("d_diff", "e_same")}, dict()),
+                                          (r_assign, dict(timeout=0))):
+                            r_sel[0] = sel_
+                            b_ = io.StringIO()
+                            with contextlib.redirect_stdout(b_):
+                                rcs_.append(refresh(T, dpi=72, maxpx=0, **dict({"timeout": 1.5}, **kw_)))
+                            outs_.append(b_.getvalue())
+                            if len(rcs_) == 1:
+                                r_hash1 = {s_: _khash(rroot / s_) for s_ in r_old}
+                    finally:
+                        sys.stderr.flush()
+                        os.dup2(fd2, 2)
+            finally:
+                os.close(fd2)
+                _gr.update(saved_r)
+                OUT_ROOT = keep_out
+            dt_r, left_r = time.time() - t_r0, multiprocessing.active_children()
+            err_txt = errf.read_text(encoding="utf-8", errors="replace") if errf.exists() else ""
+            o0, o1 = (outs_ + ["", ""])[:2]
+            lost_blk = o0.split("⚠ 비교 못 한 편", 1)[1] if "⚠ 비교 못 한 편" in o0 else ""
+            chk("★--refresh 편마다 자식: 예외 · SIGSEGV · 시간 초과인 편이 있어도 끝까지 비교해 표를 낸다 — 반환 5 · 재추출 대상 1 "
+                "(d_diff 2 → 3 · 죽은 편 뒤) · 비교 못 함 3 (ValueError · 종료 코드 -11 · SIGSEGV · 시간 초과) · e_same 표에 없음 · "
+                "dry 는 폴더 그대로 · 자식 안 남음 · < 20 s",
+                rcs_[:1] == [5] and "=== 재추출 대상: 1편 (PDF 가 있는 5편 중 · 비교 못 함 3)" in o0
+                and re.search(r"^\s+d_diff\s+2 →\s+3\s+\(\+1\)$", o0, re.M) is not None
+                and not re.search(r"^\s+e_same\s+\d+ →", o0, re.M)
+                and re.search(r"^\s+a_boom\s+RuntimeError: ValueError: boom-refresh$", lost_blk, re.M) is not None
+                and re.search(r"^\s+b_segv\s+RuntimeError: 자식이 값 없이 끝남 \(종료 코드 -11 · SIGSEGV\)$", lost_blk, re.M) is not None
+                and re.search(r"^\s+c_hang\s+시간 초과 \(1\.5 s 넘음\)$", lost_blk, re.M) is not None
+                and r_hash1 == r_hash0 and dt_r < 20 and not left_r)
+            chk("★--refresh --apply: 비교 못 한 편 (a_boom · b_segv · c_hang) · 같은 편 (e_same) 폴더는 그대로 · 바뀐 편 (d_diff) 만 지우고 다시 뽑는다 · 반환 5",
+                rcs_[1:2] == [5] and not (rroot / "d_diff").exists()
+                and all(_khash(rroot / s_) == r_hash0[s_] for s_ in ("a_boom", "b_segv", "c_hang", "e_same"))
+                and "[1/1] d_diff" in o1 and "=== d_diff — 3개 추출" in o1)
+            chk("★--refresh 자식 faulthandler: SIGSEGV 편의 파이썬 스택이 stderr 에 남는다 (Segmentation fault · 죽은 함수 _segv · 부른 _fake_rx)",
+                "Segmentation fault" in err_txt and "_segv" in err_txt and "_fake_rx" in err_txt)
+            chk("양성 --refresh: 비교 못 한 편이 없으면 반환 0 (e_same 만 남음 · 바뀌는 게 없다)",
+                rcs_[2:3] == [0] and "비교 못 함 0" in (outs_ + ["", "", ""])[2] and "바뀌는 게 없다 — 다시 뽑을 필요 없음\n" in (outs_ + ["", "", ""])[2])
+            chk("⛔음성 --refresh_timeout 0: 거부 (반환 2) — 0 은 `_timed` 에서 '자식 없이 이 프로세스' 라 격리가 조용히 빠진다",
+                rcs_[3:4] == [2] and "거부" in (outs_ + ["", "", "", ""])[3] and "훑는 중" not in (outs_ + ["", "", "", ""])[3])
             alt2 = T / "alt2"
             _kpdf(alt2 / "slow" / "hang_notes.pdf", f"Reading notes, doi {KDOI}.", ["", "1"])   # 첫 쪽에 DOI 가 있는 남의 파일 · 대조가 안 끝나는 척
             _g, _ex = globals(), extract
@@ -7613,6 +7743,9 @@ def main():
                     help="자체 점검 (양성 + 음성 경로)")
     ap.add_argument("--refresh", action="store_true",
                     help="추출기를 고친 뒤 **장수가 달라지는 논문만** 골라 재추출 (--apply 로 실행)")
+    ap.add_argument("--refresh_timeout", type=float, default=REFRESH_TIMEOUT, metavar="SEC",
+                    help=f"--refresh 에서 편 하나의 dry 비교 제한 (초 · 기본 {REFRESH_TIMEOUT:g} · 0 이하는 거부) — 편마다 자식 프로세스에서 돌고, "
+                         "죽거나 넘은 편은 '비교 못 한 편' 으로 남긴다 (나머지로 표를 내고 반환 5)")
     ap.add_argument("--apply", action="store_true", help="--refresh 에서 실제로 덮어쓴다 · --fill_gaps 에서 실제로 더한다 · --dedupe · --drop-blank")
     ap.add_argument("--suggest", action="store_true",
                     help="그림 없는 digest × 미매칭 PDF 후보표 (pdf_map.tsv 채우기용)")
@@ -7694,7 +7827,7 @@ def main():
         box = Path(a.inbox_dir).expanduser() if a.inbox_dir else INBOX
         if not box.is_dir():
             raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 지정")
-        return refresh(box, apply_it=a.apply, dpi=a.dpi, maxpx=a.maxpx, force=a.force_clean)
+        return refresh(box, apply_it=a.apply, dpi=a.dpi, maxpx=a.maxpx, force=a.force_clean, timeout=a.refresh_timeout)
 
     if a.suggest:
         box = Path(a.inbox_dir).expanduser() if a.inbox_dir else INBOX
