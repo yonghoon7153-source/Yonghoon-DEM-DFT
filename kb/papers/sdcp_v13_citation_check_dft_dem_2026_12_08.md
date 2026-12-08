@@ -175,4 +175,8 @@ evidenceScope: single-source
     그 논문은 6.2 의 출처로 MP 문서 (출판본 [37] 'S. P. Ong, GGA+U calculations, https://docs.materialsproject.org/methodology/gga-plus-u/' · [29] = Zhou 2004 PRB 70, 235121 은 범위 5.10–6.93 만) 를 달고, 서론에 *'current default Ueff values were obtained by fitting … to experimental formation energies for a selected number of redox reactions [29,37]'* 라 쓴다
     ⇒ 6.2 의 원래 자리는 논문이 아니라 MP 문서다 (Wang 2006 방법으로 MP 설정에 맞춘 값 · Wang 2006 자체 Ni 6.4 · Jain 2011 6.0 — Jain Table I · Moore 도 Jain 2011 을 [26] 로 싣지만 MP 값 출처로는 달지 않는다).
     곁 (출판본 안 봄): Frey *et al.* *Sci. Adv.* 6, eabd1076 (2020) — arXiv 2006.01075 v1 본문에 'Materials Project … Ni (6.2 eV)' (출판본 사이트는 막혀 있다).
+  · ⏩ [43] 대체 (사용자 12-08 *'그럼 어울리는 논문이 뭐야'* · *'이것도 논문만 바꾸면 되겠네'*) → **딱 맞는 논문은 못 찾았다** — litdb 전체 grep (접촉 수 · 배위수 · 차단 거리 어휘 55 파일) + 최근 2 년 발견 검색 3 회 (SciSpace 2 · 웹 2):
+    입자마다 거리 껍질 안의 도전재 개체를 세는 배터리 모의 논문이 없다. 가장 가까운 것 = **D. Pinson, R. P. Zou, A. B. Yu, P. Zulli, M. J. McCarthy, *J. Phys. D: Appl. Phys.* 1998, *31*, 457** (Crossref 일치 · DOI 10.1088/0022-3727/31/4/016 · litdb `pinson1998_coordination_number_binary_sphere_mixtures`) —
+    이원 구 충전의 부분 배위수 C_ls (큰 구 하나에 닿은 작은 구 수 · digest p.2 *'number of contact points per particle'* · p.3 *'partial mean coordination number'*) = 'AM 하나당 CA 접촉 수' 와 같은 종류의 양 · 0.15 µm 껍질 규칙은 없다 (강철구 실험 · 액교 자국으로 실접촉/근접접촉을 가림)
+    ⇒ 바꾸면 **반만 맞음** (지금 [43] 은 안 맞음) · [43] 은 원고에 한 번 → 목록만 바꾸면 번호 그대로 (인용을 빼면 뒤 번호가 다 밀린다) · digest 기준으로 봤고 PDF 는 이번에 직접 안 봤다.
     [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
