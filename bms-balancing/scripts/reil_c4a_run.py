@@ -167,7 +167,13 @@ def _is_int(v) -> bool:
 
 
 def _finite(v) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    """bool 아닌 int · float 이고 유한 — float 로 못 바꾸는 큰 int · 이상한 형 (OverflowError · TypeError 등) 은 예외 없이 False."""
+    if not isinstance(v, (int, float)) or isinstance(v, bool):
+        return False
+    try:
+        return math.isfinite(v)
+    except Exception:  # noqa: BLE001 — 판정은 예외를 던지지 않는다 (StopRule_A · P4 경로)
+        return False
 
 
 def _is_sha256(v) -> bool:
@@ -188,7 +194,10 @@ def _tid_key(t):
 
 
 def _n3(v) -> str:
-    return f"{v:.3f}" if _finite(v) else repr(v)
+    try:
+        return f"{v:.3f}" if _finite(v) else repr(v)
+    except Exception:  # noqa: BLE001 — 사유 문자열은 예외를 던지지 않는다 (아주 큰 int 의 repr 등)
+        return f"<{type(v).__name__}>"
 
 
 def _utc() -> str:
@@ -241,15 +250,15 @@ def _canon(o) -> str:
 def _read_bytes(p, what=None) -> bytes:
     try:
         return Path(p).read_bytes()
-    except OSError as e:
+    except (OSError, ValueError, TypeError) as e:                 # ValueError — 경로의 NUL 등 (읽기 실패는 모두 거부)
         raise C4AStop(f"{what or p} 를 읽지 못한다: {type(e).__name__}: {e}") from None
 
 
 def _json_obj(b: bytes, what: str) -> dict:
     try:
         doc = json.loads(b)
-    except ValueError as e:
-        raise C4AStop(f"{what} 가 JSON 이 아니다: {e}") from None
+    except (ValueError, RecursionError) as e:                     # RecursionError — 아주 깊은 중첩
+        raise C4AStop(f"{what} 가 JSON 이 아니다: {type(e).__name__}: {e}") from None
     if not isinstance(doc, dict):
         raise C4AStop(f"{what} 가 JSON 객체가 아니다 ({type(doc).__name__})")
     return doc
@@ -437,8 +446,8 @@ def load_sources_a(path, sha256, *, relpaths=SOURCES_A_RELPATHS, base=BMS) -> di
         raise C4AStop(f"소스 목록 sha256 {_sha(b)} ≠ 인자 {sha256}")
     try:
         doc = json.loads(b)
-    except ValueError as e:
-        raise C4AStop(f"소스 목록이 JSON 이 아니다: {e}") from None
+    except (ValueError, RecursionError) as e:
+        raise C4AStop(f"소스 목록이 JSON 이 아니다: {type(e).__name__}: {e}") from None
     files = doc.get("files") if isinstance(doc, dict) else None
     if not isinstance(files, dict) or doc.get("schema") != SOURCES_A_SCHEMA:
         raise C4AStop(f"소스 목록 형식이 다르다 (schema {SOURCES_A_SCHEMA} · files)")
@@ -453,11 +462,18 @@ def load_sources_a(path, sha256, *, relpaths=SOURCES_A_RELPATHS, base=BMS) -> di
         if not _is_sha256(sha) or not _is_int(n) or n < 0:
             raise C4AStop(f"소스 목록 항목 {p} 이 sha256 (소문자 16 진 64) · bytes (정수 ≥ 0) 가 아니다: {e!r}")
         out[p] = {"sha256": sha, "bytes": n}
-    base_r = Path(base).resolve()
+    try:
+        base_r = Path(base).resolve()
+    except (OSError, RuntimeError, ValueError) as e:              # 경로 풀기 실패도 거부 (RuntimeError — 3.11 의 symlink 고리)
+        raise C4AStop(f"소스 기준 폴더 {base} 를 풀지 못한다: {type(e).__name__}: {e}") from None
     bad = []
     for p in relpaths:
         f = Path(base) / p
-        if not f.is_file() or f.resolve() != base_r / p:
+        try:
+            where_ok = f.is_file() and f.resolve() == base_r / p
+        except (OSError, RuntimeError, ValueError):
+            where_ok = False
+        if not where_ok:
             bad.append(f"{p}: 일반 파일이 아니다 (또는 경로가 다른 곳으로 풀린다)")
             continue
         try:
@@ -554,7 +570,7 @@ def _binding_table(files, expected) -> tuple:
         try:
             b = p.read_bytes()
             sha, n, err = _sha(b), len(b), None
-        except OSError as e:
+        except (OSError, ValueError) as e:                       # 예외 없음 — 읽기 실패는 행의 error
             sha, n, err = None, None, f"{type(e).__name__}: {e}"[:300]
         ok = (err is None and isinstance(exp, dict) and _is_sha256(exp.get("sha256")) and sha == exp["sha256"]
               and ("bytes" not in exp or (_is_int(exp["bytes"]) and n == exp["bytes"])))
@@ -628,8 +644,8 @@ def _one_block(text: str, tag: str, where: str) -> dict:
         raise C4AStop(f"{where}: ```{tag} 블록이 정확히 하나가 아니다 (블록 {len(blocks)} · 여는 줄 {opens})")
     try:
         doc = json.loads(blocks[0], object_pairs_hook=_unique_pairs)
-    except ValueError as e:
-        raise C4AStop(f"{where}: ```{tag} 블록이 JSON 이 아니다 — {e}") from None
+    except (ValueError, RecursionError) as e:
+        raise C4AStop(f"{where}: ```{tag} 블록이 JSON 이 아니다 — {type(e).__name__}: {e}") from None
     if not isinstance(doc, dict):
         raise C4AStop(f"{where}: ```{tag} 블록이 JSON 객체가 아니다")
     return doc
@@ -680,7 +696,11 @@ def check_approval_a(*, ledger, section, request, request_sha256, consumed, bms=
     rel = er["path"]
     if not isinstance(rel, str) or not rel or PurePosixPath(rel).is_absolute() or ".." in PurePosixPath(rel).parts:
         raise C4AStop(f"승인 블록 execution_request.path {rel!r} 가 bms 기준 상대 경로가 아니다")
-    if (Path(bms) / rel).resolve() != Path(request).resolve():
+    try:
+        same_request = (Path(bms) / rel).resolve() == Path(request).resolve()
+    except (OSError, RuntimeError, ValueError) as e:              # 경로 풀기 실패도 시작 전 거부
+        raise C4AStop(f"승인 블록 · 인자의 요청서 경로를 풀지 못한다: {type(e).__name__}: {e}") from None
+    if not same_request:
         raise C4AStop(f"승인 블록이 다른 요청서를 가리킨다: {rel} ≠ {request}")
     if er["sha256"] != request_sha256:
         raise C4AStop(f"승인 블록의 요청서 sha256 {er['sha256']} ≠ 인자 {request_sha256}")
