@@ -20260,7 +20260,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 §3 · litdb 정본 카드 대조 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "§5 파괴 물성 표 v1 (12-07 · agy) 의 표지 · 출처 — Song 2025 시험법 'Mode I' (실제 = 원판 CT + 혼합모드 보정) · ν '미보고' (실제 = FE 에 0.37 넣음) · C3-01 피로 '문헌 미보고' 전칭 (Perera 2024 미세 외팔보 아임계 피로 있음 · ΔK_th · da/dN 만 없음) · 낡은 문장 ('54 런 hit2 실행 예정' · 'MPM 후속 예정' · 'litdb 65 편') · agy 판독 (입방 {110} · θ_GB · Σ) 에 [미확인] 표지 없음 · '저장소 미등재' 뜻 거꾸로 · Var 밀도 범위 · 정본 카드 slug 없음",
-   "claimed_fixed_sha": "c5def5cab",
+   "claimed_fixed_sha": "ae3741aff",
    "evidence_tests": [
     "docs/data/req03_sec5_fracture_properties_20261207/Li6PS5Cl_AgC_fracture_properties_req03_sec5_v2.md",
     "docs/data/req03_sec5_fracture_properties_20261207/Li6PS5Cl_AgC_fracture_properties_req03_sec5_v2.csv"
