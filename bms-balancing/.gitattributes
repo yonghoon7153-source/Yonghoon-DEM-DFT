@@ -319,3 +319,5 @@ reviews/review_reil_c4_env_reseal_result_20261201/** -text
 evidence/reil_c4a_impl_20261208/** -text
 # 2026-12-08 반입 (1저자: "codex는 잠시 토큰 없어서 못써" — 이번 회차 agy 한 창 · 원장 §159 · §160): REIL C4-A 구현 결과 검토 회신 — agy (ACCEPT_IF · 조건 IMR-IF1 = 실행 요청 전 문서 정정 1 회 (P2) · 비차단 IMR-N1–N3 (P3) · [agy · 대조 중]) · 대상 커밋 ede0168 · 실행 승인 아님 · ZIP 에 코드 없음 · agy/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
 reviews/review_reil_c4a_impl_result_20261208/** -text
+# 2026-12-08: REIL C4-A 실행 요청서 v1 (요청 ID REIL-C4A-EXEC-v1 · 원장 §164) 의 정적 검사 기록 — 도구 넷 (tools/*.py — 검토자는 실행하지 않음) · 결과 · 설계 메모 · 초안 → v1 diff · 실행 0 · 실행 승인 아님 — bytes 그대로
+evidence/reil_c4a_exec_request_20261208/** -text
