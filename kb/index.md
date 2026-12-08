@@ -1,14 +1,16 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 693
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 695
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 484건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 486건)
 - 2026-12-08 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
-- 2026-12-08 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 발송 대기 — 보낸 곳 = agy 만 · Codex 는 토큰이 열리면…
+- 2026-12-08 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …
+- 2026-12-08 · `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯) · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…
+- 2026-12-08 · `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분 · 처분 제안 — 카드 초안 개정 2 (비준 전) 후보 · 사용자 결정 …
 - 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 개정 1 (proposed · 12-08 권고대로…
 - 2026-12-07 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-07 · `kb/projects/handoff_2026_12_07_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-02 를 friendly 로 (2026-12-07 · litdb 두 세션 합침 · DEM 요청문 03) · 준비 끝 — 대피 세션이 friendly b176895bc 를 3be…
@@ -25,8 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 회신 (agy · ⚑보조) — ③ Li 사면체 자리 체류 카드 + 도구 · GO (조건부 · P1 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 - 2026-12-01 · `kb/reviews/agy_EX_prompt_hj01_video_script_2026_12_01.md` — EX 프롬프트 — 혁주 편 설명 영상 (LZO 코팅 계면 계산 · 10 분) 대본 · 화면 · 출처 바깥 반박 (S4b) — 보낸 곳 = agy 만 · 보냄 · 회신 받음 2026-12-01 (agy 만 · GO 조건부 …
 - 2026-12-01 · `kb/reviews/agy_EX_reply_hj01_video_script_2026_12_01.md` — EX 회신 (agy · ⚑보조) — 혁주 편 설명 영상 (LZO 코팅 계면 · 10 분) 대본 · 화면 · 출처 · GO (조건부 · P1 하나 + P2 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
-- 2026-12-01 · `kb/reviews/agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` — EY 프롬프트 — 우주배터리 K1 α(T) 보고량 카드 §1–3 (LPSCl comp1 · UMA 등방 NPT · 기획 창 −20 … 60 °C) 반박 — 보낸 곳 = agy 만 · 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는…
-- 2026-12-01 · `kb/reviews/agy_EY_reply_space_k1_alpha_T_card_2026_12_01.md` — EY 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 §1–3 · GO (조건부 · P1 여섯 + 추가 하나) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (330)
+## reviews/ (332)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-08 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -237,7 +237,8 @@
 - `kb/reviews/agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 회신 (agy · ⚑보조) — W_ad Ag–C|Li 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 반박 · GO (조건부 · P1 둘 + P2 둘)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` — FD 프롬프트 — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 (열린 질문 일곱 · Q14 파일럿 과도 = 캠페인 멈춤 · Q23 과도 판정 2√2 × SE · 파일럿 100 ps) 반박 — 보낼 곳 = agy  (2026-12-01 · 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO …)
 - `kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` — FD 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 반박 · GO (조건부 · P1 하나 + P2 넷)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
-- `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-08 · 발송 대기 — 보낸 곳 = agy 만 · Codex 는 토큰이 열리면…)
+- `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-08 · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …)
+- `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯)  (2026-12-08 · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -248,6 +249,7 @@
 - `kb/reviews/claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md` — FA 처분표 — 우주 K1 LPSCl 열팽창 α(T) 카드 2 차 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 2 (결과 전) 로 반영 · 사용자 비준 대기)
 - `kb/reviews/claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 처분표 — W_ad 사전등록 덧붙임 2 (B8a Li₃Ag | Li) 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 덧붙임 3 비준 2026-12-01 (사용자 'ㅇㅇ 권고…)
 - `kb/reviews/claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` — FD 처분표 — 우주 K1 열팽창 α(T) 카드 개정 3 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 합성 재현 · 처분  (2026-12-01 · 처분 제안 — 카드 개정 4 (결과 전) 후보 · 사용자 비준 대기)
+- `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분  (2026-12-08 · 처분 제안 — 카드 초안 개정 2 (비준 전) 후보 · 사용자 결정 …)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)

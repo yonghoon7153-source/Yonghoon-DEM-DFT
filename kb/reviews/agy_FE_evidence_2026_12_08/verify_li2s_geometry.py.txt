@@ -1,0 +1,365 @@
+"""Reproducible crystallographic, combinatorial, and thermodynamic checks
+for the Li2S (Fm-3m) cathode doping screening card first-round review.
+Zero external dependencies (Python standard library only).
+"""
+
+import itertools
+import math
+
+a = 5.71  # Representative PBE lattice constant (A); ratios & orbit counts are exact invariants
+A_prim = [
+    (0.0, a / 2.0, a / 2.0),
+    (a / 2.0, 0.0, a / 2.0),
+    (a / 2.0, a / 2.0, 0.0),
+]
+SHIFTS = list(itertools.product((-2, -1, 0, 1, 2), repeat=3))
+
+
+def mat_vec(A, f):
+    return (
+        f[0] * A[0][0] + f[1] * A[1][0] + f[2] * A[2][0],
+        f[0] * A[0][1] + f[1] * A[1][1] + f[2] * A[2][1],
+        f[0] * A[0][2] + f[1] * A[1][2] + f[2] * A[2][2],
+    )
+
+
+def norm(v):
+    return math.sqrt(v[0] ** 2 + v[1] ** 2 + v[2] ** 2)
+
+
+def cross(u, v):
+    return (
+        u[1] * v[2] - u[2] * v[1],
+        u[2] * v[0] - u[0] * v[2],
+        u[0] * v[1] - u[1] * v[0],
+    )
+
+
+def det3(A):
+    return (
+        A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1])
+        - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+        + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0])
+    )
+
+
+def build_supercell(n):
+    A = [(n * v[0], n * v[1], n * v[2]) for v in A_prim]
+    sites = {"S": [], "Li": [], "4b": []}
+    for i, j, k in itertools.product(range(n), repeat=3):
+        sites["S"].append((i / n, j / n, k / n))
+        sites["Li"].append(((i + 0.25) / n, (j + 0.25) / n, (k + 0.25) / n))
+        sites["Li"].append(((i + 0.75) / n, (j + 0.75) / n, (k + 0.75) / n))
+        sites["4b"].append(((i + 0.5) / n, (j + 0.5) / n, (k + 0.5) / n))
+    return A, sites
+
+
+def mic_dist_matrix(A, frac1, frac2):
+    shift_cart = [mat_vec(A, s) for s in SHIFTS]
+    M, N = len(frac1), len(frac2)
+    out = [[0.0] * N for _ in range(M)]
+    for i in range(M):
+        f1 = frac1[i]
+        for j in range(N):
+            f2 = frac2[j]
+            df = (
+                f1[0] - f2[0] - round(f1[0] - f2[0]),
+                f1[1] - f2[1] - round(f1[1] - f2[1]),
+                f1[2] - f2[2] - round(f1[2] - f2[2]),
+            )
+            dc = mat_vec(A, df)
+            best = 1e99
+            for sc in shift_cart:
+                dx = dc[0] + sc[0]
+                dy = dc[1] + sc[1]
+                dz = dc[2] + sc[2]
+                d2 = dx * dx + dy * dy + dz * dz
+                if d2 < best:
+                    best = d2
+            out[i][j] = math.sqrt(best)
+    return out
+
+
+def shells(vals):
+    counts = {}
+    for v in vals:
+        r = round(v, 4)
+        counts[r] = counts.get(r, 0) + 1
+    return sorted(counts.items())
+
+
+def gen_Oh():
+    return [
+        (perm, signs)
+        for perm in itertools.permutations((0, 1, 2))
+        for signs in itertools.product((-1, 1), repeat=3)
+    ]
+
+
+def apply_op(v, op):
+    perm, signs = op
+    return (signs[0] * v[perm[0]], signs[1] * v[perm[1]], signs[2] * v[perm[2]])
+
+
+def cart_to_frac_n(v, n, a_val):
+    x, y, z = v
+    return (
+        ((-x + y + z) / (a_val * n)) % 1.0,
+        ((x - y + z) / (a_val * n)) % 1.0,
+        ((x + y - z) / (a_val * n)) % 1.0,
+    )
+
+
+def key_of(f, n):
+    return (
+        round(f[0] * 4 * n) % (4 * n),
+        round(f[1] * 4 * n) % (4 * n),
+        round(f[2] * 4 * n) % (4 * n),
+    )
+
+
+def site_lookup(sites_frac, n):
+    return {key_of(f, n): idx for idx, f in enumerate(sites_frac)}
+
+
+def burnside_k_subsets(perms, valid_set, k):
+    total_fixed = 0
+    for p in perms:
+        vis = set()
+        cyc_lens = []
+        for x in valid_set:
+            if x not in vis:
+                c, cur = 0, x
+                while cur not in vis:
+                    vis.add(cur)
+                    cur = p[cur]
+                    c += 1
+                cyc_lens.append(c)
+        dp = [0] * (k + 1)
+        dp[0] = 1
+        for cl in cyc_lens:
+            for s in range(k, cl - 1, -1):
+                dp[s] += dp[s - cl]
+        total_fixed += dp[k]
+    return total_fixed // len(perms)
+
+
+def main():
+    for n in (3, 4):
+        A, sites = build_supercell(n)
+        vol = abs(det3(A))
+        L_sc = norm(A[0])
+        h_perp = vol / norm(cross(A[0], A[1]))
+        print(
+            f"=== Primitive {n}x{n}x{n} Li2S (Li={len(sites['Li'])}, S={len(sites['S'])}, total={len(sites['Li'])+len(sites['S'])}) ==="
+        )
+        print(
+            f"  a_conv={a:.3f} A | |A_i|={L_sc:.4f} A | h_perp={h_perp:.4f} A | V={vol:.2f} A^3"
+        )
+
+        d_Li_Li = mic_dist_matrix(A, sites["Li"], sites["Li"])
+        d_S_Li = mic_dist_matrix(A, sites["S"], sites["Li"])
+        d_4b_Li = mic_dist_matrix(A, sites["4b"], sites["Li"])
+
+        print("  Li(8c) -> Li(8c) shells:", shells(d_Li_Li[0]))
+        print("  S(4a)  -> Li(8c) shells:", shells(d_S_Li[0]))
+        print("  4b     -> Li(8c) shells:", shells(d_4b_Li[0]))
+
+        nn_Li = [i for i, d in enumerate(d_Li_Li[0]) if 0.1 < d < 3.0]
+        pw_Li = [d_Li_Li[i][j] for k, i in enumerate(nn_Li) for j in nn_Li[k + 1 :]]
+        print(
+            f"  Around Li(8c): {len(nn_Li)} 1st-shell Li; pairwise dists: {shells(pw_Li)}"
+        )
+
+        nn_4b = [i for i, d in enumerate(d_4b_Li[0]) if d < 2.6]
+        pw_4b = [d_Li_Li[i][j] for k, i in enumerate(nn_4b) for j in nn_4b[k + 1 :]]
+        print(
+            f"  Around 4b:     {len(nn_4b)} 1st-shell Li; pairwise dists: {shells(pw_4b)}"
+        )
+
+        N_Li = len(sites["Li"])
+        hop_zr = sorted(
+            [
+                (min(d_Li_Li[0][i], d_Li_Li[0][j]), max(d_Li_Li[0][i], d_Li_Li[0][j]))
+                for i in range(1, N_Li)
+                for j in range(i + 1, N_Li)
+                if abs(d_Li_Li[i][j] - a / 2.0) < 0.05
+            ],
+            reverse=True,
+        )
+        print(
+            f"  Farthest <100> hops around 8c (min_d, max_d): {[(round(x, 3), round(y, 3)) for x, y in hop_zr[:3]]}"
+        )
+
+        hop_4b = sorted(
+            [
+                (min(d_4b_Li[0][i], d_4b_Li[0][j]), max(d_4b_Li[0][i], d_4b_Li[0][j]))
+                for i in range(N_Li)
+                for j in range(i + 1, N_Li)
+                if abs(d_Li_Li[i][j] - a / 2.0) < 0.05
+            ],
+            reverse=True,
+        )
+        print(
+            f"  Farthest <100> hops around 4b (min_d, max_d): {[(round(x, 3), round(y, 3)) for x, y in hop_4b[:3]]}"
+        )
+
+        if n == 3:
+            far_idx = [i for i, d in enumerate(d_Li_Li[0]) if abs(d - max(d_Li_Li[0])) < 1e-3][0]
+            far_nbs = sorted(
+                round(d_Li_Li[0][j], 4)
+                for j in range(N_Li)
+                if 0.1 < d_Li_Li[far_idx][j] < 3.0
+            )
+            print(
+                f"  Farthest Li from 8c (d={d_Li_Li[0][far_idx]:.4f} A): all 6 <100> NBs at d_to_8c = {far_nbs}"
+            )
+            nb1_nbs = sorted(
+                round(d_Li_Li[0][j], 4)
+                for j in range(N_Li)
+                if 0.1 < d_Li_Li[nn_Li[0]][j] < 3.0
+            )
+            print(
+                f"  From 1st-shell Li around 8c: 6 <100> NBs at d_to_8c = {nb1_nbs}"
+            )
+
+            print("\n  --- Cu_Li + I_S -> farthest V_Li from BOTH (3x3x3) ---")
+            seen = set()
+            for s_idx in range(len(sites["S"])):
+                dist_ci = round(d_S_Li[s_idx][0], 4)
+                if dist_ci in seen:
+                    continue
+                seen.add(dist_ci)
+                valid = list(range(1, N_Li))
+                d_v_cu, d_v_i = d_Li_Li[0], d_S_Li[s_idx]
+                min_d = [min(d_v_cu[v], d_v_i[v]) for v in valid]
+                max_min_d = max(min_d)
+                best_min = {valid[k] for k, md in enumerate(min_d) if abs(md - max_min_d) < 1e-3}
+                sum_d = [d_v_cu[v] + d_v_i[v] for v in valid]
+                max_sum_d = max(sum_d)
+                best_sum = {valid[k] for k, sd in enumerate(sum_d) if abs(sd - max_sum_d) < 1e-3}
+                in_cu1 = {i for i in valid if d_v_cu[i] < 3.0}
+                in_i1 = {i for i in valid if d_v_i[i] < 2.6}
+                best_hop_ci = max(
+                    min(d_v_cu[i], d_v_cu[j], d_v_i[i], d_v_i[j])
+                    for i in valid
+                    for j in valid
+                    if j > i and abs(d_Li_Li[i][j] - a / 2.0) < 0.05
+                )
+                print(
+                    f"    d(Cu,I)={dist_ci:.4f} A: |Cu1|={len(in_cu1)}, |I1|={len(in_i1)}, |union|={len(in_cu1|in_i1)}, |overlap|={len(in_cu1&in_i1)} | "
+                    f"max_min={max_min_d:.4f} A ({len(best_min)} sites) vs max_sum={max_sum_d:.4f} A ({len(best_sum)} sites, overlap={len(best_min&best_sum)}) | "
+                    f"farthest <100> hop min_d={best_hop_ci:.4f} A"
+                )
+
+            print("\n  --- Exact Symmetry-Distinct Combinatorics (3x3x3) ---")
+            li_tab = site_lookup(sites["Li"], n)
+            s_tab = site_lookup(sites["S"], n)
+            Oh = gen_Oh()
+
+            p_li0 = mat_vec(A, sites["Li"][0])
+            stab_li0_perms, stab_li0_s_perms = [], []
+            for op in Oh:
+                s_perm, ok = [], True
+                for sf in sites["S"]:
+                    sc = mat_vec(A, sf)
+                    rot = apply_op((sc[0] - p_li0[0], sc[1] - p_li0[1], sc[2] - p_li0[2]), op)
+                    k = key_of(cart_to_frac_n((rot[0] + p_li0[0], rot[1] + p_li0[1], rot[2] + p_li0[2]), n, a), n)
+                    if k not in s_tab:
+                        ok = False
+                        break
+                    s_perm.append(s_tab[k])
+                if not ok:
+                    continue
+                li_perm = []
+                for lf in sites["Li"]:
+                    lc = mat_vec(A, lf)
+                    rot = apply_op((lc[0] - p_li0[0], lc[1] - p_li0[1], lc[2] - p_li0[2]), op)
+                    li_perm.append(li_tab[key_of(cart_to_frac_n((rot[0] + p_li0[0], rot[1] + p_li0[1], rot[2] + p_li0[2]), n, a), n)])
+                stab_li0_perms.append(li_perm)
+                stab_li0_s_perms.append(s_perm)
+
+            p_4b0 = mat_vec(A, sites["4b"][0])
+            stab_4b0_perms = []
+            for op in Oh:
+                li_perm, ok = [], True
+                for lf in sites["Li"]:
+                    lc = mat_vec(A, lf)
+                    rot = apply_op((lc[0] - p_4b0[0], lc[1] - p_4b0[1], lc[2] - p_4b0[2]), op)
+                    k = key_of(cart_to_frac_n((rot[0] + p_4b0[0], rot[1] + p_4b0[1], rot[2] + p_4b0[2]), n, a), n)
+                    if k not in li_tab:
+                        ok = False
+                        break
+                    li_perm.append(li_tab[k])
+                if ok:
+                    stab_4b0_perms.append(li_perm)
+
+            valid_li = set(range(1, 54))
+            non1_li = {i for i in valid_li if d_Li_Li[0][i] > 3.0}
+            all_li = set(range(54))
+            non1_4b = {i for i in all_li if d_4b_Li[0][i] > 2.6}
+
+            cui_orbits = {
+                min((sp[s], lp[v]) for sp, lp in zip(stab_li0_s_perms, stab_li0_perms))
+                for s in range(27)
+                for v in range(1, 54)
+            }
+            print(f"    |Stab(8c)|={len(stab_li0_perms)} (T_d), |Stab(4b)|={len(stab_4b0_perms)} (O_h)")
+            print(f"    Cu_Li + I_S + V_Li: raw={27*53:,}, sym-distinct={len(cui_orbits):,}")
+            print(
+                f"    Zr_Li(8c) + 3V_Li:  raw={math.comb(53,3):,}, sym-distinct={burnside_k_subsets(stab_li0_perms, valid_li, 3):,} "
+                f"(outside 1st shell: {burnside_k_subsets(stab_li0_perms, non1_li, 3):,})"
+            )
+            print(
+                f"    Zr_i(4b)  + 4V_Li:  raw={math.comb(54,4):,}, sym-distinct={burnside_k_subsets(stab_4b0_perms, all_li, 4):,} "
+                f"(outside 1st shell: {burnside_k_subsets(stab_4b0_perms, non1_4b, 4):,})"
+            )
+            print(
+                f"    Stage-1 M5+_Li + 4V_Li: raw={math.comb(53,4):,}, sym-distinct={burnside_k_subsets(stab_li0_perms, valid_li, 4):,}"
+            )
+            print(
+                f"    Stage-1 M5+_4b + 5V_Li: raw={math.comb(54,5):,}, sym-distinct={burnside_k_subsets(stab_4b0_perms, all_li, 5):,}"
+            )
+
+            non1_li_list = sorted(non1_li)
+            best_vv3 = 0.0
+            for a_i, i in enumerate(non1_li_list):
+                for b_i in range(a_i + 1, len(non1_li_list)):
+                    j = non1_li_list[b_i]
+                    if d_Li_Li[i][j] <= best_vv3:
+                        continue
+                    for c_i in range(b_i + 1, len(non1_li_list)):
+                        k = non1_li_list[c_i]
+                        best_vv3 = max(best_vv3, min(d_Li_Li[i][j], d_Li_Li[i][k], d_Li_Li[j][k]))
+
+            non1_4b_list = sorted(non1_4b)
+            best_vv4 = 0.0
+            for a_i, i in enumerate(non1_4b_list):
+                cands = [j for j in non1_4b_list[a_i + 1 :] if d_Li_Li[i][j] > best_vv4]
+                for b_i, j in enumerate(cands):
+                    cands2 = [k for k in cands[b_i + 1 :] if min(d_Li_Li[i][k], d_Li_Li[j][k]) > best_vv4]
+                    for c_i, k in enumerate(cands2):
+                        for l in cands2[c_i + 1 :]:
+                            best_vv4 = max(
+                                best_vv4,
+                                min(d_Li_Li[i][j], d_Li_Li[i][k], d_Li_Li[i][l], d_Li_Li[j][k], d_Li_Li[j][l], d_Li_Li[k][l]),
+                            )
+            print(f"    Max possible min(V-V) outside 1st shell: Zr_Li+3V = {best_vv3:.4f} A, Zr_4b+4V = {best_vv4:.4f} A")
+
+            B_GPa = 40.0
+            eV_per_GPa_A3 = 1.0 / 160.2176634
+            print(f"\n  --- Elastic Penalty ΔE_V = -P^2 V / (2 B) in 3x3x3 (B={B_GPa} GPa) ---")
+            for P in (0.5, 1.0, 1.5, 2.0, 3.0):
+                dE = -(P ** 2) * vol / (2.0 * B_GPa) * eV_per_GPa_A3
+                print(f"    P={P:.1f} GPa (ΔV/V≈{P/B_GPa*100:.2f}%): ΔE_V = {dE*1000:.1f} meV")
+
+            kB, T = 8.617333262e-5, 773.0
+            print(f"\n  --- Ideal-Solution Entropy at T={T:.0f} K ---")
+            print(f"    3x3x3 cation (1/54): {kB*T*math.log(54):.4f} eV | anion (1/27): {kB*T*math.log(27):.4f} eV")
+            print(f"    4x4x4 cation (1/128): {kB*T*math.log(128):.4f} eV | anion (1/64): {kB*T*math.log(64):.4f} eV")
+            print(f"    Zr + 3 FREE V_Li:    {kB*T*(math.log(54)+3*math.log(18)):.4f} eV")
+            print(f"    Cu + I + FREE V_Li:  {kB*T*(2*math.log(54)+math.log(27)):.4f} eV")
+
+
+if __name__ == "__main__":
+    main()

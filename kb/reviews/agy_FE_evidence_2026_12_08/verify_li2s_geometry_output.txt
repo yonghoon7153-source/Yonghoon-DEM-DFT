@@ -1,0 +1,48 @@
+=== Primitive 3x3x3 Li2S (Li=54, S=27, total=81) ===
+  a_conv=5.710 A | |A_i|=12.1127 A | h_perp=9.8900 A | V=1256.64 A^3
+  Li(8c) -> Li(8c) shells: [(0.0, 1), (2.855, 6), (4.0376, 12), (4.945, 8), (5.71, 6), (6.384, 12), (6.9933, 8), (8.565, 1)]
+  S(4a)  -> Li(8c) shells: [(2.4725, 8), (4.7345, 24), (6.2223, 12), (7.4175, 10)]
+  4b     -> Li(8c) shells: [(2.4725, 8), (4.7345, 24), (6.2223, 12), (7.4175, 10)]
+  Around Li(8c): 6 1st-shell Li; pairwise dists: [(4.0376, 12), (5.71, 3)]
+  Around 4b:     8 1st-shell Li; pairwise dists: [(2.855, 12), (4.0376, 12), (4.945, 4)]
+  Farthest <100> hops around 8c (min_d, max_d): [(6.384, 6.993), (6.384, 6.993), (6.384, 6.993)]
+  Farthest <100> hops around 4b (min_d, max_d): [(7.418, 7.418), (7.418, 7.418), (7.418, 7.418)]
+  Farthest Li from 8c (d=8.5650 A): all 6 <100> NBs at d_to_8c = [5.71, 5.71, 5.71, 5.71, 5.71, 5.71]
+  From 1st-shell Li around 8c: 6 <100> NBs at d_to_8c = [0.0, 4.0376, 4.0376, 4.0376, 4.0376, 5.71]
+
+  --- Cu_Li + I_S -> farthest V_Li from BOTH (3x3x3) ---
+    d(Cu,I)=2.4725 A: |Cu1|=6, |I1|=7, |union|=10, |overlap|=3 | max_min=7.4175 A (1 sites) vs max_sum=15.9825 A (1 sites, overlap=1) | farthest <100> hop min_d=6.3840 A
+    d(Cu,I)=6.2223 A: |Cu1|=6, |I1|=8, |union|=14, |overlap|=0 | max_min=6.9933 A (2 sites) vs max_sum=14.7873 A (1 sites, overlap=0) | farthest <100> hop min_d=6.3840 A
+    d(Cu,I)=4.7345 A: |Cu1|=6, |I1|=8, |union|=13, |overlap|=1 | max_min=6.9933 A (1 sites) vs max_sum=14.4108 A (1 sites, overlap=1) | farthest <100> hop min_d=6.3840 A
+    d(Cu,I)=7.4175 A: |Cu1|=6, |I1|=8, |union|=14, |overlap|=0 | max_min=7.4175 A (1 sites) vs max_sum=15.9825 A (1 sites, overlap=1) | farthest <100> hop min_d=5.7100 A
+
+  --- Exact Symmetry-Distinct Combinatorics (3x3x3) ---
+    |Stab(8c)|=24 (T_d), |Stab(4b)|=48 (O_h)
+    Cu_Li + I_S + V_Li: raw=1,431, sym-distinct=105
+    Zr_Li(8c) + 3V_Li:  raw=23,426, sym-distinct=1,248 (outside 1st shell: 866)
+    Zr_i(4b)  + 4V_Li:  raw=316,251, sym-distinct=7,471 (outside 1st shell: 3,819)
+    Stage-1 M5+_Li + 4V_Li: raw=292,825, sym-distinct=13,543
+    Stage-1 M5+_4b + 5V_Li: raw=3,162,510, sym-distinct=69,315
+    Max possible min(V-V) outside 1st shell: Zr_Li+3V = 6.9933 A, Zr_4b+4V = 6.3840 A
+
+  --- Elastic Penalty ΔE_V = -P^2 V / (2 B) in 3x3x3 (B=40.0 GPa) ---
+    P=0.5 GPa (ΔV/V≈1.25%): ΔE_V = -24.5 meV
+    P=1.0 GPa (ΔV/V≈2.50%): ΔE_V = -98.0 meV
+    P=1.5 GPa (ΔV/V≈3.75%): ΔE_V = -220.6 meV
+    P=2.0 GPa (ΔV/V≈5.00%): ΔE_V = -392.2 meV
+    P=3.0 GPa (ΔV/V≈7.50%): ΔE_V = -882.4 meV
+
+  --- Ideal-Solution Entropy at T=773 K ---
+    3x3x3 cation (1/54): 0.2657 eV | anion (1/27): 0.2195 eV
+    4x4x4 cation (1/128): 0.3232 eV | anion (1/64): 0.2770 eV
+    Zr + 3 FREE V_Li:    0.8433 eV
+    Cu + I + FREE V_Li:  0.7510 eV
+=== Primitive 4x4x4 Li2S (Li=128, S=64, total=192) ===
+  a_conv=5.710 A | |A_i|=16.1503 A | h_perp=13.1867 A | V=2978.71 A^3
+  Li(8c) -> Li(8c) shells: [(0.0, 1), (2.855, 6), (4.0376, 12), (4.945, 8), (5.71, 6), (6.384, 24), (6.9933, 24), (8.0752, 6), (8.565, 18), (9.0283, 12), (9.469, 8), (9.89, 2), (11.42, 1)]
+  S(4a)  -> Li(8c) shells: [(2.4725, 8), (4.7345, 24), (6.2223, 24), (7.4175, 32), (8.4452, 24), (9.3607, 8), (10.1944, 8)]
+  4b     -> Li(8c) shells: [(2.4725, 8), (4.7345, 24), (6.2223, 24), (7.4175, 32), (8.4452, 24), (9.3607, 8), (10.1944, 8)]
+  Around Li(8c): 6 1st-shell Li; pairwise dists: [(4.0376, 12), (5.71, 3)]
+  Around 4b:     8 1st-shell Li; pairwise dists: [(2.855, 12), (4.0376, 12), (4.945, 4)]
+  Farthest <100> hops around 8c (min_d, max_d): [(9.028, 9.469), (9.028, 9.469), (9.028, 9.469)]
+  Farthest <100> hops around 4b (min_d, max_d): [(10.194, 10.194), (10.194, 10.194), (10.194, 10.194)]

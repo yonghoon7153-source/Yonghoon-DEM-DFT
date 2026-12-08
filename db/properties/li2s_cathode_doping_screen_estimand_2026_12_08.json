@@ -3,7 +3,7 @@
  "kind": "estimand",
  "record_kind": "card",
  "date": "2026-12-08",
- "status": "proposed — 초안 개정 1 (2026-12-08 · 사용자 '권고대로' · 문헌 셋 반영 · 비준 전 · 계산 0 건) · 다음 = agy 반박 FE → 처분 → 비준 · 코드도 반박 뒤 (사용자 12-08)",
+ "status": "proposed — 초안 개정 1 (2026-12-08 · 사용자 '권고대로' · 문헌 셋 반영 · 비준 전 · 계산 0 건) · agy 반박 FE 회신 받음 (12-08 · ⚑보조 · 코드 보류 P0 여섯) → 처분표 kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md → 사용자 결정 일곱 → 초안 개정 2 → 비준 · 코드는 그 뒤 (사용자 12-08)",
  "decision": "D-2026-12-08-li2s-cathode-doping-screen",
  "track": {
   "name": "Li₂S 양극 도핑",
@@ -174,6 +174,12 @@
    "state": "proposed",
    "by": "사용자",
    "note": "초안 개정 1 — 사용자 *'저건 권고대로해 · 새로운 포메이션의 시작이니까 처음을 잘 잡고 해보자'* (허브 §6 개정 다섯 + 쓰다가 찾은 셋) · 비준 전 agy 반박 FE (사용자 *'관련 코드 하기 전에 agy 반박 리뷰 받고'*) · 계산 0 건"
+  },
+  {
+   "at": "2026-12-08",
+   "state": "proposed",
+   "by": "claude",
+   "note": "agy 반박 FE 회신 반입 (사용자 12-08 · 인계 ZIP sha256 2f82bca8… · ⚑보조 · agy 한 곳) — 판정 '코드 보류 · P0 여섯' · 기하 · 조합 · 산수 숫자는 우리 따로 짠 스크립트로 다 재현 (kb/reviews/claude_FE_evidence_2026_12_08/) · 처분표 = kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md (반영 대부분 · Q6 근거 다름 · 처분 같음 · 우리 덧붙임 넷) · 카드 본문 · 게이트는 아직 그대로 — 사용자 결정 일곱 뒤 초안 개정 2"
   }
  ],
  "초안_개정_1 (2026-12-08 · 비준 전 · 계산 0 건)": {

@@ -1,0 +1,9 @@
+8c shells 1-2: [np.float64(2.853), np.float64(4.034)] A -> 18 sites · 4b shells 1-2: [np.float64(2.47), np.float64(4.73)] A -> 32 sites
+  8c + 1V: all orbits 9 (raw 53) · shells 1-2 only 2 (raw 18)
+  8c + 2V: all orbits 104 (raw 1,378) · shells 1-2 only 11 (raw 153)
+  8c + 3V: all orbits 1,248 (raw 23,426) · shells 1-2 only 46 (raw 816)
+  8c + 4V: all orbits 13,543 (raw 292,825) · shells 1-2 only 149 (raw 3,060)
+  4b + 2V: all orbits 63 (raw 1,431) · shells 1-2 only 20 (raw 496)
+  4b + 3V: all orbits 676 (raw 24,804) · shells 1-2 only 124 (raw 4,960)
+  4b + 4V: all orbits 7,471 (raw 316,251) · shells 1-2 only 846 (raw 35,960)
+  4b + 5V: all orbits 69,315 (raw 3,162,510) · shells 1-2 only 4,354 (raw 201,376)

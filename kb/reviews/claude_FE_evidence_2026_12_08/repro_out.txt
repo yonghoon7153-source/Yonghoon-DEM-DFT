@@ -1,0 +1,38 @@
+=== primitive 3x3x3: Li 54 S 27 total 81 · a = 5.7052 A (ours) ===
+  |A_i| 12.102 A · h_perp 9.882 A · V 1253.5 A^3
+  8c->Li shells: [(np.float64(0.0), 1), (np.float64(2.853), 6), (np.float64(4.034), 12), (np.float64(4.941), 8), (np.float64(5.705), 6), (np.float64(6.379), 12), (np.float64(6.987), 8), (np.float64(8.558), 1)]
+  first shell sizes 8c/4b/4a: 6/8/8 · <100> (a/2) edges inside: 0/12/12
+  stabiliser sizes (tested, not assumed): 8c 24 · 4b 48
+  best max-min <100> far hop around 8c: (np.float64(6.379), np.float64(6.987)) · around 4b: (np.float64(7.411), np.float64(7.411))
+  farthest Li from 8c at 8.558 A (1 site) · its <100> NBs at [np.float64(5.705), np.float64(5.705), np.float64(5.705), np.float64(5.705), np.float64(5.705), np.float64(5.705)]
+  orbits                Zr8c+3V: Burnside 1,248 · brute 1,248 of raw 23,426
+  orbits    Zr8c+3V outside 1st: Burnside 866 · brute 866 of raw 16,215
+  orbits                Zr4b+4V: Burnside 7,471 · brute 7,471 of raw 316,251
+  orbits    Zr4b+4V outside 1st: Burnside 3,819
+  orbits              M5+_8c+4V: Burnside 13,543
+  orbits              M5+_4b+5V: Burnside 69,315
+  orbits Cu_Li+I_S+V_Li: brute 105 of raw 1431
+  Cu-I 2.470 A (orbit rep S0): |Cu1| 6 |I1| 7 overlap 3 · max-min 7.411 A x1 · max-sum 15.969 A x1 · shared 1
+  Cu-I 4.730 A (orbit rep S4): |Cu1| 6 |I1| 8 overlap 1 · max-min 6.987 A x1 · max-sum 14.399 A x1 · shared 1
+  Cu-I 6.217 A (orbit rep S2): |Cu1| 6 |I1| 8 overlap 0 · max-min 6.987 A x2 · max-sum 14.775 A x1 · shared 0
+  Cu-I 7.411 A (orbit rep S13): |Cu1| 6 |I1| 8 overlap 0 · max-min 7.411 A x1 · max-sum 15.969 A x1 · shared 1
+  Cu-I 7.411 A (orbit rep S17): |Cu1| 6 |I1| 8 overlap 0 · max-min 6.987 A x1 · max-sum 14.399 A x1 · shared 1
+=== primitive 4x4x4: Li 128 S 64 total 192 · a = 5.7052 A (ours) ===
+  |A_i| 16.137 A · h_perp 13.176 A · V 2971.2 A^3
+  8c->Li shells: [(np.float64(0.0), 1), (np.float64(2.853), 6), (np.float64(4.034), 12), (np.float64(4.941), 8), (np.float64(5.705), 6), (np.float64(6.379), 24), (np.float64(6.987), 24), (np.float64(8.068), 6), (np.float64(8.558), 18), (np.float64(9.021), 12), (np.float64(9.461), 8), (np.float64(9.882), 2), (np.float64(11.41), 1)]
+  first shell sizes 8c/4b/4a: 6/8/8 · <100> (a/2) edges inside: 0/12/12
+  stabiliser sizes (tested, not assumed): 8c 24 · 4b 48
+  best max-min <100> far hop around 8c: (np.float64(9.021), np.float64(9.461)) · around 4b: (np.float64(10.186), np.float64(10.186))
+=== arithmetic · kT(773 K) = 0.06661 eV ===
+  kT ln(1/x) cation 1/54: 0.2657 eV
+  kT ln(1/x) anion 1/27: 0.2195 eV
+  kT ln(1/x) cation 1/128: 0.3232 eV
+  kT ln(1/x) anion 1/64: 0.2770 eV
+  Zr + 3 free V (mass action, x_V = 3x): 0.8433 eV · Cu + I + V free: 0.7510 eV
+  dE_V = -P^2 V/(2B) at P 0.5 GPa, B 40.0 GPa, V 1253.5 A^3: -24.4 meV
+  dE_V = -P^2 V/(2B) at P 1.0 GPa, B 40.0 GPa, V 1253.5 A^3: -97.8 meV
+  dE_V = -P^2 V/(2B) at P 1.5 GPa, B 40.0 GPa, V 1253.5 A^3: -220.0 meV
+  dE_V = -P^2 V/(2B) at P 2.0 GPa, B 40.0 GPa, V 1253.5 A^3: -391.2 meV
+  15 meV/atom x 81 atoms = 1.215 eV per cell
+  supercell k Gamma-only: unfolds to primitive k with components (q_i + n)/3 -> X=(1/2,0,1/2) reachable: False
+  supercell k half-step in B (2x2x2 mesh point): unfolds to primitive k with components (q_i + n)/3 -> X=(1/2,0,1/2) reachable: True

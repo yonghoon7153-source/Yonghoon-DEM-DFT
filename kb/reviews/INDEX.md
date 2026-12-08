@@ -186,7 +186,7 @@ evidenceScope: multi-source-primary
 | FA | 2026-12-01 | `agy_FA_prompt_space_k1_alpha_T_card_r2_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FA_reply_space_k1_alpha_T_card_r2_2026_12_01.md` · 대조표 `claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — `agy_FA_reply_space_k1_alpha_T_card_r2_2026_12_01.md` · 처분 `claude_FA_reconcile_space_k1_alpha_T_card_r2_2026_12_01.md`) · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 | FC | 2026-12-01 | `agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` · 대조표 `claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 | FD | 2026-12-01 | `agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` · 대조표 `claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
-| FE | 2026-12-08 | `agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` | — | 발송 대기 — 보낸 곳 = agy 만 · Codex 는 토큰이 열리면 같은 글 (사용자 12-01 규칙) | — |
+| FE | 2026-12-08 | `agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` | ⚑보조 (확인됨 아님) `agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` · 대조표 `claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` | 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 보류 — P0 여섯) · 처분표 claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -221,3 +221,4 @@ evidenceScope: multi-source-primary
 - `agy_FA_prompt_space_k1_alpha_T_card_r2_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
