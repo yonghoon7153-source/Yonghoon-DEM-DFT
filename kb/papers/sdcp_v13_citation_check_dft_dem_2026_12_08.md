@@ -170,6 +170,8 @@ evidenceScope: single-source
     ✅ **출판본으로 확인** (사용자 12-08 *'arxiv말고 정식 논문에서도 찾아'* · 저자 그룹 사이트 사본 = APS 판: PDF Creator 'Copyright 2024 American Physical Society' · 17 쪽 · 머리 'PHYSICAL REVIEW MATERIALS 8, 014409 (2024)' · sha256 decccac5d354342531dcae177ee64268d4fa8a179590d1415dcb78f62a61d56e · 저장소에 안 둔다):
     p. 014409-6 Table I *'Comparison of computed Ueff in the present work with values used by the Materials Project [29,37]'* — Ni 행 MP Ueff **6.2** eV (그 논문 계산 5.258 ± 0.773) ·
     p. 014409-8 Table II *'Reported MP [37]'* 열 — Ni-d **6.2** · 서지 Crossref 일치 (7 명 · 2024-01-29) · (arXiv v2 2022-10-27 판도 같은 값 · 참고문헌 번호만 [31,38] 로 다르다).
+    · 사용자가 올린 본문 PDF 와 sha256 가 같다 (같은 파일 · 12-08) · p. 6 · p. 8 표는 페이지 그림으로 봤다 ·
+      SI (10 쪽 · sha256 b14fce3b352222971bd5e9bc59f58e506837c4c856580c2d19eccd3bbd5ae43f · 저장소에 안 둔다) p. 4 §2.3 *'the MP default Ueff for Ni-d of 6.2 eV'* (글자 추출로 봤다).
     그 논문은 6.2 의 출처로 MP 문서 (출판본 [37] 'S. P. Ong, GGA+U calculations, https://docs.materialsproject.org/methodology/gga-plus-u/' · [29] = Zhou 2004 PRB 70, 235121 은 범위 5.10–6.93 만) 를 달고, 서론에 *'current default Ueff values were obtained by fitting … to experimental formation energies for a selected number of redox reactions [29,37]'* 라 쓴다
     ⇒ 6.2 의 원래 자리는 논문이 아니라 MP 문서다 (Wang 2006 방법으로 MP 설정에 맞춘 값 · Wang 2006 자체 Ni 6.4 · Jain 2011 6.0 — Jain Table I · Moore 도 Jain 2011 을 [26] 로 싣지만 MP 값 출처로는 달지 않는다).
     곁 (출판본 안 봄): Frey *et al.* *Sci. Adv.* 6, eabd1076 (2020) — arXiv 2006.01075 v1 본문에 'Materials Project … Ni (6.2 eV)' (출판본 사이트는 막혀 있다).
