@@ -17442,6 +17442,172 @@
         "근거_발화": "사용자 2026-12-08 '다 권고대로 할게' (비준 네 건 설명 직후 · 앞서 '비준건관련해서 설명해줘') — ① θ 카드 고를 것 넷 (게이트 숫자 그대로 · V3b 넣음 · 입계 근처 Li 담금질 안 함 · 반박 검토 생략) ② 2 단계 개정 3 (δ 8 Å 점 넣음 · D3 사후만 · 장 수 (가) 3 장) ③ 개정 4 (판독 도구 D3 길) ④ Li₂S 양극 도핑 카드 개정 2 · 1 단계 값 판독 0 건 (398866 원자료는 58b53a1c 로 회수 · 해시 확인만)",
         "decision_digest": "sha256:b4de72660e28651e73e8b7f38391dd12944c927f4d9db5f6470baf4c5195cb82"
       }
+    },
+    {
+      "id": "D-2026-12-08-li2s-cathode-doping-amend1-open-decisions",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "li2s_cathode.doping_screen",
+      "slot": "li2s_cathode_doping_screen_amend1_open_decisions",
+      "applies_to": {
+        "systems": [
+          "Li₂S 반형석 (mp-1153 · SEI NEB 이완 구조) · 프리미티브 3×3×3 · 도펀트 1 개 + Li 공공 보상"
+        ],
+        "tasks": [
+          "dissolution_energy",
+          "dopant_vacancy_binding",
+          "vacancy_migration_barrier",
+          "doped_cell_gap_shift"
+        ],
+        "methods": [
+          "uma-s-1p1-omat",
+          "qe-7.4.1-gpu-pbe"
+        ],
+        "use_cases": [
+          "screening"
+        ]
+      },
+      "title": "Li₂S 양극 도핑 거르기 — 개정 1 (결과 전): 카드가 정하지 않은 구현 선택 D01–D16 = 권고대로 (사용자 12-08)",
+      "statement": "카드 (개정 2 · 본문 봉인 그대로) 가 정하지 않은 구현 선택 16 곳 (tools/doping/li2s_screen.py OPEN_DECISIONS — 카드 원문 인용 · 선택지 · 권고) 을 '비준_선택' 대로 고른다. 같은 값을 0 단계 매니페스트 db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json 의 open_decisions[].chosen 에 적고, 봉인 때 매니페스트 해시에 들어간다 — 판독 도구는 고르지 않은 결정이 있으면 OpenDecision 으로 멈추고, 봉인 뒤 바꾸면 ReadoutRefused 로 판독을 거부한다.",
+      "rationale": "도구가 카드에서 하나로 못 읽는 자리 (NEB 상 수 · CI 시작 · 접선 · Cu/I 탈출 홉 집합 · '비대칭' 표지 효과 · G0 MAE 묶기 · 힘 RMSE 정의 · G0 ③ 에너지 출처 · G2 문턱 0.261 대 식 값 · ‖σ_dev‖ 노름 · UMA B₀ 부피 · G4 심기 · G4 0.04 범위 · 동점 묶기 · 내부 대조 자리 · E1 셀 에너지) — 도구는 대신 고르지 않고 권고만 적었다. 결과 전 (계산 0 건) 에 사용자가 골랐다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "계산 0 건 · 매니페스트 기계 칸 (소프트웨어 판 · PP 해시 · MP 스냅숏 · 호스트 · UMA B₀) 은 비어 있다",
+      "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-08-li2s-cathode-doping-screen"
+      ],
+      "depends_on": [
+        "D-2026-12-08-li2s-cathode-doping-screen"
+      ],
+      "evidence": [
+        "tools/doping/li2s_screen.py",
+        "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json",
+        "kb/projects/li2s_cathode_doping_track_2026_12_08.md"
+      ],
+      "reopen_criteria": [
+        "봉인 뒤에는 바꾸지 않는다 — 바꾸려면 결과 전 새 개정 + 새 매니페스트 (결과를 보고 바꾸지 않는다)"
+      ],
+      "track": {
+        "name": "Li₂S 양극 도핑",
+        "first_author": "재민 (실험 쪽 · 주간보고 작성자 · 사용자 확인 2026-12-08) — 사용자는 계산 담당 · 계산 쪽 결정은 '사용자' 로 적는다 (CEI · [혁주] 와 같은 꼴)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "도구 OPEN_DECISIONS 16 개를 권고와 함께 사용자에게 물음 (fe9a5a98 · 계산 0 건)"
+        },
+        {
+          "at": "2026-12-08",
+          "state": "active",
+          "by": "사용자 (계산 담당 · 1저자 = 재민)",
+          "note": "D01–D16 권고대로 · 근거: 사용자 2026-12-08 'ㅇㅇ 권고대로' — 직전 질문 'D01–D16 을 다 권고대로 정할까요, 아니면 바꿀 번호가 있나요?' (표: 번호 · 정할 것 · 권고 · 다른 쪽 · 도구 OPEN_DECISIONS 와 같은 권고)"
+        }
+      ],
+      "비준_선택 (2026-12-08 · 권고대로)": {
+        "D01": {
+          "topic": "UMA NEB 상 수",
+          "choice": "interior",
+          "meaning": "안쪽 7 (끝 포함 9) — tools/neb_diffusion/argyrodite_cage_neb.py N_IMAGES 선례"
+        },
+        "D02": {
+          "topic": "UMA NEB CI 시작 · 걸음 나눔",
+          "choice": "staged",
+          "meaning": "CI 없는 띠 (fmax 0.05) → CI (fmax 0.03) · 합계 1500 걸음 — argyrodite_cage_neb · SEI DFT (no-CI → CI) 선례"
+        },
+        "D03": {
+          "topic": "UMA NEB 접선",
+          "choice": "improvedtangent",
+          "meaning": "argyrodite_cage_neb 선례"
+        },
+        "D04": {
+          "topic": "Cu/I 탈출 홉 집합",
+          "choice": "union",
+          "meaning": "N₁(Cu) ∪ N₁(I) → (N₂(Cu) ∪ N₂(I)) − N₁ 합집합"
+        },
+        "D05": {
+          "topic": "'비대칭' 표지의 효과",
+          "choice": "note",
+          "meaning": "기록만 · status ok 유지 (§12 보류 목록 셋만 보류)"
+        },
+        "D06": {
+          "topic": "G0 ① MAE 묶기 · 기준 배치를 평균에 넣나",
+          "choice": "group=per_group;ref=exclude",
+          "meaning": "묶음마다 MAE ≤ 0.10 (Cu/I · Zr 따로) · 기준 (UMA C*) 자신의 0 오차는 평균에서 뺀다"
+        },
+        "D07": {
+          "topic": "G0 ② 힘 RMSE 정의",
+          "choice": "norm=vector;structures=forward+reverse;local=union;aggregate=per_structure",
+          "meaning": "원자마다 |ΔF| 의 RMS (벡터) · 앞 + 역방향 19 구조 · 국소 = Li 부격자 첫 껍질 ∪ 최근접 배위 껍질 · 구조마다 문턱"
+        },
+        "D08": {
+          "topic": "G0 ③ 에너지 출처",
+          "choice": "forward_single_points",
+          "meaning": "UMA 이완 C* 둘의 DFT 단일점 (고르기 11 안)"
+        },
+        "D09": {
+          "topic": "G2 층 1 문턱 값",
+          "choice": "formula",
+          "meaning": "0.26059 (식 그대로 · 0.261 은 반올림)"
+        },
+        "D10": {
+          "topic": "G3 ‖σ_dev‖ 노름",
+          "choice": "frobenius",
+          "meaning": "√(s:s)"
+        },
+        "D11": {
+          "topic": "UMA B₀ 7 점 부피",
+          "choice": "pm6",
+          "meaning": "V/V₀ 0.94 … 1.06 (0.02 간격 · 등방 · 프리미티브 Li₂S 는 내부 좌표가 대칭으로 고정)"
+        },
+        "D12": {
+          "topic": "G4 둘째 껍질 밖 결함 심기",
+          "choice": "vector",
+          "meaning": "둘째 껍질 밖 공공도 같은 상대 벡터로 심기"
+        },
+        "D13": {
+          "topic": "G4 0.04 문턱 범위",
+          "choice": "both",
+          "meaning": "먼 KRA 와 ΔE3 둘 다 0.04"
+        },
+        "D14": {
+          "topic": "순위 동점 묶기",
+          "choice": "leader",
+          "meaning": "E_eff 순으로 맨 앞 값에서 0.05 안을 한 묶음"
+        },
+        "D15": {
+          "topic": "내부 대조 I_S + V_Li 의 순위 자리",
+          "choice": "marked",
+          "meaning": "'내부 대조' 표지 · 자리 안 차지 (어차피 2 단계 E4)"
+        },
+        "D16": {
+          "topic": "E1 의 도핑 셀 에너지",
+          "choice": "cstar",
+          "meaning": "C* (표지 없는 최저) · 표지 포함 최저는 기록"
+        }
+      },
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-08T17:07:04Z",
+        "commit": "fe9a5a9875415a954de1b244577a1b2b4d6e0916",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-08 'ㅇㅇ 권고대로' — 직전 질문 'D01–D16 을 다 권고대로 정할까요, 아니면 바꿀 번호가 있나요?' (표: 번호 · 정할 것 · 권고 · 다른 쪽 · 도구 OPEN_DECISIONS 와 같은 권고)",
+        "decision_digest": "sha256:2814393d30d06d2a9d60185a7ff69972e574158b11cc4ff0ebca1ca9bcb14618"
+      }
     }
   ]
 }

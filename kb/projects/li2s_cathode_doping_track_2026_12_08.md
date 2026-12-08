@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지�
 date: 2026-12-08
 updated: 2026-12-08
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
-status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ⏭ 열린 결정 D01–D16 → 0 단계
+status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ⏭ 매니페스트 기계 칸 → 봉인 → 0 단계
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -153,3 +153,9 @@ evidenceScope: single-source
   · 메인이 다시 돌림: selftest 37/37 · 96/96 · 34/34 · 126/126 · 깨기 147/147 빨강 (orbits 17 · screen 99 · dissolution 12 · neb 19 · 목록에서 뺀 7 줄은 SKIPPED 에 이유) · convention_check 0 위반.
   · 안 시험한 길: UMA 불러오기 · 구조 쓰기 · 실제 MP 응답 (shell-fetch) · 실제 QE 출력 — 0 단계 첫 잡에서 본다. 곁: 하전 갈래의 전자 수 셈 (`build_neb_inputs.py` 의 `zval(...) or 0`) 은 옛 줄이라 이번에 안 고쳤다 (새 중성 갈래는 z_valence 를 못 읽으면 멈춘다).
   · ⏭ 매니페스트 봉인 전에 **D01–D16 을 사용자가 고른다** — 안 고르면 도구가 판독을 거부한다 (`OpenDecision`).
+- ✅ **개정 1 (결과 전) — D01–D16 = 권고대로** (사용자 12-08 *'ㅇㅇ 권고대로'* · 결정 `D-2026-12-08-li2s-cathode-doping-amend1-open-decisions` active · 원장 '비준_선택' 에 선택 16 개 · 카드 본문 그대로 · status_history 한 줄) —
+  D01 안쪽 7 · D02 나눠서 (CI 없이 → CI) · D03 improvedtangent · D04 합집합 · D05 기록만 · D06 묶음마다 · 기준 뺌 · D07 벡터 · 19 구조 · 합집합 국소 · 구조마다 · D08 UMA 이완 구조의 DFT 단일점 ·
+  D09 식 값 0.26059 · D10 Frobenius · D11 V/V₀ 0.94–1.06 · D12 같은 상대 벡터 · D13 둘 다 · D14 맨 앞 값 묶기 · D15 표지만 · D16 C*.
+  · 매니페스트 `db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json` (봉인 전) — 선택 16 개를 원장에서 읽어 `decide` 로 적었다 · `manifest-check` = 남은 것은 기계 칸 30 뿐 (소프트웨어 판 6 · PP 12 · MP 스냅숏 5 · 호스트 UMA 2 · UMA B₀ 5).
+  · ⚠ 매니페스트가 카드 파일 해시를 들고 있다 — **봉인 전에 카드 파일을 고치면 봉인이 거부된다** (진행 기록은 봉인 전까지 허브 · open_items 에만 · 고쳤으면 매니페스트를 다시 만들고 `decide` 16 번).
+  · ⏭ 기계 칸: `probe-software` · `pp-fill` (돌릴 기계의 pseudo 폴더) · `shell-fetch` → `mp-fill` (gabia · MP 키 · uma env) · UMA 프리미티브 이완 → `host-fill` · UMA 7 점 → `b0-fit` → `manifest-seal` → 0 단계 대조 잡.

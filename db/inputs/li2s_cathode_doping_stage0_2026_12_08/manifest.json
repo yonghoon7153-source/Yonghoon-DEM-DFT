@@ -1,0 +1,948 @@
+{
+ "schema": "li2s_cathode_doping_manifest/v1",
+ "created": "2026-12-08",
+ "card": {
+  "path": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+  "sha256": "67c2c8799fd8d7496e95869d68787a32942224d465e522b748394cb0e2fb5b1e",
+  "decision": "D-2026-12-08-li2s-cathode-doping-screen",
+  "decision_state_at_init": "active"
+ },
+ "software": {
+  "fairchem": null,
+  "uma_checkpoint": {
+   "name": "uma-s-1p1",
+   "task": "omat",
+   "file": null,
+   "sha256": null
+  },
+  "qe": null,
+  "ase": null,
+  "pymatgen": null
+ },
+ "pseudopotentials": {
+  "library": "GBRV v1.4",
+  "files": {
+   "Li": {
+    "file": null,
+    "sha256": null,
+    "expected_file": "li_pbe_v1.4.uspp.F.UPF",
+    "expected_sha256": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5"
+   },
+   "S": {
+    "file": null,
+    "sha256": null,
+    "expected_file": "s_pbe_v1.4.uspp.F.UPF",
+    "expected_sha256": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df"
+   },
+   "Zr": {
+    "file": null,
+    "sha256": null
+   },
+   "Cu": {
+    "file": null,
+    "sha256": null
+   },
+   "I": {
+    "file": null,
+    "sha256": null
+   },
+   "Se": {
+    "file": null,
+    "sha256": null
+   }
+  }
+ },
+ "mp_snapshot": {
+  "query_date": null,
+  "db_version": null,
+  "window_eV_per_atom": 0.1,
+  "chemsys": [
+   "Ag-Li-S",
+   "Al-Li-S",
+   "Br-Li-S",
+   "Ca-Li-S",
+   "Cl-Li-S",
+   "Cu-I-Li-S",
+   "Cu-Li-S",
+   "F-Li-S",
+   "Ga-Li-S",
+   "Ge-Li-S",
+   "Hf-Li-S",
+   "I-Li-S",
+   "In-Li-S",
+   "K-Li-S",
+   "La-Li-S",
+   "Li-Mg-S",
+   "Li-Na-S",
+   "Li-Nb-S",
+   "Li-O-S",
+   "Li-P-S",
+   "Li-S-Sb",
+   "Li-S-Sc",
+   "Li-S-Se",
+   "Li-S-Si",
+   "Li-S-Sn",
+   "Li-S-Sr",
+   "Li-S-Ta",
+   "Li-S-Te",
+   "Li-S-Ti",
+   "Li-S-Y",
+   "Li-S-Zn",
+   "Li-S-Zr"
+  ],
+  "entries": null,
+  "manifest_shell_sha256": null,
+  "rule": "부분계 전부 · 화학식마다 E_hull ≤ 0.10 전부 + 실험 관측 최저 (dissolution_energy.py shell-fetch)",
+  "id_note": "옮기는 중인 id 는 둘 다 — 응답은 지금 id 만 준다 (옛 id 는 따로 물어 legacy_ids 에)",
+  "legacy_ids": {},
+  "id_migration_note": null
+ },
+ "host": {
+  "dft": {
+   "source": "db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out",
+   "V_prim_A3": 46.42437,
+   "a_conv_A": 5.705171053772405
+  },
+  "uma": {
+   "prim_cell_A": null,
+   "a_conv_A": null,
+   "fmax_eV_A": 0.05,
+   "steps": 1500,
+   "optimizer": "FIRE",
+   "doped_cell": "fixed (무도핑 이완 격자 × 3)",
+   "phases_and_host": "cell + ions (FrechetCellFilter)"
+  }
+ },
+ "uma_li2s_B0": {
+  "n_points": 7,
+  "eos": "birchmurnaghan",
+  "volume_fractions": null,
+  "volumes_A3": null,
+  "energies_eV": null,
+  "B0_GPa": null,
+  "V0_A3": null
+ },
+ "enumeration": {
+  "cell": "프리미티브 fcc 3×3×3 (Li₅₄S₂₇ · 81 원자) · G4 탐침 4×4×4",
+  "orbit_id": "'<묶음>|n<n>|X<4a>|V<8c>' — 자리 고정 대칭군 안 (정렬 X, 정렬 V) 사전순 최소 (li2s_orbits.py)",
+  "n_cap": 2000,
+  "grammar": "공공을 도펀트 첫 · 둘째 껍질에만 (8c 18 · 4b 32) — 전체 궤도 > N_cap 일 때",
+  "roster": [
+   {
+    "element": "Na",
+    "group": "iso",
+    "site": "8c",
+    "k_V": 0,
+    "family": "8c+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "K",
+    "group": "iso",
+    "site": "8c",
+    "k_V": 0,
+    "family": "8c+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "Ag",
+    "group": "iso",
+    "site": "8c",
+    "k_V": 0,
+    "family": "8c+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "O",
+    "group": "iso",
+    "site": "4a",
+    "k_V": 0,
+    "family": "4a+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "Te",
+    "group": "iso",
+    "site": "4a",
+    "k_V": 0,
+    "family": "4a+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "Mg",
+    "group": "M2+",
+    "site": "8c",
+    "k_V": 1,
+    "family": "8c+1V",
+    "n_full": 9,
+    "n_searched": 9,
+    "mode": "full"
+   },
+   {
+    "element": "Ca",
+    "group": "M2+",
+    "site": "8c",
+    "k_V": 1,
+    "family": "8c+1V",
+    "n_full": 9,
+    "n_searched": 9,
+    "mode": "full"
+   },
+   {
+    "element": "Sr",
+    "group": "M2+",
+    "site": "8c",
+    "k_V": 1,
+    "family": "8c+1V",
+    "n_full": 9,
+    "n_searched": 9,
+    "mode": "full"
+   },
+   {
+    "element": "Zn",
+    "group": "M2+",
+    "site": "8c",
+    "k_V": 1,
+    "family": "8c+1V",
+    "n_full": 9,
+    "n_searched": 9,
+    "mode": "full"
+   },
+   {
+    "element": "F",
+    "group": "X-",
+    "site": "4a",
+    "k_V": 1,
+    "family": "4a+1V",
+    "n_full": 5,
+    "n_searched": 5,
+    "mode": "full"
+   },
+   {
+    "element": "Cl",
+    "group": "X-",
+    "site": "4a",
+    "k_V": 1,
+    "family": "4a+1V",
+    "n_full": 5,
+    "n_searched": 5,
+    "mode": "full"
+   },
+   {
+    "element": "Br",
+    "group": "X-",
+    "site": "4a",
+    "k_V": 1,
+    "family": "4a+1V",
+    "n_full": 5,
+    "n_searched": 5,
+    "mode": "full"
+   },
+   {
+    "element": "Al",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "Al",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "Ga",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "Ga",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "In",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "In",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "Sc",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "Sc",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "Y",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "Y",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "La",
+    "group": "M3+",
+    "site": "8c",
+    "k_V": 2,
+    "family": "8c+2V",
+    "n_full": 104,
+    "n_searched": 104,
+    "mode": "full"
+   },
+   {
+    "element": "La",
+    "group": "M3+",
+    "site": "4b",
+    "k_V": 3,
+    "family": "4b+3V",
+    "n_full": 676,
+    "n_searched": 676,
+    "mode": "full"
+   },
+   {
+    "element": "Si",
+    "group": "M4+",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Si",
+    "group": "M4+",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Ge",
+    "group": "M4+",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Ge",
+    "group": "M4+",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Sn",
+    "group": "M4+",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Sn",
+    "group": "M4+",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Ti",
+    "group": "M4+",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Ti",
+    "group": "M4+",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Hf",
+    "group": "M4+",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Hf",
+    "group": "M4+",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "P",
+    "group": "M5+",
+    "site": "8c",
+    "k_V": 4,
+    "family": "8c+4V",
+    "n_full": 13543,
+    "n_searched": 149,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "P",
+    "group": "M5+",
+    "site": "4b",
+    "k_V": 5,
+    "family": "4b+5V",
+    "n_full": 69315,
+    "n_searched": 4354,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Sb",
+    "group": "M5+",
+    "site": "8c",
+    "k_V": 4,
+    "family": "8c+4V",
+    "n_full": 13543,
+    "n_searched": 149,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Sb",
+    "group": "M5+",
+    "site": "4b",
+    "k_V": 5,
+    "family": "4b+5V",
+    "n_full": 69315,
+    "n_searched": 4354,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Nb",
+    "group": "M5+",
+    "site": "8c",
+    "k_V": 4,
+    "family": "8c+4V",
+    "n_full": 13543,
+    "n_searched": 149,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Nb",
+    "group": "M5+",
+    "site": "4b",
+    "k_V": 5,
+    "family": "4b+5V",
+    "n_full": 69315,
+    "n_searched": 4354,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Ta",
+    "group": "M5+",
+    "site": "8c",
+    "k_V": 4,
+    "family": "8c+4V",
+    "n_full": 13543,
+    "n_searched": 149,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Ta",
+    "group": "M5+",
+    "site": "4b",
+    "k_V": 5,
+    "family": "4b+5V",
+    "n_full": 69315,
+    "n_searched": 4354,
+    "mode": "grammar_shells_1_2"
+   },
+   {
+    "element": "Cu",
+    "group": "internal",
+    "site": "8c",
+    "k_V": 0,
+    "family": "8c+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "I",
+    "group": "internal",
+    "site": "4a",
+    "k_V": 1,
+    "family": "4a+1V",
+    "n_full": 5,
+    "n_searched": 5,
+    "mode": "full"
+   },
+   {
+    "element": "Se",
+    "group": "ref",
+    "site": "4a",
+    "k_V": 0,
+    "family": "4a+0V",
+    "n_full": 1,
+    "n_searched": 1,
+    "mode": "full"
+   },
+   {
+    "element": "Cu+I",
+    "group": "ref",
+    "site": "8c+4a",
+    "k_V": 1,
+    "family": "8c+4a+1V",
+    "n_full": 105,
+    "n_searched": 105,
+    "mode": "full"
+   },
+   {
+    "element": "Zr",
+    "group": "ref",
+    "site": "8c",
+    "k_V": 3,
+    "family": "8c+3V",
+    "n_full": 1248,
+    "n_searched": 1248,
+    "mode": "full"
+   },
+   {
+    "element": "Zr",
+    "group": "ref",
+    "site": "4b",
+    "k_V": 4,
+    "family": "4b+4V",
+    "n_full": 7471,
+    "n_searched": 846,
+    "mode": "grammar_shells_1_2"
+   }
+  ],
+  "stage1_total": 33224,
+  "evidence": "kb/reviews/claude_FE_evidence_2026_12_08"
+ },
+ "g0_selection": {
+  "rule": "기준마다 {C* · UMA 둘째 · 풀어낸 상태} — Cu/I 3 · Zr8c 3 · Zr4b 3 · Se_S 1 · 무도핑 1 = DFT 단일점 11 (UMA 이완 구조 · 상한 20) · 역방향 = E4 이온 이완 4 + DFT NEB 끝점 4 (카드 §4 G0)",
+  "n_forward": 11,
+  "cap": 20,
+  "n_reverse": 8
+ },
+ "thresholds": {
+  "site_disp": {
+   "value": 1.0,
+   "unit": "Å"
+  },
+  "spectator_disp": {
+   "value": 0.8,
+   "unit": "Å"
+  },
+  "far_asym": {
+   "value": 0.03,
+   "unit": "eV"
+  },
+  "G0_1_rel_mae": {
+   "value": 0.1,
+   "unit": "eV/cell"
+  },
+  "G0_2_force_global": {
+   "value": 0.15,
+   "unit": "eV/Å"
+  },
+  "G0_2_force_local": {
+   "value": 0.2,
+   "unit": "eV/Å"
+  },
+  "G0_3_sign_min": {
+   "value": 0.1,
+   "unit": "eV/cell"
+  },
+  "G0_4_E2_abs": {
+   "value": 0.1,
+   "unit": "eV"
+  },
+  "G0_4_sign_min": {
+   "value": 0.05,
+   "unit": "eV"
+  },
+  "G0_5_E1_abs": {
+   "value": 0.15,
+   "unit": "eV/cluster"
+  },
+  "G0_6_E3_abs": {
+   "value": 0.1,
+   "unit": "eV"
+  },
+  "G1_dgap": {
+   "value": 0.1,
+   "unit": "eV"
+  },
+  "G1_ionic_record": {
+   "value": 0.05,
+   "unit": "eV"
+  },
+  "G2_ceiling": {
+   "value": 1.0,
+   "unit": "eV/cluster"
+  },
+  "G3_P": {
+   "value": 1.5,
+   "unit": "GPa"
+  },
+  "G3_sdev": {
+   "value": 1.0,
+   "unit": "GPa"
+  },
+  "G4_E2": {
+   "value": 0.05,
+   "unit": "eV"
+  },
+  "G4_E3": {
+   "value": 0.04,
+   "unit": "eV"
+  },
+  "rank_tie": {
+   "value": 0.05,
+   "unit": "eV"
+  },
+  "site_undetermined": {
+   "value": 0.1,
+   "unit": "eV/cluster"
+  }
+ },
+ "g2": {
+  "x_ref": 0.02,
+  "T_ref_K": 773.0,
+  "literal_eV_cluster": 0.261,
+  "formula_eV_cluster": 0.26058762212015735,
+  "which": "D09"
+ },
+ "ranking_rule": {
+  "targets": "k_V ≥ 1 · G2 층 1 · 2",
+  "state": "8c · 4b 중 E1_corr 낮은 쪽 · 차 < 0.10 → 자리 미정",
+  "key": "E_eff = max(E3_탈출_최소, −E2 + E3_먼_KRA) · 작을수록 위 · 첫 껍질 공공 없으면 탈출 항 빠짐",
+  "ties": "|ΔE_eff| < 0.05 → k_V 큰 쪽 → E1_corr 낮은 쪽 → 원소 기호 (묶기 = D14)",
+  "hold": [
+   "검색 불완전",
+   "안장점 하나 아님",
+   "site_reconstructed",
+   "status ≠ ok"
+  ],
+  "K": 5,
+  "references": "'기준' 표지 · 자리 안 차지",
+  "isoelectronic": "따로 표 · 순위 밖"
+ },
+ "uma_neb": {
+  "images": 7,
+  "climb": true,
+  "initial_path": "idpp",
+  "spring_eV_A2": 0.1,
+  "optimizer": "FIRE",
+  "fmax_eV_A": 0.03,
+  "steps": 1500
+ },
+ "uma_relax": {
+  "fmax_eV_A": 0.05,
+  "steps": 1500,
+  "optimizer": "FIRE",
+  "doped_cell": "fixed (무도핑 이완 격자 × 3)",
+  "phases_and_host": "cell + ions (FrechetCellFilter)"
+ },
+ "qe": {
+  "convention": "SEI NEB (tools/sei/build_neb_inputs.py 절연체 갈래)",
+  "ecutwfc_Ry": 60.0,
+  "ecutrho_Ry": 480.0,
+  "smearing": "gaussian",
+  "degauss_Ry": 0.005,
+  "path_thr": 0.05,
+  "num_of_images": 7,
+  "neb_stages": "no-CI → CI auto (restart)",
+  "tot_charge": 0.0,
+  "jellium": false,
+  "pp_library": "GBRV v1.4",
+  "e4_nscf_occupations": "fixed",
+  "e4_nscf_k": [
+   4,
+   4,
+   4
+  ],
+  "e4_nscf_shift": [
+   0,
+   0,
+   0
+  ]
+ },
+ "open_decisions": [
+  {
+   "id": "D01",
+   "topic": "UMA NEB 상 수",
+   "card_quote": "§11 UMA_NEB: '상 7 · CI · IDPP 첫 경로 · 스프링 0.1 eV/Å² · FIRE · fmax 0.03 eV/Å · 1500 걸음'",
+   "options": {
+    "interior": "안쪽 7 (끝 포함 9) — tools/neb_diffusion/argyrodite_cage_neb.py N_IMAGES 선례",
+    "total": "끝 포함 7 (안쪽 5) — QE num_of_images 7 (SEI 규약) 과 같은 셈"
+   },
+   "recommendation": "interior",
+   "chosen": "interior"
+  },
+  {
+   "id": "D02",
+   "topic": "UMA NEB CI 시작 · 걸음 나눔",
+   "card_quote": "§11 UMA_NEB: '… CI · … · fmax 0.03 eV/Å · 1500 걸음' (띠 단계 · 걸음 나눔 없음)",
+   "options": {
+    "from_start": "CI 를 처음부터 · 1500 걸음 한 번",
+    "staged": "CI 없는 띠 (fmax 0.05) → CI (fmax 0.03) · 합계 1500 걸음 — argyrodite_cage_neb · SEI DFT (no-CI → CI) 선례"
+   },
+   "recommendation": "staged",
+   "chosen": "staged"
+  },
+  {
+   "id": "D03",
+   "topic": "UMA NEB 접선",
+   "card_quote": "§11 UMA_NEB 에 접선 방법이 없다",
+   "options": {
+    "aseneb": "ASE 기본",
+    "improvedtangent": "argyrodite_cage_neb 선례"
+   },
+   "recommendation": "improvedtangent",
+   "chosen": "improvedtangent"
+  },
+  {
+   "id": "D04",
+   "topic": "Cu/I 탈출 홉 집합",
+   "card_quote": "§2 E3 (나): '탈출 — 첫 → 둘째 껍질 홉만 … C* 의 첫 껍질 공공마다' · §2 E2: '근처 = N₁(Cu) ∪ N₁(I) (어느 쪽인지 기록)'",
+   "options": {
+    "union": "N₁(Cu) ∪ N₁(I) → (N₂(Cu) ∪ N₂(I)) − N₁ 합집합",
+    "per_defect": "N₁(Cu) → N₂(Cu) · N₁(I) → N₂(I) 따로",
+    "cu_only": "8c Cu 둘레만"
+   },
+   "recommendation": "union",
+   "chosen": "union"
+  },
+  {
+   "id": "D05",
+   "topic": "'비대칭' 표지의 효과",
+   "card_quote": "§2 E3: '|E_f − E_i| > 0.03 eV 면 먼 경로 '비대칭' 표지' · §11: 'status = … flagged (표지 이름) · 순위 · 평균 · 문턱 판정은 status = ok 만' · §12 보류: '열쇠에 쓰는 값에 표지 ('검색 불완전' · '안장점 하나 아님' · site_reconstructed 만 남음) 가 있거나 status ≠ ok 면'",
+   "options": {
+    "hold": "status flagged → 순위 보류 (§11 대로)",
+    "note": "기록만 · status ok 유지 (§12 보류 목록 셋만 보류)"
+   },
+   "recommendation": "note",
+   "chosen": "note"
+  },
+  {
+   "id": "D06",
+   "topic": "G0 ① MAE 묶기 · 기준 배치를 평균에 넣나",
+   "card_quote": "§4 G0 ①: '같은 조성 배치 사이 상대 에너지 MAE ≤ 0.10 eV/셀 (조성 묶음마다 UMA C* 를 0 으로 · Zr 8c · 4b 는 같은 조성이라 한 묶음)'",
+   "options": {
+    "group=pooled|per_group": "두 묶음 (Cu/I 2 비교 · Zr 5 비교) 을 합친 MAE 하나 · 묶음마다 MAE ≤ 0.10",
+    "ref=exclude|include": "기준 (UMA C*) 자신의 0 오차를 평균에서 뺀다 · 넣는다 (Cu/I 는 2 대 3 항 — 평균이 ⅔ 로 묽어진다)"
+   },
+   "recommendation": "group=per_group;ref=exclude",
+   "chosen": "group=per_group;ref=exclude"
+  },
+  {
+   "id": "D07",
+   "topic": "G0 ② 힘 RMSE 정의",
+   "card_quote": "§4 G0 ②: '힘 벡터 RMSE: 전역 ≤ 0.15 eV/Å · 결함 국소 (도펀트 + 그 첫 껍질 + 공공 첫 껍질) ≤ 0.20 eV/Å' · '역방향 (DFT 이완 구조 → UMA 단일점) = E4 이온 이완 4 + DFT NEB 끝점 4'",
+   "options": {
+    "norm=vector|component": "원자마다 |ΔF| 의 RMS (vector) · 성분 RMS (component · vector/√3)",
+    "structures=forward|forward+reverse": "앞방향 11 만 · 앞 + 역방향 19 (agy 회신 권고)",
+    "local=li_sublattice|nearest_any|union": "Li 부격자 첫 껍질 · 종류 무관 최근접 배위 껍질 (Zr 둘레 S 넷 …) · 둘 다",
+    "aggregate=per_structure|pooled": "구조마다 문턱 · 구조 전부 한 RMSE"
+   },
+   "recommendation": "norm=vector;structures=forward+reverse;local=union;aggregate=per_structure",
+   "chosen": "norm=vector;structures=forward+reverse;local=union;aggregate=per_structure"
+  },
+  {
+   "id": "D08",
+   "topic": "G0 ③ 에너지 출처",
+   "card_quote": "§4 G0 ③: 'Zr 8c 대 4b 에너지 차의 부호 일치 (|ΔE_DFT| ≥ 0.10 eV 일 때만 시험)'",
+   "options": {
+    "forward_single_points": "UMA 이완 C* 둘의 DFT 단일점 (고르기 11 안)",
+    "dft_relaxed": "E4 DFT 이온 이완 C* 둘"
+   },
+   "recommendation": "forward_single_points",
+   "chosen": "forward_single_points"
+  },
+  {
+   "id": "D09",
+   "topic": "G2 층 1 문턱 값",
+   "card_quote": "§4 G2: '문턱 = k_B·T_ref·ln(1/x_ref) · x_ref = 0.02 … T_ref = 773 K … → 0.261 eV/묶음'",
+   "options": {
+    "literal": "0.261 (적힌 값)",
+    "formula": "0.26059 (식 그대로 · 0.261 은 반올림)"
+   },
+   "recommendation": "formula",
+   "chosen": "formula"
+  },
+  {
+   "id": "D10",
+   "topic": "G3 ‖σ_dev‖ 노름",
+   "card_quote": "§4 G3: '응력 표지: |P| > 1.5 GPa 또는 ‖σ_dev‖ > 1.0 GPa'",
+   "options": {
+    "frobenius": "√(s:s)",
+    "von_mises": "√(3/2 · s:s)",
+    "max_abs_eig": "편차 응력 고유값 절댓값 최대"
+   },
+   "recommendation": "frobenius",
+   "chosen": "frobenius"
+  },
+  {
+   "id": "D11",
+   "topic": "UMA B₀ 7 점 부피",
+   "card_quote": "§2 E1: 'B = 그 방법의 Li₂S B₀ — UMA 는 7 점 E(V) 로 0 단계 전에 봉인' (부피 범위 없음)",
+   "options": {
+    "pm6": "V/V₀ 0.94 … 1.06 (0.02 간격 · 등방 · 프리미티브 Li₂S 는 내부 좌표가 대칭으로 고정)",
+    "pm3": "V/V₀ 0.97 … 1.03 (0.01 간격 · run_eos_10sweep 선례)",
+    "b2o3": "V/V₀ 0.96 … 1.08 (0.02 간격 · b2o3_eos 선례)"
+   },
+   "recommendation": "pm6",
+   "chosen": "pm6"
+  },
+  {
+   "id": "D12",
+   "topic": "G4 둘째 껍질 밖 결함 심기",
+   "card_quote": "§4 G4 (가): 'C* 의 국소 배치 (도펀트 둘레 둘째 껍질까지) 를 그대로 심고 먼 자리 · 먼 경로는 같은 규칙으로 다시 고른다'",
+   "options": {
+    "vector": "둘째 껍질 밖 공공도 같은 상대 벡터로 심기",
+    "refuse": "멈추고 사용자 결정"
+   },
+   "recommendation": "vector",
+   "chosen": "vector"
+  },
+  {
+   "id": "D13",
+   "topic": "G4 0.04 문턱 범위",
+   "card_quote": "§4 G4 (가): 'E2 (|Δ| > 0.05 eV) · E3 먼 KRA 와 ΔE3 = 근처 (탈출 최소) − 먼 KRA (|Δ| > 0.04 eV)'",
+   "options": {
+    "both": "먼 KRA 와 ΔE3 둘 다 0.04",
+    "dE3_only": "ΔE3 만 0.04 · 먼 KRA 는 기록"
+   },
+   "recommendation": "both",
+   "chosen": "both"
+  },
+  {
+   "id": "D14",
+   "topic": "순위 동점 묶기",
+   "card_quote": "§12 동점: '|ΔE_eff| < 0.05 eV (UMA 기록 문턱) 면 k_V 큰 쪽 → E1_corr 낮은 쪽 → 원소 기호 순' (0.05 는 이행적이지 않다)",
+   "options": {
+    "leader": "E_eff 순으로 맨 앞 값에서 0.05 안을 한 묶음",
+    "chain": "이웃끼리 0.05 안이면 이어 붙임"
+   },
+   "recommendation": "leader",
+   "chosen": "leader"
+  },
+  {
+   "id": "D15",
+   "topic": "내부 대조 I_S + V_Li 의 순위 자리",
+   "card_quote": "§12: '내부 대조 … I_S + V_Li (4a + 1V · 전수 5)' · '대상 = k_V ≥ 1 도펀트 중 G2 층 1 · 2' · '기준_넷 = … 순위 자리를 차지하지 않는다' · '내부 대조 둘은 2 단계 E4'",
+   "options": {
+    "ranked": "k_V 1 이라 순위 자리를 차지",
+    "marked": "'내부 대조' 표지 · 자리 안 차지 (어차피 2 단계 E4)"
+   },
+   "recommendation": "marked",
+   "chosen": "marked"
+  },
+  {
+   "id": "D16",
+   "topic": "E1 의 도핑 셀 에너지",
+   "card_quote": "§2 E1: 'E1_raw = [E(도핑 셀) − min_α Σ_p α_p E_p] / N_dop' · §2 E2: 'C* = 검색한 배치 중 최저 (site_reconstructed 표지 없는 것)'",
+   "options": {
+    "cstar": "C* (표지 없는 최저) · 표지 포함 최저는 기록",
+    "global_min": "표지 포함 전체 최저"
+   },
+   "recommendation": "cstar",
+   "chosen": "cstar"
+  }
+ ]
+}
