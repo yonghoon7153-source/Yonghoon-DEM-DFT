@@ -735,15 +735,15 @@ def _check_task(task, ctx) -> None:
 
 
 def _partial(acc, info) -> dict:
-    """구조 중지의 부분 기록 (C4-0B1-N1 · 부속 B §2-5 · C4 v2 §6) — 그때까지의 행 · 평가 수 · 비유한 수 · 경고 원문 · 중지 오류.
-    아직 생기지 않은 값은 넣지 않는다 (0 · 성공값으로 채우지 않음)."""
+    """구조 중지의 부분 기록 (C4-0B1-N1 · 부속 B §2-5 · C4 v2 §6) — 그때까지의 행 · 평가 수 · 비유한 수 · 경고 여섯 필드 · 중지 오류.
+    아직 생기지 않은 값은 넣지 않는다 (0 · 성공값으로 채우지 않음 — 경고 필드 = 기록기 `acc["wbox"]` 의 그 시점 값 · 기록기 전에는 없음 · v4 §3 I3)."""
     part = dict(acc.get("row") or {})
     count = acc.get("count")
     if count is not None:
         part.update(n_eval=count["n"], n_nonfinite=count["nonfinite"])
-    caught = acc.get("caught")
-    if caught is not None:
-        part["warnings"] = sorted({f"{w.category.__name__}: {w.message}" for w in caught})[:20]
+    box = acc.get("wbox")
+    if box is not None:
+        part.update(box.fields())
     part["stop_error"] = info
     return part
 
@@ -832,9 +832,9 @@ def _run_local(task, ctx, notify, progress, acc, prob) -> dict:
     opts = dict(ctx["options"])
     row["options_received"] = {k: repr(v) for k, v in sorted(opts.items())}
     cons = [LinearConstraint(a, lb, ub) for a, lb, ub in prob["cons"]]
-    res, err = None, None
-    with warnings.catch_warnings(record=True) as caught:
-        acc["caught"] = caught
+    res, err, box = None, None, _WarnBox()
+    with warnings.catch_warnings():                             # I3 (N3) — 상한 있는 기록기 · 블록을 나가면 원래 필터 · 갈고리로 돌아간다
+        acc["wbox"], warnings.showwarning = box, box.show       # 이때부터 partial 에 경고 여섯 필드 (그 전에는 없음)
         warnings.simplefilter("always")
         try:
             res = minimize(fun, np.asarray(prob["x0"], dtype=float), method="COBYQA", bounds=Bounds(list(prob["lo"]), list(prob["hi"])),
@@ -844,8 +844,8 @@ def _run_local(task, ctx, notify, progress, acc, prob) -> dict:
             if info["kind"] == "structural":
                 raise mon.Structural(info, partial=_partial(acc, info)) from None
             err = info
-    msgs = sorted({f"{w.category.__name__}: {w.message}" for w in caught})
-    row.update(n_eval=count["n"], n_nonfinite=count["nonfinite"], warnings=msgs[:20])
+    wf = box.fields()                                           # 행 필드 여섯 (정상 · solver_error · partial 공통 — I3)
+    row.update(n_eval=count["n"], n_nonfinite=count["nonfinite"], **wf)
     if err is not None:                                         # 반환 없음 — 원 지역 오류만 적는다 (반환 필드 · termination 을 채우지 않음)
         row["error"] = err
     else:                                                       # 정상 반환 — 경고 중지보다 먼저 받은 반환 필드를 적는다 (C4-0B1-N1 잔여)
@@ -853,9 +853,9 @@ def _run_local(task, ctx, notify, progress, acc, prob) -> dict:
             row["x_free"] = [float(v) for v in res.x]
         row.update(x=[float(v) for v in prob["full"](res.x)], fun=float(res.fun), status=int(res.status), message=str(res.message),
                    nfev=int(getattr(res, "nfev", -1)), nit=int(getattr(res, "nit", -1)), termination=termination(res), error=None)
-    if any("Unknown solver options" in m for m in msgs):
+    if box.unknown_option:                                      # I3 — 기록기의 표지 (저장 키가 아니다 · 키 상한 뒤에 와도 중지)
         info = {"kind": "structural", "origin": "optimizer", "stage": "optimize", "type": "OptimizeWarning",
-                "message": "알 수 없는 옵션 경고 — fail-closed (부속 A §3-1)", "traceback": msgs[:3]}
+                "message": "알 수 없는 옵션 경고 — fail-closed (부속 A §3-1)", "traceback": wf["warnings"][:3]}
         raise mon.Structural(info, partial=_partial(acc, info))
     if err is not None:
         row.update(termination="solver_error", witness="invalid:SOLVER_ERROR", x=None, fun=None, status=None,
@@ -1009,9 +1009,9 @@ def common_update(records, pre=None) -> dict:
     return {"final": final, "pre": dict(pre or {}), "combined_lower": combined_lower, "rho_hat": rho_hat}
 
 
-# ---------------------------------------------------------------- C4-A b0 골격 (요청서 v4 §3 I3 · I4 · §7 b0 ② · §9 의 1) — 이름 · 서명만
-# 이 절은 덧붙임뿐이다 — 위 · 아래의 기존 함수 (`_run_local` · `_partial` 포함) 는 바꾸지 않았다. 몸통은 구현 단계 c 에서 채우고, 그때
-# `_run_local` 의 경고 포착 (836–848) · 모르는 옵션 판정 (856–859) · `_partial` 이 이 기록기를 쓰도록 바꾼다 (요청서 v4 §3 I3).
+# ---------------------------------------------------------------- C4-A 경고 기록기 · N5 판정 (요청서 v4 §3 I3 · I4 · §7 b0 ② · c · §9 의 1)
+# b0 에서 이름 · 서명 (골격) 을 덧붙였고, 몸통은 구현 단계 c 에서 구현했다. 같은 c 에서 `_run_local` 의 경고 포착 · 모르는 옵션 판정과
+# `_partial` 을 이 기록기 (`acc["wbox"]`) 를 쓰도록 바꿨다 (요청서 v4 §3 I3) — 그 밖의 기존 함수는 바꾸지 않았다.
 #: I3 (N3) — 경고 기록기의 상한 · 표지 (요청서 v4 §3 I3): 키 = 원문의 UTF-8 240 바이트 · 저장 키 20 · 모르는 옵션 문구
 WARN_KEY_BYTES = 240
 WARN_MAX_KEYS = 20
@@ -1026,7 +1026,7 @@ COST_TERMINATIONS = ("converged", "budget")
 class _WarnBox:
     """상한 있는 경고 기록기 (요청서 v4 §3 I3 · N3 · N2). `_run_local` 의 `warnings.catch_warnings(record=True)` (836) 를
     `warnings.catch_warnings()` + `simplefilter("always")` + `warnings.showwarning = box.show` 로 바꿔 쓴다 (블록을 나가면 원래 갈고리로
-    돌아간다 — 연결은 c 에서).
+    돌아간다 — `_run_local` 에 c 에서 연결).
 
     경고 하나마다 (`show`):
     - `n_total += 1` (정확한 정수 · 상한 없음).
@@ -1044,17 +1044,43 @@ class _WarnBox:
 
     def __init__(self):
         """빈 기록기 — `counts` {} · 세 계수 0 (int) · `unknown_option` False."""
-        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.__init__")
+        self.counts = {}
+        self.n_total = 0
+        self.n_overflow = 0
+        self.n_truncated = 0
+        self.unknown_option = False
 
     def show(self, message, category, filename, lineno, file=None, line=None):
         """`warnings.showwarning` 과 같은 서명 — 경고 하나를 위 규칙으로 센다. 아무것도 출력하지 않고 None 을 돌려준다."""
-        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.show")
+        self.n_total += 1
+        text = f"{category.__name__}: {message}"
+        if WARN_UNKNOWN_OPTION in text:
+            self.unknown_option = True
+        # 한 자 ≥ 1 B 이므로 앞 241 자면 240 B 판정에 충분하다 · surrogatepass — 짝 없는 대리 문자도 예외 없이 앞부분 그대로
+        b = text[:WARN_KEY_BYTES + 1].encode("utf-8", "surrogatepass")
+        if len(b) > WARN_KEY_BYTES:
+            cut = WARN_KEY_BYTES
+            while cut > 0 and (b[cut] & 0xC0) == 0x80:          # 자른 자리에서 끊긴 다중 바이트 문자는 버린다 (이어짐 바이트 10xxxxxx)
+                cut -= 1
+            key = b[:cut].decode("utf-8", "surrogatepass")
+            self.n_truncated += 1
+        else:
+            key = text
+        if key in self.counts:
+            self.counts[key] += 1
+        elif len(self.counts) < WARN_MAX_KEYS:
+            self.counts[key] = 1
+        else:
+            self.n_overflow += 1
 
     def fields(self) -> dict:
         """행 필드 여섯 (`WARN_FIELDS` · 그 시점 값 — 0 으로 채우지 않는다): `warnings` = 저장 키 정렬 목록 (≤ 20) · `warnings_n_total` ·
         `warnings_n_distinct` = len(counts) + int(n_overflow > 0) · `warnings_distinct_exact` = (n_overflow == 0 and n_truncated == 0) ·
         `warnings_n_overflow` · `warnings_n_truncated`. exact 가 false 면 n_distinct 는 원문 고유 수의 하한이다 (상한은 n_total)."""
-        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.fields")
+        return {"warnings": sorted(self.counts), "warnings_n_total": self.n_total,
+                "warnings_n_distinct": len(self.counts) + int(self.n_overflow > 0),
+                "warnings_distinct_exact": self.n_overflow == 0 and self.n_truncated == 0,
+                "warnings_n_overflow": self.n_overflow, "warnings_n_truncated": self.n_truncated}
 
 
 def cost_sample_judgment(done) -> dict:
@@ -1070,7 +1096,37 @@ def cost_sample_judgment(done) -> dict:
       reason = "비용 표본 형식 오류 — …" (문자열 · 예외를 던지지 않는다 — `mon.apply_rule` 의 구조 오류 분류와 섞이지 않게).
     - "excluded_solver_error" — termination == "solver_error" (목적함수 첫 호출 전 지역 오류의 0 평가 포함) — 표본에서 뺀다 · 원기록 그대로 ·
       c None. format_ok = n_eval 이 bool 아닌 int ≥ 0 (P4 의 solver_error 형식 — StopRule_A 는 format_ok 와 무관하게 표본에서 뺀다)."""
-    raise NotImplementedError("scripts/reil_c4_h.py:cost_sample_judgment")
+    if not isinstance(done, dict):
+        return {"class": "format_error", "c": None, "reason": f"비용 표본 형식 오류 — 입력이 dict 가 아님 ({type(done).__name__})",
+                "format_ok": False}
+    term, wall, n = done.get("termination"), done.get("wall"), done.get("n_eval")
+    n_int = isinstance(n, int) and not isinstance(n, bool)
+    if isinstance(term, str) and term == "solver_error":       # 표본 제외 · 원기록 그대로 (reason 없음 — 사유는 format_error 만)
+        return {"class": "excluded_solver_error", "c": None, "reason": None, "format_ok": n_int and n >= 0}
+    if not (isinstance(term, str) and term in COST_TERMINATIONS):
+        return {"class": "format_error", "c": None,
+                "reason": f"비용 표본 형식 오류 — termination {_brief(term)} (converged · budget · solver_error 밖)", "format_ok": False}
+    bad = []
+    if (isinstance(wall, bool) or not isinstance(wall, (int, float)) or (isinstance(wall, float) and not math.isfinite(wall))
+            or wall < 0):
+        bad.append(f"wall {_brief(wall)} (유한한 비음수 int · float 아님)")
+    if not (n_int and n > 0):
+        bad.append(f"n_eval {_brief(n)} (bool 아닌 양의 int 아님)")
+    if not bad:
+        try:
+            return {"class": "eligible", "c": wall / n, "reason": None, "format_ok": True}
+        except ArithmeticError as e:                            # 아주 큰 int — float 로 나타낼 수 없다 (예외 대신 형식 오류)
+            bad.append(f"c = wall / n_eval 계산 불가 ({type(e).__name__})")
+    return {"class": "format_error", "c": None, "reason": f"비용 표본 형식 오류 — termination {term} · " + " · ".join(bad),
+            "format_ok": False}
+
+
+def _brief(v) -> str:
+    """사유 문자열용 짧은 repr (80 자) — repr 이 실패해도 예외를 던지지 않는다 (`cost_sample_judgment` 의 계약)."""
+    try:
+        return repr(v)[:80]
+    except Exception:  # noqa: BLE001
+        return f"<{type(v).__name__}>"
 
 
 # ---------------------------------------------------------------- 건조 (계획 · seed · 봉인만 읽음 — C4 v2 §4-5 · 승인 경계 C4-0B1-A1)
