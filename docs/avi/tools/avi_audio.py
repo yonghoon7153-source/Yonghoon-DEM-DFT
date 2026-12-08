@@ -1655,4 +1655,26 @@ def _selftest_r2(work):
                 and all(x["disposition"] in ("미판정", "수치 개선 · 청취 대기") for x in lj["items"]))
     add("★ 듣기 목록: 줄 안 높이 폭 상위 · 쉼표 없는 자리 0.35 s 쉼 · 저자 지적 (listen_marks.json) = 목록 · 쉼표 자리 쉼은 아님 · "
         "audio/listen_list.json · 문장 끝 기계음 = 미측정 표기", ls1)
+
+    # ⑥ 보고서 안 백틱 경로 = 그 보고서 폴더 (또는 리포 뿌리) 에서 풀린다 — 리포 게이트 check_doc_refs 는 docs/ 아래 .md 를
+    #    gitignore 와 상관없이 다 읽는다.  편 폴더가 docs/avi/<편>/ 이면 보고서 (<편>/audio/audio_qc.md) 안에 편 폴더 기준으로 쓴
+    #    `audio/…` · `audio_in/…` 는 '깨진 참조' 가 된다 (12-08 첫 판 selftest 산출물에서 실측 27 건 · 맨 파일 이름은 오류로 세지 않는다).
+    def doc_refs_ok():
+        root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+        tok_re = re.compile(r"`([A-Za-z0-9_][A-Za-z0-9_./+-]*\.(?:py|sh|json|csv|md|txt|wav))`")
+        bad, n_md = [], 0
+        for r_, _d, fs in os.walk(os.path.join(work, "r2")):
+            for f in fs:
+                if not f.endswith(".md"):
+                    continue
+                n_md += 1
+                for tok in tok_re.findall(open(os.path.join(r_, f), encoding="utf-8").read()):
+                    p = tok.lstrip("./")
+                    if "/" in p and not (os.path.exists(os.path.join(r_, p)) or os.path.exists(os.path.join(root, p))):
+                        bad.append(f"{f}: {tok}")
+        if bad:
+            print("   깨진 경로:", " · ".join(sorted(set(bad))[:6]))
+        return n_md >= 4 and not bad
+    add("★ 보고서 (audio_qc.md) 안 백틱 경로 = 보고서 폴더 기준으로 풀린다 (리포 check_doc_refs · docs/avi/<편>/ 아래에서도 깨진 참조 0)",
+        doc_refs_ok)
     return out
